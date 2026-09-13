@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ScrSpecial_TraderMenuGiveDecoration
-ScrSpecial_TraderMenuGiveDecoration: @ 0x081339EC
+ScrSpecial_TraderMenuGiveDecoration:
 	push {lr}
 	ldr r3, _08133A04
 	ldr r0, [r3]
@@ -40,7 +40,7 @@ _08133A28: .4byte gAIScriptPtr
 	thumb_func_end ScrSpecial_TraderMenuGiveDecoration
 
 	thumb_func_start TraderSetup
-TraderSetup: @ 0x08133A2C
+TraderSetup:
 	push {r4, r5, r6, lr}
 	ldr r0, _08133A80
 	ldr r1, [r0]
@@ -83,7 +83,7 @@ _08133A46:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133A80: .4byte 0x03005AEC
+_08133A80: .4byte gSaveBlock1Ptr
 _08133A84: .4byte 0x00002E28
 _08133A88: .4byte 0x00002E59
 _08133A8C: .4byte sDefaultTraderNames
@@ -91,7 +91,7 @@ _08133A90: .4byte sDefaultTraderDecorations
 	thumb_func_end TraderSetup
 
 	thumb_func_start Trader_ResetFlag
-Trader_ResetFlag: @ 0x08133A94
+Trader_ResetFlag:
 	ldr r0, _08133AA4
 	ldr r0, [r0]
 	ldr r1, _08133AA8
@@ -100,12 +100,12 @@ Trader_ResetFlag: @ 0x08133A94
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_08133AA4: .4byte 0x03005AEC
+_08133AA4: .4byte gSaveBlock1Ptr
 _08133AA8: .4byte 0x00002E59
 	thumb_func_end Trader_ResetFlag
 
 	thumb_func_start DrawTraderDecorationMenu
-DrawTraderDecorationMenu: @ 0x08133AAC
+DrawTraderDecorationMenu:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -152,8 +152,8 @@ _08133AE0:
 	bl AddTextPrinterParameterized
 	b _08133B48
 	.align 2, 0
-_08133B0C: .4byte 0x03005B68
-_08133B10: .4byte 0x03005AEC
+_08133B0C: .4byte sTaskWork1
+_08133B10: .4byte gSaveBlock1Ptr
 _08133B14: .4byte 0x00002E28
 _08133B18: .4byte sTraderDecorationMenuWindowTemplate
 _08133B1C: .4byte gText_FiveMarks
@@ -219,7 +219,7 @@ _08133B98: .4byte gText_Exit
 	thumb_func_end DrawTraderDecorationMenu
 
 	thumb_func_start ScrSpecial_IsDecorationFull
-ScrSpecial_IsDecorationFull: @ 0x08133B9C
+ScrSpecial_IsDecorationFull:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -238,7 +238,7 @@ ScrSpecial_IsDecorationFull: @ 0x08133B9C
 	strh r0, [r1]
 	b _08133BD0
 	.align 2, 0
-_08133BC0: .4byte 0x03005B68
+_08133BC0: .4byte sTaskWork1
 _08133BC4: .4byte gSpecialVar_0x8004
 _08133BC8: .4byte 0x0000FFFF
 _08133BCC:
@@ -265,7 +265,7 @@ _08133BFC: .4byte gSpecialVar_0x8004
 	thumb_func_end ScrSpecial_IsDecorationFull
 
 	thumb_func_start Task_HandleGetDecorationMenuInput
-Task_HandleGetDecorationMenuInput: @ 0x08133C00
+Task_HandleGetDecorationMenuInput:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -288,7 +288,7 @@ Task_HandleGetDecorationMenuInput: @ 0x08133C00
 	beq _08133C70
 	b _08133C48
 	.align 2, 0
-_08133C2C: .4byte 0x03005AEC
+_08133C2C: .4byte gSaveBlock1Ptr
 _08133C30: .4byte 0x00002E28
 _08133C34:
 	cmp r1, #4
@@ -328,7 +328,7 @@ _08133C7C: .4byte gStringVar1
 	thumb_func_end Task_HandleGetDecorationMenuInput
 
 	thumb_func_start ScrSpecial_GetTraderTradedFlag
-ScrSpecial_GetTraderTradedFlag: @ 0x08133C80
+ScrSpecial_GetTraderTradedFlag:
 	ldr r0, _08133C90
 	ldr r0, [r0]
 	ldr r1, _08133C94
@@ -338,13 +338,13 @@ ScrSpecial_GetTraderTradedFlag: @ 0x08133C80
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_08133C90: .4byte 0x03005AEC
+_08133C90: .4byte gSaveBlock1Ptr
 _08133C94: .4byte gSpecialVar_Result
 _08133C98: .4byte 0x00002E59
 	thumb_func_end ScrSpecial_GetTraderTradedFlag
 
 	thumb_func_start ScrSpecial_DoesPlayerHaveNoDecorations
-ScrSpecial_DoesPlayerHaveNoDecorations: @ 0x08133C9C
+ScrSpecial_DoesPlayerHaveNoDecorations:
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r5, _08133CB4
@@ -377,7 +377,7 @@ _08133CD0: .4byte gSpecialVar_Result
 	thumb_func_end ScrSpecial_DoesPlayerHaveNoDecorations
 
 	thumb_func_start IsDecorationCategoryFull
-IsDecorationCategoryFull: @ 0x08133CD4
+IsDecorationCategoryFull:
 	push {r4, r5, r6, lr}
 	ldr r6, _08133D2C
 	movs r0, #0
@@ -430,7 +430,7 @@ _08133D3C: .4byte gStringVar2
 	thumb_func_end IsDecorationCategoryFull
 
 	thumb_func_start CreateAvailableDecorationsMenu
-CreateAvailableDecorationsMenu: @ 0x08133D40
+CreateAvailableDecorationsMenu:
 	push {lr}
 	ldr r0, _08133D50
 	movs r1, #0
@@ -442,7 +442,7 @@ _08133D50: .4byte ShowDecorationCategoriesWindow
 	thumb_func_end CreateAvailableDecorationsMenu
 
 	thumb_func_start DecorationItemsMenuAction_Trade
-DecorationItemsMenuAction_Trade: @ 0x08133D54
+DecorationItemsMenuAction_Trade:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -502,7 +502,7 @@ _08133DD4: .4byte 0x0000FFFF
 	thumb_func_end DecorationItemsMenuAction_Trade
 
 	thumb_func_start ExitTraderMenu
-ExitTraderMenu: @ 0x08133DD8
+ExitTraderMenu:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -518,7 +518,7 @@ _08133DF0: .4byte gSpecialVar_0x8006
 	thumb_func_end ExitTraderMenu
 
 	thumb_func_start ScrSpecial_TraderDoDecorationTrade
-ScrSpecial_TraderDoDecorationTrade: @ 0x08133DF4
+ScrSpecial_TraderDoDecorationTrade:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -565,19 +565,19 @@ ScrSpecial_TraderDoDecorationTrade: @ 0x08133DF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133E54: .4byte 0x03005AEC
+_08133E54: .4byte gSaveBlock1Ptr
 _08133E58: .4byte 0x00002E28
 _08133E5C: .4byte gSpecialVar_0x8006
 _08133E60: .4byte gSpecialVar_0x8004
 _08133E64: .4byte gSpecialVar_0x8005
-_08133E68: .4byte 0x03005AF0
+_08133E68: .4byte gSaveBlock2Ptr
 _08133E6C: .4byte 0x00002E29
 _08133E70: .4byte 0x00002E5A
 _08133E74: .4byte 0x00002E59
 	thumb_func_end ScrSpecial_TraderDoDecorationTrade
 
 	thumb_func_start ScrSpecial_TraderMenuGetDecoration
-ScrSpecial_TraderMenuGetDecoration: @ 0x08133E78
+ScrSpecial_TraderMenuGetDecoration:
 	push {lr}
 	ldr r0, _08133E90
 	movs r1, #0

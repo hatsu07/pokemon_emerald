@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start GetActivePartnersInfo
-GetActivePartnersInfo: @ 0x08017C98
+GetActivePartnersInfo:
 	push {r4, lr}
 	movs r3, #0x80
 	movs r2, #0

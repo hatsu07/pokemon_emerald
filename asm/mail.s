@@ -441,7 +441,7 @@ _08121924: .4byte gMailData_0857AEE4
 _08121928: .4byte sMailRead
 _0812192C: .4byte gPlttBufferFaded
 _08121930: .4byte gMailData_0857AEDC
-_08121934: .4byte 0x03005AF0
+_08121934: .4byte gSaveBlock2Ptr
 .LMailReadBuildGraphics_Case13:
 	ldr r0, _0812194C
 	ldr r0, [r0]
@@ -587,7 +587,7 @@ _08121A5C: .4byte gMain
 	thumb_func_end MailReadBuildGraphics
 
 	thumb_func_start CB2_InitMailRead
-CB2_InitMailRead: @ 0x08121A60
+CB2_InitMailRead:
 	push {lr}
 _08121A62:
 	bl MailReadBuildGraphics
@@ -612,7 +612,7 @@ _08121A88:
 	thumb_func_end CB2_InitMailRead
 
 	thumb_func_start BufferMailText
-BufferMailText: @ 0x08121A8C
+BufferMailText:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r1, _08121B44
@@ -722,7 +722,7 @@ _08121B5A:
 	thumb_func_end BufferMailText
 
 	thumb_func_start PrintMailText
-PrintMailText: @ 0x08121B64
+PrintMailText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -846,7 +846,7 @@ _08121C5C: .4byte gMailData_0857AED8
 	thumb_func_end PrintMailText
 
 	thumb_func_start VBlankCB_MailRead
-VBlankCB_MailRead: @ 0x08121C60
+VBlankCB_MailRead:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -857,7 +857,7 @@ VBlankCB_MailRead: @ 0x08121C60
 	thumb_func_end VBlankCB_MailRead
 
 	thumb_func_start CB2_MailRead
-CB2_MailRead: @ 0x08121C74
+CB2_MailRead:
 	push {r4, lr}
 	ldr r4, _08121C9C
 	ldr r0, [r4]
@@ -881,7 +881,7 @@ _08121C9C: .4byte sMailRead
 	thumb_func_end CB2_MailRead
 
 	thumb_func_start CB2_WaitForPaletteExitOnKeyPress
-CB2_WaitForPaletteExitOnKeyPress: @ 0x08121CA0
+CB2_WaitForPaletteExitOnKeyPress:
 	push {lr}
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -901,7 +901,7 @@ _08121CC0: .4byte CB2_ExitOnKeyPress
 	thumb_func_end CB2_WaitForPaletteExitOnKeyPress
 
 	thumb_func_start CB2_ExitOnKeyPress
-CB2_ExitOnKeyPress: @ 0x08121CC4
+CB2_ExitOnKeyPress:
 	push {lr}
 	sub sp, #4
 	ldr r0, _08121CF4
@@ -933,7 +933,7 @@ _08121CFC: .4byte CB2_ExitMailReadFreeVars
 	thumb_func_end CB2_ExitOnKeyPress
 
 	thumb_func_start CB2_ExitMailReadFreeVars
-CB2_ExitMailReadFreeVars: @ 0x08121D00
+CB2_ExitMailReadFreeVars:
 	push {r4, lr}
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18

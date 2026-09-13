@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start TryBufferWaldaPhrase
-TryBufferWaldaPhrase: @ 0x081D92F8
+TryBufferWaldaPhrase:
 	push {r4, lr}
 	bl IsWaldaPhraseEmpty
 	cmp r0, #0
@@ -27,7 +27,7 @@ _081D931A:
 	thumb_func_end TryBufferWaldaPhrase
 
 	thumb_func_start DoWaldaNamingScreen
-DoWaldaNamingScreen: @ 0x081D9320
+DoWaldaNamingScreen:
 	push {r4, lr}
 	sub sp, #8
 	ldr r4, _081D9350
@@ -54,7 +54,7 @@ _081D9354: .4byte CB2_HandleGivenWaldaPhrase
 	thumb_func_end DoWaldaNamingScreen
 
 	thumb_func_start CB2_HandleGivenWaldaPhrase
-CB2_HandleGivenWaldaPhrase: @ 0x081D9358
+CB2_HandleGivenWaldaPhrase:
 	push {r4, r5, lr}
 	ldr r4, _081D9378
 	ldr r5, _081D937C
@@ -106,13 +106,13 @@ _081D93A4:
 	bx r0
 	.align 2, 0
 _081D93C4: .4byte gStringVar1
-_081D93C8: .4byte 0x03005B0C
+_081D93C8: .4byte gFieldCallback
 _081D93CC: .4byte FieldCallback_ReturnToEventScript2
 _081D93D0: .4byte CB2_ReturnToField
 	thumb_func_end CB2_HandleGivenWaldaPhrase
 
 	thumb_func_start GetWaldaPhraseInputCase
-GetWaldaPhraseInputCase: @ 0x081D93D4
+GetWaldaPhraseInputCase:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -139,7 +139,7 @@ _081D93F8:
 	thumb_func_end GetWaldaPhraseInputCase
 
 	thumb_func_start TryGetWallpaperWithWaldaPhrase
-TryGetWallpaperWithWaldaPhrase: @ 0x081D9400
+TryGetWallpaperWithWaldaPhrase:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -192,12 +192,12 @@ _081D945A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D9474: .4byte 0x03005AF0
+_081D9474: .4byte gSaveBlock2Ptr
 _081D9478: .4byte gSpecialVar_Result
 	thumb_func_end TryGetWallpaperWithWaldaPhrase
 
 	thumb_func_start TryCalculateWallpaper
-TryCalculateWallpaper: @ 0x081D947C
+TryCalculateWallpaper:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -324,7 +324,7 @@ _081D9564:
 	thumb_func_end TryCalculateWallpaper
 
 	thumb_func_start RotateWallpaperDataLeft
-RotateWallpaperDataLeft: @ 0x081D9574
+RotateWallpaperDataLeft:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	mov ip, r1
@@ -370,7 +370,7 @@ _081D95BA:
 	thumb_func_end RotateWallpaperDataLeft
 
 	thumb_func_start MaskWallpaperData
-MaskWallpaperData: @ 0x081D95C0
+MaskWallpaperData:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0

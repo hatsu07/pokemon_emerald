@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ClearBattleAnimationVars
-ClearBattleAnimationVars: @ 0x080A31FC
+ClearBattleAnimationVars:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -103,7 +103,7 @@ _080A32D4: .4byte gBattleAnimArgs
 	thumb_func_end ClearBattleAnimationVars
 
 	thumb_func_start DoMoveAnim
-DoMoveAnim: @ 0x080A32D8
+DoMoveAnim:
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x10
@@ -130,7 +130,7 @@ _080A330C: .4byte gBattleAnims_Moves
 	thumb_func_end DoMoveAnim
 
 	thumb_func_start LaunchBattleAnimation
-LaunchBattleAnimation: @ 0x080A3310
+LaunchBattleAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -326,7 +326,7 @@ _080A348A:
 	bx r0
 	.align 2, 0
 _080A34AC: .4byte 0x0000FFFF
-_080A34B0: .4byte 0x030074D0
+_080A34B0: .4byte gMPlayInfo_BGM
 _080A34B4: .4byte gBattle_WIN0H
 _080A34B8: .4byte gBattle_WIN0V
 _080A34BC: .4byte gBattle_WIN1H
@@ -334,7 +334,7 @@ _080A34C0: .4byte gBattle_WIN1V
 	thumb_func_end LaunchBattleAnimation
 
 	thumb_func_start DestroyAnimSprite
-DestroyAnimSprite: @ 0x080A34C4
+DestroyAnimSprite:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl FreeSpriteOamMatrix
@@ -352,7 +352,7 @@ _080A34E0: .4byte gAnimVisualTaskCount
 	thumb_func_end DestroyAnimSprite
 
 	thumb_func_start DestroyAnimVisualTask
-DestroyAnimVisualTask: @ 0x080A34E4
+DestroyAnimVisualTask:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -368,7 +368,7 @@ _080A34FC: .4byte gAnimVisualTaskCount
 	thumb_func_end DestroyAnimVisualTask
 
 	thumb_func_start DestroyAnimSoundTask
-DestroyAnimSoundTask: @ 0x080A3500
+DestroyAnimSoundTask:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -384,7 +384,7 @@ _080A3518: .4byte gAnimSoundTaskCount
 	thumb_func_end DestroyAnimSoundTask
 
 	thumb_func_start AddSpriteIndex
-AddSpriteIndex: @ 0x080A351C
+AddSpriteIndex:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -413,7 +413,7 @@ _080A3544:
 	thumb_func_end AddSpriteIndex
 
 	thumb_func_start ClearSpriteIndex
-ClearSpriteIndex: @ 0x080A354C
+ClearSpriteIndex:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -444,7 +444,7 @@ _080A3578:
 	thumb_func_end ClearSpriteIndex
 
 	thumb_func_start WaitAnimFrameCount
-WaitAnimFrameCount: @ 0x080A3580
+WaitAnimFrameCount:
 	push {lr}
 	ldr r2, _080A3598
 	ldrb r1, [r2]
@@ -470,7 +470,7 @@ _080A35A6:
 	thumb_func_end WaitAnimFrameCount
 
 	thumb_func_start ScriptCmd_hang1
-ScriptCmd_hang1: @ 0x080A35AC
+ScriptCmd_hang1:
 	push {r4, lr}
 	ldr r4, _080A35DC
 _080A35B0:
@@ -484,7 +484,7 @@ _080A35B0:
 	thumb_func_end ScriptCmd_hang1
 
 	thumb_func_start RunAnimScriptCommand
-RunAnimScriptCommand: @ 0x080A35C0
+RunAnimScriptCommand:
 	ldr r0, _080A35E4
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
@@ -507,7 +507,7 @@ _080A35E8: .4byte gAnimScriptActive
 	thumb_func_end RunAnimScriptCommand
 
 	thumb_func_start ScriptCmd_loadspritegfx
-ScriptCmd_loadspritegfx: @ 0x080A35EC
+ScriptCmd_loadspritegfx:
 	push {r4, r5, r6, lr}
 	ldr r6, _080A3638
 	ldr r0, [r6]
@@ -554,7 +554,7 @@ _080A3650: .4byte WaitAnimFrameCount
 	thumb_func_end ScriptCmd_loadspritegfx
 
 	thumb_func_start ScriptCmd_unloadspritegfx
-ScriptCmd_unloadspritegfx: @ 0x080A3654
+ScriptCmd_unloadspritegfx:
 	push {r4, r5, r6, lr}
 	ldr r6, _080A3694
 	ldr r0, [r6]
@@ -591,7 +591,7 @@ _080A369C: .4byte 0xFFFFD8F0
 	thumb_func_end ScriptCmd_unloadspritegfx
 
 	thumb_func_start ScriptCmd_createsprite
-ScriptCmd_createsprite: @ 0x080A36A0
+ScriptCmd_createsprite:
 	push {r4, r5, r6, r7, lr}
 	ldr r5, _080A3708
 	ldr r1, [r5]
@@ -717,7 +717,7 @@ _080A3790: .4byte gAnimVisualTaskCount
 	thumb_func_end ScriptCmd_createsprite
 
 	thumb_func_start ScriptCmd_createvisualtask
-ScriptCmd_createvisualtask: @ 0x080A3794
+ScriptCmd_createvisualtask:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _080A3804
 	ldr r1, [r4]
@@ -780,7 +780,7 @@ _080A380C: .4byte gAnimVisualTaskCount
 	thumb_func_end ScriptCmd_createvisualtask
 
 	thumb_func_start ScriptCmd_delay
-ScriptCmd_delay: @ 0x080A3810
+ScriptCmd_delay:
 	push {r4, lr}
 	ldr r1, _080A3840
 	ldr r0, [r1]
@@ -813,7 +813,7 @@ _080A384C: .4byte WaitAnimFrameCount
 	thumb_func_end ScriptCmd_delay
 
 	thumb_func_start ScriptCmd_waitbgfadein
-ScriptCmd_waitbgfadein: @ 0x080A3850
+ScriptCmd_waitbgfadein:
 	push {lr}
 	ldr r0, _080A3868
 	ldrb r2, [r0]
@@ -842,19 +842,19 @@ _080A3880: .4byte sAnimFramesToWait
 	thumb_func_end ScriptCmd_waitbgfadein
 
 	thumb_func_start ScriptCmd_hang2
-ScriptCmd_hang2: @ 0x080A3884
+ScriptCmd_hang2:
 	bx lr
 	.align 2, 0
 	thumb_func_end ScriptCmd_hang2
 
 	thumb_func_start ScriptCmd_stopsound
-ScriptCmd_stopsound: @ 0x080A3888
+ScriptCmd_stopsound:
 	bx lr
 	.align 2, 0
 	thumb_func_end ScriptCmd_stopsound
 
 	thumb_func_start ScriptCmd_end
-ScriptCmd_end: @ 0x080A388C
+ScriptCmd_end:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -973,12 +973,12 @@ _080A397C: .4byte sSoundAnimFramesToWait
 _080A3980: .4byte 0x0000FFFF
 _080A3984: .4byte gBattleAnimPicTable
 _080A3988: .4byte sAnimSpriteIndexArray
-_080A398C: .4byte 0x030074D0
+_080A398C: .4byte gMPlayInfo_BGM
 _080A3990: .4byte gAnimScriptActive
 	thumb_func_end ScriptCmd_end
 
 	thumb_func_start ScriptCmd_playse
-ScriptCmd_playse: @ 0x080A3994
+ScriptCmd_playse:
 	push {r4, lr}
 	ldr r4, _080A39B8
 	ldr r0, [r4]
@@ -1000,7 +1000,7 @@ _080A39B8: .4byte sBattleAnimScriptPtr
 	thumb_func_end ScriptCmd_playse
 
 	thumb_func_start Task_InitUpdateMonBg
-Task_InitUpdateMonBg: @ 0x080A39BC
+Task_InitUpdateMonBg:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1036,7 +1036,7 @@ Task_InitUpdateMonBg: @ 0x080A39BC
 	bl DestroyAnimVisualTask
 	b _080A3A86
 	.align 2, 0
-_080A3A04: .4byte 0x03005B68
+_080A3A04: .4byte sTaskWork1
 _080A3A08: .4byte gBattlerSpriteIds
 _080A3A0C: .4byte gSprites
 _080A3A10:
@@ -1106,12 +1106,12 @@ _080A3A86:
 	.align 2, 0
 _080A3A90: .4byte gBattle_BG2_X
 _080A3A94: .4byte gBattle_BG2_Y
-_080A3A98: .4byte 0x03005B60
+_080A3A98: .4byte gTasks
 _080A3A9C: .4byte sMonAnimTaskIdArray
 	thumb_func_end Task_InitUpdateMonBg
 
 	thumb_func_start ScriptCmd_monbg
-ScriptCmd_monbg: @ 0x080A3AA0
+ScriptCmd_monbg:
 	push {r4, r5, lr}
 	ldr r1, _080A3AB8
 	ldr r2, [r1]
@@ -1208,7 +1208,7 @@ _080A3B5C:
 	.align 2, 0
 _080A3B60: .4byte Task_InitUpdateMonBg
 _080A3B64: .4byte gAnimVisualTaskCount
-_080A3B68: .4byte 0x03005B60
+_080A3B68: .4byte gTasks
 _080A3B6C:
 	movs r5, #1
 _080A3B6E:
@@ -1252,7 +1252,7 @@ _080A3BA0:
 	.align 2, 0
 _080A3BBC: .4byte Task_InitUpdateMonBg
 _080A3BC0: .4byte gAnimVisualTaskCount
-_080A3BC4: .4byte 0x03005B60
+_080A3BC4: .4byte gTasks
 _080A3BC8: .4byte sBattleAnimScriptPtr
 _080A3BCC: .4byte sAnimFramesToWait
 _080A3BD0: .4byte gAnimScriptCallback
@@ -1260,7 +1260,7 @@ _080A3BD4: .4byte WaitAnimFrameCount
 	thumb_func_end ScriptCmd_monbg
 
 	thumb_func_start IsBattlerSpriteVisible
-IsBattlerSpriteVisible: @ 0x080A3BD8
+IsBattlerSpriteVisible:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1325,7 +1325,7 @@ _080A3C4E:
 	thumb_func_end IsBattlerSpriteVisible
 
 	thumb_func_start MoveBattlerSpriteToBG
-MoveBattlerSpriteToBG: @ 0x080A3C54
+MoveBattlerSpriteToBG:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1362,7 +1362,7 @@ _080A3C72:
 	b _080A3CC0
 	.align 2, 0
 _080A3C9C: .4byte VRAM + 0x8000
-_080A3CA0: .4byte 0x0600F000
+_080A3CA0: .4byte VRAM + 0xF000
 _080A3CA4:
 	ldr r1, _080A3DC0
 	movs r2, #0x80
@@ -1496,7 +1496,7 @@ _080A3D78:
 	b _080A3DF6
 	.align 2, 0
 _080A3DC0: .4byte VRAM + 0x4000
-_080A3DC4: .4byte 0x0600E000
+_080A3DC4: .4byte VRAM + 0xE000
 _080A3DC8: .4byte 0x1000800
 _080A3DCC: .4byte 0x1000400
 _080A3DD0: .4byte gBattlerSpriteIds
@@ -1664,7 +1664,7 @@ _080A3F2E:
 	bx r0
 	.align 2, 0
 _080A3F3C: .4byte VRAM + 0x6000
-_080A3F40: .4byte 0x0600F000
+_080A3F40: .4byte VRAM + 0xF000
 _080A3F44: .4byte 0x1000800
 _080A3F48: .4byte 0x1000400
 _080A3F4C: .4byte gBattlerSpriteIds
@@ -1677,7 +1677,7 @@ _080A3F64: .4byte REG_BG0CNT
 	thumb_func_end MoveBattlerSpriteToBG
 
 	thumb_func_start FlipBattlerBgTiles
-FlipBattlerBgTiles: @ 0x080A3F68
+FlipBattlerBgTiles:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	ldr r0, _080A3FE4
@@ -1747,7 +1747,7 @@ _080A3FE4: .4byte gContestResources
 	thumb_func_end FlipBattlerBgTiles
 
 	thumb_func_start RelocateBattleBgPal
-RelocateBattleBgPal: @ 0x080A3FE8
+RelocateBattleBgPal:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1800,7 +1800,7 @@ _080A4040: .4byte 0x00000FFF
 	thumb_func_end RelocateBattleBgPal
 
 	thumb_func_start ResetBattleAnimBg
-ResetBattleAnimBg: @ 0x080A4044
+ResetBattleAnimBg:
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1845,7 +1845,7 @@ _080A409C: .4byte gBattle_BG2_Y
 	thumb_func_end ResetBattleAnimBg
 
 	thumb_func_start task_pA_ma0A_obj_to_bg_pal
-task_pA_ma0A_obj_to_bg_pal: @ 0x080A40A0
+task_pA_ma0A_obj_to_bg_pal:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1907,7 +1907,7 @@ task_pA_ma0A_obj_to_bg_pal: @ 0x080A40A0
 	bl CpuSet
 	b _080A415E
 	.align 2, 0
-_080A411C: .4byte 0x03005B60
+_080A411C: .4byte gTasks
 _080A4120: .4byte gSprites
 _080A4124: .4byte gBattle_BG1_X
 _080A4128: .4byte gBattle_BG1_Y
@@ -1946,7 +1946,7 @@ _080A4174: .4byte REG_BG0CNT
 	thumb_func_end task_pA_ma0A_obj_to_bg_pal
 
 	thumb_func_start ScriptCmd_clearmonbg
-ScriptCmd_clearmonbg: @ 0x080A4178
+ScriptCmd_clearmonbg:
 	push {r4, r5, lr}
 	ldr r0, _080A418C
 	ldr r2, [r0]
@@ -2049,12 +2049,12 @@ _080A4212:
 	bx r0
 	.align 2, 0
 _080A423C: .4byte Task_ClearMonBg
-_080A4240: .4byte 0x03005B60
+_080A4240: .4byte gTasks
 _080A4244: .4byte sBattleAnimScriptPtr
 	thumb_func_end ScriptCmd_clearmonbg
 
 	thumb_func_start Task_ClearMonBg
-Task_ClearMonBg: @ 0x080A4248
+Task_ClearMonBg:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2087,7 +2087,7 @@ _080A4284:
 	movs r4, #0
 	b _080A428E
 	.align 2, 0
-_080A4288: .4byte 0x03005B60
+_080A4288: .4byte gTasks
 _080A428C:
 	movs r4, #1
 _080A428E:
@@ -2128,11 +2128,11 @@ _080A42D2:
 	bx r0
 	.align 2, 0
 _080A42D8: .4byte sMonAnimTaskIdArray
-_080A42DC: .4byte 0x03005B60
+_080A42DC: .4byte gTasks
 	thumb_func_end Task_ClearMonBg
 
 	thumb_func_start ScriptCmd_monbg_22
-ScriptCmd_monbg_22: @ 0x080A42E0
+ScriptCmd_monbg_22:
 	push {r4, r5, lr}
 	ldr r0, _080A42F4
 	ldr r2, [r0]
@@ -2238,7 +2238,7 @@ _080A43A0: .4byte sBattleAnimScriptPtr
 	thumb_func_end ScriptCmd_monbg_22
 
 	thumb_func_start ScriptCmd_clearmonbg_23
-ScriptCmd_clearmonbg_23: @ 0x080A43A4
+ScriptCmd_clearmonbg_23:
 	push {r4, r5, r6, lr}
 	ldr r0, _080A43B8
 	ldr r2, [r0]
@@ -2343,12 +2343,12 @@ _080A4442:
 	bx r0
 	.align 2, 0
 _080A446C: .4byte Task_ClearMonBgStatic
-_080A4470: .4byte 0x03005B60
+_080A4470: .4byte gTasks
 _080A4474: .4byte sBattleAnimScriptPtr
 	thumb_func_end ScriptCmd_clearmonbg_23
 
 	thumb_func_start Task_ClearMonBgStatic
-Task_ClearMonBgStatic: @ 0x080A4478
+Task_ClearMonBgStatic:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2382,7 +2382,7 @@ _080A44B6:
 	movs r5, #0
 	b _080A44C2
 	.align 2, 0
-_080A44BC: .4byte 0x03005B60
+_080A44BC: .4byte gTasks
 _080A44C0:
 	movs r5, #1
 _080A44C2:
@@ -2422,11 +2422,11 @@ _080A4506:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A450C: .4byte 0x03005B60
+_080A450C: .4byte gTasks
 	thumb_func_end Task_ClearMonBgStatic
 
 	thumb_func_start ScriptCmd_setalpha
-ScriptCmd_setalpha: @ 0x080A4510
+ScriptCmd_setalpha:
 	push {r4, r5, lr}
 	ldr r2, _080A4544
 	ldr r0, [r2]
@@ -2455,7 +2455,7 @@ _080A4544: .4byte sBattleAnimScriptPtr
 	thumb_func_end ScriptCmd_setalpha
 
 	thumb_func_start ScriptCmd_setbldcnt
-ScriptCmd_setbldcnt: @ 0x080A4548
+ScriptCmd_setbldcnt:
 	push {lr}
 	ldr r3, _080A456C
 	ldr r0, [r3]
@@ -2478,7 +2478,7 @@ _080A456C: .4byte sBattleAnimScriptPtr
 	thumb_func_end ScriptCmd_setbldcnt
 
 	thumb_func_start ScriptCmd_blendoff
-ScriptCmd_blendoff: @ 0x080A4570
+ScriptCmd_blendoff:
 	push {lr}
 	ldr r1, _080A4590
 	ldr r0, [r1]
@@ -2497,7 +2497,7 @@ _080A4590: .4byte sBattleAnimScriptPtr
 	thumb_func_end ScriptCmd_blendoff
 
 	thumb_func_start ScriptCmd_call
-ScriptCmd_call: @ 0x080A4594
+ScriptCmd_call:
 	push {r4, lr}
 	ldr r4, _080A45C0
 	ldr r1, [r4]
@@ -2526,7 +2526,7 @@ _080A45C4: .4byte sBattleAnimScriptRetAddr
 	thumb_func_end ScriptCmd_call
 
 	thumb_func_start ScriptCmd_return
-ScriptCmd_return: @ 0x080A45C8
+ScriptCmd_return:
 	ldr r0, _080A45D4
 	ldr r1, _080A45D8
 	ldr r1, [r1]
@@ -2538,7 +2538,7 @@ _080A45D8: .4byte sBattleAnimScriptRetAddr
 	thumb_func_end ScriptCmd_return
 
 	thumb_func_start ScriptCmd_setarg
-ScriptCmd_setarg: @ 0x080A45DC
+ScriptCmd_setarg:
 	push {r4, r5, lr}
 	ldr r5, _080A4608
 	ldr r1, [r5]
@@ -2566,7 +2566,7 @@ _080A460C: .4byte gBattleAnimArgs
 	thumb_func_end ScriptCmd_setarg
 
 	thumb_func_start ScriptCmd_choosetwoturnanim
-ScriptCmd_choosetwoturnanim: @ 0x080A4610
+ScriptCmd_choosetwoturnanim:
 	push {lr}
 	ldr r3, _080A4648
 	ldr r2, [r3]
@@ -2601,7 +2601,7 @@ _080A464C: .4byte gAnimMoveTurn
 	thumb_func_end ScriptCmd_choosetwoturnanim
 
 	thumb_func_start ScriptCmd_jumpifmoveturn
-ScriptCmd_jumpifmoveturn: @ 0x080A4650
+ScriptCmd_jumpifmoveturn:
 	push {r4, r5, lr}
 	ldr r5, _080A4680
 	ldr r4, [r5]
@@ -2640,7 +2640,7 @@ _080A468C:
 	thumb_func_end ScriptCmd_jumpifmoveturn
 
 	thumb_func_start ScriptCmd_goto
-ScriptCmd_goto: @ 0x080A4694
+ScriptCmd_goto:
 	ldr r3, _080A46B4
 	ldr r0, [r3]
 	adds r2, r0, #1
@@ -2662,7 +2662,7 @@ _080A46B4: .4byte sBattleAnimScriptPtr
 	thumb_func_end ScriptCmd_goto
 
 	thumb_func_start IsContest
-IsContest: @ 0x080A46B8
+IsContest:
 	push {lr}
 	ldr r0, _080A46D0
 	ldr r1, _080A46D4
@@ -2686,7 +2686,7 @@ _080A46DA:
 	thumb_func_end IsContest
 
 	thumb_func_start ScriptCmd_fadetobg
-ScriptCmd_fadetobg: @ 0x080A46E0
+ScriptCmd_fadetobg:
 	push {r4, lr}
 	ldr r1, _080A4714
 	ldr r2, [r1]
@@ -2715,12 +2715,12 @@ ScriptCmd_fadetobg: @ 0x080A46E0
 	.align 2, 0
 _080A4714: .4byte sBattleAnimScriptPtr
 _080A4718: .4byte Task_FadeToBg
-_080A471C: .4byte 0x03005B60
+_080A471C: .4byte gTasks
 _080A4720: .4byte sAnimBackgroundFadeState
 	thumb_func_end ScriptCmd_fadetobg
 
 	thumb_func_start ScriptCmd_fadetobgfromset
-ScriptCmd_fadetobgfromset: @ 0x080A4724
+ScriptCmd_fadetobgfromset:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2754,7 +2754,7 @@ ScriptCmd_fadetobgfromset: @ 0x080A4724
 	.align 2, 0
 _080A4764: .4byte sBattleAnimScriptPtr
 _080A4768: .4byte Task_FadeToBg
-_080A476C: .4byte 0x03005B60
+_080A476C: .4byte gTasks
 _080A4770:
 	ldr r0, _080A478C
 	ldrb r0, [r0]
@@ -2771,7 +2771,7 @@ _080A4770:
 	b _080A47A2
 	.align 2, 0
 _080A478C: .4byte gBattleAnimTarget
-_080A4790: .4byte 0x03005B60
+_080A4790: .4byte gTasks
 _080A4794:
 	ldr r1, _080A47B4
 	lsls r0, r5, #2
@@ -2790,12 +2790,12 @@ _080A47A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A47B4: .4byte 0x03005B60
+_080A47B4: .4byte gTasks
 _080A47B8: .4byte sAnimBackgroundFadeState
 	thumb_func_end ScriptCmd_fadetobgfromset
 
 	thumb_func_start Task_FadeToBg
-Task_FadeToBg: @ 0x080A47BC
+Task_FadeToBg:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2822,7 +2822,7 @@ Task_FadeToBg: @ 0x080A47BC
 	strh r0, [r4, #0x1c]
 	b _080A4884
 	.align 2, 0
-_080A47F0: .4byte 0x03005B60
+_080A47F0: .4byte gTasks
 _080A47F4:
 	ldr r2, _080A4810
 	ldrb r1, [r2, #7]
@@ -2874,7 +2874,7 @@ _080A4836:
 	strh r1, [r0, #0x1c]
 	b _080A4884
 	.align 2, 0
-_080A4858: .4byte 0x03005B60
+_080A4858: .4byte gTasks
 _080A485C:
 	ldrb r1, [r2, #7]
 	movs r0, #0x80
@@ -2905,7 +2905,7 @@ _080A488C: .4byte sAnimBackgroundFadeState
 	thumb_func_end Task_FadeToBg
 
 	thumb_func_start LoadMoveBg
-LoadMoveBg: @ 0x080A4890
+LoadMoveBg:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r7, r0, #0x10
@@ -2957,8 +2957,8 @@ LoadMoveBg: @ 0x080A4890
 	.align 2, 0
 _080A4900: .4byte gBattleAnimBackgroundTable
 _080A4904: .4byte gDecompressionBuffer
-_080A4908: .4byte 0x0600D000
-_080A490C: .4byte 0x040000D4
+_080A4908: .4byte VRAM + 0xD000
+_080A490C: .4byte REG_DMA3
 _080A4910: .4byte 0x84000200
 _080A4914: .4byte VRAM + 0x2000
 _080A4918:
@@ -2988,12 +2988,12 @@ _080A4946:
 	bx r0
 	.align 2, 0
 _080A494C: .4byte gBattleAnimBackgroundTable
-_080A4950: .4byte 0x0600D000
+_080A4950: .4byte VRAM + 0xD000
 _080A4954: .4byte VRAM + 0x8000
 	thumb_func_end LoadMoveBg
 
 	thumb_func_start LoadDefaultBg
-LoadDefaultBg: @ 0x080A4958
+LoadDefaultBg:
 	push {lr}
 	bl IsContest
 	lsls r0, r0, #0x18
@@ -3010,7 +3010,7 @@ _080A496E:
 	thumb_func_end LoadDefaultBg
 
 	thumb_func_start ScriptCmd_restorebg
-ScriptCmd_restorebg: @ 0x080A4974
+ScriptCmd_restorebg:
 	push {lr}
 	ldr r1, _080A49A4
 	ldr r0, [r1]
@@ -3036,13 +3036,13 @@ ScriptCmd_restorebg: @ 0x080A4974
 	.align 2, 0
 _080A49A4: .4byte sBattleAnimScriptPtr
 _080A49A8: .4byte Task_FadeToBg
-_080A49AC: .4byte 0x03005B60
+_080A49AC: .4byte gTasks
 _080A49B0: .4byte 0x0000FFFF
 _080A49B4: .4byte sAnimBackgroundFadeState
 	thumb_func_end ScriptCmd_restorebg
 
 	thumb_func_start ScriptCmd_waitbgfadeout
-ScriptCmd_waitbgfadeout: @ 0x080A49B8
+ScriptCmd_waitbgfadeout:
 	push {lr}
 	ldr r0, _080A49D0
 	ldrb r0, [r0]
@@ -3071,7 +3071,7 @@ _080A49E8: .4byte sAnimFramesToWait
 	thumb_func_end ScriptCmd_waitbgfadeout
 
 	thumb_func_start ScriptCmd_waitforvisualfinish
-ScriptCmd_waitforvisualfinish: @ 0x080A49EC
+ScriptCmd_waitforvisualfinish:
 	push {lr}
 	ldr r0, _080A4A04
 	ldrb r2, [r0]
@@ -3100,7 +3100,7 @@ _080A4A1C: .4byte sAnimFramesToWait
 	thumb_func_end ScriptCmd_waitforvisualfinish
 
 	thumb_func_start ScriptCmd_changebg
-ScriptCmd_changebg: @ 0x080A4A20
+ScriptCmd_changebg:
 	push {r4, lr}
 	ldr r4, _080A4A3C
 	ldr r1, [r4]
@@ -3119,7 +3119,7 @@ _080A4A3C: .4byte sBattleAnimScriptPtr
 	thumb_func_end ScriptCmd_changebg
 
 	thumb_func_start BattleAnimAdjustPanning
-BattleAnimAdjustPanning: @ 0x080A4A40
+BattleAnimAdjustPanning:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3249,7 +3249,7 @@ _080A4B34:
 	thumb_func_end BattleAnimAdjustPanning
 
 	thumb_func_start BattleAnimAdjustPanning2
-BattleAnimAdjustPanning2: @ 0x080A4B40
+BattleAnimAdjustPanning2:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3308,7 +3308,7 @@ _080A4BB0: .4byte gBattleAnimAttacker
 	thumb_func_end BattleAnimAdjustPanning2
 
 	thumb_func_start KeepPanInRange
-KeepPanInRange: @ 0x080A4BB4
+KeepPanInRange:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -3333,7 +3333,7 @@ _080A4BD8: .4byte 0x0000FFC0
 	thumb_func_end KeepPanInRange
 
 	thumb_func_start CalculatePanIncrement
-CalculatePanIncrement: @ 0x080A4BDC
+CalculatePanIncrement:
 	push {lr}
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
@@ -3374,7 +3374,7 @@ _080A4C12:
 	thumb_func_end CalculatePanIncrement
 
 	thumb_func_start ScriptCmd_playsewithpan
-ScriptCmd_playsewithpan: @ 0x080A4C1C
+ScriptCmd_playsewithpan:
 	push {r4, r5, lr}
 	ldr r5, _080A4C50
 	ldr r0, [r5]
@@ -3403,7 +3403,7 @@ _080A4C50: .4byte sBattleAnimScriptPtr
 	thumb_func_end ScriptCmd_playsewithpan
 
 	thumb_func_start ScriptCmd_setpan
-ScriptCmd_setpan: @ 0x080A4C54
+ScriptCmd_setpan:
 	push {r4, lr}
 	ldr r4, _080A4C7C
 	ldr r1, [r4]
@@ -3426,7 +3426,7 @@ _080A4C7C: .4byte sBattleAnimScriptPtr
 	thumb_func_end ScriptCmd_setpan
 
 	thumb_func_start ScriptCmd_panse_1B
-ScriptCmd_panse_1B: @ 0x080A4C80
+ScriptCmd_panse_1B:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3513,12 +3513,12 @@ ScriptCmd_panse_1B: @ 0x080A4C80
 	.align 2, 0
 _080A4D30: .4byte sBattleAnimScriptPtr
 _080A4D34: .4byte Task_PanFromInitialToTarget
-_080A4D38: .4byte 0x03005B60
+_080A4D38: .4byte gTasks
 _080A4D3C: .4byte gAnimSoundTaskCount
 	thumb_func_end ScriptCmd_panse_1B
 
 	thumb_func_start Task_PanFromInitialToTarget
-Task_PanFromInitialToTarget: @ 0x080A4D40
+Task_PanFromInitialToTarget:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3553,7 +3553,7 @@ Task_PanFromInitialToTarget: @ 0x080A4D40
 	lsls r2, r3, #0x10
 	b _080A4DAC
 	.align 2, 0
-_080A4D84: .4byte 0x03005B60
+_080A4D84: .4byte gTasks
 _080A4D88:
 	lsls r1, r6, #0x10
 	lsls r0, r3, #0x10
@@ -3596,7 +3596,7 @@ _080A4DCC: .4byte gAnimSoundTaskCount
 	thumb_func_end Task_PanFromInitialToTarget
 
 	thumb_func_start ScriptCmd_panse_26
-ScriptCmd_panse_26: @ 0x080A4DD0
+ScriptCmd_panse_26:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -3663,12 +3663,12 @@ ScriptCmd_panse_26: @ 0x080A4DD0
 	.align 2, 0
 _080A4E54: .4byte sBattleAnimScriptPtr
 _080A4E58: .4byte Task_PanFromInitialToTarget
-_080A4E5C: .4byte 0x03005B60
+_080A4E5C: .4byte gTasks
 _080A4E60: .4byte gAnimSoundTaskCount
 	thumb_func_end ScriptCmd_panse_26
 
 	thumb_func_start ScriptCmd_panse_27
-ScriptCmd_panse_27: @ 0x080A4E64
+ScriptCmd_panse_27:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3755,12 +3755,12 @@ ScriptCmd_panse_27: @ 0x080A4E64
 	.align 2, 0
 _080A4F14: .4byte sBattleAnimScriptPtr
 _080A4F18: .4byte Task_PanFromInitialToTarget
-_080A4F1C: .4byte 0x03005B60
+_080A4F1C: .4byte gTasks
 _080A4F20: .4byte gAnimSoundTaskCount
 	thumb_func_end ScriptCmd_panse_27
 
 	thumb_func_start ScriptCmd_loopsewithpan
-ScriptCmd_loopsewithpan: @ 0x080A4F24
+ScriptCmd_loopsewithpan:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -3821,12 +3821,12 @@ ScriptCmd_loopsewithpan: @ 0x080A4F24
 	.align 2, 0
 _080A4F9C: .4byte sBattleAnimScriptPtr
 _080A4FA0: .4byte Task_LoopAndPlaySE
-_080A4FA4: .4byte 0x03005B60
+_080A4FA4: .4byte gTasks
 _080A4FA8: .4byte gAnimSoundTaskCount
 	thumb_func_end ScriptCmd_loopsewithpan
 
 	thumb_func_start Task_LoopAndPlaySE
-Task_LoopAndPlaySE: @ 0x080A4FAC
+Task_LoopAndPlaySE:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3869,12 +3869,12 @@ _080A4FFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A5000: .4byte 0x03005B60
+_080A5000: .4byte gTasks
 _080A5004: .4byte gAnimSoundTaskCount
 	thumb_func_end Task_LoopAndPlaySE
 
 	thumb_func_start ScriptCmd_waitplaysewithpan
-ScriptCmd_waitplaysewithpan: @ 0x080A5008
+ScriptCmd_waitplaysewithpan:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3925,12 +3925,12 @@ ScriptCmd_waitplaysewithpan: @ 0x080A5008
 	.align 2, 0
 _080A506C: .4byte sBattleAnimScriptPtr
 _080A5070: .4byte Task_WaitAndPlaySE
-_080A5074: .4byte 0x03005B60
+_080A5074: .4byte gTasks
 _080A5078: .4byte gAnimSoundTaskCount
 	thumb_func_end ScriptCmd_waitplaysewithpan
 
 	thumb_func_start Task_WaitAndPlaySE
-Task_WaitAndPlaySE: @ 0x080A507C
+Task_WaitAndPlaySE:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3960,12 +3960,12 @@ _080A50B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A50B8: .4byte 0x03005B60
+_080A50B8: .4byte gTasks
 _080A50BC: .4byte gAnimSoundTaskCount
 	thumb_func_end Task_WaitAndPlaySE
 
 	thumb_func_start ScriptCmd_createsoundtask
-ScriptCmd_createsoundtask: @ 0x080A50C0
+ScriptCmd_createsoundtask:
 	push {r4, r5, r6, lr}
 	ldr r4, _080A5128
 	ldr r1, [r4]
@@ -4025,7 +4025,7 @@ _080A5130: .4byte gAnimSoundTaskCount
 	thumb_func_end ScriptCmd_createsoundtask
 
 	thumb_func_start ScriptCmd_waitsound
-ScriptCmd_waitsound: @ 0x080A5134
+ScriptCmd_waitsound:
 	push {r4, r5, lr}
 	ldr r0, _080A516C
 	ldrb r5, [r0]
@@ -4088,7 +4088,7 @@ _080A51B4: .4byte sAnimFramesToWait
 	thumb_func_end ScriptCmd_waitsound
 
 	thumb_func_start ScriptCmd_jumpargeq
-ScriptCmd_jumpargeq: @ 0x080A51B8
+ScriptCmd_jumpargeq:
 	push {r4, r5, r6, lr}
 	ldr r5, _080A51F8
 	ldr r4, [r5]
@@ -4134,7 +4134,7 @@ _080A5206:
 	thumb_func_end ScriptCmd_jumpargeq
 
 	thumb_func_start ScriptCmd_jumpifcontest
-ScriptCmd_jumpifcontest: @ 0x080A520C
+ScriptCmd_jumpifcontest:
 	push {r4, lr}
 	ldr r4, _080A523C
 	ldr r0, [r4]
@@ -4170,7 +4170,7 @@ _080A5246:
 	thumb_func_end ScriptCmd_jumpifcontest
 
 	thumb_func_start ScriptCmd_monbgprio_28
-ScriptCmd_monbgprio_28: @ 0x080A524C
+ScriptCmd_monbgprio_28:
 	push {r4, lr}
 	ldr r0, _080A5260
 	ldr r1, [r0]
@@ -4217,7 +4217,7 @@ _080A52A0: .4byte gBattleAnimAttacker
 	thumb_func_end ScriptCmd_monbgprio_28
 
 	thumb_func_start ScriptCmd_monbgprio_29
-ScriptCmd_monbgprio_29: @ 0x080A52A4
+ScriptCmd_monbgprio_29:
 	push {lr}
 	ldr r0, _080A52D0
 	ldr r1, [r0]
@@ -4243,7 +4243,7 @@ _080A52D0: .4byte sBattleAnimScriptPtr
 	thumb_func_end ScriptCmd_monbgprio_29
 
 	thumb_func_start ScriptCmd_monbgprio_2A
-ScriptCmd_monbgprio_2A: @ 0x080A52D4
+ScriptCmd_monbgprio_2A:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _080A5304
 	ldr r0, [r1]
@@ -4300,7 +4300,7 @@ _080A5340:
 	thumb_func_end ScriptCmd_monbgprio_2A
 
 	thumb_func_start ScriptCmd_invisible
-ScriptCmd_invisible: @ 0x080A5348
+ScriptCmd_invisible:
 	push {r4, lr}
 	ldr r4, _080A537C
 	ldr r0, [r4]
@@ -4333,7 +4333,7 @@ _080A5380: .4byte gSprites
 	thumb_func_end ScriptCmd_invisible
 
 	thumb_func_start ScriptCmd_visible
-ScriptCmd_visible: @ 0x080A5384
+ScriptCmd_visible:
 	push {r4, lr}
 	ldr r4, _080A53BC
 	ldr r0, [r4]
@@ -4367,7 +4367,7 @@ _080A53C0: .4byte gSprites
 	thumb_func_end ScriptCmd_visible
 
 	thumb_func_start ScriptCmd_doublebattle_2D
-ScriptCmd_doublebattle_2D: @ 0x080A53C4
+ScriptCmd_doublebattle_2D:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _080A5410
 	ldr r0, [r1]
@@ -4453,7 +4453,7 @@ _080A546E:
 	thumb_func_end ScriptCmd_doublebattle_2D
 
 	thumb_func_start ScriptCmd_doublebattle_2E
-ScriptCmd_doublebattle_2E: @ 0x080A5474
+ScriptCmd_doublebattle_2E:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _080A54C0
 	ldr r0, [r1]
@@ -4526,7 +4526,7 @@ _080A5508: .4byte gSprites
 	thumb_func_end ScriptCmd_doublebattle_2E
 
 	thumb_func_start Cmd_stopsound
-Cmd_stopsound: @ 0x080A550C
+Cmd_stopsound:
 	push {lr}
 	ldr r0, _080A5528
 	bl m4aMPlayStop

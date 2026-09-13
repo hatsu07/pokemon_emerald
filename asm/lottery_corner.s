@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ResetLotteryCorner
-ResetLotteryCorner: @ 0x081773E4
+ResetLotteryCorner:
 	push {r4, lr}
 	bl Random
 	adds r4, r0, #0
@@ -75,7 +75,7 @@ _08177468: .4byte gSpecialVar_Result
 	thumb_func_end RetrieveLotteryNumber
 
 	thumb_func_start PickLotteryCornerTicket
-PickLotteryCornerTicket: @ 0x0817746C
+PickLotteryCornerTicket:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -235,7 +235,7 @@ _0817755E:
 _081775A8: .4byte gSpecialVar_0x8004
 _081775AC: .4byte gPlayerParty
 _081775B0: .4byte gSpecialVar_Result
-_081775B4: .4byte 0x03005AF4
+_081775B4: .4byte gPokemonStoragePtr
 _081775B8: .4byte gSpecialVar_0x8005
 _081775BC: .4byte gLotteryCornerData_085C7A2C
 _081775C0: .4byte gSpecialVar_0x8006
@@ -276,7 +276,7 @@ _081775FA:
 	bx r0
 	.align 2, 0
 _0817760C: .4byte gSpecialVar_0x8006
-_08177610: .4byte 0x03005AF4
+_08177610: .4byte gPokemonStoragePtr
 _08177614: .4byte gStringVar1
 	thumb_func_end PickLotteryCornerTicket
 
@@ -349,7 +349,7 @@ _0817769C: .4byte sOtIdDigit
 	thumb_func_end GetMatchingDigits
 
 	thumb_func_start SetLotteryNumber
-SetLotteryNumber: @ 0x081776A0
+SetLotteryNumber:
 	push {r4, lr}
 	adds r1, r0, #0
 	lsrs r4, r1, #0x10
@@ -369,7 +369,7 @@ _081776C4: .4byte 0x0000404C
 	thumb_func_end SetLotteryNumber
 
 	thumb_func_start GetLotteryNumber
-GetLotteryNumber: @ 0x081776C8
+GetLotteryNumber:
 	push {r4, lr}
 	ldr r0, _081776E8
 	bl VarGet
@@ -389,7 +389,7 @@ _081776EC: .4byte 0x0000404C
 	thumb_func_end GetLotteryNumber
 
 	thumb_func_start SetLotteryNumber16_Unused
-SetLotteryNumber16_Unused: @ 0x081776F0
+SetLotteryNumber16_Unused:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -548,7 +548,7 @@ _08177808:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08177868: .4byte 0x040000D4
+_08177868: .4byte REG_DMA3
 _0817786C: .4byte 0x8100C000
 _08177870: .4byte 0x85000100
 _08177874: .4byte 0x81000200

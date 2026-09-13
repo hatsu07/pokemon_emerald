@@ -97,14 +97,14 @@ _081955F2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08195614: .4byte 0x03005AF0
+_08195614: .4byte gSaveBlock2Ptr
 _08195618: .4byte 0x00000CA9
 _0819561C: .4byte 0x000040CE
 _08195620: .4byte 0x00000CA8
 _08195624: .4byte 0x00000CDC
 _08195628: .4byte gBattlePalaceWinStreakFlags
 _0819562C: .4byte 0x00000DC8
-_08195630: .4byte 0x03005AEC
+_08195630: .4byte gSaveBlock1Ptr
 _08195634: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitPalaceChallenge
 
@@ -132,7 +132,7 @@ GetPalaceData:
 	beq _0819567A
 	b _081956D0
 	.align 2, 0
-_08195664: .4byte 0x03005AF0
+_08195664: .4byte gSaveBlock2Ptr
 _08195668: .4byte 0x00000CA9
 _0819566C: .4byte 0x000040CE
 _08195670: .4byte gSpecialVar_0x8005
@@ -194,7 +194,7 @@ _081956E0: .4byte gBattlePalaceWinStreakFlags
 	thumb_func_end GetPalaceData
 
 	thumb_func_start SetPalaceData
-SetPalaceData: @ 0x081956E4
+SetPalaceData:
 	push {r4, r5, r6, lr}
 	ldr r6, _08195710
 	ldr r0, [r6]
@@ -217,7 +217,7 @@ SetPalaceData: @ 0x081956E4
 	beq _08195726
 	b _081957A0
 	.align 2, 0
-_08195710: .4byte 0x03005AF0
+_08195710: .4byte gSaveBlock2Ptr
 _08195714: .4byte 0x00000CA9
 _08195718: .4byte 0x000040CE
 _0819571C: .4byte gSpecialVar_0x8005
@@ -296,7 +296,7 @@ _081957AC: .4byte gBattlePalaceWinStreakMasks
 	thumb_func_end SetPalaceData
 
 	thumb_func_start GetPalaceCommentId
-GetPalaceCommentId: @ 0x081957B0
+GetPalaceCommentId:
 	push {r4, lr}
 	ldr r0, _081957EC
 	bl VarGet
@@ -326,7 +326,7 @@ GetPalaceCommentId: @ 0x081957B0
 	b _08195816
 	.align 2, 0
 _081957EC: .4byte 0x000040CE
-_081957F0: .4byte 0x03005AF0
+_081957F0: .4byte gSaveBlock2Ptr
 _081957F4: .4byte 0x00000CA9
 _081957F8: .4byte 0x00000DC8
 _081957FC: .4byte gSpecialVar_Result
@@ -401,7 +401,7 @@ _08195878: .4byte gFacilityTrainers
 	thumb_func_end BufferOpponentIntroSpeech
 
 	thumb_func_start IncrementPalaceStreak
-IncrementPalaceStreak: @ 0x0819587C
+IncrementPalaceStreak:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _081958D0
 	ldr r0, [r4]
@@ -446,7 +446,7 @@ _081958CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081958D0: .4byte 0x03005AF0
+_081958D0: .4byte gSaveBlock2Ptr
 _081958D4: .4byte 0x00000CA9
 _081958D8: .4byte 0x000040CE
 _081958DC: .4byte 0x00000DC8
@@ -454,7 +454,7 @@ _081958E0: .4byte 0x0000270E
 	thumb_func_end IncrementPalaceStreak
 
 	thumb_func_start SavePalaceChallenge
-SavePalaceChallenge: @ 0x081958E4
+SavePalaceChallenge:
 	push {r4, lr}
 	ldr r4, _08195918
 	ldr r0, [r4]
@@ -479,7 +479,7 @@ SavePalaceChallenge: @ 0x081958E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08195918: .4byte 0x03005AF0
+_08195918: .4byte gSaveBlock2Ptr
 _0819591C: .4byte gSpecialVar_0x8005
 _08195920: .4byte 0x00000CA8
 _08195924: .4byte 0x00000CA9
@@ -522,7 +522,7 @@ SetRandomPalacePrize:
 	b _081959A6
 	.align 2, 0
 _08195970: .4byte 0x000040CE
-_08195974: .4byte 0x03005AF0
+_08195974: .4byte gSaveBlock2Ptr
 _08195978: .4byte 0x00000CA9
 _0819597C: .4byte 0x00000DC8
 _08195980: .4byte gBattlePalaceHeldItemPrizes
@@ -552,7 +552,7 @@ _081959B4: .4byte 0x00000DC6
 	thumb_func_end SetRandomPalacePrize
 
 	thumb_func_start GivePalacePrize
-GivePalacePrize: @ 0x081959B8
+GivePalacePrize:
 	push {r4, r5, lr}
 	ldr r4, _081959F0
 	ldr r0, [r4]
@@ -580,7 +580,7 @@ GivePalacePrize: @ 0x081959B8
 	strh r5, [r0]
 	b _08195A06
 	.align 2, 0
-_081959F0: .4byte 0x03005AF0
+_081959F0: .4byte gSaveBlock2Ptr
 _081959F4: .4byte 0x00000DC6
 _081959F8: .4byte gStringVar1
 _081959FC: .4byte gSpecialVar_Result

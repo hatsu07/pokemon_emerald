@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start GetBoxMonNick
-GetBoxMonNick: @ 0x0806F4B0
+GetBoxMonNick:
 	push {r4, lr}
 	sub sp, #0x14
 	adds r4, r1, #0
@@ -22,7 +22,7 @@ GetBoxMonNick: @ 0x0806F4B0
 	thumb_func_end GetBoxMonNick
 
 	thumb_func_start GetMonNick
-GetMonNick: @ 0x0806F4D0
+GetMonNick:
 	push {r4, lr}
 	sub sp, #0x14
 	adds r4, r1, #0
@@ -40,7 +40,7 @@ GetMonNick: @ 0x0806F4D0
 	thumb_func_end GetMonNick
 
 	thumb_func_start CountPokemonInDaycare
-CountPokemonInDaycare: @ 0x0806F4F0
+CountPokemonInDaycare:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r5, #0
@@ -69,7 +69,7 @@ _0806F50E:
 	thumb_func_end CountPokemonInDaycare
 
 	thumb_func_start InitDaycareMailRecordMixing
-InitDaycareMailRecordMixing: @ 0x0806F520
+InitDaycareMailRecordMixing:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -128,7 +128,7 @@ _0806F56E:
 	thumb_func_end InitDaycareMailRecordMixing
 
 	thumb_func_start Daycare_FindEmptySpot
-Daycare_FindEmptySpot: @ 0x0806F58C
+Daycare_FindEmptySpot:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -158,7 +158,7 @@ _0806F5B6:
 	thumb_func_end Daycare_FindEmptySpot
 
 	thumb_func_start StorePokemonInDaycare
-StorePokemonInDaycare: @ 0x0806F5BC
+StorePokemonInDaycare:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -217,13 +217,13 @@ _0806F614:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806F640: .4byte 0x03005AF0
-_0806F644: .4byte 0x03005AEC
+_0806F640: .4byte gSaveBlock2Ptr
+_0806F644: .4byte gSaveBlock1Ptr
 _0806F648: .4byte 0x00002BE0
 	thumb_func_end StorePokemonInDaycare
 
 	thumb_func_start StorePokemonInEmptyDaycareSlot
-StorePokemonInEmptyDaycareSlot: @ 0x0806F64C
+StorePokemonInEmptyDaycareSlot:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -243,7 +243,7 @@ StorePokemonInEmptyDaycareSlot: @ 0x0806F64C
 	thumb_func_end StorePokemonInEmptyDaycareSlot
 
 	thumb_func_start StoreSelectedPokemonInDaycare
-StoreSelectedPokemonInDaycare: @ 0x0806F670
+StoreSelectedPokemonInDaycare:
 	push {lr}
 	bl GetCursorSelectionMonId
 	lsls r0, r0, #0x18
@@ -261,12 +261,12 @@ StoreSelectedPokemonInDaycare: @ 0x0806F670
 	bx r0
 	.align 2, 0
 _0806F694: .4byte gPlayerParty
-_0806F698: .4byte 0x03005AEC
+_0806F698: .4byte gSaveBlock1Ptr
 _0806F69C: .4byte 0x3030
 	thumb_func_end StoreSelectedPokemonInDaycare
 
 	thumb_func_start ShiftDaycareSlots
-ShiftDaycareSlots: @ 0x0806F6A0
+ShiftDaycareSlots:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -311,7 +311,7 @@ _0806F6F6:
 	thumb_func_end ShiftDaycareSlots
 
 	thumb_func_start ApplyDaycareExperience
-ApplyDaycareExperience: @ 0x0806F6FC
+ApplyDaycareExperience:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -356,7 +356,7 @@ _0806F74C: .4byte gMoveToLearn
 	thumb_func_end ApplyDaycareExperience
 
 	thumb_func_start TakeSelectedPokemonFromDaycare
-TakeSelectedPokemonFromDaycare: @ 0x0806F750
+TakeSelectedPokemonFromDaycare:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x68
 	adds r5, r0, #0
@@ -430,7 +430,7 @@ _0806F7F0: .4byte gPlayerParty
 	thumb_func_end TakeSelectedPokemonFromDaycare
 
 	thumb_func_start TakeSelectedPokemonMonFromDaycareShiftSlots
-TakeSelectedPokemonMonFromDaycareShiftSlots: @ 0x0806F7F4
+TakeSelectedPokemonMonFromDaycareShiftSlots:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x18
@@ -452,7 +452,7 @@ TakeSelectedPokemonMonFromDaycareShiftSlots: @ 0x0806F7F4
 	thumb_func_end TakeSelectedPokemonMonFromDaycareShiftSlots
 
 	thumb_func_start TakePokemonFromDaycare
-TakePokemonFromDaycare: @ 0x0806F81C
+TakePokemonFromDaycare:
 	push {lr}
 	ldr r0, _0806F838
 	ldr r0, [r0]
@@ -466,13 +466,13 @@ TakePokemonFromDaycare: @ 0x0806F81C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806F838: .4byte 0x03005AEC
+_0806F838: .4byte gSaveBlock1Ptr
 _0806F83C: .4byte 0x3030
 _0806F840: .4byte gSpecialVar_0x8004
 	thumb_func_end TakePokemonFromDaycare
 
 	thumb_func_start GetLevelAfterDaycareSteps
-GetLevelAfterDaycareSteps: @ 0x0806F844
+GetLevelAfterDaycareSteps:
 	push {r4, r5, lr}
 	sub sp, #0x54
 	adds r4, r0, #0
@@ -502,7 +502,7 @@ GetLevelAfterDaycareSteps: @ 0x0806F844
 	thumb_func_end GetLevelAfterDaycareSteps
 
 	thumb_func_start GetNumLevelsGainedFromSteps
-GetNumLevelsGainedFromSteps: @ 0x0806F880
+GetNumLevelsGainedFromSteps:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl GetLevelFromBoxMonExp
@@ -526,7 +526,7 @@ GetNumLevelsGainedFromSteps: @ 0x0806F880
 	thumb_func_end GetNumLevelsGainedFromSteps
 
 	thumb_func_start GetNumLevelsGainedForDaycareMon
-GetNumLevelsGainedForDaycareMon: @ 0x0806F8AC
+GetNumLevelsGainedForDaycareMon:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl GetNumLevelsGainedFromSteps
@@ -551,7 +551,7 @@ _0806F8DC: .4byte gStringVar1
 	thumb_func_end GetNumLevelsGainedForDaycareMon
 
 	thumb_func_start GetDaycareCostForSelectedMon
-GetDaycareCostForSelectedMon: @ 0x0806F8E0
+GetDaycareCostForSelectedMon:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl GetNumLevelsGainedFromSteps
@@ -579,7 +579,7 @@ _0806F914: .4byte gStringVar2
 	thumb_func_end GetDaycareCostForSelectedMon
 
 	thumb_func_start GetDaycareCostForMon
-GetDaycareCostForMon: @ 0x0806F918
+GetDaycareCostForMon:
 	push {lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -594,7 +594,7 @@ GetDaycareCostForMon: @ 0x0806F918
 	thumb_func_end GetDaycareCostForMon
 
 	thumb_func_start GetDaycareCost
-GetDaycareCost: @ 0x0806F930
+GetDaycareCost:
 	push {lr}
 	ldr r0, _0806F94C
 	ldr r0, [r0]
@@ -608,14 +608,14 @@ GetDaycareCost: @ 0x0806F930
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806F94C: .4byte 0x03005AEC
+_0806F94C: .4byte gSaveBlock1Ptr
 _0806F950: .4byte 0x3030
 _0806F954: .4byte gSpecialVar_0x8004
 _0806F958: .4byte gSpecialVar_0x8005
 	thumb_func_end GetDaycareCost
 
 	thumb_func_start Debug_AddDaycareSteps
-Debug_AddDaycareSteps: @ 0x0806F95C
+Debug_AddDaycareSteps:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	ldr r1, _0806F97C
@@ -632,13 +632,13 @@ Debug_AddDaycareSteps: @ 0x0806F95C
 	str r1, [r2]
 	bx lr
 	.align 2, 0
-_0806F97C: .4byte 0x03005AEC
+_0806F97C: .4byte gSaveBlock1Ptr
 _0806F980: .4byte 0x000030B8
 _0806F984: .4byte 0x3144
 	thumb_func_end Debug_AddDaycareSteps
 
 	thumb_func_start GetNumLevelsGainedFromDaycare
-GetNumLevelsGainedFromDaycare: @ 0x0806F988
+GetNumLevelsGainedFromDaycare:
 	push {r4, r5, r6, lr}
 	ldr r6, _0806F9AC
 	ldr r5, _0806F9B0
@@ -657,7 +657,7 @@ GetNumLevelsGainedFromDaycare: @ 0x0806F988
 	movs r0, #0
 	b _0806F9CE
 	.align 2, 0
-_0806F9AC: .4byte 0x03005AEC
+_0806F9AC: .4byte gSaveBlock1Ptr
 _0806F9B0: .4byte gSpecialVar_0x8004
 _0806F9B4: .4byte 0x3030
 _0806F9B8:
@@ -680,7 +680,7 @@ _0806F9D4: .4byte 0x3030
 	thumb_func_end GetNumLevelsGainedFromDaycare
 
 	thumb_func_start ClearDaycareMonMail
-ClearDaycareMonMail: @ 0x0806F9D8
+ClearDaycareMonMail:
 	push {lr}
 	movs r3, #0
 	movs r2, #7
@@ -709,7 +709,7 @@ _0806F9F6:
 	thumb_func_end ClearDaycareMonMail
 
 	thumb_func_start ClearDaycareMon
-ClearDaycareMon: @ 0x0806FA08
+ClearDaycareMon:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ZeroBoxMonData
@@ -727,7 +727,7 @@ ClearDaycareMon: @ 0x0806FA08
 	thumb_func_end ClearDaycareMon
 
 	thumb_func_start ClearAllDaycareData
-ClearAllDaycareData: @ 0x0806FA28
+ClearAllDaycareData:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -757,7 +757,7 @@ _0806FA30:
 	thumb_func_end ClearAllDaycareData
 
 	thumb_func_start GetEggSpecies
-GetEggSpecies: @ 0x0806FA5C
+GetEggSpecies:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -830,7 +830,7 @@ _0806FAD8: .4byte 0x0000019B
 	thumb_func_end GetEggSpecies
 
 	thumb_func_start GetSlotToInheritNature
-GetSlotToInheritNature: @ 0x0806FADC
+GetSlotToInheritNature:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -909,7 +909,7 @@ _0806FB62:
 	thumb_func_end GetSlotToInheritNature
 
 	thumb_func_start _TriggerPendingDaycareEgg
-_TriggerPendingDaycareEgg: @ 0x0806FB6C
+_TriggerPendingDaycareEgg:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r6, #0
@@ -987,7 +987,7 @@ _0806FC04:
 	thumb_func_end _TriggerPendingDaycareEgg
 
 	thumb_func_start _TriggerPendingDaycareMaleEgg
-_TriggerPendingDaycareMaleEgg: @ 0x0806FC10
+_TriggerPendingDaycareMaleEgg:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Random
@@ -1009,7 +1009,7 @@ _TriggerPendingDaycareMaleEgg: @ 0x0806FC10
 	thumb_func_end _TriggerPendingDaycareMaleEgg
 
 	thumb_func_start TriggerPendingDaycareEgg
-TriggerPendingDaycareEgg: @ 0x0806FC38
+TriggerPendingDaycareEgg:
 	push {lr}
 	ldr r0, _0806FC4C
 	ldr r0, [r0]
@@ -1019,12 +1019,12 @@ TriggerPendingDaycareEgg: @ 0x0806FC38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806FC4C: .4byte 0x03005AEC
+_0806FC4C: .4byte gSaveBlock1Ptr
 _0806FC50: .4byte 0x3030
 	thumb_func_end TriggerPendingDaycareEgg
 
 	thumb_func_start TriggerPendingDaycareMaleEgg
-TriggerPendingDaycareMaleEgg: @ 0x0806FC54
+TriggerPendingDaycareMaleEgg:
 	push {lr}
 	ldr r0, _0806FC68
 	ldr r0, [r0]
@@ -1034,12 +1034,12 @@ TriggerPendingDaycareMaleEgg: @ 0x0806FC54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806FC68: .4byte 0x03005AEC
+_0806FC68: .4byte gSaveBlock1Ptr
 _0806FC6C: .4byte 0x3030
 	thumb_func_end TriggerPendingDaycareMaleEgg
 
 	thumb_func_start RemoveIVIndexFromList
-RemoveIVIndexFromList: @ 0x0806FC70
+RemoveIVIndexFromList:
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1082,7 +1082,7 @@ _0806FCA8:
 	thumb_func_end RemoveIVIndexFromList
 
 	thumb_func_start InheritIVs
-InheritIVs: @ 0x0806FCB8
+InheritIVs:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1259,7 +1259,7 @@ _0806FE06:
 	thumb_func_end InheritIVs
 
 	thumb_func_start GetEggMoves
-GetEggMoves: @ 0x0806FE20
+GetEggMoves:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1347,7 +1347,7 @@ _0806FEC4: .4byte 0x00004E20
 	thumb_func_end GetEggMoves
 
 	thumb_func_start BuildEggMoveset
-BuildEggMoveset: @ 0x0806FEC8
+BuildEggMoveset:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1711,12 +1711,12 @@ RejectEggFromDayCare:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08070194: .4byte 0x03005AEC
+_08070194: .4byte gSaveBlock1Ptr
 _08070198: .4byte 0x3030
 	thumb_func_end RejectEggFromDayCare
 
 	thumb_func_start AlterEggSpeciesWithIncenseItem
-AlterEggSpeciesWithIncenseItem: @ 0x0807019C
+AlterEggSpeciesWithIncenseItem:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1769,7 +1769,7 @@ _080701F6:
 	thumb_func_end AlterEggSpeciesWithIncenseItem
 
 	thumb_func_start GiveVoltTackleIfLightBall
-GiveVoltTackleIfLightBall: @ 0x080701FC
+GiveVoltTackleIfLightBall:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -1985,7 +1985,7 @@ _080703A8: .4byte gPlayerParty
 	thumb_func_end _GiveEggFromDaycare
 
 	thumb_func_start CreateEgg
-CreateEgg: @ 0x080703AC
+CreateEgg:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2061,7 +2061,7 @@ _08070448: .4byte gSpeciesInfoEggCyclesFieldBase
 	thumb_func_end CreateEgg
 
 	thumb_func_start SetInitialEggData
-SetInitialEggData: @ 0x0807044C
+SetInitialEggData:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -2124,7 +2124,7 @@ _080704CC: .4byte gSpeciesInfoEggCyclesFieldBase
 	thumb_func_end SetInitialEggData
 
 	thumb_func_start GiveEggFromDaycare
-GiveEggFromDaycare: @ 0x080704D0
+GiveEggFromDaycare:
 	push {lr}
 	ldr r0, _080704E4
 	ldr r0, [r0]
@@ -2134,12 +2134,12 @@ GiveEggFromDaycare: @ 0x080704D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080704E4: .4byte 0x03005AEC
+_080704E4: .4byte gSaveBlock1Ptr
 _080704E8: .4byte 0x3030
 	thumb_func_end GiveEggFromDaycare
 
 	thumb_func_start _DoEggActions_CheckHatch
-_DoEggActions_CheckHatch: @ 0x080704EC
+_DoEggActions_CheckHatch:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -2274,7 +2274,7 @@ _080705F4: .4byte gPlayerPartyCount
 	thumb_func_end _DoEggActions_CheckHatch
 
 	thumb_func_start ShouldEggHatch
-ShouldEggHatch: @ 0x080705F8
+ShouldEggHatch:
 	push {lr}
 	ldr r0, _08070610
 	ldr r0, [r0]
@@ -2286,7 +2286,7 @@ ShouldEggHatch: @ 0x080705F8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08070610: .4byte 0x03005AEC
+_08070610: .4byte gSaveBlock1Ptr
 _08070614: .4byte 0x3030
 	thumb_func_end ShouldEggHatch
 
@@ -2306,7 +2306,7 @@ _08070628:
 	thumb_func_end IsEggPending
 
 	thumb_func_start _GetDaycareMonNicknames
-_GetDaycareMonNicknames: @ 0x0807062C
+_GetDaycareMonNicknames:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -2375,7 +2375,7 @@ _080706B8: .4byte gStringVar1
 	thumb_func_end GetSelectedMonNickAndSpecies
 
 	thumb_func_start GetDaycareMonNicknames
-GetDaycareMonNicknames: @ 0x080706BC
+GetDaycareMonNicknames:
 	push {lr}
 	ldr r0, _080706D0
 	ldr r0, [r0]
@@ -2385,12 +2385,12 @@ GetDaycareMonNicknames: @ 0x080706BC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080706D0: .4byte 0x03005AEC
+_080706D0: .4byte gSaveBlock1Ptr
 _080706D4: .4byte 0x3030
 	thumb_func_end GetDaycareMonNicknames
 
 	thumb_func_start GetDaycareState
-GetDaycareState: @ 0x080706D8
+GetDaycareState:
 	push {r4, lr}
 	ldr r4, _080706F0
 	ldr r0, [r4]
@@ -2403,7 +2403,7 @@ GetDaycareState: @ 0x080706D8
 	movs r0, #1
 	b _0807071A
 	.align 2, 0
-_080706F0: .4byte 0x03005AEC
+_080706F0: .4byte gSaveBlock1Ptr
 _080706F4: .4byte 0x3030
 _080706F8:
 	ldr r0, [r4]
@@ -2445,7 +2445,7 @@ _08070738:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0807073C: .4byte 0x03005AEC
+_0807073C: .4byte gSaveBlock1Ptr
 _08070740: .4byte 0x3030
 	thumb_func_end GetDaycarePokemonCount
 
@@ -2646,12 +2646,12 @@ GetDaycareCompatibilityScoreFromSave:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080708AC: .4byte 0x03005AEC
+_080708AC: .4byte gSaveBlock1Ptr
 _080708B0: .4byte 0x3030
 	thumb_func_end GetDaycareCompatibilityScoreFromSave
 
 	thumb_func_start SetDaycareCompatibilityString
-SetDaycareCompatibilityString: @ 0x080708B4
+SetDaycareCompatibilityString:
 	push {lr}
 	bl GetDaycareCompatibilityScoreFromSave
 	lsls r0, r0, #0x18
@@ -2688,7 +2688,7 @@ _080708F0: .4byte sCompatibilityMessages
 	thumb_func_end SetDaycareCompatibilityString
 
 	thumb_func_start NameHasGenderSymbol
-NameHasGenderSymbol: @ 0x080708F4
+NameHasGenderSymbol:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2804,7 +2804,7 @@ _080709BC: .4byte gText_GenderlessSymbol
 	thumb_func_end AppendGenderSymbol
 
 	thumb_func_start AppendMonGenderSymbol
-AppendMonGenderSymbol: @ 0x080709C0
+AppendMonGenderSymbol:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -2820,7 +2820,7 @@ AppendMonGenderSymbol: @ 0x080709C0
 	thumb_func_end AppendMonGenderSymbol
 
 	thumb_func_start GetDaycareLevelMenuText
-GetDaycareLevelMenuText: @ 0x080709DC
+GetDaycareLevelMenuText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2883,7 +2883,7 @@ _08070A5C: .4byte gText_DaycareLevelMenuCancel
 	thumb_func_end GetDaycareLevelMenuText
 
 	thumb_func_start GetDaycareLevelMenuLevelText
-GetDaycareLevelMenuLevelText: @ 0x08070A60
+GetDaycareLevelMenuLevelText:
 	push {r4, r5, r6, lr}
 	sub sp, #0x14
 	adds r6, r0, #0
@@ -2932,7 +2932,7 @@ _08070AC0: .4byte gDaycareData_082FC0F8
 	thumb_func_end GetDaycareLevelMenuLevelText
 
 	thumb_func_start DaycareAddTextPrinter
-DaycareAddTextPrinter: @ 0x08070AC4
+DaycareAddTextPrinter:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	str r1, [sp]
@@ -2989,11 +2989,11 @@ DaycareAddTextPrinter: @ 0x08070AC4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08070B34: .4byte 0x030030B4
+_08070B34: .4byte gTextFlags
 	thumb_func_end DaycareAddTextPrinter
 
 	thumb_func_start DaycarePrintMonNick
-DaycarePrintMonNick: @ 0x08070B38
+DaycarePrintMonNick:
 	push {r4, r5, r6, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -3024,7 +3024,7 @@ DaycarePrintMonNick: @ 0x08070B38
 	thumb_func_end DaycarePrintMonNick
 
 	thumb_func_start DaycarePrintMonLvl
-DaycarePrintMonLvl: @ 0x08070B74
+DaycarePrintMonLvl:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3073,7 +3073,7 @@ _08070BD4: .4byte gText_Lv
 	thumb_func_end DaycarePrintMonLvl
 
 	thumb_func_start DaycarePrintMonInfo
-DaycarePrintMonInfo: @ 0x08070BD8
+DaycarePrintMonInfo:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3107,12 +3107,12 @@ _08070C10:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08070C1C: .4byte 0x03005AEC
+_08070C1C: .4byte gSaveBlock1Ptr
 _08070C20: .4byte 0x3030
 	thumb_func_end DaycarePrintMonInfo
 
 	thumb_func_start Task_HandleDaycareLevelMenuInput
-Task_HandleDaycareLevelMenuInput: @ 0x08070C24
+Task_HandleDaycareLevelMenuInput:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3137,7 +3137,7 @@ Task_HandleDaycareLevelMenuInput: @ 0x08070C24
 	beq _08070C68
 	b _08070C6E
 	.align 2, 0
-_08070C54: .4byte 0x03005B60
+_08070C54: .4byte gTasks
 _08070C58: .4byte gMain
 _08070C5C:
 	ldr r0, _08070C64
@@ -3170,7 +3170,7 @@ _08070C6E:
 	b _08070CD4
 	.align 2, 0
 _08070C9C: .4byte gSpecialVar_Result
-_08070CA0: .4byte 0x03005B60
+_08070CA0: .4byte gTasks
 _08070CA4:
 	movs r1, #2
 	adds r0, r1, #0
@@ -3200,7 +3200,7 @@ _08070CDC: .4byte gSpecialVar_Result
 	thumb_func_end Task_HandleDaycareLevelMenuInput
 
 	thumb_func_start ShowDaycareLevelMenu
-ShowDaycareLevelMenu: @ 0x08070CE0
+ShowDaycareLevelMenu:
 	push {r4, r5, lr}
 	sub sp, #0x18
 	ldr r0, _08070D40
@@ -3248,11 +3248,11 @@ ShowDaycareLevelMenu: @ 0x08070CE0
 _08070D40: .4byte sDaycareLevelMenuWindowTemplate
 _08070D44: .4byte sDaycareListMenuLevelTemplate
 _08070D48: .4byte Task_HandleDaycareLevelMenuInput
-_08070D4C: .4byte 0x03005B60
+_08070D4C: .4byte gTasks
 	thumb_func_end ShowDaycareLevelMenu
 
 	thumb_func_start ChooseSendDaycareMon
-ChooseSendDaycareMon: @ 0x08070D50
+ChooseSendDaycareMon:
 	push {lr}
 	bl ChooseMonForDaycare
 	ldr r1, _08070D60

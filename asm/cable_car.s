@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CableCarTask1
-CableCarTask1: @ 0x0814FC4C
+CableCarTask1:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -28,7 +28,7 @@ _0814FC74: .4byte CableCarMainCallback_Setup
 	thumb_func_end CableCarTask1
 
 	thumb_func_start CableCar
-CableCar: @ 0x0814FC78
+CableCar:
 	push {lr}
 	sub sp, #4
 	bl ScriptContext2_Enable
@@ -50,7 +50,7 @@ _0814FCA0: .4byte CableCarTask1
 	thumb_func_end CableCar
 
 	thumb_func_start CableCarMainCallback_Setup
-CableCarMainCallback_Setup: @ 0x0814FCA4
+CableCarMainCallback_Setup:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -166,7 +166,7 @@ _0814FD2A:
 	adds r0, #1
 	b _08150200
 	.align 2, 0
-_0814FDA0: .4byte 0x040000D4
+_0814FDA0: .4byte REG_DMA3
 _0814FDA4: .4byte 0x81000800
 _0814FDA8: .4byte sMathUtilWork
 _0814FDAC: .4byte 0x4110
@@ -849,14 +849,14 @@ _081503A0: .4byte 0x4108
 _081503A4: .4byte 0x0000410C
 _081503A8: .4byte 0x4104
 _081503AC: .4byte 0x000040FC
-_081503B0: .4byte 0x040000D4
+_081503B0: .4byte REG_DMA3
 _081503B4: .4byte 0x81000800
-_081503B8: .4byte 0x03005B0C
+_081503B8: .4byte gFieldCallback
 _081503BC: .4byte CB2_LoadMap
 	thumb_func_end CleanupCableCar
 
 	thumb_func_start Task_CableCar
-Task_CableCar: @ 0x081503C0
+Task_CableCar:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1048,7 +1048,7 @@ _08150528: .4byte CleanupCableCar
 	thumb_func_end Task_CableCar
 
 	thumb_func_start Task_AnimateBgGoingUp
-Task_AnimateBgGoingUp: @ 0x0815052C
+Task_AnimateBgGoingUp:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r6, _08150580
@@ -1393,7 +1393,7 @@ _081507D8: .4byte 0x000006FC
 	thumb_func_end Task_AnimateBgGoingDown
 
 	thumb_func_start CableCarVblankCallback
-CableCarVblankCallback: @ 0x081507DC
+CableCarVblankCallback:
 	push {r4, lr}
 	movs r0, #0
 	bl CopyBgTilemapBufferToVram
@@ -1674,7 +1674,7 @@ _08150A3C:
 	thumb_func_end SpriteCB_Player
 
 	thumb_func_start SpriteCB_HikerGoingUp
-SpriteCB_HikerGoingUp: @ 0x08150A44
+SpriteCB_HikerGoingUp:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0x2e
@@ -1753,7 +1753,7 @@ _08150ACA:
 	thumb_func_end SpriteCB_HikerGoingUp
 
 	thumb_func_start SpriteCB_HikerGoingDown
-SpriteCB_HikerGoingDown: @ 0x08150AD0
+SpriteCB_HikerGoingDown:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0x2e
@@ -1822,7 +1822,7 @@ _08150B44:
 	thumb_func_end SpriteCB_HikerGoingDown
 
 	thumb_func_start SetBgRegs
-SetBgRegs: @ 0x08150B48
+SetBgRegs:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2009,7 +2009,7 @@ _08150D00: .4byte sMathUtilWork
 	thumb_func_end SetBgRegs
 
 	thumb_func_start LoadCableCarSprites
-LoadCableCarSprites: @ 0x08150D04
+LoadCableCarSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2148,7 +2148,7 @@ _08150E20: .4byte gCableCarData_085AC9F2
 _08150E24: .4byte gCableCarData_085AC9FA
 _08150E28: .4byte gCableCarData_085AC9FA + 0x6
 _08150E2C: .4byte gSpecialVar_0x8004
-_08150E30: .4byte 0x03005AF0
+_08150E30: .4byte gSaveBlock2Ptr
 _08150E34: .4byte SpriteCB_Player
 _08150E38: .4byte gSprites
 _08150E3C: .4byte gCableCarData_085AC9A4
@@ -2360,7 +2360,7 @@ _08150F1A:
 	.align 2, 0
 _08150FE4: .4byte sMathUtilWork
 _08150FE8: .4byte 0x000040FC
-_08150FEC: .4byte 0x03005AF0
+_08150FEC: .4byte gSaveBlock2Ptr
 _08150FF0: .4byte SpriteCB_Player
 _08150FF4: .4byte gSprites
 _08150FF8: .4byte gCableCarData_085AC9A4
@@ -2627,7 +2627,7 @@ _081511EC: .4byte sMathUtilWork
 	thumb_func_end AnimateGroundGoingDown
 
 	thumb_func_start DrawNextGroundSegmentGoingUp
-DrawNextGroundSegmentGoingUp: @ 0x081511F0
+DrawNextGroundSegmentGoingUp:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

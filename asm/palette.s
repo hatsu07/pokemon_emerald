@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start LoadCompressedPalette
-LoadCompressedPalette: @ 0x080A11BC
+LoadCompressedPalette:
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -37,7 +37,7 @@ _080A11FC: .4byte gPlttBufferFaded
 	thumb_func_end LoadCompressedPalette
 
 	thumb_func_start LoadPalette
-LoadPalette: @ 0x080A1200
+LoadPalette:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -65,7 +65,7 @@ _080A1234: .4byte gPlttBufferFaded
 	thumb_func_end LoadPalette
 
 	thumb_func_start FillPalette
-FillPalette: @ 0x080A1238
+FillPalette:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -105,7 +105,7 @@ _080A1284: .4byte gPlttBufferFaded
 	thumb_func_end FillPalette
 
 	thumb_func_start TransferPlttBuffer
-TransferPlttBuffer: @ 0x080A1288
+TransferPlttBuffer:
 	push {r4, r5, lr}
 	ldr r4, _080A12D0
 	ldrb r1, [r4, #8]
@@ -145,13 +145,13 @@ _080A12CA:
 	.align 2, 0
 _080A12D0: .4byte gPaletteFade
 _080A12D4: .4byte gPlttBufferFaded
-_080A12D8: .4byte 0x040000D4
+_080A12D8: .4byte REG_DMA3
 _080A12DC: .4byte 0x80000200
 _080A12E0: .4byte sPlttBufferTransferPending
 	thumb_func_end TransferPlttBuffer
 
 	thumb_func_start UpdatePaletteFade
-UpdatePaletteFade: @ 0x080A12E4
+UpdatePaletteFade:
 	push {lr}
 	ldr r0, _080A12F4
 	ldr r0, [r0]
@@ -198,7 +198,7 @@ _080A1338: .4byte gPaletteFade
 	thumb_func_end UpdatePaletteFade
 
 	thumb_func_start ResetPaletteFade
-ResetPaletteFade: @ 0x080A133C
+ResetPaletteFade:
 	push {r4, lr}
 	movs r4, #0
 _080A1340:
@@ -217,7 +217,7 @@ _080A1340:
 	thumb_func_end ResetPaletteFade
 
 	thumb_func_start ReadPlttIntoBuffers
-ReadPlttIntoBuffers: @ 0x080A135C
+ReadPlttIntoBuffers:
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0xa0
 	lsls r0, r0, #0x13
@@ -251,7 +251,7 @@ _080A1398: .4byte 0x000001FF
 	thumb_func_end ReadPlttIntoBuffers
 
 	thumb_func_start BeginNormalPaletteFade
-BeginNormalPaletteFade: @ 0x080A139C
+BeginNormalPaletteFade:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -414,7 +414,7 @@ _080A14E0: .4byte sPlttBufferTransferPending
 	thumb_func_end BeginNormalPaletteFade
 
 	thumb_func_start BeginPlttFade
-BeginPlttFade: @ 0x080A14E4
+BeginPlttFade:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -452,7 +452,7 @@ BeginPlttFade: @ 0x080A14E4
 	thumb_func_end BeginPlttFade
 
 	thumb_func_start PaletteStruct_Run
-PaletteStruct_Run: @ 0x080A152C
+PaletteStruct_Run:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x18
@@ -517,7 +517,7 @@ _080A1594:
 	thumb_func_end PaletteStruct_Run
 
 	thumb_func_start unused_sub_80A1CDC
-unused_sub_80A1CDC: @ 0x080A15A4
+unused_sub_80A1CDC:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -699,7 +699,7 @@ _080A1704: .4byte 0xFFFFF01F
 	thumb_func_end unused_sub_80A1CDC
 
 	thumb_func_start unused_sub_80A1E40
-unused_sub_80A1E40: @ 0x080A1708
+unused_sub_80A1E40:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r3, _080A1760
@@ -800,7 +800,7 @@ _080A17C4: .4byte gPlttBufferFaded
 	thumb_func_end unused_sub_80A1E40
 
 	thumb_func_start unused_sub_80A1F00
-unused_sub_80A1F00: @ 0x080A17C8
+unused_sub_80A1F00:
 	push {lr}
 	adds r3, r0, #0
 	ldrb r0, [r3, #9]
@@ -849,7 +849,7 @@ _080A181C:
 	thumb_func_end unused_sub_80A1F00
 
 	thumb_func_start ResetPaletteStructByUid
-ResetPaletteStructByUid: @ 0x080A1820
+ResetPaletteStructByUid:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -866,7 +866,7 @@ _080A1836:
 	thumb_func_end ResetPaletteStructByUid
 
 	thumb_func_start ResetPaletteStruct
-ResetPaletteStruct: @ 0x080A183C
+ResetPaletteStruct:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _080A1884
@@ -911,7 +911,7 @@ _080A1894: .4byte 0xFFFFF01F
 	thumb_func_end ResetPaletteStruct
 
 	thumb_func_start ResetPaletteFadeControl
-ResetPaletteFadeControl: @ 0x080A1898
+ResetPaletteFadeControl:
 	ldr r2, _080A1900
 	movs r0, #0
 	str r0, [r2]
@@ -972,7 +972,7 @@ _080A190C: .4byte 0xFFFE0FFF
 	thumb_func_end ResetPaletteFadeControl
 
 	thumb_func_start PaletteStruct_SetUnusedFlag
-PaletteStruct_SetUnusedFlag: @ 0x080A1910
+PaletteStruct_SetUnusedFlag:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -998,7 +998,7 @@ _080A1938: .4byte sPaletteStructs
 	thumb_func_end PaletteStruct_SetUnusedFlag
 
 	thumb_func_start PaletteStruct_ClearUnusedFlag
-PaletteStruct_ClearUnusedFlag: @ 0x080A193C
+PaletteStruct_ClearUnusedFlag:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1025,7 +1025,7 @@ _080A1968: .4byte sPaletteStructs
 	thumb_func_end PaletteStruct_ClearUnusedFlag
 
 	thumb_func_start GetPaletteNumByUid
-GetPaletteNumByUid: @ 0x080A196C
+GetPaletteNumByUid:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -1057,7 +1057,7 @@ _080A199C:
 	thumb_func_end GetPaletteNumByUid
 
 	thumb_func_start UpdateNormalPaletteFade
-UpdateNormalPaletteFade: @ 0x080A19A0
+UpdateNormalPaletteFade:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _080A19B4
 	ldrb r1, [r4, #7]
@@ -1231,7 +1231,7 @@ _080A1ADC: .4byte 0xFFFFF83F
 	thumb_func_end UpdateNormalPaletteFade
 
 	thumb_func_start InvertPlttBuffer
-InvertPlttBuffer: @ 0x080A1AE0
+InvertPlttBuffer:
 	push {r4, r5, r6, r7, lr}
 	adds r1, r0, #0
 	movs r3, #0
@@ -1275,7 +1275,7 @@ _080A1B24: .4byte gPlttBufferFaded
 	thumb_func_end InvertPlttBuffer
 
 	thumb_func_start TintPlttBuffer
-TintPlttBuffer: @ 0x080A1B28
+TintPlttBuffer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1388,7 +1388,7 @@ _080A1BF8: .4byte 0xFFFFFC1F
 	thumb_func_end TintPlttBuffer
 
 	thumb_func_start UnfadePlttBuffer
-UnfadePlttBuffer: @ 0x080A1BFC
+UnfadePlttBuffer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1441,7 +1441,7 @@ _080A1C54: .4byte gPlttBufferUnfaded
 	thumb_func_end UnfadePlttBuffer
 
 	thumb_func_start BeginFastPaletteFade
-BeginFastPaletteFade: @ 0x080A1C58
+BeginFastPaletteFade:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1461,7 +1461,7 @@ _080A1C78: .4byte gPaletteFade
 	thumb_func_end BeginFastPaletteFade
 
 	thumb_func_start BeginFastPaletteFadeInternal
-BeginFastPaletteFadeInternal: @ 0x080A1C7C
+BeginFastPaletteFadeInternal:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1527,7 +1527,7 @@ _080A1CFC: .4byte 0x00007FFF
 	thumb_func_end BeginFastPaletteFadeInternal
 
 	thumb_func_start UpdateFastPaletteFade
-UpdateFastPaletteFade: @ 0x080A1D00
+UpdateFastPaletteFade:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1993,7 +1993,7 @@ _080A2074: .4byte gPaletteFade
 	thumb_func_end UpdateFastPaletteFade
 
 	thumb_func_start BeginHardwarePaletteFade
-BeginHardwarePaletteFade: @ 0x080A2078
+BeginHardwarePaletteFade:
 	push {r4, r5, r6, r7, lr}
 	ldr r5, [sp, #0x14]
 	lsls r0, r0, #0x18
@@ -2075,7 +2075,7 @@ _080A210C:
 	thumb_func_end BeginHardwarePaletteFade
 
 	thumb_func_start UpdateHardwarePaletteFade
-UpdateHardwarePaletteFade: @ 0x080A2114
+UpdateHardwarePaletteFade:
 	push {r4, r5, r6, r7, lr}
 	ldr r2, _080A2128
 	ldrb r1, [r2, #7]
@@ -2227,7 +2227,7 @@ _080A222C: .4byte 0xFFFFF83F
 	thumb_func_end UpdateHardwarePaletteFade
 
 	thumb_func_start UpdateBlendRegisters
-UpdateBlendRegisters: @ 0x080A2230
+UpdateBlendRegisters:
 	push {r4, lr}
 	ldr r4, _080A227C
 	ldrh r1, [r4]
@@ -2270,7 +2270,7 @@ _080A2280: .4byte 0xFFFFF83F
 	thumb_func_end UpdateBlendRegisters
 
 	thumb_func_start IsSoftwarePaletteFadeFinishing
-IsSoftwarePaletteFadeFinishing: @ 0x080A2284
+IsSoftwarePaletteFadeFinishing:
 	push {r4, lr}
 	ldr r3, _080A22BC
 	ldrb r4, [r3, #0xa]
@@ -2327,7 +2327,7 @@ _080A22E2:
 	thumb_func_end IsSoftwarePaletteFadeFinishing
 
 	thumb_func_start BlendPalettes
-BlendPalettes: @ 0x080A22E8
+BlendPalettes:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -2363,7 +2363,7 @@ _080A231C:
 	thumb_func_end BlendPalettes
 
 	thumb_func_start BlendPalettesUnfaded
-BlendPalettesUnfaded: @ 0x080A2324
+BlendPalettesUnfaded:
 	push {r4, r5, lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2384,12 +2384,12 @@ BlendPalettesUnfaded: @ 0x080A2324
 	.align 2, 0
 _080A2348: .4byte gPlttBufferUnfaded
 _080A234C: .4byte gPlttBufferFaded
-_080A2350: .4byte 0x040000D4
+_080A2350: .4byte REG_DMA3
 _080A2354: .4byte 0x84000100
 	thumb_func_end BlendPalettesUnfaded
 
 	thumb_func_start TintPalette_GrayScale
-TintPalette_GrayScale: @ 0x080A2358
+TintPalette_GrayScale:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -2435,7 +2435,7 @@ _080A23A0:
 	thumb_func_end TintPalette_GrayScale
 
 	thumb_func_start TintPalette_GrayScale2
-TintPalette_GrayScale2: @ 0x080A23A8
+TintPalette_GrayScale2:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -2489,7 +2489,7 @@ _080A2404: .4byte sRoundedDownGrayscaleMap
 	thumb_func_end TintPalette_GrayScale2
 
 	thumb_func_start TintPalette_SepiaTone
-TintPalette_SepiaTone: @ 0x080A2408
+TintPalette_SepiaTone:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x10
@@ -2550,7 +2550,7 @@ _080A2470: .4byte 0x133
 	thumb_func_end TintPalette_SepiaTone
 
 	thumb_func_start TintPalette_CustomTone
-TintPalette_CustomTone: @ 0x080A2474
+TintPalette_CustomTone:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2635,7 +2635,7 @@ _080A2500:
 	thumb_func_end TintPalette_CustomTone
 
 	thumb_func_start BlendPalettesGradually
-BlendPalettesGradually: @ 0x080A250C
+BlendPalettesGradually:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2680,7 +2680,7 @@ BlendPalettesGradually: @ 0x080A250C
 	b _080A2574
 	.align 2, 0
 _080A2564: .4byte Task_BlendPalettesGradually + 1
-_080A2568: .4byte 0x03005B60
+_080A2568: .4byte gTasks
 _080A256C:
 	movs r0, #0
 	strh r0, [r1, #0xe]
@@ -2723,11 +2723,11 @@ _080A258C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A25BC: .4byte 0x03005B60
+_080A25BC: .4byte gTasks
 	thumb_func_end BlendPalettesGradually
 
 	thumb_func_start IsBlendPalettesGraduallyTaskActive
-IsBlendPalettesGraduallyTaskActive: @ 0x080A25C0
+IsBlendPalettesGraduallyTaskActive:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -2749,7 +2749,7 @@ _080A25CC:
 	b _080A25F6
 	.align 2, 0
 _080A25E4: .4byte Task_BlendPalettesGradually + 1
-_080A25E8: .4byte 0x03005B60
+_080A25E8: .4byte gTasks
 _080A25EC:
 	adds r1, #0x28
 	adds r2, #1
@@ -2763,7 +2763,7 @@ _080A25F6:
 	thumb_func_end IsBlendPalettesGraduallyTaskActive
 
 	thumb_func_start DestroyBlendPalettesGraduallyTasks
-DestroyBlendPalettesGraduallyTasks: @ 0x080A25FC
+DestroyBlendPalettesGraduallyTasks:
 	push {lr}
 	b _080A2604
 _080A2600:
@@ -2782,7 +2782,7 @@ _080A2618: .4byte Task_BlendPalettesGradually + 1
 	thumb_func_end DestroyBlendPalettesGraduallyTasks
 
 	thumb_func_start Task_BlendPalettesGradually
-Task_BlendPalettesGradually: @ 0x080A261C
+Task_BlendPalettesGradually:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2822,7 +2822,7 @@ Task_BlendPalettesGradually: @ 0x080A261C
 	bl DestroyTask
 	b _080A2694
 	.align 2, 0
-_080A2670: .4byte 0x03005B68
+_080A2670: .4byte sTaskWork1
 _080A2674:
 	ldrh r0, [r4, #4]
 	adds r1, r1, r0

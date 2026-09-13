@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ShouldSwitchIfPerishSong
-ShouldSwitchIfPerishSong: @ 0x080627DC
+ShouldSwitchIfPerishSong:
 	push {lr}
 	ldr r1, _08062824
 	ldr r0, _08062828
@@ -53,7 +53,7 @@ _08062836:
 	thumb_func_end ShouldSwitchIfPerishSong
 
 	thumb_func_start ShouldSwitchIfWonderGuard
-ShouldSwitchIfWonderGuard: @ 0x0806283C
+ShouldSwitchIfWonderGuard:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -300,7 +300,7 @@ _08062A34: .4byte gBattleMons
 	thumb_func_end ShouldSwitchIfWonderGuard
 
 	thumb_func_start FindMonThatAbsorbsOpponentsMove
-FindMonThatAbsorbsOpponentsMove: @ 0x08062A38
+FindMonThatAbsorbsOpponentsMove:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -608,7 +608,7 @@ _08062C92:
 	thumb_func_end FindMonThatAbsorbsOpponentsMove
 
 	thumb_func_start ShouldSwitchIfNaturalCure
-ShouldSwitchIfNaturalCure: @ 0x08062CA4
+ShouldSwitchIfNaturalCure:
 	push {r4, r5, lr}
 	ldr r3, _08062CFC
 	ldr r5, _08062D00
@@ -732,7 +732,7 @@ _08062D9C: .4byte gBattleStruct
 	thumb_func_end ShouldSwitchIfNaturalCure
 
 	thumb_func_start HasSuperEffectiveMoveAgainstOpponents
-HasSuperEffectiveMoveAgainstOpponents: @ 0x08062DA0
+HasSuperEffectiveMoveAgainstOpponents:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -904,7 +904,7 @@ _08062EFC: .4byte gActiveBattler
 	thumb_func_end HasSuperEffectiveMoveAgainstOpponents
 
 	thumb_func_start AreStatsRaised
-AreStatsRaised: @ 0x08062F00
+AreStatsRaised:
 	push {r4, lr}
 	movs r4, #0
 	ldr r1, _08062F40
@@ -946,7 +946,7 @@ _08062F44: .4byte gActiveBattler
 	thumb_func_end AreStatsRaised
 
 	thumb_func_start FindMonWithFlagsAndSuperEffective
-FindMonWithFlagsAndSuperEffective: @ 0x08062F48
+FindMonWithFlagsAndSuperEffective:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1281,7 +1281,7 @@ _080631F4: .4byte gBattleMons
 	thumb_func_end FindMonWithFlagsAndSuperEffective
 
 	thumb_func_start ShouldSwitch
-ShouldSwitch: @ 0x080631F8
+ShouldSwitch:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1777,7 +1777,7 @@ _080635E8: .4byte gActiveBattler
 	thumb_func_end AI_TrySwitchOrUseItem
 
 	thumb_func_start ModulateByTypeEffectiveness
-ModulateByTypeEffectiveness: @ 0x080635EC
+ModulateByTypeEffectiveness:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2346,7 +2346,7 @@ _08063A64: .4byte gBattleMoves
 	thumb_func_end GetMostSuitableMonToSwitchInto
 
 	thumb_func_start GetAI_ItemType
-GetAI_ItemType: @ 0x08063A68
+GetAI_ItemType:
 	push {r4, lr}
 	adds r2, r1, #0
 	lsls r0, r0, #0x18
@@ -2403,7 +2403,7 @@ _08063ABE:
 	thumb_func_end GetAI_ItemType
 
 	thumb_func_start ShouldUseItem
-ShouldUseItem: @ 0x08063AC4
+ShouldUseItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2529,7 +2529,7 @@ _08063BB4: .4byte gEnemyParty
 _08063BB8: .4byte gPlayerParty
 _08063BBC: .4byte gBattleResources
 _08063BC0: .4byte gItemEffectTable
-_08063BC4: .4byte 0x03005AEC
+_08063BC4: .4byte gSaveBlock1Ptr
 _08063BC8: .4byte 0x3214
 _08063BCC:
 	adds r5, r1, #0

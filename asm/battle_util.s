@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start GetBattlerForBattleScript
-GetBattlerForBattleScript: @ 0x0803F00C
+GetBattlerForBattleScript:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -89,7 +89,7 @@ _0803F0BA:
 	thumb_func_end GetBattlerForBattleScript
 
 	thumb_func_start PressurePPLose
-PressurePPLose: @ 0x0803F0C0
+PressurePPLose:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -192,7 +192,7 @@ _0803F184: .4byte gActiveBattler
 	thumb_func_end PressurePPLose
 
 	thumb_func_start PressurePPLoseOnUsingImprison
-PressurePPLoseOnUsingImprison: @ 0x0803F188
+PressurePPLoseOnUsingImprison:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -348,7 +348,7 @@ _0803F2B8: .4byte gActiveBattler
 	thumb_func_end PressurePPLoseOnUsingImprison
 
 	thumb_func_start PressurePPLoseOnUsingPerishSong
-PressurePPLoseOnUsingPerishSong: @ 0x0803F2BC
+PressurePPLoseOnUsingPerishSong:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -487,7 +487,7 @@ _0803F3CC: .4byte gActiveBattler
 	thumb_func_end PressurePPLoseOnUsingPerishSong
 
 	thumb_func_start MarkAllBattlersForControllerExec
-MarkAllBattlersForControllerExec: @ 0x0803F3D0
+MarkAllBattlersForControllerExec:
 	push {r4, r5, lr}
 	ldr r0, _0803F400
 	ldr r0, [r0]
@@ -546,7 +546,7 @@ _0803F43C: .4byte gBitTable
 	thumb_func_end MarkAllBattlersForControllerExec
 
 	thumb_func_start MarkBattlerForControllerExec
-MarkBattlerForControllerExec: @ 0x0803F440
+MarkBattlerForControllerExec:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -588,7 +588,7 @@ _0803F48C: .4byte gBitTable
 	thumb_func_end MarkBattlerForControllerExec
 
 	thumb_func_start MarkBattlerReceivedLinkData
-MarkBattlerReceivedLinkData: @ 0x0803F490
+MarkBattlerReceivedLinkData:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -630,7 +630,7 @@ _0803F4DC: .4byte gBattleControllerExecFlags
 	thumb_func_end MarkBattlerReceivedLinkData
 
 	thumb_func_start CancelMultiTurnMoves
-CancelMultiTurnMoves: @ 0x0803F4E0
+CancelMultiTurnMoves:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _0803F530
@@ -681,7 +681,7 @@ _0803F548: .4byte gDisableStructs
 	thumb_func_end CancelMultiTurnMoves
 
 	thumb_func_start WasUnableToUseMove
-WasUnableToUseMove: @ 0x0803F54C
+WasUnableToUseMove:
 	push {lr}
 	lsls r0, r0, #0x18
 	ldr r1, _0803F598
@@ -731,7 +731,7 @@ _0803F59E:
 	thumb_func_end WasUnableToUseMove
 
 	thumb_func_start PrepareStringBattle
-PrepareStringBattle: @ 0x0803F5A4
+PrepareStringBattle:
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r2, r2, #0x10
@@ -751,7 +751,7 @@ _0803F5C4: .4byte gActiveBattler
 	thumb_func_end PrepareStringBattle
 
 	thumb_func_start ResetSentPokesToOpponentValue
-ResetSentPokesToOpponentValue: @ 0x0803F5C8
+ResetSentPokesToOpponentValue:
 	push {r4, r5, r6, lr}
 	movs r3, #0
 	ldr r0, _0803F61C
@@ -806,7 +806,7 @@ _0803F628: .4byte gBattlerPartyIndexes
 	thumb_func_end ResetSentPokesToOpponentValue
 
 	thumb_func_start OpponentSwitchInResetSentPokesToOpponentValue
-OpponentSwitchInResetSentPokesToOpponentValue: @ 0x0803F62C
+OpponentSwitchInResetSentPokesToOpponentValue:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -874,7 +874,7 @@ _0803F6AC: .4byte gBattlerPartyIndexes
 	thumb_func_end OpponentSwitchInResetSentPokesToOpponentValue
 
 	thumb_func_start UpdateSentPokesToOpponentValue
-UpdateSentPokesToOpponentValue: @ 0x0803F6B0
+UpdateSentPokesToOpponentValue:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -928,7 +928,7 @@ _0803F714: .4byte gBattlerPartyIndexes
 	thumb_func_end UpdateSentPokesToOpponentValue
 
 	thumb_func_start BattleScriptPush
-BattleScriptPush: @ 0x0803F718
+BattleScriptPush:
 	push {r4, lr}
 	ldr r1, _0803F738
 	ldr r1, [r1]
@@ -950,7 +950,7 @@ _0803F738: .4byte gBattleResources
 	thumb_func_end BattleScriptPush
 
 	thumb_func_start BattleScriptPushCursor
-BattleScriptPushCursor: @ 0x0803F73C
+BattleScriptPushCursor:
 	ldr r0, _0803F75C
 	ldr r0, [r0]
 	ldr r2, [r0, #8]
@@ -972,7 +972,7 @@ _0803F760: .4byte gBattlescriptCurrInstr
 	thumb_func_end BattleScriptPushCursor
 
 	thumb_func_start HandleAction_RunBattleScript
-HandleAction_RunBattleScript: @ 0x0803F764
+HandleAction_RunBattleScript:
 	ldr r3, _0803F784
 	ldr r0, _0803F788
 	ldr r0, [r0]
@@ -994,7 +994,7 @@ _0803F788: .4byte gBattleResources
 	thumb_func_end HandleAction_RunBattleScript
 
 	thumb_func_start TrySetCantSelectMoveBattleScript
-TrySetCantSelectMoveBattleScript: @ 0x0803F78C
+TrySetCantSelectMoveBattleScript:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1404,7 +1404,7 @@ _0803FB08: .4byte BattleScript_SelectingMoveWithNoPP
 	thumb_func_end TrySetCantSelectMoveBattleScript
 
 	thumb_func_start CheckMoveLimitations
-CheckMoveLimitations: @ 0x0803FB0C
+CheckMoveLimitations:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1662,7 +1662,7 @@ _0803FD04: .4byte 0x0000FFFF
 	thumb_func_end CheckMoveLimitations
 
 	thumb_func_start AreAllMovesUnusable
-AreAllMovesUnusable: @ 0x0803FD08
+AreAllMovesUnusable:
 	push {r4, lr}
 	ldr r4, _0803FD3C
 	ldrb r0, [r4]
@@ -1717,7 +1717,7 @@ _0803FD6C: .4byte gProtectStructs
 	thumb_func_end AreAllMovesUnusable
 
 	thumb_func_start GetImprisonedMovesCount
-GetImprisonedMovesCount: @ 0x0803FD70
+GetImprisonedMovesCount:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1801,7 +1801,7 @@ _0803FE0C: .4byte gStatuses3
 	thumb_func_end GetImprisonedMovesCount
 
 	thumb_func_start DoFieldEndTurnEffects
-DoFieldEndTurnEffects: @ 0x0803FE10
+DoFieldEndTurnEffects:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2703,7 +2703,7 @@ _0804053E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0804055C: .4byte 0x03005A64
+_0804055C: .4byte sRuntimeWork2
 _08040560: .4byte BattleTurnPassed
 	thumb_func_end DoFieldEndTurnEffects
 
@@ -2742,7 +2742,7 @@ _080405A4: .4byte gBattlersCount
 	thumb_func_end BattleScriptPop
 
 	thumb_func_start DoBattlerEndTurnEffects
-DoBattlerEndTurnEffects: @ 0x080405A8
+DoBattlerEndTurnEffects:
 	ldr r3, _080405DC
 	ldr r4, _080405E0
 	ldr r1, _080405E4
@@ -3990,7 +3990,7 @@ _08040FA0: .4byte 0xFEFFFFDF
 	thumb_func_end DoBattlerEndTurnEffects
 
 	thumb_func_start HandleWishPerishSongOnTurnEnd
-HandleWishPerishSongOnTurnEnd: @ 0x08040FA4
+HandleWishPerishSongOnTurnEnd:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4834,7 +4834,7 @@ _08041658: .4byte gBattleStruct
 	thumb_func_end HandleFaintedMonActions
 
 	thumb_func_start TryClearRageStatuses
-TryClearRageStatuses: @ 0x0804165C
+TryClearRageStatuses:
 	push {r4, r5, r6, lr}
 	movs r3, #0
 	ldr r0, _0804169C
@@ -4877,7 +4877,7 @@ _080416A8: .4byte 0xFF7FFFFF
 	thumb_func_end TryClearRageStatuses
 
 	thumb_func_start AtkCanceller_UnableToUseMove
-AtkCanceller_UnableToUseMove: @ 0x080416AC
+AtkCanceller_UnableToUseMove:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4895,7 +4895,7 @@ AtkCanceller_UnableToUseMove: @ 0x080416AC
 _080416C8: .4byte gBattleScripting + 4
 _080416CC: .4byte gBattleStruct
 
-	.LAtkCanceller_UnableToUseMove_080416D0: @ 0x080416D0
+	.LAtkCanceller_UnableToUseMove_080416D0:
 	mov r3, sb
 	cmp r3, #0
 	beq _080416DA
@@ -6329,7 +6329,7 @@ _080422F8: .4byte gBattleStruct
 	thumb_func_end HasNoMonsToSwitch
 
 	thumb_func_start CastformDataTypeChange
-CastformDataTypeChange: @ 0x080422FC
+CastformDataTypeChange:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -9651,7 +9651,7 @@ _08043F0C: .4byte gBattlersCount
 _08043F10: .4byte gBattleMons
 _08043F14: .4byte gLastUsedAbility
 
-	.LAbilityBattleEffects_08043F18: @ 0x08043F18
+	.LAbilityBattleEffects_08043F18:
 	ldr r0, _08043F30
 	bl BattleScriptPushCursorAndCallback
 	ldr r0, _08043F34
@@ -9859,13 +9859,13 @@ BattleScriptExecute:
 	.align 2, 0
 _080440C4: .4byte gBattlescriptCurrInstr
 _080440C8: .4byte gBattleResources
-_080440CC: .4byte 0x03005A64
+_080440CC: .4byte sRuntimeWork2
 _080440D0: .4byte RunBattleScriptCommands_PopCallbacksStack
 _080440D4: .4byte gCurrentActionFuncId
 	thumb_func_end BattleScriptExecute
 
 	thumb_func_start BattleScriptPushCursorAndCallback
-BattleScriptPushCursorAndCallback: @ 0x080440D8
+BattleScriptPushCursorAndCallback:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl BattleScriptPushCursor
@@ -9893,12 +9893,12 @@ BattleScriptPushCursorAndCallback: @ 0x080440D8
 	.align 2, 0
 _0804410C: .4byte gBattlescriptCurrInstr
 _08044110: .4byte gBattleResources
-_08044114: .4byte 0x03005A64
+_08044114: .4byte sRuntimeWork2
 _08044118: .4byte RunBattleScriptCommands
 	thumb_func_end BattleScriptPushCursorAndCallback
 
 	thumb_func_start ItemBattleEffects
-ItemBattleEffects: @ 0x0804411C
+ItemBattleEffects:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -12250,7 +12250,7 @@ _080454A4: .4byte BattleScript_ItemHealHP_Ret
 	thumb_func_end ItemBattleEffects
 
 	thumb_func_start ClearFuryCutterDestinyBondGrudge
-ClearFuryCutterDestinyBondGrudge: @ 0x080454A8
+ClearFuryCutterDestinyBondGrudge:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _080454E0
@@ -12287,7 +12287,7 @@ _080454F0: .4byte 0xFFFFBFFF
 	thumb_func_end ClearFuryCutterDestinyBondGrudge
 
 	thumb_func_start BattleUtil_HandleAction_RunBattleScript
-BattleUtil_HandleAction_RunBattleScript: @ 0x080454F4
+BattleUtil_HandleAction_RunBattleScript:
 	push {lr}
 	ldr r0, _08045514
 	ldr r0, [r0]
@@ -12733,7 +12733,7 @@ _080458F8: .4byte gPlayerParty
 	thumb_func_end HasObedientBitSet
 
 	thumb_func_start IsMonDisobedient
-IsMonDisobedient: @ 0x080458FC
+IsMonDisobedient:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8

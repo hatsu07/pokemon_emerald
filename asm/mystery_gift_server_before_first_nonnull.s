@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start mevent_srv_init_wnews
-mevent_srv_init_wnews: @ 0x0801CB24
+mevent_srv_init_wnews:
 	push {r4, lr}
 	ldr r4, _0801CB40
 	movs r0, #0x60
@@ -23,7 +23,7 @@ _0801CB44: .4byte gMysteryGiftServerScript_SendWonderNews
 	thumb_func_end mevent_srv_init_wnews
 
 	thumb_func_start mevent_srv_new_wcard
-mevent_srv_new_wcard: @ 0x0801CB48
+mevent_srv_new_wcard:
 	push {r4, lr}
 	ldr r4, _0801CB64
 	movs r0, #0x60
@@ -42,7 +42,7 @@ _0801CB68: .4byte gMysteryGiftServerScript_SendWonderCard
 	thumb_func_end mevent_srv_new_wcard
 
 	thumb_func_start mevent_srv_common_do_exec
-mevent_srv_common_do_exec: @ 0x0801CB6C
+mevent_srv_common_do_exec:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r4, _0801CB7C
@@ -76,7 +76,7 @@ _0801CBA0:
 	thumb_func_end mevent_srv_common_do_exec
 
 	thumb_func_start mevent_srv_init_common
-mevent_srv_init_common: @ 0x0801CBA8
+mevent_srv_init_common:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -117,7 +117,7 @@ mevent_srv_init_common: @ 0x0801CBA8
 	thumb_func_end mevent_srv_init_common
 
 	thumb_func_start mevent_srv_free_resources
-mevent_srv_free_resources: @ 0x0801CBFC
+mevent_srv_free_resources:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x18]
@@ -135,7 +135,7 @@ mevent_srv_free_resources: @ 0x0801CBFC
 	thumb_func_end mevent_srv_free_resources
 
 	thumb_func_start mevent_srv_common_init_send
-mevent_srv_common_init_send: @ 0x0801CC20
+mevent_srv_common_init_send:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0

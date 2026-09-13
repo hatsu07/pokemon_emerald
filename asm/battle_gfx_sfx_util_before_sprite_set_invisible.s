@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AllocateBattleSpritesData
-AllocateBattleSpritesData: @ 0x0805CD34
+AllocateBattleSpritesData:
 	push {r4, lr}
 	ldr r4, _0805CD70
 	movs r0, #0x10
@@ -34,7 +34,7 @@ _0805CD70: .4byte gBattleSpritesDataPtr
 	thumb_func_end AllocateBattleSpritesData
 
 	thumb_func_start FreeBattleSpritesData
-FreeBattleSpritesData: @ 0x0805CD74
+FreeBattleSpritesData:
 	push {r4, r5, lr}
 	ldr r5, _0805CDB4
 	ldr r0, [r5]
@@ -68,7 +68,7 @@ _0805CDB4: .4byte gBattleSpritesDataPtr
 	thumb_func_end FreeBattleSpritesData
 
 	thumb_func_start ChooseMoveAndTargetInBattlePalace
-ChooseMoveAndTargetInBattlePalace: @ 0x0805CDB8
+ChooseMoveAndTargetInBattlePalace:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -467,7 +467,7 @@ _0805D0C0: .4byte gActiveBattler
 	thumb_func_end ChooseMoveAndTargetInBattlePalace
 
 	thumb_func_start GetBattlePalaceMoveGroup
-GetBattlePalaceMoveGroup: @ 0x0805D0C4
+GetBattlePalaceMoveGroup:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -578,7 +578,7 @@ _0805D20C:
 	thumb_func_end GetBattlePalaceMoveGroup
 
 	thumb_func_start BattlePalaceGetTargetRetValue
-BattlePalaceGetTargetRetValue: @ 0x0805D210
+BattlePalaceGetTargetRetValue:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -726,7 +726,7 @@ _0805D32C: .4byte gActiveBattler
 	thumb_func_end BattlePalaceGetTargetRetValue
 
 	thumb_func_start SpriteCB_WaitForBattlerBallReleaseAnim
-SpriteCB_WaitForBattlerBallReleaseAnim: @ 0x0805D330
+SpriteCB_WaitForBattlerBallReleaseAnim:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x30]
@@ -777,7 +777,7 @@ _0805D388: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_WaitForBattlerBallReleaseAnim
 
 	thumb_func_start UnusedDoBattleSpriteAffineAnim
-UnusedDoBattleSpriteAffineAnim: @ 0x0805D38C
+UnusedDoBattleSpriteAffineAnim:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -810,7 +810,7 @@ _0805D3BC:
 	thumb_func_end UnusedDoBattleSpriteAffineAnim
 
 	thumb_func_start SpriteCB_TrainerSlideIn
-SpriteCB_TrainerSlideIn: @ 0x0805D3C8
+SpriteCB_TrainerSlideIn:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _0805D3F4
@@ -847,7 +847,7 @@ _0805D404: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_TrainerSlideIn
 
 	thumb_func_start SpriteCB_TrainerSlideVertical
-SpriteCB_TrainerSlideVertical: @ 0x0805D408
+SpriteCB_TrainerSlideVertical:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x26]
@@ -866,7 +866,7 @@ _0805D420: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_TrainerSlideVertical
 
 	thumb_func_start InitAndLaunchChosenStatusAnimation
-InitAndLaunchChosenStatusAnimation: @ 0x0805D424
+InitAndLaunchChosenStatusAnimation:
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -998,7 +998,7 @@ _0805D51E:
 	thumb_func_end InitAndLaunchChosenStatusAnimation
 
 	thumb_func_start TryHandleLaunchBattleTableAnimation
-TryHandleLaunchBattleTableAnimation: @ 0x0805D524
+TryHandleLaunchBattleTableAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1147,11 +1147,11 @@ _0805D650: .4byte gBattleAnimTarget
 _0805D654: .4byte gBattleSpritesDataPtr
 _0805D658: .4byte gBattleAnims_General
 _0805D65C: .4byte nullsub_23
-_0805D660: .4byte 0x03005B60
+_0805D660: .4byte gTasks
 	thumb_func_end TryHandleLaunchBattleTableAnimation
 
 	thumb_func_start nullsub_23
-nullsub_23: @ 0x0805D664
+nullsub_23:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1162,7 +1162,7 @@ nullsub_23: @ 0x0805D664
 	thumb_func_end nullsub_23
 
 	thumb_func_start Task_ClearBitWhenBattleTableAnimDone
-Task_ClearBitWhenBattleTableAnimDone: @ 0x0805D674
+Task_ClearBitWhenBattleTableAnimDone:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0805D6A6
@@ -1195,11 +1195,11 @@ _0805D6A6:
 _0805D6AC: .4byte gAnimScriptCallback
 _0805D6B0: .4byte gAnimScriptActive
 _0805D6B4: .4byte gBattleSpritesDataPtr
-_0805D6B8: .4byte 0x03005B60
+_0805D6B8: .4byte gTasks
 	thumb_func_end Task_ClearBitWhenBattleTableAnimDone
 
 	thumb_func_start ShouldAnimBeDoneRegardlessOfSubsitute
-ShouldAnimBeDoneRegardlessOfSubsitute: @ 0x0805D6BC
+ShouldAnimBeDoneRegardlessOfSubsitute:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1225,7 +1225,7 @@ _0805D6DA:
 	thumb_func_end ShouldAnimBeDoneRegardlessOfSubsitute
 
 	thumb_func_start InitAndLaunchSpecialAnimation
-InitAndLaunchSpecialAnimation: @ 0x0805D6E0
+InitAndLaunchSpecialAnimation:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1272,12 +1272,12 @@ _0805D738: .4byte gBattleAnimAttacker
 _0805D73C: .4byte gBattleAnimTarget
 _0805D740: .4byte gBattleAnims_Special
 _0805D744: .4byte nullsub_24
-_0805D748: .4byte 0x03005B60
+_0805D748: .4byte gTasks
 _0805D74C: .4byte gBattleSpritesDataPtr
 	thumb_func_end InitAndLaunchSpecialAnimation
 
 	thumb_func_start nullsub_24
-nullsub_24: @ 0x0805D750
+nullsub_24:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1288,7 +1288,7 @@ nullsub_24: @ 0x0805D750
 	thumb_func_end nullsub_24
 
 	thumb_func_start Task_ClearBitWhenSpecialAnimDone
-Task_ClearBitWhenSpecialAnimDone: @ 0x0805D760
+Task_ClearBitWhenSpecialAnimDone:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0805D792
@@ -1321,17 +1321,17 @@ _0805D792:
 _0805D798: .4byte gAnimScriptCallback
 _0805D79C: .4byte gAnimScriptActive
 _0805D7A0: .4byte gBattleSpritesDataPtr
-_0805D7A4: .4byte 0x03005B60
+_0805D7A4: .4byte gTasks
 	thumb_func_end Task_ClearBitWhenSpecialAnimDone
 
 	thumb_func_start IsMoveWithoutAnimation
-IsMoveWithoutAnimation: @ 0x0805D7A8
+IsMoveWithoutAnimation:
 	movs r0, #0
 	bx lr
 	thumb_func_end IsMoveWithoutAnimation
 
 	thumb_func_start mplay_80342A4
-mplay_80342A4: @ 0x0805D7AC
+mplay_80342A4:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1395,7 +1395,7 @@ _0805D824: .4byte gBattleSpritesDataPtr
 	thumb_func_end mplay_80342A4
 
 	thumb_func_start BattleLoadOpponentMonSpriteGfx
-BattleLoadOpponentMonSpriteGfx: @ 0x0805D828
+BattleLoadOpponentMonSpriteGfx:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1562,7 +1562,7 @@ _0805D994: .4byte REG_BG0CNT
 	thumb_func_end BattleLoadOpponentMonSpriteGfx
 
 	thumb_func_start BattleLoadPlayerMonSpriteGfx
-BattleLoadPlayerMonSpriteGfx: @ 0x0805D998
+BattleLoadPlayerMonSpriteGfx:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1763,19 +1763,19 @@ _0805DB48: .4byte REG_BG0CNT
 	thumb_func_end BattleLoadPlayerMonSpriteGfx
 
 	thumb_func_start BattleGfxSfxDummy1
-BattleGfxSfxDummy1: @ 0x0805DB4C
+BattleGfxSfxDummy1:
 	bx lr
 	.align 2, 0
 	thumb_func_end BattleGfxSfxDummy1
 
 	thumb_func_start BattleGfxSfxDummy2
-BattleGfxSfxDummy2: @ 0x0805DB50
+BattleGfxSfxDummy2:
 	bx lr
 	.align 2, 0
 	thumb_func_end BattleGfxSfxDummy2
 
 	thumb_func_start DecompressTrainerFrontPic
-DecompressTrainerFrontPic: @ 0x0805DB54
+DecompressTrainerFrontPic:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -1811,7 +1811,7 @@ _0805DB9C: .4byte gTrainerFrontPicPaletteTable
 	thumb_func_end DecompressTrainerFrontPic
 
 	thumb_func_start DecompressTrainerBackPic
-DecompressTrainerBackPic: @ 0x0805DBA0
+DecompressTrainerBackPic:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1855,13 +1855,13 @@ _0805DBF8: .4byte gTrainerBackPicPaletteTable
 	thumb_func_end DecompressTrainerBackPic
 
 	thumb_func_start BattleGfxSfxDummy3
-BattleGfxSfxDummy3: @ 0x0805DBFC
+BattleGfxSfxDummy3:
 	bx lr
 	.align 2, 0
 	thumb_func_end BattleGfxSfxDummy3
 
 	thumb_func_start FreeTrainerFrontPicPalette
-FreeTrainerFrontPicPalette: @ 0x0805DC00
+FreeTrainerFrontPicPalette:
 	push {lr}
 	lsls r0, r0, #0x10
 	ldr r1, _0805DC14
@@ -1876,7 +1876,7 @@ _0805DC14: .4byte gTrainerFrontPicPaletteTable
 	thumb_func_end FreeTrainerFrontPicPalette
 
 	thumb_func_start BattleLoadAllHealthBoxesGfxAtOnce
-BattleLoadAllHealthBoxesGfxAtOnce: @ 0x0805DC18
+BattleLoadAllHealthBoxesGfxAtOnce:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _0805DC44
 	adds r0, r4, #0
@@ -1941,7 +1941,7 @@ _0805DCA4: .4byte sSpriteSheets_HealthBar
 	thumb_func_end BattleLoadAllHealthBoxesGfxAtOnce
 
 	thumb_func_start BattleLoadAllHealthBoxesGfx
-BattleLoadAllHealthBoxesGfx: @ 0x0805DCA8
+BattleLoadAllHealthBoxesGfx:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2092,7 +2092,7 @@ _0805DDCA:
 	thumb_func_end BattleLoadAllHealthBoxesGfx
 
 	thumb_func_start LoadBattleBarGfx
-LoadBattleBarGfx: @ 0x0805DDD4
+LoadBattleBarGfx:
 	push {lr}
 	ldr r0, _0805DDEC
 	ldr r1, _0805DDF0
@@ -2110,7 +2110,7 @@ _0805DDF0: .4byte gMonSpritesGfxPtr
 	thumb_func_end LoadBattleBarGfx
 
 	thumb_func_start BattleInitAllSprites
-BattleInitAllSprites: @ 0x0805DDF4
+BattleInitAllSprites:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2174,7 +2174,7 @@ _0805DE6E:
 	strb r0, [r1]
 	b _0805DF2A
 	.align 2, 0
-_0805DE78: .4byte 0x03005AD0
+_0805DE78: .4byte sRuntimeWork7
 .LBattleInitAllSprites_Case4:
 	ldrb r0, [r4]
 	bl InitBattlerHealthboxCoords
@@ -2192,7 +2192,7 @@ _0805DE78: .4byte 0x03005AD0
 	b _0805DF2A
 	.align 2, 0
 _0805DE9C: .4byte gBattlerPositions
-_0805DEA0: .4byte 0x03005AD0
+_0805DEA0: .4byte sRuntimeWork7
 _0805DEA4:
 	ldr r0, _0805DEB4
 	adds r0, r1, r0
@@ -2201,7 +2201,7 @@ _0805DEA4:
 	bl DummyBattleInterfaceFunc
 	b _0805DF2A
 	.align 2, 0
-_0805DEB4: .4byte 0x03005AD0
+_0805DEB4: .4byte sRuntimeWork7
 .LBattleInitAllSprites_Case5:
 	ldrb r0, [r4]
 	bl GetBattlerSide
@@ -2231,7 +2231,7 @@ _0805DEB4: .4byte 0x03005AD0
 	b _0805DF1E
 	.align 2, 0
 _0805DEF0: .4byte gBattleTypeFlags
-_0805DEF4: .4byte 0x03005AD0
+_0805DEF4: .4byte sRuntimeWork7
 _0805DEF8: .4byte gBattlerPartyIndexes
 _0805DEFC: .4byte gPlayerParty
 _0805DF00:
@@ -2274,7 +2274,7 @@ _0805DF3C:
 	strb r0, [r5]
 	b _0805DF62
 	.align 2, 0
-_0805DF48: .4byte 0x03005AD0
+_0805DF48: .4byte sRuntimeWork7
 _0805DF4C: .4byte gBattlerPartyIndexes
 _0805DF50: .4byte gEnemyParty
 _0805DF54: .4byte gBattlersCount
@@ -2291,7 +2291,7 @@ _0805DF62:
 	thumb_func_end BattleInitAllSprites
 
 	thumb_func_start ClearSpritesHealthboxAnimData
-ClearSpritesHealthboxAnimData: @ 0x0805DF6C
+ClearSpritesHealthboxAnimData:
 	push {r4, lr}
 	ldr r4, _0805DF90
 	ldr r0, [r4]
@@ -2312,7 +2312,7 @@ _0805DF90: .4byte gBattleSpritesDataPtr
 	thumb_func_end ClearSpritesHealthboxAnimData
 
 	thumb_func_start ClearSpritesBattlerHealthboxAnimData
-ClearSpritesBattlerHealthboxAnimData: @ 0x0805DF94
+ClearSpritesBattlerHealthboxAnimData:
 	push {lr}
 	bl ClearSpritesHealthboxAnimData
 	ldr r0, _0805DFAC
@@ -2328,7 +2328,7 @@ _0805DFAC: .4byte gBattleSpritesDataPtr
 	thumb_func_end ClearSpritesBattlerHealthboxAnimData
 
 	thumb_func_start CopyAllBattleSpritesInvisibilities
-CopyAllBattleSpritesInvisibilities: @ 0x0805DFB0
+CopyAllBattleSpritesInvisibilities:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2388,7 +2388,7 @@ _0805E020: .4byte gBattlerSpriteIds
 	thumb_func_end CopyAllBattleSpritesInvisibilities
 
 	thumb_func_start CopyBattleSpriteInvisibility
-CopyBattleSpriteInvisibility: @ 0x0805E024
+CopyBattleSpriteInvisibility:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _0805E058
@@ -2422,7 +2422,7 @@ _0805E060: .4byte gBattlerSpriteIds
 	thumb_func_end CopyBattleSpriteInvisibility
 
 	thumb_func_start HandleSpeciesGfxDataChange
-HandleSpeciesGfxDataChange: @ 0x0805E064
+HandleSpeciesGfxDataChange:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2816,7 +2816,7 @@ _0805E3B8: .4byte gTransformedPersonalities
 _0805E3BC: .4byte gBattlerSpriteIds
 _0805E3C0: .4byte gSprites
 _0805E3C4: .4byte OBJ_VRAM0
-_0805E3C8: .4byte 0x040000D4
+_0805E3C8: .4byte REG_DMA3
 _0805E3CC: .4byte 0x84000200
 _0805E3D0: .4byte gDecompressionBuffer
 _0805E3D4: .4byte 0x181
@@ -2831,7 +2831,7 @@ _0805E3F4: .4byte gBattleSpritesDataPtr
 	thumb_func_end HandleSpeciesGfxDataChange
 
 	thumb_func_start BattleLoadSubstituteOrMonSpriteGfx
-BattleLoadSubstituteOrMonSpriteGfx: @ 0x0805E3F8
+BattleLoadSubstituteOrMonSpriteGfx:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2917,7 +2917,7 @@ _0805E47A:
 	.align 2, 0
 _0805E4A0: .4byte gSubstituteDollBackGfx
 _0805E4A4: .4byte gMonSpritesGfxPtr
-_0805E4A8: .4byte 0x040000D4
+_0805E4A8: .4byte REG_DMA3
 _0805E4AC: .4byte 0x84000200
 _0805E4B0: .4byte gSubstituteDollPal
 _0805E4B4:
@@ -2965,7 +2965,7 @@ _0805E50C: .4byte gPlayerParty
 	thumb_func_end BattleLoadSubstituteOrMonSpriteGfx
 
 	thumb_func_start LoadBattleMonGfxAndAnimate
-LoadBattleMonGfxAndAnimate: @ 0x0805E510
+LoadBattleMonGfxAndAnimate:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -3010,7 +3010,7 @@ _0805E55A:
 	thumb_func_end LoadBattleMonGfxAndAnimate
 
 	thumb_func_start TrySetBehindSubstituteSpriteBit
-TrySetBehindSubstituteSpriteBit: @ 0x0805E568
+TrySetBehindSubstituteSpriteBit:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3035,7 +3035,7 @@ _0805E58C: .4byte gBattleSpritesDataPtr
 	thumb_func_end TrySetBehindSubstituteSpriteBit
 
 	thumb_func_start ClearBehindSubstituteBit
-ClearBehindSubstituteBit: @ 0x0805E590
+ClearBehindSubstituteBit:
 	lsls r0, r0, #0x18
 	ldr r1, _0805E5A8
 	ldr r1, [r1]
@@ -3053,7 +3053,7 @@ _0805E5A8: .4byte gBattleSpritesDataPtr
 	thumb_func_end ClearBehindSubstituteBit
 
 	thumb_func_start HandleLowHpMusicChange
-HandleLowHpMusicChange: @ 0x0805E5AC
+HandleLowHpMusicChange:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x18
@@ -3156,7 +3156,7 @@ _0805E676:
 	thumb_func_end HandleLowHpMusicChange
 
 	thumb_func_start BattleStopLowHpSound
-BattleStopLowHpSound: @ 0x0805E67C
+BattleStopLowHpSound:
 	push {r4, r5, r6, lr}
 	movs r0, #0
 	bl GetBattlerAtPosition
@@ -3199,7 +3199,7 @@ _0805E6CC: .4byte gBattleSpritesDataPtr
 	thumb_func_end BattleStopLowHpSound
 
 	thumb_func_start GetMonHPBarLevel
-GetMonHPBarLevel: @ 0x0805E6D0
+GetMonHPBarLevel:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x39
@@ -3226,7 +3226,7 @@ GetMonHPBarLevel: @ 0x0805E6D0
 	thumb_func_end GetMonHPBarLevel
 
 	thumb_func_start HandleBattleLowHpMusicChange
-HandleBattleLowHpMusicChange: @ 0x0805E704
+HandleBattleLowHpMusicChange:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3309,7 +3309,7 @@ _0805E7B4: .4byte gPlayerParty
 	thumb_func_end HandleBattleLowHpMusicChange
 
 	thumb_func_start SetBattlerSpriteAffineMode
-SetBattlerSpriteAffineMode: @ 0x0805E7B8
+SetBattlerSpriteAffineMode:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3426,7 +3426,7 @@ _0805E89C: .4byte gBattlersCount
 	thumb_func_end SetBattlerSpriteAffineMode
 
 	thumb_func_start LoadAndCreateEnemyShadowSprites
-LoadAndCreateEnemyShadowSprites: @ 0x0805E8A0
+LoadAndCreateEnemyShadowSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3536,7 +3536,7 @@ _0805E988: .4byte gSprites
 	thumb_func_end LoadAndCreateEnemyShadowSprites
 
 	thumb_func_start SpriteCB_EnemyShadow
-SpriteCB_EnemyShadow: @ 0x0805E98C
+SpriteCB_EnemyShadow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}

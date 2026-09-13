@@ -8,7 +8,7 @@
 	.set sTrainerHillNoRecordText, sText_DexNav_NoInfo - 1
 
 	thumb_func_start CallTrainerHillFunction
-CallTrainerHillFunction: @ 0x081D4B14
+CallTrainerHillFunction:
 	push {lr}
 	bl SetUpDataStruct
 	ldr r1, _081D4B34
@@ -27,7 +27,7 @@ _081D4B38: .4byte gSpecialVar_0x8004
 	thumb_func_end CallTrainerHillFunction
 
 	thumb_func_start ResetTrainerHillResults
-ResetTrainerHillResults: @ 0x081D4B3C
+ResetTrainerHillResults:
 	push {r4, lr}
 	ldr r4, _081D4B70
 	ldr r1, [r4]
@@ -54,14 +54,14 @@ ResetTrainerHillResults: @ 0x081D4B3C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D4B70: .4byte 0x03005AF0
+_081D4B70: .4byte gSaveBlock2Ptr
 _081D4B74: .4byte 0x00000EF9
-_081D4B78: .4byte 0x03005AEC
+_081D4B78: .4byte gSaveBlock1Ptr
 _081D4B7C: .4byte 0x00003D68
 	thumb_func_end ResetTrainerHillResults
 
 	thumb_func_start GetFloorId
-GetFloorId: @ 0x081D4B80
+GetFloorId:
 	ldr r0, _081D4B8C
 	ldrb r0, [r0, #0x12]
 	adds r0, #0x61
@@ -73,7 +73,7 @@ _081D4B8C: .4byte gMapHeader
 	thumb_func_end GetFloorId
 
 	thumb_func_start GetTrainerHillOpponentClass
-GetTrainerHillOpponentClass: @ 0x081D4B90
+GetTrainerHillOpponentClass:
 	lsls r0, r0, #0x18
 	movs r1, #0xff
 	lsls r1, r1, #0x18
@@ -94,7 +94,7 @@ _081D4BB0: .4byte sTrainerHillBattleStruct
 	thumb_func_end GetTrainerHillOpponentClass
 
 	thumb_func_start GetTrainerHillTrainerName
-GetTrainerHillTrainerName: @ 0x081D4BB4
+GetTrainerHillTrainerName:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -122,7 +122,7 @@ _081D4BE0: .4byte sTrainerHillBattleStruct
 	thumb_func_end GetTrainerHillTrainerName
 
 	thumb_func_start GetTrainerHillTrainerFrontSpriteId
-GetTrainerHillTrainerFrontSpriteId: @ 0x081D4BE4
+GetTrainerHillTrainerFrontSpriteId:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -160,7 +160,7 @@ _081D4C2C: .4byte gFacilityClassToPicIndex
 	thumb_func_end GetTrainerHillTrainerFrontSpriteId
 
 	thumb_func_start InitTrainerHillBattleStruct
-InitTrainerHillBattleStruct: @ 0x081D4C30
+InitTrainerHillBattleStruct:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -249,12 +249,12 @@ _081D4C64:
 	.align 2, 0
 _081D4CE0: .4byte sTrainerHillBattleStruct
 _081D4CE4: .4byte sTrainerHillDataStruct
-_081D4CE8: .4byte 0x03005AEC
+_081D4CE8: .4byte gSaveBlock1Ptr
 _081D4CEC: .4byte 0x00003D64
 	thumb_func_end InitTrainerHillBattleStruct
 
 	thumb_func_start FreeDataStruct
-FreeDataStruct: @ 0x081D4CF0
+FreeDataStruct:
 	push {r4, lr}
 	ldr r4, _081D4D08
 	ldr r0, [r4]
@@ -272,7 +272,7 @@ _081D4D08: .4byte sTrainerHillBattleStruct
 	thumb_func_end FreeDataStruct
 
 	thumb_func_start SetUpDataStruct
-SetUpDataStruct: @ 0x081D4D0C
+SetUpDataStruct:
 	push {r4, lr}
 	ldr r4, _081D4D38
 	ldr r0, [r4]
@@ -309,11 +309,11 @@ _081D4D54:
 	bx r0
 	.align 2, 0
 _081D4D5C: .4byte gTrainerHillData_085FAF38
-_081D4D60: .4byte 0x040003B2
+_081D4D60: .4byte REG_BASE + 0x3B2
 	thumb_func_end SetUpDataStruct
 
 	thumb_func_start FreeTrainerHillBattleStruct
-FreeTrainerHillBattleStruct: @ 0x081D4D64
+FreeTrainerHillBattleStruct:
 	push {r4, lr}
 	ldr r4, _081D4D7C
 	ldr r0, [r4]
@@ -331,7 +331,7 @@ _081D4D7C: .4byte sTrainerHillDataStruct
 	thumb_func_end FreeTrainerHillBattleStruct
 
 	thumb_func_start CopyTrainerHillTrainerText
-CopyTrainerHillTrainerText: @ 0x081D4D80
+CopyTrainerHillTrainerText:
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -450,7 +450,7 @@ _081D4E6C: .4byte sTrainerHillDataStruct
 	thumb_func_end CopyTrainerHillTrainerText
 
 	thumb_func_start TrainerHillStartChallenge
-TrainerHillStartChallenge: @ 0x081D4E70
+TrainerHillStartChallenge:
 	push {r4, r5, r6, lr}
 	bl TrainerHill_ResetRunStateIfCourseChanged
 	bl ReadTrainerHillAndValidate
@@ -465,7 +465,7 @@ TrainerHillStartChallenge: @ 0x081D4E70
 	orrs r0, r2
 	b _081D4EA8
 	.align 2, 0
-_081D4E90: .4byte 0x03005AEC
+_081D4E90: .4byte gSaveBlock1Ptr
 _081D4E94: .4byte 0x00003D6E
 _081D4E98:
 	ldr r3, _081D4F14
@@ -531,16 +531,16 @@ _081D4EA8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D4F14: .4byte 0x03005AEC
+_081D4F14: .4byte gSaveBlock1Ptr
 _081D4F18: .4byte 0x00003D6E
 _081D4F1C: .4byte 0x00003D6C
 _081D4F20: .4byte 0x00003D64
-_081D4F24: .4byte 0x03005AF0
+_081D4F24: .4byte gSaveBlock2Ptr
 _081D4F28: .4byte gBattleOutcome
 	thumb_func_end TrainerHillStartChallenge
 
 	thumb_func_start GetOwnerState
-GetOwnerState: @ 0x081D4F2C
+GetOwnerState:
 	push {lr}
 	bl ClearTrainerHillVBlankCounter
 	ldr r3, _081D4F6C
@@ -575,12 +575,12 @@ _081D4F5E:
 	bx r0
 	.align 2, 0
 _081D4F6C: .4byte gSpecialVar_Result
-_081D4F70: .4byte 0x03005AEC
+_081D4F70: .4byte gSaveBlock1Ptr
 _081D4F74: .4byte 0x00003D6E
 	thumb_func_end GetOwnerState
 
 	thumb_func_start GiveChallengePrize
-GiveChallengePrize: @ 0x081D4F78
+GiveChallengePrize:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -610,7 +610,7 @@ _081D4FA6:
 	b _081D5014
 	.align 2, 0
 _081D4FB0: .4byte sTrainerHillDataStruct
-_081D4FB4: .4byte 0x03005AEC
+_081D4FB4: .4byte gSaveBlock1Ptr
 _081D4FB8: .4byte 0x00003D6E
 _081D4FBC: .4byte gSpecialVar_Result
 _081D4FC0:
@@ -645,7 +645,7 @@ _081D4FC0:
 	b _081D5014
 	.align 2, 0
 _081D5000: .4byte gStringVar2
-_081D5004: .4byte 0x03005AF0
+_081D5004: .4byte gSaveBlock2Ptr
 _081D5008: .4byte 0x00000EF9
 _081D500C: .4byte gSpecialVar_Result
 _081D5010:
@@ -662,7 +662,7 @@ _081D5020: .4byte gSpecialVar_Result
 	thumb_func_end GiveChallengePrize
 
 	thumb_func_start CheckFinalTime
-CheckFinalTime: @ 0x081D5024
+CheckFinalTime:
 	push {r4, r5, lr}
 	ldr r5, _081D5044
 	ldr r2, [r5]
@@ -680,7 +680,7 @@ CheckFinalTime: @ 0x081D5024
 	strh r3, [r0]
 	b _081D5086
 	.align 2, 0
-_081D5044: .4byte 0x03005AEC
+_081D5044: .4byte gSaveBlock1Ptr
 _081D5048: .4byte 0x00003D6E
 _081D504C: .4byte gSpecialVar_Result
 _081D5050:
@@ -721,12 +721,12 @@ _081D5086:
 	bx r0
 	.align 2, 0
 _081D509C: .4byte gSpecialVar_Result
-_081D50A0: .4byte 0x03005AEC
+_081D50A0: .4byte gSaveBlock1Ptr
 _081D50A4: .4byte 0x00003D6E
 	thumb_func_end CheckFinalTime
 
 	thumb_func_start TrainerHillResumeTimer
-TrainerHillResumeTimer: @ 0x081D50A8
+TrainerHillResumeTimer:
 	push {lr}
 	ldr r0, _081D50D0
 	ldr r2, [r0]
@@ -747,7 +747,7 @@ TrainerHillResumeTimer: @ 0x081D50A8
 	str r0, [r2]
 	b _081D50E6
 	.align 2, 0
-_081D50D0: .4byte 0x03005AEC
+_081D50D0: .4byte gSaveBlock1Ptr
 _081D50D4: .4byte 0x00003D6E
 _081D50D8: .4byte 0x00003D64
 _081D50DC: .4byte 0x00034BBE
@@ -761,7 +761,7 @@ _081D50E6:
 	thumb_func_end TrainerHillResumeTimer
 
 	thumb_func_start TrainerHillSetPlayerLost
-TrainerHillSetPlayerLost: @ 0x081D50EC
+TrainerHillSetPlayerLost:
 	ldr r0, _081D5100
 	ldr r1, [r0]
 	ldr r0, _081D5104
@@ -772,12 +772,12 @@ TrainerHillSetPlayerLost: @ 0x081D50EC
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_081D5100: .4byte 0x03005AEC
+_081D5100: .4byte gSaveBlock1Ptr
 _081D5104: .4byte 0x00003D6E
 	thumb_func_end TrainerHillSetPlayerLost
 
 	thumb_func_start TrainerHillGetChallengeStatus
-TrainerHillGetChallengeStatus: @ 0x081D5108
+TrainerHillGetChallengeStatus:
 	push {lr}
 	ldr r0, _081D512C
 	ldr r0, [r0]
@@ -796,7 +796,7 @@ TrainerHillGetChallengeStatus: @ 0x081D5108
 	movs r0, #0
 	b _081D5158
 	.align 2, 0
-_081D512C: .4byte 0x03005AEC
+_081D512C: .4byte gSaveBlock1Ptr
 _081D5130: .4byte 0x00003D6E
 _081D5134: .4byte gSpecialVar_Result
 _081D5138:
@@ -825,7 +825,7 @@ _081D5160: .4byte gSpecialVar_Result
 	thumb_func_end TrainerHillGetChallengeStatus
 
 	thumb_func_start BufferChallengeTime
-BufferChallengeTime: @ 0x081D5164
+BufferChallengeTime:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _081D51D8
 	ldr r0, [r0]
@@ -878,7 +878,7 @@ _081D5178:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D51D8: .4byte 0x03005AEC
+_081D51D8: .4byte gSaveBlock1Ptr
 _081D51DC: .4byte 0x00003D64
 _081D51E0: .4byte 0x00034BBE
 _081D51E4: .4byte 0x00034BBF
@@ -888,7 +888,7 @@ _081D51F0: .4byte gStringVar3
 	thumb_func_end BufferChallengeTime
 
 	thumb_func_start GetAllFloorsUsed
-GetAllFloorsUsed: @ 0x081D51F4
+GetAllFloorsUsed:
 	push {lr}
 	bl SetUpDataStruct
 	ldr r0, _081D5218
@@ -921,7 +921,7 @@ _081D5234: .4byte gSpecialVar_Result
 	thumb_func_end GetAllFloorsUsed
 
 	thumb_func_start GetInEReaderMode
-GetInEReaderMode: @ 0x081D5238
+GetInEReaderMode:
 	push {r4, lr}
 	bl SetUpDataStruct
 	ldr r0, _081D5260
@@ -988,7 +988,7 @@ _081D5296:
 	strh r1, [r0, #2]
 	b _081D52E2
 	.align 2, 0
-_081D52C4: .4byte 0x03005AEC
+_081D52C4: .4byte gSaveBlock1Ptr
 _081D52C8: .4byte 0x00003D6D
 _081D52CC: .4byte sTrainerHillDataStruct
 _081D52D0: .4byte 0x00003D6E
@@ -1008,7 +1008,7 @@ _081D52EC: .4byte gSpecialVar_Result
 	thumb_func_end GetInEReaderMode
 
 	thumb_func_start InTrainerHillChallenge
-InTrainerHillChallenge: @ 0x081D52F0
+InTrainerHillChallenge:
 	push {lr}
 	ldr r0, _081D5320
 	bl VarGet
@@ -1033,7 +1033,7 @@ _081D531A:
 	b _081D532E
 	.align 2, 0
 _081D5320: .4byte 0x000040D6
-_081D5324: .4byte 0x03005AEC
+_081D5324: .4byte gSaveBlock1Ptr
 _081D5328: .4byte 0x00003D6E
 _081D532C:
 	movs r0, #1
@@ -1044,7 +1044,7 @@ _081D532E:
 	thumb_func_end InTrainerHillChallenge
 
 	thumb_func_start IsTrainerHillChallengeActive
-IsTrainerHillChallengeActive: @ 0x081D5334
+IsTrainerHillChallengeActive:
 	push {lr}
 	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18
@@ -1068,13 +1068,13 @@ _081D5358: .4byte gSpecialVar_Result
 	thumb_func_end IsTrainerHillChallengeActive
 
 	thumb_func_start nullsub_129
-nullsub_129: @ 0x081D535C
+nullsub_129:
 	bx lr
 	.align 2, 0
 	thumb_func_end nullsub_129
 
 	thumb_func_start TrainerHill_ResetRunStateIfCourseChanged
-TrainerHill_ResetRunStateIfCourseChanged: @ 0x081D5360
+TrainerHill_ResetRunStateIfCourseChanged:
 	push {r4, lr}
 	ldr r4, _081D53AC
 	ldr r0, [r4]
@@ -1114,18 +1114,18 @@ _081D53A6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D53AC: .4byte 0x03005AEC
+_081D53AC: .4byte gSaveBlock1Ptr
 _081D53B0: .4byte 0x00003D6D
 _081D53B4: .4byte sTrainerHillDataStruct
 _081D53B8: .4byte 0x00003D68
 _081D53BC: .4byte 0x00034BBF
 _081D53C0: .4byte 0x00003D6E
-_081D53C4: .4byte 0x03005AF0
+_081D53C4: .4byte gSaveBlock2Ptr
 _081D53C8: .4byte 0x00000EF9
 	thumb_func_end TrainerHill_ResetRunStateIfCourseChanged
 
 	thumb_func_start PrintOnTrainerHillRecordsWindow
-PrintOnTrainerHillRecordsWindow: @ 0x081D53CC
+PrintOnTrainerHillRecordsWindow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1315,14 +1315,14 @@ _081D5564: .4byte gTrainerHillData_085FB8E0
 _081D5568: .4byte gText_TimeBoard
 _081D556C: .4byte gText_TimeCleared
 _081D5570: .4byte sTrainerHillDataStruct
-_081D5574: .4byte 0x03005AEC
+_081D5574: .4byte gSaveBlock1Ptr
 _081D5578: .4byte 0x00003D68
 _081D557C: .4byte gStringVar1
 _081D5580: .4byte gStringVar2
 _081D5584: .4byte gStringVar3
 _081D5588: .4byte gStringVar4
 _081D558C: .4byte TrainerHill_Entrance_Text_ChallengeTime_Copy_Battle
-_081D5590: .4byte 0x03005AF0
+_081D5590: .4byte gSaveBlock2Ptr
 _081D5594: .4byte 0x00000EF9
 _081D5598: .4byte gTrainerHillData_085FB90C
 _081D559C: .4byte 0x00034BBF
@@ -1490,19 +1490,19 @@ _081D56E4: .4byte gTrainerHillData_085FB90C
 	thumb_func_end PrintOnTrainerHillRecordsWindow
 
 	thumb_func_start GetTimerValue
-GetTimerValue: @ 0x081D56E8
+GetTimerValue:
 	ldr r0, [r0]
 	bx lr
 	thumb_func_end GetTimerValue
 
 	thumb_func_start SetTimerValue
-SetTimerValue: @ 0x081D56EC
+SetTimerValue:
 	str r1, [r0]
 	bx lr
 	thumb_func_end SetTimerValue
 
 	thumb_func_start LoadTrainerHillObjectEventTemplates
-LoadTrainerHillObjectEventTemplates: @ 0x081D56F0
+LoadTrainerHillObjectEventTemplates:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1648,8 +1648,8 @@ _081D5806:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D5818: .4byte 0x03005AEC
-_081D581C: .4byte 0x03005AF0
+_081D5818: .4byte gSaveBlock1Ptr
+_081D581C: .4byte gSaveBlock2Ptr
 _081D5820: .4byte 0x00000CB4
 _081D5824: .4byte 0x0000FFFF
 _081D5828: .4byte PLTT + 0x180
@@ -1661,7 +1661,7 @@ _081D583C: .4byte TrainerHill_EventScript_TrainerBattle
 	thumb_func_end LoadTrainerHillObjectEventTemplates
 
 	thumb_func_start LoadTrainerHillFloorObjectEventScripts
-LoadTrainerHillFloorObjectEventScripts: @ 0x081D5840
+LoadTrainerHillFloorObjectEventScripts:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r5, #1
@@ -1706,7 +1706,7 @@ _081D588E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D589C: .4byte 0x03005AEC
+_081D589C: .4byte gSaveBlock1Ptr
 _081D58A0: .4byte 0x00003D6D
 _081D58A4: .4byte sTrainerHillDataStruct
 _081D58A8: .4byte 0x00003D6E
@@ -1714,7 +1714,7 @@ _081D58AC: .4byte PLTT + 0x180
 	thumb_func_end LoadTrainerHillFloorObjectEventScripts
 
 	thumb_func_start GetMapDataForFloor
-GetMapDataForFloor: @ 0x081D58B0
+GetMapDataForFloor:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1763,7 +1763,7 @@ _081D5908: .4byte sTrainerHillDataStruct
 	thumb_func_end GetMapDataForFloor
 
 	thumb_func_start GenerateTrainerHillFloorLayout
-GenerateTrainerHillFloorLayout: @ 0x081D590C
+GenerateTrainerHillFloorLayout:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1804,7 +1804,7 @@ _081D5958:
 	bl FreeTrainerHillBattleStruct
 	b _081D59FC
 	.align 2, 0
-_081D5964: .4byte 0x03005AEC
+_081D5964: .4byte gSaveBlock1Ptr
 _081D5968: .4byte 0x00003D6D
 _081D596C: .4byte sTrainerHillDataStruct
 _081D5970: .4byte 0x00003D6E
@@ -1885,11 +1885,11 @@ _081D59FC:
 	bx r0
 	.align 2, 0
 _081D5A08: .4byte gMapHeader
-_081D5A0C: .4byte 0x03005B20
+_081D5A0C: .4byte sRuntimeWork19
 	thumb_func_end GenerateTrainerHillFloorLayout
 
 	thumb_func_start InTrainerHill
-InTrainerHill: @ 0x081D5A10
+InTrainerHill:
 	push {lr}
 	ldr r1, _081D5A30
 	ldr r2, _081D5A34
@@ -1912,7 +1912,7 @@ _081D5A34: .4byte 0xFFFFFE61
 	thumb_func_end InTrainerHill
 
 	thumb_func_start GetCurrentTrainerHillMapId
-GetCurrentTrainerHillMapId: @ 0x081D5A38
+GetCurrentTrainerHillMapId:
 	push {lr}
 	ldr r0, _081D5A48
 	ldrh r2, [r0, #0x12]
@@ -1969,7 +1969,7 @@ _081D5A94:
 	thumb_func_end GetCurrentTrainerHillMapId
 
 	thumb_func_start OnTrainerHillRoof
-OnTrainerHillRoof: @ 0x081D5A9C
+OnTrainerHillRoof:
 	push {lr}
 	ldr r0, _081D5AB4
 	ldrh r1, [r0, #0x12]
@@ -1988,7 +1988,7 @@ _081D5AB8: .4byte 0x000001A3
 	thumb_func_end OnTrainerHillRoof
 
 	thumb_func_start SetWarpDestinationTrainerHill4F
-SetWarpDestinationTrainerHill4F: @ 0x081D5ABC
+SetWarpDestinationTrainerHill4F:
 	push {lr}
 	movs r0, #0x1a
 	movs r1, #0x40
@@ -2001,7 +2001,7 @@ SetWarpDestinationTrainerHill4F: @ 0x081D5ABC
 	thumb_func_end SetWarpDestinationTrainerHill4F
 
 	thumb_func_start SetWarpDestinationTrainerHillFinalFloor
-SetWarpDestinationTrainerHillFinalFloor: @ 0x081D5AD0
+SetWarpDestinationTrainerHillFinalFloor:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2043,7 +2043,7 @@ _081D5B18: .4byte gTrainerHillNextFloorMapNums
 	thumb_func_end SetWarpDestinationTrainerHillFinalFloor
 
 	thumb_func_start LocalIdToHillTrainerId
-LocalIdToHillTrainerId: @ 0x081D5B1C
+LocalIdToHillTrainerId:
 	lsls r0, r0, #0x18
 	ldr r1, _081D5B30
 	ldr r1, [r1]
@@ -2054,12 +2054,12 @@ LocalIdToHillTrainerId: @ 0x081D5B1C
 	ldrh r0, [r1]
 	bx lr
 	.align 2, 0
-_081D5B30: .4byte 0x03005AF0
+_081D5B30: .4byte gSaveBlock2Ptr
 _081D5B34: .4byte 0x00000CB2
 	thumb_func_end LocalIdToHillTrainerId
 
 	thumb_func_start GetHillTrainerFlag
-GetHillTrainerFlag: @ 0x081D5B38
+GetHillTrainerFlag:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2092,12 +2092,12 @@ GetHillTrainerFlag: @ 0x081D5B38
 	bx r1
 	.align 2, 0
 _081D5B78: .4byte gObjectEvents
-_081D5B7C: .4byte 0x03005AF0
+_081D5B7C: .4byte gSaveBlock2Ptr
 _081D5B80: .4byte gBitTable
 	thumb_func_end GetHillTrainerFlag
 
 	thumb_func_start SetHillTrainerFlag
-SetHillTrainerFlag: @ 0x081D5B84
+SetHillTrainerFlag:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2135,7 +2135,7 @@ _081D5BA0:
 	b _081D5BE6
 	.align 2, 0
 _081D5BCC: .4byte gTrainerBattleOpponent_A
-_081D5BD0: .4byte 0x03005AF0
+_081D5BD0: .4byte gSaveBlock2Ptr
 _081D5BD4: .4byte gBitTable
 _081D5BD8: .4byte 0x00000CB4
 _081D5BDC:
@@ -2197,7 +2197,7 @@ _081D5C3E:
 	thumb_func_end SetHillTrainerFlag
 
 	thumb_func_start GetTrainerHillTrainerScript
-GetTrainerHillTrainerScript: @ 0x081D5C48
+GetTrainerHillTrainerScript:
 	ldr r0, _081D5C4C
 	bx lr
 	.align 2, 0
@@ -2205,7 +2205,7 @@ _081D5C4C: .4byte TrainerHill_EventScript_TrainerBattle
 	thumb_func_end GetTrainerHillTrainerScript
 
 	thumb_func_start ShowTrainerHillPostBattleText
-ShowTrainerHillPostBattleText: @ 0x081D5C50
+ShowTrainerHillPostBattleText:
 	push {lr}
 	ldr r0, _081D5C64
 	ldrh r1, [r0]
@@ -2219,7 +2219,7 @@ _081D5C64: .4byte gSpecialVar_LastTalked
 	thumb_func_end ShowTrainerHillPostBattleText
 
 	thumb_func_start CreateNPCTrainerHillParty
-CreateNPCTrainerHillParty: @ 0x081D5C68
+CreateNPCTrainerHillParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2310,7 +2310,7 @@ _081D5D1C: .4byte sTrainerHillDataStruct
 	thumb_func_end CreateNPCTrainerHillParty
 
 	thumb_func_start FillHillTrainerParty
-FillHillTrainerParty: @ 0x081D5D20
+FillHillTrainerParty:
 	push {lr}
 	bl ZeroEnemyPartyMons
 	ldr r0, _081D5D34
@@ -2324,7 +2324,7 @@ _081D5D34: .4byte gTrainerBattleOpponent_A
 	thumb_func_end FillHillTrainerParty
 
 	thumb_func_start FillHillTrainersParties
-FillHillTrainersParties: @ 0x081D5D38
+FillHillTrainersParties:
 	push {lr}
 	bl ZeroEnemyPartyMons
 	ldr r0, _081D5D58
@@ -2343,13 +2343,13 @@ _081D5D5C: .4byte gTrainerBattleOpponent_B
 	thumb_func_end FillHillTrainersParties
 
 	thumb_func_start GetTrainerHillAIFlags
-GetTrainerHillAIFlags: @ 0x081D5D60
+GetTrainerHillAIFlags:
 	movs r0, #7
 	bx lr
 	thumb_func_end GetTrainerHillAIFlags
 
 	thumb_func_start GetTrainerEncounterMusicIdInTrainerHill
-GetTrainerEncounterMusicIdInTrainerHill: @ 0x081D5D64
+GetTrainerEncounterMusicIdInTrainerHill:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -2403,7 +2403,7 @@ _081D5DC6:
 	thumb_func_end GetTrainerEncounterMusicIdInTrainerHill
 
 	thumb_func_start SetTrainerHillMonLevel
-SetTrainerHillMonLevel: @ 0x081D5DCC
+SetTrainerHillMonLevel:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -2452,7 +2452,7 @@ _081D5E2C: .4byte gSpeciesInfo
 	thumb_func_end SetTrainerHillMonLevel
 
 	thumb_func_start GetNumFloorsInTrainerHillChallenge
-GetNumFloorsInTrainerHillChallenge: @ 0x081D5E30
+GetNumFloorsInTrainerHillChallenge:
 	push {r4, lr}
 	bl SetUpDataStruct
 	ldr r0, _081D5E48
@@ -2468,7 +2468,7 @@ _081D5E48: .4byte sTrainerHillDataStruct
 	thumb_func_end GetNumFloorsInTrainerHillChallenge
 
 	thumb_func_start SetAllTrainerFlags
-SetAllTrainerFlags: @ 0x081D5E4C
+SetAllTrainerFlags:
 	ldr r0, _081D5E5C
 	ldr r0, [r0]
 	movs r1, #0xee
@@ -2478,11 +2478,11 @@ SetAllTrainerFlags: @ 0x081D5E4C
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_081D5E5C: .4byte 0x03005AF0
+_081D5E5C: .4byte gSaveBlock2Ptr
 	thumb_func_end SetAllTrainerFlags
 
 	thumb_func_start TryLoadTrainerHillEReaderPalette
-TryLoadTrainerHillEReaderPalette: @ 0x081D5E60
+TryLoadTrainerHillEReaderPalette:
 	push {lr}
 	bl OnTrainerHillEReaderChallengeFloor
 	cmp r0, #1
@@ -2499,7 +2499,7 @@ _081D5E78: .4byte sEReader_Pal
 	thumb_func_end TryLoadTrainerHillEReaderPalette
 
 	thumb_func_start GetGameSaved
-GetGameSaved: @ 0x081D5E7C
+GetGameSaved:
 	ldr r1, _081D5E90
 	ldr r0, _081D5E94
 	ldr r0, [r0]
@@ -2511,12 +2511,12 @@ GetGameSaved: @ 0x081D5E7C
 	bx lr
 	.align 2, 0
 _081D5E90: .4byte gSpecialVar_Result
-_081D5E94: .4byte 0x03005AF0
+_081D5E94: .4byte gSaveBlock2Ptr
 _081D5E98: .4byte 0x00000EF9
 	thumb_func_end GetGameSaved
 
 	thumb_func_start SetGameSaved
-SetGameSaved: @ 0x081D5E9C
+SetGameSaved:
 	ldr r0, _081D5EB0
 	ldr r1, [r0]
 	ldr r0, _081D5EB4
@@ -2527,12 +2527,12 @@ SetGameSaved: @ 0x081D5E9C
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_081D5EB0: .4byte 0x03005AF0
+_081D5EB0: .4byte gSaveBlock2Ptr
 _081D5EB4: .4byte 0x00000EF9
 	thumb_func_end SetGameSaved
 
 	thumb_func_start ClearGameSaved
-ClearGameSaved: @ 0x081D5EB8
+ClearGameSaved:
 	ldr r0, _081D5ECC
 	ldr r1, [r0]
 	ldr r0, _081D5ED0
@@ -2543,12 +2543,12 @@ ClearGameSaved: @ 0x081D5EB8
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_081D5ECC: .4byte 0x03005AF0
+_081D5ECC: .4byte gSaveBlock2Ptr
 _081D5ED0: .4byte 0x00000EF9
 	thumb_func_end ClearGameSaved
 
 	thumb_func_start OnTrainerHillEReaderChallengeFloor
-OnTrainerHillEReaderChallengeFloor: @ 0x081D5ED4
+OnTrainerHillEReaderChallengeFloor:
 	push {lr}
 	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18
@@ -2577,7 +2577,7 @@ _081D5F02:
 	thumb_func_end OnTrainerHillEReaderChallengeFloor
 
 	thumb_func_start GetChallengeWon
-GetChallengeWon: @ 0x081D5F08
+GetChallengeWon:
 	push {lr}
 	ldr r0, _081D5F24
 	ldr r0, [r0]
@@ -2592,7 +2592,7 @@ GetChallengeWon: @ 0x081D5F08
 	movs r0, #0
 	b _081D5F34
 	.align 2, 0
-_081D5F24: .4byte 0x03005AEC
+_081D5F24: .4byte gSaveBlock1Ptr
 _081D5F28: .4byte 0x00003D6E
 _081D5F2C: .4byte gSpecialVar_Result
 _081D5F30:
@@ -2607,7 +2607,7 @@ _081D5F3C: .4byte gSpecialVar_Result
 	thumb_func_end GetChallengeWon
 
 	thumb_func_start GetPrizeListId
-GetPrizeListId: @ 0x081D5F40
+GetPrizeListId:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -2656,7 +2656,7 @@ _081D5F94: .4byte sTrainerHillDataStruct
 	thumb_func_end GetPrizeListId
 
 	thumb_func_start TrainerHill_GetPrizeItemId
-TrainerHill_GetPrizeItemId: @ 0x081D5F98
+TrainerHill_GetPrizeItemId:
 	push {r4, lr}
 	movs r3, #0
 	movs r2, #0
@@ -2750,7 +2750,7 @@ _081D6042:
 	bx r1
 	.align 2, 0
 _081D6050: .4byte gTrainerHillData_085FB8B8
-_081D6054: .4byte 0x03005AEC
+_081D6054: .4byte gSaveBlock1Ptr
 _081D6058: .4byte 0x00003D64
 	thumb_func_end TrainerHill_GetPrizeItemId
 

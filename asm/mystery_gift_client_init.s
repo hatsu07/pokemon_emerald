@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mevent_client_init
-mevent_client_init: @ 0x0801D31C
+mevent_client_init:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}

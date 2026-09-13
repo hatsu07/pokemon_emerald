@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CB2_BuyMenu
-CB2_BuyMenu: @ 0x080DEFF0
+CB2_BuyMenu:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -79,7 +79,7 @@ _080DF094: .4byte Task_ShopMenu
 	thumb_func_end CB2_BuyMenu
 
 	thumb_func_start SetShopMenuCallback
-SetShopMenuCallback: @ 0x080DF098
+SetShopMenuCallback:
 	ldr r1, _080DF0A0
 	str r0, [r1]
 	bx lr
@@ -88,7 +88,7 @@ _080DF0A0: .4byte sMartInfo
 	thumb_func_end SetShopMenuCallback
 
 	thumb_func_start SetShopItemsForSale
-SetShopItemsForSale: @ 0x080DF0A4
+SetShopItemsForSale:
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0
@@ -118,7 +118,7 @@ _080DF0D0: .4byte sMartInfo
 	thumb_func_end SetShopItemsForSale
 
 	thumb_func_start Task_ShopMenu
-Task_ShopMenu: @ 0x080DF0D4
+Task_ShopMenu:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -155,7 +155,7 @@ _080DF118: .4byte sMartInfo
 	thumb_func_end Task_ShopMenu
 
 	thumb_func_start Task_HandleShopMenuBuy
-Task_HandleShopMenuBuy: @ 0x080DF11C
+Task_HandleShopMenuBuy:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -179,13 +179,13 @@ Task_HandleShopMenuBuy: @ 0x080DF11C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF14C: .4byte 0x03005B68
+_080DF14C: .4byte sTaskWork1
 _080DF150: .4byte CB2_InitBuyMenu
 _080DF154: .4byte Task_GoToBuyOrSellMenu
 	thumb_func_end Task_HandleShopMenuBuy
 
 	thumb_func_start Task_HandleShopMenuSell
-Task_HandleShopMenuSell: @ 0x080DF158
+Task_HandleShopMenuSell:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -209,13 +209,13 @@ Task_HandleShopMenuSell: @ 0x080DF158
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF188: .4byte 0x03005B68
+_080DF188: .4byte sTaskWork1
 _080DF18C: .4byte CB2_GoToSellMenu
 _080DF190: .4byte Task_GoToBuyOrSellMenu
 	thumb_func_end Task_HandleShopMenuSell
 
 	thumb_func_start CB2_ExitSellMenu
-CB2_ExitSellMenu: @ 0x080DF194
+CB2_ExitSellMenu:
 	push {lr}
 	ldr r0, _080DF1A8
 	ldr r1, _080DF1AC
@@ -225,13 +225,13 @@ CB2_ExitSellMenu: @ 0x080DF194
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF1A8: .4byte 0x03005B0C
+_080DF1A8: .4byte gFieldCallback
 _080DF1AC: .4byte MapPostLoadHook_ReturnToShopMenu
 _080DF1B0: .4byte CB2_ReturnToField
 	thumb_func_end CB2_ExitSellMenu
 
 	thumb_func_start Task_HandleShopMenuQuit
-Task_HandleShopMenuQuit: @ 0x080DF1B4
+Task_HandleShopMenuQuit:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -259,7 +259,7 @@ _080DF1EC: .4byte sMartInfo
 	thumb_func_end Task_HandleShopMenuQuit
 
 	thumb_func_start Task_GoToBuyOrSellMenu
-Task_GoToBuyOrSellMenu: @ 0x080DF1F0
+Task_GoToBuyOrSellMenu:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -286,12 +286,12 @@ _080DF21E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF224: .4byte 0x03005B68
+_080DF224: .4byte sTaskWork1
 _080DF228: .4byte gPaletteFade
 	thumb_func_end Task_GoToBuyOrSellMenu
 
 	thumb_func_start MapPostLoadHook_ReturnToShopMenu
-MapPostLoadHook_ReturnToShopMenu: @ 0x080DF22C
+MapPostLoadHook_ReturnToShopMenu:
 	push {lr}
 	bl pal_fill_black
 	ldr r0, _080DF240
@@ -304,7 +304,7 @@ _080DF240: .4byte Task_ReturnToShopMenu
 	thumb_func_end MapPostLoadHook_ReturnToShopMenu
 
 	thumb_func_start Task_ReturnToShopMenu
-Task_ReturnToShopMenu: @ 0x080DF244
+Task_ReturnToShopMenu:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -342,7 +342,7 @@ _080DF28C: .4byte ShowShopMenuAfterExitingBuyOrSellMenu
 	thumb_func_end Task_ReturnToShopMenu
 
 	thumb_func_start ShowShopMenuAfterExitingBuyOrSellMenu
-ShowShopMenuAfterExitingBuyOrSellMenu: @ 0x080DF290
+ShowShopMenuAfterExitingBuyOrSellMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -360,7 +360,7 @@ _080DF2AC: .4byte sMartInfo
 	thumb_func_end ShowShopMenuAfterExitingBuyOrSellMenu
 
 	thumb_func_start BuyMenuPrintPriceInList
-BuyMenuPrintPriceInList: @ 0x080DF2B0
+BuyMenuPrintPriceInList:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -373,7 +373,7 @@ BuyMenuPrintPriceInList: @ 0x080DF2B0
 	thumb_func_end BuyMenuPrintPriceInList
 
 	thumb_func_start VBlankCB_BuyMenu
-VBlankCB_BuyMenu: @ 0x080DF2CC
+VBlankCB_BuyMenu:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -384,7 +384,7 @@ VBlankCB_BuyMenu: @ 0x080DF2CC
 	thumb_func_end VBlankCB_BuyMenu
 
 	thumb_func_start CB2_InitBuyMenu
-CB2_InitBuyMenu: @ 0x080DF2E0
+CB2_InitBuyMenu:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r0, _080DF354
@@ -440,7 +440,7 @@ _080DF2F8:
 _080DF354: .4byte gMain
 _080DF358: .4byte Task_BuyMenu
 _080DF35C: .4byte sSaveAndFrontendWork24
-_080DF360: .4byte 0x03005B60
+_080DF360: .4byte gTasks
 _080DF364: .4byte VBlankCB_BuyMenu
 _080DF368: .4byte BuyMenuPrintPriceInList
 _080DF36C:
@@ -536,7 +536,7 @@ _080DF440:
 	thumb_func_end CB2_InitBuyMenu
 
 	thumb_func_start BuyMenuFreeMemory
-BuyMenuFreeMemory: @ 0x080DF448
+BuyMenuFreeMemory:
 	push {lr}
 	ldr r0, _080DF46C
 	ldr r0, [r0]
@@ -557,7 +557,7 @@ _080DF474: .4byte sItemNames
 	thumb_func_end BuyMenuFreeMemory
 
 	thumb_func_start BuyMenuBuildListMenuTemplate
-BuyMenuBuildListMenuTemplate: @ 0x080DF478
+BuyMenuBuildListMenuTemplate:
 	push {r4, r5, r6, r7, lr}
 	ldr r7, _080DF518
 	ldr r4, _080DF51C
@@ -663,7 +663,7 @@ _080DF550: .4byte 0x2004
 	thumb_func_end BuyMenuBuildListMenuTemplate
 
 	thumb_func_start BuyMenuSetListEntry
-BuyMenuSetListEntry: @ 0x080DF554
+BuyMenuSetListEntry:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r2, #0
@@ -698,7 +698,7 @@ _080DF590: .4byte gDecorationNameFields
 	thumb_func_end BuyMenuSetListEntry
 
 	thumb_func_start BuyMenuPrintItemDescriptionAndShowItemIcon
-BuyMenuPrintItemDescriptionAndShowItemIcon: @ 0x080DF594
+BuyMenuPrintItemDescriptionAndShowItemIcon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -807,7 +807,7 @@ _080DF66C: .4byte gText_QuitShopping
 	thumb_func_end BuyMenuPrintItemDescriptionAndShowItemIcon
 
 	thumb_func_start CreateShopMenu
-CreateShopMenu: @ 0x080DF670
+CreateShopMenu:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r3, r1, #0
@@ -882,7 +882,7 @@ _080DF708: .4byte gText_PokedollarVar1
 	thumb_func_end CreateShopMenu
 
 	thumb_func_start BuyMenuAddScrollIndicatorArrows
-BuyMenuAddScrollIndicatorArrows: @ 0x080DF70C
+BuyMenuAddScrollIndicatorArrows:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	ldr r5, _080DF754
@@ -927,7 +927,7 @@ _080DF764: .4byte 0x2008
 	thumb_func_end BuyMenuAddScrollIndicatorArrows
 
 	thumb_func_start BuyMenuRemoveScrollIndicatorArrows
-BuyMenuRemoveScrollIndicatorArrows: @ 0x080DF768
+BuyMenuRemoveScrollIndicatorArrows:
 	push {r4, lr}
 	ldr r4, _080DF78C
 	ldr r0, [r4]
@@ -952,7 +952,7 @@ _080DF790: .4byte 0x0000200B
 	thumb_func_end BuyMenuRemoveScrollIndicatorArrows
 
 	thumb_func_start BuyMenuPrintCursor
-BuyMenuPrintCursor: @ 0x080DF794
+BuyMenuPrintCursor:
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -980,7 +980,7 @@ _080DF7C4: .4byte gText_MenuSelectorArrow
 	thumb_func_end BuyMenuPrintCursor
 
 	thumb_func_start BuyMenuAddItemIcon
-BuyMenuAddItemIcon: @ 0x080DF7C8
+BuyMenuAddItemIcon:
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x10
@@ -1055,7 +1055,7 @@ _080DF85C: .4byte 0x0000083E
 	thumb_func_end BuyMenuAddItemIcon
 
 	thumb_func_start BuyMenuRemoveItemIcon
-BuyMenuRemoveItemIcon: @ 0x080DF860
+BuyMenuRemoveItemIcon:
 	push {r4, r5, lr}
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
@@ -1094,7 +1094,7 @@ _080DF8AC: .4byte gSprites
 	thumb_func_end BuyMenuRemoveItemIcon
 
 	thumb_func_start BuyMenuInitBgs
-BuyMenuInitBgs: @ 0x080DF8B0
+BuyMenuInitBgs:
 	push {r4, lr}
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
@@ -1169,7 +1169,7 @@ _080DF964: .4byte sShopData
 	thumb_func_end BuyMenuInitBgs
 
 	thumb_func_start BuyMenuDecompressBgGraphics
-BuyMenuDecompressBgGraphics: @ 0x080DF968
+BuyMenuDecompressBgGraphics:
 	push {lr}
 	sub sp, #4
 	ldr r1, _080DF998
@@ -1200,7 +1200,7 @@ _080DF9A8: .4byte gShopMenu_Pal
 	thumb_func_end BuyMenuDecompressBgGraphics
 
 	thumb_func_start BuyMenuInitWindows
-BuyMenuInitWindows: @ 0x080DF9AC
+BuyMenuInitWindows:
 	push {lr}
 	ldr r0, _080DF9E4
 	bl InitWindows
@@ -1226,7 +1226,7 @@ _080DF9E4: .4byte gShopData_085629F4
 	thumb_func_end BuyMenuInitWindows
 
 	thumb_func_start BuyMenuPrint
-BuyMenuPrint: @ 0x080DF9E8
+BuyMenuPrint:
 	push {r4, r5, r6, lr}
 	sub sp, #0x14
 	ldr r6, [sp, #0x24]
@@ -1262,7 +1262,7 @@ _080DFA28: .4byte gShopData_08562A34
 	thumb_func_end BuyMenuPrint
 
 	thumb_func_start BuyMenuDisplayMessage
-BuyMenuDisplayMessage: @ 0x080DFA2C
+BuyMenuDisplayMessage:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1293,7 +1293,7 @@ BuyMenuDisplayMessage: @ 0x080DFA2C
 	thumb_func_end BuyMenuDisplayMessage
 
 	thumb_func_start BuyMenuDrawGraphics
-BuyMenuDrawGraphics: @ 0x080DFA68
+BuyMenuDrawGraphics:
 	push {lr}
 	bl BuyMenuDrawMapGraphics
 	bl BuyMenuCopyMenuBgToBg1TilemapBuffer
@@ -1322,11 +1322,11 @@ BuyMenuDrawGraphics: @ 0x080DFA68
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DFAB0: .4byte 0x03005AEC
+_080DFAB0: .4byte gSaveBlock1Ptr
 	thumb_func_end BuyMenuDrawGraphics
 
 	thumb_func_start BuyMenuDrawMapGraphics
-BuyMenuDrawMapGraphics: @ 0x080DFAB4
+BuyMenuDrawMapGraphics:
 	push {lr}
 	bl BuyMenuCollectEventObjectData
 	bl BuyMenuDrawEventObjects
@@ -1337,7 +1337,7 @@ BuyMenuDrawMapGraphics: @ 0x080DFAB4
 	thumb_func_end BuyMenuDrawMapGraphics
 
 	thumb_func_start BuyMenuDrawMapBg
-BuyMenuDrawMapBg: @ 0x080DFAC8
+BuyMenuDrawMapBg:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1458,7 +1458,7 @@ _080DFBB0: .4byte 0xFFFFFE00
 	thumb_func_end BuyMenuDrawMapBg
 
 	thumb_func_start BuyMenuDrawMapMetatile
-BuyMenuDrawMapMetatile: @ 0x080DFBB4
+BuyMenuDrawMapMetatile:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r2, #0
 	lsls r3, r3, #0x18
@@ -1558,7 +1558,7 @@ _080DFC74: .4byte sShopData
 	thumb_func_end BuyMenuDrawMapMetatile
 
 	thumb_func_start BuyMenuDrawMapMetatileLayer
-BuyMenuDrawMapMetatileLayer: @ 0x080DFC78
+BuyMenuDrawMapMetatileLayer:
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	lsls r2, r2, #0x10
@@ -1582,7 +1582,7 @@ BuyMenuDrawMapMetatileLayer: @ 0x080DFC78
 	thumb_func_end BuyMenuDrawMapMetatileLayer
 
 	thumb_func_start BuyMenuCollectEventObjectData
-BuyMenuCollectEventObjectData: @ 0x080DFCA0
+BuyMenuCollectEventObjectData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1786,7 +1786,7 @@ _080DFE30: .4byte 0x2016
 	thumb_func_end BuyMenuCollectEventObjectData
 
 	thumb_func_start BuyMenuDrawEventObjects
-BuyMenuDrawEventObjects: @ 0x080DFE34
+BuyMenuDrawEventObjects:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1927,7 +1927,7 @@ _080DFF54: .4byte 0x2016
 	thumb_func_end BuyMenuDrawEventObjects
 
 	thumb_func_start BuyMenuCheckIfEventObjectOverlapsMenuBg
-BuyMenuCheckIfEventObjectOverlapsMenuBg: @ 0x080DFF58
+BuyMenuCheckIfEventObjectOverlapsMenuBg:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #2
@@ -1954,7 +1954,7 @@ _080DFF7E:
 	thumb_func_end BuyMenuCheckIfEventObjectOverlapsMenuBg
 
 	thumb_func_start BuyMenuCopyMenuBgToBg1TilemapBuffer
-BuyMenuCopyMenuBgToBg1TilemapBuffer: @ 0x080DFF84
+BuyMenuCopyMenuBgToBg1TilemapBuffer:
 	push {r4, r5, r6, lr}
 	ldr r0, _080DFFC0
 	ldr r0, [r0]
@@ -1994,7 +1994,7 @@ _080DFFC8: .4byte 0x000003FF
 	thumb_func_end BuyMenuCopyMenuBgToBg1TilemapBuffer
 
 	thumb_func_start BuyMenuCheckForOverlapWithMenuBg
-BuyMenuCheckForOverlapWithMenuBg: @ 0x080DFFCC
+BuyMenuCheckForOverlapWithMenuBg:
 	push {lr}
 	ldr r2, _080E0000
 	ldr r2, [r2]
@@ -2032,7 +2032,7 @@ _080E0006:
 	thumb_func_end BuyMenuCheckForOverlapWithMenuBg
 
 	thumb_func_start Task_BuyMenu
-Task_BuyMenu: @ 0x080E000C
+Task_BuyMenu:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2071,7 +2071,7 @@ _080E002E:
 	bne _080E0076
 	b _080E01DA
 	.align 2, 0
-_080E0058: .4byte 0x03005B68
+_080E0058: .4byte sTaskWork1
 _080E005C: .4byte gPaletteFade
 _080E0060: .4byte sShopData
 _080E0064: .4byte 0x2008
@@ -2148,7 +2148,7 @@ _080E00DA:
 	b _080E0170
 	.align 2, 0
 _080E0104: .4byte gDecorations
-_080E0108: .4byte 0x03005AEC
+_080E0108: .4byte gSaveBlock1Ptr
 _080E010C: .4byte sShopData
 _080E0110: .4byte gText_YouDontHaveMoney
 _080E0114: .4byte BuyMenuReturnToItemList
@@ -2248,7 +2248,7 @@ _080E01EC: .4byte BuyMenuConfirmPurchase
 	thumb_func_end Task_BuyMenu
 
 	thumb_func_start Task_BuyHowManyDialogueInit
-Task_BuyHowManyDialogueInit: @ 0x080E01F0
+Task_BuyHowManyDialogueInit:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -2319,11 +2319,11 @@ Task_BuyHowManyDialogueInit: @ 0x080E01F0
 	strb r0, [r1]
 	b _080E02B2
 	.align 2, 0
-_080E0290: .4byte 0x03005B68
+_080E0290: .4byte sTaskWork1
 _080E0294: .4byte gStringVar1
 _080E0298: .4byte gStringVar4
 _080E029C: .4byte gText_InBagVar1
-_080E02A0: .4byte 0x03005AEC
+_080E02A0: .4byte gSaveBlock1Ptr
 _080E02A4: .4byte sShopData
 _080E02A8: .4byte 0x0000200A
 _080E02AC:
@@ -2344,12 +2344,12 @@ _080E02B2:
 	bx r0
 	.align 2, 0
 _080E02C8: .4byte 0x0000200A
-_080E02CC: .4byte 0x03005B60
+_080E02CC: .4byte gTasks
 _080E02D0: .4byte Task_BuyHowManyDialogueHandleInput
 	thumb_func_end Task_BuyHowManyDialogueInit
 
 	thumb_func_start Task_BuyHowManyDialogueHandleInput
-Task_BuyHowManyDialogueHandleInput: @ 0x080E02D4
+Task_BuyHowManyDialogueHandleInput:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2392,7 +2392,7 @@ Task_BuyHowManyDialogueHandleInput: @ 0x080E02D4
 	bl BuyMenuPrintItemQuantityAndPrice
 	b _080E03F0
 	.align 2, 0
-_080E0330: .4byte 0x03005B68
+_080E0330: .4byte sTaskWork1
 _080E0334: .4byte sShopData
 _080E0338: .4byte 0x0000200A
 _080E033C:
@@ -2473,7 +2473,7 @@ _080E03F0:
 	thumb_func_end Task_BuyHowManyDialogueHandleInput
 
 	thumb_func_start BuyMenuConfirmPurchase
-BuyMenuConfirmPurchase: @ 0x080E03F8
+BuyMenuConfirmPurchase:
 	push {lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -2499,7 +2499,7 @@ _080E0424: .4byte sShopPurchaseYesNoFuncs
 	thumb_func_end BuyMenuConfirmPurchase
 
 	thumb_func_start BuyMenuTryMakePurchase
-BuyMenuTryMakePurchase: @ 0x080E0428
+BuyMenuTryMakePurchase:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2530,7 +2530,7 @@ BuyMenuTryMakePurchase: @ 0x080E0428
 	bl RecordItemPurchase
 	b _080E04C6
 	.align 2, 0
-_080E046C: .4byte 0x03005B68
+_080E046C: .4byte sTaskWork1
 _080E0470: .4byte sMartInfo
 _080E0474: .4byte gText_HereYouGoThankYou
 _080E0478: .4byte BuyMenuSubtractMoney
@@ -2580,7 +2580,7 @@ _080E04D0: .4byte BuyMenuReturnToItemList
 	thumb_func_end BuyMenuTryMakePurchase
 
 	thumb_func_start BuyMenuSubtractMoney
-BuyMenuSubtractMoney: @ 0x080E04D4
+BuyMenuSubtractMoney:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2619,10 +2619,10 @@ BuyMenuSubtractMoney: @ 0x080E04D4
 	ldr r0, _080E0538
 	b _080E0548
 	.align 2, 0
-_080E0528: .4byte 0x03005AEC
+_080E0528: .4byte gSaveBlock1Ptr
 _080E052C: .4byte sShopData
 _080E0530: .4byte sMartInfo
-_080E0534: .4byte 0x03005B60
+_080E0534: .4byte gTasks
 _080E0538: .4byte Task_ReturnToItemListAfterItemPurchase
 _080E053C:
 	ldr r0, _080E0550
@@ -2637,12 +2637,12 @@ _080E0548:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E0550: .4byte 0x03005B60
+_080E0550: .4byte gTasks
 _080E0554: .4byte Task_ReturnToItemListAfterDecorationPurchase
 	thumb_func_end BuyMenuSubtractMoney
 
 	thumb_func_start Task_ReturnToItemListAfterItemPurchase
-Task_ReturnToItemListAfterItemPurchase: @ 0x080E0558
+Task_ReturnToItemListAfterItemPurchase:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2680,7 +2680,7 @@ Task_ReturnToItemListAfterItemPurchase: @ 0x080E0558
 	bl BuyMenuDisplayMessage
 	b _080E05BE
 	.align 2, 0
-_080E05A8: .4byte 0x03005B68
+_080E05A8: .4byte sTaskWork1
 _080E05AC: .4byte gMain
 _080E05B0: .4byte gText_ThrowInPremierBall
 _080E05B4: .4byte BuyMenuReturnToItemList
@@ -2694,7 +2694,7 @@ _080E05BE:
 	thumb_func_end Task_ReturnToItemListAfterItemPurchase
 
 	thumb_func_start Task_ReturnToItemListAfterDecorationPurchase
-Task_ReturnToItemListAfterDecorationPurchase: @ 0x080E05C4
+Task_ReturnToItemListAfterDecorationPurchase:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2717,7 +2717,7 @@ _080E05E8: .4byte gMain
 	thumb_func_end Task_ReturnToItemListAfterDecorationPurchase
 
 	thumb_func_start BuyMenuReturnToItemList
-BuyMenuReturnToItemList: @ 0x080E05EC
+BuyMenuReturnToItemList:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2747,12 +2747,12 @@ BuyMenuReturnToItemList: @ 0x080E05EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E0630: .4byte 0x03005B68
+_080E0630: .4byte sTaskWork1
 _080E0634: .4byte Task_BuyMenu
 	thumb_func_end BuyMenuReturnToItemList
 
 	thumb_func_start BuyMenuPrintItemQuantityAndPrice
-BuyMenuPrintItemQuantityAndPrice: @ 0x080E0638
+BuyMenuPrintItemQuantityAndPrice:
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -2800,7 +2800,7 @@ BuyMenuPrintItemQuantityAndPrice: @ 0x080E0638
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E06A0: .4byte 0x03005B68
+_080E06A0: .4byte sTaskWork1
 _080E06A4: .4byte sShopData
 _080E06A8: .4byte gStringVar1
 _080E06AC: .4byte gStringVar4
@@ -2808,7 +2808,7 @@ _080E06B0: .4byte gText_xVar1
 	thumb_func_end BuyMenuPrintItemQuantityAndPrice
 
 	thumb_func_start ExitBuyMenu
-ExitBuyMenu: @ 0x080E06B4
+ExitBuyMenu:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2836,14 +2836,14 @@ ExitBuyMenu: @ 0x080E06B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E06EC: .4byte 0x03005B0C
+_080E06EC: .4byte gFieldCallback
 _080E06F0: .4byte MapPostLoadHook_ReturnToShopMenu
-_080E06F4: .4byte 0x03005B60
+_080E06F4: .4byte gTasks
 _080E06F8: .4byte Task_ExitBuyMenu
 	thumb_func_end ExitBuyMenu
 
 	thumb_func_start Task_ExitBuyMenu
-Task_ExitBuyMenu: @ 0x080E06FC
+Task_ExitBuyMenu:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2869,7 +2869,7 @@ _080E072C: .4byte CB2_ReturnToField
 	thumb_func_end Task_ExitBuyMenu
 
 	thumb_func_start ClearItemPurchases
-ClearItemPurchases: @ 0x080E0730
+ClearItemPurchases:
 	push {lr}
 	ldr r0, _080E0748
 	movs r1, #0
@@ -2886,7 +2886,7 @@ _080E074C: .4byte gMartPurchaseHistory
 	thumb_func_end ClearItemPurchases
 
 	thumb_func_start RecordItemPurchase
-RecordItemPurchase: @ 0x080E0750
+RecordItemPurchase:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2919,7 +2919,7 @@ _080E0766:
 	strh r0, [r2, #2]
 	b _080E07C6
 	.align 2, 0
-_080E078C: .4byte 0x03005B68
+_080E078C: .4byte sTaskWork1
 _080E0790: .4byte gMartPurchaseHistory
 _080E0794:
 	ldrh r0, [r4, #2]
@@ -2957,7 +2957,7 @@ _080E07CC: .4byte sPurchaseHistoryId
 	thumb_func_end RecordItemPurchase
 
 	thumb_func_start CreatePokemartMenu
-CreatePokemartMenu: @ 0x080E07D0
+CreatePokemartMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -2975,7 +2975,7 @@ _080E07F0: .4byte EnableBothScriptContexts
 	thumb_func_end CreatePokemartMenu
 
 	thumb_func_start CreateDecorationShop1Menu
-CreateDecorationShop1Menu: @ 0x080E07F4
+CreateDecorationShop1Menu:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -2992,7 +2992,7 @@ _080E0810: .4byte EnableBothScriptContexts
 	thumb_func_end CreateDecorationShop1Menu
 
 	thumb_func_start CreateDecorationShop2Menu
-CreateDecorationShop2Menu: @ 0x080E0814
+CreateDecorationShop2Menu:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #2

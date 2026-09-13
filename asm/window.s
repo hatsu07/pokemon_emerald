@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start nullsub_9
-nullsub_9: @ 0x0800308C
+nullsub_9:
 	bx lr
 	.align 2, 0
 	thumb_func_end nullsub_9
@@ -94,7 +94,7 @@ _08003124: .4byte sWindowWork2
 _08003128: .4byte nullsub_9
 _0800312C: .4byte sDummyWindowTemplate
 _08003130: .4byte gWindows
-_08003134: .4byte 0x03002FF4
+_08003134: .4byte sMainRuntimeWork16
 _08003138:
 	ldr r0, _08003170
 	mov sb, r0
@@ -228,7 +228,7 @@ _08003234:
 	bx r1
 	.align 2, 0
 _08003244: .4byte gWindows
-_08003248: .4byte 0x03002FF4
+_08003248: .4byte sMainRuntimeWork16
 _0800324C: .4byte sWindowWork1
 	thumb_func_end InitWindows
 
@@ -355,7 +355,7 @@ _0800333A:
 	b _08003390
 	.align 2, 0
 _08003340: .4byte gWindows
-_08003344: .4byte 0x03002FF4
+_08003344: .4byte sMainRuntimeWork16
 _08003348: .4byte sWindowWork2
 _0800334C: .4byte 0x0000FFFF
 _08003350: .4byte nullsub_9
@@ -401,11 +401,11 @@ _08003390:
 	bx r1
 	.align 2, 0
 _080033A0: .4byte gWindows
-_080033A4: .4byte 0x03002FF4
+_080033A4: .4byte sMainRuntimeWork16
 	thumb_func_end AddWindow
 
 	thumb_func_start AddWindowWithoutTileMap
-AddWindowWithoutTileMap: @ 0x080033A8
+AddWindowWithoutTileMap:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -452,7 +452,7 @@ _080033F8:
 	b _08003434
 	.align 2, 0
 _080033FC: .4byte gWindows
-_08003400: .4byte 0x03002FF4
+_08003400: .4byte sMainRuntimeWork16
 _08003404:
 	ldr r1, _0800343C
 	lsls r0, r4, #1
@@ -484,7 +484,7 @@ _08003434:
 	bx r1
 	.align 2, 0
 _0800343C: .4byte gWindows
-_08003440: .4byte 0x03002FF4
+_08003440: .4byte sMainRuntimeWork16
 	thumb_func_end AddWindowWithoutTileMap
 
 	thumb_func_start RemoveWindow
@@ -551,14 +551,14 @@ _080034B8:
 	bx r0
 	.align 2, 0
 _080034C0: .4byte gWindows
-_080034C4: .4byte 0x03002FF4
+_080034C4: .4byte sMainRuntimeWork16
 _080034C8: .4byte sDummyWindowTemplate
 _080034CC: .4byte sWindowWork2
 _080034D0: .4byte nullsub_9
 	thumb_func_end RemoveWindow
 
 	thumb_func_start FreeAllWindowBuffers
-FreeAllWindowBuffers: @ 0x080034D4
+FreeAllWindowBuffers:
 	push {r4, r5, r6, lr}
 	ldr r4, _0800351C
 	movs r5, #3
@@ -673,7 +673,7 @@ _0800359E:
 	thumb_func_end CopyWindowToVram
 
 	thumb_func_start CopyWindowRectToVram
-CopyWindowRectToVram: @ 0x080035A8
+CopyWindowRectToVram:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -768,7 +768,7 @@ _08003652:
 	thumb_func_end CopyWindowRectToVram
 
 	thumb_func_start PutWindowTilemap
-PutWindowTilemap: @ 0x0800365C
+PutWindowTilemap:
 	push {r4, lr}
 	sub sp, #0x1c
 	lsls r0, r0, #0x18
@@ -818,7 +818,7 @@ _080036B8: .4byte gWindows
 	thumb_func_end PutWindowTilemap
 
 	thumb_func_start PutWindowRectTilemapOverridePalette
-PutWindowRectTilemapOverridePalette: @ 0x080036BC
+PutWindowRectTilemapOverridePalette:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -954,7 +954,7 @@ _080037C0: .4byte sWindowWork1
 	thumb_func_end ClearWindowTilemap
 
 	thumb_func_start PutWindowRectTilemap
-PutWindowRectTilemap: @ 0x080037C4
+PutWindowRectTilemap:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1076,7 +1076,7 @@ BlitBitmapToWindow:
 	thumb_func_end BlitBitmapToWindow
 
 	thumb_func_start BlitBitmapRectToWindow
-BlitBitmapRectToWindow: @ 0x080038AC
+BlitBitmapRectToWindow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1172,7 +1172,7 @@ _08003968: .4byte gWindows
 	thumb_func_end BlitBitmapRectToWindow
 
 	thumb_func_start BlitBitmapRectToWindowWithColorKey
-BlitBitmapRectToWindowWithColorKey: @ 0x0800396C
+BlitBitmapRectToWindowWithColorKey:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1272,7 +1272,7 @@ _08003A30: .4byte 0xFFFF0000
 	thumb_func_end BlitBitmapRectToWindowWithColorKey
 
 	thumb_func_start FillWindowPixelRect
-FillWindowPixelRect: @ 0x08003A34
+FillWindowPixelRect:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -1342,7 +1342,7 @@ _08003ABC: .4byte 0x0000FFFF
 	thumb_func_end FillWindowPixelRect
 
 	thumb_func_start CopyToWindowPixelBuffer
-CopyToWindowPixelBuffer: @ 0x08003AC0
+CopyToWindowPixelBuffer:
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x18
@@ -1388,7 +1388,7 @@ _08003B14: .4byte gWindows
 	thumb_func_end CopyToWindowPixelBuffer
 
 	thumb_func_start FillWindowPixelBuffer
-FillWindowPixelBuffer: @ 0x08003B18
+FillWindowPixelBuffer:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1428,7 +1428,7 @@ _08003B60: .4byte gWindows
 	thumb_func_end FillWindowPixelBuffer
 
 	thumb_func_start ScrollWindow
-ScrollWindow: @ 0x08003B64
+ScrollWindow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1955,7 +1955,7 @@ _08003F16:
 	thumb_func_end ScrollWindow
 
 	thumb_func_start CallWindowFunction
-CallWindowFunction: @ 0x08003F28
+CallWindowFunction:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1997,7 +1997,7 @@ _08003F74: .4byte gWindows
 	thumb_func_end CallWindowFunction
 
 	thumb_func_start SetWindowAttribute
-SetWindowAttribute: @ 0x08003F78
+SetWindowAttribute:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -2083,7 +2083,7 @@ _08004018: .4byte gWindows
 	thumb_func_end SetWindowAttribute
 
 	thumb_func_start GetWindowAttribute
-GetWindowAttribute: @ 0x0800401C
+GetWindowAttribute:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2225,7 +2225,7 @@ _08004128: .4byte gWindows
 	thumb_func_end GetNumActiveWindowsOnBg
 
 	thumb_func_start DummyWindowBgTilemap8Bit
-DummyWindowBgTilemap8Bit: @ 0x0800412C
+DummyWindowBgTilemap8Bit:
 	bx lr
 	.align 2, 0
 	thumb_func_end DummyWindowBgTilemap8Bit
@@ -2575,7 +2575,7 @@ _080043CC: .4byte 0xFFFF0000
 	thumb_func_end BlitBitmapRectToWindow4BitTo8Bit
 
 	thumb_func_start CopyWindowToVram8Bit
-CopyWindowToVram8Bit: @ 0x080043D0
+CopyWindowToVram8Bit:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

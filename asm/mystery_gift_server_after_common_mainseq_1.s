@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start common_mainseq_2
-common_mainseq_2: @ 0x0801CC90
+common_mainseq_2:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x38
@@ -22,7 +22,7 @@ _0801CCA2:
 	thumb_func_end common_mainseq_2
 
 	thumb_func_start common_mainseq_3
-common_mainseq_3: @ 0x0801CCAC
+common_mainseq_3:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x38
@@ -40,7 +40,7 @@ _0801CCBE:
 	thumb_func_end common_mainseq_3
 
 	thumb_func_start common_mainseq_4
-common_mainseq_4: @ 0x0801CCC8
+common_mainseq_4:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -675,7 +675,7 @@ _0801D238:
 	thumb_func_end common_mainseq_4
 
 	thumb_func_start mevent_srv_exec_common
-mevent_srv_exec_common: @ 0x0801D240
+mevent_srv_exec_common:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]

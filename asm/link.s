@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start IsWirelessAdapterConnected
-IsWirelessAdapterConnected: @ 0x08008F68
+IsWirelessAdapterConnected:
 	push {lr}
 	bl SetWirelessCommType1
 	bl InitRFUAPI
@@ -30,7 +30,7 @@ _08008F9A:
 	thumb_func_end IsWirelessAdapterConnected
 
 	thumb_func_start Task_DestroySelf
-Task_DestroySelf: @ 0x08008FA0
+Task_DestroySelf:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -41,7 +41,7 @@ Task_DestroySelf: @ 0x08008FA0
 	thumb_func_end Task_DestroySelf
 
 	thumb_func_start InitLinkTestBG
-InitLinkTestBG: @ 0x08008FB0
+InitLinkTestBG:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -89,10 +89,10 @@ InitLinkTestBG: @ 0x08008FB0
 	b _0800905C
 	.align 2, 0
 _0800900C: .4byte sLinkTestDigitsPal
-_08009010: .4byte 0x040000D4
+_08009010: .4byte REG_DMA3
 _08009014: .4byte sLinkTestDigitsGfx
 _08009018: .4byte 0x80000110
-_0800901C: .4byte 0x030031D0
+_0800901C: .4byte sLinkWork38
 _08009020:
 	mov r0, r8
 	cmp r0, #3
@@ -202,15 +202,15 @@ LoadLinkTestBgGfx:
 	bx r0
 	.align 2, 0
 _080090F4: .4byte sLinkTestDigitsPal
-_080090F8: .4byte 0x040000D4
+_080090F8: .4byte REG_DMA3
 _080090FC: .4byte sLinkTestDigitsGfx
 _08009100: .4byte 0x80000110
-_08009104: .4byte 0x030031D0
+_08009104: .4byte sLinkWork38
 _08009108: .4byte sLinkBGControlRegs
 	thumb_func_end LoadLinkTestBgGfx
 
 	thumb_func_start LinkTestScreen
-LinkTestScreen: @ 0x0800910C
+LinkTestScreen:
 	push {r4, lr}
 	sub sp, #4
 	bl ResetSpriteData
@@ -273,15 +273,15 @@ _080091A0: .4byte VBlankCB_LinkError
 _080091A4: .4byte gLinkType
 _080091A8: .4byte 0x1111
 _080091AC: .4byte gMain
-_080091B0: .4byte 0x03005AF0
+_080091B0: .4byte gSaveBlock2Ptr
 _080091B4: .4byte Task_DestroySelf
-_080091B8: .4byte 0x03000D60
+_080091B8: .4byte sLinkWork7
 _080091BC: .4byte Task_PrintTestData
 _080091C0: .4byte CB2_LinkTest
 	thumb_func_end LinkTestScreen
 
 	thumb_func_start SetLocalLinkPlayerId
-SetLocalLinkPlayerId: @ 0x080091C4
+SetLocalLinkPlayerId:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _080091D0
@@ -292,7 +292,7 @@ _080091D0: .4byte gLocalLinkPlayer
 	thumb_func_end SetLocalLinkPlayerId
 
 	thumb_func_start InitLocalLinkPlayer
-InitLocalLinkPlayer: @ 0x080091D4
+InitLocalLinkPlayer:
 	push {r4, r5, lr}
 	ldr r5, _08009240
 	ldr r4, _08009244
@@ -347,7 +347,7 @@ _0800923A:
 	bx r0
 	.align 2, 0
 _08009240: .4byte gLocalLinkPlayer
-_08009244: .4byte 0x03005AF0
+_08009244: .4byte gSaveBlock2Ptr
 _08009248: .4byte gLinkType
 _0800924C: .4byte gGameLanguage
 _08009250: .4byte gGameVersion
@@ -366,7 +366,7 @@ VBlankCB_LinkError:
 	thumb_func_end VBlankCB_LinkError
 
 	thumb_func_start InitLink
-InitLink: @ 0x0800926C
+InitLink:
 	push {lr}
 	ldr r3, _0800928C
 	ldr r1, _08009290
@@ -385,7 +385,7 @@ _08009278:
 	bx r0
 	.align 2, 0
 _0800928C: .4byte sLinkOpen
-_08009290: .4byte 0x030031B0
+_08009290: .4byte sLinkWork35
 _08009294: .4byte 0x0000EFFF
 	thumb_func_end InitLink
 
@@ -415,12 +415,12 @@ _080092C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080092C8: .4byte 0x03005B60
-_080092CC: .4byte 0x030031E4
+_080092C8: .4byte gTasks
+_080092CC: .4byte sLinkWork40
 	thumb_func_end Task_TriggerHandshake
 
 	thumb_func_start OpenLink
-OpenLink: @ 0x080092D0
+OpenLink:
 	push {r4, r5, r6, lr}
 	ldr r0, _08009318
 	ldrb r4, [r0]
@@ -452,13 +452,13 @@ OpenLink: @ 0x080092D0
 	bl CreateTask
 	b _08009348
 	.align 2, 0
-_08009318: .4byte 0x0300319C
-_0800931C: .4byte 0x030031E0
+_08009318: .4byte gWirelessCommType
+_0800931C: .4byte sLinkWork39
 _08009320: .4byte LinkCB_RequestPlayerDataExchange
-_08009324: .4byte 0x030027E8
-_08009328: .4byte 0x0300310C
+_08009324: .4byte gLinkVSyncDisabled
+_08009328: .4byte sLinkWork18
 _0800932C: .4byte sLinkWork32
-_08009330: .4byte 0x03000D54
+_08009330: .4byte sLinkWork4
 _08009334: .4byte sLinkWork28
 _08009338: .4byte sLinkWork27
 _0800933C: .4byte sLinkWork31
@@ -489,10 +489,10 @@ _0800935A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009374: .4byte 0x030031C4
+_08009374: .4byte sLinkWork37
 _08009378: .4byte sLinkWork20
 _0800937C: .4byte sLinkWork30
-_08009380: .4byte 0x0300318C
+_08009380: .4byte sLinkWork29
 	thumb_func_end OpenLink
 
 	thumb_func_start CloseLink
@@ -514,13 +514,13 @@ _08009398:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080093A8: .4byte 0x030031C4
-_080093AC: .4byte 0x0300319C
+_080093A8: .4byte sLinkWork37
+_080093AC: .4byte gWirelessCommType
 _080093B0: .4byte sLinkOpen
 	thumb_func_end CloseLink
 
 	thumb_func_start TestBlockTransfer
-TestBlockTransfer: @ 0x080093B4
+TestBlockTransfer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -620,19 +620,19 @@ _0800946A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009478: .4byte 0x03000D64
-_0800947C: .4byte 0x03000D10
-_08009480: .4byte 0x03000D20
-_08009484: .4byte 0x03000D68
+_08009478: .4byte sLinkWork8
+_0800947C: .4byte sLinkWork1
+_08009480: .4byte sLinkWork2
+_08009484: .4byte sLinkWork9
 _08009488: .4byte 0x342
 _0800948C: .4byte gBlockRecvBuffer
-_08009490: .4byte 0x030031E8
+_08009490: .4byte sLinkWork41
 _08009494: .4byte sLinkTestBlockTransferActive
 _08009498: .4byte sLinkTestBlockTransferState
 	thumb_func_end TestBlockTransfer
 
 	thumb_func_start LinkTestProcessKeyInput
-LinkTestProcessKeyInput: @ 0x0800949C
+LinkTestProcessKeyInput:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r4, _0800953C
@@ -716,12 +716,12 @@ _08009532:
 	bx r0
 	.align 2, 0
 _0800953C: .4byte gMain
-_08009540: .4byte 0x030031E4
+_08009540: .4byte sLinkWork40
 _08009544: .4byte sLinkTestBlockBuffer
 _08009548: .4byte 0x2004
 _0800954C: .4byte sLinkTestBlockTransferActive
-_08009550: .4byte 0x030027E8
-_08009554: .4byte 0x030031E0
+_08009550: .4byte gLinkVSyncDisabled
+_08009554: .4byte sLinkWork39
 	thumb_func_end LinkTestProcessKeyInput
 
 	thumb_func_start CB2_LinkTest
@@ -741,7 +741,7 @@ CB2_LinkTest:
 	thumb_func_end CB2_LinkTest
 
 	thumb_func_start LinkMain2
-LinkMain2: @ 0x0800957C
+LinkMain2:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _0800958C
@@ -795,14 +795,14 @@ _080095D8:
 	bx r1
 	.align 2, 0
 _080095E0: .4byte sLinkWork22
-_080095E4: .4byte 0x030031B0
+_080095E4: .4byte sLinkWork35
 _080095E8: .4byte sLinkWork26
 _080095EC: .4byte REG_SIOCNT
-_080095F0: .4byte 0x030031E0
+_080095F0: .4byte sLinkWork39
 	thumb_func_end LinkMain2
 
 	thumb_func_start HandleReceiveRemoteLinkPlayer
-HandleReceiveRemoteLinkPlayer: @ 0x080095F4
+HandleReceiveRemoteLinkPlayer:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -839,11 +839,11 @@ _08009630:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009638: .4byte 0x030031C4
+_08009638: .4byte sLinkWork37
 	thumb_func_end HandleReceiveRemoteLinkPlayer
 
 	thumb_func_start ProcessRecvCmds
-ProcessRecvCmds: @ 0x0800963C
+ProcessRecvCmds:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -893,7 +893,7 @@ _0800967E:
 _08009690:
 	b _08009906
 	.align 2, 0
-_08009694: .4byte 0x030030C0
+_08009694: .4byte sSpriteWork7
 _08009698: .4byte sLinkWork23
 _0800969C: .4byte 0x00005FFF
 _080096A0: .4byte 0x4444
@@ -976,7 +976,7 @@ _08009704:
 	bl InitBlockSend
 	b _08009906
 	.align 2, 0
-_08009748: .4byte 0x030030D0
+_08009748: .4byte sLinkWork17
 _0800974C: .4byte gLocalLinkPlayer
 _08009750: .4byte sASCIIGameFreakInc
 _08009754:
@@ -1006,7 +1006,7 @@ _08009760:
 	strb r0, [r1, #9]
 	b _08009906
 	.align 2, 0
-_08009784: .4byte 0x03000D20
+_08009784: .4byte sLinkWork2
 _08009788: .4byte sLinkWork23
 _0800978C:
 	mov r1, ip
@@ -1045,7 +1045,7 @@ _080097B0:
 	bls _080097B0
 	b _0800980C
 	.align 2, 0
-_080097D0: .4byte 0x03000D20
+_080097D0: .4byte sLinkWork2
 _080097D4: .4byte gDecompressionBuffer
 _080097D8: .4byte sLinkWork23
 _080097DC:
@@ -1167,7 +1167,7 @@ _080098C2:
 	strb r1, [r0]
 	b _08009906
 	.align 2, 0
-_080098CC: .4byte 0x0300318C
+_080098CC: .4byte sLinkWork29
 _080098D0:
 	bl SetBerryBlenderLinkCallback
 	b _08009906
@@ -1308,7 +1308,7 @@ _080099D0:
 	ldrh r1, [r1]
 	b _08009A9C
 	.align 2, 0
-_080099DC: .4byte 0x030031B0
+_080099DC: .4byte sLinkWork35
 _080099E0: .4byte gLinkType
 _080099E4:
 	ldr r0, _080099F0
@@ -1317,14 +1317,14 @@ _080099E4:
 	ldrh r1, [r1, #0x2c]
 	b _08009A9C
 	.align 2, 0
-_080099F0: .4byte 0x030031B0
+_080099F0: .4byte sLinkWork35
 _080099F4: .4byte gMain
 _080099F8:
 	ldr r0, _08009A00
 	movs r1, #0
 	b _08009A9A
 	.align 2, 0
-_08009A00: .4byte 0x030031B0
+_08009A00: .4byte sLinkWork35
 _08009A04:
 	ldr r0, _08009A20
 	strh r2, [r0]
@@ -1342,7 +1342,7 @@ _08009A0E:
 	bls _08009A0E
 	b _08009A9E
 	.align 2, 0
-_08009A20: .4byte 0x030031B0
+_08009A20: .4byte sLinkWork35
 _08009A24:
 	ldr r1, _08009A38
 	strh r2, [r1]
@@ -1354,8 +1354,8 @@ _08009A24:
 	strh r0, [r1, #4]
 	b _08009A9E
 	.align 2, 0
-_08009A38: .4byte 0x030031B0
-_08009A3C: .4byte 0x03000D10
+_08009A38: .4byte sLinkWork35
+_08009A3C: .4byte sLinkWork1
 _08009A40:
 	ldr r0, _08009A4C
 	strh r2, [r0]
@@ -1363,7 +1363,7 @@ _08009A40:
 	ldrh r1, [r1]
 	b _08009A9C
 	.align 2, 0
-_08009A4C: .4byte 0x030031B0
+_08009A4C: .4byte sLinkWork35
 _08009A50: .4byte gSpecialVar_ItemId
 _08009A54:
 	ldr r0, _08009A60
@@ -1372,8 +1372,8 @@ _08009A54:
 	ldrb r1, [r1]
 	b _08009A9C
 	.align 2, 0
-_08009A60: .4byte 0x030031B0
-_08009A64: .4byte 0x030031F0
+_08009A60: .4byte sLinkWork35
+_08009A64: .4byte sLinkWork42
 _08009A68:
 	ldr r0, _08009A74
 	strh r2, [r0]
@@ -1381,14 +1381,14 @@ _08009A68:
 	ldrh r1, [r1]
 	b _08009A9C
 	.align 2, 0
-_08009A74: .4byte 0x030031B0
+_08009A74: .4byte sLinkWork35
 _08009A78: .4byte sLinkWork31
 _08009A7C:
 	ldr r0, _08009A84
 	strh r2, [r0]
 	b _08009A9E
 	.align 2, 0
-_08009A84: .4byte 0x030031B0
+_08009A84: .4byte sLinkWork35
 _08009A88:
 	ldr r0, _08009AA4
 	ldrh r1, [r0]
@@ -1407,13 +1407,13 @@ _08009A9E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009AA4: .4byte 0x03005B08
+_08009AA4: .4byte sRuntimeWork16
 _08009AA8: .4byte gLinkTransferringData
-_08009AAC: .4byte 0x030031B0
+_08009AAC: .4byte sLinkWork35
 	thumb_func_end BuildSendCmd
 
 	thumb_func_start StartSendingKeysToLink
-StartSendingKeysToLink: @ 0x08009AB0
+StartSendingKeysToLink:
 	push {lr}
 	ldr r0, _08009AC8
 	ldrb r0, [r0]
@@ -1427,13 +1427,13 @@ _08009ABE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009AC8: .4byte 0x0300319C
-_08009ACC: .4byte 0x030031E0
+_08009AC8: .4byte gWirelessCommType
+_08009ACC: .4byte sLinkWork39
 _08009AD0: .4byte LinkCB_SendHeldKeys
 	thumb_func_end StartSendingKeysToLink
 
 	thumb_func_start IsSendingKeysToLink
-IsSendingKeysToLink: @ 0x08009AD4
+IsSendingKeysToLink:
 	push {lr}
 	ldr r0, _08009AE4
 	ldrb r0, [r0]
@@ -1442,7 +1442,7 @@ IsSendingKeysToLink: @ 0x08009AD4
 	bl IsSendingKeysToRfu
 	b _08009B02
 	.align 2, 0
-_08009AE4: .4byte 0x0300319C
+_08009AE4: .4byte gWirelessCommType
 _08009AE8:
 	ldr r0, _08009AF8
 	ldr r1, [r0]
@@ -1452,7 +1452,7 @@ _08009AE8:
 	movs r0, #0
 	b _08009B02
 	.align 2, 0
-_08009AF8: .4byte 0x030031E0
+_08009AF8: .4byte sLinkWork39
 _08009AFC: .4byte LinkCB_SendHeldKeys
 _08009B00:
 	movs r0, #1
@@ -1463,7 +1463,7 @@ _08009B02:
 	thumb_func_end IsSendingKeysToLink
 
 	thumb_func_start LinkCB_SendHeldKeys
-LinkCB_SendHeldKeys: @ 0x08009B08
+LinkCB_SendHeldKeys:
 	push {lr}
 	ldr r0, _08009B1C
 	ldrb r0, [r0]
@@ -1475,12 +1475,12 @@ _08009B18:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009B1C: .4byte 0x030031C4
+_08009B1C: .4byte sLinkWork37
 _08009B20: .4byte 0x0000CAFE
 	thumb_func_end LinkCB_SendHeldKeys
 
 	thumb_func_start ClearLinkCallback
-ClearLinkCallback: @ 0x08009B24
+ClearLinkCallback:
 	push {lr}
 	ldr r0, _08009B34
 	ldrb r1, [r0]
@@ -1489,7 +1489,7 @@ ClearLinkCallback: @ 0x08009B24
 	bl Rfu_set_zero
 	b _08009B3C
 	.align 2, 0
-_08009B34: .4byte 0x0300319C
+_08009B34: .4byte gWirelessCommType
 _08009B38:
 	ldr r0, _08009B40
 	str r1, [r0]
@@ -1497,11 +1497,11 @@ _08009B3C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009B40: .4byte 0x030031E0
+_08009B40: .4byte sLinkWork39
 	thumb_func_end ClearLinkCallback
 
 	thumb_func_start ClearLinkCallback_2
-ClearLinkCallback_2: @ 0x08009B44
+ClearLinkCallback_2:
 	push {lr}
 	ldr r0, _08009B54
 	ldrb r1, [r0]
@@ -1510,7 +1510,7 @@ ClearLinkCallback_2: @ 0x08009B44
 	bl Rfu_set_zero
 	b _08009B5C
 	.align 2, 0
-_08009B54: .4byte 0x0300319C
+_08009B54: .4byte gWirelessCommType
 _08009B58:
 	ldr r0, _08009B60
 	str r1, [r0]
@@ -1518,11 +1518,11 @@ _08009B5C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009B60: .4byte 0x030031E0
+_08009B60: .4byte sLinkWork39
 	thumb_func_end ClearLinkCallback_2
 
 	thumb_func_start GetLinkPlayerCount
-GetLinkPlayerCount: @ 0x08009B64
+GetLinkPlayerCount:
 	push {lr}
 	ldr r0, _08009B7C
 	ldrb r0, [r0]
@@ -1535,7 +1535,7 @@ GetLinkPlayerCount: @ 0x08009B64
 	lsrs r0, r0, #2
 	b _08009B8C
 	.align 2, 0
-_08009B7C: .4byte 0x0300319C
+_08009B7C: .4byte gWirelessCommType
 _08009B80: .4byte sLinkWork26
 _08009B84:
 	bl Rfu_GetLinkPlayerCount
@@ -1547,7 +1547,7 @@ _08009B8C:
 	thumb_func_end GetLinkPlayerCount
 
 	thumb_func_start AreAnyLinkPlayersUsingVersions
-AreAnyLinkPlayersUsingVersions: @ 0x08009B90
+AreAnyLinkPlayersUsingVersions:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -1588,7 +1588,7 @@ _08009BCC:
 	thumb_func_end AreAnyLinkPlayersUsingVersions
 
 	thumb_func_start AreAnyLinkPlayersNotJapanese
-AreAnyLinkPlayersNotJapanese: @ 0x08009BD4
+AreAnyLinkPlayersNotJapanese:
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r4, _08009BDC
@@ -1619,7 +1619,7 @@ _08009BFC:
 	thumb_func_end AreAnyLinkPlayersNotJapanese
 
 	thumb_func_start IsFullLinkGroupWithNoRS
-IsFullLinkGroupWithNoRS: @ 0x08009C04
+IsFullLinkGroupWithNoRS:
 	push {lr}
 	bl GetLinkPlayerCount
 	lsls r0, r0, #0x18
@@ -1642,7 +1642,7 @@ _08009C24:
 	thumb_func_end IsFullLinkGroupWithNoRS
 
 	thumb_func_start Link_AnyPartnersPlayingRubyOrSapphire
-Link_AnyPartnersPlayingRubyOrSapphire: @ 0x08009C28
+Link_AnyPartnersPlayingRubyOrSapphire:
 	push {lr}
 	movs r0, #2
 	movs r1, #1
@@ -1659,7 +1659,7 @@ _08009C3C:
 	thumb_func_end Link_AnyPartnersPlayingRubyOrSapphire
 
 	thumb_func_start Link_AnyPartnersPlayingFRLG_JP
-Link_AnyPartnersPlayingFRLG_JP: @ 0x08009C40
+Link_AnyPartnersPlayingFRLG_JP:
 	push {lr}
 	movs r0, #4
 	movs r1, #5
@@ -1688,7 +1688,7 @@ _08009C6A:
 	thumb_func_end Link_AnyPartnersPlayingFRLG_JP
 
 	thumb_func_start OpenLinkTimed
-OpenLinkTimed: @ 0x08009C70
+OpenLinkTimed:
 	push {lr}
 	ldr r0, _08009C84
 	movs r1, #0
@@ -1699,12 +1699,12 @@ OpenLinkTimed: @ 0x08009C70
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009C84: .4byte 0x03000D5C
+_08009C84: .4byte sLinkWork6
 _08009C88: .4byte sLinkDataExchangeTimer
 	thumb_func_end OpenLinkTimed
 
 	thumb_func_start GetLinkPlayerDataExchangeStatusTimed
-GetLinkPlayerDataExchangeStatusTimed: @ 0x08009C8C
+GetLinkPlayerDataExchangeStatusTimed:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -1728,8 +1728,8 @@ _08009CAE:
 	str r0, [r1]
 	b _08009DF2
 	.align 2, 0
-_08009CB8: .4byte 0x030031C4
-_08009CBC: .4byte 0x03000D5C
+_08009CB8: .4byte sLinkWork37
+_08009CBC: .4byte sLinkWork6
 _08009CC0:
 	bl GetLinkPlayerCount
 	lsls r0, r0, #0x18
@@ -1744,7 +1744,7 @@ _08009CD2:
 	movs r5, #0
 	b _08009CF8
 	.align 2, 0
-_08009CDC: .4byte 0x0300310C
+_08009CDC: .4byte sLinkWork18
 _08009CE0: .4byte gLinkPlayers
 _08009CE4:
 	adds r0, r4, #0
@@ -1786,26 +1786,26 @@ _08009CF8:
 	.align 2, 0
 _08009D30: .4byte gLinkPlayers
 _08009D34: .4byte 0x1133
-_08009D38: .4byte 0x03000D5C
+_08009D38: .4byte sLinkWork6
 _08009D3C:
 	cmp r0, #2
 	beq _08009D54
 	ldr r3, _08009D44
 	b _08009DF0
 	.align 2, 0
-_08009D44: .4byte 0x03000D5C
+_08009D44: .4byte sLinkWork6
 _08009D48:
 	ldr r1, _08009D50
 	movs r0, #4
 	b _08009D64
 	.align 2, 0
-_08009D50: .4byte 0x03000D5C
+_08009D50: .4byte sLinkWork6
 _08009D54:
 	ldr r1, _08009D5C
 	movs r0, #5
 	b _08009D64
 	.align 2, 0
-_08009D5C: .4byte 0x03000D5C
+_08009D5C: .4byte sLinkWork6
 _08009D60:
 	ldr r1, _08009D6C
 	movs r0, #1
@@ -1814,7 +1814,7 @@ _08009D64:
 	adds r3, r1, #0
 	b _08009DF0
 	.align 2, 0
-_08009D6C: .4byte 0x03000D5C
+_08009D6C: .4byte sLinkWork6
 _08009D70:
 	ldr r6, _08009DC4
 	movs r0, #3
@@ -1859,7 +1859,7 @@ _08009DBA:
 	ldr r3, _08009DC4
 	b _08009DF0
 	.align 2, 0
-_08009DC4: .4byte 0x03000D5C
+_08009DC4: .4byte sLinkWork6
 _08009DC8: .4byte gLinkPlayers
 _08009DCC: .4byte 0x2266
 _08009DD0: .4byte 0x2277
@@ -1885,11 +1885,11 @@ _08009DF2:
 	bx r1
 	.align 2, 0
 _08009DF8: .4byte sLinkDataExchangeTimer
-_08009DFC: .4byte 0x03000D5C
+_08009DFC: .4byte sLinkWork6
 	thumb_func_end GetLinkPlayerDataExchangeStatusTimed
 
 	thumb_func_start IsLinkPlayerDataExchangeComplete
-IsLinkPlayerDataExchangeComplete: @ 0x08009E00
+IsLinkPlayerDataExchangeComplete:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	movs r4, #0
@@ -1931,7 +1931,7 @@ _08009E30:
 	str r2, [r0]
 	b _08009E5C
 	.align 2, 0
-_08009E50: .4byte 0x03000D5C
+_08009E50: .4byte sLinkWork6
 _08009E54:
 	movs r2, #0
 	ldr r1, _08009E64
@@ -1943,11 +1943,11 @@ _08009E5C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08009E64: .4byte 0x03000D5C
+_08009E64: .4byte sLinkWork6
 	thumb_func_end IsLinkPlayerDataExchangeComplete
 
 	thumb_func_start GetLinkPlayerTrainerId
-GetLinkPlayerTrainerId: @ 0x08009E68
+GetLinkPlayerTrainerId:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _08009E7C
@@ -1963,7 +1963,7 @@ _08009E7C: .4byte gLinkPlayers
 	thumb_func_end GetLinkPlayerTrainerId
 
 	thumb_func_start ResetLinkPlayers
-ResetLinkPlayers: @ 0x08009E80
+ResetLinkPlayers:
 	push {r4, r5, lr}
 	ldr r5, _08009EA0
 	movs r4, #4
@@ -1984,7 +1984,7 @@ _08009EA0: .4byte gLinkPlayers
 	thumb_func_end ResetLinkPlayers
 
 	thumb_func_start ResetBlockSend
-ResetBlockSend: @ 0x08009EA4
+ResetBlockSend:
 	ldr r1, _08009EB4
 	movs r0, #0
 	strb r0, [r1, #8]
@@ -1993,11 +1993,11 @@ ResetBlockSend: @ 0x08009EA4
 	str r0, [r1, #4]
 	bx lr
 	.align 2, 0
-_08009EB4: .4byte 0x03000D10
+_08009EB4: .4byte sLinkWork1
 	thumb_func_end ResetBlockSend
 
 	thumb_func_start InitBlockSend
-InitBlockSend: @ 0x08009EB8
+InitBlockSend:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r6, r1, #0
@@ -2008,7 +2008,7 @@ InitBlockSend: @ 0x08009EB8
 	movs r0, #0
 	b _08009F0E
 	.align 2, 0
-_08009ECC: .4byte 0x03000D10
+_08009ECC: .4byte sLinkWork1
 _08009ED0:
 	bl GetMultiplayerId
 	strb r0, [r4, #9]
@@ -2048,13 +2048,13 @@ _08009F0E:
 	.align 2, 0
 _08009F14: .4byte gBlockSendBuffer
 _08009F18: .4byte 0x0000BBBB
-_08009F1C: .4byte 0x030031E0
+_08009F1C: .4byte sLinkWork39
 _08009F20: .4byte LinkCB_BlockSendBegin
-_08009F24: .4byte 0x03000D50
+_08009F24: .4byte sLinkWork3
 	thumb_func_end InitBlockSend
 
 	thumb_func_start LinkCB_BlockSendBegin
-LinkCB_BlockSendBegin: @ 0x08009F28
+LinkCB_BlockSendBegin:
 	push {lr}
 	ldr r1, _08009F40
 	ldr r0, [r1]
@@ -2069,13 +2069,13 @@ _08009F3C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009F40: .4byte 0x03000D50
-_08009F44: .4byte 0x030031E0
+_08009F40: .4byte sLinkWork3
+_08009F44: .4byte sLinkWork39
 _08009F48: .4byte LinkCB_BlockSend
 	thumb_func_end LinkCB_BlockSendBegin
 
 	thumb_func_start LinkCB_BlockSend
-LinkCB_BlockSend: @ 0x08009F4C
+LinkCB_BlockSend:
 	push {r4, r5, r6, lr}
 	ldr r0, _08009F9C
 	ldr r5, [r0, #4]
@@ -2118,25 +2118,25 @@ _08009F94:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009F9C: .4byte 0x03000D10
-_08009FA0: .4byte 0x030031B0
+_08009F9C: .4byte sLinkWork1
+_08009FA0: .4byte sLinkWork35
 _08009FA4: .4byte 0x8888
-_08009FA8: .4byte 0x030031E0
+_08009FA8: .4byte sLinkWork39
 _08009FAC: .4byte LinkCB_BlockSendEnd
 	thumb_func_end LinkCB_BlockSend
 
 	thumb_func_start LinkCB_BlockSendEnd
-LinkCB_BlockSendEnd: @ 0x08009FB0
+LinkCB_BlockSendEnd:
 	ldr r1, _08009FB8
 	movs r0, #0
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08009FB8: .4byte 0x030031E0
+_08009FB8: .4byte sLinkWork39
 	thumb_func_end LinkCB_BlockSendEnd
 
 	thumb_func_start LinkCB_BerryBlenderSendHeldKeys
-LinkCB_BerryBlenderSendHeldKeys: @ 0x08009FBC
+LinkCB_BerryBlenderSendHeldKeys:
 	push {lr}
 	bl GetMultiplayerId
 	ldr r0, _08009FD4
@@ -2153,7 +2153,7 @@ _08009FD8: .4byte sBerryBlenderKeySendAttempts
 	thumb_func_end LinkCB_BerryBlenderSendHeldKeys
 
 	thumb_func_start SetBerryBlenderLinkCallback
-SetBerryBlenderLinkCallback: @ 0x08009FDC
+SetBerryBlenderLinkCallback:
 	push {lr}
 	ldr r1, _08009FF4
 	movs r0, #0
@@ -2166,7 +2166,7 @@ SetBerryBlenderLinkCallback: @ 0x08009FDC
 	b _0800A002
 	.align 2, 0
 _08009FF4: .4byte sBerryBlenderKeySendAttempts
-_08009FF8: .4byte 0x0300319C
+_08009FF8: .4byte gWirelessCommType
 _08009FFC:
 	ldr r1, _0800A008
 	ldr r0, _0800A00C
@@ -2175,12 +2175,12 @@ _0800A002:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A008: .4byte 0x030031E0
+_0800A008: .4byte sLinkWork39
 _0800A00C: .4byte LinkCB_BerryBlenderSendHeldKeys
 	thumb_func_end SetBerryBlenderLinkCallback
 
 	thumb_func_start GetBerryBlenderKeySendAttempts
-GetBerryBlenderKeySendAttempts: @ 0x0800A010
+GetBerryBlenderKeySendAttempts:
 	ldr r0, _0800A018
 	ldr r0, [r0]
 	bx lr
@@ -2189,7 +2189,7 @@ _0800A018: .4byte sBerryBlenderKeySendAttempts
 	thumb_func_end GetBerryBlenderKeySendAttempts
 
 	thumb_func_start SendBerryBlenderNoSpaceForPokeblocks
-SendBerryBlenderNoSpaceForPokeblocks: @ 0x0800A01C
+SendBerryBlenderNoSpaceForPokeblocks:
 	push {lr}
 	ldr r0, _0800A028
 	bl BuildSendCmd
@@ -2200,7 +2200,7 @@ _0800A028: .4byte 0x0000AAAA
 	thumb_func_end SendBerryBlenderNoSpaceForPokeblocks
 
 	thumb_func_start GetMultiplayerId
-GetMultiplayerId: @ 0x0800A02C
+GetMultiplayerId:
 	push {lr}
 	ldr r0, _0800A040
 	ldrb r0, [r0]
@@ -2212,7 +2212,7 @@ GetMultiplayerId: @ 0x0800A02C
 	lsrs r0, r0, #0x1e
 	b _0800A050
 	.align 2, 0
-_0800A040: .4byte 0x0300319C
+_0800A040: .4byte gWirelessCommType
 _0800A044: .4byte REG_SIOCNT
 _0800A048:
 	bl rfu_get_multiplayer_id
@@ -2224,7 +2224,7 @@ _0800A050:
 	thumb_func_end GetMultiplayerId
 
 	thumb_func_start bitmask_all_link_players_but_self
-bitmask_all_link_players_but_self: @ 0x0800A054
+bitmask_all_link_players_but_self:
 	push {lr}
 	bl GetMultiplayerId
 	adds r1, r0, #0
@@ -2241,7 +2241,7 @@ bitmask_all_link_players_but_self: @ 0x0800A054
 	thumb_func_end bitmask_all_link_players_but_self
 
 	thumb_func_start SendBlock
-SendBlock: @ 0x0800A070
+SendBlock:
 	push {lr}
 	adds r3, r1, #0
 	lsls r2, r2, #0x10
@@ -2254,7 +2254,7 @@ SendBlock: @ 0x0800A070
 	bl InitBlockSend
 	b _0800A092
 	.align 2, 0
-_0800A088: .4byte 0x0300319C
+_0800A088: .4byte gWirelessCommType
 _0800A08C:
 	adds r0, r3, #0
 	bl Rfu_InitBlockSend
@@ -2267,7 +2267,7 @@ _0800A092:
 	thumb_func_end SendBlock
 
 	thumb_func_start SendBlockRequest
-SendBlockRequest: @ 0x0800A09C
+SendBlockRequest:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -2282,7 +2282,7 @@ SendBlockRequest: @ 0x0800A09C
 	lsrs r0, r0, #0x18
 	b _0800A0D8
 	.align 2, 0
-_0800A0B8: .4byte 0x0300319C
+_0800A0B8: .4byte gWirelessCommType
 _0800A0BC:
 	ldr r0, _0800A0C8
 	ldr r0, [r0]
@@ -2291,7 +2291,7 @@ _0800A0BC:
 	movs r0, #0
 	b _0800A0D8
 	.align 2, 0
-_0800A0C8: .4byte 0x030031E0
+_0800A0C8: .4byte sLinkWork39
 _0800A0CC:
 	ldr r0, _0800A0DC
 	strb r2, [r0]
@@ -2302,12 +2302,12 @@ _0800A0D8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0800A0DC: .4byte 0x030031F0
+_0800A0DC: .4byte sLinkWork42
 _0800A0E0: .4byte 0x0000CCCC
 	thumb_func_end SendBlockRequest
 
 	thumb_func_start IsLinkTaskFinished
-IsLinkTaskFinished: @ 0x0800A0E4
+IsLinkTaskFinished:
 	push {lr}
 	ldr r0, _0800A0F8
 	ldrb r0, [r0]
@@ -2318,7 +2318,7 @@ IsLinkTaskFinished: @ 0x0800A0E4
 	lsrs r0, r0, #0x18
 	b _0800A10A
 	.align 2, 0
-_0800A0F8: .4byte 0x0300319C
+_0800A0F8: .4byte gWirelessCommType
 _0800A0FC:
 	movs r1, #0
 	ldr r0, _0800A110
@@ -2332,11 +2332,11 @@ _0800A10A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0800A110: .4byte 0x030031E0
+_0800A110: .4byte sLinkWork39
 	thumb_func_end IsLinkTaskFinished
 
 	thumb_func_start GetBlockReceivedStatus
-GetBlockReceivedStatus: @ 0x0800A114
+GetBlockReceivedStatus:
 	push {lr}
 	ldr r0, _0800A138
 	ldrb r0, [r0]
@@ -2355,8 +2355,8 @@ GetBlockReceivedStatus: @ 0x0800A114
 	orrs r0, r1
 	b _0800A144
 	.align 2, 0
-_0800A138: .4byte 0x0300319C
-_0800A13C: .4byte 0x0300311C
+_0800A138: .4byte gWirelessCommType
+_0800A13C: .4byte sLinkWork21
 _0800A140:
 	bl Rfu_GetBlockReceivedStatus
 _0800A144:
@@ -2367,7 +2367,7 @@ _0800A144:
 	thumb_func_end GetBlockReceivedStatus
 
 	thumb_func_start SetBlockReceivedFlag
-SetBlockReceivedFlag: @ 0x0800A14C
+SetBlockReceivedFlag:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -2379,7 +2379,7 @@ SetBlockReceivedFlag: @ 0x0800A14C
 	bl Rfu_SetBlockReceivedFlag
 	b _0800A170
 	.align 2, 0
-_0800A164: .4byte 0x0300319C
+_0800A164: .4byte gWirelessCommType
 _0800A168:
 	ldr r0, _0800A174
 	adds r0, r1, r0
@@ -2389,11 +2389,11 @@ _0800A170:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A174: .4byte 0x0300311C
+_0800A174: .4byte sLinkWork21
 	thumb_func_end SetBlockReceivedFlag
 
 	thumb_func_start ResetBlockReceivedFlags
-ResetBlockReceivedFlags: @ 0x0800A178
+ResetBlockReceivedFlags:
 	push {r4, lr}
 	ldr r0, _0800A194
 	ldrb r0, [r0]
@@ -2409,7 +2409,7 @@ _0800A184:
 	ble _0800A184
 	b _0800A1A6
 	.align 2, 0
-_0800A194: .4byte 0x0300319C
+_0800A194: .4byte gWirelessCommType
 _0800A198:
 	ldr r1, _0800A1AC
 	movs r2, #0
@@ -2424,11 +2424,11 @@ _0800A1A6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A1AC: .4byte 0x0300311C
+_0800A1AC: .4byte sLinkWork21
 	thumb_func_end ResetBlockReceivedFlags
 
 	thumb_func_start ResetBlockReceivedFlag
-ResetBlockReceivedFlag: @ 0x0800A1B0
+ResetBlockReceivedFlag:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -2440,7 +2440,7 @@ ResetBlockReceivedFlag: @ 0x0800A1B0
 	bl Rfu_ResetBlockReceivedFlag
 	b _0800A1DA
 	.align 2, 0
-_0800A1C8: .4byte 0x0300319C
+_0800A1C8: .4byte gWirelessCommType
 _0800A1CC:
 	ldr r0, _0800A1E0
 	adds r1, r1, r0
@@ -2453,11 +2453,11 @@ _0800A1DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A1E0: .4byte 0x0300311C
+_0800A1E0: .4byte sLinkWork21
 	thumb_func_end ResetBlockReceivedFlag
 
 	thumb_func_start CheckShouldAdvanceLinkState
-CheckShouldAdvanceLinkState: @ 0x0800A1E4
+CheckShouldAdvanceLinkState:
 	push {lr}
 	ldr r0, _0800A204
 	ldr r1, [r0]
@@ -2477,11 +2477,11 @@ _0800A200:
 	bx r0
 	.align 2, 0
 _0800A204: .4byte sLinkWork26
-_0800A208: .4byte 0x030031E4
+_0800A208: .4byte sLinkWork40
 	thumb_func_end CheckShouldAdvanceLinkState
 
 	thumb_func_start LinkTestCalcBlockChecksum
-LinkTestCalcBlockChecksum: @ 0x0800A20C
+LinkTestCalcBlockChecksum:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -2511,7 +2511,7 @@ _0800A232:
 	thumb_func_end LinkTestCalcBlockChecksum
 
 	thumb_func_start LinkTest_prnthexchar
-LinkTest_prnthexchar: @ 0x0800A23C
+LinkTest_prnthexchar:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2539,11 +2539,11 @@ LinkTest_prnthexchar: @ 0x0800A23C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A270: .4byte 0x030031D0
+_0800A270: .4byte sLinkWork38
 	thumb_func_end LinkTest_prnthexchar
 
 	thumb_func_start LinkTest_prntchar
-LinkTest_prntchar: @ 0x0800A274
+LinkTest_prntchar:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2570,11 +2570,11 @@ LinkTest_prntchar: @ 0x0800A274
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A2A8: .4byte 0x030031D0
+_0800A2A8: .4byte sLinkWork38
 	thumb_func_end LinkTest_prntchar
 
 	thumb_func_start LinkTest_prnthex
-LinkTest_prnthex: @ 0x0800A2AC
+LinkTest_prnthex:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -2623,7 +2623,7 @@ _0800A2F8:
 	thumb_func_end LinkTest_prnthex
 
 	thumb_func_start LinkTest_prntint
-LinkTest_prntint: @ 0x0800A300
+LinkTest_prntint:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2709,7 +2709,7 @@ _0800A38E:
 	thumb_func_end LinkTest_prntint
 
 	thumb_func_start LinkTest_prntstr
-LinkTest_prntstr: @ 0x0800A3A0
+LinkTest_prntstr:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x18
@@ -2752,7 +2752,7 @@ _0800A3E0:
 	thumb_func_end LinkTest_prntstr
 
 	thumb_func_start LinkCB_RequestPlayerDataExchange
-LinkCB_RequestPlayerDataExchange: @ 0x0800A3E8
+LinkCB_RequestPlayerDataExchange:
 	push {lr}
 	ldr r0, _0800A408
 	ldr r0, [r0]
@@ -2771,11 +2771,11 @@ _0800A3FC:
 	.align 2, 0
 _0800A408: .4byte sLinkWork26
 _0800A40C: .4byte 0x2222
-_0800A410: .4byte 0x030031E0
+_0800A410: .4byte sLinkWork39
 	thumb_func_end LinkCB_RequestPlayerDataExchange
 
 	thumb_func_start Task_PrintTestData
-Task_PrintTestData: @ 0x0800A414
+Task_PrintTestData:
 	push {r4, r5, r6, lr}
 	sub sp, #0x20
 	ldr r1, _0800A534
@@ -2900,30 +2900,30 @@ _0800A512:
 	bx r0
 	.align 2, 0
 _0800A534: .4byte sASCIITestPrint
-_0800A538: .4byte 0x030031E4
+_0800A538: .4byte sLinkWork40
 _0800A53C: .4byte sLinkWork26
 _0800A540: .4byte sLinkWork44
 _0800A544: .4byte sLinkWork43
-_0800A548: .4byte 0x030041D0
-_0800A54C: .4byte 0x030030CC
+_0800A548: .4byte sLinkWork46
+_0800A54C: .4byte sLinkWork16
 _0800A550: .4byte sLinkWork19
-_0800A554: .4byte 0x030031E8
+_0800A554: .4byte sLinkWork41
 	thumb_func_end Task_PrintTestData
 
 	thumb_func_start SetLinkDebugValues
-SetLinkDebugValues: @ 0x0800A558
+SetLinkDebugValues:
 	ldr r2, _0800A564
 	str r0, [r2]
 	ldr r0, _0800A568
 	str r1, [r0]
 	bx lr
 	.align 2, 0
-_0800A564: .4byte 0x030030CC
+_0800A564: .4byte sLinkWork16
 _0800A568: .4byte sLinkWork19
 	thumb_func_end SetLinkDebugValues
 
 	thumb_func_start GetSavedLinkPlayerCountAsBitFlags
-GetSavedLinkPlayerCountAsBitFlags: @ 0x0800A56C
+GetSavedLinkPlayerCountAsBitFlags:
 	push {r4, lr}
 	movs r1, #0
 	movs r2, #0
@@ -2948,11 +2948,11 @@ _0800A58E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0800A598: .4byte 0x030031A0
+_0800A598: .4byte sLinkWork34
 	thumb_func_end GetSavedLinkPlayerCountAsBitFlags
 
 	thumb_func_start GetLinkPlayerCountAsBitFlags
-GetLinkPlayerCountAsBitFlags: @ 0x0800A59C
+GetLinkPlayerCountAsBitFlags:
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	movs r5, #0
@@ -2979,7 +2979,7 @@ _0800A5B2:
 	thumb_func_end GetLinkPlayerCountAsBitFlags
 
 	thumb_func_start SaveLinkPlayers
-SaveLinkPlayers: @ 0x0800A5C8
+SaveLinkPlayers:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _0800A5FC
 	strb r0, [r1]
@@ -3007,32 +3007,32 @@ _0800A5DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A5FC: .4byte 0x030031A0
-_0800A600: .4byte 0x030031C0
+_0800A5FC: .4byte sLinkWork34
+_0800A600: .4byte sLinkWork36
 _0800A604: .4byte gLinkPlayers
 _0800A608: .4byte sSavedLinkPlayers
 	thumb_func_end SaveLinkPlayers
 
 	thumb_func_start GetSavedPlayerCount
-GetSavedPlayerCount: @ 0x0800A60C
+GetSavedPlayerCount:
 	ldr r0, _0800A614
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_0800A614: .4byte 0x030031A0
+_0800A614: .4byte sLinkWork34
 	thumb_func_end GetSavedPlayerCount
 
 	thumb_func_start GetSavedMultiplayerId
-GetSavedMultiplayerId: @ 0x0800A618
+GetSavedMultiplayerId:
 	ldr r0, _0800A620
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_0800A620: .4byte 0x030031C0
+_0800A620: .4byte sLinkWork36
 	thumb_func_end GetSavedMultiplayerId
 
 	thumb_func_start DoesLinkPlayerCountMatchSaved
-DoesLinkPlayerCountMatchSaved: @ 0x0800A624
+DoesLinkPlayerCountMatchSaved:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3093,7 +3093,7 @@ _0800A678:
 	movs r0, #1
 	b _0800A6AA
 	.align 2, 0
-_0800A694: .4byte 0x030031A0
+_0800A694: .4byte sLinkWork34
 _0800A698: .4byte gLinkPlayers
 _0800A69C: .4byte sSavedLinkPlayers
 _0800A6A0: .4byte 0x2288
@@ -3111,7 +3111,7 @@ _0800A6AA:
 	thumb_func_end DoesLinkPlayerCountMatchSaved
 
 	thumb_func_start ClearSavedLinkPlayers
-ClearSavedLinkPlayers: @ 0x0800A6B8
+ClearSavedLinkPlayers:
 	push {r4, r5, lr}
 	ldr r5, _0800A6D8
 	movs r4, #3
@@ -3132,7 +3132,7 @@ _0800A6D8: .4byte sSavedLinkPlayers
 	thumb_func_end ClearSavedLinkPlayers
 
 	thumb_func_start CheckLinkPlayersMatchSaved
-CheckLinkPlayersMatchSaved: @ 0x0800A6DC
+CheckLinkPlayersMatchSaved:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3188,15 +3188,15 @@ _0800A73C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A748: .4byte 0x030031A0
+_0800A748: .4byte sLinkWork34
 _0800A74C: .4byte sSavedLinkPlayers
 _0800A750: .4byte gLinkPlayers
-_0800A754: .4byte 0x0300310C
+_0800A754: .4byte sLinkWork18
 _0800A758: .4byte CB2_LinkError
 	thumb_func_end CheckLinkPlayersMatchSaved
 
 	thumb_func_start ResetLinkPlayerCount
-ResetLinkPlayerCount: @ 0x0800A75C
+ResetLinkPlayerCount:
 	ldr r0, _0800A768
 	movs r1, #0
 	strb r1, [r0]
@@ -3204,12 +3204,12 @@ ResetLinkPlayerCount: @ 0x0800A75C
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_0800A768: .4byte 0x030031A0
-_0800A76C: .4byte 0x030031C0
+_0800A768: .4byte sLinkWork34
+_0800A76C: .4byte sLinkWork36
 	thumb_func_end ResetLinkPlayerCount
 
 	thumb_func_start GetLinkPlayerCount_2
-GetLinkPlayerCount_2: @ 0x0800A770
+GetLinkPlayerCount_2:
 	ldr r0, _0800A77C
 	ldr r0, [r0]
 	movs r1, #0x1c
@@ -3221,7 +3221,7 @@ _0800A77C: .4byte sLinkWork26
 	thumb_func_end GetLinkPlayerCount_2
 
 	thumb_func_start IsLinkMaster
-IsLinkMaster: @ 0x0800A780
+IsLinkMaster:
 	push {lr}
 	ldr r0, _0800A798
 	ldrb r0, [r0]
@@ -3234,7 +3234,7 @@ IsLinkMaster: @ 0x0800A780
 	ands r0, r1
 	b _0800A7A8
 	.align 2, 0
-_0800A798: .4byte 0x0300319C
+_0800A798: .4byte gWirelessCommType
 _0800A79C: .4byte sLinkWork26
 _0800A7A0:
 	bl Rfu_IsMaster
@@ -3246,16 +3246,16 @@ _0800A7A8:
 	thumb_func_end IsLinkMaster
 
 	thumb_func_start GetDummy2
-GetDummy2: @ 0x0800A7AC
+GetDummy2:
 	ldr r0, _0800A7B4
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_0800A7B4: .4byte 0x03000D58
+_0800A7B4: .4byte sLinkWork5
 	thumb_func_end GetDummy2
 
 	thumb_func_start SetCloseLinkCallbackAndType
-SetCloseLinkCallbackAndType: @ 0x0800A7B8
+SetCloseLinkCallbackAndType:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -3266,7 +3266,7 @@ SetCloseLinkCallbackAndType: @ 0x0800A7B8
 	bl task_add_05_task_del_08FA224_when_no_RfuFunc
 	b _0800A7E4
 	.align 2, 0
-_0800A7CC: .4byte 0x0300319C
+_0800A7CC: .4byte gWirelessCommType
 _0800A7D0:
 	ldr r2, _0800A7E8
 	ldr r1, [r2]
@@ -3282,14 +3282,14 @@ _0800A7E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A7E8: .4byte 0x030031E0
+_0800A7E8: .4byte sLinkWork39
 _0800A7EC: .4byte LinkCB_ReadyCloseLink
 _0800A7F0: .4byte sLinkWork27
 _0800A7F4: .4byte sLinkWork31
 	thumb_func_end SetCloseLinkCallbackAndType
 
 	thumb_func_start SetCloseLinkCallback
-SetCloseLinkCallback: @ 0x0800A7F8
+SetCloseLinkCallback:
 	push {lr}
 	ldr r0, _0800A808
 	ldrb r0, [r0]
@@ -3298,7 +3298,7 @@ SetCloseLinkCallback: @ 0x0800A7F8
 	bl task_add_05_task_del_08FA224_when_no_RfuFunc
 	b _0800A834
 	.align 2, 0
-_0800A808: .4byte 0x0300319C
+_0800A808: .4byte gWirelessCommType
 _0800A80C:
 	ldr r2, _0800A820
 	ldr r1, [r2]
@@ -3310,7 +3310,7 @@ _0800A80C:
 	strh r0, [r1]
 	b _0800A834
 	.align 2, 0
-_0800A820: .4byte 0x030031E0
+_0800A820: .4byte sLinkWork39
 _0800A824: .4byte sLinkErrorState
 _0800A828:
 	ldr r0, _0800A838
@@ -3329,7 +3329,7 @@ _0800A840: .4byte sLinkWork31
 	thumb_func_end SetCloseLinkCallback
 
 	thumb_func_start LinkCB_ReadyCloseLink
-LinkCB_ReadyCloseLink: @ 0x0800A844
+LinkCB_ReadyCloseLink:
 	push {lr}
 	ldr r0, _0800A860
 	ldrb r0, [r0]
@@ -3344,14 +3344,14 @@ _0800A85A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A860: .4byte 0x030041D0
+_0800A860: .4byte sLinkWork46
 _0800A864: .4byte 0x00005FFF
-_0800A868: .4byte 0x030031E0
+_0800A868: .4byte sLinkWork39
 _0800A86C: .4byte LinkCB_WaitCloseLink
 	thumb_func_end LinkCB_ReadyCloseLink
 
 	thumb_func_start LinkCB_WaitCloseLink
-LinkCB_WaitCloseLink: @ 0x0800A870
+LinkCB_WaitCloseLink:
 	push {r4, lr}
 	bl GetLinkPlayerCount
 	lsls r0, r0, #0x18
@@ -3396,13 +3396,13 @@ _0800A8B8:
 	.align 2, 0
 _0800A8C0: .4byte sLinkWork30
 _0800A8C4: .4byte gBattleTypeFlags
-_0800A8C8: .4byte 0x030027E8
-_0800A8CC: .4byte 0x030031E0
+_0800A8C8: .4byte gLinkVSyncDisabled
+_0800A8CC: .4byte sLinkWork39
 _0800A8D0: .4byte sLinkWork27
 	thumb_func_end LinkCB_WaitCloseLink
 
 	thumb_func_start SetLinkStandbyCallback
-SetLinkStandbyCallback: @ 0x0800A8D4
+SetLinkStandbyCallback:
 	push {lr}
 	ldr r0, _0800A8E4
 	ldrb r0, [r0]
@@ -3411,7 +3411,7 @@ SetLinkStandbyCallback: @ 0x0800A8D4
 	bl Rfu_SetLinkStandbyCallback
 	b _0800A8FA
 	.align 2, 0
-_0800A8E4: .4byte 0x0300319C
+_0800A8E4: .4byte gWirelessCommType
 _0800A8E8:
 	ldr r1, _0800A900
 	ldr r0, [r1]
@@ -3427,13 +3427,13 @@ _0800A8FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A900: .4byte 0x030031E0
+_0800A900: .4byte sLinkWork39
 _0800A904: .4byte LinkCB_Standby
 _0800A908: .4byte sLinkWork27
 	thumb_func_end SetLinkStandbyCallback
 
 	thumb_func_start LinkCB_Standby
-LinkCB_Standby: @ 0x0800A90C
+LinkCB_Standby:
 	push {lr}
 	ldr r0, _0800A928
 	ldrb r0, [r0]
@@ -3448,14 +3448,14 @@ _0800A922:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A928: .4byte 0x030041D0
+_0800A928: .4byte sLinkWork46
 _0800A92C: .4byte 0x00002FFE
-_0800A930: .4byte 0x030031E0
+_0800A930: .4byte sLinkWork39
 _0800A934: .4byte LinkCB_StandbyForAll
 	thumb_func_end LinkCB_Standby
 
 	thumb_func_start LinkCB_StandbyForAll
-LinkCB_StandbyForAll: @ 0x0800A938
+LinkCB_StandbyForAll:
 	push {r4, lr}
 	bl GetLinkPlayerCount
 	lsls r0, r0, #0x18
@@ -3499,12 +3499,12 @@ _0800A980:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A988: .4byte 0x0300318C
-_0800A98C: .4byte 0x030031E0
+_0800A988: .4byte sLinkWork29
+_0800A98C: .4byte sLinkWork39
 	thumb_func_end LinkCB_StandbyForAll
 
 	thumb_func_start CheckErrorStatus
-CheckErrorStatus: @ 0x0800A990
+CheckErrorStatus:
 	push {lr}
 	ldr r0, _0800A9D4
 	ldrb r0, [r0]
@@ -3544,14 +3544,14 @@ _0800A9D4: .4byte sLinkOpen
 _0800A9D8: .4byte sLinkWork26
 _0800A9DC: .4byte sLinkWork32
 _0800A9E0: .4byte sLinkErrorBuffer
-_0800A9E4: .4byte 0x030041D0
+_0800A9E4: .4byte sLinkWork46
 _0800A9E8: .4byte sLinkWork43
 _0800A9EC: .4byte CB2_LinkError
-_0800A9F0: .4byte 0x0300310C
+_0800A9F0: .4byte sLinkWork18
 	thumb_func_end CheckErrorStatus
 
 	thumb_func_start SetLinkErrorBuffer
-SetLinkErrorBuffer: @ 0x0800A9F4
+SetLinkErrorBuffer:
 	push {r4, lr}
 	ldr r4, _0800AA08
 	str r0, [r4]
@@ -3566,7 +3566,7 @@ _0800AA08: .4byte sLinkErrorBuffer
 	thumb_func_end SetLinkErrorBuffer
 
 	thumb_func_start CB2_LinkError
-CB2_LinkError: @ 0x0800AA0C
+CB2_LinkError:
 	push {r4, lr}
 	movs r0, #0
 	movs r1, #0
@@ -3675,23 +3675,23 @@ _0800AB18:
 	.align 2, 0
 _0800AB20: .4byte gMPlayInfo_SE1
 _0800AB24: .4byte gMPlayInfo_SE2
-_0800AB28: .4byte 0x030075A0
+_0800AB28: .4byte gMPlayInfo_SE3
 _0800AB2C: .4byte EWRAM_START
-_0800AB30: .4byte 0x0300319C
+_0800AB30: .4byte gWirelessCommType
 _0800AB34: .4byte sLinkErrorBuffer
 _0800AB38: .4byte VBlankCB_LinkError
 _0800AB3C: .4byte sLinkErrorBgTemplates
 _0800AB40: .4byte sLinkErrorBgTilemap
 _0800AB44: .4byte sLinkErrorWindowTemplates
 _0800AB48: .4byte gStandardMenuPalette
-_0800AB4C: .4byte 0x030027A0
+_0800AB4C: .4byte gSoftResetDisabled
 _0800AB50: .4byte Task_DestroySelf
 _0800AB54: .4byte gMain
 _0800AB58: .4byte CB2_PrintErrorMessage
 	thumb_func_end CB2_LinkError
 
 	thumb_func_start ErrorMsg_MoveCloserToPartner
-ErrorMsg_MoveCloserToPartner: @ 0x0800AB5C
+ErrorMsg_MoveCloserToPartner:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r1, _0800ABF8
@@ -3767,7 +3767,7 @@ _0800AC10: .4byte gText_MoveCloserToLinkPartner
 	thumb_func_end ErrorMsg_MoveCloserToPartner
 
 	thumb_func_start ErrorMsg_CheckConnections
-ErrorMsg_CheckConnections: @ 0x0800AC14
+ErrorMsg_CheckConnections:
 	push {lr}
 	sub sp, #0xc
 	ldr r1, _0800AC70
@@ -3812,7 +3812,7 @@ _0800AC78: .4byte gText_CommErrorCheckConnections
 	thumb_func_end ErrorMsg_CheckConnections
 
 	thumb_func_start CB2_PrintErrorMessage
-CB2_PrintErrorMessage: @ 0x0800AC7C
+CB2_PrintErrorMessage:
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r0, _0800AC9C
@@ -3889,7 +3889,7 @@ _0800ACF0:
 	bl AddTextPrinterParameterized3
 	b _0800AD3C
 	.align 2, 0
-_0800AD14: .4byte 0x0300319C
+_0800AD14: .4byte gWirelessCommType
 _0800AD18: .4byte sLinkTextColors
 _0800AD1C: .4byte gText_ABtnTitleScreen
 _0800AD20:
@@ -3935,7 +3935,7 @@ _0800AD3C:
 _0800AD70: .4byte sLinkTextColors
 _0800AD74: .4byte gText_ABtnRegistrationCounter
 _0800AD78: .4byte gMain
-_0800AD7C: .4byte 0x0300319C
+_0800AD7C: .4byte gWirelessCommType
 _0800AD80: .4byte sLinkErrorBuffer
 _0800AD84:
 	cmp r2, #2
@@ -3973,7 +3973,7 @@ _0800ADC0: .4byte gMain
 	thumb_func_end CB2_PrintErrorMessage
 
 	thumb_func_start GetSioMultiSI
-GetSioMultiSI: @ 0x0800ADC4
+GetSioMultiSI:
 	ldr r0, _0800ADD0
 	ldrh r0, [r0]
 	lsrs r0, r0, #2
@@ -3985,7 +3985,7 @@ _0800ADD0: .4byte REG_SIOCNT
 	thumb_func_end GetSioMultiSI
 
 	thumb_func_start IsSioMultiMaster
-IsSioMultiMaster: @ 0x0800ADD4
+IsSioMultiMaster:
 	push {lr}
 	movs r3, #0
 	ldr r2, _0800ADF8
@@ -4009,7 +4009,7 @@ _0800ADF8: .4byte REG_SIOCNT
 	thumb_func_end IsSioMultiMaster
 
 	thumb_func_start IsLinkConnectionEstablished
-IsLinkConnectionEstablished: @ 0x0800ADFC
+IsLinkConnectionEstablished:
 	ldr r0, _0800AE08
 	ldr r0, [r0]
 	lsrs r0, r0, #6
@@ -4021,7 +4021,7 @@ _0800AE08: .4byte sLinkWork26
 	thumb_func_end IsLinkConnectionEstablished
 
 	thumb_func_start SetSuppressLinkErrorMessage
-SetSuppressLinkErrorMessage: @ 0x0800AE0C
+SetSuppressLinkErrorMessage:
 	ldr r1, _0800AE14
 	strb r0, [r1]
 	bx lr
@@ -4030,16 +4030,16 @@ _0800AE14: .4byte sLinkWork32
 	thumb_func_end SetSuppressLinkErrorMessage
 
 	thumb_func_start HasLinkErrorOccurred
-HasLinkErrorOccurred: @ 0x0800AE18
+HasLinkErrorOccurred:
 	ldr r0, _0800AE20
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_0800AE20: .4byte 0x0300310C
+_0800AE20: .4byte sLinkWork18
 	thumb_func_end HasLinkErrorOccurred
 
 	thumb_func_start LocalLinkPlayerToBlock
-LocalLinkPlayerToBlock: @ 0x0800AE24
+LocalLinkPlayerToBlock:
 	push {r4, r5, r6, lr}
 	bl InitLocalLinkPlayer
 	ldr r1, _0800AE70
@@ -4076,14 +4076,14 @@ LocalLinkPlayerToBlock: @ 0x0800AE24
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800AE70: .4byte 0x030030D0
+_0800AE70: .4byte sLinkWork17
 _0800AE74: .4byte gLocalLinkPlayer
 _0800AE78: .4byte sASCIIGameFreakInc
 _0800AE7C: .4byte gBlockSendBuffer
 	thumb_func_end LocalLinkPlayerToBlock
 
 	thumb_func_start LinkPlayerFromBlock
-LinkPlayerFromBlock: @ 0x0800AE80
+LinkPlayerFromBlock:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4130,7 +4130,7 @@ _0800AEDC: .4byte CB2_LinkError
 	thumb_func_end LinkPlayerFromBlock
 
 	thumb_func_start HandleLinkConnection
-HandleLinkConnection: @ 0x0800AEE0
+HandleLinkConnection:
 	push {r4, r5, lr}
 	ldr r0, _0800AF18
 	ldrb r0, [r0]
@@ -4157,12 +4157,12 @@ _0800AF12:
 	movs r0, #1
 	b _0800AF56
 	.align 2, 0
-_0800AF18: .4byte 0x0300319C
-_0800AF1C: .4byte 0x030031E4
-_0800AF20: .4byte 0x030031B0
+_0800AF18: .4byte gWirelessCommType
+_0800AF1C: .4byte sLinkWork40
+_0800AF20: .4byte sLinkWork35
 _0800AF24: .4byte sLinkWork23
 _0800AF28: .4byte sLinkWork26
-_0800AF2C: .4byte 0x0300238C
+_0800AF2C: .4byte sMainRuntimeWork4
 _0800AF30:
 	bl RfuMain1
 	adds r4, r0, #0
@@ -4187,7 +4187,7 @@ _0800AF56:
 	thumb_func_end HandleLinkConnection
 
 	thumb_func_start SetWirelessCommType1
-SetWirelessCommType1: @ 0x0800AF5C
+SetWirelessCommType1:
 	push {lr}
 	ldr r0, _0800AF70
 	ldrb r0, [r0]
@@ -4200,12 +4200,12 @@ _0800AF6C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800AF70: .4byte 0x030031C4
-_0800AF74: .4byte 0x0300319C
+_0800AF70: .4byte sLinkWork37
+_0800AF74: .4byte gWirelessCommType
 	thumb_func_end SetWirelessCommType1
 
 	thumb_func_start SetWirelessCommType0_Internal
-SetWirelessCommType0_Internal: @ 0x0800AF78
+SetWirelessCommType0_Internal:
 	push {lr}
 	ldr r0, _0800AF8C
 	ldrb r1, [r0]
@@ -4217,12 +4217,12 @@ _0800AF86:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800AF8C: .4byte 0x030031C4
-_0800AF90: .4byte 0x0300319C
+_0800AF8C: .4byte sLinkWork37
+_0800AF90: .4byte gWirelessCommType
 	thumb_func_end SetWirelessCommType0_Internal
 
 	thumb_func_start SetWirelessCommType0
-SetWirelessCommType0: @ 0x0800AF94
+SetWirelessCommType0:
 	push {lr}
 	ldr r0, _0800AFA8
 	ldrb r1, [r0]
@@ -4234,12 +4234,12 @@ _0800AFA2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800AFA8: .4byte 0x030031C4
-_0800AFAC: .4byte 0x0300319C
+_0800AFA8: .4byte sLinkWork37
+_0800AFAC: .4byte gWirelessCommType
 	thumb_func_end SetWirelessCommType0
 
 	thumb_func_start GetLinkRecvQueueLength
-GetLinkRecvQueueLength: @ 0x0800AFB0
+GetLinkRecvQueueLength:
 	push {lr}
 	ldr r0, _0800AFC4
 	ldrb r0, [r0]
@@ -4251,7 +4251,7 @@ GetLinkRecvQueueLength: @ 0x0800AFB0
 	ldrb r0, [r0]
 	b _0800AFD4
 	.align 2, 0
-_0800AFC4: .4byte 0x0300319C
+_0800AFC4: .4byte gWirelessCommType
 _0800AFC8: .4byte sLinkWork44
 _0800AFCC: .4byte 0x00000FBD
 _0800AFD0:
@@ -4262,7 +4262,7 @@ _0800AFD4:
 	thumb_func_end GetLinkRecvQueueLength
 
 	thumb_func_start IsLinkRecvQueueAtOverworldMax
-IsLinkRecvQueueAtOverworldMax: @ 0x0800AFD8
+IsLinkRecvQueueAtOverworldMax:
 	push {lr}
 	bl GetLinkRecvQueueLength
 	cmp r0, #2
@@ -4277,16 +4277,16 @@ _0800AFE8:
 	thumb_func_end IsLinkRecvQueueAtOverworldMax
 
 	thumb_func_start GetWirelessCommType
-GetWirelessCommType: @ 0x0800AFEC
+GetWirelessCommType:
 	ldr r0, _0800AFF4
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_0800AFF4: .4byte 0x0300319C
+_0800AFF4: .4byte gWirelessCommType
 	thumb_func_end GetWirelessCommType
 
 	thumb_func_start DisableSerial
-DisableSerial: @ 0x0800AFF8
+DisableSerial:
 	push {lr}
 	sub sp, #4
 	movs r0, #0xc0
@@ -4319,15 +4319,15 @@ DisableSerial: @ 0x0800AFF8
 	bx r0
 	.align 2, 0
 _0800B038: .4byte REG_SIOCNT
-_0800B03C: .4byte 0x0400010E
-_0800B040: .4byte 0x0400012A
+_0800B03C: .4byte REG_TM3CNT_H
+_0800B040: .4byte REG_SIODATA8
 _0800B044: .4byte REG_SIODATA32
 _0800B048: .4byte sLinkWork44
-_0800B04C: .4byte 0x050003F0
+_0800B04C: .4byte PLTT + 0x3F0
 	thumb_func_end DisableSerial
 
 	thumb_func_start EnableSerial
-EnableSerial: @ 0x0800B050
+EnableSerial:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0xc0
@@ -4377,20 +4377,20 @@ EnableSerial: @ 0x0800B050
 _0800B0B0: .4byte REG_RCNT
 _0800B0B4: .4byte REG_SIOCNT
 _0800B0B8: .4byte 0x4003
-_0800B0BC: .4byte 0x0400012A
+_0800B0BC: .4byte REG_SIODATA8
 _0800B0C0: .4byte sLinkWork44
-_0800B0C4: .4byte 0x050003F0
-_0800B0C8: .4byte 0x03000D6C
-_0800B0CC: .4byte 0x03000D6E
-_0800B0D0: .4byte 0x03000D70
-_0800B0D4: .4byte 0x03000D72
-_0800B0D8: .4byte 0x03000D73
+_0800B0C4: .4byte PLTT + 0x3F0
+_0800B0C8: .4byte sLinkWork10
+_0800B0CC: .4byte sLinkWork12
+_0800B0D0: .4byte sLinkWork13
+_0800B0D4: .4byte sLinkWork14
+_0800B0D8: .4byte sLinkWork15
 _0800B0DC: .4byte sLinkWork43
-_0800B0E0: .4byte 0x030041D0
+_0800B0E0: .4byte sLinkWork46
 	thumb_func_end EnableSerial
 
 	thumb_func_start ResetSerial
-ResetSerial: @ 0x0800B0E4
+ResetSerial:
 	push {lr}
 	bl EnableSerial
 	bl DisableSerial
@@ -4400,7 +4400,7 @@ ResetSerial: @ 0x0800B0E4
 	thumb_func_end ResetSerial
 
 	thumb_func_start LinkMain1
-LinkMain1: @ 0x0800B0F4
+LinkMain1:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -4471,7 +4471,7 @@ _0800B17C:
 	b _0800B1A6
 	.align 2, 0
 _0800B188: .4byte sLinkWork44
-_0800B18C: .4byte 0x0400012A
+_0800B18C: .4byte REG_SIODATA8
 .LLinkMain1_Case3:
 	bl InitTimer
 	ldr r1, _0800B1E0
@@ -4553,7 +4553,7 @@ _0800B216:
 	thumb_func_end LinkMain1
 
 	thumb_func_start CheckMasterOrSlave
-CheckMasterOrSlave: @ 0x0800B220
+CheckMasterOrSlave:
 	push {lr}
 	ldr r0, _0800B23C
 	ldr r1, [r0]
@@ -4579,7 +4579,7 @@ _0800B248:
 	thumb_func_end CheckMasterOrSlave
 
 	thumb_func_start InitTimer
-InitTimer: @ 0x0800B24C
+InitTimer:
 	push {lr}
 	ldr r0, _0800B270
 	ldrb r0, [r0]
@@ -4599,12 +4599,12 @@ _0800B26A:
 	bx r0
 	.align 2, 0
 _0800B270: .4byte sLinkWork44
-_0800B274: .4byte 0x0400010C
+_0800B274: .4byte REG_TM3CNT_L
 _0800B278: .4byte 0x0000FF3B
 	thumb_func_end InitTimer
 
 	thumb_func_start EnqueueSendCmd
-EnqueueSendCmd: @ 0x0800B27C
+EnqueueSendCmd:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4668,11 +4668,11 @@ _0800B2D0:
 	bls _0800B2D0
 	b _0800B318
 	.align 2, 0
-_0800B2F4: .4byte 0x030041D4
+_0800B2F4: .4byte sLinkWork47
 _0800B2F8: .4byte REG_IME
 _0800B2FC: .4byte sLinkWork44
 _0800B300: .4byte 0x339
-_0800B304: .4byte 0x03000D6E
+_0800B304: .4byte sLinkWork12
 _0800B308: .4byte sLinkWork43
 _0800B30C:
 	movs r0, #1
@@ -4712,15 +4712,15 @@ _0800B330:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800B350: .4byte 0x03000D6E
+_0800B350: .4byte sLinkWork12
 _0800B354: .4byte sLinkWork43
 _0800B358: .4byte 0x339
 _0800B35C: .4byte REG_IME
-_0800B360: .4byte 0x030041D4
+_0800B360: .4byte sLinkWork47
 	thumb_func_end EnqueueSendCmd
 
 	thumb_func_start DequeueRecvCmds
-DequeueRecvCmds: @ 0x0800B364
+DequeueRecvCmds:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4770,7 +4770,7 @@ _0800B3B6:
 	strb r0, [r7, #0xc]
 	b _0800B44C
 	.align 2, 0
-_0800B3C0: .4byte 0x030041D4
+_0800B3C0: .4byte sLinkWork47
 _0800B3C4: .4byte REG_IME
 _0800B3C8: .4byte sLinkWork44
 _0800B3CC: .4byte 0x00000FBD
@@ -4857,11 +4857,11 @@ _0800B44C:
 _0800B464: .4byte 0x00000FBC
 _0800B468: .4byte 0x00000FBD
 _0800B46C: .4byte REG_IME
-_0800B470: .4byte 0x030041D4
+_0800B470: .4byte sLinkWork47
 	thumb_func_end DequeueRecvCmds
 
 	thumb_func_start LinkVSync
-LinkVSync: @ 0x0800B474
+LinkVSync:
 	push {r4, lr}
 	ldr r3, _0800B49C
 	ldrb r4, [r3]
@@ -4922,11 +4922,11 @@ _0800B4DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800B4E0: .4byte 0x03000D6C
+_0800B4E0: .4byte sLinkWork10
 	thumb_func_end LinkVSync
 
 	thumb_func_start Timer3Intr
-Timer3Intr: @ 0x0800B4E4
+Timer3Intr:
 	push {lr}
 	bl StopTimer
 	bl StartTransfer
@@ -4936,7 +4936,7 @@ Timer3Intr: @ 0x0800B4E4
 	thumb_func_end Timer3Intr
 
 	thumb_func_start SerialCB
-SerialCB: @ 0x0800B4F4
+SerialCB:
 	push {r4, lr}
 	ldr r4, _0800B520
 	ldr r0, _0800B524
@@ -4998,13 +4998,13 @@ _0800B566:
 	bx r0
 	.align 2, 0
 _0800B56C: .4byte sLinkWork44
-_0800B570: .4byte 0x03000D6C
-_0800B574: .4byte 0x030041D0
+_0800B570: .4byte sLinkWork10
+_0800B574: .4byte sLinkWork46
 _0800B578: .4byte 0x00000FBD
 	thumb_func_end SerialCB
 
 	thumb_func_start StartTransfer
-StartTransfer: @ 0x0800B57C
+StartTransfer:
 	ldr r0, _0800B588
 	ldrh r1, [r0]
 	movs r2, #0x80
@@ -5016,7 +5016,7 @@ _0800B588: .4byte REG_SIOCNT
 	thumb_func_end StartTransfer
 
 	thumb_func_start DoHandshake
-DoHandshake: @ 0x0800B58C
+DoHandshake:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5034,7 +5034,7 @@ DoHandshake: @ 0x0800B58C
 	.align 2, 0
 _0800B5A8: .4byte 0x0000FFFF
 _0800B5AC: .4byte sLinkWork44
-_0800B5B0: .4byte 0x0400012A
+_0800B5B0: .4byte REG_SIODATA8
 _0800B5B4: .4byte 0x00008FFF
 _0800B5B8:
 	ldr r1, _0800B610
@@ -5085,11 +5085,11 @@ _0800B5FC:
 	adds r6, r3, #0
 	b _0800B634
 	.align 2, 0
-_0800B610: .4byte 0x0400012A
+_0800B610: .4byte REG_SIODATA8
 _0800B614: .4byte 0x0000B9A0
 _0800B618: .4byte sLinkWork45
 _0800B61C: .4byte REG_SIODATA32
-_0800B620: .4byte 0x03000D73
+_0800B620: .4byte sLinkWork15
 _0800B624: .4byte 0x00008FFF
 _0800B628: .4byte 0x0000FFFF
 _0800B62C:
@@ -5147,7 +5147,7 @@ _0800B67A:
 	thumb_func_end DoHandshake
 
 	thumb_func_start DoRecv
-DoRecv: @ 0x0800B688
+DoRecv:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5198,7 +5198,7 @@ _0800B6D6:
 	.align 2, 0
 _0800B6E0: .4byte REG_SIODATA32
 _0800B6E4: .4byte sLinkWork44
-_0800B6E8: .4byte 0x03000D72
+_0800B6E8: .4byte sLinkWork14
 _0800B6EC:
 	ldr r2, _0800B75C
 	adds r1, r6, r2
@@ -5260,7 +5260,7 @@ _0800B724:
 	b _0800B768
 	.align 2, 0
 _0800B75C: .4byte 0x00000FBC
-_0800B760: .4byte 0x03000D70
+_0800B760: .4byte sLinkWork13
 _0800B764:
 	movs r0, #2
 	strb r0, [r6, #0x12]
@@ -5291,12 +5291,12 @@ _0800B78C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800B798: .4byte 0x03000D70
+_0800B798: .4byte sLinkWork13
 _0800B79C: .4byte 0x00000FBD
 	thumb_func_end DoRecv
 
 	thumb_func_start DoSend
-DoSend: @ 0x0800B7A0
+DoSend:
 	push {r4, lr}
 	ldr r0, _0800B7DC
 	ldrb r1, [r0, #0x16]
@@ -5329,8 +5329,8 @@ DoSend: @ 0x0800B7A0
 	b _0800B848
 	.align 2, 0
 _0800B7DC: .4byte sLinkWork44
-_0800B7E0: .4byte 0x0400012A
-_0800B7E4: .4byte 0x03000D6D
+_0800B7E0: .4byte REG_SIODATA8
+_0800B7E4: .4byte sLinkWork11
 _0800B7E8: .4byte 0x339
 _0800B7EC:
 	movs r0, #0
@@ -5358,9 +5358,9 @@ _0800B80E:
 	strh r0, [r1]
 	b _0800B842
 	.align 2, 0
-_0800B818: .4byte 0x03000D6D
+_0800B818: .4byte sLinkWork11
 _0800B81C: .4byte 0x339
-_0800B820: .4byte 0x0400012A
+_0800B820: .4byte REG_SIODATA8
 _0800B824:
 	ldr r3, _0800B850
 	movs r1, #0xce
@@ -5386,11 +5386,11 @@ _0800B848:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800B850: .4byte 0x0400012A
+_0800B850: .4byte REG_SIODATA8
 	thumb_func_end DoSend
 
 	thumb_func_start StopTimer
-StopTimer: @ 0x0800B854
+StopTimer:
 	push {lr}
 	ldr r0, _0800B874
 	ldrb r0, [r0]
@@ -5410,14 +5410,14 @@ _0800B870:
 	bx r0
 	.align 2, 0
 _0800B874: .4byte sLinkWork44
-_0800B878: .4byte 0x0400010E
+_0800B878: .4byte REG_TM3CNT_H
 _0800B87C: .4byte 0x0000FF7F
-_0800B880: .4byte 0x0400010C
+_0800B880: .4byte REG_TM3CNT_L
 _0800B884: .4byte 0x0000FF3B
 	thumb_func_end StopTimer
 
 	thumb_func_start SendRecvDone
-SendRecvDone: @ 0x0800B888
+SendRecvDone:
 	push {lr}
 	ldr r1, _0800B89C
 	ldrb r0, [r1, #0x17]
@@ -5442,11 +5442,11 @@ _0800B8B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800B8B4: .4byte 0x0400010E
+_0800B8B4: .4byte REG_TM3CNT_H
 	thumb_func_end SendRecvDone
 
 	thumb_func_start ResetSendBuffer
-ResetSendBuffer: @ 0x0800B8B8
+ResetSendBuffer:
 	push {r4, r5, r6, lr}
 	ldr r1, _0800B900
 	ldr r2, _0800B904
@@ -5491,7 +5491,7 @@ _0800B908: .4byte 0x0000EFFF
 	thumb_func_end ResetSendBuffer
 
 	thumb_func_start ResetRecvBuffer
-ResetRecvBuffer: @ 0x0800B90C
+ResetRecvBuffer:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _0800B96C
 	ldr r2, _0800B970

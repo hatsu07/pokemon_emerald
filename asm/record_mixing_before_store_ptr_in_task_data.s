@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start RecordMixingPlayerSpotTriggered
-RecordMixingPlayerSpotTriggered: @ 0x080E63C4
+RecordMixingPlayerSpotTriggered:
 	push {lr}
 	ldr r0, _080E63D0
 	bl CreateTask_EnterCableClubSeat
@@ -15,7 +15,7 @@ _080E63D0: .4byte Task_RecordMixing_Main
 	thumb_func_end RecordMixingPlayerSpotTriggered
 
 	thumb_func_start SetSrcLookupPointers
-SetSrcLookupPointers: @ 0x080E63D4
+SetSrcLookupPointers:
 	push {r4, lr}
 	ldr r2, _080E642C
 	ldr r0, _080E6430
@@ -62,11 +62,11 @@ SetSrcLookupPointers: @ 0x080E63D4
 	bx r0
 	.align 2, 0
 _080E642C: .4byte sRecordMixingWork2
-_080E6430: .4byte 0x03005AEC
+_080E6430: .4byte gSaveBlock1Ptr
 _080E6434: .4byte 0x00001A9C
 _080E6438: .4byte sRecordMixingWork3
 _080E643C: .4byte 0x000027CC
-_080E6440: .4byte 0x0300113C
+_080E6440: .4byte sRecordMixingWork4
 _080E6444: .4byte 0x00002B50
 _080E6448: .4byte sRecordMixingWork5
 _080E644C: .4byte 0x00002E28
@@ -74,8 +74,8 @@ _080E6450: .4byte sRecordMixingWork6
 _080E6454: .4byte 0x00002E68
 _080E6458: .4byte sRecordMixingWork7
 _080E645C: .4byte sRecordMixMail
-_080E6460: .4byte 0x0300114C
-_080E6464: .4byte 0x03005AF0
+_080E6460: .4byte sRecordMixingWork8
+_080E6464: .4byte gSaveBlock2Ptr
 _080E6468: .4byte 0x0000064C
 _080E646C: .4byte sRecordMixingWork9
 _080E6470: .4byte 0x00003B58
@@ -84,7 +84,7 @@ _080E6478: .4byte sRecordMixingWork11
 	thumb_func_end SetSrcLookupPointers
 
 	thumb_func_start PrepareUnknownExchangePacket
-PrepareUnknownExchangePacket: @ 0x080E647C
+PrepareUnknownExchangePacket:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _080E6500
@@ -145,19 +145,19 @@ _080E64F8:
 _080E6500: .4byte sRecordMixingWork2
 _080E6504: .4byte sRecordMixingWork3
 _080E6508: .4byte 0x1004
-_080E650C: .4byte 0x0300113C
+_080E650C: .4byte sRecordMixingWork4
 _080E6510: .4byte 0x1044
 _080E6514: .4byte sRecordMixingWork5
 _080E6518: .4byte 0x1084
 _080E651C: .4byte sRecordMixingWork6
 _080E6520: .4byte 0x000010AC
-_080E6524: .4byte 0x0300114C
+_080E6524: .4byte sRecordMixingWork8
 _080E6528: .4byte 0x1124
 _080E652C: .4byte 0x000011C8
 	thumb_func_end PrepareUnknownExchangePacket
 
 	thumb_func_start PrepareExchangePacketForRubySapphire
-PrepareExchangePacketForRubySapphire: @ 0x080E6530
+PrepareExchangePacketForRubySapphire:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _080E65D4
@@ -230,19 +230,19 @@ _080E65CC:
 _080E65D4: .4byte sRecordMixingWork2
 _080E65D8: .4byte sRecordMixingWork3
 _080E65DC: .4byte 0x1004
-_080E65E0: .4byte 0x0300113C
+_080E65E0: .4byte sRecordMixingWork4
 _080E65E4: .4byte 0x1044
 _080E65E8: .4byte sRecordMixingWork5
 _080E65EC: .4byte 0x1084
 _080E65F0: .4byte sRecordMixingWork6
 _080E65F4: .4byte 0x000010AC
 _080E65F8: .4byte 0x1124
-_080E65FC: .4byte 0x0300114C
+_080E65FC: .4byte sRecordMixingWork8
 _080E6600: .4byte 0x000011C8
 	thumb_func_end PrepareExchangePacketForRubySapphire
 
 	thumb_func_start PrepareExchangePacket
-PrepareExchangePacket: @ 0x080E6604
+PrepareExchangePacket:
 	push {r4, r5, lr}
 	bl SetPlayerSecretBaseParty
 	bl DeactivateAllNormalTVShows
@@ -350,7 +350,7 @@ _080E66F0: .4byte sSentRecord
 _080E66F4: .4byte sRecordMixingWork2
 _080E66F8: .4byte sRecordMixingWork3
 _080E66FC: .4byte 0x1004
-_080E6700: .4byte 0x0300113C
+_080E6700: .4byte sRecordMixingWork4
 _080E6704: .4byte 0x1044
 _080E6708: .4byte sRecordMixingWork5
 _080E670C: .4byte 0x1214
@@ -359,7 +359,7 @@ _080E6714: .4byte 0x1084
 _080E6718: .4byte sRecordMixingWork6
 _080E671C: .4byte 0x000010AC
 _080E6720: .4byte 0x1124
-_080E6724: .4byte 0x0300114C
+_080E6724: .4byte sRecordMixingWork8
 _080E6728: .4byte 0x1210
 _080E672C: .4byte 0x1254
 _080E6730: .4byte sRecordMixingWork10
@@ -367,7 +367,7 @@ _080E6734: .4byte 0x000012DC
 	thumb_func_end PrepareExchangePacket
 
 	thumb_func_start ReceiveExchangePacket
-ReceiveExchangePacket: @ 0x080E6738
+ReceiveExchangePacket:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -535,7 +535,7 @@ _080E68C8: .4byte 0x000012DC
 	thumb_func_end ReceiveExchangePacket
 
 	thumb_func_start PrintTextOnRecordMixing
-PrintTextOnRecordMixing: @ 0x080E68CC
+PrintTextOnRecordMixing:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -562,7 +562,7 @@ PrintTextOnRecordMixing: @ 0x080E68CC
 	thumb_func_end PrintTextOnRecordMixing
 
 	thumb_func_start Task_RecordMixing_SoundEffect
-Task_RecordMixing_SoundEffect: @ 0x080E6900
+Task_RecordMixing_SoundEffect:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -587,11 +587,11 @@ _080E6928:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E6930: .4byte 0x03005B60
+_080E6930: .4byte gTasks
 	thumb_func_end Task_RecordMixing_SoundEffect
 
 	thumb_func_start Task_RecordMixing_Main
-Task_RecordMixing_Main: @ 0x080E6934
+Task_RecordMixing_Main:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -612,7 +612,7 @@ _080E694E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080E6958: .4byte 0x03005B68
+_080E6958: .4byte sTaskWork1
 _080E695C: .4byte .LTask_RecordMixing_Main_JumpTable
 .LTask_RecordMixing_Main_JumpTable: @ jump table
 	.4byte .LTask_RecordMixing_Main_Case0 @ case 0
@@ -686,7 +686,7 @@ _080E69EC: .4byte Task_RecordMixing_SoundEffect
 	bl DestroyTask
 	b _080E6AE2
 	.align 2, 0
-_080E6A1C: .4byte 0x03005B60
+_080E6A1C: .4byte gTasks
 _080E6A20: .4byte 0x894
 .LTask_RecordMixing_Main_Case2:
 	ldr r0, _080E6A40
@@ -729,8 +729,8 @@ _080E6A6E:
 	strh r4, [r5, #0x10]
 	b _080E6AE2
 	.align 2, 0
-_080E6A78: .4byte 0x03005B60
-_080E6A7C: .4byte 0x0300319C
+_080E6A78: .4byte gTasks
+_080E6A7C: .4byte gWirelessCommType
 _080E6A80: .4byte gText_RecordMixingComplete
 .LTask_RecordMixing_Main_Case4:
 	ldrh r0, [r5, #0x10]
@@ -780,15 +780,15 @@ _080E6AE2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E6AE8: .4byte 0x03005B60
+_080E6AE8: .4byte gTasks
 _080E6AEC: .4byte sReceivedRecords
 _080E6AF0: .4byte sSentRecord
-_080E6AF4: .4byte 0x0300319C
+_080E6AF4: .4byte gWirelessCommType
 _080E6AF8: .4byte Task_ReturnToFieldRecordMixing
 	thumb_func_end Task_RecordMixing_Main
 
 	thumb_func_start Task_MixingRecordsRecv
-Task_MixingRecordsRecv: @ 0x080E6AFC
+Task_MixingRecordsRecv:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -813,7 +813,7 @@ _080E6B1E:
 	beq _080E6B5C
 	b _080E6D3E
 	.align 2, 0
-_080E6B28: .4byte 0x03005B60
+_080E6B28: .4byte gTasks
 _080E6B2C:
 	cmp r1, #2
 	bne _080E6B32
@@ -973,7 +973,7 @@ _080E6C46:
 	movs r0, #5
 	b _080E6D3C
 	.align 2, 0
-_080E6C60: .4byte 0x030031C4
+_080E6C60: .4byte sLinkWork37
 _080E6C64: .4byte gStringVar1
 _080E6C68:
 	bl GetLinkPlayerCount_2
@@ -1021,7 +1021,7 @@ _080E6CC4: .4byte Task_SendPacket
 _080E6CC8: .4byte sSentRecord
 _080E6CCC: .4byte Task_CopyReceiveBuffer
 _080E6CD0: .4byte sReceivedRecords
-_080E6CD4: .4byte 0x0300115C
+_080E6CD4: .4byte sRecordMixingWork12
 _080E6CD8: .4byte 0x1230
 _080E6CDC:
 	ldr r0, _080E6D14
@@ -1053,7 +1053,7 @@ _080E6CDC:
 _080E6D14: .4byte sSentRecord
 _080E6D18: .4byte Task_CopyReceiveBuffer
 _080E6D1C: .4byte sReceivedRecords
-_080E6D20: .4byte 0x0300115C
+_080E6D20: .4byte sRecordMixingWork12
 _080E6D24: .4byte 0x1444
 _080E6D28:
 	ldrh r0, [r5, #0x1c]
@@ -1075,7 +1075,7 @@ _080E6D3E:
 	thumb_func_end Task_MixingRecordsRecv
 
 	thumb_func_start Task_SendPacket
-Task_SendPacket: @ 0x080E6D44
+Task_SendPacket:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1095,7 +1095,7 @@ Task_SendPacket: @ 0x080E6D44
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080E6D68: .4byte 0x03005B60
+_080E6D68: .4byte gTasks
 _080E6D6C: .4byte .LTask_SendPacket_JumpTable
 .LTask_SendPacket_JumpTable: @ jump table
 	.4byte .LTask_SendPacket_Case0 @ case 0
@@ -1146,7 +1146,7 @@ _080E6DD4:
 	strh r0, [r5, #8]
 	b .LTask_SendPacket_Case2
 	.align 2, 0
-_080E6DDC: .4byte 0x0300115C
+_080E6DDC: .4byte sRecordMixingWork12
 _080E6DE0:
 	movs r0, #0
 	strh r0, [r5, #8]
@@ -1172,7 +1172,7 @@ _080E6E04: .4byte Task_SendPacket_SwitchToReceive
 	thumb_func_end Task_SendPacket
 
 	thumb_func_start Task_CopyReceiveBuffer
-Task_CopyReceiveBuffer: @ 0x080E6E08
+Task_CopyReceiveBuffer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1205,7 +1205,7 @@ Task_CopyReceiveBuffer: @ 0x080E6E08
 	mov r8, r4
 	b _080E6EF4
 	.align 2, 0
-_080E6E4C: .4byte 0x03005B60
+_080E6E4C: .4byte gTasks
 _080E6E50:
 	ldr r1, [sp, #4]
 	mov r0, r8
@@ -1253,7 +1253,7 @@ _080E6E50:
 	bl memcpy
 	b _080E6EBC
 	.align 2, 0
-_080E6EB0: .4byte 0x0300115C
+_080E6EB0: .4byte sRecordMixingWork12
 _080E6EB4:
 	adds r0, r6, #0
 	movs r2, #0xc8
@@ -1322,12 +1322,12 @@ _080E6F2A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E6F3C: .4byte 0x0300115C
-_080E6F40: .4byte 0x03005B60
+_080E6F3C: .4byte sRecordMixingWork12
+_080E6F40: .4byte gTasks
 	thumb_func_end Task_CopyReceiveBuffer
 
 	thumb_func_start Task_WaitReceivePacket
-Task_WaitReceivePacket: @ 0x080E6F44
+Task_WaitReceivePacket:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1352,11 +1352,11 @@ _080E6F6C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E6F74: .4byte 0x03005B60
+_080E6F74: .4byte gTasks
 	thumb_func_end Task_WaitReceivePacket
 
 	thumb_func_start Task_ReceivePacket
-Task_ReceivePacket: @ 0x080E6F78
+Task_ReceivePacket:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1378,13 +1378,13 @@ _080E6F9C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E6FA0: .4byte 0x03005B60
+_080E6FA0: .4byte gTasks
 _080E6FA4: .4byte Task_WaitReceivePacket
 _080E6FA8: .4byte sRecordMixingWork1
 	thumb_func_end Task_ReceivePacket
 
 	thumb_func_start Task_SendPacket_SwitchToReceive
-Task_SendPacket_SwitchToReceive: @ 0x080E6FAC
+Task_SendPacket_SwitchToReceive:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _080E6FC8
@@ -1399,13 +1399,13 @@ Task_SendPacket_SwitchToReceive: @ 0x080E6FAC
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_080E6FC8: .4byte 0x03005B60
+_080E6FC8: .4byte gTasks
 _080E6FCC: .4byte Task_ReceivePacket
 _080E6FD0: .4byte sRecordMixingWork1
 	thumb_func_end Task_SendPacket_SwitchToReceive
 
 	thumb_func_start LoadPtrFromTaskData
-LoadPtrFromTaskData: @ 0x080E6FD4
+LoadPtrFromTaskData:
 	adds r1, r0, #0
 	ldrh r0, [r1]
 	ldrh r1, [r1, #2]

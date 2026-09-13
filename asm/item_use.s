@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start SetUpItemUseCallback
-SetUpItemUseCallback: @ 0x080FD8B4
+SetUpItemUseCallback:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -21,7 +21,7 @@ SetUpItemUseCallback: @ 0x080FD8B4
 	b _080FD8DE
 	.align 2, 0
 _080FD8D0: .4byte gSpecialVar_ItemId
-_080FD8D4: .4byte 0x03005B60
+_080FD8D4: .4byte gTasks
 _080FD8D8:
 	ldrh r0, [r1]
 	bl ItemId_GetType
@@ -66,7 +66,7 @@ _080FD92C: .4byte gItemUsePocketCallbacks
 	thumb_func_end SetUpItemUseCallback
 
 	thumb_func_start SetUpItemUseOnFieldCallback
-SetUpItemUseOnFieldCallback: @ 0x080FD930
+SetUpItemUseOnFieldCallback:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -86,8 +86,8 @@ SetUpItemUseOnFieldCallback: @ 0x080FD930
 	bl SetUpItemUseCallback
 	b _080FD96E
 	.align 2, 0
-_080FD958: .4byte 0x03005B60
-_080FD95C: .4byte 0x03005B0C
+_080FD958: .4byte gTasks
+_080FD95C: .4byte gFieldCallback
 _080FD960: .4byte MapPostLoadHook_UseItem
 _080FD964:
 	ldr r0, _080FD974
@@ -102,7 +102,7 @@ _080FD974: .4byte sItemUseOnFieldCallback
 	thumb_func_end SetUpItemUseOnFieldCallback
 
 	thumb_func_start MapPostLoadHook_UseItem
-MapPostLoadHook_UseItem: @ 0x080FD978
+MapPostLoadHook_UseItem:
 	push {lr}
 	bl pal_fill_black
 	ldr r0, _080FD98C
@@ -115,7 +115,7 @@ _080FD98C: .4byte Task_CallItemUseOnFieldCallback
 	thumb_func_end MapPostLoadHook_UseItem
 
 	thumb_func_start Task_CallItemUseOnFieldCallback
-Task_CallItemUseOnFieldCallback: @ 0x080FD990
+Task_CallItemUseOnFieldCallback:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -137,7 +137,7 @@ _080FD9B4: .4byte sItemUseOnFieldCallback
 	thumb_func_end Task_CallItemUseOnFieldCallback
 
 	thumb_func_start DisplayCannotUseItemMessage
-DisplayCannotUseItemMessage: @ 0x080FD9B8
+DisplayCannotUseItemMessage:
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r1, r2, #0
@@ -186,7 +186,7 @@ _080FDA18: .4byte CleanUpAfterFailingToUseRegisteredKeyItemOnField
 	thumb_func_end DisplayCannotUseItemMessage
 
 	thumb_func_start DisplayDadsAdviceCannotUseItemMessage
-DisplayDadsAdviceCannotUseItemMessage: @ 0x080FDA1C
+DisplayDadsAdviceCannotUseItemMessage:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -201,7 +201,7 @@ _080FDA30: .4byte gText_DadsAdvice
 	thumb_func_end DisplayDadsAdviceCannotUseItemMessage
 
 	thumb_func_start DisplayCannotDismountBikeMessage
-DisplayCannotDismountBikeMessage: @ 0x080FDA34
+DisplayCannotDismountBikeMessage:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -216,7 +216,7 @@ _080FDA48: .4byte sText_CantDismountBike
 	thumb_func_end DisplayCannotDismountBikeMessage
 
 	thumb_func_start CleanUpAfterFailingToUseRegisteredKeyItemOnField
-CleanUpAfterFailingToUseRegisteredKeyItemOnField: @ 0x080FDA4C
+CleanUpAfterFailingToUseRegisteredKeyItemOnField:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -234,7 +234,7 @@ CleanUpAfterFailingToUseRegisteredKeyItemOnField: @ 0x080FDA4C
 	thumb_func_end CleanUpAfterFailingToUseRegisteredKeyItemOnField
 
 	thumb_func_start CheckIfItemIsTMHMOrEvolutionStone
-CheckIfItemIsTMHMOrEvolutionStone: @ 0x080FDA70
+CheckIfItemIsTMHMOrEvolutionStone:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -266,7 +266,7 @@ _080FDAA2:
 	thumb_func_end CheckIfItemIsTMHMOrEvolutionStone
 
 	thumb_func_start CB2_CheckMail
-CB2_CheckMail: @ 0x080FDAA8
+CB2_CheckMail:
 	push {lr}
 	sub sp, #0x24
 	mov r1, sp
@@ -286,7 +286,7 @@ _080FDAC8: .4byte bag_menu_mail_related
 	thumb_func_end CB2_CheckMail
 
 	thumb_func_start ItemUseOutOfBattle_Mail
-ItemUseOutOfBattle_Mail: @ 0x080FDACC
+ItemUseOutOfBattle_Mail:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -303,7 +303,7 @@ _080FDAE8: .4byte CB2_CheckMail
 	thumb_func_end ItemUseOutOfBattle_Mail
 
 	thumb_func_start ItemUseOutOfBattle_Bike
-ItemUseOutOfBattle_Bike: @ 0x080FDAEC
+ItemUseOutOfBattle_Bike:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -362,7 +362,7 @@ _080FDB62:
 	bl DisplayCannotDismountBikeMessage
 	b _080FDBA4
 	.align 2, 0
-_080FDB6C: .4byte 0x03005B68
+_080FDB6C: .4byte sTaskWork1
 _080FDB70: .4byte 0x0000088B
 _080FDB74:
 	bl Overworld_IsBikingAllowed
@@ -393,7 +393,7 @@ _080FDBA4:
 	thumb_func_end ItemUseOutOfBattle_Bike
 
 	thumb_func_start ItemUseOnFieldCB_Bike
-ItemUseOnFieldCB_Bike: @ 0x080FDBAC
+ItemUseOnFieldCB_Bike:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -423,7 +423,7 @@ _080FDBD2:
 	thumb_func_end ItemUseOnFieldCB_Bike
 
 	thumb_func_start CanFish
-CanFish: @ 0x080FDBE8
+CanFish:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	mov r4, sp
@@ -497,7 +497,7 @@ _080FDC72:
 	thumb_func_end CanFish
 
 	thumb_func_start ItemUseOutOfBattle_Rod
-ItemUseOutOfBattle_Rod: @ 0x080FDC7C
+ItemUseOutOfBattle_Rod:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -527,11 +527,11 @@ _080FDCB2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FDCB8: .4byte 0x03005B60
+_080FDCB8: .4byte gTasks
 	thumb_func_end ItemUseOutOfBattle_Rod
 
 	thumb_func_start ItemUseOnFieldCB_Rod
-ItemUseOnFieldCB_Rod: @ 0x080FDCBC
+ItemUseOnFieldCB_Rod:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -552,7 +552,7 @@ _080FDCE0: .4byte gSpecialVar_ItemId
 	thumb_func_end ItemUseOnFieldCB_Rod
 
 	thumb_func_start ItemUseOutOfBattle_Itemfinder
-ItemUseOutOfBattle_Itemfinder: @ 0x080FDCE4
+ItemUseOutOfBattle_Itemfinder:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -573,7 +573,7 @@ _080FDD08: .4byte ItemUseOnFieldCB_Itemfinder
 	thumb_func_end ItemUseOutOfBattle_Itemfinder
 
 	thumb_func_start ItemUseOnFieldCB_Itemfinder
-ItemUseOnFieldCB_Itemfinder: @ 0x080FDD0C
+ItemUseOnFieldCB_Itemfinder:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -595,7 +595,7 @@ ItemUseOnFieldCB_Itemfinder: @ 0x080FDD0C
 	b _080FDD4A
 	.align 2, 0
 _080FDD34: .4byte gMapHeader
-_080FDD38: .4byte 0x03005B60
+_080FDD38: .4byte gTasks
 _080FDD3C: .4byte Task_UseItemfinder
 _080FDD40:
 	ldr r1, _080FDD50
@@ -612,7 +612,7 @@ _080FDD54: .4byte Task_CloseItemfinderMessage
 	thumb_func_end ItemUseOnFieldCB_Itemfinder
 
 	thumb_func_start Task_UseItemfinder
-Task_UseItemfinder: @ 0x080FDD58
+Task_UseItemfinder:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -653,7 +653,7 @@ Task_UseItemfinder: @ 0x080FDD58
 	str r1, [r0]
 	b _080FDE16
 	.align 2, 0
-_080FDDAC: .4byte 0x03005B68
+_080FDDAC: .4byte sTaskWork1
 _080FDDB0: .4byte gItemUseFacingDirectionOrder
 _080FDDB4: .4byte Task_HiddenItemNearby
 _080FDDB8:
@@ -690,7 +690,7 @@ _080FDDD8:
 	b _080FDE16
 	.align 2, 0
 _080FDDF4: .4byte gItemUseFacingDirectionOrder
-_080FDDF8: .4byte 0x03005B60
+_080FDDF8: .4byte gTasks
 _080FDDFC: .4byte Task_StandingOnHiddenItem
 _080FDE00:
 	movs r0, #0x48
@@ -713,7 +713,7 @@ _080FDE16:
 	thumb_func_end Task_UseItemfinder
 
 	thumb_func_start Task_CloseItemfinderMessage
-Task_CloseItemfinderMessage: @ 0x080FDE20
+Task_CloseItemfinderMessage:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -731,7 +731,7 @@ Task_CloseItemfinderMessage: @ 0x080FDE20
 	thumb_func_end Task_CloseItemfinderMessage
 
 	thumb_func_start ItemfinderCheckForHiddenItems
-ItemfinderCheckForHiddenItems: @ 0x080FDE44
+ItemfinderCheckForHiddenItems:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -836,7 +836,7 @@ _080FDEF8:
 	movs r0, #0
 	b _080FDF1A
 	.align 2, 0
-_080FDF14: .4byte 0x03005B60
+_080FDF14: .4byte gTasks
 _080FDF18:
 	movs r0, #1
 _080FDF1A:
@@ -850,7 +850,7 @@ _080FDF1A:
 	thumb_func_end ItemfinderCheckForHiddenItems
 
 	thumb_func_start IsHiddenItemPresentAtCoords
-IsHiddenItemPresentAtCoords: @ 0x080FDF28
+IsHiddenItemPresentAtCoords:
 	push {r4, r5, r6, lr}
 	lsls r1, r1, #0x10
 	lsrs r3, r1, #0x10
@@ -903,7 +903,7 @@ _080FDF7E:
 	thumb_func_end IsHiddenItemPresentAtCoords
 
 	thumb_func_start IsHiddenItemPresentInConnection
-IsHiddenItemPresentInConnection: @ 0x080FDF84
+IsHiddenItemPresentInConnection:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -991,7 +991,7 @@ _080FE016:
 	thumb_func_end IsHiddenItemPresentInConnection
 
 	thumb_func_start CheckForHiddenItemsInMapConnection
-CheckForHiddenItemsInMapConnection: @ 0x080FE01C
+CheckForHiddenItemsInMapConnection:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1137,7 +1137,7 @@ _080FE130: .4byte gMapHeader
 	thumb_func_end CheckForHiddenItemsInMapConnection
 
 	thumb_func_start SetDistanceOfClosestHiddenItem
-SetDistanceOfClosestHiddenItem: @ 0x080FE134
+SetDistanceOfClosestHiddenItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1165,7 +1165,7 @@ SetDistanceOfClosestHiddenItem: @ 0x080FE134
 	strh r0, [r3, #4]
 	b _080FE1F6
 	.align 2, 0
-_080FE168: .4byte 0x03005B68
+_080FE168: .4byte sTaskWork1
 _080FE16C:
 	movs r1, #0
 	ldrsh r0, [r3, r1]
@@ -1257,7 +1257,7 @@ _080FE1F6:
 	thumb_func_end SetDistanceOfClosestHiddenItem
 
 	thumb_func_start GetDirectionToHiddenItem
-GetDirectionToHiddenItem: @ 0x080FE204
+GetDirectionToHiddenItem:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsls r1, r1, #0x10
@@ -1331,7 +1331,7 @@ _080FE272:
 	thumb_func_end GetDirectionToHiddenItem
 
 	thumb_func_start PlayerFaceHiddenItem
-PlayerFaceHiddenItem: @ 0x080FE278
+PlayerFaceHiddenItem:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -1383,7 +1383,7 @@ _080FE2E4: .4byte gObjectEvents
 	thumb_func_end PlayerFaceHiddenItem
 
 	thumb_func_start Task_HiddenItemNearby
-Task_HiddenItemNearby: @ 0x080FE2E8
+Task_HiddenItemNearby:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1419,7 +1419,7 @@ _080FE32C: .4byte Task_CloseItemfinderMessage
 	thumb_func_end Task_HiddenItemNearby
 
 	thumb_func_start Task_StandingOnHiddenItem
-Task_StandingOnHiddenItem: @ 0x080FE330
+Task_StandingOnHiddenItem:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1480,7 +1480,7 @@ _080FE3A4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE3AC: .4byte 0x03005B68
+_080FE3AC: .4byte sTaskWork1
 _080FE3B0: .4byte gObjectEvents
 _080FE3B4: .4byte gItemUseFacingDirectionOrder
 _080FE3B8: .4byte sText_ItemFinderOnTop
@@ -1488,7 +1488,7 @@ _080FE3BC: .4byte Task_CloseItemfinderMessage
 	thumb_func_end Task_StandingOnHiddenItem
 
 	thumb_func_start ItemUseOutOfBattle_PokeblockCase
-ItemUseOutOfBattle_PokeblockCase: @ 0x080FE3C0
+ItemUseOutOfBattle_PokeblockCase:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1507,7 +1507,7 @@ ItemUseOutOfBattle_PokeblockCase: @ 0x080FE3C0
 	bl DisplayDadsAdviceCannotUseItemMessage
 	b _080FE42E
 	.align 2, 0
-_080FE3E8: .4byte 0x03005B60
+_080FE3E8: .4byte gTasks
 _080FE3EC:
 	ldr r0, _080FE410
 	lsls r1, r4, #2
@@ -1526,7 +1526,7 @@ _080FE3EC:
 	bl Task_FadeAndCloseBagMenu
 	b _080FE42E
 	.align 2, 0
-_080FE410: .4byte 0x03005B60
+_080FE410: .4byte gTasks
 _080FE414: .4byte gBagMenu
 _080FE418: .4byte CB2_OpenPokeblockFromBag
 _080FE41C:
@@ -1543,13 +1543,13 @@ _080FE42E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE434: .4byte 0x03005B0C
+_080FE434: .4byte gFieldCallback
 _080FE438: .4byte FieldCB_ReturnToFieldNoScript
 _080FE43C: .4byte Task_OpenRegisteredPokeblockCase
 	thumb_func_end ItemUseOutOfBattle_PokeblockCase
 
 	thumb_func_start CB2_OpenPokeblockFromBag
-CB2_OpenPokeblockFromBag: @ 0x080FE440
+CB2_OpenPokeblockFromBag:
 	push {lr}
 	ldr r1, _080FE450
 	movs r0, #0
@@ -1561,7 +1561,7 @@ _080FE450: .4byte bag_menu_mail_related
 	thumb_func_end CB2_OpenPokeblockFromBag
 
 	thumb_func_start Task_OpenRegisteredPokeblockCase
-Task_OpenRegisteredPokeblockCase: @ 0x080FE454
+Task_OpenRegisteredPokeblockCase:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1587,7 +1587,7 @@ _080FE484: .4byte CB2_ReturnToField
 	thumb_func_end Task_OpenRegisteredPokeblockCase
 
 	thumb_func_start ItemUseOutOfBattle_CoinCase
-ItemUseOutOfBattle_CoinCase: @ 0x080FE488
+ItemUseOutOfBattle_CoinCase:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1623,7 +1623,7 @@ ItemUseOutOfBattle_CoinCase: @ 0x080FE488
 _080FE4D0: .4byte gStringVar1
 _080FE4D4: .4byte gStringVar4
 _080FE4D8: .4byte sText_CoinCase
-_080FE4DC: .4byte 0x03005B60
+_080FE4DC: .4byte gTasks
 _080FE4E0: .4byte BagMenu_InitListsMenu
 _080FE4E4:
 	ldr r2, _080FE4F4
@@ -1639,7 +1639,7 @@ _080FE4F4: .4byte CleanUpAfterFailingToUseRegisteredKeyItemOnField
 	thumb_func_end ItemUseOutOfBattle_CoinCase
 
 	thumb_func_start ItemUseOutOfBattle_PowderJar
-ItemUseOutOfBattle_PowderJar: @ 0x080FE4F8
+ItemUseOutOfBattle_PowderJar:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1673,7 +1673,7 @@ ItemUseOutOfBattle_PowderJar: @ 0x080FE4F8
 _080FE53C: .4byte gStringVar1
 _080FE540: .4byte gStringVar4
 _080FE544: .4byte sText_PowderQty
-_080FE548: .4byte 0x03005B60
+_080FE548: .4byte gTasks
 _080FE54C: .4byte BagMenu_InitListsMenu
 _080FE550:
 	ldr r2, _080FE560
@@ -1689,7 +1689,7 @@ _080FE560: .4byte CleanUpAfterFailingToUseRegisteredKeyItemOnField
 	thumb_func_end ItemUseOutOfBattle_PowderJar
 
 	thumb_func_start ItemUseOutOfBattle_Berry
-ItemUseOutOfBattle_Berry: @ 0x080FE564
+ItemUseOutOfBattle_Berry:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1714,7 +1714,7 @@ ItemUseOutOfBattle_Berry: @ 0x080FE564
 	.align 2, 0
 _080FE594: .4byte sItemUseOnFieldCallback
 _080FE598: .4byte ItemUseOnFieldCB_Berry
-_080FE59C: .4byte 0x03005B0C
+_080FE59C: .4byte gFieldCallback
 _080FE5A0: .4byte MapPostLoadHook_UseItem
 _080FE5A4: .4byte gBagMenu
 _080FE5A8: .4byte CB2_ReturnToField
@@ -1734,7 +1734,7 @@ _080FE5C4: .4byte gSpecialVar_ItemId
 	thumb_func_end ItemUseOutOfBattle_Berry
 
 	thumb_func_start ItemUseOnFieldCB_Berry
-ItemUseOnFieldCB_Berry: @ 0x080FE5C8
+ItemUseOnFieldCB_Berry:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1757,7 +1757,7 @@ _080FE5F4: .4byte BerryTree_EventScript_CheckWatering
 	thumb_func_end ItemUseOnFieldCB_Berry
 
 	thumb_func_start ItemUseOutOfBattle_WailmerPail
-ItemUseOutOfBattle_WailmerPail: @ 0x080FE5F8
+ItemUseOutOfBattle_WailmerPail:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1803,11 +1803,11 @@ _080FE652:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE658: .4byte 0x03005B60
+_080FE658: .4byte gTasks
 	thumb_func_end ItemUseOutOfBattle_WailmerPail
 
 	thumb_func_start ItemUseOnFieldCB_WailmerPailBerry
-ItemUseOnFieldCB_WailmerPailBerry: @ 0x080FE65C
+ItemUseOnFieldCB_WailmerPailBerry:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1825,7 +1825,7 @@ _080FE67C: .4byte BerryTree_EventScript_WaterBerryFromOverworld
 	thumb_func_end ItemUseOnFieldCB_WailmerPailBerry
 
 	thumb_func_start TryToWaterSudowoodo
-TryToWaterSudowoodo: @ 0x080FE680
+TryToWaterSudowoodo:
 	push {r4, lr}
 	sub sp, #4
 	mov r4, sp
@@ -1869,7 +1869,7 @@ _080FE6C6:
 	thumb_func_end TryToWaterSudowoodo
 
 	thumb_func_start ItemUseOnFieldCB_WailmerPailSudowoodo
-ItemUseOnFieldCB_WailmerPailSudowoodo: @ 0x080FE6D0
+ItemUseOnFieldCB_WailmerPailSudowoodo:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1887,7 +1887,7 @@ _080FE6F0: .4byte BattleFrontier_OutsideEast_EventScript_WaterSudowoodo
 	thumb_func_end ItemUseOnFieldCB_WailmerPailSudowoodo
 
 	thumb_func_start ItemUseOutOfBattle_Medicine
-ItemUseOutOfBattle_Medicine: @ 0x080FE6F4
+ItemUseOutOfBattle_Medicine:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1903,7 +1903,7 @@ _080FE70C: .4byte ItemUseCB_Medicine
 	thumb_func_end ItemUseOutOfBattle_Medicine
 
 	thumb_func_start ItemUseOutOfBattle_ReduceEV
-ItemUseOutOfBattle_ReduceEV: @ 0x080FE710
+ItemUseOutOfBattle_ReduceEV:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1919,7 +1919,7 @@ _080FE728: .4byte ItemUseCB_ReduceEV
 	thumb_func_end ItemUseOutOfBattle_ReduceEV
 
 	thumb_func_start ItemUseOutOfBattle_SacredAsh
-ItemUseOutOfBattle_SacredAsh: @ 0x080FE72C
+ItemUseOutOfBattle_SacredAsh:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1935,7 +1935,7 @@ _080FE744: .4byte ItemUseCB_SacredAsh
 	thumb_func_end ItemUseOutOfBattle_SacredAsh
 
 	thumb_func_start ItemUseOutOfBattle_PPRecovery
-ItemUseOutOfBattle_PPRecovery: @ 0x080FE748
+ItemUseOutOfBattle_PPRecovery:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1951,7 +1951,7 @@ _080FE760: .4byte dp05_ether
 	thumb_func_end ItemUseOutOfBattle_PPRecovery
 
 	thumb_func_start ItemUseOutOfBattle_PPUp
-ItemUseOutOfBattle_PPUp: @ 0x080FE764
+ItemUseOutOfBattle_PPUp:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1967,7 +1967,7 @@ _080FE77C: .4byte dp05_pp_up
 	thumb_func_end ItemUseOutOfBattle_PPUp
 
 	thumb_func_start ItemUseOutOfBattle_RareCandy
-ItemUseOutOfBattle_RareCandy: @ 0x080FE780
+ItemUseOutOfBattle_RareCandy:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1983,7 +1983,7 @@ _080FE798: .4byte dp05_rare_candy
 	thumb_func_end ItemUseOutOfBattle_RareCandy
 
 	thumb_func_start ItemUseOutOfBattle_TMHM
-ItemUseOutOfBattle_TMHM: @ 0x080FE79C
+ItemUseOutOfBattle_TMHM:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2019,7 +2019,7 @@ _080FE7E0: .4byte BootUpSoundTMHM
 	thumb_func_end ItemUseOutOfBattle_TMHM
 
 	thumb_func_start BootUpSoundTMHM
-BootUpSoundTMHM: @ 0x080FE7E4
+BootUpSoundTMHM:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2037,12 +2037,12 @@ BootUpSoundTMHM: @ 0x080FE7E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE808: .4byte 0x03005B60
+_080FE808: .4byte gTasks
 _080FE80C: .4byte Task_ShowTMHMContainedMessage
 	thumb_func_end BootUpSoundTMHM
 
 	thumb_func_start Task_ShowTMHMContainedMessage
-Task_ShowTMHMContainedMessage: @ 0x080FE810
+Task_ShowTMHMContainedMessage:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2087,7 +2087,7 @@ _080FE870: .4byte UseTMHMYesNo
 	thumb_func_end Task_ShowTMHMContainedMessage
 
 	thumb_func_start UseTMHMYesNo
-UseTMHMYesNo: @ 0x080FE874
+UseTMHMYesNo:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2101,7 +2101,7 @@ _080FE888: .4byte gItemUseYesNoCallbacks
 	thumb_func_end UseTMHMYesNo
 
 	thumb_func_start UseTMHM
-UseTMHM: @ 0x080FE88C
+UseTMHM:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2117,7 +2117,7 @@ _080FE8A4: .4byte ItemUseCB_TMHM
 	thumb_func_end UseTMHM
 
 	thumb_func_start RemoveUsedItem
-RemoveUsedItem: @ 0x080FE8A8
+RemoveUsedItem:
 	push {r4, lr}
 	ldr r4, _080FE8EC
 	ldrh r0, [r4]
@@ -2160,7 +2160,7 @@ _080FE904:
 	thumb_func_end RemoveUsedItem
 
 	thumb_func_start ItemUseOutOfBattle_Repel
-ItemUseOutOfBattle_Repel: @ 0x080FE90C
+ItemUseOutOfBattle_Repel:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2180,7 +2180,7 @@ ItemUseOutOfBattle_Repel: @ 0x080FE90C
 	b _080FE966
 	.align 2, 0
 _080FE930: .4byte 0x4021
-_080FE934: .4byte 0x03005B60
+_080FE934: .4byte gTasks
 _080FE938: .4byte Task_StartUseRepel
 _080FE93C:
 	bl InBattlePyramid
@@ -2211,7 +2211,7 @@ _080FE970: .4byte Task_CloseBattlePyramidBagMessage
 	thumb_func_end ItemUseOutOfBattle_Repel
 
 	thumb_func_start Task_StartUseRepel
-Task_StartUseRepel: @ 0x080FE974
+Task_StartUseRepel:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2241,12 +2241,12 @@ _080FE9A6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE9AC: .4byte 0x03005B68
+_080FE9AC: .4byte sTaskWork1
 _080FE9B0: .4byte Task_UseRepel
 	thumb_func_end Task_StartUseRepel
 
 	thumb_func_start Task_UseRepel
-Task_UseRepel: @ 0x080FE9B4
+Task_UseRepel:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2295,7 +2295,7 @@ _080FEA1C: .4byte Task_CloseBattlePyramidBagMessage
 	thumb_func_end Task_UseRepel
 
 	thumb_func_start Task_UsedBlackWhiteFlute
-Task_UsedBlackWhiteFlute: @ 0x080FEA20
+Task_UsedBlackWhiteFlute:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2325,7 +2325,7 @@ Task_UsedBlackWhiteFlute: @ 0x080FEA20
 	bl DisplayItemMessage
 	b _080FEA76
 	.align 2, 0
-_080FEA60: .4byte 0x03005B60
+_080FEA60: .4byte gTasks
 _080FEA64: .4byte gStringVar4
 _080FEA68: .4byte BagMenu_InitListsMenu
 _080FEA6C:
@@ -2343,7 +2343,7 @@ _080FEA80: .4byte Task_CloseBattlePyramidBagMessage
 	thumb_func_end Task_UsedBlackWhiteFlute
 
 	thumb_func_start ItemUseOutOfBattle_BlackWhiteFlute
-ItemUseOutOfBattle_BlackWhiteFlute: @ 0x080FEA84
+ItemUseOutOfBattle_BlackWhiteFlute:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2395,12 +2395,12 @@ _080FEAF4: .4byte 0x000008AE
 _080FEAF8: .4byte 0x000008AD
 _080FEAFC: .4byte gStringVar4
 _080FEB00: .4byte sText_UsedVar2WildRepelled
-_080FEB04: .4byte 0x03005B60
+_080FEB04: .4byte gTasks
 _080FEB08: .4byte Task_UsedBlackWhiteFlute
 	thumb_func_end ItemUseOutOfBattle_BlackWhiteFlute
 
 	thumb_func_start Task_UseDigEscapeRopeOnField
-Task_UseDigEscapeRopeOnField: @ 0x080FEB0C
+Task_UseDigEscapeRopeOnField:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2415,7 +2415,7 @@ Task_UseDigEscapeRopeOnField: @ 0x080FEB0C
 	thumb_func_end Task_UseDigEscapeRopeOnField
 
 	thumb_func_start re_escape_rope
-re_escape_rope: @ 0x080FEB28
+re_escape_rope:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2437,13 +2437,13 @@ re_escape_rope: @ 0x080FEB28
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FEB58: .4byte 0x03005B60
+_080FEB58: .4byte gTasks
 _080FEB5C: .4byte gStringVar4
 _080FEB60: .4byte Task_UseDigEscapeRopeOnField
 	thumb_func_end re_escape_rope
 
 	thumb_func_start CanUseEscapeRopeOnCurrMap
-CanUseEscapeRopeOnCurrMap: @ 0x080FEB64
+CanUseEscapeRopeOnCurrMap:
 	push {lr}
 	ldr r0, _080FEB78
 	ldrb r1, [r0, #0x1a]
@@ -2464,7 +2464,7 @@ _080FEB7E:
 	thumb_func_end CanUseEscapeRopeOnCurrMap
 
 	thumb_func_start ItemUseOutOfBattle_EscapeRope
-ItemUseOutOfBattle_EscapeRope: @ 0x080FEB84
+ItemUseOutOfBattle_EscapeRope:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2496,11 +2496,11 @@ _080FEBBE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FEBC4: .4byte 0x03005B60
+_080FEBC4: .4byte gTasks
 	thumb_func_end ItemUseOutOfBattle_EscapeRope
 
 	thumb_func_start ItemUseOutOfBattle_EvolutionStone
-ItemUseOutOfBattle_EvolutionStone: @ 0x080FEBC8
+ItemUseOutOfBattle_EvolutionStone:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2516,7 +2516,7 @@ _080FEBE0: .4byte ItemUseCB_EvolutionStone
 	thumb_func_end ItemUseOutOfBattle_EvolutionStone
 
 	thumb_func_start ItemUseInBattle_PokeBall
-ItemUseInBattle_PokeBall: @ 0x080FEBE4
+ItemUseInBattle_PokeBall:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2571,7 +2571,7 @@ _080FEC54: .4byte Task_CloseBattlePyramidBagMessage
 	thumb_func_end ItemUseInBattle_PokeBall
 
 	thumb_func_start Task_CloseStatIncreaseMessage
-Task_CloseStatIncreaseMessage: @ 0x080FEC58
+Task_CloseStatIncreaseMessage:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2601,7 +2601,7 @@ _080FEC8A:
 	thumb_func_end Task_CloseStatIncreaseMessage
 
 	thumb_func_start Task_UseStatIncreaseItem
-Task_UseStatIncreaseItem: @ 0x080FEC90
+Task_UseStatIncreaseItem:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2637,7 +2637,7 @@ Task_UseStatIncreaseItem: @ 0x080FEC90
 	bl DisplayItemMessage
 	b _080FECFC
 	.align 2, 0
-_080FECE0: .4byte 0x03005B60
+_080FECE0: .4byte gTasks
 _080FECE4: .4byte gSpecialVar_ItemId
 _080FECE8: .4byte Task_CloseStatIncreaseMessage
 _080FECEC:
@@ -2656,7 +2656,7 @@ _080FED04: .4byte Task_CloseStatIncreaseMessage
 	thumb_func_end Task_UseStatIncreaseItem
 
 	thumb_func_start ItemUseInBattle_StatIncrease
-ItemUseInBattle_StatIncrease: @ 0x080FED08
+ItemUseInBattle_StatIncrease:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2720,12 +2720,12 @@ _080FED8C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FED94: .4byte 0x03005B60
+_080FED94: .4byte gTasks
 _080FED98: .4byte Task_UseStatIncreaseItem
 	thumb_func_end ItemUseInBattle_StatIncrease
 
 	thumb_func_start ItemUseInBattle_ShowPartyMenu
-ItemUseInBattle_ShowPartyMenu: @ 0x080FED9C
+ItemUseInBattle_ShowPartyMenu:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2760,7 +2760,7 @@ _080FEDDC: .4byte ChooseMonForInBattleItem
 	thumb_func_end ItemUseInBattle_ShowPartyMenu
 
 	thumb_func_start ItemUseInBattle_Medicine
-ItemUseInBattle_Medicine: @ 0x080FEDE0
+ItemUseInBattle_Medicine:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2776,7 +2776,7 @@ _080FEDF8: .4byte ItemUseCB_Medicine
 	thumb_func_end ItemUseInBattle_Medicine
 
 	thumb_func_start ItemUseInBattle_SacredAsh
-ItemUseInBattle_SacredAsh: @ 0x080FEDFC
+ItemUseInBattle_SacredAsh:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2792,7 +2792,7 @@ _080FEE14: .4byte ItemUseCB_SacredAsh
 	thumb_func_end ItemUseInBattle_SacredAsh
 
 	thumb_func_start ItemUseInBattle_PPRecovery
-ItemUseInBattle_PPRecovery: @ 0x080FEE18
+ItemUseInBattle_PPRecovery:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2808,7 +2808,7 @@ _080FEE30: .4byte dp05_ether
 	thumb_func_end ItemUseInBattle_PPRecovery
 
 	thumb_func_start ItemUseInBattle_Escape
-ItemUseInBattle_Escape: @ 0x080FEE34
+ItemUseInBattle_Escape:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2856,11 +2856,11 @@ _080FEE96:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FEE9C: .4byte 0x03005B60
+_080FEE9C: .4byte gTasks
 	thumb_func_end ItemUseInBattle_Escape
 
 	thumb_func_start ItemUseOutOfBattle_EnigmaBerry
-ItemUseOutOfBattle_EnigmaBerry: @ 0x080FEEA0
+ItemUseOutOfBattle_EnigmaBerry:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2916,7 +2916,7 @@ _080FEEC8: .4byte .LItemUseOutOfBattle_EnigmaBerry_JumpTable
 	bl ItemUseOutOfBattle_Medicine
 	b _080FEFC0
 	.align 2, 0
-_080FEF38: .4byte 0x03005B60
+_080FEF38: .4byte gTasks
 .LItemUseOutOfBattle_EnigmaBerry_Case9:
 	ldr r0, _080FEF54
 	lsls r1, r4, #2
@@ -2929,7 +2929,7 @@ _080FEF38: .4byte 0x03005B60
 	bl ItemUseOutOfBattle_SacredAsh
 	b _080FEFC0
 	.align 2, 0
-_080FEF54: .4byte 0x03005B60
+_080FEF54: .4byte gTasks
 .LItemUseOutOfBattle_EnigmaBerry_Case0:
 	ldr r0, _080FEF70
 	lsls r1, r4, #2
@@ -2942,7 +2942,7 @@ _080FEF54: .4byte 0x03005B60
 	bl ItemUseOutOfBattle_RareCandy
 	b _080FEFC0
 	.align 2, 0
-_080FEF70: .4byte 0x03005B60
+_080FEF70: .4byte gTasks
 .LItemUseOutOfBattle_EnigmaBerry_Case18_19:
 	ldr r0, _080FEF8C
 	lsls r1, r4, #2
@@ -2955,7 +2955,7 @@ _080FEF70: .4byte 0x03005B60
 	bl ItemUseOutOfBattle_PPUp
 	b _080FEFC0
 	.align 2, 0
-_080FEF8C: .4byte 0x03005B60
+_080FEF8C: .4byte gTasks
 .LItemUseOutOfBattle_EnigmaBerry_Case20:
 	ldr r0, _080FEFA8
 	lsls r1, r4, #2
@@ -2968,7 +2968,7 @@ _080FEF8C: .4byte 0x03005B60
 	bl ItemUseOutOfBattle_PPRecovery
 	b _080FEFC0
 	.align 2, 0
-_080FEFA8: .4byte 0x03005B60
+_080FEFA8: .4byte gTasks
 .LItemUseOutOfBattle_EnigmaBerry_Case7_8_17:
 	ldr r0, _080FEFC8
 	lsls r1, r4, #2
@@ -2984,11 +2984,11 @@ _080FEFC0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FEFC8: .4byte 0x03005B60
+_080FEFC8: .4byte gTasks
 	thumb_func_end ItemUseOutOfBattle_EnigmaBerry
 
 	thumb_func_start ItemUseInBattle_EnigmaBerry
-ItemUseInBattle_EnigmaBerry: @ 0x080FEFCC
+ItemUseInBattle_EnigmaBerry:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3052,7 +3052,7 @@ _080FF06A:
 	thumb_func_end ItemUseInBattle_EnigmaBerry
 
 	thumb_func_start ItemUseOutOfBattle_CannotUse
-ItemUseOutOfBattle_CannotUse: @ 0x080FF070
+ItemUseOutOfBattle_CannotUse:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3066,6 +3066,6 @@ ItemUseOutOfBattle_CannotUse: @ 0x080FF070
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FF08C: .4byte 0x03005B60
+_080FF08C: .4byte gTasks
 	thumb_func_end ItemUseOutOfBattle_CannotUse
 

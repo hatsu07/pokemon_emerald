@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CallBattlePyramidFunction
-CallBattlePyramidFunction: @ 0x081A8BFC
+CallBattlePyramidFunction:
 	push {lr}
 	ldr r1, _081A8C14
 	ldr r0, _081A8C18
@@ -23,7 +23,7 @@ _081A8C18: .4byte gSpecialVar_0x8004
 	thumb_func_end CallBattlePyramidFunction
 
 	thumb_func_start InitPyramidChallenge
-InitPyramidChallenge: @ 0x081A8C1C
+InitPyramidChallenge:
 	push {r4, r5, r6, lr}
 	ldr r3, _081A8C5C
 	ldr r1, [r3]
@@ -56,7 +56,7 @@ InitPyramidChallenge: @ 0x081A8C1C
 	lsls r0, r0, #6
 	b _081A8C7C
 	.align 2, 0
-_081A8C5C: .4byte 0x03005AF0
+_081A8C5C: .4byte gSaveBlock2Ptr
 _081A8C60: .4byte 0x00000CA9
 _081A8C64: .4byte 0x00000CA8
 _081A8C68: .4byte 0x00000CB2
@@ -98,7 +98,7 @@ _081A8CB4: .4byte gBattleOutcome
 	thumb_func_end InitPyramidChallenge
 
 	thumb_func_start GetBattlePyramidData
-GetBattlePyramidData: @ 0x081A8CB8
+GetBattlePyramidData:
 	push {r4, lr}
 	ldr r1, _081A8CE0
 	ldr r0, [r1]
@@ -120,7 +120,7 @@ _081A8CD4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A8CE0: .4byte 0x03005AF0
+_081A8CE0: .4byte gSaveBlock2Ptr
 _081A8CE4: .4byte 0x00000CA9
 _081A8CE8: .4byte gSpecialVar_0x8005
 _081A8CEC: .4byte .LGetBattlePyramidData_JumpTable
@@ -232,7 +232,7 @@ _081A8DC4: .4byte 0x00000CDC
 	thumb_func_end GetBattlePyramidData
 
 	thumb_func_start SetBattlePyramidData
-SetBattlePyramidData: @ 0x081A8DC8
+SetBattlePyramidData:
 	push {lr}
 	ldr r0, _081A8DEC
 	ldr r2, [r0]
@@ -251,7 +251,7 @@ SetBattlePyramidData: @ 0x081A8DC8
 	beq _081A8E02
 	b _081A8EA6
 	.align 2, 0
-_081A8DEC: .4byte 0x03005AF0
+_081A8DEC: .4byte gSaveBlock2Ptr
 _081A8DF0: .4byte 0x00000CA9
 _081A8DF4: .4byte gSpecialVar_0x8005
 _081A8DF8:
@@ -351,7 +351,7 @@ _081A8EB0: .4byte 0x00000E2A
 	thumb_func_end SetBattlePyramidData
 
 	thumb_func_start SavePyramidChallenge
-SavePyramidChallenge: @ 0x081A8EB4
+SavePyramidChallenge:
 	push {r4, lr}
 	ldr r4, _081A8EEC
 	ldr r0, [r4]
@@ -378,14 +378,14 @@ SavePyramidChallenge: @ 0x081A8EB4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A8EEC: .4byte 0x03005AF0
+_081A8EEC: .4byte gSaveBlock2Ptr
 _081A8EF0: .4byte gSpecialVar_0x8005
 _081A8EF4: .4byte 0x00000CA8
 _081A8EF8: .4byte 0x00000CA9
 	thumb_func_end SavePyramidChallenge
 
 	thumb_func_start SetBattlePyramidRewardItem
-SetBattlePyramidRewardItem: @ 0x081A8EFC
+SetBattlePyramidRewardItem:
 	push {r4, r5, lr}
 	ldr r4, _081A8F38
 	ldr r1, [r4]
@@ -415,7 +415,7 @@ SetBattlePyramidRewardItem: @ 0x081A8EFC
 	adds r4, r4, r1
 	b _081A8F6A
 	.align 2, 0
-_081A8F38: .4byte 0x03005AF0
+_081A8F38: .4byte gSaveBlock2Ptr
 _081A8F3C: .4byte 0x00000CA9
 _081A8F40: .4byte 0x00000E1A
 _081A8F44: .4byte sLongStreakRewardItems
@@ -445,7 +445,7 @@ _081A8F78: .4byte 0x00000E18
 	thumb_func_end SetBattlePyramidRewardItem
 
 	thumb_func_start GiveBattlePyramidRewardItem
-GiveBattlePyramidRewardItem: @ 0x081A8F7C
+GiveBattlePyramidRewardItem:
 	push {r4, r5, lr}
 	ldr r4, _081A8FB4
 	ldr r0, [r4]
@@ -473,7 +473,7 @@ GiveBattlePyramidRewardItem: @ 0x081A8F7C
 	strh r5, [r0]
 	b _081A8FCA
 	.align 2, 0
-_081A8FB4: .4byte 0x03005AF0
+_081A8FB4: .4byte gSaveBlock2Ptr
 _081A8FB8: .4byte 0x00000E18
 _081A8FBC: .4byte gStringVar1
 _081A8FC0: .4byte gSpecialVar_Result
@@ -490,7 +490,7 @@ _081A8FD0: .4byte gSpecialVar_Result
 	thumb_func_end GiveBattlePyramidRewardItem
 
 	thumb_func_start SeedPyramidFloor
-SeedPyramidFloor: @ 0x081A8FD4
+SeedPyramidFloor:
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r5, _081A9004
@@ -515,13 +515,13 @@ _081A8FDA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A9004: .4byte 0x03005AF0
+_081A9004: .4byte gSaveBlock2Ptr
 _081A9008: .4byte 0x00000E22
 _081A900C: .4byte 0x00000E2A
 	thumb_func_end SeedPyramidFloor
 
 	thumb_func_start SetPickupItem
-SetPickupItem: @ 0x081A9010
+SetPickupItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -626,7 +626,7 @@ _081A90D4:
 	ldr r2, _081A9108
 	b _081A910E
 	.align 2, 0
-_081A90E0: .4byte 0x03005AF0
+_081A90E0: .4byte gSaveBlock2Ptr
 _081A90E4: .4byte 0x00000CA9
 _081A90E8: .4byte 0x00000E1A
 _081A90EC: .4byte gSpecialVar_LastTalked
@@ -667,7 +667,7 @@ _081A913C: .4byte sPickupItemsLvl50
 	thumb_func_end SetPickupItem
 
 	thumb_func_start HidePyramidItem
-HidePyramidItem: @ 0x081A9140
+HidePyramidItem:
 	push {r4, r5, lr}
 	ldr r0, _081A9154
 	ldr r0, [r0]
@@ -678,7 +678,7 @@ HidePyramidItem: @ 0x081A9140
 	ldr r4, _081A9158
 	b _081A916C
 	.align 2, 0
-_081A9154: .4byte 0x03005AEC
+_081A9154: .4byte gSaveBlock1Ptr
 _081A9158: .4byte gSpecialVar_LastTalked
 _081A915C:
 	adds r2, #1
@@ -710,7 +710,7 @@ _081A9188: .4byte 0x00007FFF
 	thumb_func_end HidePyramidItem
 
 	thumb_func_start InitPyramidFacilityTrainers
-InitPyramidFacilityTrainers: @ 0x081A918C
+InitPyramidFacilityTrainers:
 	ldr r1, _081A9194
 	ldr r0, _081A9198
 	str r0, [r1]
@@ -721,7 +721,7 @@ _081A9198: .4byte gBattleFrontierTrainers
 	thumb_func_end InitPyramidFacilityTrainers
 
 	thumb_func_start ShowPostBattleHintText
-ShowPostBattleHintText: @ 0x081A919C
+ShowPostBattleHintText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -762,9 +762,9 @@ ShowPostBattleHintText: @ 0x081A919C
 	mov sb, r2
 	b _081A9226
 	.align 2, 0
-_081A91EC: .4byte 0x03005AEC
+_081A91EC: .4byte gSaveBlock1Ptr
 _081A91F0: .4byte gObjectEvents
-_081A91F4: .4byte 0x03005B50
+_081A91F4: .4byte sRuntimeWork21
 _081A91F8: .4byte sTrainerTextGroups
 _081A91FC: .4byte gFacilityTrainers
 _081A9200:
@@ -821,7 +821,7 @@ _081A925C: .4byte sTrainerTextGroups
 _081A9260: .4byte gFacilityTrainers
 _081A9264: .4byte sHintTextTypes
 _081A9268: .4byte gObjectEvents
-_081A926C: .4byte 0x03005B50
+_081A926C: .4byte sRuntimeWork21
 _081A9270: .4byte .LShowPostBattleHintText_JumpTable
 .LShowPostBattleHintText_JumpTable: @ jump table
 	.4byte .LShowPostBattleHintText_Case0 @ case 0
@@ -905,7 +905,7 @@ _081A9310:
 	b _081A9366
 	.align 2, 0
 _081A931C: .4byte sPyramidFloorTemplates
-_081A9320: .4byte 0x03005AF0
+_081A9320: .4byte gSaveBlock2Ptr
 _081A9324: .4byte 0x00000E2A
 _081A9328: .4byte gBitTable
 .LShowPostBattleHintText_Case3:
@@ -967,7 +967,7 @@ _081A938C: .4byte sPostBattleTexts
 	thumb_func_end ShowPostBattleHintText
 
 	thumb_func_start UpdatePyramidWinStreak
-UpdatePyramidWinStreak: @ 0x081A9390
+UpdatePyramidWinStreak:
 	push {r4, r5, lr}
 	ldr r5, _081A93D0
 	ldr r1, [r5]
@@ -1002,7 +1002,7 @@ _081A93C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A93D0: .4byte 0x03005AF0
+_081A93D0: .4byte gSaveBlock2Ptr
 _081A93D4: .4byte 0x00000CA9
 _081A93D8: .4byte 0x00000E1A
 _081A93DC: .4byte 0x000003E6
@@ -1010,7 +1010,7 @@ _081A93E0: .4byte 0x00000E1E
 	thumb_func_end UpdatePyramidWinStreak
 
 	thumb_func_start GetInBattlePyramid
-GetInBattlePyramid: @ 0x081A93E4
+GetInBattlePyramid:
 	push {r4, lr}
 	ldr r4, _081A93F8
 	bl InBattlePyramid
@@ -1025,7 +1025,7 @@ _081A93F8: .4byte gSpecialVar_Result
 	thumb_func_end GetInBattlePyramid
 
 	thumb_func_start UpdatePyramidLightRadius
-UpdatePyramidLightRadius: @ 0x081A93FC
+UpdatePyramidLightRadius:
 	push {r4, lr}
 	ldr r0, _081A940C
 	ldrh r0, [r0]
@@ -1046,7 +1046,7 @@ _081A9410:
 	strb r1, [r0]
 	b _081A94CC
 	.align 2, 0
-_081A9420: .4byte 0x03005AF0
+_081A9420: .4byte gSaveBlock2Ptr
 _081A9424: .4byte gSpecialVar_0x8005
 _081A9428: .4byte 0x00000E68
 _081A942C:
@@ -1077,7 +1077,7 @@ _081A942C:
 	.align 2, 0
 _081A945C: .4byte gSpecialVar_Result
 _081A9460: .4byte gPaletteFade
-_081A9464: .4byte 0x03005AF0
+_081A9464: .4byte gSaveBlock2Ptr
 _081A9468: .4byte 0x00000E68
 _081A946C:
 	ldr r0, _081A9480
@@ -1121,7 +1121,7 @@ _081A94B6:
 	b _081A94CC
 	.align 2, 0
 _081A94BC: .4byte gSpecialVar_0x8005
-_081A94C0: .4byte 0x03005AF0
+_081A94C0: .4byte gSaveBlock2Ptr
 _081A94C4: .4byte 0x00000E68
 _081A94C8:
 	movs r0, #2
@@ -1134,7 +1134,7 @@ _081A94CC:
 	thumb_func_end UpdatePyramidLightRadius
 
 	thumb_func_start ClearPyramidPartyHeldItems
-ClearPyramidPartyHeldItems: @ 0x081A94D4
+ClearPyramidPartyHeldItems:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1187,12 +1187,12 @@ _081A951A:
 	bx r0
 	.align 2, 0
 _081A9534: .4byte gPlayerParty
-_081A9538: .4byte 0x03005AF0
+_081A9538: .4byte gSaveBlock2Ptr
 _081A953C: .4byte 0x00000CAA
 	thumb_func_end ClearPyramidPartyHeldItems
 
 	thumb_func_start SetPyramidFloorPalette
-SetPyramidFloorPalette: @ 0x081A9540
+SetPyramidFloorPalette:
 	push {lr}
 	ldr r0, _081A9550
 	movs r1, #0
@@ -1204,7 +1204,7 @@ _081A9550: .4byte Task_SetPyramidFloorPalette
 	thumb_func_end SetPyramidFloorPalette
 
 	thumb_func_start Task_SetPyramidFloorPalette
-Task_SetPyramidFloorPalette: @ 0x081A9554
+Task_SetPyramidFloorPalette:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1233,14 +1233,14 @@ _081A9584:
 	bx r0
 	.align 2, 0
 _081A958C: .4byte gPaletteFade
-_081A9590: .4byte 0x03005AF0
+_081A9590: .4byte gSaveBlock2Ptr
 _081A9594: .4byte 0x00000CB2
 _081A9598: .4byte gBattlePyramidData_08D856AC
 _081A959C: .4byte gPlttBufferUnfaded + 0xC0
 	thumb_func_end Task_SetPyramidFloorPalette
 
 	thumb_func_start BattlePyramidStartMenu
-BattlePyramidStartMenu: @ 0x081A95A0
+BattlePyramidStartMenu:
 	push {lr}
 	bl ShowBattlePyramidStartMenu
 	pop {r0}
@@ -1249,7 +1249,7 @@ BattlePyramidStartMenu: @ 0x081A95A0
 	thumb_func_end BattlePyramidStartMenu
 
 	thumb_func_start RestorePyramidPlayerParty
-RestorePyramidPlayerParty: @ 0x081A95AC
+RestorePyramidPlayerParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1316,9 +1316,9 @@ _081A9624:
 	mov r8, r0
 	b _081A963E
 	.align 2, 0
-_081A962C: .4byte 0x03005AF0
+_081A962C: .4byte gSaveBlock2Ptr
 _081A9630: .4byte 0x00000CAA
-_081A9634: .4byte 0x03005AEC
+_081A9634: .4byte gSaveBlock1Ptr
 _081A9638: .4byte gPlayerParty
 _081A963C:
 	adds r5, #1
@@ -1374,7 +1374,7 @@ _081A9678:
 	strb r1, [r0]
 	b _081A96C4
 	.align 2, 0
-_081A96A8: .4byte 0x03005AEC
+_081A96A8: .4byte gSaveBlock1Ptr
 _081A96AC: .4byte gPlayerParty
 _081A96B0: .4byte gSelectedOrderFromParty
 _081A96B4:
@@ -1421,13 +1421,13 @@ _081A96DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A9704: .4byte 0x03005AF0
+_081A9704: .4byte gSaveBlock2Ptr
 _081A9708: .4byte 0x00000CAA
 _081A970C: .4byte gSelectedOrderFromParty
 	thumb_func_end RestorePyramidPlayerParty
 
 	thumb_func_start GetPostBattleDirectionHintTextIndex
-GetPostBattleDirectionHintTextIndex: @ 0x081A9710
+GetPostBattleDirectionHintTextIndex:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1500,11 +1500,11 @@ _081A9786:
 	movs r4, #2
 	b _081A97F4
 	.align 2, 0
-_081A9798: .4byte 0x03005B20
+_081A9798: .4byte sRuntimeWork19
 _081A979C: .4byte 0x000003FF
 _081A97A0: .4byte 0x0000028E
 _081A97A4: .4byte gObjectEvents
-_081A97A8: .4byte 0x03005B50
+_081A97A8: .4byte sRuntimeWork21
 _081A97AC:
 	cmp r2, #0
 	bge _081A97BE
@@ -1575,7 +1575,7 @@ _081A9810:
 	thumb_func_end GetPostBattleDirectionHintTextIndex
 
 	thumb_func_start LocalIdToPyramidTrainerId
-LocalIdToPyramidTrainerId: @ 0x081A9820
+LocalIdToPyramidTrainerId:
 	lsls r0, r0, #0x18
 	ldr r1, _081A9834
 	ldr r1, [r1]
@@ -1586,12 +1586,12 @@ LocalIdToPyramidTrainerId: @ 0x081A9820
 	ldrh r0, [r1]
 	bx lr
 	.align 2, 0
-_081A9834: .4byte 0x03005AF0
+_081A9834: .4byte gSaveBlock2Ptr
 _081A9838: .4byte 0x00000CB2
 	thumb_func_end LocalIdToPyramidTrainerId
 
 	thumb_func_start GetBattlePyramidTrainerFlag
-GetBattlePyramidTrainerFlag: @ 0x081A983C
+GetBattlePyramidTrainerFlag:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1616,14 +1616,14 @@ GetBattlePyramidTrainerFlag: @ 0x081A983C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A986C: .4byte 0x03005AF0
+_081A986C: .4byte gSaveBlock2Ptr
 _081A9870: .4byte 0x00000E2A
 _081A9874: .4byte gBitTable
 _081A9878: .4byte gObjectEvents
 	thumb_func_end GetBattlePyramidTrainerFlag
 
 	thumb_func_start MarkApproachingPyramidTrainersAsBattled
-MarkApproachingPyramidTrainersAsBattled: @ 0x081A987C
+MarkApproachingPyramidTrainersAsBattled:
 	push {lr}
 	ldr r0, _081A98AC
 	ldrh r0, [r0]
@@ -1648,12 +1648,12 @@ _081A98A6:
 	.align 2, 0
 _081A98AC: .4byte gTrainerBattleOpponent_A
 _081A98B0: .4byte gBattleTypeFlags
-_081A98B4: .4byte 0x03005B50
+_081A98B4: .4byte sRuntimeWork21
 _081A98B8: .4byte gTrainerBattleOpponent_B
 	thumb_func_end MarkApproachingPyramidTrainersAsBattled
 
 	thumb_func_start MarkPyramidTrainerAsBattled
-MarkPyramidTrainerAsBattled: @ 0x081A98BC
+MarkPyramidTrainerAsBattled:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1735,9 +1735,9 @@ _081A98FE:
 	bx r0
 	.align 2, 0
 _081A9958: .4byte gObjectEvents
-_081A995C: .4byte 0x03005B50
-_081A9960: .4byte 0x03005AEC
-_081A9964: .4byte 0x03005AF0
+_081A995C: .4byte sRuntimeWork21
+_081A9960: .4byte gSaveBlock1Ptr
+_081A9964: .4byte gSaveBlock2Ptr
 _081A9968: .4byte 0x00000CB4
 _081A996C: .4byte gBitTable
 _081A9970: .4byte 0x00000E2A
@@ -1746,7 +1746,7 @@ _081A9978: .4byte 0x00000C79
 	thumb_func_end MarkPyramidTrainerAsBattled
 
 	thumb_func_start GenerateBattlePyramidWildMon
-GenerateBattlePyramidWildMon: @ 0x081A997C
+GenerateBattlePyramidWildMon:
 	push {r4, r5, r6, lr}
 	sub sp, #0x14
 	ldr r0, _081A99BC
@@ -1778,7 +1778,7 @@ _081A99B2:
 	ldr r1, _081A99C8
 	b _081A99CE
 	.align 2, 0
-_081A99BC: .4byte 0x03005AF0
+_081A99BC: .4byte gSaveBlock2Ptr
 _081A99C0: .4byte 0x00000CA9
 _081A99C4: .4byte 0x00000E1A
 _081A99C8: .4byte sOpenLevelWildMons
@@ -1998,12 +1998,12 @@ _081A9B84:
 	bx r0
 	.align 2, 0
 _081A9B94: .4byte gEnemyParty
-_081A9B98: .4byte 0x03005AF0
+_081A9B98: .4byte gSaveBlock2Ptr
 _081A9B9C: .4byte 0x00000E1A
 	thumb_func_end GenerateBattlePyramidWildMon
 
 	thumb_func_start GetPyramidRunMultiplier
-GetPyramidRunMultiplier: @ 0x081A9BA0
+GetPyramidRunMultiplier:
 	push {lr}
 	bl GetPyramidFloorTemplateId
 	lsls r0, r0, #0x18
@@ -2018,7 +2018,7 @@ _081A9BB4: .4byte sPyramidFloorTemplates
 	thumb_func_end GetPyramidRunMultiplier
 
 	thumb_func_start InBattlePyramid
-InBattlePyramid: @ 0x081A9BB8
+InBattlePyramid:
 	push {lr}
 	ldr r0, _081A9BC8
 	ldrh r1, [r0, #0x12]
@@ -2046,7 +2046,7 @@ _081A9BDE:
 	thumb_func_end InBattlePyramid
 
 	thumb_func_start InBattlePyramid_
-InBattlePyramid_: @ 0x081A9BE4
+InBattlePyramid_:
 	push {lr}
 	movs r2, #0
 	ldr r0, _081A9C00
@@ -2069,7 +2069,7 @@ _081A9C04: .4byte 0x169
 	thumb_func_end InBattlePyramid_
 
 	thumb_func_start PausePyramidChallenge
-PausePyramidChallenge: @ 0x081A9C08
+PausePyramidChallenge:
 	push {lr}
 	bl InBattlePyramid
 	lsls r0, r0, #0x18
@@ -2090,13 +2090,13 @@ _081A9C30:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A9C34: .4byte 0x03005AF0
+_081A9C34: .4byte gSaveBlock2Ptr
 _081A9C38: .4byte 0x00000CA8
 _081A9C3C: .4byte 0x0000400E
 	thumb_func_end PausePyramidChallenge
 
 	thumb_func_start SoftResetInBattlePyramid
-SoftResetInBattlePyramid: @ 0x081A9C40
+SoftResetInBattlePyramid:
 	push {lr}
 	bl InBattlePyramid
 	lsls r0, r0, #0x18
@@ -2109,7 +2109,7 @@ _081A9C50:
 	thumb_func_end SoftResetInBattlePyramid
 
 	thumb_func_start CopyPyramidTrainerSpeechBefore
-CopyPyramidTrainerSpeechBefore: @ 0x081A9C54
+CopyPyramidTrainerSpeechBefore:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2127,7 +2127,7 @@ _081A9C70: .4byte gFacilityTrainers
 	thumb_func_end CopyPyramidTrainerSpeechBefore
 
 	thumb_func_start CopyPyramidTrainerWinSpeech
-CopyPyramidTrainerWinSpeech: @ 0x081A9C74
+CopyPyramidTrainerWinSpeech:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2145,7 +2145,7 @@ _081A9C90: .4byte gFacilityTrainers
 	thumb_func_end CopyPyramidTrainerWinSpeech
 
 	thumb_func_start CopyPyramidTrainerLoseSpeech
-CopyPyramidTrainerLoseSpeech: @ 0x081A9C94
+CopyPyramidTrainerLoseSpeech:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2163,7 +2163,7 @@ _081A9CB0: .4byte gFacilityTrainers
 	thumb_func_end CopyPyramidTrainerLoseSpeech
 
 	thumb_func_start GetBattlePyramindTrainerEncounterMusicId
-GetBattlePyramindTrainerEncounterMusicId: @ 0x081A9CB4
+GetBattlePyramindTrainerEncounterMusicId:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2201,7 +2201,7 @@ _081A9CF2:
 	thumb_func_end GetBattlePyramindTrainerEncounterMusicId
 
 	thumb_func_start BattlePyramidRetireChallenge
-BattlePyramidRetireChallenge: @ 0x081A9CF8
+BattlePyramidRetireChallenge:
 	push {lr}
 	ldr r0, _081A9D04
 	bl ScriptContext1_SetupScript
@@ -2212,7 +2212,7 @@ _081A9D04: .4byte BattlePyramid_Retire
 	thumb_func_end BattlePyramidRetireChallenge
 
 	thumb_func_start GetUniqueTrainerId
-GetUniqueTrainerId: @ 0x081A9D08
+GetUniqueTrainerId:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2276,7 +2276,7 @@ _081A9D7C:
 	bne _081A9D44
 	b _081A9DDA
 	.align 2, 0
-_081A9D84: .4byte 0x03005AF0
+_081A9D84: .4byte gSaveBlock2Ptr
 _081A9D88: .4byte 0x00000CA9
 _081A9D8C: .4byte 0x00000E1A
 _081A9D90: .4byte 0x00000CB2
@@ -2325,12 +2325,12 @@ _081A9DDA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A9DE8: .4byte 0x03005AF0
+_081A9DE8: .4byte gSaveBlock2Ptr
 _081A9DEC: .4byte 0x00000CB4
 	thumb_func_end GetUniqueTrainerId
 
 	thumb_func_start GenerateBattlePyramidFloorLayout
-GenerateBattlePyramidFloorLayout: @ 0x081A9DF0
+GenerateBattlePyramidFloorLayout:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2465,8 +2465,8 @@ _081A9EDC:
 	.align 2, 0
 _081A9EF0: .4byte 0x169
 _081A9EF4: .4byte gMapLayouts
-_081A9EF8: .4byte 0x03005B20
-_081A9EFC: .4byte 0x03005AEC
+_081A9EF8: .4byte sRuntimeWork19
+_081A9EFC: .4byte gSaveBlock1Ptr
 _081A9F00: .4byte 0x000003FF
 _081A9F04: .4byte 0x0000028E
 _081A9F08: .4byte 0x0000028D
@@ -2510,7 +2510,7 @@ _081A9F36:
 	thumb_func_end GenerateBattlePyramidFloorLayout
 
 	thumb_func_start LoadBattlePyramidEventObjectTemplates
-LoadBattlePyramidEventObjectTemplates: @ 0x081A9F50
+LoadBattlePyramidEventObjectTemplates:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2561,10 +2561,10 @@ _081A9FA6:
 	ldrb r0, [r0, #3]
 	b _081A9FD4
 	.align 2, 0
-_081A9FB4: .4byte 0x03005AF0
+_081A9FB4: .4byte gSaveBlock2Ptr
 _081A9FB8: .4byte 0x00000CB4
 _081A9FBC: .4byte 0x0000FFFF
-_081A9FC0: .4byte 0x03005AEC
+_081A9FC0: .4byte gSaveBlock1Ptr
 _081A9FC4: .4byte PLTT + 0x180
 _081A9FC8: .4byte sPyramidFloorTemplates
 _081A9FCC:
@@ -2648,7 +2648,7 @@ _081AA05C:
 	thumb_func_end LoadBattlePyramidEventObjectTemplates
 
 	thumb_func_start LoadBattlePyramidFloorEventObjectScripts
-LoadBattlePyramidFloorEventObjectScripts: @ 0x081AA070
+LoadBattlePyramidFloorEventObjectScripts:
 	push {r4, r5, lr}
 	ldr r0, _081AA094
 	ldr r0, [r0]
@@ -2668,7 +2668,7 @@ _081AA088:
 	str r5, [r1]
 	b _081AA0A2
 	.align 2, 0
-_081AA094: .4byte 0x03005AEC
+_081AA094: .4byte gSaveBlock1Ptr
 _081AA098: .4byte BattlePyramid_TrainerBattle
 _081AA09C: .4byte BattlePyramid_FindItemBall
 _081AA0A0:
@@ -2686,7 +2686,7 @@ _081AA0A2:
 	thumb_func_end LoadBattlePyramidFloorEventObjectScripts
 
 	thumb_func_start GetPyramidEntranceAndExitSquareIds
-GetPyramidEntranceAndExitSquareIds: @ 0x081AA0B4
+GetPyramidEntranceAndExitSquareIds:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -2729,13 +2729,13 @@ _081AA0FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AA104: .4byte 0x03005AF0
+_081AA104: .4byte gSaveBlock2Ptr
 _081AA108: .4byte 0x00000E28
 _081AA10C: .4byte 0x00000E22
 	thumb_func_end GetPyramidEntranceAndExitSquareIds
 
 	thumb_func_start SetPyramidObjectPositionsUniformly
-SetPyramidObjectPositionsUniformly: @ 0x081AA110
+SetPyramidObjectPositionsUniformly:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2772,7 +2772,7 @@ SetPyramidObjectPositionsUniformly: @ 0x081AA110
 	str r1, [sp, #4]
 	b _081AA176
 	.align 2, 0
-_081AA15C: .4byte 0x03005AF0
+_081AA15C: .4byte gSaveBlock2Ptr
 _081AA160: .4byte 0x00000E26
 _081AA164: .4byte sPyramidFloorTemplates
 _081AA168:
@@ -2832,7 +2832,7 @@ _081AA1B6:
 	b _081AA1EA
 	.align 2, 0
 _081AA1D0: .4byte gBitTable
-_081AA1D4: .4byte 0x03005AF0
+_081AA1D4: .4byte gSaveBlock2Ptr
 _081AA1D8: .4byte 0x00000E28
 _081AA1DC:
 	ldr r0, [r6]
@@ -2902,7 +2902,7 @@ _081AA238:
 	thumb_func_end SetPyramidObjectPositionsUniformly
 
 	thumb_func_start SetPyramidObjectPositionsInAndNearSquare
-SetPyramidObjectPositionsInAndNearSquare: @ 0x081AA250
+SetPyramidObjectPositionsInAndNearSquare:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3099,7 +3099,7 @@ _081AA3AC:
 	thumb_func_end SetPyramidObjectPositionsInAndNearSquare
 
 	thumb_func_start SetPyramidObjectPositionsNearSquare
-SetPyramidObjectPositionsNearSquare: @ 0x081AA3C0
+SetPyramidObjectPositionsNearSquare:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3248,7 +3248,7 @@ _081AA4C6:
 	thumb_func_end SetPyramidObjectPositionsNearSquare
 
 	thumb_func_start TrySetPyramidEventObjectPositionInSquare
-TrySetPyramidEventObjectPositionInSquare: @ 0x081AA4D8
+TrySetPyramidEventObjectPositionInSquare:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3300,7 +3300,7 @@ _081AA50E:
 	bgt _081AA50A
 	b _081AA574
 	.align 2, 0
-_081AA53C: .4byte 0x03005AF0
+_081AA53C: .4byte gSaveBlock2Ptr
 _081AA540: .4byte 0x00000E22
 _081AA544:
 	movs r0, #0
@@ -3344,7 +3344,7 @@ _081AA576:
 	thumb_func_end TrySetPyramidEventObjectPositionInSquare
 
 	thumb_func_start TrySetPyramidEventObjectPositionAtCoords
-TrySetPyramidEventObjectPositionAtCoords: @ 0x081AA588
+TrySetPyramidEventObjectPositionAtCoords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3504,8 +3504,8 @@ _081AA6B8:
 	movs r0, #0
 	b _081AA6D4
 	.align 2, 0
-_081AA6BC: .4byte 0x03005AEC
-_081AA6C0: .4byte 0x03005AF0
+_081AA6BC: .4byte gSaveBlock1Ptr
+_081AA6C0: .4byte gSaveBlock2Ptr
 _081AA6C4: .4byte 0x00000CB4
 _081AA6C8:
 	adds r7, #1
@@ -3527,7 +3527,7 @@ _081AA6D4:
 	thumb_func_end TrySetPyramidEventObjectPositionAtCoords
 
 	thumb_func_start GetPyramidFloorLayoutOffsets
-GetPyramidFloorLayoutOffsets: @ 0x081AA6E4
+GetPyramidFloorLayoutOffsets:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, _081AA744
@@ -3578,7 +3578,7 @@ _081AA738:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AA744: .4byte 0x03005AF0
+_081AA744: .4byte gSaveBlock2Ptr
 _081AA748: .4byte 0x00000E22
 _081AA74C: .4byte 0x00000E24
 _081AA750: .4byte sPyramidFloorTemplates + 0x5
@@ -3587,7 +3587,7 @@ _081AA758: .4byte 0x00000E28
 	thumb_func_end GetPyramidFloorLayoutOffsets
 
 	thumb_func_start GetPyramidFloorTemplateId
-GetPyramidFloorTemplateId: @ 0x081AA75C
+GetPyramidFloorTemplateId:
 	push {r4, lr}
 	ldr r0, _081AA794
 	ldr r4, [r0]
@@ -3616,7 +3616,7 @@ _081AA788:
 	ldrb r0, [r0, #1]
 	b _081AA7B2
 	.align 2, 0
-_081AA794: .4byte 0x03005AF0
+_081AA794: .4byte gSaveBlock2Ptr
 _081AA798: .4byte 0x00000E28
 _081AA79C: .4byte 0x00000CB2
 _081AA7A0: .4byte sFloorTemplateOffsets
@@ -3635,7 +3635,7 @@ _081AA7B2:
 	thumb_func_end GetPyramidFloorTemplateId
 
 	thumb_func_start GetNumBattlePyramidEventObjects
-GetNumBattlePyramidEventObjects: @ 0x081AA7B8
+GetNumBattlePyramidEventObjects:
 	push {lr}
 	ldr r0, _081AA7D0
 	ldr r0, [r0]
@@ -3648,7 +3648,7 @@ GetNumBattlePyramidEventObjects: @ 0x081AA7B8
 	adds r0, r0, r3
 	b _081AA7E6
 	.align 2, 0
-_081AA7D0: .4byte 0x03005AEC
+_081AA7D0: .4byte gSaveBlock1Ptr
 _081AA7D4:
 	adds r0, r1, #1
 	lsls r0, r0, #0x18
@@ -3671,7 +3671,7 @@ _081AA7EC:
 	thumb_func_end GetNumBattlePyramidEventObjects
 
 	thumb_func_start InitPyramidBagItems
-InitPyramidBagItems: @ 0x081AA7F4
+InitPyramidBagItems:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3716,13 +3716,13 @@ _081AA816:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AA84C: .4byte 0x03005AF0
+_081AA84C: .4byte gSaveBlock2Ptr
 _081AA850: .4byte 0x00000E2C
 _081AA854: .4byte 0x00000E54
 	thumb_func_end InitPyramidBagItems
 
 	thumb_func_start GetBattlePyramidPickupItemId
-GetBattlePyramidPickupItemId: @ 0x081AA858
+GetBattlePyramidPickupItemId:
 	push {r4, r5, r6, lr}
 	ldr r0, _081AA8BC
 	ldr r1, [r0]
@@ -3776,7 +3776,7 @@ _081AA8B4:
 	ldr r2, _081AA8CC
 	b _081AA8D2
 	.align 2, 0
-_081AA8BC: .4byte 0x03005AF0
+_081AA8BC: .4byte gSaveBlock2Ptr
 _081AA8C0: .4byte 0x00000CA9
 _081AA8C4: .4byte 0x00000E1A
 _081AA8C8: .4byte sPickupPercentages

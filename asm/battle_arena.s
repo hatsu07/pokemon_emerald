@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CallBattleArenaFunction
-CallBattleArenaFunction: @ 0x081A4E28
+CallBattleArenaFunction:
 	push {lr}
 	ldr r1, _081A4E40
 	ldr r0, _081A4E44
@@ -23,7 +23,7 @@ _081A4E44: .4byte gSpecialVar_0x8004
 	thumb_func_end CallBattleArenaFunction
 
 	thumb_func_start BattleArena_ShowJudgmentWindow
-BattleArena_ShowJudgmentWindow: @ 0x081A4E48
+BattleArena_ShowJudgmentWindow:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -317,7 +317,7 @@ _081A50C0:
 	b .LBattleArena_ShowJudgmentWindow_Case8
 	.align 2, 0
 _081A5100: .4byte 0x00003F3E
-_081A5104: .4byte 0x030074D0
+_081A5104: .4byte gMPlayInfo_BGM
 _081A5108: .4byte 0x0000FFFF
 _081A510C: .4byte 0x7FFFFF1C
 .LBattleArena_ShowJudgmentWindow_Case10:
@@ -351,7 +351,7 @@ _081A5144: .4byte 0x00003F3F
 	thumb_func_end BattleArena_ShowJudgmentWindow
 
 	thumb_func_start ShowJudgmentSprite
-ShowJudgmentSprite: @ 0x081A5148
+ShowJudgmentSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -516,7 +516,7 @@ _081A5284: .4byte gSprites
 	thumb_func_end ShowJudgmentSprite
 
 	thumb_func_start SpriteCb_JudgmentIcon
-SpriteCb_JudgmentIcon: @ 0x081A5288
+SpriteCb_JudgmentIcon:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _081A52A0
@@ -533,7 +533,7 @@ _081A52A0: .4byte gBattleCommunication
 	thumb_func_end SpriteCb_JudgmentIcon
 
 	thumb_func_start BattleArena_InitPoints
-BattleArena_InitPoints: @ 0x081A52A4
+BattleArena_InitPoints:
 	ldr r0, _081A52D0
 	ldr r2, [r0]
 	movs r0, #0xa6
@@ -561,7 +561,7 @@ _081A52D4: .4byte gBattleMons
 	thumb_func_end BattleArena_InitPoints
 
 	thumb_func_start BattleArena_AddMindPoints
-BattleArena_AddMindPoints: @ 0x081A52D8
+BattleArena_AddMindPoints:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _081A52FC
@@ -586,7 +586,7 @@ _081A5304: .4byte gCurrentMove
 	thumb_func_end BattleArena_AddMindPoints
 
 	thumb_func_start BattleArena_AddSkillPoints
-BattleArena_AddSkillPoints: @ 0x081A5308
+BattleArena_AddSkillPoints:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -696,7 +696,7 @@ _081A53D0: .4byte gProtectStructs
 	thumb_func_end BattleArena_AddSkillPoints
 
 	thumb_func_start BattleArena_DeductMindPoints
-BattleArena_DeductMindPoints: @ 0x081A53D4
+BattleArena_DeductMindPoints:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -771,7 +771,7 @@ _081A5454:
 	thumb_func_end BattleArena_DeductMindPoints
 
 	thumb_func_start UpdateHPAtStart
-UpdateHPAtStart: @ 0x081A545C
+UpdateHPAtStart:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -810,7 +810,7 @@ _081A54A0: .4byte gBattleMons
 	thumb_func_end UpdateHPAtStart
 
 	thumb_func_start InitArenaChallenge
-InitArenaChallenge: @ 0x081A54A4
+InitArenaChallenge:
 	push {r4, r5, r6, lr}
 	ldr r4, _081A54F0
 	ldr r1, [r4]
@@ -849,7 +849,7 @@ InitArenaChallenge: @ 0x081A54A4
 	movs r0, #0x80
 	b _081A550E
 	.align 2, 0
-_081A54F0: .4byte 0x03005AF0
+_081A54F0: .4byte gSaveBlock2Ptr
 _081A54F4: .4byte 0x00000CA9
 _081A54F8: .4byte 0x00000CA8
 _081A54FC: .4byte 0x00000CB2
@@ -890,12 +890,12 @@ _081A5520:
 	.align 2, 0
 _081A5544: .4byte 0x00000CDC
 _081A5548: .4byte 0x00000DDA
-_081A554C: .4byte 0x03005AEC
+_081A554C: .4byte gSaveBlock1Ptr
 _081A5550: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitArenaChallenge
 
 	thumb_func_start GetArenaData
-GetArenaData: @ 0x081A5554
+GetArenaData:
 	push {r4, lr}
 	ldr r0, _081A5578
 	ldr r3, [r0]
@@ -914,7 +914,7 @@ GetArenaData: @ 0x081A5554
 	beq _081A558A
 	b _081A55DE
 	.align 2, 0
-_081A5578: .4byte 0x03005AF0
+_081A5578: .4byte gSaveBlock2Ptr
 _081A557C: .4byte 0x00000CA9
 _081A5580: .4byte gSpecialVar_0x8005
 _081A5584:
@@ -974,7 +974,7 @@ _081A55E8: .4byte 0x00000CDC
 	thumb_func_end GetArenaData
 
 	thumb_func_start SetArenaData
-SetArenaData: @ 0x081A55EC
+SetArenaData:
 	push {lr}
 	ldr r0, _081A5610
 	ldr r2, [r0]
@@ -993,7 +993,7 @@ SetArenaData: @ 0x081A55EC
 	beq _081A5622
 	b _081A56AA
 	.align 2, 0
-_081A5610: .4byte 0x03005AF0
+_081A5610: .4byte gSaveBlock2Ptr
 _081A5614: .4byte 0x00000CA9
 _081A5618: .4byte gSpecialVar_0x8005
 _081A561C:
@@ -1079,7 +1079,7 @@ _081A56B0: .4byte 0x00000CDC
 	thumb_func_end SetArenaData
 
 	thumb_func_start SaveArenaChallenge
-SaveArenaChallenge: @ 0x081A56B4
+SaveArenaChallenge:
 	push {r4, lr}
 	ldr r4, _081A56E8
 	ldr r0, [r4]
@@ -1104,14 +1104,14 @@ SaveArenaChallenge: @ 0x081A56B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A56E8: .4byte 0x03005AF0
+_081A56E8: .4byte gSaveBlock2Ptr
 _081A56EC: .4byte gSpecialVar_0x8005
 _081A56F0: .4byte 0x00000CA8
 _081A56F4: .4byte 0x00000CA9
 	thumb_func_end SaveArenaChallenge
 
 	thumb_func_start SetArenaRewardItem
-SetArenaRewardItem: @ 0x081A56F8
+SetArenaRewardItem:
 	push {r4, r5, lr}
 	ldr r4, _081A5734
 	ldr r1, [r4]
@@ -1141,7 +1141,7 @@ SetArenaRewardItem: @ 0x081A56F8
 	adds r4, r4, r1
 	b _081A5766
 	.align 2, 0
-_081A5734: .4byte 0x03005AF0
+_081A5734: .4byte gSaveBlock2Ptr
 _081A5738: .4byte 0x00000CA9
 _081A573C: .4byte 0x00000DDA
 _081A5740: .4byte sLongStreakPrizeItems
@@ -1171,7 +1171,7 @@ _081A5774: .4byte 0x00000DD8
 	thumb_func_end SetArenaRewardItem
 
 	thumb_func_start GiveArenaRewardItem
-GiveArenaRewardItem: @ 0x081A5778
+GiveArenaRewardItem:
 	push {r4, r5, lr}
 	ldr r4, _081A57B0
 	ldr r0, [r4]
@@ -1199,7 +1199,7 @@ GiveArenaRewardItem: @ 0x081A5778
 	strh r5, [r0]
 	b _081A57C6
 	.align 2, 0
-_081A57B0: .4byte 0x03005AF0
+_081A57B0: .4byte gSaveBlock2Ptr
 _081A57B4: .4byte 0x00000DD8
 _081A57B8: .4byte gStringVar1
 _081A57BC: .4byte gSpecialVar_Result
@@ -1216,7 +1216,7 @@ _081A57CC: .4byte gSpecialVar_Result
 	thumb_func_end GiveArenaRewardItem
 
 	thumb_func_start BufferArenaOpponentName
-BufferArenaOpponentName: @ 0x081A57D0
+BufferArenaOpponentName:
 	push {lr}
 	ldr r0, _081A57E0
 	ldr r1, _081A57E4
@@ -1230,7 +1230,7 @@ _081A57E4: .4byte gTrainerBattleOpponent_A
 	thumb_func_end BufferArenaOpponentName
 
 	thumb_func_start DrawArenaRefereeTextBox
-DrawArenaRefereeTextBox: @ 0x081A57E8
+DrawArenaRefereeTextBox:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1563,7 +1563,7 @@ _081A5AD4: .4byte 0x836
 	thumb_func_end DrawArenaRefereeTextBox
 
 	thumb_func_start RemoveArenaRefereeTextBox
-RemoveArenaRefereeTextBox: @ 0x081A5AD8
+RemoveArenaRefereeTextBox:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}

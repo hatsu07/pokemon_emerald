@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start SetUpReflection
-SetUpReflection: @ 0x08153E10
+SetUpReflection:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -100,7 +100,7 @@ _08153ED0: .4byte gDummySpriteAffineAnimTable
 	thumb_func_end SetUpReflection
 
 	thumb_func_start GetReflectionVerticalOffset
-GetReflectionVerticalOffset: @ 0x08153ED4
+GetReflectionVerticalOffset:
 	push {lr}
 	ldrb r0, [r0, #5]
 	bl GetEventObjectGraphicsInfo
@@ -113,7 +113,7 @@ GetReflectionVerticalOffset: @ 0x08153ED4
 	thumb_func_end GetReflectionVerticalOffset
 
 	thumb_func_start LoadObjectReflectionPalette
-LoadObjectReflectionPalette: @ 0x08153EE8
+LoadObjectReflectionPalette:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -170,7 +170,7 @@ _08153F4E:
 	thumb_func_end LoadObjectReflectionPalette
 
 	thumb_func_start LoadObjectRegularReflectionPalette
-LoadObjectRegularReflectionPalette: @ 0x08153F58
+LoadObjectRegularReflectionPalette:
 	push {r4, lr}
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
@@ -217,7 +217,7 @@ _08153FAC:
 	thumb_func_end LoadObjectRegularReflectionPalette
 
 	thumb_func_start LoadObjectHighBridgeReflectionPalette
-LoadObjectHighBridgeReflectionPalette: @ 0x08153FB4
+LoadObjectHighBridgeReflectionPalette:
 	push {r4, lr}
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
@@ -242,7 +242,7 @@ _08153FE0: .4byte 0x000011FF
 	thumb_func_end LoadObjectHighBridgeReflectionPalette
 
 	thumb_func_start UpdateObjectReflectionSprite
-UpdateObjectReflectionSprite: @ 0x08153FE4
+UpdateObjectReflectionSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -480,7 +480,7 @@ _081541B0: .4byte gSprites
 	thumb_func_end CreateWarpArrowSprite
 
 	thumb_func_start SetSpriteInvisible
-SetSpriteInvisible: @ 0x081541B4
+SetSpriteInvisible:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _081541D0
@@ -499,7 +499,7 @@ _081541D0: .4byte gSprites
 	thumb_func_end SetSpriteInvisible
 
 	thumb_func_start ShowWarpArrowSprite
-ShowWarpArrowSprite: @ 0x081541D4
+ShowWarpArrowSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -586,7 +586,7 @@ _08154278: .4byte gSprites
 	thumb_func_end ShowWarpArrowSprite
 
 	thumb_func_start FldEff_Shadow
-FldEff_Shadow: @ 0x0815427C
+FldEff_Shadow:
 	push {r4, r5, lr}
 	ldr r5, _08154308
 	ldrb r0, [r5]
@@ -762,7 +762,7 @@ _081543E4: .4byte 0x400001
 	thumb_func_end UpdateShadowFieldEffect
 
 	thumb_func_start FldEff_TallGrass
-FldEff_TallGrass: @ 0x081543E8
+FldEff_TallGrass:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r5, _08154480
@@ -843,7 +843,7 @@ _08154488: .4byte gSprites
 	thumb_func_end FldEff_TallGrass
 
 	thumb_func_start UpdateTallGrassFieldEffect
-UpdateTallGrassFieldEffect: @ 0x0815448C
+UpdateTallGrassFieldEffect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -930,7 +930,7 @@ _0815452C:
 	b _08154584
 	.align 2, 0
 _08154538: .4byte gCamera
-_0815453C: .4byte 0x03005AEC
+_0815453C: .4byte gSaveBlock1Ptr
 _08154540:
 	mov r0, sp
 	ldrb r1, [r0]
@@ -1194,7 +1194,7 @@ _08154738: .4byte gSprites
 	thumb_func_end FldEff_LongGrass
 
 	thumb_func_start UpdateLongGrassFieldEffect
-UpdateLongGrassFieldEffect: @ 0x0815473C
+UpdateLongGrassFieldEffect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1281,7 +1281,7 @@ _081547DC:
 	b _08154826
 	.align 2, 0
 _081547E8: .4byte gCamera
-_081547EC: .4byte 0x03005AEC
+_081547EC: .4byte gSaveBlock1Ptr
 _081547F0:
 	mov r0, sp
 	ldrb r1, [r0]
@@ -1378,7 +1378,7 @@ _081548A4: .4byte gSprites
 	thumb_func_end FldEff_JumpLongGrass
 
 	thumb_func_start FldEff_ShortGrass
-FldEff_ShortGrass: @ 0x081548A8
+FldEff_ShortGrass:
 	push {r4, r5, r6, lr}
 	ldr r6, _0815493C
 	ldrb r0, [r6]
@@ -1460,7 +1460,7 @@ _08154948: .4byte gSprites
 	thumb_func_end FldEff_ShortGrass
 
 	thumb_func_start UpdateShortGrassFieldEffect
-UpdateShortGrassFieldEffect: @ 0x0815494C
+UpdateShortGrassFieldEffect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1585,7 +1585,7 @@ _08154A3C: .4byte gSprites
 	thumb_func_end UpdateShortGrassFieldEffect
 
 	thumb_func_start FldEff_SandFootprints
-FldEff_SandFootprints: @ 0x08154A40
+FldEff_SandFootprints:
 	push {r4, lr}
 	ldr r4, _08154AA8
 	adds r1, r4, #4
@@ -1642,7 +1642,7 @@ _08154AB0: .4byte gSprites
 	thumb_func_end FldEff_SandFootprints
 
 	thumb_func_start FldEff_DeepSandFootprints
-FldEff_DeepSandFootprints: @ 0x08154AB4
+FldEff_DeepSandFootprints:
 	push {r4, r5, lr}
 	ldr r4, _08154B1C
 	adds r1, r4, #4
@@ -1700,7 +1700,7 @@ _08154B24: .4byte gSprites
 	thumb_func_end FldEff_DeepSandFootprints
 
 	thumb_func_start FldEff_BikeTireTracks
-FldEff_BikeTireTracks: @ 0x08154B28
+FldEff_BikeTireTracks:
 	push {r4, r5, lr}
 	ldr r4, _08154B90
 	adds r1, r4, #4
@@ -1758,7 +1758,7 @@ _08154B98: .4byte gSprites
 	thumb_func_end FldEff_BikeTireTracks
 
 	thumb_func_start UpdateFootprintsTireTracksFieldEffect
-UpdateFootprintsTireTracksFieldEffect: @ 0x08154B9C
+UpdateFootprintsTireTracksFieldEffect:
 	push {lr}
 	ldr r2, _08154BB4
 	movs r3, #0x2e
@@ -1774,7 +1774,7 @@ _08154BB4: .4byte gFadeFootprintsTireTracksFuncs
 	thumb_func_end UpdateFootprintsTireTracksFieldEffect
 
 	thumb_func_start FadeFootprintsTireTracks_Step0
-FadeFootprintsTireTracks_Step0: @ 0x08154BB8
+FadeFootprintsTireTracks_Step0:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x30]
@@ -1796,7 +1796,7 @@ _08154BCE:
 	thumb_func_end FadeFootprintsTireTracks_Step0
 
 	thumb_func_start FadeFootprintsTireTracks_Step1
-FadeFootprintsTireTracks_Step1: @ 0x08154BDC
+FadeFootprintsTireTracks_Step1:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0
@@ -1837,7 +1837,7 @@ _08154C20:
 	thumb_func_end FadeFootprintsTireTracks_Step1
 
 	thumb_func_start FldEff_Splash
-FldEff_Splash: @ 0x08154C28
+FldEff_Splash:
 	push {r4, r5, r6, lr}
 	ldr r6, _08154CBC
 	ldrb r0, [r6]
@@ -1916,7 +1916,7 @@ _08154CC8: .4byte gSprites
 	thumb_func_end FldEff_Splash
 
 	thumb_func_start UpdateSplashFieldEffect
-UpdateSplashFieldEffect: @ 0x08154CCC
+UpdateSplashFieldEffect:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1988,7 +1988,7 @@ _08154D54: .4byte gObjectEvents
 	thumb_func_end UpdateSplashFieldEffect
 
 	thumb_func_start FldEff_JumpSmallSplash
-FldEff_JumpSmallSplash: @ 0x08154D58
+FldEff_JumpSmallSplash:
 	push {r4, lr}
 	ldr r4, _08154DBC
 	adds r1, r4, #4
@@ -2045,7 +2045,7 @@ _08154DC4: .4byte gSprites
 	thumb_func_end FldEff_JumpSmallSplash
 
 	thumb_func_start FldEff_JumpBigSplash
-FldEff_JumpBigSplash: @ 0x08154DC8
+FldEff_JumpBigSplash:
 	push {r4, lr}
 	ldr r4, _08154E2C
 	adds r1, r4, #4
@@ -2102,7 +2102,7 @@ _08154E34: .4byte gSprites
 	thumb_func_end FldEff_JumpBigSplash
 
 	thumb_func_start FldEff_FeetInFlowingWater
-FldEff_FeetInFlowingWater: @ 0x08154E38
+FldEff_FeetInFlowingWater:
 	push {r4, r5, r6, r7, lr}
 	ldr r7, _08154ED8
 	ldrb r0, [r7]
@@ -2189,7 +2189,7 @@ _08154EEC: .4byte 0x0000FFFF
 	thumb_func_end FldEff_FeetInFlowingWater
 
 	thumb_func_start UpdateFeetInFlowingWaterFieldEffect
-UpdateFeetInFlowingWaterFieldEffect: @ 0x08154EF0
+UpdateFeetInFlowingWaterFieldEffect:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2271,7 +2271,7 @@ _08154F8C: .4byte gSprites
 	thumb_func_end UpdateFeetInFlowingWaterFieldEffect
 
 	thumb_func_start FldEff_Ripple
-FldEff_Ripple: @ 0x08154F90
+FldEff_Ripple:
 	push {r4, lr}
 	ldr r0, _08154FE4
 	ldr r0, [r0, #0x14]
@@ -2321,7 +2321,7 @@ _08154FEC: .4byte gSprites
 	thumb_func_end FldEff_Ripple
 
 	thumb_func_start FldEff_HotSpringsWater
-FldEff_HotSpringsWater: @ 0x08154FF0
+FldEff_HotSpringsWater:
 	push {r4, r5, r6, lr}
 	ldr r6, _08155084
 	ldrb r0, [r6]
@@ -2482,7 +2482,7 @@ _08155128: .4byte gSprites
 	thumb_func_end UpdateHotSpringsWaterFieldEffect
 
 	thumb_func_start FldEff_Unknown19
-FldEff_Unknown19: @ 0x0815512C
+FldEff_Unknown19:
 	push {r4, lr}
 	ldr r4, _0815518C
 	adds r1, r4, #4
@@ -2702,7 +2702,7 @@ _081552D8: .4byte gSprites
 	thumb_func_end FldEff_Unknown22
 
 	thumb_func_start StartAshFieldEffect
-StartAshFieldEffect: @ 0x081552DC
+StartAshFieldEffect:
 	push {r4, lr}
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
@@ -2802,7 +2802,7 @@ _08155398: .4byte gSprites
 	thumb_func_end FldEff_Ash
 
 	thumb_func_start UpdateAshFieldEffect
-UpdateAshFieldEffect: @ 0x0815539C
+UpdateAshFieldEffect:
 	push {lr}
 	ldr r2, _081553B4
 	movs r3, #0x2e
@@ -2818,7 +2818,7 @@ _081553B4: .4byte gAshFieldEffectFuncs
 	thumb_func_end UpdateAshFieldEffect
 
 	thumb_func_start UpdateAshFieldEffect_Step0
-UpdateAshFieldEffect_Step0: @ 0x081553B8
+UpdateAshFieldEffect_Step0:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r3, #0
@@ -2847,7 +2847,7 @@ _081553E2:
 	thumb_func_end UpdateAshFieldEffect_Step0
 
 	thumb_func_start UpdateAshFieldEffect_Step1
-UpdateAshFieldEffect_Step1: @ 0x081553E8
+UpdateAshFieldEffect_Step1:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r4, #0
@@ -2978,7 +2978,7 @@ _081554E4: .4byte 0x0000FFFF
 	thumb_func_end FldEff_SurfBlob
 
 	thumb_func_start SetSurfBlob_BobState
-SetSurfBlob_BobState: @ 0x081554E8
+SetSurfBlob_BobState:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18

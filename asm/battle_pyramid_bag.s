@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start InitBattlePyramidBagCursorPosition
-InitBattlePyramidBagCursorPosition: @ 0x081C46F4
+InitBattlePyramidBagCursorPosition:
 	ldr r1, _081C4700
 	movs r0, #0
 	strh r0, [r1, #6]
@@ -15,7 +15,7 @@ _081C4700: .4byte gPyramidBagMenuState
 	thumb_func_end InitBattlePyramidBagCursorPosition
 
 	thumb_func_start CB2_PyramidBagMenuFromStartMenu
-CB2_PyramidBagMenuFromStartMenu: @ 0x081C4704
+CB2_PyramidBagMenuFromStartMenu:
 	push {lr}
 	ldr r1, _081C4714
 	movs r0, #0
@@ -27,7 +27,7 @@ _081C4714: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end CB2_PyramidBagMenuFromStartMenu
 
 	thumb_func_start OpenBattlePyramidBagInBattle
-OpenBattlePyramidBagInBattle: @ 0x081C4718
+OpenBattlePyramidBagInBattle:
 	push {lr}
 	ldr r1, _081C4728
 	movs r0, #1
@@ -39,7 +39,7 @@ _081C4728: .4byte CB2_SetUpReshowBattleScreenAfterMenu
 	thumb_func_end OpenBattlePyramidBagInBattle
 
 	thumb_func_start ChooseItemsToTossFromPyramidBag
-ChooseItemsToTossFromPyramidBag: @ 0x081C472C
+ChooseItemsToTossFromPyramidBag:
 	push {lr}
 	bl ScriptContext2_Enable
 	movs r0, #1
@@ -55,7 +55,7 @@ _081C4748: .4byte Task_ChooseItemsToTossFromPyramidBag
 	thumb_func_end ChooseItemsToTossFromPyramidBag
 
 	thumb_func_start Task_ChooseItemsToTossFromPyramidBag
-Task_ChooseItemsToTossFromPyramidBag: @ 0x081C474C
+Task_ChooseItemsToTossFromPyramidBag:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -80,13 +80,13 @@ _081C4776:
 	bx r0
 	.align 2, 0
 _081C477C: .4byte gPaletteFade
-_081C4780: .4byte 0x03005B10
+_081C4780: .4byte gFieldCallback2
 _081C4784: .4byte hm_add_c3_without_phase_2
 _081C4788: .4byte CB2_ReturnToField
 	thumb_func_end Task_ChooseItemsToTossFromPyramidBag
 
 	thumb_func_start CB2_ReturnToPyramidBagMenu
-CB2_ReturnToPyramidBagMenu: @ 0x081C478C
+CB2_ReturnToPyramidBagMenu:
 	push {lr}
 	ldr r0, _081C479C
 	ldr r1, [r0]
@@ -99,7 +99,7 @@ _081C479C: .4byte gPyramidBagMenuState
 	thumb_func_end CB2_ReturnToPyramidBagMenu
 
 	thumb_func_start GoToBattlePyramidBagMenu
-GoToBattlePyramidBagMenu: @ 0x081C47A0
+GoToBattlePyramidBagMenu:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x18
@@ -160,7 +160,7 @@ _081C4820: .4byte CB2_LoadPyramidBagMenu
 	thumb_func_end GoToBattlePyramidBagMenu
 
 	thumb_func_start CB2_PyramidBag
-CB2_PyramidBag: @ 0x081C4824
+CB2_PyramidBag:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -173,7 +173,7 @@ CB2_PyramidBag: @ 0x081C4824
 	thumb_func_end CB2_PyramidBag
 
 	thumb_func_start VBlankCB_PyramidBag
-VBlankCB_PyramidBag: @ 0x081C4840
+VBlankCB_PyramidBag:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -184,7 +184,7 @@ VBlankCB_PyramidBag: @ 0x081C4840
 	thumb_func_end VBlankCB_PyramidBag
 
 	thumb_func_start CB2_LoadPyramidBagMenu
-CB2_LoadPyramidBagMenu: @ 0x081C4854
+CB2_LoadPyramidBagMenu:
 	push {lr}
 _081C4856:
 	bl MenuHelpers_ShouldWaitForLinkRecv
@@ -209,7 +209,7 @@ _081C487A:
 	thumb_func_end CB2_LoadPyramidBagMenu
 
 	thumb_func_start LoadPyramidBagMenu
-LoadPyramidBagMenu: @ 0x081C4880
+LoadPyramidBagMenu:
 	push {lr}
 	sub sp, #4
 	ldr r0, _081C48A0
@@ -369,7 +369,7 @@ _081C49DE:
 	thumb_func_end LoadPyramidBagMenu
 
 	thumb_func_start InitPyramidBagBgs
-InitPyramidBagBgs: @ 0x081C49E4
+InitPyramidBagBgs:
 	push {lr}
 	bl ResetVramOamAndBgCntRegs
 	movs r0, #0
@@ -407,7 +407,7 @@ _081C4A3C: .4byte gPyramidBagMenu
 	thumb_func_end InitPyramidBagBgs
 
 	thumb_func_start LoadPyramidBagGfx
-LoadPyramidBagGfx: @ 0x081C4A40
+LoadPyramidBagGfx:
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _081C4A60
@@ -512,7 +512,7 @@ _081C4B12:
 	thumb_func_end LoadPyramidBagGfx
 
 	thumb_func_start SetBagItemsListTemplate
-SetBagItemsListTemplate: @ 0x081C4B1C
+SetBagItemsListTemplate:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _081C4BE4
 	ldr r2, [r0]
@@ -614,7 +614,7 @@ _081C4B8A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C4BE4: .4byte 0x03005AF0
+_081C4BE4: .4byte gSaveBlock2Ptr
 _081C4BE8: .4byte 0x00000CA9
 _081C4BEC: .4byte 0x00000E2C
 _081C4BF0: .4byte gPyramidBagMenu
@@ -629,7 +629,7 @@ _081C4C10: .4byte 0x822
 	thumb_func_end SetBagItemsListTemplate
 
 	thumb_func_start PyramidBag_CopyItemName
-PyramidBag_CopyItemName: @ 0x081C4C14
+PyramidBag_CopyItemName:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x10
@@ -669,7 +669,7 @@ _081C4C60:
 	thumb_func_end PyramidBag_CopyItemName
 
 	thumb_func_start PyramidBagMoveCursorFunc
-PyramidBagMoveCursorFunc: @ 0x081C4C68
+PyramidBagMoveCursorFunc:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -722,7 +722,7 @@ _081C4C7E:
 	.align 2, 0
 _081C4CD0: .4byte gPyramidBagMenu
 _081C4CD4: .4byte 0x814
-_081C4CD8: .4byte 0x03005AF0
+_081C4CD8: .4byte gSaveBlock2Ptr
 _081C4CDC: .4byte 0x00000CA9
 _081C4CE0: .4byte 0x00000E2C
 _081C4CE4: .4byte 0x815
@@ -755,7 +755,7 @@ _081C4D1C: .4byte gPyramidBagMenu
 	thumb_func_end PyramidBagMoveCursorFunc
 
 	thumb_func_start PrintItemQuantity
-PrintItemQuantity: @ 0x081C4D20
+PrintItemQuantity:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r1, #0
@@ -831,7 +831,7 @@ _081C4DB2:
 	bx r0
 	.align 2, 0
 _081C4DBC: .4byte gStringVar1
-_081C4DC0: .4byte 0x03005AF0
+_081C4DC0: .4byte gSaveBlock2Ptr
 _081C4DC4: .4byte 0x00000CA9
 _081C4DC8: .4byte 0x00000E54
 _081C4DCC: .4byte gStringVar4
@@ -839,7 +839,7 @@ _081C4DD0: .4byte gText_xVar1
 	thumb_func_end PrintItemQuantity
 
 	thumb_func_start PrintItemDescription
-PrintItemDescription: @ 0x081C4DD4
+PrintItemDescription:
 	push {r4, lr}
 	sub sp, #0x10
 	adds r3, r0, #0
@@ -867,7 +867,7 @@ PrintItemDescription: @ 0x081C4DD4
 	adds r4, r0, #0
 	b _081C4E34
 	.align 2, 0
-_081C4E0C: .4byte 0x03005AF0
+_081C4E0C: .4byte gSaveBlock2Ptr
 _081C4E10: .4byte 0x00000CA9
 _081C4E14: .4byte 0x00000E2C
 _081C4E18:
@@ -910,7 +910,7 @@ _081C4E6C: .4byte gText_ReturnToVar1
 	thumb_func_end PrintItemDescription
 
 	thumb_func_start AddScrollArrow
-AddScrollArrow: @ 0x081C4E70
+AddScrollArrow:
 	push {r4, lr}
 	sub sp, #0x10
 	ldr r4, _081C4EB8
@@ -955,7 +955,7 @@ _081C4EC4: .4byte gPyramidBagMenuState + 8
 	thumb_func_end AddScrollArrow
 
 	thumb_func_start RemoveScrollArrow
-RemoveScrollArrow: @ 0x081C4EC8
+RemoveScrollArrow:
 	push {r4, lr}
 	ldr r4, _081C4EEC
 	ldr r0, [r4]
@@ -980,7 +980,7 @@ _081C4EF0: .4byte 0x816
 	thumb_func_end RemoveScrollArrow
 
 	thumb_func_start CreatePyramidBagInputTask
-CreatePyramidBagInputTask: @ 0x081C4EF4
+CreatePyramidBagInputTask:
 	push {r4, lr}
 	ldr r0, _081C4F24
 	movs r1, #0
@@ -1005,13 +1005,13 @@ CreatePyramidBagInputTask: @ 0x081C4EF4
 	bx r0
 	.align 2, 0
 _081C4F24: .4byte Task_HandlePyramidBagInput
-_081C4F28: .4byte 0x03005B68
+_081C4F28: .4byte sTaskWork1
 _081C4F2C: .4byte sSaveAndFrontendWork24
 _081C4F30: .4byte gPyramidBagMenuState
 	thumb_func_end CreatePyramidBagInputTask
 
 	thumb_func_start SwapItems
-SwapItems: @ 0x081C4F34
+SwapItems:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1061,14 +1061,14 @@ SwapItems: @ 0x081C4F34
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C4F94: .4byte 0x03005AF0
+_081C4F94: .4byte gSaveBlock2Ptr
 _081C4F98: .4byte 0x00000CA9
 _081C4F9C: .4byte 0x00000E2C
 _081C4FA0: .4byte 0x00000E54
 	thumb_func_end SwapItems
 
 	thumb_func_start MovePyramidBagItemSlotInList
-MovePyramidBagItemSlotInList: @ 0x081C4FA4
+MovePyramidBagItemSlotInList:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1130,7 +1130,7 @@ _081C4FFE:
 	blt _081C4FFE
 	b _081C5050
 	.align 2, 0
-_081C501C: .4byte 0x03005AF0
+_081C501C: .4byte gSaveBlock2Ptr
 _081C5020: .4byte 0x00000CA9
 _081C5024: .4byte 0x00000E2C
 _081C5028: .4byte 0x00000E54
@@ -1171,7 +1171,7 @@ _081C505E:
 	thumb_func_end MovePyramidBagItemSlotInList
 
 	thumb_func_start CompactItems
-CompactItems: @ 0x081C5068
+CompactItems:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1263,14 +1263,14 @@ _081C50FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5110: .4byte 0x03005AF0
+_081C5110: .4byte gSaveBlock2Ptr
 _081C5114: .4byte 0x00000CA9
 _081C5118: .4byte 0x00000E2C
 _081C511C: .4byte 0x00000E54
 	thumb_func_end CompactItems
 
 	thumb_func_start UpdatePyramidBagList
-UpdatePyramidBagList: @ 0x081C5120
+UpdatePyramidBagList:
 	push {r4, r5, r6, lr}
 	ldr r0, _081C5190
 	ldr r2, [r0]
@@ -1329,7 +1329,7 @@ _081C5166:
 	strb r0, [r1]
 	b _081C51AE
 	.align 2, 0
-_081C5190: .4byte 0x03005AF0
+_081C5190: .4byte gSaveBlock2Ptr
 _081C5194: .4byte 0x00000CA9
 _081C5198: .4byte 0x00000E2C
 _081C519C: .4byte gPyramidBagMenu
@@ -1348,7 +1348,7 @@ _081C51B4: .4byte 0x822
 	thumb_func_end UpdatePyramidBagList
 
 	thumb_func_start UpdatePyramidBagCursorPos
-UpdatePyramidBagCursorPos: @ 0x081C51B8
+UpdatePyramidBagCursorPos:
 	push {r4, r5, lr}
 	ldr r0, _081C5200
 	ldrh r1, [r0, #8]
@@ -1401,7 +1401,7 @@ _081C5214:
 	thumb_func_end UpdatePyramidBagCursorPos
 
 	thumb_func_start InitPyramidBagScroll
-InitPyramidBagScroll: @ 0x081C521C
+InitPyramidBagScroll:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _081C5284
 	ldrh r1, [r0, #6]
@@ -1463,7 +1463,7 @@ _081C5290: .4byte 0x821
 	thumb_func_end InitPyramidBagScroll
 
 	thumb_func_start PrintSelectorArrow
-PrintSelectorArrow: @ 0x081C5294
+PrintSelectorArrow:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -1481,7 +1481,7 @@ PrintSelectorArrow: @ 0x081C5294
 	thumb_func_end PrintSelectorArrow
 
 	thumb_func_start PrintSelectorArrowAtPos
-PrintSelectorArrowAtPos: @ 0x081C52B4
+PrintSelectorArrowAtPos:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1529,7 +1529,7 @@ _081C530C: .4byte gText_MenuSelectorArrow
 	thumb_func_end PrintSelectorArrowAtPos
 
 	thumb_func_start CloseBattlePyramidBag
-CloseBattlePyramidBag: @ 0x081C5310
+CloseBattlePyramidBag:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1554,12 +1554,12 @@ CloseBattlePyramidBag: @ 0x081C5310
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5340: .4byte 0x03005B60
+_081C5340: .4byte gTasks
 _081C5344: .4byte Task_ClosePyramidBag
 	thumb_func_end CloseBattlePyramidBag
 
 	thumb_func_start Task_ClosePyramidBag
-Task_ClosePyramidBag: @ 0x081C5348
+Task_ClosePyramidBag:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1587,7 +1587,7 @@ Task_ClosePyramidBag: @ 0x081C5348
 	bl SetMainCallback2
 	b _081C539A
 	.align 2, 0
-_081C5380: .4byte 0x03005B68
+_081C5380: .4byte sTaskWork1
 _081C5384: .4byte gPaletteFade
 _081C5388: .4byte gPyramidBagMenuState + 8
 _081C538C: .4byte gPyramidBagMenu
@@ -1615,7 +1615,7 @@ _081C53C0: .4byte gPyramidBagMenu
 	thumb_func_end Task_ClosePyramidBag
 
 	thumb_func_start Task_HandlePyramidBagInput
-Task_HandlePyramidBagInput: @ 0x081C53C4
+Task_HandlePyramidBagInput:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1677,7 +1677,7 @@ _081C540E:
 	bl Task_BeginItemSwap
 	b _081C5512
 	.align 2, 0
-_081C5440: .4byte 0x03005B68
+_081C5440: .4byte sTaskWork1
 _081C5444: .4byte gPaletteFade
 _081C5448: .4byte gMain
 _081C544C: .4byte gPyramidBagMenuState
@@ -1759,7 +1759,7 @@ _081C549C:
 	b _081C5512
 	.align 2, 0
 _081C54F8: .4byte gSpecialVar_ItemId
-_081C54FC: .4byte 0x03005AF0
+_081C54FC: .4byte gSaveBlock2Ptr
 _081C5500: .4byte 0x00000CA9
 _081C5504: .4byte 0x00000E2C
 _081C5508: .4byte 0x00000E54
@@ -1775,7 +1775,7 @@ _081C5512:
 	thumb_func_end Task_HandlePyramidBagInput
 
 	thumb_func_start PyramidBag_OpenContextMenu
-PyramidBag_OpenContextMenu: @ 0x081C551C
+PyramidBag_OpenContextMenu:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1807,7 +1807,7 @@ PyramidBag_OpenContextMenu: @ 0x081C551C
 	movs r0, #4
 	b _081C55D4
 	.align 2, 0
-_081C555C: .4byte 0x03005B68
+_081C555C: .4byte sTaskWork1
 _081C5560: .4byte gPyramidBagMenuState
 _081C5564: .4byte gPyramidBagMenu
 _081C5568: .4byte 0x818
@@ -1936,7 +1936,7 @@ _081C565E:
 	b _081C5694
 	.align 2, 0
 _081C567C: .4byte gPyramidBagMenu
-_081C5680: .4byte 0x03005B60
+_081C5680: .4byte gTasks
 _081C5684: .4byte HandleMenuActionInput + 1
 _081C5688:
 	ldr r0, _081C56A0
@@ -1952,12 +1952,12 @@ _081C5694:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C56A0: .4byte 0x03005B60
+_081C56A0: .4byte gTasks
 _081C56A4: .4byte HandleFewMenuActionsInput + 1
 	thumb_func_end PyramidBag_OpenContextMenu
 
 	thumb_func_start PrintMenuActionText_SingleRow
-PrintMenuActionText_SingleRow: @ 0x081C56A8
+PrintMenuActionText_SingleRow:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -2018,7 +2018,7 @@ _081C5720: .4byte 0x818
 	thumb_func_end PrintMenuActionText_SingleRow
 
 	thumb_func_start PrintMenuActionText_MultiRow
-PrintMenuActionText_MultiRow: @ 0x081C5724
+PrintMenuActionText_MultiRow:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -2074,7 +2074,7 @@ _081C5790: .4byte 0x818
 	thumb_func_end PrintMenuActionText_MultiRow
 
 	thumb_func_start HandleFewMenuActionsInput
-HandleFewMenuActionsInput: @ 0x081C5794
+HandleFewMenuActionsInput:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2133,7 +2133,7 @@ _081C580C: .4byte 0x818
 	thumb_func_end HandleFewMenuActionsInput
 
 	thumb_func_start HandleMenuActionInput
-HandleMenuActionInput: @ 0x081C5810
+HandleMenuActionInput:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2322,7 +2322,7 @@ _081C5994: .4byte sPyramidBagMenuActions
 	thumb_func_end HandleMenuActionInput
 
 	thumb_func_start IsValidMenuAction
-IsValidMenuAction: @ 0x081C5998
+IsValidMenuAction:
 	push {lr}
 	lsls r0, r0, #0x18
 	asrs r1, r0, #0x18
@@ -2357,7 +2357,7 @@ _081C59CE:
 	thumb_func_end IsValidMenuAction
 
 	thumb_func_start CloseMenuActionWindow
-CloseMenuActionWindow: @ 0x081C59D4
+CloseMenuActionWindow:
 	push {lr}
 	ldr r0, _081C59F0
 	ldr r0, [r0]
@@ -2388,7 +2388,7 @@ _081C5A06:
 	thumb_func_end CloseMenuActionWindow
 
 	thumb_func_start BagAction_UseOnField
-BagAction_UseOnField: @ 0x081C5A0C
+BagAction_UseOnField:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2443,7 +2443,7 @@ _081C5A7E:
 	thumb_func_end BagAction_UseOnField
 
 	thumb_func_start BagAction_Cancel
-BagAction_Cancel: @ 0x081C5A84
+BagAction_Cancel:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -2470,11 +2470,11 @@ BagAction_Cancel: @ 0x081C5A84
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5AC4: .4byte 0x03005B68
+_081C5AC4: .4byte sTaskWork1
 	thumb_func_end BagAction_Cancel
 
 	thumb_func_start SetTaskToMainPyramidBagInputHandler
-SetTaskToMainPyramidBagInputHandler: @ 0x081C5AC8
+SetTaskToMainPyramidBagInputHandler:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2491,12 +2491,12 @@ SetTaskToMainPyramidBagInputHandler: @ 0x081C5AC8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5AE8: .4byte 0x03005B60
+_081C5AE8: .4byte gTasks
 _081C5AEC: .4byte Task_HandlePyramidBagInput
 	thumb_func_end SetTaskToMainPyramidBagInputHandler
 
 	thumb_func_start BagAction_Toss
-BagAction_Toss: @ 0x081C5AF0
+BagAction_Toss:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -2517,7 +2517,7 @@ BagAction_Toss: @ 0x081C5AF0
 	bl AskConfirmToss
 	b _081C5B60
 	.align 2, 0
-_081C5B1C: .4byte 0x03005B68
+_081C5B1C: .4byte sTaskWork1
 _081C5B20:
 	ldr r0, _081C5B68
 	ldrh r0, [r0]
@@ -2560,7 +2560,7 @@ _081C5B78: .4byte PyramidBag_Task_ChooseHowManyToToss
 	thumb_func_end BagAction_Toss
 
 	thumb_func_start AskConfirmToss
-AskConfirmToss: @ 0x081C5B7C
+AskConfirmToss:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -2606,7 +2606,7 @@ AskConfirmToss: @ 0x081C5B7C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5BE0: .4byte 0x03005B68
+_081C5BE0: .4byte sTaskWork1
 _081C5BE4: .4byte gSpecialVar_ItemId
 _081C5BE8: .4byte gStringVar1
 _081C5BEC: .4byte gStringVar2
@@ -2616,7 +2616,7 @@ _081C5BF8: .4byte sPyramidBagYesNoTossFunctions
 	thumb_func_end AskConfirmToss
 
 	thumb_func_start DontTossItem
-DontTossItem: @ 0x081C5BFC
+DontTossItem:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -2638,11 +2638,11 @@ DontTossItem: @ 0x081C5BFC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5C2C: .4byte 0x03005B68
+_081C5C2C: .4byte sTaskWork1
 	thumb_func_end DontTossItem
 
 	thumb_func_start ShowNumToToss
-ShowNumToToss: @ 0x081C5C30
+ShowNumToToss:
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r0, _081C5C70
@@ -2677,7 +2677,7 @@ _081C5C78: .4byte gText_xVar1
 	thumb_func_end ShowNumToToss
 
 	thumb_func_start UpdateNumToToss
-UpdateNumToToss: @ 0x081C5C7C
+UpdateNumToToss:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r1, r0, #0
@@ -2712,7 +2712,7 @@ _081C5CC0: .4byte gText_xVar1
 	thumb_func_end UpdateNumToToss
 
 	thumb_func_start PyramidBag_Task_ChooseHowManyToToss
-PyramidBag_Task_ChooseHowManyToToss: @ 0x081C5CC4
+PyramidBag_Task_ChooseHowManyToToss:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2735,7 +2735,7 @@ PyramidBag_Task_ChooseHowManyToToss: @ 0x081C5CC4
 	bl UpdateNumToToss
 	b _081C5D54
 	.align 2, 0
-_081C5CF4: .4byte 0x03005B68
+_081C5CF4: .4byte sTaskWork1
 _081C5CF8:
 	ldr r0, _081C5D28
 	ldrh r1, [r0, #0x2e]
@@ -2781,7 +2781,7 @@ _081C5D54:
 	thumb_func_end PyramidBag_Task_ChooseHowManyToToss
 
 	thumb_func_start TossItem
-TossItem: @ 0x081C5D5C
+TossItem:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -2827,7 +2827,7 @@ TossItem: @ 0x081C5D5C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5DC0: .4byte 0x03005B68
+_081C5DC0: .4byte sTaskWork1
 _081C5DC4: .4byte gSpecialVar_ItemId
 _081C5DC8: .4byte gStringVar1
 _081C5DCC: .4byte gStringVar2
@@ -2837,7 +2837,7 @@ _081C5DD8: .4byte Task_TossItem
 	thumb_func_end TossItem
 
 	thumb_func_start Task_TossItem
-Task_TossItem: @ 0x081C5DDC
+Task_TossItem:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2883,7 +2883,7 @@ _081C5E3E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5E44: .4byte 0x03005B68
+_081C5E44: .4byte sTaskWork1
 _081C5E48: .4byte gPyramidBagMenuState + 8
 _081C5E4C: .4byte gMain
 _081C5E50: .4byte gSpecialVar_ItemId
@@ -2891,7 +2891,7 @@ _081C5E54: .4byte sSaveAndFrontendWork24
 	thumb_func_end Task_TossItem
 
 	thumb_func_start BagAction_Give
-BagAction_Give: @ 0x081C5E58
+BagAction_Give:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2939,7 +2939,7 @@ _081C5EB6:
 	thumb_func_end BagAction_Give
 
 	thumb_func_start ShowCantHoldMessage
-ShowCantHoldMessage: @ 0x081C5EBC
+ShowCantHoldMessage:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2968,7 +2968,7 @@ _081C5EF8: .4byte Task_WaitCloseErrorMessage
 	thumb_func_end ShowCantHoldMessage
 
 	thumb_func_start Task_WaitCloseErrorMessage
-Task_WaitCloseErrorMessage: @ 0x081C5EFC
+Task_WaitCloseErrorMessage:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2991,7 +2991,7 @@ _081C5F20: .4byte gMain
 	thumb_func_end Task_WaitCloseErrorMessage
 
 	thumb_func_start Task_CloseBattlePyramidBagMessage
-Task_CloseBattlePyramidBagMessage: @ 0x081C5F24
+Task_CloseBattlePyramidBagMessage:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -3014,11 +3014,11 @@ Task_CloseBattlePyramidBagMessage: @ 0x081C5F24
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5F58: .4byte 0x03005B68
+_081C5F58: .4byte sTaskWork1
 	thumb_func_end Task_CloseBattlePyramidBagMessage
 
 	thumb_func_start TryCloseBagToGiveItem
-TryCloseBagToGiveItem: @ 0x081C5F5C
+TryCloseBagToGiveItem:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3057,7 +3057,7 @@ _081C5FA6:
 	thumb_func_end TryCloseBagToGiveItem
 
 	thumb_func_start BagAction_UseInBattle
-BagAction_UseInBattle: @ 0x081C5FAC
+BagAction_UseInBattle:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3081,7 +3081,7 @@ _081C5FD8: .4byte gSpecialVar_ItemId
 	thumb_func_end BagAction_UseInBattle
 
 	thumb_func_start Task_BeginItemSwap
-Task_BeginItemSwap: @ 0x081C5FDC
+Task_BeginItemSwap:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -3172,11 +3172,11 @@ Task_BeginItemSwap: @ 0x081C5FDC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C609C: .4byte 0x03005B68
+_081C609C: .4byte sTaskWork1
 _081C60A0: .4byte gPyramidBagMenuState
 _081C60A4: .4byte gPyramidBagMenu
 _081C60A8: .4byte 0x814
-_081C60AC: .4byte 0x03005AF0
+_081C60AC: .4byte gSaveBlock2Ptr
 _081C60B0: .4byte 0x00000CA9
 _081C60B4: .4byte 0x00000E2C
 _081C60B8: .4byte gStringVar1
@@ -3186,7 +3186,7 @@ _081C60C4: .4byte Task_ItemSwapHandleInput
 	thumb_func_end Task_BeginItemSwap
 
 	thumb_func_start Task_ItemSwapHandleInput
-Task_ItemSwapHandleInput: @ 0x081C60C8
+Task_ItemSwapHandleInput:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3214,7 +3214,7 @@ Task_ItemSwapHandleInput: @ 0x081C60C8
 	bl ListMenuGetScrollAndRow
 	b _081C6158
 	.align 2, 0
-_081C6104: .4byte 0x03005B68
+_081C6104: .4byte sTaskWork1
 _081C6108: .4byte gMain
 _081C610C: .4byte gPyramidBagMenuState + 8
 _081C6110:
@@ -3270,7 +3270,7 @@ _081C6174:
 	thumb_func_end Task_ItemSwapHandleInput
 
 	thumb_func_start PerformItemSwap
-PerformItemSwap: @ 0x081C617C
+PerformItemSwap:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3301,7 +3301,7 @@ _081C61AE:
 	bl CancelItemSwap
 	b _081C6214
 	.align 2, 0
-_081C61B8: .4byte 0x03005B68
+_081C61B8: .4byte sTaskWork1
 _081C61BC: .4byte gPyramidBagMenuState + 8
 _081C61C0:
 	ldrb r0, [r5, #2]
@@ -3354,7 +3354,7 @@ _081C6228: .4byte sSaveAndFrontendWork24
 	thumb_func_end PerformItemSwap
 
 	thumb_func_start CancelItemSwap
-CancelItemSwap: @ 0x081C622C
+CancelItemSwap:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3405,7 +3405,7 @@ _081C6276:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C6298: .4byte 0x03005B68
+_081C6298: .4byte sTaskWork1
 _081C629C: .4byte gPyramidBagMenuState + 8
 _081C62A0: .4byte gPyramidBagMenu
 _081C62A4: .4byte 0x814
@@ -3413,7 +3413,7 @@ _081C62A8: .4byte sSaveAndFrontendWork24
 	thumb_func_end CancelItemSwap
 
 	thumb_func_start TryStoreHeldItemsInPyramidBag
-TryStoreHeldItemsInPyramidBag: @ 0x081C62AC
+TryStoreHeldItemsInPyramidBag:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3517,7 +3517,7 @@ _081C6310:
 	b _081C63DE
 	.align 2, 0
 _081C6388: .4byte gPlayerParty
-_081C638C: .4byte 0x03005AF0
+_081C638C: .4byte gSaveBlock2Ptr
 _081C6390: .4byte 0x00000CA9
 _081C6394: .4byte 0x00000E2C
 _081C6398: .4byte 0x00000E54
@@ -3565,7 +3565,7 @@ _081C63EC: .4byte gSpecialVar_Result
 	thumb_func_end TryStoreHeldItemsInPyramidBag
 
 	thumb_func_start InitPyramidBagWindows
-InitPyramidBagWindows: @ 0x081C63F0
+InitPyramidBagWindows:
 	push {r4, lr}
 	ldr r0, _081C644C
 	bl InitWindows
@@ -3609,7 +3609,7 @@ _081C6450: .4byte gStandardMenuPalette
 	thumb_func_end InitPyramidBagWindows
 
 	thumb_func_start PrintOnWindow_Font1
-PrintOnWindow_Font1: @ 0x081C6454
+PrintOnWindow_Font1:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3656,7 +3656,7 @@ _081C64A8: .4byte gBattlePyramidBagData_085EF76C
 	thumb_func_end PrintOnWindow_Font1
 
 	thumb_func_start DrawTossNumberWindow
-DrawTossNumberWindow: @ 0x081C64AC
+DrawTossNumberWindow:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3672,7 +3672,7 @@ DrawTossNumberWindow: @ 0x081C64AC
 	thumb_func_end DrawTossNumberWindow
 
 	thumb_func_start GetMenuActionWindowId
-GetMenuActionWindowId: @ 0x081C64C8
+GetMenuActionWindowId:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _081C64DC
@@ -3688,7 +3688,7 @@ _081C64E0: .4byte 0x0000080F
 	thumb_func_end GetMenuActionWindowId
 
 	thumb_func_start OpenMenuActionWindowById
-OpenMenuActionWindowById: @ 0x081C64E4
+OpenMenuActionWindowById:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3724,7 +3724,7 @@ _081C6528: .4byte gBattlePyramidBagData_085EF7A0
 	thumb_func_end OpenMenuActionWindowById
 
 	thumb_func_start CloseMenuActionWindowById
-CloseMenuActionWindowById: @ 0x081C652C
+CloseMenuActionWindowById:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3756,7 +3756,7 @@ _081C6568: .4byte 0x0000080F
 	thumb_func_end CloseMenuActionWindowById
 
 	thumb_func_start CreatePyramidBagYesNo
-CreatePyramidBagYesNo: @ 0x081C656C
+CreatePyramidBagYesNo:
 	push {lr}
 	sub sp, #0x10
 	adds r3, r1, #0
@@ -3781,7 +3781,7 @@ _081C6594: .4byte gBattlePyramidBagData_085EF7C0
 	thumb_func_end CreatePyramidBagYesNo
 
 	thumb_func_start DisplayItemMessageInBattlePyramid
-DisplayItemMessageInBattlePyramid: @ 0x081C6598
+DisplayItemMessageInBattlePyramid:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -3815,7 +3815,7 @@ DisplayItemMessageInBattlePyramid: @ 0x081C6598
 	thumb_func_end DisplayItemMessageInBattlePyramid
 
 	thumb_func_start CloseBattlePyramidBagTextWindow
-CloseBattlePyramidBagTextWindow: @ 0x081C65DC
+CloseBattlePyramidBagTextWindow:
 	push {lr}
 	movs r0, #2
 	movs r1, #0
@@ -3830,7 +3830,7 @@ CloseBattlePyramidBagTextWindow: @ 0x081C65DC
 	thumb_func_end CloseBattlePyramidBagTextWindow
 
 	thumb_func_start FreeItemIconSprite
-FreeItemIconSprite: @ 0x081C65F8
+FreeItemIconSprite:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3875,7 +3875,7 @@ _081C6654: .4byte gSprites
 	thumb_func_end FreeItemIconSprite
 
 	thumb_func_start LoadPyramidBagPalette
-LoadPyramidBagPalette: @ 0x081C6658
+LoadPyramidBagPalette:
 	push {r4, lr}
 	sub sp, #8
 	movs r0, #0x40
@@ -3909,14 +3909,14 @@ LoadPyramidBagPalette: @ 0x081C6658
 	bx r0
 	.align 2, 0
 _081C66A0: .4byte gBattlePyramidBag_Pal
-_081C66A4: .4byte 0x03005AF0
+_081C66A4: .4byte gSaveBlock2Ptr
 _081C66A8: .4byte 0x00000CA9
 _081C66AC: .4byte 0xFFFF0000
 _081C66B0: .4byte 0x1024
 	thumb_func_end LoadPyramidBagPalette
 
 	thumb_func_start CreatePyramidBagSprite
-CreatePyramidBagSprite: @ 0x081C66B4
+CreatePyramidBagSprite:
 	push {r4, lr}
 	ldr r0, _081C66D4
 	ldr r4, [r0]
@@ -3938,7 +3938,7 @@ _081C66DC: .4byte gBattlePyramidBagData_085EF824
 	thumb_func_end CreatePyramidBagSprite
 
 	thumb_func_start ShakePyramidBag
-ShakePyramidBag: @ 0x081C66E0
+ShakePyramidBag:
 	push {r4, lr}
 	ldr r0, _081C6718
 	ldr r0, [r0]
@@ -3974,7 +3974,7 @@ _081C6724: .4byte SpriteCB_BagWaitForShake
 	thumb_func_end ShakePyramidBag
 
 	thumb_func_start SpriteCB_BagWaitForShake
-SpriteCB_BagWaitForShake: @ 0x081C6728
+SpriteCB_BagWaitForShake:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -3997,7 +3997,7 @@ _081C674C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_BagWaitForShake
 
 	thumb_func_start ShowItemImage
-ShowItemImage: @ 0x081C6750
+ShowItemImage:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -4047,7 +4047,7 @@ _081C67B4: .4byte gSprites
 	thumb_func_end ShowItemImage
 
 	thumb_func_start FreeItemIconSpriteByAltId
-FreeItemIconSpriteByAltId: @ 0x081C67B8
+FreeItemIconSpriteByAltId:
 	push {lr}
 	lsls r0, r0, #0x18
 	movs r1, #0x80
@@ -4060,7 +4060,7 @@ FreeItemIconSpriteByAltId: @ 0x081C67B8
 	thumb_func_end FreeItemIconSpriteByAltId
 
 	thumb_func_start CreateSwapLine
-CreateSwapLine: @ 0x081C67CC
+CreateSwapLine:
 	push {lr}
 	ldr r0, _081C67E0
 	ldr r0, [r0]
@@ -4076,7 +4076,7 @@ _081C67E4: .4byte 0x807
 	thumb_func_end CreateSwapLine
 
 	thumb_func_start SetSwapLineInvisibility
-SetSwapLineInvisibility: @ 0x081C67E8
+SetSwapLineInvisibility:
 	push {lr}
 	adds r2, r0, #0
 	lsls r2, r2, #0x18
@@ -4095,7 +4095,7 @@ _081C6808: .4byte 0x807
 	thumb_func_end SetSwapLineInvisibility
 
 	thumb_func_start UpdateSwapLinePos
-UpdateSwapLinePos: @ 0x081C680C
+UpdateSwapLinePos:
 	push {lr}
 	adds r3, r0, #0
 	lsls r3, r3, #0x18

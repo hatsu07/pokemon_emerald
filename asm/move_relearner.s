@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start VBlankCB_MoveRelearner
-VBlankCB_MoveRelearner: @ 0x0816055C
+VBlankCB_MoveRelearner:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -37,7 +37,7 @@ _08160598: .4byte Task_WaitForFadeOut
 	thumb_func_end TeachMoveRelearnerMove
 
 	thumb_func_start Task_WaitForFadeOut
-Task_WaitForFadeOut: @ 0x0816059C
+Task_WaitForFadeOut:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -61,12 +61,12 @@ _081605C0:
 	.align 2, 0
 _081605C8: .4byte gPaletteFade
 _081605CC: .4byte CB2_InitLearnMove
-_081605D0: .4byte 0x03005B0C
+_081605D0: .4byte gFieldCallback
 _081605D4: .4byte FieldCallback_ReturnToEventScript2
 	thumb_func_end Task_WaitForFadeOut
 
 	thumb_func_start CB2_InitLearnMove
-CB2_InitLearnMove: @ 0x081605D8
+CB2_InitLearnMove:
 	push {r4, r5, r6, lr}
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
@@ -252,7 +252,7 @@ _0816079C: .4byte gStringVar4
 	thumb_func_end FormatAndPrintText
 
 	thumb_func_start DoMoveRelearnerMain
-DoMoveRelearnerMain: @ 0x081607A0
+DoMoveRelearnerMain:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r1, _081607BC
@@ -969,7 +969,7 @@ _08160DC4: .4byte sMoveRelearnerStruct
 	thumb_func_end DoMoveRelearnerMain
 
 	thumb_func_start FreeMoveRelearnerResources
-FreeMoveRelearnerResources: @ 0x08160DC8
+FreeMoveRelearnerResources:
 	push {r4, lr}
 	bl RemoveScrollArrows
 	ldr r4, _08160E00
@@ -997,7 +997,7 @@ _08160E04: .4byte sMoveRelearnerMenuState
 	thumb_func_end FreeMoveRelearnerResources
 
 	thumb_func_start HideHeartSpritesAndShowTeachMoveText
-HideHeartSpritesAndShowTeachMoveText: @ 0x08160E08
+HideHeartSpritesAndShowTeachMoveText:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -1050,7 +1050,7 @@ _08160E6C: .4byte gText_MoveRelearnerChooseMovePrompt
 	thumb_func_end HideHeartSpritesAndShowTeachMoveText
 
 	thumb_func_start MoveRelearner_HandleInput
-MoveRelearner_HandleInput: @ 0x08160E70
+MoveRelearner_HandleInput:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -1164,7 +1164,7 @@ _08160F70: .4byte gText_MoveRelearnerTeachMoveConfirm
 	thumb_func_end MoveRelearner_HandleInput
 
 	thumb_func_start GetCurrentSelectedMove
-GetCurrentSelectedMove: @ 0x08160F74
+GetCurrentSelectedMove:
 	ldr r0, _08160F8C
 	ldr r2, [r0]
 	ldr r1, _08160F90
@@ -1182,7 +1182,7 @@ _08160F90: .4byte sMoveRelearnerMenuState
 	thumb_func_end GetCurrentSelectedMove
 
 	thumb_func_start ShowTeachMoveText
-ShowTeachMoveText: @ 0x08160F94
+ShowTeachMoveText:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -1213,7 +1213,7 @@ _08160FCC: .4byte gText_MoveRelearnerChooseMovePrompt
 	thumb_func_end ShowTeachMoveText
 
 	thumb_func_start CreateUISprites
-CreateUISprites: @ 0x08160FD0
+CreateUISprites:
 	push {r4, r5, r6, r7, lr}
 	ldr r2, _081610B4
 	ldr r0, [r2]
@@ -1336,7 +1336,7 @@ _081610C0: .4byte gSprites
 	thumb_func_end CreateUISprites
 
 	thumb_func_start AddScrollArrows
-AddScrollArrows: @ 0x081610C4
+AddScrollArrows:
 	push {r4, r5, r6, lr}
 	ldr r4, _08161130
 	ldr r1, [r4]
@@ -1401,7 +1401,7 @@ _08161148: .4byte sMoveRelearnerMenuState
 	thumb_func_end AddScrollArrows
 
 	thumb_func_start RemoveScrollArrows
-RemoveScrollArrows: @ 0x0816114C
+RemoveScrollArrows:
 	push {r4, lr}
 	ldr r4, _08161190
 	ldr r0, [r4]

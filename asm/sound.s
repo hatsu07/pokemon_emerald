@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start InitMapMusic
-InitMapMusic: @ 0x080A269C
+InitMapMusic:
 	push {lr}
 	ldr r1, _080A26AC
 	movs r0, #0
@@ -13,11 +13,11 @@ InitMapMusic: @ 0x080A269C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A26AC: .4byte 0x03005B58
+_080A26AC: .4byte sRuntimeWork23
 	thumb_func_end InitMapMusic
 
 	thumb_func_start MapMusicMain
-MapMusicMain: @ 0x080A26B0
+MapMusicMain:
 	push {r4, r5, lr}
 	ldr r0, _080A26C8
 	ldrb r1, [r0]
@@ -30,7 +30,7 @@ MapMusicMain: @ 0x080A26B0
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080A26C8: .4byte 0x03000F4C
+_080A26C8: .4byte sSoundWork3
 _080A26CC: .4byte .LMapMusicMain_JumpTable
 .LMapMusicMain_JumpTable: @ jump table
 	.4byte .LMapMusicMain_Case0_2_3_4 @ case 0
@@ -49,7 +49,7 @@ _080A26CC: .4byte .LMapMusicMain_JumpTable
 	bl PlayBGM
 	b .LMapMusicMain_Case0_2_3_4
 	.align 2, 0
-_080A2700: .4byte 0x03000F48
+_080A2700: .4byte sSoundWork1
 .LMapMusicMain_Case5:
 	bl IsBGMStopped
 	lsls r0, r0, #0x18
@@ -62,8 +62,8 @@ _080A2700: .4byte 0x03000F48
 	strb r1, [r0]
 	b .LMapMusicMain_Case0_2_3_4
 	.align 2, 0
-_080A271C: .4byte 0x03000F4A
-_080A2720: .4byte 0x03000F4C
+_080A271C: .4byte sSoundWork2
+_080A2720: .4byte sSoundWork3
 .LMapMusicMain_Case6:
 	bl IsBGMStopped
 	lsls r0, r0, #0x18
@@ -86,9 +86,9 @@ _080A2720: .4byte 0x03000F4C
 	bl PlayBGM
 	b .LMapMusicMain_Case0_2_3_4
 	.align 2, 0
-_080A2754: .4byte 0x03000F48
-_080A2758: .4byte 0x03000F4A
-_080A275C: .4byte 0x03000F4C
+_080A2754: .4byte sSoundWork1
+_080A2758: .4byte sSoundWork2
+_080A275C: .4byte sSoundWork3
 .LMapMusicMain_Case7:
 	bl IsBGMStopped
 	lsls r0, r0, #0x18
@@ -117,14 +117,14 @@ _080A275C: .4byte 0x03000F4C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2798: .4byte 0x03000F4A
-_080A279C: .4byte 0x03000F4D
-_080A27A0: .4byte 0x03000F48
-_080A27A4: .4byte 0x03000F4C
+_080A2798: .4byte sSoundWork2
+_080A279C: .4byte sSoundWork4
+_080A27A0: .4byte sSoundWork1
+_080A27A4: .4byte sSoundWork3
 	thumb_func_end MapMusicMain
 
 	thumb_func_start ResetMapMusic
-ResetMapMusic: @ 0x080A27A8
+ResetMapMusic:
 	ldr r0, _080A27BC
 	movs r1, #0
 	strh r1, [r0]
@@ -136,23 +136,23 @@ ResetMapMusic: @ 0x080A27A8
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_080A27BC: .4byte 0x03000F48
-_080A27C0: .4byte 0x03000F4A
-_080A27C4: .4byte 0x03000F4C
-_080A27C8: .4byte 0x03000F4D
+_080A27BC: .4byte sSoundWork1
+_080A27C0: .4byte sSoundWork2
+_080A27C4: .4byte sSoundWork3
+_080A27C8: .4byte sSoundWork4
 	thumb_func_end ResetMapMusic
 
 	thumb_func_start GetCurrentMapMusic
-GetCurrentMapMusic: @ 0x080A27CC
+GetCurrentMapMusic:
 	ldr r0, _080A27D4
 	ldrh r0, [r0]
 	bx lr
 	.align 2, 0
-_080A27D4: .4byte 0x03000F48
+_080A27D4: .4byte sSoundWork1
 	thumb_func_end GetCurrentMapMusic
 
 	thumb_func_start PlayNewMapMusic
-PlayNewMapMusic: @ 0x080A27D8
+PlayNewMapMusic:
 	ldr r1, _080A27EC
 	strh r0, [r1]
 	ldr r1, _080A27F0
@@ -163,13 +163,13 @@ PlayNewMapMusic: @ 0x080A27D8
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_080A27EC: .4byte 0x03000F48
-_080A27F0: .4byte 0x03000F4A
-_080A27F4: .4byte 0x03000F4C
+_080A27EC: .4byte sSoundWork1
+_080A27F0: .4byte sSoundWork2
+_080A27F4: .4byte sSoundWork3
 	thumb_func_end PlayNewMapMusic
 
 	thumb_func_start StopMapMusic
-StopMapMusic: @ 0x080A27F8
+StopMapMusic:
 	ldr r0, _080A280C
 	movs r1, #0
 	strh r1, [r0]
@@ -180,13 +180,13 @@ StopMapMusic: @ 0x080A27F8
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_080A280C: .4byte 0x03000F48
-_080A2810: .4byte 0x03000F4A
-_080A2814: .4byte 0x03000F4C
+_080A280C: .4byte sSoundWork1
+_080A2810: .4byte sSoundWork2
+_080A2814: .4byte sSoundWork3
 	thumb_func_end StopMapMusic
 
 	thumb_func_start FadeOutMapMusic
-FadeOutMapMusic: @ 0x080A2818
+FadeOutMapMusic:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -209,13 +209,13 @@ _080A282E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2844: .4byte 0x03000F48
-_080A2848: .4byte 0x03000F4A
-_080A284C: .4byte 0x03000F4C
+_080A2844: .4byte sSoundWork1
+_080A2848: .4byte sSoundWork2
+_080A284C: .4byte sSoundWork3
 	thumb_func_end FadeOutMapMusic
 
 	thumb_func_start FadeOutAndPlayNewMapMusic
-FadeOutAndPlayNewMapMusic: @ 0x080A2850
+FadeOutAndPlayNewMapMusic:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -236,13 +236,13 @@ FadeOutAndPlayNewMapMusic: @ 0x080A2850
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2878: .4byte 0x03000F48
-_080A287C: .4byte 0x03000F4A
-_080A2880: .4byte 0x03000F4C
+_080A2878: .4byte sSoundWork1
+_080A287C: .4byte sSoundWork2
+_080A2880: .4byte sSoundWork3
 	thumb_func_end FadeOutAndPlayNewMapMusic
 
 	thumb_func_start FadeOutAndFadeInNewMapMusic
-FadeOutAndFadeInNewMapMusic: @ 0x080A2884
+FadeOutAndFadeInNewMapMusic:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -268,14 +268,14 @@ FadeOutAndFadeInNewMapMusic: @ 0x080A2884
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A28B8: .4byte 0x03000F48
-_080A28BC: .4byte 0x03000F4A
-_080A28C0: .4byte 0x03000F4C
-_080A28C4: .4byte 0x03000F4D
+_080A28B8: .4byte sSoundWork1
+_080A28BC: .4byte sSoundWork2
+_080A28C0: .4byte sSoundWork3
+_080A28C4: .4byte sSoundWork4
 	thumb_func_end FadeOutAndFadeInNewMapMusic
 
 	thumb_func_start FadeInNewMapMusic
-FadeInNewMapMusic: @ 0x080A28C8
+FadeInNewMapMusic:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -298,14 +298,14 @@ FadeInNewMapMusic: @ 0x080A28C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A28F4: .4byte 0x03000F48
-_080A28F8: .4byte 0x03000F4A
-_080A28FC: .4byte 0x03000F4C
-_080A2900: .4byte 0x03000F4D
+_080A28F4: .4byte sSoundWork1
+_080A28F8: .4byte sSoundWork2
+_080A28FC: .4byte sSoundWork3
+_080A2900: .4byte sSoundWork4
 	thumb_func_end FadeInNewMapMusic
 
 	thumb_func_start IsNotWaitingForBGMStop
-IsNotWaitingForBGMStop: @ 0x080A2904
+IsNotWaitingForBGMStop:
 	push {lr}
 	ldr r0, _080A291C
 	ldrb r0, [r0]
@@ -318,7 +318,7 @@ IsNotWaitingForBGMStop: @ 0x080A2904
 	movs r0, #1
 	b _080A2922
 	.align 2, 0
-_080A291C: .4byte 0x03000F4C
+_080A291C: .4byte sSoundWork3
 _080A2920:
 	movs r0, #0
 _080A2922:
@@ -328,7 +328,7 @@ _080A2922:
 	thumb_func_end IsNotWaitingForBGMStop
 
 	thumb_func_start PlayFanfareByFanfareNum
-PlayFanfareByFanfareNum: @ 0x080A2928
+PlayFanfareByFanfareNum:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -347,13 +347,13 @@ PlayFanfareByFanfareNum: @ 0x080A2928
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2950: .4byte 0x030074D0
+_080A2950: .4byte gMPlayInfo_BGM
 _080A2954: .4byte sFanfares
-_080A2958: .4byte 0x03000F4E
+_080A2958: .4byte sSoundWork5
 	thumb_func_end PlayFanfareByFanfareNum
 
 	thumb_func_start WaitFanfare
-WaitFanfare: @ 0x080A295C
+WaitFanfare:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -366,7 +366,7 @@ WaitFanfare: @ 0x080A295C
 	movs r0, #0
 	b _080A2990
 	.align 2, 0
-_080A2974: .4byte 0x03000F4E
+_080A2974: .4byte sSoundWork5
 _080A2978:
 	cmp r1, #0
 	bne _080A2988
@@ -374,7 +374,7 @@ _080A2978:
 	bl m4aMPlayContinue
 	b _080A298E
 	.align 2, 0
-_080A2984: .4byte 0x030074D0
+_080A2984: .4byte gMPlayInfo_BGM
 _080A2988:
 	movs r0, #0
 	bl m4aSongNumStart
@@ -386,7 +386,7 @@ _080A2990:
 	thumb_func_end WaitFanfare
 
 	thumb_func_start StopFanfareByFanfareNum
-StopFanfareByFanfareNum: @ 0x080A2994
+StopFanfareByFanfareNum:
 	push {lr}
 	lsls r0, r0, #0x18
 	ldr r1, _080A29A8
@@ -401,7 +401,7 @@ _080A29A8: .4byte sFanfares
 	thumb_func_end StopFanfareByFanfareNum
 
 	thumb_func_start PlayFanfare
-PlayFanfare: @ 0x080A29AC
+PlayFanfare:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -433,7 +433,7 @@ _080A29E2:
 	thumb_func_end PlayFanfare
 
 	thumb_func_start IsFanfareTaskInactive
-IsFanfareTaskInactive: @ 0x080A29E8
+IsFanfareTaskInactive:
 	push {lr}
 	ldr r0, _080A29FC
 	bl FuncIsActiveTask
@@ -454,7 +454,7 @@ _080A2A02:
 	thumb_func_end IsFanfareTaskInactive
 
 	thumb_func_start Task_Fanfare
-Task_Fanfare: @ 0x080A2A08
+Task_Fanfare:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -466,7 +466,7 @@ Task_Fanfare: @ 0x080A2A08
 	strh r0, [r1]
 	b _080A2A2C
 	.align 2, 0
-_080A2A1C: .4byte 0x03000F4E
+_080A2A1C: .4byte sSoundWork5
 _080A2A20:
 	ldr r0, _080A2A34
 	bl m4aMPlayContinue
@@ -477,11 +477,11 @@ _080A2A2C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2A34: .4byte 0x030074D0
+_080A2A34: .4byte gMPlayInfo_BGM
 	thumb_func_end Task_Fanfare
 
 	thumb_func_start CreateFanfareTask
-CreateFanfareTask: @ 0x080A2A38
+CreateFanfareTask:
 	push {r4, lr}
 	ldr r4, _080A2A58
 	adds r0, r4, #0
@@ -502,7 +502,7 @@ _080A2A58: .4byte Task_Fanfare
 	thumb_func_end CreateFanfareTask
 
 	thumb_func_start FadeInNewBGM
-FadeInNewBGM: @ 0x080A2A5C
+FadeInNewBGM:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -537,13 +537,13 @@ _080A2A78:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2AA4: .4byte 0x03005B58
+_080A2AA4: .4byte sRuntimeWork23
 _080A2AA8: .4byte 0x0000FFFF
-_080A2AAC: .4byte 0x030074D0
+_080A2AAC: .4byte gMPlayInfo_BGM
 	thumb_func_end FadeInNewBGM
 
 	thumb_func_start FadeInBGM
-FadeInBGM: @ 0x080A2AB0
+FadeInBGM:
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -553,11 +553,11 @@ FadeInBGM: @ 0x080A2AB0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2AC4: .4byte 0x030074D0
+_080A2AC4: .4byte gMPlayInfo_BGM
 	thumb_func_end FadeInBGM
 
 	thumb_func_start IsBGMPausedOrStopped
-IsBGMPausedOrStopped: @ 0x080A2AC8
+IsBGMPausedOrStopped:
 	push {lr}
 	ldr r0, _080A2AE0
 	ldr r1, [r0, #4]
@@ -570,7 +570,7 @@ IsBGMPausedOrStopped: @ 0x080A2AC8
 	movs r0, #0
 	b _080A2AEA
 	.align 2, 0
-_080A2AE0: .4byte 0x030074D0
+_080A2AE0: .4byte gMPlayInfo_BGM
 _080A2AE4: .4byte 0x0000FFFF
 _080A2AE8:
 	movs r0, #1
@@ -581,7 +581,7 @@ _080A2AEA:
 	thumb_func_end IsBGMPausedOrStopped
 
 	thumb_func_start FadeOutBGM
-FadeOutBGM: @ 0x080A2AF0
+FadeOutBGM:
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -591,11 +591,11 @@ FadeOutBGM: @ 0x080A2AF0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2B04: .4byte 0x030074D0
+_080A2B04: .4byte gMPlayInfo_BGM
 	thumb_func_end FadeOutBGM
 
 	thumb_func_start FadeOutBGMTemporarily
-FadeOutBGMTemporarily: @ 0x080A2B08
+FadeOutBGMTemporarily:
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -605,11 +605,11 @@ FadeOutBGMTemporarily: @ 0x080A2B08
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2B1C: .4byte 0x030074D0
+_080A2B1C: .4byte gMPlayInfo_BGM
 	thumb_func_end FadeOutBGMTemporarily
 
 	thumb_func_start IsBGMStopped
-IsBGMStopped: @ 0x080A2B20
+IsBGMStopped:
 	push {lr}
 	ldr r0, _080A2B30
 	ldrh r0, [r0, #4]
@@ -618,7 +618,7 @@ IsBGMStopped: @ 0x080A2B20
 	movs r0, #0
 	b _080A2B36
 	.align 2, 0
-_080A2B30: .4byte 0x030074D0
+_080A2B30: .4byte gMPlayInfo_BGM
 _080A2B34:
 	movs r0, #1
 _080A2B36:
@@ -628,7 +628,7 @@ _080A2B36:
 	thumb_func_end IsBGMStopped
 
 	thumb_func_start PlayCry1
-PlayCry1: @ 0x080A2B3C
+PlayCry1:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -659,13 +659,13 @@ PlayCry1: @ 0x080A2B3C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2B7C: .4byte 0x030074D0
+_080A2B7C: .4byte gMPlayInfo_BGM
 _080A2B80: .4byte 0x0000FFFF
 _080A2B84: .4byte gPokemonCryBGMDuckingCounter
 	thumb_func_end PlayCry1
 
 	thumb_func_start PlayCry2
-PlayCry2: @ 0x080A2B88
+PlayCry2:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x10
@@ -686,7 +686,7 @@ PlayCry2: @ 0x080A2B88
 	thumb_func_end PlayCry2
 
 	thumb_func_start PlayCry3
-PlayCry3: @ 0x080A2BAC
+PlayCry3:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x10
@@ -727,13 +727,13 @@ _080A2BF6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2C00: .4byte 0x030074D0
+_080A2C00: .4byte gMPlayInfo_BGM
 _080A2C04: .4byte 0x0000FFFF
 _080A2C08: .4byte gPokemonCryBGMDuckingCounter
 	thumb_func_end PlayCry3
 
 	thumb_func_start PlayCry4
-PlayCry4: @ 0x080A2C0C
+PlayCry4:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x10
@@ -780,12 +780,12 @@ _080A2C5C:
 	bx r0
 	.align 2, 0
 _080A2C64: .4byte gBattleTypeFlags
-_080A2C68: .4byte 0x030074D0
+_080A2C68: .4byte gMPlayInfo_BGM
 _080A2C6C: .4byte 0x0000FFFF
 	thumb_func_end PlayCry4
 
 	thumb_func_start PlayCry6
-PlayCry6: @ 0x080A2C70
+PlayCry6:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x10
@@ -825,13 +825,13 @@ _080A2CB6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2CC0: .4byte 0x030074D0
+_080A2CC0: .4byte gMPlayInfo_BGM
 _080A2CC4: .4byte 0x0000FFFF
 _080A2CC8: .4byte gPokemonCryBGMDuckingCounter
 	thumb_func_end PlayCry6
 
 	thumb_func_start PlayCry5
-PlayCry5: @ 0x080A2CCC
+PlayCry5:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -859,13 +859,13 @@ PlayCry5: @ 0x080A2CCC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2D08: .4byte 0x030074D0
+_080A2D08: .4byte gMPlayInfo_BGM
 _080A2D0C: .4byte 0x0000FFFF
 _080A2D10: .4byte gPokemonCryBGMDuckingCounter
 	thumb_func_end PlayCry5
 
 	thumb_func_start PlayCryInternal
-PlayCryInternal: @ 0x080A2D14
+PlayCryInternal:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1138,7 +1138,7 @@ _080A2F3C: .4byte gMPlay_PokemonCry
 	thumb_func_end PlayCryInternal
 
 	thumb_func_start IsCryFinished
-IsCryFinished: @ 0x080A2F40
+IsCryFinished:
 	push {lr}
 	ldr r0, _080A2F58
 	bl FuncIsActiveTask
@@ -1160,7 +1160,7 @@ _080A2F5E:
 	thumb_func_end IsCryFinished
 
 	thumb_func_start StopCryAndClearCrySongs
-StopCryAndClearCrySongs: @ 0x080A2F64
+StopCryAndClearCrySongs:
 	push {lr}
 	ldr r0, _080A2F78
 	ldr r0, [r0]
@@ -1173,7 +1173,7 @@ _080A2F78: .4byte gMPlay_PokemonCry
 	thumb_func_end StopCryAndClearCrySongs
 
 	thumb_func_start StopCry
-StopCry: @ 0x080A2F7C
+StopCry:
 	push {lr}
 	ldr r0, _080A2F8C
 	ldr r0, [r0]
@@ -1185,7 +1185,7 @@ _080A2F8C: .4byte gMPlay_PokemonCry
 	thumb_func_end StopCry
 
 	thumb_func_start IsCryPlayingOrClearCrySongs
-IsCryPlayingOrClearCrySongs: @ 0x080A2F90
+IsCryPlayingOrClearCrySongs:
 	push {lr}
 	ldr r0, _080A2FA8
 	ldr r0, [r0]
@@ -1206,7 +1206,7 @@ _080A2FAE:
 	thumb_func_end IsCryPlayingOrClearCrySongs
 
 	thumb_func_start IsCryPlaying
-IsCryPlaying: @ 0x080A2FB4
+IsCryPlaying:
 	push {lr}
 	ldr r0, _080A2FC8
 	ldr r0, [r0]
@@ -1226,7 +1226,7 @@ _080A2FCE:
 	thumb_func_end IsCryPlaying
 
 	thumb_func_start Task_DuckBGMForPokemonCry
-Task_DuckBGMForPokemonCry: @ 0x080A2FD4
+Task_DuckBGMForPokemonCry:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1258,12 +1258,12 @@ _080A300A:
 	bx r0
 	.align 2, 0
 _080A3010: .4byte gMPlay_PokemonCry
-_080A3014: .4byte 0x030074D0
+_080A3014: .4byte gMPlayInfo_BGM
 _080A3018: .4byte 0x0000FFFF
 	thumb_func_end Task_DuckBGMForPokemonCry
 
 	thumb_func_start RestoreBGMVolumeAfterPokemonCry
-RestoreBGMVolumeAfterPokemonCry: @ 0x080A301C
+RestoreBGMVolumeAfterPokemonCry:
 	push {r4, lr}
 	ldr r4, _080A303C
 	adds r0, r4, #0
@@ -1284,7 +1284,7 @@ _080A303C: .4byte Task_DuckBGMForPokemonCry
 	thumb_func_end RestoreBGMVolumeAfterPokemonCry
 
 	thumb_func_start PlayBGM
-PlayBGM: @ 0x080A3040
+PlayBGM:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -1304,12 +1304,12 @@ _080A3058:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A3064: .4byte 0x03005B58
+_080A3064: .4byte sRuntimeWork23
 _080A3068: .4byte 0x0000FFFF
 	thumb_func_end PlayBGM
 
 	thumb_func_start PlaySE
-PlaySE: @ 0x080A306C
+PlaySE:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1320,7 +1320,7 @@ PlaySE: @ 0x080A306C
 	thumb_func_end PlaySE
 
 	thumb_func_start PlaySE12WithPanning
-PlaySE12WithPanning: @ 0x080A307C
+PlaySE12WithPanning:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1359,7 +1359,7 @@ _080A30CC: .4byte 0x0000FFFF
 	thumb_func_end PlaySE12WithPanning
 
 	thumb_func_start PlaySE1WithPanning
-PlaySE1WithPanning: @ 0x080A30D0
+PlaySE1WithPanning:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x10
@@ -1385,7 +1385,7 @@ _080A3100: .4byte 0x0000FFFF
 	thumb_func_end PlaySE1WithPanning
 
 	thumb_func_start PlaySE2WithPanning
-PlaySE2WithPanning: @ 0x080A3104
+PlaySE2WithPanning:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x10
@@ -1411,7 +1411,7 @@ _080A3134: .4byte 0x0000FFFF
 	thumb_func_end PlaySE2WithPanning
 
 	thumb_func_start SE12PanpotControl
-SE12PanpotControl: @ 0x080A3138
+SE12PanpotControl:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _080A315C
@@ -1435,7 +1435,7 @@ _080A3164: .4byte gMPlayInfo_SE2
 	thumb_func_end SE12PanpotControl
 
 	thumb_func_start IsSEPlaying
-IsSEPlaying: @ 0x080A3168
+IsSEPlaying:
 	push {lr}
 	ldr r0, _080A3198
 	ldr r1, [r0, #4]
@@ -1475,7 +1475,7 @@ _080A31A6:
 	thumb_func_end IsSEPlaying
 
 	thumb_func_start IsBGMPlaying
-IsBGMPlaying: @ 0x080A31AC
+IsBGMPlaying:
 	push {lr}
 	ldr r0, _080A31C4
 	ldr r1, [r0, #4]
@@ -1488,7 +1488,7 @@ IsBGMPlaying: @ 0x080A31AC
 	movs r0, #1
 	b _080A31CE
 	.align 2, 0
-_080A31C4: .4byte 0x030074D0
+_080A31C4: .4byte gMPlayInfo_BGM
 _080A31C8: .4byte 0x0000FFFF
 _080A31CC:
 	movs r0, #0
@@ -1499,7 +1499,7 @@ _080A31CE:
 	thumb_func_end IsBGMPlaying
 
 	thumb_func_start IsSpecialSEPlaying
-IsSpecialSEPlaying: @ 0x080A31D4
+IsSpecialSEPlaying:
 	push {lr}
 	ldr r0, _080A31EC
 	ldr r1, [r0, #4]
@@ -1512,7 +1512,7 @@ IsSpecialSEPlaying: @ 0x080A31D4
 	movs r0, #1
 	b _080A31F6
 	.align 2, 0
-_080A31EC: .4byte 0x030075A0
+_080A31EC: .4byte gMPlayInfo_SE3
 _080A31F0: .4byte 0x0000FFFF
 _080A31F4:
 	movs r0, #0

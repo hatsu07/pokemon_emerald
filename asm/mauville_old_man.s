@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start SetupBard
-SetupBard: @ 0x081205C0
+SetupBard:
 	push {r4, lr}
 	ldr r0, _08120600
 	ldr r2, [r0]
@@ -39,7 +39,7 @@ _081205E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08120600: .4byte 0x03005AEC
+_08120600: .4byte gSaveBlock1Ptr
 _08120604: .4byte 0x00002E28
 _08120608: .4byte 0x00002E51
 _0812060C: .4byte gGameLanguage
@@ -62,13 +62,13 @@ SetupHipster:
 	strb r0, [r1, #2]
 	bx lr
 	.align 2, 0
-_08120630: .4byte 0x03005AEC
+_08120630: .4byte gSaveBlock1Ptr
 _08120634: .4byte 0x00002E28
 _08120638: .4byte gGameLanguage
 	thumb_func_end SetupHipster
 
 	thumb_func_start ResetStorytellerFlag
-ResetStorytellerFlag: @ 0x0812063C
+ResetStorytellerFlag:
 	push {lr}
 	bl StorytellerSetup
 	pop {r0}
@@ -93,7 +93,7 @@ SetupGiddy:
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_08120664: .4byte 0x03005AEC
+_08120664: .4byte gSaveBlock1Ptr
 _08120668: .4byte 0x00002E28
 _0812066C: .4byte gGameLanguage
 _08120670: .4byte 0x00002E48
@@ -129,7 +129,7 @@ SetMauvilleOldMan:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081206A8: .4byte 0x03005AF0
+_081206A8: .4byte gSaveBlock2Ptr
 _081206AC: .4byte .LSetMauvilleOldMan_JumpTable
 .LSetMauvilleOldMan_JumpTable: @ jump table
 	.4byte .LSetMauvilleOldMan_Case0 @ case 0
@@ -158,7 +158,7 @@ _081206E0:
 	thumb_func_end SetMauvilleOldMan
 
 	thumb_func_start GetCurrentMauvilleOldMan
-GetCurrentMauvilleOldMan: @ 0x081206E8
+GetCurrentMauvilleOldMan:
 	ldr r0, _081206F4
 	ldr r0, [r0]
 	ldr r1, _081206F8
@@ -166,12 +166,12 @@ GetCurrentMauvilleOldMan: @ 0x081206E8
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_081206F4: .4byte 0x03005AEC
+_081206F4: .4byte gSaveBlock1Ptr
 _081206F8: .4byte 0x00002E28
 	thumb_func_end GetCurrentMauvilleOldMan
 
 	thumb_func_start ScrSpecial_GetCurrentMauvilleMan
-ScrSpecial_GetCurrentMauvilleMan: @ 0x081206FC
+ScrSpecial_GetCurrentMauvilleMan:
 	push {r4, lr}
 	ldr r4, _08120710
 	bl GetCurrentMauvilleOldMan
@@ -197,7 +197,7 @@ ScrSpecial_HasBardSongBeenChanged:
 	bx lr
 	.align 2, 0
 _08120724: .4byte gSpecialVar_Result
-_08120728: .4byte 0x03005AEC
+_08120728: .4byte gSaveBlock1Ptr
 _0812072C: .4byte 0x00002E51
 	thumb_func_end ScrSpecial_HasBardSongBeenChanged
 
@@ -251,15 +251,15 @@ _0812076E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812078C: .4byte 0x03005AEC
+_0812078C: .4byte gSaveBlock1Ptr
 _08120790: .4byte 0x00002E28
 _08120794: .4byte 0x00002E42
-_08120798: .4byte 0x03005AF0
+_08120798: .4byte gSaveBlock2Ptr
 _0812079C: .4byte 0x00002E4D
 	thumb_func_end ScrSpecial_SaveBardSongLyrics
 
 	thumb_func_start PrepareSongText
-PrepareSongText: @ 0x081207A0
+PrepareSongText:
 	push {r4, r5, lr}
 	ldr r0, _0812080C
 	ldr r1, [r0]
@@ -314,7 +314,7 @@ _081207FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812080C: .4byte 0x03005AEC
+_0812080C: .4byte gSaveBlock1Ptr
 _08120810: .4byte gSpecialVar_0x8004
 _08120814: .4byte 0x00002E36
 _08120818: .4byte 0x00002E2A
@@ -346,7 +346,7 @@ ScrSpecial_GetHipsterSpokenFlag:
 	bx lr
 	.align 2, 0
 _08120848: .4byte gSpecialVar_Result
-_0812084C: .4byte 0x03005AEC
+_0812084C: .4byte gSaveBlock1Ptr
 _08120850: .4byte 0x00002E28
 	thumb_func_end ScrSpecial_GetHipsterSpokenFlag
 
@@ -360,12 +360,12 @@ ScrSpecial_SetHipsterSpokenFlag:
 	strb r1, [r0, #1]
 	bx lr
 	.align 2, 0
-_08120864: .4byte 0x03005AEC
+_08120864: .4byte gSaveBlock1Ptr
 _08120868: .4byte 0x00002E28
 	thumb_func_end ScrSpecial_SetHipsterSpokenFlag
 
 	thumb_func_start ScrSpecial_HipsterTeachWord
-ScrSpecial_HipsterTeachWord: @ 0x0812086C
+ScrSpecial_HipsterTeachWord:
 	push {lr}
 	bl UnlockRandomTrendySaying
 	lsls r0, r0, #0x10
@@ -394,7 +394,7 @@ _081208A0: .4byte gSpecialVar_Result
 	thumb_func_end ScrSpecial_HipsterTeachWord
 
 	thumb_func_start ScrSpecial_GiddyShouldTellAnotherTale
-ScrSpecial_GiddyShouldTellAnotherTale: @ 0x081208A4
+ScrSpecial_GiddyShouldTellAnotherTale:
 	push {lr}
 	ldr r0, _081208C0
 	ldr r0, [r0]
@@ -409,7 +409,7 @@ ScrSpecial_GiddyShouldTellAnotherTale: @ 0x081208A4
 	strb r0, [r2, #1]
 	b _081208D2
 	.align 2, 0
-_081208C0: .4byte 0x03005AEC
+_081208C0: .4byte gSaveBlock1Ptr
 _081208C4: .4byte 0x00002E28
 _081208C8: .4byte gSpecialVar_Result
 _081208CC:
@@ -424,7 +424,7 @@ _081208D8: .4byte gSpecialVar_Result
 	thumb_func_end ScrSpecial_GiddyShouldTellAnotherTale
 
 	thumb_func_start ScrSpecial_GenerateGiddyLine
-ScrSpecial_GenerateGiddyLine: @ 0x081208DC
+ScrSpecial_GenerateGiddyLine:
 	push {r4, r5, r6, lr}
 	ldr r0, _08120940
 	ldr r4, [r0]
@@ -471,7 +471,7 @@ _081208F0:
 	bl StringCopy
 	b _08120982
 	.align 2, 0
-_08120940: .4byte 0x03005AEC
+_08120940: .4byte gSaveBlock1Ptr
 _08120944: .4byte 0x00002E28
 _08120948: .4byte 0x00002E2C
 _0812094C: .4byte 0x0000FFFF
@@ -526,7 +526,7 @@ _081209B8: .4byte gSpecialVar_Result
 	thumb_func_end ScrSpecial_GenerateGiddyLine
 
 	thumb_func_start InitGiddyTaleList
-InitGiddyTaleList: @ 0x081209BC
+InitGiddyTaleList:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -629,7 +629,7 @@ _08120A5E:
 	adds r4, r5, #1
 	b _08120AEE
 	.align 2, 0
-_08120A8C: .4byte 0x03005AEC
+_08120A8C: .4byte gSaveBlock1Ptr
 _08120A90: .4byte 0x00002E28
 _08120A94: .4byte gGiddyWordGroupsAndCountInit
 _08120A98: .4byte 0x0000FFFF
@@ -693,7 +693,7 @@ _08120AEE:
 	thumb_func_end InitGiddyTaleList
 
 	thumb_func_start ResetBardFlag
-ResetBardFlag: @ 0x08120B08
+ResetBardFlag:
 	ldr r0, _08120B18
 	ldr r0, [r0]
 	ldr r1, _08120B1C
@@ -702,12 +702,12 @@ ResetBardFlag: @ 0x08120B08
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_08120B18: .4byte 0x03005AEC
+_08120B18: .4byte gSaveBlock1Ptr
 _08120B1C: .4byte 0x00002E51
 	thumb_func_end ResetBardFlag
 
 	thumb_func_start ResetHipsterFlag
-ResetHipsterFlag: @ 0x08120B20
+ResetHipsterFlag:
 	ldr r0, _08120B30
 	ldr r0, [r0]
 	ldr r1, _08120B34
@@ -716,12 +716,12 @@ ResetHipsterFlag: @ 0x08120B20
 	strb r1, [r0, #1]
 	bx lr
 	.align 2, 0
-_08120B30: .4byte 0x03005AEC
+_08120B30: .4byte gSaveBlock1Ptr
 _08120B34: .4byte 0x00002E28
 	thumb_func_end ResetHipsterFlag
 
 	thumb_func_start SetupStoryteller
-SetupStoryteller: @ 0x08120B38
+SetupStoryteller:
 	push {lr}
 	bl Trader_ResetFlag
 	pop {r0}
@@ -730,7 +730,7 @@ SetupStoryteller: @ 0x08120B38
 	thumb_func_end SetupStoryteller
 
 	thumb_func_start SetupTrader
-SetupTrader: @ 0x08120B44
+SetupTrader:
 	push {lr}
 	bl Storyteller_ResetFlag
 	pop {r0}
@@ -739,7 +739,7 @@ SetupTrader: @ 0x08120B44
 	thumb_func_end SetupTrader
 
 	thumb_func_start ResetMauvilleOldManFlag
-ResetMauvilleOldManFlag: @ 0x08120B50
+ResetMauvilleOldManFlag:
 	push {lr}
 	bl GetCurrentMauvilleOldMan
 	lsls r0, r0, #0x18
@@ -778,7 +778,7 @@ _08120B68: .4byte .LResetMauvilleOldManFlag_JumpTable
 	thumb_func_end ResetMauvilleOldManFlag
 
 	thumb_func_start StartBardSong
-StartBardSong: @ 0x08120BA0
+StartBardSong:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -799,11 +799,11 @@ StartBardSong: @ 0x08120BA0
 	bx r0
 	.align 2, 0
 _08120BC8: .4byte Task_BardSong
-_08120BCC: .4byte 0x03005B60
+_08120BCC: .4byte gTasks
 	thumb_func_end StartBardSong
 
 	thumb_func_start EnableTextPrinters
-EnableTextPrinters: @ 0x08120BD0
+EnableTextPrinters:
 	ldr r1, _08120BD8
 	movs r0, #0
 	strb r0, [r1]
@@ -813,7 +813,7 @@ _08120BD8: .4byte sTextWork6
 	thumb_func_end EnableTextPrinters
 
 	thumb_func_start BardSong_TextSubPrinter
-BardSong_TextSubPrinter: @ 0x08120BDC
+BardSong_TextSubPrinter:
 	ldr r1, _08120BE4
 	movs r0, #1
 	strb r0, [r1]
@@ -823,7 +823,7 @@ _08120BE4: .4byte sTextWork6
 	thumb_func_end BardSong_TextSubPrinter
 
 	thumb_func_start ScrSpecial_StorytellerDisplayStory
-ScrSpecial_StorytellerDisplayStory: @ 0x08120BE8
+ScrSpecial_StorytellerDisplayStory:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -856,7 +856,7 @@ _08120C28: .4byte sTextWork6
 	thumb_func_end ScrSpecial_StorytellerDisplayStory
 
 	thumb_func_start Task_BardSong
-Task_BardSong: @ 0x08120C2C
+Task_BardSong:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -877,7 +877,7 @@ _08120C46:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08120C50: .4byte 0x03005B60
+_08120C50: .4byte gTasks
 _08120C54: .4byte .LTask_BardSong_JumpTable
 .LTask_BardSong_JumpTable: @ jump table
 	.4byte .LTask_BardSong_Case0 @ case 0
@@ -927,7 +927,7 @@ _08120CA0:
 	adds r6, #8
 	b _08120CDE
 	.align 2, 0
-_08120CC4: .4byte 0x03005AEC
+_08120CC4: .4byte gSaveBlock1Ptr
 _08120CC8: .4byte 0x00002E28
 _08120CCC: .4byte gStringVar4
 _08120CD0: .4byte sUnusedPitchTableIndex
@@ -1108,7 +1108,7 @@ _08120E0C:
 	thumb_func_end Task_BardSong
 
 	thumb_func_start ScrSpecial_SetMauvilleOldManEventObjGfx
-ScrSpecial_SetMauvilleOldManEventObjGfx: @ 0x08120E18
+ScrSpecial_SetMauvilleOldManEventObjGfx:
 	push {lr}
 	ldr r0, _08120E28
 	movs r1, #0x45
@@ -1120,7 +1120,7 @@ _08120E28: .4byte 0x4010
 	thumb_func_end ScrSpecial_SetMauvilleOldManEventObjGfx
 
 	thumb_func_start StorytellerDisplayStory
-StorytellerDisplayStory: @ 0x08120E2C
+StorytellerDisplayStory:
 	push {r4, r5, r6, lr}
 	ldrb r1, [r0]
 	cmp r1, #2
@@ -1177,7 +1177,7 @@ _08120E8C: .4byte gText_SomeoneNameFallback
 	thumb_func_end StorytellerDisplayStory
 
 	thumb_func_start SetMauvilleOldManLanguage
-SetMauvilleOldManLanguage: @ 0x08120E90
+SetMauvilleOldManLanguage:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1290,7 +1290,7 @@ _08120F48:
 	thumb_func_end SetMauvilleOldManLanguage
 
 	thumb_func_start StorytellerSetup
-StorytellerSetup: @ 0x08120F54
+StorytellerSetup:
 	push {r4, r5, lr}
 	ldr r2, _08120F90
 	ldr r0, _08120F94
@@ -1324,12 +1324,12 @@ _08120F70:
 	bx r0
 	.align 2, 0
 _08120F90: .4byte sStorytellerPtr
-_08120F94: .4byte 0x03005AEC
+_08120F94: .4byte gSaveBlock1Ptr
 _08120F98: .4byte 0x00002E28
 	thumb_func_end StorytellerSetup
 
 	thumb_func_start Storyteller_ResetFlag
-Storyteller_ResetFlag: @ 0x08120F9C
+Storyteller_ResetFlag:
 	ldr r3, _08120FB4
 	ldr r0, _08120FB8
 	ldr r0, [r0]
@@ -1344,12 +1344,12 @@ Storyteller_ResetFlag: @ 0x08120F9C
 	bx lr
 	.align 2, 0
 _08120FB4: .4byte sStorytellerPtr
-_08120FB8: .4byte 0x03005AEC
+_08120FB8: .4byte gSaveBlock1Ptr
 _08120FBC: .4byte 0x00002E28
 	thumb_func_end Storyteller_ResetFlag
 
 	thumb_func_start StorytellerGetGameStat
-StorytellerGetGameStat: @ 0x08120FC0
+StorytellerGetGameStat:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1363,7 +1363,7 @@ _08120FCC:
 	thumb_func_end StorytellerGetGameStat
 
 	thumb_func_start GetStoryByStat
-GetStoryByStat: @ 0x08120FD4
+GetStoryByStat:
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -1399,7 +1399,7 @@ GetStoryTitleByStat:
 	thumb_func_end GetStoryTitleByStat
 
 	thumb_func_start GetStoryTextByStat
-GetStoryTextByStat: @ 0x0812100C
+GetStoryTextByStat:
 	push {lr}
 	bl GetStoryByStat
 	ldr r0, [r0, #0xc]
@@ -1514,7 +1514,7 @@ _081210C2:
 	thumb_func_end HasTrainerStatIncreased
 
 	thumb_func_start GetStoryByStattellerPlayerName
-GetStoryByStattellerPlayerName: @ 0x081210C8
+GetStoryByStattellerPlayerName:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	ldr r2, _081210F4
@@ -1539,7 +1539,7 @@ _081210F4: .4byte sStorytellerPtr
 	thumb_func_end GetStoryByStattellerPlayerName
 
 	thumb_func_start StorytellerSetPlayerName
-StorytellerSetPlayerName: @ 0x081210F8
+StorytellerSetPlayerName:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	ldr r2, _08121124
@@ -1617,14 +1617,14 @@ StorytellerRecordNewStat:
 	bx r0
 	.align 2, 0
 _0812119C: .4byte sStorytellerPtr
-_081211A0: .4byte 0x03005AF0
+_081211A0: .4byte gSaveBlock2Ptr
 _081211A4: .4byte gStringVar1
 _081211A8: .4byte gStringVar2
 _081211AC: .4byte gGameLanguage
 	thumb_func_end StorytellerRecordNewStat
 
 	thumb_func_start ScrambleStatList
-ScrambleStatList: @ 0x081211B0
+ScrambleStatList:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r6, r1, #0
@@ -1768,7 +1768,7 @@ _081212B6:
 	thumb_func_end StorytellerInitializeRandomStat
 
 	thumb_func_start ScrSpecial_StorytellerGetFreeStorySlot
-ScrSpecial_StorytellerGetFreeStorySlot: @ 0x081212C4
+ScrSpecial_StorytellerGetFreeStorySlot:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, _08121310
@@ -1903,7 +1903,7 @@ _081213E8: .4byte gText_PokemonStorageCancel
 	thumb_func_end PrintStoryList
 
 	thumb_func_start Task_StoryListMenu
-Task_StoryListMenu: @ 0x081213EC
+Task_StoryListMenu:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1920,7 +1920,7 @@ Task_StoryListMenu: @ 0x081213EC
 	beq _0812141C
 	b _08121466
 	.align 2, 0
-_0812140C: .4byte 0x03005B60
+_0812140C: .4byte gTasks
 _08121410:
 	bl PrintStoryList
 	ldrh r0, [r4, #8]
@@ -1985,7 +1985,7 @@ _08121488: .4byte Task_StoryListMenu
 	thumb_func_end ScrSpecial_StorytellerStoryListMenu
 
 	thumb_func_start Script_StorytellerDisplayStory
-Script_StorytellerDisplayStory: @ 0x0812148C
+Script_StorytellerDisplayStory:
 	push {lr}
 	ldr r0, _0812149C
 	ldrb r0, [r0]
@@ -1997,7 +1997,7 @@ _0812149C: .4byte sMauvilleOldManWork1
 	thumb_func_end Script_StorytellerDisplayStory
 
 	thumb_func_start ScrSpecial_StorytellerInitializeRandomStat
-ScrSpecial_StorytellerInitializeRandomStat: @ 0x081214A0
+ScrSpecial_StorytellerInitializeRandomStat:
 	push {lr}
 	ldr r1, _081214BC
 	ldr r0, _081214C0
@@ -2012,12 +2012,12 @@ ScrSpecial_StorytellerInitializeRandomStat: @ 0x081214A0
 	bx r1
 	.align 2, 0
 _081214BC: .4byte sStorytellerPtr
-_081214C0: .4byte 0x03005AEC
+_081214C0: .4byte gSaveBlock1Ptr
 _081214C4: .4byte 0x00002E28
 	thumb_func_end ScrSpecial_StorytellerInitializeRandomStat
 
 	thumb_func_start ScrSpecial_StorytellerUpdateStat
-ScrSpecial_StorytellerUpdateStat: @ 0x081214C8
+ScrSpecial_StorytellerUpdateStat:
 	push {r4, r5, lr}
 	ldr r2, _081214F0
 	ldr r0, _081214F4
@@ -2038,7 +2038,7 @@ ScrSpecial_StorytellerUpdateStat: @ 0x081214C8
 	b _0812150E
 	.align 2, 0
 _081214F0: .4byte sStorytellerPtr
-_081214F4: .4byte 0x03005AEC
+_081214F4: .4byte gSaveBlock1Ptr
 _081214F8: .4byte 0x00002E28
 _081214FC: .4byte sMauvilleOldManWork1
 _08121500: .4byte 0x00002E2C
@@ -2069,7 +2069,7 @@ ScrSpecial_HasStorytellerAlreadyRecorded:
 	b _0812153A
 	.align 2, 0
 _0812152C: .4byte sStorytellerPtr
-_08121530: .4byte 0x03005AEC
+_08121530: .4byte gSaveBlock1Ptr
 _08121534: .4byte 0x00002E28
 _08121538:
 	movs r0, #0
@@ -2095,7 +2095,7 @@ SanitizeReceivedEmeraldOldMan:
 	bx r1
 	.align 2, 0
 _0812155C: .4byte sStorytellerPtr
-_08121560: .4byte 0x03005AEC
+_08121560: .4byte gSaveBlock1Ptr
 _08121564: .4byte 0x00002E28
 	thumb_func_end SanitizeReceivedEmeraldOldMan
 

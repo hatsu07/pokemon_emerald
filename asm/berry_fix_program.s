@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start berry_fix_text_update
-berry_fix_text_update: @ 0x081BEEE4
+berry_fix_text_update:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -64,7 +64,7 @@ _081BEF4C:
 	thumb_func_end berry_fix_text_update
 
 	thumb_func_start CB2_InitBerryFixProgram
-CB2_InitBerryFixProgram: @ 0x081BEF54
+CB2_InitBerryFixProgram:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -164,11 +164,11 @@ CB2_InitBerryFixProgram: @ 0x081BEF54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BF01C: .4byte 0x030012A0
+_081BF01C: .4byte sBerryFixProgramWork1
 	thumb_func_end CB2_InitBerryFixProgram
 
 	thumb_func_start berry_fix_bg_hide
-berry_fix_bg_hide: @ 0x081BF020
+berry_fix_bg_hide:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _081BF094
@@ -220,16 +220,16 @@ berry_fix_bg_hide: @ 0x081BF020
 	bx r0
 	.align 2, 0
 _081BF094: .4byte 0x0000FFFF
-_081BF098: .4byte 0x040000D4
+_081BF098: .4byte REG_DMA3
 _081BF09C: .4byte 0x85006000
 _081BF0A0: .4byte 0x85000100
 _081BF0A4: .4byte berry_fix_main
-_081BF0A8: .4byte 0x03005B60
+_081BF0A8: .4byte gTasks
 _081BF0AC: .4byte berry_fix_text_print
 	thumb_func_end berry_fix_bg_hide
 
 	thumb_func_start berry_fix_text_print
-berry_fix_text_print: @ 0x081BF0B0
+berry_fix_text_print:
 	push {lr}
 	bl RunTasks
 	pop {r0}
@@ -238,7 +238,7 @@ berry_fix_text_print: @ 0x081BF0B0
 	thumb_func_end berry_fix_text_print
 
 	thumb_func_start berry_fix_main
-berry_fix_main: @ 0x081BF0BC
+berry_fix_main:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -260,7 +260,7 @@ _081BF0D8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081BF0E4: .4byte 0x03005B68
+_081BF0E4: .4byte sTaskWork1
 _081BF0E8: .4byte .Lberry_fix_main_JumpTable
 .Lberry_fix_main_JumpTable: @ jump table
 	.4byte .Lberry_fix_main_Case0 @ case 0

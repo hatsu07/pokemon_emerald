@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start GetSurfBlob_DontSyncAnim
-GetSurfBlob_DontSyncAnim: @ 0x0815557C
+GetSurfBlob_DontSyncAnim:
 	ldrh r1, [r0, #0x2e]
 	movs r0, #0xf0
 	ands r0, r1
@@ -67,7 +67,7 @@ _081555E8: .4byte gSprites
 	thumb_func_end UpdateSurfBlobFieldEffect
 
 	thumb_func_start SynchroniseSurfAnim
-SynchroniseSurfAnim: @ 0x081555EC
+SynchroniseSurfAnim:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -177,7 +177,7 @@ _081556AC:
 	thumb_func_end SynchronizeSurfPosition
 
 	thumb_func_start CreateBobbingEffect
-CreateBobbingEffect: @ 0x081556B8
+CreateBobbingEffect:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -249,7 +249,7 @@ _08155732:
 	thumb_func_end CreateBobbingEffect
 
 	thumb_func_start StartUnderwaterSurfBlobBobbing
-StartUnderwaterSurfBlobBobbing: @ 0x0815573C
+StartUnderwaterSurfBlobBobbing:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -289,7 +289,7 @@ _08155788: .4byte SpriteCB_UnderwaterSurfBlob
 	thumb_func_end StartUnderwaterSurfBlobBobbing
 
 	thumb_func_start SpriteCB_UnderwaterSurfBlob
-SpriteCB_UnderwaterSurfBlob: @ 0x0815578C
+SpriteCB_UnderwaterSurfBlob:
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #0x2e
@@ -327,7 +327,7 @@ _081557C8: .4byte gSprites
 	thumb_func_end SpriteCB_UnderwaterSurfBlob
 
 	thumb_func_start FldEff_Dust
-FldEff_Dust: @ 0x081557CC
+FldEff_Dust:
 	push {r4, lr}
 	ldr r4, _08155830
 	adds r1, r4, #4
@@ -384,7 +384,7 @@ _08155838: .4byte gSprites
 	thumb_func_end FldEff_Dust
 
 	thumb_func_start FldEff_SandPile
-FldEff_SandPile: @ 0x0815583C
+FldEff_SandPile:
 	push {r4, r5, r6, r7, lr}
 	ldr r7, _081558E8
 	ldrb r0, [r7]
@@ -476,7 +476,7 @@ _081558F4: .4byte gSprites
 	thumb_func_end FldEff_SandPile
 
 	thumb_func_start UpdateSandPileFieldEffect
-UpdateSandPileFieldEffect: @ 0x081558F8
+UpdateSandPileFieldEffect:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -581,7 +581,7 @@ _081559C0: .4byte gObjectEvents
 	thumb_func_end UpdateSandPileFieldEffect
 
 	thumb_func_start FldEff_Bubbles
-FldEff_Bubbles: @ 0x081559C4
+FldEff_Bubbles:
 	push {r4, lr}
 	ldr r4, _08155A1C
 	adds r1, r4, #4
@@ -632,7 +632,7 @@ _08155A24: .4byte gSprites
 	thumb_func_end FldEff_Bubbles
 
 	thumb_func_start UpdateBubblesFieldEffect
-UpdateBubblesFieldEffect: @ 0x08155A28
+UpdateBubblesFieldEffect:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -666,7 +666,7 @@ _08155A64: .4byte 0x1004
 	thumb_func_end UpdateBubblesFieldEffect
 
 	thumb_func_start FldEff_BerryTreeGrowthSparkle
-FldEff_BerryTreeGrowthSparkle: @ 0x08155A68
+FldEff_BerryTreeGrowthSparkle:
 	push {r4, lr}
 	ldr r4, _08155AD0
 	adds r1, r4, #4
@@ -725,7 +725,7 @@ _08155AD8: .4byte gSprites
 	thumb_func_end FldEff_BerryTreeGrowthSparkle
 
 	thumb_func_start ShowTreeDisguiseFieldEffect
-ShowTreeDisguiseFieldEffect: @ 0x08155ADC
+ShowTreeDisguiseFieldEffect:
 	push {lr}
 	movs r0, #0x1c
 	movs r1, #0x18
@@ -736,7 +736,7 @@ ShowTreeDisguiseFieldEffect: @ 0x08155ADC
 	thumb_func_end ShowTreeDisguiseFieldEffect
 
 	thumb_func_start ShowMountainDisguiseFieldEffect
-ShowMountainDisguiseFieldEffect: @ 0x08155AEC
+ShowMountainDisguiseFieldEffect:
 	push {lr}
 	movs r0, #0x1d
 	movs r1, #0x19
@@ -747,7 +747,7 @@ ShowMountainDisguiseFieldEffect: @ 0x08155AEC
 	thumb_func_end ShowMountainDisguiseFieldEffect
 
 	thumb_func_start ShowSandDisguiseFieldEffect
-ShowSandDisguiseFieldEffect: @ 0x08155AFC
+ShowSandDisguiseFieldEffect:
 	push {lr}
 	movs r0, #0x24
 	movs r1, #0x1c
@@ -758,7 +758,7 @@ ShowSandDisguiseFieldEffect: @ 0x08155AFC
 	thumb_func_end ShowSandDisguiseFieldEffect
 
 	thumb_func_start ShowDisguiseFieldEffect
-ShowDisguiseFieldEffect: @ 0x08155B0C
+ShowDisguiseFieldEffect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -853,7 +853,7 @@ _08155BC0: .4byte gSprites
 	thumb_func_end ShowDisguiseFieldEffect
 
 	thumb_func_start UpdateDisguiseFieldEffect
-UpdateDisguiseFieldEffect: @ 0x08155BC4
+UpdateDisguiseFieldEffect:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -975,7 +975,7 @@ _08155CB0: .4byte gSprites
 	thumb_func_end UpdateDisguiseFieldEffect
 
 	thumb_func_start StartRevealDisguise
-StartRevealDisguise: @ 0x08155CB4
+StartRevealDisguise:
 	push {lr}
 	adds r1, r0, #0
 	adds r0, #0x21
@@ -999,7 +999,7 @@ _08155CD8: .4byte gSprites
 	thumb_func_end StartRevealDisguise
 
 	thumb_func_start UpdateRevealDisguise
-UpdateRevealDisguise: @ 0x08155CDC
+UpdateRevealDisguise:
 	push {lr}
 	adds r2, r0, #0
 	adds r2, #0x21
@@ -1036,7 +1036,7 @@ _08155D14:
 	thumb_func_end UpdateRevealDisguise
 
 	thumb_func_start FldEff_Sparkle
-FldEff_Sparkle: @ 0x08155D18
+FldEff_Sparkle:
 	push {r4, lr}
 	ldr r4, _08155D80
 	ldr r0, [r4]
@@ -1095,7 +1095,7 @@ _08155D88: .4byte gSprites
 	thumb_func_end FldEff_Sparkle
 
 	thumb_func_start UpdateSparkleFieldEffect
-UpdateSparkleFieldEffect: @ 0x08155D8C
+UpdateSparkleFieldEffect:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0x2e

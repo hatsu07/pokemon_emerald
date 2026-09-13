@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start ClearWallpaperDataBit
-ClearWallpaperDataBit: @ 0x081D9624
+ClearWallpaperDataBit:
 	lsrs r3, r1, #3
 	movs r2, #7
 	ands r2, r1
@@ -21,7 +21,7 @@ ClearWallpaperDataBit: @ 0x081D9624
 	thumb_func_end ClearWallpaperDataBit
 
 	thumb_func_start SetWallpaperDataFromLetter
-SetWallpaperDataFromLetter: @ 0x081D9640
+SetWallpaperDataFromLetter:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -66,7 +66,7 @@ _081D9684:
 	thumb_func_end SetWallpaperDataFromLetter
 
 	thumb_func_start Task_LinkContest_StartCommunicationEm
-Task_LinkContest_StartCommunicationEm: @ 0x081D9690
+Task_LinkContest_StartCommunicationEm:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -85,7 +85,7 @@ Task_LinkContest_StartCommunicationEm: @ 0x081D9690
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081D96B4: .4byte 0x03005B60
+_081D96B4: .4byte gTasks
 _081D96B8: .4byte .LTask_LinkContest_StartCommunicationEm_JumpTable
 .LTask_LinkContest_StartCommunicationEm_JumpTable: @ jump table
 	.4byte _081D96D0 @ case 0
@@ -200,7 +200,7 @@ _081D97BC: .4byte GetLetterTableId
 	thumb_func_end Task_LinkContest_StartCommunicationEm
 
 	thumb_func_start GetLetterTableId
-GetLetterTableId: @ 0x081D97C0
+GetLetterTableId:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

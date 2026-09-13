@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start WallClockVblankCallback
-WallClockVblankCallback: @ 0x081347FC
+WallClockVblankCallback:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -146,7 +146,7 @@ _081348B4:
 	bl LoadPalette
 	b _0813494E
 	.align 2, 0
-_08134930: .4byte 0x040000D4
+_08134930: .4byte REG_DMA3
 _08134934: .4byte 0x81000800
 _08134938: .4byte gWallClock_Gfx
 _0813493C: .4byte gSpecialVar_0x8004
@@ -205,7 +205,7 @@ _081349D0: .4byte gWallclockData_08591C64
 	thumb_func_end LoadWallClockGraphics
 
 	thumb_func_start WallClockInit
-WallClockInit: @ 0x081349D4
+WallClockInit:
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -249,7 +249,7 @@ _08134A38: .4byte WallClockMainCallback
 	thumb_func_end WallClockInit
 
 	thumb_func_start CB2_StartWallClock
-CB2_StartWallClock: @ 0x08134A3C
+CB2_StartWallClock:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -391,7 +391,7 @@ CB2_StartWallClock: @ 0x08134A3C
 _08134B64: .4byte gWallClockStart_Tilemap
 _08134B68: .4byte VRAM + 0x3800
 _08134B6C: .4byte Task_ViewClock1
-_08134B70: .4byte 0x03005B60
+_08134B70: .4byte gTasks
 _08134B74: .4byte gWallclockData_08591C9C
 _08134B78: .4byte gSprites
 _08134B7C: .4byte gWallclockData_08591CB4
@@ -401,7 +401,7 @@ _08134B88: .4byte gText_WallClockConfirm
 	thumb_func_end CB2_StartWallClock
 
 	thumb_func_start CB2_ViewWallClock
-CB2_ViewWallClock: @ 0x08134B8C
+CB2_ViewWallClock:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -437,7 +437,7 @@ CB2_ViewWallClock: @ 0x08134B8C
 _08134BD4: .4byte gWallclockHand_Gfx
 _08134BD8: .4byte VRAM + 0x3800
 _08134BDC: .4byte Task_SetClock1
-_08134BE0: .4byte 0x03005B60
+_08134BE0: .4byte gTasks
 _08134BE4:
 	movs r1, #0x5a
 	mov sl, r1
@@ -559,7 +559,7 @@ _08134CE4: .4byte gText_Cancel4
 	thumb_func_end CB2_ViewWallClock
 
 	thumb_func_start WallClockMainCallback
-WallClockMainCallback: @ 0x08134CE8
+WallClockMainCallback:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -572,7 +572,7 @@ WallClockMainCallback: @ 0x08134CE8
 	thumb_func_end WallClockMainCallback
 
 	thumb_func_start Task_ViewClock1
-Task_ViewClock1: @ 0x08134D04
+Task_ViewClock1:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -594,12 +594,12 @@ _08134D24:
 	bx r0
 	.align 2, 0
 _08134D28: .4byte gPaletteFade
-_08134D2C: .4byte 0x03005B60
+_08134D2C: .4byte gTasks
 _08134D30: .4byte Task_SetClock2
 	thumb_func_end Task_ViewClock1
 
 	thumb_func_start Task_SetClock2
-Task_SetClock2: @ 0x08134D34
+Task_SetClock2:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -622,7 +622,7 @@ Task_SetClock2: @ 0x08134D34
 	strh r0, [r5, #8]
 	b _08134E0A
 	.align 2, 0
-_08134D64: .4byte 0x03005B60
+_08134D64: .4byte gTasks
 _08134D68:
 	movs r2, #0xe
 	ldrsh r1, [r5, r2]
@@ -711,7 +711,7 @@ _08134E0A:
 	thumb_func_end Task_SetClock2
 
 	thumb_func_start Task_SetClock3
-Task_SetClock3: @ 0x08134E10
+Task_SetClock3:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -760,12 +760,12 @@ Task_SetClock3: @ 0x08134E10
 	.align 2, 0
 _08134E74: .4byte gText_IsThisTheCorrectTime
 _08134E78: .4byte gWallclockData_08591C40
-_08134E7C: .4byte 0x03005B60
+_08134E7C: .4byte gTasks
 _08134E80: .4byte Task_SetClock4
 	thumb_func_end Task_SetClock3
 
 	thumb_func_start Task_SetClock4
-Task_SetClock4: @ 0x08134E84
+Task_SetClock4:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -796,7 +796,7 @@ _08134EAA:
 	ldr r0, _08134EC4
 	b _08134EE8
 	.align 2, 0
-_08134EC0: .4byte 0x03005B60
+_08134EC0: .4byte gTasks
 _08134EC4: .4byte Task_SetClock5
 _08134EC8:
 	movs r0, #5
@@ -819,12 +819,12 @@ _08134EEA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134EF0: .4byte 0x03005B60
+_08134EF0: .4byte gTasks
 _08134EF4: .4byte Task_SetClock2
 	thumb_func_end Task_SetClock4
 
 	thumb_func_start Task_SetClock5
-Task_SetClock5: @ 0x08134EF8
+Task_SetClock5:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -853,12 +853,12 @@ Task_SetClock5: @ 0x08134EF8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134F34: .4byte 0x03005B60
+_08134F34: .4byte gTasks
 _08134F38: .4byte Task_SetClock6
 	thumb_func_end Task_SetClock5
 
 	thumb_func_start Task_SetClock6
-Task_SetClock6: @ 0x08134F3C
+Task_SetClock6:
 	push {lr}
 	ldr r0, _08134F5C
 	ldrb r1, [r0, #7]
@@ -879,7 +879,7 @@ _08134F60: .4byte gMain
 	thumb_func_end Task_SetClock6
 
 	thumb_func_start Task_SetClock1
-Task_SetClock1: @ 0x08134F64
+Task_SetClock1:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -901,12 +901,12 @@ _08134F84:
 	bx r0
 	.align 2, 0
 _08134F88: .4byte gPaletteFade
-_08134F8C: .4byte 0x03005B60
+_08134F8C: .4byte gTasks
 _08134F90: .4byte Task_ViewClock2
 	thumb_func_end Task_SetClock1
 
 	thumb_func_start Task_ViewClock2
-Task_ViewClock2: @ 0x08134F94
+Task_ViewClock2:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -931,12 +931,12 @@ _08134FBA:
 	bx r0
 	.align 2, 0
 _08134FC0: .4byte gMain
-_08134FC4: .4byte 0x03005B60
+_08134FC4: .4byte gTasks
 _08134FC8: .4byte Task_ViewClock3
 	thumb_func_end Task_ViewClock2
 
 	thumb_func_start Task_ViewClock3
-Task_ViewClock3: @ 0x08134FCC
+Task_ViewClock3:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -961,7 +961,7 @@ Task_ViewClock3: @ 0x08134FCC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134FFC: .4byte 0x03005B60
+_08134FFC: .4byte gTasks
 _08135000: .4byte Task_ViewClock4
 	thumb_func_end Task_ViewClock3
 
@@ -1063,7 +1063,7 @@ _08135098:
 	thumb_func_end CalcNewMinHandAngle
 
 	thumb_func_start AdvanceClock
-AdvanceClock: @ 0x081350A0
+AdvanceClock:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1089,7 +1089,7 @@ _081350B4:
 	strh r0, [r1, #0xe]
 	b _08135132
 	.align 2, 0
-_081350D0: .4byte 0x03005B60
+_081350D0: .4byte gTasks
 _081350D4:
 	movs r0, #0x3b
 	strh r0, [r1, #0xe]
@@ -1123,7 +1123,7 @@ _081350F4:
 	strh r0, [r1, #0xe]
 	b _08135132
 	.align 2, 0
-_08135110: .4byte 0x03005B60
+_08135110: .4byte gTasks
 _08135114:
 	movs r5, #0
 	strh r5, [r1, #0xe]
@@ -1150,7 +1150,7 @@ _08135132:
 	thumb_func_end AdvanceClock
 
 	thumb_func_start UpdateClockPeriod
-UpdateClockPeriod: @ 0x0813513C
+UpdateClockPeriod:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1168,7 +1168,7 @@ UpdateClockPeriod: @ 0x0813513C
 	beq _08135172
 	b _0813517E
 	.align 2, 0
-_0813515C: .4byte 0x03005B60
+_0813515C: .4byte gTasks
 _08135160:
 	cmp r0, #0xb
 	beq _0813516A
@@ -1246,8 +1246,8 @@ InitClockWithRtc:
 	movs r0, #0
 	b _081351F6
 	.align 2, 0
-_081351EC: .4byte 0x03005B60
-_081351F0: .4byte 0x03005A50
+_081351EC: .4byte gTasks
+_081351F0: .4byte gLocalTime
 _081351F4:
 	movs r0, #1
 _081351F6:
@@ -1334,7 +1334,7 @@ _08135284:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135290: .4byte 0x03005B60
+_08135290: .4byte gTasks
 _08135294: .4byte gWallclockData_08591D1C
 	thumb_func_end SpriteCB_MinuteHand
 
@@ -1414,7 +1414,7 @@ _0813531C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135328: .4byte 0x03005B60
+_08135328: .4byte gTasks
 _0813532C: .4byte gWallclockData_08591D1C
 	thumb_func_end SpriteCB_HourHand
 
@@ -1451,7 +1451,7 @@ _0813535C:
 	adds r0, r1, #1
 	b _0813538E
 	.align 2, 0
-_0813536C: .4byte 0x03005B60
+_0813536C: .4byte gTasks
 _08135370:
 	ldrh r1, [r4, #0x30]
 	adds r0, r1, #0
@@ -1508,7 +1508,7 @@ _081353D0: .4byte 0x00000FFF
 	thumb_func_end SpriteCB_AMIndicator
 
 	thumb_func_start SpriteCB_PMIndicator
-SpriteCB_PMIndicator: @ 0x081353D4
+SpriteCB_PMIndicator:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, _08135410
@@ -1540,7 +1540,7 @@ _08135400:
 	adds r0, r1, #1
 	b _08135432
 	.align 2, 0
-_08135410: .4byte 0x03005B60
+_08135410: .4byte gTasks
 _08135414:
 	ldrh r1, [r4, #0x30]
 	adds r0, r1, #0

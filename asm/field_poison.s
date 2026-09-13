@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start IsMonValidSpecies
-IsMonValidSpecies: @ 0x080F9DF8
+IsMonValidSpecies:
 	push {lr}
 	movs r1, #0x41
 	bl GetMonData
@@ -28,7 +28,7 @@ _080F9E16:
 	thumb_func_end IsMonValidSpecies
 
 	thumb_func_start AllMonsFainted
-AllMonsFainted: @ 0x080F9E1C
+AllMonsFainted:
 	push {r4, r5, lr}
 	ldr r4, _080F9E3C
 	movs r5, #0
@@ -59,7 +59,7 @@ _080F9E4A:
 	thumb_func_end AllMonsFainted
 
 	thumb_func_start FaintFromFieldPoison
-FaintFromFieldPoison: @ 0x080F9E50
+FaintFromFieldPoison:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -95,7 +95,7 @@ _080F9E98: .4byte gStringVar1
 	thumb_func_end FaintFromFieldPoison
 
 	thumb_func_start MonFaintedFromPoison
-MonFaintedFromPoison: @ 0x080F9E9C
+MonFaintedFromPoison:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -133,7 +133,7 @@ _080F9EDE:
 	thumb_func_end MonFaintedFromPoison
 
 	thumb_func_start Task_WhiteOut
-Task_WhiteOut: @ 0x080F9EE4
+Task_WhiteOut:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -152,7 +152,7 @@ Task_WhiteOut: @ 0x080F9EE4
 	beq _080F9F12
 	b _080F9FB2
 	.align 2, 0
-_080F9F08: .4byte 0x03005B68
+_080F9F08: .4byte sTaskWork1
 _080F9F0C:
 	cmp r5, #2
 	beq _080F9F50
@@ -246,7 +246,7 @@ _080F9FB8: .4byte gSpecialVar_Result
 	thumb_func_end Task_WhiteOut
 
 	thumb_func_start ExecuteWhiteOut
-ExecuteWhiteOut: @ 0x080F9FBC
+ExecuteWhiteOut:
 	push {lr}
 	ldr r0, _080F9FD0
 	movs r1, #0x50
@@ -259,7 +259,7 @@ _080F9FD0: .4byte Task_WhiteOut
 	thumb_func_end ExecuteWhiteOut
 
 	thumb_func_start DoPoisonFieldEffect
-DoPoisonFieldEffect: @ 0x080F9FD4
+DoPoisonFieldEffect:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r4, _080FA040
@@ -332,7 +332,7 @@ _080FA04E:
 	thumb_func_end DoPoisonFieldEffect
 
 	thumb_func_start GetMonSizeHash
-GetMonSizeHash: @ 0x080FA058
+GetMonSizeHash:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -411,7 +411,7 @@ GetMonSizeHash: @ 0x080FA058
 	thumb_func_end GetMonSizeHash
 
 	thumb_func_start TranslateBigMonSizeTableIndex
-TranslateBigMonSizeTableIndex: @ 0x080FA0FC
+TranslateBigMonSizeTableIndex:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -442,7 +442,7 @@ _080FA128:
 	thumb_func_end TranslateBigMonSizeTableIndex
 
 	thumb_func_start GetMonSize
-GetMonSize: @ 0x080FA12C
+GetMonSize:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r1, #0
@@ -497,7 +497,7 @@ _080FA19C: .4byte sBigMonSizeTable
 	thumb_func_end GetMonSize
 
 	thumb_func_start FormatMonSizeRecord
-FormatMonSizeRecord: @ 0x080FA1A0
+FormatMonSizeRecord:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -534,7 +534,7 @@ _080FA1EC: .4byte gText_DecimalPoint
 	thumb_func_end FormatMonSizeRecord
 
 	thumb_func_start CompareMonSize
-CompareMonSize: @ 0x080FA1F0
+CompareMonSize:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r1, #0
@@ -606,7 +606,7 @@ _080FA276:
 	thumb_func_end CompareMonSize
 
 	thumb_func_start GetMonSizeRecordInfo
-GetMonSizeRecordInfo: @ 0x080FA280
+GetMonSizeRecordInfo:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -651,11 +651,11 @@ _080FA2DE:
 	bx r0
 	.align 2, 0
 _080FA2E4: .4byte gStringVar2
-_080FA2E8: .4byte 0x03005AF0
+_080FA2E8: .4byte gSaveBlock2Ptr
 	thumb_func_end GetMonSizeRecordInfo
 
 	thumb_func_start InitSeedotSizeRecord
-InitSeedotSizeRecord: @ 0x080FA2EC
+InitSeedotSizeRecord:
 	push {lr}
 	ldr r0, _080FA2FC
 	movs r1, #0x80
@@ -668,7 +668,7 @@ _080FA2FC: .4byte 0x4047
 	thumb_func_end InitSeedotSizeRecord
 
 	thumb_func_start GetSeedotSizeRecordInfo
-GetSeedotSizeRecordInfo: @ 0x080FA300
+GetSeedotSizeRecordInfo:
 	push {lr}
 	ldr r0, _080FA318
 	bl GetVarPointer
@@ -683,7 +683,7 @@ _080FA318: .4byte 0x4047
 	thumb_func_end GetSeedotSizeRecordInfo
 
 	thumb_func_start CompareSeedotSize
-CompareSeedotSize: @ 0x080FA31C
+CompareSeedotSize:
 	push {r4, lr}
 	ldr r0, _080FA33C
 	bl GetVarPointer
@@ -704,7 +704,7 @@ _080FA340: .4byte gSpecialVar_Result
 	thumb_func_end CompareSeedotSize
 
 	thumb_func_start InitLotadSizeRecord
-InitLotadSizeRecord: @ 0x080FA344
+InitLotadSizeRecord:
 	push {lr}
 	ldr r0, _080FA354
 	movs r1, #0x80
@@ -717,7 +717,7 @@ _080FA354: .4byte 0x0000404F
 	thumb_func_end InitLotadSizeRecord
 
 	thumb_func_start GetLotadSizeRecordInfo
-GetLotadSizeRecordInfo: @ 0x080FA358
+GetLotadSizeRecordInfo:
 	push {lr}
 	ldr r0, _080FA36C
 	bl GetVarPointer
@@ -732,7 +732,7 @@ _080FA370: .4byte 0x127
 	thumb_func_end GetLotadSizeRecordInfo
 
 	thumb_func_start CompareLotadSize
-CompareLotadSize: @ 0x080FA374
+CompareLotadSize:
 	push {r4, lr}
 	ldr r0, _080FA394
 	bl GetVarPointer
@@ -753,7 +753,7 @@ _080FA39C: .4byte 0x127
 	thumb_func_end CompareLotadSize
 
 	thumb_func_start GiveGiftRibbonToParty
-GiveGiftRibbonToParty: @ 0x080FA3A0
+GiveGiftRibbonToParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -822,7 +822,7 @@ _080FA41C:
 	bx r0
 	.align 2, 0
 _080FA428: .4byte sGiftRibbonsMonDataIds
-_080FA42C: .4byte 0x03005AEC
+_080FA42C: .4byte gSaveBlock1Ptr
 _080FA430: .4byte 0x000031A8
 _080FA434: .4byte gPlayerParty
 _080FA438: .4byte 0x0000089B

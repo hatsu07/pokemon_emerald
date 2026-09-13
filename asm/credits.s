@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start VBlankCB_Credits
-VBlankCB_Credits: @ 0x081753CC
+VBlankCB_Credits:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -15,7 +15,7 @@ VBlankCB_Credits: @ 0x081753CC
 	thumb_func_end VBlankCB_Credits
 
 	thumb_func_start CB2_Credits
-CB2_Credits: @ 0x081753E0
+CB2_Credits:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -54,14 +54,14 @@ _08175426:
 	.align 2, 0
 _08175434: .4byte gMain
 _08175438: .4byte gHasHallOfFameRecords
-_0817543C: .4byte 0x03005B60
+_0817543C: .4byte gTasks
 _08175440: .4byte sCreditsSavedTaskId
 _08175444: .4byte Task_CreditsMain
 _08175448: .4byte sCreditsUsedSpeedUp
 	thumb_func_end CB2_Credits
 
 	thumb_func_start InitCreditsBgsAndWindows
-InitCreditsBgsAndWindows: @ 0x0817544C
+InitCreditsBgsAndWindows:
 	push {lr}
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
@@ -98,7 +98,7 @@ _081754A4: .4byte gCreditsData_085C7918
 	thumb_func_end InitCreditsBgsAndWindows
 
 	thumb_func_start FreeCreditsBgsAndWindows
-FreeCreditsBgsAndWindows: @ 0x081754A8
+FreeCreditsBgsAndWindows:
 	push {lr}
 	bl FreeAllWindowBuffers
 	movs r0, #0
@@ -112,7 +112,7 @@ _081754BC:
 	thumb_func_end FreeCreditsBgsAndWindows
 
 	thumb_func_start PrintCreditsText
-PrintCreditsText: @ 0x081754C0
+PrintCreditsText:
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -181,7 +181,7 @@ _081754FE:
 	thumb_func_end PrintCreditsText
 
 	thumb_func_start CB2_StartCreditsSequence
-CB2_StartCreditsSequence: @ 0x0817553C
+CB2_StartCreditsSequence:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	bl ResetGpuAndVram
@@ -283,7 +283,7 @@ _08175582:
 	.align 2, 0
 _08175620: .4byte EWRAM_START
 _08175624: .4byte Task_WaitPaletteFade
-_08175628: .4byte 0x03005B60
+_08175628: .4byte gTasks
 _0817562C: .4byte 0x0000FFFC
 _08175630: .4byte Task_UpdatePage
 _08175634: .4byte VBlankCB_Credits
@@ -295,7 +295,7 @@ _08175648: .4byte sCreditsSavedTaskId
 	thumb_func_end CB2_StartCreditsSequence
 
 	thumb_func_start Task_WaitPaletteFade
-Task_WaitPaletteFade: @ 0x0817564C
+Task_WaitPaletteFade:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -317,12 +317,12 @@ _0817566C:
 	bx r0
 	.align 2, 0
 _08175670: .4byte gPaletteFade
-_08175674: .4byte 0x03005B60
+_08175674: .4byte gTasks
 _08175678: .4byte Task_CreditsMain
 	thumb_func_end Task_WaitPaletteFade
 
 	thumb_func_start Task_CreditsMain
-Task_CreditsMain: @ 0x0817567C
+Task_CreditsMain:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -350,7 +350,7 @@ Task_CreditsMain: @ 0x0817567C
 	ldr r0, _081756B4
 	b _08175702
 	.align 2, 0
-_081756B0: .4byte 0x03005B60
+_081756B0: .4byte gTasks
 _081756B4: .4byte Task_CreditsTheEnd1
 _081756B8:
 	ldr r0, _081756E0
@@ -427,7 +427,7 @@ _0817573E:
 	bx r0
 	.align 2, 0
 _08175744: .4byte gPaletteFade
-_08175748: .4byte 0x03005B60
+_08175748: .4byte gTasks
 _0817574C: .4byte Task_SetBikeScene
 	thumb_func_end Task_ReadyBikeScene
 
@@ -470,13 +470,13 @@ _08175798:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081757A0: .4byte 0x03005B60
+_081757A0: .4byte gTasks
 _081757A4: .4byte VBlankCB_Credits
 _081757A8: .4byte Task_WaitPaletteFade
 	thumb_func_end Task_SetBikeScene
 
 	thumb_func_start Task_ReadyShowMons
-Task_ReadyShowMons: @ 0x081757AC
+Task_ReadyShowMons:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -504,12 +504,12 @@ _081757DA:
 	bx r0
 	.align 2, 0
 _081757E0: .4byte gPaletteFade
-_081757E4: .4byte 0x03005B60
+_081757E4: .4byte gTasks
 _081757E8: .4byte Task_LoadShowMons
 	thumb_func_end Task_ReadyShowMons
 
 	thumb_func_start Task_LoadShowMons
-Task_LoadShowMons: @ 0x081757EC
+Task_LoadShowMons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -609,7 +609,7 @@ _08175876:
 	b _08175982
 	.align 2, 0
 _081758B8: .4byte gMain
-_081758BC: .4byte 0x030030BC
+_081758BC: .4byte gReservedSpritePaletteCount
 _081758C0: .4byte gBirchBagGrass_Gfx
 _081758C4: .4byte gBirchGrassTilemap
 _081758C8: .4byte VRAM + 0x3800
@@ -698,14 +698,14 @@ _08175982:
 	bx r0
 	.align 2, 0
 _08175990: .4byte Task_ShowMons
-_08175994: .4byte 0x03005B60
+_08175994: .4byte gTasks
 _08175998: .4byte 0x703
 _0817599C: .4byte gIntroCredits_MovingSceneryState
 _081759A0: .4byte Task_WaitPaletteFade
 	thumb_func_end Task_LoadShowMons
 
 	thumb_func_start Task_CreditsTheEnd1
-Task_CreditsTheEnd1: @ 0x081759A4
+Task_CreditsTheEnd1:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -724,7 +724,7 @@ Task_CreditsTheEnd1: @ 0x081759A4
 	strh r0, [r4, #0x20]
 	b _081759E0
 	.align 2, 0
-_081759C8: .4byte 0x03005B60
+_081759C8: .4byte gTasks
 _081759CC:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -745,7 +745,7 @@ _081759E8: .4byte Task_CreditsTheEnd2
 	thumb_func_end Task_CreditsTheEnd1
 
 	thumb_func_start Task_CreditsTheEnd2
-Task_CreditsTheEnd2: @ 0x081759EC
+Task_CreditsTheEnd2:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -770,12 +770,12 @@ _08175A12:
 	bx r0
 	.align 2, 0
 _08175A18: .4byte gPaletteFade
-_08175A1C: .4byte 0x03005B60
+_08175A1C: .4byte gTasks
 _08175A20: .4byte Task_CreditsTheEnd3
 	thumb_func_end Task_CreditsTheEnd2
 
 	thumb_func_start Task_CreditsTheEnd3
-Task_CreditsTheEnd3: @ 0x08175A24
+Task_CreditsTheEnd3:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -823,12 +823,12 @@ Task_CreditsTheEnd3: @ 0x08175A24
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175A94: .4byte 0x03005B60
+_08175A94: .4byte gTasks
 _08175A98: .4byte Task_CreditsTheEnd4
 	thumb_func_end Task_CreditsTheEnd3
 
 	thumb_func_start Task_CreditsTheEnd4
-Task_CreditsTheEnd4: @ 0x08175A9C
+Task_CreditsTheEnd4:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -847,7 +847,7 @@ Task_CreditsTheEnd4: @ 0x08175A9C
 	strh r0, [r4, #8]
 	b _08175AD8
 	.align 2, 0
-_08175AC0: .4byte 0x03005B60
+_08175AC0: .4byte gTasks
 _08175AC4:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -868,7 +868,7 @@ _08175AE0: .4byte Task_CreditsTheEnd5
 	thumb_func_end Task_CreditsTheEnd4
 
 	thumb_func_start Task_CreditsTheEnd5
-Task_CreditsTheEnd5: @ 0x08175AE4
+Task_CreditsTheEnd5:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -909,12 +909,12 @@ _08175B2A:
 	bx r0
 	.align 2, 0
 _08175B34: .4byte gPaletteFade
-_08175B38: .4byte 0x03005B60
+_08175B38: .4byte gTasks
 _08175B3C: .4byte Task_CreditsTheEnd6
 	thumb_func_end Task_CreditsTheEnd5
 
 	thumb_func_start Task_CreditsTheEnd6
-Task_CreditsTheEnd6: @ 0x08175B40
+Task_CreditsTheEnd6:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -954,7 +954,7 @@ _08175B6E:
 	b _08175BC4
 	.align 2, 0
 _08175B8C: .4byte gPaletteFade
-_08175B90: .4byte 0x03005B60
+_08175B90: .4byte gTasks
 _08175B94: .4byte gMain
 _08175B98: .4byte 0x0000FFFF
 _08175B9C: .4byte Task_CreditsSoftReset
@@ -988,7 +988,7 @@ _08175BD0: .4byte 0x00001AB8
 	thumb_func_end Task_CreditsTheEnd6
 
 	thumb_func_start Task_CreditsSoftReset
-Task_CreditsSoftReset: @ 0x08175BD4
+Task_CreditsSoftReset:
 	push {lr}
 	ldr r0, _08175BEC
 	ldrb r1, [r0, #7]
@@ -1006,7 +1006,7 @@ _08175BEC: .4byte gPaletteFade
 	thumb_func_end Task_CreditsSoftReset
 
 	thumb_func_start ResetGpuAndVram
-ResetGpuAndVram: @ 0x08175BF0
+ResetGpuAndVram:
 	push {lr}
 	sub sp, #8
 	movs r0, #0
@@ -1079,7 +1079,7 @@ ResetGpuAndVram: @ 0x08175BF0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175C98: .4byte 0x040000D4
+_08175C98: .4byte REG_DMA3
 _08175C9C: .4byte 0x8100C000
 _08175CA0: .4byte 0x85000100
 _08175CA4: .4byte PLTT + 0x2
@@ -1087,7 +1087,7 @@ _08175CA8: .4byte 0x810001FF
 	thumb_func_end ResetGpuAndVram
 
 	thumb_func_start Task_UpdatePage
-Task_UpdatePage: @ 0x08175CAC
+Task_UpdatePage:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1110,7 +1110,7 @@ Task_UpdatePage: @ 0x08175CAC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08175CD8: .4byte 0x03005B60
+_08175CD8: .4byte gTasks
 _08175CDC: .4byte .LTask_UpdatePage_JumpTable
 .LTask_UpdatePage_JumpTable: @ jump table
 	.4byte .LTask_UpdatePage_Case0_6_7_8_9 @ case 0
@@ -1241,7 +1241,7 @@ _08175D8A:
 	.align 2, 0
 _08175DE8: .4byte Task_CreditsMain
 _08175DEC: .4byte sCreditsPages
-_08175DF0: .4byte 0x03005B60
+_08175DF0: .4byte gTasks
 _08175DF4: .4byte 0x0000328D
 _08175DF8:
 	movs r0, #0xc0
@@ -1359,7 +1359,7 @@ _08175EA4: .4byte 0x1967
 	b _08175F0A
 	.align 2, 0
 _08175ED4: .4byte gPaletteFade
-_08175ED8: .4byte 0x03005B60
+_08175ED8: .4byte gTasks
 .LTask_UpdatePage_Case10:
 	lsls r0, r6, #2
 	adds r0, r0, r6
@@ -1393,7 +1393,7 @@ _08175F18: .4byte sCreditsData
 	thumb_func_end Task_UpdatePage
 
 	thumb_func_start CheckChangeScene
-CheckChangeScene: @ 0x08175F1C
+CheckChangeScene:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1532,7 +1532,7 @@ _08176006:
 	movs r0, #0
 	b _0817601E
 	.align 2, 0
-_08176018: .4byte 0x03005B60
+_08176018: .4byte gTasks
 _0817601C:
 	movs r0, #1
 _0817601E:
@@ -1567,7 +1567,7 @@ _08176046:
 	beq _0817613C
 	b _08176150
 	.align 2, 0
-_08176050: .4byte 0x03005B60
+_08176050: .4byte gTasks
 _08176054:
 	ldr r0, _08176068
 	ldrb r1, [r0, #7]
@@ -1678,7 +1678,7 @@ _0817610A:
 	.align 2, 0
 _08176130: .4byte gSprites
 _08176134: .4byte sCreditsData
-_08176138: .4byte 0x03005B60
+_08176138: .4byte gTasks
 _0817613C:
 	ldrh r1, [r2, #0xe]
 	movs r3, #0xe
@@ -1702,7 +1702,7 @@ _08176150:
 	thumb_func_end Task_ShowMons
 
 	thumb_func_start Task_BikeScene
-Task_BikeScene: @ 0x0817615C
+Task_BikeScene:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1724,7 +1724,7 @@ _08176178:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08176184: .4byte 0x03005B60
+_08176184: .4byte gTasks
 _08176188: .4byte .LTask_BikeScene_JumpTable
 .LTask_BikeScene_JumpTable: @ jump table
 	.4byte .LTask_BikeScene_Case0 @ case 0
@@ -2026,7 +2026,7 @@ _08176422:
 	thumb_func_end Task_BikeScene
 
 	thumb_func_start Task_CycleSceneryPalette
-Task_CycleSceneryPalette: @ 0x0817642C
+Task_CycleSceneryPalette:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2045,7 +2045,7 @@ Task_CycleSceneryPalette: @ 0x0817642C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08176450: .4byte 0x03005B60
+_08176450: .4byte gTasks
 _08176454: .4byte .LTask_CycleSceneryPalette_JumpTable
 .LTask_CycleSceneryPalette_JumpTable: @ jump table
 	.4byte .LTask_CycleSceneryPalette_Case0_1 @ case 0
@@ -2180,7 +2180,7 @@ _081764A8: .4byte .LSetBikeScene_JumpTable
 	b _08176810
 	.align 2, 0
 _08176560: .4byte gSprites
-_08176564: .4byte 0x03005B60
+_08176564: .4byte gTasks
 .LSetBikeScene_Case1:
 	ldr r5, _0817660C
 	ldr r0, _08176610
@@ -2265,7 +2265,7 @@ _08176564: .4byte 0x03005B60
 	b _08176810
 	.align 2, 0
 _0817660C: .4byte gSprites
-_08176610: .4byte 0x03005B60
+_08176610: .4byte gTasks
 .LSetBikeScene_Case2:
 	ldr r5, _081766B8
 	ldr r0, _081766BC
@@ -2351,7 +2351,7 @@ _08176610: .4byte 0x03005B60
 	b _08176810
 	.align 2, 0
 _081766B8: .4byte gSprites
-_081766BC: .4byte 0x03005B60
+_081766BC: .4byte gTasks
 .LSetBikeScene_Case3:
 	ldr r5, _08176764
 	ldr r0, _08176768
@@ -2436,7 +2436,7 @@ _081766BC: .4byte 0x03005B60
 	b _08176810
 	.align 2, 0
 _08176764: .4byte gSprites
-_08176768: .4byte 0x03005B60
+_08176768: .4byte gTasks
 _0817676C: .4byte 0x0000FFE0
 .LSetBikeScene_Case4:
 	ldr r5, _081768A8
@@ -2596,13 +2596,13 @@ _0817681C:
 	bx r0
 	.align 2, 0
 _081768A8: .4byte gSprites
-_081768AC: .4byte 0x03005B60
+_081768AC: .4byte gTasks
 _081768B0: .4byte Task_CycleSceneryPalette
 _081768B4: .4byte Task_BikeScene
 	thumb_func_end SetBikeScene
 
 	thumb_func_start LoadBikeScene
-LoadBikeScene: @ 0x081768B8
+LoadBikeScene:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2717,12 +2717,12 @@ _0817695C:
 	bl intro_create_may_sprite
 	b _08176A34
 	.align 2, 0
-_081769BC: .4byte 0x03005AF0
+_081769BC: .4byte gSaveBlock2Ptr
 _081769C0: .4byte gCreditsBrendanBikeFullSpriteSheet
 _081769C4: .4byte gCreditsMayBikeReducedSpriteSheet
 _081769C8: .4byte gCreditsBicycleSpriteSheet
 _081769CC: .4byte gCreditsBikeRideSpritePalettes
-_081769D0: .4byte 0x03005B60
+_081769D0: .4byte gTasks
 _081769D4: .4byte gSprites
 _081769D8: .4byte Credits_SpriteCB_Player
 _081769DC: .4byte gCreditsData_085C797C
@@ -2789,7 +2789,7 @@ _08176A5C: .4byte gCreditsMayBikeFullSpriteSheet
 _08176A60: .4byte gCreditsBrendanBikeReducedSpriteSheet
 _08176A64: .4byte gCreditsBicycleSpriteSheet
 _08176A68: .4byte gCreditsBikeRideSpritePalettes
-_08176A6C: .4byte 0x03005B60
+_08176A6C: .4byte gTasks
 _08176A70: .4byte gSprites
 _08176A74: .4byte Credits_SpriteCB_Player
 _08176A78: .4byte gCreditsData_085C797C
@@ -2816,7 +2816,7 @@ _08176AA0:
 	thumb_func_end LoadBikeScene
 
 	thumb_func_start ResetCreditsTasks
-ResetCreditsTasks: @ 0x08176AA8
+ResetCreditsTasks:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2876,12 +2876,12 @@ _08176B10:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08176B1C: .4byte 0x03005B60
+_08176B1C: .4byte gTasks
 _08176B20: .4byte gIntroCredits_MovingSceneryState
 	thumb_func_end ResetCreditsTasks
 
 	thumb_func_start LoadTheEndScreen
-LoadTheEndScreen: @ 0x08176B24
+LoadTheEndScreen:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	adds r4, r2, #0
@@ -2986,14 +2986,14 @@ _08176BCC:
 _08176BE8: .4byte sCreditsCopyrightEnd_Gfx
 _08176BEC: .4byte gIntroCopyright_Pal
 _08176BF0: .4byte 0x000003FF
-_08176BF4: .4byte 0x060001C8
+_08176BF4: .4byte VRAM + 0x1C8
 _08176BF8: .4byte VRAM + 0x248
-_08176BFC: .4byte 0x060002C8
+_08176BFC: .4byte VRAM + 0x2C8
 _08176C00: .4byte VRAM + 0x348
 	thumb_func_end LoadTheEndScreen
 
 	thumb_func_start GetLetterMapTile
-GetLetterMapTile: @ 0x08176C04
+GetLetterMapTile:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3035,7 +3035,7 @@ _08176C42:
 	thumb_func_end GetLetterMapTile
 
 	thumb_func_start DrawLetterMapTiles
-DrawLetterMapTiles: @ 0x08176C48
+DrawLetterMapTiles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3106,7 +3106,7 @@ _08176C88:
 	thumb_func_end DrawLetterMapTiles
 
 	thumb_func_start DrawTheEnd
-DrawTheEnd: @ 0x08176CCC
+DrawTheEnd:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x10
@@ -3183,7 +3183,7 @@ _08176D70: .4byte gCreditsData_085C6CA4
 	thumb_func_end DrawTheEnd
 
 	thumb_func_start Credits_SpriteCB_Player
-Credits_SpriteCB_Player: @ 0x08176D74
+Credits_SpriteCB_Player:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08176D8C
@@ -3268,7 +3268,7 @@ _08176E14:
 	thumb_func_end Credits_SpriteCB_Player
 
 	thumb_func_start SpriteCB_Rival
-SpriteCB_Rival: @ 0x08176E1C
+SpriteCB_Rival:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08176E34
@@ -3371,7 +3371,7 @@ _08176ED4:
 	thumb_func_end SpriteCB_Rival
 
 	thumb_func_start SpriteCB_CreditsMon
-SpriteCB_CreditsMon: @ 0x08176EDC
+SpriteCB_CreditsMon:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -3605,7 +3605,7 @@ _081770A8:
 	thumb_func_end SpriteCB_CreditsMon
 
 	thumb_func_start CreateCreditsMonSprite
-CreateCreditsMonSprite: @ 0x081770B0
+CreateCreditsMonSprite:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r3, #0
 	lsls r0, r0, #0x10

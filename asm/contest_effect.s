@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AreMovesContestCombo
-AreMovesContestCombo: @ 0x080E4BF0
+AreMovesContestCombo:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x10
@@ -61,13 +61,13 @@ _080E4C4E:
 	thumb_func_end AreMovesContestCombo
 
 	thumb_func_start ContestEffect_HighlyAppealing
-ContestEffect_HighlyAppealing: @ 0x080E4C58
+ContestEffect_HighlyAppealing:
 	bx lr
 	.align 2, 0
 	thumb_func_end ContestEffect_HighlyAppealing
 
 	thumb_func_start ContestEffect_UserMoreEasilyStartled
-ContestEffect_UserMoreEasilyStartled: @ 0x080E4C5C
+ContestEffect_UserMoreEasilyStartled:
 	push {lr}
 	ldr r3, _080E4C88
 	ldr r1, [r3]
@@ -94,7 +94,7 @@ _080E4C88: .4byte gContestResources
 	thumb_func_end ContestEffect_UserMoreEasilyStartled
 
 	thumb_func_start ContestEffect_GreatAppealButNoMoreMoves
-ContestEffect_GreatAppealButNoMoreMoves: @ 0x080E4C8C
+ContestEffect_GreatAppealButNoMoreMoves:
 	push {lr}
 	ldr r3, _080E4CB8
 	ldr r1, [r3]
@@ -121,7 +121,7 @@ _080E4CB8: .4byte gContestResources
 	thumb_func_end ContestEffect_GreatAppealButNoMoreMoves
 
 	thumb_func_start ContestEffect_RepetitionNotBoring
-ContestEffect_RepetitionNotBoring: @ 0x080E4CBC
+ContestEffect_RepetitionNotBoring:
 	ldr r3, _080E4D0C
 	ldr r1, [r3]
 	ldr r0, [r1, #8]
@@ -167,7 +167,7 @@ _080E4D0C: .4byte gContestResources
 	thumb_func_end ContestEffect_RepetitionNotBoring
 
 	thumb_func_start ContestEffect_AvoidStartleOnce
-ContestEffect_AvoidStartleOnce: @ 0x080E4D10
+ContestEffect_AvoidStartleOnce:
 	push {lr}
 	ldr r3, _080E4D38
 	ldr r1, [r3]
@@ -192,7 +192,7 @@ _080E4D38: .4byte gContestResources
 	thumb_func_end ContestEffect_AvoidStartleOnce
 
 	thumb_func_start ContestEffect_AvoidStartle
-ContestEffect_AvoidStartle: @ 0x080E4D3C
+ContestEffect_AvoidStartle:
 	push {lr}
 	ldr r3, _080E4D68
 	ldr r1, [r3]
@@ -219,7 +219,7 @@ _080E4D68: .4byte gContestResources
 	thumb_func_end ContestEffect_AvoidStartle
 
 	thumb_func_start ContestEffect_AvoidStartleSlightly
-ContestEffect_AvoidStartleSlightly: @ 0x080E4D6C
+ContestEffect_AvoidStartleSlightly:
 	push {lr}
 	ldr r3, _080E4D94
 	ldr r1, [r3]
@@ -244,7 +244,7 @@ _080E4D94: .4byte gContestResources
 	thumb_func_end ContestEffect_AvoidStartleSlightly
 
 	thumb_func_start ContestEffect_UserLessEasilyStartled
-ContestEffect_UserLessEasilyStartled: @ 0x080E4D98
+ContestEffect_UserLessEasilyStartled:
 	push {lr}
 	ldr r3, _080E4DC4
 	ldr r1, [r3]
@@ -271,7 +271,7 @@ _080E4DC4: .4byte gContestResources
 	thumb_func_end ContestEffect_UserLessEasilyStartled
 
 	thumb_func_start ContestEffect_StartleFrontMon
-ContestEffect_StartleFrontMon: @ 0x080E4DC8
+ContestEffect_StartleFrontMon:
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r5, _080E4E3C
@@ -336,7 +336,7 @@ _080E4E3C: .4byte gContestResources
 	thumb_func_end ContestEffect_StartleFrontMon
 
 	thumb_func_start ContestEffect_StartlePrevMons
-ContestEffect_StartlePrevMons: @ 0x080E4E40
+ContestEffect_StartlePrevMons:
 	push {r4, r5, r6, lr}
 	movs r1, #0
 	ldr r2, _080E4EB8
@@ -402,7 +402,7 @@ _080E4EB8: .4byte gContestResources
 	thumb_func_end ContestEffect_StartlePrevMons
 
 	thumb_func_start ContestEffect_StartlePrevMon2
-ContestEffect_StartlePrevMon2: @ 0x080E4EBC
+ContestEffect_StartlePrevMon2:
 	push {lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -431,7 +431,7 @@ _080E4EF0: .4byte gContestResources
 	thumb_func_end ContestEffect_StartlePrevMon2
 
 	thumb_func_start ContestEffect_StartlePrevMons2
-ContestEffect_StartlePrevMons2: @ 0x080E4EF4
+ContestEffect_StartlePrevMons2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -525,7 +525,7 @@ _080E4FA4: .4byte gContestResources
 	thumb_func_end ContestEffect_StartlePrevMons2
 
 	thumb_func_start ContestEffect_ShiftJudgeAttention
-ContestEffect_ShiftJudgeAttention: @ 0x080E4FA8
+ContestEffect_ShiftJudgeAttention:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -625,7 +625,7 @@ _080E5064: .4byte gContestResources
 	thumb_func_end ContestEffect_ShiftJudgeAttention
 
 	thumb_func_start ContestEffect_StartleMonWithJudgesAttention
-ContestEffect_StartleMonWithJudgesAttention: @ 0x080E5068
+ContestEffect_StartleMonWithJudgesAttention:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -717,7 +717,7 @@ _080E5110: .4byte gContestResources
 	thumb_func_end ContestEffect_StartleMonWithJudgesAttention
 
 	thumb_func_start ContestEffect_JamsOthersButMissOneTurn
-ContestEffect_JamsOthersButMissOneTurn: @ 0x080E5114
+ContestEffect_JamsOthersButMissOneTurn:
 	push {r4, lr}
 	ldr r4, _080E5148
 	ldr r1, [r4]
@@ -746,7 +746,7 @@ _080E5148: .4byte gContestResources
 	thumb_func_end ContestEffect_JamsOthersButMissOneTurn
 
 	thumb_func_start ContestEffect_StartleMonsSameTypeAppeal
-ContestEffect_StartleMonsSameTypeAppeal: @ 0x080E514C
+ContestEffect_StartleMonsSameTypeAppeal:
 	push {r4, lr}
 	ldr r4, _080E5184
 	ldr r1, [r4]
@@ -779,7 +779,7 @@ _080E5188: .4byte gContestMoves
 	thumb_func_end ContestEffect_StartleMonsSameTypeAppeal
 
 	thumb_func_start ContestEffect_StartleMonsCoolAppeal
-ContestEffect_StartleMonsCoolAppeal: @ 0x080E518C
+ContestEffect_StartleMonsCoolAppeal:
 	push {lr}
 	movs r0, #0
 	bl JamByMoveCategory
@@ -796,7 +796,7 @@ _080E51A8: .4byte gContestResources
 	thumb_func_end ContestEffect_StartleMonsCoolAppeal
 
 	thumb_func_start ContestEffect_StartleMonsBeautyAppeal
-ContestEffect_StartleMonsBeautyAppeal: @ 0x080E51AC
+ContestEffect_StartleMonsBeautyAppeal:
 	push {lr}
 	movs r0, #1
 	bl JamByMoveCategory
@@ -813,7 +813,7 @@ _080E51C8: .4byte gContestResources
 	thumb_func_end ContestEffect_StartleMonsBeautyAppeal
 
 	thumb_func_start ContestEffect_StartleMonsCuteAppeal
-ContestEffect_StartleMonsCuteAppeal: @ 0x080E51CC
+ContestEffect_StartleMonsCuteAppeal:
 	push {lr}
 	movs r0, #2
 	bl JamByMoveCategory
@@ -830,7 +830,7 @@ _080E51E8: .4byte gContestResources
 	thumb_func_end ContestEffect_StartleMonsCuteAppeal
 
 	thumb_func_start ContestEffect_StartleMonsSmartAppeal
-ContestEffect_StartleMonsSmartAppeal: @ 0x080E51EC
+ContestEffect_StartleMonsSmartAppeal:
 	push {lr}
 	movs r0, #3
 	bl JamByMoveCategory
@@ -847,7 +847,7 @@ _080E5208: .4byte gContestResources
 	thumb_func_end ContestEffect_StartleMonsSmartAppeal
 
 	thumb_func_start ContestEffect_StartleMonsToughAppeal
-ContestEffect_StartleMonsToughAppeal: @ 0x080E520C
+ContestEffect_StartleMonsToughAppeal:
 	push {lr}
 	movs r0, #4
 	bl JamByMoveCategory
@@ -864,7 +864,7 @@ _080E5228: .4byte gContestResources
 	thumb_func_end ContestEffect_StartleMonsToughAppeal
 
 	thumb_func_start ContestEffect_MakeFollowingMonNervous
-ContestEffect_MakeFollowingMonNervous: @ 0x080E522C
+ContestEffect_MakeFollowingMonNervous:
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	ldr r2, _080E5278
@@ -934,7 +934,7 @@ _080E52A8:
 	thumb_func_end ContestEffect_MakeFollowingMonNervous
 
 	thumb_func_start ContestEffect_MakeFollowingMonsNervous
-ContestEffect_MakeFollowingMonsNervous: @ 0x080E52B0
+ContestEffect_MakeFollowingMonsNervous:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1196,7 +1196,7 @@ _080E54AC: .4byte gContestResources
 	thumb_func_end ContestEffect_MakeFollowingMonsNervous
 
 	thumb_func_start ContestEffect_WorsenConditionOfPrevMons
-ContestEffect_WorsenConditionOfPrevMons: @ 0x080E54B0
+ContestEffect_WorsenConditionOfPrevMons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1283,7 +1283,7 @@ _080E5554: .4byte gContestResources
 	thumb_func_end ContestEffect_WorsenConditionOfPrevMons
 
 	thumb_func_start ContestEffect_BadlyStartlesMonsInGoodCondition
-ContestEffect_BadlyStartlesMonsInGoodCondition: @ 0x080E5558
+ContestEffect_BadlyStartlesMonsInGoodCondition:
 	push {r4, r5, r6, r7, lr}
 	movs r7, #0
 	movs r4, #0
@@ -1355,7 +1355,7 @@ _080E55DC: .4byte gContestResources
 	thumb_func_end ContestEffect_BadlyStartlesMonsInGoodCondition
 
 	thumb_func_start ContestEffect_BetterIfFirst
-ContestEffect_BetterIfFirst: @ 0x080E55E0
+ContestEffect_BetterIfFirst:
 	push {r4, lr}
 	ldr r1, _080E5628
 	ldr r0, _080E562C
@@ -1400,7 +1400,7 @@ _080E5634: .4byte gContestMoves
 	thumb_func_end ContestEffect_BetterIfFirst
 
 	thumb_func_start ContestEffect_BetterIfLast
-ContestEffect_BetterIfLast: @ 0x080E5638
+ContestEffect_BetterIfLast:
 	push {r4, lr}
 	ldr r1, _080E5680
 	ldr r0, _080E5684
@@ -1445,7 +1445,7 @@ _080E568C: .4byte gContestMoves
 	thumb_func_end ContestEffect_BetterIfLast
 
 	thumb_func_start ContestEffect_AppealAsGoodAsPrevOnes
-ContestEffect_AppealAsGoodAsPrevOnes: @ 0x080E5690
+ContestEffect_AppealAsGoodAsPrevOnes:
 	push {r4, r5, r6, r7, lr}
 	movs r1, #0
 	movs r5, #0
@@ -1538,7 +1538,7 @@ _080E573C: .4byte gContestResources
 	thumb_func_end ContestEffect_AppealAsGoodAsPrevOnes
 
 	thumb_func_start ContestEffect_AppealAsGoodAsPrevOne
-ContestEffect_AppealAsGoodAsPrevOne: @ 0x080E5740
+ContestEffect_AppealAsGoodAsPrevOne:
 	push {r4, r5, r6, r7, lr}
 	movs r6, #0
 	ldr r0, _080E579C
@@ -1609,7 +1609,7 @@ _080E57BA:
 	thumb_func_end ContestEffect_AppealAsGoodAsPrevOne
 
 	thumb_func_start ContestEffect_BetterWhenLater
-ContestEffect_BetterWhenLater: @ 0x080E57C0
+ContestEffect_BetterWhenLater:
 	push {r4, r5, lr}
 	ldr r1, _080E57E4
 	ldr r3, [r1]
@@ -1680,7 +1680,7 @@ _080E583C:
 	thumb_func_end ContestEffect_BetterWhenLater
 
 	thumb_func_start ContestEffect_QualityDependsOnTiming
-ContestEffect_QualityDependsOnTiming: @ 0x080E5844
+ContestEffect_QualityDependsOnTiming:
 	push {r4, lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -1768,7 +1768,7 @@ _080E58F4: .4byte gContestResources
 	thumb_func_end ContestEffect_QualityDependsOnTiming
 
 	thumb_func_start ContestEffect_BetterIfSameType
-ContestEffect_BetterIfSameType: @ 0x080E58F8
+ContestEffect_BetterIfSameType:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1894,7 +1894,7 @@ _080E59E4: .4byte gContestEffects
 	thumb_func_end ContestEffect_BetterIfSameType
 
 	thumb_func_start ContestEffect_BetterIfDiffType
-ContestEffect_BetterIfDiffType: @ 0x080E59E8
+ContestEffect_BetterIfDiffType:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1983,7 +1983,7 @@ _080E5A88:
 	thumb_func_end ContestEffect_BetterIfDiffType
 
 	thumb_func_start ContestEffect_AffectedByPrevAppeal
-ContestEffect_AffectedByPrevAppeal: @ 0x080E5A94
+ContestEffect_AffectedByPrevAppeal:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080E5AEC
 	ldr r0, [r0]
@@ -2050,7 +2050,7 @@ _080E5B0A:
 	thumb_func_end ContestEffect_AffectedByPrevAppeal
 
 	thumb_func_start ContestEffect_ImproveConditionPreventNervousness
-ContestEffect_ImproveConditionPreventNervousness: @ 0x080E5B10
+ContestEffect_ImproveConditionPreventNervousness:
 	push {r4, lr}
 	ldr r4, _080E5B60
 	ldr r1, [r4]
@@ -2104,7 +2104,7 @@ _080E5B6C:
 	thumb_func_end ContestEffect_ImproveConditionPreventNervousness
 
 	thumb_func_start ContestEffect_BetterWithGoodCondition
-ContestEffect_BetterWithGoodCondition: @ 0x080E5B74
+ContestEffect_BetterWithGoodCondition:
 	push {lr}
 	ldr r3, _080E5BB4
 	ldr r1, [r3]
@@ -2148,7 +2148,7 @@ _080E5BC0:
 	thumb_func_end ContestEffect_BetterWithGoodCondition
 
 	thumb_func_start ContestEffect_NextAppealEarlier
-ContestEffect_NextAppealEarlier: @ 0x080E5BC4
+ContestEffect_NextAppealEarlier:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r0, _080E5C4C
@@ -2315,7 +2315,7 @@ _080E5CF4:
 	thumb_func_end ContestEffect_NextAppealEarlier
 
 	thumb_func_start ContestEffect_NextAppealLater
-ContestEffect_NextAppealLater: @ 0x080E5CFC
+ContestEffect_NextAppealLater:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2489,13 +2489,13 @@ _080E5E34:
 	thumb_func_end ContestEffect_NextAppealLater
 
 	thumb_func_start ContestEffect_MakeScramblingTurnOrderEasier
-ContestEffect_MakeScramblingTurnOrderEasier: @ 0x080E5E40
+ContestEffect_MakeScramblingTurnOrderEasier:
 	bx lr
 	.align 2, 0
 	thumb_func_end ContestEffect_MakeScramblingTurnOrderEasier
 
 	thumb_func_start ContestEffect_ScrambleNextTurnOrder
-ContestEffect_ScrambleNextTurnOrder: @ 0x080E5E44
+ContestEffect_ScrambleNextTurnOrder:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	ldr r0, _080E5EC0
@@ -2639,7 +2639,7 @@ _080E5F50: .4byte gContestResources
 	thumb_func_end ContestEffect_ScrambleNextTurnOrder
 
 	thumb_func_start ContestEffect_ExciteAudienceInAnyContest
-ContestEffect_ExciteAudienceInAnyContest: @ 0x080E5F54
+ContestEffect_ExciteAudienceInAnyContest:
 	push {lr}
 	ldr r3, _080E5F8C
 	ldr r0, _080E5F90
@@ -2675,7 +2675,7 @@ _080E5F94: .4byte gSpecialVar_ContestCategory
 	thumb_func_end ContestEffect_ExciteAudienceInAnyContest
 
 	thumb_func_start ContestEffect_BadlyStartleMonsWithGoodAppeals
-ContestEffect_BadlyStartleMonsWithGoodAppeals: @ 0x080E5F98
+ContestEffect_BadlyStartleMonsWithGoodAppeals:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2765,7 +2765,7 @@ _080E6040: .4byte gContestResources
 	thumb_func_end ContestEffect_BadlyStartleMonsWithGoodAppeals
 
 	thumb_func_start ContestEffect_BetterWhenAudienceExcited
-ContestEffect_BetterWhenAudienceExcited: @ 0x080E6044
+ContestEffect_BetterWhenAudienceExcited:
 	push {r4, lr}
 	ldr r0, _080E6064
 	ldr r1, [r0]
@@ -2835,7 +2835,7 @@ _080E60C4: .4byte gContestResources
 	thumb_func_end ContestEffect_BetterWhenAudienceExcited
 
 	thumb_func_start ContestEffect_DontExciteAudience
-ContestEffect_DontExciteAudience: @ 0x080E60C8
+ContestEffect_DontExciteAudience:
 	push {r4, lr}
 	ldr r4, _080E610C
 	ldr r0, [r4]
@@ -2875,7 +2875,7 @@ _080E610C: .4byte gContestResources
 	thumb_func_end ContestEffect_DontExciteAudience
 
 	thumb_func_start JamByMoveCategory
-JamByMoveCategory: @ 0x080E6110
+JamByMoveCategory:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2955,7 +2955,7 @@ _080E61A0: .4byte gContestResources
 	thumb_func_end JamByMoveCategory
 
 	thumb_func_start CanUnnerveContestant
-CanUnnerveContestant: @ 0x080E61A4
+CanUnnerveContestant:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -3013,7 +3013,7 @@ _080E6204:
 	thumb_func_end CanUnnerveContestant
 
 	thumb_func_start WasAtLeastOneOpponentJammed
-WasAtLeastOneOpponentJammed: @ 0x080E6208
+WasAtLeastOneOpponentJammed:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3156,7 +3156,7 @@ _080E630A:
 	thumb_func_end WasAtLeastOneOpponentJammed
 
 	thumb_func_start JamContestant
-JamContestant: @ 0x080E6318
+JamContestant:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3185,7 +3185,7 @@ _080E6348: .4byte gContestResources
 	thumb_func_end JamContestant
 
 	thumb_func_start RoundTowardsZero
-RoundTowardsZero: @ 0x080E634C
+RoundTowardsZero:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -3226,7 +3226,7 @@ _080E6384:
 	thumb_func_end RoundTowardsZero
 
 	thumb_func_start RoundUp
-RoundUp: @ 0x080E6390
+RoundUp:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10

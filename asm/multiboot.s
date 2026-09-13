@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start MultiBootMain
-MultiBootMain: @ 0x081BA3A8
+MultiBootMain:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -535,7 +535,7 @@ _081BA788:
 	thumb_func_end MultiBootMain
 
 	thumb_func_start MultiBootSend
-MultiBootSend: @ 0x081BA798
+MultiBootSend:
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x10
@@ -559,7 +559,7 @@ MultiBootSend: @ 0x081BA798
 	b _081BA7DC
 	.align 2, 0
 _081BA7C4: .4byte REG_SIOCNT
-_081BA7C8: .4byte 0x0400012A
+_081BA7C8: .4byte REG_SIODATA8
 _081BA7CC: .4byte 0x2083
 _081BA7D0:
 	adds r0, r2, #0
@@ -575,7 +575,7 @@ _081BA7DC:
 	thumb_func_end MultiBootSend
 
 	thumb_func_start MultiBootStartProbe
-MultiBootStartProbe: @ 0x081BA7E4
+MultiBootStartProbe:
 	push {lr}
 	adds r1, r0, #0
 	ldrb r0, [r1, #0x18]
@@ -598,7 +598,7 @@ _081BA802:
 	thumb_func_end MultiBootStartProbe
 
 	thumb_func_start MultiBootStartMaster
-MultiBootStartMaster: @ 0x081BA808
+MultiBootStartMaster:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -698,7 +698,7 @@ _081BA8C4:
 	thumb_func_end MultiBootStartMaster
 
 	thumb_func_start MultiBootCheckComplete
-MultiBootCheckComplete: @ 0x081BA8CC
+MultiBootCheckComplete:
 	push {lr}
 	ldrb r0, [r0, #0x18]
 	cmp r0, #0xe9
@@ -714,7 +714,7 @@ _081BA8DA:
 	thumb_func_end MultiBootCheckComplete
 
 	thumb_func_start MultiBootHandShake
-MultiBootHandShake: @ 0x081BA8E0
+MultiBootHandShake:
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	ldrb r0, [r3, #0x18]
@@ -844,7 +844,7 @@ _081BA9C4:
 	thumb_func_end MultiBootHandShake
 
 	thumb_func_start MultiBootWaitCycles
-MultiBootWaitCycles: @ 0x081BA9CC
+MultiBootWaitCycles:
 	mov r2, pc
 	lsrs r2, r2, #0x18
 	movs r1, #0xc
@@ -861,7 +861,7 @@ _081BA9DE:
 	thumb_func_end MultiBootWaitCycles
 
 	thumb_func_start MultiBootWaitSendDone
-MultiBootWaitSendDone: @ 0x081BA9E4
+MultiBootWaitSendDone:
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r3, _081BAA18

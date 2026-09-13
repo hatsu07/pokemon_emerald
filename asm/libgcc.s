@@ -4,97 +4,97 @@
 .syntax unified
 
 	thumb_func_start _call_via_r0
-_call_via_r0: @ 0x08295A08
+_call_via_r0:
 	bx r0
 	nop
 	thumb_func_end _call_via_r0
 
 	thumb_func_start _call_via_r1
-_call_via_r1: @ 0x08295A0C
+_call_via_r1:
 	bx r1
 	nop
 	thumb_func_end _call_via_r1
 
 	thumb_func_start _call_via_r2
-_call_via_r2: @ 0x08295A10
+_call_via_r2:
 	bx r2
 	nop
 	thumb_func_end _call_via_r2
 
 	thumb_func_start _call_via_r3
-_call_via_r3: @ 0x08295A14
+_call_via_r3:
 	bx r3
 	nop
 	thumb_func_end _call_via_r3
 
 	thumb_func_start _call_via_r4
-_call_via_r4: @ 0x08295A18
+_call_via_r4:
 	bx r4
 	nop
 	thumb_func_end _call_via_r4
 
 	thumb_func_start _call_via_r5
-_call_via_r5: @ 0x08295A1C
+_call_via_r5:
 	bx r5
 	nop
 	thumb_func_end _call_via_r5
 
 	thumb_func_start _call_via_r6
-_call_via_r6: @ 0x08295A20
+_call_via_r6:
 	bx r6
 	nop
 	thumb_func_end _call_via_r6
 
 	thumb_func_start _call_via_r7
-_call_via_r7: @ 0x08295A24
+_call_via_r7:
 	bx r7
 	nop
 	thumb_func_end _call_via_r7
 
 	thumb_func_start _call_via_r8
-_call_via_r8: @ 0x08295A28
+_call_via_r8:
 	bx r8
 	nop
 	thumb_func_end _call_via_r8
 
 	thumb_func_start _call_via_r9
-_call_via_r9: @ 0x08295A2C
+_call_via_r9:
 	bx sb
 	nop
 	thumb_func_end _call_via_r9
 
 	thumb_func_start _call_via_sl
-_call_via_sl: @ 0x08295A30
+_call_via_sl:
 	bx sl
 	nop
 	thumb_func_end _call_via_sl
 
 	thumb_func_start _call_via_fp
-_call_via_fp: @ 0x08295A34
+_call_via_fp:
 	bx fp
 	nop
 	thumb_func_end _call_via_fp
 
 	thumb_func_start _call_via_ip
-_call_via_ip: @ 0x08295A38
+_call_via_ip:
 	bx ip
 	nop
 	thumb_func_end _call_via_ip
 
 	thumb_func_start _call_via_sp
-_call_via_sp: @ 0x08295A3C
+_call_via_sp:
 	bx sp
 	nop
 	thumb_func_end _call_via_sp
 
 	thumb_func_start _call_via_lr
-_call_via_lr: @ 0x08295A40
+_call_via_lr:
 	bx lr
 	nop
 	thumb_func_end _call_via_lr
 
 	thumb_func_start __divdi3
-__divdi3: @ 0x08295A44
+__divdi3:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -648,7 +648,7 @@ _08295E74: .4byte 0x0000FFFF
 	thumb_func_end __divdi3
 
 	thumb_func_start __divsi3
-__divsi3: @ 0x08295E78
+__divsi3:
 	cmp r1, #0
 	beq _08295F00
 	push {r4}
@@ -738,13 +738,13 @@ _08295F00:
 	thumb_func_end __divsi3
 
 	thumb_func_start __div0
-__div0: @ 0x08295F0C
+__div0:
 	mov pc, lr
 	.align 2, 0
 	thumb_func_end __div0
 
 	thumb_func_start __fixunsdfsi
-__fixunsdfsi: @ 0x08295F10
+__fixunsdfsi:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	adds r4, r0, #0
@@ -778,7 +778,7 @@ _08295F50: .4byte 0x0
 	thumb_func_end __fixunsdfsi
 
 	thumb_func_start __fixunssfsi
-__fixunssfsi: @ 0x08295F54
+__fixunssfsi:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, _08295F6C
@@ -805,7 +805,7 @@ _08295F84: .4byte 0xCF000000
 	thumb_func_end __fixunssfsi
 
 	thumb_func_start __modsi3
-__modsi3: @ 0x08295F88
+__modsi3:
 	movs r3, #1
 	cmp r1, #0
 	beq _0829604C
@@ -989,7 +989,7 @@ _082960C4: .4byte 0x0000FFFF
 	thumb_func_end __muldi3
 
 	thumb_func_start __udivdi3
-__udivdi3: @ 0x082960C8
+__udivdi3:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1492,7 +1492,7 @@ _0829649C: .4byte 0x0000FFFF
 	thumb_func_end __udivdi3
 
 	thumb_func_start __udivsi3
-__udivsi3: @ 0x082964A0
+__udivsi3:
 	cmp r1, #0
 	beq _0829650E
 	movs r3, #1
@@ -1679,7 +1679,7 @@ _082965CE:
 	thumb_func_end __umodsi3
 
 	thumb_func_start __pack_d
-__pack_d: @ 0x082965D8
+__pack_d:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r1, r0, #0
@@ -1968,7 +1968,7 @@ _082967F4: .4byte 0x10000000
 	thumb_func_end __unpack_d
 
 	thumb_func_start _fpadd_parts_d
-_fpadd_parts_d: @ 0x082967F8
+_fpadd_parts_d:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2019,7 +2019,7 @@ _0829683E:
 	ldr r0, _08296850
 	b _08296A54
 	.align 2, 0
-_08296850: .4byte 0x03001A78
+_08296850: .4byte sLibgccWork1
 _08296854:
 	movs r1, #0
 	cmp r0, #4
@@ -2310,7 +2310,7 @@ _08296A60: .4byte 0x1FFFFFFF
 	thumb_func_end _fpadd_parts_d
 
 	thumb_func_start __adddf3
-__adddf3: @ 0x08296A64
+__adddf3:
 	push {r4, lr}
 	sub sp, #0x4c
 	str r0, [sp, #0x3c]
@@ -2334,7 +2334,7 @@ __adddf3: @ 0x08296A64
 	thumb_func_end __adddf3
 
 	thumb_func_start __subdf3
-__subdf3: @ 0x08296A94
+__subdf3:
 	push {r4, lr}
 	sub sp, #0x4c
 	str r0, [sp, #0x3c]
@@ -2362,7 +2362,7 @@ __subdf3: @ 0x08296A94
 	thumb_func_end __subdf3
 
 	thumb_func_start __muldf3
-__muldf3: @ 0x08296ACC
+__muldf3:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2436,7 +2436,7 @@ _08296B4A:
 	ldr r0, _08296B50
 	b _08296D52
 	.align 2, 0
-_08296B50: .4byte 0x03001A78
+_08296B50: .4byte sLibgccWork1
 _08296B54:
 	mov r1, r8
 	ldr r0, [r1, #4]
@@ -2724,7 +2724,7 @@ _08296D70: .4byte 0x0FFFFFFF
 	thumb_func_end __muldf3
 
 	thumb_func_start __divdf3
-__divdf3: @ 0x08296D74
+__divdf3:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x48
 	str r0, [sp, #0x28]
@@ -2790,7 +2790,7 @@ _08296DE4:
 	ldr r1, _08296DE8
 	b _08296EE8
 	.align 2, 0
-_08296DE8: .4byte 0x03001A78
+_08296DE8: .4byte sLibgccWork1
 _08296DEC:
 	movs r0, #0
 	cmp r2, #4
@@ -2941,7 +2941,7 @@ _08296EF8: .4byte 0x10000000
 	thumb_func_end __divdf3
 
 	thumb_func_start __fpcmp_parts_d
-__fpcmp_parts_d: @ 0x08296EFC
+__fpcmp_parts_d:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -3099,7 +3099,7 @@ _08296FF8:
 	thumb_func_end __fpcmp_parts_d
 
 	thumb_func_start __cmpdf2
-__cmpdf2: @ 0x08296FFC
+__cmpdf2:
 	push {r4, lr}
 	sub sp, #0x38
 	str r0, [sp, #0x28]
@@ -3210,7 +3210,7 @@ _082970BA:
 	thumb_func_end __nedf2
 
 	thumb_func_start __gtdf2
-__gtdf2: @ 0x082970C0
+__gtdf2:
 	push {r4, lr}
 	sub sp, #0x38
 	str r0, [sp, #0x28]
@@ -3254,7 +3254,7 @@ _08297108:
 	thumb_func_end __gtdf2
 
 	thumb_func_start __gedf2
-__gedf2: @ 0x0829710C
+__gedf2:
 	push {r4, lr}
 	sub sp, #0x38
 	str r0, [sp, #0x28]
@@ -3342,7 +3342,7 @@ _0829719E:
 	thumb_func_end __ltdf2
 
 	thumb_func_start __ledf2
-__ledf2: @ 0x082971A4
+__ledf2:
 	push {r4, lr}
 	sub sp, #0x38
 	str r0, [sp, #0x28]
@@ -3386,7 +3386,7 @@ _082971EA:
 	thumb_func_end __ledf2
 
 	thumb_func_start __floatsidf
-__floatsidf: @ 0x082971F0
+__floatsidf:
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r2, r0, #0
@@ -3456,7 +3456,7 @@ _08297268: .4byte 0x0FFFFFFF
 	thumb_func_end __floatsidf
 
 	thumb_func_start __fixdfsi
-__fixdfsi: @ 0x0829726C
+__fixdfsi:
 	push {lr}
 	sub sp, #0x1c
 	str r0, [sp, #0x14]
@@ -3524,7 +3524,7 @@ _082972DA:
 	thumb_func_end __fixdfsi
 
 	thumb_func_start __negdf2
-__negdf2: @ 0x082972E0
+__negdf2:
 	push {lr}
 	sub sp, #0x1c
 	str r0, [sp, #0x14]
@@ -3713,7 +3713,7 @@ _08297428: .4byte 0x7FFFFFFF
 	thumb_func_end __pack_f
 
 	thumb_func_start __unpack_f
-__unpack_f: @ 0x0829742C
+__unpack_f:
 	push {r4, lr}
 	adds r3, r1, #0
 	ldr r0, [r0]
@@ -3787,7 +3787,7 @@ _082974A4:
 	thumb_func_end __unpack_f
 
 	thumb_func_start _fpadd_parts_f
-_fpadd_parts_f: @ 0x082974A8
+_fpadd_parts_f:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3835,7 +3835,7 @@ _082974E8:
 	ldr r0, _082974F8
 	b _0829761C
 	.align 2, 0
-_082974F8: .4byte 0x03001A90
+_082974F8: .4byte sLibgccWork2
 _082974FC:
 	movs r1, #0
 	cmp r0, #4
@@ -4131,7 +4131,7 @@ _082976FE:
 	ldr r0, _08297704
 	b _082977D6
 	.align 2, 0
-_08297704: .4byte 0x03001A90
+_08297704: .4byte sLibgccWork2
 _08297708:
 	movs r2, #0
 	cmp r1, #2
@@ -4262,7 +4262,7 @@ _082977E4: .4byte 0x3FFFFFFF
 	thumb_func_end __mulsf3
 
 	thumb_func_start __divsf3
-__divsf3: @ 0x082977E8
+__divsf3:
 	push {r4, r5, r6, lr}
 	sub sp, #0x28
 	str r0, [sp, #0x20]
@@ -4324,7 +4324,7 @@ _0829784A:
 	ldr r1, _08297858
 	b _082978C8
 	.align 2, 0
-_08297858: .4byte 0x03001A90
+_08297858: .4byte sLibgccWork2
 _0829785C:
 	movs r1, #0
 	cmp r2, #4
@@ -4399,7 +4399,7 @@ _082978C8:
 	thumb_func_end __divsf3
 
 	thumb_func_start __fpcmp_parts_f
-__fpcmp_parts_f: @ 0x082978D4
+__fpcmp_parts_f:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -4542,7 +4542,7 @@ _082979B6:
 	thumb_func_end __fpcmp_parts_f
 
 	thumb_func_start __cmpsf2
-__cmpsf2: @ 0x082979B8
+__cmpsf2:
 	push {r4, lr}
 	sub sp, #0x28
 	str r0, [sp, #0x20]
@@ -4563,7 +4563,7 @@ __cmpsf2: @ 0x082979B8
 	thumb_func_end __cmpsf2
 
 	thumb_func_start __eqsf2
-__eqsf2: @ 0x082979E0
+__eqsf2:
 	push {r4, lr}
 	sub sp, #0x28
 	str r0, [sp, #0x20]
@@ -4605,7 +4605,7 @@ _08297A22:
 	thumb_func_end __eqsf2
 
 	thumb_func_start __nesf2
-__nesf2: @ 0x08297A28
+__nesf2:
 	push {r4, lr}
 	sub sp, #0x28
 	str r0, [sp, #0x20]
@@ -4647,7 +4647,7 @@ _08297A6A:
 	thumb_func_end __nesf2
 
 	thumb_func_start __gtsf2
-__gtsf2: @ 0x08297A70
+__gtsf2:
 	push {r4, lr}
 	sub sp, #0x28
 	str r0, [sp, #0x20]
@@ -4689,7 +4689,7 @@ _08297AB4:
 	thumb_func_end __gtsf2
 
 	thumb_func_start __gesf2
-__gesf2: @ 0x08297AB8
+__gesf2:
 	push {r4, lr}
 	sub sp, #0x28
 	str r0, [sp, #0x20]
@@ -4731,7 +4731,7 @@ _08297AFC:
 	thumb_func_end __gesf2
 
 	thumb_func_start __ltsf2
-__ltsf2: @ 0x08297B00
+__ltsf2:
 	push {r4, lr}
 	sub sp, #0x28
 	str r0, [sp, #0x20]
@@ -4773,7 +4773,7 @@ _08297B42:
 	thumb_func_end __ltsf2
 
 	thumb_func_start __lesf2
-__lesf2: @ 0x08297B48
+__lesf2:
 	push {r4, lr}
 	sub sp, #0x28
 	str r0, [sp, #0x20]
@@ -4815,7 +4815,7 @@ _08297B8A:
 	thumb_func_end __lesf2
 
 	thumb_func_start __floatsisf
-__floatsisf: @ 0x08297B90
+__floatsisf:
 	push {lr}
 	sub sp, #0x10
 	adds r1, r0, #0
@@ -4872,7 +4872,7 @@ _08297BEC: .4byte 0x3FFFFFFF
 	thumb_func_end __floatsisf
 
 	thumb_func_start __fixsfsi
-__fixsfsi: @ 0x08297BF0
+__fixsfsi:
 	push {lr}
 	sub sp, #0x14
 	str r0, [sp, #0x10]
@@ -4936,7 +4936,7 @@ _08297C54:
 	thumb_func_end __fixsfsi
 
 	thumb_func_start __negsf2
-__negsf2: @ 0x08297C58
+__negsf2:
 	push {lr}
 	sub sp, #0x14
 	str r0, [sp, #0x10]
@@ -4957,7 +4957,7 @@ _08297C70:
 	thumb_func_end __negsf2
 
 	thumb_func_start __make_fp
-__make_fp: @ 0x08297C7C
+__make_fp:
 	push {lr}
 	sub sp, #0x10
 	str r0, [sp]
@@ -4972,7 +4972,7 @@ __make_fp: @ 0x08297C7C
 	thumb_func_end __make_fp
 
 	thumb_func_start __extendsfdf2
-__extendsfdf2: @ 0x08297C94
+__extendsfdf2:
 	push {r4, r5, r6, lr}
 	sub sp, #0x18
 	str r0, [sp, #0x14]
@@ -4996,7 +4996,7 @@ __extendsfdf2: @ 0x08297C94
 	thumb_func_end __extendsfdf2
 
 	thumb_func_start __lshrdi3
-__lshrdi3: @ 0x08297CC0
+__lshrdi3:
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	adds r5, r0, #0
@@ -5029,7 +5029,7 @@ _08297CF0:
 	thumb_func_end __lshrdi3
 
 	thumb_func_start __negdi2
-__negdi2: @ 0x08297CF4
+__negdi2:
 	push {r4, lr}
 	rsbs r2, r0, #0
 	adds r3, r2, #0

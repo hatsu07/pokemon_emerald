@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start IsChildConnected
-IsChildConnected: @ 0x081D4540
+IsChildConnected:
 	push {lr}
 	bl IsLinkMaster
 	lsls r0, r0, #0x18

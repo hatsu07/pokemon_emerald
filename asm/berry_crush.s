@@ -58,7 +58,7 @@ _08020974:
 	bx r1
 	.align 2, 0
 _0802097C: .4byte CB2_ReturnToField
-_08020980: .4byte 0x030030B4
+_08020980: .4byte gTextFlags
 _08020984: .4byte CB1_Overworld
 	thumb_func_end QuitBerryCrush
 
@@ -88,9 +88,9 @@ _080209A6:
 	strh r1, [r0, #0x12]
 	b _08020A10
 	.align 2, 0
-_080209B8: .4byte 0x030031C4
-_080209BC: .4byte 0x0300319C
-_080209C0: .4byte 0x030050A0
+_080209B8: .4byte sLinkWork37
+_080209BC: .4byte gWirelessCommType
+_080209C0: .4byte sRfuLinkWork8
 _080209C4:
 	bl GetLinkPlayerCount
 	lsls r0, r0, #0x18
@@ -113,7 +113,7 @@ _080209E0:
 	strh r1, [r0, #0x12]
 	b _08020A10
 	.align 2, 0
-_080209F0: .4byte 0x030050A0
+_080209F0: .4byte sRfuLinkWork8
 _080209F4:
 	ldr r6, _08020A1C
 	ldr r0, _08020A20
@@ -136,7 +136,7 @@ _08020A10:
 	.align 2, 0
 _08020A1C: .4byte sGame
 _08020A20: .4byte 0x000041AC
-_08020A24: .4byte 0x030050A0
+_08020A24: .4byte sRfuLinkWork8
 _08020A28:
 	str r4, [r5]
 	movs r4, #0
@@ -193,11 +193,11 @@ _08020A8C:
 	.align 2, 0
 _08020A98: .4byte BerryCrushMainCB
 _08020A9C: .4byte MainTask
-_08020AA0: .4byte 0x030030B4
+_08020AA0: .4byte gTextFlags
 	thumb_func_end StartBerryCrush
 
 	thumb_func_start GetBerryFromBag
-GetBerryFromBag: @ 0x08020AA4
+GetBerryFromBag:
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r1, _08020ABC
@@ -269,7 +269,7 @@ _08020B34: .4byte BerryCrushMainCB
 	thumb_func_end GetBerryFromBag
 
 	thumb_func_start ChooseBerry
-ChooseBerry: @ 0x08020B38
+ChooseBerry:
 	push {lr}
 	ldr r0, _08020B50
 	ldr r0, [r0]
@@ -285,7 +285,7 @@ _08020B54: .4byte GetBerryFromBag
 	thumb_func_end ChooseBerry
 
 	thumb_func_start BerryCrush_SetVBlankCB
-BerryCrush_SetVBlankCB: @ 0x08020B58
+BerryCrush_SetVBlankCB:
 	push {lr}
 	ldr r0, _08020B64
 	bl SetVBlankCallback
@@ -296,7 +296,7 @@ _08020B64: .4byte BerryCrushVBlankCB
 	thumb_func_end BerryCrush_SetVBlankCB
 
 	thumb_func_start BerryCrush_InitVBlankCB
-BerryCrush_InitVBlankCB: @ 0x08020B68
+BerryCrush_InitVBlankCB:
 	push {lr}
 	movs r0, #0
 	bl SetVBlankCallback
@@ -305,7 +305,7 @@ BerryCrush_InitVBlankCB: @ 0x08020B68
 	thumb_func_end BerryCrush_InitVBlankCB
 
 	thumb_func_start SaveResults
-SaveResults: @ 0x08020B74
+SaveResults:
 	push {r4, r5, r6, lr}
 	ldr r4, _08020BB8
 	ldr r0, [r4]
@@ -369,7 +369,7 @@ _08020BCA:
 	lsls r2, r2, #1
 	b _08020C30
 	.align 2, 0
-_08020BF4: .4byte 0x03005AF0
+_08020BF4: .4byte gSaveBlock2Ptr
 _08020BF8:
 	ldr r5, _08020C04
 	ldr r0, [r5]
@@ -377,7 +377,7 @@ _08020BF8:
 	lsls r6, r6, #1
 	b _08020C44
 	.align 2, 0
-_08020C04: .4byte 0x03005AF0
+_08020C04: .4byte gSaveBlock2Ptr
 _08020C08:
 	ldr r5, _08020C38
 	ldr r1, [r5]
@@ -404,7 +404,7 @@ _08020C30:
 	strh r1, [r0]
 	b _08020C64
 	.align 2, 0
-_08020C38: .4byte 0x03005AF0
+_08020C38: .4byte gSaveBlock2Ptr
 _08020C3C:
 	ldr r5, _08020C88
 	ldr r0, [r5]
@@ -447,12 +447,12 @@ _08020C82:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020C88: .4byte 0x03005AF0
+_08020C88: .4byte gSaveBlock2Ptr
 _08020C8C: .4byte sGame
 	thumb_func_end SaveResults
 
 	thumb_func_start BerryCrushVBlankCB
-BerryCrushVBlankCB: @ 0x08020C90
+BerryCrushVBlankCB:
 	push {lr}
 	bl TransferPlttBuffer
 	bl LoadOam
@@ -463,7 +463,7 @@ BerryCrushVBlankCB: @ 0x08020C90
 	thumb_func_end BerryCrushVBlankCB
 
 	thumb_func_start BerryCrushMainCB
-BerryCrushMainCB: @ 0x08020CA4
+BerryCrushMainCB:
 	push {lr}
 	bl RunTasks
 	bl RunTextPrinters
@@ -475,7 +475,7 @@ BerryCrushMainCB: @ 0x08020CA4
 	thumb_func_end BerryCrushMainCB
 
 	thumb_func_start MainTask
-MainTask: @ 0x08020CBC
+MainTask:
 	push {r4, lr}
 	ldr r4, _08020CDC
 	ldr r0, [r4]
@@ -496,7 +496,7 @@ _08020CDC: .4byte sGame
 	thumb_func_end MainTask
 
 	thumb_func_start SetNamesAndTextSpeed
-SetNamesAndTextSpeed: @ 0x08020CE0
+SetNamesAndTextSpeed:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r5, #0
@@ -558,7 +558,7 @@ _08020D3A:
 	b _08020D6E
 	.align 2, 0
 _08020D54: .4byte gLinkPlayers_Player0Name
-_08020D58: .4byte 0x03005AF0
+_08020D58: .4byte gSaveBlock2Ptr
 _08020D5C:
 	cmp r0, #2
 	beq _08020D6A
@@ -580,7 +580,7 @@ _08020D6E:
 	thumb_func_end SetNamesAndTextSpeed
 
 	thumb_func_start ShowGameDisplay
-ShowGameDisplay: @ 0x08020D74
+ShowGameDisplay:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	bl GetBerryCrushGame
@@ -640,7 +640,7 @@ _08020D9C: .4byte .LShowGameDisplay_JumpTable
 	b _08021028
 	.align 2, 0
 _08020E04: .4byte 0x1000200
-_08020E08: .4byte 0x030030BC
+_08020E08: .4byte gReservedSpritePaletteCount
 .LShowGameDisplay_Case2:
 	bl ResetPaletteFade
 	bl ResetSpriteData
@@ -1021,7 +1021,7 @@ _08021172:
 	thumb_func_end HideGameDisplay
 
 	thumb_func_start UpdateBerryCrushGame
-UpdateBerryCrushGame: @ 0x0802117C
+UpdateBerryCrushGame:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080211B0
@@ -1052,7 +1052,7 @@ _080211B0: .4byte gSpriteCoordOffsetY
 	thumb_func_end UpdateBerryCrushGame
 
 	thumb_func_start ResetCrusherPos
-ResetCrusherPos: @ 0x080211B4
+ResetCrusherPos:
 	movs r1, #0
 	ldr r2, _080211C8
 	strh r2, [r0, #0x2a]
@@ -1069,7 +1069,7 @@ _080211D0: .4byte gSpriteCoordOffsetY
 	thumb_func_end ResetCrusherPos
 
 	thumb_func_start CreateBerrySprites
-CreateBerrySprites: @ 0x080211D4
+CreateBerrySprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1327,7 +1327,7 @@ _080213D4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_DropBerryIntoCrusher
 
 	thumb_func_start BerryCrushFreeBerrySpriteGfx
-BerryCrushFreeBerrySpriteGfx: @ 0x080213D8
+BerryCrushFreeBerrySpriteGfx:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r5, #0
@@ -1750,7 +1750,7 @@ _080216F4: .4byte 0x000F4240
 	thumb_func_end FramesToMinSec
 
 	thumb_func_start PrintTextCentered
-PrintTextCentered: @ 0x080216F8
+PrintTextCentered:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -2214,7 +2214,7 @@ _08021AB8: .4byte gBerryCrushData_082C5EF0
 	thumb_func_end PrintResultsText
 
 	thumb_func_start PrintCrushingResults
-PrintCrushingResults: @ 0x08021ABC
+PrintCrushingResults:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2575,7 +2575,7 @@ _08021DD8: .4byte gText_Var1PercentNoLeadingSpace
 	thumb_func_end PrintCrushingResults
 
 	thumb_func_start OpenResultsWindow
-OpenResultsWindow: @ 0x08021DDC
+OpenResultsWindow:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -2794,7 +2794,7 @@ _08021F94:
 	thumb_func_end OpenResultsWindow
 
 	thumb_func_start CloseResultsWindow
-CloseResultsWindow: @ 0x08021F9C
+CloseResultsWindow:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xd3
@@ -2813,7 +2813,7 @@ CloseResultsWindow: @ 0x08021F9C
 	thumb_func_end CloseResultsWindow
 
 	thumb_func_start Task_ShowRankings
-Task_ShowRankings: @ 0x08021FC0
+Task_ShowRankings:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2841,7 +2841,7 @@ Task_ShowRankings: @ 0x08021FC0
 	beq _08022006
 	b _0802221A
 	.align 2, 0
-_08021FF4: .4byte 0x03005B68
+_08021FF4: .4byte sTaskWork1
 _08021FF8:
 	cmp r0, #2
 	bne _08021FFE
@@ -3138,8 +3138,8 @@ ShowBerryCrushRankings:
 	bx r0
 	.align 2, 0
 _08022278: .4byte Task_ShowRankings
-_0802227C: .4byte 0x03005B60
-_08022280: .4byte 0x03005AF0
+_0802227C: .4byte gTasks
+_08022280: .4byte gSaveBlock2Ptr
 	thumb_func_end ShowBerryCrushRankings
 
 	thumb_func_start PrintTimer
@@ -3167,7 +3167,7 @@ PrintTimer:
 	thumb_func_end PrintTimer
 
 	thumb_func_start HideTimer
-HideTimer: @ 0x080222B4
+HideTimer:
 	push {lr}
 	ldr r2, [r0, #0x78]
 	adds r2, #0x3e
@@ -3194,7 +3194,7 @@ HideTimer: @ 0x080222B4
 	thumb_func_end HideTimer
 
 	thumb_func_start CreatePlayerNameWindows
-CreatePlayerNameWindows: @ 0x080222E8
+CreatePlayerNameWindows:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r6, #0
@@ -3676,7 +3676,7 @@ _080226C0: .4byte sBerryCrushDigitObjTemplates
 	thumb_func_end CreateGameSprites
 
 	thumb_func_start DestroyGameSprites
-DestroyGameSprites: @ 0x080226C4
+DestroyGameSprites:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -3794,7 +3794,7 @@ _080227AA:
 	thumb_func_end SpriteCB_Impact
 
 	thumb_func_start SpriteCB_Sparkle_End
-SpriteCB_Sparkle_End: @ 0x080227B0
+SpriteCB_Sparkle_End:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	movs r1, #0
@@ -3834,7 +3834,7 @@ _080227F4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_Sparkle_End
 
 	thumb_func_start BerryCrushSpriteCB_Sparkle
-BerryCrushSpriteCB_Sparkle: @ 0x080227F8
+BerryCrushSpriteCB_Sparkle:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -3912,7 +3912,7 @@ _08022888: .4byte SpriteCB_Sparkle_End
 	thumb_func_end BerryCrushSpriteCB_Sparkle
 
 	thumb_func_start SpriteCB_Sparkle_Init
-SpriteCB_Sparkle_Init: @ 0x0802288C
+SpriteCB_Sparkle_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4071,7 +4071,7 @@ _080229B8: .4byte sBerryCrushCommands
 	thumb_func_end RunOrScheduleCommand
 
 	thumb_func_start Cmd_BeginNormalPaletteFade
-Cmd_BeginNormalPaletteFade: @ 0x080229BC
+Cmd_BeginNormalPaletteFade:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -4117,7 +4117,7 @@ _08022A10: .4byte gPaletteFade
 	thumb_func_end Cmd_BeginNormalPaletteFade
 
 	thumb_func_start Cmd_WaitPaletteFade
-Cmd_WaitPaletteFade: @ 0x08022A14
+Cmd_WaitPaletteFade:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -4176,7 +4176,7 @@ _08022A72:
 	thumb_func_end Cmd_WaitPaletteFade
 
 	thumb_func_start Cmd_PrintMessage
-Cmd_PrintMessage: @ 0x08022A78
+Cmd_PrintMessage:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4314,7 +4314,7 @@ _08022B72:
 	thumb_func_end Cmd_PrintMessage
 
 	thumb_func_start Cmd_ShowGameDisplay
-Cmd_ShowGameDisplay: @ 0x08022B80
+Cmd_ShowGameDisplay:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ShowGameDisplay
@@ -4333,7 +4333,7 @@ _08022B98:
 	thumb_func_end Cmd_ShowGameDisplay
 
 	thumb_func_start Cmd_HideGameDisplay
-Cmd_HideGameDisplay: @ 0x08022BA0
+Cmd_HideGameDisplay:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl HideGameDisplay
@@ -4352,7 +4352,7 @@ _08022BB8:
 	thumb_func_end Cmd_HideGameDisplay
 
 	thumb_func_start Cmd_SignalReadyToBegin
-Cmd_SignalReadyToBegin: @ 0x08022BC0
+Cmd_SignalReadyToBegin:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0xc]
@@ -4395,7 +4395,7 @@ _08022C06:
 	thumb_func_end Cmd_SignalReadyToBegin
 
 	thumb_func_start Cmd_AskPickBerry
-Cmd_AskPickBerry: @ 0x08022C10
+Cmd_AskPickBerry:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4443,7 +4443,7 @@ _08022C5E:
 	thumb_func_end Cmd_AskPickBerry
 
 	thumb_func_start Cmd_GoToBerryPouch
-Cmd_GoToBerryPouch: @ 0x08022C68
+Cmd_GoToBerryPouch:
 	push {lr}
 	movs r1, #0
 	str r1, [r0, #4]
@@ -4457,7 +4457,7 @@ _08022C7C: .4byte ChooseBerry
 	thumb_func_end Cmd_GoToBerryPouch
 
 	thumb_func_start Cmd_WaitForOthersToPickBerries
-Cmd_WaitForOthersToPickBerries: @ 0x08022C80
+Cmd_WaitForOthersToPickBerries:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -4627,7 +4627,7 @@ _08022DD2:
 	thumb_func_end Cmd_WaitForOthersToPickBerries
 
 	thumb_func_start Cmd_DropBerriesIntoCrusher
-Cmd_DropBerriesIntoCrusher: @ 0x08022DDC
+Cmd_DropBerriesIntoCrusher:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0xc]
@@ -4786,7 +4786,7 @@ _08022F1A:
 	thumb_func_end Cmd_DropBerriesIntoCrusher
 
 	thumb_func_start Cmd_DropLid
-Cmd_DropLid: @ 0x08022F24
+Cmd_DropLid:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldrb r1, [r4, #0xc]
@@ -5282,7 +5282,7 @@ _080232D0:
 	thumb_func_end HandlePartnerInput
 
 	thumb_func_start UpdateLeaderGameState
-UpdateLeaderGameState: @ 0x080232E0
+UpdateLeaderGameState:
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	movs r6, #0
@@ -5696,7 +5696,7 @@ _080235E8: .4byte 0x00008C9F
 	thumb_func_end HandleBerryCrushPlayerInput
 
 	thumb_func_start RecvLinkData
-RecvLinkData: @ 0x080235EC
+RecvLinkData:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -5860,7 +5860,7 @@ _08023726:
 	thumb_func_end Cmd_PlayGame_Leader
 
 	thumb_func_start Cmd_PlayGame_Member
-Cmd_PlayGame_Member: @ 0x0802372C
+Cmd_PlayGame_Member:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x5c
@@ -5935,7 +5935,7 @@ _080237BC:
 	thumb_func_end Cmd_PlayGame_Member
 
 	thumb_func_start Cmd_FinishGame
-Cmd_FinishGame: @ 0x080237C4
+Cmd_FinishGame:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0xc]
@@ -6244,7 +6244,7 @@ _08023A36:
 	thumb_func_end Cmd_HandleTimeUp
 
 	thumb_func_start Cmd_TabulateResults
-Cmd_TabulateResults: @ 0x08023A40
+Cmd_TabulateResults:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6736,7 +6736,7 @@ _08023DFC:
 	thumb_func_end Cmd_TabulateResults
 
 	thumb_func_start Cmd_ShowResults
-Cmd_ShowResults: @ 0x08023E10
+Cmd_ShowResults:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6852,7 +6852,7 @@ _08023EF2:
 	thumb_func_end Cmd_ShowResults
 
 	thumb_func_start Cmd_SaveGame
-Cmd_SaveGame: @ 0x08023EFC
+Cmd_SaveGame:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -6967,7 +6967,7 @@ _08023FE6:
 	thumb_func_end Cmd_SaveGame
 
 	thumb_func_start Cmd_AskPlayAgain
-Cmd_AskPlayAgain: @ 0x08023FF0
+Cmd_AskPlayAgain:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -7065,7 +7065,7 @@ _080240A0:
 	thumb_func_end Cmd_AskPlayAgain
 
 	thumb_func_start Cmd_CommunicatePlayAgainResponses
-Cmd_CommunicatePlayAgainResponses: @ 0x080240A8
+Cmd_CommunicatePlayAgainResponses:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -7255,7 +7255,7 @@ _08024202:
 	thumb_func_end Cmd_PlayAgain
 
 	thumb_func_start Cmd_StopGame
-Cmd_StopGame: @ 0x0802420C
+Cmd_StopGame:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -7358,7 +7358,7 @@ _080242C4:
 	thumb_func_end Cmd_StopGame
 
 	thumb_func_start Cmd_CloseLink
-Cmd_CloseLink: @ 0x080242D0
+Cmd_CloseLink:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrb r4, [r5, #0xc]
@@ -7397,7 +7397,7 @@ _08024300:
 	strb r4, [r5, #0xc]
 	b _08024326
 	.align 2, 0
-_0802431C: .4byte 0x030031C4
+_0802431C: .4byte sLinkWork37
 _08024320:
 	ldrb r0, [r5, #0xc]
 	adds r0, #1
@@ -7497,7 +7497,7 @@ _080243CC: .4byte 0x0000FFFF
 	thumb_func_end ResetBerryCrushGame
 
 	thumb_func_start SetPaletteFadeArgs
-SetPaletteFadeArgs: @ 0x080243D0
+SetPaletteFadeArgs:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	str r2, [sp, #4]

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CreatePokenavList
-CreatePokenavList: @ 0x081C797C
+CreatePokenavList:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -44,7 +44,7 @@ _081C79C6:
 	thumb_func_end CreatePokenavList
 
 	thumb_func_start IsCreatePokenavListTaskActive
-IsCreatePokenavListTaskActive: @ 0x081C79CC
+IsCreatePokenavListTaskActive:
 	push {lr}
 	ldr r0, _081C79D8
 	bl FuncIsActiveLoopedTask
@@ -55,7 +55,7 @@ _081C79D8: .4byte LoopedTask_CreatePokenavList
 	thumb_func_end IsCreatePokenavListTaskActive
 
 	thumb_func_start DestroyPokenavList
-DestroyPokenavList: @ 0x081C79DC
+DestroyPokenavList:
 	push {r4, lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -71,7 +71,7 @@ DestroyPokenavList: @ 0x081C79DC
 	thumb_func_end DestroyPokenavList
 
 	thumb_func_start LoopedTask_CreatePokenavList
-LoopedTask_CreatePokenavList: @ 0x081C79FC
+LoopedTask_CreatePokenavList:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl IsDma3ManagerBusyWithBgCopy
@@ -142,7 +142,7 @@ _081C7A88: .4byte 0x888
 	thumb_func_end LoopedTask_CreatePokenavList
 
 	thumb_func_start InitPokenavListBg
-InitPokenavListBg: @ 0x081C7A8C
+InitPokenavListBg:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -198,7 +198,7 @@ InitPokenavListBg: @ 0x081C7A8C
 	thumb_func_end InitPokenavListBg
 
 	thumb_func_start InitPokenavListWindow
-InitPokenavListWindow: @ 0x081C7B04
+InitPokenavListWindow:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #8]
@@ -215,7 +215,7 @@ InitPokenavListWindow: @ 0x081C7B04
 	thumb_func_end InitPokenavListWindow
 
 	thumb_func_start InitListItems
-InitListItems: @ 0x081C7B24
+InitListItems:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r3, r0, #0
@@ -243,7 +243,7 @@ _081C7B3A:
 	thumb_func_end InitListItems
 
 	thumb_func_start PrintListItems
-PrintListItems: @ 0x081C7B54
+PrintListItems:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -273,7 +273,7 @@ _081C7B84: .4byte LoopedTask_PrintListItems
 	thumb_func_end PrintListItems
 
 	thumb_func_start IsPrintListItemsTaskActive
-IsPrintListItemsTaskActive: @ 0x081C7B88
+IsPrintListItemsTaskActive:
 	push {lr}
 	ldr r0, _081C7B94
 	bl FuncIsActiveLoopedTask
@@ -284,7 +284,7 @@ _081C7B94: .4byte LoopedTask_PrintListItems
 	thumb_func_end IsPrintListItemsTaskActive
 
 	thumb_func_start LoopedTask_PrintListItems
-LoopedTask_PrintListItems: @ 0x081C7B98
+LoopedTask_PrintListItems:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -379,7 +379,7 @@ _081C7C44:
 	thumb_func_end LoopedTask_PrintListItems
 
 	thumb_func_start ShouldShowUpArrow
-ShouldShowUpArrow: @ 0x081C7C4C
+ShouldShowUpArrow:
 	push {lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -396,7 +396,7 @@ _081C7C64: .4byte 0x888
 	thumb_func_end ShouldShowUpArrow
 
 	thumb_func_start ShouldShowDownArrow
-ShouldShowDownArrow: @ 0x081C7C68
+ShouldShowDownArrow:
 	push {lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -419,7 +419,7 @@ _081C7C8C: .4byte 0x888
 	thumb_func_end ShouldShowDownArrow
 
 	thumb_func_start MatchCall_MoveWindow
-MatchCall_MoveWindow: @ 0x081C7C90
+MatchCall_MoveWindow:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -487,7 +487,7 @@ _081C7D0C: .4byte sMoveWindowDownIndex
 	thumb_func_end MatchCall_MoveWindow
 
 	thumb_func_start CreateMoveListWindowTask
-CreateMoveListWindowTask: @ 0x081C7D10
+CreateMoveListWindowTask:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -518,7 +518,7 @@ _081C7D44: .4byte LoopedTask_MoveListWindow
 	thumb_func_end CreateMoveListWindowTask
 
 	thumb_func_start LoopedTask_MoveListWindow
-LoopedTask_MoveListWindow: @ 0x081C7D48
+LoopedTask_MoveListWindow:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0x11
@@ -598,7 +598,7 @@ _081C7DD2:
 	thumb_func_end LoopedTask_MoveListWindow
 
 	thumb_func_start PokenavList_IsMoveWindowTaskActive
-PokenavList_IsMoveWindowTaskActive: @ 0x081C7DD8
+PokenavList_IsMoveWindowTaskActive:
 	push {lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -610,7 +610,7 @@ PokenavList_IsMoveWindowTaskActive: @ 0x081C7DD8
 	thumb_func_end PokenavList_IsMoveWindowTaskActive
 
 	thumb_func_start GetMatchCallWindowStruct
-GetMatchCallWindowStruct: @ 0x081C7DEC
+GetMatchCallWindowStruct:
 	push {lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -623,7 +623,7 @@ _081C7DFC: .4byte 0x888
 	thumb_func_end GetMatchCallWindowStruct
 
 	thumb_func_start MatchCall_MoveCursorUp
-MatchCall_MoveCursorUp: @ 0x081C7E00
+MatchCall_MoveCursorUp:
 	push {lr}
 	bl GetMatchCallWindowStruct
 	adds r1, r0, #0
@@ -653,7 +653,7 @@ _081C7E2E:
 	thumb_func_end MatchCall_MoveCursorUp
 
 	thumb_func_start MatchCall_MoveCursorDown
-MatchCall_MoveCursorDown: @ 0x081C7E34
+MatchCall_MoveCursorDown:
 	push {lr}
 	bl GetMatchCallWindowStruct
 	adds r2, r0, #0
@@ -690,7 +690,7 @@ _081C7E70:
 	thumb_func_end MatchCall_MoveCursorDown
 
 	thumb_func_start MatchCall_PageUp
-MatchCall_PageUp: @ 0x081C7E74
+MatchCall_PageUp:
 	push {r4, lr}
 	bl GetMatchCallWindowStruct
 	adds r4, r0, #0
@@ -728,7 +728,7 @@ _081C7EAE:
 	thumb_func_end MatchCall_PageUp
 
 	thumb_func_start MatchCall_PageDown
-MatchCall_PageDown: @ 0x081C7EB4
+MatchCall_PageDown:
 	push {r4, lr}
 	bl GetMatchCallWindowStruct
 	adds r4, r0, #0
@@ -775,7 +775,7 @@ _081C7EFE:
 	thumb_func_end MatchCall_PageDown
 
 	thumb_func_start GetSelectedMatchCall
-GetSelectedMatchCall: @ 0x081C7F04
+GetSelectedMatchCall:
 	push {lr}
 	bl GetMatchCallWindowStruct
 	adds r1, r0, #0
@@ -788,7 +788,7 @@ GetSelectedMatchCall: @ 0x081C7F04
 	thumb_func_end GetSelectedMatchCall
 
 	thumb_func_start GetMatchCallListTopIndex
-GetMatchCallListTopIndex: @ 0x081C7F18
+GetMatchCallListTopIndex:
 	push {lr}
 	bl GetMatchCallWindowStruct
 	ldrh r0, [r0]
@@ -797,7 +797,7 @@ GetMatchCallListTopIndex: @ 0x081C7F18
 	thumb_func_end GetMatchCallListTopIndex
 
 	thumb_func_start PokenavList_EraseListForCheckPage
-PokenavList_EraseListForCheckPage: @ 0x081C7F24
+PokenavList_EraseListForCheckPage:
 	push {r4, lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -822,7 +822,7 @@ _081C7F50: .4byte LoopedTask_EraseListForCheckPage
 	thumb_func_end PokenavList_EraseListForCheckPage
 
 	thumb_func_start PrintCheckPageInfo
-PrintCheckPageInfo: @ 0x081C7F54
+PrintCheckPageInfo:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -856,7 +856,7 @@ _081C7F94: .4byte LoopedTask_PrintCheckPageInfo
 	thumb_func_end PrintCheckPageInfo
 
 	thumb_func_start PokenavList_ReshowListFromCheckPage
-PokenavList_ReshowListFromCheckPage: @ 0x081C7F98
+PokenavList_ReshowListFromCheckPage:
 	push {r4, lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -881,7 +881,7 @@ _081C7FC4: .4byte LoopedTask_ReshowListFromCheckPage
 	thumb_func_end PokenavList_ReshowListFromCheckPage
 
 	thumb_func_start PokenavList_IsTaskActive
-PokenavList_IsTaskActive: @ 0x081C7FC8
+PokenavList_IsTaskActive:
 	push {lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -895,7 +895,7 @@ PokenavList_IsTaskActive: @ 0x081C7FC8
 	thumb_func_end PokenavList_IsTaskActive
 
 	thumb_func_start PokenavList_DrawCurrentItemIcon
-PokenavList_DrawCurrentItemIcon: @ 0x081C7FE0
+PokenavList_DrawCurrentItemIcon:
 	push {r4, lr}
 	movs r0, #0x11
 	bl GetSubstructPtr
@@ -923,7 +923,7 @@ _081C8014: .4byte 0x888
 	thumb_func_end PokenavList_DrawCurrentItemIcon
 
 	thumb_func_start LoopedTask_EraseListForCheckPage
-LoopedTask_EraseListForCheckPage: @ 0x081C8018
+LoopedTask_EraseListForCheckPage:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x11
@@ -1038,7 +1038,7 @@ _081C80FC: .4byte 0x0000088E
 	thumb_func_end LoopedTask_EraseListForCheckPage
 
 	thumb_func_start LoopedTask_PrintCheckPageInfo
-LoopedTask_PrintCheckPageInfo: @ 0x081C8100
+LoopedTask_PrintCheckPageInfo:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x11
@@ -1140,7 +1140,7 @@ _081C81CA:
 	thumb_func_end LoopedTask_PrintCheckPageInfo
 
 	thumb_func_start LoopedTask_ReshowListFromCheckPage
-LoopedTask_ReshowListFromCheckPage: @ 0x081C81D0
+LoopedTask_ReshowListFromCheckPage:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -1304,7 +1304,7 @@ _081C830E:
 	thumb_func_end LoopedTask_ReshowListFromCheckPage
 
 	thumb_func_start EraseListEntry
-EraseListEntry: @ 0x081C8318
+EraseListEntry:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1423,7 +1423,7 @@ _081C8408: .4byte 0x001FFFFF
 	thumb_func_end EraseListEntry
 
 	thumb_func_start SetListMarginTile
-SetListMarginTile: @ 0x081C840C
+SetListMarginTile:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1467,7 +1467,7 @@ _081C8446:
 	thumb_func_end SetListMarginTile
 
 	thumb_func_start PrintCheckPageTrainerName
-PrintCheckPageTrainerName: @ 0x081C845C
+PrintCheckPageTrainerName:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -1489,7 +1489,7 @@ PrintCheckPageTrainerName: @ 0x081C845C
 	thumb_func_end PrintCheckPageTrainerName
 
 	thumb_func_start PrintCheckPageTrainerName_Continue
-PrintCheckPageTrainerName_Continue: @ 0x081C8484
+PrintCheckPageTrainerName_Continue:
 	ldrh r0, [r4, #8]
 	ldrh r1, [r5]
 	ldrh r2, [r4, #0xa]
@@ -1544,7 +1544,7 @@ _081C84F0: .4byte gPokenavMatchCallUiData_085F15A8
 	thumb_func_end PrintCheckPageTrainerName_Continue
 
 	thumb_func_start PrintMatchCallListTrainerName
-PrintMatchCallListTrainerName: @ 0x081C84F4
+PrintMatchCallListTrainerName:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -1561,7 +1561,7 @@ PrintMatchCallListTrainerName: @ 0x081C84F4
 	thumb_func_end PrintMatchCallListTrainerName
 
 	thumb_func_start PrintMatchCallListTrainerName_Continue
-PrintMatchCallListTrainerName_Continue: @ 0x081C8510
+PrintMatchCallListTrainerName_Continue:
 	ldrb r0, [r4, #8]
 	ldrh r3, [r4, #0xa]
 	lsls r3, r3, #0x14
@@ -1603,7 +1603,7 @@ PrintMatchCallListTrainerName_Continue: @ 0x081C8510
 	thumb_func_end PrintMatchCallListTrainerName_Continue
 
 	thumb_func_start PrintMatchCallFieldNames
-PrintMatchCallFieldNames: @ 0x081C8564
+PrintMatchCallFieldNames:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -1678,7 +1678,7 @@ _081C85F8: .4byte gPokenavMatchCallUiData_085F15B8
 	thumb_func_end PrintMatchCallFieldNames
 
 	thumb_func_start PrintMatchCallFlavorText
-PrintMatchCallFlavorText: @ 0x081C85FC
+PrintMatchCallFlavorText:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r1, #0
@@ -1744,7 +1744,7 @@ _081C8674:
 	thumb_func_end PrintMatchCallFlavorText
 
 	thumb_func_start LoadListArrowGfx
-LoadListArrowGfx: @ 0x081C867C
+LoadListArrowGfx:
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r4, _081C869C
@@ -1766,7 +1766,7 @@ _081C86A0: .4byte gPokenavMatchCallUiData_085F15C8
 	thumb_func_end LoadListArrowGfx
 
 	thumb_func_start CreateListArrowSprites
-CreateListArrowSprites: @ 0x081C86A4
+CreateListArrowSprites:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -1880,7 +1880,7 @@ _081C8790: .4byte SpriteCB_MatchCallUpArrow
 	thumb_func_end CreateListArrowSprites
 
 	thumb_func_start DestroyListArrows
-DestroyListArrows: @ 0x081C8794
+DestroyListArrows:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x3c]
@@ -1899,7 +1899,7 @@ DestroyListArrows: @ 0x081C8794
 	thumb_func_end DestroyListArrows
 
 	thumb_func_start ToggleMatchCallArrows
-ToggleMatchCallArrows: @ 0x081C87BC
+ToggleMatchCallArrows:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1961,7 +1961,7 @@ _081C8830: .4byte SpriteCB_MatchCallDownArrow
 	thumb_func_end ToggleMatchCallArrows
 
 	thumb_func_start SpriteCB_MatchCallRightArrow
-SpriteCB_MatchCallRightArrow: @ 0x081C8834
+SpriteCB_MatchCallRightArrow:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x11
@@ -1979,7 +1979,7 @@ _081C8850: .4byte 0x0000088E
 	thumb_func_end SpriteCB_MatchCallRightArrow
 
 	thumb_func_start SpriteCB_MatchCallDownArrow
-SpriteCB_MatchCallDownArrow: @ 0x081C8854
+SpriteCB_MatchCallDownArrow:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x3c
@@ -2027,7 +2027,7 @@ _081C88A0:
 	thumb_func_end SpriteCB_MatchCallDownArrow
 
 	thumb_func_start SpriteCB_MatchCallUpArrow
-SpriteCB_MatchCallUpArrow: @ 0x081C88A8
+SpriteCB_MatchCallUpArrow:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x3c
@@ -2075,7 +2075,7 @@ _081C88F6:
 	thumb_func_end SpriteCB_MatchCallUpArrow
 
 	thumb_func_start ToggleMatchCallVerticalArrows
-ToggleMatchCallVerticalArrows: @ 0x081C88FC
+ToggleMatchCallVerticalArrows:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x11
@@ -2090,7 +2090,7 @@ ToggleMatchCallVerticalArrows: @ 0x081C88FC
 	thumb_func_end ToggleMatchCallVerticalArrows
 
 	thumb_func_start InitPokenavListWindowState
-InitPokenavListWindowState: @ 0x081C8914
+InitPokenavListWindowState:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	ldr r0, [r1]
@@ -2135,7 +2135,7 @@ _081C895A:
 	thumb_func_end InitPokenavListWindowState
 
 	thumb_func_start CopyPokenavListMenuTemplate
-CopyPokenavListMenuTemplate: @ 0x081C8960
+CopyPokenavListMenuTemplate:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}

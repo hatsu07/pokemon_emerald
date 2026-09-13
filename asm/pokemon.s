@@ -78,7 +78,7 @@ ZeroMonData:
 	thumb_func_end ZeroMonData
 
 	thumb_func_start ZeroPlayerPartyMons
-ZeroPlayerPartyMons: @ 0x080676F0
+ZeroPlayerPartyMons:
 	push {r4, r5, lr}
 	ldr r4, _0806770C
 	movs r0, #0xfa
@@ -173,7 +173,7 @@ CreateMon:
 	thumb_func_end CreateMon
 
 	thumb_func_start CreateBoxMon
-CreateBoxMon: @ 0x080677A0
+CreateBoxMon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -403,7 +403,7 @@ _0806786E:
 	bl SetBoxMonData
 	b _08067A34
 	.align 2, 0
-_08067998: .4byte 0x03005AF0
+_08067998: .4byte gSaveBlock2Ptr
 _0806799C: .4byte gGameLanguage
 _080679A0: .4byte gSpeciesInfo
 _080679A4: .4byte gExperienceTables
@@ -504,7 +504,7 @@ _08067A70: .4byte gSpeciesInfo
 	thumb_func_end CreateBoxMon
 
 	thumb_func_start CreateMonWithNature
-CreateMonWithNature: @ 0x08067A74
+CreateMonWithNature:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -557,7 +557,7 @@ _08067A94:
 	thumb_func_end CreateMonWithNature
 
 	thumb_func_start CreateMonWithGenderNatureLetter
-CreateMonWithGenderNatureLetter: @ 0x08067ADC
+CreateMonWithGenderNatureLetter:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -682,7 +682,7 @@ _08067BB2:
 	thumb_func_end CreateMonWithGenderNatureLetter
 
 	thumb_func_start CreateMaleMon
-CreateMaleMon: @ 0x08067BDC
+CreateMaleMon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -733,7 +733,7 @@ _08067BEE:
 	thumb_func_end CreateMaleMon
 
 	thumb_func_start CreateMonWithIVsPersonality
-CreateMonWithIVsPersonality: @ 0x08067C44
+CreateMonWithIVsPersonality:
 	push {r4, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -766,7 +766,7 @@ CreateMonWithIVsPersonality: @ 0x08067C44
 	thumb_func_end CreateMonWithIVsPersonality
 
 	thumb_func_start CreateMonWithIVsOTID
-CreateMonWithIVsOTID: @ 0x08067C84
+CreateMonWithIVsOTID:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -820,7 +820,7 @@ CreateMonWithIVsOTID: @ 0x08067C84
 	thumb_func_end CreateMonWithIVsOTID
 
 	thumb_func_start CreateMonWithEVSpread
-CreateMonWithEVSpread: @ 0x08067CF8
+CreateMonWithEVSpread:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -892,7 +892,7 @@ _08067D64:
 	thumb_func_end CreateMonWithEVSpread
 
 	thumb_func_start CreateBattleTowerMon
-CreateBattleTowerMon: @ 0x08067D80
+CreateBattleTowerMon:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -1044,7 +1044,7 @@ _08067DA6:
 	thumb_func_end CreateBattleTowerMon
 
 	thumb_func_start CreateBattleTowerMon2
-CreateBattleTowerMon2: @ 0x08067ED0
+CreateBattleTowerMon2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1071,7 +1071,7 @@ CreateBattleTowerMon2: @ 0x08067ED0
 	lsrs r3, r0, #0x18
 	b _08067F14
 	.align 2, 0
-_08067F04: .4byte 0x03005AF0
+_08067F04: .4byte gSaveBlock2Ptr
 _08067F08: .4byte 0x00000CA9
 _08067F0C:
 	movs r3, #0x32
@@ -1467,7 +1467,7 @@ _0806821A:
 	thumb_func_end CreateMonWithEVSpreadNatureOTID
 
 	thumb_func_start ConvertPokemonToBattleTowerPokemon
-ConvertPokemonToBattleTowerPokemon: @ 0x0806823C
+ConvertPokemonToBattleTowerPokemon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1662,7 +1662,7 @@ _080683E4: .4byte 0xFFFFFE0F
 	thumb_func_end ConvertPokemonToBattleTowerPokemon
 
 	thumb_func_start CreateObedientMon
-CreateObedientMon: @ 0x080683E8
+CreateObedientMon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1915,7 +1915,7 @@ _080685E0: .4byte sDeoxysBaseStats
 	thumb_func_end GetDeoxysStat
 
 	thumb_func_start SetDeoxysStats
-SetDeoxysStats: @ 0x080685E4
+SetDeoxysStats:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r5, #0
@@ -2043,7 +2043,7 @@ _080686EC: .4byte gUnionRoomFacilityClasses
 	thumb_func_end GetUnionRoomTrainerPic
 
 	thumb_func_start GetUnionRoomTrainerClass
-GetUnionRoomTrainerClass: @ 0x080686F0
+GetUnionRoomTrainerClass:
 	push {lr}
 	ldr r0, _0806870C
 	ldr r0, [r0]
@@ -2143,7 +2143,7 @@ _080687B4: .4byte gEnemyParty
 	thumb_func_end CreateObedientEnemyMon
 
 	thumb_func_start CalculateBoxMonChecksum
-CalculateBoxMonChecksum: @ 0x080687B8
+CalculateBoxMonChecksum:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2221,7 +2221,7 @@ _0806882E:
 	thumb_func_end CalculateBoxMonChecksum
 
 	thumb_func_start CalculateMonStats
-CalculateMonStats: @ 0x0806884C
+CalculateMonStats:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2575,7 +2575,7 @@ _08068B34:
 	thumb_func_end CalculateMonStats
 
 	thumb_func_start BoxMonToMon
-BoxMonToMon: @ 0x08068B44
+BoxMonToMon:
 	push {r4, lr}
 	sub sp, #4
 	adds r2, r0, #0
@@ -2613,7 +2613,7 @@ BoxMonToMon: @ 0x08068B44
 	thumb_func_end BoxMonToMon
 
 	thumb_func_start GetLevelFromMonExp
-GetLevelFromMonExp: @ 0x08068B94
+GetLevelFromMonExp:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r1, #0xb
@@ -2669,7 +2669,7 @@ _08068BFC: .4byte gSpeciesInfo
 	thumb_func_end GetLevelFromMonExp
 
 	thumb_func_start GetLevelFromBoxMonExp
-GetLevelFromBoxMonExp: @ 0x08068C00
+GetLevelFromBoxMonExp:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r1, #0xb
@@ -2725,7 +2725,7 @@ _08068C68: .4byte gSpeciesInfo
 	thumb_func_end GetLevelFromBoxMonExp
 
 	thumb_func_start GiveMoveToMon
-GiveMoveToMon: @ 0x08068C6C
+GiveMoveToMon:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -2738,7 +2738,7 @@ GiveMoveToMon: @ 0x08068C6C
 	thumb_func_end GiveMoveToMon
 
 	thumb_func_start GiveMoveToBoxMon
-GiveMoveToBoxMon: @ 0x08068C80
+GiveMoveToBoxMon:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -2798,7 +2798,7 @@ _08068CEC: .4byte 0x0000FFFF
 	thumb_func_end GiveMoveToBoxMon
 
 	thumb_func_start GiveMoveToBattleMon
-GiveMoveToBattleMon: @ 0x08068CF0
+GiveMoveToBattleMon:
 	push {r4, r5, lr}
 	lsls r1, r1, #0x10
 	lsrs r4, r1, #0x10
@@ -2839,7 +2839,7 @@ _08068D30: .4byte 0x0000FFFF
 	thumb_func_end GiveMoveToBattleMon
 
 	thumb_func_start SetMonMoveSlot
-SetMonMoveSlot: @ 0x08068D34
+SetMonMoveSlot:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2873,7 +2873,7 @@ _08068D70: .4byte gBattleMoves + 4
 	thumb_func_end SetMonMoveSlot
 
 	thumb_func_start SetBattleMonMoveSlot
-SetBattleMonMoveSlot: @ 0x08068D74
+SetBattleMonMoveSlot:
 	push {r4, lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -2901,7 +2901,7 @@ _08068DA0: .4byte gBattleMoves
 	thumb_func_end SetBattleMonMoveSlot
 
 	thumb_func_start MonRestorePP
-MonRestorePP: @ 0x08068DA4
+MonRestorePP:
 	push {lr}
 	bl GiveBoxMonInitialMoveset
 	pop {r0}
@@ -2910,7 +2910,7 @@ MonRestorePP: @ 0x08068DA4
 	thumb_func_end MonRestorePP
 
 	thumb_func_start GiveBoxMonInitialMoveset
-GiveBoxMonInitialMoveset: @ 0x08068DB0
+GiveBoxMonInitialMoveset:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2995,7 +2995,7 @@ _08068E54: .4byte 0x000001FF
 	thumb_func_end GiveBoxMonInitialMoveset
 
 	thumb_func_start MonTryLearningNewMove
-MonTryLearningNewMove: @ 0x08068E58
+MonTryLearningNewMove:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3131,7 +3131,7 @@ _08068F60: .4byte 0x000001FF
 	thumb_func_end MonTryLearningNewMove
 
 	thumb_func_start DeleteFirstMoveAndGiveMoveToMon
-DeleteFirstMoveAndGiveMoveToMon: @ 0x08068F64
+DeleteFirstMoveAndGiveMoveToMon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3303,7 +3303,7 @@ _080690B8: .4byte gBattleMoves
 	thumb_func_end DeleteFirstMoveAndGiveMoveToBoxMon
 
 	thumb_func_start CalculateBaseDamage
-CalculateBaseDamage: @ 0x080690BC
+CalculateBaseDamage:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4376,7 +4376,7 @@ _08069928: .4byte gBattleResources
 	thumb_func_end CalculateBaseDamage
 
 	thumb_func_start CountAliveMonsInBattle
-CountAliveMonsInBattle: @ 0x0806992C
+CountAliveMonsInBattle:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4497,7 +4497,7 @@ _08069A14: .4byte gBitTable
 	thumb_func_end CountAliveMonsInBattle
 
 	thumb_func_start ShouldGetStatBadgeBoost
-ShouldGetStatBadgeBoost: @ 0x08069A18
+ShouldGetStatBadgeBoost:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -4547,7 +4547,7 @@ _08069A6E:
 	thumb_func_end ShouldGetStatBadgeBoost
 
 	thumb_func_start GetDefaultMoveTarget
-GetDefaultMoveTarget: @ 0x08069A74
+GetDefaultMoveTarget:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4614,7 +4614,7 @@ _08069AE6:
 	thumb_func_end GetDefaultMoveTarget
 
 	thumb_func_start GetMonGender
-GetMonGender: @ 0x08069AF4
+GetMonGender:
 	push {lr}
 	bl GetBoxMonGender
 	lsls r0, r0, #0x18
@@ -4625,7 +4625,7 @@ GetMonGender: @ 0x08069AF4
 	thumb_func_end GetMonGender
 
 	thumb_func_start GetBoxMonGender
-GetBoxMonGender: @ 0x08069B04
+GetBoxMonGender:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0xb
@@ -4676,7 +4676,7 @@ _08069B5A:
 	thumb_func_end GetBoxMonGender
 
 	thumb_func_start GetGenderFromSpeciesAndPersonality
-GetGenderFromSpeciesAndPersonality: @ 0x08069B60
+GetGenderFromSpeciesAndPersonality:
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x10
@@ -4718,7 +4718,7 @@ _08069BA2:
 	thumb_func_end GetGenderFromSpeciesAndPersonality
 
 	thumb_func_start SetMultiuseSpriteTemplateToPokemon
-SetMultiuseSpriteTemplateToPokemon: @ 0x08069BA8
+SetMultiuseSpriteTemplateToPokemon:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -4823,7 +4823,7 @@ _08069C68: .4byte gMonFrontPicAnimTable
 	thumb_func_end SetMultiuseSpriteTemplateToPokemon
 
 	thumb_func_start SetMultiuseSpriteTemplateToTrainerBack
-SetMultiuseSpriteTemplateToTrainerBack: @ 0x08069C6C
+SetMultiuseSpriteTemplateToTrainerBack:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -4901,7 +4901,7 @@ _08069CFC: .4byte gTrainerFrontAnimsPtrTable
 	thumb_func_end SetMultiuseSpriteTemplateToTrainerBack
 
 	thumb_func_start SetMultiuseSpriteTemplateToTrainerFront
-SetMultiuseSpriteTemplateToTrainerFront: @ 0x08069D00
+SetMultiuseSpriteTemplateToTrainerFront:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -4956,7 +4956,7 @@ _08069D64: .4byte gTrainerFrontAnimsPtrTable
 	thumb_func_end SetMultiuseSpriteTemplateToTrainerFront
 
 	thumb_func_start EncryptBoxMon
-EncryptBoxMon: @ 0x08069D68
+EncryptBoxMon:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r4, #0
@@ -4979,7 +4979,7 @@ _08069D72:
 	thumb_func_end EncryptBoxMon
 
 	thumb_func_start DecryptBoxMon
-DecryptBoxMon: @ 0x08069D8C
+DecryptBoxMon:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r4, #0
@@ -5002,7 +5002,7 @@ _08069D96:
 	thumb_func_end DecryptBoxMon
 
 	thumb_func_start GetSubstruct
-GetSubstruct: @ 0x08069DB0
+GetSubstruct:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -5391,7 +5391,7 @@ _0806A050:
 	thumb_func_end GetSubstruct
 
 	thumb_func_start GetMonData
-GetMonData: @ 0x0806A058
+GetMonData:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -5547,7 +5547,7 @@ _0806A1AE:
 	thumb_func_end GetMonData
 
 	thumb_func_start GetBoxMonData
-GetBoxMonData: @ 0x0806A1B4
+GetBoxMonData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6288,7 +6288,7 @@ _0806A760:
 	thumb_func_end GetBoxMonData
 
 	thumb_func_start SetMonData
-SetMonData: @ 0x0806A774
+SetMonData:
 	push {lr}
 	adds r3, r0, #0
 	adds r0, r1, #0
@@ -6412,7 +6412,7 @@ _0806A858:
 	thumb_func_end SetMonData
 
 	thumb_func_start SetBoxMonData
-SetBoxMonData: @ 0x0806A864
+SetBoxMonData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7222,7 +7222,7 @@ _0806AECC: .4byte 0xFFFFFE0F
 	thumb_func_end SetBoxMonData
 
 	thumb_func_start CopyMon
-CopyMon: @ 0x0806AED0
+CopyMon:
 	push {lr}
 	bl memcpy
 	pop {r0}
@@ -7231,7 +7231,7 @@ CopyMon: @ 0x0806AED0
 	thumb_func_end CopyMon
 
 	thumb_func_start GiveMonToPlayer
-GiveMonToPlayer: @ 0x0806AEDC
+GiveMonToPlayer:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r4, _0806AF08
@@ -7251,7 +7251,7 @@ GiveMonToPlayer: @ 0x0806AEDC
 	movs r5, #0
 	b _0806AF0E
 	.align 2, 0
-_0806AF08: .4byte 0x03005AF0
+_0806AF08: .4byte gSaveBlock2Ptr
 _0806AF0C:
 	adds r5, #1
 _0806AF0E:
@@ -7292,7 +7292,7 @@ _0806AF52:
 	thumb_func_end GiveMonToPlayer
 
 	thumb_func_start SendMonToPC
-SendMonToPC: @ 0x0806AF58
+SendMonToPC:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7373,7 +7373,7 @@ _0806AFF8:
 	thumb_func_end SendMonToPC
 
 	thumb_func_start CalculatePlayerPartyCount
-CalculatePlayerPartyCount: @ 0x0806B004
+CalculatePlayerPartyCount:
 	push {r4, lr}
 	ldr r0, _0806B010
 	movs r1, #0
@@ -7411,7 +7411,7 @@ _0806B044: .4byte gPlayerParty
 	thumb_func_end CalculatePlayerPartyCount
 
 	thumb_func_start CalculateEnemyPartyCount
-CalculateEnemyPartyCount: @ 0x0806B048
+CalculateEnemyPartyCount:
 	push {r4, lr}
 	ldr r0, _0806B054
 	movs r1, #0
@@ -7449,7 +7449,7 @@ _0806B088: .4byte gEnemyParty
 	thumb_func_end CalculateEnemyPartyCount
 
 	thumb_func_start GetMonsStateToDoubles
-GetMonsStateToDoubles: @ 0x0806B08C
+GetMonsStateToDoubles:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	bl CalculatePlayerPartyCount
@@ -7509,7 +7509,7 @@ _0806B0FC: .4byte gPlayerParty
 	thumb_func_end GetMonsStateToDoubles
 
 	thumb_func_start GetMonsStateToDoubles_2
-GetMonsStateToDoubles_2: @ 0x0806B100
+GetMonsStateToDoubles_2:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	movs r5, #0
@@ -7560,7 +7560,7 @@ _0806B154:
 	thumb_func_end GetMonsStateToDoubles_2
 
 	thumb_func_start GetAbilityBySpecies
-GetAbilityBySpecies: @ 0x0806B15C
+GetAbilityBySpecies:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -7597,7 +7597,7 @@ _0806B19C: .4byte gSpeciesInfo
 	thumb_func_end GetAbilityBySpecies
 
 	thumb_func_start GetMonAbility
-GetMonAbility: @ 0x0806B1A0
+GetMonAbility:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0xb
@@ -7624,7 +7624,7 @@ GetMonAbility: @ 0x0806B1A0
 	thumb_func_end GetMonAbility
 
 	thumb_func_start CreateSecretBaseEnemyParty
-CreateSecretBaseEnemyParty: @ 0x0806B1D4
+CreateSecretBaseEnemyParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7768,7 +7768,7 @@ _0806B2F4: .4byte gBattleMoves + 4
 	thumb_func_end CreateSecretBaseEnemyParty
 
 	thumb_func_start GetSecretBaseTrainerClass
-GetSecretBaseTrainerClass: @ 0x0806B2F8
+GetSecretBaseTrainerClass:
 	push {r4, r5, lr}
 	ldr r5, _0806B32C
 	ldr r0, _0806B330
@@ -7800,7 +7800,7 @@ _0806B334: .4byte gFacilityClassToPicIndex
 	thumb_func_end GetSecretBaseTrainerClass
 
 	thumb_func_start GetSecretBaseTrainerPicIndex
-GetSecretBaseTrainerPicIndex: @ 0x0806B338
+GetSecretBaseTrainerPicIndex:
 	push {r4, r5, lr}
 	ldr r5, _0806B36C
 	ldr r0, _0806B370
@@ -7832,7 +7832,7 @@ _0806B374: .4byte gFacilityClassToTrainerClass
 	thumb_func_end GetSecretBaseTrainerPicIndex
 
 	thumb_func_start IsPlayerPartyAndPokemonStorageFull
-IsPlayerPartyAndPokemonStorageFull: @ 0x0806B378
+IsPlayerPartyAndPokemonStorageFull:
 	push {r4, lr}
 	movs r4, #0
 _0806B37C:
@@ -7863,7 +7863,7 @@ _0806B3A6:
 	thumb_func_end IsPlayerPartyAndPokemonStorageFull
 
 	thumb_func_start IsPokemonStorageFull
-IsPokemonStorageFull: @ 0x0806B3AC
+IsPokemonStorageFull:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 _0806B3B0:
@@ -7894,7 +7894,7 @@ _0806B3D6:
 	thumb_func_end IsPokemonStorageFull
 
 	thumb_func_start GetSpeciesName
-GetSpeciesName: @ 0x0806B3DC
+GetSpeciesName:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x10
@@ -7938,7 +7938,7 @@ _0806B418:
 	thumb_func_end GetSpeciesName
 
 	thumb_func_start CalculatePPWithBonus
-CalculatePPWithBonus: @ 0x0806B424
+CalculatePPWithBonus:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -7975,7 +7975,7 @@ _0806B468: .4byte gPPUpGetMask
 	thumb_func_end CalculatePPWithBonus
 
 	thumb_func_start RemoveMonPPBonus
-RemoveMonPPBonus: @ 0x0806B46C
+RemoveMonPPBonus:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -8007,7 +8007,7 @@ _0806B4A4: .4byte gPPUpClearMask
 	thumb_func_end RemoveMonPPBonus
 
 	thumb_func_start RemoveBattleMonPPBonus
-RemoveBattleMonPPBonus: @ 0x0806B4A8
+RemoveBattleMonPPBonus:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	adds r0, #0x3b
@@ -8023,7 +8023,7 @@ _0806B4BC: .4byte gPPUpClearMask
 	thumb_func_end RemoveBattleMonPPBonus
 
 	thumb_func_start CopyPlayerPartyMonToBattleData
-CopyPlayerPartyMonToBattleData: @ 0x0806B4C0
+CopyPlayerPartyMonToBattleData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8378,7 +8378,7 @@ _0806B7C4: .4byte gBattleStruct
 	thumb_func_end CopyPlayerPartyMonToBattleData
 
 	thumb_func_start ExecuteTableBasedItemEffect
-ExecuteTableBasedItemEffect: @ 0x0806B7C8
+ExecuteTableBasedItemEffect:
 	push {r4, lr}
 	sub sp, #4
 	lsls r1, r1, #0x10
@@ -8399,7 +8399,7 @@ ExecuteTableBasedItemEffect: @ 0x0806B7C8
 	thumb_func_end ExecuteTableBasedItemEffect
 
 	thumb_func_start PokemonUseItemEffects
-PokemonUseItemEffects: @ 0x0806B7EC
+PokemonUseItemEffects:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8467,7 +8467,7 @@ _0806B86C:
 	ldrb r0, [r0]
 	b _0806B888
 	.align 2, 0
-_0806B878: .4byte 0x03005AEC
+_0806B878: .4byte gSaveBlock1Ptr
 _0806B87C: .4byte 0x3226
 _0806B880:
 	bl ItemId_GetHoldEffect
@@ -8606,10 +8606,10 @@ _0806B990:
 	str r3, [sp, #0x24]
 	b _0806B9BC
 	.align 2, 0
-_0806B99C: .4byte 0x03005AEC
+_0806B99C: .4byte gSaveBlock1Ptr
 _0806B9A0: .4byte 0x3214
 
-	.LPokemonUseItemEffects_BeginEvolution: @ 0x0806B9A4
+	.LPokemonUseItemEffects_BeginEvolution:
 	mov r0, r8
 	movs r2, #0
 	ldr r3, [sp, #0x10]
@@ -8625,7 +8625,7 @@ _0806B9BC:
 	movs r5, #0
 	str r5, [sp, #0x1c]
 
-	.LPokemonUseItemEffects_Loop: @ 0x0806B9C0
+	.LPokemonUseItemEffects_Loop:
 	ldr r0, [sp, #0x1c]
 	cmp r0, #5
 	bls _0806B9CA
@@ -9438,7 +9438,7 @@ _0806C038:
 _0806C050: .4byte gAbsentBattlerFlags
 _0806C054: .4byte gBitTable
 _0806C058: .4byte gActiveBattler
-_0806C05C: .4byte 0x03005A70
+_0806C05C: .4byte gBattleResults
 _0806C060:
 	mov r0, r8
 	movs r1, #0x39
@@ -9592,7 +9592,7 @@ _0806C194: .4byte gMain
 _0806C198: .4byte 0x439
 _0806C19C: .4byte gBattleMons
 _0806C1A0: .4byte gActiveBattler
-_0806C1A4: .4byte 0x03005A70
+_0806C1A4: .4byte gBattleResults
 _0806C1A8:
 	ldr r1, _0806C1C0
 	ldr r0, [sp]
@@ -10401,7 +10401,7 @@ _0806C810:
 	bl .LPokemonUseItemEffects_Loop
 _0806C81E:
 	ldr r0, [sp, #0x20]
-.LPokemonUseItemEffects_Epilogue: @ 0x0806C820
+.LPokemonUseItemEffects_Epilogue:
 	add sp, #0x44
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -10413,7 +10413,7 @@ _0806C81E:
 	thumb_func_end PokemonUseItemEffects
 
 	thumb_func_start HealStatusConditions
-HealStatusConditions: @ 0x0806C830
+HealStatusConditions:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -10471,7 +10471,7 @@ _0806C896:
 	thumb_func_end HealStatusConditions
 
 	thumb_func_start GetItemEffectParamOffset
-GetItemEffectParamOffset: @ 0x0806C8A0
+GetItemEffectParamOffset:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -10654,7 +10654,7 @@ _0806C9E0:
 	thumb_func_end GetItemEffectParamOffset
 
 	thumb_func_start BufferStatRoseMessage
-BufferStatRoseMessage: @ 0x0806C9E8
+BufferStatRoseMessage:
 	push {lr}
 	ldr r2, _0806CA1C
 	ldr r1, _0806CA20
@@ -10689,7 +10689,7 @@ _0806CA38: .4byte gPokemonData_085AA894
 	thumb_func_end BufferStatRoseMessage
 
 	thumb_func_start UseStatIncreaseItem
-UseStatIncreaseItem: @ 0x0806CA3C
+UseStatIncreaseItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -10725,7 +10725,7 @@ _0806CA7C:
 	adds r7, r0, r1
 	b _0806CA9A
 	.align 2, 0
-_0806CA88: .4byte 0x03005AEC
+_0806CA88: .4byte gSaveBlock1Ptr
 _0806CA8C: .4byte 0x3214
 _0806CA90:
 	ldr r1, _0806CAD4
@@ -10807,7 +10807,7 @@ _0806CB30: .4byte gDisplayedStringBattle
 	thumb_func_end UseStatIncreaseItem
 
 	thumb_func_start GetNature
-GetNature: @ 0x0806CB34
+GetNature:
 	push {lr}
 	movs r1, #0
 	movs r2, #0
@@ -10821,7 +10821,7 @@ GetNature: @ 0x0806CB34
 	thumb_func_end GetNature
 
 	thumb_func_start GetNatureFromPersonality
-GetNatureFromPersonality: @ 0x0806CB4C
+GetNatureFromPersonality:
 	push {lr}
 	movs r1, #0x19
 	bl __umodsi3
@@ -10832,7 +10832,7 @@ GetNatureFromPersonality: @ 0x0806CB4C
 	thumb_func_end GetNatureFromPersonality
 
 	thumb_func_start GetEvolutionTargetSpecies
-GetEvolutionTargetSpecies: @ 0x0806CB5C
+GetEvolutionTargetSpecies:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10884,7 +10884,7 @@ GetEvolutionTargetSpecies: @ 0x0806CB5C
 	ldrb r0, [r0]
 	b _0806CBD8
 	.align 2, 0
-_0806CBC8: .4byte 0x03005AEC
+_0806CBC8: .4byte gSaveBlock1Ptr
 _0806CBCC: .4byte 0x3226
 _0806CBD0:
 	bl ItemId_GetHoldEffect
@@ -11006,7 +11006,7 @@ _0806CCBE:
 _0806CCC6:
 	b _0806CCE2
 	.align 2, 0
-_0806CCC8: .4byte 0x03005A50
+_0806CCC8: .4byte gLocalTime
 .LGetEvolutionTargetSpecies_Case2:
 	bl RtcCalcLocalTime
 	ldr r0, _0806CCF4
@@ -11030,7 +11030,7 @@ _0806CCEC:
 	mov sl, r0
 	b .LGetEvolutionTargetSpecies_Case4_5_6_13
 	.align 2, 0
-_0806CCF4: .4byte 0x03005A50
+_0806CCF4: .4byte gLocalTime
 _0806CCF8: .4byte gEvolutionTable_None
 .LGetEvolutionTargetSpecies_Case3:
 	adds r0, r6, r7
@@ -11243,7 +11243,7 @@ _0806CE74:
 	thumb_func_end GetEvolutionTargetSpecies
 
 	thumb_func_start HoennPokedexNumToSpecies
-HoennPokedexNumToSpecies: @ 0x0806CE84
+HoennPokedexNumToSpecies:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -11287,7 +11287,7 @@ _0806CECA:
 	thumb_func_end HoennPokedexNumToSpecies
 
 	thumb_func_start NationalPokedexNumToSpecies
-NationalPokedexNumToSpecies: @ 0x0806CED0
+NationalPokedexNumToSpecies:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -11331,7 +11331,7 @@ _0806CF16:
 	thumb_func_end NationalPokedexNumToSpecies
 
 	thumb_func_start NationalToHoennOrder
-NationalToHoennOrder: @ 0x0806CF1C
+NationalToHoennOrder:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -11375,7 +11375,7 @@ _0806CF62:
 	thumb_func_end NationalToHoennOrder
 
 	thumb_func_start HoennToNationalOrder
-HoennToNationalOrder: @ 0x0806CF68
+HoennToNationalOrder:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -11398,7 +11398,7 @@ _0806CF86:
 	thumb_func_end HoennToNationalOrder
 
 	thumb_func_start SpeciesToHoennPokedexNum
-SpeciesToHoennPokedexNum: @ 0x0806CF8C
+SpeciesToHoennPokedexNum:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -11421,7 +11421,7 @@ _0806CFAA:
 	thumb_func_end SpeciesToHoennPokedexNum
 
 	thumb_func_start SpeciesToNationalPokedexNum
-SpeciesToNationalPokedexNum: @ 0x0806CFB0
+SpeciesToNationalPokedexNum:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -11444,7 +11444,7 @@ _0806CFCE:
 	thumb_func_end SpeciesToNationalPokedexNum
 
 	thumb_func_start SpeciesToCryId
-SpeciesToCryId: @ 0x0806CFD4
+SpeciesToCryId:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -11474,7 +11474,7 @@ _0806D002:
 	thumb_func_end SpeciesToCryId
 
 	thumb_func_start DrawSpindaSpotsUnused
-DrawSpindaSpotsUnused: @ 0x0806D008
+DrawSpindaSpotsUnused:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11628,7 +11628,7 @@ _0806D116:
 	thumb_func_end DrawSpindaSpotsUnused
 
 	thumb_func_start DrawSpindaSpots
-DrawSpindaSpots: @ 0x0806D128
+DrawSpindaSpots:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11778,7 +11778,7 @@ _0806D22A:
 	thumb_func_end DrawSpindaSpots
 
 	thumb_func_start EvolutionRenameMonIfDefaultNickname
-EvolutionRenameMonIfDefaultNickname: @ 0x0806D23C
+EvolutionRenameMonIfDefaultNickname:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r4, r1, #0
@@ -11816,7 +11816,7 @@ _0806D284: .4byte gSpeciesNames
 	thumb_func_end EvolutionRenameMonIfDefaultNickname
 
 	thumb_func_start GetPlayerFlankId
-GetPlayerFlankId: @ 0x0806D288
+GetPlayerFlankId:
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r4, _0806D2B0
@@ -11854,7 +11854,7 @@ _0806D2BE:
 	thumb_func_end GetPlayerFlankId
 
 	thumb_func_start GetLinkTrainerFlankId
-GetLinkTrainerFlankId: @ 0x0806D2C8
+GetLinkTrainerFlankId:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -11889,7 +11889,7 @@ _0806D2FA:
 	thumb_func_end GetLinkTrainerFlankId
 
 	thumb_func_start GetBattlerMultiplayerId
-GetBattlerMultiplayerId: @ 0x0806D300
+GetBattlerMultiplayerId:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -11914,7 +11914,7 @@ _0806D31E:
 	thumb_func_end GetBattlerMultiplayerId
 
 	thumb_func_start GetTrainerEncounterMusicId
-GetTrainerEncounterMusicId: @ 0x0806D324
+GetTrainerEncounterMusicId:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -11953,7 +11953,7 @@ _0806D366:
 	thumb_func_end GetTrainerEncounterMusicId
 
 	thumb_func_start ModifyStatByNature
-ModifyStatByNature: @ 0x0806D36C
+ModifyStatByNature:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -12009,7 +12009,7 @@ _0806D3C6:
 	thumb_func_end ModifyStatByNature
 
 	thumb_func_start AdjustFriendship
-AdjustFriendship: @ 0x0806D3CC
+AdjustFriendship:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -12058,7 +12058,7 @@ _0806D424:
 	ldrb r4, [r0]
 	b _0806D440
 	.align 2, 0
-_0806D430: .4byte 0x03005AEC
+_0806D430: .4byte gSaveBlock1Ptr
 _0806D434: .4byte 0x3226
 _0806D438:
 	bl ItemId_GetHoldEffect
@@ -12221,7 +12221,7 @@ _0806D56C: .4byte sFriendshipEventModifiers
 	thumb_func_end AdjustFriendship
 
 	thumb_func_start MonGainEVs
-MonGainEVs: @ 0x0806D570
+MonGainEVs:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12377,7 +12377,7 @@ _0806D694:
 	ldrb r0, [r0]
 	b _0806D6B0
 	.align 2, 0
-_0806D6A0: .4byte 0x03005AEC
+_0806D6A0: .4byte gSaveBlock1Ptr
 _0806D6A4: .4byte 0x3226
 _0806D6A8:
 	bl ItemId_GetHoldEffect
@@ -12446,7 +12446,7 @@ _0806D71C: .4byte 0x000001FD
 	thumb_func_end MonGainEVs
 
 	thumb_func_start GetMonEVCount
-GetMonEVCount: @ 0x0806D720
+GetMonEVCount:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r5, #0
@@ -12470,7 +12470,7 @@ _0806D728:
 	thumb_func_end GetMonEVCount
 
 	thumb_func_start RandomlyGivePartyPokerus
-RandomlyGivePartyPokerus: @ 0x0806D748
+RandomlyGivePartyPokerus:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -12570,7 +12570,7 @@ _0806D80C: .4byte gBitTable
 	thumb_func_end RandomlyGivePartyPokerus
 
 	thumb_func_start CheckPartyPokerus
-CheckPartyPokerus: @ 0x0806D810
+CheckPartyPokerus:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -12628,7 +12628,7 @@ _0806D86C:
 	thumb_func_end CheckPartyPokerus
 
 	thumb_func_start CheckPartyHasHadPokerus
-CheckPartyHasHadPokerus: @ 0x0806D878
+CheckPartyHasHadPokerus:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -12682,7 +12682,7 @@ _0806D8CC:
 	thumb_func_end CheckPartyHasHadPokerus
 
 	thumb_func_start UpdatePartyPokerusTime
-UpdatePartyPokerusTime: @ 0x0806D8D8
+UpdatePartyPokerusTime:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x10
@@ -12753,7 +12753,7 @@ _0806D954: .4byte gPlayerParty
 	thumb_func_end UpdatePartyPokerusTime
 
 	thumb_func_start PartySpreadPokerus
-PartySpreadPokerus: @ 0x0806D958
+PartySpreadPokerus:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -12841,7 +12841,7 @@ _0806D9FE:
 	thumb_func_end PartySpreadPokerus
 
 	thumb_func_start TryIncrementMonLevel
-TryIncrementMonLevel: @ 0x0806DA08
+TryIncrementMonLevel:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -12918,7 +12918,7 @@ _0806DA98:
 	thumb_func_end TryIncrementMonLevel
 
 	thumb_func_start CanMonLearnTMHM
-CanMonLearnTMHM: @ 0x0806DAA0
+CanMonLearnTMHM:
 	push {r4, r5, lr}
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
@@ -12968,7 +12968,7 @@ _0806DAF4: .4byte gTMHMLearnsets
 	thumb_func_end CanMonLearnTMHM
 
 	thumb_func_start CanSpeciesLearnTMHM
-CanSpeciesLearnTMHM: @ 0x0806DAF8
+CanSpeciesLearnTMHM:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -13015,7 +13015,7 @@ _0806DB44: .4byte gTMHMLearnsets
 	thumb_func_end CanSpeciesLearnTMHM
 
 	thumb_func_start GetMoveRelearnerMoves
-GetMoveRelearnerMoves: @ 0x0806DB48
+GetMoveRelearnerMoves:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -13189,7 +13189,7 @@ _0806DC94: .4byte 0x000001FF
 	thumb_func_end GetMoveRelearnerMoves
 
 	thumb_func_start GetLevelUpMovesBySpecies
-GetLevelUpMovesBySpecies: @ 0x0806DC98
+GetLevelUpMovesBySpecies:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x10
@@ -13237,7 +13237,7 @@ _0806DCEC: .4byte 0x000001FF
 	thumb_func_end GetLevelUpMovesBySpecies
 
 	thumb_func_start GetNumberOfRelearnableMoves
-GetNumberOfRelearnableMoves: @ 0x0806DCF0
+GetNumberOfRelearnableMoves:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -13423,7 +13423,7 @@ _0806DE50: .4byte 0x000001FF
 	thumb_func_end GetNumberOfRelearnableMoves
 
 	thumb_func_start SpeciesToPokedexNum
-SpeciesToPokedexNum: @ 0x0806DE54
+SpeciesToPokedexNum:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -13454,7 +13454,7 @@ _0806DE86:
 	thumb_func_end SpeciesToPokedexNum
 
 	thumb_func_start IsSpeciesInHoennDex
-IsSpeciesInHoennDex: @ 0x0806DE8C
+IsSpeciesInHoennDex:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -13473,7 +13473,7 @@ _0806DEA4:
 	thumb_func_end IsSpeciesInHoennDex
 
 	thumb_func_start ClearBattleMonForms
-ClearBattleMonForms: @ 0x0806DEA8
+ClearBattleMonForms:
 	push {lr}
 	ldr r1, _0806DEBC
 	movs r2, #0
@@ -13490,7 +13490,7 @@ _0806DEBC: .4byte gBattleMonForms
 	thumb_func_end ClearBattleMonForms
 
 	thumb_func_start GetBattleBGM
-GetBattleBGM: @ 0x0806DEC0
+GetBattleBGM:
 	push {lr}
 	ldr r0, _0806DED8
 	ldr r1, [r0]
@@ -13705,7 +13705,7 @@ _0806E0D2:
 	thumb_func_end GetBattleBGM
 
 	thumb_func_start PlayBattleBGM
-PlayBattleBGM: @ 0x0806E0D8
+PlayBattleBGM:
 	push {lr}
 	bl ResetMapMusic
 	bl m4aMPlayAllStop
@@ -13719,7 +13719,7 @@ PlayBattleBGM: @ 0x0806E0D8
 	thumb_func_end PlayBattleBGM
 
 	thumb_func_start PlayMapChosenOrBattleBGM
-PlayMapChosenOrBattleBGM: @ 0x0806E0F4
+PlayMapChosenOrBattleBGM:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -13742,7 +13742,7 @@ _0806E11A:
 	thumb_func_end PlayMapChosenOrBattleBGM
 
 	thumb_func_start CreateTask_PlayMapChosenOrBattleBGM
-CreateTask_PlayMapChosenOrBattleBGM: @ 0x0806E120
+CreateTask_PlayMapChosenOrBattleBGM:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -13765,11 +13765,11 @@ CreateTask_PlayMapChosenOrBattleBGM: @ 0x0806E120
 	bx r0
 	.align 2, 0
 _0806E150: .4byte Task_PlayMapChosenOrBattleBGM
-_0806E154: .4byte 0x03005B60
+_0806E154: .4byte gTasks
 	thumb_func_end CreateTask_PlayMapChosenOrBattleBGM
 
 	thumb_func_start Task_PlayMapChosenOrBattleBGM
-Task_PlayMapChosenOrBattleBGM: @ 0x0806E158
+Task_PlayMapChosenOrBattleBGM:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -13786,7 +13786,7 @@ Task_PlayMapChosenOrBattleBGM: @ 0x0806E158
 	bl PlayNewMapMusic
 	b _0806E188
 	.align 2, 0
-_0806E178: .4byte 0x03005B60
+_0806E178: .4byte gTasks
 _0806E17C:
 	bl GetBattleBGM
 	lsls r0, r0, #0x10
@@ -13801,7 +13801,7 @@ _0806E188:
 	thumb_func_end Task_PlayMapChosenOrBattleBGM
 
 	thumb_func_start GetMonFrontSpritePal
-GetMonFrontSpritePal: @ 0x0806E194
+GetMonFrontSpritePal:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r1, #0x41
@@ -13829,7 +13829,7 @@ GetMonFrontSpritePal: @ 0x0806E194
 	thumb_func_end GetMonFrontSpritePal
 
 	thumb_func_start GetMonSpritePalFromSpeciesAndPersonality
-GetMonSpritePalFromSpeciesAndPersonality: @ 0x0806E1CC
+GetMonSpritePalFromSpeciesAndPersonality:
 	push {r4, r5, lr}
 	adds r3, r2, #0
 	lsls r0, r0, #0x10
@@ -13876,7 +13876,7 @@ _0806E21C: .4byte gMonShinyPaletteTable
 	thumb_func_end GetMonSpritePalFromSpeciesAndPersonality
 
 	thumb_func_start GetMonSpritePalStruct
-GetMonSpritePalStruct: @ 0x0806E220
+GetMonSpritePalStruct:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r1, #0x41
@@ -13904,7 +13904,7 @@ GetMonSpritePalStruct: @ 0x0806E220
 	thumb_func_end GetMonSpritePalStruct
 
 	thumb_func_start GetMonSpritePalStructFromOtIdPersonality
-GetMonSpritePalStructFromOtIdPersonality: @ 0x0806E258
+GetMonSpritePalStructFromOtIdPersonality:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -13937,7 +13937,7 @@ _0806E28C: .4byte gMonShinyPaletteTable
 	thumb_func_end GetMonSpritePalStructFromOtIdPersonality
 
 	thumb_func_start IsHMMove2
-IsHMMove2: @ 0x0806E290
+IsHMMove2:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -13973,7 +13973,7 @@ _0806E2C4:
 	thumb_func_end IsHMMove2
 
 	thumb_func_start IsMonSpriteNotFlipped
-IsMonSpriteNotFlipped: @ 0x0806E2CC
+IsMonSpriteNotFlipped:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	ldr r2, _0806E2E0
@@ -13989,7 +13989,7 @@ _0806E2E0: .4byte gSpeciesInfo
 	thumb_func_end IsMonSpriteNotFlipped
 
 	thumb_func_start GetMonFlavorRelation
-GetMonFlavorRelation: @ 0x0806E2E4
+GetMonFlavorRelation:
 	push {r4, lr}
 	lsls r4, r1, #0x18
 	lsrs r4, r4, #0x18
@@ -14011,7 +14011,7 @@ _0806E308: .4byte gPokeblockFlavorCompatibilityTable
 	thumb_func_end GetMonFlavorRelation
 
 	thumb_func_start GetFlavorRelationByPersonality
-GetFlavorRelationByPersonality: @ 0x0806E30C
+GetFlavorRelationByPersonality:
 	push {r4, lr}
 	lsls r4, r1, #0x18
 	lsrs r4, r4, #0x18
@@ -14033,7 +14033,7 @@ _0806E330: .4byte gPokeblockFlavorCompatibilityTable
 	thumb_func_end GetFlavorRelationByPersonality
 
 	thumb_func_start IsTradedMon
-IsTradedMon: @ 0x0806E334
+IsTradedMon:
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -14056,7 +14056,7 @@ IsTradedMon: @ 0x0806E334
 	thumb_func_end IsTradedMon
 
 	thumb_func_start IsOtherTrainer
-IsOtherTrainer: @ 0x0806E360
+IsOtherTrainer:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	ldr r1, _0806E3A4
@@ -14093,7 +14093,7 @@ _0806E39E:
 	movs r0, #0
 	b _0806E3AA
 	.align 2, 0
-_0806E3A4: .4byte 0x03005AF0
+_0806E3A4: .4byte gSaveBlock2Ptr
 _0806E3A8:
 	movs r0, #1
 _0806E3AA:
@@ -14103,7 +14103,7 @@ _0806E3AA:
 	thumb_func_end IsOtherTrainer
 
 	thumb_func_start GiveMonInitialMoveset
-GiveMonInitialMoveset: @ 0x0806E3B0
+GiveMonInitialMoveset:
 	push {lr}
 	bl BoxMonRestorePP
 	pop {r0}
@@ -14112,7 +14112,7 @@ GiveMonInitialMoveset: @ 0x0806E3B0
 	thumb_func_end GiveMonInitialMoveset
 
 	thumb_func_start BoxMonRestorePP
-BoxMonRestorePP: @ 0x0806E3BC
+BoxMonRestorePP:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -14163,7 +14163,7 @@ _0806E410:
 	thumb_func_end BoxMonRestorePP
 
 	thumb_func_start SetMonPreventsSwitchingString
-SetMonPreventsSwitchingString: @ 0x0806E420
+SetMonPreventsSwitchingString:
 	push {r4, r5, lr}
 	ldr r2, _0806E464
 	ldr r5, _0806E468
@@ -14243,7 +14243,7 @@ _0806E4C8: .4byte gStringVar4
 	thumb_func_end SetMonPreventsSwitchingString
 
 	thumb_func_start GetWildMonTableIdInAlteringCave
-GetWildMonTableIdInAlteringCave: @ 0x0806E4CC
+GetWildMonTableIdInAlteringCave:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -14270,7 +14270,7 @@ _0806E4EE:
 	thumb_func_end GetWildMonTableIdInAlteringCave
 
 	thumb_func_start SetWildMonHeldItem
-SetWildMonHeldItem: @ 0x0806E4F4
+SetWildMonHeldItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -14421,7 +14421,7 @@ _0806E62C: .4byte gSpeciesInfoItemRareFieldBase
 	thumb_func_end SetWildMonHeldItem
 
 	thumb_func_start IsMonShiny
-IsMonShiny: @ 0x0806E630
+IsMonShiny:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -14444,7 +14444,7 @@ IsMonShiny: @ 0x0806E630
 	thumb_func_end IsMonShiny
 
 	thumb_func_start IsShinyOtIdPersonality
-IsShinyOtIdPersonality: @ 0x0806E65C
+IsShinyOtIdPersonality:
 	push {r4, lr}
 	movs r4, #0
 	lsrs r2, r0, #0x10
@@ -14468,7 +14468,7 @@ _0806E680: .4byte 0x0000FFFF
 	thumb_func_end IsShinyOtIdPersonality
 
 	thumb_func_start GetTrainerPartnerName
-GetTrainerPartnerName: @ 0x0806E684
+GetTrainerPartnerName:
 	push {r4, lr}
 	ldr r0, _0806E6A4
 	ldr r0, [r0]
@@ -14526,7 +14526,7 @@ _0806E6F8: .4byte gLinkPlayers
 	thumb_func_end GetTrainerPartnerName
 
 	thumb_func_start Task_AnimateAfterDelay
-Task_AnimateAfterDelay: @ 0x0806E6FC
+Task_AnimateAfterDelay:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14554,11 +14554,11 @@ _0806E72C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806E734: .4byte 0x03005B60
+_0806E734: .4byte gTasks
 	thumb_func_end Task_AnimateAfterDelay
 
 	thumb_func_start Task_PokemonSummaryAnimateAfterDelay
-Task_PokemonSummaryAnimateAfterDelay: @ 0x0806E738
+Task_PokemonSummaryAnimateAfterDelay:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14588,11 +14588,11 @@ _0806E76E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806E774: .4byte 0x03005B60
+_0806E774: .4byte gTasks
 	thumb_func_end Task_PokemonSummaryAnimateAfterDelay
 
 	thumb_func_start BattleAnimateFrontSprite
-BattleAnimateFrontSprite: @ 0x0806E778
+BattleAnimateFrontSprite:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x10
@@ -14635,7 +14635,7 @@ _0806E7C4:
 	thumb_func_end BattleAnimateFrontSprite
 
 	thumb_func_start DoMonFrontSpriteAnimation
-DoMonFrontSpriteAnimation: @ 0x0806E7CC
+DoMonFrontSpriteAnimation:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x10
@@ -14718,7 +14718,7 @@ _0806E832:
 	.align 2, 0
 _0806E868: .4byte sMonAnimationDelayTable
 _0806E86C: .4byte Task_AnimateAfterDelay
-_0806E870: .4byte 0x03005B60
+_0806E870: .4byte gTasks
 _0806E874: .4byte sMonFrontAnimIdsTable
 _0806E878:
 	ldr r0, _0806E890
@@ -14739,7 +14739,7 @@ _0806E894: .4byte SpriteCallbackDummy_2
 	thumb_func_end DoMonFrontSpriteAnimation
 
 	thumb_func_start PokemonSummaryDoMonAnimation
-PokemonSummaryDoMonAnimation: @ 0x0806E898
+PokemonSummaryDoMonAnimation:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x10
@@ -14788,7 +14788,7 @@ _0806E8BA:
 	.align 2, 0
 _0806E8FC: .4byte sMonAnimationDelayTable
 _0806E900: .4byte Task_PokemonSummaryAnimateAfterDelay
-_0806E904: .4byte 0x03005B60
+_0806E904: .4byte gTasks
 _0806E908: .4byte sMonFrontAnimIdsTable
 _0806E90C:
 	ldr r0, _0806E920
@@ -14805,7 +14805,7 @@ _0806E920: .4byte sMonFrontAnimIdsTable
 	thumb_func_end PokemonSummaryDoMonAnimation
 
 	thumb_func_start StopPokemonAnimationDelayTask
-StopPokemonAnimationDelayTask: @ 0x0806E924
+StopPokemonAnimationDelayTask:
 	push {lr}
 	ldr r0, _0806E93C
 	bl FindTaskIdByFunc
@@ -14822,7 +14822,7 @@ _0806E93C: .4byte Task_PokemonSummaryAnimateAfterDelay
 	thumb_func_end StopPokemonAnimationDelayTask
 
 	thumb_func_start BattleAnimateBackSprite
-BattleAnimateBackSprite: @ 0x0806E940
+BattleAnimateBackSprite:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -14865,7 +14865,7 @@ _0806E990: .4byte SpriteCallbackDummy_2
 	thumb_func_end BattleAnimateBackSprite
 
 	thumb_func_start GetOwnOpposingLinkMultiBattlerId
-GetOwnOpposingLinkMultiBattlerId: @ 0x0806E994
+GetOwnOpposingLinkMultiBattlerId:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -14934,7 +14934,7 @@ _0806EA0C: .4byte gLinkPlayers
 	thumb_func_end GetOwnOpposingLinkMultiBattlerId
 
 	thumb_func_start GetOpposingLinkMultiBattlerId
-GetOpposingLinkMultiBattlerId: @ 0x0806EA10
+GetOpposingLinkMultiBattlerId:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -14997,7 +14997,7 @@ _0806EA72:
 	thumb_func_end GetOpposingLinkMultiBattlerId
 
 	thumb_func_start FacilityClassToPicIndex
-FacilityClassToPicIndex: @ 0x0806EA7C
+FacilityClassToPicIndex:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	ldr r1, _0806EA88
@@ -15009,7 +15009,7 @@ _0806EA88: .4byte gFacilityClassToPicIndex
 	thumb_func_end FacilityClassToPicIndex
 
 	thumb_func_start PlayerGenderToFrontTrainerPicId
-PlayerGenderToFrontTrainerPicId: @ 0x0806EA8C
+PlayerGenderToFrontTrainerPicId:
 	push {lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -15028,7 +15028,7 @@ _0806EA9A:
 	thumb_func_end PlayerGenderToFrontTrainerPicId
 
 	thumb_func_start HandleSetPokedexFlag
-HandleSetPokedexFlag: @ 0x0806EAA8
+HandleSetPokedexFlag:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r2, #0
 	lsls r0, r0, #0x10
@@ -15074,11 +15074,11 @@ _0806EAFE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806EB04: .4byte 0x03005AF0
+_0806EB04: .4byte gSaveBlock2Ptr
 	thumb_func_end HandleSetPokedexFlag
 
 	thumb_func_start GetTrainerClassNameFromId
-GetTrainerClassNameFromId: @ 0x0806EB08
+GetTrainerClassNameFromId:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -15104,7 +15104,7 @@ _0806EB34: .4byte gTrainerClassNames
 	thumb_func_end GetTrainerClassNameFromId
 
 	thumb_func_start GetTrainerNameFromId
-GetTrainerNameFromId: @ 0x0806EB38
+GetTrainerNameFromId:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -15124,7 +15124,7 @@ _0806EB54: .4byte gTrainers + 4
 	thumb_func_end GetTrainerNameFromId
 
 	thumb_func_start HasTwoFramesAnimation
-HasTwoFramesAnimation: @ 0x0806EB58
+HasTwoFramesAnimation:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -15152,7 +15152,7 @@ _0806EB84: .4byte 0x181
 	thumb_func_end HasTwoFramesAnimation
 
 	thumb_func_start ShouldSkipFriendshipChange
-ShouldSkipFriendshipChange: @ 0x0806EB88
+ShouldSkipFriendshipChange:
 	push {lr}
 	ldr r2, _0806EBCC
 	ldr r1, _0806EBD0
@@ -15201,7 +15201,7 @@ _0806EBDE:
 	thumb_func_end ShouldSkipFriendshipChange
 
 	thumb_func_start InitMonSpritesGfx_Battle
-InitMonSpritesGfx_Battle: @ 0x0806EBE4
+InitMonSpritesGfx_Battle:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -15287,7 +15287,7 @@ _0806EC7C: .4byte gBattlerSpriteTemplates
 	thumb_func_end InitMonSpritesGfx_Battle
 
 	thumb_func_start InitMonSpritesGfx_FullParty
-InitMonSpritesGfx_FullParty: @ 0x0806EC80
+InitMonSpritesGfx_FullParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -15382,7 +15382,7 @@ _0806ED2C: .4byte gAnims_MonPic
 	thumb_func_end InitMonSpritesGfx_FullParty
 
 	thumb_func_start CreateMonSpritesGfxManager
-CreateMonSpritesGfxManager: @ 0x0806ED30
+CreateMonSpritesGfxManager:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -15625,7 +15625,7 @@ _0806EEFC: .4byte sMonSpritesGfxManagers
 	thumb_func_end CreateMonSpritesGfxManager
 
 	thumb_func_start DestroyMonSpritesGfxManager
-DestroyMonSpritesGfxManager: @ 0x0806EF00
+DestroyMonSpritesGfxManager:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -15690,7 +15690,7 @@ _0806EF74:
 	thumb_func_end DestroyMonSpritesGfxManager
 
 	thumb_func_start MonSpritesGfxManager_GetSpritePtr
-MonSpritesGfxManager_GetSpritePtr: @ 0x0806EF7C
+MonSpritesGfxManager_GetSpritePtr:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

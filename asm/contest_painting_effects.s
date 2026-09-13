@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CB_FadeOutFlyMap
-CB_FadeOutFlyMap: @ 0x08124DF4
+CB_FadeOutFlyMap:
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _08124E08
@@ -74,7 +74,7 @@ _08124E6C:
 	movs r1, #0xc
 	b _08124E98
 	.align 2, 0
-_08124E7C: .4byte 0x03005AF0
+_08124E7C: .4byte gSaveBlock2Ptr
 _08124E80:
 	ldr r0, _08124EA0
 	bl FlagGet
@@ -150,7 +150,7 @@ _08124F10: .4byte sFlyMap
 	thumb_func_end CB_FadeOutFlyMap
 
 	thumb_func_start ApplyImageProcessingEffects
-ApplyImageProcessingEffects: @ 0x08124F14
+ApplyImageProcessingEffects:
 	push {lr}
 	ldr r2, _08124F5C
 	ldr r1, [r0, #4]
@@ -188,14 +188,14 @@ _08124F50:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08124F5C: .4byte 0x03005EA4
-_08124F60: .4byte 0x03005EB8
-_08124F64: .4byte 0x03005EA0
-_08124F68: .4byte 0x03005EB4
-_08124F6C: .4byte 0x03005EB0
-_08124F70: .4byte 0x03005EA8
-_08124F74: .4byte 0x03005EBC
-_08124F78: .4byte 0x03005EAC
+_08124F5C: .4byte sTaskWork15
+_08124F60: .4byte sTaskWork20
+_08124F64: .4byte sTaskWork14
+_08124F68: .4byte sTaskWork19
+_08124F6C: .4byte sTaskWork18
+_08124F70: .4byte sTaskWork16
+_08124F74: .4byte sTaskWork21
+_08124F78: .4byte sTaskWork17
 _08124F7C: .4byte .LApplyImageProcessingEffects_JumpTable
 .LApplyImageProcessingEffects_JumpTable: @ jump table
 	.4byte .LApplyImageProcessingEffects_Case0 @ case 0
@@ -246,7 +246,7 @@ _08124F7C: .4byte .LApplyImageProcessingEffects_JumpTable
 	bl ApplyImageEffect_CoolColors
 	b .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33
 	.align 2, 0
-_08125028: .4byte 0x03005EB8
+_08125028: .4byte sTaskWork20
 .LApplyImageProcessingEffects_Case8:
 	bl ApplyImageEffect_BlackOutline
 	bl ApplyImageEffect_Invert
@@ -295,7 +295,7 @@ _08125028: .4byte 0x03005EB8
 	thumb_func_end ApplyImageProcessingEffects
 
 	thumb_func_start ApplyImageEffect_RedChannelGrayscale
-ApplyImageEffect_RedChannelGrayscale: @ 0x081250A0
+ApplyImageEffect_RedChannelGrayscale:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -383,12 +383,12 @@ _08125132:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08125140: .4byte 0x03005EA8
-_08125144: .4byte 0x03005EB0
-_08125148: .4byte 0x03005EBC
-_0812514C: .4byte 0x03005EA0
-_08125150: .4byte 0x03005EB4
-_08125154: .4byte 0x03005EA4
+_08125140: .4byte sTaskWork16
+_08125144: .4byte sTaskWork18
+_08125148: .4byte sTaskWork21
+_0812514C: .4byte sTaskWork14
+_08125150: .4byte sTaskWork19
+_08125154: .4byte sTaskWork15
 	thumb_func_end ApplyImageEffect_RedChannelGrayscale
 
 	thumb_func_start ApplyImageEffect_RedChannelGrayscaleHighlight
@@ -483,12 +483,12 @@ _081251F0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08125200: .4byte 0x03005EA8
-_08125204: .4byte 0x03005EB0
-_08125208: .4byte 0x03005EB4
-_0812520C: .4byte 0x03005EBC
-_08125210: .4byte 0x03005EA4
-_08125214: .4byte 0x03005EA0
+_08125200: .4byte sTaskWork16
+_08125204: .4byte sTaskWork18
+_08125208: .4byte sTaskWork19
+_0812520C: .4byte sTaskWork21
+_08125210: .4byte sTaskWork15
+_08125214: .4byte sTaskWork14
 	thumb_func_end ApplyImageEffect_RedChannelGrayscaleHighlight
 
 	thumb_func_start ApplyImageEffect_Pointillism
@@ -580,16 +580,16 @@ _081252AA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081252B8: .4byte 0x03005EA8
-_081252BC: .4byte 0x03005EA4
-_081252C0: .4byte 0x03005EB0
-_081252C4: .4byte 0x03005EB4
-_081252C8: .4byte 0x03005EBC
-_081252CC: .4byte 0x03005EA0
+_081252B8: .4byte sTaskWork16
+_081252BC: .4byte sTaskWork15
+_081252C0: .4byte sTaskWork18
+_081252C4: .4byte sTaskWork19
+_081252C8: .4byte sTaskWork21
+_081252CC: .4byte sTaskWork14
 	thumb_func_end ApplyImageEffect_Grayscale
 
 	thumb_func_start ApplyImageEffect_Blur
-ApplyImageEffect_Blur: @ 0x081252D0
+ApplyImageEffect_Blur:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -676,16 +676,16 @@ _08125366:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08125374: .4byte 0x03005EB0
-_08125378: .4byte 0x03005EA4
-_0812537C: .4byte 0x03005EBC
-_08125380: .4byte 0x03005EB4
-_08125384: .4byte 0x03005EA0
-_08125388: .4byte 0x03005EA8
+_08125374: .4byte sTaskWork18
+_08125378: .4byte sTaskWork15
+_0812537C: .4byte sTaskWork21
+_08125380: .4byte sTaskWork19
+_08125384: .4byte sTaskWork14
+_08125388: .4byte sTaskWork16
 	thumb_func_end ApplyImageEffect_Blur
 
 	thumb_func_start ApplyImageEffect_CoolColors
-ApplyImageEffect_CoolColors: @ 0x0812538C
+ApplyImageEffect_CoolColors:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -760,12 +760,12 @@ _08125408:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08125418: .4byte 0x03005EA8
-_0812541C: .4byte 0x03005EA4
-_08125420: .4byte 0x03005EB0
-_08125424: .4byte 0x03005EB4
-_08125428: .4byte 0x03005EBC
-_0812542C: .4byte 0x03005EA0
+_08125418: .4byte sTaskWork16
+_0812541C: .4byte sTaskWork15
+_08125420: .4byte sTaskWork18
+_08125424: .4byte sTaskWork19
+_08125428: .4byte sTaskWork21
+_0812542C: .4byte sTaskWork14
 	thumb_func_end ApplyImageEffect_CoolColors
 
 	thumb_func_start ApplyImageEffect_BlackOrWhite
@@ -838,16 +838,16 @@ _081254A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081254B0: .4byte 0x03005EA8
-_081254B4: .4byte 0x03005EA4
-_081254B8: .4byte 0x03005EB0
-_081254BC: .4byte 0x03005EB4
-_081254C0: .4byte 0x03005EBC
-_081254C4: .4byte 0x03005EA0
+_081254B0: .4byte sTaskWork16
+_081254B4: .4byte sTaskWork15
+_081254B8: .4byte sTaskWork18
+_081254BC: .4byte sTaskWork19
+_081254C0: .4byte sTaskWork21
+_081254C4: .4byte sTaskWork14
 	thumb_func_end ApplyImageEffect_BlackOrWhite
 
 	thumb_func_start ApplyImageEffect_BlackOutline
-ApplyImageEffect_BlackOutline: @ 0x081254C8
+ApplyImageEffect_BlackOutline:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1005,12 +1005,12 @@ _081255F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08125600: .4byte 0x03005EA8
-_08125604: .4byte 0x03005EA4
-_08125608: .4byte 0x03005EB4
-_0812560C: .4byte 0x03005EBC
-_08125610: .4byte 0x03005EA0
-_08125614: .4byte 0x03005EB0
+_08125600: .4byte sTaskWork16
+_08125604: .4byte sTaskWork15
+_08125608: .4byte sTaskWork19
+_0812560C: .4byte sTaskWork21
+_08125610: .4byte sTaskWork14
+_08125614: .4byte sTaskWork18
 	thumb_func_end ApplyImageEffect_BlackOutline
 
 	thumb_func_start ApplyImageEffect_Invert
@@ -1083,16 +1083,16 @@ _0812568A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08125698: .4byte 0x03005EA8
-_0812569C: .4byte 0x03005EA4
-_081256A0: .4byte 0x03005EB0
-_081256A4: .4byte 0x03005EB4
-_081256A8: .4byte 0x03005EBC
-_081256AC: .4byte 0x03005EA0
+_08125698: .4byte sTaskWork16
+_0812569C: .4byte sTaskWork15
+_081256A0: .4byte sTaskWork18
+_081256A4: .4byte sTaskWork19
+_081256A8: .4byte sTaskWork21
+_081256AC: .4byte sTaskWork14
 	thumb_func_end ApplyImageEffect_Invert
 
 	thumb_func_start ApplyImageEffect_Shimmer
-ApplyImageEffect_Shimmer: @ 0x081256B0
+ApplyImageEffect_Shimmer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1251,11 +1251,11 @@ _081257B8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081257DC: .4byte 0x03005EA4
+_081257DC: .4byte sTaskWork15
 	thumb_func_end ApplyImageEffect_Shimmer
 
 	thumb_func_start ApplyImageEffect_BlurRight
-ApplyImageEffect_BlurRight: @ 0x081257E0
+ApplyImageEffect_BlurRight:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1332,12 +1332,12 @@ _08125862:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08125870: .4byte 0x03005EA8
-_08125874: .4byte 0x03005EA4
-_08125878: .4byte 0x03005EB4
-_0812587C: .4byte 0x03005EBC
-_08125880: .4byte 0x03005EA0
-_08125884: .4byte 0x03005EB0
+_08125870: .4byte sTaskWork16
+_08125874: .4byte sTaskWork15
+_08125878: .4byte sTaskWork19
+_0812587C: .4byte sTaskWork21
+_08125880: .4byte sTaskWork14
+_08125884: .4byte sTaskWork18
 	thumb_func_end ApplyImageEffect_BlurRight
 
 	thumb_func_start ApplyImageEffect_BlurDown
@@ -1424,16 +1424,16 @@ _08125916:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08125924: .4byte 0x03005EB0
-_08125928: .4byte 0x03005EA4
-_0812592C: .4byte 0x03005EBC
-_08125930: .4byte 0x03005EB4
-_08125934: .4byte 0x03005EA0
-_08125938: .4byte 0x03005EA8
+_08125924: .4byte sTaskWork18
+_08125928: .4byte sTaskWork15
+_0812592C: .4byte sTaskWork21
+_08125930: .4byte sTaskWork19
+_08125934: .4byte sTaskWork14
+_08125938: .4byte sTaskWork16
 	thumb_func_end ApplyImageEffect_BlurDown
 
 	thumb_func_start AddPointillismPoints
-AddPointillismPoints: @ 0x0812593C
+AddPointillismPoints:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1587,7 +1587,7 @@ _081259FE:
 	movs r7, #0x1f
 	b _08125AD4
 	.align 2, 0
-_08125A5C: .4byte 0x03005EA4
+_08125A5C: .4byte sTaskWork15
 _08125A60:
 	mov r1, sl
 	lsls r0, r1, #1
@@ -1691,7 +1691,7 @@ _08125AFE:
 	thumb_func_end AddPointillismPoints
 
 	thumb_func_start ConvertColorToGrayscale
-ConvertColorToGrayscale: @ 0x08125B10
+ConvertColorToGrayscale:
 	ldrh r2, [r0]
 	movs r0, #0x1f
 	adds r1, r2, #0
@@ -1721,7 +1721,7 @@ ConvertColorToGrayscale: @ 0x08125B10
 	thumb_func_end ConvertColorToGrayscale
 
 	thumb_func_start ConvertCoolColor
-ConvertCoolColor: @ 0x08125B44
+ConvertCoolColor:
 	push {r4, lr}
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
@@ -1756,7 +1756,7 @@ _08125B7C: .4byte 0x00007FFF
 	thumb_func_end ConvertCoolColor
 
 	thumb_func_start GetCoolColorFromPersonality
-GetCoolColorFromPersonality: @ 0x08125B80
+GetCoolColorFromPersonality:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1864,7 +1864,7 @@ _08125C38:
 	thumb_func_end GetCoolColorFromPersonality
 
 	thumb_func_start ConvertToBlackOrWhite
-ConvertToBlackOrWhite: @ 0x08125C50
+ConvertToBlackOrWhite:
 	push {lr}
 	ldrh r0, [r0]
 	movs r2, #0x1f
@@ -1893,7 +1893,7 @@ _08125C7C: .4byte 0x00007FFF
 	thumb_func_end ConvertToBlackOrWhite
 
 	thumb_func_start QuantizePixel_BlackOutline
-QuantizePixel_BlackOutline: @ 0x08125C80
+QuantizePixel_BlackOutline:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r3, [r4]
@@ -1924,7 +1924,7 @@ _08125CAA:
 	thumb_func_end QuantizePixel_BlackOutline
 
 	thumb_func_start InvertColor
-InvertColor: @ 0x08125CB0
+InvertColor:
 	push {r4, lr}
 	ldrh r1, [r0]
 	movs r0, #0x1f
@@ -1950,7 +1950,7 @@ InvertColor: @ 0x08125CB0
 	thumb_func_end InvertColor
 
 	thumb_func_start QuantizePixel_MotionBlur
-QuantizePixel_MotionBlur: @ 0x08125CDC
+QuantizePixel_MotionBlur:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r1, #0
@@ -2111,7 +2111,7 @@ _08125DF8:
 	thumb_func_end QuantizePixel_MotionBlur
 
 	thumb_func_start QuantizePixel_Blur
-QuantizePixel_Blur: @ 0x08125E00
+QuantizePixel_Blur:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2261,7 +2261,7 @@ _08125F10:
 	thumb_func_end QuantizePixel_Blur
 
 	thumb_func_start QuantizePixel_BlurHard
-QuantizePixel_BlurHard: @ 0x08125F20
+QuantizePixel_BlurHard:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2591,7 +2591,7 @@ _0812617C:
 	thumb_func_end ConvertImageProcessingToGBA
 
 	thumb_func_start ApplyImageProcessingQuantization
-ApplyImageProcessingQuantization: @ 0x0812618C
+ApplyImageProcessingQuantization:
 	push {lr}
 	ldr r2, _081261DC
 	ldrb r1, [r0, #0x18]
@@ -2633,15 +2633,15 @@ ApplyImageProcessingQuantization: @ 0x0812618C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081261DC: .4byte 0x03005EC4
-_081261E0: .4byte 0x03005EC0
-_081261E4: .4byte 0x03005EA4
-_081261E8: .4byte 0x03005EA0
-_081261EC: .4byte 0x03005EB4
-_081261F0: .4byte 0x03005EB0
-_081261F4: .4byte 0x03005EA8
-_081261F8: .4byte 0x03005EBC
-_081261FC: .4byte 0x03005EAC
+_081261DC: .4byte sTaskWork23
+_081261E0: .4byte sTaskWork22
+_081261E4: .4byte sTaskWork15
+_081261E8: .4byte sTaskWork14
+_081261EC: .4byte sTaskWork19
+_081261F0: .4byte sTaskWork18
+_081261F4: .4byte sTaskWork16
+_081261F8: .4byte sTaskWork21
+_081261FC: .4byte sTaskWork17
 _08126200: .4byte .LApplyImageProcessingQuantization_JumpTable
 .LApplyImageProcessingQuantization_JumpTable: @ jump table
 	.4byte .LApplyImageProcessingQuantization_Case0 @ case 0
@@ -2733,7 +2733,7 @@ SetPresetPalette_PrimaryColors:
 	strh r1, [r0, #0x1e]
 	bx lr
 	.align 2, 0
-_081262C0: .4byte 0x03005EC0
+_081262C0: .4byte sTaskWork22
 _081262C4: .4byte 0x000018C6
 _081262C8: .4byte 0x000077BD
 _081262CC: .4byte 0x00002D6B
@@ -2764,12 +2764,12 @@ SetPresetPalette_BlackAndWhite:
 	strh r0, [r2, #4]
 	bx lr
 	.align 2, 0
-_08126314: .4byte 0x03005EC0
+_08126314: .4byte sTaskWork22
 _08126318: .4byte 0x00007FFF
 	thumb_func_end SetPresetPalette_BlackAndWhite
 
 	thumb_func_start SetPresetPalette_GrayscaleSmall
-SetPresetPalette_GrayscaleSmall: @ 0x0812631C
+SetPresetPalette_GrayscaleSmall:
 	push {r4, r5, lr}
 	ldr r1, _08126354
 	ldr r0, [r1]
@@ -2799,7 +2799,7 @@ _0812632E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126354: .4byte 0x03005EC0
+_08126354: .4byte sTaskWork22
 	thumb_func_end SetPresetPalette_GrayscaleSmall
 
 	thumb_func_start SetPresetPalette_Grayscale
@@ -2829,11 +2829,11 @@ _08126366:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126388: .4byte 0x03005EC0
+_08126388: .4byte sTaskWork22
 	thumb_func_end SetPresetPalette_Grayscale
 
 	thumb_func_start QuantizePalette_Standard
-QuantizePalette_Standard: @ 0x0812638C
+QuantizePalette_Standard:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2917,15 +2917,15 @@ _0812640C:
 	adds r7, r4, #2
 	b _081264B2
 	.align 2, 0
-_08126428: .4byte 0x03005EC0
-_0812642C: .4byte 0x03005EA8
+_08126428: .4byte sTaskWork22
+_0812642C: .4byte sTaskWork16
 _08126430: .4byte 0x00003DEF
-_08126434: .4byte 0x03005EA4
-_08126438: .4byte 0x03005EB4
-_0812643C: .4byte 0x03005EBC
-_08126440: .4byte 0x03005EA0
-_08126444: .4byte 0x03005EB0
-_08126448: .4byte 0x03005EC4
+_08126434: .4byte sTaskWork15
+_08126438: .4byte sTaskWork19
+_0812643C: .4byte sTaskWork21
+_08126440: .4byte sTaskWork14
+_08126444: .4byte sTaskWork18
+_08126448: .4byte sTaskWork23
 _0812644C:
 	adds r0, r4, #0
 	bl QuantizePixel_Standard
@@ -2948,7 +2948,7 @@ _0812644C:
 	adds r0, #1
 	b _081264A6
 	.align 2, 0
-_08126478: .4byte 0x03005EC0
+_08126478: .4byte sTaskWork22
 _0812647C:
 	mov r2, ip
 	ldr r1, [r2]
@@ -3004,12 +3004,12 @@ _081264CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081264DC: .4byte 0x03005EB0
-_081264E0: .4byte 0x03005EA8
+_081264DC: .4byte sTaskWork18
+_081264E0: .4byte sTaskWork16
 	thumb_func_end QuantizePalette_Standard
 
 	thumb_func_start QuantizePalette_BlackAndWhite
-QuantizePalette_BlackAndWhite: @ 0x081264E4
+QuantizePalette_BlackAndWhite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3055,13 +3055,13 @@ _08126524:
 	strh r0, [r4]
 	b _0812656E
 	.align 2, 0
-_08126538: .4byte 0x03005EA8
-_0812653C: .4byte 0x03005EA4
-_08126540: .4byte 0x03005EB4
-_08126544: .4byte 0x03005EBC
-_08126548: .4byte 0x03005EA0
-_0812654C: .4byte 0x03005EB0
-_08126550: .4byte 0x03005EC4
+_08126538: .4byte sTaskWork16
+_0812653C: .4byte sTaskWork15
+_08126540: .4byte sTaskWork19
+_08126544: .4byte sTaskWork21
+_08126548: .4byte sTaskWork14
+_0812654C: .4byte sTaskWork18
+_08126550: .4byte sTaskWork23
 _08126554:
 	adds r0, r4, #0
 	bl ConvertToBlackOrWhite
@@ -3099,12 +3099,12 @@ _08126588:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126594: .4byte 0x03005EB0
-_08126598: .4byte 0x03005EA8
+_08126594: .4byte sTaskWork18
+_08126598: .4byte sTaskWork16
 	thumb_func_end QuantizePalette_BlackAndWhite
 
 	thumb_func_start QuantizePalette_GrayscaleSmall
-QuantizePalette_GrayscaleSmall: @ 0x0812659C
+QuantizePalette_GrayscaleSmall:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3150,13 +3150,13 @@ _081265E2:
 	strh r0, [r4]
 	b _0812661C
 	.align 2, 0
-_081265F0: .4byte 0x03005EA8
-_081265F4: .4byte 0x03005EA4
-_081265F8: .4byte 0x03005EB4
-_081265FC: .4byte 0x03005EBC
-_08126600: .4byte 0x03005EA0
-_08126604: .4byte 0x03005EB0
-_08126608: .4byte 0x03005EC4
+_081265F0: .4byte sTaskWork16
+_081265F4: .4byte sTaskWork15
+_081265F8: .4byte sTaskWork19
+_081265FC: .4byte sTaskWork21
+_08126600: .4byte sTaskWork14
+_08126604: .4byte sTaskWork18
+_08126608: .4byte sTaskWork23
 _0812660C:
 	adds r0, r4, #0
 	str r2, [sp]
@@ -3189,12 +3189,12 @@ _08126638:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126644: .4byte 0x03005EB0
-_08126648: .4byte 0x03005EA8
+_08126644: .4byte sTaskWork18
+_08126648: .4byte sTaskWork16
 	thumb_func_end QuantizePalette_GrayscaleSmall
 
 	thumb_func_start QuantizePalette_Grayscale
-QuantizePalette_Grayscale: @ 0x0812664C
+QuantizePalette_Grayscale:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3240,13 +3240,13 @@ _08126692:
 	strh r0, [r4]
 	b _081266CC
 	.align 2, 0
-_081266A0: .4byte 0x03005EA8
-_081266A4: .4byte 0x03005EA4
-_081266A8: .4byte 0x03005EB4
-_081266AC: .4byte 0x03005EBC
-_081266B0: .4byte 0x03005EA0
-_081266B4: .4byte 0x03005EB0
-_081266B8: .4byte 0x03005EC4
+_081266A0: .4byte sTaskWork16
+_081266A4: .4byte sTaskWork15
+_081266A8: .4byte sTaskWork19
+_081266AC: .4byte sTaskWork21
+_081266B0: .4byte sTaskWork14
+_081266B4: .4byte sTaskWork18
+_081266B8: .4byte sTaskWork23
 _081266BC:
 	adds r0, r4, #0
 	str r2, [sp]
@@ -3279,12 +3279,12 @@ _081266E8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081266F4: .4byte 0x03005EB0
-_081266F8: .4byte 0x03005EA8
+_081266F4: .4byte sTaskWork18
+_081266F8: .4byte sTaskWork16
 	thumb_func_end QuantizePalette_Grayscale
 
 	thumb_func_start QuantizePalette_PrimaryColors
-QuantizePalette_PrimaryColors: @ 0x081266FC
+QuantizePalette_PrimaryColors:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3330,13 +3330,13 @@ _08126742:
 	strh r0, [r4]
 	b _0812677C
 	.align 2, 0
-_08126750: .4byte 0x03005EA8
-_08126754: .4byte 0x03005EA4
-_08126758: .4byte 0x03005EB4
-_0812675C: .4byte 0x03005EBC
-_08126760: .4byte 0x03005EA0
-_08126764: .4byte 0x03005EB0
-_08126768: .4byte 0x03005EC4
+_08126750: .4byte sTaskWork16
+_08126754: .4byte sTaskWork15
+_08126758: .4byte sTaskWork19
+_0812675C: .4byte sTaskWork21
+_08126760: .4byte sTaskWork14
+_08126764: .4byte sTaskWork18
+_08126768: .4byte sTaskWork23
 _0812676C:
 	adds r0, r4, #0
 	str r2, [sp]
@@ -3369,12 +3369,12 @@ _08126798:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081267A4: .4byte 0x03005EB0
-_081267A8: .4byte 0x03005EA8
+_081267A4: .4byte sTaskWork18
+_081267A8: .4byte sTaskWork16
 	thumb_func_end QuantizePalette_PrimaryColors
 
 	thumb_func_start QuantizePixel_Standard
-QuantizePixel_Standard: @ 0x081267AC
+QuantizePixel_Standard:
 	push {r4, lr}
 	ldrh r0, [r0]
 	movs r1, #0x1f
@@ -3575,7 +3575,7 @@ _081268EA:
 	thumb_func_end QuantizePixel_PrimaryColors
 
 	thumb_func_start QuantizePixel_GrayscaleSmall
-QuantizePixel_GrayscaleSmall: @ 0x081268F0
+QuantizePixel_GrayscaleSmall:
 	push {lr}
 	ldrh r1, [r0]
 	movs r3, #0x1f

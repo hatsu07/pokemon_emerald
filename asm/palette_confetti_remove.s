@@ -5,7 +5,7 @@
 
 
 	thumb_func_start ConfettiUtil_Remove
-ConfettiUtil_Remove: @ 0x081525AC
+ConfettiUtil_Remove:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18

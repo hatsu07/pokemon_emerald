@@ -53,7 +53,7 @@ _08153758: .4byte gText_MysteryEventIncompatibleVersionMessage
 	thumb_func_end SetIncompatible
 
 	thumb_func_start InitMysteryEventScript
-InitMysteryEventScript: @ 0x0815375C
+InitMysteryEventScript:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -77,7 +77,7 @@ _08153788: .4byte gMysteryEventScriptCmdTableEnd
 	thumb_func_end InitMysteryEventScript
 
 	thumb_func_start RunMysteryEventScriptCommand
-RunMysteryEventScriptCommand: @ 0x0815378C
+RunMysteryEventScriptCommand:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl RunScriptCommand
@@ -98,7 +98,7 @@ _081537A6:
 	thumb_func_end RunMysteryEventScriptCommand
 
 	thumb_func_start InitMysteryEventScriptContext
-InitMysteryEventScriptContext: @ 0x081537AC
+InitMysteryEventScriptContext:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _081537BC
@@ -110,7 +110,7 @@ _081537BC: .4byte sMysteryEventScriptContext
 	thumb_func_end InitMysteryEventScriptContext
 
 	thumb_func_start RunMysteryEventScriptContextCommand
-RunMysteryEventScriptContextCommand: @ 0x081537C0
+RunMysteryEventScriptContextCommand:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _081537D8
@@ -126,7 +126,7 @@ _081537D8: .4byte sMysteryEventScriptContext
 	thumb_func_end RunMysteryEventScriptContextCommand
 
 	thumb_func_start RunMysteryEventScript
-RunMysteryEventScript: @ 0x081537DC
+RunMysteryEventScript:
 	push {r4, lr}
 	adds r1, r0, #0
 	ldr r4, _081537FC
@@ -155,7 +155,7 @@ _08153808: .4byte sMysteryEventScriptContext
 	thumb_func_end SetMysteryEventScriptStatus
 
 	thumb_func_start CalcRecordMixingGiftChecksum
-CalcRecordMixingGiftChecksum: @ 0x0815380C
+CalcRecordMixingGiftChecksum:
 	push {lr}
 	movs r2, #0
 	ldr r0, _0815382C
@@ -174,7 +174,7 @@ _0815381A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0815382C: .4byte 0x03005AEC
+_0815382C: .4byte gSaveBlock1Ptr
 _08153830: .4byte 0x00003B18
 	thumb_func_end CalcRecordMixingGiftChecksum
 
@@ -208,7 +208,7 @@ _08153866:
 	movs r0, #0
 	b _0815387A
 	.align 2, 0
-_0815386C: .4byte 0x03005AEC
+_0815386C: .4byte gSaveBlock1Ptr
 _08153870: .4byte 0x00003B18
 _08153874: .4byte 0x00003B14
 _08153878:
@@ -237,13 +237,13 @@ ClearRecordMixingGift:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081538A0: .4byte 0x03005AEC
+_081538A0: .4byte gSaveBlock1Ptr
 _081538A4: .4byte 0x00003B14
 _081538A8: .4byte 0x1000008
 	thumb_func_end ClearRecordMixingGift
 
 	thumb_func_start SetRecordMixingGift
-SetRecordMixingGift: @ 0x081538AC
+SetRecordMixingGift:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -287,7 +287,7 @@ _081538F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08153900: .4byte 0x03005AEC
+_08153900: .4byte gSaveBlock1Ptr
 _08153904: .4byte 0x00003B18
 _08153908: .4byte 0x00003B19
 _0815390C: .4byte 0x00003B14
@@ -307,7 +307,7 @@ GetRecordMixingGift:
 	movs r0, #0
 	b _08153956
 	.align 2, 0
-_0815392C: .4byte 0x03005AEC
+_0815392C: .4byte gSaveBlock1Ptr
 _08153930: .4byte 0x00003B18
 _08153934:
 	ldrh r5, [r4, #2]
@@ -345,7 +345,7 @@ MEScrCmd_end:
 	thumb_func_end MEScrCmd_end
 
 	thumb_func_start MEScrCmd_checkcompat
-MEScrCmd_checkcompat: @ 0x0815396C
+MEScrCmd_checkcompat:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	bl ScriptReadWord
@@ -384,13 +384,13 @@ _081539B4:
 	thumb_func_end MEScrCmd_checkcompat
 
 	thumb_func_start MEScrCmd_nop
-MEScrCmd_nop: @ 0x081539BC
+MEScrCmd_nop:
 	movs r0, #0
 	bx lr
 	thumb_func_end MEScrCmd_nop
 
 	thumb_func_start MEScrCmd_setstatus
-MEScrCmd_setstatus: @ 0x081539C0
+MEScrCmd_setstatus:
 	ldr r1, [r0, #8]
 	ldrb r2, [r1]
 	adds r1, #1
@@ -402,7 +402,7 @@ MEScrCmd_setstatus: @ 0x081539C0
 	thumb_func_end MEScrCmd_setstatus
 
 	thumb_func_start MEScrCmd_setmsg
-MEScrCmd_setmsg: @ 0x081539D0
+MEScrCmd_setmsg:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -433,7 +433,7 @@ _08153A04: .4byte gStringVar4
 	thumb_func_end MEScrCmd_setmsg
 
 	thumb_func_start MEScrCmd_runscript
-MEScrCmd_runscript: @ 0x08153A08
+MEScrCmd_runscript:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -449,7 +449,7 @@ MEScrCmd_runscript: @ 0x08153A08
 	thumb_func_end MEScrCmd_runscript
 
 	thumb_func_start MEScrCmd_setenigmaberry
-MEScrCmd_setenigmaberry: @ 0x08153A24
+MEScrCmd_setenigmaberry:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -488,7 +488,7 @@ MEScrCmd_setenigmaberry: @ 0x08153A24
 	b _08153AB0
 	.align 2, 0
 _08153A78: .4byte gStringVar1
-_08153A7C: .4byte 0x03005AEC
+_08153A7C: .4byte gSaveBlock1Ptr
 _08153A80: .4byte 0x000031F8
 _08153A84: .4byte gStringVar2
 _08153A88: .4byte gStringVar4
@@ -538,7 +538,7 @@ _08153ADC:
 	thumb_func_end MEScrCmd_setenigmaberry
 
 	thumb_func_start MEScrCmd_giveribbon
-MEScrCmd_giveribbon: @ 0x08153AEC
+MEScrCmd_giveribbon:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, [r4, #8]
@@ -564,7 +564,7 @@ _08153B1C: .4byte gText_MysteryEventRibbonReceivedMessage
 	thumb_func_end MEScrCmd_giveribbon
 
 	thumb_func_start MEScrCmd_initramscript
-MEScrCmd_initramscript: @ 0x08153B20
+MEScrCmd_initramscript:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -617,7 +617,7 @@ MEScrCmd_initramscript: @ 0x08153B20
 	thumb_func_end MEScrCmd_initramscript
 
 	thumb_func_start MEScrCmd_enableresetrtc
-MEScrCmd_enableresetrtc: @ 0x08153B88
+MEScrCmd_enableresetrtc:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl EnableNationalPokedex
@@ -636,7 +636,7 @@ _08153BA8: .4byte gText_MysteryEventNationalDexAddedMessage
 	thumb_func_end MEScrCmd_enableresetrtc
 
 	thumb_func_start MEScrCmd_addrareword
-MEScrCmd_addrareword: @ 0x08153BAC
+MEScrCmd_addrareword:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #8]
@@ -659,7 +659,7 @@ _08153BD4: .4byte gText_MysteryEventRareWordAddedMessage
 	thumb_func_end MEScrCmd_addrareword
 
 	thumb_func_start MEScrCmd_setrecordmixinggift
-MEScrCmd_setrecordmixinggift: @ 0x08153BD8
+MEScrCmd_setrecordmixinggift:
 	push {r4, r5, lr}
 	ldr r1, [r0, #8]
 	ldrb r5, [r1]
@@ -683,7 +683,7 @@ MEScrCmd_setrecordmixinggift: @ 0x08153BD8
 	thumb_func_end MEScrCmd_setrecordmixinggift
 
 	thumb_func_start MEScrCmd_givepokemon
-MEScrCmd_givepokemon: @ 0x08153C04
+MEScrCmd_givepokemon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -801,7 +801,7 @@ _08153D0C: .4byte gText_MysteryEventPokemonReceivedMessage
 	thumb_func_end MEScrCmd_givepokemon
 
 	thumb_func_start MEScrCmd_addtrainer
-MEScrCmd_addtrainer: @ 0x08153D10
+MEScrCmd_addtrainer:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -827,14 +827,14 @@ MEScrCmd_addtrainer: @ 0x08153D10
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08153D48: .4byte 0x03005AF0
+_08153D48: .4byte gSaveBlock2Ptr
 _08153D4C: .4byte 0x00000BEC
 _08153D50: .4byte gStringVar4
 _08153D54: .4byte gText_MysteryEventTrainerArrivedMessage
 	thumb_func_end MEScrCmd_addtrainer
 
 	thumb_func_start MEScrCmd_givenationaldex
-MEScrCmd_givenationaldex: @ 0x08153D58
+MEScrCmd_givenationaldex:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl EnableResetRTC
@@ -853,7 +853,7 @@ _08153D78: .4byte gText_InGameClockUsable
 	thumb_func_end MEScrCmd_givenationaldex
 
 	thumb_func_start MEScrCmd_checksum
-MEScrCmd_checksum: @ 0x08153D7C
+MEScrCmd_checksum:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl ScriptReadWord
@@ -890,7 +890,7 @@ _08153DBA:
 	thumb_func_end MEScrCmd_checksum
 
 	thumb_func_start MEScrCmd_crc
-MEScrCmd_crc: @ 0x08153DC4
+MEScrCmd_crc:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl ScriptReadWord

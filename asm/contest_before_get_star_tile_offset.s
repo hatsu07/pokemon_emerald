@@ -4,13 +4,13 @@
 .syntax unified
 
 	thumb_func_start TaskDummy1
-TaskDummy1: @ 0x080D6E94
+TaskDummy1:
 	bx lr
 	.align 2, 0
 	thumb_func_end TaskDummy1
 
 	thumb_func_start ResetLinkContestBoolean
-ResetLinkContestBoolean: @ 0x080D6E98
+ResetLinkContestBoolean:
 	ldr r1, _080D6EA0
 	movs r0, #0
 	strb r0, [r1]
@@ -20,7 +20,7 @@ _080D6EA0: .4byte gLinkContestFlags
 	thumb_func_end ResetLinkContestBoolean
 
 	thumb_func_start SetupContestGpuRegs
-SetupContestGpuRegs: @ 0x080D6EA4
+SetupContestGpuRegs:
 	push {r4, lr}
 	movs r0, #0
 	movs r1, #0x40
@@ -90,7 +90,7 @@ _080D6F4C: .4byte gBattle_WIN1V
 	thumb_func_end SetupContestGpuRegs
 
 	thumb_func_start LoadContestBgAfterMoveAnim
-LoadContestBgAfterMoveAnim: @ 0x080D6F50
+LoadContestBgAfterMoveAnim:
 	push {r4, r5, lr}
 	ldr r0, _080D6FAC
 	movs r1, #0xc0
@@ -142,7 +142,7 @@ _080D6FC4: .4byte gContestantTurnOrder
 	thumb_func_end LoadContestBgAfterMoveAnim
 
 	thumb_func_start InitContestInfoBgs
-InitContestInfoBgs: @ 0x080D6FC8
+InitContestInfoBgs:
 	push {r4, lr}
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
@@ -177,7 +177,7 @@ _080D700C: .4byte gContestResources
 	thumb_func_end InitContestInfoBgs
 
 	thumb_func_start InitContestWindows
-InitContestWindows: @ 0x080D7010
+InitContestWindows:
 	push {lr}
 	ldr r0, _080D7038
 	bl InitWindows
@@ -198,7 +198,7 @@ InitContestWindows: @ 0x080D7010
 	.align 2, 0
 _080D7038: .4byte gContestData_08560EA8
 _080D703C: .4byte gLinkContestFlags
-_080D7040: .4byte 0x030030B4
+_080D7040: .4byte gTextFlags
 _080D7044:
 	ldr r0, _080D7054
 	ldrb r1, [r0]
@@ -209,11 +209,11 @@ _080D704E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D7054: .4byte 0x030030B4
+_080D7054: .4byte gTextFlags
 	thumb_func_end InitContestWindows
 
 	thumb_func_start LoadContestPalettes
-LoadContestPalettes: @ 0x080D7058
+LoadContestPalettes:
 	push {r4, r5, lr}
 	ldr r0, _080D709C
 	movs r1, #0xf0
@@ -251,7 +251,7 @@ _080D70A4: .4byte 0x00007E3F
 	thumb_func_end LoadContestPalettes
 
 	thumb_func_start InitContestResources
-InitContestResources: @ 0x080D70A8
+InitContestResources:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _080D71A8
 	ldr r0, [r4]
@@ -384,7 +384,7 @@ _080D71B0: .4byte gContestantTurnOrder
 	thumb_func_end InitContestResources
 
 	thumb_func_start AllocContestResources
-AllocContestResources: @ 0x080D71B4
+AllocContestResources:
 	push {r4, r5, lr}
 	ldr r4, _080D727C
 	movs r0, #0x40
@@ -474,7 +474,7 @@ _080D7284: .4byte gBattleAnimBgTilemapBuffer
 	thumb_func_end AllocContestResources
 
 	thumb_func_start FreeContestResources
-FreeContestResources: @ 0x080D7288
+FreeContestResources:
 	push {r4, r5, lr}
 	ldr r5, _080D7344
 	ldr r0, [r5]
@@ -559,7 +559,7 @@ _080D734C: .4byte gBattleAnimBgTilemapBuffer
 	thumb_func_end FreeContestResources
 
 	thumb_func_start CB2_StartContest
-CB2_StartContest: @ 0x080D7350
+CB2_StartContest:
 	push {r4, r5, r6, lr}
 	ldr r0, _080D736C
 	movs r1, #0x87
@@ -627,7 +627,7 @@ _080D737A:
 _080D73EC: .4byte sContestBgCopyFlags
 _080D73F0: .4byte gMonSpritesGfxPtr
 _080D73F4: .4byte gPaletteFade
-_080D73F8: .4byte 0x030030BC
+_080D73F8: .4byte gReservedSpritePaletteCount
 _080D73FC: .4byte EWRAM_START
 _080D7400:
 	movs r0, #2
@@ -705,7 +705,7 @@ _080D74A4: .4byte gLinkContestFlags
 	thumb_func_end CB2_StartContest
 
 	thumb_func_start Task_StartContestWaitFade
-Task_StartContestWaitFade: @ 0x080D74A8
+Task_StartContestWaitFade:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -730,12 +730,12 @@ _080D74CE:
 	bx r0
 	.align 2, 0
 _080D74D4: .4byte gPaletteFade
-_080D74D8: .4byte 0x03005B60
+_080D74D8: .4byte gTasks
 _080D74DC: .4byte Task_TryStartLinkContest
 	thumb_func_end Task_StartContestWaitFade
 
 	thumb_func_start Task_TryStartLinkContest
-Task_TryStartLinkContest: @ 0x080D74E0
+Task_TryStartLinkContest:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -766,7 +766,7 @@ Task_TryStartLinkContest: @ 0x080D74E0
 	b _080D7566
 	.align 2, 0
 _080D7518: .4byte gLinkContestFlags
-_080D751C: .4byte 0x03005B60
+_080D751C: .4byte gTasks
 _080D7520:
 	cmp r0, #2
 	beq _080D7554
@@ -791,7 +791,7 @@ _080D7530:
 	strh r0, [r1, #8]
 	b _080D75CA
 	.align 2, 0
-_080D7550: .4byte 0x03005B60
+_080D7550: .4byte gTasks
 _080D7554:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -838,7 +838,7 @@ _080D758E:
 _080D75A8: .4byte gPaletteFade
 _080D75AC: .4byte gLinkContestFlags
 _080D75B0: .4byte Task_CommunicateMonIdxs
-_080D75B4: .4byte 0x03005B60
+_080D75B4: .4byte gTasks
 _080D75B8: .4byte TaskDummy1
 _080D75BC:
 	ldr r0, _080D75D0
@@ -853,12 +853,12 @@ _080D75CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D75D0: .4byte 0x03005B60
+_080D75D0: .4byte gTasks
 _080D75D4: .4byte Task_WaitToRaiseCurtainAtStart
 	thumb_func_end Task_TryStartLinkContest
 
 	thumb_func_start Task_CommunicateMonIdxs
-Task_CommunicateMonIdxs: @ 0x080D75D8
+Task_CommunicateMonIdxs:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -873,7 +873,7 @@ _080D75F0: .4byte Task_EndCommunicateMonIdxs
 	thumb_func_end Task_CommunicateMonIdxs
 
 	thumb_func_start Task_EndCommunicateMonIdxs
-Task_EndCommunicateMonIdxs: @ 0x080D75F4
+Task_EndCommunicateMonIdxs:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _080D760C
@@ -887,12 +887,12 @@ Task_EndCommunicateMonIdxs: @ 0x080D75F4
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080D760C: .4byte 0x03005B60
+_080D760C: .4byte gTasks
 _080D7610: .4byte Task_ReadyStartLinkContest
 	thumb_func_end Task_EndCommunicateMonIdxs
 
 	thumb_func_start Task_ReadyStartLinkContest
-Task_ReadyStartLinkContest: @ 0x080D7614
+Task_ReadyStartLinkContest:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -929,15 +929,15 @@ _080D7656:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D765C: .4byte 0x03005B60
+_080D765C: .4byte gTasks
 _080D7660: .4byte gContestResources
 _080D7664: .4byte Task_WaitToRaiseCurtainAtStart
-_080D7668: .4byte 0x03005AE0
-_080D766C: .4byte 0x03005E18
+_080D7668: .4byte gRngValue
+_080D766C: .4byte sTaskWork8
 	thumb_func_end Task_ReadyStartLinkContest
 
 	thumb_func_start SetupContestGraphics
-SetupContestGraphics: @ 0x080D7670
+SetupContestGraphics:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1037,7 +1037,7 @@ _080D7720:
 _080D7740: .4byte gContestAudienceGfx
 _080D7744: .4byte VRAM + 0x2000
 _080D7748: .4byte sContestBgTilemapBufferA
-_080D774C: .4byte 0x040000D4
+_080D774C: .4byte REG_DMA3
 _080D7750: .4byte 0x84000400
 .LSetupContestGraphics_Case3:
 	ldr r1, _080D7768
@@ -1073,7 +1073,7 @@ _080D7768: .4byte gContestAudienceTilemap
 _080D7794: .4byte gContestInterfaceTilemap
 _080D7798: .4byte gContestResources
 _080D779C: .4byte sContestTilemapBufferC
-_080D77A0: .4byte 0x040000D4
+_080D77A0: .4byte REG_DMA3
 _080D77A4: .4byte 0x84000200
 .LSetupContestGraphics_Case5:
 	ldr r0, _080D7810
@@ -1129,7 +1129,7 @@ _080D7818: .4byte REG_BG0CNT
 _080D781C: .4byte gContestPlayerMonIndex
 _080D7820: .4byte 0xFFFFFF00
 _080D7824: .4byte sContestAppealMoveScratch
-_080D7828: .4byte 0x040000D4
+_080D7828: .4byte REG_DMA3
 _080D782C: .4byte 0x84000080
 .LSetupContestGraphics_Case6:
 	bl DrawContestantWindows
@@ -1212,7 +1212,7 @@ _080D78E4:
 	thumb_func_end SetupContestGraphics
 
 	thumb_func_start Task_WaitToRaiseCurtainAtStart
-Task_WaitToRaiseCurtainAtStart: @ 0x080D78F4
+Task_WaitToRaiseCurtainAtStart:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1242,12 +1242,12 @@ _080D7924:
 	bx r0
 	.align 2, 0
 _080D7928: .4byte gPaletteFade
-_080D792C: .4byte 0x03005B60
+_080D792C: .4byte gTasks
 _080D7930: .4byte Task_RaiseCurtainAtStart
 	thumb_func_end Task_WaitToRaiseCurtainAtStart
 
 	thumb_func_start Task_RaiseCurtainAtStart
-Task_RaiseCurtainAtStart: @ 0x080D7934
+Task_RaiseCurtainAtStart:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1268,7 +1268,7 @@ Task_RaiseCurtainAtStart: @ 0x080D7934
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080D795C: .4byte 0x03005B60
+_080D795C: .4byte gTasks
 _080D7960: .4byte .LTask_RaiseCurtainAtStart_JumpTable
 .LTask_RaiseCurtainAtStart_JumpTable: @ jump table
 	.4byte .LTask_RaiseCurtainAtStart_Case0 @ case 0
@@ -1325,7 +1325,7 @@ _080D79BC: .4byte gBattle_BG1_Y
 	strh r0, [r1, #8]
 	b _080D7A58
 	.align 2, 0
-_080D79D8: .4byte 0x03005B60
+_080D79D8: .4byte gTasks
 .LTask_RaiseCurtainAtStart_Case3:
 	movs r0, #8
 	bl GetGpuReg
@@ -1365,7 +1365,7 @@ _080D7A26:
 	strh r1, [r0, #8]
 	b _080D7A58
 	.align 2, 0
-_080D7A30: .4byte 0x03005B60
+_080D7A30: .4byte gTasks
 .LTask_RaiseCurtainAtStart_Case4:
 	ldr r0, _080D7A60
 	ldr r0, [r0]
@@ -1396,7 +1396,7 @@ _080D7A64: .4byte Task_DisplayAppealNumberText
 	thumb_func_end Task_RaiseCurtainAtStart
 
 	thumb_func_start CB2_ContestMain
-CB2_ContestMain: @ 0x080D7A68
+CB2_ContestMain:
 	push {r4, r5, lr}
 	bl AnimateSprites
 	bl RunTasks
@@ -1428,7 +1428,7 @@ _080D7AA4: .4byte sContestBgCopyFlags
 	thumb_func_end CB2_ContestMain
 
 	thumb_func_start vblank_cb_battle
-vblank_cb_battle: @ 0x080D7AA8
+vblank_cb_battle:
 	push {lr}
 	ldr r0, _080D7B38
 	ldrh r1, [r0]
@@ -1500,7 +1500,7 @@ _080D7B64: .4byte gBattle_WIN1V
 	thumb_func_end vblank_cb_battle
 
 	thumb_func_start Task_DisplayAppealNumberText
-Task_DisplayAppealNumberText: @ 0x080D7B68
+Task_DisplayAppealNumberText:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1547,12 +1547,12 @@ Task_DisplayAppealNumberText: @ 0x080D7B68
 	bl StringCopy
 	b _080D7C00
 	.align 2, 0
-_080D7BCC: .4byte 0x03005B60
+_080D7BCC: .4byte gTasks
 _080D7BD0: .4byte gBattle_BG0_Y
 _080D7BD4: .4byte gBattle_BG2_Y
 _080D7BD8: .4byte gPlttBufferUnfaded
 _080D7BDC: .4byte sContestTilemapBufferA
-_080D7BE0: .4byte 0x040000D4
+_080D7BE0: .4byte REG_DMA3
 _080D7BE4: .4byte 0x84000100
 _080D7BE8: .4byte gDisplayedStringBattle
 _080D7BEC: .4byte gContestResources
@@ -1584,7 +1584,7 @@ _080D7C00:
 _080D7C28: .4byte gText_Contest_AppealTurnCannotParticipate
 _080D7C2C: .4byte gStringVar4
 _080D7C30: .4byte gDisplayedStringBattle
-_080D7C34: .4byte 0x03005B60
+_080D7C34: .4byte gTasks
 _080D7C38:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
@@ -1601,7 +1601,7 @@ _080D7C4C: .4byte Task_TryShowMoveSelectScreen
 	thumb_func_end Task_DisplayAppealNumberText
 
 	thumb_func_start Task_TryShowMoveSelectScreen
-Task_TryShowMoveSelectScreen: @ 0x080D7C50
+Task_TryShowMoveSelectScreen:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1635,7 +1635,7 @@ _080D7C68:
 	.align 2, 0
 _080D7C90: .4byte gMain
 _080D7C94: .4byte gContestPlayerMonIndex
-_080D7C98: .4byte 0x03005B60
+_080D7C98: .4byte gTasks
 _080D7C9C: .4byte Task_ShowMoveSelectScreen
 _080D7CA0:
 	ldr r0, _080D7CB4
@@ -1651,12 +1651,12 @@ _080D7CAE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D7CB4: .4byte 0x03005B60
+_080D7CB4: .4byte gTasks
 _080D7CB8: .4byte Task_SelectedMove
 	thumb_func_end Task_TryShowMoveSelectScreen
 
 	thumb_func_start Task_ShowMoveSelectScreen
-Task_ShowMoveSelectScreen: @ 0x080D7CBC
+Task_ShowMoveSelectScreen:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1830,12 +1830,12 @@ _080D7E28: .4byte gMoveNames
 _080D7E2C: .4byte gContestResources
 _080D7E30: .4byte gContestMons
 _080D7E34: .4byte gContestPlayerMonIndex
-_080D7E38: .4byte 0x03005B60
+_080D7E38: .4byte gTasks
 _080D7E3C: .4byte Task_HandleMoveSelectInput
 	thumb_func_end Task_ShowMoveSelectScreen
 
 	thumb_func_start Task_HandleMoveSelectInput
-Task_HandleMoveSelectInput: @ 0x080D7E40
+Task_HandleMoveSelectInput:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -1879,7 +1879,7 @@ _080D7E64:
 _080D7E8C: .4byte gMain
 _080D7E90: .4byte gContestMons
 _080D7E94: .4byte gContestPlayerMonIndex
-_080D7E98: .4byte 0x03005B60
+_080D7E98: .4byte gTasks
 _080D7E9C: .4byte Task_SelectedMove
 _080D7EA0:
 	ldrh r0, [r3, #0x30]
@@ -1962,7 +1962,7 @@ _080D7F44: .4byte gStringVar4
 _080D7F48: .4byte gDisplayedStringBattle
 _080D7F4C: .4byte gBattle_BG0_Y
 _080D7F50: .4byte gBattle_BG2_Y
-_080D7F54: .4byte 0x03005B60
+_080D7F54: .4byte gTasks
 _080D7F58: .4byte Task_TryShowMoveSelectScreen
 _080D7F5C:
 	ldr r4, _080D7F7C
@@ -2071,7 +2071,7 @@ _080D8034: .4byte gContestPlayerMonIndex
 	thumb_func_end Task_HandleMoveSelectInput
 
 	thumb_func_start DrawMoveSelectArrow
-DrawMoveSelectArrow: @ 0x080D8038
+DrawMoveSelectArrow:
 	push {lr}
 	sub sp, #0x10
 	adds r3, r0, #0
@@ -2096,7 +2096,7 @@ DrawMoveSelectArrow: @ 0x080D8038
 	thumb_func_end DrawMoveSelectArrow
 
 	thumb_func_start EraseMoveSelectArrow
-EraseMoveSelectArrow: @ 0x080D8064
+EraseMoveSelectArrow:
 	push {lr}
 	sub sp, #0xc
 	adds r3, r0, #0
@@ -2121,7 +2121,7 @@ EraseMoveSelectArrow: @ 0x080D8064
 	thumb_func_end EraseMoveSelectArrow
 
 	thumb_func_start Task_SelectedMove
-Task_SelectedMove: @ 0x080D8090
+Task_SelectedMove:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2169,7 +2169,7 @@ _080D80F0: .4byte gContestPlayerMonIndex
 _080D80F4: .4byte gContestResources
 _080D80F8: .4byte Task_LinkContest_CommunicateMoveSelections
 _080D80FC: .4byte Task_EndCommunicateMoveSelections
-_080D8100: .4byte 0x03005B60
+_080D8100: .4byte gTasks
 _080D8104: .4byte TaskDummy1
 _080D8108:
 	bl GetAllChosenMoves
@@ -2185,12 +2185,12 @@ _080D811A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D8120: .4byte 0x03005B60
+_080D8120: .4byte gTasks
 _080D8124: .4byte Task_HideMoveSelectScreen
 	thumb_func_end Task_SelectedMove
 
 	thumb_func_start Task_EndCommunicateMoveSelections
-Task_EndCommunicateMoveSelections: @ 0x080D8128
+Task_EndCommunicateMoveSelections:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2209,13 +2209,13 @@ Task_EndCommunicateMoveSelections: @ 0x080D8128
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D814C: .4byte 0x03005B60
+_080D814C: .4byte gTasks
 _080D8150: .4byte gContestResources
 _080D8154: .4byte Task_HideMoveSelectScreen
 	thumb_func_end Task_EndCommunicateMoveSelections
 
 	thumb_func_start Task_HideMoveSelectScreen
-Task_HideMoveSelectScreen: @ 0x080D8158
+Task_HideMoveSelectScreen:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -2283,14 +2283,14 @@ _080D81E0: .4byte gBattle_BG0_Y
 _080D81E4: .4byte gBattle_BG2_Y
 _080D81E8: .4byte gPlttBufferFaded
 _080D81EC: .4byte sContestTilemapBufferB
-_080D81F0: .4byte 0x040000D4
+_080D81F0: .4byte REG_DMA3
 _080D81F4: .4byte 0xFFFFFC00
-_080D81F8: .4byte 0x03005B60
+_080D81F8: .4byte gTasks
 _080D81FC: .4byte Task_HideApplauseMeterForAppealStart
 	thumb_func_end Task_HideMoveSelectScreen
 
 	thumb_func_start Task_HideApplauseMeterForAppealStart
-Task_HideApplauseMeterForAppealStart: @ 0x080D8200
+Task_HideApplauseMeterForAppealStart:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2325,12 +2325,12 @@ _080D823E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D8244: .4byte 0x03005B60
+_080D8244: .4byte gTasks
 _080D8248: .4byte Task_WaitHideApplauseMeterForAppealStart
 	thumb_func_end Task_HideApplauseMeterForAppealStart
 
 	thumb_func_start Task_WaitHideApplauseMeterForAppealStart
-Task_WaitHideApplauseMeterForAppealStart: @ 0x080D824C
+Task_WaitHideApplauseMeterForAppealStart:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2355,12 +2355,12 @@ _080D8272:
 	bx r0
 	.align 2, 0
 _080D8278: .4byte gContestResources
-_080D827C: .4byte 0x03005B60
+_080D827C: .4byte gTasks
 _080D8280: .4byte Task_AppealSetup
 	thumb_func_end Task_WaitHideApplauseMeterForAppealStart
 
 	thumb_func_start Task_AppealSetup
-Task_AppealSetup: @ 0x080D8284
+Task_AppealSetup:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2438,16 +2438,16 @@ _080D8314:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D831C: .4byte 0x03005B60
+_080D831C: .4byte gTasks
 _080D8320: .4byte gContestResources
-_080D8324: .4byte 0x03005AE0
+_080D8324: .4byte gRngValue
 _080D8328: .4byte gLinkContestFlags
 _080D832C: .4byte gNumLinkContestPlayers
 _080D8330: .4byte Task_DoAppeals
 	thumb_func_end Task_AppealSetup
 
 	thumb_func_start Task_DoAppeals
-Task_DoAppeals: @ 0x080D8334
+Task_DoAppeals:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2482,7 +2482,7 @@ _080D836A:
 	mov pc, r0
 	.align 2, 0
 _080D8374: .4byte gContestResources
-_080D8378: .4byte 0x03005B60
+_080D8378: .4byte gTasks
 _080D837C: .4byte .LTask_DoAppeals_JumpTable1
 .LTask_DoAppeals_JumpTable1: @ jump table
 	.4byte _080D8470 @ case 0
@@ -2616,7 +2616,7 @@ _080D84FC: .4byte gContestResources
 _080D8500: .4byte gLinkContestFlags
 _080D8504: .4byte Task_LinkContest_CommunicateAppealsState
 _080D8508: .4byte Task_EndWaitForLink
-_080D850C: .4byte 0x03005B60
+_080D850C: .4byte gTasks
 _080D8510:
 	adds r0, r6, #0
 	bl CalculateAppealMoveImpact
@@ -2629,7 +2629,7 @@ _080D8510:
 	strh r0, [r1, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8528: .4byte 0x03005B60
+_080D8528: .4byte gTasks
 _080D852C:
 	mov r3, sb
 	ldr r0, [r3]
@@ -2684,7 +2684,7 @@ _080D8582:
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8598: .4byte gContestResources
-_080D859C: .4byte 0x03005B60
+_080D859C: .4byte gTasks
 _080D85A0:
 	bl ContestClearGeneralTextWindow
 	ldr r0, _080D85BC
@@ -2698,7 +2698,7 @@ _080D85A0:
 	strh r0, [r1, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D85BC: .4byte 0x03005B60
+_080D85BC: .4byte gTasks
 _080D85C0:
 	mov r4, r8
 	lsls r4, r4, #2
@@ -2777,7 +2777,7 @@ _080D865C: .4byte gBattleMonForms
 _080D8660: .4byte gContestMons
 _080D8664: .4byte gSprites
 _080D8668: .4byte SpriteCB_MonSlideIn
-_080D866C: .4byte 0x03005B60
+_080D866C: .4byte gTasks
 _080D8670: .4byte gBattlerSpriteIds
 _080D8674: .4byte gBattlerAttacker
 _080D8678:
@@ -2895,7 +2895,7 @@ _080D8768: .4byte gStringVar2
 _080D876C: .4byte gInvalidContestMoveNames
 _080D8770: .4byte gStringVar4
 _080D8774: .4byte gText_Contest_MonAppealedWithMove
-_080D8778: .4byte 0x03005B60
+_080D8778: .4byte gTasks
 .LTask_DoAppeals_Case6:
 	bl Contest_RunTextPrinters
 	adds r1, r0, #0
@@ -2919,7 +2919,7 @@ _080D878A:
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D87A8: .4byte gContestResources
-_080D87AC: .4byte 0x03005B60
+_080D87AC: .4byte gTasks
 .LTask_DoAppeals_Case7:
 	mov r5, sb
 	ldr r1, [r5]
@@ -2957,7 +2957,7 @@ _080D87AC: .4byte 0x03005B60
 	strh r1, [r0, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8804: .4byte 0x03005B60
+_080D8804: .4byte gTasks
 .LTask_DoAppeals_Case8:
 	ldr r0, _080D8848
 	ldr r0, [r0]
@@ -2991,7 +2991,7 @@ _080D881C:
 _080D8848: .4byte gAnimScriptCallback
 _080D884C: .4byte gAnimScriptActive
 _080D8850: .4byte gContestResources
-_080D8854: .4byte 0x03005B60
+_080D8854: .4byte gTasks
 _080D8858:
 	ldr r1, [r1, #4]
 	lsls r0, r6, #3
@@ -3012,7 +3012,7 @@ _080D8872:
 	lsls r1, r4, #2
 	b _080D898A
 	.align 2, 0
-_080D8880: .4byte 0x03005B60
+_080D8880: .4byte gTasks
 .LTask_DoAppeals_Case9:
 	mov r5, r8
 	lsls r0, r5, #2
@@ -3122,7 +3122,7 @@ _080D8924:
 	strh r1, [r0, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D895C: .4byte 0x03005B60
+_080D895C: .4byte gTasks
 _080D8960:
 	mov r0, sl
 	add r0, r8
@@ -3152,7 +3152,7 @@ _080D898A:
 	strh r0, [r1, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8998: .4byte 0x03005B60
+_080D8998: .4byte gTasks
 .LTask_DoAppeals_Case48:
 	mov r3, sb
 	ldr r0, [r3]
@@ -3191,7 +3191,7 @@ _080D89D2:
 	strh r0, [r1, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D89E8: .4byte 0x03005B60
+_080D89E8: .4byte gTasks
 .LTask_DoAppeals_Case49:
 	mov r3, sb
 	ldr r0, [r3]
@@ -3224,7 +3224,7 @@ _080D8A00:
 	strh r0, [r1, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8A2C: .4byte 0x03005B60
+_080D8A2C: .4byte gTasks
 .LTask_DoAppeals_Case12:
 	mov r3, sb
 	ldr r0, [r3]
@@ -3248,7 +3248,7 @@ _080D8A2C: .4byte 0x03005B60
 	strh r1, [r0, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8A60: .4byte 0x03005B60
+_080D8A60: .4byte gTasks
 .LTask_DoAppeals_Case13:
 	mov r0, sb
 	ldr r1, [r0]
@@ -3298,7 +3298,7 @@ _080D8AB0:
 	strh r0, [r1, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8AC4: .4byte 0x03005B60
+_080D8AC4: .4byte gTasks
 .LTask_DoAppeals_Case36:
 	mov r5, sb
 	ldr r0, [r5]
@@ -3337,7 +3337,7 @@ _080D8ADC:
 	strh r1, [r0, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8B14: .4byte 0x03005B60
+_080D8B14: .4byte gTasks
 _080D8B18:
 	ldr r0, _080D8B28
 	mov r3, r8
@@ -3347,7 +3347,7 @@ _080D8B18:
 	adds r1, r1, r0
 	b _080D8B4C
 	.align 2, 0
-_080D8B28: .4byte 0x03005B60
+_080D8B28: .4byte gTasks
 .LTask_DoAppeals_Case38:
 	mov r5, r8
 	lsls r0, r5, #2
@@ -3388,7 +3388,7 @@ _080D8B66:
 	strh r0, [r1, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8B7C: .4byte 0x03005B60
+_080D8B7C: .4byte gTasks
 .LTask_DoAppeals_Case25:
 	mov r3, r8
 	lsls r0, r3, #2
@@ -3528,7 +3528,7 @@ _080D8C80:
 	strh r0, [r1, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8C94: .4byte 0x03005B60
+_080D8C94: .4byte gTasks
 .LTask_DoAppeals_Case28:
 	movs r7, #0
 	mov r3, r8
@@ -3579,7 +3579,7 @@ _080D8CC2:
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8CF8: .4byte gContestantTurnOrder
-_080D8CFC: .4byte 0x03005B60
+_080D8CFC: .4byte gTasks
 .LTask_DoAppeals_Case29:
 	movs r7, #0
 	mov r2, r8
@@ -3666,7 +3666,7 @@ _080D8D7E:
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8DA4: .4byte gContestantTurnOrder
-_080D8DA8: .4byte 0x03005B60
+_080D8DA8: .4byte gTasks
 _080D8DAC:
 	ldr r0, _080D8DB8
 	mov r1, sl
@@ -3675,7 +3675,7 @@ _080D8DAC:
 	adds r1, r1, r0
 	b _080D8DDC
 	.align 2, 0
-_080D8DB8: .4byte 0x03005B60
+_080D8DB8: .4byte gTasks
 .LTask_DoAppeals_Case40:
 	mov r5, r8
 	lsls r0, r5, #2
@@ -3777,7 +3777,7 @@ _080D8E68:
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8E80: .4byte gContestResources
-_080D8E84: .4byte 0x03005B60
+_080D8E84: .4byte gTasks
 .LTask_DoAppeals_Case51:
 	mov r5, r8
 	lsls r2, r5, #2
@@ -3841,7 +3841,7 @@ _080D8F00: .4byte gStringVar1
 _080D8F04: .4byte gContestMons + 0x2
 _080D8F08: .4byte gStringVar4
 _080D8F0C: .4byte gText_Contest_CannotParticipateNextAppeal
-_080D8F10: .4byte 0x03005B60
+_080D8F10: .4byte gTasks
 .LTask_DoAppeals_Case52:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
@@ -3871,7 +3871,7 @@ _080D8F20:
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8F4C: .4byte gContestResources
-_080D8F50: .4byte 0x03005B60
+_080D8F50: .4byte gTasks
 _080D8F54:
 	ldr r0, _080D8F68
 	mov r3, r8
@@ -3883,7 +3883,7 @@ _080D8F54:
 	strh r0, [r1, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8F68: .4byte 0x03005B60
+_080D8F68: .4byte gTasks
 .LTask_DoAppeals_Case14:
 	mov r4, sb
 	ldr r0, [r4]
@@ -3933,7 +3933,7 @@ _080D8FB4:
 	b _080D900A
 	.align 2, 0
 _080D8FCC: .4byte gContestTextPointerTable_Entry43
-_080D8FD0: .4byte 0x03005B60
+_080D8FD0: .4byte gTasks
 _080D8FD4:
 	bl ContestClearGeneralTextWindow
 	ldr r0, _080D9014
@@ -3966,7 +3966,7 @@ _080D9014: .4byte gStringVar1
 _080D9018: .4byte gContestMons + 0x2
 _080D901C: .4byte gStringVar4
 _080D9020: .4byte gContestTextPointerTable_Entry40
-_080D9024: .4byte 0x03005B60
+_080D9024: .4byte gTasks
 .LTask_DoAppeals_Case45:
 	mov r3, sb
 	ldr r0, [r3]
@@ -3990,7 +3990,7 @@ _080D903C:
 	strh r1, [r0, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D9058: .4byte 0x03005B60
+_080D9058: .4byte gTasks
 .LTask_DoAppeals_Case15:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
@@ -4042,7 +4042,7 @@ _080D90BA:
 	strh r3, [r4, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D90C4: .4byte 0x03005B60
+_080D90C4: .4byte gTasks
 _080D90C8: .4byte gContestResources
 .LTask_DoAppeals_Case16:
 	mov r5, sb
@@ -4111,7 +4111,7 @@ _080D9150: .4byte gStringVar1
 _080D9154: .4byte gContestMons + 0x2
 _080D9158: .4byte gStringVar4
 _080D915C: .4byte gText_Contest_DisappointedByRepeatedAppeal
-_080D9160: .4byte 0x03005B60
+_080D9160: .4byte gTasks
 _080D9164:
 	mov r1, r8
 	lsls r0, r1, #2
@@ -4177,7 +4177,7 @@ _080D91A0:
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D91DC: .4byte gContestResources
-_080D91E0: .4byte 0x03005B60
+_080D91E0: .4byte gTasks
 .LTask_DoAppeals_Case18:
 	bl ContestDebugDoPrint
 	ldr r0, _080D921C
@@ -4207,7 +4207,7 @@ _080D9202:
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D921C: .4byte gContestResources
-_080D9220: .4byte 0x03005B60
+_080D9220: .4byte gTasks
 .LTask_DoAppeals_Case41:
 	mov r1, sb
 	ldr r0, [r1]
@@ -4330,7 +4330,7 @@ _080D9314: .4byte gContestMoves
 _080D9318: .4byte gContestResources
 _080D931C: .4byte gStringVar1
 _080D9320: .4byte gContestMons + 0x2
-_080D9324: .4byte 0x03005B60
+_080D9324: .4byte gTasks
 _080D9328:
 	cmp r3, #0
 	bge _080D9340
@@ -4383,7 +4383,7 @@ _080D936C:
 	.align 2, 0
 _080D9390: .4byte gStringVar4
 _080D9394: .4byte gText_Contest_MoveExcitedEveryone
-_080D9398: .4byte 0x03005B60
+_080D9398: .4byte gTasks
 _080D939C:
 	movs r0, #0x36
 	strh r0, [r1, #8]
@@ -4632,7 +4632,7 @@ _080D9564:
 	strh r0, [r1, #0x1c]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D9578: .4byte 0x03005B60
+_080D9578: .4byte gTasks
 _080D957C:
 	ldr r0, _080D95A0
 	ldrb r1, [r0, #7]
@@ -4674,7 +4674,7 @@ _080D95BA:
 	lsls r1, r2, #2
 	b _080D9748
 	.align 2, 0
-_080D95C8: .4byte 0x03005B60
+_080D95C8: .4byte gTasks
 .LTask_DoAppeals_Case57:
 	bl ContestClearGeneralTextWindow
 	ldr r0, _080D9630
@@ -4729,7 +4729,7 @@ _080D9640: .4byte gStringVar2
 _080D9644: .4byte gMoveNames
 _080D9648: .4byte gStringVar4
 _080D964C: .4byte gText_Contest_AudienceKeepsWatching
-_080D9650: .4byte 0x03005B60
+_080D9650: .4byte gTasks
 .LTask_DoAppeals_Case58:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
@@ -4756,7 +4756,7 @@ _080D965E:
 	.align 2, 0
 _080D9688: .4byte gStringVar4
 _080D968C: .4byte gText_Contest_AttentionTurnedAway
-_080D9690: .4byte 0x03005B60
+_080D9690: .4byte gTasks
 .LTask_DoAppeals_Case59:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
@@ -4769,7 +4769,7 @@ _080D969E:
 	lsls r1, r5, #2
 	b _080D9748
 	.align 2, 0
-_080D96AC: .4byte 0x03005B60
+_080D96AC: .4byte gTasks
 .LTask_DoAppeals_Case33:
 	mov r1, sb
 	ldr r0, [r1]
@@ -4828,7 +4828,7 @@ _080D9724: .4byte gStringVar2
 _080D9728: .4byte gMoveNames
 _080D972C: .4byte gStringVar4
 _080D9730: .4byte gText_Contest_NervousCouldNotAppeal
-_080D9734: .4byte 0x03005B60
+_080D9734: .4byte gTasks
 .LTask_DoAppeals_Case34:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
@@ -4846,7 +4846,7 @@ _080D9748:
 	strh r0, [r1, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D9754: .4byte 0x03005B60
+_080D9754: .4byte gTasks
 .LTask_DoAppeals_Case55:
 	bl TryMoveApplauseMeterOffscreen
 	ldr r0, _080D9770
@@ -4859,7 +4859,7 @@ _080D9754: .4byte 0x03005B60
 	strh r0, [r1, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D9770: .4byte 0x03005B60
+_080D9770: .4byte gTasks
 .LTask_DoAppeals_Case56:
 	mov r1, sb
 	ldr r0, [r1]
@@ -4890,7 +4890,7 @@ _080D9798:
 	strh r0, [r1, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D97AC: .4byte 0x03005B60
+_080D97AC: .4byte gTasks
 .LTask_DoAppeals_Case10:
 	mov r3, r8
 	lsls r2, r3, #2
@@ -4978,7 +4978,7 @@ _080D985C: .4byte gStringVar1
 _080D9860: .4byte gContestMons + 0x2
 _080D9864: .4byte gStringVar4
 _080D9868: .4byte gText_Contest_MonWatchedOthers
-_080D986C: .4byte 0x03005B60
+_080D986C: .4byte gTasks
 .LTask_DoAppeals_Case32:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
@@ -4993,7 +4993,7 @@ _080D986C: .4byte 0x03005B60
 	strh r0, [r1, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D988C: .4byte 0x03005B60
+_080D988C: .4byte gTasks
 .LTask_DoAppeals_Case21:
 	mov r5, r8
 	lsls r0, r5, #2
@@ -5056,7 +5056,7 @@ _080D98E4:
 	thumb_func_end Task_DoAppeals
 
 	thumb_func_start Task_EndWaitForLink
-Task_EndWaitForLink: @ 0x080D9900
+Task_EndWaitForLink:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5076,7 +5076,7 @@ _080D9920: .4byte gContestResources
 	thumb_func_end Task_EndWaitForLink
 
 	thumb_func_start SpriteCB_MonSlideIn
-SpriteCB_MonSlideIn: @ 0x080D9924
+SpriteCB_MonSlideIn:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x24]
@@ -5106,7 +5106,7 @@ _080D9950: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MonSlideIn
 
 	thumb_func_start SpriteCB_MonSlideOut
-SpriteCB_MonSlideOut: @ 0x080D9954
+SpriteCB_MonSlideOut:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x24]
@@ -5136,7 +5136,7 @@ _080D9984: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MonSlideOut
 
 	thumb_func_start Task_FinishRoundOfAppeals
-Task_FinishRoundOfAppeals: @ 0x080D9988
+Task_FinishRoundOfAppeals:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5155,7 +5155,7 @@ Task_FinishRoundOfAppeals: @ 0x080D9988
 	beq _080D99B6
 	b _080D9A40
 	.align 2, 0
-_080D99AC: .4byte 0x03005B60
+_080D99AC: .4byte gTasks
 _080D99B0:
 	cmp r0, #2
 	beq _080D9A38
@@ -5232,7 +5232,7 @@ _080D9A48: .4byte Task_ReadyUpdateHeartSliders
 	thumb_func_end Task_FinishRoundOfAppeals
 
 	thumb_func_start Task_ReadyUpdateHeartSliders
-Task_ReadyUpdateHeartSliders: @ 0x080D9A4C
+Task_ReadyUpdateHeartSliders:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5253,12 +5253,12 @@ Task_ReadyUpdateHeartSliders: @ 0x080D9A4C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9A74: .4byte 0x03005B60
+_080D9A74: .4byte gTasks
 _080D9A78: .4byte Task_UpdateHeartSliders
 	thumb_func_end Task_ReadyUpdateHeartSliders
 
 	thumb_func_start Task_UpdateHeartSliders
-Task_UpdateHeartSliders: @ 0x080D9A7C
+Task_UpdateHeartSliders:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5277,7 +5277,7 @@ Task_UpdateHeartSliders: @ 0x080D9A7C
 	beq _080D9AAA
 	b _080D9B02
 	.align 2, 0
-_080D9AA0: .4byte 0x03005B60
+_080D9AA0: .4byte gTasks
 _080D9AA4:
 	cmp r5, #2
 	beq _080D9AF4
@@ -5336,7 +5336,7 @@ _080D9B08: .4byte Task_WaitForHeartSliders
 	thumb_func_end Task_UpdateHeartSliders
 
 	thumb_func_start Task_WaitForHeartSliders
-Task_WaitForHeartSliders: @ 0x080D9B0C
+Task_WaitForHeartSliders:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -5356,12 +5356,12 @@ _080D9B2A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9B30: .4byte 0x03005B60
+_080D9B30: .4byte gTasks
 _080D9B34: .4byte Task_RestorePlttBufferUnfaded
 	thumb_func_end Task_WaitForHeartSliders
 
 	thumb_func_start Task_RestorePlttBufferUnfaded
-Task_RestorePlttBufferUnfaded: @ 0x080D9B38
+Task_RestorePlttBufferUnfaded:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _080D9B64
@@ -5387,14 +5387,14 @@ Task_RestorePlttBufferUnfaded: @ 0x080D9B38
 	.align 2, 0
 _080D9B64: .4byte sContestTilemapBufferA
 _080D9B68: .4byte gPlttBufferUnfaded
-_080D9B6C: .4byte 0x040000D4
+_080D9B6C: .4byte REG_DMA3
 _080D9B70: .4byte 0x84000100
-_080D9B74: .4byte 0x03005B60
+_080D9B74: .4byte gTasks
 _080D9B78: .4byte Task_WaitPrintRoundResult
 	thumb_func_end Task_RestorePlttBufferUnfaded
 
 	thumb_func_start Task_WaitPrintRoundResult
-Task_WaitPrintRoundResult: @ 0x080D9B7C
+Task_WaitPrintRoundResult:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5424,12 +5424,12 @@ _080D9BAE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9BB4: .4byte 0x03005B60
+_080D9BB4: .4byte gTasks
 _080D9BB8: .4byte Task_PrintRoundResultText
 	thumb_func_end Task_WaitPrintRoundResult
 
 	thumb_func_start Task_PrintRoundResultText
-Task_PrintRoundResultText: @ 0x080D9BBC
+Task_PrintRoundResultText:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5474,7 +5474,7 @@ Task_PrintRoundResultText: @ 0x080D9BBC
 	strh r0, [r6, #8]
 	b _080D9C4A
 	.align 2, 0
-_080D9C1C: .4byte 0x03005B60
+_080D9C1C: .4byte gTasks
 _080D9C20: .4byte gContestResources
 _080D9C24: .4byte gContestPlayerMonIndex
 _080D9C28: .4byte gStringVar1
@@ -5498,7 +5498,7 @@ _080D9C50: .4byte Task_ReUpdateHeartSliders
 	thumb_func_end Task_PrintRoundResultText
 
 	thumb_func_start Task_ReUpdateHeartSliders
-Task_ReUpdateHeartSliders: @ 0x080D9C54
+Task_ReUpdateHeartSliders:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5524,12 +5524,12 @@ _080D9C7E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9C84: .4byte 0x03005B60
+_080D9C84: .4byte gTasks
 _080D9C88: .4byte Task_WaitForHeartSlidersAgain
 	thumb_func_end Task_ReUpdateHeartSliders
 
 	thumb_func_start Task_WaitForHeartSlidersAgain
-Task_WaitForHeartSlidersAgain: @ 0x080D9C8C
+Task_WaitForHeartSlidersAgain:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -5551,12 +5551,12 @@ _080D9CAE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9CB4: .4byte 0x03005B60
+_080D9CB4: .4byte gTasks
 _080D9CB8: .4byte Task_DropCurtainAtRoundEnd
 	thumb_func_end Task_WaitForHeartSlidersAgain
 
 	thumb_func_start Task_DropCurtainAtRoundEnd
-Task_DropCurtainAtRoundEnd: @ 0x080D9CBC
+Task_DropCurtainAtRoundEnd:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5573,12 +5573,12 @@ Task_DropCurtainAtRoundEnd: @ 0x080D9CBC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9CDC: .4byte 0x03005B60
+_080D9CDC: .4byte gTasks
 _080D9CE0: .4byte Task_StartDropCurtainAtRoundEnd
 	thumb_func_end Task_DropCurtainAtRoundEnd
 
 	thumb_func_start Task_UpdateContestantBoxOrder
-Task_UpdateContestantBoxOrder: @ 0x080D9CE4
+Task_UpdateContestantBoxOrder:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5595,12 +5595,12 @@ Task_UpdateContestantBoxOrder: @ 0x080D9CE4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9D04: .4byte 0x03005B60
+_080D9D04: .4byte gTasks
 _080D9D08: .4byte Task_TryStartNextRoundOfAppeals
 	thumb_func_end Task_UpdateContestantBoxOrder
 
 	thumb_func_start Task_TryStartNextRoundOfAppeals
-Task_TryStartNextRoundOfAppeals: @ 0x080D9D0C
+Task_TryStartNextRoundOfAppeals:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -5651,7 +5651,7 @@ Task_TryStartNextRoundOfAppeals: @ 0x080D9D0C
 	b _080D9D90
 	.align 2, 0
 _080D9D74: .4byte gContestResources
-_080D9D78: .4byte 0x03005B60
+_080D9D78: .4byte gTasks
 _080D9D7C: .4byte Task_EndAppeals
 _080D9D80:
 	bl StartMoveApplauseMeterOnscreen
@@ -5668,12 +5668,12 @@ _080D9D90:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9D9C: .4byte 0x03005B60
+_080D9D9C: .4byte gTasks
 _080D9DA0: .4byte Task_StartNewRoundOfAppeals
 	thumb_func_end Task_TryStartNextRoundOfAppeals
 
 	thumb_func_start Task_StartNewRoundOfAppeals
-Task_StartNewRoundOfAppeals: @ 0x080D9DA4
+Task_StartNewRoundOfAppeals:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -5697,12 +5697,12 @@ _080D9DC8:
 	bx r0
 	.align 2, 0
 _080D9DCC: .4byte gContestResources
-_080D9DD0: .4byte 0x03005B60
+_080D9DD0: .4byte gTasks
 _080D9DD4: .4byte Task_DisplayAppealNumberText
 	thumb_func_end Task_StartNewRoundOfAppeals
 
 	thumb_func_start Task_EndAppeals
-Task_EndAppeals: @ 0x080D9DD8
+Task_EndAppeals:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -5782,16 +5782,16 @@ _080D9E58:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9E8C: .4byte 0x03005E18
-_080D9E90: .4byte 0x03005AE0
+_080D9E8C: .4byte sTaskWork8
+_080D9E90: .4byte gRngValue
 _080D9E94: .4byte gStringVar4
 _080D9E98: .4byte gText_Contest_AppealTimeEnded
-_080D9E9C: .4byte 0x03005B60
+_080D9E9C: .4byte gTasks
 _080D9EA0: .4byte Task_WaitForOutOfTimeMsg
 	thumb_func_end Task_EndAppeals
 
 	thumb_func_start Task_WaitForOutOfTimeMsg
-Task_WaitForOutOfTimeMsg: @ 0x080D9EA4
+Task_WaitForOutOfTimeMsg:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -5823,12 +5823,12 @@ _080D9EDA:
 	.align 2, 0
 _080D9EE0: .4byte gBattle_BG1_X
 _080D9EE4: .4byte gBattle_BG1_Y
-_080D9EE8: .4byte 0x03005B60
+_080D9EE8: .4byte gTasks
 _080D9EEC: .4byte Task_DropCurtainAtAppealsEnd
 	thumb_func_end Task_WaitForOutOfTimeMsg
 
 	thumb_func_start Task_DropCurtainAtAppealsEnd
-Task_DropCurtainAtAppealsEnd: @ 0x080D9EF0
+Task_DropCurtainAtAppealsEnd:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -5858,12 +5858,12 @@ _080D9F1E:
 	bx r0
 	.align 2, 0
 _080D9F24: .4byte gBattle_BG1_Y
-_080D9F28: .4byte 0x03005B60
+_080D9F28: .4byte gTasks
 _080D9F2C: .4byte Task_TryCommunicateFinalStandings
 	thumb_func_end Task_DropCurtainAtAppealsEnd
 
 	thumb_func_start Task_TryCommunicateFinalStandings
-Task_TryCommunicateFinalStandings: @ 0x080D9F30
+Task_TryCommunicateFinalStandings:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -5891,7 +5891,7 @@ Task_TryCommunicateFinalStandings: @ 0x080D9F30
 	ldr r0, _080D9F6C
 	b _080D9F82
 	.align 2, 0
-_080D9F64: .4byte 0x03005B60
+_080D9F64: .4byte gTasks
 _080D9F68: .4byte gLinkContestFlags
 _080D9F6C: .4byte Task_CommunicateFinalStandings
 _080D9F70:
@@ -5915,7 +5915,7 @@ _080D9F8C: .4byte Task_ContestReturnToField
 	thumb_func_end Task_TryCommunicateFinalStandings
 
 	thumb_func_start Task_CommunicateFinalStandings
-Task_CommunicateFinalStandings: @ 0x080D9F90
+Task_CommunicateFinalStandings:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5945,12 +5945,12 @@ Task_CommunicateFinalStandings: @ 0x080D9F90
 	.align 2, 0
 _080D9FCC: .4byte Task_LinkContest_CommunicateFinalStandings
 _080D9FD0: .4byte Task_EndCommunicateFinalStandings
-_080D9FD4: .4byte 0x03005B60
+_080D9FD4: .4byte gTasks
 _080D9FD8: .4byte TaskDummy1
 	thumb_func_end Task_CommunicateFinalStandings
 
 	thumb_func_start Task_EndCommunicateFinalStandings
-Task_EndCommunicateFinalStandings: @ 0x080D9FDC
+Task_EndCommunicateFinalStandings:
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -5978,13 +5978,13 @@ Task_EndCommunicateFinalStandings: @ 0x080D9FDC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DA014: .4byte 0x03005B60
+_080DA014: .4byte gTasks
 _080DA018: .4byte gContestResources
 _080DA01C: .4byte Task_ContestReturnToField
 	thumb_func_end Task_EndCommunicateFinalStandings
 
 	thumb_func_start Task_ContestReturnToField
-Task_ContestReturnToField: @ 0x080DA020
+Task_ContestReturnToField:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -6009,13 +6009,13 @@ _080DA050:
 	bx r0
 	.align 2, 0
 _080DA054: .4byte gPaletteFade
-_080DA058: .4byte 0x03005B0C
+_080DA058: .4byte gFieldCallback
 _080DA05C: .4byte FieldCB_ContestReturnToField
 _080DA060: .4byte CB2_ReturnToField
 	thumb_func_end Task_ContestReturnToField
 
 	thumb_func_start FieldCB_ContestReturnToField
-FieldCB_ContestReturnToField: @ 0x080DA064
+FieldCB_ContestReturnToField:
 	push {lr}
 	bl ScriptContext2_Disable
 	bl EnableBothScriptContexts
@@ -6025,7 +6025,7 @@ FieldCB_ContestReturnToField: @ 0x080DA064
 	thumb_func_end FieldCB_ContestReturnToField
 
 	thumb_func_start TryPutPlayerLast
-TryPutPlayerLast: @ 0x080DA074
+TryPutPlayerLast:
 	push {lr}
 	ldr r0, _080DA08C
 	ldrb r1, [r0]
@@ -6045,7 +6045,7 @@ _080DA090: .4byte gContestPlayerMonIndex
 	thumb_func_end TryPutPlayerLast
 
 	thumb_func_start IsPlayerLinkLeader
-IsPlayerLinkLeader: @ 0x080DA094
+IsPlayerLinkLeader:
 	push {lr}
 	ldr r0, _080DA0A8
 	ldr r1, _080DA0AC
@@ -6067,7 +6067,7 @@ _080DA0B2:
 	thumb_func_end IsPlayerLinkLeader
 
 	thumb_func_start CreateContestMonFromParty
-CreateContestMonFromParty: @ 0x080DA0B8
+CreateContestMonFromParty:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	lsls r0, r0, #0x18
@@ -6095,7 +6095,7 @@ CreateContestMonFromParty: @ 0x080DA0B8
 	movs r1, #0xd8
 	b _080DA104
 	.align 2, 0
-_080DA0F0: .4byte 0x03005AF0
+_080DA0F0: .4byte gSaveBlock2Ptr
 _080DA0F4: .4byte gContestPlayerMonIndex
 _080DA0F8: .4byte gContestMons + 0xD
 _080DA0FC:
@@ -6373,7 +6373,7 @@ _080DA32C: .4byte gContestPlayerMonIndex
 	thumb_func_end CreateContestMonFromParty
 
 	thumb_func_start SetContestants
-SetContestants: @ 0x080DA330
+SetContestants:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6531,7 +6531,7 @@ _080DA45C: .4byte gContestMonPartyIndex
 	thumb_func_end SetContestants
 
 	thumb_func_start SetLinkAIContestants
-SetLinkAIContestants: @ 0x080DA460
+SetLinkAIContestants:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6690,7 +6690,7 @@ _080DA588: .4byte gContestData_08561028
 	thumb_func_end SetLinkAIContestants
 
 	thumb_func_start GetContestEntryEligibility
-GetContestEntryEligibility: @ 0x080DA58C
+GetContestEntryEligibility:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2d
@@ -6773,7 +6773,7 @@ _080DA620: .4byte gSpecialVar_ContestRank
 	thumb_func_end GetContestEntryEligibility
 
 	thumb_func_start DrawContestantWindowText
-DrawContestantWindowText: @ 0x080DA624
+DrawContestantWindowText:
 	push {r4, r5, lr}
 	movs r5, #0
 _080DA628:
@@ -6805,7 +6805,7 @@ _080DA660: .4byte gContestantTurnOrder
 	thumb_func_end DrawContestantWindowText
 
 	thumb_func_start Contest_CopyStringWithColor
-Contest_CopyStringWithColor: @ 0x080DA664
+Contest_CopyStringWithColor:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r4, r1, #0x18
@@ -6826,7 +6826,7 @@ _080DA688: .4byte gText_HighlightTransparentColorTemplate
 	thumb_func_end Contest_CopyStringWithColor
 
 	thumb_func_start PrintContestantMonName
-PrintContestantMonName: @ 0x080DA68C
+PrintContestantMonName:
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6841,7 +6841,7 @@ PrintContestantMonName: @ 0x080DA68C
 	thumb_func_end PrintContestantMonName
 
 	thumb_func_start PrintContestantMonNameWithColor
-PrintContestantMonNameWithColor: @ 0x080DA6A4
+PrintContestantMonNameWithColor:
 	push {r4, r5, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
@@ -6879,7 +6879,7 @@ _080DA6F4: .4byte gDisplayedStringBattle
 	thumb_func_end PrintContestantMonNameWithColor
 
 	thumb_func_start PrintContestantTrainerName
-PrintContestantTrainerName: @ 0x080DA6F8
+PrintContestantTrainerName:
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6894,7 +6894,7 @@ PrintContestantTrainerName: @ 0x080DA6F8
 	thumb_func_end PrintContestantTrainerName
 
 	thumb_func_start PrintContestantTrainerNameWithColor
-PrintContestantTrainerNameWithColor: @ 0x080DA710
+PrintContestantTrainerNameWithColor:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -6920,7 +6920,7 @@ _080DA740: .4byte gDisplayedStringBattle
 	thumb_func_end PrintContestantTrainerNameWithColor
 
 	thumb_func_start CalculateContestantRound1Points
-CalculateContestantRound1Points: @ 0x080DA744
+CalculateContestantRound1Points:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -7022,7 +7022,7 @@ _080DA7FC: .4byte gContestMons
 	thumb_func_end CalculateContestantRound1Points
 
 	thumb_func_start CalculateRound1Points
-CalculateRound1Points: @ 0x080DA800
+CalculateRound1Points:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -7046,7 +7046,7 @@ _080DA824: .4byte gContestMonRound1Points
 	thumb_func_end CalculateRound1Points
 
 	thumb_func_start CreateJudgeSprite
-CreateJudgeSprite: @ 0x080DA828
+CreateJudgeSprite:
 	push {r4, r5, lr}
 	ldr r0, _080DA870
 	bl LoadCompressedSpriteSheet
@@ -7089,7 +7089,7 @@ _080DA880: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CreateJudgeSprite
 
 	thumb_func_start CreateJudgeSpeechBubbleSprite
-CreateJudgeSpeechBubbleSprite: @ 0x080DA884
+CreateJudgeSpeechBubbleSprite:
 	push {lr}
 	ldr r0, _080DA8C8
 	bl LoadCompressedSpriteSheet
@@ -7129,7 +7129,7 @@ _080DA8D4: .4byte gSprites
 	thumb_func_end CreateJudgeSpeechBubbleSprite
 
 	thumb_func_start CreateContestantSprite
-CreateContestantSprite: @ 0x080DA8D8
+CreateContestantSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7270,7 +7270,7 @@ _080DAA08: .4byte gSprites
 	thumb_func_end CreateContestantSprite
 
 	thumb_func_start IsSpeciesNotUnown
-IsSpeciesNotUnown: @ 0x080DAA0C
+IsSpeciesNotUnown:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -7286,7 +7286,7 @@ _080DAA1C:
 	thumb_func_end IsSpeciesNotUnown
 
 	thumb_func_start SwapMoveDescAndContestTilemaps
-SwapMoveDescAndContestTilemaps: @ 0x080DAA20
+SwapMoveDescAndContestTilemaps:
 	push {r4, r5, r6, lr}
 	ldr r5, _080DAA4C
 	ldr r0, [r5]
@@ -7312,7 +7312,7 @@ _080DAA4C: .4byte gContestResources
 	thumb_func_end SwapMoveDescAndContestTilemaps
 
 	thumb_func_start GetMoveEffectSymbolTileOffset_JP
-GetMoveEffectSymbolTileOffset_JP: @ 0x080DAA50
+GetMoveEffectSymbolTileOffset_JP:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsls r1, r1, #0x18
@@ -7375,7 +7375,7 @@ _080DAAD0: .4byte 0x9086
 	thumb_func_end GetMoveEffectSymbolTileOffset_JP
 
 	thumb_func_start GetMoveEffectSymbolTileOffset
-GetMoveEffectSymbolTileOffset: @ 0x080DAAD4
+GetMoveEffectSymbolTileOffset:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7549,7 +7549,7 @@ _080DAC40: .4byte gText_Slash
 	thumb_func_end GetMoveEffectSymbolTileOffset
 
 	thumb_func_start DrawMoveEffectSymbol
-DrawMoveEffectSymbol: @ 0x080DAC44
+DrawMoveEffectSymbol:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7632,7 +7632,7 @@ _080DACDA:
 	thumb_func_end DrawMoveEffectSymbol
 
 	thumb_func_start DrawMoveEffectSymbols
-DrawMoveEffectSymbols: @ 0x080DACE8
+DrawMoveEffectSymbols:
 	push {r4, r5, lr}
 	movs r4, #0
 	movs r5, #0

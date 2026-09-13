@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start RtcDisableInterrupts
-RtcDisableInterrupts: @ 0x0802ED30
+RtcDisableInterrupts:
 	ldr r2, _0802ED40
 	ldr r1, _0802ED44
 	ldrh r0, [r1]
@@ -13,12 +13,12 @@ RtcDisableInterrupts: @ 0x0802ED30
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_0802ED40: .4byte 0x03000DCE
+_0802ED40: .4byte sRtcWork4
 _0802ED44: .4byte REG_IME
 	thumb_func_end RtcDisableInterrupts
 
 	thumb_func_start RtcRestoreInterrupts
-RtcRestoreInterrupts: @ 0x0802ED48
+RtcRestoreInterrupts:
 	ldr r0, _0802ED54
 	ldr r1, _0802ED58
 	ldrh r1, [r1]
@@ -26,11 +26,11 @@ RtcRestoreInterrupts: @ 0x0802ED48
 	bx lr
 	.align 2, 0
 _0802ED54: .4byte REG_IME
-_0802ED58: .4byte 0x03000DCE
+_0802ED58: .4byte sRtcWork4
 	thumb_func_end RtcRestoreInterrupts
 
 	thumb_func_start ConvertBcdToBinary
-ConvertBcdToBinary: @ 0x0802ED5C
+ConvertBcdToBinary:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -57,7 +57,7 @@ _0802ED80:
 	thumb_func_end ConvertBcdToBinary
 
 	thumb_func_start IsLeapYear
-IsLeapYear: @ 0x0802ED84
+IsLeapYear:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #3
@@ -89,7 +89,7 @@ _0802EDB0:
 	thumb_func_end IsLeapYear
 
 	thumb_func_start ConvertDateToDayCount
-ConvertDateToDayCount: @ 0x0802EDB8
+ConvertDateToDayCount:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -165,7 +165,7 @@ _0802EE40: .4byte sNumDaysInMonths
 	thumb_func_end ConvertDateToDayCount
 
 	thumb_func_start RtcGetDayCount
-RtcGetDayCount: @ 0x0802EE44
+RtcGetDayCount:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldrb r0, [r6]
@@ -195,7 +195,7 @@ RtcGetDayCount: @ 0x0802EE44
 	thumb_func_end RtcGetDayCount
 
 	thumb_func_start RtcInit
-RtcInit: @ 0x0802EE80
+RtcInit:
 	push {r4, r5, lr}
 	ldr r5, _0802EEAC
 	movs r0, #0
@@ -215,8 +215,8 @@ RtcInit: @ 0x0802EE80
 	strh r0, [r5]
 	b _0802EED2
 	.align 2, 0
-_0802EEAC: .4byte 0x03000DB8
-_0802EEB0: .4byte 0x03000DCC
+_0802EEAC: .4byte sRtcWork1
+_0802EEB0: .4byte sRtcWork3
 _0802EEB4:
 	movs r0, #0xf0
 	ands r0, r4
@@ -237,21 +237,21 @@ _0802EED2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802EED8: .4byte 0x03000DC0
-_0802EEDC: .4byte 0x03000DB8
+_0802EED8: .4byte sRtcWork2
+_0802EEDC: .4byte sRtcWork1
 	thumb_func_end RtcInit
 
 	thumb_func_start RtcGetErrorStatus
-RtcGetErrorStatus: @ 0x0802EEE0
+RtcGetErrorStatus:
 	ldr r0, _0802EEE8
 	ldrh r0, [r0]
 	bx lr
 	.align 2, 0
-_0802EEE8: .4byte 0x03000DB8
+_0802EEE8: .4byte sRtcWork1
 	thumb_func_end RtcGetErrorStatus
 
 	thumb_func_start RtcGetInfo
-RtcGetInfo: @ 0x0802EEEC
+RtcGetInfo:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r0, _0802EF08
@@ -267,7 +267,7 @@ RtcGetInfo: @ 0x0802EEEC
 	stm r1!, {r2, r3, r4}
 	b _0802EF16
 	.align 2, 0
-_0802EF08: .4byte 0x03000DB8
+_0802EF08: .4byte sRtcWork1
 _0802EF0C: .4byte gRtcData_082D254C
 _0802EF10:
 	adds r0, r2, #0
@@ -279,7 +279,7 @@ _0802EF16:
 	thumb_func_end RtcGetInfo
 
 	thumb_func_start RtcGetDateTime
-RtcGetDateTime: @ 0x0802EF1C
+RtcGetDateTime:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl RtcDisableInterrupts
@@ -292,7 +292,7 @@ RtcGetDateTime: @ 0x0802EF1C
 	thumb_func_end RtcGetDateTime
 
 	thumb_func_start RtcGetStatus
-RtcGetStatus: @ 0x0802EF34
+RtcGetStatus:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl RtcDisableInterrupts
@@ -305,7 +305,7 @@ RtcGetStatus: @ 0x0802EF34
 	thumb_func_end RtcGetStatus
 
 	thumb_func_start RtcGetRawInfo
-RtcGetRawInfo: @ 0x0802EF4C
+RtcGetRawInfo:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl RtcGetStatus
@@ -317,7 +317,7 @@ RtcGetRawInfo: @ 0x0802EF4C
 	thumb_func_end RtcGetRawInfo
 
 	thumb_func_start RtcCheckInfo
-RtcCheckInfo: @ 0x0802EF60
+RtcCheckInfo:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -450,7 +450,7 @@ _0802F058: .4byte sNumDaysInMonths
 	thumb_func_end RtcCheckInfo
 
 	thumb_func_start RtcReset
-RtcReset: @ 0x0802F05C
+RtcReset:
 	push {lr}
 	bl RtcDisableInterrupts
 	bl SiiRtcReset
@@ -461,7 +461,7 @@ RtcReset: @ 0x0802F05C
 	thumb_func_end RtcReset
 
 	thumb_func_start FormatDecimalTime
-FormatDecimalTime: @ 0x0802F070
+FormatDecimalTime:
 	push {r4, r5, r6, lr}
 	adds r5, r2, #0
 	adds r6, r3, #0
@@ -490,7 +490,7 @@ FormatDecimalTime: @ 0x0802F070
 	thumb_func_end FormatDecimalTime
 
 	thumb_func_start FormatHexTime
-FormatHexTime: @ 0x0802F0A8
+FormatHexTime:
 	push {r4, r5, r6, lr}
 	adds r5, r2, #0
 	adds r6, r3, #0
@@ -519,7 +519,7 @@ FormatHexTime: @ 0x0802F0A8
 	thumb_func_end FormatHexTime
 
 	thumb_func_start FormatHexRtcTime
-FormatHexRtcTime: @ 0x0802F0E0
+FormatHexRtcTime:
 	push {lr}
 	ldr r3, _0802F0F4
 	ldrb r1, [r3, #4]
@@ -529,11 +529,11 @@ FormatHexRtcTime: @ 0x0802F0E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802F0F4: .4byte 0x03000DC0
+_0802F0F4: .4byte sRtcWork2
 	thumb_func_end FormatHexRtcTime
 
 	thumb_func_start FormatDecimalDate
-FormatDecimalDate: @ 0x0802F0F8
+FormatDecimalDate:
 	push {r4, r5, r6, lr}
 	adds r5, r2, #0
 	adds r6, r3, #0
@@ -562,7 +562,7 @@ FormatDecimalDate: @ 0x0802F0F8
 	thumb_func_end FormatDecimalDate
 
 	thumb_func_start FormatHexDate
-FormatHexDate: @ 0x0802F130
+FormatHexDate:
 	push {r4, r5, r6, lr}
 	adds r5, r2, #0
 	adds r6, r3, #0
@@ -591,7 +591,7 @@ FormatHexDate: @ 0x0802F130
 	thumb_func_end FormatHexDate
 
 	thumb_func_start RtcCalcTimeDifference
-RtcCalcTimeDifference: @ 0x0802F168
+RtcCalcTimeDifference:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
@@ -660,7 +660,7 @@ _0802F1E6:
 	thumb_func_end RtcCalcTimeDifference
 
 	thumb_func_start RtcCalcLocalTime
-RtcCalcLocalTime: @ 0x0802F1EC
+RtcCalcLocalTime:
 	push {r4, lr}
 	ldr r4, _0802F20C
 	adds r0, r4, #0
@@ -675,13 +675,13 @@ RtcCalcLocalTime: @ 0x0802F1EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802F20C: .4byte 0x03000DC0
-_0802F210: .4byte 0x03005A50
-_0802F214: .4byte 0x03005AF0
+_0802F20C: .4byte sRtcWork2
+_0802F210: .4byte gLocalTime
+_0802F214: .4byte gSaveBlock2Ptr
 	thumb_func_end RtcCalcLocalTime
 
 	thumb_func_start RtcInitLocalTimeOffset
-RtcInitLocalTimeOffset: @ 0x0802F218
+RtcInitLocalTimeOffset:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -694,7 +694,7 @@ RtcInitLocalTimeOffset: @ 0x0802F218
 	thumb_func_end RtcInitLocalTimeOffset
 
 	thumb_func_start RtcCalcLocalTimeOffset
-RtcCalcLocalTimeOffset: @ 0x0802F22C
+RtcCalcLocalTimeOffset:
 	push {r4, r5, lr}
 	ldr r4, _0802F254
 	strh r0, [r4]
@@ -714,13 +714,13 @@ RtcCalcLocalTimeOffset: @ 0x0802F22C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802F254: .4byte 0x03005A50
-_0802F258: .4byte 0x03000DC0
-_0802F25C: .4byte 0x03005AF0
+_0802F254: .4byte gLocalTime
+_0802F258: .4byte sRtcWork2
+_0802F25C: .4byte gSaveBlock2Ptr
 	thumb_func_end RtcCalcLocalTimeOffset
 
 	thumb_func_start CalcTimeDifference
-CalcTimeDifference: @ 0x0802F260
+CalcTimeDifference:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldrb r3, [r2, #4]
@@ -779,7 +779,7 @@ _0802F2C0:
 	thumb_func_end CalcTimeDifference
 
 	thumb_func_start RtcGetMinuteCount
-RtcGetMinuteCount: @ 0x0802F2C8
+RtcGetMinuteCount:
 	push {r4, lr}
 	ldr r4, _0802F2FC
 	adds r0, r4, #0
@@ -804,11 +804,11 @@ RtcGetMinuteCount: @ 0x0802F2C8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0802F2FC: .4byte 0x03000DC0
+_0802F2FC: .4byte sRtcWork2
 	thumb_func_end RtcGetMinuteCount
 
 	thumb_func_start RtcGetLocalDayCount
-RtcGetLocalDayCount: @ 0x0802F300
+RtcGetLocalDayCount:
 	push {lr}
 	ldr r0, _0802F310
 	bl RtcGetDayCount
@@ -817,6 +817,6 @@ RtcGetLocalDayCount: @ 0x0802F300
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0802F310: .4byte 0x03000DC0
+_0802F310: .4byte sRtcWork2
 	thumb_func_end RtcGetLocalDayCount
 

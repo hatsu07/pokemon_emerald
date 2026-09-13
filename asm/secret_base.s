@@ -6,7 +6,7 @@
 .syntax unified
 
 	thumb_func_start ClearSecretBase
-ClearSecretBase: @ 0x080E977C
+ClearSecretBase:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -38,7 +38,7 @@ _080E97B0: .4byte 0x1000028
 	thumb_func_end ClearSecretBase
 
 	thumb_func_start ClearSecretBases
-ClearSecretBases: @ 0x080E97B4
+ClearSecretBases:
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r5, _080E97DC
@@ -60,12 +60,12 @@ _080E97BA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E97DC: .4byte 0x03005AEC
+_080E97DC: .4byte gSaveBlock1Ptr
 _080E97E0: .4byte 0x00001A9C
 	thumb_func_end ClearSecretBases
 
 	thumb_func_start SetCurSecretBaseId
-SetCurSecretBaseId: @ 0x080E97E4
+SetCurSecretBaseId:
 	ldr r0, _080E97F0
 	ldr r1, _080E97F4
 	ldrh r1, [r1]
@@ -77,7 +77,7 @@ _080E97F4: .4byte gSpecialVar_0x8004
 	thumb_func_end SetCurSecretBaseId
 
 	thumb_func_start TrySetCurSecretBaseIndex
-TrySetCurSecretBaseIndex: @ 0x080E97F8
+TrySetCurSecretBaseIndex:
 	push {r4, lr}
 	ldr r0, _080E9808
 	movs r1, #0
@@ -118,13 +118,13 @@ _080E983C:
 	bx r0
 	.align 2, 0
 _080E9844: .4byte sCurSecretBaseId
-_080E9848: .4byte 0x03005AEC
+_080E9848: .4byte gSaveBlock1Ptr
 _080E984C: .4byte 0x00001A9C
 _080E9850: .4byte 0x4054
 	thumb_func_end TrySetCurSecretBaseIndex
 
 	thumb_func_start CheckPlayerHasSecretBase
-CheckPlayerHasSecretBase: @ 0x080E9854
+CheckPlayerHasSecretBase:
 	push {lr}
 	ldr r0, _080E986C
 	ldr r0, [r0]
@@ -138,7 +138,7 @@ CheckPlayerHasSecretBase: @ 0x080E9854
 	strh r0, [r1]
 	b _080E987C
 	.align 2, 0
-_080E986C: .4byte 0x03005AEC
+_080E986C: .4byte gSaveBlock1Ptr
 _080E9870: .4byte 0x00001A9C
 _080E9874: .4byte gSpecialVar_Result
 _080E9878:
@@ -152,7 +152,7 @@ _080E9880: .4byte gSpecialVar_Result
 	thumb_func_end CheckPlayerHasSecretBase
 
 	thumb_func_start GetSecretBaseTypeInFrontOfPlayer_
-GetSecretBaseTypeInFrontOfPlayer_: @ 0x080E9884
+GetSecretBaseTypeInFrontOfPlayer_:
 	push {r4, lr}
 	sub sp, #4
 	mov r4, sp
@@ -241,7 +241,7 @@ _080E991A:
 	thumb_func_end GetSecretBaseTypeInFrontOfPlayer_
 
 	thumb_func_start GetSecretBaseTypeInFrontOfPlayer
-GetSecretBaseTypeInFrontOfPlayer: @ 0x080E9924
+GetSecretBaseTypeInFrontOfPlayer:
 	push {r4, lr}
 	ldr r4, _080E9938
 	bl GetSecretBaseTypeInFrontOfPlayer_
@@ -256,7 +256,7 @@ _080E9938: .4byte gSpecialVar_0x8007
 	thumb_func_end GetSecretBaseTypeInFrontOfPlayer
 
 	thumb_func_start FindMetatileIdMapCoords
-FindMetatileIdMapCoords: @ 0x080E993C
+FindMetatileIdMapCoords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -341,7 +341,7 @@ _080E99C8:
 	thumb_func_end FindMetatileIdMapCoords
 
 	thumb_func_start ToggleSecretBaseEntranceMetatile
-ToggleSecretBaseEntranceMetatile: @ 0x080E99D8
+ToggleSecretBaseEntranceMetatile:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -431,7 +431,7 @@ _080E9A74:
 	thumb_func_end ToggleSecretBaseEntranceMetatile
 
 	thumb_func_start GetNameLength
-GetNameLength: @ 0x080E9A80
+GetNameLength:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0
@@ -456,7 +456,7 @@ _080E9A9E:
 	thumb_func_end GetNameLength
 
 	thumb_func_start SetPlayerSecretBase
-SetPlayerSecretBase: @ 0x080E9AA4
+SetPlayerSecretBase:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -532,11 +532,11 @@ _080E9ABE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9B40: .4byte 0x03005AEC
+_080E9B40: .4byte gSaveBlock1Ptr
 _080E9B44: .4byte sCurSecretBaseId
 _080E9B48: .4byte 0x00001A9C
 _080E9B4C: .4byte 0x00001AA5
-_080E9B50: .4byte 0x03005AF0
+_080E9B50: .4byte gSaveBlock2Ptr
 _080E9B54: .4byte 0x4054
 _080E9B58: .4byte 0x00001A9E
 _080E9B5C: .4byte 0x00001A9D
@@ -546,7 +546,7 @@ _080E9B68: .4byte gMapHeader
 	thumb_func_end SetPlayerSecretBase
 
 	thumb_func_start SetOccupiedSecretBaseEntranceMetatiles
-SetOccupiedSecretBaseEntranceMetatiles: @ 0x080E9B6C
+SetOccupiedSecretBaseEntranceMetatiles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -613,7 +613,7 @@ _080E9BCE:
 	bl MapGridSetMetatileIdAt
 	b _080E9C0E
 	.align 2, 0
-_080E9BEC: .4byte 0x03005AEC
+_080E9BEC: .4byte gSaveBlock1Ptr
 _080E9BF0: .4byte 0x00001A9C
 _080E9BF4: .4byte sSecretBaseEntranceMetatiles
 _080E9BF8:
@@ -647,7 +647,7 @@ _080E9C16:
 	thumb_func_end SetOccupiedSecretBaseEntranceMetatiles
 
 	thumb_func_start SetSecretBaseWarpDestination
-SetSecretBaseWarpDestination: @ 0x080E9C28
+SetSecretBaseWarpDestination:
 	push {lr}
 	ldr r0, _080E9C54
 	ldrb r0, [r0]
@@ -674,7 +674,7 @@ _080E9C58: .4byte sSecretBaseEntrancePositions
 	thumb_func_end SetSecretBaseWarpDestination
 
 	thumb_func_start Task_EnterSecretBase
-Task_EnterSecretBase: @ 0x080E9C5C
+Task_EnterSecretBase:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -691,7 +691,7 @@ Task_EnterSecretBase: @ 0x080E9C5C
 	beq _080E9C98
 	b _080E9CD6
 	.align 2, 0
-_080E9C7C: .4byte 0x03005B60
+_080E9C7C: .4byte gTasks
 _080E9C80:
 	ldr r0, _080E9C94
 	ldrb r1, [r0, #7]
@@ -738,15 +738,15 @@ _080E9CD6:
 	bx r0
 	.align 2, 0
 _080E9CDC: .4byte 0x4054
-_080E9CE0: .4byte 0x03005AEC
+_080E9CE0: .4byte gSaveBlock1Ptr
 _080E9CE4: .4byte 0x00001AAC
-_080E9CE8: .4byte 0x03005B0C
+_080E9CE8: .4byte gFieldCallback
 _080E9CEC: .4byte FieldCallback_ReturnToEventScript2
 _080E9CF0: .4byte CB2_LoadMap
 	thumb_func_end Task_EnterSecretBase
 
 	thumb_func_start EnterSecretBase
-EnterSecretBase: @ 0x080E9CF4
+EnterSecretBase:
 	push {lr}
 	ldr r0, _080E9D20
 	movs r1, #0
@@ -768,11 +768,11 @@ EnterSecretBase: @ 0x080E9CF4
 	bx r0
 	.align 2, 0
 _080E9D20: .4byte Task_EnterSecretBase
-_080E9D24: .4byte 0x03005AEC
+_080E9D24: .4byte gSaveBlock1Ptr
 	thumb_func_end EnterSecretBase
 
 	thumb_func_start SecretBaseMapPopupEnabled
-SecretBaseMapPopupEnabled: @ 0x080E9D28
+SecretBaseMapPopupEnabled:
 	push {lr}
 	ldr r0, _080E9D44
 	ldrb r0, [r0, #0x17]
@@ -797,7 +797,7 @@ _080E9D4E:
 	thumb_func_end SecretBaseMapPopupEnabled
 
 	thumb_func_start EnterNewlyCreatedSecretBase_WaitFadeIn
-EnterNewlyCreatedSecretBase_WaitFadeIn: @ 0x080E9D54
+EnterNewlyCreatedSecretBase_WaitFadeIn:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -828,7 +828,7 @@ _080E9D90: .4byte gObjectEvents
 	thumb_func_end EnterNewlyCreatedSecretBase_WaitFadeIn
 
 	thumb_func_start EnterNewlyCreatedSecretBase_StartFadeIn
-EnterNewlyCreatedSecretBase_StartFadeIn: @ 0x080E9D94
+EnterNewlyCreatedSecretBase_StartFadeIn:
 	push {r4, lr}
 	sub sp, #4
 	bl ScriptContext2_Enable
@@ -875,7 +875,7 @@ _080E9DF4: .4byte EnterNewlyCreatedSecretBase_WaitFadeIn
 	thumb_func_end EnterNewlyCreatedSecretBase_StartFadeIn
 
 	thumb_func_start Task_EnterNewlyCreatedSecretBase
-Task_EnterNewlyCreatedSecretBase: @ 0x080E9DF8
+Task_EnterNewlyCreatedSecretBase:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -931,15 +931,15 @@ _080E9E60:
 	.align 2, 0
 _080E9E68: .4byte gPaletteFade
 _080E9E6C: .4byte sCurSecretBaseId
-_080E9E70: .4byte 0x03005AEC
+_080E9E70: .4byte gSaveBlock1Ptr
 _080E9E74: .4byte sSecretBaseEntrancePositions
-_080E9E78: .4byte 0x03005B0C
+_080E9E78: .4byte gFieldCallback
 _080E9E7C: .4byte EnterNewlyCreatedSecretBase_StartFadeIn
 _080E9E80: .4byte CB2_LoadMap
 	thumb_func_end Task_EnterNewlyCreatedSecretBase
 
 	thumb_func_start EnterNewlyCreatedSecretBase
-EnterNewlyCreatedSecretBase: @ 0x080E9E84
+EnterNewlyCreatedSecretBase:
 	push {lr}
 	ldr r0, _080E9E9C
 	movs r1, #0
@@ -954,7 +954,7 @@ _080E9E9C: .4byte Task_EnterNewlyCreatedSecretBase
 	thumb_func_end EnterNewlyCreatedSecretBase
 
 	thumb_func_start CurMapIsSecretBase
-CurMapIsSecretBase: @ 0x080E9EA0
+CurMapIsSecretBase:
 	push {lr}
 	ldr r0, _080E9EB8
 	ldr r1, [r0]
@@ -968,7 +968,7 @@ CurMapIsSecretBase: @ 0x080E9EA0
 	movs r0, #1
 	b _080E9EBE
 	.align 2, 0
-_080E9EB8: .4byte 0x03005AEC
+_080E9EB8: .4byte gSaveBlock1Ptr
 _080E9EBC:
 	movs r0, #0
 _080E9EBE:
@@ -978,7 +978,7 @@ _080E9EBE:
 	thumb_func_end CurMapIsSecretBase
 
 	thumb_func_start InitSecretBaseAppearance
-InitSecretBaseAppearance: @ 0x080E9EC4
+InitSecretBaseAppearance:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1066,7 +1066,7 @@ _080E9F40:
 	b _080E9FBC
 	.align 2, 0
 _080E9F74: .4byte 0x4054
-_080E9F78: .4byte 0x03005AEC
+_080E9F78: .4byte gSaveBlock1Ptr
 _080E9F7C: .4byte 0x00001A9C
 _080E9F80: .4byte gDecorations
 _080E9F84: .4byte 0x00000E21
@@ -1108,7 +1108,7 @@ _080E9FD0: .4byte 0x00000E0A
 	thumb_func_end InitSecretBaseAppearance
 
 	thumb_func_start InitSecretBaseDecorationSprites
-InitSecretBaseDecorationSprites: @ 0x080E9FD4
+InitSecretBaseDecorationSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1131,7 +1131,7 @@ InitSecretBaseDecorationSprites: @ 0x080E9FD4
 	str r3, [sp, #0x10]
 	b _080EA034
 	.align 2, 0
-_080EA000: .4byte 0x03005AEC
+_080EA000: .4byte gSaveBlock1Ptr
 _080EA004: .4byte 0x0000271C
 _080EA008: .4byte 0x2728
 _080EA00C:
@@ -1159,7 +1159,7 @@ _080EA034:
 	b _080EA1FA
 	.align 2, 0
 _080EA038: .4byte 0x4054
-_080EA03C: .4byte 0x03005AEC
+_080EA03C: .4byte gSaveBlock1Ptr
 _080EA040: .4byte 0x00001A9C
 _080EA044:
 	ldr r4, [sp, #4]
@@ -1347,7 +1347,7 @@ _080EA1C0: .4byte gSpecialVar_0x8007
 _080EA1C4: .4byte gSpecialVar_Result
 _080EA1C8: .4byte 0x00003F20
 _080EA1CC: .4byte gDecorations + 0x18
-_080EA1D0: .4byte 0x03005AEC
+_080EA1D0: .4byte gSaveBlock1Ptr
 _080EA1D4: .4byte 0x4054
 _080EA1D8:
 	ldr r1, [sp, #0xc]
@@ -1387,7 +1387,7 @@ _080EA214: .4byte gSpecialVar_0x8004
 	thumb_func_end InitSecretBaseDecorationSprites
 
 	thumb_func_start HideSecretBaseDecorationSprites
-HideSecretBaseDecorationSprites: @ 0x080EA218
+HideSecretBaseDecorationSprites:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r1, _080EA26C
@@ -1432,11 +1432,11 @@ _080EA264:
 	bx r0
 	.align 2, 0
 _080EA26C: .4byte gMapHeader
-_080EA270: .4byte 0x03005AEC
+_080EA270: .4byte gSaveBlock1Ptr
 	thumb_func_end HideSecretBaseDecorationSprites
 
 	thumb_func_start SetSecretBaseOwnerGfxId
-SetSecretBaseOwnerGfxId: @ 0x080EA274
+SetSecretBaseOwnerGfxId:
 	push {r4, r5, lr}
 	ldr r5, _080EA29C
 	ldr r4, _080EA2A0
@@ -1461,7 +1461,7 @@ _080EA2A4: .4byte 0x4054
 	thumb_func_end SetSecretBaseOwnerGfxId
 
 	thumb_func_start SetCurSecretBaseIdFromPosition
-SetCurSecretBaseIdFromPosition: @ 0x080EA2A8
+SetCurSecretBaseIdFromPosition:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1515,7 +1515,7 @@ _080EA300:
 	thumb_func_end SetCurSecretBaseIdFromPosition
 
 	thumb_func_start WarpIntoSecretBase
-WarpIntoSecretBase: @ 0x080EA308
+WarpIntoSecretBase:
 	push {lr}
 	bl SetCurSecretBaseIdFromPosition
 	bl TrySetCurSecretBaseIndex
@@ -1528,7 +1528,7 @@ _080EA31C: .4byte SecretBase_EventScript_LeaveSecretBase
 	thumb_func_end WarpIntoSecretBase
 
 	thumb_func_start TrySetCurSecretBase
-TrySetCurSecretBase: @ 0x080EA320
+TrySetCurSecretBase:
 	push {lr}
 	bl SetCurSecretBaseId
 	bl TrySetCurSecretBaseIndex
@@ -1549,7 +1549,7 @@ _080EA33E:
 	thumb_func_end TrySetCurSecretBase
 
 	thumb_func_start Task_WarpOutOfSecretBase
-Task_WarpOutOfSecretBase: @ 0x080EA344
+Task_WarpOutOfSecretBase:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1568,7 +1568,7 @@ Task_WarpOutOfSecretBase: @ 0x080EA344
 	beq _080EA372
 	b _080EA3B4
 	.align 2, 0
-_080EA368: .4byte 0x03005B60
+_080EA368: .4byte gTasks
 _080EA36C:
 	cmp r0, #2
 	beq _080EA394
@@ -1607,13 +1607,13 @@ _080EA3B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA3BC: .4byte 0x03005B0C
+_080EA3BC: .4byte gFieldCallback
 _080EA3C0: .4byte mapldr_default
 _080EA3C4: .4byte CB2_LoadMap
 	thumb_func_end Task_WarpOutOfSecretBase
 
 	thumb_func_start WarpOutOfSecretBase
-WarpOutOfSecretBase: @ 0x080EA3C8
+WarpOutOfSecretBase:
 	push {lr}
 	ldr r0, _080EA3E0
 	movs r1, #0
@@ -1628,7 +1628,7 @@ _080EA3E0: .4byte Task_WarpOutOfSecretBase
 	thumb_func_end WarpOutOfSecretBase
 
 	thumb_func_start IsCurSecretBaseOwnedByAnotherPlayer
-IsCurSecretBaseOwnedByAnotherPlayer: @ 0x080EA3E4
+IsCurSecretBaseOwnedByAnotherPlayer:
 	push {lr}
 	ldr r0, _080EA400
 	ldr r0, [r0]
@@ -1643,7 +1643,7 @@ IsCurSecretBaseOwnedByAnotherPlayer: @ 0x080EA3E4
 	movs r0, #1
 	b _080EA414
 	.align 2, 0
-_080EA400: .4byte 0x03005AEC
+_080EA400: .4byte gSaveBlock1Ptr
 _080EA404: .4byte 0x00001A9C
 _080EA408: .4byte sCurSecretBaseId
 _080EA40C: .4byte gSpecialVar_Result
@@ -1659,7 +1659,7 @@ _080EA41C: .4byte gSpecialVar_Result
 	thumb_func_end IsCurSecretBaseOwnedByAnotherPlayer
 
 	thumb_func_start GetSecretBaseMapName
-GetSecretBaseMapName: @ 0x080EA420
+GetSecretBaseMapName:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x18
@@ -1689,13 +1689,13 @@ GetSecretBaseMapName: @ 0x080EA420
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080EA460: .4byte 0x03005AEC
+_080EA460: .4byte gSaveBlock1Ptr
 _080EA464: .4byte 0x00001A9E
 _080EA468: .4byte gText_ApostropheSBase
 	thumb_func_end GetSecretBaseMapName
 
 	thumb_func_start RegistryMenu_OnCursorMove
-RegistryMenu_OnCursorMove: @ 0x080EA46C
+RegistryMenu_OnCursorMove:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080EA488
@@ -1713,7 +1713,7 @@ _080EA488: .4byte 0x4054
 	thumb_func_end RegistryMenu_OnCursorMove
 
 	thumb_func_start DeleteRegistry_Yes
-DeleteRegistry_Yes: @ 0x080EA48C
+DeleteRegistry_Yes:
 	push {r4, r5, lr}
 	ldr r0, _080EA4C8
 	bl VarGet
@@ -1743,13 +1743,13 @@ DeleteRegistry_Yes: @ 0x080EA48C
 	bx r0
 	.align 2, 0
 _080EA4C8: .4byte 0x4054
-_080EA4CC: .4byte 0x03005AEC
+_080EA4CC: .4byte gSaveBlock1Ptr
 _080EA4D0: .4byte 0x00001A9E
 _080EA4D4: .4byte gStringVar1
 	thumb_func_end DeleteRegistry_Yes
 
 	thumb_func_start IsSecretBaseRegistered
-IsSecretBaseRegistered: @ 0x080EA4D8
+IsSecretBaseRegistered:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1768,7 +1768,7 @@ IsSecretBaseRegistered: @ 0x080EA4D8
 	movs r0, #0
 	b _080EA506
 	.align 2, 0
-_080EA4FC: .4byte 0x03005AEC
+_080EA4FC: .4byte gSaveBlock1Ptr
 _080EA500: .4byte 0x00001A9D
 _080EA504:
 	movs r0, #1
@@ -1779,7 +1779,7 @@ _080EA506:
 	thumb_func_end IsSecretBaseRegistered
 
 	thumb_func_start GetAverageEVs
-GetAverageEVs: @ 0x080EA50C
+GetAverageEVs:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x1a
@@ -1828,7 +1828,7 @@ GetAverageEVs: @ 0x080EA50C
 	thumb_func_end GetAverageEVs
 
 	thumb_func_start SetPlayerSecretBaseParty
-SetPlayerSecretBaseParty: @ 0x080EA574
+SetPlayerSecretBaseParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2002,7 +2002,7 @@ _080EA6C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA6D0: .4byte 0x03005AEC
+_080EA6D0: .4byte gSaveBlock1Ptr
 _080EA6D4: .4byte 0x00001AD0
 _080EA6D8: .4byte 0x00001A9C
 _080EA6DC: .4byte 0x00001AE8
@@ -2013,7 +2013,7 @@ _080EA6EC: .4byte gPlayerParty
 	thumb_func_end SetPlayerSecretBaseParty
 
 	thumb_func_start ClearAndLeaveSecretBase
-ClearAndLeaveSecretBase: @ 0x080EA6F0
+ClearAndLeaveSecretBase:
 	push {r4, r5, r6, lr}
 	ldr r5, _080EA714
 	ldr r0, [r5]
@@ -2031,13 +2031,13 @@ ClearAndLeaveSecretBase: @ 0x080EA6F0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA714: .4byte 0x03005AEC
+_080EA714: .4byte gSaveBlock1Ptr
 _080EA718: .4byte 0x00001AAA
 _080EA71C: .4byte 0x00001A9C
 	thumb_func_end ClearAndLeaveSecretBase
 
 	thumb_func_start MoveOutOfSecretBase
-MoveOutOfSecretBase: @ 0x080EA720
+MoveOutOfSecretBase:
 	push {lr}
 	movs r0, #0x14
 	bl IncrementGameStat
@@ -2047,7 +2047,7 @@ MoveOutOfSecretBase: @ 0x080EA720
 	thumb_func_end MoveOutOfSecretBase
 
 	thumb_func_start ClosePlayerSecretBaseEntrance
-ClosePlayerSecretBaseEntrance: @ 0x080EA730
+ClosePlayerSecretBaseEntrance:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080EA73C
 	ldr r4, [r0, #4]
@@ -2097,7 +2097,7 @@ _080EA78A:
 	bl DrawWholeMapView
 	b _080EA7C8
 	.align 2, 0
-_080EA790: .4byte 0x03005AEC
+_080EA790: .4byte gSaveBlock1Ptr
 _080EA794: .4byte 0x00001A9C
 _080EA798: .4byte sSecretBaseEntranceMetatiles
 _080EA79C:
@@ -2132,7 +2132,7 @@ _080EA7C8:
 	thumb_func_end ClosePlayerSecretBaseEntrance
 
 	thumb_func_start MoveOutOfSecretBaseFromOutside
-MoveOutOfSecretBaseFromOutside: @ 0x080EA7D0
+MoveOutOfSecretBaseFromOutside:
 	push {r4, r5, r6, lr}
 	bl ClosePlayerSecretBaseEntrance
 	movs r0, #0x14
@@ -2152,13 +2152,13 @@ MoveOutOfSecretBaseFromOutside: @ 0x080EA7D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA7FC: .4byte 0x03005AEC
+_080EA7FC: .4byte gSaveBlock1Ptr
 _080EA800: .4byte 0x00001AAA
 _080EA804: .4byte 0x00001A9C
 	thumb_func_end MoveOutOfSecretBaseFromOutside
 
 	thumb_func_start GetNumRegisteredSecretBases
-GetNumRegisteredSecretBases: @ 0x080EA808
+GetNumRegisteredSecretBases:
 	push {r4, r5, lr}
 	movs r5, #0
 	movs r4, #1
@@ -2189,7 +2189,7 @@ _080EA824:
 	thumb_func_end GetNumRegisteredSecretBases
 
 	thumb_func_start GetCurSecretBaseRegistrationValidity
-GetCurSecretBaseRegistrationValidity: @ 0x080EA83C
+GetCurSecretBaseRegistrationValidity:
 	push {lr}
 	ldr r0, _080EA85C
 	bl VarGet
@@ -2230,7 +2230,7 @@ _080EA888: .4byte gSpecialVar_Result
 	thumb_func_end GetCurSecretBaseRegistrationValidity
 
 	thumb_func_start ToggleCurSecretBaseRegistry
-ToggleCurSecretBaseRegistry: @ 0x080EA88C
+ToggleCurSecretBaseRegistry:
 	push {lr}
 	ldr r0, _080EA8C8
 	bl VarGet
@@ -2260,12 +2260,12 @@ ToggleCurSecretBaseRegistry: @ 0x080EA88C
 	bx r0
 	.align 2, 0
 _080EA8C8: .4byte 0x4054
-_080EA8CC: .4byte 0x03005AEC
+_080EA8CC: .4byte gSaveBlock1Ptr
 _080EA8D0: .4byte 0x00001A9D
 	thumb_func_end ToggleCurSecretBaseRegistry
 
 	thumb_func_start ShowSecretBaseDecorationMenu
-ShowSecretBaseDecorationMenu: @ 0x080EA8D4
+ShowSecretBaseDecorationMenu:
 	push {lr}
 	ldr r0, _080EA8E4
 	movs r1, #0
@@ -2277,7 +2277,7 @@ _080EA8E4: .4byte DoSecretBaseDecorationMenu
 	thumb_func_end ShowSecretBaseDecorationMenu
 
 	thumb_func_start ShowSecretBaseRegistryMenu
-ShowSecretBaseRegistryMenu: @ 0x080EA8E8
+ShowSecretBaseRegistryMenu:
 	push {lr}
 	ldr r0, _080EA8F8
 	movs r1, #0
@@ -2289,7 +2289,7 @@ _080EA8F8: .4byte Task_ShowSecretBaseRegistryMenu
 	thumb_func_end ShowSecretBaseRegistryMenu
 
 	thumb_func_start Task_ShowSecretBaseRegistryMenu
-Task_ShowSecretBaseRegistryMenu: @ 0x080EA8FC
+Task_ShowSecretBaseRegistryMenu:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2333,7 +2333,7 @@ Task_ShowSecretBaseRegistryMenu: @ 0x080EA8FC
 	str r1, [r0]
 	b _080EA97A
 	.align 2, 0
-_080EA960: .4byte 0x03005B68
+_080EA960: .4byte sTaskWork1
 _080EA964: .4byte sRegistryMenu
 _080EA968: .4byte sRegistryWindowTemplates
 _080EA96C: .4byte HandleRegistryMenuInput
@@ -2354,7 +2354,7 @@ _080EA988: .4byte GoToSecretBasePCMainMenu
 	thumb_func_end Task_ShowSecretBaseRegistryMenu
 
 	thumb_func_start BuildRegistryMenuItems
-BuildRegistryMenuItems: @ 0x080EA98C
+BuildRegistryMenuItems:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2420,7 +2420,7 @@ _080EA9DC:
 	strh r2, [r7, #6]
 	b _080EAA1C
 	.align 2, 0
-_080EAA0C: .4byte 0x03005B68
+_080EAA0C: .4byte sTaskWork1
 _080EAA10: .4byte sRegistryMenu
 _080EAA14: .4byte sInfoText_ChoiceBack
 _080EAA18:
@@ -2453,7 +2453,7 @@ _080EAA48: .4byte sRegistryListMenuTemplate
 	thumb_func_end BuildRegistryMenuItems
 
 	thumb_func_start RegistryMenu_OnCursorMove_JP
-RegistryMenu_OnCursorMove_JP: @ 0x080EAA4C
+RegistryMenu_OnCursorMove_JP:
 	push {lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2467,7 +2467,7 @@ _080EAA5C:
 	thumb_func_end RegistryMenu_OnCursorMove_JP
 
 	thumb_func_start FinalizeRegistryMenu
-FinalizeRegistryMenu: @ 0x080EAA60
+FinalizeRegistryMenu:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -2495,12 +2495,12 @@ FinalizeRegistryMenu: @ 0x080EAA60
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EAA9C: .4byte 0x03005B68
+_080EAA9C: .4byte sTaskWork1
 _080EAAA0: .4byte sSaveAndFrontendWork24
 	thumb_func_end FinalizeRegistryMenu
 
 	thumb_func_start AddRegistryMenuScrollArrows
-AddRegistryMenuScrollArrows: @ 0x080EAAA4
+AddRegistryMenuScrollArrows:
 	push {r4, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -2534,12 +2534,12 @@ AddRegistryMenuScrollArrows: @ 0x080EAAA4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EAAE8: .4byte 0x03005B68
+_080EAAE8: .4byte sTaskWork1
 _080EAAEC: .4byte 0x000013F8
 	thumb_func_end AddRegistryMenuScrollArrows
 
 	thumb_func_start HandleRegistryMenuInput
-HandleRegistryMenuInput: @ 0x080EAAF0
+HandleRegistryMenuInput:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2564,7 +2564,7 @@ HandleRegistryMenuInput: @ 0x080EAAF0
 	bne _080EAB6C
 	b _080EAB7A
 	.align 2, 0
-_080EAB24: .4byte 0x03005B68
+_080EAB24: .4byte sTaskWork1
 _080EAB28:
 	movs r0, #5
 	bl PlaySE
@@ -2604,7 +2604,7 @@ _080EAB7A:
 	thumb_func_end HandleRegistryMenuInput
 
 	thumb_func_start ShowRegistryMenuActions
-ShowRegistryMenuActions: @ 0x080EAB80
+ShowRegistryMenuActions:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -2652,14 +2652,14 @@ ShowRegistryMenuActions: @ 0x080EAB80
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EABE8: .4byte 0x03005B68
+_080EABE8: .4byte sTaskWork1
 _080EABEC: .4byte sRegistryWindowTemplates + 0x8
 _080EABF0: .4byte sRegistryMenuActions
 _080EABF4: .4byte HandleRegistryMenuActionsInput
 	thumb_func_end ShowRegistryMenuActions
 
 	thumb_func_start HandleRegistryMenuActionsInput
-HandleRegistryMenuActionsInput: @ 0x080EABF8
+HandleRegistryMenuActionsInput:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2698,7 +2698,7 @@ _080EAC40: .4byte sRegistryMenuActions
 	thumb_func_end HandleRegistryMenuActionsInput
 
 	thumb_func_start ShowRegistryMenuDeleteConfirmation
-ShowRegistryMenuDeleteConfirmation: @ 0x080EAC44
+ShowRegistryMenuDeleteConfirmation:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -2737,7 +2737,7 @@ ShowRegistryMenuDeleteConfirmation: @ 0x080EAC44
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EACA0: .4byte 0x03005B68
+_080EACA0: .4byte sTaskWork1
 _080EACA4: .4byte gStringVar1
 _080EACA8: .4byte gStringVar4
 _080EACAC: .4byte gText_OkayToDeleteFromRegistry
@@ -2745,7 +2745,7 @@ _080EACB0: .4byte ShowRegistryMenuDeleteYesNo
 	thumb_func_end ShowRegistryMenuDeleteConfirmation
 
 	thumb_func_start ShowRegistryMenuDeleteYesNo
-ShowRegistryMenuDeleteYesNo: @ 0x080EACB4
+ShowRegistryMenuDeleteYesNo:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2762,7 +2762,7 @@ _080EACD0: .4byte sDeleteRegistryYesNoFuncs
 	thumb_func_end ShowRegistryMenuDeleteYesNo
 
 	thumb_func_start DeleteRegistry_Yes_Callback
-DeleteRegistry_Yes_Callback: @ 0x080EACD4
+DeleteRegistry_Yes_Callback:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -2825,14 +2825,14 @@ DeleteRegistry_Yes_Callback: @ 0x080EACD4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EAD58: .4byte 0x03005B68
-_080EAD5C: .4byte 0x03005AEC
+_080EAD58: .4byte sTaskWork1
+_080EAD5C: .4byte gSaveBlock1Ptr
 _080EAD60: .4byte 0x00001A9D
 _080EAD64: .4byte HandleRegistryMenuInput
 	thumb_func_end DeleteRegistry_Yes_Callback
 
 	thumb_func_start DeleteRegistry_Yes_ShowDeletedMessage
-DeleteRegistry_Yes_ShowDeletedMessage: @ 0x080EAD68
+DeleteRegistry_Yes_ShowDeletedMessage:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2847,7 +2847,7 @@ _080EAD80: .4byte DeleteRegistry_Yes_Callback
 	thumb_func_end DeleteRegistry_Yes_ShowDeletedMessage
 
 	thumb_func_start DeleteRegistry_No
-DeleteRegistry_No: @ 0x080EAD84
+DeleteRegistry_No:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -2882,12 +2882,12 @@ DeleteRegistry_No: @ 0x080EAD84
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EADCC: .4byte 0x03005B68
+_080EADCC: .4byte sTaskWork1
 _080EADD0: .4byte HandleRegistryMenuInput
 	thumb_func_end DeleteRegistry_No
 
 	thumb_func_start ReturnToMainRegistryMenu
-ReturnToMainRegistryMenu: @ 0x080EADD4
+ReturnToMainRegistryMenu:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2914,12 +2914,12 @@ ReturnToMainRegistryMenu: @ 0x080EADD4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EAE10: .4byte 0x03005B68
+_080EAE10: .4byte sTaskWork1
 _080EAE14: .4byte HandleRegistryMenuInput
 	thumb_func_end ReturnToMainRegistryMenu
 
 	thumb_func_start GoToSecretBasePCMainMenu
-GoToSecretBasePCMainMenu: @ 0x080EAE18
+GoToSecretBasePCMainMenu:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2948,7 +2948,7 @@ _080EAE50: .4byte SecretBase_EventScript_OpenRecordMixingPCMenu
 	thumb_func_end GoToSecretBasePCMainMenu
 
 	thumb_func_start GetSecretBaseOwnerType
-GetSecretBaseOwnerType: @ 0x080EAE54
+GetSecretBaseOwnerType:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2977,13 +2977,13 @@ GetSecretBaseOwnerType: @ 0x080EAE54
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080EAE8C: .4byte 0x03005AEC
+_080EAE8C: .4byte gSaveBlock1Ptr
 _080EAE90: .4byte 0x00001AA5
 _080EAE94: .4byte 0x00001A9D
 	thumb_func_end GetSecretBaseOwnerType
 
 	thumb_func_start GetSecretBaseTrainerLoseText
-GetSecretBaseTrainerLoseText: @ 0x080EAE98
+GetSecretBaseTrainerLoseText:
 	push {lr}
 	ldr r0, _080EAEB8
 	bl VarGet
@@ -3066,7 +3066,7 @@ _080EAF28: .4byte SecretBase_Text_Trainer8Defeated
 	thumb_func_end GetSecretBaseTrainerLoseText
 
 	thumb_func_start PrepSecretBaseBattleFlags
-PrepSecretBaseBattleFlags: @ 0x080EAF2C
+PrepSecretBaseBattleFlags:
 	push {lr}
 	movs r0, #1
 	bl TryGainNewFanFromCounter
@@ -3087,7 +3087,7 @@ _080EAF50: .4byte SECRET_BASE_BATTLE_TYPE_FLAGS
 	thumb_func_end PrepSecretBaseBattleFlags
 
 	thumb_func_start SetBattledOwnerFromResult
-SetBattledOwnerFromResult: @ 0x080EAF54
+SetBattledOwnerFromResult:
 	push {lr}
 	ldr r0, _080EAF8C
 	bl VarGet
@@ -3116,13 +3116,13 @@ SetBattledOwnerFromResult: @ 0x080EAF54
 	bx r0
 	.align 2, 0
 _080EAF8C: .4byte 0x4054
-_080EAF90: .4byte 0x03005AEC
+_080EAF90: .4byte gSaveBlock1Ptr
 _080EAF94: .4byte gSpecialVar_Result
 _080EAF98: .4byte 0x00001A9D
 	thumb_func_end SetBattledOwnerFromResult
 
 	thumb_func_start GetSecretBaseOwnerInteractionState
-GetSecretBaseOwnerInteractionState: @ 0x080EAF9C
+GetSecretBaseOwnerInteractionState:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080EB014
 	bl VarGet
@@ -3183,14 +3183,14 @@ _080EAFE2:
 	.align 2, 0
 _080EB014: .4byte 0x4054
 _080EB018: .4byte 0x922
-_080EB01C: .4byte 0x03005AEC
+_080EB01C: .4byte gSaveBlock1Ptr
 _080EB020: .4byte 0x00001A9D
 _080EB024: .4byte gSpecialVar_0x8004
 _080EB028: .4byte gSpecialVar_Result
 	thumb_func_end GetSecretBaseOwnerInteractionState
 
 	thumb_func_start SecretBasePerStepCallback
-SecretBasePerStepCallback: @ 0x080EB02C
+SecretBasePerStepCallback:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -3210,7 +3210,7 @@ SecretBasePerStepCallback: @ 0x080EB02C
 	beq _080EB05C
 	b _080EB468
 	.align 2, 0
-_080EB050: .4byte 0x03005B68
+_080EB050: .4byte sTaskWork1
 _080EB054:
 	cmp r0, #2
 	bne _080EB05A
@@ -3715,7 +3715,7 @@ _080EB468:
 	thumb_func_end SecretBasePerStepCallback
 
 	thumb_func_start SetSecretBaseDataAndLanguage
-SetSecretBaseDataAndLanguage: @ 0x080EB470
+SetSecretBaseDataAndLanguage:
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	adds r4, r2, #0
@@ -3755,14 +3755,14 @@ _080EB4B6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EB4BC: .4byte 0x03005AEC
+_080EB4BC: .4byte gSaveBlock1Ptr
 _080EB4C0: .4byte 0x00001A9C
 _080EB4C4: .4byte 0x00001A9D
 _080EB4C8: .4byte 0x00001AA9
 	thumb_func_end SetSecretBaseDataAndLanguage
 
 	thumb_func_start SecretBasesHaveSameTrainerId
-SecretBasesHaveSameTrainerId: @ 0x080EB4CC
+SecretBasesHaveSameTrainerId:
 	push {r4, lr}
 	movs r2, #0
 	adds r4, r0, #0
@@ -3793,7 +3793,7 @@ _080EB4F4:
 	thumb_func_end SecretBasesHaveSameTrainerId
 
 	thumb_func_start SecretBasesHaveSameTrainerName
-SecretBasesHaveSameTrainerName: @ 0x080EB4FC
+SecretBasesHaveSameTrainerName:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -3839,7 +3839,7 @@ _080EB540:
 	thumb_func_end SecretBasesHaveSameTrainerName
 
 	thumb_func_start SecretBasesBelongToSamePlayer
-SecretBasesBelongToSamePlayer: @ 0x080EB548
+SecretBasesBelongToSamePlayer:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -3875,7 +3875,7 @@ _080EB580:
 	thumb_func_end SecretBasesBelongToSamePlayer
 
 	thumb_func_start GetSecretBaseIndexFromId
-GetSecretBaseIndexFromId: @ 0x080EB588
+GetSecretBaseIndexFromId:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -3897,7 +3897,7 @@ _080EB596:
 	adds r0, r1, #0
 	b _080EB5C8
 	.align 2, 0
-_080EB5B0: .4byte 0x03005AEC
+_080EB5B0: .4byte gSaveBlock1Ptr
 _080EB5B4: .4byte 0x00001A9C
 _080EB5B8:
 	adds r0, r1, #1
@@ -3916,7 +3916,7 @@ _080EB5C8:
 	thumb_func_end GetSecretBaseIndexFromId
 
 	thumb_func_start FindAvailableSecretBaseIndex
-FindAvailableSecretBaseIndex: @ 0x080EB5D0
+FindAvailableSecretBaseIndex:
 	push {r4, lr}
 	movs r2, #1
 	ldr r0, _080EB5F4
@@ -3937,7 +3937,7 @@ _080EB5DA:
 	lsrs r0, r0, #0x18
 	b _080EB60A
 	.align 2, 0
-_080EB5F4: .4byte 0x03005AEC
+_080EB5F4: .4byte gSaveBlock1Ptr
 _080EB5F8: .4byte 0x00001A9C
 _080EB5FC:
 	adds r0, r1, #1
@@ -3954,7 +3954,7 @@ _080EB60A:
 	thumb_func_end FindAvailableSecretBaseIndex
 
 	thumb_func_start FindUnregisteredSecretBaseIndex
-FindUnregisteredSecretBaseIndex: @ 0x080EB610
+FindUnregisteredSecretBaseIndex:
 	push {r4, lr}
 	movs r3, #1
 	ldr r0, _080EB63C
@@ -3979,7 +3979,7 @@ _080EB618:
 	lsrs r0, r0, #0x18
 	b _080EB654
 	.align 2, 0
-_080EB63C: .4byte 0x03005AEC
+_080EB63C: .4byte gSaveBlock1Ptr
 _080EB640: .4byte 0x00001A9D
 _080EB644:
 	movs r1, #0x80
@@ -3998,7 +3998,7 @@ _080EB654:
 	thumb_func_end FindUnregisteredSecretBaseIndex
 
 	thumb_func_start TrySaveFriendsSecretBase
-TrySaveFriendsSecretBase: @ 0x080EB65C
+TrySaveFriendsSecretBase:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -4042,7 +4042,7 @@ _080EB6AA:
 	lsrs r4, r4, #0x18
 	b _080EB6D0
 	.align 2, 0
-_080EB6B0: .4byte 0x03005AEC
+_080EB6B0: .4byte gSaveBlock1Ptr
 _080EB6B4: .4byte 0x00001A9D
 _080EB6B8:
 	bl FindAvailableSecretBaseIndex
@@ -4072,7 +4072,7 @@ _080EB6E0:
 	thumb_func_end TrySaveFriendsSecretBase
 
 	thumb_func_start SortSecretBasesByRegistryStatus
-SortSecretBasesByRegistryStatus: @ 0x080EB6E8
+SortSecretBasesByRegistryStatus:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4161,12 +4161,12 @@ _080EB778:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EB790: .4byte 0x03005AEC
+_080EB790: .4byte gSaveBlock1Ptr
 _080EB794: .4byte 0x00001A9C
 	thumb_func_end SortSecretBasesByRegistryStatus
 
 	thumb_func_start TrySaveFriendsSecretBases
-TrySaveFriendsSecretBases: @ 0x080EB798
+TrySaveFriendsSecretBases:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x18
@@ -4197,7 +4197,7 @@ _080EB7BC:
 	thumb_func_end TrySaveFriendsSecretBases
 
 	thumb_func_start SecretBaseBelongsToPlayer
-SecretBaseBelongsToPlayer: @ 0x080EB7CC
+SecretBaseBelongsToPlayer:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldrb r0, [r5]
@@ -4216,7 +4216,7 @@ _080EB7E8:
 	movs r0, #0
 	b _080EB846
 	.align 2, 0
-_080EB7EC: .4byte 0x03005AF0
+_080EB7EC: .4byte gSaveBlock2Ptr
 _080EB7F0:
 	movs r2, #0
 	adds r4, r5, #0
@@ -4272,7 +4272,7 @@ _080EB846:
 	thumb_func_end SecretBaseBelongsToPlayer
 
 	thumb_func_start DeleteFirstOldBaseFromPlayerInRecordMixingFriendsRecords
-DeleteFirstOldBaseFromPlayerInRecordMixingFriendsRecords: @ 0x080EB84C
+DeleteFirstOldBaseFromPlayerInRecordMixingFriendsRecords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4367,7 +4367,7 @@ _080EB8F4:
 	thumb_func_end DeleteFirstOldBaseFromPlayerInRecordMixingFriendsRecords
 
 	thumb_func_start ClearDuplicateOwnedSecretBase
-ClearDuplicateOwnedSecretBase: @ 0x080EB904
+ClearDuplicateOwnedSecretBase:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4437,7 +4437,7 @@ _080EB97A:
 	thumb_func_end ClearDuplicateOwnedSecretBase
 
 	thumb_func_start ClearDuplicateOwnedSecretBases
-ClearDuplicateOwnedSecretBases: @ 0x080EB984
+ClearDuplicateOwnedSecretBases:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4569,7 +4569,7 @@ _080EBA68:
 	thumb_func_end ClearDuplicateOwnedSecretBases
 
 	thumb_func_start TrySaveRegisteredDuplicate
-TrySaveRegisteredDuplicate: @ 0x080EBA80
+TrySaveRegisteredDuplicate:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r1, #0
@@ -4590,7 +4590,7 @@ _080EBA9E:
 	thumb_func_end TrySaveRegisteredDuplicate
 
 	thumb_func_start TrySaveRegisteredDuplicates
-TrySaveRegisteredDuplicates: @ 0x080EBAA4
+TrySaveRegisteredDuplicates:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #0
@@ -4622,7 +4622,7 @@ _080EBAAA:
 	thumb_func_end TrySaveRegisteredDuplicates
 
 	thumb_func_start SaveRecordMixBases
-SaveRecordMixBases: @ 0x080EBAE0
+SaveRecordMixBases:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -4674,12 +4674,12 @@ SaveRecordMixBases: @ 0x080EBAE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EBB5C: .4byte 0x03005AEC
+_080EBB5C: .4byte gSaveBlock1Ptr
 _080EBB60: .4byte 0x00001A9C
 	thumb_func_end SaveRecordMixBases
 
 	thumb_func_start ReceiveSecretBasesData
-ReceiveSecretBasesData: @ 0x080EBB64
+ReceiveSecretBasesData:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r6, r0, #0
@@ -4905,7 +4905,7 @@ _080EBD0C:
 	bx r0
 	.align 2, 0
 _080EBD14: .4byte gLinkPlayers
-_080EBD18: .4byte 0x03005AEC
+_080EBD18: .4byte gSaveBlock1Ptr
 _080EBD1C: .4byte 0x00001A9D
 _080EBD20: .4byte 0x00001A9C
 _080EBD24: .4byte 0x00001AAA
@@ -4913,7 +4913,7 @@ _080EBD28: .4byte 0x0000FFFF
 	thumb_func_end ReceiveSecretBasesData
 
 	thumb_func_start ClearJapaneseSecretBases
-ClearJapaneseSecretBases: @ 0x080EBD2C
+ClearJapaneseSecretBases:
 	push {r4, r5, lr}
 	movs r5, #0
 	adds r4, r0, #0
@@ -4934,7 +4934,7 @@ _080EBD3E:
 	thumb_func_end ClearJapaneseSecretBases
 
 	thumb_func_start InitSecretBaseVars
-InitSecretBaseVars: @ 0x080EBD4C
+InitSecretBaseVars:
 	push {lr}
 	ldr r0, _080EBD84
 	movs r1, #0
@@ -4980,7 +4980,7 @@ _080EBDB4: .4byte sInFriendSecretBase
 	thumb_func_end InitSecretBaseVars
 
 	thumb_func_start CheckLeftFriendsSecretBase
-CheckLeftFriendsSecretBase: @ 0x080EBDB8
+CheckLeftFriendsSecretBase:
 	push {r4, r5, r6, lr}
 	ldr r5, _080EBE18
 	adds r0, r5, #0
@@ -5031,7 +5031,7 @@ _080EBE2C: .4byte 0x000040EF
 	thumb_func_end CheckLeftFriendsSecretBase
 
 	thumb_func_start CheckInteractedWithFriendsDollDecor
-CheckInteractedWithFriendsDollDecor: @ 0x080EBE30
+CheckInteractedWithFriendsDollDecor:
 	push {r4, lr}
 	ldr r0, _080EBE60
 	bl VarGet
@@ -5060,7 +5060,7 @@ _080EBE64: .4byte 0x000040EF
 	thumb_func_end CheckInteractedWithFriendsDollDecor
 
 	thumb_func_start CheckInteractedWithFriendsCushionDecor
-CheckInteractedWithFriendsCushionDecor: @ 0x080EBE68
+CheckInteractedWithFriendsCushionDecor:
 	push {r4, lr}
 	ldr r0, _080EBE98
 	bl VarGet
@@ -5089,7 +5089,7 @@ _080EBE9C: .4byte 0x000040EE
 	thumb_func_end CheckInteractedWithFriendsCushionDecor
 
 	thumb_func_start DeclinedSecretBaseBattle
-DeclinedSecretBaseBattle: @ 0x080EBEA0
+DeclinedSecretBaseBattle:
 	push {r4, r5, lr}
 	ldr r0, _080EBEF4
 	bl VarGet
@@ -5134,7 +5134,7 @@ _080EBF04: .4byte 0x0000FFFE
 	thumb_func_end DeclinedSecretBaseBattle
 
 	thumb_func_start WonSecretBaseBattle
-WonSecretBaseBattle: @ 0x080EBF08
+WonSecretBaseBattle:
 	push {r4, r5, lr}
 	ldr r0, _080EBF5C
 	bl VarGet
@@ -5179,7 +5179,7 @@ _080EBF6C: .4byte 0x0000FFFE
 	thumb_func_end WonSecretBaseBattle
 
 	thumb_func_start CopyCurSecretBaseOwnerName_StrVar1
-CopyCurSecretBaseOwnerName_StrVar1: @ 0x080EBF70
+CopyCurSecretBaseOwnerName_StrVar1:
 	push {r4, r5, lr}
 	ldr r0, _080EBFC4
 	bl VarGet
@@ -5224,7 +5224,7 @@ _080EBFD4: .4byte 0x0000FFFE
 	thumb_func_end CopyCurSecretBaseOwnerName_StrVar1
 
 	thumb_func_start GetSecretBaseName
-GetSecretBaseName: @ 0x080EBFD8
+GetSecretBaseName:
 	push {r4, lr}
 	ldr r0, _080EC028
 	bl VarGet
@@ -5266,7 +5266,7 @@ _080EC034: .4byte 0x0000FFFE
 	thumb_func_end GetSecretBaseName
 
 	thumb_func_start SetSecretBaseSecretsTvFlags_Poster
-SetSecretBaseSecretsTvFlags_Poster: @ 0x080EC038
+SetSecretBaseSecretsTvFlags_Poster:
 	push {r4, lr}
 	sub sp, #4
 	mov r4, sp
@@ -5347,7 +5347,7 @@ _080EC108: .4byte 0x000040EE
 	thumb_func_end SetSecretBaseSecretsTvFlags_Poster
 
 	thumb_func_start SetSecretBaseSecretsTvFlags_MiscFurnature
-SetSecretBaseSecretsTvFlags_MiscFurnature: @ 0x080EC10C
+SetSecretBaseSecretsTvFlags_MiscFurnature:
 	push {r4, lr}
 	sub sp, #4
 	mov r4, sp
@@ -5694,7 +5694,7 @@ _080EC57C: .4byte 0x000040EF
 	thumb_func_end SetSecretBaseSecretsTvFlags_MiscFurnature
 
 	thumb_func_start SetSecretBaseSecretsTvFlags_LargeDecorationSpot
-SetSecretBaseSecretsTvFlags_LargeDecorationSpot: @ 0x080EC580
+SetSecretBaseSecretsTvFlags_LargeDecorationSpot:
 	push {r4, lr}
 	sub sp, #4
 	mov r4, sp
@@ -5804,7 +5804,7 @@ _080EC6C4: .4byte 0x000040EF
 	thumb_func_end SetSecretBaseSecretsTvFlags_LargeDecorationSpot
 
 	thumb_func_start SetSecretBaseSecretsTvFlags_SmallDecorationSpot
-SetSecretBaseSecretsTvFlags_SmallDecorationSpot: @ 0x080EC6C8
+SetSecretBaseSecretsTvFlags_SmallDecorationSpot:
 	push {r4, lr}
 	sub sp, #4
 	mov r4, sp
@@ -6061,7 +6061,7 @@ _080ECA18: .4byte 0x000040EF
 	thumb_func_end SetSecretBaseSecretsTvFlags_SmallDecorationSpot
 
 	thumb_func_start SetSecretBaseSecretsTvFlags_SandOrnament
-SetSecretBaseSecretsTvFlags_SandOrnament: @ 0x080ECA1C
+SetSecretBaseSecretsTvFlags_SandOrnament:
 	push {r4, lr}
 	sub sp, #4
 	mov r4, sp

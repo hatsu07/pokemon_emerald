@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start LoadPointerFromVars
-LoadPointerFromVars: @ 0x080A7918
+LoadPointerFromVars:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	lsls r1, r1, #0x10
@@ -13,7 +13,7 @@ LoadPointerFromVars: @ 0x080A7918
 	thumb_func_end LoadPointerFromVars
 
 	thumb_func_start PrepareEruptAnimTaskData
-PrepareEruptAnimTaskData: @ 0x080A7924
+PrepareEruptAnimTaskData:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -69,7 +69,7 @@ PrepareEruptAnimTaskData: @ 0x080A7924
 	thumb_func_end PrepareEruptAnimTaskData
 
 	thumb_func_start UpdateEruptAnimTask
-UpdateEruptAnimTask: @ 0x080A7990
+UpdateEruptAnimTask:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x18]
@@ -137,7 +137,7 @@ _080A7A04: .4byte gSprites
 	thumb_func_end UpdateEruptAnimTask
 
 	thumb_func_start AnimTask_GetFrustrationPowerLevel
-AnimTask_GetFrustrationPowerLevel: @ 0x080A7A08
+AnimTask_GetFrustrationPowerLevel:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -166,7 +166,7 @@ _080A7A38: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_GetFrustrationPowerLevel
 
 	thumb_func_start SetPriorityForVisibleBattlers
-SetPriorityForVisibleBattlers: @ 0x080A7A3C
+SetPriorityForVisibleBattlers:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -296,7 +296,7 @@ _080A7B3C: .4byte gBattleAnimAttacker
 	thumb_func_end SetPriorityForVisibleBattlers
 
 	thumb_func_start InitPrioritiesForVisibleBattlers
-InitPrioritiesForVisibleBattlers: @ 0x080A7B40
+InitPrioritiesForVisibleBattlers:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r0, _080A7BA0
@@ -353,7 +353,7 @@ _080A7BA8: .4byte gBattlerSpriteIds
 	thumb_func_end InitPrioritiesForVisibleBattlers
 
 	thumb_func_start GetBattlerSpriteSubpriority
-GetBattlerSpriteSubpriority: @ 0x080A7BAC
+GetBattlerSpriteSubpriority:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -393,7 +393,7 @@ _080A7BE8:
 	thumb_func_end GetBattlerSpriteSubpriority
 
 	thumb_func_start GetBattlerSpriteBGPriority
-GetBattlerSpriteBGPriority: @ 0x080A7BF0
+GetBattlerSpriteBGPriority:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -429,7 +429,7 @@ _080A7C24:
 	thumb_func_end GetBattlerSpriteBGPriority
 
 	thumb_func_start GetBattlerSpriteBGPriorityRank
-GetBattlerSpriteBGPriorityRank: @ 0x080A7C2C
+GetBattlerSpriteBGPriorityRank:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -458,7 +458,7 @@ _080A7C54:
 	thumb_func_end GetBattlerSpriteBGPriorityRank
 
 	thumb_func_start CreateAdditionalMonSpriteForMoveAnim
-CreateAdditionalMonSpriteForMoveAnim: @ 0x080A7C5C
+CreateAdditionalMonSpriteForMoveAnim:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -758,7 +758,7 @@ _080A7ED4: .4byte gAffineAnims_BattleSpriteContest
 	thumb_func_end CreateAdditionalMonSpriteForMoveAnim
 
 	thumb_func_start DestroySpriteAndFreeResources_
-DestroySpriteAndFreeResources_: @ 0x080A7ED8
+DestroySpriteAndFreeResources_:
 	push {lr}
 	bl DestroySpriteAndFreeResources
 	pop {r0}
@@ -767,7 +767,7 @@ DestroySpriteAndFreeResources_: @ 0x080A7ED8
 	thumb_func_end DestroySpriteAndFreeResources_
 
 	thumb_func_start GetBattlerSpriteCoordAttr
-GetBattlerSpriteCoordAttr: @ 0x080A7EE4
+GetBattlerSpriteCoordAttr:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1162,7 +1162,7 @@ _080A81E0:
 	thumb_func_end GetBattlerSpriteCoordAttr
 
 	thumb_func_start SetAverageBattlerPositions
-SetAverageBattlerPositions: @ 0x080A81EC
+SetAverageBattlerPositions:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1246,7 +1246,7 @@ _080A826C:
 	thumb_func_end SetAverageBattlerPositions
 
 	thumb_func_start CreateInvisibleSpriteCopy
-CreateInvisibleSpriteCopy: @ 0x080A8290
+CreateInvisibleSpriteCopy:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -1327,7 +1327,7 @@ _080A8330: .4byte 0xFFFFFC00
 	thumb_func_end CreateInvisibleSpriteCopy
 
 	thumb_func_start AnimTranslateLinearAndFlicker_Flipped
-AnimTranslateLinearAndFlicker_Flipped: @ 0x080A8334
+AnimTranslateLinearAndFlicker_Flipped:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SetSpriteCoordsToAnimAttackerCoords
@@ -1390,7 +1390,7 @@ _080A83B0: .4byte TranslateSpriteLinearAndFlicker
 	thumb_func_end AnimTranslateLinearAndFlicker_Flipped
 
 	thumb_func_start AnimTranslateLinearAndFlicker
-AnimTranslateLinearAndFlicker: @ 0x080A83B4
+AnimTranslateLinearAndFlicker:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080A83DC
@@ -1450,7 +1450,7 @@ _080A8428: .4byte TranslateSpriteLinearAndFlicker
 	thumb_func_end AnimTranslateLinearAndFlicker
 
 	thumb_func_start AnimSpinningSparkle
-AnimSpinningSparkle: @ 0x080A842C
+AnimSpinningSparkle:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SetSpriteCoordsToAnimAttackerCoords
@@ -1496,7 +1496,7 @@ _080A8488: .4byte DestroyAnimSprite
 	thumb_func_end AnimSpinningSparkle
 
 	thumb_func_start AnimTask_AttackerPunchWithTrace
-AnimTask_AttackerPunchWithTrace: @ 0x080A848C
+AnimTask_AttackerPunchWithTrace:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1570,7 +1570,7 @@ _080A851C:
 	movs r0, #2
 	b _080A8532
 	.align 2, 0
-_080A8520: .4byte 0x03005B60
+_080A8520: .4byte gTasks
 _080A8524: .4byte gBattleAnimAttacker
 _080A8528: .4byte gSprites
 _080A852C: .4byte 0x2771
@@ -1606,7 +1606,7 @@ _080A8570: .4byte AnimTask_AttackerPunchWithTrace_Step
 	thumb_func_end AnimTask_AttackerPunchWithTrace
 
 	thumb_func_start AnimTask_AttackerPunchWithTrace_Step
-AnimTask_AttackerPunchWithTrace_Step: @ 0x080A8574
+AnimTask_AttackerPunchWithTrace_Step:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1625,7 +1625,7 @@ AnimTask_AttackerPunchWithTrace_Step: @ 0x080A8574
 	beq _080A85A2
 	b _080A8634
 	.align 2, 0
-_080A8598: .4byte 0x03005B60
+_080A8598: .4byte gTasks
 _080A859C:
 	cmp r0, #2
 	beq _080A8620
@@ -1710,7 +1710,7 @@ _080A863C: .4byte 0x2771
 	thumb_func_end AnimTask_AttackerPunchWithTrace_Step
 
 	thumb_func_start CreateBattlerTrace
-CreateBattlerTrace: @ 0x080A8640
+CreateBattlerTrace:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1778,7 +1778,7 @@ _080A86C0: .4byte AnimBattlerTrace
 	thumb_func_end CreateBattlerTrace
 
 	thumb_func_start AnimBattlerTrace
-AnimBattlerTrace: @ 0x080A86C4
+AnimBattlerTrace:
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x2e]
@@ -1803,11 +1803,11 @@ _080A86EE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A86F4: .4byte 0x03005B60
+_080A86F4: .4byte gTasks
 	thumb_func_end AnimBattlerTrace
 
 	thumb_func_start AnimWeatherBallUp
-AnimWeatherBallUp: @ 0x080A86F8
+AnimWeatherBallUp:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _080A872C
@@ -1850,7 +1850,7 @@ _080A874C: .4byte AnimWeatherBallUp_Step
 	thumb_func_end AnimWeatherBallUp
 
 	thumb_func_start AnimWeatherBallUp_Step
-AnimWeatherBallUp_Step: @ 0x080A8750
+AnimWeatherBallUp_Step:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -1899,7 +1899,7 @@ _080A87A4:
 	thumb_func_end AnimWeatherBallUp_Step
 
 	thumb_func_start AnimWeatherBallDown
-AnimWeatherBallDown: @ 0x080A87AC
+AnimWeatherBallDown:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _080A87E4

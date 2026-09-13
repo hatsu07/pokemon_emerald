@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CreatedHatchedMon
-CreatedHatchedMon: @ 0x08070D68
+CreatedHatchedMon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -173,7 +173,7 @@ _08070E5C:
 	thumb_func_end CreatedHatchedMon
 
 	thumb_func_start AddHatchedMonToParty
-AddHatchedMonToParty: @ 0x08070ED0
+AddHatchedMonToParty:
 	push {r4, r5, lr}
 	sub sp, #0x14
 	lsls r0, r0, #0x18
@@ -255,7 +255,7 @@ _08070F8C: .4byte gStringVar1
 	thumb_func_end AddHatchedMonToParty
 
 	thumb_func_start ScriptHatchMon
-ScriptHatchMon: @ 0x08070F90
+ScriptHatchMon:
 	push {lr}
 	ldr r0, _08070FA0
 	ldrb r0, [r0]
@@ -267,7 +267,7 @@ _08070FA0: .4byte gSpecialVar_0x8004
 	thumb_func_end ScriptHatchMon
 
 	thumb_func_start TryBufferDaycareMonReceivedMailInfo
-TryBufferDaycareMonReceivedMailInfo: @ 0x08070FA4
+TryBufferDaycareMonReceivedMailInfo:
 	push {r4, r5, lr}
 	sub sp, #0x20
 	lsls r1, r1, #0x18
@@ -310,7 +310,7 @@ _08070FE4:
 	movs r0, #1
 	b _08071012
 	.align 2, 0
-_08071000: .4byte 0x03005AF0
+_08071000: .4byte gSaveBlock2Ptr
 _08071004: .4byte gStringVar1
 _08071008: .4byte gStringVar2
 _0807100C: .4byte gStringVar3
@@ -325,7 +325,7 @@ _08071012:
 	thumb_func_end TryBufferDaycareMonReceivedMailInfo
 
 	thumb_func_start CheckDaycareMonReceivedMail
-CheckDaycareMonReceivedMail: @ 0x0807101C
+CheckDaycareMonReceivedMail:
 	push {lr}
 	ldr r0, _08071038
 	ldr r0, [r0]
@@ -339,7 +339,7 @@ CheckDaycareMonReceivedMail: @ 0x0807101C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08071038: .4byte 0x03005AEC
+_08071038: .4byte gSaveBlock1Ptr
 _0807103C: .4byte 0x3030
 _08071040: .4byte gSpecialVar_0x8004
 	thumb_func_end CheckDaycareMonReceivedMail
@@ -514,12 +514,12 @@ _08071190:
 	.align 2, 0
 _08071198: .4byte gPaletteFade
 _0807119C: .4byte CB2_EggHatch_0
-_080711A0: .4byte 0x03005B0C
+_080711A0: .4byte gFieldCallback
 _080711A4: .4byte FieldCallback_ReturnToEventScript2
 	thumb_func_end Task_EggHatch
 
 	thumb_func_start CB2_EggHatch_0
-CB2_EggHatch_0: @ 0x080711A8
+CB2_EggHatch_0:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _080711C8
@@ -618,7 +618,7 @@ _080711CC: .4byte .LCB2_EggHatch_0_JumpTable
 	bl m4aSoundVSyncOn
 	b _080713AA
 	.align 2, 0
-_080712AC: .4byte 0x03000DE0
+_080712AC: .4byte sEggHatchWork1
 _080712B0: .4byte gSpecialVar_0x8004
 _080712B4: .4byte VBlankCB_EggHatch
 _080712B8: .4byte gSpecialVar_0x8005
@@ -633,7 +633,7 @@ _080712BC: .4byte sBgTemplates_EggHatch
 	b _080713AA
 	.align 2, 0
 _080712D0: .4byte sWinTemplates_EggHatch
-_080712D4: .4byte 0x03000DE0
+_080712D4: .4byte sEggHatchWork1
 .LCB2_EggHatch_0_Case2:
 	movs r1, #0x8c
 	lsls r1, r1, #0x14
@@ -676,7 +676,7 @@ _08071324: .4byte sEgg_SpritePalette
 	bl AddHatchedMonToParty
 	b _080713AA
 	.align 2, 0
-_0807133C: .4byte 0x03000DE0
+_0807133C: .4byte sEggHatchWork1
 .LCB2_EggHatch_0_Case5:
 	ldr r0, _08071354
 	ldr r3, [r0]
@@ -687,7 +687,7 @@ _0807133C: .4byte 0x03000DE0
 	bl EggHatchCreateMonSprite
 	b _080713AA
 	.align 2, 0
-_08071354: .4byte 0x03000DE0
+_08071354: .4byte sEggHatchWork1
 .LCB2_EggHatch_0_Case6:
 	ldr r4, _08071370
 	ldr r3, [r4]
@@ -700,7 +700,7 @@ _08071354: .4byte 0x03000DE0
 	strb r0, [r1, #1]
 	b _080713AA
 	.align 2, 0
-_08071370: .4byte 0x03000DE0
+_08071370: .4byte sEggHatchWork1
 .LCB2_EggHatch_0_Case7:
 	movs r1, #0x82
 	lsls r1, r1, #5
@@ -757,7 +757,7 @@ _080713DA:
 	bx r0
 	.align 2, 0
 _080713F8: .4byte CB2_EggHatch_1
-_080713FC: .4byte 0x03000DE0
+_080713FC: .4byte sEggHatchWork1
 	thumb_func_end CB2_EggHatch_0
 
 	thumb_func_start EggHatchSetMonNickname
@@ -784,7 +784,7 @@ EggHatchSetMonNickname:
 _0807142C: .4byte gSpecialVar_0x8004
 _08071430: .4byte gPlayerParty
 _08071434: .4byte gStringVar3
-_08071438: .4byte 0x03000DE0
+_08071438: .4byte sEggHatchWork1
 _0807143C: .4byte CB2_ReturnToField
 	thumb_func_end EggHatchSetMonNickname
 
@@ -829,7 +829,7 @@ _08071484:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08071490: .4byte 0x03005B60
+_08071490: .4byte gTasks
 _08071494: .4byte 0x179
 	thumb_func_end Task_EggHatchPlayBGM
 
@@ -854,7 +854,7 @@ _080714B0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080714BC: .4byte 0x03000DE0
+_080714BC: .4byte sEggHatchWork1
 _080714C0: .4byte .LCB2_EggHatch_1_JumpTable
 .LCB2_EggHatch_1_JumpTable: @ jump table
 	.4byte .LCB2_EggHatch_1_Case0 @ case 0
@@ -900,7 +900,7 @@ _080714C0: .4byte .LCB2_EggHatch_1_JumpTable
 	b _08071816
 	.align 2, 0
 _08071538: .4byte sSpriteTemplate_Egg
-_0807153C: .4byte 0x03000DE0
+_0807153C: .4byte sEggHatchWork1
 _08071540: .4byte Task_EggHatchPlayBGM
 .LCB2_EggHatch_1_Case1:
 	ldr r0, _08071568
@@ -1195,7 +1195,7 @@ _0807174C:
 	bl DoNamingScreen
 	b _08071816
 	.align 2, 0
-_080717B4: .4byte 0x03000DE0
+_080717B4: .4byte sEggHatchWork1
 _080717B8: .4byte gPlayerParty
 _080717BC: .4byte gStringVar3
 _080717C0: .4byte EggHatchSetMonNickname
@@ -1216,7 +1216,7 @@ _080717D8:
 	strb r0, [r1, #2]
 	b _08071816
 	.align 2, 0
-_080717E0: .4byte 0x03000DE0
+_080717E0: .4byte sEggHatchWork1
 .LCB2_EggHatch_1_Case12:
 	ldr r0, _08071838
 	ldrb r1, [r0, #7]
@@ -1252,7 +1252,7 @@ _08071816:
 	bx r0
 	.align 2, 0
 _08071838: .4byte gPaletteFade
-_0807183C: .4byte 0x03000DE0
+_0807183C: .4byte sEggHatchWork1
 _08071840: .4byte CB2_ReturnToField
 	thumb_func_end CB2_EggHatch_1
 
@@ -1303,7 +1303,7 @@ _08071894:
 	thumb_func_end SpriteCB_Egg_0
 
 	thumb_func_start SpriteCB_Egg_1
-SpriteCB_Egg_1: @ 0x0807189C
+SpriteCB_Egg_1:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x32]
@@ -1403,7 +1403,7 @@ SpriteCB_Egg_2:
 	b _080719AE
 	.align 2, 0
 _0807195C: .4byte SpriteCB_Egg_3
-_08071960: .4byte 0x03000DE0
+_08071960: .4byte sEggHatchWork1
 _08071964: .4byte gPlayerParty
 _08071968: .4byte gSprites
 _0807196C:
@@ -1442,7 +1442,7 @@ _080719AE:
 	thumb_func_end SpriteCB_Egg_2
 
 	thumb_func_start SpriteCB_Egg_3
-SpriteCB_Egg_3: @ 0x080719B4
+SpriteCB_Egg_3:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x2e]
@@ -1464,7 +1464,7 @@ _080719D4: .4byte SpriteCB_Egg_4
 	thumb_func_end SpriteCB_Egg_3
 
 	thumb_func_start SpriteCB_Egg_4
-SpriteCB_Egg_4: @ 0x080719D8
+SpriteCB_Egg_4:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1530,7 +1530,7 @@ _08071A54: .4byte SpriteCB_Egg_5
 	thumb_func_end SpriteCB_Egg_4
 
 	thumb_func_start SpriteCB_Egg_5
-SpriteCB_Egg_5: @ 0x08071A58
+SpriteCB_Egg_5:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1606,13 +1606,13 @@ _08071ADA:
 	bx r0
 	.align 2, 0
 _08071AE8: .4byte gSprites
-_08071AEC: .4byte 0x03000DE0
+_08071AEC: .4byte sEggHatchWork1
 _08071AF0: .4byte 0x0000FFFF
 _08071AF4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_Egg_5
 
 	thumb_func_start SpriteCB_EggShard
-SpriteCB_EggShard: @ 0x08071AF8
+SpriteCB_EggShard:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x30]
@@ -1662,7 +1662,7 @@ _08071B4A:
 	thumb_func_end SpriteCB_EggShard
 
 	thumb_func_start CreateRandomEggShardSprite
-CreateRandomEggShardSprite: @ 0x08071B50
+CreateRandomEggShardSprite:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r2, _08071B9C
@@ -1701,11 +1701,11 @@ CreateRandomEggShardSprite: @ 0x08071B50
 	bx r0
 	.align 2, 0
 _08071B9C: .4byte sEggShardVelocities
-_08071BA0: .4byte 0x03000DE0
+_08071BA0: .4byte sEggHatchWork1
 	thumb_func_end CreateRandomEggShardSprite
 
 	thumb_func_start CreateEggShardSprite
-CreateEggShardSprite: @ 0x08071BA4
+CreateEggShardSprite:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -1770,7 +1770,7 @@ _08071C20: .4byte gSprites
 	thumb_func_end CreateEggShardSprite
 
 	thumb_func_start EggHatchPrintMessage
-EggHatchPrintMessage: @ 0x08071C24
+EggHatchPrintMessage:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -1827,11 +1827,11 @@ EggHatchPrintMessage: @ 0x08071C24
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08071C98: .4byte 0x03000DE0
+_08071C98: .4byte sEggHatchWork1
 	thumb_func_end EggHatchPrintMessage
 
 	thumb_func_start GetEggStepsToSubtract
-GetEggStepsToSubtract: @ 0x08071C9C
+GetEggStepsToSubtract:
 	push {r4, r5, r6, lr}
 	bl CalculatePlayerPartyCount
 	lsls r0, r0, #0x18
@@ -1879,7 +1879,7 @@ _08071CE8:
 	thumb_func_end GetEggStepsToSubtract
 
 	thumb_func_start CountPlayerNonEggMons
-CountPlayerNonEggMons: @ 0x08071CF0
+CountPlayerNonEggMons:
 	push {r4, lr}
 	bl CountStorageNonEggMons
 	adds r4, r0, #0

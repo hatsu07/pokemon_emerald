@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start InitPokenavMainMenu
-InitPokenavMainMenu: @ 0x081C6E84
+InitPokenavMainMenu:
 	push {r4, lr}
 	ldr r1, _081C6EAC
 	movs r0, #0
@@ -32,7 +32,7 @@ _081C6EB6:
 	thumb_func_end InitPokenavMainMenu
 
 	thumb_func_start PokenavMainMenuLoopedTaskIsActive
-PokenavMainMenuLoopedTaskIsActive: @ 0x081C6EBC
+PokenavMainMenuLoopedTaskIsActive:
 	push {lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -44,7 +44,7 @@ PokenavMainMenuLoopedTaskIsActive: @ 0x081C6EBC
 	thumb_func_end PokenavMainMenuLoopedTaskIsActive
 
 	thumb_func_start ShutdownPokenav
-ShutdownPokenav: @ 0x081C6ED0
+ShutdownPokenav:
 	push {lr}
 	sub sp, #4
 	movs r0, #0x6f
@@ -65,7 +65,7 @@ ShutdownPokenav: @ 0x081C6ED0
 	thumb_func_end ShutdownPokenav
 
 	thumb_func_start WaitForPokenavShutdownFade
-WaitForPokenavShutdownFade: @ 0x081C6EF8
+WaitForPokenavShutdownFade:
 	push {lr}
 	ldr r0, _081C6F0C
 	ldrb r1, [r0, #7]
@@ -89,7 +89,7 @@ _081C6F1E:
 	thumb_func_end WaitForPokenavShutdownFade
 
 	thumb_func_start LoopedTask_InitPokenavMenu
-LoopedTask_InitPokenavMenu: @ 0x081C6F24
+LoopedTask_InitPokenavMenu:
 	push {r4, lr}
 	sub sp, #4
 	cmp r0, #1
@@ -185,7 +185,7 @@ _081C6FEC:
 	thumb_func_end LoopedTask_InitPokenavMenu
 
 	thumb_func_start SetActiveMenuLoopTasks
-SetActiveMenuLoopTasks: @ 0x081C6FF4
+SetActiveMenuLoopTasks:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -202,7 +202,7 @@ SetActiveMenuLoopTasks: @ 0x081C6FF4
 	thumb_func_end SetActiveMenuLoopTasks
 
 	thumb_func_start RunMainMenuLoopedTask
-RunMainMenuLoopedTask: @ 0x081C7010
+RunMainMenuLoopedTask:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -218,7 +218,7 @@ RunMainMenuLoopedTask: @ 0x081C7010
 	thumb_func_end RunMainMenuLoopedTask
 
 	thumb_func_start IsActiveMenuLoopTaskActive
-IsActiveMenuLoopTaskActive: @ 0x081C702C
+IsActiveMenuLoopTaskActive:
 	push {lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -228,13 +228,13 @@ IsActiveMenuLoopTaskActive: @ 0x081C702C
 	thumb_func_end IsActiveMenuLoopTaskActive
 
 	thumb_func_start IsPaletteFadeActive
-IsPaletteFadeActive: @ 0x081C703C
+IsPaletteFadeActive:
 	bx r1
 	.align 2, 0
 	thumb_func_end IsPaletteFadeActive
 
 	thumb_func_start StartMenuHeaderScrollDown
-StartMenuHeaderScrollDown: @ 0x081C7040
+StartMenuHeaderScrollDown:
 	push {r4, lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -251,7 +251,7 @@ _081C705C: .4byte LoopedTask_ScrollMenuHeaderDown
 	thumb_func_end StartMenuHeaderScrollDown
 
 	thumb_func_start StartMenuHeaderScrollUp
-StartMenuHeaderScrollUp: @ 0x081C7060
+StartMenuHeaderScrollUp:
 	push {r4, lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -268,7 +268,7 @@ _081C707C: .4byte LoopedTask_ScrollMenuHeaderUp
 	thumb_func_end StartMenuHeaderScrollUp
 
 	thumb_func_start MainMenuLoopedTaskIsBusy
-MainMenuLoopedTaskIsBusy: @ 0x081C7080
+MainMenuLoopedTaskIsBusy:
 	push {lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -280,7 +280,7 @@ MainMenuLoopedTaskIsBusy: @ 0x081C7080
 	thumb_func_end MainMenuLoopedTaskIsBusy
 
 	thumb_func_start LoopedTask_ScrollMenuHeaderDown
-LoopedTask_ScrollMenuHeaderDown: @ 0x081C7094
+LoopedTask_ScrollMenuHeaderDown:
 	push {lr}
 	cmp r0, #1
 	beq _081C70AA
@@ -324,7 +324,7 @@ _081C70D6:
 	thumb_func_end LoopedTask_ScrollMenuHeaderDown
 
 	thumb_func_start LoopedTask_ScrollMenuHeaderUp
-LoopedTask_ScrollMenuHeaderUp: @ 0x081C70DC
+LoopedTask_ScrollMenuHeaderUp:
 	push {lr}
 	movs r1, #0xc0
 	lsls r1, r1, #1
@@ -348,7 +348,7 @@ _081C70FE:
 	thumb_func_end LoopedTask_ScrollMenuHeaderUp
 
 	thumb_func_start CopyPaletteIntoBufferUnfaded
-CopyPaletteIntoBufferUnfaded: @ 0x081C7104
+CopyPaletteIntoBufferUnfaded:
 	push {lr}
 	lsls r1, r1, #1
 	ldr r3, _081C7118
@@ -363,7 +363,7 @@ _081C7118: .4byte gPlttBufferUnfaded
 	thumb_func_end CopyPaletteIntoBufferUnfaded
 
 	thumb_func_start Pokenav_AllocAndLoadPalettes
-Pokenav_AllocAndLoadPalettes: @ 0x081C711C
+Pokenav_AllocAndLoadPalettes:
 	push {r4, lr}
 	adds r4, r0, #0
 	b _081C7134
@@ -394,7 +394,7 @@ _081C7148:
 	thumb_func_end Pokenav_AllocAndLoadPalettes
 
 	thumb_func_start PokenavFillPalette
-PokenavFillPalette: @ 0x081C7150
+PokenavFillPalette:
 	push {lr}
 	sub sp, #4
 	adds r3, r0, #0
@@ -418,7 +418,7 @@ _081C7178: .4byte 0x1000010
 	thumb_func_end PokenavFillPalette
 
 	thumb_func_start PokenavCopyPalette
-PokenavCopyPalette: @ 0x081C717C
+PokenavCopyPalette:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -554,7 +554,7 @@ _081C726E:
 	thumb_func_end PokenavCopyPalette
 
 	thumb_func_start PokenavFadeScreen
-PokenavFadeScreen: @ 0x081C7280
+PokenavFadeScreen:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -619,7 +619,7 @@ _081C72EC:
 	thumb_func_end PokenavFadeScreen
 
 	thumb_func_start IsDma3ManagerBusyWithBgCopy_
-IsDma3ManagerBusyWithBgCopy_: @ 0x081C72F4
+IsDma3ManagerBusyWithBgCopy_:
 	ldr r0, _081C72FC
 	ldrb r0, [r0, #7]
 	lsrs r0, r0, #7
@@ -629,7 +629,7 @@ _081C72FC: .4byte gPaletteFade
 	thumb_func_end IsDma3ManagerBusyWithBgCopy_
 
 	thumb_func_start FadeToBlackExceptPrimary
-FadeToBlackExceptPrimary: @ 0x081C7300
+FadeToBlackExceptPrimary:
 	push {lr}
 	ldr r0, _081C7310
 	movs r1, #0x10
@@ -642,7 +642,7 @@ _081C7310: .4byte 0xFFFEFFFE
 	thumb_func_end FadeToBlackExceptPrimary
 
 	thumb_func_start InitBgTemplates
-InitBgTemplates: @ 0x081C7314
+InitBgTemplates:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	cmp r1, #0
@@ -663,7 +663,7 @@ _081C732C:
 	thumb_func_end InitBgTemplates
 
 	thumb_func_start InitHelpBar
-InitHelpBar: @ 0x081C7334
+InitHelpBar:
 	push {r4, lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -686,7 +686,7 @@ _081C7360: .4byte gPokenavMainMenuData_085F13CC
 	thumb_func_end InitHelpBar
 
 	thumb_func_start PrintHelpBarText
-PrintHelpBarText: @ 0x081C7364
+PrintHelpBarText:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -719,7 +719,7 @@ _081C73A4: .4byte gPokenavMainMenuData_085F13DC
 	thumb_func_end PrintHelpBarText
 
 	thumb_func_start WaitForHelpBar
-WaitForHelpBar: @ 0x081C73A8
+WaitForHelpBar:
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -730,7 +730,7 @@ WaitForHelpBar: @ 0x081C73A8
 	thumb_func_end WaitForHelpBar
 
 	thumb_func_start DrawHelpBar
-DrawHelpBar: @ 0x081C73B8
+DrawHelpBar:
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -756,7 +756,7 @@ DrawHelpBar: @ 0x081C73B8
 	thumb_func_end DrawHelpBar
 
 	thumb_func_start InitPokenavMainMenuResources
-InitPokenavMainMenuResources: @ 0x081C73E8
+InitPokenavMainMenuResources:
 	push {r4, r5, r6, lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -807,7 +807,7 @@ _081C7450: .4byte gSprites
 	thumb_func_end InitPokenavMainMenuResources
 
 	thumb_func_start CleanupPokenavMainMenuResources
-CleanupPokenavMainMenuResources: @ 0x081C7454
+CleanupPokenavMainMenuResources:
 	push {lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -823,7 +823,7 @@ CleanupPokenavMainMenuResources: @ 0x081C7454
 	thumb_func_end CleanupPokenavMainMenuResources
 
 	thumb_func_start SpriteCB_SpinningPokenav
-SpriteCB_SpinningPokenav: @ 0x081C7474
+SpriteCB_SpinningPokenav:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -838,7 +838,7 @@ SpriteCB_SpinningPokenav: @ 0x081C7474
 	thumb_func_end SpriteCB_SpinningPokenav
 
 	thumb_func_start PauseSpinningPokenavSprite
-PauseSpinningPokenavSprite: @ 0x081C748C
+PauseSpinningPokenavSprite:
 	push {lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -852,7 +852,7 @@ _081C74A0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end PauseSpinningPokenavSprite
 
 	thumb_func_start ResumeSpinningPokenavSprite
-ResumeSpinningPokenavSprite: @ 0x081C74A4
+ResumeSpinningPokenavSprite:
 	push {r4, lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -889,7 +889,7 @@ _081C74E4: .4byte SpriteCB_SpinningPokenav
 	thumb_func_end ResumeSpinningPokenavSprite
 
 	thumb_func_start InitHoennMapHeaderSprites
-InitHoennMapHeaderSprites: @ 0x081C74E8
+InitHoennMapHeaderSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -988,7 +988,7 @@ _081C75B8: .4byte 0xFFFFFC00
 	thumb_func_end InitHoennMapHeaderSprites
 
 	thumb_func_start LoadLeftHeaderGfxForIndex
-LoadLeftHeaderGfxForIndex: @ 0x081C75BC
+LoadLeftHeaderGfxForIndex:
 	push {lr}
 	cmp r0, #5
 	bhi _081C75C8
@@ -1004,7 +1004,7 @@ _081C75CE:
 	thumb_func_end LoadLeftHeaderGfxForIndex
 
 	thumb_func_start UpdateRegionMapRightHeaderTiles
-UpdateRegionMapRightHeaderTiles: @ 0x081C75D4
+UpdateRegionMapRightHeaderTiles:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -1040,7 +1040,7 @@ _081C7614: .4byte 0xFFFFFC00
 	thumb_func_end UpdateRegionMapRightHeaderTiles
 
 	thumb_func_start LoadLeftHeaderGfxForMenu
-LoadLeftHeaderGfxForMenu: @ 0x081C7618
+LoadLeftHeaderGfxForMenu:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -1122,7 +1122,7 @@ _081C76C8: .4byte 0xFFFFFC00
 	thumb_func_end LoadLeftHeaderGfxForMenu
 
 	thumb_func_start LoadLeftHeaderGfxForSubMenu
-LoadLeftHeaderGfxForSubMenu: @ 0x081C76CC
+LoadLeftHeaderGfxForSubMenu:
 	push {r4, r5, r6, lr}
 	cmp r0, #6
 	bhi _081C7732
@@ -1180,7 +1180,7 @@ _081C7744: .4byte OBJ_VRAM0 + 0x800
 	thumb_func_end LoadLeftHeaderGfxForSubMenu
 
 	thumb_func_start ShowLeftHeaderGfx
-ShowLeftHeaderGfx: @ 0x081C7748
+ShowLeftHeaderGfx:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0x10
@@ -1203,7 +1203,7 @@ _081C7766:
 	thumb_func_end ShowLeftHeaderGfx
 
 	thumb_func_start HideMainOrSubMenuLeftHeader
-HideMainOrSubMenuLeftHeader: @ 0x081C776C
+HideMainOrSubMenuLeftHeader:
 	push {lr}
 	cmp r0, #5
 	bhi _081C777A
@@ -1219,7 +1219,7 @@ _081C7780:
 	thumb_func_end HideMainOrSubMenuLeftHeader
 
 	thumb_func_start SetLeftHeaderSpritesInvisibility
-SetLeftHeaderSpritesInvisibility: @ 0x081C7784
+SetLeftHeaderSpritesInvisibility:
 	push {r4, lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -1249,7 +1249,7 @@ _081C7794:
 	thumb_func_end SetLeftHeaderSpritesInvisibility
 
 	thumb_func_start AreLeftHeaderSpritesMoving
-AreLeftHeaderSpritesMoving: @ 0x081C77B8
+AreLeftHeaderSpritesMoving:
 	push {lr}
 	movs r0, #0
 	bl GetSubstructPtr
@@ -1276,7 +1276,7 @@ _081C77DE:
 	thumb_func_end AreLeftHeaderSpritesMoving
 
 	thumb_func_start ShowLeftHeaderSprites
-ShowLeftHeaderSprites: @ 0x081C77E4
+ShowLeftHeaderSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1319,7 +1319,7 @@ _081C780C:
 	thumb_func_end ShowLeftHeaderSprites
 
 	thumb_func_start ShowLeftHeaderSubmenuSprites
-ShowLeftHeaderSubmenuSprites: @ 0x081C7830
+ShowLeftHeaderSubmenuSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1362,7 +1362,7 @@ _081C7858:
 	thumb_func_end ShowLeftHeaderSubmenuSprites
 
 	thumb_func_start HideLeftHeaderSprites
-HideLeftHeaderSprites: @ 0x081C787C
+HideLeftHeaderSprites:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -1397,7 +1397,7 @@ _081C789E:
 	thumb_func_end HideLeftHeaderSprites
 
 	thumb_func_start HideLeftHeaderSubmenuSprites
-HideLeftHeaderSubmenuSprites: @ 0x081C78B8
+HideLeftHeaderSubmenuSprites:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -1432,7 +1432,7 @@ _081C78DA:
 	thumb_func_end HideLeftHeaderSubmenuSprites
 
 	thumb_func_start MoveLeftHeader
-MoveLeftHeader: @ 0x081C78F4
+MoveLeftHeader:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -1458,7 +1458,7 @@ _081C7920: .4byte SpriteCB_MoveLeftHeader
 	thumb_func_end MoveLeftHeader
 
 	thumb_func_start SpriteCB_MoveLeftHeader
-SpriteCB_MoveLeftHeader: @ 0x081C7924
+SpriteCB_MoveLeftHeader:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x32]

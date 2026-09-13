@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start Task_FlashingCircleImpacts
-Task_FlashingCircleImpacts: @ 0x080A9538
+Task_FlashingCircleImpacts:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -90,7 +90,7 @@ _080A95DC: .4byte gBattlerSpriteIds
 _080A95E0: .4byte Task_UpdateFlashingCircleImpacts
 _080A95E4: .4byte gBattleAnimStatusEffectsData_084FD690
 _080A95E8: .4byte gBattleAnimStatusEffectsData_084FDF98
-_080A95EC: .4byte 0x03005B60
+_080A95EC: .4byte gTasks
 _080A95F0: .4byte gSprites
 _080A95F4: .4byte gBattleAnimFlashingCircleImpactSpriteTemplate
 _080A95F8:
@@ -163,7 +163,7 @@ _080A9678: .4byte gBattleAnimFlashingCircleImpactSpriteTemplate
 	thumb_func_end Task_FlashingCircleImpacts
 
 	thumb_func_start Task_UpdateFlashingCircleImpacts
-Task_UpdateFlashingCircleImpacts: @ 0x080A967C
+Task_UpdateFlashingCircleImpacts:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -207,7 +207,7 @@ Task_UpdateFlashingCircleImpacts: @ 0x080A967C
 	strh r0, [r4, #0x12]
 	b _080A9706
 	.align 2, 0
-_080A96D4: .4byte 0x03005B60
+_080A96D4: .4byte gTasks
 _080A96D8:
 	ldrh r1, [r4, #0x10]
 	subs r0, r1, #1
@@ -239,7 +239,7 @@ _080A9706:
 	thumb_func_end Task_UpdateFlashingCircleImpacts
 
 	thumb_func_start AnimFlashingCircleImpact
-AnimFlashingCircleImpact: @ 0x080A970C
+AnimFlashingCircleImpact:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x3a]
@@ -270,7 +270,7 @@ _080A973C:
 	thumb_func_end AnimFlashingCircleImpact
 
 	thumb_func_start AnimFlashingCircleImpact_Step
-AnimFlashingCircleImpact_Step: @ 0x080A9740
+AnimFlashingCircleImpact_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -336,7 +336,7 @@ _080A97B4:
 	thumb_func_end AnimFlashingCircleImpact_Step
 
 	thumb_func_start AnimTask_FrozenIceCube
-AnimTask_FrozenIceCube: @ 0x080A97BC
+AnimTask_FrozenIceCube:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -428,12 +428,12 @@ _080A9880: .4byte 0x0000271A
 _080A9884: .4byte 0xFFFF0000
 _080A9888: .4byte gSprites
 _080A988C: .4byte gBattleAnimFrozenIceCubeSubspriteTable
-_080A9890: .4byte 0x03005B60
+_080A9890: .4byte gTasks
 _080A9894: .4byte AnimTask_FrozenIceCube_Step1
 	thumb_func_end AnimTask_FrozenIceCube
 
 	thumb_func_start AnimTask_FrozenIceCube_Step1
-AnimTask_FrozenIceCube_Step1: @ 0x080A9898
+AnimTask_FrozenIceCube_Step1:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -456,7 +456,7 @@ AnimTask_FrozenIceCube_Step1: @ 0x080A9898
 	strh r0, [r1, #0xa]
 	b _080A98E2
 	.align 2, 0
-_080A98C4: .4byte 0x03005B60
+_080A98C4: .4byte gTasks
 _080A98C8: .4byte AnimTask_FrozenIceCube_Step2
 _080A98CC:
 	lsls r0, r2, #0x18
@@ -476,7 +476,7 @@ _080A98E2:
 	thumb_func_end AnimTask_FrozenIceCube_Step1
 
 	thumb_func_start AnimTask_FrozenIceCube_Step2
-AnimTask_FrozenIceCube_Step2: @ 0x080A98E8
+AnimTask_FrozenIceCube_Step2:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -554,7 +554,7 @@ _080A9978:
 	bx r0
 	.align 2, 0
 _080A9980: .4byte 0x0000271A
-_080A9984: .4byte 0x03005B60
+_080A9984: .4byte gTasks
 _080A9988: .4byte gPlttBufferFaded
 _080A998C: .4byte 0x0000010D
 _080A9990: .4byte 0x0000010F
@@ -562,7 +562,7 @@ _080A9994: .4byte AnimTask_FrozenIceCube_Step3
 	thumb_func_end AnimTask_FrozenIceCube_Step2
 
 	thumb_func_start AnimTask_FrozenIceCube_Step3
-AnimTask_FrozenIceCube_Step3: @ 0x080A9998
+AnimTask_FrozenIceCube_Step3:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -587,7 +587,7 @@ AnimTask_FrozenIceCube_Step3: @ 0x080A9998
 	strh r0, [r2, #0xa]
 	b _080A99E6
 	.align 2, 0
-_080A99C8: .4byte 0x03005B60
+_080A99C8: .4byte gTasks
 _080A99CC: .4byte AnimTask_FrozenIceCube_Step4
 _080A99D0:
 	lsls r0, r3, #0x18
@@ -607,7 +607,7 @@ _080A99E6:
 	thumb_func_end AnimTask_FrozenIceCube_Step3
 
 	thumb_func_start AnimTask_FrozenIceCube_Step4
-AnimTask_FrozenIceCube_Step4: @ 0x080A99EC
+AnimTask_FrozenIceCube_Step4:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -638,7 +638,7 @@ AnimTask_FrozenIceCube_Step4: @ 0x080A99EC
 	bl DestroySprite
 	b _080A9A4E
 	.align 2, 0
-_080A9A2C: .4byte 0x03005B60
+_080A9A2C: .4byte gTasks
 _080A9A30: .4byte gSprites
 _080A9A34:
 	cmp r0, #0x27
@@ -658,7 +658,7 @@ _080A9A4E:
 	thumb_func_end AnimTask_FrozenIceCube_Step4
 
 	thumb_func_start AnimTask_StatsChange
-AnimTask_StatsChange: @ 0x080A9A54
+AnimTask_StatsChange:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -889,12 +889,12 @@ _080A9C1A:
 	bx r0
 	.align 2, 0
 _080A9C20: .4byte gBattleAnimArgs
-_080A9C24: .4byte 0x03005B60
+_080A9C24: .4byte gTasks
 _080A9C28: .4byte InitStatsChangeAnimation
 	thumb_func_end AnimTask_StatsChange
 
 	thumb_func_start LaunchStatusAnimation
-LaunchStatusAnimation: @ 0x080A9C2C
+LaunchStatusAnimation:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -927,11 +927,11 @@ _080A9C68: .4byte gBattleAnimAttacker
 _080A9C6C: .4byte gBattleAnimTarget
 _080A9C70: .4byte gBattleAnims_StatusConditions
 _080A9C74: .4byte Task_DoStatusAnimation
-_080A9C78: .4byte 0x03005B60
+_080A9C78: .4byte gTasks
 	thumb_func_end LaunchStatusAnimation
 
 	thumb_func_start Task_DoStatusAnimation
-Task_DoStatusAnimation: @ 0x080A9C7C
+Task_DoStatusAnimation:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -942,7 +942,7 @@ Task_DoStatusAnimation: @ 0x080A9C7C
 	thumb_func_end Task_DoStatusAnimation
 
 	thumb_func_start Task_DoStatusAnimation_CheckDone
-Task_DoStatusAnimation_CheckDone: @ 0x080A9C8C
+Task_DoStatusAnimation_CheckDone:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A9CBE
@@ -975,5 +975,5 @@ _080A9CBE:
 _080A9CC4: .4byte gAnimScriptCallback
 _080A9CC8: .4byte gAnimScriptActive
 _080A9CCC: .4byte gBattleSpritesDataPtr
-_080A9CD0: .4byte 0x03005B60
+_080A9CD0: .4byte gTasks
 	thumb_func_end Task_DoStatusAnimation_CheckDone

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ClearTVShowData
-ClearTVShowData: @ 0x080ECA80
+ClearTVShowData:
 	push {r4, r5, r6, r7, lr}
 	movs r3, #0
 	ldr r6, _080ECAD0
@@ -47,13 +47,13 @@ _080ECAAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ECAD0: .4byte 0x03005AEC
+_080ECAD0: .4byte gSaveBlock1Ptr
 _080ECAD4: .4byte 0x000027CE
 _080ECAD8: .4byte 0x000027CC
 	thumb_func_end ClearTVShowData
 
 	thumb_func_start special_0x44
-special_0x44: @ 0x080ECADC
+special_0x44:
 	push {r4, r5, r6, r7, lr}
 	movs r4, #5
 	ldr r1, _080ECB50
@@ -112,7 +112,7 @@ _080ECB26:
 	ldrb r0, [r0]
 	b _080ECB6C
 	.align 2, 0
-_080ECB50: .4byte 0x03005AEC
+_080ECB50: .4byte gSaveBlock1Ptr
 _080ECB54: .4byte 0x000027CC
 _080ECB58: .4byte 0x000027CD
 _080ECB5C:
@@ -152,7 +152,7 @@ _080ECB8C:
 	thumb_func_end special_0x44
 
 	thumb_func_start FindAnyTVShowOnTheAir
-FindAnyTVShowOnTheAir: @ 0x080ECB94
+FindAnyTVShowOnTheAir:
 	push {lr}
 	bl special_0x44
 	lsls r0, r0, #0x18
@@ -183,7 +183,7 @@ _080ECBA6:
 	lsrs r0, r0, #0x18
 	b _080ECBDE
 	.align 2, 0
-_080ECBD0: .4byte 0x03005AEC
+_080ECBD0: .4byte gSaveBlock1Ptr
 _080ECBD4: .4byte 0x00002B90
 _080ECBD8: .4byte 0x000027CC
 _080ECBDC:
@@ -195,7 +195,7 @@ _080ECBDE:
 	thumb_func_end FindAnyTVShowOnTheAir
 
 	thumb_func_start UpdateTVScreensOnMap
-UpdateTVScreensOnMap: @ 0x080ECBE4
+UpdateTVScreensOnMap:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -221,7 +221,7 @@ _080ECC0A:
 	b _080ECC5E
 	.align 2, 0
 _080ECC18: .4byte 0x891
-_080ECC1C: .4byte 0x03005AEC
+_080ECC1C: .4byte gSaveBlock1Ptr
 _080ECC20:
 	ldr r0, _080ECC64
 	bl FlagGet
@@ -259,7 +259,7 @@ _080ECC68: .4byte 0x891
 	thumb_func_end UpdateTVScreensOnMap
 
 	thumb_func_start SetTVMetatilesOnMap
-SetTVMetatilesOnMap: @ 0x080ECC6C
+SetTVMetatilesOnMap:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -316,7 +316,7 @@ _080ECCC0:
 	thumb_func_end SetTVMetatilesOnMap
 
 	thumb_func_start TurnOffTVScreen
-TurnOffTVScreen: @ 0x080ECCD0
+TurnOffTVScreen:
 	push {lr}
 	ldr r1, _080ECCE8
 	ldr r0, [r1]
@@ -327,11 +327,11 @@ TurnOffTVScreen: @ 0x080ECCD0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ECCE8: .4byte 0x03005B20
+_080ECCE8: .4byte sRuntimeWork19
 	thumb_func_end TurnOffTVScreen
 
 	thumb_func_start TurnOnTVScreen
-TurnOnTVScreen: @ 0x080ECCEC
+TurnOnTVScreen:
 	push {lr}
 	ldr r1, _080ECD04
 	ldr r0, [r1]
@@ -342,11 +342,11 @@ TurnOnTVScreen: @ 0x080ECCEC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ECD04: .4byte 0x03005B20
+_080ECD04: .4byte sRuntimeWork19
 	thumb_func_end TurnOnTVScreen
 
 	thumb_func_start special_0x45
-special_0x45: @ 0x080ECD08
+special_0x45:
 	ldr r0, _080ECD20
 	ldr r1, [r0]
 	ldr r0, _080ECD24
@@ -360,13 +360,13 @@ special_0x45: @ 0x080ECD08
 	ldrb r0, [r1]
 	bx lr
 	.align 2, 0
-_080ECD20: .4byte 0x03005AEC
+_080ECD20: .4byte gSaveBlock1Ptr
 _080ECD24: .4byte gSpecialVar_0x8004
 _080ECD28: .4byte 0x000027CC
 	thumb_func_end special_0x45
 
 	thumb_func_start FindFirstActiveTVShowThatIsNotAMassOutbreak
-FindFirstActiveTVShowThatIsNotAMassOutbreak: @ 0x080ECD2C
+FindFirstActiveTVShowThatIsNotAMassOutbreak:
 	push {r4, lr}
 	movs r2, #0
 	ldr r0, _080ECD58
@@ -391,7 +391,7 @@ _080ECD34:
 	adds r0, r2, #0
 	b _080ECD6C
 	.align 2, 0
-_080ECD58: .4byte 0x03005AEC
+_080ECD58: .4byte gSaveBlock1Ptr
 _080ECD5C: .4byte 0x000027CC
 _080ECD60:
 	adds r0, r2, #1
@@ -408,7 +408,7 @@ _080ECD6C:
 	thumb_func_end FindFirstActiveTVShowThatIsNotAMassOutbreak
 
 	thumb_func_start special_0x4a
-special_0x4a: @ 0x080ECD74
+special_0x4a:
 	push {lr}
 	ldr r3, _080ECDA4
 	ldr r2, _080ECDA8
@@ -433,7 +433,7 @@ special_0x4a: @ 0x080ECD74
 	lsrs r0, r0, #0x18
 	b _080ECDB6
 	.align 2, 0
-_080ECDA4: .4byte 0x03005AEC
+_080ECDA4: .4byte gSaveBlock1Ptr
 _080ECDA8: .4byte gSpecialVar_0x8004
 _080ECDAC: .4byte 0x000027CC
 _080ECDB0: .4byte 0x00002B90
@@ -446,7 +446,7 @@ _080ECDB6:
 	thumb_func_end special_0x4a
 
 	thumb_func_start ResetGabbyAndTy
-ResetGabbyAndTy: @ 0x080ECDBC
+ResetGabbyAndTy:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -561,7 +561,7 @@ ResetGabbyAndTy: @ 0x080ECDBC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ECEA0: .4byte 0x03005AEC
+_080ECEA0: .4byte gSaveBlock1Ptr
 _080ECEA4: .4byte 0x00002BA4
 _080ECEA8: .4byte 0x00002BA6
 _080ECEAC: .4byte 0x00002BAA
@@ -571,7 +571,7 @@ _080ECEB8: .4byte 0x00002BAC
 	thumb_func_end ResetGabbyAndTy
 
 	thumb_func_start GabbyAndTyBeforeInterview
-GabbyAndTyBeforeInterview: @ 0x080ECEBC
+GabbyAndTyBeforeInterview:
 	push {r4, lr}
 	ldr r3, _080ECF24
 	ldr r2, [r3]
@@ -626,8 +626,8 @@ _080ECEF4:
 	orrs r1, r2
 	b _080ECF46
 	.align 2, 0
-_080ECF24: .4byte 0x03005AEC
-_080ECF28: .4byte 0x03005A70
+_080ECF24: .4byte gSaveBlock1Ptr
+_080ECF28: .4byte gBattleResults
 _080ECF2C: .4byte 0x00002BA4
 _080ECF30: .4byte 0x00002BAD
 _080ECF34: .4byte 0x00002BAE
@@ -720,12 +720,12 @@ _080ECFD6:
 	bx r0
 	.align 2, 0
 _080ECFDC: .4byte 0x00002BAE
-_080ECFE0: .4byte 0x03005AEC
+_080ECFE0: .4byte gSaveBlock1Ptr
 _080ECFE4: .4byte 0x00002BA8
 	thumb_func_end GabbyAndTyBeforeInterview
 
 	thumb_func_start GabbyAndTyAfterInterview
-GabbyAndTyAfterInterview: @ 0x080ECFE8
+GabbyAndTyAfterInterview:
 	push {r4, r5, r6, lr}
 	ldr r5, _080ED074
 	ldr r2, [r5]
@@ -796,7 +796,7 @@ GabbyAndTyAfterInterview: @ 0x080ECFE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ED074: .4byte 0x03005AEC
+_080ED074: .4byte gSaveBlock1Ptr
 _080ED078: .4byte 0x00002BAE
 _080ED07C: .4byte 0x00002BAF
 _080ED080: .4byte gMapHeader
@@ -804,7 +804,7 @@ _080ED084: .4byte 0x00002BAC
 	thumb_func_end GabbyAndTyAfterInterview
 
 	thumb_func_start TakeTVShowInSearchOfTrainersOffTheAir
-TakeTVShowInSearchOfTrainersOffTheAir: @ 0x080ED088
+TakeTVShowInSearchOfTrainersOffTheAir:
 	ldr r0, _080ED09C
 	ldr r1, [r0]
 	ldr r0, _080ED0A0
@@ -816,12 +816,12 @@ TakeTVShowInSearchOfTrainersOffTheAir: @ 0x080ED088
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_080ED09C: .4byte 0x03005AEC
+_080ED09C: .4byte gSaveBlock1Ptr
 _080ED0A0: .4byte 0x00002BAE
 	thumb_func_end TakeTVShowInSearchOfTrainersOffTheAir
 
 	thumb_func_start GabbyAndTyGetBattleNum
-GabbyAndTyGetBattleNum: @ 0x080ED0A4
+GabbyAndTyGetBattleNum:
 	push {lr}
 	ldr r0, _080ED0C8
 	ldr r0, [r0]
@@ -840,12 +840,12 @@ _080ED0C2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080ED0C8: .4byte 0x03005AEC
+_080ED0C8: .4byte gSaveBlock1Ptr
 _080ED0CC: .4byte 0x00002BAD
 	thumb_func_end GabbyAndTyGetBattleNum
 
 	thumb_func_start IsTVShowInSearchOfTrainersAiring
-IsTVShowInSearchOfTrainersAiring: @ 0x080ED0D0
+IsTVShowInSearchOfTrainersAiring:
 	ldr r0, _080ED0E0
 	ldr r0, [r0]
 	ldr r1, _080ED0E4
@@ -855,12 +855,12 @@ IsTVShowInSearchOfTrainersAiring: @ 0x080ED0D0
 	lsrs r0, r0, #0x1f
 	bx lr
 	.align 2, 0
-_080ED0E0: .4byte 0x03005AEC
+_080ED0E0: .4byte gSaveBlock1Ptr
 _080ED0E4: .4byte 0x00002BAE
 	thumb_func_end IsTVShowInSearchOfTrainersAiring
 
 	thumb_func_start GabbyAndTyGetLastQuote
-GabbyAndTyGetLastQuote: @ 0x080ED0E8
+GabbyAndTyGetLastQuote:
 	push {r4, r5, lr}
 	ldr r5, _080ED114
 	ldr r0, [r5]
@@ -883,7 +883,7 @@ GabbyAndTyGetLastQuote: @ 0x080ED0E8
 	movs r0, #1
 	b _080ED126
 	.align 2, 0
-_080ED114: .4byte 0x03005AEC
+_080ED114: .4byte gSaveBlock1Ptr
 _080ED118: .4byte 0x00002BAA
 _080ED11C: .4byte 0x0000FFFF
 _080ED120: .4byte gStringVar1
@@ -896,7 +896,7 @@ _080ED126:
 	thumb_func_end GabbyAndTyGetLastQuote
 
 	thumb_func_start GabbyAndTyGetLastBattleTrivia
-GabbyAndTyGetLastBattleTrivia: @ 0x080ED12C
+GabbyAndTyGetLastBattleTrivia:
 	push {lr}
 	ldr r0, _080ED144
 	ldr r0, [r0]
@@ -910,7 +910,7 @@ GabbyAndTyGetLastBattleTrivia: @ 0x080ED12C
 	movs r0, #1
 	b _080ED172
 	.align 2, 0
-_080ED144: .4byte 0x03005AEC
+_080ED144: .4byte gSaveBlock1Ptr
 _080ED148: .4byte 0x00002BAF
 _080ED14C:
 	movs r0, #8
@@ -942,7 +942,7 @@ _080ED172:
 	thumb_func_end GabbyAndTyGetLastBattleTrivia
 
 	thumb_func_start GabbyAndTySetScriptVarsToEventObjectLocalIds
-GabbyAndTySetScriptVarsToEventObjectLocalIds: @ 0x080ED178
+GabbyAndTySetScriptVarsToEventObjectLocalIds:
 	push {lr}
 	bl GabbyAndTyGetBattleNum
 	lsls r0, r0, #0x18
@@ -1053,7 +1053,7 @@ _080ED258: .4byte gSpecialVar_0x8005
 	thumb_func_end GabbyAndTySetScriptVarsToEventObjectLocalIds
 
 	thumb_func_start InterviewAfter
-InterviewAfter: @ 0x080ED25C
+InterviewAfter:
 	push {lr}
 	ldr r0, _080ED274
 	ldrh r0, [r0]
@@ -1103,7 +1103,7 @@ _080ED278: .4byte .LInterviewAfter_JumpTable
 	thumb_func_end InterviewAfter
 
 	thumb_func_start PutPokemonTodayCaughtOnAir
-PutPokemonTodayCaughtOnAir: @ 0x080ED2C8
+PutPokemonTodayCaughtOnAir:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1117,7 +1117,7 @@ PutPokemonTodayCaughtOnAir: @ 0x080ED2C8
 	bl PutPokemonTodayFailedOnTheAir
 	b _080ED41E
 	.align 2, 0
-_080ED2E8: .4byte 0x03005A70
+_080ED2E8: .4byte gBattleResults
 _080ED2EC:
 	bl UpdateWorldOfMastersAndPutItOnTheAir
 	ldr r0, _080ED3A8
@@ -1214,10 +1214,10 @@ _080ED36E:
 	.align 2, 0
 _080ED3A8: .4byte 0x0000FFFF
 _080ED3AC: .4byte gSpeciesNames
-_080ED3B0: .4byte 0x03005AEC
+_080ED3B0: .4byte gSaveBlock1Ptr
 _080ED3B4: .4byte 0x000027CC
-_080ED3B8: .4byte 0x03005E20
-_080ED3BC: .4byte 0x03005AF0
+_080ED3B8: .4byte sTaskWork10
+_080ED3BC: .4byte gSaveBlock2Ptr
 _080ED3C0:
 	movs r2, #0
 	ldr r0, _080ED428
@@ -1274,13 +1274,13 @@ _080ED41E:
 	bx r0
 	.align 2, 0
 _080ED428: .4byte gLastUsedItem
-_080ED42C: .4byte 0x03005AF0
-_080ED430: .4byte 0x03005A9A
+_080ED42C: .4byte gSaveBlock2Ptr
+_080ED430: .4byte sRuntimeWork3
 _080ED434: .4byte gGameLanguage
 	thumb_func_end PutPokemonTodayCaughtOnAir
 
 	thumb_func_start UpdateWorldOfMastersAndPutItOnTheAir
-UpdateWorldOfMastersAndPutItOnTheAir: @ 0x080ED438
+UpdateWorldOfMastersAndPutItOnTheAir:
 	push {r4, lr}
 	ldr r0, _080ED47C
 	ldr r1, [r0]
@@ -1314,15 +1314,15 @@ _080ED45E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ED47C: .4byte 0x03005AEC
+_080ED47C: .4byte gSaveBlock1Ptr
 _080ED480: .4byte 0x00002B2C
 _080ED484: .4byte 0x000027CC
-_080ED488: .4byte 0x03005A70
+_080ED488: .4byte gBattleResults
 _080ED48C: .4byte gMapHeader
 	thumb_func_end UpdateWorldOfMastersAndPutItOnTheAir
 
 	thumb_func_start PutPokemonTodayFailedOnTheAir
-PutPokemonTodayFailedOnTheAir: @ 0x080ED490
+PutPokemonTodayFailedOnTheAir:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1421,19 +1421,19 @@ _080ED548:
 	bx r0
 	.align 2, 0
 _080ED554: .4byte 0x0000FFFF
-_080ED558: .4byte 0x03005AA6
+_080ED558: .4byte sRuntimeWork4
 _080ED55C: .4byte gBattleOutcome
-_080ED560: .4byte 0x03005AEC
+_080ED560: .4byte gSaveBlock1Ptr
 _080ED564: .4byte 0x000027CC
-_080ED568: .4byte 0x03005E20
-_080ED56C: .4byte 0x03005A70
+_080ED568: .4byte sTaskWork10
+_080ED56C: .4byte gBattleResults
 _080ED570: .4byte gMapHeader
-_080ED574: .4byte 0x03005AF0
+_080ED574: .4byte gSaveBlock2Ptr
 _080ED578: .4byte gGameLanguage
 	thumb_func_end PutPokemonTodayFailedOnTheAir
 
 	thumb_func_start tv_store_id_3x
-tv_store_id_3x: @ 0x080ED57C
+tv_store_id_3x:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl GetPlayerIDAsU32
@@ -1456,7 +1456,7 @@ tv_store_id_3x: @ 0x080ED57C
 	thumb_func_end tv_store_id_3x
 
 	thumb_func_start tv_store_id_2x
-tv_store_id_2x: @ 0x080ED5A4
+tv_store_id_2x:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl GetPlayerIDAsU32
@@ -1479,7 +1479,7 @@ tv_store_id_2x: @ 0x080ED5A4
 	thumb_func_end tv_store_id_2x
 
 	thumb_func_start InterviewAfter_ContestLiveUpdates
-InterviewAfter_ContestLiveUpdates: @ 0x080ED5CC
+InterviewAfter_ContestLiveUpdates:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1557,11 +1557,11 @@ _080ED662:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ED66C: .4byte 0x03005AEC
+_080ED66C: .4byte gSaveBlock1Ptr
 _080ED670: .4byte 0x00002B2C
-_080ED674: .4byte 0x03005E20
+_080ED674: .4byte sTaskWork10
 _080ED678: .4byte 0x000027CC
-_080ED67C: .4byte 0x03005AF0
+_080ED67C: .4byte gSaveBlock2Ptr
 _080ED680: .4byte gSpecialVar_ContestCategory
 _080ED684: .4byte gContestMonPartyIndex
 _080ED688: .4byte gPlayerParty
@@ -1570,7 +1570,7 @@ _080ED690: .4byte gGameLanguage
 	thumb_func_end InterviewAfter_ContestLiveUpdates
 
 	thumb_func_start PutBattleUpdateOnTheAir
-PutBattleUpdateOnTheAir: @ 0x080ED694
+PutBattleUpdateOnTheAir:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1635,11 +1635,11 @@ PutBattleUpdateOnTheAir: @ 0x080ED694
 	strb r5, [r4, #0x18]
 	b _080ED734
 	.align 2, 0
-_080ED718: .4byte 0x03005AEC
+_080ED718: .4byte gSaveBlock1Ptr
 _080ED71C: .4byte 0x000027CC
-_080ED720: .4byte 0x03005E20
+_080ED720: .4byte sTaskWork10
 _080ED724: .4byte gSpecialVar_Result
-_080ED728: .4byte 0x03005AF0
+_080ED728: .4byte gSaveBlock2Ptr
 _080ED72C: .4byte gBattleTypeFlags
 _080ED730:
 	movs r0, #2
@@ -1689,7 +1689,7 @@ _080ED780: .4byte gGameLanguage
 	thumb_func_end PutBattleUpdateOnTheAir
 
 	thumb_func_start Put3CheersForPokeblocksOnTheAir
-Put3CheersForPokeblocksOnTheAir: @ 0x080ED784
+Put3CheersForPokeblocksOnTheAir:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1732,9 +1732,9 @@ _080ED7D4:
 	movs r0, #0
 	b _080ED85E
 	.align 2, 0
-_080ED7D8: .4byte 0x03005AEC
+_080ED7D8: .4byte gSaveBlock1Ptr
 _080ED7DC: .4byte 0x000027CC
-_080ED7E0: .4byte 0x03005E20
+_080ED7E0: .4byte sTaskWork10
 _080ED7E4: .4byte gSpecialVar_Result
 _080ED7E8:
 	movs r1, #0
@@ -1788,7 +1788,7 @@ _080ED84C:
 	strb r7, [r4, #0x15]
 	b _080ED85C
 	.align 2, 0
-_080ED850: .4byte 0x03005AF0
+_080ED850: .4byte gSaveBlock2Ptr
 _080ED854: .4byte gGameLanguage
 _080ED858:
 	mov r2, sb
@@ -1808,7 +1808,7 @@ _080ED85E:
 	thumb_func_end Put3CheersForPokeblocksOnTheAir
 
 	thumb_func_start PutFanClubSpecialOnTheAir
-PutFanClubSpecialOnTheAir: @ 0x080ED870
+PutFanClubSpecialOnTheAir:
 	push {r4, r5, r6, lr}
 	ldr r6, _080ED8D8
 	ldr r0, _080ED8DC
@@ -1859,11 +1859,11 @@ _080ED8D4:
 	strb r5, [r4, #0x18]
 	b _080ED8FA
 	.align 2, 0
-_080ED8D8: .4byte 0x03005AEC
+_080ED8D8: .4byte gSaveBlock1Ptr
 _080ED8DC: .4byte gSpecialVar_0x8006
 _080ED8E0: .4byte 0x000027CC
 _080ED8E4: .4byte gSpecialVar_0x8005
-_080ED8E8: .4byte 0x03005AF0
+_080ED8E8: .4byte gSaveBlock2Ptr
 _080ED8EC: .4byte gStringVar1
 _080ED8F0: .4byte gGameLanguage
 _080ED8F4: .4byte 0x000031A0
@@ -1876,7 +1876,7 @@ _080ED8FA:
 	thumb_func_end PutFanClubSpecialOnTheAir
 
 	thumb_func_start ContestLiveUpdates_BeforeInterview_1
-ContestLiveUpdates_BeforeInterview_1: @ 0x080ED900
+ContestLiveUpdates_BeforeInterview_1:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1908,14 +1908,14 @@ _080ED938:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ED940: .4byte 0x03005AEC
+_080ED940: .4byte gSaveBlock1Ptr
 _080ED944: .4byte 0x000027CC
-_080ED948: .4byte 0x03005E20
+_080ED948: .4byte sTaskWork10
 _080ED94C: .4byte 0x00002B2C
 	thumb_func_end ContestLiveUpdates_BeforeInterview_1
 
 	thumb_func_start ContestLiveUpdates_BeforeInterview_2
-ContestLiveUpdates_BeforeInterview_2: @ 0x080ED950
+ContestLiveUpdates_BeforeInterview_2:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1940,14 +1940,14 @@ _080ED978:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ED980: .4byte 0x03005AEC
+_080ED980: .4byte gSaveBlock1Ptr
 _080ED984: .4byte 0x00002B2C
 _080ED988: .4byte 0x000027CC
-_080ED98C: .4byte 0x03005E20
+_080ED98C: .4byte sTaskWork10
 	thumb_func_end ContestLiveUpdates_BeforeInterview_2
 
 	thumb_func_start ContestLiveUpdates_BeforeInterview_3
-ContestLiveUpdates_BeforeInterview_3: @ 0x080ED990
+ContestLiveUpdates_BeforeInterview_3:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1972,14 +1972,14 @@ _080ED9B8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ED9C0: .4byte 0x03005AEC
+_080ED9C0: .4byte gSaveBlock1Ptr
 _080ED9C4: .4byte 0x00002B2C
 _080ED9C8: .4byte 0x000027CC
-_080ED9CC: .4byte 0x03005E20
+_080ED9CC: .4byte sTaskWork10
 	thumb_func_end ContestLiveUpdates_BeforeInterview_3
 
 	thumb_func_start ContestLiveUpdates_BeforeInterview_4
-ContestLiveUpdates_BeforeInterview_4: @ 0x080ED9D0
+ContestLiveUpdates_BeforeInterview_4:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -2004,14 +2004,14 @@ _080ED9F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EDA00: .4byte 0x03005AEC
+_080EDA00: .4byte gSaveBlock1Ptr
 _080EDA04: .4byte 0x00002B2C
 _080EDA08: .4byte 0x000027CC
-_080EDA0C: .4byte 0x03005E20
+_080EDA0C: .4byte sTaskWork10
 	thumb_func_end ContestLiveUpdates_BeforeInterview_4
 
 	thumb_func_start ContestLiveUpdates_BeforeInterview_5
-ContestLiveUpdates_BeforeInterview_5: @ 0x080EDA10
+ContestLiveUpdates_BeforeInterview_5:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -2052,10 +2052,10 @@ ContestLiveUpdates_BeforeInterview_5: @ 0x080EDA10
 	ldrb r0, [r0]
 	b _080EDA9E
 	.align 2, 0
-_080EDA64: .4byte 0x03005AEC
+_080EDA64: .4byte gSaveBlock1Ptr
 _080EDA68: .4byte 0x00002B2C
 _080EDA6C: .4byte 0x000027CC
-_080EDA70: .4byte 0x03005E20
+_080EDA70: .4byte sTaskWork10
 _080EDA74: .4byte gContestMons
 _080EDA78: .4byte 0x00002B30
 _080EDA7C: .4byte gNumLinkContestPlayers
@@ -2087,7 +2087,7 @@ _080EDAAC: .4byte gLinkPlayers
 	thumb_func_end ContestLiveUpdates_BeforeInterview_5
 
 	thumb_func_start InterviewAfter_BravoTrainerPokemonProfile
-InterviewAfter_BravoTrainerPokemonProfile: @ 0x080EDAB0
+InterviewAfter_BravoTrainerPokemonProfile:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080EDB54
 	ldr r6, [r0]
@@ -2168,11 +2168,11 @@ _080EDB4E:
 	strb r7, [r4, #0x1f]
 	b _080EDB72
 	.align 2, 0
-_080EDB54: .4byte 0x03005AEC
+_080EDB54: .4byte gSaveBlock1Ptr
 _080EDB58: .4byte 0x00002B2C
-_080EDB5C: .4byte 0x03005E20
+_080EDB5C: .4byte sTaskWork10
 _080EDB60: .4byte 0x000027CC
-_080EDB64: .4byte 0x03005AF0
+_080EDB64: .4byte gSaveBlock2Ptr
 _080EDB68: .4byte 0x00002B34
 _080EDB6C: .4byte gGameLanguage
 _080EDB70:
@@ -2189,12 +2189,12 @@ _080EDB80:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EDB88: .4byte 0x03005AEC
+_080EDB88: .4byte gSaveBlock1Ptr
 _080EDB8C: .4byte 0x000027CC
 	thumb_func_end InterviewAfter_BravoTrainerPokemonProfile
 
 	thumb_func_start BravoTrainerPokemonProfile_BeforeInterview1
-BravoTrainerPokemonProfile_BeforeInterview1: @ 0x080EDB90
+BravoTrainerPokemonProfile_BeforeInterview1:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -2228,14 +2228,14 @@ _080EDBCE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EDBD4: .4byte 0x03005AEC
+_080EDBD4: .4byte gSaveBlock1Ptr
 _080EDBD8: .4byte 0x00002B2C
 _080EDBDC: .4byte 0x000027CC
-_080EDBE0: .4byte 0x03005E20
+_080EDBE0: .4byte sTaskWork10
 	thumb_func_end BravoTrainerPokemonProfile_BeforeInterview1
 
 	thumb_func_start BravoTrainerPokemonProfile_BeforeInterview2
-BravoTrainerPokemonProfile_BeforeInterview2: @ 0x080EDBE4
+BravoTrainerPokemonProfile_BeforeInterview2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2315,10 +2315,10 @@ _080EDC7C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EDC88: .4byte 0x03005AEC
+_080EDC88: .4byte gSaveBlock1Ptr
 _080EDC8C: .4byte 0x00002B2C
 _080EDC90: .4byte 0x000027CC
-_080EDC94: .4byte 0x03005E20
+_080EDC94: .4byte sTaskWork10
 _080EDC98: .4byte gSpecialVar_ContestCategory
 _080EDC9C: .4byte gSpecialVar_ContestRank
 _080EDCA0: .4byte gContestMonPartyIndex
@@ -2327,7 +2327,7 @@ _080EDCA8: .4byte 0x00002B34
 	thumb_func_end BravoTrainerPokemonProfile_BeforeInterview2
 
 	thumb_func_start InterviewAfter_BravoTrainerBattleTowerProfile
-InterviewAfter_BravoTrainerBattleTowerProfile: @ 0x080EDCAC
+InterviewAfter_BravoTrainerBattleTowerProfile:
 	push {r4, r5, r6, lr}
 	ldr r2, _080EDD1C
 	ldr r0, _080EDD20
@@ -2382,10 +2382,10 @@ InterviewAfter_BravoTrainerBattleTowerProfile: @ 0x080EDCAC
 	movs r0, #0x32
 	b _080EDD3E
 	.align 2, 0
-_080EDD1C: .4byte 0x03005AEC
-_080EDD20: .4byte 0x03005E20
+_080EDD1C: .4byte gSaveBlock1Ptr
+_080EDD20: .4byte sTaskWork10
 _080EDD24: .4byte 0x000027CC
-_080EDD28: .4byte 0x03005AF0
+_080EDD28: .4byte gSaveBlock2Ptr
 _080EDD2C: .4byte 0x00000BD8
 _080EDD30: .4byte 0x00000BD4
 _080EDD34: .4byte 0x00000D07
@@ -2421,12 +2421,12 @@ _080EDD66:
 	.align 2, 0
 _080EDD70: .4byte gSpecialVar_0x8004
 _080EDD74: .4byte gGameLanguage
-_080EDD78: .4byte 0x03005AF0
+_080EDD78: .4byte gSaveBlock2Ptr
 _080EDD7C: .4byte 0x00000BEB
 	thumb_func_end InterviewAfter_BravoTrainerBattleTowerProfile
 
 	thumb_func_start SaveRecordedItemPurchasesForTVShow
-SaveRecordedItemPurchasesForTVShow: @ 0x080EDD80
+SaveRecordedItemPurchasesForTVShow:
 	push {r4, r5, r6, r7, lr}
 	ldr r5, _080EDE40
 	ldr r0, [r5]
@@ -2519,20 +2519,20 @@ _080EDE3A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EDE40: .4byte 0x03005AEC
+_080EDE40: .4byte gSaveBlock1Ptr
 _080EDE44: .4byte 0x00003C1A
 _080EDE48: .4byte 0x0000371A
 _080EDE4C: .4byte 0x5555
 _080EDE50: .4byte 0x000027CC
-_080EDE54: .4byte 0x03005E20
+_080EDE54: .4byte sTaskWork10
 _080EDE58: .4byte gMartPurchaseHistory
 _080EDE5C: .4byte gMapHeader
-_080EDE60: .4byte 0x03005AF0
+_080EDE60: .4byte gSaveBlock2Ptr
 _080EDE64: .4byte gGameLanguage
 	thumb_func_end SaveRecordedItemPurchasesForTVShow
 
 	thumb_func_start PutNameRaterShowOnTheAir
-PutNameRaterShowOnTheAir: @ 0x080EDE68
+PutNameRaterShowOnTheAir:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2634,15 +2634,15 @@ _080EDF40: .4byte gSpecialVar_Result
 _080EDF44: .4byte gSpecialVar_0x8004
 _080EDF48: .4byte gPlayerParty
 _080EDF4C: .4byte gStringVar1
-_080EDF50: .4byte 0x03005AF0
-_080EDF54: .4byte 0x03005AEC
-_080EDF58: .4byte 0x03005E20
+_080EDF50: .4byte gSaveBlock2Ptr
+_080EDF54: .4byte gSaveBlock1Ptr
+_080EDF58: .4byte sTaskWork10
 _080EDF5C: .4byte 0x000027CC
 _080EDF60: .4byte gGameLanguage
 	thumb_func_end PutNameRaterShowOnTheAir
 
 	thumb_func_start StartMassOutbreak
-StartMassOutbreak: @ 0x080EDF64
+StartMassOutbreak:
 	push {r4, r5, lr}
 	ldr r4, _080EDFF4
 	ldr r0, _080EDFF8
@@ -2716,7 +2716,7 @@ StartMassOutbreak: @ 0x080EDF64
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EDFF4: .4byte 0x03005AEC
+_080EDFF4: .4byte gSaveBlock1Ptr
 _080EDFF8: .4byte gSpecialVar_0x8004
 _080EDFFC: .4byte 0x000027CC
 _080EE000: .4byte 0x00002B90
@@ -2726,7 +2726,7 @@ _080EE00C: .4byte 0x00002BA2
 	thumb_func_end StartMassOutbreak
 
 	thumb_func_start PutLilycoveContestLadyShowOnTheAir
-PutLilycoveContestLadyShowOnTheAir: @ 0x080EE010
+PutLilycoveContestLadyShowOnTheAir:
 	push {r4, lr}
 	bl Script_FindFirstEmptyNormalTVShowSlot
 	ldr r0, _080EE06C
@@ -2770,13 +2770,13 @@ _080EE066:
 	bx r0
 	.align 2, 0
 _080EE06C: .4byte gSpecialVar_Result
-_080EE070: .4byte 0x03005AEC
-_080EE074: .4byte 0x03005E20
+_080EE070: .4byte gSaveBlock1Ptr
+_080EE074: .4byte sTaskWork10
 _080EE078: .4byte 0x000027CC
 	thumb_func_end PutLilycoveContestLadyShowOnTheAir
 
 	thumb_func_start InterviewAfter_FanClubLetter
-InterviewAfter_FanClubLetter: @ 0x080EE07C
+InterviewAfter_FanClubLetter:
 	push {r4, lr}
 	ldr r2, _080EE0D4
 	ldr r0, _080EE0D8
@@ -2817,16 +2817,16 @@ InterviewAfter_FanClubLetter: @ 0x080EE07C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE0D4: .4byte 0x03005AEC
-_080EE0D8: .4byte 0x03005E20
+_080EE0D4: .4byte gSaveBlock1Ptr
+_080EE0D8: .4byte sTaskWork10
 _080EE0DC: .4byte 0x000027CC
-_080EE0E0: .4byte 0x03005AF0
+_080EE0E0: .4byte gSaveBlock2Ptr
 _080EE0E4: .4byte gPlayerParty
 _080EE0E8: .4byte gGameLanguage
 	thumb_func_end InterviewAfter_FanClubLetter
 
 	thumb_func_start InterviewAfter_RecentHappenings
-InterviewAfter_RecentHappenings: @ 0x080EE0EC
+InterviewAfter_RecentHappenings:
 	push {r4, r5, lr}
 	ldr r2, _080EE130
 	ldr r0, _080EE134
@@ -2859,15 +2859,15 @@ InterviewAfter_RecentHappenings: @ 0x080EE0EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE130: .4byte 0x03005AEC
-_080EE134: .4byte 0x03005E20
+_080EE130: .4byte gSaveBlock1Ptr
+_080EE134: .4byte sTaskWork10
 _080EE138: .4byte 0x000027CC
-_080EE13C: .4byte 0x03005AF0
+_080EE13C: .4byte gSaveBlock2Ptr
 _080EE140: .4byte gGameLanguage
 	thumb_func_end InterviewAfter_RecentHappenings
 
 	thumb_func_start InterviewAfter_PkmnFanClubOpinions
-InterviewAfter_PkmnFanClubOpinions: @ 0x080EE144
+InterviewAfter_PkmnFanClubOpinions:
 	push {r4, r5, r6, r7, lr}
 	ldr r2, _080EE1FC
 	ldr r0, _080EE200
@@ -2952,12 +2952,12 @@ _080EE1F8:
 	strb r7, [r4, #0xe]
 	b _080EE22C
 	.align 2, 0
-_080EE1FC: .4byte 0x03005AEC
-_080EE200: .4byte 0x03005E20
+_080EE1FC: .4byte gSaveBlock1Ptr
+_080EE200: .4byte sTaskWork10
 _080EE204: .4byte 0x000027CC
 _080EE208: .4byte gPlayerParty
 _080EE20C: .4byte gSpecialVar_0x8007
-_080EE210: .4byte 0x03005AF0
+_080EE210: .4byte gSaveBlock2Ptr
 _080EE214: .4byte gGameLanguage
 _080EE218:
 	bl GetLeadMonIndex
@@ -2976,13 +2976,13 @@ _080EE22C:
 	thumb_func_end InterviewAfter_PkmnFanClubOpinions
 
 	thumb_func_start InterviewAfter_DummyShow4
-InterviewAfter_DummyShow4: @ 0x080EE234
+InterviewAfter_DummyShow4:
 	bx lr
 	.align 2, 0
 	thumb_func_end InterviewAfter_DummyShow4
 
 	thumb_func_start TryStartRandomMassOutbreak
-TryStartRandomMassOutbreak: @ 0x080EE238
+TryStartRandomMassOutbreak:
 	push {r4, r5, r6, lr}
 	ldr r0, _080EE30C
 	bl FlagGet
@@ -3086,16 +3086,16 @@ _080EE304:
 	bx r0
 	.align 2, 0
 _080EE30C: .4byte 0x864
-_080EE310: .4byte 0x03005AEC
+_080EE310: .4byte gSaveBlock1Ptr
 _080EE314: .4byte 0x000027CC
 _080EE318: .4byte 0x147
-_080EE31C: .4byte 0x03005E20
+_080EE31C: .4byte sTaskWork10
 _080EE320: .4byte gMassOutbreakTemplates
 _080EE324: .4byte gGameLanguage
 	thumb_func_end TryStartRandomMassOutbreak
 
 	thumb_func_start EndMassOutbreak
-EndMassOutbreak: @ 0x080EE328
+EndMassOutbreak:
 	push {r4, r5, lr}
 	ldr r3, _080EE394
 	ldr r0, [r3]
@@ -3150,7 +3150,7 @@ EndMassOutbreak: @ 0x080EE328
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE394: .4byte 0x03005AEC
+_080EE394: .4byte gSaveBlock1Ptr
 _080EE398: .4byte 0x00002B90
 _080EE39C: .4byte 0x00002B92
 _080EE3A0: .4byte 0x00002B93
@@ -3158,7 +3158,7 @@ _080EE3A4: .4byte 0x00002BA0
 	thumb_func_end EndMassOutbreak
 
 	thumb_func_start UpdateTVShowsPerDay
-UpdateTVShowsPerDay: @ 0x080EE3A8
+UpdateTVShowsPerDay:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -3179,7 +3179,7 @@ UpdateTVShowsPerDay: @ 0x080EE3A8
 	thumb_func_end UpdateTVShowsPerDay
 
 	thumb_func_start UpdateTimeBeforeMassOutbreak
-UpdateTimeBeforeMassOutbreak: @ 0x080EE3D4
+UpdateTimeBeforeMassOutbreak:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -3218,7 +3218,7 @@ _080EE3EE:
 	strh r0, [r1, #0x16]
 	b _080EE43C
 	.align 2, 0
-_080EE41C: .4byte 0x03005AEC
+_080EE41C: .4byte gSaveBlock1Ptr
 _080EE420: .4byte 0x00002B90
 _080EE424: .4byte 0x000027CC
 _080EE428: .4byte 0x000027CD
@@ -3240,7 +3240,7 @@ _080EE43C:
 	thumb_func_end UpdateTimeBeforeMassOutbreak
 
 	thumb_func_start UpdateMassOutbreakTimeLeft
-UpdateMassOutbreakTimeLeft: @ 0x080EE444
+UpdateMassOutbreakTimeLeft:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -3254,7 +3254,7 @@ UpdateMassOutbreakTimeLeft: @ 0x080EE444
 	bl EndMassOutbreak
 	b _080EE46C
 	.align 2, 0
-_080EE460: .4byte 0x03005AEC
+_080EE460: .4byte gSaveBlock1Ptr
 _080EE464: .4byte 0x00002BA2
 _080EE468:
 	subs r0, r0, r2
@@ -3265,7 +3265,7 @@ _080EE46C:
 	thumb_func_end UpdateMassOutbreakTimeLeft
 
 	thumb_func_start RecordFishingAttemptForTV
-RecordFishingAttemptForTV: @ 0x080EE470
+RecordFishingAttemptForTV:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -3314,7 +3314,7 @@ _080EE4C4: .4byte sPokemonAnglerAttemptCounters
 	thumb_func_end RecordFishingAttemptForTV
 
 	thumb_func_start PutFishingAdviceShowOnTheAir
-PutFishingAdviceShowOnTheAir: @ 0x080EE4C8
+PutFishingAdviceShowOnTheAir:
 	push {r4, r5, r6, lr}
 	ldr r6, _080EE540
 	ldr r0, [r6]
@@ -3372,17 +3372,17 @@ _080EE538:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE540: .4byte 0x03005AEC
+_080EE540: .4byte gSaveBlock1Ptr
 _080EE544: .4byte 0x000027CC
-_080EE548: .4byte 0x03005E20
+_080EE548: .4byte sTaskWork10
 _080EE54C: .4byte sPokemonAnglerAttemptCounters
 _080EE550: .4byte sPokemonAnglerSpecies
-_080EE554: .4byte 0x03005AF0
+_080EE554: .4byte gSaveBlock2Ptr
 _080EE558: .4byte gGameLanguage
 	thumb_func_end PutFishingAdviceShowOnTheAir
 
 	thumb_func_start SetPokemonAnglerSpecies
-SetPokemonAnglerSpecies: @ 0x080EE55C
+SetPokemonAnglerSpecies:
 	ldr r1, _080EE564
 	strh r0, [r1]
 	bx lr
@@ -3391,7 +3391,7 @@ _080EE564: .4byte sPokemonAnglerSpecies
 	thumb_func_end SetPokemonAnglerSpecies
 
 	thumb_func_start ResolveWorldOfMastersShow
-ResolveWorldOfMastersShow: @ 0x080EE568
+ResolveWorldOfMastersShow:
 	push {r4, lr}
 	ldr r4, _080EE594
 	ldr r0, [r4]
@@ -3415,13 +3415,13 @@ _080EE58E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE594: .4byte 0x03005AEC
+_080EE594: .4byte gSaveBlock1Ptr
 _080EE598: .4byte 0x00002B2C
 _080EE59C: .4byte 0x000027CC
 	thumb_func_end ResolveWorldOfMastersShow
 
 	thumb_func_start TryPutWorldOfMastersOnAir
-TryPutWorldOfMastersOnAir: @ 0x080EE5A0
+TryPutWorldOfMastersOnAir:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3500,17 +3500,17 @@ _080EE63C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE648: .4byte 0x03005AEC
+_080EE648: .4byte gSaveBlock1Ptr
 _080EE64C: .4byte 0x00002B2C
 _080EE650: .4byte 0x0000FFFF
 _080EE654: .4byte 0x000027CC
-_080EE658: .4byte 0x03005E20
-_080EE65C: .4byte 0x03005AF0
+_080EE658: .4byte sTaskWork10
+_080EE65C: .4byte gSaveBlock2Ptr
 _080EE660: .4byte gGameLanguage
 	thumb_func_end TryPutWorldOfMastersOnAir
 
 	thumb_func_start TryPutTodaysRivalTrainerOnAir
-TryPutTodaysRivalTrainerOnAir: @ 0x080EE664
+TryPutTodaysRivalTrainerOnAir:
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0x1a
 	movs r1, #1
@@ -3566,9 +3566,9 @@ _080EE6BC:
 	bl GetNationalPokedexCount
 	b _080EE6F2
 	.align 2, 0
-_080EE6D8: .4byte 0x03005AEC
+_080EE6D8: .4byte gSaveBlock1Ptr
 _080EE6DC: .4byte 0x000027CC
-_080EE6E0: .4byte 0x03005E20
+_080EE6E0: .4byte sTaskWork10
 _080EE6E4: .4byte 0x867
 _080EE6E8: .4byte 0x0000086E
 _080EE6EC:
@@ -3637,13 +3637,13 @@ _080EE760:
 _080EE768: .4byte gMapHeader
 _080EE76C: .4byte gTVSilverSymbolFlags
 _080EE770: .4byte sGoldSymbolFlags
-_080EE774: .4byte 0x03005AF0
+_080EE774: .4byte gSaveBlock2Ptr
 _080EE778: .4byte 0x00000EB8
 _080EE77C: .4byte gGameLanguage
 	thumb_func_end TryPutTodaysRivalTrainerOnAir
 
 	thumb_func_start TryPutTrendWatcherOnAir
-TryPutTrendWatcherOnAir: @ 0x080EE780
+TryPutTrendWatcherOnAir:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r7, _080EE7F4
@@ -3700,15 +3700,15 @@ _080EE7EE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE7F4: .4byte 0x03005AEC
+_080EE7F4: .4byte gSaveBlock1Ptr
 _080EE7F8: .4byte 0x000027CC
-_080EE7FC: .4byte 0x03005E20
-_080EE800: .4byte 0x03005AF0
+_080EE7FC: .4byte sTaskWork10
+_080EE800: .4byte gSaveBlock2Ptr
 _080EE804: .4byte gGameLanguage
 	thumb_func_end TryPutTrendWatcherOnAir
 
 	thumb_func_start TryPutTreasureInvestigatorsOnAir
-TryPutTreasureInvestigatorsOnAir: @ 0x080EE808
+TryPutTreasureInvestigatorsOnAir:
 	push {r4, r5, r6, lr}
 	ldr r6, _080EE87C
 	ldr r0, [r6]
@@ -3765,17 +3765,17 @@ _080EE876:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE87C: .4byte 0x03005AEC
+_080EE87C: .4byte gSaveBlock1Ptr
 _080EE880: .4byte 0x000027CC
-_080EE884: .4byte 0x03005E20
+_080EE884: .4byte sTaskWork10
 _080EE888: .4byte gSpecialVar_0x8005
 _080EE88C: .4byte gMapHeader
-_080EE890: .4byte 0x03005AF0
+_080EE890: .4byte gSaveBlock2Ptr
 _080EE894: .4byte gGameLanguage
 	thumb_func_end TryPutTreasureInvestigatorsOnAir
 
 	thumb_func_start AlertTVOfNewCoinTotal
-AlertTVOfNewCoinTotal: @ 0x080EE898
+AlertTVOfNewCoinTotal:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -3809,9 +3809,9 @@ AlertTVOfNewCoinTotal: @ 0x080EE898
 	beq _080EE90E
 	b _080EE974
 	.align 2, 0
-_080EE8DC: .4byte 0x03005AEC
+_080EE8DC: .4byte gSaveBlock1Ptr
 _080EE8E0: .4byte 0x000027CC
-_080EE8E4: .4byte 0x03005E20
+_080EE8E4: .4byte sTaskWork10
 _080EE8E8: .4byte sFindThatGamerWhichGame
 _080EE8EC:
 	ldr r0, _080EE900
@@ -3889,15 +3889,15 @@ _080EE974:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE97C: .4byte 0x03005AEC
-_080EE980: .4byte 0x03005E20
+_080EE97C: .4byte gSaveBlock1Ptr
+_080EE980: .4byte sTaskWork10
 _080EE984: .4byte 0x000027CC
-_080EE988: .4byte 0x03005AF0
+_080EE988: .4byte gSaveBlock2Ptr
 _080EE98C: .4byte gGameLanguage
 	thumb_func_end AlertTVOfNewCoinTotal
 
 	thumb_func_start AlertTVThatPlayerPlayedSlotMachine
-AlertTVThatPlayerPlayedSlotMachine: @ 0x080EE990
+AlertTVThatPlayerPlayedSlotMachine:
 	ldr r2, _080EE99C
 	movs r1, #0
 	strb r1, [r2]
@@ -3910,7 +3910,7 @@ _080EE9A0: .4byte sFindThatGamerCoinsSpent
 	thumb_func_end AlertTVThatPlayerPlayedSlotMachine
 
 	thumb_func_start AlertTVThatPlayerPlayedRoulette
-AlertTVThatPlayerPlayedRoulette: @ 0x080EE9A4
+AlertTVThatPlayerPlayedRoulette:
 	ldr r2, _080EE9B0
 	movs r1, #1
 	strb r1, [r2]
@@ -3923,7 +3923,7 @@ _080EE9B4: .4byte sFindThatGamerCoinsSpent
 	thumb_func_end AlertTVThatPlayerPlayedRoulette
 
 	thumb_func_start SecretBaseVisit_CalculateDecorationData
-SecretBaseVisit_CalculateDecorationData: @ 0x080EE9B8
+SecretBaseVisit_CalculateDecorationData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3960,8 +3960,8 @@ _080EE9DE:
 	strb r4, [r6]
 	b _080EEA24
 	.align 2, 0
-_080EE9FC: .4byte 0x03005E40
-_080EEA00: .4byte 0x03005AEC
+_080EE9FC: .4byte sTaskWork12
+_080EEA00: .4byte gSaveBlock1Ptr
 _080EEA04: .4byte 0x00001AAE
 _080EEA08:
 	adds r0, r1, r6
@@ -4070,11 +4070,11 @@ _080EEAC4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EEAD0: .4byte 0x03005E40
+_080EEAD0: .4byte sTaskWork12
 	thumb_func_end SecretBaseVisit_CalculateDecorationData
 
 	thumb_func_start SecretBaseVisit_CalculatePartyData
-SecretBaseVisit_CalculatePartyData: @ 0x080EEAD4
+SecretBaseVisit_CalculatePartyData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4233,13 +4233,13 @@ _080EEBDE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EEC18: .4byte 0x03005E30
+_080EEC18: .4byte sTaskWork11
 _080EEC1C: .4byte gPlayerParty
-_080EEC20: .4byte 0x03005E50
+_080EEC20: .4byte sTaskWork13
 	thumb_func_end SecretBaseVisit_CalculatePartyData
 
 	thumb_func_start TV_PutSecretBaseVisitOnTheAir
-TV_PutSecretBaseVisitOnTheAir: @ 0x080EEC24
+TV_PutSecretBaseVisitOnTheAir:
 	push {r4, lr}
 	movs r0, #0x1f
 	movs r1, #1
@@ -4289,15 +4289,15 @@ _080EEC88:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EEC90: .4byte 0x03005AEC
+_080EEC90: .4byte gSaveBlock1Ptr
 _080EEC94: .4byte 0x000027CC
-_080EEC98: .4byte 0x03005E20
-_080EEC9C: .4byte 0x03005AF0
+_080EEC98: .4byte sTaskWork10
+_080EEC9C: .4byte gSaveBlock2Ptr
 _080EECA0: .4byte gGameLanguage
 	thumb_func_end TV_PutSecretBaseVisitOnTheAir
 
 	thumb_func_start TryPutBreakingNewsOnAir
-TryPutBreakingNewsOnAir: @ 0x080EECA4
+TryPutBreakingNewsOnAir:
 	push {r4, r5, r6, r7, lr}
 	ldr r6, _080EED44
 	ldr r0, [r6]
@@ -4380,12 +4380,12 @@ _080EED1E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080EED44: .4byte 0x03005AEC
+_080EED44: .4byte gSaveBlock1Ptr
 _080EED48: .4byte 0x000027CC
-_080EED4C: .4byte 0x03005E20
-_080EED50: .4byte 0x03005A70
+_080EED4C: .4byte sTaskWork10
+_080EED50: .4byte gBattleResults
 _080EED54: .4byte gMapHeader
-_080EED58: .4byte 0x03005AF0
+_080EED58: .4byte gSaveBlock2Ptr
 _080EED5C: .4byte gBattleOutcome
 _080EED60: .4byte .LTryPutBreakingNewsOnAir_JumpTable
 .LTryPutBreakingNewsOnAir_JumpTable: @ jump table
@@ -4435,7 +4435,7 @@ _080EEDA0:
 	movs r0, #1
 	b _080EEDCC
 	.align 2, 0
-_080EEDC4: .4byte 0x03005A70
+_080EEDC4: .4byte gBattleResults
 _080EEDC8:
 	lsls r0, r1, #0x1a
 	lsrs r0, r0, #0x1c
@@ -4461,7 +4461,7 @@ _080EEDE8: .4byte gGameLanguage
 	thumb_func_end TryPutBreakingNewsOnAir
 
 	thumb_func_start TryPutLotteryWinnerReportOnAir
-TryPutLotteryWinnerReportOnAir: @ 0x080EEDEC
+TryPutLotteryWinnerReportOnAir:
 	push {r4, r5, r6, lr}
 	ldr r6, _080EEE60
 	ldr r0, [r6]
@@ -4518,17 +4518,17 @@ _080EEE5A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EEE60: .4byte 0x03005AEC
+_080EEE60: .4byte gSaveBlock1Ptr
 _080EEE64: .4byte 0x000027CC
-_080EEE68: .4byte 0x03005E20
-_080EEE6C: .4byte 0x03005AF0
+_080EEE68: .4byte sTaskWork10
+_080EEE6C: .4byte gSaveBlock2Ptr
 _080EEE70: .4byte gSpecialVar_0x8004
 _080EEE74: .4byte gSpecialVar_0x8005
 _080EEE78: .4byte gGameLanguage
 	thumb_func_end TryPutLotteryWinnerReportOnAir
 
 	thumb_func_start TryPutBattleSeminarOnAir
-TryPutBattleSeminarOnAir: @ 0x080EEE7C
+TryPutBattleSeminarOnAir:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4638,15 +4638,15 @@ _080EEF46:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EEF58: .4byte 0x03005AEC
+_080EEF58: .4byte gSaveBlock1Ptr
 _080EEF5C: .4byte 0x000027CC
-_080EEF60: .4byte 0x03005E20
-_080EEF64: .4byte 0x03005AF0
+_080EEF60: .4byte sTaskWork10
+_080EEF64: .4byte gSaveBlock2Ptr
 _080EEF68: .4byte gGameLanguage
 	thumb_func_end TryPutBattleSeminarOnAir
 
 	thumb_func_start TryPutSafariFanClubOnAir
-TryPutSafariFanClubOnAir: @ 0x080EEF6C
+TryPutSafariFanClubOnAir:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4707,15 +4707,15 @@ _080EEFDE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EEFE8: .4byte 0x03005AEC
+_080EEFE8: .4byte gSaveBlock1Ptr
 _080EEFEC: .4byte 0x000027CC
-_080EEFF0: .4byte 0x03005E20
-_080EEFF4: .4byte 0x03005AF0
+_080EEFF0: .4byte sTaskWork10
+_080EEFF4: .4byte gSaveBlock2Ptr
 _080EEFF8: .4byte gGameLanguage
 	thumb_func_end TryPutSafariFanClubOnAir
 
 	thumb_func_start TryPutSpotTheCutiesOnAir
-TryPutSpotTheCutiesOnAir: @ 0x080EEFFC
+TryPutSpotTheCutiesOnAir:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4786,10 +4786,10 @@ _080EF090:
 	movs r0, #1
 	b _080EF0B0
 	.align 2, 0
-_080EF094: .4byte 0x03005AEC
+_080EF094: .4byte gSaveBlock1Ptr
 _080EF098: .4byte 0x000027CC
-_080EF09C: .4byte 0x03005E20
-_080EF0A0: .4byte 0x03005AF0
+_080EF09C: .4byte sTaskWork10
+_080EF0A0: .4byte gSaveBlock2Ptr
 _080EF0A4: .4byte gGameLanguage
 _080EF0A8:
 	adds r0, r5, #0
@@ -4806,7 +4806,7 @@ _080EF0B2:
 	thumb_func_end TryPutSpotTheCutiesOnAir
 
 	thumb_func_start GetRibbonCount
-GetRibbonCount: @ 0x080EF0BC
+GetRibbonCount:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x32
@@ -4917,7 +4917,7 @@ GetRibbonCount: @ 0x080EF0BC
 	thumb_func_end GetRibbonCount
 
 	thumb_func_start TV_MonDataIdxToRibbon
-TV_MonDataIdxToRibbon: @ 0x080EF1B4
+TV_MonDataIdxToRibbon:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5011,7 +5011,7 @@ _080EF240:
 	thumb_func_end TV_MonDataIdxToRibbon
 
 	thumb_func_start TryPutTrainerFanClubOnAir
-TryPutTrainerFanClubOnAir: @ 0x080EF244
+TryPutTrainerFanClubOnAir:
 	push {r4, r5, r6, lr}
 	ldr r5, _080EF2BC
 	ldr r0, [r5]
@@ -5069,17 +5069,17 @@ _080EF2B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EF2BC: .4byte 0x03005AEC
+_080EF2BC: .4byte gSaveBlock1Ptr
 _080EF2C0: .4byte 0x000027CC
-_080EF2C4: .4byte 0x03005E20
-_080EF2C8: .4byte 0x03005AF0
+_080EF2C4: .4byte sTaskWork10
+_080EF2C8: .4byte gSaveBlock2Ptr
 _080EF2CC: .4byte 0x00002BB0
 _080EF2D0: .4byte 0x00002BB2
 _080EF2D4: .4byte gGameLanguage
 	thumb_func_end TryPutTrainerFanClubOnAir
 
 	thumb_func_start ShouldHideFanClubInterviewer
-ShouldHideFanClubInterviewer: @ 0x080EF2D8
+ShouldHideFanClubInterviewer:
 	push {r4, lr}
 	ldr r4, _080EF314
 	ldr r0, [r4]
@@ -5109,9 +5109,9 @@ ShouldHideFanClubInterviewer: @ 0x080EF2D8
 	movs r0, #0
 	b _080EF32A
 	.align 2, 0
-_080EF314: .4byte 0x03005AEC
+_080EF314: .4byte gSaveBlock1Ptr
 _080EF318: .4byte 0x000027CC
-_080EF31C: .4byte 0x03005E20
+_080EF31C: .4byte sTaskWork10
 _080EF320: .4byte gSpecialVar_Result
 _080EF324: .4byte 0x3150
 _080EF328:
@@ -5123,7 +5123,7 @@ _080EF32A:
 	thumb_func_end ShouldHideFanClubInterviewer
 
 	thumb_func_start ShouldAirFrontierTVShow
-ShouldAirFrontierTVShow: @ 0x080EF330
+ShouldAirFrontierTVShow:
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0x24
 	movs r1, #0
@@ -5185,9 +5185,9 @@ _080EF388:
 	movs r0, #1
 	b _080EF3DA
 	.align 2, 0
-_080EF3A8: .4byte 0x03005AEC
+_080EF3A8: .4byte gSaveBlock1Ptr
 _080EF3AC: .4byte 0x000027CC
-_080EF3B0: .4byte 0x03005E20
+_080EF3B0: .4byte sTaskWork10
 _080EF3B4:
 	ldr r5, _080EF3D0
 	ldr r0, [r5]
@@ -5201,7 +5201,7 @@ _080EF3B4:
 	movs r0, #1
 	b _080EF3DA
 	.align 2, 0
-_080EF3D0: .4byte 0x03005AEC
+_080EF3D0: .4byte gSaveBlock1Ptr
 _080EF3D4: .4byte 0x000027CC
 _080EF3D8:
 	movs r0, #0
@@ -5212,7 +5212,7 @@ _080EF3DA:
 	thumb_func_end ShouldAirFrontierTVShow
 
 	thumb_func_start TryPutFrontierTVShowOnAir
-TryPutFrontierTVShowOnAir: @ 0x080EF3E0
+TryPutFrontierTVShowOnAir:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5266,10 +5266,10 @@ _080EF43E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080EF448: .4byte 0x03005AEC
+_080EF448: .4byte gSaveBlock1Ptr
 _080EF44C: .4byte 0x000027CC
-_080EF450: .4byte 0x03005E20
-_080EF454: .4byte 0x03005AF0
+_080EF450: .4byte sTaskWork10
+_080EF454: .4byte gSaveBlock2Ptr
 _080EF458: .4byte .LTryPutFrontierTVShowOnAir_JumpTable
 .LTryPutFrontierTVShowOnAir_JumpTable: @ jump table
 	.4byte .LTryPutFrontierTVShowOnAir_Case0_4_5_6_7_8_9_10_11_12 @ case 0
@@ -5396,15 +5396,15 @@ _080EF56A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EF574: .4byte 0x03005AEC
-_080EF578: .4byte 0x03005AF0
+_080EF574: .4byte gSaveBlock1Ptr
+_080EF578: .4byte gSaveBlock2Ptr
 _080EF57C: .4byte 0x00000CAA
 _080EF580: .4byte 0x00000CAC
 _080EF584: .4byte gGameLanguage
 	thumb_func_end TryPutFrontierTVShowOnAir
 
 	thumb_func_start TryPutSecretBaseSecretsOnAir
-TryPutSecretBaseSecretsOnAir: @ 0x080EF588
+TryPutSecretBaseSecretsOnAir:
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0x26
 	movs r1, #0
@@ -5490,10 +5490,10 @@ _080EF640:
 	movs r0, #1
 	b _080EF68E
 	.align 2, 0
-_080EF644: .4byte 0x03005AEC
+_080EF644: .4byte gSaveBlock1Ptr
 _080EF648: .4byte 0x000027CC
-_080EF64C: .4byte 0x03005E20
-_080EF650: .4byte 0x03005AF0
+_080EF64C: .4byte sTaskWork10
+_080EF650: .4byte gSaveBlock2Ptr
 _080EF654: .4byte 0x000040EC
 _080EF658: .4byte gStringVar1
 _080EF65C: .4byte 0x000040ED
@@ -5526,7 +5526,7 @@ _080EF698: .4byte 0x00001AA9
 	thumb_func_end TryPutSecretBaseSecretsOnAir
 
 	thumb_func_start ResolveNumberOneShow
-ResolveNumberOneShow: @ 0x080EF69C
+ResolveNumberOneShow:
 	push {r4, r5, r6, r7, lr}
 	movs r5, #0
 	ldr r6, _080EF6A8
@@ -5575,7 +5575,7 @@ _080EF6F4: .4byte sNumberOneVarsAndThresholds
 	thumb_func_end ResolveNumberOneShow
 
 	thumb_func_start TryPutNumberOneOnAir
-TryPutNumberOneOnAir: @ 0x080EF6F8
+TryPutNumberOneOnAir:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -5630,16 +5630,16 @@ _080EF764:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EF76C: .4byte 0x03005AEC
+_080EF76C: .4byte gSaveBlock1Ptr
 _080EF770: .4byte 0x000027CC
-_080EF774: .4byte 0x03005E20
-_080EF778: .4byte 0x03005AF0
+_080EF774: .4byte sTaskWork10
+_080EF778: .4byte gSaveBlock2Ptr
 _080EF77C: .4byte sNumberOneVarsAndThresholds
 _080EF780: .4byte gGameLanguage
 	thumb_func_end TryPutNumberOneOnAir
 
 	thumb_func_start IncrementDailySlotsUses
-IncrementDailySlotsUses: @ 0x080EF784
+IncrementDailySlotsUses:
 	push {r4, lr}
 	ldr r4, _080EF7A4
 	adds r0, r4, #0
@@ -5658,7 +5658,7 @@ _080EF7A4: .4byte 0x000040E6
 	thumb_func_end IncrementDailySlotsUses
 
 	thumb_func_start IncrementDailyRouletteUses
-IncrementDailyRouletteUses: @ 0x080EF7A8
+IncrementDailyRouletteUses:
 	push {r4, lr}
 	ldr r4, _080EF7C8
 	adds r0, r4, #0
@@ -5677,7 +5677,7 @@ _080EF7C8: .4byte 0x000040EB
 	thumb_func_end IncrementDailyRouletteUses
 
 	thumb_func_start IncrementDailyWildBattles
-IncrementDailyWildBattles: @ 0x080EF7CC
+IncrementDailyWildBattles:
 	push {r4, lr}
 	ldr r4, _080EF7EC
 	adds r0, r4, #0
@@ -5696,7 +5696,7 @@ _080EF7EC: .4byte 0x000040E7
 	thumb_func_end IncrementDailyWildBattles
 
 	thumb_func_start IncrementDailyBerryBlender
-IncrementDailyBerryBlender: @ 0x080EF7F0
+IncrementDailyBerryBlender:
 	push {r4, lr}
 	ldr r4, _080EF810
 	adds r0, r4, #0
@@ -5715,7 +5715,7 @@ _080EF810: .4byte 0x000040E8
 	thumb_func_end IncrementDailyBerryBlender
 
 	thumb_func_start IncrementDailyPlantedBerries
-IncrementDailyPlantedBerries: @ 0x080EF814
+IncrementDailyPlantedBerries:
 	push {r4, lr}
 	ldr r4, _080EF834
 	adds r0, r4, #0
@@ -5734,7 +5734,7 @@ _080EF834: .4byte 0x000040E9
 	thumb_func_end IncrementDailyPlantedBerries
 
 	thumb_func_start IncrementDailyPickedBerries
-IncrementDailyPickedBerries: @ 0x080EF838
+IncrementDailyPickedBerries:
 	push {r4, lr}
 	ldr r4, _080EF85C
 	adds r0, r4, #0
@@ -5756,7 +5756,7 @@ _080EF860: .4byte gSpecialVar_0x8006
 	thumb_func_end IncrementDailyPickedBerries
 
 	thumb_func_start IncrementDailyBattlePoints
-IncrementDailyBattlePoints: @ 0x080EF864
+IncrementDailyBattlePoints:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -5778,7 +5778,7 @@ _080EF888: .4byte 0x000040F1
 	thumb_func_end IncrementDailyBattlePoints
 
 	thumb_func_start TryPutRandomPokeNewsOnAir
-TryPutRandomPokeNewsOnAir: @ 0x080EF88C
+TryPutRandomPokeNewsOnAir:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080EF918
 	bl FlagGet
@@ -5846,16 +5846,16 @@ _080EF910:
 	bx r0
 	.align 2, 0
 _080EF918: .4byte 0x864
-_080EF91C: .4byte 0x03005AEC
+_080EF91C: .4byte gSaveBlock1Ptr
 _080EF920: .4byte 0x00002B50
-_080EF924: .4byte 0x03005E20
+_080EF924: .4byte sTaskWork10
 _080EF928: .4byte 0x0000028F
 _080EF92C: .4byte 0x00002B52
 _080EF930: .4byte 0x00002B51
 	thumb_func_end TryPutRandomPokeNewsOnAir
 
 	thumb_func_start GetFirstEmptyPokeNewsSlot
-GetFirstEmptyPokeNewsSlot: @ 0x080EF934
+GetFirstEmptyPokeNewsSlot:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0
@@ -5884,7 +5884,7 @@ _080EF95C:
 	thumb_func_end GetFirstEmptyPokeNewsSlot
 
 	thumb_func_start ClearPokemonNews
-ClearPokemonNews: @ 0x080EF960
+ClearPokemonNews:
 	push {r4, lr}
 	movs r4, #0
 _080EF964:
@@ -5902,7 +5902,7 @@ _080EF964:
 	thumb_func_end ClearPokemonNews
 
 	thumb_func_start ClearPokemonNewsI
-ClearPokemonNewsI: @ 0x080EF97C
+ClearPokemonNewsI:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	ldr r3, _080EF9AC
@@ -5927,14 +5927,14 @@ ClearPokemonNewsI: @ 0x080EF97C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EF9AC: .4byte 0x03005AEC
+_080EF9AC: .4byte gSaveBlock1Ptr
 _080EF9B0: .4byte 0x00002B50
 _080EF9B4: .4byte 0x00002B51
 _080EF9B8: .4byte 0x00002B52
 	thumb_func_end ClearPokemonNewsI
 
 	thumb_func_start CompactPokeNews
-CompactPokeNews: @ 0x080EF9BC
+CompactPokeNews:
 	push {r4, r5, r6, r7, lr}
 	movs r2, #0
 	ldr r6, _080EF9DC
@@ -5952,7 +5952,7 @@ _080EF9C2:
 	lsls r0, r5, #0x18
 	b _080EFA10
 	.align 2, 0
-_080EF9DC: .4byte 0x03005AEC
+_080EF9DC: .4byte gSaveBlock1Ptr
 _080EF9E0: .4byte 0x00002B50
 _080EF9E4:
 	ldr r3, [r6]
@@ -5991,7 +5991,7 @@ _080EFA16:
 	thumb_func_end CompactPokeNews
 
 	thumb_func_start FindAnyTVNewsOnTheAir
-FindAnyTVNewsOnTheAir: @ 0x080EFA24
+FindAnyTVNewsOnTheAir:
 	push {r4, lr}
 	movs r2, #0
 	ldr r0, _080EFA54
@@ -6017,7 +6017,7 @@ _080EFA2C:
 	adds r0, r2, #0
 	b _080EFA68
 	.align 2, 0
-_080EFA54: .4byte 0x03005AEC
+_080EFA54: .4byte gSaveBlock1Ptr
 _080EFA58: .4byte 0x00002B50
 _080EFA5C:
 	adds r0, r2, #1
@@ -6034,7 +6034,7 @@ _080EFA68:
 	thumb_func_end FindAnyTVNewsOnTheAir
 
 	thumb_func_start DoPokeNews
-DoPokeNews: @ 0x080EFA70
+DoPokeNews:
 	push {r4, r5, lr}
 	bl FindAnyTVNewsOnTheAir
 	lsls r0, r0, #0x18
@@ -6072,10 +6072,10 @@ _080EFA88:
 	subs r2, #1
 	b _080EFAD4
 	.align 2, 0
-_080EFAB8: .4byte 0x03005AEC
+_080EFAB8: .4byte gSaveBlock1Ptr
 _080EFABC: .4byte 0x00002B52
 _080EFAC0: .4byte 0x00002B51
-_080EFAC4: .4byte 0x03005A50
+_080EFAC4: .4byte gLocalTime
 _080EFAC8: .4byte gTVPokeNewsTextGroupOngoing
 _080EFACC:
 	ldr r1, _080EFAE4
@@ -6132,7 +6132,7 @@ _080EFB38: .4byte gSpecialVar_Result
 	thumb_func_end DoPokeNews
 
 	thumb_func_start GetPriceReduction
-GetPriceReduction: @ 0x080EFB3C
+GetPriceReduction:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -6166,7 +6166,7 @@ _080EFB50:
 	bne _080EFB48
 	b _080EFB8E
 	.align 2, 0
-_080EFB78: .4byte 0x03005AEC
+_080EFB78: .4byte gSaveBlock1Ptr
 _080EFB7C: .4byte 0x00002B50
 _080EFB80: .4byte 0x00002B51
 _080EFB84:
@@ -6185,7 +6185,7 @@ _080EFB90:
 	thumb_func_end GetPriceReduction
 
 	thumb_func_start IsPriceDiscounted
-IsPriceDiscounted: @ 0x080EFB98
+IsPriceDiscounted:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -6210,7 +6210,7 @@ _080EFBAA:
 	beq _080EFBA6
 	b _080EFBD8
 	.align 2, 0
-_080EFBC4: .4byte 0x03005AEC
+_080EFBC4: .4byte gSaveBlock1Ptr
 _080EFBC8: .4byte gSpecialVar_LastTalked
 _080EFBCC:
 	ldr r0, _080EFBE0
@@ -6225,12 +6225,12 @@ _080EFBDA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080EFBE0: .4byte 0x03005AEC
+_080EFBE0: .4byte gSaveBlock1Ptr
 _080EFBE4: .4byte 0x0000150D
 	thumb_func_end IsPriceDiscounted
 
 	thumb_func_start IsAddingPokeNewsDisallowed
-IsAddingPokeNewsDisallowed: @ 0x080EFBE8
+IsAddingPokeNewsDisallowed:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -6262,12 +6262,12 @@ _080EFC16:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080EFC1C: .4byte 0x03005AEC
+_080EFC1C: .4byte gSaveBlock1Ptr
 _080EFC20: .4byte 0x00002B50
 	thumb_func_end IsAddingPokeNewsDisallowed
 
 	thumb_func_start UpdatePokeNewsCountdown
-UpdatePokeNewsCountdown: @ 0x080EFC24
+UpdatePokeNewsCountdown:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6296,7 +6296,7 @@ _080EFC34:
 	bl ClearPokemonNewsI
 	b _080EFC9A
 	.align 2, 0
-_080EFC5C: .4byte 0x03005AEC
+_080EFC5C: .4byte gSaveBlock1Ptr
 _080EFC60: .4byte 0x00002B50
 _080EFC64: .4byte 0x00002B52
 _080EFC68:
@@ -6344,7 +6344,7 @@ _080EFCBC: .4byte 0x00002B52
 	thumb_func_end UpdatePokeNewsCountdown
 
 	thumb_func_start CopyContestRankToStringVar
-CopyContestRankToStringVar: @ 0x080EFCC0
+CopyContestRankToStringVar:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -6417,7 +6417,7 @@ _080EFD50: .4byte gStdStrings
 	thumb_func_end CopyContestRankToStringVar
 
 	thumb_func_start CopyContestCategoryToStringVar
-CopyContestCategoryToStringVar: @ 0x080EFD54
+CopyContestCategoryToStringVar:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -6503,7 +6503,7 @@ _080EFE0C: .4byte gStdStrings
 	thumb_func_end CopyContestCategoryToStringVar
 
 	thumb_func_start SetContestCategoryStringVarForInterview
-SetContestCategoryStringVarForInterview: @ 0x080EFE10
+SetContestCategoryStringVarForInterview:
 	push {lr}
 	ldr r2, _080EFE38
 	ldr r0, _080EFE3C
@@ -6523,13 +6523,13 @@ SetContestCategoryStringVarForInterview: @ 0x080EFE10
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EFE38: .4byte 0x03005AEC
+_080EFE38: .4byte gSaveBlock1Ptr
 _080EFE3C: .4byte gSpecialVar_0x8004
 _080EFE40: .4byte 0x000027CC
 	thumb_func_end SetContestCategoryStringVarForInterview
 
 	thumb_func_start TV_PrintIntToStringVar
-TV_PrintIntToStringVar: @ 0x080EFE44
+TV_PrintIntToStringVar:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -6555,7 +6555,7 @@ _080EFE70: .4byte gTVStringVarPtrs
 	thumb_func_end TV_PrintIntToStringVar
 
 	thumb_func_start CountDigits
-CountDigits: @ 0x080EFE74
+CountDigits:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0xa
@@ -6638,7 +6638,7 @@ _080EFF0A:
 	thumb_func_end CountDigits
 
 	thumb_func_start SmartShopper_BufferPurchaseTotal
-SmartShopper_BufferPurchaseTotal: @ 0x080EFF10
+SmartShopper_BufferPurchaseTotal:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6691,7 +6691,7 @@ _080EFF64:
 	thumb_func_end SmartShopper_BufferPurchaseTotal
 
 	thumb_func_start HasMixableShowAlreadyBeenSpawnedWithPlayerID
-HasMixableShowAlreadyBeenSpawnedWithPlayerID: @ 0x080EFF70
+HasMixableShowAlreadyBeenSpawnedWithPlayerID:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6748,7 +6748,7 @@ _080EFFDC:
 	movs r0, #1
 	b _080EFFF4
 	.align 2, 0
-_080EFFE0: .4byte 0x03005AEC
+_080EFFE0: .4byte gSaveBlock1Ptr
 _080EFFE4: .4byte 0x000027CC
 _080EFFE8:
 	adds r0, r6, #1
@@ -6769,7 +6769,7 @@ _080EFFF4:
 	thumb_func_end HasMixableShowAlreadyBeenSpawnedWithPlayerID
 
 	thumb_func_start TV_SortPurchasesByQuantity
-TV_SortPurchasesByQuantity: @ 0x080F0004
+TV_SortPurchasesByQuantity:
 	push {r4, r5, r6, r7, lr}
 	movs r2, #0
 _080F0008:
@@ -6816,7 +6816,7 @@ _080F0050: .4byte gMartPurchaseHistory
 	thumb_func_end TV_SortPurchasesByQuantity
 
 	thumb_func_start FindActiveBroadcastByShowType_SetScriptResult
-FindActiveBroadcastByShowType_SetScriptResult: @ 0x080F0054
+FindActiveBroadcastByShowType_SetScriptResult:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -6842,7 +6842,7 @@ _080F0060:
 	strh r2, [r0]
 	b _080F00B6
 	.align 2, 0
-_080F0084: .4byte 0x03005AEC
+_080F0084: .4byte gSaveBlock1Ptr
 _080F0088: .4byte 0x000027CC
 _080F008C: .4byte 0x000027CD
 _080F0090: .4byte gSpecialVar_Result
@@ -6868,7 +6868,7 @@ _080F00B6:
 	thumb_func_end FindActiveBroadcastByShowType_SetScriptResult
 
 	thumb_func_start InterviewBefore
-InterviewBefore: @ 0x080F00BC
+InterviewBefore:
 	push {lr}
 	ldr r1, _080F00D8
 	movs r0, #0
@@ -6935,7 +6935,7 @@ _080F00E0: .4byte .LInterviewBefore_JumpTable
 	thumb_func_end InterviewBefore
 
 	thumb_func_start InterviewBefore_FanClubLetter
-InterviewBefore_FanClubLetter: @ 0x080F0150
+InterviewBefore_FanClubLetter:
 	push {r4, lr}
 	movs r0, #1
 	bl FindActiveBroadcastByShowType_SetScriptResult
@@ -6983,13 +6983,13 @@ _080F01AC: .4byte gSpecialVar_Result
 _080F01B0: .4byte gStringVar1
 _080F01B4: .4byte gPlayerParty
 _080F01B8: .4byte gSpeciesNames
-_080F01BC: .4byte 0x03005AEC
-_080F01C0: .4byte 0x03005E20
+_080F01BC: .4byte gSaveBlock1Ptr
+_080F01C0: .4byte sTaskWork10
 _080F01C4: .4byte 0x000027D0
 	thumb_func_end InterviewBefore_FanClubLetter
 
 	thumb_func_start InterviewBefore_RecentHappenings
-InterviewBefore_RecentHappenings: @ 0x080F01C8
+InterviewBefore_RecentHappenings:
 	push {lr}
 	movs r0, #2
 	bl FindActiveBroadcastByShowType_SetScriptResult
@@ -7015,13 +7015,13 @@ _080F01F4:
 	bx r0
 	.align 2, 0
 _080F01F8: .4byte gSpecialVar_Result
-_080F01FC: .4byte 0x03005AEC
-_080F0200: .4byte 0x03005E20
+_080F01FC: .4byte gSaveBlock1Ptr
+_080F0200: .4byte sTaskWork10
 _080F0204: .4byte 0x000027D0
 	thumb_func_end InterviewBefore_RecentHappenings
 
 	thumb_func_start InterviewBefore_PkmnFanClubOpinions
-InterviewBefore_PkmnFanClubOpinions: @ 0x080F0208
+InterviewBefore_PkmnFanClubOpinions:
 	push {r4, r5, r6, lr}
 	movs r0, #3
 	bl FindActiveBroadcastByShowType_SetScriptResult
@@ -7081,13 +7081,13 @@ _080F0284: .4byte gStringVar1
 _080F0288: .4byte gPlayerParty
 _080F028C: .4byte gSpeciesNames
 _080F0290: .4byte gStringVar2
-_080F0294: .4byte 0x03005AEC
-_080F0298: .4byte 0x03005E20
+_080F0294: .4byte gSaveBlock1Ptr
+_080F0298: .4byte sTaskWork10
 _080F029C: .4byte 0x000027E8
 	thumb_func_end InterviewBefore_PkmnFanClubOpinions
 
 	thumb_func_start InterviewBefore_Dummy
-InterviewBefore_Dummy: @ 0x080F02A0
+InterviewBefore_Dummy:
 	ldr r1, _080F02A8
 	movs r0, #1
 	strh r0, [r1]
@@ -7097,7 +7097,7 @@ _080F02A8: .4byte gSpecialVar_Result
 	thumb_func_end InterviewBefore_Dummy
 
 	thumb_func_start InterviewBefore_NameRater
-InterviewBefore_NameRater: @ 0x080F02AC
+InterviewBefore_NameRater:
 	push {lr}
 	movs r0, #5
 	bl FindActiveBroadcastByShowType_SetScriptResult
@@ -7106,7 +7106,7 @@ InterviewBefore_NameRater: @ 0x080F02AC
 	thumb_func_end InterviewBefore_NameRater
 
 	thumb_func_start InterviewBefore_BravoTrainerPkmnProfile
-InterviewBefore_BravoTrainerPkmnProfile: @ 0x080F02B8
+InterviewBefore_BravoTrainerPkmnProfile:
 	push {lr}
 	movs r0, #6
 	bl FindActiveBroadcastByShowType_SetScriptResult
@@ -7132,13 +7132,13 @@ _080F02E4:
 	bx r0
 	.align 2, 0
 _080F02E8: .4byte gSpecialVar_Result
-_080F02EC: .4byte 0x03005AEC
-_080F02F0: .4byte 0x03005E20
+_080F02EC: .4byte gSaveBlock1Ptr
+_080F02F0: .4byte sTaskWork10
 _080F02F4: .4byte 0x000027D0
 	thumb_func_end InterviewBefore_BravoTrainerPkmnProfile
 
 	thumb_func_start InterviewBefore_ContestLiveUpdates
-InterviewBefore_ContestLiveUpdates: @ 0x080F02F8
+InterviewBefore_ContestLiveUpdates:
 	push {lr}
 	movs r0, #8
 	bl FindActiveBroadcastByShowType_SetScriptResult
@@ -7147,7 +7147,7 @@ InterviewBefore_ContestLiveUpdates: @ 0x080F02F8
 	thumb_func_end InterviewBefore_ContestLiveUpdates
 
 	thumb_func_start InterviewBefore_3CheersForPokeblocks
-InterviewBefore_3CheersForPokeblocks: @ 0x080F0304
+InterviewBefore_3CheersForPokeblocks:
 	push {lr}
 	movs r0, #9
 	bl FindActiveBroadcastByShowType_SetScriptResult
@@ -7156,7 +7156,7 @@ InterviewBefore_3CheersForPokeblocks: @ 0x080F0304
 	thumb_func_end InterviewBefore_3CheersForPokeblocks
 
 	thumb_func_start InterviewBefore_BravoTrainerBTProfile
-InterviewBefore_BravoTrainerBTProfile: @ 0x080F0310
+InterviewBefore_BravoTrainerBTProfile:
 	push {lr}
 	movs r0, #7
 	bl FindActiveBroadcastByShowType_SetScriptResult
@@ -7182,13 +7182,13 @@ _080F033C:
 	bx r0
 	.align 2, 0
 _080F0340: .4byte gSpecialVar_Result
-_080F0344: .4byte 0x03005AEC
-_080F0348: .4byte 0x03005E20
+_080F0344: .4byte gSaveBlock1Ptr
+_080F0348: .4byte sTaskWork10
 _080F034C: .4byte 0x000027E4
 	thumb_func_end InterviewBefore_BravoTrainerBTProfile
 
 	thumb_func_start InterviewBefore_FanClubSpecial
-InterviewBefore_FanClubSpecial: @ 0x080F0350
+InterviewBefore_FanClubSpecial:
 	push {lr}
 	movs r0, #0xb
 	bl FindActiveBroadcastByShowType_SetScriptResult
@@ -7214,13 +7214,13 @@ _080F037C:
 	bx r0
 	.align 2, 0
 _080F0380: .4byte gSpecialVar_Result
-_080F0384: .4byte 0x03005AEC
-_080F0388: .4byte 0x03005E20
+_080F0384: .4byte gSaveBlock1Ptr
+_080F0388: .4byte sTaskWork10
 _080F038C: .4byte 0x000027E0
 	thumb_func_end InterviewBefore_FanClubSpecial
 
 	thumb_func_start IsPartyMonNicknamed
-IsPartyMonNicknamed: @ 0x080F0390
+IsPartyMonNicknamed:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7263,7 +7263,7 @@ _080F03DE:
 	thumb_func_end IsPartyMonNicknamed
 
 	thumb_func_start IsLeadMonNicknamedOrNotEnglish
-IsLeadMonNicknamedOrNotEnglish: @ 0x080F03E4
+IsLeadMonNicknamedOrNotEnglish:
 	push {lr}
 	bl GetLeadMonIndex
 	lsls r0, r0, #0x18
@@ -7277,7 +7277,7 @@ IsLeadMonNicknamedOrNotEnglish: @ 0x080F03E4
 	thumb_func_end IsLeadMonNicknamedOrNotEnglish
 
 	thumb_func_start DeleteTVShowInArrayByIdx
-DeleteTVShowInArrayByIdx: @ 0x080F03FC
+DeleteTVShowInArrayByIdx:
 	push {lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -7304,7 +7304,7 @@ _080F0416:
 	thumb_func_end DeleteTVShowInArrayByIdx
 
 	thumb_func_start CompactTVShowArray
-CompactTVShowArray: @ 0x080F0428
+CompactTVShowArray:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -7402,7 +7402,7 @@ _080F04C4:
 	thumb_func_end CompactTVShowArray
 
 	thumb_func_start TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName
-TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName: @ 0x080F04D4
+TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -7434,7 +7434,7 @@ _080F0510: .4byte gSpeciesNames
 	thumb_func_end TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName
 
 	thumb_func_start TV_GetSomeOtherSpeciesAlreadySeenByPlayer
-TV_GetSomeOtherSpeciesAlreadySeenByPlayer: @ 0x080F0514
+TV_GetSomeOtherSpeciesAlreadySeenByPlayer:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -7488,7 +7488,7 @@ _080F056E:
 	thumb_func_end TV_GetSomeOtherSpeciesAlreadySeenByPlayer
 
 	thumb_func_start Script_FindFirstEmptyNormalTVShowSlot
-Script_FindFirstEmptyNormalTVShowSlot: @ 0x080F0578
+Script_FindFirstEmptyNormalTVShowSlot:
 	push {lr}
 	ldr r0, _080F05A8
 	ldr r0, [r0]
@@ -7512,9 +7512,9 @@ Script_FindFirstEmptyNormalTVShowSlot: @ 0x080F0578
 	movs r0, #1
 	b _080F05C0
 	.align 2, 0
-_080F05A8: .4byte 0x03005AEC
+_080F05A8: .4byte gSaveBlock1Ptr
 _080F05AC: .4byte 0x000027CC
-_080F05B0: .4byte 0x03005E20
+_080F05B0: .4byte sTaskWork10
 _080F05B4: .4byte gSpecialVar_0x8006
 _080F05B8: .4byte gSpecialVar_Result
 _080F05BC:
@@ -7529,7 +7529,7 @@ _080F05C8: .4byte gSpecialVar_Result
 	thumb_func_end Script_FindFirstEmptyNormalTVShowSlot
 
 	thumb_func_start FindEmptyTVSlotWithinFirstFiveShowsOfArray
-FindEmptyTVSlotWithinFirstFiveShowsOfArray: @ 0x080F05CC
+FindEmptyTVSlotWithinFirstFiveShowsOfArray:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0
@@ -7558,7 +7558,7 @@ _080F05F4:
 	thumb_func_end FindEmptyTVSlotWithinFirstFiveShowsOfArray
 
 	thumb_func_start FindEmptyTVSlotBeyondFirstFiveShowsOfArray
-FindEmptyTVSlotBeyondFirstFiveShowsOfArray: @ 0x080F05F8
+FindEmptyTVSlotBeyondFirstFiveShowsOfArray:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #5
@@ -7589,7 +7589,7 @@ _080F0624:
 	thumb_func_end FindEmptyTVSlotBeyondFirstFiveShowsOfArray
 
 	thumb_func_start TV_BernoulliTrial
-TV_BernoulliTrial: @ 0x080F0628
+TV_BernoulliTrial:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -7610,7 +7610,7 @@ _080F0642:
 	thumb_func_end TV_BernoulliTrial
 
 	thumb_func_start TV_FanClubLetter_RandomWordToStringVar3
-TV_FanClubLetter_RandomWordToStringVar3: @ 0x080F0648
+TV_FanClubLetter_RandomWordToStringVar3:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	bl Random
@@ -7652,7 +7652,7 @@ _080F0690: .4byte gStringVar3
 	thumb_func_end TV_FanClubLetter_RandomWordToStringVar3
 
 	thumb_func_start TV_GetNicknameSumMod8
-TV_GetNicknameSumMod8: @ 0x080F0694
+TV_GetNicknameSumMod8:
 	push {lr}
 	adds r2, r0, #0
 	movs r3, #0
@@ -7686,7 +7686,7 @@ _080F06C0:
 	thumb_func_end TV_GetNicknameSumMod8
 
 	thumb_func_start TV_GetNicknameSubstring
-TV_GetNicknameSubstring: @ 0x080F06CC
+TV_GetNicknameSubstring:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7873,7 +7873,7 @@ _080F081C: .4byte gTVStringVarPtrs
 	thumb_func_end TV_GetNicknameSubstring
 
 	thumb_func_start TV_IsScriptShowKindAlreadyInQueue
-TV_IsScriptShowKindAlreadyInQueue: @ 0x080F0820
+TV_IsScriptShowKindAlreadyInQueue:
 	push {r4, lr}
 	movs r1, #0
 	ldr r0, _080F0844
@@ -7893,7 +7893,7 @@ _080F082E:
 	movs r0, #1
 	b _080F085C
 	.align 2, 0
-_080F0844: .4byte 0x03005AEC
+_080F0844: .4byte gSaveBlock1Ptr
 _080F0848: .4byte gSpecialVar_0x8004
 _080F084C: .4byte 0x000027CC
 _080F0850:
@@ -7911,7 +7911,7 @@ _080F085C:
 	thumb_func_end TV_IsScriptShowKindAlreadyInQueue
 
 	thumb_func_start TV_PutNameRaterShowOnTheAirIfNicknameChanged
-TV_PutNameRaterShowOnTheAirIfNicknameChanged: @ 0x080F0864
+TV_PutNameRaterShowOnTheAirIfNicknameChanged:
 	push {r4, lr}
 	ldr r0, _080F0890
 	ldrh r1, [r0]
@@ -7945,7 +7945,7 @@ _080F08A2:
 	thumb_func_end TV_PutNameRaterShowOnTheAirIfNicknameChanged
 
 	thumb_func_start ChangePokemonNickname
-ChangePokemonNickname: @ 0x080F08A8
+ChangePokemonNickname:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -8032,7 +8032,7 @@ _080F0960: .4byte ChangePokemonNickname_CB
 	thumb_func_end ChangePokemonNickname
 
 	thumb_func_start ChangePokemonNickname_CB
-ChangePokemonNickname_CB: @ 0x080F0964
+ChangePokemonNickname_CB:
 	push {lr}
 	ldr r0, _080F0984
 	ldrh r1, [r0]
@@ -8053,7 +8053,7 @@ _080F098C: .4byte gStringVar2
 	thumb_func_end ChangePokemonNickname_CB
 
 	thumb_func_start ChangeBoxPokemonNickname
-ChangeBoxPokemonNickname: @ 0x080F0990
+ChangeBoxPokemonNickname:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -8112,7 +8112,7 @@ _080F0A10: .4byte ChangeBoxPokemonNickname_CB
 	thumb_func_end ChangeBoxPokemonNickname
 
 	thumb_func_start ChangeBoxPokemonNickname_CB
-ChangeBoxPokemonNickname_CB: @ 0x080F0A14
+ChangeBoxPokemonNickname_CB:
 	push {lr}
 	ldr r0, _080F0A2C
 	ldrb r0, [r0]
@@ -8130,7 +8130,7 @@ _080F0A34: .4byte gStringVar2
 	thumb_func_end ChangeBoxPokemonNickname_CB
 
 	thumb_func_start TV_CopyNicknameToStringVar1AndEnsureTerminated
-TV_CopyNicknameToStringVar1AndEnsureTerminated: @ 0x080F0A38
+TV_CopyNicknameToStringVar1AndEnsureTerminated:
 	push {r4, lr}
 	ldr r0, _080F0A5C
 	ldrh r1, [r0]
@@ -8154,7 +8154,7 @@ _080F0A64: .4byte gStringVar1
 	thumb_func_end TV_CopyNicknameToStringVar1AndEnsureTerminated
 
 	thumb_func_start TV_CheckMonOTIDEqualsPlayerID
-TV_CheckMonOTIDEqualsPlayerID: @ 0x080F0A68
+TV_CheckMonOTIDEqualsPlayerID:
 	push {r4, lr}
 	bl GetPlayerIDAsU32
 	adds r4, r0, #0
@@ -8189,7 +8189,7 @@ _080F0AA8: .4byte gSpecialVar_Result
 	thumb_func_end TV_CheckMonOTIDEqualsPlayerID
 
 	thumb_func_start GetTVChannelByShowType
-GetTVChannelByShowType: @ 0x080F0AAC
+GetTVChannelByShowType:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -8230,7 +8230,7 @@ _080F0AE8:
 	thumb_func_end GetTVChannelByShowType
 
 	thumb_func_start GetPlayerIDAsU32
-GetPlayerIDAsU32: @ 0x080F0AEC
+GetPlayerIDAsU32:
 	ldr r0, _080F0B08
 	ldr r2, [r0]
 	ldrb r0, [r2, #0xd]
@@ -8245,11 +8245,11 @@ GetPlayerIDAsU32: @ 0x080F0AEC
 	orrs r0, r1
 	bx lr
 	.align 2, 0
-_080F0B08: .4byte 0x03005AF0
+_080F0B08: .4byte gSaveBlock2Ptr
 	thumb_func_end GetPlayerIDAsU32
 
 	thumb_func_start CheckForBigMovieOrEmergencyNewsOnTV
-CheckForBigMovieOrEmergencyNewsOnTV: @ 0x080F0B0C
+CheckForBigMovieOrEmergencyNewsOnTV:
 	push {lr}
 	ldr r0, _080F0B30
 	ldr r1, [r0]
@@ -8270,8 +8270,8 @@ _080F0B2C:
 	movs r0, #0
 	b _080F0B6A
 	.align 2, 0
-_080F0B30: .4byte 0x03005AEC
-_080F0B34: .4byte 0x03005AF0
+_080F0B30: .4byte gSaveBlock1Ptr
+_080F0B34: .4byte gSaveBlock2Ptr
 _080F0B38:
 	movs r0, #5
 	ldrsb r0, [r1, r0]
@@ -8305,7 +8305,7 @@ _080F0B6A:
 	thumb_func_end CheckForBigMovieOrEmergencyNewsOnTV
 
 	thumb_func_start GetMomOrDadStringForTVMessage
-GetMomOrDadStringForTVMessage: @ 0x080F0B70
+GetMomOrDadStringForTVMessage:
 	push {r4, lr}
 	ldr r0, _080F0BA4
 	ldr r1, [r0]
@@ -8330,8 +8330,8 @@ GetMomOrDadStringForTVMessage: @ 0x080F0B70
 	bl VarSet
 	b _080F0BD0
 	.align 2, 0
-_080F0BA4: .4byte 0x03005AEC
-_080F0BA8: .4byte 0x03005AF0
+_080F0BA4: .4byte gSaveBlock1Ptr
+_080F0BA8: .4byte gSaveBlock2Ptr
 _080F0BAC: .4byte gStringVar1
 _080F0BB0: .4byte gText_TVParentMom
 _080F0BB4: .4byte 0x4003
@@ -8426,7 +8426,7 @@ _080F0C80: .4byte gText_TVParentDad
 	thumb_func_end GetMomOrDadStringForTVMessage
 
 	thumb_func_start HideBattleTowerReporter
-HideBattleTowerReporter: @ 0x080F0C84
+HideBattleTowerReporter:
 	push {lr}
 	ldr r0, _080F0CA8
 	movs r1, #0
@@ -8443,12 +8443,12 @@ HideBattleTowerReporter: @ 0x080F0C84
 	bx r0
 	.align 2, 0
 _080F0CA8: .4byte 0x000040BC
-_080F0CAC: .4byte 0x03005AEC
+_080F0CAC: .4byte gSaveBlock1Ptr
 _080F0CB0: .4byte 0x396
 	thumb_func_end HideBattleTowerReporter
 
 	thumb_func_start ReceiveTvShowsData
-ReceiveTvShowsData: @ 0x080F0CB4
+ReceiveTvShowsData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8561,7 +8561,7 @@ _080F0D70:
 	bl SetMixedTVShows
 	b _080F0DF6
 	.align 2, 0
-_080F0D90: .4byte 0x03005AEC
+_080F0D90: .4byte gSaveBlock1Ptr
 _080F0D94: .4byte 0x000027CC
 _080F0D98: .4byte 0x00000A8C
 _080F0D9C:
@@ -8574,7 +8574,7 @@ _080F0D9C:
 	adds r2, r5, r3
 	b _080F0DC2
 	.align 2, 0
-_080F0DAC: .4byte 0x03005AEC
+_080F0DAC: .4byte gSaveBlock1Ptr
 _080F0DB0: .4byte 0x000027CC
 _080F0DB4:
 	movs r0, #0xe1
@@ -8591,7 +8591,7 @@ _080F0DC2:
 	bl SetMixedTVShows
 	b _080F0DF6
 	.align 2, 0
-_080F0DD0: .4byte 0x03005AEC
+_080F0DD0: .4byte gSaveBlock1Ptr
 _080F0DD4: .4byte 0x000027CC
 _080F0DD8: .4byte 0x00000A8C
 _080F0DDC:
@@ -8630,12 +8630,12 @@ _080F0E1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F0E2C: .4byte 0x03005AEC
+_080F0E2C: .4byte gSaveBlock1Ptr
 _080F0E30: .4byte 0x000027CC
 	thumb_func_end ReceiveTvShowsData
 
 	thumb_func_start SetMixedTVShows
-SetMixedTVShows: @ 0x080F0E34
+SetMixedTVShows:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8784,7 +8784,7 @@ _080F0F4C:
 	b _080F0E60
 	.align 2, 0
 _080F0F5C: .4byte sTvWork1
-_080F0F60: .4byte 0x03005E20
+_080F0F60: .4byte sTaskWork10
 _080F0F64: .4byte sTvWork3
 _080F0F68:
 	add sp, #0x20
@@ -8798,7 +8798,7 @@ _080F0F68:
 	thumb_func_end SetMixedTVShows
 
 	thumb_func_start TryMixTVShow
-TryMixTVShow: @ 0x080F0F78
+TryMixTVShow:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r2, r2, #0x18
@@ -8852,7 +8852,7 @@ _080F0FBE:
 	bl TryMixNormalTVShow
 	b _080F1032
 	.align 2, 0
-_080F0FE4: .4byte 0x03005E20
+_080F0FE4: .4byte sTaskWork10
 _080F0FE8:
 	ldr r0, _080F100C
 	movs r1, #0
@@ -8872,7 +8872,7 @@ _080F0FE8:
 	bl TryMixRecordMixTVShow
 	b _080F1032
 	.align 2, 0
-_080F100C: .4byte 0x03005E20
+_080F100C: .4byte sTaskWork10
 _080F1010:
 	ldr r0, _080F1040
 	movs r1, #0
@@ -8899,7 +8899,7 @@ _080F1036:
 	movs r0, #0
 	b _080F1050
 	.align 2, 0
-_080F1040: .4byte 0x03005E20
+_080F1040: .4byte sTaskWork10
 _080F1044:
 	ldr r0, _080F1058
 	ldrb r1, [r0]
@@ -8916,7 +8916,7 @@ _080F1058: .4byte sTvWork3
 	thumb_func_end TryMixTVShow
 
 	thumb_func_start TryMixNormalTVShow
-TryMixNormalTVShow: @ 0x080F105C
+TryMixNormalTVShow:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -8973,7 +8973,7 @@ _080F10BC:
 	thumb_func_end TryMixNormalTVShow
 
 	thumb_func_start TryMixRecordMixTVShow
-TryMixRecordMixTVShow: @ 0x080F10C4
+TryMixRecordMixTVShow:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -9044,7 +9044,7 @@ _080F113C:
 	thumb_func_end TryMixRecordMixTVShow
 
 	thumb_func_start TryMixOutbreakTVShow
-TryMixOutbreakTVShow: @ 0x080F1144
+TryMixOutbreakTVShow:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -9101,7 +9101,7 @@ _080F11A6:
 	thumb_func_end TryMixOutbreakTVShow
 
 	thumb_func_start FindInactiveShowInArray
-FindInactiveShowInArray: @ 0x080F11AC
+FindInactiveShowInArray:
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -9136,7 +9136,7 @@ _080F11E0:
 	thumb_func_end FindInactiveShowInArray
 
 	thumb_func_start DeactivateShowsWithUnseenSpecies
-DeactivateShowsWithUnseenSpecies: @ 0x080F11E4
+DeactivateShowsWithUnseenSpecies:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -9166,7 +9166,7 @@ _080F120E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F1218: .4byte 0x03005AEC
+_080F1218: .4byte gSaveBlock1Ptr
 _080F121C: .4byte 0x000027CC
 _080F1220: .4byte .LDeactivateShowsWithUnseenSpecies_JumpTable1
 .LDeactivateShowsWithUnseenSpecies_JumpTable1: @ jump table
@@ -9543,7 +9543,7 @@ _080F1520: .4byte .LDeactivateShowsWithUnseenSpecies_JumpTable2
 	bl DeactivateShowIfNotSeenSpecies
 	b .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41
 	.align 2, 0
-_080F1574: .4byte 0x03005AEC
+_080F1574: .4byte gSaveBlock1Ptr
 _080F1578: .4byte 0x000027CC
 _080F157C:
 	ldr r2, _080F15AC
@@ -9568,7 +9568,7 @@ _080F157C:
 	bl DeactivateShowIfNotSeenSpecies
 	b .LDeactivateShowsWithUnseenSpecies_Case0_2_3_9_11_12_22_26_27_28_29_32_34_35_37_38_39_41
 	.align 2, 0
-_080F15AC: .4byte 0x03005AEC
+_080F15AC: .4byte gSaveBlock1Ptr
 _080F15B0: .4byte 0x000027CC
 .LDeactivateShowsWithUnseenSpecies_Case13_14_15_16_17_18_19_20_40:
 	mov r2, sb
@@ -9595,7 +9595,7 @@ _080F15CE:
 	thumb_func_end DeactivateShowsWithUnseenSpecies
 
 	thumb_func_start SetTvShowInactive
-SetTvShowInactive: @ 0x080F15DC
+SetTvShowInactive:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _080F15F8
@@ -9610,12 +9610,12 @@ SetTvShowInactive: @ 0x080F15DC
 	strb r0, [r2]
 	bx lr
 	.align 2, 0
-_080F15F8: .4byte 0x03005AEC
+_080F15F8: .4byte gSaveBlock1Ptr
 _080F15FC: .4byte 0x000027CD
 	thumb_func_end SetTvShowInactive
 
 	thumb_func_start DeactivateShowIfNotSeenSpecies
-DeactivateShowIfNotSeenSpecies: @ 0x080F1600
+DeactivateShowIfNotSeenSpecies:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -9644,12 +9644,12 @@ _080F1632:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F1638: .4byte 0x03005AEC
+_080F1638: .4byte gSaveBlock1Ptr
 _080F163C: .4byte 0x000027CD
 	thumb_func_end DeactivateShowIfNotSeenSpecies
 
 	thumb_func_start DeactivateGameCompleteShowsIfNotUnlocked
-DeactivateGameCompleteShowsIfNotUnlocked: @ 0x080F1640
+DeactivateGameCompleteShowsIfNotUnlocked:
 	push {r4, r5, r6, lr}
 	ldr r0, _080F1684
 	bl FlagGet
@@ -9690,12 +9690,12 @@ _080F167E:
 	.align 2, 0
 _080F1684: .4byte 0x864
 _080F1688: .4byte 0x000027CD
-_080F168C: .4byte 0x03005AEC
+_080F168C: .4byte gSaveBlock1Ptr
 _080F1690: .4byte 0x000027CC
 	thumb_func_end DeactivateGameCompleteShowsIfNotUnlocked
 
 	thumb_func_start DeactivateAllNormalTVShows
-DeactivateAllNormalTVShows: @ 0x080F1694
+DeactivateAllNormalTVShows:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r6, _080F16D4
@@ -9729,13 +9729,13 @@ _080F16C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F16D4: .4byte 0x03005AEC
+_080F16D4: .4byte gSaveBlock1Ptr
 _080F16D8: .4byte 0x000027CC
 _080F16DC: .4byte 0x000027CD
 	thumb_func_end DeactivateAllNormalTVShows
 
 	thumb_func_start DeleteExcessMixedShows
-DeleteExcessMixedShows: @ 0x080F16E0
+DeleteExcessMixedShows:
 	push {r4, r5, lr}
 	movs r3, #0
 	movs r2, #5
@@ -9796,12 +9796,12 @@ _080F174A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F1750: .4byte 0x03005AEC
+_080F1750: .4byte gSaveBlock1Ptr
 _080F1754: .4byte 0x000027CC
 	thumb_func_end DeleteExcessMixedShows
 
 	thumb_func_start ReceivePokeNewsData
-ReceivePokeNewsData: @ 0x080F1758
+ReceivePokeNewsData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9856,7 +9856,7 @@ _080F17A8:
 	bl SetMixedPokeNews
 	b _080F181A
 	.align 2, 0
-_080F17C4: .4byte 0x03005AEC
+_080F17C4: .4byte gSaveBlock1Ptr
 _080F17C8: .4byte 0x00002B50
 _080F17CC:
 	ldr r0, _080F17DC
@@ -9867,7 +9867,7 @@ _080F17CC:
 	adds r2, #0x80
 	b _080F17F0
 	.align 2, 0
-_080F17DC: .4byte 0x03005AEC
+_080F17DC: .4byte gSaveBlock1Ptr
 _080F17E0: .4byte 0x00002B50
 _080F17E4:
 	adds r1, r5, #0
@@ -9883,7 +9883,7 @@ _080F17F0:
 	bl SetMixedPokeNews
 	b _080F181A
 	.align 2, 0
-_080F17FC: .4byte 0x03005AEC
+_080F17FC: .4byte gSaveBlock1Ptr
 _080F1800: .4byte 0x00002B50
 _080F1804:
 	adds r1, r5, #0
@@ -9908,12 +9908,12 @@ _080F1828:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F1834: .4byte 0x03005AEC
+_080F1834: .4byte gSaveBlock1Ptr
 _080F1838: .4byte 0x00002B50
 	thumb_func_end ReceivePokeNewsData
 
 	thumb_func_start SetMixedPokeNews
-SetMixedPokeNews: @ 0x080F183C
+SetMixedPokeNews:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10034,11 +10034,11 @@ _080F1904:
 	.align 2, 0
 _080F1928: .4byte sTvWork3
 _080F192C: .4byte sTvWork2
-_080F1930: .4byte 0x03005E20
+_080F1930: .4byte sTaskWork10
 	thumb_func_end SetMixedPokeNews
 
 	thumb_func_start InitTryMixPokeNewsShow
-InitTryMixPokeNewsShow: @ 0x080F1934
+InitTryMixPokeNewsShow:
 	push {lr}
 	ldr r0, [r0]
 	ldr r1, [r1]
@@ -10057,11 +10057,11 @@ InitTryMixPokeNewsShow: @ 0x080F1934
 	bx r0
 	.align 2, 0
 _080F1958: .4byte sTvWork3
-_080F195C: .4byte 0x03005E20
+_080F195C: .4byte sTaskWork10
 	thumb_func_end InitTryMixPokeNewsShow
 
 	thumb_func_start TryMixPokeNewsShow
-TryMixPokeNewsShow: @ 0x080F1960
+TryMixPokeNewsShow:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -10105,7 +10105,7 @@ _080F19A2:
 	thumb_func_end TryMixPokeNewsShow
 
 	thumb_func_start GetPokeNewsSlotIfActive
-GetPokeNewsSlotIfActive: @ 0x080F19A8
+GetPokeNewsSlotIfActive:
 	push {lr}
 	lsls r1, r1, #0x18
 	lsrs r2, r1, #0x18
@@ -10127,7 +10127,7 @@ _080F19C2:
 	thumb_func_end GetPokeNewsSlotIfActive
 
 	thumb_func_start ClearInvalidPokeNews
-ClearInvalidPokeNews: @ 0x080F19C8
+ClearInvalidPokeNews:
 	push {r4, lr}
 	movs r4, #0
 _080F19CC:
@@ -10153,12 +10153,12 @@ _080F19E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F19F8: .4byte 0x03005AEC
+_080F19F8: .4byte gSaveBlock1Ptr
 _080F19FC: .4byte 0x00002B50
 	thumb_func_end ClearInvalidPokeNews
 
 	thumb_func_start TVShowGetFlagCount
-TVShowGetFlagCount: @ 0x080F1A00
+TVShowGetFlagCount:
 	push {r4, r5, lr}
 	ldr r0, _080F1A34
 	bl FlagGet
@@ -10187,12 +10187,12 @@ _080F1A2C:
 	bx r0
 	.align 2, 0
 _080F1A34: .4byte 0x864
-_080F1A38: .4byte 0x03005AEC
+_080F1A38: .4byte gSaveBlock1Ptr
 _080F1A3C: .4byte 0x00002B51
 	thumb_func_end TVShowGetFlagCount
 
 	thumb_func_start TranslateShowNames
-TranslateShowNames: @ 0x080F1A40
+TranslateShowNames:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -10514,7 +10514,7 @@ _080F1CD8:
 	thumb_func_end TranslateShowNames
 
 	thumb_func_start SanitizeTVShowLocationsForRuby
-SanitizeTVShowLocationsForRuby: @ 0x080F1CE4
+SanitizeTVShowLocationsForRuby:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -10553,7 +10553,7 @@ _080F1D18:
 	thumb_func_end SanitizeTVShowLocationsForRuby
 
 	thumb_func_start DoTVShow
-DoTVShow: @ 0x080F1D28
+DoTVShow:
 	push {lr}
 	ldr r0, _080F1D60
 	ldr r2, [r0]
@@ -10584,7 +10584,7 @@ _080F1D54:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F1D60: .4byte 0x03005AEC
+_080F1D60: .4byte gSaveBlock1Ptr
 _080F1D64: .4byte gSpecialVar_0x8004
 _080F1D68: .4byte 0x000027CD
 _080F1D6C: .4byte .LDoTVShow_JumpTable
@@ -10732,7 +10732,7 @@ _080F1D6C: .4byte .LDoTVShow_JumpTable
 	thumb_func_end DoTVShow
 
 	thumb_func_start DoTVShowBravoTrainerPokemonProfile
-DoTVShowBravoTrainerPokemonProfile: @ 0x080F1ED8
+DoTVShowBravoTrainerPokemonProfile:
 	push {r4, r5, lr}
 	ldr r2, _080F1F08
 	ldr r0, _080F1F0C
@@ -10759,7 +10759,7 @@ _080F1EFE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F1F08: .4byte 0x03005AEC
+_080F1F08: .4byte gSaveBlock1Ptr
 _080F1F0C: .4byte gSpecialVar_0x8004
 _080F1F10: .4byte 0x000027CC
 _080F1F14: .4byte gSpecialVar_Result
@@ -11008,7 +11008,7 @@ _080F2160: .4byte sTVBravoTrainerTextGroup
 	thumb_func_end DoTVShowBravoTrainerPokemonProfile
 
 	thumb_func_start DoTVShowBravoTrainerBattleTower
-DoTVShowBravoTrainerBattleTower: @ 0x080F2164
+DoTVShowBravoTrainerBattleTower:
 	push {r4, r5, lr}
 	ldr r2, _080F2198
 	ldr r0, _080F219C
@@ -11036,7 +11036,7 @@ _080F218C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F2198: .4byte 0x03005AEC
+_080F2198: .4byte gSaveBlock1Ptr
 _080F219C: .4byte gSpecialVar_0x8004
 _080F21A0: .4byte 0x000027CC
 _080F21A4: .4byte gSpecialVar_Result
@@ -11294,7 +11294,7 @@ _080F23E8: .4byte sTVBravoTrainerBattleTowerTextGroup
 	thumb_func_end DoTVShowBravoTrainerBattleTower
 
 	thumb_func_start DoTVShowTodaysSmartShopper
-DoTVShowTodaysSmartShopper: @ 0x080F23EC
+DoTVShowTodaysSmartShopper:
 	push {r4, r5, r6, lr}
 	ldr r2, _080F2420
 	ldr r0, _080F2424
@@ -11322,7 +11322,7 @@ _080F2414:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F2420: .4byte 0x03005AEC
+_080F2420: .4byte gSaveBlock1Ptr
 _080F2424: .4byte gSpecialVar_0x8004
 _080F2428: .4byte 0x000027CC
 _080F242C: .4byte gSpecialVar_Result
@@ -11546,7 +11546,7 @@ _080F261C: .4byte sTVTodaysSmartShopperTextGroup
 	thumb_func_end DoTVShowTodaysSmartShopper
 
 	thumb_func_start DoTVShowTheNameRaterShow
-DoTVShowTheNameRaterShow: @ 0x080F2620
+DoTVShowTheNameRaterShow:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r2, _080F2654
@@ -11575,7 +11575,7 @@ _080F264A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F2654: .4byte 0x03005AEC
+_080F2654: .4byte gSaveBlock1Ptr
 _080F2658: .4byte gSpecialVar_0x8004
 _080F265C: .4byte 0x000027CC
 _080F2660: .4byte gSpecialVar_Result
@@ -11874,7 +11874,7 @@ _080F28F8: .4byte sTVNameRaterTextGroup
 	thumb_func_end DoTVShowTheNameRaterShow
 
 	thumb_func_start DoTVShowPokemonTodaySuccessfulCapture
-DoTVShowPokemonTodaySuccessfulCapture: @ 0x080F28FC
+DoTVShowPokemonTodaySuccessfulCapture:
 	push {r4, r5, r6, lr}
 	ldr r2, _080F2930
 	ldr r0, _080F2934
@@ -11902,7 +11902,7 @@ _080F2924:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F2930: .4byte 0x03005AEC
+_080F2930: .4byte gSaveBlock1Ptr
 _080F2934: .4byte gSpecialVar_0x8004
 _080F2938: .4byte 0x000027CC
 _080F293C: .4byte gSpecialVar_Result
@@ -12128,7 +12128,7 @@ _080F2B4C: .4byte sTVPokemonTodaySuccessfulTextGroup
 	thumb_func_end DoTVShowPokemonTodaySuccessfulCapture
 
 	thumb_func_start DoTVShowPokemonTodayFailedCapture
-DoTVShowPokemonTodayFailedCapture: @ 0x080F2B50
+DoTVShowPokemonTodayFailedCapture:
 	push {r4, r5, lr}
 	ldr r2, _080F2B80
 	ldr r0, _080F2B84
@@ -12155,7 +12155,7 @@ _080F2B76:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F2B80: .4byte 0x03005AEC
+_080F2B80: .4byte gSaveBlock1Ptr
 _080F2B84: .4byte gSpecialVar_0x8004
 _080F2B88: .4byte 0x000027CC
 _080F2B8C: .4byte gSpecialVar_Result
@@ -12286,7 +12286,7 @@ _080F2CB4: .4byte sTVPokemonTodayFailedTextGroup
 	thumb_func_end DoTVShowPokemonTodayFailedCapture
 
 	thumb_func_start DoTVShowPokemonFanClubLetter
-DoTVShowPokemonFanClubLetter: @ 0x080F2CB8
+DoTVShowPokemonFanClubLetter:
 	push {r4, r5, r6, r7, lr}
 	ldr r2, _080F2CEC
 	ldr r0, _080F2CF0
@@ -12314,7 +12314,7 @@ _080F2CE0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F2CEC: .4byte 0x03005AEC
+_080F2CEC: .4byte gSaveBlock1Ptr
 _080F2CF0: .4byte gSpecialVar_0x8004
 _080F2CF4: .4byte 0x000027CC
 _080F2CF8: .4byte gSpecialVar_Result
@@ -12502,7 +12502,7 @@ _080F2EE4: .4byte gTVTextPointerTable
 	thumb_func_end DoTVShowPokemonFanClubLetter
 
 	thumb_func_start DoTVShowRecentHappenings
-DoTVShowRecentHappenings: @ 0x080F2EE8
+DoTVShowRecentHappenings:
 	push {r4, r5, r6, r7, lr}
 	ldr r2, _080F2F1C
 	ldr r0, _080F2F20
@@ -12530,7 +12530,7 @@ _080F2F10:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F2F1C: .4byte 0x03005AEC
+_080F2F1C: .4byte gSaveBlock1Ptr
 _080F2F20: .4byte gSpecialVar_0x8004
 _080F2F24: .4byte 0x000027CC
 _080F2F28: .4byte gSpecialVar_Result
@@ -12651,7 +12651,7 @@ _080F307C: .4byte sTVRecentHappeninssTextGroup
 	thumb_func_end DoTVShowRecentHappenings
 
 	thumb_func_start DoTVShowPokemonFanClubOpinions
-DoTVShowPokemonFanClubOpinions: @ 0x080F3080
+DoTVShowPokemonFanClubOpinions:
 	push {r4, r5, r6, lr}
 	ldr r2, _080F30B0
 	ldr r0, _080F30B4
@@ -12676,7 +12676,7 @@ DoTVShowPokemonFanClubOpinions: @ 0x080F3080
 	beq _080F30CA
 	b _080F3154
 	.align 2, 0
-_080F30B0: .4byte 0x03005AEC
+_080F30B0: .4byte gSaveBlock1Ptr
 _080F30B4: .4byte gSpecialVar_0x8004
 _080F30B8: .4byte 0x000027CC
 _080F30BC: .4byte gSpecialVar_Result
@@ -12758,13 +12758,13 @@ _080F3170: .4byte sTVFanClubOpinionsTextGroup
 	thumb_func_end DoTVShowPokemonFanClubOpinions
 
 	thumb_func_start DoTVShowDummiedOut
-DoTVShowDummiedOut: @ 0x080F3174
+DoTVShowDummiedOut:
 	bx lr
 	.align 2, 0
 	thumb_func_end DoTVShowDummiedOut
 
 	thumb_func_start DoTVShowPokemonNewsMassOutbreak
-DoTVShowPokemonNewsMassOutbreak: @ 0x080F3178
+DoTVShowPokemonNewsMassOutbreak:
 	push {r4, lr}
 	ldr r2, _080F31C8
 	ldr r0, _080F31CC
@@ -12801,7 +12801,7 @@ DoTVShowPokemonNewsMassOutbreak: @ 0x080F3178
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F31C8: .4byte 0x03005AEC
+_080F31C8: .4byte gSaveBlock1Ptr
 _080F31CC: .4byte gSpecialVar_0x8004
 _080F31D0: .4byte 0x000027CC
 _080F31D4: .4byte gStringVar1
@@ -12812,7 +12812,7 @@ _080F31E4: .4byte sTVShowState
 	thumb_func_end DoTVShowPokemonNewsMassOutbreak
 
 	thumb_func_start DoTVShowPokemonContestLiveUpdates
-DoTVShowPokemonContestLiveUpdates: @ 0x080F31E8
+DoTVShowPokemonContestLiveUpdates:
 	push {r4, r5, r6, lr}
 	ldr r2, _080F321C
 	ldr r0, _080F3220
@@ -12840,7 +12840,7 @@ _080F3212:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F321C: .4byte 0x03005AEC
+_080F321C: .4byte gSaveBlock1Ptr
 _080F3220: .4byte gSpecialVar_0x8004
 _080F3224: .4byte 0x000027CC
 _080F3228: .4byte gSpecialVar_Result
@@ -13751,7 +13751,7 @@ _080F39C8: .4byte sTVContestLiveUpdatesTextGroup
 	thumb_func_end DoTVShowPokemonContestLiveUpdates
 
 	thumb_func_start DoTVShowPokemonBattleUpdate
-DoTVShowPokemonBattleUpdate: @ 0x080F39CC
+DoTVShowPokemonBattleUpdate:
 	push {r4, r5, lr}
 	ldr r2, _080F3A00
 	ldr r0, _080F3A04
@@ -13779,7 +13779,7 @@ _080F39F4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F3A00: .4byte 0x03005AEC
+_080F3A00: .4byte gSaveBlock1Ptr
 _080F3A04: .4byte gSpecialVar_0x8004
 _080F3A08: .4byte 0x000027CC
 _080F3A0C: .4byte gSpecialVar_Result
@@ -13990,7 +13990,7 @@ _080F3BFC: .4byte sTVPokemonBattleUpdateTextGroup
 	thumb_func_end DoTVShowPokemonBattleUpdate
 
 	thumb_func_start DoTVShow3CheersForPokeblocks
-DoTVShow3CheersForPokeblocks: @ 0x080F3C00
+DoTVShow3CheersForPokeblocks:
 	push {r4, r5, lr}
 	ldr r2, _080F3C30
 	ldr r0, _080F3C34
@@ -14017,7 +14017,7 @@ _080F3C26:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F3C30: .4byte 0x03005AEC
+_080F3C30: .4byte gSaveBlock1Ptr
 _080F3C34: .4byte gSpecialVar_0x8004
 _080F3C38: .4byte 0x000027CC
 _080F3C3C: .4byte gSpecialVar_Result
@@ -14283,7 +14283,7 @@ _080F3EA8: .4byte sTV3CheersForPokeblocksTextGroup
 	thumb_func_end DoTVShow3CheersForPokeblocks
 
 	thumb_func_start DoTVShowInSearchOfTrainers
-DoTVShowInSearchOfTrainers: @ 0x080F3EAC
+DoTVShowInSearchOfTrainers:
 	push {r4, r5, r6, lr}
 	ldr r0, _080F3ECC
 	movs r1, #0
@@ -14335,7 +14335,7 @@ _080F3ED4: .4byte .LDoTVShowInSearchOfTrainers_JumpTable
 	b _080F4064
 	.align 2, 0
 _080F3F24: .4byte gStringVar1
-_080F3F28: .4byte 0x03005AEC
+_080F3F28: .4byte gSaveBlock1Ptr
 _080F3F2C: .4byte 0x00002BAC
 _080F3F30: .4byte 0x00002BAD
 _080F3F34: .4byte sTVShowState
@@ -14364,7 +14364,7 @@ _080F3F40: .4byte sTVShowState
 	strb r0, [r2]
 	b _080F4064
 	.align 2, 0
-_080F3F64: .4byte 0x03005AEC
+_080F3F64: .4byte gSaveBlock1Ptr
 _080F3F68: .4byte 0x00002BAE
 _080F3F6C:
 	movs r0, #8
@@ -14432,7 +14432,7 @@ _080F3F96:
 	b _080F4064
 	.align 2, 0
 _080F3FE8: .4byte gStringVar1
-_080F3FEC: .4byte 0x03005AEC
+_080F3FEC: .4byte gSaveBlock1Ptr
 _080F3FF0: .4byte 0x00002BA4
 _080F3FF4: .4byte gSpeciesNames
 _080F3FF8: .4byte gStringVar2
@@ -14492,7 +14492,7 @@ _080F4064:
 	bx r0
 	.align 2, 0
 _080F4078: .4byte gStringVar1
-_080F407C: .4byte 0x03005AEC
+_080F407C: .4byte gSaveBlock1Ptr
 _080F4080: .4byte 0x00002BAA
 _080F4084: .4byte gStringVar2
 _080F4088: .4byte 0x00002BA4
@@ -14505,7 +14505,7 @@ _080F40A0: .4byte sTVInSearchOfTrainersTextGroup
 	thumb_func_end DoTVShowInSearchOfTrainers
 
 	thumb_func_start DoTVShowPokemonAngler
-DoTVShowPokemonAngler: @ 0x080F40A4
+DoTVShowPokemonAngler:
 	push {r4, r5, lr}
 	ldr r2, _080F40D0
 	ldr r0, _080F40D4
@@ -14528,7 +14528,7 @@ DoTVShowPokemonAngler: @ 0x080F40A4
 	strb r1, [r0]
 	b _080F40EC
 	.align 2, 0
-_080F40D0: .4byte 0x03005AEC
+_080F40D0: .4byte gSaveBlock1Ptr
 _080F40D4: .4byte gSpecialVar_0x8004
 _080F40D8: .4byte 0x000027CC
 _080F40DC: .4byte gSpecialVar_Result
@@ -14603,7 +14603,7 @@ _080F417C: .4byte sTVPokemonAnglerTextGroup
 	thumb_func_end DoTVShowPokemonAngler
 
 	thumb_func_start DoTVShowTheWorldOfMasters
-DoTVShowTheWorldOfMasters: @ 0x080F4180
+DoTVShowTheWorldOfMasters:
 	push {r4, r5, r6, lr}
 	ldr r2, _080F41B0
 	ldr r0, _080F41B4
@@ -14628,7 +14628,7 @@ DoTVShowTheWorldOfMasters: @ 0x080F4180
 	beq _080F41CA
 	b _080F423A
 	.align 2, 0
-_080F41B0: .4byte 0x03005AEC
+_080F41B0: .4byte gSaveBlock1Ptr
 _080F41B4: .4byte gSpecialVar_0x8004
 _080F41B8: .4byte 0x000027CC
 _080F41BC: .4byte gSpecialVar_Result
@@ -14704,7 +14704,7 @@ _080F425C: .4byte sTVWorldOfMastersTextGroup
 	thumb_func_end DoTVShowTheWorldOfMasters
 
 	thumb_func_start DoTVShowTodaysRivalTrainer
-DoTVShowTodaysRivalTrainer: @ 0x080F4260
+DoTVShowTodaysRivalTrainer:
 	push {r4, r5, lr}
 	ldr r2, _080F4294
 	ldr r0, _080F4298
@@ -14732,7 +14732,7 @@ _080F4288:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F4294: .4byte 0x03005AEC
+_080F4294: .4byte gSaveBlock1Ptr
 _080F4298: .4byte gSpecialVar_0x8004
 _080F429C: .4byte 0x000027CC
 _080F42A0: .4byte gSpecialVar_Result
@@ -14952,7 +14952,7 @@ _080F446C: .4byte sTVTodaysRivalTrainerTextGroup
 	thumb_func_end DoTVShowTodaysRivalTrainer
 
 	thumb_func_start DoTVShowDewfordTrendWatcherNetwork
-DoTVShowDewfordTrendWatcherNetwork: @ 0x080F4470
+DoTVShowDewfordTrendWatcherNetwork:
 	push {r4, r5, lr}
 	ldr r2, _080F44A0
 	ldr r0, _080F44A4
@@ -14979,7 +14979,7 @@ _080F4496:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F44A0: .4byte 0x03005AEC
+_080F44A0: .4byte gSaveBlock1Ptr
 _080F44A4: .4byte gSpecialVar_0x8004
 _080F44A8: .4byte 0x000027CC
 _080F44AC: .4byte gSpecialVar_Result
@@ -15107,7 +15107,7 @@ _080F45DC: .4byte sTVDewfordTrendWatcherNetworkTextGroup
 	thumb_func_end DoTVShowDewfordTrendWatcherNetwork
 
 	thumb_func_start DoTVShowHoennTreasureInvestigators
-DoTVShowHoennTreasureInvestigators: @ 0x080F45E0
+DoTVShowHoennTreasureInvestigators:
 	push {r4, r5, r6, r7, lr}
 	ldr r2, _080F4610
 	ldr r0, _080F4614
@@ -15132,7 +15132,7 @@ DoTVShowHoennTreasureInvestigators: @ 0x080F45E0
 	beq _080F462A
 	b _080F46C2
 	.align 2, 0
-_080F4610: .4byte 0x03005AEC
+_080F4610: .4byte gSaveBlock1Ptr
 _080F4614: .4byte gSpecialVar_0x8004
 _080F4618: .4byte 0x000027CC
 _080F461C: .4byte gSpecialVar_Result
@@ -15224,7 +15224,7 @@ _080F46DC: .4byte sTVHoennTreasureInvestisatorsTextGroup
 	thumb_func_end DoTVShowHoennTreasureInvestigators
 
 	thumb_func_start DoTVShowFindThatGamer
-DoTVShowFindThatGamer: @ 0x080F46E0
+DoTVShowFindThatGamer:
 	push {r4, r5, lr}
 	ldr r2, _080F4710
 	ldr r0, _080F4714
@@ -15249,7 +15249,7 @@ DoTVShowFindThatGamer: @ 0x080F46E0
 	beq _080F4730
 	b _080F486C
 	.align 2, 0
-_080F4710: .4byte 0x03005AEC
+_080F4710: .4byte gSaveBlock1Ptr
 _080F4714: .4byte gSpecialVar_0x8004
 _080F4718: .4byte 0x000027CC
 _080F471C: .4byte gSpecialVar_Result
@@ -15419,7 +15419,7 @@ _080F4888: .4byte sTVFindThatGamerTextGroup
 	thumb_func_end DoTVShowFindThatGamer
 
 	thumb_func_start DoTVShowBreakingNewsTV
-DoTVShowBreakingNewsTV: @ 0x080F488C
+DoTVShowBreakingNewsTV:
 	push {r4, r5, r6, lr}
 	ldr r2, _080F48C0
 	ldr r0, _080F48C4
@@ -15447,7 +15447,7 @@ _080F48B4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F48C0: .4byte 0x03005AEC
+_080F48C0: .4byte gSaveBlock1Ptr
 _080F48C4: .4byte gSpecialVar_0x8004
 _080F48C8: .4byte 0x000027CC
 _080F48CC: .4byte gSpecialVar_Result
@@ -15771,7 +15771,7 @@ _080F4BB8: .4byte sTVBreakingNewsTextGroup
 	thumb_func_end DoTVShowBreakingNewsTV
 
 	thumb_func_start DoTVShowSecretBaseVisit
-DoTVShowSecretBaseVisit: @ 0x080F4BBC
+DoTVShowSecretBaseVisit:
 	push {r4, r5, r6, lr}
 	ldr r2, _080F4BF0
 	ldr r0, _080F4BF4
@@ -15799,7 +15799,7 @@ _080F4BE4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F4BF0: .4byte 0x03005AEC
+_080F4BF0: .4byte gSaveBlock1Ptr
 _080F4BF4: .4byte gSpecialVar_0x8004
 _080F4BF8: .4byte 0x000027CC
 _080F4BFC: .4byte gSpecialVar_Result
@@ -16042,7 +16042,7 @@ _080F4E08: .4byte sTVSecretBaseVisitTextGroup
 	thumb_func_end DoTVShowSecretBaseVisit
 
 	thumb_func_start DoTVShowPokemonLotteryWinnerFlashReport
-DoTVShowPokemonLotteryWinnerFlashReport: @ 0x080F4E0C
+DoTVShowPokemonLotteryWinnerFlashReport:
 	push {r4, r5, r6, lr}
 	ldr r2, _080F4E48
 	ldr r0, _080F4E4C
@@ -16071,7 +16071,7 @@ DoTVShowPokemonLotteryWinnerFlashReport: @ 0x080F4E0C
 	bl StringCopy
 	b _080F4E70
 	.align 2, 0
-_080F4E48: .4byte 0x03005AEC
+_080F4E48: .4byte gSaveBlock1Ptr
 _080F4E4C: .4byte gSpecialVar_0x8004
 _080F4E50: .4byte 0x000027CC
 _080F4E54: .4byte gSpecialVar_Result
@@ -16105,7 +16105,7 @@ _080F4E9C: .4byte sTVPokemonLotteryWinnerFlashReportTextGroup
 	thumb_func_end DoTVShowPokemonLotteryWinnerFlashReport
 
 	thumb_func_start DoTVShowThePokemonBattleSeminar
-DoTVShowThePokemonBattleSeminar: @ 0x080F4EA0
+DoTVShowThePokemonBattleSeminar:
 	push {r4, r5, r6, lr}
 	ldr r2, _080F4ED0
 	ldr r0, _080F4ED4
@@ -16132,7 +16132,7 @@ _080F4EC6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F4ED0: .4byte 0x03005AEC
+_080F4ED0: .4byte gSaveBlock1Ptr
 _080F4ED4: .4byte gSpecialVar_0x8004
 _080F4ED8: .4byte 0x000027CC
 _080F4EDC: .4byte gSpecialVar_Result
@@ -16335,7 +16335,7 @@ _080F50A8: .4byte sTVThePokemonBattleSeminarTextGroup
 	thumb_func_end DoTVShowThePokemonBattleSeminar
 
 	thumb_func_start DoTVShowTrainerFanClubSpecial
-DoTVShowTrainerFanClubSpecial: @ 0x080F50AC
+DoTVShowTrainerFanClubSpecial:
 	push {r4, r5, lr}
 	ldr r2, _080F50DC
 	ldr r0, _080F50E0
@@ -16362,7 +16362,7 @@ _080F50D2:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F50DC: .4byte 0x03005AEC
+_080F50DC: .4byte gSaveBlock1Ptr
 _080F50E0: .4byte gSpecialVar_0x8004
 _080F50E4: .4byte 0x000027CC
 _080F50E8: .4byte gSpecialVar_Result
@@ -16471,7 +16471,7 @@ _080F51DC: .4byte sTVTrainerFanClubSpecialTextGroup
 	thumb_func_end DoTVShowTrainerFanClubSpecial
 
 	thumb_func_start DoTVShowTrainerFanClub
-DoTVShowTrainerFanClub: @ 0x080F51E0
+DoTVShowTrainerFanClub:
 	push {r4, r5, lr}
 	ldr r2, _080F5214
 	ldr r0, _080F5218
@@ -16499,7 +16499,7 @@ _080F5208:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F5214: .4byte 0x03005AEC
+_080F5214: .4byte gSaveBlock1Ptr
 _080F5218: .4byte gSpecialVar_0x8004
 _080F521C: .4byte 0x000027CC
 _080F5220: .4byte gSpecialVar_Result
@@ -16659,7 +16659,7 @@ _080F5378: .4byte sTVTrainerFanClubTextGroup
 	thumb_func_end DoTVShowTrainerFanClub
 
 	thumb_func_start DoTVShowSpotTheCuties
-DoTVShowSpotTheCuties: @ 0x080F537C
+DoTVShowSpotTheCuties:
 	push {r4, r5, lr}
 	ldr r2, _080F53AC
 	ldr r0, _080F53B0
@@ -16686,7 +16686,7 @@ _080F53A2:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F53AC: .4byte 0x03005AEC
+_080F53AC: .4byte gSaveBlock1Ptr
 _080F53B0: .4byte gSpecialVar_0x8004
 _080F53B4: .4byte 0x000027CC
 _080F53B8: .4byte gSpecialVar_Result
@@ -16903,7 +16903,7 @@ _080F55AC: .4byte sTVCutiesTextGroup
 	thumb_func_end DoTVShowSpotTheCuties
 
 	thumb_func_start DoTVShowPokemonNewsBattleFrontier
-DoTVShowPokemonNewsBattleFrontier: @ 0x080F55B0
+DoTVShowPokemonNewsBattleFrontier:
 	push {r4, r5, r6, lr}
 	ldr r2, _080F55E4
 	ldr r0, _080F55E8
@@ -16931,7 +16931,7 @@ _080F55D8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F55E4: .4byte 0x03005AEC
+_080F55E4: .4byte gSaveBlock1Ptr
 _080F55E8: .4byte gSpecialVar_0x8004
 _080F55EC: .4byte 0x000027CC
 _080F55F0: .4byte gSpecialVar_Result
@@ -17202,7 +17202,7 @@ _080F5854: .4byte sTVPokemonNewsBattleFrontierTextGroup
 	thumb_func_end DoTVShowPokemonNewsBattleFrontier
 
 	thumb_func_start DoTVShowWhatsNo1InHoennToday
-DoTVShowWhatsNo1InHoennToday: @ 0x080F5858
+DoTVShowWhatsNo1InHoennToday:
 	push {r4, r5, lr}
 	ldr r2, _080F5888
 	ldr r0, _080F588C
@@ -17229,7 +17229,7 @@ _080F587E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F5888: .4byte 0x03005AEC
+_080F5888: .4byte gSaveBlock1Ptr
 _080F588C: .4byte gSpecialVar_0x8004
 _080F5890: .4byte 0x000027CC
 _080F5894: .4byte gSpecialVar_Result
@@ -17354,7 +17354,7 @@ _080F59A0: .4byte sTVWhatsNo1InHoennTodayTextGroup
 	thumb_func_end DoTVShowWhatsNo1InHoennToday
 
 	thumb_func_start SecretBaseSecrets_GetNumActionsTaken
-SecretBaseSecrets_GetNumActionsTaken: @ 0x080F59A4
+SecretBaseSecrets_GetNumActionsTaken:
 	push {r4, lr}
 	movs r1, #0
 	movs r2, #0
@@ -17382,7 +17382,7 @@ _080F59BE:
 	thumb_func_end SecretBaseSecrets_GetNumActionsTaken
 
 	thumb_func_start SecretBaseSecrets_GetStateForFlagNumber
-SecretBaseSecrets_GetStateForFlagNumber: @ 0x080F59D0
+SecretBaseSecrets_GetStateForFlagNumber:
 	push {r4, r5, r6, lr}
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
@@ -17422,7 +17422,7 @@ _080F5A0A:
 	thumb_func_end SecretBaseSecrets_GetStateForFlagNumber
 
 	thumb_func_start DoTVShowSecretBaseSecrets
-DoTVShowSecretBaseSecrets: @ 0x080F5A10
+DoTVShowSecretBaseSecrets:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -17455,7 +17455,7 @@ _080F5A42:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F5A4C: .4byte 0x03005AEC
+_080F5A4C: .4byte gSaveBlock1Ptr
 _080F5A50: .4byte gSpecialVar_0x8004
 _080F5A54: .4byte 0x000027CC
 _080F5A58: .4byte gSpecialVar_Result
@@ -17784,7 +17784,7 @@ _080F5D50: .4byte sTVSecretBaseSecretsTextGroup
 	thumb_func_end DoTVShowSecretBaseSecrets
 
 	thumb_func_start DoTVShowSafariFanClub
-DoTVShowSafariFanClub: @ 0x080F5D54
+DoTVShowSafariFanClub:
 	push {r4, r5, lr}
 	ldr r2, _080F5D88
 	ldr r0, _080F5D8C
@@ -17812,7 +17812,7 @@ _080F5D7C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F5D88: .4byte 0x03005AEC
+_080F5D88: .4byte gSaveBlock1Ptr
 _080F5D8C: .4byte gSpecialVar_0x8004
 _080F5D90: .4byte 0x000027CC
 _080F5D94: .4byte gSpecialVar_Result
@@ -17965,7 +17965,7 @@ _080F5ECC: .4byte sTVSafariFanClubTextGroup
 	thumb_func_end DoTVShowSafariFanClub
 
 	thumb_func_start DoTVShowPokemonContestLiveUpdates2
-DoTVShowPokemonContestLiveUpdates2: @ 0x080F5ED0
+DoTVShowPokemonContestLiveUpdates2:
 	push {r4, r5, r6, lr}
 	ldr r2, _080F5F00
 	ldr r0, _080F5F04
@@ -17990,7 +17990,7 @@ DoTVShowPokemonContestLiveUpdates2: @ 0x080F5ED0
 	beq _080F5F1A
 	b _080F5F56
 	.align 2, 0
-_080F5F00: .4byte 0x03005AEC
+_080F5F00: .4byte gSaveBlock1Ptr
 _080F5F04: .4byte gSpecialVar_0x8004
 _080F5F08: .4byte 0x000027CC
 _080F5F0C: .4byte gSpecialVar_Result
@@ -18046,7 +18046,7 @@ _080F5F70: .4byte sTVLilycoveContestLadyTextGroup
 	thumb_func_end DoTVShowPokemonContestLiveUpdates2
 
 	thumb_func_start TVShowDone
-TVShowDone: @ 0x080F5F74
+TVShowDone:
 	ldr r1, _080F5F9C
 	movs r0, #1
 	strh r0, [r1]
@@ -18069,13 +18069,13 @@ TVShowDone: @ 0x080F5F74
 	.align 2, 0
 _080F5F9C: .4byte gSpecialVar_Result
 _080F5FA0: .4byte sTVShowState
-_080F5FA4: .4byte 0x03005AEC
+_080F5FA4: .4byte gSaveBlock1Ptr
 _080F5FA8: .4byte gSpecialVar_0x8004
 _080F5FAC: .4byte 0x000027CD
 	thumb_func_end TVShowDone
 
 	thumb_func_start ResetTVShowState
-ResetTVShowState: @ 0x080F5FB0
+ResetTVShowState:
 	ldr r1, _080F5FB8
 	movs r0, #0
 	strb r0, [r1]

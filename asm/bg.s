@@ -14,7 +14,7 @@ ResetBgs:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800131C: .4byte 0x030008E0
+_0800131C: .4byte sBgWork1
 	thumb_func_end ResetBgs
 
 	thumb_func_start SetBgModeInternal
@@ -29,23 +29,23 @@ SetBgModeInternal:
 	strh r1, [r3, #0x10]
 	bx lr
 	.align 2, 0
-_08001334: .4byte 0x030008E0
+_08001334: .4byte sBgWork1
 _08001338: .4byte 0x0000FFF8
 	thumb_func_end SetBgModeInternal
 
 	thumb_func_start GetBgMode
-GetBgMode: @ 0x0800133C
+GetBgMode:
 	ldr r0, _08001348
 	ldrb r1, [r0, #0x10]
 	movs r0, #7
 	ands r0, r1
 	bx lr
 	.align 2, 0
-_08001348: .4byte 0x030008E0
+_08001348: .4byte sBgWork1
 	thumb_func_end GetBgMode
 
 	thumb_func_start ResetBgControlStructs
-ResetBgControlStructs: @ 0x0800134C
+ResetBgControlStructs:
 	push {lr}
 	ldr r2, _08001364
 	ldr r0, _08001368
@@ -60,12 +60,12 @@ _08001358:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08001364: .4byte 0x030008E0
+_08001364: .4byte sBgWork1
 _08001368: .4byte sZeroedBgControlStruct
 	thumb_func_end ResetBgControlStructs
 
 	thumb_func_start Unused_ResetBgControlStruct
-Unused_ResetBgControlStruct: @ 0x0800136C
+Unused_ResetBgControlStruct:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -85,7 +85,7 @@ _0800138A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08001390: .4byte 0x030008E0
+_08001390: .4byte sBgWork1
 _08001394: .4byte sZeroedBgControlStruct
 	thumb_func_end Unused_ResetBgControlStruct
 
@@ -247,11 +247,11 @@ _080014B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080014C0: .4byte 0x030008E0
+_080014C0: .4byte sBgWork1
 	thumb_func_end SetBgControlAttributes
 
 	thumb_func_start GetBgControlAttribute
-GetBgControlAttribute: @ 0x080014C4
+GetBgControlAttribute:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -279,7 +279,7 @@ GetBgControlAttribute: @ 0x080014C4
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080014FC: .4byte 0x030008E0
+_080014FC: .4byte sBgWork1
 _08001500: .4byte .LGetBgControlAttribute_JumpTable
 .LGetBgControlAttribute_JumpTable: @ jump table
 	.4byte .LGetBgControlAttribute_Case0 @ case 0
@@ -378,7 +378,7 @@ LoadBgVram:
 	movs r2, #0xff
 	b _080015F4
 	.align 2, 0
-_080015B8: .4byte 0x030008E0
+_080015B8: .4byte sBgWork1
 _080015BC:
 	ldrb r0, [r1, #1]
 	lsls r0, r0, #0x1e
@@ -480,12 +480,12 @@ _0800166E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08001674: .4byte 0x030008E0
+_08001674: .4byte sBgWork1
 _08001678: .4byte 0x00000F07
 	thumb_func_end ShowBgInternal
 
 	thumb_func_start HideBgInternal
-HideBgInternal: @ 0x0800167C
+HideBgInternal:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -509,12 +509,12 @@ _080016A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080016A8: .4byte 0x030008E0
+_080016A8: .4byte sBgWork1
 _080016AC: .4byte 0x00000F07
 	thumb_func_end HideBgInternal
 
 	thumb_func_start SyncBgVisibilityAndMode
-SyncBgVisibilityAndMode: @ 0x080016B0
+SyncBgVisibilityAndMode:
 	push {lr}
 	movs r0, #0
 	bl GetGpuReg
@@ -529,11 +529,11 @@ SyncBgVisibilityAndMode: @ 0x080016B0
 	bx r0
 	.align 2, 0
 _080016CC: .4byte 0x0000F0F8
-_080016D0: .4byte 0x030008E0
+_080016D0: .4byte sBgWork1
 	thumb_func_end SyncBgVisibilityAndMode
 
 	thumb_func_start SetTextModeAndHideBgs
-SetTextModeAndHideBgs: @ 0x080016D4
+SetTextModeAndHideBgs:
 	push {lr}
 	movs r0, #0
 	bl GetGpuReg
@@ -548,7 +548,7 @@ _080016EC: .4byte 0x0000F0F8
 	thumb_func_end SetTextModeAndHideBgs
 
 	thumb_func_start SetBgAffineInternal
-SetBgAffineInternal: @ 0x080016F0
+SetBgAffineInternal:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -583,7 +583,7 @@ SetBgAffineInternal: @ 0x080016F0
 	beq _0800173E
 	b _080017AE
 	.align 2, 0
-_08001734: .4byte 0x030008E0
+_08001734: .4byte sBgWork1
 _08001738:
 	cmp r6, #2
 	bne _080017AE
@@ -647,7 +647,7 @@ _080017AE:
 	thumb_func_end SetBgAffineInternal
 
 	thumb_func_start IsInvalidBg32
-IsInvalidBg32: @ 0x080017BC
+IsInvalidBg32:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -663,13 +663,13 @@ _080017CC:
 	thumb_func_end IsInvalidBg32
 
 	thumb_func_start DummiedOutFireRedLeafGreenTileAllocFunc
-DummiedOutFireRedLeafGreenTileAllocFunc: @ 0x080017D0
+DummiedOutFireRedLeafGreenTileAllocFunc:
 	movs r0, #0
 	bx lr
 	thumb_func_end DummiedOutFireRedLeafGreenTileAllocFunc
 
 	thumb_func_start ResetBgsAndClearDma3BusyFlags
-ResetBgsAndClearDma3BusyFlags: @ 0x080017D4
+ResetBgsAndClearDma3BusyFlags:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ResetBgs
@@ -689,7 +689,7 @@ _080017E4:
 	bx r0
 	.align 2, 0
 _080017F8: .4byte sBgWork4
-_080017FC: .4byte 0x03002FF4
+_080017FC: .4byte sMainRuntimeWork16
 	thumb_func_end ResetBgsAndClearDma3BusyFlags
 
 	thumb_func_start InitBgsFromTemplates
@@ -789,13 +789,13 @@ _080018AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080018BC: .4byte 0x030008F8
+_080018BC: .4byte sBgWork2
 _080018C0: .4byte 0xFFFFFC00
 _080018C4: .4byte 0x00003FFF
 	thumb_func_end InitBgsFromTemplates
 
 	thumb_func_start InitBgFromTemplate
-InitBgFromTemplate: @ 0x080018C8
+InitBgFromTemplate:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r7, r0, #0
@@ -857,13 +857,13 @@ _08001938:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08001940: .4byte 0x030008F8
+_08001940: .4byte sBgWork2
 _08001944: .4byte 0xFFFFFC00
 _08001948: .4byte 0x00003FFF
 	thumb_func_end InitBgFromTemplate
 
 	thumb_func_start SetBgMode
-SetBgMode: @ 0x0800194C
+SetBgMode:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -874,7 +874,7 @@ SetBgMode: @ 0x0800194C
 	thumb_func_end SetBgMode
 
 	thumb_func_start LoadBgTiles
-LoadBgTiles: @ 0x0800195C
+LoadBgTiles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -903,7 +903,7 @@ LoadBgTiles: @ 0x0800195C
 	lsls r0, r0, #0x15
 	b _080019A8
 	.align 2, 0
-_08001994: .4byte 0x030008F8
+_08001994: .4byte sBgWork2
 _08001998:
 	ldr r1, _080019C8
 	lsls r0, r5, #4
@@ -930,7 +930,7 @@ _080019A8:
 	ldr r0, _080019CC
 	b _080019FE
 	.align 2, 0
-_080019C8: .4byte 0x030008F8
+_080019C8: .4byte sBgWork2
 _080019CC: .4byte 0x0000FFFF
 _080019D0:
 	ldr r0, _08001A0C
@@ -965,11 +965,11 @@ _080019FE:
 	bx r1
 	.align 2, 0
 _08001A0C: .4byte sBgWork4
-_08001A10: .4byte 0x03002FF4
+_08001A10: .4byte sMainRuntimeWork16
 	thumb_func_end LoadBgTiles
 
 	thumb_func_start LoadBgTilemap
-LoadBgTilemap: @ 0x08001A14
+LoadBgTilemap:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1012,7 +1012,7 @@ _08001A60: .4byte 0x0000FFFF
 	thumb_func_end LoadBgTilemap
 
 	thumb_func_start Unused_LoadBgPalette
-Unused_LoadBgPalette: @ 0x08001A64
+Unused_LoadBgPalette:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r1, #0
 	lsls r0, r0, #0x18
@@ -1053,7 +1053,7 @@ _08001AB0:
 	ldr r0, _08001AB8
 	b _08001AE0
 	.align 2, 0
-_08001AB4: .4byte 0x030008F8
+_08001AB4: .4byte sBgWork2
 _08001AB8: .4byte 0x0000FFFF
 _08001ABC:
 	ldr r4, _08001AE8
@@ -1084,7 +1084,7 @@ _08001AE8: .4byte sBgWork4
 	thumb_func_end Unused_LoadBgPalette
 
 	thumb_func_start IsDma3ManagerBusyWithBgCopy
-IsDma3ManagerBusyWithBgCopy: @ 0x08001AEC
+IsDma3ManagerBusyWithBgCopy:
 	push {r4, r5, r6, r7, lr}
 	movs r5, #0
 	movs r7, #1
@@ -1137,7 +1137,7 @@ _08001B42:
 	thumb_func_end IsDma3ManagerBusyWithBgCopy
 
 	thumb_func_start ShowBg
-ShowBg: @ 0x08001B48
+ShowBg:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1149,7 +1149,7 @@ ShowBg: @ 0x08001B48
 	thumb_func_end ShowBg
 
 	thumb_func_start HideBg
-HideBg: @ 0x08001B5C
+HideBg:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1161,7 +1161,7 @@ HideBg: @ 0x08001B5C
 	thumb_func_end HideBg
 
 	thumb_func_start SetBgAttribute
-SetBgAttribute: @ 0x08001B70
+SetBgAttribute:
 	push {r4, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1265,7 +1265,7 @@ _08001C2A:
 	thumb_func_end SetBgAttribute
 
 	thumb_func_start GetBgAttribute
-GetBgAttribute: @ 0x08001C34
+GetBgAttribute:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1366,7 +1366,7 @@ _08001CF6:
 	lsrs r0, r0, #0x16
 	b _08001D12
 	.align 2, 0
-_08001D0C: .4byte 0x030008F8
+_08001D0C: .4byte sBgWork2
 _08001D10:
 	ldr r0, _08001D18
 _08001D12:
@@ -1378,7 +1378,7 @@ _08001D18: .4byte 0x0000FFFF
 	thumb_func_end GetBgAttribute
 
 	thumb_func_start ChangeBgX
-ChangeBgX: @ 0x08001D1C
+ChangeBgX:
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x18
@@ -1415,7 +1415,7 @@ _08001D52:
 	adds r5, r1, #0
 	b _08001D88
 	.align 2, 0
-_08001D60: .4byte 0x030008F8
+_08001D60: .4byte sBgWork2
 _08001D64:
 	ldr r0, _08001D74
 	lsls r2, r4, #4
@@ -1425,7 +1425,7 @@ _08001D64:
 	adds r1, r1, r6
 	b _08001D84
 	.align 2, 0
-_08001D74: .4byte 0x030008F8
+_08001D74: .4byte sBgWork2
 _08001D78:
 	ldr r0, _08001DA0
 	lsls r2, r4, #4
@@ -1448,7 +1448,7 @@ _08001D88:
 	beq _08001DAE
 	b _08001E44
 	.align 2, 0
-_08001DA0: .4byte 0x030008F8
+_08001DA0: .4byte sBgWork2
 _08001DA4:
 	cmp r4, #2
 	beq _08001DD8
@@ -1464,7 +1464,7 @@ _08001DAE:
 	bl SetGpuReg
 	b _08001E44
 	.align 2, 0
-_08001DC0: .4byte 0x030008F8
+_08001DC0: .4byte sBgWork2
 _08001DC4:
 	ldr r0, _08001DD4
 	ldr r0, [r0, #0x18]
@@ -1474,7 +1474,7 @@ _08001DC4:
 	bl SetGpuReg
 	b _08001E44
 	.align 2, 0
-_08001DD4: .4byte 0x030008F8
+_08001DD4: .4byte sBgWork2
 _08001DD8:
 	cmp r0, #0
 	bne _08001DF0
@@ -1486,7 +1486,7 @@ _08001DD8:
 	bl SetGpuReg
 	b _08001E44
 	.align 2, 0
-_08001DEC: .4byte 0x030008F8
+_08001DEC: .4byte sBgWork2
 _08001DF0:
 	ldr r0, _08001E0C
 	ldr r0, [r0, #0x28]
@@ -1500,7 +1500,7 @@ _08001DF0:
 	bl SetGpuReg
 	b _08001E44
 	.align 2, 0
-_08001E0C: .4byte 0x030008F8
+_08001E0C: .4byte sBgWork2
 _08001E10:
 	cmp r0, #0
 	bne _08001E28
@@ -1512,7 +1512,7 @@ _08001E10:
 	bl SetGpuReg
 	b _08001E44
 	.align 2, 0
-_08001E24: .4byte 0x030008F8
+_08001E24: .4byte sBgWork2
 _08001E28:
 	cmp r0, #2
 	bne _08001E44
@@ -1536,11 +1536,11 @@ _08001E4C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08001E54: .4byte 0x030008F8
+_08001E54: .4byte sBgWork2
 	thumb_func_end ChangeBgX
 
 	thumb_func_start GetBgX
-GetBgX: @ 0x08001E58
+GetBgX:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1561,7 +1561,7 @@ GetBgX: @ 0x08001E58
 	ldr r0, [r1]
 	b _08001E8C
 	.align 2, 0
-_08001E84: .4byte 0x030008F8
+_08001E84: .4byte sBgWork2
 _08001E88:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1573,7 +1573,7 @@ _08001E8C:
 	thumb_func_end GetBgX
 
 	thumb_func_start ChangeBgY
-ChangeBgY: @ 0x08001E94
+ChangeBgY:
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x18
@@ -1610,7 +1610,7 @@ _08001ECA:
 	adds r5, r1, #0
 	b _08001F00
 	.align 2, 0
-_08001ED8: .4byte 0x030008F8
+_08001ED8: .4byte sBgWork2
 _08001EDC:
 	ldr r0, _08001EEC
 	lsls r2, r4, #4
@@ -1620,7 +1620,7 @@ _08001EDC:
 	adds r1, r1, r6
 	b _08001EFC
 	.align 2, 0
-_08001EEC: .4byte 0x030008F8
+_08001EEC: .4byte sBgWork2
 _08001EF0:
 	ldr r0, _08001F18
 	lsls r2, r4, #4
@@ -1643,7 +1643,7 @@ _08001F00:
 	beq _08001F26
 	b _08001FBC
 	.align 2, 0
-_08001F18: .4byte 0x030008F8
+_08001F18: .4byte sBgWork2
 _08001F1C:
 	cmp r4, #2
 	beq _08001F50
@@ -1659,7 +1659,7 @@ _08001F26:
 	bl SetGpuReg
 	b _08001FBC
 	.align 2, 0
-_08001F38: .4byte 0x030008F8
+_08001F38: .4byte sBgWork2
 _08001F3C:
 	ldr r0, _08001F4C
 	ldr r0, [r0, #0x1c]
@@ -1669,7 +1669,7 @@ _08001F3C:
 	bl SetGpuReg
 	b _08001FBC
 	.align 2, 0
-_08001F4C: .4byte 0x030008F8
+_08001F4C: .4byte sBgWork2
 _08001F50:
 	cmp r0, #0
 	bne _08001F68
@@ -1681,7 +1681,7 @@ _08001F50:
 	bl SetGpuReg
 	b _08001FBC
 	.align 2, 0
-_08001F64: .4byte 0x030008F8
+_08001F64: .4byte sBgWork2
 _08001F68:
 	ldr r0, _08001F84
 	ldr r0, [r0, #0x2c]
@@ -1695,7 +1695,7 @@ _08001F68:
 	bl SetGpuReg
 	b _08001FBC
 	.align 2, 0
-_08001F84: .4byte 0x030008F8
+_08001F84: .4byte sBgWork2
 _08001F88:
 	cmp r0, #0
 	bne _08001FA0
@@ -1707,7 +1707,7 @@ _08001F88:
 	bl SetGpuReg
 	b _08001FBC
 	.align 2, 0
-_08001F9C: .4byte 0x030008F8
+_08001F9C: .4byte sBgWork2
 _08001FA0:
 	cmp r0, #2
 	bne _08001FBC
@@ -1731,11 +1731,11 @@ _08001FC4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08001FCC: .4byte 0x030008F8
+_08001FCC: .4byte sBgWork2
 	thumb_func_end ChangeBgY
 
 	thumb_func_start GetBgY
-GetBgY: @ 0x08001FD0
+GetBgY:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1756,7 +1756,7 @@ GetBgY: @ 0x08001FD0
 	ldr r0, [r1]
 	b _08002004
 	.align 2, 0
-_08001FFC: .4byte 0x030008F8
+_08001FFC: .4byte sBgWork2
 _08002000:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1768,7 +1768,7 @@ _08002004:
 	thumb_func_end GetBgY
 
 	thumb_func_start SetBgAffine
-SetBgAffine: @ 0x0800200C
+SetBgAffine:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1803,7 +1803,7 @@ SetBgAffine: @ 0x0800200C
 	thumb_func_end SetBgAffine
 
 	thumb_func_start Unused_AdjustBgMosaic
-Unused_AdjustBgMosaic: @ 0x0800204C
+Unused_AdjustBgMosaic:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1924,7 +1924,7 @@ _08002102:
 	thumb_func_end Unused_AdjustBgMosaic
 
 	thumb_func_start SetBgTilemapBuffer
-SetBgTilemapBuffer: @ 0x0800212C
+SetBgTilemapBuffer:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x18
@@ -1949,7 +1949,7 @@ _08002156:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800215C: .4byte 0x030008F8
+_0800215C: .4byte sBgWork2
 	thumb_func_end SetBgTilemapBuffer
 
 	thumb_func_start UnsetBgTilemapBuffer
@@ -1978,7 +1978,7 @@ _0800218A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08002190: .4byte 0x030008F8
+_08002190: .4byte sBgWork2
 	thumb_func_end UnsetBgTilemapBuffer
 
 	thumb_func_start GetBgTilemapBuffer
@@ -2003,7 +2003,7 @@ GetBgTilemapBuffer:
 	ldr r0, [r1]
 	b _080021C6
 	.align 2, 0
-_080021C0: .4byte 0x030008F8
+_080021C0: .4byte sBgWork2
 _080021C4:
 	movs r0, #0
 _080021C6:
@@ -2013,7 +2013,7 @@ _080021C6:
 	thumb_func_end GetBgTilemapBuffer
 
 	thumb_func_start CopyToBgTilemapBuffer
-CopyToBgTilemapBuffer: @ 0x080021CC
+CopyToBgTilemapBuffer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2050,7 +2050,7 @@ CopyToBgTilemapBuffer: @ 0x080021CC
 	bl CpuSet
 	b _08002234
 	.align 2, 0
-_08002218: .4byte 0x030008F8
+_08002218: .4byte sBgWork2
 _0800221C:
 	ldr r0, _08002244
 	mov r2, sb
@@ -2072,7 +2072,7 @@ _08002234:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08002244: .4byte 0x030008F8
+_08002244: .4byte sBgWork2
 	thumb_func_end CopyToBgTilemapBuffer
 
 	thumb_func_start CopyBgTilemapBufferToVram
@@ -2127,11 +2127,11 @@ _080022A4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080022AC: .4byte 0x030008F8
+_080022AC: .4byte sBgWork2
 	thumb_func_end CopyBgTilemapBufferToVram
 
 	thumb_func_start CopyToBgTilemapBufferRect
-CopyToBgTilemapBufferRect: @ 0x080022B0
+CopyToBgTilemapBufferRect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2209,7 +2209,7 @@ _0800233C:
 	blt _08002312
 	b _080023A0
 	.align 2, 0
-_08002348: .4byte 0x030008FC
+_08002348: .4byte sBgWork3
 _0800234C:
 	mov r4, r8
 	adds r0, r5, #0
@@ -2265,11 +2265,11 @@ _080023A0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080023B0: .4byte 0x030008FC
+_080023B0: .4byte sBgWork3
 	thumb_func_end CopyToBgTilemapBufferRect
 
 	thumb_func_start CopyToBgTilemapBufferRect_ChangePalette
-CopyToBgTilemapBufferRect_ChangePalette: @ 0x080023B4
+CopyToBgTilemapBufferRect_ChangePalette:
 	push {r4, r5, r6, lr}
 	sub sp, #0x24
 	ldr r4, [sp, #0x34]
@@ -2306,7 +2306,7 @@ CopyToBgTilemapBufferRect_ChangePalette: @ 0x080023B4
 	thumb_func_end CopyToBgTilemapBufferRect_ChangePalette
 
 	thumb_func_start CopyRectToBgTilemapBufferRect
-CopyRectToBgTilemapBufferRect: @ 0x080023F8
+CopyRectToBgTilemapBufferRect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2476,7 +2476,7 @@ _08002536:
 	blt _080024D4
 	b _080025CA
 	.align 2, 0
-_0800254C: .4byte 0x030008FC
+_0800254C: .4byte sBgWork3
 _08002550:
 	ldr r1, [sp, #0x10]
 	adds r0, r1, #0
@@ -2551,11 +2551,11 @@ _080025CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080025DC: .4byte 0x030008FC
+_080025DC: .4byte sBgWork3
 	thumb_func_end CopyRectToBgTilemapBufferRect
 
 	thumb_func_start FillBgTilemapBufferRect_Palette0
-FillBgTilemapBufferRect_Palette0: @ 0x080025E0
+FillBgTilemapBufferRect_Palette0:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2633,7 +2633,7 @@ _0800266C:
 	blt _08002644
 	b _080026CC
 	.align 2, 0
-_08002678: .4byte 0x030008FC
+_08002678: .4byte sBgWork3
 _0800267C:
 	adds r0, r6, #0
 	movs r1, #1
@@ -2687,11 +2687,11 @@ _080026CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080026DC: .4byte 0x030008FC
+_080026DC: .4byte sBgWork3
 	thumb_func_end FillBgTilemapBufferRect_Palette0
 
 	thumb_func_start FillBgTilemapBufferRect
-FillBgTilemapBufferRect: @ 0x080026E0
+FillBgTilemapBufferRect:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	ldr r4, [sp, #0x20]
@@ -2724,7 +2724,7 @@ FillBgTilemapBufferRect: @ 0x080026E0
 	thumb_func_end FillBgTilemapBufferRect
 
 	thumb_func_start WriteSequenceToBgTilemapBuffer
-WriteSequenceToBgTilemapBuffer: @ 0x0800271C
+WriteSequenceToBgTilemapBuffer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2861,7 +2861,7 @@ _08002820:
 	blt _080027BC
 	b _080028B0
 	.align 2, 0
-_08002830: .4byte 0x030008FC
+_08002830: .4byte sBgWork3
 _08002834: .4byte 0x000003FF
 _08002838:
 	mov r0, sb
@@ -2936,12 +2936,12 @@ _080028B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080028C0: .4byte 0x030008FC
+_080028C0: .4byte sBgWork3
 _080028C4: .4byte 0x000003FF
 	thumb_func_end WriteSequenceToBgTilemapBuffer
 
 	thumb_func_start GetBgMetricTextMode
-GetBgMetricTextMode: @ 0x080028C8
+GetBgMetricTextMode:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3100,7 +3100,7 @@ _080029BC:
 	thumb_func_end GetTileMapIndexFromCoords
 
 	thumb_func_start CopyTileMapEntry
-CopyTileMapEntry: @ 0x080029C8
+CopyTileMapEntry:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -3153,7 +3153,7 @@ _08002A18:
 	thumb_func_end CopyTileMapEntry
 
 	thumb_func_start GetBgType
-GetBgType: @ 0x08002A24
+GetBgType:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3204,7 +3204,7 @@ _08002A74: .4byte 0x0000FFFF
 	thumb_func_end GetBgType
 
 	thumb_func_start IsInvalidBg
-IsInvalidBg: @ 0x08002A78
+IsInvalidBg:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3220,7 +3220,7 @@ _08002A88:
 	thumb_func_end IsInvalidBg
 
 	thumb_func_start IsTileMapOutsideWram
-IsTileMapOutsideWram: @ 0x08002A8C
+IsTileMapOutsideWram:
 	push {lr}
 	lsls r0, r0, #0x18
 	ldr r1, _08002AA8
@@ -3236,7 +3236,7 @@ IsTileMapOutsideWram: @ 0x08002A8C
 	movs r0, #0
 	b _08002AB2
 	.align 2, 0
-_08002AA8: .4byte 0x030008F8
+_08002AA8: .4byte sBgWork2
 _08002AAC: .4byte IWRAM_END
 _08002AB0:
 	movs r0, #1

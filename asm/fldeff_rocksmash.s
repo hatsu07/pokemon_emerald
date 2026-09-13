@@ -47,7 +47,7 @@ _081354C6:
 	thumb_func_end CheckObjectGraphicsInFrontOfPlayer
 
 	thumb_func_start oei_task_add
-oei_task_add: @ 0x081354CC
+oei_task_add:
 	push {lr}
 	ldr r0, _081354E8
 	adds r1, r0, #2
@@ -65,7 +65,7 @@ _081354EC: .4byte Task_DoFieldMove_Init
 	thumb_func_end oei_task_add
 
 	thumb_func_start Task_DoFieldMove_Init
-Task_DoFieldMove_Init: @ 0x081354F0
+Task_DoFieldMove_Init:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -108,7 +108,7 @@ _08135526:
 _08135544: .4byte gPlayerAvatar
 _08135548: .4byte gObjectEvents
 _0813554C: .4byte gMapHeader
-_08135550: .4byte 0x03005B60
+_08135550: .4byte gTasks
 _08135554: .4byte Task_DoFieldMove_WaitForMon
 _08135558:
 	bl SetPlayerAvatarFieldMove
@@ -128,7 +128,7 @@ _08135572:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135578: .4byte 0x03005B60
+_08135578: .4byte gTasks
 _0813557C: .4byte Task_DoFieldMove_ShowMonAfterPose
 	thumb_func_end Task_DoFieldMove_Init
 
@@ -165,12 +165,12 @@ _081355B4:
 	.align 2, 0
 _081355BC: .4byte gPlayerAvatar
 _081355C0: .4byte gObjectEvents
-_081355C4: .4byte 0x03005B60
+_081355C4: .4byte gTasks
 _081355C8: .4byte Task_DoFieldMove_WaitForMon
 	thumb_func_end Task_DoFieldMove_ShowMonAfterPose
 
 	thumb_func_start Task_DoFieldMove_WaitForMon
-Task_DoFieldMove_WaitForMon: @ 0x081355CC
+Task_DoFieldMove_WaitForMon:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -244,7 +244,7 @@ _08135658: .4byte gFieldEffectArguments
 _0813565C: .4byte gPlayerAvatar
 _08135660: .4byte gObjectEvents
 _08135664: .4byte gSprites
-_08135668: .4byte 0x03005B60
+_08135668: .4byte gTasks
 _0813566C: .4byte Task_DoFieldMove_RunFunc
 	thumb_func_end Task_DoFieldMove_WaitForMon
 
@@ -273,12 +273,12 @@ Task_DoFieldMove_RunFunc:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081356A0: .4byte 0x03005B60
+_081356A0: .4byte gTasks
 _081356A4: .4byte gPlayerAvatar
 	thumb_func_end Task_DoFieldMove_RunFunc
 
 	thumb_func_start SetUpFieldMove_RockSmash
-SetUpFieldMove_RockSmash: @ 0x081356A8
+SetUpFieldMove_RockSmash:
 	push {r4, lr}
 	bl ShouldDoBrailleRegirockEffect
 	lsls r0, r0, #0x18
@@ -297,7 +297,7 @@ SetUpFieldMove_RockSmash: @ 0x081356A8
 	b _081356FC
 	.align 2, 0
 _081356CC: .4byte gSpecialVar_Result
-_081356D0: .4byte 0x03005B10
+_081356D0: .4byte gFieldCallback2
 _081356D4: .4byte FieldCallback_PrepareFadeInFromMenu
 _081356D8: .4byte gPostMenuFieldCallback
 _081356DC: .4byte SetUpPuzzleEffectRegirock
@@ -324,7 +324,7 @@ _08135700:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08135708: .4byte 0x03005B10
+_08135708: .4byte gFieldCallback2
 _0813570C: .4byte FieldCallback_PrepareFadeInFromMenu
 _08135710: .4byte gPostMenuFieldCallback
 _08135714: .4byte FieldCallback_RockSmash + 1
@@ -368,7 +368,7 @@ FldEff_UseRockSmash:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08135760: .4byte 0x03005B60
+_08135760: .4byte gTasks
 _08135764: .4byte FldEff_UseRockSmashFinish + 1
 	thumb_func_end FldEff_UseRockSmash
 
@@ -407,14 +407,14 @@ _081357A0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081357A4: .4byte 0x03005B10
+_081357A4: .4byte gFieldCallback2
 _081357A8: .4byte FieldCallback_PrepareFadeInFromMenu
 _081357AC: .4byte gPostMenuFieldCallback
 _081357B0: .4byte FieldCallback_Dig + 1
 	thumb_func_end SetUpFieldMove_Dig
 
 	thumb_func_start FieldCallback_Dig
-FieldCallback_Dig: @ 0x081357B4
+FieldCallback_Dig:
 	push {lr}
 	bl Overworld_ResetStateAfterFly
 	movs r0, #0x26
@@ -431,7 +431,7 @@ _081357D0: .4byte gFieldEffectArguments
 	thumb_func_end FieldCallback_Dig
 
 	thumb_func_start FldEff_UseDig
-FldEff_UseDig: @ 0x081357D4
+FldEff_UseDig:
 	push {lr}
 	bl oei_task_add
 	lsls r0, r0, #0x18
@@ -456,7 +456,7 @@ _08135800:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08135808: .4byte 0x03005B60
+_08135808: .4byte gTasks
 _0813580C: .4byte FldEff_UseDigFinish + 1
 	thumb_func_end FldEff_UseDig
 
@@ -490,5 +490,5 @@ _08135842:
 	bx r0
 	.align 2, 0
 _08135848: .4byte Task_UseDigEscapeRopeOnField
-_0813584C: .4byte 0x03005B60
+_0813584C: .4byte gTasks
 	thumb_func_end FldEff_UseDigFinish

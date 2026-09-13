@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start VBlankCB_Intro
-VBlankCB_Intro: @ 0x0816C9F8
+VBlankCB_Intro:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -16,7 +16,7 @@ VBlankCB_Intro: @ 0x0816C9F8
 	thumb_func_end VBlankCB_Intro
 
 	thumb_func_start MainCB2_Intro
-MainCB2_Intro: @ 0x0816CA10
+MainCB2_Intro:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -52,11 +52,11 @@ _0816CA5C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816CA60: .4byte 0x03005FE0
+_0816CA60: .4byte sSaveAndFrontendWork14
 	thumb_func_end MainCB2_Intro
 
 	thumb_func_start MainCB2_EndIntro
-MainCB2_EndIntro: @ 0x0816CA64
+MainCB2_EndIntro:
 	push {lr}
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -72,7 +72,7 @@ _0816CA7C: .4byte CB2_InitTitleScreen
 	thumb_func_end MainCB2_EndIntro
 
 	thumb_func_start LoadCopyrightGraphics
-LoadCopyrightGraphics: @ 0x0816CA80
+LoadCopyrightGraphics:
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -107,18 +107,18 @@ _0816CAC4: .4byte gIntroCopyright_Pal
 	thumb_func_end LoadCopyrightGraphics
 
 	thumb_func_start SerialCB_CopyrightScreen
-SerialCB_CopyrightScreen: @ 0x0816CAC8
+SerialCB_CopyrightScreen:
 	push {lr}
 	ldr r0, _0816CAD4
 	bl GameCubeMultiBoot_HandleSerialInterrupt
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816CAD4: .4byte 0x03005FF0
+_0816CAD4: .4byte sSaveAndFrontendWork15
 	thumb_func_end SerialCB_CopyrightScreen
 
 	thumb_func_start SetUpCopyrightScreen
-SetUpCopyrightScreen: @ 0x0816CAD8
+SetUpCopyrightScreen:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	ldr r0, _0816CAF8
@@ -243,7 +243,7 @@ _0816CBF8: .4byte 0x010001FF
 _0816CBFC: .4byte 0x0000FFFF
 _0816CC00: .4byte VBlankCB_Intro
 _0816CC04: .4byte SerialCB_CopyrightScreen
-_0816CC08: .4byte 0x03005FF0
+_0816CC08: .4byte sSaveAndFrontendWork15
 _0816CC0C: .4byte gMain
 _0816CC10:
 	ldr r4, _0816CC38
@@ -264,7 +264,7 @@ _0816CC10:
 	strb r0, [r5]
 	b _0816CC84
 	.align 2, 0
-_0816CC38: .4byte 0x03005FF0
+_0816CC38: .4byte sSaveAndFrontendWork15
 _0816CC3C:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -285,7 +285,7 @@ _0816CC3C:
 	.align 2, 0
 _0816CC64: .4byte Task_IntroLoadPart1Graphics
 _0816CC68: .4byte MainCB2_Intro
-_0816CC6C: .4byte 0x03005FF0
+_0816CC6C: .4byte sSaveAndFrontendWork15
 _0816CC70:
 	bl GameCubeMultiBoot_Quit
 	ldr r0, _0816CC80
@@ -306,7 +306,7 @@ _0816CC86:
 	thumb_func_end SetUpCopyrightScreen
 
 	thumb_func_start CB2_InitCopyrightScreenAfterBootup
-CB2_InitCopyrightScreenAfterBootup: @ 0x0816CC90
+CB2_InitCopyrightScreenAfterBootup:
 	push {lr}
 	bl SetUpCopyrightScreen
 	lsls r0, r0, #0x18
@@ -343,13 +343,13 @@ _0816CCDE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816CCE4: .4byte 0x03005F50
-_0816CCE8: .4byte 0x03005AF0
+_0816CCE4: .4byte gSaveFileStatus
+_0816CCE8: .4byte gSaveBlock2Ptr
 _0816CCEC: .4byte EWRAM_START
 	thumb_func_end CB2_InitCopyrightScreenAfterBootup
 
 	thumb_func_start CB2_InitCopyrightScreenAfterTitleScreen
-CB2_InitCopyrightScreenAfterTitleScreen: @ 0x0816CCF0
+CB2_InitCopyrightScreenAfterTitleScreen:
 	push {lr}
 	bl SetUpCopyrightScreen
 	pop {r0}
@@ -358,7 +358,7 @@ CB2_InitCopyrightScreenAfterTitleScreen: @ 0x0816CCF0
 	thumb_func_end CB2_InitCopyrightScreenAfterTitleScreen
 
 	thumb_func_start Task_IntroLoadPart1Graphics
-Task_IntroLoadPart1Graphics: @ 0x0816CCFC
+Task_IntroLoadPart1Graphics:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -543,17 +543,17 @@ _0816CEA4: .4byte gIntro1Bg_Gfx
 _0816CEA8: .4byte gIntro1Bg0_Tilemap
 _0816CEAC: .4byte VRAM + 0x8000
 _0816CEB0: .4byte VRAM + 0x8800
-_0816CEB4: .4byte 0x040000D4
+_0816CEB4: .4byte REG_DMA3
 _0816CEB8: .4byte 0x81000400
 _0816CEBC: .4byte gIntro1Bg1_Tilemap
 _0816CEC0: .4byte VRAM + 0x9000
 _0816CEC4: .4byte VRAM + 0x9800
 _0816CEC8: .4byte gIntro1Bg2_Tilemap
-_0816CECC: .4byte 0x0600A000
-_0816CED0: .4byte 0x0600A800
+_0816CECC: .4byte VRAM + 0xA000
+_0816CED0: .4byte VRAM + 0xA800
 _0816CED4: .4byte gIntro1Bg3_Tilemap
-_0816CED8: .4byte 0x0600B000
-_0816CEDC: .4byte 0x0600B800
+_0816CED8: .4byte VRAM + 0xB000
+_0816CEDC: .4byte VRAM + 0xB800
 _0816CEE0: .4byte gIntro1Bg_Pal
 _0816CEE4: .4byte 0x9603
 _0816CEE8: .4byte 0x9402
@@ -564,12 +564,12 @@ _0816CEF8: .4byte sSpritePalettes_Intro1
 _0816CEFC: .4byte sSpriteSheet_Sparkle
 _0816CF00: .4byte sSpritePalette_Sparkle
 _0816CF04: .4byte gPlttBufferUnfaded + 0x200
-_0816CF08: .4byte 0x03005B60
+_0816CF08: .4byte gTasks
 _0816CF0C: .4byte Task_IntroFadeIn
 	thumb_func_end Task_IntroLoadPart1Graphics
 
 	thumb_func_start Task_IntroFadeIn
-Task_IntroFadeIn: @ 0x0816CF10
+Task_IntroFadeIn:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -608,13 +608,13 @@ Task_IntroFadeIn: @ 0x0816CF10
 	bx r0
 	.align 2, 0
 _0816CF64: .4byte VBlankCB_Intro
-_0816CF68: .4byte 0x03005B60
+_0816CF68: .4byte gTasks
 _0816CF6C: .4byte Task_IntroWaterDrops
-_0816CF70: .4byte 0x03005FE0
+_0816CF70: .4byte sSaveAndFrontendWork14
 	thumb_func_end Task_IntroFadeIn
 
 	thumb_func_start Task_IntroWaterDrops
-Task_IntroWaterDrops: @ 0x0816CF74
+Task_IntroWaterDrops:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -740,9 +740,9 @@ _0816D05E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816D068: .4byte 0x03005FE0
+_0816D068: .4byte sSaveAndFrontendWork14
 _0816D06C: .4byte gSprites
-_0816D070: .4byte 0x03005B60
+_0816D070: .4byte gTasks
 _0816D074: .4byte Task_IntroWaterDrops_1
 _0816D078: .4byte Task_IntroWaterDrops_2
 _0816D07C: .4byte Task_IntroWaterDrops_3
@@ -750,7 +750,7 @@ _0816D080: .4byte Task_IntroScrollDownAndShowFlygon
 	thumb_func_end Task_IntroWaterDrops
 
 	thumb_func_start Task_IntroWaterDrops_3
-Task_IntroWaterDrops_3: @ 0x0816D084
+Task_IntroWaterDrops_3:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -778,7 +778,7 @@ _0816D0A8:
 	beq _0816D0F8
 	b _0816D108
 	.align 2, 0
-_0816D0B8: .4byte 0x03005B68
+_0816D0B8: .4byte sTaskWork1
 _0816D0BC:
 	ldr r0, _0816D0F0
 	ldr r2, _0816D0F4
@@ -831,7 +831,7 @@ _0816D116:
 	thumb_func_end Task_IntroWaterDrops_3
 
 	thumb_func_start SpriteCB_Sparkle
-SpriteCB_Sparkle: @ 0x0816D11C
+SpriteCB_Sparkle:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x2e]
@@ -849,7 +849,7 @@ _0816D134:
 	thumb_func_end SpriteCB_Sparkle
 
 	thumb_func_start Task_IntroScrollDownAndShowFlygon
-Task_IntroScrollDownAndShowFlygon: @ 0x0816D138
+Task_IntroScrollDownAndShowFlygon:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -928,9 +928,9 @@ Task_IntroScrollDownAndShowFlygon: @ 0x0816D138
 	strb r0, [r1]
 	b _0816D222
 	.align 2, 0
-_0816D1DC: .4byte 0x03005FE0
+_0816D1DC: .4byte sSaveAndFrontendWork14
 _0816D1E0: .4byte 0x387
-_0816D1E4: .4byte 0x03005B60
+_0816D1E4: .4byte gTasks
 _0816D1E8: .4byte 0xFFFFA000
 _0816D1EC: .4byte 0xFFFF8000
 _0816D1F0: .4byte 0xFFFF4000
@@ -963,12 +963,12 @@ _0816D222:
 	.align 2, 0
 _0816D22C: .4byte 0x000003EF
 _0816D230: .4byte 0x0000FFFF
-_0816D234: .4byte 0x03005B60
+_0816D234: .4byte gTasks
 _0816D238: .4byte Task_IntroWaitToSetupPart3
 	thumb_func_end Task_IntroScrollDownAndShowFlygon
 
 	thumb_func_start Task_IntroWaitToSetupPart3
-Task_IntroWaitToSetupPart3: @ 0x0816D23C
+Task_IntroWaitToSetupPart3:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -988,14 +988,14 @@ _0816D25A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816D260: .4byte 0x03005FE0
+_0816D260: .4byte sSaveAndFrontendWork14
 _0816D264: .4byte 0x402
-_0816D268: .4byte 0x03005B60
+_0816D268: .4byte gTasks
 _0816D26C: .4byte Task_IntroLoadPart2Graphics
 	thumb_func_end Task_IntroWaitToSetupPart3
 
 	thumb_func_start Task_IntroLoadPart2Graphics
-Task_IntroLoadPart2Graphics: @ 0x0816D270
+Task_IntroLoadPart2Graphics:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1028,12 +1028,12 @@ Task_IntroLoadPart2Graphics: @ 0x0816D270
 _0816D2B4: .4byte gIntroCredits_MovingSceneryVBase
 _0816D2B8: .4byte gIntroCredits_MovingSceneryVOffset
 _0816D2BC: .4byte sFlygonYOffset
-_0816D2C0: .4byte 0x03005B60
+_0816D2C0: .4byte gTasks
 _0816D2C4: .4byte Task_IntroStartBikeRide
 	thumb_func_end Task_IntroLoadPart2Graphics
 
 	thumb_func_start Task_IntroStartBikeRide
-Task_IntroStartBikeRide: @ 0x0816D2C8
+Task_IntroStartBikeRide:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1179,7 +1179,7 @@ _0816D37C:
 _0816D410: .4byte gSprites
 _0816D414: .4byte SpriteCB_IntroGraphicsBicycle
 _0816D418: .4byte sAnims_PlayerBicycle
-_0816D41C: .4byte 0x03005B60
+_0816D41C: .4byte gTasks
 _0816D420: .4byte sSpriteTemplate_Volbeat
 _0816D424: .4byte SpriteCB_IntroGraphicsFlygon
 _0816D428: .4byte 0x0000FFFF
@@ -1188,7 +1188,7 @@ _0816D430: .4byte Task_IntroHandleBikeAndFlygonMovement
 	thumb_func_end Task_IntroStartBikeRide
 
 	thumb_func_start Task_IntroHandleBikeAndFlygonMovement
-Task_IntroHandleBikeAndFlygonMovement: @ 0x0816D434
+Task_IntroHandleBikeAndFlygonMovement:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1370,9 +1370,9 @@ _0816D584:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816D594: .4byte 0x03005FE0
+_0816D594: .4byte sSaveAndFrontendWork14
 _0816D598: .4byte gIntroCredits_MovingSceneryState
-_0816D59C: .4byte 0x03005B60
+_0816D59C: .4byte gTasks
 _0816D5A0: .4byte 0x0000079A
 _0816D5A4: .4byte 0x0000FFFF
 _0816D5A8: .4byte Task_IntroWaitToSetupPart2
@@ -1387,7 +1387,7 @@ _0816D5C8: .4byte 0x000001FF
 	thumb_func_end Task_IntroHandleBikeAndFlygonMovement
 
 	thumb_func_start Task_IntroWaitToSetupPart2
-Task_IntroWaitToSetupPart2: @ 0x0816D5CC
+Task_IntroWaitToSetupPart2:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1407,14 +1407,14 @@ _0816D5EA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816D5F0: .4byte 0x03005FE0
+_0816D5F0: .4byte sSaveAndFrontendWork14
 _0816D5F4: .4byte 0x814
-_0816D5F8: .4byte 0x03005B60
+_0816D5F8: .4byte gTasks
 _0816D5FC: .4byte Task_IntroLoadPart3Graphics
 	thumb_func_end Task_IntroWaitToSetupPart2
 
 	thumb_func_start SpriteCB_Volbeat
-SpriteCB_Volbeat: @ 0x0816D600
+SpriteCB_Volbeat:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x34]
@@ -1629,7 +1629,7 @@ _0816D79E:
 	thumb_func_end SpriteCB_Volbeat
 
 	thumb_func_start SpriteCB_Torchic
-SpriteCB_Torchic: @ 0x0816D7A4
+SpriteCB_Torchic:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -1661,7 +1661,7 @@ _0816D7BC: .4byte .LSpriteCB_Torchic_JumpTable
 	bne _0816D8BE
 	b _0816D89E
 	.align 2, 0
-_0816D7E8: .4byte 0x03005FE0
+_0816D7E8: .4byte sSaveAndFrontendWork14
 .LSpriteCB_Torchic_Case1:
 	ldr r0, _0816D800
 	ldr r1, [r0]
@@ -1673,7 +1673,7 @@ _0816D7E8: .4byte 0x03005FE0
 	movs r1, #0
 	b _0816D8A2
 	.align 2, 0
-_0816D800: .4byte 0x03005FE0
+_0816D800: .4byte sSaveAndFrontendWork14
 .LSpriteCB_Torchic_Case2:
 	ldr r0, _0816D82C
 	ldr r1, [r0]
@@ -1695,7 +1695,7 @@ _0816D800: .4byte 0x03005FE0
 	adds r0, #1
 	b _0816D86E
 	.align 2, 0
-_0816D82C: .4byte 0x03005FE0
+_0816D82C: .4byte sSaveAndFrontendWork14
 _0816D830: .4byte 0x000006C7
 _0816D834:
 	adds r0, r4, #0
@@ -1779,12 +1779,12 @@ _0816D8BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816D8C4: .4byte 0x03005FE0
+_0816D8C4: .4byte sSaveAndFrontendWork14
 _0816D8C8: .4byte 0x0000073F
 	thumb_func_end SpriteCB_Torchic
 
 	thumb_func_start SpriteCB_Manectric
-SpriteCB_Manectric: @ 0x0816D8CC
+SpriteCB_Manectric:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -1812,7 +1812,7 @@ _0816D8E8:
 	strh r0, [r4, #0x2e]
 	b _0816D988
 	.align 2, 0
-_0816D8FC: .4byte 0x03005FE0
+_0816D8FC: .4byte sSaveAndFrontendWork14
 _0816D900:
 	ldrh r0, [r4, #0x20]
 	subs r0, #2
@@ -1847,7 +1847,7 @@ _0816D926:
 	bl DestroySprite
 	b _0816D988
 	.align 2, 0
-_0816D940: .4byte 0x03005FE0
+_0816D940: .4byte sSaveAndFrontendWork14
 _0816D944:
 	ldrh r0, [r4, #0x30]
 	movs r1, #0xff
@@ -1892,7 +1892,7 @@ _0816D988:
 	thumb_func_end SpriteCB_Manectric
 
 	thumb_func_start Task_IntroLoadPart3Graphics
-Task_IntroLoadPart3Graphics: @ 0x0816D990
+Task_IntroLoadPart3Graphics:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1958,16 +1958,16 @@ _0816DA20: .4byte gIntroPokeball_Gfx
 _0816DA24: .4byte gIntroPokeball_Tilemap
 _0816DA28: .4byte VRAM + 0x4000
 _0816DA2C: .4byte gIntroPokeball_Pal
-_0816DA30: .4byte 0x03005B60
+_0816DA30: .4byte gTasks
 _0816DA34: .4byte 0x0000FFFF
 _0816DA38: .4byte 0x4883
 _0816DA3C: .4byte 0x1441
 _0816DA40: .4byte Task_IntroSpinAndZoomPokeball
-_0816DA44: .4byte 0x03005FE0
+_0816DA44: .4byte sSaveAndFrontendWork14
 	thumb_func_end Task_IntroLoadPart3Graphics
 
 	thumb_func_start Task_IntroSpinAndZoomPokeball
-Task_IntroSpinAndZoomPokeball: @ 0x0816DA48
+Task_IntroSpinAndZoomPokeball:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1996,7 +1996,7 @@ Task_IntroSpinAndZoomPokeball: @ 0x0816DA48
 	strh r0, [r3, #0xc]
 	b _0816DA8C
 	.align 2, 0
-_0816DA80: .4byte 0x03005B60
+_0816DA80: .4byte gTasks
 _0816DA84: .4byte 0x000006BF
 _0816DA88:
 	ldr r0, _0816DAD4
@@ -2037,12 +2037,12 @@ _0816DACA:
 	bx r0
 	.align 2, 0
 _0816DAD4: .4byte Task_IntroWaitToSetupPart3LegendsFight
-_0816DAD8: .4byte 0x03005FE0
+_0816DAD8: .4byte sSaveAndFrontendWork14
 _0816DADC: .4byte 0x0000FFFF
 	thumb_func_end Task_IntroSpinAndZoomPokeball
 
 	thumb_func_start Task_IntroWaitToSetupPart3LegendsFight
-Task_IntroWaitToSetupPart3LegendsFight: @ 0x0816DAE0
+Task_IntroWaitToSetupPart3LegendsFight:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2061,13 +2061,13 @@ _0816DAFC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816DB00: .4byte 0x03005FE0
-_0816DB04: .4byte 0x03005B60
+_0816DB00: .4byte sSaveAndFrontendWork14
+_0816DB04: .4byte gTasks
 _0816DB08: .4byte Task_IntroLoadGroudonScene
 	thumb_func_end Task_IntroWaitToSetupPart3LegendsFight
 
 	thumb_func_start Task_IntroLoadGroudonScene
-Task_IntroLoadGroudonScene: @ 0x0816DB0C
+Task_IntroLoadGroudonScene:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2118,24 +2118,24 @@ _0816DB78:
 	bx r0
 	.align 2, 0
 _0816DB80: .4byte gPaletteFade
-_0816DB84: .4byte 0x030030BC
+_0816DB84: .4byte gReservedSpritePaletteCount
 _0816DB88: .4byte gIntroData_08D88478
 _0816DB8C: .4byte gIntroData_08D88D24
-_0816DB90: .4byte 0x0600C000
+_0816DB90: .4byte VRAM + 0xC000
 _0816DB94: .4byte gIntroData_08D89F60
 _0816DB98: .4byte VRAM + 0x4000
 _0816DB9C: .4byte gIntroData_08D8A7FC
-_0816DBA0: .4byte 0x0600E000
+_0816DBA0: .4byte VRAM + 0xE000
 _0816DBA4: .4byte gIntroData_084FD420
 _0816DBA8: .4byte gIntroData_084FDD28
 _0816DBAC: .4byte gIntroData_08D85CB4
 _0816DBB0: .4byte gPlttBufferUnfaded
-_0816DBB4: .4byte 0x03005B60
+_0816DBB4: .4byte gTasks
 _0816DBB8: .4byte Task_IntroLoadPart3Graphics1
 	thumb_func_end Task_IntroLoadGroudonScene
 
 	thumb_func_start Task_IntroLoadPart3Graphics1
-Task_IntroLoadPart3Graphics1: @ 0x0816DBBC
+Task_IntroLoadPart3Graphics1:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2197,14 +2197,14 @@ _0816DC40: .4byte 0x0000B880
 _0816DC44: .4byte 0x00001C05
 _0816DC48: .4byte 0x3641
 _0816DC4C: .4byte 0x0000FFFF
-_0816DC50: .4byte 0x03005B60
+_0816DC50: .4byte gTasks
 _0816DC54: .4byte 0x0000FFA0
 _0816DC58: .4byte 0x0000FF51
 _0816DC5C: .4byte Task_IntroLoadPart3Graphics2
 	thumb_func_end Task_IntroLoadPart3Graphics1
 
 	thumb_func_start Task_IntroLoadPart3Graphics2
-Task_IntroLoadPart3Graphics2: @ 0x0816DC60
+Task_IntroLoadPart3Graphics2:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2232,7 +2232,7 @@ Task_IntroLoadPart3Graphics2: @ 0x0816DC60
 	bl SetGpuReg
 	b _0816DCAA
 	.align 2, 0
-_0816DC98: .4byte 0x03005B60
+_0816DC98: .4byte gTasks
 _0816DC9C:
 	movs r1, #0x82
 	lsls r1, r1, #6
@@ -2249,7 +2249,7 @@ _0816DCB0: .4byte Task_IntroLoadPart3Graphics3
 	thumb_func_end Task_IntroLoadPart3Graphics2
 
 	thumb_func_start Task_IntroLoadPart3Graphics3
-Task_IntroLoadPart3Graphics3: @ 0x0816DCB4
+Task_IntroLoadPart3Graphics3:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0816DCC8
@@ -2261,12 +2261,12 @@ Task_IntroLoadPart3Graphics3: @ 0x0816DCB4
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_0816DCC8: .4byte 0x03005B60
+_0816DCC8: .4byte gTasks
 _0816DCCC: .4byte Task_IntroLoadPart3Graphics4
 	thumb_func_end Task_IntroLoadPart3Graphics3
 
 	thumb_func_start Task_IntroLoadPart3Graphics4
-Task_IntroLoadPart3Graphics4: @ 0x0816DCD0
+Task_IntroLoadPart3Graphics4:
 	push {lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -2294,12 +2294,12 @@ Task_IntroLoadPart3Graphics4: @ 0x0816DCD0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816DD08: .4byte 0x03005B60
+_0816DD08: .4byte gTasks
 _0816DD0C: .4byte Task_IntroGroudonScene
 	thumb_func_end Task_IntroLoadPart3Graphics4
 
 	thumb_func_start Task_IntroGroudonScene
-Task_IntroGroudonScene: @ 0x0816DD10
+Task_IntroGroudonScene:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2349,7 +2349,7 @@ _0816DD64:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0816DD70: .4byte 0x03005B68
+_0816DD70: .4byte sTaskWork1
 _0816DD74: .4byte .LTask_IntroGroudonScene_JumpTable
 .LTask_IntroGroudonScene_JumpTable: @ jump table
 	.4byte .LTask_IntroGroudonScene_Case0 @ case 0
@@ -2596,13 +2596,13 @@ _0816DF5A:
 	bx r0
 	.align 2, 0
 _0816DF64: .4byte gPaletteFade
-_0816DF68: .4byte 0x03005B60
+_0816DF68: .4byte gTasks
 _0816DF6C: .4byte Task_IntroLoadKyogreScene
 _0816DF70: .4byte gScanlineEffect
 	thumb_func_end Task_IntroGroudonScene
 
 	thumb_func_start CreateGroudonRockSprites
-CreateGroudonRockSprites: @ 0x0816DF74
+CreateGroudonRockSprites:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -2654,7 +2654,7 @@ _0816DFD8: .4byte SpriteCB_IntroGroudonRocks
 	thumb_func_end CreateGroudonRockSprites
 
 	thumb_func_start SpriteCB_IntroGroudonRocks
-SpriteCB_IntroGroudonRocks: @ 0x0816DFDC
+SpriteCB_IntroGroudonRocks:
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x34]
@@ -2719,7 +2719,7 @@ _0816E006:
 	b _0816E080
 	.align 2, 0
 _0816E054: .4byte sGroudonRockData
-_0816E058: .4byte 0x03005B60
+_0816E058: .4byte gTasks
 _0816E05C:
 	ldrh r1, [r3, #0x20]
 	movs r2, #0x20
@@ -2749,7 +2749,7 @@ _0816E080:
 	thumb_func_end SpriteCB_IntroGroudonRocks
 
 	thumb_func_start Task_IntroLoadKyogreScene
-Task_IntroLoadKyogreScene: @ 0x0816E084
+Task_IntroLoadKyogreScene:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -2816,18 +2816,18 @@ Task_IntroLoadKyogreScene: @ 0x0816E084
 	.align 2, 0
 _0816E114: .4byte gIntroData_08D89208
 _0816E118: .4byte gIntroData_08D89AA0
-_0816E11C: .4byte 0x0600C000
+_0816E11C: .4byte VRAM + 0xC000
 _0816E120: .4byte gIntroKyogreBg_Tilemap
-_0816E124: .4byte 0x0600E000
+_0816E124: .4byte VRAM + 0xE000
 _0816E128: .4byte sSpriteSheet_Bubbles
 _0816E12C: .4byte sSpritePalette_Bubbles
 _0816E130: .4byte 0x0000FFFF
-_0816E134: .4byte 0x03005B60
+_0816E134: .4byte gTasks
 _0816E138: .4byte Task_IntroKyogreScene
 	thumb_func_end Task_IntroLoadKyogreScene
 
 	thumb_func_start Task_IntroKyogreScene
-Task_IntroKyogreScene: @ 0x0816E13C
+Task_IntroKyogreScene:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2854,7 +2854,7 @@ _0816E164:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0816E170: .4byte 0x03005B68
+_0816E170: .4byte sTaskWork1
 _0816E174: .4byte .LTask_IntroKyogreScene_JumpTable
 .LTask_IntroKyogreScene_JumpTable: @ jump table
 	.4byte .LTask_IntroKyogreScene_Case0 @ case 0
@@ -2926,7 +2926,7 @@ _0816E204:
 	bl CreateKyogreBubbleSprites_0
 	b _0816E4A0
 	.align 2, 0
-_0816E21C: .4byte 0x03005B60
+_0816E21C: .4byte gTasks
 .LTask_IntroKyogreScene_Case2:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
@@ -2962,7 +2962,7 @@ _0816E22E:
 	bl CreateKyogreBubbleSprites_1
 	b _0816E4A0
 	.align 2, 0
-_0816E264: .4byte 0x03005B60
+_0816E264: .4byte gTasks
 _0816E268: .4byte 0xFFFFFEFE
 .LTask_IntroKyogreScene_Case3:
 	ldrh r0, [r5, #0xc]
@@ -2993,7 +2993,7 @@ _0816E27A:
 	strh r0, [r5, #0xc]
 	b _0816E474
 	.align 2, 0
-_0816E2A0: .4byte 0x03005B60
+_0816E2A0: .4byte gTasks
 _0816E2A4: .4byte 0xFFFFFF00
 .LTask_IntroKyogreScene_Case4:
 	ldrh r0, [r5, #0xc]
@@ -3016,7 +3016,7 @@ _0816E2B6:
 	strh r0, [r5, #0xc]
 	b _0816E474
 	.align 2, 0
-_0816E2CC: .4byte 0x03005B60
+_0816E2CC: .4byte gTasks
 .LTask_IntroKyogreScene_Case5:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
@@ -3047,7 +3047,7 @@ _0816E2DE:
 	strh r0, [r5]
 	b _0816E4A0
 	.align 2, 0
-_0816E308: .4byte 0x03005B60
+_0816E308: .4byte gTasks
 _0816E30C:
 	movs r0, #1
 	strh r0, [r5, #0xc]
@@ -3203,7 +3203,7 @@ _0816E3DC: .4byte gPlttBufferFaded + 0x5E
 	bl BeginNormalPaletteFade
 	b _0816E474
 	.align 2, 0
-_0816E440: .4byte 0x03005B60
+_0816E440: .4byte gTasks
 _0816E444: .4byte 0x00007FFF
 .LTask_IntroKyogreScene_Case12:
 	ldrh r0, [r5, #0xc]
@@ -3233,7 +3233,7 @@ _0816E474:
 	strh r0, [r5]
 	b _0816E4A0
 	.align 2, 0
-_0816E47C: .4byte 0x03005B60
+_0816E47C: .4byte gTasks
 .LTask_IntroKyogreScene_Case13:
 	ldr r0, _0816E4A8
 	ldrb r1, [r0, #7]
@@ -3258,13 +3258,13 @@ _0816E4A0:
 	bx r0
 	.align 2, 0
 _0816E4A8: .4byte gPaletteFade
-_0816E4AC: .4byte 0x03005B60
+_0816E4AC: .4byte gTasks
 _0816E4B0: .4byte Task_IntroLoadClouds1
 _0816E4B4: .4byte gScanlineEffect
 	thumb_func_end Task_IntroKyogreScene
 
 	thumb_func_start CreateKyogreBubbleSprites_0
-CreateKyogreBubbleSprites_0: @ 0x0816E4B8
+CreateKyogreBubbleSprites_0:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3325,7 +3325,7 @@ _0816E52C: .4byte sSpriteTemplate_Bubbles
 	thumb_func_end CreateKyogreBubbleSprites_0
 
 	thumb_func_start CreateKyogreBubbleSprites_1
-CreateKyogreBubbleSprites_1: @ 0x0816E530
+CreateKyogreBubbleSprites_1:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3379,7 +3379,7 @@ _0816E594: .4byte sSpriteTemplate_Bubbles
 	thumb_func_end CreateKyogreBubbleSprites_1
 
 	thumb_func_start SpriteCB_IntroKyogreBubbles
-SpriteCB_IntroKyogreBubbles: @ 0x0816E598
+SpriteCB_IntroKyogreBubbles:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -3455,7 +3455,7 @@ _0816E60E:
 	strh r0, [r4, #0x2e]
 	b _0816E666
 	.align 2, 0
-_0816E62C: .4byte 0x03005B60
+_0816E62C: .4byte gTasks
 _0816E630:
 	ldrh r1, [r4, #0x20]
 	movs r2, #0x20
@@ -3494,7 +3494,7 @@ _0816E666:
 	thumb_func_end SpriteCB_IntroKyogreBubbles
 
 	thumb_func_start Task_IntroLoadClouds1
-Task_IntroLoadClouds1: @ 0x0816E66C
+Task_IntroLoadClouds1:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -3569,13 +3569,13 @@ _0816E71C: .4byte 0x0000FFB0
 _0816E720: .4byte gIntroClouds_Gfx
 _0816E724: .4byte VRAM + 0x4000
 _0816E728: .4byte gIntroCloudsSun_Tilemap
-_0816E72C: .4byte 0x0600E000
-_0816E730: .4byte 0x03005B60
+_0816E72C: .4byte VRAM + 0xE000
+_0816E730: .4byte gTasks
 _0816E734: .4byte Task_IntroLoadClouds2
 	thumb_func_end Task_IntroLoadClouds1
 
 	thumb_func_start Task_IntroLoadClouds2
-Task_IntroLoadClouds2: @ 0x0816E738
+Task_IntroLoadClouds2:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3598,15 +3598,15 @@ Task_IntroLoadClouds2: @ 0x0816E738
 	bx r0
 	.align 2, 0
 _0816E764: .4byte gIntroCloudsLeft_Tilemap
-_0816E768: .4byte 0x0600C000
+_0816E768: .4byte VRAM + 0xC000
 _0816E76C: .4byte gIntroCloudsRight_Tilemap
-_0816E770: .4byte 0x0600D000
-_0816E774: .4byte 0x03005B60
+_0816E770: .4byte VRAM + 0xD000
+_0816E774: .4byte gTasks
 _0816E778: .4byte Task_IntroLoadClouds3
 	thumb_func_end Task_IntroLoadClouds2
 
 	thumb_func_start Task_IntroLoadClouds3
-Task_IntroLoadClouds3: @ 0x0816E77C
+Task_IntroLoadClouds3:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3635,12 +3635,12 @@ Task_IntroLoadClouds3: @ 0x0816E77C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816E7B8: .4byte 0x03005B60
+_0816E7B8: .4byte gTasks
 _0816E7BC: .4byte Task_IntroCloudScene
 	thumb_func_end Task_IntroLoadClouds3
 
 	thumb_func_start Task_IntroCloudScene
-Task_IntroCloudScene: @ 0x0816E7C0
+Task_IntroCloudScene:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -3673,7 +3673,7 @@ Task_IntroCloudScene: @ 0x0816E7C0
 	beq _0816E83C
 	b _0816E88A
 	.align 2, 0
-_0816E804: .4byte 0x03005B68
+_0816E804: .4byte sTaskWork1
 _0816E808:
 	ldrh r0, [r4, #0xc]
 	subs r0, #1
@@ -3749,7 +3749,7 @@ _0816E898: .4byte Task_IntroLoadRayquazaLightningScene
 	thumb_func_end Task_IntroCloudScene
 
 	thumb_func_start Task_IntroLoadRayquazaLightningScene
-Task_IntroLoadRayquazaLightningScene: @ 0x0816E89C
+Task_IntroLoadRayquazaLightningScene:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3792,20 +3792,20 @@ Task_IntroLoadRayquazaLightningScene: @ 0x0816E89C
 	bx r0
 	.align 2, 0
 _0816E8FC: .4byte gIntroRayquaza_Tilemap
-_0816E900: .4byte 0x0600E000
+_0816E900: .4byte VRAM + 0xE000
 _0816E904: .4byte gIntroRayquazaClouds_Tilemap
-_0816E908: .4byte 0x0600C000
+_0816E908: .4byte VRAM + 0xC000
 _0816E90C: .4byte gIntroRayquaza_Gfx
 _0816E910: .4byte VRAM + 0x4000
 _0816E914: .4byte gIntroRayquazaClouds_Gfx
-_0816E918: .4byte 0x03005B60
+_0816E918: .4byte gTasks
 _0816E91C: .4byte Task_IntroRayquazaLightningScene
 _0816E920: .4byte sSpriteSheet_Lightning
 _0816E924: .4byte sSpritePalette_Lightning
 	thumb_func_end Task_IntroLoadRayquazaLightningScene
 
 	thumb_func_start Task_IntroRayquazaLightningScene
-Task_IntroRayquazaLightningScene: @ 0x0816E928
+Task_IntroRayquazaLightningScene:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3824,7 +3824,7 @@ Task_IntroRayquazaLightningScene: @ 0x0816E928
 	beq _0816E956
 	b _0816EA46
 	.align 2, 0
-_0816E94C: .4byte 0x03005B68
+_0816E94C: .4byte sTaskWork1
 _0816E950:
 	cmp r0, #2
 	beq _0816EA30
@@ -3948,7 +3948,7 @@ _0816EA4C: .4byte Task_IntroLoadRayquazaGlowScene
 	thumb_func_end Task_IntroRayquazaLightningScene
 
 	thumb_func_start SpriteCB_IntroRayquazaLightning
-SpriteCB_IntroRayquazaLightning: @ 0x0816EA50
+SpriteCB_IntroRayquazaLightning:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -4044,7 +4044,7 @@ _0816EB00: .4byte gPlttBufferFaded + 0xBA
 	thumb_func_end SpriteCB_IntroRayquazaLightning
 
 	thumb_func_start Task_IntroLoadRayquazaGlowScene
-Task_IntroLoadRayquazaGlowScene: @ 0x0816EB04
+Task_IntroLoadRayquazaGlowScene:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -4098,7 +4098,7 @@ Task_IntroLoadRayquazaGlowScene: @ 0x0816EB04
 	.align 2, 0
 _0816EB74: .4byte sSpriteSheet_RayquazaOrb
 _0816EB78: .4byte sSpritePalette_RayquazaOrb
-_0816EB7C: .4byte 0x03005B60
+_0816EB7C: .4byte gTasks
 _0816EB80: .4byte Task_IntroRayquazaGlowScene_0
 _0816EB84: .4byte 0x0000FFDE
 _0816EB88: .4byte 0x2949
@@ -4108,7 +4108,7 @@ _0816EB94: .4byte Task_IntroRayquazaGlowScene_1
 	thumb_func_end Task_IntroLoadRayquazaGlowScene
 
 	thumb_func_start Task_IntroRayquazaGlowScene_0
-Task_IntroRayquazaGlowScene_0: @ 0x0816EB98
+Task_IntroRayquazaGlowScene_0:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4140,7 +4140,7 @@ _0816EBBA:
 	beq _0816EBE2
 	b _0816EC6A
 	.align 2, 0
-_0816EBD4: .4byte 0x03005B68
+_0816EBD4: .4byte sTaskWork1
 _0816EBD8:
 	cmp r1, #2
 	beq _0816EC1E
@@ -4228,7 +4228,7 @@ _0816EC70: .4byte Task_EndIntroMovie
 	thumb_func_end Task_IntroRayquazaGlowScene_0
 
 	thumb_func_start Task_EndIntroMovie
-Task_EndIntroMovie: @ 0x0816EC74
+Task_EndIntroMovie:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4242,7 +4242,7 @@ _0816EC88: .4byte MainCB2_EndIntro
 	thumb_func_end Task_EndIntroMovie
 
 	thumb_func_start Task_IntroRayquazaGlowScene_1
-Task_IntroRayquazaGlowScene_1: @ 0x0816EC8C
+Task_IntroRayquazaGlowScene_1:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -4267,7 +4267,7 @@ _0816ECAE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0816ECB8: .4byte 0x03005B68
+_0816ECB8: .4byte sTaskWork1
 _0816ECBC: .4byte .LTask_IntroRayquazaGlowScene_1_JumpTable
 .LTask_IntroRayquazaGlowScene_1_JumpTable: @ jump table
 	.4byte .LTask_IntroRayquazaGlowScene_1_Case0 @ case 0
@@ -4503,7 +4503,7 @@ _0816EEA0: .4byte gPaletteFade
 	thumb_func_end Task_IntroRayquazaGlowScene_1
 
 	thumb_func_start intro_reset_and_hide_bgs
-intro_reset_and_hide_bgs: @ 0x0816EEA4
+intro_reset_and_hide_bgs:
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -4547,7 +4547,7 @@ intro_reset_and_hide_bgs: @ 0x0816EEA4
 	thumb_func_end intro_reset_and_hide_bgs
 
 	thumb_func_start Task_IntroWaterDrops_1
-Task_IntroWaterDrops_1: @ 0x0816EF0C
+Task_IntroWaterDrops_1:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4579,7 +4579,7 @@ _0816EF2C:
 	movs r0, #0x40
 	b _0816EF90
 	.align 2, 0
-_0816EF4C: .4byte 0x03005B60
+_0816EF4C: .4byte gTasks
 _0816EF50: .4byte gTitleScreenAlphaBlend
 _0816EF54:
 	ldrh r1, [r4, #0xa]
@@ -4637,7 +4637,7 @@ _0816EFBE:
 	thumb_func_end Task_IntroWaterDrops_1
 
 	thumb_func_start Task_IntroWaterDrops_2
-Task_IntroWaterDrops_2: @ 0x0816EFC4
+Task_IntroWaterDrops_2:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4669,7 +4669,7 @@ _0816EFE4:
 	movs r0, #0
 	b _0816F048
 	.align 2, 0
-_0816F004: .4byte 0x03005B60
+_0816F004: .4byte gTasks
 _0816F008: .4byte gTitleScreenAlphaBlend
 _0816F00C:
 	ldrh r1, [r4, #0xa]
@@ -4736,7 +4736,7 @@ _0816F086:
 	thumb_func_end Task_IntroWaterDrops_2
 
 	thumb_func_start PanFadeAndZoomScreen
-PanFadeAndZoomScreen: @ 0x0816F08C
+PanFadeAndZoomScreen:
 	push {r4, lr}
 	sub sp, #0x24
 	lsls r2, r2, #0x10
@@ -4787,7 +4787,7 @@ PanFadeAndZoomScreen: @ 0x0816F08C
 	thumb_func_end PanFadeAndZoomScreen
 
 	thumb_func_start SpriteCB_WaterDrop_Ripple
-SpriteCB_WaterDrop_Ripple: @ 0x0816F0FC
+SpriteCB_WaterDrop_Ripple:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4863,7 +4863,7 @@ _0816F17E:
 	thumb_func_end SpriteCB_WaterDrop_Ripple
 
 	thumb_func_start SpriteCB_WaterDropHalf
-SpriteCB_WaterDropHalf: @ 0x0816F188
+SpriteCB_WaterDropHalf:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, _0816F1FC
@@ -4954,7 +4954,7 @@ _0816F230:
 	thumb_func_end SpriteCB_WaterDropHalf
 
 	thumb_func_start SpriteCB_WaterDrop
-SpriteCB_WaterDrop: @ 0x0816F238
+SpriteCB_WaterDrop:
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0x2e
@@ -4971,7 +4971,7 @@ _0816F24C: .4byte SpriteCB_WaterDrop_Slide
 	thumb_func_end SpriteCB_WaterDrop
 
 	thumb_func_start SpriteCB_WaterDrop_Slide
-SpriteCB_WaterDrop_Slide: @ 0x0816F250
+SpriteCB_WaterDrop_Slide:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5142,7 +5142,7 @@ _0816F394: .4byte gSineTable
 	thumb_func_end SpriteCB_WaterDrop_Slide
 
 	thumb_func_start SpriteCB_WaterDrop_ReachLeafEnd
-SpriteCB_WaterDrop_ReachLeafEnd: @ 0x0816F398
+SpriteCB_WaterDrop_ReachLeafEnd:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5233,7 +5233,7 @@ _0816F440: .4byte SpriteCB_WaterDrop_DangleFromLeaf
 	thumb_func_end SpriteCB_WaterDrop_ReachLeafEnd
 
 	thumb_func_start SpriteCB_WaterDrop_DangleFromLeaf
-SpriteCB_WaterDrop_DangleFromLeaf: @ 0x0816F444
+SpriteCB_WaterDrop_DangleFromLeaf:
 	push {r4, lr}
 	adds r1, r0, #0
 	movs r2, #0x2e
@@ -5296,7 +5296,7 @@ _0816F4B0: .4byte SpriteCB_WaterDropFall_2
 	thumb_func_end SpriteCB_WaterDrop_DangleFromLeaf
 
 	thumb_func_start SpriteCB_WaterDropFall_2
-SpriteCB_WaterDropFall_2: @ 0x0816F4B4
+SpriteCB_WaterDropFall_2:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r2, [r4, #0x22]
@@ -5363,7 +5363,7 @@ _0816F530: .4byte SpriteCB_WaterDrop_Ripple
 	thumb_func_end SpriteCB_WaterDropFall_2
 
 	thumb_func_start SpriteCB_WaterDropFall
-SpriteCB_WaterDropFall: @ 0x0816F534
+SpriteCB_WaterDropFall:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r2, [r4, #0x22]
@@ -5430,7 +5430,7 @@ _0816F5B0: .4byte SpriteCB_WaterDrop_Ripple
 	thumb_func_end SpriteCB_WaterDropFall
 
 	thumb_func_start CreateWaterDrop
-CreateWaterDrop: @ 0x0816F5B4
+CreateWaterDrop:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5676,7 +5676,7 @@ _0816F7B4: .4byte SpriteCB_WaterDropHalf
 	thumb_func_end CreateWaterDrop
 
 	thumb_func_start SpriteCB_IntroGraphicsBicycle
-SpriteCB_IntroGraphicsBicycle: @ 0x0816F7B8
+SpriteCB_IntroGraphicsBicycle:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -5717,7 +5717,7 @@ _0816F7D0: .4byte .LSpriteCB_IntroGraphicsBicycle_JumpTable
 	adds r0, #1
 	b _0816F844
 	.align 2, 0
-_0816F810: .4byte 0x03005FE0
+_0816F810: .4byte sSaveAndFrontendWork14
 .LSpriteCB_IntroGraphicsBicycle_Case2:
 	ldrh r2, [r4, #0x20]
 	movs r1, #0x20
@@ -5734,7 +5734,7 @@ _0816F82A:
 	adds r0, r2, #1
 	b _0816F844
 	.align 2, 0
-_0816F830: .4byte 0x03005FE0
+_0816F830: .4byte sSaveAndFrontendWork14
 .LSpriteCB_IntroGraphicsBicycle_Case4:
 	ldrh r2, [r4, #0x20]
 	movs r0, #0x20
@@ -5762,7 +5762,7 @@ _0816F852:
 	strh r0, [r4, #0x26]
 	b _0816F88E
 	.align 2, 0
-_0816F860: .4byte 0x03005FE0
+_0816F860: .4byte sSaveAndFrontendWork14
 _0816F864:
 	bl Random
 	movs r1, #3
@@ -5794,7 +5794,7 @@ _0816F88E:
 	thumb_func_end SpriteCB_IntroGraphicsBicycle
 
 	thumb_func_start SpriteCB_IntroGraphicsFlygon
-SpriteCB_IntroGraphicsFlygon: @ 0x0816F894
+SpriteCB_IntroGraphicsFlygon:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -5871,7 +5871,7 @@ _0816F918: .4byte sFlygonYOffset
 	thumb_func_end SpriteCB_IntroGraphicsFlygon
 
 	thumb_func_start SpriteCB_LogoLetter
-SpriteCB_LogoLetter: @ 0x0816F91C
+SpriteCB_LogoLetter:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x2e
@@ -5931,7 +5931,7 @@ _0816F982:
 	strh r0, [r5, #0x34]
 	b _0816FB30
 	.align 2, 0
-_0816F994: .4byte 0x03005FE0
+_0816F994: .4byte sSaveAndFrontendWork14
 .LSpriteCB_LogoLetter_Case2:
 	ldrh r1, [r5, #0x34]
 	movs r2, #0x34
@@ -6086,7 +6086,7 @@ _0816FADE:
 	strh r0, [r5, #0x2e]
 	b _0816FB30
 	.align 2, 0
-_0816FAE8: .4byte 0x03005FE0
+_0816FAE8: .4byte sSaveAndFrontendWork14
 .LSpriteCB_LogoLetter_Case5:
 	ldr r1, _0816FB38
 	movs r2, #0x32
@@ -6131,7 +6131,7 @@ _0816FB38: .4byte sGameFreakLettersMoveSpeed
 	thumb_func_end SpriteCB_LogoLetter
 
 	thumb_func_start SpriteCB_GameFreakLogo
-SpriteCB_GameFreakLogo: @ 0x0816FB3C
+SpriteCB_GameFreakLogo:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -6161,7 +6161,7 @@ _0816FB58:
 	strb r1, [r2]
 	b _0816FB88
 	.align 2, 0
-_0816FB70: .4byte 0x03005FE0
+_0816FB70: .4byte sSaveAndFrontendWork14
 _0816FB74:
 	ldr r0, _0816FB90
 	ldr r1, [r0]
@@ -6178,7 +6178,7 @@ _0816FB88:
 	strh r0, [r4, #0x2e]
 	b _0816FBA8
 	.align 2, 0
-_0816FB90: .4byte 0x03005FE0
+_0816FB90: .4byte sSaveAndFrontendWork14
 _0816FB94:
 	adds r0, r4, #0
 	adds r0, #0x3f
@@ -6197,7 +6197,7 @@ _0816FBA8:
 	thumb_func_end SpriteCB_GameFreakLogo
 
 	thumb_func_start CreatePart1Animations
-CreatePart1Animations: @ 0x0816FBB0
+CreatePart1Animations:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6337,7 +6337,7 @@ _0816FCD0: .4byte sSpriteTemplate_GameFreakLogo
 	thumb_func_end CreatePart1Animations
 
 	thumb_func_start SpriteCB_FlygonSilhouette
-SpriteCB_FlygonSilhouette: @ 0x0816FCD4
+SpriteCB_FlygonSilhouette:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -6521,7 +6521,7 @@ _0816FE30:
 	thumb_func_end SpriteCB_FlygonSilhouette
 
 	thumb_func_start SpriteCB_IntroRayquazaHyperbeam
-SpriteCB_IntroRayquazaHyperbeam: @ 0x0816FE38
+SpriteCB_IntroRayquazaHyperbeam:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0

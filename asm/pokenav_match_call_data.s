@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start MatchCallGetFunctionIndex
-MatchCallGetFunctionIndex: @ 0x081D0C90
+MatchCallGetFunctionIndex:
 	push {lr}
 	ldrb r0, [r0]
 	cmp r0, #5
@@ -44,7 +44,7 @@ _081D0CD2:
 	thumb_func_end MatchCallGetFunctionIndex
 
 	thumb_func_start GetTrainerIdxByRematchIdx
-GetTrainerIdxByRematchIdx: @ 0x081D0CD8
+GetTrainerIdxByRematchIdx:
 	ldr r1, _081D0CE4
 	lsls r0, r0, #4
 	adds r0, r0, r1
@@ -55,7 +55,7 @@ _081D0CE4: .4byte gRematchTable
 	thumb_func_end GetTrainerIdxByRematchIdx
 
 	thumb_func_start GetRematchIdxByTrainerIdx
-GetRematchIdxByTrainerIdx: @ 0x081D0CE8
+GetRematchIdxByTrainerIdx:
 	push {lr}
 	adds r3, r0, #0
 	movs r1, #0
@@ -81,7 +81,7 @@ _081D0D0C:
 	thumb_func_end GetRematchIdxByTrainerIdx
 
 	thumb_func_start MatchCallFlagGetByIndex
-MatchCallFlagGetByIndex: @ 0x081D0D10
+MatchCallFlagGetByIndex:
 	push {r4, lr}
 	cmp r0, #0x14
 	bhi _081D0D3C
@@ -110,7 +110,7 @@ _081D0D3E:
 	thumb_func_end MatchCallFlagGetByIndex
 
 	thumb_func_start MatchCallGetFlag_Type0
-MatchCallGetFlag_Type0: @ 0x081D0D44
+MatchCallGetFlag_Type0:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #2]
@@ -133,7 +133,7 @@ _081D0D62:
 	thumb_func_end MatchCallGetFlag_Type0
 
 	thumb_func_start MatchCallGetFlag_Type1
-MatchCallGetFlag_Type1: @ 0x081D0D68
+MatchCallGetFlag_Type1:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #2]
@@ -156,7 +156,7 @@ _081D0D86:
 	thumb_func_end MatchCallGetFlag_Type1
 
 	thumb_func_start MatchCallGetFlag_Type2
-MatchCallGetFlag_Type2: @ 0x081D0D8C
+MatchCallGetFlag_Type2:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #2]
@@ -179,7 +179,7 @@ _081D0DAA:
 	thumb_func_end MatchCallGetFlag_Type2
 
 	thumb_func_start MatchCallGetFlag_Type4
-MatchCallGetFlag_Type4: @ 0x081D0DB0
+MatchCallGetFlag_Type4:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081D0DC4
@@ -191,7 +191,7 @@ MatchCallGetFlag_Type4: @ 0x081D0DB0
 	movs r0, #0
 	b _081D0DE2
 	.align 2, 0
-_081D0DC4: .4byte 0x03005AF0
+_081D0DC4: .4byte gSaveBlock2Ptr
 _081D0DC8:
 	ldrh r1, [r2, #2]
 	ldr r0, _081D0DDC
@@ -213,7 +213,7 @@ _081D0DE2:
 	thumb_func_end MatchCallGetFlag_Type4
 
 	thumb_func_start MatchCallGetFlag_Type3
-MatchCallGetFlag_Type3: @ 0x081D0DE8
+MatchCallGetFlag_Type3:
 	push {lr}
 	ldrh r0, [r0, #2]
 	bl FlagGet
@@ -224,7 +224,7 @@ MatchCallGetFlag_Type3: @ 0x081D0DE8
 	thumb_func_end MatchCallGetFlag_Type3
 
 	thumb_func_start MatchCallMapSecGetByIndex
-MatchCallMapSecGetByIndex: @ 0x081D0DF8
+MatchCallMapSecGetByIndex:
 	push {r4, lr}
 	cmp r0, #0x14
 	bhi _081D0E28
@@ -255,19 +255,19 @@ _081D0E2A:
 	thumb_func_end MatchCallMapSecGetByIndex
 
 	thumb_func_start MatchCallGetMapSec_Type0
-MatchCallGetMapSec_Type0: @ 0x081D0E30
+MatchCallGetMapSec_Type0:
 	ldrb r0, [r0, #1]
 	bx lr
 	thumb_func_end MatchCallGetMapSec_Type0
 
 	thumb_func_start MatchCallGetMapSec_Type1
-MatchCallGetMapSec_Type1: @ 0x081D0E34
+MatchCallGetMapSec_Type1:
 	ldrb r0, [r0, #1]
 	bx lr
 	thumb_func_end MatchCallGetMapSec_Type1
 
 	thumb_func_start MatchCallGetMapSec_Type2
-MatchCallGetMapSec_Type2: @ 0x081D0E38
+MatchCallGetMapSec_Type2:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r6, #0
@@ -298,19 +298,19 @@ _081D0E60:
 	thumb_func_end MatchCallGetMapSec_Type2
 
 	thumb_func_start MatchCallGetMapSec_Type4
-MatchCallGetMapSec_Type4: @ 0x081D0E6C
+MatchCallGetMapSec_Type4:
 	movs r0, #0xd5
 	bx lr
 	thumb_func_end MatchCallGetMapSec_Type4
 
 	thumb_func_start MatchCallGetMapSec_Type3
-MatchCallGetMapSec_Type3: @ 0x081D0E70
+MatchCallGetMapSec_Type3:
 	movs r0, #0xd5
 	bx lr
 	thumb_func_end MatchCallGetMapSec_Type3
 
 	thumb_func_start MatchCall_IsRematchable
-MatchCall_IsRematchable: @ 0x081D0E74
+MatchCall_IsRematchable:
 	push {r4, lr}
 	cmp r0, #0x14
 	bhi _081D0EA0
@@ -339,13 +339,13 @@ _081D0EA2:
 	thumb_func_end MatchCall_IsRematchable
 
 	thumb_func_start MatchCall_IsRematchable_Type3
-MatchCall_IsRematchable_Type3: @ 0x081D0EA8
+MatchCall_IsRematchable_Type3:
 	movs r0, #0
 	bx lr
 	thumb_func_end MatchCall_IsRematchable_Type3
 
 	thumb_func_start MatchCall_IsRematchable_Type1
-MatchCall_IsRematchable_Type1: @ 0x081D0EAC
+MatchCall_IsRematchable_Type1:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #4]
@@ -363,7 +363,7 @@ MatchCall_IsRematchable_Type1: @ 0x081D0EAC
 	lsrs r0, r0, #0x1f
 	b _081D0ED6
 	.align 2, 0
-_081D0ECC: .4byte 0x03005AEC
+_081D0ECC: .4byte gSaveBlock1Ptr
 _081D0ED0: .4byte 0x000009CA
 _081D0ED4:
 	movs r0, #0
@@ -374,7 +374,7 @@ _081D0ED6:
 	thumb_func_end MatchCall_IsRematchable_Type1
 
 	thumb_func_start MatchCall_IsRematchable_Type2
-MatchCall_IsRematchable_Type2: @ 0x081D0EDC
+MatchCall_IsRematchable_Type2:
 	ldr r1, _081D0EF4
 	ldr r1, [r1]
 	ldr r2, _081D0EF8
@@ -387,24 +387,24 @@ MatchCall_IsRematchable_Type2: @ 0x081D0EDC
 	lsrs r0, r0, #0x1f
 	bx lr
 	.align 2, 0
-_081D0EF4: .4byte 0x03005AEC
+_081D0EF4: .4byte gSaveBlock1Ptr
 _081D0EF8: .4byte 0x000009CA
 	thumb_func_end MatchCall_IsRematchable_Type2
 
 	thumb_func_start MatchCall_IsRematchable_Type4
-MatchCall_IsRematchable_Type4: @ 0x081D0EFC
+MatchCall_IsRematchable_Type4:
 	movs r0, #0
 	bx lr
 	thumb_func_end MatchCall_IsRematchable_Type4
 
 	thumb_func_start MatchCall_IsRematchable_Birch
-MatchCall_IsRematchable_Birch: @ 0x081D0F00
+MatchCall_IsRematchable_Birch:
 	movs r0, #0
 	bx lr
 	thumb_func_end MatchCall_IsRematchable_Birch
 
 	thumb_func_start MatchCall_HasCheckPage
-MatchCall_HasCheckPage: @ 0x081D0F04
+MatchCall_HasCheckPage:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	cmp r5, #0x14
@@ -452,37 +452,37 @@ _081D0F58: .4byte gPokenavMatchCallDataData_085F7A94
 	thumb_func_end MatchCall_HasCheckPage
 
 	thumb_func_start MatchCall_HasCheckPage_NPC
-MatchCall_HasCheckPage_NPC: @ 0x081D0F5C
+MatchCall_HasCheckPage_NPC:
 	movs r0, #0
 	bx lr
 	thumb_func_end MatchCall_HasCheckPage_NPC
 
 	thumb_func_start MatchCall_HasCheckPage_Trainer
-MatchCall_HasCheckPage_Trainer: @ 0x081D0F60
+MatchCall_HasCheckPage_Trainer:
 	movs r0, #1
 	bx lr
 	thumb_func_end MatchCall_HasCheckPage_Trainer
 
 	thumb_func_start MatchCall_HasCheckPage_Wally
-MatchCall_HasCheckPage_Wally: @ 0x081D0F64
+MatchCall_HasCheckPage_Wally:
 	movs r0, #1
 	bx lr
 	thumb_func_end MatchCall_HasCheckPage_Wally
 
 	thumb_func_start MatchCall_HasCheckPage_Rival
-MatchCall_HasCheckPage_Rival: @ 0x081D0F68
+MatchCall_HasCheckPage_Rival:
 	movs r0, #0
 	bx lr
 	thumb_func_end MatchCall_HasCheckPage_Rival
 
 	thumb_func_start MatchCall_IsRematchable_Type0
-MatchCall_IsRematchable_Type0: @ 0x081D0F6C
+MatchCall_IsRematchable_Type0:
 	movs r0, #0
 	bx lr
 	thumb_func_end MatchCall_IsRematchable_Type0
 
 	thumb_func_start MatchCall_GetRematchTableIdx
-MatchCall_GetRematchTableIdx: @ 0x081D0F70
+MatchCall_GetRematchTableIdx:
 	push {r4, lr}
 	cmp r0, #0x14
 	bhi _081D0F9C
@@ -511,37 +511,37 @@ _081D0F9E:
 	thumb_func_end MatchCall_GetRematchTableIdx
 
 	thumb_func_start MatchCall_GetRematchTableIdx_Type3
-MatchCall_GetRematchTableIdx_Type3: @ 0x081D0FA4
+MatchCall_GetRematchTableIdx_Type3:
 	movs r0, #0x4e
 	bx lr
 	thumb_func_end MatchCall_GetRematchTableIdx_Type3
 
 	thumb_func_start MatchCall_GetRematchTableIdx_Type1
-MatchCall_GetRematchTableIdx_Type1: @ 0x081D0FA8
+MatchCall_GetRematchTableIdx_Type1:
 	ldrh r0, [r0, #4]
 	bx lr
 	thumb_func_end MatchCall_GetRematchTableIdx_Type1
 
 	thumb_func_start MatchCall_GetRematchTableIdx_Type2
-MatchCall_GetRematchTableIdx_Type2: @ 0x081D0FAC
+MatchCall_GetRematchTableIdx_Type2:
 	ldrh r0, [r0, #4]
 	bx lr
 	thumb_func_end MatchCall_GetRematchTableIdx_Type2
 
 	thumb_func_start MatchCall_GetRematchTableIdx_Type4
-MatchCall_GetRematchTableIdx_Type4: @ 0x081D0FB0
+MatchCall_GetRematchTableIdx_Type4:
 	movs r0, #0x4e
 	bx lr
 	thumb_func_end MatchCall_GetRematchTableIdx_Type4
 
 	thumb_func_start MatchCall_GetRematchTableIdx_Type0
-MatchCall_GetRematchTableIdx_Type0: @ 0x081D0FB4
+MatchCall_GetRematchTableIdx_Type0:
 	movs r0, #0x4e
 	bx lr
 	thumb_func_end MatchCall_GetRematchTableIdx_Type0
 
 	thumb_func_start MatchCall_GetMessage
-MatchCall_GetMessage: @ 0x081D0FB8
+MatchCall_GetMessage:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	cmp r0, #0x14
@@ -569,7 +569,7 @@ _081D0FE8: .4byte sMatchCall_GetMessageFunctions
 	thumb_func_end MatchCall_GetMessage
 
 	thumb_func_start MatchCall_GetMessage_Type0
-MatchCall_GetMessage_Type0: @ 0x081D0FEC
+MatchCall_GetMessage_Type0:
 	push {lr}
 	ldr r0, [r0, #0xc]
 	bl MatchCall_BufferCallMessageText
@@ -578,7 +578,7 @@ MatchCall_GetMessage_Type0: @ 0x081D0FEC
 	thumb_func_end MatchCall_GetMessage_Type0
 
 	thumb_func_start MatchCall_GetMessage_Type1
-MatchCall_GetMessage_Type1: @ 0x081D0FF8
+MatchCall_GetMessage_Type1:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -598,7 +598,7 @@ _081D1014:
 	thumb_func_end MatchCall_GetMessage_Type1
 
 	thumb_func_start MatchCall_GetMessage_Type2
-MatchCall_GetMessage_Type2: @ 0x081D1018
+MatchCall_GetMessage_Type2:
 	push {lr}
 	ldr r0, [r0, #0xc]
 	bl MatchCall_BufferCallMessageText
@@ -607,7 +607,7 @@ MatchCall_GetMessage_Type2: @ 0x081D1018
 	thumb_func_end MatchCall_GetMessage_Type2
 
 	thumb_func_start MatchCall_GetMessage_Type4
-MatchCall_GetMessage_Type4: @ 0x081D1024
+MatchCall_GetMessage_Type4:
 	push {lr}
 	ldr r0, [r0, #0xc]
 	bl MatchCall_BufferCallMessageText
@@ -616,7 +616,7 @@ MatchCall_GetMessage_Type4: @ 0x081D1024
 	thumb_func_end MatchCall_GetMessage_Type4
 
 	thumb_func_start MatchCall_GetMessage_Type3
-MatchCall_GetMessage_Type3: @ 0x081D1030
+MatchCall_GetMessage_Type3:
 	push {lr}
 	adds r0, r1, #0
 	bl BufferPokedexRatingForMatchCall
@@ -625,7 +625,7 @@ MatchCall_GetMessage_Type3: @ 0x081D1030
 	thumb_func_end MatchCall_GetMessage_Type3
 
 	thumb_func_start MatchCall_BufferCallMessageText
-MatchCall_BufferCallMessageText: @ 0x081D103C
+MatchCall_BufferCallMessageText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -678,7 +678,7 @@ _081D1098: .4byte 0x0000FFFF
 	thumb_func_end MatchCall_BufferCallMessageText
 
 	thumb_func_start MatchCall_BufferCallMessageTextByRematchTeam
-MatchCall_BufferCallMessageTextByRematchTeam: @ 0x081D109C
+MatchCall_BufferCallMessageTextByRematchTeam:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -787,12 +787,12 @@ _081D115C:
 	bx r0
 	.align 2, 0
 _081D116C: .4byte 0x864
-_081D1170: .4byte 0x03005AEC
+_081D1170: .4byte gSaveBlock1Ptr
 _081D1174: .4byte 0x000009CA
 	thumb_func_end MatchCall_BufferCallMessageTextByRematchTeam
 
 	thumb_func_start MatchCall_GetNameAndDesc
-MatchCall_GetNameAndDesc: @ 0x081D1178
+MatchCall_GetNameAndDesc:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r6, r2, #0
@@ -822,7 +822,7 @@ _081D11AC: .4byte sMatchCall_GetNameAndDescFunctions
 	thumb_func_end MatchCall_GetNameAndDesc
 
 	thumb_func_start MatchCall_GetNameAndDesc_Type3
-MatchCall_GetNameAndDesc_Type3: @ 0x081D11B0
+MatchCall_GetNameAndDesc_Type3:
 	ldr r3, [r0, #4]
 	str r3, [r1]
 	ldr r0, [r0, #8]
@@ -832,7 +832,7 @@ MatchCall_GetNameAndDesc_Type3: @ 0x081D11B0
 	thumb_func_end MatchCall_GetNameAndDesc_Type3
 
 	thumb_func_start MatchCall_GetNameAndDesc_Type1
-MatchCall_GetNameAndDesc_Type1: @ 0x081D11BC
+MatchCall_GetNameAndDesc_Type1:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	adds r4, r0, #0
@@ -853,7 +853,7 @@ _081D11D2:
 	thumb_func_end MatchCall_GetNameAndDesc_Type1
 
 	thumb_func_start MatchCall_GetNameAndDesc_Type2
-MatchCall_GetNameAndDesc_Type2: @ 0x081D11DC
+MatchCall_GetNameAndDesc_Type2:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -868,7 +868,7 @@ MatchCall_GetNameAndDesc_Type2: @ 0x081D11DC
 	thumb_func_end MatchCall_GetNameAndDesc_Type2
 
 	thumb_func_start MatchCall_GetNameAndDesc_Type4
-MatchCall_GetNameAndDesc_Type4: @ 0x081D11F4
+MatchCall_GetNameAndDesc_Type4:
 	ldr r3, [r0, #4]
 	str r3, [r1]
 	ldr r0, [r0, #8]
@@ -878,7 +878,7 @@ MatchCall_GetNameAndDesc_Type4: @ 0x081D11F4
 	thumb_func_end MatchCall_GetNameAndDesc_Type4
 
 	thumb_func_start MatchCall_GetNameAndDesc_Type0
-MatchCall_GetNameAndDesc_Type0: @ 0x081D1200
+MatchCall_GetNameAndDesc_Type0:
 	ldr r3, [r0, #4]
 	str r3, [r1]
 	ldr r0, [r0, #8]
@@ -888,7 +888,7 @@ MatchCall_GetNameAndDesc_Type0: @ 0x081D1200
 	thumb_func_end MatchCall_GetNameAndDesc_Type0
 
 	thumb_func_start MatchCall_GetNameAndDescByRematchIdx
-MatchCall_GetNameAndDescByRematchIdx: @ 0x081D120C
+MatchCall_GetNameAndDescByRematchIdx:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -913,7 +913,7 @@ _081D1238: .4byte gTrainerClassNames
 	thumb_func_end MatchCall_GetNameAndDescByRematchIdx
 
 	thumb_func_start MatchCall_GetOverrideFlavorText
-MatchCall_GetOverrideFlavorText: @ 0x081D123C
+MatchCall_GetOverrideFlavorText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -992,7 +992,7 @@ _081D12C0:
 	thumb_func_end MatchCall_GetOverrideFlavorText
 
 	thumb_func_start MatchCall_GetOverrideFacilityClass
-MatchCall_GetOverrideFacilityClass: @ 0x081D12CC
+MatchCall_GetOverrideFacilityClass:
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -1018,7 +1018,7 @@ _081D12F0:
 	thumb_func_end MatchCall_GetOverrideFacilityClass
 
 	thumb_func_start MatchCall_HasRematchId
-MatchCall_HasRematchId: @ 0x081D12F4
+MatchCall_HasRematchId:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -1044,7 +1044,7 @@ _081D1314:
 	thumb_func_end MatchCall_HasRematchId
 
 	thumb_func_start SetMatchCallRegisteredFlag
-SetMatchCallRegisteredFlag: @ 0x081D131C
+SetMatchCallRegisteredFlag:
 	push {lr}
 	ldr r0, _081D133C
 	ldrh r0, [r0]

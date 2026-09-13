@@ -4,67 +4,67 @@
 .syntax unified
 
 	thumb_func_start GetSavedWonderNews
-GetSavedWonderNews: @ 0x0801AAE0
+GetSavedWonderNews:
 	ldr r0, _0801AAEC
 	ldr r0, [r0]
 	ldr r1, _0801AAF0
 	adds r0, r0, r1
 	bx lr
 	.align 2, 0
-_0801AAEC: .4byte 0x03005AEC
+_0801AAEC: .4byte gSaveBlock1Ptr
 _0801AAF0: .4byte 0x3230
 	thumb_func_end GetSavedWonderNews
 
 	thumb_func_start GetSavedWonderCard
-GetSavedWonderCard: @ 0x0801AAF4
+GetSavedWonderCard:
 	ldr r0, _0801AB00
 	ldr r0, [r0]
 	ldr r1, _0801AB04
 	adds r0, r0, r1
 	bx lr
 	.align 2, 0
-_0801AB00: .4byte 0x03005AEC
+_0801AB00: .4byte gSaveBlock1Ptr
 _0801AB04: .4byte 0x3314
 	thumb_func_end GetSavedWonderCard
 
 	thumb_func_start sav1_get_mevent_buffer_2
-sav1_get_mevent_buffer_2: @ 0x0801AB08
+sav1_get_mevent_buffer_2:
 	ldr r0, _0801AB14
 	ldr r0, [r0]
 	ldr r1, _0801AB18
 	adds r0, r0, r1
 	bx lr
 	.align 2, 0
-_0801AB14: .4byte 0x03005AEC
+_0801AB14: .4byte gSaveBlock1Ptr
 _0801AB18: .4byte 0x000033BC
 	thumb_func_end sav1_get_mevent_buffer_2
 
 	thumb_func_start GetSavedWonderNewsMetadata
-GetSavedWonderNewsMetadata: @ 0x0801AB1C
+GetSavedWonderNewsMetadata:
 	ldr r0, _0801AB28
 	ldr r0, [r0]
 	ldr r1, _0801AB2C
 	adds r0, r0, r1
 	bx lr
 	.align 2, 0
-_0801AB28: .4byte 0x03005AEC
+_0801AB28: .4byte gSaveBlock1Ptr
 _0801AB2C: .4byte 0x000033E8
 	thumb_func_end GetSavedWonderNewsMetadata
 
 	thumb_func_start GetQuestionnaireWordsPtr
-GetQuestionnaireWordsPtr: @ 0x0801AB30
+GetQuestionnaireWordsPtr:
 	ldr r0, _0801AB3C
 	ldr r0, [r0]
 	ldr r1, _0801AB40
 	adds r0, r0, r1
 	bx lr
 	.align 2, 0
-_0801AB3C: .4byte 0x03005AEC
+_0801AB3C: .4byte gSaveBlock1Ptr
 _0801AB40: .4byte 0x000033E0
 	thumb_func_end GetQuestionnaireWordsPtr
 
 	thumb_func_start DestroyWonderNews
-DestroyWonderNews: @ 0x0801AB44
+DestroyWonderNews:
 	push {lr}
 	bl s_DestroyWonderNews
 	pop {r0}
@@ -73,7 +73,7 @@ DestroyWonderNews: @ 0x0801AB44
 	thumb_func_end DestroyWonderNews
 
 	thumb_func_start SaveWonderNews
-SaveWonderNews: @ 0x0801AB50
+SaveWonderNews:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl ValidateWonderNews
@@ -100,7 +100,7 @@ SaveWonderNews: @ 0x0801AB50
 	movs r0, #1
 	b _0801AB9A
 	.align 2, 0
-_0801AB8C: .4byte 0x03005AEC
+_0801AB8C: .4byte gSaveBlock1Ptr
 _0801AB90: .4byte 0x3230
 _0801AB94: .4byte 0x0000322C
 _0801AB98:
@@ -112,7 +112,7 @@ _0801AB9A:
 	thumb_func_end SaveWonderNews
 
 	thumb_func_start ValidateReceivedWonderNews
-ValidateReceivedWonderNews: @ 0x0801ABA0
+ValidateReceivedWonderNews:
 	push {r4, lr}
 	ldr r4, _0801ABD0
 	ldr r0, [r4]
@@ -136,7 +136,7 @@ ValidateReceivedWonderNews: @ 0x0801ABA0
 	movs r0, #1
 	b _0801ABDE
 	.align 2, 0
-_0801ABD0: .4byte 0x03005AEC
+_0801ABD0: .4byte gSaveBlock1Ptr
 _0801ABD4: .4byte 0x3230
 _0801ABD8: .4byte 0x0000322C
 _0801ABDC:
@@ -148,7 +148,7 @@ _0801ABDE:
 	thumb_func_end ValidateReceivedWonderNews
 
 	thumb_func_start ValidateWonderNews
-ValidateWonderNews: @ 0x0801ABE4
+ValidateWonderNews:
 	push {lr}
 	ldrh r0, [r0]
 	cmp r0, #0
@@ -164,7 +164,7 @@ _0801ABF2:
 	thumb_func_end ValidateWonderNews
 
 	thumb_func_start WonderNews_Test_Unk_02
-WonderNews_Test_Unk_02: @ 0x0801ABF8
+WonderNews_Test_Unk_02:
 	push {lr}
 	ldr r0, _0801AC0C
 	ldr r0, [r0]
@@ -176,7 +176,7 @@ WonderNews_Test_Unk_02: @ 0x0801ABF8
 	movs r0, #1
 	b _0801AC16
 	.align 2, 0
-_0801AC0C: .4byte 0x03005AEC
+_0801AC0C: .4byte gSaveBlock1Ptr
 _0801AC10: .4byte 0x3230
 _0801AC14:
 	movs r0, #0
@@ -187,7 +187,7 @@ _0801AC16:
 	thumb_func_end WonderNews_Test_Unk_02
 
 	thumb_func_start s_DestroyWonderNews
-s_DestroyWonderNews: @ 0x0801AC1C
+s_DestroyWonderNews:
 	push {r4, lr}
 	sub sp, #4
 	movs r4, #0
@@ -208,12 +208,12 @@ s_DestroyWonderNews: @ 0x0801AC1C
 	bx r0
 	.align 2, 0
 _0801AC44: .4byte PLTT + 0x38
-_0801AC48: .4byte 0x03005AEC
+_0801AC48: .4byte gSaveBlock1Ptr
 _0801AC4C: .4byte 0x0000322C
 	thumb_func_end s_DestroyWonderNews
 
 	thumb_func_start ClearSavedWonderNewsMetadata
-ClearSavedWonderNewsMetadata: @ 0x0801AC50
+ClearSavedWonderNewsMetadata:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -232,7 +232,7 @@ _0801AC70: .4byte PLTT + 0x1
 	thumb_func_end ClearSavedWonderNewsMetadata
 
 	thumb_func_start IsWonderNewsSameAsSaved
-IsWonderNewsSameAsSaved: @ 0x0801AC74
+IsWonderNewsSameAsSaved:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _0801AC8C
@@ -246,7 +246,7 @@ _0801AC88:
 	movs r0, #0
 	b _0801ACAA
 	.align 2, 0
-_0801AC8C: .4byte 0x03005AEC
+_0801AC8C: .4byte gSaveBlock1Ptr
 _0801AC90: .4byte 0x3230
 _0801AC94:
 	movs r2, #0
@@ -268,7 +268,7 @@ _0801ACAA:
 	thumb_func_end IsWonderNewsSameAsSaved
 
 	thumb_func_start DestroyWonderCard
-DestroyWonderCard: @ 0x0801ACB0
+DestroyWonderCard:
 	push {lr}
 	bl ClearSavedWonderCard
 	bl ClearSavedWonderCardMetadata
@@ -284,12 +284,12 @@ DestroyWonderCard: @ 0x0801ACB0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801ACDC: .4byte 0x03005AF0
+_0801ACDC: .4byte gSaveBlock2Ptr
 _0801ACE0: .4byte 0x00000BEC
 	thumb_func_end DestroyWonderCard
 
 	thumb_func_start SaveWonderCard
-SaveWonderCard: @ 0x0801ACE4
+SaveWonderCard:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl ValidateWonderCard
@@ -321,7 +321,7 @@ SaveWonderCard: @ 0x0801ACE4
 	movs r0, #1
 	b _0801AD3A
 	.align 2, 0
-_0801AD28: .4byte 0x03005AEC
+_0801AD28: .4byte gSaveBlock1Ptr
 _0801AD2C: .4byte 0x3314
 _0801AD30: .4byte 0x3310
 _0801AD34: .4byte 0x000033BC
@@ -334,7 +334,7 @@ _0801AD3A:
 	thumb_func_end SaveWonderCard
 
 	thumb_func_start ValidateReceivedWonderCard
-ValidateReceivedWonderCard: @ 0x0801AD40
+ValidateReceivedWonderCard:
 	push {r4, r5, lr}
 	ldr r5, _0801AD78
 	ldr r0, [r5]
@@ -361,7 +361,7 @@ ValidateReceivedWonderCard: @ 0x0801AD40
 	movs r0, #1
 	b _0801AD86
 	.align 2, 0
-_0801AD78: .4byte 0x03005AEC
+_0801AD78: .4byte gSaveBlock1Ptr
 _0801AD7C: .4byte 0x3310
 _0801AD80: .4byte 0x3314
 _0801AD84:
@@ -373,7 +373,7 @@ _0801AD86:
 	thumb_func_end ValidateReceivedWonderCard
 
 	thumb_func_start ValidateWonderCard
-ValidateWonderCard: @ 0x0801AD8C
+ValidateWonderCard:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2]
@@ -410,7 +410,7 @@ _0801ADC4:
 	thumb_func_end ValidateWonderCard
 
 	thumb_func_start WonderCard_Test_Unk_08_6
-WonderCard_Test_Unk_08_6: @ 0x0801ADC8
+WonderCard_Test_Unk_08_6:
 	push {lr}
 	ldr r0, _0801ADE0
 	ldr r0, [r0]
@@ -424,7 +424,7 @@ WonderCard_Test_Unk_08_6: @ 0x0801ADC8
 	movs r0, #1
 	b _0801ADEA
 	.align 2, 0
-_0801ADE0: .4byte 0x03005AEC
+_0801ADE0: .4byte gSaveBlock1Ptr
 _0801ADE4: .4byte 0x3314
 _0801ADE8:
 	movs r0, #0
@@ -435,7 +435,7 @@ _0801ADEA:
 	thumb_func_end WonderCard_Test_Unk_08_6
 
 	thumb_func_start ClearSavedWonderCard
-ClearSavedWonderCard: @ 0x0801ADF0
+ClearSavedWonderCard:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r5, #0
@@ -456,14 +456,14 @@ ClearSavedWonderCard: @ 0x0801ADF0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801AE18: .4byte 0x03005AEC
+_0801AE18: .4byte gSaveBlock1Ptr
 _0801AE1C: .4byte 0x3314
 _0801AE20: .4byte PLTT + 0x29
 _0801AE24: .4byte 0x3310
 	thumb_func_end ClearSavedWonderCard
 
 	thumb_func_start ClearSavedWonderCardMetadata
-ClearSavedWonderCardMetadata: @ 0x0801AE28
+ClearSavedWonderCardMetadata:
 	push {r4, lr}
 	sub sp, #4
 	movs r4, #0
@@ -484,12 +484,12 @@ ClearSavedWonderCardMetadata: @ 0x0801AE28
 	bx r0
 	.align 2, 0
 _0801AE50: .4byte PLTT + 0x9
-_0801AE54: .4byte 0x03005AEC
+_0801AE54: .4byte gSaveBlock1Ptr
 _0801AE58: .4byte 0x000033B8
 	thumb_func_end ClearSavedWonderCardMetadata
 
 	thumb_func_start GetWonderCardFlagID
-GetWonderCardFlagID: @ 0x0801AE5C
+GetWonderCardFlagID:
 	push {lr}
 	bl ValidateReceivedWonderCard
 	cmp r0, #0
@@ -506,12 +506,12 @@ _0801AE74:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801AE78: .4byte 0x03005AEC
+_0801AE78: .4byte gSaveBlock1Ptr
 _0801AE7C: .4byte 0x3314
 	thumb_func_end GetWonderCardFlagID
 
 	thumb_func_start WonderCard_ResetInternalReceivedFlag
-WonderCard_ResetInternalReceivedFlag: @ 0x0801AE80
+WonderCard_ResetInternalReceivedFlag:
 	push {lr}
 	adds r2, r0, #0
 	ldrb r1, [r2, #8]
@@ -528,7 +528,7 @@ _0801AE94:
 	thumb_func_end WonderCard_ResetInternalReceivedFlag
 
 	thumb_func_start IsWonderCardFlagIDInValidRange
-IsWonderCardFlagIDInValidRange: @ 0x0801AE98
+IsWonderCardFlagIDInValidRange:
 	push {lr}
 	lsls r0, r0, #0x10
 	ldr r1, _0801AEAC
@@ -549,7 +549,7 @@ _0801AEB2:
 	thumb_func_end IsWonderCardFlagIDInValidRange
 
 	thumb_func_start CheckReceivedGiftFromWonderCard
-CheckReceivedGiftFromWonderCard: @ 0x0801AEB8
+CheckReceivedGiftFromWonderCard:
 	push {r4, lr}
 	bl GetWonderCardFlagID
 	lsls r0, r0, #0x10
@@ -583,7 +583,7 @@ _0801AEF2:
 	thumb_func_end CheckReceivedGiftFromWonderCard
 
 	thumb_func_start GetNumStampsInMetadata
-GetNumStampsInMetadata: @ 0x0801AEF8
+GetNumStampsInMetadata:
 	push {lr}
 	movs r3, #0
 	cmp r3, r1
@@ -610,7 +610,7 @@ _0801AF1A:
 	thumb_func_end GetNumStampsInMetadata
 
 	thumb_func_start IsStampInMetadata
-IsStampInMetadata: @ 0x0801AF20
+IsStampInMetadata:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -653,7 +653,7 @@ _0801AF5C:
 	thumb_func_end IsStampInMetadata
 
 	thumb_func_start ValidateStamp
-ValidateStamp: @ 0x0801AF64
+ValidateStamp:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #2]
@@ -678,7 +678,7 @@ _0801AF86:
 	thumb_func_end ValidateStamp
 
 	thumb_func_start GetNumStampsInSavedCard
-GetNumStampsInSavedCard: @ 0x0801AF8C
+GetNumStampsInSavedCard:
 	push {lr}
 	bl ValidateReceivedWonderCard
 	cmp r0, #0
@@ -698,7 +698,7 @@ GetNumStampsInSavedCard: @ 0x0801AF8C
 	bl GetNumStampsInMetadata
 	b _0801AFC2
 	.align 2, 0
-_0801AFB4: .4byte 0x03005AEC
+_0801AFB4: .4byte gSaveBlock1Ptr
 _0801AFB8: .4byte 0x3314
 _0801AFBC: .4byte 0x000033BC
 _0801AFC0:
@@ -710,7 +710,7 @@ _0801AFC2:
 	thumb_func_end GetNumStampsInSavedCard
 
 	thumb_func_start MysteryGift_TrySaveStamp
-MysteryGift_TrySaveStamp: @ 0x0801AFC8
+MysteryGift_TrySaveStamp:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _0801AFF4
@@ -732,7 +732,7 @@ MysteryGift_TrySaveStamp: @ 0x0801AFC8
 	beq _0801B00C
 	b _0801B032
 	.align 2, 0
-_0801AFF4: .4byte 0x03005AEC
+_0801AFF4: .4byte gSaveBlock1Ptr
 _0801AFF8: .4byte 0x3314
 _0801AFFC: .4byte 0x000033BC
 _0801B000:
@@ -775,7 +775,7 @@ _0801B03C: .4byte 0x000033C4
 	thumb_func_end MysteryGift_TrySaveStamp
 
 	thumb_func_start MysteryGift_LoadLinkGameData
-MysteryGift_LoadLinkGameData: @ 0x0801B040
+MysteryGift_LoadLinkGameData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -905,8 +905,8 @@ _0801B118:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801B148: .4byte 0x03005AF0
-_0801B14C: .4byte 0x03005AEC
+_0801B148: .4byte gSaveBlock2Ptr
+_0801B14C: .4byte gSaveBlock1Ptr
 _0801B150: .4byte 0x000033E0
 _0801B154: .4byte 0x00002BB0
 _0801B158: .4byte gRomHeaderGameCode
@@ -914,7 +914,7 @@ _0801B15C: .4byte gRomHeaderSoftwareVersion
 	thumb_func_end MysteryGift_LoadLinkGameData
 
 	thumb_func_start MysteryGift_ValidateLinkGameData
-MysteryGift_ValidateLinkGameData: @ 0x0801B160
+MysteryGift_ValidateLinkGameData:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -959,7 +959,7 @@ _0801B1A6:
 	thumb_func_end MysteryGift_ValidateLinkGameData
 
 	thumb_func_start MysteryGift_CompareCardFlags
-MysteryGift_CompareCardFlags: @ 0x0801B1AC
+MysteryGift_CompareCardFlags:
 	push {lr}
 	ldrh r1, [r1, #0x14]
 	cmp r1, #0
@@ -980,7 +980,7 @@ _0801B1C4:
 	thumb_func_end MysteryGift_CompareCardFlags
 
 	thumb_func_start MysteryGift_CheckStamps
-MysteryGift_CheckStamps: @ 0x0801B1C8
+MysteryGift_CheckStamps:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -1018,7 +1018,7 @@ _0801B202:
 	thumb_func_end MysteryGift_CheckStamps
 
 	thumb_func_start MysteryGift_DoesQuestionnaireMatch
-MysteryGift_DoesQuestionnaireMatch: @ 0x0801B208
+MysteryGift_DoesQuestionnaireMatch:
 	push {r4, lr}
 	movs r3, #0
 	adds r2, r0, #0
@@ -1045,7 +1045,7 @@ _0801B228:
 	thumb_func_end MysteryGift_DoesQuestionnaireMatch
 
 	thumb_func_start GetNumStampsInLinkData
-GetNumStampsInLinkData: @ 0x0801B230
+GetNumStampsInLinkData:
 	push {lr}
 	adds r2, r0, #0
 	adds r2, #0x20
@@ -1058,7 +1058,7 @@ GetNumStampsInLinkData: @ 0x0801B230
 	thumb_func_end GetNumStampsInLinkData
 
 	thumb_func_start MysteryGift_GetCardStatFromLinkData
-MysteryGift_GetCardStatFromLinkData: @ 0x0801B244
+MysteryGift_GetCardStatFromLinkData:
 	push {lr}
 	adds r2, r0, #0
 	cmp r1, #4
@@ -1113,7 +1113,7 @@ _0801B2AC: .4byte sMEventAssertLine
 	thumb_func_end MysteryGift_GetCardStatFromLinkData
 
 	thumb_func_start IncrementCardStat
-IncrementCardStat: @ 0x0801B2B0
+IncrementCardStat:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, _0801B2D8
@@ -1135,7 +1135,7 @@ IncrementCardStat: @ 0x0801B2B0
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801B2D8: .4byte 0x03005AEC
+_0801B2D8: .4byte gSaveBlock1Ptr
 _0801B2DC: .4byte 0x3314
 _0801B2E0: .4byte .LIncrementCardStat_JumpTable
 .LIncrementCardStat_JumpTable: @ jump table
@@ -1194,7 +1194,7 @@ _0801B350: .4byte 0x000003E7
 	thumb_func_end IncrementCardStat
 
 	thumb_func_start mevent_081445C0
-mevent_081445C0: @ 0x0801B354
+mevent_081445C0:
 	push {lr}
 	cmp r0, #4
 	bhi _0801B438
@@ -1226,7 +1226,7 @@ _0801B364: .4byte .Lmevent_081445C0_JumpTable
 	ldrh r0, [r0]
 	b _0801B446
 	.align 2, 0
-_0801B398: .4byte 0x03005AEC
+_0801B398: .4byte gSaveBlock1Ptr
 _0801B39C: .4byte 0x3314
 _0801B3A0: .4byte 0x000033BC
 .Lmevent_081445C0_Case1:
@@ -1244,7 +1244,7 @@ _0801B3A0: .4byte 0x000033BC
 	ldrh r0, [r0, #2]
 	b _0801B446
 	.align 2, 0
-_0801B3C0: .4byte 0x03005AEC
+_0801B3C0: .4byte gSaveBlock1Ptr
 _0801B3C4: .4byte 0x3314
 _0801B3C8: .4byte 0x000033BC
 .Lmevent_081445C0_Case2:
@@ -1262,7 +1262,7 @@ _0801B3C8: .4byte 0x000033BC
 	ldrh r0, [r0, #4]
 	b _0801B446
 	.align 2, 0
-_0801B3E8: .4byte 0x03005AEC
+_0801B3E8: .4byte gSaveBlock1Ptr
 _0801B3EC: .4byte 0x3314
 _0801B3F0: .4byte 0x000033BC
 .Lmevent_081445C0_Case3:
@@ -1280,7 +1280,7 @@ _0801B3F0: .4byte 0x000033BC
 	lsrs r0, r0, #0x10
 	b _0801B446
 	.align 2, 0
-_0801B410: .4byte 0x03005AEC
+_0801B410: .4byte gSaveBlock1Ptr
 _0801B414: .4byte 0x3314
 .Lmevent_081445C0_Case4:
 	ldr r0, _0801B430
@@ -1295,7 +1295,7 @@ _0801B414: .4byte 0x3314
 	ldrb r0, [r2, #9]
 	b _0801B446
 	.align 2, 0
-_0801B430: .4byte 0x03005AEC
+_0801B430: .4byte gSaveBlock1Ptr
 _0801B434: .4byte 0x3314
 _0801B438:
 	ldr r0, _0801B44C
@@ -1314,7 +1314,7 @@ _0801B454: .4byte sMEventAssertLine
 	thumb_func_end mevent_081445C0
 
 	thumb_func_start MysteryGift_DisableStats
-MysteryGift_DisableStats: @ 0x0801B458
+MysteryGift_DisableStats:
 	ldr r1, _0801B460
 	movs r0, #0
 	str r0, [r1]
@@ -1324,7 +1324,7 @@ _0801B460: .4byte sMysteryGiftWork
 	thumb_func_end MysteryGift_DisableStats
 
 	thumb_func_start MysteryGift_TryEnableStatsByFlagId
-MysteryGift_TryEnableStatsByFlagId: @ 0x0801B464
+MysteryGift_TryEnableStatsByFlagId:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1349,7 +1349,7 @@ MysteryGift_TryEnableStatsByFlagId: @ 0x0801B464
 	b _0801B4A2
 	.align 2, 0
 _0801B494: .4byte sMysteryGiftWork
-_0801B498: .4byte 0x03005AEC
+_0801B498: .4byte gSaveBlock1Ptr
 _0801B49C: .4byte 0x3314
 _0801B4A0:
 	movs r0, #0
@@ -1360,7 +1360,7 @@ _0801B4A2:
 	thumb_func_end MysteryGift_TryEnableStatsByFlagId
 
 	thumb_func_start MysteryGift_TryIncrementStat
-MysteryGift_TryIncrementStat: @ 0x0801B4A8
+MysteryGift_TryIncrementStat:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _0801B4D0
@@ -1382,7 +1382,7 @@ MysteryGift_TryIncrementStat: @ 0x0801B4A8
 	b _0801B4F6
 	.align 2, 0
 _0801B4D0: .4byte sMysteryGiftWork
-_0801B4D4: .4byte 0x03005AEC
+_0801B4D4: .4byte gSaveBlock1Ptr
 _0801B4D8:
 	ldr r0, _0801B4E4
 	ldr r2, [r0]
@@ -1391,7 +1391,7 @@ _0801B4D8:
 	movs r0, #0
 	b _0801B4F6
 	.align 2, 0
-_0801B4E4: .4byte 0x03005AEC
+_0801B4E4: .4byte gSaveBlock1Ptr
 _0801B4E8: .4byte 0x000033EC
 _0801B4EC:
 	ldr r0, _0801B500
@@ -1404,7 +1404,7 @@ _0801B4F6:
 	bl IncrementCardStatForNewTrainer
 	b _0801B514
 	.align 2, 0
-_0801B500: .4byte 0x03005AEC
+_0801B500: .4byte gSaveBlock1Ptr
 _0801B504: .4byte 0x000033EC
 _0801B508:
 	ldr r0, _0801B518
@@ -1422,7 +1422,7 @@ _0801B520: .4byte sMEventAssertLine
 	thumb_func_end MysteryGift_TryIncrementStat
 
 	thumb_func_start ClearSavedTrainerIds
-ClearSavedTrainerIds: @ 0x0801B524
+ClearSavedTrainerIds:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -1438,13 +1438,13 @@ ClearSavedTrainerIds: @ 0x0801B524
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801B544: .4byte 0x03005AEC
+_0801B544: .4byte gSaveBlock1Ptr
 _0801B548: .4byte 0x000033EC
-_0801B54C: .4byte 0x0500000A
+_0801B54C: .4byte PLTT + 0xA
 	thumb_func_end ClearSavedTrainerIds
 
 	thumb_func_start RecordTrainerId
-RecordTrainerId: @ 0x0801B550
+RecordTrainerId:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1508,7 +1508,7 @@ _0801B5B0:
 	thumb_func_end RecordTrainerId
 
 	thumb_func_start IncrementCardStatForNewTrainer
-IncrementCardStatForNewTrainer: @ 0x0801B5B8
+IncrementCardStatForNewTrainer:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0

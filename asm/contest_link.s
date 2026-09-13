@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start LinkContest_SendBlock
-LinkContest_SendBlock: @ 0x080FCD64
+LinkContest_SendBlock:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	lsls r4, r1, #0x10
@@ -36,7 +36,7 @@ _080FCD9A:
 	thumb_func_end LinkContest_SendBlock
 
 	thumb_func_start LinkContest_GetBlockReceived
-LinkContest_GetBlockReceived: @ 0x080FCDA0
+LinkContest_GetBlockReceived:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -62,7 +62,7 @@ _080FCDC4:
 	thumb_func_end LinkContest_GetBlockReceived
 
 	thumb_func_start LinkContest_GetBlockReceivedFromAllPlayers
-LinkContest_GetBlockReceivedFromAllPlayers: @ 0x080FCDCC
+LinkContest_GetBlockReceivedFromAllPlayers:
 	push {r4, lr}
 	bl GetBlockReceivedStatus
 	adds r4, r0, #0
@@ -83,7 +83,7 @@ _080FCDEA:
 	thumb_func_end LinkContest_GetBlockReceivedFromAllPlayers
 
 	thumb_func_start Task_LinkContest_Init
-Task_LinkContest_Init: @ 0x080FCDF0
+Task_LinkContest_Init:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -112,13 +112,13 @@ _080FCE00:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FCE24: .4byte 0x03005B60
+_080FCE24: .4byte gTasks
 _080FCE28: .4byte Task_LinkContest_StartInitFlags
 _080FCE2C: .4byte gBlockRecvBuffer
 	thumb_func_end Task_LinkContest_Init
 
 	thumb_func_start Task_LinkContest_StartInitFlags
-Task_LinkContest_StartInitFlags: @ 0x080FCE30
+Task_LinkContest_StartInitFlags:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _080FCE44
@@ -130,12 +130,12 @@ Task_LinkContest_StartInitFlags: @ 0x080FCE30
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080FCE44: .4byte 0x03005B60
+_080FCE44: .4byte gTasks
 _080FCE48: .4byte Task_LinkContest_InitFlags
 	thumb_func_end Task_LinkContest_StartInitFlags
 
 	thumb_func_start Task_LinkContest_InitFlags
-Task_LinkContest_InitFlags: @ 0x080FCE4C
+Task_LinkContest_InitFlags:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -200,16 +200,16 @@ _080FCEC0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FCEC8: .4byte 0x030031C4
+_080FCEC8: .4byte sLinkWork37
 _080FCECC: .4byte gContestPlayerMonIndex
 _080FCED0: .4byte gNumLinkContestPlayers
 _080FCED4: .4byte gLinkContestFlags
-_080FCED8: .4byte 0x0300319C
+_080FCED8: .4byte gWirelessCommType
 _080FCEDC: .4byte gLinkPlayers
 	thumb_func_end Task_LinkContest_InitFlags
 
 	thumb_func_start LinkContest_TryLinkStandby
-LinkContest_TryLinkStandby: @ 0x080FCEE0
+LinkContest_TryLinkStandby:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080FCF0C
@@ -253,7 +253,7 @@ _080FCF26:
 	thumb_func_end LinkContest_TryLinkStandby
 
 	thumb_func_start Task_LinkContest_CommunicateMonsRS
-Task_LinkContest_CommunicateMonsRS: @ 0x080FCF2C
+Task_LinkContest_CommunicateMonsRS:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -281,7 +281,7 @@ _080FCF48:
 	beq _080FCF6A
 	b _080FD034
 	.align 2, 0
-_080FCF60: .4byte 0x03005B68
+_080FCF60: .4byte sTaskWork1
 _080FCF64:
 	cmp r0, #0xa
 	beq _080FD018
@@ -362,7 +362,7 @@ _080FCFF2:
 _080FD008: .4byte gContestMons
 _080FD00C: .4byte gBlockRecvBuffer
 _080FD010: .4byte gNumLinkContestPlayers
-_080FD014: .4byte 0x03005B60
+_080FD014: .4byte gTasks
 _080FD018:
 	ldrh r0, [r4, #0x1e]
 	adds r0, #1
@@ -395,11 +395,11 @@ _080FD04C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FD054: .4byte 0x03005B60
+_080FD054: .4byte gTasks
 	thumb_func_end Task_LinkContest_CommunicateMonsRS
 
 	thumb_func_start Task_LinkContest_CommunicateRngRS
-Task_LinkContest_CommunicateRngRS: @ 0x080FD058
+Task_LinkContest_CommunicateRngRS:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -420,7 +420,7 @@ Task_LinkContest_CommunicateRngRS: @ 0x080FD058
 	bl SwitchTaskToFollowupFunc
 	b _080FD0D4
 	.align 2, 0
-_080FD080: .4byte 0x03005B60
+_080FD080: .4byte gTasks
 _080FD084:
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
@@ -437,7 +437,7 @@ _080FD084:
 	bne _080FD0D4
 	b _080FD0CE
 	.align 2, 0
-_080FD0A8: .4byte 0x03005AE0
+_080FD0A8: .4byte gRngValue
 _080FD0AC:
 	movs r0, #0
 	bl LinkContest_GetBlockReceived
@@ -462,13 +462,13 @@ _080FD0D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FD0DC: .4byte 0x03005AE0
+_080FD0DC: .4byte gRngValue
 _080FD0E0: .4byte gBlockRecvBuffer
-_080FD0E4: .4byte 0x03005E18
+_080FD0E4: .4byte sTaskWork8
 	thumb_func_end Task_LinkContest_CommunicateRngRS
 
 	thumb_func_start Task_LinkContest_CommunicateCategoryRS
-Task_LinkContest_CommunicateCategoryRS: @ 0x080FD0E8
+Task_LinkContest_CommunicateCategoryRS:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -500,7 +500,7 @@ Task_LinkContest_CommunicateCategoryRS: @ 0x080FD0E8
 	beq _080FD132
 	b _080FD1C2
 	.align 2, 0
-_080FD128: .4byte 0x03005B68
+_080FD128: .4byte sTaskWork1
 _080FD12C:
 	cmp r0, #0xa
 	beq _080FD1A8
@@ -596,11 +596,11 @@ _080FD1DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FD1E8: .4byte 0x03005B60
+_080FD1E8: .4byte gTasks
 	thumb_func_end Task_LinkContest_CommunicateCategoryRS
 
 	thumb_func_start Task_LinkContest_CommunicateMonIdxs
-Task_LinkContest_CommunicateMonIdxs: @ 0x080FD1EC
+Task_LinkContest_CommunicateMonIdxs:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -621,7 +621,7 @@ Task_LinkContest_CommunicateMonIdxs: @ 0x080FD1EC
 	bl SwitchTaskToFollowupFunc
 	b _080FD244
 	.align 2, 0
-_080FD214: .4byte 0x03005B60
+_080FD214: .4byte gTasks
 _080FD218:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -652,7 +652,7 @@ _080FD244:
 	thumb_func_end Task_LinkContest_CommunicateMonIdxs
 
 	thumb_func_start Task_LinkContest_CommunicateMoveSelections
-Task_LinkContest_CommunicateMoveSelections: @ 0x080FD24C
+Task_LinkContest_CommunicateMoveSelections:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -678,7 +678,7 @@ Task_LinkContest_CommunicateMoveSelections: @ 0x080FD24C
 	bl SwitchTaskToFollowupFunc
 	b _080FD306
 	.align 2, 0
-_080FD280: .4byte 0x03005B60
+_080FD280: .4byte gTasks
 _080FD284:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -758,7 +758,7 @@ _080FD31C: .4byte gBlockRecvBuffer
 	thumb_func_end Task_LinkContest_CommunicateMoveSelections
 
 	thumb_func_start Task_LinkContest_CommunicateFinalStandings
-Task_LinkContest_CommunicateFinalStandings: @ 0x080FD320
+Task_LinkContest_CommunicateFinalStandings:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -780,7 +780,7 @@ _080FD33C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080FD348: .4byte 0x03005B60
+_080FD348: .4byte gTasks
 _080FD34C: .4byte .LTask_LinkContest_CommunicateFinalStandings_JumpTable
 .LTask_LinkContest_CommunicateFinalStandings_JumpTable: @ jump table
 	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case0 @ case 0
@@ -922,7 +922,7 @@ _080FD46A:
 	b _080FD4D6
 	.align 2, 0
 _080FD484: .4byte gContestFinalStandings
-_080FD488: .4byte 0x03005B60
+_080FD488: .4byte gTasks
 .LTask_LinkContest_CommunicateFinalStandings_Case10:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -950,7 +950,7 @@ _080FD4A4:
 _080FD4BC: .4byte gContestFinalStandings
 _080FD4C0: .4byte gContestLinkLeaderIndex
 _080FD4C4: .4byte gBlockRecvBuffer
-_080FD4C8: .4byte 0x03005B60
+_080FD4C8: .4byte gTasks
 _080FD4CC:
 	movs r0, #0
 	strh r0, [r2, #8]
@@ -963,7 +963,7 @@ _080FD4D6:
 	thumb_func_end Task_LinkContest_CommunicateFinalStandings
 
 	thumb_func_start Task_LinkContest_CommunicateAppealsState
-Task_LinkContest_CommunicateAppealsState: @ 0x080FD4DC
+Task_LinkContest_CommunicateAppealsState:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -985,7 +985,7 @@ _080FD4F8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080FD504: .4byte 0x03005B60
+_080FD504: .4byte gTasks
 _080FD508: .4byte .LTask_LinkContest_CommunicateAppealsState_JumpTable
 .LTask_LinkContest_CommunicateAppealsState_JumpTable: @ jump table
 	.4byte .LTask_LinkContest_CommunicateAppealsState_Case0 @ case 0
@@ -1131,7 +1131,7 @@ _080FD62A:
 	b _080FD696
 	.align 2, 0
 _080FD644: .4byte gContestantTurnOrder
-_080FD648: .4byte 0x03005B60
+_080FD648: .4byte gTasks
 .LTask_LinkContest_CommunicateAppealsState_Case10:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -1160,7 +1160,7 @@ _080FD664:
 _080FD67C: .4byte gContestantTurnOrder
 _080FD680: .4byte gContestLinkLeaderIndex
 _080FD684: .4byte gBlockRecvBuffer
-_080FD688: .4byte 0x03005B60
+_080FD688: .4byte gTasks
 _080FD68C:
 	movs r0, #0
 	strh r0, [r2, #8]
@@ -1173,7 +1173,7 @@ _080FD696:
 	thumb_func_end Task_LinkContest_CommunicateAppealsState
 
 	thumb_func_start Task_LinkContest_CommunicateLeaderIdsRS
-Task_LinkContest_CommunicateLeaderIdsRS: @ 0x080FD69C
+Task_LinkContest_CommunicateLeaderIdsRS:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1205,7 +1205,7 @@ Task_LinkContest_CommunicateLeaderIdsRS: @ 0x080FD69C
 	beq _080FD6E6
 	b _080FD76A
 	.align 2, 0
-_080FD6DC: .4byte 0x03005B68
+_080FD6DC: .4byte sTaskWork1
 _080FD6E0:
 	cmp r0, #0xa
 	beq _080FD750
@@ -1296,11 +1296,11 @@ _080FD782:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FD790: .4byte 0x03005B60
+_080FD790: .4byte gTasks
 	thumb_func_end Task_LinkContest_CommunicateLeaderIdsRS
 
 	thumb_func_start Task_LinkContest_CommunicateRound1Points
-Task_LinkContest_CommunicateRound1Points: @ 0x080FD794
+Task_LinkContest_CommunicateRound1Points:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1329,7 +1329,7 @@ Task_LinkContest_CommunicateRound1Points: @ 0x080FD794
 	bl SwitchTaskToFollowupFunc
 	b _080FD812
 	.align 2, 0
-_080FD7D0: .4byte 0x03005B68
+_080FD7D0: .4byte sTaskWork1
 _080FD7D4:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -1371,7 +1371,7 @@ _080FD820: .4byte gBlockRecvBuffer
 	thumb_func_end Task_LinkContest_CommunicateRound1Points
 
 	thumb_func_start Task_LinkContest_CommunicateRngJP
-Task_LinkContest_CommunicateRngJP: @ 0x080FD824
+Task_LinkContest_CommunicateRngJP:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1400,7 +1400,7 @@ Task_LinkContest_CommunicateRngJP: @ 0x080FD824
 	bl SwitchTaskToFollowupFunc
 	b _080FD8A2
 	.align 2, 0
-_080FD860: .4byte 0x03005B68
+_080FD860: .4byte sTaskWork1
 _080FD864:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18

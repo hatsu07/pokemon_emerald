@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start InitDewfordTrend
-InitDewfordTrend: @ 0x081224E0
+InitDewfordTrend:
 	push {r4, r5, r6, r7, lr}
 	movs r6, #0
 	ldr r5, _08122514
@@ -30,7 +30,7 @@ _081224E6:
 	adds r1, r1, r7
 	b _0812252E
 	.align 2, 0
-_08122514: .4byte 0x03005AEC
+_08122514: .4byte gSaveBlock1Ptr
 _08122518: .4byte 0x00002E6C
 _0812251C: .4byte 0x00002E6E
 _08122520:
@@ -81,11 +81,11 @@ _0812252E:
 _0812257C: .4byte 0x00002E6E
 _08122580: .4byte 0x00002E69
 _08122584: .4byte 0x00002E68
-_08122588: .4byte 0x03005AEC
+_08122588: .4byte gSaveBlock1Ptr
 	thumb_func_end InitDewfordTrend
 
 	thumb_func_start UpdateDewfordTrendPerDay
-UpdateDewfordTrendPerDay: @ 0x0812258C
+UpdateDewfordTrendPerDay:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -146,7 +146,7 @@ _081225B6:
 	b _081226A8
 	.align 2, 0
 _081225FC: .4byte 0x00002E68
-_08122600: .4byte 0x03005AEC
+_08122600: .4byte gSaveBlock1Ptr
 _08122604:
 	lsrs r0, r3, #0x19
 	subs r2, r2, r0
@@ -260,12 +260,12 @@ _081226CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081226DC: .4byte 0x03005AEC
+_081226DC: .4byte gSaveBlock1Ptr
 _081226E0: .4byte 0x00002E68
 	thumb_func_end UpdateDewfordTrendPerDay
 
 	thumb_func_start TrySetTrendyPhrase
-TrySetTrendyPhrase: @ 0x081226E4
+TrySetTrendyPhrase:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -312,7 +312,7 @@ _08122704:
 	.align 2, 0
 _08122740: .4byte 0x893
 _08122744: .4byte 0x894
-_08122748: .4byte 0x03005AEC
+_08122748: .4byte gSaveBlock1Ptr
 _0812274C: .4byte 0x00002E6C
 _08122750:
 	mov r0, r8
@@ -385,7 +385,7 @@ _081227CE:
 	movs r0, #1
 	b _08122800
 	.align 2, 0
-_081227D8: .4byte 0x03005AEC
+_081227D8: .4byte gSaveBlock1Ptr
 _081227DC: .4byte 0x00002E68
 _081227E0:
 	adds r0, r5, #1
@@ -625,12 +625,12 @@ _0812298C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812299C: .4byte 0x03005AEC
+_0812299C: .4byte gSaveBlock1Ptr
 _081229A0: .4byte 0x00002E68
 	thumb_func_end ReceiveEasyChatPairsData
 
 	thumb_func_start BufferTrendyPhraseString
-BufferTrendyPhraseString: @ 0x081229A4
+BufferTrendyPhraseString:
 	push {lr}
 	ldr r2, _081229C4
 	ldr r0, _081229C8
@@ -647,14 +647,14 @@ BufferTrendyPhraseString: @ 0x081229A4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081229C4: .4byte 0x03005AEC
+_081229C4: .4byte gSaveBlock1Ptr
 _081229C8: .4byte gSpecialVar_0x8004
 _081229CC: .4byte gStringVar1
 _081229D0: .4byte 0x00002E6C
 	thumb_func_end BufferTrendyPhraseString
 
 	thumb_func_start TrendyPhraseIsOld
-TrendyPhraseIsOld: @ 0x081229D4
+TrendyPhraseIsOld:
 	push {r4, lr}
 	movs r4, #0
 	ldr r0, _08122A24
@@ -696,7 +696,7 @@ _08122A18:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08122A24: .4byte 0x03005AEC
+_08122A24: .4byte gSaveBlock1Ptr
 _08122A28: .4byte 0x00002E68
 _08122A2C: .4byte 0x00002E70
 _08122A30: .4byte 0x00002E69
@@ -705,7 +705,7 @@ _08122A38: .4byte gSpecialVar_Result
 	thumb_func_end TrendyPhraseIsOld
 
 	thumb_func_start GetDewfordHallPaintingNameIndex
-GetDewfordHallPaintingNameIndex: @ 0x08122A3C
+GetDewfordHallPaintingNameIndex:
 	ldr r2, _08122A58
 	ldr r0, _08122A5C
 	ldr r0, [r0]
@@ -722,12 +722,12 @@ GetDewfordHallPaintingNameIndex: @ 0x08122A3C
 	bx lr
 	.align 2, 0
 _08122A58: .4byte gSpecialVar_Result
-_08122A5C: .4byte 0x03005AEC
+_08122A5C: .4byte gSaveBlock1Ptr
 _08122A60: .4byte 0x00002E6C
 	thumb_func_end GetDewfordHallPaintingNameIndex
 
 	thumb_func_start CompareTrends
-CompareTrends: @ 0x08122A64
+CompareTrends:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r5, r1, #0
@@ -843,7 +843,7 @@ _08122B2E:
 	thumb_func_end CompareTrends
 
 	thumb_func_start SeedTrendRng
-SeedTrendRng: @ 0x08122B34
+SeedTrendRng:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl Random
@@ -906,7 +906,7 @@ _08122BB8: .4byte 0xFFFFC07F
 	thumb_func_end SeedTrendRng
 
 	thumb_func_start SB1ContainsWords
-SB1ContainsWords: @ 0x08122BBC
+SB1ContainsWords:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -925,7 +925,7 @@ _08122BC4:
 	movs r0, #1
 	b _08122BF4
 	.align 2, 0
-_08122BE0: .4byte 0x03005AEC
+_08122BE0: .4byte gSaveBlock1Ptr
 _08122BE4: .4byte 0x00002E6C
 _08122BE8:
 	adds r0, r4, #1
@@ -942,7 +942,7 @@ _08122BF4:
 	thumb_func_end SB1ContainsWords
 
 	thumb_func_start IsEasyChatPairEqual
-IsEasyChatPairEqual: @ 0x08122BFC
+IsEasyChatPairEqual:
 	push {r4, lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -971,7 +971,7 @@ _08122C20:
 	thumb_func_end IsEasyChatPairEqual
 
 	thumb_func_start GetEqualEasyChatPairIndex
-GetEqualEasyChatPairIndex: @ 0x08122C28
+GetEqualEasyChatPairIndex:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0

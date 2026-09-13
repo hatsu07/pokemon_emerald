@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mevent_srv_sub_recv
-mevent_srv_sub_recv: @ 0x0801D6D0
+mevent_srv_sub_recv:
 	push {lr}
 	ldr r1, [r0, #0x20]
 	bl _call_via_r1

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AnimTask_UnusedLevelUpHealthBox
-AnimTask_UnusedLevelUpHealthBox: @ 0x0817025C
+AnimTask_UnusedLevelUpHealthBox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -207,7 +207,7 @@ _0817040C: .4byte gBattle_WIN0V
 _08170410: .4byte 0x00003F3F
 _08170414: .4byte 0x00003F3D
 _08170418: .4byte 0x00003F42
-_0817041C: .4byte 0x03005AD0
+_0817041C: .4byte sRuntimeWork7
 _08170420: .4byte gSprites
 _08170424: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08170428: .4byte UnusedLevelupAnimationTilemap
@@ -215,7 +215,7 @@ _0817042C: .4byte UnusedLevelupAnimationGfx
 _08170430: .4byte gCureBubblesPal
 _08170434: .4byte gBattle_BG1_X
 _08170438: .4byte gBattle_BG1_Y
-_0817043C: .4byte 0x03005B60
+_0817043C: .4byte gTasks
 _08170440: .4byte AnimTask_UnusedLevelUpHealthBox_Step
 	thumb_func_end AnimTask_UnusedLevelUpHealthBox
 
@@ -259,7 +259,7 @@ AnimTask_UnusedLevelUpHealthBox_Step:
 	b _081705F8
 	.align 2, 0
 _0817048C: .4byte gBattleAnimAttacker
-_08170490: .4byte 0x03005B60
+_08170490: .4byte gTasks
 _08170494: .4byte gBattle_BG1_Y
 _08170498:
 	cmp r0, #2
@@ -441,7 +441,7 @@ _08170604: .4byte gBattle_WIN0H
 _08170608: .4byte gBattle_WIN0V
 _0817060C: .4byte 0x00003F3F
 _08170610: .4byte gSprites
-_08170614: .4byte 0x03005AD0
+_08170614: .4byte sRuntimeWork7
 	thumb_func_end AnimTask_UnusedLevelUpHealthBox_Step
 
 	thumb_func_start LoadHealthboxPalsForLevelUp
@@ -551,7 +551,7 @@ LoadHealthboxPalsForLevelUp:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081706F0: .4byte 0x03005AD0
+_081706F0: .4byte sRuntimeWork7
 _081706F4: .4byte gSprites
 _081706F8: .4byte 0x0000D709
 _081706FC: .4byte 0x0000D70A
@@ -648,7 +648,7 @@ FreeHealthboxPalsForLevelUp:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081707B8: .4byte 0x03005AD0
+_081707B8: .4byte sRuntimeWork7
 _081707BC: .4byte gSprites
 _081707C0: .4byte 0x0000D709
 _081707C4: .4byte 0x0000D70A
@@ -657,7 +657,7 @@ _081707CC: .4byte 0x0000D704
 	thumb_func_end FreeHealthboxPalsForLevelUp
 
 	thumb_func_start AnimTask_FreeHealthboxPalsForLevelUp
-AnimTask_FreeHealthboxPalsForLevelUp: @ 0x081707D0
+AnimTask_FreeHealthboxPalsForLevelUp:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -675,7 +675,7 @@ _081707EC: .4byte gBattleAnimAttacker
 	thumb_func_end AnimTask_FreeHealthboxPalsForLevelUp
 
 	thumb_func_start AnimTask_FlashHealthboxOnLevelUp
-AnimTask_FlashHealthboxOnLevelUp: @ 0x081707F0
+AnimTask_FlashHealthboxOnLevelUp:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _08170810
@@ -692,13 +692,13 @@ AnimTask_FlashHealthboxOnLevelUp: @ 0x081707F0
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08170810: .4byte 0x03005B60
+_08170810: .4byte gTasks
 _08170814: .4byte gBattleAnimArgs
 _08170818: .4byte AnimTask_FlashHealthboxOnLevelUp_Step
 	thumb_func_end AnimTask_FlashHealthboxOnLevelUp
 
 	thumb_func_start AnimTask_FlashHealthboxOnLevelUp_Step
-AnimTask_FlashHealthboxOnLevelUp_Step: @ 0x0817081C
+AnimTask_FlashHealthboxOnLevelUp_Step:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -738,7 +738,7 @@ _0817085A:
 	beq _081708AC
 	b _081708DC
 	.align 2, 0
-_08170868: .4byte 0x03005B60
+_08170868: .4byte gTasks
 _0817086C: .4byte 0x0000D709
 _08170870:
 	ldrh r0, [r4, #0xc]
@@ -803,7 +803,7 @@ _081708E4: .4byte 0x00007F74
 	thumb_func_end AnimTask_FlashHealthboxOnLevelUp_Step
 
 	thumb_func_start AnimTask_SwitchOutShrinkMon
-AnimTask_SwitchOutShrinkMon: @ 0x081708E8
+AnimTask_SwitchOutShrinkMon:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -829,7 +829,7 @@ AnimTask_SwitchOutShrinkMon: @ 0x081708E8
 	.align 2, 0
 _08170914: .4byte gBattlerSpriteIds
 _08170918: .4byte gBattleAnimAttacker
-_0817091C: .4byte 0x03005B60
+_0817091C: .4byte gTasks
 _08170920:
 	cmp r0, #2
 	beq _08170968
@@ -956,7 +956,7 @@ _081709EC:
 	.align 2, 0
 _08170A1C: .4byte gBattlerPartyIndexes
 _08170A20: .4byte gEnemyParty
-_08170A24: .4byte 0x03005B60
+_08170A24: .4byte gTasks
 _08170A28:
 	ldr r5, _08170AA0
 	ldrb r0, [r5]
@@ -1047,7 +1047,7 @@ _08170AD2:
 	thumb_func_end AnimTask_SwitchOutBallEffect
 
 	thumb_func_start AnimTask_LoadBallGfx
-AnimTask_LoadBallGfx: @ 0x08170AE0
+AnimTask_LoadBallGfx:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1068,7 +1068,7 @@ _08170B04: .4byte gLastUsedItem
 	thumb_func_end AnimTask_LoadBallGfx
 
 	thumb_func_start AnimTask_FreeBallGfx
-AnimTask_FreeBallGfx: @ 0x08170B08
+AnimTask_FreeBallGfx:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1089,7 +1089,7 @@ _08170B2C: .4byte gLastUsedItem
 	thumb_func_end AnimTask_FreeBallGfx
 
 	thumb_func_start AnimTask_IsBallBlockedByTrainer
-AnimTask_IsBallBlockedByTrainer: @ 0x08170B30
+AnimTask_IsBallBlockedByTrainer:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1120,7 +1120,7 @@ _08170B64: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_IsBallBlockedByTrainer
 
 	thumb_func_start ItemIdToBallId
-ItemIdToBallId: @ 0x08170B68
+ItemIdToBallId:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1189,7 +1189,7 @@ _08170BE2:
 	thumb_func_end ItemIdToBallId
 
 	thumb_func_start AnimTask_ThrowBall
-AnimTask_ThrowBall: @ 0x08170BE8
+AnimTask_ThrowBall:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -1293,12 +1293,12 @@ _08170CBC: .4byte gBattleAnimTarget
 _08170CC0: .4byte SpriteCB_Ball_Throw
 _08170CC4: .4byte gBattleSpritesDataPtr
 _08170CC8: .4byte gBattlerSpriteIds
-_08170CCC: .4byte 0x03005B60
+_08170CCC: .4byte gTasks
 _08170CD0: .4byte AnimTask_ThrowBall_Step
 	thumb_func_end AnimTask_ThrowBall
 
 	thumb_func_start AnimTask_ThrowBall_Step
-AnimTask_ThrowBall_Step: @ 0x08170CD4
+AnimTask_ThrowBall_Step:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1323,13 +1323,13 @@ _08170CFE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08170D04: .4byte 0x03005B60
+_08170D04: .4byte gTasks
 _08170D08: .4byte gSprites
 _08170D0C: .4byte 0x0000FFFF
 	thumb_func_end AnimTask_ThrowBall_Step
 
 	thumb_func_start AnimTask_ThrowBall_StandingTrainer
-AnimTask_ThrowBall_StandingTrainer: @ 0x08170D10
+AnimTask_ThrowBall_StandingTrainer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1445,12 +1445,12 @@ _08170DFC: .4byte gBattleAnimTarget
 _08170E00: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08170E04: .4byte gBattlerSpriteIds
 _08170E08: .4byte SpriteCB_TrainerThrowObject
-_08170E0C: .4byte 0x03005B60
+_08170E0C: .4byte gTasks
 _08170E10: .4byte AnimTask_ThrowBall_StandingTrainer_Step
 	thumb_func_end AnimTask_ThrowBall_StandingTrainer
 
 	thumb_func_start AnimTask_ThrowBall_StandingTrainer_Step
-AnimTask_ThrowBall_StandingTrainer_Step: @ 0x08170E14
+AnimTask_ThrowBall_StandingTrainer_Step:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1500,14 +1500,14 @@ _08170E6E:
 	.align 2, 0
 _08170E74: .4byte gSprites
 _08170E78: .4byte gBattlerSpriteIds
-_08170E7C: .4byte 0x03005B60
+_08170E7C: .4byte gTasks
 _08170E80: .4byte SpriteCB_Ball_Throw
 _08170E84: .4byte Task_PlayerThrow_Wait
 _08170E88: .4byte AnimTask_ThrowBall_Step
 	thumb_func_end AnimTask_ThrowBall_StandingTrainer_Step
 
 	thumb_func_start Task_PlayerThrow_Wait
-Task_PlayerThrow_Wait: @ 0x08170E8C
+Task_PlayerThrow_Wait:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1552,7 +1552,7 @@ _08170EE4: .4byte gBattlerSpriteIds
 	thumb_func_end Task_PlayerThrow_Wait
 
 	thumb_func_start SpriteCB_Ball_Throw
-SpriteCB_Ball_Throw: @ 0x08170EE8
+SpriteCB_Ball_Throw:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x30]
@@ -1578,7 +1578,7 @@ _08170F14: .4byte SpriteCB_Ball_Arc
 	thumb_func_end SpriteCB_Ball_Throw
 
 	thumb_func_start SpriteCB_Ball_Arc
-SpriteCB_Ball_Arc: @ 0x08170F18
+SpriteCB_Ball_Arc:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1665,7 +1665,7 @@ _08170FC8: .4byte gBattleAnimTarget
 	thumb_func_end SpriteCB_Ball_Arc
 
 	thumb_func_start SpriteCB_Ball_MonShrink
-SpriteCB_Ball_MonShrink: @ 0x08170FCC
+SpriteCB_Ball_MonShrink:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x38]
@@ -1746,7 +1746,7 @@ _08171056:
 	.align 2, 0
 _08171068: .4byte gBattlerSpriteIds
 _0817106C: .4byte gBattleAnimTarget
-_08171070: .4byte 0x03005B60
+_08171070: .4byte gTasks
 _08171074:
 	cmp r0, #2
 	beq _08171110
@@ -1784,7 +1784,7 @@ _0817107A:
 	strh r0, [r5, #0xc]
 	b _0817112A
 	.align 2, 0
-_081710BC: .4byte 0x0300601C
+_081710BC: .4byte sSaveAndFrontendWork16
 _081710C0: .4byte sSaveAndFrontendWork18
 _081710C4: .4byte gSprites
 _081710C8: .4byte sSaveAndFrontendWork17
@@ -1865,7 +1865,7 @@ _08171160:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08171168: .4byte 0x03005B60
+_08171168: .4byte gTasks
 _0817116C: .4byte SpriteCB_Ball_Bounce
 	thumb_func_end SpriteCB_Ball_MonShrink_Step
 
@@ -1907,7 +1907,7 @@ _081711B0: .4byte SpriteCB_Ball_Bounce_Step
 	thumb_func_end SpriteCB_Ball_Bounce
 
 	thumb_func_start SpriteCB_Ball_Bounce_Step
-SpriteCB_Ball_Bounce_Step: @ 0x081711B4
+SpriteCB_Ball_Bounce_Step:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -2042,7 +2042,7 @@ _081712B4: .4byte SpriteCB_Ball_Wobble
 	thumb_func_end SpriteCB_Ball_Bounce_Step
 
 	thumb_func_start SpriteCB_Ball_Wobble
-SpriteCB_Ball_Wobble: @ 0x081712B8
+SpriteCB_Ball_Wobble:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x34]
@@ -2442,7 +2442,7 @@ _081715B8: .4byte SpriteCB_Ball_Release_Step
 	thumb_func_end SpriteCB_Ball_Release
 
 	thumb_func_start SpriteCB_Ball_Capture
-SpriteCB_Ball_Capture: @ 0x081715BC
+SpriteCB_Ball_Capture:
 	adds r3, r0, #0
 	adds r3, #0x2c
 	ldrb r1, [r3]
@@ -2461,7 +2461,7 @@ _081715D8: .4byte SpriteCB_Ball_Capture_Step
 	thumb_func_end SpriteCB_Ball_Capture
 
 	thumb_func_start SpriteCB_Ball_Capture_Step
-SpriteCB_Ball_Capture_Step: @ 0x081715DC
+SpriteCB_Ball_Capture_Step:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2566,7 +2566,7 @@ _081716B8: .4byte SpriteCB_Ball_FadeOut
 	thumb_func_end SpriteCB_Ball_Capture_Step
 
 	thumb_func_start SpriteCB_Ball_FadeOut
-SpriteCB_Ball_FadeOut: @ 0x081716BC
+SpriteCB_Ball_FadeOut:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2684,7 +2684,7 @@ _081717A0: .4byte DestroySpriteAfterOneFrame
 	thumb_func_end SpriteCB_Ball_FadeOut
 
 	thumb_func_start DestroySpriteAfterOneFrame
-DestroySpriteAfterOneFrame: @ 0x081717A4
+DestroySpriteAfterOneFrame:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x2e]
@@ -2710,7 +2710,7 @@ _081717C8:
 	thumb_func_end DestroySpriteAfterOneFrame
 
 	thumb_func_start MakeCaptureStars
-MakeCaptureStars: @ 0x081717D0
+MakeCaptureStars:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2836,7 +2836,7 @@ _081718C0:
 	thumb_func_end SpriteCB_CaptureStar_Flicker
 
 	thumb_func_start SpriteCB_Ball_Release_Step
-SpriteCB_Ball_Release_Step: @ 0x081718C8
+SpriteCB_Ball_Release_Step:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -3055,7 +3055,7 @@ _08171A8C: .4byte gDoingBattleAnim
 	thumb_func_end SpriteCB_Ball_Release_Wait
 
 	thumb_func_start SpriteCB_Ball_Block
-SpriteCB_Ball_Block: @ 0x08171A90
+SpriteCB_Ball_Block:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x24]
@@ -3089,7 +3089,7 @@ _08171AC8: .4byte SpriteCB_Ball_Block_Step
 	thumb_func_end SpriteCB_Ball_Block
 
 	thumb_func_start SpriteCB_Ball_Block_Step
-SpriteCB_Ball_Block_Step: @ 0x08171ACC
+SpriteCB_Ball_Block_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x80
@@ -3153,7 +3153,7 @@ _08171B40: .4byte gDoingBattleAnim
 	thumb_func_end SpriteCB_Ball_Block_Step
 
 	thumb_func_start LoadBallParticleGfx
-LoadBallParticleGfx: @ 0x08171B44
+LoadBallParticleGfx:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	ldr r1, _08171B70
@@ -3181,7 +3181,7 @@ _08171B78: .4byte gBallOpenParticleSpritePalettes
 	thumb_func_end LoadBallParticleGfx
 
 	thumb_func_start AnimateBallOpenParticles
-AnimateBallOpenParticles: @ 0x08171B7C
+AnimateBallOpenParticles:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -3244,11 +3244,11 @@ AnimateBallOpenParticles: @ 0x08171B7C
 	bx r1
 	.align 2, 0
 _08171BFC: .4byte sBallParticleAnimationFuncs
-_08171C00: .4byte 0x03005B60
+_08171C00: .4byte gTasks
 	thumb_func_end AnimateBallOpenParticles
 
 	thumb_func_start IncrBallParticleCount
-IncrBallParticleCount: @ 0x08171C04
+IncrBallParticleCount:
 	push {lr}
 	ldr r0, _08171C28
 	ldr r1, _08171C2C
@@ -3274,7 +3274,7 @@ _08171C30: .4byte gBattleSpritesDataPtr
 	thumb_func_end IncrBallParticleCount
 
 	thumb_func_start PokeBallOpenParticleAnimation
-PokeBallOpenParticleAnimation: @ 0x08171C34
+PokeBallOpenParticleAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3384,7 +3384,7 @@ _08171D06:
 	bl DestroyTask
 	b _08171D3C
 	.align 2, 0
-_08171D10: .4byte 0x03005B60
+_08171D10: .4byte gTasks
 _08171D14: .4byte gBattleAnimSpecialData_085C62AC
 _08171D18: .4byte gSprites
 _08171D1C: .4byte gBattleAnimSpecialData_085C6270
@@ -3412,7 +3412,7 @@ _08171D3C:
 	thumb_func_end PokeBallOpenParticleAnimation
 
 	thumb_func_start PokeBallOpenParticleAnimation_Step1
-PokeBallOpenParticleAnimation_Step1: @ 0x08171D4C
+PokeBallOpenParticleAnimation_Step1:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r2, [r1, #0x30]
@@ -3434,7 +3434,7 @@ _08171D68:
 	thumb_func_end PokeBallOpenParticleAnimation_Step1
 
 	thumb_func_start PokeBallOpenParticleAnimation_Step2
-PokeBallOpenParticleAnimation_Step2: @ 0x08171D6C
+PokeBallOpenParticleAnimation_Step2:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -3466,7 +3466,7 @@ _08171DA0:
 	thumb_func_end PokeBallOpenParticleAnimation_Step2
 
 	thumb_func_start TimerBallOpenParticleAnimation
-TimerBallOpenParticleAnimation: @ 0x08171DA8
+TimerBallOpenParticleAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3581,7 +3581,7 @@ _08171E76:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08171E8C: .4byte 0x03005B60
+_08171E8C: .4byte gTasks
 _08171E90: .4byte gSprites
 _08171E94: .4byte gBattleAnimSpecialData_085C62AC
 _08171E98: .4byte gBattleAnimSpecialData_085C6270
@@ -3592,7 +3592,7 @@ _08171EA8: .4byte 0x439
 	thumb_func_end TimerBallOpenParticleAnimation
 
 	thumb_func_start DiveBallOpenParticleAnimation
-DiveBallOpenParticleAnimation: @ 0x08171EAC
+DiveBallOpenParticleAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3707,7 +3707,7 @@ _08171F7A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08171F90: .4byte 0x03005B60
+_08171F90: .4byte gTasks
 _08171F94: .4byte gSprites
 _08171F98: .4byte gBattleAnimSpecialData_085C62AC
 _08171F9C: .4byte gBattleAnimSpecialData_085C6270
@@ -3718,7 +3718,7 @@ _08171FAC: .4byte 0x439
 	thumb_func_end DiveBallOpenParticleAnimation
 
 	thumb_func_start SafariBallOpenParticleAnimation
-SafariBallOpenParticleAnimation: @ 0x08171FB0
+SafariBallOpenParticleAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3831,7 +3831,7 @@ _0817207A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08172090: .4byte 0x03005B60
+_08172090: .4byte gTasks
 _08172094: .4byte gSprites
 _08172098: .4byte gBattleAnimSpecialData_085C6270
 _0817209C: .4byte gBattleAnimSpecialData_085C62AC
@@ -3842,7 +3842,7 @@ _081720AC: .4byte 0x439
 	thumb_func_end SafariBallOpenParticleAnimation
 
 	thumb_func_start UltraBallOpenParticleAnimation
-UltraBallOpenParticleAnimation: @ 0x081720B0
+UltraBallOpenParticleAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3959,7 +3959,7 @@ _08172182:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08172198: .4byte 0x03005B60
+_08172198: .4byte gTasks
 _0817219C: .4byte gSprites
 _081721A0: .4byte gBattleAnimSpecialData_085C62AC
 _081721A4: .4byte gBattleAnimSpecialData_085C6270
@@ -3970,7 +3970,7 @@ _081721B4: .4byte 0x439
 	thumb_func_end UltraBallOpenParticleAnimation
 
 	thumb_func_start GreatBallOpenParticleAnimation
-GreatBallOpenParticleAnimation: @ 0x081721B8
+GreatBallOpenParticleAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3994,7 +3994,7 @@ GreatBallOpenParticleAnimation: @ 0x081721B8
 	strh r0, [r3, #0x16]
 	b _081722BA
 	.align 2, 0
-_081721E4: .4byte 0x03005B60
+_081721E4: .4byte gTasks
 _081721E8:
 	ldrh r0, [r3, #0x26]
 	lsls r0, r0, #0x18
@@ -4115,13 +4115,13 @@ _081722D0: .4byte gBattleAnimSpecialData_085C6270
 _081722D4: .4byte gBattleAnimSpecialData_085C62AC
 _081722D8: .4byte gSprites_Callback
 _081722DC: .4byte FanOutBallOpenParticles_Step1
-_081722E0: .4byte 0x03005B60
+_081722E0: .4byte gTasks
 _081722E4: .4byte gMain
 _081722E8: .4byte 0x439
 	thumb_func_end GreatBallOpenParticleAnimation
 
 	thumb_func_start FanOutBallOpenParticles_Step1
-FanOutBallOpenParticles_Step1: @ 0x081722EC
+FanOutBallOpenParticles_Step1:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -4278,7 +4278,7 @@ _0817240A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08172420: .4byte 0x03005B60
+_08172420: .4byte gTasks
 _08172424: .4byte gSprites
 _08172428: .4byte gBattleAnimSpecialData_085C6270
 _0817242C: .4byte gBattleAnimSpecialData_085C62AC
@@ -4338,7 +4338,7 @@ _08172498:
 	thumb_func_end RepeatBallOpenParticleAnimation_Step1
 
 	thumb_func_start MasterBallOpenParticleAnimation
-MasterBallOpenParticleAnimation: @ 0x081724A0
+MasterBallOpenParticleAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4428,7 +4428,7 @@ _081724EC:
 	movs r0, #1
 	b _08172572
 	.align 2, 0
-_08172554: .4byte 0x03005B60
+_08172554: .4byte gTasks
 _08172558: .4byte gBattleAnimSpecialData_085C62AC
 _0817255C: .4byte gSprites
 _08172560: .4byte gBattleAnimSpecialData_085C6270
@@ -4485,7 +4485,7 @@ _081725C8: .4byte gSprites
 	thumb_func_end MasterBallOpenParticleAnimation
 
 	thumb_func_start PremierBallOpenParticleAnimation
-PremierBallOpenParticleAnimation: @ 0x081725CC
+PremierBallOpenParticleAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4593,7 +4593,7 @@ _0817268C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081726A4: .4byte 0x03005B60
+_081726A4: .4byte gTasks
 _081726A8: .4byte gSprites
 _081726AC: .4byte gBattleAnimSpecialData_085C6270
 _081726B0: .4byte gBattleAnimSpecialData_085C62AC
@@ -4604,7 +4604,7 @@ _081726C0: .4byte 0x439
 	thumb_func_end PremierBallOpenParticleAnimation
 
 	thumb_func_start PremierBallOpenParticleAnimation_Step1
-PremierBallOpenParticleAnimation_Step1: @ 0x081726C4
+PremierBallOpenParticleAnimation_Step1:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x2e
@@ -4739,7 +4739,7 @@ _081727C6:
 	thumb_func_end DestroyBallOpenAnimationParticle
 
 	thumb_func_start LaunchBallFadeMonTask
-LaunchBallFadeMonTask: @ 0x081727CC
+LaunchBallFadeMonTask:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4790,7 +4790,7 @@ LaunchBallFadeMonTask: @ 0x081727CC
 	b _08172862
 	.align 2, 0
 _08172830: .4byte Task_FadeMon_ToBallColor
-_08172834: .4byte 0x03005B60
+_08172834: .4byte gTasks
 _08172838: .4byte gBattleAnimSpecialData_085C63CC
 _0817283C:
 	lsls r0, r6, #0x14
@@ -4876,7 +4876,7 @@ Task_FadeMon_ToBallColor:
 	strh r0, [r4, #0xc]
 	b _08172914
 	.align 2, 0
-_081728E4: .4byte 0x03005B60
+_081728E4: .4byte gTasks
 _081728E8: .4byte gBattleAnimSpecialData_085C63CC
 _081728EC:
 	ldr r0, _0817291C
@@ -4943,7 +4943,7 @@ _0817295C:
 	bx r0
 	.align 2, 0
 _08172964: .4byte gPaletteFade
-_08172968: .4byte 0x03005B60
+_08172968: .4byte gTasks
 _0817296C: .4byte 0x00007FFF
 _08172970: .4byte Task_FadeMon_ToNormal_Step
 	thumb_func_end Task_FadeMon_ToNormal
@@ -4988,7 +4988,7 @@ Task_FadeMon_ToNormal_Step:
 	strh r0, [r4, #0xc]
 	b _081729CE
 	.align 2, 0
-_081729C0: .4byte 0x03005B60
+_081729C0: .4byte gTasks
 _081729C4: .4byte gBattleAnimSpecialData_085C63CC
 _081729C8:
 	adds r0, r2, #0
@@ -5000,7 +5000,7 @@ _081729CE:
 	thumb_func_end Task_FadeMon_ToNormal_Step
 
 	thumb_func_start AnimTask_SwapMonSpriteToFromSubstitute
-AnimTask_SwapMonSpriteToFromSubstitute: @ 0x081729D4
+AnimTask_SwapMonSpriteToFromSubstitute:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5030,7 +5030,7 @@ AnimTask_SwapMonSpriteToFromSubstitute: @ 0x081729D4
 	.align 2, 0
 _08172A08: .4byte gBattlerSpriteIds
 _08172A0C: .4byte gBattleAnimAttacker
-_08172A10: .4byte 0x03005B60
+_08172A10: .4byte gTasks
 _08172A14:
 	cmp r0, #2
 	beq _08172ABE
@@ -5106,7 +5106,7 @@ _08172A74:
 	b _08172B6E
 	.align 2, 0
 _08172AA4: .4byte gSprites
-_08172AA8: .4byte 0x03005B60
+_08172AA8: .4byte gTasks
 _08172AAC:
 	ldrb r1, [r5, #0x1e]
 	adds r0, r2, #0
@@ -5184,7 +5184,7 @@ _08172B0C:
 	b _08172B68
 	.align 2, 0
 _08172B40: .4byte gSprites
-_08172B44: .4byte 0x03005B60
+_08172B44: .4byte gTasks
 _08172B48: .4byte gBattleAnimAttacker
 _08172B4C:
 	ldr r0, _08172B78
@@ -5216,7 +5216,7 @@ _08172B78: .4byte gSprites
 	thumb_func_end AnimTask_SwapMonSpriteToFromSubstitute
 
 	thumb_func_start AnimTask_SubstituteFadeToInvisible
-AnimTask_SubstituteFadeToInvisible: @ 0x08172B7C
+AnimTask_SubstituteFadeToInvisible:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -5235,7 +5235,7 @@ AnimTask_SubstituteFadeToInvisible: @ 0x08172B7C
 	beq _08172BAA
 	b _08172C68
 	.align 2, 0
-_08172BA0: .4byte 0x03005B60
+_08172BA0: .4byte gTasks
 _08172BA4:
 	cmp r0, #2
 	beq _08172C32
@@ -5274,7 +5274,7 @@ _08172BD4:
 	b _08172C68
 	.align 2, 0
 _08172BF0: .4byte 0x00003F44
-_08172BF4: .4byte 0x03005B60
+_08172BF4: .4byte gTasks
 _08172BF8:
 	ldrh r0, [r4, #0xa]
 	adds r1, r0, #1
@@ -5341,7 +5341,7 @@ _08172C7C: .4byte OBJ_VRAM0
 	thumb_func_end AnimTask_SubstituteFadeToInvisible
 
 	thumb_func_start AnimTask_IsAttackerBehindSubstitute
-AnimTask_IsAttackerBehindSubstitute: @ 0x08172C80
+AnimTask_IsAttackerBehindSubstitute:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5367,7 +5367,7 @@ _08172CB0: .4byte gBattleAnimAttacker
 	thumb_func_end AnimTask_IsAttackerBehindSubstitute
 
 	thumb_func_start AnimTask_TargetToEffectBattler
-AnimTask_TargetToEffectBattler: @ 0x08172CB4
+AnimTask_TargetToEffectBattler:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5384,7 +5384,7 @@ _08172CD0: .4byte gEffectBattler
 	thumb_func_end AnimTask_TargetToEffectBattler
 
 	thumb_func_start TryShinyAnimation
-TryShinyAnimation: @ 0x08172CD4
+TryShinyAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5479,7 +5479,7 @@ _08172D98: .4byte 0x000027F9
 _08172D9C: .4byte gBattleAnimSpecialData_084FD998
 _08172DA0: .4byte gBattleAnimSpecialData_084FE2A0
 _08172DA4: .4byte Task_ShinyStars
-_08172DA8: .4byte 0x03005B60
+_08172DA8: .4byte gTasks
 _08172DAC:
 	ldr r0, _08172DCC
 	ldr r0, [r0]
@@ -5503,7 +5503,7 @@ _08172DCC: .4byte gBattleSpritesDataPtr
 	thumb_func_end TryShinyAnimation
 
 	thumb_func_start Task_ShinyStars
-Task_ShinyStars: @ 0x08172DD0
+Task_ShinyStars:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5524,7 +5524,7 @@ Task_ShinyStars: @ 0x08172DD0
 	strh r0, [r4, #0x22]
 	b _08172F74
 	.align 2, 0
-_08172DF8: .4byte 0x03005B60
+_08172DF8: .4byte gTasks
 _08172DFC:
 	ldr r0, _08172E50
 	ldr r0, [r0]
@@ -5644,7 +5644,7 @@ _08172EE4: .4byte sSpriteTemplate_085AD1A8
 _08172EE8: .4byte gSprites
 _08172EEC: .4byte 0x000003FF
 _08172EF0: .4byte 0xFFFFFC00
-_08172EF4: .4byte 0x03005B60
+_08172EF4: .4byte gTasks
 _08172EF8: .4byte SpriteCB_ShinyStars_Encircle
 _08172EFC:
 	ldr r3, _08172F80
@@ -5719,12 +5719,12 @@ _08172F74:
 _08172F80: .4byte gSprites
 _08172F84: .4byte SpriteCB_ShinyStars_Diagonal
 _08172F88: .4byte 0x0000FFE0
-_08172F8C: .4byte 0x03005B60
+_08172F8C: .4byte gTasks
 _08172F90: .4byte Task_ShinyStars_Wait
 	thumb_func_end Task_ShinyStars
 
 	thumb_func_start Task_ShinyStars_Wait
-Task_ShinyStars_Wait: @ 0x08172F94
+Task_ShinyStars_Wait:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5761,12 +5761,12 @@ _08172FD4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08172FD8: .4byte 0x03005B60
+_08172FD8: .4byte gTasks
 _08172FDC: .4byte gBattleSpritesDataPtr
 	thumb_func_end Task_ShinyStars_Wait
 
 	thumb_func_start SpriteCB_ShinyStars_Encircle
-SpriteCB_ShinyStars_Encircle: @ 0x08172FE0
+SpriteCB_ShinyStars_Encircle:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x30
@@ -5805,7 +5805,7 @@ _0817302A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173030: .4byte 0x03005B60
+_08173030: .4byte gTasks
 	thumb_func_end SpriteCB_ShinyStars_Encircle
 
 	thumb_func_start SpriteCB_ShinyStars_Diagonal
@@ -5857,7 +5857,7 @@ _0817308A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173090: .4byte 0x03005B60
+_08173090: .4byte gTasks
 	thumb_func_end SpriteCB_ShinyStars_Diagonal
 
 	thumb_func_start AnimTask_LoadPokeblockGfx
@@ -5884,7 +5884,7 @@ _081730C4: .4byte 0x0000281D
 	thumb_func_end AnimTask_LoadPokeblockGfx
 
 	thumb_func_start AnimTask_FreePokeblockGfx
-AnimTask_FreePokeblockGfx: @ 0x081730C8
+AnimTask_FreePokeblockGfx:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5904,7 +5904,7 @@ _081730EC: .4byte 0x0000281D
 	thumb_func_end AnimTask_FreePokeblockGfx
 
 	thumb_func_start SpriteCB_PokeBlock_Throw
-SpriteCB_PokeBlock_Throw: @ 0x081730F0
+SpriteCB_PokeBlock_Throw:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -5997,7 +5997,7 @@ _081731B4: .4byte SpriteCB_PokeBlock_Arc
 	thumb_func_end SpriteCB_PokeBlock_LiftArm
 
 	thumb_func_start SpriteCB_PokeBlock_Arc
-SpriteCB_PokeBlock_Arc: @ 0x081731B8
+SpriteCB_PokeBlock_Arc:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TranslateAnimHorizontalArc
@@ -6023,7 +6023,7 @@ _081731E0: .4byte SpriteCB_ThrowPokeBlock_Free
 	thumb_func_end SpriteCB_PokeBlock_Arc
 
 	thumb_func_start SpriteCB_ThrowPokeBlock_Free
-SpriteCB_ThrowPokeBlock_Free: @ 0x081731E4
+SpriteCB_ThrowPokeBlock_Free:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _08173234

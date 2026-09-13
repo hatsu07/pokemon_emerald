@@ -4,7 +4,7 @@
 .syntax unified
 
 	arm_func_start IntrSIO32
-IntrSIO32: @ 0x08291ADC
+IntrSIO32:
 	mov ip, sp
 	push {fp, ip, lr, pc}
 	ldr r3, _08291B3C
@@ -17,7 +17,7 @@ IntrSIO32: @ 0x08291ADC
 	cmp r0, #0
 	ldmdbeq fp, {fp, sp, lr}
 	bxeq lr
-.LIntrSIO32_CallIdCallback: @ 0x08291B0C
+.LIntrSIO32_CallIdCallback:
 	bl Callback_Dummy_ID
 	ldmdb fp, {fp, sp, lr}
 	bx lr
@@ -37,7 +37,7 @@ _08291B3C: .4byte sRfuStwiStatus
 	arm_func_end IntrSIO32
 
 	arm_func_start sio32intr_clock_master
-sio32intr_clock_master: @ 0x08291B40
+sio32intr_clock_master:
 	mov ip, sp
 	push {r4, r5, r6, fp, ip, lr, pc}
 	mov r0, #0x50
@@ -219,7 +219,7 @@ _08291DC8:
 	arm_func_end sio32intr_clock_master
 
 	arm_func_start sio32intr_clock_slave
-sio32intr_clock_slave: @ 0x08291DD0
+sio32intr_clock_slave:
 	mov ip, sp
 	push {r4, r5, r6, fp, ip, lr, pc}
 	ldr r4, _0829217C
@@ -412,7 +412,7 @@ _0829205C:
 	add r3, r3, #2
 	strh r3, [r4]
 	bl STWI_stop_timer_in_RAM
-.Lsio32intr_clock_slave_PostTransfer: @ 0x0829209C
+.Lsio32intr_clock_slave_PostTransfer:
 	ldr r0, [r6]
 	ldrh r3, [r0, #0x12]
 	cmp r3, #3
@@ -504,7 +504,7 @@ _082921D4:
 	arm_func_end sio32intr_clock_slave
 
 	arm_func_start handshake_wait
-handshake_wait: @ 0x082921DC
+handshake_wait:
 	mov ip, sp
 	push {fp, ip, lr, pc}
 	mov r1, #0x128
@@ -641,7 +641,7 @@ STWI_stop_timer_in_RAM:
 _082923A0: .4byte sRfuStwiStatus
 	arm_func_end STWI_stop_timer_in_RAM
 	arm_func_start STWI_init_slave
-STWI_init_slave: @ 0x082923A4
+STWI_init_slave:
 	mov ip, sp
 	push {fp, ip, lr, pc}
 	ldr r0, _0829242C

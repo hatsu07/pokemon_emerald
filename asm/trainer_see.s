@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CheckForTrainersWantingBattle
-CheckForTrainersWantingBattle: @ 0x080B3340
+CheckForTrainersWantingBattle:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080B33CC
 	movs r1, #0
@@ -75,11 +75,11 @@ _080B339A:
 	movs r0, #1
 	b _080B344C
 	.align 2, 0
-_080B33CC: .4byte 0x03005E08
+_080B33CC: .4byte sTaskWork5
 _080B33D0: .4byte gApproachingTrainerId
 _080B33D4: .4byte gObjectEvents
-_080B33D8: .4byte 0x03005DF0
-_080B33DC: .4byte 0x03005E0C
+_080B33D8: .4byte sTaskWork4
+_080B33DC: .4byte sTaskWork6
 _080B33E0:
 	ldrb r0, [r5]
 	cmp r0, #2
@@ -122,10 +122,10 @@ _080B341E:
 	movs r0, #1
 	b _080B344C
 	.align 2, 0
-_080B3434: .4byte 0x03005DF0
+_080B3434: .4byte sTaskWork4
 _080B3438: .4byte gApproachingTrainerId
-_080B343C: .4byte 0x03005E08
-_080B3440: .4byte 0x03005E0C
+_080B343C: .4byte sTaskWork5
+_080B3440: .4byte sTaskWork6
 _080B3444:
 	ldr r1, _080B3454
 	movs r0, #0
@@ -136,11 +136,11 @@ _080B344C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B3454: .4byte 0x03005E0C
+_080B3454: .4byte sTaskWork6
 	thumb_func_end CheckForTrainersWantingBattle
 
 	thumb_func_start CheckTrainer
-CheckTrainer: @ 0x080B3458
+CheckTrainer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -246,8 +246,8 @@ _080B34E2:
 	b _080B353A
 	.align 2, 0
 _080B352C: .4byte gObjectEvents
-_080B3530: .4byte 0x03005DF0
-_080B3534: .4byte 0x03005E08
+_080B3530: .4byte sTaskWork4
+_080B3534: .4byte sTaskWork5
 _080B3538:
 	movs r0, #0
 _080B353A:
@@ -261,7 +261,7 @@ _080B353A:
 	thumb_func_end CheckTrainer
 
 	thumb_func_start GetTrainerApproachDistance
-GetTrainerApproachDistance: @ 0x080B3548
+GetTrainerApproachDistance:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -351,7 +351,7 @@ _080B35F4: .4byte sDirectionalApproachDistanceFuncs
 	thumb_func_end GetTrainerApproachDistance
 
 	thumb_func_start GetTrainerApproachDistanceSouth
-GetTrainerApproachDistanceSouth: @ 0x080B35F8
+GetTrainerApproachDistanceSouth:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -391,7 +391,7 @@ _080B3634:
 	thumb_func_end GetTrainerApproachDistanceSouth
 
 	thumb_func_start GetTrainerApproachDistanceNorth
-GetTrainerApproachDistanceNorth: @ 0x080B363C
+GetTrainerApproachDistanceNorth:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -431,7 +431,7 @@ _080B3678:
 	thumb_func_end GetTrainerApproachDistanceNorth
 
 	thumb_func_start GetTrainerApproachDistanceWest
-GetTrainerApproachDistanceWest: @ 0x080B3680
+GetTrainerApproachDistanceWest:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -471,7 +471,7 @@ _080B36BC:
 	thumb_func_end GetTrainerApproachDistanceWest
 
 	thumb_func_start GetTrainerApproachDistanceEast
-GetTrainerApproachDistanceEast: @ 0x080B36C4
+GetTrainerApproachDistanceEast:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -511,7 +511,7 @@ _080B3700:
 	thumb_func_end GetTrainerApproachDistanceEast
 
 	thumb_func_start CheckPathBetweenTrainerAndPlayer
-CheckPathBetweenTrainerAndPlayer: @ 0x080B3708
+CheckPathBetweenTrainerAndPlayer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -611,7 +611,7 @@ _080B37B4:
 	thumb_func_end CheckPathBetweenTrainerAndPlayer
 
 	thumb_func_start TrainerApproachPlayer
-TrainerApproachPlayer: @ 0x080B37C4
+TrainerApproachPlayer:
 	push {r4, r5, lr}
 	lsls r5, r1, #0x18
 	lsrs r5, r5, #0x18
@@ -650,13 +650,13 @@ TrainerApproachPlayer: @ 0x080B37C4
 	bx r0
 	.align 2, 0
 _080B3810: .4byte Task_RunTrainerSeeFuncList
-_080B3814: .4byte 0x03005DF0
-_080B3818: .4byte 0x03005E08
-_080B381C: .4byte 0x03005B60
+_080B3814: .4byte sTaskWork4
+_080B3818: .4byte sTaskWork5
+_080B381C: .4byte gTasks
 	thumb_func_end TrainerApproachPlayer
 
 	thumb_func_start StartTrainerApproach
-StartTrainerApproach: @ 0x080B3820
+StartTrainerApproach:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	ldr r0, _080B3834
@@ -668,7 +668,7 @@ StartTrainerApproach: @ 0x080B3820
 	b _080B3840
 	.align 2, 0
 _080B3834: .4byte gApproachingTrainerId
-_080B3838: .4byte 0x03005DF0
+_080B3838: .4byte sTaskWork4
 _080B383C:
 	ldr r0, _080B3864
 	ldrb r5, [r0, #0x14]
@@ -690,13 +690,13 @@ _080B3840:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B3864: .4byte 0x03005DF0
+_080B3864: .4byte sTaskWork4
 _080B3868: .4byte Task_RunTrainerSeeFuncList
-_080B386C: .4byte 0x03005B60
+_080B386C: .4byte gTasks
 	thumb_func_end StartTrainerApproach
 
 	thumb_func_start Task_RunTrainerSeeFuncList
-Task_RunTrainerSeeFuncList: @ 0x080B3870
+Task_RunTrainerSeeFuncList:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -720,7 +720,7 @@ Task_RunTrainerSeeFuncList: @ 0x080B3870
 	bl SwitchTaskToFollowupFunc
 	b _080B38C4
 	.align 2, 0
-_080B38A0: .4byte 0x03005B60
+_080B38A0: .4byte gTasks
 _080B38A4: .4byte gObjectEvents
 _080B38A8:
 	ldr r7, _080B38CC
@@ -746,13 +746,13 @@ _080B38CC: .4byte sTrainerSeeFuncList
 	thumb_func_end Task_RunTrainerSeeFuncList
 
 	thumb_func_start TrainerSeeIdle
-TrainerSeeIdle: @ 0x080B38D0
+TrainerSeeIdle:
 	movs r0, #0
 	bx lr
 	thumb_func_end TrainerSeeIdle
 
 	thumb_func_start TrainerExclamationMark
-TrainerExclamationMark: @ 0x080B38D4
+TrainerExclamationMark:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -785,7 +785,7 @@ _080B3914: .4byte gFieldEffectArguments
 	thumb_func_end TrainerExclamationMark
 
 	thumb_func_start WaitTrainerExclamationMark
-WaitTrainerExclamationMark: @ 0x080B3918
+WaitTrainerExclamationMark:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -824,7 +824,7 @@ _080B3950:
 	thumb_func_end WaitTrainerExclamationMark
 
 	thumb_func_start TrainerMoveToPlayer
-TrainerMoveToPlayer: @ 0x080B3958
+TrainerMoveToPlayer:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -872,7 +872,7 @@ _080B39AA:
 	thumb_func_end TrainerMoveToPlayer
 
 	thumb_func_start PlayerFaceApproachingTrainer
-PlayerFaceApproachingTrainer: @ 0x080B39B4
+PlayerFaceApproachingTrainer:
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	adds r5, r2, #0
@@ -959,7 +959,7 @@ _080B3A6C: .4byte gObjectEvents
 	thumb_func_end PlayerFaceApproachingTrainer
 
 	thumb_func_start WaitPlayerFaceApproachingTrainer
-WaitPlayerFaceApproachingTrainer: @ 0x080B3A70
+WaitPlayerFaceApproachingTrainer:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -994,7 +994,7 @@ _080B3AB0: .4byte gObjectEvents
 	thumb_func_end WaitPlayerFaceApproachingTrainer
 
 	thumb_func_start RevealDisguisedTrainer
-RevealDisguisedTrainer: @ 0x080B3AB4
+RevealDisguisedTrainer:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -1023,7 +1023,7 @@ _080B3AE0:
 	thumb_func_end RevealDisguisedTrainer
 
 	thumb_func_start WaitRevealDisguisedTrainer
-WaitRevealDisguisedTrainer: @ 0x080B3AE8
+WaitRevealDisguisedTrainer:
 	push {r4, lr}
 	adds r4, r1, #0
 	adds r0, r2, #0
@@ -1041,7 +1041,7 @@ _080B3AFC:
 	thumb_func_end WaitRevealDisguisedTrainer
 
 	thumb_func_start RevealHiddenTrainer
-RevealHiddenTrainer: @ 0x080B3B04
+RevealHiddenTrainer:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -1070,7 +1070,7 @@ _080B3B30:
 	thumb_func_end RevealHiddenTrainer
 
 	thumb_func_start PopOutOfAshHiddenTrainer
-PopOutOfAshHiddenTrainer: @ 0x080B3B38
+PopOutOfAshHiddenTrainer:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -1115,7 +1115,7 @@ _080B3B8C: .4byte gSprites
 	thumb_func_end PopOutOfAshHiddenTrainer
 
 	thumb_func_start JumpInPlaceHiddenTrainer
-JumpInPlaceHiddenTrainer: @ 0x080B3B90
+JumpInPlaceHiddenTrainer:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -1175,7 +1175,7 @@ _080B3C00: .4byte gSprites
 	thumb_func_end JumpInPlaceHiddenTrainer
 
 	thumb_func_start WaitRevealHiddenTrainer
-WaitRevealHiddenTrainer: @ 0x080B3C04
+WaitRevealHiddenTrainer:
 	push {r4, lr}
 	adds r4, r1, #0
 	movs r0, #0x31
@@ -1193,7 +1193,7 @@ _080B3C18:
 	thumb_func_end WaitRevealHiddenTrainer
 
 	thumb_func_start Task_SetBuriedTrainerMovement
-Task_SetBuriedTrainerMovement: @ 0x080B3C20
+Task_SetBuriedTrainerMovement:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1261,7 +1261,7 @@ _080B3C52:
 	bl DestroyTask
 	b _080B3CC6
 	.align 2, 0
-_080B3CB4: .4byte 0x03005B60
+_080B3CB4: .4byte gTasks
 _080B3CB8: .4byte sTrainerSeeFuncList2
 _080B3CBC:
 	ldr r2, [sp]
@@ -1278,7 +1278,7 @@ _080B3CC6:
 	thumb_func_end Task_SetBuriedTrainerMovement
 
 	thumb_func_start SetBuriedTrainerMovement
-SetBuriedTrainerMovement: @ 0x080B3CD0
+SetBuriedTrainerMovement:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080B3CFC
@@ -1300,11 +1300,11 @@ SetBuriedTrainerMovement: @ 0x080B3CD0
 	bx r0
 	.align 2, 0
 _080B3CFC: .4byte Task_SetBuriedTrainerMovement
-_080B3D00: .4byte 0x03005B68
+_080B3D00: .4byte sTaskWork1
 	thumb_func_end SetBuriedTrainerMovement
 
 	thumb_func_start EndTrainerApproach
-EndTrainerApproach: @ 0x080B3D04
+EndTrainerApproach:
 	push {lr}
 	ldr r0, _080B3D10
 	bl StartTrainerApproach
@@ -1315,7 +1315,7 @@ _080B3D10: .4byte Task_DestroyTrainerApproachTask
 	thumb_func_end EndTrainerApproach
 
 	thumb_func_start Task_DestroyTrainerApproachTask
-Task_DestroyTrainerApproachTask: @ 0x080B3D14
+Task_DestroyTrainerApproachTask:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1327,7 +1327,7 @@ Task_DestroyTrainerApproachTask: @ 0x080B3D14
 	thumb_func_end Task_DestroyTrainerApproachTask
 
 	thumb_func_start TryPrepareSecondApproachingTrainer
-TryPrepareSecondApproachingTrainer: @ 0x080B3D28
+TryPrepareSecondApproachingTrainer:
 	push {lr}
 	ldr r0, _080B3D54
 	ldrb r0, [r0]
@@ -1348,10 +1348,10 @@ TryPrepareSecondApproachingTrainer: @ 0x080B3D28
 	bl FreezeEventObjectsExceptOne
 	b _080B3D6E
 	.align 2, 0
-_080B3D54: .4byte 0x03005E08
+_080B3D54: .4byte sTaskWork5
 _080B3D58: .4byte gApproachingTrainerId
 _080B3D5C: .4byte gSpecialVar_Result
-_080B3D60: .4byte 0x03005DF0
+_080B3D60: .4byte sTaskWork4
 _080B3D64:
 	movs r0, #0
 	strb r0, [r1]
@@ -1367,7 +1367,7 @@ _080B3D74: .4byte gSpecialVar_Result
 	thumb_func_end TryPrepareSecondApproachingTrainer
 
 	thumb_func_start FldEff_ExclamationMarkIcon
-FldEff_ExclamationMarkIcon: @ 0x080B3D78
+FldEff_ExclamationMarkIcon:
 	push {lr}
 	ldr r0, _080B3DA8
 	movs r1, #0
@@ -1396,7 +1396,7 @@ _080B3DAC: .4byte gSprites
 	thumb_func_end FldEff_ExclamationMarkIcon
 
 	thumb_func_start FldEff_QuestionMarkIcon
-FldEff_QuestionMarkIcon: @ 0x080B3DB0
+FldEff_QuestionMarkIcon:
 	push {lr}
 	ldr r0, _080B3DE0
 	movs r1, #0
@@ -1425,7 +1425,7 @@ _080B3DE4: .4byte gSprites
 	thumb_func_end FldEff_QuestionMarkIcon
 
 	thumb_func_start FldEff_HeartIcon
-FldEff_HeartIcon: @ 0x080B3DE8
+FldEff_HeartIcon:
 	push {r4, lr}
 	ldr r0, _080B3E28
 	movs r1, #0
@@ -1462,7 +1462,7 @@ _080B3E2C: .4byte gSprites
 	thumb_func_end FldEff_HeartIcon
 
 	thumb_func_start SetIconSpriteData
-SetIconSpriteData: @ 0x080B3E30
+SetIconSpriteData:
 	push {r4, lr}
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -1502,7 +1502,7 @@ _080B3E78: .4byte 0x0000FFFB
 	thumb_func_end SetIconSpriteData
 
 	thumb_func_start SpriteCB_TrainerIcons
-SpriteCB_TrainerIcons: @ 0x080B3E7C
+SpriteCB_TrainerIcons:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1583,7 +1583,7 @@ _080B3F0A:
 	thumb_func_end SpriteCB_TrainerIcons
 
 	thumb_func_start GetCurrentApproachingTrainerEventObjectId
-GetCurrentApproachingTrainerEventObjectId: @ 0x080B3F14
+GetCurrentApproachingTrainerEventObjectId:
 	push {lr}
 	ldr r0, _080B3F24
 	ldrb r0, [r0]
@@ -1594,7 +1594,7 @@ GetCurrentApproachingTrainerEventObjectId: @ 0x080B3F14
 	b _080B3F30
 	.align 2, 0
 _080B3F24: .4byte gApproachingTrainerId
-_080B3F28: .4byte 0x03005DF0
+_080B3F28: .4byte sTaskWork4
 _080B3F2C:
 	ldr r0, _080B3F34
 	ldrb r0, [r0]
@@ -1602,11 +1602,11 @@ _080B3F30:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B3F34: .4byte 0x03005DF0
+_080B3F34: .4byte sTaskWork4
 	thumb_func_end GetCurrentApproachingTrainerEventObjectId
 
 	thumb_func_start GetChosenApproachingTrainerEventObjectId
-GetChosenApproachingTrainerEventObjectId: @ 0x080B3F38
+GetChosenApproachingTrainerEventObjectId:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1621,7 +1621,7 @@ _080B3F46:
 	ldrb r0, [r0, #0xc]
 	b _080B3F58
 	.align 2, 0
-_080B3F50: .4byte 0x03005DF0
+_080B3F50: .4byte sTaskWork4
 _080B3F54:
 	ldr r0, _080B3F5C
 	ldrb r0, [r0]
@@ -1629,11 +1629,11 @@ _080B3F58:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B3F5C: .4byte 0x03005DF0
+_080B3F5C: .4byte sTaskWork4
 	thumb_func_end GetChosenApproachingTrainerEventObjectId
 
 	thumb_func_start StartTrainerFacePlayerScript
-StartTrainerFacePlayerScript: @ 0x080B3F60
+StartTrainerFacePlayerScript:
 	push {lr}
 	ldr r0, _080B3FB0
 	ldrb r0, [r0]
@@ -1671,12 +1671,12 @@ StartTrainerFacePlayerScript: @ 0x080B3F60
 	bl ScriptMovement_StartObjectMovementScript
 	b _080B3FF6
 	.align 2, 0
-_080B3FB0: .4byte 0x03005E0C
-_080B3FB4: .4byte 0x03005DF0
-_080B3FB8: .4byte 0x03005DE0
+_080B3FB0: .4byte sTaskWork6
+_080B3FB4: .4byte sTaskWork4
+_080B3FB8: .4byte sTaskWork2
 _080B3FBC: .4byte gObjectEvents
-_080B3FC0: .4byte 0x03005DE4
-_080B3FC4: .4byte 0x03005AEC
+_080B3FC0: .4byte sTaskWork3
+_080B3FC4: .4byte gSaveBlock1Ptr
 _080B3FC8:
 	ldr r0, _080B4000
 	ldrb r1, [r0, #5]
@@ -1707,6 +1707,6 @@ _080B3FF6:
 	.align 2, 0
 _080B4000: .4byte gPlayerAvatar
 _080B4004: .4byte gObjectEvents
-_080B4008: .4byte 0x03005DE4
-_080B400C: .4byte 0x03005AEC
+_080B4008: .4byte sTaskWork3
+_080B400C: .4byte gSaveBlock1Ptr
 	thumb_func_end StartTrainerFacePlayerScript

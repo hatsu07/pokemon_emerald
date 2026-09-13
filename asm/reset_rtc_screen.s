@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start SpriteCB_ResetRtcCursor0
-SpriteCB_ResetRtcCursor0: @ 0x0809E1C0
+SpriteCB_ResetRtcCursor0:
 	push {lr}
 	adds r3, r0, #0
 	ldr r2, _0809E1F0
@@ -30,7 +30,7 @@ SpriteCB_ResetRtcCursor0: @ 0x0809E1C0
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0809E1F0: .4byte 0x03005B60
+_0809E1F0: .4byte gTasks
 _0809E1F4: .4byte .LSpriteCB_ResetRtcCursor0_JumpTable
 .LSpriteCB_ResetRtcCursor0_JumpTable: @ jump table
 	.4byte .LSpriteCB_ResetRtcCursor0_Case0 @ case 0
@@ -151,7 +151,7 @@ _0809E2D6:
 	thumb_func_end SpriteCB_ResetRtcCursor0
 
 	thumb_func_start SpriteCB_ResetRtcCursor1
-SpriteCB_ResetRtcCursor1: @ 0x0809E2DC
+SpriteCB_ResetRtcCursor1:
 	push {lr}
 	adds r3, r0, #0
 	ldr r2, _0809E30C
@@ -177,7 +177,7 @@ SpriteCB_ResetRtcCursor1: @ 0x0809E2DC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0809E30C: .4byte 0x03005B60
+_0809E30C: .4byte gTasks
 _0809E310: .4byte .LSpriteCB_ResetRtcCursor1_JumpTable
 .LSpriteCB_ResetRtcCursor1_JumpTable: @ jump table
 	.4byte .LSpriteCB_ResetRtcCursor1_Case0 @ case 0
@@ -284,7 +284,7 @@ _0809E3D6:
 	thumb_func_end SpriteCB_ResetRtcCursor1
 
 	thumb_func_start CreateCursor
-CreateCursor: @ 0x0809E3DC
+CreateCursor:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -347,7 +347,7 @@ _0809E460: .4byte SpriteCB_ResetRtcCursor1
 	thumb_func_end CreateCursor
 
 	thumb_func_start FreeCursorPalette
-FreeCursorPalette: @ 0x0809E464
+FreeCursorPalette:
 	push {lr}
 	ldr r0, _0809E474
 	ldrh r0, [r0, #4]
@@ -359,7 +359,7 @@ _0809E474: .4byte gResetRtcScreenData_084E8B14
 	thumb_func_end FreeCursorPalette
 
 	thumb_func_start HideChooseTimeWindow
-HideChooseTimeWindow: @ 0x0809E478
+HideChooseTimeWindow:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -378,7 +378,7 @@ HideChooseTimeWindow: @ 0x0809E478
 	thumb_func_end HideChooseTimeWindow
 
 	thumb_func_start PrintTime
-PrintTime: @ 0x0809E49C
+PrintTime:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -487,7 +487,7 @@ _0809E588: .4byte gResetRtcScreenData_084E8A6F
 	thumb_func_end PrintTime
 
 	thumb_func_start ShowChooseTimeWindow
-ShowChooseTimeWindow: @ 0x0809E58C
+ShowChooseTimeWindow:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -552,7 +552,7 @@ _0809E60C: .4byte gText_ResetRtcConfirm
 	thumb_func_end ShowChooseTimeWindow
 
 	thumb_func_start MoveTimeUpDown
-MoveTimeUpDown: @ 0x0809E610
+MoveTimeUpDown:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -616,7 +616,7 @@ _0809E670:
 	thumb_func_end MoveTimeUpDown
 
 	thumb_func_start Task_ResetRtc_3
-Task_ResetRtc_3: @ 0x0809E678
+Task_ResetRtc_3:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0809E68C
@@ -628,11 +628,11 @@ Task_ResetRtc_3: @ 0x0809E678
 	strh r0, [r1, #8]
 	bx lr
 	.align 2, 0
-_0809E68C: .4byte 0x03005B60
+_0809E68C: .4byte gTasks
 	thumb_func_end Task_ResetRtc_3
 
 	thumb_func_start Task_ResetRtc_2
-Task_ResetRtc_2: @ 0x0809E690
+Task_ResetRtc_2:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -652,12 +652,12 @@ Task_ResetRtc_2: @ 0x0809E690
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809E6B8: .4byte 0x03005B68
+_0809E6B8: .4byte sTaskWork1
 _0809E6BC: .4byte Task_ResetRtc_3
 	thumb_func_end Task_ResetRtc_2
 
 	thumb_func_start Task_ResetRtc_1
-Task_ResetRtc_1: @ 0x0809E6C0
+Task_ResetRtc_1:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -693,7 +693,7 @@ Task_ResetRtc_1: @ 0x0809E6C0
 	movs r0, #6
 	b _0809E734
 	.align 2, 0
-_0809E704: .4byte 0x03005B68
+_0809E704: .4byte sTaskWork1
 _0809E708: .4byte gResetRtcCursorStateInfoBase
 _0809E70C: .4byte gMain
 _0809E710: .4byte Task_ResetRtc_2
@@ -753,8 +753,8 @@ _0809E73E:
 	strh r0, [r5, #4]
 	b _0809E7CC
 	.align 2, 0
-_0809E780: .4byte 0x03005A50
-_0809E784: .4byte 0x03005B60
+_0809E780: .4byte gLocalTime
+_0809E784: .4byte gTasks
 _0809E788: .4byte Task_ResetRtc_2
 _0809E78C:
 	ldrb r0, [r2]
@@ -795,7 +795,7 @@ _0809E7CC:
 	thumb_func_end Task_ResetRtc_1
 
 	thumb_func_start Task_ResetRtc_0
-Task_ResetRtc_0: @ 0x0809E7D8
+Task_ResetRtc_0:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -854,14 +854,14 @@ Task_ResetRtc_0: @ 0x0809E7D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809E850: .4byte 0x03005B68
-_0809E854: .4byte 0x03005A50
+_0809E850: .4byte sTaskWork1
+_0809E854: .4byte gLocalTime
 _0809E858: .4byte gResetRtcScreenData_084E8A64
 _0809E85C: .4byte Task_ResetRtc_1
 	thumb_func_end Task_ResetRtc_0
 
 	thumb_func_start CB2_InitResetRtcScreen
-CB2_InitResetRtcScreen: @ 0x0809E860
+CB2_InitResetRtcScreen:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	movs r0, #0
@@ -935,7 +935,7 @@ _0809E8A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809E908: .4byte 0x040000D4
+_0809E908: .4byte REG_DMA3
 _0809E90C: .4byte 0x81000200
 _0809E910: .4byte 0x81000800
 _0809E914: .4byte VBlankCB_ResetRtcScreen + 1
@@ -944,7 +944,7 @@ _0809E91C: .4byte Task_ResetRtcScreen
 	thumb_func_end CB2_InitResetRtcScreen
 
 	thumb_func_start InitResetRtcScreenBgAndWindows
-InitResetRtcScreenBgAndWindows: @ 0x0809E920
+InitResetRtcScreenBgAndWindows:
 	push {lr}
 	bl clear_scheduled_bg_copies_to_vram
 	movs r0, #0
@@ -973,7 +973,7 @@ _0809E964: .4byte gResetRtcScreenData_084E8A4C
 	thumb_func_end InitResetRtcScreenBgAndWindows
 
 	thumb_func_start CB2_ResetRtcScreen
-CB2_ResetRtcScreen: @ 0x0809E968
+CB2_ResetRtcScreen:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -986,7 +986,7 @@ CB2_ResetRtcScreen: @ 0x0809E968
 	thumb_func_end CB2_ResetRtcScreen
 
 	thumb_func_start VBlankCB_ResetRtcScreen
-VBlankCB_ResetRtcScreen: @ 0x0809E984
+VBlankCB_ResetRtcScreen:
 	push {lr}
 	bl ProcessSpriteCopyRequests
 	bl LoadOam
@@ -997,7 +997,7 @@ VBlankCB_ResetRtcScreen: @ 0x0809E984
 	thumb_func_end VBlankCB_ResetRtcScreen
 
 	thumb_func_start ShowMessage
-ShowMessage: @ 0x0809E998
+ShowMessage:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -1026,7 +1026,7 @@ ShowMessage: @ 0x0809E998
 	thumb_func_end ShowMessage
 
 	thumb_func_start Task_ShowResetRtcPrompt
-Task_ShowResetRtcPrompt: @ 0x0809E9D0
+Task_ShowResetRtcPrompt:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -1044,7 +1044,7 @@ Task_ShowResetRtcPrompt: @ 0x0809E9D0
 	beq _0809EA8A
 	b _0809EAD0
 	.align 2, 0
-_0809E9F0: .4byte 0x03005B68
+_0809E9F0: .4byte sTaskWork1
 _0809E9F4:
 	movs r2, #0x85
 	lsls r2, r2, #2
@@ -1126,9 +1126,9 @@ _0809EA8A:
 	b _0809EAD0
 	.align 2, 0
 _0809EAA4: .4byte gText_PresentTime
-_0809EAA8: .4byte 0x03005A50
+_0809EAA8: .4byte gLocalTime
 _0809EAAC: .4byte gText_PreviousTime
-_0809EAB0: .4byte 0x03005AF0
+_0809EAB0: .4byte gSaveBlock2Ptr
 _0809EAB4: .4byte gResetRtcScreenData_085CBECB
 _0809EAB8: .4byte gMain
 _0809EABC:
@@ -1148,7 +1148,7 @@ _0809EAD0:
 	thumb_func_end Task_ShowResetRtcPrompt
 
 	thumb_func_start Task_ResetRtcScreen
-Task_ResetRtcScreen: @ 0x0809EAD8
+Task_ResetRtcScreen:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1170,7 +1170,7 @@ _0809EAF4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0809EB00: .4byte 0x03005B68
+_0809EB00: .4byte sTaskWork1
 _0809EB04: .4byte .LTask_ResetRtcScreen_JumpTable
 .LTask_ResetRtcScreen_JumpTable: @ jump table
 	.4byte .LTask_ResetRtcScreen_Case0 @ case 0
@@ -1217,7 +1217,7 @@ _0809EB5A:
 	b _0809ECDC
 	.align 2, 0
 _0809EB68: .4byte gPaletteFade
-_0809EB6C: .4byte 0x03005F50
+_0809EB6C: .4byte gSaveFileStatus
 _0809EB70: .4byte gText_NoSaveFileCantSetTime
 _0809EB74:
 	bl RtcCalcLocalTime
@@ -1266,10 +1266,10 @@ _0809EBA2:
 	strh r0, [r5]
 	b _0809ECDC
 	.align 2, 0
-_0809EBD4: .4byte 0x03005B60
+_0809EBD4: .4byte gTasks
 _0809EBD8: .4byte gText_PleaseResetTime
-_0809EBDC: .4byte 0x03005A50
-_0809EBE0: .4byte 0x03005AF0
+_0809EBDC: .4byte gLocalTime
+_0809EBE0: .4byte gSaveBlock2Ptr
 _0809EBE4: .4byte Task_ResetRtc_0
 .LTask_ResetRtcScreen_Case3:
 	ldr r2, _0809EC14
@@ -1294,7 +1294,7 @@ _0809EC0C:
 	strh r0, [r5]
 	b _0809ECDC
 	.align 2, 0
-_0809EC14: .4byte 0x03005B60
+_0809EC14: .4byte gTasks
 _0809EC18:
 	ldrb r0, [r5, #2]
 	bl DestroyTask
@@ -1326,8 +1326,8 @@ _0809EC18:
 	strh r0, [r5]
 	b _0809ECDC
 	.align 2, 0
-_0809EC60: .4byte 0x03005A50
-_0809EC64: .4byte 0x03005AF0
+_0809EC60: .4byte gLocalTime
+_0809EC64: .4byte gSaveBlock2Ptr
 _0809EC68: .4byte 0x4040
 _0809EC6C: .4byte gText_ClockHasBeenReset
 .LTask_ResetRtcScreen_Case4:

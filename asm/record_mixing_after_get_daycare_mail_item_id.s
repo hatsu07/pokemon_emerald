@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start SwapDaycareMail
-SwapDaycareMail: @ 0x080E7274
+SwapDaycareMail:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -72,7 +72,7 @@ SwapDaycareMail: @ 0x080E7274
 	thumb_func_end SwapDaycareMail
 
 	thumb_func_start CalculateDaycareMailRandSum
-CalculateDaycareMailRandSum: @ 0x080E72FC
+CalculateDaycareMailRandSum:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -96,7 +96,7 @@ _080E7320: .4byte sRecordMixingWork13
 	thumb_func_end CalculateDaycareMailRandSum
 
 	thumb_func_start GetDaycareMailRandSum
-GetDaycareMailRandSum: @ 0x080E7324
+GetDaycareMailRandSum:
 	ldr r0, _080E732C
 	ldrb r0, [r0]
 	bx lr
@@ -105,7 +105,7 @@ _080E732C: .4byte sRecordMixingWork13
 	thumb_func_end GetDaycareMailRandSum
 
 	thumb_func_start ReceiveDaycareMailData
-ReceiveDaycareMailData: @ 0x080E7330
+ReceiveDaycareMailData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -646,12 +646,12 @@ _080E7704:
 	bx r0
 	.align 2, 0
 _080E7744: .4byte sDaycareMailSwapIds_4Player
-_080E7748: .4byte 0x03005AEC
+_080E7748: .4byte gSaveBlock1Ptr
 _080E774C: .4byte 0x0000310C
 	thumb_func_end ReceiveDaycareMailData
 
 	thumb_func_start ReceiveGiftItem
-ReceiveGiftItem: @ 0x080E7750
+ReceiveGiftItem:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -715,7 +715,7 @@ _080E77DC: .4byte 0x4001
 	thumb_func_end ReceiveGiftItem
 
 	thumb_func_start Task_DoRecordMixing
-Task_DoRecordMixing: @ 0x080E77E0
+Task_DoRecordMixing:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -736,7 +736,7 @@ _080E77FA:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080E7804: .4byte 0x03005B60
+_080E7804: .4byte gTasks
 _080E7808: .4byte .LTask_DoRecordMixing_JumpTable
 .LTask_DoRecordMixing_JumpTable: @ jump table
 	.4byte .LTask_DoRecordMixing_Case0 @ case 0
@@ -790,7 +790,7 @@ _080E7808: .4byte .LTask_DoRecordMixing_JumpTable
 	bl DestroyTask
 	b _080E78F2
 	.align 2, 0
-_080E7888: .4byte 0x030031C4
+_080E7888: .4byte sLinkWork37
 .LTask_DoRecordMixing_Case6:
 	movs r0, #0
 	bl Rfu_SetLinkRecovery
@@ -820,7 +820,7 @@ _080E78A4: .4byte Task_LinkFullSave
 	b _080E78F2
 	.align 2, 0
 _080E78C8: .4byte Task_LinkFullSave
-_080E78CC: .4byte 0x0300319C
+_080E78CC: .4byte gWirelessCommType
 _080E78D0:
 	movs r0, #4
 	strh r0, [r4, #8]
@@ -846,7 +846,7 @@ _080E78F2:
 	thumb_func_end Task_DoRecordMixing
 
 	thumb_func_start GetSavedApprentices
-GetSavedApprentices: @ 0x080E78F8
+GetSavedApprentices:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -948,7 +948,7 @@ _080E79B8:
 	beq _080E79D4
 	b _080E7A34
 	.align 2, 0
-_080E79C4: .4byte 0x03005AF0
+_080E79C4: .4byte gSaveBlock2Ptr
 _080E79C8:
 	ldr r2, [sp, #4]
 	lsls r1, r2, #4
@@ -981,7 +981,7 @@ _080E79F6:
 	b _080E7A34
 	.align 2, 0
 _080E7A04: .4byte 0x33330000
-_080E7A08: .4byte 0x03005AF0
+_080E7A08: .4byte gSaveBlock2Ptr
 _080E7A0C:
 	ldr r0, _080E7A44
 	ldr r0, [r0]
@@ -1011,11 +1011,11 @@ _080E7A34:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E7A44: .4byte 0x03005AF0
+_080E7A44: .4byte gSaveBlock2Ptr
 	thumb_func_end GetSavedApprentices
 
 	thumb_func_start GetPlayerHallRecords
-GetPlayerHallRecords: @ 0x080E7A48
+GetPlayerHallRecords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1216,7 +1216,7 @@ _080E7B3E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E7BDC: .4byte 0x03005AF0
+_080E7BDC: .4byte gSaveBlock2Ptr
 _080E7BE0: .4byte 0x00000EE1
 _080E7BE4: .4byte 0x00000EF1
 _080E7BE8: .4byte 0x00000CF4
@@ -1229,7 +1229,7 @@ _080E7C00: .4byte 0x00000CFC
 	thumb_func_end GetPlayerHallRecords
 
 	thumb_func_start IsApprenticeAlreadySaved
-IsApprenticeAlreadySaved: @ 0x080E7C04
+IsApprenticeAlreadySaved:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1272,7 +1272,7 @@ _080E7C46:
 	thumb_func_end IsApprenticeAlreadySaved
 
 	thumb_func_start ReceiveApprenticeData
-ReceiveApprenticeData: @ 0x080E7C50
+ReceiveApprenticeData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1322,7 +1322,7 @@ _080E7C9C:
 	beq _080E7CF0
 	b _080E7D4E
 	.align 2, 0
-_080E7CB0: .4byte 0x03005AF0
+_080E7CB0: .4byte gSaveBlock2Ptr
 _080E7CB4:
 	ldr r4, _080E7CEC
 	ldr r0, [r4]
@@ -1352,7 +1352,7 @@ _080E7CB4:
 	adds r0, #1
 	b _080E7D38
 	.align 2, 0
-_080E7CEC: .4byte 0x03005AF0
+_080E7CEC: .4byte gSaveBlock2Ptr
 _080E7CF0:
 	movs r5, #0
 	adds r6, r3, #0
@@ -1408,11 +1408,11 @@ _080E7D4E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E7D5C: .4byte 0x03005AF0
+_080E7D5C: .4byte gSaveBlock2Ptr
 	thumb_func_end ReceiveApprenticeData
 
 	thumb_func_start GetNewHallRecords
-GetNewHallRecords: @ 0x080E7D60
+GetNewHallRecords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1813,13 +1813,13 @@ _080E804C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E805C: .4byte 0x03005AF0
+_080E805C: .4byte gSaveBlock2Ptr
 _080E8060: .4byte sRecordMixingWork14
 _080E8064: .4byte 0x0000057C
 	thumb_func_end GetNewHallRecords
 
 	thumb_func_start FillWinStreakRecords1P
-FillWinStreakRecords1P: @ 0x080E8068
+FillWinStreakRecords1P:
 	push {r4, r5, r6, r7, lr}
 	mov ip, r0
 	adds r7, r1, #0
@@ -1865,7 +1865,7 @@ _080E80A8:
 	thumb_func_end FillWinStreakRecords1P
 
 	thumb_func_start FillWinStreakRecords2P
-FillWinStreakRecords2P: @ 0x080E80B4
+FillWinStreakRecords2P:
 	push {r4, r5, r6, r7, lr}
 	mov ip, r0
 	adds r6, r1, #0
@@ -1917,7 +1917,7 @@ _080E8100:
 	thumb_func_end FillWinStreakRecords2P
 
 	thumb_func_start SaveHighestWinStreakRecords
-SaveHighestWinStreakRecords: @ 0x080E810C
+SaveHighestWinStreakRecords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1984,12 +1984,12 @@ _080E815A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E818C: .4byte 0x03005AF0
+_080E818C: .4byte gSaveBlock2Ptr
 _080E8190: .4byte 0x0000057C
 	thumb_func_end SaveHighestWinStreakRecords
 
 	thumb_func_start ReceiveRankingHallRecords
-ReceiveRankingHallRecords: @ 0x080E8194
+ReceiveRankingHallRecords:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -2026,7 +2026,7 @@ ReceiveRankingHallRecords: @ 0x080E8194
 	thumb_func_end ReceiveRankingHallRecords
 
 	thumb_func_start GetRecordMixingDaycareMail
-GetRecordMixingDaycareMail: @ 0x080E81E0
+GetRecordMixingDaycareMail:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r5, _080E8228
@@ -2060,14 +2060,14 @@ GetRecordMixingDaycareMail: @ 0x080E81E0
 	bx r0
 	.align 2, 0
 _080E8228: .4byte sRecordMixMail
-_080E822C: .4byte 0x03005AEC
+_080E822C: .4byte gSaveBlock1Ptr
 _080E8230: .4byte 0x0000310C
 _080E8234: .4byte 0x3030
 _080E8238: .4byte sRecordMixingWork7
 	thumb_func_end GetRecordMixingDaycareMail
 
 	thumb_func_start SanitizeEmeraldBattleTowerRecord
-SanitizeEmeraldBattleTowerRecord: @ 0x080E823C
+SanitizeEmeraldBattleTowerRecord:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r7, #0
@@ -2111,7 +2111,7 @@ _080E828C: .4byte gText_EmeraldBattleTowerRecordPokemonFallback
 	thumb_func_end SanitizeEmeraldBattleTowerRecord
 
 	thumb_func_start SanitizeRubyBattleTowerRecord
-SanitizeRubyBattleTowerRecord: @ 0x080E8290
+SanitizeRubyBattleTowerRecord:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldrh r0, [r6, #2]
@@ -2155,7 +2155,7 @@ _080E82D4:
 	thumb_func_end SanitizeRubyBattleTowerRecord
 
 	thumb_func_start CB2_SoundCheckMenu
-CB2_SoundCheckMenu: @ 0x080E82DC
+CB2_SoundCheckMenu:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -2167,7 +2167,7 @@ CB2_SoundCheckMenu: @ 0x080E82DC
 	thumb_func_end CB2_SoundCheckMenu
 
 	thumb_func_start VBlankCB_SoundCheckMenu
-VBlankCB_SoundCheckMenu: @ 0x080E82F4
+VBlankCB_SoundCheckMenu:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -2187,7 +2187,7 @@ _080E831C: .4byte sSoundCheckPlayBgm
 	thumb_func_end VBlankCB_SoundCheckMenu
 
 	thumb_func_start CB2_StartSoundCheckMenu
-CB2_StartSoundCheckMenu: @ 0x080E8320
+CB2_StartSoundCheckMenu:
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _080E8340
@@ -2352,13 +2352,13 @@ _080E8488: .4byte 0x1111
 _080E848C: .4byte VBlankCB_SoundCheckMenu
 _080E8490: .4byte CB2_SoundCheckMenu
 _080E8494: .4byte Task_InitSoundCheckMenu_CreateWindows
-_080E8498: .4byte 0x03005B60
+_080E8498: .4byte gTasks
 _080E849C: .4byte sSoundCheckPlayBgm
 _080E84A0: .4byte gMain
 	thumb_func_end CB2_StartSoundCheckMenu
 
 	thumb_func_start Task_InitSoundCheckMenu_CreateWindows
-Task_InitSoundCheckMenu_CreateWindows: @ 0x080E84A4
+Task_InitSoundCheckMenu_CreateWindows:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2498,12 +2498,12 @@ _080E85DC: .4byte gRecordMixingData_08566D42 + 0x4
 _080E85E0: .4byte gRecordMixingData_08566D42 + 0x8
 _080E85E4: .4byte gRecordMixingData_08566D42 + 0x14
 _080E85E8: .4byte gPaletteFade
-_080E85EC: .4byte 0x03005B60
+_080E85EC: .4byte gTasks
 _080E85F0: .4byte Task_HandleDrawingSoundCheckMenuText
 	thumb_func_end Task_InitSoundCheckMenu_CreateWindows
 
 	thumb_func_start Task_HandleDrawingSoundCheckMenuText
-Task_HandleDrawingSoundCheckMenuText: @ 0x080E85F4
+Task_HandleDrawingSoundCheckMenuText:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -2563,7 +2563,7 @@ Task_HandleDrawingSoundCheckMenuText: @ 0x080E85F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E8674: .4byte 0x03005B60
+_080E8674: .4byte gTasks
 _080E8678: .4byte 0x0000015D
 _080E867C: .4byte gBGMNames + 0x438
 _080E8680: .4byte gBGMNames
@@ -2571,7 +2571,7 @@ _080E8684: .4byte Task_ProcessSoundCheckMenuInputAndRedraw
 	thumb_func_end Task_HandleDrawingSoundCheckMenuText
 
 	thumb_func_start Task_ProcessSoundCheckMenuInput
-Task_ProcessSoundCheckMenuInput: @ 0x080E8688
+Task_ProcessSoundCheckMenuInput:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2599,7 +2599,7 @@ _080E86B4:
 	str r0, [r5]
 	b _080E8868
 	.align 2, 0
-_080E86BC: .4byte 0x03005B60
+_080E86BC: .4byte gTasks
 _080E86C0: .4byte gMain
 _080E86C4: .4byte Task_DrawSubmenu
 _080E86C8:
@@ -2835,7 +2835,7 @@ _080E8874: .4byte sSoundCheckPlayBgm
 	thumb_func_end Task_ProcessSoundCheckMenuInput
 
 	thumb_func_start Task_ProcessSoundCheckMenuInputAndRedraw
-Task_ProcessSoundCheckMenuInputAndRedraw: @ 0x080E8878
+Task_ProcessSoundCheckMenuInputAndRedraw:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2856,12 +2856,12 @@ _080E8898:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E88A0: .4byte 0x03005B60
+_080E88A0: .4byte gTasks
 _080E88A4: .4byte Task_HandleDrawingSoundCheckMenuText
 	thumb_func_end Task_ProcessSoundCheckMenuInputAndRedraw
 
 	thumb_func_start Task_ExitToTitleScreen
-Task_ExitToTitleScreen: @ 0x080E88A8
+Task_ExitToTitleScreen:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2894,7 +2894,7 @@ _080E88E4: .4byte CB2_InitTitleScreen
 	thumb_func_end Task_ExitToTitleScreen
 
 	thumb_func_start HighlightSelectedWindow
-HighlightSelectedWindow: @ 0x080E88E8
+HighlightSelectedWindow:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2928,7 +2928,7 @@ _080E8924: .4byte 0x000070A0
 	thumb_func_end HighlightSelectedWindow
 
 	thumb_func_start PrintSoundNumber
-PrintSoundNumber: @ 0x080E8928
+PrintSoundNumber:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r2, r0, #0
@@ -2969,7 +2969,7 @@ _080E8974: .4byte gStringVar1
 	thumb_func_end PrintSoundNumber
 
 	thumb_func_start PrintPaddedString
-PrintPaddedString: @ 0x080E8978
+PrintPaddedString:
 	push {r4, lr}
 	sub sp, #0x1c
 	adds r3, r0, #0
@@ -3032,7 +3032,7 @@ _080E89C4:
 	thumb_func_end PrintPaddedString
 
 	thumb_func_start Task_DrawSubmenu
-Task_DrawSubmenu: @ 0x080E89EC
+Task_DrawSubmenu:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3051,7 +3051,7 @@ Task_DrawSubmenu: @ 0x080E89EC
 	beq _080E8A1A
 	b _080E8A94
 	.align 2, 0
-_080E8A10: .4byte 0x03005B60
+_080E8A10: .4byte gTasks
 _080E8A14:
 	cmp r0, #2
 	beq _080E8A70
@@ -3122,7 +3122,7 @@ _080E8A9C: .4byte Task_DrawDriverTestMenu
 	thumb_func_end Task_DrawSubmenu
 
 	thumb_func_start Task_DrawDriverTestMenu
-Task_DrawDriverTestMenu: @ 0x080E8AA0
+Task_DrawDriverTestMenu:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3418,16 +3418,16 @@ _080E8D40: .4byte gRecordMixingData_08566DEC
 _080E8D44: .4byte gRecordMixingData_08566DF5
 _080E8D48: .4byte sDriverTestSoundId
 _080E8D4C: .4byte sDriverTestSoundIdHi
-_080E8D50: .4byte 0x03005E1C
+_080E8D50: .4byte sTaskWork9
 _080E8D54: .4byte sDriverTestStereo
 _080E8D58: .4byte sDriverTestPanning
 _080E8D5C: .4byte sDriverTestMenuItems
-_080E8D60: .4byte 0x03005B60
+_080E8D60: .4byte gTasks
 _080E8D64: .4byte Task_ProcessDriverTestInput
 	thumb_func_end Task_DrawDriverTestMenu
 
 	thumb_func_start Task_ProcessDriverTestInput
-Task_ProcessDriverTestInput: @ 0x080E8D68
+Task_ProcessDriverTestInput:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3449,7 +3449,7 @@ Task_ProcessDriverTestInput: @ 0x080E8D68
 	b _080E8F8E
 	.align 2, 0
 _080E8D90: .4byte gMain
-_080E8D94: .4byte 0x03005B60
+_080E8D94: .4byte gTasks
 _080E8D98: .4byte Task_InitSoundCheckMenu
 _080E8D9C:
 	ldrh r1, [r1, #0x30]
@@ -3701,13 +3701,13 @@ _080E8F8E:
 	bx r0
 	.align 2, 0
 _080E8F94: .4byte gCryTable + 0x1200
-_080E8F98: .4byte 0x03005E1C
+_080E8F98: .4byte sTaskWork9
 _080E8F9C: .4byte sDriverTestSoundId
 _080E8FA0: .4byte sDriverTestSoundIdHi
 	thumb_func_end Task_ProcessDriverTestInput
 
 	thumb_func_start AdjustSelectedDriverParam
-AdjustSelectedDriverParam: @ 0x080E8FA4
+AdjustSelectedDriverParam:
 	push {r4, r5, r6, lr}
 	sub sp, #0x40
 	adds r4, r0, #0
@@ -3761,7 +3761,7 @@ _080E9008: .4byte sDriverTestMenuItems
 	thumb_func_end AdjustSelectedDriverParam
 
 	thumb_func_start PrintDriverTestMenuText
-PrintDriverTestMenuText: @ 0x080E900C
+PrintDriverTestMenuText:
 	push {r4, lr}
 	ldr r4, _080E90B0
 	ldr r0, [r4]
@@ -3839,7 +3839,7 @@ _080E90BC: .4byte sDriverTestPanning
 	thumb_func_end PrintDriverTestMenuText
 
 	thumb_func_start PrintSignedNumber
-PrintSignedNumber: @ 0x080E90C0
+PrintSignedNumber:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3993,7 +3993,7 @@ _080E91E0: .4byte gRecordMixingData_08566E40
 	thumb_func_end PrintSignedNumber
 
 	thumb_func_start Task_DrawPanTestMenu
-Task_DrawPanTestMenu: @ 0x080E91E4
+Task_DrawPanTestMenu:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -4061,12 +4061,12 @@ Task_DrawPanTestMenu: @ 0x080E91E4
 _080E9270: .4byte gRecordMixingData_08566E5D
 _080E9274: .4byte gRecordMixingData_08566E60
 _080E9278: .4byte sDriverTestMenuItems
-_080E927C: .4byte 0x03005B60
+_080E927C: .4byte gTasks
 _080E9280: .4byte Task_ProcessPanTestInput
 	thumb_func_end Task_DrawPanTestMenu
 
 	thumb_func_start Task_ProcessPanTestInput
-Task_ProcessPanTestInput: @ 0x080E9284
+Task_ProcessPanTestInput:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4138,7 +4138,7 @@ _080E92EA:
 	b _080E9400
 	.align 2, 0
 _080E9310: .4byte gMain
-_080E9314: .4byte 0x03005B60
+_080E9314: .4byte gTasks
 _080E9318: .4byte Task_InitSoundCheckMenu
 _080E931C:
 	movs r6, #1
@@ -4266,7 +4266,7 @@ _080E940C: .4byte 0x0000010D
 	thumb_func_end Task_ProcessPanTestInput
 
 	thumb_func_start Task_InitSoundCheckMenu
-Task_InitSoundCheckMenu: @ 0x080E9410
+Task_InitSoundCheckMenu:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4285,7 +4285,7 @@ Task_InitSoundCheckMenu: @ 0x080E9410
 	beq _080E943E
 	b _080E94A2
 	.align 2, 0
-_080E9434: .4byte 0x03005B60
+_080E9434: .4byte gTasks
 _080E9438:
 	cmp r0, #2
 	beq _080E9480
@@ -4344,7 +4344,7 @@ _080E94B4: .4byte Task_InitSoundCheckMenu_CreateWindows
 	thumb_func_end Task_InitSoundCheckMenu
 
 	thumb_func_start PrintPanTestMenuText
-PrintPanTestMenuText: @ 0x080E94B8
+PrintPanTestMenuText:
 	push {r4, r5, lr}
 	sub sp, #0x1c
 	ldr r1, _080E951C
@@ -4426,7 +4426,7 @@ _080E9556:
 	thumb_func_end PrintPanTestMenuText
 
 	thumb_func_start SoundCheck_InitGpuRegs
-SoundCheck_InitGpuRegs: @ 0x080E9560
+SoundCheck_InitGpuRegs:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4567,12 +4567,12 @@ _080E9586:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E96A0: .4byte 0x040000D4
+_080E96A0: .4byte REG_DMA3
 _080E96A4: .4byte 0x81000800
 	thumb_func_end SoundCheck_InitGpuRegs
 
 	thumb_func_start SoundCheck_ClearTasksAndGraphicalStructs
-SoundCheck_ClearTasksAndGraphicalStructs: @ 0x080E96A8
+SoundCheck_ClearTasksAndGraphicalStructs:
 	push {lr}
 	bl ScanlineEffect_Stop
 	bl ResetTasks
@@ -4586,7 +4586,7 @@ SoundCheck_ClearTasksAndGraphicalStructs: @ 0x080E96A8
 	thumb_func_end SoundCheck_ClearTasksAndGraphicalStructs
 
 	thumb_func_start SetupDispcnt
-SetupDispcnt: @ 0x080E96C8
+SetupDispcnt:
 	push {lr}
 	ldr r1, _080E96D8
 	movs r0, #0
@@ -4598,7 +4598,7 @@ _080E96D8: .4byte 0x7140
 	thumb_func_end SetupDispcnt
 
 	thumb_func_start SoundCheck_ResetBgPositions
-SoundCheck_ResetBgPositions: @ 0x080E96DC
+SoundCheck_ResetBgPositions:
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -4638,7 +4638,7 @@ SoundCheck_ResetBgPositions: @ 0x080E96DC
 	thumb_func_end SoundCheck_ResetBgPositions
 
 	thumb_func_start PutWindowTilemapAndCopyWindowToVram
-PutWindowTilemapAndCopyWindowToVram: @ 0x080E9734
+PutWindowTilemapAndCopyWindowToVram:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -4654,7 +4654,7 @@ PutWindowTilemapAndCopyWindowToVram: @ 0x080E9734
 	thumb_func_end PutWindowTilemapAndCopyWindowToVram
 
 	thumb_func_start DestroyWindow
-DestroyWindow: @ 0x080E9750
+DestroyWindow:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18

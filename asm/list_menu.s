@@ -4,13 +4,13 @@
 .syntax unified
 
 	thumb_func_start Task_RedArrowCursor
-Task_RedArrowCursor: @ 0x081AE130
+Task_RedArrowCursor:
 	bx lr
 	.align 2, 0
 	thumb_func_end Task_RedArrowCursor
 
 	thumb_func_start DoMysteryGiftListMenu
-DoMysteryGiftListMenu: @ 0x081AE134
+DoMysteryGiftListMenu:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -160,7 +160,7 @@ _081AE24C:
 	thumb_func_end DoMysteryGiftListMenu
 
 	thumb_func_start ListMenuInit
-ListMenuInit: @ 0x081AE25C
+ListMenuInit:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x10
@@ -183,7 +183,7 @@ ListMenuInit: @ 0x081AE25C
 	thumb_func_end ListMenuInit
 
 	thumb_func_start ListMenuInitInRect
-ListMenuInitInRect: @ 0x081AE288
+ListMenuInitInRect:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -228,7 +228,7 @@ _081AE2C8:
 	thumb_func_end ListMenuInitInRect
 
 	thumb_func_start ListMenu_ProcessInput
-ListMenu_ProcessInput: @ 0x081AE2DC
+ListMenu_ProcessInput:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -252,7 +252,7 @@ ListMenu_ProcessInput: @ 0x081AE2DC
 	ldr r0, [r0, #4]
 	b _081AE39A
 	.align 2, 0
-_081AE308: .4byte 0x03005B68
+_081AE308: .4byte sTaskWork1
 _081AE30C: .4byte gMain
 _081AE310:
 	movs r0, #2
@@ -342,7 +342,7 @@ _081AE39A:
 	thumb_func_end ListMenu_ProcessInput
 
 	thumb_func_start DestroyListMenuTask
-DestroyListMenuTask: @ 0x081AE3A0
+DestroyListMenuTask:
 	push {r4, lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -377,11 +377,11 @@ _081AE3D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AE3E0: .4byte 0x03005B68
+_081AE3E0: .4byte sTaskWork1
 	thumb_func_end DestroyListMenuTask
 
 	thumb_func_start RedrawListMenu
-RedrawListMenu: @ 0x081AE3E4
+RedrawListMenu:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -411,11 +411,11 @@ RedrawListMenu: @ 0x081AE3E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AE424: .4byte 0x03005B68
+_081AE424: .4byte sTaskWork1
 	thumb_func_end RedrawListMenu
 
 	thumb_func_start ChangeListMenuPals
-ChangeListMenuPals: @ 0x081AE428
+ChangeListMenuPals:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -449,11 +449,11 @@ ChangeListMenuPals: @ 0x081AE428
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AE468: .4byte 0x03005B68
+_081AE468: .4byte sTaskWork1
 	thumb_func_end ChangeListMenuPals
 
 	thumb_func_start ChangeListMenuCoords
-ChangeListMenuCoords: @ 0x081AE46C
+ChangeListMenuCoords:
 	push {r4, r5, lr}
 	adds r3, r1, #0
 	adds r5, r2, #0
@@ -480,11 +480,11 @@ ChangeListMenuCoords: @ 0x081AE46C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AE4A4: .4byte 0x03005B68
+_081AE4A4: .4byte sTaskWork1
 	thumb_func_end ChangeListMenuCoords
 
 	thumb_func_start ListMenuTestInput
-ListMenuTestInput: @ 0x081AE4A8
+ListMenuTestInput:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	mov ip, r2
@@ -542,7 +542,7 @@ _081AE502:
 	thumb_func_end ListMenuTestInput
 
 	thumb_func_start ListMenuGetCurrentItemArrayId
-ListMenuGetCurrentItemArrayId: @ 0x081AE510
+ListMenuGetCurrentItemArrayId:
 	push {lr}
 	adds r2, r1, #0
 	lsls r0, r0, #0x18
@@ -562,11 +562,11 @@ _081AE52E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AE534: .4byte 0x03005B68
+_081AE534: .4byte sTaskWork1
 	thumb_func_end ListMenuGetCurrentItemArrayId
 
 	thumb_func_start ListMenuGetScrollAndRow
-ListMenuGetScrollAndRow: @ 0x081AE538
+ListMenuGetScrollAndRow:
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -589,11 +589,11 @@ _081AE55A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AE560: .4byte 0x03005B68
+_081AE560: .4byte sTaskWork1
 	thumb_func_end ListMenuGetScrollAndRow
 
 	thumb_func_start ListMenuGetYCoordForPrintingArrowCursor
-ListMenuGetYCoordForPrintingArrowCursor: @ 0x081AE564
+ListMenuGetYCoordForPrintingArrowCursor:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -627,11 +627,11 @@ ListMenuGetYCoordForPrintingArrowCursor: @ 0x081AE564
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081AE5A8: .4byte 0x03005B68
+_081AE5A8: .4byte sTaskWork1
 	thumb_func_end ListMenuGetYCoordForPrintingArrowCursor
 
 	thumb_func_start ListMenuInitInternal
-ListMenuInitInternal: @ 0x081AE5AC
+ListMenuInitInternal:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -733,13 +733,13 @@ _081AE644:
 	bx r1
 	.align 2, 0
 _081AE67C: .4byte Task_RedArrowCursor
-_081AE680: .4byte 0x03005B68
+_081AE680: .4byte sTaskWork1
 _081AE684: .4byte sSaveAndFrontendWork23
 _081AE688: .4byte 0xFFFC0FFF
 	thumb_func_end ListMenuInitInternal
 
 	thumb_func_start ListMenuPrint
-ListMenuPrint: @ 0x081AE68C
+ListMenuPrint:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -832,7 +832,7 @@ _081AE736:
 	thumb_func_end ListMenuPrint
 
 	thumb_func_start ListMenuPrintEntries
-ListMenuPrintEntries: @ 0x081AE740
+ListMenuPrintEntries:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -930,7 +930,7 @@ _081AE7E8:
 	thumb_func_end ListMenuPrintEntries
 
 	thumb_func_start ListMenuDrawCursor
-ListMenuDrawCursor: @ 0x081AE7F8
+ListMenuDrawCursor:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1054,7 +1054,7 @@ _081AE8E4:
 	thumb_func_end ListMenuDrawCursor
 
 	thumb_func_start ListMenuAddCursorObject
-ListMenuAddCursorObject: @ 0x081AE8F0
+ListMenuAddCursorObject:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -1102,7 +1102,7 @@ _081AE94C: .4byte 0x0000FFFF
 	thumb_func_end ListMenuAddCursorObject
 
 	thumb_func_start ListMenuErasePrintedCursor
-ListMenuErasePrintedCursor: @ 0x081AE950
+ListMenuErasePrintedCursor:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1171,7 +1171,7 @@ _081AE9CC:
 	thumb_func_end ListMenuErasePrintedCursor
 
 	thumb_func_start ListMenuUpdateSelectedRowIndexAndScrollOffset
-ListMenuUpdateSelectedRowIndexAndScrollOffset: @ 0x081AE9D8
+ListMenuUpdateSelectedRowIndexAndScrollOffset:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -1312,7 +1312,7 @@ _081AEAC0:
 	thumb_func_end ListMenuUpdateSelectedRowIndexAndScrollOffset
 
 	thumb_func_start ListMenuScroll
-ListMenuScroll: @ 0x081AEAC8
+ListMenuScroll:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1463,7 +1463,7 @@ _081AEBF2:
 	thumb_func_end ListMenuScroll
 
 	thumb_func_start ListMenuChangeSelection
-ListMenuChangeSelection: @ 0x081AEC00
+ListMenuChangeSelection:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1575,7 +1575,7 @@ _081AECC8:
 	thumb_func_end ListMenuChangeSelection
 
 	thumb_func_start ListMenuCallSelectionChangedCallback
-ListMenuCallSelectionChangedCallback: @ 0x081AECD8
+ListMenuCallSelectionChangedCallback:
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -1599,7 +1599,7 @@ _081AECFA:
 	thumb_func_end ListMenuCallSelectionChangedCallback
 
 	thumb_func_start ListMenuOverrideSetColors
-ListMenuOverrideSetColors: @ 0x081AED00
+ListMenuOverrideSetColors:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1642,7 +1642,7 @@ _081AED4C: .4byte sSaveAndFrontendWork23
 	thumb_func_end ListMenuOverrideSetColors
 
 	thumb_func_start ListMenuDefaultCursorMoveFunc
-ListMenuDefaultCursorMoveFunc: @ 0x081AED50
+ListMenuDefaultCursorMoveFunc:
 	push {lr}
 	lsls r1, r1, #0x18
 	cmp r1, #0
@@ -1656,7 +1656,7 @@ _081AED5E:
 	thumb_func_end ListMenuDefaultCursorMoveFunc
 
 	thumb_func_start ListMenuGetUnkIndicatorsStructFields
-ListMenuGetUnkIndicatorsStructFields: @ 0x081AED64
+ListMenuGetUnkIndicatorsStructFields:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1675,7 +1675,7 @@ ListMenuGetUnkIndicatorsStructFields: @ 0x081AED64
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081AED88: .4byte 0x03005B68
+_081AED88: .4byte sTaskWork1
 _081AED8C: .4byte .LListMenuGetUnkIndicatorsStructFields_JumpTable
 .LListMenuGetUnkIndicatorsStructFields_JumpTable: @ jump table
 	.4byte .LListMenuGetUnkIndicatorsStructFields_Case0_1 @ case 0
@@ -1765,7 +1765,7 @@ _081AEE30:
 	thumb_func_end ListMenuGetUnkIndicatorsStructFields
 
 	thumb_func_start ListMenuSetUnkIndicatorsStructField
-ListMenuSetUnkIndicatorsStructField: @ 0x081AEE34
+ListMenuSetUnkIndicatorsStructField:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1784,7 +1784,7 @@ ListMenuSetUnkIndicatorsStructField: @ 0x081AEE34
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081AEE58: .4byte 0x03005B68
+_081AEE58: .4byte sTaskWork1
 _081AEE5C: .4byte .LListMenuSetUnkIndicatorsStructField_JumpTable
 .LListMenuSetUnkIndicatorsStructField_JumpTable: @ jump table
 	.4byte .LListMenuSetUnkIndicatorsStructField_Case0_1 @ case 0
@@ -1904,7 +1904,7 @@ _081AEF34:
 	thumb_func_end ListMenuSetUnkIndicatorsStructField
 
 	thumb_func_start SpriteCallback_ScrollIndicatorArrow
-SpriteCallback_ScrollIndicatorArrow: @ 0x081AEF3C
+SpriteCallback_ScrollIndicatorArrow:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -1983,7 +1983,7 @@ _081AEFC4: .4byte gSineTable
 	thumb_func_end SpriteCallback_ScrollIndicatorArrow
 
 	thumb_func_start AddScrollIndicatorArrowObject
-AddScrollIndicatorArrowObject: @ 0x081AEFC8
+AddScrollIndicatorArrowObject:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2055,7 +2055,7 @@ _081AF054: .4byte sScrollIndicatorTemplates
 	thumb_func_end AddScrollIndicatorArrowObject
 
 	thumb_func_start AddScrollIndicatorArrowPair
-AddScrollIndicatorArrowPair: @ 0x081AF058
+AddScrollIndicatorArrowPair:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2187,13 +2187,13 @@ _081AF154:
 	.align 2, 0
 _081AF164: .4byte sRedInterface_Pal
 _081AF168: .4byte Task_ScrollIndicatorArrowPair
-_081AF16C: .4byte 0x03005B68
+_081AF16C: .4byte sTaskWork1
 _081AF170: .4byte 0x0000FFFF
 _081AF174: .4byte gSprites
 	thumb_func_end AddScrollIndicatorArrowPair
 
 	thumb_func_start AddScrollIndicatorArrowPairParameterized
-AddScrollIndicatorArrowPairParameterized: @ 0x081AF178
+AddScrollIndicatorArrowPairParameterized:
 	push {r4, lr}
 	adds r4, r1, #0
 	subs r0, #2
@@ -2246,7 +2246,7 @@ _081AF1D8: .4byte gTempScrollArrowTemplate
 	thumb_func_end AddScrollIndicatorArrowPairParameterized
 
 	thumb_func_start Task_ScrollIndicatorArrowPair
-Task_ScrollIndicatorArrowPair: @ 0x081AF1DC
+Task_ScrollIndicatorArrowPair:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2275,7 +2275,7 @@ Task_ScrollIndicatorArrowPair: @ 0x081AF1DC
 	orrs r1, r2
 	b _081AF236
 	.align 2, 0
-_081AF214: .4byte 0x03005B68
+_081AF214: .4byte sTaskWork1
 _081AF218: .4byte 0x0000FFFF
 _081AF21C: .4byte gSprites
 _081AF220:
@@ -2326,7 +2326,7 @@ _081AF26C:
 	thumb_func_end Task_ScrollIndicatorArrowPair
 
 	thumb_func_start Task_ScrollIndicatorArrowPairOnMainMenu
-Task_ScrollIndicatorArrowPairOnMainMenu: @ 0x081AF274
+Task_ScrollIndicatorArrowPairOnMainMenu:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2362,7 +2362,7 @@ Task_ScrollIndicatorArrowPairOnMainMenu: @ 0x081AF274
 	orrs r1, r2
 	b _081AF2EA
 	.align 2, 0
-_081AF2B8: .4byte 0x03005B68
+_081AF2B8: .4byte sTaskWork1
 _081AF2BC: .4byte gSprites
 _081AF2C0:
 	ldr r3, _081AF2F4
@@ -2396,7 +2396,7 @@ _081AF2F4: .4byte gSprites
 	thumb_func_end Task_ScrollIndicatorArrowPairOnMainMenu
 
 	thumb_func_start RemoveScrollIndicatorArrowPair
-RemoveScrollIndicatorArrowPair: @ 0x081AF2F8
+RemoveScrollIndicatorArrowPair:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2436,13 +2436,13 @@ _081AF320:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AF34C: .4byte 0x03005B68
+_081AF34C: .4byte sTaskWork1
 _081AF350: .4byte 0x0000FFFF
 _081AF354: .4byte gSprites
 	thumb_func_end RemoveScrollIndicatorArrowPair
 
 	thumb_func_start ListMenuAddCursorObjectInternal
-ListMenuAddCursorObjectInternal: @ 0x081AF358
+ListMenuAddCursorObjectInternal:
 	push {lr}
 	cmp r1, #0
 	beq _081AF362
@@ -2461,7 +2461,7 @@ _081AF36C:
 	thumb_func_end ListMenuAddCursorObjectInternal
 
 	thumb_func_start ListMenuUpdateCursorObject
-ListMenuUpdateCursorObject: @ 0x081AF374
+ListMenuUpdateCursorObject:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2486,7 +2486,7 @@ _081AF396:
 	thumb_func_end ListMenuUpdateCursorObject
 
 	thumb_func_start ListMenuRemoveCursorObject
-ListMenuRemoveCursorObject: @ 0x081AF39C
+ListMenuRemoveCursorObject:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2507,13 +2507,13 @@ _081AF3B6:
 	thumb_func_end ListMenuRemoveCursorObject
 
 	thumb_func_start Task_RedOutlineCursor
-Task_RedOutlineCursor: @ 0x081AF3BC
+Task_RedOutlineCursor:
 	bx lr
 	.align 2, 0
 	thumb_func_end Task_RedOutlineCursor
 
 	thumb_func_start ListMenuGetRedOutlineCursorSpriteCount
-ListMenuGetRedOutlineCursorSpriteCount: @ 0x081AF3C0
+ListMenuGetRedOutlineCursorSpriteCount:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2551,7 +2551,7 @@ _081AF3F4:
 	thumb_func_end ListMenuGetRedOutlineCursorSpriteCount
 
 	thumb_func_start ListMenuSetUpRedOutlineCursorSpriteOamTable
-ListMenuSetUpRedOutlineCursorSpriteOamTable: @ 0x081AF3FC
+ListMenuSetUpRedOutlineCursorSpriteOamTable:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2681,7 +2681,7 @@ _081AF4FC: .4byte sSubsprite_RedOutline5
 	thumb_func_end ListMenuSetUpRedOutlineCursorSpriteOamTable
 
 	thumb_func_start ListMenuAddRedOutlineCursorObject
-ListMenuAddRedOutlineCursorObject: @ 0x081AF500
+ListMenuAddRedOutlineCursorObject:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2845,14 +2845,14 @@ _081AF646:
 	.align 2, 0
 _081AF654: .4byte sRedInterface_Pal
 _081AF658: .4byte Task_RedOutlineCursor
-_081AF65C: .4byte 0x03005B68
+_081AF65C: .4byte sTaskWork1
 _081AF660: .4byte gDummySpriteTemplate
 _081AF664: .4byte gSprites
 _081AF668: .4byte 0x0000FFFF
 	thumb_func_end ListMenuAddRedOutlineCursorObject
 
 	thumb_func_start ListMenuUpdateRedOutlineCursorObject
-ListMenuUpdateRedOutlineCursorObject: @ 0x081AF66C
+ListMenuUpdateRedOutlineCursorObject:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2884,12 +2884,12 @@ ListMenuUpdateRedOutlineCursorObject: @ 0x081AF66C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AF6A8: .4byte 0x03005B68
+_081AF6A8: .4byte sTaskWork1
 _081AF6AC: .4byte gSprites
 	thumb_func_end ListMenuUpdateRedOutlineCursorObject
 
 	thumb_func_start ListMenuRemoveRedOutlineCursorObject
-ListMenuRemoveRedOutlineCursorObject: @ 0x081AF6B0
+ListMenuRemoveRedOutlineCursorObject:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2925,13 +2925,13 @@ _081AF6DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AF6FC: .4byte 0x03005B68
+_081AF6FC: .4byte sTaskWork1
 _081AF700: .4byte 0x0000FFFF
 _081AF704: .4byte gSprites
 	thumb_func_end ListMenuRemoveRedOutlineCursorObject
 
 	thumb_func_start SpriteCallback_RedArrowCursor
-SpriteCallback_RedArrowCursor: @ 0x081AF708
+SpriteCallback_RedArrowCursor:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, _081AF730
@@ -2957,13 +2957,13 @@ _081AF730: .4byte gSineTable
 	thumb_func_end SpriteCallback_RedArrowCursor
 
 	thumb_func_start ListMenuDummyTask
-ListMenuDummyTask: @ 0x081AF734
+ListMenuDummyTask:
 	bx lr
 	.align 2, 0
 	thumb_func_end ListMenuDummyTask
 
 	thumb_func_start ListMenuAddRedArrowCursorObject
-ListMenuAddRedArrowCursorObject: @ 0x081AF738
+ListMenuAddRedArrowCursorObject:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	adds r5, r0, #0
@@ -3081,14 +3081,14 @@ _081AF81E:
 	.align 2, 0
 _081AF828: .4byte sRedInterface_Pal
 _081AF82C: .4byte ListMenuDummyTask
-_081AF830: .4byte 0x03005B68
+_081AF830: .4byte sTaskWork1
 _081AF834: .4byte sSpriteTemplate_RedArrowCursor
 _081AF838: .4byte gSprites
 _081AF83C: .4byte 0x0000FFFF
 	thumb_func_end ListMenuAddRedArrowCursorObject
 
 	thumb_func_start ListMenuUpdateRedArrowCursorObject
-ListMenuUpdateRedArrowCursorObject: @ 0x081AF840
+ListMenuUpdateRedArrowCursorObject:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3114,12 +3114,12 @@ ListMenuUpdateRedArrowCursorObject: @ 0x081AF840
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AF870: .4byte 0x03005B68
+_081AF870: .4byte sTaskWork1
 _081AF874: .4byte gSprites
 	thumb_func_end ListMenuUpdateRedArrowCursorObject
 
 	thumb_func_start ListMenuRemoveRedArrowCursorObject
-ListMenuRemoveRedArrowCursorObject: @ 0x081AF878
+ListMenuRemoveRedArrowCursorObject:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3153,7 +3153,7 @@ _081AF8A0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AF8BC: .4byte 0x03005B68
+_081AF8BC: .4byte sTaskWork1
 _081AF8C0: .4byte 0x0000FFFF
 _081AF8C4: .4byte gSprites
 	thumb_func_end ListMenuRemoveRedArrowCursorObject

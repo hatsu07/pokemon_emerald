@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start AnimateRayquazaInFigure8
-AnimateRayquazaInFigure8: @ 0x08155DE4
+AnimateRayquazaInFigure8:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #0
@@ -118,7 +118,7 @@ _08155EB2:
 	thumb_func_end AnimateRayquazaInFigure8
 
 	thumb_func_start UpdateRayquazaSpotlightEffect
-UpdateRayquazaSpotlightEffect: @ 0x08155EBC
+UpdateRayquazaSpotlightEffect:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r1, #0x32
@@ -200,7 +200,7 @@ _08155F5E:
 	movs r0, #1
 	b _08156056
 	.align 2, 0
-_08155F64: .4byte 0x0600F800
+_08155F64: .4byte VRAM + 0xF800
 _08155F68: .4byte 0x0000BFF4
 _08155F6C: .4byte 0x137
 .LUpdateRayquazaSpotlightEffect_Case1:
@@ -390,11 +390,11 @@ _081560C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081560CC: .4byte 0x0600F800
+_081560CC: .4byte VRAM + 0xF800
 	thumb_func_end UpdateRayquazaSpotlightEffect
 
 	thumb_func_start UpdateJumpImpactEffect
-UpdateJumpImpactEffect: @ 0x081560D0
+UpdateJumpImpactEffect:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -427,7 +427,7 @@ _08156104:
 	thumb_func_end UpdateJumpImpactEffect
 
 	thumb_func_start WaitFieldEffectSpriteAnim
-WaitFieldEffectSpriteAnim: @ 0x0815610C
+WaitFieldEffectSpriteAnim:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x3f

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AgbRFU_checkID
-AgbRFU_checkID: @ 0x082952F4
+AgbRFU_checkID:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -93,7 +93,7 @@ _082953A4: .4byte sRfuStwiStatus
 	thumb_func_end AgbRFU_checkID
 
 	thumb_func_start Sio32IDInit
-Sio32IDInit: @ 0x082953A8
+Sio32IDInit:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r3, _08295400
@@ -148,7 +148,7 @@ _08295418: .4byte REG_IF
 	thumb_func_end Sio32IDInit
 
 	thumb_func_start Sio32IDMain
-Sio32IDMain: @ 0x0829541C
+Sio32IDMain:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08295430
 	ldrb r1, [r0, #1]

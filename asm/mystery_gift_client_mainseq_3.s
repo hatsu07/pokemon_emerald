@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mainseq_3
-mainseq_3: @ 0x0801D42C
+mainseq_3:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x24

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start FieldClearPlayerInput
-FieldClearPlayerInput: @ 0x0809B7B4
+FieldClearPlayerInput:
 	push {r4, r5, lr}
 	movs r1, #2
 	rsbs r1, r1, #0
@@ -30,7 +30,7 @@ FieldClearPlayerInput: @ 0x0809B7B4
 	thumb_func_end FieldClearPlayerInput
 
 	thumb_func_start FieldGetPlayerInput
-FieldGetPlayerInput: @ 0x0809B7E0
+FieldGetPlayerInput:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -178,7 +178,7 @@ _0809B8DE:
 	thumb_func_end FieldGetPlayerInput
 
 	thumb_func_start ProcessPlayerFieldInput
-ProcessPlayerFieldInput: @ 0x0809B8EC
+ProcessPlayerFieldInput:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -330,7 +330,7 @@ _0809BA26:
 	b _0809BA4A
 	.align 2, 0
 _0809BA2C: .4byte gSpecialVar_LastTalked
-_0809BA30: .4byte 0x03005B50
+_0809BA30: .4byte sRuntimeWork21
 _0809BA34:
 	movs r0, #8
 	ands r0, r1
@@ -352,7 +352,7 @@ _0809BA4A:
 	thumb_func_end ProcessPlayerFieldInput
 
 	thumb_func_start GetPlayerPosition
-GetPlayerPosition: @ 0x0809BA54
+GetPlayerPosition:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #2
@@ -366,7 +366,7 @@ GetPlayerPosition: @ 0x0809BA54
 	thumb_func_end GetPlayerPosition
 
 	thumb_func_start GetInFrontOfPlayerPosition
-GetInFrontOfPlayerPosition: @ 0x0809BA6C
+GetInFrontOfPlayerPosition:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -397,7 +397,7 @@ _0809BA9E:
 	thumb_func_end GetInFrontOfPlayerPosition
 
 	thumb_func_start GetPlayerCurMetatileBehavior
-GetPlayerCurMetatileBehavior: @ 0x0809BAA8
+GetPlayerCurMetatileBehavior:
 	push {r4, lr}
 	sub sp, #4
 	mov r4, sp
@@ -421,7 +421,7 @@ GetPlayerCurMetatileBehavior: @ 0x0809BAA8
 	thumb_func_end GetPlayerCurMetatileBehavior
 
 	thumb_func_start TryStartInteractionScript
-TryStartInteractionScript: @ 0x0809BAD4
+TryStartInteractionScript:
 	push {r4, lr}
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -476,7 +476,7 @@ _0809BB44: .4byte Common_EventScript_PlayerPCAndSigns
 	thumb_func_end TryStartInteractionScript
 
 	thumb_func_start GetInteractionScript
-GetInteractionScript: @ 0x0809BB48
+GetInteractionScript:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -521,7 +521,7 @@ _0809BB94:
 	thumb_func_end GetInteractionScript
 
 	thumb_func_start GetInteractedLinkPlayerScript
-GetInteractedLinkPlayerScript: @ 0x0809BBA0
+GetInteractedLinkPlayerScript:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r2, r2, #0x18
@@ -611,13 +611,13 @@ _0809BC46:
 	bx r1
 	.align 2, 0
 _0809BC4C: .4byte gLinkPlayerObjectEvents
-_0809BC50: .4byte 0x03005B50
+_0809BC50: .4byte sRuntimeWork21
 _0809BC54: .4byte gSpecialVar_LastTalked
 _0809BC58: .4byte gSpecialVar_Facing
 	thumb_func_end GetInteractedLinkPlayerScript
 
 	thumb_func_start GetInteractedEventObjectScript
-GetInteractedEventObjectScript: @ 0x0809BC5C
+GetInteractedEventObjectScript:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x18
@@ -701,7 +701,7 @@ _0809BCE4:
 	bl GetTrainerHillTrainerScript
 	b _0809BD1A
 	.align 2, 0
-_0809BD08: .4byte 0x03005B50
+_0809BD08: .4byte sRuntimeWork21
 _0809BD0C: .4byte gSpecialVar_LastTalked
 _0809BD10: .4byte gSpecialVar_Facing
 _0809BD14:
@@ -722,7 +722,7 @@ _0809BD2C: .4byte gSpecialVar_LastTalked
 	thumb_func_end GetInteractedEventObjectScript
 
 	thumb_func_start GetInteractedBackgroundEventScript
-GetInteractedBackgroundEventScript: @ 0x0809BD30
+GetInteractedBackgroundEventScript:
 	push {r4, r5, lr}
 	lsls r2, r2, #0x18
 	lsrs r5, r2, #0x18
@@ -831,7 +831,7 @@ _0809BE0A:
 	thumb_func_end GetInteractedBackgroundEventScript
 
 	thumb_func_start GetInteractedMetatileScript
-GetInteractedMetatileScript: @ 0x0809BE10
+GetInteractedMetatileScript:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x18
@@ -1158,7 +1158,7 @@ _0809C0BC:
 	thumb_func_end GetInteractedMetatileScript
 
 	thumb_func_start GetInteractedWaterScript
-GetInteractedWaterScript: @ 0x0809C0C4
+GetInteractedWaterScript:
 	push {r4, lr}
 	lsls r1, r1, #0x18
 	lsrs r4, r1, #0x18
@@ -1220,7 +1220,7 @@ _0809C13A:
 	thumb_func_end GetInteractedWaterScript
 
 	thumb_func_start TrySetupDiveDownScript
-TrySetupDiveDownScript: @ 0x0809C140
+TrySetupDiveDownScript:
 	push {lr}
 	ldr r0, _0809C164
 	bl FlagGet
@@ -1248,7 +1248,7 @@ _0809C16E:
 	thumb_func_end TrySetupDiveDownScript
 
 	thumb_func_start TrySetupDiveEmergeScript
-TrySetupDiveEmergeScript: @ 0x0809C174
+TrySetupDiveEmergeScript:
 	push {lr}
 	ldr r0, _0809C1A0
 	bl FlagGet
@@ -1281,7 +1281,7 @@ _0809C1AE:
 	thumb_func_end TrySetupDiveEmergeScript
 
 	thumb_func_start TryStartStepBasedScript
-TryStartStepBasedScript: @ 0x0809C1B4
+TryStartStepBasedScript:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x10
@@ -1328,7 +1328,7 @@ _0809C208:
 	thumb_func_end TryStartStepBasedScript
 
 	thumb_func_start TryStartCoordEventScript
-TryStartCoordEventScript: @ 0x0809C210
+TryStartCoordEventScript:
 	push {r4, lr}
 	ldr r4, _0809C238
 	ldrh r1, [r0]
@@ -1358,7 +1358,7 @@ _0809C23E:
 	thumb_func_end TryStartCoordEventScript
 
 	thumb_func_start TryStartMiscWalkingScripts
-TryStartMiscWalkingScripts: @ 0x0809C244
+TryStartMiscWalkingScripts:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1426,7 +1426,7 @@ _0809C2C2:
 	thumb_func_end TryStartMiscWalkingScripts
 
 	thumb_func_start TryStartStepCountScript
-TryStartStepCountScript: @ 0x0809C2CC
+TryStartStepCountScript:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -1571,7 +1571,7 @@ _0809C402:
 	thumb_func_end TryStartStepCountScript
 
 	thumb_func_start Unref_ClearHappinessStepCounter
-Unref_ClearHappinessStepCounter: @ 0x0809C408
+Unref_ClearHappinessStepCounter:
 	push {lr}
 	ldr r0, _0809C418
 	movs r1, #0
@@ -1583,7 +1583,7 @@ _0809C418: .4byte 0x0000402A
 	thumb_func_end Unref_ClearHappinessStepCounter
 
 	thumb_func_start UpdateHappinessStepCounter
-UpdateHappinessStepCounter: @ 0x0809C41C
+UpdateHappinessStepCounter:
 	push {r4, r5, lr}
 	ldr r0, _0809C450
 	bl GetVarPointer
@@ -1616,7 +1616,7 @@ _0809C454: .4byte gPlayerParty
 	thumb_func_end UpdateHappinessStepCounter
 
 	thumb_func_start ClearPoisonStepCounter
-ClearPoisonStepCounter: @ 0x0809C458
+ClearPoisonStepCounter:
 	push {lr}
 	ldr r0, _0809C468
 	movs r1, #0
@@ -1628,7 +1628,7 @@ _0809C468: .4byte 0x0000402B
 	thumb_func_end ClearPoisonStepCounter
 
 	thumb_func_start UpdatePoisonStepCounter
-UpdatePoisonStepCounter: @ 0x0809C46C
+UpdatePoisonStepCounter:
 	push {lr}
 	ldr r0, _0809C4A4
 	ldrb r0, [r0, #0x17]
@@ -1666,7 +1666,7 @@ _0809C4AE:
 	thumb_func_end UpdatePoisonStepCounter
 
 	thumb_func_start RestartWildEncounterImmunitySteps
-RestartWildEncounterImmunitySteps: @ 0x0809C4B4
+RestartWildEncounterImmunitySteps:
 	ldr r1, _0809C4BC
 	movs r0, #0
 	strb r0, [r1]
@@ -1676,7 +1676,7 @@ _0809C4BC: .4byte sWildEncounterImmunitySteps
 	thumb_func_end RestartWildEncounterImmunitySteps
 
 	thumb_func_start CheckStandardWildEncounter
-CheckStandardWildEncounter: @ 0x0809C4C0
+CheckStandardWildEncounter:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -1721,7 +1721,7 @@ _0809C508:
 	thumb_func_end CheckStandardWildEncounter
 
 	thumb_func_start TryArrowWarp
-TryArrowWarp: @ 0x0809C510
+TryArrowWarp:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1772,7 +1772,7 @@ _0809C56A:
 	thumb_func_end TryArrowWarp
 
 	thumb_func_start TryStartWarpEventScript
-TryStartWarpEventScript: @ 0x0809C574
+TryStartWarpEventScript:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x10
@@ -1889,7 +1889,7 @@ _0809C664:
 	thumb_func_end TryStartWarpEventScript
 
 	thumb_func_start IsWarpMetatileBehavior
-IsWarpMetatileBehavior: @ 0x0809C66C
+IsWarpMetatileBehavior:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1965,7 +1965,7 @@ _0809C704:
 	thumb_func_end IsWarpMetatileBehavior
 
 	thumb_func_start IsArrowWarpMetatileBehavior
-IsArrowWarpMetatileBehavior: @ 0x0809C70C
+IsArrowWarpMetatileBehavior:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2017,7 +2017,7 @@ _0809C75E:
 	thumb_func_end IsArrowWarpMetatileBehavior
 
 	thumb_func_start GetWarpEventAtMapPosition
-GetWarpEventAtMapPosition: @ 0x0809C764
+GetWarpEventAtMapPosition:
 	push {lr}
 	adds r3, r1, #0
 	ldrh r1, [r3]
@@ -2038,7 +2038,7 @@ GetWarpEventAtMapPosition: @ 0x0809C764
 	thumb_func_end GetWarpEventAtMapPosition
 
 	thumb_func_start SetupWarp
-SetupWarp: @ 0x0809C788
+SetupWarp:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r2, #0
 	lsls r1, r1, #0x18
@@ -2134,11 +2134,11 @@ _0809C846:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809C84C: .4byte 0x03005AEC
+_0809C84C: .4byte gSaveBlock1Ptr
 	thumb_func_end SetupWarp
 
 	thumb_func_start TryDoorWarp
-TryDoorWarp: @ 0x0809C850
+TryDoorWarp:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x10
@@ -2206,7 +2206,7 @@ _0809C8D6:
 	thumb_func_end TryDoorWarp
 
 	thumb_func_start GetWarpEventAtPosition
-GetWarpEventAtPosition: @ 0x0809C8DC
+GetWarpEventAtPosition:
 	push {r4, r5, r6, lr}
 	lsls r1, r1, #0x10
 	lsrs r6, r1, #0x10
@@ -2251,7 +2251,7 @@ _0809C91E:
 	thumb_func_end GetWarpEventAtPosition
 
 	thumb_func_start TryRunCoordEventScript
-TryRunCoordEventScript: @ 0x0809C924
+TryRunCoordEventScript:
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r4, #0
@@ -2288,7 +2288,7 @@ _0809C95C:
 	thumb_func_end TryRunCoordEventScript
 
 	thumb_func_start GetCoordEventScriptAtPosition
-GetCoordEventScriptAtPosition: @ 0x0809C964
+GetCoordEventScriptAtPosition:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2348,7 +2348,7 @@ _0809C9BC:
 	thumb_func_end GetCoordEventScriptAtPosition
 
 	thumb_func_start GetCoordEventScriptAtMapPosition
-GetCoordEventScriptAtMapPosition: @ 0x0809C9CC
+GetCoordEventScriptAtMapPosition:
 	push {r4, lr}
 	ldr r4, _0809C9F0
 	ldrh r1, [r0]
@@ -2370,7 +2370,7 @@ _0809C9F0: .4byte gMapHeader
 	thumb_func_end GetCoordEventScriptAtMapPosition
 
 	thumb_func_start GetBackgroundEventAtPosition
-GetBackgroundEventAtPosition: @ 0x0809C9F4
+GetBackgroundEventAtPosition:
 	push {r4, r5, r6, r7, lr}
 	lsls r1, r1, #0x10
 	lsrs r7, r1, #0x10
@@ -2419,7 +2419,7 @@ _0809CA3C:
 	thumb_func_end GetBackgroundEventAtPosition
 
 	thumb_func_start dive_warp
-dive_warp: @ 0x0809CA44
+dive_warp:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -2482,7 +2482,7 @@ _0809CABA:
 	thumb_func_end dive_warp
 
 	thumb_func_start TrySetDiveWarp
-TrySetDiveWarp: @ 0x0809CAC0
+TrySetDiveWarp:
 	push {r4, r5, lr}
 	sub sp, #4
 	mov r4, sp
@@ -2559,7 +2559,7 @@ _0809CB4E:
 	thumb_func_end TrySetDiveWarp
 
 	thumb_func_start GetEventObjectScriptPointerPlayerFacing
-GetEventObjectScriptPointerPlayerFacing: @ 0x0809CB58
+GetEventObjectScriptPointerPlayerFacing:
 	push {r4, r5, lr}
 	sub sp, #8
 	bl GetPlayerMovementDirection
@@ -2589,7 +2589,7 @@ GetEventObjectScriptPointerPlayerFacing: @ 0x0809CB58
 	thumb_func_end GetEventObjectScriptPointerPlayerFacing
 
 	thumb_func_start SetCableClubWarp
-SetCableClubWarp: @ 0x0809CB94
+SetCableClubWarp:
 	push {r4, lr}
 	sub sp, #8
 	bl GetPlayerMovementDirection

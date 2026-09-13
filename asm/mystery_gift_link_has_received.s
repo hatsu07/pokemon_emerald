@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mevent_has_received
-mevent_has_received: @ 0x0801D764
+mevent_has_received:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl GetBlockReceivedStatus

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start EnterUnionRoomChat
-EnterUnionRoomChat: @ 0x0801DBBC
+EnterUnionRoomChat:
 	push {r4, lr}
 	ldr r4, _0801DBE8
 	movs r0, #0xde
@@ -29,7 +29,7 @@ _0801DBF0: .4byte CB2_LoadInterface
 	thumb_func_end EnterUnionRoomChat
 
 	thumb_func_start InitUnionRoomChat
-InitUnionRoomChat: @ 0x0801DBF4
+InitUnionRoomChat:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -72,12 +72,12 @@ _0801DC32:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801DC4C: .4byte 0x03005AEC
+_0801DC4C: .4byte gSaveBlock1Ptr
 _0801DC50: .4byte 0x00003C88
 	thumb_func_end InitUnionRoomChat
 
 	thumb_func_start FreeUnionRoomChat
-FreeUnionRoomChat: @ 0x0801DC54
+FreeUnionRoomChat:
 	push {r4, lr}
 	ldr r4, _0801DC74
 	ldr r0, [r4]
@@ -96,7 +96,7 @@ _0801DC74: .4byte sWork
 	thumb_func_end FreeUnionRoomChat
 
 	thumb_func_start CB2_LoadInterface
-CB2_LoadInterface: @ 0x0801DC78
+CB2_LoadInterface:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r0, _0801DC94
@@ -189,7 +189,7 @@ _0801DD40: .4byte Task_ReceiveChatMessage
 	thumb_func_end CB2_LoadInterface
 
 	thumb_func_start VBlankCB_UnionRoomChatMain
-VBlankCB_UnionRoomChatMain: @ 0x0801DD44
+VBlankCB_UnionRoomChatMain:
 	push {lr}
 	bl TransferPlttBuffer
 	bl LoadOam
@@ -201,7 +201,7 @@ VBlankCB_UnionRoomChatMain: @ 0x0801DD44
 	thumb_func_end VBlankCB_UnionRoomChatMain
 
 	thumb_func_start CB2_UnionRoomChatMain
-CB2_UnionRoomChatMain: @ 0x0801DD5C
+CB2_UnionRoomChatMain:
 	push {lr}
 	bl RunTasks
 	bl RunDisplaySubtasks
@@ -214,7 +214,7 @@ CB2_UnionRoomChatMain: @ 0x0801DD5C
 	thumb_func_end CB2_UnionRoomChatMain
 
 	thumb_func_start Task_HandlePlayerInput
-Task_HandlePlayerInput: @ 0x0801DD78
+Task_HandlePlayerInput:
 	push {r4, lr}
 	ldr r4, _0801DD90
 	ldr r0, [r4]
@@ -257,7 +257,7 @@ _0801DDAE:
 	thumb_func_end Task_HandlePlayerInput
 
 	thumb_func_start Task_HandlePlayerInput_Return
-Task_HandlePlayerInput_Return: @ 0x0801DDC0
+Task_HandlePlayerInput_Return:
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -267,7 +267,7 @@ _0801DDCC: .4byte sWork
 	thumb_func_end Task_HandlePlayerInput_Return
 
 	thumb_func_start Chat_Join
-Chat_Join: @ 0x0801DDD0
+Chat_Join:
 	push {r4, lr}
 	ldr r4, _0801DDE8
 	ldr r0, [r4]
@@ -335,7 +335,7 @@ _0801DE4C:
 	thumb_func_end Chat_Join
 
 	thumb_func_start Chat_HandleInput
-Chat_HandleInput: @ 0x0801DE54
+Chat_HandleInput:
 	push {r4, r5, lr}
 	ldr r5, _0801DE68
 	ldr r3, [r5]
@@ -456,7 +456,7 @@ _0801DF3C:
 	thumb_func_end Chat_HandleInput
 
 	thumb_func_start Chat_Switch
-Chat_Switch: @ 0x0801DF44
+Chat_Switch:
 	push {r4, r5, r6, lr}
 	ldr r0, _0801DF5C
 	ldr r0, [r0]
@@ -594,7 +594,7 @@ _0801E05E:
 	thumb_func_end Chat_Switch
 
 	thumb_func_start Chat_AskQuitChatting
-Chat_AskQuitChatting: @ 0x0801E064
+Chat_AskQuitChatting:
 	push {r4, r5, lr}
 	ldr r1, _0801E080
 	ldr r0, [r1]
@@ -824,7 +824,7 @@ _0801E238:
 	bne .LChat_AskQuitChatting_Case6_7
 	b _0801E250
 	.align 2, 0
-_0801E244: .4byte 0x030031C4
+_0801E244: .4byte sLinkWork37
 .LChat_AskQuitChatting_Case5:
 	ldr r0, _0801E258
 	ldrb r0, [r0]
@@ -835,7 +835,7 @@ _0801E250:
 	bl SetChatFunction
 	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
-_0801E258: .4byte 0x030031C4
+_0801E258: .4byte sLinkWork37
 _0801E25C:
 	ldr r3, [r2]
 	movs r1, #0xdc
@@ -861,7 +861,7 @@ _0801E25C:
 	thumb_func_end Chat_AskQuitChatting
 
 	thumb_func_start Chat_Exit
-Chat_Exit: @ 0x0801E284
+Chat_Exit:
 	push {r4, lr}
 	ldr r1, _0801E2A0
 	ldr r0, [r1]
@@ -1007,7 +1007,7 @@ _0801E3BE:
 	strh r0, [r1, #6]
 	b _0801E3E0
 	.align 2, 0
-_0801E3C8: .4byte 0x030031C4
+_0801E3C8: .4byte sLinkWork37
 .LChat_Exit_Case7:
 	ldr r1, [r2]
 	ldrh r0, [r1, #0xa]
@@ -1027,7 +1027,7 @@ _0801E3E0:
 	thumb_func_end Chat_Exit
 
 	thumb_func_start Chat_Drop
-Chat_Drop: @ 0x0801E3E8
+Chat_Drop:
 	push {r4, r5, lr}
 	ldr r5, _0801E400
 	ldr r1, [r5]
@@ -1096,7 +1096,7 @@ _0801E466:
 	strh r0, [r1, #6]
 	b _0801E486
 	.align 2, 0
-_0801E470: .4byte 0x030031C4
+_0801E470: .4byte sLinkWork37
 _0801E474:
 	ldrh r0, [r1, #0xa]
 	cmp r0, #0x95
@@ -1114,7 +1114,7 @@ _0801E486:
 	thumb_func_end Chat_Drop
 
 	thumb_func_start Chat_Disbanded
-Chat_Disbanded: @ 0x0801E48C
+Chat_Disbanded:
 	push {r4, lr}
 	ldr r1, _0801E4A4
 	ldr r0, [r1]
@@ -1216,7 +1216,7 @@ _0801E55E:
 	strh r0, [r1, #6]
 	b _0801E580
 	.align 2, 0
-_0801E568: .4byte 0x030031C4
+_0801E568: .4byte sLinkWork37
 .LChat_Disbanded_Case4:
 	ldr r1, [r2]
 	ldrh r0, [r1, #0xa]
@@ -1236,7 +1236,7 @@ _0801E580:
 	thumb_func_end Chat_Disbanded
 
 	thumb_func_start Chat_SendMessage
-Chat_SendMessage: @ 0x0801E588
+Chat_SendMessage:
 	push {r4, lr}
 	ldr r1, _0801E5A0
 	ldr r0, [r1]
@@ -1267,7 +1267,7 @@ _0801E5A4: .4byte .LChat_SendMessage_JumpTable
 	bl SetChatFunction
 	b _0801E654
 	.align 2, 0
-_0801E5CC: .4byte 0x030031C4
+_0801E5CC: .4byte sLinkWork37
 _0801E5D0:
 	ldr r0, [r4]
 	movs r1, #0xc8
@@ -1339,7 +1339,7 @@ _0801E654:
 	thumb_func_end Chat_SendMessage
 
 	thumb_func_start Chat_Register
-Chat_Register: @ 0x0801E65C
+Chat_Register:
 	push {r4, lr}
 	ldr r0, _0801E674
 	ldr r0, [r0]
@@ -1493,7 +1493,7 @@ _0801E798: .4byte sWork
 	thumb_func_end Chat_Register
 
 	thumb_func_start Chat_SaveAndExit
-Chat_SaveAndExit: @ 0x0801E79C
+Chat_SaveAndExit:
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _0801E7B8
@@ -1779,7 +1779,7 @@ _0801E9F4: .4byte CB2_ReturnToField
 	thumb_func_end Chat_SaveAndExit
 
 	thumb_func_start SetChatFunction
-SetChatFunction: @ 0x0801E9F8
+SetChatFunction:
 	ldr r1, _0801EA04
 	ldr r1, [r1]
 	movs r2, #0
@@ -1791,7 +1791,7 @@ _0801EA04: .4byte sWork
 	thumb_func_end SetChatFunction
 
 	thumb_func_start HandleDPadInput
-HandleDPadInput: @ 0x0801EA08
+HandleDPadInput:
 	push {lr}
 	ldr r0, _0801EA38
 	ldrh r2, [r0, #0x30]
@@ -1891,7 +1891,7 @@ _0801EAB4: .4byte gUnionRoomChatData_082C508C
 	thumb_func_end HandleDPadInput
 
 	thumb_func_start AppendTextToMessage
-AppendTextToMessage: @ 0x0801EAB8
+AppendTextToMessage:
 	push {r4, r5, r6, lr}
 	ldr r0, _0801EAF4
 	ldr r5, [r0]
@@ -1995,7 +1995,7 @@ _0801EB70: .4byte sWork
 	thumb_func_end AppendTextToMessage
 
 	thumb_func_start DeleteLastMessageCharacter
-DeleteLastMessageCharacter: @ 0x0801EB74
+DeleteLastMessageCharacter:
 	push {r4, lr}
 	ldr r4, _0801EB9C
 	ldr r1, [r4]
@@ -2021,7 +2021,7 @@ _0801EB9C: .4byte sWork
 	thumb_func_end DeleteLastMessageCharacter
 
 	thumb_func_start SwitchCaseOfLastMessageCharacter
-SwitchCaseOfLastMessageCharacter: @ 0x0801EBA0
+SwitchCaseOfLastMessageCharacter:
 	push {lr}
 	ldr r0, _0801EBCC
 	ldr r1, [r0]
@@ -2050,7 +2050,7 @@ _0801EBD0: .4byte gUnionRoomChatData_082C5091
 	thumb_func_end SwitchCaseOfLastMessageCharacter
 
 	thumb_func_start ChatMessageIsNotEmpty
-ChatMessageIsNotEmpty: @ 0x0801EBD4
+ChatMessageIsNotEmpty:
 	push {lr}
 	ldr r0, _0801EBE4
 	ldr r0, [r0]
@@ -2070,7 +2070,7 @@ _0801EBEA:
 	thumb_func_end ChatMessageIsNotEmpty
 
 	thumb_func_start RegisterTextAtRow
-RegisterTextAtRow: @ 0x0801EBF0
+RegisterTextAtRow:
 	push {r4, lr}
 	bl GetLimitedMessageStartPtr
 	adds r1, r0, #0
@@ -2095,7 +2095,7 @@ _0801EC1C: .4byte sWork
 	thumb_func_end RegisterTextAtRow
 
 	thumb_func_start ResetMessageEntryBuffer
-ResetMessageEntryBuffer: @ 0x0801EC20
+ResetMessageEntryBuffer:
 	ldr r1, _0801EC38
 	ldr r2, [r1]
 	movs r0, #0xff
@@ -2112,7 +2112,7 @@ _0801EC38: .4byte sWork
 	thumb_func_end ResetMessageEntryBuffer
 
 	thumb_func_start SaveRegisteredTexts
-SaveRegisteredTexts: @ 0x0801EC3C
+SaveRegisteredTexts:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2140,13 +2140,13 @@ _0801EC4E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801EC70: .4byte 0x03005AEC
+_0801EC70: .4byte gSaveBlock1Ptr
 _0801EC74: .4byte sWork
 _0801EC78: .4byte 0x00003C88
 	thumb_func_end SaveRegisteredTexts
 
 	thumb_func_start GetRegisteredTextByRow
-GetRegisteredTextByRow: @ 0x0801EC7C
+GetRegisteredTextByRow:
 	ldr r2, _0801EC90
 	lsls r1, r0, #2
 	adds r1, r1, r0
@@ -2161,7 +2161,7 @@ _0801EC90: .4byte sWork
 	thumb_func_end GetRegisteredTextByRow
 
 	thumb_func_start GetEndOfMessagePtr
-GetEndOfMessagePtr: @ 0x0801EC94
+GetEndOfMessagePtr:
 	push {lr}
 	ldr r0, _0801ECB4
 	ldr r0, [r0]
@@ -2184,7 +2184,7 @@ _0801ECB4: .4byte sWork
 	thumb_func_end GetEndOfMessagePtr
 
 	thumb_func_start GetLastCharOfMessagePtr
-GetLastCharOfMessagePtr: @ 0x0801ECB8
+GetLastCharOfMessagePtr:
 	push {lr}
 	ldr r0, _0801ECE4
 	ldr r0, [r0]
@@ -2214,7 +2214,7 @@ _0801ECE4: .4byte sWork
 	thumb_func_end GetLastCharOfMessagePtr
 
 	thumb_func_start GetNumOverflowCharsInMessage
-GetNumOverflowCharsInMessage: @ 0x0801ECE8
+GetNumOverflowCharsInMessage:
 	push {r4, lr}
 	ldr r4, _0801ED28
 	ldr r0, [r4]
@@ -2253,7 +2253,7 @@ _0801ED28: .4byte sWork
 	thumb_func_end GetNumOverflowCharsInMessage
 
 	thumb_func_start PrepareSendBuffer_Null
-PrepareSendBuffer_Null: @ 0x0801ED2C
+PrepareSendBuffer_Null:
 	movs r1, #0
 	strb r1, [r0]
 	bx lr
@@ -2261,7 +2261,7 @@ PrepareSendBuffer_Null: @ 0x0801ED2C
 	thumb_func_end PrepareSendBuffer_Null
 
 	thumb_func_start PrepareSendBuffer_Join
-PrepareSendBuffer_Join: @ 0x0801ED34
+PrepareSendBuffer_Join:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #2
@@ -2278,12 +2278,12 @@ PrepareSendBuffer_Join: @ 0x0801ED34
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801ED54: .4byte 0x03005AF0
+_0801ED54: .4byte gSaveBlock2Ptr
 _0801ED58: .4byte sWork
 	thumb_func_end PrepareSendBuffer_Join
 
 	thumb_func_start PrepareSendBuffer_Chat
-PrepareSendBuffer_Chat: @ 0x0801ED5C
+PrepareSendBuffer_Chat:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -2302,12 +2302,12 @@ PrepareSendBuffer_Chat: @ 0x0801ED5C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801ED84: .4byte 0x03005AF0
+_0801ED84: .4byte gSaveBlock2Ptr
 _0801ED88: .4byte sWork
 	thumb_func_end PrepareSendBuffer_Chat
 
 	thumb_func_start PrepareSendBuffer_Leave
-PrepareSendBuffer_Leave: @ 0x0801ED8C
+PrepareSendBuffer_Leave:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #3
@@ -2325,12 +2325,12 @@ PrepareSendBuffer_Leave: @ 0x0801ED8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801EDB0: .4byte 0x03005AF0
+_0801EDB0: .4byte gSaveBlock2Ptr
 _0801EDB4: .4byte sWork
 	thumb_func_end PrepareSendBuffer_Leave
 
 	thumb_func_start PrepareSendBuffer_Drop
-PrepareSendBuffer_Drop: @ 0x0801EDB8
+PrepareSendBuffer_Drop:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -2347,12 +2347,12 @@ PrepareSendBuffer_Drop: @ 0x0801EDB8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801EDD8: .4byte 0x03005AF0
+_0801EDD8: .4byte gSaveBlock2Ptr
 _0801EDDC: .4byte sWork
 	thumb_func_end PrepareSendBuffer_Drop
 
 	thumb_func_start PrepareSendBuffer_Disband
-PrepareSendBuffer_Disband: @ 0x0801EDE0
+PrepareSendBuffer_Disband:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #5
@@ -2369,12 +2369,12 @@ PrepareSendBuffer_Disband: @ 0x0801EDE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801EE00: .4byte 0x03005AF0
+_0801EE00: .4byte gSaveBlock2Ptr
 _0801EE04: .4byte sWork
 	thumb_func_end PrepareSendBuffer_Disband
 
 	thumb_func_start ProcessReceivedChatMessage
-ProcessReceivedChatMessage: @ 0x0801EE08
+ProcessReceivedChatMessage:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -2460,7 +2460,7 @@ _0801EEAA:
 	thumb_func_end ProcessReceivedChatMessage
 
 	thumb_func_start GetCurrentKeyboardPage
-GetCurrentKeyboardPage: @ 0x0801EEB0
+GetCurrentKeyboardPage:
 	ldr r0, _0801EEB8
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x10]
@@ -2470,7 +2470,7 @@ _0801EEB8: .4byte sWork
 	thumb_func_end GetCurrentKeyboardPage
 
 	thumb_func_start GetCurrentKeyboardColAndRow
-GetCurrentKeyboardColAndRow: @ 0x0801EEBC
+GetCurrentKeyboardColAndRow:
 	ldr r2, _0801EECC
 	ldr r3, [r2]
 	ldrb r2, [r3, #0x11]
@@ -2483,7 +2483,7 @@ _0801EECC: .4byte sWork
 	thumb_func_end GetCurrentKeyboardColAndRow
 
 	thumb_func_start GetMessageEntryBuffer
-GetMessageEntryBuffer: @ 0x0801EED0
+GetMessageEntryBuffer:
 	ldr r0, _0801EED8
 	ldr r0, [r0]
 	adds r0, #0x1a
@@ -2493,7 +2493,7 @@ _0801EED8: .4byte sWork
 	thumb_func_end GetMessageEntryBuffer
 
 	thumb_func_start GetLengthOfMessageEntry
-GetLengthOfMessageEntry: @ 0x0801EEDC
+GetLengthOfMessageEntry:
 	push {lr}
 	bl GetMessageEntryBuffer
 	bl StringLength_Multibyte
@@ -2503,7 +2503,7 @@ GetLengthOfMessageEntry: @ 0x0801EEDC
 	thumb_func_end GetLengthOfMessageEntry
 
 	thumb_func_start GetBufferSelectionRegion
-GetBufferSelectionRegion: @ 0x0801EEEC
+GetBufferSelectionRegion:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0801EF04
@@ -2529,7 +2529,7 @@ _0801EF0A:
 	thumb_func_end GetBufferSelectionRegion
 
 	thumb_func_start GetLimitedMessageStartPtr
-GetLimitedMessageStartPtr: @ 0x0801EF14
+GetLimitedMessageStartPtr:
 	push {lr}
 	bl GetNumOverflowCharsInMessage
 	lsls r0, r0, #0x10
@@ -2559,7 +2559,7 @@ _0801EF40: .4byte sWork
 	thumb_func_end GetLimitedMessageStartPtr
 
 	thumb_func_start GetLimitedMessageStartPos
-GetLimitedMessageStartPos: @ 0x0801EF44
+GetLimitedMessageStartPos:
 	push {r4, lr}
 	bl GetNumOverflowCharsInMessage
 	lsls r0, r0, #0x10
@@ -2595,7 +2595,7 @@ _0801EF7C: .4byte sWork
 	thumb_func_end GetLimitedMessageStartPos
 
 	thumb_func_start GetLastReceivedMessage
-GetLastReceivedMessage: @ 0x0801EF80
+GetLastReceivedMessage:
 	ldr r0, _0801EF88
 	ldr r0, [r0]
 	adds r0, #0x39
@@ -2605,7 +2605,7 @@ _0801EF88: .4byte sWork
 	thumb_func_end GetLastReceivedMessage
 
 	thumb_func_start GetReceivedPlayerIndex
-GetReceivedPlayerIndex: @ 0x0801EF8C
+GetReceivedPlayerIndex:
 	ldr r0, _0801EF94
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x16]
@@ -2615,7 +2615,7 @@ _0801EF94: .4byte sWork
 	thumb_func_end GetReceivedPlayerIndex
 
 	thumb_func_start GetTextEntryCursorPosition
-GetTextEntryCursorPosition: @ 0x0801EF98
+GetTextEntryCursorPosition:
 	ldr r0, _0801EFA0
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x15]
@@ -2625,7 +2625,7 @@ _0801EFA0: .4byte sWork
 	thumb_func_end GetTextEntryCursorPosition
 
 	thumb_func_start GetLastCharKeyboardPage
-GetLastCharKeyboardPage: @ 0x0801EFA4
+GetLastCharKeyboardPage:
 	push {lr}
 	bl GetLastCharOfMessagePtr
 	ldrb r1, [r0]
@@ -2662,7 +2662,7 @@ _0801EFDC:
 	thumb_func_end GetLastCharKeyboardPage
 
 	thumb_func_start GetReceivedPlayerName
-GetReceivedPlayerName: @ 0x0801EFE0
+GetReceivedPlayerName:
 	ldr r0, _0801EFE8
 	ldr r0, [r0]
 	adds r0, #0x79
@@ -2672,7 +2672,7 @@ _0801EFE8: .4byte sWork
 	thumb_func_end GetReceivedPlayerName
 
 	thumb_func_start copy_strings_to_sav1
-copy_strings_to_sav1: @ 0x0801EFEC
+copy_strings_to_sav1:
 	push {r4, lr}
 	ldr r4, _0801F070
 	ldr r0, [r4]
@@ -2729,7 +2729,7 @@ copy_strings_to_sav1: @ 0x0801EFEC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801F070: .4byte 0x03005AEC
+_0801F070: .4byte gSaveBlock1Ptr
 _0801F074: .4byte 0x00003C88
 _0801F078: .4byte gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769
 _0801F07C: .4byte 0x00003C9D
@@ -2753,7 +2753,7 @@ _0801F0C0: .4byte gText_ByeBye
 	thumb_func_end copy_strings_to_sav1
 
 	thumb_func_start Task_ReceiveChatMessage
-Task_ReceiveChatMessage: @ 0x0801F0C4
+Task_ReceiveChatMessage:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2774,7 +2774,7 @@ _0801F0DE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801F0E8: .4byte 0x03005B68
+_0801F0E8: .4byte sTaskWork1
 _0801F0EC: .4byte .LTask_ReceiveChatMessage_JumpTable1
 .LTask_ReceiveChatMessage_JumpTable1: @ jump table
 	.4byte .LTask_ReceiveChatMessage_Case0 @ case 0
@@ -2813,7 +2813,7 @@ _0801F11E:
 	strb r2, [r0, #0xd]
 	b _0801F2D4
 	.align 2, 0
-_0801F144: .4byte 0x030031C4
+_0801F144: .4byte sLinkWork37
 _0801F148: .4byte sWork
 _0801F14C:
 	bl GetBlockReceivedStatus
@@ -3025,7 +3025,7 @@ _0801F2DC: .4byte sWork
 	thumb_func_end Task_ReceiveChatMessage
 
 	thumb_func_start TryAllocDisplay
-TryAllocDisplay: @ 0x0801F2E0
+TryAllocDisplay:
 	push {r4, lr}
 	ldr r4, _0801F32C
 	ldr r0, _0801F330
@@ -3068,7 +3068,7 @@ _0801F33E:
 	thumb_func_end TryAllocDisplay
 
 	thumb_func_start IsDisplayLoadGfxSubtaskActive
-IsDisplayLoadGfxSubtaskActive: @ 0x0801F344
+IsDisplayLoadGfxSubtaskActive:
 	push {lr}
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -3079,7 +3079,7 @@ IsDisplayLoadGfxSubtaskActive: @ 0x0801F344
 	thumb_func_end IsDisplayLoadGfxSubtaskActive
 
 	thumb_func_start FreeDisplay
-FreeDisplay: @ 0x0801F354
+FreeDisplay:
 	push {r4, lr}
 	bl FreeSprites
 	ldr r4, _0801F37C
@@ -3103,7 +3103,7 @@ _0801F380: .4byte gScanlineEffect
 	thumb_func_end FreeDisplay
 
 	thumb_func_start ResetDisplayStateData
-ResetDisplayStateData: @ 0x0801F384
+ResetDisplayStateData:
 	movs r2, #0
 	movs r1, #0xff
 	strh r1, [r0, #0x18]
@@ -3113,7 +3113,7 @@ ResetDisplayStateData: @ 0x0801F384
 	thumb_func_end ResetDisplayStateData
 
 	thumb_func_start ResetDisplaySubtasks
-ResetDisplaySubtasks: @ 0x0801F390
+ResetDisplaySubtasks:
 	push {r4, r5, lr}
 	ldr r1, _0801F3C0
 	ldr r0, [r1]
@@ -3145,7 +3145,7 @@ _0801F3C4: .4byte DisplaySubtask_Done
 	thumb_func_end ResetDisplaySubtasks
 
 	thumb_func_start RunDisplaySubtasks
-RunDisplaySubtasks: @ 0x0801F3C8
+RunDisplaySubtasks:
 	push {r4, r5, r6, lr}
 	ldr r1, _0801F3F8
 	ldr r0, [r1]
@@ -3175,7 +3175,7 @@ _0801F3F8: .4byte sDisplayWork
 	thumb_func_end RunDisplaySubtasks
 
 	thumb_func_start StartDisplaySubtask
-StartDisplaySubtask: @ 0x0801F3FC
+StartDisplaySubtask:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -3224,7 +3224,7 @@ _0801F44E:
 	thumb_func_end StartDisplaySubtask
 
 	thumb_func_start GetDisplaySubtaskStatus
-GetDisplaySubtaskStatus: @ 0x0801F454
+GetDisplaySubtaskStatus:
 	lsls r0, r0, #0x18
 	ldr r1, _0801F464
 	ldr r1, [r1]
@@ -3237,7 +3237,7 @@ _0801F464: .4byte sDisplayWork
 	thumb_func_end GetDisplaySubtaskStatus
 
 	thumb_func_start Display_LoadGfx
-Display_LoadGfx: @ 0x0801F468
+Display_LoadGfx:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl free_temp_tile_data_buffers_if_possible
@@ -3311,7 +3311,7 @@ _0801F500:
 	thumb_func_end Display_LoadGfx
 
 	thumb_func_start Display_ShowKeyboardSwapMenu
-Display_ShowKeyboardSwapMenu: @ 0x0801F508
+Display_ShowKeyboardSwapMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3344,7 +3344,7 @@ _0801F538:
 	thumb_func_end Display_ShowKeyboardSwapMenu
 
 	thumb_func_start Display_HideKeyboardSwapMenu
-Display_HideKeyboardSwapMenu: @ 0x0801F540
+Display_HideKeyboardSwapMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3377,7 +3377,7 @@ _0801F570:
 	thumb_func_end Display_HideKeyboardSwapMenu
 
 	thumb_func_start Display_SwitchPages
-Display_SwitchPages: @ 0x0801F578
+Display_SwitchPages:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3433,7 +3433,7 @@ _0801F5DC:
 	thumb_func_end Display_SwitchPages
 
 	thumb_func_start Display_MoveKeyboardCursor
-Display_MoveKeyboardCursor: @ 0x0801F5E4
+Display_MoveKeyboardCursor:
 	push {lr}
 	bl MoveUnionRoomChatKeyboardCursor
 	movs r0, #0
@@ -3442,7 +3442,7 @@ Display_MoveKeyboardCursor: @ 0x0801F5E4
 	thumb_func_end Display_MoveKeyboardCursor
 
 	thumb_func_start Display_AskQuitChatting
-Display_AskQuitChatting: @ 0x0801F5F0
+Display_AskQuitChatting:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3484,7 +3484,7 @@ _0801F636:
 	thumb_func_end Display_AskQuitChatting
 
 	thumb_func_start Display_DestroyYesNoDialog
-Display_DestroyYesNoDialog: @ 0x0801F63C
+Display_DestroyYesNoDialog:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3521,7 +3521,7 @@ _0801F67A:
 	thumb_func_end Display_DestroyYesNoDialog
 
 	thumb_func_start Display_UpdateMessageBuffer
-Display_UpdateMessageBuffer: @ 0x0801F680
+Display_UpdateMessageBuffer:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -3577,7 +3577,7 @@ _0801F6E4:
 	thumb_func_end Display_UpdateMessageBuffer
 
 	thumb_func_start Display_AskRegisterText
-Display_AskRegisterText: @ 0x0801F6EC
+Display_AskRegisterText:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -3662,7 +3662,7 @@ _0801F78A:
 	thumb_func_end Display_AskRegisterText
 
 	thumb_func_start Display_CancelRegister
-Display_CancelRegister: @ 0x0801F794
+Display_CancelRegister:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -3746,7 +3746,7 @@ _0801F832:
 	thumb_func_end Display_CancelRegister
 
 	thumb_func_start Display_ReturnToKeyboard
-Display_ReturnToKeyboard: @ 0x0801F83C
+Display_ReturnToKeyboard:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3781,7 +3781,7 @@ _0801F870:
 	thumb_func_end Display_ReturnToKeyboard
 
 	thumb_func_start Display_ScrollChat
-Display_ScrollChat: @ 0x0801F878
+Display_ScrollChat:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldrb r0, [r6]
@@ -3891,7 +3891,7 @@ _0801F94C:
 	thumb_func_end Display_ScrollChat
 
 	thumb_func_start Display_AnimateKeyboardCursor
-Display_AnimateKeyboardCursor: @ 0x0801F954
+Display_AnimateKeyboardCursor:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3919,7 +3919,7 @@ _0801F978:
 	thumb_func_end Display_AnimateKeyboardCursor
 
 	thumb_func_start Display_PrintInputText
-Display_PrintInputText: @ 0x0801F980
+Display_PrintInputText:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3958,7 +3958,7 @@ _0801F9BC:
 	thumb_func_end Display_PrintInputText
 
 	thumb_func_start Display_PrintExitingChat
-Display_PrintExitingChat: @ 0x0801F9C4
+Display_PrintExitingChat:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -3997,7 +3997,7 @@ _0801FA00:
 	thumb_func_end Display_PrintExitingChat
 
 	thumb_func_start Display_PrintLeaderLeft
-Display_PrintLeaderLeft: @ 0x0801FA08
+Display_PrintLeaderLeft:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4041,7 +4041,7 @@ _0801FA54:
 	thumb_func_end Display_PrintLeaderLeft
 
 	thumb_func_start Display_AskSaveChat
-Display_AskSaveChat: @ 0x0801FA5C
+Display_AskSaveChat:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4084,7 +4084,7 @@ _0801FAA4:
 	thumb_func_end Display_AskSaveChat
 
 	thumb_func_start Display_AskOverwriteSave
-Display_AskOverwriteSave: @ 0x0801FAAC
+Display_AskOverwriteSave:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4127,7 +4127,7 @@ _0801FAF4:
 	thumb_func_end Display_AskOverwriteSave
 
 	thumb_func_start Display_PrintSavingDontTurnOff
-Display_PrintSavingDontTurnOff: @ 0x0801FAFC
+Display_PrintSavingDontTurnOff:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4166,7 +4166,7 @@ _0801FB38:
 	thumb_func_end Display_PrintSavingDontTurnOff
 
 	thumb_func_start Display_PrintSavedTheGame
-Display_PrintSavedTheGame: @ 0x0801FB40
+Display_PrintSavedTheGame:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4194,7 +4194,7 @@ _0801FB50:
 	strb r0, [r4]
 	b _0801FB8E
 	.align 2, 0
-_0801FB7C: .4byte 0x03005AF0
+_0801FB7C: .4byte gSaveBlock2Ptr
 _0801FB80: .4byte sDisplayWork
 _0801FB84:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -4211,7 +4211,7 @@ _0801FB90:
 	thumb_func_end Display_PrintSavedTheGame
 
 	thumb_func_start Display_AskConfirmLeaderLeave
-Display_AskConfirmLeaderLeave: @ 0x0801FB98
+Display_AskConfirmLeaderLeave:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4254,13 +4254,13 @@ _0801FBE0:
 	thumb_func_end Display_AskConfirmLeaderLeave
 
 	thumb_func_start DisplaySubtask_Done
-DisplaySubtask_Done: @ 0x0801FBE8
+DisplaySubtask_Done:
 	movs r0, #0
 	bx lr
 	thumb_func_end DisplaySubtask_Done
 
 	thumb_func_start AddYesNoMenuAt
-AddYesNoMenuAt: @ 0x0801FBEC
+AddYesNoMenuAt:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4375,7 +4375,7 @@ _0801FCE0: .4byte sScriptMenuText_No
 	thumb_func_end AddYesNoMenuAt
 
 	thumb_func_start HideYesNoMenuWindow
-HideYesNoMenuWindow: @ 0x0801FCE4
+HideYesNoMenuWindow:
 	push {r4, lr}
 	ldr r4, _0801FD08
 	ldr r0, [r4]
@@ -4398,7 +4398,7 @@ _0801FD08: .4byte sDisplayWork
 	thumb_func_end HideYesNoMenuWindow
 
 	thumb_func_start DestroyYesNoMenuWindow
-DestroyYesNoMenuWindow: @ 0x0801FD0C
+DestroyYesNoMenuWindow:
 	push {r4, lr}
 	ldr r4, _0801FD2C
 	ldr r0, [r4]
@@ -4420,7 +4420,7 @@ _0801FD2C: .4byte sDisplayWork
 	thumb_func_end DestroyYesNoMenuWindow
 
 	thumb_func_start ProcessMenuInput
-ProcessMenuInput: @ 0x0801FD30
+ProcessMenuInput:
 	push {lr}
 	bl Menu_ProcessInput
 	lsls r0, r0, #0x18
@@ -4431,7 +4431,7 @@ ProcessMenuInput: @ 0x0801FD30
 	thumb_func_end ProcessMenuInput
 
 	thumb_func_start AddStdMessageWindow
-AddStdMessageWindow: @ 0x0801FD40
+AddStdMessageWindow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4615,7 +4615,7 @@ _0801FEB8: .4byte sDisplayWork
 	thumb_func_end AddStdMessageWindow
 
 	thumb_func_start HideStdMessageWindow
-HideStdMessageWindow: @ 0x0801FEBC
+HideStdMessageWindow:
 	push {r4, lr}
 	ldr r4, _0801FEEC
 	ldr r0, [r4]
@@ -4642,7 +4642,7 @@ _0801FEEC: .4byte sDisplayWork
 	thumb_func_end HideStdMessageWindow
 
 	thumb_func_start DestroyStdMessageWindow
-DestroyStdMessageWindow: @ 0x0801FEF0
+DestroyStdMessageWindow:
 	push {r4, lr}
 	ldr r4, _0801FF10
 	ldr r0, [r4]
@@ -4664,7 +4664,7 @@ _0801FF10: .4byte sDisplayWork
 	thumb_func_end DestroyStdMessageWindow
 
 	thumb_func_start FillTextEntryWindow
-FillTextEntryWindow: @ 0x0801FF14
+FillTextEntryWindow:
 	push {lr}
 	sub sp, #8
 	adds r3, r0, #0
@@ -4689,7 +4689,7 @@ FillTextEntryWindow: @ 0x0801FF14
 	thumb_func_end FillTextEntryWindow
 
 	thumb_func_start PrintTextEntryString
-PrintTextEntryString: @ 0x0801FF40
+PrintTextEntryString:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -4727,7 +4727,7 @@ PrintTextEntryString: @ 0x0801FF40
 	thumb_func_end PrintTextEntryString
 
 	thumb_func_start PrintCurrentKeyboardPage
-PrintCurrentKeyboardPage: @ 0x0801FF88
+PrintCurrentKeyboardPage:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	movs r0, #2
@@ -4904,7 +4904,7 @@ _080200D0:
 	thumb_func_end SlideKeyboardPageIn
 
 	thumb_func_start ShowKeyboardSwapMenu
-ShowKeyboardSwapMenu: @ 0x080200D8
+ShowKeyboardSwapMenu:
 	push {lr}
 	sub sp, #0xc
 	movs r0, #3
@@ -4944,7 +4944,7 @@ _08020128: .4byte gUnionRoomChatData_082C5858
 	thumb_func_end ShowKeyboardSwapMenu
 
 	thumb_func_start HideKeyboardSwapMenu
-HideKeyboardSwapMenu: @ 0x0802012C
+HideKeyboardSwapMenu:
 	push {lr}
 	movs r0, #3
 	movs r1, #0
@@ -5004,7 +5004,7 @@ PrintChatMessage:
 	thumb_func_end PrintChatMessage
 
 	thumb_func_start ResetGpuBgState
-ResetGpuBgState: @ 0x0802019C
+ResetGpuBgState:
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -5115,7 +5115,7 @@ _0802029C: .4byte 0x1928
 	thumb_func_end SetBgTilemapBuffers
 
 	thumb_func_start ClearBg0
-ClearBg0: @ 0x080202A0
+ClearBg0:
 	push {lr}
 	sub sp, #8
 	movs r1, #0xc0
@@ -5140,7 +5140,7 @@ ClearBg0: @ 0x080202A0
 	thumb_func_end ClearBg0
 
 	thumb_func_start LoadKeyboardWindowGfx
-LoadKeyboardWindowGfx: @ 0x080202D0
+LoadKeyboardWindowGfx:
 	push {lr}
 	sub sp, #4
 	ldr r0, _08020310
@@ -5232,7 +5232,7 @@ _08020398: .4byte gUnionRoomChat_Background_Tilemap
 	thumb_func_end LoadChatWindowGfx
 
 	thumb_func_start LoadChatUnkPalette
-LoadChatUnkPalette: @ 0x0802039C
+LoadChatUnkPalette:
 	push {lr}
 	ldr r0, _080203B8
 	movs r1, #0x80
@@ -5251,7 +5251,7 @@ _080203BC: .4byte VRAM + 0x4020
 	thumb_func_end LoadChatUnkPalette
 
 	thumb_func_start LoadChatMessagesWindow
-LoadChatMessagesWindow: @ 0x080203C0
+LoadChatMessagesWindow:
 	push {lr}
 	ldr r0, _080203E8
 	movs r1, #0xf0
@@ -5272,7 +5272,7 @@ _080203E8: .4byte gUnionRoomChatData_082C56D4
 	thumb_func_end LoadChatMessagesWindow
 
 	thumb_func_start DrawKeyboardWindow
-DrawKeyboardWindow: @ 0x080203EC
+DrawKeyboardWindow:
 	push {lr}
 	movs r0, #2
 	bl PutWindowTilemap
@@ -5329,7 +5329,7 @@ _08020458: .4byte 0x2128
 	thumb_func_end LoadTextEntryWindow
 
 	thumb_func_start LoadKeyboardSwapWindow
-LoadKeyboardSwapWindow: @ 0x0802045C
+LoadKeyboardSwapWindow:
 	push {lr}
 	movs r0, #3
 	movs r1, #0x11
@@ -5353,7 +5353,7 @@ _08020488: .4byte gStandardMenuPalette
 	thumb_func_end LoadKeyboardSwapWindow
 
 	thumb_func_start InitScanlineEffect
-InitScanlineEffect: @ 0x0802048C
+InitScanlineEffect:
 	push {lr}
 	sub sp, #0x10
 	ldr r0, _080204C8
@@ -5390,7 +5390,7 @@ _080204D8: .4byte 0x010003C0
 	thumb_func_end InitScanlineEffect
 
 	thumb_func_start UpdateSlidingKeyboard
-UpdateSlidingKeyboard: @ 0x080204DC
+UpdateSlidingKeyboard:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x10
@@ -5491,7 +5491,7 @@ _080205A8: .4byte 0x1000010
 	thumb_func_end FinishSlidingKeyboard
 
 	thumb_func_start TryAllocSprites
-TryAllocSprites: @ 0x080205AC
+TryAllocSprites:
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r4, _080205D8
@@ -5525,7 +5525,7 @@ _080205E6:
 	thumb_func_end TryAllocSprites
 
 	thumb_func_start FreeSprites
-FreeSprites: @ 0x080205EC
+FreeSprites:
 	push {lr}
 	ldr r0, _08020600
 	ldr r0, [r0]
@@ -5642,7 +5642,7 @@ _080206C0: .4byte sSpriteWork
 	thumb_func_end MoveUnionRoomChatKeyboardCursor
 
 	thumb_func_start SetRegisteredTextPalette
-SetRegisteredTextPalette: @ 0x080206C4
+SetRegisteredTextPalette:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #2
@@ -5668,7 +5668,7 @@ _080206F4: .4byte 0x1010000
 	thumb_func_end SetRegisteredTextPalette
 
 	thumb_func_start StartKeyboardCursorAnim
-StartKeyboardCursorAnim: @ 0x080206F8
+StartKeyboardCursorAnim:
 	push {lr}
 	bl GetCurrentKeyboardPage
 	lsls r0, r0, #0x18
@@ -5786,7 +5786,7 @@ _080207D0: .4byte gUnionRoomChatData_082C5DEC
 	thumb_func_end CreateTextEntrySprites
 
 	thumb_func_start SpriteCB_TextEntryCursor
-SpriteCB_TextEntryCursor: @ 0x080207D4
+SpriteCB_TextEntryCursor:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl GetTextEntryCursorPosition
@@ -5819,7 +5819,7 @@ _08020804:
 	thumb_func_end SpriteCB_TextEntryCursor
 
 	thumb_func_start SpriteCB_TextEntryArrow
-SpriteCB_TextEntryArrow: @ 0x0802080C
+SpriteCB_TextEntryArrow:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x2e]

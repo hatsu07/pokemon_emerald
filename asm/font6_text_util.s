@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start FontFunc_Braille
-FontFunc_Braille: @ 0x081B9EF0
+FontFunc_Braille:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r6, #0
@@ -76,7 +76,7 @@ _081B9F70:
 	b _081BA1AE
 	.align 2, 0
 _081B9F80: .4byte gMain
-_081B9F84: .4byte 0x030030B4
+_081B9F84: .4byte gTextFlags
 _081B9F88:
 	ldr r2, _081B9F98
 	ldrb r1, [r2]
@@ -87,7 +87,7 @@ _081B9F88:
 	movs r0, #3
 	b _081B9F9E
 	.align 2, 0
-_081B9F98: .4byte 0x030030B4
+_081B9F98: .4byte gTextFlags
 _081B9F9C:
 	ldrb r0, [r6, #0x1d]
 _081B9F9E:
@@ -474,7 +474,7 @@ _081BA268:
 	b _081BA2CE
 	.align 2, 0
 _081BA29C: .4byte sScrollDistances
-_081BA2A0: .4byte 0x03005AF0
+_081BA2A0: .4byte gSaveBlock2Ptr
 _081BA2A4:
 	ldrb r0, [r6, #4]
 	lsrs r1, r1, #0x1d
@@ -534,7 +534,7 @@ _081BA302:
 	thumb_func_end FontFunc_Braille
 
 	thumb_func_start DecompressGlyph_Braille
-DecompressGlyph_Braille: @ 0x081BA308
+DecompressGlyph_Braille:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x13
@@ -582,7 +582,7 @@ _081BA368: .4byte sTextWork7
 	thumb_func_end DecompressGlyph_Braille
 
 	thumb_func_start MultiBootInit
-MultiBootInit: @ 0x081BA36C
+MultiBootInit:
 	adds r2, r0, #0
 	movs r1, #0
 	strb r1, [r2, #0x1e]
@@ -609,6 +609,6 @@ MultiBootInit: @ 0x081BA36C
 _081BA398: .4byte REG_RCNT
 _081BA39C: .4byte REG_SIOCNT
 _081BA3A0: .4byte 0x2003
-_081BA3A4: .4byte 0x0400012A
+_081BA3A4: .4byte REG_SIODATA8
 	thumb_func_end MultiBootInit
 

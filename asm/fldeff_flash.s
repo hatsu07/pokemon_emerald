@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start SetUpFieldMove_Flash
-SetUpFieldMove_Flash: @ 0x0813716C
+SetUpFieldMove_Flash:
 	push {r4, lr}
 	bl ShouldDoBrailleRegisteelEffect
 	lsls r0, r0, #0x18
@@ -23,7 +23,7 @@ SetUpFieldMove_Flash: @ 0x0813716C
 	b _081371C2
 	.align 2, 0
 _08137190: .4byte gSpecialVar_Result
-_08137194: .4byte 0x03005B10
+_08137194: .4byte gFieldCallback2
 _08137198: .4byte FieldCallback_PrepareFadeInFromMenu
 _0813719C: .4byte gPostMenuFieldCallback
 _081371A0: .4byte SetUpPuzzleEffectRegisteel
@@ -49,7 +49,7 @@ _081371C2:
 	.align 2, 0
 _081371C8: .4byte gMapHeader
 _081371CC: .4byte 0x888
-_081371D0: .4byte 0x03005B10
+_081371D0: .4byte gFieldCallback2
 _081371D4: .4byte FieldCallback_PrepareFadeInFromMenu
 _081371D8: .4byte gPostMenuFieldCallback
 _081371DC: .4byte hm2_flash
@@ -62,7 +62,7 @@ _081371E2:
 	thumb_func_end SetUpFieldMove_Flash
 
 	thumb_func_start hm2_flash
-hm2_flash: @ 0x081371E8
+hm2_flash:
 	push {r4, lr}
 	bl oei_task_add
 	adds r4, r0, #0
@@ -87,7 +87,7 @@ hm2_flash: @ 0x081371E8
 	bx r0
 	.align 2, 0
 _08137218: .4byte gFieldEffectArguments
-_0813721C: .4byte 0x03005B60
+_0813721C: .4byte gTasks
 _08137220: .4byte FldEff_UseFlash
 	thumb_func_end hm2_flash
 
@@ -120,7 +120,7 @@ CB2_ChangeMapMain:
 	thumb_func_end CB2_ChangeMapMain
 
 	thumb_func_start VBC_ChangeMapVBlank
-VBC_ChangeMapVBlank: @ 0x0813725C
+VBC_ChangeMapVBlank:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -225,7 +225,7 @@ _08137342:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813734C: .4byte 0x040000D4
+_0813734C: .4byte REG_DMA3
 _08137350: .4byte 0x8100C000
 _08137354: .4byte 0x85000100
 _08137358: .4byte PLTT + 0x2
@@ -289,7 +289,7 @@ _081373CA:
 	thumb_func_end TryDoMapTransition
 
 	thumb_func_start GetMapPairFadeToType
-GetMapPairFadeToType: @ 0x081373D0
+GetMapPairFadeToType:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -399,7 +399,7 @@ Task_ExitCaveTransition1:
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08137488: .4byte 0x03005B60
+_08137488: .4byte gTasks
 _0813748C: .4byte Task_ExitCaveTransition2 + 1
 	thumb_func_end Task_ExitCaveTransition1
 
@@ -458,14 +458,14 @@ Task_ExitCaveTransition2:
 	bx r0
 	.align 2, 0
 _0813750C: .4byte sCaveTransitionTiles
-_08137510: .4byte 0x0600C000
+_08137510: .4byte VRAM + 0xC000
 _08137514: .4byte sCaveTransitionTilemap
-_08137518: .4byte 0x0600F800
+_08137518: .4byte VRAM + 0xF800
 _0813751C: .4byte gFldeffFlashData_0859229C
 _08137520: .4byte gFldeffFlashData_085922EC
 _08137524: .4byte 0x00003E41
 _08137528: .4byte 0x00001F0C
-_0813752C: .4byte 0x03005B60
+_0813752C: .4byte gTasks
 _08137530: .4byte Task_ExitCaveTransition3 + 1
 	thumb_func_end Task_ExitCaveTransition2
 
@@ -494,7 +494,7 @@ Task_ExitCaveTransition3:
 	strh r0, [r5, #0xa]
 	b _08137570
 	.align 2, 0
-_08137564: .4byte 0x03005B60
+_08137564: .4byte gTasks
 _08137568:
 	movs r0, #0
 	strh r0, [r5, #0xc]
@@ -509,7 +509,7 @@ _08137578: .4byte Task_ExitCaveTransition4 + 1
 	thumb_func_end Task_ExitCaveTransition3
 
 	thumb_func_start Task_ExitCaveTransition4
-Task_ExitCaveTransition4: @ 0x0813757C
+Task_ExitCaveTransition4:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -539,7 +539,7 @@ Task_ExitCaveTransition4: @ 0x0813757C
 	b _081375D6
 	.align 2, 0
 _081375B8: .4byte 0x1010
-_081375BC: .4byte 0x03005B60
+_081375BC: .4byte gTasks
 _081375C0: .4byte gFldeffFlashData_085922EC
 _081375C4:
 	ldr r0, _081375DC
@@ -560,7 +560,7 @@ _081375E0: .4byte Task_ExitCaveTransition5 + 1
 	thumb_func_end Task_ExitCaveTransition4
 
 	thumb_func_start Task_ExitCaveTransition5
-Task_ExitCaveTransition5: @ 0x081375E4
+Task_ExitCaveTransition5:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -578,7 +578,7 @@ Task_ExitCaveTransition5: @ 0x081375E4
 	strh r0, [r1, #0xc]
 	b _08137610
 	.align 2, 0
-_08137604: .4byte 0x03005B60
+_08137604: .4byte gTasks
 _08137608:
 	ldr r0, _08137614
 	ldr r0, [r0, #8]
@@ -603,7 +603,7 @@ _08137628: .4byte Task_EnterCaveTransition1 + 1
 	thumb_func_end DoEnterCaveTransition
 
 	thumb_func_start Task_EnterCaveTransition1
-Task_EnterCaveTransition1: @ 0x0813762C
+Task_EnterCaveTransition1:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _08137640
@@ -615,7 +615,7 @@ Task_EnterCaveTransition1: @ 0x0813762C
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08137640: .4byte 0x03005B60
+_08137640: .4byte gTasks
 _08137644: .4byte Task_EnterCaveTransition2 + 1
 	thumb_func_end Task_EnterCaveTransition1
 
@@ -675,18 +675,18 @@ Task_EnterCaveTransition2:
 	bx r0
 	.align 2, 0
 _081376C4: .4byte sCaveTransitionTiles
-_081376C8: .4byte 0x0600C000
+_081376C8: .4byte VRAM + 0xC000
 _081376CC: .4byte sCaveTransitionTilemap
-_081376D0: .4byte 0x0600F800
+_081376D0: .4byte VRAM + 0xF800
 _081376D4: .4byte 0x00001F0C
 _081376D8: .4byte gFldeffFlashData_0859229C
 _081376DC: .4byte sCaveTransitionPalette_Black
-_081376E0: .4byte 0x03005B60
+_081376E0: .4byte gTasks
 _081376E4: .4byte Task_EnterCaveTransition3 + 1
 	thumb_func_end Task_EnterCaveTransition2
 
 	thumb_func_start Task_EnterCaveTransition3
-Task_EnterCaveTransition3: @ 0x081376E8
+Task_EnterCaveTransition3:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -712,7 +712,7 @@ Task_EnterCaveTransition3: @ 0x081376E8
 	bl LoadPalette
 	b _08137738
 	.align 2, 0
-_0813771C: .4byte 0x03005B60
+_0813771C: .4byte gTasks
 _08137720: .4byte gFldeffFlashData_085922DC
 _08137724:
 	ldr r1, _08137740
@@ -734,7 +734,7 @@ _08137748: .4byte Task_EnterCaveTransition4 + 1
 	thumb_func_end Task_EnterCaveTransition3
 
 	thumb_func_start Task_EnterCaveTransition4
-Task_EnterCaveTransition4: @ 0x0813774C
+Task_EnterCaveTransition4:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -761,7 +761,7 @@ Task_EnterCaveTransition4: @ 0x0813774C
 	strh r0, [r5, #0xa]
 	b _08137796
 	.align 2, 0
-_08137780: .4byte 0x03005B60
+_08137780: .4byte gTasks
 _08137784:
 	ldr r0, _0813779C
 	movs r1, #0

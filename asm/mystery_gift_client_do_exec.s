@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mevent_client_do_exec
-mevent_client_do_exec: @ 0x0801D2B8
+mevent_client_do_exec:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r4, _0801D2C8

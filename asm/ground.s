@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AnimBonemerangProjectile
-AnimBonemerangProjectile: @ 0x081151E4
+AnimBonemerangProjectile:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _0811523C
@@ -52,7 +52,7 @@ _08115248: .4byte AnimBonemerangProjectileStep
 	thumb_func_end AnimBonemerangProjectile
 
 	thumb_func_start AnimBonemerangProjectileStep
-AnimBonemerangProjectileStep: @ 0x0811524C
+AnimBonemerangProjectileStep:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl TranslateAnimHorizontalArc
@@ -101,7 +101,7 @@ _081152AC: .4byte AnimFissureDirtPlumeParticleStep
 	thumb_func_end AnimBonemerangProjectileStep
 
 	thumb_func_start AnimFissureDirtPlumeParticleStep
-AnimFissureDirtPlumeParticleStep: @ 0x081152B0
+AnimFissureDirtPlumeParticleStep:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TranslateAnimHorizontalArc
@@ -118,7 +118,7 @@ _081152C4:
 	thumb_func_end AnimFissureDirtPlumeParticleStep
 
 	thumb_func_start AnimBoneHitProjectile
-AnimBoneHitProjectile: @ 0x081152CC
+AnimBoneHitProjectile:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #1
@@ -239,7 +239,7 @@ _081153CC: .4byte DestroySpriteAndMatrix
 	thumb_func_end AnimDirtScatter
 
 	thumb_func_start AnimMudSportDirt
-AnimMudSportDirt: @ 0x081153D0
+AnimMudSportDirt:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldrh r2, [r5, #4]
@@ -346,7 +346,7 @@ _08115496:
 	thumb_func_end AnimMudSportDirtRising
 
 	thumb_func_start AnimMudSportDirtFalling
-AnimMudSportDirtFalling: @ 0x0811549C
+AnimMudSportDirtFalling:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0x2e
@@ -408,7 +408,7 @@ _08115506:
 	thumb_func_end AnimMudSportDirtFalling
 
 	thumb_func_start AnimTask_DigDownMovement
-AnimTask_DigDownMovement: @ 0x0811550C
+AnimTask_DigDownMovement:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -425,7 +425,7 @@ AnimTask_DigDownMovement: @ 0x0811550C
 	ldr r0, _08115534
 	b _0811553A
 	.align 2, 0
-_0811552C: .4byte 0x03005B60
+_0811552C: .4byte gTasks
 _08115530: .4byte gBattleAnimArgs
 _08115534: .4byte AnimTask_DigBounceMovement
 _08115538:
@@ -442,7 +442,7 @@ _08115548: .4byte AnimTask_DigEndBounceMovementSetInvisible
 	thumb_func_end AnimTask_DigDownMovement
 
 	thumb_func_start AnimTask_DigBounceMovement
-AnimTask_DigBounceMovement: @ 0x0811554C
+AnimTask_DigBounceMovement:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -463,7 +463,7 @@ _08115566:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08115570: .4byte 0x03005B60
+_08115570: .4byte gTasks
 _08115574: .4byte .LAnimTask_DigBounceMovement_JumpTable
 .LAnimTask_DigBounceMovement_JumpTable: @ jump table
 	.4byte .LAnimTask_DigBounceMovement_Case0 @ case 0
@@ -729,7 +729,7 @@ AnimTask_DigUpMovement:
 	ldr r0, _0811578C
 	b _08115792
 	.align 2, 0
-_08115784: .4byte 0x03005B60
+_08115784: .4byte gTasks
 _08115788: .4byte gBattleAnimArgs
 _0811578C: .4byte AnimTask_DigSetVisibleUnderground
 _08115790:
@@ -746,7 +746,7 @@ _081157A0: .4byte AnimTask_DigRiseUpFromHole
 	thumb_func_end AnimTask_DigUpMovement
 
 	thumb_func_start AnimTask_DigSetVisibleUnderground
-AnimTask_DigSetVisibleUnderground: @ 0x081157A4
+AnimTask_DigSetVisibleUnderground:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -763,7 +763,7 @@ AnimTask_DigSetVisibleUnderground: @ 0x081157A4
 	beq _0811581C
 	b _08115822
 	.align 2, 0
-_081157C4: .4byte 0x03005B60
+_081157C4: .4byte gTasks
 _081157C8:
 	movs r0, #0
 	bl GetAnimBattlerSpriteId
@@ -835,7 +835,7 @@ AnimTask_DigRiseUpFromHole:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0811584C: .4byte 0x03005B60
+_0811584C: .4byte gTasks
 _08115850: .4byte .LAnimTask_DigRiseUpFromHole_JumpTable
 .LAnimTask_DigRiseUpFromHole_JumpTable: @ jump table
 	.4byte .LAnimTask_DigRiseUpFromHole_Case0 @ case 0
@@ -1045,7 +1045,7 @@ _081159EC: .4byte 0xA2600001
 	thumb_func_end SetDigScanlineEffect
 
 	thumb_func_start AnimFissureDirtPlumeParticle
-AnimFissureDirtPlumeParticle: @ 0x081159F0
+AnimFissureDirtPlumeParticle:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, _08115A04
@@ -1114,7 +1114,7 @@ _08115A74: .4byte AnimBonemerangProjectileEnd
 	thumb_func_end AnimFissureDirtPlumeParticle
 
 	thumb_func_start AnimBonemerangProjectileEnd
-AnimBonemerangProjectileEnd: @ 0x08115A78
+AnimBonemerangProjectileEnd:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TranslateAnimHorizontalArc
@@ -1131,7 +1131,7 @@ _08115A8C:
 	thumb_func_end AnimBonemerangProjectileEnd
 
 	thumb_func_start AnimDigDirtMound
-AnimDigDirtMound: @ 0x08115A94
+AnimDigDirtMound:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, _08115AA8
@@ -1202,7 +1202,7 @@ _08115B28: .4byte WaitAnimForDuration
 	thumb_func_end AnimDigDirtMound
 
 	thumb_func_start AnimTask_HorizontalShake
-AnimTask_HorizontalShake: @ 0x08115B2C
+AnimTask_HorizontalShake:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1221,7 +1221,7 @@ AnimTask_HorizontalShake: @ 0x08115B2C
 	adds r0, r2, #3
 	b _08115B64
 	.align 2, 0
-_08115B50: .4byte 0x03005B60
+_08115B50: .4byte gTasks
 _08115B54: .4byte gBattleAnimArgs
 _08115B58:
 	ldr r0, _08115B84
@@ -1311,7 +1311,7 @@ _08115BF8: .4byte AnimTask_ShakeBattlers
 	thumb_func_end AnimTask_HorizontalShake
 
 	thumb_func_start AnimTask_ShakePlatforms
-AnimTask_ShakePlatforms: @ 0x08115BFC
+AnimTask_ShakePlatforms:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1330,7 +1330,7 @@ AnimTask_ShakePlatforms: @ 0x08115BFC
 	beq _08115C2A
 	b _08115CEC
 	.align 2, 0
-_08115C20: .4byte 0x03005B60
+_08115C20: .4byte gTasks
 _08115C24:
 	cmp r1, #2
 	beq _08115CE0
@@ -1446,7 +1446,7 @@ _08115CF0: .4byte gBattle_BG3_X
 	thumb_func_end AnimTask_ShakePlatforms
 
 	thumb_func_start AnimTask_ShakeBattlers
-AnimTask_ShakeBattlers: @ 0x08115CF4
+AnimTask_ShakeBattlers:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1465,7 +1465,7 @@ AnimTask_ShakeBattlers: @ 0x08115CF4
 	beq _08115D22
 	b _08115DCE
 	.align 2, 0
-_08115D18: .4byte 0x03005B60
+_08115D18: .4byte gTasks
 _08115D1C:
 	cmp r5, #2
 	beq _08115D90
@@ -1568,7 +1568,7 @@ _08115DD4: .4byte gSprites
 	thumb_func_end AnimTask_ShakeBattlers
 
 	thumb_func_start SetBattlersXOffsetForShake
-SetBattlersXOffsetForShake: @ 0x08115DD8
+SetBattlersXOffsetForShake:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	ldrh r1, [r3, #0xc]
@@ -1635,7 +1635,7 @@ _08115E4C: .4byte gSprites
 	thumb_func_end SetBattlersXOffsetForShake
 
 	thumb_func_start AnimTask_IsPowerOver99
-AnimTask_IsPowerOver99: @ 0x08115E50
+AnimTask_IsPowerOver99:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -1658,7 +1658,7 @@ _08115E74: .4byte gAnimMovePower
 	thumb_func_end AnimTask_IsPowerOver99
 
 	thumb_func_start AnimTask_PositionFissureBgOnBattler
-AnimTask_PositionFissureBgOnBattler: @ 0x08115E78
+AnimTask_PositionFissureBgOnBattler:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -1732,14 +1732,14 @@ _08115EAA:
 	.align 2, 0
 _08115F08: .4byte gBattleAnimAttacker
 _08115F0C: .4byte WaitForFissureCompletion
-_08115F10: .4byte 0x03005B60
+_08115F10: .4byte gTasks
 _08115F14: .4byte 0x000001FF
 _08115F18: .4byte gBattle_BG3_X
 _08115F1C: .4byte gBattle_BG3_Y
 	thumb_func_end AnimTask_PositionFissureBgOnBattler
 
 	thumb_func_start WaitForFissureCompletion
-WaitForFissureCompletion: @ 0x08115F20
+WaitForFissureCompletion:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1764,7 +1764,7 @@ WaitForFissureCompletion: @ 0x08115F20
 	bl DestroyTask
 	b _08115F6C
 	.align 2, 0
-_08115F50: .4byte 0x03005B60
+_08115F50: .4byte gTasks
 _08115F54: .4byte gBattleAnimArgs
 _08115F58: .4byte gBattle_BG3_X
 _08115F5C: .4byte gBattle_BG3_Y

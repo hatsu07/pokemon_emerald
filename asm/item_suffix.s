@@ -5,7 +5,7 @@
 
 
 	thumb_func_start ApplyNewEncryptionKeyToBagItems
-ApplyNewEncryptionKeyToBagItems: @ 0x080D5E10
+ApplyNewEncryptionKeyToBagItems:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -55,7 +55,7 @@ _080D5E64: .4byte gBagPockets
 	thumb_func_end ApplyNewEncryptionKeyToBagItems
 
 	thumb_func_start ApplyNewEncryptionKeyToBagItems_
-ApplyNewEncryptionKeyToBagItems_: @ 0x080D5E68
+ApplyNewEncryptionKeyToBagItems_:
 	push {lr}
 	bl ApplyNewEncryptionKeyToBagItems
 	pop {r0}
@@ -64,7 +64,7 @@ ApplyNewEncryptionKeyToBagItems_: @ 0x080D5E68
 	thumb_func_end ApplyNewEncryptionKeyToBagItems_
 
 	thumb_func_start SetBagItemsPointers
-SetBagItemsPointers: @ 0x080D5E74
+SetBagItemsPointers:
 	push {r4, lr}
 	ldr r1, _080D5EC0
 	ldr r0, _080D5EC4
@@ -104,11 +104,11 @@ SetBagItemsPointers: @ 0x080D5E74
 	bx r0
 	.align 2, 0
 _080D5EC0: .4byte gBagPockets
-_080D5EC4: .4byte 0x03005AEC
+_080D5EC4: .4byte gSaveBlock1Ptr
 	thumb_func_end SetBagItemsPointers
 
 	thumb_func_start CopyItemName
-CopyItemName: @ 0x080D5EC8
+CopyItemName:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x10
@@ -139,7 +139,7 @@ _080D5EFC:
 	thumb_func_end CopyItemName
 
 	thumb_func_start IsBagPocketNonEmpty
-IsBagPocketNonEmpty: @ 0x080D5F04
+IsBagPocketNonEmpty:
 	push {lr}
 	lsls r0, r0, #0x18
 	movs r2, #0
@@ -175,7 +175,7 @@ _080D5F38:
 	thumb_func_end IsBagPocketNonEmpty
 
 	thumb_func_start CheckBagHasItem
-CheckBagHasItem: @ 0x080D5F3C
+CheckBagHasItem:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r7, r0, #0x10
@@ -259,7 +259,7 @@ _080D5FD8: .4byte gBagPockets
 	thumb_func_end CheckBagHasItem
 
 	thumb_func_start HasAtLeastOneBerry
-HasAtLeastOneBerry: @ 0x080D5FDC
+HasAtLeastOneBerry:
 	push {r4, lr}
 	movs r4, #0x85
 _080D5FE0:
@@ -295,7 +295,7 @@ _080D6014: .4byte gSpecialVar_Result
 	thumb_func_end HasAtLeastOneBerry
 
 	thumb_func_start CheckBagHasSpace
-CheckBagHasSpace: @ 0x080D6018
+CheckBagHasSpace:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -450,7 +450,7 @@ _080D612E:
 	thumb_func_end CheckBagHasSpace
 
 	thumb_func_start AddBagItem
-AddBagItem: @ 0x080D6140
+AddBagItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -641,7 +641,7 @@ _080D62AA:
 	thumb_func_end AddBagItem
 
 	thumb_func_start RemoveBagItem
-RemoveBagItem: @ 0x080D62BC
+RemoveBagItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -869,7 +869,7 @@ _080D6472:
 	thumb_func_end RemoveBagItem
 
 	thumb_func_start GetPocketByItemId
-GetPocketByItemId: @ 0x080D6480
+GetPocketByItemId:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -882,7 +882,7 @@ GetPocketByItemId: @ 0x080D6480
 	thumb_func_end GetPocketByItemId
 
 	thumb_func_start ClearItemSlots
-ClearItemSlots: @ 0x080D6494
+ClearItemSlots:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x18
@@ -911,7 +911,7 @@ _080D64BE:
 	thumb_func_end ClearItemSlots
 
 	thumb_func_start FindFreePCItemSlot
-FindFreePCItemSlot: @ 0x080D64C4
+FindFreePCItemSlot:
 	push {lr}
 	movs r1, #0
 	ldr r0, _080D64E4
@@ -930,7 +930,7 @@ _080D64D0:
 	adds r0, r1, #0
 	b _080D64F8
 	.align 2, 0
-_080D64E4: .4byte 0x03005AEC
+_080D64E4: .4byte gSaveBlock1Ptr
 _080D64E8:
 	adds r0, r1, #1
 	lsls r0, r0, #0x18
@@ -946,7 +946,7 @@ _080D64F8:
 	thumb_func_end FindFreePCItemSlot
 
 	thumb_func_start CountUsedPCItemSlots
-CountUsedPCItemSlots: @ 0x080D64FC
+CountUsedPCItemSlots:
 	push {r4, lr}
 	movs r2, #0
 	movs r1, #0
@@ -975,11 +975,11 @@ _080D651C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6530: .4byte 0x03005AEC
+_080D6530: .4byte gSaveBlock1Ptr
 	thumb_func_end CountUsedPCItemSlots
 
 	thumb_func_start CheckPCHasItem
-CheckPCHasItem: @ 0x080D6534
+CheckPCHasItem:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -1008,7 +1008,7 @@ _080D6540:
 	movs r0, #1
 	b _080D6580
 	.align 2, 0
-_080D656C: .4byte 0x03005AEC
+_080D656C: .4byte gSaveBlock1Ptr
 _080D6570: .4byte 0x0000049A
 _080D6574:
 	adds r0, r4, #1
@@ -1025,7 +1025,7 @@ _080D6580:
 	thumb_func_end CheckPCHasItem
 
 	thumb_func_start AddPCItem
-AddPCItem: @ 0x080D6588
+AddPCItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1091,7 +1091,7 @@ _080D65E8:
 	movs r0, #0
 	b _080D6652
 	.align 2, 0
-_080D6610: .4byte 0x03005AEC
+_080D6610: .4byte gSaveBlock1Ptr
 _080D6614: .4byte 0x000003E7
 _080D6618: .4byte 0x0000FC19
 _080D661C:
@@ -1127,11 +1127,11 @@ _080D6652:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D665C: .4byte 0x03005AEC
+_080D665C: .4byte gSaveBlock1Ptr
 	thumb_func_end AddPCItem
 
 	thumb_func_start RemovePCItem
-RemovePCItem: @ 0x080D6660
+RemovePCItem:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x10
@@ -1158,12 +1158,12 @@ _080D668E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D6694: .4byte 0x03005AEC
+_080D6694: .4byte gSaveBlock1Ptr
 _080D6698: .4byte 0x0000049A
 	thumb_func_end RemovePCItem
 
 	thumb_func_start CompactPCItems
-CompactPCItems: @ 0x080D669C
+CompactPCItems:
 	push {r4, r5, r6, r7, lr}
 	movs r2, #0
 _080D66A0:
@@ -1211,11 +1211,11 @@ _080D66E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D66F0: .4byte 0x03005AEC
+_080D66F0: .4byte gSaveBlock1Ptr
 	thumb_func_end CompactPCItems
 
 	thumb_func_start SwapRegisteredBike
-SwapRegisteredBike: @ 0x080D66F4
+SwapRegisteredBike:
 	push {lr}
 	ldr r0, _080D6710
 	ldr r0, [r0]
@@ -1231,7 +1231,7 @@ SwapRegisteredBike: @ 0x080D66F4
 	beq _080D6724
 	b _080D6726
 	.align 2, 0
-_080D6710: .4byte 0x03005AEC
+_080D6710: .4byte gSaveBlock1Ptr
 _080D6714: .4byte 0x496
 _080D6718: .4byte 0x103
 _080D671C:
@@ -1248,7 +1248,7 @@ _080D6726:
 	thumb_func_end SwapRegisteredBike
 
 	thumb_func_start BagGetItemIdByPocketPosition
-BagGetItemIdByPocketPosition: @ 0x080D672C
+BagGetItemIdByPocketPosition:
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x10
 	ldr r2, _080D6744
@@ -1265,7 +1265,7 @@ _080D6744: .4byte gBagPockets
 	thumb_func_end BagGetItemIdByPocketPosition
 
 	thumb_func_start BagGetQuantityByPocketPosition
-BagGetQuantityByPocketPosition: @ 0x080D6748
+BagGetQuantityByPocketPosition:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x10
@@ -1287,7 +1287,7 @@ _080D676C: .4byte gBagPockets
 	thumb_func_end BagGetQuantityByPocketPosition
 
 	thumb_func_start SwapItemSlots
-SwapItemSlots: @ 0x080D6770
+SwapItemSlots:
 	ldr r3, [r0]
 	ldr r2, [r1]
 	str r2, [r0]
@@ -1297,7 +1297,7 @@ SwapItemSlots: @ 0x080D6770
 	thumb_func_end SwapItemSlots
 
 	thumb_func_start CompactItemsInBagPocket
-CompactItemsInBagPocket: @ 0x080D677C
+CompactItemsInBagPocket:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r3, #0
@@ -1344,7 +1344,7 @@ _080D67BE:
 	thumb_func_end CompactItemsInBagPocket
 
 	thumb_func_start SortBerriesOrTMHMs
-SortBerriesOrTMHMs: @ 0x080D67CC
+SortBerriesOrTMHMs:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1411,7 +1411,7 @@ _080D6832:
 	thumb_func_end SortBerriesOrTMHMs
 
 	thumb_func_start MoveItemSlotInList
-MoveItemSlotInList: @ 0x080D6844
+MoveItemSlotInList:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r3, r2, #0
@@ -1472,7 +1472,7 @@ _080D68A4:
 	thumb_func_end MoveItemSlotInList
 
 	thumb_func_start ClearBag
-ClearBag: @ 0x080D68AC
+ClearBag:
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r5, _080D68D0
@@ -1495,7 +1495,7 @@ _080D68D0: .4byte gBagPockets
 	thumb_func_end ClearBag
 
 	thumb_func_start CountTotalItemQuantityInBag
-CountTotalItemQuantityInBag: @ 0x080D68D4
+CountTotalItemQuantityInBag:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -1539,7 +1539,7 @@ _080D6920: .4byte gBagPockets - 0x8
 	thumb_func_end CountTotalItemQuantityInBag
 
 	thumb_func_start CheckPyramidBagHasItem
-CheckPyramidBagHasItem: @ 0x080D6924
+CheckPyramidBagHasItem:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -1585,7 +1585,7 @@ _080D6974:
 	movs r0, #1
 	b _080D6994
 	.align 2, 0
-_080D6978: .4byte 0x03005AF0
+_080D6978: .4byte gSaveBlock2Ptr
 _080D697C: .4byte 0x00000CA9
 _080D6980: .4byte 0x00000E2C
 _080D6984: .4byte 0x00000E54
@@ -1604,7 +1604,7 @@ _080D6994:
 	thumb_func_end CheckPyramidBagHasItem
 
 	thumb_func_start CheckPyramidBagHasSpace
-CheckPyramidBagHasSpace: @ 0x080D699C
+CheckPyramidBagHasSpace:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -1654,7 +1654,7 @@ _080D69F2:
 	movs r0, #1
 	b _080D6A14
 	.align 2, 0
-_080D69F8: .4byte 0x03005AF0
+_080D69F8: .4byte gSaveBlock2Ptr
 _080D69FC: .4byte 0x00000CA9
 _080D6A00: .4byte 0x00000E2C
 _080D6A04: .4byte 0x00000E54
@@ -1673,7 +1673,7 @@ _080D6A14:
 	thumb_func_end CheckPyramidBagHasSpace
 
 	thumb_func_start AddPyramidBagItem
-AddPyramidBagItem: @ 0x080D6A1C
+AddPyramidBagItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1743,7 +1743,7 @@ _080D6A7E:
 	strb r0, [r1]
 	b _080D6ABE
 	.align 2, 0
-_080D6AAC: .4byte 0x03005AF0
+_080D6AAC: .4byte gSaveBlock2Ptr
 _080D6AB0: .4byte 0x00000CA9
 _080D6AB4: .4byte 0x00000E2C
 _080D6AB8: .4byte 0x00000E54
@@ -1825,7 +1825,7 @@ _080D6B3E:
 	thumb_func_end AddPyramidBagItem
 
 	thumb_func_start RemovePyramidBagItem
-RemovePyramidBagItem: @ 0x080D6B4C
+RemovePyramidBagItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1881,7 +1881,7 @@ RemovePyramidBagItem: @ 0x080D6B4C
 	strh r0, [r3]
 	b _080D6C64
 	.align 2, 0
-_080D6BB8: .4byte 0x03005AF0
+_080D6BB8: .4byte gSaveBlock2Ptr
 _080D6BBC: .4byte 0x00000CA9
 _080D6BC0: .4byte 0x00000E2C
 _080D6BC4: .4byte 0x00000E54
@@ -1971,7 +1971,7 @@ _080D6C66:
 	thumb_func_end RemovePyramidBagItem
 
 	thumb_func_start SanitizeItemId
-SanitizeItemId: @ 0x080D6C74
+SanitizeItemId:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -1989,7 +1989,7 @@ _080D6C88:
 	thumb_func_end SanitizeItemId
 
 	thumb_func_start ItemId_GetName
-ItemId_GetName: @ 0x080D6C8C
+ItemId_GetName:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2009,7 +2009,7 @@ _080D6CAC: .4byte gItemsInfo
 	thumb_func_end ItemId_GetName
 
 	thumb_func_start ItemId_GetId
-ItemId_GetId: @ 0x080D6CB0
+ItemId_GetId:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2030,7 +2030,7 @@ _080D6CD0: .4byte gItemsInfo
 	thumb_func_end ItemId_GetId
 
 	thumb_func_start ItemId_GetPrice
-ItemId_GetPrice: @ 0x080D6CD4
+ItemId_GetPrice:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2051,7 +2051,7 @@ _080D6CF4: .4byte gItemsInfo
 	thumb_func_end ItemId_GetPrice
 
 	thumb_func_start ItemId_GetHoldEffect
-ItemId_GetHoldEffect: @ 0x080D6CF8
+ItemId_GetHoldEffect:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2072,7 +2072,7 @@ _080D6D18: .4byte gItemsInfo
 	thumb_func_end ItemId_GetHoldEffect
 
 	thumb_func_start ItemId_GetHoldEffectParam
-ItemId_GetHoldEffectParam: @ 0x080D6D1C
+ItemId_GetHoldEffectParam:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2093,7 +2093,7 @@ _080D6D3C: .4byte gItemsInfo
 	thumb_func_end ItemId_GetHoldEffectParam
 
 	thumb_func_start ItemId_GetDescription
-ItemId_GetDescription: @ 0x080D6D40
+ItemId_GetDescription:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2115,7 +2115,7 @@ _080D6D64: .4byte gItemsInfo
 	thumb_func_end ItemId_GetDescription
 
 	thumb_func_start ItemId_GetImportance
-ItemId_GetImportance: @ 0x080D6D68
+ItemId_GetImportance:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2136,7 +2136,7 @@ _080D6D88: .4byte gItemsInfo
 	thumb_func_end ItemId_GetImportance
 
 	thumb_func_start ItemId_GetUnknownValue
-ItemId_GetUnknownValue: @ 0x080D6D8C
+ItemId_GetUnknownValue:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2157,7 +2157,7 @@ _080D6DAC: .4byte gItemsInfo
 	thumb_func_end ItemId_GetUnknownValue
 
 	thumb_func_start ItemId_GetPocket
-ItemId_GetPocket: @ 0x080D6DB0
+ItemId_GetPocket:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2178,7 +2178,7 @@ _080D6DD0: .4byte gItemsInfo
 	thumb_func_end ItemId_GetPocket
 
 	thumb_func_start ItemId_GetType
-ItemId_GetType: @ 0x080D6DD4
+ItemId_GetType:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2199,7 +2199,7 @@ _080D6DF4: .4byte gItemsInfo
 	thumb_func_end ItemId_GetType
 
 	thumb_func_start ItemId_GetFieldFunc
-ItemId_GetFieldFunc: @ 0x080D6DF8
+ItemId_GetFieldFunc:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2221,7 +2221,7 @@ _080D6E1C: .4byte gItemsInfo
 	thumb_func_end ItemId_GetFieldFunc
 
 	thumb_func_start ItemId_GetBattleUsage
-ItemId_GetBattleUsage: @ 0x080D6E20
+ItemId_GetBattleUsage:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2242,7 +2242,7 @@ _080D6E40: .4byte gItemsInfo
 	thumb_func_end ItemId_GetBattleUsage
 
 	thumb_func_start ItemId_GetBattleFunc
-ItemId_GetBattleFunc: @ 0x080D6E44
+ItemId_GetBattleFunc:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2264,7 +2264,7 @@ _080D6E68: .4byte gItemsInfo
 	thumb_func_end ItemId_GetBattleFunc
 
 	thumb_func_start ItemId_GetSecondaryId
-ItemId_GetSecondaryId: @ 0x080D6E6C
+ItemId_GetSecondaryId:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10

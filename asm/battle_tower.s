@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CallBattleTowerFunc
-CallBattleTowerFunc: @ 0x08161E88
+CallBattleTowerFunc:
 	push {lr}
 	ldr r1, _08161EA0
 	ldr r0, _08161EA4
@@ -21,7 +21,7 @@ _08161EA4: .4byte gSpecialVar_0x8004
 	thumb_func_end CallBattleTowerFunc
 
 	thumb_func_start InitTowerChallenge
-InitTowerChallenge: @ 0x08161EA8
+InitTowerChallenge:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _08161F48
 	ldr r0, [r4]
@@ -99,18 +99,18 @@ _08161F22:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08161F48: .4byte 0x03005AF0
+_08161F48: .4byte gSaveBlock2Ptr
 _08161F4C: .4byte 0x00000CA9
 _08161F50: .4byte 0x000040CE
 _08161F54: .4byte 0x00000CA8
 _08161F58: .4byte 0x00000CDC
 _08161F5C: .4byte sWinStreakFlags
-_08161F60: .4byte 0x03005AEC
+_08161F60: .4byte gSaveBlock1Ptr
 _08161F64: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitTowerChallenge
 
 	thumb_func_start GetTowerData
-GetTowerData: @ 0x08161F68
+GetTowerData:
 	push {r4, r5, r6, lr}
 	ldr r5, _08161F98
 	ldr r0, [r5]
@@ -135,7 +135,7 @@ GetTowerData: @ 0x08161F68
 	beq _08161FEC
 	b _08161FFC
 	.align 2, 0
-_08161F98: .4byte 0x03005AF0
+_08161F98: .4byte gSaveBlock2Ptr
 _08161F9C: .4byte 0x00000CA9
 _08161FA0: .4byte 0x000040CE
 _08161FA4: .4byte gSpecialVar_0x8005
@@ -214,7 +214,7 @@ SetTowerData:
 	beq _081620B8
 	b _081620C8
 	.align 2, 0
-_08162038: .4byte 0x03005AF0
+_08162038: .4byte gSaveBlock2Ptr
 _0816203C: .4byte 0x00000CA9
 _08162040: .4byte 0x000040CE
 _08162044: .4byte gSpecialVar_0x8005
@@ -290,7 +290,7 @@ _081620D0: .4byte 0x00000D07
 	thumb_func_end SetTowerData
 
 	thumb_func_start SetTowerBattleWon
-SetTowerBattleWon: @ 0x081620D4
+SetTowerBattleWon:
 	push {r4, r5, lr}
 	ldr r0, _08162124
 	ldrh r1, [r0]
@@ -332,7 +332,7 @@ _08162102:
 	bx r0
 	.align 2, 0
 _08162124: .4byte gTrainerBattleOpponent_A
-_08162128: .4byte 0x03005AF0
+_08162128: .4byte gSaveBlock2Ptr
 _0816212C: .4byte 0x00000BEC
 _08162130: .4byte 0x00000D04
 _08162134: .4byte 0x0000270E
@@ -534,7 +534,7 @@ _081622B0:
 	movs r0, #0
 	b _081622EE
 	.align 2, 0
-_081622B4: .4byte 0x03005AF0
+_081622B4: .4byte gSaveBlock2Ptr
 _081622B8: .4byte 0x00000CA9
 _081622BC: .4byte 0x000040CE
 _081622C0: .4byte 0x000040CF
@@ -582,7 +582,7 @@ ChooseNextBattleTowerTrainer:
 	bl SetNextBattleTentOpponent
 	b _08162444
 	.align 2, 0
-_08162320: .4byte 0x03005AF0
+_08162320: .4byte gSaveBlock2Ptr
 _08162324: .4byte 0x00000CA9
 _08162328:
 	ldr r0, _08162388
@@ -723,12 +723,12 @@ _08162444:
 	.align 2, 0
 _0816244C: .4byte 0x00000CB2
 _08162450: .4byte 0x00000CB4
-_08162454: .4byte 0x03005AF0
+_08162454: .4byte gSaveBlock2Ptr
 _08162458: .4byte gTrainerBattleOpponent_A
 	thumb_func_end ChooseNextBattleTowerTrainer
 
 	thumb_func_start GetRandomScaledFrontierTrainerId
-GetRandomScaledFrontierTrainerId: @ 0x0816245C
+GetRandomScaledFrontierTrainerId:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -786,7 +786,7 @@ _081624C4: .4byte sFrontierTrainerIdRanges
 	thumb_func_end GetRandomScaledFrontierTrainerId
 
 	thumb_func_start GetRandomScaledFrontierTrainerIdRange
-GetRandomScaledFrontierTrainerIdRange: @ 0x081624C8
+GetRandomScaledFrontierTrainerIdRange:
 	push {r4, lr}
 	adds r4, r2, #0
 	lsls r0, r0, #0x18
@@ -857,7 +857,7 @@ SetBattleFacilityTrainerGfxId:
 	ldr r1, _0816254C
 	b _0816258E
 	.align 2, 0
-_08162548: .4byte 0x03005AF0
+_08162548: .4byte gSaveBlock2Ptr
 _0816254C: .4byte 0x00000BED
 _08162550:
 	ldr r0, _0816255C
@@ -897,7 +897,7 @@ _0816258E:
 	b _081625C8
 	.align 2, 0
 _08162594: .4byte 0x0000018F
-_08162598: .4byte 0x03005AF0
+_08162598: .4byte gSaveBlock2Ptr
 _0816259C: .4byte 0xFFFFFED4
 _081625A0: .4byte 0x739
 _081625A4:
@@ -948,7 +948,7 @@ _081625E0:
 	b _0816265C
 	.align 2, 0
 _081625F8: .4byte gApprentices
-_081625FC: .4byte 0x03005AF0
+_081625FC: .4byte gSaveBlock2Ptr
 _08162600: .4byte 0xFFFFFE70
 _08162604: .4byte gTowerMaleFacilityClasses
 _08162608: .4byte gTowerMaleTrainerGfxIds
@@ -1031,7 +1031,7 @@ _0816269C: .4byte 0x0000401E
 	thumb_func_end SetBattleFacilityTrainerGfxId
 
 	thumb_func_start SetEReaderTrainerGfxId
-SetEReaderTrainerGfxId: @ 0x081626A0
+SetEReaderTrainerGfxId:
 	push {lr}
 	movs r0, #0xfa
 	lsls r0, r0, #1
@@ -1042,7 +1042,7 @@ SetEReaderTrainerGfxId: @ 0x081626A0
 	thumb_func_end SetEReaderTrainerGfxId
 
 	thumb_func_start GetBattleFacilityTrainerGfxId
-GetBattleFacilityTrainerGfxId: @ 0x081626B0
+GetBattleFacilityTrainerGfxId:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -1057,7 +1057,7 @@ GetBattleFacilityTrainerGfxId: @ 0x081626B0
 	ldr r1, _081626D0
 	b _08162702
 	.align 2, 0
-_081626CC: .4byte 0x03005AF0
+_081626CC: .4byte gSaveBlock2Ptr
 _081626D0: .4byte 0x00000BED
 _081626D4:
 	ldr r0, _081626E4
@@ -1089,7 +1089,7 @@ _08162702:
 	b _0816273C
 	.align 2, 0
 _08162708: .4byte 0x0000018F
-_0816270C: .4byte 0x03005AF0
+_0816270C: .4byte gSaveBlock2Ptr
 _08162710: .4byte 0xFFFFFED4
 _08162714: .4byte 0x739
 _08162718:
@@ -1132,7 +1132,7 @@ _08162754:
 	b _08162796
 	.align 2, 0
 _0816275C: .4byte gApprentices
-_08162760: .4byte 0x03005AF0
+_08162760: .4byte gSaveBlock2Ptr
 _08162764: .4byte 0xFFFFFE70
 _08162768: .4byte gTowerMaleFacilityClasses
 _0816276C: .4byte gTowerMaleTrainerGfxIds
@@ -1171,7 +1171,7 @@ _081627A0: .4byte gTowerFemaleTrainerGfxIds
 	thumb_func_end GetBattleFacilityTrainerGfxId
 
 	thumb_func_start PutNewBattleTowerRecord
-PutNewBattleTowerRecord: @ 0x081627A4
+PutNewBattleTowerRecord:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1243,7 +1243,7 @@ _08162820:
 	movs r6, #7
 	b _08162848
 	.align 2, 0
-_08162828: .4byte 0x03005AF0
+_08162828: .4byte gSaveBlock2Ptr
 _0816282C: .4byte 0x744
 _08162830: .4byte 0x0000073C
 _08162834:
@@ -1282,7 +1282,7 @@ _0816285E:
 	adds r0, r0, r4
 	b _081628B6
 	.align 2, 0
-_08162874: .4byte 0x03005AF0
+_08162874: .4byte gSaveBlock2Ptr
 _08162878:
 	movs r5, #0
 	ldr r7, _081628C0
@@ -1323,7 +1323,7 @@ _081628B6:
 	bl memcpy
 	b _0816298E
 	.align 2, 0
-_081628C0: .4byte 0x03005AF0
+_081628C0: .4byte gSaveBlock2Ptr
 _081628C4: .4byte 0x0000073A
 _081628C8:
 	mov r2, sp
@@ -1372,7 +1372,7 @@ _08162902:
 	strh r5, [r0]
 	b _08162932
 	.align 2, 0
-_08162920: .4byte 0x03005AF0
+_08162920: .4byte gSaveBlock2Ptr
 _08162924: .4byte 0x0000073A
 _08162928:
 	cmp r1, r0
@@ -1435,11 +1435,11 @@ _0816298E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081629A0: .4byte 0x03005AF0
+_081629A0: .4byte gSaveBlock2Ptr
 	thumb_func_end PutNewBattleTowerRecord
 
 	thumb_func_start GetFrontierTrainerFrontSpriteId
-GetFrontierTrainerFrontSpriteId: @ 0x081629A4
+GetFrontierTrainerFrontSpriteId:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -1459,7 +1459,7 @@ GetFrontierTrainerFrontSpriteId: @ 0x081629A4
 	b _08162ACC
 	.align 2, 0
 _081629C8: .4byte gFacilityClassToPicIndex
-_081629CC: .4byte 0x03005AF0
+_081629CC: .4byte gSaveBlock2Ptr
 _081629D0: .4byte 0x00000BED
 _081629D4:
 	ldr r0, _081629E4
@@ -1525,7 +1525,7 @@ _08162A3C:
 	b _08162ACC
 	.align 2, 0
 _08162A58: .4byte gFacilityClassToPicIndex
-_08162A5C: .4byte 0x03005AF0
+_08162A5C: .4byte gSaveBlock2Ptr
 _08162A60: .4byte 0xFFFFFED4
 _08162A64: .4byte 0x739
 _08162A68:
@@ -1561,7 +1561,7 @@ _08162A68:
 _08162AA0: .4byte gBattleTypeFlags
 _08162AA4: .4byte gFacilityClassToPicIndex
 _08162AA8: .4byte gApprentices
-_08162AAC: .4byte 0x03005AF0
+_08162AAC: .4byte gSaveBlock2Ptr
 _08162AB0: .4byte 0xFFFFFE70
 _08162AB4:
 	ldr r5, _08162AD4
@@ -1587,7 +1587,7 @@ _08162AD8: .4byte gApprentices
 	thumb_func_end GetFrontierTrainerFrontSpriteId
 
 	thumb_func_start GetFrontierOpponentClass
-GetFrontierOpponentClass: @ 0x08162ADC
+GetFrontierOpponentClass:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -1606,7 +1606,7 @@ GetFrontierOpponentClass: @ 0x08162ADC
 	b _08162B2A
 	.align 2, 0
 _08162B00: .4byte gFacilityClassToTrainerClass
-_08162B04: .4byte 0x03005AF0
+_08162B04: .4byte gSaveBlock2Ptr
 _08162B08: .4byte 0x00000BED
 _08162B0C:
 	ldr r0, _08162B1C
@@ -1689,7 +1689,7 @@ _08162B94:
 	b _08162C22
 	.align 2, 0
 _08162BB0: .4byte gFacilityClassToTrainerClass
-_08162BB4: .4byte 0x03005AF0
+_08162BB4: .4byte gSaveBlock2Ptr
 _08162BB8: .4byte 0xFFFFFED4
 _08162BBC: .4byte 0x739
 _08162BC0:
@@ -1746,12 +1746,12 @@ _08162C22:
 	.align 2, 0
 _08162C28: .4byte gFacilityClassToTrainerClass
 _08162C2C: .4byte gApprentices
-_08162C30: .4byte 0x03005AF0
+_08162C30: .4byte gSaveBlock2Ptr
 _08162C34: .4byte 0xFFFFFE70
 	thumb_func_end GetFrontierOpponentClass
 
 	thumb_func_start GetFrontierTrainerFacilityClass
-GetFrontierTrainerFacilityClass: @ 0x08162C38
+GetFrontierTrainerFacilityClass:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -1766,7 +1766,7 @@ GetFrontierTrainerFacilityClass: @ 0x08162C38
 	ldr r1, _08162C58
 	b _08162CAC
 	.align 2, 0
-_08162C54: .4byte 0x03005AF0
+_08162C54: .4byte gSaveBlock2Ptr
 _08162C58: .4byte 0x00000BED
 _08162C5C:
 	ldr r0, _08162C6C
@@ -1812,7 +1812,7 @@ _08162CAC:
 	ldrb r0, [r0]
 	b _08162D10
 	.align 2, 0
-_08162CB4: .4byte 0x03005AF0
+_08162CB4: .4byte gSaveBlock2Ptr
 _08162CB8: .4byte 0xFFFFFED4
 _08162CBC: .4byte 0x739
 _08162CC0:
@@ -1861,12 +1861,12 @@ _08162D10:
 	bx r1
 	.align 2, 0
 _08162D18: .4byte gApprentices
-_08162D1C: .4byte 0x03005AF0
+_08162D1C: .4byte gSaveBlock2Ptr
 _08162D20: .4byte 0xFFFFFE70
 	thumb_func_end GetFrontierTrainerFacilityClass
 
 	thumb_func_start GetFrontierTrainerName
-GetFrontierTrainerName: @ 0x08162D24
+GetFrontierTrainerName:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x10
@@ -1892,7 +1892,7 @@ _08162D44:
 	ble _08162D44
 	b _08162E76
 	.align 2, 0
-_08162D54: .4byte 0x03005AF0
+_08162D54: .4byte gSaveBlock2Ptr
 _08162D58:
 	ldr r0, _08162D68
 	cmp r5, r0
@@ -1978,7 +1978,7 @@ _08162DEE:
 	ble _08162DEE
 	b _08162E76
 	.align 2, 0
-_08162E00: .4byte 0x03005AF0
+_08162E00: .4byte gSaveBlock2Ptr
 _08162E04: .4byte 0xFFFFFED4
 _08162E08: .4byte 0x0000073C
 _08162E0C:
@@ -2046,12 +2046,12 @@ _08162E7C:
 	bx r0
 	.align 2, 0
 _08162E84: .4byte gApprentices
-_08162E88: .4byte 0x03005AF0
+_08162E88: .4byte gSaveBlock2Ptr
 _08162E8C: .4byte 0xFFFFFE70
 	thumb_func_end GetFrontierTrainerName
 
 	thumb_func_start IsFrontierTrainerFemale
-IsFrontierTrainerFemale: @ 0x08162E90
+IsFrontierTrainerFemale:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -2066,7 +2066,7 @@ IsFrontierTrainerFemale: @ 0x08162E90
 	ldr r1, _08162EB0
 	b _08162EF6
 	.align 2, 0
-_08162EAC: .4byte 0x03005AF0
+_08162EAC: .4byte gSaveBlock2Ptr
 _08162EB0: .4byte 0x00000BED
 _08162EB4:
 	ldr r0, _08162EC4
@@ -2108,7 +2108,7 @@ _08162EF6:
 	b _08162F30
 	.align 2, 0
 _08162EFC: .4byte 0x0000018F
-_08162F00: .4byte 0x03005AF0
+_08162F00: .4byte gSaveBlock2Ptr
 _08162F04: .4byte 0xFFFFFED4
 _08162F08: .4byte 0x739
 _08162F0C:
@@ -2151,7 +2151,7 @@ _08162F48:
 	b _08162F62
 	.align 2, 0
 _08162F50: .4byte gApprentices
-_08162F54: .4byte 0x03005AF0
+_08162F54: .4byte gSaveBlock2Ptr
 _08162F58: .4byte 0xFFFFFE70
 _08162F5C: .4byte gTowerFemaleFacilityClasses
 _08162F60:
@@ -2163,7 +2163,7 @@ _08162F62:
 	thumb_func_end IsFrontierTrainerFemale
 
 	thumb_func_start FillFrontierTrainerParty
-FillFrontierTrainerParty: @ 0x08162F68
+FillFrontierTrainerParty:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2182,7 +2182,7 @@ _08162F88: .4byte gTrainerBattleOpponent_A
 	thumb_func_end FillFrontierTrainerParty
 
 	thumb_func_start FillFrontierTrainersParties
-FillFrontierTrainersParties: @ 0x08162F8C
+FillFrontierTrainersParties:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2207,7 +2207,7 @@ _08162FBC: .4byte gTrainerBattleOpponent_B
 	thumb_func_end FillFrontierTrainersParties
 
 	thumb_func_start FillTentTrainerParty
-FillTentTrainerParty: @ 0x08162FC0
+FillTentTrainerParty:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2226,7 +2226,7 @@ _08162FE0: .4byte gTrainerBattleOpponent_A
 	thumb_func_end FillTentTrainerParty
 
 	thumb_func_start FillTrainerParty
-FillTrainerParty: @ 0x08162FE4
+FillTrainerParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2314,7 +2314,7 @@ _0816306C:
 	blt _0816306C
 	b _08163346
 	.align 2, 0
-_08163098: .4byte 0x03005AF0
+_08163098: .4byte gSaveBlock2Ptr
 _0816309C: .4byte gEnemyParty
 _081630A0:
 	ldr r0, _081630AC
@@ -2387,7 +2387,7 @@ _08163110:
 _08163120: .4byte 0x0000018F
 _08163124: .4byte 0xFFFFFED4
 _08163128: .4byte 0xFFFEF2A8
-_0816312C: .4byte 0x03005AF0
+_0816312C: .4byte gSaveBlock2Ptr
 _08163130: .4byte 0x0000076C
 _08163134: .4byte gEnemyParty
 _08163138:
@@ -2423,7 +2423,7 @@ _08163150:
 	blt _08163150
 	b _08163346
 	.align 2, 0
-_08163174: .4byte 0x03005AF0
+_08163174: .4byte gSaveBlock2Ptr
 _08163178: .4byte 0xFFFF969C
 _0816317C: .4byte gEnemyParty
 _08163180:
@@ -2783,7 +2783,7 @@ _081633F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08163438: .4byte 0x03005AF0
+_08163438: .4byte gSaveBlock2Ptr
 _0816343C: .4byte 0x00000CA9
 _08163440: .4byte gEnemyParty
 	thumb_func_end Unused_CreateApprenticeMons
@@ -2847,7 +2847,7 @@ _081634AC: .4byte 0x351
 	thumb_func_end RandomizeFacilityTrainerMonSet
 
 	thumb_func_start FillFactoryTrainerParty
-FillFactoryTrainerParty: @ 0x081634B0
+FillFactoryTrainerParty:
 	push {lr}
 	bl ZeroEnemyPartyMons
 	ldr r0, _081634D4
@@ -2865,7 +2865,7 @@ FillFactoryTrainerParty: @ 0x081634B0
 	bl FillFactoryFrontierTrainerParty
 	b _081634EA
 	.align 2, 0
-_081634D4: .4byte 0x03005AF0
+_081634D4: .4byte gSaveBlock2Ptr
 _081634D8: .4byte 0x00000CA9
 _081634DC: .4byte gTrainerBattleOpponent_A
 _081634E0:
@@ -2881,7 +2881,7 @@ _081634F0: .4byte gTrainerBattleOpponent_A
 	thumb_func_end FillFactoryTrainerParty
 
 	thumb_func_start FillFactoryFrontierTrainerParty
-FillFactoryFrontierTrainerParty: @ 0x081634F4
+FillFactoryFrontierTrainerParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2925,7 +2925,7 @@ FillFactoryFrontierTrainerParty: @ 0x081634F4
 	b _081635C6
 	.align 2, 0
 _0816354C: .4byte 0x0000012B
-_08163550: .4byte 0x03005AF0
+_08163550: .4byte gSaveBlock2Ptr
 _08163554: .4byte 0x000040CE
 _08163558: .4byte 0x00000CB2
 _0816355C:
@@ -2971,7 +2971,7 @@ _0816357E:
 	blt _0816357E
 	b _08163696
 	.align 2, 0
-_081635AC: .4byte 0x03005AF0
+_081635AC: .4byte gSaveBlock2Ptr
 _081635B0: .4byte gEnemyParty
 _081635B4:
 	ldr r0, _081635C0
@@ -3095,15 +3095,15 @@ _08163696:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081636A8: .4byte 0x03005AF0
-_081636AC: .4byte 0x03005FD8
+_081636A8: .4byte gSaveBlock2Ptr
+_081636AC: .4byte sSaveAndFrontendWork13
 _081636B0: .4byte gEnemyParty
 _081636B4: .4byte gFacilityTrainerMons
 _081636B8: .4byte gBattleFrontierHeldItems
 	thumb_func_end FillFactoryFrontierTrainerParty
 
 	thumb_func_start FillFactoryTentTrainerParty
-FillFactoryTentTrainerParty: @ 0x081636BC
+FillFactoryTentTrainerParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3229,15 +3229,15 @@ _08163766:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081637B8: .4byte 0x03005AF0
-_081637BC: .4byte 0x03005FD8
+_081637B8: .4byte gSaveBlock2Ptr
+_081637BC: .4byte sSaveAndFrontendWork13
 _081637C0: .4byte gEnemyParty
 _081637C4: .4byte gFacilityTrainerMons
 _081637C8: .4byte gBattleFrontierHeldItems
 	thumb_func_end FillFactoryTentTrainerParty
 
 	thumb_func_start FrontierSpeechToString
-FrontierSpeechToString: @ 0x081637CC
+FrontierSpeechToString:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #3
@@ -3299,7 +3299,7 @@ _08163838: .4byte gStringVar4
 	thumb_func_end FrontierSpeechToString
 
 	thumb_func_start GetOpponentIntroSpeech
-GetOpponentIntroSpeech: @ 0x0816383C
+GetOpponentIntroSpeech:
 	push {lr}
 	bl SetFacilityPtrsGetLevel
 	ldr r0, _08163850
@@ -3325,7 +3325,7 @@ _0816385A:
 	b _081638AE
 	.align 2, 0
 _0816386C: .4byte gTrainerBattleOpponent_A
-_08163870: .4byte 0x03005AF0
+_08163870: .4byte gSaveBlock2Ptr
 _08163874: .4byte 0x00000BFC
 _08163878:
 	ldr r0, _08163894
@@ -3359,7 +3359,7 @@ _081638AE:
 	b _081638D0
 	.align 2, 0
 _081638B8: .4byte 0x0000018F
-_081638BC: .4byte 0x03005AF0
+_081638BC: .4byte gSaveBlock2Ptr
 _081638C0: .4byte 0xFFFEF2B8
 _081638C4:
 	adds r0, r3, #0
@@ -3373,7 +3373,7 @@ _081638D0:
 	thumb_func_end GetOpponentIntroSpeech
 
 	thumb_func_start HandleSpecialTrainerBattleEnd
-HandleSpecialTrainerBattleEnd: @ 0x081638D4
+HandleSpecialTrainerBattleEnd:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	bl RecordedBattle_SaveBattleOutcome
@@ -3420,7 +3420,7 @@ _081638F4: .4byte .LHandleSpecialTrainerBattleEnd_JumpTable
 	bl UpdateGymLeaderRematch
 	b .LHandleSpecialTrainerBattleEnd_Case8
 	.align 2, 0
-_08163948: .4byte 0x03005AF0
+_08163948: .4byte gSaveBlock2Ptr
 _0816394C: .4byte 0x00000EBC
 _08163950: .4byte 0x00FFFFFE
 _08163954:
@@ -3456,7 +3456,7 @@ _08163964:
 	ble _08163964
 	b .LHandleSpecialTrainerBattleEnd_Case8
 	.align 2, 0
-_08163994: .4byte 0x03005AEC
+_08163994: .4byte gSaveBlock1Ptr
 _08163998: .4byte gPlayerParty
 .LHandleSpecialTrainerBattleEnd_Case2:
 	bl CopyEReaderTrainerFarewellMessage
@@ -3472,7 +3472,7 @@ _081639B0: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end HandleSpecialTrainerBattleEnd
 
 	thumb_func_start Task_StartBattleAfterTransition
-Task_StartBattleAfterTransition: @ 0x081639B4
+Task_StartBattleAfterTransition:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3499,7 +3499,7 @@ _081639E8: .4byte CB2_InitBattle
 	thumb_func_end Task_StartBattleAfterTransition
 
 	thumb_func_start DoSpecialTrainerBattle
-DoSpecialTrainerBattle: @ 0x081639EC
+DoSpecialTrainerBattle:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r0, _08163A0C
@@ -3588,7 +3588,7 @@ _08163A8C:
 	b _08163ACE
 	.align 2, 0
 _08163AB0: .4byte gPartnerTrainerId
-_08163AB4: .4byte 0x03005AF0
+_08163AB4: .4byte gSaveBlock2Ptr
 _08163AB8: .4byte 0x00000CD6
 _08163ABC: .4byte 0x408041
 _08163AC0:
@@ -3641,7 +3641,7 @@ _08163AEC:
 	movs r0, #0xc
 	b _08163D38
 	.align 2, 0
-_08163B2C: .4byte 0x03005AEC
+_08163B2C: .4byte gSaveBlock1Ptr
 _08163B30: .4byte gPlayerParty
 _08163B34: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case2:
@@ -3679,7 +3679,7 @@ _08163B40:
 	movs r0, #0xd
 	b _08163D38
 	.align 2, 0
-_08163B80: .4byte 0x03005AF0
+_08163B80: .4byte gSaveBlock2Ptr
 _08163B84: .4byte gEnemyParty
 _08163B88: .4byte gBattleTypeFlags
 _08163B8C: .4byte 0x808
@@ -3751,7 +3751,7 @@ _08163C06:
 _08163C20: .4byte gBattleTypeFlags
 _08163C24: .4byte 0x20008
 _08163C28: .4byte 0x000040CE
-_08163C2C: .4byte 0x03005AF0
+_08163C2C: .4byte gSaveBlock2Ptr
 _08163C30: .4byte 0x00000CA9
 _08163C34:
 	movs r0, #3
@@ -3785,7 +3785,7 @@ _08163C4C: .4byte Task_StartBattleAfterTransition
 	.align 2, 0
 _08163C70: .4byte gBattleTypeFlags
 _08163C74: .4byte 0x40008
-_08163C78: .4byte 0x03005AF0
+_08163C78: .4byte gSaveBlock2Ptr
 _08163C7C: .4byte 0x00000CA9
 _08163C80:
 	movs r0, #3
@@ -3919,7 +3919,7 @@ _08163DB4: .4byte Task_StartBattleAfterTransition
 	thumb_func_end DoSpecialTrainerBattle
 
 	thumb_func_start SaveCurrentWinStreak
-SaveCurrentWinStreak: @ 0x08163DB8
+SaveCurrentWinStreak:
 	push {r4, r5, r6, lr}
 	ldr r6, _08163E00
 	ldr r0, [r6]
@@ -3955,13 +3955,13 @@ _08163DF8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08163E00: .4byte 0x03005AF0
+_08163E00: .4byte gSaveBlock2Ptr
 _08163E04: .4byte 0x00000CA9
 _08163E08: .4byte 0x000040CE
 	thumb_func_end SaveCurrentWinStreak
 
 	thumb_func_start SaveBattleTowerRecord
-SaveBattleTowerRecord: @ 0x08163E0C
+SaveBattleTowerRecord:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3997,7 +3997,7 @@ SaveBattleTowerRecord: @ 0x08163E0C
 	movs r1, #0x14
 	b _08163E7A
 	.align 2, 0
-_08163E54: .4byte 0x03005AF0
+_08163E54: .4byte gSaveBlock2Ptr
 _08163E58: .4byte 0x0000064C
 _08163E5C: .4byte 0x00000CA9
 _08163E60: .4byte 0x000040CE
@@ -4112,8 +4112,8 @@ _08163F1C:
 	bx r0
 	.align 2, 0
 _08163F44: .4byte gTowerMaleFacilityClasses
-_08163F48: .4byte 0x03005AF0
-_08163F4C: .4byte 0x03005AEC
+_08163F48: .4byte gSaveBlock2Ptr
+_08163F4C: .4byte gSaveBlock1Ptr
 _08163F50: .4byte 0x00002BBC
 _08163F54: .4byte 0x00002BD4
 _08163F58: .4byte 0x00000CAA
@@ -4123,7 +4123,7 @@ _08163F64: .4byte 0x0000064C
 	thumb_func_end SaveBattleTowerRecord
 
 	thumb_func_start SaveBattleTowerProgress
-SaveBattleTowerProgress: @ 0x08163F68
+SaveBattleTowerProgress:
 	push {r4, r5, lr}
 	ldr r5, _08163FE8
 	ldr r0, [r5]
@@ -4185,7 +4185,7 @@ _08163FB6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08163FE8: .4byte 0x03005AF0
+_08163FE8: .4byte gSaveBlock2Ptr
 _08163FEC: .4byte 0x00000CA9
 _08163FF0: .4byte 0x000040CE
 _08163FF4: .4byte gSpecialVar_0x8005
@@ -4282,13 +4282,13 @@ _08164078:
 	bx r0
 	.align 2, 0
 _081640A0: .4byte gPlayerParty
-_081640A4: .4byte 0x03005AF0
+_081640A4: .4byte gSaveBlock2Ptr
 _081640A8: .4byte 0xFFFFFE70
-_081640AC: .4byte 0x03005FD8
+_081640AC: .4byte sSaveAndFrontendWork13
 	thumb_func_end GetApprenticeMultiPartnerParty
 
 	thumb_func_start GetRecordMixFriendMultiPartnerParty
-GetRecordMixFriendMultiPartnerParty: @ 0x081640B0
+GetRecordMixFriendMultiPartnerParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4414,16 +4414,16 @@ _08164180:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081641B0: .4byte 0x03005AF0
+_081641B0: .4byte gSaveBlock2Ptr
 _081641B4: .4byte 0x00000CA9
 _081641B8: .4byte gPlayerParty
 _081641BC: .4byte 0xFFFFFED4
 _081641C0: .4byte 0x0000076C
-_081641C4: .4byte 0x03005FD8
+_081641C4: .4byte sSaveAndFrontendWork13
 	thumb_func_end GetRecordMixFriendMultiPartnerParty
 
 	thumb_func_start LoadMultiPartnerCandidatesData
-LoadMultiPartnerCandidatesData: @ 0x081641C8
+LoadMultiPartnerCandidatesData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4862,8 +4862,8 @@ _081644E0:
 	cmp r0, #0
 	b _08164560
 	.align 2, 0
-_08164530: .4byte 0x03005AEC
-_08164534: .4byte 0x03005AF0
+_08164530: .4byte gSaveBlock1Ptr
+_08164534: .4byte gSaveBlock2Ptr
 _08164538: .4byte 0x00000CA9
 _0816453C: .4byte 0x000040CE
 _08164540: .4byte gPlayerParty
@@ -4935,13 +4935,13 @@ _081645C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081645D8: .4byte 0x03005AF0
+_081645D8: .4byte gSaveBlock2Ptr
 _081645DC: .4byte 0x00000CC2
 _081645E0: .4byte 0x361
 	thumb_func_end LoadMultiPartnerCandidatesData
 
 	thumb_func_start GetPotentialPartnerMoveAndSpecies
-GetPotentialPartnerMoveAndSpecies: @ 0x081645E4
+GetPotentialPartnerMoveAndSpecies:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5000,8 +5000,8 @@ _0816461C:
 	b _081646CC
 	.align 2, 0
 _08164654: .4byte 0x0000018F
-_08164658: .4byte 0x03005AF0
-_0816465C: .4byte 0x03005FD8
+_08164658: .4byte gSaveBlock2Ptr
+_0816465C: .4byte sSaveAndFrontendWork13
 _08164660: .4byte gSpecialVar_0x8005
 _08164664: .4byte 0xFFFFFED4
 _08164668: .4byte 0x0000076C
@@ -5075,8 +5075,8 @@ _081646CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081646F4: .4byte 0x03005AF0
-_081646F8: .4byte 0x03005FD8
+_081646F4: .4byte gSaveBlock2Ptr
+_081646F8: .4byte sSaveAndFrontendWork13
 _081646FC: .4byte gSpecialVar_0x8005
 _08164700: .4byte 0xFFFFFE70
 _08164704: .4byte gStringVar3
@@ -5120,7 +5120,7 @@ ShowPartnerCandidateMessage:
 	b _08164774
 	.align 2, 0
 _0816475C: .4byte gSpecialVar_LastTalked
-_08164760: .4byte 0x03005AF0
+_08164760: .4byte gSaveBlock2Ptr
 _08164764: .4byte 0x00000CB4
 _08164768: .4byte sPartnerTrainerTextTables
 _0816476C:
@@ -5235,7 +5235,7 @@ _08164806:
 	bl GetFrontierTrainerName
 	b .LShowPartnerCandidateMessage_Case4
 	.align 2, 0
-_08164850: .4byte 0x03005AF0
+_08164850: .4byte gSaveBlock2Ptr
 _08164854: .4byte gStringVar1
 _08164858: .4byte gStringVar2
 _0816485C: .4byte 0xFFFFFE70
@@ -5249,7 +5249,7 @@ _08164860: .4byte gStringVar3
 	adds r1, r1, r5
 	b _08164888
 	.align 2, 0
-_08164874: .4byte 0x03005AF0
+_08164874: .4byte gSaveBlock2Ptr
 _08164878: .4byte 0x00000CC4
 .LShowPartnerCandidateMessage_Case2:
 	ldr r0, _08164894
@@ -5264,7 +5264,7 @@ _08164888:
 	bl GetPotentialPartnerMoveAndSpecies
 	b .LShowPartnerCandidateMessage_Case4
 	.align 2, 0
-_08164894: .4byte 0x03005AF0
+_08164894: .4byte gSaveBlock2Ptr
 _08164898: .4byte 0x00000CC6
 .LShowPartnerCandidateMessage_Case3:
 	ldr r0, _081648D0
@@ -5296,7 +5296,7 @@ _08164898: .4byte 0x00000CC6
 	.align 2, 0
 _081648D0: .4byte gPartnerTrainerId
 _081648D4: .4byte 0x0000012B
-_081648D8: .4byte 0x03005AF0
+_081648D8: .4byte gSaveBlock2Ptr
 _081648DC: .4byte 0x00000CB4
 _081648E0: .4byte 0x00000CD8
 _081648E4: .4byte 0x00000CDA
@@ -5315,8 +5315,8 @@ _081648E8:
 	b _08164920
 	.align 2, 0
 _08164900: .4byte 0x0000018F
-_08164904: .4byte 0x03005AF0
-_08164908: .4byte 0x03005FD8
+_08164904: .4byte gSaveBlock2Ptr
+_08164908: .4byte sSaveAndFrontendWork13
 _0816490C: .4byte 0x00000CD8
 _08164910:
 	ldr r0, _081649B8
@@ -5410,8 +5410,8 @@ _08164982:
 	lsls r1, r3, #3
 	b _081649E4
 	.align 2, 0
-_081649B8: .4byte 0x03005AF0
-_081649BC: .4byte 0x03005FD8
+_081649B8: .4byte gSaveBlock2Ptr
+_081649BC: .4byte sSaveAndFrontendWork13
 _081649C0: .4byte 0x00000CD8
 _081649C4: .4byte 0x00000CDA
 _081649C8: .4byte gPartnerTrainerId
@@ -5472,14 +5472,14 @@ _08164A34:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08164A44: .4byte 0x03005AF0
+_08164A44: .4byte gSaveBlock2Ptr
 _08164A48: .4byte 0xFFFFFE70
 _08164A4C: .4byte sPartnerApprenticeTextTables
 _08164A50: .4byte gSpecialVar_0x8005
 	thumb_func_end ShowPartnerCandidateMessage
 
 	thumb_func_start LoadLinkMultiOpponentsData
-LoadLinkMultiOpponentsData: @ 0x08164A54
+LoadLinkMultiOpponentsData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5513,7 +5513,7 @@ _08164A8C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08164A98: .4byte 0x03005AF0
+_08164A98: .4byte gSaveBlock2Ptr
 _08164A9C: .4byte 0x00000CA9
 _08164AA0: .4byte 0x000040CE
 _08164AA4: .4byte 0x00000CB2
@@ -5560,7 +5560,7 @@ _08164AF8:
 	movs r0, #1
 	b _08164C94
 	.align 2, 0
-_08164B10: .4byte 0x03005AF0
+_08164B10: .4byte gSaveBlock2Ptr
 _08164B14: .4byte 0x00000CEC
 _08164B18: .4byte gSpecialVar_Result
 .LLoadLinkMultiOpponentsData_Case1:
@@ -5642,7 +5642,7 @@ _08164B90:
 	b _08164C94
 	.align 2, 0
 _08164BB0: .4byte gBlockRecvBuffer
-_08164BB4: .4byte 0x03005AF0
+_08164BB4: .4byte gSaveBlock2Ptr
 _08164BB8: .4byte 0x00000CB4
 _08164BBC: .4byte gSpecialVar_Result
 .LLoadLinkMultiOpponentsData_Case2:
@@ -5663,7 +5663,7 @@ _08164BBC: .4byte gSpecialVar_Result
 	movs r0, #3
 	b _08164C94
 	.align 2, 0
-_08164BE8: .4byte 0x03005AF0
+_08164BE8: .4byte gSaveBlock2Ptr
 _08164BEC: .4byte 0x00000CB4
 _08164BF0: .4byte gSpecialVar_Result
 .LLoadLinkMultiOpponentsData_Case3:
@@ -5712,13 +5712,13 @@ _08164BF0: .4byte gSpecialVar_Result
 	movs r0, #4
 	b _08164C94
 	.align 2, 0
-_08164C58: .4byte 0x03005AF0
+_08164C58: .4byte gSaveBlock2Ptr
 _08164C5C: .4byte 0x00000CB4
 _08164C60: .4byte gBlockRecvBuffer
 _08164C64: .4byte gTrainerBattleOpponent_A
 _08164C68: .4byte gTrainerBattleOpponent_B
-_08164C6C: .4byte 0x030031C4
-_08164C70: .4byte 0x0300319C
+_08164C6C: .4byte sLinkWork37
+_08164C70: .4byte gWirelessCommType
 _08164C74: .4byte gSpecialVar_Result
 .LLoadLinkMultiOpponentsData_Case4:
 	bl SetCloseLinkCallback
@@ -5746,12 +5746,12 @@ _08164C94:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08164CA4: .4byte 0x030031C4
+_08164CA4: .4byte sLinkWork37
 _08164CA8: .4byte gSpecialVar_Result
 	thumb_func_end LoadLinkMultiOpponentsData
 
 	thumb_func_start TowerTryCloseLink
-TowerTryCloseLink: @ 0x08164CAC
+TowerTryCloseLink:
 	push {lr}
 	ldr r0, _08164CC0
 	ldrb r0, [r0]
@@ -5762,11 +5762,11 @@ _08164CBA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08164CC0: .4byte 0x0300319C
+_08164CC0: .4byte gWirelessCommType
 	thumb_func_end TowerTryCloseLink
 
 	thumb_func_start SetMultiPartnerGfx
-SetMultiPartnerGfx: @ 0x08164CC4
+SetMultiPartnerGfx:
 	push {lr}
 	ldr r0, _08164CDC
 	ldr r0, [r0]
@@ -5778,12 +5778,12 @@ SetMultiPartnerGfx: @ 0x08164CC4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08164CDC: .4byte 0x03005AF0
+_08164CDC: .4byte gSaveBlock2Ptr
 _08164CE0: .4byte 0x00000CD6
 	thumb_func_end SetMultiPartnerGfx
 
 	thumb_func_start SetTowerInterviewData
-SetTowerInterviewData: @ 0x08164CE4
+SetTowerInterviewData:
 	push {r4, r5, r6, lr}
 	ldr r0, _08164D70
 	bl VarGet
@@ -5853,7 +5853,7 @@ _08164D6A:
 	bx r0
 	.align 2, 0
 _08164D70: .4byte 0x000040CE
-_08164D74: .4byte 0x03005AF0
+_08164D74: .4byte gSaveBlock2Ptr
 _08164D78: .4byte 0x00000BD8
 _08164D7C: .4byte gTrainerBattleOpponent_A
 _08164D80: .4byte 0x00000BEB
@@ -5868,7 +5868,7 @@ _08164DA0: .4byte 0x00000D06
 	thumb_func_end SetTowerInterviewData
 
 	thumb_func_start ValidateBattleTowerRecordChecksums
-ValidateBattleTowerRecordChecksums: @ 0x08164DA4
+ValidateBattleTowerRecordChecksums:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5942,13 +5942,13 @@ _08164E1E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08164E30: .4byte 0x03005AF0
+_08164E30: .4byte gSaveBlock2Ptr
 _08164E34: .4byte 0x0000064C
 _08164E38: .4byte 0x734
 	thumb_func_end ValidateBattleTowerRecordChecksums
 
 	thumb_func_start CalcEmeraldBattleTowerChecksum
-CalcEmeraldBattleTowerChecksum: @ 0x08164E3C
+CalcEmeraldBattleTowerChecksum:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r2, #0xe8
@@ -5971,7 +5971,7 @@ _08164E4A:
 	thumb_func_end CalcEmeraldBattleTowerChecksum
 
 	thumb_func_start CalcRubyBattleTowerChecksum
-CalcRubyBattleTowerChecksum: @ 0x08164E60
+CalcRubyBattleTowerChecksum:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r2, #0xa0
@@ -5994,7 +5994,7 @@ _08164E6E:
 	thumb_func_end CalcRubyBattleTowerChecksum
 
 	thumb_func_start ClearBattleTowerRecord
-ClearBattleTowerRecord: @ 0x08164E84
+ClearBattleTowerRecord:
 	push {lr}
 	movs r1, #0
 	movs r2, #0
@@ -6009,7 +6009,7 @@ _08164E8A:
 	thumb_func_end ClearBattleTowerRecord
 
 	thumb_func_start GetCurrentBattleTowerWinStreak
-GetCurrentBattleTowerWinStreak: @ 0x08164E98
+GetCurrentBattleTowerWinStreak:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -6031,12 +6031,12 @@ _08164EBA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08164EC0: .4byte 0x03005AF0
+_08164EC0: .4byte gSaveBlock2Ptr
 _08164EC4: .4byte 0x0000270F
 	thumb_func_end GetCurrentBattleTowerWinStreak
 
 	thumb_func_start AwardBattleTowerRibbons
-AwardBattleTowerRibbons: @ 0x08164EC8
+AwardBattleTowerRibbons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6162,16 +6162,16 @@ _08164FB2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08164FC0: .4byte 0x03005AF0
+_08164FC0: .4byte gSaveBlock2Ptr
 _08164FC4: .4byte 0x00000CA9
 _08164FC8: .4byte 0x000040CE
 _08164FCC: .4byte gSpecialVar_Result
-_08164FD0: .4byte 0x03005AEC
+_08164FD0: .4byte gSaveBlock1Ptr
 _08164FD4: .4byte 0x00000CAA
 	thumb_func_end AwardBattleTowerRibbons
 
 	thumb_func_start FillEReaderTrainerWithPlayerData
-FillEReaderTrainerWithPlayerData: @ 0x08164FD8
+FillEReaderTrainerWithPlayerData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6195,7 +6195,7 @@ FillEReaderTrainerWithPlayerData: @ 0x08164FD8
 	movs r1, #0x14
 	b _08165022
 	.align 2, 0
-_08165004: .4byte 0x03005AF0
+_08165004: .4byte gSaveBlock2Ptr
 _08165008: .4byte 0x00000BEC
 _0816500C: .4byte gTowerFemaleFacilityClasses
 _08165010:
@@ -6278,13 +6278,13 @@ _08165082:
 	bx r0
 	.align 2, 0
 _081650B0: .4byte gTowerMaleFacilityClasses
-_081650B4: .4byte 0x03005AEC
+_081650B4: .4byte gSaveBlock1Ptr
 _081650B8: .4byte 0x00002BBC
 _081650BC: .4byte gPlayerParty
 	thumb_func_end FillEReaderTrainerWithPlayerData
 
 	thumb_func_start GetEreaderTrainerFrontSpriteId
-GetEreaderTrainerFrontSpriteId: @ 0x081650C0
+GetEreaderTrainerFrontSpriteId:
 	ldr r1, _081650D4
 	ldr r0, _081650D8
 	ldr r0, [r0]
@@ -6296,12 +6296,12 @@ GetEreaderTrainerFrontSpriteId: @ 0x081650C0
 	bx lr
 	.align 2, 0
 _081650D4: .4byte gFacilityClassToPicIndex
-_081650D8: .4byte 0x03005AF0
+_081650D8: .4byte gSaveBlock2Ptr
 _081650DC: .4byte 0x00000BED
 	thumb_func_end GetEreaderTrainerFrontSpriteId
 
 	thumb_func_start GetEreaderTrainerClassId
-GetEreaderTrainerClassId: @ 0x081650E0
+GetEreaderTrainerClassId:
 	ldr r1, _081650F4
 	ldr r0, _081650F8
 	ldr r0, [r0]
@@ -6313,7 +6313,7 @@ GetEreaderTrainerClassId: @ 0x081650E0
 	bx lr
 	.align 2, 0
 _081650F4: .4byte gFacilityClassToTrainerClass
-_081650F8: .4byte 0x03005AF0
+_081650F8: .4byte gSaveBlock2Ptr
 _081650FC: .4byte 0x00000BED
 	thumb_func_end GetEreaderTrainerClassId
 
@@ -6342,7 +6342,7 @@ _08165110:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816512C: .4byte 0x03005AF0
+_0816512C: .4byte gSaveBlock2Ptr
 	thumb_func_end GetEreaderTrainerName
 
 	thumb_func_start ValidateEReaderTrainer
@@ -6372,7 +6372,7 @@ _08165148:
 	b _08165192
 	.align 2, 0
 _0816515C: .4byte gSpecialVar_Result
-_08165160: .4byte 0x03005AF0
+_08165160: .4byte gSaveBlock2Ptr
 _08165164: .4byte 0x00000BEC
 _08165168:
 	movs r4, #0
@@ -6407,7 +6407,7 @@ _081651A0: .4byte gSpecialVar_Result
 	thumb_func_end ValidateEReaderTrainer
 
 	thumb_func_start SetEReaderTrainerChecksum
-SetEReaderTrainerChecksum: @ 0x081651A4
+SetEReaderTrainerChecksum:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r2, #0xb8
@@ -6430,7 +6430,7 @@ _081651B2:
 	thumb_func_end SetEReaderTrainerChecksum
 
 	thumb_func_start ClearEReaderTrainer
-ClearEReaderTrainer: @ 0x081651C8
+ClearEReaderTrainer:
 	push {lr}
 	movs r1, #0
 	movs r2, #0
@@ -6445,7 +6445,7 @@ _081651CE:
 	thumb_func_end ClearEReaderTrainer
 
 	thumb_func_start CopyEReaderTrainerGreeting
-CopyEReaderTrainerGreeting: @ 0x081651DC
+CopyEReaderTrainerGreeting:
 	push {lr}
 	ldr r0, _081651F0
 	ldr r0, [r0]
@@ -6455,12 +6455,12 @@ CopyEReaderTrainerGreeting: @ 0x081651DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081651F0: .4byte 0x03005AF0
+_081651F0: .4byte gSaveBlock2Ptr
 _081651F4: .4byte 0x00000BFC
 	thumb_func_end CopyEReaderTrainerGreeting
 
 	thumb_func_start CopyEReaderTrainerFarewellMessage
-CopyEReaderTrainerFarewellMessage: @ 0x081651F8
+CopyEReaderTrainerFarewellMessage:
 	push {lr}
 	ldr r0, _0816520C
 	ldrb r0, [r0]
@@ -6483,7 +6483,7 @@ _08165214:
 	bl FrontierSpeechToString
 	b _0816523C
 	.align 2, 0
-_08165228: .4byte 0x03005AF0
+_08165228: .4byte gSaveBlock2Ptr
 _0816522C: .4byte 0x00000C14
 _08165230:
 	ldr r0, _08165240
@@ -6495,7 +6495,7 @@ _0816523C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08165240: .4byte 0x03005AF0
+_08165240: .4byte gSaveBlock2Ptr
 _08165244: .4byte 0x00000C08
 	thumb_func_end CopyEReaderTrainerFarewellMessage
 
@@ -6524,7 +6524,7 @@ _08165274:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08165278: .4byte 0x03005AF0
+_08165278: .4byte gSaveBlock2Ptr
 _0816527C: .4byte 0x00000CA8
 	thumb_func_end TryHideBattleTowerReporter
 
@@ -6873,7 +6873,7 @@ _08165546:
 	b _081656A6
 	.align 2, 0
 _08165548: .4byte 0x0000012B
-_0816554C: .4byte 0x03005AF0
+_0816554C: .4byte gSaveBlock2Ptr
 _08165550: .4byte 0x00000CB4
 _08165554: .4byte gPlayerParty + 300
 _08165558: .4byte gFacilityTrainerMons
@@ -6976,7 +6976,7 @@ _081655CC:
 	.align 2, 0
 _08165624: .4byte 0x0000018F
 _08165628: .4byte 0xFFFFFED4
-_0816562C: .4byte 0x03005AF0
+_0816562C: .4byte gSaveBlock2Ptr
 _08165630: .4byte gPlayerParty + 300
 _08165634: .4byte 0x00000CB4
 _08165638: .4byte 0x0000073C
@@ -7043,13 +7043,13 @@ _081656A6:
 	bx r0
 	.align 2, 0
 _081656B8: .4byte 0xFFFFFE70
-_081656BC: .4byte 0x03005AF0
+_081656BC: .4byte gSaveBlock2Ptr
 _081656C0: .4byte gPlayerParty + 300
 _081656C4: .4byte 0x00000CB4
 	thumb_func_end FillPartnerParty
 
 	thumb_func_start RubyBattleTowerRecordToEmerald
-RubyBattleTowerRecordToEmerald: @ 0x081656C8
+RubyBattleTowerRecordToEmerald:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7229,7 +7229,7 @@ _08165802:
 	.align 2, 0
 _08165814: .4byte sRecordTrainerSpeechWon
 _08165818: .4byte sRecordTrainerSpeechLost
-_0816581C: .4byte 0x0500000B
+_0816581C: .4byte PLTT + 0xB
 	thumb_func_end RubyBattleTowerRecordToEmerald
 
 	thumb_func_start EmeraldBattleTowerRecordToRuby
@@ -7414,7 +7414,7 @@ _0816594C:
 	thumb_func_end ClearApprentice
 
 	thumb_func_start ValidateApprenticesChecksums
-ValidateApprenticesChecksums: @ 0x0816595C
+ValidateApprenticesChecksums:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -7467,11 +7467,11 @@ _081659AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081659C0: .4byte 0x03005AF0
+_081659C0: .4byte gSaveBlock2Ptr
 	thumb_func_end ValidateApprenticesChecksums
 
 	thumb_func_start GetBattleTowerTrainerLanguage
-GetBattleTowerTrainerLanguage: @ 0x081659C4
+GetBattleTowerTrainerLanguage:
 	push {r4, lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x10
@@ -7510,7 +7510,7 @@ _081659F4:
 	b _08165A34
 	.align 2, 0
 _08165A10: .4byte 0x0000018F
-_08165A14: .4byte 0x03005AF0
+_08165A14: .4byte gSaveBlock2Ptr
 _08165A18: .4byte 0xFFFFFED4
 _08165A1C: .4byte 0x0000081C
 _08165A20:
@@ -7531,13 +7531,13 @@ _08165A34:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08165A40: .4byte 0x03005AF0
+_08165A40: .4byte gSaveBlock2Ptr
 _08165A44: .4byte 0xFFFFFE70
 _08165A48: .4byte 0x0000011B
 	thumb_func_end GetBattleTowerTrainerLanguage
 
 	thumb_func_start SetFacilityPtrsGetLevel
-SetFacilityPtrsGetLevel: @ 0x08165A4C
+SetFacilityPtrsGetLevel:
 	push {lr}
 	ldr r0, _08165A78
 	ldr r0, [r0]
@@ -7560,7 +7560,7 @@ SetFacilityPtrsGetLevel: @ 0x08165A4C
 	bl GetFrontierEnemyMonLevel
 	b _08165A94
 	.align 2, 0
-_08165A78: .4byte 0x03005AF0
+_08165A78: .4byte gSaveBlock2Ptr
 _08165A7C: .4byte 0x00000CA9
 _08165A80: .4byte gFacilityTrainers
 _08165A84: .4byte gBattleFrontierTrainers
@@ -7576,7 +7576,7 @@ _08165A94:
 	thumb_func_end SetFacilityPtrsGetLevel
 
 	thumb_func_start GetFrontierEnemyMonLevel
-GetFrontierEnemyMonLevel: @ 0x08165A9C
+GetFrontierEnemyMonLevel:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7600,7 +7600,7 @@ _08165ABC:
 	thumb_func_end GetFrontierEnemyMonLevel
 
 	thumb_func_start GetHighestLevelInPlayerParty
-GetHighestLevelInPlayerParty: @ 0x08165AC0
+GetHighestLevelInPlayerParty:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	movs r5, #0
@@ -7644,7 +7644,7 @@ _08165B10: .4byte gPlayerParty
 	thumb_func_end GetHighestLevelInPlayerParty
 
 	thumb_func_start GetFrontierTrainerFixedIvs
-GetFrontierTrainerFixedIvs: @ 0x08165B14
+GetFrontierTrainerFixedIvs:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -7677,7 +7677,7 @@ _08165B46:
 	thumb_func_end GetFrontierTrainerFixedIvs
 
 	thumb_func_start GetBattleTentTrainerId
-GetBattleTentTrainerId: @ 0x08165B4C
+GetBattleTentTrainerId:
 	push {lr}
 	ldr r0, _08165B78
 	bl VarGet
@@ -7709,7 +7709,7 @@ _08165B7E:
 	thumb_func_end GetBattleTentTrainerId
 
 	thumb_func_start SetTentPtrsGetLevel
-SetTentPtrsGetLevel: @ 0x08165B84
+SetTentPtrsGetLevel:
 	push {lr}
 	ldr r0, _08165BA0
 	bl VarGet
@@ -7782,7 +7782,7 @@ _08165C20: .4byte gBattleFrontierMons
 	thumb_func_end SetTentPtrsGetLevel
 
 	thumb_func_start SetNextBattleTentOpponent
-SetNextBattleTentOpponent: @ 0x08165C24
+SetNextBattleTentOpponent:
 	push {r4, r5, lr}
 	ldr r5, _08165CA0
 _08165C28:
@@ -7847,14 +7847,14 @@ _08165C98:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08165CA0: .4byte 0x03005AF0
+_08165CA0: .4byte gSaveBlock2Ptr
 _08165CA4: .4byte 0x00000CB2
 _08165CA8: .4byte 0x00000CB4
 _08165CAC: .4byte gTrainerBattleOpponent_A
 	thumb_func_end SetNextBattleTentOpponent
 
 	thumb_func_start FillTentTrainerParty_
-FillTentTrainerParty_: @ 0x08165CB0
+FillTentTrainerParty_:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8122,7 +8122,7 @@ _08165EC0: .4byte gBattleFrontierHeldItems
 	thumb_func_end FillTentTrainerParty_
 
 	thumb_func_start FacilityClassToGraphicsId
-FacilityClassToGraphicsId: @ 0x08165EC4
+FacilityClassToGraphicsId:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -8185,7 +8185,7 @@ _08165F2C: .4byte gTowerFemaleTrainerGfxIds
 	thumb_func_end FacilityClassToGraphicsId
 
 	thumb_func_start ValidateBattleTowerRecord
-ValidateBattleTowerRecord: @ 0x08165F30
+ValidateBattleTowerRecord:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -8226,7 +8226,7 @@ _08165F60:
 	movs r0, #1
 	b _08165F8E
 	.align 2, 0
-_08165F7C: .4byte 0x03005AF0
+_08165F7C: .4byte gSaveBlock2Ptr
 _08165F80:
 	movs r3, #0xe7
 	lsls r3, r3, #3
@@ -8242,7 +8242,7 @@ _08165F8E:
 	thumb_func_end ValidateBattleTowerRecord
 
 	thumb_func_start TrySetLinkBattleTowerEnemyPartyLevel
-TrySetLinkBattleTowerEnemyPartyLevel: @ 0x08165F94
+TrySetLinkBattleTowerEnemyPartyLevel:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08165FFC
 	ldr r0, [r0]

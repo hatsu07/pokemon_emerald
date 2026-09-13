@@ -5,7 +5,7 @@
 
 
 	thumb_func_start MossdeepGym_TurnEvents
-MossdeepGym_TurnEvents: @ 0x081A8878
+MossdeepGym_TurnEvents:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -98,7 +98,7 @@ _081A8916:
 	b _081A8932
 	.align 2, 0
 _081A8924: .4byte GYM_STATE
-_081A8928: .4byte 0x03005AEC
+_081A8928: .4byte gSaveBlock1Ptr
 _081A892C:
 	movs r6, #2
 	cmp r1, #0
@@ -146,7 +146,7 @@ _081A895C:
 	b _081A8AB2
 	.align 2, 0
 _081A8980: .4byte GYM_STATE
-_081A8984: .4byte 0x03005AEC
+_081A8984: .4byte gSaveBlock1Ptr
 _081A8988: .4byte gObjectEvents
 _081A898C:
 	cmp r0, #3
@@ -222,7 +222,7 @@ _081A89F2:
 	b _081A8AB2
 	.align 2, 0
 _081A8A14: .4byte gMossdeepGymTurnEventData+4
-_081A8A18: .4byte 0x03005AEC
+_081A8A18: .4byte gSaveBlock1Ptr
 _081A8A1C:
 	cmp r6, #1
 	bne _081A8AB2
@@ -325,6 +325,6 @@ _081A8ACA:
 	bx r0
 	.align 2, 0
 _081A8AD8: .4byte gMossdeepGymTurnEventData+0
-_081A8ADC: .4byte 0x03005AEC
+_081A8ADC: .4byte gSaveBlock1Ptr
 	thumb_func_end MossdeepGym_TurnEvents
 

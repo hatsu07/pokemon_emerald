@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start InitMatchCallCounters
-InitMatchCallCounters: @ 0x08195A10
+InitMatchCallCounters:
 	push {lr}
 	bl RtcCalcLocalTime
 	ldr r0, _08195A2C
@@ -17,12 +17,12 @@ InitMatchCallCounters: @ 0x08195A10
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08195A2C: .4byte 0x03005A50
+_08195A2C: .4byte gLocalTime
 _08195A30: .4byte sMatchCallState
 	thumb_func_end InitMatchCallCounters
 
 	thumb_func_start GetCurrentTotalMinutes
-GetCurrentTotalMinutes: @ 0x08195A34
+GetCurrentTotalMinutes:
 	adds r3, r0, #0
 	movs r1, #0
 	ldrsh r0, [r3, r1]
@@ -44,7 +44,7 @@ GetCurrentTotalMinutes: @ 0x08195A34
 	thumb_func_end GetCurrentTotalMinutes
 
 	thumb_func_start UpdateMatchCallMinutesCounter
-UpdateMatchCallMinutesCounter: @ 0x08195A58
+UpdateMatchCallMinutesCounter:
 	push {lr}
 	bl RtcCalcLocalTime
 	ldr r0, _08195A7C
@@ -62,7 +62,7 @@ _08195A74:
 	movs r0, #1
 	b _08195A86
 	.align 2, 0
-_08195A7C: .4byte 0x03005A50
+_08195A7C: .4byte gLocalTime
 _08195A80: .4byte sMatchCallState
 _08195A84:
 	movs r0, #0
@@ -73,7 +73,7 @@ _08195A86:
 	thumb_func_end UpdateMatchCallMinutesCounter
 
 	thumb_func_start CheckMatchCallChance
-CheckMatchCallChance: @ 0x08195A8C
+CheckMatchCallChance:
 	push {r4, r5, lr}
 	movs r5, #1
 	ldr r4, _08195ACC
@@ -114,7 +114,7 @@ _08195AD2:
 	thumb_func_end CheckMatchCallChance
 
 	thumb_func_start MapAllowsMatchCall
-MapAllowsMatchCall: @ 0x08195AD8
+MapAllowsMatchCall:
 	push {r4, lr}
 	ldr r4, _08195B34
 	ldrb r0, [r4, #0x17]
@@ -169,7 +169,7 @@ _08195B3A:
 	thumb_func_end MapAllowsMatchCall
 
 	thumb_func_start UpdateMatchCallStepCounter
-UpdateMatchCallStepCounter: @ 0x08195B40
+UpdateMatchCallStepCounter:
 	push {lr}
 	ldr r1, _08195B58
 	ldrb r0, [r1, #6]
@@ -194,7 +194,7 @@ _08195B62:
 	thumb_func_end UpdateMatchCallStepCounter
 
 	thumb_func_start SelectMatchCallTrainer
-SelectMatchCallTrainer: @ 0x08195B68
+SelectMatchCallTrainer:
 	push {r4, lr}
 	bl GetNumRegisteredNPCs
 	adds r4, r0, #0
@@ -243,7 +243,7 @@ _08195BC6:
 	thumb_func_end SelectMatchCallTrainer
 
 	thumb_func_start GetNumRegisteredNPCs
-GetNumRegisteredNPCs: @ 0x08195BCC
+GetNumRegisteredNPCs:
 	push {r4, r5, lr}
 	movs r4, #0
 	movs r5, #0
@@ -270,7 +270,7 @@ _08195BE8:
 	thumb_func_end GetNumRegisteredNPCs
 
 	thumb_func_start GetActiveMatchCallTrainerId
-GetActiveMatchCallTrainerId: @ 0x08195BF8
+GetActiveMatchCallTrainerId:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -307,7 +307,7 @@ _08195C2C:
 	thumb_func_end GetActiveMatchCallTrainerId
 
 	thumb_func_start TryStartMatchCall
-TryStartMatchCall: @ 0x08195C34
+TryStartMatchCall:
 	push {lr}
 	ldr r0, _08195C74
 	bl FlagGet
@@ -343,7 +343,7 @@ _08195C7A:
 	thumb_func_end TryStartMatchCall
 
 	thumb_func_start StartMatchCallFromScript
-StartMatchCallFromScript: @ 0x08195C80
+StartMatchCallFromScript:
 	push {lr}
 	ldr r1, _08195C90
 	movs r0, #1
@@ -356,7 +356,7 @@ _08195C90: .4byte sMatchCallState
 	thumb_func_end StartMatchCallFromScript
 
 	thumb_func_start IsMatchCallTaskActive
-IsMatchCallTaskActive: @ 0x08195C94
+IsMatchCallTaskActive:
 	push {lr}
 	ldr r0, _08195CA4
 	bl FuncIsActiveTask
@@ -369,7 +369,7 @@ _08195CA4: .4byte ExecuteMatchCall
 	thumb_func_end IsMatchCallTaskActive
 
 	thumb_func_start StartMatchCall
-StartMatchCall: @ 0x08195CA8
+StartMatchCall:
 	push {lr}
 	ldr r0, _08195CD4
 	ldrb r0, [r0, #7]
@@ -394,7 +394,7 @@ _08195CDC: .4byte ExecuteMatchCall
 	thumb_func_end StartMatchCall
 
 	thumb_func_start ExecuteMatchCall
-ExecuteMatchCall: @ 0x08195CE0
+ExecuteMatchCall:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -429,12 +429,12 @@ _08195D1E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08195D24: .4byte 0x03005B68
+_08195D24: .4byte sTaskWork1
 _08195D28: .4byte sMatchCallTaskFuncs
 	thumb_func_end ExecuteMatchCall
 
 	thumb_func_start LoadMatchCallWindowGfx
-LoadMatchCallWindowGfx: @ 0x08195D2C
+LoadMatchCallWindowGfx:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -455,7 +455,7 @@ LoadMatchCallWindowGfx: @ 0x08195D2C
 	adds r0, r4, #0
 	b _08195DE0
 	.align 2, 0
-_08195D54: .4byte 0x03005B68
+_08195D54: .4byte sTaskWork1
 _08195D58: .4byte gMatchCallData_085D7A14
 _08195D5C:
 	ldr r1, _08195D80
@@ -524,7 +524,7 @@ _08195DE6:
 	thumb_func_end LoadMatchCallWindowGfx
 
 	thumb_func_start MoveMatchCallWindowToVram
-MoveMatchCallWindowToVram: @ 0x08195DF0
+MoveMatchCallWindowToVram:
 	push {r4, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -572,7 +572,7 @@ MoveMatchCallWindowToVram: @ 0x08195DF0
 	movs r0, #1
 	b _08195E6A
 	.align 2, 0
-_08195E5C: .4byte 0x03005B68
+_08195E5C: .4byte sTaskWork1
 _08195E60: .4byte 0x0000F279
 _08195E64: .4byte Task_SpinPokenavIcon
 _08195E68:
@@ -586,7 +586,7 @@ _08195E6A:
 	thumb_func_end MoveMatchCallWindowToVram
 
 	thumb_func_start PrintMatchCallIntroEllipsis
-PrintMatchCallIntroEllipsis: @ 0x08195E74
+PrintMatchCallIntroEllipsis:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -602,7 +602,7 @@ PrintMatchCallIntroEllipsis: @ 0x08195E74
 	movs r0, #0
 	b _08195EA4
 	.align 2, 0
-_08195E94: .4byte 0x03005B68
+_08195E94: .4byte sTaskWork1
 _08195E98:
 	movs r1, #4
 	ldrsh r0, [r4, r1]
@@ -618,7 +618,7 @@ _08195EAC: .4byte sText_PokenavCallEllipsis
 	thumb_func_end PrintMatchCallIntroEllipsis
 
 	thumb_func_start MatchCall_SlideWindowIn
-MatchCall_SlideWindowIn: @ 0x08195EB0
+MatchCall_SlideWindowIn:
 	push {lr}
 	movs r1, #0xc0
 	lsls r1, r1, #3
@@ -642,7 +642,7 @@ _08195ED2:
 	thumb_func_end MatchCall_SlideWindowIn
 
 	thumb_func_start MatchCall_PrintIntro
-MatchCall_PrintIntro: @ 0x08195ED8
+MatchCall_PrintIntro:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -674,7 +674,7 @@ _08195F0C:
 	movs r0, #1
 	b _08195F2A
 	.align 2, 0
-_08195F1C: .4byte 0x03005B68
+_08195F1C: .4byte sTaskWork1
 _08195F20: .4byte sMatchCallState
 _08195F24: .4byte gStringVar4
 _08195F28:
@@ -686,7 +686,7 @@ _08195F2A:
 	thumb_func_end MatchCall_PrintIntro
 
 	thumb_func_start MatchCall_PrintMessage
-MatchCall_PrintMessage: @ 0x08195F30
+MatchCall_PrintMessage:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -722,7 +722,7 @@ MatchCall_PrintMessage: @ 0x08195F30
 	movs r0, #1
 	b _08195F8A
 	.align 2, 0
-_08195F80: .4byte 0x03005B68
+_08195F80: .4byte sTaskWork1
 _08195F84: .4byte gMain
 _08195F88:
 	movs r0, #0
@@ -733,7 +733,7 @@ _08195F8A:
 	thumb_func_end MatchCall_PrintMessage
 
 	thumb_func_start MatchCall_SlideWindowOut
-MatchCall_SlideWindowOut: @ 0x08195F90
+MatchCall_SlideWindowOut:
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -754,7 +754,7 @@ MatchCall_SlideWindowOut: @ 0x08195F90
 	movs r0, #0
 	b _08195FE8
 	.align 2, 0
-_08195FB8: .4byte 0x03005B68
+_08195FB8: .4byte sTaskWork1
 _08195FBC: .4byte 0xFFFFE000
 _08195FC0:
 	movs r0, #0x1e
@@ -781,7 +781,7 @@ _08195FE8:
 	thumb_func_end MatchCall_SlideWindowOut
 
 	thumb_func_start MatchCall_EndCall
-MatchCall_EndCall: @ 0x08195FF0
+MatchCall_EndCall:
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -831,7 +831,7 @@ _08196056:
 	thumb_func_end MatchCall_EndCall
 
 	thumb_func_start DrawMatchCallTextBoxBorder
-DrawMatchCallTextBoxBorder: @ 0x0819605C
+DrawMatchCallTextBoxBorder:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1011,7 +1011,7 @@ DrawMatchCallTextBoxBorder: @ 0x0819605C
 	thumb_func_end DrawMatchCallTextBoxBorder
 
 	thumb_func_start InitMatchCallTextPrinter
-InitMatchCallTextPrinter: @ 0x081961D8
+InitMatchCallTextPrinter:
 	push {lr}
 	sub sp, #0x10
 	str r1, [sp]
@@ -1065,7 +1065,7 @@ InitMatchCallTextPrinter: @ 0x081961D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196244: .4byte 0x030030B4
+_08196244: .4byte gTextFlags
 	thumb_func_end InitMatchCallTextPrinter
 
 	thumb_func_start ExecuteMatchCallTextPrinter
@@ -1086,7 +1086,7 @@ ExecuteMatchCallTextPrinter:
 	b _08196278
 	.align 2, 0
 _08196264: .4byte gMain
-_08196268: .4byte 0x030030B4
+_08196268: .4byte gTextFlags
 _0819626C:
 	ldr r2, _08196290
 	ldrb r1, [r2]
@@ -1105,7 +1105,7 @@ _08196278:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08196290: .4byte 0x030030B4
+_08196290: .4byte gTextFlags
 	thumb_func_end ExecuteMatchCallTextPrinter
 
 	thumb_func_start Task_SpinPokenavIcon
@@ -1166,7 +1166,7 @@ _081962FC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196304: .4byte 0x03005B68
+_08196304: .4byte sTaskWork1
 _08196308: .4byte 0x279
 _0819630C: .4byte 0xFFFFF000
 	thumb_func_end Task_SpinPokenavIcon
@@ -1184,12 +1184,12 @@ TrainerIsEligibleForRematch:
 	lsrs r0, r0, #0x1f
 	bx lr
 	.align 2, 0
-_08196324: .4byte 0x03005AEC
+_08196324: .4byte gSaveBlock1Ptr
 _08196328: .4byte 0x000009CA
 	thumb_func_end TrainerIsEligibleForRematch
 
 	thumb_func_start GetRematchTrainerLocation
-GetRematchTrainerLocation: @ 0x0819632C
+GetRematchTrainerLocation:
 	push {lr}
 	ldr r1, _08196344
 	lsls r0, r0, #4
@@ -1266,7 +1266,7 @@ _081963A4:
 	thumb_func_end GetNthRematchTrainerFought
 
 	thumb_func_start SelectMatchCallMessage
-SelectMatchCallMessage: @ 0x081963AC
+SelectMatchCallMessage:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r1, #0
 	movs r7, #0
@@ -1409,7 +1409,7 @@ _081964B8: .4byte gMatchCallBattleRequestTopics
 	thumb_func_end GetDifferentRouteMatchCallText
 
 	thumb_func_start GetBattleMatchCallText
-GetBattleMatchCallText: @ 0x081964BC
+GetBattleMatchCallText:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Random
@@ -1560,7 +1560,7 @@ _081965DC: .4byte gMatchCallGeneralTopics
 	thumb_func_end GetGeneralMatchCallText
 
 	thumb_func_start BuildMatchCallString
-BuildMatchCallString: @ 0x081965E0
+BuildMatchCallString:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -1576,7 +1576,7 @@ BuildMatchCallString: @ 0x081965E0
 	thumb_func_end BuildMatchCallString
 
 	thumb_func_start PopulateMatchCallStringVars
-PopulateMatchCallStringVars: @ 0x081965FC
+PopulateMatchCallStringVars:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r6, r1, #0
@@ -1605,7 +1605,7 @@ _08196628: .4byte gMatchCallData_085D7A1C
 	thumb_func_end PopulateMatchCallStringVars
 
 	thumb_func_start PopulateMatchCallStringVar
-PopulateMatchCallStringVar: @ 0x0819662C
+PopulateMatchCallStringVar:
 	push {lr}
 	ldr r3, _08196640
 	lsls r1, r1, #2
@@ -1681,7 +1681,7 @@ PopulateMapName:
 	thumb_func_end PopulateMapName
 
 	thumb_func_start GetLandEncounterSlot
-GetLandEncounterSlot: @ 0x081966B4
+GetLandEncounterSlot:
 	push {lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -1771,7 +1771,7 @@ _08196746:
 	thumb_func_end GetLandEncounterSlot
 
 	thumb_func_start GetWaterEncounterSlot
-GetWaterEncounterSlot: @ 0x0819674C
+GetWaterEncounterSlot:
 	push {lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -1926,7 +1926,7 @@ _0819685E:
 	thumb_func_end PopulateSpeciesFromTrainerLocation
 
 	thumb_func_start PopulateSpeciesFromTrainerParty
-PopulateSpeciesFromTrainerParty: @ 0x0819686C
+PopulateSpeciesFromTrainerParty:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r1, #0
 	ldr r2, _081968BC
@@ -1990,7 +1990,7 @@ _081968E4: .4byte gSpeciesNames
 	thumb_func_end PopulateSpeciesFromTrainerParty
 
 	thumb_func_start PopulateBattleFrontierFacilityName
-PopulateBattleFrontierFacilityName: @ 0x081968E8
+PopulateBattleFrontierFacilityName:
 	push {lr}
 	adds r0, r1, #0
 	ldr r2, _08196900
@@ -2115,9 +2115,9 @@ ShouldTrainerRequestBattle:
 	movs r0, #1
 	b _081969EA
 	.align 2, 0
-_081969D8: .4byte 0x03005AF0
+_081969D8: .4byte gSaveBlock2Ptr
 _081969DC: .4byte 0x0000FFFF
-_081969E0: .4byte 0x03005AEC
+_081969E0: .4byte gSaveBlock1Ptr
 _081969E4: .4byte 0x00002E6A
 _081969E8:
 	movs r0, #0
@@ -2132,7 +2132,7 @@ _081969EA:
 	thumb_func_end ShouldTrainerRequestBattle
 
 	thumb_func_start GetFrontierStreakInfo
-GetFrontierStreakInfo: @ 0x081969F8
+GetFrontierStreakInfo:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x10
@@ -2183,7 +2183,7 @@ _08196A4E:
 	movs r0, #3
 	b _08196B70
 	.align 2, 0
-_08196A60: .4byte 0x03005AF0
+_08196A60: .4byte gSaveBlock2Ptr
 _08196A64: .4byte 0x00000D14
 .LGetFrontierStreakInfo_Case4:
 	ldr r0, _08196A88
@@ -2204,7 +2204,7 @@ _08196A7A:
 	movs r0, #4
 	b _08196B70
 	.align 2, 0
-_08196A88: .4byte 0x03005AF0
+_08196A88: .4byte gSaveBlock2Ptr
 _08196A8C: .4byte 0x00000E08
 .LGetFrontierStreakInfo_Case0:
 	movs r3, #0
@@ -2234,7 +2234,7 @@ _08196AAC:
 	str r2, [r5]
 	b _08196B72
 	.align 2, 0
-_08196AC0: .4byte 0x03005AF0
+_08196AC0: .4byte gSaveBlock2Ptr
 .LGetFrontierStreakInfo_Case2:
 	movs r3, #0
 	ldr r0, _08196AF4
@@ -2263,7 +2263,7 @@ _08196AE0:
 	str r2, [r5]
 	b _08196B72
 	.align 2, 0
-_08196AF4: .4byte 0x03005AF0
+_08196AF4: .4byte gSaveBlock2Ptr
 .LGetFrontierStreakInfo_Case5:
 	movs r3, #0
 	ldr r0, _08196B24
@@ -2291,7 +2291,7 @@ _08196B12:
 	str r2, [r5]
 	b _08196B72
 	.align 2, 0
-_08196B24: .4byte 0x03005AF0
+_08196B24: .4byte gSaveBlock2Ptr
 _08196B28: .4byte 0x00000DEA
 .LGetFrontierStreakInfo_Case3:
 	ldr r0, _08196B4C
@@ -2313,7 +2313,7 @@ _08196B3E:
 	str r3, [r5]
 	b _08196B72
 	.align 2, 0
-_08196B4C: .4byte 0x03005AF0
+_08196B4C: .4byte gSaveBlock2Ptr
 _08196B50: .4byte 0x00000DDE
 .LGetFrontierStreakInfo_Case6:
 	ldr r0, _08196B7C
@@ -2340,12 +2340,12 @@ _08196B72:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08196B7C: .4byte 0x03005AF0
+_08196B7C: .4byte gSaveBlock2Ptr
 _08196B80: .4byte 0x00000E1E
 	thumb_func_end GetFrontierStreakInfo
 
 	thumb_func_start GetPokedexRatingLevel
-GetPokedexRatingLevel: @ 0x08196B84
+GetPokedexRatingLevel:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -2488,7 +2488,7 @@ _08196C6E:
 	thumb_func_end GetPokedexRatingLevel
 
 	thumb_func_start BufferPokedexRatingForMatchCall
-BufferPokedexRatingForMatchCall: @ 0x08196C74
+BufferPokedexRatingForMatchCall:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2602,7 +2602,7 @@ _08196D74: .4byte gBirchDexRatingText_OnANationwideBasis
 	thumb_func_end BufferPokedexRatingForMatchCall
 
 	thumb_func_start MatchCall_LoadWindowTilesAndPalette
-MatchCall_LoadWindowTilesAndPalette: @ 0x08196D78
+MatchCall_LoadWindowTilesAndPalette:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -2634,7 +2634,7 @@ _08196DB4: .4byte gMatchCallData_085D74C8
 	thumb_func_end MatchCall_LoadWindowTilesAndPalette
 
 	thumb_func_start MatchCall_DrawTextBoxBorder
-MatchCall_DrawTextBoxBorder: @ 0x08196DB8
+MatchCall_DrawTextBoxBorder:
 	push {lr}
 	bl DrawMatchCallTextBoxBorder
 	pop {r0}

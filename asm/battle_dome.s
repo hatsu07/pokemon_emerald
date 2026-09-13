@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start InitDomeChallenge
-InitDomeChallenge: @ 0x0818E628
+InitDomeChallenge:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _0818E6BC
 	ldr r0, [r4]
@@ -78,19 +78,19 @@ _0818E69A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E6BC: .4byte 0x03005AF0
+_0818E6BC: .4byte gSaveBlock2Ptr
 _0818E6C0: .4byte 0x00000CA9
 _0818E6C4: .4byte 0x000040CE
 _0818E6C8: .4byte 0x00000CA8
 _0818E6CC: .4byte 0x00000CDC
 _0818E6D0: .4byte gBattleDomeWinStreakFlags
 _0818E6D4: .4byte 0x00000D0C
-_0818E6D8: .4byte 0x03005AEC
+_0818E6D8: .4byte gSaveBlock1Ptr
 _0818E6DC: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitDomeChallenge
 
 	thumb_func_start GetDomeData
-GetDomeData: @ 0x0818E6E0
+GetDomeData:
 	push {r4, r5, r6, lr}
 	ldr r0, _0818E710
 	ldr r0, [r0]
@@ -115,7 +115,7 @@ _0818E704:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0818E710: .4byte 0x03005AF0
+_0818E710: .4byte gSaveBlock2Ptr
 _0818E714: .4byte 0x00000CA9
 _0818E718: .4byte 0x000040CE
 _0818E71C: .4byte gSpecialVar_0x8005
@@ -146,7 +146,7 @@ _0818E720: .4byte .LGetDomeData_JumpTable
 	b _0818E96C
 	.align 2, 0
 _0818E764: .4byte gSpecialVar_Result
-_0818E768: .4byte 0x03005AF0
+_0818E768: .4byte gSaveBlock2Ptr
 _0818E76C: .4byte 0x00000D0C
 .LGetDomeData_Case1:
 	ldr r4, _0818E794
@@ -169,7 +169,7 @@ _0818E76C: .4byte 0x00000D0C
 	b _0818E96C
 	.align 2, 0
 _0818E794: .4byte gSpecialVar_Result
-_0818E798: .4byte 0x03005AF0
+_0818E798: .4byte gSaveBlock2Ptr
 _0818E79C: .4byte 0x00000CDC
 _0818E7A0: .4byte gBattleDomeWinStreakFlags
 .LGetDomeData_Case2:
@@ -183,7 +183,7 @@ _0818E7A0: .4byte gBattleDomeWinStreakFlags
 	b _0818E91A
 	.align 2, 0
 _0818E7B4: .4byte gSpecialVar_Result
-_0818E7B8: .4byte 0x03005AF0
+_0818E7B8: .4byte gSaveBlock2Ptr
 _0818E7BC: .4byte 0x00000D08
 .LGetDomeData_Case3:
 	ldr r1, _0818E7D0
@@ -196,7 +196,7 @@ _0818E7BC: .4byte 0x00000D08
 	b _0818E91A
 	.align 2, 0
 _0818E7D0: .4byte gSpecialVar_Result
-_0818E7D4: .4byte 0x03005AF0
+_0818E7D4: .4byte gSaveBlock2Ptr
 _0818E7D8: .4byte 0x00000D08
 .LGetDomeData_Case4:
 	ldr r1, _0818E7E8
@@ -207,7 +207,7 @@ _0818E7D8: .4byte 0x00000D08
 	b _0818E916
 	.align 2, 0
 _0818E7E8: .4byte gSpecialVar_Result
-_0818E7EC: .4byte 0x03005AF0
+_0818E7EC: .4byte gSaveBlock2Ptr
 _0818E7F0: .4byte 0x00000D08
 .LGetDomeData_Case5:
 	ldr r1, _0818E804
@@ -220,7 +220,7 @@ _0818E7F0: .4byte 0x00000D08
 	b _0818E91A
 	.align 2, 0
 _0818E804: .4byte gSpecialVar_Result
-_0818E808: .4byte 0x03005AF0
+_0818E808: .4byte gSaveBlock2Ptr
 _0818E80C: .4byte 0x00000D08
 .LGetDomeData_Case6:
 	ldr r0, _0818E834
@@ -242,7 +242,7 @@ _0818E80C: .4byte 0x00000D08
 	.align 2, 0
 _0818E834: .4byte 0x000040CE
 _0818E838: .4byte gSpecialVar_Result
-_0818E83C: .4byte 0x03005AF0
+_0818E83C: .4byte gSaveBlock2Ptr
 _0818E840: .4byte 0x00000D08
 _0818E844:
 	ldr r1, _0818E854
@@ -255,7 +255,7 @@ _0818E844:
 	b _0818E91A
 	.align 2, 0
 _0818E854: .4byte gSpecialVar_Result
-_0818E858: .4byte 0x03005AF0
+_0818E858: .4byte gSaveBlock2Ptr
 _0818E85C: .4byte 0x00000D08
 _0818E860:
 	cmp r5, #0
@@ -270,7 +270,7 @@ _0818E860:
 	b _0818E91A
 	.align 2, 0
 _0818E874: .4byte gSpecialVar_Result
-_0818E878: .4byte 0x03005AF0
+_0818E878: .4byte gSaveBlock2Ptr
 _0818E87C: .4byte 0x00000D08
 _0818E880:
 	ldr r1, _0818E890
@@ -283,7 +283,7 @@ _0818E880:
 	b _0818E91A
 	.align 2, 0
 _0818E890: .4byte gSpecialVar_Result
-_0818E894: .4byte 0x03005AF0
+_0818E894: .4byte gSaveBlock2Ptr
 _0818E898: .4byte 0x00000D08
 .LGetDomeData_Case7:
 	ldr r0, _0818E8C0
@@ -306,7 +306,7 @@ _0818E898: .4byte 0x00000D08
 	.align 2, 0
 _0818E8C0: .4byte 0x000040CE
 _0818E8C4: .4byte gSpecialVar_Result
-_0818E8C8: .4byte 0x03005AF0
+_0818E8C8: .4byte gSaveBlock2Ptr
 _0818E8CC: .4byte 0x00000D08
 _0818E8D0:
 	ldr r1, _0818E8E0
@@ -319,7 +319,7 @@ _0818E8D0:
 	b _0818E91A
 	.align 2, 0
 _0818E8E0: .4byte gSpecialVar_Result
-_0818E8E4: .4byte 0x03005AF0
+_0818E8E4: .4byte gSaveBlock2Ptr
 _0818E8E8: .4byte 0x00000D08
 _0818E8EC:
 	cmp r5, #0
@@ -334,7 +334,7 @@ _0818E8EC:
 	b _0818E91A
 	.align 2, 0
 _0818E900: .4byte gSpecialVar_Result
-_0818E904: .4byte 0x03005AF0
+_0818E904: .4byte gSaveBlock2Ptr
 _0818E908: .4byte 0x00000D08
 _0818E90C:
 	ldr r1, _0818E920
@@ -351,7 +351,7 @@ _0818E91A:
 	b _0818E96C
 	.align 2, 0
 _0818E920: .4byte gSpecialVar_Result
-_0818E924: .4byte 0x03005AF0
+_0818E924: .4byte gSaveBlock2Ptr
 _0818E928: .4byte 0x00000D08
 .LGetDomeData_Case8:
 	bl ClearSelectedPartyOrder
@@ -369,7 +369,7 @@ _0818E928: .4byte 0x00000D08
 	b _0818E96C
 	.align 2, 0
 _0818E948: .4byte gSelectedOrderFromParty
-_0818E94C: .4byte 0x03005AF0
+_0818E94C: .4byte gSaveBlock2Ptr
 .LGetDomeData_Case9:
 	ldr r2, _0818E974
 	ldr r0, _0818E978
@@ -391,13 +391,13 @@ _0818E96C:
 	bx r0
 	.align 2, 0
 _0818E974: .4byte gSpecialVar_Result
-_0818E978: .4byte 0x03005AF0
+_0818E978: .4byte gSaveBlock2Ptr
 _0818E97C: .4byte 0x00000D0A
 _0818E980: .4byte 0x0000FFFD
 	thumb_func_end GetDomeData
 
 	thumb_func_start SetDomeData
-SetDomeData: @ 0x0818E984
+SetDomeData:
 	push {r4, r5, lr}
 	ldr r0, _0818E9B4
 	ldr r0, [r0]
@@ -422,7 +422,7 @@ _0818E9A8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0818E9B4: .4byte 0x03005AF0
+_0818E9B4: .4byte gSaveBlock2Ptr
 _0818E9B8: .4byte 0x00000CA9
 _0818E9BC: .4byte 0x000040CE
 _0818E9C0: .4byte gSpecialVar_0x8005
@@ -451,7 +451,7 @@ _0818E9C4: .4byte .LSetDomeData_JumpTable
 	strh r0, [r2]
 	b _0818EC7A
 	.align 2, 0
-_0818EA04: .4byte 0x03005AF0
+_0818EA04: .4byte gSaveBlock2Ptr
 _0818EA08: .4byte 0x00000D0C
 _0818EA0C: .4byte gSpecialVar_0x8006
 .LSetDomeData_Case1:
@@ -475,7 +475,7 @@ _0818EA0C: .4byte gSpecialVar_0x8006
 	b _0818EC7A
 	.align 2, 0
 _0818EA34: .4byte gSpecialVar_0x8006
-_0818EA38: .4byte 0x03005AF0
+_0818EA38: .4byte gSaveBlock2Ptr
 _0818EA3C: .4byte 0x00000CDC
 _0818EA40: .4byte gBattleDomeWinStreakFlags
 _0818EA44:
@@ -494,7 +494,7 @@ _0818EA44:
 	str r0, [r2]
 	b _0818EC7A
 	.align 2, 0
-_0818EA60: .4byte 0x03005AF0
+_0818EA60: .4byte gSaveBlock2Ptr
 _0818EA64: .4byte 0x00000CDC
 _0818EA68: .4byte gBattleDomeWinStreakMasks
 .LSetDomeData_Case2:
@@ -511,7 +511,7 @@ _0818EA68: .4byte gBattleDomeWinStreakMasks
 	rsbs r0, r0, #0
 	b _0818EBD0
 	.align 2, 0
-_0818EA84: .4byte 0x03005AF0
+_0818EA84: .4byte gSaveBlock2Ptr
 _0818EA88: .4byte gSpecialVar_0x8006
 _0818EA8C: .4byte 0x00000D08
 .LSetDomeData_Case3:
@@ -529,7 +529,7 @@ _0818EA8C: .4byte 0x00000D08
 	rsbs r0, r0, #0
 	b _0818EC50
 	.align 2, 0
-_0818EAAC: .4byte 0x03005AF0
+_0818EAAC: .4byte gSaveBlock2Ptr
 _0818EAB0: .4byte gSpecialVar_0x8006
 _0818EAB4: .4byte 0x00000D08
 .LSetDomeData_Case4:
@@ -541,7 +541,7 @@ _0818EAB4: .4byte 0x00000D08
 	adds r3, r3, r1
 	b _0818EC44
 	.align 2, 0
-_0818EAC8: .4byte 0x03005AF0
+_0818EAC8: .4byte gSaveBlock2Ptr
 _0818EACC: .4byte gSpecialVar_0x8006
 _0818EAD0: .4byte 0x00000D08
 .LSetDomeData_Case5:
@@ -559,7 +559,7 @@ _0818EAD0: .4byte 0x00000D08
 	rsbs r0, r0, #0
 	b _0818EC50
 	.align 2, 0
-_0818EAF0: .4byte 0x03005AF0
+_0818EAF0: .4byte gSaveBlock2Ptr
 _0818EAF4: .4byte gSpecialVar_0x8006
 _0818EAF8: .4byte 0x00000D08
 .LSetDomeData_Case6:
@@ -585,7 +585,7 @@ _0818EAF8: .4byte 0x00000D08
 	b _0818EC50
 	.align 2, 0
 _0818EB28: .4byte 0x000040CE
-_0818EB2C: .4byte 0x03005AF0
+_0818EB2C: .4byte gSaveBlock2Ptr
 _0818EB30: .4byte gSpecialVar_0x8006
 _0818EB34: .4byte 0x00000D08
 _0818EB38:
@@ -602,7 +602,7 @@ _0818EB38:
 	rsbs r0, r0, #0
 	b _0818EC50
 	.align 2, 0
-_0818EB50: .4byte 0x03005AF0
+_0818EB50: .4byte gSaveBlock2Ptr
 _0818EB54: .4byte gSpecialVar_0x8006
 _0818EB58: .4byte 0x00000D08
 _0818EB5C:
@@ -622,7 +622,7 @@ _0818EB5C:
 	rsbs r0, r0, #0
 	b _0818EC50
 	.align 2, 0
-_0818EB7C: .4byte 0x03005AF0
+_0818EB7C: .4byte gSaveBlock2Ptr
 _0818EB80: .4byte gSpecialVar_0x8006
 _0818EB84: .4byte 0x00000D08
 _0818EB88:
@@ -639,7 +639,7 @@ _0818EB88:
 	rsbs r0, r0, #0
 	b _0818EBD0
 	.align 2, 0
-_0818EBA0: .4byte 0x03005AF0
+_0818EBA0: .4byte gSaveBlock2Ptr
 _0818EBA4: .4byte gSpecialVar_0x8006
 _0818EBA8: .4byte 0x00000D08
 .LSetDomeData_Case7:
@@ -667,7 +667,7 @@ _0818EBD0:
 	b _0818EC7A
 	.align 2, 0
 _0818EBD8: .4byte 0x000040CE
-_0818EBDC: .4byte 0x03005AF0
+_0818EBDC: .4byte gSaveBlock2Ptr
 _0818EBE0: .4byte gSpecialVar_0x8006
 _0818EBE4: .4byte 0x00000D08
 _0818EBE8:
@@ -684,7 +684,7 @@ _0818EBE8:
 	rsbs r0, r0, #0
 	b _0818EC50
 	.align 2, 0
-_0818EC00: .4byte 0x03005AF0
+_0818EC00: .4byte gSaveBlock2Ptr
 _0818EC04: .4byte gSpecialVar_0x8006
 _0818EC08: .4byte 0x00000D08
 _0818EC0C:
@@ -704,7 +704,7 @@ _0818EC0C:
 	rsbs r0, r0, #0
 	b _0818EC50
 	.align 2, 0
-_0818EC2C: .4byte 0x03005AF0
+_0818EC2C: .4byte gSaveBlock2Ptr
 _0818EC30: .4byte gSpecialVar_0x8006
 _0818EC34: .4byte 0x00000D08
 _0818EC38:
@@ -727,7 +727,7 @@ _0818EC50:
 	strb r0, [r3]
 	b _0818EC7A
 	.align 2, 0
-_0818EC58: .4byte 0x03005AF0
+_0818EC58: .4byte gSaveBlock2Ptr
 _0818EC5C: .4byte gSpecialVar_0x8006
 _0818EC60: .4byte 0x00000D08
 .LSetDomeData_Case8:
@@ -747,12 +747,12 @@ _0818EC7A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818EC80: .4byte 0x03005AF0
+_0818EC80: .4byte gSaveBlock2Ptr
 _0818EC84: .4byte gSelectedOrderFromParty
 	thumb_func_end SetDomeData
 
 	thumb_func_start InitDomeTrainers
-InitDomeTrainers: @ 0x0818EC88
+InitDomeTrainers:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -975,7 +975,7 @@ _0818EE26:
 	adds r1, r7, #0
 	b _0818EEEE
 	.align 2, 0
-_0818EE48: .4byte 0x03005AF0
+_0818EE48: .4byte gSaveBlock2Ptr
 _0818EE4C: .4byte 0x00000CA9
 _0818EE50: .4byte 0x00000D0A
 _0818EE54: .4byte 0x000040CE
@@ -1459,7 +1459,7 @@ _0818F21E:
 	bl SwapDomeTrainers
 	b _0818F25C
 	.align 2, 0
-_0818F22C: .4byte 0x03005AF0
+_0818F22C: .4byte gSaveBlock2Ptr
 _0818F230: .4byte 0x00000D28
 _0818F234: .4byte 0x00000D24
 _0818F238: .4byte 0x000003FF
@@ -1551,7 +1551,7 @@ _0818F2D0:
 	b _0818F31A
 	.align 2, 0
 _0818F2F0: .4byte 0x00000D24
-_0818F2F4: .4byte 0x03005AF0
+_0818F2F4: .4byte gSaveBlock2Ptr
 _0818F2F8: .4byte 0x000003FF
 _0818F2FC: .4byte gBattleDomeTrainerNamePositions
 _0818F300: .4byte 0xFFFFFC00
@@ -1608,12 +1608,12 @@ _0818F34A:
 _0818F368: .4byte 0x00000D28
 _0818F36C: .4byte 0xFFFFFC00
 _0818F370: .4byte 0x000003FE
-_0818F374: .4byte 0x03005AF0
+_0818F374: .4byte gSaveBlock2Ptr
 _0818F378: .4byte 0x00000D64
 	thumb_func_end InitDomeTrainers
 
 	thumb_func_start CalcDomeMonStats
-CalcDomeMonStats: @ 0x0818F37C
+CalcDomeMonStats:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1858,7 +1858,7 @@ _0818F55C: .4byte gSpeciesInfo
 	thumb_func_end CalcDomeMonStats
 
 	thumb_func_start SwapDomeTrainers
-SwapDomeTrainers: @ 0x0818F560
+SwapDomeTrainers:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1938,14 +1938,14 @@ _0818F5D0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818F5FC: .4byte 0x03005AF0
+_0818F5FC: .4byte gSaveBlock2Ptr
 _0818F600: .4byte 0x00000D24
 _0818F604: .4byte 0xFFFFFC00
 _0818F608: .4byte 0x00000D64
 	thumb_func_end SwapDomeTrainers
 
 	thumb_func_start BufferDomeRoundText
-BufferDomeRoundText: @ 0x0818F60C
+BufferDomeRoundText:
 	push {lr}
 	ldr r0, _0818F62C
 	ldr r2, _0818F630
@@ -1963,12 +1963,12 @@ BufferDomeRoundText: @ 0x0818F60C
 	.align 2, 0
 _0818F62C: .4byte gStringVar1
 _0818F630: .4byte gRoundsStringTable
-_0818F634: .4byte 0x03005AF0
+_0818F634: .4byte gSaveBlock2Ptr
 _0818F638: .4byte 0x00000CB2
 	thumb_func_end BufferDomeRoundText
 
 	thumb_func_start BufferDomeOpponentName
-BufferDomeOpponentName: @ 0x0818F63C
+BufferDomeOpponentName:
 	push {lr}
 	ldr r0, _0818F664
 	ldr r2, _0818F668
@@ -1990,14 +1990,14 @@ BufferDomeOpponentName: @ 0x0818F63C
 	.align 2, 0
 _0818F664: .4byte gStringVar1
 _0818F668: .4byte gRoundsStringTable
-_0818F66C: .4byte 0x03005AF0
+_0818F66C: .4byte gSaveBlock2Ptr
 _0818F670: .4byte 0x00000CB2
 _0818F674: .4byte gStringVar2
 _0818F678: .4byte gTrainerBattleOpponent_A
 	thumb_func_end BufferDomeOpponentName
 
 	thumb_func_start InitDomeOpponentParty
-InitDomeOpponentParty: @ 0x0818F67C
+InitDomeOpponentParty:
 	push {r4, r5, lr}
 	ldr r1, _0818F6C0
 	movs r0, #0
@@ -2035,7 +2035,7 @@ _0818F6CC: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitDomeOpponentParty
 
 	thumb_func_start CreateDomeOpponentMon
-CreateDomeOpponentMon: @ 0x0818F6D0
+CreateDomeOpponentMon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2204,14 +2204,14 @@ _0818F7D0:
 	bx r0
 	.align 2, 0
 _0818F824: .4byte gEnemyParty
-_0818F828: .4byte 0x03005AF0
+_0818F828: .4byte gSaveBlock2Ptr
 _0818F82C: .4byte 0x00000D64
 _0818F830: .4byte gFacilityTrainerMons
 _0818F834: .4byte gBattleFrontierHeldItems
 	thumb_func_end CreateDomeOpponentMon
 
 	thumb_func_start CreateDomeOpponentMons
-CreateDomeOpponentMons: @ 0x0818F838
+CreateDomeOpponentMons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2291,7 +2291,7 @@ _0818F8C8:
 	thumb_func_end CreateDomeOpponentMons
 
 	thumb_func_start GetDomeTrainerMonCountInBits
-GetDomeTrainerMonCountInBits: @ 0x0818F8D4
+GetDomeTrainerMonCountInBits:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -2326,7 +2326,7 @@ _0818F912:
 	thumb_func_end GetDomeTrainerMonCountInBits
 
 	thumb_func_start SelectOpponentMons_Good
-SelectOpponentMons_Good: @ 0x0818F918
+SelectOpponentMons_Good:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2387,7 +2387,7 @@ _0818F95C:
 	lsrs r4, r4, #0x10
 	b _0818F9BC
 	.align 2, 0
-_0818F98C: .4byte 0x03005AF0
+_0818F98C: .4byte gSaveBlock2Ptr
 _0818F990: .4byte 0x00000D24
 _0818F994: .4byte 0x000003FE
 _0818F998:
@@ -2452,7 +2452,7 @@ _0818FA10: .4byte gPlayerParty
 	thumb_func_end SelectOpponentMons_Good
 
 	thumb_func_start SelectOpponentMons_Bad
-SelectOpponentMons_Bad: @ 0x0818FA14
+SelectOpponentMons_Bad:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2513,7 +2513,7 @@ _0818FA58:
 	lsrs r4, r4, #0x10
 	b _0818FAB8
 	.align 2, 0
-_0818FA88: .4byte 0x03005AF0
+_0818FA88: .4byte gSaveBlock2Ptr
 _0818FA8C: .4byte 0x00000D24
 _0818FA90: .4byte 0x000003FE
 _0818FA94:
@@ -2578,7 +2578,7 @@ _0818FB0C: .4byte gPlayerParty
 	thumb_func_end SelectOpponentMons_Bad
 
 	thumb_func_start SelectOpponentMonsFromParty
-SelectOpponentMonsFromParty: @ 0x0818FB10
+SelectOpponentMonsFromParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2725,7 +2725,7 @@ _0818FC18: .4byte gBitTable
 	thumb_func_end SelectOpponentMonsFromParty
 
 	thumb_func_start GetTypeEffectivenessPoints
-GetTypeEffectivenessPoints: @ 0x0818FC1C
+GetTypeEffectivenessPoints:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2967,7 +2967,7 @@ _0818FDB2:
 	thumb_func_end GetTypeEffectivenessPoints
 
 	thumb_func_start GetDomeTrainerMonIvs
-GetDomeTrainerMonIvs: @ 0x0818FDC4
+GetDomeTrainerMonIvs:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -3000,7 +3000,7 @@ _0818FDF6:
 	thumb_func_end GetDomeTrainerMonIvs
 
 	thumb_func_start TournamentIdOfOpponent
-TournamentIdOfOpponent: @ 0x0818FDFC
+TournamentIdOfOpponent:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -3043,7 +3043,7 @@ _0818FE34:
 	adds r4, #8
 	b _0818FE62
 	.align 2, 0
-_0818FE4C: .4byte 0x03005AF0
+_0818FE4C: .4byte gSaveBlock2Ptr
 _0818FE50: .4byte 0x00000D24
 _0818FE54: .4byte gBattleDomeIdToOpponentId
 _0818FE58:
@@ -3131,7 +3131,7 @@ _0818FEEE:
 	thumb_func_end TournamentIdOfOpponent
 
 	thumb_func_start SetDomeOpponentId
-SetDomeOpponentId: @ 0x0818FEF4
+SetDomeOpponentId:
 	push {lr}
 	bl TrainerIdOfPlayerOpponent
 	ldr r1, _0818FF04
@@ -3143,7 +3143,7 @@ _0818FF04: .4byte gTrainerBattleOpponent_A
 	thumb_func_end SetDomeOpponentId
 
 	thumb_func_start TrainerIdOfPlayerOpponent
-TrainerIdOfPlayerOpponent: @ 0x0818FF08
+TrainerIdOfPlayerOpponent:
 	push {r4, lr}
 	ldr r0, _0818FF30
 	ldr r4, [r0]
@@ -3163,14 +3163,14 @@ TrainerIdOfPlayerOpponent: @ 0x0818FF08
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0818FF30: .4byte 0x03005AF0
+_0818FF30: .4byte gSaveBlock2Ptr
 _0818FF34: .4byte 0x00000CB2
 _0818FF38: .4byte 0x000003FF
 _0818FF3C: .4byte 0x00000D24
 	thumb_func_end TrainerIdOfPlayerOpponent
 
 	thumb_func_start SetDomeOpponentGraphicsId
-SetDomeOpponentGraphicsId: @ 0x0818FF40
+SetDomeOpponentGraphicsId:
 	push {lr}
 	ldr r0, _0818FF50
 	ldrh r0, [r0]
@@ -3183,7 +3183,7 @@ _0818FF50: .4byte gTrainerBattleOpponent_A
 	thumb_func_end SetDomeOpponentGraphicsId
 
 	thumb_func_start SaveDomeChallenge
-SaveDomeChallenge: @ 0x0818FF54
+SaveDomeChallenge:
 	push {r4, lr}
 	ldr r4, _0818FF88
 	ldr r0, [r4]
@@ -3208,14 +3208,14 @@ SaveDomeChallenge: @ 0x0818FF54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818FF88: .4byte 0x03005AF0
+_0818FF88: .4byte gSaveBlock2Ptr
 _0818FF8C: .4byte gSpecialVar_0x8005
 _0818FF90: .4byte 0x00000CA8
 _0818FF94: .4byte 0x00000CA9
 	thumb_func_end SaveDomeChallenge
 
 	thumb_func_start UpdateDomeStreaks
-UpdateDomeStreaks: @ 0x0818FF98
+UpdateDomeStreaks:
 	push {r4, r5, lr}
 	ldr r5, _0818FFF8
 	ldr r0, [r5]
@@ -3267,7 +3267,7 @@ _0818FFF2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818FFF8: .4byte 0x03005AF0
+_0818FFF8: .4byte gSaveBlock2Ptr
 _0818FFFC: .4byte 0x00000CA9
 _08190000: .4byte 0x000040CE
 _08190004: .4byte 0x00000D0C
@@ -3305,12 +3305,12 @@ ShowDomeOpponentInfo:
 	bx r0
 	.align 2, 0
 _08190050: .4byte Task_ShowOpponentInfo
-_08190054: .4byte 0x03005B60
+_08190054: .4byte gTasks
 _08190058: .4byte CB2_BattleDome
 	thumb_func_end ShowDomeOpponentInfo
 
 	thumb_func_start Task_ShowOpponentInfo
-Task_ShowOpponentInfo: @ 0x0819005C
+Task_ShowOpponentInfo:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3342,7 +3342,7 @@ Task_ShowOpponentInfo: @ 0x0819005C
 	beq _081900AA
 	b _081903CE
 	.align 2, 0
-_08190098: .4byte 0x03005B60
+_08190098: .4byte gTasks
 _0819009C:
 	cmp r4, #2
 	bne _081900A2
@@ -3427,7 +3427,7 @@ _08190142:
 	.align 2, 0
 _08190158: .4byte gBattle_BG2_X
 _0819015C: .4byte gBattle_BG2_Y
-_08190160: .4byte 0x03005B60
+_08190160: .4byte gTasks
 _08190164:
 	movs r0, #0x50
 	movs r1, #0
@@ -3467,7 +3467,7 @@ _08190164:
 	strb r0, [r1]
 	b _0819025E
 	.align 2, 0
-_081901C8: .4byte 0x030030BC
+_081901C8: .4byte gReservedSpritePaletteCount
 _081901CC:
 	ldr r1, _08190268
 	movs r5, #0x80
@@ -3597,7 +3597,7 @@ _081902A6:
 _081902F4: .4byte VblankCb0_BattleDome
 _081902F8: .4byte sInfoCard
 _081902FC: .4byte Task_HandleInfoCardInput
-_08190300: .4byte 0x03005B60
+_08190300: .4byte gTasks
 _08190304:
 	lsrs r1, r5, #0x18
 	movs r0, #0
@@ -3708,7 +3708,7 @@ _081903E8: .4byte gBattleDomeTourneyTreeHorizontalArrowSpriteTemplate
 	thumb_func_end Task_ShowOpponentInfo
 
 	thumb_func_start SpriteCb_TrainerIconCardScrollUp
-SpriteCb_TrainerIconCardScrollUp: @ 0x081903EC
+SpriteCb_TrainerIconCardScrollUp:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x22]
@@ -3824,7 +3824,7 @@ _081904B8: .4byte sInfoCard
 	thumb_func_end SpriteCb_TrainerIconCardScrollDown
 
 	thumb_func_start SpriteCb_TrainerIconCardScrollLeft
-SpriteCb_TrainerIconCardScrollLeft: @ 0x081904BC
+SpriteCb_TrainerIconCardScrollLeft:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x20]
@@ -3958,7 +3958,7 @@ _081905A6:
 	thumb_func_end SpriteCb_MonIcon
 
 	thumb_func_start SpriteCb_MonIconCardScrollUp
-SpriteCb_MonIconCardScrollUp: @ 0x081905AC
+SpriteCb_MonIconCardScrollUp:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x34
@@ -4090,7 +4090,7 @@ _081906A0: .4byte sInfoCard
 	thumb_func_end SpriteCb_MonIconCardScrollDown
 
 	thumb_func_start SpriteCb_MonIconCardScrollLeft
-SpriteCb_MonIconCardScrollLeft: @ 0x081906A4
+SpriteCb_MonIconCardScrollLeft:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x34
@@ -4223,7 +4223,7 @@ _08190798: .4byte sInfoCard
 	thumb_func_end SpriteCb_MonIconCardScrollRight
 
 	thumb_func_start SpriteCB_HorizontalScrollArrow
-SpriteCB_HorizontalScrollArrow: @ 0x0819079C
+SpriteCB_HorizontalScrollArrow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4308,9 +4308,9 @@ _08190830:
 	ldrsh r0, [r0, r7]
 	b _081908A8
 	.align 2, 0
-_08190840: .4byte 0x03005B60
+_08190840: .4byte gTasks
 _08190844: .4byte gBattleDomeTourneyTreeTrainerIds
-_08190848: .4byte 0x03005AF0
+_08190848: .4byte gSaveBlock2Ptr
 _0819084C: .4byte 0x00000CB2
 _08190850: .4byte 0x00000D25
 _08190854: .4byte sInfoCard
@@ -4379,7 +4379,7 @@ _081908B8:
 	thumb_func_end SpriteCB_HorizontalScrollArrow
 
 	thumb_func_start SpriteCB_VerticalScrollArrow
-SpriteCB_VerticalScrollArrow: @ 0x081908C8
+SpriteCB_VerticalScrollArrow:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0x2e
@@ -4400,7 +4400,7 @@ SpriteCB_VerticalScrollArrow: @ 0x081908C8
 	bne _08190902
 	b _0819091C
 	.align 2, 0
-_081908F0: .4byte 0x03005B60
+_081908F0: .4byte gTasks
 _081908F4: .4byte sInfoCard
 _081908F8:
 	ldr r0, _08190918
@@ -4469,7 +4469,7 @@ _08190962:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0819096C: .4byte 0x03005B60
+_0819096C: .4byte gTasks
 _08190970: .4byte .LTask_HandleInfoCardInput_JumpTable1
 .LTask_HandleInfoCardInput_JumpTable1: @ jump table
 	.4byte .LTask_HandleInfoCardInput_Case0 @ case 0
@@ -4510,7 +4510,7 @@ _081909AC:
 	bl _08191E5E
 	.align 2, 0
 _081909D0: .4byte gPaletteFade
-_081909D4: .4byte 0x03005B60
+_081909D4: .4byte gTasks
 .LTask_HandleInfoCardInput_Case1:
 	ldr r0, _081909FC
 	ldrb r1, [r0, #7]
@@ -4531,7 +4531,7 @@ _081909E8:
 	bl _08191E5E
 	.align 2, 0
 _081909FC: .4byte gPaletteFade
-_08190A00: .4byte 0x03005B60
+_08190A00: .4byte gTasks
 _08190A04:
 	mov r0, r8
 	bl Task_GetInfoCardInput
@@ -4564,7 +4564,7 @@ _08190A22:
 	strh r1, [r0, #8]
 	bl _08191E5E
 	.align 2, 0
-_08190A48: .4byte 0x03005B60
+_08190A48: .4byte gTasks
 _08190A4C:
 	ldr r1, _08190AA0
 	mov r4, r8
@@ -4609,7 +4609,7 @@ _08190A8E:
 	strh r0, [r1, #8]
 	bl _08191E5E
 	.align 2, 0
-_08190AA0: .4byte 0x03005B60
+_08190AA0: .4byte gTasks
 _08190AA4:
 	mov r6, r8
 	lsls r1, r6, #2
@@ -4631,7 +4631,7 @@ _08190AC0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08190ACC: .4byte 0x03005B60
+_08190ACC: .4byte gTasks
 _08190AD0: .4byte .LTask_HandleInfoCardInput_JumpTable2
 .LTask_HandleInfoCardInput_JumpTable2: @ jump table
 	.4byte .LTask_HandleInfoCardInput_Case0_4 @ case 0
@@ -4664,7 +4664,7 @@ _08190AD0: .4byte .LTask_HandleInfoCardInput_JumpTable2
 	strh r0, [r1]
 	b _08190B42
 	.align 2, 0
-_08190B1C: .4byte 0x03005B60
+_08190B1C: .4byte gTasks
 _08190B20: .4byte gBattle_BG0_X
 _08190B24: .4byte gBattle_BG0_Y
 _08190B28: .4byte gBattle_BG1_X
@@ -4722,7 +4722,7 @@ _08190B98: .4byte sInfoCard
 _08190B9C: .4byte gBattle_BG2_X
 _08190BA0: .4byte gBattle_BG2_Y
 _08190BA4: .4byte gBattleDomeTourneyTreeTrainerIds
-_08190BA8: .4byte 0x03005B60
+_08190BA8: .4byte gTasks
 _08190BAC:
 	ldr r1, _08190BE8
 	movs r6, #0x80
@@ -4757,7 +4757,7 @@ _08190BAC:
 _08190BE8: .4byte gBattle_BG2_X
 _08190BEC: .4byte gBattle_BG2_Y
 _08190BF0: .4byte gBattleDomeTourneyTreeTrainerIds
-_08190BF4: .4byte 0x03005B60
+_08190BF4: .4byte gTasks
 _08190BF8:
 	ldr r6, _08190C44
 	ldr r1, [r6]
@@ -4797,7 +4797,7 @@ _08190BF8:
 	b _08190CE0
 	.align 2, 0
 _08190C44: .4byte sInfoCard
-_08190C48: .4byte 0x03005B60
+_08190C48: .4byte gTasks
 _08190C4C: .4byte gBattle_BG2_X
 _08190C50: .4byte gBattle_BG2_Y
 _08190C54:
@@ -4836,7 +4836,7 @@ _08190C54:
 	bl DisplayTrainerInfoOnCard
 	b _08190CE0
 	.align 2, 0
-_08190C9C: .4byte 0x03005B60
+_08190C9C: .4byte gTasks
 _08190CA0: .4byte gBattle_BG2_X
 _08190CA4: .4byte gBattle_BG2_Y
 _08190CA8:
@@ -4928,7 +4928,7 @@ _08190CFA:
 	.align 2, 0
 _08190D50: .4byte gBattle_BG2_X
 _08190D54: .4byte gBattle_BG2_Y
-_08190D58: .4byte 0x03005B60
+_08190D58: .4byte gTasks
 _08190D5C: .4byte sInfoCard
 _08190D60: .4byte gSprites
 _08190D64: .4byte SpriteCb_TrainerIconCardScrollUp
@@ -5029,7 +5029,7 @@ _08190DCA:
 _08190E1C: .4byte SpriteCb_MonIconCardScrollUp
 _08190E20: .4byte sInfoCard
 _08190E24: .4byte gSprites
-_08190E28: .4byte 0x03005B60
+_08190E28: .4byte gTasks
 _08190E2C: .4byte SpriteCb_TrainerIconCardScrollUp
 _08190E30:
 	mov r2, ip
@@ -5078,7 +5078,7 @@ _08190E70:
 	bl _08191C44
 	.align 2, 0
 _08190E88: .4byte SpriteCb_MonIconCardScrollUp
-_08190E8C: .4byte 0x03005B60
+_08190E8C: .4byte gTasks
 .LTask_HandleInfoCardInput_Case1_5:
 	mov r0, sb
 	add r0, r8
@@ -5102,7 +5102,7 @@ _08190E8C: .4byte 0x03005B60
 	strh r0, [r1]
 	b _08190EE8
 	.align 2, 0
-_08190EBC: .4byte 0x03005B60
+_08190EBC: .4byte gTasks
 _08190EC0: .4byte gBattle_BG0_X
 _08190EC4: .4byte gBattle_BG0_Y
 _08190EC8: .4byte gBattle_BG1_X
@@ -5161,7 +5161,7 @@ _08190F3C: .4byte sInfoCard
 _08190F40: .4byte gBattle_BG2_X
 _08190F44: .4byte gBattle_BG2_Y
 _08190F48: .4byte gBattleDomeTourneyTreeTrainerIds
-_08190F4C: .4byte 0x03005B60
+_08190F4C: .4byte gTasks
 _08190F50:
 	ldr r0, _08190F88
 	movs r4, #0
@@ -5193,7 +5193,7 @@ _08190F50:
 _08190F88: .4byte gBattle_BG2_X
 _08190F8C: .4byte gBattle_BG2_Y
 _08190F90: .4byte gBattleDomeTourneyTreeTrainerIds
-_08190F94: .4byte 0x03005B60
+_08190F94: .4byte gTasks
 _08190F98:
 	ldr r6, _08190FE0
 	ldr r1, [r6]
@@ -5231,7 +5231,7 @@ _08190F98:
 	b _08191078
 	.align 2, 0
 _08190FE0: .4byte sInfoCard
-_08190FE4: .4byte 0x03005B60
+_08190FE4: .4byte gTasks
 _08190FE8: .4byte gBattle_BG2_X
 _08190FEC: .4byte gBattle_BG2_Y
 _08190FF0:
@@ -5268,7 +5268,7 @@ _08190FF0:
 	bl DisplayTrainerInfoOnCard
 	b _08191078
 	.align 2, 0
-_08191034: .4byte 0x03005B60
+_08191034: .4byte gTasks
 _08191038: .4byte gBattle_BG2_X
 _0819103C: .4byte gBattle_BG2_Y
 _08191040:
@@ -5360,7 +5360,7 @@ _08191092:
 	.align 2, 0
 _081910E8: .4byte gBattle_BG2_X
 _081910EC: .4byte gBattle_BG2_Y
-_081910F0: .4byte 0x03005B60
+_081910F0: .4byte gTasks
 _081910F4: .4byte sInfoCard
 _081910F8: .4byte gSprites
 _081910FC: .4byte SpriteCb_TrainerIconCardScrollDown
@@ -5461,7 +5461,7 @@ _08191162:
 _081911B4: .4byte SpriteCb_MonIconCardScrollDown
 _081911B8: .4byte sInfoCard
 _081911BC: .4byte gSprites
-_081911C0: .4byte 0x03005B60
+_081911C0: .4byte gTasks
 _081911C4: .4byte SpriteCb_TrainerIconCardScrollDown
 _081911C8:
 	mov r2, ip
@@ -5510,7 +5510,7 @@ _08191208:
 	bl _08191C44
 	.align 2, 0
 _08191220: .4byte SpriteCb_MonIconCardScrollDown
-_08191224: .4byte 0x03005B60
+_08191224: .4byte gTasks
 _08191228:
 	mov r0, sb
 	add r0, r8
@@ -5535,7 +5535,7 @@ _08191228:
 	strh r1, [r0]
 	b _0819127E
 	.align 2, 0
-_08191254: .4byte 0x03005B60
+_08191254: .4byte gTasks
 _08191258: .4byte gBattle_BG0_X
 _0819125C: .4byte gBattle_BG0_Y
 _08191260: .4byte gBattle_BG1_X
@@ -5594,7 +5594,7 @@ _081912D0: .4byte sInfoCard
 _081912D4: .4byte gBattle_BG2_X
 _081912D8: .4byte gBattle_BG2_Y
 _081912DC: .4byte gBattleDomeTourneyTreeTrainerIds
-_081912E0: .4byte 0x03005B60
+_081912E0: .4byte gTasks
 _081912E4:
 	ldr r1, _08191394
 	movs r6, #0x80
@@ -5688,7 +5688,7 @@ _0819133C:
 _08191394: .4byte gBattle_BG2_X
 _08191398: .4byte gBattle_BG2_Y
 _0819139C: .4byte gBattleDomeIdToMatchNumber
-_081913A0: .4byte 0x03005B60
+_081913A0: .4byte gTasks
 _081913A4: .4byte sInfoCard
 _081913A8: .4byte gSprites
 _081913AC: .4byte SpriteCb_TrainerIconCardScrollLeft
@@ -5789,7 +5789,7 @@ _08191412:
 _08191464: .4byte SpriteCb_MonIconCardScrollLeft
 _08191468: .4byte sInfoCard
 _0819146C: .4byte gSprites
-_08191470: .4byte 0x03005B60
+_08191470: .4byte gTasks
 _08191474: .4byte SpriteCb_TrainerIconCardScrollLeft
 _08191478:
 	mov r2, ip
@@ -5838,7 +5838,7 @@ _081914B8:
 	b _08191C44
 	.align 2, 0
 _081914D0: .4byte SpriteCb_MonIconCardScrollLeft
-_081914D4: .4byte 0x03005B60
+_081914D4: .4byte gTasks
 _081914D8:
 	mov r0, sb
 	add r0, r8
@@ -5863,7 +5863,7 @@ _081914D8:
 	strh r1, [r0]
 	b _0819152E
 	.align 2, 0
-_08191504: .4byte 0x03005B60
+_08191504: .4byte gTasks
 _08191508: .4byte gBattle_BG0_X
 _0819150C: .4byte gBattle_BG0_Y
 _08191510: .4byte gBattle_BG1_X
@@ -5913,7 +5913,7 @@ _0819156C: .4byte gBattle_BG1_Y
 _08191570: .4byte sInfoCard
 _08191574: .4byte gBattle_BG2_X
 _08191578: .4byte gBattle_BG2_Y
-_0819157C: .4byte 0x03005B60
+_0819157C: .4byte gTasks
 _08191580:
 	ldr r1, _08191624
 	movs r0, #0
@@ -6001,7 +6001,7 @@ _081915CE:
 	.align 2, 0
 _08191624: .4byte gBattle_BG2_X
 _08191628: .4byte gBattle_BG2_Y
-_0819162C: .4byte 0x03005B60
+_0819162C: .4byte gTasks
 _08191630: .4byte sInfoCard
 _08191634: .4byte gSprites
 _08191638: .4byte SpriteCb_TrainerIconCardScrollLeft
@@ -6102,7 +6102,7 @@ _0819169E:
 _081916F0: .4byte SpriteCb_MonIconCardScrollLeft
 _081916F4: .4byte sInfoCard
 _081916F8: .4byte gSprites
-_081916FC: .4byte 0x03005B60
+_081916FC: .4byte gTasks
 _08191700: .4byte SpriteCb_TrainerIconCardScrollLeft
 _08191704:
 	mov r2, ip
@@ -6151,7 +6151,7 @@ _08191744:
 	b _08191C44
 	.align 2, 0
 _0819175C: .4byte SpriteCb_MonIconCardScrollLeft
-_08191760: .4byte 0x03005B60
+_08191760: .4byte gTasks
 _08191764:
 	mov r0, sb
 	add r0, r8
@@ -6176,7 +6176,7 @@ _08191764:
 	strh r1, [r0]
 	b _081917BA
 	.align 2, 0
-_08191790: .4byte 0x03005B60
+_08191790: .4byte gTasks
 _08191794: .4byte gBattle_BG0_X
 _08191798: .4byte gBattle_BG0_Y
 _0819179C: .4byte gBattle_BG1_X
@@ -6301,7 +6301,7 @@ _08191890: .4byte gBattle_BG2_X
 _08191894: .4byte gBattle_BG2_Y
 _08191898: .4byte gBattleDomeIdToMatchNumber
 _0819189C: .4byte sInfoCard
-_081918A0: .4byte 0x03005B60
+_081918A0: .4byte gTasks
 _081918A4: .4byte gSprites
 _081918A8: .4byte SpriteCb_TrainerIconCardScrollRight
 _081918AC:
@@ -6402,7 +6402,7 @@ _08191910:
 _08191964: .4byte SpriteCb_MonIconCardScrollRight
 _08191968: .4byte sInfoCard
 _0819196C: .4byte gSprites
-_08191970: .4byte 0x03005B60
+_08191970: .4byte gTasks
 _08191974: .4byte SpriteCb_TrainerIconCardScrollRight
 _08191978:
 	mov r2, ip
@@ -6468,7 +6468,7 @@ _081919C4:
 	strh r1, [r0]
 	b _08191A1A
 	.align 2, 0
-_081919F0: .4byte 0x03005B60
+_081919F0: .4byte gTasks
 _081919F4: .4byte gBattle_BG0_X
 _081919F8: .4byte gBattle_BG0_Y
 _081919FC: .4byte gBattle_BG1_X
@@ -6518,7 +6518,7 @@ _08191A58: .4byte gBattle_BG1_Y
 _08191A5C: .4byte sInfoCard
 _08191A60: .4byte gBattle_BG2_X
 _08191A64: .4byte gBattle_BG2_Y
-_08191A68: .4byte 0x03005B60
+_08191A68: .4byte gTasks
 _08191A6C:
 	ldr r1, _08191B10
 	movs r0, #0
@@ -6606,7 +6606,7 @@ _08191ABA:
 	.align 2, 0
 _08191B10: .4byte gBattle_BG2_X
 _08191B14: .4byte gBattle_BG2_Y
-_08191B18: .4byte 0x03005B60
+_08191B18: .4byte gTasks
 _08191B1C: .4byte sInfoCard
 _08191B20: .4byte gSprites
 _08191B24: .4byte SpriteCb_TrainerIconCardScrollRight
@@ -6707,7 +6707,7 @@ _08191B8A:
 _08191BDC: .4byte SpriteCb_MonIconCardScrollRight
 _08191BE0: .4byte sInfoCard
 _08191BE4: .4byte gSprites
-_08191BE8: .4byte 0x03005B60
+_08191BE8: .4byte gTasks
 _08191BEC: .4byte SpriteCb_TrainerIconCardScrollRight
 _08191BF0:
 	mov r2, ip
@@ -6760,7 +6760,7 @@ _08191C44:
 	b _08191E5E
 	.align 2, 0
 _08191C4C: .4byte SpriteCb_MonIconCardScrollRight
-_08191C50: .4byte 0x03005B60
+_08191C50: .4byte gTasks
 .LTask_HandleInfoCardInput_Case4:
 	mov r4, r8
 	lsls r0, r4, #2
@@ -6786,7 +6786,7 @@ _08191C50: .4byte 0x03005B60
 	ldr r1, _08191C90
 	b _08191D00
 	.align 2, 0
-_08191C84: .4byte 0x03005B60
+_08191C84: .4byte gTasks
 _08191C88: .4byte gBattle_BG0_Y
 _08191C8C: .4byte gBattle_BG1_Y
 _08191C90: .4byte gBattle_BG2_Y
@@ -6815,7 +6815,7 @@ _08191C90: .4byte gBattle_BG2_Y
 	ldr r1, _08191CD0
 	b _08191D44
 	.align 2, 0
-_08191CC4: .4byte 0x03005B60
+_08191CC4: .4byte gTasks
 _08191CC8: .4byte gBattle_BG0_Y
 _08191CCC: .4byte gBattle_BG1_Y
 _08191CD0: .4byte gBattle_BG2_Y
@@ -6848,7 +6848,7 @@ _08191D00:
 	strh r0, [r1]
 	b _08191E5E
 	.align 2, 0
-_08191D08: .4byte 0x03005B60
+_08191D08: .4byte gTasks
 _08191D0C: .4byte gBattle_BG0_X
 _08191D10: .4byte gBattle_BG1_X
 _08191D14: .4byte gBattle_BG2_X
@@ -6881,7 +6881,7 @@ _08191D44:
 	strh r0, [r1]
 	b _08191E5E
 	.align 2, 0
-_08191D4C: .4byte 0x03005B60
+_08191D4C: .4byte gTasks
 _08191D50: .4byte gBattle_BG0_X
 _08191D54: .4byte gBattle_BG1_X
 _08191D58: .4byte gBattle_BG2_X
@@ -7019,11 +7019,11 @@ _08191E5E:
 	bx r0
 	.align 2, 0
 _08191E70: .4byte Task_ShowTourneyTree
-_08191E74: .4byte 0x03005B60
+_08191E74: .4byte gTasks
 	thumb_func_end Task_HandleInfoCardInput
 
 	thumb_func_start Task_GetInfoCardInput
-Task_GetInfoCardInput: @ 0x08191E78
+Task_GetInfoCardInput:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7091,9 +7091,9 @@ _08191EDC:
 	movs r5, #0xf
 	b _08191F12
 	.align 2, 0
-_08191EF8: .4byte 0x03005B60
+_08191EF8: .4byte gTasks
 _08191EFC: .4byte gBattleDomeTourneyTreeTrainerIds
-_08191F00: .4byte 0x03005AF0
+_08191F00: .4byte gSaveBlock2Ptr
 _08191F04: .4byte 0x00000CB2
 _08191F08: .4byte gMain
 _08191F0C: .4byte sInfoCard
@@ -7214,10 +7214,10 @@ _08191FC2:
 	adds r0, r0, r3
 	b _081920DE
 	.align 2, 0
-_08191FE8: .4byte 0x03005AF0
+_08191FE8: .4byte gSaveBlock2Ptr
 _08191FEC: .4byte 0x00000D25
 _08191FF0: .4byte sInfoCard
-_08191FF4: .4byte 0x03005B60
+_08191FF4: .4byte gTasks
 _08191FF8: .4byte gBattleDomeTrainerAndRoundToLastMatchCardNum
 _08191FFC:
 	lsls r0, r6, #2
@@ -7227,7 +7227,7 @@ _08191FFC:
 	adds r0, r0, r3
 	b _081920FA
 	.align 2, 0
-_08192008: .4byte 0x03005B60
+_08192008: .4byte gTasks
 _0819200C:
 	movs r0, #0x40
 	ands r0, r4
@@ -7327,7 +7327,7 @@ _081920A2:
 	b _081920DE
 	.align 2, 0
 _081920C0: .4byte sInfoCard
-_081920C4: .4byte 0x03005B60
+_081920C4: .4byte gTasks
 _081920C8: .4byte gBattleDomeTournamentIdToPairedTrainerIds
 _081920CC:
 	cmp r1, #2
@@ -7345,7 +7345,7 @@ _081920DE:
 	strh r0, [r1, #0xa]
 	b _081920FC
 	.align 2, 0
-_081920E8: .4byte 0x03005B60
+_081920E8: .4byte gTasks
 _081920EC: .4byte gBattleDomeTournamentIdToPairedTrainerIds
 _081920F0:
 	lsls r0, r6, #2
@@ -7387,11 +7387,11 @@ _08192128:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08192138: .4byte 0x03005B60
+_08192138: .4byte gTasks
 	thumb_func_end Task_GetInfoCardInput
 
 	thumb_func_start DisplayTrainerInfoOnCard
-DisplayTrainerInfoOnCard: @ 0x0819213C
+DisplayTrainerInfoOnCard:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7480,7 +7480,7 @@ _081921D0:
 	lsrs r0, r0, #0x10
 	b _08192212
 	.align 2, 0
-_081921E4: .4byte 0x03005AF0
+_081921E4: .4byte gSaveBlock2Ptr
 _081921E8: .4byte 0x00000D24
 _081921EC: .4byte 0xFFFFFF00
 _081921F0: .4byte 0x000003FF
@@ -7577,7 +7577,7 @@ _081922A0: .4byte 0x0000FFFF
 _081922A4: .4byte sInfoCard
 _081922A8: .4byte gSprites
 _081922AC: .4byte 0x000003FF
-_081922B0: .4byte 0x03005AF0
+_081922B0: .4byte gSaveBlock2Ptr
 _081922B4: .4byte 0x00000D64
 _081922B8: .4byte gBattleDomeInfoTrainerMonX
 _081922BC:
@@ -7599,7 +7599,7 @@ _081922BC:
 	b _0819230C
 	.align 2, 0
 _081922DC: .4byte 0x000003FE
-_081922E0: .4byte 0x03005AF0
+_081922E0: .4byte gSaveBlock2Ptr
 _081922E4: .4byte 0x00000D64
 _081922E8: .4byte gBattleDomeInfoTrainerMonX
 _081922EC:
@@ -7711,7 +7711,7 @@ _08192366:
 	ldrb r5, [r0]
 	b _081923FE
 	.align 2, 0
-_081923C0: .4byte 0x03005AF0
+_081923C0: .4byte gSaveBlock2Ptr
 _081923C4: .4byte 0x00000D64
 _081923C8: .4byte gFacilityTrainerMons
 _081923CC: .4byte gBattleDomeInfoTrainerMonX
@@ -7778,7 +7778,7 @@ _08192426:
 _0819244C: .4byte gTrainerClassNames
 _08192450: .4byte gStringVar1
 _08192454: .4byte 0x000003FF
-_08192458: .4byte 0x03005AF0
+_08192458: .4byte gSaveBlock2Ptr
 _0819245C:
 	ldr r0, _08192478
 	ldr r3, [sp, #0x24]
@@ -7855,7 +7855,7 @@ _081924F8: .4byte gStringVar1
 _081924FC: .4byte gSpeciesNames
 _08192500: .4byte gBattleDomeSpeciesNameTextYCoords
 _08192504: .4byte 0x000003FF
-_08192508: .4byte 0x03005AF0
+_08192508: .4byte gSaveBlock2Ptr
 _0819250C: .4byte 0x00000D64
 _08192510:
 	ldr r0, _08192528
@@ -7871,7 +7871,7 @@ _08192510:
 	b _0819254A
 	.align 2, 0
 _08192528: .4byte 0x000003FE
-_0819252C: .4byte 0x03005AF0
+_0819252C: .4byte gSaveBlock2Ptr
 _08192530: .4byte 0x00000D64
 _08192534:
 	ldr r4, _081925A4
@@ -7926,7 +7926,7 @@ _0819254A:
 	ldr r0, [r0, #0x40]
 	b _081925C2
 	.align 2, 0
-_081925A4: .4byte 0x03005AF0
+_081925A4: .4byte gSaveBlock2Ptr
 _081925A8: .4byte 0x00000D64
 _081925AC: .4byte gFacilityTrainerMons
 _081925B0: .4byte 0x000003FE
@@ -8007,7 +8007,7 @@ _08192634:
 	b _0819267C
 	.align 2, 0
 _08192648: .4byte 0x000003FF
-_0819264C: .4byte 0x03005AF0
+_0819264C: .4byte gSaveBlock2Ptr
 _08192650: .4byte 0x00000EFC
 _08192654:
 	ldr r0, _0819273C
@@ -8135,7 +8135,7 @@ _08192724:
 	lsrs r0, r0, #0x18
 	b _08192768
 	.align 2, 0
-_0819273C: .4byte 0x03005AF0
+_0819273C: .4byte gSaveBlock2Ptr
 _08192740: .4byte 0x00000D64
 _08192744: .4byte gFacilityTrainerMons
 _08192748: .4byte gBattleDomeOpponentStyleTexts
@@ -8176,7 +8176,7 @@ _08192780:
 	lsrs r2, r0, #0x18
 	b _081927B2
 	.align 2, 0
-_08192798: .4byte 0x03005AF0
+_08192798: .4byte gSaveBlock2Ptr
 _0819279C: .4byte 0x00000F04
 _081927A0: .4byte 0x000003FE
 _081927A4:
@@ -8209,7 +8209,7 @@ _081927B2:
 	strh r1, [r4, #0xe]
 	b _08192810
 	.align 2, 0
-_081927DC: .4byte 0x03005AF0
+_081927DC: .4byte gSaveBlock2Ptr
 _081927E0: .4byte 0x00000F0A
 _081927E4: .4byte gNatureStatTable
 _081927E8:
@@ -8383,7 +8383,7 @@ _081928E8:
 	b _08192960
 	.align 2, 0
 _08192928: .4byte gFacilityTrainerMons
-_0819292C: .4byte 0x03005AF0
+_0819292C: .4byte gSaveBlock2Ptr
 _08192930: .4byte 0x00000D64
 _08192934: .4byte gNatureStatTable
 _08192938:
@@ -8665,7 +8665,7 @@ _08192B38: .4byte gBattleDomeOpponentStatsTexts
 	thumb_func_end DisplayTrainerInfoOnCard
 
 	thumb_func_start BufferDomeWinString
-BufferDomeWinString: @ 0x08192B3C
+BufferDomeWinString:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8726,7 +8726,7 @@ _08192B76:
 	b _08192BEC
 	.align 2, 0
 _08192BB0: .4byte gBattleDomeCompetitorRangeByMatch
-_08192BB4: .4byte 0x03005AF0
+_08192BB4: .4byte gSaveBlock2Ptr
 _08192BB8: .4byte 0x000003FF
 _08192BBC: .4byte 0x000003FE
 _08192BC0: .4byte gBattleDomeTourneyTreeTrainerIds2
@@ -8868,7 +8868,7 @@ _08192C42:
 	str r1, [sp, #4]
 	b _08192D30
 	.align 2, 0
-_08192CD8: .4byte 0x03005AF0
+_08192CD8: .4byte gSaveBlock2Ptr
 _08192CDC: .4byte 0x00000D25
 _08192CE0: .4byte gBattleDomeTourneyTreeTrainerIds2
 _08192CE4: .4byte gMoveNames
@@ -8947,7 +8947,7 @@ _08192D6C:
 	thumb_func_end BufferDomeWinString
 
 	thumb_func_start DisplayMatchInfoOnCard
-DisplayMatchInfoOnCard: @ 0x08192D7C
+DisplayMatchInfoOnCard:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -9111,7 +9111,7 @@ _08192E70:
 	.align 2, 0
 _08192EB4: .4byte 0xFFFFFF00
 _08192EB8: .4byte sInfoCard
-_08192EBC: .4byte 0x03005AF0
+_08192EBC: .4byte gSaveBlock2Ptr
 _08192EC0: .4byte gBattleDomeCompetitorRoundByMatch
 _08192EC4: .4byte 0x00000D24
 _08192EC8: .4byte 0x00000D25
@@ -9142,7 +9142,7 @@ _08192ED2:
 	b _08192F28
 	.align 2, 0
 _08192EFC: .4byte 0x000003FF
-_08192F00: .4byte 0x03005AF0
+_08192F00: .4byte gSaveBlock2Ptr
 _08192F04:
 	ldr r0, _08192F10
 	cmp r1, r0
@@ -9230,7 +9230,7 @@ _08192FA4: .4byte 0x0000FFFF
 _08192FA8: .4byte sInfoCard
 _08192FAC: .4byte gSprites
 _08192FB0: .4byte 0x000003FF
-_08192FB4: .4byte 0x03005AF0
+_08192FB4: .4byte gSaveBlock2Ptr
 _08192FB8:
 	ldr r0, _08192FD0
 	cmp r1, r0
@@ -9338,7 +9338,7 @@ _0819307C: .4byte 0x0000FFFF
 _08193080: .4byte sInfoCard
 _08193084: .4byte gSprites
 _08193088: .4byte 0x000003FF
-_0819308C: .4byte 0x03005AF0
+_0819308C: .4byte gSaveBlock2Ptr
 _08193090: .4byte 0x00000D64
 _08193094:
 	ldr r0, _081930B4
@@ -9358,7 +9358,7 @@ _08193094:
 	b _081930E0
 	.align 2, 0
 _081930B4: .4byte 0x000003FE
-_081930B8: .4byte 0x03005AF0
+_081930B8: .4byte gSaveBlock2Ptr
 _081930BC: .4byte 0x00000D64
 _081930C0:
 	ldr r0, _081931B8
@@ -9490,7 +9490,7 @@ _08193194:
 	ldrh r0, [r2]
 	b _0819322A
 	.align 2, 0
-_081931B8: .4byte 0x03005AF0
+_081931B8: .4byte gSaveBlock2Ptr
 _081931BC: .4byte 0x00000D64
 _081931C0: .4byte gFacilityTrainerMons
 _081931C4: .4byte gBattleDomeLeftTrainerMonX
@@ -9518,7 +9518,7 @@ _081931DC:
 	b _0819322A
 	.align 2, 0
 _081931FC: .4byte 0x000003FE
-_08193200: .4byte 0x03005AF0
+_08193200: .4byte gSaveBlock2Ptr
 _08193204: .4byte 0x00000D64
 _08193208:
 	ldr r0, _0819335C
@@ -9690,7 +9690,7 @@ _081932D0:
 	bl StringCopy
 	b _081933A6
 	.align 2, 0
-_0819335C: .4byte 0x03005AF0
+_0819335C: .4byte gSaveBlock2Ptr
 _08193360: .4byte 0x00000D64
 _08193364: .4byte gFacilityTrainerMons
 _08193368: .4byte gBattleDomeRightTrainerMonX
@@ -9748,7 +9748,7 @@ _081933A6:
 	.align 2, 0
 _081933E8: .4byte gStringVar1
 _081933EC: .4byte 0x000003FF
-_081933F0: .4byte 0x03005AF0
+_081933F0: .4byte gSaveBlock2Ptr
 _081933F4:
 	ldr r0, _08193404
 	cmp r1, r0
@@ -9840,12 +9840,12 @@ ShowDomeTourneyTree:
 	bx r0
 	.align 2, 0
 _081934B4: .4byte Task_ShowTourneyTree
-_081934B8: .4byte 0x03005B60
+_081934B8: .4byte gTasks
 _081934BC: .4byte CB2_BattleDome
 	thumb_func_end ShowDomeTourneyTree
 
 	thumb_func_start ShowPreviousDomeResultsTourneyTree
-ShowPreviousDomeResultsTourneyTree: @ 0x081934C0
+ShowPreviousDomeResultsTourneyTree:
 	push {r4, lr}
 	bl InitDomeFacilityTrainersAndMons
 	ldr r4, _08193520
@@ -9892,17 +9892,17 @@ ShowPreviousDomeResultsTourneyTree: @ 0x081934C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08193520: .4byte 0x03005AF0
+_08193520: .4byte gSaveBlock2Ptr
 _08193524: .4byte 0x00000D0A
 _08193528: .4byte 0x00000CA9
 _0819352C: .4byte 0x00000CB2
 _08193530: .4byte Task_ShowTourneyTree
-_08193534: .4byte 0x03005B60
+_08193534: .4byte gTasks
 _08193538: .4byte CB2_BattleDome
 	thumb_func_end ShowPreviousDomeResultsTourneyTree
 
 	thumb_func_start Task_HandleTourneyTreeInput
-Task_HandleTourneyTreeInput: @ 0x0819353C
+Task_HandleTourneyTreeInput:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -9927,7 +9927,7 @@ _0819355E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08193568: .4byte 0x03005B60
+_08193568: .4byte gTasks
 _0819356C: .4byte .LTask_HandleTourneyTreeInput_JumpTable
 .LTask_HandleTourneyTreeInput_JumpTable: @ jump table
 	.4byte .LTask_HandleTourneyTreeInput_Case0 @ case 0
@@ -9973,7 +9973,7 @@ _081935A2:
 	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
 _081935D4: .4byte gPaletteFade
-_081935D8: .4byte 0x03005B60
+_081935D8: .4byte gTasks
 _081935DC: .4byte gSprites
 .LTask_HandleTourneyTreeInput_Case1:
 	ldr r0, _081935FC
@@ -10025,7 +10025,7 @@ _0819361C:
 	strh r1, [r0, #8]
 	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
-_0819363C: .4byte 0x03005B60
+_0819363C: .4byte gTasks
 _08193640:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -10043,7 +10043,7 @@ _08193640:
 	strh r1, [r0, #8]
 	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
-_08193660: .4byte 0x03005B60
+_08193660: .4byte gTasks
 _08193664:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -10061,7 +10061,7 @@ _08193664:
 	strh r1, [r0, #8]
 	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
-_08193684: .4byte 0x03005B60
+_08193684: .4byte gTasks
 .LTask_HandleTourneyTreeInput_Case3:
 	ldr r0, _081936E8
 	ldrb r1, [r0, #7]
@@ -10112,7 +10112,7 @@ _0819369A:
 _081936E8: .4byte gPaletteFade
 _081936EC: .4byte sTilemapBuffer
 _081936F0: .4byte Task_ShowOpponentInfo
-_081936F4: .4byte 0x03005B60
+_081936F4: .4byte gTasks
 _081936F8: .4byte gBattleDomeTourneyTreeTrainerIds
 _081936FC: .4byte sInfoCard
 .LTask_HandleTourneyTreeInput_Case5:
@@ -10158,7 +10158,7 @@ _081936FC: .4byte sInfoCard
 _08193754: .4byte gPaletteFade
 _08193758: .4byte sTilemapBuffer
 _0819375C: .4byte Task_ShowOpponentInfo
-_08193760: .4byte 0x03005B60
+_08193760: .4byte gTasks
 .LTask_HandleTourneyTreeInput_Case7:
 	ldr r0, _081937AC
 	ldrb r1, [r0, #7]
@@ -10194,11 +10194,11 @@ _08193760: .4byte 0x03005B60
 _081937AC: .4byte gPaletteFade
 _081937B0: .4byte sTilemapBuffer
 _081937B4: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
-_081937B8: .4byte 0x03005B60
+_081937B8: .4byte gTasks
 	thumb_func_end Task_HandleTourneyTreeInput
 
 	thumb_func_start UpdateTourneyTreeCursor
-UpdateTourneyTreeCursor: @ 0x081937BC
+UpdateTourneyTreeCursor:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -10240,8 +10240,8 @@ _08193800:
 	mov sb, r0
 	b _081938BE
 	.align 2, 0
-_0819380C: .4byte 0x03005B60
-_08193810: .4byte 0x03005AF0
+_0819380C: .4byte gTasks
+_08193810: .4byte gSaveBlock2Ptr
 _08193814: .4byte 0x00000CB2
 _08193818: .4byte gMain
 _0819381C:
@@ -10374,7 +10374,7 @@ _08193906:
 	.align 2, 0
 _08193914: .4byte gBattleDomeTourneyTreeCursorMovementMap
 _08193918: .4byte gSprites
-_0819391C: .4byte 0x03005B60
+_0819391C: .4byte gTasks
 	thumb_func_end UpdateTourneyTreeCursor
 
 	thumb_func_start ShowNonInteractiveDomeTourneyTree
@@ -10403,12 +10403,12 @@ ShowNonInteractiveDomeTourneyTree:
 	bx r0
 	.align 2, 0
 _08193950: .4byte Task_ShowTourneyTree
-_08193954: .4byte 0x03005B60
+_08193954: .4byte gTasks
 _08193958: .4byte CB2_BattleDome
 	thumb_func_end ShowNonInteractiveDomeTourneyTree
 
 	thumb_func_start ResolveDomeRoundWinners
-ResolveDomeRoundWinners: @ 0x0819395C
+ResolveDomeRoundWinners:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -10470,10 +10470,10 @@ ResolveDomeRoundWinners: @ 0x0819395C
 	.align 2, 0
 _081939D8: .4byte gSpecialVar_0x8005
 _081939DC: .4byte gTrainerBattleOpponent_A
-_081939E0: .4byte 0x03005AF0
+_081939E0: .4byte gSaveBlock2Ptr
 _081939E4: .4byte 0x00000D25
 _081939E8: .4byte 0x00000CB2
-_081939EC: .4byte 0x03005A70
+_081939EC: .4byte gBattleResults
 _081939F0:
 	ldr r5, _08193A98
 	adds r0, r5, #0
@@ -10560,15 +10560,15 @@ _08193A8E:
 	bx r0
 	.align 2, 0
 _08193A98: .4byte 0x000003FF
-_08193A9C: .4byte 0x03005AF0
+_08193A9C: .4byte gSaveBlock2Ptr
 _08193AA0: .4byte 0x00000D25
 _08193AA4: .4byte 0x00000CB2
-_08193AA8: .4byte 0x03005A70
+_08193AA8: .4byte gBattleResults
 _08193AAC: .4byte gBattleOutcome
 	thumb_func_end ResolveDomeRoundWinners
 
 	thumb_func_start GetWinningMove
-GetWinningMove: @ 0x08193AB0
+GetWinningMove:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10636,7 +10636,7 @@ _08193AF8:
 	strh r0, [r1]
 	b _08193B6C
 	.align 2, 0
-_08193B34: .4byte 0x03005AF0
+_08193B34: .4byte gSaveBlock2Ptr
 _08193B38: .4byte 0x00000D24
 _08193B3C: .4byte 0xFF800000
 _08193B40:
@@ -10766,7 +10766,7 @@ _08193BCE:
 	ldrb r2, [r0, #0x17]
 	b _08193C54
 	.align 2, 0
-_08193C38: .4byte 0x03005AF0
+_08193C38: .4byte gSaveBlock2Ptr
 _08193C3C: .4byte 0x00000D64
 _08193C40: .4byte gFacilityTrainerMons
 _08193C44: .4byte gSpeciesInfo
@@ -11009,11 +11009,11 @@ _08193DE4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08193DFC: .4byte 0x03005AF0
+_08193DFC: .4byte gSaveBlock2Ptr
 	thumb_func_end GetWinningMove
 
 	thumb_func_start Task_ShowTourneyTree
-Task_ShowTourneyTree: @ 0x08193E00
+Task_ShowTourneyTree:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11045,7 +11045,7 @@ _08193E30:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08193E3C: .4byte 0x03005B60
+_08193E3C: .4byte gTasks
 _08193E40: .4byte .LTask_ShowTourneyTree_JumpTable
 .LTask_ShowTourneyTree_JumpTable: @ jump table
 	.4byte .LTask_ShowTourneyTree_Case0 @ case 0
@@ -11114,7 +11114,7 @@ _08193EE8: .4byte gBattle_BG0_X
 _08193EEC: .4byte gBattle_BG0_Y
 _08193EF0: .4byte gBattle_BG1_X
 _08193EF4: .4byte gBattle_BG1_Y
-_08193EF8: .4byte 0x03005B60
+_08193EF8: .4byte gTasks
 .LTask_ShowTourneyTree_Case1:
 	movs r0, #0x50
 	movs r1, #0
@@ -11156,7 +11156,7 @@ _08193EF8: .4byte 0x03005B60
 	.align 2, 0
 _08193F60: .4byte 0x5860
 _08193F64: .4byte 0x9098
-_08193F68: .4byte 0x03005B60
+_08193F68: .4byte gTasks
 .LTask_ShowTourneyTree_Case2:
 	ldr r4, _0819402C
 	movs r0, #0x80
@@ -11250,7 +11250,7 @@ _08194048: .4byte gDomeTourneyTreeButtons_Pal
 _0819404C: .4byte gBattleWindowTextPalette
 _08194050: .4byte gPlttBufferFaded
 _08194054: .4byte PLTT + 0x100
-_08194058: .4byte 0x03005B60
+_08194058: .4byte gTasks
 .LTask_ShowTourneyTree_Case3:
 	ldr r0, _0819409C
 	bl LoadCompressedSpriteSheet
@@ -11368,7 +11368,7 @@ _0819410C:
 	b _0819418A
 	.align 2, 0
 _0819414C: .4byte gText_BattleTourney
-_08194150: .4byte 0x03005AF0
+_08194150: .4byte gSaveBlock2Ptr
 _08194154: .4byte 0x00000D24
 _08194158: .4byte gDisplayedStringBattle
 _0819415C: .4byte 0x00000D25
@@ -11400,7 +11400,7 @@ _0819418A:
 	bl DrawTourneyAdvancementLine
 	b _081941D4
 	.align 2, 0
-_08194194: .4byte 0x03005AF0
+_08194194: .4byte gSaveBlock2Ptr
 _08194198: .4byte 0x00000D25
 _0819419C:
 	ldr r3, _081941BC
@@ -11421,7 +11421,7 @@ _0819419C:
 	b _081941C8
 	.align 2, 0
 _081941BC: .4byte 0x00000CB2
-_081941C0: .4byte 0x03005B60
+_081941C0: .4byte gTasks
 _081941C4:
 	ldrh r0, [r1]
 	subs r1, r0, #1
@@ -11449,8 +11449,8 @@ _081941D4:
 	adds r6, r2, #0
 	b _0819420E
 	.align 2, 0
-_081941F4: .4byte 0x03005B60
-_081941F8: .4byte 0x03005AF0
+_081941F4: .4byte gTasks
+_081941F8: .4byte gSaveBlock2Ptr
 _081941FC: .4byte 0x00000CB2
 _08194200:
 	ldr r1, _0819427C
@@ -11519,7 +11519,7 @@ _08194246:
 	movs r1, #0x40
 	b _081942E0
 	.align 2, 0
-_0819427C: .4byte 0x03005AF0
+_0819427C: .4byte gSaveBlock2Ptr
 _08194280: .4byte 0x00000CB2
 _08194284: .4byte 0x00000D25
 _08194288: .4byte 0x00000D24
@@ -11634,7 +11634,7 @@ _0819434A:
 _0819435C: .4byte gDisplayedStringBattle
 _08194360: .4byte gBattleDomeTrainerNamePositions
 _08194364: .4byte gBattleDomeTrainerNameYCoords
-_08194368: .4byte 0x03005B60
+_08194368: .4byte gTasks
 .LTask_ShowTourneyTree_Case5:
 	movs r0, #0
 	bl PutWindowTilemap
@@ -11685,7 +11685,7 @@ _08194368: .4byte 0x03005B60
 _081943D8: .4byte HblankCb_BattleDome
 _081943DC: .4byte VblankCb1_BattleDome
 _081943E0: .4byte Task_HandleTourneyTreeInput
-_081943E4: .4byte 0x03005B60
+_081943E4: .4byte gTasks
 _081943E8:
 	ldr r0, _081943F8
 	movs r1, #0
@@ -11696,7 +11696,7 @@ _081943E8:
 	b _08194410
 	.align 2, 0
 _081943F8: .4byte Task_HandleStaticTourneyTreeInput
-_081943FC: .4byte 0x03005B60
+_081943FC: .4byte gTasks
 _08194400:
 	ldr r1, _08194478
 	mov r2, r8
@@ -11760,7 +11760,7 @@ _08194466:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08194478: .4byte 0x03005B60
+_08194478: .4byte gTasks
 _0819447C: .4byte gScanlineEffectRegBuffers
 _08194480: .4byte 0x00001F0A
 _08194484: .4byte gBattleDomeTourneyTreeScanlineEffectParams
@@ -11821,7 +11821,7 @@ _081944F0: .4byte gBattleDomeTourneyTreeLineSectionCounts
 	thumb_func_end DrawTourneyAdvancementLine
 
 	thumb_func_start Task_HandleStaticTourneyTreeInput
-Task_HandleStaticTourneyTreeInput: @ 0x081944F4
+Task_HandleStaticTourneyTreeInput:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11848,7 +11848,7 @@ _0819451A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08194524: .4byte 0x03005B60
+_08194524: .4byte gTasks
 _08194528: .4byte .LTask_HandleStaticTourneyTreeInput_JumpTable
 .LTask_HandleStaticTourneyTreeInput_JumpTable: @ jump table
 	.4byte .LTask_HandleStaticTourneyTreeInput_Case0 @ case 0
@@ -11873,7 +11873,7 @@ _08194528: .4byte .LTask_HandleStaticTourneyTreeInput_JumpTable
 	strh r1, [r0, #8]
 	b _0819473C
 	.align 2, 0
-_08194560: .4byte 0x03005B60
+_08194560: .4byte gTasks
 .LTask_HandleStaticTourneyTreeInput_Case1:
 	ldr r0, _0819460C
 	ldrb r1, [r0, #7]
@@ -11962,7 +11962,7 @@ _081945B8:
 	.align 2, 0
 _0819460C: .4byte gPaletteFade
 _08194610: .4byte gStringVar1
-_08194614: .4byte 0x03005AF0
+_08194614: .4byte gSaveBlock2Ptr
 _08194618: .4byte 0x00000D24
 _0819461C: .4byte gDisplayedStringBattle
 _08194620: .4byte 0x00000D25
@@ -12047,7 +12047,7 @@ _081946BC: .4byte gStringVar1
 _081946C0: .4byte gDisplayedStringBattle
 _081946C4: .4byte gBattleDomeTrainerNamePositions
 _081946C8: .4byte gBattleDomeTrainerNameYCoords
-_081946CC: .4byte 0x03005AF0
+_081946CC: .4byte gSaveBlock2Ptr
 _081946D0: .4byte 0x00000D25
 .LTask_HandleStaticTourneyTreeInput_Case2:
 	lsls r0, r4, #2
@@ -12087,7 +12087,7 @@ _081946D0: .4byte 0x00000D25
 	b _0819473C
 	.align 2, 0
 _0819471C: .4byte gMain
-_08194720: .4byte 0x03005B60
+_08194720: .4byte gTasks
 .LTask_HandleStaticTourneyTreeInput_Case4:
 	ldr r0, _0819474C
 	ldrb r1, [r0, #7]
@@ -12176,7 +12176,7 @@ _081947E8: .4byte gBattle_BG2_Y
 	thumb_func_end VblankCb0_BattleDome
 
 	thumb_func_start HblankCb_BattleDome
-HblankCb_BattleDome: @ 0x081947EC
+HblankCb_BattleDome:
 	push {lr}
 	ldr r0, _0819480C
 	ldrh r0, [r0]
@@ -12290,7 +12290,7 @@ _081948E0: .4byte 0x00003F3F
 	thumb_func_end HblankCb_BattleDome
 
 	thumb_func_start VblankCb1_BattleDome
-VblankCb1_BattleDome: @ 0x081948E4
+VblankCb1_BattleDome:
 	push {lr}
 	ldr r0, _08194938
 	ldrh r1, [r0]
@@ -12386,7 +12386,7 @@ _081949A8:
 	mov r8, r0
 	b _081949BE
 	.align 2, 0
-_081949B0: .4byte 0x03005AF0
+_081949B0: .4byte gSaveBlock2Ptr
 _081949B4: .4byte gSelectedOrderFromParty
 _081949B8: .4byte 0x00000CAA
 _081949BC:
@@ -12454,12 +12454,12 @@ _08194A00:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08194A3C: .4byte 0x03005AEC
+_08194A3C: .4byte gSaveBlock1Ptr
 _08194A40: .4byte gPlayerParty
 	thumb_func_end RestoreDomePlayerParty
 
 	thumb_func_start RestoreDomePlayerPartyHeldItems
-RestoreDomePlayerPartyHeldItems: @ 0x08194A44
+RestoreDomePlayerPartyHeldItems:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	movs r4, #0
@@ -12505,15 +12505,15 @@ _08194A50:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08194AA0: .4byte 0x03005AEC
-_08194AA4: .4byte 0x03005AF0
+_08194AA0: .4byte gSaveBlock1Ptr
+_08194AA4: .4byte gSaveBlock2Ptr
 _08194AA8: .4byte gSelectedOrderFromParty
 _08194AAC: .4byte 0x00000CAA
 _08194AB0: .4byte gPlayerParty
 	thumb_func_end RestoreDomePlayerPartyHeldItems
 
 	thumb_func_start GetDomeBrainTrainerPicId
-GetDomeBrainTrainerPicId: @ 0x08194AB4
+GetDomeBrainTrainerPicId:
 	push {lr}
 	bl ReducePlayerPartyToSelectedMons
 	pop {r0}
@@ -12522,7 +12522,7 @@ GetDomeBrainTrainerPicId: @ 0x08194AB4
 	thumb_func_end GetDomeBrainTrainerPicId
 
 	thumb_func_start GetPlayerSeededBeforeOpponent
-GetPlayerSeededBeforeOpponent: @ 0x08194AC0
+GetPlayerSeededBeforeOpponent:
 	push {r4, lr}
 	ldr r0, _08194ADC
 	ldrh r0, [r0]
@@ -12552,7 +12552,7 @@ _08194AF4: .4byte gSpecialVar_Result
 	thumb_func_end GetPlayerSeededBeforeOpponent
 
 	thumb_func_start BufferLastDomeWinnerName
-BufferLastDomeWinnerName: @ 0x08194AF8
+BufferLastDomeWinnerName:
 	push {r4, lr}
 	bl InitDomeFacilityTrainersAndMons
 	movs r2, #0
@@ -12594,14 +12594,14 @@ _08194B2A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08194B48: .4byte 0x03005AF0
+_08194B48: .4byte gSaveBlock2Ptr
 _08194B4C: .4byte 0x00000D25
 _08194B50: .4byte gStringVar1
 _08194B54: .4byte 0x00000D24
 	thumb_func_end BufferLastDomeWinnerName
 
 	thumb_func_start InitRandomTourneyTreeResults
-InitRandomTourneyTreeResults: @ 0x08194B58
+InitRandomTourneyTreeResults:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -12672,7 +12672,7 @@ _08194BCC:
 	lsrs r4, r0, #0x10
 	b _08194C30
 	.align 2, 0
-_08194BE8: .4byte 0x03005AF0
+_08194BE8: .4byte gSaveBlock2Ptr
 _08194BEC: .4byte 0x00000D0A
 _08194BF0: .4byte 0x00000D0B
 _08194BF4: .4byte 0x00000CA8
@@ -13022,7 +13022,7 @@ _08194E88:
 	bl SwapDomeTrainers
 	b _08194EF0
 	.align 2, 0
-_08194EA0: .4byte 0x03005AF0
+_08194EA0: .4byte gSaveBlock2Ptr
 _08194EA4: .4byte 0x00000D24
 _08194EA8: .4byte 0x000003FF
 _08194EAC: .4byte 0xFFFFFC00
@@ -13102,12 +13102,12 @@ _08194F3E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08194F50: .4byte 0x03005AF0
+_08194F50: .4byte gSaveBlock2Ptr
 _08194F54: .4byte 0x00000CA9
 	thumb_func_end InitRandomTourneyTreeResults
 
 	thumb_func_start TrainerIdToDomeTournamentId
-TrainerIdToDomeTournamentId: @ 0x08194F58
+TrainerIdToDomeTournamentId:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -13142,12 +13142,12 @@ _08194F8E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08194F98: .4byte 0x03005AF0
+_08194F98: .4byte gSaveBlock2Ptr
 _08194F9C: .4byte 0x00000D24
 	thumb_func_end TrainerIdToDomeTournamentId
 
 	thumb_func_start TrainerIdToTournamentId
-TrainerIdToTournamentId: @ 0x08194FA0
+TrainerIdToTournamentId:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -13182,12 +13182,12 @@ _08194FD6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08194FE0: .4byte 0x03005AF0
+_08194FE0: .4byte gSaveBlock2Ptr
 _08194FE4: .4byte 0x00000D24
 	thumb_func_end TrainerIdToTournamentId
 
 	thumb_func_start GetOpposingNPCTournamentIdByRound
-GetOpposingNPCTournamentIdByRound: @ 0x08194FE8
+GetOpposingNPCTournamentIdByRound:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -13325,7 +13325,7 @@ _08195088:
 	adds r1, r1, r2
 	b _08195474
 	.align 2, 0
-_081950F0: .4byte 0x03005AF0
+_081950F0: .4byte gSaveBlock2Ptr
 _081950F4: .4byte 0x00000D25
 _081950F8: .4byte 0xFFC00000
 _081950FC: .4byte 0x00000D24
@@ -13382,7 +13382,7 @@ _08195104:
 	str r5, [sp, #0x24]
 	b _08195476
 	.align 2, 0
-_0819516C: .4byte 0x03005AF0
+_0819516C: .4byte gSaveBlock2Ptr
 _08195170: .4byte 0x00000D24
 _08195174: .4byte 0xFF800000
 _08195178: .4byte 0x00000D25
@@ -13638,7 +13638,7 @@ _08195282:
 	adds r1, r1, r2
 	b _08195474
 	.align 2, 0
-_08195370: .4byte 0x03005AF0
+_08195370: .4byte gSaveBlock2Ptr
 _08195374: .4byte 0x00000D64
 _08195378: .4byte gFacilityTrainerMons
 _0819537C: .4byte gSpeciesInfo
@@ -13683,7 +13683,7 @@ _08195384:
 	adds r1, r1, r2
 	b _08195474
 	.align 2, 0
-_081953D4: .4byte 0x03005AF0
+_081953D4: .4byte gSaveBlock2Ptr
 _081953D8: .4byte 0x00000D25
 _081953DC:
 	ldr r3, [sp, #4]
@@ -13723,7 +13723,7 @@ _081953DC:
 	ldr r3, [sp, #0x2c]
 	b _08195472
 	.align 2, 0
-_08195428: .4byte 0x03005AF0
+_08195428: .4byte gSaveBlock2Ptr
 _0819542C: .4byte 0x00000D25
 _08195430:
 	ldr r5, _08195490
@@ -13777,7 +13777,7 @@ _0819547E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08195490: .4byte 0x03005AF0
+_08195490: .4byte gSaveBlock2Ptr
 _08195494: .4byte 0x00000D25
 	thumb_func_end DecideRoundWinners
 
@@ -13814,7 +13814,7 @@ _081954C2:
 	b _081954FC
 	.align 2, 0
 _081954D4: .4byte 0x000003FF
-_081954D8: .4byte 0x03005AF0
+_081954D8: .4byte gSaveBlock2Ptr
 _081954DC:
 	ldr r0, _08195508
 	cmp r5, r0
@@ -13891,5 +13891,5 @@ _08195540:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819555C: .4byte 0x082E9D00
+_0819555C: .4byte gStevenTrainerName + 0x40
 	thumb_func_end CopyDomeBrainTrainerName

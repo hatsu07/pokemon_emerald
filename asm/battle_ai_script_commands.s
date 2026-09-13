@@ -72,7 +72,7 @@ _081309A0: .4byte gTrainers + 0xA
 	thumb_func_end BattleAI_HandleItemUseBeforeAISetup
 
 	thumb_func_start BattleAI_SetupAIData
-BattleAI_SetupAIData: @ 0x081309A4
+BattleAI_SetupAIData:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -359,7 +359,7 @@ _08130BE8: .4byte gBattleTypeFlags
 	thumb_func_end BattleAI_SetupAIData
 
 	thumb_func_start BattleAI_ChooseMoveOrAction
-BattleAI_ChooseMoveOrAction: @ 0x08130BEC
+BattleAI_ChooseMoveOrAction:
 	push {lr}
 	ldr r0, _08130C00
 	ldr r0, [r0]
@@ -381,7 +381,7 @@ _08130C08:
 	thumb_func_end BattleAI_ChooseMoveOrAction
 
 	thumb_func_start ChooseMoveOrAction_Singles
-ChooseMoveOrAction_Singles: @ 0x08130C10
+ChooseMoveOrAction_Singles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -528,7 +528,7 @@ _08130D24: .4byte sBattleAIBattler
 	thumb_func_end ChooseMoveOrAction_Singles
 
 	thumb_func_start ChooseMoveOrAction_Doubles
-ChooseMoveOrAction_Doubles: @ 0x08130D28
+ChooseMoveOrAction_Doubles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -832,7 +832,7 @@ _08130F78: .4byte gBattlerTarget
 	thumb_func_end ChooseMoveOrAction_Doubles
 
 	thumb_func_start BattleAI_DoAIProcessing
-BattleAI_DoAIProcessing: @ 0x08130F7C
+BattleAI_DoAIProcessing:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -988,7 +988,7 @@ _0813109A:
 	thumb_func_end BattleAI_DoAIProcessing
 
 	thumb_func_start RecordLastUsedMoveByTarget
-RecordLastUsedMoveByTarget: @ 0x081310A8
+RecordLastUsedMoveByTarget:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1079,7 +1079,7 @@ _08131148: .4byte gBattleResources
 	thumb_func_end ClearBattlerMoveHistory
 
 	thumb_func_start RecordAbilityBattle
-RecordAbilityBattle: @ 0x0813114C
+RecordAbilityBattle:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _08131160
@@ -1110,7 +1110,7 @@ _08131178: .4byte gBattleResources
 	thumb_func_end ClearBattlerAbilityHistory
 
 	thumb_func_start RecordItemEffectBattle
-RecordItemEffectBattle: @ 0x0813117C
+RecordItemEffectBattle:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _08131190
@@ -1141,7 +1141,7 @@ _081311A8: .4byte gBattleResources
 	thumb_func_end ClearBattlerItemEffectHistory
 
 	thumb_func_start BattleAICmd_if_random_less_than
-BattleAICmd_if_random_less_than: @ 0x081311AC
+BattleAICmd_if_random_less_than:
 	push {lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -1177,7 +1177,7 @@ _081311E8:
 	thumb_func_end BattleAICmd_if_random_less_than
 
 	thumb_func_start BattleAICmd_if_random_greater_than
-BattleAICmd_if_random_greater_than: @ 0x081311EC
+BattleAICmd_if_random_greater_than:
 	push {lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -1213,7 +1213,7 @@ _08131228:
 	thumb_func_end BattleAICmd_if_random_greater_than
 
 	thumb_func_start BattleAICmd_if_random_equal
-BattleAICmd_if_random_equal: @ 0x0813122C
+BattleAICmd_if_random_equal:
 	push {lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -1249,7 +1249,7 @@ _08131268:
 	thumb_func_end BattleAICmd_if_random_equal
 
 	thumb_func_start BattleAICmd_if_random_not_equal
-BattleAICmd_if_random_not_equal: @ 0x0813126C
+BattleAICmd_if_random_not_equal:
 	push {lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -1285,7 +1285,7 @@ _081312A8:
 	thumb_func_end BattleAICmd_if_random_not_equal
 
 	thumb_func_start BattleAICmd_score
-BattleAICmd_score: @ 0x081312AC
+BattleAICmd_score:
 	push {r4, lr}
 	ldr r2, _081312E8
 	ldr r0, [r2]
@@ -1323,7 +1323,7 @@ _081312EC: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_score
 
 	thumb_func_start BattleAICmd_if_hp_less_than
-BattleAICmd_if_hp_less_than: @ 0x081312F0
+BattleAICmd_if_hp_less_than:
 	push {r4, lr}
 	ldr r0, _08131304
 	ldr r1, [r0]
@@ -1435,7 +1435,7 @@ _081313B8:
 	thumb_func_end BattleAICmd_if_hp_more_than
 
 	thumb_func_start BattleAICmd_if_hp_equal
-BattleAICmd_if_hp_equal: @ 0x081313C0
+BattleAICmd_if_hp_equal:
 	push {r4, lr}
 	ldr r0, _081313D4
 	ldr r1, [r0]
@@ -1736,7 +1736,7 @@ _081315E6:
 	thumb_func_end BattleAICmd_if_status2
 
 	thumb_func_start BattleAICmd_if_not_status2
-BattleAICmd_if_not_status2: @ 0x081315EC
+BattleAICmd_if_not_status2:
 	push {r4, r5, lr}
 	ldr r0, _08131600
 	ldr r1, [r0]
@@ -1860,7 +1860,7 @@ _081316CA:
 	thumb_func_end BattleAICmd_if_status3
 
 	thumb_func_start BattleAICmd_if_not_status3
-BattleAICmd_if_not_status3: @ 0x081316D0
+BattleAICmd_if_not_status3:
 	push {r4, r5, lr}
 	ldr r0, _081316E4
 	ldr r1, [r0]
@@ -1986,7 +1986,7 @@ _081317B6:
 	thumb_func_end BattleAICmd_if_side_affecting
 
 	thumb_func_start BattleAICmd_if_not_side_affecting
-BattleAICmd_if_not_side_affecting: @ 0x081317BC
+BattleAICmd_if_not_side_affecting:
 	push {r4, lr}
 	ldr r0, _081317CC
 	ldr r0, [r0]
@@ -2121,7 +2121,7 @@ _081318AC:
 	thumb_func_end BattleAICmd_if_more_than
 
 	thumb_func_start BattleAICmd_if_equal
-BattleAICmd_if_equal: @ 0x081318B0
+BattleAICmd_if_equal:
 	push {lr}
 	ldr r0, _081318DC
 	ldr r0, [r0]
@@ -2156,7 +2156,7 @@ _081318E8:
 	thumb_func_end BattleAICmd_if_equal
 
 	thumb_func_start BattleAICmd_if_not_equal
-BattleAICmd_if_not_equal: @ 0x081318EC
+BattleAICmd_if_not_equal:
 	push {lr}
 	ldr r0, _08131918
 	ldr r0, [r0]
@@ -2238,7 +2238,7 @@ _08131976:
 	thumb_func_end BattleAICmd_if_less_than_ptr
 
 	thumb_func_start BattleAICmd_if_more_than_ptr
-BattleAICmd_if_more_than_ptr: @ 0x0813197C
+BattleAICmd_if_more_than_ptr:
 	push {lr}
 	ldr r3, _081319BC
 	ldr r2, [r3]
@@ -2285,7 +2285,7 @@ _081319CA:
 	thumb_func_end BattleAICmd_if_more_than_ptr
 
 	thumb_func_start BattleAICmd_if_equal_ptr
-BattleAICmd_if_equal_ptr: @ 0x081319D0
+BattleAICmd_if_equal_ptr:
 	push {lr}
 	ldr r3, _08131A10
 	ldr r2, [r3]
@@ -2332,7 +2332,7 @@ _08131A1E:
 	thumb_func_end BattleAICmd_if_equal_ptr
 
 	thumb_func_start BattleAICmd_if_not_equal_ptr
-BattleAICmd_if_not_equal_ptr: @ 0x08131A24
+BattleAICmd_if_not_equal_ptr:
 	push {lr}
 	ldr r3, _08131A64
 	ldr r2, [r3]
@@ -2379,7 +2379,7 @@ _08131A72:
 	thumb_func_end BattleAICmd_if_not_equal_ptr
 
 	thumb_func_start BattleAICmd_if_move
-BattleAICmd_if_move: @ 0x08131A78
+BattleAICmd_if_move:
 	push {lr}
 	ldr r3, _08131AAC
 	ldr r2, [r3]
@@ -2417,7 +2417,7 @@ _08131AB8:
 	thumb_func_end BattleAICmd_if_move
 
 	thumb_func_start BattleAICmd_if_not_move
-BattleAICmd_if_not_move: @ 0x08131ABC
+BattleAICmd_if_not_move:
 	push {lr}
 	ldr r3, _08131AF0
 	ldr r2, [r3]
@@ -2455,7 +2455,7 @@ _08131AFC:
 	thumb_func_end BattleAICmd_if_not_move
 
 	thumb_func_start BattleAICmd_if_in_bytes
-BattleAICmd_if_in_bytes: @ 0x08131B00
+BattleAICmd_if_in_bytes:
 	push {r4, lr}
 	ldr r2, _08131B4C
 	ldr r1, [r2]
@@ -2513,7 +2513,7 @@ _08131B62:
 	thumb_func_end BattleAICmd_if_in_bytes
 
 	thumb_func_start BattleAICmd_if_not_in_bytes
-BattleAICmd_if_not_in_bytes: @ 0x08131B68
+BattleAICmd_if_not_in_bytes:
 	push {r4, lr}
 	ldr r2, _08131BA4
 	ldr r1, [r2]
@@ -2573,7 +2573,7 @@ _08131BCC:
 	thumb_func_end BattleAICmd_if_not_in_bytes
 
 	thumb_func_start BattleAICmd_if_in_hwords
-BattleAICmd_if_in_hwords: @ 0x08131BD4
+BattleAICmd_if_in_hwords:
 	push {r4, r5, lr}
 	ldr r2, _08131C20
 	ldr r1, [r2]
@@ -2633,7 +2633,7 @@ _08131C3A:
 	thumb_func_end BattleAICmd_if_in_hwords
 
 	thumb_func_start BattleAICmd_if_not_in_hwords
-BattleAICmd_if_not_in_hwords: @ 0x08131C40
+BattleAICmd_if_not_in_hwords:
 	push {r4, r5, lr}
 	ldr r2, _08131C7C
 	ldr r1, [r2]
@@ -2695,7 +2695,7 @@ _08131CA8:
 	thumb_func_end BattleAICmd_if_not_in_hwords
 
 	thumb_func_start BattleAICmd_if_user_has_attacking_move
-BattleAICmd_if_user_has_attacking_move: @ 0x08131CB0
+BattleAICmd_if_user_has_attacking_move:
 	push {r4, r5, lr}
 	movs r3, #0
 	ldr r4, _08131CF0
@@ -2756,7 +2756,7 @@ _08131D18:
 	thumb_func_end BattleAICmd_if_user_has_attacking_move
 
 	thumb_func_start BattleAICmd_if_user_has_no_attacking_moves
-BattleAICmd_if_user_has_no_attacking_moves: @ 0x08131D20
+BattleAICmd_if_user_has_no_attacking_moves:
 	push {r4, r5, lr}
 	movs r3, #0
 	ldr r4, _08131D60
@@ -2817,7 +2817,7 @@ _08131D88:
 	thumb_func_end BattleAICmd_if_user_has_no_attacking_moves
 
 	thumb_func_start BattleAICmd_get_turn_count
-BattleAICmd_get_turn_count: @ 0x08131D90
+BattleAICmd_get_turn_count:
 	ldr r0, _08131DA8
 	ldr r0, [r0]
 	ldr r1, [r0, #0x14]
@@ -2831,12 +2831,12 @@ BattleAICmd_get_turn_count: @ 0x08131D90
 	bx lr
 	.align 2, 0
 _08131DA8: .4byte gBattleResources
-_08131DAC: .4byte 0x03005A70
+_08131DAC: .4byte gBattleResults
 _08131DB0: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_get_turn_count
 
 	thumb_func_start BattleAICmd_get_type
-BattleAICmd_get_type: @ 0x08131DB4
+BattleAICmd_get_type:
 	push {r4, lr}
 	ldr r1, _08131DCC
 	ldr r0, [r1]
@@ -2952,7 +2952,7 @@ _08131EA0: .4byte gBattleMoves
 	thumb_func_end BattleAICmd_get_type
 
 	thumb_func_start BattleAI_GetWantedBattler
-BattleAI_GetWantedBattler: @ 0x08131EA4
+BattleAI_GetWantedBattler:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2995,7 +2995,7 @@ _08131EE4: .4byte gBattlerTarget
 	thumb_func_end BattleAI_GetWantedBattler
 
 	thumb_func_start BattleAICmd_is_of_type
-BattleAICmd_is_of_type: @ 0x08131EE8
+BattleAICmd_is_of_type:
 	push {r4, lr}
 	ldr r4, _08131F24
 	ldr r0, [r4]
@@ -3049,7 +3049,7 @@ _08131F4C: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_is_of_type
 
 	thumb_func_start BattleAICmd_get_considered_move_power
-BattleAICmd_get_considered_move_power: @ 0x08131F50
+BattleAICmd_get_considered_move_power:
 	ldr r0, _08131F70
 	ldr r0, [r0]
 	ldr r3, [r0, #0x14]
@@ -3073,7 +3073,7 @@ _08131F78: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_get_considered_move_power
 
 	thumb_func_start BattleAICmd_get_how_powerful_move_is
-BattleAICmd_get_how_powerful_move_is: @ 0x08131F7C
+BattleAICmd_get_how_powerful_move_is:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3374,7 +3374,7 @@ _081321D4: .4byte gBattlerTarget
 	thumb_func_end BattleAICmd_get_last_used_battler_move
 
 	thumb_func_start BattleAICmd_if_equal_
-BattleAICmd_if_equal_: @ 0x081321D8
+BattleAICmd_if_equal_:
 	push {lr}
 	ldr r3, _08132204
 	ldr r2, [r3]
@@ -3484,7 +3484,7 @@ _08132298:
 	thumb_func_end BattleAICmd_if_user_goes
 
 	thumb_func_start BattleAICmd_if_user_doesnt_go
-BattleAICmd_if_user_doesnt_go: @ 0x0813229C
+BattleAICmd_if_user_doesnt_go:
 	push {lr}
 	ldr r0, _081322D4
 	ldrb r0, [r0]
@@ -3524,19 +3524,19 @@ _081322E4:
 	thumb_func_end BattleAICmd_if_user_doesnt_go
 
 	thumb_func_start BattleAICmd_nullsub_2B
-BattleAICmd_nullsub_2B: @ 0x081322E8
+BattleAICmd_nullsub_2B:
 	bx lr
 	.align 2, 0
 	thumb_func_end BattleAICmd_nullsub_2B
 
 	thumb_func_start BattleAICmd_nullsub_32
-BattleAICmd_nullsub_32: @ 0x081322EC
+BattleAICmd_nullsub_32:
 	bx lr
 	.align 2, 0
 	thumb_func_end BattleAICmd_nullsub_32
 
 	thumb_func_start BattleAICmd_count_usable_party_mons
-BattleAICmd_count_usable_party_mons: @ 0x081322F0
+BattleAICmd_count_usable_party_mons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3658,7 +3658,7 @@ _081323E8: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_count_usable_party_mons
 
 	thumb_func_start BattleAICmd_get_considered_move
-BattleAICmd_get_considered_move: @ 0x081323EC
+BattleAICmd_get_considered_move:
 	ldr r0, _08132400
 	ldr r0, [r0]
 	ldr r1, [r0, #0x14]
@@ -4212,7 +4212,7 @@ BattleAICmd_nullsub_52:
 	thumb_func_end BattleAICmd_nullsub_52
 
 	thumb_func_start BattleAICmd_if_status_in_party
-BattleAICmd_if_status_in_party: @ 0x0813280C
+BattleAICmd_if_status_in_party:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4327,7 +4327,7 @@ _081328E8: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_if_status_in_party
 
 	thumb_func_start BattleAICmd_if_status_not_in_party
-BattleAICmd_if_status_not_in_party: @ 0x081328EC
+BattleAICmd_if_status_not_in_party:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4437,7 +4437,7 @@ _081329C4: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_if_status_not_in_party
 
 	thumb_func_start BattleAICmd_get_weather
-BattleAICmd_get_weather: @ 0x081329C8
+BattleAICmd_get_weather:
 	push {lr}
 	ldr r2, _08132A28
 	ldrh r1, [r2]
@@ -4497,7 +4497,7 @@ _08132A30: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_get_weather
 
 	thumb_func_start BattleAICmd_if_effect
-BattleAICmd_if_effect: @ 0x08132A34
+BattleAICmd_if_effect:
 	push {lr}
 	ldr r2, _08132A6C
 	ldr r0, _08132A70
@@ -4539,7 +4539,7 @@ _08132A7C:
 	thumb_func_end BattleAICmd_if_effect
 
 	thumb_func_start BattleAICmd_if_not_effect
-BattleAICmd_if_not_effect: @ 0x08132A80
+BattleAICmd_if_not_effect:
 	push {lr}
 	ldr r2, _08132AB8
 	ldr r0, _08132ABC
@@ -4581,7 +4581,7 @@ _08132AC8:
 	thumb_func_end BattleAICmd_if_not_effect
 
 	thumb_func_start BattleAICmd_if_stat_level_less_than
-BattleAICmd_if_stat_level_less_than: @ 0x08132ACC
+BattleAICmd_if_stat_level_less_than:
 	push {r4, lr}
 	ldr r0, _08132AE0
 	ldr r1, [r0]
@@ -4638,7 +4638,7 @@ _08132B2E:
 	thumb_func_end BattleAICmd_if_stat_level_less_than
 
 	thumb_func_start BattleAICmd_if_stat_level_more_than
-BattleAICmd_if_stat_level_more_than: @ 0x08132B34
+BattleAICmd_if_stat_level_more_than:
 	push {r4, lr}
 	ldr r0, _08132B48
 	ldr r1, [r0]
@@ -4695,7 +4695,7 @@ _08132B96:
 	thumb_func_end BattleAICmd_if_stat_level_more_than
 
 	thumb_func_start BattleAICmd_if_stat_level_equal
-BattleAICmd_if_stat_level_equal: @ 0x08132B9C
+BattleAICmd_if_stat_level_equal:
 	push {r4, lr}
 	ldr r0, _08132BB0
 	ldr r1, [r0]
@@ -4752,7 +4752,7 @@ _08132BFE:
 	thumb_func_end BattleAICmd_if_stat_level_equal
 
 	thumb_func_start BattleAICmd_if_stat_level_not_equal
-BattleAICmd_if_stat_level_not_equal: @ 0x08132C04
+BattleAICmd_if_stat_level_not_equal:
 	push {r4, lr}
 	ldr r0, _08132C18
 	ldr r1, [r0]
@@ -4809,7 +4809,7 @@ _08132C66:
 	thumb_func_end BattleAICmd_if_stat_level_not_equal
 
 	thumb_func_start BattleAICmd_if_can_faint
-BattleAICmd_if_can_faint: @ 0x08132C6C
+BattleAICmd_if_can_faint:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4925,7 +4925,7 @@ _08132D64: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_if_can_faint
 
 	thumb_func_start BattleAICmd_if_cant_faint
-BattleAICmd_if_cant_faint: @ 0x08132D68
+BattleAICmd_if_cant_faint:
 	push {r4, r5, r6, r7, lr}
 	ldr r2, _08132E04
 	ldr r7, _08132E08
@@ -5029,7 +5029,7 @@ _08132E48: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_if_cant_faint
 
 	thumb_func_start BattleAICmd_if_has_move
-BattleAICmd_if_has_move: @ 0x08132E4C
+BattleAICmd_if_has_move:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08132E68
 	ldr r5, [r0]
@@ -5193,7 +5193,7 @@ _08132F74:
 	thumb_func_end BattleAICmd_if_has_move
 
 	thumb_func_start BattleAICmd_if_doesnt_have_move
-BattleAICmd_if_doesnt_have_move: @ 0x08132F7C
+BattleAICmd_if_doesnt_have_move:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _08132F98
 	ldr r0, [r1]
@@ -5445,7 +5445,7 @@ _08133144:
 	thumb_func_end BattleAICmd_if_has_move_with_effect
 
 	thumb_func_start BattleAICmd_if_doesnt_have_move_with_effect
-BattleAICmd_if_doesnt_have_move_with_effect: @ 0x0813314C
+BattleAICmd_if_doesnt_have_move_with_effect:
 	push {r4, r5, r6, lr}
 	ldr r1, _08133164
 	ldr r0, [r1]
@@ -5644,7 +5644,7 @@ _081332B0:
 	thumb_func_end BattleAICmd_if_any_move_disabled_or_encored
 
 	thumb_func_start BattleAICmd_if_curr_move_disabled_or_encored
-BattleAICmd_if_curr_move_disabled_or_encored: @ 0x081332B8
+BattleAICmd_if_curr_move_disabled_or_encored:
 	push {r4, lr}
 	ldr r4, _081332CC
 	ldr r3, [r4]
@@ -5733,7 +5733,7 @@ _08133358: .4byte gBattleResources
 	thumb_func_end BattleAICmd_flee
 
 	thumb_func_start BattleAICmd_if_random_safari_flee
-BattleAICmd_if_random_safari_flee: @ 0x0813335C
+BattleAICmd_if_random_safari_flee:
 	push {r4, lr}
 	ldr r0, _081333A0
 	ldr r0, [r0]
@@ -5783,7 +5783,7 @@ _081333B8: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_if_random_safari_flee
 
 	thumb_func_start BattleAICmd_watch
-BattleAICmd_watch: @ 0x081333BC
+BattleAICmd_watch:
 	ldr r0, _081333CC
 	ldr r0, [r0]
 	ldr r2, [r0, #0x14]
@@ -5797,7 +5797,7 @@ _081333CC: .4byte gBattleResources
 	thumb_func_end BattleAICmd_watch
 
 	thumb_func_start BattleAICmd_get_hold_effect
-BattleAICmd_get_hold_effect: @ 0x081333D0
+BattleAICmd_get_hold_effect:
 	push {r4, lr}
 	ldr r0, _081333E0
 	ldr r0, [r0]
@@ -5925,7 +5925,7 @@ _081334C2:
 	thumb_func_end BattleAICmd_if_holds_item
 
 	thumb_func_start BattleAICmd_get_gender
-BattleAICmd_get_gender: @ 0x081334C8
+BattleAICmd_get_gender:
 	push {lr}
 	ldr r0, _081334D8
 	ldr r0, [r0]
@@ -6010,7 +6010,7 @@ _08133568: .4byte gDisableStructs
 	thumb_func_end BattleAICmd_is_first_turn_for
 
 	thumb_func_start BattleAICmd_get_stockpile_count
-BattleAICmd_get_stockpile_count: @ 0x0813356C
+BattleAICmd_get_stockpile_count:
 	push {r4, lr}
 	ldr r0, _08133580
 	ldr r1, [r0]
@@ -6050,7 +6050,7 @@ _081335B4: .4byte gDisableStructs
 	thumb_func_end BattleAICmd_get_stockpile_count
 
 	thumb_func_start BattleAICmd_is_double_battle
-BattleAICmd_is_double_battle: @ 0x081335B8
+BattleAICmd_is_double_battle:
 	ldr r0, _081335D4
 	ldr r0, [r0]
 	ldr r2, [r0, #0x14]
@@ -6071,7 +6071,7 @@ _081335DC: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_is_double_battle
 
 	thumb_func_start BattleAICmd_get_used_held_item
-BattleAICmd_get_used_held_item: @ 0x081335E0
+BattleAICmd_get_used_held_item:
 	push {r4, lr}
 	ldr r0, _081335F4
 	ldr r1, [r0]
@@ -6111,7 +6111,7 @@ _08133628: .4byte gBattleStruct
 	thumb_func_end BattleAICmd_get_used_held_item
 
 	thumb_func_start BattleAICmd_get_move_type_from_result
-BattleAICmd_get_move_type_from_result: @ 0x0813362C
+BattleAICmd_get_move_type_from_result:
 	ldr r0, _0813364C
 	ldr r0, [r0]
 	ldr r3, [r0, #0x14]
@@ -6183,7 +6183,7 @@ _081336AC: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_get_move_effect_from_result
 
 	thumb_func_start BattleAICmd_get_protect_count
-BattleAICmd_get_protect_count: @ 0x081336B0
+BattleAICmd_get_protect_count:
 	push {r4, lr}
 	ldr r0, _081336C4
 	ldr r1, [r0]
@@ -6223,7 +6223,7 @@ _081336F8: .4byte gDisableStructs
 	thumb_func_end BattleAICmd_get_protect_count
 
 	thumb_func_start BattleAICmd_nullsub_53
-BattleAICmd_nullsub_53: @ 0x081336FC
+BattleAICmd_nullsub_53:
 	bx lr
 	.align 2, 0
 	thumb_func_end BattleAICmd_nullsub_53
@@ -6247,7 +6247,7 @@ BattleAICmd_nullsub_56:
 	thumb_func_end BattleAICmd_nullsub_56
 
 	thumb_func_start BattleAICmd_nullsub_57
-BattleAICmd_nullsub_57: @ 0x0813370C
+BattleAICmd_nullsub_57:
 	bx lr
 	.align 2, 0
 	thumb_func_end BattleAICmd_nullsub_57
@@ -6480,7 +6480,7 @@ _081338AC: .4byte gAIScriptPtr
 	thumb_func_end BattleAICmd_if_target_taunted
 
 	thumb_func_start BattleAICmd_if_target_not_taunted
-BattleAICmd_if_target_not_taunted: @ 0x081338B0
+BattleAICmd_if_target_not_taunted:
 	push {lr}
 	ldr r2, _081338E4
 	ldr r0, _081338E8
@@ -6611,7 +6611,7 @@ _0813399A:
 	thumb_func_end BattleAICmd_if_flash_fired
 
 	thumb_func_start BattleAI_AIStackPushVar
-BattleAI_AIStackPushVar: @ 0x081339A0
+BattleAI_AIStackPushVar:
 	push {r4, lr}
 	ldr r1, _081339C0
 	ldr r1, [r1]
@@ -6633,7 +6633,7 @@ _081339C0: .4byte gBattleResources
 	thumb_func_end BattleAI_AIStackPushVar
 
 	thumb_func_start AIStackPushVar_cursor
-AIStackPushVar_cursor: @ 0x081339C4
+AIStackPushVar_cursor:
 	ldr r0, _081339E4
 	ldr r0, [r0]
 	ldr r2, [r0, #0x1c]

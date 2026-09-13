@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mevent_client_jmp_buffer
-mevent_client_jmp_buffer: @ 0x0801D390
+mevent_client_jmp_buffer:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]

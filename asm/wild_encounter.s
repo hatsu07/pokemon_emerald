@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start DisableWildEncounters
-DisableWildEncounters: @ 0x080B4010
+DisableWildEncounters:
 	ldr r1, _080B4018
 	strb r0, [r1]
 	bx lr
@@ -13,7 +13,7 @@ _080B4018: .4byte sWildEncountersDisabled
 	thumb_func_end DisableWildEncounters
 
 	thumb_func_start GetRoute119WaterTileNum
-GetRoute119WaterTileNum: @ 0x080B401C
+GetRoute119WaterTileNum:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -115,7 +115,7 @@ _080B40CC:
 	thumb_func_end GetRoute119WaterTileNum
 
 	thumb_func_start CheckFeebas
-CheckFeebas: @ 0x080B40DC
+CheckFeebas:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -176,7 +176,7 @@ _080B413C:
 	bls _080B4160
 	b _080B41D2
 	.align 2, 0
-_080B4154: .4byte 0x03005AEC
+_080B4154: .4byte gSaveBlock1Ptr
 _080B4158: .4byte gRoute119FeebasWaterTileSections
 _080B415C:
 	movs r0, #1
@@ -250,13 +250,13 @@ _080B41D4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B41E4: .4byte 0x03005AEC
+_080B41E4: .4byte gSaveBlock1Ptr
 _080B41E8: .4byte 0x00002E6A
 _080B41EC: .4byte 0x000001BF
 	thumb_func_end CheckFeebas
 
 	thumb_func_start FeebasRandom
-FeebasRandom: @ 0x080B41F0
+FeebasRandom:
 	ldr r2, _080B4204
 	ldr r1, [r2]
 	ldr r0, _080B4208
@@ -273,7 +273,7 @@ _080B420C: .4byte 0x3039
 	thumb_func_end FeebasRandom
 
 	thumb_func_start FeebasSeedRng
-FeebasSeedRng: @ 0x080B4210
+FeebasSeedRng:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	ldr r1, _080B421C
@@ -284,7 +284,7 @@ _080B421C: .4byte sFeebasRngValue
 	thumb_func_end FeebasSeedRng
 
 	thumb_func_start ChooseWildMonIndex_Land
-ChooseWildMonIndex_Land: @ 0x080B4220
+ChooseWildMonIndex_Land:
 	push {lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -392,7 +392,7 @@ _080B42D6:
 	thumb_func_end ChooseWildMonIndex_Land
 
 	thumb_func_start ChooseWildMonIndex_WaterRock
-ChooseWildMonIndex_WaterRock: @ 0x080B42DC
+ChooseWildMonIndex_WaterRock:
 	push {lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -441,7 +441,7 @@ _080B432C:
 	thumb_func_end ChooseWildMonIndex_WaterRock
 
 	thumb_func_start ChooseWildMonIndex_Fishing
-ChooseWildMonIndex_Fishing: @ 0x080B4330
+ChooseWildMonIndex_Fishing:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -532,7 +532,7 @@ _080B43C4:
 	thumb_func_end ChooseWildMonIndex_Fishing
 
 	thumb_func_start ChooseWildMonLevel
-ChooseWildMonLevel: @ 0x080B43CC
+ChooseWildMonLevel:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #1]
@@ -603,7 +603,7 @@ _080B4448:
 	thumb_func_end ChooseWildMonLevel
 
 	thumb_func_start GetCurrentMapWildMonHeaderId
-GetCurrentMapWildMonHeaderId: @ 0x080B4450
+GetCurrentMapWildMonHeaderId:
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	ldr r0, _080B44A0
@@ -649,7 +649,7 @@ _080B449C:
 	.align 2, 0
 _080B44A0: .4byte gWildMonHeaders
 _080B44A4: .4byte 0x00006A18
-_080B44A8: .4byte 0x03005AEC
+_080B44A8: .4byte gSaveBlock1Ptr
 _080B44AC: .4byte 0x0000403E
 _080B44B0:
 	adds r0, r4, #1
@@ -673,7 +673,7 @@ _080B44CC: .4byte 0x0000FFFF
 	thumb_func_end GetCurrentMapWildMonHeaderId
 
 	thumb_func_start PickWildMonNature
-PickWildMonNature: @ 0x080B44D0
+PickWildMonNature:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	bl GetSafariZoneFlag
@@ -796,7 +796,7 @@ _080B45B6:
 	thumb_func_end PickWildMonNature
 
 	thumb_func_start CreateWildMon
-CreateWildMon: @ 0x080B45C0
+CreateWildMon:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x10
@@ -905,7 +905,7 @@ _080B46A0: .4byte gEnemyParty
 	thumb_func_end CreateWildMon
 
 	thumb_func_start TryGenerateWildMon
-TryGenerateWildMon: @ 0x080B46A4
+TryGenerateWildMon:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1018,7 +1018,7 @@ _080B4774:
 	thumb_func_end TryGenerateWildMon
 
 	thumb_func_start GenerateFishingWildMon
-GenerateFishingWildMon: @ 0x080B477C
+GenerateFishingWildMon:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r0, r1, #0x18
@@ -1047,7 +1047,7 @@ GenerateFishingWildMon: @ 0x080B477C
 	thumb_func_end GenerateFishingWildMon
 
 	thumb_func_start SetUpMassOutbreakEncounter
-SetUpMassOutbreakEncounter: @ 0x080B47B4
+SetUpMassOutbreakEncounter:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1067,7 +1067,7 @@ SetUpMassOutbreakEncounter: @ 0x080B47B4
 	movs r0, #0
 	b _080B481E
 	.align 2, 0
-_080B47DC: .4byte 0x03005AEC
+_080B47DC: .4byte gSaveBlock1Ptr
 _080B47E0: .4byte 0x00002B94
 _080B47E4:
 	ldr r0, _080B4824
@@ -1103,14 +1103,14 @@ _080B481E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B4824: .4byte 0x03005AEC
+_080B4824: .4byte gSaveBlock1Ptr
 _080B4828: .4byte 0x00002B90
 _080B482C: .4byte 0x00002B98
 _080B4830: .4byte gEnemyParty
 	thumb_func_end SetUpMassOutbreakEncounter
 
 	thumb_func_start DoMassOutbreakEncounterTest
-DoMassOutbreakEncounterTest: @ 0x080B4834
+DoMassOutbreakEncounterTest:
 	push {r4, lr}
 	ldr r4, _080B4884
 	ldr r2, [r4]
@@ -1149,7 +1149,7 @@ DoMassOutbreakEncounterTest: @ 0x080B4834
 	movs r0, #1
 	b _080B4896
 	.align 2, 0
-_080B4884: .4byte 0x03005AEC
+_080B4884: .4byte gSaveBlock1Ptr
 _080B4888: .4byte 0x00002B90
 _080B488C: .4byte 0x00002B92
 _080B4890: .4byte 0x00002BA1
@@ -1162,7 +1162,7 @@ _080B4896:
 	thumb_func_end DoMassOutbreakEncounterTest
 
 	thumb_func_start DoWildEncounterRateDiceRoll
-DoWildEncounterRateDiceRoll: @ 0x080B489C
+DoWildEncounterRateDiceRoll:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -1188,7 +1188,7 @@ _080B48C2:
 	thumb_func_end DoWildEncounterRateDiceRoll
 
 	thumb_func_start DoWildEncounterRateTest
-DoWildEncounterRateTest: @ 0x080B48C8
+DoWildEncounterRateTest:
 	push {r4, lr}
 	sub sp, #4
 	str r0, [sp]
@@ -1288,11 +1288,11 @@ _080B497A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B4990: .4byte 0x03005AEC
+_080B4990: .4byte gSaveBlock1Ptr
 	thumb_func_end DoWildEncounterRateTest
 
 	thumb_func_start DoGlobalWildEncounterDiceRoll
-DoGlobalWildEncounterDiceRoll: @ 0x080B4994
+DoGlobalWildEncounterDiceRoll:
 	push {lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -1314,7 +1314,7 @@ _080B49B2:
 	thumb_func_end DoGlobalWildEncounterDiceRoll
 
 	thumb_func_start AreLegendariesInSootopolisPreventingEncounters
-AreLegendariesInSootopolisPreventingEncounters: @ 0x080B49B8
+AreLegendariesInSootopolisPreventingEncounters:
 	push {lr}
 	ldr r0, _080B49D4
 	ldr r0, [r0]
@@ -1329,7 +1329,7 @@ AreLegendariesInSootopolisPreventingEncounters: @ 0x080B49B8
 	lsrs r0, r0, #0x18
 	b _080B49DA
 	.align 2, 0
-_080B49D4: .4byte 0x03005AEC
+_080B49D4: .4byte gSaveBlock1Ptr
 _080B49D8:
 	movs r0, #0
 _080B49DA:
@@ -1339,7 +1339,7 @@ _080B49DA:
 	thumb_func_end AreLegendariesInSootopolisPreventingEncounters
 
 	thumb_func_start StandardWildEncounter
-StandardWildEncounter: @ 0x080B49E0
+StandardWildEncounter:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1468,7 +1468,7 @@ _080B4ADE:
 	b _080B4C4E
 	.align 2, 0
 _080B4AE4: .4byte 0x169
-_080B4AE8: .4byte 0x03005AF0
+_080B4AE8: .4byte gSaveBlock2Ptr
 _080B4AEC: .4byte 0x00000CB2
 _080B4AF0: .4byte gBattlePyramidWildMonHeaders
 _080B4AF4:
@@ -1622,7 +1622,7 @@ _080B4C12:
 	b _080B4C58
 	.align 2, 0
 _080B4C30: .4byte gWildMonHeaders
-_080B4C34: .4byte 0x03005AEC
+_080B4C34: .4byte gSaveBlock1Ptr
 _080B4C38: .4byte 0x000031DC
 _080B4C3C:
 	ldr r0, [r4]
@@ -1649,7 +1649,7 @@ _080B4C58:
 	thumb_func_end StandardWildEncounter
 
 	thumb_func_start RockSmashWildEncounter
-RockSmashWildEncounter: @ 0x080B4C64
+RockSmashWildEncounter:
 	push {r4, lr}
 	bl GetCurrentMapWildMonHeaderId
 	lsls r0, r0, #0x10
@@ -1703,7 +1703,7 @@ _080B4CCC: .4byte gSpecialVar_Result
 	thumb_func_end RockSmashWildEncounter
 
 	thumb_func_start SweetScentWildEncounter
-SweetScentWildEncounter: @ 0x080B4CD0
+SweetScentWildEncounter:
 	push {r4, r5, lr}
 	sub sp, #4
 	mov r5, sp
@@ -1780,7 +1780,7 @@ _080B4D44:
 	b _080B4E42
 	.align 2, 0
 _080B4D74: .4byte 0x169
-_080B4D78: .4byte 0x03005AF0
+_080B4D78: .4byte gSaveBlock2Ptr
 _080B4D7C: .4byte 0x00000CB2
 _080B4D80: .4byte gBattlePyramidWildMonHeaders
 _080B4D84:
@@ -1885,7 +1885,7 @@ _080B4E4C:
 	thumb_func_end SweetScentWildEncounter
 
 	thumb_func_start DoesCurrentMapHaveFishingMons
-DoesCurrentMapHaveFishingMons: @ 0x080B4E54
+DoesCurrentMapHaveFishingMons:
 	push {lr}
 	bl GetCurrentMapWildMonHeaderId
 	lsls r0, r0, #0x10
@@ -1916,7 +1916,7 @@ _080B4E86:
 	thumb_func_end DoesCurrentMapHaveFishingMons
 
 	thumb_func_start FishingWildEncounter
-FishingWildEncounter: @ 0x080B4E8C
+FishingWildEncounter:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1966,7 +1966,7 @@ _080B4EF4: .4byte gWildMonHeaders
 	thumb_func_end FishingWildEncounter
 
 	thumb_func_start GetLocalWildMon
-GetLocalWildMon: @ 0x080B4EF8
+GetLocalWildMon:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r0, #0
@@ -2039,7 +2039,7 @@ _080B4F7E:
 	thumb_func_end GetLocalWildMon
 
 	thumb_func_start GetLocalWaterMon
-GetLocalWaterMon: @ 0x080B4F84
+GetLocalWaterMon:
 	push {r4, lr}
 	bl GetCurrentMapWildMonHeaderId
 	lsls r0, r0, #0x10
@@ -2075,7 +2075,7 @@ _080B4FC2:
 	thumb_func_end GetLocalWaterMon
 
 	thumb_func_start UpdateRepelCounter
-UpdateRepelCounter: @ 0x080B4FC8
+UpdateRepelCounter:
 	push {r4, r5, lr}
 	bl InBattlePike
 	lsls r0, r0, #0x18
@@ -2119,7 +2119,7 @@ _080B501E:
 	thumb_func_end UpdateRepelCounter
 
 	thumb_func_start IsWildLevelAllowedByRepel
-IsWildLevelAllowedByRepel: @ 0x080B5024
+IsWildLevelAllowedByRepel:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2174,7 +2174,7 @@ _080B5084:
 	thumb_func_end IsWildLevelAllowedByRepel
 
 	thumb_func_start IsAbilityAllowingEncounter
-IsAbilityAllowingEncounter: @ 0x080B508C
+IsAbilityAllowingEncounter:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2223,7 +2223,7 @@ _080B50E2:
 	thumb_func_end IsAbilityAllowingEncounter
 
 	thumb_func_start TryGetRandomWildMonIndexByType
-TryGetRandomWildMonIndexByType: @ 0x080B50E8
+TryGetRandomWildMonIndexByType:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2329,7 +2329,7 @@ _080B5194:
 	thumb_func_end TryGetRandomWildMonIndexByType
 
 	thumb_func_start TryGetAbilityInfluencedWildMonIndex
-TryGetAbilityInfluencedWildMonIndex: @ 0x080B51A8
+TryGetAbilityInfluencedWildMonIndex:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2379,7 +2379,7 @@ _080B51FE:
 	thumb_func_end TryGetAbilityInfluencedWildMonIndex
 
 	thumb_func_start ApplyFluteEncounterRateMod
-ApplyFluteEncounterRateMod: @ 0x080B5208
+ApplyFluteEncounterRateMod:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080B5224
@@ -2414,7 +2414,7 @@ _080B5244: .4byte 0x000008AE
 	thumb_func_end ApplyFluteEncounterRateMod
 
 	thumb_func_start ApplyCleanseTagEncounterRateMod
-ApplyCleanseTagEncounterRateMod: @ 0x080B5248
+ApplyCleanseTagEncounterRateMod:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080B526C

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CallFrontierUtilFunc
-CallFrontierUtilFunc: @ 0x081A1628
+CallFrontierUtilFunc:
 	push {lr}
 	ldr r1, _081A1640
 	ldr r0, _081A1644
@@ -23,7 +23,7 @@ _081A1644: .4byte gSpecialVar_0x8004
 	thumb_func_end CallFrontierUtilFunc
 
 	thumb_func_start GetChallengeStatus
-GetChallengeStatus: @ 0x081A1648
+GetChallengeStatus:
 	push {lr}
 	movs r0, #0x80
 	lsls r0, r0, #7
@@ -42,7 +42,7 @@ GetChallengeStatus: @ 0x081A1648
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A166C: .4byte 0x03005AF0
+_081A166C: .4byte gSaveBlock2Ptr
 _081A1670: .4byte 0x00000CA8
 _081A1674: .4byte .LGetChallengeStatus_JumpTable
 .LGetChallengeStatus_JumpTable: @ jump table
@@ -71,7 +71,7 @@ _081A1696:
 	bl VarSet
 	b .LGetChallengeStatus_Case0
 	.align 2, 0
-_081A16B0: .4byte 0x03005AF0
+_081A16B0: .4byte gSaveBlock2Ptr
 _081A16B4: .4byte 0x00000CA8
 .LGetChallengeStatus_Case2:
 	movs r0, #0x80
@@ -86,12 +86,12 @@ _081A16B4: .4byte 0x00000CA8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A16D0: .4byte 0x03005AF0
+_081A16D0: .4byte gSaveBlock2Ptr
 _081A16D4: .4byte 0x00000CA8
 	thumb_func_end GetChallengeStatus
 
 	thumb_func_start GetFrontierData
-GetFrontierData: @ 0x081A16D8
+GetFrontierData:
 	push {r4, r5, r6, lr}
 	ldr r0, _081A1708
 	bl VarGet
@@ -140,7 +140,7 @@ _081A1710: .4byte .LGetFrontierData_JumpTable
 	b .LGetFrontierData_Case4
 	.align 2, 0
 _081A1744: .4byte gSpecialVar_Result
-_081A1748: .4byte 0x03005AF0
+_081A1748: .4byte gSaveBlock2Ptr
 _081A174C: .4byte 0x00000CA8
 .LGetFrontierData_Case1:
 	ldr r1, _081A1764
@@ -155,7 +155,7 @@ _081A174C: .4byte 0x00000CA8
 	b .LGetFrontierData_Case4
 	.align 2, 0
 _081A1764: .4byte gSpecialVar_Result
-_081A1768: .4byte 0x03005AF0
+_081A1768: .4byte gSaveBlock2Ptr
 _081A176C: .4byte 0x00000CA9
 .LGetFrontierData_Case2:
 	ldr r1, _081A1780
@@ -168,7 +168,7 @@ _081A176C: .4byte 0x00000CA9
 	b .LGetFrontierData_Case4
 	.align 2, 0
 _081A1780: .4byte gSpecialVar_Result
-_081A1784: .4byte 0x03005AF0
+_081A1784: .4byte gSaveBlock2Ptr
 _081A1788: .4byte 0x00000CB2
 .LGetFrontierData_Case3:
 	ldr r1, _081A179C
@@ -181,7 +181,7 @@ _081A1788: .4byte 0x00000CB2
 	b _081A17CE
 	.align 2, 0
 _081A179C: .4byte gSpecialVar_Result
-_081A17A0: .4byte 0x03005AF0
+_081A17A0: .4byte gSaveBlock2Ptr
 _081A17A4: .4byte 0x00000CA9
 .LGetFrontierData_Case5:
 	ldr r2, _081A17B8
@@ -208,7 +208,7 @@ _081A17CE:
 	b .LGetFrontierData_Case4
 	.align 2, 0
 _081A17D4: .4byte gSpecialVar_Result
-_081A17D8: .4byte 0x03005AF0
+_081A17D8: .4byte gSaveBlock2Ptr
 _081A17DC: .4byte 0x00000CA9
 .LGetFrontierData_Case7:
 	ldr r4, _081A1804
@@ -232,12 +232,12 @@ _081A17DC: .4byte 0x00000CA9
 	bx r0
 	.align 2, 0
 _081A1804: .4byte gSpecialVar_Result
-_081A1808: .4byte 0x03005AF0
+_081A1808: .4byte gSaveBlock2Ptr
 _081A180C: .4byte gFrontierUtilData_085DD228
 	thumb_func_end GetFrontierData
 
 	thumb_func_start SetFrontierData
-SetFrontierData: @ 0x081A1810
+SetFrontierData:
 	push {r4, r5, lr}
 	ldr r0, _081A1840
 	bl VarGet
@@ -285,7 +285,7 @@ _081A1848: .4byte .LSetFrontierData_JumpTable
 	strb r1, [r0]
 	b .LSetFrontierData_Case5
 	.align 2, 0
-_081A187C: .4byte 0x03005AF0
+_081A187C: .4byte gSaveBlock2Ptr
 _081A1880: .4byte gSpecialVar_0x8006
 _081A1884: .4byte 0x00000CA8
 .LSetFrontierData_Case1:
@@ -305,7 +305,7 @@ _081A1884: .4byte 0x00000CA8
 	strb r0, [r2]
 	b .LSetFrontierData_Case5
 	.align 2, 0
-_081A18A8: .4byte 0x03005AF0
+_081A18A8: .4byte gSaveBlock2Ptr
 _081A18AC: .4byte gSpecialVar_0x8006
 _081A18B0: .4byte 0x00000CA9
 .LSetFrontierData_Case2:
@@ -318,7 +318,7 @@ _081A18B0: .4byte 0x00000CA9
 	strh r1, [r0]
 	b .LSetFrontierData_Case5
 	.align 2, 0
-_081A18C4: .4byte 0x03005AF0
+_081A18C4: .4byte gSaveBlock2Ptr
 _081A18C8: .4byte gSpecialVar_0x8006
 _081A18CC: .4byte 0x00000CB2
 .LSetFrontierData_Case3:
@@ -336,7 +336,7 @@ _081A18CC: .4byte 0x00000CB2
 	rsbs r0, r0, #0
 	b _081A193C
 	.align 2, 0
-_081A18EC: .4byte 0x03005AF0
+_081A18EC: .4byte gSaveBlock2Ptr
 _081A18F0: .4byte gSpecialVar_0x8006
 _081A18F4: .4byte 0x00000CA9
 .LSetFrontierData_Case4:
@@ -357,7 +357,7 @@ _081A1900:
 	ble _081A1900
 	b .LSetFrontierData_Case5
 	.align 2, 0
-_081A1918: .4byte 0x03005AF0
+_081A1918: .4byte gSaveBlock2Ptr
 _081A191C: .4byte 0x00000CAA
 _081A1920: .4byte gSelectedOrderFromParty
 .LSetFrontierData_Case6:
@@ -379,7 +379,7 @@ _081A193C:
 	strb r0, [r3]
 	b .LSetFrontierData_Case5
 	.align 2, 0
-_081A1944: .4byte 0x03005AF0
+_081A1944: .4byte gSaveBlock2Ptr
 _081A1948: .4byte gSpecialVar_0x8006
 _081A194C: .4byte 0x00000CA9
 .LSetFrontierData_Case7:
@@ -402,12 +402,12 @@ _081A194C: .4byte 0x00000CA9
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A1974: .4byte 0x03005AF0
+_081A1974: .4byte gSaveBlock2Ptr
 _081A1978: .4byte gFrontierUtilData_085DD228
 	thumb_func_end SetFrontierData
 
 	thumb_func_start SetSelectedPartyOrder
-SetSelectedPartyOrder: @ 0x081A197C
+SetSelectedPartyOrder:
 	push {r4, r5, r6, r7, lr}
 	bl ClearSelectedPartyOrder
 	movs r3, #0
@@ -438,12 +438,12 @@ _081A19A8:
 	.align 2, 0
 _081A19B4: .4byte gSpecialVar_0x8005
 _081A19B8: .4byte gSelectedOrderFromParty
-_081A19BC: .4byte 0x03005AF0
+_081A19BC: .4byte gSaveBlock2Ptr
 _081A19C0: .4byte 0x00000CAA
 	thumb_func_end SetSelectedPartyOrder
 
 	thumb_func_start DoSoftReset_
-DoSoftReset_: @ 0x081A19C4
+DoSoftReset_:
 	push {lr}
 	bl DoSoftReset
 	pop {r0}
@@ -452,7 +452,7 @@ DoSoftReset_: @ 0x081A19C4
 	thumb_func_end DoSoftReset_
 
 	thumb_func_start SetFrontierTrainers
-SetFrontierTrainers: @ 0x081A19D0
+SetFrontierTrainers:
 	ldr r1, _081A19D8
 	ldr r0, _081A19DC
 	str r0, [r1]
@@ -463,7 +463,7 @@ _081A19DC: .4byte gBattleFrontierTrainers
 	thumb_func_end SetFrontierTrainers
 
 	thumb_func_start SaveSelectedParty
-SaveSelectedParty: @ 0x081A19E0
+SaveSelectedParty:
 	push {r4, r5, lr}
 	movs r4, #0
 	movs r5, #0x64
@@ -505,14 +505,14 @@ _081A1A1E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A1A30: .4byte 0x03005AF0
+_081A1A30: .4byte gSaveBlock2Ptr
 _081A1A34: .4byte 0x00000CAA
-_081A1A38: .4byte 0x03005AEC
+_081A1A38: .4byte gSaveBlock1Ptr
 _081A1A3C: .4byte gPlayerParty
 	thumb_func_end SaveSelectedParty
 
 	thumb_func_start ShowFacilityResultsWindow
-ShowFacilityResultsWindow: @ 0x081A1A40
+ShowFacilityResultsWindow:
 	push {lr}
 	ldr r0, _081A1A64
 	ldrh r1, [r0]
@@ -578,7 +578,7 @@ _081A1AC6:
 	thumb_func_end ShowFacilityResultsWindow
 
 	thumb_func_start IsWinStreakActive
-IsWinStreakActive: @ 0x081A1ACC
+IsWinStreakActive:
 	push {lr}
 	ldr r1, _081A1AE4
 	ldr r1, [r1]
@@ -591,7 +591,7 @@ IsWinStreakActive: @ 0x081A1ACC
 	movs r0, #0
 	b _081A1AEE
 	.align 2, 0
-_081A1AE4: .4byte 0x03005AF0
+_081A1AE4: .4byte gSaveBlock2Ptr
 _081A1AE8: .4byte 0x00000CDC
 _081A1AEC:
 	movs r0, #1
@@ -602,7 +602,7 @@ _081A1AEE:
 	thumb_func_end IsWinStreakActive
 
 	thumb_func_start TowerPrintStreak
-TowerPrintStreak: @ 0x081A1AF4
+TowerPrintStreak:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -674,7 +674,7 @@ _081A1B88: .4byte gText_WinStreak
 	thumb_func_end TowerPrintStreak
 
 	thumb_func_start TowerPrintRecordStreak
-TowerPrintRecordStreak: @ 0x081A1B8C
+TowerPrintRecordStreak:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -698,12 +698,12 @@ TowerPrintRecordStreak: @ 0x081A1B8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A1BBC: .4byte 0x03005AF0
+_081A1BBC: .4byte gSaveBlock2Ptr
 _081A1BC0: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
 	thumb_func_end TowerPrintRecordStreak
 
 	thumb_func_start TowerGetWinStreak
-TowerGetWinStreak: @ 0x081A1BC4
+TowerGetWinStreak:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -725,12 +725,12 @@ _081A1BE6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A1BEC: .4byte 0x03005AF0
+_081A1BEC: .4byte gSaveBlock2Ptr
 _081A1BF0: .4byte 0x0000270F
 	thumb_func_end TowerGetWinStreak
 
 	thumb_func_start TowerPrintPrevOrCurrentStreak
-TowerPrintPrevOrCurrentStreak: @ 0x081A1BF4
+TowerPrintPrevOrCurrentStreak:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -824,7 +824,7 @@ _081A1C98: .4byte gText_Prev
 	thumb_func_end TowerPrintPrevOrCurrentStreak
 
 	thumb_func_start ShowTowerResultsWindow
-ShowTowerResultsWindow: @ 0x081A1C9C
+ShowTowerResultsWindow:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -964,7 +964,7 @@ _081A1DD8: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 	thumb_func_end ShowTowerResultsWindow
 
 	thumb_func_start DomeGetWinStreak
-DomeGetWinStreak: @ 0x081A1DDC
+DomeGetWinStreak:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -985,13 +985,13 @@ _081A1DFC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A1E00: .4byte 0x03005AF0
+_081A1E00: .4byte gSaveBlock2Ptr
 _081A1E04: .4byte 0x00000D0C
 _081A1E08: .4byte 0x0000270F
 	thumb_func_end DomeGetWinStreak
 
 	thumb_func_start PrintTwoStrings
-PrintTwoStrings: @ 0x081A1E0C
+PrintTwoStrings:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1062,7 +1062,7 @@ _081A1E9C: .4byte gStringVar4
 	thumb_func_end PrintTwoStrings
 
 	thumb_func_start PyramidPrintPrevOrCurrentStreak
-PyramidPrintPrevOrCurrentStreak: @ 0x081A1EA0
+PyramidPrintPrevOrCurrentStreak:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1138,7 +1138,7 @@ _081A1F2C: .4byte gText_ClearStreak
 	thumb_func_end PyramidPrintPrevOrCurrentStreak
 
 	thumb_func_start ShowDomeResultsWindow
-ShowDomeResultsWindow: @ 0x081A1F30
+ShowDomeResultsWindow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1307,7 +1307,7 @@ _081A20A0: .4byte gText_Lv502
 _081A20A4: .4byte gText_FrontierOpenLevelResultsLabel
 _081A20A8: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 _081A20AC: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
-_081A20B0: .4byte 0x03005AF0
+_081A20B0: .4byte gSaveBlock2Ptr
 _081A20B4: .4byte 0x00000D14
 _081A20B8: .4byte gText_ClearStreak
 _081A20BC: .4byte gText_Total
@@ -1318,7 +1318,7 @@ _081A20CC: .4byte 0x00000D1E
 	thumb_func_end ShowDomeResultsWindow
 
 	thumb_func_start PalacePrintStreak
-PalacePrintStreak: @ 0x081A20D0
+PalacePrintStreak:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1390,7 +1390,7 @@ _081A2164: .4byte gText_WinStreak
 	thumb_func_end PalacePrintStreak
 
 	thumb_func_start PalacePrintRecordStreak
-PalacePrintRecordStreak: @ 0x081A2168
+PalacePrintRecordStreak:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -1414,12 +1414,12 @@ PalacePrintRecordStreak: @ 0x081A2168
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2198: .4byte 0x03005AF0
+_081A2198: .4byte gSaveBlock2Ptr
 _081A219C: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
 	thumb_func_end PalacePrintRecordStreak
 
 	thumb_func_start FactoryGetRentsCount
-FactoryGetRentsCount: @ 0x081A21A0
+FactoryGetRentsCount:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -1440,13 +1440,13 @@ _081A21C0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A21C4: .4byte 0x03005AF0
+_081A21C4: .4byte gSaveBlock2Ptr
 _081A21C8: .4byte 0x00000DC8
 _081A21CC: .4byte 0x0000270F
 	thumb_func_end FactoryGetRentsCount
 
 	thumb_func_start ArenaPrintPrevOrCurrentStreak
-ArenaPrintPrevOrCurrentStreak: @ 0x081A21D0
+ArenaPrintPrevOrCurrentStreak:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1516,7 +1516,7 @@ _081A224C: .4byte gText_Prev
 	thumb_func_end ArenaPrintPrevOrCurrentStreak
 
 	thumb_func_start ShowPalaceResultsWindow
-ShowPalaceResultsWindow: @ 0x081A2250
+ShowPalaceResultsWindow:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -1635,7 +1635,7 @@ _081A235C: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 	thumb_func_end ShowPalaceResultsWindow
 
 	thumb_func_start ArenaGetWinStreak
-ArenaGetWinStreak: @ 0x081A2360
+ArenaGetWinStreak:
 	push {lr}
 	lsls r0, r0, #0x18
 	ldr r1, _081A2380
@@ -1653,13 +1653,13 @@ _081A237A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A2380: .4byte 0x03005AF0
+_081A2380: .4byte gSaveBlock2Ptr
 _081A2384: .4byte 0x00000E04
 _081A2388: .4byte 0x0000270F
 	thumb_func_end ArenaGetWinStreak
 
 	thumb_func_start PikePrintCleared
-PikePrintCleared: @ 0x081A238C
+PikePrintCleared:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1730,7 +1730,7 @@ _081A241C: .4byte gStringVar4
 	thumb_func_end PikePrintCleared
 
 	thumb_func_start PikePrintPrevOrCurrentStreak
-PikePrintPrevOrCurrentStreak: @ 0x081A2420
+PikePrintPrevOrCurrentStreak:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1786,7 +1786,7 @@ _081A248C: .4byte gText_RoomsCleared
 	thumb_func_end PikePrintPrevOrCurrentStreak
 
 	thumb_func_start ShowPikeResultsWindow
-ShowPikeResultsWindow: @ 0x081A2490
+ShowPikeResultsWindow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1931,7 +1931,7 @@ _081A25D0: .4byte gText_FrontierOpenLevelResultsLabel
 _081A25D4: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 _081A25D8: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
 _081A25DC: .4byte gText_RoomsCleared
-_081A25E0: .4byte 0x03005AF0
+_081A25E0: .4byte gSaveBlock2Ptr
 _081A25E4: .4byte 0x00000E08
 _081A25E8: .4byte gText_Total
 _081A25EC: .4byte gText_TimesCleared
@@ -1941,7 +1941,7 @@ _081A25F8: .4byte 0x00000E0E
 	thumb_func_end ShowPikeResultsWindow
 
 	thumb_func_start ArenaPrintStreak
-ArenaPrintStreak: @ 0x081A25FC
+ArenaPrintStreak:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2015,7 +2015,7 @@ _081A2694: .4byte gText_KOsInARow
 	thumb_func_end ArenaPrintStreak
 
 	thumb_func_start ArenaPrintRecordStreak
-ArenaPrintRecordStreak: @ 0x081A2698
+ArenaPrintRecordStreak:
 	push {r4, lr}
 	adds r4, r1, #0
 	adds r3, r2, #0
@@ -2038,13 +2038,13 @@ ArenaPrintRecordStreak: @ 0x081A2698
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A26C4: .4byte 0x03005AF0
+_081A26C4: .4byte gSaveBlock2Ptr
 _081A26C8: .4byte 0x00000DDE
 _081A26CC: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
 	thumb_func_end ArenaPrintRecordStreak
 
 	thumb_func_start PikeGetWinStreak
-PikeGetWinStreak: @ 0x081A26D0
+PikeGetWinStreak:
 	push {lr}
 	lsls r0, r0, #0x18
 	ldr r1, _081A26F0
@@ -2062,13 +2062,13 @@ _081A26EA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A26F0: .4byte 0x03005AF0
+_081A26F0: .4byte gSaveBlock2Ptr
 _081A26F4: .4byte 0x00000DDA
 _081A26F8: .4byte 0x0000270F
 	thumb_func_end PikeGetWinStreak
 
 	thumb_func_start Pike_PrintPrevOrCurrentStreak
-Pike_PrintPrevOrCurrentStreak: @ 0x081A26FC
+Pike_PrintPrevOrCurrentStreak:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2116,7 +2116,7 @@ _081A2754: .4byte gText_Prev
 	thumb_func_end Pike_PrintPrevOrCurrentStreak
 
 	thumb_func_start ShowArenaResultsWindow
-ShowArenaResultsWindow: @ 0x081A2758
+ShowArenaResultsWindow:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r4, _081A2828
@@ -2218,7 +2218,7 @@ _081A2840: .4byte gText_FrontierOpenLevelResultsLabel
 	thumb_func_end ShowArenaResultsWindow
 
 	thumb_func_start FactoryPrintStreak
-FactoryPrintStreak: @ 0x081A2844
+FactoryPrintStreak:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2322,7 +2322,7 @@ _081A2920: .4byte gText_TimesVar1
 	thumb_func_end FactoryPrintStreak
 
 	thumb_func_start PyramidPrintRecordStreak
-PyramidPrintRecordStreak: @ 0x081A2924
+PyramidPrintRecordStreak:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r2, #0
@@ -2355,14 +2355,14 @@ PyramidPrintRecordStreak: @ 0x081A2924
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2964: .4byte 0x03005AF0
+_081A2964: .4byte gSaveBlock2Ptr
 _081A2968: .4byte 0x00000DEA
 _081A296C: .4byte 0x00000DFA
 _081A2970: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
 	thumb_func_end PyramidPrintRecordStreak
 
 	thumb_func_start FactoryGetWinStreak
-FactoryGetWinStreak: @ 0x081A2974
+FactoryGetWinStreak:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -2383,13 +2383,13 @@ _081A2994:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A2998: .4byte 0x03005AF0
+_081A2998: .4byte gSaveBlock2Ptr
 _081A299C: .4byte 0x00000DE2
 _081A29A0: .4byte 0x0000270F
 	thumb_func_end FactoryGetWinStreak
 
 	thumb_func_start PalaceGetWinStreak
-PalaceGetWinStreak: @ 0x081A29A4
+PalaceGetWinStreak:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -2410,13 +2410,13 @@ _081A29C4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A29C8: .4byte 0x03005AF0
+_081A29C8: .4byte gSaveBlock2Ptr
 _081A29CC: .4byte 0x00000DF2
 _081A29D0: .4byte 0x0000270F
 	thumb_func_end PalaceGetWinStreak
 
 	thumb_func_start PalacePrintPrevOrCurrentStreak
-PalacePrintPrevOrCurrentStreak: @ 0x081A29D4
+PalacePrintPrevOrCurrentStreak:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2502,7 +2502,7 @@ _081A2A74: .4byte gText_Prev
 	thumb_func_end PalacePrintPrevOrCurrentStreak
 
 	thumb_func_start ShowFactoryResultsWindow
-ShowFactoryResultsWindow: @ 0x081A2A78
+ShowFactoryResultsWindow:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -2630,7 +2630,7 @@ _081A2B98: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 	thumb_func_end ShowFactoryResultsWindow
 
 	thumb_func_start PyramidPrintStreak
-PyramidPrintStreak: @ 0x081A2B9C
+PyramidPrintStreak:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2704,7 +2704,7 @@ _081A2C34: .4byte gText_FloorsCleared
 	thumb_func_end PyramidPrintStreak
 
 	thumb_func_start PyramidGetWinStreak
-PyramidGetWinStreak: @ 0x081A2C38
+PyramidGetWinStreak:
 	push {r4, lr}
 	adds r4, r1, #0
 	adds r3, r2, #0
@@ -2727,13 +2727,13 @@ PyramidGetWinStreak: @ 0x081A2C38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2C64: .4byte 0x03005AF0
+_081A2C64: .4byte gSaveBlock2Ptr
 _081A2C68: .4byte 0x00000E1E
 _081A2C6C: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
 	thumb_func_end PyramidGetWinStreak
 
 	thumb_func_start Pyramid_GetWinStreak
-Pyramid_GetWinStreak: @ 0x081A2C70
+Pyramid_GetWinStreak:
 	push {lr}
 	lsls r0, r0, #0x18
 	ldr r1, _081A2C90
@@ -2751,13 +2751,13 @@ _081A2C8A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A2C90: .4byte 0x03005AF0
+_081A2C90: .4byte gSaveBlock2Ptr
 _081A2C94: .4byte 0x00000E1A
 _081A2C98: .4byte 0x0000270F
 	thumb_func_end Pyramid_GetWinStreak
 
 	thumb_func_start Pyramid_PrintPrevOrCurrentStreak
-Pyramid_PrintPrevOrCurrentStreak: @ 0x081A2C9C
+Pyramid_PrintPrevOrCurrentStreak:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2807,7 +2807,7 @@ _081A2CF8: .4byte gText_Prev
 	thumb_func_end Pyramid_PrintPrevOrCurrentStreak
 
 	thumb_func_start ShowPyramidResultsWindow
-ShowPyramidResultsWindow: @ 0x081A2CFC
+ShowPyramidResultsWindow:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r5, _081A2DC8
@@ -2908,7 +2908,7 @@ _081A2DE0: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 	thumb_func_end ShowPyramidResultsWindow
 
 	thumb_func_start PrintHallRecords
-PrintHallRecords: @ 0x081A2DE4
+PrintHallRecords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3090,12 +3090,12 @@ _081A2F78: .4byte gStdString_Beauty
 _081A2F7C: .4byte gStdString_Cute
 _081A2F80: .4byte gStdString_Smart
 _081A2F84: .4byte gStdString_Tough
-_081A2F88: .4byte 0x03005AF0
+_081A2F88: .4byte gSaveBlock2Ptr
 _081A2F8C: .4byte 0x624
 	thumb_func_end PrintHallRecords
 
 	thumb_func_start CheckPutFrontierTVShowOnAir
-CheckPutFrontierTVShowOnAir: @ 0x081A2F90
+CheckPutFrontierTVShowOnAir:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3127,7 +3127,7 @@ _081A2FC4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A2FD0: .4byte 0x03005AF0
+_081A2FD0: .4byte gSaveBlock2Ptr
 _081A2FD4: .4byte 0x00000CA9
 _081A2FD8: .4byte 0x000040CF
 _081A2FDC: .4byte 0x000040CE
@@ -3248,7 +3248,7 @@ _081A30C0:
 	beq _081A30EE
 	b _081A335E
 	.align 2, 0
-_081A30D0: .4byte 0x03005AF0
+_081A30D0: .4byte gSaveBlock2Ptr
 _081A30D4: .4byte gBattleScripting
 _081A30D8: .4byte gLinkPlayers
 _081A30DC: .4byte 0x00000EE1
@@ -3337,7 +3337,7 @@ _081A3170:
 	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 	.align 2, 0
-_081A3184: .4byte 0x03005AF0
+_081A3184: .4byte gSaveBlock2Ptr
 _081A3188: .4byte 0x00000D0C
 _081A318C: .4byte 0x00000D14
 _081A3190:
@@ -3390,7 +3390,7 @@ _081A31DA:
 	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 	.align 2, 0
-_081A31F0: .4byte 0x03005AF0
+_081A31F0: .4byte gSaveBlock2Ptr
 _081A31F4: .4byte 0x00000DC8
 _081A31F8:
 	ldr r0, [r7]
@@ -3436,7 +3436,7 @@ _081A323A:
 	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 	.align 2, 0
-_081A324C: .4byte 0x03005AF0
+_081A324C: .4byte gSaveBlock2Ptr
 _081A3250: .4byte 0x00000DDA
 _081A3254: .4byte 0x00000DDE
 .LCheckPutFrontierTVShowOnAir_Case4:
@@ -3485,7 +3485,7 @@ _081A3254: .4byte 0x00000DDE
 	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 	.align 2, 0
-_081A32B4: .4byte 0x03005AF0
+_081A32B4: .4byte gSaveBlock2Ptr
 _081A32B8: .4byte 0x00000DE2
 _081A32BC: .4byte 0x00000DEA
 _081A32C0: .4byte 0x00000DFA
@@ -3529,7 +3529,7 @@ _081A32C8:
 	bl TryPutFrontierTVShowOnAir
 	b _081A335E
 	.align 2, 0
-_081A3318: .4byte 0x03005AF0
+_081A3318: .4byte gSaveBlock2Ptr
 _081A331C: .4byte 0x00000E04
 _081A3320: .4byte 0x00000E08
 .LCheckPutFrontierTVShowOnAir_Case6:
@@ -3570,13 +3570,13 @@ _081A335E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A3370: .4byte 0x03005AF0
+_081A3370: .4byte gSaveBlock2Ptr
 _081A3374: .4byte 0x00000E1A
 _081A3378: .4byte 0x00000E1E
 	thumb_func_end CheckPutFrontierTVShowOnAir
 
 	thumb_func_start Script_GetFrontierBrainStatus
-Script_GetFrontierBrainStatus: @ 0x081A337C
+Script_GetFrontierBrainStatus:
 	push {r4, lr}
 	ldr r0, _081A3398
 	bl VarGet
@@ -3594,7 +3594,7 @@ _081A339C: .4byte gSpecialVar_Result
 	thumb_func_end Script_GetFrontierBrainStatus
 
 	thumb_func_start GetFrontierBrainStatus
-GetFrontierBrainStatus: @ 0x081A33A0
+GetFrontierBrainStatus:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3694,7 +3694,7 @@ _081A3452:
 	thumb_func_end GetFrontierBrainStatus
 
 	thumb_func_start CopyFrontierTrainerText
-CopyFrontierTrainerText: @ 0x081A3460
+CopyFrontierTrainerText:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3724,7 +3724,7 @@ _081A3482:
 	ldr r1, _081A3498
 	b _081A3656
 	.align 2, 0
-_081A3494: .4byte 0x03005AF0
+_081A3494: .4byte gSaveBlock2Ptr
 _081A3498: .4byte 0x00000BFC
 _081A349C:
 	ldr r0, _081A34BC
@@ -3759,7 +3759,7 @@ _081A34C8:
 	b _081A3656
 	.align 2, 0
 _081A34DC: .4byte 0x0000018F
-_081A34E0: .4byte 0x03005AF0
+_081A34E0: .4byte gSaveBlock2Ptr
 _081A34E4: .4byte 0xFFFEF2B8
 _081A34E8:
 	adds r0, r3, #0
@@ -3778,7 +3778,7 @@ _081A34F6:
 	ldr r1, _081A350C
 	b _081A3656
 	.align 2, 0
-_081A3508: .4byte 0x03005AF0
+_081A3508: .4byte gSaveBlock2Ptr
 _081A350C: .4byte 0x00000C08
 _081A3510:
 	ldr r0, _081A3520
@@ -3827,7 +3827,7 @@ _081A3548:
 	.align 2, 0
 _081A356C: .4byte 0x0000018F
 _081A3570: .4byte gBattleTypeFlags
-_081A3574: .4byte 0x03005AF0
+_081A3574: .4byte gSaveBlock2Ptr
 _081A3578: .4byte 0xFFFEF2C4
 _081A357C:
 	ldr r0, _081A359C
@@ -3847,7 +3847,7 @@ _081A357C:
 	b _081A3656
 	.align 2, 0
 _081A359C: .4byte gBattleTypeFlags
-_081A35A0: .4byte 0x03005AF0
+_081A35A0: .4byte gSaveBlock2Ptr
 _081A35A4: .4byte 0xFFFF96C4
 _081A35A8:
 	movs r0, #0xfa
@@ -3859,7 +3859,7 @@ _081A35A8:
 	ldr r1, _081A35BC
 	b _081A3656
 	.align 2, 0
-_081A35B8: .4byte 0x03005AF0
+_081A35B8: .4byte gSaveBlock2Ptr
 _081A35BC: .4byte 0x00000C14
 _081A35C0:
 	ldr r0, _081A35D0
@@ -3913,7 +3913,7 @@ _081A3620:
 	ldr r1, _081A3634
 	b _081A3656
 	.align 2, 0
-_081A3630: .4byte 0x03005AF0
+_081A3630: .4byte gSaveBlock2Ptr
 _081A3634: .4byte 0xFFFEF2D0
 _081A3638:
 	ldr r0, _081A3660
@@ -3960,13 +3960,13 @@ _081A368E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A3694: .4byte 0x03005AF0
+_081A3694: .4byte gSaveBlock2Ptr
 _081A3698: .4byte 0xFFFFFE70
 _081A369C: .4byte gFrontierUtilData_085DC23E
 	thumb_func_end CopyFrontierTrainerText
 
 	thumb_func_start ResetWinStreaks
-ResetWinStreaks: @ 0x081A36A0
+ResetWinStreaks:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4055,7 +4055,7 @@ _081A3736:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A3744: .4byte 0x03005AF0
+_081A3744: .4byte gSaveBlock2Ptr
 _081A3748: .4byte 0x00000CDC
 _081A374C: .4byte 0x00000DDA
 _081A3750: .4byte 0x00000E04
@@ -4064,7 +4064,7 @@ _081A3758: .4byte 0x00000CA8
 	thumb_func_end ResetWinStreaks
 
 	thumb_func_start GetCurrentFacilityWinStreak
-GetCurrentFacilityWinStreak: @ 0x081A375C
+GetCurrentFacilityWinStreak:
 	push {r4, r5, lr}
 	ldr r0, _081A3790
 	ldr r0, [r0]
@@ -4089,7 +4089,7 @@ GetCurrentFacilityWinStreak: @ 0x081A375C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A3790: .4byte 0x03005AF0
+_081A3790: .4byte gSaveBlock2Ptr
 _081A3794: .4byte 0x00000CA9
 _081A3798: .4byte 0x000040CE
 _081A379C: .4byte 0x000040CF
@@ -4112,7 +4112,7 @@ _081A37A0: .4byte .LGetCurrentFacilityWinStreak_JumpTable
 	lsls r2, r2, #4
 	b _081A384C
 	.align 2, 0
-_081A37D0: .4byte 0x03005AF0
+_081A37D0: .4byte gSaveBlock2Ptr
 .LGetCurrentFacilityWinStreak_Case1:
 	ldr r0, _081A37E4
 	ldr r0, [r0]
@@ -4122,7 +4122,7 @@ _081A37D0: .4byte 0x03005AF0
 	ldr r2, _081A37E8
 	b _081A384C
 	.align 2, 0
-_081A37E4: .4byte 0x03005AF0
+_081A37E4: .4byte gSaveBlock2Ptr
 _081A37E8: .4byte 0x00000D0C
 .LGetCurrentFacilityWinStreak_Case2:
 	ldr r0, _081A37FC
@@ -4133,7 +4133,7 @@ _081A37E8: .4byte 0x00000D0C
 	ldr r2, _081A3800
 	b _081A384C
 	.align 2, 0
-_081A37FC: .4byte 0x03005AF0
+_081A37FC: .4byte gSaveBlock2Ptr
 _081A3800: .4byte 0x00000DC8
 .LGetCurrentFacilityWinStreak_Case3:
 	ldr r0, _081A3810
@@ -4142,7 +4142,7 @@ _081A3800: .4byte 0x00000DC8
 	ldr r2, _081A3814
 	b _081A384C
 	.align 2, 0
-_081A3810: .4byte 0x03005AF0
+_081A3810: .4byte gSaveBlock2Ptr
 _081A3814: .4byte 0x00000DDA
 .LGetCurrentFacilityWinStreak_Case4:
 	ldr r0, _081A3828
@@ -4153,7 +4153,7 @@ _081A3814: .4byte 0x00000DDA
 	ldr r2, _081A382C
 	b _081A384C
 	.align 2, 0
-_081A3828: .4byte 0x03005AF0
+_081A3828: .4byte gSaveBlock2Ptr
 _081A382C: .4byte 0x00000DE2
 .LGetCurrentFacilityWinStreak_Case5:
 	ldr r0, _081A383C
@@ -4162,7 +4162,7 @@ _081A382C: .4byte 0x00000DE2
 	ldr r2, _081A3840
 	b _081A384C
 	.align 2, 0
-_081A383C: .4byte 0x03005AF0
+_081A383C: .4byte gSaveBlock2Ptr
 _081A3840: .4byte 0x00000E04
 .LGetCurrentFacilityWinStreak_Case6:
 	ldr r0, _081A3854
@@ -4175,7 +4175,7 @@ _081A384C:
 	ldrh r0, [r0]
 	b _081A385E
 	.align 2, 0
-_081A3854: .4byte 0x03005AF0
+_081A3854: .4byte gSaveBlock2Ptr
 _081A3858: .4byte 0x00000E1A
 _081A385C:
 	movs r0, #0
@@ -4186,7 +4186,7 @@ _081A385E:
 	thumb_func_end GetCurrentFacilityWinStreak
 
 	thumb_func_start ResetFrontierTrainerIds
-ResetFrontierTrainerIds: @ 0x081A3864
+ResetFrontierTrainerIds:
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r5, _081A388C
@@ -4208,13 +4208,13 @@ _081A3870:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A388C: .4byte 0x03005AF0
+_081A388C: .4byte gSaveBlock2Ptr
 _081A3890: .4byte 0x00000CB4
 _081A3894: .4byte 0x0000FFFF
 	thumb_func_end ResetFrontierTrainerIds
 
 	thumb_func_start IsTrainerFrontierBrain
-IsTrainerFrontierBrain: @ 0x081A3898
+IsTrainerFrontierBrain:
 	push {lr}
 	ldr r0, _081A38AC
 	ldrh r1, [r0]
@@ -4240,7 +4240,7 @@ _081A38C4: .4byte gSpecialVar_Result
 	thumb_func_end IsTrainerFrontierBrain
 
 	thumb_func_start GetPlayerSymbolCountForFacility
-GetPlayerSymbolCountForFacility: @ 0x081A38C8
+GetPlayerSymbolCountForFacility:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -4266,7 +4266,7 @@ _081A38F8: .4byte 0x000008C5
 	thumb_func_end GetPlayerSymbolCountForFacility
 
 	thumb_func_start GiveBattlePoints
-GiveBattlePoints: @ 0x081A38FC
+GiveBattlePoints:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4295,7 +4295,7 @@ GiveBattlePoints: @ 0x081A38FC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A3938: .4byte 0x03005AF0
+_081A3938: .4byte gSaveBlock2Ptr
 _081A393C: .4byte 0x00000CA9
 _081A3940: .4byte 0x000040CF
 _081A3944: .4byte 0x000040CE
@@ -4318,7 +4318,7 @@ _081A3948: .4byte .LGiveBattlePoints_JumpTable
 	lsls r2, r2, #4
 	b _081A3A00
 	.align 2, 0
-_081A3978: .4byte 0x03005AF0
+_081A3978: .4byte gSaveBlock2Ptr
 .LGiveBattlePoints_Case1:
 	ldr r0, _081A3990
 	ldr r0, [r0]
@@ -4331,7 +4331,7 @@ _081A3978: .4byte 0x03005AF0
 	ldrh r5, [r0]
 	b _081A3A10
 	.align 2, 0
-_081A3990: .4byte 0x03005AF0
+_081A3990: .4byte gSaveBlock2Ptr
 _081A3994: .4byte 0x00000D0C
 .LGiveBattlePoints_Case2:
 	ldr r0, _081A39A8
@@ -4342,7 +4342,7 @@ _081A3994: .4byte 0x00000D0C
 	ldr r2, _081A39AC
 	b _081A3A00
 	.align 2, 0
-_081A39A8: .4byte 0x03005AF0
+_081A39A8: .4byte gSaveBlock2Ptr
 _081A39AC: .4byte 0x00000DC8
 .LGiveBattlePoints_Case3:
 	ldr r0, _081A39BC
@@ -4351,7 +4351,7 @@ _081A39AC: .4byte 0x00000DC8
 	ldr r2, _081A39C0
 	b _081A3A00
 	.align 2, 0
-_081A39BC: .4byte 0x03005AF0
+_081A39BC: .4byte gSaveBlock2Ptr
 _081A39C0: .4byte 0x00000DDA
 .LGiveBattlePoints_Case4:
 	ldr r0, _081A39D4
@@ -4362,7 +4362,7 @@ _081A39C0: .4byte 0x00000DDA
 	ldr r2, _081A39D8
 	b _081A3A00
 	.align 2, 0
-_081A39D4: .4byte 0x03005AF0
+_081A39D4: .4byte gSaveBlock2Ptr
 _081A39D8: .4byte 0x00000DE2
 .LGiveBattlePoints_Case5:
 	ldr r0, _081A39F0
@@ -4375,7 +4375,7 @@ _081A39D8: .4byte 0x00000DE2
 	movs r1, #0xe
 	b _081A3A08
 	.align 2, 0
-_081A39F0: .4byte 0x03005AF0
+_081A39F0: .4byte gSaveBlock2Ptr
 _081A39F4: .4byte 0x00000E04
 .LGiveBattlePoints_Case6:
 	ldr r0, _081A3AA0
@@ -4468,7 +4468,7 @@ _081A3A8E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A3AA0: .4byte 0x03005AF0
+_081A3AA0: .4byte gSaveBlock2Ptr
 _081A3AA4: .4byte 0x00000E1A
 _081A3AA8: .4byte gFrontierUtilData_085DCEE0
 _081A3AAC: .4byte gTrainerBattleOpponent_A
@@ -4481,7 +4481,7 @@ _081A3AC4: .4byte 0x0000FFFF
 	thumb_func_end GiveBattlePoints
 
 	thumb_func_start GetFacilitySymbolCount
-GetFacilitySymbolCount: @ 0x081A3AC8
+GetFacilitySymbolCount:
 	push {r4, lr}
 	ldr r0, _081A3AE8
 	bl VarGet
@@ -4501,7 +4501,7 @@ _081A3AEC: .4byte gSpecialVar_Result
 	thumb_func_end GetFacilitySymbolCount
 
 	thumb_func_start GiveFacilitySymbol
-GiveFacilitySymbol: @ 0x081A3AF0
+GiveFacilitySymbol:
 	push {r4, lr}
 	ldr r0, _081A3B18
 	bl VarGet
@@ -4537,7 +4537,7 @@ _081A3B34: .4byte (0x08C5 << 16) @ FLAG_SYS_TOWER_GOLD base; high-half form used
 	thumb_func_end GiveFacilitySymbol
 
 	thumb_func_start CheckBattleTypeFlag
-CheckBattleTypeFlag: @ 0x081A3B38
+CheckBattleTypeFlag:
 	push {lr}
 	ldr r0, _081A3B50
 	ldr r1, _081A3B54
@@ -4565,7 +4565,7 @@ _081A3B64: .4byte gSpecialVar_Result
 	thumb_func_end CheckBattleTypeFlag
 
 	thumb_func_start AppendCaughtBannedMonSpeciesName
-AppendCaughtBannedMonSpeciesName: @ 0x081A3B68
+AppendCaughtBannedMonSpeciesName:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -4644,7 +4644,7 @@ _081A3C08: .4byte gText_FrontierBannedSpeciesSeparatorSpace
 	thumb_func_end AppendCaughtBannedMonSpeciesName
 
 	thumb_func_start AppendIfValid
-AppendIfValid: @ 0x081A3C0C
+AppendIfValid:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4771,7 +4771,7 @@ _081A3CEC: .4byte 0x0000FFFF
 	thumb_func_end AppendIfValid
 
 	thumb_func_start CheckPartyIneligibility
-CheckPartyIneligibility: @ 0x081A3CF0
+CheckPartyIneligibility:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4983,13 +4983,13 @@ _081A3E8E:
 	bx r0
 	.align 2, 0
 _081A3EA0: .4byte gSpecialVar_0x8004
-_081A3EA4: .4byte 0x03005AF0
+_081A3EA4: .4byte gSaveBlock2Ptr
 _081A3EA8: .4byte gSpecialVar_Result
 _081A3EAC: .4byte 0x00000CA9
 	thumb_func_end CheckPartyIneligibility
 
 	thumb_func_start ValidateVisitingTrainer
-ValidateVisitingTrainer: @ 0x081A3EB0
+ValidateVisitingTrainer:
 	push {lr}
 	bl ValidateEReaderTrainer
 	pop {r0}
@@ -4998,7 +4998,7 @@ ValidateVisitingTrainer: @ 0x081A3EB0
 	thumb_func_end ValidateVisitingTrainer
 
 	thumb_func_start IncrementWinStreak
-IncrementWinStreak: @ 0x081A3EBC
+IncrementWinStreak:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _081A3EF0
 	ldr r0, [r0]
@@ -5025,7 +5025,7 @@ _081A3EE6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A3EF0: .4byte 0x03005AF0
+_081A3EF0: .4byte gSaveBlock2Ptr
 _081A3EF4: .4byte 0x00000CA9
 _081A3EF8: .4byte 0x000040CE
 _081A3EFC: .4byte 0x000040CF
@@ -5068,7 +5068,7 @@ _081A3F00: .4byte .LIncrementWinStreak_JumpTable
 	adds r1, r1, r2
 	b _081A401E
 	.align 2, 0
-_081A3F5C: .4byte 0x03005AF0
+_081A3F5C: .4byte gSaveBlock2Ptr
 _081A3F60: .4byte 0x0000270E
 _081A3F64: .4byte 0x00000D02
 .LIncrementWinStreak_Case1:
@@ -5097,7 +5097,7 @@ _081A3F84:
 	adds r0, #1
 	b _081A401E
 	.align 2, 0
-_081A3F98: .4byte 0x03005AF0
+_081A3F98: .4byte gSaveBlock2Ptr
 _081A3F9C: .4byte 0x00000D0C
 _081A3FA0: .4byte 0x0000270E
 _081A3FA4: .4byte 0x00000D1C
@@ -5112,7 +5112,7 @@ _081A3FA4: .4byte 0x00000D1C
 	adds r1, r2, r0
 	b _081A4014
 	.align 2, 0
-_081A3FBC: .4byte 0x03005AF0
+_081A3FBC: .4byte gSaveBlock2Ptr
 _081A3FC0: .4byte 0x00000DC8
 .LIncrementWinStreak_Case3:
 	ldr r0, _081A3FD0
@@ -5122,7 +5122,7 @@ _081A3FC0: .4byte 0x00000DC8
 	adds r0, r0, r2
 	b _081A4012
 	.align 2, 0
-_081A3FD0: .4byte 0x03005AF0
+_081A3FD0: .4byte gSaveBlock2Ptr
 _081A3FD4: .4byte 0x00000DDA
 .LIncrementWinStreak_Case4:
 	ldr r0, _081A3FEC
@@ -5135,7 +5135,7 @@ _081A3FD4: .4byte 0x00000DDA
 	adds r1, r2, r0
 	b _081A4014
 	.align 2, 0
-_081A3FEC: .4byte 0x03005AF0
+_081A3FEC: .4byte gSaveBlock2Ptr
 _081A3FF0: .4byte 0x00000DE2
 .LIncrementWinStreak_Case5:
 	ldr r0, _081A4000
@@ -5145,7 +5145,7 @@ _081A3FF0: .4byte 0x00000DE2
 	adds r0, r0, r2
 	b _081A4012
 	.align 2, 0
-_081A4000: .4byte 0x03005AF0
+_081A4000: .4byte gSaveBlock2Ptr
 _081A4004: .4byte 0x00000E04
 .LIncrementWinStreak_Case6:
 	ldr r0, _081A4028
@@ -5168,13 +5168,13 @@ _081A4020:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A4028: .4byte 0x03005AF0
+_081A4028: .4byte gSaveBlock2Ptr
 _081A402C: .4byte 0x00000E1A
 _081A4030: .4byte 0x0000270E
 	thumb_func_end IncrementWinStreak
 
 	thumb_func_start RestoreHeldItems
-RestoreHeldItems: @ 0x081A4034
+RestoreHeldItems:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	movs r4, #0
@@ -5220,14 +5220,14 @@ _081A407A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A408C: .4byte 0x03005AEC
-_081A4090: .4byte 0x03005AF0
+_081A408C: .4byte gSaveBlock1Ptr
+_081A4090: .4byte gSaveBlock2Ptr
 _081A4094: .4byte 0x00000CAA
 _081A4098: .4byte gPlayerParty
 	thumb_func_end RestoreHeldItems
 
 	thumb_func_start PrintAligned
-PrintAligned: @ 0x081A409C
+PrintAligned:
 	push {r4, lr}
 	ldr r4, _081A40BC
 	bl MoveRecordedBattleToSaveData
@@ -5245,12 +5245,12 @@ PrintAligned: @ 0x081A409C
 	bx r0
 	.align 2, 0
 _081A40BC: .4byte gSpecialVar_Result
-_081A40C0: .4byte 0x03005AF0
+_081A40C0: .4byte gSaveBlock2Ptr
 _081A40C4: .4byte 0x00000CA9
 	thumb_func_end PrintAligned
 
 	thumb_func_start GetFrontierBrainTrainerClass
-GetFrontierBrainTrainerClass: @ 0x081A40C8
+GetFrontierBrainTrainerClass:
 	push {lr}
 	ldr r0, _081A40D8
 	ldrh r0, [r0]
@@ -5284,7 +5284,7 @@ _081A4104: .4byte gTrainerBattleOpponent_A
 	thumb_func_end GetFrontierBrainTrainerClass
 
 	thumb_func_start ResetSketchedMoves
-ResetSketchedMoves: @ 0x081A4108
+ResetSketchedMoves:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5407,14 +5407,14 @@ _081A41DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A41F8: .4byte 0x03005AF0
+_081A41F8: .4byte gSaveBlock2Ptr
 _081A41FC: .4byte 0x00000CAA
 _081A4200: .4byte gPlayerParty
-_081A4204: .4byte 0x03005AEC
+_081A4204: .4byte gSaveBlock1Ptr
 	thumb_func_end ResetSketchedMoves
 
 	thumb_func_start GetFrontierBrainTrainerPicIndex
-GetFrontierBrainTrainerPicIndex: @ 0x081A4208
+GetFrontierBrainTrainerPicIndex:
 	push {lr}
 	ldr r0, _081A421C
 	bl VarGet
@@ -5428,7 +5428,7 @@ _081A421C: .4byte 0x000040CF
 	thumb_func_end GetFrontierBrainTrainerPicIndex
 
 	thumb_func_start Print1PRecord
-Print1PRecord: @ 0x081A4220
+Print1PRecord:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5530,7 +5530,7 @@ _081A42F0: .4byte sHallFacilityToRecordsText
 	thumb_func_end Print1PRecord
 
 	thumb_func_start FactoryPrintPrevOrCurrentStreak
-FactoryPrintPrevOrCurrentStreak: @ 0x081A42F4
+FactoryPrintPrevOrCurrentStreak:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5655,7 +5655,7 @@ _081A43F4: .4byte sHallFacilityToRecordsText
 	thumb_func_end FactoryPrintPrevOrCurrentStreak
 
 	thumb_func_start Fill1PRecords
-Fill1PRecords: @ 0x081A43F8
+Fill1PRecords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5762,11 +5762,11 @@ _081A4492:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A44C8: .4byte 0x03005AF0
+_081A44C8: .4byte gSaveBlock2Ptr
 	thumb_func_end Fill1PRecords
 
 	thumb_func_start Fill2PRecords
-Fill2PRecords: @ 0x081A44CC
+Fill2PRecords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5880,12 +5880,12 @@ _081A456A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A45A8: .4byte 0x03005AF0
+_081A45A8: .4byte gSaveBlock2Ptr
 _081A45AC: .4byte 0x0000057C
 	thumb_func_end Fill2PRecords
 
 	thumb_func_start DomePrintPrevOrCurrentStreak
-DomePrintPrevOrCurrentStreak: @ 0x081A45B0
+DomePrintPrevOrCurrentStreak:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5965,7 +5965,7 @@ _081A4650: .4byte gFrontierUtilData_085DD4A4
 _081A4654: .4byte gStringVar4
 _081A4658: .4byte gRecordsWindowId
 _081A465C: .4byte gFrontierUtilData_085DD504
-_081A4660: .4byte 0x03005AF0
+_081A4660: .4byte gSaveBlock2Ptr
 _081A4664: .4byte 0x00000EE8
 _081A4668:
 	add r0, sp, #0xc
@@ -5997,7 +5997,7 @@ _081A468C:
 	thumb_func_end DomePrintPrevOrCurrentStreak
 
 	thumb_func_start ShowRankingHallRecordsWindow
-ShowRankingHallRecordsWindow: @ 0x081A469C
+ShowRankingHallRecordsWindow:
 	push {r4, lr}
 	ldr r4, _081A46D8
 	ldr r0, _081A46DC
@@ -6028,7 +6028,7 @@ _081A46E0: .4byte gSpecialVar_0x8005
 	thumb_func_end ShowRankingHallRecordsWindow
 
 	thumb_func_start ScrollRankingHallRecordsWindow
-ScrollRankingHallRecordsWindow: @ 0x081A46E4
+ScrollRankingHallRecordsWindow:
 	push {r4, lr}
 	ldr r4, _081A4708
 	ldrb r0, [r4]
@@ -6050,7 +6050,7 @@ _081A470C: .4byte gSpecialVar_0x8005
 	thumb_func_end ScrollRankingHallRecordsWindow
 
 	thumb_func_start ClearRankingHallRecords
-ClearRankingHallRecords: @ 0x081A4710
+ClearRankingHallRecords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6184,7 +6184,7 @@ _081A47AA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A4814: .4byte 0x03005AF0
+_081A4814: .4byte gSaveBlock2Ptr
 _081A4818: .4byte 0x222
 _081A481C: .4byte 0x0000057C
 _081A4820: .4byte 0x586
@@ -6193,7 +6193,7 @@ _081A4828: .4byte 0x584
 	thumb_func_end ClearRankingHallRecords
 
 	thumb_func_start SaveGameFrontier
-SaveGameFrontier: @ 0x081A482C
+SaveGameFrontier:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6253,7 +6253,7 @@ _081A48A8: .4byte gPlayerPartyCount
 	thumb_func_end SaveGameFrontier
 
 	thumb_func_start PrintHyphens
-PrintHyphens: @ 0x081A48AC
+PrintHyphens:
 	push {lr}
 	ldr r0, _081A48C8
 	ldr r0, [r0]
@@ -6291,7 +6291,7 @@ _081A48F4: .4byte gFrontierUtilData_085DD56A
 	thumb_func_end PrintHyphens
 
 	thumb_func_start FrontierUtil_GetFrontierBrainTrainerClass
-FrontierUtil_GetFrontierBrainTrainerClass: @ 0x081A48F8
+FrontierUtil_GetFrontierBrainTrainerClass:
 	push {lr}
 	ldr r0, _081A4914
 	ldr r0, [r0]
@@ -6329,7 +6329,7 @@ _081A4940: .4byte gFrontierUtilData_085DD56A
 	thumb_func_end FrontierUtil_GetFrontierBrainTrainerClass
 
 	thumb_func_start CopyFrontierBrainTrainerName
-CopyFrontierBrainTrainerName: @ 0x081A4944
+CopyFrontierBrainTrainerName:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081A4960
@@ -6381,7 +6381,7 @@ _081A49A4: .4byte gFrontierUtilData_085DD56A
 	thumb_func_end CopyFrontierBrainTrainerName
 
 	thumb_func_start IsFrontierBrainFemale
-IsFrontierBrainFemale: @ 0x081A49A8
+IsFrontierBrainFemale:
 	push {lr}
 	ldr r0, _081A49C0
 	bl VarGet
@@ -6399,7 +6399,7 @@ _081A49C4: .4byte gFrontierUtilData_085DD47F
 	thumb_func_end IsFrontierBrainFemale
 
 	thumb_func_start SetFrontierBrainEventObjGfx_2
-SetFrontierBrainEventObjGfx_2: @ 0x081A49C8
+SetFrontierBrainEventObjGfx_2:
 	push {lr}
 	ldr r0, _081A49E8
 	bl VarGet
@@ -6420,7 +6420,7 @@ _081A49F0: .4byte gFrontierUtilData_085DD47F
 	thumb_func_end SetFrontierBrainEventObjGfx_2
 
 	thumb_func_start CreateFrontierBrainPokemon
-CreateFrontierBrainPokemon: @ 0x081A49F4
+CreateFrontierBrainPokemon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6659,7 +6659,7 @@ _081A4BDC: .4byte gFrontierUtilData_085DCBA4
 	thumb_func_end CreateFrontierBrainPokemon
 
 	thumb_func_start GetFrontierBrainMonSpecies
-GetFrontierBrainMonSpecies: @ 0x081A4BE0
+GetFrontierBrainMonSpecies:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -6692,7 +6692,7 @@ _081A4C1C: .4byte gFrontierUtilData_085DCB98
 	thumb_func_end GetFrontierBrainMonSpecies
 
 	thumb_func_start SetFrontierBrainEventObjGfx
-SetFrontierBrainEventObjGfx: @ 0x081A4C20
+SetFrontierBrainEventObjGfx:
 	push {lr}
 	lsls r0, r0, #0x18
 	ldr r2, _081A4C40
@@ -6716,7 +6716,7 @@ _081A4C4C: .4byte gFrontierUtilData_085DD47F
 	thumb_func_end SetFrontierBrainEventObjGfx
 
 	thumb_func_start GetFrontierBrainMonMove
-GetFrontierBrainMonMove: @ 0x081A4C50
+GetFrontierBrainMonMove:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -6756,7 +6756,7 @@ _081A4C9C: .4byte gFrontierUtilData_085DCB98
 	thumb_func_end GetFrontierBrainMonMove
 
 	thumb_func_start GetFrontierBrainMonNature
-GetFrontierBrainMonNature: @ 0x081A4CA0
+GetFrontierBrainMonNature:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -6789,7 +6789,7 @@ _081A4CDC: .4byte gFrontierUtilData_085DCB98
 	thumb_func_end GetFrontierBrainMonNature
 
 	thumb_func_start GetFrontierBrainMonEvs
-GetFrontierBrainMonEvs: @ 0x081A4CE0
+GetFrontierBrainMonEvs:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -6828,7 +6828,7 @@ _081A4D28: .4byte gFrontierUtilData_085DCB98
 	thumb_func_end GetFrontierBrainMonEvs
 
 	thumb_func_start GetFronterBrainSymbol
-GetFronterBrainSymbol: @ 0x081A4D2C
+GetFronterBrainSymbol:
 	push {r4, r5, lr}
 	ldr r0, _081A4D68
 	bl VarGet
@@ -6884,7 +6884,7 @@ _081A4D90:
 	thumb_func_end GetFronterBrainSymbol
 
 	thumb_func_start CopyFrontierBrainText
-CopyFrontierBrainText: @ 0x081A4D98
+CopyFrontierBrainText:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18

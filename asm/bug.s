@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AnimMegahornHorn
-AnimMegahornHorn: @ 0x08110BB8
+AnimMegahornHorn:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl IsContest
@@ -100,7 +100,7 @@ _08110C84: .4byte DestroyAnimSprite
 	thumb_func_end AnimMegahornHorn
 
 	thumb_func_start AnimLeechLifeNeedle
-AnimLeechLifeNeedle: @ 0x08110C88
+AnimLeechLifeNeedle:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl IsContest
@@ -180,7 +180,7 @@ _08110D30: .4byte DestroyAnimSprite
 	thumb_func_end AnimLeechLifeNeedle
 
 	thumb_func_start AnimTranslateWebThread
-AnimTranslateWebThread: @ 0x08110D34
+AnimTranslateWebThread:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl IsContest
@@ -253,7 +253,7 @@ _08110DC8: .4byte AnimTranslateWebThread_Step
 	thumb_func_end AnimTranslateWebThread
 
 	thumb_func_start AnimTranslateWebThread_Step
-AnimTranslateWebThread_Step: @ 0x08110DCC
+AnimTranslateWebThread_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear
@@ -284,7 +284,7 @@ _08110DFE:
 	thumb_func_end AnimTranslateWebThread_Step
 
 	thumb_func_start AnimStringWrap
-AnimStringWrap: @ 0x08110E04
+AnimStringWrap:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08110E34
@@ -345,7 +345,7 @@ _08110E7C: .4byte AnimStringWrap_Step
 	thumb_func_end AnimStringWrap
 
 	thumb_func_start AnimStringWrap_Step
-AnimStringWrap_Step: @ 0x08110E80
+AnimStringWrap_Step:
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x2e]
@@ -388,7 +388,7 @@ _08110EC8:
 	thumb_func_end AnimStringWrap_Step
 
 	thumb_func_start AnimSpiderWeb
-AnimSpiderWeb: @ 0x08110ECC
+AnimSpiderWeb:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0xfd
@@ -410,7 +410,7 @@ _08110EF0: .4byte AnimSpiderWeb_Step
 	thumb_func_end AnimSpiderWeb
 
 	thumb_func_start AnimSpiderWeb_Step
-AnimSpiderWeb_Step: @ 0x08110EF4
+AnimSpiderWeb_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x32]
@@ -461,7 +461,7 @@ _08110F4C: .4byte AnimSpiderWeb_End
 	thumb_func_end AnimSpiderWeb_Step
 
 	thumb_func_start AnimSpiderWeb_End
-AnimSpiderWeb_End: @ 0x08110F50
+AnimSpiderWeb_End:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x50
@@ -478,7 +478,7 @@ AnimSpiderWeb_End: @ 0x08110F50
 	thumb_func_end AnimSpiderWeb_End
 
 	thumb_func_start AnimTranslateStinger
-AnimTranslateStinger: @ 0x08110F70
+AnimTranslateStinger:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -619,7 +619,7 @@ _0811109C: .4byte DestroyAnimSprite
 	thumb_func_end AnimTranslateStinger
 
 	thumb_func_start AnimMissileArc
-AnimMissileArc: @ 0x081110A0
+AnimMissileArc:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #1
@@ -678,7 +678,7 @@ _08111118: .4byte AnimMissileArcStep
 	thumb_func_end AnimMissileArc
 
 	thumb_func_start AnimMissileArcStep
-AnimMissileArcStep: @ 0x0811111C
+AnimMissileArcStep:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -781,7 +781,7 @@ _081111D8:
 	thumb_func_end AnimMissileArcStep
 
 	thumb_func_start AnimTailGlowOrb
-AnimTailGlowOrb: @ 0x081111E4
+AnimTailGlowOrb:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _081111F8

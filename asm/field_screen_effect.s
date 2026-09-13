@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start palette_bg_faded_fill_white
-palette_bg_faded_fill_white: @ 0x080AE8F8
+palette_bg_faded_fill_white:
 	push {lr}
 	sub sp, #4
 	ldr r0, _080AE910
@@ -23,7 +23,7 @@ _080AE918: .4byte 0x1000100
 	thumb_func_end palette_bg_faded_fill_white
 
 	thumb_func_start palette_bg_faded_fill_black
-palette_bg_faded_fill_black: @ 0x080AE91C
+palette_bg_faded_fill_black:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -41,7 +41,7 @@ _080AE938: .4byte 0x1000100
 	thumb_func_end palette_bg_faded_fill_black
 
 	thumb_func_start pal_fill_for_maplights
-pal_fill_for_maplights: @ 0x080AE93C
+pal_fill_for_maplights:
 	push {r4, lr}
 	bl GetLastUsedWarpMapType
 	adds r4, r0, #0
@@ -79,7 +79,7 @@ _080AE980:
 	thumb_func_end pal_fill_for_maplights
 
 	thumb_func_start FadeInFromWhite
-FadeInFromWhite: @ 0x080AE988
+FadeInFromWhite:
 	push {lr}
 	bl palette_bg_faded_fill_white
 	movs r0, #2
@@ -91,7 +91,7 @@ FadeInFromWhite: @ 0x080AE988
 	thumb_func_end FadeInFromWhite
 
 	thumb_func_start pal_fill_black
-pal_fill_black: @ 0x080AE99C
+pal_fill_black:
 	push {lr}
 	bl palette_bg_faded_fill_black
 	movs r0, #0
@@ -103,7 +103,7 @@ pal_fill_black: @ 0x080AE99C
 	thumb_func_end pal_fill_black
 
 	thumb_func_start WarpFadeScreen
-WarpFadeScreen: @ 0x080AE9B0
+WarpFadeScreen:
 	push {r4, lr}
 	bl GetCurrentMapType
 	adds r4, r0, #0
@@ -137,7 +137,7 @@ _080AE9E8:
 	thumb_func_end WarpFadeScreen
 
 	thumb_func_start SetPlayerVisibility
-SetPlayerVisibility: @ 0x080AE9F0
+SetPlayerVisibility:
 	push {lr}
 	lsls r0, r0, #0x18
 	movs r1, #0
@@ -153,7 +153,7 @@ _080AE9FC:
 	thumb_func_end SetPlayerVisibility
 
 	thumb_func_start task0A_nop_for_a_while
-task0A_nop_for_a_while: @ 0x080AEA08
+task0A_nop_for_a_while:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -170,7 +170,7 @@ _080AEA1C:
 	thumb_func_end task0A_nop_for_a_while
 
 	thumb_func_start FieldCB_ContinueScriptUnionRoom
-FieldCB_ContinueScriptUnionRoom: @ 0x080AEA24
+FieldCB_ContinueScriptUnionRoom:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl Overworld_PlaySpecialMapMusic
@@ -185,7 +185,7 @@ _080AEA40: .4byte task0A_nop_for_a_while
 	thumb_func_end FieldCB_ContinueScriptUnionRoom
 
 	thumb_func_start task0A_asap_script_env_2_enable_and_set_ctx_running
-task0A_asap_script_env_2_enable_and_set_ctx_running: @ 0x080AEA44
+task0A_asap_script_env_2_enable_and_set_ctx_running:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -203,7 +203,7 @@ _080AEA5C:
 	thumb_func_end task0A_asap_script_env_2_enable_and_set_ctx_running
 
 	thumb_func_start FieldCallback_ReturnToEventScript2
-FieldCallback_ReturnToEventScript2: @ 0x080AEA64
+FieldCallback_ReturnToEventScript2:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl Overworld_PlaySpecialMapMusic
@@ -218,7 +218,7 @@ _080AEA80: .4byte task0A_asap_script_env_2_enable_and_set_ctx_running
 	thumb_func_end FieldCallback_ReturnToEventScript2
 
 	thumb_func_start FieldCB_ContinueScript
-FieldCB_ContinueScript: @ 0x080AEA84
+FieldCB_ContinueScript:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl pal_fill_black
@@ -232,7 +232,7 @@ _080AEA9C: .4byte task0A_asap_script_env_2_enable_and_set_ctx_running
 	thumb_func_end FieldCB_ContinueScript
 
 	thumb_func_start Task_ReturnToFieldCableLink
-Task_ReturnToFieldCableLink: @ 0x080AEAA0
+Task_ReturnToFieldCableLink:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -251,7 +251,7 @@ Task_ReturnToFieldCableLink: @ 0x080AEAA0
 	beq _080AEACE
 	b _080AEB0A
 	.align 2, 0
-_080AEAC4: .4byte 0x03005B60
+_080AEAC4: .4byte gTasks
 _080AEAC8:
 	cmp r0, #2
 	beq _080AEAF8
@@ -292,7 +292,7 @@ _080AEB0A:
 	thumb_func_end Task_ReturnToFieldCableLink
 
 	thumb_func_start FieldCB_ReturnToFieldCableLink
-FieldCB_ReturnToFieldCableLink: @ 0x080AEB10
+FieldCB_ReturnToFieldCableLink:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl Overworld_PlaySpecialMapMusic
@@ -307,7 +307,7 @@ _080AEB2C: .4byte Task_ReturnToFieldCableLink
 	thumb_func_end FieldCB_ReturnToFieldCableLink
 
 	thumb_func_start Task_ReturnToFieldWirelessLink
-Task_ReturnToFieldWirelessLink: @ 0x080AEB30
+Task_ReturnToFieldWirelessLink:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -326,7 +326,7 @@ Task_ReturnToFieldWirelessLink: @ 0x080AEB30
 	beq _080AEB5E
 	b _080AEBAA
 	.align 2, 0
-_080AEB54: .4byte 0x03005B60
+_080AEB54: .4byte gTasks
 _080AEB58:
 	cmp r0, #2
 	beq _080AEB94
@@ -373,7 +373,7 @@ _080AEBAA:
 	thumb_func_end Task_ReturnToFieldWirelessLink
 
 	thumb_func_start Task_ReturnToFieldRecordMixing
-Task_ReturnToFieldRecordMixing: @ 0x080AEBB0
+Task_ReturnToFieldRecordMixing:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -392,7 +392,7 @@ Task_ReturnToFieldRecordMixing: @ 0x080AEBB0
 	beq _080AEBDE
 	b _080AEC08
 	.align 2, 0
-_080AEBD4: .4byte 0x03005B60
+_080AEBD4: .4byte gTasks
 _080AEBD8:
 	cmp r0, #2
 	beq _080AEBF6
@@ -424,7 +424,7 @@ _080AEC08:
 	thumb_func_end Task_ReturnToFieldRecordMixing
 
 	thumb_func_start FieldCB_ReturnToFieldWirelessLink
-FieldCB_ReturnToFieldWirelessLink: @ 0x080AEC10
+FieldCB_ReturnToFieldWirelessLink:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl Overworld_PlaySpecialMapMusic
@@ -439,7 +439,7 @@ _080AEC2C: .4byte Task_ReturnToFieldWirelessLink
 	thumb_func_end FieldCB_ReturnToFieldWirelessLink
 
 	thumb_func_start SetUpWarpExitTask
-SetUpWarpExitTask: @ 0x080AEC30
+SetUpWarpExitTask:
 	push {r4, lr}
 	sub sp, #4
 	mov r4, sp
@@ -488,7 +488,7 @@ _080AEC90: .4byte Task_ExitNonAnimDoor
 	thumb_func_end SetUpWarpExitTask
 
 	thumb_func_start mapldr_default
-mapldr_default: @ 0x080AEC94
+mapldr_default:
 	push {lr}
 	bl Overworld_PlaySpecialMapMusic
 	bl pal_fill_for_maplights
@@ -500,7 +500,7 @@ mapldr_default: @ 0x080AEC94
 	thumb_func_end mapldr_default
 
 	thumb_func_start FieldCB_WarpExitFadeFromWhite
-FieldCB_WarpExitFadeFromWhite: @ 0x080AECAC
+FieldCB_WarpExitFadeFromWhite:
 	push {lr}
 	bl Overworld_PlaySpecialMapMusic
 	bl FadeInFromWhite
@@ -512,7 +512,7 @@ FieldCB_WarpExitFadeFromWhite: @ 0x080AECAC
 	thumb_func_end FieldCB_WarpExitFadeFromWhite
 
 	thumb_func_start FieldCB_WarpExitFadeFromBlack
-FieldCB_WarpExitFadeFromBlack: @ 0x080AECC4
+FieldCB_WarpExitFadeFromBlack:
 	push {lr}
 	bl OnTrainerHillEReaderChallengeFloor
 	cmp r0, #0
@@ -528,7 +528,7 @@ _080AECD2:
 	thumb_func_end FieldCB_WarpExitFadeFromBlack
 
 	thumb_func_start FieldCB_SpinEnterWarp
-FieldCB_SpinEnterWarp: @ 0x080AECE4
+FieldCB_SpinEnterWarp:
 	push {lr}
 	bl Overworld_PlaySpecialMapMusic
 	bl pal_fill_for_maplights
@@ -545,7 +545,7 @@ _080AED04: .4byte Task_SpinEnterWarp
 	thumb_func_end FieldCB_SpinEnterWarp
 
 	thumb_func_start FieldCB_MossdeepGymWarpExit
-FieldCB_MossdeepGymWarpExit: @ 0x080AED08
+FieldCB_MossdeepGymWarpExit:
 	push {lr}
 	bl Overworld_PlaySpecialMapMusic
 	bl pal_fill_for_maplights
@@ -564,7 +564,7 @@ _080AED30: .4byte Task_ExitNonDoor
 	thumb_func_end FieldCB_MossdeepGymWarpExit
 
 	thumb_func_start Task_ExitDoor
-Task_ExitDoor: @ 0x080AED34
+Task_ExitDoor:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -588,7 +588,7 @@ Task_ExitDoor: @ 0x080AED34
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080AED60: .4byte 0x03005B60
+_080AED60: .4byte gTasks
 _080AED64: .4byte .LTask_ExitDoor_JumpTable
 .LTask_ExitDoor_JumpTable: @ jump table
 	.4byte .LTask_ExitDoor_Case0 @ case 0
@@ -695,7 +695,7 @@ _080AEE46:
 	thumb_func_end Task_ExitDoor
 
 	thumb_func_start Task_ExitNonAnimDoor
-Task_ExitNonAnimDoor: @ 0x080AEE4C
+Task_ExitNonAnimDoor:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -718,7 +718,7 @@ Task_ExitNonAnimDoor: @ 0x080AEE4C
 	beq _080AEE86
 	b _080AEF06
 	.align 2, 0
-_080AEE78: .4byte 0x03005B60
+_080AEE78: .4byte gTasks
 _080AEE7C:
 	cmp r0, #2
 	beq _080AEEE8
@@ -786,7 +786,7 @@ _080AEF06:
 	thumb_func_end Task_ExitNonAnimDoor
 
 	thumb_func_start Task_ExitNonDoor
-Task_ExitNonDoor: @ 0x080AEF0C
+Task_ExitNonDoor:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -803,7 +803,7 @@ Task_ExitNonDoor: @ 0x080AEF0C
 	beq _080AEF40
 	b _080AEF56
 	.align 2, 0
-_080AEF2C: .4byte 0x03005B60
+_080AEF2C: .4byte gTasks
 _080AEF30:
 	bl FreezeEventObjects
 	bl ScriptContext2_Enable
@@ -826,7 +826,7 @@ _080AEF56:
 	thumb_func_end Task_ExitNonDoor
 
 	thumb_func_start Task_WaitForFadeShowStartMenu
-Task_WaitForFadeShowStartMenu: @ 0x080AEF5C
+Task_WaitForFadeShowStartMenu:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -847,7 +847,7 @@ _080AEF80: .4byte Task_ShowStartMenu
 	thumb_func_end Task_WaitForFadeShowStartMenu
 
 	thumb_func_start ReturnToFieldOpenStartMenu
-ReturnToFieldOpenStartMenu: @ 0x080AEF84
+ReturnToFieldOpenStartMenu:
 	push {lr}
 	bl pal_fill_black
 	ldr r0, _080AEF9C
@@ -861,7 +861,7 @@ _080AEF9C: .4byte Task_WaitForFadeShowStartMenu
 	thumb_func_end ReturnToFieldOpenStartMenu
 
 	thumb_func_start FieldCB_ReturnToFieldOpenStartMenu
-FieldCB_ReturnToFieldOpenStartMenu: @ 0x080AEFA0
+FieldCB_ReturnToFieldOpenStartMenu:
 	push {lr}
 	bl ShowReturnToFieldStartMenu
 	movs r0, #0
@@ -870,7 +870,7 @@ FieldCB_ReturnToFieldOpenStartMenu: @ 0x080AEFA0
 	thumb_func_end FieldCB_ReturnToFieldOpenStartMenu
 
 	thumb_func_start Task_ReturnToFieldNoScript
-Task_ReturnToFieldNoScript: @ 0x080AEFAC
+Task_ReturnToFieldNoScript:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -889,7 +889,7 @@ _080AEFC8:
 	thumb_func_end Task_ReturnToFieldNoScript
 
 	thumb_func_start FieldCB_ReturnToFieldNoScript
-FieldCB_ReturnToFieldNoScript: @ 0x080AEFD0
+FieldCB_ReturnToFieldNoScript:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl pal_fill_black
@@ -903,7 +903,7 @@ _080AEFE8: .4byte Task_ReturnToFieldNoScript
 	thumb_func_end FieldCB_ReturnToFieldNoScript
 
 	thumb_func_start FieldCB_ReturnToFieldNoScriptCheckMusic
-FieldCB_ReturnToFieldNoScriptCheckMusic: @ 0x080AEFEC
+FieldCB_ReturnToFieldNoScriptCheckMusic:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl Overworld_PlaySpecialMapMusic
@@ -918,7 +918,7 @@ _080AF008: .4byte Task_ReturnToFieldNoScript
 	thumb_func_end FieldCB_ReturnToFieldNoScriptCheckMusic
 
 	thumb_func_start PaletteFadeActive
-PaletteFadeActive: @ 0x080AF00C
+PaletteFadeActive:
 	ldr r0, _080AF014
 	ldrb r0, [r0, #7]
 	lsrs r0, r0, #7
@@ -928,7 +928,7 @@ _080AF014: .4byte gPaletteFade
 	thumb_func_end PaletteFadeActive
 
 	thumb_func_start WaitForWeatherFadeIn
-WaitForWeatherFadeIn: @ 0x080AF018
+WaitForWeatherFadeIn:
 	push {lr}
 	bl IsWeatherNotFadingIn
 	lsls r0, r0, #0x18
@@ -945,7 +945,7 @@ _080AF02C:
 	thumb_func_end WaitForWeatherFadeIn
 
 	thumb_func_start DoWarp
-DoWarp: @ 0x080AF030
+DoWarp:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl TryFadeOutOldMapMusic
@@ -962,13 +962,13 @@ DoWarp: @ 0x080AF030
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF05C: .4byte 0x03005B0C
+_080AF05C: .4byte gFieldCallback
 _080AF060: .4byte mapldr_default
 _080AF064: .4byte Task_WarpAndLoadMap
 	thumb_func_end DoWarp
 
 	thumb_func_start DoDiveWarp
-DoDiveWarp: @ 0x080AF068
+DoDiveWarp:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl TryFadeOutOldMapMusic
@@ -983,13 +983,13 @@ DoDiveWarp: @ 0x080AF068
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF08C: .4byte 0x03005B0C
+_080AF08C: .4byte gFieldCallback
 _080AF090: .4byte mapldr_default
 _080AF094: .4byte Task_WarpAndLoadMap
 	thumb_func_end DoDiveWarp
 
 	thumb_func_start DoWhiteFadeWarp
-DoWhiteFadeWarp: @ 0x080AF098
+DoWhiteFadeWarp:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl TryFadeOutOldMapMusic
@@ -1006,13 +1006,13 @@ DoWhiteFadeWarp: @ 0x080AF098
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF0C0: .4byte 0x03005B0C
+_080AF0C0: .4byte gFieldCallback
 _080AF0C4: .4byte FieldCB_WarpExitFadeFromWhite
 _080AF0C8: .4byte Task_WarpAndLoadMap
 	thumb_func_end DoWhiteFadeWarp
 
 	thumb_func_start DoDoorWarp
-DoDoorWarp: @ 0x080AF0CC
+DoDoorWarp:
 	push {lr}
 	bl ScriptContext2_Enable
 	ldr r0, _080AF0E4
@@ -1024,13 +1024,13 @@ DoDoorWarp: @ 0x080AF0CC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF0E4: .4byte 0x03005B0C
+_080AF0E4: .4byte gFieldCallback
 _080AF0E8: .4byte mapldr_default
 _080AF0EC: .4byte Task_DoDoorWarp
 	thumb_func_end DoDoorWarp
 
 	thumb_func_start DoFallWarp
-DoFallWarp: @ 0x080AF0F0
+DoFallWarp:
 	push {lr}
 	bl DoDiveWarp
 	ldr r1, _080AF100
@@ -1039,12 +1039,12 @@ DoFallWarp: @ 0x080AF0F0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF100: .4byte 0x03005B0C
+_080AF100: .4byte gFieldCallback
 _080AF104: .4byte FieldCB_FallWarpExit
 	thumb_func_end DoFallWarp
 
 	thumb_func_start DoEscalatorWarp
-DoEscalatorWarp: @ 0x080AF108
+DoEscalatorWarp:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1060,7 +1060,7 @@ DoEscalatorWarp: @ 0x080AF108
 	thumb_func_end DoEscalatorWarp
 
 	thumb_func_start DoLavaridgeGymB1FWarp
-DoLavaridgeGymB1FWarp: @ 0x080AF124
+DoLavaridgeGymB1FWarp:
 	push {lr}
 	bl ScriptContext2_Enable
 	movs r0, #0xa
@@ -1070,7 +1070,7 @@ DoLavaridgeGymB1FWarp: @ 0x080AF124
 	thumb_func_end DoLavaridgeGymB1FWarp
 
 	thumb_func_start DoLavaridgeGym1FWarp
-DoLavaridgeGym1FWarp: @ 0x080AF134
+DoLavaridgeGym1FWarp:
 	push {lr}
 	bl ScriptContext2_Enable
 	movs r0, #0xa
@@ -1080,7 +1080,7 @@ DoLavaridgeGym1FWarp: @ 0x080AF134
 	thumb_func_end DoLavaridgeGym1FWarp
 
 	thumb_func_start DoTeleportTileWarp
-DoTeleportTileWarp: @ 0x080AF144
+DoTeleportTileWarp:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl TryFadeOutOldMapMusic
@@ -1097,12 +1097,12 @@ DoTeleportTileWarp: @ 0x080AF144
 	bx r0
 	.align 2, 0
 _080AF16C: .4byte Task_WarpAndLoadMap
-_080AF170: .4byte 0x03005B0C
+_080AF170: .4byte gFieldCallback
 _080AF174: .4byte FieldCB_SpinEnterWarp
 	thumb_func_end DoTeleportTileWarp
 
 	thumb_func_start DoMossdeepGymWarp
-DoMossdeepGymWarp: @ 0x080AF178
+DoMossdeepGymWarp:
 	push {lr}
 	movs r0, #1
 	bl SetObjectEventLoadFlag
@@ -1122,12 +1122,12 @@ DoMossdeepGymWarp: @ 0x080AF178
 	bx r0
 	.align 2, 0
 _080AF1A8: .4byte Task_WarpAndLoadMap
-_080AF1AC: .4byte 0x03005B0C
+_080AF1AC: .4byte gFieldCallback
 _080AF1B0: .4byte FieldCB_MossdeepGymWarpExit
 	thumb_func_end DoMossdeepGymWarp
 
 	thumb_func_start DoPortholeWarp
-DoPortholeWarp: @ 0x080AF1B4
+DoPortholeWarp:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl WarpFadeScreen
@@ -1141,12 +1141,12 @@ DoPortholeWarp: @ 0x080AF1B4
 	bx r0
 	.align 2, 0
 _080AF1D0: .4byte Task_WarpAndLoadMap
-_080AF1D4: .4byte 0x03005B0C
+_080AF1D4: .4byte gFieldCallback
 _080AF1D8: .4byte FieldCB_ShowPortholeView
 	thumb_func_end DoPortholeWarp
 
 	thumb_func_start Task_DoCableClubWarp
-Task_DoCableClubWarp: @ 0x080AF1DC
+Task_DoCableClubWarp:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1165,7 +1165,7 @@ Task_DoCableClubWarp: @ 0x080AF1DC
 	beq _080AF20A
 	b _080AF23A
 	.align 2, 0
-_080AF200: .4byte 0x03005B60
+_080AF200: .4byte gTasks
 _080AF204:
 	cmp r0, #2
 	beq _080AF22A
@@ -1201,7 +1201,7 @@ _080AF240: .4byte CB2_ReturnToFieldCableClub
 	thumb_func_end Task_DoCableClubWarp
 
 	thumb_func_start DoCableClubWarp
-DoCableClubWarp: @ 0x080AF244
+DoCableClubWarp:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl TryFadeOutOldMapMusic
@@ -1218,7 +1218,7 @@ _080AF264: .4byte Task_DoCableClubWarp
 	thumb_func_end DoCableClubWarp
 
 	thumb_func_start Task_ReturnToWorldFromLinkRoom
-Task_ReturnToWorldFromLinkRoom: @ 0x080AF268
+Task_ReturnToWorldFromLinkRoom:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1237,7 +1237,7 @@ Task_ReturnToWorldFromLinkRoom: @ 0x080AF268
 	beq _080AF296
 	b _080AF2E4
 	.align 2, 0
-_080AF28C: .4byte 0x03005B68
+_080AF28C: .4byte sTaskWork1
 _080AF290:
 	cmp r0, #2
 	beq _080AF2CC
@@ -1280,12 +1280,12 @@ _080AF2E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF2EC: .4byte 0x030031C4
+_080AF2EC: .4byte sLinkWork37
 _080AF2F0: .4byte CB2_LoadMap
 	thumb_func_end Task_ReturnToWorldFromLinkRoom
 
 	thumb_func_start ReturnFromLinkRoom
-ReturnFromLinkRoom: @ 0x080AF2F4
+ReturnFromLinkRoom:
 	push {lr}
 	ldr r0, _080AF304
 	movs r1, #0xa
@@ -1297,7 +1297,7 @@ _080AF304: .4byte Task_ReturnToWorldFromLinkRoom
 	thumb_func_end ReturnFromLinkRoom
 
 	thumb_func_start Task_WarpAndLoadMap
-Task_WarpAndLoadMap: @ 0x080AF308
+Task_WarpAndLoadMap:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1316,7 +1316,7 @@ Task_WarpAndLoadMap: @ 0x080AF308
 	beq _080AF336
 	b _080AF378
 	.align 2, 0
-_080AF32C: .4byte 0x03005B60
+_080AF32C: .4byte gTasks
 _080AF330:
 	cmp r5, #2
 	beq _080AF368
@@ -1360,7 +1360,7 @@ _080AF380: .4byte CB2_LoadMap
 	thumb_func_end Task_WarpAndLoadMap
 
 	thumb_func_start Task_DoDoorWarp
-Task_DoDoorWarp: @ 0x080AF384
+Task_DoDoorWarp:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1386,7 +1386,7 @@ _080AF3A8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080AF3B4: .4byte 0x03005B60
+_080AF3B4: .4byte gTasks
 _080AF3B8: .4byte .LTask_DoDoorWarp_JumpTable
 .LTask_DoDoorWarp_JumpTable: @ jump table
 	.4byte .LTask_DoDoorWarp_Case0 @ case 0
@@ -1531,7 +1531,7 @@ _080AF4EC: .4byte Task_WarpAndLoadMap
 	thumb_func_end Task_DoDoorWarp
 
 	thumb_func_start task0A_fade_n_map_maybe
-task0A_fade_n_map_maybe: @ 0x080AF4F0
+task0A_fade_n_map_maybe:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1550,7 +1550,7 @@ task0A_fade_n_map_maybe: @ 0x080AF4F0
 	beq _080AF51E
 	b _080AF552
 	.align 2, 0
-_080AF514: .4byte 0x03005B60
+_080AF514: .4byte gTasks
 _080AF518:
 	cmp r0, #2
 	beq _080AF542
@@ -1587,7 +1587,7 @@ _080AF558: .4byte CB2_ReturnToFieldContestHall
 	thumb_func_end task0A_fade_n_map_maybe
 
 	thumb_func_start DoContestHallWarp
-DoContestHallWarp: @ 0x080AF55C
+DoContestHallWarp:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl TryFadeOutOldMapMusic
@@ -1604,13 +1604,13 @@ DoContestHallWarp: @ 0x080AF55C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF588: .4byte 0x03005B0C
+_080AF588: .4byte gFieldCallback
 _080AF58C: .4byte FieldCB_WarpExitFadeFromBlack
 _080AF590: .4byte task0A_fade_n_map_maybe
 	thumb_func_end DoContestHallWarp
 
 	thumb_func_start SetFlashScanlineEffectWindowBoundary
-SetFlashScanlineEffectWindowBoundary: @ 0x080AF594
+SetFlashScanlineEffectWindowBoundary:
 	push {lr}
 	cmp r1, #0xa0
 	bhi _080AF5BC
@@ -1641,7 +1641,7 @@ _080AF5BC:
 	thumb_func_end SetFlashScanlineEffectWindowBoundary
 
 	thumb_func_start SetFlashScanlineEffectWindowBoundaries
-SetFlashScanlineEffectWindowBoundaries: @ 0x080AF5C0
+SetFlashScanlineEffectWindowBoundaries:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1714,7 +1714,7 @@ _080AF63C:
 	thumb_func_end SetFlashScanlineEffectWindowBoundaries
 
 	thumb_func_start SetFlash2ScanlineEffectWindowBoundary
-SetFlash2ScanlineEffectWindowBoundary: @ 0x080AF64C
+SetFlash2ScanlineEffectWindowBoundary:
 	push {lr}
 	cmp r1, #0xa0
 	bhi _080AF674
@@ -1745,7 +1745,7 @@ _080AF674:
 	thumb_func_end SetFlash2ScanlineEffectWindowBoundary
 
 	thumb_func_start SetFlash2ScanlineEffectWindowBoundaries
-SetFlash2ScanlineEffectWindowBoundaries: @ 0x080AF678
+SetFlash2ScanlineEffectWindowBoundaries:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1818,7 +1818,7 @@ _080AF6F4:
 	thumb_func_end SetFlash2ScanlineEffectWindowBoundaries
 
 	thumb_func_start UpdateFlashLevelEffect
-UpdateFlashLevelEffect: @ 0x080AF704
+UpdateFlashLevelEffect:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1837,7 +1837,7 @@ UpdateFlashLevelEffect: @ 0x080AF704
 	beq _080AF732
 	b _080AF7C2
 	.align 2, 0
-_080AF728: .4byte 0x03005B68
+_080AF728: .4byte sTaskWork1
 _080AF72C:
 	cmp r0, #2
 	beq _080AF7B8
@@ -1916,7 +1916,7 @@ _080AF7C2:
 	thumb_func_end UpdateFlashLevelEffect
 
 	thumb_func_start UpdateFlash2LevelEffect
-UpdateFlash2LevelEffect: @ 0x080AF7C8
+UpdateFlash2LevelEffect:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1935,7 +1935,7 @@ UpdateFlash2LevelEffect: @ 0x080AF7C8
 	beq _080AF7F6
 	b _080AF886
 	.align 2, 0
-_080AF7EC: .4byte 0x03005B68
+_080AF7EC: .4byte sTaskWork1
 _080AF7F0:
 	cmp r0, #2
 	beq _080AF87C
@@ -2014,7 +2014,7 @@ _080AF886:
 	thumb_func_end UpdateFlash2LevelEffect
 
 	thumb_func_start Task_WaitForFlashUpdate
-Task_WaitForFlashUpdate: @ 0x080AF88C
+Task_WaitForFlashUpdate:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2035,7 +2035,7 @@ _080AF8B0: .4byte UpdateFlashLevelEffect
 	thumb_func_end Task_WaitForFlashUpdate
 
 	thumb_func_start StartWaitForFlashUpdate
-StartWaitForFlashUpdate: @ 0x080AF8B4
+StartWaitForFlashUpdate:
 	push {r4, lr}
 	ldr r4, _080AF8D4
 	adds r0, r4, #0
@@ -2055,7 +2055,7 @@ _080AF8D4: .4byte Task_WaitForFlashUpdate
 	thumb_func_end StartWaitForFlashUpdate
 
 	thumb_func_start StartUpdateFlashLevelEffect
-StartUpdateFlashLevelEffect: @ 0x080AF8D8
+StartUpdateFlashLevelEffect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2091,7 +2091,7 @@ StartUpdateFlashLevelEffect: @ 0x080AF8D8
 	b _080AF928
 	.align 2, 0
 _080AF91C: .4byte UpdateFlashLevelEffect
-_080AF920: .4byte 0x03005B68
+_080AF920: .4byte sTaskWork1
 _080AF924:
 	rsbs r0, r7, #0
 	strh r0, [r1, #0xa]
@@ -2107,7 +2107,7 @@ _080AF928:
 	thumb_func_end StartUpdateFlashLevelEffect
 
 	thumb_func_start StartUpdateOrbFlashEffect
-StartUpdateOrbFlashEffect: @ 0x080AF938
+StartUpdateOrbFlashEffect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2143,7 +2143,7 @@ StartUpdateOrbFlashEffect: @ 0x080AF938
 	b _080AF988
 	.align 2, 0
 _080AF97C: .4byte UpdateFlash2LevelEffect
-_080AF980: .4byte 0x03005B68
+_080AF980: .4byte sTaskWork1
 _080AF984:
 	rsbs r0, r7, #0
 	strh r0, [r1, #0xa]
@@ -2159,7 +2159,7 @@ _080AF988:
 	thumb_func_end StartUpdateOrbFlashEffect
 
 	thumb_func_start AnimateFlash
-AnimateFlash: @ 0x080AF998
+AnimateFlash:
 	push {r4, r5, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -2197,7 +2197,7 @@ _080AF9E0: .4byte gFieldScreenEffectData_0852AB00
 	thumb_func_end AnimateFlash
 
 	thumb_func_start WriteFlashScanlineEffectBuffer
-WriteFlashScanlineEffectBuffer: @ 0x080AF9E4
+WriteFlashScanlineEffectBuffer:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2229,7 +2229,7 @@ _080AFA1C: .4byte gFieldScreenEffectData_0852AB00
 	thumb_func_end WriteFlashScanlineEffectBuffer
 
 	thumb_func_start WriteBattlePyramidViewScanlineEffectBuffer
-WriteBattlePyramidViewScanlineEffectBuffer: @ 0x080AFA20
+WriteBattlePyramidViewScanlineEffectBuffer:
 	push {r4, lr}
 	ldr r4, _080AFA50
 	ldr r0, _080AFA54
@@ -2253,12 +2253,12 @@ WriteBattlePyramidViewScanlineEffectBuffer: @ 0x080AFA20
 	bx r0
 	.align 2, 0
 _080AFA50: .4byte gScanlineEffectRegBuffers
-_080AFA54: .4byte 0x03005AF0
+_080AFA54: .4byte gSaveBlock2Ptr
 _080AFA58: .4byte 0x00000E68
 	thumb_func_end WriteBattlePyramidViewScanlineEffectBuffer
 
 	thumb_func_start Task_SpinEnterWarp
-Task_SpinEnterWarp: @ 0x080AFA5C
+Task_SpinEnterWarp:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2275,7 +2275,7 @@ Task_SpinEnterWarp: @ 0x080AFA5C
 	beq _080AFA94
 	b _080AFAB2
 	.align 2, 0
-_080AFA7C: .4byte 0x03005B60
+_080AFA7C: .4byte gTasks
 _080AFA80:
 	bl FreezeEventObjects
 	bl ScriptContext2_Enable
@@ -2302,7 +2302,7 @@ _080AFAB2:
 	thumb_func_end Task_SpinEnterWarp
 
 	thumb_func_start Task_SpinExitWarp
-Task_SpinExitWarp: @ 0x080AFAB8
+Task_SpinExitWarp:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2321,7 +2321,7 @@ Task_SpinExitWarp: @ 0x080AFAB8
 	beq _080AFAEA
 	b _080AFB36
 	.align 2, 0
-_080AFADC: .4byte 0x03005B60
+_080AFADC: .4byte gTasks
 _080AFAE0:
 	cmp r0, #2
 	beq _080AFB0C
@@ -2369,7 +2369,7 @@ _080AFB3C: .4byte CB2_LoadMap
 	thumb_func_end Task_SpinExitWarp
 
 	thumb_func_start DoSpinEnterWarp
-DoSpinEnterWarp: @ 0x080AFB40
+DoSpinEnterWarp:
 	push {lr}
 	bl ScriptContext2_Enable
 	ldr r0, _080AFB58
@@ -2382,12 +2382,12 @@ DoSpinEnterWarp: @ 0x080AFB40
 	bx r0
 	.align 2, 0
 _080AFB58: .4byte Task_WarpAndLoadMap
-_080AFB5C: .4byte 0x03005B0C
+_080AFB5C: .4byte gFieldCallback
 _080AFB60: .4byte FieldCB_SpinEnterWarp
 	thumb_func_end DoSpinEnterWarp
 
 	thumb_func_start DoSpinExitWarp
-DoSpinExitWarp: @ 0x080AFB64
+DoSpinExitWarp:
 	push {lr}
 	bl ScriptContext2_Enable
 	ldr r0, _080AFB7C
@@ -2399,13 +2399,13 @@ DoSpinExitWarp: @ 0x080AFB64
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AFB7C: .4byte 0x03005B0C
+_080AFB7C: .4byte gFieldCallback
 _080AFB80: .4byte mapldr_default
 _080AFB84: .4byte Task_SpinExitWarp
 	thumb_func_end DoSpinExitWarp
 
 	thumb_func_start LoadOrbEffectPalette
-LoadOrbEffectPalette: @ 0x080AFB88
+LoadOrbEffectPalette:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2441,7 +2441,7 @@ _080AFBA6:
 	thumb_func_end LoadOrbEffectPalette
 
 	thumb_func_start UpdateOrbEffectBlend
-UpdateOrbEffectBlend: @ 0x080AFBC4
+UpdateOrbEffectBlend:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	ldr r2, _080AFBE4
@@ -2488,7 +2488,7 @@ _080AFC0E:
 	thumb_func_end UpdateOrbEffectBlend
 
 	thumb_func_start Task_OrbEffect
-Task_OrbEffect: @ 0x080AFC14
+Task_OrbEffect:
 	push {r4, r5, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -2510,7 +2510,7 @@ _080AFC30:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080AFC3C: .4byte 0x03005B68
+_080AFC3C: .4byte sTaskWork1
 _080AFC40: .4byte .LTask_OrbEffect_JumpTable
 .LTask_OrbEffect_JumpTable: @ jump table
 	.4byte .LTask_OrbEffect_Case0 @ case 0
@@ -2593,7 +2593,7 @@ _080AFC40: .4byte .LTask_OrbEffect_JumpTable
 _080AFD00: .4byte REG_BLDCNT
 _080AFD04: .4byte REG_BLDALPHA
 _080AFD08: .4byte REG_WININ
-_080AFD0C: .4byte 0x0400004A
+_080AFD0C: .4byte REG_WINOUT
 _080AFD10: .4byte sBlendTarget2ObjBackdropMasks
 _080AFD14: .4byte 0x0000070C
 _080AFD18: .4byte gScanlineEffectRegBuffers
@@ -2726,7 +2726,7 @@ _080AFE28:
 	thumb_func_end Task_OrbEffect
 
 	thumb_func_start DoOrbEffect
-DoOrbEffect: @ 0x080AFE30
+DoOrbEffect:
 	push {lr}
 	ldr r0, _080AFE58
 	movs r1, #0x50
@@ -2747,7 +2747,7 @@ DoOrbEffect: @ 0x080AFE30
 	b _080AFE7C
 	.align 2, 0
 _080AFE58: .4byte Task_OrbEffect
-_080AFE5C: .4byte 0x03005B68
+_080AFE5C: .4byte sTaskWork1
 _080AFE60: .4byte gSpecialVar_Result
 _080AFE64:
 	cmp r0, #1
@@ -2775,7 +2775,7 @@ _080AFE7C:
 	thumb_func_end DoOrbEffect
 
 	thumb_func_start FadeOutOrbEffect
-FadeOutOrbEffect: @ 0x080AFE88
+FadeOutOrbEffect:
 	push {lr}
 	ldr r0, _080AFEA8
 	bl FindTaskIdByFunc
@@ -2792,11 +2792,11 @@ FadeOutOrbEffect: @ 0x080AFE88
 	bx r0
 	.align 2, 0
 _080AFEA8: .4byte Task_OrbEffect
-_080AFEAC: .4byte 0x03005B60
+_080AFEAC: .4byte gTasks
 	thumb_func_end FadeOutOrbEffect
 
 	thumb_func_start Script_FadeOutMapMusic
-Script_FadeOutMapMusic: @ 0x080AFEB0
+Script_FadeOutMapMusic:
 	push {lr}
 	bl Overworld_FadeOutMapMusic
 	ldr r0, _080AFEC4
@@ -2809,7 +2809,7 @@ _080AFEC4: .4byte Task_EnableScriptAfterMusicFade
 	thumb_func_end Script_FadeOutMapMusic
 
 	thumb_func_start Task_EnableScriptAfterMusicFade
-Task_EnableScriptAfterMusicFade: @ 0x080AFEC8
+Task_EnableScriptAfterMusicFade:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start mapconnection_get_mapheader
-mapconnection_get_mapheader: @ 0x080876A8
+mapconnection_get_mapheader:
 	push {lr}
 	ldrb r2, [r0, #8]
 	ldrb r1, [r0, #9]
@@ -15,7 +15,7 @@ mapconnection_get_mapheader: @ 0x080876A8
 	thumb_func_end mapconnection_get_mapheader
 
 	thumb_func_start InitMap
-InitMap: @ 0x080876B8
+InitMap:
 	push {r4, lr}
 	ldr r4, _080876D4
 	adds r0, r4, #0
@@ -31,7 +31,7 @@ _080876D4: .4byte gMapHeader
 	thumb_func_end InitMap
 
 	thumb_func_start InitMapFromSavedGame
-InitMapFromSavedGame: @ 0x080876D8
+InitMapFromSavedGame:
 	push {r4, lr}
 	ldr r4, _08087708
 	adds r0, r4, #0
@@ -51,7 +51,7 @@ InitMapFromSavedGame: @ 0x080876D8
 	bx r0
 	.align 2, 0
 _08087708: .4byte gMapHeader
-_0808770C: .4byte 0x03005B20
+_0808770C: .4byte sRuntimeWork19
 	thumb_func_end InitMapFromSavedGame
 
 	thumb_func_start InitBattlePyramidMap
@@ -145,11 +145,11 @@ _080877BA:
 _080877C4: .4byte 0x03FF03FF
 _080877C8: .4byte sBackupMapData
 _080877CC: .4byte 0x1001400
-_080877D0: .4byte 0x03005B20
+_080877D0: .4byte sRuntimeWork19
 	thumb_func_end InitMapLayoutData
 
 	thumb_func_start InitBackupMapLayoutData
-InitBackupMapLayoutData: @ 0x080877D4
+InitBackupMapLayoutData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -194,11 +194,11 @@ _0808781C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087828: .4byte 0x03005B20
+_08087828: .4byte sRuntimeWork19
 	thumb_func_end InitBackupMapLayoutData
 
 	thumb_func_start InitBackupMapLayoutConnections
-InitBackupMapLayoutConnections: @ 0x0808782C
+InitBackupMapLayoutConnections:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0xc]
@@ -229,7 +229,7 @@ _0808784A:
 	b _080878A8
 	.align 2, 0
 _08087864: .4byte sMapConnectionFlags
-_08087868: .4byte 0x0845F318
+_08087868: .4byte gMapConnections_BattleFrontier_OutsideEast + 0x8
 _0808786C:
 	cmp r0, #3
 	beq _0808788E
@@ -275,7 +275,7 @@ _080878B0:
 	thumb_func_end InitBackupMapLayoutConnections
 
 	thumb_func_start FillConnection
-FillConnection: @ 0x080878B8
+FillConnection:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -324,12 +324,12 @@ _0808790A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087914: .4byte 0x03005B20
+_08087914: .4byte sRuntimeWork19
 _08087918: .4byte 0x001FFFFF
 	thumb_func_end FillConnection
 
 	thumb_func_start FillSouthConnection
-FillSouthConnection: @ 0x0808791C
+FillSouthConnection:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r3, r0, #0
@@ -355,7 +355,7 @@ _08087946:
 	movs r2, #0
 	b _08087960
 	.align 2, 0
-_0808794C: .4byte 0x03005B20
+_0808794C: .4byte sRuntimeWork19
 _08087950:
 	movs r6, #0
 	adds r0, r2, r4
@@ -382,7 +382,7 @@ _08087976:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087980: .4byte 0x03005B20
+_08087980: .4byte sRuntimeWork19
 	thumb_func_end FillSouthConnection
 
 	thumb_func_start FillNorthConnection
@@ -410,7 +410,7 @@ _080879AA:
 	movs r2, #0
 	b _080879C4
 	.align 2, 0
-_080879B0: .4byte 0x03005B20
+_080879B0: .4byte sRuntimeWork19
 _080879B4:
 	movs r6, #0
 	adds r0, r2, r4
@@ -436,11 +436,11 @@ _080879D8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080879E0: .4byte 0x03005B20
+_080879E0: .4byte sRuntimeWork19
 	thumb_func_end FillNorthConnection
 
 	thumb_func_start FillWestConnection
-FillWestConnection: @ 0x080879E4
+FillWestConnection:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r1, #0
@@ -464,7 +464,7 @@ _08087A0A:
 	movs r2, #0
 	b _08087A24
 	.align 2, 0
-_08087A10: .4byte 0x03005B20
+_08087A10: .4byte sRuntimeWork19
 _08087A14:
 	movs r6, #0
 	adds r0, r2, r4
@@ -490,11 +490,11 @@ _08087A38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087A40: .4byte 0x03005B20
+_08087A40: .4byte sRuntimeWork19
 	thumb_func_end FillWestConnection
 
 	thumb_func_start FillEastConnection
-FillEastConnection: @ 0x08087A44
+FillEastConnection:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r3, r0, #0
@@ -520,7 +520,7 @@ _08087A6E:
 	movs r2, #0
 	b _08087A88
 	.align 2, 0
-_08087A74: .4byte 0x03005B20
+_08087A74: .4byte sRuntimeWork19
 _08087A78:
 	movs r6, #0
 	adds r0, r2, r4
@@ -546,11 +546,11 @@ _08087A9C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087AA4: .4byte 0x03005B20
+_08087AA4: .4byte sRuntimeWork19
 	thumb_func_end FillEastConnection
 
 	thumb_func_start MapGridGetZCoordAt
-MapGridGetZCoordAt: @ 0x08087AA8
+MapGridGetZCoordAt:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -574,7 +574,7 @@ MapGridGetZCoordAt: @ 0x08087AA8
 	ldrh r1, [r0]
 	b _08087AFA
 	.align 2, 0
-_08087AD4: .4byte 0x03005B20
+_08087AD4: .4byte sRuntimeWork19
 _08087AD8:
 	ldr r0, _08087B04
 	ldr r3, [r0]
@@ -611,7 +611,7 @@ _08087B0E:
 	thumb_func_end MapGridGetZCoordAt
 
 	thumb_func_start MapGridIsImpassableAt
-MapGridIsImpassableAt: @ 0x08087B14
+MapGridIsImpassableAt:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -635,7 +635,7 @@ MapGridIsImpassableAt: @ 0x08087B14
 	ldrh r1, [r0]
 	b _08087B66
 	.align 2, 0
-_08087B40: .4byte 0x03005B20
+_08087B40: .4byte sRuntimeWork19
 _08087B44:
 	ldr r0, _08087B78
 	ldr r3, [r0]
@@ -675,7 +675,7 @@ _08087B82:
 	thumb_func_end MapGridIsImpassableAt
 
 	thumb_func_start MapGridGetMetatileIdAt
-MapGridGetMetatileIdAt: @ 0x08087B88
+MapGridGetMetatileIdAt:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -699,7 +699,7 @@ MapGridGetMetatileIdAt: @ 0x08087B88
 	ldrh r4, [r0]
 	b _08087BDC
 	.align 2, 0
-_08087BB4: .4byte 0x03005B20
+_08087BB4: .4byte sRuntimeWork19
 _08087BB8:
 	ldr r0, _08087BE8
 	ldr r3, [r0]
@@ -757,7 +757,7 @@ _08087C1C: .4byte gMapHeader
 	thumb_func_end MapGridGetMetatileIdAt
 
 	thumb_func_start MapGridGetMetatileBehaviorAt
-MapGridGetMetatileBehaviorAt: @ 0x08087C20
+MapGridGetMetatileBehaviorAt:
 	push {lr}
 	bl MapGridGetMetatileIdAt
 	lsls r0, r0, #0x10
@@ -771,7 +771,7 @@ MapGridGetMetatileBehaviorAt: @ 0x08087C20
 	thumb_func_end MapGridGetMetatileBehaviorAt
 
 	thumb_func_start MapGridGetMetatileLayerTypeAt
-MapGridGetMetatileLayerTypeAt: @ 0x08087C38
+MapGridGetMetatileLayerTypeAt:
 	push {lr}
 	bl MapGridGetMetatileIdAt
 	lsls r0, r0, #0x10
@@ -787,7 +787,7 @@ MapGridGetMetatileLayerTypeAt: @ 0x08087C38
 	thumb_func_end MapGridGetMetatileLayerTypeAt
 
 	thumb_func_start MapGridSetMetatileIdAt
-MapGridSetMetatileIdAt: @ 0x08087C54
+MapGridSetMetatileIdAt:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	lsls r2, r2, #0x10
@@ -821,12 +821,12 @@ _08087C8C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087C94: .4byte 0x03005B20
+_08087C94: .4byte sRuntimeWork19
 _08087C98: .4byte 0x00000FFF
 	thumb_func_end MapGridSetMetatileIdAt
 
 	thumb_func_start MapGridSetMetatileEntryAt
-MapGridSetMetatileEntryAt: @ 0x08087C9C
+MapGridSetMetatileEntryAt:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	lsls r2, r2, #0x10
@@ -854,11 +854,11 @@ _08087CC8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087CD0: .4byte 0x03005B20
+_08087CD0: .4byte sRuntimeWork19
 	thumb_func_end MapGridSetMetatileEntryAt
 
 	thumb_func_start GetBehaviorByMetatileId
-GetBehaviorByMetatileId: @ 0x08087CD4
+GetBehaviorByMetatileId:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -903,7 +903,7 @@ _08087D24: .4byte 0xFFFFFC00
 	thumb_func_end GetBehaviorByMetatileId
 
 	thumb_func_start save_serialize_map
-save_serialize_map: @ 0x08087D28
+save_serialize_map:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -961,13 +961,13 @@ _08087D84:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087D90: .4byte 0x03005AEC
-_08087D94: .4byte 0x03005B20
+_08087D90: .4byte gSaveBlock1Ptr
+_08087D94: .4byte sRuntimeWork19
 _08087D98: .4byte sBackupMapData
 	thumb_func_end save_serialize_map
 
 	thumb_func_start SavedMapViewIsEmpty
-SavedMapViewIsEmpty: @ 0x08087D9C
+SavedMapViewIsEmpty:
 	push {r4, lr}
 	movs r2, #0
 	movs r1, #0
@@ -991,7 +991,7 @@ _08087DAC:
 	movs r0, #0
 	b _08087DD2
 	.align 2, 0
-_08087DC8: .4byte 0x03005AEC
+_08087DC8: .4byte gSaveBlock1Ptr
 _08087DCC: .4byte 0x000001FF
 _08087DD0:
 	movs r0, #1
@@ -1002,7 +1002,7 @@ _08087DD2:
 	thumb_func_end SavedMapViewIsEmpty
 
 	thumb_func_start ClearSavedMapView
-ClearSavedMapView: @ 0x08087DD8
+ClearSavedMapView:
 	push {lr}
 	sub sp, #4
 	mov r1, sp
@@ -1018,12 +1018,12 @@ ClearSavedMapView: @ 0x08087DD8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087DF8: .4byte 0x03005AEC
+_08087DF8: .4byte gSaveBlock1Ptr
 _08087DFC: .4byte 0x1000100
 	thumb_func_end ClearSavedMapView
 
 	thumb_func_start LoadSavedMapView
-LoadSavedMapView: @ 0x08087E00
+LoadSavedMapView:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1061,8 +1061,8 @@ _08087E3A:
 	mov sb, r0
 	b _08087E6C
 	.align 2, 0
-_08087E48: .4byte 0x03005AEC
-_08087E4C: .4byte 0x03005B20
+_08087E48: .4byte gSaveBlock1Ptr
+_08087E4C: .4byte sRuntimeWork19
 _08087E50:
 	mov r0, r8
 	adds r0, #0xd
@@ -1180,7 +1180,7 @@ _08087F24: .4byte sBackupMapData
 	thumb_func_end LoadSavedMapView
 
 	thumb_func_start MoveMapViewToBackup
-MoveMapViewToBackup: @ 0x08087F28
+MoveMapViewToBackup:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1217,8 +1217,8 @@ MoveMapViewToBackup: @ 0x08087F28
 	beq _08087F8A
 	b _08087FA2
 	.align 2, 0
-_08087F70: .4byte 0x03005AEC
-_08087F74: .4byte 0x03005B20
+_08087F70: .4byte gSaveBlock1Ptr
+_08087F74: .4byte sRuntimeWork19
 _08087F78:
 	cmp r2, #3
 	beq _08087F94
@@ -1326,7 +1326,7 @@ GetMapBorderIdAt:
 	beq _080880D4
 	b _08088064
 	.align 2, 0
-_08088034: .4byte 0x03005B20
+_08088034: .4byte sRuntimeWork19
 _08088038: .4byte 0x000003FF
 _0808803C:
 	ldr r0, _08088080
@@ -1366,7 +1366,7 @@ _08088064:
 	.align 2, 0
 _08088080: .4byte gMapHeader
 _08088084: .4byte 0x000003FF
-_08088088: .4byte 0x03005B20
+_08088088: .4byte sRuntimeWork19
 _0808808C: .4byte sMapConnectionFlags
 _08088090:
 	cmp r4, #6
@@ -1423,7 +1423,7 @@ _080880E6:
 	thumb_func_end GetMapBorderIdAt
 
 	thumb_func_start GetPostCameraMoveMapBorderId
-GetPostCameraMoveMapBorderId: @ 0x080880EC
+GetPostCameraMoveMapBorderId:
 	push {r4, lr}
 	adds r3, r1, #0
 	ldr r1, _08088110
@@ -1442,7 +1442,7 @@ GetPostCameraMoveMapBorderId: @ 0x080880EC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08088110: .4byte 0x03005AEC
+_08088110: .4byte gSaveBlock1Ptr
 	thumb_func_end GetPostCameraMoveMapBorderId
 
 	thumb_func_start CanCameraMoveInDirection
@@ -1474,7 +1474,7 @@ CanCameraMoveInDirection:
 	movs r0, #1
 	b _08088156
 	.align 2, 0
-_0808814C: .4byte 0x03005AEC
+_0808814C: .4byte gSaveBlock1Ptr
 _08088150: .4byte gDirectionToVectors
 _08088154:
 	movs r0, #0
@@ -1485,7 +1485,7 @@ _08088156:
 	thumb_func_end CanCameraMoveInDirection
 
 	thumb_func_start SetPositionFromConnection
-SetPositionFromConnection: @ 0x0808815C
+SetPositionFromConnection:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1514,7 +1514,7 @@ _0808817A:
 	subs r0, r0, r2
 	b _080881D4
 	.align 2, 0
-_08088194: .4byte 0x03005AEC
+_08088194: .4byte gSaveBlock1Ptr
 _08088198:
 	ldr r0, _080881AC
 	ldr r1, [r0]
@@ -1526,7 +1526,7 @@ _08088198:
 	subs r0, r0, r2
 	b _080881D4
 	.align 2, 0
-_080881AC: .4byte 0x03005AEC
+_080881AC: .4byte gSaveBlock1Ptr
 _080881B0:
 	ldr r0, _080881C0
 	ldr r1, [r0]
@@ -1537,7 +1537,7 @@ _080881B0:
 	rsbs r0, r7, #0
 	b _080881D4
 	.align 2, 0
-_080881C0: .4byte 0x03005AEC
+_080881C0: .4byte gSaveBlock1Ptr
 _080881C4:
 	ldr r0, _080881DC
 	ldr r1, [r0]
@@ -1554,11 +1554,11 @@ _080881D6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080881DC: .4byte 0x03005AEC
+_080881DC: .4byte gSaveBlock1Ptr
 	thumb_func_end SetPositionFromConnection
 
 	thumb_func_start CameraMove
-CameraMove: @ 0x080881E0
+CameraMove:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1591,7 +1591,7 @@ CameraMove: @ 0x080881E0
 	b _08088296
 	.align 2, 0
 _08088220: .4byte gCamera
-_08088224: .4byte 0x03005AEC
+_08088224: .4byte gSaveBlock1Ptr
 _08088228:
 	bl save_serialize_map
 	bl ClearMirageTowerPulseBlendEffect
@@ -1655,12 +1655,12 @@ _08088296:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080882AC: .4byte 0x03005AEC
+_080882AC: .4byte gSaveBlock1Ptr
 _080882B0: .4byte gCamera
 	thumb_func_end CameraMove
 
 	thumb_func_start GetIncomingConnection
-GetIncomingConnection: @ 0x080882B4
+GetIncomingConnection:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1711,7 +1711,7 @@ _080882FE:
 	thumb_func_end GetIncomingConnection
 
 	thumb_func_start IsPosInIncomingConnectingMap
-IsPosInIncomingConnectingMap: @ 0x0808830C
+IsPosInIncomingConnectingMap:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1796,7 +1796,7 @@ _08088394:
 	thumb_func_end IsCoordInIncomingConnectingMap
 
 	thumb_func_start IsCoordInConnectingMap
-IsCoordInConnectingMap: @ 0x0808839C
+IsCoordInConnectingMap:
 	push {lr}
 	cmp r0, #0
 	blt _080883AA
@@ -1812,7 +1812,7 @@ _080883AC:
 	thumb_func_end IsCoordInConnectingMap
 
 	thumb_func_start IsPosInConnectingMap
-IsPosInConnectingMap: @ 0x080883B0
+IsPosInConnectingMap:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1848,7 +1848,7 @@ _080883EA:
 	thumb_func_end IsPosInConnectingMap
 
 	thumb_func_start GetMapConnectionAtPos
-GetMapConnectionAtPos: @ 0x080883F0
+GetMapConnectionAtPos:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1948,7 +1948,7 @@ _08088490:
 	thumb_func_end GetMapConnectionAtPos
 
 	thumb_func_start SetCameraFocusCoords
-SetCameraFocusCoords: @ 0x080884A0
+SetCameraFocusCoords:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	lsls r1, r1, #0x10
@@ -1961,11 +1961,11 @@ SetCameraFocusCoords: @ 0x080884A0
 	strh r1, [r2, #2]
 	bx lr
 	.align 2, 0
-_080884B8: .4byte 0x03005AEC
+_080884B8: .4byte gSaveBlock1Ptr
 	thumb_func_end SetCameraFocusCoords
 
 	thumb_func_start GetCameraFocusCoords
-GetCameraFocusCoords: @ 0x080884BC
+GetCameraFocusCoords:
 	ldr r2, _080884D0
 	ldr r3, [r2]
 	ldrh r2, [r3]
@@ -1976,22 +1976,22 @@ GetCameraFocusCoords: @ 0x080884BC
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_080884D0: .4byte 0x03005AEC
+_080884D0: .4byte gSaveBlock1Ptr
 	thumb_func_end GetCameraFocusCoords
 
 	thumb_func_start SetPlayerCoords
-SetPlayerCoords: @ 0x080884D4
+SetPlayerCoords:
 	ldr r2, _080884E0
 	ldr r2, [r2]
 	strh r0, [r2]
 	strh r1, [r2, #2]
 	bx lr
 	.align 2, 0
-_080884E0: .4byte 0x03005AEC
+_080884E0: .4byte gSaveBlock1Ptr
 	thumb_func_end SetPlayerCoords
 
 	thumb_func_start GetCameraCoords
-GetCameraCoords: @ 0x080884E4
+GetCameraCoords:
 	ldr r2, _080884F4
 	ldr r3, [r2]
 	ldrh r2, [r3]
@@ -2000,11 +2000,11 @@ GetCameraCoords: @ 0x080884E4
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_080884F4: .4byte 0x03005AEC
+_080884F4: .4byte gSaveBlock1Ptr
 	thumb_func_end GetCameraCoords
 
 	thumb_func_start MapGridSetMetatileImpassabilityAt
-MapGridSetMetatileImpassabilityAt: @ 0x080884F8
+MapGridSetMetatileImpassabilityAt:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -2036,7 +2036,7 @@ MapGridSetMetatileImpassabilityAt: @ 0x080884F8
 	strh r1, [r0]
 	b _0808854A
 	.align 2, 0
-_08088534: .4byte 0x03005B20
+_08088534: .4byte sRuntimeWork19
 _08088538:
 	muls r1, r3, r1
 	adds r1, r4, r1
@@ -2136,7 +2136,7 @@ _080885D4:
 	thumb_func_end copy_tileset_patterns_to_vram
 
 	thumb_func_start copy_tileset_patterns_to_vram2
-copy_tileset_patterns_to_vram2: @ 0x080885DC
+copy_tileset_patterns_to_vram2:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r3, r0, #0
@@ -2256,7 +2256,7 @@ _080886A6:
 	thumb_func_end apply_map_tileset_palette
 
 	thumb_func_start copy_map_tileset1_to_vram
-copy_map_tileset1_to_vram: @ 0x080886B4
+copy_map_tileset1_to_vram:
 	push {lr}
 	ldr r0, [r0, #0x10]
 	movs r1, #0x80
@@ -2269,7 +2269,7 @@ copy_map_tileset1_to_vram: @ 0x080886B4
 	thumb_func_end copy_map_tileset1_to_vram
 
 	thumb_func_start copy_map_tileset2_to_vram
-copy_map_tileset2_to_vram: @ 0x080886C8
+copy_map_tileset2_to_vram:
 	push {lr}
 	ldr r0, [r0, #0x14]
 	movs r2, #0x80
@@ -2282,7 +2282,7 @@ copy_map_tileset2_to_vram: @ 0x080886C8
 	thumb_func_end copy_map_tileset2_to_vram
 
 	thumb_func_start copy_map_tileset2_to_vram_2
-copy_map_tileset2_to_vram_2: @ 0x080886DC
+copy_map_tileset2_to_vram_2:
 	push {lr}
 	ldr r0, [r0, #0x14]
 	movs r2, #0x80
@@ -2295,7 +2295,7 @@ copy_map_tileset2_to_vram_2: @ 0x080886DC
 	thumb_func_end copy_map_tileset2_to_vram_2
 
 	thumb_func_start apply_map_tileset1_palette
-apply_map_tileset1_palette: @ 0x080886F0
+apply_map_tileset1_palette:
 	push {lr}
 	ldr r0, [r0, #0x10]
 	movs r1, #0
@@ -2353,4 +2353,3 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
-

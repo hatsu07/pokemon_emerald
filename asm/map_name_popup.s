@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start StartMenu_ShowMapNamePopup
-StartMenu_ShowMapNamePopup: @ 0x080D4058
+StartMenu_ShowMapNamePopup:
 	push {lr}
 	bl HideStartMenu
 	bl ShowMapNamePopup
@@ -14,7 +14,7 @@ StartMenu_ShowMapNamePopup: @ 0x080D4058
 	thumb_func_end StartMenu_ShowMapNamePopup
 
 	thumb_func_start ShowMapNamePopup
-ShowMapNamePopup: @ 0x080D4068
+ShowMapNamePopup:
 	push {r4, lr}
 	movs r0, #0x80
 	lsls r0, r0, #7
@@ -56,7 +56,7 @@ ShowMapNamePopup: @ 0x080D4068
 	.align 2, 0
 _080D40BC: .4byte Task_MapNamePopUpWindow
 _080D40C0: .4byte sPopupTaskId
-_080D40C4: .4byte 0x03005B60
+_080D40C4: .4byte gTasks
 _080D40C8:
 	ldr r3, _080D40F8
 	ldr r2, _080D40FC
@@ -84,12 +84,12 @@ _080D40F0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D40F8: .4byte 0x03005B60
+_080D40F8: .4byte gTasks
 _080D40FC: .4byte sPopupTaskId
 	thumb_func_end ShowMapNamePopup
 
 	thumb_func_start Task_MapNamePopUpWindow
-Task_MapNamePopUpWindow: @ 0x080D4100
+Task_MapNamePopUpWindow:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -109,7 +109,7 @@ Task_MapNamePopUpWindow: @ 0x080D4100
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080D4124: .4byte 0x03005B60
+_080D4124: .4byte gTasks
 _080D4128: .4byte .LTask_MapNamePopUpWindow_JumpTable
 .LTask_MapNamePopUpWindow_JumpTable: @ jump table
 	.4byte .LTask_MapNamePopUpWindow_Case0 @ case 0
@@ -213,7 +213,7 @@ _080D41F2:
 	thumb_func_end Task_MapNamePopUpWindow
 
 	thumb_func_start HideMapNamePopUpWindow
-HideMapNamePopUpWindow: @ 0x080D41F8
+HideMapNamePopUpWindow:
 	push {lr}
 	ldr r0, _080D422C
 	bl FuncIsActiveTask
@@ -241,7 +241,7 @@ _080D4230: .4byte sPopupTaskId
 	thumb_func_end HideMapNamePopUpWindow
 
 	thumb_func_start ShowMapNamePopUpWindow
-ShowMapNamePopUpWindow: @ 0x080D4234
+ShowMapNamePopUpWindow:
 	push {r4, r5, lr}
 	sub sp, #0x24
 	bl InBattlePyramid
@@ -280,7 +280,7 @@ _080D4276:
 	b _080D429C
 	.align 2, 0
 _080D4280: .4byte sBattlePyramid_MapHeaderStrings
-_080D4284: .4byte 0x03005AF0
+_080D4284: .4byte gSaveBlock2Ptr
 _080D4288: .4byte 0x00000CB2
 _080D428C:
 	mov r4, sp
@@ -335,7 +335,7 @@ _080D42F8: .4byte gMapHeader
 	thumb_func_end ShowMapNamePopUpWindow
 
 	thumb_func_start DrawMapNamePopUpFrame
-DrawMapNamePopUpFrame: @ 0x080D42FC
+DrawMapNamePopUpFrame:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -507,7 +507,7 @@ _080D4460: .4byte 0x0000022F
 	thumb_func_end DrawMapNamePopUpFrame
 
 	thumb_func_start LoadMapNamePopUpWindowBg
-LoadMapNamePopUpWindowBg: @ 0x080D4464
+LoadMapNamePopUpWindowBg:
 	push {r4, r5, lr}
 	sub sp, #8
 	bl GetMapNamePopUpWindowId

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start BufferMenuWindowTiles
-BufferMenuWindowTiles: @ 0x0811FE38
+BufferMenuWindowTiles:
 	push {lr}
 	sub sp, #4
 	ldr r0, _0811FE70
@@ -32,14 +32,14 @@ BufferMenuWindowTiles: @ 0x0811FE38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811FE70: .4byte 0x03005AF0
+_0811FE70: .4byte gSaveBlock2Ptr
 _0811FE74: .4byte sMonMarkingsMenu
 _0811FE78: .4byte 0x000010B4
 _0811FE7C: .4byte 0x1000800
 	thumb_func_end BufferMenuWindowTiles
 
 	thumb_func_start BufferMenuFrameTiles
-BufferMenuFrameTiles: @ 0x0811FE80
+BufferMenuFrameTiles:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _0811FEA0
 	ldr r1, [r0]
@@ -192,7 +192,7 @@ _0811FFAA:
 	thumb_func_end BufferMenuFrameTiles
 
 	thumb_func_start BufferMonMarkingsMenuTiles
-BufferMonMarkingsMenuTiles: @ 0x0811FFB0
+BufferMonMarkingsMenuTiles:
 	push {lr}
 	bl BufferMenuWindowTiles
 _0811FFB6:
@@ -205,7 +205,7 @@ _0811FFB6:
 	thumb_func_end BufferMonMarkingsMenuTiles
 
 	thumb_func_start OpenMonMarkingsMenu
-OpenMonMarkingsMenu: @ 0x0811FFC4
+OpenMonMarkingsMenu:
 	push {r4, r5, r6, r7, lr}
 	lsls r1, r1, #0x10
 	lsrs r5, r1, #0x10
@@ -339,7 +339,7 @@ _081200C0: .4byte sMonMarkingsMenu
 	thumb_func_end FreeMonMarkingsMenu
 
 	thumb_func_start HandleMonMarkingsMenuInput
-HandleMonMarkingsMenuInput: @ 0x081200C4
+HandleMonMarkingsMenuInput:
 	push {r4, r5, lr}
 	ldr r0, _081200F4
 	ldrh r1, [r0, #0x2e]
@@ -455,7 +455,7 @@ _08120198:
 	thumb_func_end HandleMonMarkingsMenuInput
 
 	thumb_func_start CreateMonMarkingsMenuSprites
-CreateMonMarkingsMenuSprites: @ 0x081201A0
+CreateMonMarkingsMenuSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -792,7 +792,7 @@ _08120458: .4byte sMonMarkingsMenu
 	thumb_func_end CreateMonMarkingsMenuSprites
 
 	thumb_func_start TaskDummy7
-TaskDummy7: @ 0x0812045C
+TaskDummy7:
 	bx lr
 	.align 2, 0
 	thumb_func_end TaskDummy7
@@ -831,7 +831,7 @@ _08120496:
 	thumb_func_end SpriteCB_Marking
 
 	thumb_func_start SpriteCB_MonMarkingAllCombos
-SpriteCB_MonMarkingAllCombos: @ 0x0812049C
+SpriteCB_MonMarkingAllCombos:
 	ldr r1, _081204B0
 	ldr r1, [r1]
 	ldrb r1, [r1, #5]
@@ -847,7 +847,7 @@ _081204B0: .4byte sMonMarkingsMenu
 	thumb_func_end SpriteCB_MonMarkingAllCombos
 
 	thumb_func_start CreateMonMarkingAllCombosSprite
-CreateMonMarkingAllCombosSprite: @ 0x081204B4
+CreateMonMarkingAllCombosSprite:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -866,7 +866,7 @@ _081204D0: .4byte sMonMarkings_Pal
 	thumb_func_end CreateMonMarkingAllCombosSprite
 
 	thumb_func_start CreateMonMarkingComboSprite
-CreateMonMarkingComboSprite: @ 0x081204D4
+CreateMonMarkingComboSprite:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -885,7 +885,7 @@ _081204F0: .4byte sMonMarkings_Pal
 	thumb_func_end CreateMonMarkingComboSprite
 
 	thumb_func_start CreateMonMarkingSprite
-CreateMonMarkingSprite: @ 0x081204F4
+CreateMonMarkingSprite:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -969,7 +969,7 @@ _081205A0: .4byte gSprites
 	thumb_func_end CreateMonMarkingSprite
 
 	thumb_func_start UpdateMonMarkingTiles
-UpdateMonMarkingTiles: @ 0x081205A4
+UpdateMonMarkingTiles:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x11

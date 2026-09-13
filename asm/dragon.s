@@ -91,7 +91,7 @@ _081138B0: .4byte DestroySpriteAndMatrix
 	thumb_func_end AnimMonMoveCircular_Step
 
 	thumb_func_start AnimOutrageFlame
-AnimOutrageFlame: @ 0x081138B4
+AnimOutrageFlame:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _081138FC
@@ -252,7 +252,7 @@ _08113A00: .4byte DestroySpriteAndMatrix
 	thumb_func_end StartDragonFireTranslation
 
 	thumb_func_start AnimDragonRageFirePlume
-AnimDragonRageFirePlume: @ 0x08113A04
+AnimDragonRageFirePlume:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _08113A18
@@ -305,7 +305,7 @@ _08113A70: .4byte DestroySpriteAndMatrix
 	thumb_func_end AnimDragonRageFirePlume
 
 	thumb_func_start AnimDragonFireToTarget
-AnimDragonFireToTarget: @ 0x08113A74
+AnimDragonFireToTarget:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08113A9C
@@ -328,7 +328,7 @@ _08113A9C: .4byte gBattleAnimAttacker
 	thumb_func_end AnimDragonFireToTarget
 
 	thumb_func_start AnimDragonDanceOrb
-AnimDragonDanceOrb: @ 0x08113AA0
+AnimDragonDanceOrb:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r4, _08113AF4
@@ -396,7 +396,7 @@ _08113B2C: .4byte AnimDragonDanceOrb_Step
 	thumb_func_end AnimDragonDanceOrb
 
 	thumb_func_start AnimDragonDanceOrb_Step
-AnimDragonDanceOrb_Step: @ 0x08113B30
+AnimDragonDanceOrb_Step:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x2e
@@ -533,7 +533,7 @@ _08113C32:
 	thumb_func_end AnimDragonDanceOrb_Step
 
 	thumb_func_start AnimTask_DragonDanceWaver
-AnimTask_DragonDanceWaver: @ 0x08113C38
+AnimTask_DragonDanceWaver:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -555,7 +555,7 @@ AnimTask_DragonDanceWaver: @ 0x08113C38
 	ldr r0, _08113C70
 	b _08113C7A
 	.align 2, 0
-_08113C64: .4byte 0x03005B60
+_08113C64: .4byte gTasks
 _08113C68: .4byte gBattleAnimAttacker
 _08113C6C: .4byte REG_BG1HOFS
 _08113C70: .4byte gBattle_BG1_X
@@ -633,7 +633,7 @@ _08113D04: .4byte AnimTask_DragonDanceWaver_Step
 	thumb_func_end AnimTask_DragonDanceWaver
 
 	thumb_func_start AnimTask_DragonDanceWaver_Step
-AnimTask_DragonDanceWaver_Step: @ 0x08113D08
+AnimTask_DragonDanceWaver_Step:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -652,7 +652,7 @@ AnimTask_DragonDanceWaver_Step: @ 0x08113D08
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08113D2C: .4byte 0x03005B60
+_08113D2C: .4byte gTasks
 _08113D30: .4byte .LAnimTask_DragonDanceWaver_Step_JumpTable
 .LAnimTask_DragonDanceWaver_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_DragonDanceWaver_Step_Case0 @ case 0
@@ -731,7 +731,7 @@ _08113DBE:
 	thumb_func_end AnimTask_DragonDanceWaver_Step
 
 	thumb_func_start UpdateDragonDanceScanlineEffect
-UpdateDragonDanceScanlineEffect: @ 0x08113DC4
+UpdateDragonDanceScanlineEffect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -794,7 +794,7 @@ _08113E38: .4byte gScanlineEffect
 	thumb_func_end UpdateDragonDanceScanlineEffect
 
 	thumb_func_start AnimOverheatFlame
-AnimOverheatFlame: @ 0x08113E3C
+AnimOverheatFlame:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}

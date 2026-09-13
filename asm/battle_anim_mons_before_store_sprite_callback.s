@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start GetBattlerSpriteCoord
-GetBattlerSpriteCoord: @ 0x080A5534
+GetBattlerSpriteCoord:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -167,7 +167,7 @@ _080A5678:
 	thumb_func_end GetBattlerSpriteCoord
 
 	thumb_func_start GetBattlerYDelta
-GetBattlerYDelta: @ 0x080A5680
+GetBattlerYDelta:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -416,7 +416,7 @@ _080A5864: .4byte gMonFrontPicCoords
 	thumb_func_end GetBattlerYDelta
 
 	thumb_func_start GetBattlerElevation
-GetBattlerElevation: @ 0x080A5868
+GetBattlerElevation:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -472,7 +472,7 @@ _080A58D0: .4byte gEnemyMonElevation
 	thumb_func_end GetBattlerElevation
 
 	thumb_func_start GetBattlerSpriteFinal_Y
-GetBattlerSpriteFinal_Y: @ 0x080A58D4
+GetBattlerSpriteFinal_Y:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -553,7 +553,7 @@ _080A5970: .4byte gBattleTypeFlags
 	thumb_func_end GetBattlerSpriteFinal_Y
 
 	thumb_func_start GetBattlerSpriteCoord2
-GetBattlerSpriteCoord2: @ 0x080A5974
+GetBattlerSpriteCoord2:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -628,7 +628,7 @@ _080A59F6:
 	thumb_func_end GetBattlerSpriteCoord2
 
 	thumb_func_start GetBattlerSpriteDefault_Y
-GetBattlerSpriteDefault_Y: @ 0x080A5A00
+GetBattlerSpriteDefault_Y:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -641,7 +641,7 @@ GetBattlerSpriteDefault_Y: @ 0x080A5A00
 	thumb_func_end GetBattlerSpriteDefault_Y
 
 	thumb_func_start GetSubstituteSpriteDefault_Y
-GetSubstituteSpriteDefault_Y: @ 0x080A5A14
+GetSubstituteSpriteDefault_Y:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -678,7 +678,7 @@ _080A5A48:
 	thumb_func_end GetSubstituteSpriteDefault_Y
 
 	thumb_func_start GetBattlerYCoordWithElevation
-GetBattlerYCoordWithElevation: @ 0x080A5A58
+GetBattlerYCoordWithElevation:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -765,7 +765,7 @@ _080A5B00:
 	thumb_func_end GetBattlerYCoordWithElevation
 
 	thumb_func_start GetAnimBattlerSpriteId
-GetAnimBattlerSpriteId: @ 0x080A5B08
+GetAnimBattlerSpriteId:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

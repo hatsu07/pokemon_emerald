@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CallBattleFactoryFunction
-CallBattleFactoryFunction: @ 0x081A5C0C
+CallBattleFactoryFunction:
 	push {lr}
 	ldr r1, _081A5C24
 	ldr r0, _081A5C28
@@ -17,7 +17,7 @@ CallBattleFactoryFunction: @ 0x081A5C0C
 	thumb_func_end CallBattleFactoryFunction
 
 	thumb_func_start nullsub_75
-nullsub_75: @ 0x081A5C20
+nullsub_75:
 	bx r0
 	.align 2, 0
 _081A5C24: .4byte sBattleFactoryFunctions
@@ -25,7 +25,7 @@ _081A5C28: .4byte gSpecialVar_0x8004
 	thumb_func_end nullsub_75
 
 	thumb_func_start InitFactoryChallenge
-InitFactoryChallenge: @ 0x081A5C2C
+InitFactoryChallenge:
 	push {r4, r5, r6, r7, lr}
 	ldr r5, _081A5D0C
 	ldr r0, [r5]
@@ -140,7 +140,7 @@ _081A5CD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A5D0C: .4byte 0x03005AF0
+_081A5D0C: .4byte gSaveBlock2Ptr
 _081A5D10: .4byte 0x00000CA9
 _081A5D14: .4byte 0x000040CE
 _081A5D18: .4byte 0x00000CA8
@@ -149,14 +149,14 @@ _081A5D20: .4byte 0x00000CDC
 _081A5D24: .4byte gBattleFactoryWinStreakFlags
 _081A5D28: .4byte 0x00000DE2
 _081A5D2C: .4byte sBattleFactoryWork1
-_081A5D30: .4byte 0x03005AEC
+_081A5D30: .4byte gSaveBlock1Ptr
 _081A5D34: .4byte 0x0000FFFF
-_081A5D38: .4byte 0x03005FD8
+_081A5D38: .4byte sSaveAndFrontendWork13
 _081A5D3C: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitFactoryChallenge
 
 	thumb_func_start GetBattleFactoryData
-GetBattleFactoryData: @ 0x081A5D40
+GetBattleFactoryData:
 	push {r4, r5, r6, r7, lr}
 	ldr r7, _081A5D6C
 	ldr r0, [r7]
@@ -179,7 +179,7 @@ GetBattleFactoryData: @ 0x081A5D40
 	beq _081A5D82
 	b _081A5DDC
 	.align 2, 0
-_081A5D6C: .4byte 0x03005AF0
+_081A5D6C: .4byte gSaveBlock2Ptr
 _081A5D70: .4byte 0x00000CA9
 _081A5D74: .4byte 0x000040CE
 _081A5D78: .4byte gSpecialVar_0x8005
@@ -242,7 +242,7 @@ _081A5DE8: .4byte 0x00000DF2
 	thumb_func_end GetBattleFactoryData
 
 	thumb_func_start SetBattleFactoryData
-SetBattleFactoryData: @ 0x081A5DEC
+SetBattleFactoryData:
 	push {r4, r5, r6, lr}
 	ldr r6, _081A5E18
 	ldr r0, [r6]
@@ -265,7 +265,7 @@ SetBattleFactoryData: @ 0x081A5DEC
 	beq _081A5E2E
 	b _081A5EC0
 	.align 2, 0
-_081A5E18: .4byte 0x03005AF0
+_081A5E18: .4byte gSaveBlock2Ptr
 _081A5E1C: .4byte 0x00000CA9
 _081A5E20: .4byte 0x000040CE
 _081A5E24: .4byte gSpecialVar_0x8005
@@ -355,7 +355,7 @@ _081A5ED0: .4byte gSpecialVar_0x8006
 	thumb_func_end SetBattleFactoryData
 
 	thumb_func_start SaveFactoryChallenge
-SaveFactoryChallenge: @ 0x081A5ED4
+SaveFactoryChallenge:
 	push {r4, lr}
 	ldr r4, _081A5F08
 	ldr r0, [r4]
@@ -380,26 +380,26 @@ SaveFactoryChallenge: @ 0x081A5ED4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A5F08: .4byte 0x03005AF0
+_081A5F08: .4byte gSaveBlock2Ptr
 _081A5F0C: .4byte gSpecialVar_0x8005
 _081A5F10: .4byte 0x00000CA8
 _081A5F14: .4byte 0x00000CA9
 	thumb_func_end SaveFactoryChallenge
 
 	thumb_func_start SwapRentalMons
-SwapRentalMons: @ 0x081A5F18
+SwapRentalMons:
 	bx lr
 	.align 2, 0
 	thumb_func_end SwapRentalMons
 
 	thumb_func_start FactoryDummy2
-FactoryDummy2: @ 0x081A5F1C
+FactoryDummy2:
 	bx lr
 	.align 2, 0
 	thumb_func_end FactoryDummy2
 
 	thumb_func_start SelectInitialRentalMons
-SelectInitialRentalMons: @ 0x081A5F20
+SelectInitialRentalMons:
 	push {lr}
 	bl ZeroPlayerPartyMons
 	bl DoBattleFactorySelectScreen
@@ -409,7 +409,7 @@ SelectInitialRentalMons: @ 0x081A5F20
 	thumb_func_end SelectInitialRentalMons
 
 	thumb_func_start BattleFactory_SwapRentalMons
-BattleFactory_SwapRentalMons: @ 0x081A5F30
+BattleFactory_SwapRentalMons:
 	push {lr}
 	bl DoBattleFactorySwapScreen
 	pop {r0}
@@ -418,7 +418,7 @@ BattleFactory_SwapRentalMons: @ 0x081A5F30
 	thumb_func_end BattleFactory_SwapRentalMons
 
 	thumb_func_start SetPerformedRentalSwap
-SetPerformedRentalSwap: @ 0x081A5F3C
+SetPerformedRentalSwap:
 	ldr r1, _081A5F44
 	movs r0, #1
 	strb r0, [r1]
@@ -428,7 +428,7 @@ _081A5F44: .4byte sBattleFactoryWork1
 	thumb_func_end SetPerformedRentalSwap
 
 	thumb_func_start GenerateOpponentMons
-GenerateOpponentMons: @ 0x081A5F48
+GenerateOpponentMons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -673,7 +673,7 @@ _081A6106:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A611C: .4byte 0x03005AF0
+_081A611C: .4byte gSaveBlock2Ptr
 _081A6120: .4byte 0x00000CA9
 _081A6124: .4byte 0x000040CE
 _081A6128: .4byte 0x00000DE2
@@ -685,11 +685,11 @@ _081A613C: .4byte gTrainerBattleOpponent_A
 _081A6140: .4byte gFacilityTrainerMons
 _081A6144: .4byte 0x351
 _081A6148: .4byte gBattleFrontierHeldItems
-_081A614C: .4byte 0x03005FD8
+_081A614C: .4byte sSaveAndFrontendWork13
 	thumb_func_end GenerateOpponentMons
 
 	thumb_func_start SetOpponentGfxVar
-SetOpponentGfxVar: @ 0x081A6150
+SetOpponentGfxVar:
 	push {lr}
 	ldr r0, _081A6160
 	ldrh r0, [r0]
@@ -702,7 +702,7 @@ _081A6160: .4byte gTrainerBattleOpponent_A
 	thumb_func_end SetOpponentGfxVar
 
 	thumb_func_start SetRentalsToOpponentParty
-SetRentalsToOpponentParty: @ 0x081A6164
+SetRentalsToOpponentParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -719,7 +719,7 @@ SetRentalsToOpponentParty: @ 0x081A6164
 	ldr r0, _081A6190
 	b _081A6198
 	.align 2, 0
-_081A6184: .4byte 0x03005AF0
+_081A6184: .4byte gSaveBlock2Ptr
 _081A6188: .4byte 0x00000CA9
 _081A618C: .4byte gFacilityTrainerMons
 _081A6190: .4byte gBattleFrontierMons
@@ -807,8 +807,8 @@ _081A61A0:
 	.align 2, 0
 _081A6238: .4byte gFacilityTrainerMons
 _081A623C: .4byte gSlateportBattleTentMons
-_081A6240: .4byte 0x03005AF0
-_081A6244: .4byte 0x03005FD8
+_081A6240: .4byte gSaveBlock2Ptr
+_081A6244: .4byte sSaveAndFrontendWork13
 _081A6248: .4byte gEnemyParty
 _081A624C: .4byte 0x00000E78
 _081A6250: .4byte 0x00000E74
@@ -817,7 +817,7 @@ _081A6258: .4byte gBattleFrontierHeldItems
 	thumb_func_end SetRentalsToOpponentParty
 
 	thumb_func_start SetPlayerAndOpponentParties
-SetPlayerAndOpponentParties: @ 0x081A625C
+SetPlayerAndOpponentParties:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -841,7 +841,7 @@ SetPlayerAndOpponentParties: @ 0x081A625C
 	str r2, [sp, #0x14]
 	b _081A62B0
 	.align 2, 0
-_081A6288: .4byte 0x03005AF0
+_081A6288: .4byte gSaveBlock2Ptr
 _081A628C: .4byte 0x00000CA9
 _081A6290: .4byte gFacilityTrainerMons
 _081A6294: .4byte gSlateportBattleTentMons
@@ -1202,7 +1202,7 @@ _081A6546:
 _081A6558: .4byte gFacilityTrainerMons
 _081A655C: .4byte gBattleFrontierMons
 _081A6560: .4byte gSpecialVar_0x8005
-_081A6564: .4byte 0x03005AF0
+_081A6564: .4byte gSaveBlock2Ptr
 _081A6568: .4byte 0x00000E78
 _081A656C: .4byte gPlayerParty
 _081A6570: .4byte 0x00000E74
@@ -1213,7 +1213,7 @@ _081A6580: .4byte 0x00000E9D
 	thumb_func_end SetPlayerAndOpponentParties
 
 	thumb_func_start GenerateInitialRentalMons
-GenerateInitialRentalMons: @ 0x081A6584
+GenerateInitialRentalMons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1300,7 +1300,7 @@ _081A6610:
 	.align 2, 0
 _081A662C: .4byte gFacilityTrainers
 _081A6630: .4byte gBattleFrontierTrainers
-_081A6634: .4byte 0x03005AF0
+_081A6634: .4byte gSaveBlock2Ptr
 _081A6638: .4byte 0x00000CA9
 _081A663C: .4byte 0x000040CE
 _081A6640: .4byte 0x00000DE2
@@ -1479,13 +1479,13 @@ _081A6782:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A6794: .4byte 0x03005AF0
+_081A6794: .4byte gSaveBlock2Ptr
 _081A6798: .4byte gFacilityTrainerMons
 _081A679C: .4byte gBattleFrontierHeldItems
 	thumb_func_end GenerateInitialRentalMons
 
 	thumb_func_start GetOpponentMostCommonMonType
-GetOpponentMostCommonMonType: @ 0x081A67A0
+GetOpponentMostCommonMonType:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1566,7 +1566,7 @@ _081A681C:
 _081A6830: .4byte gFacilityTrainerMons
 _081A6834: .4byte gBattleFrontierMons
 _081A6838: .4byte gSpecialVar_Result
-_081A683C: .4byte 0x03005FD8
+_081A683C: .4byte sSaveAndFrontendWork13
 _081A6840: .4byte gSpeciesInfo
 _081A6844:
 	cmp r2, r0
@@ -1608,7 +1608,7 @@ _081A6876:
 	thumb_func_end GetOpponentMostCommonMonType
 
 	thumb_func_start GetOpponentBattleStyle
-GetOpponentBattleStyle: @ 0x081A6884
+GetOpponentBattleStyle:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	movs r7, #0
@@ -1698,13 +1698,13 @@ _081A691E:
 	.align 2, 0
 _081A6928: .4byte gFacilityTrainerMons
 _081A692C: .4byte gBattleFrontierMons
-_081A6930: .4byte 0x03005FD8
+_081A6930: .4byte sSaveAndFrontendWork13
 _081A6934: .4byte gSpecialVar_Result
 _081A6938: .4byte sRequiredMoveCounts
 	thumb_func_end GetOpponentBattleStyle
 
 	thumb_func_start GetMoveBattleStyle
-GetMoveBattleStyle: @ 0x081A693C
+GetMoveBattleStyle:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -1753,7 +1753,7 @@ _081A6986:
 	thumb_func_end GetMoveBattleStyle
 
 	thumb_func_start InBattleFactory
-InBattleFactory: @ 0x081A698C
+InBattleFactory:
 	push {lr}
 	movs r2, #0
 	ldr r1, _081A69AC
@@ -1776,7 +1776,7 @@ _081A69B0: .4byte 0xFFFFFEA5
 	thumb_func_end InBattleFactory
 
 	thumb_func_start RestorePlayerPartyHeldItems
-RestorePlayerPartyHeldItems: @ 0x081A69B4
+RestorePlayerPartyHeldItems:
 	push {r4, lr}
 	ldr r0, _081A69D0
 	ldr r0, [r0]
@@ -1791,7 +1791,7 @@ RestorePlayerPartyHeldItems: @ 0x081A69B4
 	ldr r0, _081A69DC
 	b _081A69E4
 	.align 2, 0
-_081A69D0: .4byte 0x03005AF0
+_081A69D0: .4byte gSaveBlock2Ptr
 _081A69D4: .4byte 0x00000CA9
 _081A69D8: .4byte gFacilityTrainerMons
 _081A69DC: .4byte gBattleFrontierMons
@@ -1838,12 +1838,12 @@ _081A69E8:
 _081A6A2C: .4byte gFacilityTrainerMons
 _081A6A30: .4byte gSlateportBattleTentMons
 _081A6A34: .4byte gPlayerParty
-_081A6A38: .4byte 0x03005AF0
+_081A6A38: .4byte gSaveBlock2Ptr
 _081A6A3C: .4byte gBattleFrontierHeldItems
 	thumb_func_end RestorePlayerPartyHeldItems
 
 	thumb_func_start GetFactoryMonFixedIV
-GetFactoryMonFixedIV: @ 0x081A6A40
+GetFactoryMonFixedIV:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -1868,7 +1868,7 @@ _081A6A64: .4byte sFixedIVTable
 	thumb_func_end GetFactoryMonFixedIV
 
 	thumb_func_start FillFactoryBrainParty
-FillFactoryBrainParty: @ 0x081A6A68
+FillFactoryBrainParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2131,7 +2131,7 @@ _081A6C58:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A6C68: .4byte 0x03005AF0
+_081A6C68: .4byte gSaveBlock2Ptr
 _081A6C6C: .4byte 0x00000CA9
 _081A6C70: .4byte 0x000040CE
 _081A6C74: .4byte 0x00000DE2
@@ -2142,7 +2142,7 @@ _081A6C84: .4byte gEnemyParty
 	thumb_func_end FillFactoryBrainParty
 
 	thumb_func_start GetMonSetId
-GetMonSetId: @ 0x081A6C88
+GetMonSetId:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2209,7 +2209,7 @@ _081A6D04: .4byte sInitialRentalMonRanges
 	thumb_func_end GetMonSetId
 
 	thumb_func_start GetNumPastRentalsRank
-GetNumPastRentalsRank: @ 0x081A6D08
+GetNumPastRentalsRank:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -2242,12 +2242,12 @@ _081A6D40:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A6D44: .4byte 0x03005AF0
+_081A6D44: .4byte gSaveBlock2Ptr
 _081A6D48: .4byte 0x00000DF2
 	thumb_func_end GetNumPastRentalsRank
 
 	thumb_func_start GetAiScriptsInBattleFactory
-GetAiScriptsInBattleFactory: @ 0x081A6D4C
+GetAiScriptsInBattleFactory:
 	push {r4, r5, lr}
 	ldr r5, _081A6D94
 	ldr r0, [r5]
@@ -2284,7 +2284,7 @@ _081A6D90:
 	movs r0, #0
 	b _081A6DB6
 	.align 2, 0
-_081A6D94: .4byte 0x03005AF0
+_081A6D94: .4byte gSaveBlock2Ptr
 _081A6D98: .4byte 0x00000CA9
 _081A6D9C: .4byte 0x000040CE
 _081A6DA0: .4byte 0x00000DE2
@@ -2305,7 +2305,7 @@ _081A6DB6:
 	thumb_func_end GetAiScriptsInBattleFactory
 
 	thumb_func_start SetMonMoveAvoidReturn
-SetMonMoveAvoidReturn: @ 0x081A6DBC
+SetMonMoveAvoidReturn:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsls r2, r2, #0x18

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start MovePlayerOnBike
-MovePlayerOnBike: @ 0x081199B4
+MovePlayerOnBike:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -36,7 +36,7 @@ _081199E4:
 	thumb_func_end MovePlayerOnBike
 
 	thumb_func_start MovePlayerOnMachBike
-MovePlayerOnMachBike: @ 0x081199EC
+MovePlayerOnMachBike:
 	push {r4, lr}
 	sub sp, #4
 	mov r1, sp
@@ -56,7 +56,7 @@ MovePlayerOnMachBike: @ 0x081199EC
 	thumb_func_end MovePlayerOnMachBike
 
 	thumb_func_start AcroBikeTransition_FaceDirection
-AcroBikeTransition_FaceDirection: @ 0x08119A10
+AcroBikeTransition_FaceDirection:
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -65,7 +65,7 @@ _08119A18: .4byte sMachBikeTransitions
 	thumb_func_end AcroBikeTransition_FaceDirection
 
 	thumb_func_start GetMachBikeTransition
-GetMachBikeTransition: @ 0x08119A1C
+GetMachBikeTransition:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl GetPlayerMovementDirection
@@ -118,7 +118,7 @@ _08119A6C:
 	thumb_func_end GetMachBikeTransition
 
 	thumb_func_start MachBikeTransition_FaceDirection
-MachBikeTransition_FaceDirection: @ 0x08119A74
+MachBikeTransition_FaceDirection:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -130,7 +130,7 @@ MachBikeTransition_FaceDirection: @ 0x08119A74
 	thumb_func_end MachBikeTransition_FaceDirection
 
 	thumb_func_start MachBikeTransition_TurnDirection
-MachBikeTransition_TurnDirection: @ 0x08119A88
+MachBikeTransition_TurnDirection:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -166,7 +166,7 @@ _08119ACA:
 	thumb_func_end MachBikeTransition_TurnDirection
 
 	thumb_func_start MachBikeTransition_TrySpeedUp
-MachBikeTransition_TrySpeedUp: @ 0x08119AD0
+MachBikeTransition_TrySpeedUp:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -263,7 +263,7 @@ _08119B90: .4byte sMachBikeSpeedCallbacks
 	thumb_func_end MachBikeTransition_TrySpeedUp
 
 	thumb_func_start MachBikeTransition_TrySlowDown
-MachBikeTransition_TrySlowDown: @ 0x08119B94
+MachBikeTransition_TrySlowDown:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -331,7 +331,7 @@ _08119C14: .4byte sMachBikeSpeedCallbacks
 	thumb_func_end MachBikeTransition_TrySlowDown
 
 	thumb_func_start MovePlayerOnAcroBike
-MovePlayerOnAcroBike: @ 0x08119C18
+MovePlayerOnAcroBike:
 	push {r4, lr}
 	sub sp, #4
 	mov r3, sp
@@ -355,7 +355,7 @@ MovePlayerOnAcroBike: @ 0x08119C18
 	thumb_func_end MovePlayerOnAcroBike
 
 	thumb_func_start MovePlayerOnAcroBike_Return
-MovePlayerOnAcroBike_Return: @ 0x08119C44
+MovePlayerOnAcroBike_Return:
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -364,7 +364,7 @@ _08119C4C: .4byte sAcroBikeTransitions
 	thumb_func_end MovePlayerOnAcroBike_Return
 
 	thumb_func_start CheckMovementInputAcroBike
-CheckMovementInputAcroBike: @ 0x08119C50
+CheckMovementInputAcroBike:
 	push {r4, lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -388,7 +388,7 @@ _08119C78: .4byte gPlayerAvatar
 	thumb_func_end CheckMovementInputAcroBike
 
 	thumb_func_start AcroBikeHandleInputNormal
-AcroBikeHandleInputNormal: @ 0x08119C7C
+AcroBikeHandleInputNormal:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -474,7 +474,7 @@ _08119D10:
 	thumb_func_end AcroBikeHandleInputNormal
 
 	thumb_func_start AcroBikeHandleInputTurning
-AcroBikeHandleInputTurning: @ 0x08119D18
+AcroBikeHandleInputTurning:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r4, _08119D40
@@ -537,7 +537,7 @@ _08119D8A:
 	thumb_func_end AcroBikeHandleInputTurning
 
 	thumb_func_start AcroBikeHandleInputWheelieStanding
-AcroBikeHandleInputWheelieStanding: @ 0x08119D90
+AcroBikeHandleInputWheelieStanding:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	lsls r4, r2, #0x10
@@ -621,7 +621,7 @@ _08119E28:
 	thumb_func_end AcroBikeHandleInputWheelieStanding
 
 	thumb_func_start AcroBikeHandleInputBunnyHop
-AcroBikeHandleInputBunnyHop: @ 0x08119E30
+AcroBikeHandleInputBunnyHop:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -708,7 +708,7 @@ _08119ED4: .4byte gPlayerAvatar
 	thumb_func_end AcroBikeHandleInputBunnyHop
 
 	thumb_func_start AcroBikeHandleInputWheelieMoving
-AcroBikeHandleInputWheelieMoving: @ 0x08119ED8
+AcroBikeHandleInputWheelieMoving:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -822,7 +822,7 @@ _08119FB0: .4byte gPlayerAvatar
 	thumb_func_end AcroBikeHandleInputWheelieMoving
 
 	thumb_func_start AcroBikeHandleInputSidewaysJump
-AcroBikeHandleInputSidewaysJump: @ 0x08119FB4
+AcroBikeHandleInputSidewaysJump:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -868,7 +868,7 @@ _0811A00C: .4byte gObjectEvents
 	thumb_func_end AcroBikeHandleInputSidewaysJump
 
 	thumb_func_start AcroBikeHandleInputTurnJump
-AcroBikeHandleInputTurnJump: @ 0x0811A010
+AcroBikeHandleInputTurnJump:
 	push {r4, lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -888,7 +888,7 @@ _0811A030: .4byte gPlayerAvatar
 	thumb_func_end AcroBikeHandleInputTurnJump
 
 	thumb_func_start AcroBikeTransition_TurnJump
-AcroBikeTransition_TurnJump: @ 0x0811A034
+AcroBikeTransition_TurnJump:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -899,7 +899,7 @@ AcroBikeTransition_TurnJump: @ 0x0811A034
 	thumb_func_end AcroBikeTransition_TurnJump
 
 	thumb_func_start AcroBikeTransition_TurnDirection
-AcroBikeTransition_TurnDirection: @ 0x0811A044
+AcroBikeTransition_TurnDirection:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -930,7 +930,7 @@ _0811A07C: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_TurnDirection
 
 	thumb_func_start AcroBikeTransition_Moving
-AcroBikeTransition_Moving: @ 0x0811A080
+AcroBikeTransition_Moving:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1001,7 +1001,7 @@ _0811A10A:
 	thumb_func_end AcroBikeTransition_Moving
 
 	thumb_func_start AcroBikeTransition_NormalToWheelie
-AcroBikeTransition_NormalToWheelie: @ 0x0811A110
+AcroBikeTransition_NormalToWheelie:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1032,7 +1032,7 @@ _0811A148: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_NormalToWheelie
 
 	thumb_func_start AcroBikeTransition_WheelieToNormal
-AcroBikeTransition_WheelieToNormal: @ 0x0811A14C
+AcroBikeTransition_WheelieToNormal:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1063,7 +1063,7 @@ _0811A184: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_WheelieToNormal
 
 	thumb_func_start AcroBikeTransition_WheelieIdle
-AcroBikeTransition_WheelieIdle: @ 0x0811A188
+AcroBikeTransition_WheelieIdle:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1094,7 +1094,7 @@ _0811A1C0: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_WheelieIdle
 
 	thumb_func_start AcroBikeTransition_WheelieHoppingStanding
-AcroBikeTransition_WheelieHoppingStanding: @ 0x0811A1C4
+AcroBikeTransition_WheelieHoppingStanding:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1125,7 +1125,7 @@ _0811A1FC: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_WheelieHoppingStanding
 
 	thumb_func_start AcroBikeTransition_WheelieHoppingMoving
-AcroBikeTransition_WheelieHoppingMoving: @ 0x0811A200
+AcroBikeTransition_WheelieHoppingMoving:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1184,7 +1184,7 @@ _0811A26E:
 	thumb_func_end AcroBikeTransition_WheelieHoppingMoving
 
 	thumb_func_start AcroBikeTransition_SideJump
-AcroBikeTransition_SideJump: @ 0x0811A274
+AcroBikeTransition_SideJump:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1239,7 +1239,7 @@ _0811A2E0: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_SideJump
 
 	thumb_func_start Bike_AcroBikeTransition_TurnJump
-Bike_AcroBikeTransition_TurnJump: @ 0x0811A2E4
+Bike_AcroBikeTransition_TurnJump:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1250,7 +1250,7 @@ Bike_AcroBikeTransition_TurnJump: @ 0x0811A2E4
 	thumb_func_end Bike_AcroBikeTransition_TurnJump
 
 	thumb_func_start AcroBikeTransition_WheelieMoving
-AcroBikeTransition_WheelieMoving: @ 0x0811A2F4
+AcroBikeTransition_WheelieMoving:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1322,7 +1322,7 @@ _0811A37C:
 	thumb_func_end AcroBikeTransition_WheelieMoving
 
 	thumb_func_start AcroBikeTransition_WheelieRisingMoving
-AcroBikeTransition_WheelieRisingMoving: @ 0x0811A384
+AcroBikeTransition_WheelieRisingMoving:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1394,7 +1394,7 @@ _0811A40C:
 	thumb_func_end AcroBikeTransition_WheelieRisingMoving
 
 	thumb_func_start AcroBikeTransition_WheelieLoweringMoving
-AcroBikeTransition_WheelieLoweringMoving: @ 0x0811A414
+AcroBikeTransition_WheelieLoweringMoving:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1454,7 +1454,7 @@ _0811A486:
 	thumb_func_end AcroBikeTransition_WheelieLoweringMoving
 
 	thumb_func_start Bike_TryAcroBikeHistoryUpdate
-Bike_TryAcroBikeHistoryUpdate: @ 0x0811A48C
+Bike_TryAcroBikeHistoryUpdate:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -1477,7 +1477,7 @@ _0811A4B0: .4byte gPlayerAvatar
 	thumb_func_end Bike_TryAcroBikeHistoryUpdate
 
 	thumb_func_start AcroBike_TryHistoryUpdate
-AcroBike_TryHistoryUpdate: @ 0x0811A4B4
+AcroBike_TryHistoryUpdate:
 	push {r4, r5, lr}
 	lsls r1, r1, #0x10
 	lsrs r5, r1, #0x10
@@ -1534,7 +1534,7 @@ _0811A516:
 	thumb_func_end AcroBike_TryHistoryUpdate
 
 	thumb_func_start HasPlayerInputTakenLongerThanList
-HasPlayerInputTakenLongerThanList: @ 0x0811A51C
+HasPlayerInputTakenLongerThanList:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -1594,7 +1594,7 @@ _0811A578:
 	thumb_func_end HasPlayerInputTakenLongerThanList
 
 	thumb_func_start AcroBike_GetJumpDirection
-AcroBike_GetJumpDirection: @ 0x0811A580
+AcroBike_GetJumpDirection:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	movs r5, #0
@@ -1638,7 +1638,7 @@ _0811A5CA:
 	thumb_func_end AcroBike_GetJumpDirection
 
 	thumb_func_start Bike_UpdateDirTimerHistory
-Bike_UpdateDirTimerHistory: @ 0x0811A5D0
+Bike_UpdateDirTimerHistory:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	ldr r3, _0811A608
@@ -1673,7 +1673,7 @@ _0811A608: .4byte gPlayerAvatar
 	thumb_func_end Bike_UpdateDirTimerHistory
 
 	thumb_func_start Bike_UpdateABStartSelectHistory
-Bike_UpdateABStartSelectHistory: @ 0x0811A60C
+Bike_UpdateABStartSelectHistory:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	ldr r3, _0811A644
@@ -1708,7 +1708,7 @@ _0811A644: .4byte gPlayerAvatar
 	thumb_func_end Bike_UpdateABStartSelectHistory
 
 	thumb_func_start Bike_DPadToDirection
-Bike_DPadToDirection: @ 0x0811A648
+Bike_DPadToDirection:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -1749,7 +1749,7 @@ _0811A682:
 	thumb_func_end Bike_DPadToDirection
 
 	thumb_func_start get_some_collision
-get_some_collision: @ 0x0811A688
+get_some_collision:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -1802,7 +1802,7 @@ _0811A6F0: .4byte gObjectEvents
 	thumb_func_end get_some_collision
 
 	thumb_func_start Bike_CheckCollisionTryAdvanceCollisionCount
-Bike_CheckCollisionTryAdvanceCollisionCount: @ 0x0811A6F4
+Bike_CheckCollisionTryAdvanceCollisionCount:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r4, [sp, #0x10]
@@ -1844,7 +1844,7 @@ _0811A734:
 	thumb_func_end Bike_CheckCollisionTryAdvanceCollisionCount
 
 	thumb_func_start RS_IsRunningDisallowed
-RS_IsRunningDisallowed: @ 0x0811A740
+RS_IsRunningDisallowed:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1870,7 +1870,7 @@ _0811A762:
 	thumb_func_end RS_IsRunningDisallowed
 
 	thumb_func_start IsRunningDisallowedByMetatile
-IsRunningDisallowedByMetatile: @ 0x0811A768
+IsRunningDisallowedByMetatile:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1902,7 +1902,7 @@ _0811A798:
 	thumb_func_end IsRunningDisallowedByMetatile
 
 	thumb_func_start Bike_TryAdvanceCyclingRoadCollisions
-Bike_TryAdvanceCyclingRoadCollisions: @ 0x0811A7A0
+Bike_TryAdvanceCyclingRoadCollisions:
 	push {lr}
 	ldr r0, _0811A7BC
 	ldrb r0, [r0]
@@ -1923,7 +1923,7 @@ _0811A7C0: .4byte gBikeCollisions
 	thumb_func_end Bike_TryAdvanceCyclingRoadCollisions
 
 	thumb_func_start CanBikeFaceDirOnMetatile
-CanBikeFaceDirOnMetatile: @ 0x0811A7C4
+CanBikeFaceDirOnMetatile:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -1968,7 +1968,7 @@ _0811A80C:
 	thumb_func_end CanBikeFaceDirOnMetatile
 
 	thumb_func_start WillPlayerCollideWithCollision
-WillPlayerCollideWithCollision: @ 0x0811A814
+WillPlayerCollideWithCollision:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2002,7 +2002,7 @@ _0811A842:
 	thumb_func_end WillPlayerCollideWithCollision
 
 	thumb_func_start IsBikingDisallowedByPlayer
-IsBikingDisallowedByPlayer: @ 0x0811A848
+IsBikingDisallowedByPlayer:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _0811A884
@@ -2043,7 +2043,7 @@ _0811A88A:
 	thumb_func_end IsBikingDisallowedByPlayer
 
 	thumb_func_start player_should_look_direction_be_enforced_upon_movement
-player_should_look_direction_be_enforced_upon_movement: @ 0x0811A894
+player_should_look_direction_be_enforced_upon_movement:
 	push {lr}
 	movs r0, #4
 	bl TestPlayerAvatarFlags
@@ -2076,7 +2076,7 @@ _0811A8CA:
 	thumb_func_end player_should_look_direction_be_enforced_upon_movement
 
 	thumb_func_start GetOnOffBike
-GetOnOffBike: @ 0x0811A8D0
+GetOnOffBike:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2114,7 +2114,7 @@ _0811A91C: .4byte 0x193
 	thumb_func_end GetOnOffBike
 
 	thumb_func_start BikeClearState
-BikeClearState: @ 0x0811A920
+BikeClearState:
 	push {lr}
 	ldr r2, _0811A95C
 	movs r3, #0
@@ -2153,7 +2153,7 @@ _0811A960: .4byte gPlayerAvatar + 0x1C
 	thumb_func_end BikeClearState
 
 	thumb_func_start Bike_UpdateBikeCounterSpeed
-Bike_UpdateBikeCounterSpeed: @ 0x0811A964
+Bike_UpdateBikeCounterSpeed:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0811A974
@@ -2167,7 +2167,7 @@ _0811A974: .4byte gPlayerAvatar
 	thumb_func_end Bike_UpdateBikeCounterSpeed
 
 	thumb_func_start Bike_SetBikeStill
-Bike_SetBikeStill: @ 0x0811A978
+Bike_SetBikeStill:
 	ldr r1, _0811A984
 	movs r0, #0
 	strb r0, [r1, #0xa]
@@ -2178,7 +2178,7 @@ _0811A984: .4byte gPlayerAvatar
 	thumb_func_end Bike_SetBikeStill
 
 	thumb_func_start GetPlayerSpeed
-GetPlayerSpeed: @ 0x0811A988
+GetPlayerSpeed:
 	push {lr}
 	sub sp, #8
 	ldr r1, _0811A9B0
@@ -2223,7 +2223,7 @@ _0811A9D2:
 	thumb_func_end GetPlayerSpeed
 
 	thumb_func_start Bike_HandleBumpySlopeJump
-Bike_HandleBumpySlopeJump: @ 0x0811A9D8
+Bike_HandleBumpySlopeJump:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r5, _0811AA28
@@ -2265,7 +2265,7 @@ _0811AA28: .4byte gPlayerAvatar
 	thumb_func_end Bike_HandleBumpySlopeJump
 
 	thumb_func_start IsRunningDisallowed
-IsRunningDisallowed: @ 0x0811AA2C
+IsRunningDisallowed:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18

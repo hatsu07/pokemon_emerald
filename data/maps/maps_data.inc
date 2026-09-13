@@ -713,6 +713,7 @@ gMapConnections_BattleFrontier_OutsideWest: @ 0x0845F2FC
 gMapConnection_BattleFrontier_OutsideEast_West_BattleFrontier_OutsideWest: @ 0x0845F304
 	@ struct MapConnection
 	semantic_map_connection 3, 0, 26, 4
+.globl gMapConnections_BattleFrontier_OutsideEast
 gMapConnections_BattleFrontier_OutsideEast: @ 0x0845F310
 	@ struct MapConnections
 	semantic_map_connections 1, gMapConnection_BattleFrontier_OutsideEast_West_BattleFrontier_OutsideWest

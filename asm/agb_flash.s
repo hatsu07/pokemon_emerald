@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start SwitchFlashBank
-SwitchFlashBank: @ 0x0828FDE4
+SwitchFlashBank:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r3, _0828FE00
@@ -20,12 +20,12 @@ SwitchFlashBank: @ 0x0828FDE4
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_0828FE00: .4byte 0x0E005555
-_0828FE04: .4byte 0x0E002AAA
+_0828FE00: .4byte FLASH_BASE + 0x5555
+_0828FE04: .4byte FLASH_BASE + 0x2AAA
 	thumb_func_end SwitchFlashBank
 
 	thumb_func_start ReadFlashId
-ReadFlashId: @ 0x0828FE08
+ReadFlashId:
 	push {r4, r5, lr}
 	sub sp, #0x44
 	mov r0, sp
@@ -45,8 +45,8 @@ ReadFlashId: @ 0x0828FE08
 	adds r0, r2, #0
 	b _0828FE40
 	.align 2, 0
-_0828FE30: .4byte 0x0E005555
-_0828FE34: .4byte 0x0E002AAA
+_0828FE30: .4byte FLASH_BASE + 0x5555
+_0828FE34: .4byte FLASH_BASE + 0x2AAA
 _0828FE38: .4byte 0x00004E20
 _0828FE3C:
 	ldrh r0, [r1]
@@ -80,9 +80,9 @@ _0828FE40:
 	adds r0, r2, #0
 	b _0828FE90
 	.align 2, 0
-_0828FE7C: .4byte 0x0E000001
-_0828FE80: .4byte 0x0E005555
-_0828FE84: .4byte 0x0E002AAA
+_0828FE7C: .4byte FLASH_BASE + 1
+_0828FE80: .4byte FLASH_BASE + 0x5555
+_0828FE84: .4byte FLASH_BASE + 0x2AAA
 _0828FE88: .4byte 0x00004E20
 _0828FE8C:
 	ldrh r0, [r1]
@@ -101,7 +101,7 @@ _0828FE90:
 	thumb_func_end ReadFlashId
 
 	thumb_func_start FlashTimerIntr
-FlashTimerIntr: @ 0x0828FEA4
+FlashTimerIntr:
 	push {lr}
 	ldr r1, _0828FEC4
 	ldrh r0, [r1]
@@ -120,12 +120,12 @@ _0828FEC0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828FEC4: .4byte 0x03001A6A
-_0828FEC8: .4byte 0x030075E0
+_0828FEC4: .4byte sAgbFlashWork2
+_0828FEC8: .4byte sAgbFlashWork5
 	thumb_func_end FlashTimerIntr
 
 	thumb_func_start SetFlashTimerIntr
-SetFlashTimerIntr: @ 0x0828FECC
+SetFlashTimerIntr:
 	push {lr}
 	adds r2, r1, #0
 	lsls r0, r0, #0x18
@@ -145,8 +145,8 @@ SetFlashTimerIntr: @ 0x0828FECC
 	movs r0, #0
 	b _0828FF02
 	.align 2, 0
-_0828FEF0: .4byte 0x03001A68
-_0828FEF4: .4byte 0x03001A6C
+_0828FEF0: .4byte sAgbFlashWork1
+_0828FEF4: .4byte sAgbFlashWork3
 _0828FEF8: .4byte REG_TM0CNT
 _0828FEFC: .4byte FlashTimerIntr
 _0828FF00:
@@ -158,7 +158,7 @@ _0828FF02:
 	thumb_func_end SetFlashTimerIntr
 
 	thumb_func_start StartFlashTimer
-StartFlashTimer: @ 0x0828FF08
+StartFlashTimer:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -226,18 +226,18 @@ StartFlashTimer: @ 0x0828FF08
 	bx r0
 	.align 2, 0
 _0828FF8C: .4byte sAgbFlashWork14
-_0828FF90: .4byte 0x03001A70
+_0828FF90: .4byte sAgbFlashWork4
 _0828FF94: .4byte REG_IME
-_0828FF98: .4byte 0x03001A6C
+_0828FF98: .4byte sAgbFlashWork3
 _0828FF9C: .4byte REG_IE
-_0828FFA0: .4byte 0x03001A68
-_0828FFA4: .4byte 0x030075E0
-_0828FFA8: .4byte 0x03001A6A
+_0828FFA0: .4byte sAgbFlashWork1
+_0828FFA4: .4byte sAgbFlashWork5
+_0828FFA8: .4byte sAgbFlashWork2
 _0828FFAC: .4byte REG_IF
 	thumb_func_end StartFlashTimer
 
 	thumb_func_start StopFlashTimer
-StopFlashTimer: @ 0x0828FFB0
+StopFlashTimer:
 	ldr r3, _0828FFE0
 	movs r1, #0
 	strh r1, [r3]
@@ -263,20 +263,20 @@ StopFlashTimer: @ 0x0828FFB0
 	bx lr
 	.align 2, 0
 _0828FFE0: .4byte REG_IME
-_0828FFE4: .4byte 0x03001A6C
+_0828FFE4: .4byte sAgbFlashWork3
 _0828FFE8: .4byte REG_IE
-_0828FFEC: .4byte 0x03001A68
-_0828FFF0: .4byte 0x03001A70
+_0828FFEC: .4byte sAgbFlashWork1
+_0828FFF0: .4byte sAgbFlashWork4
 	thumb_func_end StopFlashTimer
 
 	thumb_func_start ReadFlash1
-ReadFlash1: @ 0x0828FFF4
+ReadFlash1:
 	ldrb r0, [r0]
 	bx lr
 	thumb_func_end ReadFlash1
 
 	thumb_func_start SetReadFlash1
-SetReadFlash1: @ 0x0828FFF8
+SetReadFlash1:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, _08290014
@@ -291,7 +291,7 @@ SetReadFlash1: @ 0x0828FFF8
 	lsls r0, r0, #0xf
 	b _0829002C
 	.align 2, 0
-_08290014: .4byte 0x030075E4
+_08290014: .4byte sAgbFlashWork6
 _08290018: .4byte ReadFlash1
 _0829001C: .4byte SetReadFlash1
 _08290020:
@@ -335,7 +335,7 @@ _08290054:
 	thumb_func_end ReadFlash_Core
 
 	thumb_func_start ReadFlash
-ReadFlash: @ 0x0829005C
+ReadFlash:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x80
 	adds r5, r1, #0
@@ -376,7 +376,7 @@ _08290094:
 	.align 2, 0
 _082900A8: .4byte REG_WAITCNT
 _082900AC: .4byte 0x0000FFFC
-_082900B0: .4byte 0x030075F0
+_082900B0: .4byte sAgbFlashWork9
 _082900B4: .4byte ReadFlash_Core
 _082900B8: .4byte ReadFlash
 _082900BC:
@@ -409,11 +409,11 @@ _082900C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_082900F4: .4byte 0x030075F0
+_082900F4: .4byte sAgbFlashWork9
 	thumb_func_end ReadFlash
 
 	thumb_func_start VerifyFlashSector_Core
-VerifyFlashSector_Core: @ 0x082900F8
+VerifyFlashSector_Core:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r3, r1, #0
@@ -484,7 +484,7 @@ _0829015C:
 	.align 2, 0
 _08290170: .4byte REG_WAITCNT
 _08290174: .4byte 0x0000FFFC
-_08290178: .4byte 0x030075F0
+_08290178: .4byte sAgbFlashWork9
 _0829017C: .4byte VerifyFlashSector_Core
 _08290180: .4byte VerifyFlashSector
 _08290184:
@@ -516,11 +516,11 @@ _08290190:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_082901BC: .4byte 0x030075F0
+_082901BC: .4byte sAgbFlashWork9
 	thumb_func_end VerifyFlashSector
 
 	thumb_func_start VerifyFlashSectorNBytes
-VerifyFlashSectorNBytes: @ 0x082901C0
+VerifyFlashSectorNBytes:
 	push {r4, r5, r6, lr}
 	sub sp, #0x100
 	adds r5, r1, #0
@@ -558,7 +558,7 @@ _082901E8:
 	lsls r0, r0, #0xf
 	b _08290228
 	.align 2, 0
-_08290208: .4byte 0x030075F0
+_08290208: .4byte sAgbFlashWork9
 _0829020C: .4byte REG_WAITCNT
 _08290210: .4byte 0x0000FFFC
 _08290214: .4byte VerifyFlashSector_Core
@@ -592,7 +592,7 @@ _08290228:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08290254: .4byte 0x030075F0
+_08290254: .4byte sAgbFlashWork9
 	thumb_func_end VerifyFlashSectorNBytes
 
 	thumb_func_start ProgramFlashSectorAndVerify
@@ -631,11 +631,11 @@ _08290290:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08290298: .4byte 0x030075EC
+_08290298: .4byte sAgbFlashWork8
 	thumb_func_end ProgramFlashSectorAndVerify
 
 	thumb_func_start ProgramFlashSectorAndVerifyNBytes
-ProgramFlashSectorAndVerifyNBytes: @ 0x0829029C
+ProgramFlashSectorAndVerifyNBytes:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r1, #0
 	adds r7, r2, #0
@@ -672,11 +672,11 @@ _082902D8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_082902E0: .4byte 0x030075EC
+_082902E0: .4byte sAgbFlashWork8
 	thumb_func_end ProgramFlashSectorAndVerifyNBytes
 
 	thumb_func_start IdentifyFlash
-IdentifyFlash: @ 0x082902E4
+IdentifyFlash:
 	push {r4, lr}
 	ldr r2, _08290304
 	ldrh r0, [r2]
@@ -742,13 +742,13 @@ _08290326:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08290368: .4byte 0x030075F4
-_0829036C: .4byte 0x030075EC
-_08290370: .4byte 0x030075FC
+_08290368: .4byte sAgbFlashWork10
+_0829036C: .4byte sAgbFlashWork8
+_08290370: .4byte sAgbFlashWork12
 _08290374: .4byte sAgbFlashWork13
-_08290378: .4byte 0x030075E8
+_08290378: .4byte sAgbFlashWork7
 _0829037C: .4byte sAgbFlashWork14
-_08290380: .4byte 0x030075F0
+_08290380: .4byte sAgbFlashWork9
 	thumb_func_end IdentifyFlash
 
 	thumb_func_start WaitForFlashWrite_Common
@@ -771,8 +771,8 @@ WaitForFlashWrite_Common:
 	mov sb, r1
 	b _082903E8
 	.align 2, 0
-_082903A8: .4byte 0x030075E4
-_082903AC: .4byte 0x0E005555
+_082903A8: .4byte sAgbFlashWork6
+_082903AC: .4byte FLASH_BASE + 0x5555
 _082903B0:
 	movs r0, #0xf0
 	mov r1, sb
@@ -802,7 +802,7 @@ _082903DE:
 	mov r8, r7
 	b _08290410
 	.align 2, 0
-_082903E4: .4byte 0x030075E0
+_082903E4: .4byte sAgbFlashWork5
 _082903E8:
 	ldr r1, [r6]
 	adds r0, r4, #0
@@ -882,10 +882,10 @@ EraseFlashChip_MX:
 	.align 2, 0
 _08290480: .4byte REG_WAITCNT
 _08290484: .4byte 0x0000FFFC
-_08290488: .4byte 0x030075F0
-_0829048C: .4byte 0x0E005555
-_08290490: .4byte 0x0E002AAA
-_08290494: .4byte 0x030075E8
+_08290488: .4byte sAgbFlashWork9
+_0829048C: .4byte FLASH_BASE + 0x5555
+_08290490: .4byte FLASH_BASE + 0x2AAA
+_08290494: .4byte sAgbFlashWork7
 	thumb_func_end EraseFlashChip_MX
 
 	thumb_func_start EraseFlashSector_MX
@@ -902,7 +902,7 @@ EraseFlashSector_MX:
 	ldr r0, _082904B4
 	b _08290558
 	.align 2, 0
-_082904B0: .4byte 0x030075F0
+_082904B0: .4byte sAgbFlashWork9
 _082904B4: .4byte 0x000080FF
 _082904B8:
 	lsrs r0, r6, #4
@@ -965,10 +965,10 @@ _082904C8:
 	.align 2, 0
 _08290530: .4byte REG_WAITCNT
 _08290534: .4byte 0x0000FFFC
-_08290538: .4byte 0x030075F0
-_0829053C: .4byte 0x0E005555
-_08290540: .4byte 0x0E002AAA
-_08290544: .4byte 0x030075E8
+_08290538: .4byte sAgbFlashWork9
+_0829053C: .4byte FLASH_BASE + 0x5555
+_08290540: .4byte FLASH_BASE + 0x2AAA
+_08290544: .4byte sAgbFlashWork7
 _08290548:
 	ldr r2, _08290560
 	ldrh r0, [r2]
@@ -1044,12 +1044,12 @@ ProgramFlashByte_MX:
 	lsrs r0, r0, #0x10
 	b _082905F4
 	.align 2, 0
-_082905D8: .4byte 0x030075F0
+_082905D8: .4byte sAgbFlashWork9
 _082905DC: .4byte REG_WAITCNT
 _082905E0: .4byte 0x0000FFFC
-_082905E4: .4byte 0x0E005555
-_082905E8: .4byte 0x0E002AAA
-_082905EC: .4byte 0x030075E8
+_082905E4: .4byte FLASH_BASE + 0x5555
+_082905E8: .4byte FLASH_BASE + 0x2AAA
+_082905EC: .4byte sAgbFlashWork7
 _082905F0:
 	movs r0, #0x80
 	lsls r0, r0, #8
@@ -1061,7 +1061,7 @@ _082905F4:
 	thumb_func_end ProgramFlashByte_MX
 
 	thumb_func_start ProgramByte
-ProgramByte: @ 0x082905FC
+ProgramByte:
 	push {r4, lr}
 	ldr r4, _08290628
 	movs r2, #0xaa
@@ -1084,9 +1084,9 @@ ProgramByte: @ 0x082905FC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08290628: .4byte 0x0E005555
-_0829062C: .4byte 0x0E002AAA
-_08290630: .4byte 0x030075E8
+_08290628: .4byte FLASH_BASE + 0x5555
+_0829062C: .4byte FLASH_BASE + 0x2AAA
+_08290630: .4byte sAgbFlashWork7
 	thumb_func_end ProgramByte
 
 	thumb_func_start ProgramFlashSector_MX
@@ -1104,7 +1104,7 @@ ProgramFlashSector_MX:
 	ldr r0, _08290650
 	b _082906CE
 	.align 2, 0
-_0829064C: .4byte 0x030075F0
+_0829064C: .4byte sAgbFlashWork9
 _08290650: .4byte 0x000080FF
 _08290654:
 	adds r0, r4, #0
@@ -1143,8 +1143,8 @@ _08290654:
 	.align 2, 0
 _0829069C: .4byte REG_WAITCNT
 _082906A0: .4byte 0x0000FFFC
-_082906A4: .4byte 0x030075F0
-_082906A8: .4byte 0x030075F8
+_082906A4: .4byte sAgbFlashWork9
+_082906A8: .4byte sAgbFlashWork11
 _082906AC:
 	ldrh r0, [r6]
 	subs r0, #1

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start InitWonderCardResources
-InitWonderCardResources: @ 0x0801B5D8
+InitWonderCardResources:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -86,7 +86,7 @@ _0801B66C: .4byte sCardGraphics
 	thumb_func_end InitWonderCardResources
 
 	thumb_func_start DestroyWonderCardResources
-DestroyWonderCardResources: @ 0x0801B670
+DestroyWonderCardResources:
 	push {r4, lr}
 	ldr r4, _0801B694
 	ldr r0, [r4]
@@ -109,7 +109,7 @@ _0801B698: .4byte 0x0000126C
 	thumb_func_end DestroyWonderCardResources
 
 	thumb_func_start FadeToWonderCardMenu
-FadeToWonderCardMenu: @ 0x0801B69C
+FadeToWonderCardMenu:
 	push {r4, r5, r6, lr}
 	sub sp, #0x24
 	ldr r4, _0801B6B0
@@ -350,7 +350,7 @@ _0801B8AC: .4byte sMysteryGiftCardOrNews
 	thumb_func_end FadeToWonderCardMenu
 
 	thumb_func_start FadeOutFromWonderCard
-FadeOutFromWonderCard: @ 0x0801B8B0
+FadeOutFromWonderCard:
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r4, _0801B8C4
@@ -498,7 +498,7 @@ _0801B9EC: .4byte sMysteryGiftCardOrNews
 	thumb_func_end FadeOutFromWonderCard
 
 	thumb_func_start BufferCardText
-BufferCardText: @ 0x0801B9F0
+BufferCardText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -843,7 +843,7 @@ _0801BC96:
 	thumb_func_end BufferCardText
 
 	thumb_func_start DrawCardWindow
-DrawCardWindow: @ 0x0801BCA4
+DrawCardWindow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1300,7 +1300,7 @@ _0801C048: .4byte sCard_TextColorTable
 	thumb_func_end DrawCardWindow
 
 	thumb_func_start CreateCardSprites
-CreateCardSprites: @ 0x0801C04C
+CreateCardSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1448,7 +1448,7 @@ _0801C178: .4byte sSpriteTemplate_StampShadow
 	thumb_func_end CreateCardSprites
 
 	thumb_func_start DestroyCardSprites
-DestroyCardSprites: @ 0x0801C17C
+DestroyCardSprites:
 	push {r4, r5, r6, r7, lr}
 	movs r6, #0
 	ldr r4, _0801C21C
@@ -1534,7 +1534,7 @@ _0801C220: .4byte gSprites
 	thumb_func_end DestroyCardSprites
 
 	thumb_func_start InitWonderNewsResources
-InitWonderNewsResources: @ 0x0801C224
+InitWonderNewsResources:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	cmp r4, #0
@@ -1583,7 +1583,7 @@ _0801C27C: .4byte sNewsGraphics
 	thumb_func_end InitWonderNewsResources
 
 	thumb_func_start DestroyWonderNewsResources
-DestroyWonderNewsResources: @ 0x0801C280
+DestroyWonderNewsResources:
 	push {r4, lr}
 	ldr r4, _0801C2A4
 	ldr r0, [r4]
@@ -1606,7 +1606,7 @@ _0801C2A8: .4byte 0x000011EC
 	thumb_func_end DestroyWonderNewsResources
 
 	thumb_func_start FadeToWonderNewsMenu
-FadeToWonderNewsMenu: @ 0x0801C2AC
+FadeToWonderNewsMenu:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1934,7 +1934,7 @@ _0801C584: .4byte sMysteryGiftCardOrNewsBuffer
 	thumb_func_end FadeToWonderNewsMenu
 
 	thumb_func_start FadeOutFromWonderNews
-FadeOutFromWonderNews: @ 0x0801C588
+FadeOutFromWonderNews:
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r4, _0801C59C
@@ -2144,7 +2144,7 @@ _0801C750: .4byte sMysteryGiftCardOrNewsBuffer
 	thumb_func_end FadeOutFromWonderNews
 
 	thumb_func_start MENews_RemoveScrollIndicatorArrowPair
-MENews_RemoveScrollIndicatorArrowPair: @ 0x0801C754
+MENews_RemoveScrollIndicatorArrowPair:
 	push {r4, lr}
 	ldr r4, _0801C790
 	ldr r2, [r4]
@@ -2180,7 +2180,7 @@ _0801C790: .4byte sMysteryGiftCardOrNewsBuffer
 	thumb_func_end MENews_RemoveScrollIndicatorArrowPair
 
 	thumb_func_start MENews_AddScrollIndicatorArrowPair
-MENews_AddScrollIndicatorArrowPair: @ 0x0801C794
+MENews_AddScrollIndicatorArrowPair:
 	push {r4, lr}
 	ldr r4, _0801C7D0
 	ldr r2, [r4]
@@ -2216,7 +2216,7 @@ _0801C7D0: .4byte sMysteryGiftCardOrNewsBuffer
 	thumb_func_end MENews_AddScrollIndicatorArrowPair
 
 	thumb_func_start MENews_GetInput
-MENews_GetInput: @ 0x0801C7D4
+MENews_GetInput:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -2340,7 +2340,7 @@ _0801C8AE:
 	thumb_func_end MENews_GetInput
 
 	thumb_func_start BufferNewsText
-BufferNewsText: @ 0x0801C8B4
+BufferNewsText:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r4, _0801C94C
@@ -2424,7 +2424,7 @@ _0801C958: .4byte sNews_ArrowsTemplate
 	thumb_func_end BufferNewsText
 
 	thumb_func_start DrawNewsWindows
-DrawNewsWindows: @ 0x0801C95C
+DrawNewsWindows:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r7, #0
@@ -2552,7 +2552,7 @@ _0801CA68: .4byte 0x107
 	thumb_func_end DrawNewsWindows
 
 	thumb_func_start UpdateNewsScroll
-UpdateNewsScroll: @ 0x0801CA6C
+UpdateNewsScroll:
 	push {r4, r5, lr}
 	ldr r0, _0801CAA0
 	ldr r1, [r0]

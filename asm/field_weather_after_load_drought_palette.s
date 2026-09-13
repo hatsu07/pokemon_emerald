@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start ResetDroughtWeatherPaletteLoading
-ResetDroughtWeatherPaletteLoading: @ 0x080AB880
+ResetDroughtWeatherPaletteLoading:
 	ldr r0, _080AB894
 	ldr r2, _080AB898
 	adds r1, r0, r2
@@ -20,7 +20,7 @@ _080AB89C: .4byte 0x0000074E
 	thumb_func_end ResetDroughtWeatherPaletteLoading
 
 	thumb_func_start LoadDroughtWeatherPalettes
-LoadDroughtWeatherPalettes: @ 0x080AB8A0
+LoadDroughtWeatherPalettes:
 	push {r4, lr}
 	ldr r1, _080AB8C8
 	ldr r0, _080AB8CC
@@ -52,7 +52,7 @@ _080AB8D6:
 	thumb_func_end LoadDroughtWeatherPalettes
 
 	thumb_func_start SetDroughtColorMap
-SetDroughtColorMap: @ 0x080AB8DC
+SetDroughtColorMap:
 	push {lr}
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -63,7 +63,7 @@ SetDroughtColorMap: @ 0x080AB8DC
 	thumb_func_end SetDroughtColorMap
 
 	thumb_func_start DroughtStateInit
-DroughtStateInit: @ 0x080AB8EC
+DroughtStateInit:
 	ldr r1, _080AB90C
 	ldr r2, _080AB910
 	adds r0, r1, r2
@@ -87,7 +87,7 @@ _080AB914: .4byte 0x0000073E
 	thumb_func_end DroughtStateInit
 
 	thumb_func_start DroughtStateRun
-DroughtStateRun: @ 0x080AB918
+DroughtStateRun:
 	push {r4, r5, r6, r7, lr}
 	ldr r5, _080AB934
 	ldr r0, _080AB938
@@ -219,7 +219,7 @@ _080ABA1C: .4byte 0x0000073C
 	thumb_func_end DroughtStateRun
 
 	thumb_func_start Weather_SetBlendCoeffs
-Weather_SetBlendCoeffs: @ 0x080ABA20
+Weather_SetBlendCoeffs:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -252,7 +252,7 @@ _080ABA5C: .4byte 0x736
 	thumb_func_end Weather_SetBlendCoeffs
 
 	thumb_func_start Weather_SetTargetBlendCoeffs
-Weather_SetTargetBlendCoeffs: @ 0x080ABA60
+Weather_SetTargetBlendCoeffs:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -287,7 +287,7 @@ _080ABAA0: .4byte 0x0000073A
 	thumb_func_end Weather_SetTargetBlendCoeffs
 
 	thumb_func_start Weather_UpdateBlend
-Weather_UpdateBlend: @ 0x080ABAA4
+Weather_UpdateBlend:
 	push {r4, r5, r6, lr}
 	ldr r0, _080ABAFC
 	movs r1, #0xe6
@@ -391,7 +391,7 @@ _080ABB6A:
 	thumb_func_end Weather_UpdateBlend
 
 	thumb_func_start SetFieldWeather
-SetFieldWeather: @ 0x080ABB70
+SetFieldWeather:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -462,7 +462,7 @@ _080ABC02:
 	thumb_func_end SetFieldWeather
 
 	thumb_func_start GetCurrentWeather
-GetCurrentWeather: @ 0x080ABC08
+GetCurrentWeather:
 	ldr r0, _080ABC14
 	movs r1, #0xda
 	lsls r1, r1, #3
@@ -474,7 +474,7 @@ _080ABC14: .4byte gWeather
 	thumb_func_end GetCurrentWeather
 
 	thumb_func_start SetRainStrengthFromSoundEffect
-SetRainStrengthFromSoundEffect: @ 0x080ABC18
+SetRainStrengthFromSoundEffect:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -526,7 +526,7 @@ _080ABC70: .4byte 0x000006DD
 	thumb_func_end SetRainStrengthFromSoundEffect
 
 	thumb_func_start PlayRainStoppingSoundEffect
-PlayRainStoppingSoundEffect: @ 0x080ABC74
+PlayRainStoppingSoundEffect:
 	push {lr}
 	bl IsSpecialSEPlaying
 	lsls r0, r0, #0x18
@@ -562,7 +562,7 @@ _080ABCB2:
 	thumb_func_end PlayRainStoppingSoundEffect
 
 	thumb_func_start IsWeatherChangeComplete
-IsWeatherChangeComplete: @ 0x080ABCB8
+IsWeatherChangeComplete:
 	ldr r0, _080ABCC4
 	ldr r1, _080ABCC8
 	adds r0, r0, r1
@@ -574,7 +574,7 @@ _080ABCC8: .4byte 0x000006D3
 	thumb_func_end IsWeatherChangeComplete
 
 	thumb_func_start SetWeatherPalStateScreenFadingOut
-SetWeatherPalStateScreenFadingOut: @ 0x080ABCCC
+SetWeatherPalStateScreenFadingOut:
 	ldr r0, _080ABCD8
 	ldr r1, _080ABCDC
 	adds r0, r0, r1
@@ -587,7 +587,7 @@ _080ABCDC: .4byte 0x000006C6
 	thumb_func_end SetWeatherPalStateScreenFadingOut
 
 	thumb_func_start SetWeatherPalStateIdle
-SetWeatherPalStateIdle: @ 0x080ABCE0
+SetWeatherPalStateIdle:
 	ldr r0, _080ABCEC
 	ldr r1, _080ABCF0
 	adds r0, r0, r1
@@ -600,7 +600,7 @@ _080ABCF0: .4byte 0x000006C6
 	thumb_func_end SetWeatherPalStateIdle
 
 	thumb_func_start PreservePaletteInWeather
-PreservePaletteInWeather: @ 0x080ABCF4
+PreservePaletteInWeather:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -621,17 +621,17 @@ PreservePaletteInWeather: @ 0x080ABCF4
 	.align 2, 0
 _080ABD18: .4byte gFieldWeatherData_08526EEC
 _080ABD1C: .4byte sFieldEffectPaletteColorMapTypes
-_080ABD20: .4byte 0x03000F50
+_080ABD20: .4byte sFieldWeatherWork1
 	thumb_func_end PreservePaletteInWeather
 
 	thumb_func_start ResetPreservedPalettesInWeather
-ResetPreservedPalettesInWeather: @ 0x080ABD24
+ResetPreservedPalettesInWeather:
 	ldr r1, _080ABD2C
 	ldr r0, _080ABD30
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080ABD2C: .4byte 0x03000F50
+_080ABD2C: .4byte sFieldWeatherWork1
 _080ABD30: .4byte gFieldWeatherData_08526EEC
 	thumb_func_end ResetPreservedPalettesInWeather
 

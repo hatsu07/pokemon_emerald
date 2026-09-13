@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start BattleTv_SetDataBasedOnString
-BattleTv_SetDataBasedOnString: @ 0x0817C808
+BattleTv_SetDataBasedOnString:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2602,7 +2602,7 @@ _0817DF52:
 	thumb_func_end BattleTv_SetDataBasedOnString
 
 	thumb_func_start IsNotSpecialBattleString
-IsNotSpecialBattleString: @ 0x0817DF64
+IsNotSpecialBattleString:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -2642,7 +2642,7 @@ _0817DFA2:
 	thumb_func_end IsNotSpecialBattleString
 
 	thumb_func_start BattleTv_SetDataBasedOnMove
-BattleTv_SetDataBasedOnMove: @ 0x0817DFA8
+BattleTv_SetDataBasedOnMove:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2916,7 +2916,7 @@ _0817E1D4: .4byte 0x111
 	thumb_func_end BattleTv_SetDataBasedOnMove
 
 	thumb_func_start BattleTv_SetDataBasedOnAnimation
-BattleTv_SetDataBasedOnAnimation: @ 0x0817E1D8
+BattleTv_SetDataBasedOnAnimation:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3018,7 +3018,7 @@ _0817E29A:
 	thumb_func_end BattleTv_SetDataBasedOnAnimation
 
 	thumb_func_start TryPutLinkBattleTvShowOnAir
-TryPutLinkBattleTvShowOnAir: @ 0x0817E2A0
+TryPutLinkBattleTvShowOnAir:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3351,7 +3351,7 @@ _0817E52C: .4byte gBattleScripting
 	thumb_func_end TryPutLinkBattleTvShowOnAir
 
 	thumb_func_start AddMovePoints
-AddMovePoints: @ 0x0817E530
+AddMovePoints:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3848,7 +3848,7 @@ _0817E928: .4byte gBattleTvMovePoints
 	thumb_func_end AddMovePoints
 
 	thumb_func_start AddPointsOnFainting
-AddPointsOnFainting: @ 0x0817E92C
+AddPointsOnFainting:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4413,7 +4413,7 @@ _0817ED74: .4byte gBattlerPartyIndexes
 	thumb_func_end AddPointsOnFainting
 
 	thumb_func_start TrySetBattleSeminarShow
-TrySetBattleSeminarShow: @ 0x0817ED78
+TrySetBattleSeminarShow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4833,7 +4833,7 @@ _0817F0C4: .4byte gCurrentMove
 	thumb_func_end TrySetBattleSeminarShow
 
 	thumb_func_start ShouldCalculateDamage
-ShouldCalculateDamage: @ 0x0817F0C8
+ShouldCalculateDamage:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r1, #0
 	mov ip, r2
@@ -4911,7 +4911,7 @@ _0817F14C:
 	thumb_func_end ShouldCalculateDamage
 
 	thumb_func_start BattleTv_ClearExplosionFaintCause
-BattleTv_ClearExplosionFaintCause: @ 0x0817F154
+BattleTv_ClearExplosionFaintCause:
 	push {r4, r5, lr}
 	ldr r0, _0817F1D8
 	ldr r0, [r0]
@@ -4986,7 +4986,7 @@ _0817F1E4: .4byte 0x267
 	thumb_func_end BattleTv_ClearExplosionFaintCause
 
 	thumb_func_start GetBattlerMoveSlotId
-GetBattlerMoveSlotId: @ 0x0817F1E8
+GetBattlerMoveSlotId:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -5034,7 +5034,7 @@ _0817F234:
 	thumb_func_end GetBattlerMoveSlotId
 
 	thumb_func_start AddPointsBasedOnWeather
-AddPointsBasedOnWeather: @ 0x0817F240
+AddPointsBasedOnWeather:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ShouldDoBrailleDigEffect
-ShouldDoBrailleDigEffect: @ 0x081794A0
+ShouldDoBrailleDigEffect:
 	push {lr}
 	ldr r0, _081794D4
 	bl FlagGet
@@ -32,7 +32,7 @@ _081794CE:
 	b _081794EE
 	.align 2, 0
 _081794D4: .4byte 0x000008AF
-_081794D8: .4byte 0x03005AEC
+_081794D8: .4byte gSaveBlock1Ptr
 _081794DC: .4byte 0x4718
 _081794E0: .4byte 0x0003000A
 _081794E4: .4byte 0x30009
@@ -46,7 +46,7 @@ _081794EE:
 	thumb_func_end ShouldDoBrailleDigEffect
 
 	thumb_func_start DoBrailleDigEffect
-DoBrailleDigEffect: @ 0x081794F4
+DoBrailleDigEffect:
 	push {lr}
 	ldr r2, _0817954C
 	movs r0, #0x10
@@ -131,13 +131,13 @@ _081795AE:
 	thumb_func_end CheckRelicanthWailord
 
 	thumb_func_start ShouldDoBrailleRegirockEffectOld
-ShouldDoBrailleRegirockEffectOld: @ 0x081795B4
+ShouldDoBrailleRegirockEffectOld:
 	bx lr
 	.align 2, 0
 	thumb_func_end ShouldDoBrailleRegirockEffectOld
 
 	thumb_func_start DoSealedChamberShakingEffect1
-DoSealedChamberShakingEffect1: @ 0x081795B8
+DoSealedChamberShakingEffect1:
 	push {lr}
 	ldr r0, _081795EC
 	movs r1, #9
@@ -164,11 +164,11 @@ DoSealedChamberShakingEffect1: @ 0x081795B8
 	bx r0
 	.align 2, 0
 _081795EC: .4byte SealedChamberShakingEffect
-_081795F0: .4byte 0x03005B60
+_081795F0: .4byte gTasks
 	thumb_func_end DoSealedChamberShakingEffect1
 
 	thumb_func_start DoSealedChamberShakingEffect2
-DoSealedChamberShakingEffect2: @ 0x081795F4
+DoSealedChamberShakingEffect2:
 	push {lr}
 	ldr r0, _08179628
 	movs r1, #9
@@ -195,7 +195,7 @@ DoSealedChamberShakingEffect2: @ 0x081795F4
 	bx r0
 	.align 2, 0
 _08179628: .4byte SealedChamberShakingEffect
-_0817962C: .4byte 0x03005B60
+_0817962C: .4byte gTasks
 	thumb_func_end DoSealedChamberShakingEffect2
 
 	thumb_func_start SealedChamberShakingEffect
@@ -244,7 +244,7 @@ _08179688:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08179690: .4byte 0x03005B60
+_08179690: .4byte gTasks
 	thumb_func_end SealedChamberShakingEffect
 
 	thumb_func_start ShouldDoBrailleRegirockEffect
@@ -280,7 +280,7 @@ _081796C8:
 	movs r0, #1
 	b _081796E6
 	.align 2, 0
-_081796D0: .4byte 0x03005AEC
+_081796D0: .4byte gSaveBlock1Ptr
 _081796D4: .4byte 0x170006
 _081796D8: .4byte 0x170005
 _081796DC: .4byte 0x170007
@@ -294,7 +294,7 @@ _081796E6:
 	thumb_func_end ShouldDoBrailleRegirockEffect
 
 	thumb_func_start SetUpPuzzleEffectRegirock
-SetUpPuzzleEffectRegirock: @ 0x081796EC
+SetUpPuzzleEffectRegirock:
 	push {lr}
 	bl GetCursorSelectionMonId
 	ldr r1, _08179704
@@ -389,7 +389,7 @@ ShouldDoBrailleRegisteelEffect:
 	b _081797CA
 	.align 2, 0
 _081797B4: .4byte 0x000008B2
-_081797B8: .4byte 0x03005AEC
+_081797B8: .4byte gSaveBlock1Ptr
 _081797BC: .4byte 0x4418
 _081797C0: .4byte 0x190008
 _081797C4: .4byte sIsRegisteelPuzzle
@@ -402,7 +402,7 @@ _081797CA:
 	thumb_func_end ShouldDoBrailleRegisteelEffect
 
 	thumb_func_start SetUpPuzzleEffectRegisteel
-SetUpPuzzleEffectRegisteel: @ 0x081797D0
+SetUpPuzzleEffectRegisteel:
 	push {lr}
 	bl GetCursorSelectionMonId
 	ldr r1, _081797E8
@@ -418,7 +418,7 @@ _081797E8: .4byte gFieldEffectArguments
 	thumb_func_end SetUpPuzzleEffectRegisteel
 
 	thumb_func_start UseRegisteelHm_Callback
-UseRegisteelHm_Callback: @ 0x081797EC
+UseRegisteelHm_Callback:
 	push {lr}
 	movs r0, #0x3c
 	bl FieldEffectActiveListRemove
@@ -428,7 +428,7 @@ UseRegisteelHm_Callback: @ 0x081797EC
 	thumb_func_end UseRegisteelHm_Callback
 
 	thumb_func_start DoBrailleRegisteelEffect
-DoBrailleRegisteelEffect: @ 0x081797FC
+DoBrailleRegisteelEffect:
 	push {lr}
 	ldr r2, _08179854
 	movs r0, #0xe
@@ -473,7 +473,7 @@ _08179868: .4byte 0x000008B2
 	thumb_func_end DoBrailleRegisteelEffect
 
 	thumb_func_start DoBrailleWait
-DoBrailleWait: @ 0x0817986C
+DoBrailleWait:
 	bx lr
 	.align 2, 0
 	thumb_func_end DoBrailleWait
@@ -497,7 +497,7 @@ FldEff_UsePuzzleEffect:
 	b _081798A8
 	.align 2, 0
 _08179890: .4byte sIsRegisteelPuzzle
-_08179894: .4byte 0x03005B60
+_08179894: .4byte gTasks
 _08179898: .4byte UseRegisteelHm_Callback
 _0817989C:
 	ldr r1, _081798B4
@@ -514,12 +514,12 @@ _081798A8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081798B4: .4byte 0x03005B60
+_081798B4: .4byte gTasks
 _081798B8: .4byte UseRegirockHm_Callback
 	thumb_func_end FldEff_UsePuzzleEffect
 
 	thumb_func_start ShouldDoBrailleRegicePuzzle
-ShouldDoBrailleRegicePuzzle: @ 0x081798BC
+ShouldDoBrailleRegicePuzzle:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -554,7 +554,7 @@ _081798EE:
 	bne _08179910
 	b _08179A12
 	.align 2, 0
-_08179900: .4byte 0x03005AEC
+_08179900: .4byte gSaveBlock1Ptr
 _08179904: .4byte 0x4318
 _08179908: .4byte 0x000008B1
 _0817990C:
@@ -664,7 +664,7 @@ _081799E4: .4byte 0x0000403D
 _081799E8: .4byte 0x0000403B
 _081799EC: .4byte 0x0000FFFF
 _081799F0: .4byte 0x0000403C
-_081799F4: .4byte 0x03005AEC
+_081799F4: .4byte gSaveBlock1Ptr
 _081799F8: .4byte 0x150008
 _081799FC:
 	adds r0, r5, #1

@@ -107,7 +107,7 @@ _081516E6:
 	thumb_func_end RouletteFlash_Add
 
 	thumb_func_start RouletteFlash_Remove
-RouletteFlash_Remove: @ 0x081516EC
+RouletteFlash_Remove:
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -501,7 +501,7 @@ _081519B4: .4byte gPlttBufferUnfaded
 	thumb_func_end RouletteFlash_FlashPalette
 
 	thumb_func_start task_tutorial_controls_fadein
-task_tutorial_controls_fadein: @ 0x081519B8
+task_tutorial_controls_fadein:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -562,7 +562,7 @@ _08151A1C:
 	thumb_func_end task_tutorial_controls_fadein
 
 	thumb_func_start RouletteFlash_Enable
-RouletteFlash_Enable: @ 0x08151A24
+RouletteFlash_Enable:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x10
@@ -610,7 +610,7 @@ _08151A68:
 	thumb_func_end RouletteFlash_Enable
 
 	thumb_func_start RouletteFlash_Stop
-RouletteFlash_Stop: @ 0x08151A78
+RouletteFlash_Stop:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -696,7 +696,7 @@ _08151B0C:
 	thumb_func_end RouletteFlash_Stop
 
 	thumb_func_start InitPulseBlend
-InitPulseBlend: @ 0x08151B18
+InitPulseBlend:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -722,7 +722,7 @@ _08151B2A:
 	thumb_func_end InitPulseBlend
 
 	thumb_func_start InitPulseBlendPaletteSettings
-InitPulseBlendPaletteSettings: @ 0x08151B44
+InitPulseBlendPaletteSettings:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	adds r5, r1, #0
@@ -784,7 +784,7 @@ _08151BA8:
 	thumb_func_end InitPulseBlendPaletteSettings
 
 	thumb_func_start ClearPulseBlendPalettesSettings
-ClearPulseBlendPalettesSettings: @ 0x08151BB0
+ClearPulseBlendPalettesSettings:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrb r1, [r4, #1]
@@ -850,7 +850,7 @@ _08151C28: .4byte gPlttBufferUnfaded
 	thumb_func_end ClearPulseBlendPalettesSettings
 
 	thumb_func_start UnloadUsedPulseBlendPalettes
-UnloadUsedPulseBlendPalettes: @ 0x08151C2C
+UnloadUsedPulseBlendPalettes:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x10
@@ -899,7 +899,7 @@ _08151C7C:
 	thumb_func_end UnloadUsedPulseBlendPalettes
 
 	thumb_func_start MarkUsedPulseBlendPalettes
-MarkUsedPulseBlendPalettes: @ 0x08151C84
+MarkUsedPulseBlendPalettes:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x10
@@ -973,7 +973,7 @@ _08151CFC:
 	thumb_func_end MarkUsedPulseBlendPalettes
 
 	thumb_func_start UnmarkUsedPulseBlendPalettes
-UnmarkUsedPulseBlendPalettes: @ 0x08151D04
+UnmarkUsedPulseBlendPalettes:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1132,7 +1132,7 @@ _08151E28: .4byte gPlttBufferUnfaded
 	thumb_func_end UnmarkUsedPulseBlendPalettes
 
 	thumb_func_start UpdatePulseBlend
-UpdatePulseBlend: @ 0x08151E2C
+UpdatePulseBlend:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1368,7 +1368,7 @@ _08151FD2:
 	thumb_func_end UpdatePulseBlend
 
 	thumb_func_start FillTilemapRect
-FillTilemapRect: @ 0x08151FE4
+FillTilemapRect:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [sp, #0x14]

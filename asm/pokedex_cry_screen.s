@@ -23,7 +23,7 @@ LoadCryWaveformWindow:
 	beq _0814544E
 	b _08145516
 	.align 2, 0
-_08145444: .4byte 0x03005F2C
+_08145444: .4byte gDexCryScreenStateJP
 _08145448:
 	cmp r0, #2
 	beq _08145500
@@ -112,7 +112,7 @@ _081454EC:
 	b _08145516
 	.align 2, 0
 _081454F8: .4byte sDexCryScreen
-_081454FC: .4byte 0x03005F2C
+_081454FC: .4byte gDexCryScreenStateJP
 _08145500:
 	adds r0, r7, #0
 	bl DrawWaveformWindow
@@ -273,7 +273,7 @@ CryScreenPlayButton:
 	strb r0, [r1, #0x1a]
 	b _0814564E
 	.align 2, 0
-_08145640: .4byte 0x030074D0
+_08145640: .4byte gMPlayInfo_BGM
 _08145644: .4byte sDexCryScreen
 _08145648:
 	adds r0, r5, #0
@@ -314,7 +314,7 @@ BufferCryWaveformSegment:
 	ldr r0, _08145688
 	b _081456A4
 	.align 2, 0
-_08145684: .4byte 0x03002FF0
+_08145684: .4byte gPcmDmaCounter
 _08145688: .4byte sM4aWork4
 _0814568C:
 	ldr r2, _081456D0
@@ -359,7 +359,7 @@ _081456D4: .4byte sDexCryScreen
 	thumb_func_end BufferCryWaveformSegment
 
 	thumb_func_start DrawWaveformFlatline
-DrawWaveformFlatline: @ 0x081456D8
+DrawWaveformFlatline:
 	push {r4, lr}
 	ldr r4, _08145710
 	ldr r1, [r4]
@@ -616,7 +616,7 @@ _081458DC: .4byte sDexCryScreen
 	thumb_func_end DrawWaveformSegment
 
 	thumb_func_start DrawWaveformWindow
-DrawWaveformWindow: @ 0x081458E0
+DrawWaveformWindow:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -627,7 +627,7 @@ DrawWaveformWindow: @ 0x081458E0
 	thumb_func_end DrawWaveformWindow
 
 	thumb_func_start ShiftWaveformOver
-ShiftWaveformOver: @ 0x081458F0
+ShiftWaveformOver:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -652,7 +652,7 @@ _08145914:
 	thumb_func_end ShiftWaveformOver
 
 	thumb_func_start LoadCryMeter
-LoadCryMeter: @ 0x0814591C
+LoadCryMeter:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -669,7 +669,7 @@ LoadCryMeter: @ 0x0814591C
 	beq _0814597C
 	b _081459C4
 	.align 2, 0
-_0814593C: .4byte 0x03005F2C
+_0814593C: .4byte gDexCryScreenStateJP
 _08145940:
 	ldr r5, _08145970
 	ldr r0, [r5]
@@ -746,7 +746,7 @@ _081459DC: .4byte sCryMeterNeedle
 	thumb_func_end LoadCryMeter
 
 	thumb_func_start FreeCryScreen
-FreeCryScreen: @ 0x081459E0
+FreeCryScreen:
 	push {r4, r5, r6, lr}
 	ldr r4, _08145A2C
 	ldr r6, _08145A30
@@ -787,7 +787,7 @@ _08145A34: .4byte sDexCryScreen
 	thumb_func_end FreeCryScreen
 
 	thumb_func_start SpriteCB_CryMeterNeedle
-SpriteCB_CryMeterNeedle: @ 0x08145A38
+SpriteCB_CryMeterNeedle:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -1017,7 +1017,7 @@ _08145BEC: .4byte gSineTable
 	thumb_func_end SpriteCB_CryMeterNeedle
 
 	thumb_func_start SetCryMeterNeedleTarget
-SetCryMeterNeedleTarget: @ 0x08145BF0
+SetCryMeterNeedleTarget:
 	push {lr}
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18

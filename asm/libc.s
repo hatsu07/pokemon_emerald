@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start memcpy
-memcpy: @ 0x08297D0C
+memcpy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -62,7 +62,7 @@ _08297D66:
 	thumb_func_end memcpy
 
 	thumb_func_start memset
-memset: @ 0x08297D6C
+memset:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -113,7 +113,7 @@ _08297DB2:
 	thumb_func_end memset
 
 	thumb_func_start strcmp
-strcmp: @ 0x08297DC0
+strcmp:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -168,7 +168,7 @@ _08297E18:
 	thumb_func_end strcmp
 
 	thumb_func_start strcpy
-strcpy: @ 0x08297E1C
+strcpy:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r3, r6, #0
@@ -212,7 +212,7 @@ _08297E54:
 	thumb_func_end strcpy
 
 	thumb_func_start vsprintf
-vsprintf: @ 0x08297E68
+vsprintf:
 	push {r4, r5, lr}
 	sub sp, #0x58
 	mov r4, sp
@@ -240,7 +240,7 @@ _08297E98: .4byte sLibcImpurePtr
 	thumb_func_end vsprintf
 
 	thumb_func_start __sprint
-__sprint: @ 0x08297E9C
+__sprint:
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r1, [r4, #8]
@@ -261,7 +261,7 @@ _08297EB8:
 	thumb_func_end __sprint
 
 	thumb_func_start __sbprintf
-__sbprintf: @ 0x08297EBC
+__sbprintf:
 	push {r4, r5, lr}
 	ldr r4, _08297F2C
 	add sp, r4
@@ -322,7 +322,7 @@ _08297F2C: .4byte 0xFFFFFBA8
 	thumb_func_end __sbprintf
 
 	thumb_func_start vfprintf
-vfprintf: @ 0x08297F30
+vfprintf:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -335,7 +335,7 @@ vfprintf: @ 0x08297F30
 	thumb_func_end vfprintf
 
 	thumb_func_start _vfprintf_r
-_vfprintf_r: @ 0x08297F44
+_vfprintf_r:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2346,7 +2346,7 @@ _08298E94:
 	thumb_func_end _vfprintf_r
 
 	thumb_func_start cvt
-cvt: @ 0x08298EA4
+cvt:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2478,7 +2478,7 @@ _08298F94: .4byte 0x0
 	thumb_func_end cvt
 
 	thumb_func_start exponent
-exponent: @ 0x08298F98
+exponent:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x134
 	adds r7, r0, #0
@@ -2640,7 +2640,7 @@ _082990B2:
 	thumb_func_end __swsetup
 
 	thumb_func_start quorem
-quorem: @ 0x082990B4
+quorem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4463,7 +4463,7 @@ _08299EFA:
 	thumb_func_end _dtoa_r
 
 	thumb_func_start fflush
-fflush: @ 0x08299F08
+fflush:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	cmp r4, #0
@@ -4545,7 +4545,7 @@ _08299F9A:
 	thumb_func_end fflush
 
 	thumb_func_start std
-std: @ 0x08299F9C
+std:
 	push {r4, lr}
 	movs r4, #0
 	str r4, [r0]
@@ -4574,7 +4574,7 @@ _08299FD0: .4byte __sclose
 	thumb_func_end std
 
 	thumb_func_start __sfmoreglue
-__sfmoreglue: @ 0x08299FD4
+__sfmoreglue:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	movs r1, #0x58
@@ -4602,7 +4602,7 @@ _0829A002:
 	thumb_func_end __sfmoreglue
 
 	thumb_func_start __sfp
-__sfp: @ 0x0829A004
+__sfp:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x38]
@@ -4668,7 +4668,7 @@ _0829A074: .4byte 0x0000FFFF
 	thumb_func_end __sfp
 
 	thumb_func_start _cleanup_r
-_cleanup_r: @ 0x0829A078
+_cleanup_r:
 	push {lr}
 	ldr r1, _0829A084
 	bl _fwalk
@@ -4678,7 +4678,7 @@ _0829A084: .4byte fflush
 	thumb_func_end _cleanup_r
 
 	thumb_func_start _cleanup
-_cleanup: @ 0x0829A088
+_cleanup:
 	push {lr}
 	ldr r0, _0829A094
 	ldr r0, [r0]
@@ -4689,7 +4689,7 @@ _0829A094: .4byte sLibcImpurePtr
 	thumb_func_end _cleanup
 
 	thumb_func_start __sinit
-__sinit: @ 0x0829A098
+__sinit:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _0829A0F4
@@ -4738,7 +4738,7 @@ _0829A0F4: .4byte _cleanup_r
 	thumb_func_end __sinit
 
 	thumb_func_start _free_r
-_free_r: @ 0x0829A0F8
+_free_r:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4978,7 +4978,7 @@ _0829A2AE:
 	thumb_func_end _free_r
 
 	thumb_func_start _malloc_trim_r
-_malloc_trim_r: @ 0x0829A2B8
+_malloc_trim_r:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5070,7 +5070,7 @@ _0829A374: .4byte sMallocCurrentSbrkedMem
 	thumb_func_end _malloc_trim_r
 
 	thumb_func_start __sfvwrite
-__sfvwrite: @ 0x0829A378
+__sfvwrite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5373,7 +5373,7 @@ _0829A596:
 	thumb_func_end __sfvwrite
 
 	thumb_func_start _fwalk
-_fwalk: @ 0x0829A5A4
+_fwalk:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5413,7 +5413,7 @@ _0829A5DC:
 	thumb_func_end _fwalk
 
 	thumb_func_start _setlocale_r
-_setlocale_r: @ 0x0829A5E4
+_setlocale_r:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -5447,7 +5447,7 @@ _0829A61C: .4byte gLibcData_0890F224
 	thumb_func_end _setlocale_r
 
 	thumb_func_start _localeconv_r
-_localeconv_r: @ 0x0829A620
+_localeconv_r:
 	ldr r0, _0829A624
 	bx lr
 	.align 2, 0
@@ -5455,7 +5455,7 @@ _0829A624: .4byte gLibcData_0890F1EC
 	thumb_func_end _localeconv_r
 
 	thumb_func_start setlocale
-setlocale: @ 0x0829A628
+setlocale:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -5469,7 +5469,7 @@ _0829A63C: .4byte sLibcImpurePtr
 	thumb_func_end setlocale
 
 	thumb_func_start localeconv
-localeconv: @ 0x0829A640
+localeconv:
 	push {lr}
 	ldr r0, _0829A64C
 	ldr r0, [r0]
@@ -5480,7 +5480,7 @@ _0829A64C: .4byte sLibcImpurePtr
 	thumb_func_end localeconv
 
 	thumb_func_start __smakebuf
-__smakebuf: @ 0x0829A650
+__smakebuf:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x3c
 	adds r4, r0, #0
@@ -5598,7 +5598,7 @@ _0829A728: .4byte _cleanup_r
 	thumb_func_end __smakebuf
 
 	thumb_func_start malloc_extend_top
-malloc_extend_top: @ 0x0829A72C
+malloc_extend_top:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5775,7 +5775,7 @@ _0829A884: .4byte sMallocMaxTotalMem
 	thumb_func_end malloc_extend_top
 
 	thumb_func_start _malloc_r
-_malloc_r: @ 0x0829A888
+_malloc_r:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6306,7 +6306,7 @@ _0829AC44: .4byte sMallocArena
 	thumb_func_end _malloc_r
 
 	thumb_func_start _mbtowc_r
-_mbtowc_r: @ 0x0829AC48
+_mbtowc_r:
 	sub sp, #4
 	cmp r1, #0
 	bne _0829AC50
@@ -6336,7 +6336,7 @@ _0829AC6E:
 	thumb_func_end _mbtowc_r
 
 	thumb_func_start memchr
-memchr: @ 0x0829AC74
+memchr:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r1, #0
 	adds r1, r0, #0
@@ -6412,7 +6412,7 @@ _0829ACF2:
 	thumb_func_end memchr
 
 	thumb_func_start memmove
-memmove: @ 0x0829ACF4
+memmove:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -6492,19 +6492,19 @@ _0829AD78:
 	thumb_func_end memmove
 
 	thumb_func_start __malloc_lock
-__malloc_lock: @ 0x0829AD7C
+__malloc_lock:
 	bx lr
 	.align 2, 0
 	thumb_func_end __malloc_lock
 
 	thumb_func_start __malloc_unlock
-__malloc_unlock: @ 0x0829AD80
+__malloc_unlock:
 	bx lr
 	.align 2, 0
 	thumb_func_end __malloc_unlock
 
 	thumb_func_start _Balloc
-_Balloc: @ 0x0829AD84
+_Balloc:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -6556,7 +6556,7 @@ _0829ADD8:
 	thumb_func_end _Balloc
 
 	thumb_func_start _Bfree
-_Bfree: @ 0x0829ADDC
+_Bfree:
 	adds r3, r0, #0
 	adds r2, r1, #0
 	cmp r2, #0
@@ -6573,7 +6573,7 @@ _0829ADF2:
 	thumb_func_end _Bfree
 
 	thumb_func_start _multadd
-_multadd: @ 0x0829ADF4
+_multadd:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6653,7 +6653,7 @@ _0829AE88: .4byte 0x0000FFFF
 	thumb_func_end _multadd
 
 	thumb_func_start _s2b
-_s2b: @ 0x0829AE8C
+_s2b:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6726,7 +6726,7 @@ _0829AF06:
 	thumb_func_end _s2b
 
 	thumb_func_start _hi0bits
-_hi0bits: @ 0x0829AF10
+_hi0bits:
 	adds r1, r0, #0
 	movs r2, #0
 	ldr r0, _0829AF60
@@ -6779,7 +6779,7 @@ _0829AF66:
 	thumb_func_end _hi0bits
 
 	thumb_func_start _lo0bits
-_lo0bits: @ 0x0829AF68
+_lo0bits:
 	adds r3, r0, #0
 	ldr r1, [r3]
 	movs r0, #7
@@ -6857,7 +6857,7 @@ _0829AFE8:
 	thumb_func_end _lo0bits
 
 	thumb_func_start _i2b
-_i2b: @ 0x0829AFEC
+_i2b:
 	push {r4, lr}
 	adds r4, r1, #0
 	movs r1, #1
@@ -6870,7 +6870,7 @@ _i2b: @ 0x0829AFEC
 	thumb_func_end _i2b
 
 	thumb_func_start _multiply
-_multiply: @ 0x0829B000
+_multiply:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7068,7 +7068,7 @@ _0829B156:
 	thumb_func_end _multiply
 
 	thumb_func_start _pow5mult
-_pow5mult: @ 0x0829B16C
+_pow5mult:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7147,7 +7147,7 @@ _0829B1FC:
 	thumb_func_end _pow5mult
 
 	thumb_func_start _lshift
-_lshift: @ 0x0829B204
+_lshift:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7236,7 +7236,7 @@ _0829B288:
 	thumb_func_end _lshift
 
 	thumb_func_start __mcmp
-__mcmp: @ 0x0829B2A4
+__mcmp:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	adds r5, r1, #0
@@ -7276,7 +7276,7 @@ _0829B2E0:
 	thumb_func_end __mcmp
 
 	thumb_func_start __mdiff
-__mdiff: @ 0x0829B2E4
+__mdiff:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7405,7 +7405,7 @@ _0829B3C6:
 	thumb_func_end __mdiff
 
 	thumb_func_start _ulp
-_ulp: @ 0x0829B3D4
+_ulp:
 	push {r4, lr}
 	ldr r2, _0829B3E8
 	ands r2, r0
@@ -7451,7 +7451,7 @@ _0829B41A:
 	thumb_func_end _ulp
 
 	thumb_func_start _b2d
-_b2d: @ 0x0829B420
+_b2d:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7556,7 +7556,7 @@ _0829B4D8: .4byte 0x3FF00000
 	thumb_func_end _b2d
 
 	thumb_func_start _d2b
-_d2b: @ 0x0829B4DC
+_d2b:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7677,7 +7677,7 @@ _0829B5C0: .4byte 0xFFFFFBCE
 	thumb_func_end _d2b
 
 	thumb_func_start _ratio
-_ratio: @ 0x0829B5C4
+_ratio:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -7720,7 +7720,7 @@ _0829B604:
 	thumb_func_end _ratio
 
 	thumb_func_start _mprec_log10
-_mprec_log10: @ 0x0829B614
+_mprec_log10:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, _0829B630
@@ -7755,7 +7755,7 @@ _0829B650: .4byte 0x0
 	thumb_func_end _mprec_log10
 
 	thumb_func_start isinf
-isinf: @ 0x0829B654
+isinf:
 	ldr r3, _0829B670
 	ands r3, r0
 	rsbs r2, r1, #0
@@ -7776,7 +7776,7 @@ _0829B674: .4byte 0x7FF00000
 	thumb_func_end isinf
 
 	thumb_func_start isnan
-isnan: @ 0x0829B678
+isnan:
 	ldr r3, _0829B690
 	ands r3, r0
 	rsbs r2, r1, #0
@@ -7794,7 +7794,7 @@ _0829B694: .4byte 0x7FF00000
 	thumb_func_end isnan
 
 	thumb_func_start _sbrk_r
-_sbrk_r: @ 0x0829B698
+_sbrk_r:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -7815,11 +7815,11 @@ _0829B6BA:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
 	.align 2, 0
-_0829B6C0: .4byte 0x0300764C
+_0829B6C0: .4byte sLibcWork6
 	thumb_func_end _sbrk_r
 
 	thumb_func_start __sread
-__sread: @ 0x0829B6C4
+__sread:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -7849,7 +7849,7 @@ _0829B6F4: .4byte 0xFFFFEFFF
 	thumb_func_end __sread
 
 	thumb_func_start __swrite
-__swrite: @ 0x0829B6F8
+__swrite:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -7883,7 +7883,7 @@ _0829B734: .4byte 0xFFFFEFFF
 	thumb_func_end __swrite
 
 	thumb_func_start __sseek
-__sseek: @ 0x0829B738
+__sseek:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -7920,7 +7920,7 @@ _0829B772:
 	thumb_func_end __sseek
 
 	thumb_func_start __sclose
-__sclose: @ 0x0829B778
+__sclose:
 	push {lr}
 	ldr r2, [r0, #0x54]
 	movs r3, #0xe
@@ -7931,7 +7931,7 @@ __sclose: @ 0x0829B778
 	thumb_func_end __sclose
 
 	thumb_func_start strlen
-strlen: @ 0x0829B788
+strlen:
 	push {r4, r5, lr}
 	adds r1, r0, #0
 	adds r5, r1, #0
@@ -7972,13 +7972,13 @@ _0829B7C0:
 	thumb_func_end strlen
 
 	thumb_func_start findslot
-findslot: @ 0x0829B7CC
+findslot:
 	adds r3, r0, #0
 	movs r1, #0
 	ldr r2, _0829B7D4
 	b _0829B7E0
 	.align 2, 0
-_0829B7D4: .4byte 0x03001AB0
+_0829B7D4: .4byte sLibcWork5
 _0829B7D8:
 	adds r2, #8
 	adds r1, #1
@@ -7995,7 +7995,7 @@ _0829B7E6:
 	thumb_func_end findslot
 
 	thumb_func_start remap_handle
-remap_handle: @ 0x0829B7EC
+remap_handle:
 	adds r2, r0, #0
 	ldr r0, _0829B800
 	ldr r1, [r0]
@@ -8008,7 +8008,7 @@ remap_handle: @ 0x0829B7EC
 	b _0829B82E
 	.align 2, 0
 _0829B800: .4byte sLibcImpurePtr
-_0829B804: .4byte 0x03001AA4
+_0829B804: .4byte sLibcWork2
 _0829B808:
 	ldr r0, [r1, #8]
 	movs r3, #0xe
@@ -8018,7 +8018,7 @@ _0829B808:
 	ldr r0, _0829B818
 	b _0829B82E
 	.align 2, 0
-_0829B818: .4byte 0x03001AA8
+_0829B818: .4byte sLibcWork3
 _0829B81C:
 	ldr r0, [r1, #0xc]
 	movs r1, #0xe
@@ -8035,11 +8035,11 @@ _0829B82E:
 _0829B830:
 	bx lr
 	.align 2, 0
-_0829B834: .4byte 0x03001AAC
+_0829B834: .4byte sLibcWork4
 	thumb_func_end remap_handle
 
 	thumb_func_start initialise_monitor_handles
-initialise_monitor_handles: @ 0x0829B838
+initialise_monitor_handles:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r4, _0829B894
@@ -8089,14 +8089,14 @@ _0829B87A:
 	pop {r4, r5, pc}
 	.align 2, 0
 _0829B894: .4byte gLibcData_0890F34C
-_0829B898: .4byte 0x03001AA4
-_0829B89C: .4byte 0x03001AA8
-_0829B8A0: .4byte 0x03001AAC
-_0829B8A4: .4byte 0x03001AB0
+_0829B898: .4byte sLibcWork2
+_0829B89C: .4byte sLibcWork3
+_0829B8A0: .4byte sLibcWork4
+_0829B8A4: .4byte sLibcWork5
 	thumb_func_end initialise_monitor_handles
 
 	thumb_func_start get_errno
-get_errno: @ 0x0829B8A8
+get_errno:
 	push {r4, lr}
 	movs r3, #0x13
 	movs r4, #0
@@ -8110,7 +8110,7 @@ get_errno: @ 0x0829B8A8
 	thumb_func_end get_errno
 
 	thumb_func_start error
-error: @ 0x0829B8BC
+error:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl __errno
@@ -8122,7 +8122,7 @@ error: @ 0x0829B8BC
 	thumb_func_end error
 
 	thumb_func_start wrap
-wrap: @ 0x0829B8D0
+wrap:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #1
@@ -8139,7 +8139,7 @@ _0829B8E6:
 	thumb_func_end wrap
 
 	thumb_func_start _swiread
-_swiread: @ 0x0829B8E8
+_swiread:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -8160,7 +8160,7 @@ _swiread: @ 0x0829B8E8
 	thumb_func_end _swiread
 
 	thumb_func_start _read
-_read: @ 0x0829B90C
+_read:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -8194,11 +8194,11 @@ _0829B94A:
 _0829B94C:
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_0829B950: .4byte 0x03001AB0
+_0829B950: .4byte sLibcWork5
 	thumb_func_end _read
 
 	thumb_func_start _swilseek
-_swilseek: @ 0x0829B954
+_swilseek:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8266,11 +8266,11 @@ _0829B9CC:
 	mov r8, r3
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_0829B9D4: .4byte 0x03001AB0
+_0829B9D4: .4byte sLibcWork5
 	thumb_func_end _swilseek
 
 	thumb_func_start _lseek
-_lseek: @ 0x0829B9D8
+_lseek:
 	push {lr}
 	bl _swilseek
 	bl wrap
@@ -8278,7 +8278,7 @@ _lseek: @ 0x0829B9D8
 	thumb_func_end _lseek
 
 	thumb_func_start _swiwrite
-_swiwrite: @ 0x0829B9E4
+_swiwrite:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -8299,7 +8299,7 @@ _swiwrite: @ 0x0829B9E4
 	thumb_func_end _swiwrite
 
 	thumb_func_start _write
-_write: @ 0x0829BA08
+_write:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -8337,11 +8337,11 @@ _0829BA4C:
 _0829BA4E:
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_0829BA50: .4byte 0x03001AB0
+_0829BA50: .4byte sLibcWork5
 	thumb_func_end _write
 
 	thumb_func_start _swiopen
-_swiopen: @ 0x0829BA54
+_swiopen:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8415,7 +8415,7 @@ _0829BAAC:
 	adds r0, #0x20
 	b _0829BAEA
 	.align 2, 0
-_0829BAE0: .4byte 0x03001AB0
+_0829BAE0: .4byte sLibcWork5
 _0829BAE4:
 	adds r0, r3, #0
 	bl error
@@ -8428,7 +8428,7 @@ _0829BAEA:
 	thumb_func_end _swiopen
 
 	thumb_func_start _open
-_open: @ 0x0829BAF4
+_open:
 	push {r1, r2, r3}
 	push {lr}
 	ldr r1, [sp, #4]
@@ -8440,7 +8440,7 @@ _open: @ 0x0829BAF4
 	thumb_func_end _open
 
 	thumb_func_start _swiclose
-_swiclose: @ 0x0829BB08
+_swiclose:
 	push {lr}
 	sub sp, #4
 	bl remap_handle
@@ -8465,11 +8465,11 @@ _0829BB28:
 	add sp, #4
 	pop {pc}
 	.align 2, 0
-_0829BB38: .4byte 0x03001AB0
+_0829BB38: .4byte sLibcWork5
 	thumb_func_end _swiclose
 
 	thumb_func_start _close
-_close: @ 0x0829BB3C
+_close:
 	push {lr}
 	bl _swiclose
 	bl wrap
@@ -8477,7 +8477,7 @@ _close: @ 0x0829BB3C
 	thumb_func_end _close
 
 	thumb_func_start _exit
-_exit: @ 0x0829BB48
+_exit:
 	mov ip, r3
 	mov r3, r8
 	push {r3}
@@ -8496,7 +8496,7 @@ _0829BB64: .4byte 0x20026
 	thumb_func_end _exit
 
 	thumb_func_start _kill
-_kill: @ 0x0829BB68
+_kill:
 	mov ip, r3
 	mov r3, r8
 	push {r3}
@@ -8515,13 +8515,13 @@ _0829BB84: .4byte 0x20026
 	thumb_func_end _kill
 
 	thumb_func_start _getpid
-_getpid: @ 0x0829BB88
+_getpid:
 	movs r0, #1
 	bx lr
 	thumb_func_end _getpid
 
 	thumb_func_start _sbrk
-_sbrk: @ 0x0829BB8C
+_sbrk:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r4, _0829BBBC
@@ -8547,13 +8547,13 @@ _0829BBB2:
 	adds r0, r5, #0
 	pop {r4, r5, r6, pc}
 	.align 2, 0
-_0829BBBC: .4byte 0x03001AA0
+_0829BBBC: .4byte sLibcWork1
 _0829BBC0: .4byte gLibcData_088BA568
 _0829BBC4: .4byte gLibcData_0890F350
 	thumb_func_end _sbrk
 
 	thumb_func_start _fstat
-_fstat: @ 0x0829BBC8
+_fstat:
 	movs r0, #0x80
 	lsls r0, r0, #6
 	str r0, [r1, #4]
@@ -8563,7 +8563,7 @@ _fstat: @ 0x0829BBC8
 	thumb_func_end _fstat
 
 	thumb_func_start _unlink
-_unlink: @ 0x0829BBD4
+_unlink:
 	movs r0, #1
 	rsbs r0, r0, #0
 	bx lr
@@ -8571,13 +8571,13 @@ _unlink: @ 0x0829BBD4
 	thumb_func_end _unlink
 
 	thumb_func_start _raise
-_raise: @ 0x0829BBDC
+_raise:
 	bx lr
 	.align 2, 0
 	thumb_func_end _raise
 
 	thumb_func_start _gettimeofday
-_gettimeofday: @ 0x0829BBE0
+_gettimeofday:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -8605,7 +8605,7 @@ _0829BC08:
 	thumb_func_end _gettimeofday
 
 	thumb_func_start _times
-_times: @ 0x0829BC0C
+_times:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	movs r4, #0x10
@@ -8628,7 +8628,7 @@ _0829BC2A:
 	thumb_func_end _times
 
 	thumb_func_start _write_r
-_write_r: @ 0x0829BC30
+_write_r:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -8651,11 +8651,11 @@ _0829BC56:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
 	.align 2, 0
-_0829BC5C: .4byte 0x0300764C
+_0829BC5C: .4byte sLibcWork6
 	thumb_func_end _write_r
 
 	thumb_func_start _calloc_r
-_calloc_r: @ 0x0829BC60
+_calloc_r:
 	push {r4, lr}
 	muls r1, r2, r1
 	bl _malloc_r
@@ -8706,7 +8706,7 @@ _0829BCB6:
 	thumb_func_end _calloc_r
 
 	thumb_func_start _close_r
-_close_r: @ 0x0829BCB8
+_close_r:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -8727,11 +8727,11 @@ _0829BCDA:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
 	.align 2, 0
-_0829BCE0: .4byte 0x0300764C
+_0829BCE0: .4byte sLibcWork6
 	thumb_func_end _close_r
 
 	thumb_func_start __errno
-__errno: @ 0x0829BCE4
+__errno:
 	ldr r0, _0829BCEC
 	ldr r0, [r0]
 	bx lr
@@ -8740,7 +8740,7 @@ _0829BCEC: .4byte sLibcImpurePtr
 	thumb_func_end __errno
 
 	thumb_func_start _fstat_r
-_fstat_r: @ 0x0829BCF0
+_fstat_r:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -8762,11 +8762,11 @@ _0829BD14:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
 	.align 2, 0
-_0829BD18: .4byte 0x0300764C
+_0829BD18: .4byte sLibcWork6
 	thumb_func_end _fstat_r
 
 	thumb_func_start abort
-abort: @ 0x0829BD1C
+abort:
 	mov ip, r3
 	mov r3, r8
 	push {r3}
@@ -8785,19 +8785,19 @@ _0829BD38: .4byte 0x20022
 	thumb_func_end abort
 
 	thumb_func_start isatty
-isatty: @ 0x0829BD3C
+isatty:
 	movs r0, #1
 	bx lr
 	thumb_func_end isatty
 
 	thumb_func_start alarm
-alarm: @ 0x0829BD40
+alarm:
 	bx lr
 	.align 2, 0
 	thumb_func_end alarm
 
 	thumb_func_start _lseek_r
-_lseek_r: @ 0x0829BD44
+_lseek_r:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -8820,11 +8820,11 @@ _0829BD6A:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
 	.align 2, 0
-_0829BD70: .4byte 0x0300764C
+_0829BD70: .4byte sLibcWork6
 	thumb_func_end _lseek_r
 
 	thumb_func_start _read_r
-_read_r: @ 0x0829BD74
+_read_r:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -8847,4 +8847,4 @@ _0829BD9A:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
 	.align 2, 0
-_0829BDA0: .4byte 0x0300764C
+_0829BDA0: .4byte sLibcWork6

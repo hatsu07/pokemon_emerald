@@ -4,13 +4,13 @@
 .syntax unified
 
 	thumb_func_start WallyCmdEnd
-WallyCmdEnd: @ 0x081681BC
+WallyCmdEnd:
 	bx lr
 	.align 2, 0
 	thumb_func_end WallyCmdEnd
 
 	thumb_func_start SetControllerToWally
-SetControllerToWally: @ 0x081681C0
+SetControllerToWally:
 	ldr r1, _081681EC
 	ldr r0, _081681F0
 	ldrb r0, [r0]
@@ -34,14 +34,14 @@ SetControllerToWally: @ 0x081681C0
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_081681EC: .4byte 0x03005AC0
+_081681EC: .4byte sRuntimeWork6
 _081681F0: .4byte gActiveBattler
 _081681F4: .4byte WallyBufferRunCommand
 _081681F8: .4byte gBattleStruct
 	thumb_func_end SetControllerToWally
 
 	thumb_func_start WallyBufferRunCommand
-WallyBufferRunCommand: @ 0x081681FC
+WallyBufferRunCommand:
 	push {lr}
 	ldr r2, _08168230
 	ldr r1, _08168234
@@ -81,7 +81,7 @@ _08168248:
 	thumb_func_end WallyBufferRunCommand
 
 	thumb_func_start WallyHandleActions
-WallyHandleActions: @ 0x0816824C
+WallyHandleActions:
 	push {r4, r5, lr}
 	ldr r1, _08168268
 	ldr r0, [r1]
@@ -255,7 +255,7 @@ _081683A8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CompleteOnChosenItem
 
 	thumb_func_start WallyHandleChosenMonReturnValue
-WallyHandleChosenMonReturnValue: @ 0x081683AC
+WallyHandleChosenMonReturnValue:
 	push {lr}
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -270,7 +270,7 @@ _081683BE:
 	thumb_func_end WallyHandleChosenMonReturnValue
 
 	thumb_func_start CompleteOnFinishedAnimation
-CompleteOnFinishedAnimation: @ 0x081683C4
+CompleteOnFinishedAnimation:
 	push {lr}
 	ldr r0, _081683D8
 	ldrb r0, [r0]
@@ -285,7 +285,7 @@ _081683D8: .4byte gDoingBattleAnim
 	thumb_func_end CompleteOnFinishedAnimation
 
 	thumb_func_start OpenBagAfterPaletteFade
-OpenBagAfterPaletteFade: @ 0x081683DC
+OpenBagAfterPaletteFade:
 	push {lr}
 	ldr r0, _08168408
 	ldrb r1, [r0, #7]
@@ -308,7 +308,7 @@ _08168404:
 	bx r0
 	.align 2, 0
 _08168408: .4byte gPaletteFade
-_0816840C: .4byte 0x03005AC0
+_0816840C: .4byte sRuntimeWork6
 _08168410: .4byte gActiveBattler
 _08168414: .4byte WallyHandleCmd39
 	thumb_func_end OpenBagAfterPaletteFade
@@ -549,12 +549,12 @@ _081685F4: .4byte gActiveBattler
 _081685F8: .4byte gBattlerPartyIndexes
 _081685FC: .4byte gPlayerParty
 _08168600: .4byte gSprites
-_08168604: .4byte 0x03005ADC
+_08168604: .4byte sRuntimeWork10
 _08168608: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0816860C: .4byte gBattlerSpriteIds
 _08168610: .4byte gBattleTypeFlags
-_08168614: .4byte 0x03005AD0
-_08168618: .4byte 0x03005AC0
+_08168614: .4byte sRuntimeWork7
+_08168618: .4byte sRuntimeWork6
 _0816861C: .4byte WallyIntro_WaitForShinyAnimAndHealthbox
 	thumb_func_end WallyIntro_TryShinyAnimShowHealthbox
 
@@ -682,7 +682,7 @@ _0816870C:
 	bx r0
 	.align 2, 0
 _08168718: .4byte gSprites
-_0816871C: .4byte 0x03005AD0
+_0816871C: .4byte sRuntimeWork7
 _08168720: .4byte gActiveBattler
 _08168724: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08168728: .4byte gBattleSpritesDataPtr
@@ -693,7 +693,7 @@ _08168738: .4byte gPlayerParty
 	thumb_func_end WallyIntro_WaitForShinyAnimAndHealthbox
 
 	thumb_func_start WallyCompleteOnHealthbarDone
-WallyCompleteOnHealthbarDone: @ 0x0816873C
+WallyCompleteOnHealthbarDone:
 	push {r4, r5, r6, lr}
 	ldr r5, _0816877C
 	ldrb r0, [r5]
@@ -724,7 +724,7 @@ WallyCompleteOnHealthbarDone: @ 0x0816873C
 	b _0816879E
 	.align 2, 0
 _0816877C: .4byte gActiveBattler
-_08168780: .4byte 0x03005AD0
+_08168780: .4byte sRuntimeWork7
 _08168784:
 	ldr r2, _081687A4
 	ldrb r1, [r5]
@@ -747,7 +747,7 @@ _081687A8: .4byte gPlayerParty
 	thumb_func_end WallyCompleteOnHealthbarDone
 
 	thumb_func_start WallyHandleGetRawMonData
-WallyHandleGetRawMonData: @ 0x081687AC
+WallyHandleGetRawMonData:
 	push {r4, lr}
 	ldr r1, _081687E8
 	ldr r0, _081687EC
@@ -859,7 +859,7 @@ _08168884: .4byte gBattleSpritesDataPtr
 _08168888: .4byte gActiveBattler
 _0816888C: .4byte gBattlerSpriteIds
 _08168890: .4byte gSprites
-_08168894: .4byte 0x03005AD0
+_08168894: .4byte sRuntimeWork7
 	thumb_func_end WallyFreeMonSpriteAfterSwitchOutAnim
 
 	thumb_func_start WallyHandleOneReturnValue
@@ -892,7 +892,7 @@ _081688CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end WallyHandleOneReturnValue
 
 	thumb_func_start WallyCompleteOnFinishedBattleAnimation
-WallyCompleteOnFinishedBattleAnimation: @ 0x081688D0
+WallyCompleteOnFinishedBattleAnimation:
 	push {lr}
 	ldr r0, _081688F8
 	ldr r2, [r0]
@@ -949,7 +949,7 @@ WallyBufferExecCompleted:
 	strb r1, [r0]
 	b _08168966
 	.align 2, 0
-_08168940: .4byte 0x03005AC0
+_08168940: .4byte sRuntimeWork6
 _08168944: .4byte gActiveBattler
 _08168948: .4byte WallyBufferRunCommand
 _0816894C: .4byte gBattleTypeFlags
@@ -1001,7 +1001,7 @@ _081689A4: .4byte gActiveBattler
 	thumb_func_end WallyCompleteOnFinishedStatusAnimation
 
 	thumb_func_start WallyHandleGetMonData
-WallyHandleGetMonData: @ 0x081689A8
+WallyHandleGetMonData:
 	push {r4, r5, r6, lr}
 	sub sp, #0x100
 	movs r6, #0
@@ -1060,7 +1060,7 @@ _08168A02:
 	thumb_func_end WallyHandleGetMonData
 
 	thumb_func_start CopyWallyMonData
-CopyWallyMonData: @ 0x08168A1C
+CopyWallyMonData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1993,7 +1993,7 @@ _081691C4: .4byte gPlayerParty
 	thumb_func_end CopyWallyMonData
 
 	thumb_func_start BattleControllerWally_WallyHandleGetRawMonData
-BattleControllerWally_WallyHandleGetRawMonData: @ 0x081691C8
+BattleControllerWally_WallyHandleGetRawMonData:
 	push {lr}
 	bl PlayerHandleGetRawMonData
 	pop {r0}
@@ -2002,7 +2002,7 @@ BattleControllerWally_WallyHandleGetRawMonData: @ 0x081691C8
 	thumb_func_end BattleControllerWally_WallyHandleGetRawMonData
 
 	thumb_func_start WallyHandleSetMonData
-WallyHandleSetMonData: @ 0x081691D4
+WallyHandleSetMonData:
 	push {r4, r5, lr}
 	ldr r1, _081691F8
 	ldr r0, _081691FC
@@ -2048,7 +2048,7 @@ _08169222:
 	thumb_func_end WallyHandleSetMonData
 
 	thumb_func_start SetWallyMonData
-SetWallyMonData: @ 0x0816922C
+SetWallyMonData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3184,7 +3184,7 @@ _08169C24: .4byte gBattlerPartyIndexes
 	thumb_func_end SetWallyMonData
 
 	thumb_func_start WallyHandleSetRawMonData
-WallyHandleSetRawMonData: @ 0x08169C28
+WallyHandleSetRawMonData:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -3193,7 +3193,7 @@ WallyHandleSetRawMonData: @ 0x08169C28
 	thumb_func_end WallyHandleSetRawMonData
 
 	thumb_func_start WallyHandleLoadMonSprite
-WallyHandleLoadMonSprite: @ 0x08169C34
+WallyHandleLoadMonSprite:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -3202,7 +3202,7 @@ WallyHandleLoadMonSprite: @ 0x08169C34
 	thumb_func_end WallyHandleLoadMonSprite
 
 	thumb_func_start WallyHandleSwitchInAnim
-WallyHandleSwitchInAnim: @ 0x08169C40
+WallyHandleSwitchInAnim:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -3211,7 +3211,7 @@ WallyHandleSwitchInAnim: @ 0x08169C40
 	thumb_func_end WallyHandleSwitchInAnim
 
 	thumb_func_start WallyHandleReturnMonToBall
-WallyHandleReturnMonToBall: @ 0x08169C4C
+WallyHandleReturnMonToBall:
 	push {r4, r5, r6, lr}
 	ldr r0, _08169C78
 	ldr r6, _08169C7C
@@ -3236,7 +3236,7 @@ WallyHandleReturnMonToBall: @ 0x08169C4C
 	.align 2, 0
 _08169C78: .4byte gBattleBufferA
 _08169C7C: .4byte gActiveBattler
-_08169C80: .4byte 0x03005AC0
+_08169C80: .4byte sRuntimeWork6
 _08169C84: .4byte WallyFreeMonSpriteAfterSwitchOutAnim
 _08169C88:
 	ldr r5, _08169CC4
@@ -3269,11 +3269,11 @@ _08169CBE:
 	.align 2, 0
 _08169CC4: .4byte gBattlerSpriteIds
 _08169CC8: .4byte gSprites
-_08169CCC: .4byte 0x03005AD0
+_08169CCC: .4byte sRuntimeWork7
 	thumb_func_end WallyHandleReturnMonToBall
 
 	thumb_func_start WallyHandleDrawTrainerPic
-WallyHandleDrawTrainerPic: @ 0x08169CD0
+WallyHandleDrawTrainerPic:
 	push {r4, r5, r6, lr}
 	ldr r4, _08169D78
 	ldrb r1, [r4]
@@ -3362,12 +3362,12 @@ _08169D84: .4byte gBattlerSpriteIds
 _08169D88: .4byte gSprites
 _08169D8C: .4byte 0x0000FFFE
 _08169D90: .4byte SpriteCB_TrainerSlideIn
-_08169D94: .4byte 0x03005AC0
+_08169D94: .4byte sRuntimeWork6
 _08169D98: .4byte CompleteOnChosenItem
 	thumb_func_end WallyHandleDrawTrainerPic
 
 	thumb_func_start WallyHandleTrainerSlide
-WallyHandleTrainerSlide: @ 0x08169D9C
+WallyHandleTrainerSlide:
 	push {r4, r5, r6, lr}
 	ldr r4, _08169E44
 	ldrb r1, [r4]
@@ -3456,12 +3456,12 @@ _08169E50: .4byte gBattlerSpriteIds
 _08169E54: .4byte gSprites
 _08169E58: .4byte 0x0000FFA0
 _08169E5C: .4byte SpriteCB_TrainerSlideIn
-_08169E60: .4byte 0x03005AC0
+_08169E60: .4byte sRuntimeWork6
 _08169E64: .4byte WallyHandleOneReturnValue
 	thumb_func_end WallyHandleTrainerSlide
 
 	thumb_func_start WallyHandleTrainerSlideBack
-WallyHandleTrainerSlideBack: @ 0x08169E68
+WallyHandleTrainerSlideBack:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -3470,7 +3470,7 @@ WallyHandleTrainerSlideBack: @ 0x08169E68
 	thumb_func_end WallyHandleTrainerSlideBack
 
 	thumb_func_start WallyHandleFaintAnimation
-WallyHandleFaintAnimation: @ 0x08169E74
+WallyHandleFaintAnimation:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -3479,7 +3479,7 @@ WallyHandleFaintAnimation: @ 0x08169E74
 	thumb_func_end WallyHandleFaintAnimation
 
 	thumb_func_start WallyHandlePaletteFade
-WallyHandlePaletteFade: @ 0x08169E80
+WallyHandlePaletteFade:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -3488,7 +3488,7 @@ WallyHandlePaletteFade: @ 0x08169E80
 	thumb_func_end WallyHandlePaletteFade
 
 	thumb_func_start WallyHandleSuccessBallThrowAnim
-WallyHandleSuccessBallThrowAnim: @ 0x08169E8C
+WallyHandleSuccessBallThrowAnim:
 	push {r4, r5, lr}
 	ldr r0, _08169ECC
 	ldr r0, [r0]
@@ -3522,12 +3522,12 @@ WallyHandleSuccessBallThrowAnim: @ 0x08169E8C
 _08169ECC: .4byte gBattleSpritesDataPtr
 _08169ED0: .4byte gDoingBattleAnim
 _08169ED4: .4byte gActiveBattler
-_08169ED8: .4byte 0x03005AC0
+_08169ED8: .4byte sRuntimeWork6
 _08169EDC: .4byte CompleteOnFinishedAnimation
 	thumb_func_end WallyHandleSuccessBallThrowAnim
 
 	thumb_func_start WallyHandleBallThrowAnim
-WallyHandleBallThrowAnim: @ 0x08169EE0
+WallyHandleBallThrowAnim:
 	push {r4, r5, lr}
 	ldr r1, _08169F28
 	ldr r5, _08169F2C
@@ -3567,12 +3567,12 @@ _08169F28: .4byte gBattleBufferA
 _08169F2C: .4byte gActiveBattler
 _08169F30: .4byte gBattleSpritesDataPtr
 _08169F34: .4byte gDoingBattleAnim
-_08169F38: .4byte 0x03005AC0
+_08169F38: .4byte sRuntimeWork6
 _08169F3C: .4byte CompleteOnFinishedAnimation
 	thumb_func_end WallyHandleBallThrowAnim
 
 	thumb_func_start WallyHandlePause
-WallyHandlePause: @ 0x08169F40
+WallyHandlePause:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -3581,7 +3581,7 @@ WallyHandlePause: @ 0x08169F40
 	thumb_func_end WallyHandlePause
 
 	thumb_func_start WallyHandleMoveAnimation
-WallyHandleMoveAnimation: @ 0x08169F4C
+WallyHandleMoveAnimation:
 	push {r4, r5, r6, lr}
 	ldr r0, _0816A020
 	mov ip, r0
@@ -3718,12 +3718,12 @@ _0816A062:
 	bx r0
 	.align 2, 0
 _0816A068: .4byte gBattleSpritesDataPtr
-_0816A06C: .4byte 0x03005AC0
+_0816A06C: .4byte sRuntimeWork6
 _0816A070: .4byte WallyDoMoveAnimation
 	thumb_func_end WallyHandleMoveAnimation
 
 	thumb_func_start WallyDoMoveAnimation
-WallyDoMoveAnimation: @ 0x0816A074
+WallyDoMoveAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3888,7 +3888,7 @@ _0816A1B4:
 	thumb_func_end WallyDoMoveAnimation
 
 	thumb_func_start WallyHandlePrintString
-WallyHandlePrintString: @ 0x0816A1C0
+WallyHandlePrintString:
 	push {r4, lr}
 	ldr r0, _0816A1F8
 	movs r1, #0
@@ -3920,12 +3920,12 @@ _0816A1FC: .4byte gBattle_BG0_Y
 _0816A200: .4byte gActiveBattler
 _0816A204: .4byte gBattleBufferA + 2
 _0816A208: .4byte gDisplayedStringBattle
-_0816A20C: .4byte 0x03005AC0
+_0816A20C: .4byte sRuntimeWork6
 _0816A210: .4byte WallyHandleChosenMonReturnValue
 	thumb_func_end WallyHandlePrintString
 
 	thumb_func_start WallyHandlePrintSelectionString
-WallyHandlePrintSelectionString: @ 0x0816A214
+WallyHandlePrintSelectionString:
 	push {lr}
 	ldr r0, _0816A22C
 	ldrb r0, [r0]
@@ -3945,7 +3945,7 @@ _0816A234:
 	thumb_func_end WallyHandlePrintSelectionString
 
 	thumb_func_start HandleChooseActionAfterDma3
-HandleChooseActionAfterDma3: @ 0x0816A238
+HandleChooseActionAfterDma3:
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -3970,13 +3970,13 @@ _0816A25E:
 	.align 2, 0
 _0816A264: .4byte gBattle_BG0_X
 _0816A268: .4byte gBattle_BG0_Y
-_0816A26C: .4byte 0x03005AC0
+_0816A26C: .4byte sRuntimeWork6
 _0816A270: .4byte gActiveBattler
 _0816A274: .4byte WallyHandleActions
 	thumb_func_end HandleChooseActionAfterDma3
 
 	thumb_func_start WallyHandleChooseAction
-WallyHandleChooseAction: @ 0x0816A278
+WallyHandleChooseAction:
 	push {r4, lr}
 	ldr r1, _0816A2C4
 	ldr r0, _0816A2C8
@@ -4012,7 +4012,7 @@ _0816A292:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816A2C4: .4byte 0x03005AC0
+_0816A2C4: .4byte sRuntimeWork6
 _0816A2C8: .4byte gActiveBattler
 _0816A2CC: .4byte HandleChooseActionAfterDma3
 _0816A2D0: .4byte gText_BattleMenu
@@ -4022,7 +4022,7 @@ _0816A2DC: .4byte gDisplayedStringBattle
 	thumb_func_end WallyHandleChooseAction
 
 	thumb_func_start WallyHandleUnknownYesNoBox
-WallyHandleUnknownYesNoBox: @ 0x0816A2E0
+WallyHandleUnknownYesNoBox:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4031,7 +4031,7 @@ WallyHandleUnknownYesNoBox: @ 0x0816A2E0
 	thumb_func_end WallyHandleUnknownYesNoBox
 
 	thumb_func_start WallyHandleChooseMove
-WallyHandleChooseMove: @ 0x0816A2EC
+WallyHandleChooseMove:
 	push {r4, lr}
 	ldr r4, _0816A308
 	ldr r1, [r4]
@@ -4109,7 +4109,7 @@ _0816A37C:
 	thumb_func_end WallyHandleChooseMove
 
 	thumb_func_start WallyHandleChooseItem
-WallyHandleChooseItem: @ 0x0816A384
+WallyHandleChooseItem:
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -4133,14 +4133,14 @@ WallyHandleChooseItem: @ 0x0816A384
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816A3B4: .4byte 0x03005AC0
+_0816A3B4: .4byte sRuntimeWork6
 _0816A3B8: .4byte gActiveBattler
 _0816A3BC: .4byte OpenBagAfterPaletteFade
 _0816A3C0: .4byte gBattlerInMenuId
 	thumb_func_end WallyHandleChooseItem
 
 	thumb_func_start WallyHandleChoosePokemon
-WallyHandleChoosePokemon: @ 0x0816A3C4
+WallyHandleChoosePokemon:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4149,7 +4149,7 @@ WallyHandleChoosePokemon: @ 0x0816A3C4
 	thumb_func_end WallyHandleChoosePokemon
 
 	thumb_func_start WallyHandleCmd23
-WallyHandleCmd23: @ 0x0816A3D0
+WallyHandleCmd23:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4158,7 +4158,7 @@ WallyHandleCmd23: @ 0x0816A3D0
 	thumb_func_end WallyHandleCmd23
 
 	thumb_func_start WallyHandleHealthBarUpdate
-WallyHandleHealthBarUpdate: @ 0x0816A3DC
+WallyHandleHealthBarUpdate:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4220,7 +4220,7 @@ _0816A458: .4byte gActiveBattler
 _0816A45C: .4byte 0x00007FFF
 _0816A460: .4byte gBattlerPartyIndexes
 _0816A464: .4byte gPlayerParty
-_0816A468: .4byte 0x03005AD0
+_0816A468: .4byte sRuntimeWork7
 _0816A46C:
 	ldr r1, _0816A4C4
 	lsls r0, r4, #1
@@ -4266,14 +4266,14 @@ _0816A4A6:
 	.align 2, 0
 _0816A4C4: .4byte gBattlerPartyIndexes
 _0816A4C8: .4byte gPlayerParty
-_0816A4CC: .4byte 0x03005AD0
-_0816A4D0: .4byte 0x03005AC0
+_0816A4CC: .4byte sRuntimeWork7
+_0816A4D0: .4byte sRuntimeWork6
 _0816A4D4: .4byte gActiveBattler
 _0816A4D8: .4byte WallyCompleteOnHealthbarDone
 	thumb_func_end WallyHandleHealthBarUpdate
 
 	thumb_func_start WallyHandleExpUpdate
-WallyHandleExpUpdate: @ 0x0816A4DC
+WallyHandleExpUpdate:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4282,7 +4282,7 @@ WallyHandleExpUpdate: @ 0x0816A4DC
 	thumb_func_end WallyHandleExpUpdate
 
 	thumb_func_start WallyHandleStatusIconUpdate
-WallyHandleStatusIconUpdate: @ 0x0816A4E8
+WallyHandleStatusIconUpdate:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4291,7 +4291,7 @@ WallyHandleStatusIconUpdate: @ 0x0816A4E8
 	thumb_func_end WallyHandleStatusIconUpdate
 
 	thumb_func_start WallyHandleStatusAnimation
-WallyHandleStatusAnimation: @ 0x0816A4F4
+WallyHandleStatusAnimation:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4300,7 +4300,7 @@ WallyHandleStatusAnimation: @ 0x0816A4F4
 	thumb_func_end WallyHandleStatusAnimation
 
 	thumb_func_start WallyHandleStatusXor
-WallyHandleStatusXor: @ 0x0816A500
+WallyHandleStatusXor:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4309,7 +4309,7 @@ WallyHandleStatusXor: @ 0x0816A500
 	thumb_func_end WallyHandleStatusXor
 
 	thumb_func_start WallyHandleDataTransfer
-WallyHandleDataTransfer: @ 0x0816A50C
+WallyHandleDataTransfer:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4318,7 +4318,7 @@ WallyHandleDataTransfer: @ 0x0816A50C
 	thumb_func_end WallyHandleDataTransfer
 
 	thumb_func_start WallyHandleDMA3Transfer
-WallyHandleDMA3Transfer: @ 0x0816A518
+WallyHandleDMA3Transfer:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4327,7 +4327,7 @@ WallyHandleDMA3Transfer: @ 0x0816A518
 	thumb_func_end WallyHandleDMA3Transfer
 
 	thumb_func_start WallyHandlePlayBGM
-WallyHandlePlayBGM: @ 0x0816A524
+WallyHandlePlayBGM:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4336,7 +4336,7 @@ WallyHandlePlayBGM: @ 0x0816A524
 	thumb_func_end WallyHandlePlayBGM
 
 	thumb_func_start WallyHandleCmd32
-WallyHandleCmd32: @ 0x0816A530
+WallyHandleCmd32:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4345,7 +4345,7 @@ WallyHandleCmd32: @ 0x0816A530
 	thumb_func_end WallyHandleCmd32
 
 	thumb_func_start WallyHandleTwoReturnValues
-WallyHandleTwoReturnValues: @ 0x0816A53C
+WallyHandleTwoReturnValues:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4354,7 +4354,7 @@ WallyHandleTwoReturnValues: @ 0x0816A53C
 	thumb_func_end WallyHandleTwoReturnValues
 
 	thumb_func_start BattleControllerWally_WallyHandleChosenMonReturnValue
-BattleControllerWally_WallyHandleChosenMonReturnValue: @ 0x0816A548
+BattleControllerWally_WallyHandleChosenMonReturnValue:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4363,7 +4363,7 @@ BattleControllerWally_WallyHandleChosenMonReturnValue: @ 0x0816A548
 	thumb_func_end BattleControllerWally_WallyHandleChosenMonReturnValue
 
 	thumb_func_start WallyHandleClearUnkVar
-WallyHandleClearUnkVar: @ 0x0816A554
+WallyHandleClearUnkVar:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4372,7 +4372,7 @@ WallyHandleClearUnkVar: @ 0x0816A554
 	thumb_func_end WallyHandleClearUnkVar
 
 	thumb_func_start WallyHandleOneReturnValue_Duplicate
-WallyHandleOneReturnValue_Duplicate: @ 0x0816A560
+WallyHandleOneReturnValue_Duplicate:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4381,7 +4381,7 @@ WallyHandleOneReturnValue_Duplicate: @ 0x0816A560
 	thumb_func_end WallyHandleOneReturnValue_Duplicate
 
 	thumb_func_start WallyHandleCmd37
-WallyHandleCmd37: @ 0x0816A56C
+WallyHandleCmd37:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4390,7 +4390,7 @@ WallyHandleCmd37: @ 0x0816A56C
 	thumb_func_end WallyHandleCmd37
 
 	thumb_func_start WallyHandleCmd38
-WallyHandleCmd38: @ 0x0816A578
+WallyHandleCmd38:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4399,7 +4399,7 @@ WallyHandleCmd38: @ 0x0816A578
 	thumb_func_end WallyHandleCmd38
 
 	thumb_func_start WallyHandleClearUnkFlag
-WallyHandleClearUnkFlag: @ 0x0816A584
+WallyHandleClearUnkFlag:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4408,7 +4408,7 @@ WallyHandleClearUnkFlag: @ 0x0816A584
 	thumb_func_end WallyHandleClearUnkFlag
 
 	thumb_func_start WallyHandleCmd40
-WallyHandleCmd40: @ 0x0816A590
+WallyHandleCmd40:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4417,7 +4417,7 @@ WallyHandleCmd40: @ 0x0816A590
 	thumb_func_end WallyHandleCmd40
 
 	thumb_func_start WallyHandleHitAnimation
-WallyHandleHitAnimation: @ 0x0816A59C
+WallyHandleHitAnimation:
 	push {r4, lr}
 	ldr r3, _0816A5C4
 	ldr r2, _0816A5C8
@@ -4467,12 +4467,12 @@ _0816A5FA:
 	bx r0
 	.align 2, 0
 _0816A600: .4byte gDoingBattleAnim
-_0816A604: .4byte 0x03005AC0
+_0816A604: .4byte sRuntimeWork6
 _0816A608: .4byte WallyHandleGetRawMonData
 	thumb_func_end WallyHandleHitAnimation
 
 	thumb_func_start WallyHandleCmd42
-WallyHandleCmd42: @ 0x0816A60C
+WallyHandleCmd42:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -4481,7 +4481,7 @@ WallyHandleCmd42: @ 0x0816A60C
 	thumb_func_end WallyHandleCmd42
 
 	thumb_func_start WallyHandlePlaySE
-WallyHandlePlaySE: @ 0x0816A618
+WallyHandlePlaySE:
 	push {lr}
 	ldr r2, _0816A640
 	ldr r0, _0816A644
@@ -4505,7 +4505,7 @@ _0816A644: .4byte gActiveBattler
 	thumb_func_end WallyHandlePlaySE
 
 	thumb_func_start WallyHandlePlayFanfareOrBGM
-WallyHandlePlayFanfareOrBGM: @ 0x0816A648
+WallyHandlePlayFanfareOrBGM:
 	push {r4, r5, lr}
 	ldr r4, _0816A67C
 	ldr r5, _0816A680
@@ -4551,7 +4551,7 @@ _0816A698:
 	thumb_func_end WallyHandlePlayFanfareOrBGM
 
 	thumb_func_start WallyHandleFaintingCry
-WallyHandleFaintingCry: @ 0x0816A6A4
+WallyHandleFaintingCry:
 	push {lr}
 	ldr r1, _0816A6D4
 	ldr r0, _0816A6D8
@@ -4579,7 +4579,7 @@ _0816A6DC: .4byte gPlayerParty
 	thumb_func_end WallyHandleFaintingCry
 
 	thumb_func_start WallyHandleIntroSlide
-WallyHandleIntroSlide: @ 0x0816A6E0
+WallyHandleIntroSlide:
 	push {lr}
 	ldr r1, _0816A708
 	ldr r0, _0816A70C
@@ -4604,7 +4604,7 @@ _0816A710: .4byte gIntroSlideFlags
 	thumb_func_end WallyHandleIntroSlide
 
 	thumb_func_start WallyHandleIntroTrainerBallThrow
-WallyHandleIntroTrainerBallThrow: @ 0x0816A714
+WallyHandleIntroTrainerBallThrow:
 	push {r4, r5, r6, r7, lr}
 	ldr r6, _0816A84C
 	ldr r7, _0816A850
@@ -4765,16 +4765,16 @@ _0816A860: .4byte SpriteCB_FreePlayerSpriteLoadMonSprite
 _0816A864: .4byte 0x0000D6F8
 _0816A868: .4byte gTrainerBackPicPaletteTable
 _0816A86C: .4byte WallyTask_StartSendOutAnim
-_0816A870: .4byte 0x03005B60
+_0816A870: .4byte gTasks
 _0816A874: .4byte gBattleSpritesDataPtr
 _0816A878: .4byte gBattlerStatusSummaryTaskId
 _0816A87C: .4byte Task_HidePartyStatusSummary
-_0816A880: .4byte 0x03005AC0
+_0816A880: .4byte sRuntimeWork6
 _0816A884: .4byte nullsub_21
 	thumb_func_end WallyHandleIntroTrainerBallThrow
 
 	thumb_func_start WallyStartSendOutAnim
-WallyStartSendOutAnim: @ 0x0816A888
+WallyStartSendOutAnim:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -4942,7 +4942,7 @@ _0816A9E4: .4byte gBattlerPartyIndexes
 _0816A9E8: .4byte gBattleBufferA
 _0816A9EC: .4byte gPlayerParty
 _0816A9F0: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
-_0816A9F4: .4byte 0x03005ADC
+_0816A9F4: .4byte sRuntimeWork10
 _0816A9F8: .4byte gMultiuseSpriteTemplate
 _0816A9FC: .4byte gBattlerSpriteIds
 _0816AA00: .4byte gSprites
@@ -4951,7 +4951,7 @@ _0816AA08: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end WallyStartSendOutAnim
 
 	thumb_func_start WallyTask_StartSendOutAnim
-WallyTask_StartSendOutAnim: @ 0x0816AA0C
+WallyTask_StartSendOutAnim:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4969,7 +4969,7 @@ WallyTask_StartSendOutAnim: @ 0x0816AA0C
 	strh r0, [r1, #0xa]
 	b _0816AA66
 	.align 2, 0
-_0816AA2C: .4byte 0x03005B60
+_0816AA2C: .4byte gTasks
 _0816AA30:
 	ldr r4, _0816AA6C
 	ldrb r5, [r4]
@@ -5004,12 +5004,12 @@ _0816AA66:
 _0816AA6C: .4byte gActiveBattler
 _0816AA70: .4byte gBattleBufferA
 _0816AA74: .4byte gBattlerPartyIndexes
-_0816AA78: .4byte 0x03005AC0
+_0816AA78: .4byte sRuntimeWork6
 _0816AA7C: .4byte WallyIntro_TryShinyAnimShowHealthbox
 	thumb_func_end WallyTask_StartSendOutAnim
 
 	thumb_func_start WallyHandleDrawPartyStatusSummary
-WallyHandleDrawPartyStatusSummary: @ 0x0816AA80
+WallyHandleDrawPartyStatusSummary:
 	push {r4, r5, lr}
 	ldr r1, _0816AAA8
 	ldr r0, _0816AAAC
@@ -5072,7 +5072,7 @@ _0816AB00: .4byte gBattlerStatusSummaryTaskId
 	thumb_func_end WallyHandleDrawPartyStatusSummary
 
 	thumb_func_start WallyHandleHidePartyStatusSummary
-WallyHandleHidePartyStatusSummary: @ 0x0816AB04
+WallyHandleHidePartyStatusSummary:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -5081,7 +5081,7 @@ WallyHandleHidePartyStatusSummary: @ 0x0816AB04
 	thumb_func_end WallyHandleHidePartyStatusSummary
 
 	thumb_func_start WallyHandleEndBounceEffect
-WallyHandleEndBounceEffect: @ 0x0816AB10
+WallyHandleEndBounceEffect:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -5090,7 +5090,7 @@ WallyHandleEndBounceEffect: @ 0x0816AB10
 	thumb_func_end WallyHandleEndBounceEffect
 
 	thumb_func_start WallyHandleSpriteInvisibility
-WallyHandleSpriteInvisibility: @ 0x0816AB1C
+WallyHandleSpriteInvisibility:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -5099,7 +5099,7 @@ WallyHandleSpriteInvisibility: @ 0x0816AB1C
 	thumb_func_end WallyHandleSpriteInvisibility
 
 	thumb_func_start WallyHandleBattleAnimation
-WallyHandleBattleAnimation: @ 0x0816AB28
+WallyHandleBattleAnimation:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r5, _0816AB60
@@ -5142,12 +5142,12 @@ _0816AB74:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816AB7C: .4byte 0x03005AC0
+_0816AB7C: .4byte sRuntimeWork6
 _0816AB80: .4byte WallyCompleteOnFinishedBattleAnimation
 	thumb_func_end WallyHandleBattleAnimation
 
 	thumb_func_start WallyHandleLinkStandbyMsg
-WallyHandleLinkStandbyMsg: @ 0x0816AB84
+WallyHandleLinkStandbyMsg:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -5156,7 +5156,7 @@ WallyHandleLinkStandbyMsg: @ 0x0816AB84
 	thumb_func_end WallyHandleLinkStandbyMsg
 
 	thumb_func_start WallyHandleResetActionMoveSelection
-WallyHandleResetActionMoveSelection: @ 0x0816AB90
+WallyHandleResetActionMoveSelection:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
@@ -5165,7 +5165,7 @@ WallyHandleResetActionMoveSelection: @ 0x0816AB90
 	thumb_func_end WallyHandleResetActionMoveSelection
 
 	thumb_func_start WallyHandleCmd55
-WallyHandleCmd55: @ 0x0816AB9C
+WallyHandleCmd55:
 	push {r4, lr}
 	ldr r2, _0816ABE0
 	ldr r1, _0816ABE4
@@ -5202,12 +5202,12 @@ _0816ABE0: .4byte gBattleOutcome
 _0816ABE4: .4byte gBattleBufferA
 _0816ABE8: .4byte gActiveBattler
 _0816ABEC: .4byte gBattleTypeFlags
-_0816ABF0: .4byte 0x03005AC0
+_0816ABF0: .4byte sRuntimeWork6
 _0816ABF4: .4byte SetBattleEndCallbacks
 	thumb_func_end WallyHandleCmd55
 
 	thumb_func_start SpriteCB_Null7
-SpriteCB_Null7: @ 0x0816ABF8
+SpriteCB_Null7:
 	bx lr
 	.align 2, 0
 	thumb_func_end SpriteCB_Null7

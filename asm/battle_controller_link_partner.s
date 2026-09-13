@@ -4,13 +4,13 @@
 .syntax unified
 
 	thumb_func_start SpriteCB_Null2
-SpriteCB_Null2: @ 0x0814AF6C
+SpriteCB_Null2:
 	bx lr
 	.align 2, 0
 	thumb_func_end SpriteCB_Null2
 
 	thumb_func_start SetControllerToLinkPartner
-SetControllerToLinkPartner: @ 0x0814AF70
+SetControllerToLinkPartner:
 	ldr r1, _0814AF80
 	ldr r0, _0814AF84
 	ldrb r0, [r0]
@@ -20,13 +20,13 @@ SetControllerToLinkPartner: @ 0x0814AF70
 	str r1, [r0]
 	bx lr
 	.align 2, 0
-_0814AF80: .4byte 0x03005AC0
+_0814AF80: .4byte sRuntimeWork6
 _0814AF84: .4byte gActiveBattler
 _0814AF88: .4byte LinkPartnerBufferRunCommand
 	thumb_func_end SetControllerToLinkPartner
 
 	thumb_func_start LinkPartnerBufferRunCommand
-LinkPartnerBufferRunCommand: @ 0x0814AF8C
+LinkPartnerBufferRunCommand:
 	push {lr}
 	ldr r2, _0814AFC0
 	ldr r1, _0814AFC4
@@ -66,7 +66,7 @@ _0814AFD8:
 	thumb_func_end LinkPartnerBufferRunCommand
 
 	thumb_func_start LinkPartnerCompleteOnBattlerSpriteCallbackDummy
-LinkPartnerCompleteOnBattlerSpriteCallbackDummy: @ 0x0814AFDC
+LinkPartnerCompleteOnBattlerSpriteCallbackDummy:
 	push {lr}
 	ldr r2, _0814B004
 	ldr r1, _0814B008
@@ -95,7 +95,7 @@ _0814B010: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkPartnerCompleteOnBattlerSpriteCallbackDummy
 
 	thumb_func_start LinkPartnerFreeTrainerSpriteAfterSlide
-LinkPartnerFreeTrainerSpriteAfterSlide: @ 0x0814B014
+LinkPartnerFreeTrainerSpriteAfterSlide:
 	push {r4, r5, r6, lr}
 	ldr r6, _0814B06C
 	ldr r5, _0814B070
@@ -144,7 +144,7 @@ _0814B078: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkPartnerFreeTrainerSpriteAfterSlide
 
 	thumb_func_start LinkPartnerIntro_DelayAndEnd
-LinkPartnerIntro_DelayAndEnd: @ 0x0814B07C
+LinkPartnerIntro_DelayAndEnd:
 	push {r4, lr}
 	ldr r4, _0814B0BC
 	ldr r1, [r4]
@@ -182,7 +182,7 @@ _0814B0C0: .4byte gActiveBattler
 	thumb_func_end LinkPartnerIntro_DelayAndEnd
 
 	thumb_func_start LinkPartnerIntro_WaitForHealthbox
-LinkPartnerIntro_WaitForHealthbox: @ 0x0814B0C4
+LinkPartnerIntro_WaitForHealthbox:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	bl IsDoubleBattle
@@ -219,7 +219,7 @@ _0814B0E8:
 	.align 2, 0
 _0814B108: .4byte gBattleTypeFlags
 _0814B10C: .4byte gSprites
-_0814B110: .4byte 0x03005AD0
+_0814B110: .4byte sRuntimeWork7
 _0814B114: .4byte gActiveBattler
 _0814B118: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B11C:
@@ -284,16 +284,16 @@ _0814B186:
 	bx r0
 	.align 2, 0
 _0814B18C: .4byte gSprites
-_0814B190: .4byte 0x03005AD0
+_0814B190: .4byte sRuntimeWork7
 _0814B194: .4byte gActiveBattler
 _0814B198: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B19C: .4byte gBattleSpritesDataPtr
-_0814B1A0: .4byte 0x03005AC0
+_0814B1A0: .4byte sRuntimeWork6
 _0814B1A4: .4byte LinkPartnerIntro_DelayAndEnd
 	thumb_func_end LinkPartnerIntro_WaitForHealthbox
 
 	thumb_func_start LinkPartnerIntro_ShowHealthbox
-LinkPartnerIntro_ShowHealthbox: @ 0x0814B1A8
+LinkPartnerIntro_ShowHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -481,19 +481,19 @@ _0814B312:
 _0814B320: .4byte gBattleSpritesDataPtr
 _0814B324: .4byte gActiveBattler
 _0814B328: .4byte gSprites
-_0814B32C: .4byte 0x03005ADC
+_0814B32C: .4byte sRuntimeWork10
 _0814B330: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B334: .4byte gBattlerSpriteIds
 _0814B338: .4byte gBattleTypeFlags
-_0814B33C: .4byte 0x03005AD0
+_0814B33C: .4byte sRuntimeWork7
 _0814B340: .4byte gBattlerPartyIndexes
 _0814B344: .4byte gPlayerParty
-_0814B348: .4byte 0x03005AC0
+_0814B348: .4byte sRuntimeWork6
 _0814B34C: .4byte LinkPartnerIntro_WaitForHealthbox
 	thumb_func_end LinkPartnerIntro_ShowHealthbox
 
 	thumb_func_start LinkPartnerWaitForMonAnimAfterLoad
-LinkPartnerWaitForMonAnimAfterLoad: @ 0x0814B350
+LinkPartnerWaitForMonAnimAfterLoad:
 	push {lr}
 	ldr r2, _0814B384
 	ldr r1, _0814B388
@@ -526,7 +526,7 @@ _0814B38C: .4byte gActiveBattler
 	thumb_func_end LinkPartnerWaitForMonAnimAfterLoad
 
 	thumb_func_start LinkPartnerCompleteOnHealthbarDone
-LinkPartnerCompleteOnHealthbarDone: @ 0x0814B390
+LinkPartnerCompleteOnHealthbarDone:
 	push {r4, r5, r6, lr}
 	ldr r5, _0814B3D0
 	ldrb r0, [r5]
@@ -557,7 +557,7 @@ LinkPartnerCompleteOnHealthbarDone: @ 0x0814B390
 	b _0814B3F2
 	.align 2, 0
 _0814B3D0: .4byte gActiveBattler
-_0814B3D4: .4byte 0x03005AD0
+_0814B3D4: .4byte sRuntimeWork7
 _0814B3D8:
 	ldr r2, _0814B3F8
 	ldrb r1, [r5]
@@ -580,7 +580,7 @@ _0814B3FC: .4byte gPlayerParty
 	thumb_func_end LinkPartnerCompleteOnHealthbarDone
 
 	thumb_func_start LinkPartnerFreeMonSpriteAfterFaintAnim
-LinkPartnerFreeMonSpriteAfterFaintAnim: @ 0x0814B400
+LinkPartnerFreeMonSpriteAfterFaintAnim:
 	push {r4, r5, r6, lr}
 	ldr r6, _0814B484
 	ldr r5, _0814B488
@@ -647,11 +647,11 @@ _0814B488: .4byte gBattlerSpriteIds
 _0814B48C: .4byte gActiveBattler
 _0814B490: .4byte gBattlerPartyIndexes
 _0814B494: .4byte gPlayerParty
-_0814B498: .4byte 0x03005AD0
+_0814B498: .4byte sRuntimeWork7
 	thumb_func_end LinkPartnerFreeMonSpriteAfterFaintAnim
 
 	thumb_func_start LinkPartnerFreeMonSpriteAfterSwitchOutAnim
-LinkPartnerFreeMonSpriteAfterSwitchOutAnim: @ 0x0814B49C
+LinkPartnerFreeMonSpriteAfterSwitchOutAnim:
 	push {r4, r5, r6, lr}
 	ldr r0, _0814B4F8
 	ldr r0, [r0]
@@ -699,11 +699,11 @@ _0814B4F8: .4byte gBattleSpritesDataPtr
 _0814B4FC: .4byte gActiveBattler
 _0814B500: .4byte gBattlerSpriteIds
 _0814B504: .4byte gSprites
-_0814B508: .4byte 0x03005AD0
+_0814B508: .4byte sRuntimeWork7
 	thumb_func_end LinkPartnerFreeMonSpriteAfterSwitchOutAnim
 
 	thumb_func_start LinkPartnerHandlePlaySE
-LinkPartnerHandlePlaySE: @ 0x0814B50C
+LinkPartnerHandlePlaySE:
 	push {lr}
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -718,7 +718,7 @@ _0814B51E:
 	thumb_func_end LinkPartnerHandlePlaySE
 
 	thumb_func_start LinkPartnerHandleHitAnimation
-LinkPartnerHandleHitAnimation: @ 0x0814B524
+LinkPartnerHandleHitAnimation:
 	push {r4, lr}
 	ldr r1, _0814B560
 	ldr r0, _0814B564
@@ -782,7 +782,7 @@ _0814B59A:
 	thumb_func_end LinkPartnerHandleHitAnimation
 
 	thumb_func_start LinkPartnerSwitchIn_ShowSubstitute
-LinkPartnerSwitchIn_ShowSubstitute: @ 0x0814B5A0
+LinkPartnerSwitchIn_ShowSubstitute:
 	push {r4, lr}
 	ldr r2, _0814B5F8
 	ldr r0, _0814B5FC
@@ -829,16 +829,16 @@ _0814B5F2:
 	bx r0
 	.align 2, 0
 _0814B5F8: .4byte gSprites
-_0814B5FC: .4byte 0x03005AD0
+_0814B5FC: .4byte sRuntimeWork7
 _0814B600: .4byte gActiveBattler
 _0814B604: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B608: .4byte gBattleSpritesDataPtr
-_0814B60C: .4byte 0x03005AC0
+_0814B60C: .4byte sRuntimeWork6
 _0814B610: .4byte LinkPartnerSwitchIn_WaitAndEnd
 	thumb_func_end LinkPartnerSwitchIn_ShowSubstitute
 
 	thumb_func_start LinkPartnerSwitchIn_WaitAndEnd
-LinkPartnerSwitchIn_WaitAndEnd: @ 0x0814B614
+LinkPartnerSwitchIn_WaitAndEnd:
 	push {lr}
 	ldr r0, _0814B654
 	ldr r1, [r0]
@@ -880,7 +880,7 @@ _0814B664: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkPartnerSwitchIn_WaitAndEnd
 
 	thumb_func_start LinkPartnerSwitchIn_ShowHealthbox
-LinkPartnerSwitchIn_ShowHealthbox: @ 0x0814B668
+LinkPartnerSwitchIn_ShowHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -982,13 +982,13 @@ _0814B740: .4byte gBattlerPartyIndexes
 _0814B744: .4byte gPlayerParty
 _0814B748: .4byte gBattlerSpriteIds
 _0814B74C: .4byte gSprites
-_0814B750: .4byte 0x03005AD0
-_0814B754: .4byte 0x03005AC0
+_0814B750: .4byte sRuntimeWork7
+_0814B754: .4byte sRuntimeWork6
 _0814B758: .4byte LinkPartnerSwitchIn_ShowSubstitute
 	thumb_func_end LinkPartnerSwitchIn_ShowHealthbox
 
 	thumb_func_start LinkPartnerSwitchIn_TryShinyAnim
-LinkPartnerSwitchIn_TryShinyAnim: @ 0x0814B75C
+LinkPartnerSwitchIn_TryShinyAnim:
 	push {r4, r5, r6, lr}
 	ldr r6, _0814B7DC
 	ldr r0, [r6]
@@ -1058,14 +1058,14 @@ _0814B7E0: .4byte gActiveBattler
 _0814B7E4: .4byte gBattlerPartyIndexes
 _0814B7E8: .4byte gPlayerParty
 _0814B7EC: .4byte gSprites
-_0814B7F0: .4byte 0x03005ADC
+_0814B7F0: .4byte sRuntimeWork10
 _0814B7F4: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_0814B7F8: .4byte 0x03005AC0
+_0814B7F8: .4byte sRuntimeWork6
 _0814B7FC: .4byte LinkPartnerSwitchIn_ShowHealthbox
 	thumb_func_end LinkPartnerSwitchIn_TryShinyAnim
 
 	thumb_func_start LinkPartnerBufferExecCompleted
-LinkPartnerBufferExecCompleted: @ 0x0814B800
+LinkPartnerBufferExecCompleted:
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _0814B840
@@ -1096,7 +1096,7 @@ LinkPartnerBufferExecCompleted: @ 0x0814B800
 	strb r1, [r0]
 	b _0814B866
 	.align 2, 0
-_0814B840: .4byte 0x03005AC0
+_0814B840: .4byte sRuntimeWork6
 _0814B844: .4byte gActiveBattler
 _0814B848: .4byte LinkPartnerBufferRunCommand
 _0814B84C: .4byte gBattleTypeFlags
@@ -1122,7 +1122,7 @@ _0814B874: .4byte gBitTable
 	thumb_func_end LinkPartnerBufferExecCompleted
 
 	thumb_func_start LinkPartnerHandleStatusAnimation
-LinkPartnerHandleStatusAnimation: @ 0x0814B878
+LinkPartnerHandleStatusAnimation:
 	push {lr}
 	ldr r0, _0814B8A0
 	ldr r2, [r0]
@@ -1148,7 +1148,7 @@ _0814B8A4: .4byte gActiveBattler
 	thumb_func_end LinkPartnerHandleStatusAnimation
 
 	thumb_func_start LinkPartnerHandleStatusIconUpdate
-LinkPartnerHandleStatusIconUpdate: @ 0x0814B8A8
+LinkPartnerHandleStatusIconUpdate:
 	push {lr}
 	ldr r0, _0814B8D0
 	ldr r2, [r0]
@@ -1174,7 +1174,7 @@ _0814B8D4: .4byte gActiveBattler
 	thumb_func_end LinkPartnerHandleStatusIconUpdate
 
 	thumb_func_start LinkPartnerHandleGetMonData
-LinkPartnerHandleGetMonData: @ 0x0814B8D8
+LinkPartnerHandleGetMonData:
 	push {r4, r5, r6, lr}
 	sub sp, #0x100
 	movs r6, #0
@@ -1233,7 +1233,7 @@ _0814B932:
 	thumb_func_end LinkPartnerHandleGetMonData
 
 	thumb_func_start CopyLinkPartnerMonData
-CopyLinkPartnerMonData: @ 0x0814B94C
+CopyLinkPartnerMonData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2166,7 +2166,7 @@ _0814C0F4: .4byte gPlayerParty
 	thumb_func_end CopyLinkPartnerMonData
 
 	thumb_func_start LinkPartnerHandleGetRawMonData
-LinkPartnerHandleGetRawMonData: @ 0x0814C0F8
+LinkPartnerHandleGetRawMonData:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -2175,7 +2175,7 @@ LinkPartnerHandleGetRawMonData: @ 0x0814C0F8
 	thumb_func_end LinkPartnerHandleGetRawMonData
 
 	thumb_func_start LinkPartnerHandleSetMonData
-LinkPartnerHandleSetMonData: @ 0x0814C104
+LinkPartnerHandleSetMonData:
 	push {r4, r5, lr}
 	ldr r1, _0814C128
 	ldr r0, _0814C12C
@@ -2221,7 +2221,7 @@ _0814C152:
 	thumb_func_end LinkPartnerHandleSetMonData
 
 	thumb_func_start SetLinkPartnerMonData
-SetLinkPartnerMonData: @ 0x0814C15C
+SetLinkPartnerMonData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3357,7 +3357,7 @@ _0814CB54: .4byte gBattlerPartyIndexes
 	thumb_func_end SetLinkPartnerMonData
 
 	thumb_func_start LinkPartnerHandleSetRawMonData
-LinkPartnerHandleSetRawMonData: @ 0x0814CB58
+LinkPartnerHandleSetRawMonData:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _0814CBBC
 	ldr r7, _0814CBC0
@@ -3416,7 +3416,7 @@ _0814CBC8: .4byte gPlayerParty
 	thumb_func_end LinkPartnerHandleSetRawMonData
 
 	thumb_func_start LinkPartnerHandleLoadMonSprite
-LinkPartnerHandleLoadMonSprite: @ 0x0814CBCC
+LinkPartnerHandleLoadMonSprite:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3538,12 +3538,12 @@ _0814CCD0: .4byte gBattlerSpriteIds
 _0814CCD4: .4byte gSprites
 _0814CCD8: .4byte 0x0000FF10
 _0814CCDC: .4byte gBattleMonForms
-_0814CCE0: .4byte 0x03005AC0
+_0814CCE0: .4byte sRuntimeWork6
 _0814CCE4: .4byte LinkPartnerWaitForMonAnimAfterLoad
 	thumb_func_end LinkPartnerHandleLoadMonSprite
 
 	thumb_func_start LinkPartnerHandleSwitchInAnim
-LinkPartnerHandleSwitchInAnim: @ 0x0814CCE8
+LinkPartnerHandleSwitchInAnim:
 	push {r4, r5, r6, lr}
 	ldr r5, _0814CD40
 	ldrb r0, [r5]
@@ -3590,12 +3590,12 @@ _0814CD40: .4byte gActiveBattler
 _0814CD44: .4byte gBattleBufferA
 _0814CD48: .4byte gBattlerPartyIndexes
 _0814CD4C: .4byte gPlayerParty
-_0814CD50: .4byte 0x03005AC0
+_0814CD50: .4byte sRuntimeWork6
 _0814CD54: .4byte LinkPartnerSwitchIn_TryShinyAnim
 	thumb_func_end LinkPartnerHandleSwitchInAnim
 
 	thumb_func_start LinkPartnerStartSendOutAnim
-LinkPartnerStartSendOutAnim: @ 0x0814CD58
+LinkPartnerStartSendOutAnim:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -3759,7 +3759,7 @@ _0814CEAC: .4byte gBattlerPartyIndexes
 _0814CEB0: .4byte gBattleBufferA
 _0814CEB4: .4byte gPlayerParty
 _0814CEB8: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
-_0814CEBC: .4byte 0x03005ADC
+_0814CEBC: .4byte sRuntimeWork10
 _0814CEC0: .4byte gMultiuseSpriteTemplate
 _0814CEC4: .4byte gBattlerSpriteIds
 _0814CEC8: .4byte gSprites
@@ -3768,7 +3768,7 @@ _0814CED0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkPartnerStartSendOutAnim
 
 	thumb_func_start LinkPartnerHandleReturnMonToBall
-LinkPartnerHandleReturnMonToBall: @ 0x0814CED4
+LinkPartnerHandleReturnMonToBall:
 	push {r4, r5, r6, lr}
 	ldr r1, _0814CF08
 	ldr r6, _0814CF0C
@@ -3798,7 +3798,7 @@ LinkPartnerHandleReturnMonToBall: @ 0x0814CED4
 _0814CF08: .4byte gBattleBufferA
 _0814CF0C: .4byte gActiveBattler
 _0814CF10: .4byte gBattleSpritesDataPtr
-_0814CF14: .4byte 0x03005AC0
+_0814CF14: .4byte sRuntimeWork6
 _0814CF18: .4byte LinkPartnerDoSwitchOutAnimation
 _0814CF1C:
 	ldr r5, _0814CF58
@@ -3831,11 +3831,11 @@ _0814CF52:
 	.align 2, 0
 _0814CF58: .4byte gBattlerSpriteIds
 _0814CF5C: .4byte gSprites
-_0814CF60: .4byte 0x03005AD0
+_0814CF60: .4byte sRuntimeWork7
 	thumb_func_end LinkPartnerHandleReturnMonToBall
 
 	thumb_func_start LinkPartnerDoSwitchOutAnimation
-LinkPartnerDoSwitchOutAnimation: @ 0x0814CF64
+LinkPartnerDoSwitchOutAnimation:
 	push {r4, r5, r6, lr}
 	ldr r6, _0814CF84
 	ldr r4, [r6]
@@ -3904,12 +3904,12 @@ _0814CFE2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814CFE8: .4byte 0x03005AC0
+_0814CFE8: .4byte sRuntimeWork6
 _0814CFEC: .4byte LinkPartnerFreeMonSpriteAfterSwitchOutAnim
 	thumb_func_end LinkPartnerDoSwitchOutAnimation
 
 	thumb_func_start LinkPartnerHandleDrawTrainerPic
-LinkPartnerHandleDrawTrainerPic: @ 0x0814CFF0
+LinkPartnerHandleDrawTrainerPic:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4110,12 +4110,12 @@ _0814D18C: .4byte gBattlerSpriteIds
 _0814D190: .4byte gSprites
 _0814D194: .4byte 0x0000FFFE
 _0814D198: .4byte SpriteCB_TrainerSlideIn
-_0814D19C: .4byte 0x03005AC0
+_0814D19C: .4byte sRuntimeWork6
 _0814D1A0: .4byte LinkPartnerCompleteOnBattlerSpriteCallbackDummy
 	thumb_func_end LinkPartnerHandleDrawTrainerPic
 
 	thumb_func_start LinkPartnerHandleTrainerSlide
-LinkPartnerHandleTrainerSlide: @ 0x0814D1A4
+LinkPartnerHandleTrainerSlide:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4124,7 +4124,7 @@ LinkPartnerHandleTrainerSlide: @ 0x0814D1A4
 	thumb_func_end LinkPartnerHandleTrainerSlide
 
 	thumb_func_start LinkPartnerHandleTrainerSlideBack
-LinkPartnerHandleTrainerSlideBack: @ 0x0814D1B0
+LinkPartnerHandleTrainerSlideBack:
 	push {r4, r5, r6, lr}
 	ldr r6, _0814D23C
 	ldr r4, _0814D240
@@ -4200,12 +4200,12 @@ _0814D244: .4byte gSprites
 _0814D248: .4byte 0x0000FFD8
 _0814D24C: .4byte InitAndRunAnimFastLinearTranslation
 _0814D250: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_0814D254: .4byte 0x03005AC0
+_0814D254: .4byte sRuntimeWork6
 _0814D258: .4byte LinkPartnerFreeTrainerSpriteAfterSlide
 	thumb_func_end LinkPartnerHandleTrainerSlideBack
 
 	thumb_func_start LinkPartnerHandleFaintAnimation
-LinkPartnerHandleFaintAnimation: @ 0x0814D25C
+LinkPartnerHandleFaintAnimation:
 	push {r4, r5, r6, lr}
 	ldr r6, _0814D2A8
 	ldr r4, [r6]
@@ -4314,12 +4314,12 @@ _0814D330: .4byte gPlayerParty
 _0814D334: .4byte gSprites
 _0814D338: .4byte gBattlerSpriteIds
 _0814D33C: .4byte SpriteCB_FaintSlideAnim
-_0814D340: .4byte 0x03005AC0
+_0814D340: .4byte sRuntimeWork6
 _0814D344: .4byte LinkPartnerFreeMonSpriteAfterFaintAnim
 	thumb_func_end LinkPartnerHandleFaintAnimation
 
 	thumb_func_start LinkPartnerHandlePaletteFade
-LinkPartnerHandlePaletteFade: @ 0x0814D348
+LinkPartnerHandlePaletteFade:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4328,7 +4328,7 @@ LinkPartnerHandlePaletteFade: @ 0x0814D348
 	thumb_func_end LinkPartnerHandlePaletteFade
 
 	thumb_func_start LinkPartnerHandleSuccessBallThrowAnim
-LinkPartnerHandleSuccessBallThrowAnim: @ 0x0814D354
+LinkPartnerHandleSuccessBallThrowAnim:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4337,7 +4337,7 @@ LinkPartnerHandleSuccessBallThrowAnim: @ 0x0814D354
 	thumb_func_end LinkPartnerHandleSuccessBallThrowAnim
 
 	thumb_func_start LinkPartnerHandleBallThrowAnim
-LinkPartnerHandleBallThrowAnim: @ 0x0814D360
+LinkPartnerHandleBallThrowAnim:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4346,7 +4346,7 @@ LinkPartnerHandleBallThrowAnim: @ 0x0814D360
 	thumb_func_end LinkPartnerHandleBallThrowAnim
 
 	thumb_func_start LinkPartnerHandlePause
-LinkPartnerHandlePause: @ 0x0814D36C
+LinkPartnerHandlePause:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4355,7 +4355,7 @@ LinkPartnerHandlePause: @ 0x0814D36C
 	thumb_func_end LinkPartnerHandlePause
 
 	thumb_func_start LinkPartnerHandleMoveAnimation
-LinkPartnerHandleMoveAnimation: @ 0x0814D378
+LinkPartnerHandleMoveAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4511,12 +4511,12 @@ _0814D4B4:
 	bx r0
 	.align 2, 0
 _0814D4C0: .4byte gBattleSpritesDataPtr
-_0814D4C4: .4byte 0x03005AC0
+_0814D4C4: .4byte sRuntimeWork6
 _0814D4C8: .4byte LinkPartnerDoMoveAnimation
 	thumb_func_end LinkPartnerHandleMoveAnimation
 
 	thumb_func_start LinkPartnerDoMoveAnimation
-LinkPartnerDoMoveAnimation: @ 0x0814D4CC
+LinkPartnerDoMoveAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4708,7 +4708,7 @@ _0814D640:
 	thumb_func_end LinkPartnerDoMoveAnimation
 
 	thumb_func_start LinkPartnerHandlePrintString
-LinkPartnerHandlePrintString: @ 0x0814D650
+LinkPartnerHandlePrintString:
 	push {r4, r5, lr}
 	ldr r0, _0814D68C
 	movs r1, #0
@@ -4742,12 +4742,12 @@ _0814D690: .4byte gBattle_BG0_Y
 _0814D694: .4byte gActiveBattler
 _0814D698: .4byte gBattleBufferA + 2
 _0814D69C: .4byte gDisplayedStringBattle
-_0814D6A0: .4byte 0x03005AC0
+_0814D6A0: .4byte sRuntimeWork6
 _0814D6A4: .4byte LinkPartnerHandlePlaySE
 	thumb_func_end LinkPartnerHandlePrintString
 
 	thumb_func_start LinkPartnerHandlePrintSelectionString
-LinkPartnerHandlePrintSelectionString: @ 0x0814D6A8
+LinkPartnerHandlePrintSelectionString:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4756,7 +4756,7 @@ LinkPartnerHandlePrintSelectionString: @ 0x0814D6A8
 	thumb_func_end LinkPartnerHandlePrintSelectionString
 
 	thumb_func_start LinkPartnerHandleChooseAction
-LinkPartnerHandleChooseAction: @ 0x0814D6B4
+LinkPartnerHandleChooseAction:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4765,7 +4765,7 @@ LinkPartnerHandleChooseAction: @ 0x0814D6B4
 	thumb_func_end LinkPartnerHandleChooseAction
 
 	thumb_func_start LinkPartnerHandleUnknownYesNoBox
-LinkPartnerHandleUnknownYesNoBox: @ 0x0814D6C0
+LinkPartnerHandleUnknownYesNoBox:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4774,7 +4774,7 @@ LinkPartnerHandleUnknownYesNoBox: @ 0x0814D6C0
 	thumb_func_end LinkPartnerHandleUnknownYesNoBox
 
 	thumb_func_start LinkPartnerHandleChooseMove
-LinkPartnerHandleChooseMove: @ 0x0814D6CC
+LinkPartnerHandleChooseMove:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4783,7 +4783,7 @@ LinkPartnerHandleChooseMove: @ 0x0814D6CC
 	thumb_func_end LinkPartnerHandleChooseMove
 
 	thumb_func_start LinkPartnerHandleChooseItem
-LinkPartnerHandleChooseItem: @ 0x0814D6D8
+LinkPartnerHandleChooseItem:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4792,7 +4792,7 @@ LinkPartnerHandleChooseItem: @ 0x0814D6D8
 	thumb_func_end LinkPartnerHandleChooseItem
 
 	thumb_func_start LinkPartnerHandleChoosePokemon
-LinkPartnerHandleChoosePokemon: @ 0x0814D6E4
+LinkPartnerHandleChoosePokemon:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4801,7 +4801,7 @@ LinkPartnerHandleChoosePokemon: @ 0x0814D6E4
 	thumb_func_end LinkPartnerHandleChoosePokemon
 
 	thumb_func_start LinkPartnerHandleCmd23
-LinkPartnerHandleCmd23: @ 0x0814D6F0
+LinkPartnerHandleCmd23:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4810,7 +4810,7 @@ LinkPartnerHandleCmd23: @ 0x0814D6F0
 	thumb_func_end LinkPartnerHandleCmd23
 
 	thumb_func_start LinkPartnerHandleHealthBarUpdate
-LinkPartnerHandleHealthBarUpdate: @ 0x0814D6FC
+LinkPartnerHandleHealthBarUpdate:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4872,7 +4872,7 @@ _0814D778: .4byte gActiveBattler
 _0814D77C: .4byte 0x00007FFF
 _0814D780: .4byte gBattlerPartyIndexes
 _0814D784: .4byte gPlayerParty
-_0814D788: .4byte 0x03005AD0
+_0814D788: .4byte sRuntimeWork7
 _0814D78C:
 	ldr r1, _0814D7D4
 	lsls r0, r4, #1
@@ -4911,14 +4911,14 @@ _0814D7B6:
 	.align 2, 0
 _0814D7D4: .4byte gBattlerPartyIndexes
 _0814D7D8: .4byte gPlayerParty
-_0814D7DC: .4byte 0x03005AD0
-_0814D7E0: .4byte 0x03005AC0
+_0814D7DC: .4byte sRuntimeWork7
+_0814D7E0: .4byte sRuntimeWork6
 _0814D7E4: .4byte gActiveBattler
 _0814D7E8: .4byte LinkPartnerCompleteOnHealthbarDone
 	thumb_func_end LinkPartnerHandleHealthBarUpdate
 
 	thumb_func_start LinkPartnerHandleExpUpdate
-LinkPartnerHandleExpUpdate: @ 0x0814D7EC
+LinkPartnerHandleExpUpdate:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -4927,7 +4927,7 @@ LinkPartnerHandleExpUpdate: @ 0x0814D7EC
 	thumb_func_end LinkPartnerHandleExpUpdate
 
 	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandleStatusIconUpdate
-BattleControllerLinkPartner_LinkPartnerHandleStatusIconUpdate: @ 0x0814D7F8
+BattleControllerLinkPartner_LinkPartnerHandleStatusIconUpdate:
 	push {r4, lr}
 	ldr r4, _0814D854
 	ldrb r0, [r4]
@@ -4974,16 +4974,16 @@ _0814D84C:
 	bx r0
 	.align 2, 0
 _0814D854: .4byte gActiveBattler
-_0814D858: .4byte 0x03005AD0
+_0814D858: .4byte sRuntimeWork7
 _0814D85C: .4byte gBattlerPartyIndexes
 _0814D860: .4byte gPlayerParty
 _0814D864: .4byte gBattleSpritesDataPtr
-_0814D868: .4byte 0x03005AC0
+_0814D868: .4byte sRuntimeWork6
 _0814D86C: .4byte LinkPartnerHandleStatusAnimation
 	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandleStatusIconUpdate
 
 	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandleStatusAnimation
-BattleControllerLinkPartner_LinkPartnerHandleStatusAnimation: @ 0x0814D870
+BattleControllerLinkPartner_LinkPartnerHandleStatusAnimation:
 	push {r4, r5, lr}
 	ldr r5, _0814D8C8
 	ldrb r0, [r5]
@@ -5029,12 +5029,12 @@ _0814D8C0:
 	.align 2, 0
 _0814D8C8: .4byte gActiveBattler
 _0814D8CC: .4byte gBattleBufferA
-_0814D8D0: .4byte 0x03005AC0
+_0814D8D0: .4byte sRuntimeWork6
 _0814D8D4: .4byte LinkPartnerHandleStatusAnimation
 	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandleStatusAnimation
 
 	thumb_func_start LinkPartnerHandleStatusXor
-LinkPartnerHandleStatusXor: @ 0x0814D8D8
+LinkPartnerHandleStatusXor:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -5043,7 +5043,7 @@ LinkPartnerHandleStatusXor: @ 0x0814D8D8
 	thumb_func_end LinkPartnerHandleStatusXor
 
 	thumb_func_start LinkPartnerHandleDataTransfer
-LinkPartnerHandleDataTransfer: @ 0x0814D8E4
+LinkPartnerHandleDataTransfer:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -5052,7 +5052,7 @@ LinkPartnerHandleDataTransfer: @ 0x0814D8E4
 	thumb_func_end LinkPartnerHandleDataTransfer
 
 	thumb_func_start LinkPartnerHandleDMA3Transfer
-LinkPartnerHandleDMA3Transfer: @ 0x0814D8F0
+LinkPartnerHandleDMA3Transfer:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -5061,7 +5061,7 @@ LinkPartnerHandleDMA3Transfer: @ 0x0814D8F0
 	thumb_func_end LinkPartnerHandleDMA3Transfer
 
 	thumb_func_start LinkPartnerHandlePlayBGM
-LinkPartnerHandlePlayBGM: @ 0x0814D8FC
+LinkPartnerHandlePlayBGM:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -5070,7 +5070,7 @@ LinkPartnerHandlePlayBGM: @ 0x0814D8FC
 	thumb_func_end LinkPartnerHandlePlayBGM
 
 	thumb_func_start LinkPartnerHandleCmd32
-LinkPartnerHandleCmd32: @ 0x0814D908
+LinkPartnerHandleCmd32:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -5079,7 +5079,7 @@ LinkPartnerHandleCmd32: @ 0x0814D908
 	thumb_func_end LinkPartnerHandleCmd32
 
 	thumb_func_start LinkPartnerHandleTwoReturnValues
-LinkPartnerHandleTwoReturnValues: @ 0x0814D914
+LinkPartnerHandleTwoReturnValues:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -5088,7 +5088,7 @@ LinkPartnerHandleTwoReturnValues: @ 0x0814D914
 	thumb_func_end LinkPartnerHandleTwoReturnValues
 
 	thumb_func_start LinkPartnerHandleChosenMonReturnValue
-LinkPartnerHandleChosenMonReturnValue: @ 0x0814D920
+LinkPartnerHandleChosenMonReturnValue:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -5097,7 +5097,7 @@ LinkPartnerHandleChosenMonReturnValue: @ 0x0814D920
 	thumb_func_end LinkPartnerHandleChosenMonReturnValue
 
 	thumb_func_start LinkPartnerHandleOneReturnValue
-LinkPartnerHandleOneReturnValue: @ 0x0814D92C
+LinkPartnerHandleOneReturnValue:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -5106,7 +5106,7 @@ LinkPartnerHandleOneReturnValue: @ 0x0814D92C
 	thumb_func_end LinkPartnerHandleOneReturnValue
 
 	thumb_func_start LinkPartnerHandleOneReturnValue_Duplicate
-LinkPartnerHandleOneReturnValue_Duplicate: @ 0x0814D938
+LinkPartnerHandleOneReturnValue_Duplicate:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -5115,7 +5115,7 @@ LinkPartnerHandleOneReturnValue_Duplicate: @ 0x0814D938
 	thumb_func_end LinkPartnerHandleOneReturnValue_Duplicate
 
 	thumb_func_start LinkPartnerHandleCmd37
-LinkPartnerHandleCmd37: @ 0x0814D944
+LinkPartnerHandleCmd37:
 	push {lr}
 	ldr r2, _0814D95C
 	ldrb r1, [r2]
@@ -5131,7 +5131,7 @@ _0814D95C: .4byte gUnusedControllerStruct
 	thumb_func_end LinkPartnerHandleCmd37
 
 	thumb_func_start LinkPartnerHandleCmd38
-LinkPartnerHandleCmd38: @ 0x0814D960
+LinkPartnerHandleCmd38:
 	push {lr}
 	ldr r3, _0814D98C
 	ldr r1, _0814D990
@@ -5159,7 +5159,7 @@ _0814D994: .4byte gActiveBattler
 	thumb_func_end LinkPartnerHandleCmd38
 
 	thumb_func_start LinkPartnerHandleCmd39
-LinkPartnerHandleCmd39: @ 0x0814D998
+LinkPartnerHandleCmd39:
 	push {lr}
 	ldr r2, _0814D9AC
 	ldrb r1, [r2]
@@ -5174,7 +5174,7 @@ _0814D9AC: .4byte gUnusedControllerStruct
 	thumb_func_end LinkPartnerHandleCmd39
 
 	thumb_func_start LinkPartnerHandleCmd40
-LinkPartnerHandleCmd40: @ 0x0814D9B0
+LinkPartnerHandleCmd40:
 	push {lr}
 	ldr r3, _0814D9D4
 	ldr r1, [r3]
@@ -5196,7 +5196,7 @@ _0814D9D4: .4byte gUnusedControllerStruct
 	thumb_func_end LinkPartnerHandleCmd40
 
 	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandleHitAnimation
-BattleControllerLinkPartner_LinkPartnerHandleHitAnimation: @ 0x0814D9D8
+BattleControllerLinkPartner_LinkPartnerHandleHitAnimation:
 	push {r4, lr}
 	ldr r3, _0814DA00
 	ldr r2, _0814DA04
@@ -5246,12 +5246,12 @@ _0814DA36:
 	bx r0
 	.align 2, 0
 _0814DA3C: .4byte gDoingBattleAnim
-_0814DA40: .4byte 0x03005AC0
+_0814DA40: .4byte sRuntimeWork6
 _0814DA44: .4byte LinkPartnerHandleHitAnimation
 	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandleHitAnimation
 
 	thumb_func_start LinkPartnerHandleCmd42
-LinkPartnerHandleCmd42: @ 0x0814DA48
+LinkPartnerHandleCmd42:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -5260,7 +5260,7 @@ LinkPartnerHandleCmd42: @ 0x0814DA48
 	thumb_func_end LinkPartnerHandleCmd42
 
 	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandlePlaySE
-BattleControllerLinkPartner_LinkPartnerHandlePlaySE: @ 0x0814DA54
+BattleControllerLinkPartner_LinkPartnerHandlePlaySE:
 	push {r4, lr}
 	ldr r4, _0814DA90
 	ldrb r0, [r4]
@@ -5295,7 +5295,7 @@ _0814DA94: .4byte gBattleBufferA
 	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandlePlaySE
 
 	thumb_func_start LinkPartnerHandlePlayFanfareOrBGM
-LinkPartnerHandlePlayFanfareOrBGM: @ 0x0814DA98
+LinkPartnerHandlePlayFanfareOrBGM:
 	push {r4, r5, lr}
 	ldr r4, _0814DACC
 	ldr r5, _0814DAD0
@@ -5341,7 +5341,7 @@ _0814DAE8:
 	thumb_func_end LinkPartnerHandlePlayFanfareOrBGM
 
 	thumb_func_start LinkPartnerHandleFaintingCry
-LinkPartnerHandleFaintingCry: @ 0x0814DAF4
+LinkPartnerHandleFaintingCry:
 	push {lr}
 	ldr r1, _0814DB28
 	ldr r0, _0814DB2C
@@ -5371,7 +5371,7 @@ _0814DB30: .4byte gPlayerParty
 	thumb_func_end LinkPartnerHandleFaintingCry
 
 	thumb_func_start LinkPartnerHandleIntroSlide
-LinkPartnerHandleIntroSlide: @ 0x0814DB34
+LinkPartnerHandleIntroSlide:
 	push {lr}
 	ldr r1, _0814DB5C
 	ldr r0, _0814DB60
@@ -5396,7 +5396,7 @@ _0814DB64: .4byte gIntroSlideFlags
 	thumb_func_end LinkPartnerHandleIntroSlide
 
 	thumb_func_start LinkPartnerHandleIntroTrainerBallThrow
-LinkPartnerHandleIntroTrainerBallThrow: @ 0x0814DB68
+LinkPartnerHandleIntroTrainerBallThrow:
 	push {r4, r5, r6, r7, lr}
 	ldr r5, _0814DC54
 	ldr r6, _0814DC58
@@ -5640,16 +5640,16 @@ _0814DD64: .4byte gSprites
 _0814DD68: .4byte gBattlerSpriteIds
 _0814DD6C: .4byte gActiveBattler
 _0814DD70: .4byte LinkPartnerTask_StartSendOutAnim
-_0814DD74: .4byte 0x03005B60
+_0814DD74: .4byte gTasks
 _0814DD78: .4byte gBattleSpritesDataPtr
 _0814DD7C: .4byte gBattlerStatusSummaryTaskId
 _0814DD80: .4byte Task_HidePartyStatusSummary
-_0814DD84: .4byte 0x03005AC0
+_0814DD84: .4byte sRuntimeWork6
 _0814DD88: .4byte SpriteCB_Null2
 	thumb_func_end LinkPartnerHandleIntroTrainerBallThrow
 
 	thumb_func_start LinkPartnerTask_StartSendOutAnim
-LinkPartnerTask_StartSendOutAnim: @ 0x0814DD8C
+LinkPartnerTask_StartSendOutAnim:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5671,7 +5671,7 @@ LinkPartnerTask_StartSendOutAnim: @ 0x0814DD8C
 	strh r0, [r1, #0xa]
 	b _0814DE74
 	.align 2, 0
-_0814DDB4: .4byte 0x03005B60
+_0814DDB4: .4byte gTasks
 _0814DDB8:
 	ldr r7, _0814DDF8
 	ldrb r0, [r7]
@@ -5771,13 +5771,13 @@ _0814DE74:
 _0814DE80: .4byte gBattleBufferA
 _0814DE84: .4byte gBattlerPartyIndexes
 _0814DE88: .4byte gPlayerParty
-_0814DE8C: .4byte 0x03005AC0
+_0814DE8C: .4byte sRuntimeWork6
 _0814DE90: .4byte gActiveBattler
 _0814DE94: .4byte LinkPartnerIntro_ShowHealthbox
 	thumb_func_end LinkPartnerTask_StartSendOutAnim
 
 	thumb_func_start LinkPartnerHandleDrawPartyStatusSummary
-LinkPartnerHandleDrawPartyStatusSummary: @ 0x0814DE98
+LinkPartnerHandleDrawPartyStatusSummary:
 	push {r4, r5, r6, lr}
 	ldr r1, _0814DEC0
 	ldr r0, _0814DEC4
@@ -5866,12 +5866,12 @@ _0814DF44: .4byte gBattleSpritesDataPtr
 _0814DF48: .4byte gActiveBattler
 _0814DF4C: .4byte gBattleBufferA + 4
 _0814DF50: .4byte gBattlerStatusSummaryTaskId
-_0814DF54: .4byte 0x03005AC0
+_0814DF54: .4byte sRuntimeWork6
 _0814DF58: .4byte LinkPartnerEndDrawPartyStatusSummary
 	thumb_func_end LinkPartnerHandleDrawPartyStatusSummary
 
 	thumb_func_start LinkPartnerEndDrawPartyStatusSummary
-LinkPartnerEndDrawPartyStatusSummary: @ 0x0814DF5C
+LinkPartnerEndDrawPartyStatusSummary:
 	push {r4, lr}
 	ldr r4, _0814DF9C
 	ldr r0, [r4]
@@ -5909,7 +5909,7 @@ _0814DFA0: .4byte gActiveBattler
 	thumb_func_end LinkPartnerEndDrawPartyStatusSummary
 
 	thumb_func_start LinkPartnerHandleHidePartyStatusSummary
-LinkPartnerHandleHidePartyStatusSummary: @ 0x0814DFA4
+LinkPartnerHandleHidePartyStatusSummary:
 	push {lr}
 	ldr r0, _0814DFE0
 	ldr r1, [r0]
@@ -5942,13 +5942,13 @@ _0814DFD6:
 	.align 2, 0
 _0814DFE0: .4byte gBattleSpritesDataPtr
 _0814DFE4: .4byte gActiveBattler
-_0814DFE8: .4byte 0x03005B60
+_0814DFE8: .4byte gTasks
 _0814DFEC: .4byte gBattlerStatusSummaryTaskId
 _0814DFF0: .4byte Task_HidePartyStatusSummary
 	thumb_func_end LinkPartnerHandleHidePartyStatusSummary
 
 	thumb_func_start LinkPartnerHandleEndBounceEffect
-LinkPartnerHandleEndBounceEffect: @ 0x0814DFF4
+LinkPartnerHandleEndBounceEffect:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -5957,7 +5957,7 @@ LinkPartnerHandleEndBounceEffect: @ 0x0814DFF4
 	thumb_func_end LinkPartnerHandleEndBounceEffect
 
 	thumb_func_start LinkPartnerHandleSpriteInvisibility
-LinkPartnerHandleSpriteInvisibility: @ 0x0814E000
+LinkPartnerHandleSpriteInvisibility:
 	push {r4, lr}
 	ldr r4, _0814E050
 	ldrb r0, [r4]
@@ -6004,7 +6004,7 @@ _0814E05C: .4byte gBattleBufferA
 	thumb_func_end LinkPartnerHandleSpriteInvisibility
 
 	thumb_func_start LinkPartnerHandleBattleAnimation
-LinkPartnerHandleBattleAnimation: @ 0x0814E060
+LinkPartnerHandleBattleAnimation:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r5, _0814E0A8
@@ -6056,12 +6056,12 @@ _0814E0C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814E0CC: .4byte 0x03005AC0
+_0814E0CC: .4byte sRuntimeWork6
 _0814E0D0: .4byte LinkPartnerHandleStatusIconUpdate
 	thumb_func_end LinkPartnerHandleBattleAnimation
 
 	thumb_func_start LinkPartnerHandleLinkStandbyMsg
-LinkPartnerHandleLinkStandbyMsg: @ 0x0814E0D4
+LinkPartnerHandleLinkStandbyMsg:
 	push {lr}
 	ldr r0, _0814E0EC
 	ldrb r0, [r0]
@@ -6078,7 +6078,7 @@ _0814E0F0: .4byte gBattleBufferA + 2
 	thumb_func_end LinkPartnerHandleLinkStandbyMsg
 
 	thumb_func_start LinkPartnerHandleResetActionMoveSelection
-LinkPartnerHandleResetActionMoveSelection: @ 0x0814E0F4
+LinkPartnerHandleResetActionMoveSelection:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
@@ -6087,7 +6087,7 @@ LinkPartnerHandleResetActionMoveSelection: @ 0x0814E0F4
 	thumb_func_end LinkPartnerHandleResetActionMoveSelection
 
 	thumb_func_start LinkPartnerHandleCmd55
-LinkPartnerHandleCmd55: @ 0x0814E100
+LinkPartnerHandleCmd55:
 	push {r4, r5, lr}
 	ldr r5, _0814E164
 	ldrb r0, [r5]
@@ -6138,14 +6138,14 @@ LinkPartnerHandleCmd55: @ 0x0814E100
 _0814E164: .4byte gActiveBattler
 _0814E168: .4byte gBattleBufferA + 4
 _0814E16C: .4byte gBattleOutcome
-_0814E170: .4byte 0x03005AF0
+_0814E170: .4byte gSaveBlock2Ptr
 _0814E174: .4byte 0x00000CA9
-_0814E178: .4byte 0x03005AC0
+_0814E178: .4byte sRuntimeWork6
 _0814E17C: .4byte SetBattleEndCallbacks
 	thumb_func_end LinkPartnerHandleCmd55
 
 	thumb_func_start LinkPartnerCmdEnd
-LinkPartnerCmdEnd: @ 0x0814E180
+LinkPartnerCmdEnd:
 	bx lr
 	.align 2, 0
 	thumb_func_end LinkPartnerCmdEnd

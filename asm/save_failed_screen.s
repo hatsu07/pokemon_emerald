@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start SaveFailedScreenTextPrint
-SaveFailedScreenTextPrint: @ 0x08178DFC
+SaveFailedScreenTextPrint:
 	push {r4, r5, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -44,7 +44,7 @@ _08178E44: .4byte sSaveFailedWindowIds
 	thumb_func_end SaveFailedScreenTextPrint
 
 	thumb_func_start DoSaveFailedScreen
-DoSaveFailedScreen: @ 0x08178E48
+DoSaveFailedScreen:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -72,7 +72,7 @@ _08178E7C: .4byte sSaveFailedWindowIds
 	thumb_func_end DoSaveFailedScreen
 
 	thumb_func_start VBlankCB_SaveFailedScreen
-VBlankCB_SaveFailedScreen: @ 0x08178E80
+VBlankCB_SaveFailedScreen:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -83,7 +83,7 @@ VBlankCB_SaveFailedScreen: @ 0x08178E80
 	thumb_func_end VBlankCB_SaveFailedScreen
 
 	thumb_func_start CB2_SaveFailedScreen
-CB2_SaveFailedScreen: @ 0x08178E94
+CB2_SaveFailedScreen:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -304,7 +304,7 @@ _08178EB0:
 	b _0817912A
 	.align 2, 0
 _081790AC: .4byte gMain
-_081790B0: .4byte 0x040000D4
+_081790B0: .4byte REG_DMA3
 _081790B4: .4byte 0x8100C000
 _081790B8: .4byte 0x85000100
 _081790BC: .4byte 0x81000200
@@ -409,7 +409,7 @@ _081791A4:
 	b _081791E8
 	.align 2, 0
 _081791B8: .4byte sSaveFailedClockInfo
-_081791BC: .4byte 0x03005F3C
+_081791BC: .4byte sSaveAndFrontendWork6
 _081791C0: .4byte sSaveFailedWindowIds
 _081791C4: .4byte gText_CheckCompleted
 _081791C8: .4byte sSaveFailedType
@@ -432,7 +432,7 @@ _081791E8:
 	b _08179232
 	.align 2, 0
 _081791F4: .4byte sSaveFailedWindowIds
-_081791F8: .4byte 0x03005F54
+_081791F8: .4byte sSaveAndFrontendWork10
 _081791FC: .4byte gSaveFailedScreenData_085CBE50
 _08179200:
 	ldr r0, _0817921C
@@ -538,7 +538,7 @@ _081792DC: .4byte CB2_ReturnToTitleScreen
 	thumb_func_end CB2_FadeAndReturnToTitleScreen
 
 	thumb_func_start CB2_ReturnToTitleScreen
-CB2_ReturnToTitleScreen: @ 0x081792E0
+CB2_ReturnToTitleScreen:
 	push {r4, r5, lr}
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -552,7 +552,7 @@ CB2_ReturnToTitleScreen: @ 0x081792E0
 	bl DoSoftReset
 	b _08179306
 	.align 2, 0
-_081792FC: .4byte 0x03005F54
+_081792FC: .4byte sSaveAndFrontendWork10
 _08179300:
 	bl SetMainCallback2
 	str r4, [r5]
@@ -563,7 +563,7 @@ _08179306:
 	thumb_func_end CB2_ReturnToTitleScreen
 
 	thumb_func_start VBlankCB_UpdateClockGraphics
-VBlankCB_UpdateClockGraphics: @ 0x0817930C
+VBlankCB_UpdateClockGraphics:
 	push {r4, r5, lr}
 	ldr r5, _0817937C
 	ldr r0, [r5, #0x24]
@@ -657,7 +657,7 @@ _081793C8: .4byte sSaveFailedClockInfo
 	thumb_func_end VBlankCB_UpdateClockGraphics
 
 	thumb_func_start VerifySectorWipe
-VerifySectorWipe: @ 0x081793CC
+VerifySectorWipe:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -693,7 +693,7 @@ _08179406:
 	thumb_func_end VerifySectorWipe
 
 	thumb_func_start WipeSector
-WipeSector: @ 0x0817940C
+WipeSector:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -736,7 +736,7 @@ _0817944E:
 	bx r1
 	.align 2, 0
 _0817945C: .4byte 0x00000FFF
-_08179460: .4byte 0x030075F4
+_08179460: .4byte sAgbFlashWork10
 	thumb_func_end WipeSector
 
 	thumb_func_start WipeSectors

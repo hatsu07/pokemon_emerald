@@ -4,13 +4,13 @@
 .syntax unified
 
 	thumb_func_start DummiedOutFunction
-DummiedOutFunction: @ 0x08071D14
+DummiedOutFunction:
 	movs r0, #9
 	bx lr
 	thumb_func_end DummiedOutFunction
 
 	thumb_func_start Debug_DrawNumber
-Debug_DrawNumber: @ 0x08071D18
+Debug_DrawNumber:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -234,7 +234,7 @@ _08071EA6:
 	thumb_func_end Debug_DrawNumber
 
 	thumb_func_start Debug_DrawNumberPair
-Debug_DrawNumberPair: @ 0x08071EB8
+Debug_DrawNumberPair:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -262,7 +262,7 @@ Debug_DrawNumberPair: @ 0x08071EB8
 	thumb_func_end Debug_DrawNumberPair
 
 	thumb_func_start CreateBattlerHealthboxSprites
-CreateBattlerHealthboxSprites: @ 0x08071EEC
+CreateBattlerHealthboxSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -712,18 +712,18 @@ _080722B0: .4byte SpriteCB_HealthBoxOther
 	thumb_func_end CreateSafariPlayerHealthboxSprites
 
 	thumb_func_start GetHealthboxElementGfxPtr
-GetHealthboxElementGfxPtr: @ 0x080722B4
+GetHealthboxElementGfxPtr:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x13
 	ldr r1, _080722C0
 	adds r0, r0, r1
 	bx lr
 	.align 2, 0
-_080722C0: .4byte 0x08C11BE4
+_080722C0: .4byte BattleInterface_BallDisplayPal + 0x20
 	thumb_func_end GetHealthboxElementGfxPtr
 
 	thumb_func_start SpriteCB_HealthBar
-SpriteCB_HealthBar: @ 0x080722C4
+SpriteCB_HealthBar:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x38]
@@ -809,7 +809,7 @@ _08072358: .4byte gSprites
 	thumb_func_end SpriteCB_HealthBoxOther
 
 	thumb_func_start SetBattleBarStruct
-SetBattleBarStruct: @ 0x0807235C
+SetBattleBarStruct:
 	push {r4, r5, r6, r7, lr}
 	ldr r7, [sp, #0x14]
 	lsls r0, r0, #0x18
@@ -881,7 +881,7 @@ _080723DC: .4byte gSprites
 	thumb_func_end SetHealthboxSpriteInvisible
 
 	thumb_func_start SetHealthboxSpriteVisible
-SetHealthboxSpriteVisible: @ 0x080723E0
+SetHealthboxSpriteVisible:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1055,7 +1055,7 @@ _08072510:
 	.align 2, 0
 _0807251C: .4byte gBattlersCount
 _08072520: .4byte gSprites
-_08072524: .4byte 0x03005AD0
+_08072524: .4byte sRuntimeWork7
 	thumb_func_end UpdateOamPriorityInAllHealthboxes
 
 	thumb_func_start InitBattlerHealthboxCoords
@@ -1125,11 +1125,11 @@ _0807258C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080725A0: .4byte 0x03005AD0
+_080725A0: .4byte sRuntimeWork7
 	thumb_func_end InitBattlerHealthboxCoords
 
 	thumb_func_start UpdateLvlInHealthbox
-UpdateLvlInHealthbox: @ 0x080725A4
+UpdateLvlInHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1290,7 +1290,7 @@ _080726F0: .4byte gMonSpritesGfxPtr
 	thumb_func_end UpdateLvlInHealthbox
 
 	thumb_func_start UpdateHpTextInHealthbox
-UpdateHpTextInHealthbox: @ 0x080726F4
+UpdateHpTextInHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1418,7 +1418,7 @@ _080727F8: .4byte REG_BG0CNT
 	thumb_func_end UpdateHpTextInHealthbox
 
 	thumb_func_start UpdateHpTextInHealthboxInDoubles
-UpdateHpTextInHealthboxInDoubles: @ 0x080727FC
+UpdateHpTextInHealthboxInDoubles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1639,7 +1639,7 @@ _080729CC: .4byte REG_BG0CNT
 	thumb_func_end UpdateHpTextInHealthboxInDoubles
 
 	thumb_func_start PrintSafariMonInfo
-PrintSafariMonInfo: @ 0x080729D0
+PrintSafariMonInfo:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1914,12 +1914,12 @@ _08072BF0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08072C08: .4byte 0x060100C0
+_08072C08: .4byte OBJ_VRAM0 + 0xC0
 _08072C0C: .4byte REG_BG0CNT
 	thumb_func_end PrintSafariMonInfo
 
 	thumb_func_start SwapHpBarsWithHpText
-SwapHpBarsWithHpText: @ 0x08072C10
+SwapHpBarsWithHpText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2072,7 +2072,7 @@ _08072CDA:
 _08072D3C: .4byte gBattlersCount
 _08072D40: .4byte gSprites
 _08072D44: .4byte gBattlerPartyIndexes
-_08072D48: .4byte 0x03005AD0
+_08072D48: .4byte sRuntimeWork7
 _08072D4C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08072D50: .4byte gBattleSpritesDataPtr
 _08072D54: .4byte gBattleTypeFlags
@@ -2248,12 +2248,12 @@ _08072EB6:
 	.align 2, 0
 _08072EC8: .4byte gEnemyParty
 _08072ECC: .4byte gBattleTypeFlags
-_08072ED0: .4byte 0x03005AD0
+_08072ED0: .4byte sRuntimeWork7
 _08072ED4: .4byte gBattlersCount
 	thumb_func_end SwapHpBarsWithHpText
 
 	thumb_func_start CreatePartyStatusSummarySprites
-CreatePartyStatusSummarySprites: @ 0x08072ED8
+CreatePartyStatusSummarySprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3055,12 +3055,12 @@ _08073506:
 	bx r1
 	.align 2, 0
 _08073520: .4byte TaskDummy
-_08073524: .4byte 0x03005B60
+_08073524: .4byte gTasks
 _08073528: .4byte gBattleSpritesDataPtr
 	thumb_func_end CreatePartyStatusSummarySprites
 
 	thumb_func_start Task_HidePartyStatusSummary
-Task_HidePartyStatusSummary: @ 0x0807352C
+Task_HidePartyStatusSummary:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3198,7 +3198,7 @@ _080735E4:
 	mov ip, r2
 	b _0807367E
 	.align 2, 0
-_0807363C: .4byte 0x03005B60
+_0807363C: .4byte gTasks
 _08073640: .4byte gSprites
 _08073644: .4byte SpriteCB_StatusSummaryBalls_Exit
 _08073648:
@@ -3268,7 +3268,7 @@ _080736C4: .4byte SpriteCB_StatusSummaryBalls_Exit
 _080736C8: .4byte gSprites
 _080736CC: .4byte SpriteCB_StatusSummaryBar_Exit
 _080736D0: .4byte sStatusSummaryBar_SubspriteTable_Exit
-_080736D4: .4byte 0x03005B60
+_080736D4: .4byte gTasks
 _080736D8: .4byte Task_HidePartyStatusSummary_BattleStart_1
 _080736DC:
 	ldr r0, _080736FC
@@ -3288,7 +3288,7 @@ _080736EA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080736FC: .4byte 0x03005B60
+_080736FC: .4byte gTasks
 _08073700: .4byte Task_HidePartyStatusSummary_DuringBattle
 	thumb_func_end Task_HidePartyStatusSummary
 
@@ -3337,7 +3337,7 @@ _08073750:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08073758: .4byte 0x03005B60
+_08073758: .4byte gTasks
 _0807375C: .4byte Task_HidePartyStatusSummary_BattleStart_2
 	thumb_func_end Task_HidePartyStatusSummary_BattleStart_1
 
@@ -3413,7 +3413,7 @@ _08073792:
 	bl DestroySpriteAndFreeResources
 	b _0807382E
 	.align 2, 0
-_080737EC: .4byte 0x03005B60
+_080737EC: .4byte gTasks
 _080737F0: .4byte gBattleSpritesDataPtr
 _080737F4: .4byte gSprites
 _080737F8:
@@ -3522,7 +3522,7 @@ Task_HidePartyStatusSummary_DuringBattle:
 	bl SetGpuReg
 	b _08073966
 	.align 2, 0
-_080738CC: .4byte 0x03005B60
+_080738CC: .4byte gTasks
 _080738D0:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -3623,7 +3623,7 @@ _08073988:
 	thumb_func_end SpriteCB_StatusSummaryBar
 
 	thumb_func_start SpriteCB_StatusSummaryBar_Exit
-SpriteCB_StatusSummaryBar_Exit: @ 0x0807398C
+SpriteCB_StatusSummaryBar_Exit:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x30]
@@ -3655,7 +3655,7 @@ _080739B2:
 	thumb_func_end SpriteCB_StatusSummaryBar_Exit
 
 	thumb_func_start SpriteCB_StatusSummaryBallsOnBattleStart
-SpriteCB_StatusSummaryBallsOnBattleStart: @ 0x080739C0
+SpriteCB_StatusSummaryBallsOnBattleStart:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x30]
@@ -3737,7 +3737,7 @@ _08073A50: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_StatusSummaryBallsOnBattleStart
 
 	thumb_func_start SpriteCB_StatusSummaryBalls_Exit
-SpriteCB_StatusSummaryBalls_Exit: @ 0x08073A54
+SpriteCB_StatusSummaryBalls_Exit:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldrh r1, [r3, #0x30]
@@ -3800,7 +3800,7 @@ _08073AC0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_StatusSummaryBalls_Exit
 
 	thumb_func_start SpriteCB_StatusSummaryBallsOnSwitchout
-SpriteCB_StatusSummaryBallsOnSwitchout: @ 0x08073AC4
+SpriteCB_StatusSummaryBallsOnSwitchout:
 	ldrh r2, [r0, #0x2e]
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -3819,7 +3819,7 @@ _08073AE0: .4byte gSprites
 	thumb_func_end SpriteCB_StatusSummaryBallsOnSwitchout
 
 	thumb_func_start UpdateNickInHealthbox
-UpdateNickInHealthbox: @ 0x08073AE4
+UpdateNickInHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4140,7 +4140,7 @@ _08073D7C: .4byte REG_BG0CNT
 	thumb_func_end UpdateNickInHealthbox
 
 	thumb_func_start TryAddPokeballIconToHealthbox
-TryAddPokeballIconToHealthbox: @ 0x08073D80
+TryAddPokeballIconToHealthbox:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -4248,7 +4248,7 @@ _08073E64: .4byte PLTT + 0x8
 	thumb_func_end TryAddPokeballIconToHealthbox
 
 	thumb_func_start UpdateStatusIconInHealthbox
-UpdateStatusIconInHealthbox: @ 0x08073E68
+UpdateStatusIconInHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4661,7 +4661,7 @@ _08074134: .4byte .LGetStatusIconForBattlerId_JumpTable
 	thumb_func_end GetStatusIconForBattlerId
 
 	thumb_func_start AddTextPrinterAndCreateWindowOnHealthbox
-AddTextPrinterAndCreateWindowOnHealthbox: @ 0x080741E0
+AddTextPrinterAndCreateWindowOnHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4918,7 +4918,7 @@ _080743EC: .4byte REG_BG0CNT
 	thumb_func_end UpdateLeftNoOfBallsTextOnHealthbox
 
 	thumb_func_start UpdateHealthboxAttribute
-UpdateHealthboxAttribute: @ 0x080743F0
+UpdateHealthboxAttribute:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5329,7 +5329,7 @@ _08074728: .4byte gBattleSpritesDataPtr
 	thumb_func_end MoveBattleBar
 
 	thumb_func_start MoveBattleBarGraphically
-MoveBattleBarGraphically: @ 0x0807472C
+MoveBattleBarGraphically:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5587,7 +5587,7 @@ _0807492E:
 	bx r0
 	.align 2, 0
 _0807493C: .4byte gBattleSpritesDataPtr
-_08074940: .4byte 0x06010B80
+_08074940: .4byte OBJ_VRAM0 + 0xB80
 _08074944: .4byte REG_BG0CNT
 	thumb_func_end MoveBattleBarGraphically
 
@@ -5716,7 +5716,7 @@ _08074A10:
 	thumb_func_end CalcNewBarValue
 
 	thumb_func_start CalcBarFilledPixels
-CalcBarFilledPixels: @ 0x08074A1C
+CalcBarFilledPixels:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	mov ip, r3
@@ -5806,7 +5806,7 @@ _08074AAE:
 	thumb_func_end CalcBarFilledPixels
 
 	thumb_func_start Debug_TestHealthBar
-Debug_TestHealthBar: @ 0x08074AB8
+Debug_TestHealthBar:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5857,7 +5857,7 @@ _08074AFA:
 	thumb_func_end Debug_TestHealthBar
 
 	thumb_func_start Debug_TestHealthBar_Helper
-Debug_TestHealthBar_Helper: @ 0x08074B18
+Debug_TestHealthBar_Helper:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5908,7 +5908,7 @@ _08074B44:
 	thumb_func_end Debug_TestHealthBar_Helper
 
 	thumb_func_start GetScaledExpFraction
-GetScaledExpFraction: @ 0x08074B78
+GetScaledExpFraction:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r2, #0
 	lsls r3, r3, #0x1b
@@ -5951,7 +5951,7 @@ _08074BB8:
 	thumb_func_end GetScaledExpFraction
 
 	thumb_func_start GetScaledHPFraction
-GetScaledHPFraction: @ 0x08074BC4
+GetScaledHPFraction:
 	push {r4, lr}
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -5977,7 +5977,7 @@ _08074BE8:
 	thumb_func_end GetScaledHPFraction
 
 	thumb_func_start GetHPBarLevel
-GetHPBarLevel: @ 0x08074BF0
+GetHPBarLevel:
 	push {lr}
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10

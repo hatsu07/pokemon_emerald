@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start OpenMatchCall
-OpenMatchCall: @ 0x081CAA04
+OpenMatchCall:
 	push {r4, lr}
 	ldr r1, _081CAA2C
 	movs r0, #6
@@ -35,7 +35,7 @@ _081CAA3A:
 	thumb_func_end OpenMatchCall
 
 	thumb_func_start CreateMatchCallLoopedTask
-CreateMatchCallLoopedTask: @ 0x081CAA40
+CreateMatchCallLoopedTask:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -59,7 +59,7 @@ _081CAA6C: .4byte GetCurrentLoopedTaskActive
 	thumb_func_end CreateMatchCallLoopedTask
 
 	thumb_func_start IsMatchCallLoopedTaskActive
-IsMatchCallLoopedTaskActive: @ 0x081CAA70
+IsMatchCallLoopedTaskActive:
 	push {lr}
 	movs r0, #6
 	bl GetSubstructPtr
@@ -70,7 +70,7 @@ IsMatchCallLoopedTaskActive: @ 0x081CAA70
 	thumb_func_end IsMatchCallLoopedTaskActive
 
 	thumb_func_start FreeMatchCallSubstruct2
-FreeMatchCallSubstruct2: @ 0x081CAA84
+FreeMatchCallSubstruct2:
 	push {r4, lr}
 	movs r0, #6
 	bl GetSubstructPtr
@@ -91,7 +91,7 @@ FreeMatchCallSubstruct2: @ 0x081CAA84
 	thumb_func_end FreeMatchCallSubstruct2
 
 	thumb_func_start GetCurrentLoopedTaskActive
-GetCurrentLoopedTaskActive: @ 0x081CAAB4
+GetCurrentLoopedTaskActive:
 	push {lr}
 	movs r0, #6
 	bl GetSubstructPtr
@@ -103,7 +103,7 @@ GetCurrentLoopedTaskActive: @ 0x081CAAB4
 	thumb_func_end GetCurrentLoopedTaskActive
 
 	thumb_func_start LoopedTask_OpenMatchCall
-LoopedTask_OpenMatchCall: @ 0x081CAAC8
+LoopedTask_OpenMatchCall:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -314,7 +314,7 @@ _081CACAA:
 	thumb_func_end LoopedTask_OpenMatchCall
 
 	thumb_func_start MatchCallListCursorDown
-MatchCallListCursorDown: @ 0x081CACB4
+MatchCallListCursorDown:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -376,7 +376,7 @@ _081CAD18:
 	thumb_func_end MatchCallListCursorDown
 
 	thumb_func_start MatchCallListCursorUp
-MatchCallListCursorUp: @ 0x081CAD20
+MatchCallListCursorUp:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -438,7 +438,7 @@ _081CAD84:
 	thumb_func_end MatchCallListCursorUp
 
 	thumb_func_start MatchCallListPageDown
-MatchCallListPageDown: @ 0x081CAD8C
+MatchCallListPageDown:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -500,7 +500,7 @@ _081CADF0:
 	thumb_func_end MatchCallListPageDown
 
 	thumb_func_start MatchCallListPageUp
-MatchCallListPageUp: @ 0x081CADF8
+MatchCallListPageUp:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -562,7 +562,7 @@ _081CAE5C:
 	thumb_func_end MatchCallListPageUp
 
 	thumb_func_start SelectMatchCallEntry
-SelectMatchCallEntry: @ 0x081CAE64
+SelectMatchCallEntry:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -599,7 +599,7 @@ _081CAEA0:
 	thumb_func_end SelectMatchCallEntry
 
 	thumb_func_start MoveMatchCallOptionsCursor
-MoveMatchCallOptionsCursor: @ 0x081CAEA8
+MoveMatchCallOptionsCursor:
 	push {r4, lr}
 	movs r0, #5
 	bl PlaySE
@@ -619,7 +619,7 @@ MoveMatchCallOptionsCursor: @ 0x081CAEA8
 	thumb_func_end MoveMatchCallOptionsCursor
 
 	thumb_func_start CancelMatchCallSelection
-CancelMatchCallSelection: @ 0x081CAED0
+CancelMatchCallSelection:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -656,7 +656,7 @@ _081CAF0C:
 	thumb_func_end CancelMatchCallSelection
 
 	thumb_func_start DoMatchCallMessage
-DoMatchCallMessage: @ 0x081CAF14
+DoMatchCallMessage:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -724,7 +724,7 @@ _081CAF90:
 	thumb_func_end DoMatchCallMessage
 
 	thumb_func_start DoTrainerCloseByMessage
-DoTrainerCloseByMessage: @ 0x081CAF98
+DoTrainerCloseByMessage:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -778,7 +778,7 @@ _081CAFF6:
 	thumb_func_end DoTrainerCloseByMessage
 
 	thumb_func_start CloseMatchCallMessage
-CloseMatchCallMessage: @ 0x081CAFFC
+CloseMatchCallMessage:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #6
@@ -866,7 +866,7 @@ _081CB0A8:
 	thumb_func_end CloseMatchCallMessage
 
 	thumb_func_start ShowCheckPage
-ShowCheckPage: @ 0x081CB0B0
+ShowCheckPage:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -936,7 +936,7 @@ _081CB134:
 	thumb_func_end ShowCheckPage
 
 	thumb_func_start ShowCheckPageDown
-ShowCheckPageDown: @ 0x081CB13C
+ShowCheckPageDown:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #6
@@ -1012,7 +1012,7 @@ _081CB1D6:
 	thumb_func_end ShowCheckPageDown
 
 	thumb_func_start ExitCheckPage
-ExitCheckPage: @ 0x081CB1DC
+ExitCheckPage:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -1068,7 +1068,7 @@ _081CB242:
 	thumb_func_end ExitCheckPage
 
 	thumb_func_start ShowCheckPageUp
-ShowCheckPageUp: @ 0x081CB248
+ShowCheckPageUp:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #6
@@ -1144,7 +1144,7 @@ _081CB2E2:
 	thumb_func_end ShowCheckPageUp
 
 	thumb_func_start ExitMatchCall
-ExitMatchCall: @ 0x081CB2E8
+ExitMatchCall:
 	push {lr}
 	cmp r0, #0
 	beq _081CB2F4
@@ -1181,7 +1181,7 @@ _081CB328:
 	thumb_func_end ExitMatchCall
 
 	thumb_func_start CreateMatchCallList
-CreateMatchCallList: @ 0x081CB32C
+CreateMatchCallList:
 	push {lr}
 	sub sp, #0x18
 	bl GetMatchCallList
@@ -1225,7 +1225,7 @@ _081CB388: .4byte Task_FlashPokeballIcons
 	thumb_func_end CreateMatchCallList
 
 	thumb_func_start DestroyMatchCallList
-DestroyMatchCallList: @ 0x081CB38C
+DestroyMatchCallList:
 	push {lr}
 	bl DestroyPokenavList
 	ldr r0, _081CB3A4
@@ -1240,7 +1240,7 @@ _081CB3A4: .4byte Task_FlashPokeballIcons
 	thumb_func_end DestroyMatchCallList
 
 	thumb_func_start SetPokeballIconsFlashing
-SetPokeballIconsFlashing: @ 0x081CB3A8
+SetPokeballIconsFlashing:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081CB3CC
@@ -1261,11 +1261,11 @@ _081CB3C6:
 	bx r0
 	.align 2, 0
 _081CB3CC: .4byte Task_FlashPokeballIcons
-_081CB3D0: .4byte 0x03005B60
+_081CB3D0: .4byte gTasks
 	thumb_func_end SetPokeballIconsFlashing
 
 	thumb_func_start Task_FlashPokeballIcons
-Task_FlashPokeballIcons: @ 0x081CB3D4
+Task_FlashPokeballIcons:
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1320,7 +1320,7 @@ _081CB438:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB440: .4byte 0x03005B68
+_081CB440: .4byte sTaskWork1
 _081CB444: .4byte gSineTable
 _081CB448: .4byte sMatchCallPokeball_Pal
 _081CB44C: .4byte gPlttBufferUnfaded + 0xA0
@@ -1330,7 +1330,7 @@ _081CB458: .4byte REG_BG0CNT
 	thumb_func_end Task_FlashPokeballIcons
 
 	thumb_func_start TryDrawRematchPokeballIcon
-TryDrawRematchPokeballIcon: @ 0x081CB45C
+TryDrawRematchPokeballIcon:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -1377,7 +1377,7 @@ _081CB4B4: .4byte 0x5002
 	thumb_func_end TryDrawRematchPokeballIcon
 
 	thumb_func_start ClearRematchPokeballIcon
-ClearRematchPokeballIcon: @ 0x081CB4B8
+ClearRematchPokeballIcon:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -1403,7 +1403,7 @@ _081CB4E4: .4byte 0x5002
 	thumb_func_end ClearRematchPokeballIcon
 
 	thumb_func_start DrawMatchCallLeftColumnWindows
-DrawMatchCallLeftColumnWindows: @ 0x081CB4E8
+DrawMatchCallLeftColumnWindows:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081CB528
@@ -1434,7 +1434,7 @@ _081CB52C: .4byte sMatchCallInfoBoxWindowTemplate
 	thumb_func_end DrawMatchCallLeftColumnWindows
 
 	thumb_func_start UpdateMatchCallInfoBox
-UpdateMatchCallInfoBox: @ 0x081CB530
+UpdateMatchCallInfoBox:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0x12]
@@ -1458,7 +1458,7 @@ UpdateMatchCallInfoBox: @ 0x081CB530
 	thumb_func_end UpdateMatchCallInfoBox
 
 	thumb_func_start PrintNumberRegisteredLabel
-PrintNumberRegisteredLabel: @ 0x081CB564
+PrintNumberRegisteredLabel:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1472,7 +1472,7 @@ _081CB578: .4byte gText_NumberRegistered
 	thumb_func_end PrintNumberRegisteredLabel
 
 	thumb_func_start PrintNumberRegistered
-PrintNumberRegistered: @ 0x081CB57C
+PrintNumberRegistered:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1495,7 +1495,7 @@ PrintNumberRegistered: @ 0x081CB57C
 	thumb_func_end PrintNumberRegistered
 
 	thumb_func_start PrintNumberOfBattlesLabel
-PrintNumberOfBattlesLabel: @ 0x081CB5A8
+PrintNumberOfBattlesLabel:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1509,7 +1509,7 @@ _081CB5BC: .4byte gText_NumberOfBattles
 	thumb_func_end PrintNumberOfBattlesLabel
 
 	thumb_func_start PrintNumberOfBattles
-PrintNumberOfBattles: @ 0x081CB5C0
+PrintNumberOfBattles:
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x10
@@ -1539,7 +1539,7 @@ _081CB5F4: .4byte 0x0001869F
 	thumb_func_end PrintNumberOfBattles
 
 	thumb_func_start PrintMatchCallInfoNumber
-PrintMatchCallInfoNumber: @ 0x081CB5F8
+PrintMatchCallInfoNumber:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -1577,7 +1577,7 @@ PrintMatchCallInfoNumber: @ 0x081CB5F8
 	thumb_func_end PrintMatchCallInfoNumber
 
 	thumb_func_start PrintMatchCallLocation
-PrintMatchCallLocation: @ 0x081CB640
+PrintMatchCallLocation:
 	push {r4, r5, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -1629,7 +1629,7 @@ _081CB6A8: .4byte gText_Unknown
 	thumb_func_end PrintMatchCallLocation
 
 	thumb_func_start PrintMatchCallSelectionOptions
-PrintMatchCallSelectionOptions: @ 0x081CB6AC
+PrintMatchCallSelectionOptions:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -1681,7 +1681,7 @@ _081CB70C: .4byte sMatchCallOptionTexts
 	thumb_func_end PrintMatchCallSelectionOptions
 
 	thumb_func_start ShowOptionsCursor
-ShowOptionsCursor: @ 0x081CB710
+ShowOptionsCursor:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl IsDma3ManagerBusyWithBgCopy
@@ -1706,7 +1706,7 @@ _081CB734:
 	thumb_func_end ShowOptionsCursor
 
 	thumb_func_start UpdateWindowsReturnToTrainerList
-UpdateWindowsReturnToTrainerList: @ 0x081CB73C
+UpdateWindowsReturnToTrainerList:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CloseMatchCallSelectOptionsWindow
@@ -1718,7 +1718,7 @@ UpdateWindowsReturnToTrainerList: @ 0x081CB73C
 	thumb_func_end UpdateWindowsReturnToTrainerList
 
 	thumb_func_start IsDma3ManagerBusyWithBgCopy1
-IsDma3ManagerBusyWithBgCopy1: @ 0x081CB750
+IsDma3ManagerBusyWithBgCopy1:
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -1729,7 +1729,7 @@ IsDma3ManagerBusyWithBgCopy1: @ 0x081CB750
 	thumb_func_end IsDma3ManagerBusyWithBgCopy1
 
 	thumb_func_start UpdateWindowsToShowCheckPage
-UpdateWindowsToShowCheckPage: @ 0x081CB760
+UpdateWindowsToShowCheckPage:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CloseMatchCallSelectOptionsWindow
@@ -1746,7 +1746,7 @@ UpdateWindowsToShowCheckPage: @ 0x081CB760
 	thumb_func_end UpdateWindowsToShowCheckPage
 
 	thumb_func_start LoadCallWindowAndFade
-LoadCallWindowAndFade: @ 0x081CB780
+LoadCallWindowAndFade:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081CB7A0
@@ -1765,7 +1765,7 @@ _081CB7A0: .4byte sCallMsgBoxWindowTemplate
 	thumb_func_end LoadCallWindowAndFade
 
 	thumb_func_start DrawMsgBoxForMatchCallMsg
-DrawMsgBoxForMatchCallMsg: @ 0x081CB7A4
+DrawMsgBoxForMatchCallMsg:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x14]
@@ -1797,7 +1797,7 @@ DrawMsgBoxForMatchCallMsg: @ 0x081CB7A4
 	thumb_func_end DrawMsgBoxForMatchCallMsg
 
 	thumb_func_start DrawMsgBoxForCloseByMsg
-DrawMsgBoxForCloseByMsg: @ 0x081CB7E8
+DrawMsgBoxForCloseByMsg:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0x14]
@@ -1822,7 +1822,7 @@ DrawMsgBoxForCloseByMsg: @ 0x081CB7E8
 	thumb_func_end DrawMsgBoxForCloseByMsg
 
 	thumb_func_start IsDma3ManagerBusyWithBgCopy2
-IsDma3ManagerBusyWithBgCopy2: @ 0x081CB81C
+IsDma3ManagerBusyWithBgCopy2:
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -1833,7 +1833,7 @@ IsDma3ManagerBusyWithBgCopy2: @ 0x081CB81C
 	thumb_func_end IsDma3ManagerBusyWithBgCopy2
 
 	thumb_func_start PrintCallingDots
-PrintCallingDots: @ 0x081CB82C
+PrintCallingDots:
 	push {lr}
 	sub sp, #0xc
 	ldrb r0, [r0, #0x14]
@@ -1855,7 +1855,7 @@ _081CB850: .4byte sText_CallingDots
 	thumb_func_end PrintCallingDots
 
 	thumb_func_start WaitForCallingDotsText
-WaitForCallingDotsText: @ 0x081CB854
+WaitForCallingDotsText:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl RunTextPrinters
@@ -1869,7 +1869,7 @@ WaitForCallingDotsText: @ 0x081CB854
 	thumb_func_end WaitForCallingDotsText
 
 	thumb_func_start PrintTrainerIsCloseBy
-PrintTrainerIsCloseBy: @ 0x081CB86C
+PrintTrainerIsCloseBy:
 	push {lr}
 	sub sp, #0xc
 	ldrb r0, [r0, #0x14]
@@ -1891,7 +1891,7 @@ _081CB890: .4byte gText_TrainerCloseBy
 	thumb_func_end PrintTrainerIsCloseBy
 
 	thumb_func_start WaitForTrainerIsCloseByText
-WaitForTrainerIsCloseByText: @ 0x081CB894
+WaitForTrainerIsCloseByText:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl RunTextPrinters
@@ -1905,7 +1905,7 @@ WaitForTrainerIsCloseByText: @ 0x081CB894
 	thumb_func_end WaitForTrainerIsCloseByText
 
 	thumb_func_start PrintMatchCallMessage
-PrintMatchCallMessage: @ 0x081CB8AC
+PrintMatchCallMessage:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -1935,7 +1935,7 @@ PrintMatchCallMessage: @ 0x081CB8AC
 	thumb_func_end PrintMatchCallMessage
 
 	thumb_func_start WaitForMatchCallMessageText
-WaitForMatchCallMessageText: @ 0x081CB8E8
+WaitForMatchCallMessageText:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081CB904
@@ -1952,7 +1952,7 @@ WaitForMatchCallMessageText: @ 0x081CB8E8
 	b _081CB918
 	.align 2, 0
 _081CB904: .4byte gMain
-_081CB908: .4byte 0x030030B4
+_081CB908: .4byte gTextFlags
 _081CB90C:
 	ldr r2, _081CB92C
 	ldrb r1, [r2]
@@ -1970,11 +1970,11 @@ _081CB918:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CB92C: .4byte 0x030030B4
+_081CB92C: .4byte gTextFlags
 	thumb_func_end WaitForMatchCallMessageText
 
 	thumb_func_start EraseCallMessageBox
-EraseCallMessageBox: @ 0x081CB930
+EraseCallMessageBox:
 	push {lr}
 	sub sp, #8
 	bl ResumeSpinningPokenavSprite
@@ -1995,7 +1995,7 @@ EraseCallMessageBox: @ 0x081CB930
 	thumb_func_end EraseCallMessageBox
 
 	thumb_func_start WaitForCallMessageBoxErase
-WaitForCallMessageBoxErase: @ 0x081CB958
+WaitForCallMessageBoxErase:
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -2006,7 +2006,7 @@ WaitForCallMessageBoxErase: @ 0x081CB958
 	thumb_func_end WaitForCallMessageBoxErase
 
 	thumb_func_start AllocMatchCallSprites
-AllocMatchCallSprites: @ 0x081CB968
+AllocMatchCallSprites:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	movs r0, #6
@@ -2079,7 +2079,7 @@ _081CBA04: .4byte OBJ_VRAM0
 	thumb_func_end AllocMatchCallSprites
 
 	thumb_func_start FreeMatchCallSprites
-FreeMatchCallSprites: @ 0x081CBA08
+FreeMatchCallSprites:
 	push {r4, lr}
 	movs r0, #6
 	bl GetSubstructPtr
@@ -2108,7 +2108,7 @@ _081CBA26:
 	thumb_func_end FreeMatchCallSprites
 
 	thumb_func_start CreateOptionsCursorSprite
-CreateOptionsCursorSprite: @ 0x081CBA44
+CreateOptionsCursorSprite:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -2141,7 +2141,7 @@ _081CBA80: .4byte gSprites
 	thumb_func_end CreateOptionsCursorSprite
 
 	thumb_func_start CloseMatchCallSelectOptionsWindow
-CloseMatchCallSelectOptionsWindow: @ 0x081CBA84
+CloseMatchCallSelectOptionsWindow:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
@@ -2154,7 +2154,7 @@ CloseMatchCallSelectOptionsWindow: @ 0x081CBA84
 	thumb_func_end CloseMatchCallSelectOptionsWindow
 
 	thumb_func_start UpdateCursorGfxPos
-UpdateCursorGfxPos: @ 0x081CBA98
+UpdateCursorGfxPos:
 	ldr r0, [r0, #0x1c]
 	lsls r1, r1, #4
 	strh r1, [r0, #0x26]
@@ -2162,7 +2162,7 @@ UpdateCursorGfxPos: @ 0x081CBA98
 	thumb_func_end UpdateCursorGfxPos
 
 	thumb_func_start SpriteCB_OptionsCursor
-SpriteCB_OptionsCursor: @ 0x081CBAA0
+SpriteCB_OptionsCursor:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -2185,7 +2185,7 @@ _081CBAC0:
 	thumb_func_end SpriteCB_OptionsCursor
 
 	thumb_func_start CreateMatchCallTrainerPicSprite
-CreateMatchCallTrainerPicSprite: @ 0x081CBAC4
+CreateMatchCallTrainerPicSprite:
 	push {lr}
 	ldr r0, _081CBAE8
 	movs r1, #0x2c
@@ -2208,7 +2208,7 @@ _081CBAEC: .4byte gSprites
 	thumb_func_end CreateMatchCallTrainerPicSprite
 
 	thumb_func_start LoadCheckPageTrainerPic
-LoadCheckPageTrainerPic: @ 0x081CBAF0
+LoadCheckPageTrainerPic:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	bl GetSelectedMatchCall
@@ -2267,7 +2267,7 @@ _081CBB70: .4byte SpriteCB_TrainerPicSlideOnscreen
 	thumb_func_end LoadCheckPageTrainerPic
 
 	thumb_func_start TrainerPicSlideOffscreen
-TrainerPicSlideOffscreen: @ 0x081CBB74
+TrainerPicSlideOffscreen:
 	ldr r1, [r0, #0x20]
 	ldr r0, _081CBB7C
 	str r0, [r1, #0x1c]
@@ -2277,7 +2277,7 @@ _081CBB7C: .4byte SpriteCB_MatchCallTrainerPicSlideOffscreen
 	thumb_func_end TrainerPicSlideOffscreen
 
 	thumb_func_start WaitForTrainerPic
-WaitForTrainerPic: @ 0x081CBB80
+WaitForTrainerPic:
 	ldr r0, [r0, #0x20]
 	ldr r1, [r0, #0x1c]
 	ldr r0, _081CBB90
@@ -2291,7 +2291,7 @@ _081CBB90: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end WaitForTrainerPic
 
 	thumb_func_start SpriteCB_TrainerPicSlideOnscreen
-SpriteCB_TrainerPicSlideOnscreen: @ 0x081CBB94
+SpriteCB_TrainerPicSlideOnscreen:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -2346,7 +2346,7 @@ _081CBBF4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_TrainerPicSlideOnscreen
 
 	thumb_func_start SpriteCB_MatchCallTrainerPicSlideOffscreen
-SpriteCB_MatchCallTrainerPicSlideOffscreen: @ 0x081CBBF8
+SpriteCB_MatchCallTrainerPicSlideOffscreen:
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x24]
@@ -2374,7 +2374,7 @@ _081CBC24: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MatchCallTrainerPicSlideOffscreen
 
 	thumb_func_start PokenavCallback_Init_RegionMap
-PokenavCallback_Init_RegionMap: @ 0x081CBC28
+PokenavCallback_Init_RegionMap:
 	push {r4, lr}
 	movs r0, #3
 	movs r1, #0x14
@@ -2418,7 +2418,7 @@ _081CBC74: .4byte HandleRegionMapInputZoomDisabled
 	thumb_func_end PokenavCallback_Init_RegionMap
 
 	thumb_func_start FreeRegionMapSubstruct1
-FreeRegionMapSubstruct1: @ 0x081CBC78
+FreeRegionMapSubstruct1:
 	push {lr}
 	bl IsRegionMapZoomed
 	ldr r1, _081CBCA4
@@ -2439,11 +2439,11 @@ FreeRegionMapSubstruct1: @ 0x081CBC78
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CBCA4: .4byte 0x03005AF0
+_081CBCA4: .4byte gSaveBlock2Ptr
 	thumb_func_end FreeRegionMapSubstruct1
 
 	thumb_func_start GetRegionMapCallback
-GetRegionMapCallback: @ 0x081CBCA8
+GetRegionMapCallback:
 	push {lr}
 	movs r0, #3
 	bl GetSubstructPtr
@@ -2455,7 +2455,7 @@ GetRegionMapCallback: @ 0x081CBCA8
 	thumb_func_end GetRegionMapCallback
 
 	thumb_func_start HandleRegionMapInput
-HandleRegionMapInput: @ 0x081CBCBC
+HandleRegionMapInput:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ProcessRegionMapInput
@@ -2501,7 +2501,7 @@ _081CBD02:
 	thumb_func_end HandleRegionMapInput
 
 	thumb_func_start HandleRegionMapInputZoomDisabled
-HandleRegionMapInputZoomDisabled: @ 0x081CBD08
+HandleRegionMapInputZoomDisabled:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081CBD1C
@@ -2526,7 +2526,7 @@ _081CBD2C: .4byte GetExitRegionMapMenuId
 	thumb_func_end HandleRegionMapInputZoomDisabled
 
 	thumb_func_start GetExitRegionMapMenuId
-GetExitRegionMapMenuId: @ 0x081CBD30
+GetExitRegionMapMenuId:
 	ldr r0, _081CBD34
 	bx lr
 	.align 2, 0
@@ -2534,7 +2534,7 @@ _081CBD34: .4byte 0x000186A1
 	thumb_func_end GetExitRegionMapMenuId
 
 	thumb_func_start GetZoomDisabled
-GetZoomDisabled: @ 0x081CBD38
+GetZoomDisabled:
 	push {lr}
 	movs r0, #3
 	bl GetSubstructPtr
@@ -2545,7 +2545,7 @@ GetZoomDisabled: @ 0x081CBD38
 	thumb_func_end GetZoomDisabled
 
 	thumb_func_start OpenPokenavRegionMap
-OpenPokenavRegionMap: @ 0x081CBD48
+OpenPokenavRegionMap:
 	push {r4, lr}
 	ldr r1, _081CBD6C
 	movs r0, #4
@@ -2574,7 +2574,7 @@ _081CBD7A:
 	thumb_func_end OpenPokenavRegionMap
 
 	thumb_func_start CreateRegionMapLoopedTask
-CreateRegionMapLoopedTask: @ 0x081CBD80
+CreateRegionMapLoopedTask:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -2598,7 +2598,7 @@ _081CBDAC: .4byte GetRegionMapCurrentLoopedTaskActive
 	thumb_func_end CreateRegionMapLoopedTask
 
 	thumb_func_start IsRegionMapLoopedTaskActive
-IsRegionMapLoopedTaskActive: @ 0x081CBDB0
+IsRegionMapLoopedTaskActive:
 	push {lr}
 	movs r0, #4
 	bl GetSubstructPtr
@@ -2609,7 +2609,7 @@ IsRegionMapLoopedTaskActive: @ 0x081CBDB0
 	thumb_func_end IsRegionMapLoopedTaskActive
 
 	thumb_func_start FreeRegionMapSubstruct2
-FreeRegionMapSubstruct2: @ 0x081CBDC4
+FreeRegionMapSubstruct2:
 	push {r4, lr}
 	movs r0, #4
 	bl GetSubstructPtr
@@ -2631,7 +2631,7 @@ FreeRegionMapSubstruct2: @ 0x081CBDC4
 	thumb_func_end FreeRegionMapSubstruct2
 
 	thumb_func_start VBlankCB_RegionMap
-VBlankCB_RegionMap: @ 0x081CBDF8
+VBlankCB_RegionMap:
 	push {lr}
 	bl TransferPlttBuffer
 	bl LoadOam
@@ -2643,7 +2643,7 @@ VBlankCB_RegionMap: @ 0x081CBDF8
 	thumb_func_end VBlankCB_RegionMap
 
 	thumb_func_start GetRegionMapCurrentLoopedTaskActive
-GetRegionMapCurrentLoopedTaskActive: @ 0x081CBE10
+GetRegionMapCurrentLoopedTaskActive:
 	push {lr}
 	movs r0, #4
 	bl GetSubstructPtr
@@ -2655,7 +2655,7 @@ GetRegionMapCurrentLoopedTaskActive: @ 0x081CBE10
 	thumb_func_end GetRegionMapCurrentLoopedTaskActive
 
 	thumb_func_start ShouldOpenRegionMapZoomed
-ShouldOpenRegionMapZoomed: @ 0x081CBE24
+ShouldOpenRegionMapZoomed:
 	push {lr}
 	bl GetZoomDisabled
 	cmp r0, #0
@@ -2668,7 +2668,7 @@ ShouldOpenRegionMapZoomed: @ 0x081CBE24
 	ands r0, r1
 	b _081CBE42
 	.align 2, 0
-_081CBE3C: .4byte 0x03005AF0
+_081CBE3C: .4byte gSaveBlock2Ptr
 _081CBE40:
 	movs r0, #0
 _081CBE42:
@@ -2678,7 +2678,7 @@ _081CBE42:
 	thumb_func_end ShouldOpenRegionMapZoomed
 
 	thumb_func_start LoopedTask_OpenRegionMap
-LoopedTask_OpenRegionMap: @ 0x081CBE48
+LoopedTask_OpenRegionMap:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -2828,7 +2828,7 @@ _081CBF94:
 	thumb_func_end LoopedTask_OpenRegionMap
 
 	thumb_func_start LoopedTask_UpdateInfoAfterCursorMove
-LoopedTask_UpdateInfoAfterCursorMove: @ 0x081CBF9C
+LoopedTask_UpdateInfoAfterCursorMove:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -2857,7 +2857,7 @@ _081CBFC6:
 	thumb_func_end LoopedTask_UpdateInfoAfterCursorMove
 
 	thumb_func_start LoopedTask_RegionMapZoomOut
-LoopedTask_RegionMapZoomOut: @ 0x081CBFCC
+LoopedTask_RegionMapZoomOut:
 	push {lr}
 	cmp r0, #1
 	beq _081CBFF6
@@ -2909,7 +2909,7 @@ _081CC026:
 	thumb_func_end LoopedTask_RegionMapZoomOut
 
 	thumb_func_start LoopedTask_RegionMapZoomIn
-LoopedTask_RegionMapZoomIn: @ 0x081CC02C
+LoopedTask_RegionMapZoomIn:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -2977,7 +2977,7 @@ _081CC0A8:
 	thumb_func_end LoopedTask_RegionMapZoomIn
 
 	thumb_func_start LoopedTask_ExitRegionMap
-LoopedTask_ExitRegionMap: @ 0x081CC0B0
+LoopedTask_ExitRegionMap:
 	push {lr}
 	cmp r0, #1
 	beq _081CC0D6
@@ -3030,7 +3030,7 @@ _081CC10E:
 	thumb_func_end LoopedTask_ExitRegionMap
 
 	thumb_func_start LoadCityZoomViewGfx
-LoadCityZoomViewGfx: @ 0x081CC114
+LoadCityZoomViewGfx:
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r4, _081CC138
@@ -3053,7 +3053,7 @@ _081CC13C: .4byte sCityZoomTilesSpritePalette
 	thumb_func_end LoadCityZoomViewGfx
 
 	thumb_func_start FreeCityZoomViewGfx
-FreeCityZoomViewGfx: @ 0x081CC140
+FreeCityZoomViewGfx:
 	push {r4, r5, lr}
 	movs r0, #4
 	bl GetSubstructPtr
@@ -3078,7 +3078,7 @@ _081CC15C:
 	thumb_func_end FreeCityZoomViewGfx
 
 	thumb_func_start LoadPokenavRegionMapGfx
-LoadPokenavRegionMapGfx: @ 0x081CC170
+LoadPokenavRegionMapGfx:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -3174,7 +3174,7 @@ _081CC23E:
 	thumb_func_end LoadPokenavRegionMapGfx
 
 	thumb_func_start TryFreeRegionMapTempTileDataBuffers
-TryFreeRegionMapTempTileDataBuffers: @ 0x081CC250
+TryFreeRegionMapTempTileDataBuffers:
 	push {lr}
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -3185,7 +3185,7 @@ TryFreeRegionMapTempTileDataBuffers: @ 0x081CC250
 	thumb_func_end TryFreeRegionMapTempTileDataBuffers
 
 	thumb_func_start UpdateMapSecInfoWindow
-UpdateMapSecInfoWindow: @ 0x081CC260
+UpdateMapSecInfoWindow:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -3324,7 +3324,7 @@ _081CC388: .4byte 0x1041
 	thumb_func_end UpdateMapSecInfoWindow
 
 	thumb_func_start IsDma3ManagerBusyWithRegionMapBgCopy
-IsDma3ManagerBusyWithRegionMapBgCopy: @ 0x081CC38C
+IsDma3ManagerBusyWithRegionMapBgCopy:
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -3335,7 +3335,7 @@ IsDma3ManagerBusyWithRegionMapBgCopy: @ 0x081CC38C
 	thumb_func_end IsDma3ManagerBusyWithRegionMapBgCopy
 
 	thumb_func_start ChangeBgYForZoom
-ChangeBgYForZoom: @ 0x081CC39C
+ChangeBgYForZoom:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081CC3C0
@@ -3354,11 +3354,11 @@ ChangeBgYForZoom: @ 0x081CC39C
 	bx r0
 	.align 2, 0
 _081CC3C0: .4byte Task_ChangeBgYForZoom
-_081CC3C4: .4byte 0x03005B60
+_081CC3C4: .4byte gTasks
 	thumb_func_end ChangeBgYForZoom
 
 	thumb_func_start IsChangeBgYForZoomActive
-IsChangeBgYForZoomActive: @ 0x081CC3C8
+IsChangeBgYForZoomActive:
 	push {lr}
 	ldr r0, _081CC3D8
 	bl FuncIsActiveTask
@@ -3371,7 +3371,7 @@ _081CC3D8: .4byte Task_ChangeBgYForZoom
 	thumb_func_end IsChangeBgYForZoomActive
 
 	thumb_func_start Task_ChangeBgYForZoom
-Task_ChangeBgYForZoom: @ 0x081CC3DC
+Task_ChangeBgYForZoom:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3402,7 +3402,7 @@ _081CC416:
 	bl UpdateCityZoomTextPosition
 	b _081CC444
 	.align 2, 0
-_081CC41C: .4byte 0x03005B60
+_081CC41C: .4byte gTasks
 _081CC420:
 	movs r1, #0x90
 	lsls r1, r1, #3
@@ -3428,7 +3428,7 @@ _081CC44C: .4byte 0xFFFFA000
 	thumb_func_end Task_ChangeBgYForZoom
 
 	thumb_func_start DecompressCityMaps
-DecompressCityMaps: @ 0x081CC450
+DecompressCityMaps:
 	push {lr}
 	ldr r0, _081CC460
 	movs r1, #1
@@ -3440,7 +3440,7 @@ _081CC460: .4byte LoopedTask_DecompressCityMaps
 	thumb_func_end DecompressCityMaps
 
 	thumb_func_start IsDecompressCityMapsActive
-IsDecompressCityMapsActive: @ 0x081CC464
+IsDecompressCityMapsActive:
 	push {lr}
 	ldr r0, _081CC470
 	bl FuncIsActiveLoopedTask
@@ -3451,7 +3451,7 @@ _081CC470: .4byte LoopedTask_DecompressCityMaps
 	thumb_func_end IsDecompressCityMapsActive
 
 	thumb_func_start LoopedTask_DecompressCityMaps
-LoopedTask_DecompressCityMaps: @ 0x081CC474
+LoopedTask_DecompressCityMaps:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -3484,7 +3484,7 @@ _081CC4AC: .4byte 0x818
 	thumb_func_end LoopedTask_DecompressCityMaps
 
 	thumb_func_start DrawCityMap
-DrawCityMap: @ 0x081CC4B0
+DrawCityMap:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -3547,7 +3547,7 @@ _081CC524: .4byte 0x818
 	thumb_func_end DrawCityMap
 
 	thumb_func_start PrintLandmarkNames
-PrintLandmarkNames: @ 0x081CC528
+PrintLandmarkNames:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3606,7 +3606,7 @@ _081CC574:
 	thumb_func_end PrintLandmarkNames
 
 	thumb_func_start CreateCityZoomTextSprites
-CreateCityZoomTextSprites: @ 0x081CC598
+CreateCityZoomTextSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3684,7 +3684,7 @@ _081CC630: .4byte 0xFFFFFC00
 	thumb_func_end CreateCityZoomTextSprites
 
 	thumb_func_start SpriteCB_CityZoomText
-SpriteCB_CityZoomText: @ 0x081CC634
+SpriteCB_CityZoomText:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x34]
@@ -3760,7 +3760,7 @@ _081CC6B0:
 	thumb_func_end SpriteCB_CityZoomText
 
 	thumb_func_start UpdateCityZoomTextPosition
-UpdateCityZoomTextPosition: @ 0x081CC6B8
+UpdateCityZoomTextPosition:
 	push {r4, lr}
 	movs r0, #4
 	bl GetSubstructPtr
@@ -3785,7 +3785,7 @@ _081CC6D2:
 	thumb_func_end UpdateCityZoomTextPosition
 
 	thumb_func_start SetCityZoomTextInvisibility
-SetCityZoomTextInvisibility: @ 0x081CC6E4
+SetCityZoomTextInvisibility:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -3815,7 +3815,7 @@ _081CC6FE:
 	thumb_func_end SetCityZoomTextInvisibility
 
 	thumb_func_start PokenavCallback_Init_ConditionGraph_Party
-PokenavCallback_Init_ConditionGraph_Party: @ 0x081CC718
+PokenavCallback_Init_ConditionGraph_Party:
 	push {r4, lr}
 	ldr r1, _081CC748
 	movs r0, #0xb
@@ -3851,7 +3851,7 @@ _081CC75E:
 	thumb_func_end PokenavCallback_Init_ConditionGraph_Party
 
 	thumb_func_start PokenavCallback_Init_ConditionGraph_Search
-PokenavCallback_Init_ConditionGraph_Search: @ 0x081CC764
+PokenavCallback_Init_ConditionGraph_Search:
 	push {r4, lr}
 	ldr r1, _081CC794
 	movs r0, #0xb
@@ -3887,7 +3887,7 @@ _081CC7AA:
 	thumb_func_end PokenavCallback_Init_ConditionGraph_Search
 
 	thumb_func_start GetConditionGraphMenuCallback
-GetConditionGraphMenuCallback: @ 0x081CC7B0
+GetConditionGraphMenuCallback:
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -3902,7 +3902,7 @@ _081CC7C8: .4byte 0x6304
 	thumb_func_end GetConditionGraphMenuCallback
 
 	thumb_func_start HandlePokenavConditionMenuInput
-HandlePokenavConditionMenuInput: @ 0x081CC7CC
+HandlePokenavConditionMenuInput:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x12
@@ -3967,7 +3967,7 @@ _081CC84C: .4byte OpenMarkingsMenu
 	thumb_func_end HandlePokenavConditionMenuInput
 
 	thumb_func_start OpenMarkingsMenu
-OpenMarkingsMenu: @ 0x081CC850
+OpenMarkingsMenu:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -4036,7 +4036,7 @@ _081CC8D8: .4byte HandlePokenavConditionMenuInput
 	thumb_func_end OpenMarkingsMenu
 
 	thumb_func_start GetConditionReturnCallback
-GetConditionReturnCallback: @ 0x081CC8DC
+GetConditionReturnCallback:
 	push {lr}
 	movs r1, #0xc6
 	lsls r1, r1, #7
@@ -4058,7 +4058,7 @@ _081CC8FC: .4byte 0x000186A2
 	thumb_func_end GetConditionReturnCallback
 
 	thumb_func_start FreeConditionGraphMenuSubstruct1
-FreeConditionGraphMenuSubstruct1: @ 0x081CC900
+FreeConditionGraphMenuSubstruct1:
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -4078,7 +4078,7 @@ _081CC91A:
 	thumb_func_end FreeConditionGraphMenuSubstruct1
 
 	thumb_func_start ConditionGraphHandleDpadInput
-ConditionGraphHandleDpadInput: @ 0x081CC924
+ConditionGraphHandleDpadInput:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x12
@@ -4140,7 +4140,7 @@ _081CC98E:
 	thumb_func_end ConditionGraphHandleDpadInput
 
 	thumb_func_start SwitchConditionSummaryIndex
-SwitchConditionSummaryIndex: @ 0x081CC998
+SwitchConditionSummaryIndex:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4328,7 +4328,7 @@ _081CCAFA:
 	thumb_func_end SwitchConditionSummaryIndex
 
 	thumb_func_start LoadConditionGraphMenuGfx
-LoadConditionGraphMenuGfx: @ 0x081CCB04
+LoadConditionGraphMenuGfx:
 	push {r4, lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -4520,7 +4520,7 @@ _081CCC84: .4byte 0x0000678A
 	thumb_func_end LoadConditionGraphMenuGfx
 
 	thumb_func_start LoadNextConditionMenuMonData
-LoadNextConditionMenuMonData: @ 0x081CCC88
+LoadNextConditionMenuMonData:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4588,7 +4588,7 @@ _081CCD06:
 	thumb_func_end LoadNextConditionMenuMonData
 
 	thumb_func_start CopyStringLeftAlignedToConditionData
-CopyStringLeftAlignedToConditionData: @ 0x081CCD0C
+CopyStringLeftAlignedToConditionData:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r2, r2, #0x10
@@ -4639,7 +4639,7 @@ _081CCD60: .4byte 0xFFFF0000
 	thumb_func_end CopyStringLeftAlignedToConditionData
 
 	thumb_func_start CopyConditionMonNameGender
-CopyConditionMonNameGender: @ 0x081CCD64
+CopyConditionMonNameGender:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4912,7 +4912,7 @@ _081CCF80: .4byte 0x0000FFFF
 	thumb_func_end CopyConditionMonNameGender
 
 	thumb_func_start CopyMonNameGenderLocation
-CopyMonNameGenderLocation: @ 0x081CCF84
+CopyMonNameGenderLocation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5074,7 +5074,7 @@ _081CD0CC: .4byte 0x6320
 	thumb_func_end CopyMonNameGenderLocation
 
 	thumb_func_start InitPartyConditionListParameters
-InitPartyConditionListParameters: @ 0x081CD0D0
+InitPartyConditionListParameters:
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -5144,7 +5144,7 @@ _081CD154: .4byte 0x0000678A
 	thumb_func_end InitPartyConditionListParameters
 
 	thumb_func_start InitSearchResultsConditionList
-InitSearchResultsConditionList: @ 0x081CD158
+InitSearchResultsConditionList:
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -5164,7 +5164,7 @@ _081CD178: .4byte 0x0000678A
 	thumb_func_end InitSearchResultsConditionList
 
 	thumb_func_start GetMonConditionGraphData
-GetMonConditionGraphData: @ 0x081CD17C
+GetMonConditionGraphData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5345,7 +5345,7 @@ _081CD2F4: .4byte 0x0000643E
 	thumb_func_end GetMonConditionGraphData
 
 	thumb_func_start ConditionGraphDrawMonPic
-ConditionGraphDrawMonPic: @ 0x081CD2F8
+ConditionGraphDrawMonPic:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5435,7 +5435,7 @@ _081CD3AC: .4byte gMonFrontPicTable
 	thumb_func_end ConditionGraphDrawMonPic
 
 	thumb_func_start GetMonListCount
-GetMonListCount: @ 0x081CD3B0
+GetMonListCount:
 	push {lr}
 	movs r0, #0x12
 	bl GetSubstructPtr
@@ -5446,7 +5446,7 @@ GetMonListCount: @ 0x081CD3B0
 	thumb_func_end GetMonListCount
 
 	thumb_func_start GetConditionGraphCurrentListIndex
-GetConditionGraphCurrentListIndex: @ 0x081CD3C0
+GetConditionGraphCurrentListIndex:
 	push {lr}
 	movs r0, #0x12
 	bl GetSubstructPtr
@@ -5457,7 +5457,7 @@ GetConditionGraphCurrentListIndex: @ 0x081CD3C0
 	thumb_func_end GetConditionGraphCurrentListIndex
 
 	thumb_func_start GetConditionGraphPtr
-GetConditionGraphPtr: @ 0x081CD3D0
+GetConditionGraphPtr:
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -5470,7 +5470,7 @@ _081CD3E0: .4byte 0x6428
 	thumb_func_end GetConditionGraphPtr
 
 	thumb_func_start GetConditionGraphMenuCurrentLoadIndex
-GetConditionGraphMenuCurrentLoadIndex: @ 0x081CD3E4
+GetConditionGraphMenuCurrentLoadIndex:
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -5484,7 +5484,7 @@ _081CD3F8: .4byte 0x6786
 	thumb_func_end GetConditionGraphMenuCurrentLoadIndex
 
 	thumb_func_start GetConditionGraphMenuToLoadListIndex
-GetConditionGraphMenuToLoadListIndex: @ 0x081CD3FC
+GetConditionGraphMenuToLoadListIndex:
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -5498,7 +5498,7 @@ _081CD410: .4byte 0x6302
 	thumb_func_end GetConditionGraphMenuToLoadListIndex
 
 	thumb_func_start GetConditionMonPicGfx
-GetConditionMonPicGfx: @ 0x081CD414
+GetConditionMonPicGfx:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5517,7 +5517,7 @@ GetConditionMonPicGfx: @ 0x081CD414
 	thumb_func_end GetConditionMonPicGfx
 
 	thumb_func_start GetConditionMonPal
-GetConditionMonPal: @ 0x081CD434
+GetConditionMonPal:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5532,7 +5532,7 @@ GetConditionMonPal: @ 0x081CD434
 	thumb_func_end GetConditionMonPal
 
 	thumb_func_start GetConditionGraphMenuToLoadId
-GetConditionGraphMenuToLoadId: @ 0x081CD44C
+GetConditionGraphMenuToLoadId:
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -5546,7 +5546,7 @@ _081CD460: .4byte 0x6789
 	thumb_func_end GetConditionGraphMenuToLoadId
 
 	thumb_func_start GetConditionMonNameText
-GetConditionMonNameText: @ 0x081CD464
+GetConditionMonNameText:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5565,7 +5565,7 @@ _081CD480: .4byte 0x6368
 	thumb_func_end GetConditionMonNameText
 
 	thumb_func_start GetConditionMonLocationText
-GetConditionMonLocationText: @ 0x081CD484
+GetConditionMonLocationText:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5586,7 +5586,7 @@ _081CD4A4: .4byte 0x6320
 	thumb_func_end GetConditionMonLocationText
 
 	thumb_func_start GetConditionMonDataBuffer
-GetConditionMonDataBuffer: @ 0x081CD4A8
+GetConditionMonDataBuffer:
 	push {lr}
 	movs r0, #0x12
 	bl GetSubstructPtr
@@ -5599,7 +5599,7 @@ GetConditionMonDataBuffer: @ 0x081CD4A8
 	thumb_func_end GetConditionMonDataBuffer
 
 	thumb_func_start IsConditionMenuSearchMode
-IsConditionMenuSearchMode: @ 0x081CD4BC
+IsConditionMenuSearchMode:
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -5620,7 +5620,7 @@ _081CD4D6:
 	thumb_func_end IsConditionMenuSearchMode
 
 	thumb_func_start TryGetMonMarkId
-TryGetMonMarkId: @ 0x081CD4DC
+TryGetMonMarkId:
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -5650,7 +5650,7 @@ _081CD50C: .4byte 0x6786
 	thumb_func_end TryGetMonMarkId
 
 	thumb_func_start GetNumConditionMonSparkles
-GetNumConditionMonSparkles: @ 0x081CD510
+GetNumConditionMonSparkles:
 	push {lr}
 	movs r0, #0xb
 	bl GetSubstructPtr
@@ -5670,7 +5670,7 @@ _081CD530: .4byte 0x6786
 	thumb_func_end GetNumConditionMonSparkles
 
 	thumb_func_start OpenConditionGraphMenu
-OpenConditionGraphMenu: @ 0x081CD534
+OpenConditionGraphMenu:
 	push {r4, lr}
 	ldr r1, _081CD56C
 	movs r0, #0xc
@@ -5712,7 +5712,7 @@ _081CD586:
 	thumb_func_end OpenConditionGraphMenu
 
 	thumb_func_start CreateConditionGraphMenuLoopedTask
-CreateConditionGraphMenuLoopedTask: @ 0x081CD58C
+CreateConditionGraphMenuLoopedTask:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xc
@@ -5739,7 +5739,7 @@ _081CD5C0: .4byte GetConditionGraphMenuLoopedTaskActive
 	thumb_func_end CreateConditionGraphMenuLoopedTask
 
 	thumb_func_start IsConditionGraphMenuLoopedTaskActive
-IsConditionGraphMenuLoopedTaskActive: @ 0x081CD5C4
+IsConditionGraphMenuLoopedTaskActive:
 	push {lr}
 	movs r0, #0xc
 	bl GetSubstructPtr
@@ -5756,7 +5756,7 @@ _081CD5DC: .4byte 0x1810
 	thumb_func_end IsConditionGraphMenuLoopedTaskActive
 
 	thumb_func_start GetConditionGraphMenuLoopedTaskActive
-GetConditionGraphMenuLoopedTaskActive: @ 0x081CD5E0
+GetConditionGraphMenuLoopedTaskActive:
 	push {lr}
 	movs r0, #0xc
 	bl GetSubstructPtr
@@ -5768,7 +5768,7 @@ GetConditionGraphMenuLoopedTaskActive: @ 0x081CD5E0
 	thumb_func_end GetConditionGraphMenuLoopedTaskActive
 
 	thumb_func_start LoopedTask_OpenConditionGraphMenu
-LoopedTask_OpenConditionGraphMenu: @ 0x081CD5F4
+LoopedTask_OpenConditionGraphMenu:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -6228,7 +6228,7 @@ _081CDA26:
 	thumb_func_end LoopedTask_OpenConditionGraphMenu
 
 	thumb_func_start LoopedTask_ExitConditionGraphMenu
-LoopedTask_ExitConditionGraphMenu: @ 0x081CDA30
+LoopedTask_ExitConditionGraphMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xc
@@ -6313,7 +6313,7 @@ _081CDAD6:
 	thumb_func_end LoopedTask_ExitConditionGraphMenu
 
 	thumb_func_start LoopedTask_TransitionMons
-LoopedTask_TransitionMons: @ 0x081CDADC
+LoopedTask_TransitionMons:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0xc
@@ -6472,7 +6472,7 @@ _081CDC32:
 	thumb_func_end LoopedTask_TransitionMons
 
 	thumb_func_start LoopedTask_MoveCursorNoTransition
-LoopedTask_MoveCursorNoTransition: @ 0x081CDC38
+LoopedTask_MoveCursorNoTransition:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xc
@@ -6597,7 +6597,7 @@ _081CDD3E:
 	thumb_func_end LoopedTask_MoveCursorNoTransition
 
 	thumb_func_start LoopedTask_SlideMonOut
-LoopedTask_SlideMonOut: @ 0x081CDD44
+LoopedTask_SlideMonOut:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xc
@@ -6702,7 +6702,7 @@ _081CDE14:
 	thumb_func_end LoopedTask_SlideMonOut
 
 	thumb_func_start LoopedTask_OpenMonMarkingsWindow
-LoopedTask_OpenMonMarkingsWindow: @ 0x081CDE1C
+LoopedTask_OpenMonMarkingsWindow:
 	push {lr}
 	cmp r0, #1
 	beq _081CDE46
@@ -6743,7 +6743,7 @@ _081CDE5C:
 	thumb_func_end LoopedTask_OpenMonMarkingsWindow
 
 	thumb_func_start LoopedTask_CloseMonMarkingsWindow
-LoopedTask_CloseMonMarkingsWindow: @ 0x081CDE60
+LoopedTask_CloseMonMarkingsWindow:
 	push {lr}
 	cmp r0, #1
 	beq _081CDE7E
@@ -6779,7 +6779,7 @@ _081CDE94:
 	thumb_func_end LoopedTask_CloseMonMarkingsWindow
 
 	thumb_func_start UnusedPrintNumberString
-UnusedPrintNumberString: @ 0x081CDE98
+UnusedPrintNumberString:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -6795,7 +6795,7 @@ _081CDEB0: .4byte gText_Number2
 	thumb_func_end UnusedPrintNumberString
 
 	thumb_func_start UpdateConditionGraphMenuWindows
-UpdateConditionGraphMenuWindows: @ 0x081CDEB4
+UpdateConditionGraphMenuWindows:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	lsls r0, r0, #0x18
@@ -7009,7 +7009,7 @@ _081CE05E:
 	thumb_func_end UpdateConditionGraphMenuWindows
 
 	thumb_func_start CopyUnusedConditionWindowsToVram
-CopyUnusedConditionWindowsToVram: @ 0x081CE068
+CopyUnusedConditionWindowsToVram:
 	push {r4, lr}
 	movs r0, #0xc
 	bl GetSubstructPtr
@@ -7033,7 +7033,7 @@ _081CE094: .4byte 0x1823
 	thumb_func_end CopyUnusedConditionWindowsToVram
 
 	thumb_func_start SpriteCB_PartyPokeball
-SpriteCB_PartyPokeball: @ 0x081CE098
+SpriteCB_PartyPokeball:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x2e
@@ -7058,7 +7058,7 @@ _081CE0BE:
 	thumb_func_end SpriteCB_PartyPokeball
 
 	thumb_func_start HighlightCurrentPartyIndexPokeball
-HighlightCurrentPartyIndexPokeball: @ 0x081CE0C4
+HighlightCurrentPartyIndexPokeball:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl GetConditionGraphCurrentListIndex
@@ -7089,7 +7089,7 @@ _081CE0E6:
 	thumb_func_end HighlightCurrentPartyIndexPokeball
 
 	thumb_func_start MonMarkingsCallback
-MonMarkingsCallback: @ 0x081CE0FC
+MonMarkingsCallback:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TryGetMonMarkId
@@ -7105,7 +7105,7 @@ MonMarkingsCallback: @ 0x081CE0FC
 	thumb_func_end MonMarkingsCallback
 
 	thumb_func_start CreateMonMarkingsOrPokeballIndicators
-CreateMonMarkingsOrPokeballIndicators: @ 0x081CE118
+CreateMonMarkingsOrPokeballIndicators:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7355,7 +7355,7 @@ _081CE324: .4byte 0x1806
 	thumb_func_end CreateMonMarkingsOrPokeballIndicators
 
 	thumb_func_start FreeConditionMenuGfx
-FreeConditionMenuGfx: @ 0x081CE328
+FreeConditionMenuGfx:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl IsConditionMenuSearchMode
@@ -7432,7 +7432,7 @@ _081CE3D0: .4byte 0x1816
 	thumb_func_end FreeConditionMenuGfx
 
 	thumb_func_start FreeConditionGraphMenuSubstruct2
-FreeConditionGraphMenuSubstruct2: @ 0x081CE3D4
+FreeConditionGraphMenuSubstruct2:
 	push {r4, lr}
 	movs r0, #0xc
 	bl GetSubstructPtr
@@ -7480,7 +7480,7 @@ _081CE424:
 	thumb_func_end FreeConditionGraphMenuSubstruct2
 
 	thumb_func_start MonPicGfxSpriteCallback
-MonPicGfxSpriteCallback: @ 0x081CE444
+MonPicGfxSpriteCallback:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xc
@@ -7498,7 +7498,7 @@ _081CE460: .4byte 0x1814
 	thumb_func_end MonPicGfxSpriteCallback
 
 	thumb_func_start CreateConditionMonPic
-CreateConditionMonPic: @ 0x081CE464
+CreateConditionMonPic:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7616,13 +7616,13 @@ _081CE55A:
 	bx r0
 	.align 2, 0
 _081CE568: .4byte 0x0000181C
-_081CE56C: .4byte 0x040000D4
+_081CE56C: .4byte REG_DMA3
 _081CE570: .4byte 0x80000400
 _081CE574: .4byte 0x1818
 	thumb_func_end CreateConditionMonPic
 
 	thumb_func_start VBlankCB_PokenavConditionGraph
-VBlankCB_PokenavConditionGraph: @ 0x081CE578
+VBlankCB_PokenavConditionGraph:
 	push {r4, lr}
 	bl GetConditionGraphPtr
 	adds r4, r0, #0
@@ -7638,7 +7638,7 @@ VBlankCB_PokenavConditionGraph: @ 0x081CE578
 	thumb_func_end VBlankCB_PokenavConditionGraph
 
 	thumb_func_start SetExitVBlank
-SetExitVBlank: @ 0x081CE59C
+SetExitVBlank:
 	push {lr}
 	bl SetPokenavVBlankCallback
 	pop {r0}
@@ -7647,7 +7647,7 @@ SetExitVBlank: @ 0x081CE59C
 	thumb_func_end SetExitVBlank
 
 	thumb_func_start ToggleGraphData
-ToggleGraphData: @ 0x081CE5A8
+ToggleGraphData:
 	push {lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -7665,7 +7665,7 @@ _081CE5BE:
 	thumb_func_end ToggleGraphData
 
 	thumb_func_start DoConditionGraphEnterTransition
-DoConditionGraphEnterTransition: @ 0x081CE5C4
+DoConditionGraphEnterTransition:
 	push {r4, lr}
 	bl GetConditionGraphPtr
 	adds r4, r0, #0
@@ -7689,11 +7689,11 @@ DoConditionGraphEnterTransition: @ 0x081CE5C4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CE5F8: .4byte 0x030012B0
+_081CE5F8: .4byte sPokenavMatchCallGfxWork1
 	thumb_func_end DoConditionGraphEnterTransition
 
 	thumb_func_start DoConditionGraphExitTransition
-DoConditionGraphExitTransition: @ 0x081CE5FC
+DoConditionGraphExitTransition:
 	push {r4, r5, lr}
 	bl GetConditionGraphPtr
 	adds r5, r0, #0
@@ -7731,7 +7731,7 @@ _081CE640:
 	thumb_func_end DoConditionGraphExitTransition
 
 	thumb_func_start GetMonMarkingsData
-GetMonMarkingsData: @ 0x081CE648
+GetMonMarkingsData:
 	push {r4, lr}
 	movs r0, #0xc
 	bl GetSubstructPtr
@@ -7754,7 +7754,7 @@ _081CE66C: .4byte 0x1828
 	thumb_func_end GetMonMarkingsData
 
 	thumb_func_start PokenavCallback_Init_ConditionSearch
-PokenavCallback_Init_ConditionSearch: @ 0x081CE670
+PokenavCallback_Init_ConditionSearch:
 	push {r4, lr}
 	movs r0, #7
 	movs r1, #0x24
@@ -7798,7 +7798,7 @@ _081CE6C6:
 	thumb_func_end PokenavCallback_Init_ConditionSearch
 
 	thumb_func_start PokenavCallback_Init_ReturnToMonSearchList
-PokenavCallback_Init_ReturnToMonSearchList: @ 0x081CE6CC
+PokenavCallback_Init_ReturnToMonSearchList:
 	push {r4, lr}
 	movs r0, #7
 	movs r1, #0x24
@@ -7833,7 +7833,7 @@ _081CE70A:
 	thumb_func_end PokenavCallback_Init_ReturnToMonSearchList
 
 	thumb_func_start GetConditionSearchResultsCallback
-GetConditionSearchResultsCallback: @ 0x081CE710
+GetConditionSearchResultsCallback:
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -7845,7 +7845,7 @@ GetConditionSearchResultsCallback: @ 0x081CE710
 	thumb_func_end GetConditionSearchResultsCallback
 
 	thumb_func_start FreeSearchResultSubstruct1
-FreeSearchResultSubstruct1: @ 0x081CE724
+FreeSearchResultSubstruct1:
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -7863,7 +7863,7 @@ _081CE738:
 	thumb_func_end FreeSearchResultSubstruct1
 
 	thumb_func_start HandleConditionSearchInput_WaitSetup
-HandleConditionSearchInput_WaitSetup: @ 0x081CE744
+HandleConditionSearchInput_WaitSetup:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
@@ -7882,7 +7882,7 @@ _081CE760: .4byte HandleConditionSearchInput
 	thumb_func_end HandleConditionSearchInput_WaitSetup
 
 	thumb_func_start HandleConditionSearchInput
-HandleConditionSearchInput: @ 0x081CE764
+HandleConditionSearchInput:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r2, _081CE778
@@ -7956,7 +7956,7 @@ _081CE7E0: .4byte OpenConditionGraphFromSearchList
 	thumb_func_end HandleConditionSearchInput
 
 	thumb_func_start ReturnToConditionSearchList
-ReturnToConditionSearchList: @ 0x081CE7E4
+ReturnToConditionSearchList:
 	ldr r0, _081CE7E8
 	bx lr
 	.align 2, 0
@@ -7964,7 +7964,7 @@ _081CE7E8: .4byte 0x000186A3
 	thumb_func_end ReturnToConditionSearchList
 
 	thumb_func_start OpenConditionGraphFromSearchList
-OpenConditionGraphFromSearchList: @ 0x081CE7EC
+OpenConditionGraphFromSearchList:
 	ldr r0, _081CE7F0
 	bx lr
 	.align 2, 0
@@ -7972,7 +7972,7 @@ _081CE7F0: .4byte 0x000186A9
 	thumb_func_end OpenConditionGraphFromSearchList
 
 	thumb_func_start GetReturningFromGraph
-GetReturningFromGraph: @ 0x081CE7F4
+GetReturningFromGraph:
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -7983,7 +7983,7 @@ GetReturningFromGraph: @ 0x081CE7F4
 	thumb_func_end GetReturningFromGraph
 
 	thumb_func_start GetSearchResultsMonDataList
-GetSearchResultsMonDataList: @ 0x081CE804
+GetSearchResultsMonDataList:
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -7994,7 +7994,7 @@ GetSearchResultsMonDataList: @ 0x081CE804
 	thumb_func_end GetSearchResultsMonDataList
 
 	thumb_func_start GetSearchResultsMonListCount
-GetSearchResultsMonListCount: @ 0x081CE814
+GetSearchResultsMonListCount:
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -8005,7 +8005,7 @@ GetSearchResultsMonListCount: @ 0x081CE814
 	thumb_func_end GetSearchResultsMonListCount
 
 	thumb_func_start GetSearchResultsSelectedMonRank
-GetSearchResultsSelectedMonRank: @ 0x081CE824
+GetSearchResultsSelectedMonRank:
 	push {r4, lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -8021,7 +8021,7 @@ GetSearchResultsSelectedMonRank: @ 0x081CE824
 	thumb_func_end GetSearchResultsSelectedMonRank
 
 	thumb_func_start GetSearchResultsCurrentListIndex
-GetSearchResultsCurrentListIndex: @ 0x081CE840
+GetSearchResultsCurrentListIndex:
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -8032,7 +8032,7 @@ GetSearchResultsCurrentListIndex: @ 0x081CE840
 	thumb_func_end GetSearchResultsCurrentListIndex
 
 	thumb_func_start GetConditionSearchLoopedTask
-GetConditionSearchLoopedTask: @ 0x081CE850
+GetConditionSearchLoopedTask:
 	push {lr}
 	ldr r2, _081CE864
 	lsls r1, r0, #2
@@ -8046,7 +8046,7 @@ _081CE864: .4byte sConditionSearchLoopedTaskFuncs
 	thumb_func_end GetConditionSearchLoopedTask
 
 	thumb_func_start BuildPartyMonSearchResults
-BuildPartyMonSearchResults: @ 0x081CE868
+BuildPartyMonSearchResults:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	movs r0, #7
@@ -8117,7 +8117,7 @@ _081CE8F4: .4byte 0x0000FFFF
 	thumb_func_end BuildPartyMonSearchResults
 
 	thumb_func_start InitBoxMonSearchResults
-InitBoxMonSearchResults: @ 0x081CE8F8
+InitBoxMonSearchResults:
 	push {lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -8130,7 +8130,7 @@ InitBoxMonSearchResults: @ 0x081CE8F8
 	thumb_func_end InitBoxMonSearchResults
 
 	thumb_func_start BuildBoxMonSearchResults
-BuildBoxMonSearchResults: @ 0x081CE90C
+BuildBoxMonSearchResults:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8214,7 +8214,7 @@ _081CE99E:
 	thumb_func_end BuildBoxMonSearchResults
 
 	thumb_func_start ConvertConditionsToListRanks
-ConvertConditionsToListRanks: @ 0x081CE9AC
+ConvertConditionsToListRanks:
 	push {r4, r5, r6, lr}
 	movs r0, #7
 	bl GetSubstructPtr
@@ -8259,7 +8259,7 @@ _081CE9EC:
 	thumb_func_end ConvertConditionsToListRanks
 
 	thumb_func_start InsertMonListItem
-InsertMonListItem: @ 0x081CE9F8
+InsertMonListItem:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
@@ -8323,7 +8323,7 @@ _081CEA4C:
 	thumb_func_end InsertMonListItem
 
 	thumb_func_start OpenConditionSearchResults
-OpenConditionSearchResults: @ 0x081CEA64
+OpenConditionSearchResults:
 	push {r4, lr}
 	movs r1, #0x81
 	lsls r1, r1, #4
@@ -8354,7 +8354,7 @@ _081CEA96:
 	thumb_func_end OpenConditionSearchResults
 
 	thumb_func_start OpenConditionSearchListFromGraph
-OpenConditionSearchListFromGraph: @ 0x081CEA9C
+OpenConditionSearchListFromGraph:
 	push {r4, lr}
 	movs r1, #0x81
 	lsls r1, r1, #4
@@ -8384,7 +8384,7 @@ _081CEACE:
 	thumb_func_end OpenConditionSearchListFromGraph
 
 	thumb_func_start CreateSearchResultsLoopedTask
-CreateSearchResultsLoopedTask: @ 0x081CEAD4
+CreateSearchResultsLoopedTask:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #8
@@ -8408,7 +8408,7 @@ _081CEB00: .4byte GetSearchResultCurrentLoopedTaskActive
 	thumb_func_end CreateSearchResultsLoopedTask
 
 	thumb_func_start IsSearchResultLoopedTaskActive
-IsSearchResultLoopedTaskActive: @ 0x081CEB04
+IsSearchResultLoopedTaskActive:
 	push {lr}
 	movs r0, #8
 	bl GetSubstructPtr
@@ -8419,7 +8419,7 @@ IsSearchResultLoopedTaskActive: @ 0x081CEB04
 	thumb_func_end IsSearchResultLoopedTaskActive
 
 	thumb_func_start GetSearchResultCurrentLoopedTaskActive
-GetSearchResultCurrentLoopedTaskActive: @ 0x081CEB18
+GetSearchResultCurrentLoopedTaskActive:
 	push {lr}
 	movs r0, #8
 	bl GetSubstructPtr
@@ -8431,7 +8431,7 @@ GetSearchResultCurrentLoopedTaskActive: @ 0x081CEB18
 	thumb_func_end GetSearchResultCurrentLoopedTaskActive
 
 	thumb_func_start FreeSearchResultSubstruct2
-FreeSearchResultSubstruct2: @ 0x081CEB2C
+FreeSearchResultSubstruct2:
 	push {r4, lr}
 	movs r0, #8
 	bl GetSubstructPtr
@@ -8447,7 +8447,7 @@ FreeSearchResultSubstruct2: @ 0x081CEB2C
 	thumb_func_end FreeSearchResultSubstruct2
 
 	thumb_func_start LoopedTask_OpenConditionSearchResults
-LoopedTask_OpenConditionSearchResults: @ 0x081CEB4C
+LoopedTask_OpenConditionSearchResults:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -8600,7 +8600,7 @@ _081CECA4:
 	thumb_func_end LoopedTask_OpenConditionSearchResults
 
 	thumb_func_start LoopedTask_MoveSearchListCursorUp
-LoopedTask_MoveSearchListCursorUp: @ 0x081CECAC
+LoopedTask_MoveSearchListCursorUp:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #8
@@ -8660,7 +8660,7 @@ _081CED0E:
 	thumb_func_end LoopedTask_MoveSearchListCursorUp
 
 	thumb_func_start LoopedTask_MoveSearchListCursorDown
-LoopedTask_MoveSearchListCursorDown: @ 0x081CED14
+LoopedTask_MoveSearchListCursorDown:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #8
@@ -8720,7 +8720,7 @@ _081CED76:
 	thumb_func_end LoopedTask_MoveSearchListCursorDown
 
 	thumb_func_start LoopedTask_MoveSearchListPageUp
-LoopedTask_MoveSearchListPageUp: @ 0x081CED7C
+LoopedTask_MoveSearchListPageUp:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #8
@@ -8780,7 +8780,7 @@ _081CEDDE:
 	thumb_func_end LoopedTask_MoveSearchListPageUp
 
 	thumb_func_start LoopedTask_MoveSearchListPageDown
-LoopedTask_MoveSearchListPageDown: @ 0x081CEDE4
+LoopedTask_MoveSearchListPageDown:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #8
@@ -8840,7 +8840,7 @@ _081CEE46:
 	thumb_func_end LoopedTask_MoveSearchListPageDown
 
 	thumb_func_start LoopedTask_ExitConditionSearchMenu
-LoopedTask_ExitConditionSearchMenu: @ 0x081CEE4C
+LoopedTask_ExitConditionSearchMenu:
 	push {lr}
 	cmp r0, #0
 	beq _081CEE58
@@ -8876,7 +8876,7 @@ _081CEE86:
 	thumb_func_end LoopedTask_ExitConditionSearchMenu
 
 	thumb_func_start LoopedTask_SelectSearchResult
-LoopedTask_SelectSearchResult: @ 0x081CEE8C
+LoopedTask_SelectSearchResult:
 	push {lr}
 	cmp r0, #0
 	beq _081CEE98
@@ -8905,7 +8905,7 @@ _081CEEB6:
 	thumb_func_end LoopedTask_SelectSearchResult
 
 	thumb_func_start AddSearchResultListMenuWindow
-AddSearchResultListMenuWindow: @ 0x081CEEBC
+AddSearchResultListMenuWindow:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081CEEE4
@@ -8927,7 +8927,7 @@ _081CEEE4: .4byte sSearchResultListMenuWindowTemplate
 	thumb_func_end AddSearchResultListMenuWindow
 
 	thumb_func_start PrintSearchResultListMenuItems
-PrintSearchResultListMenuItems: @ 0x081CEEE8
+PrintSearchResultListMenuItems:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -8972,7 +8972,7 @@ _081CEF48: .4byte gText_NumberIndex
 	thumb_func_end PrintSearchResultListMenuItems
 
 	thumb_func_start CreateSearchResultsList
-CreateSearchResultsList: @ 0x081CEF4C
+CreateSearchResultsList:
 	push {r4, lr}
 	sub sp, #0x18
 	bl GetSearchResultsMonDataList
@@ -9012,7 +9012,7 @@ _081CEF9C: .4byte sConditionSearchResultBgTemplates + 4
 	thumb_func_end CreateSearchResultsList
 
 	thumb_func_start BufferSearchMonListItem
-BufferSearchMonListItem: @ 0x081CEFA0
+BufferSearchMonListItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9120,7 +9120,7 @@ _081CF08C: .4byte gText_PokenavMonInfo_Genderless
 	thumb_func_end BufferSearchMonListItem
 
 	thumb_func_start PokenavCallback_Init_MonRibbonList
-PokenavCallback_Init_MonRibbonList: @ 0x081CF090
+PokenavCallback_Init_MonRibbonList:
 	push {r4, lr}
 	movs r0, #9
 	movs r1, #0x20
@@ -9157,7 +9157,7 @@ _081CF0D2:
 	thumb_func_end PokenavCallback_Init_MonRibbonList
 
 	thumb_func_start PokenavCallback_Init_RibbonsMonListFromSummary
-PokenavCallback_Init_RibbonsMonListFromSummary: @ 0x081CF0D8
+PokenavCallback_Init_RibbonsMonListFromSummary:
 	push {r4, lr}
 	movs r0, #9
 	movs r1, #0x20
@@ -9184,7 +9184,7 @@ _081CF102:
 	thumb_func_end PokenavCallback_Init_RibbonsMonListFromSummary
 
 	thumb_func_start GetRibbonsMonListCallback
-GetRibbonsMonListCallback: @ 0x081CF108
+GetRibbonsMonListCallback:
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9196,7 +9196,7 @@ GetRibbonsMonListCallback: @ 0x081CF108
 	thumb_func_end GetRibbonsMonListCallback
 
 	thumb_func_start FreeRibbonsMonList
-FreeRibbonsMonList: @ 0x081CF11C
+FreeRibbonsMonList:
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9214,7 +9214,7 @@ _081CF130:
 	thumb_func_end FreeRibbonsMonList
 
 	thumb_func_start HandleRibbonsMonListInput_WaitListInit
-HandleRibbonsMonListInput_WaitListInit: @ 0x081CF13C
+HandleRibbonsMonListInput_WaitListInit:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
@@ -9233,7 +9233,7 @@ _081CF158: .4byte HandleRibbonsMonListInput
 	thumb_func_end HandleRibbonsMonListInput_WaitListInit
 
 	thumb_func_start HandleRibbonsMonListInput
-HandleRibbonsMonListInput: @ 0x081CF15C
+HandleRibbonsMonListInput:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r2, _081CF170
@@ -9307,7 +9307,7 @@ _081CF1D8: .4byte RibbonsMonMenu_ToSummaryScreen
 	thumb_func_end HandleRibbonsMonListInput
 
 	thumb_func_start RibbonsMonMenu_ReturnToMainMenu
-RibbonsMonMenu_ReturnToMainMenu: @ 0x081CF1DC
+RibbonsMonMenu_ReturnToMainMenu:
 	ldr r0, _081CF1E0
 	bx lr
 	.align 2, 0
@@ -9315,7 +9315,7 @@ _081CF1E0: .4byte 0x000186A5
 	thumb_func_end RibbonsMonMenu_ReturnToMainMenu
 
 	thumb_func_start RibbonsMonMenu_ToSummaryScreen
-RibbonsMonMenu_ToSummaryScreen: @ 0x081CF1E4
+RibbonsMonMenu_ToSummaryScreen:
 	ldr r0, _081CF1E8
 	bx lr
 	.align 2, 0
@@ -9323,7 +9323,7 @@ _081CF1E8: .4byte 0x000186AD
 	thumb_func_end RibbonsMonMenu_ToSummaryScreen
 
 	thumb_func_start UpdateMonListBgs
-UpdateMonListBgs: @ 0x081CF1EC
+UpdateMonListBgs:
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9334,7 +9334,7 @@ UpdateMonListBgs: @ 0x081CF1EC
 	thumb_func_end UpdateMonListBgs
 
 	thumb_func_start GetMonRibbonMonListData
-GetMonRibbonMonListData: @ 0x081CF1FC
+GetMonRibbonMonListData:
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9345,7 +9345,7 @@ GetMonRibbonMonListData: @ 0x081CF1FC
 	thumb_func_end GetMonRibbonMonListData
 
 	thumb_func_start GetRibbonsMonListCount
-GetRibbonsMonListCount: @ 0x081CF20C
+GetRibbonsMonListCount:
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9356,7 +9356,7 @@ GetRibbonsMonListCount: @ 0x081CF20C
 	thumb_func_end GetRibbonsMonListCount
 
 	thumb_func_start GetMonRibbonSelectedMonData
-GetMonRibbonSelectedMonData: @ 0x081CF21C
+GetMonRibbonSelectedMonData:
 	push {r4, lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9372,7 +9372,7 @@ GetMonRibbonSelectedMonData: @ 0x081CF21C
 	thumb_func_end GetMonRibbonSelectedMonData
 
 	thumb_func_start GetRibbonListMenuCurrIndex
-GetRibbonListMenuCurrIndex: @ 0x081CF238
+GetRibbonListMenuCurrIndex:
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9383,7 +9383,7 @@ GetRibbonListMenuCurrIndex: @ 0x081CF238
 	thumb_func_end GetRibbonListMenuCurrIndex
 
 	thumb_func_start GetMonRibbonListLoopTaskFunc
-GetMonRibbonListLoopTaskFunc: @ 0x081CF248
+GetMonRibbonListLoopTaskFunc:
 	push {lr}
 	ldr r2, _081CF25C
 	lsls r1, r0, #2
@@ -9397,7 +9397,7 @@ _081CF25C: .4byte sMonRibbonListLoopTaskFuncs
 	thumb_func_end GetMonRibbonListLoopTaskFunc
 
 	thumb_func_start BuildPartyMonRibbonList
-BuildPartyMonRibbonList: @ 0x081CF260
+BuildPartyMonRibbonList:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	movs r0, #9
@@ -9474,7 +9474,7 @@ _081CF2FC: .4byte 0x0000FFFF
 	thumb_func_end BuildPartyMonRibbonList
 
 	thumb_func_start InitBoxMonRibbonList
-InitBoxMonRibbonList: @ 0x081CF300
+InitBoxMonRibbonList:
 	push {lr}
 	movs r0, #9
 	bl GetSubstructPtr
@@ -9487,7 +9487,7 @@ InitBoxMonRibbonList: @ 0x081CF300
 	thumb_func_end InitBoxMonRibbonList
 
 	thumb_func_start BuildBoxMonRibbonList
-BuildBoxMonRibbonList: @ 0x081CF314
+BuildBoxMonRibbonList:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -9576,7 +9576,7 @@ _081CF3B0:
 	thumb_func_end BuildBoxMonRibbonList
 
 	thumb_func_start InsertRibbonMonListItem
-InsertRibbonMonListItem: @ 0x081CF3C0
+InsertRibbonMonListItem:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
@@ -9640,7 +9640,7 @@ _081CF414:
 	thumb_func_end InsertRibbonMonListItem
 
 	thumb_func_start PlayerHasRibbonsMon
-PlayerHasRibbonsMon: @ 0x081CF42C
+PlayerHasRibbonsMon:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 _081CF430:
@@ -9705,7 +9705,7 @@ _081CF49E:
 	thumb_func_end PlayerHasRibbonsMon
 
 	thumb_func_start OpenRibbonsMonList
-OpenRibbonsMonList: @ 0x081CF4A4
+OpenRibbonsMonList:
 	push {r4, lr}
 	movs r1, #0x81
 	lsls r1, r1, #4
@@ -9736,7 +9736,7 @@ _081CF4D6:
 	thumb_func_end OpenRibbonsMonList
 
 	thumb_func_start OpenRibbonsMonListFromRibbonsSummary
-OpenRibbonsMonListFromRibbonsSummary: @ 0x081CF4DC
+OpenRibbonsMonListFromRibbonsSummary:
 	push {r4, lr}
 	movs r1, #0x81
 	lsls r1, r1, #4
@@ -9766,7 +9766,7 @@ _081CF50E:
 	thumb_func_end OpenRibbonsMonListFromRibbonsSummary
 
 	thumb_func_start CreateRibbonsMonListLoopedTask
-CreateRibbonsMonListLoopedTask: @ 0x081CF514
+CreateRibbonsMonListLoopedTask:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -9790,7 +9790,7 @@ _081CF540: .4byte GetRibbonsMonCurrentLoopedTaskActive
 	thumb_func_end CreateRibbonsMonListLoopedTask
 
 	thumb_func_start IsRibbonsMonListLoopedTaskActive
-IsRibbonsMonListLoopedTaskActive: @ 0x081CF544
+IsRibbonsMonListLoopedTaskActive:
 	push {lr}
 	movs r0, #0xa
 	bl GetSubstructPtr
@@ -9801,7 +9801,7 @@ IsRibbonsMonListLoopedTaskActive: @ 0x081CF544
 	thumb_func_end IsRibbonsMonListLoopedTaskActive
 
 	thumb_func_start GetRibbonsMonCurrentLoopedTaskActive
-GetRibbonsMonCurrentLoopedTaskActive: @ 0x081CF558
+GetRibbonsMonCurrentLoopedTaskActive:
 	push {lr}
 	movs r0, #0xa
 	bl GetSubstructPtr
@@ -9813,7 +9813,7 @@ GetRibbonsMonCurrentLoopedTaskActive: @ 0x081CF558
 	thumb_func_end GetRibbonsMonCurrentLoopedTaskActive
 
 	thumb_func_start FreeRibbonsMonMenu
-FreeRibbonsMonMenu: @ 0x081CF56C
+FreeRibbonsMonMenu:
 	push {r4, lr}
 	movs r0, #0xa
 	bl GetSubstructPtr
@@ -9829,7 +9829,7 @@ FreeRibbonsMonMenu: @ 0x081CF56C
 	thumb_func_end FreeRibbonsMonMenu
 
 	thumb_func_start LoopedTask_OpenRibbonsMonList
-LoopedTask_OpenRibbonsMonList: @ 0x081CF58C
+LoopedTask_OpenRibbonsMonList:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -9970,7 +9970,7 @@ _081CF6C8:
 	thumb_func_end LoopedTask_OpenRibbonsMonList
 
 	thumb_func_start LoopedTask_RibbonsListMoveCursorUp
-LoopedTask_RibbonsListMoveCursorUp: @ 0x081CF6D0
+LoopedTask_RibbonsListMoveCursorUp:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -10030,7 +10030,7 @@ _081CF732:
 	thumb_func_end LoopedTask_RibbonsListMoveCursorUp
 
 	thumb_func_start LoopedTask_RibbonsListMoveCursorDown
-LoopedTask_RibbonsListMoveCursorDown: @ 0x081CF738
+LoopedTask_RibbonsListMoveCursorDown:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -10090,7 +10090,7 @@ _081CF79A:
 	thumb_func_end LoopedTask_RibbonsListMoveCursorDown
 
 	thumb_func_start LoopedTask_RibbonsListMovePageUp
-LoopedTask_RibbonsListMovePageUp: @ 0x081CF7A0
+LoopedTask_RibbonsListMovePageUp:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -10150,7 +10150,7 @@ _081CF802:
 	thumb_func_end LoopedTask_RibbonsListMovePageUp
 
 	thumb_func_start LoopedTask_RibbonsListMovePageDown
-LoopedTask_RibbonsListMovePageDown: @ 0x081CF808
+LoopedTask_RibbonsListMovePageDown:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -10210,7 +10210,7 @@ _081CF86A:
 	thumb_func_end LoopedTask_RibbonsListMovePageDown
 
 	thumb_func_start LoopedTask_RibbonsListReturnToMainMenu
-LoopedTask_RibbonsListReturnToMainMenu: @ 0x081CF870
+LoopedTask_RibbonsListReturnToMainMenu:
 	push {lr}
 	cmp r0, #0
 	beq _081CF87C
@@ -10246,7 +10246,7 @@ _081CF8AA:
 	thumb_func_end LoopedTask_RibbonsListReturnToMainMenu
 
 	thumb_func_start LoopedTask_RibbonsListOpenSummary
-LoopedTask_RibbonsListOpenSummary: @ 0x081CF8B0
+LoopedTask_RibbonsListOpenSummary:
 	push {lr}
 	cmp r0, #0
 	beq _081CF8BC
@@ -10275,7 +10275,7 @@ _081CF8DA:
 	thumb_func_end LoopedTask_RibbonsListOpenSummary
 
 	thumb_func_start AddRibbonsMonListWindow
-AddRibbonsMonListWindow: @ 0x081CF8E0
+AddRibbonsMonListWindow:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -10328,7 +10328,7 @@ _081CF958: .4byte sText_RibbonsMonListCountTemplate
 	thumb_func_end AddRibbonsMonListWindow
 
 	thumb_func_start UpdateIndexNumberDisplay
-UpdateIndexNumberDisplay: @ 0x081CF95C
+UpdateIndexNumberDisplay:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -10363,7 +10363,7 @@ _081CF9A0: .4byte gStringVar1
 	thumb_func_end UpdateIndexNumberDisplay
 
 	thumb_func_start CreateRibbonMonsList
-CreateRibbonMonsList: @ 0x081CF9A4
+CreateRibbonMonsList:
 	push {r4, lr}
 	sub sp, #0x18
 	bl GetMonRibbonMonListData
@@ -10403,7 +10403,7 @@ _081CF9F4: .4byte sMonRibbonListBgTemplates + 4
 	thumb_func_end CreateRibbonMonsList
 
 	thumb_func_start BufferRibbonMonInfoText
-BufferRibbonMonInfoText: @ 0x081CF9F8
+BufferRibbonMonInfoText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8

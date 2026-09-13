@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AnimConfusionDuck
-AnimConfusionDuck: @ 0x08115F7C
+AnimConfusionDuck:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _08115FB4
@@ -58,7 +58,7 @@ _08115FE4: .4byte AnimConfusionDuckStep
 	thumb_func_end AnimConfusionDuck
 
 	thumb_func_start AnimConfusionDuckStep
-AnimConfusionDuckStep: @ 0x08115FE8
+AnimConfusionDuckStep:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -112,7 +112,7 @@ _08116046:
 	thumb_func_end AnimConfusionDuckStep
 
 	thumb_func_start AnimSimplePaletteBlend
-AnimSimplePaletteBlend: @ 0x0811604C
+AnimSimplePaletteBlend:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -145,7 +145,7 @@ _08116088: .4byte AnimSimplePaletteBlendStep
 	thumb_func_end AnimSimplePaletteBlend
 
 	thumb_func_start UnpackSelectedBattleAnimPalettes
-UnpackSelectedBattleAnimPalettes: @ 0x0811608C
+UnpackSelectedBattleAnimPalettes:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -184,7 +184,7 @@ UnpackSelectedBattleAnimPalettes: @ 0x0811608C
 	thumb_func_end UnpackSelectedBattleAnimPalettes
 
 	thumb_func_start AnimSimplePaletteBlendStep
-AnimSimplePaletteBlendStep: @ 0x081160D4
+AnimSimplePaletteBlendStep:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081160F0
@@ -203,7 +203,7 @@ _081160F0: .4byte gPaletteFade
 	thumb_func_end AnimSimplePaletteBlendStep
 
 	thumb_func_start AnimComplexPaletteBlend
-AnimComplexPaletteBlend: @ 0x081160F4
+AnimComplexPaletteBlend:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _08116140
@@ -319,7 +319,7 @@ _081161CC:
 	thumb_func_end AnimComplexPaletteBlend_Step1
 
 	thumb_func_start AnimComplexPaletteBlend_Step2
-AnimComplexPaletteBlend_Step2: @ 0x081161D4
+AnimComplexPaletteBlend_Step2:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08116200
@@ -419,13 +419,13 @@ AnimTask_BlendColorCycle:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116298: .4byte 0x03005B60
+_08116298: .4byte gTasks
 _0811629C: .4byte gBattleAnimArgs
 _081162A0: .4byte AnimTask_BlendColorCycleLoop
 	thumb_func_end AnimTask_BlendColorCycle
 
 	thumb_func_start BlendColorCycle
-BlendColorCycle: @ 0x081162A4
+BlendColorCycle:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -463,11 +463,11 @@ BlendColorCycle: @ 0x081162A4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081162F0: .4byte 0x03005B60
+_081162F0: .4byte gTasks
 	thumb_func_end BlendColorCycle
 
 	thumb_func_start AnimTask_BlendColorCycleLoop
-AnimTask_BlendColorCycleLoop: @ 0x081162F4
+AnimTask_BlendColorCycleLoop:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -498,7 +498,7 @@ AnimTask_BlendColorCycleLoop: @ 0x081162F4
 	b _08116338
 	.align 2, 0
 _0811632C: .4byte gPaletteFade
-_08116330: .4byte 0x03005B60
+_08116330: .4byte gTasks
 _08116334:
 	ldrb r1, [r3, #0x10]
 	ldrb r2, [r3, #0xe]
@@ -525,7 +525,7 @@ _08116356:
 	thumb_func_end AnimTask_BlendColorCycleLoop
 
 	thumb_func_start AnimTask_BlendColorCycleExclude
-AnimTask_BlendColorCycleExclude: @ 0x0811635C
+AnimTask_BlendColorCycleExclude:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -611,7 +611,7 @@ _081163D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116400: .4byte 0x03005B60
+_08116400: .4byte gTasks
 _08116404: .4byte gBattleAnimArgs
 _08116408: .4byte gBattlersCount
 _0811640C: .4byte gBattleAnimAttacker
@@ -658,7 +658,7 @@ BlendColorCycleExclude:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116464: .4byte 0x03005B60
+_08116464: .4byte gTasks
 	thumb_func_end BlendColorCycleExclude
 
 	thumb_func_start AnimTask_BlendColorCycleExcludeLoop
@@ -693,7 +693,7 @@ AnimTask_BlendColorCycleExcludeLoop:
 	b _081164AC
 	.align 2, 0
 _081164A0: .4byte gPaletteFade
-_081164A4: .4byte 0x03005B60
+_081164A4: .4byte gTasks
 _081164A8:
 	ldrb r1, [r3, #0x10]
 	ldrb r2, [r3, #0xe]
@@ -720,7 +720,7 @@ _081164CA:
 	thumb_func_end AnimTask_BlendColorCycleExcludeLoop
 
 	thumb_func_start AnimTask_BlendColorCycleByTag
-AnimTask_BlendColorCycleByTag: @ 0x081164D0
+AnimTask_BlendColorCycleByTag:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -754,7 +754,7 @@ AnimTask_BlendColorCycleByTag: @ 0x081164D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116514: .4byte 0x03005B60
+_08116514: .4byte gTasks
 _08116518: .4byte gBattleAnimArgs
 _0811651C: .4byte AnimTask_BlendColorCycleByTagLoop
 	thumb_func_end AnimTask_BlendColorCycleByTag
@@ -803,11 +803,11 @@ BlendColorCycleByTag:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116578: .4byte 0x03005B60
+_08116578: .4byte gTasks
 	thumb_func_end BlendColorCycleByTag
 
 	thumb_func_start AnimTask_BlendColorCycleByTagLoop
-AnimTask_BlendColorCycleByTagLoop: @ 0x0811657C
+AnimTask_BlendColorCycleByTagLoop:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -838,7 +838,7 @@ AnimTask_BlendColorCycleByTagLoop: @ 0x0811657C
 	b _081165C0
 	.align 2, 0
 _081165B4: .4byte gPaletteFade
-_081165B8: .4byte 0x03005B60
+_081165B8: .4byte gTasks
 _081165BC:
 	ldrb r1, [r3, #0x10]
 	ldrb r2, [r3, #0xe]
@@ -865,7 +865,7 @@ _081165DE:
 	thumb_func_end AnimTask_BlendColorCycleByTagLoop
 
 	thumb_func_start AnimTask_FlashAnimTagWithColor
-AnimTask_FlashAnimTagWithColor: @ 0x081165E4
+AnimTask_FlashAnimTagWithColor:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -913,7 +913,7 @@ AnimTask_FlashAnimTagWithColor: @ 0x081165E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116644: .4byte 0x03005B60
+_08116644: .4byte gTasks
 _08116648: .4byte gBattleAnimArgs
 _0811664C: .4byte AnimTask_FlashAnimTagWithColor_Step1
 	thumb_func_end AnimTask_FlashAnimTagWithColor
@@ -938,7 +938,7 @@ AnimTask_FlashAnimTagWithColor_Step1:
 	strh r0, [r4, #8]
 	b _081166FC
 	.align 2, 0
-_08116674: .4byte 0x03005B60
+_08116674: .4byte gTasks
 _08116678:
 	ldr r0, _08116694
 	ldrb r1, [r0, #7]
@@ -1010,7 +1010,7 @@ _081166FC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116704: .4byte 0x03005B60
+_08116704: .4byte gTasks
 	thumb_func_end AnimTask_FlashAnimTagWithColor_Step1
 
 	thumb_func_start AnimTask_FlashAnimTagWithColor_Step2
@@ -1054,7 +1054,7 @@ _0811674E:
 	bx r0
 	.align 2, 0
 _08116758: .4byte gPaletteFade
-_0811675C: .4byte 0x03005B60
+_0811675C: .4byte gTasks
 	thumb_func_end AnimTask_FlashAnimTagWithColor_Step2
 
 	thumb_func_start AnimTask_InvertScreenColor
@@ -1125,7 +1125,7 @@ _081167E0: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_InvertScreenColor
 
 	thumb_func_start AnimTask_TintPalettes
-AnimTask_TintPalettes: @ 0x081167E4
+AnimTask_TintPalettes:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1251,17 +1251,17 @@ _081168CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081168D8: .4byte 0x03005B60
+_081168D8: .4byte gTasks
 _081168DC: .4byte gBattleAnimArgs
 _081168E0: .4byte gBattleAnimAttacker
 _081168E4: .4byte gBattleAnimTarget
 _081168E8: .4byte 0x0000FFFF
 _081168EC: .4byte gSprites
-_081168F0: .4byte 0x03005AD0
+_081168F0: .4byte sRuntimeWork7
 	thumb_func_end AnimTask_TintPalettes
 
 	thumb_func_start AnimShakeMonOrBattlePlatforms
-AnimShakeMonOrBattlePlatforms: @ 0x081168F4
+AnimShakeMonOrBattlePlatforms:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r4, #0
@@ -1439,7 +1439,7 @@ _08116A40: .4byte gBattlerSpriteIds
 	thumb_func_end AnimShakeMonOrBattlePlatforms_Step
 
 	thumb_func_start AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled
-AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled: @ 0x08116A44
+AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled:
 	push {r4, r5, r6, lr}
 	ldr r6, _08116AB8
 	ldr r4, _08116ABC
@@ -1530,7 +1530,7 @@ _08116AE8:
 	thumb_func_end AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled
 
 	thumb_func_start AnimTask_ShakeBattlePlatforms
-AnimTask_ShakeBattlePlatforms: @ 0x08116AF4
+AnimTask_ShakeBattlePlatforms:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1563,7 +1563,7 @@ AnimTask_ShakeBattlePlatforms: @ 0x08116AF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116B34: .4byte 0x03005B60
+_08116B34: .4byte gTasks
 _08116B38: .4byte gBattleAnimArgs
 _08116B3C: .4byte gBattle_BG3_X
 _08116B40: .4byte gBattle_BG3_Y
@@ -1571,7 +1571,7 @@ _08116B44: .4byte AnimTask_ShakeBattlePlatforms_Step + 1
 	thumb_func_end AnimTask_ShakeBattlePlatforms
 
 	thumb_func_start AnimTask_ShakeBattlePlatforms_Step
-AnimTask_ShakeBattlePlatforms_Step: @ 0x08116B48
+AnimTask_ShakeBattlePlatforms_Step:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1597,7 +1597,7 @@ AnimTask_ShakeBattlePlatforms_Step: @ 0x08116B48
 	rsbs r0, r0, #0
 	b _08116B82
 	.align 2, 0
-_08116B78: .4byte 0x03005B60
+_08116B78: .4byte gTasks
 _08116B7C: .4byte gBattle_BG3_X
 _08116B80:
 	ldrh r0, [r3, #8]
@@ -1650,7 +1650,7 @@ _08116BD2:
 	thumb_func_end AnimTask_ShakeBattlePlatforms_Step
 
 	thumb_func_start AnimHitSplatBasic
-AnimHitSplatBasic: @ 0x08116BD8
+AnimHitSplatBasic:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _08116BF8
@@ -1685,7 +1685,7 @@ _08116C1C: .4byte DestroyAnimSprite
 	thumb_func_end AnimHitSplatBasic
 
 	thumb_func_start AnimHitSplatPersistent
-AnimHitSplatPersistent: @ 0x08116C20
+AnimHitSplatPersistent:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _08116C40
@@ -1724,7 +1724,7 @@ _08116C6C: .4byte DestroyAnimSpriteAfterTimer
 	thumb_func_end AnimHitSplatPersistent
 
 	thumb_func_start AnimHitSplatHandleInvert
-AnimHitSplatHandleInvert: @ 0x08116C70
+AnimHitSplatHandleInvert:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08116CA0
@@ -1753,7 +1753,7 @@ _08116CA4: .4byte gBattleAnimArgs
 	thumb_func_end AnimHitSplatHandleInvert
 
 	thumb_func_start AnimHitSplatRandom
-AnimHitSplatRandom: @ 0x08116CA8
+AnimHitSplatRandom:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _08116CE0
@@ -1822,7 +1822,7 @@ _08116D3C: .4byte RunStoredCallbackWhenAffineAnimEnds
 	thumb_func_end AnimHitSplatRandom
 
 	thumb_func_start AnimHitSplatOnMonEdge
-AnimHitSplatOnMonEdge: @ 0x08116D40
+AnimHitSplatOnMonEdge:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _08116DA0
@@ -1875,7 +1875,7 @@ _08116DAC: .4byte RunStoredCallbackWhenAffineAnimEnds
 	thumb_func_end AnimHitSplatOnMonEdge
 
 	thumb_func_start AnimCrossImpact
-AnimCrossImpact: @ 0x08116DB0
+AnimCrossImpact:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08116DC8
@@ -1912,7 +1912,7 @@ _08116DF4: .4byte WaitAnimForDuration
 	thumb_func_end AnimCrossImpact
 
 	thumb_func_start AnimFlashingHitSplat
-AnimFlashingHitSplat: @ 0x08116DF8
+AnimFlashingHitSplat:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _08116E18
@@ -1943,7 +1943,7 @@ _08116E30: .4byte AnimFlashingHitSplat_Step + 1
 	thumb_func_end AnimFlashingHitSplat
 
 	thumb_func_start AnimFlashingHitSplat_Step
-AnimFlashingHitSplat_Step: @ 0x08116E34
+AnimFlashingHitSplat_Step:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0x3e

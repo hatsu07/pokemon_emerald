@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start StartWeather
-StartWeather: @ 0x080AA8A0
+StartWeather:
 	push {r4, r5, r6, lr}
 	ldr r0, _080AA964
 	bl FuncIsActiveTask
@@ -112,7 +112,7 @@ _080AA990: .4byte 0x000006C9
 	thumb_func_end StartWeather
 
 	thumb_func_start SetNextWeather
-SetNextWeather: @ 0x080AA994
+SetNextWeather:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -165,7 +165,7 @@ _080AA9FC: .4byte 0x000006CE
 	thumb_func_end SetNextWeather
 
 	thumb_func_start SetCurrentAndNextWeather
-SetCurrentAndNextWeather: @ 0x080AAA00
+SetCurrentAndNextWeather:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -188,7 +188,7 @@ _080AAA28: .4byte 0x000006D1
 	thumb_func_end SetCurrentAndNextWeather
 
 	thumb_func_start SetCurrentAndNextWeatherNoDelay
-SetCurrentAndNextWeatherNoDelay: @ 0x080AAA2C
+SetCurrentAndNextWeatherNoDelay:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -215,7 +215,7 @@ _080AAA58: .4byte gWeather
 	thumb_func_end SetCurrentAndNextWeatherNoDelay
 
 	thumb_func_start Task_WeatherInit
-Task_WeatherInit: @ 0x080AAA5C
+Task_WeatherInit:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -250,12 +250,12 @@ _080AAA94:
 	.align 2, 0
 _080AAA9C: .4byte gWeather
 _080AAAA0: .4byte sWeatherFuncs
-_080AAAA4: .4byte 0x03005B60
+_080AAAA4: .4byte gTasks
 _080AAAA8: .4byte Task_WeatherMain
 	thumb_func_end Task_WeatherInit
 
 	thumb_func_start Task_WeatherMain
-Task_WeatherMain: @ 0x080AAAAC
+Task_WeatherMain:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -333,7 +333,7 @@ _080AAB38:
 	thumb_func_end Task_WeatherMain
 
 	thumb_func_start None_Main
-None_Main: @ 0x080AAB4C
+None_Main:
 	pop {r3, r4}
 	mov r8, r3
 	mov sb, r4
@@ -348,7 +348,7 @@ _080AAB64: .4byte 0x000006C6
 	thumb_func_end None_Main
 
 	thumb_func_start None_Init
-None_Init: @ 0x080AAB68
+None_Init:
 	ldr r0, _080AAB7C
 	ldr r2, _080AAB80
 	adds r1, r0, r2
@@ -365,19 +365,19 @@ _080AAB84: .4byte 0x000006C2
 	thumb_func_end None_Init
 
 	thumb_func_start SetWeatherScreenFadeOut
-SetWeatherScreenFadeOut: @ 0x080AAB88
+SetWeatherScreenFadeOut:
 	bx lr
 	.align 2, 0
 	thumb_func_end SetWeatherScreenFadeOut
 
 	thumb_func_start None_Finish
-None_Finish: @ 0x080AAB8C
+None_Finish:
 	movs r0, #0
 	bx lr
 	thumb_func_end None_Finish
 
 	thumb_func_start BuildGammaShiftTables
-BuildGammaShiftTables: @ 0x080AAB90
+BuildGammaShiftTables:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -414,7 +414,7 @@ _080AABBC:
 	lsrs r4, r0, #0x10
 	b _080AABE2
 	.align 2, 0
-_080AABD0: .4byte 0x03000F50
+_080AABD0: .4byte sFieldWeatherWork1
 _080AABD4: .4byte gFieldWeatherData_08526EEC
 _080AABD8: .4byte gWeather + 0x460
 _080AABDC: .4byte 0xFFFFFDA0
@@ -530,7 +530,7 @@ _080AAC80:
 	thumb_func_end BuildGammaShiftTables
 
 	thumb_func_start UpdateWeatherGammaShift
-UpdateWeatherGammaShift: @ 0x080AACA4
+UpdateWeatherGammaShift:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080AACD4
 	ldr r1, _080AACD8
@@ -603,7 +603,7 @@ _080AAD28:
 	thumb_func_end UpdateWeatherGammaShift
 
 	thumb_func_start FadeInScreenWithWeather
-FadeInScreenWithWeather: @ 0x080AAD30
+FadeInScreenWithWeather:
 	push {lr}
 	ldr r2, _080AAD68
 	ldr r0, _080AAD6C
@@ -731,7 +731,7 @@ _080AAE44: .4byte 0x000006C6
 	thumb_func_end FadeInScreenWithWeather
 
 	thumb_func_start FadeInScreen_RainShowShade
-FadeInScreen_RainShowShade: @ 0x080AAE48
+FadeInScreen_RainShowShade:
 	push {r4, lr}
 	sub sp, #4
 	ldr r2, _080AAE84
@@ -781,7 +781,7 @@ _080AAEA0:
 	thumb_func_end FadeInScreen_RainShowShade
 
 	thumb_func_start FadeInScreen_Drought
-FadeInScreen_Drought: @ 0x080AAEA8
+FadeInScreen_Drought:
 	push {r4, lr}
 	ldr r2, _080AAEDC
 	ldr r0, _080AAEE0
@@ -828,7 +828,7 @@ _080AAEFA:
 	thumb_func_end FadeInScreen_Drought
 
 	thumb_func_start FadeInScreen_Fog1
-FadeInScreen_Fog1: @ 0x080AAF00
+FadeInScreen_Fog1:
 	push {lr}
 	ldr r2, _080AAF28
 	ldr r1, _080AAF2C
@@ -861,13 +861,13 @@ _080AAF36:
 	thumb_func_end FadeInScreen_Fog1
 
 	thumb_func_start DoNothing
-DoNothing: @ 0x080AAF3C
+DoNothing:
 	bx lr
 	.align 2, 0
 	thumb_func_end DoNothing
 
 	thumb_func_start ApplyGammaShift
-ApplyGammaShift: @ 0x080AAF40
+ApplyGammaShift:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -926,7 +926,7 @@ _080AAF80:
 	mov ip, r4
 	b _080AB03A
 	.align 2, 0
-_080AAFB0: .4byte 0x03000F50
+_080AAFB0: .4byte sFieldWeatherWork1
 _080AAFB4: .4byte gPlttBufferUnfaded
 _080AAFB8: .4byte gPlttBufferFaded
 _080AAFBC:
@@ -1045,7 +1045,7 @@ _080AB06C:
 	mov ip, r4
 	b _080AB100
 	.align 2, 0
-_080AB09C: .4byte 0x03000F50
+_080AB09C: .4byte sFieldWeatherWork1
 _080AB0A0: .4byte gPlttBufferUnfaded
 _080AB0A4: .4byte gPlttBufferFaded
 _080AB0A8:
@@ -1129,7 +1129,7 @@ _080AB140: .4byte gPlttBufferFaded
 	thumb_func_end ApplyGammaShift
 
 	thumb_func_start ApplyGammaShiftWithBlend
-ApplyGammaShiftWithBlend: @ 0x080AB144
+ApplyGammaShiftWithBlend:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1198,7 +1198,7 @@ _080AB19C:
 	mov ip, r4
 	b _080AB266
 	.align 2, 0
-_080AB1CC: .4byte 0x03000F50
+_080AB1CC: .4byte sFieldWeatherWork1
 _080AB1D0:
 	cmp r0, #1
 	bne _080AB1E0
@@ -1300,7 +1300,7 @@ _080AB288: .4byte gPlttBufferFaded
 	thumb_func_end ApplyGammaShiftWithBlend
 
 	thumb_func_start ApplyDroughtGammaShiftWithBlend
-ApplyDroughtGammaShiftWithBlend: @ 0x080AB28C
+ApplyDroughtGammaShiftWithBlend:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1350,7 +1350,7 @@ _080AB2C4:
 	mov r8, r4
 	b _080AB386
 	.align 2, 0
-_080AB2EC: .4byte 0x03000F50
+_080AB2EC: .4byte sFieldWeatherWork1
 _080AB2F0:
 	movs r0, #0
 	mov ip, r0
@@ -1449,7 +1449,7 @@ _080AB3A8: .4byte gPlttBufferFaded
 	thumb_func_end ApplyDroughtGammaShiftWithBlend
 
 	thumb_func_start ApplyFogBlend
-ApplyFogBlend: @ 0x080AB3AC
+ApplyFogBlend:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1595,7 +1595,7 @@ _080AB4AC:
 	thumb_func_end ApplyFogBlend
 
 	thumb_func_start MarkFogSpritePalToLighten
-MarkFogSpritePalToLighten: @ 0x080AB4C8
+MarkFogSpritePalToLighten:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1624,7 +1624,7 @@ _080AB4F8: .4byte 0x000006F4
 	thumb_func_end MarkFogSpritePalToLighten
 
 	thumb_func_start LightenSpritePaletteInFog
-LightenSpritePaletteInFog: @ 0x080AB4FC
+LightenSpritePaletteInFog:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1665,7 +1665,7 @@ _080AB53C:
 	thumb_func_end LightenSpritePaletteInFog
 
 	thumb_func_start ApplyWeatherColorMapIfIdle
-ApplyWeatherColorMapIfIdle: @ 0x080AB544
+ApplyWeatherColorMapIfIdle:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1694,7 +1694,7 @@ _080AB574: .4byte 0x000006C6
 	thumb_func_end ApplyWeatherColorMapIfIdle
 
 	thumb_func_start ApplyWeatherColorMapIfIdle_Gradual
-ApplyWeatherColorMapIfIdle_Gradual: @ 0x080AB578
+ApplyWeatherColorMapIfIdle_Gradual:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1737,7 +1737,7 @@ _080AB5C8: .4byte 0x000006C2
 	thumb_func_end ApplyWeatherColorMapIfIdle_Gradual
 
 	thumb_func_start FadeScreen
-FadeScreen: @ 0x080AB5CC
+FadeScreen:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1890,7 +1890,7 @@ _080AB6F4: .4byte 0x000006CB
 	thumb_func_end FadeScreen
 
 	thumb_func_start IsWeatherNotFadingIn
-IsWeatherNotFadingIn: @ 0x080AB6F8
+IsWeatherNotFadingIn:
 	ldr r0, _080AB70C
 	ldr r1, _080AB710
 	adds r0, r0, r1
@@ -1907,7 +1907,7 @@ _080AB710: .4byte 0x000006C6
 	thumb_func_end IsWeatherNotFadingIn
 
 	thumb_func_start UpdateSpritePaletteWithWeather
-UpdateSpritePaletteWithWeather: @ 0x080AB714
+UpdateSpritePaletteWithWeather:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #8
@@ -2020,7 +2020,7 @@ _080AB7F8: .4byte 0x000073FC
 	thumb_func_end UpdateSpritePaletteWithWeather
 
 	thumb_func_start ApplyWeatherGammaShiftToPal
-ApplyWeatherGammaShiftToPal: @ 0x080AB7FC
+ApplyWeatherGammaShiftToPal:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2039,7 +2039,7 @@ _080AB818: .4byte gWeather
 	thumb_func_end ApplyWeatherGammaShiftToPal
 
 	thumb_func_start IsFirstFrameOfWeatherFadeIn
-IsFirstFrameOfWeatherFadeIn: @ 0x080AB81C
+IsFirstFrameOfWeatherFadeIn:
 	push {lr}
 	ldr r1, _080AB830
 	ldr r2, _080AB834
@@ -2064,7 +2064,7 @@ _080AB844: .4byte 0x000006CA
 	thumb_func_end IsFirstFrameOfWeatherFadeIn
 
 	thumb_func_start LoadCustomWeatherSpritePalette
-LoadCustomWeatherSpritePalette: @ 0x080AB848
+LoadCustomWeatherSpritePalette:
 	push {r4, lr}
 	ldr r4, _080AB870
 	ldr r1, _080AB874

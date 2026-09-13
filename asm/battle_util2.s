@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AllocateBattleResources
-AllocateBattleResources: @ 0x08056B38
+AllocateBattleResources:
 	push {r4, r5, r6, lr}
 	ldr r5, _08056C10
 	ldr r6, _08056C14
@@ -107,12 +107,12 @@ _08056C20: .4byte gLinkBattleRecvBuffer
 _08056C24: .4byte gBattleAnimBgTileBuffer
 _08056C28: .4byte gBattleAnimBgTilemapBuffer
 _08056C2C: .4byte 0x4054
-_08056C30: .4byte 0x03005AEC
+_08056C30: .4byte gSaveBlock1Ptr
 _08056C34: .4byte 0x00001A9C
 	thumb_func_end AllocateBattleResources
 
 	thumb_func_start FreeBattleResources
-FreeBattleResources: @ 0x08056C38
+FreeBattleResources:
 	push {r4, r5, r6, lr}
 	ldr r0, _08056CE8
 	ldr r0, [r0]
@@ -198,7 +198,7 @@ _08056D00: .4byte gBattleAnimBgTilemapBuffer
 	thumb_func_end FreeBattleResources
 
 	thumb_func_start AdjustFriendshipOnBattleFaint
-AdjustFriendshipOnBattleFaint: @ 0x08056D04
+AdjustFriendshipOnBattleFaint:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -311,7 +311,7 @@ _08056DE8: .4byte gPlayerParty
 	thumb_func_end AdjustFriendshipOnBattleFaint
 
 	thumb_func_start SwitchPartyOrderInGameMulti
-SwitchPartyOrderInGameMulti: @ 0x08056DEC
+SwitchPartyOrderInGameMulti:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -375,7 +375,7 @@ _08056E68: .4byte gBattleStruct
 	thumb_func_end SwitchPartyOrderInGameMulti
 
 	thumb_func_start BattlePalace_TryEscapeStatus
-BattlePalace_TryEscapeStatus: @ 0x08056E6C
+BattlePalace_TryEscapeStatus:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

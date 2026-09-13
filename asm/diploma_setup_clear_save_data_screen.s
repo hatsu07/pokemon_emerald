@@ -5,7 +5,7 @@
 
 
 	thumb_func_start SetupClearSaveDataScreen
-SetupClearSaveDataScreen: @ 0x0817ACC0
+SetupClearSaveDataScreen:
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r0, _0817AE20
@@ -160,7 +160,7 @@ _0817ADAC:
 	b _0817AE88
 	.align 2, 0
 _0817AE20: .4byte gMain
-_0817AE24: .4byte 0x040000D4
+_0817AE24: .4byte REG_DMA3
 _0817AE28: .4byte 0x8100C000
 _0817AE2C: .4byte 0x85000100
 _0817AE30: .4byte PLTT + 0x2
@@ -171,7 +171,7 @@ _0817AE40: .4byte gPlttBufferFaded
 _0817AE44: .4byte 0x3945
 _0817AE48: .4byte VRAM + 0x20
 _0817AE4C: .4byte 0x1111
-_0817AE50: .4byte 0x0600F000
+_0817AE50: .4byte VRAM + 0xF000
 _0817AE54: .4byte 0x000003FF
 _0817AE58: .4byte gClearSaveDataScreenBgTemplates
 _0817AE5C: .4byte 0x0000FFFF

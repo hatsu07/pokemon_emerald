@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start DoBerryTagScreen
-DoBerryTagScreen: @ 0x08177AFC
+DoBerryTagScreen:
 	push {r4, lr}
 	ldr r4, _08177B2C
 	ldr r0, _08177B30
@@ -33,7 +33,7 @@ _08177B38: .4byte CB2_InitBerryTagScreen
 	thumb_func_end DoBerryTagScreen
 
 	thumb_func_start CB2_BerryTagScreen
-CB2_BerryTagScreen: @ 0x08177B3C
+CB2_BerryTagScreen:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -46,7 +46,7 @@ CB2_BerryTagScreen: @ 0x08177B3C
 	thumb_func_end CB2_BerryTagScreen
 
 	thumb_func_start VblankCB
-VblankCB: @ 0x08177B58
+VblankCB:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -57,7 +57,7 @@ VblankCB: @ 0x08177B58
 	thumb_func_end VblankCB
 
 	thumb_func_start CB2_InitBerryTagScreen
-CB2_InitBerryTagScreen: @ 0x08177B6C
+CB2_InitBerryTagScreen:
 	push {lr}
 _08177B6E:
 	bl MenuHelpers_ShouldWaitForLinkRecv
@@ -82,7 +82,7 @@ _08177B92:
 	thumb_func_end CB2_InitBerryTagScreen
 
 	thumb_func_start InitBerryTagScreen
-InitBerryTagScreen: @ 0x08177B98
+InitBerryTagScreen:
 	push {lr}
 	sub sp, #4
 	ldr r0, _08177BB8
@@ -242,7 +242,7 @@ _08177CF6:
 	thumb_func_end InitBerryTagScreen
 
 	thumb_func_start AddBerryTagTextToBg0
-AddBerryTagTextToBg0: @ 0x08177CFC
+AddBerryTagTextToBg0:
 	push {r4, lr}
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
@@ -289,7 +289,7 @@ _08177D6C: .4byte sBerryTag
 	thumb_func_end AddBerryTagTextToBg0
 
 	thumb_func_start LoadBerryTagGfx
-LoadBerryTagGfx: @ 0x08177D70
+LoadBerryTagGfx:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r1, _08177D90
@@ -392,7 +392,7 @@ _08177E3A:
 	bls _08177E3A
 	b _08177E80
 	.align 2, 0
-_08177E50: .4byte 0x03005AF0
+_08177E50: .4byte gSaveBlock2Ptr
 _08177E54: .4byte sBerryTag
 _08177E58: .4byte 0x4042
 _08177E5C: .4byte 0x000003FF
@@ -470,7 +470,7 @@ _08177EE6:
 	thumb_func_end LoadBerryTagGfx
 
 	thumb_func_start PrintMysteryMenuText
-PrintMysteryMenuText: @ 0x08177EF0
+PrintMysteryMenuText:
 	push {r4, lr}
 	ldr r0, _08177F2C
 	bl InitWindows
@@ -502,7 +502,7 @@ _08177F30: .4byte gBerryTagScreenData_085CD078
 	thumb_func_end PrintMysteryMenuText
 
 	thumb_func_start PrintTextInBerryTagScreen
-PrintTextInBerryTagScreen: @ 0x08177F34
+PrintTextInBerryTagScreen:
 	push {r4, r5, r6, lr}
 	sub sp, #0x14
 	ldr r6, [sp, #0x24]
@@ -538,7 +538,7 @@ _08177F74: .4byte gBerryTagScreenData_085CD098
 	thumb_func_end PrintTextInBerryTagScreen
 
 	thumb_func_start PrintBerrySize
-PrintBerrySize: @ 0x08177F78
+PrintBerrySize:
 	push {lr}
 	sub sp, #8
 	movs r0, #0
@@ -576,7 +576,7 @@ _08177FC8: .4byte sText_BerryTag
 	thumb_func_end PrintBerrySize
 
 	thumb_func_start PrintAllBerryData
-PrintAllBerryData: @ 0x08177FCC
+PrintAllBerryData:
 	push {lr}
 	bl PrintBerryNumberAndName
 	bl BerryTagScreen_PrintBerrySize
@@ -589,7 +589,7 @@ PrintAllBerryData: @ 0x08177FCC
 	thumb_func_end PrintAllBerryData
 
 	thumb_func_start PrintBerryNumberAndName
-PrintBerryNumberAndName: @ 0x08177FE8
+PrintBerryNumberAndName:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r5, _08178038
@@ -634,7 +634,7 @@ _08178048: .4byte sText_NumberVar1Var2
 	thumb_func_end PrintBerryNumberAndName
 
 	thumb_func_start BerryTagScreen_PrintBerrySize
-BerryTagScreen_PrintBerrySize: @ 0x0817804C
+BerryTagScreen_PrintBerrySize:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r0, _081780D0
@@ -809,7 +809,7 @@ _081781B8: .4byte sBerryTag
 	thumb_func_end PrintBerryDescription1
 
 	thumb_func_start PrintBerryDescription2
-PrintBerryDescription2: @ 0x081781BC
+PrintBerryDescription2:
 	push {lr}
 	sub sp, #0xc
 	ldr r0, _081781EC
@@ -837,7 +837,7 @@ _081781EC: .4byte sBerryTag
 	thumb_func_end PrintBerryDescription2
 
 	thumb_func_start CreateBerrySprite
-CreateBerrySprite: @ 0x081781F0
+CreateBerrySprite:
 	push {r4, lr}
 	ldr r4, _0817821C
 	ldr r0, [r4]
@@ -933,7 +933,7 @@ _081782B8: .4byte 0x1807
 	thumb_func_end CreateFlavorCircleSprites
 
 	thumb_func_start SetFlavorCirclesVisiblity
-SetFlavorCirclesVisiblity: @ 0x081782BC
+SetFlavorCirclesVisiblity:
 	push {r4, r5, lr}
 	ldr r4, _081782F4
 	ldr r0, [r4]
@@ -1135,7 +1135,7 @@ _08178448: .4byte 0x1807
 	thumb_func_end SetFlavorCirclesVisiblity
 
 	thumb_func_start DestroyFlavorCircleSprites
-DestroyFlavorCircleSprites: @ 0x0817844C
+DestroyFlavorCircleSprites:
 	push {r4, lr}
 	movs r4, #0
 _08178450:
@@ -1193,12 +1193,12 @@ PrepareToCloseBerryTagScreen:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081784C0: .4byte 0x03005B60
+_081784C0: .4byte gTasks
 _081784C4: .4byte Task_CloseBerryTagScreen
 	thumb_func_end PrepareToCloseBerryTagScreen
 
 	thumb_func_start Task_CloseBerryTagScreen
-Task_CloseBerryTagScreen: @ 0x081784C8
+Task_CloseBerryTagScreen:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1229,7 +1229,7 @@ _08178508: .4byte bag_menu_mail_related
 	thumb_func_end Task_CloseBerryTagScreen
 
 	thumb_func_start Task_HandleInput
-Task_HandleInput: @ 0x0817850C
+Task_HandleInput:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1309,7 +1309,7 @@ TryChangeDisplayedBerry:
 	movs r0, #2
 	b _081785AE
 	.align 2, 0
-_081785A4: .4byte 0x03005B68
+_081785A4: .4byte sTaskWork1
 _081785A8: .4byte gBagPosition
 _081785AC:
 	movs r0, #1
@@ -1334,12 +1334,12 @@ _081785D0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081785D8: .4byte 0x03005B60
+_081785D8: .4byte gTasks
 _081785DC: .4byte Task_DisplayAnotherBerry
 	thumb_func_end TryChangeDisplayedBerry
 
 	thumb_func_start HandleBagCursorPositionChange
-HandleBagCursorPositionChange: @ 0x081785E0
+HandleBagCursorPositionChange:
 	push {r4, r5, r6, lr}
 	ldr r5, _08178614
 	adds r6, r5, #0
@@ -1446,7 +1446,7 @@ Task_DisplayAnotherBerry:
 	beq _08178750
 	b _0817875E
 	.align 2, 0
-_081786A8: .4byte 0x03005B68
+_081786A8: .4byte sTaskWork1
 _081786AC:
 	cmp r0, #0x50
 	beq _08178746
@@ -1622,12 +1622,12 @@ _081787E4: .4byte gSprites
 _081787E8: .4byte sBerryTag
 _081787EC: .4byte 0x1802
 _081787F0: .4byte 0x1803
-_081787F4: .4byte 0x03005B60
+_081787F4: .4byte gTasks
 _081787F8: .4byte Task_HandleInput
 	thumb_func_end Task_DisplayAnotherBerry
 
 	thumb_func_start VBlankCB_BerryTagScreen
-VBlankCB_BerryTagScreen: @ 0x081787FC
+VBlankCB_BerryTagScreen:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -1656,7 +1656,7 @@ _08178828: .4byte gLinkPlayers
 	thumb_func_end CheckLanguageMatch
 
 	thumb_func_start CB2_InitMysteryEventMenu
-CB2_InitMysteryEventMenu: @ 0x0817882C
+CB2_InitMysteryEventMenu:
 	push {r4, lr}
 	sub sp, #8
 	bl ResetSpriteData
@@ -1736,7 +1736,7 @@ _081788F4: .4byte CB2_MysteryEventMenu
 	thumb_func_end CB2_InitMysteryEventMenu
 
 	thumb_func_start GetEventLoadMessage
-GetEventLoadMessage: @ 0x081788F8
+GetEventLoadMessage:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -2010,7 +2010,7 @@ _08178B20:
 	adds r0, r0, r2
 	b _08178BAA
 	.align 2, 0
-_08178B58: .4byte 0x030031C4
+_08178B58: .4byte sLinkWork37
 _08178B5C: .4byte gStringVar4
 _08178B60: .4byte gMain
 _08178B64:
@@ -2138,9 +2138,9 @@ _08178C28: .4byte gMain
 	bl TrySavingData
 	b _08178CEC
 	.align 2, 0
-_08178C64: .4byte 0x030031C4
+_08178C64: .4byte sLinkWork37
 _08178C68: .4byte gDecompressionBuffer
-_08178C6C: .4byte 0x050001F5
+_08178C6C: .4byte PLTT + 0x1F5
 _08178C70: .4byte gStringVar4
 .LCB2_MysteryEventMenu_Case12:
 	ldr r1, _08178C90
@@ -2266,7 +2266,7 @@ _08178D78: .4byte gMain
 	thumb_func_end CB2_MysteryEventMenu
 
 	thumb_func_start BerryTagScreen_PrintMysteryMenuText
-BerryTagScreen_PrintMysteryMenuText: @ 0x08178D7C
+BerryTagScreen_PrintMysteryMenuText:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb

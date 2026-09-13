@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ClearSaveData
-ClearSaveData: @ 0x0815262C
+ClearSaveData:
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r5, _08152658
@@ -31,7 +31,7 @@ _08152658: .4byte sAgbFlashWork13
 	thumb_func_end ClearSaveData
 
 	thumb_func_start Save_ResetSaveCounters
-Save_ResetSaveCounters: @ 0x0815265C
+Save_ResetSaveCounters:
 	ldr r0, _0815266C
 	movs r1, #0
 	str r1, [r0]
@@ -41,9 +41,9 @@ Save_ResetSaveCounters: @ 0x0815265C
 	str r1, [r0]
 	bx lr
 	.align 2, 0
-_0815266C: .4byte 0x03005F40
-_08152670: .4byte 0x03005F30
-_08152674: .4byte 0x03005F3C
+_0815266C: .4byte sSaveAndFrontendWork7
+_08152670: .4byte sSaveAndFrontendWork3
+_08152674: .4byte sSaveAndFrontendWork6
 	thumb_func_end Save_ResetSaveCounters
 
 	thumb_func_start SetDamagedSectorBits
@@ -74,7 +74,7 @@ _08152698:
 	str r0, [r2]
 	b _081526D0
 	.align 2, 0
-_081526A8: .4byte 0x03005F3C
+_081526A8: .4byte sSaveAndFrontendWork6
 _081526AC:
 	ldr r2, _081526BC
 	adds r1, r0, #0
@@ -84,7 +84,7 @@ _081526AC:
 	str r0, [r2]
 	b _081526D0
 	.align 2, 0
-_081526BC: .4byte 0x03005F3C
+_081526BC: .4byte sSaveAndFrontendWork6
 _081526C0:
 	ldr r0, _081526D8
 	movs r1, #1
@@ -100,11 +100,11 @@ _081526D0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081526D8: .4byte 0x03005F3C
+_081526D8: .4byte sSaveAndFrontendWork6
 	thumb_func_end SetDamagedSectorBits
 
 	thumb_func_start save_write_to_flash
-save_write_to_flash: @ 0x081526DC
+save_write_to_flash:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r1, #0
 	lsls r0, r0, #0x10
@@ -122,7 +122,7 @@ save_write_to_flash: @ 0x081526DC
 	lsrs r5, r0, #0x18
 	b _0815275E
 	.align 2, 0
-_08152700: .4byte 0x03005F44
+_08152700: .4byte sSaveAndFrontendWork8
 _08152704: .4byte gSaveDataBuffer
 _08152708: .4byte 0x0000FFFF
 _0815270C:
@@ -172,15 +172,15 @@ _0815275E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08152768: .4byte 0x03005F38
-_0815276C: .4byte 0x03005F30
-_08152770: .4byte 0x03005F34
-_08152774: .4byte 0x03005F40
-_08152778: .4byte 0x03005F3C
+_08152768: .4byte sSaveAndFrontendWork5
+_0815276C: .4byte sSaveAndFrontendWork3
+_08152770: .4byte sSaveAndFrontendWork4
+_08152774: .4byte sSaveAndFrontendWork7
+_08152778: .4byte sSaveAndFrontendWork6
 	thumb_func_end save_write_to_flash
 
 	thumb_func_start HandleWriteSector
-HandleWriteSector: @ 0x0815277C
+HandleWriteSector:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -283,9 +283,9 @@ _0815281C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08152848: .4byte 0x03005F30
-_0815284C: .4byte 0x03005F40
-_08152850: .4byte 0x03005F44
+_08152848: .4byte sSaveAndFrontendWork3
+_0815284C: .4byte sSaveAndFrontendWork7
+_08152850: .4byte sSaveAndFrontendWork8
 _08152854: .4byte 0x00000FFF
 _08152858: .4byte 0x00000FF4
 _0815285C: .4byte 0x00000FF8
@@ -295,7 +295,7 @@ _08152868: .4byte 0x00000FF6
 	thumb_func_end HandleWriteSector
 
 	thumb_func_start HandleWriteSectorNBytes
-HandleWriteSectorNBytes: @ 0x0815286C
+HandleWriteSectorNBytes:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x18
@@ -355,7 +355,7 @@ _081528E0: .4byte 0x00000FF4
 	thumb_func_end HandleWriteSectorNBytes
 
 	thumb_func_start TryWriteSector
-TryWriteSector: @ 0x081528E4
+TryWriteSector:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -411,18 +411,18 @@ RestoreSaveBackupVarsAndIncrement:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0815294C: .4byte 0x03005F44
+_0815294C: .4byte sSaveAndFrontendWork8
 _08152950: .4byte gSaveDataBuffer
-_08152954: .4byte 0x03005F38
-_08152958: .4byte 0x03005F30
-_0815295C: .4byte 0x03005F34
-_08152960: .4byte 0x03005F40
-_08152964: .4byte 0x03005F48
-_08152968: .4byte 0x03005F3C
+_08152954: .4byte sSaveAndFrontendWork5
+_08152958: .4byte sSaveAndFrontendWork3
+_0815295C: .4byte sSaveAndFrontendWork4
+_08152960: .4byte sSaveAndFrontendWork7
+_08152964: .4byte sSaveAndFrontendWork9
+_08152968: .4byte sSaveAndFrontendWork6
 	thumb_func_end RestoreSaveBackupVarsAndIncrement
 
 	thumb_func_start RestoreSaveBackupVars
-RestoreSaveBackupVars: @ 0x0815296C
+RestoreSaveBackupVars:
 	ldr r1, _08152990
 	ldr r0, _08152994
 	str r0, [r1]
@@ -442,18 +442,18 @@ RestoreSaveBackupVars: @ 0x0815296C
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08152990: .4byte 0x03005F44
+_08152990: .4byte sSaveAndFrontendWork8
 _08152994: .4byte gSaveDataBuffer
-_08152998: .4byte 0x03005F38
-_0815299C: .4byte 0x03005F30
-_081529A0: .4byte 0x03005F34
-_081529A4: .4byte 0x03005F40
-_081529A8: .4byte 0x03005F48
-_081529AC: .4byte 0x03005F3C
+_08152998: .4byte sSaveAndFrontendWork5
+_0815299C: .4byte sSaveAndFrontendWork3
+_081529A0: .4byte sSaveAndFrontendWork4
+_081529A4: .4byte sSaveAndFrontendWork7
+_081529A8: .4byte sSaveAndFrontendWork9
+_081529AC: .4byte sSaveAndFrontendWork6
 	thumb_func_end RestoreSaveBackupVars
 
 	thumb_func_start HandleWriteIncrementalSector
-HandleWriteIncrementalSector: @ 0x081529B0
+HandleWriteIncrementalSector:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -483,12 +483,12 @@ HandleWriteIncrementalSector: @ 0x081529B0
 	str r0, [r1]
 	b _08152A06
 	.align 2, 0
-_081529EC: .4byte 0x03005F48
-_081529F0: .4byte 0x03005F3C
-_081529F4: .4byte 0x03005F30
-_081529F8: .4byte 0x03005F38
-_081529FC: .4byte 0x03005F40
-_08152A00: .4byte 0x03005F34
+_081529EC: .4byte sSaveAndFrontendWork9
+_081529F0: .4byte sSaveAndFrontendWork6
+_081529F4: .4byte sSaveAndFrontendWork3
+_081529F8: .4byte sSaveAndFrontendWork5
+_081529FC: .4byte sSaveAndFrontendWork7
+_08152A00: .4byte sSaveAndFrontendWork4
 _08152A04:
 	movs r5, #0xff
 _08152A06:
@@ -500,7 +500,7 @@ _08152A06:
 	thumb_func_end HandleWriteIncrementalSector
 
 	thumb_func_start HandleReplaceSectorAndVerify
-HandleReplaceSectorAndVerify: @ 0x08152A10
+HandleReplaceSectorAndVerify:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	movs r4, #1
@@ -528,15 +528,15 @@ _08152A3A:
 	bx r1
 	.align 2, 0
 _08152A44: .4byte 0xFFFF0000
-_08152A48: .4byte 0x03005F3C
-_08152A4C: .4byte 0x03005F30
-_08152A50: .4byte 0x03005F38
-_08152A54: .4byte 0x03005F40
-_08152A58: .4byte 0x03005F34
+_08152A48: .4byte sSaveAndFrontendWork6
+_08152A4C: .4byte sSaveAndFrontendWork3
+_08152A50: .4byte sSaveAndFrontendWork5
+_08152A54: .4byte sSaveAndFrontendWork7
+_08152A58: .4byte sSaveAndFrontendWork4
 	thumb_func_end HandleReplaceSectorAndVerify
 
 	thumb_func_start ClearSaveData_2
-ClearSaveData_2: @ 0x08152A5C
+ClearSaveData_2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -639,9 +639,9 @@ _08152AFE:
 	ldr r7, _08152B54
 	b _08152B5E
 	.align 2, 0
-_08152B28: .4byte 0x03005F30
-_08152B2C: .4byte 0x03005F40
-_08152B30: .4byte 0x03005F44
+_08152B28: .4byte sSaveAndFrontendWork3
+_08152B2C: .4byte sSaveAndFrontendWork7
+_08152B30: .4byte sSaveAndFrontendWork8
 _08152B34: .4byte 0x00000FFF
 _08152B38: .4byte 0x00000FF4
 _08152B3C: .4byte 0x00000FF8
@@ -650,7 +650,7 @@ _08152B44: .4byte 0x00000FFC
 _08152B48: .4byte 0x00000FF6
 _08152B4C: .4byte sAgbFlashWork13
 _08152B50: .4byte 0x00000FF7
-_08152B54: .4byte 0x030075F4
+_08152B54: .4byte sAgbFlashWork10
 _08152B58:
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
@@ -677,7 +677,7 @@ _08152B7C:
 	lsrs r1, r0, #0x18
 	b _08152BE4
 	.align 2, 0
-_08152B88: .4byte 0x03005F44
+_08152B88: .4byte sSaveAndFrontendWork8
 _08152B8C:
 	movs r6, #1
 	movs r4, #0
@@ -686,7 +686,7 @@ _08152B8C:
 	ldr r7, _08152B9C
 	b _08152BA6
 	.align 2, 0
-_08152B98: .4byte 0x030075F4
+_08152B98: .4byte sAgbFlashWork10
 _08152B9C: .4byte 0x00000FF9
 _08152BA0:
 	adds r0, r4, #1
@@ -719,7 +719,7 @@ _08152BC8:
 	movs r0, #1
 	b _08152BEC
 	.align 2, 0
-_08152BDC: .4byte 0x03005F44
+_08152BDC: .4byte sSaveAndFrontendWork8
 _08152BE0:
 	mov r6, r8
 	lsrs r1, r6, #0x18
@@ -739,7 +739,7 @@ _08152BEC:
 	thumb_func_end ClearSaveData_2
 
 	thumb_func_start CopySectorSignatureByte
-CopySectorSignatureByte: @ 0x08152BFC
+CopySectorSignatureByte:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	ldr r6, _08152C58
@@ -783,11 +783,11 @@ CopySectorSignatureByte: @ 0x08152BFC
 	movs r0, #1
 	b _08152C84
 	.align 2, 0
-_08152C58: .4byte 0x03005F30
-_08152C5C: .4byte 0x03005F40
-_08152C60: .4byte 0x030075F4
+_08152C58: .4byte sSaveAndFrontendWork3
+_08152C5C: .4byte sSaveAndFrontendWork7
+_08152C60: .4byte sAgbFlashWork10
 _08152C64: .4byte 0x00000FF8
-_08152C68: .4byte 0x03005F44
+_08152C68: .4byte sSaveAndFrontendWork8
 _08152C6C:
 	lsls r1, r4, #0x18
 	lsrs r1, r1, #0x18
@@ -805,12 +805,12 @@ _08152C84:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08152C8C: .4byte 0x03005F38
-_08152C90: .4byte 0x03005F34
+_08152C8C: .4byte sSaveAndFrontendWork5
+_08152C90: .4byte sSaveAndFrontendWork4
 	thumb_func_end CopySectorSignatureByte
 
 	thumb_func_start WriteSectorSignatureByte
-WriteSectorSignatureByte: @ 0x08152C94
+WriteSectorSignatureByte:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	ldr r6, _08152CE8
@@ -851,9 +851,9 @@ WriteSectorSignatureByte: @ 0x08152C94
 	movs r0, #1
 	b _08152D10
 	.align 2, 0
-_08152CE8: .4byte 0x03005F30
-_08152CEC: .4byte 0x03005F40
-_08152CF0: .4byte 0x030075F4
+_08152CE8: .4byte sSaveAndFrontendWork3
+_08152CEC: .4byte sSaveAndFrontendWork7
+_08152CF0: .4byte sAgbFlashWork10
 _08152CF4: .4byte 0x00000FF8
 _08152CF8:
 	lsls r1, r4, #0x18
@@ -872,12 +872,12 @@ _08152D10:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08152D18: .4byte 0x03005F38
-_08152D1C: .4byte 0x03005F34
+_08152D18: .4byte sSaveAndFrontendWork5
+_08152D1C: .4byte sSaveAndFrontendWork4
 	thumb_func_end WriteSectorSignatureByte
 
 	thumb_func_start TryLoadSaveSlot
-TryLoadSaveSlot: @ 0x08152D20
+TryLoadSaveSlot:
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x10
@@ -891,7 +891,7 @@ TryLoadSaveSlot: @ 0x08152D20
 	movs r5, #0xff
 	b _08152D56
 	.align 2, 0
-_08152D38: .4byte 0x03005F44
+_08152D38: .4byte sSaveAndFrontendWork8
 _08152D3C: .4byte gSaveDataBuffer
 _08152D40: .4byte 0x0000FFFF
 _08152D44:
@@ -911,7 +911,7 @@ _08152D56:
 	thumb_func_end TryLoadSaveSlot
 
 	thumb_func_start CopySaveSlotData
-CopySaveSlotData: @ 0x08152D60
+CopySaveSlotData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -993,17 +993,17 @@ _08152DE8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08152DFC: .4byte 0x03005F40
-_08152E00: .4byte 0x03005F44
+_08152DFC: .4byte sSaveAndFrontendWork7
+_08152E00: .4byte sSaveAndFrontendWork8
 _08152E04: .4byte 0x00000FF4
-_08152E08: .4byte 0x03005F30
+_08152E08: .4byte sSaveAndFrontendWork3
 _08152E0C: .4byte 0x00000FF8
 _08152E10: .4byte PrintNumPlayersWaitingForMsg + 0x4C
 _08152E14: .4byte 0x00000FF6
 	thumb_func_end CopySaveSlotData
 
 	thumb_func_start GetSaveValidStatus
-GetSaveValidStatus: @ 0x08152E18
+GetSaveValidStatus:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1074,7 +1074,7 @@ _08152E84:
 	str r2, [sp]
 	b _08152EC4
 	.align 2, 0
-_08152EA4: .4byte 0x03005F44
+_08152EA4: .4byte sSaveAndFrontendWork8
 _08152EA8: .4byte 0x00000FF8
 _08152EAC: .4byte PrintNumPlayersWaitingForMsg + 0x4C
 _08152EB0: .4byte 0x00000FF4
@@ -1145,7 +1145,7 @@ _08152F20:
 	movs r1, #1
 	b _08152F5A
 	.align 2, 0
-_08152F3C: .4byte 0x03005F44
+_08152F3C: .4byte sSaveAndFrontendWork8
 _08152F40: .4byte 0x00000FF8
 _08152F44: .4byte PrintNumPlayersWaitingForMsg + 0x4C
 _08152F48: .4byte 0x00000FF4
@@ -1184,14 +1184,14 @@ _08152F7C:
 	mov r3, sb
 	b _08152FB4
 	.align 2, 0
-_08152F90: .4byte 0x03005F40
+_08152F90: .4byte sSaveAndFrontendWork7
 _08152F94:
 	ldr r0, _08152F9C
 	mov r1, r8
 	str r1, [r0]
 	b _08152FE4
 	.align 2, 0
-_08152F9C: .4byte 0x03005F40
+_08152F9C: .4byte sSaveAndFrontendWork7
 _08152FA0:
 	cmp r8, sb
 	bhs _08152FB0
@@ -1200,7 +1200,7 @@ _08152FA0:
 	str r2, [r0]
 	b _08152FE4
 	.align 2, 0
-_08152FAC: .4byte 0x03005F40
+_08152FAC: .4byte sSaveAndFrontendWork7
 _08152FB0:
 	ldr r0, _08152FB8
 	mov r3, r8
@@ -1208,7 +1208,7 @@ _08152FB4:
 	str r3, [r0]
 	b _08152FE4
 	.align 2, 0
-_08152FB8: .4byte 0x03005F40
+_08152FB8: .4byte sSaveAndFrontendWork7
 _08152FBC:
 	ldr r0, _08152FC8
 	mov r2, r8
@@ -1217,7 +1217,7 @@ _08152FBC:
 	beq _08152FDC
 	b _08152FE4
 	.align 2, 0
-_08152FC8: .4byte 0x03005F40
+_08152FC8: .4byte sSaveAndFrontendWork7
 _08152FCC:
 	cmp r1, #1
 	bne _08152FE8
@@ -1231,7 +1231,7 @@ _08152FDC:
 	movs r0, #0xff
 	b _08153014
 	.align 2, 0
-_08152FE0: .4byte 0x03005F40
+_08152FE0: .4byte sSaveAndFrontendWork7
 _08152FE4:
 	movs r0, #1
 	b _08153014
@@ -1248,8 +1248,8 @@ _08152FE8:
 	movs r0, #0
 	b _08153014
 	.align 2, 0
-_08153000: .4byte 0x03005F40
-_08153004: .4byte 0x03005F30
+_08153000: .4byte sSaveAndFrontendWork7
+_08153004: .4byte sSaveAndFrontendWork3
 _08153008:
 	ldr r0, _08153024
 	movs r1, #0
@@ -1267,12 +1267,12 @@ _08153014:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08153024: .4byte 0x03005F40
-_08153028: .4byte 0x03005F30
+_08153024: .4byte sSaveAndFrontendWork7
+_08153028: .4byte sSaveAndFrontendWork3
 	thumb_func_end GetSaveValidStatus
 
 	thumb_func_start TryLoadSaveSector
-TryLoadSaveSector: @ 0x0815302C
+TryLoadSaveSector:
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x18
@@ -1331,7 +1331,7 @@ _08153096:
 	thumb_func_end TryLoadSaveSector
 
 	thumb_func_start DoReadFlashWholeSection
-DoReadFlashWholeSection: @ 0x0815309C
+DoReadFlashWholeSection:
 	push {lr}
 	adds r2, r1, #0
 	lsls r0, r0, #0x18
@@ -1346,7 +1346,7 @@ DoReadFlashWholeSection: @ 0x0815309C
 	thumb_func_end DoReadFlashWholeSection
 
 	thumb_func_start CalculateChecksum
-CalculateChecksum: @ 0x081530B4
+CalculateChecksum:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -1374,7 +1374,7 @@ _081530D2:
 	thumb_func_end CalculateChecksum
 
 	thumb_func_start UpdateSaveAddresses
-UpdateSaveAddresses: @ 0x081530E0
+UpdateSaveAddresses:
 	push {r4, r5, lr}
 	ldr r3, _08153140
 	ldr r0, _08153144
@@ -1425,11 +1425,11 @@ _08153122:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08153140: .4byte 0x03005F60
-_08153144: .4byte 0x03005AF0
+_08153140: .4byte sSaveAndFrontendWork11
+_08153144: .4byte gSaveBlock2Ptr
 _08153148: .4byte gSaveData_085ACA08
-_0815314C: .4byte 0x03005AEC
-_08153150: .4byte 0x03005AF4
+_0815314C: .4byte gSaveBlock1Ptr
+_08153150: .4byte gPokemonStoragePtr
 	thumb_func_end UpdateSaveAddresses
 
 	thumb_func_start HandleSavingData
@@ -1501,7 +1501,7 @@ _081531BC:
 _081531E8: .4byte sAgbFlashWork13
 _081531EC: .4byte 0x000003E6
 _081531F0: .4byte 0x0000FFFF
-_081531F4: .4byte 0x03005F60
+_081531F4: .4byte sSaveAndFrontendWork11
 _081531F8: .4byte gDecompressionBuffer
 .LHandleSavingData_Case0:
 	bl SaveSerializedGame
@@ -1511,7 +1511,7 @@ _081531F8: .4byte gDecompressionBuffer
 	b _08153256
 	.align 2, 0
 _0815320C: .4byte 0x0000FFFF
-_08153210: .4byte 0x03005F60
+_08153210: .4byte sSaveAndFrontendWork11
 .LHandleSavingData_Case1_2:
 	bl SaveSerializedGame
 	movs r4, #0
@@ -1526,7 +1526,7 @@ _0815321A:
 	bls _0815321A
 	b _08153256
 	.align 2, 0
-_08153230: .4byte 0x03005F60
+_08153230: .4byte sSaveAndFrontendWork11
 .LHandleSavingData_Case4:
 	movs r4, #0x1c
 	ldr r5, _08153264
@@ -1553,7 +1553,7 @@ _08153256:
 	.align 2, 0
 _08153264: .4byte sAgbFlashWork13
 _08153268: .4byte 0x0000FFFF
-_0815326C: .4byte 0x03005F60
+_0815326C: .4byte sSaveAndFrontendWork11
 _08153270: .4byte gTrainerHillVBlankCounter
 	thumb_func_end HandleSavingData
 
@@ -1581,9 +1581,9 @@ _08153296:
 	movs r0, #0xff
 	b _081532B2
 	.align 2, 0
-_081532A0: .4byte 0x03005AE8
-_081532A4: .4byte 0x03005F3C
-_081532A8: .4byte 0x03005FD4
+_081532A0: .4byte gFlashMemoryPresent
+_081532A4: .4byte sSaveAndFrontendWork6
+_081532A8: .4byte sSaveAndFrontendWork12
 _081532AC:
 	ldr r0, _081532B8
 	strh r4, [r0]
@@ -1593,11 +1593,11 @@ _081532B2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081532B8: .4byte 0x03005FD4
+_081532B8: .4byte sSaveAndFrontendWork12
 	thumb_func_end TrySavingData
 
 	thumb_func_start LinkFullSave_Init
-LinkFullSave_Init: @ 0x081532BC
+LinkFullSave_Init:
 	push {lr}
 	ldr r0, _081532D8
 	ldr r0, [r0]
@@ -1610,8 +1610,8 @@ LinkFullSave_Init: @ 0x081532BC
 	movs r0, #0
 	b _081532E2
 	.align 2, 0
-_081532D8: .4byte 0x03005AE8
-_081532DC: .4byte 0x03005F60
+_081532D8: .4byte gFlashMemoryPresent
+_081532DC: .4byte sSaveAndFrontendWork11
 _081532E0:
 	movs r0, #1
 _081532E2:
@@ -1621,7 +1621,7 @@ _081532E2:
 	thumb_func_end LinkFullSave_Init
 
 	thumb_func_start LinkFullSave_WriteSector
-LinkFullSave_WriteSector: @ 0x081532E8
+LinkFullSave_WriteSector:
 	push {r4, lr}
 	ldr r1, _0815330C
 	movs r0, #0xe
@@ -1640,8 +1640,8 @@ _08153304:
 	movs r0, #0
 	b _08153316
 	.align 2, 0
-_0815330C: .4byte 0x03005F60
-_08153310: .4byte 0x03005F3C
+_0815330C: .4byte sSaveAndFrontendWork11
+_08153310: .4byte sSaveAndFrontendWork6
 _08153314:
 	movs r0, #1
 _08153316:
@@ -1651,7 +1651,7 @@ _08153316:
 	thumb_func_end LinkFullSave_WriteSector
 
 	thumb_func_start LinkFullSave_ReplaceLastSector
-LinkFullSave_ReplaceLastSector: @ 0x0815331C
+LinkFullSave_ReplaceLastSector:
 	push {lr}
 	ldr r1, _0815333C
 	movs r0, #0xe
@@ -1667,8 +1667,8 @@ _08153334:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0815333C: .4byte 0x03005F60
-_08153340: .4byte 0x03005F3C
+_0815333C: .4byte sSaveAndFrontendWork11
+_08153340: .4byte sSaveAndFrontendWork6
 	thumb_func_end LinkFullSave_ReplaceLastSector
 
 	thumb_func_start LinkFullSave_SetLastSectorSignature
@@ -1688,12 +1688,12 @@ _0815335C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08153364: .4byte 0x03005F60
-_08153368: .4byte 0x03005F3C
+_08153364: .4byte sSaveAndFrontendWork11
+_08153368: .4byte sSaveAndFrontendWork6
 	thumb_func_end LinkFullSave_SetLastSectorSignature
 
 	thumb_func_start FullSaveGame
-FullSaveGame: @ 0x0815336C
+FullSaveGame:
 	push {r4, lr}
 	ldr r0, _0815339C
 	ldr r0, [r0]
@@ -1714,9 +1714,9 @@ FullSaveGame: @ 0x0815336C
 	movs r0, #0
 	b _081533AA
 	.align 2, 0
-_0815339C: .4byte 0x03005AE8
-_081533A0: .4byte 0x03005F60
-_081533A4: .4byte 0x03005F48
+_0815339C: .4byte gFlashMemoryPresent
+_081533A0: .4byte sSaveAndFrontendWork11
+_081533A4: .4byte sSaveAndFrontendWork9
 _081533A8:
 	movs r0, #1
 _081533AA:
@@ -1726,7 +1726,7 @@ _081533AA:
 	thumb_func_end FullSaveGame
 
 	thumb_func_start CheckSaveFile
-CheckSaveFile: @ 0x081533B0
+CheckSaveFile:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	ldr r0, _081533DC
@@ -1748,8 +1748,8 @@ CheckSaveFile: @ 0x081533B0
 	bl WriteSectorSignatureByte
 	b _081533EE
 	.align 2, 0
-_081533DC: .4byte 0x03005F48
-_081533E0: .4byte 0x03005F60
+_081533DC: .4byte sSaveAndFrontendWork9
+_081533E0: .4byte sSaveAndFrontendWork11
 _081533E4:
 	ldr r1, _08153404
 	adds r0, r5, #0
@@ -1768,12 +1768,12 @@ _081533FC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08153404: .4byte 0x03005F60
-_08153408: .4byte 0x03005F3C
+_08153404: .4byte sSaveAndFrontendWork11
+_08153408: .4byte sSaveAndFrontendWork6
 	thumb_func_end CheckSaveFile
 
 	thumb_func_start Save_LoadGameData
-Save_LoadGameData: @ 0x0815340C
+Save_LoadGameData:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1787,8 +1787,8 @@ Save_LoadGameData: @ 0x0815340C
 	movs r0, #0xff
 	b _0815348C
 	.align 2, 0
-_08153424: .4byte 0x03005AE8
-_08153428: .4byte 0x03005F50
+_08153424: .4byte gFlashMemoryPresent
+_08153428: .4byte gSaveFileStatus
 _0815342C:
 	bl UpdateSaveAddresses
 	cmp r4, #0
@@ -1810,9 +1810,9 @@ _08153438:
 	b _0815348A
 	.align 2, 0
 _08153454: .4byte 0x0000FFFF
-_08153458: .4byte 0x03005F60
-_0815345C: .4byte 0x03005F50
-_08153460: .4byte 0x03005F54
+_08153458: .4byte sSaveAndFrontendWork11
+_0815345C: .4byte gSaveFileStatus
+_08153460: .4byte sSaveAndFrontendWork10
 _08153464:
 	ldr r5, _08153494
 	movs r6, #0xf8
@@ -1854,9 +1854,9 @@ GetSaveBlocksPointersBaseOffset:
 	beq _081534C8
 	b _08153504
 	.align 2, 0
-_081534AC: .4byte 0x03005F44
+_081534AC: .4byte sSaveAndFrontendWork8
 _081534B0: .4byte gSaveDataBuffer
-_081534B4: .4byte 0x03005AE8
+_081534B4: .4byte gFlashMemoryPresent
 _081534B8:
 	ldrb r1, [r7, #0xa]
 	ldrb r0, [r7, #0xb]
@@ -1902,8 +1902,8 @@ _08153506:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0815350C: .4byte 0x03005F60
-_08153510: .4byte 0x03005F40
+_0815350C: .4byte sSaveAndFrontendWork11
+_08153510: .4byte sSaveAndFrontendWork7
 _08153514: .4byte 0x00000FF4
 	thumb_func_end GetSaveBlocksPointersBaseOffset
 
@@ -2003,7 +2003,7 @@ _081535BE:
 	thumb_func_end TryWriteSpecialSaveSection
 
 	thumb_func_start Task_LinkFullSave
-Task_LinkFullSave: @ 0x081535C4
+Task_LinkFullSave:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2024,7 +2024,7 @@ _081535DE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081535E8: .4byte 0x03005B68
+_081535E8: .4byte sTaskWork1
 _081535EC: .4byte .LTask_LinkFullSave_JumpTable
 .LTask_LinkFullSave_JumpTable: @ jump table
 	.4byte .LTask_LinkFullSave_Case0 @ case 0
@@ -2047,7 +2047,7 @@ _081535EC: .4byte .LTask_LinkFullSave_JumpTable
 	strh r0, [r4]
 	b _081536FE
 	.align 2, 0
-_0815362C: .4byte 0x030027A0
+_0815362C: .4byte gSoftResetDisabled
 .LTask_LinkFullSave_Case1:
 	bl SetLinkStandbyCallback
 	movs r0, #2
@@ -2157,6 +2157,6 @@ _081536FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08153704: .4byte 0x030027A0
+_08153704: .4byte gSoftResetDisabled
 	thumb_func_end Task_LinkFullSave
 

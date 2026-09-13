@@ -3,7 +3,7 @@
 .text
 .syntax unified
 thumb_func_start GetAllGroundEffectFlags_OnSpawn
-GetAllGroundEffectFlags_OnSpawn: @ 0x08095FA8
+GetAllGroundEffectFlags_OnSpawn:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -35,7 +35,7 @@ GetAllGroundEffectFlags_OnSpawn: @ 0x08095FA8
 	thumb_func_end GetAllGroundEffectFlags_OnSpawn
 
 	thumb_func_start GetAllGroundEffectFlags_OnBeginStep
-GetAllGroundEffectFlags_OnBeginStep: @ 0x08095FF0
+GetAllGroundEffectFlags_OnBeginStep:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -130,7 +130,7 @@ EventObjectUpdateMetatileBehaviors:
 	thumb_func_end EventObjectUpdateMetatileBehaviors
 
 	thumb_func_start GetGroundEffectFlags_Reflection
-GetGroundEffectFlags_Reflection: @ 0x080960C0
+GetGroundEffectFlags_Reflection:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -181,7 +181,7 @@ _08096112:
 	thumb_func_end GetGroundEffectFlags_Reflection
 
 	thumb_func_start GetGroundEffectFlags_TallGrassOnSpawn
-GetGroundEffectFlags_TallGrassOnSpawn: @ 0x0809611C
+GetGroundEffectFlags_TallGrassOnSpawn:
 	push {r4, lr}
 	adds r4, r1, #0
 	ldrb r0, [r0, #0x1e]
@@ -201,7 +201,7 @@ _08096134:
 	thumb_func_end GetGroundEffectFlags_TallGrassOnSpawn
 
 	thumb_func_start GetGroundEffectFlags_LongGrassOnSpawn
-GetGroundEffectFlags_LongGrassOnSpawn: @ 0x0809613C
+GetGroundEffectFlags_LongGrassOnSpawn:
 	push {r4, lr}
 	adds r4, r1, #0
 	ldrb r0, [r0, #0x1e]
@@ -221,7 +221,7 @@ _08096154:
 	thumb_func_end GetGroundEffectFlags_LongGrassOnSpawn
 
 	thumb_func_start EventObjectMovement_GetGroundEffectFlags_LongGrassOnSpawn
-EventObjectMovement_GetGroundEffectFlags_LongGrassOnSpawn: @ 0x0809615C
+EventObjectMovement_GetGroundEffectFlags_LongGrassOnSpawn:
 	push {r4, lr}
 	adds r4, r1, #0
 	ldrb r0, [r0, #0x1e]

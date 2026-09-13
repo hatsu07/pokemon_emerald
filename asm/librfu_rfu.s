@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start rfu_initializeAPI
-rfu_initializeAPI: @ 0x0829243C
+rfu_initializeAPI:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	mov ip, r2
@@ -222,7 +222,7 @@ _082925E8: .4byte 0x0100005A
 	thumb_func_end rfu_STC_clearAPIVariables
 
 	thumb_func_start rfu_REQ_PARENT_resumeRetransmitAndChange
-rfu_REQ_PARENT_resumeRetransmitAndChange: @ 0x082925EC
+rfu_REQ_PARENT_resumeRetransmitAndChange:
 	push {lr}
 	ldr r0, _082925FC
 	bl STWI_set_Callback_M
@@ -292,7 +292,7 @@ rfu_setTimerInterrupt:
 	thumb_func_end rfu_setTimerInterrupt
 
 	thumb_func_start rfu_getSTWIRecvBuffer
-rfu_getSTWIRecvBuffer: @ 0x0829265C
+rfu_getSTWIRecvBuffer:
 	ldr r0, _08292668
 	ldr r0, [r0]
 	adds r0, #0xdc
@@ -303,7 +303,7 @@ _08292668: .4byte sRfuManagerScratch
 	thumb_func_end rfu_getSTWIRecvBuffer
 
 	thumb_func_start rfu_setMSCCallback
-rfu_setMSCCallback: @ 0x0829266C
+rfu_setMSCCallback:
 	push {lr}
 	bl STWI_set_Callback_S
 	pop {r0}
@@ -357,7 +357,7 @@ _082926BC: .4byte sRfuManagerFlags
 	thumb_func_end rfu_enableREQCallback
 
 	thumb_func_start rfu_STC_REQ_callback
-rfu_STC_REQ_callback: @ 0x082926C0
+rfu_STC_REQ_callback:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -510,14 +510,14 @@ _082927CE:
 	thumb_func_end rfu_getRFUStatus
 
 	thumb_func_start rfu_MBOOT_CHILD_inheritanceLinkStatus
-rfu_MBOOT_CHILD_inheritanceLinkStatus: @ 0x082927D4
+rfu_MBOOT_CHILD_inheritanceLinkStatus:
 	push {lr}
 	ldr r2, _082927DC
 	ldr r3, _082927E0
 	b _082927EE
 	.align 2, 0
 _082927DC: .4byte gLibrfuRfuData_0890EED0
-_082927E0: .4byte 0x030000F0
+_082927E0: .4byte sRfuLowLevelWork1
 _082927E4:
 	ldrb r0, [r3]
 	adds r3, #1
@@ -562,7 +562,7 @@ _082927FC:
 	movs r0, #0
 	b _08292846
 	.align 2, 0
-_08292838: .4byte 0x030000FA
+_08292838: .4byte sRfuLowLevelWork2
 _0829283C: .4byte sRfuManagerStatus
 _08292840: .4byte sRfuManagerFlags
 _08292844:
@@ -574,7 +574,7 @@ _08292846:
 	thumb_func_end rfu_MBOOT_CHILD_inheritanceLinkStatus
 
 	thumb_func_start rfu_REQ_stopMode
-rfu_REQ_stopMode: @ 0x0829284C
+rfu_REQ_stopMode:
 	push {lr}
 	ldr r0, _0829286C
 	ldrh r0, [r0]
@@ -652,7 +652,7 @@ _082928F0: .4byte REG_SIOCNT
 	thumb_func_end rfu_REQ_stopMode
 
 	thumb_func_start rfu_CB_stopMode
-rfu_CB_stopMode: @ 0x082928F4
+rfu_CB_stopMode:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -712,7 +712,7 @@ _08292958: .4byte REG_SIOCNT
 	thumb_func_end rfu_REQBN_softReset_and_checkID
 
 	thumb_func_start rfu_REQ_reset
-rfu_REQ_reset: @ 0x0829295C
+rfu_REQ_reset:
 	push {lr}
 	ldr r0, _0829296C
 	bl STWI_set_Callback_M
@@ -798,7 +798,7 @@ _082929F8: .4byte sRfuManagerFlags
 	thumb_func_end rfu_REQ_configSystem
 
 	thumb_func_start rfu_REQ_configGameData
-rfu_REQ_configGameData: @ 0x082929FC
+rfu_REQ_configGameData:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r4, r2, #0
@@ -874,7 +874,7 @@ _08292A84: .4byte rfu_CB_configGameData
 	thumb_func_end rfu_REQ_configGameData
 
 	thumb_func_start rfu_CB_configGameData
-rfu_CB_configGameData: @ 0x08292A88
+rfu_CB_configGameData:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -959,7 +959,7 @@ _08292B20: .4byte sRfuManagerStatus
 	thumb_func_end rfu_CB_configGameData
 
 	thumb_func_start rfu_REQ_startSearchChild
-rfu_REQ_startSearchChild: @ 0x08292B24
+rfu_REQ_startSearchChild:
 	push {r4, lr}
 	movs r1, #0
 	ldr r4, _08292B6C
@@ -1012,7 +1012,7 @@ _08292B90: .4byte rfu_CB_startSearchChild
 	thumb_func_end rfu_REQ_startSearchChild
 
 	thumb_func_start rfu_CB_startSearchChild
-rfu_CB_startSearchChild: @ 0x08292B94
+rfu_CB_startSearchChild:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1036,7 +1036,7 @@ _08292BB8: .4byte sRfuManagerFlags
 	thumb_func_end rfu_CB_startSearchChild
 
 	thumb_func_start rfu_STC_clearLinkStatus
-rfu_STC_clearLinkStatus: @ 0x08292BBC
+rfu_STC_clearLinkStatus:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1089,7 +1089,7 @@ _08292C1C: .4byte 0x1000040
 	thumb_func_end rfu_STC_clearLinkStatus
 
 	thumb_func_start rfu_REQ_pollSearchChild
-rfu_REQ_pollSearchChild: @ 0x08292C20
+rfu_REQ_pollSearchChild:
 	push {lr}
 	ldr r0, _08292C30
 	bl STWI_set_Callback_M
@@ -1101,7 +1101,7 @@ _08292C30: .4byte rfu_CB_pollAndEndSearchChild
 	thumb_func_end rfu_REQ_pollSearchChild
 
 	thumb_func_start rfu_REQ_endSearchChild
-rfu_REQ_endSearchChild: @ 0x08292C34
+rfu_REQ_endSearchChild:
 	push {lr}
 	ldr r0, _08292C44
 	bl STWI_set_Callback_M
@@ -1113,7 +1113,7 @@ _08292C44: .4byte rfu_CB_pollAndEndSearchChild
 	thumb_func_end rfu_REQ_endSearchChild
 
 	thumb_func_start rfu_CB_pollAndEndSearchChild
-rfu_CB_pollAndEndSearchChild: @ 0x08292C48
+rfu_CB_pollAndEndSearchChild:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1180,7 +1180,7 @@ _08292CCC: .4byte sRfuManagerFlags
 	thumb_func_end rfu_CB_pollAndEndSearchChild
 
 	thumb_func_start rfu_STC_readChildList
-rfu_STC_readChildList: @ 0x08292CD0
+rfu_STC_readChildList:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1279,7 +1279,7 @@ _08292D88: .4byte sRfuManagerStatus
 	thumb_func_end rfu_STC_readChildList
 
 	thumb_func_start rfu_REQ_startSearchParent
-rfu_REQ_startSearchParent: @ 0x08292D8C
+rfu_REQ_startSearchParent:
 	push {lr}
 	ldr r0, _08292D9C
 	bl STWI_set_Callback_M
@@ -1291,7 +1291,7 @@ _08292D9C: .4byte rfu_CB_startSearchParent
 	thumb_func_end rfu_REQ_startSearchParent
 
 	thumb_func_start rfu_CB_startSearchParent
-rfu_CB_startSearchParent: @ 0x08292DA0
+rfu_CB_startSearchParent:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1312,7 +1312,7 @@ _08292DB6:
 	thumb_func_end rfu_CB_startSearchParent
 
 	thumb_func_start rfu_REQ_pollSearchParent
-rfu_REQ_pollSearchParent: @ 0x08292DC4
+rfu_REQ_pollSearchParent:
 	push {lr}
 	ldr r0, _08292DD4
 	bl STWI_set_Callback_M
@@ -1324,7 +1324,7 @@ _08292DD4: .4byte rfu_CB_pollSearchParent
 	thumb_func_end rfu_REQ_pollSearchParent
 
 	thumb_func_start rfu_CB_pollSearchParent
-rfu_CB_pollSearchParent: @ 0x08292DD8
+rfu_CB_pollSearchParent:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1345,7 +1345,7 @@ _08292DEC:
 	thumb_func_end rfu_CB_pollSearchParent
 
 	thumb_func_start rfu_REQ_endSearchParent
-rfu_REQ_endSearchParent: @ 0x08292DFC
+rfu_REQ_endSearchParent:
 	push {lr}
 	ldr r0, _08292E0C
 	bl STWI_set_Callback_M
@@ -1357,7 +1357,7 @@ _08292E0C: .4byte rfu_STC_REQ_callback
 	thumb_func_end rfu_REQ_endSearchParent
 
 	thumb_func_start rfu_STC_readParentCandidateList
-rfu_STC_readParentCandidateList: @ 0x08292E10
+rfu_STC_readParentCandidateList:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1501,7 +1501,7 @@ _08292F14:
 	thumb_func_end rfu_STC_readParentCandidateList
 
 	thumb_func_start rfu_REQ_startConnectParent
-rfu_REQ_startConnectParent: @ 0x08292F20
+rfu_REQ_startConnectParent:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -1557,7 +1557,7 @@ _08292F80:
 	thumb_func_end rfu_REQ_startConnectParent
 
 	thumb_func_start rfu_REQ_pollConnectParent
-rfu_REQ_pollConnectParent: @ 0x08292F88
+rfu_REQ_pollConnectParent:
 	push {lr}
 	ldr r0, _08292F98
 	bl STWI_set_Callback_M
@@ -1569,7 +1569,7 @@ _08292F98: .4byte rfu_CB_pollConnectParent
 	thumb_func_end rfu_REQ_pollConnectParent
 
 	thumb_func_start rfu_CB_pollConnectParent
-rfu_CB_pollConnectParent: @ 0x08292F9C
+rfu_CB_pollConnectParent:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1714,7 +1714,7 @@ _082930B8: .4byte sRfuManagerStatus
 	thumb_func_end rfu_CB_pollConnectParent
 
 	thumb_func_start rfu_getConnectParentStatus
-rfu_getConnectParentStatus: @ 0x082930BC
+rfu_getConnectParentStatus:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0xff
@@ -1746,7 +1746,7 @@ _082930EC:
 	thumb_func_end rfu_getConnectParentStatus
 
 	thumb_func_start rfu_REQ_endConnectParent
-rfu_REQ_endConnectParent: @ 0x082930F0
+rfu_REQ_endConnectParent:
 	push {lr}
 	ldr r0, _0829311C
 	bl STWI_set_Callback_M
@@ -2403,7 +2403,7 @@ _082935F0: .4byte sRfuManagerScratch
 	thumb_func_end rfu_REQBN_watchLink
 
 	thumb_func_start rfu_STC_removeLinkData
-rfu_STC_removeLinkData: @ 0x082935F4
+rfu_STC_removeLinkData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2502,7 +2502,7 @@ _082936B0: .4byte 0x1000010
 	thumb_func_end rfu_STC_removeLinkData
 
 	thumb_func_start rfu_REQ_disconnect
-rfu_REQ_disconnect: @ 0x082936B4
+rfu_REQ_disconnect:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2867,7 +2867,7 @@ _08293978: .4byte rfu_CB_CHILD_pollConnectRecovery
 	thumb_func_end rfu_REQ_CHILD_endConnectRecovery
 
 	thumb_func_start rfu_STC_fastCopy
-rfu_STC_fastCopy: @ 0x0829397C
+rfu_STC_fastCopy:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -2897,7 +2897,7 @@ _082939A0:
 	thumb_func_end rfu_STC_fastCopy
 
 	thumb_func_start rfu_REQ_changeMasterSlave
-rfu_REQ_changeMasterSlave: @ 0x082939AC
+rfu_REQ_changeMasterSlave:
 	push {lr}
 	movs r0, #1
 	bl STWI_read_status
@@ -2921,7 +2921,7 @@ _082939D4:
 	thumb_func_end rfu_REQ_changeMasterSlave
 
 	thumb_func_start rfu_getMasterSlave
-rfu_getMasterSlave: @ 0x082939D8
+rfu_getMasterSlave:
 	push {lr}
 	movs r0, #1
 	bl STWI_read_status
@@ -2954,7 +2954,7 @@ _08293A0C: .4byte sRfuStwiStatus
 	thumb_func_end rfu_getMasterSlave
 
 	thumb_func_start rfu_clearAllSlot
-rfu_clearAllSlot: @ 0x08293A10
+rfu_clearAllSlot:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3030,7 +3030,7 @@ _08293AAC: .4byte sRfuManagerFlags
 	thumb_func_end rfu_clearAllSlot
 
 	thumb_func_start rfu_STC_releaseFrame
-rfu_STC_releaseFrame: @ 0x08293AB0
+rfu_STC_releaseFrame:
 	push {r4, r5, r6, lr}
 	adds r4, r2, #0
 	lsls r0, r0, #0x18
@@ -3089,7 +3089,7 @@ _08293B18: .4byte sRfuManagerStatus
 	thumb_func_end rfu_STC_releaseFrame
 
 	thumb_func_start rfu_clearSlot
-rfu_clearSlot: @ 0x08293B1C
+rfu_clearSlot:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3318,7 +3318,7 @@ _08293CD4: .4byte REG_IME
 	thumb_func_end rfu_clearSlot
 
 	thumb_func_start rfu_setRecvBuffer
-rfu_setRecvBuffer: @ 0x08293CD8
+rfu_setRecvBuffer:
 	push {r4, r5, r6, lr}
 	adds r5, r2, #0
 	adds r6, r3, #0
@@ -3373,7 +3373,7 @@ _08293D34: .4byte sRfuStatusBufferA
 	thumb_func_end rfu_setRecvBuffer
 
 	thumb_func_start rfu_NI_setSendData
-rfu_NI_setSendData: @ 0x08293D38
+rfu_NI_setSendData:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -3398,7 +3398,7 @@ rfu_NI_setSendData: @ 0x08293D38
 	thumb_func_end rfu_NI_setSendData
 
 	thumb_func_start rfu_UNI_setSendData
-rfu_UNI_setSendData: @ 0x08293D64
+rfu_UNI_setSendData:
 	push {lr}
 	sub sp, #4
 	adds r3, r1, #0
@@ -3433,7 +3433,7 @@ _08293D86:
 	thumb_func_end rfu_UNI_setSendData
 
 	thumb_func_start rfu_NI_CHILD_setSendGameName
-rfu_NI_CHILD_setSendGameName: @ 0x08293DA0
+rfu_NI_CHILD_setSendGameName:
 	push {lr}
 	sub sp, #4
 	adds r2, r1, #0
@@ -3462,7 +3462,7 @@ _08293DD0: .4byte sRfuManagerStatus
 	thumb_func_end rfu_NI_CHILD_setSendGameName
 
 	thumb_func_start rfu_STC_setSendData_org
-rfu_STC_setSendData_org: @ 0x08293DD4
+rfu_STC_setSendData_org:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3740,7 +3740,7 @@ _08293FD8: .4byte REG_IME
 	thumb_func_end rfu_STC_setSendData_org
 
 	thumb_func_start rfu_changeSendTarget
-rfu_changeSendTarget: @ 0x08293FDC
+rfu_changeSendTarget:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3994,7 +3994,7 @@ _082941B8: .4byte REG_IME
 	thumb_func_end rfu_NI_stopReceivingData
 
 	thumb_func_start rfu_UNI_changeAndReadySendData
-rfu_UNI_changeAndReadySendData: @ 0x082941BC
+rfu_UNI_changeAndReadySendData:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r1, #0
 	lsls r0, r0, #0x18
@@ -4100,7 +4100,7 @@ _08294278: .4byte 0x8024
 	thumb_func_end rfu_UNI_readySendData
 
 	thumb_func_start rfu_UNI_clearRecvNewDataFlag
-rfu_UNI_clearRecvNewDataFlag: @ 0x0829427C
+rfu_UNI_clearRecvNewDataFlag:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4120,7 +4120,7 @@ _08294298: .4byte sRfuStatusBufferA
 	thumb_func_end rfu_UNI_clearRecvNewDataFlag
 
 	thumb_func_start rfu_REQ_sendData
-rfu_REQ_sendData: @ 0x0829429C
+rfu_REQ_sendData:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4277,7 +4277,7 @@ _082943DC: .4byte rfu_CB_sendData2
 	thumb_func_end rfu_REQ_sendData
 
 	thumb_func_start rfu_CB_sendData
-rfu_CB_sendData: @ 0x082943E0
+rfu_CB_sendData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4391,7 +4391,7 @@ _082944AA:
 	thumb_func_end rfu_CB_sendData3
 
 	thumb_func_start rfu_constructSendLLFrame
-rfu_constructSendLLFrame: @ 0x082944B0
+rfu_constructSendLLFrame:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4552,7 +4552,7 @@ _082945E4: .4byte sRfuManagerScratch
 	thumb_func_end rfu_constructSendLLFrame
 
 	thumb_func_start rfu_STC_NI_constructLLSF
-rfu_STC_NI_constructLLSF: @ 0x082945E8
+rfu_STC_NI_constructLLSF:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4790,7 +4790,7 @@ _0829478E:
 	thumb_func_end rfu_STC_NI_constructLLSF
 
 	thumb_func_start rfu_STC_UNI_constructLLSF
-rfu_STC_UNI_constructLLSF: @ 0x082947A8
+rfu_STC_UNI_constructLLSF:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4904,7 +4904,7 @@ _08294870:
 	thumb_func_end rfu_STC_UNI_constructLLSF
 
 	thumb_func_start rfu_REQ_recvData
-rfu_REQ_recvData: @ 0x0829487C
+rfu_REQ_recvData:
 	push {r4, lr}
 	ldr r0, _082948B0
 	ldr r4, [r0]
@@ -4936,7 +4936,7 @@ _082948B8: .4byte rfu_CB_recvData
 	thumb_func_end rfu_REQ_recvData
 
 	thumb_func_start rfu_CB_recvData
-rfu_CB_recvData: @ 0x082948BC
+rfu_CB_recvData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5054,7 +5054,7 @@ _082949A4: .4byte sRfuManagerFlags
 	thumb_func_end rfu_CB_recvData
 
 	thumb_func_start rfu_STC_PARENT_analyzeRecvPacket
-rfu_STC_PARENT_analyzeRecvPacket: @ 0x082949A8
+rfu_STC_PARENT_analyzeRecvPacket:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r1, _08294A38
@@ -5137,7 +5137,7 @@ _08294A3C: .4byte sRfuManagerFlags
 	thumb_func_end rfu_STC_PARENT_analyzeRecvPacket
 
 	thumb_func_start rfu_STC_CHILD_analyzeRecvPacket
-rfu_STC_CHILD_analyzeRecvPacket: @ 0x08294A40
+rfu_STC_CHILD_analyzeRecvPacket:
 	push {r4, r5, r6, lr}
 	ldr r0, _08294A90
 	ldr r0, [r0]
@@ -5185,7 +5185,7 @@ _08294A94: .4byte sRfuManagerFlags
 	thumb_func_end rfu_STC_CHILD_analyzeRecvPacket
 
 	thumb_func_start rfu_STC_analyzeLLSF
-rfu_STC_analyzeLLSF: @ 0x08294A98
+rfu_STC_analyzeLLSF:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5480,7 +5480,7 @@ _08294CD8: .4byte sRfuManagerStatus
 	thumb_func_end rfu_STC_analyzeLLSF
 
 	thumb_func_start rfu_STC_UNI_receive
-rfu_STC_UNI_receive: @ 0x08294CDC
+rfu_STC_UNI_receive:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r1, #0
@@ -5573,7 +5573,7 @@ _08294D8C: .4byte sRfuManagerFlags
 	thumb_func_end rfu_STC_UNI_receive
 
 	thumb_func_start rfu_STC_NI_receive_Sender
-rfu_STC_NI_receive_Sender: @ 0x08294D90
+rfu_STC_NI_receive_Sender:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5825,7 +5825,7 @@ _08294F78: .4byte sRfuStatusBufferB
 	thumb_func_end rfu_STC_NI_receive_Sender
 
 	thumb_func_start rfu_STC_NI_receive_Receiver
-rfu_STC_NI_receive_Receiver: @ 0x08294F7C
+rfu_STC_NI_receive_Receiver:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6015,7 +6015,7 @@ _082950F4: .4byte sRfuManagerFlags
 	thumb_func_end rfu_STC_NI_receive_Receiver
 
 	thumb_func_start rfu_STC_NI_initSlot_asRecvControllData
-rfu_STC_NI_initSlot_asRecvControllData: @ 0x082950F8
+rfu_STC_NI_initSlot_asRecvControllData:
 	push {r4, r5, r6, r7, lr}
 	adds r2, r1, #0
 	lsls r0, r0, #0x18
@@ -6271,7 +6271,7 @@ _082952D8: .4byte sRfuStatusBufferB
 	thumb_func_end rfu_NI_checkCommFailCounter
 
 	thumb_func_start rfu_REQ_noise
-rfu_REQ_noise: @ 0x082952DC
+rfu_REQ_noise:
 	push {lr}
 	ldr r0, _082952F0
 	bl STWI_set_Callback_M

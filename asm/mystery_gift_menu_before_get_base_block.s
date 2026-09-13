@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start vblankcb_mystery_gift_e_reader_run
-vblankcb_mystery_gift_e_reader_run: @ 0x08017EBC
+vblankcb_mystery_gift_e_reader_run:
 	push {lr}
 	bl ProcessSpriteCopyRequests
 	bl LoadOam
@@ -15,7 +15,7 @@ vblankcb_mystery_gift_e_reader_run: @ 0x08017EBC
 	thumb_func_end vblankcb_mystery_gift_e_reader_run
 
 	thumb_func_start c2_mystery_gift_e_reader_run
-c2_mystery_gift_e_reader_run: @ 0x08017ED0
+c2_mystery_gift_e_reader_run:
 	push {lr}
 	bl RunTasks
 	bl RunTextPrinters
@@ -27,7 +27,7 @@ c2_mystery_gift_e_reader_run: @ 0x08017ED0
 	thumb_func_end c2_mystery_gift_e_reader_run
 
 	thumb_func_start HandleMysteryGiftOrEReaderSetup
-HandleMysteryGiftOrEReaderSetup: @ 0x08017EE8
+HandleMysteryGiftOrEReaderSetup:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r7, r0, #0
@@ -242,7 +242,7 @@ _080180DA:
 	thumb_func_end HandleMysteryGiftOrEReaderSetup
 
 	thumb_func_start c2_mystery_gift
-c2_mystery_gift: @ 0x080180E4
+c2_mystery_gift:
 	push {lr}
 	movs r0, #0
 	bl HandleMysteryGiftOrEReaderSetup
@@ -393,7 +393,7 @@ _08018228: .4byte gJPText_DecideStop
 	thumb_func_end PrintMysteryGiftOrEReaderTopMenu
 
 	thumb_func_start MG_DrawTextBorder
-MG_DrawTextBorder: @ 0x0801822C
+MG_DrawTextBorder:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -491,7 +491,7 @@ _080182BA:
 	thumb_func_end MG_DrawCheckerboardPattern
 
 	thumb_func_start ClearScreenInBg0
-ClearScreenInBg0: @ 0x080182E0
+ClearScreenInBg0:
 	push {lr}
 	sub sp, #0xc
 	cmp r0, #0
@@ -533,7 +533,7 @@ _0801831E:
 	thumb_func_end ClearScreenInBg0
 
 	thumb_func_start AddTextPrinterToWindow1
-AddTextPrinterToWindow1: @ 0x0801832C
+AddTextPrinterToWindow1:
 	push {r4, lr}
 	sub sp, #0x14
 	adds r1, r0, #0
@@ -590,7 +590,7 @@ ClearTextWindow:
 	thumb_func_end ClearTextWindow
 
 	thumb_func_start MG_PrintTextOnWindow1AndWaitButton
-MG_PrintTextOnWindow1AndWaitButton: @ 0x080183A4
+MG_PrintTextOnWindow1AndWaitButton:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -753,7 +753,7 @@ _080184C2:
 	thumb_func_end unref_HideDownArrowAndWaitButton
 
 	thumb_func_start PrintStringAndWait2Seconds
-PrintStringAndWait2Seconds: @ 0x080184C8
+PrintStringAndWait2Seconds:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -784,7 +784,7 @@ _080184F4:
 	thumb_func_end PrintStringAndWait2Seconds
 
 	thumb_func_start MysteryGift_HandleThreeOptionMenu
-MysteryGift_HandleThreeOptionMenu: @ 0x080184FC
+MysteryGift_HandleThreeOptionMenu:
 	push {r4, r5, lr}
 	sub sp, #0x1c
 	lsls r2, r2, #0x18
@@ -998,7 +998,7 @@ _080186AA:
 	thumb_func_end mevent_message_print_and_prompt_yes_no
 
 	thumb_func_start HandleMysteryGiftListMenu
-HandleMysteryGiftListMenu: @ 0x080186B4
+HandleMysteryGiftListMenu:
 	push {r4, r5, r6, lr}
 	sub sp, #0x14
 	adds r6, r0, #0
@@ -1236,7 +1236,7 @@ _08018884:
 	thumb_func_end DestroyNewsOrCard
 
 	thumb_func_start TearDownCardOrNews_ReturnToTopMenu
-TearDownCardOrNews_ReturnToTopMenu: @ 0x0801888C
+TearDownCardOrNews_ReturnToTopMenu:
 	push {lr}
 	cmp r0, #0
 	bne _080188A0
@@ -1263,7 +1263,7 @@ _080188B2:
 	thumb_func_end TearDownCardOrNews_ReturnToTopMenu
 
 	thumb_func_start mevent_message_prompt_discard
-mevent_message_prompt_discard: @ 0x080188B8
+mevent_message_prompt_discard:
 	push {lr}
 	cmp r2, #0
 	beq _080188C8
@@ -1285,7 +1285,7 @@ _080188D8: .4byte gText_IfThrowAwayCardEventWontHappen
 	thumb_func_end mevent_message_prompt_discard
 
 	thumb_func_start mevent_message_was_thrown_away
-mevent_message_was_thrown_away: @ 0x080188DC
+mevent_message_was_thrown_away:
 	push {lr}
 	cmp r1, #0
 	beq _080188EC
@@ -1304,7 +1304,7 @@ _080188F8: .4byte gText_WonderCardThrownAway + 0x3
 	thumb_func_end mevent_message_was_thrown_away
 
 	thumb_func_start mevent_save_game
-mevent_save_game: @ 0x080188FC
+mevent_save_game:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -1522,7 +1522,7 @@ _08018A9C:
 	thumb_func_end mevent_message
 
 	thumb_func_start PrintMGSuccessMessage
-PrintMGSuccessMessage: @ 0x08018AA4
+PrintMGSuccessMessage:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r0, r1, #0
@@ -1582,7 +1582,7 @@ _08018B04:
 	thumb_func_end PrintMGSuccessMessage
 
 	thumb_func_start mevent_message_stamp_card_etc_send_status
-mevent_message_stamp_card_etc_send_status: @ 0x08018B0C
+mevent_message_stamp_card_etc_send_status:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r1, _08018B28
@@ -1688,7 +1688,7 @@ _08018BD8: .4byte gText_CantSendGiftToTrainer + 0x1
 	thumb_func_end mevent_message_stamp_card_etc_send_status
 
 	thumb_func_start PrintMGSendStatus
-PrintMGSendStatus: @ 0x08018BDC
+PrintMGSendStatus:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1719,7 +1719,7 @@ _08018C0A:
 	thumb_func_end PrintMGSendStatus
 
 	thumb_func_start task_add_00_mystery_gift
-task_add_00_mystery_gift: @ 0x08018C14
+task_add_00_mystery_gift:
 	push {r4, lr}
 	ldr r0, _08018C54
 	movs r1, #0
@@ -1752,11 +1752,11 @@ task_add_00_mystery_gift: @ 0x08018C14
 	bx r0
 	.align 2, 0
 _08018C54: .4byte task00_mystery_gift
-_08018C58: .4byte 0x03005B68
+_08018C58: .4byte sTaskWork1
 	thumb_func_end task_add_00_mystery_gift
 
 	thumb_func_start task00_mystery_gift
-task00_mystery_gift: @ 0x08018C5C
+task00_mystery_gift:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1777,7 +1777,7 @@ _08018C76:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08018C80: .4byte 0x03005B68
+_08018C80: .4byte sTaskWork1
 _08018C84: .4byte .Ltask00_mystery_gift_JumpTable1
 .Ltask00_mystery_gift_JumpTable1: @ jump table
 	.4byte _08018D20 @ case 0
@@ -1990,7 +1990,7 @@ _08018E56:
 	bl mevent_client_do_init
 	b .Ltask00_mystery_gift_Case19
 	.align 2, 0
-_08018E74: .4byte 0x030031C4
+_08018E74: .4byte sLinkWork37
 _08018E78:
 	ldr r0, _08018E8C
 	ldrh r0, [r0]
@@ -2157,7 +2157,7 @@ _08018FC0:
 	movs r0, #0xe
 	b _08018D22
 	.align 2, 0
-_08018FC8: .4byte 0x030031C4
+_08018FC8: .4byte sLinkWork37
 .Ltask00_mystery_gift_Case14:
 	adds r0, r5, #0
 	adds r0, #9
@@ -2473,7 +2473,7 @@ _08019202:
 	movs r0, #0x1f
 	b _08018D22
 	.align 2, 0
-_0801921C: .4byte 0x030031C4
+_0801921C: .4byte sLinkWork37
 _08019220:
 	ldr r0, _08019234
 	ldrh r0, [r0]
@@ -2545,7 +2545,7 @@ _080192A4: .4byte gLinkPlayers_LinkPlayerData
 	movs r0, #0x23
 	b _08018D22
 	.align 2, 0
-_080192B8: .4byte 0x030031C4
+_080192B8: .4byte sLinkWork37
 .Ltask00_mystery_gift_Case35:
 	adds r0, r5, #0
 	adds r0, #9

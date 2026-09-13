@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AnimEllipticalGust
-AnimEllipticalGust: @ 0x0810E6C0
+AnimEllipticalGust:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -26,7 +26,7 @@ _0810E6E4: .4byte AnimEllipticalGust_Step
 	thumb_func_end AnimEllipticalGust
 
 	thumb_func_start AnimEllipticalGust_Step
-AnimEllipticalGust_Step: @ 0x0810E6E8
+AnimEllipticalGust_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x30
@@ -60,7 +60,7 @@ _0810E722:
 	thumb_func_end AnimEllipticalGust_Step
 
 	thumb_func_start AnimTask_AnimateGustTornadoPalette
-AnimTask_AnimateGustTornadoPalette: @ 0x0810E728
+AnimTask_AnimateGustTornadoPalette:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -85,14 +85,14 @@ AnimTask_AnimateGustTornadoPalette: @ 0x0810E728
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810E758: .4byte 0x03005B60
+_0810E758: .4byte gTasks
 _0810E75C: .4byte gBattleAnimArgs
 _0810E760: .4byte 0x2719
 _0810E764: .4byte AnimTask_AnimateGustTornadoPalette_Step
 	thumb_func_end AnimTask_AnimateGustTornadoPalette
 
 	thumb_func_start AnimTask_AnimateGustTornadoPalette_Step
-AnimTask_AnimateGustTornadoPalette_Step: @ 0x0810E768
+AnimTask_AnimateGustTornadoPalette_Step:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -159,14 +159,14 @@ _0810E7E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810E7E8: .4byte 0x03005B60
+_0810E7E8: .4byte gTasks
 _0810E7EC: .4byte gPlttBufferFaded
 _0810E7F0: .4byte 0x107
 _0810E7F4: .4byte 0x101
 	thumb_func_end AnimTask_AnimateGustTornadoPalette_Step
 
 	thumb_func_start AnimGustToTarget
-AnimGustToTarget: @ 0x0810E7F8
+AnimGustToTarget:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #1
@@ -225,7 +225,7 @@ _0810E874: .4byte AnimGustToTarget_Step
 	thumb_func_end AnimGustToTarget
 
 	thumb_func_start AnimGustToTarget_Step
-AnimGustToTarget_Step: @ 0x0810E878
+AnimGustToTarget_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear
@@ -242,7 +242,7 @@ _0810E88C:
 	thumb_func_end AnimGustToTarget_Step
 
 	thumb_func_start AnimAirWaveCrescent
-AnimAirWaveCrescent: @ 0x0810E894
+AnimAirWaveCrescent:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _0810E930
@@ -358,7 +358,7 @@ _0810E988: .4byte DestroyAnimSprite
 	thumb_func_end AnimAirWaveCrescent
 
 	thumb_func_start AnimFlyBallUp
-AnimFlyBallUp: @ 0x0810E98C
+AnimFlyBallUp:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -394,7 +394,7 @@ _0810E9D0: .4byte gSprites
 	thumb_func_end AnimFlyBallUp
 
 	thumb_func_start AnimFlyBallUp_Step
-AnimFlyBallUp_Step: @ 0x0810E9D4
+AnimFlyBallUp_Step:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x2e]
@@ -434,7 +434,7 @@ _0810EA12:
 	thumb_func_end AnimFlyBallUp_Step
 
 	thumb_func_start AnimFlyBallAttack
-AnimFlyBallAttack: @ 0x0810EA18
+AnimFlyBallAttack:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _0810EA40
@@ -495,7 +495,7 @@ _0810EA98: .4byte AnimFlyBallAttack_Step
 	thumb_func_end AnimFlyBallAttack
 
 	thumb_func_start AnimFlyBallAttack_Step
-AnimFlyBallAttack_Step: @ 0x0810EA9C
+AnimFlyBallAttack_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -560,7 +560,7 @@ _0810EB14: .4byte gSprites
 	thumb_func_end AnimFlyBallAttack_Step
 
 	thumb_func_start DestroyAnimSpriteAfterTimer
-DestroyAnimSpriteAfterTimer: @ 0x0810EB18
+DestroyAnimSpriteAfterTimer:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -601,7 +601,7 @@ _0810EB60: .4byte gAnimVisualTaskCount
 	thumb_func_end DestroyAnimSpriteAfterTimer
 
 	thumb_func_start AnimFallingFeather
-AnimFallingFeather: @ 0x0810EB64
+AnimFallingFeather:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -862,7 +862,7 @@ _0810ED6C: .4byte AnimFallingFeather_Step
 	thumb_func_end AnimFallingFeather
 
 	thumb_func_start AnimFallingFeather_Step
-AnimFallingFeather_Step: @ 0x0810ED70
+AnimFallingFeather_Step:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1573,7 +1573,7 @@ _0810F298: .4byte DestroyAnimSpriteAfterTimer
 	thumb_func_end AnimFallingFeather_Step
 
 	thumb_func_start AnimUnusedBubbleThrow
-AnimUnusedBubbleThrow: @ 0x0810F29C
+AnimUnusedBubbleThrow:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _0810F2E4
@@ -1613,7 +1613,7 @@ _0810F2EC: .4byte TranslateAnimSpriteToTargetMonLocation
 	thumb_func_end AnimUnusedBubbleThrow
 
 	thumb_func_start AnimWhirlwindLine
-AnimWhirlwindLine: @ 0x0810F2F0
+AnimWhirlwindLine:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _0810F308
@@ -1693,7 +1693,7 @@ _0810F38C: .4byte AnimWhirlwindLine_Step
 	thumb_func_end AnimWhirlwindLine
 
 	thumb_func_start AnimWhirlwindLine_Step
-AnimWhirlwindLine_Step: @ 0x0810F390
+AnimWhirlwindLine_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x30]
@@ -1733,7 +1733,7 @@ _0810F3D2:
 	thumb_func_end AnimWhirlwindLine_Step
 
 	thumb_func_start AnimTask_DrillPeckHitSplats
-AnimTask_DrillPeckHitSplats: @ 0x0810F3D8
+AnimTask_DrillPeckHitSplats:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1807,7 +1807,7 @@ _0810F466:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810F470: .4byte 0x03005B60
+_0810F470: .4byte gTasks
 _0810F474: .4byte gAnimVisualTaskCount
 _0810F478: .4byte gBattleAnimArgs
 _0810F47C: .4byte gBattleAnimSpriteTemplate_PiercingHit
@@ -1815,7 +1815,7 @@ _0810F480: .4byte gBattleAnimTarget
 	thumb_func_end AnimTask_DrillPeckHitSplats
 
 	thumb_func_start AnimBounceBallShrink
-AnimBounceBallShrink: @ 0x0810F484
+AnimBounceBallShrink:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -1867,7 +1867,7 @@ _0810F4DC:
 	thumb_func_end AnimBounceBallShrink
 
 	thumb_func_start AnimBounceBallLand
-AnimBounceBallLand: @ 0x0810F4E4
+AnimBounceBallLand:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -1948,7 +1948,7 @@ _0810F574: .4byte gSprites
 	thumb_func_end AnimBounceBallLand
 
 	thumb_func_start AnimDiveBall
-AnimDiveBall: @ 0x0810F578
+AnimDiveBall:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -1984,7 +1984,7 @@ _0810F5BC: .4byte gSprites
 	thumb_func_end AnimDiveBall
 
 	thumb_func_start AnimDiveBall_Step1
-AnimDiveBall_Step1: @ 0x0810F5C0
+AnimDiveBall_Step1:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r1, [r2, #0x2e]
@@ -2039,7 +2039,7 @@ _0810F61C: .4byte AnimDiveBall_Step2
 	thumb_func_end AnimDiveBall_Step1
 
 	thumb_func_start AnimDiveBall_Step2
-AnimDiveBall_Step2: @ 0x0810F620
+AnimDiveBall_Step2:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x32]
@@ -2078,7 +2078,7 @@ _0810F65E:
 	thumb_func_end AnimDiveBall_Step2
 
 	thumb_func_start AnimDiveWaterSplash
-AnimDiveWaterSplash: @ 0x0810F664
+AnimDiveWaterSplash:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2195,7 +2195,7 @@ _0810F744: .4byte gOamMatrices
 	thumb_func_end AnimDiveWaterSplash
 
 	thumb_func_start AnimSprayWaterDroplet
-AnimSprayWaterDroplet: @ 0x0810F748
+AnimSprayWaterDroplet:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl Random2
@@ -2287,7 +2287,7 @@ _0810F7F4: .4byte AnimSprayWaterDroplet_Step
 	thumb_func_end AnimSprayWaterDroplet
 
 	thumb_func_start AnimSprayWaterDroplet_Step
-AnimSprayWaterDroplet_Step: @ 0x0810F7F8
+AnimSprayWaterDroplet_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x32
@@ -2340,7 +2340,7 @@ _0810F84E:
 	thumb_func_end AnimSprayWaterDroplet_Step
 
 	thumb_func_start AnimUnusedFlashingLight
-AnimUnusedFlashingLight: @ 0x0810F854
+AnimUnusedFlashingLight:
 	movs r1, #0
 	strh r1, [r0, #0x3a]
 	movs r1, #0x40
@@ -2353,7 +2353,7 @@ _0810F864: .4byte AnimUnusedFlashingLight_Step
 	thumb_func_end AnimUnusedFlashingLight
 
 	thumb_func_start AnimUnusedFlashingLight_Step
-AnimUnusedFlashingLight_Step: @ 0x0810F868
+AnimUnusedFlashingLight_Step:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0x2e
@@ -2413,7 +2413,7 @@ _0810F8CE:
 	thumb_func_end AnimUnusedFlashingLight_Step
 
 	thumb_func_start AnimSkyAttackBird
-AnimSkyAttackBird: @ 0x0810F8D4
+AnimSkyAttackBird:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -2503,7 +2503,7 @@ _0810F98C: .4byte AnimSkyAttackBird_Step
 	thumb_func_end AnimSkyAttackBird
 
 	thumb_func_start AnimSkyAttackBird_Step
-AnimSkyAttackBird_Step: @ 0x0810F990
+AnimSkyAttackBird_Step:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x3a]
@@ -2542,7 +2542,7 @@ _0810F9D0:
 	thumb_func_end AnimSkyAttackBird_Step
 
 	thumb_func_start unref_sub_810F184
-unref_sub_810F184: @ 0x0810F9D4
+unref_sub_810F184:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18

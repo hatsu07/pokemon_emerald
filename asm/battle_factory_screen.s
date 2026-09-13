@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start BattleFactory_SpriteCB_Pokeball
-BattleFactory_SpriteCB_Pokeball: @ 0x0819A0EC
+BattleFactory_SpriteCB_Pokeball:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrb r4, [r5, #5]
@@ -68,7 +68,7 @@ _0819A162:
 	thumb_func_end BattleFactory_SpriteCB_Pokeball
 
 	thumb_func_start Select_CB2
-Select_CB2: @ 0x0819A168
+Select_CB2:
 	push {lr}
 	bl AnimateSprites
 	bl BuildOamBuffer
@@ -81,7 +81,7 @@ Select_CB2: @ 0x0819A168
 	thumb_func_end Select_CB2
 
 	thumb_func_start Select_VblankCb
-Select_VblankCb: @ 0x0819A184
+Select_VblankCb:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -92,7 +92,7 @@ Select_VblankCb: @ 0x0819A184
 	thumb_func_end Select_VblankCb
 
 	thumb_func_start DoBattleFactorySelectScreen
-DoBattleFactorySelectScreen: @ 0x0819A198
+DoBattleFactorySelectScreen:
 	push {lr}
 	ldr r0, _0819A1AC
 	movs r1, #0
@@ -107,7 +107,7 @@ _0819A1B0: .4byte CB2_InitSelectScreen
 	thumb_func_end DoBattleFactorySelectScreen
 
 	thumb_func_start CB2_InitSelectScreen
-CB2_InitSelectScreen: @ 0x0819A1B4
+CB2_InitSelectScreen:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r0, _0819A1D4
@@ -552,7 +552,7 @@ _0819A598: .4byte gMain
 _0819A5E0: .4byte Task_SelectFadeSpeciesName
 _0819A5E4: .4byte sBattleFactoryScreenWork1
 _0819A5E8: .4byte 0x000002A1
-_0819A5EC: .4byte 0x03005B60
+_0819A5EC: .4byte gTasks
 _0819A5F0: .4byte Task_HandleSelectionScreenChooseMons
 _0819A5F4:
 	ldr r4, _0819A638
@@ -589,7 +589,7 @@ _0819A62E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819A638: .4byte 0x03005B60
+_0819A638: .4byte gTasks
 _0819A63C: .4byte 0x000002A1
 _0819A640: .4byte 0x000002A2
 _0819A644: .4byte Task_HandleSelectionScreenMenu
@@ -597,7 +597,7 @@ _0819A648: .4byte Select_CB2
 	thumb_func_end CB2_InitSelectScreen
 
 	thumb_func_start Select_InitMonsData
-Select_InitMonsData: @ 0x0819A64C
+Select_InitMonsData:
 	push {r4, r5, lr}
 	ldr r5, _0819A6A0
 	ldr r4, [r5]
@@ -641,7 +641,7 @@ _0819A672:
 	b _0819A6B2
 	.align 2, 0
 _0819A6A0: .4byte sBattleFactoryScreenWork1
-_0819A6A4: .4byte 0x03005AF0
+_0819A6A4: .4byte gSaveBlock2Ptr
 _0819A6A8: .4byte 0x00000CA9
 _0819A6AC:
 	movs r0, #0
@@ -653,7 +653,7 @@ _0819A6B2:
 	thumb_func_end Select_InitMonsData
 
 	thumb_func_start Select_InitAllSprites
-Select_InitAllSprites: @ 0x0819A6B8
+Select_InitAllSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -796,7 +796,7 @@ _0819A7DC: .4byte gBattleFactoryScreenData_085DBE28
 	thumb_func_end Select_InitAllSprites
 
 	thumb_func_start Select_DestroyAllSprites
-Select_DestroyAllSprites: @ 0x0819A7E0
+Select_DestroyAllSprites:
 	push {r4, r5, r6, lr}
 	movs r4, #0
 _0819A7E4:
@@ -847,7 +847,7 @@ _0819A844: .4byte gSprites
 	thumb_func_end Select_DestroyAllSprites
 
 	thumb_func_start Select_UpdateBallCursorPosition
-Select_UpdateBallCursorPosition: @ 0x0819A848
+Select_UpdateBallCursorPosition:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -906,7 +906,7 @@ _0819A8AC: .4byte gSprites
 	thumb_func_end Select_UpdateBallCursorPosition
 
 	thumb_func_start Select_UpdateMenuCursorPosition
-Select_UpdateMenuCursorPosition: @ 0x0819A8B0
+Select_UpdateMenuCursorPosition:
 	push {lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -966,7 +966,7 @@ _0819A914: .4byte gSprites
 	thumb_func_end Select_UpdateMenuCursorPosition
 
 	thumb_func_start Select_UpdateYesNoCursorPosition
-Select_UpdateYesNoCursorPosition: @ 0x0819A918
+Select_UpdateYesNoCursorPosition:
 	push {lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1026,7 +1026,7 @@ _0819A97C: .4byte gSprites
 	thumb_func_end Select_UpdateYesNoCursorPosition
 
 	thumb_func_start Select_HandleMonSelectionChange
-Select_HandleMonSelectionChange: @ 0x0819A980
+Select_HandleMonSelectionChange:
 	push {r4, r5, r6, lr}
 	ldr r5, _0819A9FC
 	ldr r0, [r5]
@@ -1133,7 +1133,7 @@ _0819AA48: .4byte sBattleFactoryScreenWork1
 	thumb_func_end Select_HandleMonSelectionChange
 
 	thumb_func_start Select_SetBallSpritePaletteNum
-Select_SetBallSpritePaletteNum: @ 0x0819AA4C
+Select_SetBallSpritePaletteNum:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1181,7 +1181,7 @@ _0819AAA4: .4byte sBattleFactoryScreenWork1
 	thumb_func_end Select_SetBallSpritePaletteNum
 
 	thumb_func_start Task_FromSelectScreenToSummaryScreen
-Task_FromSelectScreenToSummaryScreen: @ 0x0819AAA8
+Task_FromSelectScreenToSummaryScreen:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1201,7 +1201,7 @@ Task_FromSelectScreenToSummaryScreen: @ 0x0819AAA8
 	beq _0819AAD6
 	b _0819ABF0
 	.align 2, 0
-_0819AACC: .4byte 0x03005B60
+_0819AACC: .4byte gTasks
 _0819AAD0:
 	cmp r0, #8
 	beq _0819AB88
@@ -1344,7 +1344,7 @@ _0819AC04: .4byte CB2_InitSelectScreen
 	thumb_func_end Task_FromSelectScreenToSummaryScreen
 
 	thumb_func_start Task_CloseSelectionScreen
-Task_CloseSelectionScreen: @ 0x0819AC08
+Task_CloseSelectionScreen:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1371,7 +1371,7 @@ Task_CloseSelectionScreen: @ 0x0819AC08
 	b _0819ACAE
 	.align 2, 0
 _0819AC38: .4byte sBattleFactoryScreenWork1
-_0819AC3C: .4byte 0x03005B60
+_0819AC3C: .4byte gTasks
 _0819AC40:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1431,7 +1431,7 @@ _0819ACC8: .4byte CB2_ReturnToFieldContinueScript
 	thumb_func_end Task_CloseSelectionScreen
 
 	thumb_func_start Task_HandleSelectionScreenYesNo
-Task_HandleSelectionScreenYesNo: @ 0x0819ACCC
+Task_HandleSelectionScreenYesNo:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1461,7 +1461,7 @@ Task_HandleSelectionScreenYesNo: @ 0x0819ACCC
 	b _0819ADBA
 	.align 2, 0
 _0819AD04: .4byte sBattleFactoryScreenWork1
-_0819AD08: .4byte 0x03005B60
+_0819AD08: .4byte gTasks
 _0819AD0C:
 	cmp r0, #0xa
 	bne _0819ADBA
@@ -1551,7 +1551,7 @@ _0819ADBA:
 	thumb_func_end Task_HandleSelectionScreenYesNo
 
 	thumb_func_start Task_HandleSelectionScreenMenu
-Task_HandleSelectionScreenMenu: @ 0x0819ADC4
+Task_HandleSelectionScreenMenu:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1575,7 +1575,7 @@ _0819ADE4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0819ADF0: .4byte 0x03005B60
+_0819ADF0: .4byte gTasks
 _0819ADF4: .4byte .LTask_HandleSelectionScreenMenu_JumpTable
 .LTask_HandleSelectionScreenMenu_JumpTable: @ jump table
 	.4byte .LTask_HandleSelectionScreenMenu_Case0 @ case 0
@@ -1614,7 +1614,7 @@ _0819AE42:
 	.align 2, 0
 _0819AE50: .4byte sBattleFactoryScreenWork1
 _0819AE54: .4byte 0x299
-_0819AE58: .4byte 0x03005B60
+_0819AE58: .4byte gTasks
 .LTask_HandleSelectionScreenMenu_Case7:
 	ldr r4, _0819AE84
 	ldr r0, [r4]
@@ -1638,7 +1638,7 @@ _0819AE6E:
 	b _0819AFE4
 	.align 2, 0
 _0819AE84: .4byte sBattleFactoryScreenWork1
-_0819AE88: .4byte 0x03005B60
+_0819AE88: .4byte gTasks
 .LTask_HandleSelectionScreenMenu_Case1:
 	ldr r2, _0819AEBC
 	ldrh r1, [r2, #0x2e]
@@ -1679,7 +1679,7 @@ _0819AEC8:
 	str r1, [r0]
 	b .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 	.align 2, 0
-_0819AEE0: .4byte 0x03005B60
+_0819AEE0: .4byte gTasks
 _0819AEE4: .4byte Task_HandleSelectionScreenYesNo
 _0819AEE8:
 	cmp r1, #3
@@ -1693,7 +1693,7 @@ _0819AEE8:
 	strh r1, [r0, #8]
 	b _0819AF5A
 	.align 2, 0
-_0819AEFC: .4byte 0x03005B60
+_0819AEFC: .4byte gTasks
 _0819AF00:
 	ldr r1, _0819AF14
 	lsls r0, r5, #2
@@ -1706,7 +1706,7 @@ _0819AF00:
 	str r1, [r0]
 	b .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 	.align 2, 0
-_0819AF14: .4byte 0x03005B60
+_0819AF14: .4byte gTasks
 _0819AF18: .4byte Task_FromSelectScreenToSummaryScreen
 _0819AF1C:
 	movs r0, #2
@@ -1745,7 +1745,7 @@ _0819AF5A:
 	.align 2, 0
 _0819AF60: .4byte sBattleFactoryScreenWork1
 _0819AF64: .4byte 0x000002A2
-_0819AF68: .4byte 0x03005B60
+_0819AF68: .4byte gTasks
 _0819AF6C: .4byte Task_HandleSelectionScreenChooseMons
 _0819AF70:
 	ldrh r1, [r2, #0x30]
@@ -1829,11 +1829,11 @@ _0819B00C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819B014: .4byte 0x03005B60
+_0819B014: .4byte gTasks
 	thumb_func_end Task_HandleSelectionScreenMenu
 
 	thumb_func_start Task_HandleSelectionScreenChooseMons
-Task_HandleSelectionScreenChooseMons: @ 0x0819B018
+Task_HandleSelectionScreenChooseMons:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1861,7 +1861,7 @@ Task_HandleSelectionScreenChooseMons: @ 0x0819B018
 	b _0819B116
 	.align 2, 0
 _0819B04C: .4byte sBattleFactoryScreenWork1
-_0819B050: .4byte 0x03005B60
+_0819B050: .4byte gTasks
 _0819B054:
 	cmp r1, #0xb
 	beq _0819B0E0
@@ -1964,7 +1964,7 @@ _0819B120: .4byte 0x000002A2
 	thumb_func_end Task_HandleSelectionScreenChooseMons
 
 	thumb_func_start CreateFrontierFactorySelectableMons
-CreateFrontierFactorySelectableMons: @ 0x0819B124
+CreateFrontierFactorySelectableMons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2069,7 +2069,7 @@ _0819B1B8:
 	b _0819B212
 	.align 2, 0
 _0819B1F4: .4byte 0x000040CE
-_0819B1F8: .4byte 0x03005AF0
+_0819B1F8: .4byte gSaveBlock2Ptr
 _0819B1FC: .4byte 0x00000CA9
 _0819B200: .4byte 0x00000DE2
 _0819B204: .4byte gFacilityTrainerMons
@@ -2177,7 +2177,7 @@ _0819B2D8: .4byte gBattleFrontierHeldItems
 	thumb_func_end CreateFrontierFactorySelectableMons
 
 	thumb_func_start CreateTentFactorySelectableMons
-CreateTentFactorySelectableMons: @ 0x0819B2DC
+CreateTentFactorySelectableMons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2316,13 +2316,13 @@ _0819B374:
 	.align 2, 0
 _0819B3F0: .4byte gFacilityTrainerMons
 _0819B3F4: .4byte gSlateportBattleTentMons
-_0819B3F8: .4byte 0x03005AF0
+_0819B3F8: .4byte gSaveBlock2Ptr
 _0819B3FC: .4byte sBattleFactoryScreenWork1
 _0819B400: .4byte gBattleFrontierHeldItems
 	thumb_func_end CreateTentFactorySelectableMons
 
 	thumb_func_start Select_CopyMonsToPlayerParty
-Select_CopyMonsToPlayerParty: @ 0x0819B404
+Select_CopyMonsToPlayerParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2403,7 +2403,7 @@ _0819B41E:
 	b _0819B4C6
 	.align 2, 0
 _0819B4A4: .4byte sBattleFactoryScreenWork1
-_0819B4A8: .4byte 0x03005AF0
+_0819B4A8: .4byte gSaveBlock2Ptr
 _0819B4AC: .4byte gPlayerParty
 _0819B4B0: .4byte 0x00000E74
 _0819B4B4: .4byte 0x00000E79
@@ -2432,7 +2432,7 @@ _0819B4C6:
 	thumb_func_end Select_CopyMonsToPlayerParty
 
 	thumb_func_start Select_ShowMenuOptions
-Select_ShowMenuOptions: @ 0x0819B4E4
+Select_ShowMenuOptions:
 	push {r4, r5, lr}
 	ldr r5, _0819B56C
 	ldr r1, [r5]
@@ -2507,7 +2507,7 @@ _0819B570: .4byte gSprites
 	thumb_func_end Select_ShowMenuOptions
 
 	thumb_func_start Select_ShowYesNoOptions
-Select_ShowYesNoOptions: @ 0x0819B574
+Select_ShowYesNoOptions:
 	push {r4, r5, lr}
 	ldr r5, _0819B5F0
 	ldr r1, [r5]
@@ -2574,7 +2574,7 @@ _0819B5F4: .4byte gSprites
 	thumb_func_end Select_ShowYesNoOptions
 
 	thumb_func_start Select_ErasePopupMenu
-Select_ErasePopupMenu: @ 0x0819B5F8
+Select_ErasePopupMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2619,7 +2619,7 @@ _0819B650: .4byte sBattleFactoryScreenWork1
 	thumb_func_end Select_ErasePopupMenu
 
 	thumb_func_start Select_PrintRentalPkmnString
-Select_PrintRentalPkmnString: @ 0x0819B654
+Select_PrintRentalPkmnString:
 	push {lr}
 	sub sp, #0xc
 	movs r0, #0
@@ -2645,7 +2645,7 @@ _0819B684: .4byte gText_RentalPkmn2
 	thumb_func_end Select_PrintRentalPkmnString
 
 	thumb_func_start Select_PrintMonSpecies
-Select_PrintMonSpecies: @ 0x0819B688
+Select_PrintMonSpecies:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r5, _0819B6F8
@@ -2704,7 +2704,7 @@ _0819B704: .4byte gBattleFactoryScreenData_085DBC81
 	thumb_func_end Select_PrintMonSpecies
 
 	thumb_func_start Select_PrintSelectMonString
-Select_PrintSelectMonString: @ 0x0819B708
+Select_PrintSelectMonString:
 	push {lr}
 	sub sp, #0xc
 	movs r0, #2
@@ -2754,7 +2754,7 @@ _0819B768: .4byte gText_SelectThirdPkmn
 	thumb_func_end Select_PrintSelectMonString
 
 	thumb_func_start Select_PrintCantSelectSameMon
-Select_PrintCantSelectSameMon: @ 0x0819B76C
+Select_PrintCantSelectSameMon:
 	push {lr}
 	sub sp, #0xc
 	movs r0, #2
@@ -2781,7 +2781,7 @@ _0819B79C: .4byte gText_CantSelectSamePkmn
 	thumb_func_end Select_PrintCantSelectSameMon
 
 	thumb_func_start Select_PrintMenuOptions
-Select_PrintMenuOptions: @ 0x0819B7A0
+Select_PrintMenuOptions:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r0, _0819B7F4
@@ -2860,7 +2860,7 @@ _0819B848: .4byte gText_Others2
 	thumb_func_end Select_PrintMenuOptions
 
 	thumb_func_start Select_PrintYesNoOptions
-Select_PrintYesNoOptions: @ 0x0819B84C
+Select_PrintYesNoOptions:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	movs r0, #4
@@ -2902,7 +2902,7 @@ _0819B8A4: .4byte gText_BattleFactorySelectNo
 	thumb_func_end Select_PrintYesNoOptions
 
 	thumb_func_start Select_RunMenuOptionFunc
-Select_RunMenuOptionFunc: @ 0x0819B8A8
+Select_RunMenuOptionFunc:
 	push {lr}
 	ldr r2, _0819B8C8
 	ldr r1, _0819B8CC
@@ -2926,7 +2926,7 @@ _0819B8D0: .4byte sBattleFactoryScreenWork1
 	thumb_func_end Select_RunMenuOptionFunc
 
 	thumb_func_start Select_OptionRentDeselect
-Select_OptionRentDeselect: @ 0x0819B8D4
+Select_OptionRentDeselect:
 	push {r4, lr}
 	ldr r0, _0819B900
 	ldr r0, [r0]
@@ -2980,7 +2980,7 @@ _0819B93A:
 	thumb_func_end Select_OptionRentDeselect
 
 	thumb_func_start Select_DeclineChosenMons
-Select_DeclineChosenMons: @ 0x0819B940
+Select_DeclineChosenMons:
 	push {lr}
 	bl Select_HideChosenMons
 	bl Select_HandleMonSelectionChange
@@ -3005,13 +3005,13 @@ _0819B96A:
 	thumb_func_end Select_DeclineChosenMons
 
 	thumb_func_start Select_OptionSummary
-Select_OptionSummary: @ 0x0819B970
+Select_OptionSummary:
 	movs r0, #0
 	bx lr
 	thumb_func_end Select_OptionSummary
 
 	thumb_func_start Select_OptionOthers
-Select_OptionOthers: @ 0x0819B974
+Select_OptionOthers:
 	push {lr}
 	ldr r0, _0819B998
 	ldr r1, [r0]
@@ -3033,7 +3033,7 @@ _0819B998: .4byte sBattleFactoryScreenWork1
 	thumb_func_end Select_OptionOthers
 
 	thumb_func_start Select_PrintMonCategory
-Select_PrintMonCategory: @ 0x0819B99C
+Select_PrintMonCategory:
 	push {r4, r5, lr}
 	sub sp, #0x18
 	ldr r5, _0819BA4C
@@ -3125,7 +3125,7 @@ _0819BA54: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C8C66
 	thumb_func_end Select_PrintMonCategory
 
 	thumb_func_start Summary_ShowMonSprite
-Summary_ShowMonSprite: @ 0x0819BA58
+Summary_ShowMonSprite:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3210,7 +3210,7 @@ _0819BB04: .4byte gSprites
 	thumb_func_end Summary_ShowMonSprite
 
 	thumb_func_start Select_SetMonPicAnimating
-Select_SetMonPicAnimating: @ 0x0819BB08
+Select_SetMonPicAnimating:
 	ldr r1, _0819BB18
 	ldr r1, [r1]
 	movs r2, #0xa8
@@ -3223,7 +3223,7 @@ _0819BB18: .4byte sBattleFactoryScreenWork1
 	thumb_func_end Select_SetMonPicAnimating
 
 	thumb_func_start Select_ShowSummaryMonSprite
-Select_ShowSummaryMonSprite: @ 0x0819BB1C
+Select_ShowSummaryMonSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3341,7 +3341,7 @@ _0819BC10: .4byte 0x0000FFFF
 	thumb_func_end Select_ShowSummaryMonSprite
 
 	thumb_func_start Select_ShowChosenMonsSprites
-Select_ShowChosenMonsSprites: @ 0x0819BC14
+Select_ShowChosenMonsSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3479,7 +3479,7 @@ _0819BD24: .4byte sBattleFactoryScreenWork1
 	thumb_func_end Select_ShowChosenMonsSprites
 
 	thumb_func_start SpriteCB_OpenChosenMonPics
-SpriteCB_OpenChosenMonPics: @ 0x0819BD28
+SpriteCB_OpenChosenMonPics:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -3566,12 +3566,12 @@ _0819BDD0: .4byte sBattleFactoryScreenWork1
 _0819BDD4: .4byte 0x295
 _0819BDD8: .4byte 0x0000029D
 _0819BDDC: .4byte Select_Task_OpenChosenMonPics
-_0819BDE0: .4byte 0x03005B60
+_0819BDE0: .4byte gTasks
 _0819BDE4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_OpenChosenMonPics
 
 	thumb_func_start SpriteCB_CloseChosenMonPics
-SpriteCB_CloseChosenMonPics: @ 0x0819BDE8
+SpriteCB_CloseChosenMonPics:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, #0x3f
@@ -3671,7 +3671,7 @@ _0819BEB4: .4byte 0x0000029D
 	thumb_func_end SpriteCB_CloseChosenMonPics
 
 	thumb_func_start Select_Task_OpenChosenMonPics
-Select_Task_OpenChosenMonPics: @ 0x0819BEB8
+Select_Task_OpenChosenMonPics:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3690,7 +3690,7 @@ Select_Task_OpenChosenMonPics: @ 0x0819BEB8
 	beq _0819BEE6
 	b _0819BFA2
 	.align 2, 0
-_0819BEDC: .4byte 0x03005B60
+_0819BEDC: .4byte gTasks
 _0819BEE0:
 	cmp r0, #2
 	beq _0819BF58
@@ -3799,7 +3799,7 @@ _0819BFB4:
 	thumb_func_end Select_Task_OpenChosenMonPics
 
 	thumb_func_start Select_Task_CloseChosenMonPics
-Select_Task_CloseChosenMonPics: @ 0x0819BFBC
+Select_Task_CloseChosenMonPics:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3938,7 +3938,7 @@ _0819BFE4:
 	bl DestroyTask
 	b _0819C18C
 	.align 2, 0
-_0819C0D8: .4byte 0x03005B60
+_0819C0D8: .4byte gTasks
 _0819C0DC: .4byte gSprites
 _0819C0E0: .4byte sBattleFactoryScreenWork1
 _0819C0E4: .4byte 0x299
@@ -4031,7 +4031,7 @@ _0819C18C:
 	thumb_func_end Select_Task_CloseChosenMonPics
 
 	thumb_func_start Select_ShowChosenMons
-Select_ShowChosenMons: @ 0x0819C19C
+Select_ShowChosenMons:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -4114,7 +4114,7 @@ _0819C24C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end Select_ShowChosenMons
 
 	thumb_func_start Select_HideChosenMons
-Select_HideChosenMons: @ 0x0819C250
+Select_HideChosenMons:
 	push {r4, lr}
 	ldr r4, _0819C2AC
 	ldr r0, [r4]
@@ -4159,11 +4159,11 @@ Select_HideChosenMons: @ 0x0819C250
 	.align 2, 0
 _0819C2AC: .4byte sBattleFactoryScreenWork1
 _0819C2B0: .4byte Select_Task_CloseChosenMonPics
-_0819C2B4: .4byte 0x03005B60
+_0819C2B4: .4byte gTasks
 	thumb_func_end Select_HideChosenMons
 
 	thumb_func_start Select_SetWinRegs
-Select_SetWinRegs: @ 0x0819C2B8
+Select_SetWinRegs:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -4212,7 +4212,7 @@ Select_SetWinRegs: @ 0x0819C2B8
 	thumb_func_end Select_SetWinRegs
 
 	thumb_func_start Select_AreSpeciesValid
-Select_AreSpeciesValid: @ 0x0819C31C
+Select_AreSpeciesValid:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	ldr r2, _0819C360
@@ -4272,7 +4272,7 @@ _0819C37E:
 	thumb_func_end Select_AreSpeciesValid
 
 	thumb_func_start Task_SelectFadeSpeciesName
-Task_SelectFadeSpeciesName: @ 0x0819C384
+Task_SelectFadeSpeciesName:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4291,7 +4291,7 @@ Task_SelectFadeSpeciesName: @ 0x0819C384
 	beq _0819C3B2
 	b _0819C4C0
 	.align 2, 0
-_0819C3A8: .4byte 0x03005B60
+_0819C3A8: .4byte gTasks
 _0819C3AC:
 	cmp r2, #2
 	beq _0819C49C
@@ -4408,7 +4408,7 @@ _0819C478:
 	movs r0, #1
 	b _0819C4BE
 	.align 2, 0
-_0819C494: .4byte 0x03005B60
+_0819C494: .4byte gTasks
 _0819C498: .4byte 0x000002A6
 _0819C49C:
 	ldr r0, _0819C4B4
@@ -4438,7 +4438,7 @@ _0819C4C0:
 	thumb_func_end Task_SelectFadeSpeciesName
 
 	thumb_func_start Swap_CB2
-Swap_CB2: @ 0x0819C4C8
+Swap_CB2:
 	push {lr}
 	bl AnimateSprites
 	bl BuildOamBuffer
@@ -4451,7 +4451,7 @@ Swap_CB2: @ 0x0819C4C8
 	thumb_func_end Swap_CB2
 
 	thumb_func_start Swap_VblankCb
-Swap_VblankCb: @ 0x0819C4E4
+Swap_VblankCb:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -4462,7 +4462,7 @@ Swap_VblankCb: @ 0x0819C4E4
 	thumb_func_end Swap_VblankCb
 
 	thumb_func_start CopySwappedMonData
-CopySwappedMonData: @ 0x0819C4F8
+CopySwappedMonData:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -4575,14 +4575,14 @@ CopySwappedMonData: @ 0x0819C4F8
 _0819C5D8: .4byte gPlayerParty
 _0819C5DC: .4byte sBattleFactoryScreenWork3
 _0819C5E0: .4byte gEnemyParty
-_0819C5E4: .4byte 0x03005AF0
+_0819C5E4: .4byte gSaveBlock2Ptr
 _0819C5E8: .4byte 0x00000E78
 _0819C5EC: .4byte 0x00000E74
 _0819C5F0: .4byte 0x00000E79
 	thumb_func_end CopySwappedMonData
 
 	thumb_func_start Task_FromSwapScreenToSummaryScreen
-Task_FromSwapScreenToSummaryScreen: @ 0x0819C5F4
+Task_FromSwapScreenToSummaryScreen:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -4602,7 +4602,7 @@ Task_FromSwapScreenToSummaryScreen: @ 0x0819C5F4
 	beq _0819C622
 	b _0819C6D8
 	.align 2, 0
-_0819C618: .4byte 0x03005B60
+_0819C618: .4byte gTasks
 _0819C61C:
 	cmp r0, #8
 	beq _0819C6AC
@@ -4698,7 +4698,7 @@ _0819C6EC: .4byte CB2_InitSwapScreen
 	thumb_func_end Task_FromSwapScreenToSummaryScreen
 
 	thumb_func_start Task_CloseSwapScreen
-Task_CloseSwapScreen: @ 0x0819C6F0
+Task_CloseSwapScreen:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -4726,7 +4726,7 @@ Task_CloseSwapScreen: @ 0x0819C6F0
 	b _0819C7E6
 	.align 2, 0
 _0819C724: .4byte sBattleFactoryScreenWork3
-_0819C728: .4byte 0x03005B60
+_0819C728: .4byte gTasks
 _0819C72C:
 	cmp r1, #2
 	beq _0819C774
@@ -4828,7 +4828,7 @@ _0819C800: .4byte CB2_ReturnToFieldContinueScript
 	thumb_func_end Task_CloseSwapScreen
 
 	thumb_func_start Task_HandleSwapScreenYesNo
-Task_HandleSwapScreenYesNo: @ 0x0819C804
+Task_HandleSwapScreenYesNo:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -4852,7 +4852,7 @@ Task_HandleSwapScreenYesNo: @ 0x0819C804
 	b _0819C8BE
 	.align 2, 0
 _0819C830: .4byte sBattleFactoryScreenWork3
-_0819C834: .4byte 0x03005B60
+_0819C834: .4byte gTasks
 _0819C838:
 	bl Swap_ShowYesNoOptions
 	movs r0, #5
@@ -4926,7 +4926,7 @@ _0819C8BE:
 	thumb_func_end Task_HandleSwapScreenYesNo
 
 	thumb_func_start Swap_HandleQuitSwappingResponse
-Swap_HandleQuitSwappingResponse: @ 0x0819C8C4
+Swap_HandleQuitSwappingResponse:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4944,7 +4944,7 @@ Swap_HandleQuitSwappingResponse: @ 0x0819C8C4
 	ldr r0, _0819C8E8
 	b _0819C8FE
 	.align 2, 0
-_0819C8E4: .4byte 0x03005B60
+_0819C8E4: .4byte gTasks
 _0819C8E8: .4byte Task_CloseSwapScreen
 _0819C8EC:
 	movs r0, #0
@@ -4966,7 +4966,7 @@ _0819C908: .4byte Swap_Task_ScreenInfoTransitionIn
 	thumb_func_end Swap_HandleQuitSwappingResponse
 
 	thumb_func_start Swap_AskQuitSwapping
-Swap_AskQuitSwapping: @ 0x0819C90C
+Swap_AskQuitSwapping:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -4998,7 +4998,7 @@ _0819C942:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819C948: .4byte 0x03005B60
+_0819C948: .4byte gTasks
 _0819C94C: .4byte gText_QuitSwapping
 _0819C950: .4byte sBattleFactoryScreenWork3
 _0819C954: .4byte Swap_HandleQuitSwappingResponse
@@ -5006,7 +5006,7 @@ _0819C958: .4byte Task_HandleSwapScreenYesNo
 	thumb_func_end Swap_AskQuitSwapping
 
 	thumb_func_start Swap_HandleAcceptMonResponse
-Swap_HandleAcceptMonResponse: @ 0x0819C95C
+Swap_HandleAcceptMonResponse:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -5032,7 +5032,7 @@ Swap_HandleAcceptMonResponse: @ 0x0819C95C
 	b _0819C9AA
 	.align 2, 0
 _0819C98C: .4byte sBattleFactoryScreenWork3
-_0819C990: .4byte 0x03005B60
+_0819C990: .4byte gTasks
 _0819C994: .4byte Task_CloseSwapScreen
 _0819C998:
 	movs r0, #0
@@ -5055,7 +5055,7 @@ _0819C9B8: .4byte Swap_Task_ScreenInfoTransitionIn
 	thumb_func_end Swap_HandleAcceptMonResponse
 
 	thumb_func_start Swap_AskAcceptMon
-Swap_AskAcceptMon: @ 0x0819C9BC
+Swap_AskAcceptMon:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5094,7 +5094,7 @@ _0819CA02:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819CA08: .4byte 0x03005B60
+_0819CA08: .4byte gTasks
 _0819CA0C: .4byte sBattleFactoryScreenWork3
 _0819CA10: .4byte gText_AcceptThisPkmn
 _0819CA14: .4byte Swap_HandleAcceptMonResponse
@@ -5102,7 +5102,7 @@ _0819CA18: .4byte Task_HandleSwapScreenYesNo
 	thumb_func_end Swap_AskAcceptMon
 
 	thumb_func_start Task_HandleSwapScreenMenu
-Task_HandleSwapScreenMenu: @ 0x0819CA1C
+Task_HandleSwapScreenMenu:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5123,7 +5123,7 @@ Task_HandleSwapScreenMenu: @ 0x0819CA1C
 	beq _0819CA4E
 	b _0819CB1E
 	.align 2, 0
-_0819CA44: .4byte 0x03005B60
+_0819CA44: .4byte gTasks
 _0819CA48:
 	cmp r0, #9
 	beq _0819CA70
@@ -5234,7 +5234,7 @@ _0819CB1E:
 	thumb_func_end Task_HandleSwapScreenMenu
 
 	thumb_func_start Task_HandleSwapScreenChooseMons
-Task_HandleSwapScreenChooseMons: @ 0x0819CB28
+Task_HandleSwapScreenChooseMons:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -5251,7 +5251,7 @@ Task_HandleSwapScreenChooseMons: @ 0x0819CB28
 	beq _0819CB70
 	b _0819CC34
 	.align 2, 0
-_0819CB48: .4byte 0x03005B60
+_0819CB48: .4byte gTasks
 _0819CB4C:
 	ldr r0, _0819CB68
 	ldrb r1, [r0, #7]
@@ -5364,7 +5364,7 @@ _0819CC34:
 	thumb_func_end Task_HandleSwapScreenChooseMons
 
 	thumb_func_start Task_SwapFadeSpeciesName
-Task_SwapFadeSpeciesName: @ 0x0819CC3C
+Task_SwapFadeSpeciesName:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -5383,7 +5383,7 @@ Task_SwapFadeSpeciesName: @ 0x0819CC3C
 	beq _0819CC6A
 	b _0819CD44
 	.align 2, 0
-_0819CC60: .4byte 0x03005B60
+_0819CC60: .4byte gTasks
 _0819CC64:
 	cmp r2, #2
 	beq _0819CD24
@@ -5485,7 +5485,7 @@ _0819CD04:
 	movs r0, #1
 	b _0819CD42
 	.align 2, 0
-_0819CD20: .4byte 0x03005B60
+_0819CD20: .4byte gTasks
 _0819CD24:
 	ldr r0, _0819CD3C
 	ldr r0, [r0]
@@ -5513,7 +5513,7 @@ _0819CD44:
 	thumb_func_end Task_SwapFadeSpeciesName
 
 	thumb_func_start Task_SwapFadeSpeciesName2
-Task_SwapFadeSpeciesName2: @ 0x0819CD4C
+Task_SwapFadeSpeciesName2:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5532,7 +5532,7 @@ Task_SwapFadeSpeciesName2: @ 0x0819CD4C
 	beq _0819CD7A
 	b _0819CE00
 	.align 2, 0
-_0819CD70: .4byte 0x03005B60
+_0819CD70: .4byte gTasks
 _0819CD74:
 	cmp r1, #2
 	beq _0819CDA4
@@ -5617,7 +5617,7 @@ _0819CE10: .4byte gPlttBufferFaded
 	thumb_func_end Task_SwapFadeSpeciesName2
 
 	thumb_func_start Swap_Task_SlideCycleBalls
-Swap_Task_SlideCycleBalls: @ 0x0819CE14
+Swap_Task_SlideCycleBalls:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5641,7 +5641,7 @@ Swap_Task_SlideCycleBalls: @ 0x0819CE14
 	beq _0819CE50
 	b _0819CFF8
 	.align 2, 0
-_0819CE40: .4byte 0x03005B60
+_0819CE40: .4byte gTasks
 _0819CE44:
 	strh r3, [r4, #0xa]
 	strh r3, [r4, #0xc]
@@ -5703,7 +5703,7 @@ _0819CEA6:
 	strh r0, [r6, #0x20]
 	b _0819CEF8
 	.align 2, 0
-_0819CEB4: .4byte 0x03005B60
+_0819CEB4: .4byte gTasks
 _0819CEB8: .4byte gSprites
 _0819CEBC: .4byte sBattleFactoryScreenWork3
 _0819CEC0:
@@ -5774,7 +5774,7 @@ _0819CEF8:
 	.align 2, 0
 _0819CF3C: .4byte gSprites
 _0819CF40: .4byte sBattleFactoryScreenWork3
-_0819CF44: .4byte 0x03005B60
+_0819CF44: .4byte gTasks
 _0819CF48:
 	movs r7, #0
 	cmp r3, r0
@@ -5880,7 +5880,7 @@ _0819D008: .4byte sBattleFactoryScreenWork3
 	thumb_func_end Swap_Task_SlideCycleBalls
 
 	thumb_func_start Swap_Task_SlideButtonOnOffScreen
-Swap_Task_SlideButtonOnOffScreen: @ 0x0819D00C
+Swap_Task_SlideButtonOnOffScreen:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5915,7 +5915,7 @@ _0819D03A:
 _0819D048:
 	b _0819D258
 	.align 2, 0
-_0819D04C: .4byte 0x03005B60
+_0819D04C: .4byte gTasks
 _0819D050:
 	ldr r3, _0819D07C
 	ldr r2, _0819D080
@@ -6197,7 +6197,7 @@ _0819D26C: .4byte sBattleFactoryScreenWork3
 	thumb_func_end Swap_Task_SlideButtonOnOffScreen
 
 	thumb_func_start Swap_Task_ScreenInfoTransitionOut
-Swap_Task_ScreenInfoTransitionOut: @ 0x0819D270
+Swap_Task_ScreenInfoTransitionOut:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6222,7 +6222,7 @@ _0819D292:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0819D29C: .4byte 0x03005B60
+_0819D29C: .4byte gTasks
 _0819D2A0: .4byte .LSwap_Task_ScreenInfoTransitionOut_JumpTable
 .LSwap_Task_ScreenInfoTransitionOut_JumpTable: @ jump table
 	.4byte .LSwap_Task_ScreenInfoTransitionOut_Case0 @ case 0
@@ -6255,7 +6255,7 @@ _0819D2D4: .4byte gBattleFactoryScreenData_085DC1C4
 	strh r0, [r1, #8]
 	b _0819D44A
 	.align 2, 0
-_0819D2F0: .4byte 0x03005B60
+_0819D2F0: .4byte gTasks
 .LSwap_Task_ScreenInfoTransitionOut_Case2:
 	movs r0, #0x80
 	lsls r0, r0, #7
@@ -6279,7 +6279,7 @@ _0819D30A:
 	b _0819D44A
 	.align 2, 0
 _0819D31C: .4byte gBattleFactoryScreenData_085D9C38
-_0819D320: .4byte 0x03005B60
+_0819D320: .4byte gTasks
 .LSwap_Task_ScreenInfoTransitionOut_Case3:
 	ldr r0, _0819D388
 	ldrb r1, [r0, #7]
@@ -6332,7 +6332,7 @@ _0819D336:
 _0819D388: .4byte gPaletteFade
 _0819D38C: .4byte sBattleFactoryScreenWork3
 _0819D390: .4byte Swap_Task_SlideButtonOnOffScreen
-_0819D394: .4byte 0x03005B60
+_0819D394: .4byte gTasks
 _0819D398:
 	ldr r0, _0819D3D0
 	movs r1, #0
@@ -6362,7 +6362,7 @@ _0819D398:
 	b _0819D44A
 	.align 2, 0
 _0819D3D0: .4byte Swap_Task_SlideButtonOnOffScreen
-_0819D3D4: .4byte 0x03005B60
+_0819D3D4: .4byte gTasks
 .LSwap_Task_ScreenInfoTransitionOut_Case4:
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -6432,7 +6432,7 @@ _0819D44A:
 	thumb_func_end Swap_Task_ScreenInfoTransitionOut
 
 	thumb_func_start Swap_Task_ScreenInfoTransitionIn
-Swap_Task_ScreenInfoTransitionIn: @ 0x0819D458
+Swap_Task_ScreenInfoTransitionIn:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6468,7 +6468,7 @@ _0819D48C:
 	mov pc, r0
 	.align 2, 0
 _0819D498: .4byte sBattleFactoryScreenWork3
-_0819D49C: .4byte 0x03005B60
+_0819D49C: .4byte gTasks
 _0819D4A0: .4byte .LSwap_Task_ScreenInfoTransitionIn_JumpTable
 .LSwap_Task_ScreenInfoTransitionIn_JumpTable: @ jump table
 	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case0 @ case 0
@@ -6513,7 +6513,7 @@ _0819D4A0: .4byte .LSwap_Task_ScreenInfoTransitionIn_JumpTable
 	b _0819D6C0
 	.align 2, 0
 _0819D508: .4byte Swap_Task_SlideButtonOnOffScreen
-_0819D50C: .4byte 0x03005B60
+_0819D50C: .4byte gTasks
 _0819D510:
 	ldr r0, _0819D548
 	movs r1, #0
@@ -6543,7 +6543,7 @@ _0819D510:
 	b _0819D6C0
 	.align 2, 0
 _0819D548: .4byte Swap_Task_SlideButtonOnOffScreen
-_0819D54C: .4byte 0x03005B60
+_0819D54C: .4byte gTasks
 .LSwap_Task_ScreenInfoTransitionIn_Case1:
 	adds r0, r5, r6
 	lsls r0, r0, #3
@@ -6703,7 +6703,7 @@ _0819D678:
 _0819D688: .4byte gText_SelectPkmnToAccept
 _0819D68C: .4byte sBattleFactoryScreenWork3
 _0819D690: .4byte gSprites
-_0819D694: .4byte 0x03005B60
+_0819D694: .4byte gTasks
 .LSwap_Task_ScreenInfoTransitionIn_Case8:
 	bl Swap_PrintMonSpecies3
 	bl Swap_EraseSpeciesAtFadeWindow
@@ -6732,11 +6732,11 @@ _0819D6C0:
 	bx r0
 	.align 2, 0
 _0819D6CC: .4byte sBattleFactoryScreenWork3
-_0819D6D0: .4byte 0x03005B60
+_0819D6D0: .4byte gTasks
 	thumb_func_end Swap_Task_ScreenInfoTransitionIn
 
 	thumb_func_start Swap_Task_SwitchPartyScreen
-Swap_Task_SwitchPartyScreen: @ 0x0819D6D4
+Swap_Task_SwitchPartyScreen:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -6768,7 +6768,7 @@ _0819D700:
 	mov pc, r0
 	.align 2, 0
 _0819D70C: .4byte sBattleFactoryScreenWork3
-_0819D710: .4byte 0x03005B60
+_0819D710: .4byte gTasks
 _0819D714: .4byte .LSwap_Task_SwitchPartyScreen_JumpTable
 .LSwap_Task_SwitchPartyScreen_JumpTable: @ jump table
 	.4byte .LSwap_Task_SwitchPartyScreen_Case0 @ case 0
@@ -6784,7 +6784,7 @@ _0819D714: .4byte .LSwap_Task_SwitchPartyScreen_JumpTable
 	adds r1, r1, r0
 	b _0819D87E
 	.align 2, 0
-_0819D73C: .4byte 0x03005B60
+_0819D73C: .4byte gTasks
 .LSwap_Task_SwitchPartyScreen_Case1:
 	bl Swap_EraseSpeciesAtFadeWindow
 	ldr r2, _0819D768
@@ -6808,7 +6808,7 @@ _0819D73C: .4byte 0x03005B60
 	.align 2, 0
 _0819D768: .4byte gSprites
 _0819D76C: .4byte sBattleFactoryScreenWork3
-_0819D770: .4byte 0x03005B60
+_0819D770: .4byte gTasks
 .LSwap_Task_SwitchPartyScreen_Case2:
 	ldr r0, _0819D794
 	movs r1, #0
@@ -6827,7 +6827,7 @@ _0819D770: .4byte 0x03005B60
 	b _0819D878
 	.align 2, 0
 _0819D794: .4byte Swap_Task_SlideCycleBalls
-_0819D798: .4byte 0x03005B60
+_0819D798: .4byte gTasks
 _0819D79C: .4byte sBattleFactoryScreenWork3
 _0819D7A0: .4byte Task_SwapFadeSpeciesName2
 .LSwap_Task_SwitchPartyScreen_Case3:
@@ -6861,7 +6861,7 @@ _0819D7B2:
 	b _0819D81A
 	.align 2, 0
 _0819D7E0: .4byte Swap_Task_SlideCycleBalls
-_0819D7E4: .4byte 0x03005B60
+_0819D7E4: .4byte gTasks
 _0819D7E8: .4byte sBattleFactoryScreenWork3
 _0819D7EC:
 	movs r0, #0
@@ -6947,7 +6947,7 @@ _0819D87E:
 	.align 2, 0
 _0819D888: .4byte gSprites
 _0819D88C: .4byte sBattleFactoryScreenWork3
-_0819D890: .4byte 0x03005B60
+_0819D890: .4byte gTasks
 _0819D894: .4byte Task_SwapFadeSpeciesName
 .LSwap_Task_SwitchPartyScreen_Case4:
 	adds r0, r7, r6
@@ -6973,7 +6973,7 @@ _0819D8BC: .4byte Swap_Task_ScreenInfoTransitionIn
 	thumb_func_end Swap_Task_SwitchPartyScreen
 
 	thumb_func_start Swap_InitStruct
-Swap_InitStruct: @ 0x0819D8C0
+Swap_InitStruct:
 	push {r4, r5, lr}
 	ldr r5, _0819D8E4
 	ldr r4, [r5]
@@ -6997,7 +6997,7 @@ _0819D8E4: .4byte sBattleFactoryScreenWork3
 	thumb_func_end Swap_InitStruct
 
 	thumb_func_start DoBattleFactorySwapScreen
-DoBattleFactorySwapScreen: @ 0x0819D8E8
+DoBattleFactorySwapScreen:
 	push {lr}
 	ldr r0, _0819D8FC
 	movs r1, #0
@@ -7012,7 +7012,7 @@ _0819D900: .4byte CB2_InitSwapScreen
 	thumb_func_end DoBattleFactorySwapScreen
 
 	thumb_func_start CB2_InitSwapScreen
-CB2_InitSwapScreen: @ 0x0819D904
+CB2_InitSwapScreen:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r1, _0819D924
@@ -7473,7 +7473,7 @@ _0819DD20: .4byte gMain
 	.align 2, 0
 _0819DD64: .4byte Task_SwapFadeSpeciesName
 _0819DD68: .4byte sBattleFactoryScreenWork3
-_0819DD6C: .4byte 0x03005B60
+_0819DD6C: .4byte gTasks
 _0819DD70: .4byte Task_HandleSwapScreenChooseMons
 _0819DD74:
 	bl Swap_EraseActionFadeWindow
@@ -7511,13 +7511,13 @@ _0819DDB2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819DDBC: .4byte 0x03005B60
+_0819DDBC: .4byte gTasks
 _0819DDC0: .4byte Task_HandleSwapScreenMenu
 _0819DDC4: .4byte Swap_CB2
 	thumb_func_end CB2_InitSwapScreen
 
 	thumb_func_start Swap_InitAllSprites
-Swap_InitAllSprites: @ 0x0819DDC8
+Swap_InitAllSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8078,7 +8078,7 @@ _0819E1D0:
 	thumb_func_end Swap_InitAllSprites
 
 	thumb_func_start Swap_DestroyAllSprites
-Swap_DestroyAllSprites: @ 0x0819E240
+Swap_DestroyAllSprites:
 	push {r4, r5, r6, r7, lr}
 	movs r5, #0
 _0819E244:
@@ -8183,7 +8183,7 @@ _0819E30C: .4byte gSprites
 	thumb_func_end Swap_DestroyAllSprites
 
 	thumb_func_start Swap_HandleActionCursorChange
-Swap_HandleActionCursorChange: @ 0x0819E310
+Swap_HandleActionCursorChange:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -8253,7 +8253,7 @@ _0819E398: .4byte sBattleFactoryScreenWork3
 	thumb_func_end Swap_HandleActionCursorChange
 
 	thumb_func_start Swap_UpdateBallCursorPosition
-Swap_UpdateBallCursorPosition: @ 0x0819E39C
+Swap_UpdateBallCursorPosition:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -8299,7 +8299,7 @@ _0819E3E0:
 	thumb_func_end Swap_UpdateBallCursorPosition
 
 	thumb_func_start Swap_UpdateActionCursorPosition
-Swap_UpdateActionCursorPosition: @ 0x0819E3F0
+Swap_UpdateActionCursorPosition:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -8361,7 +8361,7 @@ _0819E452:
 	thumb_func_end Swap_UpdateActionCursorPosition
 
 	thumb_func_start Swap_UpdateYesNoCursorPosition
-Swap_UpdateYesNoCursorPosition: @ 0x0819E460
+Swap_UpdateYesNoCursorPosition:
 	push {lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -8421,7 +8421,7 @@ _0819E4C4: .4byte gSprites
 	thumb_func_end Swap_UpdateYesNoCursorPosition
 
 	thumb_func_start Swap_UpdateMenuCursorPosition
-Swap_UpdateMenuCursorPosition: @ 0x0819E4C8
+Swap_UpdateMenuCursorPosition:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -8487,7 +8487,7 @@ _0819E53C: .4byte gSprites
 	thumb_func_end Swap_UpdateMenuCursorPosition
 
 	thumb_func_start Swap_HighlightActionButton
-Swap_HighlightActionButton: @ 0x0819E540
+Swap_HighlightActionButton:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8584,7 +8584,7 @@ _0819E5DC:
 	thumb_func_end Swap_HighlightActionButton
 
 	thumb_func_start Swap_HideActionButtonHighlights
-Swap_HideActionButtonHighlights: @ 0x0819E5F4
+Swap_HideActionButtonHighlights:
 	push {r4, r5, r6, lr}
 	movs r2, #0
 	ldr r5, _0819E644
@@ -8633,7 +8633,7 @@ _0819E648: .4byte sBattleFactoryScreenWork3
 	thumb_func_end Swap_HideActionButtonHighlights
 
 	thumb_func_start Swap_ShowMenuOptions
-Swap_ShowMenuOptions: @ 0x0819E64C
+Swap_ShowMenuOptions:
 	push {r4, r5, lr}
 	ldr r0, _0819E660
 	ldr r3, [r0]
@@ -8715,7 +8715,7 @@ _0819E6E4: .4byte gSprites
 	thumb_func_end Swap_ShowMenuOptions
 
 	thumb_func_start Swap_ShowYesNoOptions
-Swap_ShowYesNoOptions: @ 0x0819E6E8
+Swap_ShowYesNoOptions:
 	push {r4, r5, lr}
 	ldr r5, _0819E764
 	ldr r1, [r5]
@@ -8782,7 +8782,7 @@ _0819E768: .4byte gSprites
 	thumb_func_end Swap_ShowYesNoOptions
 
 	thumb_func_start Swap_ErasePopupMenu
-Swap_ErasePopupMenu: @ 0x0819E76C
+Swap_ErasePopupMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -8827,7 +8827,7 @@ _0819E7C4: .4byte sBattleFactoryScreenWork3
 	thumb_func_end Swap_ErasePopupMenu
 
 	thumb_func_start Swap_EraseSpeciesWindow
-Swap_EraseSpeciesWindow: @ 0x0819E7C8
+Swap_EraseSpeciesWindow:
 	push {lr}
 	movs r0, #6
 	bl PutWindowTilemap
@@ -8851,7 +8851,7 @@ Swap_EraseSpeciesWindow: @ 0x0819E7C8
 	thumb_func_end Swap_EraseSpeciesWindow
 
 	thumb_func_start Swap_EraseSpeciesAtFadeWindow
-Swap_EraseSpeciesAtFadeWindow: @ 0x0819E7FC
+Swap_EraseSpeciesAtFadeWindow:
 	push {lr}
 	sub sp, #0xc
 	movs r0, #0
@@ -8884,7 +8884,7 @@ _0819E840: .4byte gText_BattleFactorySwapEraseSpeciesPadding
 	thumb_func_end Swap_EraseSpeciesAtFadeWindow
 
 	thumb_func_start Swap_EraseActionFadeWindow
-Swap_EraseActionFadeWindow: @ 0x0819E844
+Swap_EraseActionFadeWindow:
 	push {lr}
 	bl Swap_EraseSpeciesWindow
 	movs r0, #5
@@ -8900,7 +8900,7 @@ Swap_EraseActionFadeWindow: @ 0x0819E844
 	thumb_func_end Swap_EraseActionFadeWindow
 
 	thumb_func_start Swap_PrintPkmnSwap
-Swap_PrintPkmnSwap: @ 0x0819E864
+Swap_PrintPkmnSwap:
 	push {lr}
 	sub sp, #0xc
 	movs r0, #0
@@ -8926,7 +8926,7 @@ _0819E894: .4byte gText_PkmnSwap
 	thumb_func_end Swap_PrintPkmnSwap
 
 	thumb_func_start Swap_PrintMonSpecies
-Swap_PrintMonSpecies: @ 0x0819E898
+Swap_PrintMonSpecies:
 	push {r4, lr}
 	sub sp, #0xc
 	movs r0, #1
@@ -9006,7 +9006,7 @@ _0819E938: .4byte gBattleFactoryScreenData_085DC1D1
 	thumb_func_end Swap_PrintMonSpecies
 
 	thumb_func_start Swap_PrintOnInfoWindow
-Swap_PrintOnInfoWindow: @ 0x0819E93C
+Swap_PrintOnInfoWindow:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -9033,7 +9033,7 @@ Swap_PrintOnInfoWindow: @ 0x0819E93C
 	thumb_func_end Swap_PrintOnInfoWindow
 
 	thumb_func_start Swap_PrintMenuOptions
-Swap_PrintMenuOptions: @ 0x0819E970
+Swap_PrintMenuOptions:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	movs r0, #3
@@ -9085,7 +9085,7 @@ _0819E9E0: .4byte gText_Rechoose
 	thumb_func_end Swap_PrintMenuOptions
 
 	thumb_func_start Swap_PrintYesNoOptions
-Swap_PrintYesNoOptions: @ 0x0819E9E4
+Swap_PrintYesNoOptions:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	movs r0, #4
@@ -9127,7 +9127,7 @@ _0819EA3C: .4byte gText_BattleFactorySwapNo
 	thumb_func_end Swap_PrintYesNoOptions
 
 	thumb_func_start Swap_PrintActionString
-Swap_PrintActionString: @ 0x0819EA40
+Swap_PrintActionString:
 	push {lr}
 	sub sp, #0xc
 	movs r0, #6
@@ -9180,7 +9180,7 @@ _0819EAAC: .4byte gText_Accept
 	thumb_func_end Swap_PrintActionString
 
 	thumb_func_start Swap_PrintActionStrings
-Swap_PrintActionStrings: @ 0x0819EAB0
+Swap_PrintActionStrings:
 	push {lr}
 	sub sp, #0xc
 	movs r0, #5
@@ -9231,7 +9231,7 @@ _0819EB14: .4byte gText_Cancel3
 	thumb_func_end Swap_PrintActionStrings
 
 	thumb_func_start Swap_PrintActionStrings2
-Swap_PrintActionStrings2: @ 0x0819EB18
+Swap_PrintActionStrings2:
 	push {lr}
 	sub sp, #0xc
 	movs r0, #3
@@ -9282,7 +9282,7 @@ _0819EB7C: .4byte gText_Cancel3
 	thumb_func_end Swap_PrintActionStrings2
 
 	thumb_func_start Swap_PrintOneActionString
-Swap_PrintOneActionString: @ 0x0819EB80
+Swap_PrintOneActionString:
 	push {lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -9338,7 +9338,7 @@ _0819EBEC: .4byte gText_Cancel3
 	thumb_func_end Swap_PrintOneActionString
 
 	thumb_func_start Swap_PrintMonSpecies2
-Swap_PrintMonSpecies2: @ 0x0819EBF0
+Swap_PrintMonSpecies2:
 	push {r4, lr}
 	sub sp, #0x18
 	ldr r0, _0819EC18
@@ -9490,7 +9490,7 @@ _0819ED34: .4byte gBattleFactoryScreenData_085DC1D1
 	thumb_func_end Swap_PrintMonSpecies2
 
 	thumb_func_start Swap_PrintMonSpecies3
-Swap_PrintMonSpecies3: @ 0x0819ED38
+Swap_PrintMonSpecies3:
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r0, _0819ED78
@@ -9618,7 +9618,7 @@ _0819EE4C: .4byte gBattleFactoryScreenData_085DC1D1
 	thumb_func_end Swap_PrintMonSpecies3
 
 	thumb_func_start Swap_PrintMonCategory
-Swap_PrintMonCategory: @ 0x0819EE50
+Swap_PrintMonCategory:
 	push {r4, r5, r6, lr}
 	sub sp, #0x18
 	ldr r6, _0819EE74
@@ -9730,7 +9730,7 @@ _0819EF30: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C8C66
 	thumb_func_end Swap_PrintMonCategory
 
 	thumb_func_start Swap_InitActions
-Swap_InitActions: @ 0x0819EF34
+Swap_InitActions:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -9779,7 +9779,7 @@ _0819EF88: .4byte sSwap_EnemyScreenActions
 	thumb_func_end Swap_InitActions
 
 	thumb_func_start Swap_RunMenuOptionFunc
-Swap_RunMenuOptionFunc: @ 0x0819EF8C
+Swap_RunMenuOptionFunc:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9796,13 +9796,13 @@ Swap_RunMenuOptionFunc: @ 0x0819EF8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819EFAC: .4byte 0x0300127C
+_0819EFAC: .4byte sBattleFactoryScreenWork2
 _0819EFB0: .4byte sSwap_MenuOptionFuncs
 _0819EFB4: .4byte sBattleFactoryScreenWork3
 	thumb_func_end Swap_RunMenuOptionFunc
 
 	thumb_func_start Swap_OptionSwap
-Swap_OptionSwap: @ 0x0819EFB8
+Swap_OptionSwap:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -9832,12 +9832,12 @@ Swap_OptionSwap: @ 0x0819EFB8
 	bx r0
 	.align 2, 0
 _0819EFF4: .4byte sBattleFactoryScreenWork3
-_0819EFF8: .4byte 0x03005B60
+_0819EFF8: .4byte gTasks
 _0819EFFC: .4byte Swap_Task_SwitchPartyScreen
 	thumb_func_end Swap_OptionSwap
 
 	thumb_func_start Swap_OptionSummary
-Swap_OptionSummary: @ 0x0819F000
+Swap_OptionSummary:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0819F018
@@ -9851,12 +9851,12 @@ Swap_OptionSummary: @ 0x0819F000
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_0819F018: .4byte 0x03005B60
+_0819F018: .4byte gTasks
 _0819F01C: .4byte Task_FromSwapScreenToSummaryScreen
 	thumb_func_end Swap_OptionSummary
 
 	thumb_func_start Swap_OptionRechoose
-Swap_OptionRechoose: @ 0x0819F020
+Swap_OptionRechoose:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -9889,13 +9889,13 @@ Swap_OptionRechoose: @ 0x0819F020
 	bx r0
 	.align 2, 0
 _0819F060: .4byte sBattleFactoryScreenWork3
-_0819F064: .4byte 0x03005B60
+_0819F064: .4byte gTasks
 _0819F068: .4byte Task_HandleSwapScreenChooseMons
 _0819F06C: .4byte Swap_Task_ScreenInfoTransitionIn
 	thumb_func_end Swap_OptionRechoose
 
 	thumb_func_start Swap_RunActionFunc
-Swap_RunActionFunc: @ 0x0819F070
+Swap_RunActionFunc:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9912,12 +9912,12 @@ Swap_RunActionFunc: @ 0x0819F070
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819F090: .4byte 0x0300127C
+_0819F090: .4byte sBattleFactoryScreenWork2
 _0819F094: .4byte sBattleFactoryScreenWork3
 	thumb_func_end Swap_RunActionFunc
 
 	thumb_func_start Swap_ActionCancel
-Swap_ActionCancel: @ 0x0819F098
+Swap_ActionCancel:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0819F0BC
@@ -9936,13 +9936,13 @@ Swap_ActionCancel: @ 0x0819F098
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_0819F0BC: .4byte 0x03005B60
+_0819F0BC: .4byte gTasks
 _0819F0C0: .4byte Swap_AskQuitSwapping
 _0819F0C4: .4byte Swap_Task_ScreenInfoTransitionOut
 	thumb_func_end Swap_ActionCancel
 
 	thumb_func_start Swap_ActionPkmnForSwap
-Swap_ActionPkmnForSwap: @ 0x0819F0C8
+Swap_ActionPkmnForSwap:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0819F0EC
@@ -9961,13 +9961,13 @@ Swap_ActionPkmnForSwap: @ 0x0819F0C8
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_0819F0EC: .4byte 0x03005B60
+_0819F0EC: .4byte gTasks
 _0819F0F0: .4byte Swap_Task_SwitchPartyScreen
 _0819F0F4: .4byte Swap_Task_ScreenInfoTransitionOut
 	thumb_func_end Swap_ActionPkmnForSwap
 
 	thumb_func_start Swap_ActionMon
-Swap_ActionMon: @ 0x0819F0F8
+Swap_ActionMon:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -9990,7 +9990,7 @@ Swap_ActionMon: @ 0x0819F0F8
 	b _0819F17E
 	.align 2, 0
 _0819F120: .4byte sBattleFactoryScreenWork3
-_0819F124: .4byte 0x03005B60
+_0819F124: .4byte gTasks
 _0819F128: .4byte Task_HandleSwapScreenMenu
 _0819F12C:
 	ldrb r0, [r1, #3]
@@ -10016,7 +10016,7 @@ _0819F12C:
 	ldr r1, _0819F160
 	b _0819F18A
 	.align 2, 0
-_0819F15C: .4byte 0x03005B60
+_0819F15C: .4byte gTasks
 _0819F160: .4byte Task_SwapCantHaveSameMons
 _0819F164:
 	ldr r4, _0819F194
@@ -10045,13 +10045,13 @@ _0819F18A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819F194: .4byte 0x03005B60
+_0819F194: .4byte gTasks
 _0819F198: .4byte Swap_AskAcceptMon
 _0819F19C: .4byte Swap_Task_ScreenInfoTransitionOut
 	thumb_func_end Swap_ActionMon
 
 	thumb_func_start OpenMonPic
-OpenMonPic: @ 0x0819F1A0
+OpenMonPic:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -10091,7 +10091,7 @@ _0819F1EC: .4byte SpriteCB_OpenMonPic
 	thumb_func_end OpenMonPic
 
 	thumb_func_start Swap_ShowSummaryMonSprite
-Swap_ShowSummaryMonSprite: @ 0x0819F1F0
+Swap_ShowSummaryMonSprite:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -10207,7 +10207,7 @@ _0819F2E0: .4byte 0x0000FFFF
 	thumb_func_end Swap_ShowSummaryMonSprite
 
 	thumb_func_start CloseMonPic
-CloseMonPic: @ 0x0819F2E4
+CloseMonPic:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -10240,11 +10240,11 @@ CloseMonPic: @ 0x0819F2E4
 	bx r0
 	.align 2, 0
 _0819F328: .4byte Task_CloseMonPic
-_0819F32C: .4byte 0x03005B60
+_0819F32C: .4byte gTasks
 	thumb_func_end CloseMonPic
 
 	thumb_func_start HideMonPic
-HideMonPic: @ 0x0819F330
+HideMonPic:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -10278,7 +10278,7 @@ _0819F370: .4byte gSprites
 	thumb_func_end HideMonPic
 
 	thumb_func_start Task_SwapCantHaveSameMons
-Task_SwapCantHaveSameMons: @ 0x0819F374
+Task_SwapCantHaveSameMons:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -10306,7 +10306,7 @@ Task_SwapCantHaveSameMons: @ 0x0819F374
 	mov pc, r0
 	.align 2, 0
 _0819F3A8: .4byte sBattleFactoryScreenWork3
-_0819F3AC: .4byte 0x03005B60
+_0819F3AC: .4byte gTasks
 _0819F3B0: .4byte .LTask_SwapCantHaveSameMons_JumpTable
 .LTask_SwapCantHaveSameMons_JumpTable: @ jump table
 	.4byte .LTask_SwapCantHaveSameMons_Case0 @ case 0
@@ -10377,7 +10377,7 @@ _0819F43A:
 	b _0819F476
 	.align 2, 0
 _0819F44C: .4byte gText_SelectPkmnToAccept
-_0819F450: .4byte 0x03005B60
+_0819F450: .4byte gTasks
 .LTask_SwapCantHaveSameMons_Case4:
 	bl Swap_PrintMonSpecies3
 	bl Swap_EraseSpeciesAtFadeWindow
@@ -10400,12 +10400,12 @@ _0819F476:
 	bx r0
 	.align 2, 0
 _0819F47C: .4byte sBattleFactoryScreenWork3
-_0819F480: .4byte 0x03005B60
+_0819F480: .4byte gTasks
 _0819F484: .4byte Task_HandleSwapScreenChooseMons
 	thumb_func_end Task_SwapCantHaveSameMons
 
 	thumb_func_start Swap_AlreadyHasSameSpecies
-Swap_AlreadyHasSameSpecies: @ 0x0819F488
+Swap_AlreadyHasSameSpecies:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -10457,7 +10457,7 @@ _0819F4E4:
 	thumb_func_end Swap_AlreadyHasSameSpecies
 
 	thumb_func_start SpriteCB_OpenMonPic
-SpriteCB_OpenMonPic: @ 0x0819F4EC
+SpriteCB_OpenMonPic:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -10494,12 +10494,12 @@ _0819F52C:
 	bx r0
 	.align 2, 0
 _0819F534: .4byte Task_OpenMonPic
-_0819F538: .4byte 0x03005B60
+_0819F538: .4byte gTasks
 _0819F53C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_OpenMonPic
 
 	thumb_func_start SpriteCB_CloseMonPic
-SpriteCB_CloseMonPic: @ 0x0819F540
+SpriteCB_CloseMonPic:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3f
@@ -10538,7 +10538,7 @@ _0819F580:
 	thumb_func_end SpriteCB_CloseMonPic
 
 	thumb_func_start Task_OpenMonPic
-Task_OpenMonPic: @ 0x0819F588
+Task_OpenMonPic:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -10557,7 +10557,7 @@ Task_OpenMonPic: @ 0x0819F588
 	beq _0819F5B6
 	b _0819F668
 	.align 2, 0
-_0819F5AC: .4byte 0x03005B60
+_0819F5AC: .4byte gTasks
 _0819F5B0:
 	cmp r0, #2
 	beq _0819F628
@@ -10660,7 +10660,7 @@ _0819F668:
 	bl Swap_ShowMonSprite
 	b _0819F698
 	.align 2, 0
-_0819F688: .4byte 0x03005B60
+_0819F688: .4byte gTasks
 _0819F68C:
 	bl Summary_ShowMonSprite
 	b _0819F698
@@ -10676,7 +10676,7 @@ _0819F698:
 	thumb_func_end Task_OpenMonPic
 
 	thumb_func_start Task_CloseMonPic
-Task_CloseMonPic: @ 0x0819F6A0
+Task_CloseMonPic:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -10740,7 +10740,7 @@ Task_CloseMonPic: @ 0x0819F6A0
 	bl DestroyTask
 	b _0819F7C4
 	.align 2, 0
-_0819F724: .4byte 0x03005B60
+_0819F724: .4byte gTasks
 _0819F728: .4byte gSprites
 _0819F72C: .4byte SpriteCB_CloseMonPic
 _0819F730:
@@ -10824,7 +10824,7 @@ _0819F7C4:
 	thumb_func_end Task_CloseMonPic
 
 	thumb_func_start Swap_ShowMonSprite
-Swap_ShowMonSprite: @ 0x0819F7CC
+Swap_ShowMonSprite:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	ldr r0, _0819F7E4

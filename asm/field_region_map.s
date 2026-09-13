@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start FieldInitRegionMap
-FieldInitRegionMap: @ 0x0816FF84
+FieldInitRegionMap:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0
@@ -31,7 +31,7 @@ _0816FFB8: .4byte MCB2_InitRegionMapRegisters
 	thumb_func_end FieldInitRegionMap
 
 	thumb_func_start MCB2_InitRegionMapRegisters
-MCB2_InitRegionMapRegisters: @ 0x0816FFBC
+MCB2_InitRegionMapRegisters:
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -101,7 +101,7 @@ VBCB_FieldUpdateRegionMap:
 	thumb_func_end VBCB_FieldUpdateRegionMap
 
 	thumb_func_start MCB2_FieldUpdateRegionMap
-MCB2_FieldUpdateRegionMap: @ 0x0817006C
+MCB2_FieldUpdateRegionMap:
 	push {lr}
 	bl FieldUpdateRegionMap
 	bl AnimateSprites

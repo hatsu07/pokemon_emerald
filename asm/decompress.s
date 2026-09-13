@@ -13,7 +13,7 @@ LZDecompressVram:
 	thumb_func_end LZDecompressVram
 
 	thumb_func_start LZDecompressWram
-LZDecompressWram: @ 0x0803437C
+LZDecompressWram:
 	push {lr}
 	bl LZ77UnCompVram
 	pop {r0}
@@ -49,7 +49,7 @@ _080343B8: .4byte gDecompressionBuffer
 	thumb_func_end LoadCompressedSpriteSheet
 
 	thumb_func_start LoadCompressedSpriteSheetOverrideBuffer
-LoadCompressedSpriteSheetOverrideBuffer: @ 0x080343BC
+LoadCompressedSpriteSheetOverrideBuffer:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -71,7 +71,7 @@ LoadCompressedSpriteSheetOverrideBuffer: @ 0x080343BC
 	thumb_func_end LoadCompressedSpriteSheetOverrideBuffer
 
 	thumb_func_start LoadCompressedSpritePalette
-LoadCompressedSpritePalette: @ 0x080343E4
+LoadCompressedSpritePalette:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -179,7 +179,7 @@ _080344A8: .4byte gMonFrontPicTable
 	thumb_func_end HandleLoadSpecialPokePic
 
 	thumb_func_start LoadSpecialPokePic
-LoadSpecialPokePic: @ 0x080344AC
+LoadSpecialPokePic:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -628,7 +628,7 @@ _080347BC:
 	thumb_func_end StitchObjectsOn8x8Canvas
 
 	thumb_func_start GetDecompressedDataSize
-GetDecompressedDataSize: @ 0x080347CC
+GetDecompressedDataSize:
 	adds r2, r0, #0
 	ldrb r0, [r2, #3]
 	lsls r0, r0, #0x10
@@ -642,7 +642,7 @@ GetDecompressedDataSize: @ 0x080347CC
 	thumb_func_end GetDecompressedDataSize
 
 	thumb_func_start LoadCompressedSpriteSheetUsingHeap
-LoadCompressedSpriteSheetUsingHeap: @ 0x080347E0
+LoadCompressedSpriteSheetUsingHeap:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -672,7 +672,7 @@ LoadCompressedSpriteSheetUsingHeap: @ 0x080347E0
 	thumb_func_end LoadCompressedSpriteSheetUsingHeap
 
 	thumb_func_start LoadCompressedSpritePaletteUsingHeap
-LoadCompressedSpritePaletteUsingHeap: @ 0x0803481C
+LoadCompressedSpritePaletteUsingHeap:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -883,7 +883,7 @@ _080349A2:
 	thumb_func_end DecompressPicFromTable_DontHandleDeoxys
 
 	thumb_func_start HandleLoadSpecialPokePic_DontHandleDeoxys
-HandleLoadSpecialPokePic_DontHandleDeoxys: @ 0x080349A8
+HandleLoadSpecialPokePic_DontHandleDeoxys:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -909,7 +909,7 @@ _080349D0: .4byte gMonFrontPicTable
 	thumb_func_end HandleLoadSpecialPokePic_DontHandleDeoxys
 
 	thumb_func_start LoadSpecialPokePic_DontHandleDeoxys
-LoadSpecialPokePic_DontHandleDeoxys: @ 0x080349D4
+LoadSpecialPokePic_DontHandleDeoxys:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1005,7 +1005,7 @@ _08034A70:
 	thumb_func_end LoadSpecialPokePic_DontHandleDeoxys
 
 	thumb_func_start DuplicateDeoxysTiles
-DuplicateDeoxysTiles: @ 0x08034A88
+DuplicateDeoxysTiles:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0xcd

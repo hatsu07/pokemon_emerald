@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mevent_client_free_resources
-mevent_client_free_resources: @ 0x0801D36C
+mevent_client_free_resources:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x14]

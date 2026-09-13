@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CB2_PokeblockFeed
-CB2_PokeblockFeed: @ 0x08179A20
+CB2_PokeblockFeed:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -17,7 +17,7 @@ CB2_PokeblockFeed: @ 0x08179A20
 	thumb_func_end CB2_PokeblockFeed
 
 	thumb_func_start VBlankCB_PokeblockFeed
-VBlankCB_PokeblockFeed: @ 0x08179A3C
+VBlankCB_PokeblockFeed:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -28,7 +28,7 @@ VBlankCB_PokeblockFeed: @ 0x08179A3C
 	thumb_func_end VBlankCB_PokeblockFeed
 
 	thumb_func_start TransitionToPokeblockFeedScene
-TransitionToPokeblockFeedScene: @ 0x08179A50
+TransitionToPokeblockFeedScene:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _08179A70
@@ -243,7 +243,7 @@ _08179C1E:
 	thumb_func_end TransitionToPokeblockFeedScene
 
 	thumb_func_start CB2_PreparePokeblockFeedScene
-CB2_PreparePokeblockFeedScene: @ 0x08179C28
+CB2_PreparePokeblockFeedScene:
 	push {lr}
 _08179C2A:
 	bl MenuHelpers_ShouldWaitForLinkRecv
@@ -268,7 +268,7 @@ _08179C4E:
 	thumb_func_end CB2_PreparePokeblockFeedScene
 
 	thumb_func_start HandleInitBackgrounds
-HandleInitBackgrounds: @ 0x08179C54
+HandleInitBackgrounds:
 	push {lr}
 	bl ResetVramOamAndBgCntRegs
 	movs r0, #0
@@ -304,7 +304,7 @@ _08179CA8: .4byte sPokeblockFeed
 	thumb_func_end HandleInitBackgrounds
 
 	thumb_func_start LoadMonAndSceneGfx
-LoadMonAndSceneGfx: @ 0x08179CAC
+LoadMonAndSceneGfx:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -496,7 +496,7 @@ _08179E5A:
 	thumb_func_end LoadMonAndSceneGfx
 
 	thumb_func_start HandleInitWindows
-HandleInitWindows: @ 0x08179E64
+HandleInitWindows:
 	push {lr}
 	ldr r0, _08179E9C
 	bl InitWindows
@@ -524,7 +524,7 @@ _08179EA0: .4byte gStandardMenuPalette
 	thumb_func_end HandleInitWindows
 
 	thumb_func_start SetPokeblockSpritePal
-SetPokeblockSpritePal: @ 0x08179EA4
+SetPokeblockSpritePal:
 	push {lr}
 	lsls r0, r0, #0x18
 	ldr r1, _08179ED4
@@ -549,7 +549,7 @@ SetPokeblockSpritePal: @ 0x08179EA4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08179ED4: .4byte 0x03005AEC
+_08179ED4: .4byte gSaveBlock1Ptr
 _08179ED8: .4byte 0x848
 _08179EDC: .4byte sPokeblockSpritePal
 _08179EE0: .4byte gPokeblockFeedPaletteTable
@@ -557,7 +557,7 @@ _08179EE4: .4byte 0x000039E2
 	thumb_func_end SetPokeblockSpritePal
 
 	thumb_func_start Task_HandlePokeblockFeed
-Task_HandlePokeblockFeed: @ 0x08179EE8
+Task_HandlePokeblockFeed:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -589,7 +589,7 @@ _08179EFC:
 	b _08179FBC
 	.align 2, 0
 _08179F20: .4byte gPaletteFade
-_08179F24: .4byte 0x03005B60
+_08179F24: .4byte gTasks
 _08179F28: .4byte 0x0000010D
 _08179F2C:
 	ldr r0, _08179F3C
@@ -702,13 +702,13 @@ _0817A00C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817A014: .4byte 0x03005B60
+_0817A014: .4byte gTasks
 _0817A018: .4byte sPokeblockFeed
 _0817A01C: .4byte 0x1058
 	thumb_func_end Task_HandlePokeblockFeed
 
 	thumb_func_start LaunchPokeblockFeedTask
-LaunchPokeblockFeedTask: @ 0x0817A020
+LaunchPokeblockFeedTask:
 	push {lr}
 	ldr r0, _0817A044
 	movs r1, #0
@@ -728,11 +728,11 @@ LaunchPokeblockFeedTask: @ 0x0817A020
 	bx r0
 	.align 2, 0
 _0817A044: .4byte Task_HandlePokeblockFeed
-_0817A048: .4byte 0x03005B60
+_0817A048: .4byte gTasks
 	thumb_func_end LaunchPokeblockFeedTask
 
 	thumb_func_start Task_WaitForAtePokeblockText
-Task_WaitForAtePokeblockText: @ 0x0817A04C
+Task_WaitForAtePokeblockText:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -754,12 +754,12 @@ _0817A06E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817A074: .4byte 0x03005B60
+_0817A074: .4byte gTasks
 _0817A078: .4byte Task_PaletteFadeToReturn
 	thumb_func_end Task_WaitForAtePokeblockText
 
 	thumb_func_start Task_HandleMonAtePokeblock
-Task_HandleMonAtePokeblock: @ 0x0817A07C
+Task_HandleMonAtePokeblock:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -804,7 +804,7 @@ Task_HandleMonAtePokeblock: @ 0x0817A07C
 	.align 2, 0
 _0817A0D8: .4byte gPokeblockMonId
 _0817A0DC: .4byte gPlayerParty
-_0817A0E0: .4byte 0x03005AEC
+_0817A0E0: .4byte gSaveBlock1Ptr
 _0817A0E4: .4byte gSpecialVar_ItemId
 _0817A0E8: .4byte 0x848
 _0817A0EC: .4byte gPokeblockGain
@@ -862,13 +862,13 @@ _0817A120:
 	.align 2, 0
 _0817A164: .4byte gStringVar4
 _0817A168: .4byte sText_Var1DisdainfullyAteVar2
-_0817A16C: .4byte 0x030030B4
-_0817A170: .4byte 0x03005B60
+_0817A16C: .4byte gTextFlags
+_0817A170: .4byte gTasks
 _0817A174: .4byte Task_WaitForAtePokeblockText
 	thumb_func_end Task_HandleMonAtePokeblock
 
 	thumb_func_start Task_ReturnAfterPaletteFade
-Task_ReturnAfterPaletteFade: @ 0x0817A178
+Task_ReturnAfterPaletteFade:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -901,14 +901,14 @@ _0817A1BC:
 	bx r0
 	.align 2, 0
 _0817A1C4: .4byte gPaletteFade
-_0817A1C8: .4byte 0x030074D0
+_0817A1C8: .4byte gMPlayInfo_BGM
 _0817A1CC: .4byte 0x0000FFFF
 _0817A1D0: .4byte gMain
 _0817A1D4: .4byte sPokeblockFeed
 	thumb_func_end Task_ReturnAfterPaletteFade
 
 	thumb_func_start Task_PaletteFadeToReturn
-Task_PaletteFadeToReturn: @ 0x0817A1D8
+Task_PaletteFadeToReturn:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -933,12 +933,12 @@ Task_PaletteFadeToReturn: @ 0x0817A1D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817A208: .4byte 0x03005B60
+_0817A208: .4byte gTasks
 _0817A20C: .4byte Task_ReturnAfterPaletteFade
 	thumb_func_end Task_PaletteFadeToReturn
 
 	thumb_func_start CreateMonSprite
-CreateMonSprite: @ 0x0817A210
+CreateMonSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1040,7 +1040,7 @@ _0817A2E8: .4byte gPokeblockFeedMonAffineAnimTable
 	thumb_func_end CreateMonSprite
 
 	thumb_func_start PrepareMonToMoveToPokeblock
-PrepareMonToMoveToPokeblock: @ 0x0817A2EC
+PrepareMonToMoveToPokeblock:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r3, _0817A314
@@ -1068,7 +1068,7 @@ _0817A31C: .4byte SpriteCB_MonJumpForPokeblock
 	thumb_func_end PrepareMonToMoveToPokeblock
 
 	thumb_func_start SpriteCB_MonJumpForPokeblock
-SpriteCB_MonJumpForPokeblock: @ 0x0817A320
+SpriteCB_MonJumpForPokeblock:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x20]
@@ -1103,7 +1103,7 @@ _0817A358: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MonJumpForPokeblock
 
 	thumb_func_start CreatePokeblockCaseSpriteForFeeding
-CreatePokeblockCaseSpriteForFeeding: @ 0x0817A35C
+CreatePokeblockCaseSpriteForFeeding:
 	push {r4, r5, lr}
 	movs r0, #0xbc
 	movs r1, #0x64
@@ -1145,7 +1145,7 @@ _0817A3AC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CreatePokeblockCaseSpriteForFeeding
 
 	thumb_func_start DoPokeblockCaseThrowEffect
-DoPokeblockCaseThrowEffect: @ 0x0817A3B0
+DoPokeblockCaseThrowEffect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1203,7 +1203,7 @@ _0817A420: .4byte gSprites
 	thumb_func_end DoPokeblockCaseThrowEffect
 
 	thumb_func_start CreatePokeblockSprite
-CreatePokeblockSprite: @ 0x0817A424
+CreatePokeblockSprite:
 	push {lr}
 	ldr r0, _0817A44C
 	movs r1, #0xae
@@ -1230,7 +1230,7 @@ _0817A454: .4byte 0x0000FFF4
 	thumb_func_end CreatePokeblockSprite
 
 	thumb_func_start SpriteCB_ThrownPokeblock
-SpriteCB_ThrownPokeblock: @ 0x0817A458
+SpriteCB_ThrownPokeblock:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x20]
@@ -1256,7 +1256,7 @@ _0817A47E:
 	thumb_func_end SpriteCB_ThrownPokeblock
 
 	thumb_func_start CalculateMonAnimLength
-CalculateMonAnimLength: @ 0x0817A484
+CalculateMonAnimLength:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _0817A4D8
 	ldr r1, [r0]
@@ -1310,7 +1310,7 @@ _0817A4E8: .4byte gPokeblockFeedMotionSteps + 0x12
 	thumb_func_end CalculateMonAnimLength
 
 	thumb_func_start UpdateMonAnim
-UpdateMonAnim: @ 0x0817A4EC
+UpdateMonAnim:
 	push {r4, lr}
 	ldr r0, _0817A508
 	ldr r4, [r0]
@@ -1582,7 +1582,7 @@ _0817A7D0: .4byte 0x1050
 	thumb_func_end UpdateMonAnim
 
 	thumb_func_start InitMonAnimStage
-InitMonAnimStage: @ 0x0817A7D4
+InitMonAnimStage:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _0817A878
 	ldr r5, [r0]
@@ -1678,7 +1678,7 @@ _0817A896:
 	thumb_func_end InitMonAnimStage
 
 	thumb_func_start DoMonAnimStep
-DoMonAnimStep: @ 0x0817A89C
+DoMonAnimStep:
 	push {r4, r5, lr}
 	ldr r0, _0817A8E0
 	ldr r2, [r0]
@@ -1726,7 +1726,7 @@ _0817A8EE:
 	thumb_func_end DoMonAnimStep
 
 	thumb_func_start FreeMonSpriteOamMatrix
-FreeMonSpriteOamMatrix: @ 0x0817A8F4
+FreeMonSpriteOamMatrix:
 	push {lr}
 	ldr r0, _0817A908
 	ldr r0, [r0]
@@ -1740,7 +1740,7 @@ _0817A908: .4byte sPokeblockFeed
 	thumb_func_end FreeMonSpriteOamMatrix
 
 	thumb_func_start CalculateMonAnimMovementEnd
-CalculateMonAnimMovementEnd: @ 0x0817A90C
+CalculateMonAnimMovementEnd:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1878,7 +1878,7 @@ _0817AA1C: .4byte 0x0000107C
 	thumb_func_end CalculateMonAnimMovementEnd
 
 	thumb_func_start CalculateMonAnimMovement
-CalculateMonAnimMovement: @ 0x0817AA20
+CalculateMonAnimMovement:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

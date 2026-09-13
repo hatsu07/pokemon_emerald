@@ -5,7 +5,7 @@
 .syntax unified
 
 	thumb_func_start AgbMain
-AgbMain: @ 0x080003A4
+AgbMain:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -121,7 +121,7 @@ _080004C0: .4byte gLinkTransferringData
 	thumb_func_end AgbMain
 
 	thumb_func_start UpdateLinkAndCallCallbacks
-UpdateLinkAndCallCallbacks: @ 0x080004C4
+UpdateLinkAndCallCallbacks:
 	push {lr}
 	bl HandleLinkConnection
 	lsls r0, r0, #0x18
@@ -134,7 +134,7 @@ UpdateLinkAndCallCallbacks: @ 0x080004C4
 	thumb_func_end UpdateLinkAndCallCallbacks
 
 	thumb_func_start InitMainCallbacks
-InitMainCallbacks: @ 0x080004D8
+InitMainCallbacks:
 	push {lr}
 	ldr r2, _08000500
 	movs r0, #0
@@ -164,7 +164,7 @@ _08000518: .4byte gPokemonStorage
 	thumb_func_end InitMainCallbacks
 
 	thumb_func_start CallCallbacks
-CallCallbacks: @ 0x0800051C
+CallCallbacks:
 	push {r4, lr}
 	ldr r4, _0800053C
 	ldr r0, [r4, #MAIN_CALLBACK1_OFFSET]
@@ -260,7 +260,7 @@ EnableVCountIntrAtLine150:
 	thumb_func_end EnableVCountIntrAtLine150
 
 	thumb_func_start InitKeys
-InitKeys: @ 0x080005BC
+InitKeys:
 	ldr r1, _080005D8
 	movs r0, #MAIN_KEY_REPEAT_CONTINUE_DELAY
 	strh r0, [r1]
@@ -282,7 +282,7 @@ _080005E0: .4byte gMain
 	thumb_func_end InitKeys
 
 	thumb_func_start ReadKeys
-ReadKeys: @ 0x080005E4
+ReadKeys:
 	push {lr}
 	ldr r0, _08000620
 	ldrh r1, [r0]
@@ -413,7 +413,7 @@ _080006EC: .4byte REG_IME
 	thumb_func_end InitIntrHandlers
 
 	thumb_func_start SetVBlankCallback
-SetVBlankCallback: @ 0x080006F0
+SetVBlankCallback:
 	ldr r1, _080006F8
 	str r0, [r1, #MAIN_VBLANK_CALLBACK_OFFSET]
 	bx lr
@@ -422,7 +422,7 @@ _080006F8: .4byte gMain
 	thumb_func_end SetVBlankCallback
 
 	thumb_func_start SetHBlankCallback
-SetHBlankCallback: @ 0x080006FC
+SetHBlankCallback:
 	ldr r1, _08000704
 	str r0, [r1, #MAIN_HBLANK_CALLBACK_OFFSET]
 	bx lr
@@ -454,7 +454,7 @@ _08000728: .4byte Timer3Intr + 1
 	thumb_func_end RestoreSerialTimer3IntrHandlers
 
 	thumb_func_start SetSerialCallback
-SetSerialCallback: @ 0x0800072C
+SetSerialCallback:
 	ldr r1, _08000734
 	str r0, [r1, #MAIN_SERIAL_CALLBACK_OFFSET]
 	bx lr
@@ -647,13 +647,13 @@ _080008A4: .4byte INTR_CHECK
 	thumb_func_end SerialIntr
 
 	thumb_func_start IntrDummy
-IntrDummy: @ 0x080008A8
+IntrDummy:
 	bx lr
 	.align 2, 0
 	thumb_func_end IntrDummy
 
 	thumb_func_start WaitForVBlank
-WaitForVBlank: @ 0x080008AC
+WaitForVBlank:
 	push {lr}
 	ldr r2, _080008D4
 	ldrh r1, [r2, #MAIN_INTR_CHECK_OFFSET]
@@ -682,7 +682,7 @@ _080008D8: .4byte MAIN_INTR_CHECK_CLEAR_VBLANK_MASK
 	thumb_func_end WaitForVBlank
 
 	thumb_func_start SetTrainerHillVBlankCounter
-SetTrainerHillVBlankCounter: @ 0x080008DC
+SetTrainerHillVBlankCounter:
 	ldr r1, _080008E4
 	str r0, [r1]
 	bx lr
@@ -691,7 +691,7 @@ _080008E4: .4byte gTrainerHillVBlankCounter
 	thumb_func_end SetTrainerHillVBlankCounter
 
 	thumb_func_start ClearTrainerHillVBlankCounter
-ClearTrainerHillVBlankCounter: @ 0x080008E8
+ClearTrainerHillVBlankCounter:
 	ldr r1, _080008F0
 	movs r0, #0
 	str r0, [r1]
@@ -701,7 +701,7 @@ _080008F0: .4byte gTrainerHillVBlankCounter
 	thumb_func_end ClearTrainerHillVBlankCounter
 
 	thumb_func_start DoSoftReset
-DoSoftReset: @ 0x080008F4
+DoSoftReset:
 	push {r4, lr}
 	ldr r1, _08000950
 	movs r0, #0

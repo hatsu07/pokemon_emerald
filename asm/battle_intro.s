@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start SetAnimBgAttribute
-SetAnimBgAttribute: @ 0x0811887C
+SetAnimBgAttribute:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -222,7 +222,7 @@ _08118A1A:
 	thumb_func_end GetAnimBgAttribute
 
 	thumb_func_start HandleIntroSlide
-HandleIntroSlide: @ 0x08118A24
+HandleIntroSlide:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -309,11 +309,11 @@ _08118AA8:
 	bx r0
 	.align 2, 0
 _08118AD4: .4byte sBattleIntroSlideFuncs
-_08118AD8: .4byte 0x03005B60
+_08118AD8: .4byte gTasks
 	thumb_func_end HandleIntroSlide
 
 	thumb_func_start BattleIntroSlideEnd
-BattleIntroSlideEnd: @ 0x08118ADC
+BattleIntroSlideEnd:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -355,7 +355,7 @@ _08118B38: .4byte 0x00003F3F
 	thumb_func_end BattleIntroSlideEnd
 
 	thumb_func_start BattleIntroSlide1
-BattleIntroSlide1: @ 0x08118B3C
+BattleIntroSlide1:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -386,7 +386,7 @@ _08118B68:
 	mov pc, r0
 	.align 2, 0
 _08118B74: .4byte gBattle_BG1_X
-_08118B78: .4byte 0x03005B60
+_08118B78: .4byte gTasks
 _08118B7C: .4byte .LBattleIntroSlide1_JumpTable
 .LBattleIntroSlide1_JumpTable: @ jump table
 	.4byte .LBattleIntroSlide1_Case0 @ case 0
@@ -628,8 +628,8 @@ _08118D58: .4byte gBattle_WIN0V
 _08118D5C: .4byte 0xFFFFFC04
 _08118D60: .4byte gScanlineEffect
 _08118D64: .4byte gScanlineEffectRegBuffers
-_08118D68: .4byte 0x03005B60
-_08118D6C: .4byte 0x0600E000
+_08118D68: .4byte gTasks
+_08118D6C: .4byte VRAM + 0xE000
 _08118D70: .4byte PLTT + 0x200
 .LBattleIntroSlide1_Case4:
 	adds r0, r4, #0
@@ -645,7 +645,7 @@ _08118D7A:
 	thumb_func_end BattleIntroSlide1
 
 	thumb_func_start BattleIntroSlide2
-BattleIntroSlide2: @ 0x08118D88
+BattleIntroSlide2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -668,7 +668,7 @@ BattleIntroSlide2: @ 0x08118D88
 	beq _08118DBC
 	b _08118DD0
 	.align 2, 0
-_08118DB4: .4byte 0x03005B60
+_08118DB4: .4byte gTasks
 _08118DB8:
 	cmp r0, #4
 	bne _08118DD0
@@ -751,7 +751,7 @@ _08118E44:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08118E50: .4byte 0x03005B60
+_08118E50: .4byte gTasks
 _08118E54: .4byte .LBattleIntroSlide2_JumpTable
 .LBattleIntroSlide2_JumpTable: @ jump table
 	.4byte .LBattleIntroSlide2_Case0 @ case 0
@@ -775,7 +775,7 @@ _08118E54: .4byte .LBattleIntroSlide2_JumpTable
 	strh r3, [r2, #0xc]
 	b _08118E94
 	.align 2, 0
-_08118E88: .4byte 0x03005B60
+_08118E88: .4byte gTasks
 _08118E8C: .4byte gBattleTypeFlags
 _08118E90:
 	movs r0, #1
@@ -806,7 +806,7 @@ _08118EB2:
 	bl SetGpuReg
 	b _0811906A
 	.align 2, 0
-_08118EC4: .4byte 0x03005B60
+_08118EC4: .4byte gTasks
 .LBattleIntroSlide2_Case2:
 	ldr r1, _08118F08
 	ldrh r0, [r1]
@@ -842,7 +842,7 @@ _08118EE0:
 	b _0811906A
 	.align 2, 0
 _08118F08: .4byte gBattle_WIN0V
-_08118F0C: .4byte 0x03005B60
+_08118F0C: .4byte gTasks
 _08118F10: .4byte gIntroSlideFlags
 _08118F14: .4byte 0x0000FFFE
 .LBattleIntroSlide2_Case3:
@@ -871,7 +871,7 @@ _08118F14: .4byte 0x0000FFFE
 	bl SetGpuReg
 	b _08118F78
 	.align 2, 0
-_08118F50: .4byte 0x03005B60
+_08118F50: .4byte gTasks
 _08118F54: .4byte 0x1842
 _08118F58:
 	ldrh r2, [r1, #0x10]
@@ -997,10 +997,10 @@ _08118FF4:
 	.align 2, 0
 _08119048: .4byte gBattle_WIN0V
 _0811904C: .4byte 0xFFFFFC04
-_08119050: .4byte 0x03005B60
+_08119050: .4byte gTasks
 _08119054: .4byte gScanlineEffect
 _08119058: .4byte gScanlineEffectRegBuffers
-_0811905C: .4byte 0x0600E000
+_0811905C: .4byte VRAM + 0xE000
 _08119060: .4byte PLTT + 0x200
 .LBattleIntroSlide2_Case4:
 	adds r0, r5, #0
@@ -1025,7 +1025,7 @@ _08119082:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08119090: .4byte 0x03005B60
+_08119090: .4byte gTasks
 	thumb_func_end BattleIntroSlide2
 
 	thumb_func_start BattleIntroSlide3
@@ -1059,7 +1059,7 @@ _081190BE:
 	mov pc, r0
 	.align 2, 0
 _081190C8: .4byte gBattle_BG1_X
-_081190CC: .4byte 0x03005B60
+_081190CC: .4byte gTasks
 _081190D0: .4byte .LBattleIntroSlide3_JumpTable
 .LBattleIntroSlide3_JumpTable: @ jump table
 	.4byte .LBattleIntroSlide3_Case0 @ case 0
@@ -1095,7 +1095,7 @@ _081190D0: .4byte .LBattleIntroSlide3_JumpTable
 	.align 2, 0
 _08119120: .4byte 0x1842
 _08119124: .4byte 0x808
-_08119128: .4byte 0x03005B60
+_08119128: .4byte gTasks
 _0811912C: .4byte gBattleTypeFlags
 _08119130: .4byte sHeapHeaderFlags
 _08119134:
@@ -1128,7 +1128,7 @@ _08119158:
 	bl SetGpuReg
 	b _081192E6
 	.align 2, 0
-_08119168: .4byte 0x03005B60
+_08119168: .4byte gTasks
 .LBattleIntroSlide3_Case2:
 	ldr r1, _081191AC
 	ldrh r0, [r1]
@@ -1165,7 +1165,7 @@ _08119184:
 	b _081192E6
 	.align 2, 0
 _081191AC: .4byte gBattle_WIN0V
-_081191B0: .4byte 0x03005B60
+_081191B0: .4byte gTasks
 _081191B4: .4byte gIntroSlideFlags
 _081191B8: .4byte 0x0000FFFE
 .LBattleIntroSlide3_Case3:
@@ -1307,8 +1307,8 @@ _081192C4: .4byte gBattle_WIN0V
 _081192C8: .4byte 0xFFFFFC04
 _081192CC: .4byte gScanlineEffect
 _081192D0: .4byte gScanlineEffectRegBuffers
-_081192D4: .4byte 0x03005B60
-_081192D8: .4byte 0x0600E000
+_081192D4: .4byte gTasks
+_081192D8: .4byte VRAM + 0xE000
 _081192DC: .4byte PLTT + 0x200
 .LBattleIntroSlide3_Case4:
 	adds r0, r5, #0
@@ -1334,7 +1334,7 @@ _08119300:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811930C: .4byte 0x03005B60
+_0811930C: .4byte gTasks
 	thumb_func_end BattleIntroSlide3
 
 	thumb_func_start BattleIntroSlideLink
@@ -1379,7 +1379,7 @@ _0811934E:
 	strh r0, [r1]
 	b _08119386
 	.align 2, 0
-_0811935C: .4byte 0x03005B60
+_0811935C: .4byte gTasks
 _08119360: .4byte gBattle_BG1_X
 _08119364: .4byte gBattle_BG2_X
 _08119368:
@@ -1416,10 +1416,10 @@ _0811939E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081193A8: .4byte 0x0600E000
+_081193A8: .4byte VRAM + 0xE000
 _081193AC: .4byte PLTT + 0x200
-_081193B0: .4byte 0x0600F000
-_081193B4: .4byte 0x03005B60
+_081193B0: .4byte VRAM + 0xF000
+_081193B4: .4byte gTasks
 _081193B8: .4byte .LBattleIntroSlideLink_JumpTable
 .LBattleIntroSlideLink_JumpTable: @ jump table
 	.4byte .LBattleIntroSlideLink_Case0 @ case 0
@@ -1654,7 +1654,7 @@ _08119590: .4byte gBattle_WIN0V
 _08119594: .4byte 0xFFFFFC04
 _08119598: .4byte gScanlineEffect
 _0811959C: .4byte gScanlineEffectRegBuffers
-_081195A0: .4byte 0x03005B60
+_081195A0: .4byte gTasks
 .LBattleIntroSlideLink_Case4:
 	adds r0, r6, #0
 	bl BattleIntroSlideEnd
@@ -1669,7 +1669,7 @@ _081195AA:
 	thumb_func_end BattleIntroSlideLink
 
 	thumb_func_start BattleIntroSlidePartner
-BattleIntroSlidePartner: @ 0x081195B8
+BattleIntroSlidePartner:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1692,7 +1692,7 @@ _081195D6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081195E0: .4byte 0x03005B60
+_081195E0: .4byte gTasks
 _081195E4: .4byte .LBattleIntroSlidePartner_JumpTable
 .LBattleIntroSlidePartner_JumpTable: @ jump table
 	.4byte .LBattleIntroSlidePartner_Case0 @ case 0
@@ -1930,11 +1930,11 @@ _081197D4:
 _081197DC: .4byte gBattle_BG0_Y
 _081197E0: .4byte gBattle_BG2_Y
 _081197E4: .4byte gBattle_WIN0V
-_081197E8: .4byte 0x0600E000
+_081197E8: .4byte VRAM + 0xE000
 _081197EC: .4byte PLTT + 0x800
 _081197F0: .4byte 0x0000BFFF
 _081197F4: .4byte gScanlineEffect
-_081197F8: .4byte 0x03005B60
+_081197F8: .4byte gTasks
 .LBattleIntroSlidePartner_Case5:
 	adds r0, r4, #0
 	bl BattleIntroSlideEnd
@@ -1947,7 +1947,7 @@ _08119802:
 	thumb_func_end BattleIntroSlidePartner
 
 	thumb_func_start DrawBattlerOnBg
-DrawBattlerOnBg: @ 0x0811980C
+DrawBattlerOnBg:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2057,7 +2057,7 @@ _081198E0: .4byte gBattleMonForms
 	thumb_func_end DrawBattlerOnBg
 
 	thumb_func_start unref_sub_8119094
-unref_sub_8119094: @ 0x081198E4
+unref_sub_8119094:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2161,7 +2161,7 @@ _08119998:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081199A8: .4byte 0x040000D4
+_081199A8: .4byte REG_DMA3
 _081199AC: .4byte gMonSpritesGfxPtr
 _081199B0: .4byte 0x80000400
 	thumb_func_end unref_sub_8119094

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start DoWhiteOut
-DoWhiteOut: @ 0x08083FA8
+DoWhiteOut:
 	push {r4, lr}
 	ldr r0, _08083FE0
 	bl ScriptContext2_RunNewScript
@@ -28,11 +28,11 @@ DoWhiteOut: @ 0x08083FA8
 	bx r0
 	.align 2, 0
 _08083FE0: .4byte EventScriptData_JP_082428EB + 0x6
-_08083FE4: .4byte 0x03005AEC
+_08083FE4: .4byte gSaveBlock1Ptr
 	thumb_func_end DoWhiteOut
 
 	thumb_func_start Overworld_ResetStateAfterDigEscRope
-Overworld_ResetStateAfterDigEscRope: @ 0x08083FE8
+Overworld_ResetStateAfterDigEscRope:
 	push {lr}
 	bl ResetInitialPlayerAvatarState
 	ldr r0, _08084010
@@ -83,7 +83,7 @@ _08084068: .4byte EventScript_ResetMrBriney
 	thumb_func_end Overworld_ResetStateAfterTeleport
 
 	thumb_func_start Overworld_ResetStateAfterFly
-Overworld_ResetStateAfterFly: @ 0x0808406C
+Overworld_ResetStateAfterFly:
 	push {lr}
 	bl ResetInitialPlayerAvatarState
 	ldr r0, _08084094
@@ -107,7 +107,7 @@ _080840A4: .4byte 0x888
 	thumb_func_end Overworld_ResetStateAfterFly
 
 	thumb_func_start Overworld_ResetStateAfterWhiteOut
-Overworld_ResetStateAfterWhiteOut: @ 0x080840A8
+Overworld_ResetStateAfterWhiteOut:
 	push {r4, lr}
 	bl ResetInitialPlayerAvatarState
 	ldr r0, _080840F4
@@ -181,7 +181,7 @@ _08084134:
 	thumb_func_end ResetGameStats
 
 	thumb_func_start IncrementGameStat
-IncrementGameStat: @ 0x0808414C
+IncrementGameStat:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -231,9 +231,9 @@ GetGameStat:
 	eors r0, r1
 	b _080841B2
 	.align 2, 0
-_080841A4: .4byte 0x03005AEC
+_080841A4: .4byte gSaveBlock1Ptr
 _080841A8: .4byte 0x0000159C
-_080841AC: .4byte 0x03005AF0
+_080841AC: .4byte gSaveBlock2Ptr
 _080841B0:
 	movs r0, #0
 _080841B2:
@@ -243,7 +243,7 @@ _080841B2:
 	thumb_func_end GetGameStat
 
 	thumb_func_start SetGameStat
-SetGameStat: @ 0x080841B8
+SetGameStat:
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -266,13 +266,13 @@ _080841DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080841E0: .4byte 0x03005AEC
+_080841E0: .4byte gSaveBlock1Ptr
 _080841E4: .4byte 0x0000159C
-_080841E8: .4byte 0x03005AF0
+_080841E8: .4byte gSaveBlock2Ptr
 	thumb_func_end SetGameStat
 
 	thumb_func_start ApplyNewEncryptionKeyToGameStats
-ApplyNewEncryptionKeyToGameStats: @ 0x080841EC
+ApplyNewEncryptionKeyToGameStats:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -294,12 +294,12 @@ _080841F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084214: .4byte 0x03005AEC
+_08084214: .4byte gSaveBlock1Ptr
 _08084218: .4byte 0x0000159C
 	thumb_func_end ApplyNewEncryptionKeyToGameStats
 
 	thumb_func_start LoadEventObjTemplatesFromHeader
-LoadEventObjTemplatesFromHeader: @ 0x0808421C
+LoadEventObjTemplatesFromHeader:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0
@@ -330,7 +330,7 @@ LoadEventObjTemplatesFromHeader: @ 0x0808421C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808425C: .4byte 0x03005AEC
+_0808425C: .4byte gSaveBlock1Ptr
 _08084260: .4byte PLTT + 0x180
 _08084264: .4byte gMapHeader
 	thumb_func_end LoadEventObjTemplatesFromHeader
@@ -359,7 +359,7 @@ _0808427C:
 	bx r0
 	.align 2, 0
 _08084290: .4byte gMapHeader
-_08084294: .4byte 0x03005AEC
+_08084294: .4byte gSaveBlock1Ptr
 	thumb_func_end LoadSaveblockEventObjScripts
 
 	thumb_func_start Overworld_SetEventObjTemplateCoords
@@ -385,7 +385,7 @@ _080842B2:
 	strh r2, [r3, #6]
 	b _080842CC
 	.align 2, 0
-_080842C0: .4byte 0x03005AEC
+_080842C0: .4byte gSaveBlock1Ptr
 _080842C4:
 	adds r3, #0x18
 	adds r1, #1
@@ -399,7 +399,7 @@ _080842CC:
 	thumb_func_end Overworld_SetEventObjTemplateCoords
 
 	thumb_func_start Overworld_SetEventObjTemplateMovementType
-Overworld_SetEventObjTemplateMovementType: @ 0x080842D4
+Overworld_SetEventObjTemplateMovementType:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -418,7 +418,7 @@ _080842EA:
 	strb r1, [r2, #9]
 	b _08084300
 	.align 2, 0
-_080842F4: .4byte 0x03005AEC
+_080842F4: .4byte gSaveBlock1Ptr
 _080842F8:
 	adds r2, #0x18
 	adds r3, #1
@@ -460,7 +460,7 @@ GetMapLayout:
 	movs r0, #0
 	b _0808434E
 	.align 2, 0
-_08084340: .4byte 0x03005AEC
+_08084340: .4byte gSaveBlock1Ptr
 _08084344:
 	ldr r0, _08084354
 	subs r1, #1
@@ -500,7 +500,7 @@ ApplyCurrentWarp:
 	bx lr
 	.align 2, 0
 _08084384: .4byte gLastUsedWarp
-_08084388: .4byte 0x03005AEC
+_08084388: .4byte gSaveBlock1Ptr
 _0808438C: .4byte sWarpDestination
 _08084390: .4byte sFixedDiveWarp
 _08084394: .4byte gOverworldData_0830FC88
@@ -508,7 +508,7 @@ _08084398: .4byte sFixedHoleWarp
 	thumb_func_end ApplyCurrentWarp
 
 	thumb_func_start SetWarpData
-SetWarpData: @ 0x0808439C
+SetWarpData:
 	push {r4, r5, lr}
 	ldr r4, [sp, #0xc]
 	ldr r5, [sp, #0x10]
@@ -528,7 +528,7 @@ SetWarpData: @ 0x0808439C
 	thumb_func_end SetWarpData
 
 	thumb_func_start IsDummyWarp
-IsDummyWarp: @ 0x080843BC
+IsDummyWarp:
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0
@@ -564,7 +564,7 @@ _080843F2:
 	thumb_func_end IsDummyWarp
 
 	thumb_func_start Overworld_GetMapHeaderByGroupAndId
-Overworld_GetMapHeaderByGroupAndId: @ 0x080843F8
+Overworld_GetMapHeaderByGroupAndId:
 	lsls r0, r0, #0x10
 	lsls r1, r1, #0x10
 	ldr r2, _0808440C
@@ -636,7 +636,7 @@ LoadCurrentMapData:
 	.align 2, 0
 _08084478: .4byte sLastMapSectionId
 _0808447C: .4byte gMapHeader
-_08084480: .4byte 0x03005AEC
+_08084480: .4byte gSaveBlock1Ptr
 	thumb_func_end LoadCurrentMapData
 
 	thumb_func_start LoadSaveblockMapHeader
@@ -669,11 +669,11 @@ LoadSaveblockMapHeader:
 	bx r0
 	.align 2, 0
 _080844BC: .4byte gMapHeader
-_080844C0: .4byte 0x03005AEC
+_080844C0: .4byte gSaveBlock1Ptr
 	thumb_func_end LoadSaveblockMapHeader
 
 	thumb_func_start SetPlayerCoordsFromWarp
-SetPlayerCoordsFromWarp: @ 0x080844C4
+SetPlayerCoordsFromWarp:
 	push {r4, r5, lr}
 	ldr r0, _080844F4
 	ldr r2, [r0]
@@ -699,7 +699,7 @@ SetPlayerCoordsFromWarp: @ 0x080844C4
 	strh r0, [r2, #2]
 	b _08084534
 	.align 2, 0
-_080844F4: .4byte 0x03005AEC
+_080844F4: .4byte gSaveBlock1Ptr
 _080844F8: .4byte gMapHeader
 _080844FC:
 	ldr r1, [r4]
@@ -803,7 +803,7 @@ SetWarpDestinationToMapWarp:
 	thumb_func_end SetWarpDestinationToMapWarp
 
 	thumb_func_start SetDynamicWarp
-SetDynamicWarp: @ 0x080845B0
+SetDynamicWarp:
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r0, _080845E0
@@ -828,11 +828,11 @@ SetDynamicWarp: @ 0x080845B0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080845E0: .4byte 0x03005AEC
+_080845E0: .4byte gSaveBlock1Ptr
 	thumb_func_end SetDynamicWarp
 
 	thumb_func_start SetDynamicWarpWithCoords
-SetDynamicWarpWithCoords: @ 0x080845E4
+SetDynamicWarpWithCoords:
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r4, [sp, #0x14]
@@ -858,11 +858,11 @@ SetDynamicWarpWithCoords: @ 0x080845E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084618: .4byte 0x03005AEC
+_08084618: .4byte gSaveBlock1Ptr
 	thumb_func_end SetDynamicWarpWithCoords
 
 	thumb_func_start SetWarpDestinationToDynamicWarp
-SetWarpDestinationToDynamicWarp: @ 0x0808461C
+SetWarpDestinationToDynamicWarp:
 	ldr r2, _0808462C
 	ldr r0, _08084630
 	ldr r0, [r0]
@@ -873,7 +873,7 @@ SetWarpDestinationToDynamicWarp: @ 0x0808461C
 	bx lr
 	.align 2, 0
 _0808462C: .4byte sWarpDestination
-_08084630: .4byte 0x03005AEC
+_08084630: .4byte gSaveBlock1Ptr
 	thumb_func_end SetWarpDestinationToDynamicWarp
 
 	thumb_func_start SetWarpDestinationToHealLocation
@@ -908,7 +908,7 @@ _08084662:
 	thumb_func_end SetWarpDestinationToHealLocation
 
 	thumb_func_start SetWarpDestinationToLastHealLocation
-SetWarpDestinationToLastHealLocation: @ 0x0808466C
+SetWarpDestinationToLastHealLocation:
 	ldr r2, _0808467C
 	ldr r0, _08084680
 	ldr r0, [r0]
@@ -919,7 +919,7 @@ SetWarpDestinationToLastHealLocation: @ 0x0808466C
 	bx lr
 	.align 2, 0
 _0808467C: .4byte sWarpDestination
-_08084680: .4byte 0x03005AEC
+_08084680: .4byte gSaveBlock1Ptr
 	thumb_func_end SetWarpDestinationToLastHealLocation
 
 	thumb_func_start SetLastHealLocationWarp
@@ -954,11 +954,11 @@ _080846B8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080846C0: .4byte 0x03005AEC
+_080846C0: .4byte gSaveBlock1Ptr
 	thumb_func_end SetLastHealLocationWarp
 
 	thumb_func_start UpdateEscapeWarp
-UpdateEscapeWarp: @ 0x080846C4
+UpdateEscapeWarp:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x10
@@ -1013,11 +1013,11 @@ _0808472C:
 	bx r0
 	.align 2, 0
 _08084734: .4byte sWarpDestination
-_08084738: .4byte 0x03005AEC
+_08084738: .4byte gSaveBlock1Ptr
 	thumb_func_end UpdateEscapeWarp
 
 	thumb_func_start SetEscapeWarp
-SetEscapeWarp: @ 0x0808473C
+SetEscapeWarp:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1048,11 +1048,11 @@ SetEscapeWarp: @ 0x0808473C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084778: .4byte 0x03005AEC
+_08084778: .4byte gSaveBlock1Ptr
 	thumb_func_end SetEscapeWarp
 
 	thumb_func_start SetWarpDestinationToEscapeWarp
-SetWarpDestinationToEscapeWarp: @ 0x0808477C
+SetWarpDestinationToEscapeWarp:
 	ldr r2, _0808478C
 	ldr r0, _08084790
 	ldr r0, [r0]
@@ -1063,7 +1063,7 @@ SetWarpDestinationToEscapeWarp: @ 0x0808477C
 	bx lr
 	.align 2, 0
 _0808478C: .4byte sWarpDestination
-_08084790: .4byte 0x03005AEC
+_08084790: .4byte gSaveBlock1Ptr
 	thumb_func_end SetWarpDestinationToEscapeWarp
 
 	thumb_func_start SetFixedDiveWarp
@@ -1100,7 +1100,7 @@ _080847CC: .4byte sFixedDiveWarp
 	thumb_func_end SetFixedDiveWarp
 
 	thumb_func_start SetWarpDestinationToDiveWarp
-SetWarpDestinationToDiveWarp: @ 0x080847D0
+SetWarpDestinationToDiveWarp:
 	ldr r2, _080847E0
 	ldr r0, _080847E4
 	ldr r1, [r0, #4]
@@ -1114,7 +1114,7 @@ _080847E4: .4byte sFixedDiveWarp
 	thumb_func_end SetWarpDestinationToDiveWarp
 
 	thumb_func_start SetFixedHoleWarp
-SetFixedHoleWarp: @ 0x080847E8
+SetFixedHoleWarp:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1192,7 +1192,7 @@ _08084872:
 	thumb_func_end SetWarpDestinationToFixedHoleWarp
 
 	thumb_func_start SetWarpDestinationToContinueGameWarp
-SetWarpDestinationToContinueGameWarp: @ 0x0808487C
+SetWarpDestinationToContinueGameWarp:
 	ldr r2, _0808488C
 	ldr r0, _08084890
 	ldr r0, [r0]
@@ -1203,7 +1203,7 @@ SetWarpDestinationToContinueGameWarp: @ 0x0808487C
 	bx lr
 	.align 2, 0
 _0808488C: .4byte sWarpDestination
-_08084890: .4byte 0x03005AEC
+_08084890: .4byte gSaveBlock1Ptr
 	thumb_func_end SetWarpDestinationToContinueGameWarp
 
 	thumb_func_start SetContinueGameWarp
@@ -1238,11 +1238,11 @@ SetContinueGameWarp:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080848D0: .4byte 0x03005AEC
+_080848D0: .4byte gSaveBlock1Ptr
 	thumb_func_end SetContinueGameWarp
 
 	thumb_func_start SetContinueGameWarpToHealLocation
-SetContinueGameWarpToHealLocation: @ 0x080848D4
+SetContinueGameWarpToHealLocation:
 	push {r4, r5, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -1273,7 +1273,7 @@ _08084908:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084910: .4byte 0x03005AEC
+_08084910: .4byte gSaveBlock1Ptr
 	thumb_func_end SetContinueGameWarpToHealLocation
 
 	thumb_func_start SetContinueGameWarpToDynamicWarp
@@ -1286,7 +1286,7 @@ SetContinueGameWarpToDynamicWarp:
 	str r1, [r2, #0x10]
 	bx lr
 	.align 2, 0
-_08084924: .4byte 0x03005AEC
+_08084924: .4byte gSaveBlock1Ptr
 	thumb_func_end SetContinueGameWarpToDynamicWarp
 
 	thumb_func_start GetMapConnection
@@ -1377,7 +1377,7 @@ _080849B6:
 	thumb_func_end SetDiveWarp
 
 	thumb_func_start SetDiveWarpEmerge
-SetDiveWarpEmerge: @ 0x080849C0
+SetDiveWarpEmerge:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -1396,7 +1396,7 @@ SetDiveWarpEmerge: @ 0x080849C0
 	thumb_func_end SetDiveWarpEmerge
 
 	thumb_func_start SetDiveWarpDive
-SetDiveWarpDive: @ 0x080849E0
+SetDiveWarpDive:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -1415,7 +1415,7 @@ SetDiveWarpDive: @ 0x080849E0
 	thumb_func_end SetDiveWarpDive
 
 	thumb_func_start LoadMapFromCameraTransition
-LoadMapFromCameraTransition: @ 0x08084A00
+LoadMapFromCameraTransition:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1495,7 +1495,7 @@ _08084AC4: .4byte sLastMapSectionId
 	thumb_func_end LoadMapFromCameraTransition
 
 	thumb_func_start mli0_load_map
-mli0_load_map: @ 0x08084AC8
+mli0_load_map:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	bl LoadCurrentMapData
@@ -1576,7 +1576,7 @@ _08084B68:
 	b _08084BAE
 	.align 2, 0
 _08084B8C: .4byte gMapHeader
-_08084B90: .4byte 0x03005AEC
+_08084B90: .4byte gSaveBlock1Ptr
 _08084B94: .4byte 0x888
 _08084B98: .4byte 0x169
 _08084B9C:
@@ -1603,11 +1603,11 @@ _08084BC6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084BCC: .4byte 0x03005B20
+_08084BCC: .4byte sRuntimeWork19
 	thumb_func_end mli0_load_map
 
 	thumb_func_start ResetInitialPlayerAvatarState
-ResetInitialPlayerAvatarState: @ 0x08084BD0
+ResetInitialPlayerAvatarState:
 	ldr r1, _08084BDC
 	movs r0, #1
 	strb r0, [r1, #1]
@@ -1618,7 +1618,7 @@ _08084BDC: .4byte sInitialPlayerAvatarState
 	thumb_func_end ResetInitialPlayerAvatarState
 
 	thumb_func_start StoreInitialPlayerAvatarState
-StoreInitialPlayerAvatarState: @ 0x08084BE0
+StoreInitialPlayerAvatarState:
 	push {r4, lr}
 	bl GetPlayerFacingDirection
 	ldr r4, _08084BFC
@@ -1667,7 +1667,7 @@ _08084C32:
 	thumb_func_end StoreInitialPlayerAvatarState
 
 	thumb_func_start GetInitialPlayerAvatarState
-GetInitialPlayerAvatarState: @ 0x08084C3C
+GetInitialPlayerAvatarState:
 	push {r4, r5, r6, r7, lr}
 	bl GetCurrentMapType
 	adds r5, r0, #0
@@ -1709,7 +1709,7 @@ _08084C90: .4byte 0xFFFF00FF
 	thumb_func_end GetInitialPlayerAvatarState
 
 	thumb_func_start GetAdjustedInitialTransitionFlags
-GetAdjustedInitialTransitionFlags: @ 0x08084C94
+GetAdjustedInitialTransitionFlags:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x10
@@ -1764,7 +1764,7 @@ _08084CEC:
 	thumb_func_end GetAdjustedInitialTransitionFlags
 
 	thumb_func_start GetAdjustedInitialDirection
-GetAdjustedInitialDirection: @ 0x08084CF4
+GetAdjustedInitialDirection:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x18
@@ -1868,7 +1868,7 @@ _08084DB0:
 	thumb_func_end GetAdjustedInitialDirection
 
 	thumb_func_start GetCenterScreenMetatileBehavior
-GetCenterScreenMetatileBehavior: @ 0x08084DB8
+GetCenterScreenMetatileBehavior:
 	push {lr}
 	ldr r0, _08084DD8
 	ldr r1, [r0]
@@ -1884,11 +1884,11 @@ GetCenterScreenMetatileBehavior: @ 0x08084DB8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08084DD8: .4byte 0x03005AEC
+_08084DD8: .4byte gSaveBlock1Ptr
 	thumb_func_end GetCenterScreenMetatileBehavior
 
 	thumb_func_start Overworld_IsBikingAllowed
-Overworld_IsBikingAllowed: @ 0x08084DDC
+Overworld_IsBikingAllowed:
 	push {lr}
 	ldr r0, _08084DF0
 	ldrb r1, [r0, #0x1a]
@@ -1909,7 +1909,7 @@ _08084DF6:
 	thumb_func_end Overworld_IsBikingAllowed
 
 	thumb_func_start SetDefaultFlashLevel
-SetDefaultFlashLevel: @ 0x08084DFC
+SetDefaultFlashLevel:
 	push {lr}
 	ldr r0, _08084E10
 	ldrb r1, [r0, #0x15]
@@ -1922,7 +1922,7 @@ SetDefaultFlashLevel: @ 0x08084DFC
 	b _08084E46
 	.align 2, 0
 _08084E10: .4byte gMapHeader
-_08084E14: .4byte 0x03005AEC
+_08084E14: .4byte gSaveBlock1Ptr
 _08084E18:
 	ldr r0, _08084E30
 	bl FlagGet
@@ -1937,7 +1937,7 @@ _08084E18:
 	b _08084E46
 	.align 2, 0
 _08084E30: .4byte 0x888
-_08084E34: .4byte 0x03005AEC
+_08084E34: .4byte gSaveBlock1Ptr
 _08084E38:
 	ldr r0, _08084E4C
 	ldr r1, [r0]
@@ -1950,12 +1950,12 @@ _08084E46:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084E4C: .4byte 0x03005AEC
+_08084E4C: .4byte gSaveBlock1Ptr
 _08084E50: .4byte gOverworldData_0852AB14
 	thumb_func_end SetDefaultFlashLevel
 
 	thumb_func_start Overworld_SetFlashLevel
-Overworld_SetFlashLevel: @ 0x08084E54
+Overworld_SetFlashLevel:
 	push {lr}
 	adds r1, r0, #0
 	cmp r1, #0
@@ -1975,22 +1975,22 @@ _08084E66:
 	bx r0
 	.align 2, 0
 _08084E74: .4byte gOverworldData_0852AB14
-_08084E78: .4byte 0x03005AEC
+_08084E78: .4byte gSaveBlock1Ptr
 	thumb_func_end Overworld_SetFlashLevel
 
 	thumb_func_start Overworld_GetFlashLevel
-Overworld_GetFlashLevel: @ 0x08084E7C
+Overworld_GetFlashLevel:
 	ldr r0, _08084E88
 	ldr r0, [r0]
 	adds r0, #0x30
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_08084E88: .4byte 0x03005AEC
+_08084E88: .4byte gSaveBlock1Ptr
 	thumb_func_end Overworld_GetFlashLevel
 
 	thumb_func_start SetCurrentMapLayout
-SetCurrentMapLayout: @ 0x08084E8C
+SetCurrentMapLayout:
 	push {lr}
 	ldr r1, _08084EA0
 	ldr r1, [r1]
@@ -2001,12 +2001,12 @@ SetCurrentMapLayout: @ 0x08084E8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084EA0: .4byte 0x03005AEC
+_08084EA0: .4byte gSaveBlock1Ptr
 _08084EA4: .4byte gMapHeader
 	thumb_func_end SetCurrentMapLayout
 
 	thumb_func_start SetObjectEventLoadFlag
-SetObjectEventLoadFlag: @ 0x08084EA8
+SetObjectEventLoadFlag:
 	ldr r1, _08084EB0
 	strb r0, [r1]
 	bx lr
@@ -2015,7 +2015,7 @@ _08084EB0: .4byte sObjectEventLoadFlag
 	thumb_func_end SetObjectEventLoadFlag
 
 	thumb_func_start GetObjectEventLoadFlag
-GetObjectEventLoadFlag: @ 0x08084EB4
+GetObjectEventLoadFlag:
 	ldr r0, _08084EBC
 	ldrb r0, [r0]
 	bx lr
@@ -2024,7 +2024,7 @@ _08084EBC: .4byte sObjectEventLoadFlag
 	thumb_func_end GetObjectEventLoadFlag
 
 	thumb_func_start ShouldLegendaryMusicPlayAtLocation
-ShouldLegendaryMusicPlayAtLocation: @ 0x08084EC0
+ShouldLegendaryMusicPlayAtLocation:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08084F0C
@@ -2074,7 +2074,7 @@ _08084F16:
 	thumb_func_end ShouldLegendaryMusicPlayAtLocation
 
 	thumb_func_start NoMusicInSotopolisWithLegendaries
-NoMusicInSotopolisWithLegendaries: @ 0x08084F1C
+NoMusicInSotopolisWithLegendaries:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08084F44
@@ -2105,7 +2105,7 @@ _08084F4A:
 	thumb_func_end NoMusicInSotopolisWithLegendaries
 
 	thumb_func_start IsInfiltratedWeatherInstitute
-IsInfiltratedWeatherInstitute: @ 0x08084F50
+IsInfiltratedWeatherInstitute:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08084F74
@@ -2134,7 +2134,7 @@ _08084F7A:
 	thumb_func_end IsInfiltratedWeatherInstitute
 
 	thumb_func_start IsInflitratedSpaceCenter
-IsInflitratedSpaceCenter: @ 0x08084F80
+IsInflitratedSpaceCenter:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _08084FB8
@@ -2173,7 +2173,7 @@ _08084FBE:
 	thumb_func_end IsInflitratedSpaceCenter
 
 	thumb_func_start GetLocationMusic
-GetLocationMusic: @ 0x08084FC4
+GetLocationMusic:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl NoMusicInSotopolisWithLegendaries
@@ -2235,7 +2235,7 @@ _08085036:
 	thumb_func_end GetLocationMusic
 
 	thumb_func_start GetCurrLocationDefaultMusic
-GetCurrLocationDefaultMusic: @ 0x0808503C
+GetCurrLocationDefaultMusic:
 	push {r4, lr}
 	ldr r0, _0808505C
 	ldr r0, [r0]
@@ -2252,7 +2252,7 @@ GetCurrLocationDefaultMusic: @ 0x0808503C
 	ldr r0, _08085060
 	b _08085098
 	.align 2, 0
-_0808505C: .4byte 0x03005AEC
+_0808505C: .4byte gSaveBlock1Ptr
 _08085060: .4byte 0x199
 _08085064:
 	ldr r4, _0808507C
@@ -2267,7 +2267,7 @@ _08085064:
 	adds r0, r1, #0
 	b _08085098
 	.align 2, 0
-_0808507C: .4byte 0x03005AEC
+_0808507C: .4byte gSaveBlock1Ptr
 _08085080: .4byte 0x00007FFF
 _08085084:
 	ldr r0, [r4]
@@ -2289,7 +2289,7 @@ _08085098:
 	thumb_func_end GetCurrLocationDefaultMusic
 
 	thumb_func_start GetWarpDestinationMusic
-GetWarpDestinationMusic: @ 0x080850A0
+GetWarpDestinationMusic:
 	push {lr}
 	ldr r0, _080850B8
 	bl GetLocationMusic
@@ -2314,7 +2314,7 @@ _080850C0:
 	subs r0, #0x6e
 	b _080850DC
 	.align 2, 0
-_080850D4: .4byte 0x03005AEC
+_080850D4: .4byte gSaveBlock1Ptr
 _080850D8:
 	movs r0, #0xb4
 	lsls r0, r0, #1
@@ -2324,7 +2324,7 @@ _080850DC:
 	thumb_func_end GetWarpDestinationMusic
 
 	thumb_func_start Overworld_ResetMapMusic
-Overworld_ResetMapMusic: @ 0x080850E0
+Overworld_ResetMapMusic:
 	push {lr}
 	bl ResetMapMusic
 	pop {r0}
@@ -2333,7 +2333,7 @@ Overworld_ResetMapMusic: @ 0x080850E0
 	thumb_func_end Overworld_ResetMapMusic
 
 	thumb_func_start Overworld_PlaySpecialMapMusic
-Overworld_PlaySpecialMapMusic: @ 0x080850EC
+Overworld_PlaySpecialMapMusic:
 	push {r4, lr}
 	bl GetCurrLocationDefaultMusic
 	lsls r0, r0, #0x10
@@ -2354,7 +2354,7 @@ Overworld_PlaySpecialMapMusic: @ 0x080850EC
 	.align 2, 0
 _08085110: .4byte 0x000001BB
 _08085114: .4byte 0x0000FFFF
-_08085118: .4byte 0x03005AEC
+_08085118: .4byte gSaveBlock1Ptr
 _0808511C:
 	bl GetCurrentMapType
 	lsls r0, r0, #0x18
@@ -2389,13 +2389,13 @@ _08085158: .4byte 0x0000016D
 	thumb_func_end Overworld_PlaySpecialMapMusic
 
 	thumb_func_start Overworld_SetSavedMusic
-Overworld_SetSavedMusic: @ 0x0808515C
+Overworld_SetSavedMusic:
 	ldr r1, _08085164
 	ldr r1, [r1]
 	strh r0, [r1, #0x2c]
 	bx lr
 	.align 2, 0
-_08085164: .4byte 0x03005AEC
+_08085164: .4byte gSaveBlock1Ptr
 	thumb_func_end Overworld_SetSavedMusic
 
 	thumb_func_start Overworld_ClearSavedMusic
@@ -2406,7 +2406,7 @@ Overworld_ClearSavedMusic:
 	strh r0, [r1, #0x2c]
 	bx lr
 	.align 2, 0
-_08085174: .4byte 0x03005AEC
+_08085174: .4byte gSaveBlock1Ptr
 	thumb_func_end Overworld_ClearSavedMusic
 
 	thumb_func_start TransitionMapMusic
@@ -2496,7 +2496,7 @@ _08085226:
 	thumb_func_end Overworld_ChangeMusicToDefault
 
 	thumb_func_start Overworld_ChangeMusicTo
-Overworld_ChangeMusicTo: @ 0x0808522C
+Overworld_ChangeMusicTo:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -2598,7 +2598,7 @@ _080852E6:
 _080852EC: .4byte 0x4001
 _080852F0: .4byte 0x0000016D
 _080852F4: .4byte 0x000040CA
-_080852F8: .4byte 0x03005AEC
+_080852F8: .4byte gSaveBlock1Ptr
 _080852FC: .4byte 0x0000FFFF
 _08085300: .4byte sWarpDestination
 _08085304: .4byte 0x0035001D
@@ -2686,7 +2686,7 @@ _080853A0: .4byte sAmbientCrySpecies
 	thumb_func_end PlayAmbientCry
 
 	thumb_func_start UpdateAmbientCry
-UpdateAmbientCry: @ 0x080853A4
+UpdateAmbientCry:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2825,7 +2825,7 @@ ChooseAmbientCrySpecies:
 	bl GetLocalWaterMon
 	b _080854CA
 	.align 2, 0
-_080854BC: .4byte 0x03005AEC
+_080854BC: .4byte gSaveBlock1Ptr
 _080854C0: .4byte sIsAmbientCryWaterMon
 _080854C4:
 	ldr r0, _080854D4
@@ -2841,7 +2841,7 @@ _080854D8: .4byte sAmbientCrySpecies
 	thumb_func_end ChooseAmbientCrySpecies
 
 	thumb_func_start GetMapTypeByGroupAndId
-GetMapTypeByGroupAndId: @ 0x080854DC
+GetMapTypeByGroupAndId:
 	push {lr}
 	lsls r0, r0, #0x18
 	asrs r0, r0, #8
@@ -2856,7 +2856,7 @@ GetMapTypeByGroupAndId: @ 0x080854DC
 	thumb_func_end GetMapTypeByGroupAndId
 
 	thumb_func_start GetMapTypeByWarpData
-GetMapTypeByWarpData: @ 0x080854F4
+GetMapTypeByWarpData:
 	push {lr}
 	movs r2, #0
 	ldrsb r2, [r0, r2]
@@ -2871,7 +2871,7 @@ GetMapTypeByWarpData: @ 0x080854F4
 	thumb_func_end GetMapTypeByWarpData
 
 	thumb_func_start GetCurrentMapType
-GetCurrentMapType: @ 0x0808550C
+GetCurrentMapType:
 	push {lr}
 	ldr r0, _08085520
 	ldr r0, [r0]
@@ -2882,7 +2882,7 @@ GetCurrentMapType: @ 0x0808550C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08085520: .4byte 0x03005AEC
+_08085520: .4byte gSaveBlock1Ptr
 	thumb_func_end GetCurrentMapType
 
 	thumb_func_start GetLastUsedWarpMapType
@@ -2924,7 +2924,7 @@ _08085558:
 	thumb_func_end IsMapTypeOutdoors
 
 	thumb_func_start Overworld_MapTypeAllowsTeleportAndFly
-Overworld_MapTypeAllowsTeleportAndFly: @ 0x0808555C
+Overworld_MapTypeAllowsTeleportAndFly:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2947,7 +2947,7 @@ _08085578:
 	thumb_func_end Overworld_MapTypeAllowsTeleportAndFly
 
 	thumb_func_start IsMapTypeIndoors
-IsMapTypeIndoors: @ 0x0808557C
+IsMapTypeIndoors:
 	push {lr}
 	lsls r0, r0, #0x18
 	movs r1, #0xf8
@@ -2985,11 +2985,11 @@ GetSavedWarpRegionMapSectionId:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080855BC: .4byte 0x03005AEC
+_080855BC: .4byte gSaveBlock1Ptr
 	thumb_func_end GetSavedWarpRegionMapSectionId
 
 	thumb_func_start GetCurrentRegionMapSectionId
-GetCurrentRegionMapSectionId: @ 0x080855C0
+GetCurrentRegionMapSectionId:
 	push {lr}
 	ldr r0, _080855E4
 	ldr r1, [r0]
@@ -3007,11 +3007,11 @@ GetCurrentRegionMapSectionId: @ 0x080855C0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080855E4: .4byte 0x03005AEC
+_080855E4: .4byte gSaveBlock1Ptr
 	thumb_func_end GetCurrentRegionMapSectionId
 
 	thumb_func_start GetCurrentMapBattleScene
-GetCurrentMapBattleScene: @ 0x080855E8
+GetCurrentMapBattleScene:
 	push {lr}
 	ldr r0, _0808560C
 	ldr r1, [r0]
@@ -3029,7 +3029,7 @@ GetCurrentMapBattleScene: @ 0x080855E8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808560C: .4byte 0x03005AEC
+_0808560C: .4byte gSaveBlock1Ptr
 	thumb_func_end GetCurrentMapBattleScene
 
 	thumb_func_start InitOverworldBgs
@@ -3087,13 +3087,13 @@ InitOverworldBgs:
 	bx r0
 	.align 2, 0
 _0808568C: .4byte gOverworldData_0830FCF8
-_08085690: .4byte 0x03005B00
-_08085694: .4byte 0x03005AFC
-_08085698: .4byte 0x03005B04
+_08085690: .4byte sRuntimeWork14
+_08085694: .4byte sRuntimeWork13
+_08085698: .4byte sRuntimeWork15
 	thumb_func_end InitOverworldBgs
 
 	thumb_func_start CleanupOverworldWindowsAndTilemaps
-CleanupOverworldWindowsAndTilemaps: @ 0x0808569C
+CleanupOverworldWindowsAndTilemaps:
 	push {r4, lr}
 	bl ClearMirageTowerPulseBlendEffect
 	bl FreeAllOverworldWindowBuffers
@@ -3125,13 +3125,13 @@ _080856D6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080856DC: .4byte 0x03005B04
-_080856E0: .4byte 0x03005AFC
-_080856E4: .4byte 0x03005B00
+_080856DC: .4byte sRuntimeWork15
+_080856E0: .4byte sRuntimeWork13
+_080856E4: .4byte sRuntimeWork14
 	thumb_func_end CleanupOverworldWindowsAndTilemaps
 
 	thumb_func_start CB2_OverworldBasic
-CB2_OverworldBasic: @ 0x080856E8
+CB2_OverworldBasic:
 	push {lr}
 	bl SafariZoneRetirePrompt
 	pop {r0}
@@ -3140,7 +3140,7 @@ CB2_OverworldBasic: @ 0x080856E8
 	thumb_func_end CB2_OverworldBasic
 
 	thumb_func_start IsUpdateLinkStateCBActive
-IsUpdateLinkStateCBActive: @ 0x080856F4
+IsUpdateLinkStateCBActive:
 	push {lr}
 	ldr r0, _08085704
 	ldr r1, [r0]
@@ -3203,7 +3203,7 @@ _08085762:
 	thumb_func_end DoCB1_Overworld
 
 	thumb_func_start CB1_Overworld
-CB1_Overworld: @ 0x0808576C
+CB1_Overworld:
 	push {lr}
 	ldr r2, _08085784
 	ldr r1, [r2, #4]
@@ -3222,7 +3222,7 @@ _08085788: .4byte CB2_Overworld
 	thumb_func_end CB1_Overworld
 
 	thumb_func_start OverworldBasic
-OverworldBasic: @ 0x0808578C
+OverworldBasic:
 	push {lr}
 	bl ScriptContext2_RunScript
 	bl RunTasks
@@ -3239,7 +3239,7 @@ OverworldBasic: @ 0x0808578C
 	thumb_func_end OverworldBasic
 
 	thumb_func_start ResetSafariZoneFlag_
-ResetSafariZoneFlag_: @ 0x080857B8
+ResetSafariZoneFlag_:
 	push {lr}
 	bl OverworldBasic
 	pop {r0}
@@ -3248,7 +3248,7 @@ ResetSafariZoneFlag_: @ 0x080857B8
 	thumb_func_end ResetSafariZoneFlag_
 
 	thumb_func_start CB2_Overworld
-CB2_Overworld: @ 0x080857C4
+CB2_Overworld:
 	push {r4, lr}
 	ldr r0, _080857EC
 	ldrb r0, [r0, #7]
@@ -3272,7 +3272,7 @@ _080857EC: .4byte gPaletteFade
 	thumb_func_end CB2_Overworld
 
 	thumb_func_start SetMainCallback1
-SetMainCallback1: @ 0x080857F0
+SetMainCallback1:
 	ldr r1, _080857F8
 	str r0, [r1]
 	bx lr
@@ -3281,12 +3281,12 @@ _080857F8: .4byte gMain
 	thumb_func_end SetMainCallback1
 
 	thumb_func_start SetUnusedCallback
-SetUnusedCallback: @ 0x080857FC
+SetUnusedCallback:
 	ldr r1, _08085804
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08085804: .4byte 0x03000E0C
+_08085804: .4byte sOverworldWork1
 	thumb_func_end SetUnusedCallback
 
 	thumb_func_start map_post_load_hook_exec
@@ -3303,7 +3303,7 @@ map_post_load_hook_exec:
 	movs r0, #0
 	b _08085854
 	.align 2, 0
-_08085820: .4byte 0x03005B10
+_08085820: .4byte gFieldCallback2
 _08085824:
 	movs r1, #0
 	str r1, [r4]
@@ -3311,7 +3311,7 @@ _08085824:
 	str r1, [r0]
 	b _08085852
 	.align 2, 0
-_08085830: .4byte 0x03005B0C
+_08085830: .4byte gFieldCallback
 _08085834:
 	ldr r0, _08085844
 	ldr r0, [r0]
@@ -3320,7 +3320,7 @@ _08085834:
 	bl _call_via_r0
 	b _0808584C
 	.align 2, 0
-_08085844: .4byte 0x03005B0C
+_08085844: .4byte gFieldCallback
 _08085848:
 	bl mapldr_default
 _0808584C:
@@ -3334,7 +3334,7 @@ _08085854:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808585C: .4byte 0x03005B0C
+_0808585C: .4byte gFieldCallback
 	thumb_func_end map_post_load_hook_exec
 
 	thumb_func_start CB2_NewGame
@@ -3364,16 +3364,16 @@ CB2_NewGame:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080858A8: .4byte 0x03005B0C
+_080858A8: .4byte gFieldCallback
 _080858AC: .4byte ExecuteTruckSequence
-_080858B0: .4byte 0x03005B10
+_080858B0: .4byte gFieldCallback2
 _080858B4: .4byte sMainRuntimeWork7
 _080858B8: .4byte CB1_Overworld
 _080858BC: .4byte CB2_Overworld
 	thumb_func_end CB2_NewGame
 
 	thumb_func_start CB2_WhiteOut
-CB2_WhiteOut: @ 0x080858C0
+CB2_WhiteOut:
 	push {lr}
 	sub sp, #4
 	ldr r1, _08085920
@@ -3413,7 +3413,7 @@ _08085918:
 	bx r0
 	.align 2, 0
 _08085920: .4byte gMain
-_08085924: .4byte 0x03005B0C
+_08085924: .4byte gFieldCallback
 _08085928: .4byte FieldCB_WarpExitFadeFromBlack
 _0808592C: .4byte CB1_Overworld
 _08085930: .4byte CB2_Overworld
@@ -3459,7 +3459,7 @@ _08085988: .4byte CB2_Overworld
 	thumb_func_end CB2_LoadMap2
 
 	thumb_func_start CB2_ReturnToFieldContestHall
-CB2_ReturnToFieldContestHall: @ 0x0808598C
+CB2_ReturnToFieldContestHall:
 	push {r4, lr}
 	ldr r0, _080859D0
 	movs r1, #0x87
@@ -3495,7 +3495,7 @@ _080859D8: .4byte CB2_Overworld
 	thumb_func_end CB2_ReturnToFieldContestHall
 
 	thumb_func_start CB2_ReturnToFieldCableClub
-CB2_ReturnToFieldCableClub: @ 0x080859DC
+CB2_ReturnToFieldCableClub:
 	push {lr}
 	bl FieldClearVBlankHBlankCallbacks
 	ldr r0, _080859F4
@@ -3506,13 +3506,13 @@ CB2_ReturnToFieldCableClub: @ 0x080859DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080859F4: .4byte 0x03005B0C
+_080859F4: .4byte gFieldCallback
 _080859F8: .4byte FieldCB_ReturnToFieldWirelessLink
 _080859FC: .4byte CB2_LoadMapOnReturnToFieldCableClub
 	thumb_func_end CB2_ReturnToFieldCableClub
 
 	thumb_func_start CB2_LoadMapOnReturnToFieldCableClub
-CB2_LoadMapOnReturnToFieldCableClub: @ 0x08085A00
+CB2_LoadMapOnReturnToFieldCableClub:
 	push {lr}
 	ldr r0, _08085A24
 	bl map_loading_iteration_3
@@ -3534,7 +3534,7 @@ _08085A2C: .4byte CB2_Overworld
 	thumb_func_end CB2_LoadMapOnReturnToFieldCableClub
 
 	thumb_func_start CB2_ReturnToField
-CB2_ReturnToField: @ 0x08085A30
+CB2_ReturnToField:
 	push {lr}
 	bl IsUpdateLinkStateCBActive
 	cmp r0, #1
@@ -3556,7 +3556,7 @@ _08085A58: .4byte CB2_ReturnToFieldLocal
 	thumb_func_end CB2_ReturnToField
 
 	thumb_func_start CB2_ReturnToFieldLocal
-CB2_ReturnToFieldLocal: @ 0x08085A5C
+CB2_ReturnToFieldLocal:
 	push {lr}
 	ldr r0, _08085A78
 	bl ReturnToFieldLocal
@@ -3574,7 +3574,7 @@ _08085A7C: .4byte CB2_Overworld
 	thumb_func_end CB2_ReturnToFieldLocal
 
 	thumb_func_start CB2_ReturnToFieldLink
-CB2_ReturnToFieldLink: @ 0x08085A80
+CB2_ReturnToFieldLink:
 	push {lr}
 	bl Overworld_IsRecvQueueAtMax
 	cmp r0, #0
@@ -3594,7 +3594,7 @@ _08085AA4: .4byte CB2_Overworld
 	thumb_func_end CB2_ReturnToFieldLink
 
 	thumb_func_start CB2_ReturnToFieldFromMultiplayer
-CB2_ReturnToFieldFromMultiplayer: @ 0x08085AA8
+CB2_ReturnToFieldFromMultiplayer:
 	push {lr}
 	bl FieldClearVBlankHBlankCallbacks
 	bl StopMapMusic
@@ -3610,8 +3610,8 @@ CB2_ReturnToFieldFromMultiplayer: @ 0x08085AA8
 	b _08085AE0
 	.align 2, 0
 _08085ACC: .4byte CB1_UpdateLinkState
-_08085AD0: .4byte 0x0300319C
-_08085AD4: .4byte 0x03005B0C
+_08085AD0: .4byte gWirelessCommType
+_08085AD4: .4byte gFieldCallback
 _08085AD8: .4byte FieldCB_ReturnToFieldWirelessLink
 _08085ADC:
 	ldr r1, _08085AF4
@@ -3624,12 +3624,12 @@ _08085AE0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08085AF4: .4byte 0x03005B0C
+_08085AF4: .4byte gFieldCallback
 _08085AF8: .4byte FieldCB_ReturnToFieldCableLink
 	thumb_func_end CB2_ReturnToFieldFromMultiplayer
 
 	thumb_func_start CB2_ReturnToFieldWithOpenMenu
-CB2_ReturnToFieldWithOpenMenu: @ 0x08085AFC
+CB2_ReturnToFieldWithOpenMenu:
 	push {lr}
 	bl FieldClearVBlankHBlankCallbacks
 	ldr r1, _08085B10
@@ -3639,12 +3639,12 @@ CB2_ReturnToFieldWithOpenMenu: @ 0x08085AFC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08085B10: .4byte 0x03005B10
+_08085B10: .4byte gFieldCallback2
 _08085B14: .4byte FieldCB_ReturnToFieldOpenStartMenu
 	thumb_func_end CB2_ReturnToFieldWithOpenMenu
 
 	thumb_func_start CB2_ReturnToFieldContinueScript
-CB2_ReturnToFieldContinueScript: @ 0x08085B18
+CB2_ReturnToFieldContinueScript:
 	push {lr}
 	bl FieldClearVBlankHBlankCallbacks
 	ldr r1, _08085B2C
@@ -3654,12 +3654,12 @@ CB2_ReturnToFieldContinueScript: @ 0x08085B18
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08085B2C: .4byte 0x03005B0C
+_08085B2C: .4byte gFieldCallback
 _08085B30: .4byte FieldCB_ContinueScript
 	thumb_func_end CB2_ReturnToFieldContinueScript
 
 	thumb_func_start CB2_ReturnToFieldContinueScriptPlayMapMusic
-CB2_ReturnToFieldContinueScriptPlayMapMusic: @ 0x08085B34
+CB2_ReturnToFieldContinueScriptPlayMapMusic:
 	push {lr}
 	bl FieldClearVBlankHBlankCallbacks
 	ldr r1, _08085B48
@@ -3669,12 +3669,12 @@ CB2_ReturnToFieldContinueScriptPlayMapMusic: @ 0x08085B34
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08085B48: .4byte 0x03005B0C
+_08085B48: .4byte gFieldCallback
 _08085B4C: .4byte FieldCallback_ReturnToEventScript2
 	thumb_func_end CB2_ReturnToFieldContinueScriptPlayMapMusic
 
 	thumb_func_start CB2_ReturnToFieldFadeFromBlack
-CB2_ReturnToFieldFadeFromBlack: @ 0x08085B50
+CB2_ReturnToFieldFadeFromBlack:
 	push {lr}
 	bl FieldClearVBlankHBlankCallbacks
 	ldr r1, _08085B64
@@ -3684,12 +3684,12 @@ CB2_ReturnToFieldFadeFromBlack: @ 0x08085B50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08085B64: .4byte 0x03005B0C
+_08085B64: .4byte gFieldCallback
 _08085B68: .4byte FieldCB_WarpExitFadeFromBlack
 	thumb_func_end CB2_ReturnToFieldFadeFromBlack
 
 	thumb_func_start FieldCB_FadeTryShowMapPopup
-FieldCB_FadeTryShowMapPopup: @ 0x08085B6C
+FieldCB_FadeTryShowMapPopup:
 	push {lr}
 	ldr r0, _08085B94
 	ldrb r1, [r0, #0x1a]
@@ -3712,7 +3712,7 @@ _08085B94: .4byte gMapHeader
 	thumb_func_end FieldCB_FadeTryShowMapPopup
 
 	thumb_func_start CB2_ContinueSavedGame
-CB2_ContinueSavedGame: @ 0x08085B98
+CB2_ContinueSavedGame:
 	push {r4, lr}
 	bl FieldClearVBlankHBlankCallbacks
 	bl StopMapMusic
@@ -3735,7 +3735,7 @@ _08085BB2:
 	bl LoadBattlePyramidFloorEventObjectScripts
 	b _08085BEE
 	.align 2, 0
-_08085BD0: .4byte 0x03005F50
+_08085BD0: .4byte gSaveFileStatus
 _08085BD4: .4byte gMapHeader
 _08085BD8: .4byte 0x169
 _08085BDC:
@@ -3799,13 +3799,13 @@ _08085C6C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08085C74: .4byte 0x03005B0C
+_08085C74: .4byte gFieldCallback
 _08085C78: .4byte FieldCB_FadeTryShowMapPopup
 _08085C7C: .4byte CB1_Overworld
 	thumb_func_end CB2_ContinueSavedGame
 
 	thumb_func_start FieldClearVBlankHBlankCallbacks
-FieldClearVBlankHBlankCallbacks: @ 0x08085C80
+FieldClearVBlankHBlankCallbacks:
 	push {r4, lr}
 	bl warp0_in_pokecenter
 	lsls r0, r0, #0x18
@@ -3824,7 +3824,7 @@ _08085C92:
 	bl DisableInterrupts
 	b _08085CC6
 	.align 2, 0
-_08085CA8: .4byte 0x0300319C
+_08085CA8: .4byte gWirelessCommType
 _08085CAC:
 	ldr r4, _08085CD8
 	ldrh r3, [r4]
@@ -3854,7 +3854,7 @@ _08085CE0: .4byte 0x0000FFFD
 	thumb_func_end FieldClearVBlankHBlankCallbacks
 
 	thumb_func_start SetFieldVBlankCallback
-SetFieldVBlankCallback: @ 0x08085CE4
+SetFieldVBlankCallback:
 	push {lr}
 	ldr r0, _08085CF0
 	bl SetVBlankCallback
@@ -3865,7 +3865,7 @@ _08085CF0: .4byte VBlankCB_Field
 	thumb_func_end SetFieldVBlankCallback
 
 	thumb_func_start VBlankCB_Field
-VBlankCB_Field: @ 0x08085CF4
+VBlankCB_Field:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -3879,7 +3879,7 @@ VBlankCB_Field: @ 0x08085CF4
 	thumb_func_end VBlankCB_Field
 
 	thumb_func_start InitCurrentFlashLevelScanlineEffect
-InitCurrentFlashLevelScanlineEffect: @ 0x08085D14
+InitCurrentFlashLevelScanlineEffect:
 	push {lr}
 	bl InBattlePyramid_
 	lsls r0, r0, #0x18
@@ -3914,7 +3914,7 @@ _08085D58: .4byte gOverworldData_0830FD08
 	thumb_func_end InitCurrentFlashLevelScanlineEffect
 
 	thumb_func_start map_loading_iteration_3
-map_loading_iteration_3: @ 0x08085D5C
+map_loading_iteration_3:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4016,7 +4016,7 @@ _08085E34: .4byte gMapHeader
 	bl CreateWirelessStatusIndicatorSprite
 	b _08085E6A
 	.align 2, 0
-_08085E5C: .4byte 0x0300319C
+_08085E5C: .4byte gWirelessCommType
 .Lmap_loading_iteration_3_Case12:
 	bl map_post_load_hook_exec
 	lsls r0, r0, #0x18
@@ -4040,7 +4040,7 @@ _08085E78:
 	thumb_func_end map_loading_iteration_3
 
 	thumb_func_start load_map_stuff
-load_map_stuff: @ 0x08085E80
+load_map_stuff:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -4167,7 +4167,7 @@ _08085F94:
 	thumb_func_end load_map_stuff
 
 	thumb_func_start ReturnToFieldLocal
-ReturnToFieldLocal: @ 0x08085F9C
+ReturnToFieldLocal:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4219,7 +4219,7 @@ _08085FF4:
 	thumb_func_end ReturnToFieldLocal
 
 	thumb_func_start map_loading_iteration_2_link
-map_loading_iteration_2_link: @ 0x08085FFC
+map_loading_iteration_2_link:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -4314,7 +4314,7 @@ _080860C0: .4byte gMapHeader
 	bl CreateWirelessStatusIndicatorSprite
 	b .Lmap_loading_iteration_2_link_Case10
 	.align 2, 0
-_080860E8: .4byte 0x0300319C
+_080860E8: .4byte gWirelessCommType
 .Lmap_loading_iteration_2_link_Case12:
 	bl map_post_load_hook_exec
 	lsls r0, r0, #0x18
@@ -4357,7 +4357,7 @@ _08086118:
 	thumb_func_end do_load_map_stuff_loop
 
 	thumb_func_start ResetMirageTowerAndSaveBlockPtrs
-ResetMirageTowerAndSaveBlockPtrs: @ 0x0808612C
+ResetMirageTowerAndSaveBlockPtrs:
 	push {lr}
 	bl ClearMirageTowerPulseBlend
 	bl MoveSaveBlocks_ResetHeap
@@ -4367,7 +4367,7 @@ ResetMirageTowerAndSaveBlockPtrs: @ 0x0808612C
 	thumb_func_end ResetMirageTowerAndSaveBlockPtrs
 
 	thumb_func_start ResetScreenForMapLoad
-ResetScreenForMapLoad: @ 0x0808613C
+ResetScreenForMapLoad:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	movs r0, #0
@@ -4427,13 +4427,13 @@ _0808617A:
 	bx r0
 	.align 2, 0
 _080861B4: .4byte PLTT + 0x2
-_080861B8: .4byte 0x040000D4
+_080861B8: .4byte REG_DMA3
 _080861BC: .4byte 0x810001FF
 _080861C0: .4byte 0x81000800
 	thumb_func_end ResetScreenForMapLoad
 
 	thumb_func_start InitViewGraphics
-InitViewGraphics: @ 0x080861C4
+InitViewGraphics:
 	push {lr}
 	bl InitCurrentFlashLevelScanlineEffect
 	bl InitOverworldGraphicsRegisters
@@ -4445,7 +4445,7 @@ InitViewGraphics: @ 0x080861C4
 	thumb_func_end InitViewGraphics
 
 	thumb_func_start InitOverworldGraphicsRegisters
-InitOverworldGraphicsRegisters: @ 0x080861DC
+InitOverworldGraphicsRegisters:
 	push {r4, lr}
 	bl clear_scheduled_bg_copies_to_vram
 	bl reset_temp_tile_data_buffers
@@ -4550,7 +4550,7 @@ _080862E8: .4byte 0x7060
 	thumb_func_end InitOverworldGraphicsRegisters
 
 	thumb_func_start ResumeMap
-ResumeMap: @ 0x080862EC
+ResumeMap:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ResetTasks
@@ -4599,8 +4599,8 @@ InitObjectEventsLink:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086360: .4byte 0x03005B4C
-_08086364: .4byte 0x03005B48
+_08086360: .4byte gTotalCameraPixelOffsetX
+_08086364: .4byte gTotalCameraPixelOffsetY
 	thumb_func_end InitObjectEventsLink
 
 	thumb_func_start mli4_mapscripts_and_other
@@ -4642,13 +4642,13 @@ mli4_mapscripts_and_other:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080863C0: .4byte 0x03005B4C
-_080863C4: .4byte 0x03005B48
-_080863C8: .4byte 0x03005AF0
+_080863C0: .4byte gTotalCameraPixelOffsetX
+_080863C4: .4byte gTotalCameraPixelOffsetY
+_080863C8: .4byte gSaveBlock2Ptr
 	thumb_func_end mli4_mapscripts_and_other
 
 	thumb_func_start InitObjectEventsReturnToField
-InitObjectEventsReturnToField: @ 0x080863CC
+InitObjectEventsReturnToField:
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -4661,7 +4661,7 @@ InitObjectEventsReturnToField: @ 0x080863CC
 	thumb_func_end InitObjectEventsReturnToField
 
 	thumb_func_start SetCameraToTrackPlayer
-SetCameraToTrackPlayer: @ 0x080863E4
+SetCameraToTrackPlayer:
 	push {lr}
 	ldr r2, _08086408
 	ldr r3, _0808640C
@@ -4695,11 +4695,11 @@ SetCameraToTrackGuestPlayer:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086428: .4byte 0x03005B14
+_08086428: .4byte sRuntimeWork17
 	thumb_func_end SetCameraToTrackGuestPlayer
 
 	thumb_func_start SetCameraToTrackGuestPlayer_2
-SetCameraToTrackGuestPlayer_2: @ 0x0808642C
+SetCameraToTrackGuestPlayer_2:
 	push {lr}
 	ldr r0, _08086444
 	ldrb r0, [r0]
@@ -4710,7 +4710,7 @@ SetCameraToTrackGuestPlayer_2: @ 0x0808642C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086444: .4byte 0x03005B14
+_08086444: .4byte sRuntimeWork17
 	thumb_func_end SetCameraToTrackGuestPlayer_2
 
 	thumb_func_start OffsetCameraFocusByLinkPlayerId
@@ -4736,7 +4736,7 @@ OffsetCameraFocusByLinkPlayerId:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086474: .4byte 0x03005B14
+_08086474: .4byte sRuntimeWork17
 	thumb_func_end OffsetCameraFocusByLinkPlayerId
 
 	thumb_func_start SpawnLinkPlayers
@@ -4801,8 +4801,8 @@ _080864E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080864F4: .4byte 0x03005B14
-_080864F8: .4byte 0x03005B18
+_080864F4: .4byte sRuntimeWork17
+_080864F8: .4byte sRuntimeWork18
 _080864FC: .4byte gLinkPlayers
 	thumb_func_end SpawnLinkPlayers
 
@@ -4836,12 +4836,12 @@ _0808652E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086534: .4byte 0x03005B18
+_08086534: .4byte sRuntimeWork18
 _08086538: .4byte gLinkPlayers
 	thumb_func_end CreateLinkPlayerSprites
 
 	thumb_func_start CB1_UpdateLinkState
-CB1_UpdateLinkState: @ 0x0808653C
+CB1_UpdateLinkState:
 	push {r4, lr}
 	ldr r0, _08086580
 	ldrb r0, [r0]
@@ -4872,10 +4872,10 @@ _08086578:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086580: .4byte 0x0300319C
-_08086584: .4byte 0x03005B14
-_08086588: .4byte 0x030030C0
-_0808658C: .4byte 0x03000E14
+_08086580: .4byte gWirelessCommType
+_08086584: .4byte sRuntimeWork17
+_08086588: .4byte sSpriteWork7
+_0808658C: .4byte sOverworldWork3
 	thumb_func_end CB1_UpdateLinkState
 
 	thumb_func_start ResetAllMultiplayerState
@@ -4891,18 +4891,18 @@ _080865A0: .4byte KeyInterCB_SelfIdle
 	thumb_func_end ResetAllMultiplayerState
 
 	thumb_func_start ClearAllPlayerKeys
-ClearAllPlayerKeys: @ 0x080865A4
+ClearAllPlayerKeys:
 	push {lr}
 	ldr r0, _080865B0
 	bl ResetPlayerHeldKeys
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080865B0: .4byte 0x030030C0
+_080865B0: .4byte sSpriteWork7
 	thumb_func_end ClearAllPlayerKeys
 
 	thumb_func_start SetKeyInterceptCallback
-SetKeyInterceptCallback: @ 0x080865B4
+SetKeyInterceptCallback:
 	ldr r2, _080865C0
 	movs r1, #0
 	strb r1, [r2]
@@ -4910,12 +4910,12 @@ SetKeyInterceptCallback: @ 0x080865B4
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080865C0: .4byte 0x03000E19
-_080865C4: .4byte 0x03000E14
+_080865C0: .4byte sOverworldWork5
+_080865C4: .4byte sOverworldWork3
 	thumb_func_end SetKeyInterceptCallback
 
 	thumb_func_start CheckRfuKeepAliveTimer
-CheckRfuKeepAliveTimer: @ 0x080865C8
+CheckRfuKeepAliveTimer:
 	push {lr}
 	ldr r0, _080865EC
 	ldrb r0, [r0]
@@ -4934,12 +4934,12 @@ _080865E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080865EC: .4byte 0x0300319C
-_080865F0: .4byte 0x03000E19
+_080865EC: .4byte gWirelessCommType
+_080865F0: .4byte sOverworldWork5
 	thumb_func_end CheckRfuKeepAliveTimer
 
 	thumb_func_start ResetAllTradingStates
-ResetAllTradingStates: @ 0x080865F4
+ResetAllTradingStates:
 	push {lr}
 	ldr r1, _08086608
 	movs r2, #0x80
@@ -4952,11 +4952,11 @@ _080865FC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086608: .4byte 0x03000E10
+_08086608: .4byte sOverworldWork2
 	thumb_func_end ResetAllTradingStates
 
 	thumb_func_start AreAllPlayersInTradingState
-AreAllPlayersInTradingState: @ 0x0808660C
+AreAllPlayersInTradingState:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -4974,8 +4974,8 @@ _0808661E:
 	movs r0, #0
 	b _0808663C
 	.align 2, 0
-_0808662C: .4byte 0x03005B18
-_08086630: .4byte 0x03000E10
+_0808662C: .4byte sRuntimeWork18
+_08086630: .4byte sOverworldWork2
 _08086634:
 	adds r1, #1
 	cmp r1, r2
@@ -5008,8 +5008,8 @@ _08086656:
 	movs r0, #1
 	b _08086674
 	.align 2, 0
-_08086664: .4byte 0x03005B18
-_08086668: .4byte 0x03000E10
+_08086664: .4byte sRuntimeWork18
+_08086668: .4byte sOverworldWork2
 _0808666C:
 	adds r1, #1
 	cmp r1, r2
@@ -5024,7 +5024,7 @@ _08086674:
 	thumb_func_end IsAnyPlayerInTradingState
 
 	thumb_func_start HandleLinkPlayerKeyInput
-HandleLinkPlayerKeyInput: @ 0x0808667C
+HandleLinkPlayerKeyInput:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5063,7 +5063,7 @@ _080866BC:
 	bl InitMenuBasedScript
 	b _0808688A
 	.align 2, 0
-_080866CC: .4byte 0x03000E10
+_080866CC: .4byte sOverworldWork2
 _080866D0: .4byte KeyInterCB_DeferToEventScript
 _080866D4:
 	movs r0, #0x83
@@ -5126,7 +5126,7 @@ _08086710: .4byte .LHandleLinkPlayerKeyInput_JumpTable
 	bl InitLinkRoomStartMenuScript
 	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
-_08086764: .4byte 0x03000E10
+_08086764: .4byte sOverworldWork2
 _08086768: .4byte KeyInterCB_DeferToEventScript
 .LHandleLinkPlayerKeyInput_Case0:
 	adds r0, r6, #0
@@ -5145,7 +5145,7 @@ _08086768: .4byte KeyInterCB_DeferToEventScript
 	bl CreateConfirmLeaveTradeRoomPrompt
 	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
-_08086790: .4byte 0x03000E10
+_08086790: .4byte sOverworldWork2
 _08086794: .4byte KeyInterCB_DeferToEventScript
 .LHandleLinkPlayerKeyInput_Case7:
 	adds r0, r6, #0
@@ -5166,7 +5166,7 @@ _08086794: .4byte KeyInterCB_DeferToEventScript
 	bl RunInteractLocalPlayerScript
 	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
-_080867C0: .4byte 0x03000E10
+_080867C0: .4byte sOverworldWork2
 _080867C4: .4byte KeyInterCB_DeferToEventScript
 .LHandleLinkPlayerKeyInput_Case9:
 	adds r0, r6, #0
@@ -5185,7 +5185,7 @@ _080867C4: .4byte KeyInterCB_DeferToEventScript
 	bl InitLinkPlayerQueueScript
 	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
-_080867EC: .4byte 0x03000E10
+_080867EC: .4byte sOverworldWork2
 _080867F0: .4byte KeyInterCB_DeferToRecvQueue
 .LHandleLinkPlayerKeyInput_Case10:
 	adds r0, r6, #0
@@ -5212,7 +5212,7 @@ _080867F0: .4byte KeyInterCB_DeferToRecvQueue
 	beq _0808684C
 	b _0808688A
 	.align 2, 0
-_08086828: .4byte 0x03000E10
+_08086828: .4byte sOverworldWork2
 _0808682C: .4byte KeyInterCB_DeferToSendQueue
 _08086830:
 	mov r1, r8
@@ -5228,7 +5228,7 @@ _0808683C:
 	strb r1, [r0]
 	b _0808688A
 	.align 2, 0
-_08086848: .4byte 0x03000E10
+_08086848: .4byte sOverworldWork2
 _0808684C:
 	ldr r0, _08086858
 	adds r0, r7, r0
@@ -5236,7 +5236,7 @@ _0808684C:
 	strb r1, [r0]
 	b _0808688A
 	.align 2, 0
-_08086858: .4byte 0x03000E10
+_08086858: .4byte sOverworldWork2
 _0808685C:
 	ldr r0, _08086874
 	adds r0, r7, r0
@@ -5249,7 +5249,7 @@ _0808685C:
 	bl SetKeyInterceptCallback
 	b _0808688A
 	.align 2, 0
-_08086874: .4byte 0x03000E10
+_08086874: .4byte sOverworldWork2
 _08086878: .4byte KeyInterCB_SelfIdle
 _0808687C:
 	ldr r0, _08086898
@@ -5267,11 +5267,11 @@ _0808688A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086898: .4byte 0x03000E10
+_08086898: .4byte sOverworldWork2
 	thumb_func_end HandleLinkPlayerKeyInput
 
 	thumb_func_start UpdateAllLinkPlayers
-UpdateAllLinkPlayers: @ 0x0808689C
+UpdateAllLinkPlayers:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5321,7 +5321,7 @@ _080868E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086900: .4byte 0x03000E10
+_08086900: .4byte sOverworldWork2
 	thumb_func_end UpdateAllLinkPlayers
 
 	thumb_func_start UpdateHeldKeyCode
@@ -5339,7 +5339,7 @@ UpdateHeldKeyCode:
 	b _0808692A
 	.align 2, 0
 _0808691C: .4byte 0xFFEF0000
-_08086920: .4byte 0x03005B08
+_08086920: .4byte sRuntimeWork16
 _08086924:
 	ldr r1, _08086968
 	movs r0, #0x11
@@ -5375,8 +5375,8 @@ _08086960:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086968: .4byte 0x03005B08
-_0808696C: .4byte 0x0300319C
+_08086968: .4byte sRuntimeWork16
+_0808696C: .4byte gWirelessCommType
 	thumb_func_end UpdateHeldKeyCode
 
 	thumb_func_start KeyInterCB_ReadButtons
@@ -5436,7 +5436,7 @@ _080869C8:
 	thumb_func_end KeyInterCB_ReadButtons
 
 	thumb_func_start GetDirectionForDpadKey
-GetDirectionForDpadKey: @ 0x080869CC
+GetDirectionForDpadKey:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -5472,7 +5472,7 @@ _080869FC:
 	thumb_func_end GetDirectionForDpadKey
 
 	thumb_func_start ResetPlayerHeldKeys
-ResetPlayerHeldKeys: @ 0x08086A00
+ResetPlayerHeldKeys:
 	push {lr}
 	movs r2, #0x11
 	adds r1, r0, #6
@@ -5487,7 +5487,7 @@ _08086A06:
 	thumb_func_end ResetPlayerHeldKeys
 
 	thumb_func_start KeyInterCB_SelfIdle
-KeyInterCB_SelfIdle: @ 0x08086A14
+KeyInterCB_SelfIdle:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptContext2_IsEnabled
@@ -5521,7 +5521,7 @@ _08086A4A:
 	thumb_func_end KeyInterCB_SelfIdle
 
 	thumb_func_start KeyInterCB_Idle
-KeyInterCB_Idle: @ 0x08086A50
+KeyInterCB_Idle:
 	push {lr}
 	bl CheckRfuKeepAliveTimer
 	movs r0, #0x11
@@ -5530,7 +5530,7 @@ KeyInterCB_Idle: @ 0x08086A50
 	thumb_func_end KeyInterCB_Idle
 
 	thumb_func_start KeyInterCB_DeferToEventScript
-KeyInterCB_DeferToEventScript: @ 0x08086A5C
+KeyInterCB_DeferToEventScript:
 	push {r4, lr}
 	bl ScriptContext2_IsEnabled
 	lsls r0, r0, #0x18
@@ -5551,7 +5551,7 @@ _08086A7C: .4byte KeyInterCB_Idle
 	thumb_func_end KeyInterCB_DeferToEventScript
 
 	thumb_func_start KeyInterCB_DeferToRecvQueue
-KeyInterCB_DeferToRecvQueue: @ 0x08086A80
+KeyInterCB_DeferToRecvQueue:
 	push {r4, lr}
 	bl GetLinkRecvQueueLength
 	movs r4, #0x11
@@ -5571,7 +5571,7 @@ _08086AA0: .4byte KeyInterCB_Idle
 	thumb_func_end KeyInterCB_DeferToRecvQueue
 
 	thumb_func_start KeyInterCB_DeferToSendQueue
-KeyInterCB_DeferToSendQueue: @ 0x08086AA4
+KeyInterCB_DeferToSendQueue:
 	push {r4, lr}
 	bl GetLinkSendQueueLength
 	movs r4, #0x11
@@ -5591,7 +5591,7 @@ _08086AC4: .4byte KeyInterCB_Idle
 	thumb_func_end KeyInterCB_DeferToSendQueue
 
 	thumb_func_start KeyInterCB_DoNothingAndKeepAlive
-KeyInterCB_DoNothingAndKeepAlive: @ 0x08086AC8
+KeyInterCB_DoNothingAndKeepAlive:
 	push {lr}
 	bl CheckRfuKeepAliveTimer
 	movs r0, #0x11
@@ -5600,7 +5600,7 @@ KeyInterCB_DoNothingAndKeepAlive: @ 0x08086AC8
 	thumb_func_end KeyInterCB_DoNothingAndKeepAlive
 
 	thumb_func_start KeyInterCB_Ready
-KeyInterCB_Ready: @ 0x08086AD4
+KeyInterCB_Ready:
 	push {lr}
 	ldr r1, _08086AF8
 	adds r0, r0, r1
@@ -5618,7 +5618,7 @@ KeyInterCB_Ready: @ 0x08086AD4
 	movs r0, #0x1d
 	b _08086B0A
 	.align 2, 0
-_08086AF8: .4byte 0x03000E10
+_08086AF8: .4byte sOverworldWork2
 _08086AFC: .4byte gMain
 _08086B00: .4byte KeyInterCB_DoNothingAndKeepAlive
 _08086B04:
@@ -5632,7 +5632,7 @@ _08086B0A:
 	thumb_func_end KeyInterCB_Ready
 
 	thumb_func_start KeyInterCB_SetReady
-KeyInterCB_SetReady: @ 0x08086B10
+KeyInterCB_SetReady:
 	push {lr}
 	ldr r0, _08086B20
 	bl SetKeyInterceptCallback
@@ -5644,13 +5644,13 @@ _08086B20: .4byte KeyInterCB_Ready
 	thumb_func_end KeyInterCB_SetReady
 
 	thumb_func_start KeyInterCB_SendNothing_2
-KeyInterCB_SendNothing_2: @ 0x08086B24
+KeyInterCB_SendNothing_2:
 	movs r0, #0x11
 	bx lr
 	thumb_func_end KeyInterCB_SendNothing_2
 
 	thumb_func_start KeyInterCB_WaitForPlayersToExit
-KeyInterCB_WaitForPlayersToExit: @ 0x08086B28
+KeyInterCB_WaitForPlayersToExit:
 	push {lr}
 	ldr r1, _08086B54
 	adds r0, r0, r1
@@ -5672,13 +5672,13 @@ _08086B4E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08086B54: .4byte 0x03000E10
+_08086B54: .4byte sOverworldWork2
 _08086B58: .4byte CableClub_EventScript_InitWirelessLink
 _08086B5C: .4byte KeyInterCB_SendNothing_2
 	thumb_func_end KeyInterCB_WaitForPlayersToExit
 
 	thumb_func_start KeyInterCB_SendExitRoomKey
-KeyInterCB_SendExitRoomKey: @ 0x08086B60
+KeyInterCB_SendExitRoomKey:
 	push {lr}
 	ldr r0, _08086B70
 	bl SetKeyInterceptCallback
@@ -5690,13 +5690,13 @@ _08086B70: .4byte KeyInterCB_WaitForPlayersToExit
 	thumb_func_end KeyInterCB_SendExitRoomKey
 
 	thumb_func_start KeyInterCB_SendNothing
-KeyInterCB_SendNothing: @ 0x08086B74
+KeyInterCB_SendNothing:
 	movs r0, #0x11
 	bx lr
 	thumb_func_end KeyInterCB_SendNothing
 
 	thumb_func_start GetCableClubPartnersReady
-GetCableClubPartnersReady: @ 0x08086B78
+GetCableClubPartnersReady:
 	push {lr}
 	movs r0, #0x83
 	bl IsAnyPlayerInTradingState
@@ -5731,10 +5731,10 @@ _08086BB4:
 	movs r0, #2
 	b _08086BDC
 	.align 2, 0
-_08086BB8: .4byte 0x03000E14
+_08086BB8: .4byte sOverworldWork3
 _08086BBC: .4byte KeyInterCB_Ready
-_08086BC0: .4byte 0x03000E10
-_08086BC4: .4byte 0x03005B14
+_08086BC0: .4byte sOverworldWork2
+_08086BC4: .4byte sRuntimeWork17
 _08086BC8: .4byte KeyInterCB_DoNothingAndKeepAlive
 _08086BCC:
 	movs r0, #0x82
@@ -5752,7 +5752,7 @@ _08086BDC:
 	thumb_func_end GetCableClubPartnersReady
 
 	thumb_func_start IsAnyPlayerExitingCableClub
-IsAnyPlayerExitingCableClub: @ 0x08086BE0
+IsAnyPlayerExitingCableClub:
 	push {lr}
 	movs r0, #0x83
 	bl IsAnyPlayerInTradingState
@@ -5761,7 +5761,7 @@ IsAnyPlayerExitingCableClub: @ 0x08086BE0
 	thumb_func_end IsAnyPlayerExitingCableClub
 
 	thumb_func_start SetInCableClubSeat
-SetInCableClubSeat: @ 0x08086BEC
+SetInCableClubSeat:
 	push {lr}
 	ldr r0, _08086BFC
 	bl SetKeyInterceptCallback
@@ -5773,7 +5773,7 @@ _08086BFC: .4byte KeyInterCB_SetReady
 	thumb_func_end SetInCableClubSeat
 
 	thumb_func_start SetLinkWaitingForScript
-SetLinkWaitingForScript: @ 0x08086C00
+SetLinkWaitingForScript:
 	push {lr}
 	ldr r0, _08086C10
 	bl SetKeyInterceptCallback
@@ -5785,7 +5785,7 @@ _08086C10: .4byte KeyInterCB_DeferToEventScript
 	thumb_func_end SetLinkWaitingForScript
 
 	thumb_func_start QueueExitLinkRoomKey
-QueueExitLinkRoomKey: @ 0x08086C14
+QueueExitLinkRoomKey:
 	push {lr}
 	ldr r0, _08086C24
 	bl SetKeyInterceptCallback
@@ -5797,7 +5797,7 @@ _08086C24: .4byte KeyInterCB_SendExitRoomKey
 	thumb_func_end QueueExitLinkRoomKey
 
 	thumb_func_start SetStartedCableClubActivity
-SetStartedCableClubActivity: @ 0x08086C28
+SetStartedCableClubActivity:
 	push {lr}
 	ldr r0, _08086C38
 	bl SetKeyInterceptCallback
@@ -5809,7 +5809,7 @@ _08086C38: .4byte KeyInterCB_SendNothing
 	thumb_func_end SetStartedCableClubActivity
 
 	thumb_func_start LoadTradeRoomPlayer
-LoadTradeRoomPlayer: @ 0x08086C3C
+LoadTradeRoomPlayer:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5861,7 +5861,7 @@ _08086CA0: .4byte gLinkPlayerObjectEvents
 	thumb_func_end LoadTradeRoomPlayer
 
 	thumb_func_start IsCableClubPlayerUnfrozen
-IsCableClubPlayerUnfrozen: @ 0x08086CA4
+IsCableClubPlayerUnfrozen:
 	push {lr}
 	ldrb r0, [r0, #2]
 	cmp r0, #2
@@ -5880,7 +5880,7 @@ _08086CB6:
 	thumb_func_end IsCableClubPlayerUnfrozen
 
 	thumb_func_start CanCableClubPlayerPressStart
-CanCableClubPlayerPressStart: @ 0x08086CBC
+CanCableClubPlayerPressStart:
 	push {lr}
 	ldrb r0, [r0, #2]
 	cmp r0, #2
@@ -5899,7 +5899,7 @@ _08086CCE:
 	thumb_func_end CanCableClubPlayerPressStart
 
 	thumb_func_start TryGetTileEventScript
-TryGetTileEventScript: @ 0x08086CD4
+TryGetTileEventScript:
 	push {lr}
 	adds r1, r0, #0
 	ldrb r0, [r1, #2]
@@ -5916,7 +5916,7 @@ _08086CE8:
 	thumb_func_end TryGetTileEventScript
 
 	thumb_func_start PlayerIsAtSouthExit
-PlayerIsAtSouthExit: @ 0x08086CEC
+PlayerIsAtSouthExit:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #2]
@@ -5944,7 +5944,7 @@ _08086D12:
 	thumb_func_end PlayerIsAtSouthExit
 
 	thumb_func_start TryInteractWithPlayer
-TryInteractWithPlayer: @ 0x08086D18
+TryInteractWithPlayer:
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6017,7 +6017,7 @@ _08086D9C: .4byte gDirectionToVectors
 _08086DA0: .4byte 0xFFFF0000
 _08086DA4: .4byte 0x0000FFFF
 _08086DA8: .4byte 0xFFFFFF00
-_08086DAC: .4byte 0x03000E10
+_08086DAC: .4byte sOverworldWork2
 _08086DB0: .4byte CableClub_EventScript_AttendantMessages
 _08086DB4:
 	adds r0, r2, #0
@@ -6047,7 +6047,7 @@ _08086DDA:
 	thumb_func_end TryInteractWithPlayer
 
 	thumb_func_start GetDirectionForEventScript
-GetDirectionForEventScript: @ 0x08086DE4
+GetDirectionForEventScript:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _08086E30
@@ -6115,7 +6115,7 @@ _08086E6E:
 	thumb_func_end GetDirectionForEventScript
 
 	thumb_func_start InitLinkPlayerQueueScript
-InitLinkPlayerQueueScript: @ 0x08086E74
+InitLinkPlayerQueueScript:
 	push {lr}
 	bl ScriptContext2_Enable
 	pop {r0}
@@ -6124,7 +6124,7 @@ InitLinkPlayerQueueScript: @ 0x08086E74
 	thumb_func_end InitLinkPlayerQueueScript
 
 	thumb_func_start InitLinkRoomStartMenuScript
-InitLinkRoomStartMenuScript: @ 0x08086E80
+InitLinkRoomStartMenuScript:
 	push {lr}
 	movs r0, #6
 	bl PlaySE
@@ -6135,7 +6135,7 @@ InitLinkRoomStartMenuScript: @ 0x08086E80
 	thumb_func_end InitLinkRoomStartMenuScript
 
 	thumb_func_start InitMenuBasedScript
-InitMenuBasedScript: @ 0x08086E94
+InitMenuBasedScript:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #5
@@ -6150,7 +6150,7 @@ InitMenuBasedScript: @ 0x08086E94
 	thumb_func_end InitMenuBasedScript
 
 	thumb_func_start CreateConfirmLeaveTradeRoomPrompt
-CreateConfirmLeaveTradeRoomPrompt: @ 0x08086EB0
+CreateConfirmLeaveTradeRoomPrompt:
 	push {lr}
 	movs r0, #6
 	bl PlaySE
@@ -6164,7 +6164,7 @@ _08086EC8: .4byte CableClub_EventScript_TerminateLinkPrompt
 	thumb_func_end CreateConfirmLeaveTradeRoomPrompt
 
 	thumb_func_start RunInteractLocalPlayerScript
-RunInteractLocalPlayerScript: @ 0x08086ECC
+RunInteractLocalPlayerScript:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #5
@@ -6179,7 +6179,7 @@ RunInteractLocalPlayerScript: @ 0x08086ECC
 	thumb_func_end RunInteractLocalPlayerScript
 
 	thumb_func_start RunTerminateLinkScript
-RunTerminateLinkScript: @ 0x08086EE8
+RunTerminateLinkScript:
 	push {lr}
 	ldr r0, _08086EF8
 	bl ScriptContext1_SetupScript
@@ -6191,7 +6191,7 @@ _08086EF8: .4byte CableClub_EventScript_TerminateLink
 	thumb_func_end RunTerminateLinkScript
 
 	thumb_func_start Overworld_IsRecvQueueAtMax
-Overworld_IsRecvQueueAtMax: @ 0x08086EFC
+Overworld_IsRecvQueueAtMax:
 	push {lr}
 	bl IsUpdateLinkStateCBActive
 	cmp r0, #0
@@ -6206,7 +6206,7 @@ _08086F0A:
 	movs r0, #1
 	b _08086F20
 	.align 2, 0
-_08086F18: .4byte 0x03000E18
+_08086F18: .4byte sOverworldWork4
 _08086F1C:
 	ldr r1, _08086F28
 	movs r0, #0
@@ -6217,12 +6217,12 @@ _08086F24:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08086F28: .4byte 0x03000E18
+_08086F28: .4byte sOverworldWork4
 	thumb_func_end Overworld_IsRecvQueueAtMax
 
 	thumb_func_start Overworld_RecvKeysFromLinkIsRunning
 	.globl Overworld_RecvKeysFromLinkIsRunning
-Overworld_RecvKeysFromLinkIsRunning: @ 0x08086F2C
+Overworld_RecvKeysFromLinkIsRunning:
 	push {lr}
 	bl GetLinkRecvQueueLength
 	cmp r0, #1
@@ -6262,10 +6262,10 @@ _08086F78:
 	movs r0, #1
 	b _08086F92
 	.align 2, 0
-_08086F7C: .4byte 0x03000E14
+_08086F7C: .4byte sOverworldWork3
 _08086F80: .4byte KeyInterCB_DeferToRecvQueue
 _08086F84: .4byte KeyInterCB_DeferToEventScript
-_08086F88: .4byte 0x03000E18
+_08086F88: .4byte sOverworldWork4
 _08086F8C: .4byte gPaletteFade
 _08086F90:
 	movs r0, #0
@@ -6277,7 +6277,7 @@ _08086F92:
 
 	thumb_func_start Overworld_SendKeysToLinkIsRunning
 	.globl Overworld_SendKeysToLinkIsRunning
-Overworld_SendKeysToLinkIsRunning: @ 0x08086F98
+Overworld_SendKeysToLinkIsRunning:
 	push {lr}
 	bl GetLinkSendQueueLength
 	cmp r0, #1
@@ -6297,7 +6297,7 @@ _08086FBC:
 	movs r0, #0
 	b _08086FCA
 	.align 2, 0
-_08086FC0: .4byte 0x03000E14
+_08086FC0: .4byte sOverworldWork3
 _08086FC4: .4byte KeyInterCB_DeferToSendQueue
 _08086FC8:
 	movs r0, #1
@@ -6308,7 +6308,7 @@ _08086FCA:
 	thumb_func_end Overworld_SendKeysToLinkIsRunning
 
 	thumb_func_start IsSendingKeysOverCable
-IsSendingKeysOverCable: @ 0x08086FD0
+IsSendingKeysOverCable:
 	push {lr}
 	ldr r0, _08086FE8
 	ldrb r0, [r0]
@@ -6320,7 +6320,7 @@ IsSendingKeysOverCable: @ 0x08086FD0
 	movs r0, #1
 	b _08086FEE
 	.align 2, 0
-_08086FE8: .4byte 0x0300319C
+_08086FE8: .4byte gWirelessCommType
 _08086FEC:
 	movs r0, #0
 _08086FEE:
@@ -6330,7 +6330,7 @@ _08086FEE:
 	thumb_func_end IsSendingKeysOverCable
 
 	thumb_func_start GetLinkSendQueueLength
-GetLinkSendQueueLength: @ 0x08086FF4
+GetLinkSendQueueLength:
 	push {lr}
 	ldr r0, _08087008
 	ldrb r0, [r0]
@@ -6342,7 +6342,7 @@ GetLinkSendQueueLength: @ 0x08086FF4
 	ldrb r0, [r0]
 	b _0808701C
 	.align 2, 0
-_08087008: .4byte 0x0300319C
+_08087008: .4byte gWirelessCommType
 _0808700C: .4byte sLinkWork44
 _08087010: .4byte 0x339
 _08087014:
@@ -6354,7 +6354,7 @@ _0808701C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08087020: .4byte 0x030050A0
+_08087020: .4byte sRfuLinkWork8
 _08087024: .4byte 0x000008D2
 	thumb_func_end GetLinkSendQueueLength
 
@@ -6576,7 +6576,7 @@ _080871B8: .4byte gSprites
 	thumb_func_end DestroyLinkPlayerObject
 
 	thumb_func_start GetSpriteForLinkedPlayer
-GetSpriteForLinkedPlayer: @ 0x080871BC
+GetSpriteForLinkedPlayer:
 	lsls r0, r0, #0x18
 	ldr r1, _080871D4
 	lsrs r0, r0, #0x16
@@ -6595,7 +6595,7 @@ _080871D8: .4byte gObjectEvents
 	thumb_func_end GetSpriteForLinkedPlayer
 
 	thumb_func_start GetLinkPlayerCoords
-GetLinkPlayerCoords: @ 0x080871DC
+GetLinkPlayerCoords:
 	lsls r0, r0, #0x18
 	ldr r3, _080871FC
 	lsrs r0, r0, #0x16
@@ -6734,7 +6734,7 @@ _080872C8:
 	thumb_func_end GetLinkPlayerIdAt
 
 	thumb_func_start SetPlayerFacingDirection
-SetPlayerFacingDirection: @ 0x080872D0
+SetPlayerFacingDirection:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -6789,7 +6789,7 @@ _08087338: .4byte sLinkPlayerMovementModes
 	thumb_func_end SetPlayerFacingDirection
 
 	thumb_func_start MovementEventModeCB_Normal
-MovementEventModeCB_Normal: @ 0x0808733C
+MovementEventModeCB_Normal:
 	push {r4, lr}
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -6808,7 +6808,7 @@ _08087358: .4byte sLinkPlayerFacingHandlers
 	thumb_func_end MovementEventModeCB_Normal
 
 	thumb_func_start MovementEventModeCB_Ignored
-MovementEventModeCB_Ignored: @ 0x0808735C
+MovementEventModeCB_Ignored:
 	movs r0, #1
 	bx lr
 	thumb_func_end MovementEventModeCB_Ignored
@@ -6892,7 +6892,7 @@ _080873E4:
 	thumb_func_end FacingHandler_DpadMovement
 
 	thumb_func_start FacingHandler_ForcedFacingChange
-FacingHandler_ForcedFacingChange: @ 0x080873EC
+FacingHandler_ForcedFacingChange:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r2, #0x18
@@ -6915,7 +6915,7 @@ MovementStatusHandler_EnterFreeMode:
 	thumb_func_end MovementStatusHandler_EnterFreeMode
 
 	thumb_func_start MovementStatusHandler_TryAdvanceScript
-MovementStatusHandler_TryAdvanceScript: @ 0x0808740C
+MovementStatusHandler_TryAdvanceScript:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -6994,7 +6994,7 @@ _0808749E:
 	thumb_func_end FlipVerticalAndClearForced
 
 	thumb_func_start LinkPlayerDetectCollision
-LinkPlayerDetectCollision: @ 0x080874A4
+LinkPlayerDetectCollision:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7165,7 +7165,7 @@ _080875EC: .4byte gSprites
 	thumb_func_end CreateLinkPlayerSprite
 
 	thumb_func_start SpriteCB_LinkPlayer
-SpriteCB_LinkPlayer: @ 0x080875F0
+SpriteCB_LinkPlayer:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0x2e

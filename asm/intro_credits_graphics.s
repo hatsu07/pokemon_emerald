@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start load_intro_part2_graphics
-load_intro_part2_graphics: @ 0x0817AF24
+load_intro_part2_graphics:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -93,11 +93,11 @@ _0817AFFC: .4byte gIntroPart2MountainsPalette
 _0817B000: .4byte gIntroCreditsMountainsSpriteSheet
 _0817B004: .4byte gIntroPart2MountainsObjPalette
 _0817B008: .4byte gIntroCredits_MovingSceneryState
-_0817B00C: .4byte 0x030030BC
+_0817B00C: .4byte gReservedSpritePaletteCount
 	thumb_func_end load_intro_part2_graphics
 
 	thumb_func_start SetIntroPart2BgCnt
-SetIntroPart2BgCnt: @ 0x0817B010
+SetIntroPart2BgCnt:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -150,7 +150,7 @@ _0817B084: .4byte 0x00000F05
 	thumb_func_end SetIntroPart2BgCnt
 
 	thumb_func_start LoadCreditsSceneGraphics
-LoadCreditsSceneGraphics: @ 0x0817B088
+LoadCreditsSceneGraphics:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -326,12 +326,12 @@ _0817B250: .4byte VRAM + 0x3000
 _0817B254: .4byte gIntroCreditsCityBgPalette
 _0817B258: .4byte gIntroCreditsCitySpriteSheet
 _0817B25C: .4byte gIntroCreditsCityObjPalette
-_0817B260: .4byte 0x030030BC
+_0817B260: .4byte gReservedSpritePaletteCount
 _0817B264: .4byte gIntroCredits_MovingSceneryState
 	thumb_func_end LoadCreditsSceneGraphics
 
 	thumb_func_start SetCreditsSceneBgCnt
-SetCreditsSceneBgCnt: @ 0x0817B268
+SetCreditsSceneBgCnt:
 	push {lr}
 	ldr r1, _0817B290
 	movs r0, #0xe
@@ -355,7 +355,7 @@ _0817B298: .4byte 0x00000F05
 	thumb_func_end SetCreditsSceneBgCnt
 
 	thumb_func_start CreateBicycleAnimationTask
-CreateBicycleAnimationTask: @ 0x0817B29C
+CreateBicycleAnimationTask:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -414,11 +414,11 @@ CreateBicycleAnimationTask: @ 0x0817B29C
 	bx r1
 	.align 2, 0
 _0817B310: .4byte Task_BicycleBgAnimation
-_0817B314: .4byte 0x03005B60
+_0817B314: .4byte gTasks
 	thumb_func_end CreateBicycleAnimationTask
 
 	thumb_func_start Task_BicycleBgAnimation
-Task_BicycleBgAnimation: @ 0x0817B318
+Task_BicycleBgAnimation:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -486,7 +486,7 @@ _0817B360:
 	bl SetGpuReg
 	b _0817B3BA
 	.align 2, 0
-_0817B3A4: .4byte 0x03005B60
+_0817B3A4: .4byte gTasks
 _0817B3A8: .4byte gIntroCredits_MovingSceneryVBase
 _0817B3AC: .4byte gIntroCredits_MovingSceneryVOffset
 _0817B3B0:
@@ -527,11 +527,11 @@ _0817B3F2:
 	bx r0
 	.align 2, 0
 _0817B3F8: .4byte gIntroCredits_MovingSceneryVBase
-_0817B3FC: .4byte 0x03005B60
+_0817B3FC: .4byte gTasks
 	thumb_func_end Task_BicycleBgAnimation
 
 	thumb_func_start CycleSceneryPalette
-CycleSceneryPalette: @ 0x0817B400
+CycleSceneryPalette:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -649,7 +649,7 @@ _0817B4E8: .4byte 0x00003D27
 	thumb_func_end CycleSceneryPalette
 
 	thumb_func_start SpriteCB_MovingScenery
-SpriteCB_MovingScenery: @ 0x0817B4EC
+SpriteCB_MovingScenery:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _0817B508
@@ -708,7 +708,7 @@ _0817B554: .4byte gIntroCredits_MovingSceneryVBase
 	thumb_func_end SpriteCB_MovingScenery
 
 	thumb_func_start CreateMovingScenerySprites
-CreateMovingScenerySprites: @ 0x0817B558
+CreateMovingScenerySprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -814,7 +814,7 @@ _0817B628: .4byte gSprites_Anims
 	thumb_func_end CreateMovingScenerySprites
 
 	thumb_func_start CreateIntroCreditsCloudSprites
-CreateIntroCreditsCloudSprites: @ 0x0817B62C
+CreateIntroCreditsCloudSprites:
 	push {lr}
 	ldr r1, _0817B640
 	ldr r2, _0817B644
@@ -829,7 +829,7 @@ _0817B644: .4byte gIntroCreditsCloudsSpriteAnimTable
 	thumb_func_end CreateIntroCreditsCloudSprites
 
 	thumb_func_start CreateTreeSprites
-CreateTreeSprites: @ 0x0817B648
+CreateTreeSprites:
 	push {lr}
 	ldr r1, _0817B65C
 	ldr r2, _0817B660
@@ -844,7 +844,7 @@ _0817B660: .4byte gIntroCreditsMountainsSpriteAnimTable
 	thumb_func_end CreateTreeSprites
 
 	thumb_func_start CreateHouseSprites
-CreateHouseSprites: @ 0x0817B664
+CreateHouseSprites:
 	push {lr}
 	ldr r1, _0817B678
 	ldr r2, _0817B67C
@@ -859,13 +859,13 @@ _0817B67C: .4byte gIntroCreditsCitySpriteAnimTable
 	thumb_func_end CreateHouseSprites
 
 	thumb_func_start nullsub_65
-nullsub_65: @ 0x0817B680
+nullsub_65:
 	bx lr
 	.align 2, 0
 	thumb_func_end nullsub_65
 
 	thumb_func_start SpriteCB_Bicycle
-SpriteCB_Bicycle: @ 0x0817B684
+SpriteCB_Bicycle:
 	push {r4, lr}
 	ldr r4, _0817B6F0
 	movs r1, #0x2e
@@ -924,7 +924,7 @@ _0817B6F0: .4byte gSprites
 	thumb_func_end SpriteCB_Bicycle
 
 	thumb_func_start intro_create_brendan_sprite
-intro_create_brendan_sprite: @ 0x0817B6F4
+intro_create_brendan_sprite:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -967,7 +967,7 @@ _0817B748: .4byte gSprites
 	thumb_func_end intro_create_brendan_sprite
 
 	thumb_func_start intro_create_may_sprite
-intro_create_may_sprite: @ 0x0817B74C
+intro_create_may_sprite:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1010,13 +1010,13 @@ _0817B7A0: .4byte gSprites
 	thumb_func_end intro_create_may_sprite
 
 	thumb_func_start nullsub_66
-nullsub_66: @ 0x0817B7A4
+nullsub_66:
 	bx lr
 	.align 2, 0
 	thumb_func_end nullsub_66
 
 	thumb_func_start SpriteCB_FlygonRightHalf
-SpriteCB_FlygonRightHalf: @ 0x0817B7A8
+SpriteCB_FlygonRightHalf:
 	push {r4, lr}
 	ldr r4, _0817B804
 	movs r1, #0x2e
@@ -1068,7 +1068,7 @@ _0817B804: .4byte gSprites
 	thumb_func_end SpriteCB_FlygonRightHalf
 
 	thumb_func_start intro_create_flygon_sprite
-intro_create_flygon_sprite: @ 0x0817B808
+intro_create_flygon_sprite:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1127,7 +1127,7 @@ _0817B880: .4byte SpriteCB_FlygonRightHalf
 	thumb_func_end intro_create_flygon_sprite
 
 	thumb_func_start CreateIntroFlygonSprite
-CreateIntroFlygonSprite: @ 0x0817B884
+CreateIntroFlygonSprite:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}

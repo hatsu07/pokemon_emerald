@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start GetMewEventObjectId
-GetMewEventObjectId: @ 0x081D38D8
+GetMewEventObjectId:
 	push {lr}
 	sub sp, #4
 	ldr r0, _081D38F8
@@ -20,11 +20,11 @@ GetMewEventObjectId: @ 0x081D38D8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D38F8: .4byte 0x03005AEC
+_081D38F8: .4byte gSaveBlock1Ptr
 	thumb_func_end GetMewEventObjectId
 
 	thumb_func_start GetMewMoveDirection
-GetMewMoveDirection: @ 0x081D38FC
+GetMewMoveDirection:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -109,10 +109,10 @@ _081D3984:
 	b _081D39BE
 	.align 2, 0
 _081D39A0: .4byte gObjectEvents
-_081D39A4: .4byte 0x030012F0
+_081D39A4: .4byte sFarawayIslandWork1
 _081D39A8: .4byte gPlayerAvatar
-_081D39AC: .4byte 0x030012F2
-_081D39B0: .4byte 0x030012F4
+_081D39AC: .4byte sFarawayIslandWork2
+_081D39B0: .4byte sFarawayIslandWork3
 _081D39B4: .4byte 0x0000403A
 _081D39B8:
 	ldrb r0, [r5, #1]
@@ -223,7 +223,7 @@ _081D3A88:
 	movs r0, #4
 	b _081D3E96
 	.align 2, 0
-_081D3A8C: .4byte 0x030012F0
+_081D3A8C: .4byte sFarawayIslandWork1
 _081D3A90:
 	cmp r0, #0
 	bge _081D3AC6
@@ -283,7 +283,7 @@ _081D3AFC:
 	b _081D3E96
 	.align 2, 0
 _081D3B00: .4byte gPlayerAvatar
-_081D3B04: .4byte 0x030012F2
+_081D3B04: .4byte sFarawayIslandWork2
 _081D3B08:
 	movs r2, #0x10
 	ldrsh r0, [r5, r2]
@@ -376,7 +376,7 @@ _081D3BB8:
 	movs r0, #1
 	b _081D3E96
 	.align 2, 0
-_081D3BBC: .4byte 0x030012F2
+_081D3BBC: .4byte sFarawayIslandWork2
 _081D3BC0:
 	cmp r0, #0
 	bge _081D3BF6
@@ -435,7 +435,7 @@ _081D3C2A:
 	b _081D3E96
 	.align 2, 0
 _081D3C30: .4byte gPlayerAvatar
-_081D3C34: .4byte 0x030012F0
+_081D3C34: .4byte sFarawayIslandWork1
 _081D3C38:
 	ldrh r0, [r5, #0x10]
 	adds r0, #1
@@ -742,14 +742,14 @@ _081D3E96:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D3EA4: .4byte 0x030012F2
+_081D3EA4: .4byte sFarawayIslandWork2
 _081D3EA8: .4byte gObjectEvents
 _081D3EAC: .4byte gPlayerAvatar
-_081D3EB0: .4byte 0x030012F0
+_081D3EB0: .4byte sFarawayIslandWork1
 	thumb_func_end GetMewMoveDirection
 
 	thumb_func_start CanMewWalkToCoords
-CanMewWalkToCoords: @ 0x081D3EB4
+CanMewWalkToCoords:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsls r1, r1, #0x10
@@ -797,7 +797,7 @@ _081D3F08:
 	thumb_func_end CanMewWalkToCoords
 
 	thumb_func_start GetValidMewMoveDirection
-GetValidMewMoveDirection: @ 0x081D3F10
+GetValidMewMoveDirection:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -910,7 +910,7 @@ _081D3FE4:
 	b _081D4008
 	.align 2, 0
 _081D3FEC: .4byte gObjectEvents
-_081D3FF0: .4byte 0x030012F4
+_081D3FF0: .4byte sFarawayIslandWork3
 _081D3FF4:
 	ldr r4, _081D4010
 	ldr r0, _081D4014
@@ -926,12 +926,12 @@ _081D4008:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D4010: .4byte 0x030012F4
+_081D4010: .4byte sFarawayIslandWork3
 _081D4014: .4byte 0x0000403A
 	thumb_func_end GetValidMewMoveDirection
 
 	thumb_func_start UpdateFarawayIslandStepCounter
-UpdateFarawayIslandStepCounter: @ 0x081D4018
+UpdateFarawayIslandStepCounter:
 	push {r4, lr}
 	ldr r4, _081D4048
 	adds r0, r4, #0
@@ -956,7 +956,7 @@ UpdateFarawayIslandStepCounter: @ 0x081D4018
 	b _081D4060
 	.align 2, 0
 _081D4048: .4byte 0x0000403A
-_081D404C: .4byte 0x03005AEC
+_081D404C: .4byte gSaveBlock1Ptr
 _081D4050: .4byte 0x0000391A
 _081D4054: .4byte 0x0000270E
 _081D4058:
@@ -971,7 +971,7 @@ _081D4060:
 	thumb_func_end UpdateFarawayIslandStepCounter
 
 	thumb_func_start EventObjectIsFarawayIslandMew
-EventObjectIsFarawayIslandMew: @ 0x081D4068
+EventObjectIsFarawayIslandMew:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081D4084
@@ -986,7 +986,7 @@ EventObjectIsFarawayIslandMew: @ 0x081D4068
 	movs r0, #1
 	b _081D408E
 	.align 2, 0
-_081D4084: .4byte 0x03005AEC
+_081D4084: .4byte gSaveBlock1Ptr
 _081D4088: .4byte 0x0000391A
 _081D408C:
 	movs r0, #0
@@ -997,7 +997,7 @@ _081D408E:
 	thumb_func_end EventObjectIsFarawayIslandMew
 
 	thumb_func_start IsMewPlayingHideAndSeek
-IsMewPlayingHideAndSeek: @ 0x081D4094
+IsMewPlayingHideAndSeek:
 	push {lr}
 	ldr r0, _081D40C4
 	ldr r0, [r0]
@@ -1021,7 +1021,7 @@ IsMewPlayingHideAndSeek: @ 0x081D4094
 	movs r0, #1
 	b _081D40D2
 	.align 2, 0
-_081D40C4: .4byte 0x03005AEC
+_081D40C4: .4byte gSaveBlock1Ptr
 _081D40C8: .4byte 0x0000391A
 _081D40CC: .4byte 0x000002CE
 _081D40D0:
@@ -1033,7 +1033,7 @@ _081D40D2:
 	thumb_func_end IsMewPlayingHideAndSeek
 
 	thumb_func_start ShouldMewShakeGrass
-ShouldMewShakeGrass: @ 0x081D40D8
+ShouldMewShakeGrass:
 	push {r4, lr}
 	ldr r4, _081D4100
 	adds r0, r4, #0
@@ -1064,7 +1064,7 @@ _081D410A:
 	thumb_func_end ShouldMewShakeGrass
 
 	thumb_func_start SetMewAboveGrass
-SetMewAboveGrass: @ 0x081D4110
+SetMewAboveGrass:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	bl GetMewEventObjectId
@@ -1228,7 +1228,7 @@ _081D4268: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SetMewAboveGrass
 
 	thumb_func_start DestroyMewEmergingGrassSprite
-DestroyMewEmergingGrassSprite: @ 0x081D426C
+DestroyMewEmergingGrassSprite:
 	push {lr}
 	ldr r1, _081D428C
 	ldrb r0, [r1]
@@ -1250,7 +1250,7 @@ _081D4290: .4byte gSprites
 	thumb_func_end DestroyMewEmergingGrassSprite
 
 	thumb_func_start ShouldMewMoveNorth
-ShouldMewMoveNorth: @ 0x081D4294
+ShouldMewMoveNorth:
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -1277,8 +1277,8 @@ ShouldMewMoveNorth: @ 0x081D4294
 	movs r0, #1
 	b _081D42D2
 	.align 2, 0
-_081D42C8: .4byte 0x030012F2
-_081D42CC: .4byte 0x030012F4
+_081D42C8: .4byte sFarawayIslandWork2
+_081D42CC: .4byte sFarawayIslandWork3
 _081D42D0:
 	movs r0, #0
 _081D42D2:
@@ -1288,7 +1288,7 @@ _081D42D2:
 	thumb_func_end ShouldMewMoveNorth
 
 	thumb_func_start ShouldMewMoveEast
-ShouldMewMoveEast: @ 0x081D42D8
+ShouldMewMoveEast:
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -1315,8 +1315,8 @@ ShouldMewMoveEast: @ 0x081D42D8
 	movs r0, #1
 	b _081D4316
 	.align 2, 0
-_081D430C: .4byte 0x030012F0
-_081D4310: .4byte 0x030012F4
+_081D430C: .4byte sFarawayIslandWork1
+_081D4310: .4byte sFarawayIslandWork3
 _081D4314:
 	movs r0, #0
 _081D4316:
@@ -1326,7 +1326,7 @@ _081D4316:
 	thumb_func_end ShouldMewMoveEast
 
 	thumb_func_start ShouldMewMoveSouth
-ShouldMewMoveSouth: @ 0x081D431C
+ShouldMewMoveSouth:
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -1353,8 +1353,8 @@ ShouldMewMoveSouth: @ 0x081D431C
 	movs r0, #1
 	b _081D435A
 	.align 2, 0
-_081D4350: .4byte 0x030012F2
-_081D4354: .4byte 0x030012F4
+_081D4350: .4byte sFarawayIslandWork2
+_081D4354: .4byte sFarawayIslandWork3
 _081D4358:
 	movs r0, #0
 _081D435A:
@@ -1364,7 +1364,7 @@ _081D435A:
 	thumb_func_end ShouldMewMoveSouth
 
 	thumb_func_start ShouldMewMoveWest
-ShouldMewMoveWest: @ 0x081D4360
+ShouldMewMoveWest:
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -1391,8 +1391,8 @@ ShouldMewMoveWest: @ 0x081D4360
 	movs r0, #1
 	b _081D439E
 	.align 2, 0
-_081D4394: .4byte 0x030012F0
-_081D4398: .4byte 0x030012F4
+_081D4394: .4byte sFarawayIslandWork1
+_081D4398: .4byte sFarawayIslandWork3
 _081D439C:
 	movs r0, #0
 _081D439E:
@@ -1402,7 +1402,7 @@ _081D439E:
 	thumb_func_end ShouldMewMoveWest
 
 	thumb_func_start GetRandomMewDirectionCandidate
-GetRandomMewDirectionCandidate: @ 0x081D43A4
+GetRandomMewDirectionCandidate:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1420,7 +1420,7 @@ GetRandomMewDirectionCandidate: @ 0x081D43A4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D43C8: .4byte 0x030012F4
+_081D43C8: .4byte sFarawayIslandWork3
 _081D43CC: .4byte 0x0000403A
 	thumb_func_end GetRandomMewDirectionCandidate
 

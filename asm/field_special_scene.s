@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start GetTruckCameraBobbingY
-GetTruckCameraBobbingY: @ 0x080FB920
+GetTruckCameraBobbingY:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x78
@@ -31,7 +31,7 @@ _080FB946:
 	thumb_func_end GetTruckCameraBobbingY
 
 	thumb_func_start GetTruckBoxMovement
-GetTruckBoxMovement: @ 0x080FB94C
+GetTruckBoxMovement:
 	push {lr}
 	adds r0, #0x78
 	movs r1, #0xb4
@@ -50,7 +50,7 @@ _080FB962:
 	thumb_func_end GetTruckBoxMovement
 
 	thumb_func_start Task_Truck1
-Task_Truck1: @ 0x080FB968
+Task_Truck1:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -127,14 +127,14 @@ _080FB9F0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FBA0C: .4byte 0x03005B68
-_080FBA10: .4byte 0x03005AEC
+_080FBA0C: .4byte sTaskWork1
+_080FBA10: .4byte gSaveBlock1Ptr
 _080FBA14: .4byte 0xFFFD0000
 _080FBA18: .4byte 0x75300000
 	thumb_func_end Task_Truck1
 
 	thumb_func_start Task_Truck2
-Task_Truck2: @ 0x080FBA1C
+Task_Truck2:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -167,7 +167,7 @@ _080FBA4C:
 	bl DestroyTask
 	b _080FBB18
 	.align 2, 0
-_080FBA5C: .4byte 0x03005B68
+_080FBA5C: .4byte sTaskWork1
 _080FBA60:
 	ldr r2, _080FBB20
 	movs r1, #2
@@ -262,12 +262,12 @@ _080FBB18:
 	.align 2, 0
 _080FBB20: .4byte sTruckCamera_HorizontalTable
 _080FBB24: .4byte Task_Truck3
-_080FBB28: .4byte 0x03005AEC
+_080FBB28: .4byte gSaveBlock1Ptr
 _080FBB2C: .4byte 0xFFFD0000
 	thumb_func_end Task_Truck2
 
 	thumb_func_start Task_Truck3
-Task_Truck3: @ 0x080FBB30
+Task_Truck3:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -300,7 +300,7 @@ _080FBB60:
 	bl DestroyTask
 	b _080FBBC8
 	.align 2, 0
-_080FBB70: .4byte 0x03005B68
+_080FBB70: .4byte sTaskWork1
 _080FBB74:
 	ldr r1, _080FBBD4
 	movs r3, #2
@@ -349,11 +349,11 @@ _080FBBC8:
 	bx r0
 	.align 2, 0
 _080FBBD4: .4byte sTruckCamera_HorizontalTable
-_080FBBD8: .4byte 0x03005AEC
+_080FBBD8: .4byte gSaveBlock1Ptr
 	thumb_func_end Task_Truck3
 
 	thumb_func_start Task_HandleTruckSequence
-Task_HandleTruckSequence: @ 0x080FBBDC
+Task_HandleTruckSequence:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -374,7 +374,7 @@ _080FBBF6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080FBC00: .4byte 0x03005B68
+_080FBC00: .4byte sTaskWork1
 _080FBC04: .4byte .LTask_HandleTruckSequence_JumpTable
 .LTask_HandleTruckSequence_JumpTable: @ jump table
 	.4byte .LTask_HandleTruckSequence_Case0 @ case 0
@@ -475,7 +475,7 @@ _080FBCBC: .4byte Task_Truck2
 	strh r0, [r4]
 	b _080FBD48
 	.align 2, 0
-_080FBCE0: .4byte 0x03005B60
+_080FBCE0: .4byte gTasks
 .LTask_HandleTruckSequence_Case4:
 	ldrh r0, [r4, #2]
 	adds r0, #1
@@ -528,7 +528,7 @@ _080FBD48:
 	thumb_func_end Task_HandleTruckSequence
 
 	thumb_func_start ExecuteTruckSequence
-ExecuteTruckSequence: @ 0x080FBD50
+ExecuteTruckSequence:
 	push {lr}
 	sub sp, #4
 	ldr r2, _080FBD98
@@ -567,7 +567,7 @@ _080FBDAC: .4byte Task_HandleTruckSequence
 	thumb_func_end ExecuteTruckSequence
 
 	thumb_func_start EndTruckSequence
-EndTruckSequence: @ 0x080FBDB0
+EndTruckSequence:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r0, _080FBE04
@@ -608,11 +608,11 @@ _080FBDFA:
 	bx r0
 	.align 2, 0
 _080FBE04: .4byte Task_HandleTruckSequence
-_080FBE08: .4byte 0x03005AEC
+_080FBE08: .4byte gSaveBlock1Ptr
 	thumb_func_end EndTruckSequence
 
 	thumb_func_start TrySetPortholeWarpDestination
-TrySetPortholeWarpDestination: @ 0x080FBE0C
+TrySetPortholeWarpDestination:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	mov r4, sp
@@ -654,7 +654,7 @@ _080FBE50:
 	thumb_func_end TrySetPortholeWarpDestination
 
 	thumb_func_start Task_HandlePorthole
-Task_HandlePorthole: @ 0x080FBE58
+Task_HandlePorthole:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -679,9 +679,9 @@ Task_HandlePorthole: @ 0x080FBE58
 	beq _080FBE9E
 	b _080FBF52
 	.align 2, 0
-_080FBE88: .4byte 0x03005B68
+_080FBE88: .4byte sTaskWork1
 _080FBE8C: .4byte 0x000040B4
-_080FBE90: .4byte 0x03005AEC
+_080FBE90: .4byte gSaveBlock1Ptr
 _080FBE94:
 	cmp r2, #2
 	beq _080FBEFA
@@ -787,7 +787,7 @@ _080FBF58: .4byte 0x4001
 	thumb_func_end Task_HandlePorthole
 
 	thumb_func_start ShowSSTidalWhileSailing
-ShowSSTidalWhileSailing: @ 0x080FBF5C
+ShowSSTidalWhileSailing:
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _080FBFB0
@@ -846,7 +846,7 @@ _080FBFCE:
 	thumb_func_end ShowSSTidalWhileSailing
 
 	thumb_func_start FieldCB_ShowPortholeView
-FieldCB_ShowPortholeView: @ 0x080FBFD8
+FieldCB_ShowPortholeView:
 	push {lr}
 	bl ShowSSTidalWhileSailing
 	ldr r2, _080FC008
@@ -874,7 +874,7 @@ _080FC010: .4byte Task_HandlePorthole
 	thumb_func_end FieldCB_ShowPortholeView
 
 	thumb_func_start LookThroughPorthole
-LookThroughPorthole: @ 0x080FC014
+LookThroughPorthole:
 	push {lr}
 	ldr r0, _080FC04C
 	bl FlagSet
@@ -900,6 +900,6 @@ LookThroughPorthole: @ 0x080FC014
 	.align 2, 0
 _080FC04C: .4byte 0x0000088D
 _080FC050: .4byte 0x4001
-_080FC054: .4byte 0x03005AEC
+_080FC054: .4byte gSaveBlock1Ptr
 	thumb_func_end LookThroughPorthole
 

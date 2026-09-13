@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start SetUpFieldMove_Cut
-SetUpFieldMove_Cut: @ 0x080D2FB8
+SetUpFieldMove_Cut:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -26,7 +26,7 @@ SetUpFieldMove_Cut: @ 0x080D2FB8
 	movs r0, #1
 	b _080D32CC
 	.align 2, 0
-_080D2FE4: .4byte 0x03005B10
+_080D2FE4: .4byte gFieldCallback2
 _080D2FE8: .4byte FieldCallback_PrepareFadeInFromMenu
 _080D2FEC: .4byte gPostMenuFieldCallback
 _080D2FF0: .4byte FieldCallback_CutTree
@@ -350,7 +350,7 @@ _080D325C:
 _080D3274: .4byte sFieldMovePosition
 _080D3278: .4byte sSpriteImageSizes + 0x18
 _080D327C: .4byte sHyperCutStruct
-_080D3280: .4byte 0x03005B10
+_080D3280: .4byte gFieldCallback2
 _080D3284: .4byte FieldCallback_PrepareFadeInFromMenu
 _080D3288: .4byte gPostMenuFieldCallback
 _080D328C: .4byte FieldCallback_CutGrass
@@ -399,14 +399,14 @@ _080D32CC:
 	bx r1
 	.align 2, 0
 _080D32DC: .4byte sFldeffCutWork4
-_080D32E0: .4byte 0x03005B10
+_080D32E0: .4byte gFieldCallback2
 _080D32E4: .4byte FieldCallback_PrepareFadeInFromMenu
 _080D32E8: .4byte gPostMenuFieldCallback
 _080D32EC: .4byte FieldCallback_CutGrass
 	thumb_func_end SetUpFieldMove_Cut
 
 	thumb_func_start FieldCallback_CutGrass
-FieldCallback_CutGrass: @ 0x080D32F0
+FieldCallback_CutGrass:
 	push {lr}
 	movs r0, #1
 	bl FieldEffectStart
@@ -422,7 +422,7 @@ _080D3308: .4byte gFieldEffectArguments
 	thumb_func_end FieldCallback_CutGrass
 
 	thumb_func_start FldEff_UseCutOnGrass
-FldEff_UseCutOnGrass: @ 0x080D330C
+FldEff_UseCutOnGrass:
 	push {lr}
 	bl oei_task_add
 	lsls r0, r0, #0x18
@@ -442,12 +442,12 @@ FldEff_UseCutOnGrass: @ 0x080D330C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D3334: .4byte 0x03005B60
+_080D3334: .4byte gTasks
 _080D3338: .4byte StartCutGrassFieldEffect
 	thumb_func_end FldEff_UseCutOnGrass
 
 	thumb_func_start FieldCallback_CutTree
-FieldCallback_CutTree: @ 0x080D333C
+FieldCallback_CutTree:
 	push {lr}
 	bl GetCursorSelectionMonId
 	ldr r1, _080D3354
@@ -464,7 +464,7 @@ _080D3358: .4byte EventScript_UseCut
 	thumb_func_end FieldCallback_CutTree
 
 	thumb_func_start FldEff_UseCutOnTree
-FldEff_UseCutOnTree: @ 0x080D335C
+FldEff_UseCutOnTree:
 	push {lr}
 	bl oei_task_add
 	lsls r0, r0, #0x18
@@ -484,12 +484,12 @@ FldEff_UseCutOnTree: @ 0x080D335C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D3384: .4byte 0x03005B60
+_080D3384: .4byte gTasks
 _080D3388: .4byte StartCutTreeFieldEffect
 	thumb_func_end FldEff_UseCutOnTree
 
 	thumb_func_start StartCutGrassFieldEffect
-StartCutGrassFieldEffect: @ 0x080D338C
+StartCutGrassFieldEffect:
 	push {lr}
 	movs r0, #1
 	bl FieldEffectActiveListRemove
@@ -501,7 +501,7 @@ StartCutGrassFieldEffect: @ 0x080D338C
 	thumb_func_end StartCutGrassFieldEffect
 
 	thumb_func_start FldEff_CutGrass
-FldEff_CutGrass: @ 0x080D33A0
+FldEff_CutGrass:
 	push {r4, r5, r6, r7, lr}
 	movs r6, #0
 	movs r0, #0x80
@@ -627,7 +627,7 @@ _080D34AC: .4byte gFldeffCutData_085571C8
 	thumb_func_end FldEff_CutGrass
 
 	thumb_func_start SetCutGrassMetatile
-SetCutGrassMetatile: @ 0x080D34B0
+SetCutGrassMetatile:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsls r1, r1, #0x10
@@ -762,7 +762,7 @@ _080D35A0:
 	thumb_func_end SetCutGrassMetatile
 
 	thumb_func_start GetLongGrassCaseAt
-GetLongGrassCaseAt: @ 0x080D35A8
+GetLongGrassCaseAt:
 	push {lr}
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -809,7 +809,7 @@ _080D35F6:
 	thumb_func_end GetLongGrassCaseAt
 
 	thumb_func_start SetCutGrassMetatiles
-SetCutGrassMetatiles: @ 0x080D35FC
+SetCutGrassMetatiles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1008,7 +1008,7 @@ _080D3790: .4byte sFldeffCutWork1
 	thumb_func_end SetCutGrassMetatiles
 
 	thumb_func_start HandleLongGrassOnHyper
-HandleLongGrassOnHyper: @ 0x080D3794
+HandleLongGrassOnHyper:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1309,7 +1309,7 @@ _080D39FC: .4byte 0x283
 	thumb_func_end HandleLongGrassOnHyper
 
 	thumb_func_start CutGrassSpriteCallback1
-CutGrassSpriteCallback1: @ 0x080D3A00
+CutGrassSpriteCallback1:
 	movs r2, #0
 	movs r1, #8
 	strh r1, [r0, #0x2e]
@@ -1323,7 +1323,7 @@ _080D3A10: .4byte CutGrassSpriteCallback2
 	thumb_func_end CutGrassSpriteCallback1
 
 	thumb_func_start CutGrassSpriteCallback2
-CutGrassSpriteCallback2: @ 0x080D3A14
+CutGrassSpriteCallback2:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x32
@@ -1372,7 +1372,7 @@ _080D3A6C: .4byte CutGrassSpriteCallbackEnd
 	thumb_func_end CutGrassSpriteCallback2
 
 	thumb_func_start CutGrassSpriteCallbackEnd
-CutGrassSpriteCallbackEnd: @ 0x080D3A70
+CutGrassSpriteCallbackEnd:
 	push {r4, r5, r6, lr}
 	movs r4, #1
 _080D3A74:
@@ -1423,7 +1423,7 @@ _080D3AD8: .4byte FarawayIsland_Interior_EventScript_HideMewAfterGrassCut
 	thumb_func_end CutGrassSpriteCallbackEnd
 
 	thumb_func_start FixLongGrassMetatilesWindowTop
-FixLongGrassMetatilesWindowTop: @ 0x080D3ADC
+FixLongGrassMetatilesWindowTop:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	asrs r5, r0, #0x10
@@ -1490,7 +1490,7 @@ _080D3B54: .4byte 0x283
 	thumb_func_end FixLongGrassMetatilesWindowTop
 
 	thumb_func_start FixLongGrassMetatilesWindowBottom
-FixLongGrassMetatilesWindowBottom: @ 0x080D3B58
+FixLongGrassMetatilesWindowBottom:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	asrs r4, r0, #0x10
@@ -1570,7 +1570,7 @@ _080D3BF0: .4byte 0x0000027B
 	thumb_func_end FixLongGrassMetatilesWindowBottom
 
 	thumb_func_start StartCutTreeFieldEffect
-StartCutTreeFieldEffect: @ 0x080D3BF4
+StartCutTreeFieldEffect:
 	push {lr}
 	movs r0, #0x80
 	bl PlaySE

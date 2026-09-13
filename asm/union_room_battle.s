@@ -35,7 +35,7 @@ WaitUnionRoomPlayerEnterExitMovement:
 	b _080195AA
 	.align 2, 0
 _08019584: .4byte sUnionRoomLocalIds
-_08019588: .4byte 0x03005AEC
+_08019588: .4byte gSaveBlock1Ptr
 _0801958C: .4byte gObjectEvents
 _08019590:
 	bl ScriptContext2_IsEnabled
@@ -59,7 +59,7 @@ _080195AA:
 	thumb_func_end WaitUnionRoomPlayerEnterExitMovement
 
 	thumb_func_start InitUnionRoomPlayerAnimationStates
-InitUnionRoomPlayerAnimationStates: @ 0x080195B4
+InitUnionRoomPlayerAnimationStates:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080195F8
@@ -102,7 +102,7 @@ _08019608: .4byte sAssert_UnionObjWorkNotNull
 	thumb_func_end InitUnionRoomPlayerAnimationStates
 
 	thumb_func_start AnimateUnionRoomPlayerDespawn
-AnimateUnionRoomPlayerDespawn: @ 0x0801960C
+AnimateUnionRoomPlayerDespawn:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -283,7 +283,7 @@ _08019766:
 	thumb_func_end SpawnGroupLeader
 
 	thumb_func_start RequestUnionRoomPlayerDespawn
-RequestUnionRoomPlayerDespawn: @ 0x0801976C
+RequestUnionRoomPlayerDespawn:
 	push {r4, lr}
 	ldr r1, _08019798
 	lsls r0, r0, #2
@@ -318,7 +318,7 @@ _080197A6:
 	thumb_func_end RequestUnionRoomPlayerDespawn
 
 	thumb_func_start AnimateUnionRoomPlayer
-AnimateUnionRoomPlayer: @ 0x080197AC
+AnimateUnionRoomPlayer:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -463,7 +463,7 @@ _080198B8: .4byte sUnionRoomAssertExpr
 	thumb_func_end CreateTask_AnimateUnionRoomPlayers
 
 	thumb_func_start DestroyTask_AnimateUnionRoomPlayers
-DestroyTask_AnimateUnionRoomPlayers: @ 0x080198BC
+DestroyTask_AnimateUnionRoomPlayers:
 	push {lr}
 	ldr r0, _080198D4
 	bl FindTaskIdByFunc
@@ -480,7 +480,7 @@ _080198D4: .4byte Task_AnimateUnionRoomPlayers
 	thumb_func_end DestroyTask_AnimateUnionRoomPlayers
 
 	thumb_func_start DestroyUnionRoomPlayerObjects
-DestroyUnionRoomPlayerObjects: @ 0x080198D8
+DestroyUnionRoomPlayerObjects:
 	push {r4, lr}
 	movs r4, #0
 _080198DC:
@@ -508,7 +508,7 @@ _08019908: .4byte sUnionRoomBattleState
 	thumb_func_end DestroyUnionRoomPlayerObjects
 
 	thumb_func_start CreateUnionRoomPlayerSprites
-CreateUnionRoomPlayerSprites: @ 0x0801990C
+CreateUnionRoomPlayerSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -583,7 +583,7 @@ _0801999C: .4byte sUnionRoomGroupOffsets
 	thumb_func_end CreateUnionRoomPlayerSprites
 
 	thumb_func_start DestroyUnionRoomPlayerSprites
-DestroyUnionRoomPlayerSprites: @ 0x080199A0
+DestroyUnionRoomPlayerSprites:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -607,7 +607,7 @@ _080199C4: .4byte gSprites
 	thumb_func_end DestroyUnionRoomPlayerSprites
 
 	thumb_func_start SetTilesAroundUnionRoomPlayersPassable
-SetTilesAroundUnionRoomPlayersPassable: @ 0x080199C8
+SetTilesAroundUnionRoomPlayersPassable:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	movs r5, #0
@@ -639,7 +639,7 @@ _080199D4:
 	thumb_func_end SetTilesAroundUnionRoomPlayersPassable
 
 	thumb_func_start GetUnionRoomMemberFacingDirection
-GetUnionRoomMemberFacingDirection: @ 0x08019A00
+GetUnionRoomMemberFacingDirection:
 	push {lr}
 	adds r1, r0, #0
 	cmp r1, #0
@@ -666,7 +666,7 @@ _08019A24:
 	thumb_func_end GetUnionRoomMemberFacingDirection
 
 	thumb_func_start IsUnionRoomMemberVirtualObjectInvisible
-IsUnionRoomMemberVirtualObjectInvisible: @ 0x08019A28
+IsUnionRoomMemberVirtualObjectInvisible:
 	push {lr}
 	adds r2, r0, #0
 	lsls r0, r2, #2
@@ -681,7 +681,7 @@ IsUnionRoomMemberVirtualObjectInvisible: @ 0x08019A28
 	thumb_func_end IsUnionRoomMemberVirtualObjectInvisible
 
 	thumb_func_start SpawnGroupMember
-SpawnGroupMember: @ 0x08019A40
+SpawnGroupMember:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -746,7 +746,7 @@ _08019A7E:
 	thumb_func_end SpawnGroupMember
 
 	thumb_func_start DespawnGroupMember
-DespawnGroupMember: @ 0x08019AC8
+DespawnGroupMember:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -775,7 +775,7 @@ DespawnGroupMember: @ 0x08019AC8
 	thumb_func_end DespawnGroupMember
 
 	thumb_func_start AssembleGroup
-AssembleGroup: @ 0x08019B00
+AssembleGroup:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -904,7 +904,7 @@ _08019BF8:
 	thumb_func_end AssembleGroup
 
 	thumb_func_start SpawnGroupLeaderAndMembers
-SpawnGroupLeaderAndMembers: @ 0x08019C08
+SpawnGroupLeaderAndMembers:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -983,7 +983,7 @@ _08019CC8: .4byte sUnionRoomAssertExpr
 	thumb_func_end SpawnGroupLeaderAndMembers
 
 	thumb_func_start DespawnGroupLeaderAndMembers
-DespawnGroupLeaderAndMembers: @ 0x08019CCC
+DespawnGroupLeaderAndMembers:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl RequestUnionRoomPlayerDespawn
@@ -1002,7 +1002,7 @@ _08019CD6:
 	thumb_func_end DespawnGroupLeaderAndMembers
 
 	thumb_func_start UpdateUnionRoomGroupSprites
-UpdateUnionRoomGroupSprites: @ 0x08019CEC
+UpdateUnionRoomGroupSprites:
 	push {r4, r5, lr}
 	ldr r2, _08019D0C
 	movs r1, #0
@@ -1039,7 +1039,7 @@ _08019D1C:
 	thumb_func_end UpdateUnionRoomGroupSprites
 
 	thumb_func_start ForceUnionRoomGroupUpdate
-ForceUnionRoomGroupUpdate: @ 0x08019D2C
+ForceUnionRoomGroupUpdate:
 	ldr r1, _08019D38
 	movs r0, #0x96
 	lsls r0, r0, #1
@@ -1050,7 +1050,7 @@ _08019D38: .4byte sUnionRoomBattlePartner
 	thumb_func_end ForceUnionRoomGroupUpdate
 
 	thumb_func_start UpdateUnionRoomGroupSpritesAfterDelay
-UpdateUnionRoomGroupSpritesAfterDelay: @ 0x08019D3C
+UpdateUnionRoomGroupSpritesAfterDelay:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _08019D5C
@@ -1071,7 +1071,7 @@ _08019D5C: .4byte sUnionRoomBattlePartner
 	thumb_func_end UpdateUnionRoomGroupSpritesAfterDelay
 
 	thumb_func_start TryInteractWithUnionRoomMember
-TryInteractWithUnionRoomMember: @ 0x08019D60
+TryInteractWithUnionRoomMember:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1206,7 +1206,7 @@ _08019E64: .4byte sUnionRoomGroupOffsets
 	thumb_func_end TryInteractWithUnionRoomMember
 
 	thumb_func_start TurnUnionRoomMember
-TurnUnionRoomMember: @ 0x08019E68
+TurnUnionRoomMember:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -1225,7 +1225,7 @@ TurnUnionRoomMember: @ 0x08019E68
 	thumb_func_end TurnUnionRoomMember
 
 	thumb_func_start TurnUnionRoomMemberByData
-TurnUnionRoomMemberByData: @ 0x08019E88
+TurnUnionRoomMemberByData:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1245,7 +1245,7 @@ TurnUnionRoomMemberByData: @ 0x08019E88
 	thumb_func_end TurnUnionRoomMemberByData
 
 	thumb_func_start CB2_RunWirelessCommunicationScreen
-CB2_RunWirelessCommunicationScreen: @ 0x08019EAC
+CB2_RunWirelessCommunicationScreen:
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -1262,7 +1262,7 @@ _08019ECC:
 	thumb_func_end CB2_RunWirelessCommunicationScreen
 
 	thumb_func_start VBlankCB_WirelessCommunicationScreen
-VBlankCB_WirelessCommunicationScreen: @ 0x08019ED0
+VBlankCB_WirelessCommunicationScreen:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -1273,7 +1273,7 @@ VBlankCB_WirelessCommunicationScreen: @ 0x08019ED0
 	thumb_func_end VBlankCB_WirelessCommunicationScreen
 
 	thumb_func_start ShowWirelessCommunicationScreen
-ShowWirelessCommunicationScreen: @ 0x08019EE4
+ShowWirelessCommunicationScreen:
 	push {lr}
 	ldr r0, _08019EF0
 	bl SetMainCallback2
@@ -1284,7 +1284,7 @@ _08019EF0: .4byte CB2_InitWirelessCommunicationScreen
 	thumb_func_end ShowWirelessCommunicationScreen
 
 	thumb_func_start CB2_InitWirelessCommunicationScreen
-CB2_InitWirelessCommunicationScreen: @ 0x08019EF4
+CB2_InitWirelessCommunicationScreen:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	movs r0, #0
@@ -1396,7 +1396,7 @@ CB2_InitWirelessCommunicationScreen: @ 0x08019EF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801A018: .4byte 0x03000DAC
+_0801A018: .4byte sUnionRoomBattleWork1
 _0801A01C: .4byte sWirelessStatusBgTemplates
 _0801A020: .4byte sWirelessStatusBgTiles_Gfx
 _0801A024: .4byte sWirelessStatusBgTiles_Tilemap
@@ -1408,7 +1408,7 @@ _0801A038: .4byte CB2_RunWirelessCommunicationScreen
 	thumb_func_end CB2_InitWirelessCommunicationScreen
 
 	thumb_func_start CB2_ExitWirelessCommunicationStatusScreen
-CB2_ExitWirelessCommunicationStatusScreen: @ 0x0801A03C
+CB2_ExitWirelessCommunicationStatusScreen:
 	push {r4, lr}
 	bl FreeAllWindowBuffers
 	movs r4, #0
@@ -1429,12 +1429,12 @@ _0801A044:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801A06C: .4byte 0x03000DAC
+_0801A06C: .4byte sUnionRoomBattleWork1
 _0801A070: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end CB2_ExitWirelessCommunicationStatusScreen
 
 	thumb_func_start CyclePalette
-CyclePalette: @ 0x0801A074
+CyclePalette:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2]
@@ -1473,7 +1473,7 @@ _0801A0B4: .4byte sWirelessStatusPalettes
 	thumb_func_end CyclePalette
 
 	thumb_func_start PrintHeaderTexts
-PrintHeaderTexts: @ 0x0801A0B8
+PrintHeaderTexts:
 	push {r4, r5, lr}
 	sub sp, #8
 	movs r0, #0
@@ -1556,7 +1556,7 @@ _0801A164: .4byte sWirelessStatusHeaderTexts
 	thumb_func_end PrintHeaderTexts
 
 	thumb_func_start Task_WirelessCommunicationScreen
-Task_WirelessCommunicationScreen: @ 0x0801A168
+Task_WirelessCommunicationScreen:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1582,7 +1582,7 @@ _0801A18C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801A198: .4byte 0x03005B60
+_0801A198: .4byte gTasks
 _0801A19C: .4byte .LTask_WirelessCommunicationScreen_JumpTable
 .LTask_WirelessCommunicationScreen_JumpTable: @ jump table
 	.4byte .LTask_WirelessCommunicationScreen_Case0 @ case 0
@@ -1603,7 +1603,7 @@ _0801A19C: .4byte .LTask_WirelessCommunicationScreen_JumpTable
 	strh r0, [r1, #8]
 	b _0801A36C
 	.align 2, 0
-_0801A1D0: .4byte 0x03005B60
+_0801A1D0: .4byte gTasks
 .LTask_WirelessCommunicationScreen_Case1:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1691,7 +1691,7 @@ _0801A246:
 	bl WCSS_AddTextPrinterParameterized
 	b _0801A2AA
 	.align 2, 0
-_0801A28C: .4byte 0x03000DAC
+_0801A28C: .4byte sUnionRoomBattleWork1
 _0801A290: .4byte gStringVar4
 _0801A294: .4byte gText_F700Players
 _0801A298:
@@ -1761,9 +1761,9 @@ _0801A304:
 	b _0801A36C
 	.align 2, 0
 _0801A31C: .4byte gMain
-_0801A320: .4byte 0x03005B60
-_0801A324: .4byte 0x03000DAC
-_0801A328: .4byte 0x03005B68
+_0801A320: .4byte gTasks
+_0801A324: .4byte sUnionRoomBattleWork1
+_0801A328: .4byte sTaskWork1
 .LTask_WirelessCommunicationScreen_Case4:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1784,7 +1784,7 @@ _0801A346:
 	strh r1, [r0, #8]
 	b _0801A36C
 	.align 2, 0
-_0801A350: .4byte 0x03005B60
+_0801A350: .4byte gTasks
 .LTask_WirelessCommunicationScreen_Case5:
 	ldr r0, _0801A37C
 	ldrb r1, [r0, #7]
@@ -1810,7 +1810,7 @@ _0801A380: .4byte CB2_ExitWirelessCommunicationStatusScreen
 	thumb_func_end Task_WirelessCommunicationScreen
 
 	thumb_func_start WCSS_AddTextPrinterParameterized
-WCSS_AddTextPrinterParameterized: @ 0x0801A384
+WCSS_AddTextPrinterParameterized:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	mov ip, r2
@@ -1904,7 +1904,7 @@ _0801A40E:
 	thumb_func_end WCSS_AddTextPrinterParameterized
 
 	thumb_func_start CountPlayersInGroupAndGetActivity
-CountPlayersInGroupAndGetActivity: @ 0x0801A434
+CountPlayersInGroupAndGetActivity:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1998,7 +1998,7 @@ _0801A4C2:
 	thumb_func_end CountPlayersInGroupAndGetActivity
 
 	thumb_func_start HaveCountsChanged
-HaveCountsChanged: @ 0x0801A4DC
+HaveCountsChanged:
 	push {r4, lr}
 	movs r4, #0
 	adds r3, r1, #0
@@ -2025,7 +2025,7 @@ _0801A4FC:
 	thumb_func_end HaveCountsChanged
 
 	thumb_func_start UpdateCommunicationCounts
-UpdateCommunicationCounts: @ 0x0801A504
+UpdateCommunicationCounts:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2077,7 +2077,7 @@ _0801A54C:
 	movs r0, #0
 	b _0801A59A
 	.align 2, 0
-_0801A56C: .4byte 0x03005B68
+_0801A56C: .4byte sTaskWork1
 _0801A570:
 	adds r1, r6, #0
 	mov r0, sp
@@ -2112,7 +2112,7 @@ _0801A59A:
 	thumb_func_end UpdateCommunicationCounts
 
 	thumb_func_start CB2_SetUpPartiesAndStartBattle
-CB2_SetUpPartiesAndStartBattle: @ 0x0801A5A8
+CB2_SetUpPartiesAndStartBattle:
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0xa
 	bl StartUnionRoomBattle
@@ -2181,7 +2181,7 @@ _0801A638: .4byte CB2_InitBattle
 	thumb_func_end CB2_SetUpPartiesAndStartBattle
 
 	thumb_func_start AddTextPrinterForUnionRoomBattle
-AddTextPrinterForUnionRoomBattle: @ 0x0801A63C
+AddTextPrinterForUnionRoomBattle:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2240,7 +2240,7 @@ _0801A6AC: .4byte sUnionRoomBattleTextColors
 	thumb_func_end AddTextPrinterForUnionRoomBattle
 
 	thumb_func_start PrintUnionRoomBattleMessage
-PrintUnionRoomBattleMessage: @ 0x0801A6B0
+PrintUnionRoomBattleMessage:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2293,7 +2293,7 @@ _0801A70C:
 	thumb_func_end PrintUnionRoomBattleMessage
 
 	thumb_func_start VBlankCB_UnionRoomBattle
-VBlankCB_UnionRoomBattle: @ 0x0801A714
+VBlankCB_UnionRoomBattle:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -2304,7 +2304,7 @@ VBlankCB_UnionRoomBattle: @ 0x0801A714
 	thumb_func_end VBlankCB_UnionRoomBattle
 
 	thumb_func_start CB2_UnionRoomBattle
-CB2_UnionRoomBattle: @ 0x0801A728
+CB2_UnionRoomBattle:
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r1, _0801A748
@@ -2636,7 +2636,7 @@ _0801AA5E:
 	strb r0, [r1]
 	b .LCB2_UnionRoomBattle_Case5_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
-_0801AA68: .4byte 0x030031C4
+_0801AA68: .4byte sLinkWork37
 .LCB2_UnionRoomBattle_Case9:
 	ldr r0, _0801AAA0
 	ldr r0, [r0]
@@ -2665,7 +2665,7 @@ _0801AAA8: .4byte CB2_ReturnToField
 	thumb_func_end CB2_UnionRoomBattle
 
 	thumb_func_start ClearMysteryGift
-ClearMysteryGift: @ 0x0801AAAC
+ClearMysteryGift:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -2683,7 +2683,7 @@ ClearMysteryGift: @ 0x0801AAAC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801AAD4: .4byte 0x03005AEC
+_0801AAD4: .4byte gSaveBlock1Ptr
 _0801AAD8: .4byte 0x0000322C
-_0801AADC: .4byte 0x0500007A
+_0801AADC: .4byte PLTT + 0x7A
 	thumb_func_end ClearMysteryGift

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start GetStarterPokemon
-GetStarterPokemon: @ 0x08133E94
+GetStarterPokemon:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -23,7 +23,7 @@ _08133EAC: .4byte gStarterPokemonTable
 	thumb_func_end GetStarterPokemon
 
 	thumb_func_start VblankCB_StarterChoose
-VblankCB_StarterChoose: @ 0x08133EB0
+VblankCB_StarterChoose:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -34,7 +34,7 @@ VblankCB_StarterChoose: @ 0x08133EB0
 	thumb_func_end VblankCB_StarterChoose
 
 	thumb_func_start CB2_ChooseStarter
-CB2_ChooseStarter: @ 0x08133EC4
+CB2_ChooseStarter:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -295,7 +295,7 @@ CB2_ChooseStarter: @ 0x08133EC4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134138: .4byte 0x040000D4
+_08134138: .4byte REG_DMA3
 _0813413C: .4byte 0x8100C000
 _08134140: .4byte 0x85000100
 _08134144: .4byte 0x81000200
@@ -313,12 +313,12 @@ _08134170: .4byte gStarterChooseSpritePalettes
 _08134174: .4byte VblankCB_StarterChoose
 _08134178: .4byte MainCallback2_StarterChoose
 _0813417C: .4byte Task_StarterChoose1
-_08134180: .4byte 0x03005B60
+_08134180: .4byte gTasks
 _08134184: .4byte gStarterChooseHandSpriteTemplate
 _08134188: .4byte gSprites
 _0813418C: .4byte gStarterChoosePokeballSpriteTemplate
 _08134190: .4byte gStarterPokemonSpritePositions
-_08134194: .4byte 0x030011F8
+_08134194: .4byte sStarterChooseWork1
 	thumb_func_end CB2_ChooseStarter
 
 	thumb_func_start MainCallback2_StarterChoose
@@ -335,7 +335,7 @@ MainCallback2_StarterChoose:
 	thumb_func_end MainCallback2_StarterChoose
 
 	thumb_func_start Task_StarterChoose1
-Task_StarterChoose1: @ 0x081341B4
+Task_StarterChoose1:
 	push {r4, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -373,7 +373,7 @@ Task_StarterChoose1: @ 0x081341B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134208: .4byte 0x03005B60
+_08134208: .4byte gTasks
 _0813420C: .4byte gText_BirchInTrouble
 _08134210: .4byte Task_StarterChoose2
 	thumb_func_end Task_StarterChoose1
@@ -439,7 +439,7 @@ Task_StarterChoose2:
 	str r0, [r6]
 	b _081342EC
 	.align 2, 0
-_08134290: .4byte 0x03005B60
+_08134290: .4byte gTasks
 _08134294: .4byte gMain
 _08134298: .4byte gStarterChooseCircleSpriteTemplate
 _0813429C: .4byte gStarterPokemonSpritePositions
@@ -487,7 +487,7 @@ _081342F4: .4byte Task_MoveStarterChooseCursor
 	thumb_func_end Task_StarterChoose2
 
 	thumb_func_start Task_StarterChoose3
-Task_StarterChoose3: @ 0x081342F8
+Task_StarterChoose3:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -524,7 +524,7 @@ _08134336:
 	bx r0
 	.align 2, 0
 _0813433C: .4byte gSprites
-_08134340: .4byte 0x03005B60
+_08134340: .4byte gTasks
 _08134344: .4byte Task_StarterChoose4
 	thumb_func_end Task_StarterChoose3
 
@@ -572,14 +572,14 @@ Task_StarterChoose4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081343A8: .4byte 0x03005B60
+_081343A8: .4byte gTasks
 _081343AC: .4byte gText_ConfirmStarterChoice
 _081343B0: .4byte gStarterChooseConfirmWindowTemplate
 _081343B4: .4byte Task_StarterChoose5
 	thumb_func_end Task_StarterChoose4
 
 	thumb_func_start Task_StarterChoose5
-Task_StarterChoose5: @ 0x081343B8
+Task_StarterChoose5:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -615,7 +615,7 @@ _081343DE:
 	b _08134452
 	.align 2, 0
 _081343FC: .4byte gSpecialVar_Result
-_08134400: .4byte 0x03005B60
+_08134400: .4byte gTasks
 _08134404: .4byte gMain
 _08134408:
 	movs r0, #5
@@ -655,7 +655,7 @@ _08134452:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134458: .4byte 0x03005B60
+_08134458: .4byte gTasks
 _0813445C: .4byte gSprites
 _08134460: .4byte Task_StarterChoose6
 	thumb_func_end Task_StarterChoose5
@@ -673,7 +673,7 @@ Task_StarterChoose6:
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08134478: .4byte 0x03005B60
+_08134478: .4byte gTasks
 _0813447C: .4byte Task_StarterChoose1
 	thumb_func_end Task_StarterChoose6
 
@@ -893,12 +893,12 @@ _08134634: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C9393
 _08134638: .4byte gStarterChooseLabelCoords
 _0813463C: .4byte 0xFFFF00FF
 _08134640: .4byte 0xFF00FFFF
-_08134644: .4byte 0x030011F8
+_08134644: .4byte sStarterChooseWork1
 _08134648: .4byte gStarterChooseTextColors
 	thumb_func_end CreateStarterPokemonLabel
 
 	thumb_func_start ClearStarterLabel
-ClearStarterLabel: @ 0x0813464C
+ClearStarterLabel:
 	push {r4, lr}
 	ldr r4, _08134684
 	ldrb r0, [r4]
@@ -922,7 +922,7 @@ ClearStarterLabel: @ 0x0813464C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134684: .4byte 0x030011F8
+_08134684: .4byte sStarterChooseWork1
 	thumb_func_end ClearStarterLabel
 
 	thumb_func_start Task_MoveStarterChooseCursor
@@ -943,12 +943,12 @@ Task_MoveStarterChooseCursor:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081346A8: .4byte 0x03005B60
+_081346A8: .4byte gTasks
 _081346AC: .4byte Task_CreateStarterLabel
 	thumb_func_end Task_MoveStarterChooseCursor
 
 	thumb_func_start Task_CreateStarterLabel
-Task_CreateStarterLabel: @ 0x081346B0
+Task_CreateStarterLabel:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -965,12 +965,12 @@ Task_CreateStarterLabel: @ 0x081346B0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081346D0: .4byte 0x03005B60
+_081346D0: .4byte gTasks
 _081346D4: .4byte Task_StarterChoose2
 	thumb_func_end Task_CreateStarterLabel
 
 	thumb_func_start CreatePokemonFrontSprite
-CreatePokemonFrontSprite: @ 0x081346D8
+CreatePokemonFrontSprite:
 	push {lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x10
@@ -1055,7 +1055,7 @@ SpriteCB_SelectionHand:
 	bx r0
 	.align 2, 0
 _0813477C: .4byte gStarterChooseCursorCoords
-_08134780: .4byte 0x03005B60
+_08134780: .4byte gTasks
 	thumb_func_end SpriteCB_SelectionHand
 
 	thumb_func_start SpriteCB_Pokeball
@@ -1080,7 +1080,7 @@ SpriteCB_Pokeball:
 	bl StartSpriteAnimIfDifferent
 	b _081347B8
 	.align 2, 0
-_081347AC: .4byte 0x03005B60
+_081347AC: .4byte gTasks
 _081347B0:
 	adds r0, r3, #0
 	movs r1, #0
@@ -1091,7 +1091,7 @@ _081347B8:
 	thumb_func_end SpriteCB_Pokeball
 
 	thumb_func_start StarterPokemonSpriteCallback
-StarterPokemonSpriteCallback: @ 0x081347BC
+StarterPokemonSpriteCallback:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r2, [r1, #0x20]

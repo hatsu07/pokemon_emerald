@@ -5,7 +5,7 @@
 
 
 	thumb_func_start MossdeepGym_MoveEvents
-MossdeepGym_MoveEvents: @ 0x081A8720
+MossdeepGym_MoveEvents:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -84,7 +84,7 @@ _081A8788:
 	beq _081A87CE
 	b _081A8854
 	.align 2, 0
-_081A87B8: .4byte 0x03005AEC
+_081A87B8: .4byte gSaveBlock1Ptr
 _081A87BC: .4byte GYM_STATE
 _081A87C0: .4byte 0x0000024F
 _081A87C4:
@@ -154,7 +154,7 @@ _081A87F4:
 	b _081A8854
 	.align 2, 0
 _081A8844: .4byte sMovement_ShiftUp
-_081A8848: .4byte 0x03005AEC
+_081A8848: .4byte gSaveBlock1Ptr
 _081A884C:
 	mov r0, r8
 	adds r1, r5, #0

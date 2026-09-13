@@ -4,13 +4,13 @@
 .syntax unified
 
 	thumb_func_start DummyPicSpriteCallback
-DummyPicSpriteCallback: @ 0x0818CCF4
+DummyPicSpriteCallback:
 	bx lr
 	.align 2, 0
 	thumb_func_end DummyPicSpriteCallback
 
 	thumb_func_start ResetAllPicSprites
-ResetAllPicSprites: @ 0x0818CCF8
+ResetAllPicSprites:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _0818CD18
 	ldr r3, _0818CD1C
@@ -34,7 +34,7 @@ _0818CD1C: .4byte sSpritePics
 	thumb_func_end ResetAllPicSprites
 
 	thumb_func_start DecompressPic
-DecompressPic: @ 0x0818CD20
+DecompressPic:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r1, #0
@@ -125,7 +125,7 @@ _0818CDC4: .4byte gTrainerBackPicTable
 	thumb_func_end DecompressPic
 
 	thumb_func_start DecompressPic_HandleDeoxys
-DecompressPic_HandleDeoxys: @ 0x0818CDC8
+DecompressPic_HandleDeoxys:
 	push {r4, lr}
 	sub sp, #8
 	ldr r4, [sp, #0x10]
@@ -148,7 +148,7 @@ DecompressPic_HandleDeoxys: @ 0x0818CDC8
 	thumb_func_end DecompressPic_HandleDeoxys
 
 	thumb_func_start LoadPicPaletteByTagOrSlot
-LoadPicPaletteByTagOrSlot: @ 0x0818CDF0
+LoadPicPaletteByTagOrSlot:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -242,7 +242,7 @@ _0818CEA8: .4byte gTrainerFrontPicPaletteTable
 	thumb_func_end LoadPicPaletteByTagOrSlot
 
 	thumb_func_start LoadPicPaletteBySlot
-LoadPicPaletteBySlot: @ 0x0818CEAC
+LoadPicPaletteBySlot:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	ldr r1, [sp, #0xc]
@@ -276,7 +276,7 @@ _0818CEE8: .4byte gTrainerFrontPicPaletteTable
 	thumb_func_end LoadPicPaletteBySlot
 
 	thumb_func_start AssignSpriteAnimsTable
-AssignSpriteAnimsTable: @ 0x0818CEEC
+AssignSpriteAnimsTable:
 	push {lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -302,7 +302,7 @@ _0818CF14: .4byte gTrainerFrontAnimsPtrTable
 	thumb_func_end AssignSpriteAnimsTable
 
 	thumb_func_start CreatePicSprite
-CreatePicSprite: @ 0x0818CF18
+CreatePicSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -502,7 +502,7 @@ _0818D0AC: .4byte sSpritePics
 	thumb_func_end CreatePicSprite
 
 	thumb_func_start CreatePicSprite_HandleDeoxys
-CreatePicSprite_HandleDeoxys: @ 0x0818D0B0
+CreatePicSprite_HandleDeoxys:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -553,7 +553,7 @@ CreatePicSprite_HandleDeoxys: @ 0x0818D0B0
 	thumb_func_end CreatePicSprite_HandleDeoxys
 
 	thumb_func_start CreatePicSprite2
-CreatePicSprite2: @ 0x0818D110
+CreatePicSprite2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -785,7 +785,7 @@ _0818D2D8: .4byte sSpritePics
 	thumb_func_end CreatePicSprite2
 
 	thumb_func_start FreeAndDestroyPicSpriteInternal
-FreeAndDestroyPicSpriteInternal: @ 0x0818D2DC
+FreeAndDestroyPicSpriteInternal:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -872,7 +872,7 @@ _0818D384: .4byte gDummyPicData
 	thumb_func_end FreeAndDestroyPicSpriteInternal
 
 	thumb_func_start LoadPicSpriteInWindow
-LoadPicSpriteInWindow: @ 0x0818D388
+LoadPicSpriteInWindow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -931,7 +931,7 @@ _0818D3F4: .4byte 0x0000FFFF
 	thumb_func_end LoadPicSpriteInWindow
 
 	thumb_func_start CreateTrainerCardSprite
-CreateTrainerCardSprite: @ 0x0818D3F8
+CreateTrainerCardSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1018,7 +1018,7 @@ _0818D4A0: .4byte 0x0000FFFF
 	thumb_func_end CreateTrainerCardSprite
 
 	thumb_func_start CreateMonPicSprite
-CreateMonPicSprite: @ 0x0818D4A4
+CreateMonPicSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1069,7 +1069,7 @@ CreateMonPicSprite: @ 0x0818D4A4
 	thumb_func_end CreateMonPicSprite
 
 	thumb_func_start CreateMonPicSprite_HandleDeoxys
-CreateMonPicSprite_HandleDeoxys: @ 0x0818D504
+CreateMonPicSprite_HandleDeoxys:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1108,7 +1108,7 @@ CreateMonPicSprite_HandleDeoxys: @ 0x0818D504
 	thumb_func_end CreateMonPicSprite_HandleDeoxys
 
 	thumb_func_start FreeAndDestroyMonPicSprite
-FreeAndDestroyMonPicSprite: @ 0x0818D54C
+FreeAndDestroyMonPicSprite:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1121,7 +1121,7 @@ FreeAndDestroyMonPicSprite: @ 0x0818D54C
 	thumb_func_end FreeAndDestroyMonPicSprite
 
 	thumb_func_start LoadMonPicInWindow
-LoadMonPicInWindow: @ 0x0818D560
+LoadMonPicInWindow:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r4, [sp, #0x18]
@@ -1148,7 +1148,7 @@ LoadMonPicInWindow: @ 0x0818D560
 	thumb_func_end LoadMonPicInWindow
 
 	thumb_func_start CreateTrainerCardMonIconSprite
-CreateTrainerCardMonIconSprite: @ 0x0818D590
+CreateTrainerCardMonIconSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1187,7 +1187,7 @@ CreateTrainerCardMonIconSprite: @ 0x0818D590
 	thumb_func_end CreateTrainerCardMonIconSprite
 
 	thumb_func_start CreateTrainerPicSprite
-CreateTrainerPicSprite: @ 0x0818D5D8
+CreateTrainerPicSprite:
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r5, r1, #0
@@ -1224,7 +1224,7 @@ CreateTrainerPicSprite: @ 0x0818D5D8
 	thumb_func_end CreateTrainerPicSprite
 
 	thumb_func_start FreeAndDestroyTrainerPicSprite
-FreeAndDestroyTrainerPicSprite: @ 0x0818D61C
+FreeAndDestroyTrainerPicSprite:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1237,7 +1237,7 @@ FreeAndDestroyTrainerPicSprite: @ 0x0818D61C
 	thumb_func_end FreeAndDestroyTrainerPicSprite
 
 	thumb_func_start LoadTrainerPicInWindow
-LoadTrainerPicInWindow: @ 0x0818D630
+LoadTrainerPicInWindow:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -1266,7 +1266,7 @@ LoadTrainerPicInWindow: @ 0x0818D630
 	thumb_func_end LoadTrainerPicInWindow
 
 	thumb_func_start CreateTrainerCardTrainerPicSprite
-CreateTrainerCardTrainerPicSprite: @ 0x0818D664
+CreateTrainerCardTrainerPicSprite:
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r5, r1, #0
@@ -1303,7 +1303,7 @@ CreateTrainerCardTrainerPicSprite: @ 0x0818D664
 	thumb_func_end CreateTrainerCardTrainerPicSprite
 
 	thumb_func_start PlayerGenderToFrontTrainerPicId_Debug
-PlayerGenderToFrontTrainerPicId_Debug: @ 0x0818D6A8
+PlayerGenderToFrontTrainerPicId_Debug:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

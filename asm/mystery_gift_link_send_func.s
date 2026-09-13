@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mevent_send_func
-mevent_send_func: @ 0x0801D86C
+mevent_send_func:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0

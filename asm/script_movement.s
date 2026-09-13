@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ScriptMovement_StartObjectMovementScript
-ScriptMovement_StartObjectMovementScript: @ 0x080D2B88
+ScriptMovement_StartObjectMovementScript:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r3, #0
@@ -49,7 +49,7 @@ _080D2BDC: .4byte ScriptMovement_MoveObjects
 	thumb_func_end ScriptMovement_StartObjectMovementScript
 
 	thumb_func_start ScriptMovement_IsObjectMovementFinished
-ScriptMovement_IsObjectMovementFinished: @ 0x080D2BE0
+ScriptMovement_IsObjectMovementFinished:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -89,7 +89,7 @@ _080D2C24:
 	thumb_func_end ScriptMovement_IsObjectMovementFinished
 
 	thumb_func_start ScriptMovement_UnfreezeObjectEvents
-ScriptMovement_UnfreezeObjectEvents: @ 0x080D2C2C
+ScriptMovement_UnfreezeObjectEvents:
 	push {r4, lr}
 	bl GetMoveObjectsTaskId
 	lsls r0, r0, #0x18
@@ -107,7 +107,7 @@ _080D2C46:
 	thumb_func_end ScriptMovement_UnfreezeObjectEvents
 
 	thumb_func_start ScriptMovement_StartMoveObjects
-ScriptMovement_StartMoveObjects: @ 0x080D2C4C
+ScriptMovement_StartMoveObjects:
 	push {r4, r5, lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -140,12 +140,12 @@ _080D2C6C:
 	bx r0
 	.align 2, 0
 _080D2C88: .4byte ScriptMovement_MoveObjects
-_080D2C8C: .4byte 0x03005B68
+_080D2C8C: .4byte sTaskWork1
 _080D2C90: .4byte 0x0000FFFF
 	thumb_func_end ScriptMovement_StartMoveObjects
 
 	thumb_func_start GetMoveObjectsTaskId
-GetMoveObjectsTaskId: @ 0x080D2C94
+GetMoveObjectsTaskId:
 	push {lr}
 	ldr r0, _080D2CA4
 	bl FindTaskIdByFunc
@@ -158,7 +158,7 @@ _080D2CA4: .4byte ScriptMovement_MoveObjects
 	thumb_func_end GetMoveObjectsTaskId
 
 	thumb_func_start ScriptMovement_TryAddNewMovement
-ScriptMovement_TryAddNewMovement: @ 0x080D2CA8
+ScriptMovement_TryAddNewMovement:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -216,7 +216,7 @@ _080D2D06:
 	thumb_func_end ScriptMovement_TryAddNewMovement
 
 	thumb_func_start GetMovementScriptIdFromObjectEventId
-GetMovementScriptIdFromObjectEventId: @ 0x080D2D14
+GetMovementScriptIdFromObjectEventId:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -236,7 +236,7 @@ _080D2D2C:
 	adds r0, r2, #0
 	b _080D2D4A
 	.align 2, 0
-_080D2D38: .4byte 0x03005B68
+_080D2D38: .4byte sTaskWork1
 _080D2D3C:
 	adds r0, r2, #1
 	lsls r0, r0, #0x18
@@ -252,7 +252,7 @@ _080D2D4A:
 	thumb_func_end GetMovementScriptIdFromObjectEventId
 
 	thumb_func_start LoadObjectEventIdPtrFromMovementScript
-LoadObjectEventIdPtrFromMovementScript: @ 0x080D2D50
+LoadObjectEventIdPtrFromMovementScript:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -280,11 +280,11 @@ _080D2D7C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D2D80: .4byte 0x03005B68
+_080D2D80: .4byte sTaskWork1
 	thumb_func_end LoadObjectEventIdPtrFromMovementScript
 
 	thumb_func_start SetObjectEventIdAtMovementScript
-SetObjectEventIdAtMovementScript: @ 0x080D2D84
+SetObjectEventIdAtMovementScript:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r2, #0
@@ -305,7 +305,7 @@ SetObjectEventIdAtMovementScript: @ 0x080D2D84
 	thumb_func_end SetObjectEventIdAtMovementScript
 
 	thumb_func_start LoadObjectEventIdFromMovementScript
-LoadObjectEventIdFromMovementScript: @ 0x080D2DA8
+LoadObjectEventIdFromMovementScript:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r2, #0
@@ -326,7 +326,7 @@ LoadObjectEventIdFromMovementScript: @ 0x080D2DA8
 	thumb_func_end LoadObjectEventIdFromMovementScript
 
 	thumb_func_start ClearMovementScriptFinished
-ClearMovementScriptFinished: @ 0x080D2DCC
+ClearMovementScriptFinished:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -348,11 +348,11 @@ ClearMovementScriptFinished: @ 0x080D2DCC
 	bx lr
 	.align 2, 0
 _080D2DF4: .4byte gBitTable
-_080D2DF8: .4byte 0x03005B60
+_080D2DF8: .4byte gTasks
 	thumb_func_end ClearMovementScriptFinished
 
 	thumb_func_start SetMovementScriptFinished
-SetMovementScriptFinished: @ 0x080D2DFC
+SetMovementScriptFinished:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -370,12 +370,12 @@ SetMovementScriptFinished: @ 0x080D2DFC
 	strh r0, [r2, #8]
 	bx lr
 	.align 2, 0
-_080D2E1C: .4byte 0x03005B60
+_080D2E1C: .4byte gTasks
 _080D2E20: .4byte gBitTable
 	thumb_func_end SetMovementScriptFinished
 
 	thumb_func_start IsMovementScriptFinished
-IsMovementScriptFinished: @ 0x080D2E24
+IsMovementScriptFinished:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -396,7 +396,7 @@ IsMovementScriptFinished: @ 0x080D2E24
 	movs r0, #0
 	b _080D2E56
 	.align 2, 0
-_080D2E4C: .4byte 0x03005B60
+_080D2E4C: .4byte gTasks
 _080D2E50: .4byte gBitTable
 _080D2E54:
 	movs r0, #1
@@ -407,7 +407,7 @@ _080D2E56:
 	thumb_func_end IsMovementScriptFinished
 
 	thumb_func_start npc_obj_offscreen_culling_and_flag_update
-npc_obj_offscreen_culling_and_flag_update: @ 0x080D2E5C
+npc_obj_offscreen_culling_and_flag_update:
 	lsls r0, r0, #0x18
 	ldr r2, _080D2E68
 	lsrs r0, r0, #0x16
@@ -419,7 +419,7 @@ _080D2E68: .4byte sMovementScripts
 	thumb_func_end npc_obj_offscreen_culling_and_flag_update
 
 	thumb_func_start GetMovementScript
-GetMovementScript: @ 0x080D2E6C
+GetMovementScript:
 	lsls r0, r0, #0x18
 	ldr r1, _080D2E78
 	lsrs r0, r0, #0x16
@@ -431,7 +431,7 @@ _080D2E78: .4byte sMovementScripts
 	thumb_func_end GetMovementScript
 
 	thumb_func_start ScriptMovement_AddNewMovement
-ScriptMovement_AddNewMovement: @ 0x080D2E7C
+ScriptMovement_AddNewMovement:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -464,7 +464,7 @@ ScriptMovement_AddNewMovement: @ 0x080D2E7C
 	thumb_func_end ScriptMovement_AddNewMovement
 
 	thumb_func_start UnfreezeObjects
-UnfreezeObjects: @ 0x080D2EBC
+UnfreezeObjects:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -497,12 +497,12 @@ _080D2EE6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D2EF8: .4byte 0x03005B68
+_080D2EF8: .4byte sTaskWork1
 _080D2EFC: .4byte gObjectEvents
 	thumb_func_end UnfreezeObjects
 
 	thumb_func_start ScriptMovement_MoveObjects
-ScriptMovement_MoveObjects: @ 0x080D2F00
+ScriptMovement_MoveObjects:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -539,7 +539,7 @@ _080D2F30:
 	thumb_func_end ScriptMovement_MoveObjects
 
 	thumb_func_start ScriptMovement_TakeStep
-ScriptMovement_TakeStep: @ 0x080D2F44
+ScriptMovement_TakeStep:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}

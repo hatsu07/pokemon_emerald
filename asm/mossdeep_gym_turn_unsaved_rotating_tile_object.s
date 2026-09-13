@@ -5,7 +5,7 @@
 
 
 	thumb_func_start TurnUnsavedRotatingTileObject
-TurnUnsavedRotatingTileObject: @ 0x081A8B14
+TurnUnsavedRotatingTileObject:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -63,7 +63,7 @@ _081A8B7C:
 	movs r2, #0
 	b _081A8B9A
 	.align 2, 0
-_081A8B80: .4byte 0x03005AEC
+_081A8B80: .4byte gSaveBlock1Ptr
 _081A8B84: .4byte GYM_STATE
 _081A8B88:
 	cmp r1, #0

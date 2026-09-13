@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start Task_RunPerStepCallback
-Task_RunPerStepCallback: @ 0x0809D164
+Task_RunPerStepCallback:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -23,12 +23,12 @@ Task_RunPerStepCallback: @ 0x0809D164
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809D188: .4byte 0x03005B60
+_0809D188: .4byte gTasks
 _0809D18C: .4byte sPerStepCallbacks
 	thumb_func_end Task_RunPerStepCallback
 
 	thumb_func_start RunTimeBasedEvents
-RunTimeBasedEvents: @ 0x0809D190
+RunTimeBasedEvents:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -73,7 +73,7 @@ _0809D1DC: .4byte gMain
 	thumb_func_end RunTimeBasedEvents
 
 	thumb_func_start Task_RunTimeBasedEvents
-Task_RunTimeBasedEvents: @ 0x0809D1E0
+Task_RunTimeBasedEvents:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -96,11 +96,11 @@ _0809D208:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809D210: .4byte 0x03005B68
+_0809D210: .4byte sTaskWork1
 	thumb_func_end Task_RunTimeBasedEvents
 
 	thumb_func_start SetUpFieldTasks
-SetUpFieldTasks: @ 0x0809D214
+SetUpFieldTasks:
 	push {r4, r5, lr}
 	ldr r5, _0809D270
 	adds r0, r5, #0
@@ -146,13 +146,13 @@ _0809D26A:
 	bx r0
 	.align 2, 0
 _0809D270: .4byte Task_RunPerStepCallback
-_0809D274: .4byte 0x03005B60
+_0809D274: .4byte gTasks
 _0809D278: .4byte Task_MuddySlope
 _0809D27C: .4byte Task_RunTimeBasedEvents
 	thumb_func_end SetUpFieldTasks
 
 	thumb_func_start ActivatePerStepCallback
-ActivatePerStepCallback: @ 0x0809D280
+ActivatePerStepCallback:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -182,7 +182,7 @@ _0809D2A4:
 	b _0809D2C2
 	.align 2, 0
 _0809D2B8: .4byte Task_RunPerStepCallback
-_0809D2BC: .4byte 0x03005B68
+_0809D2BC: .4byte sTaskWork1
 _0809D2C0:
 	strh r4, [r1]
 _0809D2C2:
@@ -192,7 +192,7 @@ _0809D2C2:
 	thumb_func_end ActivatePerStepCallback
 
 	thumb_func_start ResetFieldTasksArgs
-ResetFieldTasksArgs: @ 0x0809D2C8
+ResetFieldTasksArgs:
 	push {lr}
 	ldr r0, _0809D2F8
 	bl FindTaskIdByFunc
@@ -218,17 +218,17 @@ _0809D2F2:
 	.align 2, 0
 _0809D2F8: .4byte Task_RunPerStepCallback
 _0809D2FC: .4byte Task_RunTimeBasedEvents
-_0809D300: .4byte 0x03005B68
+_0809D300: .4byte sTaskWork1
 	thumb_func_end ResetFieldTasksArgs
 
 	thumb_func_start DummyPerStepCallback
-DummyPerStepCallback: @ 0x0809D304
+DummyPerStepCallback:
 	bx lr
 	.align 2, 0
 	thumb_func_end DummyPerStepCallback
 
 	thumb_func_start GetPacifidlogBridgeMetatileOffsets
-GetPacifidlogBridgeMetatileOffsets: @ 0x0809D308
+GetPacifidlogBridgeMetatileOffsets:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x18
@@ -277,7 +277,7 @@ _0809D358:
 	thumb_func_end GetPacifidlogBridgeMetatileOffsets
 
 	thumb_func_start SetPacifidlogBridgeMetatiles
-SetPacifidlogBridgeMetatiles: @ 0x0809D360
+SetPacifidlogBridgeMetatiles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -345,7 +345,7 @@ _0809D3DE:
 	thumb_func_end SetPacifidlogBridgeMetatiles
 
 	thumb_func_start UpdateHalfSubmergedBridgeMetatiles
-UpdateHalfSubmergedBridgeMetatiles: @ 0x0809D3E8
+UpdateHalfSubmergedBridgeMetatiles:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -366,7 +366,7 @@ _0809D408: .4byte gFieldTasksData_084E89AC
 	thumb_func_end UpdateHalfSubmergedBridgeMetatiles
 
 	thumb_func_start UpdateFullySubmergedBridgeMetatiles
-UpdateFullySubmergedBridgeMetatiles: @ 0x0809D40C
+UpdateFullySubmergedBridgeMetatiles:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -387,7 +387,7 @@ _0809D42C: .4byte gFieldTasksData_084E89CC
 	thumb_func_end UpdateFullySubmergedBridgeMetatiles
 
 	thumb_func_start UpdateFloatingBridgeMetatiles
-UpdateFloatingBridgeMetatiles: @ 0x0809D430
+UpdateFloatingBridgeMetatiles:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -408,7 +408,7 @@ _0809D450: .4byte gFieldTasksData_084E89EC
 	thumb_func_end UpdateFloatingBridgeMetatiles
 
 	thumb_func_start StandingOnNewPacifidlogBridge
-StandingOnNewPacifidlogBridge: @ 0x0809D454
+StandingOnNewPacifidlogBridge:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -491,7 +491,7 @@ _0809D4E0:
 	thumb_func_end StandingOnNewPacifidlogBridge
 
 	thumb_func_start StandingOnSamePacifidlogBridge
-StandingOnSamePacifidlogBridge: @ 0x0809D4F0
+StandingOnSamePacifidlogBridge:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -574,7 +574,7 @@ _0809D57C:
 	thumb_func_end StandingOnSamePacifidlogBridge
 
 	thumb_func_start PacifidlogBridgePerStepCallback
-PacifidlogBridgePerStepCallback: @ 0x0809D58C
+PacifidlogBridgePerStepCallback:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -600,7 +600,7 @@ PacifidlogBridgePerStepCallback: @ 0x0809D58C
 	beq _0809D5CA
 	b _0809D6F6
 	.align 2, 0
-_0809D5C0: .4byte 0x03005B68
+_0809D5C0: .4byte sTaskWork1
 _0809D5C4:
 	cmp r0, #2
 	beq _0809D6B4
@@ -761,7 +761,7 @@ _0809D6F6:
 	thumb_func_end PacifidlogBridgePerStepCallback
 
 	thumb_func_start SetLoweredForetreeBridgeMetatile
-SetLoweredForetreeBridgeMetatile: @ 0x0809D700
+SetLoweredForetreeBridgeMetatile:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -813,7 +813,7 @@ _0809D760: .4byte 0x257
 	thumb_func_end SetLoweredForetreeBridgeMetatile
 
 	thumb_func_start SetNormalFortreeBridgeMetatile
-SetNormalFortreeBridgeMetatile: @ 0x0809D764
+SetNormalFortreeBridgeMetatile:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -865,7 +865,7 @@ _0809D7C4: .4byte 0x256
 	thumb_func_end SetNormalFortreeBridgeMetatile
 
 	thumb_func_start FortreeBridgePerStepCallback
-FortreeBridgePerStepCallback: @ 0x0809D7C8
+FortreeBridgePerStepCallback:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -895,7 +895,7 @@ FortreeBridgePerStepCallback: @ 0x0809D7C8
 	beq _0809D810
 	b _0809D9CE
 	.align 2, 0
-_0809D804: .4byte 0x03005B68
+_0809D804: .4byte sTaskWork1
 _0809D808:
 	cmp r5, #2
 	bne _0809D80E
@@ -1124,7 +1124,7 @@ _0809D9CE:
 	thumb_func_end FortreeBridgePerStepCallback
 
 	thumb_func_start CoordInIcePuzzleRegion
-CoordInIcePuzzleRegion: @ 0x0809D9E0
+CoordInIcePuzzleRegion:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -1162,7 +1162,7 @@ _0809DA1E:
 	thumb_func_end CoordInIcePuzzleRegion
 
 	thumb_func_start MarkIcePuzzleCoordVisited
-MarkIcePuzzleCoordVisited: @ 0x0809DA24
+MarkIcePuzzleCoordVisited:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	asrs r5, r0, #0x10
@@ -1193,7 +1193,7 @@ _0809DA58: .4byte gFieldTasksData_084E8A0C
 	thumb_func_end MarkIcePuzzleCoordVisited
 
 	thumb_func_start IsIcePuzzleCoordVisited
-IsIcePuzzleCoordVisited: @ 0x0809DA5C
+IsIcePuzzleCoordVisited:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	asrs r5, r0, #0x10
@@ -1231,7 +1231,7 @@ _0809DA9A:
 	thumb_func_end IsIcePuzzleCoordVisited
 
 	thumb_func_start SetSootopolisGymCrackedIceMetatiles
-SetSootopolisGymCrackedIceMetatiles: @ 0x0809DAA0
+SetSootopolisGymCrackedIceMetatiles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1283,7 +1283,7 @@ _0809DAF8: .4byte 0x0000020E
 	thumb_func_end SetSootopolisGymCrackedIceMetatiles
 
 	thumb_func_start SootopolisGymIcePerStepCallback
-SootopolisGymIcePerStepCallback: @ 0x0809DAFC
+SootopolisGymIcePerStepCallback:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1303,7 +1303,7 @@ SootopolisGymIcePerStepCallback: @ 0x0809DAFC
 	beq _0809DB30
 	b _0809DC7E
 	.align 2, 0
-_0809DB20: .4byte 0x03005B68
+_0809DB20: .4byte sTaskWork1
 _0809DB24:
 	cmp r0, #2
 	beq _0809DBDE
@@ -1485,7 +1485,7 @@ _0809DC88: .4byte 0x206
 	thumb_func_end SootopolisGymIcePerStepCallback
 
 	thumb_func_start AshGrassPerStepCallback
-AshGrassPerStepCallback: @ 0x0809DC8C
+AshGrassPerStepCallback:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1549,7 +1549,7 @@ _0809DCC6:
 	bl StartAshFieldEffect
 	b _0809DD2E
 	.align 2, 0
-_0809DD10: .4byte 0x03005B68
+_0809DD10: .4byte sTaskWork1
 _0809DD14: .4byte 0x0000020A
 _0809DD18: .4byte 0x212
 _0809DD1C:
@@ -1590,7 +1590,7 @@ _0809DD64: .4byte 0x0000270E
 	thumb_func_end AshGrassPerStepCallback
 
 	thumb_func_start SetCrackedFloorHoleMetatile
-SetCrackedFloorHoleMetatile: @ 0x0809DD68
+SetCrackedFloorHoleMetatile:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	asrs r5, r0, #0x10
@@ -1620,7 +1620,7 @@ _0809DDA0: .4byte 0x237
 	thumb_func_end SetCrackedFloorHoleMetatile
 
 	thumb_func_start CrackedFloorPerStepCallback
-CrackedFloorPerStepCallback: @ 0x0809DDA4
+CrackedFloorPerStepCallback:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1733,7 +1733,7 @@ _0809DE72:
 	strh r0, [r5, #0xc]
 	b _0809DEAA
 	.align 2, 0
-_0809DE8C: .4byte 0x03005B68
+_0809DE8C: .4byte sTaskWork1
 _0809DE90: .4byte 0x4022
 _0809DE94:
 	movs r2, #0xe
@@ -1756,7 +1756,7 @@ _0809DEAA:
 	thumb_func_end CrackedFloorPerStepCallback
 
 	thumb_func_start SetMuddySlopeMetatile
-SetMuddySlopeMetatile: @ 0x0809DEB4
+SetMuddySlopeMetatile:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x10
@@ -1806,7 +1806,7 @@ _0809DF0C: .4byte gFieldTasksData_084E8A40
 	thumb_func_end SetMuddySlopeMetatile
 
 	thumb_func_start Task_MuddySlope
-Task_MuddySlope: @ 0x0809DF10
+Task_MuddySlope:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1843,8 +1843,8 @@ Task_MuddySlope: @ 0x0809DF10
 	beq _0809DF8C
 	b _0809DFE0
 	.align 2, 0
-_0809DF58: .4byte 0x03005B68
-_0809DF5C: .4byte 0x03005AEC
+_0809DF58: .4byte sTaskWork1
+_0809DF5C: .4byte gSaveBlock1Ptr
 _0809DF60:
 	strh r7, [r4]
 	mov r0, sp

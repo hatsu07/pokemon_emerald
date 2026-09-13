@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AnimTask_ShakeMon
-AnimTask_ShakeMon: @ 0x080D4A30
+AnimTask_ShakeMon:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -56,12 +56,12 @@ _080D4A90:
 	bx r0
 	.align 2, 0
 _080D4A98: .4byte gSprites
-_080D4A9C: .4byte 0x03005B60
+_080D4A9C: .4byte gTasks
 _080D4AA0: .4byte AnimTask_ShakeMonStep
 	thumb_func_end AnimTask_ShakeMon
 
 	thumb_func_start AnimTask_ShakeMonStep
-AnimTask_ShakeMonStep: @ 0x080D4AA4
+AnimTask_ShakeMonStep:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -92,7 +92,7 @@ AnimTask_ShakeMonStep: @ 0x080D4AA4
 	strh r0, [r1, #0x24]
 	b _080D4AEA
 	.align 2, 0
-_080D4AE0: .4byte 0x03005B60
+_080D4AE0: .4byte gTasks
 _080D4AE4: .4byte gSprites
 _080D4AE8:
 	strh r5, [r1, #0x24]
@@ -156,7 +156,7 @@ _080D4B4E:
 	thumb_func_end AnimTask_ShakeMonStep
 
 	thumb_func_start AnimTask_ShakeMon2
-AnimTask_ShakeMon2: @ 0x080D4B54
+AnimTask_ShakeMon2:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -275,12 +275,12 @@ _080D4C2A:
 	.align 2, 0
 _080D4C30: .4byte gSprites
 _080D4C34: .4byte gBattleAnimArgs
-_080D4C38: .4byte 0x03005B60
+_080D4C38: .4byte gTasks
 _080D4C3C: .4byte AnimTask_ShakeMon2Step
 	thumb_func_end AnimTask_ShakeMon2
 
 	thumb_func_start AnimTask_ShakeMon2Step
-AnimTask_ShakeMon2Step: @ 0x080D4C40
+AnimTask_ShakeMon2Step:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -316,7 +316,7 @@ AnimTask_ShakeMon2Step: @ 0x080D4C40
 	strh r0, [r4, #0x24]
 	b _080D4C8E
 	.align 2, 0
-_080D4C84: .4byte 0x03005B60
+_080D4C84: .4byte gTasks
 _080D4C88: .4byte gSprites
 _080D4C8C:
 	strh r5, [r4, #0x24]
@@ -388,7 +388,7 @@ _080D4CFC:
 	thumb_func_end AnimTask_ShakeMon2Step
 
 	thumb_func_start AnimTask_ShakeMonInPlace
-AnimTask_ShakeMonInPlace: @ 0x080D4D08
+AnimTask_ShakeMonInPlace:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -449,12 +449,12 @@ _080D4D7A:
 	bx r0
 	.align 2, 0
 _080D4D80: .4byte gSprites
-_080D4D84: .4byte 0x03005B60
+_080D4D84: .4byte gTasks
 _080D4D88: .4byte AnimTask_ShakeMonInPlaceStep
 	thumb_func_end AnimTask_ShakeMonInPlace
 
 	thumb_func_start AnimTask_ShakeMonInPlaceStep
-AnimTask_ShakeMonInPlaceStep: @ 0x080D4D8C
+AnimTask_ShakeMonInPlaceStep:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -500,7 +500,7 @@ _080D4DAA:
 	adds r3, r2, #0
 	b _080D4E16
 	.align 2, 0
-_080D4DE4: .4byte 0x03005B60
+_080D4DE4: .4byte gTasks
 _080D4DE8: .4byte gSprites
 _080D4DEC:
 	ldr r3, _080D4E78
@@ -619,7 +619,7 @@ _080D4EC0:
 	thumb_func_end AnimTask_ShakeMonInPlaceStep
 
 	thumb_func_start AnimTask_ShakeAndSinkMon
-AnimTask_ShakeAndSinkMon: @ 0x080D4EC8
+AnimTask_ShakeAndSinkMon:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -657,19 +657,19 @@ AnimTask_ShakeAndSinkMon: @ 0x080D4EC8
 	thumb_func_end AnimTask_ShakeAndSinkMon
 
 	thumb_func_start AnimTask_ShakeAndSinkMon_Return
-AnimTask_ShakeAndSinkMon_Return: @ 0x080D4F10
+AnimTask_ShakeAndSinkMon_Return:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.align 2, 0
 _080D4F18: .4byte gBattleAnimArgs
 _080D4F1C: .4byte gSprites
-_080D4F20: .4byte 0x03005B60
+_080D4F20: .4byte gTasks
 _080D4F24: .4byte AnimTask_ShakeAndSinkMonStep
 	thumb_func_end AnimTask_ShakeAndSinkMon_Return
 
 	thumb_func_start AnimTask_ShakeAndSinkMonStep
-AnimTask_ShakeAndSinkMonStep: @ 0x080D4F28
+AnimTask_ShakeAndSinkMonStep:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -742,12 +742,12 @@ _080D4FAC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D4FB4: .4byte 0x03005B60
+_080D4FB4: .4byte gTasks
 _080D4FB8: .4byte gSprites
 	thumb_func_end AnimTask_ShakeAndSinkMonStep
 
 	thumb_func_start AnimTask_TranslateMonElliptical
-AnimTask_TranslateMonElliptical: @ 0x080D4FBC
+AnimTask_TranslateMonElliptical:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -809,12 +809,12 @@ _080D5006:
 	bx r0
 	.align 2, 0
 _080D5030: .4byte gBattleAnimArgs
-_080D5034: .4byte 0x03005B60
+_080D5034: .4byte gTasks
 _080D5038: .4byte AnimTask_TranslateMonElliptical_Step
 	thumb_func_end AnimTask_TranslateMonElliptical
 
 	thumb_func_start AnimTask_TranslateMonElliptical_Step
-AnimTask_TranslateMonElliptical_Step: @ 0x080D503C
+AnimTask_TranslateMonElliptical_Step:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -871,12 +871,12 @@ _080D50A6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D50AC: .4byte 0x03005B60
+_080D50AC: .4byte gTasks
 _080D50B0: .4byte gSprites
 	thumb_func_end AnimTask_TranslateMonElliptical_Step
 
 	thumb_func_start AnimTask_TranslateMonEllipticalRespectSide
-AnimTask_TranslateMonEllipticalRespectSide: @ 0x080D50B4
+AnimTask_TranslateMonEllipticalRespectSide:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -902,7 +902,7 @@ _080D50E0: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_TranslateMonEllipticalRespectSide
 
 	thumb_func_start DoHorizontalLunge
-DoHorizontalLunge: @ 0x080D50E4
+DoHorizontalLunge:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r4, #0
@@ -957,7 +957,7 @@ _080D5154: .4byte TranslateMonSpriteLinear
 	thumb_func_end DoHorizontalLunge
 
 	thumb_func_start ReverseHorizontalLungeDirection
-ReverseHorizontalLungeDirection: @ 0x080D5158
+ReverseHorizontalLungeDirection:
 	push {lr}
 	ldrh r1, [r0, #0x36]
 	strh r1, [r0, #0x2e]
@@ -976,7 +976,7 @@ _080D5178: .4byte DestroyAnimSprite
 	thumb_func_end ReverseHorizontalLungeDirection
 
 	thumb_func_start DoVerticalDip
-DoVerticalDip: @ 0x080D517C
+DoVerticalDip:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r2, r4, #0
@@ -1013,7 +1013,7 @@ _080D51C4: .4byte TranslateMonSpriteLinear
 	thumb_func_end DoVerticalDip
 
 	thumb_func_start ReverseVerticalDipDirection
-ReverseVerticalDipDirection: @ 0x080D51C8
+ReverseVerticalDipDirection:
 	push {lr}
 	ldrh r1, [r0, #0x36]
 	strh r1, [r0, #0x2e]
@@ -1032,7 +1032,7 @@ _080D51E8: .4byte DestroyAnimSprite
 	thumb_func_end ReverseVerticalDipDirection
 
 	thumb_func_start SlideMonToOriginalPos
-SlideMonToOriginalPos: @ 0x080D51EC
+SlideMonToOriginalPos:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -1125,7 +1125,7 @@ _080D52A4: .4byte SlideMonToOriginalPosStep
 	thumb_func_end SlideMonToOriginalPos
 
 	thumb_func_start SlideMonToOriginalPosStep
-SlideMonToOriginalPosStep: @ 0x080D52A8
+SlideMonToOriginalPosStep:
 	push {r4, r5, r6, lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x3c]
@@ -1189,7 +1189,7 @@ _080D5312:
 	thumb_func_end SlideMonToOriginalPosStep
 
 	thumb_func_start SlideMonToOffset
-SlideMonToOffset: @ 0x080D5318
+SlideMonToOffset:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, _080D532C
@@ -1276,7 +1276,7 @@ _080D53C8: .4byte TranslateMonSpriteLinearFixedPoint
 	thumb_func_end SlideMonToOffset
 
 	thumb_func_start SlideMonToOffsetAndBack
-SlideMonToOffsetAndBack: @ 0x080D53CC
+SlideMonToOffsetAndBack:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r2, r6, #0
@@ -1381,7 +1381,7 @@ _080D54A0: .4byte TranslateMonSpriteLinearFixedPoint
 	thumb_func_end SlideMonToOffsetAndBack
 
 	thumb_func_start SlideMonToOffsetAndBack_End
-SlideMonToOffsetAndBack_End: @ 0x080D54A4
+SlideMonToOffsetAndBack_End:
 	push {r4, lr}
 	ldr r4, _080D54D0
 	movs r1, #0x38
@@ -1408,7 +1408,7 @@ _080D54D0: .4byte gSprites
 	thumb_func_end SlideMonToOffsetAndBack_End
 
 	thumb_func_start AnimTask_WindUpLunge
-AnimTask_WindUpLunge: @ 0x080D54D4
+AnimTask_WindUpLunge:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1474,12 +1474,12 @@ _080D5506:
 	.align 2, 0
 _080D5558: .4byte gBattleAnimArgs
 _080D555C: .4byte gBattleAnimAttacker
-_080D5560: .4byte 0x03005B60
+_080D5560: .4byte gTasks
 _080D5564: .4byte AnimTask_WindUpLungePart1
 	thumb_func_end AnimTask_WindUpLunge
 
 	thumb_func_start AnimTask_WindUpLungePart1
-AnimTask_WindUpLungePart1: @ 0x080D5568
+AnimTask_WindUpLungePart1:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1524,13 +1524,13 @@ _080D55B8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D55C0: .4byte 0x03005B60
+_080D55C0: .4byte gTasks
 _080D55C4: .4byte gSprites
 _080D55C8: .4byte AnimTask_WindUpLungePart2
 	thumb_func_end AnimTask_WindUpLungePart1
 
 	thumb_func_start AnimTask_WindUpLungePart2
-AnimTask_WindUpLungePart2: @ 0x080D55CC
+AnimTask_WindUpLungePart2:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1549,7 +1549,7 @@ AnimTask_WindUpLungePart2: @ 0x080D55CC
 	strh r0, [r4, #0x10]
 	b _080D5628
 	.align 2, 0
-_080D55F0: .4byte 0x03005B60
+_080D55F0: .4byte gTasks
 _080D55F4:
 	ldrb r0, [r4, #8]
 	ldrh r2, [r4, #0x12]
@@ -1585,7 +1585,7 @@ _080D5630: .4byte gSprites
 	thumb_func_end AnimTask_WindUpLungePart2
 
 	thumb_func_start AnimTask_SlideOffScreen
-AnimTask_SlideOffScreen: @ 0x080D5634
+AnimTask_SlideOffScreen:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1654,7 +1654,7 @@ _080D569C:
 	ldrh r0, [r0, #2]
 	b _080D56CE
 	.align 2, 0
-_080D56BC: .4byte 0x03005B60
+_080D56BC: .4byte gTasks
 _080D56C0: .4byte gBattleAnimTarget
 _080D56C4: .4byte gBattleAnimArgs
 _080D56C8:
@@ -1675,12 +1675,12 @@ _080D56DC:
 	bx r0
 	.align 2, 0
 _080D56E4: .4byte gBattleAnimArgs
-_080D56E8: .4byte 0x03005B60
+_080D56E8: .4byte gTasks
 _080D56EC: .4byte AnimTask_SlideOffScreen_Step
 	thumb_func_end AnimTask_SlideOffScreen
 
 	thumb_func_start AnimTask_SlideOffScreen_Step
-AnimTask_SlideOffScreen_Step: @ 0x080D56F0
+AnimTask_SlideOffScreen_Step:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1716,12 +1716,12 @@ _080D572E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D5734: .4byte 0x03005B60
+_080D5734: .4byte gTasks
 _080D5738: .4byte gSprites
 	thumb_func_end AnimTask_SlideOffScreen_Step
 
 	thumb_func_start AnimTask_SwayMon
-AnimTask_SwayMon: @ 0x080D573C
+AnimTask_SwayMon:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1764,7 +1764,7 @@ _080D5758:
 	.align 2, 0
 _080D578C: .4byte gBattleAnimAttacker
 _080D5790: .4byte gBattleAnimArgs
-_080D5794: .4byte 0x03005B60
+_080D5794: .4byte gTasks
 _080D5798:
 	ldr r0, _080D57B4
 	ldrb r0, [r0]
@@ -1783,12 +1783,12 @@ _080D579C:
 	bx r0
 	.align 2, 0
 _080D57B4: .4byte gBattleAnimTarget
-_080D57B8: .4byte 0x03005B60
+_080D57B8: .4byte gTasks
 _080D57BC: .4byte AnimTask_SwayMonStep
 	thumb_func_end AnimTask_SwayMon
 
 	thumb_func_start AnimTask_SwayMonStep
-AnimTask_SwayMonStep: @ 0x080D57C0
+AnimTask_SwayMonStep:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1829,7 +1829,7 @@ AnimTask_SwayMonStep: @ 0x080D57C0
 	adds r4, r2, #0
 	b _080D585E
 	.align 2, 0
-_080D5810: .4byte 0x03005B60
+_080D5810: .4byte gTasks
 _080D5814: .4byte gSprites
 _080D5818:
 	ldrb r0, [r4, #0x12]
@@ -1939,11 +1939,11 @@ _080D58D4:
 	bx r0
 	.align 2, 0
 _080D58E0: .4byte gSprites
-_080D58E4: .4byte 0x03005B60
+_080D58E4: .4byte gTasks
 	thumb_func_end AnimTask_SwayMonStep
 
 	thumb_func_start AnimTask_ScaleMonAndRestore
-AnimTask_ScaleMonAndRestore: @ 0x080D58E8
+AnimTask_ScaleMonAndRestore:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1982,12 +1982,12 @@ AnimTask_ScaleMonAndRestore: @ 0x080D58E8
 	bx r0
 	.align 2, 0
 _080D5934: .4byte gBattleAnimArgs
-_080D5938: .4byte 0x03005B60
+_080D5938: .4byte gTasks
 _080D593C: .4byte AnimTask_ScaleMonAndRestoreStep
 	thumb_func_end AnimTask_ScaleMonAndRestore
 
 	thumb_func_start AnimTask_ScaleMonAndRestoreStep
-AnimTask_ScaleMonAndRestoreStep: @ 0x080D5940
+AnimTask_ScaleMonAndRestoreStep:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2036,7 +2036,7 @@ AnimTask_ScaleMonAndRestoreStep: @ 0x080D5940
 	strh r1, [r4, #0xe]
 	b _080D59B0
 	.align 2, 0
-_080D59A0: .4byte 0x03005B60
+_080D59A0: .4byte gTasks
 _080D59A4:
 	adds r0, r6, #0
 	bl ResetSpriteRotScale
@@ -2050,7 +2050,7 @@ _080D59B0:
 	thumb_func_end AnimTask_ScaleMonAndRestoreStep
 
 	thumb_func_start AnimTask_RotateMonSpriteToSide
-AnimTask_RotateMonSpriteToSide: @ 0x080D59B8
+AnimTask_RotateMonSpriteToSide:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2081,7 +2081,7 @@ AnimTask_RotateMonSpriteToSide: @ 0x080D59B8
 	b _080D5A08
 	.align 2, 0
 _080D59F4: .4byte gBattleAnimArgs
-_080D59F8: .4byte 0x03005B60
+_080D59F8: .4byte gTasks
 _080D59FC:
 	ldrh r0, [r4]
 	ldrh r1, [r4, #2]
@@ -2111,7 +2111,7 @@ _080D5A08:
 	strh r0, [r5, #0x16]
 	b _080D5A60
 	.align 2, 0
-_080D5A34: .4byte 0x03005B60
+_080D5A34: .4byte gTasks
 _080D5A38: .4byte gBattleAnimArgs
 _080D5A3C:
 	movs r1, #4
@@ -2171,12 +2171,12 @@ _080D5A8C:
 	bx r0
 	.align 2, 0
 _080D5AA4: .4byte gBattleAnimTarget
-_080D5AA8: .4byte 0x03005B60
+_080D5AA8: .4byte gTasks
 _080D5AAC: .4byte AnimTask_RotateMonSpriteToSide_Step
 	thumb_func_end AnimTask_RotateMonSpriteToSide
 
 	thumb_func_start AnimTask_RotateMonToSideAndRestore
-AnimTask_RotateMonToSideAndRestore: @ 0x080D5AB0
+AnimTask_RotateMonToSideAndRestore:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2207,7 +2207,7 @@ AnimTask_RotateMonToSideAndRestore: @ 0x080D5AB0
 	b _080D5AFA
 	.align 2, 0
 _080D5AEC: .4byte gBattleAnimArgs
-_080D5AF0: .4byte 0x03005B60
+_080D5AF0: .4byte gTasks
 _080D5AF4: .4byte gBattleAnimAttacker
 _080D5AF8:
 	ldr r0, _080D5B28
@@ -2238,7 +2238,7 @@ _080D5B0C:
 	.align 2, 0
 _080D5B28: .4byte gBattleAnimTarget
 _080D5B2C: .4byte gBattleAnimArgs
-_080D5B30: .4byte 0x03005B60
+_080D5B30: .4byte gTasks
 _080D5B34:
 	ldr r3, _080D5B84
 	lsls r4, r5, #2
@@ -2281,12 +2281,12 @@ _080D5B4E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D5B84: .4byte 0x03005B60
+_080D5B84: .4byte gTasks
 _080D5B88: .4byte AnimTask_RotateMonSpriteToSide_Step
 	thumb_func_end AnimTask_RotateMonToSideAndRestore
 
 	thumb_func_start AnimTask_RotateMonSpriteToSide_Step
-AnimTask_RotateMonSpriteToSide_Step: @ 0x080D5B8C
+AnimTask_RotateMonSpriteToSide_Step:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2331,7 +2331,7 @@ _080D5BC0:
 	beq _080D5BF6
 	b _080D5BEE
 	.align 2, 0
-_080D5BE4: .4byte 0x03005B60
+_080D5BE4: .4byte gTasks
 _080D5BE8:
 	ldrb r0, [r4, #0x12]
 	bl ResetSpriteRotScale
@@ -2355,7 +2355,7 @@ _080D5C06:
 	thumb_func_end AnimTask_RotateMonSpriteToSide_Step
 
 	thumb_func_start AnimTask_ShakeTargetBasedOnMovePowerOrDmg
-AnimTask_ShakeTargetBasedOnMovePowerOrDmg: @ 0x080D5C0C
+AnimTask_ShakeTargetBasedOnMovePowerOrDmg:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2379,7 +2379,7 @@ AnimTask_ShakeTargetBasedOnMovePowerOrDmg: @ 0x080D5C0C
 	b _080D5C58
 	.align 2, 0
 _080D5C38: .4byte gBattleAnimArgs
-_080D5C3C: .4byte 0x03005B60
+_080D5C3C: .4byte gTasks
 _080D5C40: .4byte gAnimMovePower
 _080D5C44:
 	ldr r4, _080D5CE0
@@ -2462,14 +2462,14 @@ _080D5C72:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D5CE0: .4byte 0x03005B60
+_080D5CE0: .4byte gTasks
 _080D5CE4: .4byte gAnimMoveDmg
 _080D5CE8: .4byte gSprites
 _080D5CEC: .4byte AnimTask_ShakeTargetBasedOnMovePowerOrDmgStep + 1
 	thumb_func_end AnimTask_ShakeTargetBasedOnMovePowerOrDmg
 
 	thumb_func_start AnimTask_ShakeTargetBasedOnMovePowerOrDmgStep
-AnimTask_ShakeTargetBasedOnMovePowerOrDmgStep: @ 0x080D5CF0
+AnimTask_ShakeTargetBasedOnMovePowerOrDmgStep:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2512,7 +2512,7 @@ AnimTask_ShakeTargetBasedOnMovePowerOrDmgStep: @ 0x080D5CF0
 	adds r1, r1, r2
 	b _080D5D60
 	.align 2, 0
-_080D5D44: .4byte 0x03005B60
+_080D5D44: .4byte gTasks
 _080D5D48: .4byte gSprites
 _080D5D4C:
 	ldr r2, _080D5D88

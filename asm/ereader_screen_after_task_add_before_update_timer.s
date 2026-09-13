@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start ResetTimer
-ResetTimer: @ 0x081D46DC
+ResetTimer:
 	movs r1, #0
 	strh r1, [r0]
 	bx lr

@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mevent_client_exec
-mevent_client_exec: @ 0x0801D6A4
+mevent_client_exec:
 	push {r4, r5, lr}
 	sub sp, #0x20
 	mov r2, sp

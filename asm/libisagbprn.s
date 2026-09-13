@@ -68,9 +68,9 @@ AGBPrintInit:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0829567C: .4byte 0x09FE20F8
+_0829567C: .4byte ISAGBPRN_BASE + 0x20F8
 _08295680: .4byte REG_WAITCNT
-_08295684: .4byte 0x09FE2FFE
+_08295684: .4byte ISAGBPRN_BASE + 0x2FFE
 	thumb_func_end AGBPrintInit
 
 	thumb_func_start AGBPutcInternal
@@ -140,8 +140,8 @@ AGBPutcInternal:
 	adds r1, r3, #0
 	b _08295728
 	.align 2, 0
-_08295708: .4byte 0x09FE20F8
-_0829570C: .4byte 0x09FE2FFE
+_08295708: .4byte ISAGBPRN_BASE + 0x20F8
+_0829570C: .4byte ISAGBPRN_BASE + 0x2FFE
 _08295710:
 	adds r2, r7, #0
 	adds r2, #0x10
@@ -243,11 +243,11 @@ _082957C4:
 	bx r0
 	.align 2, 0
 _082957CC: .4byte REG_WAITCNT
-_082957D0: .4byte 0x09FE20F8
+_082957D0: .4byte ISAGBPRN_BASE + 0x20F8
 	thumb_func_end AGBPutc
 
 	thumb_func_start AGBPrint
-AGBPrint: @ 0x082957D4
+AGBPrint:
 	push {r7, lr}
 	sub sp, #0x10
 	mov r7, sp
@@ -273,7 +273,7 @@ _082957F8:
 	bne _0829580C
 	b _0829581E
 	.align 2, 0
-_08295804: .4byte 0x09FE20F8
+_08295804: .4byte ISAGBPRN_BASE + 0x20F8
 _08295808: .4byte REG_WAITCNT
 _0829580C:
 	ldr r0, [r7]
@@ -388,9 +388,9 @@ _082958C6:
 	bne _082958F4
 	b _08295908
 	.align 2, 0
-_082958DC: .4byte 0x09FE2FFE
-_082958E0: .4byte 0x09FE20F8
-_082958E4: .4byte 0x09FE209D
+_082958DC: .4byte ISAGBPRN_BASE + 0x2FFE
+_082958E0: .4byte ISAGBPRN_BASE + 0x20F8
+_082958E4: .4byte ISAGBPRN_BASE + 0x209D
 _082958E8: .4byte REG_IME
 _082958EC: .4byte REG_WAITCNT
 _082958F0: .4byte 0x0000FFFE
@@ -443,7 +443,7 @@ _08295930:
 	thumb_func_end AGBPrintTransferDataInternal
 
 	thumb_func_start AGBPrintFlush1Block
-AGBPrintFlush1Block: @ 0x0829594C
+AGBPrintFlush1Block:
 	push {r7, lr}
 	mov r7, sp
 	movs r0, #0
@@ -454,7 +454,7 @@ AGBPrintFlush1Block: @ 0x0829594C
 	thumb_func_end AGBPrintFlush1Block
 
 	thumb_func_start AGBPrintFlush
-AGBPrintFlush: @ 0x0829595C
+AGBPrintFlush:
 	push {r7, lr}
 	mov r7, sp
 	movs r0, #1
@@ -465,7 +465,7 @@ AGBPrintFlush: @ 0x0829595C
 	thumb_func_end AGBPrintFlush
 
 	thumb_func_start AGBAssert
-AGBAssert: @ 0x0829596C
+AGBAssert:
 	push {r7, lr}
 	sub sp, #0x10
 	mov r7, sp

@@ -40,7 +40,7 @@ _0809866E:
 	thumb_func_end InitScriptContext
 
 	thumb_func_start SetupBytecodeScript
-SetupBytecodeScript: @ 0x0809867C
+SetupBytecodeScript:
 	str r1, [r0, #8]
 	movs r1, #1
 	strb r1, [r0, #1]

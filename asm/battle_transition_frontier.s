@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start LoadLogoGfx
-LoadLogoGfx: @ 0x081D9F50
+LoadLogoGfx:
 	push {lr}
 	sub sp, #8
 	add r1, sp, #4
@@ -36,7 +36,7 @@ _081D9F98: .4byte gBattleTransitionFrontierLogoCirclesSpritePalette
 	thumb_func_end LoadLogoGfx
 
 	thumb_func_start CreateSlidingLogoCircleSprite
-CreateSlidingLogoCircleSprite: @ 0x081D9F9C
+CreateSlidingLogoCircleSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -168,7 +168,7 @@ _081DA094: .4byte SpriteCB_LogoCircleSlide
 	thumb_func_end CreateSlidingLogoCircleSprite
 
 	thumb_func_start SpriteCB_LogoCircleSlide
-SpriteCB_LogoCircleSlide: @ 0x081DA098
+SpriteCB_LogoCircleSlide:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r2, r3, #0
@@ -234,7 +234,7 @@ _081DA104:
 	thumb_func_end SpriteCB_LogoCircleSlide
 
 	thumb_func_start CreateSpiralingLogoCircleSprite
-CreateSpiralingLogoCircleSprite: @ 0x081DA10C
+CreateSpiralingLogoCircleSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -367,7 +367,7 @@ _081DA208: .4byte SpriteCB_LogoCircleSpiral
 	thumb_func_end CreateSpiralingLogoCircleSprite
 
 	thumb_func_start SpriteCB_LogoCircleSpiral
-SpriteCB_LogoCircleSpiral: @ 0x081DA20C
+SpriteCB_LogoCircleSpiral:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x32]
@@ -420,7 +420,7 @@ _081DA26C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_LogoCircleSpiral
 
 	thumb_func_start DestroyLogoCirclesGfx
-DestroyLogoCirclesGfx: @ 0x081DA270
+DestroyLogoCirclesGfx:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _081DA2BC
@@ -459,7 +459,7 @@ _081DA2C0: .4byte gSprites
 	thumb_func_end DestroyLogoCirclesGfx
 
 	thumb_func_start IsLogoCirclesAnimFinished
-IsLogoCirclesAnimFinished: @ 0x081DA2C4
+IsLogoCirclesAnimFinished:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	ldr r2, _081DA30C
@@ -507,7 +507,7 @@ _081DA316:
 	thumb_func_end IsLogoCirclesAnimFinished
 
 	thumb_func_start Circles_Init
-Circles_Init: @ 0x081DA31C
+Circles_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0xa
@@ -568,7 +568,7 @@ _081DA396:
 	thumb_func_end Circles_Init
 
 	thumb_func_start FadeInCenterLogoCircle
-FadeInCenterLogoCircle: @ 0x081DA39C
+FadeInCenterLogoCircle:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -629,7 +629,7 @@ _081DA400:
 	thumb_func_end FadeInCenterLogoCircle
 
 	thumb_func_start WaitForLogoCirclesAnim
-WaitForLogoCirclesAnim: @ 0x081DA40C
+WaitForLogoCirclesAnim:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl IsLogoCirclesAnimFinished
@@ -649,7 +649,7 @@ _081DA422:
 	thumb_func_end WaitForLogoCirclesAnim
 
 	thumb_func_start Phase2Task_34
-Phase2Task_34: @ 0x081DA42C
+Phase2Task_34:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -675,11 +675,11 @@ _081DA43E:
 	bx r0
 	.align 2, 0
 _081DA45C: .4byte gBattleTransitionFrontierCirclesMeet_Funcs
-_081DA460: .4byte 0x03005B60
+_081DA460: .4byte gTasks
 	thumb_func_end Phase2Task_34
 
 	thumb_func_start CirclesMeet_CreateSprites
-CirclesMeet_CreateSprites: @ 0x081DA464
+CirclesMeet_CreateSprites:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -734,7 +734,7 @@ CirclesMeet_CreateSprites: @ 0x081DA464
 	thumb_func_end CirclesMeet_CreateSprites
 
 	thumb_func_start CirclesMeet_End
-CirclesMeet_End: @ 0x081DA4D0
+CirclesMeet_End:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DA4FC
@@ -760,7 +760,7 @@ _081DA500: .4byte Phase2Task_34
 	thumb_func_end CirclesMeet_End
 
 	thumb_func_start Phase2Task_35
-Phase2Task_35: @ 0x081DA504
+Phase2Task_35:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -786,11 +786,11 @@ _081DA516:
 	bx r0
 	.align 2, 0
 _081DA534: .4byte gBattleTransitionFrontierCirclesCross_Funcs
-_081DA538: .4byte 0x03005B60
+_081DA538: .4byte gTasks
 	thumb_func_end Phase2Task_35
 
 	thumb_func_start CirclesCross_CreateSprites
-CirclesCross_CreateSprites: @ 0x081DA53C
+CirclesCross_CreateSprites:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -845,7 +845,7 @@ CirclesCross_CreateSprites: @ 0x081DA53C
 	thumb_func_end CirclesCross_CreateSprites
 
 	thumb_func_start CirclesCross_End
-CirclesCross_End: @ 0x081DA5A8
+CirclesCross_End:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DA5D4
@@ -871,7 +871,7 @@ _081DA5D8: .4byte Phase2Task_35
 	thumb_func_end CirclesCross_End
 
 	thumb_func_start Phase2Task_36
-Phase2Task_36: @ 0x081DA5DC
+Phase2Task_36:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -897,11 +897,11 @@ _081DA5EE:
 	bx r0
 	.align 2, 0
 _081DA60C: .4byte gBattleTransitionFrontierCirclesAsymmetricSpiral_Funcs
-_081DA610: .4byte 0x03005B60
+_081DA610: .4byte gTasks
 	thumb_func_end Phase2Task_36
 
 	thumb_func_start CirclesAsymmetricSpiral_CreateSprites
-CirclesAsymmetricSpiral_CreateSprites: @ 0x081DA614
+CirclesAsymmetricSpiral_CreateSprites:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -966,7 +966,7 @@ CirclesAsymmetricSpiral_CreateSprites: @ 0x081DA614
 	thumb_func_end CirclesAsymmetricSpiral_CreateSprites
 
 	thumb_func_start CirclesAsymmetricSpiral_End
-CirclesAsymmetricSpiral_End: @ 0x081DA694
+CirclesAsymmetricSpiral_End:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DA6C0
@@ -992,7 +992,7 @@ _081DA6C4: .4byte Phase2Task_36
 	thumb_func_end CirclesAsymmetricSpiral_End
 
 	thumb_func_start Phase2Task_37
-Phase2Task_37: @ 0x081DA6C8
+Phase2Task_37:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1018,11 +1018,11 @@ _081DA6DA:
 	bx r0
 	.align 2, 0
 _081DA6F8: .4byte gBattleTransitionFrontierCirclesSymmetricSpiral_Funcs
-_081DA6FC: .4byte 0x03005B60
+_081DA6FC: .4byte gTasks
 	thumb_func_end Phase2Task_37
 
 	thumb_func_start CirclesSymmetricSpiral_CreateSprites
-CirclesSymmetricSpiral_CreateSprites: @ 0x081DA700
+CirclesSymmetricSpiral_CreateSprites:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1089,7 +1089,7 @@ CirclesSymmetricSpiral_CreateSprites: @ 0x081DA700
 	thumb_func_end CirclesSymmetricSpiral_CreateSprites
 
 	thumb_func_start CirclesSymmetricSpiral_End
-CirclesSymmetricSpiral_End: @ 0x081DA784
+CirclesSymmetricSpiral_End:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DA7B0
@@ -1115,7 +1115,7 @@ _081DA7B4: .4byte Phase2Task_37
 	thumb_func_end CirclesSymmetricSpiral_End
 
 	thumb_func_start Phase2Task_38
-Phase2Task_38: @ 0x081DA7B8
+Phase2Task_38:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1141,11 +1141,11 @@ _081DA7CA:
 	bx r0
 	.align 2, 0
 _081DA7E8: .4byte gBattleTransitionFrontierCirclesMeetInSeq_Funcs
-_081DA7EC: .4byte 0x03005B60
+_081DA7EC: .4byte gTasks
 	thumb_func_end Phase2Task_38
 
 	thumb_func_start CirclesMeetInSeq_CreateSprites
-CirclesMeetInSeq_CreateSprites: @ 0x081DA7F0
+CirclesMeetInSeq_CreateSprites:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -1219,7 +1219,7 @@ _081DA86A:
 	thumb_func_end CirclesMeetInSeq_CreateSprites
 
 	thumb_func_start CirclesMeetInSeq_End
-CirclesMeetInSeq_End: @ 0x081DA87C
+CirclesMeetInSeq_End:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DA8A8
@@ -1245,7 +1245,7 @@ _081DA8AC: .4byte Phase2Task_38
 	thumb_func_end CirclesMeetInSeq_End
 
 	thumb_func_start Phase2Task_39
-Phase2Task_39: @ 0x081DA8B0
+Phase2Task_39:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1271,11 +1271,11 @@ _081DA8C2:
 	bx r0
 	.align 2, 0
 _081DA8E0: .4byte gBattleTransitionFrontierCirclesCrossInSeq_Funcs
-_081DA8E4: .4byte 0x03005B60
+_081DA8E4: .4byte gTasks
 	thumb_func_end Phase2Task_39
 
 	thumb_func_start CirclesCrossInSeq_CreateSprites
-CirclesCrossInSeq_CreateSprites: @ 0x081DA8E8
+CirclesCrossInSeq_CreateSprites:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -1349,7 +1349,7 @@ _081DA962:
 	thumb_func_end CirclesCrossInSeq_CreateSprites
 
 	thumb_func_start CirclesCrossInSeq_End
-CirclesCrossInSeq_End: @ 0x081DA974
+CirclesCrossInSeq_End:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DA9A0
@@ -1375,7 +1375,7 @@ _081DA9A4: .4byte Phase2Task_39
 	thumb_func_end CirclesCrossInSeq_End
 
 	thumb_func_start Phase2Task_40
-Phase2Task_40: @ 0x081DA9A8
+Phase2Task_40:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1401,11 +1401,11 @@ _081DA9BA:
 	bx r0
 	.align 2, 0
 _081DA9D8: .4byte gBattleTransitionFrontierCirclesAsymmetricSpiralInSeq_Funcs
-_081DA9DC: .4byte 0x03005B60
+_081DA9DC: .4byte gTasks
 	thumb_func_end Phase2Task_40
 
 	thumb_func_start CirclesAsymmetricSpiralInSeq_CreateSprites
-CirclesAsymmetricSpiralInSeq_CreateSprites: @ 0x081DA9E0
+CirclesAsymmetricSpiralInSeq_CreateSprites:
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1483,7 +1483,7 @@ _081DAA62:
 	thumb_func_end CirclesAsymmetricSpiralInSeq_CreateSprites
 
 	thumb_func_start CirclesAsymmetricSpiralInSeq_End
-CirclesAsymmetricSpiralInSeq_End: @ 0x081DAA74
+CirclesAsymmetricSpiralInSeq_End:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DAAA0
@@ -1509,7 +1509,7 @@ _081DAAA4: .4byte Phase2Task_40
 	thumb_func_end CirclesAsymmetricSpiralInSeq_End
 
 	thumb_func_start Phase2Task_41
-Phase2Task_41: @ 0x081DAAA8
+Phase2Task_41:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1535,11 +1535,11 @@ _081DAABA:
 	bx r0
 	.align 2, 0
 _081DAAD8: .4byte gBattleTransitionFrontierCirclesSymmetricSpiralInSeq_Funcs
-_081DAADC: .4byte 0x03005B60
+_081DAADC: .4byte gTasks
 	thumb_func_end Phase2Task_41
 
 	thumb_func_start CirclesSymmetricSpiralInSeq_CreateSprites
-CirclesSymmetricSpiralInSeq_CreateSprites: @ 0x081DAAE0
+CirclesSymmetricSpiralInSeq_CreateSprites:
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1619,7 +1619,7 @@ _081DAB66:
 	thumb_func_end CirclesSymmetricSpiralInSeq_CreateSprites
 
 	thumb_func_start CirclesSymmetricSpiralInSeq_End
-CirclesSymmetricSpiralInSeq_End: @ 0x081DAB78
+CirclesSymmetricSpiralInSeq_End:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _081DABA4

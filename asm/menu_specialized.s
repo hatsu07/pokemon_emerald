@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start MailboxMenu_Alloc
-MailboxMenu_Alloc: @ 0x081D1340
+MailboxMenu_Alloc:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	ldr r4, _081D1358
@@ -42,7 +42,7 @@ _081D137C: .4byte sMailboxWindowIds
 	thumb_func_end MailboxMenu_Alloc
 
 	thumb_func_start MailboxMenu_AddWindow
-MailboxMenu_AddWindow: @ 0x081D1380
+MailboxMenu_AddWindow:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -70,7 +70,7 @@ _081D13B0: .4byte gMenuSpecializedData_085F7AF4
 	thumb_func_end MailboxMenu_AddWindow
 
 	thumb_func_start MailboxMenu_RemoveWindow
-MailboxMenu_RemoveWindow: @ 0x081D13B4
+MailboxMenu_RemoveWindow:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -94,7 +94,7 @@ _081D13E0: .4byte sMailboxWindowIds
 	thumb_func_end MailboxMenu_RemoveWindow
 
 	thumb_func_start MailboxMenu_GetWindowId
-MailboxMenu_GetWindowId: @ 0x081D13E4
+MailboxMenu_GetWindowId:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _081D13F0
@@ -106,7 +106,7 @@ _081D13F0: .4byte sMailboxWindowIds
 	thumb_func_end MailboxMenu_GetWindowId
 
 	thumb_func_start MailboxMenu_CreateList
-MailboxMenu_CreateList: @ 0x081D13F4
+MailboxMenu_CreateList:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -202,13 +202,13 @@ _081D14A8: .4byte sMailboxList
 _081D14AC: .4byte gText_Exit
 _081D14B0: .4byte sSaveAndFrontendWork24
 _081D14B4: .4byte sMailboxWindowIds
-_081D14B8: .4byte 0x03005AEC
+_081D14B8: .4byte gSaveBlock1Ptr
 _081D14BC: .4byte 0x00002CB8
 _081D14C0: .4byte MailboxMenu_MoveCursorFunc
 	thumb_func_end MailboxMenu_CreateList
 
 	thumb_func_start MailboxMenu_MoveCursorFunc
-MailboxMenu_MoveCursorFunc: @ 0x081D14C4
+MailboxMenu_MoveCursorFunc:
 	push {lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -222,7 +222,7 @@ _081D14D4:
 	thumb_func_end MailboxMenu_MoveCursorFunc
 
 	thumb_func_start MailboxMenu_AddScrollArrows
-MailboxMenu_AddScrollArrows: @ 0x081D14D8
+MailboxMenu_AddScrollArrows:
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -249,7 +249,7 @@ MailboxMenu_AddScrollArrows: @ 0x081D14D8
 	thumb_func_end MailboxMenu_AddScrollArrows
 
 	thumb_func_start MailboxMenu_Free
-MailboxMenu_Free: @ 0x081D1508
+MailboxMenu_Free:
 	push {lr}
 	ldr r0, _081D1518
 	ldr r0, [r0]
@@ -261,7 +261,7 @@ _081D1518: .4byte sMailboxList
 	thumb_func_end MailboxMenu_Free
 
 	thumb_func_start ConditionGraph_Init
-ConditionGraph_Init: @ 0x081D151C
+ConditionGraph_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -355,7 +355,7 @@ _081D15C8: .4byte 0x352
 	thumb_func_end ConditionGraph_Init
 
 	thumb_func_start ConditionGraph_SetNewPositions
-ConditionGraph_SetNewPositions: @ 0x081D15CC
+ConditionGraph_SetNewPositions:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -479,7 +479,7 @@ _081D16B8: .4byte 0x352
 	thumb_func_end ConditionGraph_SetNewPositions
 
 	thumb_func_start ConditionGraph_TryUpdate
-ConditionGraph_TryUpdate: @ 0x081D16BC
+ConditionGraph_TryUpdate:
 	push {r4, lr}
 	adds r1, r0, #0
 	ldr r0, _081D16D0
@@ -511,7 +511,7 @@ _081D16EE:
 	thumb_func_end ConditionGraph_TryUpdate
 
 	thumb_func_start ConditionGraph_InitResetScanline
-ConditionGraph_InitResetScanline: @ 0x081D16F4
+ConditionGraph_InitResetScanline:
 	ldr r1, _081D1700
 	adds r0, r0, r1
 	movs r1, #0
@@ -522,7 +522,7 @@ _081D1700: .4byte 0x355
 	thumb_func_end ConditionGraph_InitResetScanline
 
 	thumb_func_start ConditionGraph_ResetScanline
-ConditionGraph_ResetScanline: @ 0x081D1704
+ConditionGraph_ResetScanline:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r1, _081D1718
@@ -566,7 +566,7 @@ _081D174C: .4byte gMenuSpecializedData_085F7B0C
 	thumb_func_end ConditionGraph_ResetScanline
 
 	thumb_func_start ConditionGraph_Draw
-ConditionGraph_Draw: @ 0x081D1750
+ConditionGraph_Draw:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -673,7 +673,7 @@ _081D1820: .4byte 0x0000024A
 	thumb_func_end ConditionGraph_Draw
 
 	thumb_func_start ConditionGraph_InitWindow
-ConditionGraph_InitWindow: @ 0x081D1824
+ConditionGraph_InitWindow:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -713,7 +713,7 @@ _081D1874: .4byte 0x00003F3F
 	thumb_func_end ConditionGraph_InitWindow
 
 	thumb_func_start ConditionGraph_Update
-ConditionGraph_Update: @ 0x081D1878
+ConditionGraph_Update:
 	push {r4, r5, r6, r7, lr}
 	mov ip, r0
 	movs r4, #0
@@ -753,7 +753,7 @@ _081D18BC: .4byte 0x352
 	thumb_func_end ConditionGraph_Update
 
 	thumb_func_start ConditionGraph_CalcLine
-ConditionGraph_CalcLine: @ 0x081D18C0
+ConditionGraph_CalcLine:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1050,7 +1050,7 @@ _081D1ADC:
 	thumb_func_end ConditionGraph_CalcLine
 
 	thumb_func_start ConditionGraph_CalcRightHalf
-ConditionGraph_CalcRightHalf: @ 0x081D1AEC
+ConditionGraph_CalcRightHalf:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1234,7 +1234,7 @@ _081D1C40:
 	thumb_func_end ConditionGraph_CalcRightHalf
 
 	thumb_func_start ConditionGraph_CalcLeftHalf
-ConditionGraph_CalcLeftHalf: @ 0x081D1C48
+ConditionGraph_CalcLeftHalf:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1391,7 +1391,7 @@ _081D1D6C: .4byte 0x0000024A
 	thumb_func_end ConditionGraph_CalcLeftHalf
 
 	thumb_func_start ConditionGraph_CalcPositions
-ConditionGraph_CalcPositions: @ 0x081D1D70
+ConditionGraph_CalcPositions:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1503,7 +1503,7 @@ _081D1E3C: .4byte gSineTable
 	thumb_func_end ConditionGraph_CalcPositions
 
 	thumb_func_start InitMoveRelearnerWindows
-InitMoveRelearnerWindows: @ 0x081D1E40
+InitMoveRelearnerWindows:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1574,7 +1574,7 @@ _081D1EAA:
 	thumb_func_end InitMoveRelearnerWindows
 
 	thumb_func_start MoveRelearnerPrintStaticWindowText
-MoveRelearnerPrintStaticWindowText: @ 0x081D1EE0
+MoveRelearnerPrintStaticWindowText:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -1685,7 +1685,7 @@ _081D1FD4: .4byte gText_MoveRelearnerJam
 	thumb_func_end MoveRelearnerPrintStaticWindowText
 
 	thumb_func_start LoadMoveRelearnerMovesList
-LoadMoveRelearnerMovesList: @ 0x081D1FD8
+LoadMoveRelearnerMovesList:
 	push {r4, r5, r6, r7, lr}
 	lsls r1, r1, #0x10
 	lsrs r4, r1, #0x10
@@ -1716,7 +1716,7 @@ _081D2004:
 	thumb_func_end LoadMoveRelearnerMovesList
 
 	thumb_func_start MoveRelearnerCursorCallback
-MoveRelearnerCursorCallback: @ 0x081D200C
+MoveRelearnerCursorCallback:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1950,7 +1950,7 @@ _081D2204: .4byte gContestMoveEffectDescriptionTable
 	thumb_func_end MoveRelearnerCursorCallback
 
 	thumb_func_start MoveRelearnerPrintMessage
-MoveRelearnerPrintMessage: @ 0x081D2208
+MoveRelearnerPrintMessage:
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1982,11 +1982,11 @@ MoveRelearnerPrintMessage: @ 0x081D2208
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D224C: .4byte 0x030030B4
+_081D224C: .4byte gTextFlags
 	thumb_func_end MoveRelearnerPrintMessage
 
 	thumb_func_start MoveRelearnerRunTextPrinters
-MoveRelearnerRunTextPrinters: @ 0x081D2250
+MoveRelearnerRunTextPrinters:
 	push {lr}
 	bl RunTextPrinters
 	movs r0, #3
@@ -1998,7 +1998,7 @@ MoveRelearnerRunTextPrinters: @ 0x081D2250
 	thumb_func_end MoveRelearnerRunTextPrinters
 
 	thumb_func_start MoveRelearnerCreateYesNoMenu
-MoveRelearnerCreateYesNoMenu: @ 0x081D2264
+MoveRelearnerCreateYesNoMenu:
 	push {lr}
 	ldr r0, _081D2278
 	movs r1, #1
@@ -2012,7 +2012,7 @@ _081D2278: .4byte gMenuSpecializedData_085F7C48
 	thumb_func_end MoveRelearnerCreateYesNoMenu
 
 	thumb_func_start GetBoxOrPartyMonData
-GetBoxOrPartyMonData: @ 0x081D227C
+GetBoxOrPartyMonData:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2070,7 +2070,7 @@ _081D22DE:
 	thumb_func_end GetBoxOrPartyMonData
 
 	thumb_func_start GetConditionMenuMonString
-GetConditionMenuMonString: @ 0x081D22E4
+GetConditionMenuMonString:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2301,7 +2301,7 @@ _081D24A2:
 	thumb_func_end GetConditionMenuMonString
 
 	thumb_func_start BufferConditionMenuSpacedStringN
-BufferConditionMenuSpacedStringN: @ 0x081D24AC
+BufferConditionMenuSpacedStringN:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r2, r2, #0x10
@@ -2352,7 +2352,7 @@ _081D2500: .4byte 0xFFFF0000
 	thumb_func_end BufferConditionMenuSpacedStringN
 
 	thumb_func_start GetConditionMenuMonNameAndLocString
-GetConditionMenuMonNameAndLocString: @ 0x081D2504
+GetConditionMenuMonNameAndLocString:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -2442,7 +2442,7 @@ _081D25A2:
 	thumb_func_end GetConditionMenuMonNameAndLocString
 
 	thumb_func_start GetConditionMenuMonConditions
-GetConditionMenuMonConditions: @ 0x081D25A8
+GetConditionMenuMonConditions:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2585,7 +2585,7 @@ _081D26B6:
 	thumb_func_end GetConditionMenuMonConditions
 
 	thumb_func_start GetConditionMenuMonGfx
-GetConditionMenuMonGfx: @ 0x081D26C4
+GetConditionMenuMonGfx:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2661,7 +2661,7 @@ _081D2758: .4byte gMonFrontPicTable
 	thumb_func_end GetConditionMenuMonGfx
 
 	thumb_func_start MoveConditionMonOnscreen
-MoveConditionMonOnscreen: @ 0x081D275C
+MoveConditionMonOnscreen:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1]
@@ -2684,7 +2684,7 @@ _081D2770:
 	thumb_func_end MoveConditionMonOnscreen
 
 	thumb_func_start MoveConditionMonOffscreen
-MoveConditionMonOffscreen: @ 0x081D2780
+MoveConditionMonOffscreen:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1]
@@ -2709,7 +2709,7 @@ _081D2798:
 	thumb_func_end MoveConditionMonOffscreen
 
 	thumb_func_start ConditionMenu_UpdateMonEnter
-ConditionMenu_UpdateMonEnter: @ 0x081D27A8
+ConditionMenu_UpdateMonEnter:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	bl ConditionGraph_TryUpdate
@@ -2735,7 +2735,7 @@ _081D27CC:
 	thumb_func_end ConditionMenu_UpdateMonEnter
 
 	thumb_func_start ConditionMenu_UpdateMonExit
-ConditionMenu_UpdateMonExit: @ 0x081D27D4
+ConditionMenu_UpdateMonExit:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	bl ConditionGraph_TryUpdate
@@ -2761,7 +2761,7 @@ _081D27F8:
 	thumb_func_end ConditionMenu_UpdateMonExit
 
 	thumb_func_start LoadConditionMonPicTemplate
-LoadConditionMonPicTemplate: @ 0x081D2800
+LoadConditionMonPicTemplate:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	ldr r3, _081D2840
@@ -2800,7 +2800,7 @@ _081D2848: .4byte sConditionMonPicPalette
 	thumb_func_end LoadConditionMonPicTemplate
 
 	thumb_func_start LoadConditionSelectionIcons
-LoadConditionSelectionIcons: @ 0x081D284C
+LoadConditionSelectionIcons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2877,7 +2877,7 @@ _081D28DC: .4byte gMenuSpecializedData_085FA8F8
 	thumb_func_end LoadConditionSelectionIcons
 
 	thumb_func_start LoadConditionSparkle
-LoadConditionSparkle: @ 0x081D28E0
+LoadConditionSparkle:
 	push {r4, r5, lr}
 	ldr r2, _081D28FC
 	ldr r4, [r2]
@@ -2898,7 +2898,7 @@ _081D2900: .4byte gMenuSpecializedData_085FA918
 	thumb_func_end LoadConditionSparkle
 
 	thumb_func_start SpriteCB_ConditionSparkle_DoNextAfterDelay
-SpriteCB_ConditionSparkle_DoNextAfterDelay: @ 0x081D2904
+SpriteCB_ConditionSparkle_DoNextAfterDelay:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x30]
@@ -2918,7 +2918,7 @@ _081D2920:
 	thumb_func_end SpriteCB_ConditionSparkle_DoNextAfterDelay
 
 	thumb_func_start SpriteCB_ConditionSparkle_WaitForAllAnim
-SpriteCB_ConditionSparkle_WaitForAllAnim: @ 0x081D2924
+SpriteCB_ConditionSparkle_WaitForAllAnim:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x3f
@@ -2939,7 +2939,7 @@ _081D2940: .4byte SpriteCB_ConditionSparkle_DoNextAfterDelay
 	thumb_func_end SpriteCB_ConditionSparkle_WaitForAllAnim
 
 	thumb_func_start SetConditionSparklePosition
-SetConditionSparklePosition: @ 0x081D2944
+SetConditionSparklePosition:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x36
@@ -3002,7 +3002,7 @@ _081D29B8: .4byte gMenuSpecializedData_085FA97C
 	thumb_func_end SetConditionSparklePosition
 
 	thumb_func_start InitConditionSparkles
-InitConditionSparkles: @ 0x081D29BC
+InitConditionSparkles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3070,7 +3070,7 @@ _081D2A34: .4byte SpriteCB_ConditionSparkle_WaitForAllAnim
 	thumb_func_end InitConditionSparkles
 
 	thumb_func_start SetNextConditionSparkle
-SetNextConditionSparkle: @ 0x081D2A38
+SetNextConditionSparkle:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x38]
@@ -3120,7 +3120,7 @@ _081D2A90: .4byte SpriteCB_ConditionSparkle
 	thumb_func_end SetNextConditionSparkle
 
 	thumb_func_start ResetConditionSparkleSprites
-ResetConditionSparkleSprites: @ 0x081D2A94
+ResetConditionSparkleSprites:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0
@@ -3139,7 +3139,7 @@ _081D2A9C:
 	thumb_func_end ResetConditionSparkleSprites
 
 	thumb_func_start CreateConditionSparkleSprites
-CreateConditionSparkleSprites: @ 0x081D2AB0
+CreateConditionSparkleSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3223,7 +3223,7 @@ _081D2B2E:
 	thumb_func_end CreateConditionSparkleSprites
 
 	thumb_func_start DestroyConditionSparkleSprites
-DestroyConditionSparkleSprites: @ 0x081D2B50
+DestroyConditionSparkleSprites:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r5, #0
@@ -3250,7 +3250,7 @@ _081D2B74:
 	thumb_func_end DestroyConditionSparkleSprites
 
 	thumb_func_start FreeConditionSparkles
-FreeConditionSparkles: @ 0x081D2B7C
+FreeConditionSparkles:
 	push {lr}
 	bl DestroyConditionSparkleSprites
 	movs r0, #0x68
@@ -3263,7 +3263,7 @@ FreeConditionSparkles: @ 0x081D2B7C
 	thumb_func_end FreeConditionSparkles
 
 	thumb_func_start SpriteCB_ConditionSparkle
-SpriteCB_ConditionSparkle: @ 0x081D2B94
+SpriteCB_ConditionSparkle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x30]
@@ -3334,7 +3334,7 @@ _081D2C14: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_ConditionSparkle
 
 	thumb_func_start ShowAllConditionSparkles
-ShowAllConditionSparkles: @ 0x081D2C18
+ShowAllConditionSparkles:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldrh r0, [r6, #0x38]
@@ -3383,7 +3383,7 @@ _081D2C6C: .4byte gSprites
 	thumb_func_end ShowAllConditionSparkles
 
 	thumb_func_start DrawLevelUpWindowPg1
-DrawLevelUpWindowPg1: @ 0x081D2C70
+DrawLevelUpWindowPg1:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3545,7 +3545,7 @@ _081D2DB0: .4byte gMenuSpecializedData_085FA9C4
 	thumb_func_end DrawLevelUpWindowPg1
 
 	thumb_func_start DrawLevelUpWindowPg2
-DrawLevelUpWindowPg2: @ 0x081D2DB4
+DrawLevelUpWindowPg2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3676,7 +3676,7 @@ _081D2EB4: .4byte sLvlUpStatStrings
 	thumb_func_end DrawLevelUpWindowPg2
 
 	thumb_func_start GetMonLevelUpWindowStats
-GetMonLevelUpWindowStats: @ 0x081D2EB8
+GetMonLevelUpWindowStats:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0

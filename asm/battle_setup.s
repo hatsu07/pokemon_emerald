@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start Task_BattleStart
-Task_BattleStart: @ 0x080AFEEC
+Task_BattleStart:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -21,7 +21,7 @@ Task_BattleStart: @ 0x080AFEEC
 	beq _080AFF2A
 	b _080AFF4E
 	.align 2, 0
-_080AFF0C: .4byte 0x03005B68
+_080AFF0C: .4byte sTaskWork1
 _080AFF10:
 	bl FldEffPoison_IsActive
 	cmp r0, #0
@@ -55,7 +55,7 @@ _080AFF54: .4byte CB2_InitBattle
 	thumb_func_end Task_BattleStart
 
 	thumb_func_start CreateBattleStartTask
-CreateBattleStartTask: @ 0x080AFF58
+CreateBattleStartTask:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -81,11 +81,11 @@ CreateBattleStartTask: @ 0x080AFF58
 	bx r0
 	.align 2, 0
 _080AFF8C: .4byte Task_BattleStart
-_080AFF90: .4byte 0x03005B60
+_080AFF90: .4byte gTasks
 	thumb_func_end CreateBattleStartTask
 
 	thumb_func_start BattleSetup_StartWildBattle
-BattleSetup_StartWildBattle: @ 0x080AFF94
+BattleSetup_StartWildBattle:
 	push {lr}
 	bl GetSafariZoneFlag
 	cmp r0, #0
@@ -100,7 +100,7 @@ _080AFFA8:
 	thumb_func_end BattleSetup_StartWildBattle
 
 	thumb_func_start BattleSetup_StartBattlePikeWildBattle
-BattleSetup_StartBattlePikeWildBattle: @ 0x080AFFAC
+BattleSetup_StartBattlePikeWildBattle:
 	push {lr}
 	bl DoBattlePikeWildBattle
 	pop {r0}
@@ -109,7 +109,7 @@ BattleSetup_StartBattlePikeWildBattle: @ 0x080AFFAC
 	thumb_func_end BattleSetup_StartBattlePikeWildBattle
 
 	thumb_func_start DoStandardWildBattle
-DoStandardWildBattle: @ 0x080AFFB8
+DoStandardWildBattle:
 	push {r4, lr}
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
@@ -155,7 +155,7 @@ _080B0024: .4byte 0x0000400E
 	thumb_func_end DoStandardWildBattle
 
 	thumb_func_start BattleSetup_StartRoamerBattle
-BattleSetup_StartRoamerBattle: @ 0x080B0028
+BattleSetup_StartRoamerBattle:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
@@ -187,7 +187,7 @@ _080B0074: .4byte gBattleTypeFlags
 	thumb_func_end BattleSetup_StartRoamerBattle
 
 	thumb_func_start DoSafariBattle
-DoSafariBattle: @ 0x080B0078
+DoSafariBattle:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
@@ -212,7 +212,7 @@ _080B00AC: .4byte gBattleTypeFlags
 	thumb_func_end DoSafariBattle
 
 	thumb_func_start DoBattlePikeWildBattle
-DoBattlePikeWildBattle: @ 0x080B00B0
+DoBattlePikeWildBattle:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
@@ -244,7 +244,7 @@ _080B00FC: .4byte gBattleTypeFlags
 	thumb_func_end DoBattlePikeWildBattle
 
 	thumb_func_start DoTrainerBattle
-DoTrainerBattle: @ 0x080B0100
+DoTrainerBattle:
 	push {lr}
 	bl GetTrainerBattleTransition
 	lsls r0, r0, #0x18
@@ -261,7 +261,7 @@ DoTrainerBattle: @ 0x080B0100
 	thumb_func_end DoTrainerBattle
 
 	thumb_func_start DoBattlePyramidTrainerHillBattle
-DoBattlePyramidTrainerHillBattle: @ 0x080B0124
+DoBattlePyramidTrainerHillBattle:
 	push {lr}
 	bl InBattlePyramid
 	lsls r0, r0, #0x18
@@ -293,7 +293,7 @@ _080B0152:
 	thumb_func_end DoBattlePyramidTrainerHillBattle
 
 	thumb_func_start StartWallyTutorialBattle
-StartWallyTutorialBattle: @ 0x080B0168
+StartWallyTutorialBattle:
 	push {lr}
 	ldr r0, _080B0194
 	movs r1, #0xc4
@@ -321,7 +321,7 @@ _080B01A0: .4byte gBattleTypeFlags
 	thumb_func_end StartWallyTutorialBattle
 
 	thumb_func_start BattleSetup_StartScriptedWildBattle
-BattleSetup_StartScriptedWildBattle: @ 0x080B01A4
+BattleSetup_StartScriptedWildBattle:
 	push {lr}
 	bl ScriptContext2_Enable
 	ldr r1, _080B01DC
@@ -350,7 +350,7 @@ _080B01E4: .4byte gBattleTypeFlags
 	thumb_func_end BattleSetup_StartScriptedWildBattle
 
 	thumb_func_start BattleSetup_StartLatiBattle
-BattleSetup_StartLatiBattle: @ 0x080B01E8
+BattleSetup_StartLatiBattle:
 	push {lr}
 	bl ScriptContext2_Enable
 	ldr r1, _080B0224
@@ -380,7 +380,7 @@ _080B022C: .4byte gBattleTypeFlags
 	thumb_func_end BattleSetup_StartLatiBattle
 
 	thumb_func_start BattleSetup_StartLegendaryBattle
-BattleSetup_StartLegendaryBattle: @ 0x080B0230
+BattleSetup_StartLegendaryBattle:
 	push {r4, lr}
 	bl ScriptContext2_Enable
 	ldr r1, _080B0270
@@ -489,7 +489,7 @@ _080B02FA:
 	thumb_func_end BattleSetup_StartLegendaryBattle
 
 	thumb_func_start StartGroudonKyogreBattle
-StartGroudonKyogreBattle: @ 0x080B0314
+StartGroudonKyogreBattle:
 	push {lr}
 	bl ScriptContext2_Enable
 	ldr r1, _080B033C
@@ -531,7 +531,7 @@ _080B0356:
 	thumb_func_end StartGroudonKyogreBattle
 
 	thumb_func_start StartRegiBattle
-StartRegiBattle: @ 0x080B0370
+StartRegiBattle:
 	push {lr}
 	bl ScriptContext2_Enable
 	ldr r1, _080B03A8
@@ -596,7 +596,7 @@ _080B03F0: .4byte 0x000001DF
 	thumb_func_end StartRegiBattle
 
 	thumb_func_start CB2_EndWildBattle
-CB2_EndWildBattle: @ 0x080B03F4
+CB2_EndWildBattle:
 	push {lr}
 	sub sp, #4
 	mov r1, sp
@@ -642,12 +642,12 @@ _080B0454:
 	bx r0
 	.align 2, 0
 _080B045C: .4byte CB2_ReturnToField
-_080B0460: .4byte 0x03005B0C
+_080B0460: .4byte gFieldCallback
 _080B0464: .4byte FieldCB_ReturnToFieldNoScriptCheckMusic
 	thumb_func_end CB2_EndWildBattle
 
 	thumb_func_start CB2_EndScriptedWildBattle
-CB2_EndScriptedWildBattle: @ 0x080B0468
+CB2_EndScriptedWildBattle:
 	push {lr}
 	sub sp, #4
 	mov r1, sp
@@ -695,7 +695,7 @@ _080B04C8: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end CB2_EndScriptedWildBattle
 
 	thumb_func_start BattleSetup_GetTerrainId
-BattleSetup_GetTerrainId: @ 0x080B04CC
+BattleSetup_GetTerrainId:
 	push {r4, r5, lr}
 	sub sp, #4
 	mov r4, sp
@@ -848,7 +848,7 @@ _080B060C:
 	movs r0, #9
 	b _080B0616
 	.align 2, 0
-_080B0610: .4byte 0x03005AEC
+_080B0610: .4byte gSaveBlock1Ptr
 _080B0614:
 	movs r0, #2
 _080B0616:
@@ -860,7 +860,7 @@ _080B0616:
 	thumb_func_end BattleSetup_GetTerrainId
 
 	thumb_func_start GetBattleTransitionTypeByMap
-GetBattleTransitionTypeByMap: @ 0x080B0620
+GetBattleTransitionTypeByMap:
 	push {r4, lr}
 	sub sp, #4
 	mov r4, sp
@@ -913,7 +913,7 @@ _080B067A:
 	thumb_func_end GetBattleTransitionTypeByMap
 
 	thumb_func_start GetSumOfPlayerPartyLevel
-GetSumOfPlayerPartyLevel: @ 0x080B0684
+GetSumOfPlayerPartyLevel:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -965,7 +965,7 @@ _080B06E0: .4byte gPlayerParty
 	thumb_func_end GetSumOfPlayerPartyLevel
 
 	thumb_func_start GetSumOfEnemyPartyLevel
-GetSumOfEnemyPartyLevel: @ 0x080B06E4
+GetSumOfEnemyPartyLevel:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsls r1, r1, #0x18
@@ -1086,7 +1086,7 @@ _080B07B0:
 	thumb_func_end GetSumOfEnemyPartyLevel
 
 	thumb_func_start GetWildBattleTransition
-GetWildBattleTransition: @ 0x080B07B8
+GetWildBattleTransition:
 	push {r4, r5, r6, lr}
 	bl GetBattleTransitionTypeByMap
 	lsls r0, r0, #0x18
@@ -1141,7 +1141,7 @@ _080B081E:
 	thumb_func_end GetWildBattleTransition
 
 	thumb_func_start GetTrainerBattleTransition
-GetTrainerBattleTransition: @ 0x080B0824
+GetTrainerBattleTransition:
 	push {r4, r5, r6, lr}
 	ldr r4, _080B084C
 	ldrh r1, [r4]
@@ -1257,7 +1257,7 @@ _080B08F4: .4byte gBattleSetupData_0852AB2C
 	thumb_func_end GetTrainerBattleTransition
 
 	thumb_func_start GetSpecialBattleTransition
-GetSpecialBattleTransition: @ 0x080B08F8
+GetSpecialBattleTransition:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _080B0928
@@ -1397,14 +1397,14 @@ _080B0A0C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B0A14: .4byte 0x03005AF0
+_080B0A14: .4byte gSaveBlock2Ptr
 _080B0A18: .4byte 0x00000CB2
 _080B0A1C: .4byte 0x00000CB4
 _080B0A20: .4byte gBattleSetupData_0852AB34
 	thumb_func_end GetSpecialBattleTransition
 
 	thumb_func_start ChooseStarter
-ChooseStarter: @ 0x080B0A24
+ChooseStarter:
 	push {lr}
 	ldr r0, _080B0A38
 	bl SetMainCallback2
@@ -1420,7 +1420,7 @@ _080B0A40: .4byte CB2_GiveStarter
 	thumb_func_end ChooseStarter
 
 	thumb_func_start CB2_GiveStarter
-CB2_GiveStarter: @ 0x080B0A44
+CB2_GiveStarter:
 	push {lr}
 	sub sp, #8
 	ldr r0, _080B0A88
@@ -1455,7 +1455,7 @@ _080B0A90: .4byte CB2_StartFirstBattle
 	thumb_func_end CB2_GiveStarter
 
 	thumb_func_start CB2_StartFirstBattle
-CB2_StartFirstBattle: @ 0x080B0A94
+CB2_StartFirstBattle:
 	push {lr}
 	bl UpdatePaletteFade
 	bl RunTasks
@@ -1492,7 +1492,7 @@ _080B0AEC: .4byte CB2_InitBattle
 	thumb_func_end CB2_StartFirstBattle
 
 	thumb_func_start CB2_EndFirstBattle
-CB2_EndFirstBattle: @ 0x080B0AF0
+CB2_EndFirstBattle:
 	push {lr}
 	bl Overworld_ClearSavedMusic
 	ldr r0, _080B0B00
@@ -1504,7 +1504,7 @@ _080B0B00: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end CB2_EndFirstBattle
 
 	thumb_func_start TryUpdateGymLeaderRematchFromWild
-TryUpdateGymLeaderRematchFromWild: @ 0x080B0B04
+TryUpdateGymLeaderRematchFromWild:
 	push {lr}
 	movs r0, #8
 	bl GetGameStat
@@ -1520,7 +1520,7 @@ _080B0B1A:
 	thumb_func_end TryUpdateGymLeaderRematchFromWild
 
 	thumb_func_start TryUpdateGymLeaderRematchFromTrainer
-TryUpdateGymLeaderRematchFromTrainer: @ 0x080B0B20
+TryUpdateGymLeaderRematchFromTrainer:
 	push {lr}
 	movs r0, #9
 	bl GetGameStat
@@ -1536,7 +1536,7 @@ _080B0B36:
 	thumb_func_end TryUpdateGymLeaderRematchFromTrainer
 
 	thumb_func_start TrainerBattleLoadArg32
-TrainerBattleLoadArg32: @ 0x080B0B3C
+TrainerBattleLoadArg32:
 	adds r2, r0, #0
 	ldrb r0, [r2]
 	ldrb r1, [r2, #1]
@@ -1552,7 +1552,7 @@ TrainerBattleLoadArg32: @ 0x080B0B3C
 	thumb_func_end TrainerBattleLoadArg32
 
 	thumb_func_start TrainerBattleLoadArg16
-TrainerBattleLoadArg16: @ 0x080B0B54
+TrainerBattleLoadArg16:
 	adds r1, r0, #0
 	ldrb r0, [r1]
 	ldrb r1, [r1, #1]
@@ -1562,13 +1562,13 @@ TrainerBattleLoadArg16: @ 0x080B0B54
 	thumb_func_end TrainerBattleLoadArg16
 
 	thumb_func_start TrainerBattleLoadArg8
-TrainerBattleLoadArg8: @ 0x080B0B60
+TrainerBattleLoadArg8:
 	ldrb r0, [r0]
 	bx lr
 	thumb_func_end TrainerBattleLoadArg8
 
 	thumb_func_start GetTrainerBFlag
-GetTrainerBFlag: @ 0x080B0B64
+GetTrainerBFlag:
 	ldr r1, _080B0B78
 	movs r2, #0xa0
 	lsls r2, r2, #3
@@ -1583,7 +1583,7 @@ _080B0B78: .4byte gTrainerBattleOpponent_A
 	thumb_func_end GetTrainerBFlag
 
 	thumb_func_start GetTrainerAFlag
-GetTrainerAFlag: @ 0x080B0B7C
+GetTrainerAFlag:
 	ldr r1, _080B0B90
 	movs r2, #0xa0
 	lsls r2, r2, #3
@@ -1598,7 +1598,7 @@ _080B0B90: .4byte gTrainerBattleOpponent_B
 	thumb_func_end GetTrainerAFlag
 
 	thumb_func_start IsPlayerDefeated
-IsPlayerDefeated: @ 0x080B0B94
+IsPlayerDefeated:
 	push {lr}
 	subs r0, #1
 	cmp r0, #6
@@ -1630,7 +1630,7 @@ _080B0BCE:
 	thumb_func_end IsPlayerDefeated
 
 	thumb_func_start ResetTrainerOpponentIds
-ResetTrainerOpponentIds: @ 0x080B0BD4
+ResetTrainerOpponentIds:
 	ldr r0, _080B0BE0
 	movs r1, #0
 	strh r1, [r0]
@@ -1643,7 +1643,7 @@ _080B0BE4: .4byte gTrainerBattleOpponent_B
 	thumb_func_end ResetTrainerOpponentIds
 
 	thumb_func_start InitTrainerBattleVariables
-InitTrainerBattleVariables: @ 0x080B0BE8
+InitTrainerBattleVariables:
 	push {lr}
 	ldr r0, _080B0C04
 	movs r1, #0
@@ -1696,7 +1696,7 @@ _080B0C58: .4byte sTrainerBattleScriptRetAddr
 	thumb_func_end InitTrainerBattleVariables
 
 	thumb_func_start TrainerBattleLoadArgs
-TrainerBattleLoadArgs: @ 0x080B0C5C
+TrainerBattleLoadArgs:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1767,7 +1767,7 @@ _080B0CD4:
 	thumb_func_end TrainerBattleLoadArgs
 
 	thumb_func_start SetMapVarsToTrainer
-SetMapVarsToTrainer: @ 0x080B0CE4
+SetMapVarsToTrainer:
 	push {lr}
 	ldr r0, _080B0D0C
 	ldrh r1, [r0]
@@ -1790,12 +1790,12 @@ _080B0D06:
 	.align 2, 0
 _080B0D0C: .4byte sTrainerEventObjectLocalId
 _080B0D10: .4byte gSpecialVar_LastTalked
-_080B0D14: .4byte 0x03005AEC
-_080B0D18: .4byte 0x03005B50
+_080B0D14: .4byte gSaveBlock1Ptr
+_080B0D18: .4byte sRuntimeWork21
 	thumb_func_end SetMapVarsToTrainer
 
 	thumb_func_start BattleSetup_ConfigureTrainerBattle
-BattleSetup_ConfigureTrainerBattle: @ 0x080B0D1C
+BattleSetup_ConfigureTrainerBattle:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl InitTrainerBattleVariables
@@ -2017,7 +2017,7 @@ _080B0F14: .4byte Std_EventScript_StartTrainerApproachBattle
 	thumb_func_end BattleSetup_ConfigureTrainerBattle
 
 	thumb_func_start ConfigureAndSetUpOneTrainerBattle
-ConfigureAndSetUpOneTrainerBattle: @ 0x080B0F18
+ConfigureAndSetUpOneTrainerBattle:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2041,14 +2041,14 @@ ConfigureAndSetUpOneTrainerBattle: @ 0x080B0F18
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B0F4C: .4byte 0x03005B50
+_080B0F4C: .4byte sRuntimeWork21
 _080B0F50: .4byte gSpecialVar_LastTalked
 _080B0F54: .4byte gObjectEvents
 _080B0F58: .4byte Std_EventScript_StartWiredTrainerBattle
 	thumb_func_end ConfigureAndSetUpOneTrainerBattle
 
 	thumb_func_start ConfigureTwoTrainersBattle
-ConfigureTwoTrainersBattle: @ 0x080B0F5C
+ConfigureTwoTrainersBattle:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2069,13 +2069,13 @@ ConfigureTwoTrainersBattle: @ 0x080B0F5C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B0F84: .4byte 0x03005B50
+_080B0F84: .4byte sRuntimeWork21
 _080B0F88: .4byte gSpecialVar_LastTalked
 _080B0F8C: .4byte gObjectEvents
 	thumb_func_end ConfigureTwoTrainersBattle
 
 	thumb_func_start SetUpTwoTrainersBattle
-SetUpTwoTrainersBattle: @ 0x080B0F90
+SetUpTwoTrainersBattle:
 	push {lr}
 	ldr r0, _080B0FA0
 	bl ScriptContext1_SetupScript
@@ -2087,7 +2087,7 @@ _080B0FA0: .4byte Std_EventScript_StartWiredTrainerBattle
 	thumb_func_end SetUpTwoTrainersBattle
 
 	thumb_func_start GetTrainerFlagFromScriptPointer
-GetTrainerFlagFromScriptPointer: @ 0x080B0FA4
+GetTrainerFlagFromScriptPointer:
 	push {lr}
 	adds r0, #2
 	bl TrainerBattleLoadArg16
@@ -2105,7 +2105,7 @@ GetTrainerFlagFromScriptPointer: @ 0x080B0FA4
 	thumb_func_end GetTrainerFlagFromScriptPointer
 
 	thumb_func_start SetUpTrainerMovement
-SetUpTrainerMovement: @ 0x080B0FC4
+SetUpTrainerMovement:
 	push {r4, lr}
 	ldr r0, _080B0FF0
 	ldrb r0, [r0]
@@ -2127,12 +2127,12 @@ SetUpTrainerMovement: @ 0x080B0FC4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B0FF0: .4byte 0x03005B50
+_080B0FF0: .4byte sRuntimeWork21
 _080B0FF4: .4byte gObjectEvents
 	thumb_func_end SetUpTrainerMovement
 
 	thumb_func_start GetTrainerBattleMode
-GetTrainerBattleMode: @ 0x080B0FF8
+GetTrainerBattleMode:
 	ldr r0, _080B1000
 	ldrb r0, [r0]
 	bx lr
@@ -2141,7 +2141,7 @@ _080B1000: .4byte sTrainerBattleMode
 	thumb_func_end GetTrainerBattleMode
 
 	thumb_func_start GetTrainerFlag
-GetTrainerFlag: @ 0x080B1004
+GetTrainerFlag:
 	push {lr}
 	bl InBattlePyramid
 	lsls r0, r0, #0x18
@@ -2152,7 +2152,7 @@ GetTrainerFlag: @ 0x080B1004
 	bl GetBattlePyramidTrainerFlag
 	b _080B103E
 	.align 2, 0
-_080B101C: .4byte 0x03005B50
+_080B101C: .4byte sRuntimeWork21
 _080B1020:
 	bl InTrainerHill
 	cmp r0, #0
@@ -2172,11 +2172,11 @@ _080B103E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B1048: .4byte 0x03005B50
+_080B1048: .4byte sRuntimeWork21
 	thumb_func_end GetTrainerFlag
 
 	thumb_func_start SetBattledTrainersFlags
-SetBattledTrainersFlags: @ 0x080B104C
+SetBattledTrainersFlags:
 	push {lr}
 	ldr r0, _080B1074
 	ldrh r0, [r0]
@@ -2198,7 +2198,7 @@ _080B1074: .4byte gTrainerBattleOpponent_B
 	thumb_func_end SetBattledTrainersFlags
 
 	thumb_func_start SetBattledTrainerFlag
-SetBattledTrainerFlag: @ 0x080B1078
+SetBattledTrainerFlag:
 	push {lr}
 	bl GetTrainerBFlag
 	lsls r0, r0, #0x10
@@ -2210,7 +2210,7 @@ SetBattledTrainerFlag: @ 0x080B1078
 	thumb_func_end SetBattledTrainerFlag
 
 	thumb_func_start HasTrainerBeenFought
-HasTrainerBeenFought: @ 0x080B108C
+HasTrainerBeenFought:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xa0
@@ -2225,7 +2225,7 @@ HasTrainerBeenFought: @ 0x080B108C
 	thumb_func_end HasTrainerBeenFought
 
 	thumb_func_start ClearTrainerFlag
-ClearTrainerFlag: @ 0x080B10A4
+ClearTrainerFlag:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xa0
@@ -2238,7 +2238,7 @@ ClearTrainerFlag: @ 0x080B10A4
 	thumb_func_end ClearTrainerFlag
 
 	thumb_func_start SetTrainerFlag
-SetTrainerFlag: @ 0x080B10B8
+SetTrainerFlag:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xa0
@@ -2251,7 +2251,7 @@ SetTrainerFlag: @ 0x080B10B8
 	thumb_func_end SetTrainerFlag
 
 	thumb_func_start BattleSetup_StartTrainerBattle
-BattleSetup_StartTrainerBattle: @ 0x080B10CC
+BattleSetup_StartTrainerBattle:
 	push {r4, lr}
 	ldr r0, _080B10DC
 	ldrb r0, [r0]
@@ -2261,7 +2261,7 @@ BattleSetup_StartTrainerBattle: @ 0x080B10CC
 	ldr r0, _080B10E4
 	b _080B10EC
 	.align 2, 0
-_080B10DC: .4byte 0x03005E08
+_080B10DC: .4byte sTaskWork5
 _080B10E0: .4byte gBattleTypeFlags
 _080B10E4: .4byte 0x8009
 _080B10E8:
@@ -2306,7 +2306,7 @@ _080B10EC:
 	.align 2, 0
 _080B1140: .4byte gBattleTypeFlags
 _080B1144: .4byte 0x0000400E
-_080B1148: .4byte 0x03005E08
+_080B1148: .4byte sTaskWork5
 _080B114C: .4byte gEnemyParty + 100
 _080B1150:
 	movs r0, #1
@@ -2341,7 +2341,7 @@ _080B1170:
 	b _080B11A0
 	.align 2, 0
 _080B1194: .4byte gBattleTypeFlags
-_080B1198: .4byte 0x03005E08
+_080B1198: .4byte sTaskWork5
 _080B119C:
 	bl FillHillTrainerParty
 _080B11A0:
@@ -2374,9 +2374,9 @@ _080B11D4:
 	b _080B11F8
 	.align 2, 0
 _080B11DC: .4byte sNoOfPossibleTrainerRetScripts
-_080B11E0: .4byte 0x03005E08
+_080B11E0: .4byte sTaskWork5
 _080B11E4: .4byte sShouldCheckTrainerBScript
-_080B11E8: .4byte 0x03005DE0
+_080B11E8: .4byte sTaskWork2
 _080B11EC: .4byte gMain
 _080B11F0: .4byte CB2_EndTrainerBattle
 _080B11F4:
@@ -2390,7 +2390,7 @@ _080B11F8:
 	thumb_func_end BattleSetup_StartTrainerBattle
 
 	thumb_func_start CB2_EndTrainerBattle
-CB2_EndTrainerBattle: @ 0x080B1204
+CB2_EndTrainerBattle:
 	push {lr}
 	ldr r0, _080B123C
 	ldrh r1, [r0]
@@ -2446,7 +2446,7 @@ _080B127C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end CB2_EndTrainerBattle
 
 	thumb_func_start CB2_EndRematchBattle
-CB2_EndRematchBattle: @ 0x080B1280
+CB2_EndRematchBattle:
 	push {lr}
 	ldr r0, _080B1298
 	ldrh r1, [r0]
@@ -2486,7 +2486,7 @@ _080B12D4: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end CB2_EndRematchBattle
 
 	thumb_func_start BattleSetup_StartRematchBattle
-BattleSetup_StartRematchBattle: @ 0x080B12D8
+BattleSetup_StartRematchBattle:
 	push {lr}
 	ldr r1, _080B12F4
 	movs r0, #8
@@ -2505,7 +2505,7 @@ _080B12FC: .4byte CB2_EndRematchBattle
 	thumb_func_end BattleSetup_StartRematchBattle
 
 	thumb_func_start ShowTrainerIntroSpeech
-ShowTrainerIntroSpeech: @ 0x080B1300
+ShowTrainerIntroSpeech:
 	push {lr}
 	bl InBattlePyramid
 	lsls r0, r0, #0x18
@@ -2523,7 +2523,7 @@ ShowTrainerIntroSpeech: @ 0x080B1300
 	bl CopyPyramidTrainerSpeechBefore
 	b _080B13C4
 	.align 2, 0
-_080B1328: .4byte 0x03005E08
+_080B1328: .4byte sTaskWork5
 _080B132C: .4byte gSpecialVar_LastTalked
 _080B1330:
 	ldr r3, _080B135C
@@ -2547,7 +2547,7 @@ _080B1330:
 	b _080B13C4
 	.align 2, 0
 _080B135C: .4byte gObjectEvents
-_080B1360: .4byte 0x03005DF0
+_080B1360: .4byte sTaskWork4
 _080B1364: .4byte gApproachingTrainerId
 _080B1368:
 	bl InTrainerHillChallenge
@@ -2568,7 +2568,7 @@ _080B1368:
 	bl CopyTrainerHillTrainerText
 	b _080B13C4
 	.align 2, 0
-_080B1390: .4byte 0x03005E08
+_080B1390: .4byte sTaskWork5
 _080B1394: .4byte gSpecialVar_LastTalked
 _080B1398:
 	ldr r3, _080B13CC
@@ -2596,7 +2596,7 @@ _080B13C4:
 	b _080B13E0
 	.align 2, 0
 _080B13CC: .4byte gObjectEvents
-_080B13D0: .4byte 0x03005DF0
+_080B13D0: .4byte sTaskWork4
 _080B13D4: .4byte gApproachingTrainerId
 _080B13D8:
 	bl GetIntroSpeechOfApproachingTrainer
@@ -2607,7 +2607,7 @@ _080B13E0:
 	thumb_func_end ShowTrainerIntroSpeech
 
 	thumb_func_start BattleSetup_GetScriptAddrAfterBattle
-BattleSetup_GetScriptAddrAfterBattle: @ 0x080B13E4
+BattleSetup_GetScriptAddrAfterBattle:
 	push {lr}
 	ldr r0, _080B13F4
 	ldr r0, [r0]
@@ -2623,7 +2623,7 @@ _080B13F8: .4byte FrontierUtil_Text_UnusedMysteryLines
 	thumb_func_end BattleSetup_GetScriptAddrAfterBattle
 
 	thumb_func_start BattleSetup_GetTrainerPostBattleScript
-BattleSetup_GetTrainerPostBattleScript: @ 0x080B13FC
+BattleSetup_GetTrainerPostBattleScript:
 	push {lr}
 	ldr r1, _080B141C
 	ldrb r2, [r1]
@@ -2643,7 +2643,7 @@ BattleSetup_GetTrainerPostBattleScript: @ 0x080B13FC
 	.align 2, 0
 _080B141C: .4byte sShouldCheckTrainerBScript
 _080B1420: .4byte sTrainerBPostBattleScript
-_080B1424: .4byte 0x03005DE0
+_080B1424: .4byte sTaskWork2
 _080B1428:
 	ldr r0, _080B1438
 	ldr r1, [r0]
@@ -2655,7 +2655,7 @@ _080B1428:
 	b _080B1442
 	.align 2, 0
 _080B1438: .4byte sTrainerAPostBattleScript
-_080B143C: .4byte 0x03005DE0
+_080B143C: .4byte sTaskWork2
 _080B1440:
 	ldr r0, _080B1448
 _080B1442:
@@ -2666,7 +2666,7 @@ _080B1448: .4byte BattleTower_EventScript_CheckTrainerCanBattle
 	thumb_func_end BattleSetup_GetTrainerPostBattleScript
 
 	thumb_func_start ShowTrainerCantBattleSpeech
-ShowTrainerCantBattleSpeech: @ 0x080B144C
+ShowTrainerCantBattleSpeech:
 	push {lr}
 	bl GetTrainerCantBattleSpeech
 	bl ShowFieldMessage
@@ -2676,7 +2676,7 @@ ShowTrainerCantBattleSpeech: @ 0x080B144C
 	thumb_func_end ShowTrainerCantBattleSpeech
 
 	thumb_func_start SetUpTrainerEncounterMusic
-SetUpTrainerEncounterMusic: @ 0x080B145C
+SetUpTrainerEncounterMusic:
 	push {lr}
 	ldr r0, _080B146C
 	ldrb r0, [r0]
@@ -2801,7 +2801,7 @@ _080B1554: .4byte 0x000001A7
 	thumb_func_end SetUpTrainerEncounterMusic
 
 	thumb_func_start ReturnEmptyStringIfNull
-ReturnEmptyStringIfNull: @ 0x080B1558
+ReturnEmptyStringIfNull:
 	push {lr}
 	cmp r0, #0
 	bne _080B1560
@@ -2814,7 +2814,7 @@ _080B1564: .4byte gBattleSetupData_085C93D0
 	thumb_func_end ReturnEmptyStringIfNull
 
 	thumb_func_start GetIntroSpeechOfApproachingTrainer
-GetIntroSpeechOfApproachingTrainer: @ 0x080B1568
+GetIntroSpeechOfApproachingTrainer:
 	push {lr}
 	ldr r0, _080B1578
 	ldrb r0, [r0]
@@ -2837,7 +2837,7 @@ _080B158C: .4byte sTrainerAIntroSpeech
 	thumb_func_end GetIntroSpeechOfApproachingTrainer
 
 	thumb_func_start GetTrainerALoseText
-GetTrainerALoseText: @ 0x080B1590
+GetTrainerALoseText:
 	push {r4, lr}
 	ldr r0, _080B15A4
 	ldrh r1, [r0]
@@ -2868,7 +2868,7 @@ _080B15C8: .4byte gStringVar4
 	thumb_func_end GetTrainerALoseText
 
 	thumb_func_start GetTrainerBLoseText
-GetTrainerBLoseText: @ 0x080B15CC
+GetTrainerBLoseText:
 	push {r4, lr}
 	ldr r4, _080B15E8
 	ldr r0, _080B15EC
@@ -2887,7 +2887,7 @@ _080B15EC: .4byte sTrainerBDefeatSpeech
 	thumb_func_end GetTrainerBLoseText
 
 	thumb_func_start GetTrainerWonSpeech
-GetTrainerWonSpeech: @ 0x080B15F0
+GetTrainerWonSpeech:
 	push {lr}
 	ldr r0, _080B1600
 	ldr r0, [r0]
@@ -2899,7 +2899,7 @@ _080B1600: .4byte sTrainerVictorySpeech
 	thumb_func_end GetTrainerWonSpeech
 
 	thumb_func_start GetTrainerCantBattleSpeech
-GetTrainerCantBattleSpeech: @ 0x080B1604
+GetTrainerCantBattleSpeech:
 	push {lr}
 	ldr r0, _080B1614
 	ldr r0, [r0]
@@ -2911,7 +2911,7 @@ _080B1614: .4byte sTrainerCannotBattleSpeech
 	thumb_func_end GetTrainerCantBattleSpeech
 
 	thumb_func_start FirstBattleTrainerIdToRematchTableId
-FirstBattleTrainerIdToRematchTableId: @ 0x080B1618
+FirstBattleTrainerIdToRematchTableId:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -2936,7 +2936,7 @@ _080B1638:
 	thumb_func_end FirstBattleTrainerIdToRematchTableId
 
 	thumb_func_start TrainerIdToRematchTableId
-TrainerIdToRematchTableId: @ 0x080B163C
+TrainerIdToRematchTableId:
 	push {r4, r5, lr}
 	lsls r1, r1, #0x10
 	lsrs r5, r1, #0x10
@@ -2979,7 +2979,7 @@ _080B1678:
 	thumb_func_end TrainerIdToRematchTableId
 
 	thumb_func_start IsRematchForbidden
-IsRematchForbidden: @ 0x080B1680
+IsRematchForbidden:
 	push {lr}
 	cmp r0, #0x48
 	ble _080B168A
@@ -3006,7 +3006,7 @@ _080B16A4:
 	thumb_func_end IsRematchForbidden
 
 	thumb_func_start SetRematchIdForTrainer
-SetRematchIdForTrainer: @ 0x080B16A8
+SetRematchIdForTrainer:
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	movs r5, #1
@@ -3038,12 +3038,12 @@ _080B16CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B16E0: .4byte 0x03005AEC
+_080B16E0: .4byte gSaveBlock1Ptr
 _080B16E4: .4byte 0x000009CA
 	thumb_func_end SetRematchIdForTrainer
 
 	thumb_func_start UpdateRandomTrainerRematches
-UpdateRandomTrainerRematches: @ 0x080B16E8
+UpdateRandomTrainerRematches:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3114,12 +3114,12 @@ _080B1760:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B1778: .4byte 0x03005AEC
+_080B1778: .4byte gSaveBlock1Ptr
 _080B177C: .4byte 0x000009CA
 	thumb_func_end UpdateRandomTrainerRematches
 
 	thumb_func_start UpdateRematchIfDefeated
-UpdateRematchIfDefeated: @ 0x080B1780
+UpdateRematchIfDefeated:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _080B17A8
@@ -3143,7 +3143,7 @@ _080B17A8: .4byte gRematchTable
 	thumb_func_end UpdateRematchIfDefeated
 
 	thumb_func_start DoesSomeoneWantRematchIn_
-DoesSomeoneWantRematchIn_: @ 0x080B17AC
+DoesSomeoneWantRematchIn_:
 	push {r4, r5, r6, lr}
 	lsls r1, r1, #0x10
 	lsrs r4, r1, #0x10
@@ -3170,7 +3170,7 @@ _080B17BE:
 	movs r0, #1
 	b _080B17EE
 	.align 2, 0
-_080B17DC: .4byte 0x03005AEC
+_080B17DC: .4byte gSaveBlock1Ptr
 _080B17E0: .4byte 0x000009CA
 _080B17E4:
 	adds r3, #0x10
@@ -3185,7 +3185,7 @@ _080B17EE:
 	thumb_func_end DoesSomeoneWantRematchIn_
 
 	thumb_func_start IsRematchTrainerIn_
-IsRematchTrainerIn_: @ 0x080B17F4
+IsRematchTrainerIn_:
 	push {r4, lr}
 	lsls r1, r1, #0x10
 	lsrs r4, r1, #0x10
@@ -3216,7 +3216,7 @@ _080B181E:
 	thumb_func_end IsRematchTrainerIn_
 
 	thumb_func_start IsFirstTrainerIdReadyForRematch
-IsFirstTrainerIdReadyForRematch: @ 0x080B1824
+IsFirstTrainerIdReadyForRematch:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -3239,7 +3239,7 @@ IsFirstTrainerIdReadyForRematch: @ 0x080B1824
 	movs r0, #1
 	b _080B185A
 	.align 2, 0
-_080B1850: .4byte 0x03005AEC
+_080B1850: .4byte gSaveBlock1Ptr
 _080B1854: .4byte 0x000009CA
 _080B1858:
 	movs r0, #0
@@ -3250,7 +3250,7 @@ _080B185A:
 	thumb_func_end IsFirstTrainerIdReadyForRematch
 
 	thumb_func_start IsTrainerReadyForRematch_
-IsTrainerReadyForRematch_: @ 0x080B1860
+IsTrainerReadyForRematch_:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -3273,7 +3273,7 @@ IsTrainerReadyForRematch_: @ 0x080B1860
 	movs r0, #1
 	b _080B1896
 	.align 2, 0
-_080B188C: .4byte 0x03005AEC
+_080B188C: .4byte gSaveBlock1Ptr
 _080B1890: .4byte 0x000009CA
 _080B1894:
 	movs r0, #0
@@ -3284,7 +3284,7 @@ _080B1896:
 	thumb_func_end IsTrainerReadyForRematch_
 
 	thumb_func_start GetRematchTrainerIdFromTable
-GetRematchTrainerIdFromTable: @ 0x080B189C
+GetRematchTrainerIdFromTable:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -3333,7 +3333,7 @@ _080B18EA:
 	thumb_func_end GetRematchTrainerIdFromTable
 
 	thumb_func_start GetLastBeatenRematchTrainerIdFromTable
-GetLastBeatenRematchTrainerIdFromTable: @ 0x080B18F0
+GetLastBeatenRematchTrainerIdFromTable:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -3384,7 +3384,7 @@ _080B1940:
 	thumb_func_end GetLastBeatenRematchTrainerIdFromTable
 
 	thumb_func_start ClearTrainerWantRematchState
-ClearTrainerWantRematchState: @ 0x080B1948
+ClearTrainerWantRematchState:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -3405,12 +3405,12 @@ _080B196A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B1970: .4byte 0x03005AEC
+_080B1970: .4byte gSaveBlock1Ptr
 _080B1974: .4byte 0x000009CA
 	thumb_func_end ClearTrainerWantRematchState
 
 	thumb_func_start GetTrainerMatchCallFlag
-GetTrainerMatchCallFlag: @ 0x080B1978
+GetTrainerMatchCallFlag:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r1, #0
@@ -3440,7 +3440,7 @@ _080B19A4: .4byte 0x0000FFFF
 	thumb_func_end GetTrainerMatchCallFlag
 
 	thumb_func_start RegisterTrainerInMatchCall
-RegisterTrainerInMatchCall: @ 0x080B19A8
+RegisterTrainerInMatchCall:
 	push {lr}
 	ldr r0, _080B19D4
 	bl FlagGet
@@ -3467,7 +3467,7 @@ _080B19DC: .4byte 0x0000FFFF
 	thumb_func_end RegisterTrainerInMatchCall
 
 	thumb_func_start WasSecondRematchWon
-WasSecondRematchWon: @ 0x080B19E0
+WasSecondRematchWon:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -3497,7 +3497,7 @@ _080B1A0C:
 	thumb_func_end WasSecondRematchWon
 
 	thumb_func_start HasAtLeastFiveBadges
-HasAtLeastFiveBadges: @ 0x080B1A14
+HasAtLeastFiveBadges:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	movs r5, #0
@@ -3529,7 +3529,7 @@ _080B1A42:
 	thumb_func_end HasAtLeastFiveBadges
 
 	thumb_func_start IncrementRematchStepCounter
-IncrementRematchStepCounter: @ 0x080B1A48
+IncrementRematchStepCounter:
 	push {lr}
 	bl HasAtLeastFiveBadges
 	cmp r0, #0
@@ -3544,7 +3544,7 @@ IncrementRematchStepCounter: @ 0x080B1A48
 	movs r0, #0xff
 	b _080B1A6E
 	.align 2, 0
-_080B1A64: .4byte 0x03005AEC
+_080B1A64: .4byte gSaveBlock1Ptr
 _080B1A68: .4byte 0x000009C8
 _080B1A6C:
 	adds r0, #1
@@ -3556,7 +3556,7 @@ _080B1A70:
 	thumb_func_end IncrementRematchStepCounter
 
 	thumb_func_start IsRematchStepCounterMaxed
-IsRematchStepCounterMaxed: @ 0x080B1A74
+IsRematchStepCounterMaxed:
 	push {lr}
 	bl HasAtLeastFiveBadges
 	cmp r0, #0
@@ -3571,7 +3571,7 @@ IsRematchStepCounterMaxed: @ 0x080B1A74
 	movs r0, #1
 	b _080B1A9A
 	.align 2, 0
-_080B1A90: .4byte 0x03005AEC
+_080B1A90: .4byte gSaveBlock1Ptr
 _080B1A94: .4byte 0x000009C8
 _080B1A98:
 	movs r0, #0
@@ -3582,7 +3582,7 @@ _080B1A9A:
 	thumb_func_end IsRematchStepCounterMaxed
 
 	thumb_func_start TryUpdateRandomTrainerRematches
-TryUpdateRandomTrainerRematches: @ 0x080B1AA0
+TryUpdateRandomTrainerRematches:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -3609,12 +3609,12 @@ _080B1ACC:
 	bx r0
 	.align 2, 0
 _080B1AD4: .4byte gRematchTable
-_080B1AD8: .4byte 0x03005AEC
+_080B1AD8: .4byte gSaveBlock1Ptr
 _080B1ADC: .4byte 0x000009C8
 	thumb_func_end TryUpdateRandomTrainerRematches
 
 	thumb_func_start DoesSomeoneWantRematchIn
-DoesSomeoneWantRematchIn: @ 0x080B1AE0
+DoesSomeoneWantRematchIn:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -3632,7 +3632,7 @@ _080B1AFC: .4byte gRematchTable
 	thumb_func_end DoesSomeoneWantRematchIn
 
 	thumb_func_start IsRematchTrainerIn
-IsRematchTrainerIn: @ 0x080B1B00
+IsRematchTrainerIn:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -3650,7 +3650,7 @@ _080B1B1C: .4byte gRematchTable
 	thumb_func_end IsRematchTrainerIn
 
 	thumb_func_start GetRematchTrainerId
-GetRematchTrainerId: @ 0x080B1B20
+GetRematchTrainerId:
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x10
@@ -3666,7 +3666,7 @@ _080B1B38: .4byte gRematchTable
 	thumb_func_end GetRematchTrainerId
 
 	thumb_func_start GetLastBeatenRematchTrainerId
-GetLastBeatenRematchTrainerId: @ 0x080B1B3C
+GetLastBeatenRematchTrainerId:
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x10
@@ -3682,7 +3682,7 @@ _080B1B54: .4byte gRematchTable
 	thumb_func_end GetLastBeatenRematchTrainerId
 
 	thumb_func_start ShouldTryRematchBattle
-ShouldTryRematchBattle: @ 0x080B1B58
+ShouldTryRematchBattle:
 	push {r4, r5, lr}
 	ldr r5, _080B1B7C
 	ldr r4, _080B1B80
@@ -3710,7 +3710,7 @@ _080B1B86:
 	thumb_func_end ShouldTryRematchBattle
 
 	thumb_func_start IsTrainerReadyForRematch
-IsTrainerReadyForRematch: @ 0x080B1B8C
+IsTrainerReadyForRematch:
 	push {lr}
 	ldr r0, _080B1BA0
 	ldr r1, _080B1BA4
@@ -3726,7 +3726,7 @@ _080B1BA4: .4byte gTrainerBattleOpponent_A
 	thumb_func_end IsTrainerReadyForRematch
 
 	thumb_func_start HandleRematchVarsOnBattleEnd
-HandleRematchVarsOnBattleEnd: @ 0x080B1BA8
+HandleRematchVarsOnBattleEnd:
 	push {lr}
 	ldr r0, _080B1BBC
 	ldr r1, _080B1BC0
@@ -3741,7 +3741,7 @@ _080B1BC0: .4byte gTrainerBattleOpponent_A
 	thumb_func_end HandleRematchVarsOnBattleEnd
 
 	thumb_func_start ShouldTryGetTrainerScript
-ShouldTryGetTrainerScript: @ 0x080B1BC4
+ShouldTryGetTrainerScript:
 	push {lr}
 	ldr r1, _080B1BE0
 	ldrb r0, [r1]
@@ -3775,7 +3775,7 @@ _080B1C00: .4byte gSpecialVar_Result
 	thumb_func_end ShouldTryGetTrainerScript
 
 	thumb_func_start CountBattledRematchTeams
-CountBattledRematchTeams: @ 0x080B1C04
+CountBattledRematchTeams:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	ldr r7, _080B1C20

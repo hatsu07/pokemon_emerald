@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start Clouds_InitVars
-Clouds_InitVars: @ 0x080ABD34
+Clouds_InitVars:
 	push {lr}
 	ldr r0, _080ABD6C
 	ldr r0, [r0]
@@ -42,7 +42,7 @@ _080ABD7C: .4byte 0x000006DE
 	thumb_func_end Clouds_InitVars
 
 	thumb_func_start Clouds_InitAll
-Clouds_InitAll: @ 0x080ABD80
+Clouds_InitAll:
 	push {r4, lr}
 	bl Clouds_InitVars
 	ldr r0, _080ABDA8
@@ -68,7 +68,7 @@ _080ABDAC: .4byte 0x000006D2
 	thumb_func_end Clouds_InitAll
 
 	thumb_func_start Clouds_Main
-Clouds_Main: @ 0x080ABDB0
+Clouds_Main:
 	push {r4, r5, lr}
 	ldr r0, _080ABDCC
 	ldr r5, [r0]
@@ -120,7 +120,7 @@ _080ABE0C: .4byte 0x000006D2
 	thumb_func_end Clouds_Main
 
 	thumb_func_start Clouds_Finish
-Clouds_Finish: @ 0x080ABE10
+Clouds_Finish:
 	push {r4, lr}
 	ldr r0, _080ABE28
 	ldr r0, [r0]
@@ -161,7 +161,7 @@ _080ABE52:
 	thumb_func_end Clouds_Finish
 
 	thumb_func_start Sunny_InitVars
-Sunny_InitVars: @ 0x080ABE58
+Sunny_InitVars:
 	ldr r0, _080ABE70
 	ldr r1, [r0]
 	ldr r0, _080ABE74
@@ -180,7 +180,7 @@ _080ABE78: .4byte 0x000006C2
 	thumb_func_end Sunny_InitVars
 
 	thumb_func_start Sunny_InitAll
-Sunny_InitAll: @ 0x080ABE7C
+Sunny_InitAll:
 	push {lr}
 	bl Sunny_InitVars
 	pop {r0}
@@ -189,19 +189,19 @@ Sunny_InitAll: @ 0x080ABE7C
 	thumb_func_end Sunny_InitAll
 
 	thumb_func_start Sunny_Main
-Sunny_Main: @ 0x080ABE88
+Sunny_Main:
 	bx lr
 	.align 2, 0
 	thumb_func_end Sunny_Main
 
 	thumb_func_start Shade_Finish
-Shade_Finish: @ 0x080ABE8C
+Shade_Finish:
 	movs r0, #0
 	bx lr
 	thumb_func_end Shade_Finish
 
 	thumb_func_start CreateCloudSprites
-CreateCloudSprites: @ 0x080ABE90
+CreateCloudSprites:
 	push {r4, r5, lr}
 	ldr r0, _080ABF08
 	ldr r0, [r0]
@@ -299,7 +299,7 @@ _080ABF58: .4byte 0x000006DE
 	thumb_func_end CreateCloudSprites
 
 	thumb_func_start DestroyCloudSprites
-DestroyCloudSprites: @ 0x080ABF5C
+DestroyCloudSprites:
 	push {r4, r5, lr}
 	ldr r0, _080ABFA8
 	ldr r1, [r0]
@@ -344,7 +344,7 @@ _080ABFAC: .4byte 0x000006DE
 	thumb_func_end DestroyCloudSprites
 
 	thumb_func_start UpdateCloudSprite
-UpdateCloudSprite: @ 0x080ABFB0
+UpdateCloudSprite:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -363,7 +363,7 @@ _080ABFC8:
 	thumb_func_end UpdateCloudSprite
 
 	thumb_func_start Drought_InitVars
-Drought_InitVars: @ 0x080ABFCC
+Drought_InitVars:
 	ldr r0, _080ABFF0
 	ldr r1, [r0]
 	ldr r0, _080ABFF4
@@ -389,7 +389,7 @@ _080ABFFC: .4byte 0x000006C2
 	thumb_func_end Drought_InitVars
 
 	thumb_func_start Drought_InitAll
-Drought_InitAll: @ 0x080AC000
+Drought_InitAll:
 	push {r4, lr}
 	bl Drought_InitVars
 	ldr r0, _080AC028
@@ -415,7 +415,7 @@ _080AC02C: .4byte 0x000006D2
 	thumb_func_end Drought_InitAll
 
 	thumb_func_start Drought_Main
-Drought_Main: @ 0x080AC030
+Drought_Main:
 	push {lr}
 	ldr r1, _080AC04C
 	ldr r0, [r1]
@@ -520,13 +520,13 @@ _080AC110:
 	thumb_func_end Drought_Main
 
 	thumb_func_start Sunny_Finish
-Sunny_Finish: @ 0x080AC114
+Sunny_Finish:
 	movs r0, #0
 	bx lr
 	thumb_func_end Sunny_Finish
 
 	thumb_func_start StartDroughtWeatherBlend
-StartDroughtWeatherBlend: @ 0x080AC118
+StartDroughtWeatherBlend:
 	push {lr}
 	ldr r0, _080AC128
 	movs r1, #0x50
@@ -538,7 +538,7 @@ _080AC128: .4byte UpdateDroughtBlend
 	thumb_func_end StartDroughtWeatherBlend
 
 	thumb_func_start UpdateDroughtBlend
-UpdateDroughtBlend: @ 0x080AC12C
+UpdateDroughtBlend:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -557,7 +557,7 @@ UpdateDroughtBlend: @ 0x080AC12C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080AC150: .4byte 0x03005B60
+_080AC150: .4byte gTasks
 _080AC154: .4byte .LUpdateDroughtBlend_JumpTable
 .LUpdateDroughtBlend_JumpTable: @ jump table
 	.4byte .LUpdateDroughtBlend_Case0 @ case 0
@@ -657,7 +657,7 @@ _080AC21E:
 	thumb_func_end UpdateDroughtBlend
 
 	thumb_func_start LightRain_InitVars
-LightRain_InitVars: @ 0x080AC224
+LightRain_InitVars:
 	push {r4, lr}
 	ldr r0, _080AC274
 	ldr r1, [r0]
@@ -707,7 +707,7 @@ _080AC28C: .4byte 0x000006C2
 	thumb_func_end LightRain_InitVars
 
 	thumb_func_start LightRain_InitAll
-LightRain_InitAll: @ 0x080AC290
+LightRain_InitAll:
 	push {r4, lr}
 	bl LightRain_InitVars
 	ldr r0, _080AC2B8
@@ -733,7 +733,7 @@ _080AC2BC: .4byte 0x000006D2
 	thumb_func_end LightRain_InitAll
 
 	thumb_func_start LightRain_Main
-LightRain_Main: @ 0x080AC2C0
+LightRain_Main:
 	push {r4, r5, lr}
 	ldr r0, _080AC2DC
 	ldr r5, [r0]
@@ -785,7 +785,7 @@ _080AC31C: .4byte 0x000006D2
 	thumb_func_end LightRain_Main
 
 	thumb_func_start LightRain_Finish
-LightRain_Finish: @ 0x080AC320
+LightRain_Finish:
 	push {r4, r5, lr}
 	ldr r0, _080AC33C
 	ldr r2, [r0]
@@ -858,7 +858,7 @@ _080AC3A6:
 	thumb_func_end LightRain_Finish
 
 	thumb_func_start StartRainSpriteFall
-StartRainSpriteFall: @ 0x080AC3AC
+StartRainSpriteFall:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -958,7 +958,7 @@ _080AC47C: .4byte gFieldWeatherEffectData_0852A8E0
 	thumb_func_end StartRainSpriteFall
 
 	thumb_func_start UpdateRainSprite
-UpdateRainSprite: @ 0x080AC480
+UpdateRainSprite:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x36
@@ -1090,7 +1090,7 @@ _080AC57C:
 	thumb_func_end UpdateRainSprite
 
 	thumb_func_start WaitRainSprite
-WaitRainSprite: @ 0x080AC584
+WaitRainSprite:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x2e]
@@ -1116,7 +1116,7 @@ _080AC5A8:
 	thumb_func_end WaitRainSprite
 
 	thumb_func_start InitRainSpriteMovement
-InitRainSpriteMovement: @ 0x080AC5B0
+InitRainSpriteMovement:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1209,7 +1209,7 @@ _080AC658:
 	thumb_func_end InitRainSpriteMovement
 
 	thumb_func_start LoadRainSpriteSheet
-LoadRainSpriteSheet: @ 0x080AC664
+LoadRainSpriteSheet:
 	push {lr}
 	ldr r0, _080AC670
 	bl LoadSpriteSheet
@@ -1220,7 +1220,7 @@ _080AC670: .4byte gFieldWeatherEffectData_0852A8F0
 	thumb_func_end LoadRainSpriteSheet
 
 	thumb_func_start CreateRainSprite
-CreateRainSprite: @ 0x080AC674
+CreateRainSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1376,7 +1376,7 @@ _080AC79A:
 	thumb_func_end CreateRainSprite
 
 	thumb_func_start UpdateVisibleRainSprites
-UpdateVisibleRainSprites: @ 0x080AC7A8
+UpdateVisibleRainSprites:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080AC7C4
 	ldr r3, [r0]
@@ -1451,7 +1451,7 @@ _080AC82E:
 	thumb_func_end UpdateVisibleRainSprites
 
 	thumb_func_start DestroyRainSprites
-DestroyRainSprites: @ 0x080AC834
+DestroyRainSprites:
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
 	ldr r0, _080AC87C
@@ -1496,7 +1496,7 @@ _080AC884: .4byte 0x1206
 	thumb_func_end DestroyRainSprites
 
 	thumb_func_start Snow_InitVars
-Snow_InitVars: @ 0x080AC888
+Snow_InitVars:
 	push {r4, lr}
 	ldr r0, _080AC8C4
 	ldr r1, [r0]
@@ -1536,7 +1536,7 @@ _080AC8D4: .4byte 0x000006E5
 	thumb_func_end Snow_InitVars
 
 	thumb_func_start Snow_InitAll
-Snow_InitAll: @ 0x080AC8D8
+Snow_InitAll:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1593,7 +1593,7 @@ _080AC940: .4byte 0x000006E4
 	thumb_func_end Snow_InitAll
 
 	thumb_func_start Snow_Main
-Snow_Main: @ 0x080AC944
+Snow_Main:
 	push {r4, r5, lr}
 	ldr r0, _080AC974
 	ldr r5, [r0]
@@ -1624,7 +1624,7 @@ _080AC97C: .4byte 0x000006D2
 	thumb_func_end Snow_Main
 
 	thumb_func_start Snow_Finish
-Snow_Finish: @ 0x080AC980
+Snow_Finish:
 	push {r4, lr}
 	ldr r0, _080AC998
 	ldr r2, [r0]
@@ -1677,7 +1677,7 @@ _080AC9DE:
 	thumb_func_end Snow_Finish
 
 	thumb_func_start UpdateVisibleSnowflakeSprites
-UpdateVisibleSnowflakeSprites: @ 0x080AC9E4
+UpdateVisibleSnowflakeSprites:
 	push {r4, lr}
 	ldr r0, _080ACA00
 	ldr r1, [r0]
@@ -1740,7 +1740,7 @@ _080ACA5C: .4byte 0x000006E5
 	thumb_func_end UpdateVisibleSnowflakeSprites
 
 	thumb_func_start CreateSnowflakeSprite
-CreateSnowflakeSprite: @ 0x080ACA60
+CreateSnowflakeSprite:
 	push {r4, r5, r6, lr}
 	ldr r0, _080ACAB4
 	movs r1, #0
@@ -1794,7 +1794,7 @@ _080ACAC6:
 	thumb_func_end CreateSnowflakeSprite
 
 	thumb_func_start DestroySnowflakeSprite
-DestroySnowflakeSprite: @ 0x080ACACC
+DestroySnowflakeSprite:
 	push {lr}
 	ldr r0, _080ACAE0
 	ldr r1, [r0]
@@ -1824,7 +1824,7 @@ _080ACAFC:
 	thumb_func_end DestroySnowflakeSprite
 
 	thumb_func_start InitSnowflakeSpriteMovement
-InitSnowflakeSpriteMovement: @ 0x080ACB00
+InitSnowflakeSpriteMovement:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl Random
@@ -1909,7 +1909,7 @@ _080ACBA8: .4byte gSpriteCoordOffsetX
 	thumb_func_end InitSnowflakeSpriteMovement
 
 	thumb_func_start WaitSnowflakeSprite
-WaitSnowflakeSprite: @ 0x080ACBAC
+WaitSnowflakeSprite:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r0, _080ACBF8
@@ -1957,7 +1957,7 @@ _080ACC04: .4byte gSpriteCoordOffsetY
 	thumb_func_end WaitSnowflakeSprite
 
 	thumb_func_start UpdateSnowflakeSprite
-UpdateSnowflakeSprite: @ 0x080ACC08
+UpdateSnowflakeSprite:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x30]
@@ -2119,7 +2119,7 @@ _080ACD3C: .4byte WaitSnowflakeSprite
 	thumb_func_end UpdateSnowflakeSprite
 
 	thumb_func_start MedRain_InitVars
-MedRain_InitVars: @ 0x080ACD40
+MedRain_InitVars:
 	push {r4, r5, lr}
 	ldr r0, _080ACD98
 	ldr r1, [r0]
@@ -2173,7 +2173,7 @@ _080ACDB0: .4byte 0x000006ED
 	thumb_func_end MedRain_InitVars
 
 	thumb_func_start MedRain_InitAll
-MedRain_InitAll: @ 0x080ACDB4
+MedRain_InitAll:
 	push {r4, lr}
 	bl MedRain_InitVars
 	ldr r0, _080ACDDC
@@ -2199,7 +2199,7 @@ _080ACDE0: .4byte 0x000006D2
 	thumb_func_end MedRain_InitAll
 
 	thumb_func_start HeavyRain_InitVars
-HeavyRain_InitVars: @ 0x080ACDE4
+HeavyRain_InitVars:
 	push {r4, r5, lr}
 	ldr r0, _080ACE38
 	ldr r1, [r0]
@@ -2250,7 +2250,7 @@ _080ACE4C: .4byte 0x000006C2
 	thumb_func_end HeavyRain_InitVars
 
 	thumb_func_start HeavyRain_InitAll
-HeavyRain_InitAll: @ 0x080ACE50
+HeavyRain_InitAll:
 	push {r4, lr}
 	bl HeavyRain_InitVars
 	ldr r0, _080ACE78
@@ -2276,7 +2276,7 @@ _080ACE7C: .4byte 0x000006D2
 	thumb_func_end HeavyRain_InitAll
 
 	thumb_func_start Rain_Main
-Rain_Main: @ 0x080ACE80
+Rain_Main:
 	push {r4, r5, lr}
 	bl UpdateThunderSound
 	ldr r0, _080ACEA0
@@ -2691,7 +2691,7 @@ _080AD208: .4byte 0x000006CC
 	thumb_func_end Rain_Main
 
 	thumb_func_start Rain_Finish
-Rain_Finish: @ 0x080AD20C
+Rain_Finish:
 	push {r4, r5, r6, lr}
 	ldr r0, _080AD228
 	ldr r6, [r0]
@@ -2779,7 +2779,7 @@ _080AD2B2:
 	thumb_func_end Rain_Finish
 
 	thumb_func_start SetThunderCounter
-SetThunderCounter: @ 0x080AD2B8
+SetThunderCounter:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -2811,7 +2811,7 @@ _080AD2F0: .4byte 0x000006ED
 	thumb_func_end SetThunderCounter
 
 	thumb_func_start UpdateThunderSound
-UpdateThunderSound: @ 0x080AD2F4
+UpdateThunderSound:
 	push {r4, lr}
 	ldr r0, _080AD32C
 	ldr r1, [r0]
@@ -2865,7 +2865,7 @@ _080AD354:
 	thumb_func_end UpdateThunderSound
 
 	thumb_func_start Fog1_InitVars
-Fog1_InitVars: @ 0x080AD35C
+Fog1_InitVars:
 	push {lr}
 	ldr r0, _080AD3A8
 	ldr r3, [r0]
@@ -2913,7 +2913,7 @@ _080AD3B8: .4byte 0x000006FB
 	thumb_func_end Fog1_InitVars
 
 	thumb_func_start Fog1_InitAll
-Fog1_InitAll: @ 0x080AD3BC
+Fog1_InitAll:
 	push {r4, lr}
 	bl Fog1_InitVars
 	ldr r0, _080AD3E4
@@ -2939,7 +2939,7 @@ _080AD3E8: .4byte 0x000006D2
 	thumb_func_end Fog1_InitAll
 
 	thumb_func_start Fog1_Main
-Fog1_Main: @ 0x080AD3EC
+Fog1_Main:
 	push {r4, r5, r6, lr}
 	ldr r0, _080AD438
 	ldr r6, [r0]
@@ -3034,7 +3034,7 @@ _080AD4A8: .4byte 0x000006D2
 	thumb_func_end Fog1_Main
 
 	thumb_func_start Fog1_Finish
-Fog1_Finish: @ 0x080AD4AC
+Fog1_Finish:
 	push {r4, lr}
 	ldr r0, _080AD4FC
 	ldr r2, [r0]
@@ -3117,7 +3117,7 @@ _080AD540:
 	thumb_func_end Fog1_Finish
 
 	thumb_func_start Fog1SpriteCallback
-Fog1SpriteCallback: @ 0x080AD548
+Fog1SpriteCallback:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r0, _080AD594
@@ -3165,7 +3165,7 @@ _080AD5A4: .4byte 0x000001FF
 	thumb_func_end Fog1SpriteCallback
 
 	thumb_func_start CreateFog1Sprites
-CreateFog1Sprites: @ 0x080AD5A8
+CreateFog1Sprites:
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r0, _080AD61C
@@ -3256,7 +3256,7 @@ _080AD660: .4byte 0x000006FB
 	thumb_func_end CreateFog1Sprites
 
 	thumb_func_start DestroyFog1Sprites
-DestroyFog1Sprites: @ 0x080AD664
+DestroyFog1Sprites:
 	push {r4, r5, lr}
 	ldr r0, _080AD6AC
 	ldr r1, [r0]
@@ -3300,7 +3300,7 @@ _080AD6B4: .4byte 0x1201
 	thumb_func_end DestroyFog1Sprites
 
 	thumb_func_start Ash_InitVars
-Ash_InitVars: @ 0x080AD6B8
+Ash_InitVars:
 	push {lr}
 	ldr r0, _080AD704
 	ldr r1, [r0]
@@ -3346,7 +3346,7 @@ _080AD710: .4byte 0x000006C2
 	thumb_func_end Ash_InitVars
 
 	thumb_func_start Ash_InitAll
-Ash_InitAll: @ 0x080AD714
+Ash_InitAll:
 	push {r4, lr}
 	bl Ash_InitVars
 	ldr r0, _080AD73C
@@ -3372,7 +3372,7 @@ _080AD740: .4byte 0x000006D2
 	thumb_func_end Ash_InitAll
 
 	thumb_func_start Ash_Main
-Ash_Main: @ 0x080AD744
+Ash_Main:
 	push {r4, r5, lr}
 	ldr r2, _080AD788
 	ldr r1, [r2]
@@ -3461,7 +3461,7 @@ _080AD7E8:
 	thumb_func_end Ash_Main
 
 	thumb_func_start Ash_Finish
-Ash_Finish: @ 0x080AD7F0
+Ash_Finish:
 	push {r4, lr}
 	ldr r0, _080AD80C
 	ldr r0, [r0]
@@ -3519,7 +3519,7 @@ _080AD850:
 	thumb_func_end Ash_Finish
 
 	thumb_func_start LoadAshSpriteSheet
-LoadAshSpriteSheet: @ 0x080AD858
+LoadAshSpriteSheet:
 	push {lr}
 	ldr r0, _080AD864
 	bl LoadSpriteSheet
@@ -3530,7 +3530,7 @@ _080AD864: .4byte gFieldWeatherEffectData_0852A9D4
 	thumb_func_end LoadAshSpriteSheet
 
 	thumb_func_start CreateAshSprites
-CreateAshSprites: @ 0x080AD868
+CreateAshSprites:
 	push {r4, r5, lr}
 	ldr r0, _080AD8D4
 	ldr r0, [r0]
@@ -3615,7 +3615,7 @@ _080AD90C: .4byte gWeatherPtr
 	thumb_func_end CreateAshSprites
 
 	thumb_func_start DestroyAshSprites
-DestroyAshSprites: @ 0x080AD910
+DestroyAshSprites:
 	push {r4, r5, lr}
 	ldr r0, _080AD95C
 	ldr r1, [r0]
@@ -3660,7 +3660,7 @@ _080AD960: .4byte 0x1202
 	thumb_func_end DestroyAshSprites
 
 	thumb_func_start UpdateAshSprite
-UpdateAshSprite: @ 0x080AD964
+UpdateAshSprite:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x30]
@@ -3723,7 +3723,7 @@ _080AD9DC: .4byte 0x000001FF
 	thumb_func_end UpdateAshSprite
 
 	thumb_func_start Fog2_InitVars
-Fog2_InitVars: @ 0x080AD9E0
+Fog2_InitVars:
 	push {r4, lr}
 	ldr r0, _080ADA50
 	ldr r3, [r0]
@@ -3789,7 +3789,7 @@ _080ADA60: .4byte 0x724
 	thumb_func_end Fog2_InitVars
 
 	thumb_func_start Fog2_InitAll
-Fog2_InitAll: @ 0x080ADA64
+Fog2_InitAll:
 	push {r4, lr}
 	bl Fog2_InitVars
 	ldr r0, _080ADA8C
@@ -3815,7 +3815,7 @@ _080ADA90: .4byte 0x000006D2
 	thumb_func_end Fog2_InitAll
 
 	thumb_func_start Fog2_Main
-Fog2_Main: @ 0x080ADA94
+Fog2_Main:
 	push {r4, r5, lr}
 	bl UpdateFog2Movement
 	ldr r0, _080ADAB4
@@ -3868,7 +3868,7 @@ _080ADAF4: .4byte 0x000006D2
 	thumb_func_end Fog2_Main
 
 	thumb_func_start Fog2_Finish
-Fog2_Finish: @ 0x080ADAF8
+Fog2_Finish:
 	push {r4, lr}
 	bl UpdateFog2Movement
 	ldr r0, _080ADB18
@@ -3922,7 +3922,7 @@ _080ADB50:
 	thumb_func_end Fog2_Finish
 
 	thumb_func_start UpdateFog2Movement
-UpdateFog2Movement: @ 0x080ADB58
+UpdateFog2Movement:
 	push {r4, r5, lr}
 	ldr r0, _080ADBD0
 	ldr r3, [r0]
@@ -3996,7 +3996,7 @@ _080ADBE8: .4byte gSpriteCoordOffsetY
 	thumb_func_end UpdateFog2Movement
 
 	thumb_func_start CreateFog2Sprites
-CreateFog2Sprites: @ 0x080ADBEC
+CreateFog2Sprites:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r0, _080ADC58
@@ -4086,7 +4086,7 @@ _080ADCA0: .4byte 0x724
 	thumb_func_end CreateFog2Sprites
 
 	thumb_func_start DestroyFog2Sprites
-DestroyFog2Sprites: @ 0x080ADCA4
+DestroyFog2Sprites:
 	push {r4, r5, lr}
 	ldr r0, _080ADCEC
 	ldr r1, [r0]
@@ -4131,7 +4131,7 @@ _080ADCF4: .4byte 0x1203
 	thumb_func_end DestroyFog2Sprites
 
 	thumb_func_start UpdateFog2Sprite
-UpdateFog2Sprite: @ 0x080ADCF8
+UpdateFog2Sprite:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r0, _080ADD48
@@ -4180,7 +4180,7 @@ _080ADD54: .4byte 0x000001FF
 	thumb_func_end UpdateFog2Sprite
 
 	thumb_func_start Sandstorm_InitVars
-Sandstorm_InitVars: @ 0x080ADD58
+Sandstorm_InitVars:
 	push {r4, lr}
 	ldr r0, _080ADDBC
 	ldr r3, [r0]
@@ -4242,7 +4242,7 @@ _080ADDD4: .4byte 0x712
 	thumb_func_end Sandstorm_InitVars
 
 	thumb_func_start Sandstorm_InitAll
-Sandstorm_InitAll: @ 0x080ADDD8
+Sandstorm_InitAll:
 	push {r4, lr}
 	bl Sandstorm_InitVars
 	ldr r0, _080ADE00
@@ -4268,7 +4268,7 @@ _080ADE04: .4byte 0x000006D2
 	thumb_func_end Sandstorm_InitAll
 
 	thumb_func_start Sandstorm_Main
-Sandstorm_Main: @ 0x080ADE08
+Sandstorm_Main:
 	push {r4, r5, lr}
 	bl UpdateSandstormMovement
 	bl UpdateSandstormWaveIndex
@@ -4332,7 +4332,7 @@ _080ADE80: .4byte 0x000006D2
 	thumb_func_end Sandstorm_Main
 
 	thumb_func_start Sandstorm_Finish
-Sandstorm_Finish: @ 0x080ADE84
+Sandstorm_Finish:
 	push {r4, lr}
 	bl UpdateSandstormMovement
 	bl UpdateSandstormWaveIndex
@@ -4387,7 +4387,7 @@ _080ADEE0:
 	thumb_func_end Sandstorm_Finish
 
 	thumb_func_start UpdateSandstormWaveIndex
-UpdateSandstormWaveIndex: @ 0x080ADEE8
+UpdateSandstormWaveIndex:
 	push {lr}
 	ldr r0, _080ADF14
 	ldr r2, [r0]
@@ -4417,7 +4417,7 @@ _080ADF1C: .4byte 0x712
 	thumb_func_end UpdateSandstormWaveIndex
 
 	thumb_func_start UpdateSandstormMovement
-UpdateSandstormMovement: @ 0x080ADF20
+UpdateSandstormMovement:
 	push {r4, r5, r6, lr}
 	ldr r0, _080ADF84
 	ldr r2, [r0]
@@ -4479,7 +4479,7 @@ _080ADF9C: .4byte gSpriteCoordOffsetY
 	thumb_func_end UpdateSandstormMovement
 
 	thumb_func_start DestroySandstormSprites
-DestroySandstormSprites: @ 0x080ADFA0
+DestroySandstormSprites:
 	push {r4, r5, lr}
 	ldr r0, _080AE024
 	ldr r1, [r0]
@@ -4556,7 +4556,7 @@ _080AE030: .4byte 0x717
 	thumb_func_end DestroySandstormSprites
 
 	thumb_func_start CreateSandstormSprites
-CreateSandstormSprites: @ 0x080AE034
+CreateSandstormSprites:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r0, _080AE0A4
@@ -4647,7 +4647,7 @@ _080AE0F0: .4byte 0x716
 	thumb_func_end CreateSandstormSprites
 
 	thumb_func_start CreateSwirlSandstormSprites
-CreateSwirlSandstormSprites: @ 0x080AE0F4
+CreateSwirlSandstormSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4772,7 +4772,7 @@ _080AE1F0: .4byte 0x717
 	thumb_func_end CreateSwirlSandstormSprites
 
 	thumb_func_start UpdateSandstormSprite
-UpdateSandstormSprite: @ 0x080AE1F4
+UpdateSandstormSprite:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r0, _080AE244
@@ -4821,7 +4821,7 @@ _080AE250: .4byte 0x000001FF
 	thumb_func_end UpdateSandstormSprite
 
 	thumb_func_start WaitSandSwirlSpriteEntrance
-WaitSandSwirlSpriteEntrance: @ 0x080AE254
+WaitSandSwirlSpriteEntrance:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x34]
@@ -4843,7 +4843,7 @@ _080AE274: .4byte UpdateSandstormSwirlSprite
 	thumb_func_end WaitSandSwirlSpriteEntrance
 
 	thumb_func_start UpdateSandstormSwirlSprite
-UpdateSandstormSwirlSprite: @ 0x080AE278
+UpdateSandstormSwirlSprite:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0x22]
@@ -4907,7 +4907,7 @@ _080AE2E8: .4byte gSineTable
 	thumb_func_end UpdateSandstormSwirlSprite
 
 	thumb_func_start Shade_InitVars
-Shade_InitVars: @ 0x080AE2EC
+Shade_InitVars:
 	ldr r0, _080AE30C
 	ldr r1, [r0]
 	ldr r0, _080AE310
@@ -4931,7 +4931,7 @@ _080AE318: .4byte 0x000006C2
 	thumb_func_end Shade_InitVars
 
 	thumb_func_start Shade_InitAll
-Shade_InitAll: @ 0x080AE31C
+Shade_InitAll:
 	push {lr}
 	bl Shade_InitVars
 	pop {r0}
@@ -4940,19 +4940,19 @@ Shade_InitAll: @ 0x080AE31C
 	thumb_func_end Shade_InitAll
 
 	thumb_func_start Shade_Main
-Shade_Main: @ 0x080AE328
+Shade_Main:
 	bx lr
 	.align 2, 0
 	thumb_func_end Shade_Main
 
 	thumb_func_start Drought_Finish
-Drought_Finish: @ 0x080AE32C
+Drought_Finish:
 	movs r0, #0
 	bx lr
 	thumb_func_end Drought_Finish
 
 	thumb_func_start Bubbles_InitVars
-Bubbles_InitVars: @ 0x080AE330
+Bubbles_InitVars:
 	push {r4, r5, lr}
 	bl Fog1_InitVars
 	ldr r0, _080AE370
@@ -4992,7 +4992,7 @@ _080AE380: .4byte 0x0000072A
 	thumb_func_end Bubbles_InitVars
 
 	thumb_func_start Bubbles_InitAll
-Bubbles_InitAll: @ 0x080AE384
+Bubbles_InitAll:
 	push {r4, lr}
 	bl Bubbles_InitVars
 	ldr r0, _080AE3AC
@@ -5018,7 +5018,7 @@ _080AE3B0: .4byte 0x000006D2
 	thumb_func_end Bubbles_InitAll
 
 	thumb_func_start Bubbles_Main
-Bubbles_Main: @ 0x080AE3B4
+Bubbles_Main:
 	push {r4, r5, r6, r7, lr}
 	bl Fog1_Main
 	ldr r0, _080AE414
@@ -5075,7 +5075,7 @@ _080AE424: .4byte 0x0000072A
 	thumb_func_end Bubbles_Main
 
 	thumb_func_start Bubbles_Finish
-Bubbles_Finish: @ 0x080AE428
+Bubbles_Finish:
 	push {lr}
 	bl Fog1_Finish
 	lsls r0, r0, #0x18
@@ -5093,7 +5093,7 @@ _080AE43E:
 	thumb_func_end Bubbles_Finish
 
 	thumb_func_start CreateBubbleSprite
-CreateBubbleSprite: @ 0x080AE444
+CreateBubbleSprite:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	ldr r1, _080AE4B4
@@ -5159,7 +5159,7 @@ _080AE4C8: .4byte 0x0000072C
 	thumb_func_end CreateBubbleSprite
 
 	thumb_func_start DestroyBubbleSprites
-DestroyBubbleSprites: @ 0x080AE4CC
+DestroyBubbleSprites:
 	push {r4, r5, lr}
 	ldr r0, _080AE51C
 	ldr r0, [r0]
@@ -5210,7 +5210,7 @@ _080AE52C: .4byte 0x1205
 	thumb_func_end DestroyBubbleSprites
 
 	thumb_func_start UpdateBubbleSprite
-UpdateBubbleSprite: @ 0x080AE530
+UpdateBubbleSprite:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x2e]
@@ -5264,7 +5264,7 @@ _080AE58A:
 	thumb_func_end UpdateBubbleSprite
 
 	thumb_func_start UnusedSetCurrentAlternatingWeather
-UnusedSetCurrentAlternatingWeather: @ 0x080AE590
+UnusedSetCurrentAlternatingWeather:
 	ldr r2, _080AE59C
 	strb r0, [r2]
 	ldr r0, _080AE5A0
@@ -5276,7 +5276,7 @@ _080AE5A0: .4byte sUnusedWeatherRelated
 	thumb_func_end UnusedSetCurrentAlternatingWeather
 
 	thumb_func_start Task_DoAlternatingWeather
-Task_DoAlternatingWeather: @ 0x080AE5A4
+Task_DoAlternatingWeather:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5293,7 +5293,7 @@ Task_DoAlternatingWeather: @ 0x080AE5A4
 	beq _080AE5F4
 	b _080AE618
 	.align 2, 0
-_080AE5C4: .4byte 0x03005B68
+_080AE5C4: .4byte sTaskWork1
 _080AE5C8:
 	ldrh r0, [r4, #0x1e]
 	subs r1, r0, #1
@@ -5343,7 +5343,7 @@ _080AE620: .4byte sCurrentAbnormalWeather
 	thumb_func_end Task_DoAlternatingWeather
 
 	thumb_func_start CreateAlternatingWeatherTask
-CreateAlternatingWeatherTask: @ 0x080AE624
+CreateAlternatingWeatherTask:
 	push {lr}
 	ldr r0, _080AE650
 	movs r1, #0
@@ -5367,7 +5367,7 @@ CreateAlternatingWeatherTask: @ 0x080AE624
 	b _080AE662
 	.align 2, 0
 _080AE650: .4byte Task_DoAlternatingWeather
-_080AE654: .4byte 0x03005B68
+_080AE654: .4byte sTaskWork1
 _080AE658: .4byte sCurrentAbnormalWeather
 _080AE65C:
 	cmp r2, #0xc
@@ -5390,7 +5390,7 @@ _080AE674:
 	thumb_func_end CreateAlternatingWeatherTask
 
 	thumb_func_start SetSav1Weather
-SetSav1Weather: @ 0x080AE678
+SetSav1Weather:
 	push {r4, r5, lr}
 	ldr r4, _080AE6A4
 	ldr r1, [r4]
@@ -5411,22 +5411,22 @@ SetSav1Weather: @ 0x080AE678
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AE6A4: .4byte 0x03005AEC
+_080AE6A4: .4byte gSaveBlock1Ptr
 	thumb_func_end SetSav1Weather
 
 	thumb_func_start GetSav1Weather
-GetSav1Weather: @ 0x080AE6A8
+GetSav1Weather:
 	ldr r0, _080AE6B4
 	ldr r0, [r0]
 	adds r0, #0x2e
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080AE6B4: .4byte 0x03005AEC
+_080AE6B4: .4byte gSaveBlock1Ptr
 	thumb_func_end GetSav1Weather
 
 	thumb_func_start SetSav1WeatherFromCurrMapHeader
-SetSav1WeatherFromCurrMapHeader: @ 0x080AE6B8
+SetSav1WeatherFromCurrMapHeader:
 	push {r4, r5, lr}
 	ldr r4, _080AE6E4
 	ldr r0, [r4]
@@ -5447,12 +5447,12 @@ SetSav1WeatherFromCurrMapHeader: @ 0x080AE6B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AE6E4: .4byte 0x03005AEC
+_080AE6E4: .4byte gSaveBlock1Ptr
 _080AE6E8: .4byte gMapHeader
 	thumb_func_end SetSav1WeatherFromCurrMapHeader
 
 	thumb_func_start SetWeather
-SetWeather: @ 0x080AE6EC
+SetWeather:
 	push {lr}
 	bl SetSav1Weather
 	bl GetSav1Weather
@@ -5465,7 +5465,7 @@ SetWeather: @ 0x080AE6EC
 	thumb_func_end SetWeather
 
 	thumb_func_start SetWeather_Unused
-SetWeather_Unused: @ 0x080AE704
+SetWeather_Unused:
 	push {lr}
 	bl SetSav1Weather
 	bl GetSav1Weather
@@ -5478,7 +5478,7 @@ SetWeather_Unused: @ 0x080AE704
 	thumb_func_end SetWeather_Unused
 
 	thumb_func_start DoCurrentWeather
-DoCurrentWeather: @ 0x080AE71C
+DoCurrentWeather:
 	push {r4, r5, lr}
 	bl GetSav1Weather
 	lsls r0, r0, #0x18
@@ -5526,7 +5526,7 @@ _080AE77C: .4byte sCurrentAbnormalWeather
 	thumb_func_end DoCurrentWeather
 
 	thumb_func_start ResumePausedWeather
-ResumePausedWeather: @ 0x080AE780
+ResumePausedWeather:
 	push {r4, r5, lr}
 	bl GetSav1Weather
 	lsls r0, r0, #0x18
@@ -5574,7 +5574,7 @@ _080AE7E0: .4byte sCurrentAbnormalWeather
 	thumb_func_end ResumePausedWeather
 
 	thumb_func_start TranslateWeatherNum
-TranslateWeatherNum: @ 0x080AE7E4
+TranslateWeatherNum:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5672,7 +5672,7 @@ _080AE89A:
 	b _080AE8B2
 	.align 2, 0
 _080AE8A8: .4byte gFieldWeatherEffectData_0852AAFC
-_080AE8AC: .4byte 0x03005AEC
+_080AE8AC: .4byte gSaveBlock1Ptr
 .LTranslateWeatherNum_Case0_16_17_18_19:
 	movs r0, #0
 _080AE8B2:
@@ -5682,7 +5682,7 @@ _080AE8B2:
 	thumb_func_end TranslateWeatherNum
 
 	thumb_func_start UpdateWeatherPerDay
-UpdateWeatherPerDay: @ 0x080AE8B8
+UpdateWeatherPerDay:
 	lsls r0, r0, #0x10
 	ldr r1, _080AE8D4
 	ldr r2, [r1]
@@ -5698,11 +5698,11 @@ UpdateWeatherPerDay: @ 0x080AE8B8
 	strb r1, [r2]
 	bx lr
 	.align 2, 0
-_080AE8D4: .4byte 0x03005AEC
+_080AE8D4: .4byte gSaveBlock1Ptr
 	thumb_func_end UpdateWeatherPerDay
 
 	thumb_func_start UpdateRainCounter
-UpdateRainCounter: @ 0x080AE8D8
+UpdateRainCounter:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18

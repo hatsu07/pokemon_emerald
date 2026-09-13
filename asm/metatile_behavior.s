@@ -50,7 +50,7 @@ _08088788:
 	thumb_func_end MetatileBehavior_IsJumpEast
 
 	thumb_func_start MetatileBehavior_IsJumpWest
-MetatileBehavior_IsJumpWest: @ 0x0808878C
+MetatileBehavior_IsJumpWest:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -66,7 +66,7 @@ _0808879C:
 	thumb_func_end MetatileBehavior_IsJumpWest
 
 	thumb_func_start MetatileBehavior_IsJumpNorth
-MetatileBehavior_IsJumpNorth: @ 0x080887A0
+MetatileBehavior_IsJumpNorth:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -82,7 +82,7 @@ _080887B0:
 	thumb_func_end MetatileBehavior_IsJumpNorth
 
 	thumb_func_start MetatileBehavior_IsJumpSouth
-MetatileBehavior_IsJumpSouth: @ 0x080887B4
+MetatileBehavior_IsJumpSouth:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -98,7 +98,7 @@ _080887C4:
 	thumb_func_end MetatileBehavior_IsJumpSouth
 
 	thumb_func_start MetatileBehavior_IsPokeGrass
-MetatileBehavior_IsPokeGrass: @ 0x080887C8
+MetatileBehavior_IsPokeGrass:
 	push {lr}
 	lsls r0, r0, #0x18
 	movs r1, #0xfe
@@ -118,7 +118,7 @@ _080887DE:
 	thumb_func_end MetatileBehavior_IsPokeGrass
 
 	thumb_func_start MetatileBehavior_IsSandOrDeepSand
-MetatileBehavior_IsSandOrDeepSand: @ 0x080887E4
+MetatileBehavior_IsSandOrDeepSand:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -137,7 +137,7 @@ _080887F8:
 	thumb_func_end MetatileBehavior_IsSandOrDeepSand
 
 	thumb_func_start MetatileBehavior_IsDeepSand
-MetatileBehavior_IsDeepSand: @ 0x080887FC
+MetatileBehavior_IsDeepSand:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -196,7 +196,7 @@ _08088848:
 	thumb_func_end MetatileBehavior_IsIce_2
 
 	thumb_func_start MetatileBehavior_IsWarpDoor
-MetatileBehavior_IsWarpDoor: @ 0x0808884C
+MetatileBehavior_IsWarpDoor:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -267,7 +267,7 @@ _080888A4:
 	thumb_func_end Unref_MetatileBehavior_IsUnused04
 
 	thumb_func_start MetatileBehavior_IsLadder
-MetatileBehavior_IsLadder: @ 0x080888A8
+MetatileBehavior_IsLadder:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -283,7 +283,7 @@ _080888B8:
 	thumb_func_end MetatileBehavior_IsLadder
 
 	thumb_func_start MetatileBehavior_IsNonAnimDoor
-MetatileBehavior_IsNonAnimDoor: @ 0x080888BC
+MetatileBehavior_IsNonAnimDoor:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -304,7 +304,7 @@ _080888D4:
 	thumb_func_end MetatileBehavior_IsNonAnimDoor
 
 	thumb_func_start MetatileBehavior_IsDeepSouthWarp
-MetatileBehavior_IsDeepSouthWarp: @ 0x080888D8
+MetatileBehavior_IsDeepSouthWarp:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -320,7 +320,7 @@ _080888E8:
 	thumb_func_end MetatileBehavior_IsDeepSouthWarp
 
 	thumb_func_start MetatileBehavior_IsSurfableWaterOrUnderwater
-MetatileBehavior_IsSurfableWaterOrUnderwater: @ 0x080888EC
+MetatileBehavior_IsSurfableWaterOrUnderwater:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -416,7 +416,7 @@ _08088968:
 	thumb_func_end MetatileBehavior_IsSouthArrowWarp
 
 	thumb_func_start Unref_MetatileBehavior_IsArrowWarp
-Unref_MetatileBehavior_IsArrowWarp: @ 0x0808896C
+Unref_MetatileBehavior_IsArrowWarp:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -452,7 +452,7 @@ _080889A6:
 	thumb_func_end Unref_MetatileBehavior_IsArrowWarp
 
 	thumb_func_start MetatileBehavior_IsForcedMovementTile
-MetatileBehavior_IsForcedMovementTile: @ 0x080889B0
+MetatileBehavior_IsForcedMovementTile:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -491,7 +491,7 @@ _080889EC:
 	thumb_func_end MetatileBehavior_IsForcedMovementTile
 
 	thumb_func_start MetatileBehavior_IsIce
-MetatileBehavior_IsIce: @ 0x080889F0
+MetatileBehavior_IsIce:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -507,7 +507,7 @@ _08088A00:
 	thumb_func_end MetatileBehavior_IsIce
 
 	thumb_func_start MetatileBehavior_IsTrickHouseSlipperyFloor
-MetatileBehavior_IsTrickHouseSlipperyFloor: @ 0x08088A04
+MetatileBehavior_IsTrickHouseSlipperyFloor:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -523,7 +523,7 @@ _08088A14:
 	thumb_func_end MetatileBehavior_IsTrickHouseSlipperyFloor
 
 	thumb_func_start Unref_MetatileBehavior_IsUnused05
-Unref_MetatileBehavior_IsUnused05: @ 0x08088A18
+Unref_MetatileBehavior_IsUnused05:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -539,7 +539,7 @@ _08088A28:
 	thumb_func_end Unref_MetatileBehavior_IsUnused05
 
 	thumb_func_start MetatileBehavior_IsWalkNorth
-MetatileBehavior_IsWalkNorth: @ 0x08088A2C
+MetatileBehavior_IsWalkNorth:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -555,7 +555,7 @@ _08088A3C:
 	thumb_func_end MetatileBehavior_IsWalkNorth
 
 	thumb_func_start MetatileBehavior_IsWalkSouth
-MetatileBehavior_IsWalkSouth: @ 0x08088A40
+MetatileBehavior_IsWalkSouth:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -571,7 +571,7 @@ _08088A50:
 	thumb_func_end MetatileBehavior_IsWalkSouth
 
 	thumb_func_start MetatileBehavior_IsWalkWest
-MetatileBehavior_IsWalkWest: @ 0x08088A54
+MetatileBehavior_IsWalkWest:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -587,7 +587,7 @@ _08088A64:
 	thumb_func_end MetatileBehavior_IsWalkWest
 
 	thumb_func_start MetatileBehavior_IsWalkEast
-MetatileBehavior_IsWalkEast: @ 0x08088A68
+MetatileBehavior_IsWalkEast:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -603,7 +603,7 @@ _08088A78:
 	thumb_func_end MetatileBehavior_IsWalkEast
 
 	thumb_func_start MetatileBehavior_IsNorthwardCurrent
-MetatileBehavior_IsNorthwardCurrent: @ 0x08088A7C
+MetatileBehavior_IsNorthwardCurrent:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -619,7 +619,7 @@ _08088A8C:
 	thumb_func_end MetatileBehavior_IsNorthwardCurrent
 
 	thumb_func_start MetatileBehavior_IsSouthwardCurrent
-MetatileBehavior_IsSouthwardCurrent: @ 0x08088A90
+MetatileBehavior_IsSouthwardCurrent:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -635,7 +635,7 @@ _08088AA0:
 	thumb_func_end MetatileBehavior_IsSouthwardCurrent
 
 	thumb_func_start MetatileBehavior_IsWestwardCurrent
-MetatileBehavior_IsWestwardCurrent: @ 0x08088AA4
+MetatileBehavior_IsWestwardCurrent:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -651,7 +651,7 @@ _08088AB4:
 	thumb_func_end MetatileBehavior_IsWestwardCurrent
 
 	thumb_func_start MetatileBehavior_IsEastwardCurrent
-MetatileBehavior_IsEastwardCurrent: @ 0x08088AB8
+MetatileBehavior_IsEastwardCurrent:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -667,7 +667,7 @@ _08088AC8:
 	thumb_func_end MetatileBehavior_IsEastwardCurrent
 
 	thumb_func_start MetatileBehavior_IsSlideNorth
-MetatileBehavior_IsSlideNorth: @ 0x08088ACC
+MetatileBehavior_IsSlideNorth:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -683,7 +683,7 @@ _08088ADC:
 	thumb_func_end MetatileBehavior_IsSlideNorth
 
 	thumb_func_start MetatileBehavior_IsSlideSouth
-MetatileBehavior_IsSlideSouth: @ 0x08088AE0
+MetatileBehavior_IsSlideSouth:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -699,7 +699,7 @@ _08088AF0:
 	thumb_func_end MetatileBehavior_IsSlideSouth
 
 	thumb_func_start MetatileBehavior_IsSlideWest
-MetatileBehavior_IsSlideWest: @ 0x08088AF4
+MetatileBehavior_IsSlideWest:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -715,7 +715,7 @@ _08088B04:
 	thumb_func_end MetatileBehavior_IsSlideWest
 
 	thumb_func_start MetatileBehavior_IsSlideEast
-MetatileBehavior_IsSlideEast: @ 0x08088B08
+MetatileBehavior_IsSlideEast:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -731,7 +731,7 @@ _08088B18:
 	thumb_func_end MetatileBehavior_IsSlideEast
 
 	thumb_func_start MetatileBehavior_IsCounter
-MetatileBehavior_IsCounter: @ 0x08088B1C
+MetatileBehavior_IsCounter:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -747,7 +747,7 @@ _08088B2C:
 	thumb_func_end MetatileBehavior_IsCounter
 
 	thumb_func_start MetatileBehavior_IsPlayerFacingTVScreen
-MetatileBehavior_IsPlayerFacingTVScreen: @ 0x08088B30
+MetatileBehavior_IsPlayerFacingTVScreen:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -768,7 +768,7 @@ _08088B48:
 	thumb_func_end MetatileBehavior_IsPlayerFacingTVScreen
 
 	thumb_func_start MetatileBehavior_IsPC
-MetatileBehavior_IsPC: @ 0x08088B4C
+MetatileBehavior_IsPC:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -784,7 +784,7 @@ _08088B5C:
 	thumb_func_end MetatileBehavior_IsPC
 
 	thumb_func_start MetatileBehavior_IsCableBoxResults1
-MetatileBehavior_IsCableBoxResults1: @ 0x08088B60
+MetatileBehavior_IsCableBoxResults1:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -800,7 +800,7 @@ _08088B70:
 	thumb_func_end MetatileBehavior_IsCableBoxResults1
 
 	thumb_func_start MetatileBehavior_IsOpenSecretBaseDoor
-MetatileBehavior_IsOpenSecretBaseDoor: @ 0x08088B74
+MetatileBehavior_IsOpenSecretBaseDoor:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -829,7 +829,7 @@ _08088B9C:
 	thumb_func_end MetatileBehavior_IsOpenSecretBaseDoor
 
 	thumb_func_start MetatileBehavior_IsSecretBaseCave
-MetatileBehavior_IsSecretBaseCave: @ 0x08088BA0
+MetatileBehavior_IsSecretBaseCave:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -852,7 +852,7 @@ _08088BBC:
 	thumb_func_end MetatileBehavior_IsSecretBaseCave
 
 	thumb_func_start MetatileBehavior_IsSecretBaseTree
-MetatileBehavior_IsSecretBaseTree: @ 0x08088BC0
+MetatileBehavior_IsSecretBaseTree:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -871,7 +871,7 @@ _08088BD4:
 	thumb_func_end MetatileBehavior_IsSecretBaseTree
 
 	thumb_func_start MetatileBehavior_IsSecretBaseShrub
-MetatileBehavior_IsSecretBaseShrub: @ 0x08088BD8
+MetatileBehavior_IsSecretBaseShrub:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -887,7 +887,7 @@ _08088BE8:
 	thumb_func_end MetatileBehavior_IsSecretBaseShrub
 
 	thumb_func_start MetatileBehavior_IsSecretBasePC
-MetatileBehavior_IsSecretBasePC: @ 0x08088BEC
+MetatileBehavior_IsSecretBasePC:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -903,7 +903,7 @@ _08088BFC:
 	thumb_func_end MetatileBehavior_IsSecretBasePC
 
 	thumb_func_start MetatileBehavior_IsRecordMixingSecretBasePC
-MetatileBehavior_IsRecordMixingSecretBasePC: @ 0x08088C00
+MetatileBehavior_IsRecordMixingSecretBasePC:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -919,7 +919,7 @@ _08088C10:
 	thumb_func_end MetatileBehavior_IsRecordMixingSecretBasePC
 
 	thumb_func_start Unref_MetatileBehavior_IsSecretBaseUnused_B2_2
-Unref_MetatileBehavior_IsSecretBaseUnused_B2_2: @ 0x08088C14
+Unref_MetatileBehavior_IsSecretBaseUnused_B2_2:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -935,7 +935,7 @@ _08088C24:
 	thumb_func_end Unref_MetatileBehavior_IsSecretBaseUnused_B2_2
 
 	thumb_func_start MetatileBehavior_IsBlockDecoration
-MetatileBehavior_IsBlockDecoration: @ 0x08088C28
+MetatileBehavior_IsBlockDecoration:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -951,7 +951,7 @@ _08088C38:
 	thumb_func_end MetatileBehavior_IsBlockDecoration
 
 	thumb_func_start MetatileBehavior_IsSecretBaseImpassable
-MetatileBehavior_IsSecretBaseImpassable: @ 0x08088C3C
+MetatileBehavior_IsSecretBaseImpassable:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -967,7 +967,7 @@ _08088C4C:
 	thumb_func_end MetatileBehavior_IsSecretBaseImpassable
 
 	thumb_func_start MetatileBehavior_IsMB_C6
-MetatileBehavior_IsMB_C6: @ 0x08088C50
+MetatileBehavior_IsMB_C6:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -983,7 +983,7 @@ _08088C60:
 	thumb_func_end MetatileBehavior_IsMB_C6
 
 	thumb_func_start MetatileBehavior_IsSecretBasePoster
-MetatileBehavior_IsSecretBasePoster: @ 0x08088C64
+MetatileBehavior_IsSecretBasePoster:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -999,7 +999,7 @@ _08088C74:
 	thumb_func_end MetatileBehavior_IsSecretBasePoster
 
 	thumb_func_start MetatileBehavior_IsNormal
-MetatileBehavior_IsNormal: @ 0x08088C78
+MetatileBehavior_IsNormal:
 	push {lr}
 	lsls r0, r0, #0x18
 	cmp r0, #0
@@ -1015,7 +1015,7 @@ _08088C86:
 	thumb_func_end MetatileBehavior_IsNormal
 
 	thumb_func_start MetatileBehavior_IsSecretBaseNorthWall
-MetatileBehavior_IsSecretBaseNorthWall: @ 0x08088C8C
+MetatileBehavior_IsSecretBaseNorthWall:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1031,7 +1031,7 @@ _08088C9C:
 	thumb_func_end MetatileBehavior_IsSecretBaseNorthWall
 
 	thumb_func_start Unref_MetatileBehavior_IsSecretBaseUnused_B2
-Unref_MetatileBehavior_IsSecretBaseUnused_B2: @ 0x08088CA0
+Unref_MetatileBehavior_IsSecretBaseUnused_B2:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1047,7 +1047,7 @@ _08088CB0:
 	thumb_func_end Unref_MetatileBehavior_IsSecretBaseUnused_B2
 
 	thumb_func_start MetatileBehavior_HoldsSmallDecoration
-MetatileBehavior_HoldsSmallDecoration: @ 0x08088CB4
+MetatileBehavior_HoldsSmallDecoration:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1063,7 +1063,7 @@ _08088CC4:
 	thumb_func_end MetatileBehavior_HoldsSmallDecoration
 
 	thumb_func_start MetatileBehavior_HoldsLargeDecoration
-MetatileBehavior_HoldsLargeDecoration: @ 0x08088CC8
+MetatileBehavior_HoldsLargeDecoration:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1079,7 +1079,7 @@ _08088CD8:
 	thumb_func_end MetatileBehavior_HoldsLargeDecoration
 
 	thumb_func_start MetatileBehavior_IsSecretBaseHole
-MetatileBehavior_IsSecretBaseHole: @ 0x08088CDC
+MetatileBehavior_IsSecretBaseHole:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1095,7 +1095,7 @@ _08088CEC:
 	thumb_func_end MetatileBehavior_IsSecretBaseHole
 
 	thumb_func_start MetatileBehavior_IsSecretBaseBalloon
-MetatileBehavior_IsSecretBaseBalloon: @ 0x08088CF0
+MetatileBehavior_IsSecretBaseBalloon:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1111,7 +1111,7 @@ _08088D00:
 	thumb_func_end MetatileBehavior_IsSecretBaseBalloon
 
 	thumb_func_start MetatileBehavior_IsSecretBaseBreakableDoor
-MetatileBehavior_IsSecretBaseBreakableDoor: @ 0x08088D04
+MetatileBehavior_IsSecretBaseBreakableDoor:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1127,7 +1127,7 @@ _08088D14:
 	thumb_func_end MetatileBehavior_IsSecretBaseBreakableDoor
 
 	thumb_func_start MetatileBehavior_IsSecretBaseSoundMat
-MetatileBehavior_IsSecretBaseSoundMat: @ 0x08088D18
+MetatileBehavior_IsSecretBaseSoundMat:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1143,7 +1143,7 @@ _08088D28:
 	thumb_func_end MetatileBehavior_IsSecretBaseSoundMat
 
 	thumb_func_start MetatileBehavior_IsSecretBaseGlitterMat
-MetatileBehavior_IsSecretBaseGlitterMat: @ 0x08088D2C
+MetatileBehavior_IsSecretBaseGlitterMat:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1159,7 +1159,7 @@ _08088D3C:
 	thumb_func_end MetatileBehavior_IsSecretBaseGlitterMat
 
 	thumb_func_start MetatileBehavior_IsSecretBaseSandOrnament
-MetatileBehavior_IsSecretBaseSandOrnament: @ 0x08088D40
+MetatileBehavior_IsSecretBaseSandOrnament:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1175,7 +1175,7 @@ _08088D50:
 	thumb_func_end MetatileBehavior_IsSecretBaseSandOrnament
 
 	thumb_func_start MetatileBehavior_IsSecretBaseShieldOrToyTV
-MetatileBehavior_IsSecretBaseShieldOrToyTV: @ 0x08088D54
+MetatileBehavior_IsSecretBaseShieldOrToyTV:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1191,7 +1191,7 @@ _08088D64:
 	thumb_func_end MetatileBehavior_IsSecretBaseShieldOrToyTV
 
 	thumb_func_start MetatileBehavior_IsPlayerRoomPCOn
-MetatileBehavior_IsPlayerRoomPCOn: @ 0x08088D68
+MetatileBehavior_IsPlayerRoomPCOn:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1207,7 +1207,7 @@ _08088D78:
 	thumb_func_end MetatileBehavior_IsPlayerRoomPCOn
 
 	thumb_func_start MetatileBehavior_HasRipples
-MetatileBehavior_HasRipples: @ 0x08088D7C
+MetatileBehavior_HasRipples:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1228,7 +1228,7 @@ _08088D94:
 	thumb_func_end MetatileBehavior_HasRipples
 
 	thumb_func_start MetatileBehavior_IsPuddle
-MetatileBehavior_IsPuddle: @ 0x08088D98
+MetatileBehavior_IsPuddle:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1244,7 +1244,7 @@ _08088DA8:
 	thumb_func_end MetatileBehavior_IsPuddle
 
 	thumb_func_start MetatileBehavior_IsTallGrass
-MetatileBehavior_IsTallGrass: @ 0x08088DAC
+MetatileBehavior_IsTallGrass:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1260,7 +1260,7 @@ _08088DBC:
 	thumb_func_end MetatileBehavior_IsTallGrass
 
 	thumb_func_start MetatileBehavior_IsLongGrass_Duplicate
-MetatileBehavior_IsLongGrass_Duplicate: @ 0x08088DC0
+MetatileBehavior_IsLongGrass_Duplicate:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1276,7 +1276,7 @@ _08088DD0:
 	thumb_func_end MetatileBehavior_IsLongGrass_Duplicate
 
 	thumb_func_start MetatileBehavior_IsBerryTreeSoil
-MetatileBehavior_IsBerryTreeSoil: @ 0x08088DD4
+MetatileBehavior_IsBerryTreeSoil:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1292,7 +1292,7 @@ _08088DE4:
 	thumb_func_end MetatileBehavior_IsBerryTreeSoil
 
 	thumb_func_start MetatileBehavior_IsAshGrass
-MetatileBehavior_IsAshGrass: @ 0x08088DE8
+MetatileBehavior_IsAshGrass:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1308,7 +1308,7 @@ _08088DF8:
 	thumb_func_end MetatileBehavior_IsAshGrass
 
 	thumb_func_start MetatileBehavior_IsFootprints
-MetatileBehavior_IsFootprints: @ 0x08088DFC
+MetatileBehavior_IsFootprints:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1324,7 +1324,7 @@ _08088E0C:
 	thumb_func_end MetatileBehavior_IsFootprints
 
 	thumb_func_start MetatileBehavior_IsBridge
-MetatileBehavior_IsBridge: @ 0x08088E10
+MetatileBehavior_IsBridge:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -1351,7 +1351,7 @@ _08088E34:
 	thumb_func_end MetatileBehavior_IsBridge
 
 	thumb_func_start MetatileBehavior_GetBridgeType
-MetatileBehavior_GetBridgeType: @ 0x08088E38
+MetatileBehavior_GetBridgeType:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -1388,7 +1388,7 @@ _08088E6E:
 	thumb_func_end MetatileBehavior_GetBridgeType
 
 	thumb_func_start MetatileBehavior_8089510
-MetatileBehavior_8089510: @ 0x08088E74
+MetatileBehavior_8089510:
 	push {lr}
 	lsls r0, r0, #0x18
 	movs r1, #0x90
@@ -1408,7 +1408,7 @@ _08088E8A:
 	thumb_func_end MetatileBehavior_8089510
 
 	thumb_func_start MetatileBehavior_IsLandWildEncounter
-MetatileBehavior_IsLandWildEncounter: @ 0x08088E90
+MetatileBehavior_IsLandWildEncounter:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1434,7 +1434,7 @@ _08088EB6:
 	thumb_func_end MetatileBehavior_IsLandWildEncounter
 
 	thumb_func_start MetatileBehavior_IsWaterWildEncounter
-MetatileBehavior_IsWaterWildEncounter: @ 0x08088EBC
+MetatileBehavior_IsWaterWildEncounter:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1462,7 +1462,7 @@ _08088EE4:
 	thumb_func_end MetatileBehavior_IsWaterWildEncounter
 
 	thumb_func_start MetatileBehavior_IsIndoorEncounter
-MetatileBehavior_IsIndoorEncounter: @ 0x08088EEC
+MetatileBehavior_IsIndoorEncounter:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1478,7 +1478,7 @@ _08088EFC:
 	thumb_func_end MetatileBehavior_IsIndoorEncounter
 
 	thumb_func_start MetatileBehavior_IsMountain
-MetatileBehavior_IsMountain: @ 0x08088F00
+MetatileBehavior_IsMountain:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1494,7 +1494,7 @@ _08088F10:
 	thumb_func_end MetatileBehavior_IsMountain
 
 	thumb_func_start MetatileBehavior_IsDiveable
-MetatileBehavior_IsDiveable: @ 0x08088F14
+MetatileBehavior_IsDiveable:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -1517,7 +1517,7 @@ _08088F30:
 	thumb_func_end MetatileBehavior_IsDiveable
 
 	thumb_func_start MetatileBehavior_IsUnableToEmerge
-MetatileBehavior_IsUnableToEmerge: @ 0x08088F34
+MetatileBehavior_IsUnableToEmerge:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1536,7 +1536,7 @@ _08088F48:
 	thumb_func_end MetatileBehavior_IsUnableToEmerge
 
 	thumb_func_start MetatileBehavior_IsShallowFlowingWater
-MetatileBehavior_IsShallowFlowingWater: @ 0x08088F4C
+MetatileBehavior_IsShallowFlowingWater:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1557,7 +1557,7 @@ _08088F64:
 	thumb_func_end MetatileBehavior_IsShallowFlowingWater
 
 	thumb_func_start MetatileBehavior_IsThinIce
-MetatileBehavior_IsThinIce: @ 0x08088F68
+MetatileBehavior_IsThinIce:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1573,7 +1573,7 @@ _08088F78:
 	thumb_func_end MetatileBehavior_IsThinIce
 
 	thumb_func_start MetatileBehavior_IsCrackedIce
-MetatileBehavior_IsCrackedIce: @ 0x08088F7C
+MetatileBehavior_IsCrackedIce:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1589,7 +1589,7 @@ _08088F8C:
 	thumb_func_end MetatileBehavior_IsCrackedIce
 
 	thumb_func_start MetatileBehavior_IsDeepOrOceanWater
-MetatileBehavior_IsDeepOrOceanWater: @ 0x08088F90
+MetatileBehavior_IsDeepOrOceanWater:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1610,7 +1610,7 @@ _08088FA8:
 	thumb_func_end MetatileBehavior_IsDeepOrOceanWater
 
 	thumb_func_start Unref_MetatileBehavior_IsUnusedSootopolisWater
-Unref_MetatileBehavior_IsUnusedSootopolisWater: @ 0x08088FAC
+Unref_MetatileBehavior_IsUnusedSootopolisWater:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1629,7 +1629,7 @@ _08088FC0:
 	thumb_func_end Unref_MetatileBehavior_IsUnusedSootopolisWater
 
 	thumb_func_start MetatileBehavior_IsSurfableAndNotWaterfall
-MetatileBehavior_IsSurfableAndNotWaterfall: @ 0x08088FC4
+MetatileBehavior_IsSurfableAndNotWaterfall:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1655,7 +1655,7 @@ _08088FE8:
 	thumb_func_end MetatileBehavior_IsSurfableAndNotWaterfall
 
 	thumb_func_start MetatileBehavior_IsEastBlocked
-MetatileBehavior_IsEastBlocked: @ 0x08088FF0
+MetatileBehavior_IsEastBlocked:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1767,7 +1767,7 @@ _08089088:
 	thumb_func_end MetatileBehavior_IsShortGrass
 
 	thumb_func_start MetatileBehavior_IsHotSprings
-MetatileBehavior_IsHotSprings: @ 0x0808908C
+MetatileBehavior_IsHotSprings:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1783,7 +1783,7 @@ _0808909C:
 	thumb_func_end MetatileBehavior_IsHotSprings
 
 	thumb_func_start MetatileBehavior_IsWaterfall
-MetatileBehavior_IsWaterfall: @ 0x080890A0
+MetatileBehavior_IsWaterfall:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1799,7 +1799,7 @@ _080890B0:
 	thumb_func_end MetatileBehavior_IsWaterfall
 
 	thumb_func_start MetatileBehavior_IsFortreeBridge
-MetatileBehavior_IsFortreeBridge: @ 0x080890B4
+MetatileBehavior_IsFortreeBridge:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1815,7 +1815,7 @@ _080890C4:
 	thumb_func_end MetatileBehavior_IsFortreeBridge
 
 	thumb_func_start MetatileBehavior_IsPacifilogVerticalLog1
-MetatileBehavior_IsPacifilogVerticalLog1: @ 0x080890C8
+MetatileBehavior_IsPacifilogVerticalLog1:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1831,7 +1831,7 @@ _080890D8:
 	thumb_func_end MetatileBehavior_IsPacifilogVerticalLog1
 
 	thumb_func_start MetatileBehavior_IsPacifilogVerticalLog2
-MetatileBehavior_IsPacifilogVerticalLog2: @ 0x080890DC
+MetatileBehavior_IsPacifilogVerticalLog2:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1847,7 +1847,7 @@ _080890EC:
 	thumb_func_end MetatileBehavior_IsPacifilogVerticalLog2
 
 	thumb_func_start MetatileBehavior_IsPacifilogHorizontalLog1
-MetatileBehavior_IsPacifilogHorizontalLog1: @ 0x080890F0
+MetatileBehavior_IsPacifilogHorizontalLog1:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1931,7 +1931,7 @@ _08089158:
 	thumb_func_end MetatileBehavior_IsRegionMap
 
 	thumb_func_start MetatileBehavior_IsClosedSootopolisDoor
-MetatileBehavior_IsClosedSootopolisDoor: @ 0x0808915C
+MetatileBehavior_IsClosedSootopolisDoor:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1995,7 +1995,7 @@ _080891A8:
 	thumb_func_end MetatileBehavior_IsPokeblockFeeder
 
 	thumb_func_start MetatileBehavior_IsSecretBaseJumpMat
-MetatileBehavior_IsSecretBaseJumpMat: @ 0x080891AC
+MetatileBehavior_IsSecretBaseJumpMat:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2011,7 +2011,7 @@ _080891BC:
 	thumb_func_end MetatileBehavior_IsSecretBaseJumpMat
 
 	thumb_func_start MetatileBehavior_IsSecretBaseSpinMat
-MetatileBehavior_IsSecretBaseSpinMat: @ 0x080891C0
+MetatileBehavior_IsSecretBaseSpinMat:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2027,7 +2027,7 @@ _080891D0:
 	thumb_func_end MetatileBehavior_IsSecretBaseSpinMat
 
 	thumb_func_start MetatileBehavior_IsLavaridgeB1FWarp
-MetatileBehavior_IsLavaridgeB1FWarp: @ 0x080891D4
+MetatileBehavior_IsLavaridgeB1FWarp:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2043,7 +2043,7 @@ _080891E4:
 	thumb_func_end MetatileBehavior_IsLavaridgeB1FWarp
 
 	thumb_func_start MetatileBehavior_IsLavaridge1FWarp
-MetatileBehavior_IsLavaridge1FWarp: @ 0x080891E8
+MetatileBehavior_IsLavaridge1FWarp:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2059,7 +2059,7 @@ _080891F8:
 	thumb_func_end MetatileBehavior_IsLavaridge1FWarp
 
 	thumb_func_start MetatileBehavior_IsAquaHideoutWarp
-MetatileBehavior_IsAquaHideoutWarp: @ 0x080891FC
+MetatileBehavior_IsAquaHideoutWarp:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2154,7 +2154,7 @@ _08089278:
 	thumb_func_end MetatileBehavior_IsMtPyreHole
 
 	thumb_func_start MetatileBehavior_IsCrackedFloorHole
-MetatileBehavior_IsCrackedFloorHole: @ 0x0808927C
+MetatileBehavior_IsCrackedFloorHole:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2186,7 +2186,7 @@ _080892A0:
 	thumb_func_end MetatileBehavior_IsCrackedFloor
 
 	thumb_func_start MetatileBehavior_IsMuddySlope
-MetatileBehavior_IsMuddySlope: @ 0x080892A4
+MetatileBehavior_IsMuddySlope:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2202,7 +2202,7 @@ _080892B4:
 	thumb_func_end MetatileBehavior_IsMuddySlope
 
 	thumb_func_start MetatileBehavior_IsBumpySlope
-MetatileBehavior_IsBumpySlope: @ 0x080892B8
+MetatileBehavior_IsBumpySlope:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2218,7 +2218,7 @@ _080892C8:
 	thumb_func_end MetatileBehavior_IsBumpySlope
 
 	thumb_func_start MetatileBehavior_IsIsolatedVerticalRail
-MetatileBehavior_IsIsolatedVerticalRail: @ 0x080892CC
+MetatileBehavior_IsIsolatedVerticalRail:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2234,7 +2234,7 @@ _080892DC:
 	thumb_func_end MetatileBehavior_IsIsolatedVerticalRail
 
 	thumb_func_start MetatileBehavior_IsIsolatedHorizontalRail
-MetatileBehavior_IsIsolatedHorizontalRail: @ 0x080892E0
+MetatileBehavior_IsIsolatedHorizontalRail:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2250,7 +2250,7 @@ _080892F0:
 	thumb_func_end MetatileBehavior_IsIsolatedHorizontalRail
 
 	thumb_func_start MetatileBehavior_IsVerticalRail
-MetatileBehavior_IsVerticalRail: @ 0x080892F4
+MetatileBehavior_IsVerticalRail:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2282,7 +2282,7 @@ _08089318:
 	thumb_func_end MetatileBehavior_IsHorizontalRail
 
 	thumb_func_start MetatileBehavior_IsSeaweed
-MetatileBehavior_IsSeaweed: @ 0x0808931C
+MetatileBehavior_IsSeaweed:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2327,7 +2327,7 @@ _08089356:
 	thumb_func_end MetatileBehavior_IsRunningDisallowed
 
 	thumb_func_start MetatileBehavior_IsCuttableGrass
-MetatileBehavior_IsCuttableGrass: @ 0x0808935C
+MetatileBehavior_IsCuttableGrass:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -2384,7 +2384,7 @@ _080893A4:
 	thumb_func_end MetatileBehavior_IsPictureBookShelf
 
 	thumb_func_start MetatileBehavior_IsBookShelf
-MetatileBehavior_IsBookShelf: @ 0x080893A8
+MetatileBehavior_IsBookShelf:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2400,7 +2400,7 @@ _080893B8:
 	thumb_func_end MetatileBehavior_IsBookShelf
 
 	thumb_func_start MetatileBehavior_IsPokeCenterBookShelf
-MetatileBehavior_IsPokeCenterBookShelf: @ 0x080893BC
+MetatileBehavior_IsPokeCenterBookShelf:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2416,7 +2416,7 @@ _080893CC:
 	thumb_func_end MetatileBehavior_IsPokeCenterBookShelf
 
 	thumb_func_start MetatileBehavior_IsVase
-MetatileBehavior_IsVase: @ 0x080893D0
+MetatileBehavior_IsVase:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2432,7 +2432,7 @@ _080893E0:
 	thumb_func_end MetatileBehavior_IsVase
 
 	thumb_func_start MetatileBehavior_IsTrashCan
-MetatileBehavior_IsTrashCan: @ 0x080893E4
+MetatileBehavior_IsTrashCan:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2448,7 +2448,7 @@ _080893F4:
 	thumb_func_end MetatileBehavior_IsTrashCan
 
 	thumb_func_start MetatileBehavior_IsShopShelf
-MetatileBehavior_IsShopShelf: @ 0x080893F8
+MetatileBehavior_IsShopShelf:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2464,7 +2464,7 @@ _08089408:
 	thumb_func_end MetatileBehavior_IsShopShelf
 
 	thumb_func_start MetatileBehavior_IsBlueprint
-MetatileBehavior_IsBlueprint: @ 0x0808940C
+MetatileBehavior_IsBlueprint:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2538,7 +2538,7 @@ _08089468:
 	thumb_func_end MetatileBehavior_IsCableBoxResults2
 
 	thumb_func_start MetatileBehavior_IsQuestionnaire
-MetatileBehavior_IsQuestionnaire: @ 0x0808946C
+MetatileBehavior_IsQuestionnaire:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2586,7 +2586,7 @@ _080894A4:
 	thumb_func_end MetatileBehavior_IsLongGrassSouthEdge
 
 	thumb_func_start MetatileBehavior_IsTrainerHillTimer
-MetatileBehavior_IsTrainerHillTimer: @ 0x080894A8
+MetatileBehavior_IsTrainerHillTimer:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

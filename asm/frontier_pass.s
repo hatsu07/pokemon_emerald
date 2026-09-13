@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ResetGpuRegsAndBgs
-ResetGpuRegsAndBgs: @ 0x080C49CC
+ResetGpuRegsAndBgs:
 	push {lr}
 	sub sp, #8
 	movs r0, #0
@@ -105,7 +105,7 @@ _080C4ABC: .4byte PLTT + 0x100
 	thumb_func_end ResetGpuRegsAndBgs
 
 	thumb_func_start ShowFrontierPass
-ShowFrontierPass: @ 0x080C4AC0
+ShowFrontierPass:
 	push {lr}
 	bl AllocateFrontierPassData
 	ldr r0, _080C4AD0
@@ -117,7 +117,7 @@ _080C4AD0: .4byte CB2_InitFrontierPass
 	thumb_func_end ShowFrontierPass
 
 	thumb_func_start LeaveFrontierPass
-LeaveFrontierPass: @ 0x080C4AD4
+LeaveFrontierPass:
 	push {lr}
 	ldr r0, _080C4AE8
 	ldr r0, [r0]
@@ -131,7 +131,7 @@ _080C4AE8: .4byte sPassData
 	thumb_func_end LeaveFrontierPass
 
 	thumb_func_start AllocateFrontierPassData
-AllocateFrontierPassData: @ 0x080C4AEC
+AllocateFrontierPassData:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r5, _080C4AFC
@@ -247,14 +247,14 @@ _080C4BC4:
 	bx r1
 	.align 2, 0
 _080C4BCC: .4byte sPassData
-_080C4BD0: .4byte 0x03005AF0
+_080C4BD0: .4byte gSaveBlock2Ptr
 _080C4BD4: .4byte 0x00000EB8
 _080C4BD8: .4byte 0x000008C4
 _080C4BDC: .4byte 0x000008C5
 	thumb_func_end AllocateFrontierPassData
 
 	thumb_func_start FreeFrontierPassData
-FreeFrontierPassData: @ 0x080C4BE0
+FreeFrontierPassData:
 	push {r4, lr}
 	ldr r4, _080C4C00
 	ldr r0, [r4]
@@ -279,7 +279,7 @@ _080C4C06:
 	thumb_func_end FreeFrontierPassData
 
 	thumb_func_start AllocateFrontierPassGfx
-AllocateFrontierPassGfx: @ 0x080C4C0C
+AllocateFrontierPassGfx:
 	push {r4, lr}
 	ldr r4, _080C4C1C
 	ldr r0, [r4]
@@ -308,7 +308,7 @@ _080C4C36:
 	thumb_func_end AllocateFrontierPassGfx
 
 	thumb_func_start FreeFrontierPassGfx
-FreeFrontierPassGfx: @ 0x080C4C3C
+FreeFrontierPassGfx:
 	push {r4, lr}
 	bl FreeAllWindowBuffers
 	ldr r4, _080C4C50
@@ -363,7 +363,7 @@ _080C4CA4: .4byte 0x2434
 	thumb_func_end FreeFrontierPassGfx
 
 	thumb_func_start VblankCb_FrontierPass
-VblankCb_FrontierPass: @ 0x080C4CA8
+VblankCb_FrontierPass:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	ldr r0, _080C4D28
@@ -431,7 +431,7 @@ _080C4D30: .4byte sPassData
 	thumb_func_end VblankCb_FrontierPass
 
 	thumb_func_start CB2_FrontierPass
-CB2_FrontierPass: @ 0x080C4D34
+CB2_FrontierPass:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -442,7 +442,7 @@ CB2_FrontierPass: @ 0x080C4D34
 	thumb_func_end CB2_FrontierPass
 
 	thumb_func_start CB2_InitFrontierPass
-CB2_InitFrontierPass: @ 0x080C4D48
+CB2_InitFrontierPass:
 	push {lr}
 	bl InitFrontierPass
 	cmp r0, #0
@@ -461,7 +461,7 @@ _080C4D68: .4byte CB2_FrontierPass
 	thumb_func_end CB2_InitFrontierPass
 
 	thumb_func_start CB2_HideFrontierPass
-CB2_HideFrontierPass: @ 0x080C4D6C
+CB2_HideFrontierPass:
 	push {lr}
 	bl HideFrontierPass
 	cmp r0, #0
@@ -474,7 +474,7 @@ _080C4D7A:
 	thumb_func_end CB2_HideFrontierPass
 
 	thumb_func_start InitFrontierPass
-InitFrontierPass: @ 0x080C4D80
+InitFrontierPass:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	movs r0, #0
@@ -747,7 +747,7 @@ _080C5004: .4byte sPassData
 	thumb_func_end InitFrontierPass
 
 	thumb_func_start HideFrontierPass
-HideFrontierPass: @ 0x080C5008
+HideFrontierPass:
 	push {lr}
 	sub sp, #4
 	ldr r1, _080C5024
@@ -856,7 +856,7 @@ _080C50F4: .4byte sPassData
 	thumb_func_end HideFrontierPass
 
 	thumb_func_start GetCursorAreaFromCoords
-GetCursorAreaFromCoords: @ 0x080C50F8
+GetCursorAreaFromCoords:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -917,7 +917,7 @@ _080C515C:
 	thumb_func_end GetCursorAreaFromCoords
 
 	thumb_func_start CB2_ReshowFrontierPass
-CB2_ReshowFrontierPass: @ 0x080C5164
+CB2_ReshowFrontierPass:
 	push {lr}
 	bl InitFrontierPass
 	cmp r0, #0
@@ -947,7 +947,7 @@ CB2_ReshowFrontierPass: @ 0x080C5164
 	.align 2, 0
 _080C519C: .4byte sPassData
 _080C51A0: .4byte Task_DoFadeEffect
-_080C51A4: .4byte 0x03005B60
+_080C51A4: .4byte gTasks
 _080C51A8:
 	ldr r2, [r1]
 	ldrb r1, [r2, #0xe]
@@ -970,7 +970,7 @@ _080C51CC: .4byte CB2_FrontierPass
 	thumb_func_end CB2_ReshowFrontierPass
 
 	thumb_func_start CB2_ReturnFromRecord
-CB2_ReturnFromRecord: @ 0x080C51D0
+CB2_ReturnFromRecord:
 	push {r4, lr}
 	ldr r4, _080C5208
 	ldr r0, [r4]
@@ -1018,7 +1018,7 @@ _080C522C: .4byte CB2_ReshowFrontierPass
 	thumb_func_end CB2_ReturnFromRecord
 
 	thumb_func_start CB2_ShowFrontierPassFeature
-CB2_ShowFrontierPassFeature: @ 0x080C5230
+CB2_ShowFrontierPassFeature:
 	push {lr}
 	bl HideFrontierPass
 	cmp r0, #0
@@ -1073,7 +1073,7 @@ _080C529C: .4byte CB2_ReshowFrontierPass
 	thumb_func_end CB2_ShowFrontierPassFeature
 
 	thumb_func_start TryCallPassAreaFunction
-TryCallPassAreaFunction: @ 0x080C52A0
+TryCallPassAreaFunction:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1151,13 +1151,13 @@ _080C532C:
 	bx r1
 	.align 2, 0
 _080C5334: .4byte sPassData
-_080C5338: .4byte 0x03005B60
+_080C5338: .4byte gTasks
 _080C533C: .4byte Task_DoFadeEffect
 _080C5340: .4byte sPassGfx
 	thumb_func_end TryCallPassAreaFunction
 
 	thumb_func_start Task_HandleFrontierPassInput
-Task_HandleFrontierPassInput: @ 0x080C5344
+Task_HandleFrontierPassInput:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -1357,7 +1357,7 @@ _080C54D0: .4byte sPassData
 	thumb_func_end Task_HandleFrontierPassInput
 
 	thumb_func_start Task_DoFadeEffect
-Task_DoFadeEffect: @ 0x080C54D4
+Task_DoFadeEffect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1381,7 +1381,7 @@ Task_DoFadeEffect: @ 0x080C54D4
 	beq _080C5510
 	b _080C5698
 	.align 2, 0
-_080C5500: .4byte 0x03005B68
+_080C5500: .4byte sTaskWork1
 _080C5504: .4byte sPassData
 _080C5508:
 	cmp r0, #2
@@ -1589,7 +1589,7 @@ _080C56B0: .4byte sPassData
 	thumb_func_end Task_DoFadeEffect
 
 	thumb_func_start ShowAndPrintWindows
-ShowAndPrintWindows: @ 0x080C56B4
+ShowAndPrintWindows:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1709,7 +1709,7 @@ _080C57B8: .4byte sPassData
 	thumb_func_end ShowAndPrintWindows
 
 	thumb_func_start PrintAreaDescription
-PrintAreaDescription: @ 0x080C57BC
+PrintAreaDescription:
 	push {r4, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -1775,7 +1775,7 @@ _080C5840: .4byte gFrontierPassAreaDescriptions
 	thumb_func_end PrintAreaDescription
 
 	thumb_func_start ShowHideZoomingArea
-ShowHideZoomingArea: @ 0x080C5844
+ShowHideZoomingArea:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1984,7 +1984,7 @@ _080C59EC: .4byte sPassData
 	thumb_func_end ShowHideZoomingArea
 
 	thumb_func_start UpdateAreaHighlight
-UpdateAreaHighlight: @ 0x080C59F0
+UpdateAreaHighlight:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -2193,7 +2193,7 @@ _080C5B80:
 	thumb_func_end UpdateAreaHighlight
 
 	thumb_func_start DrawFrontierPassBg
-DrawFrontierPassBg: @ 0x080C5B88
+DrawFrontierPassBg:
 	push {r4, lr}
 	ldr r1, _080C5BC0
 	movs r0, #1
@@ -2223,7 +2223,7 @@ _080C5BC4: .4byte sPassData
 	thumb_func_end DrawFrontierPassBg
 
 	thumb_func_start LoadCursorAndSymbolSprites
-LoadCursorAndSymbolSprites: @ 0x080C5BC8
+LoadCursorAndSymbolSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2357,7 +2357,7 @@ _080C5CE4: .4byte gFrontierPassAreasLayout
 	thumb_func_end LoadCursorAndSymbolSprites
 
 	thumb_func_start FreeCursorAndSymbolSprites
-FreeCursorAndSymbolSprites: @ 0x080C5CE8
+FreeCursorAndSymbolSprites:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r4, _080C5D38
@@ -2400,13 +2400,13 @@ _080C5D38: .4byte sPassGfx
 	thumb_func_end FreeCursorAndSymbolSprites
 
 	thumb_func_start SpriteCb_Dummy
-SpriteCb_Dummy: @ 0x080C5D3C
+SpriteCb_Dummy:
 	bx lr
 	.align 2, 0
 	thumb_func_end SpriteCb_Dummy
 
 	thumb_func_start ShowFrontierMap
-ShowFrontierMap: @ 0x080C5D40
+ShowFrontierMap:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _080C5D74
@@ -2437,7 +2437,7 @@ _080C5D80: .4byte CB2_FrontierPass
 	thumb_func_end ShowFrontierMap
 
 	thumb_func_start FreeFrontierMap
-FreeFrontierMap: @ 0x080C5D84
+FreeFrontierMap:
 	push {r4, lr}
 	bl ResetTasks
 	ldr r4, _080C5DB0
@@ -2461,7 +2461,7 @@ _080C5DB4: .4byte 0x3014
 	thumb_func_end FreeFrontierMap
 
 	thumb_func_start InitFrontierMap
-InitFrontierMap: @ 0x080C5DB8
+InitFrontierMap:
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r0, _080C5DD4
@@ -2663,7 +2663,7 @@ _080C5F94: .4byte sPassData
 	thumb_func_end InitFrontierMap
 
 	thumb_func_start ExitFrontierMap
-ExitFrontierMap: @ 0x080C5F98
+ExitFrontierMap:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _080C5FB0
@@ -2787,7 +2787,7 @@ _080C60A4: .4byte sPassData
 	thumb_func_end ExitFrontierMap
 
 	thumb_func_start Task_HandleFrontierMap
-Task_HandleFrontierMap: @ 0x080C60A8
+Task_HandleFrontierMap:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2808,7 +2808,7 @@ _080C60C2:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C60CC: .4byte 0x03005B68
+_080C60CC: .4byte sTaskWork1
 _080C60D0: .4byte .LTask_HandleFrontierMap_JumpTable
 .LTask_HandleFrontierMap_JumpTable: @ jump table
 	.4byte .LTask_HandleFrontierMap_Case0 @ case 0
@@ -2939,7 +2939,7 @@ _080C61CC:
 	thumb_func_end Task_HandleFrontierMap
 
 	thumb_func_start MapNumToFrontierFacilityId
-MapNumToFrontierFacilityId: @ 0x080C61D4
+MapNumToFrontierFacilityId:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -3022,7 +3022,7 @@ _080C625A:
 	thumb_func_end MapNumToFrontierFacilityId
 
 	thumb_func_start InitFrontierMapSprites
-InitFrontierMapSprites: @ 0x080C6260
+InitFrontierMapSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3157,7 +3157,7 @@ _080C6370: .4byte gFrontierPassCursorSpriteTemplate
 _080C6374: .4byte sMapData
 _080C6378: .4byte gSprites
 _080C637C: .4byte gFrontierPassMapLandmarks
-_080C6380: .4byte 0x03005AEC
+_080C6380: .4byte gSaveBlock1Ptr
 _080C6384:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -3230,10 +3230,10 @@ _080C63DE:
 	lsls r2, r4, #0x10
 	b _080C642A
 	.align 2, 0
-_080C6408: .4byte 0x03005AEC
+_080C6408: .4byte gSaveBlock1Ptr
 _080C640C: .4byte gFrontierPassHeadsSpriteSheet
 _080C6410: .4byte gFrontierPassPlayerHeadSpriteTemplate
-_080C6414: .4byte 0x03005AF0
+_080C6414: .4byte gSaveBlock2Ptr
 _080C6418:
 	lsls r1, r7, #0x13
 	lsls r2, r4, #0x13
@@ -3284,11 +3284,11 @@ _080C6466:
 	.align 2, 0
 _080C6474: .4byte sMapData
 _080C6478: .4byte gSprites
-_080C647C: .4byte 0x03005AF0
+_080C647C: .4byte gSaveBlock2Ptr
 	thumb_func_end InitFrontierMapSprites
 
 	thumb_func_start PrintOnFrontierMap
-PrintOnFrontierMap: @ 0x080C6480
+PrintOnFrontierMap:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	movs r4, #0
@@ -3394,7 +3394,7 @@ _080C6558: .4byte sMapData
 	thumb_func_end PrintOnFrontierMap
 
 	thumb_func_start HandleFrontierMapCursorMove
-HandleFrontierMapCursorMove: @ 0x080C655C
+HandleFrontierMapCursorMove:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3526,7 +3526,7 @@ _080C6668: .4byte gFrontierPassMapLandmarks
 	thumb_func_end HandleFrontierMapCursorMove
 
 	thumb_func_start RenderFrontierPassTextChunkToTiles
-RenderFrontierPassTextChunkToTiles: @ 0x080C666C
+RenderFrontierPassTextChunkToTiles:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -3558,7 +3558,7 @@ _080C6686:
 	thumb_func_end RenderFrontierPassTextChunkToTiles
 
 	thumb_func_start RenderFrontierPassTextInFourByteChunks
-RenderFrontierPassTextInFourByteChunks: @ 0x080C66A4
+RenderFrontierPassTextInFourByteChunks:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3640,7 +3640,7 @@ _080C672A:
 	thumb_func_end RenderFrontierPassTextInFourByteChunks
 
 	thumb_func_start RenderFrontierPassTextToTiles
-RenderFrontierPassTextToTiles: @ 0x080C6738
+RenderFrontierPassTextToTiles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

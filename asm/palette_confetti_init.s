@@ -5,7 +5,7 @@
 
 
 	thumb_func_start ConfettiUtil_Init
-ConfettiUtil_Init: @ 0x0815219C
+ConfettiUtil_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}

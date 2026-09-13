@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start SetTrainerId
-SetTrainerId: @ 0x08083C54
+SetTrainerId:
 	strb r0, [r1]
 	lsrs r2, r0, #8
 	strb r2, [r1, #1]
@@ -16,7 +16,7 @@ SetTrainerId: @ 0x08083C54
 	thumb_func_end SetTrainerId
 
 	thumb_func_start GetTrainerId
-GetTrainerId: @ 0x08083C64
+GetTrainerId:
 	adds r2, r0, #0
 	ldrb r0, [r2, #3]
 	lsls r0, r0, #0x18
@@ -32,7 +32,7 @@ GetTrainerId: @ 0x08083C64
 	thumb_func_end GetTrainerId
 
 	thumb_func_start CopyTrainerId
-CopyTrainerId: @ 0x08083C7C
+CopyTrainerId:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -51,7 +51,7 @@ _08083C84:
 	thumb_func_end CopyTrainerId
 
 	thumb_func_start InitPlayerTrainerId
-InitPlayerTrainerId: @ 0x08083C98
+InitPlayerTrainerId:
 	push {r4, lr}
 	bl Random
 	adds r4, r0, #0
@@ -69,11 +69,11 @@ InitPlayerTrainerId: @ 0x08083C98
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08083CC0: .4byte 0x03005AF0
+_08083CC0: .4byte gSaveBlock2Ptr
 	thumb_func_end InitPlayerTrainerId
 
 	thumb_func_start SetDefaultOptions
-SetDefaultOptions: @ 0x08083CC4
+SetDefaultOptions:
 	ldr r3, _08083D14
 	ldr r2, [r3]
 	ldrb r1, [r2, #0x14]
@@ -114,11 +114,11 @@ SetDefaultOptions: @ 0x08083CC4
 	strb r0, [r2, #0x15]
 	bx lr
 	.align 2, 0
-_08083D14: .4byte 0x03005AF0
+_08083D14: .4byte gSaveBlock2Ptr
 	thumb_func_end SetDefaultOptions
 
 	thumb_func_start ClearPokedexFlags
-ClearPokedexFlags: @ 0x08083D18
+ClearPokedexFlags:
 	push {r4, lr}
 	ldr r1, _08083D40
 	movs r0, #0
@@ -138,12 +138,12 @@ ClearPokedexFlags: @ 0x08083D18
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08083D40: .4byte 0x03005E10
-_08083D44: .4byte 0x03005AF0
+_08083D40: .4byte gUnusedPokedexU8
+_08083D44: .4byte gSaveBlock2Ptr
 	thumb_func_end ClearPokedexFlags
 
 	thumb_func_start ClearAllContestWinnerPics
-ClearAllContestWinnerPics: @ 0x08083D48
+ClearAllContestWinnerPics:
 	push {r4, r5, r6, r7, lr}
 	bl ClearContestWinnerPicsInContestHall
 	movs r2, #8
@@ -171,13 +171,13 @@ _08083D58:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08083D7C: .4byte 0x03005AEC
+_08083D7C: .4byte gSaveBlock1Ptr
 _08083D80: .4byte 0x00002E90
 _08083D84: .4byte gNewGameData_0830FC68
 	thumb_func_end ClearAllContestWinnerPics
 
 	thumb_func_start ClearFrontierRecord
-ClearFrontierRecord: @ 0x08083D88
+ClearFrontierRecord:
 	push {r4, lr}
 	sub sp, #4
 	movs r0, #0
@@ -205,7 +205,7 @@ ClearFrontierRecord: @ 0x08083D88
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08083DC0: .4byte 0x03005AF0
+_08083DC0: .4byte gSaveBlock2Ptr
 _08083DC4: .4byte 0x0000064C
 _08083DC8: .4byte PLTT + 0x238
 _08083DCC: .4byte 0x00000EE1
@@ -213,7 +213,7 @@ _08083DD0: .4byte 0x00000EE9
 	thumb_func_end ClearFrontierRecord
 
 	thumb_func_start WarpToTruck
-WarpToTruck: @ 0x08083DD4
+WarpToTruck:
 	push {lr}
 	sub sp, #4
 	movs r3, #1
@@ -231,7 +231,7 @@ WarpToTruck: @ 0x08083DD4
 	thumb_func_end WarpToTruck
 
 	thumb_func_start Sav2_ClearSetDefault
-Sav2_ClearSetDefault: @ 0x08083DF4
+Sav2_ClearSetDefault:
 	push {lr}
 	bl ClearSav1
 	bl SetDefaultOptions
@@ -241,7 +241,7 @@ Sav2_ClearSetDefault: @ 0x08083DF4
 	thumb_func_end Sav2_ClearSetDefault
 
 	thumb_func_start ResetMenuAndMonGlobals
-ResetMenuAndMonGlobals: @ 0x08083E04
+ResetMenuAndMonGlobals:
 	push {lr}
 	ldr r1, _08083E24
 	movs r0, #0
@@ -258,7 +258,7 @@ _08083E24: .4byte gDifferentSaveFile
 	thumb_func_end ResetMenuAndMonGlobals
 
 	thumb_func_start NewGameInitData
-NewGameInitData: @ 0x08083E28
+NewGameInitData:
 	push {r4, r5, lr}
 	ldr r0, _08083F34
 	ldrh r0, [r0]
@@ -347,10 +347,10 @@ _08083E3A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08083F34: .4byte 0x03005F50
+_08083F34: .4byte gSaveFileStatus
 _08083F38: .4byte gDifferentSaveFile
-_08083F3C: .4byte 0x03005AF0
-_08083F40: .4byte 0x03005AEC
+_08083F3C: .4byte gSaveBlock2Ptr
+_08083F40: .4byte gSaveBlock1Ptr
 _08083F44: .4byte 0x00000BB8
 _08083F48: .4byte gPlayerPartyCount
 _08083F4C: .4byte 0x496
@@ -358,7 +358,7 @@ _08083F50: .4byte EventScript_ResetAllMapFlags
 	thumb_func_end NewGameInitData
 
 	thumb_func_start ResetMiniGamesResults
-ResetMiniGamesResults: @ 0x08083F54
+ResetMiniGamesResults:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	mov r0, sp
@@ -394,6 +394,6 @@ ResetMiniGamesResults: @ 0x08083F54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08083FA0: .4byte 0x03005AF0
+_08083FA0: .4byte gSaveBlock2Ptr
 _08083FA4: .4byte 0x1000008
 	thumb_func_end ResetMiniGamesResults

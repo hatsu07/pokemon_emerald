@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ClearDma3Requests
-ClearDma3Requests: @ 0x08000C48
+ClearDma3Requests:
 	push {lr}
 	ldr r2, _08000C74
 	movs r0, #1
@@ -34,7 +34,7 @@ _08000C7C: .4byte sDma3ManagerWork1
 	thumb_func_end ClearDma3Requests
 
 	thumb_func_start ProcessDma3Requests
-ProcessDma3Requests: @ 0x08000C80
+ProcessDma3Requests:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -105,7 +105,7 @@ _08000CEA:
 _08000CFC: .4byte sDma3ManagerWork3
 _08000D00: .4byte sDma3ManagerWork1
 _08000D04: .4byte sDma3ManagerWork4
-_08000D08: .4byte 0x040000D4
+_08000D08: .4byte REG_DMA3
 _08000D0C: .4byte REG_VCOUNT
 _08000D10:
 	cmp r0, #3
@@ -148,7 +148,7 @@ _08000D36:
 	lsls r1, r1, #0x18
 	b _08000E06
 	.align 2, 0
-_08000D58: .4byte 0x040000D4
+_08000D58: .4byte REG_DMA3
 _08000D5C: .4byte 0x84000400
 _08000D60:
 	mov r3, sl
@@ -202,7 +202,7 @@ _08000D84:
 	lsls r1, r1, #0x18
 	b _08000E7A
 	.align 2, 0
-_08000DC4: .4byte 0x040000D4
+_08000DC4: .4byte REG_DMA3
 _08000DC8: .4byte 0x85000400
 _08000DCC:
 	ldr r3, [r1]
@@ -241,7 +241,7 @@ _08000E06:
 	ldr r0, [r4, #8]
 	b _08000E80
 	.align 2, 0
-_08000E10: .4byte 0x040000D4
+_08000E10: .4byte REG_DMA3
 _08000E14: .4byte 0x80000800
 _08000E18:
 	mov r3, sl
@@ -354,14 +354,14 @@ _08000ED6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08000EE8: .4byte 0x0300001C
-_08000EEC: .4byte 0x040000D4
+_08000EE8: .4byte sDma3ManagerWork2
+_08000EEC: .4byte REG_DMA3
 _08000EF0: .4byte 0x81000800
 _08000EF4: .4byte sDma3ManagerWork1
 	thumb_func_end ProcessDma3Requests
 
 	thumb_func_start RequestDma3Copy
-RequestDma3Copy: @ 0x08000EF8
+RequestDma3Copy:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -445,7 +445,7 @@ _08000F80:
 	thumb_func_end RequestDma3Copy
 
 	thumb_func_start RequestDma3Fill
-RequestDma3Fill: @ 0x08000F90
+RequestDma3Fill:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

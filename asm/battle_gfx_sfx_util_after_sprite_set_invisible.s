@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start SetBattlerShadowSpriteCallback
-SetBattlerShadowSpriteCallback: @ 0x0805EA70
+SetBattlerShadowSpriteCallback:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -75,7 +75,7 @@ _0805EAF8: .4byte SpriteCB_SetInvisible
 	thumb_func_end SetBattlerShadowSpriteCallback
 
 	thumb_func_start HideBattlerShadowSprite
-HideBattlerShadowSprite: @ 0x0805EAFC
+HideBattlerShadowSprite:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0805EB24
@@ -102,7 +102,7 @@ _0805EB2C: .4byte SpriteCB_SetInvisible
 	thumb_func_end HideBattlerShadowSprite
 
 	thumb_func_start FillAroundBattleWindows
-FillAroundBattleWindows: @ 0x0805EB30
+FillAroundBattleWindows:
 	push {r4, r5, r6, lr}
 	ldr r3, _0805EB9C
 	movs r0, #0
@@ -167,7 +167,7 @@ _0805EB9C: .4byte VRAM + 0x240
 	thumb_func_end FillAroundBattleWindows
 
 	thumb_func_start ClearTemporarySpeciesSpriteData
-ClearTemporarySpeciesSpriteData: @ 0x0805EBA0
+ClearTemporarySpeciesSpriteData:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -197,7 +197,7 @@ _0805EBD4: .4byte gBattleMonForms
 	thumb_func_end ClearTemporarySpeciesSpriteData
 
 	thumb_func_start AllocateMonSpritesGfx
-AllocateMonSpritesGfx: @ 0x0805EBD8
+AllocateMonSpritesGfx:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -307,7 +307,7 @@ _0805ECAC: .4byte gBattlerSpriteTemplates
 	thumb_func_end AllocateMonSpritesGfx
 
 	thumb_func_start FreeMonSpritesGfx
-FreeMonSpritesGfx: @ 0x0805ECB0
+FreeMonSpritesGfx:
 	push {r4, r5, r6, lr}
 	ldr r6, _0805ED28
 	ldr r0, [r6]
@@ -371,7 +371,7 @@ _0805ED28: .4byte gMonSpritesGfxPtr
 	thumb_func_end FreeMonSpritesGfx
 
 	thumb_func_start ShouldPlayNormalMonCry
-ShouldPlayNormalMonCry: @ 0x0805ED2C
+ShouldPlayNormalMonCry:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x37

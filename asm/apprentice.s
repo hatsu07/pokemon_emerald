@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CopyFriendsApprenticeChallengeText
-CopyFriendsApprenticeChallengeText: @ 0x0819F888
+CopyFriendsApprenticeChallengeText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -73,7 +73,7 @@ _0819F8C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819F914: .4byte 0x03005AF0
+_0819F914: .4byte gSaveBlock2Ptr
 _0819F918: .4byte gStringVar1
 _0819F91C: .4byte gStringVar2
 _0819F920: .4byte sApprenticeChallengeTexts
@@ -81,7 +81,7 @@ _0819F924: .4byte gStringVar4
 	thumb_func_end CopyFriendsApprenticeChallengeText
 
 	thumb_func_start Apprentice_EnableBothScriptContexts
-Apprentice_EnableBothScriptContexts: @ 0x0819F928
+Apprentice_EnableBothScriptContexts:
 	push {lr}
 	bl EnableBothScriptContexts
 	pop {r0}
@@ -90,7 +90,7 @@ Apprentice_EnableBothScriptContexts: @ 0x0819F928
 	thumb_func_end Apprentice_EnableBothScriptContexts
 
 	thumb_func_start ResetApprenticeStruct
-ResetApprenticeStruct: @ 0x0819F934
+ResetApprenticeStruct:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -128,7 +128,7 @@ _0819F974: .4byte 0x0000FFFF
 	thumb_func_end ResetApprenticeStruct
 
 	thumb_func_start ResetAllApprenticeData
-ResetAllApprenticeData: @ 0x0819F978
+ResetAllApprenticeData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -259,14 +259,14 @@ _0819FA20:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819FA78: .4byte 0x03005AF0
+_0819FA78: .4byte gSaveBlock2Ptr
 _0819FA7C: .4byte 0x0000FFFF
 _0819FA80: .4byte gGameLanguage
 _0819FA84: .4byte 0x0000011B
 	thumb_func_end ResetAllApprenticeData
 
 	thumb_func_start IsPlayersApprenticeActive
-IsPlayersApprenticeActive: @ 0x0819FA88
+IsPlayersApprenticeActive:
 	ldr r0, _0819FA9C
 	ldr r0, [r0]
 	adds r0, #0xb1
@@ -278,11 +278,11 @@ IsPlayersApprenticeActive: @ 0x0819FA88
 	lsrs r0, r0, #0x1f
 	bx lr
 	.align 2, 0
-_0819FA9C: .4byte 0x03005AF0
+_0819FA9C: .4byte gSaveBlock2Ptr
 	thumb_func_end IsPlayersApprenticeActive
 
 	thumb_func_start SetApprenticeId
-SetApprenticeId: @ 0x0819FAA0
+SetApprenticeId:
 	push {r4, r5, lr}
 	ldr r2, _0819FAE0
 	ldr r0, [r2]
@@ -316,7 +316,7 @@ _0819FAB2:
 	beq _0819FAB2
 	b _0819FB10
 	.align 2, 0
-_0819FAE0: .4byte 0x03005AF0
+_0819FAE0: .4byte gSaveBlock2Ptr
 _0819FAE4: .4byte gApprenticeData_085DCB74
 _0819FAE8:
 	adds r4, r2, #0
@@ -347,7 +347,7 @@ _0819FB10:
 	thumb_func_end SetApprenticeId
 
 	thumb_func_start SetPlayersApprenticeLvlMode
-SetPlayersApprenticeLvlMode: @ 0x0819FB18
+SetPlayersApprenticeLvlMode:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _0819FB34
@@ -362,11 +362,11 @@ SetPlayersApprenticeLvlMode: @ 0x0819FB18
 	strb r1, [r2]
 	bx lr
 	.align 2, 0
-_0819FB34: .4byte 0x03005AF0
+_0819FB34: .4byte gSaveBlock2Ptr
 	thumb_func_end SetPlayersApprenticeLvlMode
 
 	thumb_func_start ShuffleApprenticeSpecies
-ShuffleApprenticeSpecies: @ 0x0819FB38
+ShuffleApprenticeSpecies:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r5, #0
@@ -440,11 +440,11 @@ _0819FB94:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819FBCC: .4byte 0x03005AF0
+_0819FBCC: .4byte gSaveBlock2Ptr
 	thumb_func_end ShuffleApprenticeSpecies
 
 	thumb_func_start GetMonIdForQuestion
-GetMonIdForQuestion: @ 0x0819FBD0
+GetMonIdForQuestion:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -487,7 +487,7 @@ _0819FC10:
 	bhi _0819FBDE
 	b _0819FC32
 	.align 2, 0
-_0819FC20: .4byte 0x0300602C
+_0819FC20: .4byte sSaveAndFrontendWork20
 _0819FC24:
 	cmp r0, #1
 	bne _0819FC32
@@ -505,7 +505,7 @@ _0819FC32:
 	thumb_func_end GetMonIdForQuestion
 
 	thumb_func_start SetRandomQuestionData
-SetRandomQuestionData: @ 0x0819FC3C
+SetRandomQuestionData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -782,12 +782,12 @@ _0819FE46:
 	bx r0
 	.align 2, 0
 _0819FE64: .4byte gApprenticeData_085DCAFF
-_0819FE68: .4byte 0x0300602C
-_0819FE6C: .4byte 0x03005AF0
+_0819FE68: .4byte sSaveAndFrontendWork20
+_0819FE6C: .4byte gSaveBlock2Ptr
 	thumb_func_end SetRandomQuestionData
 
 	thumb_func_start GetRandomAlternateMove
-GetRandomAlternateMove: @ 0x0819FE70
+GetRandomAlternateMove:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -824,7 +824,7 @@ GetRandomAlternateMove: @ 0x0819FE70
 	adds r0, r2, #0
 	b _0819FEC0
 	.align 2, 0
-_0819FEB8: .4byte 0x03005AF0
+_0819FEB8: .4byte gSaveBlock2Ptr
 _0819FEBC:
 	movs r4, #0
 	ldr r0, _0819FF80
@@ -926,7 +926,7 @@ _0819FF48:
 	movs r3, #0
 	b _0819FFA2
 	.align 2, 0
-_0819FF80: .4byte 0x03005AF0
+_0819FF80: .4byte gSaveBlock2Ptr
 _0819FF84: .4byte gApprentices
 _0819FF88: .4byte gLevelUpLearnsets
 _0819FF8C: .4byte 0x0000FFFF
@@ -1049,11 +1049,11 @@ _081A004C:
 	bx r1
 	.align 2, 0
 _081A0068: .4byte gApprenticeData_085DC99C
-_081A006C: .4byte 0x0300602C
+_081A006C: .4byte sSaveAndFrontendWork20
 	thumb_func_end GetRandomAlternateMove
 
 	thumb_func_start TrySetMove
-TrySetMove: @ 0x081A0070
+TrySetMove:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1078,7 +1078,7 @@ _081A008C:
 	movs r0, #0
 	b _081A00BE
 	.align 2, 0
-_081A009C: .4byte 0x0300602C
+_081A009C: .4byte sSaveAndFrontendWork20
 _081A00A0:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
@@ -1102,7 +1102,7 @@ _081A00BE:
 	thumb_func_end TrySetMove
 
 	thumb_func_start GetLatestLearnedMoves
-GetLatestLearnedMoves: @ 0x081A00C4
+GetLatestLearnedMoves:
 	push {r4, r5, r6, r7, lr}
 	mov ip, r1
 	lsls r0, r0, #0x10
@@ -1179,14 +1179,14 @@ _081A0148:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A0150: .4byte 0x03005AF0
+_081A0150: .4byte gSaveBlock2Ptr
 _081A0154: .4byte gLevelUpLearnsets
 _081A0158: .4byte 0x0000FFFF
 _081A015C: .4byte 0x000001FF
 	thumb_func_end GetLatestLearnedMoves
 
 	thumb_func_start GetDefaultMove
-GetDefaultMove: @ 0x081A0160
+GetDefaultMove:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1212,7 +1212,7 @@ GetDefaultMove: @ 0x081A0160
 	movs r0, #0
 	b _081A025A
 	.align 2, 0
-_081A0190: .4byte 0x03005AF0
+_081A0190: .4byte gSaveBlock2Ptr
 _081A0194:
 	movs r4, #0
 	movs r3, #0
@@ -1330,7 +1330,7 @@ _081A0268: .4byte gApprentices
 	thumb_func_end GetDefaultMove
 
 	thumb_func_start SaveApprenticeParty
-SaveApprenticeParty: @ 0x081A026C
+SaveApprenticeParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1472,7 +1472,7 @@ _081A034E:
 	strh r0, [r1, #0xa]
 	b _081A03AC
 	.align 2, 0
-_081A0380: .4byte 0x03005AF0
+_081A0380: .4byte gSaveBlock2Ptr
 _081A0384: .4byte gApprenticeData_085DC228
 _081A0388:
 	cmp r1, #2
@@ -1510,7 +1510,7 @@ _081A03B6:
 	thumb_func_end SaveApprenticeParty
 
 	thumb_func_start CreateMenuWithAnswers
-CreateMenuWithAnswers: @ 0x081A03C4
+CreateMenuWithAnswers:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1613,7 +1613,7 @@ _081A0448:
 	b _081A0556
 	.align 2, 0
 _081A0494: .4byte gSpeciesNames
-_081A0498: .4byte 0x03005AF0
+_081A0498: .4byte gSaveBlock2Ptr
 _081A049C: .4byte gApprenticeData_085DC228
 .LCreateMenuWithAnswers_Case2:
 	movs r0, #0x12
@@ -1648,7 +1648,7 @@ _081A04BC:
 	str r0, [sp, #0xc]
 	b _081A0556
 	.align 2, 0
-_081A04DC: .4byte 0x03005AF0
+_081A04DC: .4byte gSaveBlock2Ptr
 _081A04E0: .4byte sSaveAndFrontendWork21
 _081A04E4: .4byte gSpeciesNames
 .LCreateMenuWithAnswers_Case3:
@@ -1771,7 +1771,7 @@ _081A05C2:
 	thumb_func_end CreateMenuWithAnswers
 
 	thumb_func_start Task_ChooseAnswer
-Task_ChooseAnswer: @ 0x081A05D4
+Task_ChooseAnswer:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1787,7 +1787,7 @@ Task_ChooseAnswer: @ 0x081A05D4
 	bl Menu_ProcessInputNoWrap
 	b _081A05FC
 	.align 2, 0
-_081A05F4: .4byte 0x03005B68
+_081A05F4: .4byte sTaskWork1
 _081A05F8:
 	bl Menu_ProcessInput
 _081A05FC:
@@ -1832,7 +1832,7 @@ _081A0648: .4byte gSpecialVar_Result
 	thumb_func_end Task_ChooseAnswer
 
 	thumb_func_start CreateAndShowWindow
-CreateAndShowWindow: @ 0x081A064C
+CreateAndShowWindow:
 	push {r4, r5, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
@@ -1882,7 +1882,7 @@ CreateAndShowWindow: @ 0x081A064C
 	thumb_func_end CreateAndShowWindow
 
 	thumb_func_start RemoveAndHideWindow
-RemoveAndHideWindow: @ 0x081A06B0
+RemoveAndHideWindow:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1898,7 +1898,7 @@ RemoveAndHideWindow: @ 0x081A06B0
 	thumb_func_end RemoveAndHideWindow
 
 	thumb_func_start CreateChooseAnswerTask
-CreateChooseAnswerTask: @ 0x081A06CC
+CreateChooseAnswerTask:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1925,7 +1925,7 @@ CreateChooseAnswerTask: @ 0x081A06CC
 	b _081A070A
 	.align 2, 0
 _081A0700: .4byte Task_ChooseAnswer
-_081A0704: .4byte 0x03005B60
+_081A0704: .4byte gTasks
 _081A0708:
 	movs r0, #0
 _081A070A:
@@ -1940,11 +1940,11 @@ _081A070A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A0720: .4byte 0x03005B60
+_081A0720: .4byte gTasks
 	thumb_func_end CreateChooseAnswerTask
 
 	thumb_func_start CallApprenticeFunction
-CallApprenticeFunction: @ 0x081A0724
+CallApprenticeFunction:
 	push {lr}
 	ldr r1, _081A073C
 	ldr r0, _081A0740
@@ -1963,7 +1963,7 @@ _081A0740: .4byte gSpecialVar_0x8004
 	thumb_func_end CallApprenticeFunction
 
 	thumb_func_start Script_ResetPlayerApprentice
-Script_ResetPlayerApprentice: @ 0x081A0744
+Script_ResetPlayerApprentice:
 	push {r4, r5, r6, r7, lr}
 	bl SetApprenticeId
 	ldr r3, _081A0800
@@ -2059,11 +2059,11 @@ _081A07AA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A0800: .4byte 0x03005AF0
+_081A0800: .4byte gSaveBlock2Ptr
 	thumb_func_end Script_ResetPlayerApprentice
 
 	thumb_func_start Script_IsPlayersApprenticeActive
-Script_IsPlayersApprenticeActive: @ 0x081A0804
+Script_IsPlayersApprenticeActive:
 	push {lr}
 	bl IsPlayersApprenticeActive
 	lsls r0, r0, #0x18
@@ -2087,7 +2087,7 @@ _081A0828: .4byte gSpecialVar_Result
 	thumb_func_end Script_IsPlayersApprenticeActive
 
 	thumb_func_start Script_CreateApprenticeMenu
-Script_CreateApprenticeMenu: @ 0x081A082C
+Script_CreateApprenticeMenu:
 	push {lr}
 	ldr r0, _081A083C
 	ldrb r0, [r0]
@@ -2099,7 +2099,7 @@ _081A083C: .4byte gSpecialVar_0x8005
 	thumb_func_end Script_CreateApprenticeMenu
 
 	thumb_func_start ApprenticeScriptSetId
-ApprenticeScriptSetId: @ 0x081A0840
+ApprenticeScriptSetId:
 	push {lr}
 	bl SetApprenticeId
 	pop {r0}
@@ -2108,7 +2108,7 @@ ApprenticeScriptSetId: @ 0x081A0840
 	thumb_func_end ApprenticeScriptSetId
 
 	thumb_func_start ApprenticeScriptSetRandomQuestionData
-ApprenticeScriptSetRandomQuestionData: @ 0x081A084C
+ApprenticeScriptSetRandomQuestionData:
 	push {lr}
 	bl SetRandomQuestionData
 	pop {r0}
@@ -2117,7 +2117,7 @@ ApprenticeScriptSetRandomQuestionData: @ 0x081A084C
 	thumb_func_end ApprenticeScriptSetRandomQuestionData
 
 	thumb_func_start ApprenticeIncrementQuestionsAnswered
-ApprenticeIncrementQuestionsAnswered: @ 0x081A0858
+ApprenticeIncrementQuestionsAnswered:
 	ldr r0, _081A0878
 	ldr r2, [r0]
 	adds r2, #0xb1
@@ -2135,11 +2135,11 @@ ApprenticeIncrementQuestionsAnswered: @ 0x081A0858
 	strb r0, [r2]
 	bx lr
 	.align 2, 0
-_081A0878: .4byte 0x03005AF0
+_081A0878: .4byte gSaveBlock2Ptr
 	thumb_func_end ApprenticeIncrementQuestionsAnswered
 
 	thumb_func_start ApprenticeGetNumPartyMonsAssigned
-ApprenticeGetNumPartyMonsAssigned: @ 0x081A087C
+ApprenticeGetNumPartyMonsAssigned:
 	ldr r1, _081A0890
 	ldr r0, _081A0894
 	ldr r0, [r0]
@@ -2151,11 +2151,11 @@ ApprenticeGetNumPartyMonsAssigned: @ 0x081A087C
 	bx lr
 	.align 2, 0
 _081A0890: .4byte gSpecialVar_Result
-_081A0894: .4byte 0x03005AF0
+_081A0894: .4byte gSaveBlock2Ptr
 	thumb_func_end ApprenticeGetNumPartyMonsAssigned
 
 	thumb_func_start ApprenticeIsFinalQuestion
-ApprenticeIsFinalQuestion: @ 0x081A0898
+ApprenticeIsFinalQuestion:
 	push {lr}
 	ldr r3, _081A08B4
 	ldr r0, [r3]
@@ -2171,7 +2171,7 @@ ApprenticeIsFinalQuestion: @ 0x081A0898
 	strh r0, [r1]
 	b _081A08E4
 	.align 2, 0
-_081A08B4: .4byte 0x03005AF0
+_081A08B4: .4byte gSaveBlock2Ptr
 _081A08B8: .4byte gSpecialVar_Result
 _081A08BC:
 	ldr r2, _081A08DC
@@ -2202,7 +2202,7 @@ _081A08E4:
 	thumb_func_end ApprenticeIsFinalQuestion
 
 	thumb_func_start Script_SetPlayersApprenticeLvlMode
-Script_SetPlayersApprenticeLvlMode: @ 0x081A08E8
+Script_SetPlayersApprenticeLvlMode:
 	push {lr}
 	ldr r0, _081A08F8
 	ldrb r0, [r0]
@@ -2214,7 +2214,7 @@ _081A08F8: .4byte gSpecialVar_0x8005
 	thumb_func_end Script_SetPlayersApprenticeLvlMode
 
 	thumb_func_start Task_WaitForPrintingMessage
-Task_WaitForPrintingMessage: @ 0x081A08FC
+Task_WaitForPrintingMessage:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2244,7 +2244,7 @@ _081A0930:
 	thumb_func_end Task_WaitForPrintingMessage
 
 	thumb_func_start PrintMessage
-PrintMessage: @ 0x081A0938
+PrintMessage:
 	push {lr}
 	ldr r1, _081A0950
 	ldrh r0, [r1]
@@ -2260,7 +2260,7 @@ PrintMessage: @ 0x081A0938
 	.align 2, 0
 _081A0950: .4byte gSpecialVar_0x8006
 _081A0954: .4byte sApprenticeWhichMonTexts
-_081A0958: .4byte 0x03005AF0
+_081A0958: .4byte gSaveBlock2Ptr
 _081A095C:
 	cmp r0, #7
 	bne _081A0978
@@ -2274,7 +2274,7 @@ _081A095C:
 	b _081A0B2E
 	.align 2, 0
 _081A0970: .4byte sApprenticeWhichMonTexts
-_081A0974: .4byte 0x03005AF0
+_081A0974: .4byte gSaveBlock2Ptr
 _081A0978:
 	cmp r0, #8
 	bne _081A0994
@@ -2287,7 +2287,7 @@ _081A0978:
 	b _081A0B2E
 	.align 2, 0
 _081A098C: .4byte sApprenticeWhichMoveTexts
-_081A0990: .4byte 0x03005AF0
+_081A0990: .4byte gSaveBlock2Ptr
 _081A0994:
 	cmp r0, #9
 	bne _081A09B0
@@ -2301,7 +2301,7 @@ _081A0994:
 	b _081A0B2E
 	.align 2, 0
 _081A09A8: .4byte sApprenticeWhichMoveTexts
-_081A09AC: .4byte 0x03005AF0
+_081A09AC: .4byte gSaveBlock2Ptr
 _081A09B0:
 	cmp r0, #4
 	bne _081A09CC
@@ -2314,7 +2314,7 @@ _081A09B0:
 	b _081A0B2E
 	.align 2, 0
 _081A09C4: .4byte sApprenticeWhichMonFirstTexts
-_081A09C8: .4byte 0x03005AF0
+_081A09C8: .4byte gSaveBlock2Ptr
 _081A09CC:
 	cmp r0, #5
 	bne _081A09E8
@@ -2328,7 +2328,7 @@ _081A09CC:
 	b _081A0B2E
 	.align 2, 0
 _081A09E0: .4byte sApprenticeWhichMonFirstTexts
-_081A09E4: .4byte 0x03005AF0
+_081A09E4: .4byte gSaveBlock2Ptr
 _081A09E8:
 	cmp r0, #0xa
 	bne _081A0A08
@@ -2343,7 +2343,7 @@ _081A09E8:
 	b _081A0A9E
 	.align 2, 0
 _081A0A00: .4byte sApprenticeHeldItemTexts
-_081A0A04: .4byte 0x03005AF0
+_081A0A04: .4byte gSaveBlock2Ptr
 _081A0A08:
 	cmp r0, #0xb
 	bne _081A0A24
@@ -2356,7 +2356,7 @@ _081A0A08:
 	b _081A0B2E
 	.align 2, 0
 _081A0A1C: .4byte sApprenticePickWinSpeechTexts
-_081A0A20: .4byte 0x03005AF0
+_081A0A20: .4byte gSaveBlock2Ptr
 _081A0A24:
 	cmp r0, #0xc
 	bne _081A0A44
@@ -2372,7 +2372,7 @@ _081A0A24:
 	b _081A0A9E
 	.align 2, 0
 _081A0A3C: .4byte sApprenticeHeldItemTexts
-_081A0A40: .4byte 0x03005AF0
+_081A0A40: .4byte gSaveBlock2Ptr
 _081A0A44:
 	cmp r0, #0xd
 	bne _081A0A64
@@ -2388,7 +2388,7 @@ _081A0A44:
 	b _081A0A9E
 	.align 2, 0
 _081A0A5C: .4byte sApprenticeHeldItemTexts
-_081A0A60: .4byte 0x03005AF0
+_081A0A60: .4byte gSaveBlock2Ptr
 _081A0A64:
 	ldrh r0, [r1]
 	cmp r0, #0x10
@@ -2405,7 +2405,7 @@ _081A0A64:
 	b _081A0A9E
 	.align 2, 0
 _081A0A80: .4byte sApprenticeHeldItemTexts
-_081A0A84: .4byte 0x03005AF0
+_081A0A84: .4byte gSaveBlock2Ptr
 _081A0A88:
 	cmp r0, #0xe
 	bne _081A0AAC
@@ -2424,7 +2424,7 @@ _081A0A9E:
 	b _081A0B42
 	.align 2, 0
 _081A0AA4: .4byte sApprenticeHeldItemTexts
-_081A0AA8: .4byte 0x03005AF0
+_081A0AA8: .4byte gSaveBlock2Ptr
 _081A0AAC:
 	cmp r0, #0xf
 	bne _081A0AC8
@@ -2438,7 +2438,7 @@ _081A0AAC:
 	b _081A0B2E
 	.align 2, 0
 _081A0AC0: .4byte sApprenticePickWinSpeechTexts
-_081A0AC4: .4byte 0x03005AF0
+_081A0AC4: .4byte gSaveBlock2Ptr
 _081A0AC8:
 	cmp r0, #0
 	bne _081A0AE4
@@ -2451,7 +2451,7 @@ _081A0AC8:
 	b _081A0B2E
 	.align 2, 0
 _081A0ADC: .4byte sApprenticeFirstMeetingTexts
-_081A0AE0: .4byte 0x03005AF0
+_081A0AE0: .4byte gSaveBlock2Ptr
 _081A0AE4:
 	cmp r0, #1
 	bne _081A0B00
@@ -2465,7 +2465,7 @@ _081A0AE4:
 	b _081A0B2E
 	.align 2, 0
 _081A0AF8: .4byte sApprenticeFirstMeetingTexts
-_081A0AFC: .4byte 0x03005AF0
+_081A0AFC: .4byte gSaveBlock2Ptr
 _081A0B00:
 	cmp r0, #2
 	bne _081A0B1C
@@ -2479,7 +2479,7 @@ _081A0B00:
 	b _081A0B2E
 	.align 2, 0
 _081A0B14: .4byte sApprenticeFirstMeetingTexts
-_081A0B18: .4byte 0x03005AF0
+_081A0B18: .4byte gSaveBlock2Ptr
 _081A0B1C:
 	cmp r0, #3
 	bne _081A0B3C
@@ -2496,7 +2496,7 @@ _081A0B2E:
 	b _081A0B42
 	.align 2, 0
 _081A0B34: .4byte sApprenticeFirstMeetingTexts
-_081A0B38: .4byte 0x03005AF0
+_081A0B38: .4byte gSaveBlock2Ptr
 _081A0B3C:
 	bl EnableBothScriptContexts
 	b _081A0B56
@@ -2517,7 +2517,7 @@ _081A0B60: .4byte Task_WaitForPrintingMessage
 	thumb_func_end PrintMessage
 
 	thumb_func_start Script_PrintMessage
-Script_PrintMessage: @ 0x081A0B64
+Script_PrintMessage:
 	push {lr}
 	bl ScriptContext2_Enable
 	bl FreezeEventObjects
@@ -2533,7 +2533,7 @@ Script_PrintMessage: @ 0x081A0B64
 	thumb_func_end Script_PrintMessage
 
 	thumb_func_start ApprenticeGetQuestion
-ApprenticeGetQuestion: @ 0x081A0B88
+ApprenticeGetQuestion:
 	push {lr}
 	ldr r0, _081A0BA4
 	ldr r2, [r0]
@@ -2548,7 +2548,7 @@ ApprenticeGetQuestion: @ 0x081A0B88
 	movs r0, #2
 	b _081A0BFC
 	.align 2, 0
-_081A0BA4: .4byte 0x03005AF0
+_081A0BA4: .4byte gSaveBlock2Ptr
 _081A0BA8: .4byte gSpecialVar_Result
 _081A0BAC:
 	lsrs r0, r1, #0x1c
@@ -2603,7 +2603,7 @@ _081A0C04: .4byte gSpecialVar_Result
 	thumb_func_end ApprenticeGetQuestion
 
 	thumb_func_start SetApprenticePartyMon
-SetApprenticePartyMon: @ 0x081A0C08
+SetApprenticePartyMon:
 	push {r4, lr}
 	ldr r0, _081A0C3C
 	ldrh r0, [r0]
@@ -2634,11 +2634,11 @@ _081A0C36:
 	.align 2, 0
 _081A0C3C: .4byte gSpecialVar_0x8005
 _081A0C40: .4byte gSpecialVar_0x8006
-_081A0C44: .4byte 0x03005AF0
+_081A0C44: .4byte gSaveBlock2Ptr
 	thumb_func_end SetApprenticePartyMon
 
 	thumb_func_start SetApprenticeMonMove
-SetApprenticeMonMove: @ 0x081A0C48
+SetApprenticeMonMove:
 	push {lr}
 	ldr r0, _081A0C80
 	ldr r3, [r0]
@@ -2667,7 +2667,7 @@ SetApprenticeMonMove: @ 0x081A0C48
 	strb r0, [r2]
 	b _081A0C96
 	.align 2, 0
-_081A0C80: .4byte 0x03005AF0
+_081A0C80: .4byte gSaveBlock2Ptr
 _081A0C84: .4byte gSpecialVar_0x8005
 _081A0C88:
 	lsls r0, r2, #2
@@ -2684,7 +2684,7 @@ _081A0C96:
 	thumb_func_end SetApprenticeMonMove
 
 	thumb_func_start InitQuestionData
-InitQuestionData: @ 0x081A0C9C
+InitQuestionData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2775,7 +2775,7 @@ _081A0D06:
 	ldrh r0, [r1]
 	b _081A0EA6
 	.align 2, 0
-_081A0D4C: .4byte 0x03005AF0
+_081A0D4C: .4byte gSaveBlock2Ptr
 _081A0D50: .4byte sSaveAndFrontendWork21
 _081A0D54: .4byte gSpecialVar_0x8005
 _081A0D58: .4byte gApprentices
@@ -2882,7 +2882,7 @@ _081A0D98:
 	strh r0, [r2, #6]
 	b _081A0EA8
 	.align 2, 0
-_081A0E24: .4byte 0x03005AF0
+_081A0E24: .4byte gSaveBlock2Ptr
 _081A0E28: .4byte gApprentices
 _081A0E2C:
 	cmp r0, #4
@@ -2956,12 +2956,12 @@ _081A0EA8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A0EB4: .4byte 0x03005AF0
+_081A0EB4: .4byte gSaveBlock2Ptr
 _081A0EB8: .4byte gApprentices
 	thumb_func_end InitQuestionData
 
 	thumb_func_start FreeQuestionData
-FreeQuestionData: @ 0x081A0EBC
+FreeQuestionData:
 	push {r4, lr}
 	ldr r4, _081A0ED0
 	ldr r0, [r4]
@@ -2976,7 +2976,7 @@ _081A0ED0: .4byte sSaveAndFrontendWork21
 	thumb_func_end FreeQuestionData
 
 	thumb_func_start ApprenticeBufferString
-ApprenticeBufferString: @ 0x081A0ED4
+ApprenticeBufferString:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	ldr r0, _081A0EEC
@@ -3111,7 +3111,7 @@ _081A0FD4: .4byte gMoveNames
 	adds r1, r0, #0
 	b _081A107C
 	.align 2, 0
-_081A0FF8: .4byte 0x03005AF0
+_081A0FF8: .4byte gSaveBlock2Ptr
 .LApprenticeBufferString_Case6:
 	movs r3, #0
 	ldr r7, _081A1040
@@ -3149,7 +3149,7 @@ _081A1034:
 	bl StringCopy
 	b _081A10F2
 	.align 2, 0
-_081A1040: .4byte 0x03005AF0
+_081A1040: .4byte gSaveBlock2Ptr
 _081A1044: .4byte gApprentices
 .LApprenticeBufferString_Case8:
 	ldr r0, _081A105C
@@ -3163,7 +3163,7 @@ _081A1044: .4byte gApprentices
 	ldr r1, _081A1060
 	b _081A107C
 	.align 2, 0
-_081A105C: .4byte 0x03005AF0
+_081A105C: .4byte gSaveBlock2Ptr
 _081A1060: .4byte sScriptMenuText_Lv50
 _081A1064:
 	ldr r1, _081A1068
@@ -3183,7 +3183,7 @@ _081A107C:
 	bl StringCopy
 	b _081A10F2
 	.align 2, 0
-_081A1084: .4byte 0x03005AF0
+_081A1084: .4byte gSaveBlock2Ptr
 _081A1088: .4byte gStringVar4
 .LApprenticeBufferString_Case9:
 	ldr r0, _081A10C4
@@ -3214,7 +3214,7 @@ _081A1088: .4byte gStringVar4
 	ands r2, r0
 	b _081A10CA
 	.align 2, 0
-_081A10C4: .4byte 0x03005AF0
+_081A10C4: .4byte gSaveBlock2Ptr
 _081A10C8:
 	movs r2, #0
 _081A10CA:
@@ -3248,7 +3248,7 @@ _081A1100: .4byte gSpeciesNames
 	thumb_func_end ApprenticeBufferString
 
 	thumb_func_start SetLeadApprenticeMon
-SetLeadApprenticeMon: @ 0x081A1104
+SetLeadApprenticeMon:
 	ldr r0, _081A111C
 	ldr r2, [r0]
 	ldr r0, _081A1120
@@ -3262,12 +3262,12 @@ SetLeadApprenticeMon: @ 0x081A1104
 	strb r0, [r2]
 	bx lr
 	.align 2, 0
-_081A111C: .4byte 0x03005AF0
+_081A111C: .4byte gSaveBlock2Ptr
 _081A1120: .4byte gSpecialVar_0x8005
 	thumb_func_end SetLeadApprenticeMon
 
 	thumb_func_start Script_ApprenticeOpenBagMenu
-Script_ApprenticeOpenBagMenu: @ 0x081A1124
+Script_ApprenticeOpenBagMenu:
 	push {lr}
 	bl ApprenticeOpenBagMenu
 	pop {r0}
@@ -3276,7 +3276,7 @@ Script_ApprenticeOpenBagMenu: @ 0x081A1124
 	thumb_func_end Script_ApprenticeOpenBagMenu
 
 	thumb_func_start TrySetApprenticeHeldItem
-TrySetApprenticeHeldItem: @ 0x081A1130
+TrySetApprenticeHeldItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3389,7 +3389,7 @@ _081A11A2:
 	strh r1, [r0]
 	b _081A126E
 	.align 2, 0
-_081A1208: .4byte 0x03005AF0
+_081A1208: .4byte gSaveBlock2Ptr
 _081A120C: .4byte gSpecialVar_0x8005
 _081A1210: .4byte gSpecialVar_Result
 _081A1214:
@@ -3450,7 +3450,7 @@ _081A126E:
 	thumb_func_end TrySetApprenticeHeldItem
 
 	thumb_func_start ShiftSavedApprentices
-ShiftSavedApprentices: @ 0x081A127C
+ShiftSavedApprentices:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3486,7 +3486,7 @@ _081A129A:
 	bl memcpy
 	b _081A132E
 	.align 2, 0
-_081A12C0: .4byte 0x03005AF0
+_081A12C0: .4byte gSaveBlock2Ptr
 _081A12C4:
 	adds r5, r2, #0
 	cmp r5, #2
@@ -3550,11 +3550,11 @@ _081A132E:
 	bx r0
 	.align 2, 0
 _081A133C: .4byte 0x0000FFFF
-_081A1340: .4byte 0x03005AF0
+_081A1340: .4byte gSaveBlock2Ptr
 	thumb_func_end ShiftSavedApprentices
 
 	thumb_func_start SaveApprentice
-SaveApprentice: @ 0x081A1344
+SaveApprentice:
 	push {r4, r5, lr}
 	ldr r4, _081A1384
 	ldr r2, [r4]
@@ -3587,7 +3587,7 @@ SaveApprentice: @ 0x081A1344
 	ldr r0, [r4]
 	b _081A1398
 	.align 2, 0
-_081A1384: .4byte 0x03005AF0
+_081A1384: .4byte gSaveBlock2Ptr
 _081A1388:
 	adds r0, r2, #1
 	lsls r0, r0, #0x18
@@ -3657,13 +3657,13 @@ _081A13CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A140C: .4byte 0x03005AF0
+_081A140C: .4byte gSaveBlock2Ptr
 _081A1410: .4byte gGameLanguage
 _081A1414: .4byte 0x0000011B
 	thumb_func_end SaveApprentice
 
 	thumb_func_start SetSavedApprenticeTrainerGfxId
-SetSavedApprenticeTrainerGfxId: @ 0x081A1418
+SetSavedApprenticeTrainerGfxId:
 	push {lr}
 	ldr r2, _081A1460
 	ldr r0, _081A1464
@@ -3703,7 +3703,7 @@ _081A144E:
 	b _081A14A0
 	.align 2, 0
 _081A1460: .4byte gApprentices
-_081A1464: .4byte 0x03005AF0
+_081A1464: .4byte gSaveBlock2Ptr
 _081A1468: .4byte gTowerMaleFacilityClasses
 _081A146C: .4byte gTowerMaleTrainerGfxIds
 _081A1470: .4byte 0x4010
@@ -3741,7 +3741,7 @@ _081A14AC: .4byte 0x4010
 	thumb_func_end SetSavedApprenticeTrainerGfxId
 
 	thumb_func_start Script_SetPlayerApprenticeTrainerGfxId
-Script_SetPlayerApprenticeTrainerGfxId: @ 0x081A14B0
+Script_SetPlayerApprenticeTrainerGfxId:
 	push {lr}
 	ldr r2, _081A14F4
 	ldr r0, _081A14F8
@@ -3779,7 +3779,7 @@ _081A14E2:
 	b _081A1534
 	.align 2, 0
 _081A14F4: .4byte gApprentices
-_081A14F8: .4byte 0x03005AF0
+_081A14F8: .4byte gSaveBlock2Ptr
 _081A14FC: .4byte gTowerMaleFacilityClasses
 _081A1500: .4byte gTowerMaleTrainerGfxIds
 _081A1504: .4byte 0x4010
@@ -3817,7 +3817,7 @@ _081A1540: .4byte 0x4010
 	thumb_func_end Script_SetPlayerApprenticeTrainerGfxId
 
 	thumb_func_start ApprenticeGetShouldCheckGone
-ApprenticeGetShouldCheckGone: @ 0x081A1544
+ApprenticeGetShouldCheckGone:
 	ldr r1, _081A154C
 	movs r0, #1
 	strh r0, [r1]
@@ -3827,7 +3827,7 @@ _081A154C: .4byte gSpecialVar_0x8004
 	thumb_func_end ApprenticeGetShouldCheckGone
 
 	thumb_func_start ApprenticeGetShouldLeave
-ApprenticeGetShouldLeave: @ 0x081A1550
+ApprenticeGetShouldLeave:
 	ldr r1, _081A1558
 	movs r0, #1
 	strh r0, [r1]
@@ -3837,7 +3837,7 @@ _081A1558: .4byte gSpecialVar_0x8004
 	thumb_func_end ApprenticeGetShouldLeave
 
 	thumb_func_start Task_SwitchToFollowupFuncAfterButtonPress
-Task_SwitchToFollowupFuncAfterButtonPress: @ 0x081A155C
+Task_SwitchToFollowupFuncAfterButtonPress:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -3862,7 +3862,7 @@ _081A1580: .4byte gMain
 	thumb_func_end Task_SwitchToFollowupFuncAfterButtonPress
 
 	thumb_func_start Task_ExecuteFuncAfterButtonPress
-Task_ExecuteFuncAfterButtonPress: @ 0x081A1584
+Task_ExecuteFuncAfterButtonPress:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3899,11 +3899,11 @@ _081A15C0:
 	.align 2, 0
 _081A15C8: .4byte gMain
 _081A15CC: .4byte sSaveAndFrontendWork22
-_081A15D0: .4byte 0x03005B60
+_081A15D0: .4byte gTasks
 	thumb_func_end Task_ExecuteFuncAfterButtonPress
 
 	thumb_func_start ExecuteFuncAfterButtonPress
-ExecuteFuncAfterButtonPress: @ 0x081A15D4
+ExecuteFuncAfterButtonPress:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081A15FC
@@ -3924,11 +3924,11 @@ ExecuteFuncAfterButtonPress: @ 0x081A15D4
 	bx r0
 	.align 2, 0
 _081A15FC: .4byte Task_ExecuteFuncAfterButtonPress
-_081A1600: .4byte 0x03005B60
+_081A1600: .4byte gTasks
 	thumb_func_end ExecuteFuncAfterButtonPress
 
 	thumb_func_start ExecuteFollowupFuncAfterButtonPress
-ExecuteFollowupFuncAfterButtonPress: @ 0x081A1604
+ExecuteFollowupFuncAfterButtonPress:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _081A1624

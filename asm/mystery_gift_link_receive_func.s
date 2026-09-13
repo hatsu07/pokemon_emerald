@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mevent_receive_func
-mevent_receive_func: @ 0x0801D798
+mevent_receive_func:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0

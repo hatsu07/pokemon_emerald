@@ -37,7 +37,7 @@ _08008854:
 	thumb_func_end StringCopy10
 
 	thumb_func_start StringGetEnd10
-StringGetEnd10: @ 0x0800885C
+StringGetEnd10:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r4, #5
@@ -97,7 +97,7 @@ _080088B0:
 	thumb_func_end StringCopy7
 
 	thumb_func_start StringCopy
-StringCopy: @ 0x080088B8
+StringCopy:
 	push {lr}
 	adds r3, r0, #0
 	b _080088C4
@@ -119,7 +119,7 @@ _080088C4:
 	thumb_func_end StringCopy
 
 	thumb_func_start StringAppend
-StringAppend: @ 0x080088D8
+StringAppend:
 	push {lr}
 	adds r2, r0, #0
 	b _080088E0
@@ -136,7 +136,7 @@ _080088E0:
 	thumb_func_end StringAppend
 
 	thumb_func_start StringCopyN
-StringCopyN: @ 0x080088F0
+StringCopyN:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -185,7 +185,7 @@ _0800892C:
 	thumb_func_end StringAppendN
 
 	thumb_func_start StringLength
-StringLength: @ 0x0800893C
+StringLength:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0
@@ -207,7 +207,7 @@ _08008956:
 	thumb_func_end StringLength
 
 	thumb_func_start StringCompare
-StringCompare: @ 0x0800895C
+StringCompare:
 	push {lr}
 	adds r2, r0, #0
 	b _0800896E
@@ -263,7 +263,7 @@ _080089A6:
 	thumb_func_end StringCompareN
 
 	thumb_func_start IsStringLengthAtLeast
-IsStringLengthAtLeast: @ 0x080089AC
+IsStringLengthAtLeast:
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -293,7 +293,7 @@ _080089D2:
 	thumb_func_end IsStringLengthAtLeast
 
 	thumb_func_start ConvertIntToDecimalStringN
-ConvertIntToDecimalStringN: @ 0x080089D8
+ConvertIntToDecimalStringN:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -384,7 +384,7 @@ _08008A68:
 	thumb_func_end ConvertIntToDecimalStringN
 
 	thumb_func_start ConvertUIntToDecimalStringN
-ConvertUIntToDecimalStringN: @ 0x08008A78
+ConvertUIntToDecimalStringN:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -475,7 +475,7 @@ _08008B08:
 	thumb_func_end ConvertUIntToDecimalStringN
 
 	thumb_func_start ConvertIntToHexStringN
-ConvertIntToHexStringN: @ 0x08008B18
+ConvertIntToHexStringN:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -580,7 +580,7 @@ _08008BB8:
 	thumb_func_end ConvertIntToHexStringN
 
 	thumb_func_start StringExpandPlaceholders
-StringExpandPlaceholders: @ 0x08008BCC
+StringExpandPlaceholders:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -683,7 +683,7 @@ _08008C34: .4byte .LStringExpandPlaceholders_JumpTable2
 	thumb_func_end StringExpandPlaceholders
 
 	thumb_func_start StringBraille
-StringBraille: @ 0x08008CB8
+StringBraille:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -735,7 +735,7 @@ _08008D0A:
 	thumb_func_end StringBraille
 
 	thumb_func_start ExpandPlaceholder_UnknownStringVar
-ExpandPlaceholder_UnknownStringVar: @ 0x08008D18
+ExpandPlaceholder_UnknownStringVar:
 	ldr r0, _08008D1C
 	bx lr
 	.align 2, 0
@@ -743,16 +743,16 @@ _08008D1C: .4byte gPlaceholderUnknownStringVar
 	thumb_func_end ExpandPlaceholder_UnknownStringVar
 
 	thumb_func_start ExpandPlaceholder_PlayerName
-ExpandPlaceholder_PlayerName: @ 0x08008D20
+ExpandPlaceholder_PlayerName:
 	ldr r0, _08008D28
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
-_08008D28: .4byte 0x03005AF0
+_08008D28: .4byte gSaveBlock2Ptr
 	thumb_func_end ExpandPlaceholder_PlayerName
 
 	thumb_func_start ExpandPlaceholder_StringVar1
-ExpandPlaceholder_StringVar1: @ 0x08008D2C
+ExpandPlaceholder_StringVar1:
 	ldr r0, _08008D30
 	bx lr
 	.align 2, 0
@@ -760,7 +760,7 @@ _08008D30: .4byte gStringVar1
 	thumb_func_end ExpandPlaceholder_StringVar1
 
 	thumb_func_start ExpandPlaceholder_StringVar2
-ExpandPlaceholder_StringVar2: @ 0x08008D34
+ExpandPlaceholder_StringVar2:
 	ldr r0, _08008D38
 	bx lr
 	.align 2, 0
@@ -768,7 +768,7 @@ _08008D38: .4byte gStringVar2
 	thumb_func_end ExpandPlaceholder_StringVar2
 
 	thumb_func_start ExpandPlaceholder_StringVar3
-ExpandPlaceholder_StringVar3: @ 0x08008D3C
+ExpandPlaceholder_StringVar3:
 	ldr r0, _08008D40
 	bx lr
 	.align 2, 0
@@ -776,7 +776,7 @@ _08008D40: .4byte gStringVar3
 	thumb_func_end ExpandPlaceholder_StringVar3
 
 	thumb_func_start ExpandPlaceholder_KunChan
-ExpandPlaceholder_KunChan: @ 0x08008D44
+ExpandPlaceholder_KunChan:
 	push {lr}
 	ldr r0, _08008D54
 	ldr r0, [r0]
@@ -786,7 +786,7 @@ ExpandPlaceholder_KunChan: @ 0x08008D44
 	ldr r0, _08008D58
 	b _08008D5E
 	.align 2, 0
-_08008D54: .4byte 0x03005AF0
+_08008D54: .4byte gSaveBlock2Ptr
 _08008D58: .4byte gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28
 _08008D5C:
 	ldr r0, _08008D64
@@ -798,7 +798,7 @@ _08008D64: .4byte gText_ExpandedPlaceholder_Kun
 	thumb_func_end ExpandPlaceholder_KunChan
 
 	thumb_func_start ExpandPlaceholder_RivalName
-ExpandPlaceholder_RivalName: @ 0x08008D68
+ExpandPlaceholder_RivalName:
 	push {lr}
 	ldr r0, _08008D78
 	ldr r0, [r0]
@@ -808,7 +808,7 @@ ExpandPlaceholder_RivalName: @ 0x08008D68
 	ldr r0, _08008D7C
 	b _08008D82
 	.align 2, 0
-_08008D78: .4byte 0x03005AF0
+_08008D78: .4byte gSaveBlock2Ptr
 _08008D7C: .4byte gText_RivalNameBrendan
 _08008D80:
 	ldr r0, _08008D88
@@ -820,7 +820,7 @@ _08008D88: .4byte gText_RivalNameMay
 	thumb_func_end ExpandPlaceholder_RivalName
 
 	thumb_func_start ExpandPlaceholder_Version
-ExpandPlaceholder_Version: @ 0x08008D8C
+ExpandPlaceholder_Version:
 	ldr r0, _08008D90
 	bx lr
 	.align 2, 0
@@ -828,7 +828,7 @@ _08008D90: .4byte gEasyChatWord_Emerald_Copy_Rom_5C8C36
 	thumb_func_end ExpandPlaceholder_Version
 
 	thumb_func_start ExpandPlaceholder_Aqua
-ExpandPlaceholder_Aqua: @ 0x08008D94
+ExpandPlaceholder_Aqua:
 	ldr r0, _08008D98
 	bx lr
 	.align 2, 0
@@ -836,7 +836,7 @@ _08008D98: .4byte gText_ExpandedPlaceholder_Aqua
 	thumb_func_end ExpandPlaceholder_Aqua
 
 	thumb_func_start ExpandPlaceholder_Magma
-ExpandPlaceholder_Magma: @ 0x08008D9C
+ExpandPlaceholder_Magma:
 	ldr r0, _08008DA0
 	bx lr
 	.align 2, 0
@@ -844,7 +844,7 @@ _08008DA0: .4byte gText_ExpandedPlaceholder_Magma
 	thumb_func_end ExpandPlaceholder_Magma
 
 	thumb_func_start ExpandPlaceholder_Archie
-ExpandPlaceholder_Archie: @ 0x08008DA4
+ExpandPlaceholder_Archie:
 	ldr r0, _08008DA8
 	bx lr
 	.align 2, 0
@@ -852,7 +852,7 @@ _08008DA8: .4byte gText_ExpandedPlaceholder_Archie
 	thumb_func_end ExpandPlaceholder_Archie
 
 	thumb_func_start ExpandPlaceholder_Maxie
-ExpandPlaceholder_Maxie: @ 0x08008DAC
+ExpandPlaceholder_Maxie:
 	ldr r0, _08008DB0
 	bx lr
 	.align 2, 0
@@ -860,7 +860,7 @@ _08008DB0: .4byte gText_ExpandedPlaceholder_Maxie
 	thumb_func_end ExpandPlaceholder_Maxie
 
 	thumb_func_start ExpandPlaceholder_Kyogre
-ExpandPlaceholder_Kyogre: @ 0x08008DB4
+ExpandPlaceholder_Kyogre:
 	ldr r0, _08008DB8
 	bx lr
 	.align 2, 0
@@ -868,7 +868,7 @@ _08008DB8: .4byte gText_ExpandedPlaceholder_Kyogre
 	thumb_func_end ExpandPlaceholder_Kyogre
 
 	thumb_func_start ExpandPlaceholder_Groudon
-ExpandPlaceholder_Groudon: @ 0x08008DBC
+ExpandPlaceholder_Groudon:
 	ldr r0, _08008DC0
 	bx lr
 	.align 2, 0
@@ -876,7 +876,7 @@ _08008DC0: .4byte gText_ExpandedPlaceholder_Groudon
 	thumb_func_end ExpandPlaceholder_Groudon
 
 	thumb_func_start GetExpandedPlaceholder
-GetExpandedPlaceholder: @ 0x08008DC4
+GetExpandedPlaceholder:
 	push {lr}
 	cmp r0, #0xd
 	bhi _08008DDC
@@ -898,7 +898,7 @@ _08008DE4: .4byte gText_ExpandedPlaceholder_Empty
 	thumb_func_end GetExpandedPlaceholder
 
 	thumb_func_start StringFill
-StringFill: @ 0x08008DE8
+StringFill:
 	push {lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x18
@@ -926,7 +926,7 @@ _08008E08:
 	thumb_func_end StringFill
 
 	thumb_func_start StringCopyPadded
-StringCopyPadded: @ 0x08008E14
+StringCopyPadded:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -976,7 +976,7 @@ _08008E64: .4byte 0x0000FFFF
 	thumb_func_end StringCopyPadded
 
 	thumb_func_start StringFillWithTerminator
-StringFillWithTerminator: @ 0x08008E68
+StringFillWithTerminator:
 	push {lr}
 	lsls r2, r1, #0x10
 	lsrs r2, r2, #0x10
@@ -987,7 +987,7 @@ StringFillWithTerminator: @ 0x08008E68
 	thumb_func_end StringFillWithTerminator
 
 	thumb_func_start StringCopyN_Multibyte
-StringCopyN_Multibyte: @ 0x08008E78
+StringCopyN_Multibyte:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -1027,7 +1027,7 @@ _08008EAA:
 	thumb_func_end StringCopyN_Multibyte
 
 	thumb_func_start StringLength_Multibyte
-StringLength_Multibyte: @ 0x08008EB8
+StringLength_Multibyte:
 	push {lr}
 	adds r2, r0, #0
 	movs r3, #0
@@ -1050,7 +1050,7 @@ _08008ECA:
 	thumb_func_end StringLength_Multibyte
 
 	thumb_func_start WriteColorChangeControlCode
-WriteColorChangeControlCode: @ 0x08008ED8
+WriteColorChangeControlCode:
 	push {lr}
 	adds r3, r0, #0
 	lsls r2, r2, #0x18
@@ -1089,7 +1089,7 @@ _08008F04:
 	thumb_func_end WriteColorChangeControlCode
 
 	thumb_func_start IsStringJapanese
-IsStringJapanese: @ 0x08008F14
+IsStringJapanese:
 	push {lr}
 	adds r2, r0, #0
 	b _08008F2A
@@ -1115,7 +1115,7 @@ _08008F34:
 	thumb_func_end IsStringJapanese
 
 	thumb_func_start IsStringJapaneseN
-IsStringJapaneseN: @ 0x08008F38
+IsStringJapaneseN:
 	push {r4, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0

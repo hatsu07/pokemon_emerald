@@ -4,19 +4,19 @@
 .syntax unified
 
 	thumb_func_start ScrCmd_nop
-ScrCmd_nop: @ 0x08098C54
+ScrCmd_nop:
 	movs r0, #0
 	bx lr
 	thumb_func_end ScrCmd_nop
 
 	thumb_func_start ScrCmd_nop1
-ScrCmd_nop1: @ 0x08098C58
+ScrCmd_nop1:
 	movs r0, #0
 	bx lr
 	thumb_func_end ScrCmd_nop1
 
 	thumb_func_start ScrCmd_end
-ScrCmd_end: @ 0x08098C5C
+ScrCmd_end:
 	push {lr}
 	bl StopScript
 	movs r0, #0
@@ -25,7 +25,7 @@ ScrCmd_end: @ 0x08098C5C
 	thumb_func_end ScrCmd_end
 
 	thumb_func_start ScrCmd_gotonative
-ScrCmd_gotonative: @ 0x08098C68
+ScrCmd_gotonative:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -39,7 +39,7 @@ ScrCmd_gotonative: @ 0x08098C68
 	thumb_func_end ScrCmd_gotonative
 
 	thumb_func_start ScrCmd_special
-ScrCmd_special: @ 0x08098C80
+ScrCmd_special:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -51,7 +51,7 @@ ScrCmd_special: @ 0x08098C80
 	thumb_func_end ScrCmd_special
 
 	thumb_func_start ScrCmd_showelevmenu
-ScrCmd_showelevmenu: @ 0x08098C94
+ScrCmd_showelevmenu:
 	movs r0, #0
 	pop {r1}
 	bx r1
@@ -60,7 +60,7 @@ _08098C9C: .4byte gSpecials
 	thumb_func_end ScrCmd_showelevmenu
 
 	thumb_func_start ScrCmd_specialvar
-ScrCmd_specialvar: @ 0x08098CA0
+ScrCmd_specialvar:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -80,7 +80,7 @@ ScrCmd_specialvar: @ 0x08098CA0
 	thumb_func_end ScrCmd_specialvar
 
 	thumb_func_start ScrCmd_cmdDA
-ScrCmd_cmdDA: @ 0x08098CC8
+ScrCmd_cmdDA:
 	movs r0, #0
 	pop {r4, r5, r6}
 	pop {r1}
@@ -90,7 +90,7 @@ _08098CD0: .4byte gSpecials
 	thumb_func_end ScrCmd_cmdDA
 
 	thumb_func_start ScrCmd_callnative
-ScrCmd_callnative: @ 0x08098CD4
+ScrCmd_callnative:
 	push {lr}
 	bl ScriptReadWord
 	bl _call_via_r0
@@ -100,7 +100,7 @@ ScrCmd_callnative: @ 0x08098CD4
 	thumb_func_end ScrCmd_callnative
 
 	thumb_func_start ScrCmd_waitstate
-ScrCmd_waitstate: @ 0x08098CE4
+ScrCmd_waitstate:
 	push {lr}
 	bl ScriptContext1_Stop
 	movs r0, #1
@@ -109,7 +109,7 @@ ScrCmd_waitstate: @ 0x08098CE4
 	thumb_func_end ScrCmd_waitstate
 
 	thumb_func_start ScrCmd_goto
-ScrCmd_goto: @ 0x08098CF0
+ScrCmd_goto:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -123,7 +123,7 @@ ScrCmd_goto: @ 0x08098CF0
 	thumb_func_end ScrCmd_goto
 
 	thumb_func_start ScrCmd_return
-ScrCmd_return: @ 0x08098D08
+ScrCmd_return:
 	push {lr}
 	bl ScriptReturn
 	movs r0, #0
@@ -132,7 +132,7 @@ ScrCmd_return: @ 0x08098D08
 	thumb_func_end ScrCmd_return
 
 	thumb_func_start ScrCmd_call
-ScrCmd_call: @ 0x08098D14
+ScrCmd_call:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -146,7 +146,7 @@ ScrCmd_call: @ 0x08098D14
 	thumb_func_end ScrCmd_call
 
 	thumb_func_start ScrCmd_goto_if
-ScrCmd_goto_if: @ 0x08098D2C
+ScrCmd_goto_if:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #8]
@@ -178,7 +178,7 @@ _08098D64: .4byte gScrcmdData_084E8904
 	thumb_func_end ScrCmd_goto_if
 
 	thumb_func_start ScrCmd_call_if
-ScrCmd_call_if: @ 0x08098D68
+ScrCmd_call_if:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #8]
@@ -210,7 +210,7 @@ _08098DA0: .4byte gScrcmdData_084E8904
 	thumb_func_end ScrCmd_call_if
 
 	thumb_func_start ScrCmd_setvaddress
-ScrCmd_setvaddress: @ 0x08098DA4
+ScrCmd_setvaddress:
 	push {r4, lr}
 	ldr r4, [r0, #8]
 	subs r4, #1
@@ -227,7 +227,7 @@ _08098DBC: .4byte sAddressOffset
 	thumb_func_end ScrCmd_setvaddress
 
 	thumb_func_start ScrCmd_vgoto
-ScrCmd_vgoto: @ 0x08098DC0
+ScrCmd_vgoto:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -246,7 +246,7 @@ _08098DE0: .4byte sAddressOffset
 	thumb_func_end ScrCmd_vgoto
 
 	thumb_func_start ScrCmd_vcall
-ScrCmd_vcall: @ 0x08098DE4
+ScrCmd_vcall:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -265,7 +265,7 @@ _08098E04: .4byte sAddressOffset
 	thumb_func_end ScrCmd_vcall
 
 	thumb_func_start ScrCmd_vgoto_if
-ScrCmd_vgoto_if: @ 0x08098E08
+ScrCmd_vgoto_if:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #8]
@@ -300,7 +300,7 @@ _08098E48: .4byte gScrcmdData_084E8904
 	thumb_func_end ScrCmd_vgoto_if
 
 	thumb_func_start ScrCmd_vcall_if
-ScrCmd_vcall_if: @ 0x08098E4C
+ScrCmd_vcall_if:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #8]
@@ -335,7 +335,7 @@ _08098E8C: .4byte gScrcmdData_084E8904
 	thumb_func_end ScrCmd_vcall_if
 
 	thumb_func_start ScrCmd_gotostd
-ScrCmd_gotostd: @ 0x08098E90
+ScrCmd_gotostd:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #8]
@@ -361,7 +361,7 @@ _08098EBC: .4byte PetalburgCity_MapScripts
 	thumb_func_end ScrCmd_gotostd
 
 	thumb_func_start ScrCmd_callstd
-ScrCmd_callstd: @ 0x08098EC0
+ScrCmd_callstd:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #8]
@@ -387,7 +387,7 @@ _08098EEC: .4byte PetalburgCity_MapScripts
 	thumb_func_end ScrCmd_callstd
 
 	thumb_func_start ScrCmd_gotostd_if
-ScrCmd_gotostd_if: @ 0x08098EF0
+ScrCmd_gotostd_if:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r0, [r3, #8]
@@ -427,7 +427,7 @@ _08098F38: .4byte PetalburgCity_MapScripts
 	thumb_func_end ScrCmd_gotostd_if
 
 	thumb_func_start ScrCmd_callstd_if
-ScrCmd_callstd_if: @ 0x08098F3C
+ScrCmd_callstd_if:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r0, [r3, #8]
@@ -467,7 +467,7 @@ _08098F84: .4byte PetalburgCity_MapScripts
 	thumb_func_end ScrCmd_callstd_if
 
 	thumb_func_start ScrCmd_returnram
-ScrCmd_returnram: @ 0x08098F88
+ScrCmd_returnram:
 	push {lr}
 	ldr r1, _08098F98
 	ldr r1, [r1]
@@ -480,7 +480,7 @@ _08098F98: .4byte gRamScriptRetAddr
 	thumb_func_end ScrCmd_returnram
 
 	thumb_func_start ScrCmd_killscript
-ScrCmd_killscript: @ 0x08098F9C
+ScrCmd_killscript:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ClearRamScript
@@ -494,7 +494,7 @@ ScrCmd_killscript: @ 0x08098F9C
 	thumb_func_end ScrCmd_killscript
 
 	thumb_func_start ScrCmd_setmysteryeventstatus
-ScrCmd_setmysteryeventstatus: @ 0x08098FB4
+ScrCmd_setmysteryeventstatus:
 	push {lr}
 	ldr r1, [r0, #8]
 	ldrb r2, [r1]
@@ -509,7 +509,7 @@ ScrCmd_setmysteryeventstatus: @ 0x08098FB4
 	thumb_func_end ScrCmd_setmysteryeventstatus
 
 	thumb_func_start ScrCmd_loadword
-ScrCmd_loadword: @ 0x08098FCC
+ScrCmd_loadword:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -530,7 +530,7 @@ ScrCmd_loadword: @ 0x08098FCC
 	thumb_func_end ScrCmd_loadword
 
 	thumb_func_start ScrCmd_loadbytefromaddr
-ScrCmd_loadbytefromaddr: @ 0x08098FF0
+ScrCmd_loadbytefromaddr:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -566,7 +566,7 @@ ScrCmd_writebytetoaddr:
 	thumb_func_end ScrCmd_writebytetoaddr
 
 	thumb_func_start ScrCmd_loadbyte
-ScrCmd_loadbyte: @ 0x0809902C
+ScrCmd_loadbyte:
 	ldr r1, [r0, #8]
 	ldrb r3, [r1]
 	adds r1, #1
@@ -605,7 +605,7 @@ ScrCmd_setptrbyte:
 	thumb_func_end ScrCmd_setptrbyte
 
 	thumb_func_start ScrCmd_copylocal
-ScrCmd_copylocal: @ 0x0809906C
+ScrCmd_copylocal:
 	ldr r1, [r0, #8]
 	ldrb r3, [r1]
 	adds r1, #1
@@ -625,7 +625,7 @@ ScrCmd_copylocal: @ 0x0809906C
 	thumb_func_end ScrCmd_copylocal
 
 	thumb_func_start ScrCmd_copybyte
-ScrCmd_copybyte: @ 0x0809908C
+ScrCmd_copybyte:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -641,7 +641,7 @@ ScrCmd_copybyte: @ 0x0809908C
 	thumb_func_end ScrCmd_copybyte
 
 	thumb_func_start ScrCmd_setvar
-ScrCmd_setvar: @ 0x080990A8
+ScrCmd_setvar:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -660,7 +660,7 @@ ScrCmd_setvar: @ 0x080990A8
 	thumb_func_end ScrCmd_setvar
 
 	thumb_func_start ScrCmd_copyvar
-ScrCmd_copyvar: @ 0x080990CC
+ScrCmd_copyvar:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -682,7 +682,7 @@ ScrCmd_copyvar: @ 0x080990CC
 	thumb_func_end ScrCmd_copyvar
 
 	thumb_func_start ScrCmd_setorcopyvar
-ScrCmd_setorcopyvar: @ 0x080990F8
+ScrCmd_setorcopyvar:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -777,7 +777,7 @@ ScrCmd_compare_local_to_value:
 	thumb_func_end ScrCmd_compare_local_to_value
 
 	thumb_func_start ScrCmd_compare_local_to_addr
-ScrCmd_compare_local_to_addr: @ 0x0809919C
+ScrCmd_compare_local_to_addr:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r2, [r4, #8]
@@ -801,7 +801,7 @@ ScrCmd_compare_local_to_addr: @ 0x0809919C
 	thumb_func_end ScrCmd_compare_local_to_addr
 
 	thumb_func_start ScrCmd_compare_addr_to_local
-ScrCmd_compare_addr_to_local: @ 0x080991C8
+ScrCmd_compare_addr_to_local:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -825,7 +825,7 @@ ScrCmd_compare_addr_to_local: @ 0x080991C8
 	thumb_func_end ScrCmd_compare_addr_to_local
 
 	thumb_func_start ScrCmd_compare_addr_to_value
-ScrCmd_compare_addr_to_value: @ 0x080991F4
+ScrCmd_compare_addr_to_value:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -911,7 +911,7 @@ ScrCmd_compare_var_to_var:
 	thumb_func_end ScrCmd_compare_var_to_var
 
 	thumb_func_start ScrCmd_addvar
-ScrCmd_addvar: @ 0x0809929C
+ScrCmd_addvar:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -932,7 +932,7 @@ ScrCmd_addvar: @ 0x0809929C
 	thumb_func_end ScrCmd_addvar
 
 	thumb_func_start ScrCmd_subvar
-ScrCmd_subvar: @ 0x080992C4
+ScrCmd_subvar:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -956,7 +956,7 @@ ScrCmd_subvar: @ 0x080992C4
 	thumb_func_end ScrCmd_subvar
 
 	thumb_func_start ScrCmd_random
-ScrCmd_random: @ 0x080992F4
+ScrCmd_random:
 	push {r4, r5, lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -1014,7 +1014,7 @@ _08099368: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_giveitem
 
 	thumb_func_start ScrCmd_takeitem
-ScrCmd_takeitem: @ 0x0809936C
+ScrCmd_takeitem:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -1047,7 +1047,7 @@ _080993AC: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_takeitem
 
 	thumb_func_start ScrCmd_checkitemspace
-ScrCmd_checkitemspace: @ 0x080993B0
+ScrCmd_checkitemspace:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -1080,7 +1080,7 @@ _080993F0: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_checkitemspace
 
 	thumb_func_start ScrCmd_checkitem
-ScrCmd_checkitem: @ 0x080993F4
+ScrCmd_checkitem:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -1168,7 +1168,7 @@ _080994A4: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_givepcitem
 
 	thumb_func_start ScrCmd_checkpcitem
-ScrCmd_checkpcitem: @ 0x080994A8
+ScrCmd_checkpcitem:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -1201,7 +1201,7 @@ _080994E8: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_checkpcitem
 
 	thumb_func_start ScrCmd_givedecoration
-ScrCmd_givedecoration: @ 0x080994EC
+ScrCmd_givedecoration:
 	push {r4, lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -1289,7 +1289,7 @@ _08099598: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_checkdecor
 
 	thumb_func_start ScrCmd_setflag
-ScrCmd_setflag: @ 0x0809959C
+ScrCmd_setflag:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -1301,7 +1301,7 @@ ScrCmd_setflag: @ 0x0809959C
 	thumb_func_end ScrCmd_setflag
 
 	thumb_func_start ScrCmd_clearflag
-ScrCmd_clearflag: @ 0x080995B0
+ScrCmd_clearflag:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -1313,7 +1313,7 @@ ScrCmd_clearflag: @ 0x080995B0
 	thumb_func_end ScrCmd_clearflag
 
 	thumb_func_start ScrCmd_checkflag
-ScrCmd_checkflag: @ 0x080995C4
+ScrCmd_checkflag:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -1329,7 +1329,7 @@ ScrCmd_checkflag: @ 0x080995C4
 	thumb_func_end ScrCmd_checkflag
 
 	thumb_func_start ScrCmd_incrementgamestat
-ScrCmd_incrementgamestat: @ 0x080995E0
+ScrCmd_incrementgamestat:
 	push {lr}
 	ldr r1, [r0, #8]
 	ldrb r2, [r1]
@@ -1344,7 +1344,7 @@ ScrCmd_incrementgamestat: @ 0x080995E0
 	thumb_func_end ScrCmd_incrementgamestat
 
 	thumb_func_start ScrCmd_animateflash
-ScrCmd_animateflash: @ 0x080995F8
+ScrCmd_animateflash:
 	push {lr}
 	ldr r1, [r0, #8]
 	ldrb r2, [r1]
@@ -1442,7 +1442,7 @@ _080996A4: .4byte IsPaletteNotActive
 	thumb_func_end ScrCmd_fadescreenspeed
 
 	thumb_func_start ScrCmd_fadescreenswapbuffers
-ScrCmd_fadescreenswapbuffers: @ 0x080996A8
+ScrCmd_fadescreenswapbuffers:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #8]
@@ -1496,7 +1496,7 @@ _08099718: .4byte IsPaletteNotActive
 	thumb_func_end ScrCmd_fadescreenswapbuffers
 
 	thumb_func_start RunPauseTimer
-RunPauseTimer: @ 0x0809971C
+RunPauseTimer:
 	push {lr}
 	ldr r1, _08099730
 	ldrh r0, [r1]
@@ -1518,7 +1518,7 @@ _08099736:
 	thumb_func_end RunPauseTimer
 
 	thumb_func_start ScrCmd_delay
-ScrCmd_delay: @ 0x0809973C
+ScrCmd_delay:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -1573,7 +1573,7 @@ ScrCmd_dotimebasedevents:
 	thumb_func_end ScrCmd_dotimebasedevents
 
 	thumb_func_start ScrCmd_gettime
-ScrCmd_gettime: @ 0x080997A4
+ScrCmd_gettime:
 	push {lr}
 	bl RtcCalcLocalTime
 	ldr r2, _080997CC
@@ -1594,13 +1594,13 @@ ScrCmd_gettime: @ 0x080997A4
 	bx r1
 	.align 2, 0
 _080997CC: .4byte gSpecialVar_0x8000
-_080997D0: .4byte 0x03005A50
+_080997D0: .4byte gLocalTime
 _080997D4: .4byte gSpecialVar_0x8001
 _080997D8: .4byte gSpecialVar_0x8002
 	thumb_func_end ScrCmd_gettime
 
 	thumb_func_start ScrCmd_setweather
-ScrCmd_setweather: @ 0x080997DC
+ScrCmd_setweather:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -1615,7 +1615,7 @@ ScrCmd_setweather: @ 0x080997DC
 	thumb_func_end ScrCmd_setweather
 
 	thumb_func_start ScrCmd_doweather
-ScrCmd_doweather: @ 0x080997F8
+ScrCmd_doweather:
 	push {lr}
 	bl SetSav1WeatherFromCurrMapHeader
 	movs r0, #0
@@ -1728,7 +1728,7 @@ ScrCmd_warp:
 	thumb_func_end ScrCmd_warp
 
 	thumb_func_start ScrCmd_warpsilent
-ScrCmd_warpsilent: @ 0x080998CC
+ScrCmd_warpsilent:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -1858,7 +1858,7 @@ ScrCmd_warpdoor:
 	thumb_func_end ScrCmd_warpdoor
 
 	thumb_func_start ScrCmd_warphole
-ScrCmd_warphole: @ 0x080999DC
+ScrCmd_warphole:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r1, [r0, #8]
@@ -1917,7 +1917,7 @@ _08099A3E:
 	thumb_func_end ScrCmd_warphole
 
 	thumb_func_start ScrCmd_warpteleport
-ScrCmd_warpteleport: @ 0x08099A50
+ScrCmd_warpteleport:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -1982,7 +1982,7 @@ ScrCmd_warpteleport: @ 0x08099A50
 	thumb_func_end ScrCmd_warpteleport
 
 	thumb_func_start ScrCmd_warpD7
-ScrCmd_warpD7: @ 0x08099AD8
+ScrCmd_warpD7:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -2047,7 +2047,7 @@ ScrCmd_warpD7: @ 0x08099AD8
 	thumb_func_end ScrCmd_warpD7
 
 	thumb_func_start ScrCmd_setwarp
-ScrCmd_setwarp: @ 0x08099B60
+ScrCmd_setwarp:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -2110,7 +2110,7 @@ ScrCmd_setwarp: @ 0x08099B60
 	thumb_func_end ScrCmd_setwarp
 
 	thumb_func_start ScrCmd_setdynamicwarp
-ScrCmd_setdynamicwarp: @ 0x08099BE0
+ScrCmd_setdynamicwarp:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -2175,7 +2175,7 @@ ScrCmd_setdynamicwarp: @ 0x08099BE0
 	thumb_func_end ScrCmd_setdynamicwarp
 
 	thumb_func_start ScrCmd_setdivewarp
-ScrCmd_setdivewarp: @ 0x08099C64
+ScrCmd_setdivewarp:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -2238,7 +2238,7 @@ ScrCmd_setdivewarp: @ 0x08099C64
 	thumb_func_end ScrCmd_setdivewarp
 
 	thumb_func_start ScrCmd_setholewarp
-ScrCmd_setholewarp: @ 0x08099CE4
+ScrCmd_setholewarp:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -2301,7 +2301,7 @@ ScrCmd_setholewarp: @ 0x08099CE4
 	thumb_func_end ScrCmd_setholewarp
 
 	thumb_func_start ScrCmd_setescapewarp
-ScrCmd_setescapewarp: @ 0x08099D64
+ScrCmd_setescapewarp:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -2364,7 +2364,7 @@ ScrCmd_setescapewarp: @ 0x08099D64
 	thumb_func_end ScrCmd_setescapewarp
 
 	thumb_func_start ScrCmd_getplayerxy
-ScrCmd_getplayerxy: @ 0x08099DE4
+ScrCmd_getplayerxy:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -2389,11 +2389,11 @@ ScrCmd_getplayerxy: @ 0x08099DE4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099E1C: .4byte 0x03005AEC
+_08099E1C: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_getplayerxy
 
 	thumb_func_start ScrCmd_getpartysize
-ScrCmd_getpartysize: @ 0x08099E20
+ScrCmd_getpartysize:
 	push {r4, lr}
 	ldr r4, _08099E38
 	bl CalculatePlayerPartyCount
@@ -2409,7 +2409,7 @@ _08099E38: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_getpartysize
 
 	thumb_func_start ScrCmd_playse
-ScrCmd_playse: @ 0x08099E3C
+ScrCmd_playse:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -2421,7 +2421,7 @@ ScrCmd_playse: @ 0x08099E3C
 	thumb_func_end ScrCmd_playse
 
 	thumb_func_start WaitForSoundEffectFinish
-WaitForSoundEffectFinish: @ 0x08099E50
+WaitForSoundEffectFinish:
 	push {lr}
 	bl IsSEPlaying
 	lsls r0, r0, #0x18
@@ -2438,7 +2438,7 @@ _08099E62:
 	thumb_func_end WaitForSoundEffectFinish
 
 	thumb_func_start ScrCmd_waitse
-ScrCmd_waitse: @ 0x08099E68
+ScrCmd_waitse:
 	push {lr}
 	ldr r1, _08099E78
 	bl SetupNativeScript
@@ -2450,7 +2450,7 @@ _08099E78: .4byte WaitForSoundEffectFinish
 	thumb_func_end ScrCmd_waitse
 
 	thumb_func_start ScrCmd_playfanfare
-ScrCmd_playfanfare: @ 0x08099E7C
+ScrCmd_playfanfare:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -2462,7 +2462,7 @@ ScrCmd_playfanfare: @ 0x08099E7C
 	thumb_func_end ScrCmd_playfanfare
 
 	thumb_func_start WaitForFanfareFinish
-WaitForFanfareFinish: @ 0x08099E90
+WaitForFanfareFinish:
 	push {lr}
 	bl IsFanfareTaskInactive
 	lsls r0, r0, #0x18
@@ -2473,7 +2473,7 @@ WaitForFanfareFinish: @ 0x08099E90
 	thumb_func_end WaitForFanfareFinish
 
 	thumb_func_start ScrCmd_waitfanfare
-ScrCmd_waitfanfare: @ 0x08099EA0
+ScrCmd_waitfanfare:
 	push {lr}
 	ldr r1, _08099EB0
 	bl SetupNativeScript
@@ -2485,7 +2485,7 @@ _08099EB0: .4byte WaitForFanfareFinish
 	thumb_func_end ScrCmd_waitfanfare
 
 	thumb_func_start ScrCmd_playbgm
-ScrCmd_playbgm: @ 0x08099EB4
+ScrCmd_playbgm:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -2511,7 +2511,7 @@ _08099ED4:
 	thumb_func_end ScrCmd_playbgm
 
 	thumb_func_start ScrCmd_savebgm
-ScrCmd_savebgm: @ 0x08099EE4
+ScrCmd_savebgm:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -2523,7 +2523,7 @@ ScrCmd_savebgm: @ 0x08099EE4
 	thumb_func_end ScrCmd_savebgm
 
 	thumb_func_start ScrCmd_fadedefaultbgm
-ScrCmd_fadedefaultbgm: @ 0x08099EF8
+ScrCmd_fadedefaultbgm:
 	push {lr}
 	bl Overworld_ChangeMusicToDefault
 	movs r0, #0
@@ -2532,7 +2532,7 @@ ScrCmd_fadedefaultbgm: @ 0x08099EF8
 	thumb_func_end ScrCmd_fadedefaultbgm
 
 	thumb_func_start ScrCmd_fadenewbgm
-ScrCmd_fadenewbgm: @ 0x08099F04
+ScrCmd_fadenewbgm:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -2544,7 +2544,7 @@ ScrCmd_fadenewbgm: @ 0x08099F04
 	thumb_func_end ScrCmd_fadenewbgm
 
 	thumb_func_start ScrCmd_fadeoutbgm
-ScrCmd_fadeoutbgm: @ 0x08099F18
+ScrCmd_fadeoutbgm:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -2573,7 +2573,7 @@ _08099F48: .4byte IsBGMPausedOrStopped
 	thumb_func_end ScrCmd_fadeoutbgm
 
 	thumb_func_start ScrCmd_fadeinbgm
-ScrCmd_fadeinbgm: @ 0x08099F4C
+ScrCmd_fadeinbgm:
 	push {lr}
 	ldr r1, [r0, #8]
 	ldrb r2, [r1]
@@ -2595,7 +2595,7 @@ _08099F6A:
 	thumb_func_end ScrCmd_fadeinbgm
 
 	thumb_func_start ScrCmd_applymovement
-ScrCmd_applymovement: @ 0x08099F70
+ScrCmd_applymovement:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -2622,12 +2622,12 @@ ScrCmd_applymovement: @ 0x08099F70
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099FAC: .4byte 0x03005AEC
+_08099FAC: .4byte gSaveBlock1Ptr
 _08099FB0: .4byte sMovingNpcId
 	thumb_func_end ScrCmd_applymovement
 
 	thumb_func_start ScrCmd_applymovement_at
-ScrCmd_applymovement_at: @ 0x08099FB4
+ScrCmd_applymovement_at:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -2661,7 +2661,7 @@ _08099FF4: .4byte sMovingNpcId
 	thumb_func_end ScrCmd_applymovement_at
 
 	thumb_func_start WaitForMovementFinish
-WaitForMovementFinish: @ 0x08099FF8
+WaitForMovementFinish:
 	push {lr}
 	ldr r0, _0809A014
 	ldrb r0, [r0]
@@ -2681,7 +2681,7 @@ _0809A01C: .4byte sMovingNpcMapGroup
 	thumb_func_end WaitForMovementFinish
 
 	thumb_func_start ScrCmd_waitmovement
-ScrCmd_waitmovement: @ 0x0809A020
+ScrCmd_waitmovement:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -2715,13 +2715,13 @@ _0809A03C:
 	.align 2, 0
 _0809A060: .4byte sMovingNpcId
 _0809A064: .4byte sMovingNpcMapGroup
-_0809A068: .4byte 0x03005AEC
+_0809A068: .4byte gSaveBlock1Ptr
 _0809A06C: .4byte sMovingNpcMapNum
 _0809A070: .4byte WaitForMovementFinish
 	thumb_func_end ScrCmd_waitmovement
 
 	thumb_func_start ScrCmd_waitmovement_at
-ScrCmd_waitmovement_at: @ 0x0809A074
+ScrCmd_waitmovement_at:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -2761,7 +2761,7 @@ _0809A0C4: .4byte WaitForMovementFinish
 	thumb_func_end ScrCmd_waitmovement_at
 
 	thumb_func_start ScrCmd_removeobject
-ScrCmd_removeobject: @ 0x0809A0C8
+ScrCmd_removeobject:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -2778,11 +2778,11 @@ ScrCmd_removeobject: @ 0x0809A0C8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A0EC: .4byte 0x03005AEC
+_0809A0EC: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_removeobject
 
 	thumb_func_start ScrCmd_removeobject_at
-ScrCmd_removeobject_at: @ 0x0809A0F0
+ScrCmd_removeobject_at:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -2807,7 +2807,7 @@ ScrCmd_removeobject_at: @ 0x0809A0F0
 	thumb_func_end ScrCmd_removeobject_at
 
 	thumb_func_start ScrCmd_addobject
-ScrCmd_addobject: @ 0x0809A120
+ScrCmd_addobject:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -2824,11 +2824,11 @@ ScrCmd_addobject: @ 0x0809A120
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A144: .4byte 0x03005AEC
+_0809A144: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_addobject
 
 	thumb_func_start ScrCmd_addobject_at
-ScrCmd_addobject_at: @ 0x0809A148
+ScrCmd_addobject_at:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -2853,7 +2853,7 @@ ScrCmd_addobject_at: @ 0x0809A148
 	thumb_func_end ScrCmd_addobject_at
 
 	thumb_func_start ScrCmd_setobjectxy
-ScrCmd_setobjectxy: @ 0x0809A178
+ScrCmd_setobjectxy:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -2897,11 +2897,11 @@ ScrCmd_setobjectxy: @ 0x0809A178
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A1DC: .4byte 0x03005AEC
+_0809A1DC: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_setobjectxy
 
 	thumb_func_start ScrCmd_setobjectxyperm
-ScrCmd_setobjectxyperm: @ 0x0809A1E0
+ScrCmd_setobjectxyperm:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl ScriptReadHalfword
@@ -2942,7 +2942,7 @@ ScrCmd_setobjectxyperm: @ 0x0809A1E0
 	thumb_func_end ScrCmd_setobjectxyperm
 
 	thumb_func_start ScrCmd_moveobjectoffscreen
-ScrCmd_moveobjectoffscreen: @ 0x0809A238
+ScrCmd_moveobjectoffscreen:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -2959,11 +2959,11 @@ ScrCmd_moveobjectoffscreen: @ 0x0809A238
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A25C: .4byte 0x03005AEC
+_0809A25C: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_moveobjectoffscreen
 
 	thumb_func_start ScrCmd_showobject_at
-ScrCmd_showobject_at: @ 0x0809A260
+ScrCmd_showobject_at:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -2988,7 +2988,7 @@ ScrCmd_showobject_at: @ 0x0809A260
 	thumb_func_end ScrCmd_showobject_at
 
 	thumb_func_start ScrCmd_hideobject_at
-ScrCmd_hideobject_at: @ 0x0809A290
+ScrCmd_hideobject_at:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -3013,7 +3013,7 @@ ScrCmd_hideobject_at: @ 0x0809A290
 	thumb_func_end ScrCmd_hideobject_at
 
 	thumb_func_start ScrCmd_setobjectpriority
-ScrCmd_setobjectpriority: @ 0x0809A2C0
+ScrCmd_setobjectpriority:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -3044,7 +3044,7 @@ ScrCmd_setobjectpriority: @ 0x0809A2C0
 	thumb_func_end ScrCmd_setobjectpriority
 
 	thumb_func_start ScrCmd_resetobjectpriority
-ScrCmd_resetobjectpriority: @ 0x0809A2FC
+ScrCmd_resetobjectpriority:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -3069,7 +3069,7 @@ ScrCmd_resetobjectpriority: @ 0x0809A2FC
 	thumb_func_end ScrCmd_resetobjectpriority
 
 	thumb_func_start ScrCmd_faceplayer
-ScrCmd_faceplayer: @ 0x0809A32C
+ScrCmd_faceplayer:
 	push {r4, lr}
 	ldr r2, _0809A35C
 	ldr r0, _0809A360
@@ -3095,11 +3095,11 @@ _0809A354:
 	bx r1
 	.align 2, 0
 _0809A35C: .4byte gObjectEvents
-_0809A360: .4byte 0x03005B50
+_0809A360: .4byte sRuntimeWork21
 	thumb_func_end ScrCmd_faceplayer
 
 	thumb_func_start ScrCmd_turnobject
-ScrCmd_turnobject: @ 0x0809A364
+ScrCmd_turnobject:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -3122,11 +3122,11 @@ ScrCmd_turnobject: @ 0x0809A364
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A394: .4byte 0x03005AEC
+_0809A394: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_turnobject
 
 	thumb_func_start ScrCmd_setobjectmovementtype
-ScrCmd_setobjectmovementtype: @ 0x0809A398
+ScrCmd_setobjectmovementtype:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -3147,7 +3147,7 @@ ScrCmd_setobjectmovementtype: @ 0x0809A398
 	thumb_func_end ScrCmd_setobjectmovementtype
 
 	thumb_func_start ScrCmd_createvobject
-ScrCmd_createvobject: @ 0x0809A3C0
+ScrCmd_createvobject:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3202,7 +3202,7 @@ ScrCmd_createvobject: @ 0x0809A3C0
 	thumb_func_end ScrCmd_createvobject
 
 	thumb_func_start ScrCmd_turnvobject
-ScrCmd_turnvobject: @ 0x0809A430
+ScrCmd_turnvobject:
 	push {lr}
 	ldr r2, [r0, #8]
 	ldrb r3, [r2]
@@ -3219,7 +3219,7 @@ ScrCmd_turnvobject: @ 0x0809A430
 	thumb_func_end ScrCmd_turnvobject
 
 	thumb_func_start ScrCmd_lockall
-ScrCmd_lockall: @ 0x0809A44C
+ScrCmd_lockall:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl IsUpdateLinkStateCBActive
@@ -3242,7 +3242,7 @@ _0809A46E:
 	thumb_func_end ScrCmd_lockall
 
 	thumb_func_start ScrCmd_lock
-ScrCmd_lock: @ 0x0809A474
+ScrCmd_lock:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl IsUpdateLinkStateCBActive
@@ -3269,7 +3269,7 @@ _0809A484:
 	b _0809A4C0
 	.align 2, 0
 _0809A4A8: .4byte gObjectEvents
-_0809A4AC: .4byte 0x03005B50
+_0809A4AC: .4byte sRuntimeWork21
 _0809A4B0: .4byte IsFreezeSelectedObjectAndPlayerFinished
 _0809A4B4:
 	bl ScriptFreezeEventObjects
@@ -3287,7 +3287,7 @@ _0809A4C8: .4byte IsFreezePlayerFinished
 	thumb_func_end ScrCmd_lock
 
 	thumb_func_start ScrCmd_releaseall
-ScrCmd_releaseall: @ 0x0809A4CC
+ScrCmd_releaseall:
 	push {lr}
 	bl HideFieldMessageBox
 	movs r0, #0xff
@@ -3313,7 +3313,7 @@ _0809A500: .4byte gObjectEvents
 	thumb_func_end ScrCmd_releaseall
 
 	thumb_func_start ScrCmd_release
-ScrCmd_release: @ 0x0809A504
+ScrCmd_release:
 	push {r4, lr}
 	bl HideFieldMessageBox
 	ldr r4, _0809A554
@@ -3350,11 +3350,11 @@ _0809A526:
 	bx r1
 	.align 2, 0
 _0809A554: .4byte gObjectEvents
-_0809A558: .4byte 0x03005B50
+_0809A558: .4byte sRuntimeWork21
 	thumb_func_end ScrCmd_release
 
 	thumb_func_start ScrCmd_message
-ScrCmd_message: @ 0x0809A55C
+ScrCmd_message:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -3371,7 +3371,7 @@ _0809A56A:
 	thumb_func_end ScrCmd_message
 
 	thumb_func_start ScrCmd_pokenavcall
-ScrCmd_pokenavcall: @ 0x0809A578
+ScrCmd_pokenavcall:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -3388,7 +3388,7 @@ _0809A586:
 	thumb_func_end ScrCmd_pokenavcall
 
 	thumb_func_start ScrCmd_messageautoscroll
-ScrCmd_messageautoscroll: @ 0x0809A594
+ScrCmd_messageautoscroll:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -3411,11 +3411,11 @@ _0809A5A4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A5C0: .4byte 0x030030B4
+_0809A5C0: .4byte gTextFlags
 	thumb_func_end ScrCmd_messageautoscroll
 
 	thumb_func_start ScrCmd_cmdDB
-ScrCmd_cmdDB: @ 0x0809A5C4
+ScrCmd_cmdDB:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -3446,7 +3446,7 @@ _0809A5D6:
 	thumb_func_end ScrCmd_cmdDB
 
 	thumb_func_start ScrCmd_waitmessage
-ScrCmd_waitmessage: @ 0x0809A600
+ScrCmd_waitmessage:
 	push {lr}
 	ldr r1, _0809A610
 	bl SetupNativeScript
@@ -3458,7 +3458,7 @@ _0809A610: .4byte IsFieldMessageBoxHidden
 	thumb_func_end ScrCmd_waitmessage
 
 	thumb_func_start ScrCmd_closemessage
-ScrCmd_closemessage: @ 0x0809A614
+ScrCmd_closemessage:
 	push {lr}
 	bl HideFieldMessageBox
 	movs r0, #0
@@ -3467,7 +3467,7 @@ ScrCmd_closemessage: @ 0x0809A614
 	thumb_func_end ScrCmd_closemessage
 
 	thumb_func_start WaitForAorBPress
-WaitForAorBPress: @ 0x0809A620
+WaitForAorBPress:
 	push {lr}
 	ldr r0, _0809A63C
 	ldrh r1, [r0, #0x2e]
@@ -3492,7 +3492,7 @@ _0809A642:
 	thumb_func_end WaitForAorBPress
 
 	thumb_func_start ScrCmd_waitbuttonpress
-ScrCmd_waitbuttonpress: @ 0x0809A648
+ScrCmd_waitbuttonpress:
 	push {lr}
 	ldr r1, _0809A658
 	bl SetupNativeScript
@@ -3504,7 +3504,7 @@ _0809A658: .4byte WaitForAorBPress
 	thumb_func_end ScrCmd_waitbuttonpress
 
 	thumb_func_start ScrCmd_yesnobox
-ScrCmd_yesnobox: @ 0x0809A65C
+ScrCmd_yesnobox:
 	push {lr}
 	ldr r2, [r0, #8]
 	ldrb r3, [r2]
@@ -3530,7 +3530,7 @@ _0809A684:
 	thumb_func_end ScrCmd_yesnobox
 
 	thumb_func_start ScrCmd_multichoice
-ScrCmd_multichoice: @ 0x0809A688
+ScrCmd_multichoice:
 	push {r4, r5, lr}
 	ldr r2, [r0, #8]
 	ldrb r5, [r2]
@@ -3564,7 +3564,7 @@ _0809A6BC:
 	thumb_func_end ScrCmd_multichoice
 
 	thumb_func_start ScrCmd_multichoicedefault
-ScrCmd_multichoicedefault: @ 0x0809A6C4
+ScrCmd_multichoicedefault:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3608,13 +3608,13 @@ _0809A708:
 	thumb_func_end ScrCmd_multichoicedefault
 
 	thumb_func_start ScrCmd_erasebox
-ScrCmd_erasebox: @ 0x0809A714
+ScrCmd_erasebox:
 	movs r0, #0
 	bx lr
 	thumb_func_end ScrCmd_erasebox
 
 	thumb_func_start ScrCmd_multichoicegrid
-ScrCmd_multichoicegrid: @ 0x0809A718
+ScrCmd_multichoicegrid:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3658,7 +3658,7 @@ _0809A75C:
 	thumb_func_end ScrCmd_multichoicegrid
 
 	thumb_func_start ScrCmd_drawboxtext
-ScrCmd_drawboxtext: @ 0x0809A768
+ScrCmd_drawboxtext:
 	ldr r1, [r0, #8]
 	adds r1, #4
 	str r1, [r0, #8]
@@ -3668,7 +3668,7 @@ ScrCmd_drawboxtext: @ 0x0809A768
 	thumb_func_end ScrCmd_drawboxtext
 
 	thumb_func_start ScrCmd_mossdeepgym2
-ScrCmd_mossdeepgym2: @ 0x0809A774
+ScrCmd_mossdeepgym2:
 	ldr r1, [r0, #8]
 	adds r1, #4
 	str r1, [r0, #8]
@@ -3678,7 +3678,7 @@ ScrCmd_mossdeepgym2: @ 0x0809A774
 	thumb_func_end ScrCmd_mossdeepgym2
 
 	thumb_func_start ScrCmd_showmonpic
-ScrCmd_showmonpic: @ 0x0809A780
+ScrCmd_showmonpic:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -3703,7 +3703,7 @@ ScrCmd_showmonpic: @ 0x0809A780
 	thumb_func_end ScrCmd_showmonpic
 
 	thumb_func_start ScrCmd_hidemonpic
-ScrCmd_hidemonpic: @ 0x0809A7B0
+ScrCmd_hidemonpic:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptMenu_GetPicboxWaitFunc
@@ -3723,7 +3723,7 @@ _0809A7CA:
 	thumb_func_end ScrCmd_hidemonpic
 
 	thumb_func_start ScrCmd_showcontestwinner
-ScrCmd_showcontestwinner: @ 0x0809A7D0
+ScrCmd_showcontestwinner:
 	push {lr}
 	ldr r1, [r0, #8]
 	ldrb r2, [r1]
@@ -3743,7 +3743,7 @@ _0809A7E4:
 	thumb_func_end ScrCmd_showcontestwinner
 
 	thumb_func_start ScrCmd_braillemessage
-ScrCmd_braillemessage: @ 0x0809A7F4
+ScrCmd_braillemessage:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3852,11 +3852,11 @@ ScrCmd_braillemessage: @ 0x0809A7F4
 	bx r1
 	.align 2, 0
 _0809A8DC: .4byte gStringVar4
-_0809A8E0: .4byte 0x03000F30
+_0809A8E0: .4byte sScrCmdWork1
 	thumb_func_end ScrCmd_braillemessage
 
 	thumb_func_start ScrCmd_mossdeepgym4
-ScrCmd_mossdeepgym4: @ 0x0809A8E4
+ScrCmd_mossdeepgym4:
 	push {lr}
 	bl ScrCmd_bufferitemnameplural
 	movs r0, #0
@@ -3865,7 +3865,7 @@ ScrCmd_mossdeepgym4: @ 0x0809A8E4
 	thumb_func_end ScrCmd_mossdeepgym4
 
 	thumb_func_start ScrCmd_vmessage
-ScrCmd_vmessage: @ 0x0809A8F0
+ScrCmd_vmessage:
 	push {lr}
 	bl ScriptReadWord
 	ldr r1, _0809A908
@@ -3880,7 +3880,7 @@ _0809A908: .4byte sAddressOffset
 	thumb_func_end ScrCmd_vmessage
 
 	thumb_func_start ScrCmd_buffermovename
-ScrCmd_buffermovename: @ 0x0809A90C
+ScrCmd_buffermovename:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r4, [r1]
@@ -3913,7 +3913,7 @@ _0809A94C: .4byte gSpeciesNames
 	thumb_func_end ScrCmd_buffermovename
 
 	thumb_func_start ScrCmd_bufferleadmonspeciesname
-ScrCmd_bufferleadmonspeciesname: @ 0x0809A950
+ScrCmd_bufferleadmonspeciesname:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r2, [r1]
@@ -3951,7 +3951,7 @@ _0809A99C: .4byte gSpeciesNames
 	thumb_func_end ScrCmd_bufferleadmonspeciesname
 
 	thumb_func_start ScrCmd_bufferpartymonnick
-ScrCmd_bufferpartymonnick: @ 0x0809A9A0
+ScrCmd_bufferpartymonnick:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r4, [r1]
@@ -3986,7 +3986,7 @@ _0809A9E4: .4byte gScrcmdData_084E8918
 	thumb_func_end ScrCmd_bufferpartymonnick
 
 	thumb_func_start ScrCmd_bufferitemname
-ScrCmd_bufferitemname: @ 0x0809A9E8
+ScrCmd_bufferitemname:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r4, [r1]
@@ -4012,7 +4012,7 @@ _0809AA18: .4byte gScrcmdData_084E8918
 	thumb_func_end ScrCmd_bufferitemname
 
 	thumb_func_start ScrCmd_bufferspeciesname
-ScrCmd_bufferspeciesname: @ 0x0809AA1C
+ScrCmd_bufferspeciesname:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r4, [r1]
@@ -4045,7 +4045,7 @@ _0809AA5C: .4byte gDecorationNameFields
 	thumb_func_end ScrCmd_bufferspeciesname
 
 	thumb_func_start ScrCmd_bufferdecorationname
-ScrCmd_bufferdecorationname: @ 0x0809AA60
+ScrCmd_bufferdecorationname:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r4, [r1]
@@ -4075,7 +4075,7 @@ _0809AA98: .4byte gMoveNames
 	thumb_func_end ScrCmd_bufferdecorationname
 
 	thumb_func_start ScrCmd_buffernumberstring
-ScrCmd_buffernumberstring: @ 0x0809AA9C
+ScrCmd_buffernumberstring:
 	push {r4, r5, lr}
 	ldr r1, [r0, #8]
 	ldrb r5, [r1]
@@ -4109,7 +4109,7 @@ _0809AADC: .4byte gScrcmdData_084E8918
 	thumb_func_end ScrCmd_buffernumberstring
 
 	thumb_func_start ScrCmd_bufferstdstring
-ScrCmd_bufferstdstring: @ 0x0809AAE0
+ScrCmd_bufferstdstring:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r4, [r1]
@@ -4140,7 +4140,7 @@ _0809AB1C: .4byte gStdStrings
 	thumb_func_end ScrCmd_bufferstdstring
 
 	thumb_func_start ScrCmd_bufferstring
-ScrCmd_bufferstring: @ 0x0809AB20
+ScrCmd_bufferstring:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r4, [r1]
@@ -4162,7 +4162,7 @@ _0809AB44: .4byte gScrcmdData_084E8918
 	thumb_func_end ScrCmd_bufferstring
 
 	thumb_func_start ScrCmd_vloadword
-ScrCmd_vloadword: @ 0x0809AB48
+ScrCmd_vloadword:
 	push {lr}
 	bl ScriptReadWord
 	adds r1, r0, #0
@@ -4180,7 +4180,7 @@ _0809AB68: .4byte gStringVar4
 	thumb_func_end ScrCmd_vloadword
 
 	thumb_func_start ScrCmd_vbufferstring
-ScrCmd_vbufferstring: @ 0x0809AB6C
+ScrCmd_vbufferstring:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r4, [r1]
@@ -4206,7 +4206,7 @@ _0809AB9C: .4byte gScrcmdData_084E8918
 	thumb_func_end ScrCmd_vbufferstring
 
 	thumb_func_start ScrCmd_bufferboxname
-ScrCmd_bufferboxname: @ 0x0809ABA0
+ScrCmd_bufferboxname:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r4, [r1]
@@ -4235,7 +4235,7 @@ _0809ABD8: .4byte gScrcmdData_084E8918
 	thumb_func_end ScrCmd_bufferboxname
 
 	thumb_func_start ScrCmd_givemon
-ScrCmd_givemon: @ 0x0809ABDC
+ScrCmd_givemon:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -4295,7 +4295,7 @@ _0809AC58: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_givemon
 
 	thumb_func_start ScrCmd_giveegg
-ScrCmd_giveegg: @ 0x0809AC5C
+ScrCmd_giveegg:
 	push {r4, lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -4317,7 +4317,7 @@ _0809AC84: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_giveegg
 
 	thumb_func_start ScrCmd_setmonmove
-ScrCmd_setmonmove: @ 0x0809AC88
+ScrCmd_setmonmove:
 	push {r4, r5, lr}
 	ldr r1, [r0, #8]
 	ldrb r5, [r1]
@@ -4341,7 +4341,7 @@ ScrCmd_setmonmove: @ 0x0809AC88
 	thumb_func_end ScrCmd_setmonmove
 
 	thumb_func_start ScrCmd_checkpartymove
-ScrCmd_checkpartymove: @ 0x0809ACB4
+ScrCmd_checkpartymove:
 	push {r4, r5, r6, r7, lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -4404,7 +4404,7 @@ _0809AD2C: .4byte gPlayerParty
 	thumb_func_end ScrCmd_checkpartymove
 
 	thumb_func_start ScrCmd_givemoney
-ScrCmd_givemoney: @ 0x0809AD30
+ScrCmd_givemoney:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -4428,11 +4428,11 @@ _0809AD56:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809AD60: .4byte 0x03005AEC
+_0809AD60: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_givemoney
 
 	thumb_func_start ScrCmd_takemoney
-ScrCmd_takemoney: @ 0x0809AD64
+ScrCmd_takemoney:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -4456,11 +4456,11 @@ _0809AD8A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809AD94: .4byte 0x03005AEC
+_0809AD94: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_takemoney
 
 	thumb_func_start ScrCmd_checkmoney
-ScrCmd_checkmoney: @ 0x0809AD98
+ScrCmd_checkmoney:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadWord
@@ -4489,11 +4489,11 @@ _0809ADC6:
 	bx r1
 	.align 2, 0
 _0809ADD0: .4byte gSpecialVar_Result
-_0809ADD4: .4byte 0x03005AEC
+_0809ADD4: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_checkmoney
 
 	thumb_func_start ScrCmd_showmoneybox
-ScrCmd_showmoneybox: @ 0x0809ADD8
+ScrCmd_showmoneybox:
 	push {r4, r5, lr}
 	ldr r1, [r0, #8]
 	ldrb r5, [r1]
@@ -4522,11 +4522,11 @@ _0809AE08:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809AE10: .4byte 0x03005AEC
+_0809AE10: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_showmoneybox
 
 	thumb_func_start ScrCmd_hidemoneybox
-ScrCmd_hidemoneybox: @ 0x0809AE14
+ScrCmd_hidemoneybox:
 	push {lr}
 	bl HideMoneyBox
 	movs r0, #0
@@ -4535,7 +4535,7 @@ ScrCmd_hidemoneybox: @ 0x0809AE14
 	thumb_func_end ScrCmd_hidemoneybox
 
 	thumb_func_start ScrCmd_updatemoneybox
-ScrCmd_updatemoneybox: @ 0x0809AE20
+ScrCmd_updatemoneybox:
 	push {lr}
 	ldr r1, [r0, #8]
 	adds r1, #1
@@ -4558,11 +4558,11 @@ _0809AE46:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809AE4C: .4byte 0x03005AEC
+_0809AE4C: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_updatemoneybox
 
 	thumb_func_start ScrCmd_showcoinsbox
-ScrCmd_showcoinsbox: @ 0x0809AE50
+ScrCmd_showcoinsbox:
 	push {r4, r5, lr}
 	ldr r1, [r0, #8]
 	ldrb r5, [r1]
@@ -4584,7 +4584,7 @@ ScrCmd_showcoinsbox: @ 0x0809AE50
 	thumb_func_end ScrCmd_showcoinsbox
 
 	thumb_func_start ScrCmd_hidecoinsbox
-ScrCmd_hidecoinsbox: @ 0x0809AE78
+ScrCmd_hidecoinsbox:
 	push {lr}
 	ldr r1, [r0, #8]
 	adds r1, #2
@@ -4597,7 +4597,7 @@ ScrCmd_hidecoinsbox: @ 0x0809AE78
 	thumb_func_end ScrCmd_hidecoinsbox
 
 	thumb_func_start ScrCmd_updatecoinsbox
-ScrCmd_updatecoinsbox: @ 0x0809AE8C
+ScrCmd_updatecoinsbox:
 	push {lr}
 	ldr r1, [r0, #8]
 	adds r1, #2
@@ -4613,7 +4613,7 @@ ScrCmd_updatecoinsbox: @ 0x0809AE8C
 	thumb_func_end ScrCmd_updatecoinsbox
 
 	thumb_func_start ScrCmd_trainerbattle
-ScrCmd_trainerbattle: @ 0x0809AEA8
+ScrCmd_trainerbattle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -4626,7 +4626,7 @@ ScrCmd_trainerbattle: @ 0x0809AEA8
 	thumb_func_end ScrCmd_trainerbattle
 
 	thumb_func_start ScrCmd_dotrainerbattle
-ScrCmd_dotrainerbattle: @ 0x0809AEBC
+ScrCmd_dotrainerbattle:
 	push {lr}
 	bl BattleSetup_StartTrainerBattle
 	movs r0, #1
@@ -4635,7 +4635,7 @@ ScrCmd_dotrainerbattle: @ 0x0809AEBC
 	thumb_func_end ScrCmd_dotrainerbattle
 
 	thumb_func_start ScrCmd_gotobeatenscript
-ScrCmd_gotobeatenscript: @ 0x0809AEC8
+ScrCmd_gotobeatenscript:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl BattleSetup_GetScriptAddrAfterBattle
@@ -4648,7 +4648,7 @@ ScrCmd_gotobeatenscript: @ 0x0809AEC8
 	thumb_func_end ScrCmd_gotobeatenscript
 
 	thumb_func_start ScrCmd_gotopostbattlescript
-ScrCmd_gotopostbattlescript: @ 0x0809AEDC
+ScrCmd_gotopostbattlescript:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl BattleSetup_GetTrainerPostBattleScript
@@ -4661,7 +4661,7 @@ ScrCmd_gotopostbattlescript: @ 0x0809AEDC
 	thumb_func_end ScrCmd_gotopostbattlescript
 
 	thumb_func_start ScrCmd_checktrainerflag
-ScrCmd_checktrainerflag: @ 0x0809AEF0
+ScrCmd_checktrainerflag:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -4680,7 +4680,7 @@ ScrCmd_checktrainerflag: @ 0x0809AEF0
 	thumb_func_end ScrCmd_checktrainerflag
 
 	thumb_func_start ScrCmd_settrainerflag
-ScrCmd_settrainerflag: @ 0x0809AF14
+ScrCmd_settrainerflag:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -4695,7 +4695,7 @@ ScrCmd_settrainerflag: @ 0x0809AF14
 	thumb_func_end ScrCmd_settrainerflag
 
 	thumb_func_start ScrCmd_cleartrainerflag
-ScrCmd_cleartrainerflag: @ 0x0809AF30
+ScrCmd_cleartrainerflag:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -4710,7 +4710,7 @@ ScrCmd_cleartrainerflag: @ 0x0809AF30
 	thumb_func_end ScrCmd_cleartrainerflag
 
 	thumb_func_start ScrCmd_setwildbattle
-ScrCmd_setwildbattle: @ 0x0809AF4C
+ScrCmd_setwildbattle:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -4737,7 +4737,7 @@ ScrCmd_setwildbattle: @ 0x0809AF4C
 	thumb_func_end ScrCmd_setwildbattle
 
 	thumb_func_start ScrCmd_dowildbattle
-ScrCmd_dowildbattle: @ 0x0809AF80
+ScrCmd_dowildbattle:
 	push {lr}
 	bl BattleSetup_StartScriptedWildBattle
 	bl ScriptContext1_Stop
@@ -4747,7 +4747,7 @@ ScrCmd_dowildbattle: @ 0x0809AF80
 	thumb_func_end ScrCmd_dowildbattle
 
 	thumb_func_start ScrCmd_pokemart
-ScrCmd_pokemart: @ 0x0809AF90
+ScrCmd_pokemart:
 	push {lr}
 	bl ScriptReadWord
 	bl CreatePokemartMenu
@@ -4758,7 +4758,7 @@ ScrCmd_pokemart: @ 0x0809AF90
 	thumb_func_end ScrCmd_pokemart
 
 	thumb_func_start ScrCmd_pokemartdecoration
-ScrCmd_pokemartdecoration: @ 0x0809AFA4
+ScrCmd_pokemartdecoration:
 	push {lr}
 	bl ScriptReadWord
 	bl CreateDecorationShop1Menu
@@ -4769,7 +4769,7 @@ ScrCmd_pokemartdecoration: @ 0x0809AFA4
 	thumb_func_end ScrCmd_pokemartdecoration
 
 	thumb_func_start ScrCmd_pokemartdecoration2
-ScrCmd_pokemartdecoration2: @ 0x0809AFB8
+ScrCmd_pokemartdecoration2:
 	push {lr}
 	bl ScriptReadWord
 	bl CreateDecorationShop2Menu
@@ -4780,7 +4780,7 @@ ScrCmd_pokemartdecoration2: @ 0x0809AFB8
 	thumb_func_end ScrCmd_pokemartdecoration2
 
 	thumb_func_start ScrCmd_playslotmachine
-ScrCmd_playslotmachine: @ 0x0809AFCC
+ScrCmd_playslotmachine:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -4799,7 +4799,7 @@ _0809AFF0: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end ScrCmd_playslotmachine
 
 	thumb_func_start ScrCmd_setberrytree
-ScrCmd_setberrytree: @ 0x0809AFF4
+ScrCmd_setberrytree:
 	push {r4, r5, lr}
 	ldr r1, [r0, #8]
 	ldrb r5, [r1]
@@ -4833,7 +4833,7 @@ _0809B028:
 	thumb_func_end ScrCmd_setberrytree
 
 	thumb_func_start ScrCmd_getpricereduction
-ScrCmd_getpricereduction: @ 0x0809B030
+ScrCmd_getpricereduction:
 	push {r4, lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -4855,7 +4855,7 @@ _0809B058: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_getpricereduction
 
 	thumb_func_start ScrCmd_showcontestresults
-ScrCmd_showcontestresults: @ 0x0809B05C
+ScrCmd_showcontestresults:
 	push {lr}
 	bl ChooseContestMon
 	bl ScriptContext1_Stop
@@ -4865,7 +4865,7 @@ ScrCmd_showcontestresults: @ 0x0809B05C
 	thumb_func_end ScrCmd_showcontestresults
 
 	thumb_func_start ScrCmd_startcontest
-ScrCmd_startcontest: @ 0x0809B06C
+ScrCmd_startcontest:
 	push {lr}
 	bl StartContest
 	bl ScriptContext1_Stop
@@ -4875,7 +4875,7 @@ ScrCmd_startcontest: @ 0x0809B06C
 	thumb_func_end ScrCmd_startcontest
 
 	thumb_func_start ScrCmd_choosecontestmon
-ScrCmd_choosecontestmon: @ 0x0809B07C
+ScrCmd_choosecontestmon:
 	push {lr}
 	bl ShowContestResults
 	bl ScriptContext1_Stop
@@ -4885,7 +4885,7 @@ ScrCmd_choosecontestmon: @ 0x0809B07C
 	thumb_func_end ScrCmd_choosecontestmon
 
 	thumb_func_start ScrCmd_contestlinktransfer
-ScrCmd_contestlinktransfer: @ 0x0809B08C
+ScrCmd_contestlinktransfer:
 	push {lr}
 	ldr r0, _0809B0A0
 	ldrb r0, [r0]
@@ -4899,7 +4899,7 @@ _0809B0A0: .4byte gSpecialVar_ContestCategory
 	thumb_func_end ScrCmd_contestlinktransfer
 
 	thumb_func_start ScrCmd_dofieldeffect
-ScrCmd_dofieldeffect: @ 0x0809B0A4
+ScrCmd_dofieldeffect:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -4920,7 +4920,7 @@ _0809B0C8: .4byte sFieldEffectScriptId
 	thumb_func_end ScrCmd_dofieldeffect
 
 	thumb_func_start ScrCmd_setfieldeffectarg
-ScrCmd_setfieldeffectarg: @ 0x0809B0CC
+ScrCmd_setfieldeffectarg:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r4, [r1]
@@ -4945,7 +4945,7 @@ _0809B0F8: .4byte gFieldEffectArguments
 	thumb_func_end ScrCmd_setfieldeffectarg
 
 	thumb_func_start WaitForFieldEffectFinish
-WaitForFieldEffectFinish: @ 0x0809B0FC
+WaitForFieldEffectFinish:
 	push {lr}
 	ldr r0, _0809B110
 	ldrb r0, [r0]
@@ -4966,7 +4966,7 @@ _0809B116:
 	thumb_func_end WaitForFieldEffectFinish
 
 	thumb_func_start ScrCmd_waitfieldeffect
-ScrCmd_waitfieldeffect: @ 0x0809B11C
+ScrCmd_waitfieldeffect:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -4988,7 +4988,7 @@ _0809B144: .4byte WaitForFieldEffectFinish
 	thumb_func_end ScrCmd_waitfieldeffect
 
 	thumb_func_start ScrCmd_setrespawn
-ScrCmd_setrespawn: @ 0x0809B148
+ScrCmd_setrespawn:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -5003,7 +5003,7 @@ ScrCmd_setrespawn: @ 0x0809B148
 	thumb_func_end ScrCmd_setrespawn
 
 	thumb_func_start ScrCmd_checkplayergender
-ScrCmd_checkplayergender: @ 0x0809B164
+ScrCmd_checkplayergender:
 	ldr r1, _0809B174
 	ldr r0, _0809B178
 	ldr r0, [r0]
@@ -5013,11 +5013,11 @@ ScrCmd_checkplayergender: @ 0x0809B164
 	bx lr
 	.align 2, 0
 _0809B174: .4byte gSpecialVar_Result
-_0809B178: .4byte 0x03005AF0
+_0809B178: .4byte gSaveBlock2Ptr
 	thumb_func_end ScrCmd_checkplayergender
 
 	thumb_func_start ScrCmd_playmoncry
-ScrCmd_playmoncry: @ 0x0809B17C
+ScrCmd_playmoncry:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -5044,7 +5044,7 @@ ScrCmd_playmoncry: @ 0x0809B17C
 	thumb_func_end ScrCmd_playmoncry
 
 	thumb_func_start ScrCmd_waitdooranim
-ScrCmd_waitdooranim: @ 0x0809B1B4
+ScrCmd_waitdooranim:
 	push {lr}
 	ldr r1, _0809B1C4
 	bl SetupNativeScript
@@ -5056,7 +5056,7 @@ _0809B1C4: .4byte IsCryFinished
 	thumb_func_end ScrCmd_waitdooranim
 
 	thumb_func_start ScrCmd_setmetatile
-ScrCmd_setmetatile: @ 0x0809B1C8
+ScrCmd_setmetatile:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -5116,7 +5116,7 @@ _0809B23E:
 	thumb_func_end ScrCmd_setmetatile
 
 	thumb_func_start ScrCmd_opendoor
-ScrCmd_opendoor: @ 0x0809B248
+ScrCmd_opendoor:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl ScriptReadHalfword
@@ -5157,7 +5157,7 @@ ScrCmd_opendoor: @ 0x0809B248
 	thumb_func_end ScrCmd_opendoor
 
 	thumb_func_start ScrCmd_closedoor
-ScrCmd_closedoor: @ 0x0809B2A0
+ScrCmd_closedoor:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -5190,7 +5190,7 @@ ScrCmd_closedoor: @ 0x0809B2A0
 	thumb_func_end ScrCmd_closedoor
 
 	thumb_func_start IsDoorAnimationStopped
-IsDoorAnimationStopped: @ 0x0809B2E4
+IsDoorAnimationStopped:
 	push {lr}
 	bl FieldIsDoorAnimationRunning
 	lsls r0, r0, #0x18
@@ -5207,7 +5207,7 @@ _0809B2F6:
 	thumb_func_end IsDoorAnimationStopped
 
 	thumb_func_start ScrCmd_waitmoncry
-ScrCmd_waitmoncry: @ 0x0809B2FC
+ScrCmd_waitmoncry:
 	push {lr}
 	ldr r1, _0809B30C
 	bl SetupNativeScript
@@ -5219,7 +5219,7 @@ _0809B30C: .4byte IsDoorAnimationStopped
 	thumb_func_end ScrCmd_waitmoncry
 
 	thumb_func_start ScrCmd_setdooropen
-ScrCmd_setdooropen: @ 0x0809B310
+ScrCmd_setdooropen:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -5252,7 +5252,7 @@ ScrCmd_setdooropen: @ 0x0809B310
 	thumb_func_end ScrCmd_setdooropen
 
 	thumb_func_start ScrCmd_setdoorclosed
-ScrCmd_setdoorclosed: @ 0x0809B354
+ScrCmd_setdoorclosed:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl ScriptReadHalfword
@@ -5285,7 +5285,7 @@ ScrCmd_setdoorclosed: @ 0x0809B354
 	thumb_func_end ScrCmd_setdoorclosed
 
 	thumb_func_start ScrCmd_addelevmenuitem
-ScrCmd_addelevmenuitem: @ 0x0809B398
+ScrCmd_addelevmenuitem:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -5313,13 +5313,13 @@ ScrCmd_addelevmenuitem: @ 0x0809B398
 	thumb_func_end ScrCmd_addelevmenuitem
 
 	thumb_func_start ScrCmd_drawbox
-ScrCmd_drawbox: @ 0x0809B3D4
+ScrCmd_drawbox:
 	movs r0, #0
 	bx lr
 	thumb_func_end ScrCmd_drawbox
 
 	thumb_func_start ScrCmd_checkcoins
-ScrCmd_checkcoins: @ 0x0809B3D8
+ScrCmd_checkcoins:
 	push {r4, lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -5336,7 +5336,7 @@ ScrCmd_checkcoins: @ 0x0809B3D8
 	thumb_func_end ScrCmd_checkcoins
 
 	thumb_func_start ScrCmd_givecoins
-ScrCmd_givecoins: @ 0x0809B3F8
+ScrCmd_givecoins:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -5367,7 +5367,7 @@ _0809B42C: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_givecoins
 
 	thumb_func_start ScrCmd_takecoins
-ScrCmd_takecoins: @ 0x0809B430
+ScrCmd_takecoins:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -5398,7 +5398,7 @@ _0809B464: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_takecoins
 
 	thumb_func_start ScrCmd_mossdeepgym1
-ScrCmd_mossdeepgym1: @ 0x0809B468
+ScrCmd_mossdeepgym1:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -5417,7 +5417,7 @@ _0809B488: .4byte sMovingNpcId
 	thumb_func_end ScrCmd_mossdeepgym1
 
 	thumb_func_start ScrCmd_turnrotatingtileobjects
-ScrCmd_turnrotatingtileobjects: @ 0x0809B48C
+ScrCmd_turnrotatingtileobjects:
 	push {lr}
 	bl MossdeepGym_TurnEvents
 	movs r0, #0
@@ -5426,7 +5426,7 @@ ScrCmd_turnrotatingtileobjects: @ 0x0809B48C
 	thumb_func_end ScrCmd_turnrotatingtileobjects
 
 	thumb_func_start ScrCmd_mossdeepgym3
-ScrCmd_mossdeepgym3: @ 0x0809B498
+ScrCmd_mossdeepgym3:
 	push {lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -5441,7 +5441,7 @@ ScrCmd_mossdeepgym3: @ 0x0809B498
 	thumb_func_end ScrCmd_mossdeepgym3
 
 	thumb_func_start ScrCmd_buffercontesttype
-ScrCmd_buffercontesttype: @ 0x0809B4B4
+ScrCmd_buffercontesttype:
 	push {lr}
 	bl FinishMossdeepGymTiles
 	movs r0, #0
@@ -5450,7 +5450,7 @@ ScrCmd_buffercontesttype: @ 0x0809B4B4
 	thumb_func_end ScrCmd_buffercontesttype
 
 	thumb_func_start ScrCmd_cmdD8
-ScrCmd_cmdD8: @ 0x0809B4C0
+ScrCmd_cmdD8:
 	push {lr}
 	bl GetCurrentApproachingTrainerEventObjectId
 	ldr r1, _0809B4D0
@@ -5459,11 +5459,11 @@ ScrCmd_cmdD8: @ 0x0809B4C0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B4D0: .4byte 0x03005B50
+_0809B4D0: .4byte sRuntimeWork21
 	thumb_func_end ScrCmd_cmdD8
 
 	thumb_func_start ScrCmd_cmdD9
-ScrCmd_cmdD9: @ 0x0809B4D4
+ScrCmd_cmdD9:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl IsUpdateLinkStateCBActive
@@ -5495,12 +5495,12 @@ _0809B508:
 	bx r1
 	.align 2, 0
 _0809B510: .4byte gObjectEvents
-_0809B514: .4byte 0x03005B50
+_0809B514: .4byte sRuntimeWork21
 _0809B518: .4byte IsFreezeForApproachingTrainersFinished + 1
 	thumb_func_end ScrCmd_cmdD9
 
 	thumb_func_start ScrCmd_setmonobedient
-ScrCmd_setmonobedient: @ 0x0809B51C
+ScrCmd_setmonobedient:
 	push {lr}
 	sub sp, #4
 	movs r2, #1
@@ -5528,7 +5528,7 @@ _0809B550: .4byte gPlayerParty
 	thumb_func_end ScrCmd_setmonobedient
 
 	thumb_func_start ScrCmd_checkmonobedience
-ScrCmd_checkmonobedience: @ 0x0809B554
+ScrCmd_checkmonobedience:
 	push {r4, lr}
 	bl ScriptReadHalfword
 	lsls r0, r0, #0x10
@@ -5555,7 +5555,7 @@ _0809B588: .4byte gPlayerParty
 	thumb_func_end ScrCmd_checkmonobedience
 
 	thumb_func_start ScrCmd_gotoram
-ScrCmd_gotoram: @ 0x0809B58C
+ScrCmd_gotoram:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl GetSavedRamScriptIfValid
@@ -5578,7 +5578,7 @@ _0809B5B0: .4byte gRamScriptRetAddr
 	thumb_func_end ScrCmd_gotoram
 
 	thumb_func_start ScrCmd_warpD1
-ScrCmd_warpD1: @ 0x0809B5B4
+ScrCmd_warpD1:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -5647,7 +5647,7 @@ ScrCmd_warpD1: @ 0x0809B5B4
 	thumb_func_end ScrCmd_warpD1
 
 	thumb_func_start ScrCmd_setmonmetlocation
-ScrCmd_setmonmetlocation: @ 0x0809B648
+ScrCmd_setmonmetlocation:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5683,7 +5683,7 @@ _0809B688: .4byte gPlayerParty
 	thumb_func_end ScrCmd_setmonmetlocation
 
 	thumb_func_start ScrCmd_bufferitemnameplural
-ScrCmd_bufferitemnameplural: @ 0x0809B68C
+ScrCmd_bufferitemnameplural:
 	push {r4, lr}
 	ldr r4, _0809B6A4
 	ldrb r0, [r4]
@@ -5695,11 +5695,11 @@ ScrCmd_bufferitemnameplural: @ 0x0809B68C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809B6A4: .4byte 0x03000F30
+_0809B6A4: .4byte sScrCmdWork1
 	thumb_func_end ScrCmd_bufferitemnameplural
 
 	thumb_func_start ScrCmd_buffertrainerclassname
-ScrCmd_buffertrainerclassname: @ 0x0809B6A8
+ScrCmd_buffertrainerclassname:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r4, [r1]
@@ -5728,7 +5728,7 @@ _0809B6E0: .4byte gScrcmdData_084E8918
 	thumb_func_end ScrCmd_buffertrainerclassname
 
 	thumb_func_start ScrCmd_buffertrainername
-ScrCmd_buffertrainername: @ 0x0809B6E4
+ScrCmd_buffertrainername:
 	push {r4, lr}
 	ldr r1, [r0, #8]
 	ldrb r4, [r1]
@@ -5757,7 +5757,7 @@ _0809B71C: .4byte gScrcmdData_084E8918
 	thumb_func_end ScrCmd_buffertrainername
 
 	thumb_func_start SetMovingNpcId
-SetMovingNpcId: @ 0x0809B720
+SetMovingNpcId:
 	ldr r1, _0809B728
 	strh r0, [r1]
 	bx lr
@@ -5766,7 +5766,7 @@ _0809B728: .4byte sMovingNpcId
 	thumb_func_end SetMovingNpcId
 
 	thumb_func_start ScrCmd_warpE0
-ScrCmd_warpE0: @ 0x0809B72C
+ScrCmd_warpE0:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8

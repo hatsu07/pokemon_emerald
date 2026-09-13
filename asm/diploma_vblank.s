@@ -5,7 +5,7 @@
 
 
 	thumb_func_start VBlankCB
-VBlankCB: @ 0x0817ACB4
+VBlankCB:
 	push {lr}
 	bl TransferPlttBuffer
 	pop {r0}

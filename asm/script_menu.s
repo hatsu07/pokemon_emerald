@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ScriptMenu_Multichoice
-ScriptMenu_Multichoice: @ 0x080E12C8
+ScriptMenu_Multichoice:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -47,7 +47,7 @@ _080E130E:
 	thumb_func_end ScriptMenu_Multichoice
 
 	thumb_func_start ScriptMenu_MultichoiceWithDefault
-ScriptMenu_MultichoiceWithDefault: @ 0x080E1318
+ScriptMenu_MultichoiceWithDefault:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -97,7 +97,7 @@ _080E136A:
 	thumb_func_end ScriptMenu_MultichoiceWithDefault
 
 	thumb_func_start GetLengthWithExpandedPlayerName
-GetLengthWithExpandedPlayerName: @ 0x080E1378
+GetLengthWithExpandedPlayerName:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -118,7 +118,7 @@ _080E1380:
 	adds r4, #1
 	b _080E13AC
 	.align 2, 0
-_080E13A0: .4byte 0x03005AF0
+_080E13A0: .4byte gSaveBlock2Ptr
 _080E13A4:
 	adds r4, #1
 	adds r0, r5, #1
@@ -136,7 +136,7 @@ _080E13AC:
 	thumb_func_end GetLengthWithExpandedPlayerName
 
 	thumb_func_start ScrSpecial_CreatePCMenu
-ScrSpecial_CreatePCMenu: @ 0x080E13BC
+ScrSpecial_CreatePCMenu:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	lsls r4, r1, #0x18
@@ -173,7 +173,7 @@ _080E13F2:
 	thumb_func_end ScrSpecial_CreatePCMenu
 
 	thumb_func_start DrawMultichoiceMenu
-DrawMultichoiceMenu: @ 0x080E13FC
+DrawMultichoiceMenu:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -273,7 +273,7 @@ _080E14C8: .4byte sMultichoiceLists
 	thumb_func_end DrawMultichoiceMenu
 
 	thumb_func_start InitMultichoiceCheckWrap
-InitMultichoiceCheckWrap: @ 0x080E14CC
+InitMultichoiceCheckWrap:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -327,7 +327,7 @@ _080E1500:
 _080E152C: .4byte sProcessInputDelay
 _080E1530: .4byte Task_HandleMultichoiceInput
 _080E1534: .4byte sLinkServicesMultichoiceIds
-_080E1538: .4byte 0x03005B60
+_080E1538: .4byte gTasks
 _080E153C:
 	movs r0, #0
 _080E153E:
@@ -349,11 +349,11 @@ _080E153E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E1564: .4byte 0x03005B60
+_080E1564: .4byte gTasks
 	thumb_func_end InitMultichoiceCheckWrap
 
 	thumb_func_start Task_HandleMultichoiceInput
-Task_HandleMultichoiceInput: @ 0x080E1568
+Task_HandleMultichoiceInput:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -376,7 +376,7 @@ Task_HandleMultichoiceInput: @ 0x080E1568
 	strb r0, [r1]
 	b _080E160C
 	.align 2, 0
-_080E1594: .4byte 0x03005B68
+_080E1594: .4byte sTaskWork1
 _080E1598: .4byte gPaletteFade
 _080E159C: .4byte sProcessInputDelay
 _080E15A0:
@@ -440,7 +440,7 @@ _080E1614: .4byte gSpecialVar_Result
 	thumb_func_end Task_HandleMultichoiceInput
 
 	thumb_func_start ScriptMenu_YesNo
-ScriptMenu_YesNo: @ 0x080E1618
+ScriptMenu_YesNo:
 	push {r4, lr}
 	ldr r4, _080E1640
 	adds r0, r4, #0
@@ -470,7 +470,7 @@ _080E164A:
 	thumb_func_end ScriptMenu_YesNo
 
 	thumb_func_start IsScriptActive
-IsScriptActive: @ 0x080E1650
+IsScriptActive:
 	push {lr}
 	ldr r0, _080E1660
 	ldrh r0, [r0]
@@ -489,7 +489,7 @@ _080E1666:
 	thumb_func_end IsScriptActive
 
 	thumb_func_start Task_HandleYesNoInput
-Task_HandleYesNoInput: @ 0x080E166C
+Task_HandleYesNoInput:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -507,7 +507,7 @@ Task_HandleYesNoInput: @ 0x080E166C
 	strh r0, [r1, #0xc]
 	b _080E16D4
 	.align 2, 0
-_080E168C: .4byte 0x03005B60
+_080E168C: .4byte gTasks
 _080E1690:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -553,7 +553,7 @@ _080E16DC: .4byte gSpecialVar_Result
 	thumb_func_end Task_HandleYesNoInput
 
 	thumb_func_start sp106_CreateStartMenu
-sp106_CreateStartMenu: @ 0x080E16E0
+sp106_CreateStartMenu:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -664,7 +664,7 @@ sp106_CreateStartMenu: @ 0x080E16E0
 _080E17C8: .4byte Task_HandleMultichoiceGridInput
 _080E17CC: .4byte gSpecialVar_Result
 _080E17D0: .4byte sMultichoiceLists
-_080E17D4: .4byte 0x03005B60
+_080E17D4: .4byte gTasks
 _080E17D8:
 	movs r0, #0
 _080E17DA:
@@ -680,7 +680,7 @@ _080E17DA:
 	thumb_func_end sp106_CreateStartMenu
 
 	thumb_func_start Task_HandleMultichoiceGridInput
-Task_HandleMultichoiceGridInput: @ 0x080E17EC
+Task_HandleMultichoiceGridInput:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -710,7 +710,7 @@ Task_HandleMultichoiceGridInput: @ 0x080E17EC
 	strh r0, [r1]
 	b _080E1834
 	.align 2, 0
-_080E1828: .4byte 0x03005B68
+_080E1828: .4byte sTaskWork1
 _080E182C: .4byte gSpecialVar_Result
 _080E1830:
 	ldr r0, _080E184C
@@ -730,7 +730,7 @@ _080E184C: .4byte gSpecialVar_Result
 	thumb_func_end Task_HandleMultichoiceGridInput
 
 	thumb_func_start ScriptMenu_CreatePCMultichoice
-ScriptMenu_CreatePCMultichoice: @ 0x080E1850
+ScriptMenu_CreatePCMultichoice:
 	push {lr}
 	ldr r0, _080E1870
 	bl FuncIsActiveTask
@@ -756,7 +756,7 @@ _080E187A:
 	thumb_func_end ScriptMenu_CreatePCMultichoice
 
 	thumb_func_start CreatePCMenu
-CreatePCMenu: @ 0x080E1880
+CreatePCMenu:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -935,7 +935,7 @@ _080E1A08: .4byte gText_PlayersPC
 	thumb_func_end CreatePCMenu
 
 	thumb_func_start ScriptMenu_DisplayPCStartupPrompt
-ScriptMenu_DisplayPCStartupPrompt: @ 0x080E1A0C
+ScriptMenu_DisplayPCStartupPrompt:
 	push {lr}
 	sub sp, #0x10
 	movs r0, #0
@@ -962,7 +962,7 @@ _080E1A3C: .4byte gText_WhichPCShouldBeAccessed
 	thumb_func_end ScriptMenu_DisplayPCStartupPrompt
 
 	thumb_func_start display_text_and_get_width_internal
-display_text_and_get_width_internal: @ 0x080E1A40
+display_text_and_get_width_internal:
 	push {lr}
 	ldr r0, _080E1A60
 	bl FuncIsActiveTask
@@ -988,7 +988,7 @@ _080E1A6A:
 	thumb_func_end display_text_and_get_width_internal
 
 	thumb_func_start CreateLilycoveSSTidalMultichoice
-CreateLilycoveSSTidalMultichoice: @ 0x080E1A70
+CreateLilycoveSSTidalMultichoice:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1353,7 +1353,7 @@ _080E1D68: .4byte sScriptMenuWork1
 	thumb_func_end CreateLilycoveSSTidalMultichoice
 
 	thumb_func_start GetLilycoveSSTidalSelection
-GetLilycoveSSTidalSelection: @ 0x080E1D6C
+GetLilycoveSSTidalSelection:
 	push {lr}
 	ldr r2, _080E1D84
 	ldrh r0, [r2]
@@ -1373,7 +1373,7 @@ _080E1D88: .4byte sScriptMenuWork1
 	thumb_func_end GetLilycoveSSTidalSelection
 
 	thumb_func_start Task_PokemonPicWindow
-Task_PokemonPicWindow: @ 0x080E1D8C
+Task_PokemonPicWindow:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1392,7 +1392,7 @@ Task_PokemonPicWindow: @ 0x080E1D8C
 	beq _080E1DD2
 	b _080E1DEC
 	.align 2, 0
-_080E1DB0: .4byte 0x03005B60
+_080E1DB0: .4byte gTasks
 _080E1DB4:
 	cmp r0, #2
 	beq _080E1DBE
@@ -1429,7 +1429,7 @@ _080E1DEC:
 	thumb_func_end Task_PokemonPicWindow
 
 	thumb_func_start ScriptMenu_ShowPokemonPic
-ScriptMenu_ShowPokemonPic: @ 0x080E1DF4
+ScriptMenu_ShowPokemonPic:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1509,7 +1509,7 @@ ScriptMenu_ShowPokemonPic: @ 0x080E1DF4
 	b _080E1EAE
 	.align 2, 0
 _080E1E9C: .4byte Task_PokemonPicWindow
-_080E1EA0: .4byte 0x03005B60
+_080E1EA0: .4byte gTasks
 _080E1EA4: .4byte gSprites
 _080E1EA8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080E1EAC:
@@ -1523,7 +1523,7 @@ _080E1EAE:
 	thumb_func_end ScriptMenu_ShowPokemonPic
 
 	thumb_func_start ScriptMenu_GetPicboxWaitFunc
-ScriptMenu_GetPicboxWaitFunc: @ 0x080E1EB8
+ScriptMenu_GetPicboxWaitFunc:
 	push {lr}
 	ldr r0, _080E1EDC
 	bl FindTaskIdByFunc
@@ -1543,7 +1543,7 @@ ScriptMenu_GetPicboxWaitFunc: @ 0x080E1EB8
 	b _080E1EEA
 	.align 2, 0
 _080E1EDC: .4byte Task_PokemonPicWindow
-_080E1EE0: .4byte 0x03005B60
+_080E1EE0: .4byte gTasks
 _080E1EE4: .4byte IsPicboxClosed
 _080E1EE8:
 	movs r0, #0
@@ -1554,7 +1554,7 @@ _080E1EEA:
 	thumb_func_end ScriptMenu_GetPicboxWaitFunc
 
 	thumb_func_start IsPicboxClosed
-IsPicboxClosed: @ 0x080E1EF0
+IsPicboxClosed:
 	push {lr}
 	ldr r0, _080E1F04
 	bl FindTaskIdByFunc
@@ -1575,7 +1575,7 @@ _080E1F0A:
 	thumb_func_end IsPicboxClosed
 
 	thumb_func_start CreateWindowFromRect
-CreateWindowFromRect: @ 0x080E1F10
+CreateWindowFromRect:
 	push {r4, r5, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
@@ -1622,7 +1622,7 @@ CreateWindowFromRect: @ 0x080E1F10
 	thumb_func_end CreateWindowFromRect
 
 	thumb_func_start ClearToTransparentAndRemoveWindow
-ClearToTransparentAndRemoveWindow: @ 0x080E1F6C
+ClearToTransparentAndRemoveWindow:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1638,7 +1638,7 @@ ClearToTransparentAndRemoveWindow: @ 0x080E1F6C
 	thumb_func_end ClearToTransparentAndRemoveWindow
 
 	thumb_func_start DrawLinkServicesMultichoiceMenu
-DrawLinkServicesMultichoiceMenu: @ 0x080E1F88
+DrawLinkServicesMultichoiceMenu:
 	push {r4, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1750,7 +1750,7 @@ _080E206C: .4byte sCableClubOptions_NoRecordMix
 	thumb_func_end DrawLinkServicesMultichoiceMenu
 
 	thumb_func_start convert_pixel_width_to_tile_width
-convert_pixel_width_to_tile_width: @ 0x080E2070
+convert_pixel_width_to_tile_width:
 	push {lr}
 	ldr r0, _080E2090
 	bl FuncIsActiveTask
@@ -1776,7 +1776,7 @@ _080E209A:
 	thumb_func_end convert_pixel_width_to_tile_width
 
 	thumb_func_start CreateStartMenu
-CreateStartMenu: @ 0x080E20A0
+CreateStartMenu:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -1922,14 +1922,14 @@ _080E21D8: .4byte sScriptMenuText_MenuOptionPokedex
 _080E21DC: .4byte sScriptMenuText_MenuOptionPokemon
 _080E21E0: .4byte sScriptMenuText_MenuOptionBag
 _080E21E4: .4byte sScriptMenuText_MenuOptionPokenav
-_080E21E8: .4byte 0x03005AF0
+_080E21E8: .4byte gSaveBlock2Ptr
 _080E21EC: .4byte sScriptMenuText_MenuOptionSave
 _080E21F0: .4byte sScriptMenuText_MenuOptionOption
 _080E21F4: .4byte sScriptMenuText_MenuOptionExit
 	thumb_func_end CreateStartMenu
 
 	thumb_func_start InitMultichoiceNoWrap
-InitMultichoiceNoWrap: @ 0x080E21F8
+InitMultichoiceNoWrap:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r2, #0
@@ -1964,6 +1964,6 @@ InitMultichoiceNoWrap: @ 0x080E21F8
 	.align 2, 0
 _080E2238: .4byte sProcessInputDelay
 _080E223C: .4byte Task_HandleMultichoiceInput
-_080E2240: .4byte 0x03005B60
+_080E2240: .4byte gTasks
 	thumb_func_end InitMultichoiceNoWrap
 

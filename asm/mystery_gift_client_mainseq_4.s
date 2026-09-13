@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mainseq_4
-mainseq_4: @ 0x0801D44C
+mainseq_4:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -201,7 +201,7 @@ _0801D5BC:
 	bl ValidateEReaderTrainer
 	b .Lmainseq_4_Case0
 	.align 2, 0
-_0801D5F8: .4byte 0x03005AF0
+_0801D5F8: .4byte gSaveBlock2Ptr
 _0801D5FC: .4byte 0x00000BEC
 .Lmainseq_4_Case21:
 	ldr r0, _0801D61C

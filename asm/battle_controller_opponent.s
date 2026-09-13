@@ -4,13 +4,13 @@
 .syntax unified
 
 	thumb_func_start OpponentDummy
-OpponentDummy: @ 0x0805ED7C
+OpponentDummy:
 	bx lr
 	.align 2, 0
 	thumb_func_end OpponentDummy
 
 	thumb_func_start SetControllerToOpponent
-SetControllerToOpponent: @ 0x0805ED80
+SetControllerToOpponent:
 	ldr r1, _0805ED90
 	ldr r0, _0805ED94
 	ldrb r0, [r0]
@@ -20,13 +20,13 @@ SetControllerToOpponent: @ 0x0805ED80
 	str r1, [r0]
 	bx lr
 	.align 2, 0
-_0805ED90: .4byte 0x03005AC0
+_0805ED90: .4byte sRuntimeWork6
 _0805ED94: .4byte gActiveBattler
 _0805ED98: .4byte OpponentBufferRunCommand
 	thumb_func_end SetControllerToOpponent
 
 	thumb_func_start OpponentBufferRunCommand
-OpponentBufferRunCommand: @ 0x0805ED9C
+OpponentBufferRunCommand:
 	push {lr}
 	ldr r2, _0805EDD0
 	ldr r1, _0805EDD4
@@ -66,7 +66,7 @@ _0805EDE8:
 	thumb_func_end OpponentBufferRunCommand
 
 	thumb_func_start OpponentCompleteOnBattlerSpriteCallbackDummy
-OpponentCompleteOnBattlerSpriteCallbackDummy: @ 0x0805EDEC
+OpponentCompleteOnBattlerSpriteCallbackDummy:
 	push {lr}
 	ldr r2, _0805EE14
 	ldr r1, _0805EE18
@@ -95,7 +95,7 @@ _0805EE20: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end OpponentCompleteOnBattlerSpriteCallbackDummy
 
 	thumb_func_start OpponentCompleteOnBankSpriteCallbackDummy2
-OpponentCompleteOnBankSpriteCallbackDummy2: @ 0x0805EE24
+OpponentCompleteOnBankSpriteCallbackDummy2:
 	push {lr}
 	ldr r2, _0805EE4C
 	ldr r1, _0805EE50
@@ -124,7 +124,7 @@ _0805EE58: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end OpponentCompleteOnBankSpriteCallbackDummy2
 
 	thumb_func_start OpponentFreeTrainerSpriteAfterSlide
-OpponentFreeTrainerSpriteAfterSlide: @ 0x0805EE5C
+OpponentFreeTrainerSpriteAfterSlide:
 	push {r4, r5, r6, lr}
 	ldr r5, _0805EEB4
 	ldr r6, _0805EEB8
@@ -174,7 +174,7 @@ _0805EEC0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end OpponentFreeTrainerSpriteAfterSlide
 
 	thumb_func_start OpponentIntro_DelayAndEnd
-OpponentIntro_DelayAndEnd: @ 0x0805EEC4
+OpponentIntro_DelayAndEnd:
 	push {r4, lr}
 	ldr r4, _0805EF04
 	ldr r1, [r4]
@@ -212,7 +212,7 @@ _0805EF08: .4byte gActiveBattler
 	thumb_func_end OpponentIntro_DelayAndEnd
 
 	thumb_func_start OpponentIntro_WaitForShinyAnimAndHealthbox
-OpponentIntro_WaitForShinyAnimAndHealthbox: @ 0x0805EF0C
+OpponentIntro_WaitForShinyAnimAndHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -267,7 +267,7 @@ _0805EF6C:
 	.align 2, 0
 _0805EF70: .4byte gBattleTypeFlags
 _0805EF74: .4byte gSprites
-_0805EF78: .4byte 0x03005AD0
+_0805EF78: .4byte sRuntimeWork7
 _0805EF7C: .4byte gActiveBattler
 _0805EF80: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0805EF84:
@@ -410,7 +410,7 @@ _0805F026:
 	b _0805F108
 	.align 2, 0
 _0805F090: .4byte gSprites
-_0805F094: .4byte 0x03005AD0
+_0805F094: .4byte sRuntimeWork7
 _0805F098: .4byte gActiveBattler
 _0805F09C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0805F0A0: .4byte gBattleControllerOpponentHealthboxData
@@ -489,12 +489,12 @@ _0805F12A:
 _0805F138: .4byte 0x000027F9
 _0805F13C: .4byte gBattleSpritesDataPtr
 _0805F140: .4byte gActiveBattler
-_0805F144: .4byte 0x03005AC0
+_0805F144: .4byte sRuntimeWork6
 _0805F148: .4byte OpponentIntro_DelayAndEnd
 	thumb_func_end OpponentIntro_WaitForShinyAnimAndHealthbox
 
 	thumb_func_start OpponentIntro_TryShinyAnimShowHealthbox
-OpponentIntro_TryShinyAnimShowHealthbox: @ 0x0805F14C
+OpponentIntro_TryShinyAnimShowHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -738,8 +738,8 @@ _0805F33C: .4byte gBattlerPartyIndexes
 _0805F340: .4byte gEnemyParty
 _0805F344: .4byte gBattleTypeFlags
 _0805F348: .4byte 0x8040
-_0805F34C: .4byte 0x03005AD0
-_0805F350: .4byte 0x030074D0
+_0805F34C: .4byte sRuntimeWork7
+_0805F350: .4byte gMPlayInfo_BGM
 _0805F354:
 	ldr r0, _0805F3D8
 	ldr r1, _0805F3DC
@@ -807,13 +807,13 @@ _0805F39E:
 	mov sl, r1
 	b _0805F45A
 	.align 2, 0
-_0805F3D8: .4byte 0x030074D0
+_0805F3D8: .4byte gMPlayInfo_BGM
 _0805F3DC: .4byte 0x0000FFFF
 _0805F3E0: .4byte gBattleSpritesDataPtr
 _0805F3E4: .4byte gActiveBattler
 _0805F3E8: .4byte gBattleTypeFlags
 _0805F3EC: .4byte gSprites
-_0805F3F0: .4byte 0x03005ADC
+_0805F3F0: .4byte sRuntimeWork10
 _0805F3F4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0805F3F8: .4byte gBattlerSpriteIds
 _0805F3FC:
@@ -987,7 +987,7 @@ _0805F544:
 	bx r0
 	.align 2, 0
 _0805F554: .4byte gSprites
-_0805F558: .4byte 0x03005ADC
+_0805F558: .4byte sRuntimeWork10
 _0805F55C: .4byte gActiveBattler
 _0805F560: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0805F564: .4byte gBattlerSpriteIds
@@ -995,12 +995,12 @@ _0805F568: .4byte gBattleTypeFlags
 _0805F56C: .4byte gBattlerPartyIndexes
 _0805F570: .4byte gEnemyParty
 _0805F574: .4byte gBattleSpritesDataPtr
-_0805F578: .4byte 0x03005AC0
+_0805F578: .4byte sRuntimeWork6
 _0805F57C: .4byte OpponentIntro_WaitForShinyAnimAndHealthbox
 	thumb_func_end OpponentIntro_TryShinyAnimShowHealthbox
 
 	thumb_func_start OpponentTryShinyAnimAfterMonAnim
-OpponentTryShinyAnimAfterMonAnim: @ 0x0805F580
+OpponentTryShinyAnimAfterMonAnim:
 	push {r4, r5, lr}
 	ldr r2, _0805F63C
 	ldr r0, _0805F640
@@ -1104,7 +1104,7 @@ _0805F658: .4byte 0x000027F9
 	thumb_func_end OpponentTryShinyAnimAfterMonAnim
 
 	thumb_func_start OpponentCompleteOnHealthbarDone
-OpponentCompleteOnHealthbarDone: @ 0x0805F65C
+OpponentCompleteOnHealthbarDone:
 	push {r4, r5, r6, lr}
 	ldr r6, _0805F69C
 	ldrb r0, [r6]
@@ -1135,7 +1135,7 @@ OpponentCompleteOnHealthbarDone: @ 0x0805F65C
 	b _0805F6A8
 	.align 2, 0
 _0805F69C: .4byte gActiveBattler
-_0805F6A0: .4byte 0x03005AD0
+_0805F6A0: .4byte sRuntimeWork7
 _0805F6A4:
 	bl OpponentBufferExecCompleted
 _0805F6A8:
@@ -1146,7 +1146,7 @@ _0805F6A8:
 	thumb_func_end OpponentCompleteOnHealthbarDone
 
 	thumb_func_start OpponentHandleCmd38
-OpponentHandleCmd38: @ 0x0805F6B0
+OpponentHandleCmd38:
 	push {lr}
 	ldr r2, _0805F6E4
 	ldr r0, _0805F6E8
@@ -1175,11 +1175,11 @@ _0805F6DE:
 _0805F6E4: .4byte gSprites
 _0805F6E8: .4byte gBattlerSpriteIds
 _0805F6EC: .4byte gActiveBattler
-_0805F6F0: .4byte 0x03005AD0
+_0805F6F0: .4byte sRuntimeWork7
 	thumb_func_end OpponentHandleCmd38
 
 	thumb_func_start OpponentFreeMonSpriteAfterSwitchOutAnim
-OpponentFreeMonSpriteAfterSwitchOutAnim: @ 0x0805F6F4
+OpponentFreeMonSpriteAfterSwitchOutAnim:
 	push {r4, r5, r6, lr}
 	ldr r0, _0805F754
 	ldr r0, [r0]
@@ -1229,11 +1229,11 @@ _0805F754: .4byte gBattleSpritesDataPtr
 _0805F758: .4byte gActiveBattler
 _0805F75C: .4byte gBattlerSpriteIds
 _0805F760: .4byte gSprites
-_0805F764: .4byte 0x03005AD0
+_0805F764: .4byte sRuntimeWork7
 	thumb_func_end OpponentFreeMonSpriteAfterSwitchOutAnim
 
 	thumb_func_start OpponentCompleteOnInactiveTextPrinter
-OpponentCompleteOnInactiveTextPrinter: @ 0x0805F768
+OpponentCompleteOnInactiveTextPrinter:
 	push {lr}
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -1248,7 +1248,7 @@ _0805F77A:
 	thumb_func_end OpponentCompleteOnInactiveTextPrinter
 
 	thumb_func_start OpponentDoHitAnimBlinkSpriteEffect
-OpponentDoHitAnimBlinkSpriteEffect: @ 0x0805F780
+OpponentDoHitAnimBlinkSpriteEffect:
 	push {r4, lr}
 	ldr r1, _0805F7BC
 	ldr r0, _0805F7C0
@@ -1312,7 +1312,7 @@ _0805F7F6:
 	thumb_func_end OpponentDoHitAnimBlinkSpriteEffect
 
 	thumb_func_start OpponentSwitchIn_ShowSubstitute
-OpponentSwitchIn_ShowSubstitute: @ 0x0805F7FC
+OpponentSwitchIn_ShowSubstitute:
 	push {r4, lr}
 	ldr r2, _0805F850
 	ldr r0, _0805F854
@@ -1357,16 +1357,16 @@ _0805F848:
 	bx r0
 	.align 2, 0
 _0805F850: .4byte gSprites
-_0805F854: .4byte 0x03005AD0
+_0805F854: .4byte sRuntimeWork7
 _0805F858: .4byte gActiveBattler
 _0805F85C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0805F860: .4byte gBattleSpritesDataPtr
-_0805F864: .4byte 0x03005AC0
+_0805F864: .4byte sRuntimeWork6
 _0805F868: .4byte OpponentSwitchIn_HandleSoundAndEnd
 	thumb_func_end OpponentSwitchIn_ShowSubstitute
 
 	thumb_func_start OpponentSwitchIn_HandleSoundAndEnd
-OpponentSwitchIn_HandleSoundAndEnd: @ 0x0805F86C
+OpponentSwitchIn_HandleSoundAndEnd:
 	push {r4, lr}
 	ldr r0, _0805F8CC
 	ldr r0, [r0]
@@ -1421,12 +1421,12 @@ _0805F8D4: .4byte gSprites
 _0805F8D8: .4byte gBattlerSpriteIds
 _0805F8DC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0805F8E0: .4byte SpriteCallbackDummy_2
-_0805F8E4: .4byte 0x030074D0
+_0805F8E4: .4byte gMPlayInfo_BGM
 _0805F8E8: .4byte 0x0000FFFF
 	thumb_func_end OpponentSwitchIn_HandleSoundAndEnd
 
 	thumb_func_start OpponentSwitchIn_ShowHealthbox
-OpponentSwitchIn_ShowHealthbox: @ 0x0805F8EC
+OpponentSwitchIn_ShowHealthbox:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _0805F9B0
 	ldr r0, [r4]
@@ -1525,15 +1525,15 @@ _0805F9B8: .4byte gSprites
 _0805F9BC: .4byte gBattlerSpriteIds
 _0805F9C0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0805F9C4: .4byte 0x000027F9
-_0805F9C8: .4byte 0x03005AD0
+_0805F9C8: .4byte sRuntimeWork7
 _0805F9CC: .4byte gBattlerPartyIndexes
 _0805F9D0: .4byte gEnemyParty
-_0805F9D4: .4byte 0x03005AC0
+_0805F9D4: .4byte sRuntimeWork6
 _0805F9D8: .4byte OpponentSwitchIn_ShowSubstitute
 	thumb_func_end OpponentSwitchIn_ShowHealthbox
 
 	thumb_func_start OpponentSwitchIn_TryShinyAnim
-OpponentSwitchIn_TryShinyAnim: @ 0x0805F9DC
+OpponentSwitchIn_TryShinyAnim:
 	push {r4, r5, r6, lr}
 	ldr r6, _0805FA80
 	ldr r0, [r6]
@@ -1619,14 +1619,14 @@ _0805FA84: .4byte gActiveBattler
 _0805FA88: .4byte gBattlerPartyIndexes
 _0805FA8C: .4byte gEnemyParty
 _0805FA90: .4byte gSprites
-_0805FA94: .4byte 0x03005ADC
+_0805FA94: .4byte sRuntimeWork10
 _0805FA98: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_0805FA9C: .4byte 0x03005AC0
+_0805FA9C: .4byte sRuntimeWork6
 _0805FAA0: .4byte OpponentSwitchIn_ShowHealthbox
 	thumb_func_end OpponentSwitchIn_TryShinyAnim
 
 	thumb_func_start OpponentHandleCmd37
-OpponentHandleCmd37: @ 0x0805FAA4
+OpponentHandleCmd37:
 	push {lr}
 	ldr r0, _0805FACC
 	ldr r2, [r0]
@@ -1652,7 +1652,7 @@ _0805FAD0: .4byte gActiveBattler
 	thumb_func_end OpponentHandleCmd37
 
 	thumb_func_start OpponentHandleCmd39
-OpponentHandleCmd39: @ 0x0805FAD4
+OpponentHandleCmd39:
 	push {lr}
 	ldr r0, _0805FAFC
 	ldr r2, [r0]
@@ -1678,7 +1678,7 @@ _0805FB00: .4byte gActiveBattler
 	thumb_func_end OpponentHandleCmd39
 
 	thumb_func_start OpponentBufferExecCompleted
-OpponentBufferExecCompleted: @ 0x0805FB04
+OpponentBufferExecCompleted:
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _0805FB44
@@ -1709,7 +1709,7 @@ OpponentBufferExecCompleted: @ 0x0805FB04
 	strb r1, [r0]
 	b _0805FB6A
 	.align 2, 0
-_0805FB44: .4byte 0x03005AC0
+_0805FB44: .4byte sRuntimeWork6
 _0805FB48: .4byte gActiveBattler
 _0805FB4C: .4byte OpponentBufferRunCommand
 _0805FB50: .4byte gBattleTypeFlags
@@ -1735,7 +1735,7 @@ _0805FB78: .4byte gBitTable
 	thumb_func_end OpponentBufferExecCompleted
 
 	thumb_func_start OpponentHandleGetMonData
-OpponentHandleGetMonData: @ 0x0805FB7C
+OpponentHandleGetMonData:
 	push {r4, r5, r6, lr}
 	sub sp, #0x100
 	movs r6, #0
@@ -1794,7 +1794,7 @@ _0805FBD6:
 	thumb_func_end OpponentHandleGetMonData
 
 	thumb_func_start GetOpponentMonData
-GetOpponentMonData: @ 0x0805FBF0
+GetOpponentMonData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2727,7 +2727,7 @@ _08060398: .4byte gEnemyParty
 	thumb_func_end GetOpponentMonData
 
 	thumb_func_start OpponentHandleGetRawMonData
-OpponentHandleGetRawMonData: @ 0x0806039C
+OpponentHandleGetRawMonData:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x58
 	ldr r2, _08060414
@@ -2841,7 +2841,7 @@ _08060472:
 	thumb_func_end OpponentHandleSetMonData
 
 	thumb_func_start SetOpponentMonData
-SetOpponentMonData: @ 0x0806047C
+SetOpponentMonData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3880,7 +3880,7 @@ _08060D98: .4byte gEnemyParty
 	thumb_func_end SetOpponentMonData
 
 	thumb_func_start OpponentHandleSetRawMonData
-OpponentHandleSetRawMonData: @ 0x08060D9C
+OpponentHandleSetRawMonData:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _08060E00
 	ldr r7, _08060E04
@@ -3939,7 +3939,7 @@ _08060E0C: .4byte gEnemyParty
 	thumb_func_end OpponentHandleSetRawMonData
 
 	thumb_func_start OpponentHandleLoadMonSprite
-OpponentHandleLoadMonSprite: @ 0x08060E10
+OpponentHandleLoadMonSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4090,12 +4090,12 @@ _08060F50: .4byte gBattlerSpriteIds
 _08060F54: .4byte gSprites
 _08060F58: .4byte 0x0000FF10
 _08060F5C: .4byte gBattleMonForms
-_08060F60: .4byte 0x03005AC0
+_08060F60: .4byte sRuntimeWork6
 _08060F64: .4byte OpponentTryShinyAnimAfterMonAnim
 	thumb_func_end OpponentHandleLoadMonSprite
 
 	thumb_func_start OpponentHandleSwitchInAnim
-OpponentHandleSwitchInAnim: @ 0x08060F68
+OpponentHandleSwitchInAnim:
 	push {r4, lr}
 	ldr r4, _08060FB0
 	ldrb r0, [r4]
@@ -4135,12 +4135,12 @@ _08060FB0: .4byte gActiveBattler
 _08060FB4: .4byte gBattleStruct
 _08060FB8: .4byte gBattlerPartyIndexes
 _08060FBC: .4byte gBattleBufferA
-_08060FC0: .4byte 0x03005AC0
+_08060FC0: .4byte sRuntimeWork6
 _08060FC4: .4byte OpponentSwitchIn_TryShinyAnim
 	thumb_func_end OpponentHandleSwitchInAnim
 
 	thumb_func_start OpponentStartSendOutAnim
-OpponentStartSendOutAnim: @ 0x08060FC8
+OpponentStartSendOutAnim:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -4314,7 +4314,7 @@ _08061130: .4byte gBattlerPartyIndexes
 _08061134: .4byte gBattleBufferA
 _08061138: .4byte gEnemyParty
 _0806113C: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
-_08061140: .4byte 0x03005ADC
+_08061140: .4byte sRuntimeWork10
 _08061144: .4byte gMultiuseSpriteTemplate
 _08061148: .4byte gBattlerSpriteIds
 _0806114C: .4byte gSprites
@@ -4353,7 +4353,7 @@ OpponentHandleReturnMonToBall:
 _0806118C: .4byte gBattleBufferA
 _08061190: .4byte gActiveBattler
 _08061194: .4byte gBattleSpritesDataPtr
-_08061198: .4byte 0x03005AC0
+_08061198: .4byte sRuntimeWork6
 _0806119C: .4byte OpponentDoSwitchOutAnimation
 _080611A0:
 	ldr r5, _080611E4
@@ -4388,11 +4388,11 @@ _080611DC:
 	.align 2, 0
 _080611E4: .4byte gBattlerSpriteIds
 _080611E8: .4byte gSprites
-_080611EC: .4byte 0x03005AD0
+_080611EC: .4byte sRuntimeWork7
 	thumb_func_end OpponentHandleReturnMonToBall
 
 	thumb_func_start OpponentDoSwitchOutAnimation
-OpponentDoSwitchOutAnimation: @ 0x080611F0
+OpponentDoSwitchOutAnimation:
 	push {r4, r5, r6, lr}
 	ldr r6, _08061210
 	ldr r4, [r6]
@@ -4461,12 +4461,12 @@ _0806126E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08061274: .4byte 0x03005AC0
+_08061274: .4byte sRuntimeWork6
 _08061278: .4byte OpponentFreeMonSpriteAfterSwitchOutAnim
 	thumb_func_end OpponentDoSwitchOutAnimation
 
 	thumb_func_start OpponentHandleDrawTrainerPic
-OpponentHandleDrawTrainerPic: @ 0x0806127C
+OpponentHandleDrawTrainerPic:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4733,12 +4733,12 @@ _080614A8: .4byte gSprites
 _080614AC: .4byte 0x0000FF10
 _080614B0: .4byte gTrainerFrontPicPaletteTable
 _080614B4: .4byte SpriteCB_TrainerSlideIn
-_080614B8: .4byte 0x03005AC0
+_080614B8: .4byte sRuntimeWork6
 _080614BC: .4byte OpponentCompleteOnBattlerSpriteCallbackDummy
 	thumb_func_end OpponentHandleDrawTrainerPic
 
 	thumb_func_start OpponentHandleTrainerSlide
-OpponentHandleTrainerSlide: @ 0x080614C0
+OpponentHandleTrainerSlide:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -4982,12 +4982,12 @@ _080616BC: .4byte gSprites
 _080616C0: .4byte 0x0000FFFE
 _080616C4: .4byte gTrainerFrontPicPaletteTable
 _080616C8: .4byte SpriteCB_TrainerSlideIn
-_080616CC: .4byte 0x03005AC0
+_080616CC: .4byte sRuntimeWork6
 _080616D0: .4byte OpponentCompleteOnBankSpriteCallbackDummy2
 	thumb_func_end OpponentHandleTrainerSlide
 
 	thumb_func_start OpponentHandleTrainerSlideBack
-OpponentHandleTrainerSlideBack: @ 0x080616D4
+OpponentHandleTrainerSlideBack:
 	push {r4, r5, r6, lr}
 	ldr r6, _08061764
 	ldr r4, _08061768
@@ -5063,7 +5063,7 @@ _08061768: .4byte gActiveBattler
 _0806176C: .4byte gSprites
 _08061770: .4byte InitAndRunAnimFastLinearTranslation
 _08061774: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_08061778: .4byte 0x03005AC0
+_08061778: .4byte sRuntimeWork6
 _0806177C: .4byte OpponentFreeTrainerSpriteAfterSlide
 	thumb_func_end OpponentHandleTrainerSlideBack
 
@@ -5147,12 +5147,12 @@ _08061810:
 _08061818: .4byte gSprites
 _0806181C: .4byte gBattlerSpriteIds
 _08061820: .4byte SpriteCB_FaintOpponentMon
-_08061824: .4byte 0x03005AC0
+_08061824: .4byte sRuntimeWork6
 _08061828: .4byte OpponentHandleCmd38
 	thumb_func_end OpponentHandleFaintAnimation
 
 	thumb_func_start OpponentHandlePaletteFade
-OpponentHandlePaletteFade: @ 0x0806182C
+OpponentHandlePaletteFade:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -5188,7 +5188,7 @@ OpponentHandlePause:
 	thumb_func_end OpponentHandlePause
 
 	thumb_func_start OpponentHandleMoveAnimation
-OpponentHandleMoveAnimation: @ 0x0806185C
+OpponentHandleMoveAnimation:
 	push {r4, r5, r6, lr}
 	ldr r6, _08061940
 	ldrb r0, [r6]
@@ -5332,7 +5332,7 @@ _08061982:
 	bx r0
 	.align 2, 0
 _08061988: .4byte gBattleSpritesDataPtr
-_0806198C: .4byte 0x03005AC0
+_0806198C: .4byte sRuntimeWork6
 _08061990: .4byte OpponentDoMoveAnimation
 	thumb_func_end OpponentHandleMoveAnimation
 
@@ -5529,7 +5529,7 @@ _08061B08:
 	thumb_func_end OpponentDoMoveAnimation
 
 	thumb_func_start OpponentHandlePrintString
-OpponentHandlePrintString: @ 0x08061B18
+OpponentHandlePrintString:
 	push {r4, r5, lr}
 	ldr r0, _08061B58
 	movs r1, #0
@@ -5564,12 +5564,12 @@ _08061B5C: .4byte gBattle_BG0_Y
 _08061B60: .4byte gActiveBattler
 _08061B64: .4byte gBattleBufferA + 2
 _08061B68: .4byte gDisplayedStringBattle
-_08061B6C: .4byte 0x03005AC0
+_08061B6C: .4byte sRuntimeWork6
 _08061B70: .4byte OpponentCompleteOnInactiveTextPrinter
 	thumb_func_end OpponentHandlePrintString
 
 	thumb_func_start OpponentHandlePrintSelectionString
-OpponentHandlePrintSelectionString: @ 0x08061B74
+OpponentHandlePrintSelectionString:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -5578,7 +5578,7 @@ OpponentHandlePrintSelectionString: @ 0x08061B74
 	thumb_func_end OpponentHandlePrintSelectionString
 
 	thumb_func_start OpponentHandleChooseAction
-OpponentHandleChooseAction: @ 0x08061B80
+OpponentHandleChooseAction:
 	push {lr}
 	bl AI_TrySwitchOrUseItem
 	bl OpponentBufferExecCompleted
@@ -5588,7 +5588,7 @@ OpponentHandleChooseAction: @ 0x08061B80
 	thumb_func_end OpponentHandleChooseAction
 
 	thumb_func_start OpponentHandleYesNoBox
-OpponentHandleYesNoBox: @ 0x08061B90
+OpponentHandleYesNoBox:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -5597,7 +5597,7 @@ OpponentHandleYesNoBox: @ 0x08061B90
 	thumb_func_end OpponentHandleYesNoBox
 
 	thumb_func_start OpponentHandleChooseMove
-OpponentHandleChooseMove: @ 0x08061B9C
+OpponentHandleChooseMove:
 	push {r4, r5, r6, lr}
 	ldr r0, _08061BC4
 	ldr r2, [r0]
@@ -5805,7 +5805,7 @@ _08061D3A:
 	thumb_func_end OpponentHandleChooseMove
 
 	thumb_func_start OpponentHandleChooseItem
-OpponentHandleChooseItem: @ 0x08061D40
+OpponentHandleChooseItem:
 	push {lr}
 	ldr r0, _08061D64
 	ldrb r0, [r0]
@@ -5827,7 +5827,7 @@ _08061D68: .4byte gBattleStruct
 	thumb_func_end OpponentHandleChooseItem
 
 	thumb_func_start OpponentHandleChoosePokemon
-OpponentHandleChoosePokemon: @ 0x08061D6C
+OpponentHandleChoosePokemon:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08061DAC
 	ldrb r0, [r0]
@@ -5953,7 +5953,7 @@ _08061E68: .4byte gBattleStruct
 	thumb_func_end OpponentHandleChoosePokemon
 
 	thumb_func_start OpponentHandleCmd23
-OpponentHandleCmd23: @ 0x08061E6C
+OpponentHandleCmd23:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -5962,7 +5962,7 @@ OpponentHandleCmd23: @ 0x08061E6C
 	thumb_func_end OpponentHandleCmd23
 
 	thumb_func_start OpponentHandleHealthBarUpdate
-OpponentHandleHealthBarUpdate: @ 0x08061E78
+OpponentHandleHealthBarUpdate:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6024,7 +6024,7 @@ _08061EF4: .4byte gActiveBattler
 _08061EF8: .4byte 0x00007FFF
 _08061EFC: .4byte gBattlerPartyIndexes
 _08061F00: .4byte gEnemyParty
-_08061F04: .4byte 0x03005AD0
+_08061F04: .4byte sRuntimeWork7
 _08061F08:
 	ldr r1, _08061F50
 	lsls r0, r4, #1
@@ -6063,14 +6063,14 @@ _08061F32:
 	.align 2, 0
 _08061F50: .4byte gBattlerPartyIndexes
 _08061F54: .4byte gEnemyParty
-_08061F58: .4byte 0x03005AD0
-_08061F5C: .4byte 0x03005AC0
+_08061F58: .4byte sRuntimeWork7
+_08061F5C: .4byte sRuntimeWork6
 _08061F60: .4byte gActiveBattler
 _08061F64: .4byte OpponentCompleteOnHealthbarDone
 	thumb_func_end OpponentHandleHealthBarUpdate
 
 	thumb_func_start OpponentHandleExpUpdate
-OpponentHandleExpUpdate: @ 0x08061F68
+OpponentHandleExpUpdate:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6079,7 +6079,7 @@ OpponentHandleExpUpdate: @ 0x08061F68
 	thumb_func_end OpponentHandleExpUpdate
 
 	thumb_func_start OpponentHandleStatusIconUpdate
-OpponentHandleStatusIconUpdate: @ 0x08061F74
+OpponentHandleStatusIconUpdate:
 	push {r4, lr}
 	ldr r4, _08061FD0
 	ldrb r0, [r4]
@@ -6126,16 +6126,16 @@ _08061FC8:
 	bx r0
 	.align 2, 0
 _08061FD0: .4byte gActiveBattler
-_08061FD4: .4byte 0x03005AD0
+_08061FD4: .4byte sRuntimeWork7
 _08061FD8: .4byte gBattlerPartyIndexes
 _08061FDC: .4byte gEnemyParty
 _08061FE0: .4byte gBattleSpritesDataPtr
-_08061FE4: .4byte 0x03005AC0
+_08061FE4: .4byte sRuntimeWork6
 _08061FE8: .4byte OpponentHandleCmd37
 	thumb_func_end OpponentHandleStatusIconUpdate
 
 	thumb_func_start OpponentHandleStatusAnimation
-OpponentHandleStatusAnimation: @ 0x08061FEC
+OpponentHandleStatusAnimation:
 	push {r4, r5, lr}
 	ldr r5, _08062044
 	ldrb r0, [r5]
@@ -6181,7 +6181,7 @@ _0806203C:
 	.align 2, 0
 _08062044: .4byte gActiveBattler
 _08062048: .4byte gBattleBufferA
-_0806204C: .4byte 0x03005AC0
+_0806204C: .4byte sRuntimeWork6
 _08062050: .4byte OpponentHandleCmd37
 	thumb_func_end OpponentHandleStatusAnimation
 
@@ -6204,7 +6204,7 @@ OpponentHandleDataTransfer:
 	thumb_func_end OpponentHandleDataTransfer
 
 	thumb_func_start OpponentHandleDMA3Transfer
-OpponentHandleDMA3Transfer: @ 0x0806206C
+OpponentHandleDMA3Transfer:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6240,7 +6240,7 @@ OpponentHandleTwoReturnValues:
 	thumb_func_end OpponentHandleTwoReturnValues
 
 	thumb_func_start OpponentHandleChosenMonReturnValue
-OpponentHandleChosenMonReturnValue: @ 0x0806209C
+OpponentHandleChosenMonReturnValue:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6249,7 +6249,7 @@ OpponentHandleChosenMonReturnValue: @ 0x0806209C
 	thumb_func_end OpponentHandleChosenMonReturnValue
 
 	thumb_func_start OpponentHandleOneReturnValue
-OpponentHandleOneReturnValue: @ 0x080620A8
+OpponentHandleOneReturnValue:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6258,7 +6258,7 @@ OpponentHandleOneReturnValue: @ 0x080620A8
 	thumb_func_end OpponentHandleOneReturnValue
 
 	thumb_func_start OpponentHandleOneReturnValue_Duplicate
-OpponentHandleOneReturnValue_Duplicate: @ 0x080620B4
+OpponentHandleOneReturnValue_Duplicate:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6267,7 +6267,7 @@ OpponentHandleOneReturnValue_Duplicate: @ 0x080620B4
 	thumb_func_end OpponentHandleOneReturnValue_Duplicate
 
 	thumb_func_start OpponentHandleClearUnkVar
-OpponentHandleClearUnkVar: @ 0x080620C0
+OpponentHandleClearUnkVar:
 	push {lr}
 	ldr r2, _080620D8
 	ldrb r1, [r2]
@@ -6283,7 +6283,7 @@ _080620D8: .4byte gUnusedControllerStruct
 	thumb_func_end OpponentHandleClearUnkVar
 
 	thumb_func_start OpponentHandleSetUnkVar
-OpponentHandleSetUnkVar: @ 0x080620DC
+OpponentHandleSetUnkVar:
 	push {lr}
 	ldr r3, _08062108
 	ldr r1, _0806210C
@@ -6326,7 +6326,7 @@ _08062128: .4byte gUnusedControllerStruct
 	thumb_func_end OpponentHandleClearUnkFlag
 
 	thumb_func_start OpponentHandleToggleUnkFlag
-OpponentHandleToggleUnkFlag: @ 0x0806212C
+OpponentHandleToggleUnkFlag:
 	push {lr}
 	ldr r3, _08062150
 	ldr r1, [r3]
@@ -6398,12 +6398,12 @@ _080621B2:
 	bx r0
 	.align 2, 0
 _080621B8: .4byte gDoingBattleAnim
-_080621BC: .4byte 0x03005AC0
+_080621BC: .4byte sRuntimeWork6
 _080621C0: .4byte OpponentDoHitAnimBlinkSpriteEffect
 	thumb_func_end OpponentHandleHitAnimation
 
 	thumb_func_start OpponentHandleCantSwitch
-OpponentHandleCantSwitch: @ 0x080621C4
+OpponentHandleCantSwitch:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6412,7 +6412,7 @@ OpponentHandleCantSwitch: @ 0x080621C4
 	thumb_func_end OpponentHandleCantSwitch
 
 	thumb_func_start OpponentHandlePlaySE
-OpponentHandlePlaySE: @ 0x080621D0
+OpponentHandlePlaySE:
 	push {r4, lr}
 	ldr r4, _0806220C
 	ldrb r0, [r4]
@@ -6522,7 +6522,7 @@ _080622A8: .4byte gEnemyParty
 	thumb_func_end OpponentHandleFaintingCry
 
 	thumb_func_start OpponentHandleIntroSlide
-OpponentHandleIntroSlide: @ 0x080622AC
+OpponentHandleIntroSlide:
 	push {lr}
 	ldr r1, _080622D4
 	ldr r0, _080622D8
@@ -6547,7 +6547,7 @@ _080622DC: .4byte gIntroSlideFlags
 	thumb_func_end OpponentHandleIntroSlide
 
 	thumb_func_start OpponentHandleIntroTrainerBallThrow
-OpponentHandleIntroTrainerBallThrow: @ 0x080622E0
+OpponentHandleIntroTrainerBallThrow:
 	push {r4, r5, r6, lr}
 	ldr r5, _080623C0
 	ldr r6, _080623C4
@@ -6665,16 +6665,16 @@ _080623C8: .4byte gSprites
 _080623CC: .4byte InitAndRunAnimFastLinearTranslation
 _080623D0: .4byte OpponentSpriteCB_FreeOpponentSprite
 _080623D4: .4byte OpponentTask_StartSendOutAnim
-_080623D8: .4byte 0x03005B60
+_080623D8: .4byte gTasks
 _080623DC: .4byte gBattleSpritesDataPtr
 _080623E0: .4byte gBattlerStatusSummaryTaskId
 _080623E4: .4byte Task_HidePartyStatusSummary
-_080623E8: .4byte 0x03005AC0
+_080623E8: .4byte sRuntimeWork6
 _080623EC: .4byte OpponentDummy
 	thumb_func_end OpponentHandleIntroTrainerBallThrow
 
 	thumb_func_start OpponentSpriteCB_FreeOpponentSprite
-OpponentSpriteCB_FreeOpponentSprite: @ 0x080623F0
+OpponentSpriteCB_FreeOpponentSprite:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #6]
@@ -6689,7 +6689,7 @@ OpponentSpriteCB_FreeOpponentSprite: @ 0x080623F0
 	thumb_func_end OpponentSpriteCB_FreeOpponentSprite
 
 	thumb_func_start OpponentTask_StartSendOutAnim
-OpponentTask_StartSendOutAnim: @ 0x0806240C
+OpponentTask_StartSendOutAnim:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6740,7 +6740,7 @@ _08062450:
 	b _080624C4
 	.align 2, 0
 _08062470: .4byte gActiveBattler
-_08062474: .4byte 0x03005B60
+_08062474: .4byte gTasks
 _08062478: .4byte gBattleTypeFlags
 _0806247C: .4byte gBattleBufferA
 _08062480: .4byte gBattlerPartyIndexes
@@ -6796,13 +6796,13 @@ _080624C4:
 	.align 2, 0
 _080624E8: .4byte gBattleBufferA
 _080624EC: .4byte gBattlerPartyIndexes
-_080624F0: .4byte 0x03005AC0
+_080624F0: .4byte sRuntimeWork6
 _080624F4: .4byte gActiveBattler
 _080624F8: .4byte OpponentIntro_TryShinyAnimShowHealthbox
 	thumb_func_end OpponentTask_StartSendOutAnim
 
 	thumb_func_start OpponentHandleDrawPartyStatusSummary
-OpponentHandleDrawPartyStatusSummary: @ 0x080624FC
+OpponentHandleDrawPartyStatusSummary:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _08062524
 	ldr r0, _08062528
@@ -6932,7 +6932,7 @@ _080625F6:
 _080625FC: .4byte gBattleBufferA + 4
 _08062600: .4byte gBattlerStatusSummaryTaskId
 _08062604: .4byte gBattleSpritesDataPtr
-_08062608: .4byte 0x03005AC0
+_08062608: .4byte sRuntimeWork6
 _0806260C: .4byte OpponentEndDrawPartyStatusSummary
 	thumb_func_end OpponentHandleDrawPartyStatusSummary
 
@@ -7008,13 +7008,13 @@ _0806268A:
 	.align 2, 0
 _08062694: .4byte gBattleSpritesDataPtr
 _08062698: .4byte gActiveBattler
-_0806269C: .4byte 0x03005B60
+_0806269C: .4byte gTasks
 _080626A0: .4byte gBattlerStatusSummaryTaskId
 _080626A4: .4byte Task_HidePartyStatusSummary
 	thumb_func_end OpponentHandleHidePartyStatusSummary
 
 	thumb_func_start OpponentHandleEndBounceEffect
-OpponentHandleEndBounceEffect: @ 0x080626A8
+OpponentHandleEndBounceEffect:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -7023,7 +7023,7 @@ OpponentHandleEndBounceEffect: @ 0x080626A8
 	thumb_func_end OpponentHandleEndBounceEffect
 
 	thumb_func_start OpponentHandleSpriteInvisibility
-OpponentHandleSpriteInvisibility: @ 0x080626B4
+OpponentHandleSpriteInvisibility:
 	push {r4, lr}
 	ldr r4, _08062704
 	ldrb r0, [r4]
@@ -7118,12 +7118,12 @@ _0806276C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08062774: .4byte 0x03005AC0
+_08062774: .4byte sRuntimeWork6
 _08062778: .4byte OpponentHandleCmd39
 	thumb_func_end OpponentHandleBattleAnimation
 
 	thumb_func_start OpponentHandleLinkStandbyMsg
-OpponentHandleLinkStandbyMsg: @ 0x0806277C
+OpponentHandleLinkStandbyMsg:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -7170,11 +7170,11 @@ _080627BE:
 _080627C8: .4byte gBattleTypeFlags
 _080627CC: .4byte gMain
 _080627D0: .4byte 0x439
-_080627D4: .4byte 0x03005A60
+_080627D4: .4byte sRuntimeWork1
 	thumb_func_end OpponentHandleEndLinkBattle
 
 	thumb_func_start OpponentCmdEnd
-OpponentCmdEnd: @ 0x080627D8
+OpponentCmdEnd:
 	bx lr
 	.align 2, 0
 	thumb_func_end OpponentCmdEnd

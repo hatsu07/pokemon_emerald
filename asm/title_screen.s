@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start SpriteCB_VersionBannerLeft
-SpriteCB_VersionBannerLeft: @ 0x080A9CD4
+SpriteCB_VersionBannerLeft:
 	push {lr}
 	adds r3, r0, #0
 	ldr r2, _080A9D00
@@ -27,7 +27,7 @@ SpriteCB_VersionBannerLeft: @ 0x080A9CD4
 	strh r0, [r3, #0x22]
 	b _080A9D32
 	.align 2, 0
-_080A9D00: .4byte 0x03005B60
+_080A9D00: .4byte gTasks
 _080A9D04:
 	ldrh r1, [r3, #0x22]
 	movs r2, #0x22
@@ -61,7 +61,7 @@ _080A9D38: .4byte gTitleScreenAlphaBlend
 	thumb_func_end SpriteCB_VersionBannerLeft
 
 	thumb_func_start SpriteCB_VersionBannerRight
-SpriteCB_VersionBannerRight: @ 0x080A9D3C
+SpriteCB_VersionBannerRight:
 	push {lr}
 	adds r3, r0, #0
 	ldr r2, _080A9D64
@@ -83,7 +83,7 @@ SpriteCB_VersionBannerRight: @ 0x080A9D3C
 	movs r0, #0x30
 	b _080A9D74
 	.align 2, 0
-_080A9D64: .4byte 0x03005B60
+_080A9D64: .4byte gTasks
 _080A9D68:
 	ldrh r1, [r3, #0x22]
 	movs r2, #0x22
@@ -100,7 +100,7 @@ _080A9D76:
 	thumb_func_end SpriteCB_VersionBannerRight
 
 	thumb_func_start SpriteCB_PressStartCopyrightBanner
-SpriteCB_PressStartCopyrightBanner: @ 0x080A9D7C
+SpriteCB_PressStartCopyrightBanner:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0x2e
@@ -134,7 +134,7 @@ _080A9DB0:
 	thumb_func_end SpriteCB_PressStartCopyrightBanner
 
 	thumb_func_start CreatePressStartBanner
-CreatePressStartBanner: @ 0x080A9DB4
+CreatePressStartBanner:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	ldr r2, _080A9E04
@@ -180,7 +180,7 @@ _080A9E0C: .4byte gSprites
 	thumb_func_end CreatePressStartBanner
 
 	thumb_func_start CreateCopyrightBanner
-CreateCopyrightBanner: @ 0x080A9E10
+CreateCopyrightBanner:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	ldr r2, _080A9E60
@@ -226,7 +226,7 @@ _080A9E68: .4byte gSprites
 	thumb_func_end CreateCopyrightBanner
 
 	thumb_func_start SpriteCB_PokemonLogoShine
-SpriteCB_PokemonLogoShine: @ 0x080A9E6C
+SpriteCB_PokemonLogoShine:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldrh r2, [r3, #0x20]
@@ -322,7 +322,7 @@ _080A9F18: .4byte gPlttBufferFaded
 	thumb_func_end SpriteCB_PokemonLogoShine
 
 	thumb_func_start SpriteCB_PokemonLogoShine2
-SpriteCB_PokemonLogoShine2: @ 0x080A9F1C
+SpriteCB_PokemonLogoShine2:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r3, [r2, #0x20]
@@ -347,7 +347,7 @@ _080A9F3E:
 	thumb_func_end SpriteCB_PokemonLogoShine2
 
 	thumb_func_start StartPokemonLogoShine
-StartPokemonLogoShine: @ 0x080A9F44
+StartPokemonLogoShine:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -478,7 +478,7 @@ _080AA044: .4byte SpriteCB_PokemonLogoShine2
 	thumb_func_end StartPokemonLogoShine
 
 	thumb_func_start CB2_GoToClearSaveDataScreen
-CB2_GoToClearSaveDataScreen: @ 0x080AA048
+CB2_GoToClearSaveDataScreen:
 	push {lr}
 	bl ScanlineEffect_InitHBlankDmaTransfer
 	bl LoadOam
@@ -495,7 +495,7 @@ _080AA068: .4byte gBattle_BG1_Y
 	thumb_func_end CB2_GoToClearSaveDataScreen
 
 	thumb_func_start CB2_InitTitleScreen
-CB2_InitTitleScreen: @ 0x080AA06C
+CB2_InitTitleScreen:
 	push {r4, r5, lr}
 	sub sp, #0x14
 	ldr r0, _080AA088
@@ -607,7 +607,7 @@ _080AA08C: .4byte .LCB2_InitTitleScreen_JumpTable
 	b _080AA3F2
 	.align 2, 0
 _080AA170: .4byte 0x00007FFF
-_080AA174: .4byte 0x040000D4
+_080AA174: .4byte REG_DMA3
 _080AA178: .4byte 0x8100C000
 _080AA17C: .4byte 0x85000100
 _080AA180: .4byte PLTT + 0x2
@@ -680,12 +680,12 @@ _080AA230: .4byte gTitleScreenBgPalettes
 _080AA234: .4byte gTitleScreenRayquaza_Gfx
 _080AA238: .4byte VRAM + 0x8000
 _080AA23C: .4byte gTitleScreenRayquaza_Tilemap
-_080AA240: .4byte 0x0600D000
+_080AA240: .4byte VRAM + 0xD000
 _080AA244: .4byte gTitleScreenClouds_Gfx
-_080AA248: .4byte 0x0600C000
+_080AA248: .4byte VRAM + 0xC000
 _080AA24C: .4byte gTitleScreenClouds_Tilemap
-_080AA250: .4byte 0x0600D800
-_080AA254: .4byte 0x030030BC
+_080AA250: .4byte VRAM + 0xD800
+_080AA254: .4byte gReservedSpritePaletteCount
 _080AA258: .4byte sSpriteSheet_EmeraldVersion
 _080AA25C: .4byte sSpriteSheet_PressStart
 _080AA260: .4byte sPokemonLogoShineSpriteSheet
@@ -720,7 +720,7 @@ _080AA268: .4byte gMain
 	b _080AA3F2
 	.align 2, 0
 _080AA2A4: .4byte Task_TitleScreenPhase1
-_080AA2A8: .4byte 0x03005B60
+_080AA2A8: .4byte gTasks
 _080AA2AC: .4byte 0x0000FFF0
 _080AA2B0: .4byte gMain
 .LCB2_InitTitleScreen_Case3:
@@ -857,7 +857,7 @@ _080AA3FC: .4byte CB2_GoToCopyrightScreen
 	thumb_func_end CB2_InitTitleScreen
 
 	thumb_func_start CB2_GoToCopyrightScreen
-CB2_GoToCopyrightScreen: @ 0x080AA400
+CB2_GoToCopyrightScreen:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -869,7 +869,7 @@ CB2_GoToCopyrightScreen: @ 0x080AA400
 	thumb_func_end CB2_GoToCopyrightScreen
 
 	thumb_func_start Task_TitleScreenPhase1
-Task_TitleScreenPhase1: @ 0x080AA418
+Task_TitleScreenPhase1:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -915,7 +915,7 @@ _080AA450:
 	b _080AA47E
 	.align 2, 0
 _080AA46C: .4byte gMain
-_080AA470: .4byte 0x03005B60
+_080AA470: .4byte gTasks
 _080AA474:
 	cmp r0, #0x40
 	bne _080AA47E
@@ -931,7 +931,7 @@ _080AA47E:
 	strh r0, [r1, #8]
 	b _080AA50A
 	.align 2, 0
-_080AA490: .4byte 0x03005B60
+_080AA490: .4byte gTasks
 _080AA494:
 	ldr r1, _080AA510
 	movs r0, #0
@@ -998,7 +998,7 @@ _080AA524: .4byte Task_TitleScreenPhase2
 	thumb_func_end Task_TitleScreenPhase1
 
 	thumb_func_start Task_TitleScreenPhase2
-Task_TitleScreenPhase2: @ 0x080AA528
+Task_TitleScreenPhase2:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1043,7 +1043,7 @@ _080AA560:
 	b _080AA5BA
 	.align 2, 0
 _080AA578: .4byte gMain
-_080AA57C: .4byte 0x03005B60
+_080AA57C: .4byte gTasks
 _080AA580:
 	movs r0, #1
 	strh r0, [r5, #0xa]
@@ -1137,11 +1137,11 @@ _080AA63C: .4byte 0x2142
 _080AA640: .4byte 0x00000F06
 _080AA644: .4byte 0x1741
 _080AA648: .4byte Task_TitleScreenPhase3
-_080AA64C: .4byte 0x03005B60
+_080AA64C: .4byte gTasks
 	thumb_func_end Task_TitleScreenPhase2
 
 	thumb_func_start Task_TitleScreenPhase3
-Task_TitleScreenPhase3: @ 0x080AA650
+Task_TitleScreenPhase3:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1292,16 +1292,16 @@ _080AA794:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA79C: .4byte 0x03005B60
+_080AA79C: .4byte gTasks
 _080AA7A0: .4byte gBattle_BG1_Y
 _080AA7A4: .4byte gBattle_BG1_X
-_080AA7A8: .4byte 0x030074D0
+_080AA7A8: .4byte gMPlayInfo_BGM
 _080AA7AC: .4byte 0x0000FFFF
 _080AA7B0: .4byte CB2_GoToResetRtcScreen
 	thumb_func_end Task_TitleScreenPhase3
 
 	thumb_func_start CB2_GoToMainMenu
-CB2_GoToMainMenu: @ 0x080AA7B4
+CB2_GoToMainMenu:
 	push {lr}
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -1317,7 +1317,7 @@ _080AA7CC: .4byte CB2_InitMainMenu
 	thumb_func_end CB2_GoToMainMenu
 
 	thumb_func_start CB2_GoToResetRtcScreen
-CB2_GoToResetRtcScreen: @ 0x080AA7D0
+CB2_GoToResetRtcScreen:
 	push {lr}
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -1333,7 +1333,7 @@ _080AA7E8: .4byte CB2_InitCopyrightScreenAfterTitleScreen
 	thumb_func_end CB2_GoToResetRtcScreen
 
 	thumb_func_start CB2_FadeToClearSaveDataScreen
-CB2_FadeToClearSaveDataScreen: @ 0x080AA7EC
+CB2_FadeToClearSaveDataScreen:
 	push {lr}
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -1349,7 +1349,7 @@ _080AA804: .4byte CB2_InitClearSaveDataScreen
 	thumb_func_end CB2_FadeToClearSaveDataScreen
 
 	thumb_func_start CB2_GoToResetRtcScreenFromTitle
-CB2_GoToResetRtcScreenFromTitle: @ 0x080AA808
+CB2_GoToResetRtcScreenFromTitle:
 	push {lr}
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -1365,7 +1365,7 @@ _080AA820: .4byte CB2_InitResetRtcScreen
 	thumb_func_end CB2_GoToResetRtcScreenFromTitle
 
 	thumb_func_start CB2_GoToBerryFixScreen
-CB2_GoToBerryFixScreen: @ 0x080AA824
+CB2_GoToBerryFixScreen:
 	push {lr}
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -1382,7 +1382,7 @@ _080AA840: .4byte berry_fix_bg_hide
 	thumb_func_end CB2_GoToBerryFixScreen
 
 	thumb_func_start UpdateLegendaryMarkingColor
-UpdateLegendaryMarkingColor: @ 0x080AA844
+UpdateLegendaryMarkingColor:
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ResetTilesetAnimBuffer
-ResetTilesetAnimBuffer: @ 0x080A021C
+ResetTilesetAnimBuffer:
 	push {lr}
 	sub sp, #4
 	ldr r1, _080A023C
@@ -20,13 +20,13 @@ ResetTilesetAnimBuffer: @ 0x080A021C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A023C: .4byte 0x03000F34
+_080A023C: .4byte sTilesetAnimsWork1
 _080A0240: .4byte sTilesetDMA3TransferBuffer
-_080A0244: .4byte 0x0500003C
+_080A0244: .4byte PLTT + 0x3C
 	thumb_func_end ResetTilesetAnimBuffer
 
 	thumb_func_start AppendTilesetAnimToBuffer
-AppendTilesetAnimToBuffer: @ 0x080A0248
+AppendTilesetAnimToBuffer:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -64,12 +64,12 @@ _080A0288:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A0290: .4byte 0x03000F34
+_080A0290: .4byte sTilesetAnimsWork1
 _080A0294: .4byte sTilesetDMA3TransferBuffer
 	thumb_func_end AppendTilesetAnimToBuffer
 
 	thumb_func_start TransferTilesetAnimsBuffer
-TransferTilesetAnimsBuffer: @ 0x080A0298
+TransferTilesetAnimsBuffer:
 	push {r4, r5, r6, lr}
 	movs r3, #0
 	ldr r4, _080A02D4
@@ -103,13 +103,13 @@ _080A02CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A02D4: .4byte 0x03000F34
-_080A02D8: .4byte 0x040000D4
+_080A02D4: .4byte sTilesetAnimsWork1
+_080A02D8: .4byte REG_DMA3
 _080A02DC: .4byte sTilesetDMA3TransferBuffer
 	thumb_func_end TransferTilesetAnimsBuffer
 
 	thumb_func_start InitTilesetAnimations
-InitTilesetAnimations: @ 0x080A02E0
+InitTilesetAnimations:
 	push {lr}
 	bl ResetTilesetAnimBuffer
 	bl _InitPrimaryTilesetAnimation
@@ -120,7 +120,7 @@ InitTilesetAnimations: @ 0x080A02E0
 	thumb_func_end InitTilesetAnimations
 
 	thumb_func_start InitSecondaryTilesetAnimation
-InitSecondaryTilesetAnimation: @ 0x080A02F4
+InitSecondaryTilesetAnimation:
 	push {lr}
 	bl _InitSecondaryTilesetAnimation
 	pop {r0}
@@ -129,7 +129,7 @@ InitSecondaryTilesetAnimation: @ 0x080A02F4
 	thumb_func_end InitSecondaryTilesetAnimation
 
 	thumb_func_start UpdateTilesetAnimations
-UpdateTilesetAnimations: @ 0x080A0300
+UpdateTilesetAnimations:
 	push {r4, lr}
 	bl ResetTilesetAnimBuffer
 	ldr r2, _080A0358
@@ -176,16 +176,16 @@ _080A0352:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A0358: .4byte 0x03000F36
-_080A035C: .4byte 0x03000F38
-_080A0360: .4byte 0x03000F3A
-_080A0364: .4byte 0x03000F3C
-_080A0368: .4byte 0x03000F40
-_080A036C: .4byte 0x03000F44
+_080A0358: .4byte sTilesetAnimsWork2
+_080A035C: .4byte sTilesetAnimsWork3
+_080A0360: .4byte sTilesetAnimsWork4
+_080A0364: .4byte sTilesetAnimsWork5
+_080A0368: .4byte sTilesetAnimsWork6
+_080A036C: .4byte sTilesetAnimsWork7
 	thumb_func_end UpdateTilesetAnimations
 
 	thumb_func_start _InitPrimaryTilesetAnimation
-_InitPrimaryTilesetAnimation: @ 0x080A0370
+_InitPrimaryTilesetAnimation:
 	push {lr}
 	ldr r0, _080A039C
 	movs r1, #0
@@ -208,14 +208,14 @@ _080A0396:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A039C: .4byte 0x03000F36
-_080A03A0: .4byte 0x03000F38
-_080A03A4: .4byte 0x03000F40
+_080A039C: .4byte sTilesetAnimsWork2
+_080A03A0: .4byte sTilesetAnimsWork3
+_080A03A4: .4byte sTilesetAnimsWork6
 _080A03A8: .4byte gMapHeader
 	thumb_func_end _InitPrimaryTilesetAnimation
 
 	thumb_func_start _InitSecondaryTilesetAnimation
-_InitSecondaryTilesetAnimation: @ 0x080A03AC
+_InitSecondaryTilesetAnimation:
 	push {lr}
 	ldr r0, _080A03D8
 	movs r1, #0
@@ -238,14 +238,14 @@ _080A03D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A03D8: .4byte 0x03000F3A
-_080A03DC: .4byte 0x03000F3C
-_080A03E0: .4byte 0x03000F44
+_080A03D8: .4byte sTilesetAnimsWork4
+_080A03DC: .4byte sTilesetAnimsWork5
+_080A03E0: .4byte sTilesetAnimsWork7
 _080A03E4: .4byte gMapHeader
 	thumb_func_end _InitSecondaryTilesetAnimation
 
 	thumb_func_start InitTilesetAnim_General
-InitTilesetAnim_General: @ 0x080A03E8
+InitTilesetAnim_General:
 	ldr r1, _080A0400
 	movs r0, #0
 	strh r0, [r1]
@@ -259,14 +259,14 @@ InitTilesetAnim_General: @ 0x080A03E8
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A0400: .4byte 0x03000F36
-_080A0404: .4byte 0x03000F38
-_080A0408: .4byte 0x03000F40
+_080A0400: .4byte sTilesetAnimsWork2
+_080A0404: .4byte sTilesetAnimsWork3
+_080A0408: .4byte sTilesetAnimsWork6
 _080A040C: .4byte TilesetAnim_General
 	thumb_func_end InitTilesetAnim_General
 
 	thumb_func_start InitTilesetAnim_Building
-InitTilesetAnim_Building: @ 0x080A0410
+InitTilesetAnim_Building:
 	ldr r1, _080A0428
 	movs r0, #0
 	strh r0, [r1]
@@ -280,14 +280,14 @@ InitTilesetAnim_Building: @ 0x080A0410
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A0428: .4byte 0x03000F36
-_080A042C: .4byte 0x03000F38
-_080A0430: .4byte 0x03000F40
+_080A0428: .4byte sTilesetAnimsWork2
+_080A042C: .4byte sTilesetAnimsWork3
+_080A0430: .4byte sTilesetAnimsWork6
 _080A0434: .4byte TilesetAnim_Building
 	thumb_func_end InitTilesetAnim_Building
 
 	thumb_func_start TilesetAnim_General
-TilesetAnim_General: @ 0x080A0438
+TilesetAnim_General:
 	push {r4, r5, lr}
 	lsls r5, r0, #0x10
 	movs r0, #0xf0
@@ -325,7 +325,7 @@ _080A0476:
 	thumb_func_end TilesetAnim_General
 
 	thumb_func_start TilesetAnim_Building
-TilesetAnim_Building: @ 0x080A047C
+TilesetAnim_Building:
 	push {lr}
 	lsls r1, r0, #0x10
 	movs r0, #0xe0
@@ -341,7 +341,7 @@ _080A0490:
 	thumb_func_end TilesetAnim_Building
 
 	thumb_func_start QueueAnimTiles_General_Flower
-QueueAnimTiles_General_Flower: @ 0x080A0494
+QueueAnimTiles_General_Flower:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xc0
@@ -358,11 +358,11 @@ QueueAnimTiles_General_Flower: @ 0x080A0494
 	bx r0
 	.align 2, 0
 _080A04B4: .4byte gTilesetAnims_General_Flower
-_080A04B8: .4byte 0x06003F80
+_080A04B8: .4byte VRAM + 0x3F80
 	thumb_func_end QueueAnimTiles_General_Flower
 
 	thumb_func_start QueueAnimTiles_General_Water
-QueueAnimTiles_General_Water: @ 0x080A04BC
+QueueAnimTiles_General_Water:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -384,7 +384,7 @@ _080A04E0: .4byte VRAM + 0x3600
 	thumb_func_end QueueAnimTiles_General_Water
 
 	thumb_func_start QueueAnimTiles_General_SandWaterEdge
-QueueAnimTiles_General_SandWaterEdge: @ 0x080A04E4
+QueueAnimTiles_General_SandWaterEdge:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xe0
@@ -402,11 +402,11 @@ QueueAnimTiles_General_SandWaterEdge: @ 0x080A04E4
 	bx r0
 	.align 2, 0
 _080A0504: .4byte gTilesetAnims_General_SandWaterEdge
-_080A0508: .4byte 0x06003A00
+_080A0508: .4byte VRAM + 0x3A00
 	thumb_func_end QueueAnimTiles_General_SandWaterEdge
 
 	thumb_func_start QueueAnimTiles_General_Waterfall
-QueueAnimTiles_General_Waterfall: @ 0x080A050C
+QueueAnimTiles_General_Waterfall:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xc0
@@ -423,11 +423,11 @@ QueueAnimTiles_General_Waterfall: @ 0x080A050C
 	bx r0
 	.align 2, 0
 _080A052C: .4byte gTilesetAnims_General_Waterfall
-_080A0530: .4byte 0x06003E00
+_080A0530: .4byte VRAM + 0x3E00
 	thumb_func_end QueueAnimTiles_General_Waterfall
 
 	thumb_func_start InitTilesetAnim_Fallarbor
-InitTilesetAnim_Fallarbor: @ 0x080A0534
+InitTilesetAnim_Fallarbor:
 	ldr r1, _080A054C
 	movs r0, #0
 	strh r0, [r1]
@@ -440,14 +440,14 @@ InitTilesetAnim_Fallarbor: @ 0x080A0534
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A054C: .4byte 0x03000F3A
-_080A0550: .4byte 0x03000F3C
-_080A0554: .4byte 0x03000F38
-_080A0558: .4byte 0x03000F44
+_080A054C: .4byte sTilesetAnimsWork4
+_080A0550: .4byte sTilesetAnimsWork5
+_080A0554: .4byte sTilesetAnimsWork3
+_080A0558: .4byte sTilesetAnimsWork7
 	thumb_func_end InitTilesetAnim_Fallarbor
 
 	thumb_func_start InitTilesetAnim_BattleFrontierOutsideEast
-InitTilesetAnim_BattleFrontierOutsideEast: @ 0x080A055C
+InitTilesetAnim_BattleFrontierOutsideEast:
 	ldr r1, _080A0574
 	movs r0, #0
 	strh r0, [r1]
@@ -460,15 +460,15 @@ InitTilesetAnim_BattleFrontierOutsideEast: @ 0x080A055C
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A0574: .4byte 0x03000F3A
-_080A0578: .4byte 0x03000F3C
-_080A057C: .4byte 0x03000F38
-_080A0580: .4byte 0x03000F44
+_080A0574: .4byte sTilesetAnimsWork4
+_080A0578: .4byte sTilesetAnimsWork5
+_080A057C: .4byte sTilesetAnimsWork3
+_080A0580: .4byte sTilesetAnimsWork7
 _080A0584: .4byte TilesetAnim_Rustboro
 	thumb_func_end InitTilesetAnim_BattleFrontierOutsideEast
 
 	thumb_func_start InitTilesetAnim_BattleFrontierOutsideWest
-InitTilesetAnim_BattleFrontierOutsideWest: @ 0x080A0588
+InitTilesetAnim_BattleFrontierOutsideWest:
 	ldr r1, _080A05A0
 	movs r0, #0
 	strh r0, [r1]
@@ -481,15 +481,15 @@ InitTilesetAnim_BattleFrontierOutsideWest: @ 0x080A0588
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A05A0: .4byte 0x03000F3A
-_080A05A4: .4byte 0x03000F3C
-_080A05A8: .4byte 0x03000F38
-_080A05AC: .4byte 0x03000F44
+_080A05A0: .4byte sTilesetAnimsWork4
+_080A05A4: .4byte sTilesetAnimsWork5
+_080A05A8: .4byte sTilesetAnimsWork3
+_080A05AC: .4byte sTilesetAnimsWork7
 _080A05B0: .4byte TilesetAnim_Dewford
 	thumb_func_end InitTilesetAnim_BattleFrontierOutsideWest
 
 	thumb_func_start InitTilesetAnim_BattlePyramid
-InitTilesetAnim_BattlePyramid: @ 0x080A05B4
+InitTilesetAnim_BattlePyramid:
 	ldr r1, _080A05CC
 	movs r0, #0
 	strh r0, [r1]
@@ -502,15 +502,15 @@ InitTilesetAnim_BattlePyramid: @ 0x080A05B4
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A05CC: .4byte 0x03000F3A
-_080A05D0: .4byte 0x03000F3C
-_080A05D4: .4byte 0x03000F38
-_080A05D8: .4byte 0x03000F44
+_080A05CC: .4byte sTilesetAnimsWork4
+_080A05D0: .4byte sTilesetAnimsWork5
+_080A05D4: .4byte sTilesetAnimsWork3
+_080A05D8: .4byte sTilesetAnimsWork7
 _080A05DC: .4byte TilesetAnim_Slateport
 	thumb_func_end InitTilesetAnim_BattlePyramid
 
 	thumb_func_start InitTilesetAnim_Mauville
-InitTilesetAnim_Mauville: @ 0x080A05E0
+InitTilesetAnim_Mauville:
 	ldr r1, _080A05F8
 	ldr r0, _080A05FC
 	ldrh r0, [r0]
@@ -524,16 +524,16 @@ InitTilesetAnim_Mauville: @ 0x080A05E0
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A05F8: .4byte 0x03000F3A
-_080A05FC: .4byte 0x03000F36
-_080A0600: .4byte 0x03000F3C
-_080A0604: .4byte 0x03000F38
-_080A0608: .4byte 0x03000F44
+_080A05F8: .4byte sTilesetAnimsWork4
+_080A05FC: .4byte sTilesetAnimsWork2
+_080A0600: .4byte sTilesetAnimsWork5
+_080A0604: .4byte sTilesetAnimsWork3
+_080A0608: .4byte sTilesetAnimsWork7
 _080A060C: .4byte TilesetAnim_Mauville
 	thumb_func_end InitTilesetAnim_Mauville
 
 	thumb_func_start InitTilesetAnim_BikeShop
-InitTilesetAnim_BikeShop: @ 0x080A0610
+InitTilesetAnim_BikeShop:
 	ldr r1, _080A0628
 	movs r0, #0
 	strh r0, [r1]
@@ -546,15 +546,15 @@ InitTilesetAnim_BikeShop: @ 0x080A0610
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A0628: .4byte 0x03000F3A
-_080A062C: .4byte 0x03000F3C
-_080A0630: .4byte 0x03000F38
-_080A0634: .4byte 0x03000F44
+_080A0628: .4byte sTilesetAnimsWork4
+_080A062C: .4byte sTilesetAnimsWork5
+_080A0630: .4byte sTilesetAnimsWork3
+_080A0634: .4byte sTilesetAnimsWork7
 _080A0638: .4byte TilesetAnim_Lavaridge
 	thumb_func_end InitTilesetAnim_BikeShop
 
 	thumb_func_start InitTilesetAnim_Fortree
-InitTilesetAnim_Fortree: @ 0x080A063C
+InitTilesetAnim_Fortree:
 	ldr r1, _080A0654
 	movs r0, #0
 	strh r0, [r1]
@@ -567,14 +567,14 @@ InitTilesetAnim_Fortree: @ 0x080A063C
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A0654: .4byte 0x03000F3A
-_080A0658: .4byte 0x03000F3C
-_080A065C: .4byte 0x03000F38
-_080A0660: .4byte 0x03000F44
+_080A0654: .4byte sTilesetAnimsWork4
+_080A0658: .4byte sTilesetAnimsWork5
+_080A065C: .4byte sTilesetAnimsWork3
+_080A0660: .4byte sTilesetAnimsWork7
 	thumb_func_end InitTilesetAnim_Fortree
 
 	thumb_func_start InitTilesetAnim_Lilycove
-InitTilesetAnim_Lilycove: @ 0x080A0664
+InitTilesetAnim_Lilycove:
 	ldr r1, _080A067C
 	movs r0, #0
 	strh r0, [r1]
@@ -587,14 +587,14 @@ InitTilesetAnim_Lilycove: @ 0x080A0664
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A067C: .4byte 0x03000F3A
-_080A0680: .4byte 0x03000F3C
-_080A0684: .4byte 0x03000F38
-_080A0688: .4byte 0x03000F44
+_080A067C: .4byte sTilesetAnimsWork4
+_080A0680: .4byte sTilesetAnimsWork5
+_080A0684: .4byte sTilesetAnimsWork3
+_080A0688: .4byte sTilesetAnimsWork7
 	thumb_func_end InitTilesetAnim_Lilycove
 
 	thumb_func_start InitTilesetAnim_Mossdeep
-InitTilesetAnim_Mossdeep: @ 0x080A068C
+InitTilesetAnim_Mossdeep:
 	ldr r1, _080A06A4
 	movs r0, #0
 	strh r0, [r1]
@@ -607,14 +607,14 @@ InitTilesetAnim_Mossdeep: @ 0x080A068C
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A06A4: .4byte 0x03000F3A
-_080A06A8: .4byte 0x03000F3C
-_080A06AC: .4byte 0x03000F38
-_080A06B0: .4byte 0x03000F44
+_080A06A4: .4byte sTilesetAnimsWork4
+_080A06A8: .4byte sTilesetAnimsWork5
+_080A06AC: .4byte sTilesetAnimsWork3
+_080A06B0: .4byte sTilesetAnimsWork7
 	thumb_func_end InitTilesetAnim_Mossdeep
 
 	thumb_func_start InitTilesetAnim_Petalburg
-InitTilesetAnim_Petalburg: @ 0x080A06B4
+InitTilesetAnim_Petalburg:
 	ldr r1, _080A06CC
 	movs r0, #0
 	strh r0, [r1]
@@ -627,14 +627,14 @@ InitTilesetAnim_Petalburg: @ 0x080A06B4
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A06CC: .4byte 0x03000F3A
-_080A06D0: .4byte 0x03000F3C
-_080A06D4: .4byte 0x03000F38
-_080A06D8: .4byte 0x03000F44
+_080A06CC: .4byte sTilesetAnimsWork4
+_080A06D0: .4byte sTilesetAnimsWork5
+_080A06D4: .4byte sTilesetAnimsWork3
+_080A06D8: .4byte sTilesetAnimsWork7
 	thumb_func_end InitTilesetAnim_Petalburg
 
 	thumb_func_start InitTilesetAnim_Cave
-InitTilesetAnim_Cave: @ 0x080A06DC
+InitTilesetAnim_Cave:
 	ldr r1, _080A06F4
 	movs r0, #0
 	strh r0, [r1]
@@ -647,15 +647,15 @@ InitTilesetAnim_Cave: @ 0x080A06DC
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A06F4: .4byte 0x03000F3A
-_080A06F8: .4byte 0x03000F3C
-_080A06FC: .4byte 0x03000F38
-_080A0700: .4byte 0x03000F44
+_080A06F4: .4byte sTilesetAnimsWork4
+_080A06F8: .4byte sTilesetAnimsWork5
+_080A06FC: .4byte sTilesetAnimsWork3
+_080A0700: .4byte sTilesetAnimsWork7
 _080A0704: .4byte TilesetAnim_EverGrande
 	thumb_func_end InitTilesetAnim_Cave
 
 	thumb_func_start InitTilesetAnim_Pacifidlog
-InitTilesetAnim_Pacifidlog: @ 0x080A0708
+InitTilesetAnim_Pacifidlog:
 	ldr r1, _080A0720
 	ldr r0, _080A0724
 	ldrh r0, [r0]
@@ -669,16 +669,16 @@ InitTilesetAnim_Pacifidlog: @ 0x080A0708
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A0720: .4byte 0x03000F3A
-_080A0724: .4byte 0x03000F36
-_080A0728: .4byte 0x03000F3C
-_080A072C: .4byte 0x03000F38
-_080A0730: .4byte 0x03000F44
+_080A0720: .4byte sTilesetAnimsWork4
+_080A0724: .4byte sTilesetAnimsWork2
+_080A0728: .4byte sTilesetAnimsWork5
+_080A072C: .4byte sTilesetAnimsWork3
+_080A0730: .4byte sTilesetAnimsWork7
 _080A0734: .4byte TilesetAnim_Pacifidlog
 	thumb_func_end InitTilesetAnim_Pacifidlog
 
 	thumb_func_start InitTilesetAnim_Dewford
-InitTilesetAnim_Dewford: @ 0x080A0738
+InitTilesetAnim_Dewford:
 	ldr r1, _080A0750
 	movs r0, #0
 	strh r0, [r1]
@@ -691,15 +691,15 @@ InitTilesetAnim_Dewford: @ 0x080A0738
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A0750: .4byte 0x03000F3A
-_080A0754: .4byte 0x03000F3C
-_080A0758: .4byte 0x03000F38
-_080A075C: .4byte 0x03000F44
+_080A0750: .4byte sTilesetAnimsWork4
+_080A0754: .4byte sTilesetAnimsWork5
+_080A0758: .4byte sTilesetAnimsWork3
+_080A075C: .4byte sTilesetAnimsWork7
 _080A0760: .4byte TilesetAnim_Sootopolis
 	thumb_func_end InitTilesetAnim_Dewford
 
 	thumb_func_start InitTilesetAnim_EverGrande
-InitTilesetAnim_EverGrande: @ 0x080A0764
+InitTilesetAnim_EverGrande:
 	ldr r1, _080A077C
 	movs r0, #0
 	strh r0, [r1]
@@ -712,15 +712,15 @@ InitTilesetAnim_EverGrande: @ 0x080A0764
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A077C: .4byte 0x03000F3A
-_080A0780: .4byte 0x03000F3C
-_080A0784: .4byte 0x03000F38
-_080A0788: .4byte 0x03000F44
+_080A077C: .4byte sTilesetAnimsWork4
+_080A0780: .4byte sTilesetAnimsWork5
+_080A0784: .4byte sTilesetAnimsWork3
+_080A0788: .4byte sTilesetAnimsWork7
 _080A078C: .4byte TilesetAnim_BattleFrontierOutsideWest
 	thumb_func_end InitTilesetAnim_EverGrande
 
 	thumb_func_start InitTilesetAnim_Lavaridge
-InitTilesetAnim_Lavaridge: @ 0x080A0790
+InitTilesetAnim_Lavaridge:
 	ldr r1, _080A07A8
 	movs r0, #0
 	strh r0, [r1]
@@ -733,15 +733,15 @@ InitTilesetAnim_Lavaridge: @ 0x080A0790
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A07A8: .4byte 0x03000F3A
-_080A07AC: .4byte 0x03000F3C
-_080A07B0: .4byte 0x03000F38
-_080A07B4: .4byte 0x03000F44
+_080A07A8: .4byte sTilesetAnimsWork4
+_080A07AC: .4byte sTilesetAnimsWork5
+_080A07B0: .4byte sTilesetAnimsWork3
+_080A07B4: .4byte sTilesetAnimsWork7
 _080A07B8: .4byte TilesetAnim_BattleFrontierOutsideEast
 	thumb_func_end InitTilesetAnim_Lavaridge
 
 	thumb_func_start InitTilesetAnim_EliteFour
-InitTilesetAnim_EliteFour: @ 0x080A07BC
+InitTilesetAnim_EliteFour:
 	ldr r1, _080A07D0
 	movs r0, #0
 	strh r0, [r1]
@@ -753,14 +753,14 @@ InitTilesetAnim_EliteFour: @ 0x080A07BC
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A07D0: .4byte 0x03000F3A
-_080A07D4: .4byte 0x03000F3C
-_080A07D8: .4byte 0x03000F44
+_080A07D0: .4byte sTilesetAnimsWork4
+_080A07D4: .4byte sTilesetAnimsWork5
+_080A07D8: .4byte sTilesetAnimsWork7
 _080A07DC: .4byte TilesetAnim_Underwater
 	thumb_func_end InitTilesetAnim_EliteFour
 
 	thumb_func_start InitTilesetAnim_SootopolisGym
-InitTilesetAnim_SootopolisGym: @ 0x080A07E0
+InitTilesetAnim_SootopolisGym:
 	ldr r1, _080A07F4
 	movs r0, #0
 	strh r0, [r1]
@@ -772,14 +772,14 @@ InitTilesetAnim_SootopolisGym: @ 0x080A07E0
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A07F4: .4byte 0x03000F3A
-_080A07F8: .4byte 0x03000F3C
-_080A07FC: .4byte 0x03000F44
+_080A07F4: .4byte sTilesetAnimsWork4
+_080A07F8: .4byte sTilesetAnimsWork5
+_080A07FC: .4byte sTilesetAnimsWork7
 _080A0800: .4byte TilesetAnim_SootopolisGym
 	thumb_func_end InitTilesetAnim_SootopolisGym
 
 	thumb_func_start InitTilesetAnim_MauvilleGym
-InitTilesetAnim_MauvilleGym: @ 0x080A0804
+InitTilesetAnim_MauvilleGym:
 	ldr r1, _080A081C
 	movs r0, #0
 	strh r0, [r1]
@@ -792,15 +792,15 @@ InitTilesetAnim_MauvilleGym: @ 0x080A0804
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A081C: .4byte 0x03000F3A
-_080A0820: .4byte 0x03000F3C
-_080A0824: .4byte 0x03000F38
-_080A0828: .4byte 0x03000F44
+_080A081C: .4byte sTilesetAnimsWork4
+_080A0820: .4byte sTilesetAnimsWork5
+_080A0824: .4byte sTilesetAnimsWork3
+_080A0828: .4byte sTilesetAnimsWork7
 _080A082C: .4byte TilesetAnim_Cave
 	thumb_func_end InitTilesetAnim_MauvilleGym
 
 	thumb_func_start InitTilesetAnim_Underwater
-InitTilesetAnim_Underwater: @ 0x080A0830
+InitTilesetAnim_Underwater:
 	ldr r1, _080A0844
 	movs r0, #0
 	strh r0, [r1]
@@ -812,14 +812,14 @@ InitTilesetAnim_Underwater: @ 0x080A0830
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A0844: .4byte 0x03000F3A
-_080A0848: .4byte 0x03000F3C
-_080A084C: .4byte 0x03000F44
+_080A0844: .4byte sTilesetAnimsWork4
+_080A0848: .4byte sTilesetAnimsWork5
+_080A084C: .4byte sTilesetAnimsWork7
 _080A0850: .4byte TilesetAnim_EliteFour
 	thumb_func_end InitTilesetAnim_Underwater
 
 	thumb_func_start InitTilesetAnim_Rustboro
-InitTilesetAnim_Rustboro: @ 0x080A0854
+InitTilesetAnim_Rustboro:
 	ldr r1, _080A086C
 	movs r0, #0
 	strh r0, [r1]
@@ -832,15 +832,15 @@ InitTilesetAnim_Rustboro: @ 0x080A0854
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A086C: .4byte 0x03000F3A
-_080A0870: .4byte 0x03000F3C
-_080A0874: .4byte 0x03000F38
-_080A0878: .4byte 0x03000F44
+_080A086C: .4byte sTilesetAnimsWork4
+_080A0870: .4byte sTilesetAnimsWork5
+_080A0874: .4byte sTilesetAnimsWork3
+_080A0878: .4byte sTilesetAnimsWork7
 _080A087C: .4byte TilesetAnim_MauvilleGym
 	thumb_func_end InitTilesetAnim_Rustboro
 
 	thumb_func_start InitTilesetAnim_Slateport
-InitTilesetAnim_Slateport: @ 0x080A0880
+InitTilesetAnim_Slateport:
 	ldr r1, _080A0898
 	movs r0, #0
 	strh r0, [r1]
@@ -853,15 +853,15 @@ InitTilesetAnim_Slateport: @ 0x080A0880
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A0898: .4byte 0x03000F3A
-_080A089C: .4byte 0x03000F3C
-_080A08A0: .4byte 0x03000F38
-_080A08A4: .4byte 0x03000F44
+_080A0898: .4byte sTilesetAnimsWork4
+_080A089C: .4byte sTilesetAnimsWork5
+_080A08A0: .4byte sTilesetAnimsWork3
+_080A08A4: .4byte sTilesetAnimsWork7
 _080A08A8: .4byte TilesetAnim_BikeShop
 	thumb_func_end InitTilesetAnim_Slateport
 
 	thumb_func_start InitTilesetAnim_Sootopolis
-InitTilesetAnim_Sootopolis: @ 0x080A08AC
+InitTilesetAnim_Sootopolis:
 	ldr r1, _080A08C4
 	movs r0, #0
 	strh r0, [r1]
@@ -874,15 +874,15 @@ InitTilesetAnim_Sootopolis: @ 0x080A08AC
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A08C4: .4byte 0x03000F3A
-_080A08C8: .4byte 0x03000F3C
-_080A08CC: .4byte 0x03000F38
-_080A08D0: .4byte 0x03000F44
+_080A08C4: .4byte sTilesetAnimsWork4
+_080A08C8: .4byte sTilesetAnimsWork5
+_080A08CC: .4byte sTilesetAnimsWork3
+_080A08D0: .4byte sTilesetAnimsWork7
 _080A08D4: .4byte TilesetAnim_BattlePyramid
 	thumb_func_end InitTilesetAnim_Sootopolis
 
 	thumb_func_start InitTilesetAnim_BattleDome
-InitTilesetAnim_BattleDome: @ 0x080A08D8
+InitTilesetAnim_BattleDome:
 	ldr r1, _080A08F0
 	movs r0, #0
 	strh r0, [r1]
@@ -895,15 +895,15 @@ InitTilesetAnim_BattleDome: @ 0x080A08D8
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080A08F0: .4byte 0x03000F3A
-_080A08F4: .4byte 0x03000F3C
-_080A08F8: .4byte 0x03000F38
-_080A08FC: .4byte 0x03000F44
+_080A08F0: .4byte sTilesetAnimsWork4
+_080A08F4: .4byte sTilesetAnimsWork5
+_080A08F8: .4byte sTilesetAnimsWork3
+_080A08FC: .4byte sTilesetAnimsWork7
 _080A0900: .4byte TilesetAnim_BattleDome
 	thumb_func_end InitTilesetAnim_BattleDome
 
 	thumb_func_start TilesetAnim_Rustboro
-TilesetAnim_Rustboro: @ 0x080A0904
+TilesetAnim_Rustboro:
 	push {r4, r5, r6, lr}
 	lsls r5, r0, #0x10
 	movs r0, #0xe0
@@ -968,7 +968,7 @@ _080A0978:
 	thumb_func_end TilesetAnim_Rustboro
 
 	thumb_func_start TilesetAnim_Dewford
-TilesetAnim_Dewford: @ 0x080A0980
+TilesetAnim_Dewford:
 	push {lr}
 	lsls r1, r0, #0x10
 	movs r0, #0xe0
@@ -984,7 +984,7 @@ _080A0994:
 	thumb_func_end TilesetAnim_Dewford
 
 	thumb_func_start TilesetAnim_Slateport
-TilesetAnim_Slateport: @ 0x080A0998
+TilesetAnim_Slateport:
 	push {lr}
 	lsls r1, r0, #0x10
 	movs r0, #0xf0
@@ -1000,7 +1000,7 @@ _080A09AC:
 	thumb_func_end TilesetAnim_Slateport
 
 	thumb_func_start TilesetAnim_Mauville
-TilesetAnim_Mauville: @ 0x080A09B0
+TilesetAnim_Mauville:
 	push {r4, r5, lr}
 	lsls r4, r0, #0x10
 	movs r0, #0xe0
@@ -1062,7 +1062,7 @@ _080A0A1C:
 	thumb_func_end TilesetAnim_Mauville
 
 	thumb_func_start TilesetAnim_Lavaridge
-TilesetAnim_Lavaridge: @ 0x080A0A24
+TilesetAnim_Lavaridge:
 	push {r4, r5, lr}
 	lsls r4, r0, #0x10
 	movs r0, #0xf0
@@ -1088,7 +1088,7 @@ _080A0A48:
 	thumb_func_end TilesetAnim_Lavaridge
 
 	thumb_func_start TilesetAnim_EverGrande
-TilesetAnim_EverGrande: @ 0x080A0A50
+TilesetAnim_EverGrande:
 	push {r4, r5, lr}
 	lsls r4, r0, #0x10
 	movs r0, #0xe0
@@ -1150,7 +1150,7 @@ _080A0ABC:
 	thumb_func_end TilesetAnim_EverGrande
 
 	thumb_func_start TilesetAnim_Pacifidlog
-TilesetAnim_Pacifidlog: @ 0x080A0AC4
+TilesetAnim_Pacifidlog:
 	push {r4, r5, lr}
 	lsls r4, r0, #0x10
 	movs r0, #0xf0
@@ -1178,7 +1178,7 @@ _080A0AEC:
 	thumb_func_end TilesetAnim_Pacifidlog
 
 	thumb_func_start TilesetAnim_Sootopolis
-TilesetAnim_Sootopolis: @ 0x080A0AF4
+TilesetAnim_Sootopolis:
 	push {lr}
 	lsls r1, r0, #0x10
 	movs r0, #0xf0
@@ -1194,7 +1194,7 @@ _080A0B08:
 	thumb_func_end TilesetAnim_Sootopolis
 
 	thumb_func_start TilesetAnim_Underwater
-TilesetAnim_Underwater: @ 0x080A0B0C
+TilesetAnim_Underwater:
 	push {lr}
 	lsls r1, r0, #0x10
 	movs r0, #0xf0
@@ -1212,7 +1212,7 @@ _080A0B24:
 	thumb_func_end TilesetAnim_Underwater
 
 	thumb_func_start TilesetAnim_Cave
-TilesetAnim_Cave: @ 0x080A0B28
+TilesetAnim_Cave:
 	push {lr}
 	lsls r1, r0, #0x10
 	movs r0, #0xf0
@@ -1230,7 +1230,7 @@ _080A0B3E:
 	thumb_func_end TilesetAnim_Cave
 
 	thumb_func_start TilesetAnim_BattleFrontierOutsideWest
-TilesetAnim_BattleFrontierOutsideWest: @ 0x080A0B44
+TilesetAnim_BattleFrontierOutsideWest:
 	push {lr}
 	lsls r1, r0, #0x10
 	movs r0, #0xe0
@@ -1246,7 +1246,7 @@ _080A0B58:
 	thumb_func_end TilesetAnim_BattleFrontierOutsideWest
 
 	thumb_func_start TilesetAnim_BattleFrontierOutsideEast
-TilesetAnim_BattleFrontierOutsideEast: @ 0x080A0B5C
+TilesetAnim_BattleFrontierOutsideEast:
 	push {lr}
 	lsls r1, r0, #0x10
 	movs r0, #0xe0
@@ -1262,7 +1262,7 @@ _080A0B70:
 	thumb_func_end TilesetAnim_BattleFrontierOutsideEast
 
 	thumb_func_start QueueAnimTiles_General_LandWaterEdge
-QueueAnimTiles_General_LandWaterEdge: @ 0x080A0B74
+QueueAnimTiles_General_LandWaterEdge:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xc0
@@ -1280,11 +1280,11 @@ QueueAnimTiles_General_LandWaterEdge: @ 0x080A0B74
 	bx r0
 	.align 2, 0
 _080A0B94: .4byte gTilesetAnims_General_LandWaterEdge
-_080A0B98: .4byte 0x06003C00
+_080A0B98: .4byte VRAM + 0x3C00
 	thumb_func_end QueueAnimTiles_General_LandWaterEdge
 
 	thumb_func_start QueueAnimTiles_Lavaridge_Steam
-QueueAnimTiles_Lavaridge_Steam: @ 0x080A0B9C
+QueueAnimTiles_Lavaridge_Steam:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1319,7 +1319,7 @@ _080A0BE0: .4byte VRAM + 0x6480
 	thumb_func_end QueueAnimTiles_Lavaridge_Steam
 
 	thumb_func_start QueueAnimTiles_Pacifidlog_LogBridges
-QueueAnimTiles_Pacifidlog_LogBridges: @ 0x080A0BE4
+QueueAnimTiles_Pacifidlog_LogBridges:
 	push {lr}
 	lsls r0, r0, #0x18
 	movs r1, #0xc0
@@ -1337,11 +1337,11 @@ QueueAnimTiles_Pacifidlog_LogBridges: @ 0x080A0BE4
 	bx r0
 	.align 2, 0
 _080A0C04: .4byte gTilesetAnims_Pacifidlog_LogBridges
-_080A0C08: .4byte 0x06007A00
+_080A0C08: .4byte VRAM + 0x7A00
 	thumb_func_end QueueAnimTiles_Pacifidlog_LogBridges
 
 	thumb_func_start QueueAnimTiles_Underwater_Seaweed
-QueueAnimTiles_Underwater_Seaweed: @ 0x080A0C0C
+QueueAnimTiles_Underwater_Seaweed:
 	push {lr}
 	lsls r0, r0, #0x18
 	movs r1, #0xc0
@@ -1358,11 +1358,11 @@ QueueAnimTiles_Underwater_Seaweed: @ 0x080A0C0C
 	bx r0
 	.align 2, 0
 _080A0C2C: .4byte gTilesetAnims_Underwater_Seaweed
-_080A0C30: .4byte 0x06007E00
+_080A0C30: .4byte VRAM + 0x7E00
 	thumb_func_end QueueAnimTiles_Underwater_Seaweed
 
 	thumb_func_start QueueAnimTiles_Pacifidlog_WaterCurrents
-QueueAnimTiles_Pacifidlog_WaterCurrents: @ 0x080A0C34
+QueueAnimTiles_Pacifidlog_WaterCurrents:
 	push {lr}
 	lsls r0, r0, #0x18
 	movs r1, #0xe0
@@ -1380,11 +1380,11 @@ QueueAnimTiles_Pacifidlog_WaterCurrents: @ 0x080A0C34
 	bx r0
 	.align 2, 0
 _080A0C54: .4byte gTilesetAnims_Pacifidlog_WaterCurrents
-_080A0C58: .4byte 0x06007E00
+_080A0C58: .4byte VRAM + 0x7E00
 	thumb_func_end QueueAnimTiles_Pacifidlog_WaterCurrents
 
 	thumb_func_start QueueAnimTiles_Mauville_Flowers
-QueueAnimTiles_Mauville_Flowers: @ 0x080A0C5C
+QueueAnimTiles_Mauville_Flowers:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -1457,7 +1457,7 @@ _080A0CF8: .4byte gTilesetAnims_Mauville_Flower2_VDests
 	thumb_func_end QueueAnimTiles_Mauville_Flowers
 
 	thumb_func_start QueueAnimTiles_Rustboro_WindyWater
-QueueAnimTiles_Rustboro_WindyWater: @ 0x080A0CFC
+QueueAnimTiles_Rustboro_WindyWater:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1490,7 +1490,7 @@ _080A0D34: .4byte gTilesetAnims_Rustboro_WindyWater_VDests
 	thumb_func_end QueueAnimTiles_Rustboro_WindyWater
 
 	thumb_func_start QueueAnimTiles_Rustboro_Fountain
-QueueAnimTiles_Rustboro_Fountain: @ 0x080A0D38
+QueueAnimTiles_Rustboro_Fountain:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1511,7 +1511,7 @@ _080A0D5C: .4byte VRAM + 0x7800
 	thumb_func_end QueueAnimTiles_Rustboro_Fountain
 
 	thumb_func_start QueueAnimTiles_Lavaridge_Lava
-QueueAnimTiles_Lavaridge_Lava: @ 0x080A0D60
+QueueAnimTiles_Lavaridge_Lava:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xc0
@@ -1532,7 +1532,7 @@ _080A0D84: .4byte VRAM + 0x5400
 	thumb_func_end QueueAnimTiles_Lavaridge_Lava
 
 	thumb_func_start QueueAnimTiles_EverGrande_Flowers
-QueueAnimTiles_EverGrande_Flowers: @ 0x080A0D88
+QueueAnimTiles_EverGrande_Flowers:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1561,7 +1561,7 @@ _080A0DBC: .4byte gTilesetAnims_EverGrande_VDests
 	thumb_func_end QueueAnimTiles_EverGrande_Flowers
 
 	thumb_func_start QueueAnimTiles_Cave_Lava
-QueueAnimTiles_Cave_Lava: @ 0x080A0DC0
+QueueAnimTiles_Cave_Lava:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xc0
@@ -1582,7 +1582,7 @@ _080A0DE4: .4byte VRAM + 0x7400
 	thumb_func_end QueueAnimTiles_Cave_Lava
 
 	thumb_func_start QueueAnimTiles_Dewford_Flag
-QueueAnimTiles_Dewford_Flag: @ 0x080A0DE8
+QueueAnimTiles_Dewford_Flag:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xc0
@@ -1603,7 +1603,7 @@ _080A0E0C: .4byte VRAM + 0x5540
 	thumb_func_end QueueAnimTiles_Dewford_Flag
 
 	thumb_func_start QueueAnimTiles_BattleFrontierOutsideWest_Flag
-QueueAnimTiles_BattleFrontierOutsideWest_Flag: @ 0x080A0E10
+QueueAnimTiles_BattleFrontierOutsideWest_Flag:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xc0
@@ -1620,11 +1620,11 @@ QueueAnimTiles_BattleFrontierOutsideWest_Flag: @ 0x080A0E10
 	bx r0
 	.align 2, 0
 _080A0E30: .4byte gTilesetAnims_BattleFrontierOutsideWest_Flag
-_080A0E34: .4byte 0x06005B40
+_080A0E34: .4byte VRAM + 0x5B40
 	thumb_func_end QueueAnimTiles_BattleFrontierOutsideWest_Flag
 
 	thumb_func_start QueueAnimTiles_BattleFrontierOutsideEast_Flag
-QueueAnimTiles_BattleFrontierOutsideEast_Flag: @ 0x080A0E38
+QueueAnimTiles_BattleFrontierOutsideEast_Flag:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xc0
@@ -1641,11 +1641,11 @@ QueueAnimTiles_BattleFrontierOutsideEast_Flag: @ 0x080A0E38
 	bx r0
 	.align 2, 0
 _080A0E58: .4byte gTilesetAnims_BattleFrontierOutsideEast_Flag
-_080A0E5C: .4byte 0x06005B40
+_080A0E5C: .4byte VRAM + 0x5B40
 	thumb_func_end QueueAnimTiles_BattleFrontierOutsideEast_Flag
 
 	thumb_func_start QueueAnimTiles_Slateport_Balloons
-QueueAnimTiles_Slateport_Balloons: @ 0x080A0E60
+QueueAnimTiles_Slateport_Balloons:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xc0
@@ -1662,11 +1662,11 @@ QueueAnimTiles_Slateport_Balloons: @ 0x080A0E60
 	bx r0
 	.align 2, 0
 _080A0E80: .4byte gTilesetAnims_Slateport_Balloons
-_080A0E84: .4byte 0x06005C00
+_080A0E84: .4byte VRAM + 0x5C00
 	thumb_func_end QueueAnimTiles_Slateport_Balloons
 
 	thumb_func_start TilesetAnim_MauvilleGym
-TilesetAnim_MauvilleGym: @ 0x080A0E88
+TilesetAnim_MauvilleGym:
 	push {lr}
 	lsls r2, r0, #0x10
 	lsrs r0, r2, #0x10
@@ -1682,7 +1682,7 @@ _080A0E9C:
 	thumb_func_end TilesetAnim_MauvilleGym
 
 	thumb_func_start TilesetAnim_SootopolisGym
-TilesetAnim_SootopolisGym: @ 0x080A0EA0
+TilesetAnim_SootopolisGym:
 	push {lr}
 	lsls r1, r0, #0x10
 	movs r0, #0xe0
@@ -1698,7 +1698,7 @@ _080A0EB4:
 	thumb_func_end TilesetAnim_SootopolisGym
 
 	thumb_func_start TilesetAnim_EliteFour
-TilesetAnim_EliteFour: @ 0x080A0EB8
+TilesetAnim_EliteFour:
 	push {r4, r5, lr}
 	lsls r4, r0, #0x10
 	lsrs r0, r4, #0x10
@@ -1724,7 +1724,7 @@ _080A0EDC:
 	thumb_func_end TilesetAnim_EliteFour
 
 	thumb_func_start TilesetAnim_BikeShop
-TilesetAnim_BikeShop: @ 0x080A0EE4
+TilesetAnim_BikeShop:
 	push {lr}
 	lsls r1, r0, #0x10
 	movs r0, #0xc0
@@ -1740,7 +1740,7 @@ _080A0EF8:
 	thumb_func_end TilesetAnim_BikeShop
 
 	thumb_func_start TilesetAnim_BattlePyramid
-TilesetAnim_BattlePyramid: @ 0x080A0EFC
+TilesetAnim_BattlePyramid:
 	push {r4, lr}
 	lsls r4, r0, #0x10
 	movs r0, #0xe0
@@ -1761,7 +1761,7 @@ _080A0F18:
 	thumb_func_end TilesetAnim_BattlePyramid
 
 	thumb_func_start TilesetAnim_BattleDome
-TilesetAnim_BattleDome: @ 0x080A0F20
+TilesetAnim_BattleDome:
 	push {lr}
 	lsls r1, r0, #0x10
 	movs r0, #0xc0
@@ -1777,7 +1777,7 @@ _080A0F34:
 	thumb_func_end TilesetAnim_BattleDome
 
 	thumb_func_start TilesetAnim_BattleDome2
-TilesetAnim_BattleDome2: @ 0x080A0F38
+TilesetAnim_BattleDome2:
 	push {lr}
 	lsls r1, r0, #0x10
 	movs r0, #0xc0
@@ -1793,7 +1793,7 @@ _080A0F4C:
 	thumb_func_end TilesetAnim_BattleDome2
 
 	thumb_func_start QueueAnimTiles_Building_TVTurnedOn
-QueueAnimTiles_Building_TVTurnedOn: @ 0x080A0F50
+QueueAnimTiles_Building_TVTurnedOn:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1810,11 +1810,11 @@ QueueAnimTiles_Building_TVTurnedOn: @ 0x080A0F50
 	bx r0
 	.align 2, 0
 _080A0F70: .4byte gTilesetAnims_Building_TvTurnedOn
-_080A0F74: .4byte 0x06003E00
+_080A0F74: .4byte VRAM + 0x3E00
 	thumb_func_end QueueAnimTiles_Building_TVTurnedOn
 
 	thumb_func_start QueueAnimTiles_SootopolisGym_Waterfalls
-QueueAnimTiles_SootopolisGym_Waterfalls: @ 0x080A0F78
+QueueAnimTiles_SootopolisGym_Waterfalls:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1842,13 +1842,13 @@ QueueAnimTiles_SootopolisGym_Waterfalls: @ 0x080A0F78
 	bx r0
 	.align 2, 0
 _080A0FB0: .4byte gTilesetAnims_SootopolisGym_SideWaterfall
-_080A0FB4: .4byte 0x06007E00
+_080A0FB4: .4byte VRAM + 0x7E00
 _080A0FB8: .4byte gTilesetAnims_SootopolisGym_FrontWaterfall
-_080A0FBC: .4byte 0x06007A00
+_080A0FBC: .4byte VRAM + 0x7A00
 	thumb_func_end QueueAnimTiles_SootopolisGym_Waterfalls
 
 	thumb_func_start QueueAnimTiles_EliteFour_WallLights
-QueueAnimTiles_EliteFour_WallLights: @ 0x080A0FC0
+QueueAnimTiles_EliteFour_WallLights:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xc0
@@ -1865,11 +1865,11 @@ QueueAnimTiles_EliteFour_WallLights: @ 0x080A0FC0
 	bx r0
 	.align 2, 0
 _080A0FE0: .4byte gTilesetAnims_EliteFour_WallLights
-_080A0FE4: .4byte 0x06007F00
+_080A0FE4: .4byte VRAM + 0x7F00
 	thumb_func_end QueueAnimTiles_EliteFour_WallLights
 
 	thumb_func_start QueueAnimTiles_EliteFour_GroundLights
-QueueAnimTiles_EliteFour_GroundLights: @ 0x080A0FE8
+QueueAnimTiles_EliteFour_GroundLights:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1886,11 +1886,11 @@ QueueAnimTiles_EliteFour_GroundLights: @ 0x080A0FE8
 	bx r0
 	.align 2, 0
 _080A1008: .4byte gTilesetAnims_EliteFour_FloorLight
-_080A100C: .4byte 0x06007C00
+_080A100C: .4byte VRAM + 0x7C00
 	thumb_func_end QueueAnimTiles_EliteFour_GroundLights
 
 	thumb_func_start QueueAnimTiles_MauvilleGym_ElectricGates
-QueueAnimTiles_MauvilleGym_ElectricGates: @ 0x080A1010
+QueueAnimTiles_MauvilleGym_ElectricGates:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1912,7 +1912,7 @@ _080A1034: .4byte VRAM + 0x5200
 	thumb_func_end QueueAnimTiles_MauvilleGym_ElectricGates
 
 	thumb_func_start QueueAnimTiles_BikeShop_BlinkingLights
-QueueAnimTiles_BikeShop_BlinkingLights: @ 0x080A1038
+QueueAnimTiles_BikeShop_BlinkingLights:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1930,11 +1930,11 @@ QueueAnimTiles_BikeShop_BlinkingLights: @ 0x080A1038
 	bx r0
 	.align 2, 0
 _080A1058: .4byte gTilesetAnims_BikeShop_BlinkingLights
-_080A105C: .4byte 0x06007E00
+_080A105C: .4byte VRAM + 0x7E00
 	thumb_func_end QueueAnimTiles_BikeShop_BlinkingLights
 
 	thumb_func_start QueueAnimTiles_Sootopolis_StormyWater
-QueueAnimTiles_Sootopolis_StormyWater: @ 0x080A1060
+QueueAnimTiles_Sootopolis_StormyWater:
 	push {lr}
 	lsls r0, r0, #0x10
 	movs r1, #0xe0
@@ -1952,11 +1952,11 @@ QueueAnimTiles_Sootopolis_StormyWater: @ 0x080A1060
 	bx r0
 	.align 2, 0
 _080A1080: .4byte gTilesetAnims_Sootopolis_StormyWater
-_080A1084: .4byte 0x06005E00
+_080A1084: .4byte VRAM + 0x5E00
 	thumb_func_end QueueAnimTiles_Sootopolis_StormyWater
 
 	thumb_func_start QueueAnimTiles_BattlePyramid_Torch
-QueueAnimTiles_BattlePyramid_Torch: @ 0x080A1088
+QueueAnimTiles_BattlePyramid_Torch:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1975,11 +1975,11 @@ QueueAnimTiles_BattlePyramid_Torch: @ 0x080A1088
 	bx r0
 	.align 2, 0
 _080A10AC: .4byte gTilesetAnims_BattlePyramid_Torch
-_080A10B0: .4byte 0x060052E0
+_080A10B0: .4byte VRAM + 0x52E0
 	thumb_func_end QueueAnimTiles_BattlePyramid_Torch
 
 	thumb_func_start QueueAnimTiles_BattlePyramid_StatueShadow
-QueueAnimTiles_BattlePyramid_StatueShadow: @ 0x080A10B4
+QueueAnimTiles_BattlePyramid_StatueShadow:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -1998,11 +1998,11 @@ QueueAnimTiles_BattlePyramid_StatueShadow: @ 0x080A10B4
 	bx r0
 	.align 2, 0
 _080A10D8: .4byte gTilesetAnims_BattlePyramid_StatueShadow
-_080A10DC: .4byte 0x060050E0
+_080A10DC: .4byte VRAM + 0x50E0
 	thumb_func_end QueueAnimTiles_BattlePyramid_StatueShadow
 
 	thumb_func_start BlendAnimPalette_BattleDome_FloorLights
-BlendAnimPalette_BattleDome_FloorLights: @ 0x080A10E0
+BlendAnimPalette_BattleDome_FloorLights:
 	push {lr}
 	lsls r0, r0, #0x10
 	ldr r2, _080A1130
@@ -2045,13 +2045,13 @@ _080A1130: .4byte gTilesetAnims_BattleDomeFloorLightPals
 _080A1134: .4byte gPlttBufferUnfaded + 0x100
 _080A1138: .4byte gPaletteFade
 _080A113C: .4byte Phase2Task_Magma
-_080A1140: .4byte 0x03000F44
+_080A1140: .4byte sTilesetAnimsWork7
 _080A1144: .4byte TilesetAnim_BattleDome2
-_080A1148: .4byte 0x03000F3C
+_080A1148: .4byte sTilesetAnimsWork5
 	thumb_func_end BlendAnimPalette_BattleDome_FloorLights
 
 	thumb_func_start BlendAnimPalette_BattleDome_FloorLightsNoBlend
-BlendAnimPalette_BattleDome_FloorLightsNoBlend: @ 0x080A114C
+BlendAnimPalette_BattleDome_FloorLightsNoBlend:
 	push {lr}
 	lsls r0, r0, #0x10
 	ldr r2, _080A11A4
@@ -2098,6 +2098,6 @@ _080A11A4: .4byte gTilesetAnims_BattleDomeFloorLightPals
 _080A11A8: .4byte gPlttBufferUnfaded + 0x100
 _080A11AC: .4byte Phase2Task_Magma
 _080A11B0: .4byte gPaletteFade
-_080A11B4: .4byte 0x03000F3C
-_080A11B8: .4byte 0x03000F44
+_080A11B4: .4byte sTilesetAnimsWork5
+_080A11B8: .4byte sTilesetAnimsWork7
 	thumb_func_end BlendAnimPalette_BattleDome_FloorLightsNoBlend

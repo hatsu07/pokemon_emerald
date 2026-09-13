@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ResetVramOamAndBgCntRegs
-ResetVramOamAndBgCntRegs: @ 0x08121D90
+ResetVramOamAndBgCntRegs:
 	push {r4, lr}
 	sub sp, #0xc
 	movs r0, #0
@@ -54,7 +54,7 @@ _08121DFC: .4byte 0x1000200
 	thumb_func_end ResetVramOamAndBgCntRegs
 
 	thumb_func_start ResetAllBgsCoordinates
-ResetAllBgsCoordinates: @ 0x08121E00
+ResetAllBgsCoordinates:
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -94,7 +94,7 @@ ResetAllBgsCoordinates: @ 0x08121E00
 	thumb_func_end ResetAllBgsCoordinates
 
 	thumb_func_start SetVBlankHBlankCallbacksToNull
-SetVBlankHBlankCallbacksToNull: @ 0x08121E58
+SetVBlankHBlankCallbacksToNull:
 	push {lr}
 	movs r0, #0
 	bl SetVBlankCallback
@@ -106,7 +106,7 @@ SetVBlankHBlankCallbacksToNull: @ 0x08121E58
 	thumb_func_end SetVBlankHBlankCallbacksToNull
 
 	thumb_func_start DisplayMessageAndContinueTask
-DisplayMessageAndContinueTask: @ 0x08121E6C
+DisplayMessageAndContinueTask:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -178,14 +178,14 @@ _08121EB0:
 	.align 2, 0
 _08121EF8: .4byte sMenuHelpersMessageWindowId
 _08121EFC: .4byte gStringVar4
-_08121F00: .4byte 0x030030B4
-_08121F04: .4byte 0x0300117C
-_08121F08: .4byte 0x03005B60
+_08121F00: .4byte gTextFlags
+_08121F04: .4byte sMenuHelpersWork1
+_08121F08: .4byte gTasks
 _08121F0C: .4byte Task_ContinueTaskAfterMessagePrints
 	thumb_func_end DisplayMessageAndContinueTask
 
 	thumb_func_start RunTextPrintersRetIsActive
-RunTextPrintersRetIsActive: @ 0x08121F10
+RunTextPrintersRetIsActive:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -201,7 +201,7 @@ RunTextPrintersRetIsActive: @ 0x08121F10
 	thumb_func_end RunTextPrintersRetIsActive
 
 	thumb_func_start Task_ContinueTaskAfterMessagePrints
-Task_ContinueTaskAfterMessagePrints: @ 0x08121F2C
+Task_ContinueTaskAfterMessagePrints:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -221,11 +221,11 @@ _08121F4A:
 	bx r0
 	.align 2, 0
 _08121F50: .4byte sMenuHelpersMessageWindowId
-_08121F54: .4byte 0x0300117C
+_08121F54: .4byte sMenuHelpersWork1
 	thumb_func_end Task_ContinueTaskAfterMessagePrints
 
 	thumb_func_start DoYesNoFuncWithChoice
-DoYesNoFuncWithChoice: @ 0x08121F58
+DoYesNoFuncWithChoice:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r3, _08121F78
@@ -243,12 +243,12 @@ DoYesNoFuncWithChoice: @ 0x08121F58
 	bx lr
 	.align 2, 0
 _08121F78: .4byte sMenuHelpersYesNo
-_08121F7C: .4byte 0x03005B60
+_08121F7C: .4byte gTasks
 _08121F80: .4byte Task_CallYesOrNoCallback
 	thumb_func_end DoYesNoFuncWithChoice
 
 	thumb_func_start CreateYesNoMenuWithCallbacks
-CreateYesNoMenuWithCallbacks: @ 0x08121F84
+CreateYesNoMenuWithCallbacks:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -294,12 +294,12 @@ CreateYesNoMenuWithCallbacks: @ 0x08121F84
 	bx r0
 	.align 2, 0
 _08121FDC: .4byte sMenuHelpersYesNo
-_08121FE0: .4byte 0x03005B60
+_08121FE0: .4byte gTasks
 _08121FE4: .4byte Task_CallYesOrNoCallback
 	thumb_func_end CreateYesNoMenuWithCallbacks
 
 	thumb_func_start Task_CallYesOrNoCallback
-Task_CallYesOrNoCallback: @ 0x08121FE8
+Task_CallYesOrNoCallback:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -436,7 +436,7 @@ _081220D4:
 	thumb_func_end AdjustQuantityAccordingToDPadInput
 
 	thumb_func_start GetLRKeysState
-GetLRKeysState: @ 0x081220DC
+GetLRKeysState:
 	push {lr}
 	ldr r0, _081220FC
 	ldr r0, [r0]
@@ -453,7 +453,7 @@ GetLRKeysState: @ 0x081220DC
 	movs r0, #1
 	b _08122114
 	.align 2, 0
-_081220FC: .4byte 0x03005AF0
+_081220FC: .4byte gSaveBlock2Ptr
 _08122100: .4byte gMain
 _08122104:
 	movs r0, #0x80
@@ -488,7 +488,7 @@ GetLRKeysPressedAndHeld:
 	movs r0, #1
 	b _08122150
 	.align 2, 0
-_08122138: .4byte 0x03005AF0
+_08122138: .4byte gSaveBlock2Ptr
 _0812213C: .4byte gMain
 _08122140:
 	movs r0, #0x80
@@ -525,7 +525,7 @@ _08122172:
 	movs r0, #0
 	b _08122182
 	.align 2, 0
-_08122178: .4byte 0x03005AEC
+_08122178: .4byte gSaveBlock1Ptr
 _0812217C: .4byte 0x1919
 _08122180:
 	movs r0, #1
@@ -564,7 +564,7 @@ _081221B2:
 	thumb_func_end itemid_80BF6D8_mail_related
 
 	thumb_func_start MenuHelpers_IsLinkActive
-MenuHelpers_IsLinkActive: @ 0x081221B8
+MenuHelpers_IsLinkActive:
 	push {lr}
 	bl IsUpdateLinkStateCBActive
 	cmp r0, #1
@@ -577,7 +577,7 @@ _081221CA:
 	movs r0, #1
 	b _081221D6
 	.align 2, 0
-_081221D0: .4byte 0x030031C4
+_081221D0: .4byte sLinkWork37
 _081221D4:
 	movs r0, #0
 _081221D6:
@@ -587,7 +587,7 @@ _081221D6:
 	thumb_func_end MenuHelpers_IsLinkActive
 
 	thumb_func_start IsActiveOverworldLinkBusy
-IsActiveOverworldLinkBusy: @ 0x081221DC
+IsActiveOverworldLinkBusy:
 	push {lr}
 	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
@@ -605,7 +605,7 @@ _081221F4:
 	thumb_func_end IsActiveOverworldLinkBusy
 
 	thumb_func_start MenuHelpers_ShouldWaitForLinkRecv
-MenuHelpers_ShouldWaitForLinkRecv: @ 0x081221F8
+MenuHelpers_ShouldWaitForLinkRecv:
 	push {lr}
 	bl IsActiveOverworldLinkBusy
 	lsls r0, r0, #0x18
@@ -712,7 +712,7 @@ _0812229C:
 	thumb_func_end SetCursorWithinListBounds
 
 	thumb_func_start SetCursorScrollWithinListBounds
-SetCursorScrollWithinListBounds: @ 0x081222A4
+SetCursorScrollWithinListBounds:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -864,7 +864,7 @@ _081223B8: .4byte gMenuHelpersData_0857B0F4
 	thumb_func_end CreateSwapLineSprites
 
 	thumb_func_start DestroySwapLineSprites
-DestroySwapLineSprites: @ 0x081223BC
+DestroySwapLineSprites:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x18

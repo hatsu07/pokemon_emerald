@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start InitRegionMap
-InitRegionMap: @ 0x08122CE8
+InitRegionMap:
 	push {lr}
 	lsls r2, r1, #0x18
 	lsrs r2, r2, #0x18
@@ -21,7 +21,7 @@ _08122CF4:
 	thumb_func_end InitRegionMap
 
 	thumb_func_start InitRegionMapData
-InitRegionMapData: @ 0x08122D04
+InitRegionMapData:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	lsls r2, r2, #0x18
@@ -98,7 +98,7 @@ _08122D8C:
 	thumb_func_end InitRegionMapData
 
 	thumb_func_start ShowRegionMapForPokedexAreaScreen
-ShowRegionMapForPokedexAreaScreen: @ 0x08122D94
+ShowRegionMapForPokedexAreaScreen:
 	push {r4, lr}
 	ldr r4, _08122DB8
 	str r0, [r4]
@@ -121,7 +121,7 @@ _08122DB8: .4byte sRegionMap
 	thumb_func_end ShowRegionMapForPokedexAreaScreen
 
 	thumb_func_start LoadRegionMapGfx
-LoadRegionMapGfx: @ 0x08122DBC
+LoadRegionMapGfx:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r0, _08122DD8
@@ -209,7 +209,7 @@ _08122E70:
 	b _08123020
 	.align 2, 0
 _08122E7C: .4byte sRegionMapBg_TilemapLZ
-_08122E80: .4byte 0x0600E000
+_08122E80: .4byte VRAM + 0xE000
 .LLoadRegionMapGfx_Case2:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -421,7 +421,7 @@ _08123038: .4byte sRegionMap
 	thumb_func_end LoadRegionMapGfx
 
 	thumb_func_start BlendRegionMap
-BlendRegionMap: @ 0x0812303C
+BlendRegionMap:
 	push {lr}
 	adds r2, r0, #0
 	lsls r2, r2, #0x10
@@ -482,7 +482,7 @@ _081230B4: .4byte sRegionMap
 	thumb_func_end FreeRegionMapIconResources
 
 	thumb_func_start ProcessRegionMapInput
-ProcessRegionMapInput: @ 0x081230B8
+ProcessRegionMapInput:
 	push {lr}
 	ldr r0, _081230CC
 	ldr r0, [r0]
@@ -491,7 +491,7 @@ ProcessRegionMapInput: @ 0x081230B8
 	thumb_func_end ProcessRegionMapInput
 
 	thumb_func_start ProcessRegionMapInput_Return
-ProcessRegionMapInput_Return: @ 0x081230C4
+ProcessRegionMapInput_Return:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	pop {r1}
@@ -501,7 +501,7 @@ _081230CC: .4byte sRegionMap
 	thumb_func_end ProcessRegionMapInput_Return
 
 	thumb_func_start ProcessRegionMapInput_Full
-ProcessRegionMapInput_Full: @ 0x081230D0
+ProcessRegionMapInput_Full:
 	push {r4, lr}
 	movs r4, #0
 	ldr r2, _0812316C
@@ -612,7 +612,7 @@ _08123198: .4byte MoveRegionMapCursor_Full
 	thumb_func_end ProcessRegionMapInput_Full
 
 	thumb_func_start MoveRegionMapCursor_Full
-MoveRegionMapCursor_Full: @ 0x0812319C
+MoveRegionMapCursor_Full:
 	push {r4, r5, lr}
 	ldr r5, _081231B4
 	ldr r1, [r5]
@@ -1316,7 +1316,7 @@ _081236CC: .4byte sRegionMap
 	thumb_func_end UpdateRegionMapZoom
 
 	thumb_func_start CalcZoomScrollParams
-CalcZoomScrollParams: @ 0x081236D0
+CalcZoomScrollParams:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1442,7 +1442,7 @@ _081237BC: .4byte sRegionMap
 	thumb_func_end RegionMap_SetBG2XAndBG2Y
 
 	thumb_func_start UpdateRegionMapVideoRegs
-UpdateRegionMapVideoRegs: @ 0x081237C0
+UpdateRegionMapVideoRegs:
 	push {r4, lr}
 	ldr r4, _0812382C
 	ldr r1, [r4]
@@ -1572,7 +1572,7 @@ _081238B4: .4byte gRegionMapData_0857C53C
 	thumb_func_end GetRegionMapSectionIdAt_Internal
 
 	thumb_func_start RegionMap_InitializeStateBasedOnPlayerLocation
-RegionMap_InitializeStateBasedOnPlayerLocation: @ 0x081238B8
+RegionMap_InitializeStateBasedOnPlayerLocation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1595,7 +1595,7 @@ RegionMap_InitializeStateBasedOnPlayerLocation: @ 0x081238B8
 	bl RegionMap_InitializeStateBasedOnSSTidalLocation
 	b _08123BF8
 	.align 2, 0
-_081238E4: .4byte 0x03005AEC
+_081238E4: .4byte gSaveBlock1Ptr
 _081238E8:
 	ldr r1, [r3]
 	movs r0, #4
@@ -1658,7 +1658,7 @@ _08123962:
 	.align 2, 0
 _0812396C: .4byte sRegionMap
 _08123970: .4byte gMapHeader
-_08123974: .4byte 0x03005AEC
+_08123974: .4byte gSaveBlock1Ptr
 .LRegionMap_InitializeStateBasedOnPlayerLocation_Case3_6:
 	ldr r2, _081239C8
 	ldrb r1, [r2, #0x1a]
@@ -1700,7 +1700,7 @@ _08123974: .4byte 0x03005AEC
 	b _08123ACA
 	.align 2, 0
 _081239C8: .4byte gMapHeader
-_081239CC: .4byte 0x03005AEC
+_081239CC: .4byte gSaveBlock1Ptr
 _081239D0: .4byte sRegionMap
 _081239D4:
 	ldr r0, _081239EC
@@ -1747,7 +1747,7 @@ _081239EC: .4byte sRegionMap
 	ldrh r3, [r0, #0x1a]
 	b _08123ACA
 	.align 2, 0
-_08123A2C: .4byte 0x03005AEC
+_08123A2C: .4byte gSaveBlock1Ptr
 _08123A30: .4byte sRegionMap
 .LRegionMap_InitializeStateBasedOnPlayerLocation_Case7:
 	ldr r4, _08123A64
@@ -1775,7 +1775,7 @@ _08123A30: .4byte sRegionMap
 	.align 2, 0
 _08123A64: .4byte sRegionMap
 _08123A68: .4byte gMapHeader
-_08123A6C: .4byte 0x03005AEC
+_08123A6C: .4byte gSaveBlock1Ptr
 _08123A70:
 	ldr r0, _08123AB0
 	ldr r0, [r0]
@@ -1808,7 +1808,7 @@ _08123A96:
 	movs r1, #1
 	b _08123ABC
 	.align 2, 0
-_08123AB0: .4byte 0x03005AEC
+_08123AB0: .4byte gSaveBlock1Ptr
 _08123AB4: .4byte sRegionMap
 _08123AB8:
 	ldr r0, [r4]
@@ -1933,7 +1933,7 @@ _08123B90:
 	lsrs r3, r0, #0x10
 	b _08123BD2
 	.align 2, 0
-_08123B9C: .4byte 0x03005AEC
+_08123B9C: .4byte gSaveBlock1Ptr
 _08123BA0:
 	movs r6, #0
 	ldr r0, [sp]
@@ -1996,7 +1996,7 @@ _08123C08: .4byte sRegionMap
 	thumb_func_end RegionMap_InitializeStateBasedOnPlayerLocation
 
 	thumb_func_start RegionMap_InitializeStateBasedOnSSTidalLocation
-RegionMap_InitializeStateBasedOnSSTidalLocation: @ 0x08123C0C
+RegionMap_InitializeStateBasedOnSSTidalLocation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2165,7 +2165,7 @@ _08123D60: .4byte gRegionMapEntries
 	thumb_func_end RegionMap_InitializeStateBasedOnSSTidalLocation
 
 	thumb_func_start get_flagnr_blue_points
-get_flagnr_blue_points: @ 0x08123D64
+get_flagnr_blue_points:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2355,7 +2355,7 @@ _08123EA2:
 	thumb_func_end get_flagnr_blue_points
 
 	thumb_func_start GetRegionMapSectionIdAt
-GetRegionMapSectionIdAt: @ 0x08123EA8
+GetRegionMapSectionIdAt:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2370,7 +2370,7 @@ GetRegionMapSectionIdAt: @ 0x08123EA8
 	thumb_func_end GetRegionMapSectionIdAt
 
 	thumb_func_start CorrectSpecialMapSecId_Internal
-CorrectSpecialMapSecId_Internal: @ 0x08123EC0
+CorrectSpecialMapSecId_Internal:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -2418,7 +2418,7 @@ _08123F0C:
 	thumb_func_end CorrectSpecialMapSecId_Internal
 
 	thumb_func_start RegionMap_GetTerraCaveMapSecId
-RegionMap_GetTerraCaveMapSecId: @ 0x08123F10
+RegionMap_GetTerraCaveMapSecId:
 	push {lr}
 	ldr r0, _08123F34
 	bl VarGet
@@ -2442,7 +2442,7 @@ _08123F38: .4byte sTerraOrMarineCaveMapSecIds
 	thumb_func_end RegionMap_GetTerraCaveMapSecId
 
 	thumb_func_start RegionMap_GetMarineCaveCoords
-RegionMap_GetMarineCaveCoords: @ 0x08123F3C
+RegionMap_GetMarineCaveCoords:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -2478,7 +2478,7 @@ _08123F7C: .4byte sMarineCaveLocationCoords
 	thumb_func_end RegionMap_GetMarineCaveCoords
 
 	thumb_func_start RegionMap_IsPlayerInCave
-RegionMap_IsPlayerInCave: @ 0x08123F80
+RegionMap_IsPlayerInCave:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2504,7 +2504,7 @@ _08123FA4:
 	thumb_func_end RegionMap_IsPlayerInCave
 
 	thumb_func_start CorrectSpecialMapSecId
-CorrectSpecialMapSecId: @ 0x08123FA8
+CorrectSpecialMapSecId:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2517,7 +2517,7 @@ CorrectSpecialMapSecId: @ 0x08123FA8
 	thumb_func_end CorrectSpecialMapSecId
 
 	thumb_func_start RegionMap_GetPositionOfCursorWithinMapSection
-RegionMap_GetPositionOfCursorWithinMapSection: @ 0x08123FBC
+RegionMap_GetPositionOfCursorWithinMapSection:
 	push {r4, r5, r6, lr}
 	ldr r0, _08123FD0
 	ldr r1, [r0]
@@ -2678,13 +2678,13 @@ _081240D8: .4byte sRegionMap
 	thumb_func_end SpriteCallback_CursorFull
 
 	thumb_func_start SpriteCallback_CursorZoomed
-SpriteCallback_CursorZoomed: @ 0x081240DC
+SpriteCallback_CursorZoomed:
 	bx lr
 	.align 2, 0
 	thumb_func_end SpriteCallback_CursorZoomed
 
 	thumb_func_start CreateRegionMapCursor
-CreateRegionMapCursor: @ 0x081240E0
+CreateRegionMapCursor:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	lsls r0, r0, #0x10
@@ -3013,7 +3013,7 @@ _08124322:
 	ldr r0, _0812438C
 	b _081243AE
 	.align 2, 0
-_08124378: .4byte 0x03005AF0
+_08124378: .4byte gSaveBlock2Ptr
 _0812437C: .4byte gRegionMapData_0857C4BC
 _08124380: .4byte gRegionMapData_0857C49C
 _08124384: .4byte sRegionMap
@@ -3047,7 +3047,7 @@ _081243B8: .4byte RegionMapPlayerIconSpriteCallback_Zoomed
 	thumb_func_end CreateRegionMapPlayerIcon
 
 	thumb_func_start HideRegionMapPlayerIcon
-HideRegionMapPlayerIcon: @ 0x081243BC
+HideRegionMapPlayerIcon:
 	push {lr}
 	ldr r3, _081243E0
 	ldr r0, [r3]
@@ -3072,7 +3072,7 @@ _081243E4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end HideRegionMapPlayerIcon
 
 	thumb_func_start UnhideRegionMapPlayerIcon
-UnhideRegionMapPlayerIcon: @ 0x081243E8
+UnhideRegionMapPlayerIcon:
 	push {lr}
 	ldr r0, _08124420
 	ldr r3, [r0]
@@ -3220,7 +3220,7 @@ _081244F0:
 	thumb_func_end RegionMapPlayerIconSpriteCallback_Zoomed
 
 	thumb_func_start RegionMapPlayerIconSpriteCallback_Full
-RegionMapPlayerIconSpriteCallback_Full: @ 0x081244F8
+RegionMapPlayerIconSpriteCallback_Full:
 	push {lr}
 	bl RegionMapPlayerIconSpriteCallback
 	pop {r0}
@@ -3361,7 +3361,7 @@ _081245E2:
 	thumb_func_end GetMapName
 
 	thumb_func_start GetMapNameGeneric
-GetMapNameGeneric: @ 0x081245E8
+GetMapNameGeneric:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -3390,7 +3390,7 @@ _08124616:
 	thumb_func_end GetMapNameGeneric
 
 	thumb_func_start GetMapNameHandleAquaHideout
-GetMapNameHandleAquaHideout: @ 0x0812461C
+GetMapNameHandleAquaHideout:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -3409,7 +3409,7 @@ _08124638: .4byte gText_Hideout
 	thumb_func_end GetMapNameHandleAquaHideout
 
 	thumb_func_start GetMapSecDimensions
-GetMapSecDimensions: @ 0x0812463C
+GetMapSecDimensions:
 	push {r4, r5, lr}
 	ldr r5, [sp, #0xc]
 	lsls r0, r0, #0x10
@@ -3469,7 +3469,7 @@ _08124698:
 	thumb_func_end IsEventIslandMapSecId
 
 	thumb_func_start MCB2_FlyMap
-MCB2_FlyMap: @ 0x0812469C
+MCB2_FlyMap:
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r0, _081246BC
@@ -3610,7 +3610,7 @@ _081247EC: .4byte sRegionMapWork1
 	b _081248A8
 	.align 2, 0
 _081247FC: .4byte sRegionMapFrameGfxLZ
-_08124800: .4byte 0x0600C000
+_08124800: .4byte VRAM + 0xC000
 .LMCB2_FlyMap_Case6:
 	ldr r0, _08124810
 	ldr r1, _08124814
@@ -3618,7 +3618,7 @@ _08124800: .4byte 0x0600C000
 	b _081248A8
 	.align 2, 0
 _08124810: .4byte sRegionMapFrameTilemapLZ
-_08124814: .4byte 0x0600F000
+_08124814: .4byte VRAM + 0xF000
 .LMCB2_FlyMap_Case7:
 	ldr r0, _08124850
 	movs r1, #0x10
@@ -3697,7 +3697,7 @@ _081248C8: .4byte gMain
 	thumb_func_end MCB2_FlyMap
 
 	thumb_func_start VBlankCB_FlyMap
-VBlankCB_FlyMap: @ 0x081248CC
+VBlankCB_FlyMap:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -3708,7 +3708,7 @@ VBlankCB_FlyMap: @ 0x081248CC
 	thumb_func_end VBlankCB_FlyMap
 
 	thumb_func_start CB2_FlyMap
-CB2_FlyMap: @ 0x081248E0
+CB2_FlyMap:
 	push {lr}
 	ldr r0, _081248FC
 	ldr r0, [r0]
@@ -3718,7 +3718,7 @@ CB2_FlyMap: @ 0x081248E0
 	thumb_func_end CB2_FlyMap
 
 	thumb_func_start CB2_FlyMap_Return
-CB2_FlyMap_Return: @ 0x081248F0
+CB2_FlyMap_Return:
 	bl BuildOamBuffer
 	bl do_scheduled_bg_tilemap_copies_to_vram
 	pop {r0}
@@ -3894,7 +3894,7 @@ _08124A54: .4byte sRegionMapWork1
 	thumb_func_end DrawFlyDestTextWindow
 
 	thumb_func_start LoadFlyDestIcons
-LoadFlyDestIcons: @ 0x08124A58
+LoadFlyDestIcons:
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r0, _08124AA4
@@ -3938,7 +3938,7 @@ _08124AB8: .4byte sFlyTargetIconsSpritePalette
 	thumb_func_end LoadFlyDestIcons
 
 	thumb_func_start CreateFlyDestIcons
-CreateFlyDestIcons: @ 0x08124ABC
+CreateFlyDestIcons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4078,7 +4078,7 @@ _08124BC8: .4byte gSprites
 	thumb_func_end CreateFlyDestIcons
 
 	thumb_func_start TryCreateRedOutlineFlyDestIcons
-TryCreateRedOutlineFlyDestIcons: @ 0x08124BCC
+TryCreateRedOutlineFlyDestIcons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4186,7 +4186,7 @@ _08124CA0: .4byte SpriteCB_FlyDestIcon
 	thumb_func_end TryCreateRedOutlineFlyDestIcons
 
 	thumb_func_start SpriteCB_FlyDestIcon
-SpriteCB_FlyDestIcon: @ 0x08124CA4
+SpriteCB_FlyDestIcon:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _08124CE4
@@ -4236,7 +4236,7 @@ _08124CF6:
 	thumb_func_end SpriteCB_FlyDestIcon
 
 	thumb_func_start CB_FadeInFlyMap
-CB_FadeInFlyMap: @ 0x08124CFC
+CB_FadeInFlyMap:
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _08124D10
@@ -4279,7 +4279,7 @@ _08124D48: .4byte CB_FlyMapInput + 1
 	thumb_func_end CB_FadeInFlyMap
 
 	thumb_func_start CB_FlyMapInput
-CB_FlyMapInput: @ 0x08124D4C
+CB_FlyMapInput:
 	push {r4, lr}
 	ldr r0, _08124D70
 	ldr r0, [r0]

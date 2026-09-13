@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mainseq_7
-mainseq_7: @ 0x0801D670
+mainseq_7:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r3, _0801D698
@@ -28,6 +28,6 @@ _0801D690:
 	bx r1
 	.align 2, 0
 _0801D698: .4byte gDecompressionBuffer
-_0801D69C: .4byte 0x03005AF0
-_0801D6A0: .4byte 0x03005AEC
+_0801D69C: .4byte gSaveBlock2Ptr
+_0801D6A0: .4byte gSaveBlock1Ptr
 	thumb_func_end mainseq_7

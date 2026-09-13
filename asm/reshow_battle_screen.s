@@ -4,13 +4,13 @@
 .syntax unified
 
 	thumb_func_start nullsub_35
-nullsub_35: @ 0x080A8BBC
+nullsub_35:
 	bx lr
 	.align 2, 0
 	thumb_func_end nullsub_35
 
 	thumb_func_start ReshowBattleScreenAfterMenu
-ReshowBattleScreenAfterMenu: @ 0x080A8BC0
+ReshowBattleScreenAfterMenu:
 	push {lr}
 	ldr r2, _080A8BF8
 	ldrb r0, [r2, #8]
@@ -42,7 +42,7 @@ _080A8C00: .4byte CB2_ReshowBattleScreenAfterMenu
 	thumb_func_end ReshowBattleScreenAfterMenu
 
 	thumb_func_start CB2_ReshowBattleScreenAfterMenu
-CB2_ReshowBattleScreenAfterMenu: @ 0x080A8C04
+CB2_ReshowBattleScreenAfterMenu:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	ldr r0, _080A8C20
@@ -152,7 +152,7 @@ _080A8D08: .4byte 0x1006000
 	strb r0, [r1]
 	b _080A8E9A
 	.align 2, 0
-_080A8D24: .4byte 0x030030BC
+_080A8D24: .4byte gReservedSpritePaletteCount
 .LCB2_ReshowBattleScreenAfterMenu_Case5:
 	bl ClearSpritesHealthboxAnimData
 	b _080A8E9A
@@ -304,8 +304,8 @@ _080A8E54: .4byte gBattlerPartyIndexes
 _080A8E58: .4byte gEnemyParty
 _080A8E5C: .4byte gActionSelectionCursor
 _080A8E60: .4byte gBattlerInMenuId
-_080A8E64: .4byte 0x0300319C
-_080A8E68: .4byte 0x030031C4
+_080A8E64: .4byte gWirelessCommType
+_080A8E68: .4byte sLinkWork37
 _080A8E6C:
 	ldr r0, _080A8EAC
 	bl SetVBlankCallback
@@ -343,7 +343,7 @@ _080A8EB8: .4byte gBattleScripting
 	thumb_func_end CB2_ReshowBattleScreenAfterMenu
 
 	thumb_func_start ClearBattleBgCntBaseBlocks
-ClearBattleBgCntBaseBlocks: @ 0x080A8EBC
+ClearBattleBgCntBaseBlocks:
 	ldr r3, _080A8ED4
 	ldrb r2, [r3]
 	movs r1, #0xd
@@ -357,12 +357,12 @@ ClearBattleBgCntBaseBlocks: @ 0x080A8EBC
 	strb r1, [r2]
 	bx lr
 	.align 2, 0
-_080A8ED4: .4byte 0x0400000A
-_080A8ED8: .4byte 0x0400000C
+_080A8ED4: .4byte REG_BG1CNT
+_080A8ED8: .4byte REG_BG2CNT
 	thumb_func_end ClearBattleBgCntBaseBlocks
 
 	thumb_func_start LoadBattlerSpriteGfx
-LoadBattlerSpriteGfx: @ 0x080A8EDC
+LoadBattlerSpriteGfx:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -421,7 +421,7 @@ _080A8F3E:
 	b _080A8F72
 	.align 2, 0
 _080A8F58: .4byte gBattleTypeFlags
-_080A8F5C: .4byte 0x03005AF0
+_080A8F5C: .4byte gSaveBlock2Ptr
 _080A8F60:
 	ldr r0, [r0]
 	movs r1, #0x80
@@ -481,7 +481,7 @@ _080A8FCC: .4byte gBattleScripting
 	thumb_func_end LoadBattlerSpriteGfx
 
 	thumb_func_start CreateBattlerSprite
-CreateBattlerSprite: @ 0x080A8FD0
+CreateBattlerSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -687,7 +687,7 @@ _080A9134:
 	b _080A91DC
 	.align 2, 0
 _080A9188: .4byte gBattleTypeFlags
-_080A918C: .4byte 0x03005AF0
+_080A918C: .4byte gSaveBlock2Ptr
 _080A9190: .4byte gMultiuseSpriteTemplate
 _080A9194: .4byte gTrainerBackPicCoords
 _080A9198:
@@ -935,7 +935,7 @@ _080A93A0: .4byte 0x604
 	thumb_func_end CreateBattlerSprite
 
 	thumb_func_start CreateHealthboxSprite
-CreateHealthboxSprite: @ 0x080A93A4
+CreateHealthboxSprite:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -999,7 +999,7 @@ _080A93EC:
 	bl UpdateHealthboxAttribute
 	b _080A9480
 	.align 2, 0
-_080A9428: .4byte 0x03005AD0
+_080A9428: .4byte sRuntimeWork7
 _080A942C: .4byte gBattlerPartyIndexes
 _080A9430: .4byte gEnemyParty
 _080A9434:
@@ -1060,7 +1060,7 @@ _080A949C:
 	.align 2, 0
 _080A94AC: .4byte gBattlerPartyIndexes
 _080A94B0: .4byte gPlayerParty
-_080A94B4: .4byte 0x03005AD0
+_080A94B4: .4byte sRuntimeWork7
 _080A94B8:
 	ldr r0, _080A94F0
 	adds r0, r5, r0
@@ -1088,7 +1088,7 @@ _080A94C4:
 	bl SetHealthboxSpriteInvisible
 	b _080A9526
 	.align 2, 0
-_080A94F0: .4byte 0x03005AD0
+_080A94F0: .4byte sRuntimeWork7
 _080A94F4: .4byte gBattlerPartyIndexes
 _080A94F8: .4byte gEnemyParty
 _080A94FC:

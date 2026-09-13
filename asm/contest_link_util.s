@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start Task_LinkContest_StartCommunicateLeaderIdsEm
-Task_LinkContest_StartCommunicateLeaderIdsEm: @ 0x081D97DC
+Task_LinkContest_StartCommunicateLeaderIdsEm:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -19,7 +19,7 @@ _081D97F4: .4byte Task_LinkContest_StartCommunicateCategoryEm
 	thumb_func_end Task_LinkContest_StartCommunicateLeaderIdsEm
 
 	thumb_func_start Task_LinkContest_StartCommunicateCategoryEm
-Task_LinkContest_StartCommunicateCategoryEm: @ 0x081D97F8
+Task_LinkContest_StartCommunicateCategoryEm:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -34,7 +34,7 @@ _081D9810: .4byte Task_LinkContest_SetUpContestEm
 	thumb_func_end Task_LinkContest_StartCommunicateCategoryEm
 
 	thumb_func_start Task_LinkContest_SetUpContestEm
-Task_LinkContest_SetUpContestEm: @ 0x081D9814
+Task_LinkContest_SetUpContestEm:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -105,7 +105,7 @@ _081D9882:
 	.align 2, 0
 _081D9894: .4byte gNumLinkContestPlayers
 _081D9898: .4byte gSpecialVar_0x8004
-_081D989C: .4byte 0x03005B68
+_081D989C: .4byte sTaskWork1
 _081D98A0:
 	movs r0, #1
 	mov r4, ip
@@ -187,7 +187,7 @@ _081D9922:
 	adds r0, r5, #0
 	b _081D994E
 	.align 2, 0
-_081D9934: .4byte 0x03005B68
+_081D9934: .4byte sTaskWork1
 _081D9938: .4byte gContestMons
 _081D993C:
 	adds r0, r3, #1
@@ -247,12 +247,12 @@ _081D99A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D99B0: .4byte 0x03005B60
+_081D99B0: .4byte gTasks
 _081D99B4: .4byte Task_LinkContest_CalculateRound1Em
 	thumb_func_end Task_LinkContest_SetUpContestEm
 
 	thumb_func_start Task_LinkContest_CalculateRound1Em
-Task_LinkContest_CalculateRound1Em: @ 0x081D99B8
+Task_LinkContest_CalculateRound1Em:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -274,7 +274,7 @@ _081D99E0: .4byte Task_LinkContest_CalculateTurnOrderEm
 	thumb_func_end Task_LinkContest_CalculateRound1Em
 
 	thumb_func_start Task_LinkContest_CalculateTurnOrderEm
-Task_LinkContest_CalculateTurnOrderEm: @ 0x081D99E4
+Task_LinkContest_CalculateTurnOrderEm:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -294,7 +294,7 @@ _081D9A08: .4byte Task_LinkContest_FinalizeConnection
 	thumb_func_end Task_LinkContest_CalculateTurnOrderEm
 
 	thumb_func_start Task_LinkContest_CommunicateMonsEm
-Task_LinkContest_CommunicateMonsEm: @ 0x081D9A0C
+Task_LinkContest_CommunicateMonsEm:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -323,7 +323,7 @@ Task_LinkContest_CommunicateMonsEm: @ 0x081D9A0C
 	bl SwitchTaskToFollowupFunc
 	b _081D9ABE
 	.align 2, 0
-_081D9A48: .4byte 0x03005B68
+_081D9A48: .4byte sTaskWork1
 _081D9A4C:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -386,11 +386,11 @@ _081D9ABE:
 _081D9AC4: .4byte gContestMons
 _081D9AC8: .4byte gBlockRecvBuffer
 _081D9ACC: .4byte gNumLinkContestPlayers
-_081D9AD0: .4byte 0x03005B60
+_081D9AD0: .4byte gTasks
 	thumb_func_end Task_LinkContest_CommunicateMonsEm
 
 	thumb_func_start Task_LinkContest_CommunicateRngEm
-Task_LinkContest_CommunicateRngEm: @ 0x081D9AD4
+Task_LinkContest_CommunicateRngEm:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -419,7 +419,7 @@ Task_LinkContest_CommunicateRngEm: @ 0x081D9AD4
 	bl SwitchTaskToFollowupFunc
 	b _081D9B64
 	.align 2, 0
-_081D9B10: .4byte 0x03005B68
+_081D9B10: .4byte sTaskWork1
 _081D9B14:
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
@@ -436,7 +436,7 @@ _081D9B14:
 	bne _081D9B64
 	b _081D9B5E
 	.align 2, 0
-_081D9B38: .4byte 0x03005AE0
+_081D9B38: .4byte gRngValue
 _081D9B3C:
 	movs r0, #0
 	bl LinkContest_GetBlockReceived
@@ -461,13 +461,13 @@ _081D9B64:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D9B6C: .4byte 0x03005AE0
+_081D9B6C: .4byte gRngValue
 _081D9B70: .4byte gBlockRecvBuffer
-_081D9B74: .4byte 0x03005E18
+_081D9B74: .4byte sTaskWork8
 	thumb_func_end Task_LinkContest_CommunicateRngEm
 
 	thumb_func_start Task_LinkContest_CommunicateLeaderIdsEm
-Task_LinkContest_CommunicateLeaderIdsEm: @ 0x081D9B78
+Task_LinkContest_CommunicateLeaderIdsEm:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -505,7 +505,7 @@ Task_LinkContest_CommunicateLeaderIdsEm: @ 0x081D9B78
 	bl SwitchTaskToFollowupFunc
 	b _081D9C2E
 	.align 2, 0
-_081D9BC4: .4byte 0x03005B68
+_081D9BC4: .4byte sTaskWork1
 _081D9BC8:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -573,7 +573,7 @@ _081D9C44: .4byte gBlockRecvBuffer
 	thumb_func_end Task_LinkContest_CommunicateLeaderIdsEm
 
 	thumb_func_start Task_LinkContest_CommunicateCategoryEm
-Task_LinkContest_CommunicateCategoryEm: @ 0x081D9C48
+Task_LinkContest_CommunicateCategoryEm:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -611,7 +611,7 @@ Task_LinkContest_CommunicateCategoryEm: @ 0x081D9C48
 	bl SwitchTaskToFollowupFunc
 	b _081D9CFE
 	.align 2, 0
-_081D9C94: .4byte 0x03005B68
+_081D9C94: .4byte sTaskWork1
 _081D9C98:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -679,7 +679,7 @@ _081D9D14: .4byte gBlockRecvBuffer
 	thumb_func_end Task_LinkContest_CommunicateCategoryEm
 
 	thumb_func_start Task_LinkContest_CommunicateAIMonsEm
-Task_LinkContest_CommunicateAIMonsEm: @ 0x081D9D18
+Task_LinkContest_CommunicateAIMonsEm:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -708,7 +708,7 @@ Task_LinkContest_CommunicateAIMonsEm: @ 0x081D9D18
 	bl SwitchTaskToFollowupFunc
 	b _081D9DB8
 	.align 2, 0
-_081D9D54: .4byte 0x03005B68
+_081D9D54: .4byte sTaskWork1
 _081D9D58:
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18

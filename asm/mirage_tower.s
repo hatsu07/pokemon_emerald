@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start IsMirageTowerVisible
-IsMirageTowerVisible: @ 0x081BE308
+IsMirageTowerVisible:
 	push {lr}
 	ldr r0, _081BE328
 	ldr r0, [r0]
@@ -20,7 +20,7 @@ IsMirageTowerVisible: @ 0x081BE308
 	lsrs r0, r0, #0x18
 	b _081BE32E
 	.align 2, 0
-_081BE328: .4byte 0x03005AEC
+_081BE328: .4byte gSaveBlock1Ptr
 _081BE32C:
 	movs r0, #0
 _081BE32E:
@@ -30,7 +30,7 @@ _081BE32E:
 	thumb_func_end IsMirageTowerVisible
 
 	thumb_func_start UpdateMirageTowerPulseBlend
-UpdateMirageTowerPulseBlend: @ 0x081BE334
+UpdateMirageTowerPulseBlend:
 	push {lr}
 	ldr r0, _081BE344
 	ldr r0, [r0]
@@ -43,7 +43,7 @@ _081BE344: .4byte sMirageTowerPulseBlend
 	thumb_func_end UpdateMirageTowerPulseBlend
 
 	thumb_func_start ClearMirageTowerPulseBlend
-ClearMirageTowerPulseBlend: @ 0x081BE348
+ClearMirageTowerPulseBlend:
 	ldr r1, _081BE350
 	movs r0, #0
 	str r0, [r1]
@@ -53,7 +53,7 @@ _081BE350: .4byte sMirageTowerPulseBlend
 	thumb_func_end ClearMirageTowerPulseBlend
 
 	thumb_func_start TryStartMirageTowerPulseBlendEffect
-TryStartMirageTowerPulseBlendEffect: @ 0x081BE354
+TryStartMirageTowerPulseBlendEffect:
 	push {r4, lr}
 	ldr r4, _081BE364
 	ldr r0, [r4]
@@ -102,13 +102,13 @@ _081BE3B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE3BC: .4byte 0x03005AEC
+_081BE3BC: .4byte gSaveBlock1Ptr
 _081BE3C0: .4byte gMirageTowerData_085E7FD4
 _081BE3C4: .4byte UpdateMirageTowerPulseBlend
 	thumb_func_end TryStartMirageTowerPulseBlendEffect
 
 	thumb_func_start ClearMirageTowerPulseBlendEffect
-ClearMirageTowerPulseBlendEffect: @ 0x081BE3C8
+ClearMirageTowerPulseBlendEffect:
 	push {r4, lr}
 	ldr r0, _081BE42C
 	ldr r0, [r0]
@@ -155,13 +155,13 @@ _081BE424:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE42C: .4byte 0x03005AEC
+_081BE42C: .4byte gSaveBlock1Ptr
 _081BE430: .4byte sMirageTowerPulseBlend
 _081BE434: .4byte UpdateMirageTowerPulseBlend
 	thumb_func_end ClearMirageTowerPulseBlendEffect
 
 	thumb_func_start SetMirageTowerVisibility
-SetMirageTowerVisibility: @ 0x081BE438
+SetMirageTowerVisibility:
 	push {r4, lr}
 	ldr r0, _081BE450
 	bl VarGet
@@ -206,7 +206,7 @@ _081BE48A:
 	thumb_func_end SetMirageTowerVisibility
 
 	thumb_func_start StartPlayerDescendMirageTower
-StartPlayerDescendMirageTower: @ 0x081BE490
+StartPlayerDescendMirageTower:
 	push {lr}
 	ldr r0, _081BE4A0
 	movs r1, #8
@@ -218,7 +218,7 @@ _081BE4A0: .4byte PlayerDescendMirageTower
 	thumb_func_end StartPlayerDescendMirageTower
 
 	thumb_func_start PlayerDescendMirageTower
-PlayerDescendMirageTower: @ 0x081BE4A4
+PlayerDescendMirageTower:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -283,14 +283,14 @@ _081BE51E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE528: .4byte 0x03005AEC
+_081BE528: .4byte gSaveBlock1Ptr
 _081BE52C: .4byte gObjectEvents
 _081BE530: .4byte gSprites
 _081BE534: .4byte gPlayerAvatar
 	thumb_func_end PlayerDescendMirageTower
 
 	thumb_func_start StartScreenShake
-StartScreenShake: @ 0x081BE538
+StartScreenShake:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -335,11 +335,11 @@ StartScreenShake: @ 0x081BE538
 	bx r0
 	.align 2, 0
 _081BE594: .4byte DoScreenShake
-_081BE598: .4byte 0x03005B60
+_081BE598: .4byte gTasks
 	thumb_func_end StartScreenShake
 
 	thumb_func_start DoScreenShake
-DoScreenShake: @ 0x081BE59C
+DoScreenShake:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -386,11 +386,11 @@ _081BE5F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE600: .4byte 0x03005B68
+_081BE600: .4byte sTaskWork1
 	thumb_func_end DoScreenShake
 
 	thumb_func_start IncrementCeilingCrumbleFinishedCount
-IncrementCeilingCrumbleFinishedCount: @ 0x081BE604
+IncrementCeilingCrumbleFinishedCount:
 	push {lr}
 	ldr r0, _081BE628
 	bl FindTaskIdByFunc
@@ -411,11 +411,11 @@ _081BE624:
 	bx r0
 	.align 2, 0
 _081BE628: .4byte WaitCeilingCrumble
-_081BE62C: .4byte 0x03005B60
+_081BE62C: .4byte gTasks
 	thumb_func_end IncrementCeilingCrumbleFinishedCount
 
 	thumb_func_start DoMirageTowerCeilingCrumble
-DoMirageTowerCeilingCrumble: @ 0x081BE630
+DoMirageTowerCeilingCrumble:
 	push {lr}
 	ldr r0, _081BE654
 	bl LoadSpriteSheets
@@ -436,7 +436,7 @@ _081BE658: .4byte WaitCeilingCrumble
 	thumb_func_end DoMirageTowerCeilingCrumble
 
 	thumb_func_start WaitCeilingCrumble
-WaitCeilingCrumble: @ 0x081BE65C
+WaitCeilingCrumble:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -467,12 +467,12 @@ _081BE68C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE694: .4byte 0x03005B68
+_081BE694: .4byte sTaskWork1
 _081BE698: .4byte FinishCeilingCrumbleTask
 	thumb_func_end WaitCeilingCrumble
 
 	thumb_func_start FinishCeilingCrumbleTask
-FinishCeilingCrumbleTask: @ 0x081BE69C
+FinishCeilingCrumbleTask:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -489,7 +489,7 @@ FinishCeilingCrumbleTask: @ 0x081BE69C
 	thumb_func_end FinishCeilingCrumbleTask
 
 	thumb_func_start CreateCeilingCrumbleSprites
-CreateCeilingCrumbleSprites: @ 0x081BE6BC
+CreateCeilingCrumbleSprites:
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
 	ldr r5, _081BE764
@@ -582,7 +582,7 @@ _081BE770: .4byte gMirageTowerData_085E7FF0
 	thumb_func_end CreateCeilingCrumbleSprites
 
 	thumb_func_start MoveCeilingCrumbleSprite
-MoveCeilingCrumbleSprite: @ 0x081BE774
+MoveCeilingCrumbleSprite:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x30]
@@ -623,7 +623,7 @@ _081BE7BC: .4byte gMirageTowerData_085E7F20
 	thumb_func_end MoveCeilingCrumbleSprite
 
 	thumb_func_start SetInvisibleMirageTowerMetatiles
-SetInvisibleMirageTowerMetatiles: @ 0x081BE7C0
+SetInvisibleMirageTowerMetatiles:
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r5, _081BE7EC
@@ -650,7 +650,7 @@ _081BE7EC: .4byte gMirageTowerData_085E7F60
 	thumb_func_end SetInvisibleMirageTowerMetatiles
 
 	thumb_func_start StartMirageTowerDisintegration
-StartMirageTowerDisintegration: @ 0x081BE7F0
+StartMirageTowerDisintegration:
 	push {lr}
 	ldr r0, _081BE800
 	movs r1, #9
@@ -662,7 +662,7 @@ _081BE800: .4byte DoMirageTowerDisintegration
 	thumb_func_end StartMirageTowerDisintegration
 
 	thumb_func_start StartMirageTowerFossilFallAndSink
-StartMirageTowerFossilFallAndSink: @ 0x081BE804
+StartMirageTowerFossilFallAndSink:
 	push {lr}
 	ldr r0, _081BE814
 	movs r1, #9
@@ -674,7 +674,7 @@ _081BE814: .4byte InitMirageTowerShake
 	thumb_func_end StartMirageTowerFossilFallAndSink
 
 	thumb_func_start StartMirageTowerShake
-StartMirageTowerShake: @ 0x081BE818
+StartMirageTowerShake:
 	push {lr}
 	ldr r0, _081BE828
 	movs r1, #9
@@ -686,7 +686,7 @@ _081BE828: .4byte DoFossilFallAndSink
 	thumb_func_end StartMirageTowerShake
 
 	thumb_func_start SetBgShakeOffsets
-SetBgShakeOffsets: @ 0x081BE82C
+SetBgShakeOffsets:
 	push {r4, lr}
 	ldr r4, _081BE84C
 	ldr r0, [r4]
@@ -705,7 +705,7 @@ _081BE84C: .4byte sBgShakeOffsets
 	thumb_func_end SetBgShakeOffsets
 
 	thumb_func_start UpdateBgShake
-UpdateBgShake: @ 0x081BE850
+UpdateBgShake:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -729,7 +729,7 @@ UpdateBgShake: @ 0x081BE850
 	bl SetBgShakeOffsets
 	b _081BE88C
 	.align 2, 0
-_081BE880: .4byte 0x03005B60
+_081BE880: .4byte gTasks
 _081BE884: .4byte sBgShakeOffsets
 _081BE888:
 	subs r0, r1, #1
@@ -740,7 +740,7 @@ _081BE88C:
 	thumb_func_end UpdateBgShake
 
 	thumb_func_start InitMirageTowerShake
-InitMirageTowerShake: @ 0x081BE890
+InitMirageTowerShake:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -762,7 +762,7 @@ _081BE8AC:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081BE8B8: .4byte 0x03005B60
+_081BE8B8: .4byte gTasks
 _081BE8BC: .4byte .LInitMirageTowerShake_JumpTable
 .LInitMirageTowerShake_JumpTable: @ jump table
 	.4byte .LInitMirageTowerShake_Case0 @ case 0
@@ -850,7 +850,7 @@ _081BE974:
 	.align 2, 0
 _081BE988: .4byte sMirageTowerTilemapBuffer
 _081BE98C: .4byte gMirageTowerData_085E7D50
-_081BE990: .4byte 0x03005B60
+_081BE990: .4byte gTasks
 .LInitMirageTowerShake_Case4:
 	movs r0, #0
 	bl ShowBg
@@ -868,7 +868,7 @@ _081BE9A0:
 	strh r0, [r1, #8]
 	b _081BE9DC
 	.align 2, 0
-_081BE9B4: .4byte 0x03005B60
+_081BE9B4: .4byte gTasks
 .LInitMirageTowerShake_Case6:
 	ldr r4, _081BE9E4
 	movs r0, #4
@@ -895,7 +895,7 @@ _081BE9E8: .4byte UpdateBgShake
 	thumb_func_end InitMirageTowerShake
 
 	thumb_func_start DoMirageTowerDisintegration
-DoMirageTowerDisintegration: @ 0x081BE9EC
+DoMirageTowerDisintegration:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -925,7 +925,7 @@ _081BEA18:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081BEA24: .4byte 0x03005B60
+_081BEA24: .4byte gTasks
 _081BEA28: .4byte .LDoMirageTowerDisintegration_JumpTable
 .LDoMirageTowerDisintegration_JumpTable: @ jump table
 	.4byte .LDoMirageTowerDisintegration_Case0 @ case 0
@@ -1149,7 +1149,7 @@ _081BEBCE:
 	b _081BECB0
 	.align 2, 0
 _081BEBF0: .4byte sFallingTower
-_081BEBF4: .4byte 0x03005B60
+_081BEBF4: .4byte gTasks
 _081BEBF8: .4byte sMirageTowerGfxBuffer
 _081BEBFC: .4byte sBgShakeOffsets
 .LDoMirageTowerDisintegration_Case3:
@@ -1238,11 +1238,11 @@ _081BECB0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BECC0: .4byte 0x03005B60
+_081BECC0: .4byte gTasks
 	thumb_func_end DoMirageTowerDisintegration
 
 	thumb_func_start DoFossilFallAndSink
-DoFossilFallAndSink: @ 0x081BECC4
+DoFossilFallAndSink:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1268,7 +1268,7 @@ _081BECE8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081BECF4: .4byte 0x03005B60
+_081BECF4: .4byte gTasks
 _081BECF8: .4byte .LDoFossilFallAndSink_JumpTable
 .LDoFossilFallAndSink_JumpTable: @ jump table
 	.4byte .LDoFossilFallAndSink_Case0 @ case 0
@@ -1496,6 +1496,6 @@ _081BEED4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BEEE0: .4byte 0x03005B60
+_081BEEE0: .4byte gTasks
 	thumb_func_end DoFossilFallAndSink
 

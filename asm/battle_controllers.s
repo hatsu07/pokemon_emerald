@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start HandleLinkBattleSetup
-HandleLinkBattleSetup: @ 0x080324EC
+HandleLinkBattleSetup:
 	push {lr}
 	ldr r0, _08032524
 	ldr r0, [r0]
@@ -33,8 +33,8 @@ _0803251E:
 	bx r0
 	.align 2, 0
 _08032524: .4byte gBattleTypeFlags
-_08032528: .4byte 0x0300319C
-_0803252C: .4byte 0x030031C4
+_08032528: .4byte gWirelessCommType
+_0803252C: .4byte sLinkWork37
 _08032530: .4byte Task_WaitForLinkPlayerConnection
 	thumb_func_end HandleLinkBattleSetup
 
@@ -114,9 +114,9 @@ _080325C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080325D0: .4byte 0x03005A64
+_080325D0: .4byte sRuntimeWork2
 _080325D4: .4byte BeginBattleIntroDummy
-_080325D8: .4byte 0x03005AC0
+_080325D8: .4byte sRuntimeWork6
 _080325DC: .4byte gActionSelectionCursor
 _080325E0: .4byte gMoveSelectionCursor
 _080325E4: .4byte nullsub_21
@@ -227,7 +227,7 @@ _080326B8: .4byte gBattleStruct
 	thumb_func_end InitBattleControllers
 
 	thumb_func_start InitSinglePlayerBtlControllers
-InitSinglePlayerBtlControllers: @ 0x080326BC
+InitSinglePlayerBtlControllers:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -257,9 +257,9 @@ InitSinglePlayerBtlControllers: @ 0x080326BC
 	b _08032716
 	.align 2, 0
 _080326F4: .4byte gBattleTypeFlags
-_080326F8: .4byte 0x03005A64
+_080326F8: .4byte sRuntimeWork2
 _080326FC: .4byte BeginBattleIntro
-_08032700: .4byte 0x03005AC0
+_08032700: .4byte sRuntimeWork6
 _08032704: .4byte SetControllerToRecordedPlayer
 _08032708: .4byte gBattlerPositions
 _0803270C:
@@ -302,7 +302,7 @@ _08032716:
 	movs r1, #3
 	b _0803290E
 	.align 2, 0
-_08032760: .4byte 0x03005AC0
+_08032760: .4byte sRuntimeWork6
 _08032764: .4byte SetControllerToPlayer
 _08032768: .4byte gBattlerPositions
 _0803276C: .4byte SetControllerToOpponent
@@ -329,9 +329,9 @@ _08032788:
 	ldr r0, _080327AC
 	b _080327CC
 	.align 2, 0
-_080327A0: .4byte 0x03005A64
+_080327A0: .4byte sRuntimeWork2
 _080327A4: .4byte BeginBattleIntro
-_080327A8: .4byte 0x03005AC0
+_080327A8: .4byte sRuntimeWork6
 _080327AC: .4byte SetControllerToSafari
 _080327B0:
 	movs r0, #0x80
@@ -343,7 +343,7 @@ _080327B0:
 	ldr r0, _080327C4
 	b _080327CC
 	.align 2, 0
-_080327C0: .4byte 0x03005AC0
+_080327C0: .4byte sRuntimeWork6
 _080327C4: .4byte SetControllerToWally
 _080327C8:
 	ldr r1, _08032828
@@ -397,13 +397,13 @@ _080327FC:
 	strb r7, [r2]
 	b _08032B4A
 	.align 2, 0
-_08032828: .4byte 0x03005AC0
+_08032828: .4byte sRuntimeWork6
 _0803282C: .4byte SetControllerToPlayer
 _08032830: .4byte gBattlerPositions
 _08032834: .4byte SetControllerToOpponent
 _08032838: .4byte gBattlersCount
 _0803283C: .4byte gBattleTypeFlags
-_08032840: .4byte 0x03005A64
+_08032840: .4byte sRuntimeWork2
 _08032844: .4byte SetControllerToRecordedPlayer
 _08032848: .4byte SetControllerToRecordedOpponent
 _0803284C:
@@ -508,8 +508,8 @@ _0803290E:
 	b _08032B4A
 	.align 2, 0
 _08032914: .4byte BeginBattleIntro
-_08032918: .4byte 0x03005A64
-_0803291C: .4byte 0x03005AC0
+_08032918: .4byte sRuntimeWork2
+_0803291C: .4byte sRuntimeWork6
 _08032920: .4byte SetControllerToPlayer
 _08032924: .4byte gBattlerPositions
 _08032928: .4byte SetControllerToOpponent
@@ -589,7 +589,7 @@ _0803299E:
 	b _08032AC4
 	.align 2, 0
 _080329C4: .4byte gLinkPlayers
-_080329C8: .4byte 0x03005AC0
+_080329C8: .4byte sRuntimeWork6
 _080329CC: .4byte SetControllerToRecordedPlayer
 _080329D0:
 	cmp r1, #3
@@ -659,7 +659,7 @@ _08032A2A:
 	beq _08032A58
 	b _08032AC4
 	.align 2, 0
-_08032A4C: .4byte 0x03005AC0
+_08032A4C: .4byte sRuntimeWork6
 _08032A50: .4byte SetControllerToRecordedPlayer
 _08032A54:
 	cmp r1, #3
@@ -696,7 +696,7 @@ _08032A70:
 	beq _08032A9C
 	b _08032AC4
 	.align 2, 0
-_08032A90: .4byte 0x03005AC0
+_08032A90: .4byte sRuntimeWork6
 _08032A94: .4byte SetControllerToRecordedOpponent
 _08032A98:
 	cmp r0, #3
@@ -808,7 +808,7 @@ _08032B4A:
 	thumb_func_end InitSinglePlayerBtlControllers
 
 	thumb_func_start InitLinkBtlControllers
-InitLinkBtlControllers: @ 0x08032B58
+InitLinkBtlControllers:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -841,9 +841,9 @@ InitLinkBtlControllers: @ 0x08032B58
 	b _08032ED2
 	.align 2, 0
 _08032B94: .4byte gBattleTypeFlags
-_08032B98: .4byte 0x03005A64
+_08032B98: .4byte sRuntimeWork2
 _08032B9C: .4byte BeginBattleIntro
-_08032BA0: .4byte 0x03005AC0
+_08032BA0: .4byte sRuntimeWork6
 _08032BA4: .4byte SetControllerToPlayer
 _08032BA8: .4byte gBattlerPositions
 _08032BAC: .4byte SetControllerToLinkOpponent
@@ -861,7 +861,7 @@ _08032BB4:
 	movs r0, #2
 	b _08032ED2
 	.align 2, 0
-_08032BCC: .4byte 0x03005AC0
+_08032BCC: .4byte sRuntimeWork6
 _08032BD0: .4byte SetControllerToPlayer
 _08032BD4: .4byte gBattlerPositions
 _08032BD8: .4byte SetControllerToLinkOpponent
@@ -896,9 +896,9 @@ _08032BE0:
 	strb r0, [r1, #3]
 	b _08032C4C
 	.align 2, 0
-_08032C18: .4byte 0x03005A64
+_08032C18: .4byte sRuntimeWork2
 _08032C1C: .4byte BeginBattleIntro
-_08032C20: .4byte 0x03005AC0
+_08032C20: .4byte sRuntimeWork6
 _08032C24: .4byte SetControllerToPlayer
 _08032C28: .4byte gBattlerPositions
 _08032C2C: .4byte SetControllerToLinkOpponent
@@ -922,7 +922,7 @@ _08032C4C:
 	strb r6, [r0]
 	b _08032ED4
 	.align 2, 0
-_08032C54: .4byte 0x03005AC0
+_08032C54: .4byte sRuntimeWork6
 _08032C58: .4byte SetControllerToPlayer
 _08032C5C: .4byte gBattlerPositions
 _08032C60: .4byte SetControllerToLinkOpponent
@@ -953,9 +953,9 @@ _08032C68:
 	ldr r0, _08032CB0
 	b _08032CC6
 	.align 2, 0
-_08032C98: .4byte 0x03005A64
+_08032C98: .4byte sRuntimeWork2
 _08032C9C: .4byte BeginBattleIntro
-_08032CA0: .4byte 0x03005AC0
+_08032CA0: .4byte sRuntimeWork6
 _08032CA4: .4byte SetControllerToPlayer
 _08032CA8: .4byte gBattlerPositions
 _08032CAC: .4byte SetControllerToOpponent
@@ -1000,7 +1000,7 @@ _08032CC6:
 	strh r1, [r0, #6]
 	b _08032ED4
 	.align 2, 0
-_08032D08: .4byte 0x03005AC0
+_08032D08: .4byte sRuntimeWork6
 _08032D0C: .4byte SetControllerToLinkPartner
 _08032D10: .4byte gBattlerPositions
 _08032D14: .4byte SetControllerToLinkOpponent
@@ -1042,7 +1042,7 @@ _08032D50:
 	beq _08032D7C
 	b _08032D9A
 	.align 2, 0
-_08032D64: .4byte 0x03005A64
+_08032D64: .4byte sRuntimeWork2
 _08032D68: .4byte BeginBattleIntro
 _08032D6C: .4byte gLinkPlayers
 _08032D70: .4byte gBattlerPositions
@@ -1086,7 +1086,7 @@ _08032D9A:
 	b _08032EC0
 	.align 2, 0
 _08032DC0: .4byte gLinkPlayers
-_08032DC4: .4byte 0x03005AC0
+_08032DC4: .4byte sRuntimeWork6
 _08032DC8: .4byte SetControllerToPlayer
 _08032DCC:
 	cmp r1, #3
@@ -1156,7 +1156,7 @@ _08032E26:
 	beq _08032E54
 	b _08032EC0
 	.align 2, 0
-_08032E48: .4byte 0x03005AC0
+_08032E48: .4byte sRuntimeWork6
 _08032E4C: .4byte SetControllerToLinkPartner
 _08032E50:
 	cmp r1, #3
@@ -1193,7 +1193,7 @@ _08032E6C:
 	beq _08032E98
 	b _08032EC0
 	.align 2, 0
-_08032E8C: .4byte 0x03005AC0
+_08032E8C: .4byte sRuntimeWork6
 _08032E90: .4byte SetControllerToLinkOpponent
 _08032E94:
 	cmp r0, #3
@@ -1249,7 +1249,7 @@ _08032EE4: .4byte gBattlersCount
 	thumb_func_end InitLinkBtlControllers
 
 	thumb_func_start SetBattlePartyIds
-SetBattlePartyIds: @ 0x08032EE8
+SetBattlePartyIds:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1502,7 +1502,7 @@ _080330D8: .4byte gActiveBattler
 	thumb_func_end PrepareBufferDataTransfer
 
 	thumb_func_start CreateTasksForSendRecvLinkBuffers
-CreateTasksForSendRecvLinkBuffers: @ 0x080330DC
+CreateTasksForSendRecvLinkBuffers:
 	push {r4, r5, r6, lr}
 	ldr r0, _08033174
 	movs r1, #0
@@ -1579,14 +1579,14 @@ CreateTasksForSendRecvLinkBuffers: @ 0x080330DC
 	.align 2, 0
 _08033174: .4byte Task_HandleSendLinkBuffersData
 _08033178: .4byte sLinkSendTaskId
-_0803317C: .4byte 0x03005B60
+_0803317C: .4byte gTasks
 _08033180: .4byte Task_HandleCopyReceivedLinkBuffersData
 _08033184: .4byte sLinkReceiveTaskId
 _08033188: .4byte sLinkBattleControllerDataTransferActive
 	thumb_func_end CreateTasksForSendRecvLinkBuffers
 
 	thumb_func_start PrepareBufferDataTransferLink
-PrepareBufferDataTransferLink: @ 0x0803318C
+PrepareBufferDataTransferLink:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1767,7 +1767,7 @@ _080332CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080332EC: .4byte 0x03005B60
+_080332EC: .4byte gTasks
 _080332F0: .4byte sLinkSendTaskId
 _080332F4: .4byte gLinkBattleSendBuffer
 _080332F8: .4byte gActiveBattler
@@ -1778,7 +1778,7 @@ _08033308: .4byte gEffectBattler
 	thumb_func_end PrepareBufferDataTransferLink
 
 	thumb_func_start Task_HandleSendLinkBuffersData
-Task_HandleSendLinkBuffersData: @ 0x0803330C
+Task_HandleSendLinkBuffersData:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1800,7 +1800,7 @@ _08033328:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08033334: .4byte 0x03005B60
+_08033334: .4byte gTasks
 _08033338: .4byte .LTask_HandleSendLinkBuffersData_JumpTable
 .LTask_HandleSendLinkBuffersData_JumpTable: @ jump table
 	.4byte .LTask_HandleSendLinkBuffersData_Case0 @ case 0
@@ -1848,7 +1848,7 @@ _0803338E:
 	strh r1, [r0, #0x1e]
 	b _080334D8
 	.align 2, 0
-_08033398: .4byte 0x0300319C
+_08033398: .4byte gWirelessCommType
 _0803339C:
 	ldr r0, _080333B0
 	ldr r1, [r0]
@@ -1892,7 +1892,7 @@ _080333D0:
 	adds r0, #1
 	b _080334D6
 	.align 2, 0
-_080333F0: .4byte 0x03005B60
+_080333F0: .4byte gTasks
 _080333F4:
 	ldr r0, _08033404
 	lsls r1, r4, #2
@@ -1903,7 +1903,7 @@ _080333F4:
 	adds r0, #1
 	b _080334D6
 	.align 2, 0
-_08033404: .4byte 0x03005B60
+_08033404: .4byte gTasks
 .LTask_HandleSendLinkBuffersData_Case3:
 	lsls r1, r4, #2
 	adds r0, r1, r4
@@ -1991,7 +1991,7 @@ _08033478:
 	strh r0, [r1, #0x26]
 	b _080334D4
 	.align 2, 0
-_080334B4: .4byte 0x03005B60
+_080334B4: .4byte gTasks
 _080334B8: .4byte gLinkBattleSendBuffer
 .LTask_HandleSendLinkBuffersData_Case5:
 	lsls r0, r4, #2
@@ -2019,7 +2019,7 @@ _080334D8:
 
 	thumb_func_start TryReceiveLinkBattleData
 	.globl TryReceiveLinkBattleData
-TryReceiveLinkBattleData: @ 0x080334E0
+TryReceiveLinkBattleData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2041,7 +2041,7 @@ TryReceiveLinkBattleData: @ 0x080334E0
 	mov sl, r0
 	b _080335C4
 	.align 2, 0
-_0803350C: .4byte 0x030031C4
+_0803350C: .4byte sLinkWork37
 _08033510: .4byte gBattleTypeFlags
 _08033514: .4byte gBlockRecvBuffer
 _08033518:
@@ -2150,13 +2150,13 @@ _080335D0:
 	.align 2, 0
 _080335E0: .4byte gBitTable
 _080335E4: .4byte gBlockRecvBufferData
-_080335E8: .4byte 0x03005B60
+_080335E8: .4byte gTasks
 _080335EC: .4byte sLinkReceiveTaskId
 _080335F0: .4byte gLinkBattleRecvBuffer
 	thumb_func_end TryReceiveLinkBattleData
 
 	thumb_func_start Task_HandleCopyReceivedLinkBuffersData
-Task_HandleCopyReceivedLinkBuffersData: @ 0x080335F4
+Task_HandleCopyReceivedLinkBuffersData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2211,7 +2211,7 @@ _0803362A:
 	beq _0803366A
 	b _08033722
 	.align 2, 0
-_0803365C: .4byte 0x03005B60
+_0803365C: .4byte gTasks
 _08033660: .4byte gLinkBattleRecvBuffer
 _08033664:
 	cmp r0, #2
@@ -2321,11 +2321,11 @@ _08033734:
 	.align 2, 0
 _08033740: .4byte gBattleControllerExecFlags
 _08033744: .4byte gBitTable
-_08033748: .4byte 0x03005B60
+_08033748: .4byte gTasks
 	thumb_func_end Task_HandleCopyReceivedLinkBuffersData
 
 	thumb_func_start BtlController_EmitGetMonData
-BtlController_EmitGetMonData: @ 0x0803374C
+BtlController_EmitGetMonData:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -2405,7 +2405,7 @@ _080337D4: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitSetMonData
 
 	thumb_func_start BtlController_EmitSetRawMonData
-BtlController_EmitSetRawMonData: @ 0x080337D8
+BtlController_EmitSetRawMonData:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2481,7 +2481,7 @@ _08033858: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitSwitchInAnim
 
 	thumb_func_start BtlController_EmitReturnMonToBall
-BtlController_EmitReturnMonToBall: @ 0x0803385C
+BtlController_EmitReturnMonToBall:
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -2499,7 +2499,7 @@ _08033878: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitReturnMonToBall
 
 	thumb_func_start BtlController_EmitDrawTrainerPic
-BtlController_EmitDrawTrainerPic: @ 0x0803387C
+BtlController_EmitDrawTrainerPic:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2518,7 +2518,7 @@ _08033898: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitDrawTrainerPic
 
 	thumb_func_start BtlController_EmitTrainerSlide
-BtlController_EmitTrainerSlide: @ 0x0803389C
+BtlController_EmitTrainerSlide:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2537,7 +2537,7 @@ _080338B8: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitTrainerSlide
 
 	thumb_func_start BtlController_EmitTrainerSlideBack
-BtlController_EmitTrainerSlideBack: @ 0x080338BC
+BtlController_EmitTrainerSlideBack:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2556,7 +2556,7 @@ _080338D8: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitTrainerSlideBack
 
 	thumb_func_start BtlController_EmitFaintAnimation
-BtlController_EmitFaintAnimation: @ 0x080338DC
+BtlController_EmitFaintAnimation:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2575,7 +2575,7 @@ _080338F8: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitFaintAnimation
 
 	thumb_func_start BtlController_EmitPaletteFade
-BtlController_EmitPaletteFade: @ 0x080338FC
+BtlController_EmitPaletteFade:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2594,7 +2594,7 @@ _08033918: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitPaletteFade
 
 	thumb_func_start BtlController_EmitSuccessBallThrowAnim
-BtlController_EmitSuccessBallThrowAnim: @ 0x0803391C
+BtlController_EmitSuccessBallThrowAnim:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2613,7 +2613,7 @@ _08033938: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitSuccessBallThrowAnim
 
 	thumb_func_start BtlController_EmitBallThrowAnim
-BtlController_EmitBallThrowAnim: @ 0x0803393C
+BtlController_EmitBallThrowAnim:
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -2631,7 +2631,7 @@ _08033958: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitBallThrowAnim
 
 	thumb_func_start BtlController_EmitPause
-BtlController_EmitPause: @ 0x0803395C
+BtlController_EmitPause:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2671,7 +2671,7 @@ _080339A0: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitPause
 
 	thumb_func_start BtlController_EmitMoveAnimation
-BtlController_EmitMoveAnimation: @ 0x080339A4
+BtlController_EmitMoveAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2779,7 +2779,7 @@ _08033A78: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitMoveAnimation
 
 	thumb_func_start BtlController_EmitPrintString
-BtlController_EmitPrintString: @ 0x08033A7C
+BtlController_EmitPrintString:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2896,7 +2896,7 @@ _08033B70: .4byte gBattleTextBuff2
 	thumb_func_end BtlController_EmitPrintString
 
 	thumb_func_start BtlController_EmitPrintSelectionString
-BtlController_EmitPrintSelectionString: @ 0x08033B74
+BtlController_EmitPrintSelectionString:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2992,7 +2992,7 @@ _08033C38: .4byte gBattleTextBuff2
 	thumb_func_end BtlController_EmitPrintSelectionString
 
 	thumb_func_start BtlController_EmitChooseAction
-BtlController_EmitChooseAction: @ 0x08033C3C
+BtlController_EmitChooseAction:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -3016,7 +3016,7 @@ _08033C64: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitChooseAction
 
 	thumb_func_start BtlController_EmitUnknownYesNoBox
-BtlController_EmitUnknownYesNoBox: @ 0x08033C68
+BtlController_EmitUnknownYesNoBox:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3035,7 +3035,7 @@ _08033C84: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitUnknownYesNoBox
 
 	thumb_func_start BtlController_EmitChooseMove
-BtlController_EmitChooseMove: @ 0x08033C88
+BtlController_EmitChooseMove:
 	push {r4, r5, r6, lr}
 	adds r5, r3, #0
 	lsls r0, r0, #0x18
@@ -3069,7 +3069,7 @@ _08033CC0: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitChooseMove
 
 	thumb_func_start BtlController_EmitChooseItem
-BtlController_EmitChooseItem: @ 0x08033CC4
+BtlController_EmitChooseItem:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -3098,7 +3098,7 @@ _08033CF4: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitChooseItem
 
 	thumb_func_start BtlController_EmitChoosePokemon
-BtlController_EmitChoosePokemon: @ 0x08033CF8
+BtlController_EmitChoosePokemon:
 	push {r4, r5, r6, lr}
 	ldr r6, [sp, #0x10]
 	lsls r0, r0, #0x18
@@ -3131,7 +3131,7 @@ _08033D30: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitChoosePokemon
 
 	thumb_func_start BtlController_EmitCmd23
-BtlController_EmitCmd23: @ 0x08033D34
+BtlController_EmitCmd23:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3150,7 +3150,7 @@ _08033D50: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitCmd23
 
 	thumb_func_start BtlController_EmitHealthBarUpdate
-BtlController_EmitHealthBarUpdate: @ 0x08033D54
+BtlController_EmitHealthBarUpdate:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3180,7 +3180,7 @@ _08033D88: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitHealthBarUpdate
 
 	thumb_func_start BtlController_EmitExpUpdate
-BtlController_EmitExpUpdate: @ 0x08033D8C
+BtlController_EmitExpUpdate:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -3209,7 +3209,7 @@ _08033DBC: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitExpUpdate
 
 	thumb_func_start BtlController_EmitStatusIconUpdate
-BtlController_EmitStatusIconUpdate: @ 0x08033DC0
+BtlController_EmitStatusIconUpdate:
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -3253,7 +3253,7 @@ _08033E10: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitStatusIconUpdate
 
 	thumb_func_start BtlController_EmitStatusAnimation
-BtlController_EmitStatusAnimation: @ 0x08033E14
+BtlController_EmitStatusAnimation:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -3285,7 +3285,7 @@ _08033E4C: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitStatusAnimation
 
 	thumb_func_start BtlController_EmitStatusXor
-BtlController_EmitStatusXor: @ 0x08033E50
+BtlController_EmitStatusXor:
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -3303,7 +3303,7 @@ _08033E6C: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitStatusXor
 
 	thumb_func_start BtlController_EmitDataTransfer
-BtlController_EmitDataTransfer: @ 0x08033E70
+BtlController_EmitDataTransfer:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -3344,7 +3344,7 @@ _08033EB4: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitDataTransfer
 
 	thumb_func_start BtlController_EmitDMA3Transfer
-BtlController_EmitDMA3Transfer: @ 0x08033EB8
+BtlController_EmitDMA3Transfer:
 	push {r4, r5, r6, lr}
 	adds r4, r3, #0
 	lsls r0, r0, #0x18
@@ -3400,7 +3400,7 @@ _08033F1C: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitDMA3Transfer
 
 	thumb_func_start BtlController_EmitPlayBGM
-BtlController_EmitPlayBGM: @ 0x08033F20
+BtlController_EmitPlayBGM:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -3440,7 +3440,7 @@ _08033F64: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitPlayBGM
 
 	thumb_func_start BtlController_EmitCmd32
-BtlController_EmitCmd32: @ 0x08033F68
+BtlController_EmitCmd32:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -3480,7 +3480,7 @@ _08033FAC: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitCmd32
 
 	thumb_func_start BtlController_EmitTwoReturnValues
-BtlController_EmitTwoReturnValues: @ 0x08033FB0
+BtlController_EmitTwoReturnValues:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -3504,7 +3504,7 @@ _08033FD8: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitTwoReturnValues
 
 	thumb_func_start BtlController_EmitChosenMonReturnValue
-BtlController_EmitChosenMonReturnValue: @ 0x08033FDC
+BtlController_EmitChosenMonReturnValue:
 	push {r4, r5, lr}
 	adds r4, r2, #0
 	lsls r0, r0, #0x18
@@ -3585,7 +3585,7 @@ _08034068: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitOneReturnValue_Duplicate
 
 	thumb_func_start BtlController_EmitCmd37
-BtlController_EmitCmd37: @ 0x0803406C
+BtlController_EmitCmd37:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3604,7 +3604,7 @@ _08034088: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitCmd37
 
 	thumb_func_start BtlController_EmitCmd38
-BtlController_EmitCmd38: @ 0x0803408C
+BtlController_EmitCmd38:
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -3622,7 +3622,7 @@ _080340A8: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitCmd38
 
 	thumb_func_start BtlController_EmitCmd39
-BtlController_EmitCmd39: @ 0x080340AC
+BtlController_EmitCmd39:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3641,7 +3641,7 @@ _080340C8: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitCmd39
 
 	thumb_func_start BtlController_EmitCmd40
-BtlController_EmitCmd40: @ 0x080340CC
+BtlController_EmitCmd40:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3660,7 +3660,7 @@ _080340E8: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitCmd40
 
 	thumb_func_start BtlController_EmitHitAnimation
-BtlController_EmitHitAnimation: @ 0x080340EC
+BtlController_EmitHitAnimation:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3679,7 +3679,7 @@ _08034108: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitHitAnimation
 
 	thumb_func_start BtlController_EmitCmd42
-BtlController_EmitCmd42: @ 0x0803410C
+BtlController_EmitCmd42:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3698,7 +3698,7 @@ _08034128: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitCmd42
 
 	thumb_func_start BtlController_EmitPlaySE
-BtlController_EmitPlaySE: @ 0x0803412C
+BtlController_EmitPlaySE:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3766,7 +3766,7 @@ _080341A0: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitFaintingCry
 
 	thumb_func_start BtlController_EmitIntroSlide
-BtlController_EmitIntroSlide: @ 0x080341A4
+BtlController_EmitIntroSlide:
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -3784,7 +3784,7 @@ _080341C0: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitIntroSlide
 
 	thumb_func_start BtlController_EmitIntroTrainerBallThrow
-BtlController_EmitIntroTrainerBallThrow: @ 0x080341C4
+BtlController_EmitIntroTrainerBallThrow:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3803,7 +3803,7 @@ _080341E0: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitIntroTrainerBallThrow
 
 	thumb_func_start BtlController_EmitDrawPartyStatusSummary
-BtlController_EmitDrawPartyStatusSummary: @ 0x080341E4
+BtlController_EmitDrawPartyStatusSummary:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -3843,7 +3843,7 @@ _08034228: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitDrawPartyStatusSummary
 
 	thumb_func_start BtlController_EmitHidePartyStatusSummary
-BtlController_EmitHidePartyStatusSummary: @ 0x0803422C
+BtlController_EmitHidePartyStatusSummary:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3862,7 +3862,7 @@ _08034248: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitHidePartyStatusSummary
 
 	thumb_func_start BtlController_EmitEndBounceEffect
-BtlController_EmitEndBounceEffect: @ 0x0803424C
+BtlController_EmitEndBounceEffect:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3881,7 +3881,7 @@ _08034268: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitEndBounceEffect
 
 	thumb_func_start BtlController_EmitSpriteInvisibility
-BtlController_EmitSpriteInvisibility: @ 0x0803426C
+BtlController_EmitSpriteInvisibility:
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -3925,7 +3925,7 @@ _080342B8: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitBattleAnimation
 
 	thumb_func_start BtlController_EmitLinkStandbyMsg
-BtlController_EmitLinkStandbyMsg: @ 0x080342BC
+BtlController_EmitLinkStandbyMsg:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4014,7 +4014,7 @@ BtlController_EmitCmd55:
 	bx r0
 	.align 2, 0
 _08034364: .4byte sBattleBuffersTransferData
-_08034368: .4byte 0x03005AF0
+_08034368: .4byte gSaveBlock2Ptr
 _0803436C: .4byte 0x00000CA9
 	thumb_func_end BtlController_EmitCmd55
 

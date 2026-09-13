@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start GameCubeMultiBoot_Hash
-GameCubeMultiBoot_Hash: @ 0x0828D2F8
+GameCubeMultiBoot_Hash:
 	push {r4, lr}
 	ldr r4, _0828D400
 	eors r3, r1
@@ -20,7 +20,7 @@ _0828D306:
 	thumb_func_end GameCubeMultiBoot_Hash
 
 	thumb_func_start sGameCubeMultiBoot_Main
-sGameCubeMultiBoot_Main: @ 0x0828D30C
+sGameCubeMultiBoot_Main:
 	ldr r1, [r0, #0x28]
 	cmp r1, #0
 	beq _0828D332
@@ -160,7 +160,7 @@ _0828D408: .4byte gNintendoLogo
 	thumb_func_end sGameCubeMultiBoot_Main
 
 	thumb_func_start GameCubeMultiBoot_ExecuteProgram
-GameCubeMultiBoot_ExecuteProgram: @ 0x0828D40C
+GameCubeMultiBoot_ExecuteProgram:
 	ldrb r1, [r0, #2]
 	cmp r1, #2
 	bne _0828D41E
@@ -217,7 +217,7 @@ _0828D438:
 	thumb_func_end GameCubeMultiBoot_Init
 
 	non_word_aligned_thumb_func_start GameCubeMultiBoot_HandleSerialInterrupt
-GameCubeMultiBoot_HandleSerialInterrupt: @ 0x0828D46A
+GameCubeMultiBoot_HandleSerialInterrupt:
 	ldr r3, _0828D5C4
 	ldrh r1, [r3, #0x20]
 	strh r1, [r3, #0x20]
@@ -259,7 +259,7 @@ _0828D48E:
 	thumb_func_end GameCubeMultiBoot_HandleSerialInterrupt
 
 	thumb_func_start GcMbIntrHandler_CheckGameCodeSent
-GcMbIntrHandler_CheckGameCodeSent: @ 0x0828D4AC
+GcMbIntrHandler_CheckGameCodeSent:
 	lsls r1, r1, #0x1f
 	blo _0828D480
 	bmi _0828D4BC
@@ -269,7 +269,7 @@ GcMbIntrHandler_CheckGameCodeSent: @ 0x0828D4AC
 	thumb_func_end GcMbIntrHandler_CheckGameCodeSent
 
 	thumb_func_start GcMbIntrHandler_CheckHandshakeResponse
-GcMbIntrHandler_CheckHandshakeResponse: @ 0x0828D4B8
+GcMbIntrHandler_CheckHandshakeResponse:
 	lsrs r1, r1, #1
 	blo _0828D480
 _0828D4BC:
@@ -284,7 +284,7 @@ _0828D4BC:
 	thumb_func_end GcMbIntrHandler_CheckHandshakeResponse
 
 	thumb_func_start GcMbIntrHandler_ReceiveKeyA
-GcMbIntrHandler_ReceiveKeyA: @ 0x0828D4CC
+GcMbIntrHandler_ReceiveKeyA:
 	lsrs r1, r1, #1
 	blo _0828D480
 	ldr r1, [r3, #0x30]
@@ -323,7 +323,7 @@ _0828D4FA:
 	thumb_func_end GcMbIntrHandler_ReceiveKeyA
 
 	thumb_func_start GcMbIntrHandler_CheckKeyBSent
-GcMbIntrHandler_CheckKeyBSent: @ 0x0828D50C
+GcMbIntrHandler_CheckKeyBSent:
 	lsls r1, r1, #0x1f
 	blo _0828D480
 	bmi _0828D51C
@@ -333,7 +333,7 @@ GcMbIntrHandler_CheckKeyBSent: @ 0x0828D50C
 	thumb_func_end GcMbIntrHandler_CheckKeyBSent
 
 	thumb_func_start GcMbIntrHandler_CheckImageSizeResponse
-GcMbIntrHandler_CheckImageSizeResponse: @ 0x0828D518
+GcMbIntrHandler_CheckImageSizeResponse:
 	lsrs r1, r1, #1
 	blo _0828D480
 _0828D51C:
@@ -357,7 +357,7 @@ _0828D52E:
 	thumb_func_end GcMbIntrHandler_CheckImageSizeResponse
 
 	thumb_func_start GcMbIntrHandler_CheckImageResponse
-GcMbIntrHandler_CheckImageResponse: @ 0x0828D53C
+GcMbIntrHandler_CheckImageResponse:
 	lsrs r1, r1, #1
 	blo _0828D480
 	ldr r2, [r0, #0x24]
@@ -384,7 +384,7 @@ _0828D55A:
 	thumb_func_end GcMbIntrHandler_CheckImageResponse
 
 	thumb_func_start GcMbIntrHandler_CheckCounter2Sent
-GcMbIntrHandler_CheckCounter2Sent: @ 0x0828D568
+GcMbIntrHandler_CheckCounter2Sent:
 	lsls r1, r1, #0x1f
 _0828D56A:
 	blo _0828D480
@@ -397,7 +397,7 @@ _0828D56A:
 	thumb_func_end GcMbIntrHandler_CheckCounter2Sent
 
 	thumb_func_start GcMbIntrHandler_CheckKeyCDerivationSent
-GcMbIntrHandler_CheckKeyCDerivationSent: @ 0x0828D578
+GcMbIntrHandler_CheckKeyCDerivationSent:
 	lsls r1, r1, #0x1f
 	blo _0828D56A
 	bmi _0828D588
@@ -407,7 +407,7 @@ GcMbIntrHandler_CheckKeyCDerivationSent: @ 0x0828D578
 	thumb_func_end GcMbIntrHandler_CheckKeyCDerivationSent
 
 	thumb_func_start GcMbIntrHandler_CheckBootKeyResponse
-GcMbIntrHandler_CheckBootKeyResponse: @ 0x0828D584
+GcMbIntrHandler_CheckBootKeyResponse:
 	lsrs r1, r1, #1
 	blo _0828D56A
 _0828D588:
@@ -422,12 +422,12 @@ _0828D588:
 	thumb_func_end GcMbIntrHandler_CheckBootKeyResponse
 
 	thumb_func_start GcMbIntrHandler_StopUnconditionally
-GcMbIntrHandler_StopUnconditionally: @ 0x0828D598
+GcMbIntrHandler_StopUnconditionally:
 	b _0828D480
 	thumb_func_end GcMbIntrHandler_StopUnconditionally
 
 	non_word_aligned_thumb_func_start GameCubeMultiBoot_Quit
-GameCubeMultiBoot_Quit: @ 0x0828D59A
+GameCubeMultiBoot_Quit:
 	ldr r3, _0828D5C0
 	ldrh r2, [r3, #8]
 	movs r1, #0

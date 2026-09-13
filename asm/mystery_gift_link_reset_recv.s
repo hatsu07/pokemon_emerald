@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mevent_reset_recv
-mevent_reset_recv: @ 0x0801D788
+mevent_reset_recv:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

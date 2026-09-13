@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ClearLinkBattleRecord
-ClearLinkBattleRecord: @ 0x0813BFB8
+ClearLinkBattleRecord:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -31,7 +31,7 @@ _0813BFE4: .4byte 0x1000008
 	thumb_func_end ClearLinkBattleRecord
 
 	thumb_func_start ClearLinkBattleRecords
-ClearLinkBattleRecords: @ 0x0813BFE8
+ClearLinkBattleRecords:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #4
@@ -58,7 +58,7 @@ _0813BFEE:
 	thumb_func_end ClearLinkBattleRecords
 
 	thumb_func_start GetLinkBattleRecordTotalBattles
-GetLinkBattleRecordTotalBattles: @ 0x0813C01C
+GetLinkBattleRecordTotalBattles:
 	adds r1, r0, #0
 	ldrh r0, [r1, #0xa]
 	ldrh r2, [r1, #0xc]
@@ -70,7 +70,7 @@ GetLinkBattleRecordTotalBattles: @ 0x0813C01C
 	thumb_func_end GetLinkBattleRecordTotalBattles
 
 	thumb_func_start FindLinkBattleRecord
-FindLinkBattleRecord: @ 0x0813C02C
+FindLinkBattleRecord:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r1, #0
 	lsls r2, r2, #0x10
@@ -102,7 +102,7 @@ _0813C05A:
 	thumb_func_end FindLinkBattleRecord
 
 	thumb_func_start SortLinkBattleRecords
-SortLinkBattleRecords: @ 0x0813C060
+SortLinkBattleRecords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -170,7 +170,7 @@ _0813C0C8:
 	thumb_func_end SortLinkBattleRecords
 
 	thumb_func_start UpdateLinkBattleRecord
-UpdateLinkBattleRecord: @ 0x0813C0DC
+UpdateLinkBattleRecord:
 	push {lr}
 	adds r2, r0, #0
 	cmp r1, #2
@@ -228,7 +228,7 @@ _0813C13C: .4byte 0x0000270F
 	thumb_func_end UpdateLinkBattleRecord
 
 	thumb_func_start UpdateLinkBattleGameStats
-UpdateLinkBattleGameStats: @ 0x0813C140
+UpdateLinkBattleGameStats:
 	push {r4, lr}
 	cmp r0, #2
 	beq _0813C15A
@@ -266,7 +266,7 @@ _0813C178: .4byte 0x0000270E
 	thumb_func_end UpdateLinkBattleGameStats
 
 	thumb_func_start UpdateLinkBattleRecords
-UpdateLinkBattleRecords: @ 0x0813C17C
+UpdateLinkBattleRecords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -331,7 +331,7 @@ _0813C200: .4byte gLinkPlayers
 	thumb_func_end UpdateLinkBattleRecords
 
 	thumb_func_start ClearPlayerLinkBattleRecords
-ClearPlayerLinkBattleRecords: @ 0x0813C204
+ClearPlayerLinkBattleRecords:
 	push {lr}
 	ldr r0, _0813C218
 	ldr r0, [r0]
@@ -341,12 +341,12 @@ ClearPlayerLinkBattleRecords: @ 0x0813C204
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C218: .4byte 0x03005AEC
+_0813C218: .4byte gSaveBlock1Ptr
 _0813C21C: .4byte 0x3150
 	thumb_func_end ClearPlayerLinkBattleRecords
 
 	thumb_func_start IncTrainerCardWins
-IncTrainerCardWins: @ 0x0813C220
+IncTrainerCardWins:
 	push {lr}
 	movs r1, #0x64
 	muls r1, r0, r1
@@ -370,7 +370,7 @@ _0813C244: .4byte 0x0000270F
 	thumb_func_end IncTrainerCardWins
 
 	thumb_func_start IncTrainerCardLosses
-IncTrainerCardLosses: @ 0x0813C248
+IncTrainerCardLosses:
 	push {lr}
 	movs r1, #0x64
 	muls r1, r0, r1
@@ -394,7 +394,7 @@ _0813C26C: .4byte 0x0000270F
 	thumb_func_end IncTrainerCardLosses
 
 	thumb_func_start UpdateTrainerCardWinsLosses
-UpdateTrainerCardWinsLosses: @ 0x0813C270
+UpdateTrainerCardWinsLosses:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0813C284
@@ -426,7 +426,7 @@ _0813C2A4:
 	thumb_func_end UpdateTrainerCardWinsLosses
 
 	thumb_func_start UpdatePlayerLinkBattleRecords
-UpdatePlayerLinkBattleRecords: @ 0x0813C2AC
+UpdatePlayerLinkBattleRecords:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -459,14 +459,14 @@ _0813C2E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C2F0: .4byte 0x03005AEC
+_0813C2F0: .4byte gSaveBlock1Ptr
 _0813C2F4: .4byte 0x3150
 _0813C2F8: .4byte gTrainerCards + 0x30
 _0813C2FC: .4byte gBattleOutcome
 	thumb_func_end UpdatePlayerLinkBattleRecords
 
 	thumb_func_start PrintLinkBattleWinsLossesDraws
-PrintLinkBattleWinsLossesDraws: @ 0x0813C300
+PrintLinkBattleWinsLossesDraws:
 	push {r4, lr}
 	sub sp, #0xc
 	ldr r4, _0813C36C
@@ -522,7 +522,7 @@ _0813C380: .4byte gRecordsWindowId
 	thumb_func_end PrintLinkBattleWinsLossesDraws
 
 	thumb_func_start PrintLinkBattleRecord
-PrintLinkBattleRecord: @ 0x0813C384
+PrintLinkBattleRecord:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -661,7 +661,7 @@ _0813C4AC: .4byte gRecordsWindowId
 	thumb_func_end PrintLinkBattleRecord
 
 	thumb_func_start ShowLinkBattleRecords
-ShowLinkBattleRecords: @ 0x0813C4B0
+ShowLinkBattleRecords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -745,13 +745,13 @@ _0813C560: .4byte gRecordsWindowId
 _0813C564: .4byte sLinkBattleRecordsWindow
 _0813C568: .4byte gStringVar4
 _0813C56C: .4byte gText_PlayersBattleResults
-_0813C570: .4byte 0x03005AEC
+_0813C570: .4byte gSaveBlock1Ptr
 _0813C574: .4byte 0x3150
 _0813C578: .4byte gText_WinLoseDraw
 	thumb_func_end ShowLinkBattleRecords
 
 	thumb_func_start RemoveRecordsWindow
-RemoveRecordsWindow: @ 0x0813C57C
+RemoveRecordsWindow:
 	push {r4, lr}
 	ldr r4, _0813C594
 	ldrb r0, [r4]
@@ -767,7 +767,7 @@ _0813C594: .4byte gRecordsWindowId
 	thumb_func_end RemoveRecordsWindow
 
 	thumb_func_start Task_TrainerHillWaitForPaletteFade
-Task_TrainerHillWaitForPaletteFade: @ 0x0813C598
+Task_TrainerHillWaitForPaletteFade:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -789,12 +789,12 @@ _0813C5B8:
 	bx r0
 	.align 2, 0
 _0813C5BC: .4byte gPaletteFade
-_0813C5C0: .4byte 0x03005B60
+_0813C5C0: .4byte gTasks
 _0813C5C4: .4byte Task_CloseTrainerHillRecordsOnButton
 	thumb_func_end Task_TrainerHillWaitForPaletteFade
 
 	thumb_func_start Task_CloseTrainerHillRecordsOnButton
-Task_CloseTrainerHillRecordsOnButton: @ 0x0813C5C8
+Task_CloseTrainerHillRecordsOnButton:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -823,13 +823,13 @@ _0813C5F6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C5FC: .4byte 0x03005B60
+_0813C5FC: .4byte gTasks
 _0813C600: .4byte gMain
 _0813C604: .4byte Task_BeginPaletteFade
 	thumb_func_end Task_CloseTrainerHillRecordsOnButton
 
 	thumb_func_start Task_BeginPaletteFade
-Task_BeginPaletteFade: @ 0x0813C608
+Task_BeginPaletteFade:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -854,12 +854,12 @@ Task_BeginPaletteFade: @ 0x0813C608
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C638: .4byte 0x03005B60
+_0813C638: .4byte gTasks
 _0813C63C: .4byte Task_ExitTrainerHillRecords
 	thumb_func_end Task_BeginPaletteFade
 
 	thumb_func_start Task_ExitTrainerHillRecords
-Task_ExitTrainerHillRecords: @ 0x0813C640
+Task_ExitTrainerHillRecords:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -890,7 +890,7 @@ _0813C680: .4byte sTrainerHillRecords
 	thumb_func_end Task_ExitTrainerHillRecords
 
 	thumb_func_start RemoveTrainerHillRecordsWindow
-RemoveTrainerHillRecordsWindow: @ 0x0813C684
+RemoveTrainerHillRecordsWindow:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -912,7 +912,7 @@ RemoveTrainerHillRecordsWindow: @ 0x0813C684
 	thumb_func_end RemoveTrainerHillRecordsWindow
 
 	thumb_func_start ClearVramOamPlttRegs
-ClearVramOamPlttRegs: @ 0x0813C6B0
+ClearVramOamPlttRegs:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1047,12 +1047,12 @@ _0813C6D6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C7E0: .4byte 0x040000D4
+_0813C7E0: .4byte REG_DMA3
 _0813C7E4: .4byte 0x81000800
 	thumb_func_end ClearVramOamPlttRegs
 
 	thumb_func_start ClearTasksAndGraphicalStructs
-ClearTasksAndGraphicalStructs: @ 0x0813C7E8
+ClearTasksAndGraphicalStructs:
 	push {lr}
 	bl ScanlineEffect_Stop
 	bl ResetTasks
@@ -1065,7 +1065,7 @@ ClearTasksAndGraphicalStructs: @ 0x0813C7E8
 	thumb_func_end ClearTasksAndGraphicalStructs
 
 	thumb_func_start ResetBgCoordinates
-ResetBgCoordinates: @ 0x0813C804
+ResetBgCoordinates:
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -1105,7 +1105,7 @@ ResetBgCoordinates: @ 0x0813C804
 	thumb_func_end ResetBgCoordinates
 
 	thumb_func_start SetDispcntReg
-SetDispcntReg: @ 0x0813C85C
+SetDispcntReg:
 	push {lr}
 	movs r1, #0x94
 	lsls r1, r1, #4
@@ -1116,7 +1116,7 @@ SetDispcntReg: @ 0x0813C85C
 	thumb_func_end SetDispcntReg
 
 	thumb_func_start LoadTrainerHillRecordsWindowGfx
-LoadTrainerHillRecordsWindowGfx: @ 0x0813C86C
+LoadTrainerHillRecordsWindowGfx:
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1150,7 +1150,7 @@ _0813C8B0: .4byte sTrainerHillWindowPalette
 	thumb_func_end LoadTrainerHillRecordsWindowGfx
 
 	thumb_func_start VblankCB_TrainerHillRecords
-VblankCB_TrainerHillRecords: @ 0x0813C8B4
+VblankCB_TrainerHillRecords:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -1161,7 +1161,7 @@ VblankCB_TrainerHillRecords: @ 0x0813C8B4
 	thumb_func_end VblankCB_TrainerHillRecords
 
 	thumb_func_start MainCB2_TrainerHillRecords
-MainCB2_TrainerHillRecords: @ 0x0813C8C8
+MainCB2_TrainerHillRecords:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -1173,7 +1173,7 @@ MainCB2_TrainerHillRecords: @ 0x0813C8C8
 	thumb_func_end MainCB2_TrainerHillRecords
 
 	thumb_func_start ShowTrainerHillRecords
-ShowTrainerHillRecords: @ 0x0813C8E0
+ShowTrainerHillRecords:
 	push {lr}
 	movs r0, #0
 	bl SetVBlankCallback
@@ -1186,7 +1186,7 @@ _0813C8F4: .4byte CB2_ShowTrainerHillRecords
 	thumb_func_end ShowTrainerHillRecords
 
 	thumb_func_start CB2_ShowTrainerHillRecords
-CB2_ShowTrainerHillRecords: @ 0x0813C8F8
+CB2_ShowTrainerHillRecords:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _0813C918

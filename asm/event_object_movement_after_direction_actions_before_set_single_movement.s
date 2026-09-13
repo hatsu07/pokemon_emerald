@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start GetStepAnimTable
-GetStepAnimTable: @ 0x080923BC
+GetStepAnimTable:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, _080923C4
@@ -29,7 +29,7 @@ _080923DC:
 	thumb_func_end GetStepAnimTable
 
 	thumb_func_start npc_apply_anim_looping
-npc_apply_anim_looping: @ 0x080923E0
+npc_apply_anim_looping:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r2, r2, #0x18
@@ -141,7 +141,7 @@ _08092498:
 	thumb_func_end GetDirectionToFace
 
 	thumb_func_start SetTrainerMovementType
-SetTrainerMovementType: @ 0x0809249C
+SetTrainerMovementType:
 	push {r4, lr}
 	mov ip, r0
 	lsls r1, r1, #0x18
@@ -182,7 +182,7 @@ _080924E4: .4byte sMovementTypeCallbacks
 	thumb_func_end SetTrainerMovementType
 
 	thumb_func_start GroundEffect_DeepSandTracks
-GroundEffect_DeepSandTracks: @ 0x080924E8
+GroundEffect_DeepSandTracks:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _080924F4
@@ -194,7 +194,7 @@ _080924F4: .4byte gEventObjectMovementData_084E5FA7
 	thumb_func_end GroundEffect_DeepSandTracks
 
 	thumb_func_start GetCollisionInDirection
-GetCollisionInDirection: @ 0x080924F8
+GetCollisionInDirection:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -329,7 +329,7 @@ _080925EE:
 	thumb_func_end GetCollisionAtCoords
 
 	thumb_func_start GetCollisionFlagsAtCoords
-GetCollisionFlagsAtCoords: @ 0x080925FC
+GetCollisionFlagsAtCoords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -432,7 +432,7 @@ _080926B8:
 	thumb_func_end GetCollisionFlagsAtCoords
 
 	thumb_func_start IsCoordOutsideEventObjectMovementRange
-IsCoordOutsideEventObjectMovementRange: @ 0x080926C8
+IsCoordOutsideEventObjectMovementRange:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -611,7 +611,7 @@ _08092804:
 	thumb_func_end DoesObjectCollideWithObjectAt
 
 	thumb_func_start IsBerryTreeSparkling
-IsBerryTreeSparkling: @ 0x0809280C
+IsBerryTreeSparkling:
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -698,7 +698,7 @@ _080928A8: .4byte gObjectEvents
 	thumb_func_end SetBerryTreeJustPicked
 
 	thumb_func_start MoveCoords
-MoveCoords: @ 0x080928AC
+MoveCoords:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	ldr r3, _080928CC
@@ -720,7 +720,7 @@ _080928CC: .4byte gEventObjectMovementData_084E5FD0
 	thumb_func_end MoveCoords
 
 	thumb_func_start MoveCoordsInMapCoordIncrement
-MoveCoordsInMapCoordIncrement: @ 0x080928D0
+MoveCoordsInMapCoordIncrement:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	ldr r3, _080928F4
@@ -744,7 +744,7 @@ _080928F4: .4byte gEventObjectMovementData_084E5FD0
 	thumb_func_end MoveCoordsInMapCoordIncrement
 
 	thumb_func_start MoveCoordsInDirection
-MoveCoordsInDirection: @ 0x080928F8
+MoveCoordsInDirection:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	ldr r1, [sp, #0x14]
@@ -834,13 +834,13 @@ GetMapCoordsFromSpritePos:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809299C: .4byte 0x03005AEC
-_080929A0: .4byte 0x03005B4C
-_080929A4: .4byte 0x03005B48
+_0809299C: .4byte gSaveBlock1Ptr
+_080929A0: .4byte gTotalCameraPixelOffsetX
+_080929A4: .4byte gTotalCameraPixelOffsetY
 	thumb_func_end GetMapCoordsFromSpritePos
 
 	thumb_func_start SetSpritePosToMapCoords
-SetSpritePosToMapCoords: @ 0x080929A8
+SetSpritePosToMapCoords:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r2, #0
 	mov ip, r3
@@ -919,15 +919,15 @@ _08092A08:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08092A3C: .4byte 0x03005B4C
-_08092A40: .4byte 0x03005B30
-_08092A44: .4byte 0x03005B48
+_08092A3C: .4byte gTotalCameraPixelOffsetX
+_08092A40: .4byte sRuntimeWork20
+_08092A44: .4byte gTotalCameraPixelOffsetY
 _08092A48: .4byte 0xFFF00000
-_08092A4C: .4byte 0x03005AEC
+_08092A4C: .4byte gSaveBlock1Ptr
 	thumb_func_end SetSpritePosToMapCoords
 
 	thumb_func_start SetSpritePosToOffsetMapCoords
-SetSpritePosToOffsetMapCoords: @ 0x08092A50
+SetSpritePosToOffsetMapCoords:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -968,7 +968,7 @@ SetSpritePosToOffsetMapCoords: @ 0x08092A50
 	thumb_func_end SetSpritePosToOffsetMapCoords
 
 	thumb_func_start GetEventObjectMovingCameraOffset
-GetEventObjectMovingCameraOffset: @ 0x08092A9C
+GetEventObjectMovingCameraOffset:
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #0
@@ -1004,11 +1004,11 @@ _08092AD4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08092AD8: .4byte 0x03005B30
+_08092AD8: .4byte sRuntimeWork20
 	thumb_func_end GetEventObjectMovingCameraOffset
 
 	thumb_func_start EventObjectMoveDestCoords
-EventObjectMoveDestCoords: @ 0x08092ADC
+EventObjectMoveDestCoords:
 	push {r4, lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -1027,7 +1027,7 @@ EventObjectMoveDestCoords: @ 0x08092ADC
 	thumb_func_end EventObjectMoveDestCoords
 
 	thumb_func_start EventObjectIsMovementOverridden
-EventObjectIsMovementOverridden: @ 0x08092AFC
+EventObjectIsMovementOverridden:
 	push {lr}
 	ldrb r1, [r0]
 	movs r0, #0x42
@@ -1045,7 +1045,7 @@ _08092B0E:
 	thumb_func_end EventObjectIsMovementOverridden
 
 	thumb_func_start EventObjectIsHeldMovementActive
-EventObjectIsHeldMovementActive: @ 0x08092B14
+EventObjectIsHeldMovementActive:
 	push {lr}
 	adds r1, r0, #0
 	ldrb r0, [r1]
@@ -1065,7 +1065,7 @@ _08092B2C:
 	thumb_func_end EventObjectIsHeldMovementActive
 
 	thumb_func_start EventObjectSetHeldMovement
-EventObjectSetHeldMovement: @ 0x08092B30
+EventObjectSetHeldMovement:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -1104,7 +1104,7 @@ _08092B72:
 	thumb_func_end EventObjectSetHeldMovement
 
 	thumb_func_start EventObjectForceSetHeldMovement
-EventObjectForceSetHeldMovement: @ 0x08092B78
+EventObjectForceSetHeldMovement:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r4, r1, #0x18
@@ -1120,7 +1120,7 @@ EventObjectForceSetHeldMovement: @ 0x08092B78
 	thumb_func_end EventObjectForceSetHeldMovement
 
 	thumb_func_start EventObjectClearHeldMovementIfActive
-EventObjectClearHeldMovementIfActive: @ 0x08092B94
+EventObjectClearHeldMovementIfActive:
 	push {lr}
 	adds r1, r0, #0
 	ldrb r0, [r1]
@@ -1136,7 +1136,7 @@ _08092BA6:
 	thumb_func_end EventObjectClearHeldMovementIfActive
 
 	thumb_func_start EventObjectClearHeldMovement
-EventObjectClearHeldMovement: @ 0x08092BAC
+EventObjectClearHeldMovement:
 	movs r1, #0xff
 	strb r1, [r0, #0x1c]
 	ldrb r2, [r0]
@@ -1166,7 +1166,7 @@ _08092BDC: .4byte gSprites
 	thumb_func_end EventObjectClearHeldMovement
 
 	thumb_func_start EventObjectCheckHeldMovementStatus
-EventObjectCheckHeldMovementStatus: @ 0x08092BE0
+EventObjectCheckHeldMovementStatus:
 	push {lr}
 	ldrb r1, [r0]
 	lsls r0, r1, #0x19
@@ -1182,7 +1182,7 @@ _08092BF0:
 	thumb_func_end EventObjectCheckHeldMovementStatus
 
 	thumb_func_start ObjectEventClearHeldMovementIfFinished
-ObjectEventClearHeldMovementIfFinished: @ 0x08092BF4
+ObjectEventClearHeldMovementIfFinished:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl EventObjectCheckHeldMovementStatus
@@ -1203,7 +1203,7 @@ _08092C0E:
 	thumb_func_end ObjectEventClearHeldMovementIfFinished
 
 	thumb_func_start EventObjectGetHeldMovementActionId
-EventObjectGetHeldMovementActionId: @ 0x08092C18
+EventObjectGetHeldMovementActionId:
 	push {lr}
 	adds r1, r0, #0
 	ldrb r0, [r1]
@@ -1221,7 +1221,7 @@ _08092C2A:
 	thumb_func_end EventObjectGetHeldMovementActionId
 
 	thumb_func_start UpdateEventObjectCurrentMovement
-UpdateEventObjectCurrentMovement: @ 0x08092C30
+UpdateEventObjectCurrentMovement:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0

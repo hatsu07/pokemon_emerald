@@ -3,32 +3,32 @@
 .text
 .syntax unified
 	thumb_func_start ScriptContext2_Enable
-ScriptContext2_Enable: @ 0x080987DC
+ScriptContext2_Enable:
 	ldr r1, _080987E4
 	movs r0, #1
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_080987E4: .4byte 0x03000F2C
+_080987E4: .4byte sScriptContextWork4
 	thumb_func_end ScriptContext2_Enable
 
 	thumb_func_start ScriptContext2_Disable
-ScriptContext2_Disable: @ 0x080987E8
+ScriptContext2_Disable:
 	ldr r1, _080987F0
 	movs r0, #0
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_080987F0: .4byte 0x03000F2C
+_080987F0: .4byte sScriptContextWork4
 	thumb_func_end ScriptContext2_Disable
 
 	thumb_func_start ScriptContext2_IsEnabled
-ScriptContext2_IsEnabled: @ 0x080987F4
+ScriptContext2_IsEnabled:
 	ldr r0, _080987FC
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080987FC: .4byte 0x03000F2C
+_080987FC: .4byte sScriptContextWork4
 	thumb_func_end ScriptContext2_IsEnabled
 
 	thumb_func_start ScriptContext1_IsScriptSetUp
@@ -41,7 +41,7 @@ ScriptContext1_IsScriptSetUp:
 	movs r0, #0
 	b _08098816
 	.align 2, 0
-_08098810: .4byte 0x03000E38
+_08098810: .4byte sScriptContextWork1
 _08098814:
 	movs r0, #1
 _08098816:
@@ -51,7 +51,7 @@ _08098816:
 	thumb_func_end ScriptContext1_IsScriptSetUp
 
 	thumb_func_start ScriptContext1_Init
-ScriptContext1_Init: @ 0x0809881C
+ScriptContext1_Init:
 	push {lr}
 	ldr r0, _08098834
 	ldr r1, _08098838
@@ -63,10 +63,10 @@ ScriptContext1_Init: @ 0x0809881C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08098834: .4byte 0x03000E40
+_08098834: .4byte sScriptContextWork2
 _08098838: .4byte gScriptCmdTable
 _0809883C: .4byte gScriptCmdTableEnd
-_08098840: .4byte 0x03000E38
+_08098840: .4byte sScriptContextWork1
 	thumb_func_end ScriptContext1_Init
 
 	thumb_func_start ScriptContext2_RunScript
@@ -87,8 +87,8 @@ ScriptContext2_RunScript:
 	movs r0, #1
 	b _0809887A
 	.align 2, 0
-_08098868: .4byte 0x03000E38
-_0809886C: .4byte 0x03000E40
+_08098868: .4byte sScriptContextWork1
+_0809886C: .4byte sScriptContextWork2
 _08098870:
 	movs r0, #2
 	strb r0, [r4]
@@ -121,24 +121,24 @@ ScriptContext1_SetupScript:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080988A8: .4byte 0x03000E40
+_080988A8: .4byte sScriptContextWork2
 _080988AC: .4byte gScriptCmdTable
 _080988B0: .4byte gScriptCmdTableEnd
-_080988B4: .4byte 0x03000E38
+_080988B4: .4byte sScriptContextWork1
 	thumb_func_end ScriptContext1_SetupScript
 
 	thumb_func_start ScriptContext1_Stop
-ScriptContext1_Stop: @ 0x080988B8
+ScriptContext1_Stop:
 	ldr r1, _080988C0
 	movs r0, #1
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_080988C0: .4byte 0x03000E38
+_080988C0: .4byte sScriptContextWork1
 	thumb_func_end ScriptContext1_Stop
 
 	thumb_func_start EnableBothScriptContexts
-EnableBothScriptContexts: @ 0x080988C4
+EnableBothScriptContexts:
 	push {lr}
 	ldr r1, _080988D4
 	movs r0, #0
@@ -147,11 +147,11 @@ EnableBothScriptContexts: @ 0x080988C4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080988D4: .4byte 0x03000E38
+_080988D4: .4byte sScriptContextWork1
 	thumb_func_end EnableBothScriptContexts
 
 	thumb_func_start ScriptContext2_RunNewScript
-ScriptContext2_RunNewScript: @ 0x080988D8
+ScriptContext2_RunNewScript:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _08098904
@@ -173,7 +173,7 @@ _080988F0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08098904: .4byte 0x03000EB8
+_08098904: .4byte sScriptContextWork3
 _08098908: .4byte gScriptCmdTable
 _0809890C: .4byte gScriptCmdTableEnd
 	thumb_func_end ScriptContext2_RunNewScript
@@ -289,7 +289,7 @@ _080989C2:
 	thumb_func_end MapHeaderCheckScriptTable
 
 	thumb_func_start RunOnLoadMapScript
-RunOnLoadMapScript: @ 0x080989C8
+RunOnLoadMapScript:
 	push {lr}
 	movs r0, #1
 	bl MapHeaderRunScriptType
@@ -298,7 +298,7 @@ RunOnLoadMapScript: @ 0x080989C8
 	thumb_func_end RunOnLoadMapScript
 
 	thumb_func_start RunOnTransitionMapScript
-RunOnTransitionMapScript: @ 0x080989D4
+RunOnTransitionMapScript:
 	push {lr}
 	movs r0, #3
 	bl MapHeaderRunScriptType
@@ -307,7 +307,7 @@ RunOnTransitionMapScript: @ 0x080989D4
 	thumb_func_end RunOnTransitionMapScript
 
 	thumb_func_start RunOnResumeMapScript
-RunOnResumeMapScript: @ 0x080989E0
+RunOnResumeMapScript:
 	push {lr}
 	movs r0, #5
 	bl MapHeaderRunScriptType
@@ -316,7 +316,7 @@ RunOnResumeMapScript: @ 0x080989E0
 	thumb_func_end RunOnResumeMapScript
 
 	thumb_func_start RunOnReturnToFieldMapScript
-RunOnReturnToFieldMapScript: @ 0x080989EC
+RunOnReturnToFieldMapScript:
 	push {lr}
 	movs r0, #7
 	bl MapHeaderRunScriptType
@@ -325,7 +325,7 @@ RunOnReturnToFieldMapScript: @ 0x080989EC
 	thumb_func_end RunOnReturnToFieldMapScript
 
 	thumb_func_start RunOnDiveWarpMapScript
-RunOnDiveWarpMapScript: @ 0x080989F8
+RunOnDiveWarpMapScript:
 	push {lr}
 	movs r0, #6
 	bl MapHeaderRunScriptType
@@ -334,7 +334,7 @@ RunOnDiveWarpMapScript: @ 0x080989F8
 	thumb_func_end RunOnDiveWarpMapScript
 
 	thumb_func_start TryRunOnFrameMapScript
-TryRunOnFrameMapScript: @ 0x08098A04
+TryRunOnFrameMapScript:
 	push {lr}
 	movs r0, #2
 	bl MapHeaderCheckScriptTable
@@ -352,7 +352,7 @@ _08098A1A:
 	thumb_func_end TryRunOnFrameMapScript
 
 	thumb_func_start TryRunOnWarpIntoMapScript
-TryRunOnWarpIntoMapScript: @ 0x08098A20
+TryRunOnWarpIntoMapScript:
 	push {lr}
 	movs r0, #4
 	bl MapHeaderCheckScriptTable
@@ -365,7 +365,7 @@ _08098A30:
 	thumb_func_end TryRunOnWarpIntoMapScript
 
 	thumb_func_start CalculateRamScriptChecksum
-CalculateRamScriptChecksum: @ 0x08098A34
+CalculateRamScriptChecksum:
 	push {lr}
 	ldr r0, _08098A50
 	ldr r0, [r0]
@@ -379,12 +379,12 @@ CalculateRamScriptChecksum: @ 0x08098A34
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08098A50: .4byte 0x03005AEC
+_08098A50: .4byte gSaveBlock1Ptr
 _08098A54: .4byte 0x0000372C
 	thumb_func_end CalculateRamScriptChecksum
 
 	thumb_func_start ClearRamScript
-ClearRamScript: @ 0x08098A58
+ClearRamScript:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -400,13 +400,13 @@ ClearRamScript: @ 0x08098A58
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08098A78: .4byte 0x03005AEC
+_08098A78: .4byte gSaveBlock1Ptr
 _08098A7C: .4byte 0x3728
-_08098A80: .4byte 0x050000FB
+_08098A80: .4byte PLTT + 0xFB
 	thumb_func_end ClearRamScript
 
 	thumb_func_start InitRamScript
-InitRamScript: @ 0x08098A84
+InitRamScript:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -454,7 +454,7 @@ InitRamScript: @ 0x08098A84
 	movs r0, #1
 	b _08098AFE
 	.align 2, 0
-_08098AE8: .4byte 0x03005AEC
+_08098AE8: .4byte gSaveBlock1Ptr
 _08098AEC: .4byte 0x0000372C
 _08098AF0: .4byte 0x000003E3
 _08098AF4: .4byte 0x3730
@@ -474,7 +474,7 @@ _08098AFE:
 	thumb_func_end InitRamScript
 
 	thumb_func_start GetRamScript
-GetRamScript: @ 0x08098B10
+GetRamScript:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -514,7 +514,7 @@ GetRamScript: @ 0x08098B10
 	adds r0, r5, r1
 	b _08098B7A
 	.align 2, 0
-_08098B60: .4byte 0x03005AEC
+_08098B60: .4byte gSaveBlock1Ptr
 _08098B64: .4byte 0x0000372C
 _08098B68: .4byte gRamScriptRetAddr
 _08098B6C: .4byte 0x3728
@@ -530,7 +530,7 @@ _08098B7A:
 	thumb_func_end GetRamScript
 
 	thumb_func_start ValidateSavedRamScript
-ValidateSavedRamScript: @ 0x08098B80
+ValidateSavedRamScript:
 	push {r4, lr}
 	ldr r4, _08098BB8
 	ldr r0, [r4]
@@ -558,7 +558,7 @@ ValidateSavedRamScript: @ 0x08098B80
 	movs r0, #1
 	b _08098BC6
 	.align 2, 0
-_08098BB8: .4byte 0x03005AEC
+_08098BB8: .4byte gSaveBlock1Ptr
 _08098BBC: .4byte 0x0000372C
 _08098BC0: .4byte 0x3728
 _08098BC4:
@@ -570,7 +570,7 @@ _08098BC6:
 	thumb_func_end ValidateSavedRamScript
 
 	thumb_func_start GetSavedRamScriptIfValid
-GetSavedRamScriptIfValid: @ 0x08098BCC
+GetSavedRamScriptIfValid:
 	push {r4, r5, r6, lr}
 	ldr r6, _08098C0C
 	ldr r5, [r6]
@@ -602,7 +602,7 @@ GetSavedRamScriptIfValid: @ 0x08098BCC
 	adds r0, r5, r1
 	b _08098C22
 	.align 2, 0
-_08098C0C: .4byte 0x03005AEC
+_08098C0C: .4byte gSaveBlock1Ptr
 _08098C10: .4byte 0x0000372C
 _08098C14: .4byte 0x3728
 _08098C18: .4byte 0x3730
@@ -617,7 +617,7 @@ _08098C22:
 	thumb_func_end GetSavedRamScriptIfValid
 
 	thumb_func_start InitRamScript_NoEventObject
-InitRamScript_NoEventObject: @ 0x08098C28
+InitRamScript_NoEventObject:
 	push {lr}
 	sub sp, #4
 	adds r2, r0, #0

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start InitStandardTextBoxWindows
-InitStandardTextBoxWindows: @ 0x08196DC4
+InitStandardTextBoxWindows:
 	push {lr}
 	ldr r0, _08196DDC
 	bl InitWindows
@@ -22,7 +22,7 @@ _08196DE4: .4byte sMapNamePopupWindowId
 	thumb_func_end InitStandardTextBoxWindows
 
 	thumb_func_start FreeAllOverworldWindowBuffers
-FreeAllOverworldWindowBuffers: @ 0x08196DE8
+FreeAllOverworldWindowBuffers:
 	push {lr}
 	bl FreeAllWindowBuffers
 	pop {r0}
@@ -31,7 +31,7 @@ FreeAllOverworldWindowBuffers: @ 0x08196DE8
 	thumb_func_end FreeAllOverworldWindowBuffers
 
 	thumb_func_start InitTextBoxGfxAndPrinters
-InitTextBoxGfxAndPrinters: @ 0x08196DF4
+InitTextBoxGfxAndPrinters:
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -49,7 +49,7 @@ InitTextBoxGfxAndPrinters: @ 0x08196DF4
 	thumb_func_end InitTextBoxGfxAndPrinters
 
 	thumb_func_start RunTextPrintersAndIsPrinter0Active
-RunTextPrintersAndIsPrinter0Active: @ 0x08196E18
+RunTextPrintersAndIsPrinter0Active:
 	push {lr}
 	bl RunTextPrinters
 	movs r0, #0
@@ -61,7 +61,7 @@ RunTextPrintersAndIsPrinter0Active: @ 0x08196E18
 	thumb_func_end RunTextPrintersAndIsPrinter0Active
 
 	thumb_func_start AddTextPrinterParameterized2
-AddTextPrinterParameterized2: @ 0x08196E2C
+AddTextPrinterParameterized2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -130,11 +130,11 @@ AddTextPrinterParameterized2: @ 0x08196E2C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08196EB4: .4byte 0x030030B4
+_08196EB4: .4byte gTextFlags
 	thumb_func_end AddTextPrinterParameterized2
 
 	thumb_func_start AddTextPrinterForMessage
-AddTextPrinterForMessage: @ 0x08196EB8
+AddTextPrinterForMessage:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -168,12 +168,12 @@ AddTextPrinterForMessage: @ 0x08196EB8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196EFC: .4byte 0x030030B4
+_08196EFC: .4byte gTextFlags
 _08196F00: .4byte gStringVar4
 	thumb_func_end AddTextPrinterForMessage
 
 	thumb_func_start AddTextPrinterForMessage_2
-AddTextPrinterForMessage_2: @ 0x08196F04
+AddTextPrinterForMessage_2:
 	push {r4, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -207,12 +207,12 @@ AddTextPrinterForMessage_2: @ 0x08196F04
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196F48: .4byte 0x030030B4
+_08196F48: .4byte gTextFlags
 _08196F4C: .4byte gStringVar4
 	thumb_func_end AddTextPrinterForMessage_2
 
 	thumb_func_start AddTextPrinterWithCustomSpeedForMessage
-AddTextPrinterWithCustomSpeedForMessage: @ 0x08196F50
+AddTextPrinterWithCustomSpeedForMessage:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	adds r3, r1, #0
@@ -245,12 +245,12 @@ AddTextPrinterWithCustomSpeedForMessage: @ 0x08196F50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196F90: .4byte 0x030030B4
+_08196F90: .4byte gTextFlags
 _08196F94: .4byte gStringVar4
 	thumb_func_end AddTextPrinterWithCustomSpeedForMessage
 
 	thumb_func_start LoadMessageBoxAndBorderGfx
-LoadMessageBoxAndBorderGfx: @ 0x08196F98
+LoadMessageBoxAndBorderGfx:
 	push {lr}
 	movs r1, #0x80
 	lsls r1, r1, #2
@@ -268,7 +268,7 @@ LoadMessageBoxAndBorderGfx: @ 0x08196F98
 	thumb_func_end LoadMessageBoxAndBorderGfx
 
 	thumb_func_start ClearDialogWindowAndFrame
-ClearDialogWindowAndFrame: @ 0x08196FB8
+ClearDialogWindowAndFrame:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -297,7 +297,7 @@ _08196FEC: .4byte WindowFunc_DrawDialogueFrame
 	thumb_func_end ClearDialogWindowAndFrame
 
 	thumb_func_start ClearStdWindowAndFrame
-ClearStdWindowAndFrame: @ 0x08196FF0
+ClearStdWindowAndFrame:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -545,7 +545,7 @@ _081971E4: .4byte 0x0000021B
 	thumb_func_end WindowFunc_DrawStandardFrame
 
 	thumb_func_start WindowFunc_DrawDialogueFrame
-WindowFunc_DrawDialogueFrame: @ 0x081971E8
+WindowFunc_DrawDialogueFrame:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -970,7 +970,7 @@ _0819759C: .4byte 0x00000A06
 	thumb_func_end WindowFunc_DrawDialogueFrame
 
 	thumb_func_start WindowFunc_ClearStdWindowAndFrame
-WindowFunc_ClearStdWindowAndFrame: @ 0x081975A0
+WindowFunc_ClearStdWindowAndFrame:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -1009,7 +1009,7 @@ WindowFunc_ClearStdWindowAndFrame: @ 0x081975A0
 	thumb_func_end WindowFunc_ClearStdWindowAndFrame
 
 	thumb_func_start WindowFunc_ClearDialogWindowAndFrame
-WindowFunc_ClearDialogWindowAndFrame: @ 0x081975E8
+WindowFunc_ClearDialogWindowAndFrame:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -1121,7 +1121,7 @@ _081976A8: .4byte gStandardMenuPalette
 	thumb_func_end Menu_LoadStdPalAt
 
 	thumb_func_start Menu_GetStdPal
-Menu_GetStdPal: @ 0x081976AC
+Menu_GetStdPal:
 	ldr r0, _081976B0
 	bx lr
 	.align 2, 0
@@ -1129,7 +1129,7 @@ _081976B0: .4byte gStandardMenuPalette
 	thumb_func_end Menu_GetStdPal
 
 	thumb_func_start Menu_GetStdPalColor
-Menu_GetStdPalColor: @ 0x081976B4
+Menu_GetStdPalColor:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -1148,7 +1148,7 @@ _081976CC: .4byte gStandardMenuPalette
 	thumb_func_end Menu_GetStdPalColor
 
 	thumb_func_start DisplayItemMessageOnField
-DisplayItemMessageOnField: @ 0x081976D0
+DisplayItemMessageOnField:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1205,7 +1205,7 @@ _08197738: .4byte gMenuData_085D7B38
 	thumb_func_end DisplayYesNoMenuDefaultYes
 
 	thumb_func_start DisplayYesNoMenuWithDefault
-DisplayYesNoMenuWithDefault: @ 0x0819773C
+DisplayYesNoMenuWithDefault:
 	push {lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -1245,8 +1245,8 @@ GetPlayerTextSpeed:
 	lsrs r0, r0, #0x1d
 	b _0819778E
 	.align 2, 0
-_08197784: .4byte 0x030030B4
-_08197788: .4byte 0x03005AF0
+_08197784: .4byte gTextFlags
+_08197788: .4byte gSaveBlock2Ptr
 _0819778C:
 	movs r0, #1
 _0819778E:
@@ -1279,12 +1279,12 @@ _081977B0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081977C0: .4byte 0x03005AF0
+_081977C0: .4byte gSaveBlock2Ptr
 _081977C4: .4byte gMenuData_085D7B24
 	thumb_func_end GetPlayerTextSpeedDelay
 
 	thumb_func_start AddStartMenuWindow
-AddStartMenuWindow: @ 0x081977C8
+AddStartMenuWindow:
 	push {r4, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -1321,7 +1321,7 @@ _08197808: .4byte sStartMenuWindowId
 	thumb_func_end AddStartMenuWindow
 
 	thumb_func_start GetStartMenuWindowId
-GetStartMenuWindowId: @ 0x0819780C
+GetStartMenuWindowId:
 	ldr r0, _08197814
 	ldrb r0, [r0]
 	bx lr
@@ -1356,7 +1356,7 @@ GetDialogFrameBaseTileNum:
 	thumb_func_end GetDialogFrameBaseTileNum
 
 	thumb_func_start GetStandardFrameBaseTileNum
-GetStandardFrameBaseTileNum: @ 0x0819783C
+GetStandardFrameBaseTileNum:
 	movs r0, #0x85
 	lsls r0, r0, #2
 	bx lr
@@ -1395,7 +1395,7 @@ _08197878: .4byte sMapNamePopupWindowId
 	thumb_func_end AddMapNamePopUpWindow
 
 	thumb_func_start GetMapNamePopUpWindowId
-GetMapNamePopUpWindowId: @ 0x0819787C
+GetMapNamePopUpWindowId:
 	ldr r0, _08197884
 	ldrb r0, [r0]
 	bx lr
@@ -1422,7 +1422,7 @@ _081978A0: .4byte sMapNamePopupWindowId
 	thumb_func_end RemoveStartMenuWindow
 
 	thumb_func_start AddTextPrinterWithCallbackForMessage
-AddTextPrinterWithCallbackForMessage: @ 0x081978A4
+AddTextPrinterWithCallbackForMessage:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	adds r5, r1, #0
@@ -1456,12 +1456,12 @@ AddTextPrinterWithCallbackForMessage: @ 0x081978A4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081978E8: .4byte 0x030030B4
+_081978E8: .4byte gTextFlags
 _081978EC: .4byte gStringVar4
 	thumb_func_end AddTextPrinterWithCallbackForMessage
 
 	thumb_func_start EraseFieldMessageBox
-EraseFieldMessageBox: @ 0x081978F0
+EraseFieldMessageBox:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -1525,7 +1525,7 @@ _08197968: .4byte WindowFunc_DrawDialogFrameWithCustomTileAndPalette
 	thumb_func_end DrawDialogFrameWithCustomTileAndPalette
 
 	thumb_func_start DrawDialogFrameWithCustomTile
-DrawDialogFrameWithCustomTile: @ 0x0819796C
+DrawDialogFrameWithCustomTile:
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -1563,7 +1563,7 @@ _081979B8: .4byte WindowFunc_DrawDialogFrameWithCustomTileAndPalette
 	thumb_func_end DrawDialogFrameWithCustomTile
 
 	thumb_func_start WindowFunc_DrawDialogFrameWithCustomTileAndPalette
-WindowFunc_DrawDialogFrameWithCustomTileAndPalette: @ 0x081979BC
+WindowFunc_DrawDialogFrameWithCustomTileAndPalette:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2161,7 +2161,7 @@ _08197EB8: .4byte 0x806
 	thumb_func_end WindowFunc_DrawDialogFrameWithCustomTileAndPalette
 
 	thumb_func_start ClearDialogWindowAndFrameToTransparent
-ClearDialogWindowAndFrameToTransparent: @ 0x08197EBC
+ClearDialogWindowAndFrameToTransparent:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -2190,7 +2190,7 @@ _08197EF0: .4byte WindowFunc_ClearDialogWindowAndFrameNullPalette
 	thumb_func_end ClearDialogWindowAndFrameToTransparent
 
 	thumb_func_start WindowFunc_ClearDialogWindowAndFrameNullPalette
-WindowFunc_ClearDialogWindowAndFrameNullPalette: @ 0x08197EF4
+WindowFunc_ClearDialogWindowAndFrameNullPalette:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -2233,7 +2233,7 @@ WindowFunc_ClearDialogWindowAndFrameNullPalette: @ 0x08197EF4
 	thumb_func_end WindowFunc_ClearDialogWindowAndFrameNullPalette
 
 	thumb_func_start DrawStdFrameWithCustomTileAndPalette
-DrawStdFrameWithCustomTileAndPalette: @ 0x08197F44
+DrawStdFrameWithCustomTileAndPalette:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -2268,7 +2268,7 @@ _08197F88: .4byte WindowFunc_DrawStdFrameWithCustomTileAndPalette
 	thumb_func_end DrawStdFrameWithCustomTileAndPalette
 
 	thumb_func_start DrawStdFrameWithCustomTile
-DrawStdFrameWithCustomTile: @ 0x08197F8C
+DrawStdFrameWithCustomTile:
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -2306,7 +2306,7 @@ _08197FD8: .4byte WindowFunc_DrawStdFrameWithCustomTileAndPalette
 	thumb_func_end DrawStdFrameWithCustomTile
 
 	thumb_func_start WindowFunc_DrawStdFrameWithCustomTileAndPalette
-WindowFunc_DrawStdFrameWithCustomTileAndPalette: @ 0x08197FDC
+WindowFunc_DrawStdFrameWithCustomTileAndPalette:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2501,7 +2501,7 @@ _08198168: .4byte WindowFunc_ClearStdWindowAndFrameToTransparent
 	thumb_func_end ClearStdWindowAndFrameToTransparent
 
 	thumb_func_start WindowFunc_ClearStdWindowAndFrameToTransparent
-WindowFunc_ClearStdWindowAndFrameToTransparent: @ 0x0819816C
+WindowFunc_ClearStdWindowAndFrameToTransparent:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -2540,7 +2540,7 @@ WindowFunc_ClearStdWindowAndFrameToTransparent: @ 0x0819816C
 	thumb_func_end WindowFunc_ClearStdWindowAndFrameToTransparent
 
 	thumb_func_start HofPCTopBar_AddWindow
-HofPCTopBar_AddWindow: @ 0x081981B4
+HofPCTopBar_AddWindow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2697,7 +2697,7 @@ _081982E4: .4byte gMenuData_085D7B68
 	thumb_func_end HofPCTopBar_Print
 
 	thumb_func_start HofPCTopBar_PrintPair
-HofPCTopBar_PrintPair: @ 0x081982E8
+HofPCTopBar_PrintPair:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2822,7 +2822,7 @@ _081983D8: .4byte sHofPCTopBarWindowId
 	thumb_func_end HofPCTopBar_PrintPair
 
 	thumb_func_start HofPCTopBar_CopyToVram
-HofPCTopBar_CopyToVram: @ 0x081983DC
+HofPCTopBar_CopyToVram:
 	push {lr}
 	ldr r1, _081983F0
 	ldrb r0, [r1]
@@ -2838,7 +2838,7 @@ _081983F0: .4byte sHofPCTopBarWindowId
 	thumb_func_end HofPCTopBar_CopyToVram
 
 	thumb_func_start HofPCTopBar_Clear
-HofPCTopBar_Clear: @ 0x081983F4
+HofPCTopBar_Clear:
 	push {r4, lr}
 	ldr r4, _08198414
 	ldrb r0, [r4]
@@ -2884,7 +2884,7 @@ _08198448: .4byte sHofPCTopBarWindowId
 	thumb_func_end HofPCTopBar_RemoveWindow
 
 	thumb_func_start InitMenu
-InitMenu: @ 0x0819844C
+InitMenu:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2939,7 +2939,7 @@ _081984AC: .4byte sMenuState
 	thumb_func_end InitMenu
 
 	thumb_func_start InitMenuNormal
-InitMenuNormal: @ 0x081984B0
+InitMenuNormal:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	ldr r4, [sp, #0x20]
@@ -2974,7 +2974,7 @@ InitMenuNormal: @ 0x081984B0
 	thumb_func_end InitMenuNormal
 
 	thumb_func_start InitMenuDefaultCursorHeight
-InitMenuDefaultCursorHeight: @ 0x081984F0
+InitMenuDefaultCursorHeight:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3022,7 +3022,7 @@ InitMenuDefaultCursorHeight: @ 0x081984F0
 	thumb_func_end InitMenuDefaultCursorHeight
 
 	thumb_func_start RedrawMenuCursor
-RedrawMenuCursor: @ 0x0819854C
+RedrawMenuCursor:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -3097,7 +3097,7 @@ _081985E4: .4byte sMenuState
 	thumb_func_end RedrawMenuCursor
 
 	thumb_func_start Menu_MoveCursor
-Menu_MoveCursor: @ 0x081985E8
+Menu_MoveCursor:
 	push {r4, r5, lr}
 	ldr r1, _08198608
 	ldrb r5, [r1, #2]
@@ -3136,7 +3136,7 @@ _0819861A:
 	thumb_func_end Menu_MoveCursor
 
 	thumb_func_start Menu_MoveCursorNoWrapAround
-Menu_MoveCursorNoWrapAround: @ 0x0819862C
+Menu_MoveCursorNoWrapAround:
 	push {r4, r5, lr}
 	ldr r1, _0819864C
 	ldrb r5, [r1, #2]
@@ -3184,7 +3184,7 @@ _08198678: .4byte sMenuState
 	thumb_func_end Menu_GetCursorPos
 
 	thumb_func_start Menu_ProcessInput
-Menu_ProcessInput: @ 0x0819867C
+Menu_ProcessInput:
 	push {r4, lr}
 	ldr r0, _081986A0
 	ldrh r1, [r0, #0x2e]
@@ -3243,7 +3243,7 @@ _081986E2:
 	thumb_func_end Menu_ProcessInput
 
 	thumb_func_start Menu_ProcessInputNoWrap
-Menu_ProcessInputNoWrap: @ 0x081986E8
+Menu_ProcessInputNoWrap:
 	push {r4, r5, r6, lr}
 	ldr r4, _08198710
 	ldrb r5, [r4, #2]
@@ -3371,7 +3371,7 @@ _081987CC:
 	thumb_func_end ProcessMenuInput_other
 
 	thumb_func_start Menu_ProcessInputNoWrapAround_other
-Menu_ProcessInputNoWrapAround_other: @ 0x081987D4
+Menu_ProcessInputNoWrapAround_other:
 	push {r4, r5, r6, lr}
 	ldr r4, _081987FC
 	ldrb r5, [r4, #2]
@@ -3504,7 +3504,7 @@ _081988B4:
 	thumb_func_end PrintTextArray
 
 	thumb_func_start PrintMenuActionTextsWithSpacing
-PrintMenuActionTextsWithSpacing: @ 0x081988CC
+PrintMenuActionTextsWithSpacing:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3626,7 +3626,7 @@ PrintMenuActionTextsAtTop:
 	thumb_func_end PrintMenuActionTextsAtTop
 
 	thumb_func_start AddItemMenuActionTextPrinters
-AddItemMenuActionTextPrinters: @ 0x081989B4
+AddItemMenuActionTextPrinters:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3763,7 +3763,7 @@ _08198AAE:
 	thumb_func_end AddItemMenuActionTextPrinters
 
 	thumb_func_start PrintMenuActionTextsAtTopById
-PrintMenuActionTextsAtTopById: @ 0x08198AC8
+PrintMenuActionTextsAtTopById:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3818,7 +3818,7 @@ PrintMenuActionTextsAtTopById: @ 0x08198AC8
 	thumb_func_end PrintMenuActionTextsAtTopById
 
 	thumb_func_start SetWindowTemplateFields
-SetWindowTemplateFields: @ 0x08198B34
+SetWindowTemplateFields:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3844,7 +3844,7 @@ SetWindowTemplateFields: @ 0x08198B34
 	thumb_func_end SetWindowTemplateFields
 
 	thumb_func_start CreateWindowTemplate
-CreateWindowTemplate: @ 0x08198B60
+CreateWindowTemplate:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3889,7 +3889,7 @@ CreateWindowTemplate: @ 0x08198B60
 	thumb_func_end CreateWindowTemplate
 
 	thumb_func_start AddWindowParameterized
-AddWindowParameterized: @ 0x08198BB4
+AddWindowParameterized:
 	push {r4, r5, r6, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -3933,7 +3933,7 @@ AddWindowParameterized: @ 0x08198BB4
 	thumb_func_end AddWindowParameterized
 
 	thumb_func_start CreateYesNoMenu
-CreateYesNoMenu: @ 0x08198C08
+CreateYesNoMenu:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4082,7 +4082,7 @@ _08198D40: .4byte gText_YesNo
 	thumb_func_end CreateYesNoMenu
 
 	thumb_func_start CreateYesNoMenuInTopLeft
-CreateYesNoMenuInTopLeft: @ 0x08198D44
+CreateYesNoMenuInTopLeft:
 	push {lr}
 	sub sp, #0xc
 	lsls r1, r1, #0x18
@@ -4103,7 +4103,7 @@ CreateYesNoMenuInTopLeft: @ 0x08198D44
 	thumb_func_end CreateYesNoMenuInTopLeft
 
 	thumb_func_start Menu_ProcessInputNoWrapClearOnChoose
-Menu_ProcessInputNoWrapClearOnChoose: @ 0x08198D68
+Menu_ProcessInputNoWrapClearOnChoose:
 	push {r4, lr}
 	bl Menu_ProcessInputNoWrap
 	lsls r0, r0, #0x18
@@ -4122,7 +4122,7 @@ _08198D7E:
 	thumb_func_end Menu_ProcessInputNoWrapClearOnChoose
 
 	thumb_func_start EraseYesNoWindow
-EraseYesNoWindow: @ 0x08198D88
+EraseYesNoWindow:
 	push {r4, lr}
 	ldr r4, _08198DA0
 	ldrb r0, [r4]
@@ -4138,7 +4138,7 @@ _08198DA0: .4byte sYesNoWindowId
 	thumb_func_end EraseYesNoWindow
 
 	thumb_func_start PrintMenuActionGridText
-PrintMenuActionGridText: @ 0x08198DA4
+PrintMenuActionGridText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4240,7 +4240,7 @@ _08198E4A:
 	thumb_func_end PrintMenuActionGridText
 
 	thumb_func_start PrintMenuActionGridTextAtTop
-PrintMenuActionGridTextAtTop: @ 0x08198E64
+PrintMenuActionGridTextAtTop:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4294,7 +4294,7 @@ PrintMenuActionGridTextAtTop: @ 0x08198E64
 	thumb_func_end PrintMenuActionGridTextAtTop
 
 	thumb_func_start PrintMenuActionGrid
-PrintMenuActionGrid: @ 0x08198ECC
+PrintMenuActionGrid:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4569,7 +4569,7 @@ _081990E0: .4byte sMenuState
 	thumb_func_end InitMenuGrid
 
 	thumb_func_start InitMenuGridDefaultCursorHeight
-InitMenuGridDefaultCursorHeight: @ 0x081990E4
+InitMenuGridDefaultCursorHeight:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -4927,7 +4927,7 @@ _08199392:
 	thumb_func_end ChangeGridMenuCursorPosition
 
 	thumb_func_start Menu_ProcessGridInput_NoSoundLimit
-Menu_ProcessGridInput_NoSoundLimit: @ 0x081993A0
+Menu_ProcessGridInput_NoSoundLimit:
 	push {r4, lr}
 	ldr r4, _081993C0
 	ldrh r1, [r4, #0x2e]
@@ -5110,7 +5110,7 @@ _081994EE:
 	thumb_func_end Menu_ProcessInputGridLayout
 
 	thumb_func_start Menu_ProcessGridInputRepeat_NoSoundLimit
-Menu_ProcessGridInputRepeat_NoSoundLimit: @ 0x081994F4
+Menu_ProcessGridInputRepeat_NoSoundLimit:
 	push {r4, r5, lr}
 	ldr r4, _08199514
 	ldrh r1, [r4, #0x2e]
@@ -5201,7 +5201,7 @@ _08199598:
 	thumb_func_end Menu_ProcessGridInputRepeat_NoSoundLimit
 
 	thumb_func_start Menu_ProcessGridInputRepeat
-Menu_ProcessGridInputRepeat: @ 0x081995A0
+Menu_ProcessGridInputRepeat:
 	push {r4, r5, r6, lr}
 	ldr r6, _081995C0
 	ldrb r4, [r6, #2]
@@ -5358,7 +5358,7 @@ _081996B4: .4byte sScheduledBgCopiesToVram
 	thumb_func_end do_scheduled_bg_tilemap_copies_to_vram
 
 	thumb_func_start reset_temp_tile_data_buffers
-reset_temp_tile_data_buffers: @ 0x081996B8
+reset_temp_tile_data_buffers:
 	push {lr}
 	ldr r3, _081996D4
 	ldr r1, _081996D8
@@ -5380,7 +5380,7 @@ _081996D8: .4byte sTempTileDataBuffer
 	thumb_func_end reset_temp_tile_data_buffers
 
 	thumb_func_start free_temp_tile_data_buffers_if_possible
-free_temp_tile_data_buffers_if_possible: @ 0x081996DC
+free_temp_tile_data_buffers_if_possible:
 	push {r4, r5, r6, lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -5489,7 +5489,7 @@ _08199792:
 	thumb_func_end decompress_and_copy_tile_data_to_vram
 
 	thumb_func_start DecompressAndLoadBgGfxUsingHeap
-DecompressAndLoadBgGfxUsingHeap: @ 0x081997A0
+DecompressAndLoadBgGfxUsingHeap:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5548,11 +5548,11 @@ _08199806:
 	bx r0
 	.align 2, 0
 _08199814: .4byte task_free_buf_after_copying_tile_data_to_vram
-_08199818: .4byte 0x03005B60
+_08199818: .4byte gTasks
 	thumb_func_end DecompressAndLoadBgGfxUsingHeap
 
 	thumb_func_start task_free_buf_after_copying_tile_data_to_vram
-task_free_buf_after_copying_tile_data_to_vram: @ 0x0819981C
+task_free_buf_after_copying_tile_data_to_vram:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -5578,7 +5578,7 @@ _0819984C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08199854: .4byte 0x03005B60
+_08199854: .4byte gTasks
 	thumb_func_end task_free_buf_after_copying_tile_data_to_vram
 
 	thumb_func_start malloc_and_decompress
@@ -5646,7 +5646,7 @@ _081998C2:
 	thumb_func_end copy_decompressed_tile_data_to_vram
 
 	thumb_func_start SetBgTilemapPalette
-SetBgTilemapPalette: @ 0x081998C8
+SetBgTilemapPalette:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5794,7 +5794,7 @@ _081999C2:
 	thumb_func_end CopyToBufferFromBgTilemap
 
 	thumb_func_start AddValToTilemapBuffer
-AddValToTilemapBuffer: @ 0x081999D4
+AddValToTilemapBuffer:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -5847,7 +5847,7 @@ _08199A2C: .4byte 0x000003FF
 	thumb_func_end AddValToTilemapBuffer
 
 	thumb_func_start ResetBgPositions
-ResetBgPositions: @ 0x08199A30
+ResetBgPositions:
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -5887,7 +5887,7 @@ ResetBgPositions: @ 0x08199A30
 	thumb_func_end ResetBgPositions
 
 	thumb_func_start BgDmaFill
-BgDmaFill: @ 0x08199A88
+BgDmaFill:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5946,7 +5946,7 @@ _08199AAE:
 	thumb_func_end BgDmaFill
 
 	thumb_func_start AddTextPrinterParameterized3
-AddTextPrinterParameterized3: @ 0x08199AFC
+AddTextPrinterParameterized3:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r1, #0
@@ -6015,7 +6015,7 @@ AddTextPrinterParameterized3: @ 0x08199AFC
 	thumb_func_end AddTextPrinterParameterized3
 
 	thumb_func_start AddTextPrinterParameterized4
-AddTextPrinterParameterized4: @ 0x08199B84
+AddTextPrinterParameterized4:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -6086,7 +6086,7 @@ AddTextPrinterParameterized4: @ 0x08199B84
 	thumb_func_end AddTextPrinterParameterized4
 
 	thumb_func_start AddTextPrinterParameterized5
-AddTextPrinterParameterized5: @ 0x08199C0C
+AddTextPrinterParameterized5:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6174,7 +6174,7 @@ AddTextPrinterParameterized5: @ 0x08199C0C
 	thumb_func_end AddTextPrinterParameterized5
 
 	thumb_func_start PrintPlayerNameOnWindow
-PrintPlayerNameOnWindow: @ 0x08199CBC
+PrintPlayerNameOnWindow:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -6217,12 +6217,12 @@ _08199CE4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08199D10: .4byte 0x03005AF0
+_08199D10: .4byte gSaveBlock2Ptr
 _08199D14: .4byte gStringVar4
 	thumb_func_end PrintPlayerNameOnWindow
 
 	thumb_func_start UnusedBlitBitmapRect
-UnusedBlitBitmapRect: @ 0x08199D18
+UnusedBlitBitmapRect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6478,7 +6478,7 @@ _08199EE2:
 	thumb_func_end UnusedBlitBitmapRect
 
 	thumb_func_start LoadMonIconPalAtOffset
-LoadMonIconPalAtOffset: @ 0x08199EF4
+LoadMonIconPalAtOffset:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -6496,7 +6496,7 @@ LoadMonIconPalAtOffset: @ 0x08199EF4
 	thumb_func_end LoadMonIconPalAtOffset
 
 	thumb_func_start DrawMonIconAtPos
-DrawMonIconAtPos: @ 0x08199F14
+DrawMonIconAtPos:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -6530,7 +6530,7 @@ DrawMonIconAtPos: @ 0x08199F14
 	thumb_func_end DrawMonIconAtPos
 
 	thumb_func_start ListMenuLoadStdPalAt
-ListMenuLoadStdPalAt: @ 0x08199F54
+ListMenuLoadStdPalAt:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -6565,7 +6565,7 @@ _08199F8C: .4byte gMenuData_085D7C18
 	thumb_func_end ListMenuLoadStdPalAt
 
 	thumb_func_start blit_move_info_icon
-blit_move_info_icon: @ 0x08199F90
+blit_move_info_icon:
 	push {r4, r5, lr}
 	sub sp, #0x18
 	lsls r0, r0, #0x18
@@ -6605,7 +6605,7 @@ _08199FD8: .4byte gMenuData_085D7C38
 	thumb_func_end blit_move_info_icon
 
 	thumb_func_start BufferSaveMenuText
-BufferSaveMenuText: @ 0x08199FDC
+BufferSaveMenuText:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -6650,7 +6650,7 @@ _0819A018: .4byte .LBufferSaveMenuText_JumpTable
 	bl StringCopy
 	b _0819A0DE
 	.align 2, 0
-_0819A03C: .4byte 0x03005AF0
+_0819A03C: .4byte gSaveBlock2Ptr
 .LBufferSaveMenuText_Case1:
 	bl IsNationalPokedexEnabled
 	cmp r0, #0
@@ -6695,7 +6695,7 @@ _0819A056:
 	bl ConvertIntToDecimalStringN
 	b _0819A0DE
 	.align 2, 0
-_0819A09C: .4byte 0x03005AF0
+_0819A09C: .4byte gSaveBlock2Ptr
 .LBufferSaveMenuText_Case3:
 	ldr r0, _0819A0AC
 	ldrb r1, [r0, #0x14]

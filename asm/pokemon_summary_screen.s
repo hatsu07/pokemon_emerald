@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ShowPokemonSummaryScreen
-ShowPokemonSummaryScreen: @ 0x081BF280
+ShowPokemonSummaryScreen:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -163,7 +163,7 @@ _081BF3C8: .4byte SummaryScreen_LoadingCB2
 	thumb_func_end ShowPokemonSummaryScreen
 
 	thumb_func_start ShowSelectMovePokemonSummaryScreen
-ShowSelectMovePokemonSummaryScreen: @ 0x081BF3CC
+ShowSelectMovePokemonSummaryScreen:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -201,7 +201,7 @@ _081BF410: .4byte 0x000040C4
 	thumb_func_end ShowSelectMovePokemonSummaryScreen
 
 	thumb_func_start SummaryScreen_Main
-SummaryScreen_Main: @ 0x081BF414
+SummaryScreen_Main:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -214,7 +214,7 @@ SummaryScreen_Main: @ 0x081BF414
 	thumb_func_end SummaryScreen_Main
 
 	thumb_func_start SummaryScreen_VBlank
-SummaryScreen_VBlank: @ 0x081BF430
+SummaryScreen_VBlank:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -225,7 +225,7 @@ SummaryScreen_VBlank: @ 0x081BF430
 	thumb_func_end SummaryScreen_VBlank
 
 	thumb_func_start SummaryScreen_LoadingCB2
-SummaryScreen_LoadingCB2: @ 0x081BF444
+SummaryScreen_LoadingCB2:
 	push {lr}
 _081BF446:
 	bl MenuHelpers_ShouldWaitForLinkRecv
@@ -250,7 +250,7 @@ _081BF46A:
 	thumb_func_end SummaryScreen_LoadingCB2
 
 	thumb_func_start SummaryScreen_LoadGraphics
-SummaryScreen_LoadGraphics: @ 0x081BF470
+SummaryScreen_LoadGraphics:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _081BF490
@@ -602,7 +602,7 @@ _081BF77A:
 	thumb_func_end SummaryScreen_LoadGraphics
 
 	thumb_func_start InitBGs
-InitBGs: @ 0x081BF784
+InitBGs:
 	push {r4, lr}
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
@@ -658,7 +658,7 @@ _081BF80C: .4byte 0x000010BC
 	thumb_func_end InitBGs
 
 	thumb_func_start SummaryScreen_DecompressGraphics
-SummaryScreen_DecompressGraphics: @ 0x081BF810
+SummaryScreen_DecompressGraphics:
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _081BF834
@@ -875,7 +875,7 @@ _081BF9EE:
 	thumb_func_end SummaryScreen_DecompressGraphics
 
 	thumb_func_start CopyMonToSummaryStruct
-CopyMonToSummaryStruct: @ 0x081BF9F8
+CopyMonToSummaryStruct:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r0, _081BFA24
@@ -920,7 +920,7 @@ _081BFA4C: .4byte 0x000040BE
 	thumb_func_end CopyMonToSummaryStruct
 
 	thumb_func_start ExtractMonDataToSummaryStruct
-ExtractMonDataToSummaryStruct: @ 0x081BFA50
+ExtractMonDataToSummaryStruct:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1174,7 +1174,7 @@ _081BFC78: .4byte 0x000040F0
 	thumb_func_end ExtractMonDataToSummaryStruct
 
 	thumb_func_start SetDefaultTilemaps
-SetDefaultTilemaps: @ 0x081BFC7C
+SetDefaultTilemaps:
 	push {r4, r5, r6, lr}
 	ldr r6, _081BFCA8
 	ldr r2, [r6]
@@ -1279,7 +1279,7 @@ _081BFD64: .4byte sMonSummaryScreen
 	thumb_func_end SetDefaultTilemaps
 
 	thumb_func_start FreeSummaryScreen
-FreeSummaryScreen: @ 0x081BFD68
+FreeSummaryScreen:
 	push {lr}
 	bl FreeAllWindowBuffers
 	ldr r0, _081BFD7C
@@ -1292,7 +1292,7 @@ _081BFD7C: .4byte sMonSummaryScreen
 	thumb_func_end FreeSummaryScreen
 
 	thumb_func_start BeginCloseSummaryScreen
-BeginCloseSummaryScreen: @ 0x081BFD80
+BeginCloseSummaryScreen:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1317,12 +1317,12 @@ BeginCloseSummaryScreen: @ 0x081BFD80
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BFDB0: .4byte 0x03005B60
+_081BFDB0: .4byte gTasks
 _081BFDB4: .4byte CloseSummaryScreen
 	thumb_func_end BeginCloseSummaryScreen
 
 	thumb_func_start CloseSummaryScreen
-CloseSummaryScreen: @ 0x081BFDB8
+CloseSummaryScreen:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1375,13 +1375,13 @@ _081BFE28: .4byte gPaletteFade
 _081BFE2C: .4byte sMonSummaryScreen
 _081BFE30: .4byte gLastViewedMonIndex
 _081BFE34: .4byte 0x000040BE
-_081BFE38: .4byte 0x030074D0
+_081BFE38: .4byte gMPlayInfo_BGM
 _081BFE3C: .4byte 0x0000FFFF
 _081BFE40: .4byte gMonSpritesGfxPtr
 	thumb_func_end CloseSummaryScreen
 
 	thumb_func_start HandleInput
-HandleInput: @ 0x081BFE44
+HandleInput:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1499,7 +1499,7 @@ _081BFF32:
 	thumb_func_end HandleInput
 
 	thumb_func_start ChangeSummaryPokemon
-ChangeSummaryPokemon: @ 0x081BFF38
+ChangeSummaryPokemon:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18
@@ -1618,12 +1618,12 @@ _081C0022:
 	.align 2, 0
 _081C0028: .4byte sMonSummaryScreen
 _081C002C: .4byte 0x000040BE
-_081C0030: .4byte 0x03005B60
+_081C0030: .4byte gTasks
 _081C0034: .4byte Task_ChangeSummaryMon
 	thumb_func_end ChangeSummaryPokemon
 
 	thumb_func_start Task_ChangeSummaryMon
-Task_ChangeSummaryMon: @ 0x081C0038
+Task_ChangeSummaryMon:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1644,7 +1644,7 @@ _081C0052:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C005C: .4byte 0x03005B68
+_081C005C: .4byte sTaskWork1
 _081C0060: .4byte .LTask_ChangeSummaryMon_JumpTable
 .LTask_ChangeSummaryMon_JumpTable: @ jump table
 	.4byte .LTask_ChangeSummaryMon_Case0 @ case 0
@@ -1852,7 +1852,7 @@ _081C0226:
 	thumb_func_end Task_ChangeSummaryMon
 
 	thumb_func_start AdvanceMonIndex
-AdvanceMonIndex: @ 0x081C022C
+AdvanceMonIndex:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1950,7 +1950,7 @@ _081C02E2:
 	thumb_func_end AdvanceMonIndex
 
 	thumb_func_start AdvanceMultiBattleMonIndex
-AdvanceMultiBattleMonIndex: @ 0x081C02E8
+AdvanceMultiBattleMonIndex:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2034,7 +2034,7 @@ _081C0378:
 	thumb_func_end AdvanceMultiBattleMonIndex
 
 	thumb_func_start IsValidToViewInMulti
-IsValidToViewInMulti: @ 0x081C0384
+IsValidToViewInMulti:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0xb
@@ -2068,7 +2068,7 @@ _081C03BA:
 	thumb_func_end IsValidToViewInMulti
 
 	thumb_func_start ChangePage
-ChangePage: @ 0x081C03C0
+ChangePage:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2153,7 +2153,7 @@ _081C0428:
 	b _081C0490
 	.align 2, 0
 _081C0468: .4byte sMonSummaryScreen
-_081C046C: .4byte 0x03005B68
+_081C046C: .4byte sTaskWork1
 _081C0470: .4byte 0x000040C0
 _081C0474: .4byte 0x000040C1
 _081C0478: .4byte 0x000040C2
@@ -2190,7 +2190,7 @@ _081C04BC: .4byte 0x000040C0
 	thumb_func_end ChangePage
 
 	thumb_func_start PssScrollRight
-PssScrollRight: @ 0x081C04C0
+PssScrollRight:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2224,7 +2224,7 @@ PssScrollRight: @ 0x081C04C0
 	bl ScheduleBgCopyTilemapToVram
 	b _081C0532
 	.align 2, 0
-_081C0508: .4byte 0x03005B68
+_081C0508: .4byte sTaskWork1
 _081C050C: .4byte sMonSummaryScreen
 _081C0510: .4byte 0x000040C9
 _081C0514:
@@ -2286,12 +2286,12 @@ _081C0586:
 	.align 2, 0
 _081C058C: .4byte sMonSummaryScreen
 _081C0590: .4byte 0x000040C0
-_081C0594: .4byte 0x03005B60
+_081C0594: .4byte gTasks
 _081C0598: .4byte PssScrollRightEnd
 	thumb_func_end PssScrollRight
 
 	thumb_func_start PssScrollRightEnd
-PssScrollRightEnd: @ 0x081C059C
+PssScrollRightEnd:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2326,14 +2326,14 @@ PssScrollRightEnd: @ 0x081C059C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C05E8: .4byte 0x03005B68
+_081C05E8: .4byte sTaskWork1
 _081C05EC: .4byte sMonSummaryScreen
 _081C05F0: .4byte 0x000040C9
 _081C05F4: .4byte 0x000040C0
 	thumb_func_end PssScrollRightEnd
 
 	thumb_func_start PssScrollLeft
-PssScrollLeft: @ 0x081C05F8
+PssScrollLeft:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2356,7 +2356,7 @@ PssScrollLeft: @ 0x081C05F8
 	movs r0, #2
 	b _081C0632
 	.align 2, 0
-_081C0624: .4byte 0x03005B68
+_081C0624: .4byte sTaskWork1
 _081C0628: .4byte sMonSummaryScreen
 _081C062C: .4byte 0x000040C9
 _081C0630:
@@ -2393,12 +2393,12 @@ _081C0668:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C0670: .4byte 0x03005B60
+_081C0670: .4byte gTasks
 _081C0674: .4byte PssScrollLeftEnd
 	thumb_func_end PssScrollLeft
 
 	thumb_func_start PssScrollLeftEnd
-PssScrollLeftEnd: @ 0x081C0678
+PssScrollLeftEnd:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2426,7 +2426,7 @@ PssScrollLeftEnd: @ 0x081C0678
 	bl ScheduleBgCopyTilemapToVram
 	b _081C06DA
 	.align 2, 0
-_081C06B4: .4byte 0x03005B68
+_081C06B4: .4byte sTaskWork1
 _081C06B8: .4byte sMonSummaryScreen
 _081C06BC: .4byte 0x000040C9
 _081C06C0:
@@ -2495,7 +2495,7 @@ _081C0754: .4byte 0x000040C9
 	thumb_func_end PssScrollLeftEnd
 
 	thumb_func_start CheckExperienceProgressBar
-CheckExperienceProgressBar: @ 0x081C0758
+CheckExperienceProgressBar:
 	push {lr}
 	ldr r0, _081C0774
 	ldr r1, [r0]
@@ -2516,7 +2516,7 @@ _081C0778: .4byte 0x000040C0
 	thumb_func_end CheckExperienceProgressBar
 
 	thumb_func_start SwitchToMoveSelection
-SwitchToMoveSelection: @ 0x081C077C
+SwitchToMoveSelection:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2619,12 +2619,12 @@ _081C0860: .4byte 0x000040D5
 _081C0864: .4byte 0x000040C8
 _081C0868: .4byte 0x000020BC
 _081C086C: .4byte 0x000030BC
-_081C0870: .4byte 0x03005B60
+_081C0870: .4byte gTasks
 _081C0874: .4byte HandleInput_MoveSelect
 	thumb_func_end SwitchToMoveSelection
 
 	thumb_func_start HandleInput_MoveSelect
-HandleInput_MoveSelect: @ 0x081C0878
+HandleInput_MoveSelect:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2657,7 +2657,7 @@ HandleInput_MoveSelect: @ 0x081C0878
 	bl ChangeSelectedMove
 	b _081C096E
 	.align 2, 0
-_081C08BC: .4byte 0x03005B68
+_081C08BC: .4byte sTaskWork1
 _081C08C0: .4byte gMain
 _081C08C4: .4byte sMonSummaryScreen
 _081C08C8: .4byte 0x000040C6
@@ -2741,7 +2741,7 @@ _081C096E:
 	thumb_func_end HandleInput_MoveSelect
 
 	thumb_func_start HasMoreThanOneMove
-HasMoreThanOneMove: @ 0x081C0974
+HasMoreThanOneMove:
 	push {lr}
 	movs r1, #1
 	ldr r0, _081C0990
@@ -2771,7 +2771,7 @@ _081C09A0:
 	thumb_func_end HasMoreThanOneMove
 
 	thumb_func_start ChangeSelectedMove
-ChangeSelectedMove: @ 0x081C09A4
+ChangeSelectedMove:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2960,7 +2960,7 @@ _081C0B1A:
 	thumb_func_end ChangeSelectedMove
 
 	thumb_func_start CloseMoveSelectMode
-CloseMoveSelectMode: @ 0x081C0B28
+CloseMoveSelectMode:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3025,12 +3025,12 @@ _081C0BB8: .4byte sMonSummaryScreen
 _081C0BBC: .4byte 0x000020BC
 _081C0BC0: .4byte 0x000030BC
 _081C0BC4: .4byte 0x000040C6
-_081C0BC8: .4byte 0x03005B60
+_081C0BC8: .4byte gTasks
 _081C0BCC: .4byte HandleInput
 	thumb_func_end CloseMoveSelectMode
 
 	thumb_func_start SwitchToMovePositionSwitchMode
-SwitchToMovePositionSwitchMode: @ 0x081C0BD0
+SwitchToMovePositionSwitchMode:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3060,12 +3060,12 @@ SwitchToMovePositionSwitchMode: @ 0x081C0BD0
 	.align 2, 0
 _081C0C08: .4byte sMonSummaryScreen
 _081C0C0C: .4byte 0x000040C6
-_081C0C10: .4byte 0x03005B60
+_081C0C10: .4byte gTasks
 _081C0C14: .4byte Task_HandleInput_MovePositionSwitch
 	thumb_func_end SwitchToMovePositionSwitchMode
 
 	thumb_func_start Task_HandleInput_MovePositionSwitch
-Task_HandleInput_MovePositionSwitch: @ 0x081C0C18
+Task_HandleInput_MovePositionSwitch:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3098,7 +3098,7 @@ Task_HandleInput_MovePositionSwitch: @ 0x081C0C18
 	bl ChangeSelectedMove
 	b _081C0CDE
 	.align 2, 0
-_081C0C5C: .4byte 0x03005B68
+_081C0C5C: .4byte sTaskWork1
 _081C0C60: .4byte gMain
 _081C0C64: .4byte sMonSummaryScreen
 _081C0C68: .4byte 0x000040C7
@@ -3162,7 +3162,7 @@ _081C0CDE:
 	thumb_func_end Task_HandleInput_MovePositionSwitch
 
 	thumb_func_start ExitMovePositionSwitchMode
-ExitMovePositionSwitchMode: @ 0x081C0CE4
+ExitMovePositionSwitchMode:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -3277,12 +3277,12 @@ _081C0DD8: .4byte 0x000040BE
 _081C0DDC: .4byte 0x000040C6
 _081C0DE0: .4byte sMonSummaryScreen
 _081C0DE4: .4byte 0x000040C7
-_081C0DE8: .4byte 0x03005B60
+_081C0DE8: .4byte gTasks
 _081C0DEC: .4byte HandleInput_MoveSelect
 	thumb_func_end ExitMovePositionSwitchMode
 
 	thumb_func_start SwapBoxMonMoves
-SwapBoxMonMoves: @ 0x081C0DF0
+SwapBoxMonMoves:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3432,7 +3432,7 @@ _081C0F1C: .4byte gPPUpGetMask
 	thumb_func_end SwapBoxMonMoves
 
 	thumb_func_start SwapMonMoves
-SwapMonMoves: @ 0x081C0F20
+SwapMonMoves:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3582,7 +3582,7 @@ _081C104C: .4byte gPPUpGetMask
 	thumb_func_end SwapMonMoves
 
 	thumb_func_start Task_SetHandleReplaceMoveInput
-Task_SetHandleReplaceMoveInput: @ 0x081C1050
+Task_SetHandleReplaceMoveInput:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3601,12 +3601,12 @@ Task_SetHandleReplaceMoveInput: @ 0x081C1050
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C1078: .4byte 0x03005B60
+_081C1078: .4byte gTasks
 _081C107C: .4byte HandleReplaceMoveInput
 	thumb_func_end Task_SetHandleReplaceMoveInput
 
 	thumb_func_start HandleReplaceMoveInput
-HandleReplaceMoveInput: @ 0x081C1080
+HandleReplaceMoveInput:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3649,7 +3649,7 @@ _081C10AE:
 	bl ChangeSelectedMove
 	b _081C11CE
 	.align 2, 0
-_081C10D4: .4byte 0x03005B68
+_081C10D4: .4byte sTaskWork1
 _081C10D8: .4byte gPaletteFade
 _081C10DC: .4byte gMain
 _081C10E0: .4byte sMonSummaryScreen
@@ -3768,7 +3768,7 @@ _081C11D8: .4byte gSpecialVar_0x8005
 	thumb_func_end HandleReplaceMoveInput
 
 	thumb_func_start CanReplaceMove
-CanReplaceMove: @ 0x081C11DC
+CanReplaceMove:
 	push {lr}
 	ldr r0, _081C1214
 	ldr r2, [r0]
@@ -3809,7 +3809,7 @@ _081C1222:
 	thumb_func_end CanReplaceMove
 
 	thumb_func_start ShowHMMovesCantBeForgottenWindow
-ShowHMMovesCantBeForgottenWindow: @ 0x081C1228
+ShowHMMovesCantBeForgottenWindow:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3839,12 +3839,12 @@ ShowHMMovesCantBeForgottenWindow: @ 0x081C1228
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C126C: .4byte 0x03005B60
+_081C126C: .4byte gTasks
 _081C1270: .4byte HandleHMMovesCantBeForgottenInput
 	thumb_func_end ShowHMMovesCantBeForgottenWindow
 
 	thumb_func_start HandleHMMovesCantBeForgottenInput
-HandleHMMovesCantBeForgottenInput: @ 0x081C1274
+HandleHMMovesCantBeForgottenInput:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3891,7 +3891,7 @@ _081C12A0:
 	strh r0, [r4, #2]
 	b _081C149E
 	.align 2, 0
-_081C12D0: .4byte 0x03005B68
+_081C12D0: .4byte sTaskWork1
 _081C12D4: .4byte Task_SlidePowerAccWindow
 _081C12D8: .4byte gMain
 _081C12DC: .4byte sMonSummaryScreen
@@ -4121,7 +4121,7 @@ _081C14C4: .4byte HandleReplaceMoveInput
 	thumb_func_end HandleHMMovesCantBeForgottenInput
 
 	thumb_func_start GetMoveSlotToReplace
-GetMoveSlotToReplace: @ 0x081C14C8
+GetMoveSlotToReplace:
 	ldr r0, _081C14D0
 	ldrb r0, [r0]
 	bx lr
@@ -4130,7 +4130,7 @@ _081C14D0: .4byte sMoveSlotToReplace
 	thumb_func_end GetMoveSlotToReplace
 
 	thumb_func_start DrawPagination
-DrawPagination: @ 0x081C14D4
+DrawPagination:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r0, #0x20
@@ -4274,7 +4274,7 @@ _081C15AC:
 	thumb_func_end DrawPagination
 
 	thumb_func_start CopyNColumnsToTilemap
-CopyNColumnsToTilemap: @ 0x081C15E4
+CopyNColumnsToTilemap:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4399,7 +4399,7 @@ _081C16BE:
 	thumb_func_end CopyNColumnsToTilemap
 
 	thumb_func_start PositionPowerAccSlidingWindow
-PositionPowerAccSlidingWindow: @ 0x081C16D8
+PositionPowerAccSlidingWindow:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -4460,11 +4460,11 @@ _081C1746:
 	bx r0
 	.align 2, 0
 _081C174C: .4byte Task_SlidePowerAccWindow
-_081C1750: .4byte 0x03005B60
+_081C1750: .4byte gTasks
 	thumb_func_end PositionPowerAccSlidingWindow
 
 	thumb_func_start Task_SlidePowerAccWindow
-Task_SlidePowerAccWindow: @ 0x081C1754
+Task_SlidePowerAccWindow:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4485,7 +4485,7 @@ Task_SlidePowerAccWindow: @ 0x081C1754
 	ldr r7, _081C1780
 	b _081C1794
 	.align 2, 0
-_081C177C: .4byte 0x03005B68
+_081C177C: .4byte sTaskWork1
 _081C1780: .4byte gPokemonSummaryScreenData_085ED04C
 _081C1784:
 	movs r0, #2
@@ -4570,7 +4570,7 @@ _081C182C: .4byte 0x000040D5
 	thumb_func_end Task_SlidePowerAccWindow
 
 	thumb_func_start PositionAppealJamSlidingWindow
-PositionAppealJamSlidingWindow: @ 0x081C1830
+PositionAppealJamSlidingWindow:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r7, r0, #0x10
@@ -4634,11 +4634,11 @@ _081C18A4:
 	bx r0
 	.align 2, 0
 _081C18AC: .4byte Task_SlideAppealJamWindow
-_081C18B0: .4byte 0x03005B60
+_081C18B0: .4byte gTasks
 	thumb_func_end PositionAppealJamSlidingWindow
 
 	thumb_func_start Task_SlideAppealJamWindow
-Task_SlideAppealJamWindow: @ 0x081C18B4
+Task_SlideAppealJamWindow:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4659,7 +4659,7 @@ Task_SlideAppealJamWindow: @ 0x081C18B4
 	ldr r7, _081C18E0
 	b _081C18F4
 	.align 2, 0
-_081C18DC: .4byte 0x03005B68
+_081C18DC: .4byte sTaskWork1
 _081C18E0: .4byte gPokemonSummaryScreenData_085ED058
 _081C18E4:
 	movs r0, #2
@@ -4753,7 +4753,7 @@ _081C19A4: .4byte 0x000040D5
 	thumb_func_end Task_SlideAppealJamWindow
 
 	thumb_func_start PositionStatusSlidingWindow
-PositionStatusSlidingWindow: @ 0x081C19A8
+PositionStatusSlidingWindow:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -4812,11 +4812,11 @@ _081C1A16:
 	bx r0
 	.align 2, 0
 _081C1A1C: .4byte Task_SlideStatusWindow
-_081C1A20: .4byte 0x03005B60
+_081C1A20: .4byte gTasks
 	thumb_func_end PositionStatusSlidingWindow
 
 	thumb_func_start Task_SlideStatusWindow
-Task_SlideStatusWindow: @ 0x081C1A24
+Task_SlideStatusWindow:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4837,7 +4837,7 @@ Task_SlideStatusWindow: @ 0x081C1A24
 	ldr r7, _081C1A50
 	b _081C1A64
 	.align 2, 0
-_081C1A4C: .4byte 0x03005B68
+_081C1A4C: .4byte sTaskWork1
 _081C1A50: .4byte gPokemonSummaryScreenData_085ED034
 _081C1A54:
 	movs r0, #2
@@ -4895,7 +4895,7 @@ _081C1AC4: .4byte gPokemonSummaryScreenData_085ED040
 	thumb_func_end Task_SlideStatusWindow
 
 	thumb_func_start TilemapFiveMovesDisplay
-TilemapFiveMovesDisplay: @ 0x081C1AC8
+TilemapFiveMovesDisplay:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r2, r2, #0x18
@@ -4974,7 +4974,7 @@ _081C1B58: .4byte gPokemonSummaryScreenData_085ECFBC
 	thumb_func_end TilemapFiveMovesDisplay
 
 	thumb_func_start DrawPokerusCuredSymbol
-DrawPokerusCuredSymbol: @ 0x081C1B5C
+DrawPokerusCuredSymbol:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -5021,7 +5021,7 @@ _081C1BBC: .4byte 0x00000C82
 	thumb_func_end DrawPokerusCuredSymbol
 
 	thumb_func_start Summary_SetDexNumberColor
-Summary_SetDexNumberColor: @ 0x081C1BC0
+Summary_SetDexNumberColor:
 	push {lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -5056,7 +5056,7 @@ _081C1BF4:
 	thumb_func_end Summary_SetDexNumberColor
 
 	thumb_func_start DrawExperienceProgressBar
-DrawExperienceProgressBar: @ 0x081C1C00
+DrawExperienceProgressBar:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5220,7 +5220,7 @@ _081C1D32:
 	thumb_func_end DrawExperienceProgressBar
 
 	thumb_func_start DrawContestMoveHearts
-DrawContestMoveHearts: @ 0x081C1D40
+DrawContestMoveHearts:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5363,7 +5363,7 @@ _081C1E54: .4byte 0x0000103D
 	thumb_func_end DrawContestMoveHearts
 
 	thumb_func_start LimitEggSummaryPageDisplay
-LimitEggSummaryPageDisplay: @ 0x081C1E58
+LimitEggSummaryPageDisplay:
 	push {lr}
 	ldr r0, _081C1E74
 	ldr r0, [r0]
@@ -5391,7 +5391,7 @@ _081C1E82:
 	thumb_func_end LimitEggSummaryPageDisplay
 
 	thumb_func_start ResetWindows
-ResetWindows: @ 0x081C1E88
+ResetWindows:
 	push {r4, r5, lr}
 	ldr r0, _081C1ECC
 	bl InitWindows
@@ -5432,7 +5432,7 @@ _081C1ED4: .4byte 0x000040CB
 	thumb_func_end ResetWindows
 
 	thumb_func_start SummaryScreen_PrintTextOnWindow
-SummaryScreen_PrintTextOnWindow: @ 0x081C1ED8
+SummaryScreen_PrintTextOnWindow:
 	push {r4, r5, r6, lr}
 	sub sp, #0x14
 	ldr r4, [sp, #0x24]
@@ -5468,7 +5468,7 @@ _081C1F18: .4byte gPokemonSummaryScreenData_085ED17C
 	thumb_func_end SummaryScreen_PrintTextOnWindow
 
 	thumb_func_start Summary_PrintMonInfo
-Summary_PrintMonInfo: @ 0x081C1F1C
+Summary_PrintMonInfo:
 	push {lr}
 	movs r0, #0x11
 	movs r1, #0
@@ -5500,7 +5500,7 @@ _081C1F50:
 	thumb_func_end Summary_PrintMonInfo
 
 	thumb_func_start Summary_PrintNotEggInfo
-Summary_PrintNotEggInfo: @ 0x081C1F5C
+Summary_PrintNotEggInfo:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5667,7 +5667,7 @@ _081C20D4: .4byte gSpeciesNames
 	thumb_func_end Summary_PrintNotEggInfo
 
 	thumb_func_start Summary_PrintEggInfo
-Summary_PrintEggInfo: @ 0x081C20D8
+Summary_PrintEggInfo:
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, _081C2118
@@ -5701,7 +5701,7 @@ _081C211C: .4byte gStringVar1
 	thumb_func_end Summary_PrintEggInfo
 
 	thumb_func_start Summar_PrintGenderSymbol
-Summar_PrintGenderSymbol: @ 0x081C2120
+Summar_PrintGenderSymbol:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -5764,7 +5764,7 @@ _081C2198: .4byte gText_FemaleSymbol
 	thumb_func_end Summar_PrintGenderSymbol
 
 	thumb_func_start PrintAOrBButtonIcon
-PrintAOrBButtonIcon: @ 0x081C219C
+PrintAOrBButtonIcon:
 	push {lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -5791,7 +5791,7 @@ _081C21C8: .4byte gPokemonSummaryScreenData_085ED223
 	thumb_func_end PrintAOrBButtonIcon
 
 	thumb_func_start PrintPageNamesAndStatsPageToWindows
-PrintPageNamesAndStatsPageToWindows: @ 0x081C21CC
+PrintPageNamesAndStatsPageToWindows:
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r1, _081C2374
@@ -6005,7 +6005,7 @@ _081C23D0: .4byte gText_Jam
 	thumb_func_end PrintPageNamesAndStatsPageToWindows
 
 	thumb_func_start CreatePageWindowTilemaps
-CreatePageWindowTilemaps: @ 0x081C23D4
+CreatePageWindowTilemaps:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -6154,7 +6154,7 @@ _081C2518: .4byte 0x000040CB
 	thumb_func_end CreatePageWindowTilemaps
 
 	thumb_func_start ClearPageWindowTilemaps
-ClearPageWindowTilemaps: @ 0x081C251C
+ClearPageWindowTilemaps:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -6279,7 +6279,7 @@ _081C2604:
 	thumb_func_end ClearPageWindowTilemaps
 
 	thumb_func_start AddWindowFromTemplateList
-AddWindowFromTemplateList: @ 0x081C2620
+AddWindowFromTemplateList:
 	push {r4, lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x18
@@ -6310,7 +6310,7 @@ _081C2658: .4byte 0x000040CB
 	thumb_func_end AddWindowFromTemplateList
 
 	thumb_func_start SummaryScreen_RemoveWindowByIndex
-SummaryScreen_RemoveWindowByIndex: @ 0x081C265C
+SummaryScreen_RemoveWindowByIndex:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -6337,7 +6337,7 @@ _081C268C: .4byte 0x000040CB
 	thumb_func_end SummaryScreen_RemoveWindowByIndex
 
 	thumb_func_start PrintPageSpecificText
-PrintPageSpecificText: @ 0x081C2690
+PrintPageSpecificText:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -6367,7 +6367,7 @@ _081C26AE:
 	thumb_func_end PrintPageSpecificText
 
 	thumb_func_start SummaryScreen_MainCB2
-SummaryScreen_MainCB2: @ 0x081C26C4
+SummaryScreen_MainCB2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -6378,7 +6378,7 @@ _081C26D4: .4byte sTextPrinterFunctions
 	thumb_func_end SummaryScreen_MainCB2
 
 	thumb_func_start CreateTextPrinterTask
-CreateTextPrinterTask: @ 0x081C26D8
+CreateTextPrinterTask:
 	push {lr}
 	lsls r0, r0, #0x18
 	ldr r1, _081C26F0
@@ -6394,7 +6394,7 @@ _081C26F0: .4byte sTextPrinterTasks
 	thumb_func_end CreateTextPrinterTask
 
 	thumb_func_start PrintInfoPageText
-PrintInfoPageText: @ 0x081C26F4
+PrintInfoPageText:
 	push {lr}
 	ldr r0, _081C2714
 	ldr r0, [r0]
@@ -6422,7 +6422,7 @@ _081C2730:
 	thumb_func_end PrintInfoPageText
 
 	thumb_func_start Task_PrintInfoPage
-Task_PrintInfoPage: @ 0x081C2734
+Task_PrintInfoPage:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -6443,7 +6443,7 @@ Task_PrintInfoPage: @ 0x081C2734
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C275C: .4byte 0x03005B68
+_081C275C: .4byte sTaskWork1
 _081C2760: .4byte .LTask_PrintInfoPage_JumpTable
 .LTask_PrintInfoPage_JumpTable: @ jump table
 	.4byte .LTask_PrintInfoPage_Case0 @ case 0
@@ -6486,7 +6486,7 @@ _081C27B2:
 	thumb_func_end Task_PrintInfoPage
 
 	thumb_func_start PrintMonOTID
-PrintMonOTID: @ 0x081C27B8
+PrintMonOTID:
 	push {lr}
 	sub sp, #8
 	bl InBattleFactory
@@ -6542,7 +6542,7 @@ _081C2822:
 	thumb_func_end PrintMonOTID
 
 	thumb_func_start PrintEggOTID
-PrintEggOTID: @ 0x081C2828
+PrintEggOTID:
 	push {r4, lr}
 	sub sp, #8
 	bl InBattleFactory
@@ -6589,7 +6589,7 @@ _081C2888: .4byte gPokemonSummaryScreenData_085ED114
 	thumb_func_end PrintEggOTID
 
 	thumb_func_start PrintMonAbilityDescription
-PrintMonAbilityDescription: @ 0x081C288C
+PrintMonAbilityDescription:
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, _081C28D4
@@ -6630,7 +6630,7 @@ _081C28DC: .4byte gAbilityNames
 	thumb_func_end PrintMonAbilityDescription
 
 	thumb_func_start PrintMonAbilityName
-PrintMonAbilityName: @ 0x081C28E0
+PrintMonAbilityName:
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, _081C2928
@@ -6671,7 +6671,7 @@ _081C2930: .4byte gAbilityDescriptions
 	thumb_func_end PrintMonAbilityName
 
 	thumb_func_start BufferMonTrainerMemo
-BufferMonTrainerMemo: @ 0x081C2934
+BufferMonTrainerMemo:
 	push {r4, r5, r6, lr}
 	ldr r0, _081C2984
 	ldr r0, [r0]
@@ -6796,7 +6796,7 @@ _081C2A48: .4byte gStringVar4
 	thumb_func_end BufferMonTrainerMemo
 
 	thumb_func_start PrintMonTrainerMemo
-PrintMonTrainerMemo: @ 0x081C2A4C
+PrintMonTrainerMemo:
 	push {lr}
 	sub sp, #8
 	ldr r0, _081C2A70
@@ -6819,7 +6819,7 @@ _081C2A74: .4byte gStringVar4
 	thumb_func_end PrintMonTrainerMemo
 
 	thumb_func_start BufferNatureString
-BufferNatureString: @ 0x081C2A78
+BufferNatureString:
 	push {r4, lr}
 	ldr r0, _081C2AA4
 	ldr r4, [r0]
@@ -6858,7 +6858,7 @@ _081C2AC0: .4byte gText_NatureSuffixNa
 	thumb_func_end BufferNatureString
 
 	thumb_func_start GetMetLevelString
-GetMetLevelString: @ 0x081C2AC4
+GetMetLevelString:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081C2AF0
@@ -6884,7 +6884,7 @@ _081C2AF0: .4byte sMonSummaryScreen
 	thumb_func_end GetMetLevelString
 
 	thumb_func_start DoesMonOTMatchOwner
-DoesMonOTMatchOwner: @ 0x081C2AF4
+DoesMonOTMatchOwner:
 	push {r4, r5, r6, lr}
 	ldr r0, _081C2B30
 	ldr r0, [r0]
@@ -6942,7 +6942,7 @@ _081C2B56:
 	b _081C2BA6
 	.align 2, 0
 _081C2B6C: .4byte 0x0000FFFF
-_081C2B70: .4byte 0x03005AF0
+_081C2B70: .4byte gSaveBlock2Ptr
 _081C2B74: .4byte gStringVar1
 _081C2B78:
 	movs r0, #1
@@ -6982,7 +6982,7 @@ _081C2BB0: .4byte gStringVar1
 	thumb_func_end DoesMonOTMatchOwner
 
 	thumb_func_start DidMonComeFromGBAGames
-DidMonComeFromGBAGames: @ 0x081C2BB4
+DidMonComeFromGBAGames:
 	push {lr}
 	ldr r0, _081C2BCC
 	ldr r0, [r0]
@@ -7006,7 +7006,7 @@ _081C2BD2:
 	thumb_func_end DidMonComeFromGBAGames
 
 	thumb_func_start DidMonComeFromRSE
-DidMonComeFromRSE: @ 0x081C2BD8
+DidMonComeFromRSE:
 	push {lr}
 	ldr r0, _081C2BF0
 	ldr r0, [r0]
@@ -7030,7 +7030,7 @@ _081C2BF6:
 	thumb_func_end DidMonComeFromRSE
 
 	thumb_func_start IsInGamePartnerMon
-IsInGamePartnerMon: @ 0x081C2BFC
+IsInGamePartnerMon:
 	push {lr}
 	ldr r0, _081C2C38
 	ldr r0, [r0]
@@ -7076,7 +7076,7 @@ _081C2C4E:
 	thumb_func_end IsInGamePartnerMon
 
 	thumb_func_start PrintLeftColumnStats
-PrintLeftColumnStats: @ 0x081C2C54
+PrintLeftColumnStats:
 	push {lr}
 	sub sp, #8
 	ldr r0, _081C2C7C
@@ -7101,7 +7101,7 @@ _081C2C80: .4byte gText_FiveMarks
 	thumb_func_end PrintLeftColumnStats
 
 	thumb_func_start PrintRightColumnStats
-PrintRightColumnStats: @ 0x081C2C84
+PrintRightColumnStats:
 	push {lr}
 	sub sp, #8
 	ldr r0, _081C2CAC
@@ -7126,7 +7126,7 @@ _081C2CB0: .4byte gText_FiveMarks
 	thumb_func_end PrintRightColumnStats
 
 	thumb_func_start PrintEggState
-PrintEggState: @ 0x081C2CB4
+PrintEggState:
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, _081C2CCC
@@ -7186,7 +7186,7 @@ _081C2D24: .4byte gPokemonSummaryScreenData_085ED114
 	thumb_func_end PrintEggState
 
 	thumb_func_start PrintEggMemo
-PrintEggMemo: @ 0x081C2D28
+PrintEggMemo:
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, _081C2D48
@@ -7259,7 +7259,7 @@ _081C2DB8: .4byte gPokemonSummaryScreenData_085ED114
 	thumb_func_end PrintEggMemo
 
 	thumb_func_start PrintSkillsPageText
-PrintSkillsPageText: @ 0x081C2DBC
+PrintSkillsPageText:
 	push {lr}
 	bl PrintHeldItemName
 	bl PrintRibbonCount
@@ -7274,7 +7274,7 @@ PrintSkillsPageText: @ 0x081C2DBC
 	thumb_func_end PrintSkillsPageText
 
 	thumb_func_start Task_PrintSkillsPage
-Task_PrintSkillsPage: @ 0x081C2DE0
+Task_PrintSkillsPage:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -7295,7 +7295,7 @@ Task_PrintSkillsPage: @ 0x081C2DE0
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C2E08: .4byte 0x03005B68
+_081C2E08: .4byte sTaskWork1
 _081C2E0C: .4byte .LTask_PrintSkillsPage_JumpTable
 .LTask_PrintSkillsPage_JumpTable: @ jump table
 	.4byte .LTask_PrintSkillsPage_Case0 @ case 0
@@ -7343,7 +7343,7 @@ _081C2E68:
 	thumb_func_end Task_PrintSkillsPage
 
 	thumb_func_start PrintHeldItemName
-PrintHeldItemName: @ 0x081C2E70
+PrintHeldItemName:
 	push {r4, lr}
 	sub sp, #8
 	ldr r4, _081C2EAC
@@ -7416,7 +7416,7 @@ _081C2F04: .4byte gPokemonSummaryScreenData_085ED134
 	thumb_func_end PrintHeldItemName
 
 	thumb_func_start PrintRibbonCount
-PrintRibbonCount: @ 0x081C2F08
+PrintRibbonCount:
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, _081C2F20
@@ -7466,7 +7466,7 @@ _081C2F70: .4byte gPokemonSummaryScreenData_085ED134
 	thumb_func_end PrintRibbonCount
 
 	thumb_func_start BufferLeftColumnStats
-BufferLeftColumnStats: @ 0x081C2F74
+BufferLeftColumnStats:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -7549,7 +7549,7 @@ _081C3038: .4byte sStatsLeftColumnLayout
 	thumb_func_end BufferLeftColumnStats
 
 	thumb_func_start PrintLeftColumnStatsJapaneseLayout
-PrintLeftColumnStatsJapaneseLayout: @ 0x081C303C
+PrintLeftColumnStatsJapaneseLayout:
 	push {lr}
 	sub sp, #8
 	ldr r0, _081C3060
@@ -7572,7 +7572,7 @@ _081C3064: .4byte gStringVar4
 	thumb_func_end PrintLeftColumnStatsJapaneseLayout
 
 	thumb_func_start BufferRightColumnStats
-BufferRightColumnStats: @ 0x081C3068
+BufferRightColumnStats:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -7630,7 +7630,7 @@ _081C30EC: .4byte sStatsLeftIVEVColumnLayout
 	thumb_func_end BufferRightColumnStats
 
 	thumb_func_start ShowPokemonSummaryScreenSet40EF
-ShowPokemonSummaryScreenSet40EF: @ 0x081C30F0
+ShowPokemonSummaryScreenSet40EF:
 	push {lr}
 	sub sp, #8
 	ldr r0, _081C3114
@@ -7653,7 +7653,7 @@ _081C3118: .4byte gStringVar4
 	thumb_func_end ShowPokemonSummaryScreenSet40EF
 
 	thumb_func_start PrintExpPointsNextLevel
-PrintExpPointsNextLevel: @ 0x081C311C
+PrintExpPointsNextLevel:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	ldr r0, _081C3194
@@ -7741,7 +7741,7 @@ _081C31D4: .4byte gStringVar1
 	thumb_func_end PrintExpPointsNextLevel
 
 	thumb_func_start PrintBattleMoves
-PrintBattleMoves: @ 0x081C31D8
+PrintBattleMoves:
 	push {r4, lr}
 	movs r0, #0
 	bl PrintMoveNameAndPP
@@ -7791,7 +7791,7 @@ _081C323E:
 	thumb_func_end PrintBattleMoves
 
 	thumb_func_start Task_PrintBattleMoves
-Task_PrintBattleMoves: @ 0x081C3244
+Task_PrintBattleMoves:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -7812,7 +7812,7 @@ Task_PrintBattleMoves: @ 0x081C3244
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C326C: .4byte 0x03005B68
+_081C326C: .4byte sTaskWork1
 _081C3270: .4byte .LTask_PrintBattleMoves_JumpTable
 .LTask_PrintBattleMoves_JumpTable: @ jump table
 	.4byte .LTask_PrintBattleMoves_Case0 @ case 0
@@ -7922,7 +7922,7 @@ _081C3356:
 	thumb_func_end Task_PrintBattleMoves
 
 	thumb_func_start PrintMoveNameAndPP
-PrintMoveNameAndPP: @ 0x081C335C
+PrintMoveNameAndPP:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8065,7 +8065,7 @@ _081C3494: .4byte gText_TwoDashes
 	thumb_func_end PrintMoveNameAndPP
 
 	thumb_func_start PrintMovePowerAndAccuracy
-PrintMovePowerAndAccuracy: @ 0x081C3498
+PrintMovePowerAndAccuracy:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	lsls r0, r0, #0x10
@@ -8150,7 +8150,7 @@ _081C3540: .4byte gStringVar1
 	thumb_func_end PrintMovePowerAndAccuracy
 
 	thumb_func_start PrintContestMoves
-PrintContestMoves: @ 0x081C3544
+PrintContestMoves:
 	push {r4, lr}
 	movs r0, #0
 	bl PrintMoveNameAndPP
@@ -8184,7 +8184,7 @@ _081C358C: .4byte 0x000040C6
 	thumb_func_end PrintContestMoves
 
 	thumb_func_start Task_PrintContestMoves
-Task_PrintContestMoves: @ 0x081C3590
+Task_PrintContestMoves:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -8205,7 +8205,7 @@ Task_PrintContestMoves: @ 0x081C3590
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C35B8: .4byte 0x03005B68
+_081C35B8: .4byte sTaskWork1
 _081C35BC: .4byte .LTask_PrintContestMoves_JumpTable
 .LTask_PrintContestMoves_JumpTable: @ jump table
 	.4byte .LTask_PrintContestMoves_Case0 @ case 0
@@ -8286,7 +8286,7 @@ _081C3662:
 	thumb_func_end Task_PrintContestMoves
 
 	thumb_func_start PrintContestMoveDescription
-PrintContestMoveDescription: @ 0x081C3668
+PrintContestMoveDescription:
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -8341,7 +8341,7 @@ _081C36D0: .4byte gContestMoves
 	thumb_func_end PrintContestMoveDescription
 
 	thumb_func_start PrintMoveDetails
-PrintMoveDetails: @ 0x081C36D4
+PrintMoveDetails:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	lsls r0, r0, #0x10
@@ -8420,7 +8420,7 @@ _081C376E:
 	thumb_func_end PrintMoveDetails
 
 	thumb_func_start PrintNewMoveDetailsOrCancelText
-PrintNewMoveDetailsOrCancelText: @ 0x081C377C
+PrintNewMoveDetailsOrCancelText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8541,7 +8541,7 @@ _081C3884: .4byte sMovesPPLayout
 	thumb_func_end PrintNewMoveDetailsOrCancelText
 
 	thumb_func_start AddAndFillMoveNamesWindow
-AddAndFillMoveNamesWindow: @ 0x081C3888
+AddAndFillMoveNamesWindow:
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, _081C38C0
@@ -8571,7 +8571,7 @@ _081C38C0: .4byte gPokemonSummaryScreenData_085ED15C
 	thumb_func_end AddAndFillMoveNamesWindow
 
 	thumb_func_start PrintEggOTName
-PrintEggOTName: @ 0x081C38C4
+PrintEggOTName:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8657,7 +8657,7 @@ _081C3974: .4byte gPokemonSummaryScreenData_085ED15C
 	thumb_func_end PrintEggOTName
 
 	thumb_func_start PrintHMMovesCantBeForgotten
-PrintHMMovesCantBeForgotten: @ 0x081C3978
+PrintHMMovesCantBeForgotten:
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, _081C39AC
@@ -8687,7 +8687,7 @@ _081C39B0: .4byte gText_HMMovesCantBeForgotten2
 	thumb_func_end PrintHMMovesCantBeForgotten
 
 	thumb_func_start ResetSpriteIds
-ResetSpriteIds: @ 0x081C39B4
+ResetSpriteIds:
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r5, _081C39DC
@@ -8714,7 +8714,7 @@ _081C39E0: .4byte 0x000040D3
 	thumb_func_end ResetSpriteIds
 
 	thumb_func_start DestroySpriteInArray
-DestroySpriteInArray: @ 0x081C39E4
+DestroySpriteInArray:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -8750,7 +8750,7 @@ _081C3A24: .4byte gSprites
 	thumb_func_end DestroySpriteInArray
 
 	thumb_func_start SetSpriteInvisibility
-SetSpriteInvisibility: @ 0x081C3A28
+SetSpriteInvisibility:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -8787,7 +8787,7 @@ _081C3A6C: .4byte 0x000040D3
 	thumb_func_end SetSpriteInvisibility
 
 	thumb_func_start HidePageSpecificSprites
-HidePageSpecificSprites: @ 0x081C3A70
+HidePageSpecificSprites:
 	push {r4, lr}
 	movs r4, #3
 _081C3A74:
@@ -8817,7 +8817,7 @@ _081C3AA0: .4byte 0x000040D3
 	thumb_func_end HidePageSpecificSprites
 
 	thumb_func_start SetTypeIcons
-SetTypeIcons: @ 0x081C3AA4
+SetTypeIcons:
 	push {lr}
 	ldr r0, _081C3AC0
 	ldr r0, [r0]
@@ -8855,7 +8855,7 @@ _081C3AE6:
 	thumb_func_end SetTypeIcons
 
 	thumb_func_start CreateMoveTypeIcons
-CreateMoveTypeIcons: @ 0x081C3AEC
+CreateMoveTypeIcons:
 	push {r4, r5, lr}
 	movs r4, #3
 	ldr r5, _081C3B30
@@ -8896,7 +8896,7 @@ _081C3B38: .4byte gPokemonSummaryScreenData_085ED414
 	thumb_func_end CreateMoveTypeIcons
 
 	thumb_func_start SetMoveTypeSpritePosAndType
-SetMoveTypeSpritePosAndType: @ 0x081C3B3C
+SetMoveTypeSpritePosAndType:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -8962,7 +8962,7 @@ _081C3BC0: .4byte gPokemonSummaryScreenData_085ED42C
 	thumb_func_end SetMoveTypeSpritePosAndType
 
 	thumb_func_start SetMonTypeIcons
-SetMonTypeIcons: @ 0x081C3BC4
+SetMonTypeIcons:
 	push {r4, r5, lr}
 	ldr r0, _081C3BEC
 	ldr r0, [r0]
@@ -9026,7 +9026,7 @@ _081C3C3C:
 	thumb_func_end SetMonTypeIcons
 
 	thumb_func_start SetMoveTypeIcons
-SetMoveTypeIcons: @ 0x081C3C44
+SetMoveTypeIcons:
 	push {r4, r5, r6, lr}
 	ldr r0, _081C3C84
 	ldr r0, [r0]
@@ -9080,7 +9080,7 @@ _081C3C98:
 	thumb_func_end SetMoveTypeIcons
 
 	thumb_func_start SetContestMoveTypeIcons
-SetContestMoveTypeIcons: @ 0x081C3CA8
+SetContestMoveTypeIcons:
 	push {r4, r5, lr}
 	ldr r0, _081C3CF0
 	ldr r0, [r0]
@@ -9137,7 +9137,7 @@ _081C3D04:
 	thumb_func_end SetContestMoveTypeIcons
 
 	thumb_func_start SetNewMoveTypeIcon
-SetNewMoveTypeIcon: @ 0x081C3D14
+SetNewMoveTypeIcon:
 	push {lr}
 	ldr r0, _081C3D30
 	ldr r1, [r0]
@@ -9198,7 +9198,7 @@ _081C3D88: .4byte gContestMoves
 	thumb_func_end SetNewMoveTypeIcon
 
 	thumb_func_start SwapMovesTypeSprites
-SwapMovesTypeSprites: @ 0x081C3D8C
+SwapMovesTypeSprites:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9269,7 +9269,7 @@ _081C3E14: .4byte gSprites
 	thumb_func_end SwapMovesTypeSprites
 
 	thumb_func_start CreatePokemonSprite
-CreatePokemonSprite: @ 0x081C3E18
+CreatePokemonSprite:
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	adds r6, r1, #0
@@ -9443,7 +9443,7 @@ _081C3F78:
 	thumb_func_end CreatePokemonSprite
 
 	thumb_func_start PlayMonCry
-PlayMonCry: @ 0x081C3F80
+PlayMonCry:
 	push {r4, lr}
 	ldr r0, _081C3FA8
 	ldr r1, [r0]
@@ -9476,7 +9476,7 @@ _081C3FB6:
 	thumb_func_end PlayMonCry
 
 	thumb_func_start SummaryScreen_CreateMonSprite
-SummaryScreen_CreateMonSprite: @ 0x081C3FBC
+SummaryScreen_CreateMonSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9547,7 +9547,7 @@ _081C403E:
 	thumb_func_end SummaryScreen_CreateMonSprite
 
 	thumb_func_start SpriteCB_Pokemon
-SpriteCB_Pokemon: @ 0x081C404C
+SpriteCB_Pokemon:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _081C408C
@@ -9584,7 +9584,7 @@ _081C4090: .4byte gPaletteFade
 	thumb_func_end SpriteCB_Pokemon
 
 	thumb_func_start SummaryScreen_SetUnknownTaskId
-SummaryScreen_SetUnknownTaskId: @ 0x081C4094
+SummaryScreen_SetUnknownTaskId:
 	ldr r1, _081C409C
 	strb r0, [r1]
 	bx lr
@@ -9593,7 +9593,7 @@ _081C409C: .4byte sAnimDelayTaskId
 	thumb_func_end SummaryScreen_SetUnknownTaskId
 
 	thumb_func_start SummaryScreen_DestroyUnknownTask
-SummaryScreen_DestroyUnknownTask: @ 0x081C40A0
+SummaryScreen_DestroyUnknownTask:
 	push {r4, lr}
 	ldr r4, _081C40B8
 	ldrb r0, [r4]
@@ -9611,7 +9611,7 @@ _081C40B8: .4byte sAnimDelayTaskId
 	thumb_func_end SummaryScreen_DestroyUnknownTask
 
 	thumb_func_start SummaryScreen_DoesSpriteHaveCallback
-SummaryScreen_DoesSpriteHaveCallback: @ 0x081C40BC
+SummaryScreen_DoesSpriteHaveCallback:
 	push {lr}
 	ldr r2, _081C40E0
 	ldr r0, _081C40E4
@@ -9644,7 +9644,7 @@ _081C40F2:
 	thumb_func_end SummaryScreen_DoesSpriteHaveCallback
 
 	thumb_func_start StopPokemonAnimations
-StopPokemonAnimations: @ 0x081C40F8
+StopPokemonAnimations:
 	push {r4, r5, r6, lr}
 	ldr r6, _081C4174
 	ldr r5, _081C4178
@@ -9716,7 +9716,7 @@ _081C4188: .4byte gPlttBufferFaded
 	thumb_func_end StopPokemonAnimations
 
 	thumb_func_start CreateMonMarkingsSprite
-CreateMonMarkingsSprite: @ 0x081C418C
+CreateMonMarkingsSprite:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r1, _081C41DC
@@ -9762,7 +9762,7 @@ _081C41E4: .4byte sMonSummaryScreen
 	thumb_func_end CreateMonMarkingsSprite
 
 	thumb_func_start RemoveAndCreateMonMarkingsSprite
-RemoveAndCreateMonMarkingsSprite: @ 0x081C41E8
+RemoveAndCreateMonMarkingsSprite:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081C4208
@@ -9782,7 +9782,7 @@ _081C420C: .4byte 0x7533
 	thumb_func_end RemoveAndCreateMonMarkingsSprite
 
 	thumb_func_start CreateCaughtBallSprite
-CreateCaughtBallSprite: @ 0x081C4210
+CreateCaughtBallSprite:
 	push {r4, lr}
 	movs r1, #0x26
 	bl GetMonData
@@ -9841,7 +9841,7 @@ _081C428C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CreateCaughtBallSprite
 
 	thumb_func_start CreateSetStatusSprite
-CreateSetStatusSprite: @ 0x081C4290
+CreateSetStatusSprite:
 	push {r4, r5, lr}
 	ldr r5, _081C42E0
 	ldr r0, [r5]
@@ -9895,7 +9895,7 @@ _081C42F8:
 	thumb_func_end CreateSetStatusSprite
 
 	thumb_func_start CreateMoveSelectorSprites
-CreateMoveSelectorSprites: @ 0x081C4300
+CreateMoveSelectorSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10015,7 +10015,7 @@ _081C43E8: .4byte SpriteCB_MoveSelector
 	thumb_func_end CreateMoveSelectorSprites
 
 	thumb_func_start SpriteCB_MoveSelector
-SpriteCB_MoveSelector: @ 0x081C43EC
+SpriteCB_MoveSelector:
 	push {lr}
 	adds r3, r0, #0
 	adds r0, #0x2a
@@ -10084,7 +10084,7 @@ _081C4464: .4byte 0x000040C7
 	thumb_func_end SpriteCB_MoveSelector
 
 	thumb_func_start DestroyMoveSelectorSprites
-DestroyMoveSelectorSprites: @ 0x081C4468
+DestroyMoveSelectorSprites:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -10106,7 +10106,7 @@ _081C4470:
 	thumb_func_end DestroyMoveSelectorSprites
 
 	thumb_func_start SetMainMoveSelectorColor
-SetMainMoveSelectorColor: @ 0x081C448C
+SetMainMoveSelectorColor:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -10184,7 +10184,7 @@ _081C450A:
 	thumb_func_end SetMainMoveSelectorColor
 
 	thumb_func_start KeepMoveSelectorVisible
-KeepMoveSelectorVisible: @ 0x081C4520
+KeepMoveSelectorVisible:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

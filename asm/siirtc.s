@@ -8,7 +8,7 @@
 .syntax unified
 
 	thumb_func_start SiiRtcUnprotect
-SiiRtcUnprotect: @ 0x082906D8
+SiiRtcUnprotect:
 	push {r7, lr}
 	mov r7, sp
 	bl EnableGpioPortRead
@@ -19,11 +19,11 @@ SiiRtcUnprotect: @ 0x082906D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_082906EC: .4byte 0x03001A76
+_082906EC: .4byte sSiiRtcWork1
 	thumb_func_end SiiRtcUnprotect
 
 	thumb_func_start SiiRtcProtect
-SiiRtcProtect: @ 0x082906F0
+SiiRtcProtect:
 	push {r7, lr}
 	mov r7, sp
 	bl DisableGpioPortRead
@@ -34,7 +34,7 @@ SiiRtcProtect: @ 0x082906F0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08290704: .4byte 0x03001A76
+_08290704: .4byte sSiiRtcWork1
 	thumb_func_end SiiRtcProtect
 
 	thumb_func_start SiiRtcProbe
@@ -153,7 +153,7 @@ _082907D6:
 	thumb_func_end SiiRtcProbe
 
 	thumb_func_start SiiRtcReset
-SiiRtcReset: @ 0x082907E0
+SiiRtcReset:
 	push {r7, lr}
 	sub sp, #0x10
 	mov r7, sp
@@ -164,7 +164,7 @@ SiiRtcReset: @ 0x082907E0
 	movs r0, #0
 	b _0829085C
 	.align 2, 0
-_082907F4: .4byte 0x03001A76
+_082907F4: .4byte sSiiRtcWork1
 _082907F8:
 	ldr r0, _08290850
 	movs r1, #1
@@ -209,7 +209,7 @@ _082907F8:
 	adds r0, r1, #0
 	b _0829085C
 	.align 2, 0
-_08290850: .4byte 0x03001A76
+_08290850: .4byte sSiiRtcWork1
 _08290854: .4byte SIIRTC_GPIO_DATA
 _08290858: .4byte SIIRTC_GPIO_DIRECTION
 _0829085C:
@@ -232,7 +232,7 @@ SiiRtcGetStatus:
 	movs r0, #0
 	b _08290928
 	.align 2, 0
-_08290878: .4byte 0x03001A76
+_08290878: .4byte sSiiRtcWork1
 _0829087C:
 	ldr r0, _0829091C
 	movs r1, #1
@@ -313,7 +313,7 @@ _0829087C:
 	movs r0, #1
 	b _08290928
 	.align 2, 0
-_0829091C: .4byte 0x03001A76
+_0829091C: .4byte sSiiRtcWork1
 _08290920: .4byte SIIRTC_GPIO_DATA
 _08290924: .4byte SIIRTC_GPIO_DIRECTION
 _08290928:
@@ -336,7 +336,7 @@ SiiRtcSetStatus:
 	movs r0, #0
 	b _082909D0
 	.align 2, 0
-_08290944: .4byte 0x03001A76
+_08290944: .4byte sSiiRtcWork1
 _08290948:
 	ldr r0, _082909C4
 	movs r1, #1
@@ -398,7 +398,7 @@ _08290948:
 	movs r0, #1
 	b _082909D0
 	.align 2, 0
-_082909C4: .4byte 0x03001A76
+_082909C4: .4byte sSiiRtcWork1
 _082909C8: .4byte SIIRTC_GPIO_DATA
 _082909CC: .4byte SIIRTC_GPIO_DIRECTION
 _082909D0:
@@ -409,7 +409,7 @@ _082909D0:
 	thumb_func_end SiiRtcSetStatus
 
 	thumb_func_start SiiRtcGetDateTime
-SiiRtcGetDateTime: @ 0x082909D8
+SiiRtcGetDateTime:
 	push {r7, lr}
 	sub sp, #8
 	mov r7, sp
@@ -421,7 +421,7 @@ SiiRtcGetDateTime: @ 0x082909D8
 	movs r0, #0
 	b _08290A80
 	.align 2, 0
-_082909EC: .4byte 0x03001A76
+_082909EC: .4byte sSiiRtcWork1
 _082909F0:
 	ldr r0, _08290A24
 	movs r1, #1
@@ -450,7 +450,7 @@ _08290A1A:
 	bls _08290A30
 	b _08290A4E
 	.align 2, 0
-_08290A24: .4byte 0x03001A76
+_08290A24: .4byte sSiiRtcWork1
 _08290A28: .4byte SIIRTC_GPIO_DATA
 _08290A2C: .4byte SIIRTC_GPIO_DIRECTION
 _08290A30:
@@ -492,7 +492,7 @@ _08290A4E:
 	b _08290A80
 	.align 2, 0
 _08290A78: .4byte SIIRTC_GPIO_DATA
-_08290A7C: .4byte 0x03001A76
+_08290A7C: .4byte sSiiRtcWork1
 _08290A80:
 	add sp, #8
 	pop {r7}
@@ -501,7 +501,7 @@ _08290A80:
 	thumb_func_end SiiRtcGetDateTime
 
 	thumb_func_start SiiRtcSetDateTime
-SiiRtcSetDateTime: @ 0x08290A88
+SiiRtcSetDateTime:
 	push {r7, lr}
 	sub sp, #8
 	mov r7, sp
@@ -513,7 +513,7 @@ SiiRtcSetDateTime: @ 0x08290A88
 	movs r0, #0
 	b _08290B1C
 	.align 2, 0
-_08290A9C: .4byte 0x03001A76
+_08290A9C: .4byte sSiiRtcWork1
 _08290AA0:
 	ldr r0, _08290AD0
 	movs r1, #1
@@ -539,7 +539,7 @@ _08290AC4:
 	bls _08290ADC
 	b _08290AFC
 	.align 2, 0
-_08290AD0: .4byte 0x03001A76
+_08290AD0: .4byte sSiiRtcWork1
 _08290AD4: .4byte SIIRTC_GPIO_DATA
 _08290AD8: .4byte SIIRTC_GPIO_DIRECTION
 _08290ADC:
@@ -572,7 +572,7 @@ _08290AFC:
 	b _08290B1C
 	.align 2, 0
 _08290B14: .4byte SIIRTC_GPIO_DATA
-_08290B18: .4byte 0x03001A76
+_08290B18: .4byte sSiiRtcWork1
 _08290B1C:
 	add sp, #8
 	pop {r7}
@@ -581,7 +581,7 @@ _08290B1C:
 	thumb_func_end SiiRtcSetDateTime
 
 	thumb_func_start SiiRtcGetTime
-SiiRtcGetTime: @ 0x08290B24
+SiiRtcGetTime:
 	push {r7, lr}
 	sub sp, #8
 	mov r7, sp
@@ -593,7 +593,7 @@ SiiRtcGetTime: @ 0x08290B24
 	movs r0, #0
 	b _08290BD0
 	.align 2, 0
-_08290B38: .4byte 0x03001A76
+_08290B38: .4byte sSiiRtcWork1
 _08290B3C:
 	ldr r0, _08290B70
 	movs r1, #1
@@ -622,7 +622,7 @@ _08290B66:
 	bls _08290B7C
 	b _08290B9C
 	.align 2, 0
-_08290B70: .4byte 0x03001A76
+_08290B70: .4byte sSiiRtcWork1
 _08290B74: .4byte SIIRTC_GPIO_DATA
 _08290B78: .4byte SIIRTC_GPIO_DIRECTION
 _08290B7C:
@@ -665,7 +665,7 @@ _08290B9C:
 	b _08290BD0
 	.align 2, 0
 _08290BC8: .4byte SIIRTC_GPIO_DATA
-_08290BCC: .4byte 0x03001A76
+_08290BCC: .4byte sSiiRtcWork1
 _08290BD0:
 	add sp, #8
 	pop {r7}
@@ -674,7 +674,7 @@ _08290BD0:
 	thumb_func_end SiiRtcGetTime
 
 	thumb_func_start SiiRtcSetTime
-SiiRtcSetTime: @ 0x08290BD8
+SiiRtcSetTime:
 	push {r7, lr}
 	sub sp, #8
 	mov r7, sp
@@ -686,7 +686,7 @@ SiiRtcSetTime: @ 0x08290BD8
 	movs r0, #0
 	b _08290C6C
 	.align 2, 0
-_08290BEC: .4byte 0x03001A76
+_08290BEC: .4byte sSiiRtcWork1
 _08290BF0:
 	ldr r0, _08290C20
 	movs r1, #1
@@ -712,7 +712,7 @@ _08290C14:
 	bls _08290C2C
 	b _08290C4E
 	.align 2, 0
-_08290C20: .4byte 0x03001A76
+_08290C20: .4byte sSiiRtcWork1
 _08290C24: .4byte SIIRTC_GPIO_DATA
 _08290C28: .4byte SIIRTC_GPIO_DIRECTION
 _08290C2C:
@@ -746,7 +746,7 @@ _08290C4E:
 	b _08290C6C
 	.align 2, 0
 _08290C64: .4byte SIIRTC_GPIO_DATA
-_08290C68: .4byte 0x03001A76
+_08290C68: .4byte sSiiRtcWork1
 _08290C6C:
 	add sp, #8
 	pop {r7}
@@ -755,7 +755,7 @@ _08290C6C:
 	thumb_func_end SiiRtcSetTime
 
 	thumb_func_start SiiRtcSetAlarm
-SiiRtcSetAlarm: @ 0x08290C74
+SiiRtcSetAlarm:
 	push {r4, r7, lr}
 	sub sp, #0xc
 	mov r7, sp
@@ -767,7 +767,7 @@ SiiRtcSetAlarm: @ 0x08290C74
 	movs r0, #0
 	b _08290DA0
 	.align 2, 0
-_08290C88: .4byte 0x03001A76
+_08290C88: .4byte sSiiRtcWork1
 _08290C8C:
 	ldr r0, _08290CF4
 	movs r1, #1
@@ -821,7 +821,7 @@ _08290C8C:
 	strb r1, [r0]
 	b _08290D16
 	.align 2, 0
-_08290CF4: .4byte 0x03001A76
+_08290CF4: .4byte sSiiRtcWork1
 _08290CF8:
 	adds r0, r7, #0
 	adds r0, #8
@@ -905,7 +905,7 @@ _08290D82:
 	b _08290DA0
 	.align 2, 0
 _08290D98: .4byte SIIRTC_GPIO_DATA
-_08290D9C: .4byte 0x03001A76
+_08290D9C: .4byte sSiiRtcWork1
 _08290DA0:
 	add sp, #0xc
 	pop {r4, r7}
@@ -914,7 +914,7 @@ _08290DA0:
 	thumb_func_end SiiRtcSetAlarm
 
 	thumb_func_start WriteCommand
-WriteCommand: @ 0x08290DA8
+WriteCommand:
 	push {r4, r5, r7, lr}
 	sub sp, #4
 	mov r7, sp
@@ -1003,7 +1003,7 @@ _08290E44:
 	thumb_func_end WriteCommand
 
 	thumb_func_start WriteData
-WriteData: @ 0x08290E4C
+WriteData:
 	push {r4, r7, lr}
 	sub sp, #4
 	mov r7, sp
@@ -1090,7 +1090,7 @@ _08290EE4:
 	thumb_func_end WriteData
 
 	thumb_func_start ReadData
-ReadData: @ 0x08290EEC
+ReadData:
 	push {r7, lr}
 	sub sp, #4
 	mov r7, sp
@@ -1167,7 +1167,7 @@ _08290F70:
 	thumb_func_end ReadData
 
 	thumb_func_start EnableGpioPortRead
-EnableGpioPortRead: @ 0x08290F78
+EnableGpioPortRead:
 	push {r7, lr}
 	mov r7, sp
 	ldr r0, _08290F88
@@ -1181,7 +1181,7 @@ _08290F88: .4byte SIIRTC_GPIO_CONTROL
 	thumb_func_end EnableGpioPortRead
 
 	thumb_func_start DisableGpioPortRead
-DisableGpioPortRead: @ 0x08290F8C
+DisableGpioPortRead:
 	push {r7, lr}
 	mov r7, sp
 	ldr r0, _08290F9C

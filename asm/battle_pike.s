@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CallBattlePikeFunction
-CallBattlePikeFunction: @ 0x081A6DD4
+CallBattlePikeFunction:
 	push {lr}
 	ldr r1, _081A6DEC
 	ldr r0, _081A6DF0
@@ -17,7 +17,7 @@ CallBattlePikeFunction: @ 0x081A6DD4
 	thumb_func_end CallBattlePikeFunction
 
 	thumb_func_start nullsub_76
-nullsub_76: @ 0x081A6DE8
+nullsub_76:
 	bx r0
 	.align 2, 0
 _081A6DEC: .4byte sBattlePikeFunctions
@@ -25,7 +25,7 @@ _081A6DF0: .4byte gSpecialVar_0x8004
 	thumb_func_end nullsub_76
 
 	thumb_func_start SetRoomType
-SetRoomType: @ 0x081A6DF4
+SetRoomType:
 	push {lr}
 	bl GetNextRoomType
 	ldr r1, _081A6E04
@@ -37,7 +37,7 @@ _081A6E04: .4byte sBattlePikeWork1
 	thumb_func_end SetRoomType
 
 	thumb_func_start SetupRoomEventObjects
-SetupRoomEventObjects: @ 0x081A6E08
+SetupRoomEventObjects:
 	push {r4, r5, r6, r7, lr}
 	movs r4, #1
 	movs r6, #0
@@ -130,7 +130,7 @@ _081A6EBC: .4byte 0x4011
 	thumb_func_end SetupRoomEventObjects
 
 	thumb_func_start GetBattlePikeData
-GetBattlePikeData: @ 0x081A6EC0
+GetBattlePikeData:
 	push {lr}
 	ldr r1, _081A6EE4
 	ldr r0, [r1]
@@ -150,7 +150,7 @@ GetBattlePikeData: @ 0x081A6EC0
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A6EE4: .4byte 0x03005AF0
+_081A6EE4: .4byte gSaveBlock2Ptr
 _081A6EE8: .4byte 0x00000CA9
 _081A6EEC: .4byte gSpecialVar_0x8005
 _081A6EF0: .4byte .LGetBattlePikeData_JumpTable
@@ -257,7 +257,7 @@ _081A6FC4: .4byte 0x00000CDC
 	thumb_func_end GetBattlePikeData
 
 	thumb_func_start SetBattlePikeData
-SetBattlePikeData: @ 0x081A6FC8
+SetBattlePikeData:
 	push {r4, r5, lr}
 	ldr r1, _081A6FF0
 	ldr r0, [r1]
@@ -279,7 +279,7 @@ _081A6FE4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A6FF0: .4byte 0x03005AF0
+_081A6FF0: .4byte gSaveBlock2Ptr
 _081A6FF4: .4byte 0x00000CA9
 _081A6FF8: .4byte gSpecialVar_0x8005
 _081A6FFC: .4byte .LSetBattlePikeData_JumpTable
@@ -436,7 +436,7 @@ _081A7134: .4byte 0xFFFFFBFF
 	thumb_func_end SetBattlePikeData
 
 	thumb_func_start GetInFinalRoom
-GetInFinalRoom: @ 0x081A7138
+GetInFinalRoom:
 	push {lr}
 	ldr r0, _081A7150
 	ldr r0, [r0]
@@ -449,7 +449,7 @@ GetInFinalRoom: @ 0x081A7138
 	movs r0, #1
 	b _081A7160
 	.align 2, 0
-_081A7150: .4byte 0x03005AF0
+_081A7150: .4byte gSaveBlock2Ptr
 _081A7154: .4byte 0x00000CB2
 _081A7158: .4byte gSpecialVar_Result
 _081A715C:
@@ -464,7 +464,7 @@ _081A7168: .4byte gSpecialVar_Result
 	thumb_func_end GetInFinalRoom
 
 	thumb_func_start GetRoomType
-GetRoomType: @ 0x081A716C
+GetRoomType:
 	ldr r0, _081A7178
 	ldr r1, _081A717C
 	ldrb r1, [r1]
@@ -476,27 +476,27 @@ _081A717C: .4byte sBattlePikeWork1
 	thumb_func_end GetRoomType
 
 	thumb_func_start SetInWildMonRoom
-SetInWildMonRoom: @ 0x081A7180
+SetInWildMonRoom:
 	ldr r1, _081A7188
 	movs r0, #1
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_081A7188: .4byte 0x0300128A
+_081A7188: .4byte sBattlePikeWork3
 	thumb_func_end SetInWildMonRoom
 
 	thumb_func_start ClearInWildMonRoom
-ClearInWildMonRoom: @ 0x081A718C
+ClearInWildMonRoom:
 	ldr r1, _081A7194
 	movs r0, #0
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_081A7194: .4byte 0x0300128A
+_081A7194: .4byte sBattlePikeWork3
 	thumb_func_end ClearInWildMonRoom
 
 	thumb_func_start SavePikeChallenge
-SavePikeChallenge: @ 0x081A7198
+SavePikeChallenge:
 	push {r4, lr}
 	ldr r4, _081A71D0
 	ldr r0, [r4]
@@ -523,26 +523,26 @@ SavePikeChallenge: @ 0x081A7198
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A71D0: .4byte 0x03005AF0
+_081A71D0: .4byte gSaveBlock2Ptr
 _081A71D4: .4byte gSpecialVar_0x8005
 _081A71D8: .4byte 0x00000CA8
 _081A71DC: .4byte 0x00000CA9
 	thumb_func_end SavePikeChallenge
 
 	thumb_func_start PikeDummy1
-PikeDummy1: @ 0x081A71E0
+PikeDummy1:
 	bx lr
 	.align 2, 0
 	thumb_func_end PikeDummy1
 
 	thumb_func_start PikeDummy2
-PikeDummy2: @ 0x081A71E4
+PikeDummy2:
 	bx lr
 	.align 2, 0
 	thumb_func_end PikeDummy2
 
 	thumb_func_start GetRoomInflictedStatus
-GetRoomInflictedStatus: @ 0x081A71E8
+GetRoomInflictedStatus:
 	push {lr}
 	ldr r0, _081A7200
 	ldr r0, [r0]
@@ -556,7 +556,7 @@ GetRoomInflictedStatus: @ 0x081A71E8
 	beq _081A7218
 	b _081A7242
 	.align 2, 0
-_081A7200: .4byte 0x0300128C
+_081A7200: .4byte sBattlePikeWork4
 _081A7204:
 	cmp r0, #0x40
 	beq _081A7230
@@ -600,7 +600,7 @@ _081A7248: .4byte gSpecialVar_Result
 	thumb_func_end GetRoomInflictedStatus
 
 	thumb_func_start GetRoomInflictedStatusMon
-GetRoomInflictedStatusMon: @ 0x081A724C
+GetRoomInflictedStatusMon:
 	ldr r0, _081A7258
 	ldr r1, _081A725C
 	ldrb r1, [r1]
@@ -612,7 +612,7 @@ _081A725C: .4byte sBattlePikeWork2
 	thumb_func_end GetRoomInflictedStatusMon
 
 	thumb_func_start HealOneOrTwoMons
-HealOneOrTwoMons: @ 0x081A7260
+HealOneOrTwoMons:
 	push {r4, lr}
 	bl Random
 	adds r4, r0, #0
@@ -633,7 +633,7 @@ _081A7284: .4byte gSpecialVar_Result
 	thumb_func_end HealOneOrTwoMons
 
 	thumb_func_start BufferNPCMessage
-BufferNPCMessage: @ 0x081A7288
+BufferNPCMessage:
 	push {lr}
 	ldr r0, _081A72A8
 	ldr r0, [r0]
@@ -650,7 +650,7 @@ BufferNPCMessage: @ 0x081A7288
 	ldrb r1, [r0, #2]
 	b _081A72E0
 	.align 2, 0
-_081A72A8: .4byte 0x03005AF0
+_081A72A8: .4byte gSaveBlock2Ptr
 _081A72AC: .4byte 0x00000CB2
 _081A72B0: .4byte sNPCTable
 _081A72B4: .4byte sBattlePikeWork5
@@ -690,7 +690,7 @@ _081A72FC: .4byte sNPCSpeeches
 	thumb_func_end BufferNPCMessage
 
 	thumb_func_start StatusInflictionScreenFade
-StatusInflictionScreenFade: @ 0x081A7300
+StatusInflictionScreenFade:
 	push {lr}
 	ldr r0, _081A7310
 	movs r1, #2
@@ -702,7 +702,7 @@ _081A7310: .4byte Task_DoStatusInflictionScreenFade
 	thumb_func_end StatusInflictionScreenFade
 
 	thumb_func_start HealMon
-HealMon: @ 0x081A7314
+HealMon:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -775,7 +775,7 @@ _081A735A:
 	thumb_func_end HealMon
 
 	thumb_func_start DoesAbilityPreventStatus
-DoesAbilityPreventStatus: @ 0x081A73A8
+DoesAbilityPreventStatus:
 	push {r4, lr}
 	adds r4, r1, #0
 	bl GetMonAbility
@@ -828,7 +828,7 @@ _081A73F4:
 	thumb_func_end DoesAbilityPreventStatus
 
 	thumb_func_start DoesTypePreventStatus
-DoesTypePreventStatus: @ 0x081A73FC
+DoesTypePreventStatus:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -922,7 +922,7 @@ _081A74A4: .4byte gSpeciesInfo
 	thumb_func_end DoesTypePreventStatus
 
 	thumb_func_start TryInflictRandomStatus
-TryInflictRandomStatus: @ 0x081A74A8
+TryInflictRandomStatus:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1005,9 +1005,9 @@ _081A752E:
 	movs r0, #0x80
 	b _081A757C
 	.align 2, 0
-_081A7550: .4byte 0x03005AF0
+_081A7550: .4byte gSaveBlock2Ptr
 _081A7554: .4byte 0x00000CB2
-_081A7558: .4byte 0x0300128C
+_081A7558: .4byte sBattlePikeWork4
 _081A755C:
 	cmp r0, #0x3b
 	bhi _081A7564
@@ -1104,7 +1104,7 @@ _081A75F4:
 	beq _081A7624
 	b _081A7650
 	.align 2, 0
-_081A7610: .4byte 0x0300128C
+_081A7610: .4byte sBattlePikeWork4
 _081A7614: .4byte gPlayerParty
 _081A7618:
 	ldr r1, _081A7620
@@ -1212,11 +1212,11 @@ _081A76D6:
 	.align 2, 0
 _081A76E8: .4byte sBattlePikeWork2
 _081A76EC: .4byte gPlayerParty
-_081A76F0: .4byte 0x0300128C
+_081A76F0: .4byte sBattlePikeWork4
 	thumb_func_end TryInflictRandomStatus
 
 	thumb_func_start AtLeastOneHealthyMon
-AtLeastOneHealthyMon: @ 0x081A76F4
+AtLeastOneHealthyMon:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _081A7714
 	ldr r0, [r0]
@@ -1235,7 +1235,7 @@ _081A770E:
 	movs r5, #0
 	b _081A7722
 	.align 2, 0
-_081A7714: .4byte 0x03005AF0
+_081A7714: .4byte gSaveBlock2Ptr
 _081A7718: .4byte 0x00000CB2
 _081A771C:
 	adds r0, r5, #1
@@ -1283,7 +1283,7 @@ _081A7766:
 	thumb_func_end AtLeastOneHealthyMon
 
 	thumb_func_start GetNextRoomType
-GetNextRoomType: @ 0x081A776C
+GetNextRoomType:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r1, _081A778C
@@ -1301,7 +1301,7 @@ GetNextRoomType: @ 0x081A776C
 	lsrs r0, r0, #0x1c
 	b _081A78C8
 	.align 2, 0
-_081A778C: .4byte 0x03005AF0
+_081A778C: .4byte gSaveBlock2Ptr
 _081A7790:
 	ldr r0, _081A77B0
 	lsls r1, r2, #0x1d
@@ -1470,11 +1470,11 @@ _081A78C8:
 	bx r1
 	.align 2, 0
 _081A78D0: .4byte sRoomTypeHints
-_081A78D4: .4byte 0x03005AF0
+_081A78D4: .4byte gSaveBlock2Ptr
 	thumb_func_end GetNextRoomType
 
 	thumb_func_start GetNPCRoomGraphicsId
-GetNPCRoomGraphicsId: @ 0x081A78D8
+GetNPCRoomGraphicsId:
 	push {r4, lr}
 	ldr r4, _081A78FC
 	bl Random
@@ -1497,16 +1497,16 @@ _081A7900: .4byte sNPCTable
 	thumb_func_end GetNPCRoomGraphicsId
 
 	thumb_func_start GetInWildMonRoom
-GetInWildMonRoom: @ 0x081A7904
+GetInWildMonRoom:
 	ldr r0, _081A790C
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_081A790C: .4byte 0x0300128A
+_081A790C: .4byte sBattlePikeWork3
 	thumb_func_end GetInWildMonRoom
 
 	thumb_func_start TryGenerateBattlePikeWildMon
-TryGenerateBattlePikeWildMon: @ 0x081A7910
+TryGenerateBattlePikeWildMon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1567,7 +1567,7 @@ _081A7988:
 	movs r7, #0x3c
 	b _081A79B2
 	.align 2, 0
-_081A798C: .4byte 0x03005AF0
+_081A798C: .4byte gSaveBlock2Ptr
 _081A7990: .4byte 0x00000CA9
 _081A7994: .4byte sWildMons
 _081A7998: .4byte gEnemyParty
@@ -1685,7 +1685,7 @@ _081A7A7C: .4byte gExperienceTables
 	thumb_func_end TryGenerateBattlePikeWildMon
 
 	thumb_func_start GetBattlePikeWildMonHeaderId
-GetBattlePikeWildMonHeaderId: @ 0x081A7A80
+GetBattlePikeWildMonHeaderId:
 	push {lr}
 	ldr r0, _081A7AA8
 	ldr r1, [r0]
@@ -1706,7 +1706,7 @@ GetBattlePikeWildMonHeaderId: @ 0x081A7A80
 	movs r1, #0
 	b _081A7ACC
 	.align 2, 0
-_081A7AA8: .4byte 0x03005AF0
+_081A7AA8: .4byte gSaveBlock2Ptr
 _081A7AAC: .4byte 0x00000CA9
 _081A7AB0: .4byte 0x00000E04
 _081A7AB4:
@@ -1731,7 +1731,7 @@ _081A7ACC:
 	thumb_func_end GetBattlePikeWildMonHeaderId
 
 	thumb_func_start DoStatusInflictionScreenFade
-DoStatusInflictionScreenFade: @ 0x081A7AD4
+DoStatusInflictionScreenFade:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1757,11 +1757,11 @@ _081A7AE6:
 	bx r0
 	.align 2, 0
 _081A7B04: .4byte sStatusInflictionScreenFlashFuncs
-_081A7B08: .4byte 0x03005B60
+_081A7B08: .4byte gTasks
 	thumb_func_end DoStatusInflictionScreenFade
 
 	thumb_func_start StatusInflictionFadeOut
-StatusInflictionFadeOut: @ 0x081A7B0C
+StatusInflictionFadeOut:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x14]
@@ -1813,7 +1813,7 @@ _081A7B64: .4byte 0x00002D6B
 	thumb_func_end StatusInflictionFadeOut
 
 	thumb_func_start StatusInflictionFadeIn
-StatusInflictionFadeIn: @ 0x081A7B68
+StatusInflictionFadeIn:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x14]
@@ -1877,7 +1877,7 @@ _081A7BD6:
 	thumb_func_end StatusInflictionFadeIn
 
 	thumb_func_start StartStatusInflictionScreenFade
-StartStatusInflictionScreenFade: @ 0x081A7BE0
+StartStatusInflictionScreenFade:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1925,11 +1925,11 @@ StartStatusInflictionScreenFade: @ 0x081A7BE0
 	bx r0
 	.align 2, 0
 _081A7C3C: .4byte DoStatusInflictionScreenFade
-_081A7C40: .4byte 0x03005B60
+_081A7C40: .4byte gTasks
 	thumb_func_end StartStatusInflictionScreenFade
 
 	thumb_func_start IsStatusInflictionScreenFadeTaskFinished
-IsStatusInflictionScreenFadeTaskFinished: @ 0x081A7C44
+IsStatusInflictionScreenFadeTaskFinished:
 	push {lr}
 	ldr r0, _081A7C58
 	bl FindTaskIdByFunc
@@ -1950,7 +1950,7 @@ _081A7C5E:
 	thumb_func_end IsStatusInflictionScreenFadeTaskFinished
 
 	thumb_func_start Task_DoStatusInflictionScreenFade
-Task_DoStatusInflictionScreenFade: @ 0x081A7C64
+Task_DoStatusInflictionScreenFade:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1977,7 +1977,7 @@ Task_DoStatusInflictionScreenFade: @ 0x081A7C64
 	bl StartStatusInflictionScreenFade
 	b _081A7CB0
 	.align 2, 0
-_081A7C98: .4byte 0x03005B60
+_081A7C98: .4byte gTasks
 _081A7C9C:
 	bl IsStatusInflictionScreenFadeTaskFinished
 	lsls r0, r0, #0x18
@@ -1994,7 +1994,7 @@ _081A7CB0:
 	thumb_func_end Task_DoStatusInflictionScreenFade
 
 	thumb_func_start TryHealMons
-TryHealMons: @ 0x081A7CB8
+TryHealMons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2167,7 +2167,7 @@ _081A7E0C: .4byte gPlayerParty
 	thumb_func_end TryHealMons
 
 	thumb_func_start GetInBattlePike
-GetInBattlePike: @ 0x081A7E10
+GetInBattlePike:
 	push {r4, lr}
 	ldr r4, _081A7E24
 	bl InBattlePike
@@ -2182,7 +2182,7 @@ _081A7E24: .4byte gSpecialVar_Result
 	thumb_func_end GetInBattlePike
 
 	thumb_func_start InBattlePike
-InBattlePike: @ 0x081A7E28
+InBattlePike:
 	push {lr}
 	movs r2, #0
 	ldr r0, _081A7E54
@@ -2212,7 +2212,7 @@ _081A7E58: .4byte 0xFFFFFEA1
 	thumb_func_end InBattlePike
 
 	thumb_func_start SetHintedRoom
-SetHintedRoom: @ 0x081A7E5C
+SetHintedRoom:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2254,7 +2254,7 @@ SetHintedRoom: @ 0x081A7E5C
 	b _081A7FC8
 	.align 2, 0
 _081A7EB0: .4byte gSpecialVar_Result
-_081A7EB4: .4byte 0x03005AF0
+_081A7EB4: .4byte gSaveBlock2Ptr
 _081A7EB8:
 	bl Random
 	ldr r7, _081A7F2C
@@ -2314,7 +2314,7 @@ _081A7F04:
 	strb r2, [r1]
 	b _081A7F34
 	.align 2, 0
-_081A7F2C: .4byte 0x03005AF0
+_081A7F2C: .4byte gSaveBlock2Ptr
 _081A7F30:
 	adds r0, r5, r2
 	strb r2, [r0]
@@ -2400,11 +2400,11 @@ _081A7FCC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A7FD8: .4byte 0x03005AF0
+_081A7FD8: .4byte gSaveBlock2Ptr
 	thumb_func_end SetHintedRoom
 
 	thumb_func_start GetHintedRoomIndex
-GetHintedRoomIndex: @ 0x081A7FDC
+GetHintedRoomIndex:
 	ldr r1, _081A7FF4
 	ldr r0, _081A7FF8
 	ldr r0, [r0]
@@ -2418,11 +2418,11 @@ GetHintedRoomIndex: @ 0x081A7FDC
 	bx lr
 	.align 2, 0
 _081A7FF4: .4byte gSpecialVar_Result
-_081A7FF8: .4byte 0x03005AF0
+_081A7FF8: .4byte gSaveBlock2Ptr
 	thumb_func_end GetHintedRoomIndex
 
 	thumb_func_start GetRoomTypeHint
-GetRoomTypeHint: @ 0x081A7FFC
+GetRoomTypeHint:
 	ldr r2, _081A8018
 	ldr r1, _081A801C
 	ldr r0, _081A8020
@@ -2440,11 +2440,11 @@ GetRoomTypeHint: @ 0x081A7FFC
 	.align 2, 0
 _081A8018: .4byte gSpecialVar_Result
 _081A801C: .4byte sRoomTypeHints
-_081A8020: .4byte 0x03005AF0
+_081A8020: .4byte gSaveBlock2Ptr
 	thumb_func_end GetRoomTypeHint
 
 	thumb_func_start PrepareOneTrainer
-PrepareOneTrainer: @ 0x081A8024
+PrepareOneTrainer:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	movs r7, #6
@@ -2487,7 +2487,7 @@ _081A8052:
 	adds r1, r1, r0
 	b _081A8094
 	.align 2, 0
-_081A8078: .4byte 0x03005AF0
+_081A8078: .4byte gSaveBlock2Ptr
 _081A807C: .4byte 0x00000CA9
 _081A8080: .4byte 0x00000E04
 _081A8084: .4byte 0x00000CB2
@@ -2540,12 +2540,12 @@ _081A80DC: .4byte 0x00000CB2
 _081A80E0: .4byte gTrainerBattleOpponent_A
 _081A80E4: .4byte gFacilityTrainers
 _081A80E8: .4byte gBattleFrontierTrainers
-_081A80EC: .4byte 0x03005AF0
+_081A80EC: .4byte gSaveBlock2Ptr
 _081A80F0: .4byte 0x00000CB4
 	thumb_func_end PrepareOneTrainer
 
 	thumb_func_start PrepareTwoTrainers
-PrepareTwoTrainers: @ 0x081A80F4
+PrepareTwoTrainers:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _081A8144
 	ldr r1, [r4]
@@ -2586,7 +2586,7 @@ _081A8120:
 	adds r1, r1, r0
 	b _081A8168
 	.align 2, 0
-_081A8144: .4byte 0x03005AF0
+_081A8144: .4byte gSaveBlock2Ptr
 _081A8148: .4byte 0x00000CA9
 _081A814C: .4byte 0x00000E04
 _081A8150: .4byte gFacilityTrainers
@@ -2697,13 +2697,13 @@ _081A821A:
 	.align 2, 0
 _081A8220: .4byte 0x00000CB2
 _081A8224: .4byte gTrainerBattleOpponent_A
-_081A8228: .4byte 0x03005AF0
+_081A8228: .4byte gSaveBlock2Ptr
 _081A822C: .4byte 0x00000CB4
 _081A8230: .4byte gTrainerBattleOpponent_B
 	thumb_func_end PrepareTwoTrainers
 
 	thumb_func_start ClearPikeTrainerIds
-ClearPikeTrainerIds: @ 0x081A8234
+ClearPikeTrainerIds:
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r5, _081A8260
@@ -2727,13 +2727,13 @@ _081A8240:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A8260: .4byte 0x03005AF0
+_081A8260: .4byte gSaveBlock2Ptr
 _081A8264: .4byte 0x00000CB4
 _081A8268: .4byte 0x0000FFFF
 	thumb_func_end ClearPikeTrainerIds
 
 	thumb_func_start BufferRecordMixingTrainerMessage
-BufferRecordMixingTrainerMessage: @ 0x081A826C
+BufferRecordMixingTrainerMessage:
 	push {lr}
 	ldr r0, _081A8294
 	ldrh r0, [r0]
@@ -2782,7 +2782,7 @@ _081A82D0: .4byte gFacilityTrainers
 	thumb_func_end BufferRecordMixingTrainerMessage
 
 	thumb_func_start AtLeastTwoAliveMons
-AtLeastTwoAliveMons: @ 0x081A82D4
+AtLeastTwoAliveMons:
 	push {r4, r5, r6, lr}
 	ldr r5, _081A8304
 	movs r6, #0
@@ -2818,7 +2818,7 @@ _081A830A:
 	thumb_func_end AtLeastTwoAliveMons
 
 	thumb_func_start GetPikeQueenFightType
-GetPikeQueenFightType: @ 0x081A8310
+GetPikeQueenFightType:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	movs r6, #0
@@ -2859,7 +2859,7 @@ GetPikeQueenFightType: @ 0x081A8310
 	lsrs r6, r0, #0x18
 	b _081A83B4
 	.align 2, 0
-_081A8360: .4byte 0x03005AF0
+_081A8360: .4byte gSaveBlock2Ptr
 _081A8364: .4byte 0x00000CA9
 _081A8368: .4byte 0x00000E04
 _081A836C: .4byte gBattlePikeFrontierBrainStreakAppearances
@@ -2906,7 +2906,7 @@ _081A83B4:
 	thumb_func_end GetPikeQueenFightType
 
 	thumb_func_start GetCurrentRoomPikeQueenFightType
-GetCurrentRoomPikeQueenFightType: @ 0x081A83BC
+GetCurrentRoomPikeQueenFightType:
 	push {r4, lr}
 	ldr r4, _081A83D4
 	movs r0, #0
@@ -2922,7 +2922,7 @@ _081A83D4: .4byte gSpecialVar_Result
 	thumb_func_end GetCurrentRoomPikeQueenFightType
 
 	thumb_func_start HealSomeMonsBeforePikeQueen
-HealSomeMonsBeforePikeQueen: @ 0x081A83D8
+HealSomeMonsBeforePikeQueen:
 	push {r4, lr}
 	ldr r3, _081A840C
 	ldr r2, _081A8410
@@ -2950,12 +2950,12 @@ HealSomeMonsBeforePikeQueen: @ 0x081A83D8
 	.align 2, 0
 _081A840C: .4byte sNumMonsToHealBeforePikeQueen
 _081A8410: .4byte gSpecialVar_0x8007
-_081A8414: .4byte 0x03005AF0
+_081A8414: .4byte gSaveBlock2Ptr
 _081A8418: .4byte gSpecialVar_Result
 	thumb_func_end HealSomeMonsBeforePikeQueen
 
 	thumb_func_start SetHealingRoomsDisabled
-SetHealingRoomsDisabled: @ 0x081A841C
+SetHealingRoomsDisabled:
 	ldr r0, _081A8438
 	ldr r2, [r0]
 	ldr r0, _081A843C
@@ -2971,12 +2971,12 @@ SetHealingRoomsDisabled: @ 0x081A841C
 	strb r0, [r2]
 	bx lr
 	.align 2, 0
-_081A8438: .4byte 0x03005AF0
+_081A8438: .4byte gSaveBlock2Ptr
 _081A843C: .4byte gSpecialVar_0x8005
 	thumb_func_end SetHealingRoomsDisabled
 
 	thumb_func_start CanAnyPartyMonsBeHealed
-CanAnyPartyMonsBeHealed: @ 0x081A8440
+CanAnyPartyMonsBeHealed:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3083,7 +3083,7 @@ _081A8506:
 	thumb_func_end CanAnyPartyMonsBeHealed
 
 	thumb_func_start BackupMonHeldItems
-BackupMonHeldItems: @ 0x081A8514
+BackupMonHeldItems:
 	push {r4, r5, r6, r7, lr}
 	movs r5, #0
 	ldr r7, _081A8558
@@ -3118,14 +3118,14 @@ _081A851C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A8558: .4byte 0x03005AEC
-_081A855C: .4byte 0x03005AF0
+_081A8558: .4byte gSaveBlock1Ptr
+_081A855C: .4byte gSaveBlock2Ptr
 _081A8560: .4byte 0x00000CAA
 _081A8564: .4byte 0x00000E12
 	thumb_func_end BackupMonHeldItems
 
 	thumb_func_start RestoreMonHeldItems
-RestoreMonHeldItems: @ 0x081A8568
+RestoreMonHeldItems:
 	push {r4, lr}
 	movs r4, #0
 _081A856C:
@@ -3154,14 +3154,14 @@ _081A856C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A85A0: .4byte 0x03005AF0
+_081A85A0: .4byte gSaveBlock2Ptr
 _081A85A4: .4byte 0x00000CAA
 _081A85A8: .4byte gBattleScripting + 20
 _081A85AC: .4byte 0x00000E12
 	thumb_func_end RestoreMonHeldItems
 
 	thumb_func_start InitPikeChallenge
-InitPikeChallenge: @ 0x081A85B0
+InitPikeChallenge:
 	push {r4, r5, r6, lr}
 	ldr r3, _081A860C
 	ldr r1, [r3]
@@ -3210,7 +3210,7 @@ _081A85FC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A860C: .4byte 0x03005AF0
+_081A860C: .4byte gSaveBlock2Ptr
 _081A8610: .4byte 0x00000CA9
 _081A8614: .4byte 0x00000CA8
 _081A8618: .4byte 0x00000CB2
@@ -3222,7 +3222,7 @@ _081A862C: .4byte gBattleOutcome
 	thumb_func_end InitPikeChallenge
 
 	thumb_func_start CanEncounterWildMon
-CanEncounterWildMon: @ 0x081A8630
+CanEncounterWildMon:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3271,7 +3271,7 @@ _081A8686:
 	thumb_func_end CanEncounterWildMon
 
 	thumb_func_start SpeciesToPikeMonId
-SpeciesToPikeMonId: @ 0x081A868C
+SpeciesToPikeMonId:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10

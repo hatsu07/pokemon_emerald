@@ -4,20 +4,20 @@
 .syntax unified
 
 	thumb_func_start umul3232H32
-umul3232H32: @ 0x0828D5D4
+umul3232H32:
 	add r2, pc, #0x0
 	bx r2
 	thumb_func_end umul3232H32
 
 	arm_func_start __umul3232H32
-__umul3232H32: @ 0x0828D5D8
+__umul3232H32:
 	umull r2, r3, r0, r1
 	add r0, r3, #0
 	bx lr
 	arm_func_end __umul3232H32
 
 	thumb_func_start SoundMain
-SoundMain: @ 0x0828D5E4
+SoundMain:
 	ldr r0, _0828D650
 	ldr r0, [r0]
 	ldr r2, _0828D654
@@ -75,16 +75,16 @@ _0828D646:
 	ldr r3, _0828D658
 	bx r3
 	.align 2, 0
-_0828D650: .4byte 0x03007FF0
+_0828D650: .4byte gSoundInfoPtr
 _0828D654: .4byte 0x68736D53
-_0828D658: .4byte 0x03001B51
+_0828D658: .4byte sM4aWork3
 _0828D65C: .4byte REG_VCOUNT
 _0828D660: .4byte 0x350
 _0828D664: .4byte 0x630
 	thumb_func_end SoundMain
 
 	thumb_func_start SoundMainRAM
-SoundMainRAM: @ 0x0828D668
+SoundMainRAM:
 	ldrb r3, [r0, #5]
 	cmp r3, #0
 	beq _0828D6C8
@@ -94,7 +94,7 @@ SoundMainRAM: @ 0x0828D668
 	thumb_func_end SoundMainRAM
 
 	arm_func_start SoundMainRAM_Reverb
-SoundMainRAM_Reverb: @ 0x0828D674
+SoundMainRAM_Reverb:
 	cmp r4, #2
 	addeq r7, r0, #0x350
 	addne r7, r5, r8
@@ -294,7 +294,7 @@ _0828D7FA:
 	arm_func_end SoundMainRAM_Reverb
 
 	arm_func_start SoundMainRAM_MixChannel
-SoundMainRAM_MixChannel: @ 0x0828D804
+SoundMainRAM_MixChannel:
 	str r8, [sp]
 	ldr sb, [r4, #0x1c]
 	ldrb sl, [r4, #0xa]
@@ -463,14 +463,14 @@ _0828DA0A:
 	arm_func_end SoundMainRAM_MixChannel
 
 	non_word_aligned_thumb_func_start SoundMain_CallFuncInR3
-SoundMain_CallFuncInR3: @ 0x0828DA1E
+SoundMain_CallFuncInR3:
 	bx r3
 	.align 2, 0
 _0828DA20: .4byte 0x68736D53
 	thumb_func_end SoundMain_CallFuncInR3
 
 	arm_func_start SoundMainRAM_MixDeltaCompressedChannel
-SoundMainRAM_MixDeltaCompressedChannel: @ 0x0828DA24
+SoundMainRAM_MixDeltaCompressedChannel:
 	ldr r6, [r4, #0x24]
 	ldrb r0, [r4]
 	tst r0, #0x20
@@ -670,7 +670,7 @@ _0828DCB4:
 	arm_func_end SoundMainRAM_MixDeltaCompressedChannel
 
 	arm_func_start F_bdpcm_decoder
-F_bdpcm_decoder: @ 0x0828DCE0
+F_bdpcm_decoder:
 	push {r0, r2, r5, r6, r7, lr}
 	lsr r0, r3, #6
 	ldr r1, [r4, #0x3c]
@@ -708,12 +708,12 @@ _0828DD54:
 	ldrsb r1, [r5, r0]
 	pop {r0, r2, r5, r6, r7, pc}
 	.align 2, 0
-_0828DD64: .4byte 0x030012F8
+_0828DD64: .4byte sM4aWork1
 _0828DD68: .4byte gDeltaEncodingTable
 	arm_func_end F_bdpcm_decoder
 
 	thumb_func_start SoundMainBTM
-SoundMainBTM: @ 0x0828DD6C
+SoundMainBTM:
 	mov ip, r4
 	movs r1, #0
 	movs r2, #0
@@ -729,7 +729,7 @@ SoundMainBTM: @ 0x0828DD6C
 	thumb_func_end SoundMainBTM
 
 	thumb_func_start RealClearChain
-RealClearChain: @ 0x0828DD84
+RealClearChain:
 	ldr r3, [r0, #0x2c]
 	cmp r3, #0
 	beq _0828DDA2
@@ -781,7 +781,7 @@ _0828DDC8:
 	thumb_func_end RealClearChain
 
 	thumb_func_start MPlayJumpTableCopy
-MPlayJumpTableCopy: @ 0x0828DDD4
+MPlayJumpTableCopy:
 	mov ip, lr
 	movs r1, #0x24
 	ldr r2, _0828DE04
@@ -797,7 +797,7 @@ _0828DDDA:
 	thumb_func_end MPlayJumpTableCopy
 
 	thumb_func_start ldrb_r3_r2
-ldrb_r3_r2: @ 0x0828DDEC
+ldrb_r3_r2:
 	ldrb r3, [r2]
 _0828DDEE:
 	push {r0}
@@ -818,12 +818,12 @@ _0828DE04: .4byte gMPlayJumpTableTemplate
 	thumb_func_end ldrb_r3_r2
 
 	thumb_func_start ld_r3_tp_adr_i
-ld_r3_tp_adr_i: @ 0x0828DE08
+ld_r3_tp_adr_i:
 	ldr r2, [r1, #0x40]
 	thumb_func_end ld_r3_tp_adr_i
 
 	non_word_aligned_thumb_func_start AdvanceTrackCommandAndValidateAddress
-AdvanceTrackCommandAndValidateAddress: @ 0x0828DE0A
+AdvanceTrackCommandAndValidateAddress:
 	adds r3, r2, #1
 	str r3, [r1, #0x40]
 	ldrb r3, [r2]
@@ -850,7 +850,7 @@ _0828DE16:
 	thumb_func_end AdvanceTrackCommandAndValidateAddress
 
 	thumb_func_start ply_patt
-ply_patt: @ 0x0828DE34
+ply_patt:
 	ldrb r2, [r1, #2]
 	cmp r2, #3
 	bhs _0828DE4C
@@ -869,7 +869,7 @@ _0828DE4C:
 	thumb_func_end ply_patt
 
 	thumb_func_start ply_pend
-ply_pend: @ 0x0828DE50
+ply_pend:
 	ldrb r2, [r1, #2]
 	cmp r2, #0
 	beq _0828DE62
@@ -884,7 +884,7 @@ _0828DE62:
 	thumb_func_end ply_pend
 
 	thumb_func_start ply_rept
-ply_rept: @ 0x0828DE64
+ply_rept:
 	push {lr}
 	ldr r2, [r1, #0x40]
 	ldrb r3, [r2]
@@ -913,7 +913,7 @@ _0828DE86:
 	thumb_func_end ply_rept
 
 	thumb_func_start ply_prio
-ply_prio: @ 0x0828DE94
+ply_prio:
 	mov ip, lr
 	bl ld_r3_tp_adr_i
 	strb r3, [r1, #0x1d]
@@ -922,7 +922,7 @@ ply_prio: @ 0x0828DE94
 	thumb_func_end ply_prio
 
 	thumb_func_start ply_tempo
-ply_tempo: @ 0x0828DEA0
+ply_tempo:
 	mov ip, lr
 	bl ld_r3_tp_adr_i
 	lsls r3, r3, #1
@@ -935,7 +935,7 @@ ply_tempo: @ 0x0828DEA0
 	thumb_func_end ply_tempo
 
 	thumb_func_start ply_keysh
-ply_keysh: @ 0x0828DEB4
+ply_keysh:
 	mov ip, lr
 	bl ld_r3_tp_adr_i
 	strb r3, [r1, #0xa]
@@ -948,7 +948,7 @@ ply_keysh: @ 0x0828DEB4
 	thumb_func_end ply_keysh
 
 	thumb_func_start ply_voice
-ply_voice: @ 0x0828DEC8
+ply_voice:
 	mov ip, lr
 	ldr r2, [r1, #0x40]
 	ldrb r3, [r2]
@@ -973,7 +973,7 @@ ply_voice: @ 0x0828DEC8
 	thumb_func_end ply_voice
 
 	thumb_func_start ply_vol
-ply_vol: @ 0x0828DEF8
+ply_vol:
 	mov ip, lr
 	bl ld_r3_tp_adr_i
 	strb r3, [r1, #0x12]
@@ -986,7 +986,7 @@ ply_vol: @ 0x0828DEF8
 	thumb_func_end ply_vol
 
 	thumb_func_start ply_pan
-ply_pan: @ 0x0828DF0C
+ply_pan:
 	mov ip, lr
 	bl ld_r3_tp_adr_i
 	subs r3, #0x40
@@ -999,7 +999,7 @@ ply_pan: @ 0x0828DF0C
 	thumb_func_end ply_pan
 
 	thumb_func_start ply_bend
-ply_bend: @ 0x0828DF20
+ply_bend:
 	mov ip, lr
 	bl ld_r3_tp_adr_i
 	subs r3, #0x40
@@ -1012,7 +1012,7 @@ ply_bend: @ 0x0828DF20
 	thumb_func_end ply_bend
 
 	thumb_func_start ply_bendr
-ply_bendr: @ 0x0828DF34
+ply_bendr:
 	mov ip, lr
 	bl ld_r3_tp_adr_i
 	strb r3, [r1, #0xf]
@@ -1025,7 +1025,7 @@ ply_bendr: @ 0x0828DF34
 	thumb_func_end ply_bendr
 
 	thumb_func_start ply_lfodl
-ply_lfodl: @ 0x0828DF48
+ply_lfodl:
 	mov ip, lr
 	bl ld_r3_tp_adr_i
 	strb r3, [r1, #0x1b]
@@ -1034,7 +1034,7 @@ ply_lfodl: @ 0x0828DF48
 	thumb_func_end ply_lfodl
 
 	thumb_func_start ply_modt
-ply_modt: @ 0x0828DF54
+ply_modt:
 	mov ip, lr
 	bl ld_r3_tp_adr_i
 	ldrb r0, [r1, #0x18]
@@ -1050,7 +1050,7 @@ _0828DF6A:
 	thumb_func_end ply_modt
 
 	thumb_func_start ply_tune
-ply_tune: @ 0x0828DF6C
+ply_tune:
 	mov ip, lr
 	bl ld_r3_tp_adr_i
 	subs r3, #0x40
@@ -1063,7 +1063,7 @@ ply_tune: @ 0x0828DF6C
 	thumb_func_end ply_tune
 
 	thumb_func_start ply_port
-ply_port: @ 0x0828DF80
+ply_port:
 	mov ip, lr
 	ldr r2, [r1, #0x40]
 	ldrb r3, [r2]
@@ -1078,7 +1078,7 @@ _0828DF94: .4byte REG_NR10
 	thumb_func_end ply_port
 
 	thumb_func_start m4aSoundVSync
-m4aSoundVSync: @ 0x0828DF98
+m4aSoundVSync:
 	ldr r0, _0828E244
 	ldr r0, [r0]
 	ldr r2, _0828E248
@@ -1116,12 +1116,12 @@ _0828DFC8:
 _0828DFD8:
 	bx lr
 	.align 2, 0
-_0828DFDC: .4byte 0x040000BC
+_0828DFDC: .4byte REG_DMA1SAD
 _0828DFE0: .4byte 0x84400004
 	thumb_func_end m4aSoundVSync
 
 	thumb_func_start MPlayMain
-MPlayMain: @ 0x0828DFE4
+MPlayMain:
 	ldr r2, _0828E248
 	ldr r3, [r0, #0x34]
 	cmp r2, r3
@@ -1452,16 +1452,16 @@ _0828E22C:
 	thumb_func_end MPlayMain
 
 	thumb_func_start MPlayMain_CallFuncInR3
-MPlayMain_CallFuncInR3: @ 0x0828E23C
+MPlayMain_CallFuncInR3:
 	bx r3
 	.align 2, 0
 _0828E240: .4byte gClockTable
-_0828E244: .4byte 0x03007FF0
+_0828E244: .4byte gSoundInfoPtr
 _0828E248: .4byte 0x68736D53
 	thumb_func_end MPlayMain_CallFuncInR3
 
 	thumb_func_start TrackStop
-TrackStop: @ 0x0828E24C
+TrackStop:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	ldrb r1, [r5]
@@ -1498,11 +1498,11 @@ _0828E284:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828E28C: .4byte 0x03007FF0
+_0828E28C: .4byte gSoundInfoPtr
 	thumb_func_end TrackStop
 
 	thumb_func_start ChnVolSetAsm
-ChnVolSetAsm: @ 0x0828E290
+ChnVolSetAsm:
 	ldrb r1, [r4, #0x12]
 	movs r0, #0x14
 	ldrsb r2, [r4, r0]
@@ -1532,7 +1532,7 @@ _0828E2BC:
 	thumb_func_end ChnVolSetAsm
 
 	thumb_func_start ply_note
-ply_note: @ 0x0828E2C0
+ply_note:
 	push {r4, r5, r6, r7, lr}
 	mov r4, r8
 	mov r5, sb
@@ -1809,12 +1809,12 @@ _0828E4AA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828E4BC: .4byte 0x03007FF0
+_0828E4BC: .4byte gSoundInfoPtr
 _0828E4C0: .4byte gClockTable
 	thumb_func_end ply_note
 
 	thumb_func_start ply_endtie
-ply_endtie: @ 0x0828E4C4
+ply_endtie:
 	push {r4, r5}
 	ldr r2, [r1, #0x40]
 	ldrb r3, [r2]
@@ -1855,7 +1855,7 @@ _0828E500:
 	thumb_func_end ply_endtie
 
 	thumb_func_start clear_modM
-clear_modM: @ 0x0828E504
+clear_modM:
 	movs r2, #0
 	strb r2, [r1, #0x16]
 	strb r2, [r1, #0x1a]
@@ -1875,7 +1875,7 @@ _0828E516:
 	thumb_func_end clear_modM
 
 	thumb_func_start ld_r3_tp_adr_i_unchecked
-ld_r3_tp_adr_i_unchecked: @ 0x0828E520
+ld_r3_tp_adr_i_unchecked:
 	ldr r2, [r1, #0x40]
 	adds r3, r2, #1
 	str r3, [r1, #0x40]
@@ -1885,7 +1885,7 @@ ld_r3_tp_adr_i_unchecked: @ 0x0828E520
 	thumb_func_end ld_r3_tp_adr_i_unchecked
 
 	thumb_func_start ply_lfos
-ply_lfos: @ 0x0828E52C
+ply_lfos:
 	mov ip, lr
 	bl ld_r3_tp_adr_i_unchecked
 	strb r3, [r1, #0x19]
@@ -1898,7 +1898,7 @@ _0828E53C:
 	thumb_func_end ply_lfos
 
 	thumb_func_start ply_mod
-ply_mod: @ 0x0828E540
+ply_mod:
 	mov ip, lr
 	bl ld_r3_tp_adr_i_unchecked
 	strb r3, [r1, #0x17]
@@ -1911,7 +1911,7 @@ _0828E550:
 	thumb_func_end ply_mod
 
 	thumb_func_start MidiKeyToFreq
-MidiKeyToFreq: @ 0x0828E554
+MidiKeyToFreq:
 	push {r4, r5, r6, r7, lr}
 	mov ip, r0
 	lsls r1, r1, #0x18
@@ -1963,13 +1963,13 @@ _0828E5B4: .4byte gFreqTable
 	thumb_func_end MidiKeyToFreq
 
 	thumb_func_start UnusedDummyFunc
-UnusedDummyFunc: @ 0x0828E5B8
+UnusedDummyFunc:
 	bx lr
 	.align 2, 0
 	thumb_func_end UnusedDummyFunc
 
 	thumb_func_start MPlayContinue
-MPlayContinue: @ 0x0828E5BC
+MPlayContinue:
 	adds r2, r0, #0
 	ldr r3, [r2, #0x34]
 	ldr r0, _0828E5D0
@@ -1987,7 +1987,7 @@ _0828E5D4: .4byte 0x7FFFFFFF
 	thumb_func_end MPlayContinue
 
 	thumb_func_start MPlayFadeOut
-MPlayFadeOut: @ 0x0828E5D8
+MPlayFadeOut:
 	adds r2, r0, #0
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -2007,7 +2007,7 @@ _0828E5F4: .4byte 0x68736D53
 	thumb_func_end MPlayFadeOut
 
 	thumb_func_start m4aSoundInit
-m4aSoundInit: @ 0x0828E5F8
+m4aSoundInit:
 	push {r4, r5, r6, lr}
 	ldr r0, _0828E678
 	movs r1, #2
@@ -2070,7 +2070,7 @@ _0828E654:
 	bx r0
 	.align 2, 0
 _0828E678: .4byte SoundMainRAM
-_0828E67C: .4byte 0x03001B50
+_0828E67C: .4byte sM4aWork2
 _0828E680: .4byte REG_IE
 _0828E684: .4byte gSoundInfo_JP
 _0828E688: .4byte sM4aWork10
@@ -2085,7 +2085,7 @@ _0828E6A8: .4byte sM4aWork11
 	thumb_func_end m4aSoundInit
 
 	thumb_func_start m4aSoundMain
-m4aSoundMain: @ 0x0828E6AC
+m4aSoundMain:
 	push {lr}
 	bl SoundMain
 	pop {r0}
@@ -2094,7 +2094,7 @@ m4aSoundMain: @ 0x0828E6AC
 	thumb_func_end m4aSoundMain
 
 	thumb_func_start m4aSongNumStart
-m4aSongNumStart: @ 0x0828E6B8
+m4aSongNumStart:
 	push {lr}
 	lsls r0, r0, #0x10
 	ldr r2, _0828E6DC
@@ -2118,7 +2118,7 @@ _0828E6E0: .4byte gSongTable
 	thumb_func_end m4aSongNumStart
 
 	thumb_func_start m4aSongNumStartOrChange
-m4aSongNumStartOrChange: @ 0x0828E6E4
+m4aSongNumStartOrChange:
 	push {lr}
 	lsls r0, r0, #0x10
 	ldr r2, _0828E710
@@ -2159,7 +2159,7 @@ _0828E72C:
 	thumb_func_end m4aSongNumStartOrChange
 
 	thumb_func_start m4aSongNumStartOrContinue
-m4aSongNumStartOrContinue: @ 0x0828E730
+m4aSongNumStartOrContinue:
 	push {lr}
 	lsls r0, r0, #0x10
 	ldr r2, _0828E75C
@@ -2203,7 +2203,7 @@ _0828E780:
 	thumb_func_end m4aSongNumStartOrContinue
 
 	thumb_func_start m4aSongNumStop
-m4aSongNumStop: @ 0x0828E784
+m4aSongNumStop:
 	push {lr}
 	lsls r0, r0, #0x10
 	ldr r2, _0828E7B0
@@ -2231,7 +2231,7 @@ _0828E7B4: .4byte gSongTable
 	thumb_func_end m4aSongNumStop
 
 	thumb_func_start m4aSongNumContinue
-m4aSongNumContinue: @ 0x0828E7B8
+m4aSongNumContinue:
 	push {lr}
 	lsls r0, r0, #0x10
 	ldr r2, _0828E7E4
@@ -2259,7 +2259,7 @@ _0828E7E8: .4byte gSongTable
 	thumb_func_end m4aSongNumContinue
 
 	thumb_func_start m4aMPlayAllStop
-m4aMPlayAllStop: @ 0x0828E7EC
+m4aMPlayAllStop:
 	push {r4, r5, lr}
 	ldr r0, _0828E824
 	lsls r0, r0, #0x10
@@ -2295,7 +2295,7 @@ _0828E82C: .4byte sM4aWork5
 	thumb_func_end m4aMPlayAllStop
 
 	thumb_func_start m4aMPlayContinue
-m4aMPlayContinue: @ 0x0828E830
+m4aMPlayContinue:
 	push {lr}
 	bl MPlayContinue
 	pop {r0}
@@ -2304,7 +2304,7 @@ m4aMPlayContinue: @ 0x0828E830
 	thumb_func_end m4aMPlayContinue
 
 	thumb_func_start m4aMPlayAllContinue
-m4aMPlayAllContinue: @ 0x0828E83C
+m4aMPlayAllContinue:
 	push {r4, r5, lr}
 	ldr r0, _0828E874
 	lsls r0, r0, #0x10
@@ -2340,7 +2340,7 @@ _0828E87C: .4byte sM4aWork5
 	thumb_func_end m4aMPlayAllContinue
 
 	thumb_func_start m4aMPlayFadeOut
-m4aMPlayFadeOut: @ 0x0828E880
+m4aMPlayFadeOut:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -2351,7 +2351,7 @@ m4aMPlayFadeOut: @ 0x0828E880
 	thumb_func_end m4aMPlayFadeOut
 
 	thumb_func_start m4aMPlayFadeOutTemporarily
-m4aMPlayFadeOutTemporarily: @ 0x0828E890
+m4aMPlayFadeOutTemporarily:
 	adds r2, r0, #0
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -2371,7 +2371,7 @@ _0828E8AC: .4byte 0x101
 	thumb_func_end m4aMPlayFadeOutTemporarily
 
 	thumb_func_start m4aMPlayFadeIn
-m4aMPlayFadeIn: @ 0x0828E8B0
+m4aMPlayFadeIn:
 	adds r2, r0, #0
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -2395,7 +2395,7 @@ _0828E8D4: .4byte 0x7FFFFFFF
 	thumb_func_end m4aMPlayFadeIn
 
 	thumb_func_start m4aMPlayImmInit
-m4aMPlayImmInit: @ 0x0828E8D8
+m4aMPlayImmInit:
 	push {r4, r5, r6, r7, lr}
 	ldrb r5, [r0, #8]
 	ldr r4, [r0, #0x2c]
@@ -2437,7 +2437,7 @@ _0828E91A:
 	thumb_func_end m4aMPlayImmInit
 
 	thumb_func_start MPlayExtender
-MPlayExtender: @ 0x0828E920
+MPlayExtender:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2542,9 +2542,9 @@ _0828E9E0:
 _0828E9E8: .4byte REG_NR52
 _0828E9EC: .4byte REG_NR50
 _0828E9F0: .4byte REG_NR12
-_0828E9F4: .4byte 0x03007FF0
+_0828E9F4: .4byte gSoundInfoPtr
 _0828E9F8: .4byte 0x68736D53
-_0828E9FC: .4byte 0x030071C0
+_0828E9FC: .4byte sM4aWork6
 _0828EA00: .4byte ply_memacc
 _0828EA04: .4byte ply_lfos
 _0828EA08: .4byte ply_mod
@@ -2562,13 +2562,13 @@ _0828EA34: .4byte PLTT + 0x40
 	thumb_func_end MPlayExtender
 
 	thumb_func_start MusicPlayerJumpTableCopy
-MusicPlayerJumpTableCopy: @ 0x0828EA38
+MusicPlayerJumpTableCopy:
 	svc #0x2a
 	bx lr
 	thumb_func_end MusicPlayerJumpTableCopy
 
 	thumb_func_start ClearChain
-ClearChain: @ 0x0828EA3C
+ClearChain:
 	push {lr}
 	ldr r1, _0828EA4C
 	ldr r1, [r1]
@@ -2580,7 +2580,7 @@ _0828EA4C: .4byte sM4aWork8
 	thumb_func_end ClearChain
 
 	thumb_func_start Clear64byte
-Clear64byte: @ 0x0828EA50
+Clear64byte:
 	push {lr}
 	ldr r1, _0828EA60
 	ldr r1, [r1]
@@ -2588,11 +2588,11 @@ Clear64byte: @ 0x0828EA50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828EA60: .4byte 0x0300724C
+_0828EA60: .4byte sM4aWork9
 	thumb_func_end Clear64byte
 
 	thumb_func_start SoundInit
-SoundInit: @ 0x0828EA64
+SoundInit:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2685,26 +2685,26 @@ _0828EA8E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828EB1C: .4byte 0x040000C4
+_0828EB1C: .4byte REG_DMA1CNT_L
 _0828EB20: .4byte 0x84400004
-_0828EB24: .4byte 0x040000D0
-_0828EB28: .4byte 0x040000C6
+_0828EB24: .4byte REG_DMA2CNT
+_0828EB28: .4byte REG_DMA1CNT_H
 _0828EB2C: .4byte REG_NR52
 _0828EB30: .4byte 0x0000A90E
 _0828EB34: .4byte REG_BASE + 0x89
-_0828EB38: .4byte 0x040000BC
-_0828EB3C: .4byte 0x040000A0
-_0828EB40: .4byte 0x040000A4
-_0828EB44: .4byte 0x03007FF0
-_0828EB48: .4byte 0x050003EC
+_0828EB38: .4byte REG_DMA1SAD
+_0828EB3C: .4byte REG_FIFO_A_L
+_0828EB40: .4byte REG_FIFO_B
+_0828EB44: .4byte gSoundInfoPtr
+_0828EB48: .4byte PLTT + 0x3EC
 _0828EB4C: .4byte ply_note
 _0828EB50: .4byte DummyFunc
-_0828EB54: .4byte 0x030071C0
+_0828EB54: .4byte sM4aWork6
 _0828EB58: .4byte 0x68736D53
 	thumb_func_end SoundInit
 
 	thumb_func_start SampleFreqSet
-SampleFreqSet: @ 0x0828EB5C
+SampleFreqSet:
 	push {r4, r5, r6, lr}
 	adds r2, r0, #0
 	ldr r0, _0828EBDC
@@ -2766,7 +2766,7 @@ _0828EBC8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828EBDC: .4byte 0x03007FF0
+_0828EBDC: .4byte gSoundInfoPtr
 _0828EBE0: .4byte gPcmSamplesPerVBlankTable
 _0828EBE4: .4byte 0x00091D1B
 _0828EBE8: .4byte 0x1388
@@ -2778,7 +2778,7 @@ _0828EBFC: .4byte REG_VCOUNT
 	thumb_func_end SampleFreqSet
 
 	thumb_func_start m4aSoundMode
-m4aSoundMode: @ 0x0828EC00
+m4aSoundMode:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	ldr r0, _0828EC8C
@@ -2855,13 +2855,13 @@ _0828EC86:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828EC8C: .4byte 0x03007FF0
+_0828EC8C: .4byte gSoundInfoPtr
 _0828EC90: .4byte 0x68736D53
 _0828EC94: .4byte REG_BASE + 0x89
 	thumb_func_end m4aSoundMode
 
 	thumb_func_start SoundClear
-SoundClear: @ 0x0828EC98
+SoundClear:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _0828ECE4
 	ldr r6, [r0]
@@ -2904,12 +2904,12 @@ _0828ECDE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828ECE4: .4byte 0x03007FF0
+_0828ECE4: .4byte gSoundInfoPtr
 _0828ECE8: .4byte 0x68736D53
 	thumb_func_end SoundClear
 
 	thumb_func_start m4aSoundVSyncOff
-m4aSoundVSyncOff: @ 0x0828ECEC
+m4aSoundVSyncOff:
 	push {lr}
 	sub sp, #4
 	ldr r0, _0828ED4C
@@ -2960,17 +2960,17 @@ _0828ED44:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828ED4C: .4byte 0x03007FF0
+_0828ED4C: .4byte gSoundInfoPtr
 _0828ED50: .4byte 0x978C92AD
-_0828ED54: .4byte 0x040000C4
+_0828ED54: .4byte REG_DMA1CNT_L
 _0828ED58: .4byte 0x84400004
-_0828ED5C: .4byte 0x040000D0
-_0828ED60: .4byte 0x040000C6
+_0828ED5C: .4byte REG_DMA2CNT
+_0828ED60: .4byte REG_DMA1CNT_H
 _0828ED64: .4byte PLTT + 0x318
 	thumb_func_end m4aSoundVSyncOff
 
 	thumb_func_start m4aSoundVSyncOn
-m4aSoundVSyncOn: @ 0x0828ED68
+m4aSoundVSyncOn:
 	push {r4, lr}
 	ldr r0, _0828ED98
 	ldr r2, [r0]
@@ -2996,13 +2996,13 @@ _0828ED90:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828ED98: .4byte 0x03007FF0
+_0828ED98: .4byte gSoundInfoPtr
 _0828ED9C: .4byte 0x68736D53
-_0828EDA0: .4byte 0x040000C6
+_0828EDA0: .4byte REG_DMA1CNT_H
 	thumb_func_end m4aSoundVSyncOn
 
 	thumb_func_start MPlayOpen
-MPlayOpen: @ 0x0828EDA4
+MPlayOpen:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r6, r1, #0
@@ -3061,13 +3061,13 @@ _0828EE08:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828EE10: .4byte 0x03007FF0
+_0828EE10: .4byte gSoundInfoPtr
 _0828EE14: .4byte 0x68736D53
 _0828EE18: .4byte MPlayMain
 	thumb_func_end MPlayOpen
 
 	thumb_func_start MPlayStart
-MPlayStart: @ 0x0828EE1C
+MPlayStart:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3191,7 +3191,7 @@ _0828EEFC: .4byte 0x68736D53
 	thumb_func_end MPlayStart
 
 	thumb_func_start m4aMPlayStop
-m4aMPlayStop: @ 0x0828EF00
+m4aMPlayStop:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r1, [r6, #0x34]
@@ -3229,7 +3229,7 @@ _0828EF3C: .4byte 0x68736D53
 	thumb_func_end m4aMPlayStop
 
 	thumb_func_start FadeOutBody
-FadeOutBody: @ 0x0828EF40
+FadeOutBody:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldrh r1, [r6, #0x24]
@@ -3341,7 +3341,7 @@ _0828F002:
 	thumb_func_end FadeOutBody
 
 	thumb_func_start TrkVolPitSet
-TrkVolPitSet: @ 0x0828F008
+TrkVolPitSet:
 	push {r4, lr}
 	adds r2, r1, #0
 	movs r0, #1
@@ -3442,7 +3442,7 @@ _0828F0B0:
 	thumb_func_end TrkVolPitSet
 
 	thumb_func_start MidiKeyToCgbFreq
-MidiKeyToCgbFreq: @ 0x0828F0BC
+MidiKeyToCgbFreq:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3534,7 +3534,7 @@ _0828F160: .4byte gCgbFreqTable
 	thumb_func_end MidiKeyToCgbFreq
 
 	thumb_func_start CgbOscOff
-CgbOscOff: @ 0x0828F164
+CgbOscOff:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r0, #0
@@ -3584,7 +3584,7 @@ _0828F1B0: .4byte REG_NR42
 	thumb_func_end CgbOscOff
 
 	thumb_func_start CgbModVol
-CgbModVol: @ 0x0828F1B4
+CgbModVol:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r0, _0828F1E4
@@ -3609,7 +3609,7 @@ CgbModVol: @ 0x0828F1B4
 	strb r0, [r2, #0x1b]
 	b _0828F202
 	.align 2, 0
-_0828F1E4: .4byte 0x03007FF0
+_0828F1E4: .4byte gSoundInfoPtr
 _0828F1E8:
 	lsrs r0, r0, #0x19
 	cmp r0, r4
@@ -3654,7 +3654,7 @@ _0828F214:
 	thumb_func_end CgbModVol
 
 	thumb_func_start CgbSound
-CgbSound: @ 0x0828F230
+CgbSound:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3672,7 +3672,7 @@ CgbSound: @ 0x0828F230
 	strb r0, [r1, #0xa]
 	b _0828F25A
 	.align 2, 0
-_0828F250: .4byte 0x03007FF0
+_0828F250: .4byte gSoundInfoPtr
 _0828F254:
 	movs r0, #0xe
 	ldr r2, [sp, #4]
@@ -4239,7 +4239,7 @@ _0828F66A:
 	thumb_func_end CgbSound
 
 	thumb_func_start m4aMPlayTempoControl
-m4aMPlayTempoControl: @ 0x0828F67C
+m4aMPlayTempoControl:
 	push {r4, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x10
@@ -4263,7 +4263,7 @@ _0828F6A0: .4byte 0x68736D53
 	thumb_func_end m4aMPlayTempoControl
 
 	thumb_func_start m4aMPlayVolumeControl
-m4aMPlayVolumeControl: @ 0x0828F6A4
+m4aMPlayVolumeControl:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4323,7 +4323,7 @@ _0828F708: .4byte 0x68736D53
 	thumb_func_end m4aMPlayVolumeControl
 
 	thumb_func_start m4aMPlayPitchControl
-m4aMPlayPitchControl: @ 0x0828F70C
+m4aMPlayPitchControl:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4389,7 +4389,7 @@ _0828F77C: .4byte 0x68736D53
 	thumb_func_end m4aMPlayPitchControl
 
 	thumb_func_start m4aMPlayPanpotControl
-m4aMPlayPanpotControl: @ 0x0828F780
+m4aMPlayPanpotControl:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4449,7 +4449,7 @@ _0828F7E4: .4byte 0x68736D53
 	thumb_func_end m4aMPlayPanpotControl
 
 	thumb_func_start ClearModM
-ClearModM: @ 0x0828F7E8
+ClearModM:
 	adds r1, r0, #0
 	movs r2, #0
 	movs r0, #0
@@ -4471,7 +4471,7 @@ _0828F7FE:
 	thumb_func_end ClearModM
 
 	thumb_func_start m4aMPlayModDepthSet
-m4aMPlayModDepthSet: @ 0x0828F808
+m4aMPlayModDepthSet:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4535,7 +4535,7 @@ _0828F878: .4byte 0x68736D53
 	thumb_func_end m4aMPlayModDepthSet
 
 	thumb_func_start m4aMPlayLFOSpeedSet
-m4aMPlayLFOSpeedSet: @ 0x0828F87C
+m4aMPlayLFOSpeedSet:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4599,7 +4599,7 @@ _0828F8EC: .4byte 0x68736D53
 	thumb_func_end m4aMPlayLFOSpeedSet
 
 	thumb_func_start ply_memacc
-ply_memacc: @ 0x0828F8F0
+ply_memacc:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -4765,7 +4765,7 @@ _0828FA28:
 	bl _call_via_r2
 	b _0828FA42
 	.align 2, 0
-_0828FA38: .4byte 0x030071C4
+_0828FA38: .4byte sM4aWork7
 _0828FA3C:
 	ldr r0, [r6, #0x40]
 	adds r0, #4
@@ -4777,7 +4777,7 @@ _0828FA42:
 	thumb_func_end ply_memacc
 
 	thumb_func_start ply_xcmd
-ply_xcmd: @ 0x0828FA48
+ply_xcmd:
 	push {lr}
 	ldr r2, [r1, #0x40]
 	ldrb r3, [r2]
@@ -4795,7 +4795,7 @@ _0828FA64: .4byte gXcmdTable
 	thumb_func_end ply_xcmd
 
 	thumb_func_start ply_xxx
-ply_xxx: @ 0x0828FA68
+ply_xxx:
 	push {lr}
 	ldr r2, _0828FA78
 	ldr r2, [r2]
@@ -4803,11 +4803,11 @@ ply_xxx: @ 0x0828FA68
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828FA78: .4byte 0x030071C0
+_0828FA78: .4byte sM4aWork6
 	thumb_func_end ply_xxx
 
 	thumb_func_start ply_xwave
-ply_xwave: @ 0x0828FA7C
+ply_xwave:
 	push {r4, lr}
 	ldr r2, [r1, #0x40]
 	ldr r0, _0828FAB4
@@ -4843,7 +4843,7 @@ _0828FAC0: .4byte 0x00FFFFFF
 	thumb_func_end ply_xwave
 
 	thumb_func_start ply_xtype
-ply_xtype: @ 0x0828FAC4
+ply_xtype:
 	ldr r0, [r1, #0x40]
 	ldrb r2, [r0]
 	adds r0, r1, #0
@@ -4857,7 +4857,7 @@ ply_xtype: @ 0x0828FAC4
 	thumb_func_end ply_xtype
 
 	thumb_func_start ply_xatta
-ply_xatta: @ 0x0828FAD8
+ply_xatta:
 	ldr r0, [r1, #0x40]
 	ldrb r2, [r0]
 	adds r0, r1, #0
@@ -4871,7 +4871,7 @@ ply_xatta: @ 0x0828FAD8
 	thumb_func_end ply_xatta
 
 	thumb_func_start ply_xdeca
-ply_xdeca: @ 0x0828FAEC
+ply_xdeca:
 	ldr r0, [r1, #0x40]
 	ldrb r0, [r0]
 	adds r2, r1, #0
@@ -4885,7 +4885,7 @@ ply_xdeca: @ 0x0828FAEC
 	thumb_func_end ply_xdeca
 
 	thumb_func_start ply_xsust
-ply_xsust: @ 0x0828FB00
+ply_xsust:
 	ldr r0, [r1, #0x40]
 	ldrb r0, [r0]
 	adds r2, r1, #0
@@ -4899,7 +4899,7 @@ ply_xsust: @ 0x0828FB00
 	thumb_func_end ply_xsust
 
 	thumb_func_start ply_xrele
-ply_xrele: @ 0x0828FB14
+ply_xrele:
 	ldr r0, [r1, #0x40]
 	ldrb r0, [r0]
 	adds r2, r1, #0
@@ -4913,7 +4913,7 @@ ply_xrele: @ 0x0828FB14
 	thumb_func_end ply_xrele
 
 	thumb_func_start ply_xiecv
-ply_xiecv: @ 0x0828FB28
+ply_xiecv:
 	ldr r0, [r1, #0x40]
 	ldrb r2, [r0]
 	strb r2, [r1, #0x1e]
@@ -4923,7 +4923,7 @@ ply_xiecv: @ 0x0828FB28
 	thumb_func_end ply_xiecv
 
 	thumb_func_start ply_xiecl
-ply_xiecl: @ 0x0828FB34
+ply_xiecl:
 	ldr r0, [r1, #0x40]
 	ldrb r2, [r0]
 	strb r2, [r1, #0x1f]
@@ -4933,7 +4933,7 @@ ply_xiecl: @ 0x0828FB34
 	thumb_func_end ply_xiecl
 
 	thumb_func_start ply_xleng
-ply_xleng: @ 0x0828FB40
+ply_xleng:
 	ldr r0, [r1, #0x40]
 	ldrb r0, [r0]
 	adds r2, r1, #0
@@ -4947,7 +4947,7 @@ ply_xleng: @ 0x0828FB40
 	thumb_func_end ply_xleng
 
 	thumb_func_start ply_xswee
-ply_xswee: @ 0x0828FB54
+ply_xswee:
 	ldr r0, [r1, #0x40]
 	ldrb r0, [r0]
 	adds r2, r1, #0
@@ -4961,7 +4961,7 @@ ply_xswee: @ 0x0828FB54
 	thumb_func_end ply_xswee
 
 	thumb_func_start ply_xcmd_0C
-ply_xcmd_0C: @ 0x0828FB68
+ply_xcmd_0C:
 	push {r4, lr}
 	adds r3, r1, #0
 	ldr r4, [r3, #0x40]
@@ -5002,7 +5002,7 @@ _0828FBA8:
 	thumb_func_end ply_xcmd_0C
 
 	thumb_func_start ply_xcmd_0D
-ply_xcmd_0D: @ 0x0828FBB0
+ply_xcmd_0D:
 	push {r4, lr}
 	ldr r2, [r1, #0x40]
 	ldr r0, _0828FBE8
@@ -5038,13 +5038,13 @@ _0828FBF4: .4byte 0x00FFFFFF
 	thumb_func_end ply_xcmd_0D
 
 	thumb_func_start DummyFunc
-DummyFunc: @ 0x0828FBF8
+DummyFunc:
 	bx lr
 	.align 2, 0
 	thumb_func_end DummyFunc
 
 	thumb_func_start SetPokemonCryTone
-SetPokemonCryTone: @ 0x0828FBFC
+SetPokemonCryTone:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5142,14 +5142,14 @@ _0828FC4E:
 	bx r1
 	.align 2, 0
 _0828FCB8: .4byte sM4aWork5
-_0828FCBC: .4byte 0x030070D0
+_0828FCBC: .4byte gPokemonCrySongs
 _0828FCC0: .4byte sM4aWork12
 _0828FCC4: .4byte sM4aWork11
 _0828FCC8: .4byte 0x68736D53
 	thumb_func_end SetPokemonCryTone
 
 	thumb_func_start SetPokemonCryVolume
-SetPokemonCryVolume: @ 0x0828FCCC
+SetPokemonCryVolume:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0828FCDC
@@ -5162,7 +5162,7 @@ _0828FCDC: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryVolume
 
 	thumb_func_start SetPokemonCryPanpot
-SetPokemonCryPanpot: @ 0x0828FCE0
+SetPokemonCryPanpot:
 	ldr r2, _0828FCF4
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -5177,7 +5177,7 @@ _0828FCF4: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryPanpot
 
 	thumb_func_start SetPokemonCryPitch
-SetPokemonCryPitch: @ 0x0828FCF8
+SetPokemonCryPitch:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	ldr r3, _0828FD2C
@@ -5209,7 +5209,7 @@ _0828FD2C: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryPitch
 
 	thumb_func_start SetPokemonCryLength
-SetPokemonCryLength: @ 0x0828FD30
+SetPokemonCryLength:
 	ldr r1, _0828FD38
 	strh r0, [r1, #0x2e]
 	bx lr
@@ -5218,7 +5218,7 @@ _0828FD38: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryLength
 
 	thumb_func_start SetPokemonCryRelease
-SetPokemonCryRelease: @ 0x0828FD3C
+SetPokemonCryRelease:
 	ldr r1, _0828FD44
 	adds r1, #0x26
 	strb r0, [r1]
@@ -5228,7 +5228,7 @@ _0828FD44: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryRelease
 
 	thumb_func_start SetPokemonCryProgress
-SetPokemonCryProgress: @ 0x0828FD48
+SetPokemonCryProgress:
 	ldr r1, _0828FD50
 	str r0, [r1, #0x20]
 	bx lr
@@ -5237,7 +5237,7 @@ _0828FD50: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryProgress
 
 	thumb_func_start IsPokemonCryPlaying
-IsPokemonCryPlaying: @ 0x0828FD54
+IsPokemonCryPlaying:
 	ldr r1, [r0, #0x2c]
 	ldr r0, [r1, #0x20]
 	cmp r0, #0
@@ -5255,7 +5255,7 @@ _0828FD68:
 	thumb_func_end IsPokemonCryPlaying
 
 	thumb_func_start SetPokemonCryChorus
-SetPokemonCryChorus: @ 0x0828FD6C
+SetPokemonCryChorus:
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	cmp r0, #0
@@ -5282,7 +5282,7 @@ _0828FD94: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryChorus
 
 	thumb_func_start SetPokemonCryStereo
-SetPokemonCryStereo: @ 0x0828FD98
+SetPokemonCryStereo:
 	ldr r1, _0828FDB0
 	ldr r2, [r1]
 	cmp r0, #0
@@ -5296,7 +5296,7 @@ SetPokemonCryStereo: @ 0x0828FD98
 	ands r0, r1
 	b _0828FDCA
 	.align 2, 0
-_0828FDB0: .4byte 0x03007FF0
+_0828FDB0: .4byte gSoundInfoPtr
 _0828FDB4: .4byte REG_SOUNDCNT_H
 _0828FDB8: .4byte 0x0000210E
 _0828FDBC:
@@ -5316,7 +5316,7 @@ _0828FDD4: .4byte 0x3302
 	thumb_func_end SetPokemonCryStereo
 
 	thumb_func_start SetPokemonCryPriority
-SetPokemonCryPriority: @ 0x0828FDD8
+SetPokemonCryPriority:
 	ldr r1, _0828FDE0
 	strb r0, [r1, #2]
 	bx lr

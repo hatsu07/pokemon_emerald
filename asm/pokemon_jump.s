@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start StartPokemonJump
-StartPokemonJump: @ 0x0802A69C
+StartPokemonJump:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x10
@@ -57,7 +57,7 @@ StartPokemonJump: @ 0x0802A69C
 	bl SetMainCallback2
 	b _0802A736
 	.align 2, 0
-_0802A714: .4byte 0x030031C4
+_0802A714: .4byte sLinkWork37
 _0802A718: .4byte sPokemonJump
 _0802A71C: .4byte 0x0000839C
 _0802A720: .4byte Task_StartPokemonJump
@@ -74,7 +74,7 @@ _0802A736:
 	thumb_func_end StartPokemonJump
 
 	thumb_func_start FreePokemonJump
-FreePokemonJump: @ 0x0802A73C
+FreePokemonJump:
 	push {lr}
 	bl FreeWindowsAndDigitObj
 	ldr r0, _0802A750
@@ -87,7 +87,7 @@ _0802A750: .4byte sPokemonJump
 	thumb_func_end FreePokemonJump
 
 	thumb_func_start InitGame
-InitGame: @ 0x0802A754
+InitGame:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl GetLinkPlayerCount
@@ -114,7 +114,7 @@ _0802A782:
 	thumb_func_end InitGame
 
 	thumb_func_start ResetForNewGame
-ResetForNewGame: @ 0x0802A788
+ResetForNewGame:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #6
@@ -187,7 +187,7 @@ _0802A800:
 	thumb_func_end ResetForNewGame
 
 	thumb_func_start InitPlayerAndJumpTypes
-InitPlayerAndJumpTypes: @ 0x0802A814
+InitPlayerAndJumpTypes:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -245,7 +245,7 @@ _0802A888: .4byte 0x000082E4
 	thumb_func_end InitPlayerAndJumpTypes
 
 	thumb_func_start ResetPlayersForNewGame
-ResetPlayersForNewGame: @ 0x0802A88C
+ResetPlayersForNewGame:
 	push {r4, r5, r6, r7, lr}
 	movs r5, #0
 	ldr r6, _0802A8DC
@@ -297,7 +297,7 @@ _0802A8F0: .4byte 0x000082F8
 	thumb_func_end ResetPlayersForNewGame
 
 	thumb_func_start GetPokemonJumpSpeciesIdx
-GetPokemonJumpSpeciesIdx: @ 0x0802A8F4
+GetPokemonJumpSpeciesIdx:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -325,7 +325,7 @@ _0802A91C:
 	thumb_func_end GetPokemonJumpSpeciesIdx
 
 	thumb_func_start InitJumpMonInfo
-InitJumpMonInfo: @ 0x0802A920
+InitJumpMonInfo:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -348,7 +348,7 @@ InitJumpMonInfo: @ 0x0802A920
 	thumb_func_end InitJumpMonInfo
 
 	thumb_func_start VBlankCB_PokemonJump
-VBlankCB_PokemonJump: @ 0x0802A94C
+VBlankCB_PokemonJump:
 	push {lr}
 	bl TransferPlttBuffer
 	bl LoadOam
@@ -359,7 +359,7 @@ VBlankCB_PokemonJump: @ 0x0802A94C
 	thumb_func_end VBlankCB_PokemonJump
 
 	thumb_func_start CB2_PokemonJump
-CB2_PokemonJump: @ 0x0802A960
+CB2_PokemonJump:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -371,7 +371,7 @@ CB2_PokemonJump: @ 0x0802A960
 	thumb_func_end CB2_PokemonJump
 
 	thumb_func_start SetPokeJumpTask
-SetPokeJumpTask: @ 0x0802A978
+SetPokeJumpTask:
 	push {lr}
 	movs r1, #1
 	bl CreateTask
@@ -388,7 +388,7 @@ _0802A990: .4byte sPokemonJump
 	thumb_func_end SetPokeJumpTask
 
 	thumb_func_start Task_StartPokemonJump
-Task_StartPokemonJump: @ 0x0802A994
+Task_StartPokemonJump:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -553,7 +553,7 @@ _0802AB04: .4byte Task_PokemonJump_Member
 	thumb_func_end Task_StartPokemonJump
 
 	thumb_func_start SetLinkTimeInterval
-SetLinkTimeInterval: @ 0x0802AB08
+SetLinkTimeInterval:
 	push {lr}
 	adds r1, r0, #0
 	cmp r1, #0
@@ -586,7 +586,7 @@ _0802AB40: .4byte sPokemonJump
 	thumb_func_end SetLinkTimeInterval
 
 	thumb_func_start SetFunc_Leader
-SetFunc_Leader: @ 0x0802AB44
+SetFunc_Leader:
 	push {r4, r5, r6, lr}
 	ldr r4, _0802AB90
 	ldr r1, [r4]
@@ -632,7 +632,7 @@ _0802AB94: .4byte 0x000082FC
 	thumb_func_end SetFunc_Leader
 
 	thumb_func_start RecvPokemonJumpLinkData_Leader
-RecvPokemonJumpLinkData_Leader: @ 0x0802AB98
+RecvPokemonJumpLinkData_Leader:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -746,7 +746,7 @@ _0802AC70: .4byte 0x000082FC
 	thumb_func_end RecvPokemonJumpLinkData_Leader
 
 	thumb_func_start Task_PokemonJump_Leader
-Task_PokemonJump_Leader: @ 0x0802AC74
+Task_PokemonJump_Leader:
 	push {r4, r5, lr}
 	bl RecvPokemonJumpLinkData_Leader
 	bl TryUpdateScore
@@ -811,7 +811,7 @@ _0802ACF8: .4byte 0x000082FC
 	thumb_func_end Task_PokemonJump_Leader
 
 	thumb_func_start SendLinkData_Leader
-SendLinkData_Leader: @ 0x0802ACFC
+SendLinkData_Leader:
 	push {r4, lr}
 	ldr r4, _0802AD2C
 	ldr r1, [r4]
@@ -843,7 +843,7 @@ _0802AD34: .4byte 0x1111
 	thumb_func_end SendLinkData_Leader
 
 	thumb_func_start SetFunc_Member
-SetFunc_Member: @ 0x0802AD38
+SetFunc_Member:
 	ldr r2, _0802AD64
 	ldr r1, [r2]
 	adds r1, #0x70
@@ -871,7 +871,7 @@ _0802AD68: .4byte 0x000082FC
 	thumb_func_end SetFunc_Member
 
 	thumb_func_start RecvLinkData_Member
-RecvLinkData_Member: @ 0x0802AD6C
+RecvLinkData_Member:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1014,7 +1014,7 @@ _0802AE84: .4byte 0x000082F4
 	thumb_func_end RecvLinkData_Member
 
 	thumb_func_start Task_PokemonJump_Member
-Task_PokemonJump_Member: @ 0x0802AE88
+Task_PokemonJump_Member:
 	push {r4, lr}
 	bl RecvLinkData_Member
 	ldr r4, _0802AEE4
@@ -1063,7 +1063,7 @@ _0802AEEC: .4byte 0x000082FC
 	thumb_func_end Task_PokemonJump_Member
 
 	thumb_func_start SendPokemonJumpLinkData_Member
-SendPokemonJumpLinkData_Member: @ 0x0802AEF0
+SendPokemonJumpLinkData_Member:
 	push {r4, lr}
 	ldr r4, _0802AF30
 	ldr r2, [r4]
@@ -1104,7 +1104,7 @@ _0802AF38: .4byte 0x1111
 	thumb_func_end SendPokemonJumpLinkData_Member
 
 	thumb_func_start GameIntro_Leader
-GameIntro_Leader: @ 0x0802AF3C
+GameIntro_Leader:
 	push {r4, lr}
 	ldr r4, _0802AF50
 	ldr r0, [r4]
@@ -1151,7 +1151,7 @@ _0802AF8A:
 	thumb_func_end GameIntro_Leader
 
 	thumb_func_start GameIntro_Member
-GameIntro_Member: @ 0x0802AF90
+GameIntro_Member:
 	push {r4, lr}
 	ldr r4, _0802AFA4
 	ldr r0, [r4]
@@ -1184,7 +1184,7 @@ _0802AFC2:
 	thumb_func_end GameIntro_Member
 
 	thumb_func_start WaitRound_Leader
-WaitRound_Leader: @ 0x0802AFC8
+WaitRound_Leader:
 	push {r4, lr}
 	ldr r4, _0802AFDC
 	ldr r1, [r4]
@@ -1225,7 +1225,7 @@ _0802B00A:
 	thumb_func_end WaitRound_Leader
 
 	thumb_func_start WaitRound_Member
-WaitRound_Member: @ 0x0802B010
+WaitRound_Member:
 	push {r4, lr}
 	ldr r4, _0802B024
 	ldr r0, [r4]
@@ -1267,7 +1267,7 @@ _0802B054:
 	thumb_func_end WaitRound_Member
 
 	thumb_func_start GameRound_Leader
-GameRound_Leader: @ 0x0802B05C
+GameRound_Leader:
 	push {lr}
 	bl HandleSwingRound
 	cmp r0, #0
@@ -1309,7 +1309,7 @@ _0802B0A4: .4byte sPokemonJump
 	thumb_func_end GameRound_Leader
 
 	thumb_func_start GameRound_Member
-GameRound_Member: @ 0x0802B0A8
+GameRound_Member:
 	push {lr}
 	bl HandleSwingRound
 	cmp r0, #0
@@ -1329,7 +1329,7 @@ _0802B0C4:
 	thumb_func_end GameRound_Member
 
 	thumb_func_start GameOver_Leader
-GameOver_Leader: @ 0x0802B0C8
+GameOver_Leader:
 	push {r4, lr}
 	ldr r4, _0802B0E0
 	ldr r0, [r4]
@@ -1414,7 +1414,7 @@ _0802B15E:
 	thumb_func_end GameOver_Leader
 
 	thumb_func_start GameOver_Member
-GameOver_Member: @ 0x0802B164
+GameOver_Member:
 	push {r4, lr}
 	ldr r4, _0802B17C
 	ldr r0, [r4]
@@ -1466,7 +1466,7 @@ _0802B1BA:
 	thumb_func_end GameOver_Member
 
 	thumb_func_start AskPlayAgain_Leader
-AskPlayAgain_Leader: @ 0x0802B1C0
+AskPlayAgain_Leader:
 	push {r4, lr}
 	ldr r4, _0802B1D8
 	ldr r0, [r4]
@@ -1550,7 +1550,7 @@ _0802B256:
 	thumb_func_end AskPlayAgain_Leader
 
 	thumb_func_start AskPlayAgain_Member
-AskPlayAgain_Member: @ 0x0802B25C
+AskPlayAgain_Member:
 	push {r4, lr}
 	ldr r4, _0802B270
 	ldr r0, [r4]
@@ -1601,7 +1601,7 @@ _0802B2B6:
 	thumb_func_end AskPlayAgain_Member
 
 	thumb_func_start ResetGame_Leader
-ResetGame_Leader: @ 0x0802B2BC
+ResetGame_Leader:
 	push {r4, lr}
 	ldr r4, _0802B2D0
 	ldr r1, [r4]
@@ -1653,7 +1653,7 @@ _0802B314:
 	thumb_func_end ResetGame_Leader
 
 	thumb_func_start ResetGame_Member
-ResetGame_Member: @ 0x0802B31C
+ResetGame_Member:
 	push {r4, lr}
 	ldr r4, _0802B330
 	ldr r0, [r4]
@@ -1688,7 +1688,7 @@ _0802B350:
 	thumb_func_end ResetGame_Member
 
 	thumb_func_start ExitPokemonJump
-ExitPokemonJump: @ 0x0802B358
+ExitPokemonJump:
 	push {r4, lr}
 	ldr r4, _0802B370
 	ldr r1, [r4]
@@ -1734,7 +1734,7 @@ _0802B3A4:
 	thumb_func_end ExitPokemonJump
 
 	thumb_func_start GivePrize_Leader
-GivePrize_Leader: @ 0x0802B3AC
+GivePrize_Leader:
 	push {r4, lr}
 	ldr r4, _0802B3C0
 	ldr r0, [r4]
@@ -1777,7 +1777,7 @@ _0802B3F2:
 	thumb_func_end GivePrize_Leader
 
 	thumb_func_start GivePrize_Member
-GivePrize_Member: @ 0x0802B3F8
+GivePrize_Member:
 	push {lr}
 	movs r0, #0
 	bl SetLinkTimeInterval
@@ -1795,7 +1795,7 @@ _0802B40E:
 	thumb_func_end GivePrize_Member
 
 	thumb_func_start SavePokeJump
-SavePokeJump: @ 0x0802B414
+SavePokeJump:
 	push {r4, lr}
 	ldr r1, _0802B42C
 	ldr r0, [r1]
@@ -1887,7 +1887,7 @@ _0802B4CE:
 	thumb_func_end SavePokeJump
 
 	thumb_func_start DoPokemonJumpIntro
-DoPokemonJumpIntro: @ 0x0802B4D4
+DoPokemonJumpIntro:
 	push {r4, r5, lr}
 	ldr r1, _0802B4EC
 	ldr r0, [r1]
@@ -1997,7 +1997,7 @@ _0802B5BA:
 	thumb_func_end DoPokemonJumpIntro
 
 	thumb_func_start HandleSwingRound
-HandleSwingRound: @ 0x0802B5C0
+HandleSwingRound:
 	push {r4, r5, lr}
 	bl UpdateVineState
 	ldr r5, _0802B5D8
@@ -2078,7 +2078,7 @@ _0802B650:
 	thumb_func_end HandleSwingRound
 
 	thumb_func_start DoVineHitEffect
-DoVineHitEffect: @ 0x0802B658
+DoVineHitEffect:
 	push {r4, r5, r6, lr}
 	ldr r1, _0802B670
 	ldr r0, [r1]
@@ -2204,7 +2204,7 @@ _0802B746:
 	thumb_func_end DoVineHitEffect
 
 	thumb_func_start TryGivePokemonJumpPrize
-TryGivePokemonJumpPrize: @ 0x0802B74C
+TryGivePokemonJumpPrize:
 	push {r4, lr}
 	ldr r1, _0802B768
 	ldr r0, [r1]
@@ -2350,7 +2350,7 @@ _0802B872:
 	thumb_func_end TryGivePokemonJumpPrize
 
 	thumb_func_start DoPlayAgainPrompt
-DoPlayAgainPrompt: @ 0x0802B878
+DoPlayAgainPrompt:
 	push {r4, lr}
 	ldr r0, _0802B890
 	ldr r0, [r0]
@@ -2463,7 +2463,7 @@ _0802B94E:
 	thumb_func_end DoPlayAgainPrompt
 
 	thumb_func_start ClosePokeJumpLink
-ClosePokeJumpLink: @ 0x0802B954
+ClosePokeJumpLink:
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _0802B970
@@ -2554,7 +2554,7 @@ _0802BA04: .4byte sPokemonJump
 	movs r0, #0
 	b _0802BA1A
 	.align 2, 0
-_0802BA14: .4byte 0x030031C4
+_0802BA14: .4byte sLinkWork37
 _0802BA18:
 	movs r0, #1
 _0802BA1A:
@@ -2566,7 +2566,7 @@ _0802BA1A:
 	thumb_func_end ClosePokeJumpLink
 
 	thumb_func_start CloseMessageAndResetScore
-CloseMessageAndResetScore: @ 0x0802BA24
+CloseMessageAndResetScore:
 	push {r4, lr}
 	ldr r4, _0802BA3C
 	ldr r0, [r4]
@@ -2614,7 +2614,7 @@ _0802BA70:
 	thumb_func_end CloseMessageAndResetScore
 
 	thumb_func_start Task_CommunicatePokemonJumpMonInfo
-Task_CommunicatePokemonJumpMonInfo: @ 0x0802BA78
+Task_CommunicatePokemonJumpMonInfo:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2641,7 +2641,7 @@ Task_CommunicatePokemonJumpMonInfo: @ 0x0802BA78
 	beq _0802BAD0
 	b _0802BB3C
 	.align 2, 0
-_0802BAAC: .4byte 0x03005B68
+_0802BAAC: .4byte sTaskWork1
 _0802BAB0:
 	bl InitPlayerAndJumpTypes
 	mov r0, sl
@@ -2728,7 +2728,7 @@ _0802BB50: .4byte gLinkPlayers_Player0Name
 	thumb_func_end Task_CommunicatePokemonJumpMonInfo
 
 	thumb_func_start SetTaskWithPokeJumpStruct
-SetTaskWithPokeJumpStruct: @ 0x0802BB54
+SetTaskWithPokeJumpStruct:
 	push {lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -2746,7 +2746,7 @@ _0802BB70: .4byte sPokemonJump
 	thumb_func_end SetTaskWithPokeJumpStruct
 
 	thumb_func_start InitVineState
-InitVineState: @ 0x0802BB74
+InitVineState:
 	ldr r0, _0802BB90
 	ldr r2, [r0]
 	adds r0, r2, #0
@@ -2765,7 +2765,7 @@ _0802BB90: .4byte sPokemonJump
 	thumb_func_end InitVineState
 
 	thumb_func_start ResetVineState
-ResetVineState: @ 0x0802BB94
+ResetVineState:
 	push {r4, lr}
 	ldr r3, _0802BBD0
 	ldr r0, [r3]
@@ -2801,7 +2801,7 @@ _0802BBD4: .4byte 0x000006FF
 	thumb_func_end ResetVineState
 
 	thumb_func_start UpdateVineState
-UpdateVineState: @ 0x0802BBD8
+UpdateVineState:
 	push {r4, lr}
 	ldr r4, _0802BC30
 	ldr r1, [r4]
@@ -2847,12 +2847,12 @@ _0802BC28:
 	bx r0
 	.align 2, 0
 _0802BC30: .4byte sPokemonJump
-_0802BC34: .4byte 0x09FE0000
+_0802BC34: .4byte ISAGBPRN_BASE
 _0802BC38: .4byte 0xFFFFF601
 	thumb_func_end UpdateVineState
 
 	thumb_func_start GetVineSpeed
-GetVineSpeed: @ 0x0802BC3C
+GetVineSpeed:
 	push {lr}
 	ldr r0, _0802BC4C
 	ldr r2, [r0]
@@ -2884,7 +2884,7 @@ _0802BC6C: .4byte 0x000005FF
 	thumb_func_end GetVineSpeed
 
 	thumb_func_start UpdateVineSpeed
-UpdateVineSpeed: @ 0x0802BC70
+UpdateVineSpeed:
 	push {r4, lr}
 	ldr r4, _0802BCA0
 	ldr r3, [r4]
@@ -3034,7 +3034,7 @@ _0802BD88: .4byte sPokemonJump
 	thumb_func_end UpdateVineSpeed
 
 	thumb_func_start PokeJumpRandom
-PokeJumpRandom: @ 0x0802BD8C
+PokeJumpRandom:
 	ldr r0, _0802BDA0
 	ldr r2, [r0]
 	ldr r1, [r2, #0x24]
@@ -3052,7 +3052,7 @@ _0802BDA8: .4byte 0x6073
 	thumb_func_end PokeJumpRandom
 
 	thumb_func_start ResetVineAfterHit
-ResetVineAfterHit: @ 0x0802BDAC
+ResetVineAfterHit:
 	push {lr}
 	ldr r0, _0802BDC8
 	ldr r1, [r0]
@@ -3071,7 +3071,7 @@ _0802BDCC: .4byte 0x000005FF
 	thumb_func_end ResetVineAfterHit
 
 	thumb_func_start IsGameOver
-IsGameOver: @ 0x0802BDD0
+IsGameOver:
 	ldr r0, _0802BDD8
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
@@ -3081,7 +3081,7 @@ _0802BDD8: .4byte sPokemonJump
 	thumb_func_end IsGameOver
 
 	thumb_func_start ResetPlayersJumpStates
-ResetPlayersJumpStates: @ 0x0802BDDC
+ResetPlayersJumpStates:
 	push {r4, r5, lr}
 	ldr r5, _0802BE00
 	ldr r4, _0802BE04
@@ -3106,7 +3106,7 @@ _0802BE04: .4byte 0x000082F8
 	thumb_func_end ResetPlayersJumpStates
 
 	thumb_func_start ResetPlayersMonState
-ResetPlayersMonState: @ 0x0802BE08
+ResetPlayersMonState:
 	ldr r0, _0802BE1C
 	ldr r0, [r0]
 	ldr r1, _0802BE20
@@ -3123,7 +3123,7 @@ _0802BE20: .4byte 0x8398
 	thumb_func_end ResetPlayersMonState
 
 	thumb_func_start IsPlayersMonState
-IsPlayersMonState: @ 0x0802BE24
+IsPlayersMonState:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -3153,7 +3153,7 @@ _0802BE52:
 	thumb_func_end IsPlayersMonState
 
 	thumb_func_start SetMonStateJump
-SetMonStateJump: @ 0x0802BE58
+SetMonStateJump:
 	ldr r0, _0802BE78
 	ldr r0, [r0]
 	ldr r1, _0802BE7C
@@ -3175,7 +3175,7 @@ _0802BE7C: .4byte 0x8398
 	thumb_func_end SetMonStateJump
 
 	thumb_func_start SetMonStateHit
-SetMonStateHit: @ 0x0802BE80
+SetMonStateHit:
 	push {r4, lr}
 	ldr r0, _0802BEA8
 	ldr r2, [r0]
@@ -3202,7 +3202,7 @@ _0802BEAC: .4byte 0x8398
 	thumb_func_end SetMonStateHit
 
 	thumb_func_start SetMonStateNormal
-SetMonStateNormal: @ 0x0802BEB0
+SetMonStateNormal:
 	ldr r0, _0802BEC8
 	ldr r0, [r0]
 	ldr r1, _0802BECC
@@ -3220,7 +3220,7 @@ _0802BECC: .4byte 0x8398
 	thumb_func_end SetMonStateNormal
 
 	thumb_func_start UpdateGame
-UpdateGame: @ 0x0802BED0
+UpdateGame:
 	push {r4, r5, lr}
 	ldr r4, _0802BF2C
 	ldr r1, [r4]
@@ -3267,7 +3267,7 @@ _0802BF30: .4byte gPokemonJumpData_082CEEE0
 	thumb_func_end UpdateGame
 
 	thumb_func_start TryUpdateVineSwing
-TryUpdateVineSwing: @ 0x0802BF34
+TryUpdateVineSwing:
 	push {lr}
 	ldr r0, _0802BF50
 	ldr r1, [r0]
@@ -3286,7 +3286,7 @@ _0802BF50: .4byte sPokemonJump
 	thumb_func_end TryUpdateVineSwing
 
 	thumb_func_start DisallowVineUpdates
-DisallowVineUpdates: @ 0x0802BF54
+DisallowVineUpdates:
 	ldr r0, _0802BF60
 	ldr r0, [r0]
 	adds r0, #0x46
@@ -3298,7 +3298,7 @@ _0802BF60: .4byte sPokemonJump
 	thumb_func_end DisallowVineUpdates
 
 	thumb_func_start AllowVineUpdates
-AllowVineUpdates: @ 0x0802BF64
+AllowVineUpdates:
 	ldr r0, _0802BF70
 	ldr r0, [r0]
 	adds r0, #0x46
@@ -3310,7 +3310,7 @@ _0802BF70: .4byte sPokemonJump
 	thumb_func_end AllowVineUpdates
 
 	thumb_func_start HandleMonState
-HandleMonState: @ 0x0802BF74
+HandleMonState:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3456,7 +3456,7 @@ _0802C07A:
 	thumb_func_end HandleMonState
 
 	thumb_func_start UpdateJump
-UpdateJump: @ 0x0802C08C
+UpdateJump:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, _0802C0B8
@@ -3541,7 +3541,7 @@ _0802C12C: .4byte sPokemonJump
 	thumb_func_end UpdateJump
 
 	thumb_func_start TryUpdateScore
-TryUpdateScore: @ 0x0802C130
+TryUpdateScore:
 	push {r4, r5, lr}
 	ldr r5, _0802C15C
 	ldr r1, [r5]
@@ -3665,7 +3665,7 @@ _0802C228: .4byte 0x0000270E
 	thumb_func_end TryUpdateScore
 
 	thumb_func_start UpdateVineHitStates
-UpdateVineHitStates: @ 0x0802C22C
+UpdateVineHitStates:
 	push {r4, r5, lr}
 	ldr r5, _0802C260
 	ldr r1, [r5]
@@ -3750,7 +3750,7 @@ _0802C2CC: .4byte 0x000082F4
 	thumb_func_end UpdateVineHitStates
 
 	thumb_func_start AllPlayersJumpedOrHit
-AllPlayersJumpedOrHit: @ 0x0802C2D0
+AllPlayersJumpedOrHit:
 	push {r4, lr}
 	ldr r0, _0802C304
 	ldr r0, [r0]
@@ -3786,7 +3786,7 @@ _0802C308: .4byte 0x000082F8
 	thumb_func_end AllPlayersJumpedOrHit
 
 	thumb_func_start DidAllPlayersClearVine
-DidAllPlayersClearVine: @ 0x0802C30C
+DidAllPlayersClearVine:
 	push {r4, lr}
 	movs r2, #0
 	ldr r0, _0802C32C
@@ -3820,7 +3820,7 @@ _0802C33E:
 	thumb_func_end DidAllPlayersClearVine
 
 	thumb_func_start ShouldPlayAgain
-ShouldPlayAgain: @ 0x0802C344
+ShouldPlayAgain:
 	push {lr}
 	ldr r0, _0802C358
 	ldr r1, [r0]
@@ -3857,7 +3857,7 @@ _0802C378:
 	thumb_func_end ShouldPlayAgain
 
 	thumb_func_start AddJumpScore
-AddJumpScore: @ 0x0802C37C
+AddJumpScore:
 	push {lr}
 	ldr r1, _0802C39C
 	ldr r2, [r1]
@@ -3880,7 +3880,7 @@ _0802C3A0: .4byte 0x18695
 	thumb_func_end AddJumpScore
 
 	thumb_func_start GetPlayersAtJumpPeak
-GetPlayersAtJumpPeak: @ 0x0802C3A4
+GetPlayersAtJumpPeak:
 	push {r4, r5, r6, r7, lr}
 	movs r5, #0
 	ldr r1, _0802C3DC
@@ -3932,7 +3932,7 @@ _0802C3F6:
 	thumb_func_end GetPlayersAtJumpPeak
 
 	thumb_func_start AreLinkQueuesEmpty
-AreLinkQueuesEmpty: @ 0x0802C400
+AreLinkQueuesEmpty:
 	push {lr}
 	movs r2, #0
 	ldr r1, _0802C424
@@ -3952,13 +3952,13 @@ _0802C41C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0802C424: .4byte 0x030050A0
+_0802C424: .4byte sRfuLinkWork8
 _0802C428: .4byte 0x0000069E
 _0802C42C: .4byte 0x000008D2
 	thumb_func_end AreLinkQueuesEmpty
 
 	thumb_func_start GetNumPlayersForBonus
-GetNumPlayersForBonus: @ 0x0802C430
+GetNumPlayersForBonus:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -3998,7 +3998,7 @@ _0802C470: .4byte sPokemonJump
 	thumb_func_end GetNumPlayersForBonus
 
 	thumb_func_start ClearUnreadField
-ClearUnreadField: @ 0x0802C474
+ClearUnreadField:
 	ldr r0, _0802C480
 	ldr r0, [r0]
 	adds r0, #0x44
@@ -4010,7 +4010,7 @@ _0802C480: .4byte sPokemonJump
 	thumb_func_end ClearUnreadField
 
 	thumb_func_start GetScoreBonus
-GetScoreBonus: @ 0x0802C484
+GetScoreBonus:
 	ldr r1, _0802C490
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -4021,7 +4021,7 @@ _0802C490: .4byte gPokemonJumpData_082CEF78
 	thumb_func_end GetScoreBonus
 
 	thumb_func_start TryUpdateExcellentsRecord
-TryUpdateExcellentsRecord: @ 0x0802C494
+TryUpdateExcellentsRecord:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -4039,7 +4039,7 @@ _0802C4AC: .4byte sPokemonJump
 	thumb_func_end TryUpdateExcellentsRecord
 
 	thumb_func_start HasEnoughScoreForPrize
-HasEnoughScoreForPrize: @ 0x0802C4B0
+HasEnoughScoreForPrize:
 	push {lr}
 	ldr r0, _0802C4C4
 	ldr r0, [r0]
@@ -4062,7 +4062,7 @@ _0802C4CE:
 	thumb_func_end HasEnoughScoreForPrize
 
 	thumb_func_start GetPrizeData
-GetPrizeData: @ 0x0802C4D4
+GetPrizeData:
 	push {r4, lr}
 	bl GetPrizeItemId
 	adds r4, r0, #0
@@ -4084,7 +4084,7 @@ _0802C4F8: .4byte 0x00000FFF
 	thumb_func_end GetPrizeData
 
 	thumb_func_start UnpackPrizeData
-UnpackPrizeData: @ 0x0802C4FC
+UnpackPrizeData:
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x1c
 	strh r3, [r2]
@@ -4096,7 +4096,7 @@ UnpackPrizeData: @ 0x0802C4FC
 	thumb_func_end UnpackPrizeData
 
 	thumb_func_start GetPrizeItemId
-GetPrizeItemId: @ 0x0802C50C
+GetPrizeItemId:
 	push {lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -4114,7 +4114,7 @@ _0802C528: .4byte gPokemonJumpData_082CEF90
 	thumb_func_end GetPrizeItemId
 
 	thumb_func_start GetPrizeQuantity
-GetPrizeQuantity: @ 0x0802C52C
+GetPrizeQuantity:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	movs r4, #0
@@ -4154,7 +4154,7 @@ _0802C568:
 	thumb_func_end GetPrizeQuantity
 
 	thumb_func_start GetQuantityLimitedByBag
-GetQuantityLimitedByBag: @ 0x0802C574
+GetQuantityLimitedByBag:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
@@ -4182,7 +4182,7 @@ _0802C598:
 	thumb_func_end GetQuantityLimitedByBag
 
 	thumb_func_start GetNumPokeJumpPlayers
-GetNumPokeJumpPlayers: @ 0x0802C5A0
+GetNumPokeJumpPlayers:
 	push {lr}
 	bl GetLinkPlayerCount
 	lsls r0, r0, #0x18
@@ -4193,7 +4193,7 @@ GetNumPokeJumpPlayers: @ 0x0802C5A0
 	thumb_func_end GetNumPokeJumpPlayers
 
 	thumb_func_start GetPokeJumpMultiplayerId
-GetPokeJumpMultiplayerId: @ 0x0802C5B0
+GetPokeJumpMultiplayerId:
 	ldr r0, _0802C5B8
 	ldr r0, [r0]
 	ldrb r0, [r0, #6]
@@ -4203,7 +4203,7 @@ _0802C5B8: .4byte sPokemonJump
 	thumb_func_end GetPokeJumpMultiplayerId
 
 	thumb_func_start GetMonInfoByMultiplayerId
-GetMonInfoByMultiplayerId: @ 0x0802C5BC
+GetMonInfoByMultiplayerId:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _0802C5D4
@@ -4221,7 +4221,7 @@ _0802C5D8: .4byte 0x000082A8
 	thumb_func_end GetMonInfoByMultiplayerId
 
 	thumb_func_start GetPokeJumpPlayerName
-GetPokeJumpPlayerName: @ 0x0802C5DC
+GetPokeJumpPlayerName:
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -4240,7 +4240,7 @@ _0802C5F8: .4byte sPokemonJump
 	thumb_func_end GetPokeJumpPlayerName
 
 	thumb_func_start IsSpeciesAllowedInPokemonJump
-IsSpeciesAllowedInPokemonJump: @ 0x0802C5FC
+IsSpeciesAllowedInPokemonJump:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -4255,7 +4255,7 @@ IsSpeciesAllowedInPokemonJump: @ 0x0802C5FC
 	thumb_func_end IsSpeciesAllowedInPokemonJump
 
 	thumb_func_start IsPokemonJumpSpeciesInParty
-IsPokemonJumpSpeciesInParty: @ 0x0802C614
+IsPokemonJumpSpeciesInParty:
 	push {r4, r5, lr}
 	movs r5, #0
 _0802C618:
@@ -4299,7 +4299,7 @@ _0802C664: .4byte gSpecialVar_Result
 	thumb_func_end IsPokemonJumpSpeciesInParty
 
 	thumb_func_start LoadSpriteSheetsAndPalettes
-LoadSpriteSheetsAndPalettes: @ 0x0802C668
+LoadSpriteSheetsAndPalettes:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r4, #0
@@ -4335,7 +4335,7 @@ _0802C6AC: .4byte gPokemonJumpData_082CF6BC
 	thumb_func_end LoadSpriteSheetsAndPalettes
 
 	thumb_func_start ResetPokeJumpSpriteData
-ResetPokeJumpSpriteData: @ 0x0802C6B0
+ResetPokeJumpSpriteData:
 	push {lr}
 	movs r2, #0
 	movs r1, #7
@@ -4352,7 +4352,7 @@ _0802C6B8:
 	thumb_func_end ResetPokeJumpSpriteData
 
 	thumb_func_start CreateJumpMonSprite
-CreateJumpMonSprite: @ 0x0802C6C8
+CreateJumpMonSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4504,7 +4504,7 @@ _0802C804: .4byte 0x000081A8
 	thumb_func_end CreateJumpMonSprite
 
 	thumb_func_start DoStarAnim
-DoStarAnim: @ 0x0802C808
+DoStarAnim:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r6, r1, #2
@@ -4555,7 +4555,7 @@ _0802C86C: .4byte SpriteCB_Star
 	thumb_func_end DoStarAnim
 
 	thumb_func_start SpriteCB_Star
-SpriteCB_Star: @ 0x0802C870
+SpriteCB_Star:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0x2e
@@ -4622,7 +4622,7 @@ _0802C8E0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_Star
 
 	thumb_func_start Gfx_StartMonHitShake
-Gfx_StartMonHitShake: @ 0x0802C8E4
+Gfx_StartMonHitShake:
 	push {lr}
 	lsls r1, r1, #2
 	ldr r2, _0802C904
@@ -4643,7 +4643,7 @@ _0802C908: .4byte SpriteCB_MonHitShake
 	thumb_func_end Gfx_StartMonHitShake
 
 	thumb_func_start Gfx_IsMonHitShakeActive
-Gfx_IsMonHitShakeActive: @ 0x0802C90C
+Gfx_IsMonHitShakeActive:
 	push {lr}
 	movs r2, #0
 	lsls r1, r1, #2
@@ -4666,7 +4666,7 @@ _0802C930: .4byte SpriteCB_MonHitShake
 	thumb_func_end Gfx_IsMonHitShakeActive
 
 	thumb_func_start SpriteCB_MonHitShake
-SpriteCB_MonHitShake: @ 0x0802C934
+SpriteCB_MonHitShake:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x30]
@@ -4709,7 +4709,7 @@ _0802C978: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MonHitShake
 
 	thumb_func_start Gfx_StartMonHitFlash
-Gfx_StartMonHitFlash: @ 0x0802C97C
+Gfx_StartMonHitFlash:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #2
@@ -4730,7 +4730,7 @@ _0802C9A0: .4byte SpriteCB_MonHitFlash
 	thumb_func_end Gfx_StartMonHitFlash
 
 	thumb_func_start Gfx_StopMonHitFlash
-Gfx_StopMonHitFlash: @ 0x0802C9A4
+Gfx_StopMonHitFlash:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	bl GetNumPokeJumpPlayers
@@ -4777,7 +4777,7 @@ _0802C9F8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end Gfx_StopMonHitFlash
 
 	thumb_func_start SpriteCB_MonHitFlash
-SpriteCB_MonHitFlash: @ 0x0802C9FC
+SpriteCB_MonHitFlash:
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x2e]
@@ -4808,7 +4808,7 @@ _0802CA2A:
 	thumb_func_end SpriteCB_MonHitFlash
 
 	thumb_func_start Gfx_ResetMonSpriteSubpriorities
-Gfx_ResetMonSpriteSubpriorities: @ 0x0802CA30
+Gfx_ResetMonSpriteSubpriorities:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl GetNumPokeJumpPlayers
@@ -4839,7 +4839,7 @@ _0802CA60: .4byte 0x000081FC
 	thumb_func_end Gfx_ResetMonSpriteSubpriorities
 
 	thumb_func_start Gfx_StartMonIntroBounce
-Gfx_StartMonIntroBounce: @ 0x0802CA64
+Gfx_StartMonIntroBounce:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #2
@@ -4860,7 +4860,7 @@ _0802CA88: .4byte SpriteCB_MonIntroBounce
 	thumb_func_end Gfx_StartMonIntroBounce
 
 	thumb_func_start Gfx_IsMonIntroBounceActive
-Gfx_IsMonIntroBounceActive: @ 0x0802CA8C
+Gfx_IsMonIntroBounceActive:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl GetNumPokeJumpPlayers
@@ -4896,7 +4896,7 @@ _0802CAC2:
 	thumb_func_end Gfx_IsMonIntroBounceActive
 
 	thumb_func_start SpriteCB_MonIntroBounce
-SpriteCB_MonIntroBounce: @ 0x0802CAC8
+SpriteCB_MonIntroBounce:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x2e
@@ -4961,7 +4961,7 @@ _0802CB38: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MonIntroBounce
 
 	thumb_func_start CreateStarSprite
-CreateStarSprite: @ 0x0802CB3C
+CreateStarSprite:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r3, r3, #0x18
@@ -5004,7 +5004,7 @@ _0802CB8C: .4byte 0x000081BC
 	thumb_func_end CreateStarSprite
 
 	thumb_func_start CreateVineSprites
-CreateVineSprites: @ 0x0802CB90
+CreateVineSprites:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	movs r5, #0
@@ -5093,7 +5093,7 @@ _0802CC40: .4byte gSprites
 	thumb_func_end CreateVineSprites
 
 	thumb_func_start UpdateVineAnim
-UpdateVineAnim: @ 0x0802CC44
+UpdateVineAnim:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5220,7 +5220,7 @@ _0802CD34: .4byte 0x000081D0
 	thumb_func_end UpdateVineAnim
 
 	thumb_func_start StartPokeJumpCountdown
-StartPokeJumpCountdown: @ 0x0802CD38
+StartPokeJumpCountdown:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5240,7 +5240,7 @@ StartPokeJumpCountdown: @ 0x0802CD38
 	thumb_func_end StartPokeJumpCountdown
 
 	thumb_func_start IsPokeJumpCountdownRunning
-IsPokeJumpCountdownRunning: @ 0x0802CD5C
+IsPokeJumpCountdownRunning:
 	push {lr}
 	bl IsMinigameCountdownRunning
 	pop {r1}
@@ -5249,7 +5249,7 @@ IsPokeJumpCountdownRunning: @ 0x0802CD5C
 	thumb_func_end IsPokeJumpCountdownRunning
 
 	thumb_func_start StartPokeJumpGfx
-StartPokeJumpGfx: @ 0x0802CD68
+StartPokeJumpGfx:
 	push {r4, lr}
 	ldr r4, _0802CD94
 	str r0, [r4]
@@ -5275,7 +5275,7 @@ _0802CD9C: .4byte LoadPokeJumpGfx
 	thumb_func_end StartPokeJumpGfx
 
 	thumb_func_start FreeWindowsAndDigitObj
-FreeWindowsAndDigitObj: @ 0x0802CDA0
+FreeWindowsAndDigitObj:
 	push {lr}
 	bl FreeAllWindowBuffers
 	bl DigitObjUtil_Free
@@ -5285,7 +5285,7 @@ FreeWindowsAndDigitObj: @ 0x0802CDA0
 	thumb_func_end FreeWindowsAndDigitObj
 
 	thumb_func_start InitPokeJumpGfx
-InitPokeJumpGfx: @ 0x0802CDB0
+InitPokeJumpGfx:
 	movs r1, #0
 	strh r1, [r0, #4]
 	str r1, [r0]
@@ -5295,7 +5295,7 @@ InitPokeJumpGfx: @ 0x0802CDB0
 	thumb_func_end InitPokeJumpGfx
 
 	thumb_func_start SetUpPokeJumpGfxFuncById
-SetUpPokeJumpGfxFuncById: @ 0x0802CDBC
+SetUpPokeJumpGfxFuncById:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r5, #0
@@ -5319,7 +5319,7 @@ _0802CDE0: .4byte sPokeJumpGfxFuncs
 	thumb_func_end SetUpPokeJumpGfxFuncById
 
 	thumb_func_start IsPokeJumpGfxFuncFinished
-IsPokeJumpGfxFuncFinished: @ 0x0802CDE4
+IsPokeJumpGfxFuncFinished:
 	ldr r0, _0802CDF8
 	ldr r0, [r0]
 	ldr r1, [r0]
@@ -5334,7 +5334,7 @@ _0802CDF8: .4byte sPokemonJumpGfx
 	thumb_func_end IsPokeJumpGfxFuncFinished
 
 	thumb_func_start SetUpPokeJumpGfxFunc
-SetUpPokeJumpGfxFunc: @ 0x0802CDFC
+SetUpPokeJumpGfxFunc:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r4, _0802CE1C
@@ -5354,7 +5354,7 @@ _0802CE1C: .4byte sPokemonJumpGfx
 	thumb_func_end SetUpPokeJumpGfxFunc
 
 	thumb_func_start Task_RunPokeJumpGfxFunc
-Task_RunPokeJumpGfxFunc: @ 0x0802CE20
+Task_RunPokeJumpGfxFunc:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -5375,7 +5375,7 @@ _0802CE40: .4byte sPokemonJumpGfx
 	thumb_func_end Task_RunPokeJumpGfxFunc
 
 	thumb_func_start LoadPokeJumpGfx
-LoadPokeJumpGfx: @ 0x0802CE44
+LoadPokeJumpGfx:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r6, _0802CE60
@@ -5543,7 +5543,7 @@ _0802CFCE:
 	thumb_func_end LoadPokeJumpGfx
 
 	thumb_func_start PrintPlayerNamesNoHighlight
-PrintPlayerNamesNoHighlight: @ 0x0802CFD8
+PrintPlayerNamesNoHighlight:
 	push {r4, lr}
 	ldr r4, _0802CFF0
 	ldr r0, [r4]
@@ -5601,7 +5601,7 @@ _0802D03E:
 	thumb_func_end PrintPlayerNamesNoHighlight
 
 	thumb_func_start PrintPlayerNamesWithHighlight
-PrintPlayerNamesWithHighlight: @ 0x0802D044
+PrintPlayerNamesWithHighlight:
 	push {r4, lr}
 	ldr r4, _0802D05C
 	ldr r0, [r4]
@@ -5659,7 +5659,7 @@ _0802D0AA:
 	thumb_func_end PrintPlayerNamesWithHighlight
 
 	thumb_func_start ErasePlayerNames
-ErasePlayerNames: @ 0x0802D0B0
+ErasePlayerNames:
 	push {r4, r5, lr}
 	bl GetNumPokeJumpPlayers
 	lsls r0, r0, #0x10
@@ -5733,7 +5733,7 @@ _0802D138: .4byte sPokemonJumpGfx
 	thumb_func_end ErasePlayerNames
 
 	thumb_func_start Msg_WantToPlayAgain
-Msg_WantToPlayAgain: @ 0x0802D13C
+Msg_WantToPlayAgain:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r5, _0802D154
@@ -5819,7 +5819,7 @@ _0802D1E0:
 	thumb_func_end Msg_WantToPlayAgain
 
 	thumb_func_start Msg_PokemonJumpSavingDontTurnOff
-Msg_PokemonJumpSavingDontTurnOff: @ 0x0802D1E8
+Msg_PokemonJumpSavingDontTurnOff:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r5, _0802D200
@@ -5902,7 +5902,7 @@ _0802D282:
 	thumb_func_end Msg_PokemonJumpSavingDontTurnOff
 
 	thumb_func_start EraseMessage
-EraseMessage: @ 0x0802D28C
+EraseMessage:
 	push {r4, r5, lr}
 	ldr r5, _0802D2A0
 	ldr r0, [r5]
@@ -5941,7 +5941,7 @@ _0802D2D2:
 	thumb_func_end EraseMessage
 
 	thumb_func_start Msg_PokemonJumpSomeoneDroppedOut
-Msg_PokemonJumpSomeoneDroppedOut: @ 0x0802D2D8
+Msg_PokemonJumpSomeoneDroppedOut:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r5, _0802D2F0
@@ -6024,7 +6024,7 @@ _0802D372:
 	thumb_func_end Msg_PokemonJumpSomeoneDroppedOut
 
 	thumb_func_start Msg_PokemonJumpCommunicationStandby
-Msg_PokemonJumpCommunicationStandby: @ 0x0802D37C
+Msg_PokemonJumpCommunicationStandby:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r5, _0802D394
@@ -6107,7 +6107,7 @@ _0802D416:
 	thumb_func_end Msg_PokemonJumpCommunicationStandby
 
 	thumb_func_start DoPokeJumpCountdown
-DoPokeJumpCountdown: @ 0x0802D420
+DoPokeJumpCountdown:
 	push {r4, r5, lr}
 	ldr r5, _0802D434
 	ldr r0, [r5]
@@ -6139,7 +6139,7 @@ _0802D452:
 	thumb_func_end DoPokeJumpCountdown
 
 	thumb_func_start SetUpResetVineGfx
-SetUpResetVineGfx: @ 0x0802D458
+SetUpResetVineGfx:
 	push {lr}
 	ldr r1, _0802D478
 	ldr r0, [r1]
@@ -6160,7 +6160,7 @@ _0802D478: .4byte sPokemonJumpGfx
 	thumb_func_end SetUpResetVineGfx
 
 	thumb_func_start ResetVineGfx
-ResetVineGfx: @ 0x0802D47C
+ResetVineGfx:
 	push {r4, lr}
 	ldr r0, _0802D490
 	ldr r2, [r0]
@@ -6216,7 +6216,7 @@ _0802D4D4:
 	thumb_func_end ResetVineGfx
 
 	thumb_func_start PrintPrizeMessage
-PrintPrizeMessage: @ 0x0802D4DC
+PrintPrizeMessage:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -6285,7 +6285,7 @@ _0802D570: .4byte 0x0000016F
 	thumb_func_end PrintPrizeMessage
 
 	thumb_func_start PrintPrizeFilledBagMessage
-PrintPrizeFilledBagMessage: @ 0x0802D574
+PrintPrizeFilledBagMessage:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x10
@@ -6340,7 +6340,7 @@ _0802D5E8: .4byte gPokemonJumpData_085CCE52
 	thumb_func_end PrintPrizeFilledBagMessage
 
 	thumb_func_start PrintNoRoomForPrizeMessage
-PrintNoRoomForPrizeMessage: @ 0x0802D5EC
+PrintNoRoomForPrizeMessage:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x10
@@ -6395,7 +6395,7 @@ _0802D660: .4byte gPokemonJumpData_085CCE65
 	thumb_func_end PrintNoRoomForPrizeMessage
 
 	thumb_func_start DoPrizeMessageAndFanfare
-DoPrizeMessageAndFanfare: @ 0x0802D664
+DoPrizeMessageAndFanfare:
 	push {r4, lr}
 	ldr r4, _0802D67C
 	ldr r0, [r4]
@@ -6479,7 +6479,7 @@ _0802D6FE:
 	thumb_func_end DoPrizeMessageAndFanfare
 
 	thumb_func_start ClearMessageWindow
-ClearMessageWindow: @ 0x0802D704
+ClearMessageWindow:
 	push {r4, lr}
 	ldr r4, _0802D730
 	ldr r0, [r4]
@@ -6505,7 +6505,7 @@ _0802D730: .4byte sPokemonJumpGfx
 	thumb_func_end ClearMessageWindow
 
 	thumb_func_start RemoveMessageWindow
-RemoveMessageWindow: @ 0x0802D734
+RemoveMessageWindow:
 	push {r4, lr}
 	ldr r4, _0802D744
 	ldr r1, [r4]
@@ -6548,7 +6548,7 @@ _0802D774:
 	thumb_func_end RemoveMessageWindow
 
 	thumb_func_start HandlePlayAgainInput
-HandlePlayAgainInput: @ 0x0802D77C
+HandlePlayAgainInput:
 	push {lr}
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -6559,7 +6559,7 @@ HandlePlayAgainInput: @ 0x0802D77C
 	thumb_func_end HandlePlayAgainInput
 
 	thumb_func_start AddMessageWindow
-AddMessageWindow: @ 0x0802D78C
+AddMessageWindow:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r6, _0802D7F4
@@ -6618,7 +6618,7 @@ _0802D804: .4byte 0x0000FFFF
 	thumb_func_end AddMessageWindow
 
 	thumb_func_start CreatePokeJumpYesNoMenu
-CreatePokeJumpYesNoMenu: @ 0x0802D808
+CreatePokeJumpYesNoMenu:
 	push {r4, r5, lr}
 	sub sp, #0x14
 	lsls r2, r2, #0x18
@@ -6679,7 +6679,7 @@ _0802D880: .4byte 0x0000FFFF
 	thumb_func_end CreatePokeJumpYesNoMenu
 
 	thumb_func_start PrintScoreSuffixes
-PrintScoreSuffixes: @ 0x0802D884
+PrintScoreSuffixes:
 	push {r4, lr}
 	sub sp, #0x10
 	ldr r1, _0802D8E4
@@ -6728,7 +6728,7 @@ _0802D8EC: .4byte gPokemonJumpData_085CCDFB
 	thumb_func_end PrintScoreSuffixes
 
 	thumb_func_start CreateJumpMonSprites
-CreateJumpMonSprites: @ 0x0802D8F0
+CreateJumpMonSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6795,7 +6795,7 @@ _0802D974: .4byte sPokemonJumpGfx
 	thumb_func_end CreateJumpMonSprites
 
 	thumb_func_start SetMonSpriteY
-SetMonSpriteY: @ 0x0802D978
+SetMonSpriteY:
 	ldr r2, _0802D98C
 	ldr r2, [r2]
 	lsls r0, r0, #2
@@ -6811,7 +6811,7 @@ _0802D990: .4byte 0x000081A8
 	thumb_func_end SetMonSpriteY
 
 	thumb_func_start UpdateVineSwing
-UpdateVineSwing: @ 0x0802D994
+UpdateVineSwing:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0802D9BC
@@ -6836,7 +6836,7 @@ _0802D9C0: .4byte gPokemonJumpData_082D1A6B
 	thumb_func_end UpdateVineSwing
 
 	thumb_func_start DoSameJumpTimeBonus
-DoSameJumpTimeBonus: @ 0x0802D9C4
+DoSameJumpTimeBonus:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -6870,7 +6870,7 @@ _0802D9FC: .4byte sPokemonJumpGfx
 	thumb_func_end DoSameJumpTimeBonus
 
 	thumb_func_start InitDigitPrinters
-InitDigitPrinters: @ 0x0802DA00
+InitDigitPrinters:
 	push {r4, lr}
 	sub sp, #0x10
 	mov r1, sp
@@ -6915,7 +6915,7 @@ _0802DA58: .4byte gPokemonJumpData_082D1A80
 	thumb_func_end InitDigitPrinters
 
 	thumb_func_start PrintScore
-PrintScore: @ 0x0802DA5C
+PrintScore:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0
@@ -6926,7 +6926,7 @@ PrintScore: @ 0x0802DA5C
 	thumb_func_end PrintScore
 
 	thumb_func_start PrintJumpsInRow
-PrintJumpsInRow: @ 0x0802DA6C
+PrintJumpsInRow:
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x10
@@ -6939,7 +6939,7 @@ PrintJumpsInRow: @ 0x0802DA6C
 	thumb_func_end PrintJumpsInRow
 
 	thumb_func_start StartMonHitShake
-StartMonHitShake: @ 0x0802DA80
+StartMonHitShake:
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6954,7 +6954,7 @@ _0802DA94: .4byte sPokemonJumpGfx
 	thumb_func_end StartMonHitShake
 
 	thumb_func_start StartMonHitFlash
-StartMonHitFlash: @ 0x0802DA98
+StartMonHitFlash:
 	push {lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -6969,7 +6969,7 @@ _0802DAAC: .4byte sPokemonJumpGfx
 	thumb_func_end StartMonHitFlash
 
 	thumb_func_start IsMonHitShakeActive
-IsMonHitShakeActive: @ 0x0802DAB0
+IsMonHitShakeActive:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _0802DAC0
@@ -6982,7 +6982,7 @@ _0802DAC0: .4byte sPokemonJumpGfx
 	thumb_func_end IsMonHitShakeActive
 
 	thumb_func_start StopMonHitFlash
-StopMonHitFlash: @ 0x0802DAC4
+StopMonHitFlash:
 	push {lr}
 	ldr r0, _0802DAD4
 	ldr r0, [r0]
@@ -6994,7 +6994,7 @@ _0802DAD4: .4byte sPokemonJumpGfx
 	thumb_func_end StopMonHitFlash
 
 	thumb_func_start ResetMonSpriteSubpriorities
-ResetMonSpriteSubpriorities: @ 0x0802DAD8
+ResetMonSpriteSubpriorities:
 	push {lr}
 	ldr r0, _0802DAE8
 	ldr r0, [r0]
@@ -7006,7 +7006,7 @@ _0802DAE8: .4byte sPokemonJumpGfx
 	thumb_func_end ResetMonSpriteSubpriorities
 
 	thumb_func_start StartMonIntroBounce
-StartMonIntroBounce: @ 0x0802DAEC
+StartMonIntroBounce:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _0802DAFC
@@ -7019,7 +7019,7 @@ _0802DAFC: .4byte sPokemonJumpGfx
 	thumb_func_end StartMonIntroBounce
 
 	thumb_func_start IsMonIntroBounceActive
-IsMonIntroBounceActive: @ 0x0802DB00
+IsMonIntroBounceActive:
 	push {lr}
 	ldr r0, _0802DB10
 	ldr r0, [r0]
@@ -7031,7 +7031,7 @@ _0802DB10: .4byte sPokemonJumpGfx
 	thumb_func_end IsMonIntroBounceActive
 
 	thumb_func_start AddPlayerNameWindows
-AddPlayerNameWindows: @ 0x0802DB14
+AddPlayerNameWindows:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	bl GetNumPokeJumpPlayers
@@ -7120,7 +7120,7 @@ _0802DBCC: .4byte sPokemonJumpGfx
 	thumb_func_end AddPlayerNameWindows
 
 	thumb_func_start PrintPokeJumpPlayerName
-PrintPokeJumpPlayerName: @ 0x0802DBD0
+PrintPokeJumpPlayerName:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -7193,7 +7193,7 @@ _0802DC64: .4byte sPokemonJumpGfx
 	thumb_func_end PrintPokeJumpPlayerName
 
 	thumb_func_start PrintPokeJumpPlayerNames
-PrintPokeJumpPlayerNames: @ 0x0802DC68
+PrintPokeJumpPlayerNames:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	bl GetNumPokeJumpPlayers
@@ -7248,7 +7248,7 @@ _0802DCC4:
 	thumb_func_end PrintPokeJumpPlayerNames
 
 	thumb_func_start DrawPokemonJumpPlayerNameWindows
-DrawPokemonJumpPlayerNameWindows: @ 0x0802DCCC
+DrawPokemonJumpPlayerNameWindows:
 	push {r4, r5, lr}
 	bl GetNumPokeJumpPlayers
 	lsls r0, r0, #0x10
@@ -7278,7 +7278,7 @@ _0802DD00: .4byte sPokemonJumpGfx
 	thumb_func_end DrawPokemonJumpPlayerNameWindows
 
 	thumb_func_start ShowBonus
-ShowBonus: @ 0x0802DD04
+ShowBonus:
 	push {r4, lr}
 	adds r1, r0, #0
 	lsls r1, r1, #0x18
@@ -7314,7 +7314,7 @@ _0802DD4C: .4byte Task_UpdateBonus
 	thumb_func_end ShowBonus
 
 	thumb_func_start UpdateBonus
-UpdateBonus: @ 0x0802DD50
+UpdateBonus:
 	push {r4, lr}
 	ldr r4, _0802DD60
 	ldr r0, [r4]
@@ -7347,7 +7347,7 @@ _0802DD82:
 	thumb_func_end UpdateBonus
 
 	thumb_func_start Task_UpdateBonus
-Task_UpdateBonus: @ 0x0802DD88
+Task_UpdateBonus:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -7364,7 +7364,7 @@ _0802DD9C:
 	thumb_func_end Task_UpdateBonus
 
 	thumb_func_start SendPacket_MonInfo
-SendPacket_MonInfo: @ 0x0802DDA4
+SendPacket_MonInfo:
 	push {lr}
 	sub sp, #0xc
 	mov r2, sp
@@ -7385,7 +7385,7 @@ SendPacket_MonInfo: @ 0x0802DDA4
 	thumb_func_end SendPacket_MonInfo
 
 	thumb_func_start RecvPacket_MonInfo
-RecvPacket_MonInfo: @ 0x0802DDC8
+RecvPacket_MonInfo:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -7431,7 +7431,7 @@ _0802DE10:
 	thumb_func_end RecvPacket_MonInfo
 
 	thumb_func_start SendPacket_Unused
-SendPacket_Unused: @ 0x0802DE18
+SendPacket_Unused:
 	push {lr}
 	sub sp, #0xc
 	mov r2, sp
@@ -7446,7 +7446,7 @@ SendPacket_Unused: @ 0x0802DE18
 	thumb_func_end SendPacket_Unused
 
 	thumb_func_start SendPacket_LeaderState
-SendPacket_LeaderState: @ 0x0802DE30
+SendPacket_LeaderState:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -7514,7 +7514,7 @@ _0802DEB0: .4byte 0xFFFF8000
 	thumb_func_end SendPacket_LeaderState
 
 	thumb_func_start RecvPacket_LeaderState
-RecvPacket_LeaderState: @ 0x0802DEB4
+RecvPacket_LeaderState:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -7579,7 +7579,7 @@ _0802DF22:
 	thumb_func_end RecvPacket_LeaderState
 
 	thumb_func_start SendPacket_MemberState
-SendPacket_MemberState: @ 0x0802DF2C
+SendPacket_MemberState:
 	push {r4, lr}
 	sub sp, #0xc
 	mov r4, sp
@@ -7606,7 +7606,7 @@ SendPacket_MemberState: @ 0x0802DF2C
 	thumb_func_end SendPacket_MemberState
 
 	thumb_func_start RecvPacket_MemberStateToLeader
-RecvPacket_MemberStateToLeader: @ 0x0802DF5C
+RecvPacket_MemberStateToLeader:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -7665,7 +7665,7 @@ _0802DFBE:
 	thumb_func_end RecvPacket_MemberStateToLeader
 
 	thumb_func_start RecvPacket_MemberStateToMember
-RecvPacket_MemberStateToMember: @ 0x0802DFC8
+RecvPacket_MemberStateToMember:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -7716,7 +7716,7 @@ _0802E01A:
 	thumb_func_end RecvPacket_MemberStateToMember
 
 	thumb_func_start GetPokeJumpRecords
-GetPokeJumpRecords: @ 0x0802E024
+GetPokeJumpRecords:
 	ldr r0, _0802E030
 	ldr r0, [r0]
 	movs r1, #0xfe
@@ -7724,11 +7724,11 @@ GetPokeJumpRecords: @ 0x0802E024
 	adds r0, r0, r1
 	bx lr
 	.align 2, 0
-_0802E030: .4byte 0x03005AF0
+_0802E030: .4byte gSaveBlock2Ptr
 	thumb_func_end GetPokeJumpRecords
 
 	thumb_func_start ResetPokeJumpResults
-ResetPokeJumpResults: @ 0x0802E034
+ResetPokeJumpResults:
 	push {lr}
 	bl GetPokeJumpRecords
 	movs r1, #0
@@ -7743,7 +7743,7 @@ ResetPokeJumpResults: @ 0x0802E034
 	thumb_func_end ResetPokeJumpResults
 
 	thumb_func_start TryUpdateRecords
-TryUpdateRecords: @ 0x0802E04C
+TryUpdateRecords:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
@@ -7790,7 +7790,7 @@ _0802E09C: .4byte 0x0000270F
 	thumb_func_end TryUpdateRecords
 
 	thumb_func_start IncrementGamesWithMaxPlayers
-IncrementGamesWithMaxPlayers: @ 0x0802E0A0
+IncrementGamesWithMaxPlayers:
 	push {lr}
 	bl GetPokeJumpRecords
 	adds r2, r0, #0
@@ -7808,7 +7808,7 @@ _0802E0B8: .4byte 0x0000270E
 	thumb_func_end IncrementGamesWithMaxPlayers
 
 	thumb_func_start ShowPokemonJumpRecords
-ShowPokemonJumpRecords: @ 0x0802E0BC
+ShowPokemonJumpRecords:
 	push {r4, lr}
 	ldr r4, _0802E0D8
 	adds r0, r4, #0
@@ -7825,7 +7825,7 @@ _0802E0D8: .4byte Task_ShowPokemonJumpRecords
 	thumb_func_end ShowPokemonJumpRecords
 
 	thumb_func_start Task_ShowPokemonJumpRecords
-Task_ShowPokemonJumpRecords: @ 0x0802E0DC
+Task_ShowPokemonJumpRecords:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -7844,7 +7844,7 @@ Task_ShowPokemonJumpRecords: @ 0x0802E0DC
 	beq _0802E10E
 	b _0802E176
 	.align 2, 0
-_0802E100: .4byte 0x03005B68
+_0802E100: .4byte sTaskWork1
 _0802E104:
 	cmp r0, #2
 	beq _0802E134
@@ -7905,7 +7905,7 @@ _0802E176:
 	thumb_func_end Task_ShowPokemonJumpRecords
 
 	thumb_func_start PrintPokemonJumpRecordsText
-PrintPokemonJumpRecordsText: @ 0x0802E17C
+PrintPokemonJumpRecordsText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8028,7 +8028,7 @@ _0802E280: .4byte gPokemonJumpData_082D1B04
 	thumb_func_end PrintPokemonJumpRecordsText
 
 	thumb_func_start TruncateToFirstWordOnly
-TruncateToFirstWordOnly: @ 0x0802E284
+TruncateToFirstWordOnly:
 	push {lr}
 	adds r1, r0, #0
 	b _0802E28C
@@ -8049,7 +8049,7 @@ _0802E29A:
 	thumb_func_end TruncateToFirstWordOnly
 
 	thumb_func_start CreateStaticCountdownTask
-CreateStaticCountdownTask: @ 0x0802E2A0
+CreateStaticCountdownTask:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -8081,12 +8081,12 @@ CreateStaticCountdownTask: @ 0x0802E2A0
 	bx r1
 	.align 2, 0
 _0802E2E0: .4byte Task_StaticCountdown
-_0802E2E4: .4byte 0x03005B60
+_0802E2E4: .4byte gTasks
 _0802E2E8: .4byte gPokemonJumpData_082D1FD4
 	thumb_func_end CreateStaticCountdownTask
 
 	thumb_func_start StartStaticCountdown
-StartStaticCountdown: @ 0x0802E2EC
+StartStaticCountdown:
 	push {lr}
 	ldr r0, _0802E310
 	bl FindTaskIdByFunc
@@ -8105,7 +8105,7 @@ StartStaticCountdown: @ 0x0802E2EC
 	b _0802E31A
 	.align 2, 0
 _0802E310: .4byte Task_StaticCountdown
-_0802E314: .4byte 0x03005B60
+_0802E314: .4byte gTasks
 _0802E318:
 	movs r0, #0
 _0802E31A:
@@ -8115,7 +8115,7 @@ _0802E31A:
 	thumb_func_end StartStaticCountdown
 
 	thumb_func_start IsStaticCountdownRunning
-IsStaticCountdownRunning: @ 0x0802E320
+IsStaticCountdownRunning:
 	push {lr}
 	ldr r0, _0802E330
 	bl FuncIsActiveTask
@@ -8128,7 +8128,7 @@ _0802E330: .4byte Task_StaticCountdown
 	thumb_func_end IsStaticCountdownRunning
 
 	thumb_func_start Task_StaticCountdown
-Task_StaticCountdown: @ 0x0802E334
+Task_StaticCountdown:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -8147,7 +8147,7 @@ Task_StaticCountdown: @ 0x0802E334
 	beq _0802E362
 	b _0802E3B6
 	.align 2, 0
-_0802E358: .4byte 0x03005B68
+_0802E358: .4byte sTaskWork1
 _0802E35C:
 	cmp r0, #4
 	beq _0802E39C
@@ -8201,7 +8201,7 @@ _0802E3BC: .4byte gPokemonJumpData_082D1FD4
 	thumb_func_end Task_StaticCountdown
 
 	thumb_func_start StaticCountdown_CreateSprites
-StaticCountdown_CreateSprites: @ 0x0802E3C0
+StaticCountdown_CreateSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8314,7 +8314,7 @@ _0802E49C: .4byte gSprites
 	thumb_func_end StaticCountdown_CreateSprites
 
 	thumb_func_start Task_StaticCountdown_Init
-Task_StaticCountdown_Init: @ 0x0802E4A0
+Task_StaticCountdown_Init:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -8376,13 +8376,13 @@ Task_StaticCountdown_Init: @ 0x0802E4A0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802E520: .4byte 0x03005B68
+_0802E520: .4byte sTaskWork1
 _0802E524: .4byte gSprites
 _0802E528: .4byte 0x0000FFE0
 	thumb_func_end Task_StaticCountdown_Init
 
 	thumb_func_start Task_StaticCountdown_Free
-Task_StaticCountdown_Free: @ 0x0802E52C
+Task_StaticCountdown_Free:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -8394,7 +8394,7 @@ Task_StaticCountdown_Free: @ 0x0802E52C
 	adds r4, r1, r0
 	b _0802E560
 	.align 2, 0
-_0802E540: .4byte 0x03005B68
+_0802E540: .4byte sTaskWork1
 _0802E544:
 	lsls r0, r5, #1
 	adds r0, r0, r4
@@ -8438,7 +8438,7 @@ _0802E598: .4byte gPokemonJumpData_082D1F64
 	thumb_func_end Task_StaticCountdown_Free
 
 	thumb_func_start SpriteCB_StaticCountdown
-SpriteCB_StaticCountdown: @ 0x0802E59C
+SpriteCB_StaticCountdown:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r0, #0x34
@@ -8473,7 +8473,7 @@ SpriteCB_StaticCountdown: @ 0x0802E59C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0802E5E0: .4byte 0x03005B68
+_0802E5E0: .4byte sTaskWork1
 _0802E5E4: .4byte .LSpriteCB_StaticCountdown_JumpTable
 .LSpriteCB_StaticCountdown_JumpTable: @ jump table
 	.4byte .LSpriteCB_StaticCountdown_Case0 @ case 0
@@ -8577,7 +8577,7 @@ _0802E6AE:
 	thumb_func_end SpriteCB_StaticCountdown
 
 	thumb_func_start Task_StaticCountdown_Start
-Task_StaticCountdown_Start: @ 0x0802E6B4
+Task_StaticCountdown_Start:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -8619,13 +8619,13 @@ Task_StaticCountdown_Start: @ 0x0802E6B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802E708: .4byte 0x03005B68
+_0802E708: .4byte sTaskWork1
 _0802E70C: .4byte gSprites
 _0802E710: .4byte SpriteCB_StaticCountdown
 	thumb_func_end Task_StaticCountdown_Start
 
 	thumb_func_start Task_StaticCountdown_Run
-Task_StaticCountdown_Run: @ 0x0802E714
+Task_StaticCountdown_Run:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -8667,8 +8667,8 @@ _0802E73C:
 	bl Rfu_SendPacket
 	b _0802E77E
 	.align 2, 0
-_0802E768: .4byte 0x03005B68
-_0802E76C: .4byte 0x030031C4
+_0802E768: .4byte sTaskWork1
+_0802E76C: .4byte sLinkWork37
 _0802E770: .4byte sLinkWork23
 _0802E774: .4byte 0x00007FFF
 _0802E778:
@@ -8684,7 +8684,7 @@ _0802E77E:
 	thumb_func_end Task_StaticCountdown_Run
 
 	thumb_func_start StartMinigameCountdown
-StartMinigameCountdown: @ 0x0802E788
+StartMinigameCountdown:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -8730,11 +8730,11 @@ StartMinigameCountdown: @ 0x0802E788
 	bx r0
 	.align 2, 0
 _0802E7E0: .4byte Task_MinigameCountdown
-_0802E7E4: .4byte 0x03005B60
+_0802E7E4: .4byte gTasks
 	thumb_func_end StartMinigameCountdown
 
 	thumb_func_start IsMinigameCountdownRunning
-IsMinigameCountdownRunning: @ 0x0802E7E8
+IsMinigameCountdownRunning:
 	push {lr}
 	ldr r0, _0802E7F8
 	bl FuncIsActiveTask
@@ -8747,7 +8747,7 @@ _0802E7F8: .4byte Task_MinigameCountdown
 	thumb_func_end IsMinigameCountdownRunning
 
 	thumb_func_start Task_MinigameCountdown
-Task_MinigameCountdown: @ 0x0802E7FC
+Task_MinigameCountdown:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -8767,7 +8767,7 @@ Task_MinigameCountdown: @ 0x0802E7FC
 	beq _0802E82A
 	b _0802E8EE
 	.align 2, 0
-_0802E820: .4byte 0x03005B68
+_0802E820: .4byte sTaskWork1
 _0802E824:
 	cmp r0, #2
 	beq _0802E8B0
@@ -8870,7 +8870,7 @@ _0802E8F8: .4byte gSprites
 	thumb_func_end Task_MinigameCountdown
 
 	thumb_func_start RunMinigameCountdownDigitsAnim
-RunMinigameCountdownDigitsAnim: @ 0x0802E8FC
+RunMinigameCountdownDigitsAnim:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9031,7 +9031,7 @@ _0802EA2A:
 	thumb_func_end RunMinigameCountdownDigitsAnim
 
 	thumb_func_start InitStartGraphic
-InitStartGraphic: @ 0x0802EA30
+InitStartGraphic:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -9083,7 +9083,7 @@ _0802EA90: .4byte SpriteCB_MinigameCountdownStart
 	thumb_func_end InitStartGraphic
 
 	thumb_func_start IsStartGraphicAnimRunning
-IsStartGraphicAnimRunning: @ 0x0802EA94
+IsStartGraphicAnimRunning:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -9109,7 +9109,7 @@ _0802EABC: .4byte SpriteCB_MinigameCountdownStart
 	thumb_func_end IsStartGraphicAnimRunning
 
 	thumb_func_start SpriteCB_MinigameCountdownStart
-SpriteCB_MinigameCountdownStart: @ 0x0802EAC0
+SpriteCB_MinigameCountdownStart:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -9236,7 +9236,7 @@ _0802EBB0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MinigameCountdownStart
 
 	thumb_func_start Load321StartGfx
-Load321StartGfx: @ 0x0802EBB4
+Load321StartGfx:
 	push {r4, lr}
 	sub sp, #0x10
 	lsls r1, r1, #0x10
@@ -9279,7 +9279,7 @@ _0802EC08: .4byte 0xFFFF0000
 	thumb_func_end Load321StartGfx
 
 	thumb_func_start CreateNumberSprite
-CreateNumberSprite: @ 0x0802EC0C
+CreateNumberSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9324,7 +9324,7 @@ _0802EC5C: .4byte gPokemonJumpData_082D251C
 	thumb_func_end CreateNumberSprite
 
 	thumb_func_start CreateStartSprite
-CreateStartSprite: @ 0x0802EC60
+CreateStartSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

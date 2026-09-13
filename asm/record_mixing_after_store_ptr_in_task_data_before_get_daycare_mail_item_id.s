@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start GetMultiplayerId_
-GetMultiplayerId_: @ 0x080E6FE8
+GetMultiplayerId_:
 	push {lr}
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
@@ -14,7 +14,7 @@ GetMultiplayerId_: @ 0x080E6FE8
 	thumb_func_end GetMultiplayerId_
 
 	thumb_func_start GetPlayerRecvBuffer
-GetPlayerRecvBuffer: @ 0x080E6FF8
+GetPlayerRecvBuffer:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x10
 	ldr r1, _080E7004
@@ -25,7 +25,7 @@ _080E7004: .4byte gBlockRecvBuffer
 	thumb_func_end GetPlayerRecvBuffer
 
 	thumb_func_start ShufflePlayerIndices
-ShufflePlayerIndices: @ 0x080E7008
+ShufflePlayerIndices:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl GetLinkPlayerCount
@@ -105,7 +105,7 @@ _080E7098: .4byte sPlayerIdxOrders_4Player
 	thumb_func_end ShufflePlayerIndices
 
 	thumb_func_start ReceiveOldManData
-ReceiveOldManData: @ 0x080E709C
+ReceiveOldManData:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -169,7 +169,7 @@ _080E7118: .4byte sRecordMixingWork5
 	thumb_func_end ReceiveOldManData
 
 	thumb_func_start ReceiveBattleTowerData
-ReceiveBattleTowerData: @ 0x080E711C
+ReceiveBattleTowerData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -271,7 +271,7 @@ _080E71CE:
 	thumb_func_end ReceiveBattleTowerData
 
 	thumb_func_start ReceiveLilycoveLadyData
-ReceiveLilycoveLadyData: @ 0x080E71E4
+ReceiveLilycoveLadyData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}

@@ -20,47 +20,47 @@ _start:
 gNintendoLogo:
 	.incbin "graphics/gba_nintendo_logo.bin"
 
-@ 0x080000A0 - 12-byte internal title.
+@ ROM_START + 0xA0 - 12-byte internal title.
 gRomHeaderGameTitle:
 	.ascii "POKEMON EMER"
 
-@ 0x080000AC - 4-byte game code.
+@ ROM_START + 0xAC - 4-byte game code.
 @ BPEJ = Japanese Pokémon Emerald.
 .globl gRomHeaderGameCode
 gRomHeaderGameCode:
 	.ascii "BPEJ"
 
-@ 0x080000B0 - 2-byte maker code.
+@ ROM_START + 0xB0 - 2-byte maker code.
 @ "01" identifies Nintendo.
 gRomHeaderMakerCode:
 	.ascii "01"
 
-@ 0x080000B2 - Fixed header value required by the BIOS.
+@ ROM_START + 0xB2 - Fixed header value required by the BIOS.
 gRomHeaderFixedValue:
 	.byte 0x96
 
-@ 0x080000B3 - Main unit code.
+@ ROM_START + 0xB3 - Main unit code.
 gRomHeaderMainUnitCode:
 	.byte 0
 
-@ 0x080000B4 - Device type.
+@ ROM_START + 0xB4 - Device type.
 gRomHeaderDeviceType:
 	.byte 0
 
-@ 0x080000B5 - 0x080000BB
+@ ROM_START + 0xB5 - ROM_START + 0xBB
 gRomHeaderReserved1:
 	.space 7, 0
 
-@ 0x080000BC - Software revision.
+@ ROM_START + 0xBC - Software revision.
 .globl gRomHeaderSoftwareVersion
 gRomHeaderSoftwareVersion:
 	.byte 0
 
-@ 0x080000BD - Header complement checksum.
+@ ROM_START + 0xBD - Header complement checksum.
 gRomHeaderChecksum:
 	.byte 0x6D
 
-@ 0x080000BE - 0x080000BF
+@ ROM_START + 0xBE - ROM_START + 0xBF
 gRomHeaderReserved2:
 	.space 2, 0
 
@@ -179,7 +179,7 @@ Init_Return:
 .LSystemStackTop: .4byte CRT0_SYSTEM_STACK_TOP
 .LIrqStackTop:    .4byte CRT0_IRQ_STACK_TOP
 .LIntrVector:     .4byte INTR_VECTOR
-@ AgbMain is Thumb code at 0x080003A4.
+@ AgbMain is Thumb code at ROM_START + 0x3A4.
 @ Function pointers to Thumb code store bit 0 as 1.
 .LAgbMainThumb:   .4byte AgbMain + 1
 	arm_func_end Init_Return

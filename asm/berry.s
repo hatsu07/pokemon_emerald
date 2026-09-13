@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ClearEnigmaBerries
-ClearEnigmaBerries: @ 0x080E0B04
+ClearEnigmaBerries:
 	push {lr}
 	sub sp, #4
 	mov r1, sp
@@ -21,13 +21,13 @@ ClearEnigmaBerries: @ 0x080E0B04
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E0B24: .4byte 0x03005AEC
+_080E0B24: .4byte gSaveBlock1Ptr
 _080E0B28: .4byte 0x000031F8
 _080E0B2C: .4byte 0x0100001A
 	thumb_func_end ClearEnigmaBerries
 
 	thumb_func_start SetEnigmaBerry
-SetEnigmaBerry: @ 0x080E0B30
+SetEnigmaBerry:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080E0B54
@@ -47,12 +47,12 @@ _080E0B3E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E0B54: .4byte 0x03005AEC
+_080E0B54: .4byte gSaveBlock1Ptr
 _080E0B58: .4byte 0x000031F8
 	thumb_func_end SetEnigmaBerry
 
 	thumb_func_start GetEnigmaBerryChecksum
-GetEnigmaBerryChecksum: @ 0x080E0B5C
+GetEnigmaBerryChecksum:
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -71,7 +71,7 @@ _080E0B64:
 	thumb_func_end GetEnigmaBerryChecksum
 
 	thumb_func_start IsEnigmaBerryValid
-IsEnigmaBerryValid: @ 0x080E0B78
+IsEnigmaBerryValid:
 	push {r4, lr}
 	ldr r4, _080E0BAC
 	ldr r1, [r4]
@@ -97,7 +97,7 @@ IsEnigmaBerryValid: @ 0x080E0B78
 	movs r0, #1
 	b _080E0BC2
 	.align 2, 0
-_080E0BAC: .4byte 0x03005AEC
+_080E0BAC: .4byte gSaveBlock1Ptr
 _080E0BB0: .4byte 0x0000320C
 _080E0BB4: .4byte 0x3202
 _080E0BB8: .4byte 0x000031F8
@@ -111,7 +111,7 @@ _080E0BC2:
 	thumb_func_end IsEnigmaBerryValid
 
 	thumb_func_start GetBerryInfo
-GetBerryInfo: @ 0x080E0BC8
+GetBerryInfo:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -125,7 +125,7 @@ GetBerryInfo: @ 0x080E0BC8
 	ldr r1, _080E0BE8
 	b _080E0C00
 	.align 2, 0
-_080E0BE4: .4byte 0x03005AEC
+_080E0BE4: .4byte gSaveBlock1Ptr
 _080E0BE8: .4byte 0x000031F8
 _080E0BEC:
 	subs r0, r4, #1
@@ -149,7 +149,7 @@ _080E0C08: .4byte gBerries - 0x1C
 	thumb_func_end GetBerryInfo
 
 	thumb_func_start GetBerryTreeInfo
-GetBerryTreeInfo: @ 0x080E0C0C
+GetBerryTreeInfo:
 	lsls r0, r0, #0x18
 	ldr r1, _080E0C20
 	lsrs r0, r0, #0x15
@@ -160,12 +160,12 @@ GetBerryTreeInfo: @ 0x080E0C0C
 	adds r0, r1, #0
 	bx lr
 	.align 2, 0
-_080E0C20: .4byte 0x03005AEC
+_080E0C20: .4byte gSaveBlock1Ptr
 _080E0C24: .4byte 0x0000169C
 	thumb_func_end GetBerryTreeInfo
 
 	thumb_func_start EventObjectInteractionWaterBerryTree
-EventObjectInteractionWaterBerryTree: @ 0x080E0C28
+EventObjectInteractionWaterBerryTree:
 	push {lr}
 	ldr r0, _080E0C50
 	ldrb r0, [r0]
@@ -185,7 +185,7 @@ EventObjectInteractionWaterBerryTree: @ 0x080E0C28
 	beq _080E0C5E
 	b _080E0C7A
 	.align 2, 0
-_080E0C50: .4byte 0x03005B50
+_080E0C50: .4byte sRuntimeWork21
 _080E0C54:
 	cmp r0, #3
 	beq _080E0C6A
@@ -222,7 +222,7 @@ _080E0C80:
 	thumb_func_end EventObjectInteractionWaterBerryTree
 
 	thumb_func_start IsPlayerFacingEmptyBerryTreePatch
-IsPlayerFacingEmptyBerryTreePatch: @ 0x080E0C84
+IsPlayerFacingEmptyBerryTreePatch:
 	push {lr}
 	bl GetEventObjectScriptPointerPlayerFacing
 	ldr r1, _080E0CAC
@@ -241,7 +241,7 @@ IsPlayerFacingEmptyBerryTreePatch: @ 0x080E0C84
 	b _080E0CB6
 	.align 2, 0
 _080E0CAC: .4byte BerryTreeScript
-_080E0CB0: .4byte 0x03005B50
+_080E0CB0: .4byte sRuntimeWork21
 _080E0CB4:
 	movs r0, #0
 _080E0CB6:
@@ -251,7 +251,7 @@ _080E0CB6:
 	thumb_func_end IsPlayerFacingEmptyBerryTreePatch
 
 	thumb_func_start TryToWaterBerryTree
-TryToWaterBerryTree: @ 0x080E0CBC
+TryToWaterBerryTree:
 	push {lr}
 	bl GetEventObjectScriptPointerPlayerFacing
 	ldr r1, _080E0CD4
@@ -272,7 +272,7 @@ _080E0CDA:
 	thumb_func_end TryToWaterBerryTree
 
 	thumb_func_start ClearBerryTrees
-ClearBerryTrees: @ 0x080E0CE0
+ClearBerryTrees:
 	push {r4, r5, r6, lr}
 	movs r2, #0
 	ldr r6, _080E0D08
@@ -294,13 +294,13 @@ _080E0CEE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E0D08: .4byte 0x03005AEC
+_080E0D08: .4byte gSaveBlock1Ptr
 _080E0D0C: .4byte 0x0000169C
 _080E0D10: .4byte gBlankBerryTree
 	thumb_func_end ClearBerryTrees
 
 	thumb_func_start BerryTreeGrow
-BerryTreeGrow: @ 0x080E0D14
+BerryTreeGrow:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r1, [r4, #1]
@@ -389,7 +389,7 @@ _080E0DB8: .4byte gBlankBerryTree
 	thumb_func_end BerryTreeGrow
 
 	thumb_func_start BerryTreeTimeUpdate
-BerryTreeTimeUpdate: @ 0x080E0DBC
+BerryTreeTimeUpdate:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r2, #0
@@ -430,7 +430,7 @@ _080E0DC2:
 	str r1, [r4, #4]
 	b _080E0E5C
 	.align 2, 0
-_080E0E0C: .4byte 0x03005AEC
+_080E0E0C: .4byte gSaveBlock1Ptr
 _080E0E10: .4byte 0x0000169C
 _080E0E14: .4byte gBlankBerryTree
 _080E0E18:
@@ -479,7 +479,7 @@ _080E0E5C:
 	thumb_func_end BerryTreeTimeUpdate
 
 	thumb_func_start PlantBerryTree
-PlantBerryTree: @ 0x080E0E68
+PlantBerryTree:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -534,7 +534,7 @@ _080E0ECC: .4byte gBlankBerryTree
 	thumb_func_end PlantBerryTree
 
 	thumb_func_start RemoveBerryTree
-RemoveBerryTree: @ 0x080E0ED0
+RemoveBerryTree:
 	lsls r0, r0, #0x18
 	ldr r1, _080E0EEC
 	ldr r2, [r1]
@@ -549,13 +549,13 @@ RemoveBerryTree: @ 0x080E0ED0
 	str r1, [r2, #4]
 	bx lr
 	.align 2, 0
-_080E0EEC: .4byte 0x03005AEC
+_080E0EEC: .4byte gSaveBlock1Ptr
 _080E0EF0: .4byte 0x0000169C
 _080E0EF4: .4byte gBlankBerryTree
 	thumb_func_end RemoveBerryTree
 
 	thumb_func_start GetBerryTypeByBerryTreeId
-GetBerryTypeByBerryTreeId: @ 0x080E0EF8
+GetBerryTypeByBerryTreeId:
 	lsls r0, r0, #0x18
 	ldr r1, _080E0F0C
 	ldr r1, [r1]
@@ -566,12 +566,12 @@ GetBerryTypeByBerryTreeId: @ 0x080E0EF8
 	ldrb r0, [r1]
 	bx lr
 	.align 2, 0
-_080E0F0C: .4byte 0x03005AEC
+_080E0F0C: .4byte gSaveBlock1Ptr
 _080E0F10: .4byte 0x0000169C
 	thumb_func_end GetBerryTypeByBerryTreeId
 
 	thumb_func_start GetStageByBerryTreeId
-GetStageByBerryTreeId: @ 0x080E0F14
+GetStageByBerryTreeId:
 	lsls r0, r0, #0x18
 	ldr r1, _080E0F2C
 	ldr r1, [r1]
@@ -584,12 +584,12 @@ GetStageByBerryTreeId: @ 0x080E0F14
 	lsrs r0, r0, #0x19
 	bx lr
 	.align 2, 0
-_080E0F2C: .4byte 0x03005AEC
+_080E0F2C: .4byte gSaveBlock1Ptr
 _080E0F30: .4byte 0x0000169D
 	thumb_func_end GetStageByBerryTreeId
 
 	thumb_func_start ItemIdToBerryType
-ItemIdToBerryType: @ 0x080E0F34
+ItemIdToBerryType:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -614,7 +614,7 @@ _080E0F56:
 	thumb_func_end ItemIdToBerryType
 
 	thumb_func_start BerryTypeToItemId
-BerryTypeToItemId: @ 0x080E0F5C
+BerryTypeToItemId:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -639,7 +639,7 @@ _080E0F7E:
 	thumb_func_end BerryTypeToItemId
 
 	thumb_func_start GetBerryNameByBerryType
-GetBerryNameByBerryType: @ 0x080E0F84
+GetBerryNameByBerryType:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -657,7 +657,7 @@ GetBerryNameByBerryType: @ 0x080E0F84
 	thumb_func_end GetBerryNameByBerryType
 
 	thumb_func_start ResetBerryTreeSparkleFlag
-ResetBerryTreeSparkleFlag: @ 0x080E0FA4
+ResetBerryTreeSparkleFlag:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -672,7 +672,7 @@ ResetBerryTreeSparkleFlag: @ 0x080E0FA4
 	thumb_func_end ResetBerryTreeSparkleFlag
 
 	thumb_func_start BerryTreeGetNumStagesWatered
-BerryTreeGetNumStagesWatered: @ 0x080E0FBC
+BerryTreeGetNumStagesWatered:
 	push {lr}
 	ldrb r2, [r0, #5]
 	movs r0, #0x10
@@ -709,7 +709,7 @@ _080E0FF2:
 	thumb_func_end BerryTreeGetNumStagesWatered
 
 	thumb_func_start GetNumStagesWateredByBerryTreeId
-GetNumStagesWateredByBerryTreeId: @ 0x080E0FF8
+GetNumStagesWateredByBerryTreeId:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -723,7 +723,7 @@ GetNumStagesWateredByBerryTreeId: @ 0x080E0FF8
 	thumb_func_end GetNumStagesWateredByBerryTreeId
 
 	thumb_func_start CalcBerryYieldInternal
-CalcBerryYieldInternal: @ 0x080E1010
+CalcBerryYieldInternal:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -771,7 +771,7 @@ _080E105A:
 	thumb_func_end CalcBerryYieldInternal
 
 	thumb_func_start CalcBerryYield
-CalcBerryYield: @ 0x080E1064
+CalcBerryYield:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -794,7 +794,7 @@ CalcBerryYield: @ 0x080E1064
 	thumb_func_end CalcBerryYield
 
 	thumb_func_start GetBerryCountByBerryTreeId
-GetBerryCountByBerryTreeId: @ 0x080E1090
+GetBerryCountByBerryTreeId:
 	lsls r0, r0, #0x18
 	ldr r1, _080E10A4
 	ldr r1, [r1]
@@ -806,11 +806,11 @@ GetBerryCountByBerryTreeId: @ 0x080E1090
 	ldrb r0, [r1]
 	bx lr
 	.align 2, 0
-_080E10A4: .4byte 0x03005AEC
+_080E10A4: .4byte gSaveBlock1Ptr
 	thumb_func_end GetBerryCountByBerryTreeId
 
 	thumb_func_start GetStageDurationByBerryType
-GetStageDurationByBerryType: @ 0x080E10A8
+GetStageDurationByBerryType:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -825,7 +825,7 @@ GetStageDurationByBerryType: @ 0x080E10A8
 	thumb_func_end GetStageDurationByBerryType
 
 	thumb_func_start EventObjectInteractionGetBerryTreeData
-EventObjectInteractionGetBerryTreeData: @ 0x080E10C0
+EventObjectInteractionGetBerryTreeData:
 	push {r4, r5, r6, lr}
 	ldr r0, _080E10FC
 	ldrb r0, [r0]
@@ -853,9 +853,9 @@ EventObjectInteractionGetBerryTreeData: @ 0x080E10C0
 	strh r0, [r1]
 	b _080E111A
 	.align 2, 0
-_080E10FC: .4byte 0x03005B50
+_080E10FC: .4byte sRuntimeWork21
 _080E1100: .4byte gSpecialVar_LastTalked
-_080E1104: .4byte 0x03005AEC
+_080E1104: .4byte gSaveBlock1Ptr
 _080E1108: .4byte gSpecialVar_0x8004
 _080E110C:
 	ldr r4, _080E1144
@@ -891,7 +891,7 @@ _080E1150: .4byte gStringVar1
 	thumb_func_end EventObjectInteractionGetBerryTreeData
 
 	thumb_func_start Bag_ChooseBerry
-Bag_ChooseBerry: @ 0x080E1154
+Bag_ChooseBerry:
 	push {lr}
 	ldr r0, _080E1160
 	bl SetMainCallback2
@@ -902,7 +902,7 @@ _080E1160: .4byte CB2_ChooseBerry
 	thumb_func_end Bag_ChooseBerry
 
 	thumb_func_start EventObjectInteractionPlantBerryTree
-EventObjectInteractionPlantBerryTree: @ 0x080E1164
+EventObjectInteractionPlantBerryTree:
 	push {r4, lr}
 	ldr r0, _080E1194
 	ldrh r0, [r0]
@@ -925,11 +925,11 @@ EventObjectInteractionPlantBerryTree: @ 0x080E1164
 	bx r0
 	.align 2, 0
 _080E1194: .4byte gSpecialVar_ItemId
-_080E1198: .4byte 0x03005B50
+_080E1198: .4byte sRuntimeWork21
 	thumb_func_end EventObjectInteractionPlantBerryTree
 
 	thumb_func_start EventObjectInteractionPickBerryTree
-EventObjectInteractionPickBerryTree: @ 0x080E119C
+EventObjectInteractionPickBerryTree:
 	push {r4, r5, r6, lr}
 	ldr r0, _080E11E0
 	ldrb r0, [r0]
@@ -960,12 +960,12 @@ EventObjectInteractionPickBerryTree: @ 0x080E119C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E11E0: .4byte 0x03005B50
+_080E11E0: .4byte sRuntimeWork21
 _080E11E4: .4byte gSpecialVar_0x8004
 	thumb_func_end EventObjectInteractionPickBerryTree
 
 	thumb_func_start EventObjectInteractionRemoveBerryTree
-EventObjectInteractionRemoveBerryTree: @ 0x080E11E8
+EventObjectInteractionRemoveBerryTree:
 	push {lr}
 	ldr r0, _080E1210
 	ldrb r0, [r0]
@@ -983,13 +983,13 @@ EventObjectInteractionRemoveBerryTree: @ 0x080E11E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E1210: .4byte 0x03005B50
+_080E1210: .4byte sRuntimeWork21
 _080E1214: .4byte gSpecialVar_LastTalked
-_080E1218: .4byte 0x03005AEC
+_080E1218: .4byte gSaveBlock1Ptr
 	thumb_func_end EventObjectInteractionRemoveBerryTree
 
 	thumb_func_start PlayerHasBerries
-PlayerHasBerries: @ 0x080E121C
+PlayerHasBerries:
 	push {lr}
 	movs r0, #4
 	bl IsBagPocketNonEmpty
@@ -1000,7 +1000,7 @@ PlayerHasBerries: @ 0x080E121C
 	thumb_func_end PlayerHasBerries
 
 	thumb_func_start ResetBerryTreeSparkleFlags
-ResetBerryTreeSparkleFlags: @ 0x080E122C
+ResetBerryTreeSparkleFlags:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

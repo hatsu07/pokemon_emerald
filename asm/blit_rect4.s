@@ -5,7 +5,7 @@
 
 
 	thumb_func_start BlitBitmapRect4Bit
-BlitBitmapRect4Bit: @ 0x08002AFC
+BlitBitmapRect4Bit:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

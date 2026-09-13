@@ -5,7 +5,7 @@
 
 
 	thumb_func_start mevent_srv_sub_init
-mevent_srv_sub_init: @ 0x0801D6E8
+mevent_srv_sub_init:
 	movs r3, #0
 	strb r1, [r0, #4]
 	strb r2, [r0, #5]

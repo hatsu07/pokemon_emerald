@@ -5,7 +5,7 @@
 
 
 	thumb_func_start CB2_FadeAndDoReset
-CB2_FadeAndDoReset: @ 0x0817AE94
+CB2_FadeAndDoReset:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _0817AEC0

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AnimUnusedIceCrystalThrow
-AnimUnusedIceCrystalThrow: @ 0x0810BF14
+AnimUnusedIceCrystalThrow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -197,7 +197,7 @@ _0810C094: .4byte AnimUnusedIceCrystalThrow_Step
 	thumb_func_end AnimUnusedIceCrystalThrow
 
 	thumb_func_start AnimUnusedIceCrystalThrow_Step
-AnimUnusedIceCrystalThrow_Step: @ 0x0810C098
+AnimUnusedIceCrystalThrow_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -250,7 +250,7 @@ _0810C0F6:
 	thumb_func_end AnimUnusedIceCrystalThrow_Step
 
 	thumb_func_start AnimIcePunchSwirlingParticle
-AnimIcePunchSwirlingParticle: @ 0x0810C0FC
+AnimIcePunchSwirlingParticle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0810C130
@@ -282,7 +282,7 @@ _0810C138: .4byte TranslateSpriteInGrowingCircleOverDuration
 	thumb_func_end AnimIcePunchSwirlingParticle
 
 	thumb_func_start AnimIceBeamParticle
-AnimIceBeamParticle: @ 0x0810C13C
+AnimIceBeamParticle:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -345,7 +345,7 @@ _0810C1C0: .4byte InitAndRunAnimFastLinearTranslation
 	thumb_func_end AnimIceBeamParticle
 
 	thumb_func_start AnimIceEffectParticle
-AnimIceEffectParticle: @ 0x0810C1C4
+AnimIceEffectParticle:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _0810C1DC
@@ -403,7 +403,7 @@ _0810C234: .4byte RunStoredCallbackWhenAffineAnimEnds
 	thumb_func_end AnimIceEffectParticle
 
 	thumb_func_start AnimFlickerIceEffectParticle
-AnimFlickerIceEffectParticle: @ 0x0810C238
+AnimFlickerIceEffectParticle:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0x3e
@@ -437,7 +437,7 @@ _0810C26E:
 	thumb_func_end AnimFlickerIceEffectParticle
 
 	thumb_func_start AnimSwirlingSnowball_Step1
-AnimSwirlingSnowball_Step1: @ 0x0810C274
+AnimSwirlingSnowball_Step1:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -593,7 +593,7 @@ _0810C3AC: .4byte AnimSwirlingSnowball_Step2
 	thumb_func_end AnimSwirlingSnowball_Step1
 
 	thumb_func_start AnimSwirlingSnowball_Step2
-AnimSwirlingSnowball_Step2: @ 0x0810C3B0
+AnimSwirlingSnowball_Step2:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x24]
@@ -644,7 +644,7 @@ _0810C414: .4byte AnimSwirlingSnowball_Step3
 	thumb_func_end AnimSwirlingSnowball_Step2
 
 	thumb_func_start AnimSwirlingSnowball_Step3
-AnimSwirlingSnowball_Step3: @ 0x0810C418
+AnimSwirlingSnowball_Step3:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0810C46C
@@ -712,7 +712,7 @@ _0810C498: .4byte AnimSwirlingSnowball_End
 	thumb_func_end AnimSwirlingSnowball_Step3
 
 	thumb_func_start AnimSwirlingSnowball_End
-AnimSwirlingSnowball_End: @ 0x0810C49C
+AnimSwirlingSnowball_End:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -752,7 +752,7 @@ _0810C4DE:
 	thumb_func_end AnimSwirlingSnowball_End
 
 	thumb_func_start AnimMoveParticleBeyondTarget
-AnimMoveParticleBeyondTarget: @ 0x0810C4E4
+AnimMoveParticleBeyondTarget:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -912,7 +912,7 @@ _0810C624: .4byte AnimWiggleParticleTowardsTarget
 	thumb_func_end AnimMoveParticleBeyondTarget
 
 	thumb_func_start AnimWiggleParticleTowardsTarget
-AnimWiggleParticleTowardsTarget: @ 0x0810C628
+AnimWiggleParticleTowardsTarget:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimFastTranslateLinear
@@ -972,7 +972,7 @@ _0810C692:
 	thumb_func_end AnimWiggleParticleTowardsTarget
 
 	thumb_func_start AnimWaveFromCenterOfTarget
-AnimWaveFromCenterOfTarget: @ 0x0810C698
+AnimWaveFromCenterOfTarget:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -1043,7 +1043,7 @@ _0810C718:
 	thumb_func_end AnimWaveFromCenterOfTarget
 
 	thumb_func_start InitSwirlingFogAnim
-InitSwirlingFogAnim: @ 0x0810C720
+InitSwirlingFogAnim:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _0810C740
@@ -1201,7 +1201,7 @@ _0810C854: .4byte AnimSwirlingFogAnim
 	thumb_func_end InitSwirlingFogAnim
 
 	thumb_func_start AnimSwirlingFogAnim
-AnimSwirlingFogAnim: @ 0x0810C858
+AnimSwirlingFogAnim:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear
@@ -1279,7 +1279,7 @@ _0810C8E8:
 	thumb_func_end AnimSwirlingFogAnim
 
 	thumb_func_start AnimTask_Haze1
-AnimTask_Haze1: @ 0x0810C8F0
+AnimTask_Haze1:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1357,12 +1357,12 @@ _0810C99C: .4byte gBattle_BG1_Y
 _0810C9A0: .4byte gWeatherFogHorizontalTiles
 _0810C9A4: .4byte gBattleAnimFogTilemap
 _0810C9A8: .4byte gFogPalette
-_0810C9AC: .4byte 0x03005B60
+_0810C9AC: .4byte gTasks
 _0810C9B0: .4byte AnimTask_Haze2
 	thumb_func_end AnimTask_Haze1
 
 	thumb_func_start AnimTask_Haze2
-AnimTask_Haze2: @ 0x0810C9B4
+AnimTask_Haze2:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1393,7 +1393,7 @@ _0810C9DE:
 	.align 2, 0
 _0810C9E8: .4byte gBattle_BG1_X
 _0810C9EC: .4byte 0x0000FFFF
-_0810C9F0: .4byte 0x03005B60
+_0810C9F0: .4byte gTasks
 _0810C9F4: .4byte .LAnimTask_Haze2_JumpTable
 .LAnimTask_Haze2_JumpTable: @ jump table
 	.4byte .LAnimTask_Haze2_Case0 @ case 0
@@ -1545,13 +1545,13 @@ _0810CB2A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810CB34: .4byte 0x03005B60
+_0810CB34: .4byte gTasks
 _0810CB38: .4byte gBattle_BG1_X
 _0810CB3C: .4byte gBattle_BG1_Y
 	thumb_func_end AnimTask_Haze2
 
 	thumb_func_start AnimThrowMistBall
-AnimThrowMistBall: @ 0x0810CB40
+AnimThrowMistBall:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _0810CB6C
@@ -1578,7 +1578,7 @@ _0810CB70: .4byte TranslateAnimSpriteToTargetMonLocation
 	thumb_func_end AnimThrowMistBall
 
 	thumb_func_start AnimTask_LoadMistTiles
-AnimTask_LoadMistTiles: @ 0x0810CB74
+AnimTask_LoadMistTiles:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1658,13 +1658,13 @@ _0810CC24: .4byte gBattle_BG1_Y
 _0810CC28: .4byte gWeatherFogHorizontalTiles
 _0810CC2C: .4byte gBattleAnimFogTilemap
 _0810CC30: .4byte gFogPalette
-_0810CC34: .4byte 0x03005B60
+_0810CC34: .4byte gTasks
 _0810CC38: .4byte 0x0000FFFF
 _0810CC3C: .4byte AnimTask_OverlayFogTiles
 	thumb_func_end AnimTask_LoadMistTiles
 
 	thumb_func_start AnimTask_OverlayFogTiles
-AnimTask_OverlayFogTiles: @ 0x0810CC40
+AnimTask_OverlayFogTiles:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1692,7 +1692,7 @@ _0810CC66:
 	mov pc, r0
 	.align 2, 0
 _0810CC70: .4byte gBattle_BG1_X
-_0810CC74: .4byte 0x03005B60
+_0810CC74: .4byte gTasks
 _0810CC78: .4byte .LAnimTask_OverlayFogTiles_JumpTable
 .LAnimTask_OverlayFogTiles_JumpTable: @ jump table
 	.4byte .LAnimTask_OverlayFogTiles_Case0 @ case 0
@@ -1834,13 +1834,13 @@ _0810CD9A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810CDA4: .4byte 0x03005B60
+_0810CDA4: .4byte gTasks
 _0810CDA8: .4byte gBattle_BG1_X
 _0810CDAC: .4byte gBattle_BG1_Y
 	thumb_func_end AnimTask_OverlayFogTiles
 
 	thumb_func_start InitPoisonGasCloudAnim
-InitPoisonGasCloudAnim: @ 0x0810CDB0
+InitPoisonGasCloudAnim:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2019,7 +2019,7 @@ _0810CF20: .4byte MovePoisonGasCloud
 	thumb_func_end InitPoisonGasCloudAnim
 
 	thumb_func_start MovePoisonGasCloud
-MovePoisonGasCloud: @ 0x0810CF24
+MovePoisonGasCloud:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x3c]
@@ -2315,7 +2315,7 @@ _0810D164: .4byte gAnimVisualTaskCount
 	thumb_func_end MovePoisonGasCloud
 
 	thumb_func_start AnimTask_Hail1
-AnimTask_Hail1: @ 0x0810D168
+AnimTask_Hail1:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r0, #2
@@ -2327,12 +2327,12 @@ AnimTask_Hail1: @ 0x0810D168
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_0810D17C: .4byte 0x03005B60
+_0810D17C: .4byte gTasks
 _0810D180: .4byte AnimTask_Hail2
 	thumb_func_end AnimTask_Hail1
 
 	thumb_func_start AnimTask_Hail2
-AnimTask_Hail2: @ 0x0810D184
+AnimTask_Hail2:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2351,7 +2351,7 @@ AnimTask_Hail2: @ 0x0810D184
 	beq _0810D1B2
 	b _0810D22C
 	.align 2, 0
-_0810D1A8: .4byte 0x03005B60
+_0810D1A8: .4byte gTasks
 _0810D1AC:
 	cmp r5, #2
 	beq _0810D21E
@@ -2431,7 +2431,7 @@ _0810D22C:
 	thumb_func_end AnimTask_Hail2
 
 	thumb_func_start GenerateHailParticle
-GenerateHailParticle: @ 0x0810D234
+GenerateHailParticle:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2612,7 +2612,7 @@ _0810D396:
 	thumb_func_end GenerateHailParticle
 
 	thumb_func_start AnimHailBegin
-AnimHailBegin: @ 0x0810D3A8
+AnimHailBegin:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x20]
@@ -2723,11 +2723,11 @@ _0810D482:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810D488: .4byte 0x03005B60
+_0810D488: .4byte gTasks
 	thumb_func_end AnimHailBegin
 
 	thumb_func_start AnimHailContinue
-AnimHailContinue: @ 0x0810D48C
+AnimHailContinue:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -2763,11 +2763,11 @@ _0810D4CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810D4D4: .4byte 0x03005B60
+_0810D4D4: .4byte gTasks
 	thumb_func_end AnimHailContinue
 
 	thumb_func_start InitIceBallAnim
-InitIceBallAnim: @ 0x0810D4D8
+InitIceBallAnim:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, _0810D558
@@ -2837,7 +2837,7 @@ _0810D568: .4byte AnimThrowIceBall
 	thumb_func_end InitIceBallAnim
 
 	thumb_func_start AnimThrowIceBall
-AnimThrowIceBall: @ 0x0810D56C
+AnimThrowIceBall:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TranslateAnimHorizontalArc
@@ -2862,7 +2862,7 @@ _0810D598: .4byte DestroyAnimSprite
 	thumb_func_end AnimThrowIceBall
 
 	thumb_func_start InitIceBallParticle
-InitIceBallParticle: @ 0x0810D59C
+InitIceBallParticle:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldrh r2, [r4, #4]
@@ -2911,7 +2911,7 @@ _0810D5FC: .4byte AnimIceBallParticle
 	thumb_func_end InitIceBallParticle
 
 	thumb_func_start AnimIceBallParticle
-AnimIceBallParticle: @ 0x0810D600
+AnimIceBallParticle:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x30]
@@ -2955,7 +2955,7 @@ _0810D646:
 	thumb_func_end AnimIceBallParticle
 
 	thumb_func_start AnimTask_GetRolloutCounter
-AnimTask_GetRolloutCounter: @ 0x0810D64C
+AnimTask_GetRolloutCounter:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

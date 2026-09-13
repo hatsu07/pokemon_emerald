@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start RecordedBattle_Init
-RecordedBattle_Init: @ 0x08184C50
+RecordedBattle_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -92,7 +92,7 @@ _08184D00: .4byte gBattleResources
 	thumb_func_end RecordedBattle_Init
 
 	thumb_func_start RecordedBattle_SetTrainerInfo
-RecordedBattle_SetTrainerInfo: @ 0x08184D04
+RecordedBattle_SetTrainerInfo:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08184D2C
 	ldrb r0, [r0]
@@ -113,7 +113,7 @@ RecordedBattle_SetTrainerInfo: @ 0x08184D04
 	.align 2, 0
 _08184D2C: .4byte sRecordedBattleRecordMode
 _08184D30: .4byte gRecordedBattleRngSeed
-_08184D34: .4byte 0x03005AE0
+_08184D34: .4byte gRngValue
 _08184D38: .4byte sRecordedBattleFrontierFacility
 _08184D3C: .4byte 0x000040CF
 _08184D40: .4byte sRecordedBattleFrontierBrainSymbol
@@ -176,7 +176,7 @@ _08184D9C:
 	ble _08184D6A
 	b _08184E08
 	.align 2, 0
-_08184DB4: .4byte 0x03005AE0
+_08184DB4: .4byte gRngValue
 _08184DB8: .4byte gRecordedBattleRngSeed
 _08184DBC: .4byte gBattleTypeFlags
 _08184DC0: .4byte gRecordedBattleMultiplayerId
@@ -220,12 +220,12 @@ _08184E08:
 	bx r0
 	.align 2, 0
 _08184E10: .4byte sRecordedBattlePlayers
-_08184E14: .4byte 0x03005AF0
+_08184E14: .4byte gSaveBlock2Ptr
 _08184E18: .4byte gGameLanguage
 	thumb_func_end RecordedBattle_SetTrainerInfo
 
 	thumb_func_start RecordedBattle_SetBattlerAction
-RecordedBattle_SetBattlerAction: @ 0x08184E1C
+RecordedBattle_SetBattlerAction:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -264,7 +264,7 @@ _08184E64: .4byte sBattleRecords
 	thumb_func_end RecordedBattle_SetBattlerAction
 
 	thumb_func_start RecordedBattle_ClearBattlerAction
-RecordedBattle_ClearBattlerAction: @ 0x08184E68
+RecordedBattle_ClearBattlerAction:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -307,7 +307,7 @@ _08184EB0: .4byte sBattleRecords
 	thumb_func_end RecordedBattle_ClearBattlerAction
 
 	thumb_func_start RecordedBattle_GetBattlerAction
-RecordedBattle_GetBattlerAction: @ 0x08184EB4
+RecordedBattle_GetBattlerAction:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -368,7 +368,7 @@ _08184F26:
 	thumb_func_end RecordedBattle_GetBattlerAction
 
 	thumb_func_start GetRecordedBattleMode
-GetRecordedBattleMode: @ 0x08184F30
+GetRecordedBattleMode:
 	ldr r0, _08184F38
 	ldrb r0, [r0]
 	bx lr
@@ -377,7 +377,7 @@ _08184F38: .4byte sRecordedBattleRecordMode
 	thumb_func_end GetRecordedBattleMode
 
 	thumb_func_start RecordedBattle_BufferNewBattlerData
-RecordedBattle_BufferNewBattlerData: @ 0x08184F3C
+RecordedBattle_BufferNewBattlerData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -591,7 +591,7 @@ _081850D4: .4byte sBattlerSavedRecordSizes
 	thumb_func_end RecordedBattle_RecordAllBattlerData
 
 	thumb_func_start GetNextRecordedDataByte
-GetNextRecordedDataByte: @ 0x081850D8
+GetNextRecordedDataByte:
 	ldrb r3, [r2]
 	subs r3, #1
 	strb r3, [r2]
@@ -607,7 +607,7 @@ GetNextRecordedDataByte: @ 0x081850D8
 	thumb_func_end GetNextRecordedDataByte
 
 	thumb_func_start CanCopyRecordedBattleSaveData
-CanCopyRecordedBattleSaveData: @ 0x081850F0
+CanCopyRecordedBattleSaveData:
 	push {r4, r5, lr}
 	movs r0, #0xf8
 	lsls r0, r0, #4
@@ -824,7 +824,7 @@ _0818521A:
 	.align 2, 0
 _08185290: .4byte sRecordedBattleSavedPlayerParty
 _08185294: .4byte sRecordedBattleSavedOpponentParty
-_08185298: .4byte 0x03005AF0
+_08185298: .4byte gSaveBlock2Ptr
 _0818529C: .4byte sRecordedBattlePlayers
 _081852A0: .4byte 0x000004E4
 _081852A4: .4byte 0x000004D4
@@ -1541,7 +1541,7 @@ CopyRecordedBattleFromSave:
 	thumb_func_end CopyRecordedBattleFromSave
 
 	thumb_func_start CB2_RecordedBattleEnd
-CB2_RecordedBattleEnd: @ 0x0818586C
+CB2_RecordedBattleEnd:
 	push {lr}
 	ldr r0, _081858B4
 	ldr r2, [r0]
@@ -1576,7 +1576,7 @@ CB2_RecordedBattleEnd: @ 0x0818586C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081858B4: .4byte 0x03005AF0
+_081858B4: .4byte gSaveBlock2Ptr
 _081858B8: .4byte sRecordedBattleLvlMode
 _081858BC: .4byte 0x00000CA9
 _081858C0: .4byte gBattleOutcome
@@ -1588,7 +1588,7 @@ _081858D4: .4byte sCallback2_AfterRecordedBattle
 	thumb_func_end CB2_RecordedBattleEnd
 
 	thumb_func_start Task_StartAfterCountdown
-Task_StartAfterCountdown: @ 0x081858D8
+Task_StartAfterCountdown:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1615,14 +1615,14 @@ _08185906:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818590C: .4byte 0x03005B60
+_0818590C: .4byte gTasks
 _08185910: .4byte gMain
 _08185914: .4byte CB2_RecordedBattleEnd
 _08185918: .4byte CB2_InitBattle
 	thumb_func_end Task_StartAfterCountdown
 
 	thumb_func_start SetVariablesForRecordedBattle
-SetVariablesForRecordedBattle: @ 0x0818591C
+SetVariablesForRecordedBattle:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1881,7 +1881,7 @@ _08185B1C: .4byte gTrainerBattleOpponent_A
 _08185B20: .4byte gTrainerBattleOpponent_B
 _08185B24: .4byte gPartnerTrainerId
 _08185B28: .4byte gRecordedBattleMultiplayerId
-_08185B2C: .4byte 0x03005AF0
+_08185B2C: .4byte gSaveBlock2Ptr
 _08185B30: .4byte 0x00000CA9
 _08185B34: .4byte sRecordedBattleLvlMode
 _08185B38: .4byte 0x000004FD
@@ -1904,7 +1904,7 @@ _08185B78: .4byte 0x0000051C
 	thumb_func_end SetVariablesForRecordedBattle
 
 	thumb_func_start PlayRecordedBattle
-PlayRecordedBattle: @ 0x08185B7C
+PlayRecordedBattle:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0xf8
@@ -1943,13 +1943,13 @@ _08185BC6:
 	bx r0
 	.align 2, 0
 _08185BD4: .4byte Task_StartAfterCountdown
-_08185BD8: .4byte 0x03005B60
+_08185BD8: .4byte gTasks
 _08185BDC: .4byte sCallback2_AfterRecordedBattle
 _08185BE0: .4byte CB2_RecordedBattle
 	thumb_func_end PlayRecordedBattle
 
 	thumb_func_start CB2_RecordedBattle
-CB2_RecordedBattle: @ 0x08185BE4
+CB2_RecordedBattle:
 	push {lr}
 	bl AnimateSprites
 	bl BuildOamBuffer
@@ -1960,7 +1960,7 @@ CB2_RecordedBattle: @ 0x08185BE4
 	thumb_func_end CB2_RecordedBattle
 
 	thumb_func_start GetRecordedBattleFrontierFacility
-GetRecordedBattleFrontierFacility: @ 0x08185BF8
+GetRecordedBattleFrontierFacility:
 	ldr r0, _08185C00
 	ldrb r0, [r0]
 	bx lr
@@ -1969,7 +1969,7 @@ _08185C00: .4byte sRecordedBattleFrontierFacility
 	thumb_func_end GetRecordedBattleFrontierFacility
 
 	thumb_func_start GetRecordedBattleFronterBrainSymbol
-GetRecordedBattleFronterBrainSymbol: @ 0x08185C04
+GetRecordedBattleFronterBrainSymbol:
 	ldr r0, _08185C0C
 	ldrb r0, [r0]
 	bx lr
@@ -1978,7 +1978,7 @@ _08185C0C: .4byte sRecordedBattleFrontierBrainSymbol
 	thumb_func_end GetRecordedBattleFronterBrainSymbol
 
 	thumb_func_start RecordedBattle_SaveParties
-RecordedBattle_SaveParties: @ 0x08185C10
+RecordedBattle_SaveParties:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r6, _08185C44
@@ -2012,7 +2012,7 @@ _08185C50: .4byte gEnemyParty
 	thumb_func_end RecordedBattle_SaveParties
 
 	thumb_func_start RecordedBattle_RestoreSavedParties
-RecordedBattle_RestoreSavedParties: @ 0x08185C54
+RecordedBattle_RestoreSavedParties:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r6, _08185C88
@@ -2046,7 +2046,7 @@ _08185C94: .4byte sRecordedBattleSavedOpponentParty
 	thumb_func_end RecordedBattle_RestoreSavedParties
 
 	thumb_func_start GetActiveBattlerLinkPlayerGender
-GetActiveBattlerLinkPlayerGender: @ 0x08185C98
+GetActiveBattlerLinkPlayerGender:
 	push {r4, r5, lr}
 	movs r2, #0
 	ldr r0, _08185CC4
@@ -2087,7 +2087,7 @@ _08185CD6:
 	thumb_func_end GetActiveBattlerLinkPlayerGender
 
 	thumb_func_start RecordedBattle_ClearFrontierPassFlag
-RecordedBattle_ClearFrontierPassFlag: @ 0x08185CDC
+RecordedBattle_ClearFrontierPassFlag:
 	ldr r1, _08185CE4
 	movs r0, #0
 	strb r0, [r1]
@@ -2097,7 +2097,7 @@ _08185CE4: .4byte sRecordedBattleFrontierPassFlag
 	thumb_func_end RecordedBattle_ClearFrontierPassFlag
 
 	thumb_func_start RecordedBattle_SetFrontierPassFlagFromHword
-RecordedBattle_SetFrontierPassFlagFromHword: @ 0x08185CE8
+RecordedBattle_SetFrontierPassFlagFromHword:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	ldr r2, _08185D00
@@ -2115,7 +2115,7 @@ _08185D00: .4byte sRecordedBattleFrontierPassFlag
 	thumb_func_end RecordedBattle_SetFrontierPassFlagFromHword
 
 	thumb_func_start RecordedBattle_GetFrontierPassFlag
-RecordedBattle_GetFrontierPassFlag: @ 0x08185D04
+RecordedBattle_GetFrontierPassFlag:
 	ldr r0, _08185D0C
 	ldrb r0, [r0]
 	bx lr
@@ -2124,7 +2124,7 @@ _08185D0C: .4byte sRecordedBattleFrontierPassFlag
 	thumb_func_end RecordedBattle_GetFrontierPassFlag
 
 	thumb_func_start GetBattleSceneInRecordedBattle
-GetBattleSceneInRecordedBattle: @ 0x08185D10
+GetBattleSceneInRecordedBattle:
 	ldr r0, _08185D18
 	ldrb r0, [r0]
 	bx lr
@@ -2133,7 +2133,7 @@ _08185D18: .4byte sRecordedBattleBattleScene
 	thumb_func_end GetBattleSceneInRecordedBattle
 
 	thumb_func_start GetTextSpeedInRecordedBattle
-GetTextSpeedInRecordedBattle: @ 0x08185D1C
+GetTextSpeedInRecordedBattle:
 	ldr r0, _08185D24
 	ldrb r0, [r0]
 	bx lr
@@ -2142,7 +2142,7 @@ _08185D24: .4byte sRecordedBattleTextSpeed
 	thumb_func_end GetTextSpeedInRecordedBattle
 
 	thumb_func_start RecordedBattle_CopyBattlerMoves
-RecordedBattle_CopyBattlerMoves: @ 0x08185D28
+RecordedBattle_CopyBattlerMoves:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _08185D7C
 	ldrb r0, [r4]
@@ -2195,7 +2195,7 @@ _08185D90: .4byte gBattleMons + 0xC
 	thumb_func_end RecordedBattle_CopyBattlerMoves
 
 	thumb_func_start RecordedBattle_CheckMovesetChanges
-RecordedBattle_CheckMovesetChanges: @ 0x08185D94
+RecordedBattle_CheckMovesetChanges:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2718,7 +2718,7 @@ _08186198: .4byte sRecordedBattleAIScripts
 	thumb_func_end GetAiScriptsInRecordedBattle
 
 	thumb_func_start RecordedBattle_SetPlaybackFinished
-RecordedBattle_SetPlaybackFinished: @ 0x0818619C
+RecordedBattle_SetPlaybackFinished:
 	ldr r1, _081861A4
 	movs r0, #1
 	strb r0, [r1]
@@ -2728,7 +2728,7 @@ _081861A4: .4byte sRecordedBattleIsPlaybackFinished
 	thumb_func_end RecordedBattle_SetPlaybackFinished
 
 	thumb_func_start RecordedBattle_CanStopPlayback
-RecordedBattle_CanStopPlayback: @ 0x081861A8
+RecordedBattle_CanStopPlayback:
 	push {lr}
 	movs r1, #0
 	ldr r0, _081861BC
@@ -2745,7 +2745,7 @@ _081861BC: .4byte sRecordedBattleIsPlaybackFinished
 	thumb_func_end RecordedBattle_CanStopPlayback
 
 	thumb_func_start GetRecordedBattleRecordMixFriendName
-GetRecordedBattleRecordMixFriendName: @ 0x081861C0
+GetRecordedBattleRecordMixFriendName:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -2766,7 +2766,7 @@ _081861DC: .4byte sRecordedBattleRecordMixFriendName
 	thumb_func_end GetRecordedBattleRecordMixFriendName
 
 	thumb_func_start GetRecordedBattleRecordMixFriendClass
-GetRecordedBattleRecordMixFriendClass: @ 0x081861E0
+GetRecordedBattleRecordMixFriendClass:
 	ldr r0, _081861E8
 	ldrb r0, [r0]
 	bx lr
@@ -2775,7 +2775,7 @@ _081861E8: .4byte sRecordedBattleRecordMixFriendClass
 	thumb_func_end GetRecordedBattleRecordMixFriendClass
 
 	thumb_func_start GetRecordedBattleApprenticeId
-GetRecordedBattleApprenticeId: @ 0x081861EC
+GetRecordedBattleApprenticeId:
 	ldr r0, _081861F4
 	ldrb r0, [r0]
 	bx lr
@@ -2784,7 +2784,7 @@ _081861F4: .4byte sRecordedBattleApprenticeId
 	thumb_func_end GetRecordedBattleApprenticeId
 
 	thumb_func_start RecordedBattle_SaveBattleOutcome
-RecordedBattle_SaveBattleOutcome: @ 0x081861F8
+RecordedBattle_SaveBattleOutcome:
 	ldr r0, _08186204
 	ldr r1, _08186208
 	ldrb r1, [r1]
@@ -2796,7 +2796,7 @@ _08186208: .4byte gBattleOutcome
 	thumb_func_end RecordedBattle_SaveBattleOutcome
 
 	thumb_func_start GetRecordedBattleEasyChatSpeech
-GetRecordedBattleEasyChatSpeech: @ 0x0818620C
+GetRecordedBattleEasyChatSpeech:
 	ldr r0, _08186210
 	bx lr
 	.align 2, 0
@@ -2820,7 +2820,7 @@ SetControllerToRecordedOpponent:
 	str r1, [r0]
 	bx lr
 	.align 2, 0
-_08186228: .4byte 0x03005AC0
+_08186228: .4byte sRuntimeWork6
 _0818622C: .4byte gActiveBattler
 _08186230: .4byte RecordedOpponentBufferRunCommand
 	thumb_func_end SetControllerToRecordedOpponent
@@ -2895,7 +2895,7 @@ _081862B8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedOpponentCompleteOnBattlerSpriteCallbackDummy
 
 	thumb_func_start RecordedOpponentCompleteOnBankSpriteCallbackDummy2
-RecordedOpponentCompleteOnBankSpriteCallbackDummy2: @ 0x081862BC
+RecordedOpponentCompleteOnBankSpriteCallbackDummy2:
 	push {lr}
 	ldr r2, _081862E4
 	ldr r1, _081862E8
@@ -2924,7 +2924,7 @@ _081862F0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedOpponentCompleteOnBankSpriteCallbackDummy2
 
 	thumb_func_start RecordedOpponentFreeTrainerSpriteAfterSlide
-RecordedOpponentFreeTrainerSpriteAfterSlide: @ 0x081862F4
+RecordedOpponentFreeTrainerSpriteAfterSlide:
 	push {r4, r5, r6, lr}
 	ldr r5, _0818634C
 	ldr r6, _08186350
@@ -2974,7 +2974,7 @@ _08186358: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedOpponentFreeTrainerSpriteAfterSlide
 
 	thumb_func_start RecordedOpponentIntro_DelayAndEnd
-RecordedOpponentIntro_DelayAndEnd: @ 0x0818635C
+RecordedOpponentIntro_DelayAndEnd:
 	push {r4, lr}
 	ldr r4, _0818639C
 	ldr r1, [r4]
@@ -3012,7 +3012,7 @@ _081863A0: .4byte gActiveBattler
 	thumb_func_end RecordedOpponentIntro_DelayAndEnd
 
 	thumb_func_start RecordedOpponentIntro_WaitForShinyAnimAndHealthbox
-RecordedOpponentIntro_WaitForShinyAnimAndHealthbox: @ 0x081863A4
+RecordedOpponentIntro_WaitForShinyAnimAndHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3067,7 +3067,7 @@ _081863D0:
 	.align 2, 0
 _0818640C: .4byte gBattleTypeFlags
 _08186410: .4byte gSprites
-_08186414: .4byte 0x03005AD0
+_08186414: .4byte sRuntimeWork7
 _08186418: .4byte gActiveBattler
 _0818641C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186420: .4byte gBattlerSpriteIds
@@ -3242,13 +3242,13 @@ _08186566:
 	bx r0
 	.align 2, 0
 _08186574: .4byte gSprites
-_08186578: .4byte 0x03005AD0
+_08186578: .4byte sRuntimeWork7
 _0818657C: .4byte gActiveBattler
 _08186580: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186584: .4byte gBattlerSpriteIds
 _08186588: .4byte gBattleSpritesDataPtr
 _0818658C: .4byte 0x000027F9
-_08186590: .4byte 0x03005AC0
+_08186590: .4byte sRuntimeWork6
 _08186594: .4byte RecordedOpponentIntro_DelayAndEnd
 	thumb_func_end RecordedOpponentIntro_WaitForShinyAnimAndHealthbox
 
@@ -3473,8 +3473,8 @@ _08186754: .4byte gActiveBattler
 _08186758: .4byte gBattlerPartyIndexes
 _0818675C: .4byte gEnemyParty
 _08186760: .4byte gBattleTypeFlags
-_08186764: .4byte 0x03005AD0
-_08186768: .4byte 0x030074D0
+_08186764: .4byte sRuntimeWork7
+_08186768: .4byte gMPlayInfo_BGM
 _0818676C:
 	ldr r0, _081867D4
 	ldr r1, _081867D8
@@ -3529,12 +3529,12 @@ _08186796:
 	bne _08186852
 	b _0818684E
 	.align 2, 0
-_081867D4: .4byte 0x030074D0
+_081867D4: .4byte gMPlayInfo_BGM
 _081867D8: .4byte 0x0000FFFF
 _081867DC: .4byte gBattleSpritesDataPtr
 _081867E0: .4byte gActiveBattler
 _081867E4: .4byte gSprites
-_081867E8: .4byte 0x03005ADC
+_081867E8: .4byte sRuntimeWork10
 _081867EC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081867F0: .4byte gBattlerSpriteIds
 _081867F4:
@@ -3707,7 +3707,7 @@ _0818693C:
 	bx r0
 	.align 2, 0
 _08186948: .4byte gSprites
-_0818694C: .4byte 0x03005ADC
+_0818694C: .4byte sRuntimeWork10
 _08186950: .4byte gActiveBattler
 _08186954: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186958: .4byte gBattlerSpriteIds
@@ -3715,7 +3715,7 @@ _0818695C: .4byte gBattleTypeFlags
 _08186960: .4byte gBattlerPartyIndexes
 _08186964: .4byte gEnemyParty
 _08186968: .4byte gBattleSpritesDataPtr
-_0818696C: .4byte 0x03005AC0
+_0818696C: .4byte sRuntimeWork6
 _08186970: .4byte RecordedOpponentIntro_WaitForShinyAnimAndHealthbox
 	thumb_func_end RecordedOpponentIntro_TryShinyAnimShowHealthbox
 
@@ -3809,7 +3809,7 @@ _08186A2C: .4byte 0x000027F9
 	thumb_func_end RecordedOpponentTryShinyAnimAfterMonAnim
 
 	thumb_func_start RecordedOpponentCompleteOnHealthbarDone
-RecordedOpponentCompleteOnHealthbarDone: @ 0x08186A30
+RecordedOpponentCompleteOnHealthbarDone:
 	push {r4, r5, r6, lr}
 	ldr r6, _08186A70
 	ldrb r0, [r6]
@@ -3840,7 +3840,7 @@ RecordedOpponentCompleteOnHealthbarDone: @ 0x08186A30
 	b _08186A7C
 	.align 2, 0
 _08186A70: .4byte gActiveBattler
-_08186A74: .4byte 0x03005AD0
+_08186A74: .4byte sRuntimeWork7
 _08186A78:
 	bl RecordedOpponentBufferExecCompleted
 _08186A7C:
@@ -3851,7 +3851,7 @@ _08186A7C:
 	thumb_func_end RecordedOpponentCompleteOnHealthbarDone
 
 	thumb_func_start RecordedOpponentHideHealthboxAfterMonFaint
-RecordedOpponentHideHealthboxAfterMonFaint: @ 0x08186A84
+RecordedOpponentHideHealthboxAfterMonFaint:
 	push {lr}
 	ldr r2, _08186AB8
 	ldr r0, _08186ABC
@@ -3880,11 +3880,11 @@ _08186AB2:
 _08186AB8: .4byte gSprites
 _08186ABC: .4byte gBattlerSpriteIds
 _08186AC0: .4byte gActiveBattler
-_08186AC4: .4byte 0x03005AD0
+_08186AC4: .4byte sRuntimeWork7
 	thumb_func_end RecordedOpponentHideHealthboxAfterMonFaint
 
 	thumb_func_start RecordedOpponentFreeMonSpriteAfterSwitchOutAnim
-RecordedOpponentFreeMonSpriteAfterSwitchOutAnim: @ 0x08186AC8
+RecordedOpponentFreeMonSpriteAfterSwitchOutAnim:
 	push {r4, r5, r6, lr}
 	ldr r0, _08186B28
 	ldr r0, [r0]
@@ -3934,11 +3934,11 @@ _08186B28: .4byte gBattleSpritesDataPtr
 _08186B2C: .4byte gActiveBattler
 _08186B30: .4byte gBattlerSpriteIds
 _08186B34: .4byte gSprites
-_08186B38: .4byte 0x03005AD0
+_08186B38: .4byte sRuntimeWork7
 	thumb_func_end RecordedOpponentFreeMonSpriteAfterSwitchOutAnim
 
 	thumb_func_start RecordedOpponentCompleteOnInactiveTextPrinter
-RecordedOpponentCompleteOnInactiveTextPrinter: @ 0x08186B3C
+RecordedOpponentCompleteOnInactiveTextPrinter:
 	push {lr}
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -3953,7 +3953,7 @@ _08186B4E:
 	thumb_func_end RecordedOpponentCompleteOnInactiveTextPrinter
 
 	thumb_func_start RecordedOpponentDoHitAnimBlinkSpriteEffect
-RecordedOpponentDoHitAnimBlinkSpriteEffect: @ 0x08186B54
+RecordedOpponentDoHitAnimBlinkSpriteEffect:
 	push {r4, lr}
 	ldr r1, _08186B90
 	ldr r0, _08186B94
@@ -4017,7 +4017,7 @@ _08186BCA:
 	thumb_func_end RecordedOpponentDoHitAnimBlinkSpriteEffect
 
 	thumb_func_start RecordedOpponentSwitchIn_ShowSubstitute
-RecordedOpponentSwitchIn_ShowSubstitute: @ 0x08186BD0
+RecordedOpponentSwitchIn_ShowSubstitute:
 	push {r4, lr}
 	ldr r2, _08186C24
 	ldr r0, _08186C28
@@ -4062,16 +4062,16 @@ _08186C1C:
 	bx r0
 	.align 2, 0
 _08186C24: .4byte gSprites
-_08186C28: .4byte 0x03005AD0
+_08186C28: .4byte sRuntimeWork7
 _08186C2C: .4byte gActiveBattler
 _08186C30: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186C34: .4byte gBattleSpritesDataPtr
-_08186C38: .4byte 0x03005AC0
+_08186C38: .4byte sRuntimeWork6
 _08186C3C: .4byte RecordedOpponentSwitchIn_HandleSoundAndEnd
 	thumb_func_end RecordedOpponentSwitchIn_ShowSubstitute
 
 	thumb_func_start RecordedOpponentSwitchIn_HandleSoundAndEnd
-RecordedOpponentSwitchIn_HandleSoundAndEnd: @ 0x08186C40
+RecordedOpponentSwitchIn_HandleSoundAndEnd:
 	push {r4, lr}
 	ldr r0, _08186CA0
 	ldr r0, [r0]
@@ -4126,12 +4126,12 @@ _08186CA8: .4byte gSprites
 _08186CAC: .4byte gBattlerSpriteIds
 _08186CB0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186CB4: .4byte SpriteCallbackDummy_2
-_08186CB8: .4byte 0x030074D0
+_08186CB8: .4byte gMPlayInfo_BGM
 _08186CBC: .4byte 0x0000FFFF
 	thumb_func_end RecordedOpponentSwitchIn_HandleSoundAndEnd
 
 	thumb_func_start RecordedOpponentSwitchIn_ShowHealthbox
-RecordedOpponentSwitchIn_ShowHealthbox: @ 0x08186CC0
+RecordedOpponentSwitchIn_ShowHealthbox:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _08186D84
 	ldr r0, [r4]
@@ -4230,15 +4230,15 @@ _08186D8C: .4byte gSprites
 _08186D90: .4byte gBattlerSpriteIds
 _08186D94: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186D98: .4byte 0x000027F9
-_08186D9C: .4byte 0x03005AD0
+_08186D9C: .4byte sRuntimeWork7
 _08186DA0: .4byte gBattlerPartyIndexes
 _08186DA4: .4byte gEnemyParty
-_08186DA8: .4byte 0x03005AC0
+_08186DA8: .4byte sRuntimeWork6
 _08186DAC: .4byte RecordedOpponentSwitchIn_ShowSubstitute
 	thumb_func_end RecordedOpponentSwitchIn_ShowHealthbox
 
 	thumb_func_start RecordedOpponentSwitchIn_TryShinyAnim
-RecordedOpponentSwitchIn_TryShinyAnim: @ 0x08186DB0
+RecordedOpponentSwitchIn_TryShinyAnim:
 	push {r4, r5, r6, lr}
 	ldr r6, _08186E54
 	ldr r0, [r6]
@@ -4324,14 +4324,14 @@ _08186E58: .4byte gActiveBattler
 _08186E5C: .4byte gBattlerPartyIndexes
 _08186E60: .4byte gEnemyParty
 _08186E64: .4byte gSprites
-_08186E68: .4byte 0x03005ADC
+_08186E68: .4byte sRuntimeWork10
 _08186E6C: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_08186E70: .4byte 0x03005AC0
+_08186E70: .4byte sRuntimeWork6
 _08186E74: .4byte RecordedOpponentSwitchIn_ShowHealthbox
 	thumb_func_end RecordedOpponentSwitchIn_TryShinyAnim
 
 	thumb_func_start RecordedOpponentCompleteOnFinishedStatusAnimation
-RecordedOpponentCompleteOnFinishedStatusAnimation: @ 0x08186E78
+RecordedOpponentCompleteOnFinishedStatusAnimation:
 	push {lr}
 	ldr r0, _08186EA0
 	ldr r2, [r0]
@@ -4357,7 +4357,7 @@ _08186EA4: .4byte gActiveBattler
 	thumb_func_end RecordedOpponentCompleteOnFinishedStatusAnimation
 
 	thumb_func_start RecordedOpponentCompleteOnFinishedBattleAnimation
-RecordedOpponentCompleteOnFinishedBattleAnimation: @ 0x08186EA8
+RecordedOpponentCompleteOnFinishedBattleAnimation:
 	push {lr}
 	ldr r0, _08186ED0
 	ldr r2, [r0]

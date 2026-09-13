@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start walkrun_is_standing_still
-walkrun_is_standing_still: @ 0x08097D10
+walkrun_is_standing_still:
 	push {lr}
 	ldr r0, _08097D20
 	ldrb r0, [r0, #3]
@@ -23,7 +23,7 @@ _08097D26:
 	thumb_func_end walkrun_is_standing_still
 
 	thumb_func_start Task_FreezePlayer
-Task_FreezePlayer: @ 0x08097D2C
+Task_FreezePlayer:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -41,7 +41,7 @@ _08097D46:
 	thumb_func_end Task_FreezePlayer
 
 	thumb_func_start IsFreezePlayerFinished
-IsFreezePlayerFinished: @ 0x08097D4C
+IsFreezePlayerFinished:
 	push {lr}
 	ldr r0, _08097D64
 	bl FuncIsActiveTask
@@ -62,7 +62,7 @@ _08097D6A:
 	thumb_func_end IsFreezePlayerFinished
 
 	thumb_func_start ScriptFreezeEventObjects
-ScriptFreezeEventObjects: @ 0x08097D70
+ScriptFreezeEventObjects:
 	push {lr}
 	bl FreezeEventObjects
 	ldr r0, _08097D84
@@ -75,7 +75,7 @@ _08097D84: .4byte Task_FreezePlayer
 	thumb_func_end ScriptFreezeEventObjects
 
 	thumb_func_start Task_FreezeSelectedObjectAndPlayer
-Task_FreezeSelectedObjectAndPlayer: @ 0x08097D88
+Task_FreezeSelectedObjectAndPlayer:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -131,13 +131,13 @@ _08097DF0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08097DF8: .4byte 0x03005B60
+_08097DF8: .4byte gTasks
 _08097DFC: .4byte gObjectEvents
-_08097E00: .4byte 0x03005B50
+_08097E00: .4byte sRuntimeWork21
 	thumb_func_end Task_FreezeSelectedObjectAndPlayer
 
 	thumb_func_start IsFreezeSelectedObjectAndPlayerFinished
-IsFreezeSelectedObjectAndPlayerFinished: @ 0x08097E04
+IsFreezeSelectedObjectAndPlayerFinished:
 	push {lr}
 	ldr r0, _08097E1C
 	bl FuncIsActiveTask
@@ -158,7 +158,7 @@ _08097E22:
 	thumb_func_end IsFreezeSelectedObjectAndPlayerFinished
 
 	thumb_func_start LockSelectedEventObject
-LockSelectedEventObject: @ 0x08097E28
+LockSelectedEventObject:
 	push {r4, r5, lr}
 	ldr r4, _08097E6C
 	ldrb r0, [r4]
@@ -192,14 +192,14 @@ _08097E66:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08097E6C: .4byte 0x03005B50
+_08097E6C: .4byte sRuntimeWork21
 _08097E70: .4byte Task_FreezeSelectedObjectAndPlayer
 _08097E74: .4byte gObjectEvents
-_08097E78: .4byte 0x03005B60
+_08097E78: .4byte gTasks
 	thumb_func_end LockSelectedEventObject
 
 	thumb_func_start ScriptUnfreezeEventObjects
-ScriptUnfreezeEventObjects: @ 0x08097E7C
+ScriptUnfreezeEventObjects:
 	push {lr}
 	movs r0, #0xff
 	movs r1, #0
@@ -223,7 +223,7 @@ _08097EA8: .4byte gObjectEvents
 	thumb_func_end ScriptUnfreezeEventObjects
 
 	thumb_func_start ReleaseSelectedObjectAndPlayer
-ReleaseSelectedObjectAndPlayer: @ 0x08097EAC
+ReleaseSelectedObjectAndPlayer:
 	push {r4, lr}
 	ldr r4, _08097EF4
 	ldr r0, _08097EF8
@@ -258,11 +258,11 @@ _08097ECA:
 	bx r0
 	.align 2, 0
 _08097EF4: .4byte gObjectEvents
-_08097EF8: .4byte 0x03005B50
+_08097EF8: .4byte sRuntimeWork21
 	thumb_func_end ReleaseSelectedObjectAndPlayer
 
 	thumb_func_start Special_FaceSelectedObjectToPlayer
-Special_FaceSelectedObjectToPlayer: @ 0x08097EFC
+Special_FaceSelectedObjectToPlayer:
 	push {lr}
 	ldr r0, _08097F18
 	ldrb r1, [r0]
@@ -277,13 +277,13 @@ Special_FaceSelectedObjectToPlayer: @ 0x08097EFC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08097F18: .4byte 0x03005B50
+_08097F18: .4byte sRuntimeWork21
 _08097F1C: .4byte gObjectEvents
 _08097F20: .4byte gSpecialVar_Facing
 	thumb_func_end Special_FaceSelectedObjectToPlayer
 
 	thumb_func_start Special_ClearSelectedObjectHeldMovement
-Special_ClearSelectedObjectHeldMovement: @ 0x08097F24
+Special_ClearSelectedObjectHeldMovement:
 	push {lr}
 	ldr r0, _08097F3C
 	ldrb r1, [r0]
@@ -296,12 +296,12 @@ Special_ClearSelectedObjectHeldMovement: @ 0x08097F24
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08097F3C: .4byte 0x03005B50
+_08097F3C: .4byte sRuntimeWork21
 _08097F40: .4byte gObjectEvents
 	thumb_func_end Special_ClearSelectedObjectHeldMovement
 
 	thumb_func_start Task_FreezeObjectAndPlayer
-Task_FreezeObjectAndPlayer: @ 0x08097F44
+Task_FreezeObjectAndPlayer:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -356,12 +356,12 @@ _08097FAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08097FB0: .4byte 0x03005B60
+_08097FB0: .4byte gTasks
 _08097FB4: .4byte gObjectEvents
 	thumb_func_end Task_FreezeObjectAndPlayer
 
 	thumb_func_start FreezeForApproachingTrainers
-FreezeForApproachingTrainers: @ 0x08097FB8
+FreezeForApproachingTrainers:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -437,9 +437,9 @@ _08098022:
 	strh r0, [r4, #0xa]
 	b _080980A2
 	.align 2, 0
-_08098058: .4byte 0x03005E08
+_08098058: .4byte sTaskWork5
 _0809805C: .4byte Task_FreezeObjectAndPlayer
-_08098060: .4byte 0x03005B60
+_08098060: .4byte gTasks
 _08098064: .4byte gObjectEvents
 _08098068:
 	adds r0, r4, #0
@@ -477,12 +477,12 @@ _080980A2:
 	bx r0
 	.align 2, 0
 _080980B0: .4byte Task_FreezeObjectAndPlayer
-_080980B4: .4byte 0x03005B60
+_080980B4: .4byte gTasks
 _080980B8: .4byte gObjectEvents
 	thumb_func_end FreezeForApproachingTrainers
 
 	thumb_func_start IsFreezeForApproachingTrainersFinished
-IsFreezeForApproachingTrainersFinished: @ 0x080980BC
+IsFreezeForApproachingTrainersFinished:
 	push {lr}
 	ldr r0, _080980D4
 	bl FuncIsActiveTask

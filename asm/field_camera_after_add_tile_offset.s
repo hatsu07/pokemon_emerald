@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start coords8_add
-coords8_add: @ 0x080894E8
+coords8_add:
 	ldrb r3, [r0]
 	adds r3, r3, r1
 	strb r3, [r0]
@@ -15,14 +15,14 @@ coords8_add: @ 0x080894E8
 	thumb_func_end coords8_add
 
 	thumb_func_start move_tilemap_camera_to_upper_left_corner
-move_tilemap_camera_to_upper_left_corner: @ 0x080894F8
+move_tilemap_camera_to_upper_left_corner:
 	push {lr}
 	ldr r0, _08089504
 	bl move_tilemap_camera_to_upper_left_corner_
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089504: .4byte 0x03000E20
+_08089504: .4byte sFieldCameraWork1
 	thumb_func_end move_tilemap_camera_to_upper_left_corner
 
 	thumb_func_start FieldUpdateBgTilemapScroll
@@ -66,13 +66,13 @@ FieldUpdateBgTilemapScroll:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089560: .4byte 0x03000E20
-_08089564: .4byte 0x03000E28
-_08089568: .4byte 0x03000E2A
+_08089560: .4byte sFieldCameraWork1
+_08089564: .4byte sFieldCameraWork2
+_08089568: .4byte sFieldCameraWork3
 	thumb_func_end FieldUpdateBgTilemapScroll
 
 	thumb_func_start GetCameraOffsetWithPan
-GetCameraOffsetWithPan: @ 0x0808956C
+GetCameraOffsetWithPan:
 	push {r4, lr}
 	ldr r3, _0808958C
 	ldr r2, _08089590
@@ -90,9 +90,9 @@ GetCameraOffsetWithPan: @ 0x0808956C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808958C: .4byte 0x03000E20
-_08089590: .4byte 0x03000E28
-_08089594: .4byte 0x03000E2A
+_0808958C: .4byte sFieldCameraWork1
+_08089590: .4byte sFieldCameraWork2
+_08089594: .4byte sFieldCameraWork3
 	thumb_func_end GetCameraOffsetWithPan
 
 	thumb_func_start DrawWholeMapView
@@ -113,13 +113,13 @@ DrawWholeMapView:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080895B8: .4byte 0x03005AEC
+_080895B8: .4byte gSaveBlock1Ptr
 _080895BC: .4byte gMapHeader
-_080895C0: .4byte 0x03000E20
+_080895C0: .4byte sFieldCameraWork1
 	thumb_func_end DrawWholeMapView
 
 	thumb_func_start DrawWholeMapViewInternal
-DrawWholeMapViewInternal: @ 0x080895C4
+DrawWholeMapViewInternal:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -187,7 +187,7 @@ _0808960A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089644: .4byte 0x03000E20
+_08089644: .4byte sFieldCameraWork1
 	thumb_func_end DrawWholeMapViewInternal
 
 	thumb_func_start RedrawMapSlicesForCameraUpdate
@@ -282,11 +282,11 @@ _080896C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080896F0: .4byte 0x03005AEC
+_080896F0: .4byte gSaveBlock1Ptr
 	thumb_func_end RedrawMapSliceNorth
 
 	thumb_func_start RedrawMapSliceSouth
-RedrawMapSliceSouth: @ 0x080896F4
+RedrawMapSliceSouth:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
@@ -324,7 +324,7 @@ _08089712:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808973C: .4byte 0x03005AEC
+_0808973C: .4byte gSaveBlock1Ptr
 	thumb_func_end RedrawMapSliceSouth
 
 	thumb_func_start RedrawMapSliceEast
@@ -372,7 +372,7 @@ _08089760:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089794: .4byte 0x03005AEC
+_08089794: .4byte gSaveBlock1Ptr
 	thumb_func_end RedrawMapSliceEast
 
 	thumb_func_start RedrawMapSliceWest
@@ -431,7 +431,7 @@ _080897CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089800: .4byte 0x03005AEC
+_08089800: .4byte gSaveBlock1Ptr
 	thumb_func_end RedrawMapSliceWest
 
 	thumb_func_start CurrentMapDrawMetatileAt
@@ -461,7 +461,7 @@ _08089830:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089838: .4byte 0x03000E20
+_08089838: .4byte sFieldCameraWork1
 _0808983C: .4byte gMapHeader
 	thumb_func_end CurrentMapDrawMetatileAt
 
@@ -490,7 +490,7 @@ _08089868:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089870: .4byte 0x03000E20
+_08089870: .4byte sFieldCameraWork1
 	thumb_func_end DrawDoorMetatileAt
 
 	thumb_func_start DrawMetatileAt
@@ -550,7 +550,7 @@ _080898D8: .4byte 0xFFFFFE00
 	thumb_func_end DrawMetatileAt
 
 	thumb_func_start DrawMetatile
-DrawMetatile: @ 0x080898DC
+DrawMetatile:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r2, r2, #0x10
@@ -593,8 +593,8 @@ _080898F2:
 	strh r2, [r0]
 	b _080899CA
 	.align 2, 0
-_0808992C: .4byte 0x03005B04
-_08089930: .4byte 0x03005AFC
+_0808992C: .4byte sRuntimeWork15
+_08089930: .4byte sRuntimeWork13
 _08089934:
 	ldr r0, _08089988
 	ldr r0, [r0]
@@ -638,9 +638,9 @@ _08089934:
 	strh r1, [r3]
 	b _080899E6
 	.align 2, 0
-_08089988: .4byte 0x03005B04
-_0808998C: .4byte 0x03005AFC
-_08089990: .4byte 0x03005B00
+_08089988: .4byte sRuntimeWork15
+_0808998C: .4byte sRuntimeWork13
+_08089990: .4byte sRuntimeWork14
 _08089994:
 	ldr r0, _08089A00
 	ldr r0, [r0]
@@ -695,14 +695,14 @@ _080899E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089A00: .4byte 0x03005B04
+_08089A00: .4byte sRuntimeWork15
 _08089A04: .4byte 0x3014
-_08089A08: .4byte 0x03005AFC
-_08089A0C: .4byte 0x03005B00
+_08089A08: .4byte sRuntimeWork13
+_08089A0C: .4byte sRuntimeWork14
 	thumb_func_end DrawMetatile
 
 	thumb_func_start MapPosToBgTilemapOffset
-MapPosToBgTilemapOffset: @ 0x08089A10
+MapPosToBgTilemapOffset:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _08089A40
@@ -730,7 +730,7 @@ _08089A3A:
 	rsbs r0, r0, #0
 	b _08089A52
 	.align 2, 0
-_08089A40: .4byte 0x03005AEC
+_08089A40: .4byte gSaveBlock1Ptr
 _08089A44:
 	ldrb r0, [r4, #3]
 	adds r2, r2, r0
@@ -747,7 +747,7 @@ _08089A52:
 	thumb_func_end MapPosToBgTilemapOffset
 
 	thumb_func_start CameraUpdateCallback
-CameraUpdateCallback: @ 0x08089A58
+CameraUpdateCallback:
 	push {lr}
 	adds r3, r0, #0
 	ldr r2, [r3, #4]
@@ -772,7 +772,7 @@ _08089A7C: .4byte gSprites
 	thumb_func_end CameraUpdateCallback
 
 	thumb_func_start ResetCameraUpdateInfo
-ResetCameraUpdateInfo: @ 0x08089A80
+ResetCameraUpdateInfo:
 	ldr r1, _08089A94
 	movs r0, #0
 	str r0, [r1, #8]
@@ -783,11 +783,11 @@ ResetCameraUpdateInfo: @ 0x08089A80
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08089A94: .4byte 0x03005B30
+_08089A94: .4byte sRuntimeWork20
 	thumb_func_end ResetCameraUpdateInfo
 
 	thumb_func_start InitCameraUpdateCallback
-InitCameraUpdateCallback: @ 0x08089A98
+InitCameraUpdateCallback:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -814,13 +814,13 @@ _08089AB4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08089ACC: .4byte 0x03005B30
+_08089ACC: .4byte sRuntimeWork20
 _08089AD0: .4byte gSprites
 _08089AD4: .4byte CameraUpdateCallback
 	thumb_func_end InitCameraUpdateCallback
 
 	thumb_func_start CameraUpdate
-CameraUpdate: @ 0x08089AD8
+CameraUpdate:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -951,14 +951,14 @@ _08089BB2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089BD8: .4byte 0x03005B30
-_08089BDC: .4byte 0x03000E20
-_08089BE0: .4byte 0x03005B4C
-_08089BE4: .4byte 0x03005B48
+_08089BD8: .4byte sRuntimeWork20
+_08089BDC: .4byte sFieldCameraWork1
+_08089BE0: .4byte gTotalCameraPixelOffsetX
+_08089BE4: .4byte gTotalCameraPixelOffsetY
 	thumb_func_end CameraUpdate
 
 	thumb_func_start MoveCameraAndRedrawMap
-MoveCameraAndRedrawMap: @ 0x08089BE8
+MoveCameraAndRedrawMap:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -983,21 +983,21 @@ MoveCameraAndRedrawMap: @ 0x08089BE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089C1C: .4byte 0x03005B4C
-_08089C20: .4byte 0x03005B48
+_08089C1C: .4byte gTotalCameraPixelOffsetX
+_08089C20: .4byte gTotalCameraPixelOffsetY
 	thumb_func_end MoveCameraAndRedrawMap
 
 	thumb_func_start SetCameraPanningCallback
-SetCameraPanningCallback: @ 0x08089C24
+SetCameraPanningCallback:
 	ldr r1, _08089C2C
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08089C2C: .4byte 0x03000E30
+_08089C2C: .4byte sFieldCameraWork5
 	thumb_func_end SetCameraPanningCallback
 
 	thumb_func_start SetCameraPanning
-SetCameraPanning: @ 0x08089C30
+SetCameraPanning:
 	ldr r2, _08089C40
 	strh r0, [r2]
 	ldr r0, _08089C44
@@ -1007,12 +1007,12 @@ SetCameraPanning: @ 0x08089C30
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
-_08089C40: .4byte 0x03000E28
-_08089C44: .4byte 0x03000E2A
+_08089C40: .4byte sFieldCameraWork2
+_08089C44: .4byte sFieldCameraWork3
 	thumb_func_end SetCameraPanning
 
 	thumb_func_start InstallCameraPanAheadCallback
-InstallCameraPanAheadCallback: @ 0x08089C48
+InstallCameraPanAheadCallback:
 	ldr r1, _08089C64
 	ldr r0, _08089C68
 	str r0, [r1]
@@ -1027,15 +1027,15 @@ InstallCameraPanAheadCallback: @ 0x08089C48
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_08089C64: .4byte 0x03000E30
+_08089C64: .4byte sFieldCameraWork5
 _08089C68: .4byte CameraPanningCB_PanAhead
-_08089C6C: .4byte 0x03000E2C
-_08089C70: .4byte 0x03000E28
-_08089C74: .4byte 0x03000E2A
+_08089C6C: .4byte sFieldCameraWork4
+_08089C70: .4byte sFieldCameraWork2
+_08089C74: .4byte sFieldCameraWork3
 	thumb_func_end InstallCameraPanAheadCallback
 
 	thumb_func_start UpdateCameraPanning
-UpdateCameraPanning: @ 0x08089C78
+UpdateCameraPanning:
 	push {lr}
 	ldr r0, _08089CA8
 	ldr r0, [r0]
@@ -1061,17 +1061,17 @@ _08089C86:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089CA8: .4byte 0x03000E30
+_08089CA8: .4byte sFieldCameraWork5
 _08089CAC: .4byte gSpriteCoordOffsetX
-_08089CB0: .4byte 0x03005B4C
-_08089CB4: .4byte 0x03000E28
+_08089CB0: .4byte gTotalCameraPixelOffsetX
+_08089CB4: .4byte sFieldCameraWork2
 _08089CB8: .4byte gSpriteCoordOffsetY
-_08089CBC: .4byte 0x03005B48
-_08089CC0: .4byte 0x03000E2A
+_08089CBC: .4byte gTotalCameraPixelOffsetY
+_08089CC0: .4byte sFieldCameraWork3
 	thumb_func_end UpdateCameraPanning
 
 	thumb_func_start CameraPanningCB_PanAhead
-CameraPanningCB_PanAhead: @ 0x08089CC4
+CameraPanningCB_PanAhead:
 	push {lr}
 	ldr r0, _08089CD4
 	ldrb r0, [r0]
@@ -1096,7 +1096,7 @@ _08089CD8:
 	b _08089CFE
 	.align 2, 0
 _08089CF0: .4byte gPlayerAvatar
-_08089CF4: .4byte 0x03000E2C
+_08089CF4: .4byte sFieldCameraWork4
 _08089CF8:
 	ldr r1, _08089D20
 	movs r0, #0
@@ -1118,8 +1118,8 @@ _08089CFE:
 	subs r0, r3, #2
 	b _08089D5E
 	.align 2, 0
-_08089D20: .4byte 0x03000E2C
-_08089D24: .4byte 0x03000E2A
+_08089D20: .4byte sFieldCameraWork4
+_08089D24: .4byte sFieldCameraWork3
 _08089D28:
 	cmp r0, #1
 	bne _08089D44
@@ -1133,7 +1133,7 @@ _08089D28:
 	strh r0, [r1]
 	b _08089D60
 	.align 2, 0
-_08089D40: .4byte 0x03000E2A
+_08089D40: .4byte sFieldCameraWork3
 _08089D44:
 	ldr r2, _08089D54
 	ldrh r0, [r2]
@@ -1144,7 +1144,7 @@ _08089D44:
 	adds r0, #2
 	b _08089D5E
 	.align 2, 0
-_08089D54: .4byte 0x03000E2A
+_08089D54: .4byte sFieldCameraWork3
 _08089D58:
 	cmp r1, #0x20
 	ble _08089D60
