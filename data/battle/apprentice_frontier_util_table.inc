@@ -531,64 +531,64 @@ sFrontierUtilFuncs: @ 0x085DD244
 	.4byte ResetSketchedMoves
 	.4byte GetFrontierBrainTrainerPicIndex
 	@ pret/pokeemerald-jp direct xref for 0x085DD2A0: frontier_util.s: ShowTowerResultsWindow
-	.globl gFrontierUtilData_085DD2A0
-gFrontierUtilData_085DD2A0: @ 0x085DD2A0
+	.globl sTowerResultsWindowTemplate
+sTowerResultsWindowTemplate: @ 0x085DD2A0
 	@ analyzed canonical ROM range 0x085DD2A0-0x085DD2A7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x1C01, 0x0F12, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x085DD2A8: frontier_util.s: ShowDomeResultsWindow
-	.globl gFrontierUtilData_085DD2A8
-gFrontierUtilData_085DD2A8: @ 0x085DD2A8
+	.globl sDomeResultsWindowTemplate
+sDomeResultsWindowTemplate: @ 0x085DD2A8
 	@ analyzed canonical ROM range 0x085DD2A8-0x085DD2AF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x1C01, 0x0F12, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x085DD2B0: frontier_util.s: ShowPalaceResultsWindow
-	.globl gFrontierUtilData_085DD2B0
-gFrontierUtilData_085DD2B0: @ 0x085DD2B0
+	.globl sPalaceResultsWindowTemplate
+sPalaceResultsWindowTemplate: @ 0x085DD2B0
 	@ analyzed canonical ROM range 0x085DD2B0-0x085DD2B7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x1C01, 0x0F12, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x085DD2B8: frontier_util.s: ShowPikeResultsWindow
-	.globl gFrontierUtilData_085DD2B8
-gFrontierUtilData_085DD2B8: @ 0x085DD2B8
+	.globl sPikeResultsWindowTemplate
+sPikeResultsWindowTemplate: @ 0x085DD2B8
 	@ analyzed canonical ROM range 0x085DD2B8-0x085DD2BF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x1C01, 0x0F12, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x085DD2C0: frontier_util.s: ShowArenaResultsWindow
-	.globl gFrontierUtilData_085DD2C0
-gFrontierUtilData_085DD2C0: @ 0x085DD2C0
+	.globl sArenaResultsWindowTemplate
+sArenaResultsWindowTemplate: @ 0x085DD2C0
 	@ analyzed canonical ROM range 0x085DD2C0-0x085DD2C7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x1C01, 0x0F12, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x085DD2C8: frontier_util.s: ShowFactoryResultsWindow
-	.globl gFrontierUtilData_085DD2C8
-gFrontierUtilData_085DD2C8: @ 0x085DD2C8
+	.globl sFactoryResultsWindowTemplate
+sFactoryResultsWindowTemplate: @ 0x085DD2C8
 	@ analyzed canonical ROM range 0x085DD2C8-0x085DD2CF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x1C01, 0x0F12, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x085DD2D0: frontier_util.s: ShowPyramidResultsWindow
-	.globl gFrontierUtilData_085DD2D0
-gFrontierUtilData_085DD2D0: @ 0x085DD2D0
+	.globl sPyramidResultsWindowTemplate
+sPyramidResultsWindowTemplate: @ 0x085DD2D0
 	@ analyzed canonical ROM range 0x085DD2D0-0x085DD2D7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x1C01, 0x0F12, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x085DD2D8: frontier_util.s: PrintHallRecords
-	.globl gFrontierUtilData_085DD2D8
-gFrontierUtilData_085DD2D8: @ 0x085DD2D8
+	.globl sHallRecordsWindowTemplate
+sHallRecordsWindowTemplate: @ 0x085DD2D8
 	@ analyzed canonical ROM range 0x085DD2D8-0x085DD2DF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x1B02, 0x0F10, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x085DD2E0: frontier_util.s: ShowRankingHallRecordsWindow
-	.globl gFrontierUtilData_085DD2E0
-gFrontierUtilData_085DD2E0: @ 0x085DD2E0
+	.globl sRankingHallRecordsWindowTemplate
+sRankingHallRecordsWindowTemplate: @ 0x085DD2E0
 	@ analyzed canonical ROM range 0x085DD2E0-0x085DD2E7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4

@@ -847,7 +847,7 @@ ShowTowerResultsWindow:
 	b _081A1D14
 	.align 2, 0
 _081A1CCC: .4byte gRecordsWindowId
-_081A1CD0: .4byte gFrontierUtilData_085DD2A0
+_081A1CD0: .4byte sTowerResultsWindowTemplate
 _081A1CD4: .4byte gStringVar4
 _081A1CD8: .4byte gText_SingleBattleRoomResults
 _081A1CDC:
@@ -1165,7 +1165,7 @@ ShowDomeResultsWindow:
 	b _081A1F80
 	.align 2, 0
 _081A1F68: .4byte gRecordsWindowId
-_081A1F6C: .4byte gFrontierUtilData_085DD2A8
+_081A1F6C: .4byte sDomeResultsWindowTemplate
 _081A1F70: .4byte gStringVar4
 _081A1F74: .4byte gText_FrontierDomeSingleResultsTitle
 _081A1F78:
@@ -1539,7 +1539,7 @@ ShowPalaceResultsWindow:
 	b _081A2298
 	.align 2, 0
 _081A2280: .4byte gRecordsWindowId
-_081A2284: .4byte gFrontierUtilData_085DD2B0
+_081A2284: .4byte sPalaceResultsWindowTemplate
 _081A2288: .4byte gStringVar4
 _081A228C: .4byte gText_FrontierPalaceSingleResultsTitle
 _081A2290:
@@ -1923,7 +1923,7 @@ _081A24FE:
 	bx r0
 	.align 2, 0
 _081A25BC: .4byte gRecordsWindowId
-_081A25C0: .4byte gFrontierUtilData_085DD2B8
+_081A25C0: .4byte sPikeResultsWindowTemplate
 _081A25C4: .4byte gStringVar4
 _081A25C8: .4byte gText_FrontierPikeResultsTitle
 _081A25CC: .4byte gText_Lv502
@@ -2209,7 +2209,7 @@ _081A277A:
 	bx r0
 	.align 2, 0
 _081A2828: .4byte gRecordsWindowId
-_081A282C: .4byte gFrontierUtilData_085DD2C0
+_081A282C: .4byte sArenaResultsWindowTemplate
 _081A2830: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 _081A2834: .4byte gStringVar4
 _081A2838: .4byte gText_FrontierArenaResultsTitle
@@ -2525,7 +2525,7 @@ ShowFactoryResultsWindow:
 	b _081A2AC0
 	.align 2, 0
 _081A2AA8: .4byte gRecordsWindowId
-_081A2AAC: .4byte gFrontierUtilData_085DD2C8
+_081A2AAC: .4byte sFactoryResultsWindowTemplate
 _081A2AB0: .4byte gStringVar4
 _081A2AB4: .4byte gText_FrontierFactorySingleResultsTitle
 _081A2AB8:
@@ -2899,7 +2899,7 @@ _081A2D64:
 	bx r0
 	.align 2, 0
 _081A2DC8: .4byte gRecordsWindowId
-_081A2DCC: .4byte gFrontierUtilData_085DD2D0
+_081A2DCC: .4byte sPyramidResultsWindowTemplate
 _081A2DD0: .4byte gStringVar4
 _081A2DD4: .4byte gText_FrontierPyramidResultsTitle
 _081A2DD8: .4byte gText_Lv502
@@ -3078,7 +3078,7 @@ _081A2EF2:
 	bx r0
 	.align 2, 0
 _081A2F54: .4byte gRecordsWindowId
-_081A2F58: .4byte gFrontierUtilData_085DD2D8
+_081A2F58: .4byte sHallRecordsWindowTemplate
 _081A2F5C: .4byte gStringVar4
 _081A2F60: .4byte gText_LinkContestResults
 _081A2F64: .4byte gText_FrontierRankingFirstPlaceLabel
@@ -6023,7 +6023,7 @@ ShowRankingHallRecordsWindow:
 	bx r0
 	.align 2, 0
 _081A46D8: .4byte gRecordsWindowId
-_081A46DC: .4byte gFrontierUtilData_085DD2E0
+_081A46DC: .4byte sRankingHallRecordsWindowTemplate
 _081A46E0: .4byte gSpecialVar_0x8005
 	thumb_func_end ShowRankingHallRecordsWindow
 
