@@ -1127,7 +1127,7 @@ _08138566:
 	bl MapGridSetMetatileIdAt
 	b _0813859A
 	.align 2, 0
-_08138580: .4byte gFieldSpecialsData_085925B4
+_08138580: .4byte sMauvilleGymSwitchCoords
 _08138584: .4byte gSpecialVar_0x8004
 _08138588: .4byte 0x206
 _0813858C:
@@ -1420,7 +1420,7 @@ _081387F0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081387FC: .4byte gFieldSpecialsData_085925B4
+_081387FC: .4byte sMauvilleGymSwitchCoords
 _08138800: .4byte 0x206
 _08138804: .4byte 0xFFFFFDE0
 _08138808: .4byte .LMauvilleGymSpecial3_JumpTable
@@ -1610,11 +1610,11 @@ Task_PetalburgGym:
 	bl EnableBothScriptContexts
 	b _081389E0
 	.align 2, 0
-_081389C8: .4byte gFieldSpecialsData_085925C4
+_081389C8: .4byte sSlidingDoorNextFrameDelay
 _081389CC: .4byte sSlidingDoorFrame
 _081389D0: .4byte sSlidingDoorNextFrameCounter
 _081389D4: .4byte gSpecialVar_0x8004
-_081389D8: .4byte gFieldSpecialsData_085925CA
+_081389D8: .4byte sPetalburgGymSlidingDoorMetatiles
 _081389DC:
 	adds r0, r2, #1
 	strb r0, [r4]
@@ -1794,7 +1794,7 @@ PetalburgGymSpecial2:
 	bx r0
 	.align 2, 0
 _08138B28: .4byte gSpecialVar_0x8004
-_08138B2C: .4byte gFieldSpecialsData_085925CA
+_08138B2C: .4byte sPetalburgGymSlidingDoorMetatiles
 	thumb_func_end PetalburgGymSpecial2
 
 	thumb_func_start ShowFieldMessageStringVar4

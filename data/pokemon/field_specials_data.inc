@@ -13,22 +13,22 @@ gFieldSpecialsData_085925AC: @ 0x085925AC
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0x00, 0x01, 0x01, 0x00, 0x00, 0xFF, 0xFF, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085925B4: field_specials.s: MauvilleGymSpecial1, MauvilleGymSpecial3
-	.globl gFieldSpecialsData_085925B4
-gFieldSpecialsData_085925B4: @ 0x085925B4
+	.globl sMauvilleGymSwitchCoords
+sMauvilleGymSwitchCoords: @ 0x085925B4
 	@ analyzed canonical ROM range 0x085925B4-0x085925C3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x1607, 0x0000, 0x130B, 0x0000, 0x100A, 0x0000, 0x100F, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085925C4: field_specials.s: Task_PetalburgGym
-	.globl gFieldSpecialsData_085925C4
-gFieldSpecialsData_085925C4: @ 0x085925C4
+	.globl sSlidingDoorNextFrameDelay
+sSlidingDoorNextFrameDelay: @ 0x085925C4
 	@ analyzed canonical ROM range 0x085925C4-0x085925C9
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0x00, 0x01, 0x01, 0x01, 0x01, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085925CA: field_specials.s: PetalburgGymSpecial2, Task_PetalburgGym
-	.globl gFieldSpecialsData_085925CA
-gFieldSpecialsData_085925CA: @ 0x085925CA
+	.globl sPetalburgGymSlidingDoorMetatiles
+sPetalburgGymSlidingDoorMetatiles: @ 0x085925CA
 	@ analyzed canonical ROM range 0x085925CA-0x085925D3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
