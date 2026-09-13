@@ -4542,7 +4542,7 @@ _0804804E:
 _0804805C: .4byte gBattleControllerExecFlags
 _08048060: .4byte gMoveResultFlags
 _08048064: .4byte gBattleCommunication
-_08048068: .4byte gBattleScriptCommandsData_085AB9A0
+_08048068: .4byte gMissStringIds
 _0804806C:
 	movs r0, #1
 	strb r0, [r7, #7]
