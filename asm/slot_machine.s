@@ -605,7 +605,7 @@ SlotMachineSetup_3_0: @ 0x0812A9BC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A9D8: .4byte 0x02021AB4
+_0812A9D8: .4byte gOamLimit
 	thumb_func_end SlotMachineSetup_3_0
 
 	thumb_func_start SlotMachineSetup_4_0

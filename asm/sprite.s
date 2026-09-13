@@ -29,7 +29,7 @@ ResetSpriteData: @ 0x0800668C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080066C8: .4byte 0x02021AB4
+_080066C8: .4byte gOamLimit
 _080066CC: .4byte 0x02021AB6
 _080066D0: .4byte 0x02021B38
 _080066D4: .4byte 0x02021B3A
@@ -597,7 +597,7 @@ _08006AF0:
 	.align 2, 0
 _08006AF8: .4byte sSortedSpriteIds
 _08006AFC: .4byte 0x020205AC
-_08006B00: .4byte 0x02021AB4
+_08006B00: .4byte gOamLimit
 _08006B04: .4byte 0x03002398
 _08006B08: .4byte gDummyOamData
 	thumb_func_end AddSpritesToOamBuffer
@@ -4314,7 +4314,7 @@ AddSpriteToOamBuffer: @ 0x08008598
 	movs r0, #1
 	b _080085F8
 	.align 2, 0
-_080085AC: .4byte 0x02021AB4
+_080085AC: .4byte gOamLimit
 _080085B0:
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
@@ -4381,7 +4381,7 @@ _08008620:
 	movs r0, #1
 	b _080087FE
 	.align 2, 0
-_08008624: .4byte 0x02021AB4
+_08008624: .4byte gOamLimit
 _08008628:
 	adds r0, r3, #0
 	adds r0, #0x42
@@ -4636,7 +4636,7 @@ _080087FE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08008810: .4byte 0x02021AB4
+_08008810: .4byte gOamLimit
 _08008814: .4byte sOamDimensions
 _08008818: .4byte 0x000001FF
 _0800881C: .4byte 0xFFFFFE00
