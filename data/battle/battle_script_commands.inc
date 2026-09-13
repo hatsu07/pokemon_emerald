@@ -438,6 +438,7 @@ sSpriteTemplate_MonIconOnLvlUpBanner:
 	@ pret/pokeemerald-jp direct xref for 0x082ECD5C: battle_script_commands.s: atk77_setprotectlike
 	.globl gBattleScriptCommandsData_082ECD5C
 gBattleScriptCommandsData_082ECD5C: @ 0x082ECD5C
+.globl sProtectSuccessRates
 sProtectSuccessRates:
 	.2byte 0xFFFF, 0x7FFF, 0x3FFF, 0x1FFF @ USHRT_MAX, /2, /4, /8
 

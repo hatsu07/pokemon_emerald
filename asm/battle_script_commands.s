@@ -19716,7 +19716,7 @@ _0804FA68: .4byte gBattlerAttacker
 _0804FA6C: .4byte gDisableStructs
 _0804FA70: .4byte gCurrentTurnActionNumber
 _0804FA74: .4byte gBattlersCount
-_0804FA78: .4byte gBattleScriptCommandsData_082ECD5C
+_0804FA78: .4byte sProtectSuccessRates
 _0804FA7C: .4byte gBattleMoves
 _0804FA80: .4byte gCurrentMove
 _0804FA84: .4byte gProtectStructs
