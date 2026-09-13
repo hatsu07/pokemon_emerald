@@ -3583,7 +3583,7 @@ _080DC7B6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DC7DC: .4byte 0x0201A004
+_080DC7DC: .4byte sContestAppealMoveScratch
 _080DC7E0: .4byte gContestantTurnOrder
 	thumb_func_end DrawContestantWindows
 
@@ -5432,7 +5432,7 @@ _080DD61E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DD624: .4byte 0x02018000
+_080DD624: .4byte sContestBgTilemapBufferA
 _080DD628: .4byte 0x06002000
 _080DD62C: .4byte 0x03005B60
 _080DD630: .4byte gContestResources

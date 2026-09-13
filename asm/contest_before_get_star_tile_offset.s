@@ -137,7 +137,7 @@ _080D6FB0: .4byte gContestAudienceGfx
 _080D6FB4: .4byte 0x06002000
 _080D6FB8: .4byte gContestAudienceTilemap
 _080D6FBC: .4byte gContestInterfaceAudiencePalette
-_080D6FC0: .4byte 0x0201A004
+_080D6FC0: .4byte sContestAppealMoveScratch
 _080D6FC4: .4byte gContestantTurnOrder
 	thumb_func_end LoadContestBgAfterMoveAnim
 
@@ -1036,7 +1036,7 @@ _080D7720:
 	.align 2, 0
 _080D7740: .4byte gContestAudienceGfx
 _080D7744: .4byte 0x06002000
-_080D7748: .4byte 0x02018000
+_080D7748: .4byte sContestBgTilemapBufferA
 _080D774C: .4byte 0x040000D4
 _080D7750: .4byte 0x84000400
 .LSetupContestGraphics_Case3:
@@ -1128,7 +1128,7 @@ _080D7814: .4byte gPlttBufferUnfaded + 0x100
 _080D7818: .4byte 0x04000008
 _080D781C: .4byte gContestPlayerMonIndex
 _080D7820: .4byte 0xFFFFFF00
-_080D7824: .4byte 0x0201A004
+_080D7824: .4byte sContestAppealMoveScratch
 _080D7828: .4byte 0x040000D4
 _080D782C: .4byte 0x84000080
 .LSetupContestGraphics_Case6:
@@ -1551,7 +1551,7 @@ _080D7BCC: .4byte 0x03005B60
 _080D7BD0: .4byte gBattle_BG0_Y
 _080D7BD4: .4byte gBattle_BG2_Y
 _080D7BD8: .4byte gPlttBufferUnfaded
-_080D7BDC: .4byte 0x0201A204
+_080D7BDC: .4byte sContestTilemapBufferA
 _080D7BE0: .4byte 0x040000D4
 _080D7BE4: .4byte 0x84000100
 _080D7BE8: .4byte gDisplayedStringBattle
@@ -5385,7 +5385,7 @@ Task_RestorePlttBufferUnfaded: @ 0x080D9B38
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080D9B64: .4byte 0x0201A204
+_080D9B64: .4byte sContestTilemapBufferA
 _080D9B68: .4byte gPlttBufferUnfaded
 _080D9B6C: .4byte 0x040000D4
 _080D9B70: .4byte 0x84000100
