@@ -17,7 +17,7 @@ MailboxMenu_Alloc: @ 0x081D1340
 	movs r0, #0
 	b _081D1376
 	.align 2, 0
-_081D1358: .4byte 0x0203CC18
+_081D1358: .4byte sMailboxList
 _081D135C:
 	movs r2, #0
 	ldr r4, _081D137C
@@ -38,7 +38,7 @@ _081D1376:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D137C: .4byte 0x0203CC14
+_081D137C: .4byte sMailboxWindowIds
 	thumb_func_end MailboxMenu_Alloc
 
 	thumb_func_start MailboxMenu_AddWindow
@@ -65,7 +65,7 @@ _081D13A4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D13AC: .4byte 0x0203CC14
+_081D13AC: .4byte sMailboxWindowIds
 _081D13B0: .4byte gMenuSpecializedData_085F7AF4
 	thumb_func_end MailboxMenu_AddWindow
 
@@ -90,7 +90,7 @@ MailboxMenu_RemoveWindow: @ 0x081D13B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D13E0: .4byte 0x0203CC14
+_081D13E0: .4byte sMailboxWindowIds
 	thumb_func_end MailboxMenu_RemoveWindow
 
 	thumb_func_start MailboxMenu_GetWindowId
@@ -102,7 +102,7 @@ MailboxMenu_GetWindowId: @ 0x081D13E4
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_081D13F0: .4byte 0x0203CC14
+_081D13F0: .4byte sMailboxWindowIds
 	thumb_func_end MailboxMenu_GetWindowId
 
 	thumb_func_start MailboxMenu_CreateList
@@ -198,10 +198,10 @@ _081D1440:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D14A8: .4byte 0x0203CC18
+_081D14A8: .4byte sMailboxList
 _081D14AC: .4byte gText_Exit
 _081D14B0: .4byte 0x03006050
-_081D14B4: .4byte 0x0203CC14
+_081D14B4: .4byte sMailboxWindowIds
 _081D14B8: .4byte 0x03005AEC
 _081D14BC: .4byte 0x00002CB8
 _081D14C0: .4byte MailboxMenu_MoveCursorFunc
@@ -257,7 +257,7 @@ MailboxMenu_Free: @ 0x081D1508
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D1518: .4byte 0x0203CC18
+_081D1518: .4byte sMailboxList
 	thumb_func_end MailboxMenu_Free
 
 	thumb_func_start ConditionGraph_Init
