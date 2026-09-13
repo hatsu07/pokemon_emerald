@@ -1175,7 +1175,7 @@ _081C7732:
 	.align 2, 0
 _081C7738: .4byte gPokenavMainMenuData_085F1460
 _081C773C: .4byte gPokenavMainMenuData_085F021C
-_081C7740: .4byte 0x0201D000
+_081C7740: .4byte gDecompressionBuffer + 0x1000
 _081C7744: .4byte 0x06010800
 	thumb_func_end LoadLeftHeaderGfxForSubMenu
 

@@ -619,7 +619,7 @@ _081758D4: .4byte 0x000007FF
 _081758D8: .4byte sCreditsBgTilemapBufferB
 _081758DC: .4byte gCreditsData_085C79C8
 _081758E0: .4byte 0xFFFFF000
-_081758E4: .4byte 0x0201D000
+_081758E4: .4byte sCreditsBgTilemapBufferA
 _081758E8: .4byte 0x000053FF
 _081758EC: .4byte 0x0000529F
 _081758F0: .4byte 0x00007E94
