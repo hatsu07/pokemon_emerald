@@ -228,24 +228,22 @@ sPokemonJumpSpriteTemplate_Star: @ 0x082CF898
 	@ analyzed canonical ROM range 0x082CF898-0x082CF8AF
 	rodata_sprite_template 0x000A, 0x0005, 0x082CF864, 0x082CF890, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082CF8B0: pokemon_jump.s: LoadPokeJumpGfx
-	.globl gPokemonJumpData_082CF8B0
-gPokemonJumpData_082CF8B0: @ 0x082CF8B0
+	.globl sPokemonJumpInterfacePal
+sPokemonJumpInterfacePal: @ 0x082CF8B0
 	@ analyzed canonical ROM range 0x082CF8B0-0x082CF8CF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0000, 0x7FDE, 0x0000, 0x6B7B, 0x0E7F, 0x5F7F, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x082CF8D0: pokemon_jump.s: LoadPokeJumpGfx
-	.globl gPokemonJumpData_082CF8D0
-gPokemonJumpData_082CF8D0: @ 0x082CF8D0
+	.globl sPokemonJumpBgPal
+sPokemonJumpBgPal: @ 0x082CF8D0
 	@ analyzed canonical ROM range 0x082CF8D0-0x082CF8EF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x73, 0x62, 0x6D, 0x4F, 0x8D, 0x73, 0x91, 0x7F, 0xB3, 0x7F, 0xD8, 0x7F, 0x57, 0x43, 0x5C, 0x3B
 	.byte 0x9D, 0x43, 0xDE, 0x4F, 0x7B, 0x57, 0x8D, 0x57, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C, 0x1F, 0x7C
 	@ pret/pokeemerald-jp direct xref for 0x082CF8F0: pokemon_jump.s: LoadPokeJumpGfx
-	.globl gPokemonJumpData_082CF8F0
-gPokemonJumpData_082CF8F0:
 	.globl gPokemonJumpBgGfx
 	@ exact GBA LZ77 from editable graphics/pokemon_jump/bg.png: compressed=0x22C, decompressed=0x7E0
 gPokemonJumpBgGfx:
@@ -255,8 +253,6 @@ gPokemonJumpBgGfx:
 	.error "gPokemonJumpBgGfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082CFB1C: pokemon_jump.s: LoadPokeJumpGfx
-	.globl gPokemonJumpData_082CFB1C
-gPokemonJumpData_082CFB1C:
 	.globl gPokemonJumpBgTilemap
 	@ exact GBA LZ77 from editable graphics/pokemon_jump/bg.tilemap.u16: compressed=0x1B0, decompressed=0x500
 gPokemonJumpBgTilemap:
@@ -266,16 +262,14 @@ gPokemonJumpBgTilemap:
 	.error "gPokemonJumpBgTilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082CFCCC: pokemon_jump.s: LoadPokeJumpGfx
-	.globl gPokemonJumpData_082CFCCC
-gPokemonJumpData_082CFCCC: @ 0x082CFCCC
+	.globl sPokemonJumpVenusaurPal
+sPokemonJumpVenusaurPal: @ 0x082CFCCC
 	@ analyzed canonical ROM range 0x082CFCCC-0x082CFCEB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x5A, 0x6B, 0x84, 0x19, 0x6C, 0x3A, 0x2B, 0x4B, 0xB1, 0x5F, 0xF1, 0x00, 0xB7, 0x19, 0x42, 0x08
 	.byte 0x3C, 0x21, 0x1F, 0x3A, 0xD3, 0x47, 0x3B, 0x1B, 0xBF, 0x2B, 0x88, 0x0E, 0x2D, 0x23, 0xFF, 0x7F
 	@ pret/pokeemerald-jp direct xref for 0x082CFCEC: pokemon_jump.s: LoadPokeJumpGfx
-	.globl gPokemonJumpData_082CFCEC
-gPokemonJumpData_082CFCEC:
 	.globl gPokemonJumpVenusaurGfx
 	@ exact GBA LZ77 from editable graphics/pokemon_jump/venusaur.png: compressed=0x950, decompressed=0x1000
 gPokemonJumpVenusaurGfx:
@@ -285,8 +279,6 @@ gPokemonJumpVenusaurGfx:
 	.error "gPokemonJumpVenusaurGfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082D063C: pokemon_jump.s: LoadPokeJumpGfx
-	.globl gPokemonJumpData_082D063C
-gPokemonJumpData_082D063C:
 	.globl gPokemonJumpVenusaurTilemap
 	@ exact GBA LZ77 from editable graphics/pokemon_jump/venusaur.tilemap.u16: compressed=0x3B8, decompressed=0x1000
 gPokemonJumpVenusaurTilemap:
@@ -296,16 +288,14 @@ gPokemonJumpVenusaurTilemap:
 	.error "gPokemonJumpVenusaurTilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082D09F4: pokemon_jump.s: LoadPokeJumpGfx
-	.globl gPokemonJumpData_082D09F4
-gPokemonJumpData_082D09F4: @ 0x082D09F4
+	.globl sPokemonJumpBonusesPal
+sPokemonJumpBonusesPal: @ 0x082D09F4
 	@ analyzed canonical ROM range 0x082D09F4-0x082D0A13
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x73, 0x62, 0x12, 0x3B, 0x75, 0x3F, 0xDA, 0x1E, 0x3D, 0x23, 0x9C, 0x42, 0xFE, 0x56, 0x8C, 0x29
 	.byte 0x54, 0x2E, 0xF9, 0x2A, 0xBF, 0x27, 0x93, 0x72, 0x6B, 0x35, 0x55, 0x36, 0x3C, 0x3F, 0xF6, 0x7A
 	@ pret/pokeemerald-jp direct xref for 0x082D0A14: pokemon_jump.s: LoadPokeJumpGfx
-	.globl gPokemonJumpData_082D0A14
-gPokemonJumpData_082D0A14:
 	.globl gPokemonJumpBonusesGfx
 	@ exact GBA LZ77 from editable graphics/pokemon_jump/bonuses.png: compressed=0xAB0, decompressed=0x1540
 gPokemonJumpBonusesGfx:
@@ -315,8 +305,6 @@ gPokemonJumpBonusesGfx:
 	.error "gPokemonJumpBonusesGfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082D14C4: pokemon_jump.s: LoadPokeJumpGfx
-	.globl gPokemonJumpData_082D14C4
-gPokemonJumpData_082D14C4:
 	.globl gPokemonJumpBonusesTilemap
 	@ exact GBA LZ77 from editable graphics/pokemon_jump/bonuses.tilemap.u16: compressed=0x52C, decompressed=0x2000
 gPokemonJumpBonusesTilemap:
@@ -326,15 +314,15 @@ gPokemonJumpBonusesTilemap:
 	.error "gPokemonJumpBonusesTilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082D19F0: pokemon_jump.s: LoadPokeJumpGfx
-	.globl gPokemonJumpData_082D19F0
-gPokemonJumpData_082D19F0: @ 0x082D19F0
+	.globl sPokemonJumpBgTemplates
+sPokemonJumpBgTemplates: @ 0x082D19F0
 	@ analyzed canonical ROM range 0x082D19F0-0x082D19FF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x01B0, 0x0000, 0x25E6, 0x0000, 0x16C9, 0x0000, 0x31DF, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x082D1A00: pokemon_jump.s: LoadPokeJumpGfx
-	.globl gPokemonJumpData_082D1A00
-gPokemonJumpData_082D1A00: @ 0x082D1A00
+	.globl sPokemonJumpWindowTemplates
+sPokemonJumpWindowTemplates: @ 0x082D1A00
 	@ analyzed canonical ROM range 0x082D1A00-0x082D1A17
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
