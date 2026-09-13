@@ -697,7 +697,7 @@ Task_Hof_DisplayMon:
 	.align 2, 0
 _081738C4: .4byte gTasks
 _081738C8: .4byte sHofMonPtr
-_081738CC: .4byte gHallOfFameData_085C6470
+_081738CC: .4byte sHallOfFameMonFullTeamPositions
 _081738D0:
 	ldr r1, _08173988
 _081738D2:
@@ -792,7 +792,7 @@ _08173904:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173988: .4byte gHallOfFameData_085C64A0
+_08173988: .4byte sHallOfFameMonHalfTeamPositions
 _0817398C: .4byte 0x000001FF
 _08173990: .4byte 0x0000FFFF
 _08173994: .4byte gSprites
@@ -1900,7 +1900,7 @@ _08174284: .4byte sHofMonPtr
 _08174288: .4byte gTasks
 _0817428C: .4byte sHofFadePalettes
 _08174290: .4byte 0x000001FF
-_08174294: .4byte gHallOfFameData_085C6470
+_08174294: .4byte sHallOfFameMonFullTeamPositions
 _08174298: .4byte gHallOfFameData_085C6476
 _0817429C:
 	ldr r0, _08174314
@@ -1964,7 +1964,7 @@ _081742C2:
 	strh r0, [r1]
 	b _08174332
 	.align 2, 0
-_08174314: .4byte gHallOfFameData_085C64A0
+_08174314: .4byte sHallOfFameMonHalfTeamPositions
 _08174318: .4byte 0x0000FFFF
 _0817431C: .4byte gSprites
 _08174320: .4byte sTaskWork1

@@ -41,8 +41,8 @@ sHallOfFameSpritePalette_Confetti: @ 0x085C6460
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0xD5EC, 0x08C2, 0x03E9, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085C6470: hall_of_fame.s: Task_HofPC_DrawSpritesPrintText, Task_Hof_DisplayMon
-	.globl gHallOfFameData_085C6470
-gHallOfFameData_085C6470: @ 0x085C6470
+	.globl sHallOfFameMonFullTeamPositions
+sHallOfFameMonFullTeamPositions: @ 0x085C6470
 	@ analyzed canonical ROM range 0x085C6470-0x085C6475
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
@@ -57,8 +57,8 @@ gHallOfFameData_085C6476: @ 0x085C6476
 	.byte 0x28, 0x00, 0x78, 0x00, 0xC2, 0xFF, 0x78, 0x00, 0x58, 0x00, 0xBA, 0xFF, 0xA4, 0xFF, 0xC8, 0x00
 	.byte 0x58, 0x00, 0x36, 0x01, 0xA4, 0xFF, 0x28, 0x00, 0x58, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085C64A0: hall_of_fame.s: Task_HofPC_DrawSpritesPrintText, Task_Hof_DisplayMon
-	.globl gHallOfFameData_085C64A0
-gHallOfFameData_085C64A0: @ 0x085C64A0
+	.globl sHallOfFameMonHalfTeamPositions
+sHallOfFameMonHalfTeamPositions: @ 0x085C64A0
 	@ analyzed canonical ROM range 0x085C64A0-0x085C64B7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
