@@ -12019,7 +12019,7 @@ CreateSmallPokeballButtonSprite:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081B5C34: .4byte gPartyMenuData_085E1830
+_081B5C34: .4byte sSpriteTemplate_MenuPokeballSmall
 	thumb_func_end CreateSmallPokeballButtonSprite
 
 	thumb_func_start PartyMenuStartSpriteAnim
