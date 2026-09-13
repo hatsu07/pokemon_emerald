@@ -3136,7 +3136,7 @@ ContestDebugTogglePointTotal: @ 0x080DC46C
 	movs r0, #0
 	b _080DC48A
 	.align 2, 0
-_080DC484: .4byte 0x02000000
+_080DC484: .4byte EWRAM_START
 _080DC488:
 	movs r0, #1
 _080DC48A:
@@ -3183,7 +3183,7 @@ ContestDebugDoPrint: @ 0x080DC4AC
 	b _080DC5A6
 	.align 2, 0
 _080DC4D8: .4byte gEnableContestDebugging
-_080DC4DC: .4byte 0x02000000
+_080DC4DC: .4byte EWRAM_START
 _080DC4E0:
 	movs r4, #0
 _080DC4E2:
@@ -8539,7 +8539,7 @@ ContestDebugToggleBitfields: @ 0x080DEDE0
 	movs r0, #2
 	b _080DEE0A
 	.align 2, 0
-_080DEE00: .4byte 0x02000000
+_080DEE00: .4byte EWRAM_START
 _080DEE04:
 	movs r0, #3
 	b _080DEE0A
@@ -8692,7 +8692,7 @@ _080DEEE2:
 	b _080DEFD0
 	.align 2, 0
 _080DEF28: .4byte gEnableContestDebugging
-_080DEF2C: .4byte 0x02000000
+_080DEF2C: .4byte EWRAM_START
 _080DEF30: .4byte gText_ContestDebugCComma
 _080DEF34: .4byte gContestantTurnOrder
 _080DEF38: .4byte gContestResources

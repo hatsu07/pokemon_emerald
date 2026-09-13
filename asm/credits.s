@@ -281,7 +281,7 @@ _08175582:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175620: .4byte 0x02000000
+_08175620: .4byte EWRAM_START
 _08175624: .4byte Task_WaitPaletteFade
 _08175628: .4byte 0x03005B60
 _0817562C: .4byte 0x0000FFFC

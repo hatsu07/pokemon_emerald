@@ -628,7 +628,7 @@ _080D73EC: .4byte sContestBgCopyFlags
 _080D73F0: .4byte gMonSpritesGfxPtr
 _080D73F4: .4byte gPaletteFade
 _080D73F8: .4byte 0x030030BC
-_080D73FC: .4byte 0x02000000
+_080D73FC: .4byte EWRAM_START
 _080D7400:
 	movs r0, #2
 	strb r0, [r6]

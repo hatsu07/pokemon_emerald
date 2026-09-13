@@ -345,7 +345,7 @@ _0816CCDE:
 	.align 2, 0
 _0816CCE4: .4byte 0x03005F50
 _0816CCE8: .4byte 0x03005AF0
-_0816CCEC: .4byte 0x02000000
+_0816CCEC: .4byte EWRAM_START
 	thumb_func_end CB2_InitCopyrightScreenAfterBootup
 
 	thumb_func_start CB2_InitCopyrightScreenAfterTitleScreen
