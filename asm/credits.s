@@ -616,7 +616,7 @@ _081758C8: .4byte 0x06003800
 _081758CC: .4byte 0x0858F812
 _081758D0: .4byte gDecompressionBuffer
 _081758D4: .4byte 0x000007FF
-_081758D8: .4byte 0x0201D800
+_081758D8: .4byte sCreditsBgTilemapBufferB
 _081758DC: .4byte gCreditsData_085C79C8
 _081758E0: .4byte 0xFFFFF000
 _081758E4: .4byte 0x0201D000
