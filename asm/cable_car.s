@@ -168,7 +168,7 @@ _0814FD2A:
 	.align 2, 0
 _0814FDA0: .4byte 0x040000D4
 _0814FDA4: .4byte 0x81000800
-_0814FDA8: .4byte 0x0203A878
+_0814FDA8: .4byte sMathUtilWork
 _0814FDAC: .4byte 0x00004110
 _0814FDB0: .4byte 0x03002360
 .LCableCarMainCallback_Setup_Case1:
@@ -236,7 +236,7 @@ _0814FDD8:
 	.align 2, 0
 _0814FE48: .4byte gWeatherPtr
 _0814FE4C: .4byte gCableCarData_085AC474
-_0814FE50: .4byte 0x0203A878
+_0814FE50: .4byte sMathUtilWork
 _0814FE54: .4byte 0x000010FC
 _0814FE58: .4byte 0x000020FC
 _0814FE5C: .4byte 0x000030FC
@@ -309,7 +309,7 @@ _0814FE72:
 _0814FEF4: .4byte sCableCarSpriteSheets
 _0814FEF8: .4byte gCableCarData_085AC97C
 _0814FEFC: .4byte sGround_Tilemap
-_0814FF00: .4byte 0x0203A878
+_0814FF00: .4byte sMathUtilWork
 _0814FF04: .4byte 0x000040FC
 _0814FF08: .4byte sTrees_Tilemap
 _0814FF0C: .4byte sBgMountains_Tilemap
@@ -366,7 +366,7 @@ _0814FF70: .4byte 0x03002360
 	adds r0, #1
 	b _08150200
 	.align 2, 0
-_0814FF8C: .4byte 0x0203A878
+_0814FF8C: .4byte sMathUtilWork
 _0814FF90:
 	ldr r0, _0814FFD0
 	ldr r0, [r0]
@@ -469,7 +469,7 @@ _0814FFD0: .4byte gWeatherPtr
 	adds r0, #1
 	b _08150200
 	.align 2, 0
-_08150058: .4byte 0x0203A878
+_08150058: .4byte sMathUtilWork
 _0815005C: .4byte 0x00004104
 _08150060: .4byte 0x00004108
 _08150064: .4byte 0x0000410C
@@ -588,7 +588,7 @@ _08150068: .4byte 0x03002360
 	b _08150200
 	.align 2, 0
 _0815015C: .4byte gSpecialVar_0x8004
-_08150160: .4byte 0x0203A878
+_08150160: .4byte sMathUtilWork
 _08150164: .4byte 0x000040FC
 _08150168: .4byte 0x03002360
 .LCableCarMainCallback_Setup_Case8:
@@ -666,7 +666,7 @@ _08150202:
 	bx r0
 	.align 2, 0
 _08150210: .4byte Task_AnimateBgGoingDown
-_08150214: .4byte 0x0203A878
+_08150214: .4byte sMathUtilWork
 	thumb_func_end CableCarMainCallback_Setup
 
 	thumb_func_start CableCarMainCallback_Run
@@ -844,7 +844,7 @@ _0815031C:
 	.align 2, 0
 _08150394: .4byte 0x02021B38
 _08150398: .4byte gWeatherPtr
-_0815039C: .4byte 0x0203A878
+_0815039C: .4byte sMathUtilWork
 _081503A0: .4byte 0x00004108
 _081503A4: .4byte 0x0000410C
 _081503A8: .4byte 0x00004104
@@ -879,7 +879,7 @@ Task_CableCar: @ 0x081503C0
 	beq _08150418
 	b _0815051E
 	.align 2, 0
-_081503EC: .4byte 0x0203A878
+_081503EC: .4byte sMathUtilWork
 _081503F0:
 	cmp r2, #3
 	bne _081503F6
@@ -1093,7 +1093,7 @@ _0815056C:
 	beq _081505D0
 	b _0815060C
 	.align 2, 0
-_08150580: .4byte 0x0203A878
+_08150580: .4byte sMathUtilWork
 _08150584:
 	cmp r1, #0x28
 	beq _081505A6
@@ -1237,7 +1237,7 @@ _08150682:
 	beq _081506C4
 	b _08150792
 	.align 2, 0
-_08150694: .4byte 0x0203A878
+_08150694: .4byte sMathUtilWork
 _08150698:
 	cmp r1, #0x28
 	beq _08150760
@@ -1370,7 +1370,7 @@ _08150792:
 	b _081507C2
 	.align 2, 0
 _081507AC: .4byte 0x00004108
-_081507B0: .4byte 0x0203A878
+_081507B0: .4byte sMathUtilWork
 _081507B4: .4byte 0x02021B38
 _081507B8:
 	ldr r0, _081507D4
@@ -1431,7 +1431,7 @@ CableCarVblankCallback: @ 0x081507DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0815083C: .4byte 0x0203A878
+_0815083C: .4byte sMathUtilWork
 	thumb_func_end CableCarVblankCallback
 
 	thumb_func_start SpriteCB_Cable
@@ -1489,7 +1489,7 @@ _08150896:
 	strh r1, [r5, #0x22]
 	b _08150910
 	.align 2, 0
-_081508AC: .4byte 0x0203A878
+_081508AC: .4byte sMathUtilWork
 _081508B0: .4byte gSpecialVar_0x8004
 _081508B4: .4byte 0x47800000
 _081508B8: .4byte 0x3E0F5C29
@@ -1590,7 +1590,7 @@ _08150978:
 	strh r1, [r5, #0x22]
 	b _081509F4
 	.align 2, 0
-_08150990: .4byte 0x0203A878
+_08150990: .4byte sMathUtilWork
 _08150994: .4byte gSpecialVar_0x8004
 _08150998: .4byte 0x47800000
 _0815099C: .4byte 0x3E0F5C29
@@ -1929,7 +1929,7 @@ _08150BF8:
 	b _08150C68
 	.align 2, 0
 _08150C48: .4byte gSpecialVar_0x8004
-_08150C4C: .4byte 0x0203A878
+_08150C4C: .4byte sMathUtilWork
 _08150C50:
 	ldr r1, _08150D00
 	ldr r2, [r1]
@@ -2005,7 +2005,7 @@ _08150CF8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08150D00: .4byte 0x0203A878
+_08150D00: .4byte sMathUtilWork
 	thumb_func_end SetBgRegs
 
 	thumb_func_start LoadCableCarSprites
@@ -2152,7 +2152,7 @@ _08150E30: .4byte 0x03005AF0
 _08150E34: .4byte SpriteCB_Player
 _08150E38: .4byte 0x020205AC
 _08150E3C: .4byte gCableCarData_085AC9A4
-_08150E40: .4byte 0x0203A878
+_08150E40: .4byte sMathUtilWork
 _08150E44:
 	ldr r7, _08150FE4
 	ldr r0, [r7]
@@ -2358,7 +2358,7 @@ _08150F1A:
 	movs r1, #6
 	b _08151020
 	.align 2, 0
-_08150FE4: .4byte 0x0203A878
+_08150FE4: .4byte sMathUtilWork
 _08150FE8: .4byte 0x000040FC
 _08150FEC: .4byte 0x03005AF0
 _08150FF0: .4byte SpriteCB_Player
@@ -2524,7 +2524,7 @@ _081510A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08151130: .4byte 0x0203A878
+_08151130: .4byte sMathUtilWork
 _08151134: .4byte 0x000040FC
 	thumb_func_end BufferNextGroundSegment
 
@@ -2574,7 +2574,7 @@ _08151188:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08151190: .4byte 0x0203A878
+_08151190: .4byte sMathUtilWork
 	thumb_func_end AnimateGroundGoingUp
 
 	thumb_func_start AnimateGroundGoingDown
@@ -2623,7 +2623,7 @@ _081511E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081511EC: .4byte 0x0203A878
+_081511EC: .4byte sMathUtilWork
 	thumb_func_end AnimateGroundGoingDown
 
 	thumb_func_start DrawNextGroundSegmentGoingUp
@@ -2804,7 +2804,7 @@ _08151344:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08151354: .4byte 0x0203A878
+_08151354: .4byte sMathUtilWork
 _08151358: .4byte sGroundSegmentY_Up
 _0815135C: .4byte sGroundX_Up
 _08151360: .4byte sGroundY_Up
@@ -2962,7 +2962,7 @@ _08151482:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08151494: .4byte 0x0203A878
+_08151494: .4byte sMathUtilWork
 _08151498: .4byte sGroundSegmentY_Down
 _0815149C: .4byte sGroundX_Down
 _081514A0: .4byte sGroundY_Down
