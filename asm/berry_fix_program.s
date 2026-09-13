@@ -17,7 +17,7 @@ berry_fix_text_update: @ 0x081BEEE4
 	str r0, [r5, #0x1c]
 	b _081BEF4C
 	.align 2, 0
-_081BEEFC: .4byte 0x0203CBD8
+_081BEEFC: .4byte sMirageTowerFossilFall
 _081BEF00: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081BEF04:
 	ldrh r1, [r5, #0x22]
@@ -52,7 +52,7 @@ _081BEF10:
 	bl StartSpriteAnim
 	b _081BEF4C
 	.align 2, 0
-_081BEF44: .4byte 0x0203CBD8
+_081BEF44: .4byte sMirageTowerFossilFall
 _081BEF48:
 	adds r0, r1, #1
 	strh r0, [r5, #0x22]

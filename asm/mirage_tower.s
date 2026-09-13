@@ -1301,7 +1301,7 @@ _081BECF8: .4byte .LDoFossilFallAndSink_JumpTable
 	strh r0, [r1, #0x10]
 	b _081BEEC4
 	.align 2, 0
-_081BED4C: .4byte 0x0203CBD8
+_081BED4C: .4byte sMirageTowerFossilFall
 .LDoFossilFallAndSink_Case1:
 	ldr r0, _081BED70
 	ldr r0, [r0]
@@ -1320,7 +1320,7 @@ _081BED5A:
 	bls _081BED5A
 	b _081BEEC4
 	.align 2, 0
-_081BED70: .4byte 0x0203CBD8
+_081BED70: .4byte sMirageTowerFossilFall
 _081BED74: .4byte gMirageTowerData_085E7E00
 .LDoFossilFallAndSink_Case2:
 	ldr r0, _081BED88
@@ -1332,7 +1332,7 @@ _081BED74: .4byte gMirageTowerData_085E7E00
 	strh r0, [r1, #4]
 	b _081BEEC4
 	.align 2, 0
-_081BED88: .4byte 0x0203CBD8
+_081BED88: .4byte sMirageTowerFossilFall
 .LDoFossilFallAndSink_Case3:
 	mov r1, sp
 	ldr r0, _081BEE00
@@ -1394,7 +1394,7 @@ _081BEDE8:
 	b _081BEEC4
 	.align 2, 0
 _081BEE00: .4byte gMirageTowerData_085E7FBC
-_081BEE04: .4byte 0x0203CBD8
+_081BEE04: .4byte sMirageTowerFossilFall
 _081BEE08: .4byte gSprites
 .LDoFossilFallAndSink_Case5:
 	movs r5, #0
@@ -1436,7 +1436,7 @@ _081BEE14:
 	b _081BEEC4
 	.align 2, 0
 _081BEE58: .4byte 0x000001FF
-_081BEE5C: .4byte 0x0203CBD8
+_081BEE5C: .4byte sMirageTowerFossilFall
 _081BEE60: .4byte gSprites
 _081BEE64: .4byte berry_fix_text_update
 .LDoFossilFallAndSink_Case6:
@@ -1475,7 +1475,7 @@ _081BEE64: .4byte berry_fix_text_update
 	b _081BEEC4
 	.align 2, 0
 _081BEEB4: .4byte gSprites
-_081BEEB8: .4byte 0x0203CBD8
+_081BEEB8: .4byte sMirageTowerFossilFall
 _081BEEBC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 .LDoFossilFallAndSink_Case7:
 	bl EnableBothScriptContexts
