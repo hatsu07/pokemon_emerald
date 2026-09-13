@@ -392,8 +392,8 @@ sText_WildFled: @ 0x085AAA36
 	.space 0xf - (. - sText_WildFled)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085AAA45: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085AAA45
-gBattleMessageData_085AAA45: @ 0x085AAA45
+	.globl sText_TwoWildFled
+sText_TwoWildFled: @ 0x085AAA45
 	@ analyzed canonical ROM range 0x085AAA45-0x085AAA57
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x13 bytes=19

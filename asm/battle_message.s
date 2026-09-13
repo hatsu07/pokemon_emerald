@@ -613,7 +613,7 @@ _0814E648:
 	b _0814E788
 	.align 2, 0
 _0814E658: .4byte gBattleTypeFlags
-_0814E65C: .4byte gBattleMessageData_085AAA45
+_0814E65C: .4byte sText_TwoWildFled
 _0814E660:
 	ldr r0, _0814E66C
 	ldrh r1, [r0]
