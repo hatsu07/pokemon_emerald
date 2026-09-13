@@ -1217,10 +1217,10 @@ DewfordTown_Gym_EventScript_Brawly: @ 0x081F2F0D
 	end
 DewfordTown_Gym_EventScript_BrawlyDefeated: @ 0x081F2F42
 	call DewfordTown_Gym_EventScript_AnimateFlashFullBrightness
-	message EventText_JP_081F34DA
+	message DewfordTown_Gym_Text_ReceivedKnuckleBadge
 	waitmessage
 	call 0x0824310A
-	loadword 0x00, EventText_JP_081F34F3
+	loadword 0x00, DewfordTown_Gym_Text_BrawlyExplainKnuckleBadge
 	callstd 0x04
 	setflag 0x04F1
 	setflag 0x0868
@@ -1233,7 +1233,7 @@ DewfordTown_Gym_EventScript_BrawlyDefeated: @ 0x081F2F42
 	closemessage
 	delay 0x001E
 	playfanfare 0x01CC
-	loadword 0x00, EventText_JP_081F35AD
+	loadword 0x00, DewfordTown_Gym_Text_RegisteredBrawly
 	callstd 0x04
 	waitfanfare
 	closemessage
@@ -1249,7 +1249,7 @@ DewfordTown_Gym_EventScript_GiveBulkUp: @ 0x081F2FA0
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x082430EA
-	loadword 0x00, EventText_JP_081F3568
+	loadword 0x00, DewfordTown_Gym_Text_BrawlyExplainBulkUp
 	callstd 0x04
 	setflag 0x00A6
 	return
@@ -1259,7 +1259,7 @@ DewfordTown_Gym_EventScript_GiveBulkUp2: @ 0x081F2FC3
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x082430E0
-	loadword 0x00, EventText_JP_081F3568
+	loadword 0x00, DewfordTown_Gym_Text_BrawlyExplainBulkUp
 	callstd 0x04
 	setflag 0x00A6
 	release
@@ -1433,13 +1433,13 @@ DewfordTown_Gym_Text_BrawlyIntro: @ 0x081F342C
 	.string "ボクは　ムロ　ポケモンジム\nリーダーの　トウキ!\pこの　あたりの\nはげしい　なみに　もまれ……\pくらい　どうくつで\nしゅぎょう　して　いるのさ!\pボクに　ちょうせん　しよう　という\nキミの　じつりょく……\lどれほどの　ものか　みせて　もらうよ!{EOS}"
 DewfordTown_Gym_Text_BrawlyDefeat: @ 0x081F34A7
 	.string "ううーん　よそう　していたより\nキミは　ビッグウェーブ!\pわかった!\nこの　バッジを　もっていきな!{EOS}"
-EventText_JP_081F34DA: @ 0x081F34DA
+DewfordTown_Gym_Text_ReceivedKnuckleBadge: @ 0x081F34DA
 	.string "{PLAYER}は　トウキから\nナックルバッジを　もらった!{EOS}"
-EventText_JP_081F34F3: @ 0x081F34F3
+DewfordTown_Gym_Text_BrawlyExplainKnuckleBadge: @ 0x081F34F3
 	.string "ナックルバッジには\nレベル30までの　ポケモンなら\lひとから　もらった　ポケモンでも\lすなおに　する　こうかが　ある!\pそれに　たたかって　いなくても\nひでんわざの　フラッシュを　つかえる!\pこの　わざマシン\nよかったら　つかいな!{EOS}"
-EventText_JP_081F3568: @ 0x081F3568
+DewfordTown_Gym_Text_BrawlyExplainBulkUp: @ 0x081F3568
 	.string "その　わざマシン08　には\nビルドアップが　はいっている!\pこうげきりょくと　ぼうぎょりょくを\nあげる　わざ　なのさ!\p……　……　……{EOS}"
-EventText_JP_081F35AD: @ 0x081F35AD
+DewfordTown_Gym_Text_RegisteredBrawly: @ 0x081F35AD
 	.string "ジムリーダー　トウキを\nポケナビに　とうろく　した!{EOS}"
 DewfordTown_Gym_Text_BrawlyPostBattle: @ 0x081F35C8
 	.string "キミの　さいのうは\nいつのひか　おおきな　なみと　なって\pポケモン　トレーナーたちの　あいだに\nおどろきの　あらしを　まきおこすだろう!{EOS}"
@@ -1642,46 +1642,46 @@ DewfordTown_Hall_EventScript_DoTrendDebate: @ 0x081F3900
 	end
 DewfordTown_Hall_EventScript_TrendDebate1: @ 0x081F3966
 	call DewfordTown_Hall_EventScript_DebateReact1
-	loadword 0x00, EventText_JP_081F3D74
+	loadword 0x00, DewfordTown_Hall_Text_TrendDebateSawRealTrend
 	callstd 0x04
 	call DewfordTown_Hall_EventScript_DebateReact2
-	loadword 0x00, EventText_JP_081F3DA2
+	loadword 0x00, DewfordTown_Hall_Text_TrendDebateDisputesRealTrend
 	callstd 0x04
 	releaseall
 	end
 DewfordTown_Hall_EventScript_TrendDebate2: @ 0x081F3982
 	call DewfordTown_Hall_EventScript_DebateReact1
-	loadword 0x00, EventText_JP_081F3DF4
+	loadword 0x00, DewfordTown_Hall_Text_TrendDebateThemeSong
 	callstd 0x04
 	call DewfordTown_Hall_EventScript_DebateReact2
-	loadword 0x00, EventText_JP_081F3E3C
+	loadword 0x00, DewfordTown_Hall_Text_TrendDebateNeedsSingingPractice
 	callstd 0x04
 	releaseall
 	end
 DewfordTown_Hall_EventScript_TrendDebate3: @ 0x081F399E
 	call DewfordTown_Hall_EventScript_DebateReact1
-	loadword 0x00, EventText_JP_081F3E61
+	loadword 0x00, DewfordTown_Hall_Text_TrendDebatePlanParty
 	callstd 0x04
 	call DewfordTown_Hall_EventScript_DebateReact2
-	loadword 0x00, EventText_JP_081F3E8F
+	loadword 0x00, DewfordTown_Hall_Text_TrendDebateTrendAllDay
 	callstd 0x04
 	releaseall
 	end
 DewfordTown_Hall_EventScript_TrendDebate4: @ 0x081F39BA
 	call DewfordTown_Hall_EventScript_DebateReact1
-	loadword 0x00, EventText_JP_081F3ECA
+	loadword 0x00, DewfordTown_Hall_Text_TrendDebatePartOfLife
 	callstd 0x04
 	call DewfordTown_Hall_EventScript_DebateReact2
-	loadword 0x00, EventText_JP_081F3EFD
+	loadword 0x00, DewfordTown_Hall_Text_TrendDebateTrendProfessor
 	callstd 0x04
 	releaseall
 	end
 DewfordTown_Hall_EventScript_TrendDebate5: @ 0x081F39D6
 	call DewfordTown_Hall_EventScript_DebateReact1
-	loadword 0x00, EventText_JP_081F3F3E
+	loadword 0x00, DewfordTown_Hall_Text_TrendDebateUnbeatableDuo
 	callstd 0x04
 	call DewfordTown_Hall_EventScript_DebateReact2
-	loadword 0x00, EventText_JP_081F3F65
+	loadword 0x00, DewfordTown_Hall_Text_TrendDebateTrendDuo
 	callstd 0x04
 	releaseall
 	end
@@ -1813,25 +1813,25 @@ DewfordTown_Hall_Text_LastTitle: @ 0x081F3D40
 	.string "“さいごの\n　‘{STR_VAR_1}’”\pという　だいめい　だ!{EOS}"
 DewfordTown_Hall_Text_BirthTitle: @ 0x081F3D59
 	.string "“‘{STR_VAR_1}’の\n　たんじょう”\pという　だいめい　だ!{EOS}"
-EventText_JP_081F3D74: @ 0x081F3D74
+DewfordTown_Hall_Text_TrendDebateSawRealTrend: @ 0x081F3D74
 	.string "ぼく　さいきん　はやりの\p‘{STR_VAR_1}’を\nみたんだ　いいだろ!\pすごかったよ\nほんもの　だぜ!{EOS}"
-EventText_JP_081F3DA2: @ 0x081F3DA2
+DewfordTown_Hall_Text_TrendDebateDisputesRealTrend: @ 0x081F3DA2
 	.string "いや　きみの　みた\n‘{STR_VAR_1}’は\lほんもの　じゃないね!\pほんものは　もっと\nキレが　あるというか\lうつくしい　というか……\pまあ　とにかく\nもっと　すごいんだよ!{EOS}"
-EventText_JP_081F3DF4: @ 0x081F3DF4
+DewfordTown_Hall_Text_TrendDebateThemeSong: @ 0x081F3DF4
 	.string "ぼく　さいきん　はやってる\n‘{STR_VAR_1}’の\lテーマ　きょくを　かんがえたんだ\lきいてくれよ!\p……\pおー!\n{STR_VAR_1}　ー!\pすばらしい\n{STR_VAR_1}　ーー!!{EOS}"
-EventText_JP_081F3E3C: @ 0x081F3E3C
+DewfordTown_Hall_Text_TrendDebateNeedsSingingPractice: @ 0x081F3E3C
 	.string "……\pきみは\n‘{STR_VAR_1}’　よりも\pうたの　べんきょうを\nしたほうが　いいね{EOS}"
-EventText_JP_081F3E61: @ 0x081F3E61
+DewfordTown_Hall_Text_TrendDebatePlanParty: @ 0x081F3E61
 	.string "さっきの　はなし\nなんだけどさ\pこんど　この　しまで\n‘{STR_VAR_1}’\lパーティーを　ひらこうぜ!{EOS}"
-EventText_JP_081F3E8F: @ 0x081F3E8F
+DewfordTown_Hall_Text_TrendDebateTrendAllDay: @ 0x081F3E8F
 	.string "お　いいね!!\pだれが　いちばん\n‘{STR_VAR_1}’が\lうまいかを　きめるんだね!\pじゃあ　きょうから\p‘{STR_VAR_1}’\nざんまいだ!{EOS}"
-EventText_JP_081F3ECA: @ 0x081F3ECA
+DewfordTown_Hall_Text_TrendDebatePartOfLife: @ 0x081F3ECA
 	.string "……そうだなぁ\p‘{STR_VAR_1}’は　もう\nりゅうこう　じゃなくて\pせいかつの　いちぶ\nという　かんじかなぁ?{EOS}"
-EventText_JP_081F3EFD: @ 0x081F3EFD
+DewfordTown_Hall_Text_TrendDebateTrendProfessor: @ 0x081F3EFD
 	.string "え?\nそんなに!?\pきみは　ねても　さめても\n‘{STR_VAR_1}’　のこと\lばっかり　かんがえてる　からな\p‘{STR_VAR_1}　はかせ’\nだね　まったく{EOS}"
-EventText_JP_081F3F3E: @ 0x081F3F3E
+DewfordTown_Hall_Text_TrendDebateUnbeatableDuo: @ 0x081F3F3E
 	.string "ぼくと　きみが\nコンビを　くめば\p“{STR_VAR_1}”では\nもう　むてきって　ことだな!{EOS}"
-EventText_JP_081F3F65: @ 0x081F3F65
+DewfordTown_Hall_Text_TrendDebateTrendDuo: @ 0x081F3F65
 	.string "そのとおり!\p‘{STR_VAR_1}　コンビ’\nっていう　かんじだね!\pハハハ!!{EOS}"
 DewfordTown_Hall_Text_SludgeBombMan: @ 0x081F3F87
 	.string "さいきん　ぼくの　なかでは\n‘ヘドロばくだん’が　だいブーム　なのさ!\pえー　きみ\n‘ヘドロばくだん’　しらないの?\pそれは　かわいそうだな\nよし!　ぼくが　あげるよ!{EOS}"
@@ -1990,10 +1990,10 @@ LavaridgeTown_Gym_1F_EventScript_Flannery: @ 0x081F435F
 	release
 	end
 LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated: @ 0x081F4394
-	message EventText_JP_081F4A9D
+	message LavaridgeTown_Gym_Text_ReceivedHeatBadge
 	waitmessage
 	call 0x0824310A
-	loadword 0x00, EventText_JP_081F4AB5
+	loadword 0x00, LavaridgeTown_Gym_Text_FlanneryExplainHeatBadge
 	callstd 0x04
 	setflag 0x006C
 	setflag 0x04F3
@@ -2009,7 +2009,7 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated: @ 0x081F4394
 	closemessage
 	delay 0x001E
 	playfanfare 0x01CC
-	loadword 0x00, EventText_JP_081F4B9A
+	loadword 0x00, LavaridgeTown_Gym_Text_RegisteredFlannery
 	callstd 0x04
 	waitfanfare
 	closemessage
@@ -2023,7 +2023,7 @@ LavaridgeTown_Gym_1F_EventScript_GiveOverheat2: @ 0x081F43F0
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x082430E0
-	loadword 0x00, EventText_JP_081F4B2B
+	loadword 0x00, LavaridgeTown_Gym_Text_FlanneryExplainOverheat
 	callstd 0x04
 	setflag 0x00A8
 	release
@@ -2034,7 +2034,7 @@ LavaridgeTown_Gym_1F_EventScript_GiveOverheat: @ 0x081F4414
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x082430EA
-	loadword 0x00, EventText_JP_081F4B2B
+	loadword 0x00, LavaridgeTown_Gym_Text_FlanneryExplainOverheat
 	callstd 0x04
 	setflag 0x00A8
 	return
@@ -2207,13 +2207,13 @@ LavaridgeTown_Gym_1F_Text_FlanneryIntro: @ 0x081F4961
 	.string "ようこそ　……じゃなくて\pよくぞ　ここまで　きた　ものだな!\pわたしは　ここの　ジムリーダーを\nつとめさせて　いただく　……じゃなくて\pジムリーダーを　まかされた　アスナだ!\pくう……\nジムリーダーに　なりたて　だからって\lゆだん　など　しないことだ!\pおじいちゃん　ゆずりの　さいのうと\nこのとちで　みがきあげた　ホットな　わざ\lあなたに　みせてやる!{EOS}"
 LavaridgeTown_Gym_1F_Text_FlanneryDefeat: @ 0x081F4A13
 	.string "くう……\nかたに　ちから　はいっちゃって……\pあたし……\nジムリーダーに　なりたて　だからって\lちょっと　むり　していたのかな……\pやっぱ　じぶんらしく　でないと\nいっしょに　たたかってくれる\lポケモンも　こまっちゃうよね!\pそれを　おしえてくれた\nあなたに　これ　あげる!{EOS}"
-EventText_JP_081F4A9D: @ 0x081F4A9D
+LavaridgeTown_Gym_Text_ReceivedHeatBadge: @ 0x081F4A9D
 	.string "{PLAYER}は　アスナから\nヒートバッジを　もらった!{EOS}"
-EventText_JP_081F4AB5: @ 0x081F4AB5
+LavaridgeTown_Gym_Text_FlanneryExplainHeatBadge: @ 0x081F4AB5
 	.string "ヒートバッジが　あれば\nレベル50　までなら\lひとから　もらった　ポケモンでも\lいうことを　きいて　くれるんだ!\pそれに　ひでんわざの　かいりき　が\nつかえるようにも　なるよ!\pこれは　かんしゃの　きもち\nえんりょ　せずに　もらって!{EOS}"
-EventText_JP_081F4B2B: @ 0x081F4B2B
+LavaridgeTown_Gym_Text_FlanneryExplainOverheat: @ 0x081F4B2B
 	.string "わざマシン50　には\nオーバーヒートが　はいってるよ!\pその　わざは　あいてに\nおおきな　ダメージを　あたえるんだ!\pだけど　とくこうが\nがくっと　さがっちゃう　から\lながい　しょうぶには　むかないかも\p……　……　……{EOS}"
-EventText_JP_081F4B9A: @ 0x081F4B9A
+LavaridgeTown_Gym_Text_RegisteredFlannery: @ 0x081F4B9A
 	.string "ジムリーダー　アスナを\nポケナビに　とうろく　した!{EOS}"
 LavaridgeTown_Gym_1F_Text_FlanneryPostBattle: @ 0x081F4BB5
 	.string "あなたの　つよさ\nだれかを　おもいださせるの　よね……\pそうだ!　トウカシティの　ジムリーダー\nセンリさんに　にているんだ!{EOS}"
@@ -2916,13 +2916,13 @@ FallarborTown_BattleTentCorridor_Movement_PlayerEnterDoor: @ 0x081F5831
 	walk_up
 	set_invisible
 	step_end
-EventText_JP_081F5835: @ 0x081F5835
+ContestHall_Text_NeedAppealAdvice: @ 0x081F5835
 	.string "1じ　しんさでは　いいセン　いくけど\nなぜか　アピールで　かてないんだ……\pじぶんの　ポケモンばっかり　みてると\nかてないって　ことかなあ{EOS}"
-EventText_JP_081F587B: @ 0x081F587B
+ContestHall_Text_RibbonCollector: @ 0x081F587B
 	.string "みて!　わたしの　ポケモン\nこんなに　リボンが　いっぱい!\pあなたの　ポケモンは　リボン　もらった?\nもらって　いれば　ポケナビで　みられるわよ!{EOS}"
-EventText_JP_081F58C5: @ 0x081F58C5
+ContestHall_Text_CantWinGymOrContest: @ 0x081F58C5
 	.string "ジムリーダーにも　かてない……\pコンテストでも　かてない……\pあっちのまち　こっちのまちを\nいったり　きたり　だよ……{EOS}"
-EventText_JP_081F5901: @ 0x081F5901
+ContestHall_Text_SuperRankStageSign: @ 0x081F5901
 	.string "ポケモン　コンテスト\nスーパーランク　ステージ!{EOS}"
 gMapScriptDispatch_FallarborTown_BattleTentBattleRoom_OnTransition_OnFrame_OnWarpIntoMap: @ 0x081F591A
 	@ map script dispatch table
@@ -3382,7 +3382,7 @@ FallarborTown_CozmosHouse_EventScript_PlayerHasMeteorite: @ 0x081F5E9E
 	call_if 0x01, FallarborTown_CozmosHouse_EventScript_AskForMeteorite
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, FallarborTown_CozmosHouse_EventScript_DeclineGiveMeteorite
-	loadword 0x00, EventText_JP_081F6035
+	loadword 0x00, FallarborTown_CozmosHouse_Text_CozmoGiveTMReward
 	callstd 0x04
 	setorcopyvar 0x8000, 0x013B
 	setorcopyvar 0x8001, 0x0001
@@ -3399,7 +3399,7 @@ FallarborTown_CozmosHouse_EventScript_PlayerHasMeteorite: @ 0x081F5E9E
 FallarborTown_CozmosHouse_EventScript_NoticeMeteorite: @ 0x081F5EF1
 	loadword 0x00, FallarborTown_CozmosHouse_Text_ProfCozmo
 	callstd 0x04
-	loadword 0x00, EventText_JP_081F5FBC
+	loadword 0x00, FallarborTown_CozmosHouse_Text_NoticeMeteorite
 	callstd 0x05
 	return
 FallarborTown_CozmosHouse_EventScript_AskForMeteorite: @ 0x081F5F02
@@ -3441,9 +3441,9 @@ FallarborTown_CozmosHouse_EventScript_CozmoIsHappy: @ 0x081F5F4A
 	end
 FallarborTown_CozmosHouse_Text_ProfCozmo: @ 0x081F5F54
 	.string "ソライシ“ああ……\nマグマだんに　だまされたからと　いって\lいんせきが　てに　はいる　ばしょを\lおしえてしまったら　だめ　だなあ……\pりゅうせいのたき　の　いんせき\nもう　ぼくの　モノには　ならないよな……{EOS}"
-EventText_JP_081F5FBC: @ 0x081F5FBC
+FallarborTown_CozmosHouse_Text_NoticeMeteorite: @ 0x081F5FBC
 	.string "おお!　ええ?\pそれは……\pもしかして　もしかすると……\pマグマだんが　りゅうせいのたき　から\nもっていった　いんせき　ですか……!?\pよかったら　ぼくに　ください!\pただで　とは　いいません\nかわりに　この　わざマシンを\lあげますから……{EOS}"
-EventText_JP_081F6035: @ 0x081F6035
+FallarborTown_CozmosHouse_Text_CozmoGiveTMReward: @ 0x081F6035
 	.string "ソライシ“この　わざマシンは\nぼくの　きもちです\lぜひ　つかってください!{EOS}"
 FallarborTown_CozmosHouse_Text_GaveMeteorite: @ 0x081F605B
 	.string "ソライシ“いやー　すごく　うれしいな\nこれで　ぼくの　けんきゅうも　はかどります!{EOS}"
@@ -3508,14 +3508,14 @@ FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon: @ 0x081F61A9
 FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove: @ 0x081F61DF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, EventText_JP_081F62DB
+	loadword 0x00, FallarborTown_MoveReminder_Text_ChooseMove
 	callstd 0x04
 	@ event command: special
 	special TeachMoveRelearnerMove
 	waitstate
 	compare_var_to_value 0x8004, 0x0000
 	goto_if 0x01, FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
-	loadword 0x00, EventText_JP_081F6310
+	loadword 0x00, FallarborTown_MoveReminder_Text_GaveHeartScale
 	callstd 0x04
 	takeitem 0x006F, 0x0001
 	goto FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
@@ -3545,11 +3545,11 @@ FallarborTown_MoveRelearnersHouse_Text_AskTeachMove: @ 0x081F62A4
 	.string "おおっ!\nそれは　まさしく　ハートのウロコ!\pわざを　おぼえさせたいんだね?{EOS}"
 FallarborTown_MoveRelearnersHouse_Text_ChooseMon: @ 0x081F62CB
 	.string "どの　ポケモンに　するんだい?{EOS}"
-EventText_JP_081F62DB: @ 0x081F62DB
+FallarborTown_MoveReminder_Text_ChooseMove: @ 0x081F62DB
 	.string "どの　わざに　するんだい?{EOS}"
 FallarborTown_MoveRelearnersHouse_Text_NoMoveToTeachMon: @ 0x081F62E9
 	.string "ごめんね……\pぼくが　その　ポケモンに\nおしえられる　わざは　ないみたいだよ{EOS}"
-EventText_JP_081F6310: @ 0x081F6310
+FallarborTown_MoveReminder_Text_GaveHeartScale: @ 0x081F6310
 	.string "{PLAYER}は　おれいに\nハートのウロコを　1まい　あげた!{EOS}"
 FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale: @ 0x081F632B
 	.string "おぼえさせたい　わざが　あったら\nハートのウロコを　もってきてね!{EOS}"
@@ -3906,7 +3906,7 @@ VerdanturfTown_BattleTentLobby_EventScript_AttractGiver: @ 0x081F6710
 	faceplayer
 	checkflag 0x00EB
 	goto_if 0x01, VerdanturfTown_BattleTentLobby_EventScript_ReceivedAttract
-	loadword 0x00, EventText_JP_081F696C
+	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_GiveAttractTM
 	callstd 0x04
 	setorcopyvar 0x8000, 0x014D
 	setorcopyvar 0x8001, 0x0001
@@ -4044,7 +4044,7 @@ VerdanturfTown_BattleTentLobby_Text_Boy2: @ 0x081F6869
 	.string "どんなに　つよい　ポケモンも\nきらいな　わざは　できるだけ\lつかいたく　ない　みたい\pたとえば　おとなしい　せいかくの\nポケモンは　あいてを　いため　つけたり\lするのは　すきじゃ　ない　だろうね\pきっと　じぶんの　ちからを　はっき　できない\nとき　って　きらいな　わざを　むりに\lだそう　として　しっぱい　してるんだよ{EOS}"
 VerdanturfTown_BattleTentLobby_Text_LittleBoy: @ 0x081F6909
 	.string "でもでも　ぼくの　おねえちゃん　って\nふだんは　とっても　おとなしい　けど\lおこると　すっごーーーく　こわーーーいよ!\pだから　おとなしい　ポケモン　だって\nおこったら　きっと　こわーーーいよ!!{EOS}"
-EventText_JP_081F696C: @ 0x081F696C
+VerdanturfTown_BattleTentLobby_Text_GiveAttractTM: @ 0x081F696C
 	.string "あたしの　ポケモンへの　きもち……\nそれは　まさに　メロメロなのよ……\pあら　へんなところ　みられちゃった\pまあ　いいわ\nあなたの　ポケモンに\lこの　わざマシンは　いかが?{EOS}"
 VerdanturfTown_BattleTentLobby_Text_ReceivedAttract: @ 0x081F69C3
 	.string "ポケモンの　あたしへの　きもちも……\nやっぱり　メロメロに　ちがいないわ!\pだって　あたしの　おもう　とおりに\nたたかって　くれるもの!{EOS}"
@@ -4102,13 +4102,13 @@ VerdanturfTown_BattleTentCorridor_Movement_PlayerEnterDoor: @ 0x081F6B6B
 	walk_up
 	set_invisible
 	step_end
-EventText_JP_081F6B6F: @ 0x081F6B6F
+VerdanturfTown_ContestHall_Text_ContestAdvice: @ 0x081F6B6F
 	.string "きみ　なにコンテストに　でるの?\nひとつ　アドバイス　してあげるよ!\pたとえば　かわいさコンテスト　でも\n1じしんさで　かわいさ　だけが\lみられてる　わけじゃ　ないみたいなんだ\pそだてかたを　くふう　したほうが　いいよ!{EOS}"
-EventText_JP_081F6BDE: @ 0x081F6BDE
+VerdanturfTown_ContestHall_Text_RaisedCutePokemon: @ 0x081F6BDE
 	.string "ポケモンが　かわいく　なるように\nそだてて　いたんだけど\pコンテストって　かわいらしさも\nきそう　ことが　できるのね!\pだいじに　そだてて　よかった……{EOS}"
-EventText_JP_081F6C2B: @ 0x081F6C2B
+VerdanturfTown_ContestHall_Text_AimForAllContestWins: @ 0x081F6C2B
 	.string "おれの　ポケモン……\pそりゃあ　もう　かっこよくて\nたくましくて　うつくしくて\lかわいくて　かしこいんだけど　さ\pこうなったら　ぜんぶの　コンテストで\nかたっぱし　から　ゆうしょう　ねらうか!{EOS}"
-EventText_JP_081F6C8C: @ 0x081F6C8C
+VerdanturfTown_ContestHall_Text_NormalRankStageSign: @ 0x081F6C8C
 	.string "ポケモン　コンテスト\nノーマルランク　ステージ!{EOS}"
 gMapScriptDispatch_VerdanturfTown_BattleTentBattleRoom_OnTransition_OnFrame_OnWarpIntoMap: @ 0x081F6CA5
 	@ map script dispatch table
@@ -4486,7 +4486,7 @@ VerdanturfTown_WandasHouse_EventScript_Wanda: @ 0x081F7163
 	goto_if 0x01, VerdanturfTown_WandasHouse_EventScript_WandaDontWorry
 	checkflag 0x00BE
 	goto_if 0x01, VerdanturfTown_WandasHouse_EventScript_MeetWanda
-	loadword 0x00, EventText_JP_081F73E3
+	loadword 0x00, VerdanturfTown_WandasHouse_Text_WallyIsFine
 	callstd 0x04
 	release
 	end
@@ -4496,7 +4496,7 @@ VerdanturfTown_WandasHouse_EventScript_MeetWanda: @ 0x081F7181
 	release
 	end
 VerdanturfTown_WandasHouse_EventScript_WandaDontWorry: @ 0x081F718B
-	loadword 0x00, EventText_JP_081F73E3
+	loadword 0x00, VerdanturfTown_WandasHouse_Text_WallyIsFine
 	callstd 0x04
 	release
 	end
@@ -4541,7 +4541,7 @@ VerdanturfTown_WandasHouse_Text_WallysUncleEverGrande: @ 0x081F733A
 	.string "おじさん“そうですか……\nあの　ミツルくんが\lひとりで　そんな　とおくまで……\pさすがは　わたしの　おとうとの　むすこだ!{EOS}"
 VerdanturfTown_WandasHouse_Text_MeetWanda: @ 0x081F7378
 	.string "ミチル“あなたは……?\n……あ　そうか!\pミツルくんが　いってた\n{PLAYER}さんって　あなたの　ことね!\pわたしは　ミツルくんの　いとこ　なの!\pどう?　あのこ　こっちに　きてから\nずいぶん　げんきに　なったでしょう?{EOS}"
-EventText_JP_081F73E3: @ 0x081F73E3
+VerdanturfTown_WandasHouse_Text_WallyIsFine: @ 0x081F73E3
 	.string "ミチル“ミツルくんの　ことなら\nだいじょうぶ!　しんぱい　ないわよ!\pだって　わたしの　いとこ　だし\nなにより　ポケモンが　いっしょ　ですもの!{EOS}"
 VerdanturfTown_WandasHouse_Text_WandasBoyfriend: @ 0x081F742C
 	.string "きみの　おかげで\nまいにち　かのじょに　あえて\lおれは　ハッピーだよ!{EOS}"
@@ -4749,7 +4749,7 @@ PacifidlogTown_House2_EventScript_MonAssessment: @ 0x081F7A66
 	callstd 0x04
 	return
 PacifidlogTown_House2_EventScript_FirstMonAssessment: @ 0x081F7A6F
-	loadword 0x00, EventText_JP_081F7B35
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_ChairmansBrotherIntro
 	callstd 0x04
 	loadword 0x00, PacifidlogTown_House2_Text_MonAssessment
 	callstd 0x04
@@ -4760,7 +4760,7 @@ PacifidlogTown_House2_EventScript_ClearReceivedFanClubTM: @ 0x081F7A80
 PacifidlogTown_House2_EventScript_GiveReturn: @ 0x081F7A84
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, EventText_JP_081F7BA2
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_GiveReturnTM
 	callstd 0x04
 	setorcopyvar 0x8000, 0x013B
 	setorcopyvar 0x8001, 0x0001
@@ -4770,7 +4770,7 @@ PacifidlogTown_House2_EventScript_GiveReturn: @ 0x081F7A84
 	setflag 0x012B
 	@ event command: special
 	special SetPacifidlogTMReceivedDay
-	loadword 0x00, EventText_JP_081F7C43
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_ExplainFriendshipMoves
 	callstd 0x04
 	release
 	end
@@ -4782,7 +4782,7 @@ PacifidlogTown_House2_EventScript_PutInEffort: @ 0x081F7AB3
 PacifidlogTown_House2_EventScript_GiveFrustration: @ 0x081F7ABD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, EventText_JP_081F7C0F
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_GiveFrustrationTM
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0135
 	setorcopyvar 0x8001, 0x0001
@@ -4792,7 +4792,7 @@ PacifidlogTown_House2_EventScript_GiveFrustration: @ 0x081F7ABD
 	setflag 0x012B
 	@ event command: special
 	special SetPacifidlogTMReceivedDay
-	loadword 0x00, EventText_JP_081F7C43
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_ExplainFriendshipMoves
 	callstd 0x04
 	release
 	end
@@ -4809,10 +4809,10 @@ PacifidlogTown_House2_EventScript_HappyAzurill: @ 0x081F7AFF
 	faceplayer
 	waitse
 	playmoncry 0x015E, 0x0000
-	loadword 0x00, EventText_JP_081F7CE4
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_AzurillHappyCry
 	callstd 0x04
 	waitmoncry
-	loadword 0x00, EventText_JP_081F7CEC
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_AzurillSeemsFriendly
 	callstd 0x04
 	release
 	end
@@ -4822,34 +4822,34 @@ PacifidlogTown_House2_EventScript_UnhappyAzurill: @ 0x081F7B1A
 	faceplayer
 	waitse
 	playmoncry 0x015E, 0x0002
-	loadword 0x00, EventText_JP_081F7CFC
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_AzurillAngryCry
 	callstd 0x04
 	waitmoncry
-	loadword 0x00, EventText_JP_081F7D07
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_AzurillSeemsUnfriendly
 	callstd 0x04
 	release
 	end
-EventText_JP_081F7B35: @ 0x081F7B35
+SlateportCity_PokemonFanClub_Text_ChairmansBrotherIntro: @ 0x081F7B35
 	.string "ウォッホン!!\pわしが　ポケモン　だいすきクラブで\nいちばーん　えらい　かいちょうの……\pおとうと　ですぞ!\pまあ　ここで　ポケモンと　いっしょに\nバカンスを　たのしんで　おるのですな!{EOS}"
 PacifidlogTown_House2_Text_MonAssessment: @ 0x081F7B93
 	.string "ほう!\nきみの　ポケモン……{EOS}"
-EventText_JP_081F7BA2: @ 0x081F7BA2
+SlateportCity_PokemonFanClub_Text_GiveReturnTM: @ 0x081F7BA2
 	.string "とっても　なついて　いますなあ\pそんな　かわいらしい　ポケモンには\nこの　わざマシン　どうですかな?{EOS}"
 PacifidlogTown_House2_Text_PutInEffort: @ 0x081F7BD5
 	.string "ふむう……\nわるくは　ないんだが　よくもない……\pおやの　トレーナーである　きみの\nどりょくが　ひつよう　ですな!{EOS}"
-EventText_JP_081F7C0F: @ 0x081F7C0F
+SlateportCity_PokemonFanClub_Text_GiveFrustrationTM: @ 0x081F7C0F
 	.string "なんだか　めつきが　わるいですのう\pそんな　こわそうな　ポケモンには\nこの　わざマシン　どうですかな?{EOS}"
-EventText_JP_081F7C43: @ 0x081F7C43
+SlateportCity_PokemonFanClub_Text_ExplainFriendshipMoves: @ 0x081F7C43
 	.string "ポケモンの　なつきぐあいが　たかいと\nおんがえしの　いりょくも　たかくなる\pなつきぐあいが　ひくいと\nやつあたりの　いりょくが　つよまるんだよ!{EOS}"
 PacifidlogTown_House2_Text_ComeBackInXDays: @ 0x081F7C8C
 	.string "そうそう　あと{STR_VAR_1}にち　たてば\nいい　わざマシンが　てに　はいるんだよ!\pそのとき　また　あそびに　きたまえ!\nきみの　ポケモンに　あった\lすてきな　わざマシンを　あげるから{EOS}"
-EventText_JP_081F7CE4: @ 0x081F7CE4
+SlateportCity_PokemonFanClub_Text_AzurillHappyCry: @ 0x081F7CE4
 	.string "ルリリ“るりー{EOS}"
-EventText_JP_081F7CEC: @ 0x081F7CEC
+SlateportCity_PokemonFanClub_Text_AzurillSeemsFriendly: @ 0x081F7CEC
 	.string "とっても　なついて　いるようだ{EOS}"
-EventText_JP_081F7CFC: @ 0x081F7CFC
+SlateportCity_PokemonFanClub_Text_AzurillAngryCry: @ 0x081F7CFC
 	.string "ルリリ“ルルリッ!!{EOS}"
-EventText_JP_081F7D07: @ 0x081F7D07
+SlateportCity_PokemonFanClub_Text_AzurillSeemsUnfriendly: @ 0x081F7D07
 	.string "あんまり　なついて　いないようだ……{EOS}"
 	.byte 0x00
 .globl PacifidlogTown_House3_EventScript_Trader
@@ -4864,7 +4864,7 @@ PacifidlogTown_House3_EventScript_Trader: @ 0x081F7D1B
 	copyvar 0x8004, 0x8008
 	specialvar_ 0x800D, 0x00FC
 	copyvar 0x8009, 0x800D
-	loadword 0x00, EventText_JP_081F7DC8
+	loadword 0x00, RustboroCity_House_Text_InGameTradeRequest
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, PacifidlogTown_House3_EventScript_DeclineTrade
@@ -4887,7 +4887,7 @@ PacifidlogTown_House3_EventScript_Trader: @ 0x081F7D1B
 	special DoInGameTradeScene
 	waitstate
 	bufferspeciesname 0x00, 0x8009
-	loadword 0x00, EventText_JP_081F7E3D
+	loadword 0x00, RustboroCity_House_Text_InGameTradeThanks
 	callstd 0x04
 	setflag 0x009A
 	release
@@ -4913,9 +4913,9 @@ PacifidlogTown_House3_EventScript_Girl: @ 0x081F7DBF
 	loadword 0x00, PacifidlogTown_House3_Text_Girl
 	callstd 0x02
 	end
-EventText_JP_081F7DC8: @ 0x081F7DC8
+RustboroCity_House_Text_InGameTradeRequest: @ 0x081F7DC8
 	.string "みてくれよ　この　{STR_VAR_2}!\nおれが　きのう　じぶんの　たんじょうびに\lきねんに　つかまえた　{STR_VAR_2}だ!\pお!　ほしい　って　かおを　したな?\nまっ　きちょうな　{STR_VAR_2}だからな!\pよし!　{STR_VAR_1}と　だったら\nこうかん　して　やっても　いいぞ!{EOS}"
-EventText_JP_081F7E3D: @ 0x081F7E3D
+RustboroCity_House_Text_InGameTradeThanks: @ 0x081F7E3D
 	.string "おっ　これが　{STR_VAR_1}　かあー!\nやっぱ　{STR_VAR_2}　とは\lいろいろ　にている　ようで\lびみょうに　ちがうなあ!\pサンキュ!{EOS}"
 PacifidlogTown_House3_Text_NotRequestedMon: @ 0x081F7E77
 	.string "だめだめ!　{STR_VAR_1}　じゃないと　\nひきうけられないね!{EOS}"
@@ -5018,13 +5018,13 @@ gMapScriptConditionTable_PetalburgCity_WallysHouse_OnFrame: @ 0x081F8129
 	.2byte 0
 PetalburgCity_WallysHouse_EventScript_GiveHMSurf: @ 0x081F8133
 	lockall
-	loadword 0x00, EventText_JP_081F82AE
+	loadword 0x00, PetalburgCity_WallysHouse_Text_WallyRecoveredThanks
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0155
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	setflag 0x007A
-	loadword 0x00, EventText_JP_081F83BA
+	loadword 0x00, PetalburgCity_WallysHouse_Text_SurfOpensTravel
 	callstd 0x04
 	setvar 0x4057, 0x0005
 	releaseall
@@ -5078,9 +5078,9 @@ PetalburgCity_WallysHouse_Text_WallysDad: @ 0x081F81C1
 	.string "きみは……\nそうか　{PLAYER}{KUN}　だね?\pさっきは　ミツルの　あいてを　してくれて\nありがとう……\pあのこは　うまれた　ときから\nからだが　じょうぶでは　なくてね\pそれで　すこしの　あいだ　シダケタウンの\nわたしの　しんせきの　うちで\lあずかってもらう　ことに　したんだよ\pあそこは　ここよりも　ずっと\nくうきが　きれいな　ところ　だからね!\p……で　ミツルかい?　ミツルなら\nもう　しゅっぱつ　していったよ\pいまごろは　どの　あたりかなあ……{EOS}"
 PetalburgCity_WallysHouse_Text_PlayedWithWally: @ 0x081F829E
 	.string "ミツルは　どうしてるかなあ……{EOS}"
-EventText_JP_081F82AE: @ 0x081F82AE
+PetalburgCity_WallysHouse_Text_WallyRecoveredThanks: @ 0x081F82AE
 	.string "{PLAYER}{KUN}!\nむりに　よびだして　すまなかったね!\pミツルは　シダケタウンに　いってから\nすっかり　げんきを　とりもどしたよ!\pそれも　みんな　きみの　おかげさ!\pなにしろ　このまちを　でるときに\nミツルが　ポケモンを　つかまえるのを\lてつだって　くれただろう?\pあのときの　ことが　ミツルは　とっても\nうれしかった　らしいんだ!\pいや　ミツル　だけじゃない\nちちおやの　わたしも　うれしいよ!\pあのこに　きみの　ような\nやさしい　ともだちが　できたことが　ね!\pそのおれい　という　わけでは　ないけど\nこれを　うけとって　くれないか!{EOS}"
-EventText_JP_081F83BA: @ 0x081F83BA
+PetalburgCity_WallysHouse_Text_SurfOpensTravel: @ 0x081F83BA
 	.string "なみのりを　つかえるように　なれば\nいろんな　ばしょに　いけるように　なるよ!{EOS}"
 PetalburgCity_WallysHouse_Text_ReceievedHMSurf: @ 0x081F83E2
 	.string "もうすぐ　ミツルが　かえってくるぞ!\nたのしみだなあ……!{EOS}"
@@ -5179,9 +5179,9 @@ PetalburgCity_Gym_EventScript_ReturnFromWallyTutorial: @ 0x081F863B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
-	loadword 0x00, EventText_JP_081F965A
+	loadword 0x00, PetalburgCity_Gym_Text_NormanAskIfCaptureSucceeded
 	callstd 0x04
-	loadword 0x00, EventText_JP_081F9668
+	loadword 0x00, PetalburgCity_Gym_Text_WallyReturnsPokemon
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
@@ -5199,7 +5199,7 @@ PetalburgCity_Gym_EventScript_ReturnFromWallyTutorial: @ 0x081F863B
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_081F9705
+	loadword 0x00, PetalburgCity_Gym_Text_NormanAdviseChallengeRoxanne
 	callstd 0x04
 	setvar 0x4085, 0x0002
 	releaseall
@@ -5281,13 +5281,13 @@ PetalburgCity_Gym_EventScript_BeginWallyTutorial: @ 0x081F8743
 	call_if 0x01, PetalburgCity_Gym_EventScript_WallyArriveWestEast
 	compare_var_to_value 0x8008, 0x0003
 	call_if 0x01, PetalburgCity_Gym_EventScript_WallyArriveWestEast
-	loadword 0x00, EventText_JP_081F94BD
+	loadword 0x00, PetalburgCity_Gym_Text_WallyAsksForPokemon
 	callstd 0x04
-	loadword 0x00, EventText_JP_081F94D9
+	loadword 0x00, PetalburgCity_Gym_Text_NormanRecognizesWally
 	callstd 0x04
-	loadword 0x00, EventText_JP_081F94F6
+	loadword 0x00, PetalburgCity_Gym_Text_WallyExplainsMoveToVerdanturf
 	callstd 0x04
-	loadword 0x00, EventText_JP_081F9572
+	loadword 0x00, PetalburgCity_Gym_Text_NormanUnderstandsWally
 	callstd 0x04
 	compare_var_to_value 0x8008, 0x0000
 	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressPlayerSouth
@@ -5297,7 +5297,7 @@ PetalburgCity_Gym_EventScript_BeginWallyTutorial: @ 0x081F8743
 	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressPlayerWest
 	compare_var_to_value 0x8008, 0x0003
 	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressPlayerEast
-	loadword 0x00, EventText_JP_081F957F
+	loadword 0x00, PetalburgCity_Gym_Text_NormanAskPlayerToWatchWally
 	callstd 0x04
 	compare_var_to_value 0x8008, 0x0000
 	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressWallySouth
@@ -5307,11 +5307,11 @@ PetalburgCity_Gym_EventScript_BeginWallyTutorial: @ 0x081F8743
 	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressWallyWest
 	compare_var_to_value 0x8008, 0x0003
 	call_if 0x01, PetalburgCity_Gym_EventScript_NormanAddressWallyEast
-	loadword 0x00, EventText_JP_081F95B6
+	loadword 0x00, PetalburgCity_Gym_Text_NormanLendsZigzagoon
 	callstd 0x04
-	loadword 0x00, EventText_JP_081F95E4
+	loadword 0x00, PetalburgCity_Gym_Text_WallyReceivesZigzagoonAndBall
 	callstd 0x04
-	loadword 0x00, EventText_JP_081F9630
+	loadword 0x00, PetalburgCity_Gym_Text_WallyThanksNorman
 	callstd 0x04
 	compare_var_to_value 0x8008, 0x0000
 	call_if 0x01, PetalburgCity_Gym_EventScript_NormanFaceDoorSouth
@@ -5329,7 +5329,7 @@ PetalburgCity_Gym_EventScript_BeginWallyTutorial: @ 0x081F8743
 	call_if 0x01, PetalburgCity_Gym_EventScript_WallyFacePlayer
 	compare_var_to_value 0x8008, 0x0003
 	call_if 0x01, PetalburgCity_Gym_EventScript_WallyFacePlayer
-	loadword 0x00, EventText_JP_081F9640
+	loadword 0x00, PetalburgCity_Gym_Text_WallyAskPlayerToComeAlong
 	callstd 0x04
 	closemessage
 	setflag 0x4001
@@ -5530,12 +5530,12 @@ PetalburgCity_Gym_EventScript_NormanOneBadge: @ 0x081F89EB
 	release
 	end
 PetalburgCity_Gym_EventScript_NormanTwoBadges: @ 0x081F89F5
-	loadword 0x00, EventText_JP_081F98EE
+	loadword 0x00, PetalburgCity_Gym_Text_NormanNoticesBadgeCount
 	callstd 0x04
 	release
 	end
 PetalburgCity_Gym_EventScript_NormanThreeBadges: @ 0x081F89FF
-	loadword 0x00, EventText_JP_081F98EE
+	loadword 0x00, PetalburgCity_Gym_Text_NormanNoticesBadgeCount
 	callstd 0x04
 	release
 	end
@@ -5608,14 +5608,14 @@ PetalburgCity_Gym_EventScript_GiveEnigmaBerry: @ 0x081F8AB4
 PetalburgCity_Gym_EventScript_NormanBattle: @ 0x081F8AD2
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, EventText_JP_081F991A
+	loadword 0x00, PetalburgCity_Gym_Text_NormanChallengeIntro
 	callstd 0x04
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x010D, 0x0000, EventText_JP_081F99C5
-	message EventText_JP_081F9A02
+	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x010D, 0x0000, PetalburgCity_Gym_Text_NormanDefeat
+	message PetalburgCity_Gym_Text_ReceivedBalanceBadge
 	waitmessage
 	call 0x0824310A
-	loadword 0x00, EventText_JP_081F9A1A
+	loadword 0x00, PetalburgCity_Gym_Text_NormanExplainBalanceBadge
 	callstd 0x04
 	setflag 0x04F4
 	setvar 0x4085, 0x0007
@@ -5633,7 +5633,7 @@ PetalburgCity_Gym_EventScript_NormanBattle: @ 0x081F8AD2
 	special DrawWholeMapView
 	call PetalburgCity_Gym_EventScript_GiveFacade
 	delay 0x001E
-	loadword 0x00, EventText_JP_081F9AE6
+	loadword 0x00, PetalburgCity_Gym_Text_NormanPostBattleFeelings
 	callstd 0x04
 	closemessage
 	delay 0x0028
@@ -5691,7 +5691,7 @@ PetalburgCity_Gym_EventScript_WallysDadArrives: @ 0x081F8BAA
 	call_if 0x01, PetalburgCity_Gym_EventScript_WallysDadApproachPlayerEast
 	compare_var_to_value 0x8008, 0x0003
 	call_if 0x01, PetalburgCity_Gym_EventScript_WallysDadApproachPlayerWest
-	loadword 0x00, EventText_JP_081F9B2E
+	loadword 0x00, PetalburgCity_Gym_Text_WallyDadCallsPlayer
 	callstd 0x04
 	closemessage
 	delay 0x0014
@@ -5701,7 +5701,7 @@ PetalburgCity_Gym_EventScript_WallysDadArrives: @ 0x081F8BAA
 	call_if 0x01, PetalburgCity_Gym_EventScript_WallysDadFaceNormanEast
 	compare_var_to_value 0x8008, 0x0003
 	call_if 0x01, PetalburgCity_Gym_EventScript_WallysDadFaceNormanWest
-	loadword 0x00, EventText_JP_081F9B5D
+	loadword 0x00, PetalburgCity_Gym_Text_WallyDadBorrowsPlayer
 	callstd 0x04
 	closemessage
 	setflag 0x4001
@@ -6096,7 +6096,7 @@ PetalburgCity_Gym_EventScript_LeftDefenseRoomDoor: @ 0x081F8E86
 	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0001
 	setvar 0x8009, 0x003B
-	loadword 0x00, EventText_JP_081FA3A9
+	loadword 0x00, PetalburgCity_Gym_Text_DefenseRoomSign
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
@@ -6110,7 +6110,7 @@ PetalburgCity_Gym_EventScript_RightDefenseRoomDoor: @ 0x081F8EB9
 	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0007
 	setvar 0x8009, 0x003B
-	loadword 0x00, EventText_JP_081FA3A9
+	loadword 0x00, PetalburgCity_Gym_Text_DefenseRoomSign
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
@@ -6138,7 +6138,7 @@ PetalburgCity_Gym_EventScript_LeftStrengthRoomDoor: @ 0x081F8F1F
 	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0001
 	setvar 0x8009, 0x0014
-	loadword 0x00, EventText_JP_081FA3F0
+	loadword 0x00, PetalburgCity_Gym_Text_StrengthRoomSign
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
@@ -6152,7 +6152,7 @@ PetalburgCity_Gym_EventScript_RightStrengthRoomDoor: @ 0x081F8F52
 	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0007
 	setvar 0x8009, 0x0014
-	loadword 0x00, EventText_JP_081FA3F0
+	loadword 0x00, PetalburgCity_Gym_Text_StrengthRoomSign
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
@@ -6166,7 +6166,7 @@ PetalburgCity_Gym_EventScript_LeftOHKORoomDoor: @ 0x081F8F85
 	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0001
 	setvar 0x8009, 0x0021
-	loadword 0x00, EventText_JP_081FA413
+	loadword 0x00, PetalburgCity_Gym_Text_OneHitKORoomSign
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
@@ -6180,7 +6180,7 @@ PetalburgCity_Gym_EventScript_RightOHKORoomDoor: @ 0x081F8FB8
 	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0007
 	setvar 0x8009, 0x0021
-	loadword 0x00, EventText_JP_081FA413
+	loadword 0x00, PetalburgCity_Gym_Text_OneHitKORoomSign
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
@@ -6194,7 +6194,7 @@ PetalburgCity_Gym_EventScript_LeftGymLeadersRoomDoor: @ 0x081F8FEB
 	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0001
 	setvar 0x8009, 0x0007
-	loadword 0x00, EventText_JP_081FA437
+	loadword 0x00, PetalburgCity_Gym_Text_GymLeaderRoomSign
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
@@ -6208,7 +6208,7 @@ PetalburgCity_Gym_EventScript_RightGymLeadersRoomDoor: @ 0x081F901E
 	goto_if 0x00, PetalburgCity_Gym_EventScript_DoorLocked
 	setvar 0x8008, 0x0007
 	setvar 0x8009, 0x0007
-	loadword 0x00, EventText_JP_081FA437
+	loadword 0x00, PetalburgCity_Gym_Text_GymLeaderRoomSign
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, PetalburgCity_Gym_EventScript_EnterRoom
@@ -6541,51 +6541,51 @@ PetalburgCity_Gym_EventScript_GymStatue: @ 0x081F942F
 	end
 PetalburgCity_Gym_Text_Norman: @ 0x081F9439
 	.string "パパ“ん?\p{PLAYER}じゃ　ないか!\nそうか　ひっこしが　おわったんだね\pそれにしても\nよく　ここまで　ひとりで　これたな\pなるほど……\nポケモンと　いっしょ　なのか\pふむ……　じゃあ　{PLAYER}も\nわたしの　ように\lポケモントレーナーに　なるのか\pそれは　たのしみ　だな!{EOS}"
-EventText_JP_081F94BD: @ 0x081F94BD
+PetalburgCity_Gym_Text_WallyAsksForPokemon: @ 0x081F94BD
 	.string "あの……　ぼく……\nポケモンが　ほしいん　ですけど……{EOS}"
-EventText_JP_081F94D9: @ 0x081F94D9
+PetalburgCity_Gym_Text_NormanRecognizesWally: @ 0x081F94D9
 	.string "パパ“ん?　きみは……　たしか\nミツルくんと　いったよね{EOS}"
-EventText_JP_081F94F6: @ 0x081F94F6
+PetalburgCity_Gym_Text_WallyExplainsMoveToVerdanturf: @ 0x081F94F6
 	.string "ミツル“ぼく　きょうから　シダケタウンの\nしんせきの　うちに　いくんですけど\pひとりじゃ　さみしいから　ポケモンを\nつれて　いこうかと　おもって……\pでも　いままで　じぶんで　ポケモンを\nつかまえた　ことが　ないから\lどう　やったら　いいのか……{EOS}"
-EventText_JP_081F9572: @ 0x081F9572
+PetalburgCity_Gym_Text_NormanUnderstandsWally: @ 0x081F9572
 	.string "パパ“……ふむ　なるほど{EOS}"
-EventText_JP_081F957F: @ 0x081F957F
+PetalburgCity_Gym_Text_NormanAskPlayerToWatchWally: @ 0x081F957F
 	.string "パパ“{PLAYER}!　はなしは　きいたね\pミツルくんが　ぶじに\nポケモンを　つかまえられるか\lみまもって　あげるんだ{EOS}"
-EventText_JP_081F95B6: @ 0x081F95B6
+PetalburgCity_Gym_Text_NormanLendsZigzagoon: @ 0x081F95B6
 	.string "ミツルくん\nわたしの　ポケモンを　かして　あげよう!\pミツルは\nジグザグマを　あずかった!{EOS}"
-EventText_JP_081F95E4: @ 0x081F95E4
+PetalburgCity_Gym_Text_WallyReceivesZigzagoonAndBall: @ 0x081F95E4
 	.string "ミツル“わあ……\nポケモンだぁ……!\pパパ“うむ……\nモンスターボールは　あげるから\lがんばって　みなさい!\pミツルは\nモンスターボールを　もらった!{EOS}"
-EventText_JP_081F9630: @ 0x081F9630
+PetalburgCity_Gym_Text_WallyThanksNorman: @ 0x081F9630
 	.string "ミツル“おじさん　ありがとう!{EOS}"
-EventText_JP_081F9640: @ 0x081F9640
+PetalburgCity_Gym_Text_WallyAskPlayerToComeAlong: @ 0x081F9640
 	.string "{PLAYER}さん……\nぼくと　いっしょに　きてくれますよね{EOS}"
-EventText_JP_081F965A: @ 0x081F965A
+PetalburgCity_Gym_Text_NormanAskIfCaptureSucceeded: @ 0x081F965A
 	.string "パパ“うまく　いったかい?{EOS}"
-EventText_JP_081F9668: @ 0x081F9668
+PetalburgCity_Gym_Text_WallyReturnsPokemon: @ 0x081F9668
 	.string "ミツル“おじさん\nおかりした　ポケモン　おかえし　します\p{PLAYER}さん　いっしょに　きてくれて\nどうも　ありがとう……\pポケモンを　つかまえることが　できたのは\nふたりの　おかげです!\lつかまえた　ポケモン　たいせつに　しますね\p……あ!　おかあさんが　まってるから\nぼくは　もう　いかなきゃ!\pじゃあね　{PLAYER}さん!{EOS}"
-EventText_JP_081F9705: @ 0x081F9705
+PetalburgCity_Gym_Text_NormanAdviseChallengeRoxanne: @ 0x081F9705
 	.string "パパ“さて……\p{PLAYER}!　ポケモントレーナー　として\nつよく　なりたいのなら\lわたしの　アドバイスを　ききなさい\pまずは　この　さきにある\nカナズミシティに　いくんだ\pそこで　ツツジ　という　ジムリーダーと\nたたかうと　いい!\pそうやって　かくちの　ポケモンジムで\nジムリーダーを　たおして\lジムバッジを　あつめて　いくんだ\pもちろん　わたしも　ジムリーダーだ\nいずれ　{PLAYER}と　しょうぶ　するだろう\pだが　それは　{PLAYER}が\nつよくなってからの　はなし　だよ{EOS}"
 PetalburgCity_Gym_Text_NormanNoBadges: @ 0x081F97E8
 	.string "パパ“ん?　カナズミの\nポケモンジムには　いかないのか?\pまだまだ　かけだしの　トレーナーと\nたたかっても　おもしろく　ないからな\p{PLAYER}には　もっと　つよくなって\nわたしの　まえに　あらわれて　ほしいんだ\pそうだな　ジムバッジを\n4つ　あつめられたら　そのときは\l{PLAYER}と　しょうぶ　しよう!{EOS}"
 PetalburgCity_Gym_Text_NormanOneBadge: @ 0x081F987A
 	.string "パパ“なるほど……\nカナズミの　ジムリーダーに　かったのか\pだが　まだまだ　{PLAYER}より\nつよい　トレーナーは　いっぱい　いる\pうみの　むこう　ムロタウンには\nトウキ　という　ジムリーダーが　いる\lかれとも　しょうぶ　してみると　いい{EOS}"
-EventText_JP_081F98EE: @ 0x081F98EE
+PetalburgCity_Gym_Text_NormanNoticesBadgeCount: @ 0x081F98EE
 	.string "パパ“ふむ……\n{PLAYER}は　つよくなって　いるな\pその　バッジの　かずを　みれば　わかるよ{EOS}"
-EventText_JP_081F991A: @ 0x081F991A
+PetalburgCity_Gym_Text_NormanChallengeIntro: @ 0x081F991A
 	.string "パパ“そうか……\nジムバッジを　4つ　あつめたのか\pでは　やくそく　どおり\nポケモンしょうぶ　だな……\p{PLAYER}……\pわたしは　いま　こうして\nじぶんの　こどもと\lしんけん　しょうぶ　できることが\lうれしくて　たまらない!\pだが　しょうぶは　しょうぶ!\pわたしは　ジムリーダーとして\nぜんりょくを　つくす!\l{PLAYER}も　ほんきで　かかってくるんだ!{EOS}"
-EventText_JP_081F99C5: @ 0x081F99C5
+PetalburgCity_Gym_Text_NormanDefeat: @ 0x081F99C5
 	.string "……!\pまさか……\pまさか　{PLAYER}に……\p{PLAYER}に　まける　とは……\p……わかった!　きまりは　きまりだ!\nこれを　わたそう{EOS}"
-EventText_JP_081F9A02: @ 0x081F9A02
+PetalburgCity_Gym_Text_ReceivedBalanceBadge: @ 0x081F9A02
 	.string "{PLAYER}は　パパから\nバランスバッジを　もらった!{EOS}"
-EventText_JP_081F9A1A: @ 0x081F9A1A
+PetalburgCity_Gym_Text_NormanExplainBalanceBadge: @ 0x081F9A1A
 	.string "パパ“その　バランスバッジで\n{PLAYER}の　ポケモンの\lぼうぎょりょくが　たかくなる\pひでんわざの　なみのり　を\nおぼえた　ポケモンが　いるなら\lみずのうえを　すすめるように　なる\pこれは　わたしからの　おくりもの\n{PLAYER}なら　つかいこなせるだろう!{EOS}"
 PetalburgCity_Gym_Text_GiveFacade: @ 0x081F9A94
 	.string "パパ“わざマシン42は　からげんき\pどくや　まひ　やけどに　なると\nわざの　いりょくが　ばいに　なる!\pピンチを　チャンスに\nかえることが　できるかも　しれないな{EOS}"
-EventText_JP_081F9AE6: @ 0x081F9AE6
+PetalburgCity_Gym_Text_NormanPostBattleFeelings: @ 0x081F9AE6
 	.string "パパ“ジムリーダーとして\nいいようが　ないくらい　くやしい……\pだが　おや　としては\nうれしいような　さびしいような\lふしぎな　きもち　だ……{EOS}"
-EventText_JP_081F9B2E: @ 0x081F9B2E
+PetalburgCity_Gym_Text_WallyDadCallsPlayer: @ 0x081F9B2E
 	.string "おお　いたいた　{PLAYER}{KUN}!\pちょっと　きてくれないか\nきみに　わたしたい　ものが　あるんだ!{EOS}"
-EventText_JP_081F9B5D: @ 0x081F9B5D
+PetalburgCity_Gym_Text_WallyDadBorrowsPlayer: @ 0x081F9B5D
 	.string "なあ　センリさん　いいだろう?\pおたくの　{PLAYER}{KUN}を\nちょっと　おかりして　いくよ!{EOS}"
 PetalburgCity_Gym_Text_NormanPostBattle: @ 0x081F9B88
 	.string "パパ“{PLAYER}!　たまには　ママにも\nあいに　いって　あげるんだぞ!\pわたしは　ここで\nじぶんを　きたえなおす!\p{PLAYER}に　まけた　ままでは\nトレーナーとして　くやしすぎる　からな{EOS}"
@@ -6655,21 +6655,21 @@ PetalburgCity_Gym_Text_DoorLocked: @ 0x081FA300
 	.string "いまは　まだ　この　とびらは\nとざされて　いる　ようだ……{EOS}"
 PetalburgCity_Gym_Text_SpeedRoomDoor: @ 0x081FA31E
 	.string "このさき　すばやさの　へや\p……と　かいてある\nおくに　すすみますか?{EOS}"
-EventText_JP_081FA342: @ 0x081FA342
+PetalburgCity_Gym_Text_RoomDoorClosed: @ 0x081FA342
 	.string "いまは　まだ　この　とびらは\nとざされて　いる　ようだ……{EOS}"
 PetalburgCity_Gym_Text_AccuracyRoomDoor: @ 0x081FA360
 	.string "このさき　めいちゅうの　へや\p……と　かいてある\nおくに　すすみますか?{EOS}"
 PetalburgCity_Gym_Text_ConfusionRoomDoor: @ 0x081FA385
 	.string "このさき　こんらんの　へや\p……と　かいてある\nおくに　すすみますか?{EOS}"
-EventText_JP_081FA3A9: @ 0x081FA3A9
+PetalburgCity_Gym_Text_DefenseRoomSign: @ 0x081FA3A9
 	.string "このさき　まもりの　へや\p……と　かいてある\nおくに　すすみますか?{EOS}"
 PetalburgCity_Gym_Text_RecoveryRoomDoor: @ 0x081FA3CC
 	.string "このさき　かいふくの　へや\p……と　かいてある\nおくに　すすみますか?{EOS}"
-EventText_JP_081FA3F0: @ 0x081FA3F0
+PetalburgCity_Gym_Text_StrengthRoomSign: @ 0x081FA3F0
 	.string "このさき　ちからの　へや\p……と　かいてある\nおくに　すすみますか?{EOS}"
-EventText_JP_081FA413: @ 0x081FA413
+PetalburgCity_Gym_Text_OneHitKORoomSign: @ 0x081FA413
 	.string "このさき　いちげきの　へや\p……と　かいてある\nおくに　すすみますか?{EOS}"
-EventText_JP_081FA437: @ 0x081FA437
+PetalburgCity_Gym_Text_GymLeaderRoomSign: @ 0x081FA437
 	.string "このさき　ジムリーダー\pどんな　ポケモンが　まっているか　は\nじぶんの　めで　たしかめよ!\p……と　かいてある\nおくに　すすみますか?{EOS}"
 PetalburgCity_Gym_Text_GymStatue: @ 0x081FA47B
 	.string "トウカシティ　ポケモンジム{EOS}"
@@ -6850,13 +6850,13 @@ SlateportCity_SternsShipyard_1F_EventScript_Dock: @ 0x081FAB29
 	goto_if 0x01, SlateportCity_SternsShipyard_1F_EventScript_NeedVeteran
 	checkflag 0x0094
 	goto_if 0x01, SlateportCity_SternsShipyard_1F_EventScript_GoFindStern
-	loadword 0x00, EventText_JP_081FABF1
+	loadword 0x00, SlateportCity_SternsShipyard_Text_DesignerConfused
 	callstd 0x04
 	@ event command: applymovement
 	applymovement 0x0001, PetalburgCity_Ext_FacePlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_081FAC36
+	loadword 0x00, SlateportCity_SternsShipyard_Text_DockAskDeliverDevonGoods
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
@@ -6929,9 +6929,9 @@ SlateportCity_SternsShipyard_1F_EventScript_Briney: @ 0x081FABE8
 	loadword 0x00, SlateportCity_SternsShipyard_1F_Text_Briney
 	callstd 0x02
 	end
-EventText_JP_081FABF1: @ 0x081FABF1
+SlateportCity_SternsShipyard_Text_DesignerConfused: @ 0x081FABF1
 	.string "えーと……　これが　こーなって\nそいでもって　あれが　あーなって\lと　いうことは　それと　これは　どれ?\pああ　もう　わけが　わからん!{EOS}"
-EventText_JP_081FAC36: @ 0x081FAC36
+SlateportCity_SternsShipyard_Text_DockAskDeliverDevonGoods: @ 0x081FAC36
 	.string "……ん?\pぼくは　クスノキかんちょう　から\nれんらくせんの　せっけいを　まかされた\lツガという　ものだけど……\pあっ!?\nそれは　デボンのにもつ!\pうーん……\nこまったな……\pクスノキかんちょう\nほかにも　しごとが　あるからって\lどこかに　いっちゃったんだ\pわるいけど　きみ　クスノキかんちょう\nさがして　にもつを　わたしてあげてよ!{EOS}"
 SlateportCity_SternsShipyard_1F_Text_GoFindStern: @ 0x081FACDE
 	.string "ツガ“クスノキかんちょう\nどこに　いっちゃったのかな?\pわるいけど　きみ　クスノキかんちょう\nさがして　にもつを　わたしてあげてよ!{EOS}"
@@ -7263,7 +7263,7 @@ SlateportCity_BattleTentLobby_EventScript_TormentGiver: @ 0x081FB340
 	faceplayer
 	checkflag 0x0109
 	goto_if 0x01, SlateportCity_BattleTentLobby_EventScript_ReceivedTorment
-	loadword 0x00, EventText_JP_081FB451
+	loadword 0x00, SlateportCity_BattleTentLobby_Text_FrustratedRentalTrainerGiveTM
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0149
 	setorcopyvar 0x8001, 0x0001
@@ -7362,7 +7362,7 @@ SlateportCity_BattleTentLobby_EventScript_RulesMons: @ 0x081FB441
 SlateportCity_BattleTentLobby_EventScript_ExitRules: @ 0x081FB44F
 	releaseall
 	end
-EventText_JP_081FB451: @ 0x081FB451
+SlateportCity_BattleTentLobby_Text_FrustratedRentalTrainerGiveTM: @ 0x081FB451
 	.string "なかなか　かりたい　ポケモンが\nみつからねぇ　からよぉ\lそこの　にーさんに　もんく　いったけどよぉ\pちぃっとも　あいて　してくれねぇのさ\nくやしいったら　ありゃ　しねぇぜ!\pおい　おまえ!\nだまって　これを　うけとれよぉ!{EOS}"
 SlateportCity_BattleTentLobby_Text_ReceivedTorment: @ 0x081FB4C1
 	.string "わざマシン41は　いちゃもん!\pあいてによぉ　おなじ　わざを　つづけて\nださせねえように　する　わざ　なんだよぉ!\pいっとくけどなぁ\nおれは　いちゃもん　つけてねぇぞ!{EOS}"
@@ -7591,21 +7591,21 @@ SlateportCity_BattleTentCorridor_Movement_AttendantExit: @ 0x081FB7D6
 	walk_up
 	set_invisible
 	step_end
-EventText_JP_081FB7D9: @ 0x081FB7D9
+SlateportCity_ContestHall_Text_ComboMoveAdvice: @ 0x081FB7D9
 	.string "コンテストの　ナイスな　じょうほう\nおしえて　やるよ!\pある　わざの　つぎに\nとくていの　わざで　アピールすると\lすごく　めだつ　ときが　あるんだ!\pうまくやれば　かなり\nゆうりな　アピールが　できるよ!\pただ　じゃまされちゃう　ときも　あるけどね{EOS}"
-EventText_JP_081FB856: @ 0x081FB856
+SlateportCity_ContestHall_Text_ChildWantsJudgeOrLeader: @ 0x081FB856
 	.string "ぼくの　おとうさん　コンテストの\nしんさいんを　やって　いるんだ!\pぼくは　おおきく　なったら\nコンテストの　しんさいん　と\lジムリーダーと　どっちに　なろうかな?{EOS}"
-EventText_JP_081FB8A9: @ 0x081FB8A9
+SlateportCity_ContestHall_Text_ComplainingContestLoserGiveTM: @ 0x081FB8A9
 	.string "どうして　おれの　ポケモンが\nゆうしょう　できなかったのか\lちぃっとも　わからねえ　からよぉ\lしんさいんに　もんく　いったけどよぉ\pちぃっとも　あいて　してくれねぇのさ\nくやしいったら　ありゃ　しねぇぜ!\pおい　おまえ!\nだまって　これを　うけとれよぉ!{EOS}"
-EventText_JP_081FB929: @ 0x081FB929
+SlateportCity_ContestHall_Text_ExplainTormentTM: @ 0x081FB929
 	.string "わざマシン41は　いちゃもん!\pあいてによぉ　おなじ　わざを　つづけて\nださせねえように　する　わざ　なんだよぉ!\pいっとくけどなぁ\nおれは　いちゃもん　つけてねぇぞ!{EOS}"
-EventText_JP_081FB97E: @ 0x081FB97E
+SlateportCity_ContestHall_Text_ReceptionistInviteContest: @ 0x081FB97E
 	.string "しかい“あら!　なかなか　すてきな\nポケモンを　つれて　いますね!\pぜひ!　コンテストに\nでて　みて　くださーい!\pきっと　いいセン　いきますよ!\nわたしの　みる　めは　たしかですよ!{EOS}"
-EventText_JP_081FB9DB: @ 0x081FB9DB
+SlateportCity_ContestHall_Text_JudgeInviteContest: @ 0x081FB9DB
 	.string "しんさいん“やあ　こんにちは!\nきみも　トレーナーの　ようだね!\pだったら　ポケモンコンテストに\nでない　ては　ないよ!\pコンテストパスを　シダケタウンで　もらって\nいますぐ　エントリーだ!{EOS}"
-EventText_JP_081FBA3B: @ 0x081FBA3B
+SlateportCity_ContestHall_Text_AppealTimeExcited: @ 0x081FBA3B
 	.string "これから　いよいよ　アピールタイム!\nどの　わざから　みせようかな?{EOS}"
-EventText_JP_081FBA5E: @ 0x081FBA5E
+SlateportCity_ContestHall_Text_JudgeHasNoEye: @ 0x081FBA5E
 	.string "オレの　ポケモンの　アピール\nあんまり　みて　もらえなかった……\pフッ……　あの　しんさいん\nみる　めが　ないな!{EOS}"
 	.byte 0x05, 0x50, 0xAB, 0x00, 0x0A, 0x2E, 0x15, 0x00, 0x14, 0x0A, 0x2B, 0x1F, 0x44, 0x00, 0x01, 0x37
 	.byte 0x50, 0x13, 0x07, 0x13, 0xFE, 0x57, 0x70, 0x00, 0x09, 0x2E, 0x07, 0x35, 0x03, 0x00, 0x18, 0x50
@@ -7616,17 +7616,17 @@ EventText_JP_081FBA5E: @ 0x081FBA5E
 	.byte 0x46, 0x2E, 0x00, 0x54, 0x57, 0x5B, 0x52, 0x64, 0x00, 0x0C, 0x10, 0x14, 0x07, 0xFE, 0x51, 0x9C
 	.byte 0xAE, 0x79, 0x0C, 0x13, 0x10, 0x00, 0x9F, 0x59, 0x73, 0x7E, 0x16, 0x1A, 0xB0, 0xB0, 0xFB, 0x02
 	.byte 0x02, 0x0A, 0x14, 0x37, 0x00, 0x01, 0x29, 0x06, 0x23, 0x15, 0xAB, 0xFF
-EventText_JP_081FBB24: @ 0x081FBB24
+SlateportCity_ContestHall_Text_NervousContestant: @ 0x081FBB24
 	.string "だ　だめだぁ!　ポケモンより\nじぶんの　ほうが　きんちょう　してる!\lブルブル……　ドキドキ…{EOS}"
-EventText_JP_081FBB54: @ 0x081FBB54
+SlateportCity_ContestHall_Text_ContestsLikeBattles: @ 0x081FBB54
 	.string "ポケモンしょうぶも　コンテストも\nちがう　ようで　にて　いるよね!\pだいじに　そだてた　ポケモンを\nしんらいして　がんばる　ところがさ!{EOS}"
-EventText_JP_081FBB99: @ 0x081FBB99
+SlateportCity_ContestHall_Text_ConditionHelpsAppeal: @ 0x081FBB99
 	.string "あの　ポケモン　ちょうし　よさそうだろ!\p2じしんさで　ちょうしが　よくなった\nポケモンは　あまり　きんちょうしないで\lアピール　できる　ように　なるみたいだな{EOS}"
-EventText_JP_081FBBEA: @ 0x081FBBEA
+SlateportCity_ContestHall_Text_MyPokemonIsBetter: @ 0x081FBBEA
 	.string "なんだあー　このぐらい　なら\nおれの　ポケモンの　ほうが\lだんぜん　うえ　だね!{EOS}"
-EventText_JP_081FBC13: @ 0x081FBC13
+SlateportCity_ContestHall_Text_EnergeticAppealsMoveYou: @ 0x081FBC13
 	.string "げんきな　アピールを　みていると\nいっしょに　からだを\lうごかしたく　なって　こないか?{EOS}"
-EventText_JP_081FBC40: @ 0x081FBC40
+SlateportCity_ContestHall_Text_HyperRankStageSign: @ 0x081FBC40
 	.string "ポケモン　コンテスト\nハイパーランク　ステージ!{EOS}"
 gMapScriptDispatch_SlateportCity_BattleTentBattleRoom_OnTransition_OnWarpIntoMap_OnFrame: @ 0x081FBC59
 	@ map script dispatch table
@@ -7837,7 +7837,7 @@ SlateportCity_NameRatersHouse_EventScript_PlayerNotMonsOT: @ 0x081FBE49
 SlateportCity_NameRatersHouse_EventScript_ChangeNickname: @ 0x081FBE53
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, EventText_JP_081FBF35
+	loadword 0x00, SlateportCity_NameRater_Text_ChooseNickname
 	callstd 0x04
 	call 0x08243460
 	specialvar_ 0x800D, 0x007B
@@ -7845,7 +7845,7 @@ SlateportCity_NameRatersHouse_EventScript_ChangeNickname: @ 0x081FBE53
 	special TV_CopyNicknameToStringVar1AndEnsureTerminated
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, SlateportCity_NameRatersHouse_EventScript_NewNameDifferent
-	loadword 0x00, EventText_JP_081FBF8F
+	loadword 0x00, SlateportCity_NameRater_Text_NicknameIsBetter
 	callstd 0x04
 	release
 	end
@@ -7860,13 +7860,13 @@ SlateportCity_NameRatersHouse_Text_ChooseMonToRate: @ 0x081FBED1
 	.string "どの　ポケモンの\nニックネームを　うらなうかね?{EOS}"
 SlateportCity_NameRatersHouse_Text_RateMonNickname: @ 0x081FBEEA
 	.string "うーむ　{STR_VAR_1}か……\nなかなか　いい　ニックネームを　つけたね\pでもねー\nもう　すこしだけ　いい　なまえを\lわたしが　つけて　あげようか?　どうかな?{EOS}"
-EventText_JP_081FBF35: @ 0x081FBF35
+SlateportCity_NameRater_Text_ChooseNickname: @ 0x081FBF35
 	.string "そうか　では\nどんな　ニックネームに　しようかな{EOS}"
 SlateportCity_NameRatersHouse_Text_NewNameDifferent: @ 0x081FBF4E
 	.string "よし　これから\nこの　ポケモンは　{STR_VAR_1}だ!\pまえより　いい　なまえ　じゃないか\nよかったな!{EOS}"
 SlateportCity_NameRatersHouse_Text_DeclineNameRate: @ 0x081FBF7D
 	.string "そうか\nわかった　また　きなさいよ{EOS}"
-EventText_JP_081FBF8F: @ 0x081FBF8F
+SlateportCity_NameRater_Text_NicknameIsBetter: @ 0x081FBF8F
 	.string "よし　これから\nこの　ポケモンは　{STR_VAR_1}だ!\pまえと　おなじように　みえるが\nこっちの　ほうが　だんぜん　いいぞ!\lよかったな!{EOS}"
 SlateportCity_NameRatersHouse_Text_PlayerNotMonsOT: @ 0x081FBFCF
 	.string "うーむ　{STR_VAR_1}か!\nこれは　すばらしい　ニックネームだ!\lけちの　つけようもない!\pこれからも　{STR_VAR_1}を\nかわいがって　あげなさいよ!{EOS}"
@@ -7970,13 +7970,13 @@ SlateportCity_PokemonFanClub_EventScript_GiveRedScarf: @ 0x081FC172
 	checkitemspace 0x00FE, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
-	loadword 0x00, EventText_JP_081FC6CB
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_GiveContestScarf
 	callstd 0x04
 	setflag 0x00C8
 	setorcopyvar 0x8000, 0x00FE
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
-	loadword 0x00, EventText_JP_081FC728
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_ExplainRedScarf
 	callstd 0x04
 	release
 	end
@@ -7984,13 +7984,13 @@ SlateportCity_PokemonFanClub_EventScript_GiveBlueScarf: @ 0x081FC1A3
 	checkitemspace 0x00FF, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
-	loadword 0x00, EventText_JP_081FC6CB
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_GiveContestScarf
 	callstd 0x04
 	setflag 0x00C9
 	setorcopyvar 0x8000, 0x00FF
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
-	loadword 0x00, EventText_JP_081FC75D
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_ExplainBlueScarf
 	callstd 0x04
 	release
 	end
@@ -7998,13 +7998,13 @@ SlateportCity_PokemonFanClub_EventScript_GivePinkScarf: @ 0x081FC1D4
 	checkitemspace 0x0100, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
-	loadword 0x00, EventText_JP_081FC6CB
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_GiveContestScarf
 	callstd 0x04
 	setflag 0x00CA
 	setorcopyvar 0x8000, 0x0100
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
-	loadword 0x00, EventText_JP_081FC792
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_ExplainPinkScarf
 	callstd 0x04
 	release
 	end
@@ -8012,13 +8012,13 @@ SlateportCity_PokemonFanClub_EventScript_GiveGreenScarf: @ 0x081FC205
 	checkitemspace 0x0101, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
-	loadword 0x00, EventText_JP_081FC6CB
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_GiveContestScarf
 	callstd 0x04
 	setflag 0x00CB
 	setorcopyvar 0x8000, 0x0101
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
-	loadword 0x00, EventText_JP_081FC7C4
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_ExplainGreenScarf
 	callstd 0x04
 	release
 	end
@@ -8026,13 +8026,13 @@ SlateportCity_PokemonFanClub_EventScript_GiveYellowScarf: @ 0x081FC236
 	checkitemspace 0x0102, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
-	loadword 0x00, EventText_JP_081FC6CB
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_GiveContestScarf
 	callstd 0x04
 	setflag 0x00CC
 	setorcopyvar 0x8000, 0x0102
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
-	loadword 0x00, EventText_JP_081FC7F5
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_ExplainYellowScarf
 	callstd 0x04
 	release
 	end
@@ -8084,7 +8084,7 @@ SlateportCity_PokemonFanClub_EventScript_SetMonTough: @ 0x081FC2DE
 SlateportCity_PokemonFanClub_EventScript_ChairmanNotEnteredContest: @ 0x081FC2E4
 	checkflag 0x0156
 	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_ChairmanEnterContest
-	loadword 0x00, EventText_JP_081FC3C5
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_ChairmanIntro
 	callstd 0x04
 	setflag 0x0156
 	release
@@ -8095,7 +8095,7 @@ SlateportCity_PokemonFanClub_EventScript_ChairmanEnterContest: @ 0x081FC2FA
 	release
 	end
 SlateportCity_PokemonFanClub_EventScript_MeetChairman: @ 0x081FC304
-	loadword 0x00, EventText_JP_081FC3C5
+	loadword 0x00, SlateportCity_PokemonFanClub_Text_ChairmanIntro
 	callstd 0x04
 	setflag 0x0156
 	return
@@ -8182,7 +8182,7 @@ SlateportCity_PokemonFanClub_EventScript_Azumarill: @ 0x081FC3B2
 	waitmoncry
 	release
 	end
-EventText_JP_081FC3C5: @ 0x081FC3C5
+SlateportCity_PokemonFanClub_Text_ChairmanIntro: @ 0x081FC3C5
 	.string "ウォッホン!!\pわしが　ポケモン　だいすきクラブで\nいちばーん　えらい　かいちょう　ですぞ!\pなんたって　かいちょう　ですからな\nポケモンを　そだてさせたら\lみぎに　でるもの　なし!\pそんな　ポケモンを　じまんできる\nポケモンコンテストという\lもよおしが　あるの　ですが…\pなにしろ　とおくの　まちで　やっているので\nあまり　さんか　できんのですよ\pですから　いまは　ここで\nじぶんの　ポケモンを　じまんしたり\lみなさんの　ポケモンを\lみせて　いただくだけに　しておるのです{EOS}"
 SlateportCity_PokemonFanClub_Text_ChairmanEnterContest: @ 0x081FC4B3
 	.string "ポケモンコンテストに　でた　ことが\nある　トレーナーの　ポケモン…\lぜひとも　みて　みたい　ものですな{EOS}"
@@ -8196,17 +8196,17 @@ SlateportCity_PokemonFanClub_Text_NoHighConditions: @ 0x081FC631
 	.string "ふむう……\nわるくは　ないんだが　よくもない……\pおやの　トレーナーである　きみの\nどりょくが　ひつよう　ですな!\pたとえば　もっと　たくさん\nポロックを　あげるのは　どうですかな?{EOS}"
 SlateportCity_PokemonFanClub_Text_NoRoomForScarf: @ 0x081FC68D
 	.string "あらら……\pけっこう　ポケモンが　そだっているので\nいいものを　あげようと　おもったのですが\lもちものが　いっぱい　ですな{EOS}"
-EventText_JP_081FC6CB: @ 0x081FC6CB
+SlateportCity_PokemonFanClub_Text_GiveContestScarf: @ 0x081FC6CB
 	.string "きみの　{STR_VAR_1}　ですが\nなかなか　みごとに　そだって　おりますな!\lいやー　たいした　ものです!\pだが　この　どうぐを　つかって　あげたなら\nもっと　そだつこと　まちがいなし!　ですぞ!{EOS}"
-EventText_JP_081FC728: @ 0x081FC728
+SlateportCity_PokemonFanClub_Text_ExplainRedScarf: @ 0x081FC728
 	.string "その　あかいバンダナを　もたせると\nポケモンの　かっこよさを\lみんなに　みとめさせることが　できますぞ!{EOS}"
-EventText_JP_081FC75D: @ 0x081FC75D
+SlateportCity_PokemonFanClub_Text_ExplainBlueScarf: @ 0x081FC75D
 	.string "その　あおいバンダナを　もたせると\nポケモンの　うつくしさを\lいまより　きわだたせることが　できますぞ!{EOS}"
-EventText_JP_081FC792: @ 0x081FC792
+SlateportCity_PokemonFanClub_Text_ExplainPinkScarf: @ 0x081FC792
 	.string "その　ピンクのバンダナを　もたせると\nポケモンの　かわいさを\lもっと　ひきだすことが　できますぞ!{EOS}"
-EventText_JP_081FC7C4: @ 0x081FC7C4
+SlateportCity_PokemonFanClub_Text_ExplainGreenScarf: @ 0x081FC7C4
 	.string "その　みどりのバンダナを　もたせると\nポケモンの　かしこさを\lさらに　みがくことが　できますぞ!{EOS}"
-EventText_JP_081FC7F5: @ 0x081FC7F5
+SlateportCity_PokemonFanClub_Text_ExplainYellowScarf: @ 0x081FC7F5
 	.string "その　きいろのバンダナを　もたせると\nポケモンの　たくましさを\lいっそう　アピール　できますぞ!{EOS}"
 SlateportCity_PokemonFanClub_Text_NoMoreScarves: @ 0x081FC826
 	.string "きみに　あげる　どうぐは\nもう　なにも　ないですぞ!\pなにしろ　どうぐに　たよらんでも\nきみの　ポケモンを　そだてる\lさいのうは　バツグン　ですからな!{EOS}"
@@ -8229,7 +8229,7 @@ SlateportCity_PokemonFanClub_Text_Azumarill: @ 0x081FCA31
 	.byte 0x00
 .globl SlateportCity_OceanicMuseum_1F_EventScript_EntranceAttendant
 SlateportCity_OceanicMuseum_1F_EventScript_EntranceAttendant: @ 0x081FCA3F
-	loadword 0x00, EventText_JP_081FCCC1
+	loadword 0x00, SlateportCity_Museum_1F_Text_TakeYourTime
 	callstd 0x02
 	end
 .globl SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFeeLeft
@@ -8278,7 +8278,7 @@ SlateportCity_OceanicMuseum_1F_EventScript_CheckMoneyForFee: @ 0x081FCA91
 	takemoney 0x00000032, 0x00
 	updatemoneybox 0x00, 0x00
 	nop
-	loadword 0x00, EventText_JP_081FCCC1
+	loadword 0x00, SlateportCity_Museum_1F_Text_TakeYourTime
 	callstd 0x04
 	setvar 0x40AA, 0x0001
 	hidemoneybox
@@ -8427,7 +8427,7 @@ SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGrunt: @ 0x081FCBA1
 	applymovement 0x000D, PetalburgCity_Ext_Delay48
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_081FCEBA
+	loadword 0x00, SlateportCity_Museum_1F_Text_AquaGruntGiveThiefTM
 	callstd 0x04
 	setorcopyvar 0x8000, 0x014E
 	setorcopyvar 0x8001, 0x0001
@@ -8435,7 +8435,7 @@ SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGrunt: @ 0x081FCBA1
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SlateportCity_OceanicMuseum_1F_EventScript_NoRoomForThief
 	setflag 0x010D
-	loadword 0x00, EventText_JP_081FCF12
+	loadword 0x00, SlateportCity_Museum_1F_Text_AquaGruntExplainThiefTM
 	callstd 0x04
 	closemessage
 	compare_var_to_value 0x800C, 0x0002
@@ -8524,7 +8524,7 @@ SlateportCity_OceanicMuseum_1F_Movement_FamiliarGruntExitNorth: @ 0x081FCC77
 	step_end
 SlateportCity_OceanicMuseum_1F_Text_PayEntranceFee: @ 0x081FCC7E
 	.string "うみの　かがく　はくぶつかんへ\nようこそ　いらっしゃいませ!\pにゅうじょうりょう　50えんに　なります\nけんがく　して　いきますか?{EOS}"
-EventText_JP_081FCCC1: @ 0x081FCCC1
+SlateportCity_Museum_1F_Text_TakeYourTime: @ 0x081FCCC1
 	.string "ごゆっくり　どうぞ!{EOS}"
 SlateportCity_OceanicMuseum_1F_Text_NotEnoughMoney: @ 0x081FCCCC
 	.string "……あら　おかねが　たりませんわ{EOS}"
@@ -8550,9 +8550,9 @@ SlateportCity_OceanicMuseum_1F_Text_MuseumPatron3: @ 0x081FCE4A
 	.string "うみは　はてしなく　ひろく\nどこまでも　ふかい……\pきっと　われわれが　しらない　ポケモンも\nいっぱい　いるのだろうね{EOS}"
 SlateportCity_OceanicMuseum_1F_Text_MuseumPatron4: @ 0x081FCE86
 	.string "あたし　うみの　ポケモンが　ほしいの\pだって　ひんやりと　してて\nだきしめたら　きもちよさそう　だもの{EOS}"
-EventText_JP_081FCEBA: @ 0x081FCEBA
+SlateportCity_Museum_1F_Text_AquaGruntGiveThiefTM: @ 0x081FCEBA
 	.string "ひえー!!\nなんで　おまえ　ここに　いるんだよ!?\pおれ?　おれは　カナシダ　トンネルで\nおまえに　コテンパンに　された\lアクアだん　だよ\pこれを　やるから　ゆるしてくれよ!{EOS}"
-EventText_JP_081FCF12: @ 0x081FCF12
+SlateportCity_Museum_1F_Text_AquaGruntExplainThiefTM: @ 0x081FCF12
 	.string "その　わざマシン\nおれより　おまえのほうが　にあうぜ!\pじゃあな　わはははー!{EOS}"
 SlateportCity_OceanicMuseum_1F_Text_NoRoomForThief: @ 0x081FCF3A
 	.string "たのむから\nなんとかして　うけとってくれよ!{EOS}"
@@ -8581,7 +8581,7 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern: @ 0x081FD30A
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
-	loadword 0x00, EventText_JP_081FD597
+	loadword 0x00, SlateportCity_Museum_2F_Text_CaptainSternReceiveParts
 	callstd 0x04
 	closemessage
 	playbgm 0x01A3, 0x01
@@ -8607,13 +8607,13 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern: @ 0x081FD30A
 	call_if 0x01, SlateportCity_OceanicMuseum_2F_EventScript_PlayerFaceGrunts
 	compare_var_to_value 0x800C, 0x0004
 	call_if 0x01, SlateportCity_OceanicMuseum_2F_EventScript_PlayerFaceGrunts
-	loadword 0x00, EventText_JP_081FD5F3
+	loadword 0x00, SlateportCity_Museum_2F_Text_AquaGruntDemandParts
 	callstd 0x04
 	compare_var_to_value 0x800C, 0x0004
 	call_if 0x05, SlateportCity_OceanicMuseum_2F_EventScript_SternFaceGrunts
-	loadword 0x00, EventText_JP_081FD60B
+	loadword 0x00, SlateportCity_Museum_2F_Text_CaptainSternWhoAreYou
 	callstd 0x04
-	loadword 0x00, EventText_JP_081FD61D
+	loadword 0x00, SlateportCity_Museum_2F_Text_AquaGruntOrderGiveParts
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
@@ -8625,8 +8625,8 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern: @ 0x081FD30A
 	compare_var_to_value 0x800C, 0x0003
 	call_if 0x01, SlateportCity_OceanicMuseum_2F_EventScript_PlayerApproachGruntWest
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0014, 0x0000, EventText_JP_081FD64E
-	loadword 0x00, EventText_JP_081FD661
+	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0014, 0x0000, SlateportCity_Museum_2F_Text_AquaGrunt1Defeat
+	loadword 0x00, SlateportCity_Museum_2F_Text_AquaGrunt1AfterDefeat
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
@@ -8637,10 +8637,10 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern: @ 0x081FD30A
 	applymovement 0x0003, SlateportCity_OceanicMuseum_2F_Movement_GruntApproachToBattle
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_081FD678
+	loadword 0x00, SlateportCity_Museum_2F_Text_AquaGrunt2TakesOver
 	callstd 0x04
 	@ event command: trainerbattle
-	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0015, 0x0000, EventText_JP_081FD699
+	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, 0x0015, 0x0000, SlateportCity_Museum_2F_Text_AquaGrunt2Defeat
 	@ event command: applymovement
 	applymovement 0x0003, SlateportCity_OceanicMuseum_2F_Movement_GruntDefeated
 	@ event command: waitmovement
@@ -8651,7 +8651,7 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern: @ 0x081FD30A
 	applymovement 0x0004, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_081FD6AC
+	loadword 0x00, SlateportCity_Museum_2F_Text_AquaGruntsFailToStealParts
 	callstd 0x04
 	closemessage
 	delay 0x0023
@@ -8663,14 +8663,14 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern: @ 0x081FD30A
 	applymovement 0x0004, SlateportCity_OceanicMuseum_2F_Movement_GruntMoveForArchie
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_081FD6F5
+	loadword 0x00, SlateportCity_Museum_2F_Text_ArchieArrives
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
 	applymovement 0x0002, SlateportCity_OceanicMuseum_2F_Movement_ArchieApproachPlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_081FD72A
+	loadword 0x00, SlateportCity_Museum_2F_Text_ArchieIntroducesAqua
 	callstd 0x04
 	closemessage
 	savebgm 0x0000
@@ -8689,11 +8689,11 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern: @ 0x081FD30A
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_081FD871
+	loadword 0x00, SlateportCity_Museum_2F_Text_CaptainSternThanksPlayer
 	callstd 0x04
 	setvar 0x8004, 0x010D
 	call 0x08243467
-	loadword 0x00, EventText_JP_081FD8E0
+	loadword 0x00, SlateportCity_Museum_2F_Text_CaptainSternLeavesForExpedition
 	callstd 0x04
 	closemessage
 	fadescreen 0x01
@@ -8912,31 +8912,31 @@ SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron3: @ 0x081FD580
 	waitmovement 0x0000
 	release
 	end
-EventText_JP_081FD597: @ 0x081FD597
+SlateportCity_Museum_2F_Text_CaptainSternReceiveParts: @ 0x081FD597
 	.string "はい?　クスノキは　わたし　だが……?\pおお!　それは　デボンの　ツワブキさんに\nたのんで　おいた　パーツだね!\pいやー　どうも　ごくろうさま!\nおかげで　しゅっぱつ　できそうだ……{EOS}"
-EventText_JP_081FD5F3: @ 0x081FD5F3
+SlateportCity_Museum_2F_Text_AquaGruntDemandParts: @ 0x081FD5F3
 	.string "へへへ　その　パーツ\nおれたちが　いただくぜ!{EOS}"
-EventText_JP_081FD60B: @ 0x081FD60B
+SlateportCity_Museum_2F_Text_CaptainSternWhoAreYou: @ 0x081FD60B
 	.string "クスノキ“だ　だれだ　きみたちは!{EOS}"
-EventText_JP_081FD61D: @ 0x081FD61D
+SlateportCity_Museum_2F_Text_AquaGruntOrderGiveParts: @ 0x081FD61D
 	.string "おれたち　アクアだん!\pリーダーが　そのパーツを　ほしがってるんだ!\nなにも　いわずに　よこせ!{EOS}"
-EventText_JP_081FD64E: @ 0x081FD64E
+SlateportCity_Museum_2F_Text_AquaGrunt1Defeat: @ 0x081FD64E
 	.string "うわー!\nこどもに　やられちまった!{EOS}"
-EventText_JP_081FD661: @ 0x081FD661
+SlateportCity_Museum_2F_Text_AquaGrunt1AfterDefeat: @ 0x081FD661
 	.string "やばい……\nリーダーに　おこられちまうぞ……{EOS}"
-EventText_JP_081FD678: @ 0x081FD678
+SlateportCity_Museum_2F_Text_AquaGrunt2TakesOver: @ 0x081FD678
 	.string "ふん!　だらしない　やつめ!\nここは　おれに　まかせてもらうぜ!{EOS}"
-EventText_JP_081FD699: @ 0x081FD699
+SlateportCity_Museum_2F_Text_AquaGrunt2Defeat: @ 0x081FD699
 	.string "なんだと!\nおれも　まけてしまった!{EOS}"
-EventText_JP_081FD6AC: @ 0x081FD6AC
+SlateportCity_Museum_2F_Text_AquaGruntsFailToStealParts: @ 0x081FD6AC
 	.string "ど　どうしよう……\nパーツを　うばえないと　まずくないか?\pうむ……\nまさか　こどもに　じゃま　されるなんて\lこれっぽっちも　おもってなかったぜ{EOS}"
-EventText_JP_081FD6F5: @ 0x081FD6F5
+SlateportCity_Museum_2F_Text_ArchieArrives: @ 0x081FD6F5
 	.string "パーツを　うばうのに\nいつまで　かかっているのかと　おもえば\lこんな　こどもに　じゃま　されていたのか?{EOS}"
-EventText_JP_081FD72A: @ 0x081FD72A
+SlateportCity_Museum_2F_Text_ArchieIntroducesAqua: @ 0x081FD72A
 	.string "われわれは\nうみを　あいする　アクアだん!\pそして　おれは\nアクアだんの　リーダー　アオギリだ\pわれわれの　じゃまをする　おまえは……\nま　まさか!\lマグマだんの　なかま　なのか!?\pいや　それにしては\nみにつけている　ふくが　ちがうな\p……　……　……\n……　……　……\pポケモンも　ひとも　すべての　いのちは\nうみから　うまれた……\pだから　アクアだんは\nうみを　ふやそうと　しているのだよ\pどうだい?\nとても　すばらしい　ことだろう?\pまあ　いい……\nまだ　わかい　おまえに\lわれわれの　りそうなど　わかるまい……\pだが　このさきも　われわれの\nかつどうを　じゃまする　つもりなら\lただでは　すまさない　からな!\pそれだけは　おぼえて　おくのだ!{EOS}"
-EventText_JP_081FD871: @ 0x081FD871
+SlateportCity_Museum_2F_Text_CaptainSternThanksPlayer: @ 0x081FD871
 	.string "クスノキ“きみは……\nそうか　{PLAYER}{KUN}　というのか……\pいやあ　あぶない　ところ　だった!\nたすけてくれて　ありがとうよ!\pおっと　そうだった!\nデボンに　たのんでおいた　パーツを\lもってきて　くれたの　わすれていたよ!{EOS}"
-EventText_JP_081FD8E0: @ 0x081FD8E0
+SlateportCity_Museum_2F_Text_CaptainSternLeavesForExpedition: @ 0x081FD8E0
 	.string "クスノキ“おっと!\nこうしちゃ　いられない!\pそろそろ　かいてい　ちょうさに\nしゅっぱつ　する　じかんだ!\pわたしは　これで　しつれい　するけど\nきみは　ゆっくり　かんないを\lけんぶつ　していって　くれたまえ!{EOS}"
 SlateportCity_OceanicMuseum_2F_Text_MuseumPatron1: @ 0x081FD94A
 	.string "ふねの　もけいを　みておると\nムロの　ちかくに　ある\lすてられぶねを　おもいだすのう……{EOS}"
@@ -9018,7 +9018,7 @@ SlateportCity_Harbor_EventScript_AquaEscapeScene: @ 0x081FDCE6
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_081FE364
+	loadword 0x00, SlateportCity_Harbor_Text_ArchieTauntsAtSubmarine
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
@@ -9157,9 +9157,9 @@ SlateportCity_Harbor_EventScript_FerryAttendant: @ 0x081FDDE2
 SlateportCity_Harbor_EventScript_AskForTicket: @ 0x081FDDF7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, EventText_JP_081FE13F
+	loadword 0x00, SlateportCity_Harbor_Text_AttendantAskForTicket
 	callstd 0x04
-	message EventText_JP_081FE19E
+	message SlateportCity_Harbor_Text_PlayerShowsTicket
 	waitmessage
 	goto SlateportCity_Harbor_EventScript_ChooseDestination
 	.byte 0x02
@@ -9381,7 +9381,7 @@ SlateportCity_Harbor_EventScript_ChooseScannerTrade: @ 0x081FE035
 SlateportCity_Harbor_EventScript_DeepSeaTooth: @ 0x081FE06C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, EventText_JP_081FE6F9
+	loadword 0x00, SlateportCity_Harbor_Text_CaptainSternChooseDeepSeaTooth
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SlateportCity_Harbor_EventScript_ChooseDifferentTrade
@@ -9391,7 +9391,7 @@ SlateportCity_Harbor_EventScript_DeepSeaTooth: @ 0x081FE06C
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x082430E0
 	takeitem 0x0116, 0x0001
-	loadword 0x00, EventText_JP_081FE735
+	loadword 0x00, SlateportCity_Harbor_Text_GaveScannerToStern
 	callstd 0x04
 	setflag 0x0126
 	goto SlateportCity_Harbor_EventScript_TradedScanner
@@ -9399,7 +9399,7 @@ SlateportCity_Harbor_EventScript_DeepSeaTooth: @ 0x081FE06C
 SlateportCity_Harbor_EventScript_DeepSeaScale: @ 0x081FE0AC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, EventText_JP_081FE70E
+	loadword 0x00, SlateportCity_Harbor_Text_CaptainSternChooseDeepSeaScale
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SlateportCity_Harbor_EventScript_ChooseDifferentTrade
@@ -9409,7 +9409,7 @@ SlateportCity_Harbor_EventScript_DeepSeaScale: @ 0x081FE0AC
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x082430E0
 	takeitem 0x0116, 0x0001
-	loadword 0x00, EventText_JP_081FE735
+	loadword 0x00, SlateportCity_Harbor_Text_GaveScannerToStern
 	callstd 0x04
 	setflag 0x0126
 	goto SlateportCity_Harbor_EventScript_TradedScanner
@@ -9434,11 +9434,11 @@ SlateportCity_Harbor_EventScript_TradedScanner: @ 0x081FE102
 	end
 SlateportCity_Harbor_Text_FerryAttendant: @ 0x081FE111
 	.string "えっ?　ふね　ですか?\pもうしわけ　ございません　げんざい\nれんらくせんは　ないんです……{EOS}"
-EventText_JP_081FE13F: @ 0x081FE13F
+SlateportCity_Harbor_Text_AttendantAskForTicket: @ 0x081FE13F
 	.string "れんらくせんを　ごりよう　ですね!\nチケットは　おもち　でしょうか?{EOS}"
-EventText_JP_081FE162: @ 0x081FE162
+SlateportCity_Harbor_Text_PlayerHasNoTicket: @ 0x081FE162
 	.string "{PLAYER}は\nチケットを　もっていない!\p……もうしわけ　ありません!\pふねに　のれるのは\nチケットの　ある　かた　だけです{EOS}"
-EventText_JP_081FE19E: @ 0x081FE19E
+SlateportCity_Harbor_Text_PlayerShowsTicket: @ 0x081FE19E
 	.string "{PLAYER}は\nふねのチケットを　みせた!\pはい!　けっこう　です!\pいきさきは　どちら　でしょう?{EOS}"
 SlateportCity_Harbor_Text_CancelDestinationSelect: @ 0x081FE1CD
 	.string "また　ごりよう　ください!{EOS}"
@@ -9458,7 +9458,7 @@ SlateportCity_Harbor_Text_FatMan: @ 0x081FE2D6
 	.string "ぼくも　クスノキ　かんちょうと　いっしょに\nかいてい　ちょうさに　いきたかった!\pでも　せんすいていの　なかは　せまいから\nぼくが　のったら　かんちょうが\lのれなく　なっちゃうんだよね……{EOS}"
 SlateportCity_Harbor_Text_CaptStern: @ 0x081FE335
 	.string "クスノキ“あいつらは……\pいぜん　はくぶつかんで\nデボンのにもつを　うばおうと　していた……{EOS}"
-EventText_JP_081FE364: @ 0x081FE364
+SlateportCity_Harbor_Text_ArchieTauntsAtSubmarine: @ 0x081FE364
 	.string "アオギリ“おや?　また　きみか……\pわざわざ　ここまで　おいかけて　くるとは\nごくろうな　ことだな……\pだが　もう　だれにも\nわれわれを　とめられない\pとめられると　おもうなら\nミナモの　アジトまで　くるかね?\lフフフ……{EOS}"
 SlateportCity_Harbor_Text_WhyStealSubmarine: @ 0x081FE3D4
 	.string "クスノキ“なぜ……\pアクアだんの　れんちゅうが\nわたしの　せんすいてい\l‘かいえん　1ごう’を　うばうのだろう?\pまさか　かれらも\nかいていに　ねむる　ポケモンを……\pだが　わたしが　おいかけても\nあんな　れんちゅうに　かてる　わけない……{EOS}"
@@ -9474,13 +9474,13 @@ SlateportCity_Harbor_Text_AskToTradeScanner: @ 0x081FE638
 	.string "クスノキ“おや?\n{PLAYER}{KUN}が　もってる　それは……\pたんちき　だね!\nそれがあると　ちょうさが　はかどりそうだ\p{PLAYER}{KUN}!　ぼくの　もってる\nしんかいのキバか　しんかいのウロコと\lたんちきを　こうかん　してくれないかな?{EOS}"
 SlateportCity_Harbor_Text_DeclineTrade: @ 0x081FE6A7
 	.string "クスノキ“そうかい?\n{PLAYER}{KUN}が　もっていても\lつかいみちが　ないと　おもうけどな……\pまあ　いいや\nたんちきを　こうかん　したくなったら\lまた　はなしかけてよ!{EOS}"
-EventText_JP_081FE6F9: @ 0x081FE6F9
+SlateportCity_Harbor_Text_CaptainSternChooseDeepSeaTooth: @ 0x081FE6F9
 	.string "クスノキ“しんかいのキバが　いいんだね?{EOS}"
-EventText_JP_081FE70E: @ 0x081FE70E
+SlateportCity_Harbor_Text_CaptainSternChooseDeepSeaScale: @ 0x081FE70E
 	.string "クスノキ“しんかいのウロコに　するんだね?{EOS}"
 SlateportCity_Harbor_Text_ChooseDifferentTrade: @ 0x081FE724
 	.string "クスノキ“どっちに　するんだい?{EOS}"
-EventText_JP_081FE735: @ 0x081FE735
+SlateportCity_Harbor_Text_GaveScannerToStern: @ 0x081FE735
 	.string "{PLAYER}は　クスノキかんちょうに\nたんちきを　わたした!{EOS}"
 SlateportCity_Harbor_Text_TradedScanner: @ 0x081FE750
 	.string "クスノキ“{PLAYER}{KUN}　ありがとう!\nこれで　けんきゅうが　はかどるよ{EOS}"
@@ -9670,10 +9670,10 @@ MauvilleCity_Gym_EventScript_Wattson: @ 0x081FEB31
 MauvilleCity_Gym_EventScript_WattsonDefeated: @ 0x081FEB71
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	message EventText_JP_081FF165
+	message MauvilleCity_Gym_Text_ReceivedDynamoBadge
 	waitmessage
 	call 0x0824310A
-	loadword 0x00, EventText_JP_081FF17F
+	loadword 0x00, MauvilleCity_Gym_Text_WattsonExplainDynamoBadge
 	callstd 0x04
 	setvar 0x40D2, 0x0003
 	clearflag 0x02FE
@@ -9693,7 +9693,7 @@ MauvilleCity_Gym_EventScript_WattsonDefeated: @ 0x081FEB71
 	closemessage
 	delay 0x001E
 	playfanfare 0x01CC
-	loadword 0x00, EventText_JP_081FF224
+	loadword 0x00, MauvilleCity_Gym_Text_RegisteredWattson
 	callstd 0x04
 	waitfanfare
 	closemessage
@@ -9707,7 +9707,7 @@ MauvilleCity_Gym_EventScript_GiveShockWave2: @ 0x081FEBD3
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x082430E0
-	loadword 0x00, EventText_JP_081FF1DF
+	loadword 0x00, MauvilleCity_Gym_Text_WattsonExplainShockWave
 	callstd 0x04
 	setflag 0x00A7
 	release
@@ -9718,7 +9718,7 @@ MauvilleCity_Gym_EventScript_GiveShockWave: @ 0x081FEBF7
 	callstd 0x00
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x082430EA
-	loadword 0x00, EventText_JP_081FF1DF
+	loadword 0x00, MauvilleCity_Gym_Text_WattsonExplainShockWave
 	callstd 0x04
 	setflag 0x00A7
 	return
@@ -9920,13 +9920,13 @@ MauvilleCity_Gym_Text_WattsonIntro: @ 0x081FF064
 	.string "まちを　かいぞうする　けいかくは\nあきらめた　わし　じゃが\pいまは　このジムの　とびらの　しかけを\nつくることに　うちこんで　おるのじゃ!\p……あれ?　おまえさん\nなんで　わしの　まえに　いるんじゃ?\pなにー!　とびらの　しかけを\nくぐりぬけて　きたと　いうのかっ!\pわっはははは!　こりゃ　おもしろい!\pならば　この　キンセツ　ポケモン　ジムの\nリーダー　テッセンが\lポケモンで　しびれさせて　やるぞい!{EOS}"
 MauvilleCity_Gym_Text_WattsonDefeat: @ 0x081FF130
 	.string "わっはははは!　わしの　まけじゃ!\nおまえさんには　しびれた　わい\lこの　バッジ　もっていくが　いいぞ!{EOS}"
-EventText_JP_081FF165: @ 0x081FF165
+MauvilleCity_Gym_Text_ReceivedDynamoBadge: @ 0x081FF165
 	.string "{PLAYER}は　テッセンから\nダイナモバッジを　もらった!{EOS}"
-EventText_JP_081FF17F: @ 0x081FF17F
+MauvilleCity_Gym_Text_WattsonExplainDynamoBadge: @ 0x081FF17F
 	.string "ダイナモバッジを　もっておると\nひでんの　いわくだきが\lつかえるように　なるんじゃ!\pそれに　おまえさんの　ポケモン\nいっそう　すばやく　なるぞい!\pうむ……\nこれも　もっていくが　いいぞ!{EOS}"
-EventText_JP_081FF1DF: @ 0x081FF1DF
+MauvilleCity_Gym_Text_WattsonExplainShockWave: @ 0x081FF1DF
 	.string "その　わざマシン34　には\nでんげきは　が　はいっておる!\pかならず　めいちゅう　する\nたのもしい　わざ　なんじゃよ!\p……　……　……{EOS}"
-EventText_JP_081FF224: @ 0x081FF224
+MauvilleCity_Gym_Text_RegisteredWattson: @ 0x081FF224
 	.string "ジムリーダー　テッセンを\nポケナビに　とうろく　した!{EOS}"
 MauvilleCity_Gym_Text_WattsonPostBattle: @ 0x081FF240
 	.string "みどころの　ある　わかものの　しゅつげん\nじつに　たのもしい　ことじゃ!{EOS}"
@@ -9953,7 +9953,7 @@ MauvilleCity_BikeShop_EventScript_Rydel: @ 0x081FF3EC
 	goto_if 0x01, MauvilleCity_BikeShop_EventScript_AskSwitchBikes
 	checkflag 0x0059
 	goto_if 0x01, MauvilleCity_BikeShop_EventScript_SkipGreeting
-	loadword 0x00, EventText_JP_081FF652
+	loadword 0x00, MauvilleCity_BikeShop_Text_RydelIntro
 	callstd 0x04
 	loadword 0x00, MauvilleCity_BikeShop_Text_SkipGreeting
 	callstd 0x05
@@ -10030,7 +10030,7 @@ MauvilleCity_BikeShop_EventScript_AskSwitchBikes: @ 0x081FF4C4
 	goto_if 0x01, MauvilleCity_BikeShop_EventScript_KeepBike
 	end
 MauvilleCity_BikeShop_EventScript_SwitchBikes: @ 0x081FF4E3
-	loadword 0x00, EventText_JP_081FF8B2
+	loadword 0x00, MauvilleCity_BikeShop_Text_RydelSwapBike
 	callstd 0x04
 	checkitem 0x0110, 0x0001
 	compare_var_to_value 0x800D, 0x0001
@@ -10038,7 +10038,7 @@ MauvilleCity_BikeShop_EventScript_SwitchBikes: @ 0x081FF4E3
 	checkitem 0x0103, 0x0001
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, MauvilleCity_BikeShop_EventScript_SwitchMachForAcro
-	loadword 0x00, EventText_JP_081FF93A
+	loadword 0x00, MauvilleCity_BikeShop_Text_BikeInPC
 	callstd 0x04
 	release
 	end
@@ -10166,7 +10166,7 @@ MauvilleCity_BikeShop_EventScript_Jumps: @ 0x081FF644
 MauvilleCity_BikeShop_EventScript_ExitAcroHandbook: @ 0x081FF650
 	release
 	end
-EventText_JP_081FF652: @ 0x081FF652
+MauvilleCity_BikeShop_Text_RydelIntro: @ 0x081FF652
 	.string "……おや?　こりゃまた　ずいぶん\nげんきそうな　おきゃくさんが　きたのう!\pわたしは　ひとよんで　ミスターカゼノ\nこの　サイクルショップの　オーナーさ!{EOS}"
 MauvilleCity_BikeShop_Text_SkipGreeting: @ 0x081FF69F
 	.string "カゼノ“きみの　ランニングシューズ\nものすごく　よごれて　いるけど\lどこか　とおくから　やってきたのかい?{EOS}"
@@ -10182,7 +10182,7 @@ MauvilleCity_BikeShop_Text_ComeBackToSwitchBikes: @ 0x081FF854
 	.string "カゼノ“もしも　べつの　タイプと\nこうかん　したくなった　ときには\lいつでも　わたしに　こえを　かけてくれ!{EOS}"
 MauvilleCity_BikeShop_Text_AskSwitchBikes: @ 0x081FF88B
 	.string "カゼノ“おや?　ちがう　タイプの\nじてんしゃに　のりかえたく　なったのかな?{EOS}"
-EventText_JP_081FF8B2: @ 0x081FF8B2
+MauvilleCity_BikeShop_Text_RydelSwapBike: @ 0x081FF8B2
 	.string "カゼノ“じゃあ　きみが　いま　もっている\nじてんしゃを　こうかん　してあげよう!{EOS}"
 MauvilleCity_BikeShop_Text_SwitchMachForAcro: @ 0x081FF8DB
 	.string "{PLAYER}は　マッハじてんしゃを\nダートじてんしゃに　かえてもらった!{EOS}"
@@ -10190,7 +10190,7 @@ MauvilleCity_BikeShop_Text_SwitchAcroForMach: @ 0x081FF8FC
 	.string "{PLAYER}は　ダートじてんしゃを\nマッハじてんしゃに　かえてもらった!{EOS}"
 MauvilleCity_BikeShop_Text_KeepBike: @ 0x081FF91D
 	.string "カゼノ“そうか　そうか!\nきにいってくれて　うれしいぞ!{EOS}"
-EventText_JP_081FF93A: @ 0x081FF93A
+MauvilleCity_BikeShop_Text_BikeInPC: @ 0x081FF93A
 	.string "……おや?\nきみに　あげた　じてんしゃ　どうした?\pそうか　パソコンに　あずけてあるのか\pパソコンから　とりだして　もってきたら\nこうかんして　あげる　からな!\pきみの　ぼうけんに……\nおいかぜが　ふくことを　いのってるよ!{EOS}"
 MauvilleCity_BikeShop_Text_Assistant: @ 0x081FF9AB
 	.string "ぼくは　ここで　はたらき　ながら\nじてんしゃの　べんきょうを　してるんだ\pじてんしゃの　のりかたで\nなにか　わからないことが　あったら\pおくのへやに　かいせつしょが　あるから\nそれを　よんでみると　いいよ!{EOS}"
@@ -10217,14 +10217,14 @@ MauvilleCity_House1_EventScript_RockSmashDude: @ 0x081FFD78
 	faceplayer
 	checkflag 0x006B
 	goto_if 0x01, MauvilleCity_House1_EventScript_ReceivedRockSmash
-	loadword 0x00, EventText_JP_081FFDB1
+	loadword 0x00, MauvilleCity_House_Text_RockSmashGuyGiveHM
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0158
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	setflag 0x006B
 	setflag 0x034B
-	loadword 0x00, EventText_JP_081FFE53
+	loadword 0x00, MauvilleCity_House_Text_RockSmashGuyExplainHM
 	callstd 0x04
 	release
 	end
@@ -10233,9 +10233,9 @@ MauvilleCity_House1_EventScript_ReceivedRockSmash: @ 0x081FFDA7
 	callstd 0x04
 	release
 	end
-EventText_JP_081FFDB1: @ 0x081FFDB1
+MauvilleCity_House_Text_RockSmashGuyGiveHM: @ 0x081FFDB1
 	.string "ほっほう!\pぼくのことを　いわくだきオヤジ\nなんて　よぶひとが　いるらしいけど\lしつれい　しちゃうね!\pぼくは　まだ　オヤジ　じゃないよ\nせめて　いわくだきにいさん　と\lよんでほしい　ものだね!\pほっほう!\pそれはそれとして　きみの　ポケモン\nなかなか　つよそうだな!\pよし　きにいった!\nこの　ひでんマシンを　あげよう!{EOS}"
-EventText_JP_081FFE53: @ 0x081FFE53
+MauvilleCity_House_Text_RockSmashGuyExplainHM: @ 0x081FFE53
 	.string "それは　ひでんマシン‘いわくだき’!\pきみの　いくてを　ふさぐ\nじゃまな　おおいわが　あっても\pその　ひでんを　つかうことで\nくだいて　しまえるのだ!\pがんばって　いわを　くだきたまえ!\nほっほう!{EOS}"
 MauvilleCity_House1_Text_ReceivedRockSmash: @ 0x081FFEB7
 	.string "そうそう\nいわを　くだくと　かくれていた\lポケモンが　とびでることも　あるからね!\pほっほう!{EOS}"
@@ -10244,12 +10244,12 @@ MauvilleCity_House1_Text_ReceivedRockSmash: @ 0x081FFEB7
 MauvilleCity_GameCorner_EventScript_CoinsClerk: @ 0x081FFEE8
 	lock
 	faceplayer
-	loadword 0x00, EventText_JP_0820078F
+	loadword 0x00, MauvilleCity_GameCorner_Text_Welcome
 	callstd 0x04
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NeedCoinCase
-	message EventText_JP_082007D5
+	message MauvilleCity_GameCorner_Text_BuyCoinsPrompt
 	waitmessage
 	showmoneybox 0x00, 0x00, 0x00
 	showcoinsbox 0x01, 0x06
@@ -10280,7 +10280,7 @@ MauvilleCity_GameCorner_EventScript_Buy50Coins: @ 0x081FFF62
 	nop
 	updatecoinsbox 0x01, 0x06
 	playse 0x005F
-	loadword 0x00, EventText_JP_08200803
+	loadword 0x00, MauvilleCity_GameCorner_Text_ReceiveCoins
 	callstd 0x04
 	hidemoneybox
 	nop
@@ -10301,7 +10301,7 @@ MauvilleCity_GameCorner_EventScript_Buy500Coins: @ 0x081FFFA4
 	nop
 	updatecoinsbox 0x01, 0x06
 	playse 0x005F
-	loadword 0x00, EventText_JP_08200803
+	loadword 0x00, MauvilleCity_GameCorner_Text_ReceiveCoins
 	callstd 0x04
 	hidemoneybox
 	nop
@@ -10345,7 +10345,7 @@ MauvilleCity_GameCorner_EventScript_NoRoomForCoins: @ 0x08200010
 MauvilleCity_GameCorner_EventScript_PrizeCornerDolls: @ 0x08200020
 	lock
 	faceplayer
-	loadword 0x00, EventText_JP_08200864
+	loadword 0x00, MauvilleCity_GameCorner_Text_PrizeExchangeWelcome
 	callstd 0x04
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0001
@@ -10353,13 +10353,13 @@ MauvilleCity_GameCorner_EventScript_PrizeCornerDolls: @ 0x08200020
 	release
 	end
 MauvilleCity_GameCorner_EventScript_ChooseDollPrizeMessage: @ 0x0820003C
-	message EventText_JP_08200897
+	message MauvilleCity_GameCorner_Text_ChoosePrize
 	waitmessage
 	setvar 0x4001, 0x0000
 	showcoinsbox 0x01, 0x01
 	goto MauvilleCity_GameCorner_EventScript_ChooseDollPrize
 MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize: @ 0x0820004F
-	message EventText_JP_08200897
+	message MauvilleCity_GameCorner_Text_ChoosePrize
 	waitmessage
 	goto MauvilleCity_GameCorner_EventScript_ChooseDollPrize
 MauvilleCity_GameCorner_EventScript_ChooseDollPrize: @ 0x0820005A
@@ -10416,7 +10416,7 @@ MauvilleCity_GameCorner_EventScript_BuyTreeckoDoll: @ 0x082000FA
 	givedecoration 0x0058
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
-	loadword 0x00, EventText_JP_082008B1
+	loadword 0x00, MauvilleCity_GameCorner_Text_SentPrizeToPC
 	callstd 0x04
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
 	.byte 0x02
@@ -10434,7 +10434,7 @@ MauvilleCity_GameCorner_EventScript_BuyTorchicDoll: @ 0x08200134
 	givedecoration 0x0059
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
-	loadword 0x00, EventText_JP_082008B1
+	loadword 0x00, MauvilleCity_GameCorner_Text_SentPrizeToPC
 	callstd 0x04
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
 	.byte 0x02
@@ -10452,14 +10452,14 @@ MauvilleCity_GameCorner_EventScript_BuyMudkipDoll: @ 0x0820016E
 	givedecoration 0x005A
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
-	loadword 0x00, EventText_JP_082008B1
+	loadword 0x00, MauvilleCity_GameCorner_Text_SentPrizeToPC
 	callstd 0x04
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
 	.byte 0x02
 MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForDoll: @ 0x082001A8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, EventText_JP_082008D3
+	loadword 0x00, MauvilleCity_GameCorner_Text_NotEnoughCoins
 	callstd 0x04
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
 	.byte 0x02
@@ -10470,7 +10470,7 @@ MauvilleCity_GameCorner_EventScript_NoRoomForDoll: @ 0x082001B6
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
 	.byte 0x02
 MauvilleCity_GameCorner_EventScript_CancelDollSelect: @ 0x082001C1
-	loadword 0x00, EventText_JP_082008F5
+	loadword 0x00, MauvilleCity_GameCorner_Text_ComeBackWithCoins
 	callstd 0x04
 	hidecoinsbox 0x00, 0x00
 	release
@@ -10479,7 +10479,7 @@ MauvilleCity_GameCorner_EventScript_CancelDollSelect: @ 0x082001C1
 MauvilleCity_GameCorner_EventScript_PrizeCornerTMs: @ 0x082001CE
 	lock
 	faceplayer
-	loadword 0x00, EventText_JP_08200864
+	loadword 0x00, MauvilleCity_GameCorner_Text_PrizeExchangeWelcome
 	callstd 0x04
 	checkitem 0x0104, 0x0001
 	compare_var_to_value 0x800D, 0x0001
@@ -10487,13 +10487,13 @@ MauvilleCity_GameCorner_EventScript_PrizeCornerTMs: @ 0x082001CE
 	release
 	end
 MauvilleCity_GameCorner_EventScript_ChooseTMPrizeMessage: @ 0x082001EA
-	message EventText_JP_08200897
+	message MauvilleCity_GameCorner_Text_ChoosePrize
 	waitmessage
 	setvar 0x4001, 0x0000
 	showcoinsbox 0x01, 0x01
 	goto MauvilleCity_GameCorner_EventScript_ChooseTMPrize
 MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize: @ 0x082001FD
-	message EventText_JP_08200897
+	message MauvilleCity_GameCorner_Text_ChoosePrize
 	waitmessage
 	goto MauvilleCity_GameCorner_EventScript_ChooseTMPrize
 MauvilleCity_GameCorner_EventScript_ChooseTMPrize: @ 0x08200208
@@ -10574,7 +10574,7 @@ MauvilleCity_GameCorner_EventScript_BuyTMDoubleTeam: @ 0x0820030C
 	giveitem 0x0140, 0x0001
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
-	loadword 0x00, EventText_JP_0820091A
+	loadword 0x00, MauvilleCity_GameCorner_Text_HereYouGo
 	callstd 0x04
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
@@ -10591,7 +10591,7 @@ MauvilleCity_GameCorner_EventScript_BuyTMPsychic: @ 0x08200346
 	giveitem 0x013D, 0x0001
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
-	loadword 0x00, EventText_JP_0820091A
+	loadword 0x00, MauvilleCity_GameCorner_Text_HereYouGo
 	callstd 0x04
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
@@ -10608,7 +10608,7 @@ MauvilleCity_GameCorner_EventScript_BuyTMFlamethrower: @ 0x08200380
 	giveitem 0x0143, 0x0001
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
-	loadword 0x00, EventText_JP_0820091A
+	loadword 0x00, MauvilleCity_GameCorner_Text_HereYouGo
 	callstd 0x04
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
@@ -10625,7 +10625,7 @@ MauvilleCity_GameCorner_EventScript_BuyTMThunderbolt: @ 0x082003BA
 	giveitem 0x0138, 0x0001
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
-	loadword 0x00, EventText_JP_0820091A
+	loadword 0x00, MauvilleCity_GameCorner_Text_HereYouGo
 	callstd 0x04
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
@@ -10642,14 +10642,14 @@ MauvilleCity_GameCorner_EventScript_BuyTMIceBeam: @ 0x082003F4
 	giveitem 0x012D, 0x0001
 	updatecoinsbox 0x01, 0x01
 	playse 0x005F
-	loadword 0x00, EventText_JP_0820091A
+	loadword 0x00, MauvilleCity_GameCorner_Text_HereYouGo
 	callstd 0x04
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
 MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM: @ 0x0820042E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, EventText_JP_082008D3
+	loadword 0x00, MauvilleCity_GameCorner_Text_NotEnoughCoins
 	callstd 0x04
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
@@ -10660,7 +10660,7 @@ MauvilleCity_GameCorner_EventScript_NoRoomForTM: @ 0x0820043C
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
 	.byte 0x02
 MauvilleCity_GameCorner_EventScript_CancelTMSelect: @ 0x08200447
-	loadword 0x00, EventText_JP_082008F5
+	loadword 0x00, MauvilleCity_GameCorner_Text_ComeBackWithCoins
 	callstd 0x04
 	hidecoinsbox 0x00, 0x00
 	release
@@ -10700,7 +10700,7 @@ MauvilleCity_GameCorner_EventScript_GiveTreeckoDoll: @ 0x082004AB
 	checkdecorspace 0x0058
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll
-	loadword 0x00, EventText_JP_0820095F
+	loadword 0x00, MauvilleCity_GameCorner_Text_HereYouGoCopy
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0058
 	callstd 0x07
@@ -10714,7 +10714,7 @@ MauvilleCity_GameCorner_EventScript_GiveTorchicDoll: @ 0x082004D5
 	checkdecorspace 0x0059
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll
-	loadword 0x00, EventText_JP_0820095F
+	loadword 0x00, MauvilleCity_GameCorner_Text_HereYouGoCopy
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0059
 	callstd 0x07
@@ -10728,7 +10728,7 @@ MauvilleCity_GameCorner_EventScript_GiveMudkipDoll: @ 0x082004FF
 	checkdecorspace 0x005A
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll
-	loadword 0x00, EventText_JP_0820095F
+	loadword 0x00, MauvilleCity_GameCorner_Text_HereYouGoCopy
 	callstd 0x04
 	setorcopyvar 0x8000, 0x005A
 	callstd 0x07
@@ -10971,13 +10971,13 @@ MauvilleCity_GameCorner_EventScript_NoCoinCase: @ 0x08200785
 	callstd 0x04
 	releaseall
 	end
-EventText_JP_0820078F: @ 0x0820078F
+MauvilleCity_GameCorner_Text_Welcome: @ 0x0820078F
 	.string "いらっしゃいませ!\nキンセツ　ゲームコーナー　です!{EOS}"
 MauvilleCity_GameCorner_Text_NeedCoinCase: @ 0x082007AA
 	.string "ゲームよう　コイン　ですね?\pあら?　コインを　いれる\nコインケースが　ありませんよ{EOS}"
-EventText_JP_082007D5: @ 0x082007D5
+MauvilleCity_GameCorner_Text_BuyCoinsPrompt: @ 0x082007D5
 	.string "ゲームよう　コイン　ですね?\p50まい　1000えんに　なります!\nコインを　かいますか?{EOS}"
-EventText_JP_08200803: @ 0x08200803
+MauvilleCity_GameCorner_Text_ReceiveCoins: @ 0x08200803
 	.string "はい　ありがとう　ございます!\nコイン　です!　どうぞ!{EOS}"
 MauvilleCity_GameCorner_Text_NotEnoughMoney: @ 0x08200820
 	.string "あの……\nおかねが　たりないようです{EOS}"
@@ -10985,29 +10985,29 @@ MauvilleCity_GameCorner_Text_NoRoomForCoins: @ 0x08200833
 	.string "あら?\nコインケースが　まんたん　ですね{EOS}"
 MauvilleCity_GameCorner_Text_CancelBuyCoins: @ 0x08200848
 	.string "……　いりませんか!\nそれでは　また　きてくださいね!{EOS}"
-EventText_JP_08200864: @ 0x08200864
+MauvilleCity_GameCorner_Text_PrizeExchangeWelcome: @ 0x08200864
 	.string "いらっしゃいませ!\pこちらでは　ゲームで　ためた　コインを\nおすきな　けいひんと　こうかん　します!{EOS}"
-EventText_JP_08200897: @ 0x08200897
+MauvilleCity_GameCorner_Text_ChoosePrize: @ 0x08200897
 	.string "どれが　いいですか?{EOS}"
 MauvilleCity_GameCorner_Text_ConfirmTMPrize: @ 0x082008A2
 	.string "{STR_VAR_1}‘{STR_VAR_2}’で\nいいですね?{EOS}"
-EventText_JP_082008B1: @ 0x082008B1
+MauvilleCity_GameCorner_Text_SentPrizeToPC: @ 0x082008B1
 	.string "どうも　ありがとう!\nじたくの　パソコンに　おくって　おきますね!{EOS}"
-EventText_JP_082008D3: @ 0x082008D3
+MauvilleCity_GameCorner_Text_NotEnoughCoins: @ 0x082008D3
 	.string "コインが　たりませんね{EOS}"
-EventText_JP_082008DF: @ 0x082008DF
+MauvilleCity_GameCorner_Text_NoRoomForPrize: @ 0x082008DF
 	.string "{STR_VAR_1}　を\nいれる　ばしょが　いっぱいですよ{EOS}"
-EventText_JP_082008F5: @ 0x082008F5
+MauvilleCity_GameCorner_Text_ComeBackWithCoins: @ 0x082008F5
 	.string "あら　そうですか\nコイン　ためて　きてくださいね!{EOS}"
 MauvilleCity_GameCorner_Text_ConfirmDollPrize: @ 0x0820090F
 	.string "{STR_VAR_1}で\nいいですね?{EOS}"
-EventText_JP_0820091A: @ 0x0820091A
+MauvilleCity_GameCorner_Text_HereYouGo: @ 0x0820091A
 	.string "はい　どうぞ!{EOS}"
-EventText_JP_08200922: @ 0x08200922
+MauvilleCity_GameCorner_Text_CantCarryAnyMore: @ 0x08200922
 	.string "それいじょう　もてない　ですよ{EOS}"
 MauvilleCity_GameCorner_Text_Girl: @ 0x08200932
 	.string "うっかり　おんなじ\nぬいぐるみを　もらっちゃった!\pひとつ　あなたに　わけてあげようか?{EOS}"
-EventText_JP_0820095F: @ 0x0820095F
+MauvilleCity_GameCorner_Text_HereYouGoCopy: @ 0x0820095F
 	.string "はい　どうぞ!{EOS}"
 MauvilleCity_GameCorner_Text_NoRoomForStarterDoll: @ 0x08200967
 	.string "えー　ほしいけど\nいまは　ダメなのー?{EOS}"
@@ -11256,12 +11256,12 @@ RustboroCity_DevonCorp_1F_EventScript_Greeter: @ 0x082010B9
 	goto_if 0x01, RustboroCity_DevonCorp_1F_EventScript_StaffGotRobbed
 	checkflag 0x008E
 	goto_if 0x01, RustboroCity_DevonCorp_1F_EventScript_StaffGotRobbed
-	loadword 0x00, EventText_JP_08201106
+	loadword 0x00, RustboroCity_DevonCorp_1F_Text_Welcome
 	callstd 0x04
 	release
 	end
 RustboroCity_DevonCorp_1F_EventScript_WelcomeToDevonCorp: @ 0x082010E0
-	loadword 0x00, EventText_JP_08201106
+	loadword 0x00, RustboroCity_DevonCorp_1F_Text_Welcome
 	callstd 0x04
 	release
 	end
@@ -11280,7 +11280,7 @@ RustboroCity_DevonCorp_1F_EventScript_ProductsDisplay: @ 0x082010FD
 	loadword 0x00, RustboroCity_DevonCorp_1F_Text_ProductsDisplay
 	callstd 0x03
 	end
-EventText_JP_08201106: @ 0x08201106
+RustboroCity_DevonCorp_1F_Text_Welcome: @ 0x08201106
 	.string "いらっしゃいませ!\nデボン　コーポレーション　です!\pみなさまの　せいかつに　やくだつ\nどうぐや　くすりを　おつくりしてます!{EOS}"
 RustboroCity_DevonCorp_1F_Text_StaffGotRobbed: @ 0x08201146
 	.string "ドジな　けんきゅういんが\nにもつを　とられちゃって……{EOS}"
@@ -11397,7 +11397,7 @@ RustboroCity_DevonCorp_2F_EventScript_NoticeRootFossil: @ 0x08201505
 	applymovement 0x0005, PetalburgCity_Ext_Delay48
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_082019FB
+	loadword 0x00, RustboroCity_DevonCorp_2F_Text_AskReviveFossil
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_DeclineGiveFossil
@@ -11408,7 +11408,7 @@ RustboroCity_DevonCorp_2F_EventScript_NoticeRootFossil: @ 0x08201505
 	.byte 0x02
 RustboroCity_DevonCorp_2F_EventScript_GiveRootFossil: @ 0x08201546
 	bufferitemname 0x00, 0x011E
-	loadword 0x00, EventText_JP_08201AB1
+	loadword 0x00, RustboroCity_DevonCorp_2F_Text_LeaveFossil
 	callstd 0x04
 	takeitem 0x011E, 0x0001
 	setvar 0x40C4, 0x0001
@@ -11428,7 +11428,7 @@ RustboroCity_DevonCorp_2F_EventScript_NoticeClawFossil: @ 0x08201563
 	applymovement 0x0005, PetalburgCity_Ext_Delay48
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_082019FB
+	loadword 0x00, RustboroCity_DevonCorp_2F_Text_AskReviveFossil
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, RustboroCity_DevonCorp_2F_EventScript_DeclineGiveFossil
@@ -11439,7 +11439,7 @@ RustboroCity_DevonCorp_2F_EventScript_NoticeClawFossil: @ 0x08201563
 	.byte 0x02
 RustboroCity_DevonCorp_2F_EventScript_GiveClawFossil: @ 0x082015A4
 	bufferitemname 0x00, 0x011F
-	loadword 0x00, EventText_JP_08201AB1
+	loadword 0x00, RustboroCity_DevonCorp_2F_Text_LeaveFossil
 	callstd 0x04
 	takeitem 0x011F, 0x0001
 	setvar 0x40C4, 0x0001
@@ -11466,7 +11466,7 @@ RustboroCity_DevonCorp_2F_EventScript_LileepReady: @ 0x082015EC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferspeciesname 0x01, 0x0184
-	loadword 0x00, EventText_JP_08201B2F
+	loadword 0x00, RustboroCity_DevonCorp_2F_Text_FossilRevived
 	callstd 0x04
 	goto RustboroCity_DevonCorp_2F_EventScript_ReceiveLileep
 	.byte 0x02
@@ -11474,7 +11474,7 @@ RustboroCity_DevonCorp_2F_EventScript_AnorithReady: @ 0x082015FE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	bufferspeciesname 0x01, 0x0186
-	loadword 0x00, EventText_JP_08201B2F
+	loadword 0x00, RustboroCity_DevonCorp_2F_Text_FossilRevived
 	callstd 0x04
 	goto RustboroCity_DevonCorp_2F_EventScript_ReceiveAnorith
 	.byte 0x02
@@ -11521,7 +11521,7 @@ RustboroCity_DevonCorp_2F_EventScript_TransferLileepToPC: @ 0x0820168B
 RustboroCity_DevonCorp_2F_EventScript_ReceivedLileepFanfare: @ 0x08201696
 	bufferspeciesname 0x01, 0x0184
 	playfanfare 0x0172
-	message EventText_JP_08201B65
+	message RustboroCity_DevonCorp_2F_Text_ReceivedRevivedPokemon
 	waitmessage
 	waitfanfare
 	bufferspeciesname 0x00, 0x0184
@@ -11574,7 +11574,7 @@ RustboroCity_DevonCorp_2F_EventScript_TransferAnorithToPC: @ 0x0820172E
 RustboroCity_DevonCorp_2F_EventScript_ReceivedAnorithFanfare: @ 0x08201739
 	bufferspeciesname 0x01, 0x0186
 	playfanfare 0x0172
-	message EventText_JP_08201B65
+	message RustboroCity_DevonCorp_2F_Text_ReceivedRevivedPokemon
 	waitmessage
 	waitfanfare
 	bufferspeciesname 0x00, 0x0186
@@ -11642,21 +11642,21 @@ RustboroCity_DevonCorp_2F_Text_PokemonDreamsScientist: @ 0x08201983
 	.string "いま　ポケモンが　みている\nゆめを　うつしだす　どうぐを\lかいはつ　しているのですが……\pなかなか　うまく　いかないね{EOS}"
 RustboroCity_DevonCorp_2F_Text_FossilScientist: @ 0x082019BF
 	.string "いま　ポケモンの　かせきを\nさいせい　する　そうちを\lかいはつ　していたのですが……\pなかなか　うまく　いきましたよ!{EOS}"
-EventText_JP_082019FB: @ 0x082019FB
+RustboroCity_DevonCorp_2F_Text_AskReviveFossil: @ 0x082019FB
 	.string "きみの　もっている　それは\nポケモンの　かせき!?\pよければ　わたしが　つくった\nカセキ　さいせい　マシンで\lいきかえらせて　みましょうか?{EOS}"
 RustboroCity_DevonCorp_2F_Text_DeclineGiveFossil: @ 0x08201A42
 	.string "あー　そうですか\pデボンの　ぎじゅつは　すごいのにな……{EOS}"
 RustboroCity_DevonCorp_2F_Text_ChooseFossil: @ 0x08201A5F
 	.string "なんとまあ!\nかせきを　ふたつも　もってるんですか!\pでも　わたしの　マシンでは\nひとつづつ　しか　さいせい　できません\pどちらの　かせきを　かして　くれますか?{EOS}"
-EventText_JP_08201AB1: @ 0x08201AB1
+RustboroCity_DevonCorp_2F_Text_LeaveFossil: @ 0x08201AB1
 	.string "わかりました!\nでは　さっそく……\p{PLAYER}は　デボンの　けんきゅういんに\n{STR_VAR_1}を　あずけた!{EOS}"
 RustboroCity_DevonCorp_2F_Text_StillRegenerating: @ 0x08201ADF
 	.string "わたしが　つくった\nカセキ　さいせい　マシンは　すごいのですが\lじかんが　かかるのが　けってん……\pすこし　そこらへんを\nけんがく　なされては　いかがですか?{EOS}"
-EventText_JP_08201B2F: @ 0x08201B2F
+RustboroCity_DevonCorp_2F_Text_FossilRevived: @ 0x08201B2F
 	.string "おまたせ　しました!\nカセキが　いきかえり　ましたよ!\pカセキは　おおむかしの　ポケモン\n{STR_VAR_2}　でしたよ!{EOS}"
-EventText_JP_08201B65: @ 0x08201B65
+RustboroCity_DevonCorp_2F_Text_ReceivedRevivedPokemon: @ 0x08201B65
 	.string "{PLAYER}は　デボンの　けんきゅういんから\n{STR_VAR_2}を　うけとった!{EOS}"
-EventText_JP_08201B83: @ 0x08201B83
+RustboroCity_DevonCorp_2F_Text_PartyFullForRevivedPokemon: @ 0x08201B83
 	.string "あー　ポケモン　いっぱいで\nもてないですね{EOS}"
 RustboroCity_DevonCorp_2F_Text_MatchCallScientist: @ 0x08201B99
 	.string "いま　ポケナビに　ついかする　きのうを\nかいはつ　しているのですが……\pなかなか　うまく　いかないね{EOS}"
@@ -11696,7 +11696,7 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident: @ 0x08201C6A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
-	loadword 0x00, EventText_JP_0820213E
+	loadword 0x00, RustboroCity_DevonCorp_3F_Text_EmployeeEscortToPresident
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
@@ -11708,7 +11708,7 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident: @ 0x08201C6A
 	applymovement 0x0002, RustboroCity_DevonCorp_3F_Movement_EmployeeReturnToPlayer
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_08202212
+	loadword 0x00, RustboroCity_DevonCorp_3F_Text_EmployeePresidentWantsToTalk
 	callstd 0x04
 	closemessage
 	playbgm 0x01A4, 0x00
@@ -11718,7 +11718,7 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident: @ 0x08201C6A
 	applymovement 0x00FF, RustboroCity_DevonCorp_3F_Movement_PlayerFollowToPresident
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_08202239
+	loadword 0x00, RustboroCity_DevonCorp_3F_Text_EmployeeThisWay
 	callstd 0x04
 	closemessage
 	fadedefaultbgm
@@ -11728,24 +11728,24 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident: @ 0x08201C6A
 	applymovement 0x00FF, RustboroCity_DevonCorp_3F_Movement_PlayerApproachDesk
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, EventText_JP_08201E05
+	loadword 0x00, RustboroCity_DevonCorp_3F_Text_PresidentAskDelivery
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0112
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
-	loadword 0x00, EventText_JP_08201EE9
+	loadword 0x00, RustboroCity_DevonCorp_3F_Text_PresidentGivePokenav
 	callstd 0x04
 	playfanfare 0x0172
-	message EventText_JP_08201F3E
+	message RustboroCity_DevonCorp_3F_Text_ReceivedPokenav
 	waitfanfare
 	setflag 0x0862
 	setflag 0x00BC
 	setflag 0x03E7
-	loadword 0x00, EventText_JP_08201F4F
+	loadword 0x00, RustboroCity_DevonCorp_3F_Text_PresidentExplainPokenav
 	callstd 0x04
 	closemessage
 	call 0x0824310F
-	loadword 0x00, EventText_JP_08202015
+	loadword 0x00, RustboroCity_DevonCorp_3F_Text_PresidentSafeJourney
 	callstd 0x04
 	setflag 0x037E
 	clearflag 0x0327
@@ -11849,7 +11849,7 @@ RustboroCity_DevonCorp_3F_EventScript_MrStone: @ 0x08201D68
 RustboroCity_DevonCorp_3F_EventScript_GiveExpShare: @ 0x08201D91
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, EventText_JP_08202047
+	loadword 0x00, RustboroCity_DevonCorp_3F_Text_PresidentThanksForLetter
 	callstd 0x04
 	setorcopyvar 0x8000, 0x00B6
 	setorcopyvar 0x8001, 0x0001
@@ -11857,7 +11857,7 @@ RustboroCity_DevonCorp_3F_EventScript_GiveExpShare: @ 0x08201D91
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x082430E0
 	setflag 0x0110
-	loadword 0x00, EventText_JP_0820208A
+	loadword 0x00, RustboroCity_DevonCorp_3F_Text_PresidentExplainExpShare
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
@@ -11896,29 +11896,29 @@ RustboroCity_DevonCorp_3F_EventScript_RareRocksDisplay: @ 0x08201DFC
 	loadword 0x00, RustboroCity_DevonCorp_3F_Text_RareRocksDisplay
 	callstd 0x03
 	end
-EventText_JP_08201E05: @ 0x08201E05
+RustboroCity_DevonCorp_3F_Text_PresidentAskDelivery: @ 0x08201E05
 	.string "わしが　デボン　コーポレーション\nしゃちょうの　ツワブキ　だ!\pきみの　ことは　さっき　きいたよ!\pなんでも　うちの　けんきゅういんを\n2ども　たすけてくれた　とか\p……で　そんな　すごい　きみに\nたのみごとを　したいのだ!\pきみは　にもつを　とどけに\nカイナの　ぞうせんじょに　いくんだろう?\pその　とちゅうに\nムロタウンにも　よって　ほしいのだよ!\pいやー　ムロタウンに\nダイゴという　おとこが　いるはずでね\lちょいと　てがみを　とどけてほしいのだ!{EOS}"
-EventText_JP_08201EE9: @ 0x08201EE9
+RustboroCity_DevonCorp_3F_Text_PresidentGivePokenav: @ 0x08201EE9
 	.string "ツワブキ“もちろん　わしは\nすごーい　しゃちょうで　あるからな!\pただで　おねがいすると　いうような\nケチな　まねは　しないのだ!\pきみに　こいつを　プレゼントしよう!{EOS}"
-EventText_JP_08201F3E: @ 0x08201F3E
+RustboroCity_DevonCorp_3F_Text_ReceivedPokenav: @ 0x08201F3E
 	.string "{PLAYER}は\nポケナビを　てにいれた!{EOS}"
-EventText_JP_08201F4F: @ 0x08201F4F
+RustboroCity_DevonCorp_3F_Text_PresidentExplainPokenav: @ 0x08201F4F
 	.string "ツワブキ“そいつは……\pポケモン　ナビゲーター!\nりゃくして　ポケナビ　といってな\pぼうけんを　する　トレーナーの\nひつじゅひん　なのだよ!\pそいつで　ホウエンマップを　みれば\nムロや　カイナの　ばしょ　だって\lばっちり　わかると　いうものだ!\p……さいきんは　アクアだの　マグマだの\nといった　あやしげな　れんちゅうが\lあちこちで　わるさを　してるらしい\pまずは　ひとやすみ　していきなさい!{EOS}"
-EventText_JP_08202015: @ 0x08202015
+RustboroCity_DevonCorp_3F_Text_PresidentSafeJourney: @ 0x08202015
 	.string "ツワブキ“それでは　{PLAYER}{KUN}\nじゅうぶん　きをつけて　いくのだよ!{EOS}"
 RustboroCity_DevonCorp_3F_Text_MrStone: @ 0x08202037
 	.string "ツワブキ“よろしく　たのむよ!{EOS}"
-EventText_JP_08202047: @ 0x08202047
+RustboroCity_DevonCorp_3F_Text_PresidentThanksForLetter: @ 0x08202047
 	.string "ツワブキ“てがみを　とどけて　くれたんだね\nいやいや　ありがとう!\pこいつは　おれい　だよ\nトレーナーの　きみに　やくだつ　はずだ!{EOS}"
-EventText_JP_0820208A: @ 0x0820208A
+RustboroCity_DevonCorp_3F_Text_PresidentExplainExpShare: @ 0x0820208A
 	.string "ツワブキ“がくしゅうそうちを　もたせた\nポケモンは　しょうぶを　しなくても\lけいけんちを　わけて　もらえる!\pよわい　ポケモンを　そだてるのに\nなかなか　べんりな　どうぐ　なのだよ!{EOS}"
 RustboroCity_DevonCorp_3F_Text_MrStoneAfterFavor: @ 0x082020E6
 	.string "ツワブキ“わたしは　わかいころ　から\nしごと　ばかり　だったから\lいまいち　わからんのだが……\pわかものは　やはり　トレーナーとして\nポケモンリーグを　めざす　もの　なのかね{EOS}"
-EventText_JP_0820213E: @ 0x0820213E
+RustboroCity_DevonCorp_3F_Text_EmployeeEscortToPresident: @ 0x0820213E
 	.string "ここが　デボン　コーポレーション　3かい\nしゃちょうの　おへや　なのよね!\pいやー!　きみには\nかんしゃ　かんげき　あめ　あられ　なのです\pところで……　きみが\nとりもどしてくれた　にもつ\pそいつを　カイナシティの　ぞうせんじょ\nつまり　ふねの　こうじょうへ\lとどけて　ほしいのです!\pまた　おかしな　やつらに\nうばわれては　たまりません　からね\pえへへ……\nよろしく　おねがい　しますよ\pちょっと　まっていて　くださいね{EOS}"
-EventText_JP_08202212: @ 0x08202212
+RustboroCity_DevonCorp_3F_Text_EmployeePresidentWantsToTalk: @ 0x08202212
 	.string "しゃちょうが　ぜひ\nおはなし　したいそうです\pわたしに　ついて　きてください{EOS}"
-EventText_JP_08202239: @ 0x08202239
+RustboroCity_DevonCorp_3F_Text_EmployeeThisWay: @ 0x08202239
 	.string "ささ　どうぞ!{EOS}"
 RustboroCity_DevonCorp_3F_Text_Employee: @ 0x08202241
 	.string "カイナの　ぞうせんじょ　には\nクスノキさん　という　ひとが　いるから\lかれを　たずねていくと　いいですよ!{EOS}"

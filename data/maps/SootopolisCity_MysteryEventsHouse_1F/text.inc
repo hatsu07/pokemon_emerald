@@ -70,7 +70,7 @@ SootopolisCity_MysteryEventsHouse_1F_Text_HopeToSeeGoodMatch_Copy_Rom_210081: @ 
 	.endif
 	@ analyzed canonical ROM range 0x08210095-0x08210097
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_08210095: @ 0x08210095
+SootopolisCity_MysteryEventsHouse_1F_Text_DynamicMessage1: @ 0x08210095
 	.string "{STR_VAR_1}{EOS}"
 	@ data/maps/SootopolisCity_MysteryEventsHouse_1F/scripts.inc:190 SootopolisCity_MysteryEventsHouse_B1F_Text_MatchEndedUpDraw
 	.globl SootopolisCity_MysteryEventsHouse_B1F_Text_MatchEndedUpDraw
@@ -94,7 +94,7 @@ SootopolisCity_MysteryEventsHouse_1F_Text_BrilliantStandoff_Copy_Rom_2100AA: @ 0
 	.endif
 	@ analyzed canonical ROM range 0x082100D7-0x082100D9
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_082100D7: @ 0x082100D7
+SootopolisCity_MysteryEventsHouse_1F_Text_DynamicMessage2: @ 0x082100D7
 	.string "{STR_VAR_1}{EOS}"
 	@ data/maps/SootopolisCity_MysteryEventsHouse_1F/scripts.inc:200 SootopolisCity_MysteryEventsHouse_1F_Text_ThatWasSuperlative
 	.globl SootopolisCity_MysteryEventsHouse_1F_Text_ThatWasSuperlative_Copy_Rom_2100DA
@@ -108,7 +108,7 @@ SootopolisCity_MysteryEventsHouse_1F_Text_ThatWasSuperlative_Copy_Rom_2100DA: @ 
 	.endif
 	@ analyzed canonical ROM range 0x08210102-0x08210104
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_08210102: @ 0x08210102
+SootopolisCity_MysteryEventsHouse_1F_Text_DynamicMessage3: @ 0x08210102
 	.string "{STR_VAR_1}{EOS}"
 	@ data/maps/SootopolisCity_MysteryEventsHouse_1F/scripts.inc:207 SootopolisCity_MysteryEventsHouse_1F_Text_TooBadForYou
 	.globl SootopolisCity_MysteryEventsHouse_1F_Text_TooBadForYou_Copy_Rom_210105

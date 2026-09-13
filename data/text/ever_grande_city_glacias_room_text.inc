@@ -38,7 +38,7 @@ gMapScriptDispatch_EverGrandeCity_DrakesRoom_OnFrame_OnLoad_OnWarpIntoMap: @ 0x0
 	.4byte gMapScriptConditionTable_Shared_EverGrandeCity_DrakesRoom_SidneysRoom_OnWarpIntoMap
 	.byte 0
 	.byte 0x01, 0x40, 0x00, 0x00, 0xD8, 0x06, 0x21, 0x08, 0x00, 0x00
-EventText_JP_082106D8: @ 0x082106D8
+EverGrandeCity_GlaciasRoom_Text_RecoveredSuffix: @ 0x082106D8
 	.string "サ{EOS}"
 	.byte 0x00, 0x02, 0x02
 gMapScriptConditionTable_EverGrandeCity_DrakesRoom_OnFrame: @ 0x082106DD

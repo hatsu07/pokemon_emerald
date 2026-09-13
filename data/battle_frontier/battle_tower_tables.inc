@@ -105,7 +105,7 @@ sRubyFacilityClassToEmerald: @ 0x085BBE84
 	.balign 4, 0 @ original 2-byte padding at 0x085BBF1A
 
 	@ Canonical partner-room text aliases.
-	@ Addresses are JP-localized text locations; current EventText_JP_* names
+	@ Addresses are JP-localized text locations; current legacy JP text names
 	@ are recorded as comments where an ELF symbol currently exists.
 	@ current=BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice1Intro
 	.set BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice1Intro, 0x08223931

@@ -51,7 +51,7 @@ Common_EventScript_WhiteOut: @ 0x082440E6
 	.byte 0x25 @ special 0x01F8; no matching SPECIAL_* constant
 	.2byte 0x01F8
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventText_JP_08276CE5
+	goto_if 0x01, TrainerHill_EventScript_RecoveredLossExitPayload
 	.byte 0x25 @ special 0x014B; no matching SPECIAL_* constant
 	.2byte 0x014B
 	waitstate

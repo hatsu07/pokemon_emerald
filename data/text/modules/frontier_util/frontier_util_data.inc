@@ -27,23 +27,23 @@ gText_FrontierUtil_ThankYou: @ 0x08276D5F
 	.endif
 	@ analyzed canonical ROM range 0x08276D67-0x08276E15
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_08276D67: @ 0x08276D67
+BattleDome_Text_TuckerLaughsAtPlayer: @ 0x08276D67
 	.string "アッハッハッ!!　はずかしく　ないのっ!?\nみんなが　みてるよっ!!{EOS}"
-EventText_JP_08276D8A: @ 0x08276D8A
+BattleDome_Text_TuckerCantBelieveIt: @ 0x08276D8A
 	.string "クッ……　なんて　こと……{EOS}"
-EventText_JP_08276D98: @ 0x08276D98
+BattleDome_Text_TuckerSuperstarNameIsReal: @ 0x08276D98
 	.string "ドームスーパースターの\nなまえは　かざりじゃ　ないっ!!{EOS}"
-EventText_JP_08276DB5: @ 0x08276DB5
+BattleDome_Text_TuckerPraisesPlayer: @ 0x08276DB5
 	.string "アッハッハッ!!　ステキっ!!{EOS}"
-EventText_JP_08276DC5: @ 0x08276DC5
+BattlePike_Text_LucySaysGoodLesson: @ 0x08276DC5
 	.string "おつかれさん!\nイイ　べんきょうに　なったろ?{EOS}"
-EventText_JP_08276DDD: @ 0x08276DDD
+BattlePike_Text_LucyPraisesPlayer: @ 0x08276DDD
 	.string "イイねぇー!\nおめえ　わかってる　ねぇー!{EOS}"
-EventText_JP_08276DF3: @ 0x08276DF3
+BattlePike_Text_LucyTauntsPlayer: @ 0x08276DF3
 	.string "おいおいおいーー!!\nもう　おしまいかー?{EOS}"
-EventText_JP_08276E09: @ 0x08276E09
+BattlePike_Text_LucyWhatDidYouSay: @ 0x08276E09
 	.string "なんだとぉ……{EOS}"
-EventText_JP_08276E11: @ 0x08276E11
+BattlePike_Text_LucyHmph: @ 0x08276E11
 	.string "フン……{EOS}"
 	.globl gText_FrontierUtil_Frustrated
 gText_FrontierUtil_Frustrated: @ 0x08276E16
