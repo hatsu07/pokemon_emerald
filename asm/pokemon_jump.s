@@ -4330,8 +4330,8 @@ _0802C682:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802C6A8: .4byte gPokemonJumpData_082CF694
-_0802C6AC: .4byte gPokemonJumpData_082CF6BC
+_0802C6A8: .4byte sPokemonJumpCompressedSpriteSheets
+_0802C6AC: .4byte sPokemonJumpSpritePalettes
 	thumb_func_end LoadSpriteSheetsAndPalettes
 
 	thumb_func_start ResetPokeJumpSpriteData
@@ -4392,7 +4392,7 @@ CreateJumpMonSprite:
 	movs r0, #3
 	b _0802C726
 	.align 2, 0
-_0802C71C: .4byte gPokemonJumpData_082CF6CC
+_0802C71C: .4byte sPokemonJumpSpriteTemplate_JumpMon
 _0802C720:
 	adds r0, r6, #4
 	lsls r0, r0, #0x18
@@ -4998,7 +4998,7 @@ _0802CB7C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802CB84: .4byte gPokemonJumpData_082CF898
+_0802CB84: .4byte sPokemonJumpSpriteTemplate_Star
 _0802CB88: .4byte gSprites
 _0802CB8C: .4byte 0x000081BC
 	thumb_func_end CreateStarSprite
@@ -5085,9 +5085,9 @@ _0802CBDC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802CC30: .4byte gPokemonJumpData_082CF6E4
-_0802CC34: .4byte gPokemonJumpData_082CF744
-_0802CC38: .4byte gPokemonJumpData_082CF734
+_0802CC30: .4byte sPokemonJumpVineYCoords
+_0802CC34: .4byte sPokemonJumpSpriteTemplates_Vine
+_0802CC38: .4byte sPokemonJumpVineXCoords
 _0802CC3C: .4byte 0x000081D0
 _0802CC40: .4byte gSprites
 	thumb_func_end CreateVineSprites
@@ -5215,7 +5215,7 @@ _0802CCDC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802CD30: .4byte gPokemonJumpData_082CF6E4
+_0802CD30: .4byte sPokemonJumpVineYCoords
 _0802CD34: .4byte 0x000081D0
 	thumb_func_end UpdateVineAnim
 

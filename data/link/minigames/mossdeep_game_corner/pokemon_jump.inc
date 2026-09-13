@@ -135,50 +135,50 @@ sStar_Gfx: @ 0x082CF528
 	.incbin "build/graphics/pokemon_jump/star_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082CF694: pokemon_jump.s: LoadSpriteSheetsAndPalettes
-	.globl gPokemonJumpData_082CF694
-gPokemonJumpData_082CF694: @ 0x082CF694
+	.globl sPokemonJumpCompressedSpriteSheets
+sPokemonJumpCompressedSpriteSheets: @ 0x082CF694
 	@ analyzed canonical ROM range 0x082CF694-0x082CF6BB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082CF694 size=0x4 source=v54_multi_pointer
 	.4byte sVine1_Gfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF698 parent=gPokemonJumpData_082CF694 sheetSize=0x600 tag=0x5
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF698 parent=sPokemonJumpCompressedSpriteSheets sheetSize=0x600 tag=0x5
 	@ ANALYSIS: SOURCE_RANGE addr=0x082CF698 size=0x4
 	.2byte 0x600, 0x5 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082CF69C size=0x4 source=v54_multi_pointer
 	.4byte sVine2_Gfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF6A0 parent=gPokemonJumpData_082CF694 sheetSize=0xC00 tag=0x6
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF6A0 parent=sPokemonJumpCompressedSpriteSheets sheetSize=0xC00 tag=0x6
 	@ ANALYSIS: SOURCE_RANGE addr=0x082CF6A0 size=0x4
 	.2byte 0xC00, 0x6 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082CF6A4 size=0x4 source=v54_multi_pointer
 	.4byte sVine3_Gfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF6A8 parent=gPokemonJumpData_082CF694 sheetSize=0x600 tag=0x7
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF6A8 parent=sPokemonJumpCompressedSpriteSheets sheetSize=0x600 tag=0x7
 	@ ANALYSIS: SOURCE_RANGE addr=0x082CF6A8 size=0x4
 	.2byte 0x600, 0x7 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082CF6AC size=0x4 source=v54_multi_pointer
 	.4byte sVine4_Gfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF6B0 parent=gPokemonJumpData_082CF694 sheetSize=0x600 tag=0x8
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF6B0 parent=sPokemonJumpCompressedSpriteSheets sheetSize=0x600 tag=0x8
 	@ ANALYSIS: SOURCE_RANGE addr=0x082CF6B0 size=0x4
 	.2byte 0x600, 0x8 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082CF6B4 size=0x4 source=v54_multi_pointer
 	.4byte sStar_Gfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF6B8 parent=gPokemonJumpData_082CF694 sheetSize=0x200 tag=0xA
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082CF6B8 parent=sPokemonJumpCompressedSpriteSheets sheetSize=0x200 tag=0xA
 	@ ANALYSIS: SOURCE_RANGE addr=0x082CF6B8 size=0x4
 	.2byte 0x200, 0xA @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x082CF6BC: pokemon_jump.s: LoadSpriteSheetsAndPalettes
-	.globl gPokemonJumpData_082CF6BC
-gPokemonJumpData_082CF6BC: @ 0x082CF6BC
+	.globl sPokemonJumpSpritePalettes
+sPokemonJumpSpritePalettes: @ 0x082CF6BC
 	@ analyzed canonical ROM range 0x082CF6BC-0x082CF6CB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x10 bytes=16
 	.byte 0xC8, 0xEF, 0x2C, 0x08, 0x05, 0x00, 0x00, 0x00, 0xE8, 0xEF, 0x2C, 0x08, 0x06, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082CF6CC: pokemon_jump.s: CreateJumpMonSprite
-	.globl gPokemonJumpData_082CF6CC
-gPokemonJumpData_082CF6CC: @ 0x082CF6CC
+	.globl sPokemonJumpSpriteTemplate_JumpMon
+sPokemonJumpSpriteTemplate_JumpMon: @ 0x082CF6CC
 	@ analyzed canonical ROM range 0x082CF6CC-0x082CF6E3
 	rodata_sprite_template 0x0000, 0x0000, 0x082CF754, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082CF6E4: pokemon_jump.s: CreateVineSprites, UpdateVineAnim
-	.globl gPokemonJumpData_082CF6E4
-gPokemonJumpData_082CF6E4: @ 0x082CF6E4
+	.globl sPokemonJumpVineYCoords
+sPokemonJumpVineYCoords: @ 0x082CF6E4
 	@ analyzed canonical ROM range 0x082CF6E4-0x082CF733
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x50 entries=40
@@ -188,15 +188,15 @@ gPokemonJumpData_082CF6E4: @ 0x082CF6E4
 	.2byte 0x0080, 0x0088, 0x0080, 0x0072, 0x0060, 0x0048, 0x002A, 0x0048
 	.2byte 0x0060, 0x0072, 0x0080, 0x0088, 0x0080, 0x0072, 0x0060, 0x0048
 	@ pret/pokeemerald-jp direct xref for 0x082CF734: pokemon_jump.s: CreateVineSprites
-	.globl gPokemonJumpData_082CF734
-gPokemonJumpData_082CF734: @ 0x082CF734
+	.globl sPokemonJumpVineXCoords
+sPokemonJumpVineXCoords: @ 0x082CF734
 	@ analyzed canonical ROM range 0x082CF734-0x082CF743
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0010, 0x0028, 0x0048, 0x0068, 0x0088, 0x00A8, 0x00C8, 0x00E0
 	@ pret/pokeemerald-jp direct xref for 0x082CF744: pokemon_jump.s: CreateVineSprites
-	.globl gPokemonJumpData_082CF744
-gPokemonJumpData_082CF744: @ 0x082CF744
+	.globl sPokemonJumpSpriteTemplates_Vine
+sPokemonJumpSpriteTemplates_Vine: @ 0x082CF744
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
 	@ analyzed canonical ROM range 0x082CF744-0x082CF897
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -223,8 +223,8 @@ gPokemonJumpData_082CF744: @ 0x082CF744
 	.byte 0xFD, 0xFF, 0x01, 0x00, 0x00, 0x00, 0x04, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x6C, 0xF8, 0x2C, 0x08
 	.byte 0x74, 0xF8, 0x2C, 0x08
 	@ pret/pokeemerald-jp direct xref for 0x082CF898: pokemon_jump.s: CreateStarSprite
-	.globl gPokemonJumpData_082CF898
-gPokemonJumpData_082CF898: @ 0x082CF898
+	.globl sPokemonJumpSpriteTemplate_Star
+sPokemonJumpSpriteTemplate_Star: @ 0x082CF898
 	@ analyzed canonical ROM range 0x082CF898-0x082CF8AF
 	rodata_sprite_template 0x000A, 0x0005, 0x082CF864, 0x082CF890, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082CF8B0: pokemon_jump.s: LoadPokeJumpGfx
