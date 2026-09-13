@@ -2183,9 +2183,9 @@ CreateApplauseMeterSprite:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DBD38: .4byte gContestData_08560B14
-_080DBD3C: .4byte gContestData_08560B1C
-_080DBD40: .4byte gContestData_08560B2C
+_080DBD38: .4byte sSpriteSheet_ApplauseMeter
+_080DBD3C: .4byte sSpritePalette_ApplauseMeter
+_080DBD40: .4byte sSpriteTemplate_ApplauseMeter
 _080DBD44: .4byte gSprites
 _080DBD48: .4byte gContestResources
 	thumb_func_end CreateApplauseMeterSprite

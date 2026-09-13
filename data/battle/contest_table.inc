@@ -100,29 +100,29 @@ sSubspriteTable_NextTurn: @ 0x08560AE4
 	.4byte gDummySpriteAffineAnimTable @ +0x28
 	.4byte SpriteCallbackDummy @ +0x2C
 	@ pret/pokeemerald-jp direct xref for 0x08560B14: contest.s: CreateApplauseMeterSprite
-	.globl gContestData_08560B14
-gContestData_08560B14: @ 0x08560B14
+	.globl sSpriteSheet_ApplauseMeter
+sSpriteSheet_ApplauseMeter: @ 0x08560B14
 	@ analyzed canonical ROM range 0x08560B14-0x08560B1B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x08560B14 size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gLz77Asset_08D8EAAC
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08560B18 parent=gContestData_08560B14 sheetSize=0x400 tag=0xABE2
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08560B18 parent=sSpriteSheet_ApplauseMeter sheetSize=0x400 tag=0xABE2
 	@ ANALYSIS: SOURCE_RANGE addr=0x08560B18 size=0x4
 	.2byte 0x400, 0xABE2 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x08560B1C: contest.s: CreateApplauseMeterSprite
-	.globl gContestData_08560B1C
-gContestData_08560B1C: @ 0x08560B1C
+	.globl sSpritePalette_ApplauseMeter
+sSpritePalette_ApplauseMeter: @ 0x08560B1C
 	@ analyzed canonical ROM range 0x08560B1C-0x08560B2B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x10 bytes=16
 	.byte 0x58, 0xEC, 0xD8, 0x08, 0xE2, 0xAB, 0x00, 0x00, 0x00, 0x40, 0x00, 0xC0, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08560B2C: contest.s: CreateApplauseMeterSprite
-	.globl gContestData_08560B2C
-gContestData_08560B2C: @ 0x08560B2C
+	.globl sSpriteTemplate_ApplauseMeter
+sSpriteTemplate_ApplauseMeter: @ 0x08560B2C
 	@ analyzed canonical ROM range 0x08560B2C-0x08560B4B
 	@ pointer/nullable table
 	.4byte 0xABE2ABE2 @ +0x0
-	.4byte gContestData_08560B1C + 0x8 @ +0x4
+	.4byte sSpritePalette_ApplauseMeter + 0x8 @ +0x4
 	.4byte gDummySpriteAnimTable @ +0x8
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
