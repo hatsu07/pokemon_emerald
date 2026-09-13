@@ -2351,8 +2351,8 @@ _08147106:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147158: .4byte gBattleTransitionData_085A8638
-_0814715C: .4byte gBattleTransitionData_085A863C
+_08147158: .4byte gBattleTransitionPokeballsTrailXDirections
+_0814715C: .4byte gBattleTransitionPokeballsTrailYStarts
 _08147160: .4byte gFieldEffectArguments
 	thumb_func_end Phase2_PokeballsTrail_Func2
 
@@ -2424,7 +2424,7 @@ FldEff_Pokeball:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081471EC: .4byte gBattleTransitionData_085A8918
+_081471EC: .4byte gBattleTransitionPokeballFieldEffectResources
 _081471F0: .4byte gFieldEffectArguments
 _081471F4: .4byte gSprites
 _081471F8: .4byte 0x0000FFFF
@@ -2448,7 +2448,7 @@ SpriteCB_FldEffPokeballTrail:
 	strh r0, [r4, #0x30]
 	b _081472B2
 	.align 2, 0
-_0814721C: .4byte gBattleTransitionData_085A8646
+_0814721C: .4byte gBattleTransitionPokeballFieldEffectDeltas
 _08147220:
 	ldrh r0, [r4, #0x20]
 	lsls r1, r0, #0x10
@@ -4772,13 +4772,13 @@ Mugshots_CreateOpponentPlayerSprites:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08148420: .4byte gBattleTransitionData_085A86A4
-_08148424: .4byte gBattleTransitionData_085A86BE
+_08148420: .4byte gBattleTransitionMugshotSpriteTileNums
+_08148424: .4byte gBattleTransitionMugshotSpriteOffsetValues
 _08148428: .4byte gDecompressionBuffer
 _0814842C: .4byte gSaveBlock2Ptr
 _08148430: .4byte gSprites
 _08148434: .4byte SpriteCB_MugshotTrainerPic
-_08148438: .4byte gBattleTransitionData_085A86AA
+_08148438: .4byte gBattleTransitionMugshotSpriteScaleValues
 _0814843C: .4byte 0xFFFFFE00
 	thumb_func_end Mugshots_CreateOpponentPlayerSprites
 
@@ -4847,7 +4847,7 @@ MugshotTrainerPic_Init:
 	bx r1
 	.align 2, 0
 _081484B0: .4byte gBattleTransitionTrainerPicSlideSpeeds
-_081484B4: .4byte gBattleTransitionData_085A86F4
+_081484B4: .4byte gBattleTransitionMugshotSpriteVelocityPairs
 	thumb_func_end MugshotTrainerPic_Init
 
 	thumb_func_start MugshotTrainerPic_Slide
@@ -5528,8 +5528,8 @@ _081489A2:
 	str r0, [sp, #8]
 	b _08148A00
 	.align 2, 0
-_081489CC: .4byte gBattleTransitionData_085A8714
-_081489D0: .4byte gBattleTransitionData_085A8716
+_081489CC: .4byte gBattleTransitionShredSplitScanlineStarts
+_081489D0: .4byte gBattleTransitionShredSplitScanlineDeltas
 _081489D4: .4byte sTransitionData
 _081489D8: .4byte gScanlineEffectRegBuffers + 0x280
 _081489DC: .4byte gScanlineEffectRegBuffers + 0x500
@@ -6097,7 +6097,7 @@ _08148E0C:
 	bx r1
 	.align 2, 0
 _08148E20: .4byte sTransitionData
-_08148E24: .4byte gBattleTransitionData_085A8730
+_08148E24: .4byte gBattleTransitionBlackhole1ScanlineDeltas
 _08148E28: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Blackhole1_Func2
 
@@ -6244,7 +6244,7 @@ _08148F26:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08148F44: .4byte gBattleTransitionData_085A8734
+_08148F44: .4byte gBattleTransitionRegisteelPhaseData
 _08148F48: .4byte gTasks
 	thumb_func_end Phase2Task_Registeel
 
@@ -6429,7 +6429,7 @@ _081490A8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081490B8: .4byte gBattleTransitionData_085A87E8
+_081490B8: .4byte gBattleTransitionRectangularSpiralDataLists
 _081490BC: .4byte sBattleTransitionWork4
 _081490C0: .4byte 0x0000027D
 _081490C4: .4byte 0x0000F002
@@ -7288,7 +7288,7 @@ _081496FC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08149750: .4byte gBattleTransitionData_085A8850
+_08149750: .4byte gBattleTransitionWhiteFadeBlendSteps
 _08149754: .4byte SpriteCB_WhiteBarFade
 _08149758: .4byte gSprites
 	thumb_func_end Phase2_WhiteFade_Func2
@@ -7925,7 +7925,7 @@ Phase2_Shards_Func2:
 	bx r1
 	.align 2, 0
 _08149C3C: .4byte sTransitionData
-_08149C40: .4byte gBattleTransitionData_085A8880
+_08149C40: .4byte gBattleTransitionShardsSpriteInitData
 	thumb_func_end Phase2_Shards_Func2
 
 	thumb_func_start Phase2_Shards_Func3
@@ -8097,7 +8097,7 @@ _08149D84:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08149D88: .4byte gBattleTransitionData_085A88C6
+_08149D88: .4byte gBattleTransitionShardsFrameDelays
 	thumb_func_end Phase2_Shards_Func4
 
 	thumb_func_start Phase2_Shards_Func5
@@ -8286,7 +8286,7 @@ _08149ECE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08149EEC: .4byte gBattleTransitionData_085A88D4
+_08149EEC: .4byte gBattleTransitionMagmaPhaseData
 _08149EF0: .4byte gTasks
 	thumb_func_end Phase2Task_Magma
 
