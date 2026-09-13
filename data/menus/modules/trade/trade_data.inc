@@ -3609,8 +3609,8 @@ sTradeStripesBG3Tilemap:
 	rodata_tilemap_entry 81, 2, 0, 0 @ [1022] raw=0x2051
 	rodata_tilemap_entry 80, 2, 0, 0 @ [1023] raw=0x2050
 	@ pret/pokeemerald-jp direct xref for 0x082FFFC8: trade.s: PrintLevelAndGender
-	.globl gTradeData_082FFFC8
-gTradeData_082FFFC8: @ 0x082FFFC8
+	.globl gTradeMenuMonBox_Tilemap
+gTradeMenuMonBox_Tilemap: @ 0x082FFFC8
 	@ analyzed canonical ROM range 0x082FFFC8-0x08300833
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x86C bytes=2156

@@ -5417,7 +5417,7 @@ PrintLevelAndGender:
 	ldr r1, _080797A0
 	b _080797AE
 	.align 2, 0
-_0807979C: .4byte gTradeData_082FFFC8
+_0807979C: .4byte gTradeMenuMonBox_Tilemap
 _080797A0: .4byte gPlayerParty
 _080797A4:
 	movs r0, #0x64
