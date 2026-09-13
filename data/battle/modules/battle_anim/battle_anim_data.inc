@@ -296,10 +296,6 @@ gBattleAnimPicTable: @ 0x084FD250
 	.set gBattleAnimData_084FD250, gBattleAnimPicTable + 0x0
 	.globl gBattleAnimStatusEffectsData_084FD690
 	.set gBattleAnimStatusEffectsData_084FD690, gBattleAnimPicTable + 0x440
-	.globl gBattleAnimSpecialData_084FD998
-	.set gBattleAnimSpecialData_084FD998, gBattleAnimPicTable + 0x748
-	.globl gBattleAnimSpecialData_084FDAB8
-	.set gBattleAnimSpecialData_084FDAB8, gBattleAnimPicTable + 0x868
 
 	@ struct CompressedSpritePalette { const void *data; u16 tag; u16 pad; }
 	.macro battle_anim_palette_entry data:req, tag:req
@@ -603,10 +599,6 @@ gBattleAnimPaletteTable: @ 0x084FDB58
 	@ Compatibility aliases into gBattleAnimPaletteTable.
 	.globl gBattleAnimStatusEffectsData_084FDF98
 	.set gBattleAnimStatusEffectsData_084FDF98, gBattleAnimPaletteTable + 0x440
-	.globl gBattleAnimSpecialData_084FE2A0
-	.set gBattleAnimSpecialData_084FE2A0, gBattleAnimPaletteTable + 0x748
-	.globl gBattleAnimSpecialData_084FE3C0
-	.set gBattleAnimSpecialData_084FE3C0, gBattleAnimPaletteTable + 0x868
 
 	@ Battle animation background assets (semantic absolute aliases).
 	.globl gBattleAnimBgImage_Ice

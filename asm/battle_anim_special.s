@@ -5476,8 +5476,8 @@ _08172D52:
 _08172D90: .4byte gBattleSpritesDataPtr
 _08172D94: .4byte 0x0000FFFF
 _08172D98: .4byte 0x000027F9
-_08172D9C: .4byte gBattleAnimSpecialData_084FD998
-_08172DA0: .4byte gBattleAnimSpecialData_084FE2A0
+_08172D9C: .4byte gBattleAnimPicTable + 0x748
+_08172DA0: .4byte gBattleAnimPaletteTable + 0x748
 _08172DA4: .4byte Task_ShinyStars
 _08172DA8: .4byte gTasks
 _08172DAC:
@@ -5878,8 +5878,8 @@ AnimTask_LoadPokeblockGfx:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081730BC: .4byte gBattleAnimSpecialData_084FDAB8
-_081730C0: .4byte gBattleAnimSpecialData_084FE3C0
+_081730BC: .4byte gBattleAnimPicTable + 0x868
+_081730C0: .4byte gBattleAnimPaletteTable + 0x868
 _081730C4: .4byte 0x0000281D
 	thumb_func_end AnimTask_LoadPokeblockGfx
 
