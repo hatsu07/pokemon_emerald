@@ -260,7 +260,7 @@ _08018100:
 	bx r0
 	.align 2, 0
 _08018108: .4byte c2_mystery_gift_e_reader_run
-_0801810C: .4byte 0x02022914
+_0801810C: .4byte sMysteryGiftMenuWork
 	thumb_func_end c2_mystery_gift
 
 	thumb_func_start c2_ereader
@@ -281,7 +281,7 @@ _0801812C:
 	bx r0
 	.align 2, 0
 _08018130: .4byte c2_mystery_gift_e_reader_run
-_08018134: .4byte 0x02022914
+_08018134: .4byte sMysteryGiftMenuWork
 	thumb_func_end c2_ereader
 
 	thumb_func_start MainCB_FreeAllBuffersAndReturnToInitTitleScreen
@@ -308,7 +308,7 @@ MainCB_FreeAllBuffersAndReturnToInitTitleScreen: @ 0x08018138
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08018178: .4byte 0x02022914
+_08018178: .4byte sMysteryGiftMenuWork
 _0801817C: .4byte CB2_InitTitleScreen
 	thumb_func_end MainCB_FreeAllBuffersAndReturnToInitTitleScreen
 

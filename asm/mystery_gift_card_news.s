@@ -467,7 +467,7 @@ _0801B98C: .4byte sMysteryGiftCardOrNews
 	bl BeginNormalPaletteFade
 	b _0801B9D6
 	.align 2, 0
-_0801B9BC: .4byte 0x02022914
+_0801B9BC: .4byte sMysteryGiftMenuWork
 _0801B9C0:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -2106,7 +2106,7 @@ _0801C6E0: .4byte sMysteryGiftCardOrNewsBuffer
 	bl BeginNormalPaletteFade
 	b _0801C72E
 	.align 2, 0
-_0801C710: .4byte 0x02022914
+_0801C710: .4byte sMysteryGiftMenuWork
 _0801C714:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
