@@ -3974,7 +3974,7 @@ CreateDescendsRayquazaSprite: @ 0x081D8008
 	bx r1
 	.align 2, 0
 _081D8078: .4byte gRayquazaSceneSpriteTemplate_Descends_Rayquaza
-_081D807C: .4byte 0x020205DA
+_081D807C: .4byte gSprites_Data
 _081D8080: .4byte gRayquazaSceneSpriteTemplate_Descends_RayquazaTail
 _081D8084: .4byte SpriteCB_Descends_Rayquaza
 	thumb_func_end CreateDescendsRayquazaSprite
@@ -5317,7 +5317,7 @@ ChasesAway_CreateTrioSprites: @ 0x081D89E4
 	.align 2, 0
 _081D8B94: .4byte 0x03005B68
 _081D8B98: .4byte gRayquazaSceneSpriteTemplate_ChasesAway_Groudon
-_081D8B9C: .4byte 0x020205DA
+_081D8B9C: .4byte gSprites_Data
 _081D8BA0: .4byte gRayquazaSceneSpriteTemplate_ChasesAway_GroudonTail
 _081D8BA4: .4byte gRayquazaSceneSpriteTemplate_ChasesAway_Kyogre
 _081D8BA8: .4byte gRayquazaSceneSpriteTemplate_ChasesAway_Rayquaza
@@ -5680,7 +5680,7 @@ ChasesAway_KyogreStartLeave: @ 0x081D8E10
 	bx r0
 	.align 2, 0
 _081D8E58: .4byte 0x03005B68
-_081D8E5C: .4byte 0x020205DA
+_081D8E5C: .4byte gSprites_Data
 _081D8E60: .4byte SpriteCB_ChasesAway_KyogreLeave
 	thumb_func_end ChasesAway_KyogreStartLeave
 
