@@ -1,21 +1,21 @@
 	@ pret/pokeemerald-jp direct xref for 0x085ED40C: pokemon_summary_screen.s: SummaryScreen_DecompressGraphics
-	.globl gPokemonSummaryScreenData_085ED40C
-gPokemonSummaryScreenData_085ED40C: @ 0x085ED40C
+	.globl sPokemonSummaryMoveTypesSpriteSheet
+sPokemonSummaryMoveTypesSpriteSheet: @ 0x085ED40C
 	@ analyzed canonical ROM range 0x085ED40C-0x085ED413
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085ED40C size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gMoveTypes_Gfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085ED410 parent=gPokemonSummaryScreenData_085ED40C sheetSize=0x1700 tag=0x7532
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085ED410 parent=sPokemonSummaryMoveTypesSpriteSheet sheetSize=0x1700 tag=0x7532
 	@ ANALYSIS: SOURCE_RANGE addr=0x085ED410 size=0x4
 	.2byte 0x1700, 0x7532 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x085ED414: pokemon_summary_screen.s: CreateMoveTypeIcons
-	.globl gPokemonSummaryScreenData_085ED414
-gPokemonSummaryScreenData_085ED414: @ 0x085ED414
+	.globl sPokemonSummaryMoveTypesSpriteTemplate
+sPokemonSummaryMoveTypesSpriteTemplate: @ 0x085ED414
 	@ analyzed canonical ROM range 0x085ED414-0x085ED42B
 	rodata_sprite_template 0x7532, 0x7532, 0x085ED2F0, 0x085ED3B0, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085ED42C: pokemon_summary_screen.s: SetMoveTypeSpritePosAndType
-	.globl gPokemonSummaryScreenData_085ED42C
-gPokemonSummaryScreenData_085ED42C: @ 0x085ED42C
+	.globl sPokemonSummaryMoveTypeToOamPaletteNum
+sPokemonSummaryMoveTypeToOamPaletteNum: @ 0x085ED42C
 	@ analyzed canonical ROM range 0x085ED42C-0x085ED4C3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x98 entries=76

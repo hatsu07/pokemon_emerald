@@ -797,7 +797,7 @@ _081BF94C: .4byte 0x000040F0
 	bl LoadCompressedSpriteSheet
 	b _081BF9A6
 	.align 2, 0
-_081BF958: .4byte gPokemonSummaryScreenData_085ED40C
+_081BF958: .4byte sPokemonSummaryMoveTypesSpriteSheet
 .LSummaryScreen_DecompressGraphics_Case8:
 	ldr r0, _081BF96C
 	bl LoadCompressedSpriteSheet
@@ -8892,7 +8892,7 @@ _081C3B16:
 	.align 2, 0
 _081C3B30: .4byte sMonSummaryScreen
 _081C3B34: .4byte 0x000040D3
-_081C3B38: .4byte gPokemonSummaryScreenData_085ED414
+_081C3B38: .4byte sPokemonSummaryMoveTypesSpriteTemplate
 	thumb_func_end CreateMoveTypeIcons
 
 	thumb_func_start SetMoveTypeSpritePosAndType
@@ -8958,7 +8958,7 @@ SetMoveTypeSpritePosAndType:
 _081C3BB4: .4byte sMonSummaryScreen
 _081C3BB8: .4byte 0x000040D3
 _081C3BBC: .4byte gSprites
-_081C3BC0: .4byte gPokemonSummaryScreenData_085ED42C
+_081C3BC0: .4byte sPokemonSummaryMoveTypeToOamPaletteNum
 	thumb_func_end SetMoveTypeSpritePosAndType
 
 	thumb_func_start SetMonTypeIcons
