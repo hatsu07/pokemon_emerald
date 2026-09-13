@@ -5497,14 +5497,14 @@ _0802CE6C:
 _0802CF5C: .4byte gPokemonJumpData_082D19F0
 _0802CF60: .4byte gPokemonJumpData_082D1A00
 _0802CF64: .4byte gPokemonJumpData_082CF8D0
-_0802CF68: .4byte gPokemonJumpData_082CF8F0
-_0802CF6C: .4byte gPokemonJumpData_082CFB1C
+_0802CF68: .4byte gPokemonJumpBgGfx
+_0802CF6C: .4byte gPokemonJumpBgTilemap
 _0802CF70: .4byte gPokemonJumpData_082CFCCC
-_0802CF74: .4byte gPokemonJumpData_082CFCEC
-_0802CF78: .4byte gPokemonJumpData_082D063C
+_0802CF74: .4byte gPokemonJumpVenusaurGfx
+_0802CF78: .4byte gPokemonJumpVenusaurTilemap
 _0802CF7C: .4byte gPokemonJumpData_082D09F4
-_0802CF80: .4byte gPokemonJumpData_082D0A14
-_0802CF84: .4byte gPokemonJumpData_082D14C4
+_0802CF80: .4byte gPokemonJumpBonusesGfx
+_0802CF84: .4byte gPokemonJumpBonusesTilemap
 _0802CF88: .4byte gPokemonJumpData_082CF8B0
 _0802CF8C:
 	bl free_temp_tile_data_buffers_if_possible

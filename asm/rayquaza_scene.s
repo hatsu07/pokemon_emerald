@@ -1220,14 +1220,14 @@ _081D69BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D6A30: .4byte gRayquazaSceneData_08DA3668
-_081D6A34: .4byte gRayquazaSceneData_08DA3C30
+_081D6A30: .4byte gRaySceneDuoFight_Clouds_Gfx
+_081D6A34: .4byte gRaySceneDuoFight_Clouds2_Tilemap
 _081D6A38: .4byte sRayquazaScenePtr
-_081D6A3C: .4byte gRayquazaSceneData_08DA3ACC
+_081D6A3C: .4byte gRaySceneDuoFight_Clouds1_Tilemap
 _081D6A40: .4byte 0x804
-_081D6A44: .4byte gRayquazaSceneData_08DA3D30
+_081D6A44: .4byte gRaySceneDuoFight_Clouds3_Tilemap
 _081D6A48: .4byte 0x1004
-_081D6A4C: .4byte gRayquazaSceneData_08DA3A90
+_081D6A4C: .4byte gRaySceneDuoFight_Clouds_Pal
 _081D6A50: .4byte gRayquazaSceneSpriteSheet_DuoFight_Groudon
 _081D6A54: .4byte gRayquazaSceneSpriteSheet_DuoFight_GroudonShoulder
 _081D6A58: .4byte gRayquazaSceneSpriteSheet_DuoFight_GroudonClaw
@@ -2988,14 +2988,14 @@ _081D780C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D7858: .4byte gRayquazaSceneData_08DA3668
-_081D785C: .4byte gRayquazaSceneData_08DA5218
-_081D7860: .4byte gRayquazaSceneData_08DA3F3C
-_081D7864: .4byte gRayquazaSceneData_08DA3C30
+_081D7858: .4byte gRaySceneDuoFight_Clouds_Gfx
+_081D785C: .4byte gRaySceneTakesFlight_Bg_Gfx
+_081D7860: .4byte gRaySceneTakesFlight_Rayquaza_Gfx
+_081D7864: .4byte gRaySceneDuoFight_Clouds2_Tilemap
 _081D7868: .4byte sRayquazaScenePtr
-_081D786C: .4byte gRayquazaSceneData_08DA6360
+_081D786C: .4byte gRaySceneTakesFlight_Bg_Tilemap
 _081D7870: .4byte 0x804
-_081D7874: .4byte gRayquazaSceneData_08DA5094
+_081D7874: .4byte gRaySceneTakesFlight_Rayquaza_Tilemap
 _081D7878: .4byte 0x1004
 _081D787C: .4byte gRayquazaSceneData_08DA5050
 _081D7880: .4byte gRayquazaSceneSpriteSheet_TakesFlight_Smoke
@@ -3584,18 +3584,18 @@ _081D7CBC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D7D40: .4byte gRayquazaSceneData_08DA77D0
-_081D7D44: .4byte gRayquazaSceneData_08DA6C64
-_081D7D48: .4byte gRayquazaSceneData_08DA7D54
+_081D7D40: .4byte gRaySceneDescends_Light_Gfx
+_081D7D44: .4byte gRaySceneDescends_Bg_Gfx
+_081D7D48: .4byte gRaySceneDescends_Light_Tilemap
 _081D7D4C: .4byte sRayquazaScenePtr
-_081D7D50: .4byte gRayquazaSceneData_08DA7A2C
+_081D7D50: .4byte gRaySceneDescends_Bg_Tilemap
 _081D7D54: .4byte 0x1804
 _081D7D58: .4byte 0x1004
 _081D7D5C: .4byte 0x1000200
 _081D7D60: .4byte 0x804
 _081D7D64: .4byte 0x904
 _081D7D68: .4byte 0x010000D0
-_081D7D6C: .4byte gRayquazaSceneData_08DA79EC
+_081D7D6C: .4byte gRaySceneDescends_Bg_Pal
 _081D7D70: .4byte gPlttBufferUnfaded
 _081D7D74: .4byte 0x00007FFF
 _081D7D78: .4byte gPlttBufferFaded
@@ -4224,18 +4224,18 @@ _081D8240:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D828C: .4byte gRayquazaSceneData_08DA8364
-_081D8290: .4byte gRayquazaSceneData_08DA8154
-_081D8294: .4byte gRayquazaSceneData_08DA7ED8
-_081D8298: .4byte gRayquazaSceneData_08DA9014
+_081D828C: .4byte gRaySceneCharges_Rayquaza_Gfx
+_081D8290: .4byte gRaySceneCharges_Streaks_Gfx
+_081D8294: .4byte gRaySceneCharges_Bg_Gfx
+_081D8298: .4byte gRaySceneCharges_Orbs_Tilemap
 _081D829C: .4byte sRayquazaScenePtr
-_081D82A0: .4byte gRayquazaSceneData_08DA8DE8
+_081D82A0: .4byte gRaySceneCharges_Rayquaza_Tilemap
 _081D82A4: .4byte 0x804
-_081D82A8: .4byte gRayquazaSceneData_08DA825C
+_081D82A8: .4byte gRaySceneCharges_Streaks_Tilemap
 _081D82AC: .4byte 0x1004
-_081D82B0: .4byte gRayquazaSceneData_08DA8014
+_081D82B0: .4byte gRaySceneCharges_Bg_Tilemap
 _081D82B4: .4byte 0x1804
-_081D82B8: .4byte gRayquazaSceneData_08DA912C
+_081D82B8: .4byte gRaySceneCharges_Bg_Pal
 	thumb_func_end LoadChargesSceneGfx
 
 	thumb_func_start Task_RayChargesAnim
@@ -4710,15 +4710,15 @@ _081D8626:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D86A4: .4byte gRayquazaSceneData_08DAADCC
-_081D86A8: .4byte gRayquazaSceneData_08DAAB5C
-_081D86AC: .4byte gRayquazaSceneData_08DAB0FC
+_081D86A4: .4byte gRaySceneChasesAway_Ring_Gfx
+_081D86A8: .4byte gRaySceneChasesAway_Light_Gfx
+_081D86AC: .4byte gRaySceneChasesAway_Bg_Tilemap
 _081D86B0: .4byte sRayquazaScenePtr
 _081D86B4: .4byte 0x804
-_081D86B8: .4byte gRayquazaSceneData_08DAAEC4
-_081D86BC: .4byte gRayquazaSceneData_08DAB240
+_081D86B8: .4byte gRaySceneChasesAway_Light_Tilemap
+_081D86BC: .4byte gRaySceneChasesAway_Ring_Tilemap
 _081D86C0: .4byte 0x1004
-_081D86C4: .4byte gRayquazaSceneData_08DAB294
+_081D86C4: .4byte gRaySceneChasesAway_Bg_Pal
 _081D86C8: .4byte gRayquazaSceneSpriteSheet_ChasesAway_Groudon
 _081D86CC: .4byte gRayquazaSceneSpriteSheet_ChasesAway_GroudonTail
 _081D86D0: .4byte gRayquazaSceneSpriteSheet_ChasesAway_Kyogre

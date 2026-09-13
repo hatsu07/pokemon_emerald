@@ -2119,12 +2119,12 @@ _0816DB78:
 	.align 2, 0
 _0816DB80: .4byte gPaletteFade
 _0816DB84: .4byte gReservedSpritePaletteCount
-_0816DB88: .4byte gIntroData_08D88478
-_0816DB8C: .4byte gIntroData_08D88D24
+_0816DB88: .4byte gIntroGroudon_Gfx
+_0816DB8C: .4byte gIntroGroudon_Tilemap
 _0816DB90: .4byte VRAM + 0xC000
-_0816DB94: .4byte gIntroData_08D89F60
+_0816DB94: .4byte gIntroLegendBg_Gfx
 _0816DB98: .4byte VRAM + 0x4000
-_0816DB9C: .4byte gIntroData_08D8A7FC
+_0816DB9C: .4byte gIntroGroudonBg_Tilemap
 _0816DBA0: .4byte VRAM + 0xE000
 _0816DBA4: .4byte gIntroData_084FD420
 _0816DBA8: .4byte gIntroData_084FDD28
@@ -2814,8 +2814,8 @@ Task_IntroLoadKyogreScene:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816E114: .4byte gIntroData_08D89208
-_0816E118: .4byte gIntroData_08D89AA0
+_0816E114: .4byte gIntroKyogre_Gfx
+_0816E118: .4byte gIntroKyogre_Tilemap
 _0816E11C: .4byte VRAM + 0xC000
 _0816E120: .4byte gIntroKyogreBg_Tilemap
 _0816E124: .4byte VRAM + 0xE000

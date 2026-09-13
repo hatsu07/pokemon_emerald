@@ -802,7 +802,7 @@ _081C73F6:
 	.align 2, 0
 _081C7444: .4byte gPokenavMainMenuData_085F1410
 _081C7448: .4byte gPokenavMainMenuData_085F1418
-_081C744C: .4byte gPokenavMainMenuData_085F14C8
+_081C744C: .4byte gSpinningPokenavSpriteTemplate
 _081C7450: .4byte gSprites
 	thumb_func_end InitPokenavMainMenuResources
 
@@ -982,7 +982,7 @@ _081C7510:
 _081C75A4: .4byte gPokenavMainMenuData_085F1428
 _081C75A8: .4byte gSprites
 _081C75AC: .4byte gPokenavMainMenuData_085F14F0
-_081C75B0: .4byte gPokenavMainMenuData_085F1508
+_081C75B0: .4byte gPokenavSubmenuLeftHeaderSpriteTemplate
 _081C75B4: .4byte 0x000003FF
 _081C75B8: .4byte 0xFFFFFC00
 	thumb_func_end InitHoennMapHeaderSprites

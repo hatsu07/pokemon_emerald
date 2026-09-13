@@ -6882,9 +6882,9 @@ CreateWheelCenterSprite:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08143A54: .4byte gRouletteData_085974FC
+_08143A54: .4byte gRouletteWheelCenterSpriteSheet
 _08143A58: .4byte gDecompressionBuffer
-_08143A5C: .4byte gRouletteData_08597504
+_08143A5C: .4byte gRouletteWheelCenterSpriteTemplate
 _08143A60: .4byte gSprites
 _08143A64: .4byte sRoulette
 	thumb_func_end CreateWheelCenterSprite

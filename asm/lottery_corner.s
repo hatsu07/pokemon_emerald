@@ -554,8 +554,8 @@ _08177870: .4byte 0x85000100
 _08177874: .4byte 0x81000200
 _08177878: .4byte gLotteryCornerData_085C7A34
 _0817787C: .4byte sDiplomaTilemapPtr
-_08177880: .4byte gLotteryCornerData_085C81B0
-_08177884: .4byte gLotteryCornerData_085C7A74
+_08177880: .4byte sDiplomaTiles
+_08177884: .4byte sDiplomaTilemap
 _08177888: .4byte VBlankCB_Diploma + 1
 _0817788C: .4byte MainCB2
 _08177890: .4byte Task_DiplomaFadeIn
