@@ -1297,7 +1297,7 @@ struct StorageMainInputStub
 };
 
 #define STORAGE_MAIN_INPUT ((struct StorageMainInputStub *)0x03002360)
-#define STORAGE_SPECIAL_ITEM (*(u16 *)0x0203CB48)
+extern u16 gSpecialVar_ItemId;
 
 void Cb_ReshowPSS(u8 taskId)
 {
@@ -1310,7 +1310,7 @@ void Cb_ReshowPSS(u8 taskId)
     case 1:
         if (!UpdatePaletteFade())
         {
-            if (sWhichToReshow == 2 && STORAGE_SPECIAL_ITEM != 0)
+            if (sWhichToReshow == 2 && gSpecialVar_ItemId != 0)
             {
                 PrintStorageActionText(0x1C);
                 sPSSData->state++;
@@ -1337,7 +1337,6 @@ void Cb_ReshowPSS(u8 taskId)
 }
 
 #undef STORAGE_MAIN_INPUT
-#undef STORAGE_SPECIAL_ITEM
 
 u8 HandlePokemonStorageInput();
 u8 GetBoxCursorPosition();
