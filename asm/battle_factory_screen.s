@@ -788,11 +788,11 @@ _0819A6C4:
 	bx r0
 	.align 2, 0
 _0819A7C8: .4byte gSprites
-_0819A7CC: .4byte gBattleFactoryScreenData_085DBDE0
+_0819A7CC: .4byte sBattleFactorySelectPokeballSpriteTemplate
 _0819A7D0: .4byte sBattleFactoryScreenWork1
-_0819A7D4: .4byte gBattleFactoryScreenData_085DBDF8
-_0819A7D8: .4byte gBattleFactoryScreenData_085DBE10
-_0819A7DC: .4byte gBattleFactoryScreenData_085DBE28
+_0819A7D4: .4byte sBattleFactorySelectArrowSpriteTemplate
+_0819A7D8: .4byte sBattleFactorySelectMenuHighlightLeftSpriteTemplate
+_0819A7DC: .4byte sBattleFactorySelectMenuHighlightRightSpriteTemplate
 	thumb_func_end Select_InitAllSprites
 
 	thumb_func_start Select_DestroyAllSprites
@@ -3333,7 +3333,7 @@ Select_ShowSummaryMonSprite:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819BC00: .4byte gBattleFactoryScreenData_085DBE40
+_0819BC00: .4byte sBattleFactorySelectMonPicBgAnimSpriteTemplate
 _0819BC04: .4byte sBattleFactoryScreenWork1
 _0819BC08: .4byte 0x299
 _0819BC0C: .4byte gSprites
@@ -4103,7 +4103,7 @@ Select_ShowChosenMons:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819C230: .4byte gBattleFactoryScreenData_085DBE40
+_0819C230: .4byte sBattleFactorySelectMonPicBgAnimSpriteTemplate
 _0819C234: .4byte sBattleFactoryScreenWork1
 _0819C238: .4byte 0x299
 _0819C23C: .4byte 0x295
