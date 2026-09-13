@@ -739,7 +739,7 @@ ExpandPlaceholder_UnknownStringVar: @ 0x08008D18
 	ldr r0, _08008D1C
 	bx lr
 	.align 2, 0
-_08008D1C: .4byte 0x02022064
+_08008D1C: .4byte gPlaceholderUnknownStringVar
 	thumb_func_end ExpandPlaceholder_UnknownStringVar
 
 	thumb_func_start ExpandPlaceholder_PlayerName
