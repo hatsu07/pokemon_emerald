@@ -77,15 +77,15 @@ sBerryCrushTextColorTable: @ 0x082C5EF0
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x01, 0x04, 0x05, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082C5F04: berry_crush.s: Task_ShowRankings
-	.globl gBerryCrushData_082C5F04
-gBerryCrushData_082C5F04: @ 0x082C5F04
+	.globl sBerryCrushRankingsWindowTemplate
+sBerryCrushRankingsWindowTemplate: @ 0x082C5F04
 	@ analyzed canonical ROM range 0x082C5F04-0x082C5F0B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0300, 0x1804, 0x0F0D, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x082C5F0C: berry_crush.s: CreatePlayerNameWindows
-	.globl gBerryCrushData_082C5F0C
-gBerryCrushData_082C5F0C: @ 0x082C5F0C
+	.globl sBerryCrushPlayerNameWindowTemplates
+sBerryCrushPlayerNameWindowTemplates: @ 0x082C5F0C
 	@ analyzed canonical ROM range 0x082C5F0C-0x082C5F5B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x50 entries=40
@@ -95,8 +95,8 @@ gBerryCrushData_082C5F0C: @ 0x082C5F0C
 	.2byte 0x0500, 0x1402, 0x0F10, 0x0001, 0x0500, 0x1402, 0x0F10, 0x0001
 	.2byte 0x0400, 0x1602, 0x0F10, 0x0001, 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x082C5F5C: berry_crush.s: OpenResultsWindow
-	.globl gBerryCrushData_082C5F5C
-gBerryCrushData_082C5F5C: @ 0x082C5F5C
+	.globl sBerryCrushResultsWindowHeights
+sBerryCrushResultsWindowHeights: @ 0x082C5F5C
 	@ analyzed canonical ROM range 0x082C5F5C-0x082C5F63
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4

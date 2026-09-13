@@ -2623,7 +2623,7 @@ _08021DFC: .4byte .LOpenResultsWindow_JumpTable
 	b _08021E4A
 	.align 2, 0
 _08021E40: .4byte (sBerryCrushBgTemplates + 0x4)
-_08021E44: .4byte gBerryCrushData_082C5F5C
+_08021E44: .4byte sBerryCrushResultsWindowHeights
 _08021E48:
 	ldr r0, _08021E60
 _08021E4A:
@@ -2638,7 +2638,7 @@ _08021E4A:
 	strb r0, [r1]
 	b _08021F88
 	.align 2, 0
-_08021E60: .4byte gBerryCrushData_082C5F5C
+_08021E60: .4byte sBerryCrushResultsWindowHeights
 .LOpenResultsWindow_Case1:
 	adds r4, r6, #0
 	adds r4, #0x82
@@ -2709,7 +2709,7 @@ _08021EBA:
 	b _08021F90
 	.align 2, 0
 _08021EF0: .4byte gText_PressesRankings
-_08021EF4: .4byte gBerryCrushData_082C5F5C
+_08021EF4: .4byte sBerryCrushResultsWindowHeights
 _08021EF8:
 	adds r0, r6, #0
 	adds r0, #0x82
@@ -2745,7 +2745,7 @@ _08021EF8:
 	b _08021F90
 	.align 2, 0
 _08021F3C: .4byte sBerryCrushResultsTexts
-_08021F40: .4byte gBerryCrushData_082C5F5C
+_08021F40: .4byte sBerryCrushResultsWindowHeights
 _08021F44:
 	adds r0, r6, #0
 	adds r0, #0x82
@@ -2874,7 +2874,7 @@ _08022006:
 	bl DrawStdFrameWithCustomTileAndPalette
 	b _0802221A
 	.align 2, 0
-_08022038: .4byte gBerryCrushData_082C5F04
+_08022038: .4byte sBerryCrushRankingsWindowTemplate
 _0802203C: .4byte 0x0000021D
 _08022040:
 	ldr r0, _080221B0
@@ -3248,7 +3248,7 @@ _08022348:
 	.align 2, 0
 _08022350: .4byte sBerryCrushPlayerIdToPosId
 _08022354: .4byte sBerryCrushPlayerCoords
-_08022358: .4byte gBerryCrushData_082C5F0C
+_08022358: .4byte sBerryCrushPlayerNameWindowTemplates
 _0802235C: .4byte 0x000001A7
 	thumb_func_end CreatePlayerNameWindows
 
