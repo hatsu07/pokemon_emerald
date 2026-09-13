@@ -1,27 +1,27 @@
 	@ pret/pokeemerald-jp direct xref for 0x085C6430: hall_of_fame.s: InitHofBgs
-	.globl gHallOfFameData_085C6430
-gHallOfFameData_085C6430: @ 0x085C6430
+	.globl sHallOfFameBgTemplates
+sHallOfFameBgTemplates: @ 0x085C6430
 	@ analyzed canonical ROM range 0x085C6430-0x085C643B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x01F8, 0x0000, 0x11E1, 0x0000, 0x31D3, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085C643C: hall_of_fame.s: Task_Hof_DisplayPlayer
-	.globl gHallOfFameData_085C643C
-gHallOfFameData_085C643C: @ 0x085C643C
+	.globl sHallOfFameWindowTemplate
+sHallOfFameWindowTemplate: @ 0x085C643C
 	@ analyzed canonical ROM range 0x085C643C-0x085C6443
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0200, 0x0E02, 0x0E06, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x085C6444: hall_of_fame.s: HallOfFame_PrintMonInfo, HallOfFame_PrintWelcomeText
-	.globl gHallOfFameData_085C6444
-gHallOfFameData_085C6444: @ 0x085C6444
+	.globl sHallOfFameMonInfoTextColors
+sHallOfFameMonInfoTextColors: @ 0x085C6444
 	@ analyzed canonical ROM range 0x085C6444-0x085C6447
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x00, 0x01, 0x02, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085C6448: hall_of_fame.s: HallOfFame_PrintPlayerInfo
-	.globl gHallOfFameData_085C6448
-gHallOfFameData_085C6448: @ 0x085C6448
+	.globl sHallOfFamePlayerInfoTextColors
+sHallOfFamePlayerInfoTextColors: @ 0x085C6448
 	@ analyzed canonical ROM range 0x085C6448-0x085C644F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4

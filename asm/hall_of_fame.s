@@ -1267,7 +1267,7 @@ Task_Hof_DisplayPlayer:
 _08173D50: .4byte gSaveBlock2Ptr
 _08173D54: .4byte 0x0000FFFF
 _08173D58: .4byte gTasks
-_08173D5C: .4byte gHallOfFameData_085C643C
+_08173D5C: .4byte sHallOfFameWindowTemplate
 _08173D60: .4byte 0x0000021D
 _08173D64: .4byte Task_Hof_WaitAndPrintPlayerInfo
 	thumb_func_end Task_Hof_DisplayPlayer
@@ -2615,7 +2615,7 @@ HallOfFame_PrintWelcomeText:
 	bx r0
 	.align 2, 0
 _08174874: .4byte gText_WelcomeToHOF
-_08174878: .4byte gHallOfFameData_085C6444
+_08174878: .4byte sHallOfFameMonInfoTextColors
 	thumb_func_end HallOfFame_PrintWelcomeText
 
 	thumb_func_start HallOfFame_PrintMonInfo
@@ -2682,7 +2682,7 @@ HallOfFame_PrintMonInfo:
 	b _08174922
 	.align 2, 0
 _08174904: .4byte 0x000001FF
-_08174908: .4byte gHallOfFameData_085C6444
+_08174908: .4byte sHallOfFameMonInfoTextColors
 _0817490C: .4byte gHallOfFameData_085C934B
 _08174910: .4byte 0x0000FFFF
 _08174914:
@@ -2775,7 +2775,7 @@ _0817496E:
 	bl CopyWindowToVram
 	b _08174B58
 	.align 2, 0
-_081749C8: .4byte gHallOfFameData_085C6444
+_081749C8: .4byte sHallOfFameMonInfoTextColors
 _081749CC: .4byte 0x000001FF
 _081749D0:
 	movs r2, #1
@@ -2864,7 +2864,7 @@ _08174A52:
 	beq _08174A8E
 	b _08174AAC
 	.align 2, 0
-_08174A7C: .4byte gHallOfFameData_085C6444
+_08174A7C: .4byte sHallOfFameMonInfoTextColors
 _08174A80: .4byte gSpeciesNames
 _08174A84: .4byte 0x000001FF
 _08174A88:
@@ -2974,7 +2974,7 @@ _08174B58:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08174B60: .4byte gHallOfFameData_085C6444
+_08174B60: .4byte sHallOfFameMonInfoTextColors
 _08174B64: .4byte gHallOfFameData_085C934F
 _08174B68: .4byte gStringVar1
 _08174B6C: .4byte gText_IDNumber
@@ -3054,7 +3054,7 @@ _08174BD2:
 	b _08174C2E
 	.align 2, 0
 _08174C04: .4byte 0x0000021D
-_08174C08: .4byte gHallOfFameData_085C6448
+_08174C08: .4byte sHallOfFamePlayerInfoTextColors
 _08174C0C: .4byte gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5C9359
 _08174C10: .4byte gSaveBlock2Ptr
 _08174C14:
@@ -3245,7 +3245,7 @@ _08174D4C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08174DB0: .4byte gHallOfFameData_085C6448
+_08174DB0: .4byte sHallOfFamePlayerInfoTextColors
 _08174DB4: .4byte gSaveBlock2Ptr
 _08174DB8: .4byte gText_IDNumber
 _08174DBC: .4byte 0x000186A0
@@ -3410,7 +3410,7 @@ InitHofBgs:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08174F1C: .4byte gHallOfFameData_085C6430
+_08174F1C: .4byte sHallOfFameBgTemplates
 _08174F20: .4byte sHofGfxPtr
 _08174F24: .4byte 0x1012
 	thumb_func_end InitHofBgs
