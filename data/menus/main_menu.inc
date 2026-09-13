@@ -29,7 +29,7 @@ sLz77Block_082D277C:
 	@ analyzed canonical ROM range 0x082D277C-0x082D28A5
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.incbin "build/graphics/main_menu/birch_speech_bg.bin.lz"
-	.if (. - sLz77Block_082D277C) > 0x12A
+	.if (. - sBirchSpeechBgMap) > 0x12A
 	.error "sLz77Block_082D277C exceeds its exact ROM slot"
 	.endif
 	@ Compatibility aliases for the old generated split inside

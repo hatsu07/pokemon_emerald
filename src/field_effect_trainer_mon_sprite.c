@@ -63,7 +63,7 @@ extern const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[];
 extern struct CompressedSpritePalette gMonPaletteTable[];
 extern const struct OamDataStub gFieldEffectData_08536EBC;
 extern const struct CompressedSpritePalette gFieldEffectData_08536EDC;
-extern const struct SpriteTemplate gFieldEffectData_08536EF0;
+extern const struct SpriteTemplate gNewGameBirchSpriteTemplate;
 extern const void *const gDummySpriteAnimTable[];
 extern const void *const gDummySpriteAffineAnimTable[];
 
@@ -107,7 +107,7 @@ void LoadTrainerGfx_TrainerCard(u8 gender, u16 palOffset, u8 *dest)
 u8 AddNewGameBirchObject(s16 x, s16 y, u8 subpriority)
 {
     LoadSpritePalette(&gFieldEffectData_08536EDC);
-    return CreateSprite(&gFieldEffectData_08536EF0, x, y, subpriority);
+    return CreateSprite(&gNewGameBirchSpriteTemplate, x, y, subpriority);
 }
 
 u8 CreateMonSprite_PicBox(u16 species, s16 x, s16 y, u8 subpriority)

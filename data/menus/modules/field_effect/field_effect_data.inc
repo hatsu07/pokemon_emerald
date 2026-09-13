@@ -746,8 +746,8 @@ gFieldEffectData_085371F4: @ 0x085371F4
 	@ analyzed canonical ROM range 0x085371F4-0x085371FB
 	@ pointer/nullable table
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
-	.4byte gFieldEffectData_085371A0 + 0x24
-	.4byte gFieldEffectData_085371A0 + 0x3C
+	.4byte sFlyOutFieldEffectFuncs + 0x24
+	.4byte sFlyOutFieldEffectFuncs + 0x3C
 .global sFlyInFieldEffectFuncs
 sFlyInFieldEffectFuncs:
 	.4byte FlyInFieldEffect_BirdSwoopDown

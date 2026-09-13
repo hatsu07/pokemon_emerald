@@ -8947,16 +8947,16 @@ Move_SKY_UPPERCUT:
 	ba_end
 Move_SECRET_POWER:
 	ba_createvisualtask AnimTask_GetBattleTerrain, 5
-	ba_jumpargeq 0x00, 0, BattleAnimScript_0827CEBB
-	ba_jumpargeq 0x00, 1, BattleAnimScript_0828570A
-	ba_jumpargeq 0x00, 2, BattleAnimScript_08283B94
-	ba_jumpargeq 0x00, 3, BattleAnimScript_082795AD
-	ba_jumpargeq 0x00, 4, BattleAnimScript_08280351
-	ba_jumpargeq 0x00, 5, BattleAnimScript_0827A6FF
-	ba_jumpargeq 0x00, 6, BattleAnimScript_0827A4EB
-	ba_jumpargeq 0x00, 7, BattleAnimScript_0827EAE1
-	ba_jumpargeq 0x00, 8, BattleAnimScript_08277DEE
-	ba_goto BattleAnimScript_08279495
+	ba_jumpargeq 0x00, 0, Move_NEEDLE_ARM
+	ba_jumpargeq 0x00, 1, Move_MAGICAL_LEAF
+	ba_jumpargeq 0x00, 2, Move_MUD_SHOT
+	ba_jumpargeq 0x00, 3, Move_WATERFALL
+	ba_jumpargeq 0x00, 4, Move_SURF
+	ba_jumpargeq 0x00, 5, Move_BUBBLE_BEAM
+	ba_jumpargeq 0x00, 6, Move_ROCK_THROW
+	ba_jumpargeq 0x00, 7, Move_BITE
+	ba_jumpargeq 0x00, 8, Move_STRENGTH
+	ba_goto Move_SLAM
 Move_TWISTER:
 	ba_loadspritegfx 0x274F
 	ba_loadspritegfx 0x2797
@@ -9780,15 +9780,15 @@ General_Rain:
 	ba_waitforvisualfinish
 	ba_end
 General_Sun:
-	ba_goto BattleAnimScript_08280C8E
+	ba_goto Move_SUNNY_DAY
 General_Sandstorm:
-	ba_goto BattleAnimScript_08280402
+	ba_goto Move_SANDSTORM
 General_Hail:
-	ba_goto BattleAnimScript_0827C202
+	ba_goto Move_HAIL
 General_LeechSeedDrain:
 	ba_createvisualtask AnimTask_GetBattlersFromArg, 5
 	ba_delay 0
-	ba_goto BattleAnimScript_0827F526
+	ba_goto Move_ABSORB
 General_MonHit:
 	ba_loadspritegfx 0x2797
 	ba_monbg ANIM_TARGET
