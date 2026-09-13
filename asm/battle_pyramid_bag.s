@@ -3777,7 +3777,7 @@ CreatePyramidBagYesNo:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C6594: .4byte gBattlePyramidBagData_085EF7C0
+_081C6594: .4byte sBattlePyramidBagYesNoWindowTemplate
 	thumb_func_end CreatePyramidBagYesNo
 
 	thumb_func_start DisplayItemMessageInBattlePyramid
