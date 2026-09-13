@@ -30,28 +30,28 @@ sPokemonSummaryMoveTypeToOamPaletteNum: @ 0x085ED42C
 	.2byte 0xD46C, 0x085E, 0xD474, 0x085E, 0xD47C, 0x085E, 0xD484, 0x085E
 	.2byte 0xD48C, 0x085E, 0xD494, 0x085E
 	@ pret/pokeemerald-jp direct xref for 0x085ED4C4: pokemon_summary_screen.s: SummaryScreen_DecompressGraphics
-	.globl gPokemonSummaryScreenData_085ED4C4
-gPokemonSummaryScreenData_085ED4C4: @ 0x085ED4C4
+	.globl sPokemonSummaryMoveSelectorSpriteSheet
+sPokemonSummaryMoveSelectorSpriteSheet: @ 0x085ED4C4
 	@ analyzed canonical ROM range 0x085ED4C4-0x085ED4CB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085ED4C4 size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gSummaryMoveSelect_Gfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085ED4C8 parent=gPokemonSummaryScreenData_085ED4C4 sheetSize=0x400 tag=0x7530
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085ED4C8 parent=sPokemonSummaryMoveSelectorSpriteSheet sheetSize=0x400 tag=0x7530
 	@ ANALYSIS: SOURCE_RANGE addr=0x085ED4C8 size=0x4
 	.2byte 0x400, 0x7530 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x085ED4CC: pokemon_summary_screen.s: SummaryScreen_DecompressGraphics
-	.globl gPokemonSummaryScreenData_085ED4CC
-gPokemonSummaryScreenData_085ED4CC: @ 0x085ED4CC
+	.globl sPokemonSummaryMoveSelectorSpritePalette
+sPokemonSummaryMoveSelectorSpritePalette: @ 0x085ED4CC
 	@ analyzed canonical ROM range 0x085ED4CC-0x085ED4D3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085ED4CC size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gSummaryMoveSelect_Pal
-	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x085ED4D0 parent=gPokemonSummaryScreenData_085ED4CC tag=0x7530 padding=0
+	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x085ED4D0 parent=sPokemonSummaryMoveSelectorSpritePalette tag=0x7530 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085ED4D0 size=0x4
 	.2byte 0x7530, 0 @ tag, padding
 	@ pret/pokeemerald-jp direct xref for 0x085ED4D4: pokemon_summary_screen.s: CreateMoveSelectorSprites
-	.globl gPokemonSummaryScreenData_085ED4D4
-gPokemonSummaryScreenData_085ED4D4: @ 0x085ED4D4
+	.globl sPokemonSummaryMoveSelectorSpriteTemplate
+sPokemonSummaryMoveSelectorSpriteTemplate: @ 0x085ED4D4
 	@ analyzed canonical ROM range 0x085ED4D4-0x085ED547
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x74 bytes=116

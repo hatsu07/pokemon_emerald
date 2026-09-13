@@ -807,7 +807,7 @@ _081BF958: .4byte sPokemonSummaryMoveTypesSpriteSheet
 	adds r1, r1, r2
 	b _081BF9AE
 	.align 2, 0
-_081BF96C: .4byte gPokemonSummaryScreenData_085ED4C4
+_081BF96C: .4byte sPokemonSummaryMoveSelectorSpriteSheet
 _081BF970: .4byte sMonSummaryScreen
 _081BF974: .4byte 0x000040F0
 .LSummaryScreen_DecompressGraphics_Case9:
@@ -843,7 +843,7 @@ _081BF9AE:
 	strh r0, [r1]
 	b _081BF9EC
 	.align 2, 0
-_081BF9B8: .4byte gPokemonSummaryScreenData_085ED4CC
+_081BF9B8: .4byte sPokemonSummaryMoveSelectorSpritePalette
 _081BF9BC: .4byte sMonSummaryScreen
 _081BF9C0: .4byte 0x000040F0
 .LSummaryScreen_DecompressGraphics_Case12:
@@ -9953,7 +9953,7 @@ _081C4368: .4byte sMonSummaryScreen
 _081C436C: .4byte 0x000040D3
 _081C4370: .4byte 0x000040C0
 _081C4374: .4byte gSprites
-_081C4378: .4byte gPokemonSummaryScreenData_085ED4D4
+_081C4378: .4byte sPokemonSummaryMoveSelectorSpriteTemplate
 _081C437C:
 	cmp r5, #9
 	bne _081C4392
