@@ -739,9 +739,9 @@ _081459C4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081459D0: .4byte gPokedexCryScreenData_08598834
-_081459D4: .4byte gPokedexCryScreenData_08598844
-_081459D8: .4byte gPokedexCryScreenData_0859881C
+_081459D0: .4byte sCryMeterNeedleSpriteSheets
+_081459D4: .4byte sCryMeterNeedleSpritePalettes
+_081459D8: .4byte sCryMeterNeedleSpriteTemplate
 _081459DC: .4byte sCryMeterNeedle
 	thumb_func_end LoadCryMeter
 
