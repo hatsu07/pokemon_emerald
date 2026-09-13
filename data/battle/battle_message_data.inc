@@ -126,8 +126,8 @@ sBattleTextOnWindowsInfo: @ 0x085AC468
 	.4byte sTextOnWindowsInfo_Normal + 0x2
 	.4byte sTextOnWindowsInfo_Arena + 0x2
 	@ pret/pokeemerald-jp direct xref for 0x085AC470: battle_message.s: BattleMessage_BattlePutTextOnWindow
-	.globl gBattleMessageData_085AC470
-gBattleMessageData_085AC470: @ 0x085AC470
+	.globl sRecordedBattleTextSpeeds
+sRecordedBattleTextSpeeds: @ 0x085AC470
 	@ analyzed canonical ROM range 0x085AC470-0x085AC473
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4

@@ -3171,7 +3171,7 @@ _0814FB20:
 	ldrb r6, [r0]
 	b _0814FB48
 	.align 2, 0
-_0814FB3C: .4byte gBattleMessageData_085AC470
+_0814FB3C: .4byte sRecordedBattleTextSpeeds
 _0814FB40:
 	bl GetPlayerTextSpeedDelay
 	lsls r0, r0, #0x18
