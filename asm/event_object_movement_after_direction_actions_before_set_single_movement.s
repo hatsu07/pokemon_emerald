@@ -190,7 +190,7 @@ GroundEffect_DeepSandTracks:
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080924F4: .4byte gEventObjectMovementData_084E5FA7
+_080924F4: .4byte gDeepSandTracksSpriteAnimByDirection
 	thumb_func_end GroundEffect_DeepSandTracks
 
 	thumb_func_start GetCollisionInDirection

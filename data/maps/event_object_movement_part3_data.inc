@@ -498,113 +498,82 @@ gMovementTypeFuncs_Invisible: @ 0x084E5F14
 	.4byte MovementType_Invisible_Step1
 	.4byte MovementType_FaceDirection_Step2
 	@ pret/pokeemerald-jp direct xref for 0x084E5F20: event_object_movement.s: GetFaceDirectionAnimNum
-	.globl gEventObjectMovementData_084E5F20
-gEventObjectMovementData_084E5F20:
 .global gFaceDirectionAnimNumsByDirection
 gFaceDirectionAnimNumsByDirection: @ 0x084E5F20
 	@ Indexed by direction id 0-8.
 	.byte 0x00, 0x00, 0x01, 0x02, 0x03, 0x00, 0x00, 0x01, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x084E5F29: event_object_movement.s: GetMoveDirectionAnimNum
-	.globl gEventObjectMovementData_084E5F29
-gEventObjectMovementData_084E5F29:
 .global gMoveDirectionAnimNumsByDirection
 gMoveDirectionAnimNumsByDirection: @ 0x084E5F29
 	@ Indexed by direction id 0-8.
 	.byte 0x04, 0x04, 0x05, 0x06, 0x07, 0x04, 0x04, 0x05, 0x05
 	@ pret/pokeemerald-jp direct xref for 0x084E5F32: event_object_movement.s: GetMoveDirectionFastAnimNum
-	.globl gEventObjectMovementData_084E5F32
-gEventObjectMovementData_084E5F32:
 .global gMoveDirectionFastAnimNumsByDirection
 gMoveDirectionFastAnimNumsByDirection: @ 0x084E5F32
 	@ Indexed by direction id 0-8.
 	.byte 0x08, 0x08, 0x09, 0x0A, 0x0B, 0x08, 0x08, 0x09, 0x09
 	@ pret/pokeemerald-jp direct xref for 0x084E5F3B: event_object_movement.s: GetMoveDirectionFasterAnimNum
-	.globl gEventObjectMovementData_084E5F3B
-gEventObjectMovementData_084E5F3B:
 .global gMoveDirectionFasterAnimNumsByDirection
 gMoveDirectionFasterAnimNumsByDirection: @ 0x084E5F3B
 	@ Indexed by direction id 0-8.
 	.byte 0x0C, 0x0C, 0x0D, 0x0E, 0x0F, 0x0C, 0x0C, 0x0D, 0x0D
 	@ pret/pokeemerald-jp direct xref for 0x084E5F44: event_object_movement.s: GetMoveDirectionFastestAnimNum
-	.globl gEventObjectMovementData_084E5F44
-gEventObjectMovementData_084E5F44:
 .global gMoveDirectionFastestAnimNumsByDirection
 gMoveDirectionFastestAnimNumsByDirection: @ 0x084E5F44
 	@ Indexed by direction id 0-8.
 	.byte 0x10, 0x10, 0x11, 0x12, 0x13, 0x10, 0x10, 0x11, 0x11
 	@ pret/pokeemerald-jp direct xref for 0x084E5F4D: event_object_movement.s: GetJumpSpecialDirectionAnimNum
-	.globl gEventObjectMovementData_084E5F4D
-gEventObjectMovementData_084E5F4D:
 .global gJumpSpecialDirectionAnimNumsByDirection
 gJumpSpecialDirectionAnimNumsByDirection: @ 0x084E5F4D
 	@ Indexed by direction id 0-8.
 	.byte 0x14, 0x14, 0x15, 0x16, 0x17, 0x14, 0x14, 0x15, 0x15
 	@ pret/pokeemerald-jp direct xref for 0x084E5F56: event_object_movement.s: GetAcroWheelieDirectionAnimNum
-	.globl gEventObjectMovementData_084E5F56
-gEventObjectMovementData_084E5F56:
 .global gAcroWheelieDirectionAnimNumsByDirection
 gAcroWheelieDirectionAnimNumsByDirection: @ 0x084E5F56
 	@ Indexed by direction id 0-8.
 	.byte 0x14, 0x14, 0x15, 0x16, 0x17, 0x14, 0x14, 0x15, 0x15
 	@ pret/pokeemerald-jp direct xref for 0x084E5F5F: event_object_movement.s: GetAcroUnusedDirectionAnimNum
-	.globl gEventObjectMovementData_084E5F5F
-gEventObjectMovementData_084E5F5F:
 .global gAcroUnusedDirectionAnimNumsByDirection
 gAcroUnusedDirectionAnimNumsByDirection: @ 0x084E5F5F
 	@ Indexed by direction id 0-8.
 	.byte 0x18, 0x18, 0x19, 0x1A, 0x1B, 0x18, 0x18, 0x19, 0x19
 	@ pret/pokeemerald-jp direct xref for 0x084E5F68: event_object_movement.s: GetAcroEndWheelieDirectionAnimNum
-	.globl gEventObjectMovementData_084E5F68
-gEventObjectMovementData_084E5F68:
 .global gAcroEndWheelieDirectionAnimNumsByDirection
 gAcroEndWheelieDirectionAnimNumsByDirection: @ 0x084E5F68
 	@ Indexed by direction id 0-8.
 	.byte 0x1C, 0x1C, 0x1D, 0x1E, 0x1F, 0x1C, 0x1C, 0x1D, 0x1D
 	@ pret/pokeemerald-jp direct xref for 0x084E5F71: event_object_movement.s: GetAcroUnusedActionDirectionAnimNum
-	.globl gEventObjectMovementData_084E5F71
-gEventObjectMovementData_084E5F71:
 .global gAcroUnusedActionDirectionAnimNumsByDirection
 gAcroUnusedActionDirectionAnimNumsByDirection: @ 0x084E5F71
 	@ Indexed by direction id 0-8.
 	.byte 0x20, 0x20, 0x21, 0x22, 0x23, 0x20, 0x20, 0x21, 0x21
 	@ pret/pokeemerald-jp direct xref for 0x084E5F7A: event_object_movement.s: GetAcroWheeliePedalDirectionAnimNum
-	.globl gEventObjectMovementData_084E5F7A
-gEventObjectMovementData_084E5F7A:
 .global gAcroWheeliePedalDirectionAnimNumsByDirection
 gAcroWheeliePedalDirectionAnimNumsByDirection: @ 0x084E5F7A
 	@ Indexed by direction id 0-8.
 	.byte 0x24, 0x24, 0x25, 0x26, 0x27, 0x24, 0x24, 0x25, 0x25
 	@ pret/pokeemerald-jp direct xref for 0x084E5F83: event_object_movement.s: GetFishingDirectionAnimNum
-	.globl gEventObjectMovementData_084E5F83
-gEventObjectMovementData_084E5F83:
 .global gFishingDirectionAnimNumsByDirection
 gFishingDirectionAnimNumsByDirection: @ 0x084E5F83
 	@ Indexed by direction id 0-8.
 	.byte 0x00, 0x00, 0x01, 0x02, 0x03, 0x00, 0x00, 0x01, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x084E5F8C: event_object_movement.s: GetFishingNoCatchDirectionAnimNum
-	.globl gEventObjectMovementData_084E5F8C
-gEventObjectMovementData_084E5F8C:
 .global gFishingNoCatchDirectionAnimNumsByDirection
 gFishingNoCatchDirectionAnimNumsByDirection: @ 0x084E5F8C
 	@ Indexed by direction id 0-8.
 	.byte 0x04, 0x04, 0x05, 0x06, 0x07, 0x04, 0x04, 0x05, 0x05
 	@ pret/pokeemerald-jp direct xref for 0x084E5F95: event_object_movement.s: GetFishingBiteDirectionAnimNum
-	.globl gEventObjectMovementData_084E5F95
-gEventObjectMovementData_084E5F95:
 .global gFishingBiteDirectionAnimNumsByDirection
 gFishingBiteDirectionAnimNumsByDirection: @ 0x084E5F95
 	@ Indexed by direction id 0-8.
 	.byte 0x08, 0x08, 0x09, 0x0A, 0x0B, 0x08, 0x08, 0x09, 0x09
 	@ pret/pokeemerald-jp direct xref for 0x084E5F9E: event_object_movement.s: GetRunningDirectionAnimNum
-	.globl gEventObjectMovementData_084E5F9E
-gEventObjectMovementData_084E5F9E:
 .global gRunningDirectionAnimNumsByDirection
 gRunningDirectionAnimNumsByDirection: @ 0x084E5F9E
 	@ Indexed by direction id 0-8.
 	.byte 0x14, 0x14, 0x15, 0x16, 0x17, 0x14, 0x14, 0x15, 0x15
 	@ pret/pokeemerald-jp direct xref for 0x084E5FA7: event_object_movement.s: GroundEffect_DeepSandTracks
-	.globl gEventObjectMovementData_084E5FA7
-gEventObjectMovementData_084E5FA7:
+.globl gDeepSandTracksSpriteAnimByDirection
 gDeepSandTracksSpriteAnimByDirection: @ 0x084E5FA7
 	@ Indexed by direction id 0-8.
 	.byte 0x08, 0x08, 0x07, 0x09, 0x0A, 0x08, 0x08, 0x07, 0x07
@@ -621,8 +590,6 @@ gDirectionBlockedMetatileFuncs: @ 0x084E5FC0
 	.4byte MetatileBehavior_IsEastBlocked
 	.4byte MetatileBehavior_IsWestBlocked
 	@ pret/pokeemerald-jp direct xref for 0x084E5FD0: event_object_movement.s: MoveCoords, MoveCoordsInDirection, Step1, Step2, Step3 (+3 more)
-	.globl gEventObjectMovementData_084E5FD0
-gEventObjectMovementData_084E5FD0:
 	.globl gMoveCoordOffsetsByDirection
 gMoveCoordOffsetsByDirection: @ 0x084E5FD0
 	@ Indexed by direction id 0-8 as signed x, y pairs.
