@@ -420,7 +420,7 @@ _08012390: .4byte 0x03005AF0
 _08012394: .4byte 0x00000CA9
 _08012398: .4byte sUnionRoomMainState
 _0801239C: .4byte sLinkGroupToActivityAndCapacity
-_080123A0: .4byte 0x020228E1
+_080123A0: .4byte sUnionRoomMainStatePadding
 .LTask_TryBecomeLinkLeader_Case3:
 	movs r0, #0x70
 	bl AllocZeroed
@@ -480,7 +480,7 @@ _080123A0: .4byte 0x020228E1
 	b _0801243C
 	.align 2, 0
 _08012424: .4byte sWindowTemplate_BButtonCancel
-_08012428: .4byte 0x020228E1
+_08012428: .4byte sUnionRoomMainStatePadding
 _0801242C:
 	ldr r0, _08012430
 	b _08012436
@@ -578,7 +578,7 @@ _080124C8: .4byte sListMenuTemplate_PossibleGroupMembers
 _08012504: .4byte gStringVar1
 _08012508: .4byte sLinkGroupActivityNameTexts
 _0801250C: .4byte sUnionRoomMainState
-_08012510: .4byte 0x020228E1
+_08012510: .4byte sUnionRoomMainStatePadding
 _08012514: .4byte gStringVar4
 _08012518: .4byte gText_UnionRoomWaitForPlayersStartMessage
 _0801251C:
@@ -604,7 +604,7 @@ _08012538:
 	b .LTask_TryBecomeLinkLeader_Case1_2_8_25_27_28
 	.align 2, 0
 _0801254C: .4byte gStringVar4
-_08012550: .4byte 0x020228E1
+_08012550: .4byte sUnionRoomMainStatePadding
 .LTask_TryBecomeLinkLeader_Case5:
 	adds r0, r5, #0
 	adds r0, #0xd
@@ -648,7 +648,7 @@ _08012594:
 	movs r0, #0x1e
 	b _080125AA
 	.align 2, 0
-_080125A4: .4byte 0x020228E1
+_080125A4: .4byte sUnionRoomMainStatePadding
 _080125A8:
 	movs r0, #0x13
 _080125AA:
@@ -692,7 +692,7 @@ _080125EA:
 _080125F4:
 	b _0801275A
 	.align 2, 0
-_080125F8: .4byte 0x020228E1
+_080125F8: .4byte sUnionRoomMainStatePadding
 _080125FC: .4byte 0x03002360
 .LTask_TryBecomeLinkLeader_Case9:
 	bl RfuTryDisconnectLeavingChildren
@@ -763,7 +763,7 @@ _08012682:
 	strb r0, [r5, #0xc]
 	b .LTask_TryBecomeLinkLeader_Case1_2_8_25_27_28
 	.align 2, 0
-_08012688: .4byte 0x020228E1
+_08012688: .4byte sUnionRoomMainStatePadding
 _0801268C: .4byte sPlayerUnavailableTexts
 .LTask_TryBecomeLinkLeader_Case7:
 	adds r0, r5, #0
@@ -918,7 +918,7 @@ _080127C0:
 	strb r3, [r5, #0xc]
 	b _080127E4
 	.align 2, 0
-_080127C4: .4byte 0x020228E1
+_080127C4: .4byte sUnionRoomMainStatePadding
 _080127C8:
 	ldr r0, _080127F8
 	ldrb r1, [r5, #0x13]
@@ -944,7 +944,7 @@ _080127E4:
 _080127F8: .4byte gStringVar1
 _080127FC: .4byte gStringVar4
 _08012800: .4byte sText_AnOKWasSentToPlayer
-_08012804: .4byte 0x020228E1
+_08012804: .4byte sUnionRoomMainStatePadding
 _08012808:
 	ldrb r1, [r5, #0x13]
 	lsls r1, r1, #5
@@ -1064,7 +1064,7 @@ _080128D8:
 	strb r0, [r5, #0xc]
 	b .LTask_TryBecomeLinkLeader_Case1_2_8_25_27_28
 	.align 2, 0
-_080128EC: .4byte 0x020228E1
+_080128EC: .4byte sUnionRoomMainStatePadding
 _080128F0:
 	movs r0, #0x13
 	strb r0, [r5, #0xc]
@@ -1115,7 +1115,7 @@ _0801293A:
 	strb r0, [r5, #0xc]
 	b .LTask_TryBecomeLinkLeader_Case1_2_8_25_27_28
 	.align 2, 0
-_0801294C: .4byte 0x020228E1
+_0801294C: .4byte sUnionRoomMainStatePadding
 _08012950:
 	movs r3, #0xf
 	ldrb r1, [r5, #0x13]
@@ -4375,7 +4375,7 @@ _0801456C: .4byte .LTask_SendMysteryGift_JumpTable
 	b _080149FA
 	.align 2, 0
 _080145EC: .4byte sUnionRoomMainState
-_080145F0: .4byte 0x020228E1
+_080145F0: .4byte sUnionRoomMainStatePadding
 .LTask_SendMysteryGift_Case1:
 	movs r0, #0x70
 	bl AllocZeroed
@@ -6431,7 +6431,7 @@ _080157EC:
 	bl _0801638C
 	.align 2, 0
 _08015814: .4byte sUnionRoomMainState
-_08015818: .4byte 0x020228E1
+_08015818: .4byte sUnionRoomMainStatePadding
 _0801581C: .4byte sText_NeedTwoMonsOfLevel30OrLower1
 _08015820:
 	ldr r0, _08015838
