@@ -36,7 +36,7 @@ _08133A22:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08133A28: .4byte 0x0203A804
+_08133A28: .4byte gAIScriptPtr
 	thumb_func_end ScrSpecial_TraderMenuGiveDecoration
 
 	thumb_func_start TraderSetup
