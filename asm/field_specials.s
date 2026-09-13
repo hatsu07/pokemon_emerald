@@ -833,8 +833,8 @@ SpawnLinkPartnerEventObject:
 	beq _081383AC
 	b _081383C0
 	.align 2, 0
-_0813835C: .4byte gFieldSpecialsData_085925A8
-_08138360: .4byte gFieldSpecialsData_085925AC
+_0813835C: .4byte sLinkPartnerMovementTypes
+_08138360: .4byte sLinkPartnerCoordOffsets
 _08138364:
 	cmp r1, #3
 	beq _0813836E

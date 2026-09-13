@@ -1,13 +1,13 @@
 	@ pret/pokeemerald-jp direct xref for 0x085925A8: field_specials.s: SpawnLinkPartnerEventObject
-	.globl gFieldSpecialsData_085925A8
-gFieldSpecialsData_085925A8: @ 0x085925A8
+	.globl sLinkPartnerMovementTypes
+sLinkPartnerMovementTypes: @ 0x085925A8
 	@ analyzed canonical ROM range 0x085925A8-0x085925AB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x07, 0x09, 0x08, 0x0A
 	@ pret/pokeemerald-jp direct xref for 0x085925AC: field_specials.s: SpawnLinkPartnerEventObject
-	.globl gFieldSpecialsData_085925AC
-gFieldSpecialsData_085925AC: @ 0x085925AC
+	.globl sLinkPartnerCoordOffsets
+sLinkPartnerCoordOffsets: @ 0x085925AC
 	@ analyzed canonical ROM range 0x085925AC-0x085925B3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
