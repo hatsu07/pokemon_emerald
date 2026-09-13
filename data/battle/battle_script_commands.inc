@@ -426,6 +426,7 @@ sOamData_MonIconOnLvlUpBanner: @ 0x082ECD3C
 	@ pret/pokeemerald-jp direct xref for 0x082ECD44: battle_script_commands.s: PutMonIconOnLvlUpBox
 	.globl gBattleScriptCommandsData_082ECD44
 gBattleScriptCommandsData_082ECD44: @ 0x082ECD44
+.globl sSpriteTemplate_MonIconOnLvlUpBanner
 sSpriteTemplate_MonIconOnLvlUpBanner:
 	.2byte 0xD75A, 0xD75A @ TAG_LVLUP_BANNER_MON_ICON
 	.4byte sOamData_MonIconOnLvlUpBanner @ sOamData_MonIconOnLvlUpBanner

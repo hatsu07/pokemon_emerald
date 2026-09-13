@@ -18458,7 +18458,7 @@ _0804F040: .4byte 0xFFFF0000
 _0804F044: .4byte 0x0000FFFF
 _0804F048: .4byte 0xD75A0000
 _0804F04C: .4byte 0x0000D75A
-_0804F050: .4byte gBattleScriptCommandsData_082ECD44
+_0804F050: .4byte sSpriteTemplate_MonIconOnLvlUpBanner
 _0804F054: .4byte gSprites
 _0804F058: .4byte gBattle_BG2_X
 	thumb_func_end PutMonIconOnLvlUpBox
