@@ -339,7 +339,7 @@ SetAffineData: @ 0x0817F4C4
 	bx r0
 	.align 2, 0
 _0817F514: .4byte 0xFFFF0000
-_0817F518: .4byte 0x02021B3C
+_0817F518: .4byte gOamMatrices
 	thumb_func_end SetAffineData
 
 	thumb_func_start HandleStartAffineAnim

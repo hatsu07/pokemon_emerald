@@ -2163,7 +2163,7 @@ _080A6AB8:
 	.align 2, 0
 _080A6AF4: .4byte 0xFFFF0000
 _080A6AF8: .4byte 0x020205AC
-_080A6AFC: .4byte 0x02021B3C
+_080A6AFC: .4byte gOamMatrices
 	thumb_func_end SetSpriteRotScale
 
 	thumb_func_start ShouldRotScaleSpeciesBeFlipped
@@ -2384,7 +2384,7 @@ _080A6C94:
 	bx r0
 	.align 2, 0
 _080A6CA0: .4byte 0x020205AC
-_080A6CA4: .4byte 0x02021B3C
+_080A6CA4: .4byte gOamMatrices
 	thumb_func_end SetBattlerSpriteYOffsetFromRotation
 
 	thumb_func_start TrySetSpriteRotScale
@@ -2480,7 +2480,7 @@ _080A6D4E:
 	bx r0
 	.align 2, 0
 _080A6D5C: .4byte 0xFFFF0000
-_080A6D60: .4byte 0x02021B3C
+_080A6D60: .4byte gOamMatrices
 	thumb_func_end TrySetSpriteRotScale
 
 	thumb_func_start ResetSpriteRotScale_PreserveAffine
@@ -3830,7 +3830,7 @@ _080A7770:
 	bx r0
 	.align 2, 0
 _080A7780: .4byte 0x020205AC
-_080A7784: .4byte 0x02021B3C
+_080A7784: .4byte gOamMatrices
 	thumb_func_end SetBattlerSpriteYOffsetFromYScale
 
 	thumb_func_start SetBattlerSpriteYOffsetFromOtherYScale
@@ -3876,7 +3876,7 @@ _080A77C8:
 	bx r0
 	.align 2, 0
 _080A77D8: .4byte 0x020205AC
-_080A77DC: .4byte 0x02021B3C
+_080A77DC: .4byte gOamMatrices
 	thumb_func_end SetBattlerSpriteYOffsetFromOtherYScale
 
 	thumb_func_start GetBattlerYDeltaFromSpriteId

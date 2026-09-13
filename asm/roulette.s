@@ -6055,7 +6055,7 @@ _081433BA:
 _081433D0: .4byte sRoulette
 _081433D4: .4byte 0x00000167
 _081433D8: .4byte 0xFFFFFE98
-_081433DC: .4byte 0x02021B3C
+_081433DC: .4byte gOamMatrices
 	thumb_func_end SpriteCB_WheelIcon
 
 	thumb_func_start Roulette_CreateInterfaceSprites
@@ -6909,7 +6909,7 @@ SpriteCB_WheelCenter: @ 0x08143A68
 	strh r1, [r0, #4]
 	bx lr
 	.align 2, 0
-_08143A8C: .4byte 0x02021B3C
+_08143A8C: .4byte gOamMatrices
 _08143A90: .4byte sRoulette
 	thumb_func_end SpriteCB_WheelCenter
 

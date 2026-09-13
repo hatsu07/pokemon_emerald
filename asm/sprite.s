@@ -526,7 +526,7 @@ _08006A3C:
 	bx r0
 	.align 2, 0
 _08006A78: .4byte 0x03002360
-_08006A7C: .4byte 0x02021B3C
+_08006A7C: .4byte gOamMatrices
 	thumb_func_end CopyMatricesToOamBuffer
 
 	thumb_func_start AddSpritesToOamBuffer
@@ -1171,7 +1171,7 @@ _08006F1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08006F38: .4byte 0x02021B3C
+_08006F38: .4byte gOamMatrices
 	thumb_func_end ResetOamMatrices
 
 	thumb_func_start SetOamMatrix
@@ -1190,7 +1190,7 @@ SetOamMatrix: @ 0x08006F3C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08006F58: .4byte 0x02021B3C
+_08006F58: .4byte gOamMatrices
 	thumb_func_end SetOamMatrix
 
 	thumb_func_start ResetSprite
@@ -2802,7 +2802,7 @@ CopyOamMatrix: @ 0x08007AF0
 	strh r1, [r0, #6]
 	bx lr
 	.align 2, 0
-_08007B0C: .4byte 0x02021B3C
+_08007B0C: .4byte gOamMatrices
 	thumb_func_end CopyOamMatrix
 
 	thumb_func_start GetSpriteMatrixNum
@@ -2940,7 +2940,7 @@ _08007BF2:
 	bx r0
 	.align 2, 0
 _08007C00: .4byte sOamDimensions32
-_08007C04: .4byte 0x02021B3C
+_08007C04: .4byte gOamMatrices
 	thumb_func_end obj_update_pos2
 
 	thumb_func_start SetSpriteOamFlipBits

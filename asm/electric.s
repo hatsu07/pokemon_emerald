@@ -361,7 +361,7 @@ _0810AC72:
 	.align 2, 0
 _0810ACAC: .4byte gSineTable
 _0810ACB0: .4byte gBattleAnimArgs
-_0810ACB4: .4byte 0x02021B3C
+_0810ACB4: .4byte gOamMatrices
 _0810ACB8: .4byte DestroyAnimSpriteAfterTimer
 	thumb_func_end AnimSparkElectricity
 

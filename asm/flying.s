@@ -857,7 +857,7 @@ _0810ECFA:
 	bx r0
 	.align 2, 0
 _0810ED64: .4byte gSineTable
-_0810ED68: .4byte 0x02021B3C
+_0810ED68: .4byte gOamMatrices
 _0810ED6C: .4byte AnimFallingFeather_Step
 	thumb_func_end AnimFallingFeather
 
@@ -1536,7 +1536,7 @@ _0810F1CC:
 	b _0810F26C
 	.align 2, 0
 _0810F254: .4byte gSineTable
-_0810F258: .4byte 0x02021B3C
+_0810F258: .4byte gOamMatrices
 _0810F25C:
 	ldrh r0, [r4, #4]
 	ldr r1, _0810F294
@@ -2191,7 +2191,7 @@ _0810F73C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810F744: .4byte 0x02021B3C
+_0810F744: .4byte gOamMatrices
 	thumb_func_end AnimDiveWaterSplash
 
 	thumb_func_start AnimSprayWaterDroplet
