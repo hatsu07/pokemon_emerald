@@ -122,8 +122,8 @@ sMenuActions_Gender: @ 0x082D29A8
 	.4byte gText_ScriptMenuFemale
 	.4byte NULL
 	@ pret/pokeemerald-jp direct xref for 0x082D29B8: main_menu.s: NewGameBirchSpeech_SetDefaultPlayerName
-	.globl gMainMenuData_082D29B8
-gMainMenuData_082D29B8: @ 0x082D29B8
+	.globl sMalePresetNames
+sMalePresetNames: @ 0x082D29B8
 	@ confirmed contiguous ROM pointer table: 40 entries from this address
 	@ analyzed canonical ROM range 0x082D29B8-0x082D2A07
 	@ pointer/nullable table
@@ -148,8 +148,8 @@ gMainMenuData_082D29B8: @ 0x082D29B8
 	.4byte gText_DefaultNameStanley @ +0x48
 	.4byte gText_DefaultNameQuincy @ +0x4C
 	@ pret/pokeemerald-jp direct xref for 0x082D2A08: main_menu.s: NewGameBirchSpeech_SetDefaultPlayerName
-	.globl gMainMenuData_082D2A08
-gMainMenuData_082D2A08: @ 0x082D2A08
+	.globl sFemalePresetNames
+sFemalePresetNames: @ 0x082D2A08
 	@ analyzed canonical ROM range 0x082D2A08-0x082D2A57
 	@ pointer/nullable table
 	.4byte gText_DefaultNameKimmy @ +0x0

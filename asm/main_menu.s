@@ -4901,7 +4901,7 @@ NewGameBirchSpeech_SetDefaultPlayerName:
 	b _08031B52
 	.align 2, 0
 _08031B48: .4byte gSaveBlock2Ptr
-_08031B4C: .4byte gMainMenuData_082D29B8
+_08031B4C: .4byte sMalePresetNames
 _08031B50:
 	ldr r1, _08031B7C
 _08031B52:
@@ -4928,7 +4928,7 @@ _08031B5C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08031B7C: .4byte gMainMenuData_082D2A08
+_08031B7C: .4byte sFemalePresetNames
 _08031B80: .4byte gSaveBlock2Ptr
 	thumb_func_end NewGameBirchSpeech_SetDefaultPlayerName
 
