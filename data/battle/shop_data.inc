@@ -12,8 +12,8 @@ sShopMenuWindowTemplates: @ 0x085629BC
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0200, 0x0901, 0x0F04, 0x0008
 	@ pret/pokeemerald-jp direct xref for 0x085629CC: shop.s: BuyMenuBuildListMenuTemplate
-	.globl gShopData_085629CC
-gShopData_085629CC: @ 0x085629CC
+	.globl sShopBuyMenuListTemplate
+sShopBuyMenuListTemplate: @ 0x085629CC
 	@ analyzed canonical ROM range 0x085629CC-0x085629E3
 	@ semantic recovery: rodata; byte-verified against linked ROM
 	@ ANALYSIS: ZERO_PADDING size=0x4
@@ -24,15 +24,15 @@ gShopData_085629CC: @ 0x085629CC
 	.4byte CreateShopMenu
 	.byte 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x08, 0x00, 0x22, 0x30, 0x00, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x085629E4: shop.s: BuyMenuInitBgs
-	.globl gShopData_085629E4
-gShopData_085629E4: @ 0x085629E4
+	.globl sShopBuyMenuBgTemplates
+sShopBuyMenuBgTemplates: @ 0x085629E4
 	@ analyzed canonical ROM range 0x085629E4-0x085629F3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x01F8, 0x0000, 0x11E1, 0x0000, 0x21D2, 0x0000, 0x31C3, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085629F4: shop.s: BuyMenuInitWindows
-	.globl gShopData_085629F4
-gShopData_085629F4: @ 0x085629F4
+	.globl sShopBuyMenuWindowTemplates
+sShopBuyMenuWindowTemplates: @ 0x085629F4
 	@ analyzed canonical ROM range 0x085629F4-0x08562A2B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x38 entries=28
@@ -41,15 +41,15 @@ gShopData_085629F4: @ 0x085629F4
 	.2byte 0x1200, 0x0B0B, 0x0F02, 0x0186, 0x0400, 0x160F, 0x0F04, 0x019C
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08562A2C: shop.s: BuyMenuConfirmPurchase
-	.globl gShopData_08562A2C
-gShopData_08562A2C: @ 0x08562A2C
+	.globl sShopBuyMenuYesNoWindowTemplates
+sShopBuyMenuYesNoWindowTemplates: @ 0x08562A2C
 	@ analyzed canonical ROM range 0x08562A2C-0x08562A33
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x1500, 0x0509, 0x0F04, 0x01F4
 	@ pret/pokeemerald-jp direct xref for 0x08562A34: shop.s: BuyMenuPrint
-	.globl gShopData_08562A34
-gShopData_08562A34: @ 0x08562A34
+	.globl sShopBuyMenuTextColors
+sShopBuyMenuTextColors: @ 0x08562A34
 	@ analyzed canonical ROM range 0x08562A34-0x08562A3D
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5

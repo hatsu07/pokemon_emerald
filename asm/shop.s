@@ -642,7 +642,7 @@ _080DF51C: .4byte sMartInfo
 _080DF520: .4byte sItemNames
 _080DF524: .4byte gText_Exit
 _080DF528: .4byte sSaveAndFrontendWork24
-_080DF52C: .4byte gShopData_085629CC
+_080DF52C: .4byte sShopBuyMenuListTemplate
 _080DF530:
 	strh r1, [r3, #0xe]
 _080DF532:
@@ -1164,7 +1164,7 @@ BuyMenuInitBgs:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF960: .4byte gShopData_085629E4
+_080DF960: .4byte sShopBuyMenuBgTemplates
 _080DF964: .4byte sShopData
 	thumb_func_end BuyMenuInitBgs
 
@@ -1222,7 +1222,7 @@ BuyMenuInitWindows:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF9E4: .4byte gShopData_085629F4
+_080DF9E4: .4byte sShopBuyMenuWindowTemplates
 	thumb_func_end BuyMenuInitWindows
 
 	thumb_func_start BuyMenuPrint
@@ -1258,7 +1258,7 @@ BuyMenuPrint:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DFA28: .4byte gShopData_08562A34
+_080DFA28: .4byte sShopBuyMenuTextColors
 	thumb_func_end BuyMenuPrint
 
 	thumb_func_start BuyMenuDisplayMessage
@@ -2494,7 +2494,7 @@ BuyMenuConfirmPurchase:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E0420: .4byte gShopData_08562A2C
+_080E0420: .4byte sShopBuyMenuYesNoWindowTemplates
 _080E0424: .4byte sShopPurchaseYesNoFuncs
 	thumb_func_end BuyMenuConfirmPurchase
 
