@@ -94,15 +94,15 @@ sCreditsAnims_Rival: @ 0x085C79BC
 	.4byte sCreditsAnims_Player + 0x24
 	.4byte sCreditsAnims_Player + 0x38
 	@ pret/pokeemerald-jp direct xref for 0x085C79C8: credits.s: Task_LoadShowMons
-	.globl gCreditsData_085C79C8
-gCreditsData_085C79C8: @ 0x085C79C8
+	.globl sCreditsSpriteSheet_MonBg
+sCreditsSpriteSheet_MonBg: @ 0x085C79C8
 	@ analyzed canonical ROM range 0x085C79C8-0x085C79D7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0xC000, 0x0201, 0x1800, 0x03E9, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085C79D8: credits.s: Task_LoadShowMons
-	.globl gCreditsData_085C79D8
-gCreditsData_085C79D8: @ 0x085C79D8
+	.globl sCreditsSpritePalette_MonBg
+sCreditsSpritePalette_MonBg: @ 0x085C79D8
 	@ analyzed canonical ROM range 0x085C79D8-0x085C7A13
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x3C entries=30
@@ -111,7 +111,7 @@ gCreditsData_085C79D8: @ 0x085C79D8
 	.2byte 0x0040, 0x0008, 0xFFFF, 0x0000, 0x0080, 0x0008, 0xFFFF, 0x0000
 	.2byte 0x79F0, 0x085C, 0x79F8, 0x085C, 0x7A00, 0x085C
 	@ pret/pokeemerald-jp direct xref for 0x085C7A14: credits.s: CreateCreditsMonSprite
-	.globl gCreditsData_085C7A14
-gCreditsData_085C7A14: @ 0x085C7A14
+	.globl sCreditsSpriteTemplate_MonBg
+sCreditsSpriteTemplate_MonBg: @ 0x085C7A14
 	@ analyzed canonical ROM range 0x085C7A14-0x085C7A2B
 	rodata_sprite_template 0x03E9, 0x03E9, 0x085C79E8, 0x085C7A08, 0, gDummySpriteAffineAnimTable, SpriteCB_CreditsMonBg

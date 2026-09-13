@@ -617,13 +617,13 @@ _081758CC: .4byte gBirchBagGrass_Pal + 0x2
 _081758D0: .4byte gDecompressionBuffer
 _081758D4: .4byte 0x000007FF
 _081758D8: .4byte sCreditsBgTilemapBufferB
-_081758DC: .4byte gCreditsData_085C79C8
+_081758DC: .4byte sCreditsSpriteSheet_MonBg
 _081758E0: .4byte 0xFFFFF000
 _081758E4: .4byte sCreditsBgTilemapBufferA
 _081758E8: .4byte 0x000053FF
 _081758EC: .4byte 0x0000529F
 _081758F0: .4byte 0x00007E94
-_081758F4: .4byte gCreditsData_085C79D8
+_081758F4: .4byte sCreditsSpritePalette_MonBg
 _081758F8:
 	ldr r0, _08175990
 	movs r1, #0
@@ -3674,7 +3674,7 @@ CreateCreditsMonSprite:
 	.align 2, 0
 _08177138: .4byte gSprites
 _0817713C: .4byte SpriteCB_CreditsMon
-_08177140: .4byte gCreditsData_085C7A14
+_08177140: .4byte sCreditsSpriteTemplate_MonBg
 	thumb_func_end CreateCreditsMonSprite
 
 	thumb_func_start SpriteCB_CreditsMonBg
