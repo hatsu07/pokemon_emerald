@@ -1101,7 +1101,7 @@ _08117718:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08117744: .4byte 0x02039DDC
+_08117744: .4byte sStatsChangeAnimationData
 _08117748: .4byte gBattleAnimArgs
 _0811774C: .4byte 0x03005B60
 _08117750: .4byte StatsChangeAnimation_Step1
@@ -1121,7 +1121,7 @@ StatsChangeAnimation_Step1: @ 0x08117754
 	ldr r0, _08117770
 	b _08117776
 	.align 2, 0
-_0811776C: .4byte 0x02039DDC
+_0811776C: .4byte sStatsChangeAnimationData
 _08117770: .4byte gBattleAnimAttacker
 _08117774:
 	ldr r0, _081178A0
@@ -1264,7 +1264,7 @@ _08117886:
 	b _08117914
 	.align 2, 0
 _081178A0: .4byte gBattleAnimTarget
-_081178A4: .4byte 0x02039DDC
+_081178A4: .4byte sStatsChangeAnimationData
 _081178A8: .4byte gBattle_WIN0H
 _081178AC: .4byte gBattle_WIN0V
 _081178B0: .4byte 0x00003F3F
@@ -1292,7 +1292,7 @@ _081178C8:
 	ldr r1, _081178F4
 	b _0811790A
 	.align 2, 0
-_081178EC: .4byte 0x02039DDC
+_081178EC: .4byte sStatsChangeAnimationData
 _081178F0: .4byte gBattlerPartyIndexes
 _081178F4: .4byte gEnemyParty
 _081178F8:
@@ -1377,7 +1377,7 @@ _0811797E:
 	b _081179B2
 	.align 2, 0
 _0811799C: .4byte gBattlerSpriteIds
-_081179A0: .4byte 0x02039DDC
+_081179A0: .4byte sStatsChangeAnimationData
 _081179A4: .4byte gStatAnim_Increase_Tilemap
 _081179A8:
 	ldr r1, _081179D8
@@ -1405,7 +1405,7 @@ _081179B2:
 	.align 2, 0
 _081179D8: .4byte gStatAnim_Decrease_Tilemap
 _081179DC: .4byte gStatAnim_Gfx
-_081179E0: .4byte 0x02039DDC
+_081179E0: .4byte sStatsChangeAnimationData
 _081179E4: .4byte .LStatsChangeAnimation_Step2_JumpTable
 .LStatsChangeAnimation_Step2_JumpTable: @ jump table
 	.4byte .LStatsChangeAnimation_Step2_Case0 @ case 0
@@ -1489,7 +1489,7 @@ _08117A56:
 _08117A80: .4byte gStatAnim_Multiple_Pal
 _08117A84: .4byte gBattle_BG1_X
 _08117A88: .4byte gBattle_BG1_Y
-_08117A8C: .4byte 0x02039DDC
+_08117A8C: .4byte sStatsChangeAnimationData
 _08117A90: .4byte 0x03005B60
 _08117A94: .4byte 0x0000FFFD
 _08117A98:
@@ -1781,7 +1781,7 @@ _08117CD0: .4byte gBattle_WIN0H
 _08117CD4: .4byte gBattle_WIN0V
 _08117CD8: .4byte 0x00003F3F
 _08117CDC: .4byte 0x020205AC
-_08117CE0: .4byte 0x02039DDC
+_08117CE0: .4byte sStatsChangeAnimationData
 	thumb_func_end StatsChangeAnimation_Step3
 
 	thumb_func_start AnimTask_Flash

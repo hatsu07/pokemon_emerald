@@ -31,7 +31,7 @@ _08118890:
 	mov pc, r0
 	.align 2, 0
 _081188AC: .4byte gBattleAnimBgCntSet
-_081188B0: .4byte 0x02039DE0
+_081188B0: .4byte sAnimBgCnt
 _081188B4: .4byte .LSetAnimBgAttribute_JumpTable
 .LSetAnimBgAttribute_JumpTable: @ jump table
 	.4byte .LSetAnimBgAttribute_Case0 @ case 0
@@ -51,7 +51,7 @@ _081188B4: .4byte .LSetAnimBgAttribute_JumpTable
 	strb r0, [r2, #1]
 	b _08118974
 	.align 2, 0
-_081188E4: .4byte 0x02039DE0
+_081188E4: .4byte sAnimBgCnt
 .LSetAnimBgAttribute_Case1:
 	ldr r3, _081188FC
 	movs r0, #1
@@ -63,7 +63,7 @@ _081188E4: .4byte 0x02039DE0
 	rsbs r0, r0, #0
 	b _0811896E
 	.align 2, 0
-_081188FC: .4byte 0x02039DE0
+_081188FC: .4byte sAnimBgCnt
 .LSetAnimBgAttribute_Case2:
 	ldr r3, _08118914
 	movs r0, #1
@@ -75,7 +75,7 @@ _081188FC: .4byte 0x02039DE0
 	rsbs r0, r0, #0
 	b _0811893E
 	.align 2, 0
-_08118914: .4byte 0x02039DE0
+_08118914: .4byte sAnimBgCnt
 .LSetAnimBgAttribute_Case3:
 	ldr r3, _0811892C
 	movs r0, #3
@@ -87,7 +87,7 @@ _08118914: .4byte 0x02039DE0
 	rsbs r0, r0, #0
 	b _0811893E
 	.align 2, 0
-_0811892C: .4byte 0x02039DE0
+_0811892C: .4byte sAnimBgCnt
 .LSetAnimBgAttribute_Case4:
 	ldr r3, _08118948
 	movs r0, #3
@@ -102,7 +102,7 @@ _0811893E:
 	strb r0, [r3]
 	b _08118974
 	.align 2, 0
-_08118948: .4byte 0x02039DE0
+_08118948: .4byte sAnimBgCnt
 .LSetAnimBgAttribute_Case5:
 	ldr r2, _0811895C
 	lsls r3, r4, #7
@@ -113,7 +113,7 @@ _08118948: .4byte 0x02039DE0
 	strb r0, [r2]
 	b _08118974
 	.align 2, 0
-_0811895C: .4byte 0x02039DE0
+_0811895C: .4byte sAnimBgCnt
 .LSetAnimBgAttribute_Case6:
 	ldr r3, _08118988
 	movs r0, #0x1f
@@ -138,7 +138,7 @@ _08118982:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08118988: .4byte 0x02039DE0
+_08118988: .4byte sAnimBgCnt
 _0811898C: .4byte gBattleAnimBgCntSet
 	thumb_func_end SetAnimBgAttribute
 

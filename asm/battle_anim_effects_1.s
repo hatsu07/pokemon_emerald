@@ -2135,7 +2135,7 @@ _08100118: .4byte gBattleAnimAttacker
 _0810011C: .4byte gBattleAnimTarget
 _08100120: .4byte gBattleAnimArgs
 _08100124: .4byte AnimRootFlickerOut
-_08100128: .4byte 0x02039DC4
+_08100128: .4byte sFrenzyPlantRootCoords
 	thumb_func_end AnimFrenzyPlantRoot
 
 	thumb_func_start AnimRootFlickerOut

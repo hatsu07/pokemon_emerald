@@ -875,5 +875,5 @@ _08113EC4:
 _08113EDC: .4byte gBattleAnimArgs
 _08113EE0: .4byte gBattleAnimAttacker
 _08113EE4: .4byte AnimOverheatFlame_Step + 1
-_08113EE8: .4byte 0x02039DCC
+_08113EE8: .4byte sOverheatFlameData
 	thumb_func_end AnimOverheatFlame
