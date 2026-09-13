@@ -990,15 +990,3 @@ sStevenMons: @ 0x085BC614
 	@ authoritative after assembly.
 
 	@ Compatibility aliases for previous auto-generated labels.
-	.globl gBattleTowerData_085BBE84
-	.set gBattleTowerData_085BBE84, sRubyFacilityClassToEmerald
-	.globl gBattleTowerData_085BC444
-	.set gBattleTowerData_085BC444, sPartnerTrainerTextTables
-	.globl gBattleTowerData_085BC5D4
-	.set gBattleTowerData_085BC5D4, sPartnerApprenticeTextTables
-	.globl gBattleTowerData_085BC614
-	.set gBattleTowerData_085BC614, sStevenMons
-	.globl gBattleTowerData_085BC619
-	.set gBattleTowerData_085BC619, sStevenMons + 5
-	.globl gBattleTowerData_085BC620
-	.set gBattleTowerData_085BC620, sStevenMons + 12
