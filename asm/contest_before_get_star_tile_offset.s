@@ -7081,7 +7081,7 @@ CreateJudgeSprite:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080DA870: .4byte gContestData_08560B64
+_080DA870: .4byte sSpriteSheet_Judge
 _080DA874: .4byte gContest2Pal
 _080DA878: .4byte sSpriteTemplate_Judge
 _080DA87C: .4byte gSprites
@@ -7122,8 +7122,8 @@ CreateJudgeSpeechBubbleSprite:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080DA8C8: .4byte gContestData_08560B6C
-_080DA8CC: .4byte gContestData_08560B74
+_080DA8C8: .4byte sSpriteSheet_JudgeSymbols
+_080DA8CC: .4byte sSpritePalette_JudgeSymbols
 _080DA8D0: .4byte sSpriteTemplate_JudgeSpeechBubble
 _080DA8D4: .4byte gSprites
 	thumb_func_end CreateJudgeSpeechBubbleSprite

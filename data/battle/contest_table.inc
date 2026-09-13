@@ -136,33 +136,33 @@ sSpriteTemplate_ApplauseMeter: @ 0x08560B2C
 sSpriteTemplate_Judge: @ 0x08560B4C
 	rodata_sprite_template 0x4E21, 0x4E21, 0x08560B44, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x08560B64: contest.s: CreateJudgeSprite
-	.globl gContestData_08560B64
-gContestData_08560B64: @ 0x08560B64
+	.globl sSpriteSheet_Judge
+sSpriteSheet_Judge: @ 0x08560B64
 	@ analyzed canonical ROM range 0x08560B64-0x08560B6B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x08560B64 size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gContestJudgeGfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08560B68 parent=gContestData_08560B64 sheetSize=0x800 tag=0x4E21
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08560B68 parent=sSpriteSheet_Judge sheetSize=0x800 tag=0x4E21
 	@ ANALYSIS: SOURCE_RANGE addr=0x08560B68 size=0x4
 	.2byte 0x800, 0x4E21 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x08560B6C: contest.s: CreateJudgeSpeechBubbleSprite
-	.globl gContestData_08560B6C
-gContestData_08560B6C: @ 0x08560B6C
+	.globl sSpriteSheet_JudgeSymbols
+sSpriteSheet_JudgeSymbols: @ 0x08560B6C
 	@ analyzed canonical ROM range 0x08560B6C-0x08560B73
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x08560B6C size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gContestJudgeSymbolsGfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08560B70 parent=gContestData_08560B6C sheetSize=0x380 tag=0xABE0
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08560B70 parent=sSpriteSheet_JudgeSymbols sheetSize=0x380 tag=0xABE0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08560B70 size=0x4
 	.2byte 0x380, 0xABE0 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x08560B74: contest.s: CreateJudgeSpeechBubbleSprite
-	.globl gContestData_08560B74
-gContestData_08560B74: @ 0x08560B74
+	.globl sSpritePalette_JudgeSymbols
+sSpritePalette_JudgeSymbols: @ 0x08560B74
 	@ analyzed canonical ROM range 0x08560B74-0x08560B7B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x08560B74 size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gContestJudgeSymbolsPal
-	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x08560B78 parent=gContestData_08560B74 tag=0xABE0 padding=0
+	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x08560B78 parent=sSpritePalette_JudgeSymbols tag=0xABE0 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x08560B78 size=0x4
 	.2byte 0xABE0, 0 @ tag, padding
 	@ pret/pokeemerald-jp direct xref for 0x08560B7C: contest.s: CreateJudgeSpeechBubbleSprite
