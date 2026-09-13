@@ -6097,7 +6097,7 @@ _080397E4:
 	.align 2, 0
 _080397EC: .4byte gHitMarker
 _080397F0: .4byte gBattleTypeFlags
-_080397F4: .4byte 0x02000002
+_080397F4: .4byte sHeapHeaderFlags
 	thumb_func_end SpriteCB_OpponentMonFromBall
 
 	thumb_func_start SpriteCB_BattleSpriteStartSlideLeft
@@ -6963,7 +6963,7 @@ _08039E28:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08039E70: .4byte 0x02000002
+_08039E70: .4byte sHeapHeaderFlags
 _08039E74: .4byte gHitMarker
 _08039E78: .4byte gBattleScripting
 _08039E7C: .4byte 0x03005AF0
@@ -11515,7 +11515,7 @@ _0803C364:
 	adds r0, r0, r1
 	b _0803C864
 	.align 2, 0
-_0803C390: .4byte 0x0200000A
+_0803C390: .4byte sHeapInitialBlockHeader
 _0803C394: .4byte gBattleBufferB
 _0803C398: .4byte gActiveBattler
 _0803C39C: .4byte BattleScript_PrintCantRunFromTrainer
@@ -13727,7 +13727,7 @@ HandleEndTurn_BattleWon: @ 0x0803D504
 	.align 2, 0
 _0803D540: .4byte gCurrentActionFuncId
 _0803D544: .4byte gBattleTypeFlags
-_0803D548: .4byte 0x02000002
+_0803D548: .4byte sHeapHeaderFlags
 _0803D54C: .4byte gSpecialVar_Result
 _0803D550: .4byte gBattleOutcome
 _0803D554: .4byte gBattleTextBuff1
@@ -13926,7 +13926,7 @@ HandleEndTurn_BattleLost: @ 0x0803D700
 	.align 2, 0
 _0803D748: .4byte gCurrentActionFuncId
 _0803D74C: .4byte gBattleTypeFlags
-_0803D750: .4byte 0x02000002
+_0803D750: .4byte sHeapHeaderFlags
 _0803D754: .4byte 0x003F0100
 _0803D758: .4byte gBattleOutcome
 _0803D75C: .4byte gBattlescriptCurrInstr
@@ -16265,7 +16265,7 @@ _0803EAD8: .4byte gBattlerAttacker
 _0803EADC: .4byte gBattlerByTurnOrder
 _0803EAE0: .4byte gCurrentTurnActionNumber
 _0803EAE4: .4byte gBattleTypeFlags
-_0803EAE8: .4byte 0x02000002
+_0803EAE8: .4byte sHeapHeaderFlags
 _0803EAEC: .4byte gBattlersCount
 _0803EAF0: .4byte gActiveBattler
 _0803EAF4: .4byte gChosenActionByBattler

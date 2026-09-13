@@ -4777,7 +4777,7 @@ _0817EFC6:
 	b _0817F088
 	.align 2, 0
 _0817F034: .4byte gBattleTypeFlags
-_0817F038: .4byte 0x02000003
+_0817F038: .4byte sHeapHeaderPadding
 _0817F03C: .4byte gBattlerAttacker
 _0817F040: .4byte gBattleMons
 _0817F044: .4byte gBattlerTarget

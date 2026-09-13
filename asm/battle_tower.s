@@ -8295,7 +8295,7 @@ _08165FF4:
 	bx r0
 	.align 2, 0
 _08165FFC: .4byte gBattleTypeFlags
-_08166000: .4byte 0x02000002
+_08166000: .4byte sHeapHeaderFlags
 _08166004: .4byte gSpeciesInfo
 _08166008: .4byte gExperienceTables
 _0816600C: .4byte gEnemyParty

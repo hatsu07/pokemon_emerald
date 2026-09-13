@@ -13538,7 +13538,7 @@ _0806DF04:
 	lsrs r0, r0, #0x18
 	b _0806DF42
 	.align 2, 0
-_0806DF1C: .4byte 0x02000002
+_0806DF1C: .4byte sHeapHeaderFlags
 _0806DF20: .4byte 0x003F0100
 _0806DF24: .4byte gTrainerBattleOpponent_A
 _0806DF28:
@@ -14622,7 +14622,7 @@ BattleAnimateFrontSprite: @ 0x0806E778
 	.align 2, 0
 _0806E7B0: .4byte gHitMarker
 _0806E7B4: .4byte gBattleTypeFlags
-_0806E7B8: .4byte 0x02000002
+_0806E7B8: .4byte sHeapHeaderFlags
 _0806E7BC:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -14844,7 +14844,7 @@ BattleAnimateBackSprite: @ 0x0806E940
 	.align 2, 0
 _0806E964: .4byte gHitMarker
 _0806E968: .4byte gBattleTypeFlags
-_0806E96C: .4byte 0x02000002
+_0806E96C: .4byte sHeapHeaderFlags
 _0806E970: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0806E974:
 	adds r0, r2, #0

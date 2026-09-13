@@ -2188,7 +2188,7 @@ _08185D74:
 	.align 2, 0
 _08185D7C: .4byte gActiveBattler
 _08185D80: .4byte gBattleTypeFlags
-_08185D84: .4byte 0x02000002
+_08185D84: .4byte sHeapHeaderFlags
 _08185D88: .4byte sRecordedBattleRecordMode
 _08185D8C: .4byte sRecordedBattlePlayerMonMoves
 _08185D90: .4byte gBattleMons + 0xC
@@ -2218,7 +2218,7 @@ _08185DB4:
 	b _0818614A
 	.align 2, 0
 _08185DBC: .4byte gBattleTypeFlags
-_08185DC0: .4byte 0x02000002
+_08185DC0: .4byte sHeapHeaderFlags
 _08185DC4:
 	mov r1, sl
 	lsls r4, r1, #0x18

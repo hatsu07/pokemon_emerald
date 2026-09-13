@@ -143,7 +143,7 @@ _0814E2A8:
 	b _0814E788
 	.align 2, 0
 _0814E2AC: .4byte gBattleTypeFlags
-_0814E2B0: .4byte 0x02000002
+_0814E2B0: .4byte sHeapHeaderFlags
 _0814E2B4: .4byte sText_TwoLinkTrainersWantToBattle
 _0814E2B8: .4byte gBattleMessageData_085AC12D
 _0814E2BC:
@@ -318,7 +318,7 @@ _0814E400:
 	ldr r7, _0814E40C
 	b _0814E788
 	.align 2, 0
-_0814E404: .4byte 0x02000002
+_0814E404: .4byte sHeapHeaderFlags
 _0814E408: .4byte sText_Trainer1SentOutTwoPkmn
 _0814E40C: .4byte sText_LinkTrainerSentOutTwoPkmn
 _0814E410:
@@ -338,7 +338,7 @@ _0814E428:
 	ldr r7, _0814E438
 	b _0814E788
 	.align 2, 0
-_0814E42C: .4byte 0x02000002
+_0814E42C: .4byte sHeapHeaderFlags
 _0814E430: .4byte gTrainerBattleOpponent_A
 _0814E434: .4byte sText_LinkTrainerSentOutPkmn
 _0814E438: .4byte sText_Trainer1SentOutPkmn
@@ -481,7 +481,7 @@ _0814E530:
 	b _0814E592
 	.align 2, 0
 _0814E54C: .4byte gBattleTypeFlags
-_0814E550: .4byte 0x02000002
+_0814E550: .4byte sHeapHeaderFlags
 _0814E554:
 	movs r0, #0x40
 	ands r1, r0
@@ -1711,7 +1711,7 @@ _0814EFAC: .4byte gMoveNames
 	b _0814F074
 	.align 2, 0
 _0814EFE4: .4byte gBattleTypeFlags
-_0814EFE8: .4byte 0x02000002
+_0814EFE8: .4byte sHeapHeaderFlags
 _0814EFEC: .4byte gLastUsedItem
 _0814EFF0: .4byte gBattleScripting
 _0814EFF4: .4byte gPotentialItemEffectBattler
@@ -2842,7 +2842,7 @@ _0814F86C: .4byte gAbilityNames
 	b _0814F8D6
 	.align 2, 0
 _0814F8B8: .4byte gBattleTypeFlags
-_0814F8BC: .4byte 0x02000002
+_0814F8BC: .4byte sHeapHeaderFlags
 _0814F8C0: .4byte gLinkPlayers
 _0814F8C4: .4byte gBattleScripting
 _0814F8C8: .4byte gPotentialItemEffectBattler
@@ -3156,7 +3156,7 @@ _0814FB0E:
 	movs r6, #1
 	b _0814FB48
 	.align 2, 0
-_0814FB1C: .4byte 0x02000002
+_0814FB1C: .4byte sHeapHeaderFlags
 _0814FB20:
 	movs r0, #0x80
 	lsls r0, r0, #0x11

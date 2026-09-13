@@ -9753,7 +9753,7 @@ _0804AAFC: .4byte gBitTable
 _0804AB00: .4byte gBattleOutcome
 _0804AB04: .4byte gEnemyParty
 _0804AB08: .4byte 0x000002A1
-_0804AB0C: .4byte 0x02000002
+_0804AB0C: .4byte sHeapHeaderFlags
 _0804AB10: .4byte gBattlersCount
 _0804AB14: .4byte gBattlescriptCurrInstr
 _0804AB18: .4byte gHitMarker
@@ -22219,7 +22219,7 @@ _08050DEA:
 	movs r0, #6
 	b _08050E12
 	.align 2, 0
-_08050E08: .4byte 0x02000040
+_08050E08: .4byte sHeapInitialBlockPayload
 _08050E0C:
 	movs r1, #0
 	mov sb, r1
@@ -22481,7 +22481,7 @@ _0805100C: .4byte gBattlerTarget
 _08051010: .4byte gBattleStruct
 _08051014: .4byte gBattleTypeFlags
 _08051018: .4byte UNUSED_BG_REGISTER_EWRAM
-_0805101C: .4byte 0x02000040
+_0805101C: .4byte sHeapInitialBlockPayload
 _08051020:
 	bl TryDoForceSwitchOut
 _08051024:
@@ -22768,7 +22768,7 @@ atk91_givepaydaymoney: @ 0x080511D8
 	b _08051268
 	.align 2, 0
 _08051240: .4byte gBattleTypeFlags
-_08051244: .4byte 0x02000002
+_08051244: .4byte sHeapHeaderFlags
 _08051248: .4byte gPaydayMoney
 _0805124C: .4byte gBattleStruct
 _08051250: .4byte 0x03005AEC

@@ -12854,7 +12854,7 @@ _080459EC:
 	b _08045C10
 	.align 2, 0
 _080459F0: .4byte gBattleTypeFlags
-_080459F4: .4byte 0x02000002
+_080459F4: .4byte sHeapHeaderFlags
 _080459F8: .4byte gBattlerAttacker
 _080459FC: .4byte 0x003F0100
 _08045A00: .4byte gBattleMons
