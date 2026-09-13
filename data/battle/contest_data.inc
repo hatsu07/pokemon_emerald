@@ -107,8 +107,8 @@ sSpriteTemplates_ContestantsTurnBlinkEffect: @ 0x08562910
 	.4byte sSpritePalettes_ContestantsTurnBlinkEffect + 0x60 @ +0x58
 	.4byte SpriteCallbackDummy @ +0x5C
 	@ pret/pokeemerald-jp direct xref for 0x08562970: contest.s: Contest_GetMoveExcitement
-	.globl gContestData_08562970
-gContestData_08562970: @ 0x08562970
+	.globl sContestExcitementTable
+sContestExcitementTable: @ 0x08562970
 	@ analyzed canonical ROM range 0x08562970-0x0856298B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x1C entries=14

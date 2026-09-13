@@ -4812,7 +4812,7 @@ Contest_GetMoveExcitement:
 	ldrsb r0, [r1, r0]
 	bx lr
 	.align 2, 0
-_080DD178: .4byte gContestData_08562970
+_080DD178: .4byte sContestExcitementTable
 _080DD17C: .4byte gContestMoves
 _080DD180: .4byte gSpecialVar_ContestCategory
 	thumb_func_end Contest_GetMoveExcitement
