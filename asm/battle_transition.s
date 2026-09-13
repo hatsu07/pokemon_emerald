@@ -1282,7 +1282,7 @@ Phase2_BigPokeball_Func1:
 	.align 2, 0
 _08146908: .4byte 0x1000400
 _0814690C: .4byte gBattleTransitionBigPokeballTiles
-_08146910: .4byte gBattleTransitionData_085A8984
+_08146910: .4byte gBattleTransitionSharedPalettes
 	thumb_func_end Phase2_BigPokeball_Func1
 
 	thumb_func_start Phase2_BigPokeball_Func2
@@ -1356,7 +1356,7 @@ _08146940:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814699C: .4byte gBattleTransitionData_085A8AD0
+_0814699C: .4byte gBattleTransitionBigPokeballTilemap
 _081469A0: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_BigPokeball_Func2
 
@@ -2284,7 +2284,7 @@ Phase2_PokeballsTrail_Func1:
 	.align 2, 0
 _081470CC: .4byte gBattleTransitionPokeballTrailTiles
 _081470D0: .4byte PLTT + 0x200
-_081470D4: .4byte gBattleTransitionData_085A8984
+_081470D4: .4byte gBattleTransitionSharedPalettes
 	thumb_func_end Phase2_PokeballsTrail_Func1
 
 	thumb_func_start Phase2_PokeballsTrail_Func2
@@ -3936,10 +3936,10 @@ _08147D3E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147D8C: .4byte gBattleTransitionData_085A8F80
+_08147D8C: .4byte gBattleTransitionMugshotTilemap
 _08147D90: .4byte gBattleTransitionMugshotTiles
-_08147D94: .4byte gBattleTransitionData_085A8A8C
-_08147D98: .4byte gBattleTransitionData_085A8AA0
+_08147D94: .4byte gBattleTransitionMugshotPaletteGroupPointers
+_08147D98: .4byte gBattleTransitionMugshotPaletteGroups
 _08147D9C: .4byte gSaveBlock2Ptr
 _08147DA0: .4byte HBlankCB_Phase2_Mugshots
 	thumb_func_end Phase2_Mugshot_Func2
@@ -6330,7 +6330,7 @@ Phase2_RectangularSpiral_Func1:
 	.align 2, 0
 _08148FF0: .4byte gBattleTransitionGridSquaresTilePatterns
 _08148FF4: .4byte 0x1000400
-_08148FF8: .4byte gBattleTransitionData_085A8984
+_08148FF8: .4byte gBattleTransitionSharedPalettes
 _08148FFC: .4byte sBattleTransitionWork4
 _08149000: .4byte 0x0000FFFF
 _08149004: .4byte 0x0000FFFD
@@ -7715,7 +7715,7 @@ Phase2_GridSquares_Func1:
 	.align 2, 0
 _08149A9C: .4byte gBattleTransitionGridSquaresTilePatterns
 _08149AA0: .4byte 0x1000400
-_08149AA4: .4byte gBattleTransitionData_085A8984
+_08149AA4: .4byte gBattleTransitionSharedPalettes
 	thumb_func_end Phase2_GridSquares_Func1
 
 	thumb_func_start Phase2_GridSquares_Func2
@@ -9919,7 +9919,7 @@ _0814AB30:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814AB3C: .4byte gBattleTransitionData_085A94E0
+_0814AB3C: .4byte gBattleTransitionPhase33RevealOrder
 _0814AB40: .4byte gBattleTransitionPhase31_32_33TileIds
 	thumb_func_end Phase2_33_Func2
 
@@ -10005,7 +10005,7 @@ Phase2_33_Func4:
 	b _0814AC38
 	.align 2, 0
 _0814ABE4: .4byte gBattleTransitionPhase31_32_33TileIds
-_0814ABE8: .4byte gBattleTransitionData_085A94E0
+_0814ABE8: .4byte gBattleTransitionPhase33RevealOrder
 _0814ABEC:
 	movs r1, #0xc
 	ldrsh r0, [r7, r1]
@@ -10062,7 +10062,7 @@ _0814AC46:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814AC5C: .4byte gBattleTransitionData_085A94E0
+_0814AC5C: .4byte gBattleTransitionPhase33RevealOrder
 	thumb_func_end Phase2_33_Func4
 
 	thumb_func_start Phase2_31_33_Func5
@@ -10320,7 +10320,7 @@ _0814AE60:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814AE6C: .4byte gBattleTransitionData_085A9503
+_0814AE6C: .4byte gBattleTransitionPhase32RevealOrder
 _0814AE70: .4byte gBattleTransitionPhase31_32_33TileIds
 	thumb_func_end Phase2_32_Func2
 
@@ -10393,7 +10393,7 @@ _0814AEEE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814AEF8: .4byte gBattleTransitionData_085A9503
+_0814AEF8: .4byte gBattleTransitionPhase32RevealOrder
 _0814AEFC: .4byte Task_ScrollBg
 	thumb_func_end Phase2_32_Func4
 

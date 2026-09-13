@@ -766,9 +766,8 @@ gBattleTransitionPokeballFieldEffectResources: @ 0x085A8918
 	.4byte gDummySpriteAffineAnimTable @ +0x64
 	.4byte SpriteCB_MugshotTrainerPic @ +0x68
 	@ pret/pokeemerald-jp direct xref for 0x085A8984: battle_transition.s: Phase2_BigPokeball_Func1, Phase2_GridSquares_Func1, Phase2_PokeballsTrail_Func1, Phase2_RectangularSpiral_Func1
-	.globl gBattleTransitionData_085A8984
-gBattleTransitionData_085A8984: @ 0x085A8984
 	@ analyzed canonical ROM range 0x085A8984-0x085A8A8B
+.globl gBattleTransitionSharedPalettes
 gBattleTransitionSharedPalettes: @ 0x085A8984
 	@ ANALYSIS: SEMANTIC_NUMERIC_BATTLE_TRANSITION_PALETTE
 	@ shared BGR555 palette data for Big Pokeball, Pokeballs Trail, Grid Squares, and Rectangular Spiral
@@ -790,10 +789,9 @@ gBattleTransitionSharedPalettes: @ 0x085A8984
 	.byte 0xFF, 0x66, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085A8A8C: battle_transition.s: Phase2_Mugshot_Func2
-	.globl gBattleTransitionData_085A8A8C
-gBattleTransitionData_085A8A8C: @ 0x085A8A8C
 	@ confirmed contiguous ROM pointer table: 7 entries from this address
 	@ analyzed canonical ROM range 0x085A8A8C-0x085A8A9F
+.globl gBattleTransitionMugshotPaletteGroupPointers
 gBattleTransitionMugshotPaletteGroupPointers: @ 0x085A8A8C
 	@ pointer/nullable table
 	.4byte gBattleTransitionSharedPalettes + 0x28 @ +0x0
@@ -802,9 +800,8 @@ gBattleTransitionMugshotPaletteGroupPointers: @ 0x085A8A8C
 	.4byte gBattleTransitionSharedPalettes + 0x88 @ +0xC
 	.4byte gBattleTransitionSharedPalettes + 0xA8 @ +0x10
 	@ pret/pokeemerald-jp direct xref for 0x085A8AA0: battle_transition.s: Phase2_Mugshot_Func2
-	.globl gBattleTransitionData_085A8AA0
-gBattleTransitionData_085A8AA0: @ 0x085A8AA0
 	@ analyzed canonical ROM range 0x085A8AA0-0x085A8ACF
+.globl gBattleTransitionMugshotPaletteGroups
 gBattleTransitionMugshotPaletteGroups: @ 0x085A8AA0
 	@ ANALYSIS: SEMANTIC_NUMERIC_BATTLE_TRANSITION_PALETTE
 	@ remaining mugshot palette pointer and BGR555 palette data
@@ -812,9 +809,8 @@ gBattleTransitionMugshotPaletteGroups: @ 0x085A8AA0
 	.byte 0x6F, 0x29, 0x27, 0x3D, 0xE5, 0x30, 0xA3, 0x28, 0x82, 0x1C, 0x9B, 0x77, 0x1F, 0x2F, 0x77, 0x2E
 	.byte 0x9F, 0x2D, 0x18, 0x21, 0xFF, 0x7F, 0x00, 0x00, 0xA8, 0x8A, 0x5A, 0x08, 0x0A, 0x10, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085A8AD0: battle_transition.s: Phase2_BigPokeball_Func2
-	.globl gBattleTransitionData_085A8AD0
-gBattleTransitionData_085A8AD0: @ 0x085A8AD0
 	@ analyzed canonical ROM range 0x085A8AD0-0x085A8F7F
+.globl gBattleTransitionBigPokeballTilemap
 gBattleTransitionBigPokeballTilemap: @ 0x085A8AD0
 	@ ANALYSIS: SEMANTIC_NUMERIC_TILEMAP_ASSET
 	@ BG screenblock tilemap used by Phase2_BigPokeball_Func2
@@ -894,9 +890,8 @@ gBattleTransitionBigPokeballTilemap: @ 0x085A8AD0
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085A8F80: battle_transition.s: Phase2_Mugshot_Func2
-	.globl gBattleTransitionData_085A8F80
-gBattleTransitionData_085A8F80: @ 0x085A8F80
 	@ analyzed canonical ROM range 0x085A8F80-0x085A947F
+.globl gBattleTransitionMugshotTilemap
 gBattleTransitionMugshotTilemap: @ 0x085A8F80
 	@ ANALYSIS: SEMANTIC_NUMERIC_TILEMAP_ASSET
 	@ BG screenblock tilemap used by Phase2_Mugshot_Func2
@@ -1005,9 +1000,8 @@ gBattleTransitionMugshotTilemap: @ 0x085A8F80
 	.4byte Phase2_32_Func4
 	.4byte Phase2_32_Func5
 	@ pret/pokeemerald-jp direct xref for 0x085A94E0: battle_transition.s: Phase2_33_Func2, Phase2_33_Func4
-	.globl gBattleTransitionData_085A94E0
-gBattleTransitionData_085A94E0: @ 0x085A94E0
 	@ analyzed canonical ROM range 0x085A94E0-0x085A9502
+.globl gBattleTransitionPhase33RevealOrder
 gBattleTransitionPhase33RevealOrder: @ 0x085A94E0
 	.global gBattleTransitionFrontierLogoWiggleFuncs
 	.set gBattleTransitionFrontierLogoWiggleFuncs, gBattleTransitionPhase33RevealOrder - 0x60
@@ -1024,9 +1018,8 @@ gBattleTransitionPhase33RevealOrder: @ 0x085A94E0
 	.byte 0x00, 0x07, 0x0E, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x13, 0x0C, 0x0B, 0x0A, 0x09, 0x08, 0x0F
 	.byte 0x10, 0x11, 0x12
 	@ pret/pokeemerald-jp direct xref for 0x085A9503: battle_transition.s: Phase2_32_Func2, Phase2_32_Func4
-	.globl gBattleTransitionData_085A9503
-gBattleTransitionData_085A9503: @ 0x085A9503
 	@ analyzed canonical ROM range 0x085A9503-0x085A9543
+.globl gBattleTransitionPhase32RevealOrder
 gBattleTransitionPhase32RevealOrder: @ 0x085A9503
 	@ tile reveal order used by Phase2_32_Func2 and Phase2_32_Func4
 	.byte 0x00, 0x10, 0x29, 0x16, 0x2C, 0x02, 0x2B, 0x15, 0x2E, 0x1B, 0x09, 0x30, 0x26, 0x05, 0x39, 0x3B
