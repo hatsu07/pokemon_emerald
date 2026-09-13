@@ -1819,7 +1819,7 @@ HandleDPadInput:
 	.align 2, 0
 _0801EA38: .4byte gMain
 _0801EA3C: .4byte sWork
-_0801EA40: .4byte gUnionRoomChatData_082C508C
+_0801EA40: .4byte sKeyboardPageMaxRow
 _0801EA44:
 	strb r3, [r2, #0x12]
 	b _0801EAAE
@@ -1887,7 +1887,7 @@ _0801EAB0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801EAB4: .4byte gUnionRoomChatData_082C508C
+_0801EAB4: .4byte sKeyboardPageMaxRow
 	thumb_func_end HandleDPadInput
 
 	thumb_func_start AppendTextToMessage
@@ -2046,7 +2046,7 @@ _0801EBC8:
 	bx r0
 	.align 2, 0
 _0801EBCC: .4byte sWork
-_0801EBD0: .4byte gUnionRoomChatData_082C5091
+_0801EBD0: .4byte sCaseToggleTable
 	thumb_func_end SwitchCaseOfLastMessageCharacter
 
 	thumb_func_start ChatMessageIsNotEmpty

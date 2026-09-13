@@ -12,15 +12,15 @@ sChatMainFunctions: @ 0x082C5064
 	.4byte Chat_Disbanded
 	.4byte Chat_SaveAndExit
 	@ pret/pokeemerald-jp direct xref for 0x082C508C: union_room_chat.s: HandleDPadInput
-	.globl gUnionRoomChatData_082C508C
-gUnionRoomChatData_082C508C: @ 0x082C508C
+	.globl sKeyboardPageMaxRow
+sKeyboardPageMaxRow: @ 0x082C508C
 	@ analyzed canonical ROM range 0x082C508C-0x082C5090
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x09, 0x09, 0x07, 0x09, 0x09
 	@ pret/pokeemerald-jp direct xref for 0x082C5091: union_room_chat.s: SwitchCaseOfLastMessageCharacter
-	.globl gUnionRoomChatData_082C5091
-gUnionRoomChatData_082C5091: @ 0x082C5091
+	.globl sCaseToggleTable
+sCaseToggleTable: @ 0x082C5091
 	@ analyzed canonical ROM range 0x082C5091-0x082C517F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xEF bytes=239
