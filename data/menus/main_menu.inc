@@ -20,8 +20,6 @@ sBirchSpeechShadowGfx: @ 0x082D25C8
 	.error "sBirchSpeechShadowGfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082D277C: main_menu.s: CB2_NewGameBirchSpeech_ReturnFromNamingScreen, Task_NewGameBirchSpeech_Init_StartFadeIn
-	.globl gMainMenuData_082D277C
-gMainMenuData_082D277C:
 	@ confirmed GBA LZ77 stream: compressed=0x126, decompressed=0x500
 	.globl sBirchSpeechBgMap
 sBirchSpeechBgMap: @ 0x082D277C
@@ -34,12 +32,7 @@ sLz77Block_082D277C:
 	.endif
 	@ Compatibility aliases for the old generated split inside
 	@ sBirchSpeechBgGradientPal. These emit no bytes.
-	.globl gMainMenuData_082D28A6
-	.set gMainMenuData_082D28A6, sBirchSpeechBgGradientPal
 
-	.globl gMainMenuData_082D28A8
-	.set gMainMenuData_082D28A8, sBirchSpeechBgGradientPal + 2
-	.globl gMainMenuData_082D28A8
 
 
 	.globl sBirchSpeechBgGradientPal
@@ -50,8 +43,6 @@ sBirchSpeechBgGradientPal: @ 0x082D28A6
 	.error "sBirchSpeechBgGradientPal size mismatch"
 	.endif
 	.2byte 0 @ alignment
-	.globl gMainMenuData_082D28A6
-gMainMenuData_082D28A6 = sBirchSpeechBgGradientPal
 	.globl sWindowTemplates_MainMenu
 sWindowTemplates_MainMenu: @ 0x082D28C8
 	window_template 0, 2, 1, 26, 2, 15, 0x001
