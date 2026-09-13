@@ -18146,7 +18146,7 @@ InitLevelUpBanner:
 	.align 2, 0
 _0804EDD4: .4byte gBattle_BG2_Y
 _0804EDD8: .4byte gBattle_BG2_X
-_0804EDDC: .4byte gBattleScriptCommandsData_082ECC4C
+_0804EDDC: .4byte sLevelUpBanner_Pal
 _0804EDE0: .4byte gBattleScriptCommandsData_082ECC6C
 	thumb_func_end InitLevelUpBanner
 

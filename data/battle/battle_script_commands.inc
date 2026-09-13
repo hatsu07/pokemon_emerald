@@ -397,6 +397,7 @@ sUnusedWinTemplate: @ 0x082ECC44
 	@ pret/pokeemerald-jp direct xref for 0x082ECC4C: battle_script_commands.s: InitLevelUpBanner
 	.globl gBattleScriptCommandsData_082ECC4C
 gBattleScriptCommandsData_082ECC4C: @ 0x082ECC4C
+.globl sLevelUpBanner_Pal
 sLevelUpBanner_Pal:
 	.incbin "build/graphics/battle_interface/level_up_banner.gbapal"
 
