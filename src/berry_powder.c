@@ -15,10 +15,10 @@ typedef unsigned int u32;
 #define SAVE_BLOCK2_PTR (*(u8 **)0x03005AF0)
 #define SAVE2_ENCRYPTION_KEY (*(u32 *)(SAVE_BLOCK2_PTR + 0xAC))
 #define BERRY_POWDER_PTR ((u32 *)(SAVE_BLOCK2_PTR + 0x1F4))
-#define SPECIAL_VAR_8004 (*(u16 *)0x02037280)
+extern u16 gSpecialVar_0x8004;
 #define STRING_VAR1 ((u8 *)0x02021C40)
 #define TEXT_POWDER ((const u8 *)0x085CCCEE)
-#define BERRY_POWDER_VENDOR_WINDOW_ID (*(u8 *)0x02022948)
+extern u8 BERRY_POWDER_VENDOR_WINDOW_ID;
 
 // ウィンドウテンプレート構造体
 struct WindowTemplateJP
@@ -93,7 +93,7 @@ u8 HasEnoughBerryPowder_(u32 cost)
 // きのみパウダーが十分にあるかチェック
 u8 HasEnoughBerryPowder(void)
 {
-    if (DecryptBerryPowder(BERRY_POWDER_PTR) < SPECIAL_VAR_8004)
+    if (DecryptBerryPowder(BERRY_POWDER_PTR) < gSpecialVar_0x8004)
         return FALSE;
     else
         return TRUE;
@@ -133,7 +133,7 @@ u8 TakeBerryPowder_(u32 cost)
 u8 TakeBerryPowder(void)
 {
     u32 *powder = BERRY_POWDER_PTR;
-    u16 *costPtr = (u16 *)0x02037280;
+    u16 *costPtr = &gSpecialVar_0x8004;
 
     if (!HasEnoughBerryPowder_(*costPtr))
         return FALSE;
@@ -184,7 +184,7 @@ void DisplayBerryPowderVendorMenu(void)
     u32 amount;
 
     SetWindowTemplateFields(&template, 0, 1, 1, 7, 3, 15, 0x20);
-    windowIdPtr = (u8 *)0x02022948;
+    windowIdPtr = &BERRY_POWDER_VENDOR_WINDOW_ID;
     *windowIdPtr = AddWindow(&template);
     FillWindowPixelBuffer(*windowIdPtr, 0);
     PutWindowTilemap(*windowIdPtr);
