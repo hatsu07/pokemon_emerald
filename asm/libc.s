@@ -2909,9 +2909,9 @@ _082992A0:
 	.align 2, 0
 _082992A8: .4byte 0x7FF00000
 _082992AC: .4byte 0x0000270F
-_082992B0: .4byte gLibcData_0890F1E4
+_082992B0: .4byte sLibcDtoaNaNText
 _082992B4: .4byte 0x000FFFFF
-_082992B8: .4byte gLibcData_0890F1D8
+_082992B8: .4byte sLibcDtoaInfinityText
 _082992BC:
 	ldr r3, _082992EC
 	ldr r2, _082992E8
@@ -2936,7 +2936,7 @@ _082992E0:
 	.align 2, 0
 _082992E8: .4byte 0x0
 _082992EC: .4byte 0x0
-_082992F0: .4byte gLibcData_0890F1E8
+_082992F0: .4byte sLibcDtoaZeroText
 _082992F4:
 	add r0, sp, #8
 	str r0, [sp]

@@ -58,22 +58,22 @@ sLibcVfprintfDecimalPointText: @ 0x0890F1D4
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x2E, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0890F1D8: libc.s: _dtoa_r
-	.globl gLibcData_0890F1D8
-gLibcData_0890F1D8: @ 0x0890F1D8
+	.globl sLibcDtoaInfinityText
+sLibcDtoaInfinityText: @ 0x0890F1D8
 	@ analyzed canonical ROM range 0x0890F1D8-0x0890F1E3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xC bytes=12
 	.byte 0x49, 0x6E, 0x66, 0x69, 0x6E, 0x69, 0x74, 0x79, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0890F1E4: libc.s: _dtoa_r
-	.globl gLibcData_0890F1E4
-gLibcData_0890F1E4: @ 0x0890F1E4
+	.globl sLibcDtoaNaNText
+sLibcDtoaNaNText: @ 0x0890F1E4
 	@ analyzed canonical ROM range 0x0890F1E4-0x0890F1E7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x4E, 0x61, 0x4E, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0890F1E8: libc.s: _dtoa_r
-	.globl gLibcData_0890F1E8
-gLibcData_0890F1E8: @ 0x0890F1E8
+	.globl sLibcDtoaZeroText
+sLibcDtoaZeroText: @ 0x0890F1E8
 	@ analyzed canonical ROM range 0x0890F1E8-0x0890F1EB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
