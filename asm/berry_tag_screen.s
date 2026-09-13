@@ -284,7 +284,7 @@ AddBerryTagTextToBg0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08177D68: .4byte gBerryTagScreenData_085CD068
+_08177D68: .4byte sBerryTagScreenBackgroundTemplates
 _08177D6C: .4byte sBerryTag
 	thumb_func_end AddBerryTagTextToBg0
 
@@ -497,8 +497,8 @@ _08177F08:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08177F2C: .4byte gBerryTagScreenData_085CD0A0
-_08177F30: .4byte gBerryTagScreenData_085CD078
+_08177F2C: .4byte sBerryTagScreenWindowTemplates
+_08177F30: .4byte sBerryTagScreenFontPalette
 	thumb_func_end PrintMysteryMenuText
 
 	thumb_func_start PrintTextInBerryTagScreen
@@ -534,7 +534,7 @@ PrintTextInBerryTagScreen:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08177F74: .4byte gBerryTagScreenData_085CD098
+_08177F74: .4byte sBerryTagScreenTextColors
 	thumb_func_end PrintTextInBerryTagScreen
 
 	thumb_func_start PrintBerrySize
