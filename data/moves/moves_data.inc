@@ -1869,50 +1869,34 @@ gRaySceneDescends_Light_Tilemap: @ 0x08DA7D54
 	@ Charges: BG, streaks, Rayquaza, orbs, palette, tilemaps.
 	@ Streaks use first 19 tiles; Rayquaza uses first 155 tiles.
 	@ Editable sources -> exact original LZ77 artifacts.
-	.globl gRayquazaSceneData_08DA7ED8
-gRayquazaSceneData_08DA7ED8:
 sLz77Block_08DA7ED8:
 	.globl gRaySceneCharges_Bg_Gfx
 gRaySceneCharges_Bg_Gfx: @ 0x08DA7ED8
 	.incbin "build/graphics/rayquaza_scene/scene_4/bg.4bpp.lz"
-	.globl gRayquazaSceneData_08DA8014
-gRayquazaSceneData_08DA8014:
 sLz77Block_08DA8014:
 	.globl gRaySceneCharges_Bg_Tilemap
 gRaySceneCharges_Bg_Tilemap: @ 0x08DA8014
 	.incbin "build/graphics/rayquaza_scene/scene_4/bg.bin.lz"
-	.globl gRayquazaSceneData_08DA8154
-gRayquazaSceneData_08DA8154:
 sLz77Block_08DA8154:
 	.globl gRaySceneCharges_Streaks_Gfx
 gRaySceneCharges_Streaks_Gfx: @ 0x08DA8154
 	.incbin "build/graphics/rayquaza_scene/scene_4/streaks.4bpp.lz"
-	.globl gRayquazaSceneData_08DA825C
-gRayquazaSceneData_08DA825C:
 sLz77Block_08DA825C:
 	.globl gRaySceneCharges_Streaks_Tilemap
 gRaySceneCharges_Streaks_Tilemap: @ 0x08DA825C
 	.incbin "build/graphics/rayquaza_scene/scene_4/streaks.bin.lz"
-	.globl gRayquazaSceneData_08DA8364
-gRayquazaSceneData_08DA8364:
 sLz77Block_08DA8364:
 	.globl gRaySceneCharges_Rayquaza_Gfx
 gRaySceneCharges_Rayquaza_Gfx: @ 0x08DA8364
 	.incbin "build/graphics/rayquaza_scene/scene_4/rayquaza.4bpp.lz"
-	.globl gRayquazaSceneData_08DA8DE8
-gRayquazaSceneData_08DA8DE8:
 sLz77Block_08DA8DE8:
 	.globl gRaySceneCharges_Rayquaza_Tilemap
 gRaySceneCharges_Rayquaza_Tilemap: @ 0x08DA8DE8
 	.incbin "build/graphics/rayquaza_scene/scene_4/rayquaza.bin.lz"
-	.globl gRayquazaSceneData_08DA9014
-gRayquazaSceneData_08DA9014:
 sLz77Block_08DA9014:
 	.globl gRaySceneCharges_Orbs_Tilemap
 gRaySceneCharges_Orbs_Tilemap: @ 0x08DA9014
 	.incbin "build/graphics/rayquaza_scene/scene_4/orbs.bin.lz"
-	.globl gRayquazaSceneData_08DA912C
-gRayquazaSceneData_08DA912C:
 sLz77Block_08DA912C:
 	.globl gRaySceneCharges_Bg_Pal
 gRaySceneCharges_Bg_Pal: @ 0x08DA912C
