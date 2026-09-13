@@ -876,7 +876,7 @@ _082983DA:
 _082983E4: .4byte 0x0
 _082983E8: .4byte 0x0
 _082983EC: .4byte 0x000001C9
-_082983F0: .4byte gLibcData_0890F17C
+_082983F0: .4byte sLibcVfprintfInfText
 _082983F4:
 	ldr r0, [sp, #0x1fc]
 	ldr r1, [sp, #0x200]
@@ -888,7 +888,7 @@ _082983F4:
 	movs r3, #3
 	b _0829876A
 	.align 2, 0
-_08298408: .4byte gLibcData_0890F180
+_08298408: .4byte sLibcVfprintfNaNText
 _0829840C:
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -1104,7 +1104,7 @@ _0829856C:
 	str r1, [sp, #0x1e8]
 	b _0829865E
 	.align 2, 0
-_0829858C: .4byte gLibcData_0890F184
+_0829858C: .4byte sLibcVfprintfLowerDigits
 .L_vfprintf_r_Case83:
 	movs r2, #4
 	add sl, r2
@@ -1134,7 +1134,7 @@ _082985C0:
 	adds r3, r6, #0
 	b _08298762
 	.align 2, 0
-_082985C4: .4byte gLibcData_0890F198
+_082985C4: .4byte sLibcVfprintfNullText
 _082985C8:
 	mov r0, r8
 	bl strlen
@@ -1181,7 +1181,7 @@ _0829860A:
 	str r0, [sp, #0x210]
 	b _0829861C
 	.align 2, 0
-_08298614: .4byte gLibcData_0890F1A0
+_08298614: .4byte sLibcVfprintfUpperDigits
 .L_vfprintf_r_Case88:
 	ldr r1, _0829863C
 	str r1, [sp, #0x210]
@@ -1203,7 +1203,7 @@ _0829861C:
 	ldrh r4, [r0]
 	b _0829864A
 	.align 2, 0
-_0829863C: .4byte gLibcData_0890F184
+_0829863C: .4byte sLibcVfprintfLowerDigits
 _08298640:
 	movs r4, #4
 	add sl, r4
@@ -1262,7 +1262,7 @@ _0829868C:
 	b _0829876A
 	.align 2, 0
 _082986A8: .4byte 0x000001C9
-_082986AC: .4byte gLibcData_0890F1B4
+_082986AC: .4byte sLibcVfprintfBadBaseMessage
 _082986B0:
 	adds r7, r5, #0
 	adds r7, #8
@@ -1789,7 +1789,7 @@ _08298A74:
 	.align 2, 0
 _08298A80: .4byte 0x0
 _08298A84: .4byte 0x0
-_08298A88: .4byte gLibcData_0890F1D0
+_08298A88: .4byte sLibcVfprintfZeroText
 _08298A8C: .4byte zeroes
 _08298A90:
 	add r6, sp, #0x1d4
@@ -1910,7 +1910,7 @@ _08298B52:
 	str r0, [r4, #4]
 	b _08298DB4
 	.align 2, 0
-_08298B70: .4byte gLibcData_0890F1D0
+_08298B70: .4byte sLibcVfprintfZeroText
 _08298B74: .4byte zeroes
 _08298B78:
 	add r4, sp, #0x1d8
@@ -2011,7 +2011,7 @@ _08298C1E:
 	b _08298DAA
 	.align 2, 0
 _08298C2C: .4byte zeroes
-_08298C30: .4byte gLibcData_0890F1D4
+_08298C30: .4byte sLibcVfprintfDecimalPointText
 _08298C34:
 	mov r0, r8
 	str r0, [r5]
@@ -2066,7 +2066,7 @@ _08298C8C:
 	subs r1, r1, r0
 	b _08298DA2
 	.align 2, 0
-_08298C98: .4byte gLibcData_0890F1D4
+_08298C98: .4byte sLibcVfprintfDecimalPointText
 _08298C9C:
 	add r4, sp, #0x1d8
 	ldr r0, [r4]
