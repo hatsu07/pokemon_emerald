@@ -3,6 +3,8 @@
 .text
 .syntax unified
 
+.set BERRY_FIX_MULTIBOOT_TRANSFER_END, gMultiBootProgram_EReader_End + 0x348C
+
 	thumb_func_start berry_fix_text_update
 berry_fix_text_update:
 	push {r4, r5, lr}
@@ -331,7 +333,7 @@ _081BF158: .4byte gMain
 _081BF180: .4byte sSaveAndFrontendWork26
 _081BF184: .4byte gMultiBootProgram_EReader_End
 _081BF188: .4byte sSaveAndFrontendWork28
-_081BF18C: .4byte 0x089158E0
+_081BF18C: .4byte BERRY_FIX_MULTIBOOT_TRANSFER_END
 _081BF190: .4byte sSaveAndFrontendWork29
 .Lberry_fix_main_Case5:
 	ldr r0, _081BF1DC
@@ -447,4 +449,3 @@ _081BF270:
 	.align 2, 0
 _081BF27C: .4byte gMain
 	thumb_func_end berry_fix_main
-

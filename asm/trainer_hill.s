@@ -3,8 +3,8 @@
 .text
 .syntax unified
 
-	@ JP-only no-record placeholder is nine dash glyphs plus EOS at 0x085FB960.
-	@ Its final 9 bytes overlap the existing sText_DexNav_NoInfo symbol at 0x085FB961.
+	@ JP-only no-record placeholder is nine dash glyphs plus EOS at sTrainerHillNoRecordText.
+	@ Its final 9 bytes overlap the existing sText_DexNav_NoInfo symbol.
 	.set sTrainerHillNoRecordText, sText_DexNav_NoInfo - 1
 
 	thumb_func_start CallTrainerHillFunction
@@ -2753,4 +2753,3 @@ _081D6050: .4byte gTrainerHillData_085FB8B8
 _081D6054: .4byte gSaveBlock1Ptr
 _081D6058: .4byte 0x00003D64
 	thumb_func_end TrainerHill_GetPrizeItemId
-

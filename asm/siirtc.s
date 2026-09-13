@@ -1,8 +1,8 @@
 .include "asm/macros.inc"
 .include "constants/constants.inc"
-.equ SIIRTC_GPIO_DATA, 0x080000C4
-.equ SIIRTC_GPIO_DIRECTION, 0x080000C6
-.equ SIIRTC_GPIO_CONTROL, 0x080000C8
+.equ SIIRTC_GPIO_DATA, ROM_START + 0xC4
+.equ SIIRTC_GPIO_DIRECTION, ROM_START + 0xC6
+.equ SIIRTC_GPIO_CONTROL, ROM_START + 0xC8
 
 .text
 .syntax unified
@@ -1193,4 +1193,3 @@ DisableGpioPortRead:
 	.align 2, 0
 _08290F9C: .4byte SIIRTC_GPIO_CONTROL
 	thumb_func_end DisableGpioPortRead
-

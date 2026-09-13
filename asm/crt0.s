@@ -151,7 +151,7 @@ gRomHeaderReserved:
 @ crt0-local constants. Values are chosen to preserve the original ROM bytes.
 .set CRT0_SYSTEM_STACK_TOP,              IWRAM_END - 0x1C0
 .set CRT0_IRQ_STACK_TOP,                 IWRAM_END - 0x60
-.set CRT0_INTR_TABLE,                    0x030027B0
+.set CRT0_INTR_TABLE,                    gIntrTable
 .set CRT0_STWI_STATUS_PTR,               sRfuStwiStatus
 .set CRT0_INTR_TABLE_ENTRY_SIZE,         4
 .set CRT0_STWI_INTR_INDEX_OFFSET,        0xA

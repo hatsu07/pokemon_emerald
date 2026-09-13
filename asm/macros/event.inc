@@ -1230,7 +1230,7 @@
 	.byte \growth_stage
 	.endm
 
-	@ This allows you to choose a Pokemon to use in a contest. In FireRed, this command sets the byte at 0x03000EA8 to 0x01.
+	@ This allows you to choose a Pokemon to use in a contest. In FireRed, this command sets the byte at IWRAM_START + 0xEA8 to 0x01.
 	.macro choosecontestmon
 	.byte 0x8b
 	.endm
@@ -1645,7 +1645,7 @@
 	.2byte \slot
 	.endm
 
-	@ Depending on factors I haven't managed to understand yet, this command may cause script execution to jump to the offset specified by the pointer at 0x020375C0.
+	@ Depending on factors I haven't managed to understand yet, this command may cause script execution to jump to the offset specified by the pointer at EWRAM_START + 0x375C0.
 	.macro gotoram
 	.byte 0xcf
 	.endm
