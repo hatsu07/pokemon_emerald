@@ -6546,12 +6546,12 @@ _08199F6A:
 	ldr r0, _08199F70
 	b _08199F7E
 	.align 2, 0
-_08199F70: .4byte gMenuData_085D7BD8
+_08199F70: .4byte gMenuInfoElements1_Pal
 _08199F74:
 	ldr r0, _08199F78
 	b _08199F7E
 	.align 2, 0
-_08199F78: .4byte gMenuData_085D7BF8
+_08199F78: .4byte gMenuInfoElements2_Pal
 _08199F7C:
 	ldr r0, _08199F8C
 _08199F7E:
@@ -6561,7 +6561,7 @@ _08199F7E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08199F8C: .4byte gMenuData_085D7C18
+_08199F8C: .4byte gMenuInfoElements3_Pal
 	thumb_func_end ListMenuLoadStdPalAt
 
 	thumb_func_start blit_move_info_icon
@@ -6601,7 +6601,7 @@ blit_move_info_icon:
 	bx r0
 	.align 2, 0
 _08199FD4: .4byte sMenuInfoIcons
-_08199FD8: .4byte gMenuData_085D7C38
+_08199FD8: .4byte gMenuInfoElements_Gfx
 	thumb_func_end blit_move_info_icon
 
 	thumb_func_start BufferSaveMenuText
