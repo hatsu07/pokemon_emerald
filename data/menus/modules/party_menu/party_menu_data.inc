@@ -1,8 +1,8 @@
 	@ pret/pokeemerald-jp direct xref for 0x085E1338: party_menu.s: DrawEmptySlot
-	.globl gPartyMenuData_085E1338
-gPartyMenuData_085E1338: @ 0x085E1338
+	.globl sSlotTilemap_WideEmpty
+sSlotTilemap_WideEmpty: @ 0x085E1338
 	.global gPartyMenuMultiBattlePartnersPartyMask
-	.set gPartyMenuMultiBattlePartnersPartyMask, gPartyMenuData_085E1338 + 0x5A0
+	.set gPartyMenuMultiBattlePartnersPartyMask, sSlotTilemap_WideEmpty + 0x5A0
 	@ analyzed canonical ROM range 0x085E1338-0x085E136D
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x36 entries=27

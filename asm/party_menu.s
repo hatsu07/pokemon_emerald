@@ -5045,7 +5045,7 @@ DrawEmptySlot:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B23E0: .4byte gPartyMenuData_085E1338
+_081B23E0: .4byte sSlotTilemap_WideEmpty
 	thumb_func_end DrawEmptySlot
 
 	thumb_func_start UpdateSelectedPartyBox
