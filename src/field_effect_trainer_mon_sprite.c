@@ -61,8 +61,8 @@ struct SpriteStub
 extern const struct CompressedSpriteSheet gTrainerFrontPicTable[];
 extern const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[];
 extern struct CompressedSpritePalette gMonPaletteTable[];
-extern const struct OamDataStub gFieldEffectData_08536EBC;
-extern const struct CompressedSpritePalette gFieldEffectData_08536EDC;
+extern const struct OamDataStub sFieldEffectTrainerOamAndBirchImageData;
+extern const struct CompressedSpritePalette sNewGameBirchPaletteAndAnimData;
 extern const struct SpriteTemplate gNewGameBirchSpriteTemplate;
 extern const void *const gDummySpriteAnimTable[];
 extern const void *const gDummySpriteAffineAnimTable[];
@@ -90,7 +90,7 @@ u8 CreateTrainerSprite(u8 trainerSpriteID, s16 x, s16 y, u8 subpriority, u8 *buf
     LoadCompressedSpriteSheetOverrideBuffer(&gTrainerFrontPicTable[trainerSpriteID], buffer);
     spriteTemplate.tileTag = gTrainerFrontPicTable[trainerSpriteID].tag;
     spriteTemplate.paletteTag = gTrainerFrontPicPaletteTable[trainerSpriteID].tag;
-    spriteTemplate.oam = &gFieldEffectData_08536EBC;
+    spriteTemplate.oam = &sFieldEffectTrainerOamAndBirchImageData;
     spriteTemplate.anims = gDummySpriteAnimTable;
     spriteTemplate.images = 0;
     spriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
@@ -106,7 +106,7 @@ void LoadTrainerGfx_TrainerCard(u8 gender, u16 palOffset, u8 *dest)
 
 u8 AddNewGameBirchObject(s16 x, s16 y, u8 subpriority)
 {
-    LoadSpritePalette(&gFieldEffectData_08536EDC);
+    LoadSpritePalette(&sNewGameBirchPaletteAndAnimData);
     return CreateSprite(&gNewGameBirchSpriteTemplate, x, y, subpriority);
 }
 

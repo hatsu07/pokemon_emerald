@@ -410,24 +410,22 @@ sSpotlight_Gfx:
 	.4byte FieldEffectCmd_loadtiles_callnative
 	.4byte FieldEffectCmd_loadfadedpal_callnative
 	@ pret/pokeemerald-jp direct xref for 0x08536EBC: field_effect.s: CreateTrainerSprite
-	.globl gFieldEffectData_08536EBC
-gFieldEffectData_08536EBC: @ 0x08536EBC
+	.globl sFieldEffectTrainerOamAndBirchImageData
+sFieldEffectTrainerOamAndBirchImageData: @ 0x08536EBC
 	@ analyzed canonical ROM range 0x08536EBC-0x08536EDB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0000, 0xC000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x4000, 0x0000, 0x0000, 0xE73C, 0x0852, 0x0800, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08536EDC: field_effect.s: AddNewGameBirchObject
-	.globl gFieldEffectData_08536EDC
-gFieldEffectData_08536EDC: @ 0x08536EDC
+	.globl sNewGameBirchPaletteAndAnimData
+sNewGameBirchPaletteAndAnimData: @ 0x08536EDC
 	@ analyzed canonical ROM range 0x08536EDC-0x08536EEF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10
 	.2byte 0x55FC, 0x0853, 0x1006, 0x0000, 0x0000, 0x0001, 0xFFFF, 0x0000
 	.2byte 0x6EE4, 0x0853
 	@ pret/pokeemerald-jp direct xref for 0x08536EF0: field_effect.s: AddNewGameBirchObject
-	.globl gFieldEffectData_08536EF0
-gFieldEffectData_08536EF0: @ 0x08536EF0
 	@ analyzed canonical ROM range 0x08536EF0-0x08536F57
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ struct SpriteTemplate used by AddNewGameBirchObject (24 bytes total).
@@ -435,9 +433,9 @@ gFieldEffectData_08536EF0: @ 0x08536EF0
 gNewGameBirchSpriteTemplate:
 	.2byte 0xFFFF, 0x1006 @ +0x0
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08536EF4 size=0x4 source=v54_multi_pointer
-	.4byte gFieldEffectData_08536EBC
-	.4byte gFieldEffectData_08536EDC + 0x10 @ anims; JP-local pointer preserved
-	.4byte gFieldEffectData_08536EBC + 0x18 @ images; JP-local pointer preserved
+	.4byte sFieldEffectTrainerOamAndBirchImageData
+	.4byte sNewGameBirchPaletteAndAnimData + 0x10 @ anims; JP-local pointer preserved
+	.4byte sFieldEffectTrainerOamAndBirchImageData + 0x18 @ images; JP-local pointer preserved
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08536F00 size=0x4 source=v54_multi_pointer
 	.4byte gDummySpriteAffineAnimTable
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08536F04 size=0x4 source=v54_multi_pointer
