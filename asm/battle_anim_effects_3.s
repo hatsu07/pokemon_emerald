@@ -2709,7 +2709,7 @@ _0815B4A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0815B4A8: .4byte sSpriteTemplate_085AD1A8
+_0815B4A8: .4byte gMiniTwinklingStarSpriteTemplate
 	thumb_func_end AnimWishStar_Step
 
 	thumb_func_start AnimMiniTwinklingStar
@@ -3927,7 +3927,7 @@ _0815BD6A:
 	.align 2, 0
 _0815BE64: .4byte gBattleAnimAttacker
 _0815BE68: .4byte gBattleAnimArgs
-_0815BE6C: .4byte gBattleAnimEffects3Data_085AD294
+_0815BE6C: .4byte gGreenStarSpriteTemplate
 _0815BE70: .4byte gSprites
 _0815BE74: .4byte 0x0000FFFF
 _0815BE78: .4byte AnimGreenStar_Callback
@@ -10452,7 +10452,7 @@ _0815F0B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0815F0C0: .4byte sSpriteTemplate_085AD1A8
+_0815F0C0: .4byte gMiniTwinklingStarSpriteTemplate
 	thumb_func_end AnimMeteorMashStarStep
 
 	thumb_func_start AnimMeteorMashStar

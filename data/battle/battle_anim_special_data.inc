@@ -1,10 +1,7 @@
 .if .L__inc_fragment_select_dc7866d6dd89 == 1
 	@ pret/pokeemerald-jp direct xref for 0x085AD190: battle_anim_special.s: Task_ShinyStars
-	.globl gBattleAnimSpecialData_085AD190
-gBattleAnimSpecialData_085AD190:
-	@ analyzed canonical ROM range 0x085AD190-0x085AD1A7
-	.globl sSpriteTemplate_085AD190
-sSpriteTemplate_085AD190: @ 0x085AD190
+.globl gWishStarSpriteTemplate
+gWishStarSpriteTemplate: @ 0x085AD190
 	rodata_sprite_template 0x27F9, 0x27F9, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimWishStar
 .elseif .L__inc_fragment_select_dc7866d6dd89 == 2
 	@ pret/pokeemerald-jp direct xref for 0x085C6144: battle_anim_special.s: MakeCaptureStars

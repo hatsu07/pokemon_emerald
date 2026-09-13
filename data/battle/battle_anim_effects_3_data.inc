@@ -1,7 +1,7 @@
 	@ pret/pokeemerald-jp direct xref for 0x085AD1A8: battle_anim_effects_3.s: AnimMeteorMashStarStep, AnimWishStar_Step; battle_anim_special.s: Task_ShinyStars
-	.globl sSpriteTemplate_085AD1A8
+	.globl gMiniTwinklingStarSpriteTemplate
 	@ analyzed canonical ROM range 0x085AD1A8-0x085AD1BF
-sSpriteTemplate_085AD1A8: @ 0x085AD1A8
+gMiniTwinklingStarSpriteTemplate: @ 0x085AD1A8
 	rodata_sprite_template 0x27F9, 0x27F9, gOamData_AffineOff_ObjNormal_8x8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimMiniTwinklingStar
 	@ pret/pokeemerald-jp direct xref for 0x085AD1C0: battle_anim_effects_3.s: AnimTask_SpitUpDeformMon
 	.globl gBattleAnimEffects3Data_085AD1C0
@@ -49,11 +49,8 @@ gBattleAnimEffects3Data_085AD268: @ 0x085AD268
 	.2byte 0x0008, 0x0006, 0xFFFF, 0x0000, 0x000C, 0x0006, 0xFFFF, 0x0000
 	.2byte 0xD26C, 0x085A, 0xD278, 0x085A, 0xD280, 0x085A
 	@ pret/pokeemerald-jp direct xref for 0x085AD294: battle_anim_effects_3.s: AnimGreenStar
-	.globl gBattleAnimEffects3Data_085AD294
-gBattleAnimEffects3Data_085AD294:
-	@ analyzed canonical ROM range 0x085AD294-0x085AD2AB
-	.globl sSpriteTemplate_085AD294
-sSpriteTemplate_085AD294: @ 0x085AD294
+.globl gGreenStarSpriteTemplate
+gGreenStarSpriteTemplate: @ 0x085AD294
 	rodata_sprite_template 0x2801, 0x2801, gOamData_AffineOff_ObjNormal_16x16, 0x085AD288, 0, gDummySpriteAffineAnimTable, AnimGreenStar
 	@ pret/pokeemerald-jp direct xref for 0x085AD2AC: battle_anim_effects_3.s: AnimTask_DoomDesireLightBeam
 	.globl gBattleAnimEffects3Data_085AD2AC
