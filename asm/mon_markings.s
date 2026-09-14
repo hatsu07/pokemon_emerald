@@ -705,13 +705,13 @@ _08120398: .4byte sMonMarkingsMenu
 _0812039C: .4byte gMonMarkingsMenu_Gfx
 _081203A0: .4byte gMonMarkingsMenu_Pal
 _081203A4: .4byte sOamData_MenuWindow
-_081203A8: .4byte gMonMarkingsData_0857AB38
+_081203A8: .4byte sAnims_MenuWindow
 _081203AC: .4byte gDummySpriteAffineAnimTable
 _081203B0: .4byte TaskDummy7
 _081203B4: .4byte gSprites
-_081203B8: .4byte gMonMarkingsData_0857AB00
+_081203B8: .4byte sAnims_MenuSprite
 _081203BC: .4byte SpriteCB_Marking
-_081203C0: .4byte gMonMarkingsData_0857AAA8
+_081203C0: .4byte sOamData_8x8
 _081203C4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081203C8:
 	ldr r1, [r6]
@@ -947,8 +947,8 @@ CreateMonMarkingSprite:
 	.align 2, 0
 _08120570: .4byte sMonMarkings_Gfx
 _08120574: .4byte 0xFFFF0000
-_08120578: .4byte gMonMarkingsData_0857AB40
-_0812057C: .4byte gMonMarkingsData_0857ABC8
+_08120578: .4byte sOamData_MarkingCombo
+_0812057C: .4byte sAnims_MarkingCombo
 _08120580: .4byte gDummySpriteAffineAnimTable
 _08120584: .4byte TaskDummy7
 _08120588:
