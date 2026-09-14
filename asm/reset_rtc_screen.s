@@ -338,8 +338,8 @@ CreateCursor:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809E44C: .4byte gResetRtcScreenData_084E8B14
-_0809E450: .4byte gResetRtcScreenData_084E8B40
+_0809E44C: .4byte gResetRtcCursorSpritePalette
+_0809E450: .4byte gResetRtcCursorSpriteTemplate
 _0809E454: .4byte gSprites
 _0809E458: .4byte SpriteCB_ResetRtcCursor0
 _0809E45C: .4byte 0x0000FFFF
@@ -355,7 +355,7 @@ FreeCursorPalette:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809E474: .4byte gResetRtcScreenData_084E8B14
+_0809E474: .4byte gResetRtcCursorSpritePalette
 	thumb_func_end FreeCursorPalette
 
 	thumb_func_start HideChooseTimeWindow
@@ -483,7 +483,7 @@ PrintTime:
 _0809E57C: .4byte gStringVar4
 _0809E580: .4byte gStringVar1
 _0809E584: .4byte gText_ResetRtcDaySuffix
-_0809E588: .4byte gResetRtcScreenData_084E8A6F
+_0809E588: .4byte gText_ResetRtcTimeColon
 	thumb_func_end PrintTime
 
 	thumb_func_start ShowChooseTimeWindow
@@ -856,7 +856,7 @@ Task_ResetRtc_0:
 	.align 2, 0
 _0809E850: .4byte sTaskWork1
 _0809E854: .4byte gLocalTime
-_0809E858: .4byte gResetRtcScreenData_084E8A64
+_0809E858: .4byte gResetRtcChooseTimeWindowTemplate
 _0809E85C: .4byte Task_ResetRtc_1
 	thumb_func_end Task_ResetRtc_0
 
@@ -968,8 +968,8 @@ InitResetRtcScreenBgAndWindows:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809E960: .4byte gResetRtcScreenData_084E8A48
-_0809E964: .4byte gResetRtcScreenData_084E8A4C
+_0809E960: .4byte gResetRtcBgTemplate
+_0809E964: .4byte gResetRtcWindowTemplates
 	thumb_func_end InitResetRtcScreenBgAndWindows
 
 	thumb_func_start CB2_ResetRtcScreen
@@ -1129,7 +1129,7 @@ _0809EAA4: .4byte gText_PresentTime
 _0809EAA8: .4byte gLocalTime
 _0809EAAC: .4byte gText_PreviousTime
 _0809EAB0: .4byte gSaveBlock2Ptr
-_0809EAB4: .4byte gResetRtcScreenData_085CBECB
+_0809EAB4: .4byte gText_ResetRTCConfirmCancel
 _0809EAB8: .4byte gMain
 _0809EABC:
 	movs r0, #1

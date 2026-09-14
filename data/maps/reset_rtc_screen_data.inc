@@ -1,6 +1,5 @@
 	@ pret/pokeemerald-jp direct xref for 0x084E8B14: reset_rtc_screen.s: CreateCursor, FreeCursorPalette
-	.globl gResetRtcScreenData_084E8B14
-gResetRtcScreenData_084E8B14: @ 0x084E8B14
+	.globl gResetRtcCursorSpritePalette @ 0x084E8B14
 gResetRtcCursorSpritePalette: @ 0x084E8B14
 	rodata_sprite_palette gResetRtcCursorPalette, 0x1000
 
@@ -19,8 +18,7 @@ gResetRtcCursorAnims: @ 0x084E8B34
 	.4byte gResetRtcCursorAnim_Blink
 	.4byte gResetRtcCursorAnim_Confirm
 	@ pret/pokeemerald-jp direct xref for 0x084E8B40: reset_rtc_screen.s: CreateCursor
-	.globl gResetRtcScreenData_084E8B40
-gResetRtcScreenData_084E8B40: @ 0x084E8B40
+	.globl gResetRtcCursorSpriteTemplate @ 0x084E8B40
 	@ analyzed canonical ROM range 0x084E8B40-0x084E8B57
 gResetRtcCursorSpriteTemplate: @ 0x084E8B40
 	rodata_sprite_template 0xFFFF, 0x1000, gResetRtcCursorOam, gResetRtcCursorAnims, gResetRtcCursorFrameImages, gDummySpriteAffineAnimTable, SpriteCallbackDummy
