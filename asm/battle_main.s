@@ -9802,7 +9802,7 @@ _0803B510: .4byte gBattlerByTurnOrder
 _0803B514: .4byte gChosenActionByBattler
 _0803B518: .4byte gChosenMoveByBattler
 _0803B51C: .4byte gAbsentBattlerFlags
-_0803B520: .4byte gBattleMainData_085AB3BD
+_0803B520: .4byte gText_EmptyString3
 _0803B524: .4byte sRuntimeWork2
 _0803B528: .4byte HandleTurnActionSelectionState
 _0803B52C: .4byte gBattleCommunication
@@ -10084,7 +10084,7 @@ _0803B770: .4byte gBattleResults
 _0803B774: .4byte gBattleStruct
 _0803B778: .4byte gBattlersCount
 _0803B77C: .4byte gAbsentBattlerFlags
-_0803B780: .4byte gBattleMainData_085AB3BD
+_0803B780: .4byte gText_EmptyString3
 _0803B784: .4byte gChosenActionByBattler
 _0803B788: .4byte gChosenMoveByBattler
 _0803B78C: .4byte sRuntimeWork2

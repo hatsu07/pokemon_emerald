@@ -52,14 +52,16 @@ gBattleStringJP_PKMNHUNGONWITHX: @ 0x085AB3AD
 	.if (. - gBattleStringJP_PKMNHUNGONWITHX) < 0x10
 	.space 0x10 - (. - gBattleStringJP_PKMNHUNGONWITHX)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085AB3BD: battle_main.s: BattleTurnPassed, TryDoEventsBeforeFirstTurn
-	.globl gBattleMainData_085AB3BD
-gBattleMainData_085AB3BD:
-	.globl gBattleMainData_085AB3BD
-	@ analyzed canonical ROM range 0x085AB3BD-0x085AB3DB
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x1F bytes=31
-	.byte 0x00, 0xFF, 0x0A, 0x0A, 0x44, 0x00, 0x9A, 0xAE, 0x79, 0x2D, 0x00, 0x15, 0x3A, 0x29, 0x2E, 0x41
+	@ pret/pokeemerald STRINGID_EMPTYSTRING3; used by battle_main and gBattleStringsTable + 0x490.
+	.globl gText_EmptyString3
+gText_EmptyString3: @ 0x085AB3BD
+	@ JP empty-display string payload (localized as 0x00, EOS).
+	.byte 0x00, 0xFF
+	.if (. - gText_EmptyString3) != 0x2
+	.error "gText_EmptyString3 must remain 0x2 bytes"
+	.endif
+	@ 0x085AB3BF: gBattleStringJP_YOUTHROWABALLNOWRIGHT semantic alias already resolves here.
+	.byte 0x0A, 0x0A, 0x44, 0x00, 0x9A, 0xAE, 0x79, 0x2D, 0x00, 0x15, 0x3A, 0x29, 0x2E, 0x41
 	.byte 0x18, 0xFE, 0x4A, 0x08, 0xB0, 0xB0, 0x00, 0x24, 0x50, 0x13, 0x20, 0x29, 0x26, 0xAB, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085AB3DC: battle_message.s: BufferStringBattle, ExpandBattleTextBuffPlaceholders; evolution_scene.s: Task_EvolutionScene, Task_TradeEvolutionScene
 	.globl gBattleStringsTable
@@ -384,7 +386,7 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gBattleStringJP_PKMNSITEMRESTOREDHPALITTLE @ +0x484
 	.4byte gBattleStringJP_ITEMALLOWSONLYYMOVE @ +0x488
 	.4byte gBattleStringJP_PKMNHUNGONWITHX @ +0x48C
-	.4byte gBattleMainData_085AB3BD @ +0x490
+	.4byte gText_EmptyString3 @ +0x490 @ STRINGID_EMPTYSTRING3
 	@ ANALYSIS: POINTER_TABLE entries=7 size=0x1C
 	.4byte gBattleStringJP_PKMNSXPREVENTSBURNS
 	.4byte gBattleStringJP_PKMNSXBLOCKSY
