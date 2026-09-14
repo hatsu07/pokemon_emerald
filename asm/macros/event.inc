@@ -276,9 +276,17 @@
 .set SPECIAL_sp02A_crash_sound, 0x002A
 .set SPECIAL_HasEnoughMonsForDoubleBattle, 0x003D
 .set SPECIAL_TurnOffTVScreen, 0x003E
+.set SPECIAL_DoTVShow, 0x003F
+.set SPECIAL_DoPokeNews, 0x0040
+.set SPECIAL_FindRandomTVShowOnTheAir, 0x0041
+.set SPECIAL_GetSelectedTVShowType, 0x0042
 .set SPECIAL_InterviewBefore, 0x0043
 .set SPECIAL_InterviewAfter, 0x0044
 .set SPECIAL_SetContestCategoryStringVarForInterview, 0x0046
+.set SPECIAL_GetNonMassOutbreakTVShowIfNeeded, 0x0047
+.set SPECIAL_CheckForBigMovieOrEmergencyNewsOnTV, 0x0049
+.set SPECIAL_GetMomOrDadStringForTVMessage, 0x004A
+.set SPECIAL_ResetTVShowState, 0x004B
 .set SPECIAL_SetContestTrainerGfxIds, 0x0053
 .set SPECIAL_DoWateringBerryTreeAnim, 0x005E
 .set SPECIAL_ScrSpecial_SetMauvilleOldManEventObjGfx, 0x0068
@@ -313,6 +321,8 @@
 .set SPECIAL_RockSmashWildEncounter, 0x00AB
 .set SPECIAL_GabbyAndTyAfterInterview, 0x00AD
 .set SPECIAL_GabbyAndTyBeforeInterview, 0x00AE
+.set SPECIAL_DoTVShowInSearchOfTrainers, 0x00AF
+.set SPECIAL_IsTVShowInSearchOfTrainersAiring, 0x00B0
 .set SPECIAL_GabbyAndTySetScriptVarsToEventObjectLocalIds, 0x00B3
 .set SPECIAL_GetDaycareMonNicknames, 0x00B5
 .set SPECIAL_RejectEggFromDayCare, 0x00B7
@@ -366,6 +376,8 @@
 .set SPECIAL_SetPacifidlogTMReceivedDay, 0x014C
 .set SPECIAL_BufferLottoTicketNumber, 0x0150
 .set SPECIAL_PutFanClubSpecialOnTheAir, 0x015A
+.set SPECIAL_CheckInteractedWithFriendsDollDecor, 0x0163
+.set SPECIAL_CheckInteractedWithFriendsCushionDecor, 0x0164
 .set SPECIAL_ShouldTryGetTrainerScript, 0x0195
 .set SPECIAL_ShowMapNamePopup, 0x0197
 .set SPECIAL_BerryBlenderLinkBecomeLeader, 0x019D
