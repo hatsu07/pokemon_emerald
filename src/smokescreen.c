@@ -41,9 +41,9 @@ struct CompressedSpritePaletteJP
 };
 
 extern struct Sprite gSprites[];
-extern const struct CompressedSpriteSheetJP gSmokescreenData_082ECFA8;
-extern const struct CompressedSpritePaletteJP gSmokescreenData_082ECFB0;
-extern const u8 gSmokescreenData_082ED010[];
+extern const struct CompressedSpriteSheetJP sSmokescreenImpactSpriteSheet;
+extern const struct CompressedSpritePaletteJP sSmokescreenImpactSpritePalette;
+extern const u8 sSmokescreenImpactSpriteTemplate[];
 
 u16 GetSpriteTileStartByTag(u16 tag);
 void LoadCompressedSpriteSheetUsingHeap(const struct CompressedSpriteSheetJP *sheet);
@@ -66,34 +66,34 @@ u8 SmokescreenImpact(s16 x, s16 y, bool8 persist)
     u8 spriteId1, spriteId2, spriteId3, spriteId4;
     struct Sprite *mainSprite;
 
-    if (GetSpriteTileStartByTag(gSmokescreenData_082ECFA8.tag) == 0xFFFF)
+    if (GetSpriteTileStartByTag(sSmokescreenImpactSpriteSheet.tag) == 0xFFFF)
     {
-        LoadCompressedSpriteSheetUsingHeap(&gSmokescreenData_082ECFA8);
-        LoadCompressedSpritePaletteUsingHeap(&gSmokescreenData_082ECFB0);
+        LoadCompressedSpriteSheetUsingHeap(&sSmokescreenImpactSpriteSheet);
+        LoadCompressedSpritePaletteUsingHeap(&sSmokescreenImpactSpritePalette);
     }
 
     mainSpriteId = CreateInvisibleSpriteWithCallback(SpriteCB_SmokescreenImpactMain);
     mainSprite = &gSprites[mainSpriteId];
     mainSprite->data[1] = persist;
 
-    spriteId1 = CreateSprite(gSmokescreenData_082ED010, x - 16, y - 16, 2);
+    spriteId1 = CreateSprite(sSmokescreenImpactSpriteTemplate, x - 16, y - 16, 2);
     gSprites[spriteId1].data[0] = mainSpriteId;
     mainSprite->data[0]++;
     AnimateSprite(&gSprites[spriteId1]);
 
-    spriteId2 = CreateSprite(gSmokescreenData_082ED010, x, y - 16, 2);
+    spriteId2 = CreateSprite(sSmokescreenImpactSpriteTemplate, x, y - 16, 2);
     gSprites[spriteId2].data[0] = mainSpriteId;
     mainSprite->data[0]++;
     StartSpriteAnim(&gSprites[spriteId2], 1);
     AnimateSprite(&gSprites[spriteId2]);
 
-    spriteId3 = CreateSprite(gSmokescreenData_082ED010, x - 16, y, 2);
+    spriteId3 = CreateSprite(sSmokescreenImpactSpriteTemplate, x - 16, y, 2);
     gSprites[spriteId3].data[0] = mainSpriteId;
     mainSprite->data[0]++;
     StartSpriteAnim(&gSprites[spriteId3], 2);
     AnimateSprite(&gSprites[spriteId3]);
 
-    spriteId4 = CreateSprite(gSmokescreenData_082ED010, x, y, 2);
+    spriteId4 = CreateSprite(sSmokescreenImpactSpriteTemplate, x, y, 2);
     gSprites[spriteId4].data[0] = mainSpriteId;
     mainSprite->data[0]++;
     StartSpriteAnim(&gSprites[spriteId4], 3);
@@ -106,8 +106,8 @@ void SpriteCB_SmokescreenImpactMain(struct Sprite *sprite)
 {
     if (sprite->data[0] == 0)
     {
-        FreeSpriteTilesByTag(gSmokescreenData_082ECFA8.tag);
-        FreeSpritePaletteByTag(gSmokescreenData_082ECFB0.tag);
+        FreeSpriteTilesByTag(sSmokescreenImpactSpriteSheet.tag);
+        FreeSpritePaletteByTag(sSmokescreenImpactSpritePalette.tag);
         if (sprite->data[1] == 0)
             DestroySprite(sprite);
         else
