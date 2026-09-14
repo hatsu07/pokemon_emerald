@@ -1,9 +1,9 @@
 	@ pret/pokeemerald-jp direct xref for 0x0857AC08: mauville_old_man.s: SetupBard
-	.globl gMauvilleOldManData_0857AC08
-gMauvilleOldManData_0857AC08: @ 0x0857AC08
+	.globl sDefaultBardSongLyrics
+sDefaultBardSongLyrics: @ 0x0857AC08
 	@ analyzed canonical ROM range 0x0857AC08-0x0857AC13
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0xC entries=6
+	@ upstream static const u16 sDefaultBardSongLyrics[NUM_BARD_SONG_WORDS]
+	@ six Easy Chat word IDs copied by SetupBard
 	.2byte 0x201E, 0x1A1A, 0x0A0F, 0x201A, 0x2696, 0x26A5
     .globl sGiddyAdjectives
 sGiddyAdjectives: @ 0x0857AC14
@@ -75,15 +75,11 @@ sStorytellerStories: @ 0x0857AC6C
 	storyteller_story 0x2E, 1, MauvilleCity_PokemonCenter_1F_Text_WonLotteryTitle, MauvilleCity_PokemonCenter_1F_Text_WonLotteryAction, MauvilleCity_PokemonCenter_1F_Text_WonLotteryStory @ GAME_STAT_WON_POKEMON_LOTTERY
 	storyteller_story 0x2F, 1, MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTitle, MauvilleCity_PokemonCenter_1F_Text_UsedDaycareAction, MauvilleCity_PokemonCenter_1F_Text_UsedDaycareStory @ GAME_STAT_USED_DAYCARE
 	storyteller_story 0x30, 1, MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTitle, MauvilleCity_PokemonCenter_1F_Text_RodeCableCarAction, MauvilleCity_PokemonCenter_1F_Text_RodeCableCarStory @ GAME_STAT_RODE_CABLE_CAR
-	.globl gMauvilleOldManData_0857AE9C
-gMauvilleOldManData_0857AE9C: @ 0x0857AE9C
-	@ analyzed canonical ROM range 0x0857AE9C-0x0857AEAB
-	@ pointer/nullable table
-	@ ANALYSIS: U32_TABLE size=0x10 entries=4
-	.4byte 0x00000131 @ +0x0
-	.4byte MauvilleCity_PokemonCenter_1F_Text_RodeCableCarStory + 0x4F @ +0x4
-	.4byte MauvilleOldMan_Text_BathedInHotSprings @ +0x8
-	.4byte MauvilleOldMan_Text_BathedInHotSpringsStory @ +0xC
-	@ Resolved pointer table; original ROM range 0x57AEAC..0x57AEB3.
-	.4byte ABILITY_TRACE
-	.4byte TYPE_STEEL
+	@ Final entry of sStorytellerStories (index 35): GAME_STAT_ENTERED_HOT_SPRINGS
+	@ The title address is preserved with the existing exact local expression.
+	storyteller_story 0x31, 1, MauvilleCity_PokemonCenter_1F_Text_RodeCableCarStory + 0x4F, MauvilleOldMan_Text_BathedInHotSprings, MauvilleOldMan_Text_BathedInHotSpringsStory
+	.globl sNumStories
+sNumStories: @ 0x0857AEAC
+	.4byte 36 @ ARRAY_COUNT(sStorytellerStories)
+sUnused: @ 0x0857AEB0
+	.4byte 8
