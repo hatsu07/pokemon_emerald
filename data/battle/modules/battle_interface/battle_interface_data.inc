@@ -1,16 +1,10 @@
-	@ pret/pokeemerald-jp direct xref for 0x085ABC38: battle_interface.s: AddTextPrinterAndCreateWindowOnHealthbox
-	.globl gBattleInterfaceData_085ABC38
-gBattleInterfaceData_085ABC38: @ 0x085ABC38
-	@ analyzed canonical ROM range 0x085ABC38-0x085ABC3A
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x3 bytes=3
-	.byte 0xFC, 0x02, 0x02
-	@ src/battle_message.c:1475 gText_SafariBalls
-	@ Preserve exact byte length: semantic suffix text pointer.
+	@ src/battle_message.c canonical gText_SafariBalls
+	@ Full JP string begins with {HIGHLIGHT DARK_GRAY}; preserve exact split payload.
 	.globl gText_SafariBalls
-gText_SafariBalls: @ 0x085ABC3B
+gText_SafariBalls: @ 0x085ABC38
+	.byte 0xFC, 0x02, 0x02 @ {HIGHLIGHT DARK_GRAY}
 	.string "サファリボール{EOS}"
-	.if (. - gText_SafariBalls) != 0x8
+	.if (. - gText_SafariBalls) != 0xB
 	.error "gText_SafariBalls must retain its original byte length"
 	.endif
 
