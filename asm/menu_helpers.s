@@ -802,8 +802,8 @@ LoadListMenuArrowsGfx:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08122348: .4byte gMenuHelpersData_0857B0E4
-_0812234C: .4byte gMenuHelpersData_0857B0EC
+_08122348: .4byte sSpriteSheet_SwapLine
+_0812234C: .4byte sSpritePalette_SwapLine
 	thumb_func_end LoadListMenuArrowsGfx
 
 	thumb_func_start CreateSwapLineSprites
@@ -860,7 +860,7 @@ _081223A8:
 	bx r0
 	.align 2, 0
 _081223B4: .4byte gSprites
-_081223B8: .4byte gMenuHelpersData_0857B0F4
+_081223B8: .4byte sSpriteTemplate_SwapLine
 	thumb_func_end CreateSwapLineSprites
 
 	thumb_func_start DestroySwapLineSprites
