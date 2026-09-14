@@ -6,8 +6,8 @@ sSetupInfos: @ 0x0890ED54
 	@ Entry 0: MX29L010; entry 1: LE26FV10N1TS; entry 2: DefaultFlash fallback.
 	@ IdentifyFlash advances by one pointer and stops when makerId == 0.
 	.4byte MX29L010
-	.4byte 0x0890EE3C @ LE26FV10N1TS; semantic label not yet present in this JP build
-	.4byte 0x0890EDD0 @ DefaultFlash; makerId == 0 fallback, semantic label not yet present
+	.4byte LE26FV10N1TS
+	.4byte DefaultFlash @ makerId == 0 fallback
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED60 size=0x4 source=v54_multi_pointer
 	.4byte sSetupInfos
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED64 size=0x4 source=v54_multi_pointer
