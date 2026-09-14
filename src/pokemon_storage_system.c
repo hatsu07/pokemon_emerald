@@ -112,8 +112,8 @@ extern struct StoragePcTask gTasks[];
 extern struct StoragePcMainInput gMain;
 extern struct StoragePcPaletteFade gPaletteFade;
 extern const struct StoragePcMenuText gPokemonStorageMainMenuTexts[];
-extern const u8 gPokemonStorageSystemData_085CB534[];
-extern const u8 gPokemonStorageSystemData_085CB55C[];
+extern const u8 gText_JustOnePkmn[];
+extern const u8 gText_PartyFull[];
 
 void CreatePokemonStorageMainMenu(u8 whichMenu, s16 *windowIdPtr);
 void LoadMessageBoxAndBorderGfx(void);
@@ -433,7 +433,7 @@ void Task_PokemonStorageSystemPC(u8 taskId)
             {
                 FillWindowPixelBuffer(0, 0x11);
                 AddTextPrinterParameterized2(
-                    0, 1, gPokemonStorageSystemData_085CB55C,
+                    0, 1, gText_PartyFull,
                     0, 0, 2, 1, 3);
                 task->tState = STORAGE_PC_STATE_ERROR_MSG;
             }
@@ -442,7 +442,7 @@ void Task_PokemonStorageSystemPC(u8 taskId)
             {
                 FillWindowPixelBuffer(0, 0x11);
                 AddTextPrinterParameterized2(
-                    0, 1, gPokemonStorageSystemData_085CB534,
+                    0, 1, gText_JustOnePkmn,
                     0, 0, 2, 1, 3);
                 task->tState = STORAGE_PC_STATE_ERROR_MSG;
             }

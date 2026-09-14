@@ -620,15 +620,15 @@ gText_MoveItemsDescription: @ 0x085CB4F2
 gText_SeeYaDescription: @ 0x085CB50C
 	.string "ひとつ　まえの　メニューに　もどります\n　　　　　　　　　　　　　　　　　　　{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x085CB534: pokemon_storage_system.s: Task_PokemonStorageSystemPC
-	.globl gPokemonStorageSystemData_085CB534
-gPokemonStorageSystemData_085CB534: @ 0x085CB534
+	.globl gText_JustOnePkmn
+gText_JustOnePkmn: @ 0x085CB534
 	@ analyzed canonical ROM range 0x085CB534-0x085CB55B
 	@ Decoded text fragment; byte-verified against linked ROM
 	@ ANALYSIS: U8_DATA size=0x28 bytes=40
 	.string "てもちポケモンが　1ひきしかいません！\n　　　　　　　　　　　　　　　　　　　{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x085CB55C: pokemon_storage_system.s: Task_PokemonStorageSystemPC
-	.globl gPokemonStorageSystemData_085CB55C
-gPokemonStorageSystemData_085CB55C: @ 0x085CB55C
+	.globl gText_PartyFull
+gText_PartyFull: @ 0x085CB55C
 	@ analyzed canonical ROM range 0x085CB55C-0x085CB583
 	@ Decoded text fragment; byte-verified against linked ROM
 	@ ANALYSIS: U8_DATA size=0x28 bytes=40
