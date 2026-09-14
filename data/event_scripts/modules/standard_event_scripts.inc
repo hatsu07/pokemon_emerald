@@ -140,10 +140,8 @@ Std_EventScript_StartWiredTrainerBattle: @ 0x082423EE
 	cmdD9
 	.globl Std_EventScript_EndTrainerBattle
 Std_EventScript_EndTrainerBattle:
-	.byte 0x25 @ special 0x0038; no matching SPECIAL_* constant
-	.2byte 0x0038
-	.byte 0x25 @ special 0x0037; no matching SPECIAL_* constant
-	.2byte 0x0037
+	special SetUpTrainerEncounterMusic
+	special EndTrainerApproach
 	waitstate
 	goto Std_EventScript_BeginTrainerBattle
 	.globl Std_EventScript_StartTrainerApproachBattle
@@ -154,13 +152,11 @@ Std_EventScript_StartTrainerApproachBattle: @ 0x082423FC
 	faceplayer
 	applymovement 0x800F, 0x082424D4
 	waitmovement 0x0000
-	specialvar_ 0x800D, 0x0036
+	specialvar 0x800D, GetTrainerFlag
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x05, Std_EventScript_GotoTrainerPostBattleScript
-	.byte 0x25 @ special 0x0038; no matching SPECIAL_* constant
-	.2byte 0x0038
-	.byte 0x25 @ special 0x0139; no matching SPECIAL_* constant
-	.2byte 0x0139
+	special SetUpTrainerEncounterMusic
+	special SetUpTrainerMovement
 	goto Std_EventScript_BeginTrainerBattle
 	.globl Std_EventScript_GotoTrainerPostBattleScript
 Std_EventScript_GotoTrainerPostBattleScript:
@@ -172,22 +168,18 @@ Std_EventScript_StartTrainerApproachRematchBattle: @ 0x08242424
 	lock
 	faceplayer
 	call Std_EventScript_WaitTrainerApproachMovement
-	specialvar_ 0x800D, 0x0036
+	specialvar 0x800D, GetTrainerFlag
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x05, Std_EventScript_GotoTrainerRematchPostBattleScript
-	.byte 0x25 @ special 0x003D; no matching SPECIAL_* constant
-	.2byte 0x003D
+	special HasEnoughMonsForDoubleBattle
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x05, Std_EventScript_ShowTrainerApproachRematchDeclined
-	.byte 0x25 @ special 0x0038; no matching SPECIAL_* constant
-	.2byte 0x0038
-	.byte 0x25 @ special 0x0139; no matching SPECIAL_* constant
-	.2byte 0x0139
+	special SetUpTrainerEncounterMusic
+	special SetUpTrainerMovement
 	goto Std_EventScript_BeginTrainerBattle
 	.globl Std_EventScript_ShowTrainerApproachRematchDeclined
 Std_EventScript_ShowTrainerApproachRematchDeclined:
-	.byte 0x25 @ special 0x0035; no matching SPECIAL_* constant
-	.2byte 0x0035
+	special ShowTrainerCantBattleSpeech
 	waitmessage
 	waitbuttonpress
 	release
@@ -200,8 +192,7 @@ Std_EventScript_StartTrainerBattleAfterApproach: @ 0x0824245C
 	@ Decoded event bytecode: exact ROM size 0xF
 	applymovement 0x800F, 0x082424D4
 	waitmovement 0x0000
-	.byte 0x25 @ special 0x0038; no matching SPECIAL_* constant found
-	.2byte 0x0038
+	special SetUpTrainerEncounterMusic
 	trainerbattlebegin
 	gotopostbattlescript
 	.globl Std_EventScript_StartDoubleTrainerApproachBattle
@@ -209,19 +200,15 @@ Std_EventScript_StartDoubleTrainerApproachBattle: @ 0x0824246B
 	@ Embedded ROM bytes: file offset 0x24246B, size 0x27
 	@ ANALYSIS: EVENT_SCRIPT_CFG_DECODED size=0x27
 	call Std_EventScript_WaitTrainerApproachMovement
-	specialvar_ 0x800D, 0x003A
+	specialvar 0x800D, IsTrainerReadyForRematch
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, Std_EventScript_GotoDoubleTrainerPostBattleScript
-	.byte 0x25 @ special 0x0038; no matching SPECIAL_* constant
-	.2byte 0x0038
-	.byte 0x25 @ special 0x0139; no matching SPECIAL_* constant
-	.2byte 0x0139
-	.byte 0x25 @ special 0x0034; no matching SPECIAL_* constant
-	.2byte 0x0034
+	special SetUpTrainerEncounterMusic
+	special SetUpTrainerMovement
+	special ShowTrainerIntroSpeech
 	waitmessage
 	waitbuttonpress
-	.byte 0x25 @ special 0x003B; no matching SPECIAL_* constant
-	.2byte 0x003B
+	special BattleSetup_StartRematchBattle
 	waitstate
 	releaseall
 	end
@@ -232,23 +219,18 @@ Std_EventScript_GotoDoubleTrainerPostBattleScript:
 Std_EventScript_StartDoubleTrainerApproachRematchBattle: @ 0x08242492
 	@ Embedded ROM bytes: file offset 0x242492, size 0x9C
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x98 residual=0x4
-	specialvar_ 0x800D, 0x003A
+	specialvar 0x800D, IsTrainerReadyForRematch
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, Std_EventScript_GotoDoubleTrainerRematchPostBattleScript
-	.byte 0x25 @ special 0x003D; no matching SPECIAL_* constant
-	.2byte 0x003D
+	special HasEnoughMonsForDoubleBattle
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x05, Std_EventScript_ShowDoubleTrainerRematchDeclined
-	.byte 0x25 @ special 0x0038; no matching SPECIAL_* constant
-	.2byte 0x0038
-	.byte 0x25 @ special 0x0139; no matching SPECIAL_* constant
-	.2byte 0x0139
-	.byte 0x25 @ special 0x0034; no matching SPECIAL_* constant
-	.2byte 0x0034
+	special SetUpTrainerEncounterMusic
+	special SetUpTrainerMovement
+	special ShowTrainerIntroSpeech
 	waitmessage
 	waitbuttonpress
-	.byte 0x25 @ special 0x003B; no matching SPECIAL_* constant
-	.2byte 0x003B
+	special BattleSetup_StartRematchBattle
 	waitstate
 	releaseall
 	end
@@ -257,8 +239,7 @@ Std_EventScript_GotoDoubleTrainerRematchPostBattleScript:
 	gotopostbattlescript
 	.globl Std_EventScript_ShowDoubleTrainerRematchDeclined
 Std_EventScript_ShowDoubleTrainerRematchDeclined:
-	.byte 0x25 @ special 0x0035; no matching SPECIAL_* constant
-	.2byte 0x0035
+	special ShowTrainerCantBattleSpeech
 	waitmessage
 	waitbuttonpress
 	release
@@ -273,19 +254,17 @@ Std_EventScript_WaitTrainerApproachMovement:
 	.byte 0x59, 0xFE
 	.globl Std_EventScript_BeginTrainerBattle
 Std_EventScript_BeginTrainerBattle:
-	.byte 0x25 @ special 0x0034; no matching SPECIAL_* constant
-	.2byte 0x0034
+	special ShowTrainerIntroSpeech
 	waitmessage
 	waitbuttonpress
-	.byte 0x25 @ special 0x0208; no matching SPECIAL_* constant
-	.2byte 0x0208
+	special TryPrepareSecondApproachingTrainer
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, Std_EventScript_EndTrainerBattle
 	goto Std_EventScript_ResumeTrainerBattle
 	.globl Std_EventScript_ResumeTrainerBattle
 Std_EventScript_ResumeTrainerBattle:
 	trainerbattlebegin
-	specialvar_ 0x800D, 0x0033
+	specialvar 0x800D, GetTrainerBattleMode
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, Std_EventScript_GotoTrainerBeatenScript
 	compare_var_to_value 0x800D, 0x0002
@@ -492,8 +471,7 @@ EventScript_ResetAllMapFlags:
 	setflag 0x0050
 	call Std_MsgboxAutocloseDispatch
 	end
-	.byte 0x25 @ special 0x0154; no matching SPECIAL_* constant
-	.2byte 0x0154
+	special SetChampionSaveWarp
 	setflag 0x087F
 	call Std_ClearBattleFrontierChallengeFlags
 	compare_var_to_value 0x40CC, 0x0000
@@ -511,8 +489,7 @@ EventScript_ResetAllMapFlags:
 	setflag 0x02CD
 	clearflag 0x02EB
 	setflag 0x03CB
-	.byte 0x25 @ special 0x00A9; no matching SPECIAL_* constant
-	.2byte 0x00A9
+	special UpdateTrainerFanClubGameClear
 	checkflag 0x0123
 	call_if 0x00, Std_ResetPlayerHouseSSTicketEventVars
 	checkflag 0x012A
@@ -635,7 +612,7 @@ Std_SetMrBrineyStateRoute104:
 	lock
 	faceplayer
 	setvar 0x8004, 0x0000
-	specialvar_ 0x800D, 0x01D6
+	specialvar 0x800D, CountPlayerTrainerStars
 	compare_var_to_value 0x800D, 0x0004
 	goto_if 0x01, 0x08242B02
 	loadword 0x00, gText_WouldYouLikeToRestYourPkmn
@@ -678,13 +655,12 @@ Std_PokemonCenterMessageIllTakeYourPkmn:
 	waitfieldeffect 0x0019
 	applymovement 0x800B, 0x0824362D
 	waitmovement 0x0000
-	.byte 0x25 @ special 0x0000; no matching SPECIAL_* constant
-	.2byte 0x0000
+	special HealPlayerParty
 	return
-	specialvar_ 0x800D, 0x0200
+	specialvar 0x800D, PlayerNotAtTrainerHillEntrance
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x08242A7C
-	specialvar_ 0x800D, 0x01A2
+	specialvar 0x800D, CopyUnionRoomTradeStateString
 	copyvar 0x8008, 0x800D
 	compare_var_to_value 0x8008, 0x0000
 	goto_if 0x01, 0x08242A7C
@@ -761,7 +737,7 @@ Std_PokemonCenterMessageIllTakeYourPkmn:
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_RANGE addr=0x08242ADC size=0x1 source=v41_hidden_entry_bulk
 	@ return @ 0x08242ADC
 	return
-	specialvar_ 0x800D, 0x0133
+	specialvar 0x800D, IsPokerusInParty
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, 0x08242AF9
 	compare_var_to_value 0x800D, 0x0000
@@ -898,7 +874,7 @@ Common_EventScript_FindItem: @ 0x08242D49
 Common_EventScript_FindItemSucceeded:
 	copyvar 0x8008, 0x8004
 	copyvar 0x8004, 0x8005
-	specialvar_ 0x800D, 0x019B
+	specialvar 0x800D, BufferTMHMMoveName
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, Common_EventScript_FindTMHM
 	compare_var_to_value 0x800D, 0x0000
@@ -925,10 +901,8 @@ Common_EventScript_PutFoundItemInPocket:
 	copyvar 0x8004, 0x8008
 	loadword 0x00, gText_PutItemInPocket
 	callstd 0x04
-	.byte 0x25 @ special 0x0155; no matching SPECIAL_* constant
-	.2byte 0x0155
-	.byte 0x25 @ special 0x0096; no matching SPECIAL_* constant
-	.2byte 0x0096
+	special TryPutTreasureInvestigatorsOnAir
+	special SetFlagInVar
 	releaseall
 	end
 	.globl Common_EventScript_FindItemBagFull
@@ -954,8 +928,7 @@ Common_EventScript_FindItemBagFull:
 .LResidualEvent_08242E0F:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
-	.byte 0x25 @ special 0x001B; no matching SPECIAL_* constant proven
-	.2byte 0x001B
+	special RecordMixingPlayerSpotTriggered
 	waitstate
 	lock
 	faceplayer
@@ -970,8 +943,7 @@ Common_EventScript_PlayerPCAndSigns: @ 0x08242E1E
 	@ Decoded event bytecode: exact ROM size 0x10E
 	lockall
 	setvar 0x8004, 0x0000
-	.byte 0x25 @ special 0x00D6; no matching SPECIAL_* constant found
-	.2byte 0x00D6
+	special DoLotteryCornerComputerEffect
 	playse 0x0004
 	loadword 0x00, CommonPC_Text_PlayerBootedUpPC
 	callstd 0x04
@@ -981,8 +953,7 @@ Common_EventScript_PlayerPCAndSigns: @ 0x08242E1E
 Common_EventScript_PlayerPCMenu:
 	message gText_WhichPCShouldBeAccessed
 	waitmessage
-	.byte 0x25 @ special 0x0106; no matching SPECIAL_* constant found
-	.2byte 0x0106
+	special ScriptMenu_CreatePCMultichoice
 	waitstate
 	goto Common_EventScript_HandlePlayerPCChoice
 	end
@@ -1005,8 +976,7 @@ Common_EventScript_OpenPlayersPC:
 	playse 0x0002
 	loadword 0x00, gText_AccessedPlayersPC
 	callstd 0x04
-	.byte 0x25 @ special 0x00FA; no matching SPECIAL_* constant found
-	.2byte 0x00FA
+	special PlayerPC
 	waitstate
 	goto Common_EventScript_PlayerPCMenu
 	end
@@ -1019,8 +989,7 @@ Common_EventScript_OpenPokemonStorageSystem:
 	call_if 0x01, Common_EventScript_AccessLanettesPC
 	loadword 0x00, gText_StorageSystemOpened
 	callstd 0x04
-	.byte 0x25 @ special 0x003C; no matching SPECIAL_* constant found
-	.2byte 0x003C
+	special ShowPokemonStorageSystemPC
 	waitstate
 	goto Common_EventScript_PlayerPCMenu
 	end
@@ -1038,8 +1007,7 @@ Common_EventScript_AccessLanettesPC:
 Common_EventScript_ClosePlayerPC:
 	setvar 0x8004, 0x0000
 	playse 0x0003
-	.byte 0x25 @ special 0x00D7; no matching SPECIAL_* constant found
-	.2byte 0x00D7
+	special DoPCTurnOffEffect
 	releaseall
 	end
 	.globl Common_EventScript_OpenHallOfFamePC
@@ -1047,8 +1015,7 @@ Common_EventScript_OpenHallOfFamePC:
 	checkflag 0x0864
 	goto_if 0x00, Common_EventScript_ClosePlayerPC
 	playse 0x0002
-	.byte 0x25 @ special 0x0107; no matching SPECIAL_* constant found
-	.2byte 0x0107
+	special AccessHallOfFamePC
 	waitstate
 	goto Common_EventScript_HandlePlayerPCChoice
 	end
@@ -1061,8 +1028,7 @@ Common_EventScript_OpenHallOfFamePC:
 	.globl Std_EventScript_ShowEasyChatScreen
 Std_EventScript_ShowEasyChatScreen:
 	fadescreen 0x01
-	.byte 0x25 @ special 0x005F; no matching SPECIAL_* constant found
-	.2byte 0x005F
+	special ShowEasyChatScreen
 	fadescreen 0x00
 	return
 	clearflag 0x030D
@@ -1070,8 +1036,7 @@ Std_EventScript_ShowEasyChatScreen:
 	return
 	dotimebasedevents
 	setvar 0x8004, 0x0000
-	.byte 0x25 @ special 0x007E; no matching SPECIAL_* constant found
-	.2byte 0x007E
+	special BufferTrendyPhraseString
 	return
 	copyvar 0x8008, 0x4096
 	setvar 0x4096, 0x0000
@@ -1261,8 +1226,7 @@ Std_SetSavedTrainerFlagsGroup8:
 	fadescreen 0x01
 	playfanfare 0x0170
 	waitfanfare
-	.byte 0x25 @ special 0x0000; no matching SPECIAL_* constant found
-	.2byte 0x0000
+	special HealPlayerParty
 	fadescreen 0x00
 	return
 	.globl EventScript_RegionMap
@@ -1275,8 +1239,7 @@ EventScript_RegionMap: @ 0x0824311B
 	@ ANALYSIS: CLEAN_CFG_RECOVERY addr=0x08243122 size=0xB8 commands=6
 	callstd 0x04
 	fadescreen 0x01
-	.byte 0x25 @ special 0x00FB; no matching SPECIAL_* constant
-	.2byte 0x00FB
+	special FieldShowRegionMap
 	waitstate
 	releaseall
 	end
@@ -1352,13 +1315,12 @@ Std_SetRegionMapStoryFlagGroupLate:
 	release
 	end
 	copyvar 0x8004, 0x8009
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x00D5; no matching SPECIAL_* constant
-	.2byte 0x00D5
+	special ShowPokedexRatingMessage
 	waitmessage
 	waitbuttonpress
 	return
 	setvar 0x8004, 0x0000
-	specialvar_ 0x800D, 0x00D4
+	specialvar 0x800D, ScriptGetPokedexInfo
 	copyvar 0x8008, 0x8005
 	copyvar 0x8009, 0x8006
 	copyvar 0x800A, 0x800D
@@ -1491,8 +1453,7 @@ RusturfTunnel_Movement_082432D1: @ 0x082432D1
 	setvar 0x8005, 0x0001
 	setvar 0x8006, 0x0008
 	setvar 0x8007, 0x0005
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x0135; no matching SPECIAL_* constant
-	.2byte 0x0135
+	special ShakeCamera
 	waitstate
 	releaseall
 	end
@@ -1618,8 +1579,7 @@ Movement_0824344A:
 	.byte 0x55, 0x12, 0x54, 0x12, 0x55, 0x12, 0x54, 0x12, 0x55, 0x13, 0x54, 0x13, 0x55, 0x13, 0x54, 0x13
 	.byte 0x55, 0x14, 0x54, 0x14, 0x55, 0xFE
 	fadescreen 0x01
-	.byte 0x25 @ special 0x009E; no matching SPECIAL_* constant
-	.2byte 0x009E
+	special ChangePokemonNickname
 	waitstate
 	return
 	bufferitemname 0x00, 0x8004

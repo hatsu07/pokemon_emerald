@@ -2,10 +2,8 @@
 SecretBase_EventScript_TryUseSecretPower: @ 0x08245AA0
 	@ Embedded ROM bytes: file offset 0x245AA0, size 0x95
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x94 residual=0x1
-	.byte 0x25 @ special 0x0015; no matching SPECIAL_* constant
-	.2byte 0x0015
-	.byte 0x25 @ special 0x0007; no matching SPECIAL_* constant
-	.2byte 0x0007
+	special GetSecretBaseTypeInFrontOfPlayer
+	special CheckPlayerHasSecretBase
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, SecretBase_EventScript_TryMoveBaseHere
 	checkpartymove 0x0122
@@ -153,14 +151,11 @@ SecretBase_EventScript_CreateBaseEntrance:
 	playse 0x0009
 	setvar 0x4097, 0x0000
 	setflag 0x00AD
-	.byte 0x25 @ special 0x0006; no matching SPECIAL_* constant
-	.2byte 0x0006
-	.byte 0x25 @ special 0x0008; no matching SPECIAL_* constant
-	.2byte 0x0008
+	special SetPlayerSecretBase
+	special EnterSecretBase
 	setvar 0x8004, 0x0000
 	setvar 0x8005, 0x0000
-	.byte 0x25 @ special 0x0012; no matching SPECIAL_* constant
-	.2byte 0x0012
+	special InitSecretBaseDecorationSprites
 	setvar 0x4089, 0x0001
 	waitstate
 	end
@@ -178,16 +173,14 @@ SecretBase_EventScript_AskMakeBaseHere:
 	goto_if 0x01, .LResidualEvent_08245C5A
 	closemessage
 	playse 0x0009
-	.byte 0x25 @ special 0x0009; no matching SPECIAL_* constant
-	.2byte 0x0009
+	special ClearAndLeaveSecretBase
 	end
 .LResidualEvent_08245C5A:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
 	closemessage
 	setflag 0x0060
-	.byte 0x25 @ special 0x0018; no matching SPECIAL_* constant
-	.2byte 0x0018
+	special EnterNewlyCreatedSecretBase
 	waitstate
 	end
 .LMovement_JP_08245C63:
@@ -200,21 +193,18 @@ SecretBase_EventScript_LeaveSecretBase: @ 0x08245C66
 	lockall
 	setvar 0x4097, 0x0001
 	playse 0x0009
-	.byte 0x25 @ special 0x000B; no matching SPECIAL_* constant
-	.2byte 0x000B
+	special IsCurSecretBaseOwnedByAnotherPlayer
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SecretBase_EventScript_KeepEntranceVisible
 	clearflag 0x00AD
-	.byte 0x25 @ special 0x0008; no matching SPECIAL_* constant
-	.2byte 0x0008
+	special EnterSecretBase
 	setvar 0x4089, 0x0000
 	waitstate
 	end
 	.globl SecretBase_EventScript_KeepEntranceVisible
 SecretBase_EventScript_KeepEntranceVisible:
 	setflag 0x00AD
-	.byte 0x25 @ special 0x0008; no matching SPECIAL_* constant
-	.2byte 0x0008
+	special EnterSecretBase
 	setvar 0x4089, 0x0000
 	waitstate
 	end
@@ -226,8 +216,7 @@ SecretBase_EventScript_TryMoveBaseHere:
 	setfieldeffectargument 0x00, 0x800D
 	setorcopyvar 0x8004, 0x800D
 	lockall
-	.byte 0x25 @ special 0x0116; no matching SPECIAL_* constant
-	.2byte 0x0116
+	special GetSecretBaseNearbyMapName
 	loadword 0x00, SecretBase_Text_AlreadyHaveBaseMoveItHere
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
@@ -237,8 +226,7 @@ SecretBase_EventScript_TryMoveBaseHere:
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SecretBase_EventScript_CancelSecretPowerAction
 	fadescreenswapbuffers 0x01
-	.byte 0x25 @ special 0x0149; no matching SPECIAL_* constant
-	.2byte 0x0149
+	special MoveOutOfSecretBaseFromOutside
 	closemessage
 	fadescreenswapbuffers 0x00
 	loadword 0x00, SecretBase_Text_MoveCompleteUseSecretPower
@@ -309,8 +297,7 @@ SecretBase_EventScript_ResetDecorationPlacementVars: @ 0x08245DBB
 	@ Decoded event bytecode: exact ROM size 0x13
 	setvar 0x8004, 0x0000
 	setvar 0x8005, 0x0000
-	.byte 0x25 @ special 0x0012; no matching SPECIAL_* constant found
-	.2byte 0x0012
+	special InitSecretBaseDecorationSprites
 	setvar 0x4089, 0x0001
 	end
 	.globl SecretBase_EventScript_InitDecorationPlacement
@@ -321,8 +308,7 @@ SecretBase_EventScript_InitDecorationPlacement: @ 0x08245DCE
 	end
 	.globl SecretBase_EventScript_PlaceDecoration
 SecretBase_EventScript_PlaceDecoration:
-	.byte 0x25 @ special 0x0013; no matching SPECIAL_* constant found
-	.2byte 0x0013
+	special SetDecoration
 	end
 	.globl SecretBase_EventScript_ShowRecordMixTrainer
 SecretBase_EventScript_ShowRecordMixTrainer: @ 0x08245DDD
@@ -335,8 +321,7 @@ SecretBase_EventScript_ShowRecordMixTrainer: @ 0x08245DDD
 	end
 	.globl SecretBase_EventScript_TryNextRecordMixTrainer
 SecretBase_EventScript_TryNextRecordMixTrainer:
-	.byte 0x25 @ special 0x0017; no matching SPECIAL_* constant
-	.2byte 0x0017
+	special PutAwayDecorationIteration
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, SecretBase_EventScript_EndRecordMixTrainerSearch
 	addvar 0x8004, 0x0001
@@ -351,8 +336,7 @@ SecretBase_EventScript_TryNextRecordMixTrainer:
 SecretBase_EventScript_EndRecordMixTrainerSearch:
 	end
 	@ ANALYSIS: RESIDUAL_CFG_RECOVERY addr=0x08245E13 original_size=0x8A semantic_bytes=0x88
-	.byte 0x25 @ special 0x0011; no matching SPECIAL_* constant
-	.2byte 0x0011
+	special GetSecretBaseOwnerInteractionState
 	compare_var_to_value 0x8004, 0x0000
 	goto_if 0x01, SecretBase_EventScript_RecordMixTrainer0
 	compare_var_to_value 0x8004, 0x0001
@@ -996,12 +980,10 @@ EventScript_ShowMessage_08246316:
 	callstd 0x04
 	release
 	end
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x0010; no matching SPECIAL_* constant
-	.2byte 0x0010
+	special PrepSecretBaseBattleFlags
 	setvar 0x8004, 0x0001
 	setvar 0x8005, 0x0000
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x00EC; no matching SPECIAL_* constant
-	.2byte 0x00EC
+	special DoSpecialTrainerBattle
 	waitstate
 	compare_var_to_value 0x800D, 0x0003
 	call_if 0x01, .LClosedEvent_0824636C
@@ -1009,26 +991,22 @@ EventScript_ShowMessage_08246316:
 	call_if 0x01, .LClosedEvent_08246370
 	compare_var_to_value 0x800D, 0x0002
 	call_if 0x01, .LClosedEvent_08246374
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x0000; no matching SPECIAL_* constant
-	.2byte 0x0000
+	special HealPlayerParty
 	release
 	end
 .LClosedEvent_0824636C:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x0160; no matching SPECIAL_* constant
-	.2byte 0x0160
+	special GetSecretBaseName
 	return
 .LClosedEvent_08246370:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x0161; no matching SPECIAL_* constant
-	.2byte 0x0161
+	special WonSecretBaseBattle
 	return
 .LClosedEvent_08246374:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x0162; no matching SPECIAL_* constant
-	.2byte 0x0162
+	special CopyCurSecretBaseOwnerName_StrVar1
 	return
 

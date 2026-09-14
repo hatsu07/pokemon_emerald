@@ -20,8 +20,7 @@ IslandCave_EventScript_OpenRegiEntrance: @ 0x0821B7F4
 	goto_if 0x01, IslandCave_EventScript_ShowBigHoleInWall
 	braillemessage BrailleMessage_26377A
 	setflag 0x0002
-	.byte 0x25 @ special 0x01EF; no matching SPECIAL_* constant
-	.2byte 0x01EF
+	special ShouldDoBrailleRegicePuzzle
 	goto IslandCave_EventScript_CloseBrailleMessage
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x0821B857
 	end
@@ -38,8 +37,7 @@ IslandCave_EventScript_ShowBigHoleInWall:
 	checkflag 0x08B1
 	goto_if 0x01, IslandCave_EventScript_CloseBrailleMessage
 	setflag 0x0002
-	.byte 0x25 @ special 0x01EF; no matching SPECIAL_* constant
-	.2byte 0x01EF
+	special ShouldDoBrailleRegicePuzzle
 	goto IslandCave_EventScript_CloseBrailleMessage
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x0821B885
 	end
@@ -520,27 +518,23 @@ SealedChamber_InnerRoom_MapScripts:
 	hidebox2
 	checkflag 0x00E4
 	goto_if 0x01, .LClosedEvent_0821BB98
-	specialvar_ 0x800D, 0x0117
+	specialvar 0x800D, CheckRelicanthWailord
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, .LClosedEvent_0821BB98
 	fadeoutbgm 0x00
 	playse 0x0031
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x0130; no matching SPECIAL_* constant
-	.2byte 0x0130
+	special DoSealedChamberShakingEffect1
 	waitstate
 	delay 0x0028
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x013A; no matching SPECIAL_* constant
-	.2byte 0x013A
+	special DoSealedChamberShakingEffect2
 	waitstate
 	playse 0x0008
 	delay 0x0028
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x013A; no matching SPECIAL_* constant
-	.2byte 0x013A
+	special DoSealedChamberShakingEffect2
 	waitstate
 	playse 0x0008
 	delay 0x0028
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x013A; no matching SPECIAL_* constant
-	.2byte 0x013A
+	special DoSealedChamberShakingEffect2
 	waitstate
 	playse 0x0008
 	delay 0x0028

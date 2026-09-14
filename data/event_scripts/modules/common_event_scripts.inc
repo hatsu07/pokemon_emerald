@@ -8,8 +8,7 @@ Common_EventScript_SelectWithoutRegisteredItem: @ 0x082440DD
 Common_EventScript_WhiteOut: @ 0x082440E6
 	@ Embedded ROM bytes: file offset 0x2440E6, size 0x15F
 	lockall
-	.byte 0x25 @ special 0x00C7; no matching SPECIAL_* constant
-	.2byte 0x00C7
+	special ExecuteWhiteOut
 	waitstate
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, 0x08244103
@@ -20,14 +19,12 @@ Common_EventScript_WhiteOut: @ 0x082440E6
 	message CommonField_Text_NoPokemonCanFightWhiteOut
 	waitmessage
 	waitbuttonpress
-	.byte 0x25 @ special 0x014B; no matching SPECIAL_* constant
-	.2byte 0x014B
+	special Script_FadeOutMapMusic
 	waitstate
 	fadescreen 0x01
 	checkflag 0x006C
 	call_if 0x01, 0x0824411E
-	.byte 0x25 @ special 0x00C8; no matching SPECIAL_* constant
-	.2byte 0x00C8
+	special sp0C8_whiteout_maybe
 	waitstate
 	end
 	setrespawn 0x0010
@@ -36,28 +33,23 @@ Common_EventScript_WhiteOut: @ 0x082440E6
 	waitmessage
 	waitbuttonpress
 	setvar 0x8004, 0x0010
-	.byte 0x25 @ special 0x00EF; no matching SPECIAL_* constant
-	.2byte 0x00EF
+	special CallBattlePikeFunction
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BattleFrontier_BattlePike_EventScript_Retire
 	setvar 0x8004, 0x000C
-	.byte 0x25 @ special 0x00F0; no matching SPECIAL_* constant
-	.2byte 0x00F0
+	special CallBattlePyramidFunction
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
 	compare_var_to_value 0x800D, 0x0002
 	goto_if 0x01, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
 	setvar 0x8004, 0x000A
-	.byte 0x25 @ special 0x01F8; no matching SPECIAL_* constant
-	.2byte 0x01F8
+	special CallTrainerHillFunction
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, TrainerHill_EventScript_RecoveredLossExitPayload
-	.byte 0x25 @ special 0x014B; no matching SPECIAL_* constant
-	.2byte 0x014B
+	special Script_FadeOutMapMusic
 	waitstate
 	fadescreen 0x01
-	.byte 0x25 @ special 0x00C8; no matching SPECIAL_* constant
-	.2byte 0x00C8
+	special sp0C8_whiteout_maybe
 	waitstate
 	end
 	return
@@ -92,8 +84,7 @@ Common_EventScript_WhiteOut: @ 0x082440E6
 	copyvar 0x8004, 0x800D
 	return
 	fadescreen 0x01
-	.byte 0x25 @ special 0x01E3; no matching SPECIAL_* constant
-	.2byte 0x01E3
+	special ChangeBoxPokemonNickname
 	waitstate
 	lock
 	faceplayer
@@ -105,24 +96,24 @@ Common_EventScript_WhiteOut: @ 0x082440E6
 	checkflag 0x08AB
 	call_if 0x01, 0x08244210
 	return
-	specialvar_ 0x800D, 0x01E5
+	specialvar 0x800D, ShouldShowBoxWasFullMessage
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, 0x082441FE
 	loadword 0x00, gText_NamingScreen_SentToSomeonesPC
 	callstd 0x04
 	return
-	specialvar_ 0x800D, 0x01E4
+	specialvar 0x800D, GetPCBoxToSendMon
 	bufferboxname 0x02, 0x800D
 	loadword 0x00, gText_NamingScreen_SomeonesPCBoxFullSentToBox
 	callstd 0x04
 	return
-	specialvar_ 0x800D, 0x01E5
+	specialvar 0x800D, ShouldShowBoxWasFullMessage
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, 0x08244229
 	loadword 0x00, gText_NamingScreen_SentToLanettesPC
 	callstd 0x04
 	return
-	specialvar_ 0x800D, 0x01E4
+	specialvar 0x800D, GetPCBoxToSendMon
 	bufferboxname 0x02, 0x800D
 	loadword 0x00, gText_NamingScreen_LanettesPCBoxFullSentToBox
 	callstd 0x04
@@ -143,7 +134,7 @@ Questionnaire_EventScript_TryEnableMysteryWordFeature: @ 0x08244245
 	call Std_EventScript_ShowEasyChatScreen
 	lock
 	faceplayer
-	specialvar_ 0x8008, 0x01EA
+	specialvar 0x8008, GetMartEmployeeObjectEventId
 	compare_var_to_value 0x8004, 0x0001
 	goto_if 0x01, Questionnaire_EventScript_EnableMysteryEvent
 	compare_var_to_value 0x8004, 0x0002
@@ -627,8 +618,7 @@ Std_RegisteredInMatchCall: @ 0x08244CF3
 	.globl BattleTower_EventScript_CheckTrainerCanBattle
 BattleTower_EventScript_CheckTrainerCanBattle: @ 0x08244D10
 	@ Decoded event bytecode: exact ROM size 0x13
-	.byte 0x25 @ special 0x0195; no matching SPECIAL_* constant found
-	.2byte 0x0195
+	special ShouldTryGetTrainerScript
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BattleTower_EventScript_GoToBeatenScript
 	releaseall
@@ -643,8 +633,7 @@ BerryTreeScript: @ 0x08244D23
 	@ Embedded ROM bytes: file offset 0x244D23, size 0x17A
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: BERRY_TREE_CFG_RECOVERY addr=0x08244D23 size=0x57 source=RAW commands=18
-	.byte 0x25 @ special 0x002B; no matching SPECIAL_* constant
-	.2byte 0x002B
+	special EventObjectInteractionGetBerryTreeData
 	copyvar 0x8000, 0x8004
 	compare_var_to_value 0x8000, 0x00FF
 	goto_if 0x01, BerryTree_EventScript_EmptyTreePlot
@@ -674,7 +663,7 @@ BerryTree_EventScript_EmptyTreePlot:
 BerryTree_EventScript_CheckPlantableSoil:
 	lock
 	faceplayer
-	specialvar_ 0x800D, 0x0031
+	specialvar 0x800D, PlayerHasBerries
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BerryTree_EventScript_AskPlantBerry
 	message BerryTree_Text_ItsSoftLoamySoil
@@ -695,8 +684,7 @@ BerryTree_EventScript_AskPlantBerry:
 BerryTree_EventScript_PlantSelectedBerry:
 	fadescreen 0x01
 	closemessage
-	.byte 0x25 @ special 0x002C; no matching SPECIAL_* constant
-	.2byte 0x002C
+	special Bag_ChooseBerry
 	waitstate
 	compare_var_to_value 0x800E, 0x0000
 	goto_if 0x01, BerryTree_EventScript_Release
@@ -765,14 +753,11 @@ BerryTree_EventScript_AskPickBerry:
 	goto_if 0x01, BerryTree_EventScript_LeftUnpicked
 	.globl BerryTree_EventScript_PickBerry
 BerryTree_EventScript_PickBerry:
-	.byte 0x25 @ special 0x002E; no matching SPECIAL_* constant
-	.2byte 0x002E
+	special EventObjectInteractionPickBerryTree
 	compare_var_to_value 0x8004, 0x0000
 	goto_if 0x01, BerryTree_EventScript_BerryPocketFull
-	.byte 0x25 @ special 0x015C; no matching SPECIAL_* constant
-	.2byte 0x015C
-	.byte 0x25 @ special 0x002F; no matching SPECIAL_* constant
-	.2byte 0x002F
+	special IncrementDailyPickedBerries
+	special EventObjectInteractionRemoveBerryTree
 	message BerryTree_Text_PickedTheBerry
 	playfanfare 0x0183
 	waitmessage
@@ -798,8 +783,7 @@ BerryTree_EventScript_PickBerry:
 BerryTree_EventScript_CheckWatering: @ 0x08244E9D
 	@ Decoded event bytecode: exact ROM size 0x3B
 	lockall
-	.byte 0x25 @ special 0x002B; no matching SPECIAL_* constant found
-	.2byte 0x002B
+	special EventObjectInteractionGetBerryTreeData
 	call BerryTree_EventScript_FinishPlanting
 	releaseall
 	end
@@ -819,17 +803,14 @@ BerryTree_EventScript_CancelWatering:
 	.globl BerryTree_EventScript_WaterBerryFromOverworld
 BerryTree_EventScript_WaterBerryFromOverworld: @ 0x08244ED8
 	@ Decoded event bytecode: exact ROM size 0x2A
-	.byte 0x25 @ special 0x002B; no matching SPECIAL_* constant found
-	.2byte 0x002B
+	special EventObjectInteractionGetBerryTreeData
 	lockall
 	.globl BerryTree_EventScript_WaterBerry
 BerryTree_EventScript_WaterBerry:
 	message BerryTree_Text_WateredTheBerry
 	waitmessage
-	.byte 0x25 @ special 0x0030; no matching SPECIAL_* constant found
-	.2byte 0x0030
-	.byte 0x25 @ special 0x005E; no matching SPECIAL_* constant found
-	.2byte 0x005E
+	special EventObjectInteractionWaterBerryTree
+	special DoWateringBerryTreeAnim
 	waitstate
 	message BerryTree_Text_PlantIsDelighted
 	waitmessage
@@ -838,11 +819,9 @@ BerryTree_EventScript_WaterBerry:
 	end
 	.globl BerryTree_EventScript_FinishPlanting
 BerryTree_EventScript_FinishPlanting:
-	.byte 0x25 @ special 0x002D; no matching SPECIAL_* constant found
-	.2byte 0x002D
+	special EventObjectInteractionPlantBerryTree
 	incrementgamestat 0x03
-	.byte 0x25 @ special 0x015B; no matching SPECIAL_* constant found
-	.2byte 0x015B
+	special IncrementDailyPlantedBerries
 	message BerryTree_Text_PlantedOneBerry
 	waitmessage
 	waitbuttonpress

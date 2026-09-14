@@ -29,7 +29,7 @@ BattleFrontier_OutsideEast_EventScript_WaterSudowoodo: @ 0x08222A99
 	setflag 0x08C1
 	dowildbattle
 	clearflag 0x08C1
-	specialvar_ 0x800D, 0x00B4
+	specialvar 0x800D, GetBattleOutcome
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BattleFrontier_OutsideEast_EventScript_DefeatedSudowoodo
 	compare_var_to_value 0x800D, 0x0004

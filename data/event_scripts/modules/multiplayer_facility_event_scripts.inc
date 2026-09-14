@@ -228,11 +228,11 @@ CableClub_EventScript_CheckMysteryEventLink:
 	setvar 0x40CF, 0x0008
 	checkflag 0x0861
 	goto_if 0x00, CableClub_EventScript_AbortLinkForeignGame
-	specialvar_ 0x800D, 0x01A6
+	specialvar 0x800D, IsBadEggInParty
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, CableClub_EventScript_AbortLinkPlayerHasBadEgg
 	copyvar 0x8007, 0x800F
-	specialvar_ 0x800D, 0x019C
+	specialvar 0x800D, IsWirelessAdapterConnected
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x08247347
 	message CableClub_Text_WelcomeUnionRoomEnter
@@ -295,10 +295,10 @@ CableClub_EventScript_ShowUnionRoomMenu:
 	special UnionRoomSpecial
 	waitstate
 	end
-	specialvar_ 0x800D, 0x0084
+	specialvar 0x800D, CountPartyNonEggMons
 	compare_var_to_value 0x800D, 0x0002
 	goto_if 0x00, 0x0824732B
-	specialvar_ 0x800D, 0x0152
+	specialvar 0x800D, DoesPartyHaveEnigmaBerry
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, 0x08247339
 	setvar 0x800D, 0x0001
@@ -350,10 +350,10 @@ CableClub_EventScript_ShowUnionRoomMenu:
 	setvar 0x40CF, 0x0009
 	checkflag 0x0861
 	goto_if 0x00, CableClub_EventScript_AbortLinkForeignGame
-	specialvar_ 0x800D, 0x01A6
+	specialvar 0x800D, IsBadEggInParty
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, CableClub_EventScript_AbortLinkPlayerHasBadEgg
-	specialvar_ 0x800D, 0x019C
+	specialvar 0x800D, IsWirelessAdapterConnected
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, CableClub_EventScript_WelcomeToCableClub
 	message CableClub_Text_WelcomeWhichDirectCornerRoom
@@ -691,7 +691,7 @@ CableClub_EventScript_CheckWirelessClub: @ 0x08247869
 	lockall
 	checkflag 0x0861
 	goto_if 0x00, CableClub_EventScript_WirelessClubAdjustements
-	specialvar_ 0x800D, 0x019C
+	specialvar 0x800D, IsWirelessAdapterConnected
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, CableClub_EventScript_ShowAdapterNotConnected
 	fadescreen 0x01
@@ -776,7 +776,7 @@ SharedMapScript_0824790F:
 	faceplayer
 	message MossdeepCity_GameCorner_1F_Text_WelcomeCanYouWait
 	waitmessage
-	specialvar_ 0x800D, 0x019C
+	specialvar 0x800D, IsWirelessAdapterConnected
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x08247B27
 	delay 0x003C

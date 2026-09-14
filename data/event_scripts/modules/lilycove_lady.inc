@@ -21,15 +21,13 @@ LilycoveCity_PokemonCenter_1F_EventScript_FavorLadyWarpOut: @ 0x08264358
 	waitmovement 0x0000
 	playse 0x002B
 	delay 0x003C
-	.byte 0x25 @ special 0x013E; no matching SPECIAL_* constant
-	.2byte 0x013E
+	special DoFallWarp
 	waitstate
 	end
 	@ ANALYSIS: PROVEN_MOVEMENT_SEQUENCE addr=0x08264371 size=0x2 refs=2
 .LMovement_08264371:
 	.byte 0x54, 0xFE
-	.byte 0x25 @ special 0x016A; no matching SPECIAL_* constant
-	.2byte 0x016A
+	special Script_GetLilycoveLadyId
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
 	goto_if 0x01, 0x0826455C
@@ -44,7 +42,7 @@ LilycoveCity_PokemonCenter_1F_EventScript_FavorLady:
 	faceplayer
 	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ImTheFavorLady
 	callstd 0x04
-	specialvar_ 0x800D, 0x016B
+	specialvar 0x800D, GetFavorLadyState
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x082643D8
 	compare_var_to_value 0x800D, 0x0001
@@ -61,21 +59,18 @@ LilycoveCity_PokemonCenter_1F_EventScript_FavorLady:
 	release
 	@ end @ 0x082643D7
 	end
-	.byte 0x25 @ special 0x016C; no matching SPECIAL_* constant
-	.2byte 0x016C
+	special BufferFavorLadyRequest
 	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ObsessedWithThing
 	callstd 0x04
-	specialvar_ 0x800D, 0x016D
+	specialvar 0x800D, LilycoveLadyHasAnotherPlayerGivenFavorLadyItem
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x0826443D
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, 0x082643FF
 	end
-	.byte 0x25 @ special 0x016E; no matching SPECIAL_* constant
-	.2byte 0x016E
-	.byte 0x25 @ special 0x016F; no matching SPECIAL_* constant
-	.2byte 0x016F
-	specialvar_ 0x800D, 0x0170
+	special BufferFavorLadyItemName
+	special LilycoveLadyBufferFavorLadyPlayerName
+	specialvar 0x800D, DidFavorLadyLikeItem
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x08264421
 	compare_var_to_value 0x800D, 0x0001
@@ -215,7 +210,7 @@ LilycoveCity_PokemonCenter_1F_EventScript_FavorLady:
 	goto 0x08264518
 	.byte 0x02
 	setvar 0x8004, 0x0000
-	specialvar_ 0x8004, 0x0174
+	specialvar 0x8004, FavorLadyGetPrize
 	@ Recovered proven split event command at 0x08264522
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x08264522 raw_tail=0x2 continuation=0x4; reachability not claimed
 	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_IllGiveYouThisInReturn
@@ -237,8 +232,7 @@ LilycoveCity_PokemonCenter_1F_EventScript_FavorLady:
 	release
 	end
 .LClosedEvent_08264557:
-	.byte 0x25 @ PROVEN_UNREFERENCED_EVENT_CMD special 0x0175; no matching SPECIAL_* constant
-	.2byte 0x0175
+	special SetFavorLadyState_Complete
 	release
 	end
 	lock
@@ -515,10 +509,8 @@ LilycoveCity_PokemonCenter_1F_EventScript_FavorLady:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
 	setvar 0x8005, 0x0000
-	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x017C; no matching SPECIAL_* constant
-	.2byte 0x017C
-	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x017D; no matching SPECIAL_* constant
-	.2byte 0x017D
+	special BufferQuizPrizeItem
+	special SetQuizLadyState_Complete
 	setorcopyvar 0x8000, 0x8005
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
@@ -531,8 +523,7 @@ LilycoveCity_PokemonCenter_1F_EventScript_FavorLady:
 	@ Event-script bytecode fragment retained as numeric command/operand data.
 	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_YourBagIsFilledUp
 	callstd 0x04
-	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x017F; no matching SPECIAL_* constant
-	.2byte 0x017F
+	special SetQuizLadyState_GivePrize
 	release
 	end
 .LStitchedEvent_08264761:
@@ -546,8 +537,7 @@ LilycoveCity_PokemonCenter_1F_EventScript_FavorLady:
 .LStitchedEvent_08264780:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
-	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x018A; no matching SPECIAL_* constant
-	.2byte 0x018A
+	special QuizLadyPickNewQuestion
 	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_MaybeNextTime
 	callstd 0x04
 	release
@@ -560,8 +550,7 @@ LilycoveCity_PokemonCenter_1F_EventScript_FavorLady:
 	@ Event-script bytecode fragment retained as numeric command/operand data.
 	fadescreen 0x01
 	setvar 0x800D, 0x0000
-	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x0181; no matching SPECIAL_* constant
-	.2byte 0x0181
+	special Script_QuizLadyOpenBagMenu
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, .LStitchedEvent_082647B7
@@ -769,10 +758,8 @@ LilycoveCity_PokemonCenter_1F_EventScript_FavorLady:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
 	callstd 0x04
-	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x018F; no matching SPECIAL_* constant
-	.2byte 0x018F
-	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x0190; no matching SPECIAL_* constant
-	.2byte 0x0190
+	special LilycoveLadySetContestLadyGivenPokeblock
+	special LilycoveLadyGetContestLadyMonSpecies
 	goto .LStitchedEvent_08264912
 	end
 .LStitchedEvent_08264912:
@@ -811,14 +798,13 @@ LilycoveCity_PokemonCenter_1F_EventScript_FavorLady:
 .LStitchedEvent_08264986:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
-	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x018D; no matching SPECIAL_* constant
-	.2byte 0x018D
+	special Script_BufferContestLadyCategoryAndMonName
 	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks
 	callstd 0x04
 	goto .LStitchedEvent_08264997
 	end
 .LStitchedEvent_08264997:
-	specialvar_ 0x800D, 0x018B
+	specialvar 0x800D, ShouldContestLadyShowGoOnAir
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, .LStitchedEvent_082649A9
 	release
@@ -826,8 +812,7 @@ LilycoveCity_PokemonCenter_1F_EventScript_FavorLady:
 .LStitchedEvent_082649A9:
 	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests
 	callstd 0x04
-	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x0192; no matching SPECIAL_* constant
-	.2byte 0x0192
+	special PutLilycoveContestLadyShowOnTheAir
 	release
 	end
 	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase
@@ -854,11 +839,9 @@ Movement_082649C8:
 	@ ANALYSIS: PROVEN_MOVEMENT_SEQUENCE addr=0x082649CA size=0x5 source_backed=YES
 Movement_082649CA:
 	.byte 0x51, 0x48, 0x51, 0x48, 0xFE
-	specialvar_ 0x800D, 0x0191
-	.byte 0x25 @ special 0x018D; no matching SPECIAL_* constant
-	.2byte 0x018D
-	.byte 0x25 @ special 0x0190; no matching SPECIAL_* constant
-	.2byte 0x0190
+	specialvar 0x800D, LilycoveLadyGetContestLadyCategory
+	special Script_BufferContestLadyCategoryAndMonName
+	special LilycoveLadyGetContestLadyMonSpecies
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x08264A12
 	compare_var_to_value 0x800D, 0x0001

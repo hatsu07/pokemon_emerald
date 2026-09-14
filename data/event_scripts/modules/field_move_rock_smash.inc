@@ -42,7 +42,7 @@ EventScript_SmashRock: @ 0x082566D1
 	waitmovement 0x0000
 	@ event command: removeobject
 	removeobject 0x800F
-	specialvar_ 0x800D, 0x0129
+	specialvar 0x800D, TryUpdateRusturfTunnelState
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, EventScript_EndSmash
 	@ event command: special

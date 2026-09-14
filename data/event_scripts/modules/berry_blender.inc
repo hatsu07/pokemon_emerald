@@ -583,10 +583,10 @@ BerryBlender_EventScript_TryUseBerryBlender1: @ 0x08258E1E
 	checkitem 0x0111, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_Blender1NoCase
-	specialvar_ 0x800D, 0x00A0
+	specialvar 0x800D, GetFirstFreePokeblockSlot
 	compare_var_to_value 0x800D, 0xFFFF
 	goto_if 0x01, BerryBlender_EventScript_Blender1CaseFull
-	specialvar_ 0x800D, 0x0031
+	specialvar 0x800D, PlayerHasBerries
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_Blender1NoBerries
 	loadword 0x00, BerryBlender_Text_Excellent
@@ -665,7 +665,7 @@ BerryBlender_EventScript_ExplainBlending2: @ 0x08258EE8
 	goto BerryBlender_EventScript_StartBlender2
 	.byte 0x02
 BerryBlender_EventScript_TryUseBerryBlender2: @ 0x08258EF6
-	specialvar_ 0x800D, 0x0031
+	specialvar 0x800D, PlayerHasBerries
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_Blender2NoBerries
 	checkitem 0x0111, 0x0001
@@ -673,7 +673,7 @@ BerryBlender_EventScript_TryUseBerryBlender2: @ 0x08258EF6
 	goto_if 0x01, BerryBlender_EventScript_Blender2NoCase
 	loadword 0x00, BerryBlender_Text_Okay
 	callstd 0x04
-	specialvar_ 0x800D, 0x00A0
+	specialvar 0x800D, GetFirstFreePokeblockSlot
 	compare_var_to_value 0x800D, 0xFFFF
 	goto_if 0x05, BerryBlender_EventScript_UseBerryBlender2
 	compare_var_to_value 0x800D, 0xFFFF
@@ -744,7 +744,7 @@ BerryBlender_EventScript_ExplainBlending3: @ 0x08258FC5
 	goto BerryBlender_EventScript_StartBlender3
 	.byte 0x02
 BerryBlender_EventScript_TryUseBlender3: @ 0x08258FD3
-	specialvar_ 0x800D, 0x0031
+	specialvar 0x800D, PlayerHasBerries
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_Blender3NoBerries
 	checkitem 0x0111, 0x0001
@@ -752,7 +752,7 @@ BerryBlender_EventScript_TryUseBlender3: @ 0x08258FD3
 	goto_if 0x01, BerryBlender_EventScript_Blender3NoCase
 	loadword 0x00, BerryBlender_Text_OhDear
 	callstd 0x04
-	specialvar_ 0x800D, 0x00A0
+	specialvar 0x800D, GetFirstFreePokeblockSlot
 	compare_var_to_value 0x800D, 0xFFFF
 	goto_if 0x05, BerryBlender_EventScript_UseBerryBlender3
 	compare_var_to_value 0x800D, 0xFFFF
@@ -788,10 +788,10 @@ BerryBlender_EventScript_TryBlendWithBlendMaster: @ 0x08259058
 	checkitem 0x0111, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_BlendMasterNoCase
-	specialvar_ 0x800D, 0x0031
+	specialvar 0x800D, PlayerHasBerries
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_BlendMasterNoBerries
-	specialvar_ 0x800D, 0x00A0
+	specialvar 0x800D, GetFirstFreePokeblockSlot
 	compare_var_to_value 0x800D, 0xFFFF
 	goto_if 0x05, BerryBlender_EventScript_BlendWithBlendMaster
 	compare_var_to_value 0x800D, 0xFFFF
@@ -849,7 +849,7 @@ BerryBlender_EventScript_ExpertMCheckGiveBerry: @ 0x082590F8
 	faceplayer
 	loadword 0x00, BerryBlender_Text_LoveMakingPokeblocks
 	callstd 0x04
-	specialvar_ 0x800D, 0x0031
+	specialvar 0x800D, PlayerHasBerries
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BerryBlender_EventScript_ExpertMPlayerHasBerries
 	compare_var_to_value 0x800D, 0x0000
@@ -866,7 +866,7 @@ BerryBlender_EventScript_ExpertMNoBerries: @ 0x08259128
 	checkitem 0x0111, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_ExpertMNoSpareBerries
-	specialvar_ 0x800D, 0x00A0
+	specialvar 0x800D, GetFirstFreePokeblockSlot
 	compare_var_to_value 0x800D, 0xFFFF
 	goto_if 0x01, BerryBlender_EventScript_ExpertMNoSpareBerries
 	dotimebasedevents
@@ -897,13 +897,13 @@ BerryBlender_Movement_BlendLeaderWalkInPlace: @ 0x08259183
 .globl BerryBlender_EventScript_BerryBlenderLink
 BerryBlender_EventScript_BerryBlenderLink: @ 0x08259185
 	lockall
-	specialvar_ 0x800D, 0x0031
+	specialvar 0x800D, PlayerHasBerries
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_LinkBlenderNoBerries
 	checkitem 0x0111, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_LinkBlenderNoCase
-	specialvar_ 0x800D, 0x00A0
+	specialvar 0x800D, GetFirstFreePokeblockSlot
 	compare_var_to_value 0x800D, 0xFFFF
 	goto_if 0x05, BerryBlender_EventScript_LinkBlenderSaveGame
 	compare_var_to_value 0x800D, 0xFFFF
@@ -928,7 +928,7 @@ BerryBlender_EventScript_TryDoLinkBlender: @ 0x082591EB
 	call 0x082423E9
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_CancelLinkBlender
-	specialvar_ 0x800D, 0x019C
+	specialvar 0x800D, IsWirelessAdapterConnected
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BerryBlender_EventScript_StartDecideLinkLeader
 	message BerryBlender_Text_SearchingForFriends
@@ -1039,7 +1039,7 @@ BerryBlender_EventScript_SpawnLinkPartners: @ 0x082592DA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	fadescreen 0x01
-	specialvar_ 0x800D, 0x0025
+	specialvar 0x800D, GetLinkPartnerNames
 	copyvar 0x8008, 0x800D
 	copyvar 0x8004, 0x8008
 	@ event command: special
