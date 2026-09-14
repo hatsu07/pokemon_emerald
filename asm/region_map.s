@@ -223,7 +223,7 @@ _08122E90:
 	bl LoadPalette
 	b _08123020
 	.align 2, 0
-_08122E9C: .4byte gRegionMapData_0857B30C
+_08122E9C: .4byte sRegionMapBg_Pal
 .LLoadRegionMapGfx_Case3:
 	ldr r0, _08122EB4
 	ldr r1, _08122EB8
@@ -1568,7 +1568,7 @@ _081238B0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081238B4: .4byte gRegionMapData_0857C53C
+_081238B4: .4byte sRegionMap_MapSectionLayout
 	thumb_func_end GetRegionMapSectionIdAt_Internal
 
 	thumb_func_start RegionMap_InitializeStateBasedOnPlayerLocation
@@ -2952,8 +2952,8 @@ CreateRegionMapPlayerIcon:
 	str r5, [r0, #0x20]
 	b _081243B0
 	.align 2, 0
-_081242EC: .4byte gRegionMapData_0857C41C
-_081242F0: .4byte gRegionMapData_0857C3FC
+_081242EC: .4byte sRegionMapPlayerIcon_BrendanGfx
+_081242F0: .4byte sRegionMapPlayerIcon_BrendanPal
 _081242F4: .4byte 0xFFFF0000
 _081242F8: .4byte sRegionMapPlayerIconOam
 _081242FC: .4byte sRegionMapPlayerIconAnimTable
@@ -3014,8 +3014,8 @@ _08124322:
 	b _081243AE
 	.align 2, 0
 _08124378: .4byte gSaveBlock2Ptr
-_0812437C: .4byte gRegionMapData_0857C4BC
-_08124380: .4byte gRegionMapData_0857C49C
+_0812437C: .4byte sRegionMapPlayerIcon_MayGfx
+_08124380: .4byte sRegionMapPlayerIcon_MayPal
 _08124384: .4byte sRegionMap
 _08124388: .4byte gSprites
 _0812438C: .4byte RegionMapPlayerIconSpriteCallback_Full

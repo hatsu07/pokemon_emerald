@@ -1,6 +1,7 @@
 	@ pret/pokeemerald-jp direct xref for 0x0857B30C: region_map.s: LoadRegionMapGfx
-	.globl gRegionMapData_0857B30C
-gRegionMapData_0857B30C: @ 0x0857B30C
+	.globl sRegionMapBg_Pal
+sRegionMapBg_Pal: @ 0x0857B30C
+	@ upstream role: sRegionMapBg_Pal; canonical JP payload preserved byte-for-byte
 	@ analyzed canonical ROM range 0x0857B30C-0x0857B34B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x40 bytes=64
@@ -23,16 +24,18 @@ sRegionMapBg_TilemapLZ:
 	.error "sRegionMapBg_TilemapLZ compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x0857C3FC: region_map.s: CreateRegionMapPlayerIcon
-	.globl gRegionMapData_0857C3FC
-gRegionMapData_0857C3FC: @ 0x0857C3FC
+	.globl sRegionMapPlayerIcon_BrendanPal
+sRegionMapPlayerIcon_BrendanPal: @ 0x0857C3FC
+	@ upstream role: sRegionMapPlayerIcon_BrendanPal; canonical JP payload preserved byte-for-byte
 	@ analyzed canonical ROM range 0x0857C3FC-0x0857C41B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x0E, 0x53, 0x5F, 0x5B, 0x1F, 0x4B, 0x5B, 0x3A, 0x0F, 0x21, 0x27, 0x3D, 0xE5, 0x30, 0xA3, 0x28
 	.byte 0x82, 0x1C, 0x9B, 0x77, 0x2E, 0x3B, 0x49, 0x2A, 0x9F, 0x2D, 0x18, 0x21, 0xFF, 0x7F, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0857C41C: region_map.s: CreateRegionMapPlayerIcon
-	.globl gRegionMapData_0857C41C
-gRegionMapData_0857C41C: @ 0x0857C41C
+	.globl sRegionMapPlayerIcon_BrendanGfx
+sRegionMapPlayerIcon_BrendanGfx: @ 0x0857C41C
+	@ upstream role: sRegionMapPlayerIcon_BrendanGfx; canonical JP payload preserved byte-for-byte
 	@ analyzed canonical ROM range 0x0857C41C-0x0857C49B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x80 bytes=128
@@ -45,16 +48,18 @@ gRegionMapData_0857C41C: @ 0x0857C41C
 	.byte 0xEE, 0xBA, 0xF5, 0x00, 0x11, 0x11, 0x2F, 0x04, 0x81, 0x11, 0x24, 0x04, 0x82, 0x32, 0x43, 0x00
 	.byte 0x32, 0x33, 0x04, 0x00, 0x33, 0xF4, 0x0F, 0x00, 0xFF, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0857C49C: region_map.s: CreateRegionMapPlayerIcon
-	.globl gRegionMapData_0857C49C
-gRegionMapData_0857C49C: @ 0x0857C49C
+	.globl sRegionMapPlayerIcon_MayPal
+sRegionMapPlayerIcon_MayPal: @ 0x0857C49C
+	@ upstream role: sRegionMapPlayerIcon_MayPal; canonical JP payload preserved byte-for-byte
 	@ analyzed canonical ROM range 0x0857C49C-0x0857C4BB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x0E, 0x53, 0x7F, 0x67, 0x9B, 0x4A, 0x19, 0x3A, 0x6F, 0x29, 0x8C, 0x39, 0xE5, 0x20, 0xB4, 0x29
 	.byte 0xC9, 0x1C, 0x39, 0x6F, 0x4D, 0x23, 0xA8, 0x12, 0x9F, 0x2D, 0x18, 0x21, 0xFF, 0x7F, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0857C4BC: region_map.s: CreateRegionMapPlayerIcon
-	.globl gRegionMapData_0857C4BC
-gRegionMapData_0857C4BC: @ 0x0857C4BC
+	.globl sRegionMapPlayerIcon_MayGfx
+sRegionMapPlayerIcon_MayGfx: @ 0x0857C4BC
+	@ upstream role: sRegionMapPlayerIcon_MayGfx; canonical JP payload preserved byte-for-byte
 	@ analyzed canonical ROM range 0x0857C4BC-0x0857C53B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x80 bytes=128
@@ -67,8 +72,9 @@ gRegionMapData_0857C4BC: @ 0x0857C4BC
 	.byte 0x28, 0x78, 0x72, 0x0F, 0x18, 0x81, 0x47, 0x0F, 0x81, 0x81, 0x48, 0x08, 0x81, 0x32, 0x84, 0x08
 	.byte 0x32, 0x43, 0x0F, 0x0F, 0x33, 0xF4, 0x00, 0x00, 0xFF, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0857C53C: region_map.s: GetRegionMapSectionIdAt_Internal
-	.globl gRegionMapData_0857C53C
-gRegionMapData_0857C53C: @ 0x0857C53C
+	.globl sRegionMap_MapSectionLayout
+sRegionMap_MapSectionLayout: @ 0x0857C53C
+	@ upstream role: sRegionMap_MapSectionLayout; canonical JP payload preserved byte-for-byte
 	@ analyzed canonical ROM range 0x0857C53C-0x0857C6DF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x1A4 bytes=420
