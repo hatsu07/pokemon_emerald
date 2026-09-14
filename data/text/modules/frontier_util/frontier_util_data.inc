@@ -10,10 +10,68 @@ FrontierUtil_Text_TestMessageSign: @ 0x08276D26
 	.endif
 	.globl FrontierUtil_Text_UnusedMysteryLines
 FrontierUtil_Text_UnusedMysteryLines: @ 0x08276D3D
-	@ Decoded text from ROM range: offset=0x276D3D, size=0x22
-	.string "そ　よヘらくけういざんねん　だよ……{EOS}"
-	.string "なるほどね……{EOS}"
-	.string "ごめんね……{EOS}"
+	@ Raw prefix plus several short Frontier Brain text fragments.
+	@ The first bytes are not a valid standalone string.
+	.byte 0x0F, 0x00, 0x26, 0x6D, 0x27, 0x08, 0x09, 0x03, 0x02, 0x3C, 0x2E, 0x18, 0x2E, 0x00, 0x41, 0x26
+	.byte 0xB0, 0xB0, 0xFF, 0x15, 0x29, 0x1E, 0x45, 0x18, 0xB0, 0xB0, 0xFF, 0x3B, 0x22, 0x2E, 0x18, 0xB0
+	.byte 0xB0, 0xFF
+
+	.globl FrontierBrain_Text_Facility0_SilverSymbolPlayerLost
+	.set FrontierBrain_Text_Facility0_SilverSymbolPlayerLost, 0x08276D46
+	.globl FrontierBrain_Text_Facility0_SilverSymbolPlayerWon
+	.set FrontierBrain_Text_Facility0_SilverSymbolPlayerWon, 0x08276D50
+	.globl FrontierBrain_Text_Facility0_GoldSymbolPlayerLost
+	.set FrontierBrain_Text_Facility0_GoldSymbolPlayerLost, 0x08276D58
+	.globl FrontierBrain_Text_Facility0_GoldSymbolPlayerWon
+	.set FrontierBrain_Text_Facility0_GoldSymbolPlayerWon, 0x08276D5F
+	.globl FrontierBrain_Text_Facility1_SilverSymbolPlayerLost
+	.set FrontierBrain_Text_Facility1_SilverSymbolPlayerLost, 0x08276D67
+	.globl FrontierBrain_Text_Facility1_SilverSymbolPlayerWon
+	.set FrontierBrain_Text_Facility1_SilverSymbolPlayerWon, 0x08276D8A
+	.globl FrontierBrain_Text_Facility1_GoldSymbolPlayerLost
+	.set FrontierBrain_Text_Facility1_GoldSymbolPlayerLost, 0x08276D98
+	.globl FrontierBrain_Text_Facility1_GoldSymbolPlayerWon
+	.set FrontierBrain_Text_Facility1_GoldSymbolPlayerWon, 0x08276DB5
+	.globl FrontierBrain_Text_Facility2_SilverSymbolPlayerLost
+	.set FrontierBrain_Text_Facility2_SilverSymbolPlayerLost, 0x08276E73
+	.globl FrontierBrain_Text_Facility2_SilverSymbolPlayerWon
+	.set FrontierBrain_Text_Facility2_SilverSymbolPlayerWon, 0x08276E97
+	.globl FrontierBrain_Text_Facility2_GoldSymbolPlayerLost
+	.set FrontierBrain_Text_Facility2_GoldSymbolPlayerLost, 0x08276EA7
+	.globl FrontierBrain_Text_Facility2_GoldSymbolPlayerWon
+	.set FrontierBrain_Text_Facility2_GoldSymbolPlayerWon, 0x08276EC7
+	.globl FrontierBrain_Text_Facility3_SilverSymbolPlayerLost
+	.set FrontierBrain_Text_Facility3_SilverSymbolPlayerLost, 0x08276E2F
+	.globl FrontierBrain_Text_Facility3_SilverSymbolPlayerWon
+	.set FrontierBrain_Text_Facility3_SilverSymbolPlayerWon, 0x08276E4B
+	.globl FrontierBrain_Text_Facility3_GoldSymbolPlayerLost
+	.set FrontierBrain_Text_Facility3_GoldSymbolPlayerLost, 0x08276E59
+	.globl FrontierBrain_Text_Facility3_GoldSymbolPlayerWon
+	.set FrontierBrain_Text_Facility3_GoldSymbolPlayerWon, 0x08276E67
+	.globl FrontierBrain_Text_Facility4_SilverSymbolPlayerLost
+	.set FrontierBrain_Text_Facility4_SilverSymbolPlayerLost, 0x08276DC5
+	.globl FrontierBrain_Text_Facility4_SilverSymbolPlayerWon
+	.set FrontierBrain_Text_Facility4_SilverSymbolPlayerWon, 0x08276DDD
+	.globl FrontierBrain_Text_Facility4_GoldSymbolPlayerLost
+	.set FrontierBrain_Text_Facility4_GoldSymbolPlayerLost, 0x08276DF3
+	.globl FrontierBrain_Text_Facility4_GoldSymbolPlayerWon
+	.set FrontierBrain_Text_Facility4_GoldSymbolPlayerWon, 0x08276E09
+	.globl FrontierBrain_Text_Facility5_SilverSymbolPlayerLost
+	.set FrontierBrain_Text_Facility5_SilverSymbolPlayerLost, 0x08276E11
+	.globl FrontierBrain_Text_Facility5_SilverSymbolPlayerWon
+	.set FrontierBrain_Text_Facility5_SilverSymbolPlayerWon, 0x08276E16
+	.globl FrontierBrain_Text_Facility5_GoldSymbolPlayerLost
+	.set FrontierBrain_Text_Facility5_GoldSymbolPlayerLost, 0x08276E1B
+	.globl FrontierBrain_Text_Facility5_GoldSymbolPlayerWon
+	.set FrontierBrain_Text_Facility5_GoldSymbolPlayerWon, 0x08276E20
+	.globl FrontierBrain_Text_Facility6_SilverSymbolPlayerLost
+	.set FrontierBrain_Text_Facility6_SilverSymbolPlayerLost, 0x08276ED4
+	.globl FrontierBrain_Text_Facility6_SilverSymbolPlayerWon
+	.set FrontierBrain_Text_Facility6_SilverSymbolPlayerWon, 0x08276EF7
+	.globl FrontierBrain_Text_Facility6_GoldSymbolPlayerLost
+	.set FrontierBrain_Text_Facility6_GoldSymbolPlayerLost, 0x08276F10
+	.globl FrontierBrain_Text_Facility6_GoldSymbolPlayerWon
+	.set FrontierBrain_Text_Facility6_GoldSymbolPlayerWon, 0x08276F33
 
 	@ src/frontier_util.c:116 frontier_util_line_116
 	.globl gText_FrontierUtil_ThankYou

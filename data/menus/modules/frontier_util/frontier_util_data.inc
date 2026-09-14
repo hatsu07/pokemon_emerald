@@ -100,21 +100,72 @@ sFrontierBrainTrainerIds: @ 0x085DD56A
 	.2byte 0x0325, 0x0326, 0x0327, 0x0328, 0x0329, 0x032A, 0x032B
 	.globl sFrontierBrainAndArenaDataBlock
 sFrontierBrainAndArenaDataBlock: @ 0x085DD578
-	.string "ばヘらくヌヘらくモホらくぁホらくKヘらくちホらくZホらくっヘらくゲヘらくビホらくぱホらくiヘらくにホらく{0xF7}{0x6E}らくクヘらくブヘらく6ホらくケホらくÜヘらくひホらくたマらくソヘらく♂ヘらくMホらくヌホらくけホらくみホらくぉマらくリaスく…aスくデaスくRaスく　あああああああああああああ　あああ　あああああああああ　ああああああああああ　あああ　あ　　　　あ　あああ　あああああああああああああ　ああああ　　ああ　　　あ　ああああ　あああああ　ああ　　　ああ　あ　　　　　　　　　　　　　　　　　　あああああああああああああ　　　あ　あ　ああ　あ　ああ　　あ　　ああああ　ああ　　あああ　あ　ああ　　　ああ　あ　あ　あ　あ{EOS}"
+	.globl sFrontierBrainTextPointers_SilverSymbolPlayerLost
+sFrontierBrainTextPointers_SilverSymbolPlayerLost: @ 0x085DD578
+	.4byte FrontierBrain_Text_Facility0_SilverSymbolPlayerLost
+	.4byte FrontierBrain_Text_Facility1_SilverSymbolPlayerLost
+	.4byte FrontierBrain_Text_Facility2_SilverSymbolPlayerLost
+	.4byte FrontierBrain_Text_Facility3_SilverSymbolPlayerLost
+	.4byte FrontierBrain_Text_Facility4_SilverSymbolPlayerLost
+	.4byte FrontierBrain_Text_Facility5_SilverSymbolPlayerLost
+	.4byte FrontierBrain_Text_Facility6_SilverSymbolPlayerLost
+	.globl sFrontierBrainTextPointers_SilverSymbolPlayerWon
+sFrontierBrainTextPointers_SilverSymbolPlayerWon: @ 0x085DD594
+	.4byte FrontierBrain_Text_Facility0_SilverSymbolPlayerWon
+	.4byte FrontierBrain_Text_Facility1_SilverSymbolPlayerWon
+	.4byte FrontierBrain_Text_Facility2_SilverSymbolPlayerWon
+	.4byte FrontierBrain_Text_Facility3_SilverSymbolPlayerWon
+	.4byte FrontierBrain_Text_Facility4_SilverSymbolPlayerWon
+	.4byte FrontierBrain_Text_Facility5_SilverSymbolPlayerWon
+	.4byte FrontierBrain_Text_Facility6_SilverSymbolPlayerWon
+	.globl sFrontierBrainTextPointers_GoldSymbolPlayerLost
+sFrontierBrainTextPointers_GoldSymbolPlayerLost: @ 0x085DD5B0
+	.4byte FrontierBrain_Text_Facility0_GoldSymbolPlayerLost
+	.4byte FrontierBrain_Text_Facility1_GoldSymbolPlayerLost
+	.4byte FrontierBrain_Text_Facility2_GoldSymbolPlayerLost
+	.4byte FrontierBrain_Text_Facility3_GoldSymbolPlayerLost
+	.4byte FrontierBrain_Text_Facility4_GoldSymbolPlayerLost
+	.4byte FrontierBrain_Text_Facility5_GoldSymbolPlayerLost
+	.4byte FrontierBrain_Text_Facility6_GoldSymbolPlayerLost
+	.globl sFrontierBrainTextPointers_GoldSymbolPlayerWon
+sFrontierBrainTextPointers_GoldSymbolPlayerWon: @ 0x085DD5CC
+	.4byte FrontierBrain_Text_Facility0_GoldSymbolPlayerWon
+	.4byte FrontierBrain_Text_Facility1_GoldSymbolPlayerWon
+	.4byte FrontierBrain_Text_Facility2_GoldSymbolPlayerWon
+	.4byte FrontierBrain_Text_Facility3_GoldSymbolPlayerWon
+	.4byte FrontierBrain_Text_Facility4_GoldSymbolPlayerWon
+	.4byte FrontierBrain_Text_Facility5_GoldSymbolPlayerWon
+	.4byte FrontierBrain_Text_Facility6_GoldSymbolPlayerWon
+	.globl sFrontierBrainPlayerLostTexts
+sFrontierBrainPlayerLostTexts: @ 0x085DD5E8
+	@ Used when playerWonText == FALSE.
+	.4byte sFrontierBrainTextPointers_SilverSymbolPlayerLost
+	.4byte sFrontierBrainTextPointers_GoldSymbolPlayerLost
+	.globl sFrontierBrainPlayerWonTexts
+sFrontierBrainPlayerWonTexts: @ 0x085DD5F0
+	@ Used when playerWonText == TRUE.
+	.4byte sFrontierBrainTextPointers_SilverSymbolPlayerWon
+	.4byte sFrontierBrainTextPointers_GoldSymbolPlayerWon
+	.globl sMindRatings
+sMindRatings: @ 0x085DD5F8
+	@ Battle Arena move mind-rating table.
+	.byte 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01
+	.byte 0x01, 0x01, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x01
+	.byte 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00
+	.byte 0x00, 0x01, 0x00, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01
+	.byte 0x01, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00
+	.byte 0x01, 0x00, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x00
+	.byte 0x00, 0x00, 0x01, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01
+	.byte 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x01
+	.byte 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x00
+	.byte 0x00, 0x01, 0x01, 0x01, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x01
+	.byte 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0xFF
 	.if (. - sFrontierBrainAndArenaDataBlock) != 0x137
 	.error "sFrontierBrainAndArenaDataBlock must retain its original byte length"
 	.endif
-	.globl sFrontierBrainPlayerLostTexts
-	.set sFrontierBrainPlayerLostTexts, sFrontierBrainAndArenaDataBlock + 0x70
-	@ Upstream frontier_util.c static table used when playerWonText == FALSE.
-	.globl sFrontierBrainPlayerWonTexts
-	.set sFrontierBrainPlayerWonTexts, sFrontierBrainAndArenaDataBlock + 0x78
-	@ Upstream frontier_util.c static table used when playerWonText == TRUE.
-	.globl sMindRatings
-	.set sMindRatings, sFrontierBrainAndArenaDataBlock + 0x80
-	@ Battle Arena move mind-rating table; alias into preserved data.
 	@ RAW_BYTE_CLASS: UNRESOLVED_U8_BLOCK
-	@ 0x085DD6AF-0x085DD763 (0xB5 bytes): role not yet proven; preserve exactly.
+	@ 0x085DD6AF-0x085DD763 (0xB5 bytes): remaining sMindRatings bytes; preserve exactly.
 	.byte 0x01, 0x00, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0xFF, 0x01
 	.byte 0x00, 0x01, 0x00, 0x01, 0xFF, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00
 	.byte 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x00
