@@ -155,7 +155,7 @@ _08153F2A:
 	bl LoadObjectHighBridgeReflectionPalette
 	b _08153F4E
 	.align 2, 0
-_08153F40: .4byte gFieldEffectHelpersData_085ACA40
+_08153F40: .4byte sBridgeReflectionVerticalOffsets
 _08153F44:
 	ldrb r1, [r4, #5]
 	lsrs r1, r1, #4
@@ -659,9 +659,9 @@ _08154300:
 _08154308: .4byte gFieldEffectArguments
 _0815430C: .4byte gObjectEvents
 _08154310: .4byte gFieldEffectObjectTemplatePointers
-_08154314: .4byte gFieldEffectHelpersData_085ACA46
+_08154314: .4byte sShadowEffectTemplateIds
 _08154318: .4byte gSprites
-_0815431C: .4byte gFieldEffectHelpersData_085ACA4A
+_0815431C: .4byte gShadowVerticalOffsets
 	thumb_func_end FldEff_Shadow
 
 	thumb_func_start UpdateShadowFieldEffect

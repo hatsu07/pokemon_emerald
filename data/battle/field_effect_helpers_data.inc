@@ -1,20 +1,23 @@
 	@ pret/pokeemerald-jp direct xref for 0x085ACA40: field_effect_helpers.s: LoadObjectReflectionPalette
-	.globl gFieldEffectHelpersData_085ACA40
-gFieldEffectHelpersData_085ACA40: @ 0x085ACA40
+	.globl sBridgeReflectionVerticalOffsets
+sBridgeReflectionVerticalOffsets: @ 0x085ACA40
+	@ bridge reflection vertical offsets: 12, 28, 44
 	@ analyzed canonical ROM range 0x085ACA40-0x085ACA45
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0x0C, 0x00, 0x1C, 0x00, 0x2C, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085ACA46: field_effect_helpers.s: FldEff_Shadow
-	.globl gFieldEffectHelpersData_085ACA46
-gFieldEffectHelpersData_085ACA46: @ 0x085ACA46
+	.globl sShadowEffectTemplateIds
+sShadowEffectTemplateIds: @ 0x085ACA46
+	@ shadow-size to field-effect object template index table
 	@ analyzed canonical ROM range 0x085ACA46-0x085ACA49
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x00, 0x01, 0x02, 0x03
 	@ pret/pokeemerald-jp direct xref for 0x085ACA4A: field_effect_helpers.s: FldEff_Shadow
-	.globl gFieldEffectHelpersData_085ACA4A
-gFieldEffectHelpersData_085ACA4A: @ 0x085ACA4A
+	.globl gShadowVerticalOffsets
+gShadowVerticalOffsets: @ 0x085ACA4A
+	@ upstream gShadowVerticalOffsets; 4 entries, trailing alignment preserved
 	@ analyzed canonical ROM range 0x085ACA4A-0x085ACA53
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
@@ -29,15 +32,17 @@ gAshFieldEffectFuncs: @ 0x085ACA5C
 	.4byte UpdateAshFieldEffect_Step1
 	.4byte UpdateAshFieldEffect_Step2
 	@ pret/pokeemerald-jp direct xref for 0x085ACA68: field_effect_helpers.s: SynchroniseSurfAnim
-	.globl gFieldEffectHelpersData_085ACA68
-gFieldEffectHelpersData_085ACA68: @ 0x085ACA68
+	.globl sSurfBlobDirectionAnims
+sSurfBlobDirectionAnims: @ 0x085ACA68
+	@ Surf Blob movement-direction to animation index table; trailing alignment preserved
 	@ analyzed canonical ROM range 0x085ACA68-0x085ACA71
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
 	.2byte 0x0000, 0x0201, 0x0003, 0x0100, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x085ACA72: field_effect_helpers.s: CreateBobbingEffect
-	.globl gFieldEffectHelpersData_085ACA72
-gFieldEffectHelpersData_085ACA72: @ 0x085ACA72
+	.globl sSurfBlobBobbingIntervals
+sSurfBlobBobbingIntervals: @ 0x085ACA72
+	@ Surf Blob bobbing intervals {3, 7}; following local constant bytes preserved
 	@ analyzed canonical ROM range 0x085ACA72-0x085ACB07
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x96 entries=75
@@ -51,6 +56,9 @@ gFieldEffectHelpersData_085ACA72: @ 0x085ACA72
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x00FF
 	.2byte 0xFF00, 0x0000, 0x00FF, 0xFFFF, 0xFF00, 0x00FF, 0xFFFF, 0xFFFF
 	.2byte 0xFFFF, 0xFEFF, 0x0000
+	.globl sContestAICmdTable
+sContestAICmdTable: @ 0x085ACB08
+	@ 136-entry Contest AI command dispatch table; canonical JP pointers preserved
 	.4byte ContestAICmd_score
 	.4byte ContestAICmd_get_turn
 	.4byte ContestAICmd_if_turn_less_than

@@ -93,7 +93,7 @@ _08155618:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08155620: .4byte gFieldEffectHelpersData_085ACA68
+_08155620: .4byte sSurfBlobDirectionAnims
 	thumb_func_end SynchroniseSurfAnim
 
 	thumb_func_start SynchronizeSurfPosition
@@ -228,7 +228,7 @@ _08155708:
 	ldrh r0, [r4, #0x26]
 	b _08155726
 	.align 2, 0
-_0815571C: .4byte gFieldEffectHelpersData_085ACA72
+_0815571C: .4byte sSurfBlobBobbingIntervals
 _08155720:
 	ldrh r0, [r4, #0x26]
 	ldrh r3, [r4, #0x30]

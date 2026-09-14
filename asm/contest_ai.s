@@ -204,7 +204,7 @@ _08156362:
 	bl _call_via_r0
 	b _08156394
 	.align 2, 0
-_0815637C: .4byte gFieldEffectHelpersData_085ACA72 + 0x96
+_0815637C: .4byte sContestAICmdTable
 _08156380:
 	adds r0, r2, #5
 	ldrb r2, [r2, #4]
