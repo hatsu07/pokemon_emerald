@@ -29,7 +29,7 @@ struct LocalTimeJP
 
 extern struct PokemonJP gPlayerParty[PARTY_SIZE];
 extern struct LocalTimeJP gLocalTime;
-extern const u8 gTimeEventsData_08592590[];
+extern const u8 sShoalTideByHour[24];
 
 #define gLocalTime_JP gLocalTime
 
@@ -101,7 +101,7 @@ void UpdateShoalTideFlag(void)
     {
         RtcCalcLocalTime();
 
-        if (gTimeEventsData_08592590[gLocalTime_JP.hours])
+        if (sShoalTideByHour[gLocalTime_JP.hours])
             FlagSet(FLAG_SYS_SHOAL_TIDE);
         else
             FlagClear(FLAG_SYS_SHOAL_TIDE);

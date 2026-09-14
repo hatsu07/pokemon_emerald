@@ -1,8 +1,14 @@
-	@ pret/pokeemerald-jp direct xref for 0x08592590: time_events.s: UpdateShoalTideFlag
-	.globl gTimeEventsData_08592590
-gTimeEventsData_08592590: @ 0x08592590
-	@ analyzed canonical ROM range 0x08592590-0x085925A7
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x18 entries=12
-	.2byte 0x0101, 0x0001, 0x0000, 0x0000, 0x0100, 0x0101, 0x0101, 0x0001
-	.2byte 0x0000, 0x0000, 0x0100, 0x0101
+	@ Shoal Cave tide state indexed by local hour (00-23) in UpdateShoalTideFlag.
+	@ Upstream canonical form: static const u8 tide[] inside UpdateShoalTideFlag.
+	@ This split-data tree uses a semantic global name for the C consumer.
+	.globl sShoalTideByHour
+sShoalTideByHour: @ 0x08592590
+	@ Hours 00-07
+	.byte 1, 1, 1, 0, 0, 0, 0, 0
+	@ Hours 08-15
+	.byte 0, 1, 1, 1, 1, 1, 1, 0
+	@ Hours 16-23
+	.byte 0, 0, 0, 0, 0, 1, 1, 1
+	.if (. - sShoalTideByHour) != 0x18
+	.error "sShoalTideByHour must remain 24 bytes"
+	.endif
