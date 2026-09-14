@@ -5,14 +5,17 @@ sBerryBlenderRecordWindowTemplate: @ 0x0830FC60
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0600, 0x1004, 0x0F0C, 0x0008
-	@ pret/pokeemerald-jp direct xref for 0x0830FC68: new_game.s: ClearAllContestWinnerPics
-	.globl gNewGameData_0830FC68
-gNewGameData_0830FC68: @ 0x0830FC68
-	@ analyzed canonical ROM range 0x0830FC68-0x0830FC87
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x20 entries=16
+	@ Dummy ContestWinner copied into museum contest-winner records by ClearAllContestWinnerPics.
+	@ Upstream canonical: static const struct ContestWinner sContestWinnerPicDummy.
+	@ This split-ASM tree keeps global linkage for the cross-object consumer.
+	.globl sContestWinnerPicDummy
+sContestWinnerPicDummy: @ 0x0830FC68
+	@ Existing JP payload is retained byte-for-byte; empty mon/trainer names contain EOS (0xFF).
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xFF00, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x00FF, 0x0000, 0x0000, 0x0000, 0x0000
+	.if (. - sContestWinnerPicDummy) != 0x20
+	.error "sContestWinnerPicDummy must remain 0x20 bytes"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x0830FC88: overworld.s: ApplyCurrentWarp
 	.globl sDummyWarpData
 sDummyWarpData: @ 0x0830FC88
