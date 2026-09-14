@@ -21,8 +21,10 @@ sLvlUpStatStrings: @ 0x085FA9CC
 	.4byte gText_LevelUpStatName_SpDefense
 	.4byte gText_LevelUpStatName_Speed
 	@ pret/pokeemerald-jp direct xref for 0x085FA9E4: ereader_helpers.s: TryWriteTrainerHill_r
-	.globl gEreaderHelpersData_085FA9E4
-gEreaderHelpersData_085FA9E4: @ 0x085FA9E4
+	.globl sTrainerHillTrainerTemplates_JP
+sTrainerHillTrainerTemplates_JP: @ 0x085FA9E4
+	@ upstream JP-only Trainer Hill trainer templates
+	@ four 0x144-byte TrainerHillTrainer records; payload remains byte-identical
 	@ analyzed canonical ROM range 0x085FA9E4-0x085FAAC3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xE0 entries=112

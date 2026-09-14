@@ -109,23 +109,26 @@
 	.space 0x1, 0xFF
 .elseif .L__merged_file_select_dd1e35c73864 == 2
 	@ pret/pokeemerald-jp direct xref for 0x085FAEF4: ereader_helpers.s: TryWriteTrainerHill_r
-	.globl gEreaderHelpersData_085FAEF4
-gEreaderHelpersData_085FAEF4: @ 0x085FAEF4
+	.globl sAssertFile_CereaderTool
+sAssertFile_CereaderTool: @ 0x085FAEF4
+	@ original AGB_ASSERT_EX source-file literal used by TryWriteTrainerHill
 	@ analyzed canonical ROM range 0x085FAEF4-0x085FAF03
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x10 bytes=16
 	.byte 0x63, 0x65, 0x72, 0x65, 0x61, 0x64, 0x65, 0x72, 0x5F, 0x74, 0x6F, 0x6F, 0x6C, 0x2E, 0x63, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085FAF04: ereader_helpers.s: TryWriteTrainerHill_r
-	.globl gEreaderHelpersData_085FAF04
-gEreaderHelpersData_085FAF04: @ 0x085FAF04
+	.globl sAssertExpr_TrainerHillSetDummyZero
+sAssertExpr_TrainerHillSetDummyZero: @ 0x085FAF04
+	@ original AGB_ASSERT_EX expression literal for hillSet->dummy == 0
 	@ analyzed canonical ROM range 0x085FAF04-0x085FAF17
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x14 bytes=20
 	.byte 0x74, 0x74, 0x64, 0x61, 0x74, 0x61, 0x2D, 0x3E, 0x64, 0x75, 0x6D, 0x6D, 0x79, 0x20, 0x3D, 0x3D
 	.byte 0x20, 0x30, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085FAF18: ereader_helpers.s: TryWriteTrainerHill_r
-	.globl gEreaderHelpersData_085FAF18
-gEreaderHelpersData_085FAF18: @ 0x085FAF18
+	.globl sAssertExpr_TrainerHillSetIdZero
+sAssertExpr_TrainerHillSetIdZero: @ 0x085FAF18
+	@ original AGB_ASSERT_EX expression literal for hillSet->id == 0
 	@ analyzed canonical ROM range 0x085FAF18-0x085FAF27
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x10 bytes=16
