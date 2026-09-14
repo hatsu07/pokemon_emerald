@@ -10,22 +10,22 @@ struct HealLocationJP
     u8 filler[6];
 };
 
-extern const struct HealLocationJP gHealLocationData_0857B10C[];
+extern const struct HealLocationJP sHealLocations[];
 
 u32 GetHealLocationIndexByMap(u16 mapGroup, u16 mapNum)
 {
     u32 i;
 
     for (i = 0; i < 22; i++) {
-        if (gHealLocationData_0857B10C[i].mapGroup == mapGroup
-         && gHealLocationData_0857B10C[i].mapNum == mapNum)
+        if (sHealLocations[i].mapGroup == mapGroup
+         && sHealLocations[i].mapNum == mapNum)
             return i + 1;
     }
     return 0;
 }
 
 #define HEAL_LOCATION_BASE \
-    ((const struct HealLocationJP *)((const u8 *)gHealLocationData_0857B10C - 8))
+    ((const struct HealLocationJP *)((const u8 *)sHealLocations - 8))
 
 const struct HealLocationJP *GetHealLocationByMap(u16 mapGroup, u16 mapNum)
 {

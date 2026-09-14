@@ -1,9 +1,8 @@
-	@ pret/pokeemerald-jp direct xref for 0x0857B10C: heal_location.s: GetHealLocationIndexByMap
-	.globl gHealLocationData_0857B10C
-gHealLocationData_0857B10C: @ 0x0857B10C
-	@ analyzed canonical ROM range 0x0857B10C-0x0857B1DB
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0xD0 entries=104
+	@ JP heal-location table used by GetHealLocationIndexByMap/GetHealLocation.
+	@ Upstream canonical: static const struct HealLocation sHealLocations[].
+	@ JP entries are 8 bytes: mapGroup, mapNum, x(u16), y(u16), 2 bytes padding.
+	.globl sHealLocations
+sHealLocations: @ 0x0857B10C
 	.2byte 0x0101, 0x0004, 0x0002, 0x0000, 0x0301, 0x0004, 0x0002, 0x0000
 	.2byte 0x0000, 0x0014, 0x0011, 0x0000, 0x0100, 0x0013, 0x0014, 0x0000
 	.2byte 0x0200, 0x0016, 0x0006, 0x0000, 0x0300, 0x0010, 0x0027, 0x0000
@@ -15,8 +14,19 @@ gHealLocationData_0857B10C: @ 0x0857B10C
 	.2byte 0x0D00, 0x000E, 0x0008, 0x0000, 0x0E00, 0x0010, 0x0004, 0x0000
 	.2byte 0x0F00, 0x0008, 0x0010, 0x0000, 0x0800, 0x0012, 0x0006, 0x0000
 	.2byte 0x091A, 0x000F, 0x0014, 0x0000, 0x0E1A, 0x0003, 0x0034, 0x0000
+	.if (. - sHealLocations) != 0xB0
+	.error "sHealLocations JP payload must remain 0xB0 bytes"
+	.endif
+
+	@ 16-color Region Map cursor palette.
+	@ Upstream canonical: static const u16 sRegionMapCursorPal[].
+	.globl sRegionMapCursorPal
+sRegionMapCursorPal: @ 0x0857B1BC
 	.2byte 0x026C, 0x7FFF, 0x7FFF, 0x7B9C, 0x7339, 0x6ED6, 0x6673, 0x6210
 	.2byte 0x598C, 0x5129, 0x4CC6, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
+	.if (. - sRegionMapCursorPal) != 0x20
+	.error "sRegionMapCursorPal must remain 0x20 bytes"
+	.endif
 	@ semantic exact asset for 0x0857B1DC: sRegionMapCursorSmallGfxLZ
 	.globl sRegionMapCursorSmallGfxLZ
 sRegionMapCursorSmallGfxLZ:

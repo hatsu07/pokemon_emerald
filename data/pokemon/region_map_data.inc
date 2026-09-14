@@ -302,7 +302,7 @@ sRegionMapCursorAnimTable: @ 0x0857D4E8
 	.globl sRegionMapCursorSpritePalette
 sRegionMapCursorSpritePalette: @ 0x0857D4F0
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
-	.4byte gHealLocationData_0857B10C + 0xB0
+	.4byte sRegionMapCursorPal
 	.2byte 0x0000
 	.2byte 0x0000
 
