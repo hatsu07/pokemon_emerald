@@ -503,7 +503,7 @@ _08084384: .4byte gLastUsedWarp
 _08084388: .4byte gSaveBlock1Ptr
 _0808438C: .4byte sWarpDestination
 _08084390: .4byte sFixedDiveWarp
-_08084394: .4byte gOverworldData_0830FC88
+_08084394: .4byte sDummyWarpData
 _08084398: .4byte sFixedHoleWarp
 	thumb_func_end ApplyCurrentWarp
 
@@ -1951,7 +1951,7 @@ _08084E46:
 	bx r0
 	.align 2, 0
 _08084E4C: .4byte gSaveBlock1Ptr
-_08084E50: .4byte gOverworldData_0852AB14
+_08084E50: .4byte gMaxFlashLevel
 	thumb_func_end SetDefaultFlashLevel
 
 	thumb_func_start Overworld_SetFlashLevel
@@ -1974,7 +1974,7 @@ _08084E66:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084E74: .4byte gOverworldData_0852AB14
+_08084E74: .4byte gMaxFlashLevel
 _08084E78: .4byte gSaveBlock1Ptr
 	thumb_func_end Overworld_SetFlashLevel
 
@@ -3086,7 +3086,7 @@ InitOverworldBgs:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808568C: .4byte gOverworldData_0830FCF8
+_0808568C: .4byte sOverworldBgTemplates
 _08085690: .4byte sRuntimeWork14
 _08085694: .4byte sRuntimeWork13
 _08085698: .4byte sRuntimeWork15
@@ -3893,7 +3893,7 @@ InitCurrentFlashLevelScanlineEffect:
 	bl ScanlineEffect_SetParams
 	b _08085D54
 	.align 2, 0
-_08085D34: .4byte gOverworldData_0830FD08
+_08085D34: .4byte sFlashEffectParams
 _08085D38:
 	bl Overworld_GetFlashLevel
 	lsls r0, r0, #0x18
@@ -3910,7 +3910,7 @@ _08085D54:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08085D58: .4byte gOverworldData_0830FD08
+_08085D58: .4byte sFlashEffectParams
 	thumb_func_end InitCurrentFlashLevelScanlineEffect
 
 	thumb_func_start map_loading_iteration_3
@@ -6784,7 +6784,7 @@ _0808732C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087334: .4byte gOverworldData_0830FD4C
+_08087334: .4byte sMovementStatusHandler
 _08087338: .4byte sLinkPlayerMovementModes
 	thumb_func_end SetPlayerFacingDirection
 

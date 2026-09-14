@@ -14,8 +14,9 @@ gNewGameData_0830FC68: @ 0x0830FC68
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xFF00, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x00FF, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0830FC88: overworld.s: ApplyCurrentWarp
-	.globl gOverworldData_0830FC88
-gOverworldData_0830FC88: @ 0x0830FC88
+	.globl sDummyWarpData
+sDummyWarpData: @ 0x0830FC88
+	@ upstream sDummyWarpData occupies first 0x8 bytes; following 0x20 bytes are upstream sUnusedData[8]
 	@ analyzed canonical ROM range 0x0830FC88-0x0830FCAF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x28 entries=20
@@ -39,15 +40,17 @@ gDirectionToVectors: @ 0x0830FCB0
 	.error "gDirectionToVectors size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x0830FCF8: overworld.s: InitOverworldBgs
-	.globl gOverworldData_0830FCF8
-gOverworldData_0830FCF8: @ 0x0830FCF8
+	.globl sOverworldBgTemplates
+sOverworldBgTemplates: @ 0x0830FCF8
+	@ upstream sOverworldBgTemplates; four BgTemplate entries preserved
 	@ analyzed canonical ROM range 0x0830FCF8-0x0830FD07
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x01F8, 0x0000, 0x11D1, 0x0000, 0x21C2, 0x0000, 0x31E3, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0830FD08: overworld.s: InitCurrentFlashLevelScanlineEffect
-	.globl gOverworldData_0830FD08
-gOverworldData_0830FD08: @ 0x0830FD08
+	.globl sFlashEffectParams
+sFlashEffectParams: @ 0x0830FD08
+	@ upstream sFlashEffectParams; ScanlineEffectParams payload preserved
 	@ analyzed canonical ROM range 0x0830FD08-0x0830FD13
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6

@@ -1,10 +1,10 @@
 	@ pret/pokeemerald-jp direct xref for 0x0830FD4C: overworld.s: SetPlayerFacingDirection
 .include "asm/macros/semantic_raw_structs.inc"
-	.globl gOverworldData_0830FD4C
-gOverworldData_0830FD4C: @ 0x0830FD4C
+	.globl sMovementStatusHandler
 	@ analyzed canonical ROM range 0x0830FD4C-0x083B8093
 	@ pass3: fully recovered Tileset asset/header region; byte-verified
 sMovementStatusHandler: @ 0x0830FD4C
+	@ upstream sMovementStatusHandler; two post-movement callbacks
 	.4byte MovementStatusHandler_EnterFreeMode
 	.4byte MovementStatusHandler_TryAdvanceScript
 
