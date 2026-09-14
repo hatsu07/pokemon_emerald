@@ -1235,7 +1235,7 @@ _081A9584:
 _081A958C: .4byte gPaletteFade
 _081A9590: .4byte gSaveBlock2Ptr
 _081A9594: .4byte 0x00000CB2
-_081A9598: .4byte gBattlePyramidData_08D856AC
+_081A9598: .4byte gBattlePyramidFloor_Pal
 _081A959C: .4byte gPlttBufferUnfaded + 0xC0
 	thumb_func_end Task_SetPyramidFloorPalette
 
