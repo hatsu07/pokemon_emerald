@@ -237,7 +237,7 @@ _081775AC: .4byte gPlayerParty
 _081775B0: .4byte gSpecialVar_Result
 _081775B4: .4byte gPokemonStoragePtr
 _081775B8: .4byte gSpecialVar_0x8005
-_081775BC: .4byte gLotteryCornerData_085C7A2C
+_081775BC: .4byte sLotteryPrizes
 _081775C0: .4byte gSpecialVar_0x8006
 _081775C4: .4byte gStringVar1
 _081775C8:
@@ -552,7 +552,7 @@ _08177868: .4byte REG_DMA3
 _0817786C: .4byte 0x8100C000
 _08177870: .4byte 0x85000100
 _08177874: .4byte 0x81000200
-_08177878: .4byte gLotteryCornerData_085C7A34
+_08177878: .4byte sDiplomaPalettes
 _0817787C: .4byte sDiplomaTilemapPtr
 _08177880: .4byte sDiplomaTiles
 _08177884: .4byte sDiplomaTilemap
