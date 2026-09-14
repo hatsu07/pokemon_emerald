@@ -83,8 +83,8 @@ MCB2_InitRegionMapRegisters:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08170048: .4byte gFieldRegionMapData_085C6124
-_0817004C: .4byte gFieldRegionMapData_085C612C
+_08170048: .4byte sFieldRegionMapBgTemplates
+_0817004C: .4byte sFieldRegionMapWindowTemplates
 _08170050: .4byte MCB2_FieldUpdateRegionMap
 _08170054: .4byte VBCB_FieldUpdateRegionMap
 	thumb_func_end MCB2_InitRegionMapRegisters
