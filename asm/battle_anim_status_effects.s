@@ -88,8 +88,8 @@ _080A95D0:
 	.align 2, 0
 _080A95DC: .4byte gBattlerSpriteIds
 _080A95E0: .4byte Task_UpdateFlashingCircleImpacts
-_080A95E4: .4byte gBattleAnimStatusEffectsData_084FD690
-_080A95E8: .4byte gBattleAnimStatusEffectsData_084FDF98
+_080A95E4: .4byte gBattleAnimPicTable + 0x440 @ GET_TRUE_SPRITE_INDEX(ANIM_TAG_CIRCLE_IMPACT)
+_080A95E8: .4byte gBattleAnimPaletteTable + 0x440 @ GET_TRUE_SPRITE_INDEX(ANIM_TAG_CIRCLE_IMPACT)
 _080A95EC: .4byte gTasks
 _080A95F0: .4byte gSprites
 _080A95F4: .4byte gBattleAnimFlashingCircleImpactSpriteTemplate

@@ -291,12 +291,6 @@ gBattleAnimPicTable: @ 0x084FD250
 	battle_anim_pic_entry gBattleAnimSpriteGfx_GoldRing, 0x0100, 0x2830 @ [288] ANIM_TAG_BLUE_RING_2
 	.purgem battle_anim_pic_entry
 
-	@ Compatibility aliases into gBattleAnimPicTable.
-	.globl gBattleAnimData_084FD250
-	.set gBattleAnimData_084FD250, gBattleAnimPicTable + 0x0
-	.globl gBattleAnimStatusEffectsData_084FD690
-	.set gBattleAnimStatusEffectsData_084FD690, gBattleAnimPicTable + 0x440
-
 	@ struct CompressedSpritePalette { const void *data; u16 tag; u16 pad; }
 	.macro battle_anim_palette_entry data:req, tag:req
 	.4byte \data
@@ -596,10 +590,6 @@ gBattleAnimPaletteTable: @ 0x084FDB58
 	battle_anim_palette_entry gBattleAnimSpritePal_BlueRing2, 0x2830 @ [288] ANIM_TAG_BLUE_RING_2
 	.purgem battle_anim_palette_entry
 
-	@ Compatibility aliases into gBattleAnimPaletteTable.
-	.globl gBattleAnimStatusEffectsData_084FDF98
-	.set gBattleAnimStatusEffectsData_084FDF98, gBattleAnimPaletteTable + 0x440
-
 	@ Battle animation background assets (semantic absolute aliases).
 	.globl gBattleAnimBgImage_Ice
 	.globl gBattleAnimBgPalette_Ice
@@ -654,9 +644,7 @@ gBattleAnimBackgroundTable: @ 0x084FE460
 	battle_anim_bg_entry gBattleAnimBgImage_Impact, gBattleAnimBgPalette_SolarBeam, gBattleAnimBgTilemap_ImpactContests @ [26] BG_SOLAR_BEAM_CONTESTS
 	.purgem battle_anim_bg_entry
 
-	@ Compatibility aliases.
-	.globl gBattleAnimData_084FE460
-	.set gBattleAnimData_084FE460, gBattleAnimBackgroundTable
+	@ Compatibility alias retained for the existing local consumer.
 	.set sPointerTable_084FE460, gBattleAnimBackgroundTable
 
 	@ Battle animation script opcode dispatch table.

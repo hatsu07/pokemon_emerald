@@ -21,10 +21,6 @@ gTilesetAnims_General_Water_Frame2: @ 0x084E9600
 gTilesetAnims_General_Water_Frame3: @ 0x084E99C0
 	.incbin "build/graphics/tilesets/primary/general/anim/water/3.4bpp"
 
-	@ Compatibility symbol used as the battle animation sprite-sheet base.
-	.globl gBattleAnimData_084E99D0
-	.set gBattleAnimData_084E99D0, gTilesetAnims_General_Water_Frame3 + 0x10
-
 	.globl gTilesetAnims_General_Water_Frame4
 gTilesetAnims_General_Water_Frame4: @ 0x084E9D80
 	.incbin "build/graphics/tilesets/primary/general/anim/water/4.4bpp"
@@ -32,10 +28,6 @@ gTilesetAnims_General_Water_Frame4: @ 0x084E9D80
 	.globl gTilesetAnims_General_Water_Frame5
 gTilesetAnims_General_Water_Frame5: @ 0x084EA140
 	.incbin "build/graphics/tilesets/primary/general/anim/water/5.4bpp"
-
-	@ Compatibility symbol used as the battle animation sprite-palette base.
-	.globl gBattleAnimData_084EA2D8
-	.set gBattleAnimData_084EA2D8, gTilesetAnims_General_Water_Frame5 + 0x198
 
 	.globl gTilesetAnims_General_Water_Frame6
 gTilesetAnims_General_Water_Frame6: @ 0x084EA500

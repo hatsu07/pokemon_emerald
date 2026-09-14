@@ -13,8 +13,6 @@ sBattlerCoords: @ 0x084FE664
 	.if (. - sBattlerCoords) != 0x20
 	.error "sBattlerCoords size mismatch"
 	.endif
-	.globl gBattleAnimMonsData_084FE664
-	.set gBattleAnimMonsData_084FE664, sBattlerCoords
 
 	@ Castform front-sprite dimensions and Y offsets for Normal/Fire/Water/Ice.
 	.globl gCastformFrontSpriteCoords
@@ -34,8 +32,6 @@ sCastformElevations: @ 0x084FE694
 	.if (. - sCastformElevations) != 0x4
 	.error "sCastformElevations size mismatch"
 	.endif
-	.globl gBattleAnimMonsData_084FE694
-	.set gBattleAnimMonsData_084FE694, sCastformElevations
 
 	@ Castform back-sprite Y offsets for Normal/Fire/Water/Ice.
 	.globl sCastformBackSpriteYCoords
@@ -57,8 +53,6 @@ sSpriteTemplates_MoveEffectMons: @ 0x084FE69C
 	.if (. - sSpriteTemplates_MoveEffectMons) != 0x30
 	.error "sSpriteTemplates_MoveEffectMons size mismatch"
 	.endif
-	.globl gBattleAnimMonsData_084FE69C
-	.set gBattleAnimMonsData_084FE69C, sSpriteTemplates_MoveEffectMons
 	@ pret/pokeemerald-jp direct xref for 0x084FE6CC: battle_anim_mons.s: CreateAdditionalMonSpriteForMoveAnim
 .include "asm/macros/semantic_raw_structs.inc"
 

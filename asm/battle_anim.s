@@ -545,8 +545,8 @@ ScriptCmd_loadspritegfx:
 	bx r0
 	.align 2, 0
 _080A3638: .4byte sBattleAnimScriptPtr
-_080A363C: .4byte gBattleAnimData_084E99D0
-_080A3640: .4byte gBattleAnimData_084EA2D8
+_080A363C: .4byte gBattleAnimPicTable - 0x13880 @ table base biased by ANIM_SPRITES_START (10000) * 8
+_080A3640: .4byte gBattleAnimPaletteTable - 0x13880 @ table base biased by ANIM_SPRITES_START (10000) * 8
 _080A3644: .4byte 0xFFFFD8F0
 _080A3648: .4byte sAnimFramesToWait
 _080A364C: .4byte gAnimScriptCallback
