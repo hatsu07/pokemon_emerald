@@ -11,8 +11,9 @@ gText_PkmnLearnedMove3_Copy_Moves: @ 0x085AD9C0
 	.space 0x14 - (. - gText_PkmnLearnedMove3_Copy_Moves)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085AD9D4: move_relearner.s: DoMoveRelearnerMain
-	.globl gMoveRelearnerData_085AD9D4
-gMoveRelearnerData_085AD9D4: @ 0x085AD9D4
+	.globl gText_MoveRelearnerPkmnTryingToLearnMove
+gText_MoveRelearnerPkmnTryingToLearnMove: @ 0x085AD9D4
+	@ upstream MENU_STATE_PRINT_TRYING_TO_LEARN_PROMPT text
 	@ analyzed canonical ROM range 0x085AD9D4-0x085ADA26
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x53 bytes=83
@@ -32,16 +33,19 @@ gText_StopLearningMove2_Copy_Moves: @ 0x085ADA27
 	.error "gText_StopLearningMove2_Copy_Moves must retain its original byte length"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085ADA42: move_relearner.s: DoMoveRelearnerMain
-	.globl gMoveRelearnerData_085ADA42
-gMoveRelearnerData_085ADA42: @ 0x085ADA42
+	.globl gText_MoveRelearnerAndPoof_Copy_Moves
+gText_MoveRelearnerAndPoof_Copy_Moves: @ 0x085ADA42
+	@ upstream MENU_STATE_TRY_OVERWRITE_MOVE poof/fanfare text
 	@ analyzed canonical ROM range 0x085ADA42-0x085ADA44
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0xFC, 0x08, 0x20
 	.string "1 {PAUSE 15}2の {PAUSE 15}…{PAUSE 15}…{PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}ポカン!\p{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x085ADA67: move_relearner.s: DoMoveRelearnerMain
-	.globl gMoveRelearnerData_085ADA67
-gMoveRelearnerData_085ADA67: @ 0x085ADA67
+	.globl gText_MoveRelearnerPkmnForgotMoveAndLearnedNew
+gText_MoveRelearnerPkmnForgotMoveAndLearnedNew: @ 0x085ADA67
+	@ upstream MENU_STATE_DOUBLE_FANFARE_FORGOT_MOVE text
+	@ only the start label is semanticized; keep the following split payload bytes unchanged
 	@ analyzed canonical ROM range 0x085ADA67-0x085ADA86
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16

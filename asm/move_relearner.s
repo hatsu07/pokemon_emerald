@@ -518,7 +518,7 @@ _081609E8: .4byte sMoveRelearnerStruct
 	adds r0, #1
 	b _08160DB4
 	.align 2, 0
-_081609FC: .4byte gMoveRelearnerData_085AD9D4
+_081609FC: .4byte gText_MoveRelearnerPkmnTryingToLearnMove
 _08160A00: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case17:
 	bl MoveRelearnerRunTextPrinters
@@ -898,7 +898,7 @@ _08160D20: .4byte gPlayerParty
 _08160D24: .4byte gStringVar3
 _08160D28: .4byte gMoveNames
 _08160D2C: .4byte gStringVar2
-_08160D30: .4byte gMoveRelearnerData_085ADA42
+_08160D30: .4byte gText_MoveRelearnerAndPoof_Copy_Moves
 _08160D34: .4byte gSpecialVar_0x8004
 .LDoMoveRelearnerMain_Case30:
 	bl MoveRelearnerRunTextPrinters
@@ -915,7 +915,7 @@ _08160D34: .4byte gSpecialVar_0x8004
 	bl PlayFanfare
 	b .LDoMoveRelearnerMain_Case7_10_11_23
 	.align 2, 0
-_08160D58: .4byte gMoveRelearnerData_085ADA67
+_08160D58: .4byte gText_MoveRelearnerPkmnForgotMoveAndLearnedNew
 _08160D5C: .4byte sMoveRelearnerStruct
 _08160D60: .4byte 0x0000016F
 .LDoMoveRelearnerMain_Case31:
