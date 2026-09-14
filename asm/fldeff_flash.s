@@ -270,7 +270,7 @@ _08137396:
 	movs r0, #1
 	b _081373CA
 	.align 2, 0
-_081373B4: .4byte gFldeffFlashData_08592214
+_081373B4: .4byte sTransitionTypes
 _081373B8:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
@@ -313,7 +313,7 @@ _081373E6:
 	ldrb r0, [r2, #2]
 	b _08137412
 	.align 2, 0
-_081373FC: .4byte gFldeffFlashData_08592214
+_081373FC: .4byte sTransitionTypes
 _08137400:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
@@ -356,7 +356,7 @@ _0813742E:
 	ldrb r0, [r2, #3]
 	b _0813745A
 	.align 2, 0
-_08137444: .4byte gFldeffFlashData_08592214
+_08137444: .4byte sTransitionTypes
 _08137448:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
@@ -461,8 +461,8 @@ _0813750C: .4byte sCaveTransitionTiles
 _08137510: .4byte VRAM + 0xC000
 _08137514: .4byte sCaveTransitionTilemap
 _08137518: .4byte VRAM + 0xF800
-_0813751C: .4byte gFldeffFlashData_0859229C
-_08137520: .4byte gFldeffFlashData_085922EC
+_0813751C: .4byte sCaveTransitionPalette_White
+_08137520: .4byte sCaveTransitionPalette_Enter + 0x10
 _08137524: .4byte 0x00003E41
 _08137528: .4byte 0x00001F0C
 _0813752C: .4byte gTasks
@@ -540,7 +540,7 @@ Task_ExitCaveTransition4:
 	.align 2, 0
 _081375B8: .4byte 0x1010
 _081375BC: .4byte gTasks
-_081375C0: .4byte gFldeffFlashData_085922EC
+_081375C0: .4byte sCaveTransitionPalette_Enter + 0x10
 _081375C4:
 	ldr r0, _081375DC
 	movs r1, #0
@@ -555,7 +555,7 @@ _081375D6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081375DC: .4byte gFldeffFlashData_0859229C
+_081375DC: .4byte sCaveTransitionPalette_White
 _081375E0: .4byte Task_ExitCaveTransition5 + 1
 	thumb_func_end Task_ExitCaveTransition4
 
@@ -679,7 +679,7 @@ _081376C8: .4byte VRAM + 0xC000
 _081376CC: .4byte sCaveTransitionTilemap
 _081376D0: .4byte VRAM + 0xF800
 _081376D4: .4byte 0x00001F0C
-_081376D8: .4byte gFldeffFlashData_0859229C
+_081376D8: .4byte sCaveTransitionPalette_White
 _081376DC: .4byte sCaveTransitionPalette_Black
 _081376E0: .4byte gTasks
 _081376E4: .4byte Task_EnterCaveTransition3 + 1
@@ -713,7 +713,7 @@ Task_EnterCaveTransition3:
 	b _08137738
 	.align 2, 0
 _0813771C: .4byte gTasks
-_08137720: .4byte gFldeffFlashData_085922DC
+_08137720: .4byte sCaveTransitionPalette_Enter
 _08137724:
 	ldr r1, _08137740
 	movs r0, #0x52
