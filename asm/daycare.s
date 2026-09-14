@@ -2777,7 +2777,7 @@ AppendGenderSymbol:
 	ldr r1, _0807098C
 	b _080709AE
 	.align 2, 0
-_0807098C: .4byte gDaycareData_08300A95
+_0807098C: .4byte gText_MaleSymbol4
 _08070990:
 	cmp r1, #0xfe
 	bne _080709AC
@@ -2790,7 +2790,7 @@ _08070990:
 	ldr r1, _080709A8
 	b _080709AE
 	.align 2, 0
-_080709A8: .4byte gDaycareData_08300A97
+_080709A8: .4byte gText_FemaleSymbol4
 _080709AC:
 	ldr r1, _080709BC
 _080709AE:
@@ -2878,7 +2878,7 @@ _080709F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08070A58: .4byte gDaycareData_082FC0F8
+_08070A58: .4byte gText_NewLine2
 _08070A5C: .4byte gText_DaycareLevelMenuCancel
 	thumb_func_end GetDaycareLevelMenuText
 
@@ -2928,7 +2928,7 @@ _08070A6E:
 	bx r0
 	.align 2, 0
 _08070ABC: .4byte gText_Lv
-_08070AC0: .4byte gDaycareData_082FC0F8
+_08070AC0: .4byte gText_NewLine2
 	thumb_func_end GetDaycareLevelMenuLevelText
 
 	thumb_func_start DaycareAddTextPrinter

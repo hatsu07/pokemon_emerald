@@ -74,8 +74,9 @@ sCompatibilityMessages: @ 0x082FC0E8
 	.error "sCompatibilityMessages size changed"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082FC0F8: daycare.s: GetDaycareLevelMenuLevelText, GetDaycareLevelMenuText
-	.globl gDaycareData_082FC0F8
-gDaycareData_082FC0F8: @ 0x082FC0F8
+	.globl gText_NewLine2
+gText_NewLine2: @ 0x082FC0F8
+	@ upstream daycare level-menu newline string
 	@ analyzed canonical ROM range 0x082FC0F8-0x082FC0F9
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
