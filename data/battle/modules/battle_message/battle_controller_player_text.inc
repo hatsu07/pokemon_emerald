@@ -19,8 +19,10 @@ gText_YesNo_Copy_Battle: @ 0x085ABBD1
 	.error "gText_YesNo_Copy_Battle must retain its original byte length"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085ABBD8: battle_controller_player.s: HandleInputChooseMove
-	.globl gBattleControllerPlayerData_085ABBD8
-gBattleControllerPlayerData_085ABBD8: @ 0x085ABBD8
+	.globl gText_BattleSwitchWhich
+gText_BattleSwitchWhich: @ 0x085ABBD8
+	@ upstream switch-move prompt block; raw JP payload also contains the adjacent Which2/Which3 strings
+	@ keep the 0x29-byte payload intact; gText_BattleSwitchWhich4 begins at 0x085ABC01
 	@ analyzed canonical ROM range 0x085ABBD8-0x085ABC00
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x29 bytes=41

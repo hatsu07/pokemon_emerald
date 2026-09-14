@@ -528,7 +528,7 @@ _08057476:
 	adds r0, #1
 	b _080574B0
 	.align 2, 0
-_08057494: .4byte gBattleControllerPlayerData_082ECF80
+_08057494: .4byte sTargetIdentities
 _08057498: .4byte sRuntimeWork8
 _0805749C: .4byte gBattlersCount
 _080574A0: .4byte gMain
@@ -1395,7 +1395,7 @@ _08057BAE:
 	bx r0
 	.align 2, 0
 _08057BB8: .4byte sRuntimeWork8
-_08057BBC: .4byte gBattleControllerPlayerData_085ABBD8
+_08057BBC: .4byte gText_BattleSwitchWhich
 _08057BC0: .4byte sRuntimeWork6
 _08057BC4: .4byte gActiveBattler
 _08057BC8: .4byte HandleMoveSwitching
@@ -9287,7 +9287,7 @@ _0805BCB4: .4byte gActiveBattler
 _0805BCB8: .4byte PlayerHandleChooseActionAfterDma3
 _0805BCBC: .4byte gText_BattleMenu
 _0805BCC0: .4byte gActionSelectionCursor
-_0805BCC4: .4byte gBattleControllerPlayerData_085ABB43
+_0805BCC4: .4byte gText_WhatWillPkmnDo
 _0805BCC8: .4byte gDisplayedStringBattle
 	thumb_func_end PlayerHandleChooseAction
 

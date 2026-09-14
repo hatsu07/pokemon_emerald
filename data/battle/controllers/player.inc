@@ -61,8 +61,7 @@ sPlayerBufferCommands:
 	.4byte PlayerCmdEnd
 
 	@ pret/pokeemerald-jp direct xref for 0x082ECF80: battle_controller_player.s: HandleInputChooseTarget
-	.globl gBattleControllerPlayerData_082ECF80
-gBattleControllerPlayerData_082ECF80: @ 0x082ECF80
+	.globl sTargetIdentities
 sTargetIdentities:
 	.byte 0, 2, 3, 1 @ player-left, player-right, opponent-right, opponent-left
 sPlayerControllerUnused:
