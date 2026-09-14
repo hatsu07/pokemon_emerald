@@ -135,8 +135,6 @@ gObjectEventFrame_RubySapphireBrendanNormal_Frame7: @ 0x0847136C
 gObjectEventFrame_RubySapphireBrendanNormal_Frame8: @ 0x0847146C
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 235; size=0x100
 	.incbin "build/graphics/object_events/pics/people/ruby_sapphire_brendan/walking.4bpp", 0x800, 0x100 @ gObjectEventPic_RubySapphireBrendanNormal frame slice
-	.globl gObjectEventGfxUnreferenced_JP_0847156C
-gObjectEventGfxUnreferenced_JP_0847156C: @ 0x0847156C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GFX
 	@ Object-event sprite frame graphics/data.
 	@ object-event graphics/palette payload not reached by current graphics-info table

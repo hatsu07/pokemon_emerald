@@ -1209,8 +1209,6 @@ gObjectEventPal_RubySapphireMay: @ 0x08471E6C
 	@ 16-color object-event palette
 	@ Editable 16-color object-event palette.
 	.incbin "build/graphics/semantic_palettes/object_event/gObjectEventPal_RubySapphireMay.gbapal"
-	.globl gObjectEventGfxUnreferenced_JP_08471E8C
-gObjectEventGfxUnreferenced_JP_08471E8C: @ 0x08471E8C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
 	@ object-event graphics/palette payload not reached by current graphics-info table
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -1535,8 +1533,6 @@ gObjectEventFrame_BrendanUnderwater_Frame1: @ 0x0847A6AC
 gObjectEventFrame_BrendanUnderwater_Frame2: @ 0x0847A8AC
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 111; size=0x200
 	.incbin "build/graphics/object_events/pics/people/brendan/underwater.4bpp", 0x400, 0x200 @ gObjectEventPic_BrendanUnderwater frame slice
-	.globl gObjectEventGfxUnreferenced_JP_0847AAAC
-gObjectEventGfxUnreferenced_JP_0847AAAC: @ 0x0847AAAC
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
 	@ object-event graphics/palette payload not reached by current graphics-info table
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -1583,8 +1579,6 @@ gObjectEventFrame_MayUnderwater_Frame1: @ 0x0847AEAC
 gObjectEventFrame_MayUnderwater_Frame2: @ 0x0847B0AC
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 112; size=0x200
 	.incbin "build/graphics/object_events/pics/people/may/underwater.4bpp", 0x400, 0x200 @ gObjectEventPic_MayUnderwater frame slice
-	.globl gObjectEventGfxUnreferenced_JP_0847B2AC
-gObjectEventGfxUnreferenced_JP_0847B2AC: @ 0x0847B2AC
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
 	@ object-event graphics/palette payload not reached by current graphics-info table
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -1706,8 +1700,6 @@ gObjectEventPal_Brendan: @ 0x0847C6CC
 	.globl gObjectEventPal_JP_0847C6EC
 gObjectEventPal_JP_0847C6EC: @ 0x0847C6EC
 	@ 16-color object-event palette
-	.globl gObjectEventGfxUnreferenced_JP_0847C6EC
-gObjectEventGfxUnreferenced_JP_0847C6EC: @ 0x0847C6EC
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
 	@ object-event graphics/palette payload not reached by current graphics-info table
 	.byte 0x92, 0x73, 0xBF, 0x6B, 0x5F, 0x6B, 0xDD, 0x5A, 0x75, 0x52, 0x10, 0x5A, 0x69, 0x41, 0x38, 0x4A
@@ -1748,8 +1740,6 @@ gObjectEventFrame_RubySapphireMayNormal_Frame7: @ 0x0847CE0C
 gObjectEventFrame_RubySapphireMayNormal_Frame8: @ 0x0847CF0C
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 236; size=0x100
 	.incbin "build/graphics/object_events/pics/people/ruby_sapphire_may/walking.4bpp", 0x800, 0x100 @ gObjectEventPic_RubySapphireMayNormal frame slice
-	.globl gObjectEventGfxUnreferenced_JP_0847D00C
-gObjectEventGfxUnreferenced_JP_0847D00C: @ 0x0847D00C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GFX
 	@ Object-event sprite frame graphics/data.
 	@ object-event graphics/palette payload not reached by current graphics-info table
@@ -1903,8 +1893,6 @@ gObjectEventPal_May: @ 0x0847D90C
 	@ 16-color object-event palette
 	@ Editable 16-color object-event palette.
 	.incbin "build/graphics/semantic_palettes/object_event/gObjectEventPal_May.gbapal"
-	.globl gObjectEventGfxUnreferenced_JP_0847D92C
-gObjectEventGfxUnreferenced_JP_0847D92C: @ 0x0847D92C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
 	@ object-event graphics/palette payload not reached by current graphics-info table
 	.byte 0x0E, 0x53, 0xFF, 0x7F, 0x1F, 0x6B, 0x9D, 0x5A, 0xF3, 0x49, 0x10, 0x5A, 0x69, 0x41, 0x38, 0x4A
@@ -2200,8 +2188,6 @@ gObjectEventFrame_MayWatering_Frame5: @ 0x08485B0C
 	.globl gObjectEventPal_JP_08485D0C
 gObjectEventPal_JP_08485D0C: @ 0x08485D0C
 	@ 16-color object-event palette
-	.globl gObjectEventGfxUnreferenced_JP_08485D0C
-gObjectEventGfxUnreferenced_JP_08485D0C: @ 0x08485D0C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
 	@ object-event graphics/palette payload not reached by current graphics-info table
 	.byte 0x0E, 0x53, 0x5F, 0x5B, 0x1F, 0x4B, 0x5B, 0x3A, 0x0F, 0x21, 0x9F, 0x5A, 0xBA, 0x3D, 0x11, 0x29
@@ -3496,8 +3482,6 @@ gObjectEventFrame_HexManiac_Frame7: @ 0x0849868C
 gObjectEventFrame_HexManiac_Frame8: @ 0x0849878C
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 40; size=0x100
 	.incbin "build/graphics/object_events/pics/people/hex_maniac.4bpp", 0x800, 0x100 @ gObjectEventPic_HexManiac frame slice
-	.globl gObjectEventGfxUnreferenced_JP_0849888C
-gObjectEventGfxUnreferenced_JP_0849888C: @ 0x0849888C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
 	@ object-event graphics/palette payload not reached by current graphics-info table
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -5599,8 +5583,6 @@ gObjectEventFrame_Mom_Frame8: @ 0x084BA20C
 	.globl gObjectEventPal_JP_084BA30C
 gObjectEventPal_JP_084BA30C: @ 0x084BA30C
 	@ 16-color object-event palette
-	.globl gObjectEventGfxUnreferenced_JP_084BA30C
-gObjectEventGfxUnreferenced_JP_084BA30C: @ 0x084BA30C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
 	@ object-event graphics/palette payload not reached by current graphics-info table
 	.byte 0x0E, 0x53, 0x5A, 0x6B, 0x18, 0x63, 0x73, 0x4E, 0x4A, 0x29, 0x94, 0x52, 0x29, 0x25, 0x42, 0x08
@@ -5886,8 +5868,6 @@ gObjectEventFrame_SubmarineShadow_Frame0: @ 0x084BD70C
 	.globl gObjectEventPal_JP_084BDC8C
 gObjectEventPal_JP_084BDC8C: @ 0x084BDC8C
 	@ 16-color object-event palette
-	.globl gObjectEventGfxUnreferenced_JP_084BDC8C
-gObjectEventGfxUnreferenced_JP_084BDC8C: @ 0x084BDC8C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
 	@ object-event graphics/palette payload not reached by current graphics-info table
 	.byte 0xE0, 0x61, 0xFF, 0x7F, 0x9B, 0x77, 0x37, 0x73, 0x93, 0x5E, 0x31, 0x4E, 0x8C, 0x3D, 0x28, 0x35
