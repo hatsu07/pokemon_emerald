@@ -153,14 +153,14 @@ _081A4F18:
 	.align 2, 0
 _081A4F7C: .4byte gBattleTextBuff1
 _081A4F80: .4byte gBattleTextBuff2
-_081A4F84: .4byte gBattleArenaData_085ABD9A
+_081A4F84: .4byte gText_PlayerMon1Name
 _081A4F88: .4byte gDisplayedStringBattle
-_081A4F8C: .4byte gBattleArenaData_085ABD9D
-_081A4F90: .4byte gBattleArenaData_085ABDA0
+_081A4F8C: .4byte gText_Vs
+_081A4F90: .4byte gText_OpponentMon1Name
 _081A4F94: .4byte gText_Mind
 _081A4F98: .4byte gText_Skill
 _081A4F9C: .4byte gText_Body
-_081A4FA0: .4byte gBattleArenaData_085ABDAE
+_081A4FA0: .4byte gText_Judgment
 .LBattleArena_ShowJudgmentWindow_Case3:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -255,7 +255,7 @@ _081A5054:
 	b _081A5134
 	.align 2, 0
 _081A5074: .4byte 0x109
-_081A5078: .4byte gBattleArenaData_085ABDAE
+_081A5078: .4byte gText_Judgment
 _081A507C: .4byte gDisplayedStringBattle
 .LBattleArena_ShowJudgmentWindow_Case7:
 	movs r0, #0x85

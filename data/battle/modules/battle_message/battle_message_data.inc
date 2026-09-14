@@ -1691,8 +1691,9 @@ gText_Body: @ 0x085ABDAA
 	.space 0x4 - (. - gText_Body)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085ABDAE: battle_arena.s: BattleArena_ShowJudgmentWindow
-	.globl gBattleArenaData_085ABDAE
-gBattleArenaData_085ABDAE: @ 0x085ABDAE
+	.globl gText_Judgment
+gText_Judgment: @ 0x085ABDAE
+	@ upstream Battle Arena judgment title with B_BUFF1/B_BUFF2 placeholders
 	@ analyzed canonical ROM range 0x085ABDAE-0x085ABDBA
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xD bytes=13
