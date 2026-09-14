@@ -16,8 +16,8 @@ gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE0F1: @ 0x084BE0F1
 	.byte 0x7F, 0x88, 0xF7, 0xFD, 0xFF, 0xFF, 0xFF, 0x77, 0x77, 0x77, 0xF7, 0x77, 0x77, 0x77, 0xF7, 0xFF
 	.byte 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0D, 0xFF, 0xDD, 0xDD, 0x0D, 0xFF, 0xDD, 0xDD, 0x0D, 0xFF
 	.byte 0xDD, 0xDD, 0x0D, 0xDF, 0xDD, 0xDD, 0x0D
-	.globl gObjectEventPal_JP_084BE12C
-gObjectEventPal_JP_084BE12C: @ 0x084BE12C
+	.globl gObjectEventPal_ObjectEventGfx094
+gObjectEventPal_ObjectEventGfx094: @ 0x084BE12C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ 16-color object-event palette
 	.byte 0x0E, 0x53, 0xF0, 0x32, 0xF0, 0x32, 0xF0, 0x32, 0xF0
@@ -43,8 +43,8 @@ gObjectEventFrameGfx_Vigoroth_Frame3: @ 0x084BE74C
 gObjectEventFrameGfx_Vigoroth_Frame4: @ 0x084BE94C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/vigoroth.4bpp", 0x800, 0x200 @ gObjectEventPic_Vigoroth frame slice
-	.globl gObjectEventPal_JP_084BEB4C
-gObjectEventPal_JP_084BEB4C: @ 0x084BEB4C
+	.globl gObjectEventPal_Vigoroth
+gObjectEventPal_Vigoroth: @ 0x084BEB4C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ 16-color object-event palette
 	@ unreferenced payload gap: 0x084BEB4C-0x084BEB6B
@@ -90,8 +90,8 @@ gObjectEventFrameGfx_EnemyZigzagoon_Frame7: @ 0x084BF9EC
 gObjectEventFrameGfx_EnemyZigzagoon_Frame8: @ 0x084BFBEC
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/enemy_zigzagoon.4bpp", 0x1000, 0x200 @ gObjectEventPic_EnemyZigzagoon frame slice
-	.globl gObjectEventPal_JP_084BFDEC
-gObjectEventPal_JP_084BFDEC: @ 0x084BFDEC
+	.globl gObjectEventPal_EnemyZigzagoon
+gObjectEventPal_EnemyZigzagoon: @ 0x084BFDEC
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ 16-color object-event palette
 	@ unreferenced payload gap: 0x084BFDEC-0x084BFE0B
@@ -133,8 +133,8 @@ gObjectEventFrameGfx_Poochyena_Frame7: @ 0x084C0C0C
 gObjectEventFrameGfx_Poochyena_Frame8: @ 0x084C0E0C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/poochyena.4bpp", 0x1000, 0x200 @ gObjectEventPic_Poochyena frame slice
-	.globl gObjectEventPal_JP_084C100C
-gObjectEventPal_JP_084C100C: @ 0x084C100C
+	.globl gObjectEventPal_Poochyena
+gObjectEventPal_Poochyena: @ 0x084C100C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ 16-color object-event palette
 	@ unreferenced payload gap: 0x084C100C-0x084C102B
@@ -144,8 +144,8 @@ gObjectEventPal_JP_084C100C: @ 0x084C100C
 gObjectEventFrameGfx_CableCar_Frame0: @ 0x084C102C
 	@ 4bpp frame payload; byte size = 0x800 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/misc/cable_car.4bpp", 0x0, 0x800 @ gObjectEventPic_CableCar frame slice
-	.globl gObjectEventPal_JP_084C182C
-gObjectEventPal_JP_084C182C: @ 0x084C182C
+	.globl gObjectEventPal_CableCar
+gObjectEventPal_CableCar: @ 0x084C182C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ 16-color object-event palette
 	@ unreferenced payload gap: 0x084C182C-0x084C184B
@@ -155,8 +155,8 @@ gObjectEventPal_JP_084C182C: @ 0x084C182C
 gObjectEventFrameGfx_SSTidal_Frame0: @ 0x084C184C
 	@ 4bpp frame payload; byte size = 0x780 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/misc/ss_tidal.4bpp", 0x0, 0x780 @ gObjectEventPic_SSTidal frame slice
-	.globl gObjectEventPal_JP_084C1FCC
-gObjectEventPal_JP_084C1FCC: @ 0x084C1FCC
+	.globl gObjectEventPal_SSTidal
+gObjectEventPal_SSTidal: @ 0x084C1FCC
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ 16-color object-event palette
 	@ unreferenced payload gap: 0x084C1FCC-0x084CDE6B
@@ -1067,15 +1067,15 @@ gObjectEventFrameGfx_QuintyPlump_Frame5: @ 0x084CE86C
 gObjectEventFrameGfx_QuintyPlump_Frame6: @ 0x084CEA6C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/people/quinty_plump.4bpp", 0xC00, 0x200 @ gObjectEventPic_QuintyPlump frame slice
-	.globl gObjectEventPal_JP_084CEC6C
-gObjectEventPal_JP_084CEC6C: @ 0x084CEC6C
+	.globl gObjectEventPal_QuintyPlump
+gObjectEventPal_QuintyPlump: @ 0x084CEC6C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ 16-color object-event palette
 	@ unreferenced payload gap: 0x084CEC6C-0x084CF8AA
 	.byte 0x00, 0x00, 0xA5, 0x10, 0xA5, 0x14, 0x6B, 0x29, 0x31, 0x3A, 0xD6, 0x52, 0x7A, 0x0A, 0x1D, 0x0B
 	.byte 0x7F, 0x33, 0x60, 0x61, 0x00, 0x76, 0xD3, 0x66, 0x9A, 0x77, 0xFF, 0x7F, 0x20, 0x02, 0x20, 0x03
-	.globl gObjectEventPal_JP_084CEC8C
-gObjectEventPal_JP_084CEC8C: @ 0x084CEC8C
+	.globl gObjectEventPal_QuintyPlumpReflectionAndCutGrassPayload
+gObjectEventPal_QuintyPlumpReflectionAndCutGrassPayload: @ 0x084CEC8C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ Object-event sprite palette/tag data.
 	@ 16-color object-event palette

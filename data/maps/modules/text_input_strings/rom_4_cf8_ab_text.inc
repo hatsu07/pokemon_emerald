@@ -317,8 +317,8 @@ gObjectEventFrameGfx_UnionRoomAttendant_Frame2: @ 0x084D6B4C
 gObjectEventFrameGfx_MovingBox_Frame0: @ 0x084D6C4C
 	@ 4bpp frame payload; byte size = 0x80 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/misc/moving_box.4bpp", 0x0, 0x80 @ gObjectEventPic_MovingBox frame slice
-	.globl gObjectEventPal_JP_084D6CCC
-gObjectEventPal_JP_084D6CCC: @ 0x084D6CCC
+	.globl gObjectEventPal_MovingBox
+gObjectEventPal_MovingBox: @ 0x084D6CCC
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ 16-color object-event palette
 	@ unreferenced payload gap: 0x084D6CCC-0x084D6CEB
@@ -372,8 +372,8 @@ gObjectEventFrameGfx_Mew_Frame7: @ 0x084D76EC
 gObjectEventFrameGfx_Mew_Frame8: @ 0x084D77EC
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/mew.4bpp", 0x800, 0x100 @ gObjectEventPic_Mew frame slice
-	.globl gObjectEventPal_JP_084D78EC
-gObjectEventPal_JP_084D78EC: @ 0x084D78EC
+	.globl gObjectEventPal_RedLeaf
+gObjectEventPal_RedLeaf: @ 0x084D78EC
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ 16-color object-event palette
 	@ unreferenced payload gap: 0x084D78EC-0x084D790B
@@ -451,8 +451,8 @@ gObjectEventFrameGfx_Leaf_Frame7: @ 0x084D890C
 gObjectEventFrameGfx_Leaf_Frame8: @ 0x084D8A0C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/people/leaf.4bpp", 0x800, 0x100 @ gObjectEventPic_Leaf frame slice
-	.globl gObjectEventPal_JP_084D8B0C
-gObjectEventPal_JP_084D8B0C: @ 0x084D8B0C
+	.globl gObjectEventPal_BirthIslandStone
+gObjectEventPal_BirthIslandStone: @ 0x084D8B0C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ 16-color object-event palette
 	@ unreferenced payload gap: 0x084D8B0C-0x084D8B2B
@@ -462,8 +462,8 @@ gObjectEventPal_JP_084D8B0C: @ 0x084D8B0C
 gObjectEventFrameGfx_BirthIslandStone_Frame0: @ 0x084D8B2C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/misc/birth_island_stone.4bpp", 0x0, 0x200 @ gObjectEventPic_BirthIslandStone frame slice
-	.globl gObjectEventPal_JP_084D8D2C
-gObjectEventPal_JP_084D8D2C: @ 0x084D8D2C
+	.globl gObjectEventPal_Deoxys
+gObjectEventPal_Deoxys: @ 0x084D8D2C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ 16-color object-event palette
 	@ unreferenced payload gap: 0x084D8D2C-0x084D8D4B
@@ -737,8 +737,8 @@ gObjectEventFrameGfx_Lugia_Frame0: @ 0x084DD04C
 gObjectEventFrameGfx_Lugia_Frame1: @ 0x084DD24C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/lugia.4bpp", 0x200, 0x200 @ gObjectEventPic_Lugia frame slice
-	.globl gObjectEventPal_JP_084DD44C
-gObjectEventPal_JP_084DD44C: @ 0x084DD44C
+	.globl gObjectEventPal_Lugia
+gObjectEventPal_Lugia: @ 0x084DD44C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ 16-color object-event palette
 	@ unreferenced payload gap: 0x084DD44C-0x084DD46B
@@ -752,8 +752,8 @@ gObjectEventFrameGfx_HoOh_Frame0: @ 0x084DD46C
 gObjectEventFrameGfx_HoOh_Frame1: @ 0x084DD66C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/ho_oh.4bpp", 0x200, 0x200 @ gObjectEventPic_HoOh frame slice
-	.globl gObjectEventPal_JP_084DD86C
-gObjectEventPal_JP_084DD86C: @ 0x084DD86C
+	.globl gObjectEventPal_HoOh
+gObjectEventPal_HoOh: @ 0x084DD86C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_PALETTE
 	@ Object-event sprite palette/tag data.
 	@ 16-color object-event palette

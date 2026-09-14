@@ -3827,39 +3827,39 @@ gObjectEventGraphicsInfo_JP_238: @ 0x084E3FF8
 	@ ObjectEvent SpritePalette table used by PatchObjectPalette.
 .globl sObjectEventSpritePalettes
 sObjectEventSpritePalettes: @ 0x084E401C
-	rodata_sprite_palette gObjectEventPal_JP_08485D0C, 0x1103
-	rodata_sprite_palette gObjectEventPal_JP_08485D2C, 0x1104
-	rodata_sprite_palette gObjectEventPal_JP_08485D4C, 0x1105
-	rodata_sprite_palette gObjectEventPal_JP_08485D6C, 0x1106
-	rodata_sprite_palette gObjectEventPal_JP_08485D8C, 0x1107
-	rodata_sprite_palette gObjectEventPal_JP_08485DAC, 0x1108
-	rodata_sprite_palette gObjectEventPal_JP_08485DCC, 0x1109
-	rodata_sprite_palette gObjectEventPal_JP_08485DEC, 0x110A
+	rodata_sprite_palette gObjectEventPal_NpcSharedTag1103, 0x1103
+	rodata_sprite_palette gObjectEventPal_NpcSharedTag1104, 0x1104
+	rodata_sprite_palette gObjectEventPal_NpcSharedTag1105, 0x1105
+	rodata_sprite_palette gObjectEventPal_NpcSharedTag1106, 0x1106
+	rodata_sprite_palette gObjectEventPal_GenericObjectTag1107, 0x1107
+	rodata_sprite_palette gObjectEventPal_GenericObjectTag1108, 0x1108
+	rodata_sprite_palette gObjectEventPal_GenericObjectTag1109, 0x1109
+	rodata_sprite_palette gObjectEventPal_GenericObjectTag110A, 0x110A
 	rodata_sprite_palette gObjectEventPal_RubySapphireBrendan, 0x1100
-	rodata_sprite_palette gObjectEventPal_JP_0847206C, 0x1101
-	rodata_sprite_palette gObjectEventPal_JP_0847208C, 0x1102
-	rodata_sprite_palette gObjectEventPal_JP_0847B4AC, 0x1115
-	rodata_sprite_palette gObjectEventPal_JP_084CEC6C, 0x110B
-	rodata_sprite_palette gObjectEventPal_JP_084CEC8C, 0x110C
-	rodata_sprite_palette gObjectEventPal_JP_084BE12C, 0x110D
-	rodata_sprite_palette gObjectEventPal_JP_084BEB4C, 0x110E
-	rodata_sprite_palette gObjectEventPal_JP_084BFDEC, 0x110F
+	rodata_sprite_palette gObjectEventPal_RubySapphireBrendanReflection, 0x1101
+	rodata_sprite_palette gObjectEventPal_UnusedTag1102, 0x1102
+	rodata_sprite_palette gObjectEventPal_UnderwaterPlayer, 0x1115
+	rodata_sprite_palette gObjectEventPal_QuintyPlump, 0x110B
+	rodata_sprite_palette gObjectEventPal_QuintyPlumpReflectionAndCutGrassPayload, 0x110C
+	rodata_sprite_palette gObjectEventPal_ObjectEventGfx094, 0x110D
+	rodata_sprite_palette gObjectEventPal_Vigoroth, 0x110E
+	rodata_sprite_palette gObjectEventPal_EnemyZigzagoon, 0x110F
 	rodata_sprite_palette gObjectEventPal_Brendan, 0x1110
-	rodata_sprite_palette gObjectEventPal_JP_0847C6EC, 0x1111
-	rodata_sprite_palette gObjectEventPal_JP_084D6CCC, 0x1112
-	rodata_sprite_palette gObjectEventPal_JP_084C182C, 0x1113
-	rodata_sprite_palette gObjectEventPal_JP_084C1FCC, 0x1114
-	rodata_sprite_palette gObjectEventPal_JP_084BA30C, 0x1116
-	rodata_sprite_palette gObjectEventPal_JP_084BA32C, 0x1117
-	rodata_sprite_palette gObjectEventPal_JP_084BA34C, 0x1118
-	rodata_sprite_palette gObjectEventPal_JP_084BA36C, 0x1119
-	rodata_sprite_palette gObjectEventPal_JP_084BDC8C, 0x111B
-	rodata_sprite_palette gObjectEventPal_JP_084C100C, 0x111C
-	rodata_sprite_palette gObjectEventPal_JP_084D78EC, 0x111D
-	rodata_sprite_palette gObjectEventPal_JP_084D8D2C, 0x111E
-	rodata_sprite_palette gObjectEventPal_JP_084D8B0C, 0x111F
-	rodata_sprite_palette gObjectEventPal_JP_084DD86C, 0x1120
-	rodata_sprite_palette gObjectEventPal_JP_084DD44C, 0x1121
+	rodata_sprite_palette gObjectEventPal_BrendanReflection, 0x1111
+	rodata_sprite_palette gObjectEventPal_MovingBox, 0x1112
+	rodata_sprite_palette gObjectEventPal_CableCar, 0x1113
+	rodata_sprite_palette gObjectEventPal_SSTidal, 0x1114
+	rodata_sprite_palette gObjectEventPal_Kyogre, 0x1116
+	rodata_sprite_palette gObjectEventPal_KyogreReflection, 0x1117
+	rodata_sprite_palette gObjectEventPal_Groudon, 0x1118
+	rodata_sprite_palette gObjectEventPal_GroudonReflection, 0x1119
+	rodata_sprite_palette gObjectEventPal_SubmarineShadow, 0x111B
+	rodata_sprite_palette gObjectEventPal_Poochyena, 0x111C
+	rodata_sprite_palette gObjectEventPal_RedLeaf, 0x111D
+	rodata_sprite_palette gObjectEventPal_Deoxys, 0x111E
+	rodata_sprite_palette gObjectEventPal_BirthIslandStone, 0x111F
+	rodata_sprite_palette gObjectEventPal_HoOh, 0x1120
+	rodata_sprite_palette gObjectEventPal_Lugia, 0x1121
 	rodata_sprite_palette gObjectEventPal_RubySapphireMay, 0x1122
 	rodata_sprite_palette gObjectEventPal_May, 0x1123
 	rodata_sprite_palette 0, 0
