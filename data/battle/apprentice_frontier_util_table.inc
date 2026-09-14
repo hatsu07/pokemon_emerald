@@ -301,8 +301,9 @@ sApprenticeChallengeTexts: @ 0x085DC95C
 	.4byte gText_ApprenticeChallenge14
 	.4byte gText_ApprenticeChallenge15
 	@ pret/pokeemerald-jp direct xref for 0x085DC99C: apprentice.s: GetRandomAlternateMove
-	.globl gApprenticeData_085DC99C
-gApprenticeData_085DC99C: @ 0x085DC99C
+	.globl sValidApprenticeMoves
+sValidApprenticeMoves: @ 0x085DC99C
+	@ upstream bool8 table used to reject unsuitable alternate moves
 	@ analyzed canonical ROM range 0x085DC99C-0x085DCAFE
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x163 bytes=355
@@ -330,8 +331,9 @@ gApprenticeData_085DC99C: @ 0x085DC99C
 	.byte 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01
 	.byte 0x01, 0x01, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x085DCAFF: apprentice.s: SetRandomQuestionData
-	.globl gApprenticeData_085DCAFF
-gApprenticeData_085DCAFF: @ 0x085DCAFF
+	.globl sQuestionPossibilities
+sQuestionPossibilities: @ 0x085DCAFF
+	@ upstream randomized Apprentice question-id possibilities
 	@ analyzed canonical ROM range 0x085DCAFF-0x085DCB0B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xD bytes=13
@@ -365,8 +367,9 @@ sApprenticeFunctions: @ 0x085DCB0C
 	.4byte ApprenticeGetShouldLeave
 	.4byte ShiftSavedApprentices
 	@ pret/pokeemerald-jp direct xref for 0x085DCB74: apprentice.s: SetApprenticeId
-	.globl gApprenticeData_085DCB74
-gApprenticeData_085DCB74: @ 0x085DCB74
+	.globl sInitialApprenticeIds
+sInitialApprenticeIds: @ 0x085DCB74
+	@ upstream IDs allowed for the first Apprentice
 	@ analyzed canonical ROM range 0x085DCB74-0x085DCB7B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4

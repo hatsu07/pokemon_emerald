@@ -16,8 +16,9 @@ gApprenticeNameJP_Sadahiro: @ 0x085DC21C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x00, 0x00, 0x00, 0xC9, 0xBD, 0x43, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085DC228: apprentice.s: CreateMenuWithAnswers, SaveApprenticeParty
-	.globl gApprenticeData_085DC228
-gApprenticeData_085DC228: @ 0x085DC228
+	.globl sApprenticeSpeciesBase
+sApprenticeSpeciesBase: @ 0x085DC228
+	@ semantic field base: &gApprentices[0].species[0] (gApprentices + 0xC); first record continues with id/padding
 	@ analyzed canonical ROM range 0x085DC228-0x085DC23D
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x16 entries=11

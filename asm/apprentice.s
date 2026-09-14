@@ -317,7 +317,7 @@ _0819FAB2:
 	b _0819FB10
 	.align 2, 0
 _0819FAE0: .4byte gSaveBlock2Ptr
-_0819FAE4: .4byte gApprenticeData_085DCB74
+_0819FAE4: .4byte sInitialApprenticeIds
 _0819FAE8:
 	adds r4, r2, #0
 _0819FAEA:
@@ -781,7 +781,7 @@ _0819FE46:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819FE64: .4byte gApprenticeData_085DCAFF
+_0819FE64: .4byte sQuestionPossibilities
 _0819FE68: .4byte sSaveAndFrontendWork20
 _0819FE6C: .4byte gSaveBlock2Ptr
 	thumb_func_end SetRandomQuestionData
@@ -1048,7 +1048,7 @@ _081A004C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A0068: .4byte gApprenticeData_085DC99C
+_081A0068: .4byte sValidApprenticeMoves
 _081A006C: .4byte sSaveAndFrontendWork20
 	thumb_func_end GetRandomAlternateMove
 
@@ -1473,7 +1473,7 @@ _081A034E:
 	b _081A03AC
 	.align 2, 0
 _081A0380: .4byte gSaveBlock2Ptr
-_081A0384: .4byte gApprenticeData_085DC228
+_081A0384: .4byte sApprenticeSpeciesBase
 _081A0388:
 	cmp r1, #2
 	bne _081A03AC
@@ -1614,7 +1614,7 @@ _081A0448:
 	.align 2, 0
 _081A0494: .4byte gSpeciesNames
 _081A0498: .4byte gSaveBlock2Ptr
-_081A049C: .4byte gApprenticeData_085DC228
+_081A049C: .4byte sApprenticeSpeciesBase
 .LCreateMenuWithAnswers_Case2:
 	movs r0, #0x12
 	mov sl, r0
