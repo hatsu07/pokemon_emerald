@@ -644,9 +644,6 @@ gBattleAnimBackgroundTable: @ 0x084FE460
 	battle_anim_bg_entry gBattleAnimBgImage_Impact, gBattleAnimBgPalette_SolarBeam, gBattleAnimBgTilemap_ImpactContests @ [26] BG_SOLAR_BEAM_CONTESTS
 	.purgem battle_anim_bg_entry
 
-	@ Compatibility alias retained for the existing local consumer.
-	.set sPointerTable_084FE460, gBattleAnimBackgroundTable
-
 	@ Battle animation script opcode dispatch table.
 	@ JP function labels are retained; pinned upstream Cmd_* semantics are
 	@ recorded per opcode to avoid unsafe function-label renames.

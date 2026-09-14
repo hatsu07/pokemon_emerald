@@ -40,8 +40,6 @@ sCastformBackSpriteYCoords: @ 0x084FE698
 	.if (. - sCastformBackSpriteYCoords) != 0x4
 	.error "sCastformBackSpriteYCoords size mismatch"
 	.endif
-	.globl gMenuRecord_Rom_4FE698
-	.set gMenuRecord_Rom_4FE698, sCastformBackSpriteYCoords
 
 	@ Placeholders for Pokemon sprites created by move effects such as Role Play / Snatch.
 	.set TAG_MOVE_EFFECT_MON_1, 55125
