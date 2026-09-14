@@ -325,53 +325,53 @@ DirectSoundWaveData_PokemonCry_Chimecho: @ 0x0885B734
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x0000135D
 	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Chimecho.bin" @ 2560 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_097_JP_0885C144
-DirectSoundWaveData_Instrument_097_JP_0885C144: @ 0x0885C144
+	.globl DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice08
+DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice08: @ 0x0885C144
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x00000000, 0x00D10C00, 0x00000000, 0x00001F4F
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_097_JP_0885C144.bin" @ 8016 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice08.bin" @ 8016 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_098_JP_0885E0A4
-DirectSoundWaveData_Instrument_098_JP_0885E0A4: @ 0x0885E0A4
+	.globl DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice09
+DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice09: @ 0x0885E0A4
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x000013E6, 0x00001A8E
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_098_JP_0885E0A4.bin" @ 6800 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice09.bin" @ 6800 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_099_JP_0885FB44
-DirectSoundWaveData_Instrument_099_JP_0885FB44: @ 0x0885FB44
+	.globl DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24
+DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24: @ 0x0885FB44
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00688600, 0x00001693, 0x00001F5D
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_099_JP_0885FB44.bin" @ 8032 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24.bin" @ 8032 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_100_JP_08861AB4
-DirectSoundWaveData_Instrument_100_JP_08861AB4: @ 0x08861AB4
+	.globl DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31
+DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31: @ 0x08861AB4
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x000014A8, 0x00001827
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_100_JP_08861AB4.bin" @ 6184 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31.bin" @ 6184 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_101_JP_088632EC
-DirectSoundWaveData_Instrument_101_JP_088632EC: @ 0x088632EC
+	.globl DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice149
+DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice149: @ 0x088632EC
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00688600, 0x000007C2, 0x000013BE
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_101_JP_088632EC.bin" @ 5056 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice149.bin" @ 5056 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_102_JP_088646BC
-DirectSoundWaveData_Instrument_102_JP_088646BC: @ 0x088646BC
+	.globl DirectSoundWaveData_Instrument_MUS_RG_TeachyTVFollowMe_Voice02
+DirectSoundWaveData_Instrument_MUS_RG_TeachyTVFollowMe_Voice02: @ 0x088646BC
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x00000CE5, 0x000011B0
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_102_JP_088646BC.bin" @ 4532 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_MUS_RG_TeachyTVFollowMe_Voice02.bin" @ 4532 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_103_JP_08865880
-DirectSoundWaveData_Instrument_103_JP_08865880: @ 0x08865880
+	.globl DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78
+DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78: @ 0x08865880
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x0000051A, 0x00000A4C
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_103_JP_08865880.bin" @ 2640 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78.bin" @ 2640 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_104_JP_088662E0
-DirectSoundWaveData_Instrument_104_JP_088662E0: @ 0x088662E0
+	.globl DirectSoundWaveData_Instrument_MUS_RG_PokeFluteTower_Voice75
+DirectSoundWaveData_Instrument_MUS_RG_PokeFluteTower_Voice75: @ 0x088662E0
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x00001A23, 0x000020EE
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_104_JP_088662E0.bin" @ 8432 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_MUS_RG_PokeFluteTower_Voice75.bin" @ 8432 DirectSound sample bytes
 
 	.globl SongHeader_MUS_DUMMY
 SongHeader_MUS_DUMMY: @ 0x088683E0

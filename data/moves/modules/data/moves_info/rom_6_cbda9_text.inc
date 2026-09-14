@@ -1,23 +1,23 @@
 	@ src/data/moves_info.h:48 moves_info_line_48
-	@ Legacy generated boundary inside DirectSoundWaveData_Instrument_093_JP_086CB374 sample payload.
+	@ Legacy generated boundary inside DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice124 sample payload.
 
-	.globl DirectSoundWaveData_Instrument_094_JP_086CBE10
-DirectSoundWaveData_Instrument_094_JP_086CBE10: @ 0x086CBE10
+	.globl DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice125
+DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice125: @ 0x086CBE10
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00A44000, 0x0000048A, 0x00000937
-	.incbin "build/audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_Instrument_094_JP_086CBE10.bin" @ 2360 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice125.bin" @ 2360 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_095_JP_086CC758
-DirectSoundWaveData_Instrument_095_JP_086CC758: @ 0x086CC758
+	.globl DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice126
+DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice126: @ 0x086CC758
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00A44000, 0x0000056B, 0x00000A36
-	.incbin "build/audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_Instrument_095_JP_086CC758.bin" @ 2616 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice126.bin" @ 2616 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_096_JP_086CD1A0
-DirectSoundWaveData_Instrument_096_JP_086CD1A0: @ 0x086CD1A0
+	.globl DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice127
+DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice127: @ 0x086CD1A0
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00A44000, 0x000005D6, 0x00000C76
-	.incbin "build/audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_Instrument_096_JP_086CD1A0.bin" @ 3192 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice127.bin" @ 3192 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_None
 DirectSoundWaveData_PokemonCry_None: @ 0x086CDE28

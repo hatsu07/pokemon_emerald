@@ -161,7 +161,7 @@ VoiceGroup_MUS_GSC_Crystal: @ 0x085FD824
 	voice_square_2 2, 0, 0, 9, 2 @ 0x085FD86C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD878
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD884
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 165, 51, 235 @ 0x085FD890
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 165, 51, 235 @ 0x085FD890
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD89C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD8A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD8B4
@@ -169,7 +169,7 @@ VoiceGroup_MUS_GSC_Crystal: @ 0x085FD824
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD8CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD8D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD8E4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 127 @ 0x085FD8F0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 127 @ 0x085FD8F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD8FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD908
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD914
@@ -184,13 +184,13 @@ VoiceGroup_MUS_GSC_Crystal: @ 0x085FD824
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD980
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD98C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD998
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 149 @ 0x085FD9A4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 149 @ 0x085FD9A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD9B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD9BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD9C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 115 @ 0x085FD9D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 115 @ 0x085FD9D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD9E0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x085FD9EC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x085FD9EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FD9F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDA04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDA10
@@ -199,7 +199,7 @@ VoiceGroup_MUS_GSC_Crystal: @ 0x085FD824
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDA34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDA40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDA4C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 204, 193, 239 @ 0x085FDA58
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 204, 193, 239 @ 0x085FDA58
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x085FDA64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDA70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDA7C
@@ -243,74 +243,74 @@ VoiceGroup_Common_CGBChannels: @ 0x085FDB0C
 	voice_square_1 0, 0, 0, 1, 6, 0 @ 0x085FDC38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDC44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDC50
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_006_JP_08641F0C, 255, 0, 255, 0 @ 0x085FDC5C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Common_CGBChannels_Voice28, 255, 0, 255, 0 @ 0x085FDC5C
 VoiceGroup_BattleFrontier_CommonSamples: @ 0x085FDC68
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_007_JP_086435BC, 255, 165, 154, 127 @ 0x085FDC68
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_008_JP_08644900, 255, 165, 154, 127 @ 0x085FDC74
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_009_JP_086453A4, 255, 165, 206, 127 @ 0x085FDC80
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_010_JP_086466B8, 255, 165, 206, 127 @ 0x085FDC8C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_011_JP_08649CB4, 255, 0, 255, 0 @ 0x085FDC98
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_012_JP_0864A18C, 255, 0, 255, 0 @ 0x085FDCA4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_013_JP_0864BA68, 255, 0, 255, 0 @ 0x085FDCB0
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_014_JP_0864CD90, 255, 0, 255, 242 @ 0x085FDCBC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice00, 255, 165, 154, 127 @ 0x085FDC68
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice01, 255, 165, 154, 127 @ 0x085FDC74
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice02, 255, 165, 206, 127 @ 0x085FDC80
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice03, 255, 165, 206, 127 @ 0x085FDC8C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice04, 255, 0, 255, 0 @ 0x085FDC98
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice05, 255, 0, 255, 0 @ 0x085FDCA4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice06, 255, 0, 255, 0 @ 0x085FDCB0
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice07, 255, 0, 255, 242 @ 0x085FDCBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDCC8
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_015_JP_0864D230, 255, 0, 255, 242 @ 0x085FDCD4
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_016_JP_0864D924, 255, 255, 255, 127 @ 0x085FDCE0
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 242 @ 0x085FDCEC
-	voice_directsound 48, 44, DirectSoundWaveData_Instrument_018_JP_0864EA2C, 255, 210, 77, 204 @ 0x085FDCF8
-	voice_directsound_no_resample 60, 79, DirectSoundWaveData_Instrument_019_JP_0864FA6C, 255, 127, 0, 188 @ 0x085FDD04
-	voice_directsound 51, 54, DirectSoundWaveData_Instrument_018_JP_0864EA2C, 255, 216, 77, 204 @ 0x085FDD10
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09, 255, 0, 255, 242 @ 0x085FDCD4
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice10, 255, 255, 255, 127 @ 0x085FDCE0
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 242 @ 0x085FDCEC
+	voice_directsound 48, 44, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice12, 255, 210, 77, 204 @ 0x085FDCF8
+	voice_directsound_no_resample 60, 79, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice13, 255, 127, 0, 188 @ 0x085FDD04
+	voice_directsound 51, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice12, 255, 216, 77, 204 @ 0x085FDD10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDD1C
-	voice_directsound 54, 64, DirectSoundWaveData_Instrument_018_JP_0864EA2C, 255, 216, 77, 204 @ 0x085FDD28
-	voice_directsound_no_resample 60, 79, DirectSoundWaveData_Instrument_020_JP_0864FE80, 255, 242, 141, 0 @ 0x085FDD34
-	voice_directsound 57, 69, DirectSoundWaveData_Instrument_018_JP_0864EA2C, 255, 210, 77, 204 @ 0x085FDD40
-	voice_directsound 60, 79, DirectSoundWaveData_Instrument_018_JP_0864EA2C, 255, 204, 77, 204 @ 0x085FDD4C
+	voice_directsound 54, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice12, 255, 216, 77, 204 @ 0x085FDD28
+	voice_directsound_no_resample 60, 79, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice17, 255, 242, 141, 0 @ 0x085FDD34
+	voice_directsound 57, 69, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice12, 255, 210, 77, 204 @ 0x085FDD40
+	voice_directsound 60, 79, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice12, 255, 204, 77, 204 @ 0x085FDD4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDD58
-	voice_directsound 62, 84, DirectSoundWaveData_Instrument_018_JP_0864EA2C, 255, 204, 77, 204 @ 0x085FDD64
+	voice_directsound 62, 84, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice12, 255, 204, 77, 204 @ 0x085FDD64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDD70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDD7C
-	voice_directsound_no_resample 70, 49, DirectSoundWaveData_Instrument_021_JP_08650CB0, 255, 165, 103, 231 @ 0x085FDD88
-	voice_directsound_no_resample 32, 34, DirectSoundWaveData_Instrument_022_JP_08651C44, 255, 127, 77, 204 @ 0x085FDD94
-	voice_directsound_no_resample 60, 14, DirectSoundWaveData_Instrument_023_JP_086524F8, 255, 235, 0, 165 @ 0x085FDDA0
+	voice_directsound_no_resample 70, 49, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice24, 255, 165, 103, 231 @ 0x085FDD88
+	voice_directsound_no_resample 32, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice25, 255, 127, 77, 204 @ 0x085FDD94
+	voice_directsound_no_resample 60, 14, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice26, 255, 235, 0, 165 @ 0x085FDDA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDDAC
-	voice_directsound_no_resample 30, 54, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 246, 0, 216 @ 0x085FDDB8
+	voice_directsound_no_resample 30, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 246, 0, 216 @ 0x085FDDB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDDC4
-	voice_directsound_no_resample 30, 54, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 246, 0, 216 @ 0x085FDDD0
-	voice_directsound_no_resample 30, 64, DirectSoundWaveData_Instrument_024_JP_08652DDC, 8, 0, 255, 216 @ 0x085FDDDC
+	voice_directsound_no_resample 30, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 246, 0, 216 @ 0x085FDDD0
+	voice_directsound_no_resample 30, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 8, 0, 255, 216 @ 0x085FDDDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDDE8
-	voice_directsound_no_resample 72, 104, DirectSoundWaveData_Instrument_025_JP_08653D08, 255, 0, 255, 0 @ 0x085FDDF4
+	voice_directsound_no_resample 72, 104, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33, 255, 0, 255, 0 @ 0x085FDDF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDE00
-	voice_directsound_no_resample 72, 94, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x085FDE0C
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_027_JP_086547E8, 255, 0, 255, 0 @ 0x085FDE18
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_028_JP_08655700, 255, 180, 175, 228 @ 0x085FDE24
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_028_JP_08655700, 255, 0, 255, 242 @ 0x085FDE30
-	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_016_JP_0864D924, 255, 255, 255, 127 @ 0x085FDE3C
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 242 @ 0x085FDE48
-	voice_directsound 64, 24, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FDE54
-	voice_directsound_no_resample 64, 80, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 242 @ 0x085FDE60
-	voice_directsound 68, 34, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FDE6C
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_015_JP_0864D230, 255, 0, 255, 242 @ 0x085FDE78
-	voice_directsound 72, 44, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FDE84
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_015_JP_0864D230, 255, 0, 255, 242 @ 0x085FDE90
-	voice_directsound 76, 84, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FDE9C
-	voice_directsound 80, 94, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FDEA8
-	voice_directsound_no_resample 33, 89, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x085FDEB4
-	voice_directsound 84, 104, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 235 @ 0x085FDEC0
+	voice_directsound_no_resample 72, 94, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x085FDE0C
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice36, 255, 0, 255, 0 @ 0x085FDE18
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice37, 255, 180, 175, 228 @ 0x085FDE24
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice37, 255, 0, 255, 242 @ 0x085FDE30
+	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice10, 255, 255, 255, 127 @ 0x085FDE3C
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 242 @ 0x085FDE48
+	voice_directsound 64, 24, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FDE54
+	voice_directsound_no_resample 64, 80, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 242 @ 0x085FDE60
+	voice_directsound 68, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FDE6C
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09, 255, 0, 255, 242 @ 0x085FDE78
+	voice_directsound 72, 44, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FDE84
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09, 255, 0, 255, 242 @ 0x085FDE90
+	voice_directsound 76, 84, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FDE9C
+	voice_directsound 80, 94, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FDEA8
+	voice_directsound_no_resample 33, 89, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x085FDEB4
+	voice_directsound 84, 104, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 235 @ 0x085FDEC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDECC
-	voice_directsound 63, 64, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x085FDED8
-	voice_directsound_no_resample 64, 24, DirectSoundWaveData_Instrument_030_JP_08659150, 255, 165, 103, 231 @ 0x085FDEE4
+	voice_directsound 63, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x085FDED8
+	voice_directsound_no_resample 64, 24, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice53, 255, 165, 103, 231 @ 0x085FDEE4
 VoiceGroup_BattleFrontier_ArenaPikeSamples: @ 0x085FDEF0
-	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_022_JP_08651C44, 255, 127, 77, 204 @ 0x085FDEF0
-	voice_directsound_no_resample 64, 14, DirectSoundWaveData_Instrument_023_JP_086524F8, 255, 231, 0, 188 @ 0x085FDEFC
-	voice_directsound_no_resample 64, 89, DirectSoundWaveData_Instrument_031_JP_08660980, 255, 0, 255, 242 @ 0x085FDF08
-	voice_directsound_no_resample 64, 29, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x085FDF14
+	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice25, 255, 127, 77, 204 @ 0x085FDEF0
+	voice_directsound_no_resample 64, 14, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice26, 255, 231, 0, 188 @ 0x085FDEFC
+	voice_directsound_no_resample 64, 89, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice02, 255, 0, 255, 242 @ 0x085FDF08
+	voice_directsound_no_resample 64, 29, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x085FDF14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDF20
-	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x085FDF2C
-	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_024_JP_08652DDC, 8, 0, 255, 216 @ 0x085FDF38
-	voice_directsound_no_resample 64, 94, DirectSoundWaveData_Instrument_032_JP_08661338, 255, 0, 255, 0 @ 0x085FDF44
-	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_025_JP_08653D08, 255, 0, 255, 0 @ 0x085FDF50
-	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x085FDF5C
-	voice_directsound_no_resample 64, 90, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x085FDF68
+	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x085FDF2C
+	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 8, 0, 255, 216 @ 0x085FDF38
+	voice_directsound_no_resample 64, 94, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice07, 255, 0, 255, 0 @ 0x085FDF44
+	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33, 255, 0, 255, 0 @ 0x085FDF50
+	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x085FDF5C
+	voice_directsound_no_resample 64, 90, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x085FDF68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDF74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDF80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDF8C
@@ -326,46 +326,46 @@ VoiceGroup_BattleFrontier_ArenaPikeSamples: @ 0x085FDEF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE004
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE010
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE01C
-	voice_directsound_no_resample 64, 39, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 242, 103, 188 @ 0x085FE028
-	voice_directsound_no_resample 64, 79, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 242, 103, 188 @ 0x085FE034
-	voice_directsound_no_resample 64, 39, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 165, 103, 188 @ 0x085FE040
-	voice_directsound_no_resample 64, 24, DirectSoundWaveData_Instrument_034_JP_0866302C, 255, 0, 255, 0 @ 0x085FE04C
+	voice_directsound_no_resample 64, 39, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 242, 103, 188 @ 0x085FE028
+	voice_directsound_no_resample 64, 79, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 242, 103, 188 @ 0x085FE034
+	voice_directsound_no_resample 64, 39, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 165, 103, 188 @ 0x085FE040
+	voice_directsound_no_resample 64, 24, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice29, 255, 0, 255, 0 @ 0x085FE04C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE058
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE064
-	voice_directsound_no_resample 64, 104, DirectSoundWaveData_Instrument_035_JP_08664840, 255, 0, 255, 0 @ 0x085FE070
-	voice_directsound 63, 64, DirectSoundWaveData_Instrument_036_JP_08665DE4, 255, 0, 255, 0 @ 0x085FE07C
-	voice_directsound 50, 84, DirectSoundWaveData_Instrument_037_JP_086673C8, 255, 0, 255, 0 @ 0x085FE088
-	voice_directsound 64, 84, DirectSoundWaveData_Instrument_037_JP_086673C8, 255, 0, 255, 0 @ 0x085FE094
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_036_JP_08665DE4, 255, 0, 255, 0 @ 0x085FE0A0
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_028_JP_08655700, 255, 180, 175, 228 @ 0x085FE0AC
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_028_JP_08655700, 255, 0, 255, 242 @ 0x085FE0B8
-	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_016_JP_0864D924, 255, 255, 255, 127 @ 0x085FE0C4
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 242 @ 0x085FE0D0
-	voice_directsound 64, 24, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FE0DC
-	voice_directsound_no_resample 64, 80, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 242 @ 0x085FE0E8
-	voice_directsound 68, 34, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FE0F4
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_015_JP_0864D230, 255, 0, 255, 242 @ 0x085FE100
-	voice_directsound 72, 44, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FE10C
+	voice_directsound_no_resample 64, 104, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice32, 255, 0, 255, 0 @ 0x085FE070
+	voice_directsound 63, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice33, 255, 0, 255, 0 @ 0x085FE07C
+	voice_directsound 50, 84, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice34, 255, 0, 255, 0 @ 0x085FE088
+	voice_directsound 64, 84, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice34, 255, 0, 255, 0 @ 0x085FE094
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice33, 255, 0, 255, 0 @ 0x085FE0A0
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice37, 255, 180, 175, 228 @ 0x085FE0AC
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice37, 255, 0, 255, 242 @ 0x085FE0B8
+	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice10, 255, 255, 255, 127 @ 0x085FE0C4
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 242 @ 0x085FE0D0
+	voice_directsound 64, 24, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FE0DC
+	voice_directsound_no_resample 64, 80, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 242 @ 0x085FE0E8
+	voice_directsound 68, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FE0F4
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09, 255, 0, 255, 242 @ 0x085FE100
+	voice_directsound 72, 44, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FE10C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE118
-	voice_directsound 76, 84, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FE124
-	voice_directsound 80, 94, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FE130
-	voice_directsound_no_resample 33, 89, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x085FE13C
-	voice_directsound 64, 104, DirectSoundWaveData_Instrument_036_JP_08665DE4, 255, 0, 255, 235 @ 0x085FE148
+	voice_directsound 76, 84, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FE124
+	voice_directsound 80, 94, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FE130
+	voice_directsound_no_resample 33, 89, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x085FE13C
+	voice_directsound 64, 104, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice33, 255, 0, 255, 235 @ 0x085FE148
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE154
-	voice_directsound 63, 64, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x085FE160
-	voice_directsound_no_resample 64, 24, DirectSoundWaveData_Instrument_030_JP_08659150, 255, 165, 103, 231 @ 0x085FE16C
+	voice_directsound 63, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x085FE160
+	voice_directsound_no_resample 64, 24, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice53, 255, 165, 103, 231 @ 0x085FE16C
 VoiceGroup_BattleFrontier_PalaceRayquazaSamples: @ 0x085FE178
-	voice_directsound_no_resample 66, 34, DirectSoundWaveData_Instrument_022_JP_08651C44, 255, 127, 77, 204 @ 0x085FE178
-	voice_directsound_no_resample 64, 14, DirectSoundWaveData_Instrument_023_JP_086524F8, 255, 231, 0, 188 @ 0x085FE184
-	voice_directsound_no_resample 64, 89, DirectSoundWaveData_Instrument_031_JP_08660980, 255, 0, 255, 242 @ 0x085FE190
-	voice_directsound_no_resample 64, 29, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x085FE19C
+	voice_directsound_no_resample 66, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice25, 255, 127, 77, 204 @ 0x085FE178
+	voice_directsound_no_resample 64, 14, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice26, 255, 231, 0, 188 @ 0x085FE184
+	voice_directsound_no_resample 64, 89, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice02, 255, 0, 255, 242 @ 0x085FE190
+	voice_directsound_no_resample 64, 29, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x085FE19C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE1A8
-	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x085FE1B4
-	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_024_JP_08652DDC, 8, 0, 255, 216 @ 0x085FE1C0
-	voice_directsound_no_resample 64, 94, DirectSoundWaveData_Instrument_032_JP_08661338, 255, 0, 255, 0 @ 0x085FE1CC
-	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_025_JP_08653D08, 255, 0, 255, 0 @ 0x085FE1D8
-	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x085FE1E4
-	voice_directsound_no_resample 64, 90, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x085FE1F0
+	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x085FE1B4
+	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 8, 0, 255, 216 @ 0x085FE1C0
+	voice_directsound_no_resample 64, 94, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice07, 255, 0, 255, 0 @ 0x085FE1CC
+	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33, 255, 0, 255, 0 @ 0x085FE1D8
+	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x085FE1E4
+	voice_directsound_no_resample 64, 90, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x085FE1F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE1FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE208
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE214
@@ -376,50 +376,50 @@ VoiceGroup_BattleFrontier_PalaceRayquazaSamples: @ 0x085FE178
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE250
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE25C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE268
-	voice_directsound_no_resample 61, 84, DirectSoundWaveData_Instrument_013_JP_0864BA68, 255, 0, 255, 0 @ 0x085FE274
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_012_JP_0864A18C, 255, 0, 255, 0 @ 0x085FE280
+	voice_directsound_no_resample 61, 84, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice06, 255, 0, 255, 0 @ 0x085FE274
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice05, 255, 0, 255, 0 @ 0x085FE280
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE28C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE298
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE2A4
-	voice_directsound_no_resample 64, 39, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 242, 103, 188 @ 0x085FE2B0
-	voice_directsound_no_resample 64, 79, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 242, 103, 188 @ 0x085FE2BC
-	voice_directsound_no_resample 64, 39, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 165, 103, 188 @ 0x085FE2C8
-	voice_directsound_no_resample 64, 24, DirectSoundWaveData_Instrument_034_JP_0866302C, 255, 0, 255, 0 @ 0x085FE2D4
+	voice_directsound_no_resample 64, 39, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 242, 103, 188 @ 0x085FE2B0
+	voice_directsound_no_resample 64, 79, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 242, 103, 188 @ 0x085FE2BC
+	voice_directsound_no_resample 64, 39, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 165, 103, 188 @ 0x085FE2C8
+	voice_directsound_no_resample 64, 24, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice29, 255, 0, 255, 0 @ 0x085FE2D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE2E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE2EC
-	voice_directsound_no_resample 64, 104, DirectSoundWaveData_Instrument_035_JP_08664840, 255, 0, 255, 0 @ 0x085FE2F8
-	voice_directsound 63, 64, DirectSoundWaveData_Instrument_036_JP_08665DE4, 255, 0, 255, 0 @ 0x085FE304
-	voice_directsound 50, 84, DirectSoundWaveData_Instrument_037_JP_086673C8, 255, 0, 255, 0 @ 0x085FE310
-	voice_directsound 64, 84, DirectSoundWaveData_Instrument_037_JP_086673C8, 255, 0, 255, 0 @ 0x085FE31C
-	voice_directsound 62, 64, DirectSoundWaveData_Instrument_027_JP_086547E8, 255, 0, 255, 0 @ 0x085FE328
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_028_JP_08655700, 255, 180, 175, 228 @ 0x085FE334
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_028_JP_08655700, 255, 0, 255, 242 @ 0x085FE340
-	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_016_JP_0864D924, 255, 255, 255, 127 @ 0x085FE34C
-	voice_directsound 65, 64, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 242 @ 0x085FE358
-	voice_directsound 64, 24, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FE364
-	voice_directsound_no_resample 64, 80, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 242 @ 0x085FE370
-	voice_directsound 68, 34, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FE37C
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_015_JP_0864D230, 255, 0, 255, 242 @ 0x085FE388
-	voice_directsound 72, 44, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FE394
+	voice_directsound_no_resample 64, 104, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice32, 255, 0, 255, 0 @ 0x085FE2F8
+	voice_directsound 63, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice33, 255, 0, 255, 0 @ 0x085FE304
+	voice_directsound 50, 84, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice34, 255, 0, 255, 0 @ 0x085FE310
+	voice_directsound 64, 84, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice34, 255, 0, 255, 0 @ 0x085FE31C
+	voice_directsound 62, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice36, 255, 0, 255, 0 @ 0x085FE328
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice37, 255, 180, 175, 228 @ 0x085FE334
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice37, 255, 0, 255, 242 @ 0x085FE340
+	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice10, 255, 255, 255, 127 @ 0x085FE34C
+	voice_directsound 65, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 242 @ 0x085FE358
+	voice_directsound 64, 24, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FE364
+	voice_directsound_no_resample 64, 80, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 242 @ 0x085FE370
+	voice_directsound 68, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FE37C
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09, 255, 0, 255, 242 @ 0x085FE388
+	voice_directsound 72, 44, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FE394
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE3A0
-	voice_directsound 76, 84, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FE3AC
-	voice_directsound 80, 94, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x085FE3B8
-	voice_directsound 56, 89, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x085FE3C4
-	voice_directsound 64, 104, DirectSoundWaveData_Instrument_036_JP_08665DE4, 255, 0, 255, 235 @ 0x085FE3D0
+	voice_directsound 76, 84, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FE3AC
+	voice_directsound 80, 94, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x085FE3B8
+	voice_directsound 56, 89, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x085FE3C4
+	voice_directsound 64, 104, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice33, 255, 0, 255, 235 @ 0x085FE3D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE3DC
-	voice_directsound 63, 64, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x085FE3E8
-	voice_directsound_no_resample 64, 24, DirectSoundWaveData_Instrument_030_JP_08659150, 255, 165, 103, 231 @ 0x085FE3F4
-	voice_directsound_no_resample 66, 34, DirectSoundWaveData_Instrument_022_JP_08651C44, 255, 127, 77, 204 @ 0x085FE400
-	voice_directsound 64, 14, DirectSoundWaveData_Instrument_023_JP_086524F8, 255, 231, 0, 188 @ 0x085FE40C
-	voice_directsound 64, 89, DirectSoundWaveData_Instrument_031_JP_08660980, 255, 0, 255, 242 @ 0x085FE418
-	voice_directsound 60, 29, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x085FE424
+	voice_directsound 63, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x085FE3E8
+	voice_directsound_no_resample 64, 24, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice53, 255, 165, 103, 231 @ 0x085FE3F4
+	voice_directsound_no_resample 66, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice25, 255, 127, 77, 204 @ 0x085FE400
+	voice_directsound 64, 14, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice26, 255, 231, 0, 188 @ 0x085FE40C
+	voice_directsound 64, 89, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice02, 255, 0, 255, 242 @ 0x085FE418
+	voice_directsound 60, 29, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x085FE424
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE430
-	voice_directsound 58, 54, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x085FE43C
-	voice_directsound 62, 54, DirectSoundWaveData_Instrument_024_JP_08652DDC, 8, 0, 255, 216 @ 0x085FE448
-	voice_directsound 64, 94, DirectSoundWaveData_Instrument_032_JP_08661338, 255, 0, 255, 0 @ 0x085FE454
-	voice_directsound 64, 34, DirectSoundWaveData_Instrument_025_JP_08653D08, 255, 0, 255, 0 @ 0x085FE460
-	voice_directsound 64, 34, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x085FE46C
-	voice_directsound 64, 90, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x085FE478
+	voice_directsound 58, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x085FE43C
+	voice_directsound 62, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 8, 0, 255, 216 @ 0x085FE448
+	voice_directsound 64, 94, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice07, 255, 0, 255, 0 @ 0x085FE454
+	voice_directsound 64, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33, 255, 0, 255, 0 @ 0x085FE460
+	voice_directsound 64, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x085FE46C
+	voice_directsound 64, 90, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x085FE478
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE484
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE490
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE49C
@@ -430,34 +430,34 @@ VoiceGroup_BattleFrontier_PalaceRayquazaSamples: @ 0x085FE178
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE4D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE4E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE4F0
-	voice_directsound 61, 84, DirectSoundWaveData_Instrument_013_JP_0864BA68, 255, 0, 255, 0 @ 0x085FE4FC
-	voice_directsound 64, 64, DirectSoundWaveData_Instrument_012_JP_0864A18C, 255, 0, 255, 0 @ 0x085FE508
+	voice_directsound 61, 84, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice06, 255, 0, 255, 0 @ 0x085FE4FC
+	voice_directsound 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice05, 255, 0, 255, 0 @ 0x085FE508
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE514
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE520
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE52C
-	voice_directsound 64, 39, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 242, 103, 188 @ 0x085FE538
-	voice_directsound 64, 79, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 242, 103, 188 @ 0x085FE544
-	voice_directsound 64, 39, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 165, 103, 188 @ 0x085FE550
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_034_JP_0866302C, 255, 0, 255, 0 @ 0x085FE55C
+	voice_directsound 64, 39, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 242, 103, 188 @ 0x085FE538
+	voice_directsound 64, 79, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 242, 103, 188 @ 0x085FE544
+	voice_directsound 64, 39, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 165, 103, 188 @ 0x085FE550
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice29, 255, 0, 255, 0 @ 0x085FE55C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE568
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE574
-	voice_directsound 64, 104, DirectSoundWaveData_Instrument_035_JP_08664840, 255, 0, 255, 0 @ 0x085FE580
-	voice_directsound 63, 64, DirectSoundWaveData_Instrument_036_JP_08665DE4, 255, 0, 255, 0 @ 0x085FE58C
-	voice_directsound 50, 84, DirectSoundWaveData_Instrument_037_JP_086673C8, 255, 0, 255, 0 @ 0x085FE598
-	voice_directsound 64, 84, DirectSoundWaveData_Instrument_037_JP_086673C8, 255, 0, 255, 0 @ 0x085FE5A4
+	voice_directsound 64, 104, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice32, 255, 0, 255, 0 @ 0x085FE580
+	voice_directsound 63, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice33, 255, 0, 255, 0 @ 0x085FE58C
+	voice_directsound 50, 84, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice34, 255, 0, 255, 0 @ 0x085FE598
+	voice_directsound 64, 84, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice34, 255, 0, 255, 0 @ 0x085FE5A4
 VoiceGroup_Common_MelodicKeySplit: @ 0x085FE5B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_038_JP_086684BC, 255, 252, 0, 239 @ 0x085FE5B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_039_JP_0866941C, 255, 250, 0, 221 @ 0x085FE5BC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_040_JP_0866AA7C, 255, 250, 0, 221 @ 0x085FE5C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_041_JP_0866BFD8, 255, 247, 0, 221 @ 0x085FE5D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice00, 255, 252, 0, 239 @ 0x085FE5B0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice01, 255, 250, 0, 221 @ 0x085FE5BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice02, 255, 250, 0, 221 @ 0x085FE5C8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice03, 255, 247, 0, 221 @ 0x085FE5D4
 VoiceGroup_Hoenn_CommonKeySplit1: @ 0x085FE5E0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_042_JP_0866CB64, 255, 0, 255, 196 @ 0x085FE5E0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_043_JP_08670108, 255, 0, 255, 196 @ 0x085FE5EC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_044_JP_08672424, 255, 0, 255, 196 @ 0x085FE5F8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice00, 255, 0, 255, 196 @ 0x085FE5E0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice01, 255, 0, 255, 196 @ 0x085FE5EC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice02, 255, 0, 255, 196 @ 0x085FE5F8
 VoiceGroup_Hoenn_CommonKeySplit2: @ 0x085FE604
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_045_JP_08675AF0, 255, 0, 193, 127 @ 0x085FE604
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_046_JP_08676E40, 255, 0, 193, 127 @ 0x085FE610
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_047_JP_08678350, 255, 0, 193, 127 @ 0x085FE61C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit2_Voice00, 255, 0, 193, 127 @ 0x085FE604
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit2_Voice01, 255, 0, 193, 127 @ 0x085FE610
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit2_Voice02, 255, 0, 193, 127 @ 0x085FE61C
 	voice_square_1_alt 38, 2, 1, 0, 0, 0 @ 0x085FE628
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE634
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FE640
@@ -587,11 +587,11 @@ VoiceGroup_Hoenn_CommonKeySplit2: @ 0x085FE604
 	voice_square_1_alt 36, 2, 0, 1, 4, 2 @ 0x085FEC10
 	voice_square_1_alt 21, 2, 0, 0, 15, 2 @ 0x085FEC1C
 VoiceGroup_Hoenn_CommonKeySplit3: @ 0x085FEC28
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_048_JP_08679770, 255, 0, 255, 165 @ 0x085FEC28
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_049_JP_0867A80C, 255, 0, 255, 165 @ 0x085FEC34
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit3_Voice00, 255, 0, 255, 165 @ 0x085FEC28
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit3_Voice01, 255, 0, 255, 165 @ 0x085FEC34
 VoiceGroup_Hoenn_CommonKeySplit4: @ 0x085FEC40
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_050_JP_0867B868, 255, 0, 224, 165 @ 0x085FEC40
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_051_JP_086827FC, 255, 0, 218, 165 @ 0x085FEC4C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit4_Voice00, 255, 0, 224, 165 @ 0x085FEC40
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit4_Voice01, 255, 0, 218, 165 @ 0x085FEC4C
 VoiceGroup_MUS_ROUTE110: @ 0x085FEC58
 	voice_keysplit_all VoiceGroup_Hoenn_MuseumTowerCaveSharedLayer @ 0x085FEC58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FEC64
@@ -607,7 +607,7 @@ VoiceGroup_MUS_ROUTE110: @ 0x085FEC58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FECDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FECE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FECF4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 216, 90, 242 @ 0x085FED00
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 216, 90, 242 @ 0x085FED00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FED0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FED18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FED24
@@ -639,8 +639,8 @@ VoiceGroup_MUS_ROUTE110: @ 0x085FEC58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FEE5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FEE68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FEE74
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 204 @ 0x085FEE80
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x085FEE8C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 204 @ 0x085FEE80
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x085FEE8C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x085FEE98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FEEA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FEEB0
@@ -702,7 +702,7 @@ VoiceGroup_MUS_ROUTE101: @ 0x085FF048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF144
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF150
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF15C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 149 @ 0x085FF168
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 149 @ 0x085FF168
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF174
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF180
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF18C
@@ -713,7 +713,7 @@ VoiceGroup_MUS_ROUTE101: @ 0x085FF048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF1C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF1D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF1E0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 149 @ 0x085FF1EC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 149 @ 0x085FF1EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF1F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF204
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF210
@@ -751,7 +751,7 @@ VoiceGroup_MUS_ROUTE101: @ 0x085FF048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF390
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF39C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF3A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x085FF3B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x085FF3B4
 	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x085FF3C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF3CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF3D8
@@ -809,18 +809,18 @@ VoiceGroup_MUS_ROUTE101: @ 0x085FF048
 VoiceGroup_MUS_Hoenn_Jingles: @ 0x085FF648
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x085FF648
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x085FF654
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_080_JP_086B99E0, 255, 178, 180, 165 @ 0x085FF660
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice02, 255, 178, 180, 165 @ 0x085FF660
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF66C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF678
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF684
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF690
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF69C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF6A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 165, 51, 235 @ 0x085FF6B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 165, 51, 235 @ 0x085FF6B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF6C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF6CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF6D8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x085FF6E4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x085FF6E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF6F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF6FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF708
@@ -845,7 +845,7 @@ VoiceGroup_MUS_Hoenn_Jingles: @ 0x085FF648
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF7EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF7F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF804
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x085FF810
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x085FF810
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF81C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF828
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF834
@@ -853,8 +853,8 @@ VoiceGroup_MUS_Hoenn_Jingles: @ 0x085FF648
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF84C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF858
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF864
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 204 @ 0x085FF870
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x085FF87C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 204 @ 0x085FF870
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x085FF87C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x085FF888
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF894
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF8A0
@@ -880,7 +880,7 @@ VoiceGroup_MUS_Hoenn_Jingles: @ 0x085FF648
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF990
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF99C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF9A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x085FF9B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x085FF9B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF9C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF9CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF9D8
@@ -957,7 +957,7 @@ VoiceGroup_MUS_GYM: @ 0x085FFB10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FFD20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FFD2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FFD38
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x085FFD44
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x085FFD44
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x085FFD50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FFD5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FFD68
@@ -1025,7 +1025,7 @@ VoiceGroup_MUS_ROUTE120: @ 0x085FFF48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600044
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600050
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860005C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 149 @ 0x08600068
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 149 @ 0x08600068
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600074
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600080
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860008C
@@ -1047,8 +1047,8 @@ VoiceGroup_MUS_ROUTE120: @ 0x085FFF48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860014C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600158
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600164
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x08600170
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x0860017C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x08600170
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x0860017C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08600188
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086001A0
@@ -1074,7 +1074,7 @@ VoiceGroup_MUS_ROUTE120: @ 0x085FFF48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600290
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860029C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086002A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x086002B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x086002B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086002C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086002CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086002D8
@@ -1122,7 +1122,7 @@ VoiceGroup_MUS_PETALBURG: @ 0x08600344
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086004C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086004D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086004DC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 149 @ 0x086004E8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 149 @ 0x086004E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086004F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600500
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860050C
@@ -1143,7 +1143,7 @@ VoiceGroup_MUS_PETALBURG: @ 0x08600344
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086005C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086005CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086005D8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 255, 0, 255, 165 @ 0x086005E4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 255, 0, 255, 165 @ 0x086005E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086005F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086005FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600608
@@ -1160,7 +1160,7 @@ VoiceGroup_MUS_PETALBURG: @ 0x08600344
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860068C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600698
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086006A4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x086006B0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x086006B0
 	voice_programmable_wave M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x086006BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086006C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086006D4
@@ -1216,11 +1216,11 @@ VoiceGroup_PetalburgFortree_SharedLayer: @ 0x08600794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600920
 	voice_noise_alt 0, 0, 2, 0, 2 @ 0x0860092C
 	voice_noise_alt 0, 0, 1, 0, 1 @ 0x08600938
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_014_JP_0864CD90, 255, 0, 255, 242 @ 0x08600944
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice07, 255, 0, 255, 242 @ 0x08600944
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600950
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_015_JP_0864D230, 255, 0, 255, 242 @ 0x0860095C
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09, 255, 0, 255, 242 @ 0x0860095C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600968
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 242 @ 0x08600974
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 242 @ 0x08600974
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600980
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860098C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600998
@@ -1234,7 +1234,7 @@ VoiceGroup_PetalburgFortree_SharedLayer: @ 0x08600794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086009F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600A04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600A10
-	voice_directsound_no_resample 32, 74, DirectSoundWaveData_Instrument_022_JP_08651C44, 255, 127, 77, 204 @ 0x08600A1C
+	voice_directsound_no_resample 32, 74, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice25, 255, 127, 77, 204 @ 0x08600A1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600A28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600A34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600A40
@@ -1242,9 +1242,9 @@ VoiceGroup_PetalburgFortree_SharedLayer: @ 0x08600794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600A58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600A64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600A70
-	voice_directsound_no_resample 72, 66, DirectSoundWaveData_Instrument_025_JP_08653D08, 255, 0, 255, 0 @ 0x08600A7C
+	voice_directsound_no_resample 72, 66, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33, 255, 0, 255, 0 @ 0x08600A7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600A88
-	voice_directsound_no_resample 72, 62, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x08600A94
+	voice_directsound_no_resample 72, 62, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x08600A94
 VoiceGroup_MUS_SURF: @ 0x08600AA0
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x08600AA0
 	voice_square_2_alt 2, 0, 3, 3, 1 @ 0x08600AAC
@@ -1291,8 +1291,8 @@ VoiceGroup_MUS_SURF: @ 0x08600AA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600C98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600CA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600CB0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x08600CBC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 204 @ 0x08600CC8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x08600CBC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 204 @ 0x08600CC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600CD4
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08600CE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600CEC
@@ -1319,7 +1319,7 @@ VoiceGroup_MUS_SURF: @ 0x08600AA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600DE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600DF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600E00
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08600E0C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08600E0C
 	voice_programmable_wave M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x08600E18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600E24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600E30
@@ -1383,7 +1383,7 @@ VoiceGroup_MUS_PETALBURG_WOODS: @ 0x08600EE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086010DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086010E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086010F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x08601100
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x08601100
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860110C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601118
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08601124
@@ -1411,7 +1411,7 @@ VoiceGroup_MUS_PETALBURG_WOODS: @ 0x08600EE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860122C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601238
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601244
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08601250
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08601250
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860125C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601268
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601274
@@ -1512,7 +1512,7 @@ VoiceGroup_MUS_OLDALE: @ 0x086014E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086016DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086016E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086016F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x08601700
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x08601700
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860170C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601718
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08601724
@@ -1540,7 +1540,7 @@ VoiceGroup_MUS_OLDALE: @ 0x086014E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860182C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601838
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601844
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08601850
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08601850
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860185C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601868
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601874
@@ -1598,7 +1598,7 @@ VoiceGroup_MUS_LILYCOVE_MUSEUM: @ 0x086018E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601AD8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601AE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601AF0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x08601AFC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x08601AFC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601B08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601B14
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08601B20
@@ -1688,7 +1688,7 @@ VoiceGroup_MUS_ROUTE122: @ 0x08601CF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601F04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601F10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601F1C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08601F28
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08601F28
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08601F34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601F40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601F4C
@@ -1715,7 +1715,7 @@ VoiceGroup_Route101_SharedLayer: @ 0x08601F58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860203C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602054
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08602060
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08602060
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860206C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602078
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602084
@@ -1729,11 +1729,11 @@ VoiceGroup_Route101_SharedLayer: @ 0x08601F58
 	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x086020E4
 	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 1 @ 0x086020F0
 	voice_square_1_alt 0, 0, 0, 0, 7, 0 @ 0x086020FC
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_014_JP_0864CD90, 255, 0, 255, 242 @ 0x08602108
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice07, 255, 0, 255, 242 @ 0x08602108
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602114
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_015_JP_0864D230, 255, 0, 255, 242 @ 0x08602120
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09, 255, 0, 255, 242 @ 0x08602120
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860212C
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 242 @ 0x08602138
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 242 @ 0x08602138
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602144
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602150
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860215C
@@ -1747,7 +1747,7 @@ VoiceGroup_Route101_SharedLayer: @ 0x08601F58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086021BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086021C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086021D4
-	voice_directsound_no_resample 32, 34, DirectSoundWaveData_Instrument_022_JP_08651C44, 255, 127, 77, 204 @ 0x086021E0
+	voice_directsound_no_resample 32, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice25, 255, 127, 77, 204 @ 0x086021E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086021EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086021F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602204
@@ -1755,9 +1755,9 @@ VoiceGroup_Route101_SharedLayer: @ 0x08601F58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860221C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602228
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602234
-	voice_directsound_no_resample 72, 67, DirectSoundWaveData_Instrument_025_JP_08653D08, 255, 0, 255, 0 @ 0x08602240
+	voice_directsound_no_resample 72, 67, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33, 255, 0, 255, 0 @ 0x08602240
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860224C
-	voice_directsound_no_resample 72, 61, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x08602258
+	voice_directsound_no_resample 72, 61, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x08602258
 VoiceGroup_MUS_OCEANIC_MUSEUM: @ 0x08602264
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08602264
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x08602270
@@ -1794,7 +1794,7 @@ VoiceGroup_MUS_OCEANIC_MUSEUM: @ 0x08602264
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086023E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086023F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086023FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 149 @ 0x08602408
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 149 @ 0x08602408
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602414
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602420
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860242C
@@ -1805,7 +1805,7 @@ VoiceGroup_MUS_OCEANIC_MUSEUM: @ 0x08602264
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602468
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602474
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602480
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x0860248C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x0860248C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602498
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086024A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086024B0
@@ -1894,9 +1894,9 @@ VoiceGroup_MUS_VICTORY_GYM_LEADER: @ 0x08602690
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602888
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602894
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086028A0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x086028AC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x086028AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086028B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x086028C4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x086028C4
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086028D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086028DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086028E8
@@ -1922,7 +1922,7 @@ VoiceGroup_MUS_VICTORY_GYM_LEADER: @ 0x08602690
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086029D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086029E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086029F0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x086029FC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x086029FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602A08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602A14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602A20
@@ -1988,7 +1988,7 @@ VoiceGroup_MUS_CaughtVictoryWild: @ 0x08602AD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602CE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602CF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602CFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08602D08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08602D08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602D14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602D20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602D2C
@@ -2014,7 +2014,7 @@ VoiceGroup_MUS_CaughtVictoryWild: @ 0x08602AD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602E1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602E28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602E34
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08602E40
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08602E40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602E4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602E58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602E64
@@ -2073,7 +2073,7 @@ VoiceGroup_MUS_Evolution: @ 0x08602EC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086030D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086030E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086030EC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x086030F8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x086030F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603104
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603110
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860311C
@@ -2125,7 +2125,7 @@ VoiceGroup_MUS_ENCOUNTER_GIRL: @ 0x086032C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603338
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603344
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603350
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x0860335C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x0860335C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603368
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603374
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603380
@@ -2150,7 +2150,7 @@ VoiceGroup_MUS_ENCOUNTER_GIRL: @ 0x086032C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603464
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603470
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860347C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08603488
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08603488
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603494
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086034A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086034AC
@@ -2258,7 +2258,7 @@ VoiceGroup_MUS_ENCOUNTER_MALE: @ 0x086038C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603968
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603974
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603980
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 127 @ 0x0860398C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 127 @ 0x0860398C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603998
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086039A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086039B0
@@ -2277,7 +2277,7 @@ VoiceGroup_MUS_ENCOUNTER_MALE: @ 0x086038C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603A4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603A58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603A64
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x08603A70
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x08603A70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603A7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603A88
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603A94
@@ -2339,7 +2339,7 @@ VoiceGroup_MUS_VICTORY_LEAGUE: @ 0x08603CA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603D28
 	voice_square_2_alt 2, 0, 2, 0, 0 @ 0x08603D34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603D40
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 216, 90, 242 @ 0x08603D4C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 216, 90, 242 @ 0x08603D4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603D58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603D64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603D70
@@ -2370,9 +2370,9 @@ VoiceGroup_MUS_VICTORY_LEAGUE: @ 0x08603CA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603E9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603EA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603EB4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x08603EC0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x08603EC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603ECC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08603ED8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08603ED8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08603EE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603EF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603EFC
@@ -2398,7 +2398,7 @@ VoiceGroup_MUS_VICTORY_LEAGUE: @ 0x08603CA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603FEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603FF8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604004
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08604010
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08604010
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860401C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604028
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604034
@@ -2428,10 +2428,10 @@ VoiceGroup_MUS_ABANDONED_SHIP: @ 0x086040C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604148
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604154
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604160
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 216, 90, 242 @ 0x0860416C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 216, 90, 242 @ 0x0860416C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604178
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604184
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 37, 165, 180, 127 @ 0x08604190
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 37, 165, 180, 127 @ 0x08604190
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860419C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086041A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086041B4
@@ -2460,8 +2460,8 @@ VoiceGroup_MUS_ABANDONED_SHIP: @ 0x086040C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086042C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086042D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086042E0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x086042EC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x086042F8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x086042EC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x086042F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604304
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604310
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860431C
@@ -2505,12 +2505,12 @@ VoiceGroup_Hoenn_MuseumTowerCaveSharedLayer: @ 0x08604358
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086044D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086044E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086044F0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_085_JP_086C1CB8, 255, 165, 154, 127 @ 0x086044FC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_MuseumTowerCaveSharedLayer_Voice35, 255, 165, 154, 127 @ 0x086044FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604508
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604514
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604520
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860452C
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 242 @ 0x08604538
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 242 @ 0x08604538
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604544
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604550
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860455C
@@ -2524,17 +2524,17 @@ VoiceGroup_Hoenn_MuseumTowerCaveSharedLayer: @ 0x08604358
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086045BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086045C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086045D4
-	voice_directsound_no_resample 32, 49, DirectSoundWaveData_Instrument_022_JP_08651C44, 255, 127, 77, 204 @ 0x086045E0
+	voice_directsound_no_resample 32, 49, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice25, 255, 127, 77, 204 @ 0x086045E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086045EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086045F8
-	voice_directsound_no_resample 30, 54, DirectSoundWaveData_Instrument_024_JP_08652DDC, 8, 0, 255, 216 @ 0x08604604
+	voice_directsound_no_resample 30, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 8, 0, 255, 216 @ 0x08604604
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604610
-	voice_directsound_no_resample 30, 54, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 246, 0, 216 @ 0x0860461C
+	voice_directsound_no_resample 30, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 246, 0, 216 @ 0x0860461C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604628
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604634
-	voice_directsound_no_resample 72, 79, DirectSoundWaveData_Instrument_025_JP_08653D08, 255, 0, 255, 0 @ 0x08604640
+	voice_directsound_no_resample 72, 79, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33, 255, 0, 255, 0 @ 0x08604640
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860464C
-	voice_directsound_no_resample 72, 74, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x08604658
+	voice_directsound_no_resample 72, 74, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x08604658
 VoiceGroup_MUS_FORTREE: @ 0x08604664
 	voice_keysplit_all VoiceGroup_PetalburgFortree_SharedLayer @ 0x08604664
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08604670
@@ -2571,7 +2571,7 @@ VoiceGroup_MUS_FORTREE: @ 0x08604664
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086047E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086047F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086047FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 250, 0, 149 @ 0x08604808
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 250, 0, 149 @ 0x08604808
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604814
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604820
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860482C
@@ -2609,7 +2609,7 @@ VoiceGroup_MUS_FORTREE: @ 0x08604664
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086049AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086049B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086049C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x086049D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x086049D0
 	voice_programmable_wave M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x086049DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086049E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086049F4
@@ -2700,7 +2700,7 @@ VoiceGroup_MUS_BIRCH_LAB: @ 0x08604C64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604DE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604DF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604DFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 149 @ 0x08604E08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 149 @ 0x08604E08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604E14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604E20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604E2C
@@ -2711,7 +2711,7 @@ VoiceGroup_MUS_BIRCH_LAB: @ 0x08604C64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604E68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604E74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604E80
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x08604E8C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x08604E8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604E98
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08604EA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604EB0
@@ -2738,7 +2738,7 @@ VoiceGroup_MUS_BIRCH_LAB: @ 0x08604C64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604FAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604FB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604FC4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08604FD0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08604FD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604FDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604FE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604FF4
@@ -2784,7 +2784,7 @@ VoiceGroup_MUS_LITTLEROOT_TEST: @ 0x08605048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086051C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086051D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086051E0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x086051EC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x086051EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086051F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605204
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605210
@@ -2794,7 +2794,7 @@ VoiceGroup_MUS_LITTLEROOT_TEST: @ 0x08605048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605240
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860524C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605258
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x08605264
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x08605264
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605270
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860527C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08605288
@@ -2822,7 +2822,7 @@ VoiceGroup_MUS_LITTLEROOT_TEST: @ 0x08605048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605390
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860539C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086053A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x086053B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x086053B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086053C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086053CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086053D8
@@ -2881,7 +2881,7 @@ VoiceGroup_MUS_B_TOWER_RS: @ 0x08605438
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605648
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605654
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605660
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x0860566C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x0860566C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08605678
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605684
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605690
@@ -2953,7 +2953,7 @@ VoiceGroup_MUS_ENCOUNTER_SWIMMER: @ 0x08605834
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860599C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086059A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086059B4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x086059C0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x086059C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086059CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086059D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086059E4
@@ -2965,8 +2965,8 @@ VoiceGroup_MUS_ENCOUNTER_SWIMMER: @ 0x08605834
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605A2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605A38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605A44
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x08605A50
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x08605A5C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x08605A50
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x08605A5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605A68
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08605A74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605A80
@@ -3063,7 +3063,7 @@ VoiceGroup_MUS_CAVE_OF_ORIGIN: @ 0x08605E34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605EB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605EC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605ED0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 216, 90, 242 @ 0x08605EDC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 216, 90, 242 @ 0x08605EDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605EE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605EF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605F00
@@ -3095,8 +3095,8 @@ VoiceGroup_MUS_CAVE_OF_ORIGIN: @ 0x08605E34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606038
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606044
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606050
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x0860605C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08606068
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x0860605C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08606068
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08606074
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606080
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860608C
@@ -3156,7 +3156,7 @@ VoiceGroup_MUS_ROULETTE: @ 0x08606260
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606308
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606314
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606320
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 127 @ 0x0860632C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 127 @ 0x0860632C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606338
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606344
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606350
@@ -3177,7 +3177,7 @@ VoiceGroup_MUS_ROULETTE: @ 0x08606260
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606404
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606410
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860641C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08606428
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08606428
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606434
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606440
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860644C
@@ -3239,14 +3239,14 @@ VoiceGroup_MUS_LINK_CONTEST_P1: @ 0x08606638
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086066E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086066EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086066F8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 165 @ 0x08606704
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 165 @ 0x08606704
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606710
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860671C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606728
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606734
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606740
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860674C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x08606758
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x08606758
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606764
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606770
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860677C
@@ -3258,7 +3258,7 @@ VoiceGroup_MUS_LINK_CONTEST_P1: @ 0x08606638
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086067C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086067D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086067DC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x086067E8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x086067E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086067F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606800
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860680C
@@ -3295,7 +3295,7 @@ VoiceGroup_MUS_LINK_CONTEST_P1: @ 0x08606638
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606980
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860698C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606998
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x086069A4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x086069A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086069B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086069BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086069C8
@@ -3368,14 +3368,14 @@ VoiceGroup_MUS_LINK_CONTEST_P2: @ 0x08606C38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606CE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606CEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606CF8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 165 @ 0x08606D04
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 165 @ 0x08606D04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606D10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606D1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606D28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606D34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606D40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606D4C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x08606D58
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x08606D58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606D64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606D70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606D7C
@@ -3387,7 +3387,7 @@ VoiceGroup_MUS_LINK_CONTEST_P2: @ 0x08606C38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606DC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606DD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606DDC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x08606DE8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x08606DE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606DF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606E00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606E0C
@@ -3424,7 +3424,7 @@ VoiceGroup_MUS_LINK_CONTEST_P2: @ 0x08606C38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606F80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606F8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606F98
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08606FA4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08606FA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606FB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606FBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606FC8
@@ -3497,14 +3497,14 @@ VoiceGroup_MUS_LINK_CONTEST_P3: @ 0x08607238
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086072E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086072EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086072F8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 165 @ 0x08607304
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 165 @ 0x08607304
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607310
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860731C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607328
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607334
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607340
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860734C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x08607358
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x08607358
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607364
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607370
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860737C
@@ -3516,7 +3516,7 @@ VoiceGroup_MUS_LINK_CONTEST_P3: @ 0x08607238
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086073C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086073D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086073DC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x086073E8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x086073E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086073F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607400
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860740C
@@ -3553,7 +3553,7 @@ VoiceGroup_MUS_LINK_CONTEST_P3: @ 0x08607238
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607580
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860758C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607598
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x086075A4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x086075A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086075B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086075BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086075C8
@@ -3626,14 +3626,14 @@ VoiceGroup_MUS_LINK_CONTEST_P4: @ 0x08607838
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086078E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086078EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086078F8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 165 @ 0x08607904
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 165 @ 0x08607904
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607910
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860791C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607928
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607934
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607940
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860794C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x08607958
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x08607958
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607964
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607970
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860797C
@@ -3645,7 +3645,7 @@ VoiceGroup_MUS_LINK_CONTEST_P4: @ 0x08607838
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086079C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086079D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086079DC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x086079E8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x086079E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086079F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607A00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607A0C
@@ -3682,7 +3682,7 @@ VoiceGroup_MUS_LINK_CONTEST_P4: @ 0x08607838
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607B80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607B8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607B98
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08607BA4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08607BA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607BB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607BBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607BC8
@@ -3770,7 +3770,7 @@ VoiceGroup_MUS_ENCOUNTER_RICH: @ 0x08607E38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607F94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607FA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607FAC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 149 @ 0x08607FB8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 149 @ 0x08607FB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607FC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607FD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607FDC
@@ -3811,7 +3811,7 @@ VoiceGroup_MUS_ENCOUNTER_RICH: @ 0x08607E38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608180
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860818C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608198
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x086081A4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x086081A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086081B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086081BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086081C8
@@ -3855,7 +3855,7 @@ VoiceGroup_MUS_VERDANTURF: @ 0x08608204
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608384
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608390
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860839C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 224 @ 0x086083A8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 224 @ 0x086083A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086083B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086083C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086083CC
@@ -3865,7 +3865,7 @@ VoiceGroup_MUS_VERDANTURF: @ 0x08608204
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086083FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608408
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608414
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x08608420
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x08608420
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860842C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608438
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08608444
@@ -3893,7 +3893,7 @@ VoiceGroup_MUS_VERDANTURF: @ 0x08608204
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860854C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608558
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608564
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x08608570
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x08608570
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860857C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608588
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608594
@@ -3919,7 +3919,7 @@ VoiceGroup_MUS_RUSTBORO: @ 0x086085D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608678
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608684
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608690
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x0860869C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x0860869C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086086A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086086B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086086C0
@@ -3940,7 +3940,7 @@ VoiceGroup_MUS_RUSTBORO: @ 0x086085D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608774
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608780
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860878C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 216 @ 0x08608798
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 216 @ 0x08608798
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086087A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086087B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086087BC
@@ -3975,7 +3975,7 @@ VoiceGroup_MUS_RUSTBORO: @ 0x086085D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608918
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608924
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608930
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0860893C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x0860893C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608948
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608954
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608960
@@ -4036,7 +4036,7 @@ VoiceGroup_MUS_POKE_CENTER: @ 0x08608BD0
 	voice_square_1_alt 0, 0, 1, 1, 9, 0 @ 0x08608BE8
 	voice_square_2_alt 2, 0, 2, 6, 3 @ 0x08608BF4
 	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 1 @ 0x08608C00
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 216 @ 0x08608C0C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 216 @ 0x08608C0C
 	voice_square_2_alt 1, 0, 2, 6, 3 @ 0x08608C18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608C24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608C30
@@ -4076,7 +4076,7 @@ VoiceGroup_MUS_POKE_CENTER: @ 0x08608BD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608DC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608DD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608DE0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 165 @ 0x08608DEC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 165 @ 0x08608DEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608DF8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608E04
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08608E10
@@ -4104,7 +4104,7 @@ VoiceGroup_MUS_POKE_CENTER: @ 0x08608BD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608F18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608F24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608F30
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x08608F3C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x08608F3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608F48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608F54
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608F60
@@ -4198,7 +4198,7 @@ VoiceGroup_MUS_ROUTE104: @ 0x086091D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609374
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609380
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860938C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08609398
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08609398
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086093A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086093B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086093BC
@@ -4206,8 +4206,8 @@ VoiceGroup_MUS_ROUTE104: @ 0x086091D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086093D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086093E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086093EC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 204 @ 0x086093F8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 204, 193, 239 @ 0x08609404
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 204 @ 0x086093F8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 204, 193, 239 @ 0x08609404
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08609410
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860941C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609428
@@ -4298,7 +4298,7 @@ VoiceGroup_MUS_ROUTE119: @ 0x086097D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609818
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609824
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609830
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 204, 51, 242 @ 0x0860983C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 204, 51, 242 @ 0x0860983C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609848
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609854
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609860
@@ -4335,8 +4335,8 @@ VoiceGroup_MUS_ROUTE119: @ 0x086097D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086099D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086099E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086099EC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 242 @ 0x086099F8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 193, 239 @ 0x08609A04
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 242 @ 0x086099F8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 193, 239 @ 0x08609A04
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08609A10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609A1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609A28
@@ -4387,7 +4387,7 @@ VoiceGroup_MUS_CYCLING: @ 0x08609BF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609C38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609C44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609C50
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 165, 51, 242 @ 0x08609C5C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 165, 51, 242 @ 0x08609C5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609C68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609C74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609C80
@@ -4413,7 +4413,7 @@ VoiceGroup_MUS_CYCLING: @ 0x08609BF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609D70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609D7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609D88
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08609D94
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08609D94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609DA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609DAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609DB8
@@ -4423,9 +4423,9 @@ VoiceGroup_MUS_CYCLING: @ 0x08609BF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609DE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609DF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609E00
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x08609E0C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 242 @ 0x08609E18
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 193, 226 @ 0x08609E24
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x08609E0C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 242 @ 0x08609E18
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 193, 226 @ 0x08609E24
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08609E30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609E3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609E48
@@ -4451,7 +4451,7 @@ VoiceGroup_MUS_CYCLING: @ 0x08609BF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609F38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609F44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609F50
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x08609F5C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x08609F5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609F68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609F74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609F80
@@ -4524,7 +4524,7 @@ VoiceGroup_MUS_POKE_MART: @ 0x0860A1F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A298
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A2A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A2B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x0860A2BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x0860A2BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A2C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A2D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A2E0
@@ -4542,7 +4542,7 @@ VoiceGroup_MUS_POKE_MART: @ 0x0860A1F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A370
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A37C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A388
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0860A394
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0860A394
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A3A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A3AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A3B8
@@ -4553,7 +4553,7 @@ VoiceGroup_MUS_POKE_MART: @ 0x0860A1F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A3F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A400
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A40C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 242 @ 0x0860A418
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 242 @ 0x0860A418
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A424
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A430
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A43C
@@ -4671,7 +4671,7 @@ VoiceGroup_MUS_LITTLEROOT: @ 0x0860A7F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A970
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A97C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A988
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0860A994
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0860A994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A9A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A9AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A9B8
@@ -4681,7 +4681,7 @@ VoiceGroup_MUS_LITTLEROOT: @ 0x0860A7F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A9E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A9F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AA00
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 99 @ 0x0860AA0C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 99 @ 0x0860AA0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AA18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AA24
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0860AA30
@@ -4709,7 +4709,7 @@ VoiceGroup_MUS_LITTLEROOT: @ 0x0860A7F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AB38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AB44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AB50
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0860AB5C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x0860AB5C
 VoiceGroup_MUS_MT_CHIMNEY: @ 0x0860AB68
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x0860AB68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AB74
@@ -4758,7 +4758,7 @@ VoiceGroup_MUS_MT_CHIMNEY: @ 0x0860AB68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AD78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AD84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AD90
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 193, 226 @ 0x0860AD9C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 193, 226 @ 0x0860AD9C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0860ADA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ADB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ADC0
@@ -4875,7 +4875,7 @@ VoiceGroup_MUS_ENCOUNTER_FEMALE: @ 0x0860B168
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B2E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B2F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B300
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0860B30C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0860B30C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B318
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B324
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B330
@@ -4885,7 +4885,7 @@ VoiceGroup_MUS_ENCOUNTER_FEMALE: @ 0x0860B168
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B360
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B36C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B378
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x0860B384
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x0860B384
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B390
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B39C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0860B3A8
@@ -4913,7 +4913,7 @@ VoiceGroup_MUS_ENCOUNTER_FEMALE: @ 0x0860B168
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B4B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B4BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B4C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0860B4D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x0860B4D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B4E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B4EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B4F8
@@ -5014,8 +5014,8 @@ VoiceGroup_MUS_LILYCOVE: @ 0x0860B768
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B960
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B96C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B978
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x0860B984
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 242 @ 0x0860B990
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x0860B984
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 242 @ 0x0860B990
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B99C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0860B9A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B9B4
@@ -5042,7 +5042,7 @@ VoiceGroup_MUS_LILYCOVE: @ 0x0860B768
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BAB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BABC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BAC8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0860BAD4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x0860BAD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BAE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BAEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BAF8
@@ -5136,7 +5136,7 @@ VoiceGroup_MUS_DESERT: @ 0x0860BD68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BF0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BF18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BF24
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0860BF30
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0860BF30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BF3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BF48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BF54
@@ -5144,8 +5144,8 @@ VoiceGroup_MUS_DESERT: @ 0x0860BD68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BF6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BF78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BF84
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 204 @ 0x0860BF90
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 204, 193, 239 @ 0x0860BF9C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 204 @ 0x0860BF90
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 204, 193, 239 @ 0x0860BF9C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0860BFA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BFB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BFC0
@@ -5265,7 +5265,7 @@ VoiceGroup_MUS_HELP: @ 0x0860C368
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C50C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C518
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C524
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0860C530
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0860C530
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C53C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C548
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C554
@@ -5300,7 +5300,7 @@ VoiceGroup_MUS_HELP: @ 0x0860C368
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C6B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C6BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C6C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0860C6D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x0860C6D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C6E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C6EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C6F8
@@ -5365,12 +5365,12 @@ VoiceGroup_MUS_UNDERWATER: @ 0x0860C968
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C9B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C9BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C9C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 188, 51, 242 @ 0x0860C9D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 188, 51, 242 @ 0x0860C9D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C9E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C9EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C9F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CA04
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 128, 165, 90, 216 @ 0x0860CA10
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 128, 165, 90, 216 @ 0x0860CA10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CA1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CA28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CA34
@@ -5379,7 +5379,7 @@ VoiceGroup_MUS_UNDERWATER: @ 0x0860C968
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CA58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CA64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CA70
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_077_JP_086B55BC, 255, 0, 255, 127 @ 0x0860CA7C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_UNDERWATER_Voice23, 255, 0, 255, 127 @ 0x0860CA7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CA88
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CA94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CAA0
@@ -5391,7 +5391,7 @@ VoiceGroup_MUS_UNDERWATER: @ 0x0860C968
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CAE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CAF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CB00
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0860CB0C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0860CB0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CB18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CB24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CB30
@@ -5401,9 +5401,9 @@ VoiceGroup_MUS_UNDERWATER: @ 0x0860C968
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CB60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CB6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CB78
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x0860CB84
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 242 @ 0x0860CB90
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 193, 226 @ 0x0860CB9C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x0860CB84
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 242 @ 0x0860CB90
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 193, 226 @ 0x0860CB9C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0860CBA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CBB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CBC0
@@ -5429,7 +5429,7 @@ VoiceGroup_MUS_UNDERWATER: @ 0x0860C968
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CCB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CCBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CCC8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0860CCD4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x0860CCD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CCE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CCEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CCF8
@@ -5502,7 +5502,7 @@ VoiceGroup_MUS_VICTORY_TRAINER: @ 0x0860CF68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D010
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D01C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D028
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x0860D034
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x0860D034
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D040
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D04C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D058
@@ -5520,7 +5520,7 @@ VoiceGroup_MUS_VICTORY_TRAINER: @ 0x0860CF68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D0E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D0F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D100
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0860D10C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0860D10C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D118
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D124
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D130
@@ -5623,12 +5623,12 @@ VoiceGroup_MUS_TITLE: @ 0x0860D568
 	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0860D5B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D5BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D5C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 165, 51, 242 @ 0x0860D5D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 165, 51, 242 @ 0x0860D5D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D5E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D5EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D5F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D604
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0860D610
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0860D610
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D61C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D628
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D634
@@ -5660,8 +5660,8 @@ VoiceGroup_MUS_TITLE: @ 0x0860D568
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D76C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D778
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D784
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x0860D790
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 239 @ 0x0860D79C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x0860D790
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 239 @ 0x0860D79C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0860D7A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D7B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D7C0
@@ -5687,7 +5687,7 @@ VoiceGroup_MUS_TITLE: @ 0x0860D568
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D8B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D8BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D8C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0860D8D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x0860D8D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D8E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D8EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D8F8
@@ -5717,7 +5717,7 @@ VoiceGroup_MUS_INTRO: @ 0x0860D994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DA0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DA18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DA24
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x0860DA30
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x0860DA30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DA3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DA48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DA54
@@ -5749,9 +5749,9 @@ VoiceGroup_MUS_INTRO: @ 0x0860D994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DB8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DB98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DBA4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 128, 226, 0, 38 @ 0x0860DBB0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x0860DBBC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x0860DBC8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 128, 226, 0, 38 @ 0x0860DBB0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x0860DBBC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x0860DBC8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0860DBD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DBE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DBEC
@@ -5777,7 +5777,7 @@ VoiceGroup_MUS_INTRO: @ 0x0860D994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DCDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DCE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DCF4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x0860DD00
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x0860DD00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DD0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DD18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860DD24
@@ -5850,7 +5850,7 @@ VoiceGroup_MUS_ENCOUNTER_MAY: @ 0x0860DF94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E03C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E054
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x0860E060
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x0860E060
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E06C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E078
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E084
@@ -5869,7 +5869,7 @@ VoiceGroup_MUS_ENCOUNTER_MAY: @ 0x0860DF94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E120
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E12C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E138
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 115 @ 0x0860E144
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 115 @ 0x0860E144
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E150
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E15C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E168
@@ -5906,7 +5906,7 @@ VoiceGroup_MUS_ENCOUNTER_MAY: @ 0x0860DF94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E2DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E2E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E2F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x0860E300
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x0860E300
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E30C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E318
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E324
@@ -6000,7 +6000,7 @@ VoiceGroup_MUS_ENCOUNTER_INTENSE: @ 0x0860E594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E738
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E744
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E750
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0860E75C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0860E75C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E768
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E774
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E780
@@ -6108,7 +6108,7 @@ VoiceGroup_MUS_ENCOUNTER_COOL: @ 0x0860EB94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860EC3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860EC48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860EC54
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 165 @ 0x0860EC60
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 165 @ 0x0860EC60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860EC6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860EC78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860EC84
@@ -6127,7 +6127,7 @@ VoiceGroup_MUS_ENCOUNTER_COOL: @ 0x0860EB94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ED20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ED2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ED38
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x0860ED44
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x0860ED44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ED50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ED5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ED68
@@ -6244,7 +6244,7 @@ VoiceGroup_MUS_ROUTE113: @ 0x0860F194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F290
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F29C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F2A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x0860F2B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x0860F2B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F2C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F2CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F2D8
@@ -6266,8 +6266,8 @@ VoiceGroup_MUS_ROUTE113: @ 0x0860F194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F398
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F3A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F3B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x0860F3BC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x0860F3C8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x0860F3BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x0860F3C8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0860F3D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F3E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F3EC
@@ -6293,7 +6293,7 @@ VoiceGroup_MUS_ROUTE113: @ 0x0860F194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F4DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F4E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F4F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x0860F500
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x0860F500
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F50C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F518
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F524
@@ -6366,7 +6366,7 @@ VoiceGroup_MUS_ENCOUNTER_AQUA: @ 0x0860F794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F83C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F848
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F854
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 165 @ 0x0860F860
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 165 @ 0x0860F860
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F86C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F878
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F884
@@ -6385,7 +6385,7 @@ VoiceGroup_MUS_ENCOUNTER_AQUA: @ 0x0860F794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F920
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F92C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F938
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x0860F944
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x0860F944
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F950
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F95C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F968
@@ -6502,7 +6502,7 @@ VoiceGroup_MUS_FOLLOW_ME: @ 0x0860FD94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FE90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FE9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FEA8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x0860FEB4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x0860FEB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FEC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FECC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FED8
@@ -6513,17 +6513,17 @@ VoiceGroup_MUS_FOLLOW_ME: @ 0x0860FD94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FF14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FF20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FF2C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0860FF38
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0860FF38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FF44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FF50
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0860FF5C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0860FF5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FF68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FF74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FF80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FF8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FF98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FFA4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x0860FFB0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x0860FFB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FFBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FFC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FFD4
@@ -6551,7 +6551,7 @@ VoiceGroup_MUS_FOLLOW_ME: @ 0x0860FD94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086100DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086100E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086100F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08610100
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08610100
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861010C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610118
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610124
@@ -6624,14 +6624,14 @@ VoiceGroup_MUS_ENCOUNTER_BRENDAN: @ 0x08610394
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861043C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610448
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610454
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x08610460
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x08610460
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861046C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610478
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610484
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610490
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861049C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086104A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x086104B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x086104B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086104C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086104CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086104D8
@@ -6645,7 +6645,7 @@ VoiceGroup_MUS_ENCOUNTER_BRENDAN: @ 0x08610394
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610538
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610544
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610550
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0861055C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0861055C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610568
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610574
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610580
@@ -6680,7 +6680,7 @@ VoiceGroup_MUS_ENCOUNTER_BRENDAN: @ 0x08610394
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086106DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086106E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086106F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08610700
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08610700
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861070C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610718
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610724
@@ -6750,17 +6750,17 @@ VoiceGroup_MUS_EVER_GRANDE: @ 0x08610994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610A18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610A24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610A30
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08610A3C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08610A3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610A48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610A54
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x08610A60
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x08610A60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610A6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610A78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610A84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610A90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610A9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610AA8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x08610AB4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x08610AB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610AC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610ACC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610AD8
@@ -6771,10 +6771,10 @@ VoiceGroup_MUS_EVER_GRANDE: @ 0x08610994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610B14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610B20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610B2C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08610B38
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08610B38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610B44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610B50
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08610B5C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08610B5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610B68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610B74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610B80
@@ -6809,7 +6809,7 @@ VoiceGroup_MUS_EVER_GRANDE: @ 0x08610994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610CDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610CE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610CF4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08610D00
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08610D00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610D0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610D18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610D24
@@ -6882,14 +6882,14 @@ VoiceGroup_MUS_ENCOUNTER_SUSPICIOUS: @ 0x08610F94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861103C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611054
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x08611060
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x08611060
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861106C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611078
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611084
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611090
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861109C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086110A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x086110B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x086110B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086110C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086110CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086110D8
@@ -6900,17 +6900,17 @@ VoiceGroup_MUS_ENCOUNTER_SUSPICIOUS: @ 0x08610F94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611114
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611120
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861112C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08611138
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08611138
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611144
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611150
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0861115C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0861115C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611168
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611174
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611180
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861118C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611198
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086111A4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x086111B0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x086111B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086111BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086111C8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086111D4
@@ -6938,7 +6938,7 @@ VoiceGroup_MUS_ENCOUNTER_SUSPICIOUS: @ 0x08610F94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086112DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086112E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086112F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08611300
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08611300
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861130C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611318
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611324
@@ -7018,7 +7018,7 @@ VoiceGroup_MUS_VICTORY_AQUA_MAGMA: @ 0x08611594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611690
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861169C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086116A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x086116B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x086116B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086116C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086116CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086116D8
@@ -7029,7 +7029,7 @@ VoiceGroup_MUS_VICTORY_AQUA_MAGMA: @ 0x08611594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611714
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611720
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861172C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08611738
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08611738
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611744
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611750
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861175C
@@ -7040,8 +7040,8 @@ VoiceGroup_MUS_VICTORY_AQUA_MAGMA: @ 0x08611594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611798
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086117A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086117B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x086117BC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x086117C8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x086117BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x086117C8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086117D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086117E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086117EC
@@ -7265,18 +7265,18 @@ VoiceGroup_MUS_GAME_CORNER: @ 0x08612194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861220C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612218
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612224
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08612230
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08612230
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861223C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612248
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612254
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x08612260
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x08612260
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861226C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612278
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612284
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612290
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861229C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086122A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x086122B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x086122B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086122C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086122CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086122D8
@@ -7287,7 +7287,7 @@ VoiceGroup_MUS_GAME_CORNER: @ 0x08612194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612314
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612320
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861232C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08612338
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08612338
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612344
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612350
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861235C
@@ -7298,7 +7298,7 @@ VoiceGroup_MUS_GAME_CORNER: @ 0x08612194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612398
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086123A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086123B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x086123BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x086123BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086123C8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086123D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086123E0
@@ -7394,18 +7394,18 @@ VoiceGroup_MUS_DEWFORD: @ 0x08612794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861280C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612818
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612824
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08612830
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08612830
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861283C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612848
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612854
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x08612860
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x08612860
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861286C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612878
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612884
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612890
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861289C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086128A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x086128B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x086128B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086128C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086128CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086128D8
@@ -7416,10 +7416,10 @@ VoiceGroup_MUS_DEWFORD: @ 0x08612794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612914
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612920
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861292C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08612938
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08612938
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612944
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612950
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0861295C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0861295C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612968
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612974
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612980
@@ -7427,7 +7427,7 @@ VoiceGroup_MUS_DEWFORD: @ 0x08612794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612998
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086129A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086129B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x086129BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x086129BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086129C8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086129D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086129E0
@@ -7454,7 +7454,7 @@ VoiceGroup_MUS_DEWFORD: @ 0x08612794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612ADC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612AE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612AF4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08612B00
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08612B00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612B0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612B18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612B24
@@ -7523,7 +7523,7 @@ VoiceGroup_MUS_SAFARI_ZONE: @ 0x08612D94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612E0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612E18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612E24
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08612E30
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08612E30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612E3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612E48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612E54
@@ -7545,7 +7545,7 @@ VoiceGroup_MUS_SAFARI_ZONE: @ 0x08612D94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612F14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612F20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612F2C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08612F38
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08612F38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612F44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612F50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612F5C
@@ -7557,7 +7557,7 @@ VoiceGroup_MUS_SAFARI_ZONE: @ 0x08612D94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612FA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612FB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612FBC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 216 @ 0x08612FC8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 216 @ 0x08612FC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612FD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612FE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612FEC
@@ -7653,7 +7653,7 @@ VoiceGroup_MUS_VICTORY_ROAD: @ 0x08613394
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613418
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613424
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613430
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0861343C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0861343C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613448
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613454
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613460
@@ -7674,8 +7674,8 @@ VoiceGroup_MUS_VICTORY_ROAD: @ 0x08613394
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613514
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613520
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861352C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08613538
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x08613544
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08613538
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x08613544
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613550
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861355C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613568
@@ -7686,7 +7686,7 @@ VoiceGroup_MUS_VICTORY_ROAD: @ 0x08613394
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086135A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086135B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086135BC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x086135C8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x086135C8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086135D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086135E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086135EC
@@ -7712,7 +7712,7 @@ VoiceGroup_MUS_VICTORY_ROAD: @ 0x08613394
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086136DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086136E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086136F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08613700
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08613700
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861370C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613718
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613724
@@ -7785,7 +7785,7 @@ VoiceGroup_MUS_AQUA_MAGMA_HIDEOUT: @ 0x08613994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613A3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613A48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613A54
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 165 @ 0x08613A60
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 165 @ 0x08613A60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613A6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613A78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613A84
@@ -7803,8 +7803,8 @@ VoiceGroup_MUS_AQUA_MAGMA_HIDEOUT: @ 0x08613994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613B14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613B20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613B2C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08613B38
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x08613B44
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08613B38
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x08613B44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613B50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613B5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613B68
@@ -7910,18 +7910,18 @@ VoiceGroup_MUS_SAILING: @ 0x08613F94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861400C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614018
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614024
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08614030
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08614030
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861403C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614054
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x08614060
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x08614060
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861406C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614078
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614084
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614090
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861409C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086140A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x086140B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x086140B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086140C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086140CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086140D8
@@ -7932,7 +7932,7 @@ VoiceGroup_MUS_SAILING: @ 0x08613F94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614114
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614120
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861412C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 196 @ 0x08614138
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 196 @ 0x08614138
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614144
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614150
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861415C
@@ -7943,7 +7943,7 @@ VoiceGroup_MUS_SAILING: @ 0x08613F94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614198
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086141A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086141B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x086141BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x086141BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086141C8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086141D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086141E0
@@ -7970,7 +7970,7 @@ VoiceGroup_MUS_SAILING: @ 0x08613F94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086142DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086142E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086142F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08614300
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08614300
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861430C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614318
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614324
@@ -8040,7 +8040,7 @@ VoiceGroup_MUS_MT_PYRE: @ 0x08614594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614618
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614624
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614630
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0861463C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0861463C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614648
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614654
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614660
@@ -8050,7 +8050,7 @@ VoiceGroup_MUS_MT_PYRE: @ 0x08614594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614690
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861469C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086146A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x086146B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x086146B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086146C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086146CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086146D8
@@ -8061,7 +8061,7 @@ VoiceGroup_MUS_MT_PYRE: @ 0x08614594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614714
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614720
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861472C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 196 @ 0x08614738
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 196 @ 0x08614738
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614744
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614750
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861475C
@@ -8071,9 +8071,9 @@ VoiceGroup_MUS_MT_PYRE: @ 0x08614594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861478C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614798
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086147A4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x086147B0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x086147B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086147BC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x086147C8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x086147C8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086147D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086147E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086147EC
@@ -8169,17 +8169,17 @@ VoiceGroup_MUS_SLATEPORT: @ 0x08614B94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614C18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614C24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614C30
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08614C3C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08614C3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614C48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614C54
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x08614C60
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x08614C60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614C6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614C78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614C84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614C90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614C9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614CA8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x08614CB4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x08614CB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614CC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614CCC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614CD8
@@ -8200,8 +8200,8 @@ VoiceGroup_MUS_SLATEPORT: @ 0x08614B94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614D8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614D98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614DA4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x08614DB0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x08614DBC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x08614DB0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x08614DBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614DC8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08614DD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614DE0
@@ -8228,7 +8228,7 @@ VoiceGroup_MUS_SLATEPORT: @ 0x08614B94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614EDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614EE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614EF4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08614F00
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08614F00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614F0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614F18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614F24
@@ -8308,7 +8308,7 @@ VoiceGroup_MUS_MT_PYRE_EXTERIOR: @ 0x08615194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615290
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861529C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086152A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x086152B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x086152B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086152C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086152CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086152D8
@@ -8322,16 +8322,16 @@ VoiceGroup_MUS_MT_PYRE_EXTERIOR: @ 0x08615194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615338
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615344
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615350
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0861535C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0861535C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615368
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615374
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615380
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861538C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615398
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086153A4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x086153B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x086153BC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x086153C8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x086153B0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x086153BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x086153C8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086153D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086153E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086153EC
@@ -8357,7 +8357,7 @@ VoiceGroup_MUS_MT_PYRE_EXTERIOR: @ 0x08615194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086154DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086154E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086154F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08615500
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08615500
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861550C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615518
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615524
@@ -8430,7 +8430,7 @@ VoiceGroup_MUS_HALL_OF_FAME: @ 0x086157AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615830
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861583C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615848
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08615854
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08615854
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615860
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861586C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615878
@@ -8440,7 +8440,7 @@ VoiceGroup_MUS_HALL_OF_FAME: @ 0x086157AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086158A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086158B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086158C0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x086158CC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x086158CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086158D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086158E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086158F0
@@ -8463,7 +8463,7 @@ VoiceGroup_MUS_HALL_OF_FAME: @ 0x086157AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086159BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086159C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086159D4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x086159E0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x086159E0
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086159EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086159F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615A04
@@ -8554,7 +8554,7 @@ VoiceGroup_MUS_FALLARBOR: @ 0x08615DAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615DF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615E00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615E0C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 165, 72, 249 @ 0x08615E18
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 165, 72, 249 @ 0x08615E18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615E24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615E30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615E3C
@@ -8569,7 +8569,7 @@ VoiceGroup_MUS_FALLARBOR: @ 0x08615DAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615EA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615EB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615EC0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 76 @ 0x08615ECC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 76 @ 0x08615ECC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615ED8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615EE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615EF0
@@ -8580,7 +8580,7 @@ VoiceGroup_MUS_FALLARBOR: @ 0x08615DAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615F2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615F38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615F44
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08615F50
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08615F50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615F5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615F68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615F74
@@ -8590,8 +8590,8 @@ VoiceGroup_MUS_FALLARBOR: @ 0x08615DAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615FA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615FB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615FBC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x08615FC8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 242 @ 0x08615FD4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x08615FC8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 242 @ 0x08615FD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615FE0
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08615FEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615FF8
@@ -8618,7 +8618,7 @@ VoiceGroup_MUS_FALLARBOR: @ 0x08615DAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086160F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616100
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861610C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x08616118
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x08616118
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616124
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616130
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861613C
@@ -8644,7 +8644,7 @@ VoiceGroup_MUS_SEALED_CHAMBER: @ 0x0861619C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616220
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861622C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616238
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08616244
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08616244
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616250
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861625C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616268
@@ -8654,7 +8654,7 @@ VoiceGroup_MUS_SEALED_CHAMBER: @ 0x0861619C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616298
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086162A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086162B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x086162BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x086162BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086162C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086162D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086162E0
@@ -8676,8 +8676,8 @@ VoiceGroup_MUS_SEALED_CHAMBER: @ 0x0861619C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086163A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086163AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086163B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x086163C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x086163D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x086163C4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x086163D0
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086163DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086163E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086163F4
@@ -8703,7 +8703,7 @@ VoiceGroup_MUS_SEALED_CHAMBER: @ 0x0861619C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086164E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086164F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086164FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08616508
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08616508
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616514
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616520
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861652C
@@ -8783,7 +8783,7 @@ VoiceGroup_MUS_CONTEST_WINNER: @ 0x0861679C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616898
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086168A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086168B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x086168BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x086168BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086168C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086168D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086168E0
@@ -8805,8 +8805,8 @@ VoiceGroup_MUS_CONTEST_WINNER: @ 0x0861679C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086169A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086169AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086169B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x086169C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x086169D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x086169C4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x086169D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086169DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086169E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086169F4
@@ -8832,7 +8832,7 @@ VoiceGroup_MUS_CONTEST_WINNER: @ 0x0861679C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616AE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616AF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616AFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08616B08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08616B08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616B14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616B20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616B2C
@@ -8902,17 +8902,17 @@ VoiceGroup_MUS_CONTEST: @ 0x08616D9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616E20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616E2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616E38
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08616E44
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08616E44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616E50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616E5C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 165 @ 0x08616E68
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 165 @ 0x08616E68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616E74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616E80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616E8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616E98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616EA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616EB0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x08616EBC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x08616EBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616EC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616ED4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616EE0
@@ -8923,8 +8923,8 @@ VoiceGroup_MUS_CONTEST: @ 0x08616D9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616F1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616F28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616F34
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08616F40
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x08616F4C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08616F40
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x08616F4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616F58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616F64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616F70
@@ -8934,7 +8934,7 @@ VoiceGroup_MUS_CONTEST: @ 0x08616D9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616FA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616FAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616FB8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x08616FC4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x08616FC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616FD0
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08616FDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616FE8
@@ -8961,7 +8961,7 @@ VoiceGroup_MUS_CONTEST: @ 0x08616D9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086170E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086170F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086170FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08617108
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08617108
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617114
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617120
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861712C
@@ -9053,9 +9053,9 @@ VoiceGroup_MUS_ENCOUNTER_MAGMA: @ 0x0861739C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617528
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617534
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617540
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x0861754C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x0861754C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617558
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08617564
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08617564
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617570
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861757C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617588
@@ -9064,7 +9064,7 @@ VoiceGroup_MUS_ENCOUNTER_MAGMA: @ 0x0861739C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086175AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086175B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086175C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x086175D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x086175D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086175DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086175E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086175F4
@@ -9160,7 +9160,7 @@ VoiceGroup_MUS_INTRO_BATTLE: @ 0x0861799C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617A20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617A2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617A38
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08617A44
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08617A44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617A50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617A5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617A68
@@ -9192,8 +9192,8 @@ VoiceGroup_MUS_INTRO_BATTLE: @ 0x0861799C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617BA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617BAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617BB8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x08617BC4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 239 @ 0x08617BD0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x08617BC4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 239 @ 0x08617BD0
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08617BDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617BE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617BF4
@@ -9219,7 +9219,7 @@ VoiceGroup_MUS_INTRO_BATTLE: @ 0x0861799C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617CE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617CF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617CFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x08617D08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x08617D08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617D14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617D20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617D2C
@@ -9289,7 +9289,7 @@ VoiceGroup_MUS_ABNORMAL_WEATHER: @ 0x08617F9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618020
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861802C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618038
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08618044
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08618044
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618050
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861805C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618068
@@ -9348,7 +9348,7 @@ VoiceGroup_MUS_ABNORMAL_WEATHER: @ 0x08617F9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086182E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086182F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086182FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08618308
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08618308
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618314
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618320
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861832C
@@ -9542,22 +9542,22 @@ VoiceGroup_MUS_SOOTOPOLIS: @ 0x08618B9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618BE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618BF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618BFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 165, 72, 249 @ 0x08618C08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 165, 72, 249 @ 0x08618C08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618C14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618C20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618C2C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08618C38
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08618C38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618C44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618C50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618C5C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 165 @ 0x08618C68
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 165 @ 0x08618C68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618C74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618C80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618C8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618C98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618CA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618CB0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 76 @ 0x08618CBC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 76 @ 0x08618CBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618CC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618CD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618CE0
@@ -9568,7 +9568,7 @@ VoiceGroup_MUS_SOOTOPOLIS: @ 0x08618B9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618D1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618D28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618D34
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08618D40
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08618D40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618D4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618D58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618D64
@@ -9578,8 +9578,8 @@ VoiceGroup_MUS_SOOTOPOLIS: @ 0x08618B9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618D94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618DA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618DAC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 226, 0, 38 @ 0x08618DB8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 242 @ 0x08618DC4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 226, 0, 38 @ 0x08618DB8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 242 @ 0x08618DC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618DD0
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08618DDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618DE8
@@ -9606,7 +9606,7 @@ VoiceGroup_MUS_SOOTOPOLIS: @ 0x08618B9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618EE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618EF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618EFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x08618F08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x08618F08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618F14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618F20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618F2C
@@ -9675,7 +9675,7 @@ VoiceGroup_MUS_CONTEST_RESULTS: @ 0x0861919C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619214
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619220
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861922C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08619238
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08619238
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619244
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619250
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861925C
@@ -9686,7 +9686,7 @@ VoiceGroup_MUS_CONTEST_RESULTS: @ 0x0861919C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619298
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086192A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086192B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 76 @ 0x086192BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 76 @ 0x086192BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086192C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086192D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086192E0
@@ -9700,7 +9700,7 @@ VoiceGroup_MUS_CONTEST_RESULTS: @ 0x0861919C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619340
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861934C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619358
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08619364
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08619364
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619370
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861937C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619388
@@ -9708,7 +9708,7 @@ VoiceGroup_MUS_CONTEST_RESULTS: @ 0x0861919C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086193A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086193AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086193B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 242 @ 0x086193C4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 242 @ 0x086193C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086193D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086193DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086193E8
@@ -9804,7 +9804,7 @@ VoiceGroup_MUS_HALL_OF_FAME_ROOM: @ 0x0861979C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619814
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619820
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861982C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08619838
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08619838
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619844
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619850
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861985C
@@ -9815,7 +9815,7 @@ VoiceGroup_MUS_HALL_OF_FAME_ROOM: @ 0x0861979C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619898
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086198A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086198B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 76 @ 0x086198BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 76 @ 0x086198BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086198C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086198D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086198E0
@@ -9827,9 +9827,9 @@ VoiceGroup_MUS_HALL_OF_FAME_ROOM: @ 0x0861979C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619928
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619934
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619940
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x0861994C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x0861994C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619958
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08619964
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08619964
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619970
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861997C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619988
@@ -9837,7 +9837,7 @@ VoiceGroup_MUS_HALL_OF_FAME_ROOM: @ 0x0861979C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086199A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086199AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086199B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 242 @ 0x086199C4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 242 @ 0x086199C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086199D0
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086199DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086199E8
@@ -9864,7 +9864,7 @@ VoiceGroup_MUS_HALL_OF_FAME_ROOM: @ 0x0861979C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619AE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619AF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619AFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x08619B08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x08619B08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619B14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619B20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619B2C
@@ -9929,22 +9929,22 @@ VoiceGroup_MUS_TRICK_HOUSE: @ 0x08619D9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619DE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619DF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619DFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 165, 72, 249 @ 0x08619E08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 165, 72, 249 @ 0x08619E08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619E14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619E20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619E2C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08619E38
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08619E44
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08619E38
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08619E44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619E50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619E5C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x08619E68
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x08619E68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619E74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619E80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619E8C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 255, 0, 255, 165 @ 0x08619E98
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 255, 0, 255, 165 @ 0x08619E98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619EA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619EB0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 76 @ 0x08619EBC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 76 @ 0x08619EBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619EC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619ED4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619EE0
@@ -9967,7 +9967,7 @@ VoiceGroup_MUS_TRICK_HOUSE: @ 0x08619D9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619FAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619FB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619FC4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x08619FD0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x08619FD0
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08619FDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619FE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619FF4
@@ -9993,7 +9993,7 @@ VoiceGroup_MUS_TRICK_HOUSE: @ 0x08619D9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A0E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A0F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A0FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0861A108
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x0861A108
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A114
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A120
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A12C
@@ -10066,14 +10066,14 @@ VoiceGroup_MUS_ENCOUNTER_TWINS: @ 0x0861A39C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A444
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A450
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A45C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x0861A468
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x0861A468
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A474
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A480
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A48C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A498
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A4A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A4B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x0861A4BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x0861A4BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A4C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A4D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A4E0
@@ -10087,7 +10087,7 @@ VoiceGroup_MUS_ENCOUNTER_TWINS: @ 0x0861A39C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A540
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A54C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A558
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0861A564
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0861A564
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A570
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A57C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A588
@@ -10122,7 +10122,7 @@ VoiceGroup_MUS_ENCOUNTER_TWINS: @ 0x0861A39C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A6E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A6F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A6FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x0861A708
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x0861A708
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A714
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A720
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A72C
@@ -10191,18 +10191,18 @@ VoiceGroup_MUS_ENCOUNTER_ELITE_FOUR: @ 0x0861A99C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AA14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AA20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AA2C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x0861AA38
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x0861AA38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AA44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AA50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AA5C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x0861AA68
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x0861AA68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AA74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AA80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AA8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AA98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AAA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AAB0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x0861AABC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x0861AABC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AAC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AAD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AAE0
@@ -10214,9 +10214,9 @@ VoiceGroup_MUS_ENCOUNTER_ELITE_FOUR: @ 0x0861A99C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AB28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AB34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AB40
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x0861AB4C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x0861AB4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AB58
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0861AB64
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0861AB64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AB70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AB7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AB88
@@ -10225,7 +10225,7 @@ VoiceGroup_MUS_ENCOUNTER_ELITE_FOUR: @ 0x0861A99C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ABAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ABB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ABC4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x0861ABD0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x0861ABD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ABDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ABE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ABF4
@@ -10321,7 +10321,7 @@ VoiceGroup_MUS_ENCOUNTER_HIKER: @ 0x0861AF9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B020
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B02C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B038
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0861B044
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0861B044
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B050
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B05C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B068
@@ -10354,7 +10354,7 @@ VoiceGroup_MUS_ENCOUNTER_HIKER: @ 0x0861AF9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B1AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B1B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B1C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 249 @ 0x0861B1D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 249 @ 0x0861B1D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B1DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B1E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B1F4
@@ -10509,7 +10509,7 @@ VoiceGroup_MUS_CONTEST_LOBBY: @ 0x0861B59C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B8E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B8F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B8FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x0861B908
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x0861B908
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B914
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B920
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B92C
@@ -10561,8 +10561,8 @@ VoiceGroup_MUS_CONTEST_LOBBY: @ 0x0861B59C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BB54
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BB60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BB6C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_088_JP_086C63FC, 255, 255, 255, 127 @ 0x0861BB78
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_016_JP_0864D924, 255, 255, 255, 127 @ 0x0861BB84
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_CONTEST_LOBBY_Voice125, 255, 255, 255, 127 @ 0x0861BB78
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice10, 255, 255, 255, 127 @ 0x0861BB84
 	voice_noise_alt 0, 0, 1, 0, 0 @ 0x0861BB90
 VoiceGroup_MUS_ENCOUNTER_INTERVIEWER: @ 0x0861BB9C
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x0861BB9C
@@ -10578,7 +10578,7 @@ VoiceGroup_MUS_ENCOUNTER_INTERVIEWER: @ 0x0861BB9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BC14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BC20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BC2C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x0861BC38
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x0861BC38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BC44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BC50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BC5C
@@ -10601,9 +10601,9 @@ VoiceGroup_MUS_ENCOUNTER_INTERVIEWER: @ 0x0861BB9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BD28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BD34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BD40
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x0861BD4C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x0861BD4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BD58
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0861BD64
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0861BD64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BD70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BD7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BD88
@@ -10707,18 +10707,18 @@ VoiceGroup_MUS_ENCOUNTER_CHAMPION: @ 0x0861C19C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C214
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C220
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C22C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x0861C238
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x0861C238
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C244
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C250
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C25C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x0861C268
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x0861C268
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C274
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C280
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C28C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C298
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C2A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C2B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x0861C2BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x0861C2BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C2C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C2D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C2E0
@@ -10730,9 +10730,9 @@ VoiceGroup_MUS_ENCOUNTER_CHAMPION: @ 0x0861C19C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C328
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C334
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C340
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x0861C34C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x0861C34C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C358
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0861C364
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0861C364
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C370
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C37C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C388
@@ -10741,7 +10741,7 @@ VoiceGroup_MUS_ENCOUNTER_CHAMPION: @ 0x0861C19C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C3AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C3B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C3C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x0861C3D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x0861C3D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C3DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C3E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C3F4
@@ -10767,7 +10767,7 @@ VoiceGroup_MUS_ENCOUNTER_CHAMPION: @ 0x0861C19C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C4E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C4F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C4FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x0861C508
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x0861C508
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C514
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C520
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C52C
@@ -10837,7 +10837,7 @@ VoiceGroup_MUS_CREDITS: @ 0x0861C79C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C820
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C82C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C838
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0861C844
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0861C844
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C850
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C85C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C868
@@ -10869,8 +10869,8 @@ VoiceGroup_MUS_CREDITS: @ 0x0861C79C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C9A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C9AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C9B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x0861C9C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 239 @ 0x0861C9D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x0861C9C4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 239 @ 0x0861C9D0
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0861C9DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C9E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C9F4
@@ -10896,7 +10896,7 @@ VoiceGroup_MUS_CREDITS: @ 0x0861C79C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CAE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CAF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CAFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0861CB08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x0861CB08
 	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0861CB14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CB20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CB2C
@@ -10958,7 +10958,7 @@ VoiceGroup_MUS_END: @ 0x0861CCC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CDC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CDCC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CDD8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 248 @ 0x0861CDE4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 248 @ 0x0861CDE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CDF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CDFC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CE08
@@ -10980,7 +10980,7 @@ VoiceGroup_MUS_END: @ 0x0861CCC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CEC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CED4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CEE0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 165 @ 0x0861CEEC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 165 @ 0x0861CEEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CEF8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CF04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CF10
@@ -11031,7 +11031,7 @@ VoiceGroup_MUS_BattleFrontier: @ 0x0861D09C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D120
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D12C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D138
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0861D144
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0861D144
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D150
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D15C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D168
@@ -11041,7 +11041,7 @@ VoiceGroup_MUS_BattleFrontier: @ 0x0861D09C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D198
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D1A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D1B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x0861D1BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x0861D1BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D1C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D1D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D1E0
@@ -11063,8 +11063,8 @@ VoiceGroup_MUS_BattleFrontier: @ 0x0861D09C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D2A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D2AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D2B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x0861D2C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 239 @ 0x0861D2D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x0861D2C4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 239 @ 0x0861D2D0
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0861D2DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D2E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D2F4
@@ -11149,7 +11149,7 @@ VoiceGroup_MUS_B_ARENA: @ 0x0861D69C
 	voice_keysplit_all VoiceGroup_BattleFrontier_ArenaPikeSamples @ 0x0861D69C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D6A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D6B4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_054_JP_08689134, 255, 0, 206, 242 @ 0x0861D6C0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_ARENA_Voice03, 255, 0, 206, 242 @ 0x0861D6C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D6CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D6D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D6E4
@@ -11192,7 +11192,7 @@ VoiceGroup_MUS_B_ARENA: @ 0x0861D69C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D8A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D8AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D8B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x0861D8C4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x0861D8C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D8D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D8DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D8E8
@@ -11223,7 +11223,7 @@ VoiceGroup_MUS_B_ARENA: @ 0x0861D69C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DA14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DA20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DA2C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_055_JP_0868A938, 255, 0, 255, 204 @ 0x0861DA38
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_ARENA_Voice77, 255, 0, 255, 204 @ 0x0861DA38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DA44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DA50
 	voice_square_1_alt 0, 1, 2, 0, 12, 5 @ 0x0861DA5C
@@ -11253,7 +11253,7 @@ VoiceGroup_MUS_B_ARENA: @ 0x0861D69C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DB7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DB88
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DB94
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_056_JP_0868E4F0, 255, 0, 206, 242 @ 0x0861DBA0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_ARENA_Voice107, 255, 0, 206, 242 @ 0x0861DBA0
 VoiceGroup_MUS_REGISTER_MATCH_CALL: @ 0x0861DBAC
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x0861DBAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DBB8
@@ -11268,7 +11268,7 @@ VoiceGroup_MUS_REGISTER_MATCH_CALL: @ 0x0861DBAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DC24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DC30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DC3C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 216 @ 0x0861DC48
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 216 @ 0x0861DC48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DC54
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DC60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DC6C
@@ -11353,23 +11353,23 @@ VoiceGroup_MUS_B_PYRAMID: @ 0x0861DF90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E014
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E020
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E02C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0861E038
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0861E038
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E044
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E050
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 64, 38, 128, 226 @ 0x0861E05C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 64, 38, 128, 226 @ 0x0861E05C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E068
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E074
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E080
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E08C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E098
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E0A4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 76 @ 0x0861E0B0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 76 @ 0x0861E0B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E0BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E0C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E0D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E0E0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 255, 0, 255, 127 @ 0x0861E0EC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 255, 0, 255, 127 @ 0x0861E0F8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 255, 0, 255, 127 @ 0x0861E0EC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 255, 0, 255, 127 @ 0x0861E0F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E104
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E110
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E11C
@@ -11377,7 +11377,7 @@ VoiceGroup_MUS_B_PYRAMID: @ 0x0861DF90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E134
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E140
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E14C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0861E158
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0861E158
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E164
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E170
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E17C
@@ -11385,8 +11385,8 @@ VoiceGroup_MUS_B_PYRAMID: @ 0x0861DF90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E1A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E1AC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x0861E1B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x0861E1C4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x0861E1B8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x0861E1C4
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0861E1D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E1DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E1E8
@@ -11401,7 +11401,7 @@ VoiceGroup_MUS_B_PYRAMID: @ 0x0861DF90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E254
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit4, M4aKeySplitTable_Hoenn_CommonKeySplit4 @ 0x0861E260
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E26C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 0, 255, 127 @ 0x0861E278
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 0, 255, 127 @ 0x0861E278
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E284
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E290
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E29C
@@ -11412,7 +11412,7 @@ VoiceGroup_MUS_B_PYRAMID: @ 0x0861DF90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E2D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E2E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E2F0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0861E2FC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x0861E2FC
 	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0861E308
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E314
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E320
@@ -11482,7 +11482,7 @@ VoiceGroup_MUS_B_PYRAMID_TOP: @ 0x0861E590
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E614
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E620
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E62C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0861E638
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0861E638
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E644
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E650
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E65C
@@ -11492,7 +11492,7 @@ VoiceGroup_MUS_B_PYRAMID_TOP: @ 0x0861E590
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E68C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E698
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E6A4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 76 @ 0x0861E6B0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 76 @ 0x0861E6B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E6BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E6C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E6D4
@@ -11514,14 +11514,14 @@ VoiceGroup_MUS_B_PYRAMID_TOP: @ 0x0861E590
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E7A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E7AC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x0861E7B8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x0861E7B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E7C4
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0861E7D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E7DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E7E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E7F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E800
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_006_JP_08641F0C, 255, 0, 255, 0 @ 0x0861E80C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Common_CGBChannels_Voice28, 255, 0, 255, 0 @ 0x0861E80C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E818
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E824
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E830
@@ -11607,7 +11607,7 @@ VoiceGroup_MUS_B_PALACE: @ 0x0861EB90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EBE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EBF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EBFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_060_JP_086981DC, 255, 188, 139, 239 @ 0x0861EC08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PALACE_Voice10, 255, 188, 139, 239 @ 0x0861EC08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EC14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EC20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EC2C
@@ -11621,7 +11621,7 @@ VoiceGroup_MUS_B_PALACE: @ 0x0861EB90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EC8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EC98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ECA4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 76 @ 0x0861ECB0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 76 @ 0x0861ECB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ECBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ECC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ECD4
@@ -11632,7 +11632,7 @@ VoiceGroup_MUS_B_PALACE: @ 0x0861EB90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ED10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ED1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ED28
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0861ED34
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0861ED34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ED40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ED4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ED58
@@ -11643,7 +11643,7 @@ VoiceGroup_MUS_B_PALACE: @ 0x0861EB90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ED94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EDA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EDAC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x0861EDB8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x0861EDB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EDC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EDD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EDDC
@@ -11745,8 +11745,8 @@ VoiceGroup_MUS_RAYQUAZA_APPEARS: @ 0x0861F190
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F250
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F25C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F268
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_061_JP_0869C75C, 255, 76, 154, 188 @ 0x0861F274
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_062_JP_0869F0A4, 255, 76, 154, 188 @ 0x0861F280
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RAYQUAZA_APPEARS_Voice19, 255, 76, 154, 188 @ 0x0861F274
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RAYQUAZA_APPEARS_Voice20, 255, 76, 154, 188 @ 0x0861F280
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F28C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F298
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F2A4
@@ -11761,7 +11761,7 @@ VoiceGroup_MUS_RAYQUAZA_APPEARS: @ 0x0861F190
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F310
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F31C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F328
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0861F334
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0861F334
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F340
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F34C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F358
@@ -11824,7 +11824,7 @@ VoiceGroup_MUS_B_TOWER: @ 0x0861F574
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F5F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F604
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F610
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0861F61C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0861F61C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F628
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F634
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F640
@@ -11856,8 +11856,8 @@ VoiceGroup_MUS_B_TOWER: @ 0x0861F574
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F778
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F784
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F790
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x0861F79C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 239 @ 0x0861F7A8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x0861F79C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 239 @ 0x0861F7A8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0861F7B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F7C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F7CC
@@ -11956,7 +11956,7 @@ VoiceGroup_MUS_BattleDome: @ 0x0861FB74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FC1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FC28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FC34
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 127 @ 0x0861FC40
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 127 @ 0x0861FC40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FC4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FC58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FC64
@@ -11968,9 +11968,9 @@ VoiceGroup_MUS_BattleDome: @ 0x0861FB74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FCAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FCB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FCC4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 255, 0, 255, 226 @ 0x0861FCD0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 255, 0, 255, 195 @ 0x0861FCDC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_100_JP_08861AB4, 255, 0, 255, 195 @ 0x0861FCE8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 255, 0, 255, 226 @ 0x0861FCD0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 255, 0, 255, 195 @ 0x0861FCDC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31, 255, 0, 255, 195 @ 0x0861FCE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FCF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FD00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FD0C
@@ -12001,7 +12001,7 @@ VoiceGroup_MUS_BattleDome: @ 0x0861FB74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FE38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FE44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FE50
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 0, 255, 195 @ 0x0861FE5C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 0, 255, 195 @ 0x0861FE5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FE68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FE74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FE80
@@ -12082,17 +12082,17 @@ VoiceGroup_MUS_B_PIKE: @ 0x08620174
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086201F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620204
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620210
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0862021C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0862021C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620228
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620234
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x08620240
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x08620240
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862024C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620258
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620264
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620270
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862027C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620288
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 76 @ 0x08620294
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 76 @ 0x08620294
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086202A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086202AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086202B8
@@ -12103,10 +12103,10 @@ VoiceGroup_MUS_B_PIKE: @ 0x08620174
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086202F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620300
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862030C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08620318
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08620318
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620324
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620330
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 128, 252, 0, 115 @ 0x0862033C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 128, 252, 0, 115 @ 0x0862033C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620348
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620354
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620360
@@ -12114,15 +12114,15 @@ VoiceGroup_MUS_B_PIKE: @ 0x08620174
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620378
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620384
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620390
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x0862039C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x0862039C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086203A8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086203B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086203C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086203CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086203D8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_006_JP_08641F0C, 128, 165, 128, 188 @ 0x086203E4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_063_JP_086A0804, 128, 165, 128, 204 @ 0x086203F0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_064_JP_086A1E48, 128, 165, 128, 188 @ 0x086203FC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Common_CGBChannels_Voice28, 128, 165, 128, 188 @ 0x086203E4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PIKE_Voice53, 128, 165, 128, 204 @ 0x086203F0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PIKE_Voice54, 128, 165, 128, 188 @ 0x086203FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620408
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620414
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620420
@@ -12209,9 +12209,9 @@ VoiceGroup_MUS_B_FACTORY: @ 0x08620774
 	voice_programmable_wave_alt M4aProgrammableWave_Pattern11, 0, 7, 15, 1 @ 0x086207E0
 	voice_programmable_wave_alt M4aProgrammableWave_Pattern12, 0, 7, 15, 1 @ 0x086207EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086207F8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08620804
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08620804
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620810
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0862081C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0862081C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620828
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620834
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620840
@@ -12226,16 +12226,16 @@ VoiceGroup_MUS_B_FACTORY: @ 0x08620774
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086208AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086208B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086208C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 255, 0, 255, 195 @ 0x086208D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 255, 0, 255, 195 @ 0x086208D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086208DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086208E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086208F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620900
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862090C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08620918
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x08620924
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08620918
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x08620924
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620930
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0862093C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0862093C
 	voice_programmable_wave_alt M4aProgrammableWave_Pattern15, 0, 7, 15, 1 @ 0x08620948
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620954
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620960
@@ -12244,7 +12244,7 @@ VoiceGroup_MUS_B_FACTORY: @ 0x08620774
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620984
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620990
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862099C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 180, 246 @ 0x086209A8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 180, 246 @ 0x086209A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086209B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086209C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086209CC
@@ -12270,7 +12270,7 @@ VoiceGroup_MUS_B_FACTORY: @ 0x08620774
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620ABC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620AC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620AD4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 127 @ 0x08620AE0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 127 @ 0x08620AE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620AEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620AF8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620B04
@@ -12340,7 +12340,7 @@ VoiceGroup_MUS_VS_RAYQUAZA: @ 0x08620D74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620DF8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620E04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620E10
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 216, 90, 242 @ 0x08620E1C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 216, 90, 242 @ 0x08620E1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620E28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620E34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620E40
@@ -12359,7 +12359,7 @@ VoiceGroup_MUS_VS_RAYQUAZA: @ 0x08620D74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620EDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620EE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620EF4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x08620F00
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x08620F00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620F0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620F18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620F24
@@ -12373,7 +12373,7 @@ VoiceGroup_MUS_VS_RAYQUAZA: @ 0x08620D74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620F84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620F90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620F9C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08620FA8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08620FA8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08620FB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620FC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620FCC
@@ -12399,7 +12399,7 @@ VoiceGroup_MUS_VS_RAYQUAZA: @ 0x08620D74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086210BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086210C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086210D4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x086210E0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x086210E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086210EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086210F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621104
@@ -12453,14 +12453,14 @@ VoiceGroup_MUS_VS_RAYQUAZA: @ 0x08620D74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621344
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621350
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862135C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 246, 0, 216 @ 0x08621368
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 246, 0, 216 @ 0x08621368
 VoiceGroup_MUS_VS_FRONTIER_BRAIN: @ 0x08621374
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x08621374
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08621380
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862138C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621398
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 128, 249, 0, 188 @ 0x086213A4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_066_JP_086A6958, 255, 188, 103, 165 @ 0x086213B0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 128, 249, 0, 188 @ 0x086213A4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 255, 188, 103, 165 @ 0x086213B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086213BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086213C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086213D4
@@ -12469,40 +12469,40 @@ VoiceGroup_MUS_VS_FRONTIER_BRAIN: @ 0x08621374
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086213F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621404
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621410
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0862141C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0862141C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621428
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621434
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 127 @ 0x08621440
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 127 @ 0x08621440
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862144C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621458
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621464
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621470
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862147C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621488
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 204 @ 0x08621494
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 165, 128, 204 @ 0x086214A0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 204 @ 0x08621494
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 165, 128, 204 @ 0x086214A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086214AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086214B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086214C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 255, 0, 255, 127 @ 0x086214D0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 255, 165, 154, 165 @ 0x086214DC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 255, 0, 255, 127 @ 0x086214D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 255, 165, 154, 165 @ 0x086214DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086214E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086214F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x08621500
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x08621500
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862150C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 198 @ 0x08621518
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 198 @ 0x08621518
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621524
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621530
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 146 @ 0x0862153C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 146 @ 0x0862153C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621548
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621554
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621560
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862156C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621578
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621584
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x08621590
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x0862159C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x086215A8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x08621590
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x0862159C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x086215A8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086215B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086215C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086215CC
@@ -12517,7 +12517,7 @@ VoiceGroup_MUS_VS_FRONTIER_BRAIN: @ 0x08621374
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621638
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit4, M4aKeySplitTable_Hoenn_CommonKeySplit4 @ 0x08621644
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621650
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 165, 180, 165 @ 0x0862165C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 165, 180, 165 @ 0x0862165C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621668
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621674
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621680
@@ -12575,7 +12575,7 @@ VoiceGroup_MUS_VS_FRONTIER_BRAIN: @ 0x08621374
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086218F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086218FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621908
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_100_JP_08861AB4, 255, 0, 255, 165 @ 0x08621914
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31, 255, 0, 255, 165 @ 0x08621914
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621920
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862192C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621938
@@ -12601,28 +12601,28 @@ VoiceGroup_MUS_VS_MEW: @ 0x08621974
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621A1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621A28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621A34
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 128, 146, 190, 115 @ 0x08621A40
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 128, 146, 190, 115 @ 0x08621A40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621A4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621A58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621A64
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 255, 0, 255, 165 @ 0x08621A70
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 255, 0, 255, 165 @ 0x08621A70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621A7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621A88
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 165, 128, 216 @ 0x08621A94
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 165, 128, 216 @ 0x08621A94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621AA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621AAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621AB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621AC4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 255, 0, 255, 127 @ 0x08621AD0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 255, 0, 255, 127 @ 0x08621ADC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 255, 0, 255, 127 @ 0x08621AD0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 255, 0, 255, 127 @ 0x08621ADC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621AE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621AF4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x08621B00
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x08621B00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621B0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621B18
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_010_JP_086466B8, 255, 165, 180, 216 @ 0x08621B24
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice03, 255, 165, 180, 216 @ 0x08621B24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621B30
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08621B3C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08621B3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621B48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621B54
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621B60
@@ -12646,7 +12646,7 @@ VoiceGroup_MUS_VS_MEW: @ 0x08621974
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621C38
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit4, M4aKeySplitTable_Hoenn_CommonKeySplit4 @ 0x08621C44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621C50
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 0, 255, 127 @ 0x08621C5C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 0, 255, 127 @ 0x08621C5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621C68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621C74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621C80
@@ -12746,7 +12746,7 @@ VoiceGroup_MUS_VS_WILD: @ 0x08621F74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086220DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086220E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086220F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x08622100
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x08622100
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862210C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622118
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622124
@@ -12759,8 +12759,8 @@ VoiceGroup_MUS_VS_WILD: @ 0x08621F74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622178
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622184
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622190
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x0862219C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x086221A8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x0862219C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x086221A8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086221B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086221C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086221CC
@@ -12810,14 +12810,14 @@ VoiceGroup_MUS_VS_AQUA_MAGMA: @ 0x0862234C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086223D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086223DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086223E8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 250, 0, 242 @ 0x086223F4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 250, 0, 242 @ 0x086223F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622400
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862240C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 127 @ 0x08622418
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 127 @ 0x08622418
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622424
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622430
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862243C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 255, 0, 255, 165 @ 0x08622448
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 255, 0, 255, 165 @ 0x08622448
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622454
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622460
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862246C
@@ -12829,12 +12829,12 @@ VoiceGroup_MUS_VS_AQUA_MAGMA: @ 0x0862234C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086224B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086224C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086224CC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x086224D8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x086224D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086224E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086224F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086224FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622508
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08622514
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08622514
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622520
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862252C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622538
@@ -12842,8 +12842,8 @@ VoiceGroup_MUS_VS_AQUA_MAGMA: @ 0x0862234C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622550
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862255C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622568
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x08622574
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08622580
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x08622574
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08622580
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0862258C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622598
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086225A4
@@ -12886,7 +12886,7 @@ VoiceGroup_MUS_VS_AQUA_MAGMA: @ 0x0862234C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622760
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862276C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622778
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_085_JP_086C1CB8, 255, 0, 255, 127 @ 0x08622784
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_MuseumTowerCaveSharedLayer_Voice35, 255, 0, 255, 127 @ 0x08622784
 VoiceGroup_MUS_VS_TRAINER: @ 0x08622790
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x08622790
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x0862279C
@@ -12905,7 +12905,7 @@ VoiceGroup_MUS_VS_TRAINER: @ 0x08622790
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622838
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622844
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622850
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 127 @ 0x0862285C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 127 @ 0x0862285C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622868
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622874
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622880
@@ -12921,7 +12921,7 @@ VoiceGroup_MUS_VS_TRAINER: @ 0x08622790
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086228F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622904
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622910
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x0862291C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x0862291C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622928
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622934
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622940
@@ -12934,8 +12934,8 @@ VoiceGroup_MUS_VS_TRAINER: @ 0x08622790
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086229A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086229AC
-	voice_directsound_no_resample 60, 0, DirectSoundWaveData_Instrument_067_JP_086A7D00, 255, 246, 0, 226 @ 0x086229B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x086229C4
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_Instrument_MUS_VS_TRAINER_Voice46, 255, 246, 0, 226 @ 0x086229B8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x086229C4
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086229D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086229DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086229E8
@@ -13013,7 +13013,7 @@ VoiceGroup_MUS_VS_GYM_LEADER: @ 0x08622BD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622D3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622D48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622D54
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x08622D60
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x08622D60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622D6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622D78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622D84
@@ -13025,9 +13025,9 @@ VoiceGroup_MUS_VS_GYM_LEADER: @ 0x08622BD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622DCC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622DD8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622DE4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x08622DF0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x08622DF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622DFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08622E08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08622E08
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08622E14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622E20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622E2C
@@ -13105,7 +13105,7 @@ VoiceGroup_MUS_VS_CHAMPION: @ 0x08623018
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623180
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862318C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623198
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x086231A4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x086231A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086231B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086231BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086231C8
@@ -13117,9 +13117,9 @@ VoiceGroup_MUS_VS_CHAMPION: @ 0x08623018
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623210
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862321C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623228
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x08623234
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x08623234
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623240
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x0862324C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x0862324C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08623258
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623264
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623270
@@ -13145,7 +13145,7 @@ VoiceGroup_MUS_VS_CHAMPION: @ 0x08623018
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623360
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862336C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623378
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x08623384
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x08623384
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623390
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862339C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086233A8
@@ -13195,7 +13195,7 @@ VoiceGroup_MUS_VS_REGI: @ 0x08623420
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086235AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086235B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086235C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x086235D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x086235D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086235DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086235E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086235F4
@@ -13204,9 +13204,9 @@ VoiceGroup_MUS_VS_REGI: @ 0x08623420
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623618
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623624
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623630
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x0862363C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x0862363C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623648
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08623654
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08623654
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08623660
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862366C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623678
@@ -13215,7 +13215,7 @@ VoiceGroup_MUS_VS_REGI: @ 0x08623420
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862369C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086236A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086236B4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_085_JP_086C1CB8, 255, 165, 154, 127 @ 0x086236C0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_MuseumTowerCaveSharedLayer_Voice35, 255, 165, 154, 127 @ 0x086236C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086236CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086236D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086236E4
@@ -13258,7 +13258,7 @@ VoiceGroup_MUS_VS_KYOGRE_GROUDON: @ 0x08623810
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623894
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086238A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086238AC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 216, 90, 242 @ 0x086238B8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 216, 90, 242 @ 0x086238B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086238C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086238D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086238DC
@@ -13277,7 +13277,7 @@ VoiceGroup_MUS_VS_KYOGRE_GROUDON: @ 0x08623810
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623978
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623984
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623990
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x0862399C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x0862399C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086239A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086239B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086239C0
@@ -13291,7 +13291,7 @@ VoiceGroup_MUS_VS_KYOGRE_GROUDON: @ 0x08623810
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623A20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623A2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623A38
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08623A44
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08623A44
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08623A50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623A5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623A68
@@ -13317,7 +13317,7 @@ VoiceGroup_MUS_VS_KYOGRE_GROUDON: @ 0x08623810
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623B58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623B64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623B70
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x08623B7C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x08623B7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623B88
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623B94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623BA0
@@ -13371,7 +13371,7 @@ VoiceGroup_MUS_VS_KYOGRE_GROUDON: @ 0x08623810
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623DE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623DEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623DF8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 246, 0, 216 @ 0x08623E04
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 246, 0, 216 @ 0x08623E04
 VoiceGroup_MUS_VS_RIVAL: @ 0x08623E10
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x08623E10
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08623E1C
@@ -13406,7 +13406,7 @@ VoiceGroup_MUS_VS_RIVAL: @ 0x08623E10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623F78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623F84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623F90
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x08623F9C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x08623F9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623FA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623FB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623FC0
@@ -13419,8 +13419,8 @@ VoiceGroup_MUS_VS_RIVAL: @ 0x08623E10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624014
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624020
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862402C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x08624038
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08624044
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x08624038
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08624044
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08624050
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862405C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624068
@@ -13499,7 +13499,7 @@ VoiceGroup_MUS_VS_ELITE_FOUR: @ 0x08624224
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086243C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086243D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086243E0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x086243EC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x086243EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086243F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624404
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624410
@@ -13508,7 +13508,7 @@ VoiceGroup_MUS_VS_ELITE_FOUR: @ 0x08624224
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624434
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624440
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862444C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08624458
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08624458
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08624464
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624470
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862447C
@@ -13579,7 +13579,7 @@ VoiceGroup_MUS_VS_AQUA_MAGMA_LEADER: @ 0x08624614
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862477C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624788
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624794
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x086247A0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 235, 128, 99 @ 0x086247A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086247AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086247B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086247C4
@@ -13593,7 +13593,7 @@ VoiceGroup_MUS_VS_AQUA_MAGMA_LEADER: @ 0x08624614
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624824
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624830
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862483C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08624848
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08624848
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08624854
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624860
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862486C
@@ -13672,10 +13672,10 @@ VoiceGroup_MUS_VS_AQUA_MAGMA_LEADER: @ 0x08624614
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624BD8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624BE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624BF0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 216 @ 0x08624BFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 246, 0, 216 @ 0x08624C08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 216 @ 0x08624BFC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 246, 0, 216 @ 0x08624C08
 VoiceGroup_SE_SystemAndUI: @ 0x08624C14
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_068_JP_086A91D0, 255, 249, 103, 165 @ 0x08624C14
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice00, 255, 249, 103, 165 @ 0x08624C14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624C20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624C2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624C38
@@ -13688,8 +13688,8 @@ VoiceGroup_SE_SystemAndUI: @ 0x08624C14
 	voice_square_1_alt 0, 2, 2, 0, 15, 0 @ 0x08624C8C
 	voice_square_1_alt 0, 1, 2, 0, 15, 0 @ 0x08624C98
 	voice_square_1_alt 23, 1, 0, 1, 9, 0 @ 0x08624CA4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_069_JP_086A9BDC, 255, 0, 255, 165 @ 0x08624CB0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_069_JP_086A9BDC, 255, 226, 0, 165 @ 0x08624CBC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13, 255, 0, 255, 165 @ 0x08624CB0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13, 255, 226, 0, 165 @ 0x08624CBC
 	voice_square_1_alt 0, 2, 0, 6, 0, 1 @ 0x08624CC8
 	voice_square_1_alt 36, 0, 0, 2, 0, 0 @ 0x08624CD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624CE0
@@ -13722,7 +13722,7 @@ VoiceGroup_SE_SystemAndUI: @ 0x08624C14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624E24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624E30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624E3C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08624E48
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08624E48
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08624E54
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624E60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624E6C
@@ -13804,80 +13804,80 @@ VoiceGroup_SE_SystemAndUI: @ 0x08624C14
 	voice_noise_alt 0, 0, 1, 0, 0 @ 0x086251FC
 	voice_noise_alt 0, 0, 1, 0, 1 @ 0x08625208
 VoiceGroup_SE_FieldBattleAndMoves: @ 0x08625214
-	voice_directsound_no_resample 60, 0, DirectSoundWaveData_Instrument_070_JP_086AB7F0, 255, 249, 0, 165 @ 0x08625214
-	voice_directsound_alt 60, 0, DirectSoundWaveData_Instrument_070_JP_086AB7F0, 255, 0, 255, 165 @ 0x08625220
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_068_JP_086A91D0, 255, 0, 255, 165 @ 0x0862522C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 242, 0, 127 @ 0x08625238
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice00, 255, 249, 0, 165 @ 0x08625214
+	voice_directsound_alt 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice00, 255, 0, 255, 165 @ 0x08625220
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice00, 255, 0, 255, 165 @ 0x0862522C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 242, 0, 127 @ 0x08625238
 	voice_noise_alt 0, 0, 1, 0, 1 @ 0x08625244
 	voice_noise_alt 1, 0, 1, 0, 1 @ 0x08625250
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 255, 165 @ 0x0862525C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 255, 165 @ 0x0862525C
 	voice_square_1_alt 0, 2, 0, 2, 0, 1 @ 0x08625268
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_071_JP_086AD150, 255, 0, 255, 165 @ 0x08625274
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 0, 255, 127 @ 0x08625280
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_073_JP_086AED50, 255, 0, 255, 127 @ 0x0862528C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice08, 255, 0, 255, 165 @ 0x08625274
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 0, 255, 127 @ 0x08625280
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice10, 255, 0, 255, 127 @ 0x0862528C
 	voice_noise_alt 1, 0, 2, 0, 0 @ 0x08625298
 	voice_square_1 103, 3, 2, 7, 0, 0 @ 0x086252A4
 	voice_square_2 3, 2, 7, 0, 0 @ 0x086252B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_069_JP_086A9BDC, 255, 226, 0, 127 @ 0x086252BC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_074_JP_086B0940, 255, 0, 255, 0 @ 0x086252C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_069_JP_086A9BDC, 255, 204, 0, 127 @ 0x086252D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13, 255, 226, 0, 127 @ 0x086252BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice15, 255, 0, 255, 0 @ 0x086252C8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13, 255, 204, 0, 127 @ 0x086252D4
 	voice_square_1_alt 0, 2, 0, 2, 0, 1 @ 0x086252E0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_075_JP_086B1CF4, 255, 0, 255, 127 @ 0x086252EC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_069_JP_086A9BDC, 255, 0, 255, 127 @ 0x086252F8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice18, 255, 0, 255, 127 @ 0x086252EC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13, 255, 0, 255, 127 @ 0x086252F8
 	voice_square_1 103, 0, 0, 7, 0, 0 @ 0x08625304
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 127 @ 0x08625310
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_076_JP_086B4378, 255, 0, 255, 127 @ 0x0862531C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_077_JP_086B55BC, 255, 0, 255, 127 @ 0x08625328
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_015_JP_0864D230, 255, 0, 255, 127 @ 0x08625334
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 127 @ 0x08625310
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice22, 255, 0, 255, 127 @ 0x0862531C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_UNDERWATER_Voice23, 255, 0, 255, 127 @ 0x08625328
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09, 255, 0, 255, 127 @ 0x08625334
 	voice_noise_alt 0, 0, 7, 15, 1 @ 0x08625340
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_078_JP_086B65CC, 255, 0, 255, 127 @ 0x0862534C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice26, 255, 0, 255, 127 @ 0x0862534C
 	voice_noise_alt 1, 0, 7, 15, 1 @ 0x08625358
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 246, 0, 127 @ 0x08625364
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_079_JP_086B78D4, 255, 0, 255, 127 @ 0x08625370
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 246, 0, 127 @ 0x08625364
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice29, 255, 0, 255, 127 @ 0x08625370
 	voice_square_1_alt 19, 2, 0, 2, 0, 0 @ 0x0862537C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_080_JP_086B99E0, 255, 0, 255, 127 @ 0x08625388
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice02, 255, 0, 255, 127 @ 0x08625388
 	voice_square_1 103, 0, 0, 0, 15, 0 @ 0x08625394
-	voice_directsound_alt 60, 0, DirectSoundWaveData_Instrument_079_JP_086B78D4, 255, 0, 255, 127 @ 0x086253A0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 255, 255, 127 @ 0x086253AC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 0, 255, 127 @ 0x086253B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_081_JP_086BB9BC, 255, 0, 255, 127 @ 0x086253C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_080_JP_086B99E0, 255, 242, 0, 0 @ 0x086253D0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_082_JP_086BDBCC, 255, 0, 255, 0 @ 0x086253DC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x086253E8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_019_JP_0864FA6C, 255, 127, 0, 188 @ 0x086253F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_084_JP_086BFD08, 255, 249, 0, 165 @ 0x08625400
+	voice_directsound_alt 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice29, 255, 0, 255, 127 @ 0x086253A0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 255, 255, 127 @ 0x086253AC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 0, 255, 127 @ 0x086253B8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice36, 255, 0, 255, 127 @ 0x086253C4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice02, 255, 242, 0, 0 @ 0x086253D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice38, 255, 0, 255, 0 @ 0x086253DC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x086253E8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice13, 255, 127, 0, 188 @ 0x086253F4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice41, 255, 249, 0, 165 @ 0x08625400
 	voice_square_1 0, 0, 4, 6, 0, 0 @ 0x0862540C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 13, 0, 255, 127 @ 0x08625418
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 13, 0, 255, 127 @ 0x08625424
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_085_JP_086C1CB8, 255, 0, 255, 127 @ 0x08625430
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 252, 0, 204 @ 0x0862543C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 13, 0, 255, 127 @ 0x08625418
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 13, 0, 255, 127 @ 0x08625424
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_MuseumTowerCaveSharedLayer_Voice35, 255, 0, 255, 127 @ 0x08625430
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 252, 0, 204 @ 0x0862543C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08625448
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08625454
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08625454
 	voice_square_1 0, 0, 4, 0, 15, 0 @ 0x08625460
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 188, 0, 0 @ 0x0862546C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 226, 0, 127 @ 0x08625478
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_024_JP_08652DDC, 26, 0, 255, 127 @ 0x08625484
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 188, 0, 0 @ 0x0862546C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 226, 0, 127 @ 0x08625478
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 26, 0, 255, 127 @ 0x08625484
 	voice_square_1_alt 0, 2, 0, 1, 0, 0 @ 0x08625490
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 252, 0, 127 @ 0x0862549C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 252, 0, 127 @ 0x0862549C
 	voice_square_1_alt 0, 1, 0, 2, 0, 0 @ 0x086254A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 127, 0, 127 @ 0x086254B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 127, 0, 127 @ 0x086254B4
 	voice_noise_alt 0, 1, 6, 0, 0 @ 0x086254C0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 255, 255, 127 @ 0x086254CC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_016_JP_0864D924, 255, 255, 255, 127 @ 0x086254D8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_088_JP_086C63FC, 255, 255, 255, 127 @ 0x086254E4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_051_JP_086827FC, 11, 242, 0, 127 @ 0x086254F0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36, 255, 255, 255, 127 @ 0x086254CC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice10, 255, 255, 255, 127 @ 0x086254D8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_CONTEST_LOBBY_Voice125, 255, 255, 255, 127 @ 0x086254E4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit4_Voice01, 11, 242, 0, 127 @ 0x086254F0
 	voice_square_1_alt 0, 2, 4, 6, 0, 0 @ 0x086254FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_089_JP_086C7F3C, 255, 255, 255, 127 @ 0x08625508
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 255, 0, 255, 165 @ 0x08625514
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_018_JP_0864EA2C, 255, 0, 255, 165 @ 0x08625520
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice63, 255, 255, 255, 127 @ 0x08625508
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 255, 0, 255, 165 @ 0x08625514
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice12, 255, 0, 255, 165 @ 0x08625520
 	voice_noise_alt 0, 5, 7, 15, 1 @ 0x0862552C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_069_JP_086A9BDC, 128, 242, 0, 165 @ 0x08625538
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_043_JP_08670108, 255, 0, 255, 165 @ 0x08625544
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13, 128, 242, 0, 165 @ 0x08625538
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice01, 255, 0, 255, 165 @ 0x08625544
 	voice_square_1 0, 0, 1, 5, 0, 0 @ 0x08625550
 	voice_noise_alt 0, 6, 6, 0, 1 @ 0x0862555C
 	voice_noise_alt 0, 3, 6, 0, 1 @ 0x08625568
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08625574
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_080_JP_086B99E0, 15, 127, 231, 127 @ 0x08625580
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice02, 15, 127, 231, 127 @ 0x08625580
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862558C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08625598
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086255A4
@@ -13926,12 +13926,12 @@ VoiceGroup_SE_FieldBattleAndMoves: @ 0x08625214
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086257A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086257B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086257C0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_091_JP_086C9BD4, 255, 0, 255, 165 @ 0x086257CC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_092_JP_086CA7E4, 255, 0, 255, 165 @ 0x086257D8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_093_JP_086CB374, 255, 0, 255, 165 @ 0x086257E4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_094_JP_086CBE10, 255, 0, 255, 165 @ 0x086257F0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_095_JP_086CC758, 255, 0, 255, 165 @ 0x086257FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_096_JP_086CD1A0, 255, 0, 255, 165 @ 0x08625808
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice122, 255, 0, 255, 165 @ 0x086257CC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice123, 255, 0, 255, 165 @ 0x086257D8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice124, 255, 0, 255, 165 @ 0x086257E4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice125, 255, 0, 255, 165 @ 0x086257F0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice126, 255, 0, 255, 165 @ 0x086257FC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice127, 255, 0, 255, 165 @ 0x08625808
 .elseif .L__inc_fragment_select_bcc897a871e4 == 3
 	cry2 DirectSoundWaveData_PokemonCry_Latios @ 0x08627C44
 	cry2 DirectSoundWaveData_PokemonCry_Jirachi @ 0x08627C50
@@ -13939,19 +13939,19 @@ VoiceGroup_SE_FieldBattleAndMoves: @ 0x08625214
 	cry2 DirectSoundWaveData_PokemonCry_Chimecho @ 0x08627C68
 VoiceGroup_SE_FRLGAndFrontier: @ 0x08627C74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627C74
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_025_JP_08653D08, 255, 0, 255, 0 @ 0x08627C80
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x08627C8C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_016_JP_0864D924, 255, 226, 25, 0 @ 0x08627C98
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33, 255, 0, 255, 0 @ 0x08627C80
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x08627C8C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice10, 255, 226, 25, 0 @ 0x08627C98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627CA4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_071_JP_086AD150, 255, 0, 255, 165 @ 0x08627CB0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_030_JP_08659150, 255, 165, 103, 231 @ 0x08627CBC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 204, 128, 249 @ 0x08627CC8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_097_JP_0885C144, 255, 0, 255, 76 @ 0x08627CD4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_098_JP_0885E0A4, 255, 0, 206, 204 @ 0x08627CE0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_012_JP_0864A18C, 255, 0, 206, 38 @ 0x08627CEC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_013_JP_0864BA68, 255, 0, 206, 0 @ 0x08627CF8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice08, 255, 0, 255, 165 @ 0x08627CB0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice53, 255, 165, 103, 231 @ 0x08627CBC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 204, 128, 249 @ 0x08627CC8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice08, 255, 0, 255, 76 @ 0x08627CD4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice09, 255, 0, 206, 204 @ 0x08627CE0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice05, 255, 0, 206, 38 @ 0x08627CEC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice06, 255, 0, 206, 0 @ 0x08627CF8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627D04
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 216 @ 0x08627D10
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 216 @ 0x08627D10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627D1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627D28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627D34
@@ -13962,21 +13962,21 @@ VoiceGroup_SE_FRLGAndFrontier: @ 0x08627C74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627D70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627D7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627D88
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 165, 128, 204 @ 0x08627D94
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 165, 128, 204 @ 0x08627D94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627DA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627DAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627DB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627DC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627DD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627DDC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_100_JP_08861AB4, 255, 0, 255, 165 @ 0x08627DE8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31, 255, 0, 255, 165 @ 0x08627DE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627DF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627E00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627E0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627E18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627E24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627E30
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08627E3C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08627E3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627E48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627E54
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627E60
@@ -13984,9 +13984,9 @@ VoiceGroup_SE_FRLGAndFrontier: @ 0x08627C74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627E78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627E84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627E90
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 252, 0, 204 @ 0x08627E9C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 255, 0, 255, 165 @ 0x08627EA8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_069_JP_086A9BDC, 255, 204, 0, 127 @ 0x08627EB4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 252, 0, 204 @ 0x08627E9C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 255, 0, 255, 165 @ 0x08627EA8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13, 255, 204, 0, 127 @ 0x08627EB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627EC0
 	voice_square_1_alt 0, 2, 0, 0, 15, 0 @ 0x08627ECC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627ED8
@@ -14054,8 +14054,8 @@ VoiceGroup_SE_FRLGAndFrontier: @ 0x08627C74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086281C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086281CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086281D8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_036_JP_08665DE4, 255, 0, 255, 0 @ 0x086281E4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x086281F0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice33, 255, 0, 255, 0 @ 0x086281E4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x086281F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086281FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628208
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628214
@@ -14087,7 +14087,7 @@ VoiceGroup_SE_FRLGAndFrontier: @ 0x08627C74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862834C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628358
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628364
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_101_JP_088632EC, 255, 249, 25, 248 @ 0x08628370
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice149, 255, 249, 25, 248 @ 0x08628370
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862837C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628388
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628394
@@ -14197,7 +14197,7 @@ VoiceGroup_SE_FRLGAndFrontier: @ 0x08627C74
 VoiceGroup_MUS_RG_TeachyTVFollowMe: @ 0x08628874
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x08628874
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08628880
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_102_JP_088646BC, 128, 204, 51, 242 @ 0x0862888C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RG_TeachyTVFollowMe_Voice02, 128, 204, 51, 242 @ 0x0862888C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628898
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086288A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086288B0
@@ -14219,7 +14219,7 @@ VoiceGroup_MUS_RG_TeachyTVFollowMe: @ 0x08628874
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628970
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862897C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628988
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 204, 103, 226 @ 0x08628994
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 204, 103, 226 @ 0x08628994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086289A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086289AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086289B8
@@ -14338,17 +14338,17 @@ VoiceGroup_MUS_RG_LinkRoomsAndMinigames: @ 0x08628E74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628EF8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628F04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628F10
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 97, 236 @ 0x08628F1C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 97, 236 @ 0x08628F1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628F28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628F34
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 128, 146, 118, 137 @ 0x08628F40
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 128, 146, 118, 137 @ 0x08628F40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628F4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628F58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628F64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628F70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628F7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628F88
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 51, 204, 92, 226 @ 0x08628F94
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 51, 204, 92, 226 @ 0x08628F94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628FA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628FAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628FB8
@@ -14371,7 +14371,7 @@ VoiceGroup_MUS_RG_LinkRoomsAndMinigames: @ 0x08628E74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629084
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629090
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862909C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 165, 154, 235 @ 0x086290A8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 165, 154, 235 @ 0x086290A8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086290B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086290C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086290CC
@@ -14397,7 +14397,7 @@ VoiceGroup_MUS_RG_LinkRoomsAndMinigames: @ 0x08628E74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086291BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086291C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086291D4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x086291E0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x086291E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086291EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086291F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629204
@@ -14463,27 +14463,27 @@ VoiceGroup_MUS_RG_ROCKET_HIDEOUT: @ 0x08629474
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086294C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086294D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086294E0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_035_JP_08664840, 255, 0, 255, 0 @ 0x086294EC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice32, 255, 0, 255, 0 @ 0x086294EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086294F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629504
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629510
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0862951C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0862951C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629528
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629534
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 128, 146, 108, 137 @ 0x08629540
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 128, 146, 108, 137 @ 0x08629540
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862954C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629558
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629564
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629570
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862957C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629588
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 204, 103, 226 @ 0x08629594
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 204, 103, 226 @ 0x08629594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086295A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086295AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086295B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086295C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 255, 0, 255, 127 @ 0x086295D0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 255, 0, 255, 127 @ 0x086295DC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 255, 0, 255, 127 @ 0x086295D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 255, 0, 255, 127 @ 0x086295DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086295E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086295F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629600
@@ -14491,8 +14491,8 @@ VoiceGroup_MUS_RG_ROCKET_HIDEOUT: @ 0x08629474
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629618
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629624
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629630
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0862963C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_069_JP_086A9BDC, 255, 0, 255, 127 @ 0x08629648
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0862963C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13, 255, 0, 255, 127 @ 0x08629648
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629654
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629660
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862966C
@@ -14500,7 +14500,7 @@ VoiceGroup_MUS_RG_ROCKET_HIDEOUT: @ 0x08629474
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629684
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629690
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862969C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 193, 153 @ 0x086296A8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 193, 153 @ 0x086296A8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086296B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086296C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086296CC
@@ -14515,7 +14515,7 @@ VoiceGroup_MUS_RG_ROCKET_HIDEOUT: @ 0x08629474
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629738
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit4, M4aKeySplitTable_Hoenn_CommonKeySplit4 @ 0x08629744
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629750
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 0, 255, 127 @ 0x0862975C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 0, 255, 127 @ 0x0862975C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629768
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629774
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629780
@@ -14531,7 +14531,7 @@ VoiceGroup_MUS_RG_ROCKET_HIDEOUT: @ 0x08629474
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086297F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629804
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629810
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_103_JP_08865880, 255, 0, 255, 127 @ 0x0862981C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78, 255, 0, 255, 127 @ 0x0862981C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629828
 	voice_square_1_alt 0, 1, 0, 1, 9, 0 @ 0x08629834
 	voice_square_2_alt 3, 0, 2, 9, 1 @ 0x08629840
@@ -14573,7 +14573,7 @@ VoiceGroup_MUS_RG_ROCKET_HIDEOUT: @ 0x08629474
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086299F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086299FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629A08
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_100_JP_08861AB4, 255, 0, 255, 165 @ 0x08629A14
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31, 255, 0, 255, 165 @ 0x08629A14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629A20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629A2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629A38
@@ -14629,7 +14629,7 @@ VoiceGroup_MUS_RG_GymsAndTrainerTower: @ 0x08629A74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629C84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629C90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629C9C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08629CA8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08629CA8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08629CB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629CC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629CCC
@@ -14694,7 +14694,7 @@ VoiceGroup_MUS_RG_JIGGLYPUFF: @ 0x08629EAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629F84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629F90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629F9C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 85, 137, 180, 204 @ 0x08629FA8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 85, 137, 180, 204 @ 0x08629FA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629FB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629FC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629FCC
@@ -14786,8 +14786,8 @@ VoiceGroup_MUS_RG_INTRO_FIGHT: @ 0x0862A290
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A3C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A3D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A3E0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 255, 0, 255, 127 @ 0x0862A3EC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 255, 0, 255, 127 @ 0x0862A3F8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 255, 0, 255, 127 @ 0x0862A3EC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 255, 0, 255, 127 @ 0x0862A3F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A404
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A410
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A41C
@@ -14795,7 +14795,7 @@ VoiceGroup_MUS_RG_INTRO_FIGHT: @ 0x0862A290
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A434
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A440
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A44C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0862A458
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0862A458
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A464
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A470
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A47C
@@ -14819,7 +14819,7 @@ VoiceGroup_MUS_RG_INTRO_FIGHT: @ 0x0862A290
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A554
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A560
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A56C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 0, 255, 127 @ 0x0862A578
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 0, 255, 127 @ 0x0862A578
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A584
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A590
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A59C
@@ -14890,17 +14890,17 @@ VoiceGroup_MUS_RG_TITLE: @ 0x0862A890
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A89C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A8A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A8B4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 165, 180, 165 @ 0x0862A8C0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_066_JP_086A6958, 255, 137, 154, 165 @ 0x0862A8CC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 165, 180, 165 @ 0x0862A8C0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 255, 137, 154, 165 @ 0x0862A8CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A8D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A8E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A8F0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 204, 51, 242 @ 0x0862A8FC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 204, 51, 242 @ 0x0862A8FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A908
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A914
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A920
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A92C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0862A938
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0862A938
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A944
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A950
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A95C
@@ -14932,8 +14932,8 @@ VoiceGroup_MUS_RG_TITLE: @ 0x0862A890
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AA94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AAA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AAAC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 0, 242 @ 0x0862AAB8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 193, 153 @ 0x0862AAC4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 0, 242 @ 0x0862AAB8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 193, 153 @ 0x0862AAC4
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0862AAD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AADC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AAE8
@@ -15019,8 +15019,8 @@ VoiceGroup_MUS_RG_CINNABAR: @ 0x0862AE90
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x0862AE9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AEA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AEB4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 188, 128, 226 @ 0x0862AEC0
-	voice_directsound 60, 65, DirectSoundWaveData_Instrument_066_JP_086A6958, 255, 204, 77, 246 @ 0x0862AECC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 188, 128, 226 @ 0x0862AEC0
+	voice_directsound 60, 65, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 255, 204, 77, 246 @ 0x0862AECC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AED8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AEE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AEF0
@@ -15032,14 +15032,14 @@ VoiceGroup_MUS_RG_CINNABAR: @ 0x0862AE90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AF38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AF44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AF50
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 76, 133, 137 @ 0x0862AF5C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 76, 133, 137 @ 0x0862AF5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AF68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AF74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AF80
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 64, 188, 108, 165 @ 0x0862AF8C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 64, 188, 108, 165 @ 0x0862AF8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AF98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AFA4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 127 @ 0x0862AFB0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 127 @ 0x0862AFB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AFBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AFC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AFD4
@@ -15061,7 +15061,7 @@ VoiceGroup_MUS_RG_CINNABAR: @ 0x0862AE90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B094
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B0A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B0AC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x0862B0B8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x0862B0B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B0C4
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0862B0D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B0DC
@@ -15088,7 +15088,7 @@ VoiceGroup_MUS_RG_CINNABAR: @ 0x0862AE90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B1D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B1E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B1F0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x0862B1FC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x0862B1FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B208
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B214
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B220
@@ -15153,22 +15153,22 @@ VoiceGroup_MUS_RG_LAVENDER: @ 0x0862B490
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B4D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B4E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B4F0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 165, 51, 242 @ 0x0862B4FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_035_JP_08664840, 255, 0, 255, 0 @ 0x0862B508
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 165, 51, 242 @ 0x0862B4FC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice32, 255, 0, 255, 0 @ 0x0862B508
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B514
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B520
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x0862B52C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0862B538
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x0862B52C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0862B538
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B544
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B550
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 128, 127, 103, 201 @ 0x0862B55C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 128, 127, 103, 201 @ 0x0862B55C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B568
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B574
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B580
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 37, 127, 77, 165 @ 0x0862B58C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 37, 127, 77, 165 @ 0x0862B58C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B598
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B5A4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 51, 204, 92, 226 @ 0x0862B5B0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 51, 204, 92, 226 @ 0x0862B5B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B5BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B5C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B5D4
@@ -15190,7 +15190,7 @@ VoiceGroup_MUS_RG_LAVENDER: @ 0x0862B490
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B694
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B6A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B6AC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 226 @ 0x0862B6B8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 226 @ 0x0862B6B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B6C4
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0862B6D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B6DC
@@ -15217,12 +15217,12 @@ VoiceGroup_MUS_RG_LAVENDER: @ 0x0862B490
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B7D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B7E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B7F0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0862B7FC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x0862B7FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B808
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B814
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B820
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B82C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_103_JP_08865880, 255, 0, 255, 127 @ 0x0862B838
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78, 255, 0, 255, 127 @ 0x0862B838
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B844
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B850
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B85C
@@ -15291,18 +15291,18 @@ VoiceGroup_MUS_RG_CYCLING: @ 0x0862BAC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BB38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BB44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BB50
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x0862BB5C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x0862BB5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BB68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BB74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BB80
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 76, 133, 137 @ 0x0862BB8C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 76, 133, 137 @ 0x0862BB8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BB98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BBA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BBB0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 64, 188, 108, 165 @ 0x0862BBBC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 64, 188, 108, 165 @ 0x0862BBBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BBC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BBD4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 85, 249, 25, 127 @ 0x0862BBE0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 85, 249, 25, 127 @ 0x0862BBE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BBEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BBF8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BC04
@@ -15351,7 +15351,7 @@ VoiceGroup_MUS_RG_CYCLING: @ 0x0862BAC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BE08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BE14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BE20
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0862BE2C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x0862BE2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BE38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BE44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BE50
@@ -15424,20 +15424,20 @@ VoiceGroup_MUS_RG_ENCOUNTER_ROCKET: @ 0x0862C0C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C168
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C174
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C180
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 64, 188, 128, 201 @ 0x0862C18C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 64, 188, 128, 201 @ 0x0862C18C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C198
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C1A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C1B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C1BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C1C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C1D4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 64, 195, 103, 220 @ 0x0862C1E0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 64, 195, 103, 220 @ 0x0862C1E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C1EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C1F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C204
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C210
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 128, 195, 72, 127 @ 0x0862C21C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 85, 188, 103, 160 @ 0x0862C228
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 128, 195, 72, 127 @ 0x0862C21C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 85, 188, 103, 160 @ 0x0862C228
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C234
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C240
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C24C
@@ -15445,7 +15445,7 @@ VoiceGroup_MUS_RG_ENCOUNTER_ROCKET: @ 0x0862C0C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C264
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C270
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C27C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 128, 188, 77, 115 @ 0x0862C288
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 128, 188, 77, 115 @ 0x0862C288
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C294
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C2A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C2AC
@@ -15469,7 +15469,7 @@ VoiceGroup_MUS_RG_ENCOUNTER_ROCKET: @ 0x0862C0C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C384
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C390
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C39C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 175, 154, 127 @ 0x0862C3A8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 175, 154, 127 @ 0x0862C3A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C3B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C3C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C3CC
@@ -15509,14 +15509,14 @@ VoiceGroup_MUS_RG_ENCOUNTER_GIRL: @ 0x0862C4B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C558
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C564
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C570
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 128, 160, 123, 165 @ 0x0862C57C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 128, 160, 123, 165 @ 0x0862C57C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C588
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C5A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C5AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C5B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C5C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 0 @ 0x0862C5D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 0 @ 0x0862C5D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C5DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C5E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C5F4
@@ -15638,14 +15638,14 @@ VoiceGroup_MUS_RG_EncounterBoyGymLeader: @ 0x0862CAB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CB58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CB64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CB70
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 85, 188, 92, 165 @ 0x0862CB7C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 85, 127, 180, 165 @ 0x0862CB88
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 85, 188, 92, 165 @ 0x0862CB7C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 85, 127, 180, 165 @ 0x0862CB88
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CB94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CBA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CBAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CBB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CBC4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 51, 204, 92, 226 @ 0x0862CBD0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 51, 204, 92, 226 @ 0x0862CBD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CBDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CBE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CBF4
@@ -15656,10 +15656,10 @@ VoiceGroup_MUS_RG_EncounterBoyGymLeader: @ 0x0862CAB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CC30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CC3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CC48
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 216 @ 0x0862CC54
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 216 @ 0x0862CC54
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CC60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CC6C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0862CC78
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0862CC78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CC84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CC90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CC9C
@@ -15754,8 +15754,8 @@ VoiceGroup_MUS_RG_HALL_OF_FAME: @ 0x0862D0B0
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x0862D0BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D0C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D0D4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 188, 128, 226 @ 0x0862D0E0
-	voice_directsound 60, 65, DirectSoundWaveData_Instrument_066_JP_086A6958, 255, 204, 77, 246 @ 0x0862D0EC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 188, 128, 226 @ 0x0862D0E0
+	voice_directsound 60, 65, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 255, 204, 77, 246 @ 0x0862D0EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D0F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D104
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D110
@@ -15767,14 +15767,14 @@ VoiceGroup_MUS_RG_HALL_OF_FAME: @ 0x0862D0B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D158
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D164
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D170
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 76, 133, 137 @ 0x0862D17C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 76, 133, 137 @ 0x0862D17C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D188
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D1A0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 64, 188, 108, 165 @ 0x0862D1AC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 64, 188, 108, 165 @ 0x0862D1AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D1B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D1C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 127 @ 0x0862D1D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 127 @ 0x0862D1D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D1DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D1E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D1F4
@@ -15796,7 +15796,7 @@ VoiceGroup_MUS_RG_HALL_OF_FAME: @ 0x0862D0B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D2B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D2C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D2CC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x0862D2D8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x0862D2D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D2E4
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0862D2F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D2FC
@@ -15823,7 +15823,7 @@ VoiceGroup_MUS_RG_HALL_OF_FAME: @ 0x0862D0B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D3F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D404
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D410
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x0862D41C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x0862D41C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D428
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D434
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D440
@@ -15880,7 +15880,7 @@ VoiceGroup_MUS_RG_HALL_OF_FAME: @ 0x0862D0B0
 	voice_noise_alt 0, 0, 1, 6, 0 @ 0x0862D6A4
 VoiceGroup_MUS_RG_DungeonsAndForest: @ 0x0862D6B0
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x0862D6B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_102_JP_088646BC, 255, 165, 103, 235 @ 0x0862D6BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RG_TeachyTVFollowMe_Voice02, 255, 165, 103, 235 @ 0x0862D6BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D6C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D6D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D6E0
@@ -15892,7 +15892,7 @@ VoiceGroup_MUS_RG_DungeonsAndForest: @ 0x0862D6B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D728
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D734
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D740
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x0862D74C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x0862D74C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D758
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D764
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D770
@@ -15903,7 +15903,7 @@ VoiceGroup_MUS_RG_DungeonsAndForest: @ 0x0862D6B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D7AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D7B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D7C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 85, 249, 25, 226 @ 0x0862D7D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 85, 249, 25, 226 @ 0x0862D7D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D7DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D7E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D7F4
@@ -15957,7 +15957,7 @@ VoiceGroup_MUS_RG_DungeonsAndForest: @ 0x0862D6B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DA34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DA40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DA4C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_103_JP_08865880, 43, 76, 103, 216 @ 0x0862DA58
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78, 43, 76, 103, 216 @ 0x0862DA58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DA64
 	voice_square_2_alt 2, 0, 2, 4, 4 @ 0x0862DA70
 	voice_square_1_alt 0, 2, 0, 0, 15, 0 @ 0x0862DA7C
@@ -16032,7 +16032,7 @@ VoiceGroup_MUS_RG_Caves: @ 0x0862DCB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DDAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DDB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DDC4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 64, 249, 25, 226 @ 0x0862DDD0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 64, 249, 25, 226 @ 0x0862DDD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DDDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DDE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DDF4
@@ -16106,8 +16106,8 @@ VoiceGroup_MUS_RG_POKE_MANSION: @ 0x0862E0A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E118
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E124
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E130
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_069_JP_086A9BDC, 255, 226, 0, 127 @ 0x0862E13C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0862E148
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13, 255, 226, 0, 127 @ 0x0862E13C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0862E148
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E154
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E160
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E16C
@@ -16132,7 +16132,7 @@ VoiceGroup_MUS_RG_POKE_MANSION: @ 0x0862E0A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E250
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E25C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E268
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_069_JP_086A9BDC, 255, 0, 255, 127 @ 0x0862E274
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13, 255, 0, 255, 127 @ 0x0862E274
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E280
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E28C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E298
@@ -16231,12 +16231,12 @@ VoiceGroup_MUS_RG_CREDITS: @ 0x0862E6A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E6E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E6F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E700
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 165, 51, 242 @ 0x0862E70C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 165, 51, 242 @ 0x0862E70C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E718
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E724
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E730
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x0862E73C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0862E748
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x0862E73C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0862E748
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E754
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E760
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E76C
@@ -16268,8 +16268,8 @@ VoiceGroup_MUS_RG_CREDITS: @ 0x0862E6A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E8A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E8B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E8BC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x0862E8C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 165, 154, 153 @ 0x0862E8D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x0862E8C8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 165, 154, 153 @ 0x0862E8D4
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0862E8E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E8EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E8F8
@@ -16290,12 +16290,12 @@ VoiceGroup_MUS_RG_CREDITS: @ 0x0862E6A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E9AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E9B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E9C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_007_JP_086435BC, 43, 188, 103, 165 @ 0x0862E9D0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_008_JP_08644900, 43, 165, 103, 165 @ 0x0862E9DC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice00, 43, 188, 103, 165 @ 0x0862E9D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice01, 43, 165, 103, 165 @ 0x0862E9DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E9E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E9F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EA00
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x0862EA0C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x0862EA0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EA18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EA24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EA30
@@ -16317,7 +16317,7 @@ VoiceGroup_MUS_RG_CREDITS: @ 0x0862E6A0
 	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0862EAF0
 VoiceGroup_MUS_RG_ROUTE1: @ 0x0862EAFC
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x0862EAFC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_102_JP_088646BC, 255, 165, 103, 235 @ 0x0862EB08
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RG_TeachyTVFollowMe_Voice02, 255, 165, 103, 235 @ 0x0862EB08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EB14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EB20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EB2C
@@ -16394,7 +16394,7 @@ VoiceGroup_MUS_RG_ROUTE1: @ 0x0862EAFC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EE80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EE8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EE98
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_103_JP_08865880, 85, 204, 77, 127 @ 0x0862EEA4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78, 85, 204, 77, 127 @ 0x0862EEA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EEB0
 	voice_square_2_alt 1, 0, 1, 4, 6 @ 0x0862EEBC
 	voice_square_1_alt 0, 1, 0, 2, 4, 5 @ 0x0862EEC8
@@ -16459,7 +16459,7 @@ VoiceGroup_MUS_RG_ROUTE24: @ 0x0862F0FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F180
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F18C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F198
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0862F1A4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0862F1A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F1B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F1BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F1C8
@@ -16492,7 +16492,7 @@ VoiceGroup_MUS_RG_ROUTE24: @ 0x0862F0FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F30C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F318
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F324
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 193, 127 @ 0x0862F330
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 193, 127 @ 0x0862F330
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0862F33C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F348
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F354
@@ -16548,17 +16548,17 @@ VoiceGroup_MUS_RG_ROUTE3: @ 0x0862F51C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F5A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F5AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F5B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 97, 236 @ 0x0862F5C4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 97, 236 @ 0x0862F5C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F5D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F5DC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 128, 160, 175, 165 @ 0x0862F5E8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 128, 160, 175, 165 @ 0x0862F5E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F5F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F600
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F60C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F618
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F624
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F630
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 165, 128, 204 @ 0x0862F63C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 165, 128, 204 @ 0x0862F63C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F648
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F654
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F660
@@ -16581,7 +16581,7 @@ VoiceGroup_MUS_RG_ROUTE3: @ 0x0862F51C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F72C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F738
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F744
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 127, 154, 235 @ 0x0862F750
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 127, 154, 235 @ 0x0862F750
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0862F75C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F768
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F774
@@ -16677,7 +16677,7 @@ VoiceGroup_MUS_RG_ROUTE11: @ 0x0862FB1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FBA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FBAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FBB8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 97, 236 @ 0x0862FBC4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 97, 236 @ 0x0862FBC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FBD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FBDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FBE8
@@ -16709,8 +16709,8 @@ VoiceGroup_MUS_RG_ROUTE11: @ 0x0862FB1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FD20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FD2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FD38
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x0862FD44
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 127, 154, 235 @ 0x0862FD50
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x0862FD44
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 127, 154, 235 @ 0x0862FD50
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0862FD5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FD68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FD74
@@ -16736,7 +16736,7 @@ VoiceGroup_MUS_RG_ROUTE11: @ 0x0862FB1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FE64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FE70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FE7C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x0862FE88
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x0862FE88
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FE94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FEA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FEAC
@@ -16796,7 +16796,7 @@ VoiceGroup_MUS_RG_VICTORY_ROAD: @ 0x0863011C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630128
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630134
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630140
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 249, 0, 165 @ 0x0863014C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 249, 0, 165 @ 0x0863014C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630158
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630164
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630170
@@ -16806,7 +16806,7 @@ VoiceGroup_MUS_RG_VICTORY_ROAD: @ 0x0863011C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086301A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086301AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086301B8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 97, 236 @ 0x086301C4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 97, 236 @ 0x086301C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086301D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086301DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086301E8
@@ -16839,7 +16839,7 @@ VoiceGroup_MUS_RG_VICTORY_ROAD: @ 0x0863011C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863032C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630338
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630344
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 127, 154, 235 @ 0x08630350
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 127, 154, 235 @ 0x08630350
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0863035C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630368
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630374
@@ -16890,8 +16890,8 @@ VoiceGroup_MUS_RG_VS_GYM_LEADER: @ 0x08630578
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08630584
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630590
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863059C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 249, 0, 165 @ 0x086305A8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_066_JP_086A6958, 255, 188, 103, 165 @ 0x086305B4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 249, 0, 165 @ 0x086305A8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 255, 188, 103, 165 @ 0x086305B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086305C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086305CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086305D8
@@ -16900,23 +16900,23 @@ VoiceGroup_MUS_RG_VS_GYM_LEADER: @ 0x08630578
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086305FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630608
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630614
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08630620
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08630620
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863062C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630638
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 127 @ 0x08630644
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 127 @ 0x08630644
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630650
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863065C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630668
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630674
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630680
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863068C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 127 @ 0x08630698
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 165, 128, 204 @ 0x086306A4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 127 @ 0x08630698
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 165, 128, 204 @ 0x086306A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086306B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086306BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086306C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 255, 0, 255, 127 @ 0x086306D4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 255, 165, 154, 165 @ 0x086306E0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 255, 0, 255, 127 @ 0x086306D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 255, 165, 154, 165 @ 0x086306E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086306EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086306F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630704
@@ -16933,7 +16933,7 @@ VoiceGroup_MUS_RG_VS_GYM_LEADER: @ 0x08630578
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630788
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086307A0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x086307AC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x086307AC
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086307B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086307C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086307D0
@@ -16948,7 +16948,7 @@ VoiceGroup_MUS_RG_VS_GYM_LEADER: @ 0x08630578
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863083C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit4, M4aKeySplitTable_Hoenn_CommonKeySplit4 @ 0x08630848
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630854
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 165, 180, 165 @ 0x08630860
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 165, 180, 165 @ 0x08630860
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863086C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630878
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630884
@@ -17006,7 +17006,7 @@ VoiceGroup_MUS_RG_VS_GYM_LEADER: @ 0x08630578
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630AF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630B00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630B0C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_100_JP_08861AB4, 255, 0, 255, 165 @ 0x08630B18
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31, 255, 0, 255, 165 @ 0x08630B18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630B24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630B30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630B3C
@@ -17020,7 +17020,7 @@ VoiceGroup_MUS_RG_VS_TRAINER: @ 0x08630B78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630B90
 	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x08630B9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630BA8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 249, 0, 165 @ 0x08630BB4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 249, 0, 165 @ 0x08630BB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630BC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630BCC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630BD8
@@ -17032,26 +17032,26 @@ VoiceGroup_MUS_RG_VS_TRAINER: @ 0x08630B78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630C20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630C2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630C38
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 127 @ 0x08630C44
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 127 @ 0x08630C44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630C50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630C5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630C68
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 255, 0, 255, 165 @ 0x08630C74
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 255, 0, 255, 165 @ 0x08630C74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630C80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630C8C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 165, 128, 204 @ 0x08630C98
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 165, 128, 204 @ 0x08630C98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630CA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630CB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630CBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630CC8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 255, 0, 255, 127 @ 0x08630CD4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 255, 0, 255, 127 @ 0x08630CE0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 255, 0, 255, 127 @ 0x08630CD4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 255, 0, 255, 127 @ 0x08630CE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630CEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630CF8
 	voice_square_2_alt 3, 0, 4, 4, 4 @ 0x08630D04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630D10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630D1C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_010_JP_086466B8, 255, 165, 180, 216 @ 0x08630D28
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice03, 255, 165, 180, 216 @ 0x08630D28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630D34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630D40
 	voice_square_2_alt 1, 0, 1, 7, 5 @ 0x08630D4C
@@ -17077,7 +17077,7 @@ VoiceGroup_MUS_RG_VS_TRAINER: @ 0x08630B78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630E3C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit4, M4aKeySplitTable_Hoenn_CommonKeySplit4 @ 0x08630E48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630E54
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 0, 255, 127 @ 0x08630E60
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 0, 255, 127 @ 0x08630E60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630E6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630E78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630E84
@@ -17135,7 +17135,7 @@ VoiceGroup_MUS_RG_VS_TRAINER: @ 0x08630B78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086310F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631100
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863110C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_100_JP_08861AB4, 255, 0, 255, 165 @ 0x08631118
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31, 255, 0, 255, 165 @ 0x08631118
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631124
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631130
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863113C
@@ -17161,28 +17161,28 @@ VoiceGroup_MUS_RG_LegendWildBattles: @ 0x08631178
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631220
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863122C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631238
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 128, 146, 190, 115 @ 0x08631244
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 128, 146, 190, 115 @ 0x08631244
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631250
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863125C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631268
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 255, 0, 255, 165 @ 0x08631274
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 255, 0, 255, 165 @ 0x08631274
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631280
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863128C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 165, 128, 204 @ 0x08631298
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 165, 128, 204 @ 0x08631298
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086312A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086312B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086312BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086312C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 255, 0, 255, 127 @ 0x086312D4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 255, 0, 255, 127 @ 0x086312E0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 255, 0, 255, 127 @ 0x086312D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 255, 0, 255, 127 @ 0x086312E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086312EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086312F8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x08631304
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x08631304
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631310
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863131C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_010_JP_086466B8, 255, 165, 180, 216 @ 0x08631328
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice03, 255, 165, 180, 216 @ 0x08631328
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631334
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08631340
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08631340
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863134C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631358
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631364
@@ -17206,7 +17206,7 @@ VoiceGroup_MUS_RG_LegendWildBattles: @ 0x08631178
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863143C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit4, M4aKeySplitTable_Hoenn_CommonKeySplit4 @ 0x08631448
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631454
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 0, 255, 127 @ 0x08631460
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 0, 255, 127 @ 0x08631460
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863146C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631478
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631484
@@ -17277,42 +17277,42 @@ VoiceGroup_MUS_RG_VS_CHAMPION: @ 0x08631778
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08631784
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631790
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863179C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 249, 0, 165 @ 0x086317A8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 249, 0, 165 @ 0x086317A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086317B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086317C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086317CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086317D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086317E4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_035_JP_08664840, 255, 0, 255, 0 @ 0x086317F0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice32, 255, 0, 255, 0 @ 0x086317F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086317FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631808
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631814
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08631820
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08631820
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863182C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631838
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 128, 146, 108, 137 @ 0x08631844
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 128, 146, 108, 137 @ 0x08631844
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631850
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863185C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631868
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631874
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631880
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863188C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 204, 103, 226 @ 0x08631898
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 204, 103, 226 @ 0x08631898
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086318A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086318B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086318BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086318C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 255, 0, 255, 127 @ 0x086318D4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 255, 0, 255, 127 @ 0x086318E0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_100_JP_08861AB4, 255, 0, 255, 165 @ 0x086318EC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 255, 0, 255, 127 @ 0x086318D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 255, 0, 255, 127 @ 0x086318E0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31, 255, 0, 255, 165 @ 0x086318EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086318F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631904
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631910
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0863191C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0863191C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631928
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631934
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08631940
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_069_JP_086A9BDC, 255, 0, 255, 127 @ 0x0863194C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08631940
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13, 255, 0, 255, 127 @ 0x0863194C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631958
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631964
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631970
@@ -17320,13 +17320,13 @@ VoiceGroup_MUS_RG_VS_CHAMPION: @ 0x08631778
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631988
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086319A0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 193, 153 @ 0x086319AC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 193, 153 @ 0x086319AC
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x086319B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086319C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086319D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086319DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086319E8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_006_JP_08641F0C, 255, 0, 255, 0 @ 0x086319F4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Common_CGBChannels_Voice28, 255, 0, 255, 0 @ 0x086319F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631A00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631A0C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit2, M4aKeySplitTable_Hoenn_CommonKeySplit2 @ 0x08631A18
@@ -17335,7 +17335,7 @@ VoiceGroup_MUS_RG_VS_CHAMPION: @ 0x08631778
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631A3C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit4, M4aKeySplitTable_Hoenn_CommonKeySplit4 @ 0x08631A48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631A54
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 0, 236, 188 @ 0x08631A60
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 0, 236, 188 @ 0x08631A60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631A6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631A78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631A84
@@ -17351,7 +17351,7 @@ VoiceGroup_MUS_RG_VS_CHAMPION: @ 0x08631778
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631AFC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631B08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631B14
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_103_JP_08865880, 255, 0, 255, 127 @ 0x08631B20
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78, 255, 0, 255, 127 @ 0x08631B20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631B2C
 	voice_square_1_alt 0, 1, 0, 1, 9, 0 @ 0x08631B38
 	voice_square_2_alt 3, 0, 1, 10, 1 @ 0x08631B44
@@ -17406,8 +17406,8 @@ VoiceGroup_MUS_RG_PalletTown: @ 0x08631D78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631D84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631D90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631D9C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 64, 249, 0, 188 @ 0x08631DA8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_066_JP_086A6958, 51, 249, 0, 165 @ 0x08631DB4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 64, 249, 0, 188 @ 0x08631DA8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 51, 249, 0, 165 @ 0x08631DB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631DC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631DCC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631DD8
@@ -17426,7 +17426,7 @@ VoiceGroup_MUS_RG_PalletTown: @ 0x08631D78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631E74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631E80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631E8C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 85, 249, 25, 127 @ 0x08631E98
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 85, 249, 25, 127 @ 0x08631E98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631EA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631EB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631EBC
@@ -17545,7 +17545,7 @@ VoiceGroup_MUS_RG_OAK_LAB: @ 0x08632378
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086323FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632408
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632414
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08632420
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08632420
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863242C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632438
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632444
@@ -17555,7 +17555,7 @@ VoiceGroup_MUS_RG_OAK_LAB: @ 0x08632378
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632474
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632480
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863248C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 127 @ 0x08632498
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 127 @ 0x08632498
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086324A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086324B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086324BC
@@ -17566,7 +17566,7 @@ VoiceGroup_MUS_RG_OAK_LAB: @ 0x08632378
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086324F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632504
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632510
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0863251C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0863251C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632528
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632534
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632540
@@ -17634,14 +17634,14 @@ VoiceGroup_MUS_RG_OAK: @ 0x08632798
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863281C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632828
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632834
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08632840
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08632840
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863284C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632858
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 127 @ 0x08632864
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 127 @ 0x08632864
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632870
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863287C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632888
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 255, 0, 255, 165 @ 0x08632894
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 255, 0, 255, 165 @ 0x08632894
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086328A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086328AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086328B8
@@ -17693,7 +17693,7 @@ VoiceGroup_MUS_RG_OAK: @ 0x08632798
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632AE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632AEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632AF8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x08632B04
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x08632B04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632B10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632B1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632B28
@@ -17753,7 +17753,7 @@ VoiceGroup_MUS_RG_PokemonCenters: @ 0x08632D98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632DA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632DB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632DBC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_066_JP_086A6958, 64, 188, 108, 244 @ 0x08632DC8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 64, 188, 108, 244 @ 0x08632DC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632DD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632DE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632DEC
@@ -17763,17 +17763,17 @@ VoiceGroup_MUS_RG_PokemonCenters: @ 0x08632D98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632E1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632E28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632E34
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08632E40
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08632E40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632E4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632E58
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 64, 195, 92, 235 @ 0x08632E64
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 64, 195, 92, 235 @ 0x08632E64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632E70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632E7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632E88
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632E94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632EA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632EAC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 127 @ 0x08632EB8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 127 @ 0x08632EB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632EC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632ED0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632EDC
@@ -17782,7 +17782,7 @@ VoiceGroup_MUS_RG_PokemonCenters: @ 0x08632D98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632F00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632F0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632F18
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 64, 204, 113, 235 @ 0x08632F24
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 64, 204, 113, 235 @ 0x08632F24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632F30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632F3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632F48
@@ -17847,8 +17847,8 @@ VoiceGroup_MUS_RG_SS_ANNE: @ 0x086331F4
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08633200
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863320C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633218
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 188, 128, 226 @ 0x08633224
-	voice_directsound 60, 65, DirectSoundWaveData_Instrument_066_JP_086A6958, 255, 204, 77, 246 @ 0x08633230
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 188, 128, 226 @ 0x08633224
+	voice_directsound 60, 65, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 255, 204, 77, 246 @ 0x08633230
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863323C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633248
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633254
@@ -17860,14 +17860,14 @@ VoiceGroup_MUS_RG_SS_ANNE: @ 0x086331F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863329C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086332A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086332B4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 76, 133, 137 @ 0x086332C0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 76, 133, 137 @ 0x086332C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086332CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086332D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086332E4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 64, 188, 108, 165 @ 0x086332F0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 64, 188, 108, 165 @ 0x086332F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086332FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633308
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 127 @ 0x08633314
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 127 @ 0x08633314
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633320
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863332C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633338
@@ -17889,7 +17889,7 @@ VoiceGroup_MUS_RG_SS_ANNE: @ 0x086331F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086333F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633404
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633410
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x0863341C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x0863341C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633428
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08633434
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633440
@@ -17901,7 +17901,7 @@ VoiceGroup_MUS_RG_SS_ANNE: @ 0x086331F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633488
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit2, M4aKeySplitTable_Hoenn_CommonKeySplit2 @ 0x08633494
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086334A0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_098_JP_0885E0A4, 255, 0, 206, 204 @ 0x086334AC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice09, 255, 0, 206, 204 @ 0x086334AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086334B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086334C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086334D0
@@ -17916,7 +17916,7 @@ VoiceGroup_MUS_RG_SS_ANNE: @ 0x086331F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863353C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633548
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633554
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08633560
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08633560
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863356C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633578
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633584
@@ -17976,8 +17976,8 @@ VoiceGroup_MUS_RG_SURF: @ 0x086337F4
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08633800
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863380C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633818
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 128, 180, 108, 209 @ 0x08633824
-	voice_directsound 60, 65, DirectSoundWaveData_Instrument_066_JP_086A6958, 85, 204, 77, 246 @ 0x08633830
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 128, 180, 108, 209 @ 0x08633824
+	voice_directsound 60, 65, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 85, 204, 77, 246 @ 0x08633830
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863383C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633848
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633854
@@ -17989,14 +17989,14 @@ VoiceGroup_MUS_RG_SURF: @ 0x086337F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863389C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086338A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086338B4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 76, 133, 137 @ 0x086338C0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 76, 133, 137 @ 0x086338C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086338CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086338D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086338E4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 64, 188, 108, 165 @ 0x086338F0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 64, 188, 108, 165 @ 0x086338F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086338FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633908
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 127 @ 0x08633914
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 127 @ 0x08633914
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633920
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863392C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633938
@@ -18018,7 +18018,7 @@ VoiceGroup_MUS_RG_SURF: @ 0x086337F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086339F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633A04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633A10
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x08633A1C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x08633A1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633A28
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08633A34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633A40
@@ -18045,7 +18045,7 @@ VoiceGroup_MUS_RG_SURF: @ 0x086337F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633B3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633B48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633B54
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08633B60
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08633B60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633B6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633B78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633B84
@@ -18110,22 +18110,22 @@ VoiceGroup_MUS_RG_PokeFluteTower: @ 0x08633DF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633E3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633E48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633E54
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 165, 51, 242 @ 0x08633E60
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_035_JP_08664840, 255, 0, 255, 0 @ 0x08633E6C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09, 255, 165, 51, 242 @ 0x08633E60
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice32, 255, 0, 255, 0 @ 0x08633E6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633E78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633E84
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08633E90
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08633E9C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08633E90
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08633E9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633EA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633EB4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 37, 165, 103, 127 @ 0x08633EC0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 37, 165, 103, 127 @ 0x08633EC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633ECC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633ED8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633EE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633EF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633EFC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633F08
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 204, 92, 226 @ 0x08633F14
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 204, 92, 226 @ 0x08633F14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633F20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633F2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633F38
@@ -18147,7 +18147,7 @@ VoiceGroup_MUS_RG_PokeFluteTower: @ 0x08633DF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633FF8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634004
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634010
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 226 @ 0x0863401C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 226 @ 0x0863401C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634028
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08634034
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634040
@@ -18174,12 +18174,12 @@ VoiceGroup_MUS_RG_PokeFluteTower: @ 0x08633DF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863413C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634148
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634154
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x08634160
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 0, 255, 165 @ 0x08634160
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863416C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_104_JP_088662E0, 255, 191, 97, 165 @ 0x08634178
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RG_PokeFluteTower_Voice75, 255, 191, 97, 165 @ 0x08634178
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634184
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634190
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_103_JP_08865880, 255, 0, 255, 127 @ 0x0863419C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78, 255, 0, 255, 127 @ 0x0863419C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086341A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086341B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086341C0
@@ -18240,36 +18240,36 @@ VoiceGroup_MUS_RG_SILPH: @ 0x086343F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634448
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634454
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634460
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_035_JP_08664840, 255, 0, 255, 0 @ 0x0863446C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice32, 255, 0, 255, 0 @ 0x0863446C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634478
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634484
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634490
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0863449C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0863449C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086344A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086344B4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 128, 146, 108, 137 @ 0x086344C0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 128, 146, 108, 137 @ 0x086344C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086344CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086344D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086344E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086344F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086344FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634508
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 204, 103, 226 @ 0x08634514
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 204, 103, 226 @ 0x08634514
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634520
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863452C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634538
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634544
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 255, 0, 255, 127 @ 0x08634550
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 255, 0, 255, 127 @ 0x0863455C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_100_JP_08861AB4, 255, 0, 255, 165 @ 0x08634568
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 255, 0, 255, 127 @ 0x08634550
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 255, 0, 255, 127 @ 0x0863455C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31, 255, 0, 255, 165 @ 0x08634568
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634574
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634580
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863458C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08634598
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08634598
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086345A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086345B0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x086345BC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_069_JP_086A9BDC, 255, 0, 255, 127 @ 0x086345C8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x086345BC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13, 255, 0, 255, 127 @ 0x086345C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086345D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086345E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086345EC
@@ -18277,7 +18277,7 @@ VoiceGroup_MUS_RG_SILPH: @ 0x086343F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634604
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634610
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863461C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 193, 153 @ 0x08634628
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 193, 153 @ 0x08634628
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08634634
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634640
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863464C
@@ -18292,7 +18292,7 @@ VoiceGroup_MUS_RG_SILPH: @ 0x086343F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086346B8
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit4, M4aKeySplitTable_Hoenn_CommonKeySplit4 @ 0x086346C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086346D0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 0, 236, 188 @ 0x086346DC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 0, 236, 188 @ 0x086346DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086346E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086346F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634700
@@ -18308,7 +18308,7 @@ VoiceGroup_MUS_RG_SILPH: @ 0x086343F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634778
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634784
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634790
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_103_JP_08865880, 255, 0, 255, 127 @ 0x0863479C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78, 255, 0, 255, 127 @ 0x0863479C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086347A8
 	voice_square_1_alt 0, 3, 0, 1, 9, 0 @ 0x086347B4
 	voice_square_2_alt 3, 0, 2, 9, 1 @ 0x086347C0
@@ -18376,14 +18376,14 @@ VoiceGroup_MUS_RG_FUCHSIA: @ 0x086349F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634A9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634AA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634AB4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 76, 133, 137 @ 0x08634AC0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 76, 133, 137 @ 0x08634AC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634ACC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634AD8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634AE4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 64, 188, 108, 165 @ 0x08634AF0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 64, 188, 108, 165 @ 0x08634AF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634AFC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634B08
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 127 @ 0x08634B14
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 127 @ 0x08634B14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634B20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634B2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634B38
@@ -18492,8 +18492,8 @@ VoiceGroup_MUS_RG_CELADON: @ 0x08634FF4
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08635000
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863500C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635018
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 188, 128, 226 @ 0x08635024
-	voice_directsound 60, 65, DirectSoundWaveData_Instrument_066_JP_086A6958, 255, 204, 77, 246 @ 0x08635030
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 188, 128, 226 @ 0x08635024
+	voice_directsound 60, 65, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 255, 204, 77, 246 @ 0x08635030
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863503C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635054
@@ -18505,14 +18505,14 @@ VoiceGroup_MUS_RG_CELADON: @ 0x08634FF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863509C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086350A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086350B4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 76, 133, 137 @ 0x086350C0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 76, 133, 137 @ 0x086350C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086350CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086350D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086350E4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 64, 188, 108, 165 @ 0x086350F0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 64, 188, 108, 165 @ 0x086350F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086350FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635108
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 127 @ 0x08635114
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 127 @ 0x08635114
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635120
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863512C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635138
@@ -18533,8 +18533,8 @@ VoiceGroup_MUS_RG_CELADON: @ 0x08634FF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086351EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086351F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635204
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x08635210
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x0863521C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x08635210
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x0863521C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635228
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08635234
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635240
@@ -18561,7 +18561,7 @@ VoiceGroup_MUS_RG_CELADON: @ 0x08634FF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863533C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635348
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635354
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08635360
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08635360
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863536C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635378
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635384
@@ -18634,7 +18634,7 @@ VoiceGroup_MUS_RG_VICTORY_TRAINER: @ 0x086355F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863569C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086356A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086356B4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 210 @ 0x086356C0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 210 @ 0x086356C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086356CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086356D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086356E4
@@ -18652,7 +18652,7 @@ VoiceGroup_MUS_RG_VICTORY_TRAINER: @ 0x086355F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635774
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635780
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863578C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08635798
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08635798
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086357A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086357B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086357BC
@@ -18793,7 +18793,7 @@ VoiceGroup_MUS_RG_CaughtVictoryWild: @ 0x08635BF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635E04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635E10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635E1C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08635E28
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08635E28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635E34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635E40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635E4C
@@ -18819,7 +18819,7 @@ VoiceGroup_MUS_RG_CaughtVictoryWild: @ 0x08635BF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635F3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635F48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635F54
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08635F60
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08635F60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635F6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635F78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635F84
@@ -18876,9 +18876,9 @@ VoiceGroup_MUS_RG_VICTORY_GYM_LEADER: @ 0x08635FE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086361DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086361E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086361F4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x08636200
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x08636200
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863620C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x08636218
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x08636218
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08636224
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636230
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863623C
@@ -18904,7 +18904,7 @@ VoiceGroup_MUS_RG_VICTORY_GYM_LEADER: @ 0x08635FE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863632C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636338
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636344
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08636350
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08636350
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863635C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636368
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636374
@@ -18927,8 +18927,8 @@ VoiceGroup_MUS_RG_VERMILLION: @ 0x08636428
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08636434
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636440
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863644C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 188, 128, 226 @ 0x08636458
-	voice_directsound 60, 65, DirectSoundWaveData_Instrument_066_JP_086A6958, 255, 204, 77, 246 @ 0x08636464
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 188, 128, 226 @ 0x08636458
+	voice_directsound 60, 65, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 255, 204, 77, 246 @ 0x08636464
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636470
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863647C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636488
@@ -18940,14 +18940,14 @@ VoiceGroup_MUS_RG_VERMILLION: @ 0x08636428
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086364D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086364DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086364E8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 76, 133, 137 @ 0x086364F4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 76, 133, 137 @ 0x086364F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636500
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863650C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636518
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 64, 188, 108, 165 @ 0x08636524
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 64, 188, 108, 165 @ 0x08636524
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636530
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863653C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 127 @ 0x08636548
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 127 @ 0x08636548
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636554
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636560
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863656C
@@ -18969,7 +18969,7 @@ VoiceGroup_MUS_RG_VERMILLION: @ 0x08636428
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863662C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636638
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636644
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x08636650
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x08636650
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863665C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08636668
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636674
@@ -18996,7 +18996,7 @@ VoiceGroup_MUS_RG_VERMILLION: @ 0x08636428
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636770
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863677C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636788
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08636794
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08636794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086367A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086367AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086367B8
@@ -19056,8 +19056,8 @@ VoiceGroup_MUS_RG_PewterSevii123: @ 0x08636A28
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08636A34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636A40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636A4C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 188, 128, 226 @ 0x08636A58
-	voice_directsound 60, 65, DirectSoundWaveData_Instrument_066_JP_086A6958, 128, 204, 77, 246 @ 0x08636A64
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 188, 128, 226 @ 0x08636A58
+	voice_directsound 60, 65, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 128, 204, 77, 246 @ 0x08636A64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636A70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636A7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636A88
@@ -19066,18 +19066,18 @@ VoiceGroup_MUS_RG_PewterSevii123: @ 0x08636A28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636AAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636AB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636AC4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08636AD0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08636AD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636ADC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636AE8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 51, 0, 203, 127 @ 0x08636AF4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 51, 0, 203, 127 @ 0x08636AF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636B00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636B0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636B18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636B24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636B30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636B3C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 127 @ 0x08636B48
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 64, 216, 51, 224 @ 0x08636B54
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 127 @ 0x08636B48
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 64, 216, 51, 224 @ 0x08636B54
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636B60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636B6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636B78
@@ -19087,7 +19087,7 @@ VoiceGroup_MUS_RG_PewterSevii123: @ 0x08636A28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636BA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636BB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636BC0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x08636BCC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x08636BCC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636BD8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636BE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636BF0
@@ -19125,7 +19125,7 @@ VoiceGroup_MUS_RG_PewterSevii123: @ 0x08636A28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636D70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636D7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636D88
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08636D94
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x08636D94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636DA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636DAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636DB8
@@ -19186,7 +19186,7 @@ VoiceGroup_MUS_RG_RivalEncounterExit: @ 0x08637028
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637040
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863704C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637058
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 249, 0, 165 @ 0x08637064
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 249, 0, 165 @ 0x08637064
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637070
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863707C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637088
@@ -19198,11 +19198,11 @@ VoiceGroup_MUS_RG_RivalEncounterExit: @ 0x08637028
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086370D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086370DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086370E8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 0, 255, 127 @ 0x086370F4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 0, 255, 127 @ 0x086370F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637100
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863710C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637118
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 255, 0, 255, 165 @ 0x08637124
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 255, 0, 255, 165 @ 0x08637124
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637130
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863713C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637148
@@ -19210,8 +19210,8 @@ VoiceGroup_MUS_RG_RivalEncounterExit: @ 0x08637028
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637160
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863716C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637178
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 128, 0, 255, 214 @ 0x08637184
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 128, 0, 255, 206 @ 0x08637190
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 128, 0, 255, 214 @ 0x08637184
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 128, 0, 255, 206 @ 0x08637190
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863719C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086371A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086371B4
@@ -19219,7 +19219,7 @@ VoiceGroup_MUS_RG_RivalEncounterExit: @ 0x08637028
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086371CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086371D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086371E4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 165 @ 0x086371F0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 165 @ 0x086371F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086371FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637208
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637214
@@ -19243,7 +19243,7 @@ VoiceGroup_MUS_RG_RivalEncounterExit: @ 0x08637028
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086372EC
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit4, M4aKeySplitTable_Hoenn_CommonKeySplit4 @ 0x086372F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637304
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 0, 255, 209 @ 0x08637310
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 0, 255, 209 @ 0x08637310
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863731C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637328
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637334
@@ -19301,7 +19301,7 @@ VoiceGroup_MUS_RG_RivalEncounterExit: @ 0x08637028
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086375A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086375B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086375BC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_100_JP_08861AB4, 255, 0, 255, 165 @ 0x086375C8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31, 255, 0, 255, 165 @ 0x086375C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086375D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086375E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086375EC
@@ -19333,7 +19333,7 @@ VoiceGroup_MUS_RG_RivalEncounterExit: @ 0x08637028
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637724
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637730
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863773C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 165, 154, 127 @ 0x08637748
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 165, 154, 127 @ 0x08637748
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x08637754
 	voice_square_1_alt 0, 2, 0, 2, 3, 1 @ 0x08637760
 	voice_square_2_alt 2, 0, 2, 3, 1 @ 0x0863776C
@@ -19352,7 +19352,7 @@ VoiceGroup_MUS_RG_DEX_RATING: @ 0x08637784
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086377FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637808
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637814
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08637820
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08637820
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863782C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637838
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637844
@@ -19363,7 +19363,7 @@ VoiceGroup_MUS_RG_DEX_RATING: @ 0x08637784
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637880
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863788C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637898
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 85, 165, 154, 127 @ 0x086378A4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 85, 165, 154, 127 @ 0x086378A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086378B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086378BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086378C8
@@ -19476,36 +19476,36 @@ VoiceGroup_RG_KeyItemCaughtSharedLayer: @ 0x08637C34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637DB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637DC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637DCC
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_034_JP_0866302C, 255, 0, 255, 0 @ 0x08637DD8
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_027_JP_086547E8, 255, 0, 255, 0 @ 0x08637DE4
-	voice_directsound_no_resample 67, 71, DirectSoundWaveData_Instrument_028_JP_08655700, 255, 180, 175, 228 @ 0x08637DF0
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_028_JP_08655700, 255, 0, 255, 242 @ 0x08637DFC
-	voice_directsound_no_resample 65, 0, DirectSoundWaveData_Instrument_016_JP_0864D924, 255, 255, 255, 127 @ 0x08637E08
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 242 @ 0x08637E14
-	voice_directsound 64, 24, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x08637E20
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice29, 255, 0, 255, 0 @ 0x08637DD8
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice36, 255, 0, 255, 0 @ 0x08637DE4
+	voice_directsound_no_resample 67, 71, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice37, 255, 180, 175, 228 @ 0x08637DF0
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice37, 255, 0, 255, 242 @ 0x08637DFC
+	voice_directsound_no_resample 65, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice10, 255, 255, 255, 127 @ 0x08637E08
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 242 @ 0x08637E14
+	voice_directsound 64, 24, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x08637E20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637E2C
-	voice_directsound 68, 29, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x08637E38
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_015_JP_0864D230, 255, 0, 255, 242 @ 0x08637E44
-	voice_directsound 72, 64, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x08637E50
+	voice_directsound 68, 29, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x08637E38
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09, 255, 0, 255, 242 @ 0x08637E44
+	voice_directsound 72, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x08637E50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637E5C
-	voice_directsound 76, 39, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x08637E68
-	voice_directsound 80, 89, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 226 @ 0x08637E74
-	voice_directsound_no_resample 33, 10, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x08637E80
-	voice_directsound 84, 104, DirectSoundWaveData_Instrument_029_JP_08657074, 255, 0, 255, 235 @ 0x08637E8C
+	voice_directsound 76, 39, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x08637E68
+	voice_directsound 80, 89, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 226 @ 0x08637E74
+	voice_directsound_no_resample 33, 10, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x08637E80
+	voice_directsound 84, 104, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41, 255, 0, 255, 235 @ 0x08637E8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637E98
-	voice_directsound 63, 64, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x08637EA4
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_030_JP_08659150, 255, 165, 103, 231 @ 0x08637EB0
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_022_JP_08651C44, 255, 127, 77, 204 @ 0x08637EBC
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_023_JP_086524F8, 255, 231, 0, 188 @ 0x08637EC8
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_031_JP_08660980, 255, 0, 255, 242 @ 0x08637ED4
-	voice_directsound_no_resample 64, 118, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x08637EE0
+	voice_directsound 63, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x08637EA4
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice53, 255, 165, 103, 231 @ 0x08637EB0
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice25, 255, 127, 77, 204 @ 0x08637EBC
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice26, 255, 231, 0, 188 @ 0x08637EC8
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice02, 255, 0, 255, 242 @ 0x08637ED4
+	voice_directsound_no_resample 64, 118, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x08637EE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637EEC
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x08637EF8
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_024_JP_08652DDC, 8, 0, 255, 216 @ 0x08637F04
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_032_JP_08661338, 255, 0, 255, 0 @ 0x08637F10
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_025_JP_08653D08, 255, 0, 255, 0 @ 0x08637F1C
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x08637F28
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x08637F34
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x08637EF8
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 8, 0, 255, 216 @ 0x08637F04
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice07, 255, 0, 255, 0 @ 0x08637F10
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33, 255, 0, 255, 0 @ 0x08637F1C
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x08637F28
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x08637F34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637F40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637F4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637F58
@@ -19521,16 +19521,16 @@ VoiceGroup_RG_KeyItemCaughtSharedLayer: @ 0x08637C34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637FD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637FDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637FE8
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 242, 103, 188 @ 0x08637FF4
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 242, 103, 188 @ 0x08638000
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 165, 103, 188 @ 0x0863800C
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_034_JP_0866302C, 255, 0, 255, 0 @ 0x08638018
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 242, 103, 188 @ 0x08637FF4
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 242, 103, 188 @ 0x08638000
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 165, 103, 188 @ 0x0863800C
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice29, 255, 0, 255, 0 @ 0x08638018
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638024
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638030
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_035_JP_08664840, 255, 0, 255, 0 @ 0x0863803C
-	voice_directsound 63, 64, DirectSoundWaveData_Instrument_036_JP_08665DE4, 255, 0, 255, 0 @ 0x08638048
-	voice_directsound 50, 64, DirectSoundWaveData_Instrument_037_JP_086673C8, 255, 0, 255, 0 @ 0x08638054
-	voice_directsound 64, 64, DirectSoundWaveData_Instrument_037_JP_086673C8, 255, 0, 255, 0 @ 0x08638060
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice32, 255, 0, 255, 0 @ 0x0863803C
+	voice_directsound 63, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice33, 255, 0, 255, 0 @ 0x08638048
+	voice_directsound 50, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice34, 255, 0, 255, 0 @ 0x08638054
+	voice_directsound 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice34, 255, 0, 255, 0 @ 0x08638060
 VoiceGroup_MUS_RG_OBTAIN_KEY_ITEM: @ 0x0863806C
 	voice_keysplit_all VoiceGroup_RG_KeyItemCaughtSharedLayer @ 0x0863806C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638078
@@ -19545,7 +19545,7 @@ VoiceGroup_MUS_RG_OBTAIN_KEY_ITEM: @ 0x0863806C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086380E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086380F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086380FC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 204, 103, 165 @ 0x08638108
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 204, 103, 165 @ 0x08638108
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638114
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638120
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863812C
@@ -19556,7 +19556,7 @@ VoiceGroup_MUS_RG_OBTAIN_KEY_ITEM: @ 0x0863806C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638168
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638174
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638180
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 165, 154, 165 @ 0x0863818C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 165, 154, 165 @ 0x0863818C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638198
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086381A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086381B0
@@ -19634,7 +19634,7 @@ VoiceGroup_MUS_RG_CAUGHT_INTRO: @ 0x0863848C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638504
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638510
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863851C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08638528
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13, 255, 235, 0, 204 @ 0x08638528
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638534
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638540
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863854C
@@ -19645,7 +19645,7 @@ VoiceGroup_MUS_RG_CAUGHT_INTRO: @ 0x0863848C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638588
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086385A0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 85, 165, 154, 127 @ 0x086385AC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 85, 165, 154, 127 @ 0x086385AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086385B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086385C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086385D0
@@ -19654,7 +19654,7 @@ VoiceGroup_MUS_RG_CAUGHT_INTRO: @ 0x0863848C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086385F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638600
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863860C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x08638618
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x08638618
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638624
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638630
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863863C
@@ -19714,8 +19714,8 @@ VoiceGroup_MUS_RG_PHOTO: @ 0x086388AC
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x086388B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086388C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086388D0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 64, 249, 0, 188 @ 0x086388DC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 249, 0, 165 @ 0x086388E8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 64, 249, 0, 188 @ 0x086388DC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 249, 0, 165 @ 0x086388E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086388F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638900
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863890C
@@ -19836,7 +19836,7 @@ VoiceGroup_MUS_RG_PHOTO: @ 0x086388AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638E70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638E7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638E88
-	voice_directsound_no_resample 60, 0, DirectSoundWaveData_Instrument_016_JP_0864D924, 255, 255, 255, 127 @ 0x08638E94
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice10, 255, 255, 255, 127 @ 0x08638E94
 	voice_noise_alt 0, 0, 1, 0, 0 @ 0x08638EA0
 VoiceGroup_MUS_RG_GAME_FREAK: @ 0x08638EAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638EAC
@@ -19885,7 +19885,7 @@ VoiceGroup_MUS_RG_GAME_FREAK: @ 0x08638EAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086390B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086390BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086390C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 242, 51, 242 @ 0x086390D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 242, 51, 242 @ 0x086390D4
 VoiceGroup_MUS_RG_NewGame: @ 0x086390E0
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x086390E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086390EC
@@ -19934,7 +19934,7 @@ VoiceGroup_MUS_RG_NewGame: @ 0x086390E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086392F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086392FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639308
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 0, 193, 76 @ 0x08639314
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 0, 193, 76 @ 0x08639314
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x08639320
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863932C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639338
@@ -20000,7 +20000,7 @@ VoiceGroup_MUS_RG_MYSTERY_GIFT: @ 0x08639500
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086395FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639608
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639614
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 127 @ 0x08639620
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 127 @ 0x08639620
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863962C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639638
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639644
@@ -20011,7 +20011,7 @@ VoiceGroup_MUS_RG_MYSTERY_GIFT: @ 0x08639500
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639680
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863968C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639698
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x086396A4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x086396A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086396B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086396BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086396C8
@@ -20119,7 +20119,7 @@ VoiceGroup_MUS_RG_ENCOUNTER_DEOXYS: @ 0x08639B00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639B84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639B90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639B9C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08639BA8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08639BA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639BB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639BC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639BCC
@@ -20136,14 +20136,14 @@ VoiceGroup_MUS_RG_ENCOUNTER_DEOXYS: @ 0x08639B00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639C50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639C5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639C68
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_100_JP_08861AB4, 255, 0, 255, 165 @ 0x08639C74
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31, 255, 0, 255, 165 @ 0x08639C74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639C80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639C8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639C98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639CA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639CB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639CBC
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x08639CC8
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x08639CC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639CD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639CE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639CEC
@@ -20190,7 +20190,7 @@ VoiceGroup_MUS_RG_ENCOUNTER_DEOXYS: @ 0x08639B00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639ED8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639EE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639EF0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_006_JP_08641F0C, 255, 0, 255, 0 @ 0x08639EFC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Common_CGBChannels_Voice28, 255, 0, 255, 0 @ 0x08639EFC
 VoiceGroup_MUS_RG_VS_DEOXYS: @ 0x08639F08
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x08639F08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639F14
@@ -20206,7 +20206,7 @@ VoiceGroup_MUS_RG_VS_DEOXYS: @ 0x08639F08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639F8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639F98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639FA4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x08639FB0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x08639FB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639FBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639FC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639FD4
@@ -20221,31 +20221,31 @@ VoiceGroup_MUS_RG_VS_DEOXYS: @ 0x08639F08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A040
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A04C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A058
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_057_JP_08690728, 128, 0, 255, 214 @ 0x0863A064
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_058_JP_08692598, 128, 0, 255, 206 @ 0x0863A070
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_100_JP_08861AB4, 255, 0, 255, 165 @ 0x0863A07C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29, 128, 0, 255, 214 @ 0x0863A064
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30, 128, 0, 255, 206 @ 0x0863A070
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31, 255, 0, 255, 165 @ 0x0863A07C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A088
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_053_JP_086874E4, 255, 253, 0, 149 @ 0x0863A094
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35, 255, 253, 0, 149 @ 0x0863A094
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A0A0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0863A0AC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0863A0AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A0B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A0C4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0863A0D0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38, 255, 252, 0, 115 @ 0x0863A0D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A0DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A0E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A0F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A100
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A10C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A118
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_072_JP_086AE614, 255, 216, 0, 165 @ 0x0863A124
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_SURF_Voice45, 255, 216, 0, 165 @ 0x0863A124
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A130
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_005_JP_08640A3C, 255, 246, 0, 226 @ 0x0863A13C
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47, 255, 246, 0, 226 @ 0x0863A13C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0863A148
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A154
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A160
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A16C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A178
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_006_JP_08641F0C, 85, 0, 154, 165 @ 0x0863A184
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_Common_CGBChannels_Voice28, 85, 0, 154, 165 @ 0x0863A184
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A190
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A19C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit2, M4aKeySplitTable_Hoenn_CommonKeySplit2 @ 0x0863A1A8
@@ -20254,7 +20254,7 @@ VoiceGroup_MUS_RG_VS_DEOXYS: @ 0x08639F08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A1CC
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit4, M4aKeySplitTable_Hoenn_CommonKeySplit4 @ 0x0863A1D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A1E4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_059_JP_08695588, 255, 0, 255, 209 @ 0x0863A1F0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62, 255, 0, 255, 209 @ 0x0863A1F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A1FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A208
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A214
@@ -20270,7 +20270,7 @@ VoiceGroup_MUS_RG_VS_DEOXYS: @ 0x08639F08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A28C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A298
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A2A4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_103_JP_08865880, 255, 0, 255, 127 @ 0x0863A2B0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78, 255, 0, 255, 127 @ 0x0863A2B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A2BC
 	voice_square_2_alt 2, 0, 0, 15, 0 @ 0x0863A2C8
 	voice_square_1_alt 0, 2, 0, 0, 15, 0 @ 0x0863A2D4
@@ -20467,14 +20467,14 @@ VoiceGroup_MUS_RG_SEVII_ROUTE: @ 0x0863AB08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863ABB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863ABBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863ABC8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 255, 76, 133, 137 @ 0x0863ABD4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 255, 76, 133, 137 @ 0x0863ABD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863ABE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863ABEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863ABF8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_090_JP_086C8804, 64, 188, 108, 165 @ 0x0863AC04
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56, 64, 188, 108, 165 @ 0x0863AC04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AC10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AC1C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 255, 249, 25, 127 @ 0x0863AC28
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 255, 249, 25, 127 @ 0x0863AC28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AC34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AC40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AC4C
@@ -20496,7 +20496,7 @@ VoiceGroup_MUS_RG_SEVII_ROUTE: @ 0x0863AB08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AD0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AD18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AD24
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_086_JP_086C4F98, 255, 246, 0, 235 @ 0x0863AD30
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46, 255, 246, 0, 235 @ 0x0863AD30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AD3C
 	voice_keysplit VoiceGroup_Hoenn_CommonKeySplit1, M4aKeySplitTable_Hoenn_CommonKeySplit1 @ 0x0863AD48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AD54
@@ -20523,7 +20523,7 @@ VoiceGroup_MUS_RG_SEVII_ROUTE: @ 0x0863AB08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AE50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AE5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AE68
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x0863AE74
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x0863AE74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AE80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AE8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AE98
@@ -20583,8 +20583,8 @@ VoiceGroup_MUS_RG_SEVII_45: @ 0x0863B108
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x0863B114
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B120
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B12C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 188, 128, 226 @ 0x0863B138
-	voice_directsound 60, 65, DirectSoundWaveData_Instrument_066_JP_086A6958, 128, 204, 77, 246 @ 0x0863B144
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 188, 128, 226 @ 0x0863B138
+	voice_directsound 60, 65, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 128, 204, 77, 246 @ 0x0863B144
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B150
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B15C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B168
@@ -20593,18 +20593,18 @@ VoiceGroup_MUS_RG_SEVII_45: @ 0x0863B108
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B18C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B198
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B1A4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0863B1B0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0863B1B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B1BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B1C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 51, 0, 203, 127 @ 0x0863B1D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 51, 0, 203, 127 @ 0x0863B1D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B1E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B1EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B1F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B204
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B210
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B21C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 127 @ 0x0863B228
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 64, 216, 51, 224 @ 0x0863B234
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 127 @ 0x0863B228
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 64, 216, 51, 224 @ 0x0863B234
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B240
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B24C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B258
@@ -20614,7 +20614,7 @@ VoiceGroup_MUS_RG_SEVII_45: @ 0x0863B108
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B288
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B294
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B2A0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0863B2AC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0863B2AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B2B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B2C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B2D0
@@ -20652,7 +20652,7 @@ VoiceGroup_MUS_RG_SEVII_45: @ 0x0863B108
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B450
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B45C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B468
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x0863B474
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x0863B474
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B480
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B48C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B498
@@ -20712,8 +20712,8 @@ VoiceGroup_MUS_RG_SEVII_67: @ 0x0863B708
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x0863B714
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B720
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B72C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 188, 128, 226 @ 0x0863B738
-	voice_directsound 60, 65, DirectSoundWaveData_Instrument_066_JP_086A6958, 128, 204, 77, 246 @ 0x0863B744
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04, 255, 188, 128, 226 @ 0x0863B738
+	voice_directsound 60, 65, DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05, 128, 204, 77, 246 @ 0x0863B744
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B750
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B75C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B768
@@ -20722,18 +20722,18 @@ VoiceGroup_MUS_RG_SEVII_67: @ 0x0863B708
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B78C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B798
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B7A4
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_083_JP_086BE398, 255, 165, 90, 216 @ 0x0863B7B0
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14, 255, 165, 90, 216 @ 0x0863B7B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B7BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B7C8
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_001_JP_0863DACC, 51, 0, 203, 127 @ 0x0863B7D4
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17, 51, 0, 203, 127 @ 0x0863B7D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B7E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B7EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B7F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B804
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B810
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B81C
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 128, 249, 25, 127 @ 0x0863B828
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_099_JP_0885FB44, 64, 216, 51, 224 @ 0x0863B834
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 128, 249, 25, 127 @ 0x0863B828
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24, 64, 216, 51, 224 @ 0x0863B834
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B840
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B84C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B858
@@ -20743,7 +20743,7 @@ VoiceGroup_MUS_RG_SEVII_67: @ 0x0863B708
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B888
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B894
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B8A0
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 188 @ 0x0863B8AC
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32, 255, 253, 0, 188 @ 0x0863B8AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B8B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B8C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B8D0
@@ -20781,7 +20781,7 @@ VoiceGroup_MUS_RG_SEVII_67: @ 0x0863B708
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BA50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BA5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BA68
-	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x0863BA74
+	voice_directsound 60, 0, DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73, 255, 127, 231, 127 @ 0x0863BA74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BA80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BA8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BA98
@@ -20837,35 +20837,35 @@ VoiceGroup_RG_CreditsSharedLayer: @ 0x0863BB58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BCE4
 	voice_noise_alt 0, 0, 2, 7, 0 @ 0x0863BCF0
 	voice_noise_alt 0, 0, 1, 9, 1 @ 0x0863BCFC
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_027_JP_086547E8, 255, 0, 255, 0 @ 0x0863BD08
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice36, 255, 0, 255, 0 @ 0x0863BD08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BD14
-	voice_directsound_no_resample 64, 52, DirectSoundWaveData_Instrument_017_JP_0864E1B4, 255, 0, 255, 242 @ 0x0863BD20
+	voice_directsound_no_resample 64, 52, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11, 255, 0, 255, 242 @ 0x0863BD20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BD2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BD38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BD44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BD50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BD5C
-	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_015_JP_0864D230, 255, 0, 255, 242 @ 0x0863BD68
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09, 255, 0, 255, 242 @ 0x0863BD68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BD74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BD80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BD8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BD98
-	voice_directsound_no_resample 33, 104, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x0863BDA4
+	voice_directsound_no_resample 33, 104, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x0863BDA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BDB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BDBC
-	voice_directsound 63, 64, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x0863BDC8
+	voice_directsound 63, 64, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x0863BDC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BDD4
-	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_022_JP_08651C44, 255, 127, 77, 204 @ 0x0863BDE0
-	voice_directsound_no_resample 64, 14, DirectSoundWaveData_Instrument_023_JP_086524F8, 255, 231, 0, 188 @ 0x0863BDEC
-	voice_directsound_no_resample 64, 89, DirectSoundWaveData_Instrument_031_JP_08660980, 255, 0, 255, 242 @ 0x0863BDF8
-	voice_directsound_no_resample 64, 24, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x0863BE04
+	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice25, 255, 127, 77, 204 @ 0x0863BDE0
+	voice_directsound_no_resample 64, 14, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice26, 255, 231, 0, 188 @ 0x0863BDEC
+	voice_directsound_no_resample 64, 89, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice02, 255, 0, 255, 242 @ 0x0863BDF8
+	voice_directsound_no_resample 64, 24, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x0863BE04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BE10
-	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_024_JP_08652DDC, 255, 235, 0, 231 @ 0x0863BE1C
-	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_024_JP_08652DDC, 8, 0, 255, 216 @ 0x0863BE28
-	voice_directsound_no_resample 64, 94, DirectSoundWaveData_Instrument_032_JP_08661338, 255, 0, 255, 0 @ 0x0863BE34
-	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_025_JP_08653D08, 255, 0, 255, 0 @ 0x0863BE40
-	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x0863BE4C
-	voice_directsound_no_resample 64, 90, DirectSoundWaveData_Instrument_026_JP_08654220, 255, 0, 255, 0 @ 0x0863BE58
+	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 255, 235, 0, 231 @ 0x0863BE1C
+	voice_directsound_no_resample 64, 54, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28, 8, 0, 255, 216 @ 0x0863BE28
+	voice_directsound_no_resample 64, 94, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice07, 255, 0, 255, 0 @ 0x0863BE34
+	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33, 255, 0, 255, 0 @ 0x0863BE40
+	voice_directsound_no_resample 64, 34, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x0863BE4C
+	voice_directsound_no_resample 64, 90, DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35, 255, 0, 255, 0 @ 0x0863BE58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BE64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BE70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BE7C
@@ -20881,10 +20881,10 @@ VoiceGroup_RG_CreditsSharedLayer: @ 0x0863BB58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BEF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BF00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BF0C
-	voice_directsound_no_resample 64, 39, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 242, 103, 188 @ 0x0863BF18
-	voice_directsound_no_resample 64, 79, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 242, 103, 188 @ 0x0863BF24
-	voice_directsound_no_resample 64, 39, DirectSoundWaveData_Instrument_033_JP_086621B8, 255, 165, 103, 188 @ 0x0863BF30
-	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_034_JP_0866302C, 255, 0, 255, 0 @ 0x0863BF3C
+	voice_directsound_no_resample 64, 39, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 242, 103, 188 @ 0x0863BF18
+	voice_directsound_no_resample 64, 79, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 242, 103, 188 @ 0x0863BF24
+	voice_directsound_no_resample 64, 39, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26, 255, 165, 103, 188 @ 0x0863BF30
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice29, 255, 0, 255, 0 @ 0x0863BF3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BF48
 
 M4aKeySplitTable_Common_MelodicKeySplit: @ 0x0863BF54
@@ -21588,57 +21588,57 @@ SongHeader_Dummy: @ 0x0863D424
 DirectSoundWaveData_JP_0863D428: @ 0x0863D428
 	@ pass3: M4A DirectSound sample bank; sample headers are table-proven
 
-	.globl DirectSoundWaveData_Instrument_000_JP_0863D428
-DirectSoundWaveData_Instrument_000_JP_0863D428: @ 0x0863D428
+	.globl DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09
+DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09: @ 0x0863D428
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00344300, 0x000002BB, 0x00000692
-	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_000_JP_0863D428.bin" @ 1684 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09.bin" @ 1684 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_001_JP_0863DACC
-DirectSoundWaveData_Instrument_001_JP_0863DACC: @ 0x0863DACC
+	.globl DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17
+DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17: @ 0x0863DACC
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00688600, 0x0000047E, 0x000007E7
-	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_001_JP_0863DACC.bin" @ 2024 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice17.bin" @ 2024 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_002_JP_0863E2C4
-DirectSoundWaveData_Instrument_002_JP_0863E2C4: @ 0x0863E2C4
+	.globl DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32
+DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32: @ 0x0863E2C4
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x03443000, 0x00000482, 0x00000BB8
-	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_002_JP_0863E2C4.bin" @ 3004 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice32.bin" @ 3004 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_003_JP_0863EE90
-DirectSoundWaveData_Instrument_003_JP_0863EE90: @ 0x0863EE90
+	.globl DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36
+DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36: @ 0x0863EE90
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x02B11000, 0x000009DC, 0x00000F26
-	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_003_JP_0863EE90.bin" @ 3880 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice36.bin" @ 3880 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_004_JP_0863FDC8
-DirectSoundWaveData_Instrument_004_JP_0863FDC8: @ 0x0863FDC8
+	.globl DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38
+DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38: @ 0x0863FDC8
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x01588800, 0x0000071A, 0x00000C61
-	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_004_JP_0863FDC8.bin" @ 3172 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice38.bin" @ 3172 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_005_JP_08640A3C
-DirectSoundWaveData_Instrument_005_JP_08640A3C: @ 0x08640A3C
+	.globl DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47
+DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47: @ 0x08640A3C
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x01A21800, 0x00000ED5, 0x000014BD
-	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_005_JP_08640A3C.bin" @ 5312 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice47.bin" @ 5312 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_006_JP_08641F0C
-DirectSoundWaveData_Instrument_006_JP_08641F0C: @ 0x08641F0C
+	.globl DirectSoundWaveData_Instrument_Common_CGBChannels_Voice28
+DirectSoundWaveData_Instrument_Common_CGBChannels_Voice28: @ 0x08641F0C
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x00000FA1, 0x0000169C
-	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_006_JP_08641F0C.bin" @ 5792 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_Common_CGBChannels_Voice28.bin" @ 5792 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_007_JP_086435BC
-DirectSoundWaveData_Instrument_007_JP_086435BC: @ 0x086435BC
+	.globl DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice00
+DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice00: @ 0x086435BC
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x00000B5E, 0x00001330
-	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_007_JP_086435BC.bin" @ 4916 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice00.bin" @ 4916 DirectSound sample bytes
 
-	.globl DirectSoundWaveData_Instrument_008_JP_08644900
-DirectSoundWaveData_Instrument_008_JP_08644900: @ 0x08644900
+	.globl DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice01
+DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice01: @ 0x08644900
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x000007AE, 0x00000A93
-	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_008_JP_08644900.bin" @ 1017 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/8073_menus_data/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice01.bin" @ 1017 DirectSound sample bytes
 .endif
