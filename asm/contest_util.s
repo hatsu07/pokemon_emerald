@@ -2530,7 +2530,7 @@ _080F74B8: .4byte OBJ_VRAM0
 _080F74BC: .4byte sContestResults
 _080F74C0: .4byte PLTT + 0x400
 _080F74C4: .4byte gDisplayedStringBattle
-_080F74C8: .4byte gContestLink80F57C4Data_085CC4E4
+_080F74C8: .4byte gText_ContestLinkTextColorPrefix
 _080F74CC: .4byte sContestResultsTextWindowGfx
 _080F74D0: .4byte REG_BG0CNT
 _080F74D4:

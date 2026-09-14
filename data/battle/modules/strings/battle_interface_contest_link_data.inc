@@ -1,10 +1,12 @@
-	@ pret/pokeemerald-jp direct xref for 0x085CC4E4: contest_util.s: DrawResultsTextWindow
-	.globl gContestLink80F57C4Data_085CC4E4
-gContestLink80F57C4Data_085CC4E4: @ 0x085CC4E4
-	@ analyzed canonical ROM range 0x085CC4E4-0x085CC4E9
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x6 bytes=6
+	@ Contest results text color-control prefix used by DrawResultsTextWindow.
+	@ Encodes COLOR_HIGHLIGHT_SHADOW: fg=DYNAMIC_COLOR_6, bg=WHITE, shadow=DYNAMIC_COLOR_5.
+	@ Upstream DrawResultsTextWindow expresses the same colors via sContestLinkTextColors.
+	.globl gText_ContestLinkTextColorPrefix
+gText_ContestLinkTextColorPrefix: @ 0x085CC4E4
 	.byte 0xFC, 0x04, 0x0F, 0x01, 0x0E, 0xFF
+	.if (. - gText_ContestLinkTextColorPrefix) != 0x6
+	.error "gText_ContestLinkTextColorPrefix must remain 6 bytes"
+	.endif
 	@ src/strings.c canonical gText_HealthboxNickname = {HIGHLIGHT DARK_GRAY}
 	.globl gText_HealthboxNickname
 gText_HealthboxNickname: @ 0x085CC4EA
