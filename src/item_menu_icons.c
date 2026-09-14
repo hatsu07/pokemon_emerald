@@ -149,7 +149,7 @@ extern const struct SpriteSheet sRotatingBallTable;
 extern const struct SpritePalette sRotatingBallPaletteTable;
 extern const struct SpriteTemplate sRotatingBallSpriteTemplate;
 extern const struct SpriteTemplate sBerryPicSpriteTemplate;
-extern const struct SpriteTemplate gItemMenuIconsData_0855A7AC;
+extern const struct SpriteTemplate sBerryPicRotatingSpriteTemplate;
 extern const struct CompressedTilesPal gBerryPicTable[];
 extern const struct SpriteTemplate sBerryCheckCircleSpriteTemplate;
 
@@ -400,7 +400,7 @@ u8 LoadSpinningBerryPicGfx(u8 berryId, u8 x, u8 y, bool8 startAffine)
 
     FreeSpritePaletteByTag(TAG_BERRY_PIC_PAL);
     LoadBerryGfx(berryId);
-    spriteId = CreateSprite(&gItemMenuIconsData_0855A7AC, x, y, 0);
+    spriteId = CreateSprite(&sBerryPicRotatingSpriteTemplate, x, y, 0);
 
     if (startAffine == TRUE)
         StartSpriteAffineAnim(&gSprites[spriteId], 1);

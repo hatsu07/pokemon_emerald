@@ -328,7 +328,11 @@ sBerryPicRotatingAnimCmds: @ 0x0855A7A4
 	.4byte sSpriteAffineAnim_BerryPicRotation1
 	.4byte sSpriteAffineAnim_BerryPicRotation2
 
-	.globl gItemMenuIconsData_0855A7AC
-gItemMenuIconsData_0855A7AC: @ 0x0855A7AC
-	@ analyzed canonical ROM range 0x0855A7AC-0x0855A7C3
-	rodata_sprite_template 0xFFFF, 0x7544, 0x0855A700, 0x0855A710, 0x0855A714, 0x0855A7A4, SpriteCallbackDummy
+	@ Rotating Berry picture sprite template used by LoadSpinningBerryPicGfx.
+	@ Upstream canonical: static const struct SpriteTemplate sBerryPicRotatingSpriteTemplate.
+	.globl sBerryPicRotatingSpriteTemplate
+sBerryPicRotatingSpriteTemplate: @ 0x0855A7AC
+	rodata_sprite_template 0xFFFF, 0x7544, sBerryPicRotatingOamData, sBerryPicSpriteAnimTable, sBerryPicSpriteImageTable, sBerryPicRotatingAnimCmds, SpriteCallbackDummy
+	.if (. - sBerryPicRotatingSpriteTemplate) != 0x18
+	.error "sBerryPicRotatingSpriteTemplate must remain 0x18 bytes"
+	.endif
