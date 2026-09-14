@@ -27,6 +27,6 @@ gAgbLibSiirtcVersion:
 	.4byte sSiiRtcWork1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890EE9C size=0x4 source=v54_multi_pointer
 	.4byte sSiiRtcWork1
-	@ ANALYSIS: ROM_POINTER_FIELD size=0x4 addr=0x0890EEA0 parent=gAgbFlashData_0890ED54 offset=0x14C value=0x080000C6
+	@ ANALYSIS: ROM_POINTER_FIELD size=0x4 addr=0x0890EEA0 value=0x080000C6
 	@ ANALYSIS: SOURCE_RANGE addr=0x0890EEA0 size=0x4
 	.byte 0xC6, 0x00, 0x00, 0x08

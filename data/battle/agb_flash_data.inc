@@ -1,12 +1,15 @@
 	@ pret/pokeemerald-jp direct xref for 0x0890ED54: agb_flash.s: IdentifyFlash
-	.globl gAgbFlashData_0890ED54
-gAgbFlashData_0890ED54: @ 0x0890ED54
-	@ analyzed canonical ROM range 0x0890ED54-0x0890EEA3
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: SOURCE_RANGE addr=0x0890ED54 size=0xC
-	.byte 0xA0, 0xED, 0x90, 0x08, 0x3C, 0xEE, 0x90, 0x08, 0xD0, 0xED, 0x90, 0x08
+	.globl sSetupInfos
+sSetupInfos: @ 0x0890ED54
+	@ struct FlashSetupInfo *const table used by IdentifyFlash.
+	@ The table itself is exactly 0xC bytes / three pointers.
+	@ Entry 0: MX29L010; entry 1: LE26FV10N1TS; entry 2: DefaultFlash fallback.
+	@ IdentifyFlash advances by one pointer and stops when makerId == 0.
+	.4byte MX29L010
+	.4byte 0x0890EE3C @ LE26FV10N1TS; semantic label not yet present in this JP build
+	.4byte 0x0890EDD0 @ DefaultFlash; makerId == 0 fallback, semantic label not yet present
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED60 size=0x4 source=v54_multi_pointer
-	.4byte gAgbFlashData_0890ED54
+	.4byte sSetupInfos
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED64 size=0x4 source=v54_multi_pointer
 	.4byte sAgbFlashWork10
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED68 size=0x4 source=v54_multi_pointer

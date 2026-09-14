@@ -694,7 +694,7 @@ IdentifyFlash:
 	.align 2, 0
 _08290304: .4byte REG_WAITCNT
 _08290308: .4byte 0x0000FFFC
-_0829030C: .4byte gAgbFlashData_0890ED54
+_0829030C: .4byte sSetupInfos
 _08290310:
 	adds r2, #4
 _08290312:
