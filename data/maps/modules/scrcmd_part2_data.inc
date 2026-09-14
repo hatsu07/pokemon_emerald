@@ -1,6 +1,5 @@
 	@ pret/pokeemerald-jp direct xref for 0x084E8918: scrcmd.s: ScrCmd_bufferboxname, ScrCmd_bufferdecorationname, ScrCmd_bufferitemname, ScrCmd_bufferleadmonspeciesname, ScrCmd_buffermovename (+8 more)
-	.globl gScrcmdData_084E8918
-gScrcmdData_084E8918: @ 0x084E8918
+	.globl gScriptStringVarPointers
 gScriptStringVarPointers: @ 0x084E8918
 	.4byte gStringVar1
 	.4byte gStringVar2
