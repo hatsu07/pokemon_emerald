@@ -1,6 +1,7 @@
 	@ pret/pokeemerald-jp direct xref for 0x085C8BBB: option_menu.s: DisplayDiplomaText
-	.globl gOptionMenuData_085C8BBB
-gOptionMenuData_085C8BBB: @ 0x085C8BBB
+	.globl gJPText_PokedexDiploma
+gJPText_PokedexDiploma: @ 0x085C8BBB
+	@ JP diploma body printed between player/honorific and Pokédex-region/Game Freak lines
 	@ analyzed canonical ROM range 0x085C8BBB-0x085C8BED
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x33 bytes=51

@@ -45,12 +45,12 @@ extern const u8 gJPText_Player[];
 extern const u8 gJPText_DiplomaHonorificSama[];
 extern const u8 gText_RegionNameHoenn[];
 extern const u8 gText_DexNational[];
-extern const u8 gOptionMenuData_085C8BBB[];
+extern const u8 gJPText_PokedexDiploma[];
 extern const u8 gJPText_GameFreak[];
 extern const u8 gText_DiplomaEmpty[];
-extern const u8 gOptionMenuData_085C8C08[];
-extern const u8 gOptionMenuData_085C8C10[];
-extern const u8 gOptionMenuData_085C8C20[];
+extern const u8 sDiplomaBgTemplates[];
+extern const u8 sDiplomaWinTemplates[];
+extern const u8 sDiplomaTextColors[];
 extern const u16 gStandardMenuPalette[];
 
 #define gTasks_JP gTasks
@@ -138,7 +138,7 @@ void DisplayDiplomaText(void)
 
     PrintDiplomaText(text, 0x30, 2);
     PrintDiplomaText(gJPText_DiplomaHonorificSama, 0x58, 2);
-    PrintDiplomaText(gOptionMenuData_085C8BBB, 0, 0x22);
+    PrintDiplomaText(gJPText_PokedexDiploma, 0, 0x22);
 
     if (HasAllMons())
     {
@@ -159,7 +159,7 @@ void DisplayDiplomaText(void)
 void InitDiplomaBg(void)
 {
     ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, gOptionMenuData_085C8C08, 2);
+    InitBgsFromTemplates(0, sDiplomaBgTemplates, 2);
     SetBgTilemapBuffer(1, sDiplomaTilemapPtr);
     SetGpuReg(0, 0x1040);
     ShowBg(0);
@@ -171,7 +171,7 @@ void InitDiplomaBg(void)
 
 void InitDiplomaWindow(void)
 {
-    InitWindows(gOptionMenuData_085C8C10);
+    InitWindows(sDiplomaWinTemplates);
     DeactivateAllTextPrinters();
     LoadPalette(gStandardMenuPalette, 0xF0, 0x20);
     FillWindowPixelBuffer(0, 0);
@@ -182,7 +182,7 @@ void PrintDiplomaText(const u8 *text, u8 x, u8 y)
 {
     u8 color[3];
 
-    memcpy(color, gOptionMenuData_085C8C20, 3);
+    memcpy(color, sDiplomaTextColors, 3);
     AddTextPrinterParameterized4(0, 1, x, y, 0, 0, color, -1, text);
 }
 #endif /* OPTION_MENU */
