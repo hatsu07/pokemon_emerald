@@ -31,8 +31,7 @@ Route110_TrickHousePuzzle1_EventScript_OpenDoorWithSecretCode:
 	playse 0x0015
 	setvar 0x40AB, 0x0002
 	setmetatile 0x000D, 0x0001, 0x020B, 0x0000
-	.byte 0x25 @ special 0x008E; no matching SPECIAL_* constant
-	.2byte 0x008E
+	special DrawWholeMapView
 	releaseall
 	end
 	.globl Route110_TrickHousePuzzle2_EventScript_OpenDoorWithSecretCode
@@ -45,8 +44,7 @@ Route110_TrickHousePuzzle2_EventScript_OpenDoorWithSecretCode:
 	playse 0x0015
 	setvar 0x40AC, 0x0002
 	setmetatile 0x000D, 0x0001, 0x020B, 0x0000
-	.byte 0x25 @ special 0x008E; no matching SPECIAL_* constant
-	.2byte 0x008E
+	special DrawWholeMapView
 	releaseall
 	end
 	.globl Route110_TrickHousePuzzle3_EventScript_OpenDoorWithSecretCode
@@ -58,8 +56,7 @@ Route110_TrickHousePuzzle3_EventScript_OpenDoorWithSecretCode:
 	playse 0x0015
 	setvar 0x40AD, 0x0002
 	setmetatile 0x000D, 0x0001, 0x020B, 0x0000
-	.byte 0x25 @ special 0x008E; no matching SPECIAL_* constant
-	.2byte 0x008E
+	special DrawWholeMapView
 	releaseall
 	end
 	.globl Route110_TrickHousePuzzle4_EventScript_OpenDoorWithSecretCode
@@ -71,8 +68,7 @@ Route110_TrickHousePuzzle4_EventScript_OpenDoorWithSecretCode:
 	playse 0x0015
 	setvar 0x40AE, 0x0002
 	setmetatile 0x000D, 0x0001, 0x020B, 0x0000
-	.byte 0x25 @ special 0x008E; no matching SPECIAL_* constant
-	.2byte 0x008E
+	special DrawWholeMapView
 	releaseall
 	end
 	.globl Route110_TrickHousePuzzle5_EventScript_OpenDoorWithSecretCode
@@ -84,8 +80,7 @@ Route110_TrickHousePuzzle5_EventScript_OpenDoorWithSecretCode:
 	playse 0x0015
 	setvar 0x40AF, 0x0002
 	setmetatile 0x000D, 0x0001, 0x020B, 0x0000
-	.byte 0x25 @ special 0x008E; no matching SPECIAL_* constant
-	.2byte 0x008E
+	special DrawWholeMapView
 	releaseall
 	end
 	.globl Route110_TrickHousePuzzle6_EventScript_OpenDoorWithSecretCode
@@ -98,8 +93,7 @@ Route110_TrickHousePuzzle6_EventScript_OpenDoorWithSecretCode:
 	playse 0x0015
 	setvar 0x40B0, 0x0002
 	setmetatile 0x000D, 0x0001, 0x020B, 0x0000
-	.byte 0x25 @ special 0x008E; no matching SPECIAL_* constant
-	.2byte 0x008E
+	special DrawWholeMapView
 	releaseall
 	end
 	.globl Route110_TrickHousePuzzle7_EventScript_OpenDoorWithSecretCode
@@ -111,8 +105,7 @@ Route110_TrickHousePuzzle7_EventScript_OpenDoorWithSecretCode:
 	playse 0x0015
 	setvar 0x40B1, 0x0002
 	setmetatile 0x000D, 0x0001, 0x020B, 0x0000
-	.byte 0x25 @ special 0x008E; no matching SPECIAL_* constant
-	.2byte 0x008E
+	special DrawWholeMapView
 	releaseall
 	end
 	.globl Route110_TrickHousePuzzle8_EventScript_OpenDoorWithSecretCode
@@ -124,8 +117,7 @@ Route110_TrickHousePuzzle8_EventScript_OpenDoorWithSecretCode:
 	playse 0x0015
 	setvar 0x40B2, 0x0002
 	setmetatile 0x000D, 0x0001, 0x020B, 0x0000
-	.byte 0x25 @ special 0x008E; no matching SPECIAL_* constant
-	.2byte 0x008E
+	special DrawWholeMapView
 	releaseall
 	end
 	loadword 0x00, Route110_TrickHouseEntrance_Text_DoorLockedWriteSecretCodeHere

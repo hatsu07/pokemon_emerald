@@ -354,8 +354,7 @@ Common_EventScript_ClearAbnormalWeather:
 	setweather 0x0002
 	doweather
 	call Common_EventScript_RestoreAbnormalWeatherMetatiles
-	.byte 0x25 @ special 0x008E; no matching SPECIAL_* constant found
-	.2byte 0x008E
+	special DrawWholeMapView
 	setvar 0x4037, 0x0000
 	setvar 0x4039, 0x0000
 	clearflag 0x4000
