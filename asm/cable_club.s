@@ -395,7 +395,7 @@ Task_LinkupStart:
 	b _080B1F54
 	.align 2, 0
 _080B1F40: .4byte sTaskWork1
-_080B1F44: .4byte gCableClubData_0852B23C
+_080B1F44: .4byte sWindowTemplate_LinkPlayerCount
 _080B1F48:
 	cmp r2, #9
 	ble _080B1F54
@@ -2658,7 +2658,7 @@ _080B316C: .4byte gSpecialVar_0x8006
 _080B3170: .4byte gStringVar1
 _080B3174: .4byte gLinkPlayers_Player0Name
 _080B3178: .4byte gStringVar2
-_080B317C: .4byte gCableClubData_0852B23F
+_080B317C: .4byte sTrainerCardColorNames
 _080B3180:
 	movs r0, #0
 _080B3182:

@@ -10,19 +10,22 @@ gText_NumPlayerLink: @ 0x0852B230
 	.endif
 	.space 0x2, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0852B23C: cable_club.s: Task_LinkupStart
-	.globl gCableClubData_0852B23C
-gCableClubData_0852B23C: @ 0x0852B23C
-	@ analyzed canonical ROM range 0x0852B23C-0x0852B23E
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x3 bytes=3
+	.globl sWindowTemplate_LinkPlayerCount
+sWindowTemplate_LinkPlayerCount: @ 0x0852B23C
+	@ JP struct WindowTemplate passed directly to AddWindow by Task_LinkupStart.
+	@ Full object is 0x0852B23C-0x0852B243 (8 bytes): bg=0, left=16, top=11,
+	@ width=11, height=2, paletteNum=15, baseBlock=0x0146.
+	@ Its final five bytes are intentionally shared with unused slot 0 of sTrainerCardColorNames.
 	.byte 0x00, 0x10, 0x0B
 	@ pret/pokeemerald-jp direct xref for 0x0852B23F: cable_club.s: GetLinkTrainerCardColor
-	.globl gCableClubData_0852B23F
-gCableClubData_0852B23F: @ 0x0852B23F
-	@ analyzed canonical ROM range 0x0852B23F-0x0852B243
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x5 bytes=5
-	.byte 0x0B, 0x02, 0x0F, 0x46, 0x01
+	.globl sTrainerCardColorNames
+sTrainerCardColorNames: @ 0x0852B23F
+	@ JP fixed-width 5-byte color-name table indexed directly by trainer-card star count.
+	@ Slot 0 is never read (zero stars returns early) and aliases the WindowTemplate tail.
+	@ Slots 1..4 are Bronze, Copper, Silver, and Gold respectively.
+	.byte 0x0B, 0x02, 0x0F, 0x46, 0x01 @ slot 0 / WindowTemplate tail
+	.globl gText_BronzeCard
+gText_BronzeCard: @ 0x0852B244
 	.string "ブロンズ{EOS}"
 
 	@ src/strings.c:928 gText_CopperCard
