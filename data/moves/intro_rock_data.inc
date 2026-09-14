@@ -113,8 +113,6 @@ gBattleAnimSpriteGfx_FlyingDirt: @ 0x08D8D288
 	.incbin "build/graphics/battle_anims/sprites/flying_dirt_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08D8D3F4: rock.s: AnimTask_LoadSandstormBackground
-	.globl gRockData_08D8D3F4
-gRockData_08D8D3F4:
 	.globl gBattleAnimBgTilemap_Sandstorm
 	@ exact GBA LZ77 from editable graphics/battle_anims/backgrounds/sandstorm_brew.tilemap.u16: compressed=0x17C, decompressed=0x800
 gBattleAnimBgTilemap_Sandstorm:
@@ -124,8 +122,6 @@ gBattleAnimBgTilemap_Sandstorm:
 	.error "gBattleAnimBgTilemap_Sandstorm compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08D8D570: rock.s: AnimTask_LoadSandstormBackground
-	.globl gRockData_08D8D570
-gRockData_08D8D570:
 	.globl gBattleAnimBgImage_Sandstorm
 	@ exact GBA LZ77 from editable graphics/battle_anims/backgrounds/sandstorm_brew.png: compressed=0x52C, decompressed=0x800
 gBattleAnimBgImage_Sandstorm:
