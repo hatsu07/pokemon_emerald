@@ -344,6 +344,7 @@
 .set SPECIAL_sp0C8_whiteout_maybe, 0x00C8
 .set SPECIAL_RotatingGate_InitPuzzle, 0x00C9
 .set SPECIAL_RotatingGate_InitPuzzleAndGraphics, 0x00CA
+.set SPECIAL_ResetSSTidalFlag, 0x00CC
 .set SPECIAL_ExitSafariMode, 0x00CE
 .set SPECIAL_GetPokeblockFeederInFront, 0x00CF
 .set SPECIAL_InitBirchState, 0x00D3
@@ -366,6 +367,7 @@
 .set SPECIAL_PickLotteryCornerTicket, 0x0102
 .set SPECIAL_ShowBerryBlenderRecordWindow, 0x0103
 .set SPECIAL_Special_ShowDiploma, 0x0108
+.set SPECIAL_LookThroughPorthole, 0x010E
 .set SPECIAL_GameClear, 0x0110
 .set SPECIAL_SpawnCameraObject, 0x0113
 .set SPECIAL_RemoveCameraObject, 0x0114

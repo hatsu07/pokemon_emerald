@@ -10,8 +10,7 @@ SSTidal_EventScript_CheckArrivalAnnouncement: @ 0x0821DEC7
 	end
 	.globl SSTidal_EventScript_AnnounceLilycoveArrival
 SSTidal_EventScript_AnnounceLilycoveArrival:
-	.byte 0x25 @ special 0x00CC; no matching SPECIAL_* constant
-	.2byte 0x00CC
+	special ResetSSTidalFlag
 	setvar 0x40B4, 0x0003
 	lockall
 	playse 0x0049
@@ -21,8 +20,7 @@ SSTidal_EventScript_AnnounceLilycoveArrival:
 	end
 	.globl SSTidal_EventScript_AnnounceSlateportArrival
 SSTidal_EventScript_AnnounceSlateportArrival:
-	.byte 0x25 @ special 0x00CC; no matching SPECIAL_* constant
-	.2byte 0x00CC
+	special ResetSSTidalFlag
 	setvar 0x40B4, 0x0008
 	lockall
 	playse 0x0049
@@ -35,8 +33,7 @@ SSTidal_EventScript_AnnounceSlateportArrival:
 .LResidualEvent_0821DF0A:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
-	.byte 0x25 @ special 0x00CC; no matching SPECIAL_* constant
-	.2byte 0x00CC
+	special ResetSSTidalFlag
 	setvar 0x40B4, 0x0008
 	playse 0x0049
 	loadword 0x00, 0x0821E248
@@ -146,8 +143,7 @@ SSTidal_EventScript_AnnounceSlateportArrival:
 	callstd 0x04
 	releaseall
 	end
-	.byte 0x25 @ special 0x010E; no matching SPECIAL_* constant
-	.2byte 0x010E
+	special LookThroughPorthole
 	waitstate
 	end
 	lock
