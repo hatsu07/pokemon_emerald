@@ -13933,10 +13933,10 @@ VoiceGroup_SE_FieldBattleAndMoves: @ 0x08625214
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_095_JP_086CC758, 255, 0, 255, 165 @ 0x086257FC
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_096_JP_086CD1A0, 255, 0, 255, 165 @ 0x08625808
 .elseif .L__inc_fragment_select_bcc897a871e4 == 3
-	cry2 DirectSoundWaveData_Cry_384_JP_08857EE4 @ 0x08627C44
-	cry2 DirectSoundWaveData_Cry_385_JP_088594DC @ 0x08627C50
-	cry2 DirectSoundWaveData_Cry_386_JP_0885A260 @ 0x08627C5C
-	cry2 DirectSoundWaveData_Cry_387_JP_0885B734 @ 0x08627C68
+	cry2 DirectSoundWaveData_PokemonCry_Latios @ 0x08627C44
+	cry2 DirectSoundWaveData_PokemonCry_Jirachi @ 0x08627C50
+	cry2 DirectSoundWaveData_PokemonCry_DeoxysNormal @ 0x08627C5C
+	cry2 DirectSoundWaveData_PokemonCry_Chimecho @ 0x08627C68
 VoiceGroup_SE_FRLGAndFrontier: @ 0x08627C74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08627C74
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_025_JP_08653D08, 255, 0, 255, 0 @ 0x08627C80
