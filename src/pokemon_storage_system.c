@@ -870,7 +870,7 @@ u16 GetSpriteTileStartByTag(u16 tag);
 void RenderFrontierPassTextToTiles(const u8 *text, void *dest, u32 size, u8 fontId, u8 fg, u8 bg, void *buffer);
 void LoadOam(void);
 void ProcessSpriteCopyRequests(void);
-void UnkUtil_Run(void);
+void PokemonStorageTransferUtil_Run(void);
 void TransferPlttBuffer(void);
 void SetGpuReg(u8 regOffset, u16 value);
 void RunTasks(void);
@@ -940,7 +940,7 @@ void VblankCb_PSS(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
-    UnkUtil_Run();
+    PokemonStorageTransferUtil_Run();
     TransferPlttBuffer();
     SetGpuReg(0x18, *(u16 *)((u8 *)sPSSData + 0x2CC));
 }

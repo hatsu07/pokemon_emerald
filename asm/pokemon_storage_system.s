@@ -20145,11 +20145,11 @@ PokemonStorageTransferUtil_Init:
 	strb r1, [r0, #4]
 	bx lr
 	.align 2, 0
-_080D2340: .4byte sUnkUtil
+_080D2340: .4byte sPokemonStorageTransferUtil
 	thumb_func_end PokemonStorageTransferUtil_Init
 
-	thumb_func_start UnkUtil_Run
-UnkUtil_Run:
+	thumb_func_start PokemonStorageTransferUtil_Run
+PokemonStorageTransferUtil_Run:
 	push {r4, r5, lr}
 	ldr r2, _080D2388
 	ldr r1, [r2]
@@ -20187,11 +20187,11 @@ _080D2382:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D2388: .4byte sUnkUtil
-	thumb_func_end UnkUtil_Run
+_080D2388: .4byte sPokemonStorageTransferUtil
+	thumb_func_end PokemonStorageTransferUtil_Run
 
-	thumb_func_start UnkUtil_CpuAdd
-UnkUtil_CpuAdd:
+	thumb_func_start PokemonStorageTransferUtil_AddCpuCopy
+PokemonStorageTransferUtil_AddCpuCopy:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -20257,8 +20257,8 @@ UnkUtil_CpuAdd:
 	movs r0, #1
 	b _080D2416
 	.align 2, 0
-_080D240C: .4byte sUnkUtil
-_080D2410: .4byte UnkUtil_CpuRun
+_080D240C: .4byte sPokemonStorageTransferUtil
+_080D2410: .4byte PokemonStorageTransferUtil_RunCpuCopy
 _080D2414:
 	movs r0, #0
 _080D2416:
@@ -20271,10 +20271,10 @@ _080D2416:
 	pop {r1}
 	bx r1
 	.align 2, 0
-	thumb_func_end UnkUtil_CpuAdd
+	thumb_func_end PokemonStorageTransferUtil_AddCpuCopy
 
-	thumb_func_start UnkUtil_CpuRun
-UnkUtil_CpuRun:
+	thumb_func_start PokemonStorageTransferUtil_RunCpuCopy
+PokemonStorageTransferUtil_RunCpuCopy:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -20304,10 +20304,10 @@ _080D2452:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end UnkUtil_CpuRun
+	thumb_func_end PokemonStorageTransferUtil_RunCpuCopy
 
-	thumb_func_start UnkUtil_DmaAdd
-UnkUtil_DmaAdd:
+	thumb_func_start PokemonStorageTransferUtil_AddDmaFillRows
+PokemonStorageTransferUtil_AddDmaFillRows:
 	push {r4, r5, r6, r7, lr}
 	mov ip, r0
 	ldr r0, [sp, #0x14]
@@ -20346,7 +20346,7 @@ UnkUtil_DmaAdd:
 	movs r0, #1
 	b _080D24B6
 	.align 2, 0
-_080D24AC: .4byte sUnkUtil
+_080D24AC: .4byte sPokemonStorageTransferUtil
 _080D24B0: .4byte PokemonStorageTransferUtil_DmaFillRows
 _080D24B4:
 	movs r0, #0
@@ -20354,7 +20354,7 @@ _080D24B6:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_end UnkUtil_DmaAdd
+	thumb_func_end PokemonStorageTransferUtil_AddDmaFillRows
 
 	thumb_func_start PokemonStorageTransferUtil_DmaFillRows
 PokemonStorageTransferUtil_DmaFillRows:
