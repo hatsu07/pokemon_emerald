@@ -1,11 +1,12 @@
-	@ pret/pokeemerald-jp direct xref for 0x085CCF0B: ereader_screen.s: Task_EReader
-	.globl gEreaderScreenData_085CCF0B
-gEreaderScreenData_085CCF0B: @ 0x085CCF0B
-	@ analyzed canonical ROM range 0x085CCF0B-0x085CCF29
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x1F bytes=31
+	@ e-Reader prompt printed in ER_STATE_MSG_SELECT_CONNECT.
+	@ Upstream canonical name: gJPText_SelectConnectFromEReaderMenu.
+	.globl gJPText_SelectConnectFromEReaderMenu
+gJPText_SelectConnectFromEReaderMenu: @ 0x085CCF0B
 	.byte 0x56, 0xAE, 0x95, 0xD9, 0x78, 0xAE, 0x91, 0xAE, 0xF9, 0x04, 0x19, 0x00, 0x72, 0x66, 0x85, 0xAE
 	.byte 0x06, 0x27, 0xFE, 0xB3, 0x12, 0x03, 0x0C, 0x2E, 0xB4, 0x2D, 0x00, 0x04, 0x27, 0x47, 0xFF
+	.if (. - gJPText_SelectConnectFromEReaderMenu) != 0x1F
+	.error "gJPText_SelectConnectFromEReaderMenu must remain 31 bytes"
+	.endif
 	@ asm/ereader_screen.s:535 Task_EReader
 	.globl gText_EReaderSelectWithGBA
 gText_EReaderSelectWithGBA: @ 0x085CCF2A

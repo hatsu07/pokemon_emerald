@@ -512,7 +512,7 @@ extern struct EReaderData sSaveAndFrontendWork30;
 extern const u8 gText_EReaderSelectWithGBA[];
 extern const u8 gText_EReaderConnectionComplete[];
 extern const u8 gJPText_ReceiveMysteryGiftWithEReader[];
-extern const u8 gEreaderScreenData_085CCF0B[];
+extern const u8 gJPText_SelectConnectFromEReaderMenu[];
 extern const u8 gJPText_LinkIsIncorrect[];
 extern const u8 gJPText_Connecting[];
 extern const u8 gJPText_PleaseWaitAMoment[];
@@ -525,7 +525,7 @@ extern const u8 gJPText_WriteErrorUnableToSaveData[];
 
 // テキスト定義
 #define TXT_RECEIVE ((const u8 *)gJPText_ReceiveMysteryGiftWithEReader)
-#define TXT_SELECT_CONNECT ((const u8 *)gEreaderScreenData_085CCF0B)
+#define TXT_SELECT_CONNECT ((const u8 *)gJPText_SelectConnectFromEReaderMenu)
 #define TXT_SELECT_WITH_GBA ((const u8 *)gText_EReaderSelectWithGBA)
 #define TXT_LINK_INCORRECT ((const u8 *)gJPText_LinkIsIncorrect)
 #define TXT_CONNECTING ((const u8 *)gJPText_Connecting)
