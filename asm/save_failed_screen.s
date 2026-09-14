@@ -318,16 +318,16 @@ _081790D8: .4byte OBJ_VRAM0 + 0x20
 _081790DC: .4byte gSaveFailedBgTemplates
 _081790E0: .4byte sSaveFailedScreenTilemapBuffer
 _081790E4: .4byte PLTT + 0x200
-_081790E8: .4byte gSaveFailedScreenData_084E6CE0
+_081790E8: .4byte gTextWindowFrameTiles_0
 _081790EC: .4byte gSaveFailedWindowTemplates
 _081790F0: .4byte gSaveFailedMainWindowTemplate
 _081790F4: .4byte sSaveFailedWindowIds
 _081790F8: .4byte gSaveFailedClockWindowTemplate
 _081790FC: .4byte gBirchBagGrass_Pal
 _08179100: .4byte gSaveFailedClockPalette
-_08179104: .4byte gSaveFailedScreenData_084E8360
+_08179104: .4byte gTextWindowFramePalette_0
 _08179108: .4byte gStandardMenuPalette
-_0817910C: .4byte gSaveFailedScreenData_085CBD6B
+_0817910C: .4byte gText_SaveFailedCheckingBackup
 _08179110: .4byte VBlankCB_SaveFailedScreen + 1
 _08179114:
 	bl UpdatePaletteFade
@@ -413,8 +413,8 @@ _081791BC: .4byte sSaveAndFrontendWork6
 _081791C0: .4byte sSaveFailedWindowIds
 _081791C4: .4byte gText_CheckCompleted
 _081791C8: .4byte sSaveFailedType
-_081791CC: .4byte gSaveFailedScreenData_085CBD6B
-_081791D0: .4byte gSaveFailedScreenData_085CBDB2
+_081791CC: .4byte gText_SaveFailedCheckingBackup
+_081791D0: .4byte gText_BackupMemoryDamaged
 _081791D4:
 	ldr r0, _081791F4
 	ldrb r0, [r0]
@@ -433,7 +433,7 @@ _081791E8:
 	.align 2, 0
 _081791F4: .4byte sSaveFailedWindowIds
 _081791F8: .4byte sSaveAndFrontendWork10
-_081791FC: .4byte gSaveFailedScreenData_085CBE50
+_081791FC: .4byte gText_SaveCompleteGameCannotContinue
 _08179200:
 	ldr r0, _0817921C
 	ldrb r0, [r0]
@@ -448,7 +448,7 @@ _08179200:
 	b _08179238
 	.align 2, 0
 _0817921C: .4byte sSaveFailedWindowIds
-_08179220: .4byte gSaveFailedScreenData_085CBDB2
+_08179220: .4byte gText_BackupMemoryDamaged
 _08179224: .4byte CB2_GameplayCannotBeContinued
 _08179228:
 	ldr r0, _08179240
@@ -463,7 +463,7 @@ _08179238:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08179240: .4byte gSaveFailedScreenData_085CBE90
+_08179240: .4byte gText_SaveCompletePressA
 _08179244: .4byte CB2_FadeAndReturnToTitleScreen
 	thumb_func_end CB2_WipeSave
 
@@ -498,7 +498,7 @@ _0817927C:
 _08179280: .4byte sSaveFailedClockInfo
 _08179284: .4byte gMain
 _08179288: .4byte sSaveFailedWindowIds
-_0817928C: .4byte gSaveFailedScreenData_085CBDF7
+_0817928C: .4byte gText_GamePlayCannotBeContinued
 _08179290: .4byte VBlankCB_SaveFailedScreen + 1
 _08179294: .4byte CB2_FadeAndReturnToTitleScreen
 	thumb_func_end CB2_GameplayCannotBeContinued

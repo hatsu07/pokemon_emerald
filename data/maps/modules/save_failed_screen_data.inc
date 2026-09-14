@@ -1,6 +1,5 @@
 	@ pret/pokeemerald-jp direct xref for 0x084E8360: save_failed_screen.s: CB2_SaveFailedScreen
-	.globl gSaveFailedScreenData_084E8360
-gSaveFailedScreenData_084E8360: @ 0x084E8360
+	.globl gTextWindowFramePalette_0 @ 0x084E8360
 	@ Text window frame palettes: 20 entries, each 16 RGB5 colors (0x20 bytes).
 gTextWindowFramePalette_0: @ 0x084E8360
 	rodata_rgb5 12, 24, 12 @ [00] raw=0x330C
