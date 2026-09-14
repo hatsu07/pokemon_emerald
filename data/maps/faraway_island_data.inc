@@ -1,6 +1,7 @@
 	@ pret/pokeemerald-jp direct xref for 0x084E4E1C: faraway_island.s: SetMewAboveGrass
-	.globl gFarawayIslandData_084E4E1C
-gFarawayIslandData_084E4E1C:
+	.globl gSpritePalette_GeneralFieldEffect1
+gSpritePalette_GeneralFieldEffect1:
+	@ upstream general field-effect SpritePalette used by SetMewAboveGrass
 	@ analyzed canonical ROM range 0x084E4E1C-0x084E5B2F
 sFieldEffectObjectTemplatesAndSupport: @ 0x084E4E1C
 	@ 37 struct SpriteTemplate objects used by field effects.

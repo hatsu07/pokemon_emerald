@@ -134,15 +134,15 @@ sAssertExpr_TrainerHillSetIdZero: @ 0x085FAF18
 	@ ANALYSIS: U8_DATA size=0x10 bytes=16
 	.byte 0x74, 0x74, 0x64, 0x61, 0x74, 0x61, 0x2D, 0x3E, 0x69, 0x64, 0x20, 0x3D, 0x3D, 0x20, 0x30, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085FAF28: faraway_island.s: GetMewMoveDirection
-	.globl gFarawayIslandData_085FAF28
-gFarawayIslandData_085FAF28: @ 0x085FAF28
+	.globl sFarawayIslandRockCoords
+sFarawayIslandRockCoords: @ 0x085FAF28
+	@ upstream sFarawayIslandRockCoords[4][2]; full 16-byte table continues through 0x085FAF37
+	@ the old 0x085FAF2A label was only base + 2 (the first Y coordinate), not a separate object
 	@ analyzed canonical ROM range 0x085FAF28-0x085FAF29
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x15, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085FAF2A: faraway_island.s: GetMewMoveDirection
-	.globl gFarawayIslandData_085FAF2A
-gFarawayIslandData_085FAF2A: @ 0x085FAF2A
 	@ analyzed canonical ROM range 0x085FAF2A-0x085FAF37
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xE entries=7
