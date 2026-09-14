@@ -57,7 +57,7 @@ _081BAAE0: .4byte gBattleControllerExecFlags
 _081BAAE4: .4byte gBitTable
 _081BAAE8: .4byte gActiveBattler
 _081BAAEC: .4byte gBattleBufferA
-_081BAAF0: .4byte gBattleControllerPlayerPartnerData_085E732C
+_081BAAF0: .4byte sPlayerPartnerBufferCommands
 _081BAAF4:
 	bl PlayerPartnerBufferExecCompleted
 _081BAAF8:
