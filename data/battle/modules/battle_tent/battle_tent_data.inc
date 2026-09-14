@@ -9,8 +9,9 @@ sVerdanturfTentFuncs: @ 0x085E196C
 	.4byte SetRandomVerdanturfTentPrize
 	.4byte GiveVerdanturfTentPrize
 	@ pret/pokeemerald-jp direct xref for 0x085E198C: battle_tent.s: SetRandomVerdanturfTentPrize
-	.globl gBattleTentData_085E198C
-gBattleTentData_085E198C: @ 0x085E198C
+	.globl sVerdanturfTentRewards
+sVerdanturfTentRewards: @ 0x085E198C
+	@ upstream one-entry Verdanturf Battle Tent reward table (ITEM_NEST_BALL)
 	@ analyzed canonical ROM range 0x085E198C-0x085E198F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
@@ -25,8 +26,9 @@ sFallarborTentFuncs: @ 0x085E1990
 	.4byte GiveFallarborTentPrize
 	.4byte BufferFallarborTentTrainerName
 	@ pret/pokeemerald-jp direct xref for 0x085E19AC: battle_tent.s: SetRandomFallarborTentPrize
-	.globl gBattleTentData_085E19AC
-gBattleTentData_085E19AC: @ 0x085E19AC
+	.globl sFallarborTentRewards
+sFallarborTentRewards: @ 0x085E19AC
+	@ upstream one-entry Fallarbor Battle Tent reward table (ITEM_HYPER_POTION)
 	@ analyzed canonical ROM range 0x085E19AC-0x085E19AF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
@@ -44,8 +46,9 @@ sSlateportTentFuncs: @ 0x085E19B0
 	.4byte SlateportTent_GenerateOpponentMons
 	.4byte SlateportTent_GenerateInitialRentalMons
 	@ pret/pokeemerald-jp direct xref for 0x085E19D8: battle_tent.s: SetRandomSlateportTentPrize
-	.globl gBattleTentData_085E19D8
-gBattleTentData_085E19D8: @ 0x085E19D8
+	.globl sSlateportTentRewards
+sSlateportTentRewards: @ 0x085E19D8
+	@ upstream one-entry Slateport Battle Tent reward table (ITEM_FULL_HEAL)
 	@ analyzed canonical ROM range 0x085E19D8-0x085E19DB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4

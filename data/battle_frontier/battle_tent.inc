@@ -939,8 +939,6 @@ gFallarborBattleTentMons: @ 0x085BE5E0
 	semantic_facility_mon SPECIES_CACNEA, MOVE_SANDSTORM, MOVE_NEEDLE_ARM, MOVE_TEETER_DANCE, MOVE_LEECH_SEED, BATTLE_FRONTIER_ITEM_BRIGHT_POWDER, (F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP), NATURE_ADAMANT
 
 	@ Compatibility aliases for previous generated labels.
-	.globl gBattleTentData_085BC650
-	.set gBattleTentData_085BC650, gSlateportBattleTentTrainerMons_Jolie
 
 	@ No relocatable GAS .if size assertions are used here.
 	@ Preflight reconstructs the full 0x2260-byte region against baserom.gba,

@@ -193,7 +193,7 @@ SetRandomVerdanturfTentPrize:
 	bx r0
 	.align 2, 0
 _081B97BC: .4byte gSaveBlock2Ptr
-_081B97C0: .4byte gBattleTentData_085E198C
+_081B97C0: .4byte sVerdanturfTentRewards
 _081B97C4: .4byte 0x00000E6A
 	thumb_func_end SetRandomVerdanturfTentPrize
 
@@ -383,7 +383,7 @@ SetRandomFallarborTentPrize:
 	bx r0
 	.align 2, 0
 _081B992C: .4byte gSaveBlock2Ptr
-_081B9930: .4byte gBattleTentData_085E19AC
+_081B9930: .4byte sFallarborTentRewards
 _081B9934: .4byte 0x00000E6C
 	thumb_func_end SetRandomFallarborTentPrize
 
@@ -587,7 +587,7 @@ SetRandomSlateportTentPrize:
 	bx r0
 	.align 2, 0
 _081B9AB4: .4byte gSaveBlock2Ptr
-_081B9AB8: .4byte gBattleTentData_085E19D8
+_081B9AB8: .4byte sSlateportTentRewards
 _081B9ABC: .4byte 0x00000E6E
 	thumb_func_end SetRandomSlateportTentPrize
 
