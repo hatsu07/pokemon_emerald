@@ -415,7 +415,7 @@ _080AABBC:
 	b _080AABE2
 	.align 2, 0
 _080AABD0: .4byte sFieldWeatherWork1
-_080AABD4: .4byte gFieldWeatherData_08526EEC
+_080AABD4: .4byte sBasePaletteColorMapTypes
 _080AABD8: .4byte gWeather + 0x460
 _080AABDC: .4byte 0xFFFFFDA0
 _080AABE0:

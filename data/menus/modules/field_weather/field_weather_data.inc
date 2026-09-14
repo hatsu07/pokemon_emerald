@@ -2154,14 +2154,16 @@ gWeatherPalStateFuncs: @ 0x08526EDC
 	.if (. - gWeatherPalStateFuncs) != 0x10
 	.error "gWeatherPalStateFuncs size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x08526EEC: field_weather.s: BuildGammaShiftTables, PreservePaletteInWeather, ResetPreservedPalettesInWeather
-	.globl gFieldWeatherData_08526EEC
-gFieldWeatherData_08526EEC: @ 0x08526EEC
-	@ analyzed canonical ROM range 0x08526EEC-0x08526F0B
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x20 entries=16
+	@ Base color-map type for each of the 16 BG and 16 OBJ palettes.
+	@ Upstream canonical: static const u8 ALIGNED(2) sBasePaletteColorMapTypes[32].
+	@ This split-ASM tree keeps the original bytes packed as .2byte values.
+	.globl sBasePaletteColorMapTypes
+sBasePaletteColorMapTypes: @ 0x08526EEC
 	.2byte 0x0101, 0x0101, 0x0101, 0x0101, 0x0101, 0x0101, 0x0101, 0x0000
 	.2byte 0x0102, 0x0202, 0x0202, 0x0101, 0x0101, 0x0102, 0x0101, 0x0101
+	.if (. - sBasePaletteColorMapTypes) != 0x20
+	.error "sBasePaletteColorMapTypes must remain 32 bytes"
+	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08526F0C: field_weather.s: StartWeather; ice.s: AnimTask_Haze1, AnimTask_LoadMistTiles
 	.globl gFogPalette
 gFogPalette: @ 0x08526F0C

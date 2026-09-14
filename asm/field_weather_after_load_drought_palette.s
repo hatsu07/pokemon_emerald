@@ -619,7 +619,7 @@ PreservePaletteInWeather:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ABD18: .4byte gFieldWeatherData_08526EEC
+_080ABD18: .4byte sBasePaletteColorMapTypes
 _080ABD1C: .4byte sFieldEffectPaletteColorMapTypes
 _080ABD20: .4byte sFieldWeatherWork1
 	thumb_func_end PreservePaletteInWeather
@@ -632,6 +632,6 @@ ResetPreservedPalettesInWeather:
 	bx lr
 	.align 2, 0
 _080ABD2C: .4byte sFieldWeatherWork1
-_080ABD30: .4byte gFieldWeatherData_08526EEC
+_080ABD30: .4byte sBasePaletteColorMapTypes
 	thumb_func_end ResetPreservedPalettesInWeather
 
