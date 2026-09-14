@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 492,
   "symbol": "SongHeader_MUS_RG_LAVENDER",
-  "voiceGroup": "VoiceGroup_JP_0862B490",
+  "voiceGroup": "VoiceGroup_MUS_RG_LAVENDER",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0862B490"
+    "voiceGroup": "VoiceGroup_MUS_RG_LAVENDER"
   },
   "preview": {
     "file": "preview.mid",
@@ -2004,7 +2004,7 @@
       "\t.globl SongHeader_MUS_RG_LAVENDER",
       "SongHeader_MUS_RG_LAVENDER: @ 0x088DA58C",
       "\t@ M4A song header: song 492 (MUS_RG_LAVENDER)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_0862B490",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_RG_LAVENDER",
       "\t.4byte SongTrack_MUS_RG_LAVENDER_01",
       "\t.4byte SongTrack_MUS_RG_LAVENDER_02",
       "\t.4byte SongTrack_MUS_RG_LAVENDER_03",

@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 486,
   "symbol": "SongHeader_MUS_RG_ROCKET_HIDEOUT",
-  "voiceGroup": "VoiceGroup_JP_08629474",
+  "voiceGroup": "VoiceGroup_MUS_RG_ROCKET_HIDEOUT",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08629474"
+    "voiceGroup": "VoiceGroup_MUS_RG_ROCKET_HIDEOUT"
   },
   "preview": {
     "file": "preview.mid",
@@ -5157,7 +5157,7 @@
       "\t.globl SongHeader_MUS_RG_ROCKET_HIDEOUT",
       "SongHeader_MUS_RG_ROCKET_HIDEOUT: @ 0x088D6174",
       "\t@ M4A song header: song 486 (MUS_RG_ROCKET_HIDEOUT)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_08629474",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_RG_ROCKET_HIDEOUT",
       "\t.4byte SongTrack_MUS_RG_ROCKET_HIDEOUT_01",
       "\t.4byte SongTrack_MUS_RG_ROCKET_HIDEOUT_02",
       "\t.4byte SongTrack_MUS_RG_ROCKET_HIDEOUT_03",

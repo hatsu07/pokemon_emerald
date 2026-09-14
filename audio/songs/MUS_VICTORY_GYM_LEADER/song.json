@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 354,
   "symbol": "SongHeader_MUS_VICTORY_GYM_LEADER",
-  "voiceGroup": "VoiceGroup_JP_08602690",
+  "voiceGroup": "VoiceGroup_MUS_VICTORY_GYM_LEADER",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08602690"
+    "voiceGroup": "VoiceGroup_MUS_VICTORY_GYM_LEADER"
   },
   "preview": {
     "file": "preview.mid",
@@ -2945,7 +2945,7 @@
       "\t.globl SongHeader_MUS_VICTORY_GYM_LEADER",
       "SongHeader_MUS_VICTORY_GYM_LEADER: @ 0x08872344",
       "\t@ M4A song header: song 354 (MUS_VICTORY_GYM_LEADER)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_08602690",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_VICTORY_GYM_LEADER",
       "\t.4byte SongTrack_MUS_VICTORY_GYM_LEADER_01",
       "\t.4byte SongTrack_MUS_VICTORY_GYM_LEADER_02",
       "\t.4byte SongTrack_MUS_VICTORY_GYM_LEADER_03",

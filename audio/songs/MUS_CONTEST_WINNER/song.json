@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 439,
   "symbol": "SongHeader_MUS_CONTEST_WINNER",
-  "voiceGroup": "VoiceGroup_JP_0861679C",
+  "voiceGroup": "VoiceGroup_MUS_CONTEST_WINNER",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_a1975_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0861679C"
+    "voiceGroup": "VoiceGroup_MUS_CONTEST_WINNER"
   },
   "preview": {
     "file": "preview.mid",
@@ -1224,7 +1224,7 @@
       "\t.globl SongHeader_MUS_CONTEST_WINNER",
       "SongHeader_MUS_CONTEST_WINNER: @ 0x088AEAB0",
       "\t@ M4A song header: song 439 (MUS_CONTEST_WINNER)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_0861679C",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_CONTEST_WINNER",
       "\t.4byte SongTrack_MUS_CONTEST_WINNER_01",
       "\t.4byte SongTrack_MUS_CONTEST_WINNER_02",
       "\t.4byte SongTrack_MUS_CONTEST_WINNER_03",

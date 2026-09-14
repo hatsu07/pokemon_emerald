@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 427,
   "symbol": "SongHeader_MUS_DEWFORD",
-  "voiceGroup": "VoiceGroup_JP_08612794",
+  "voiceGroup": "VoiceGroup_MUS_DEWFORD",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_a1975_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08612794"
+    "voiceGroup": "VoiceGroup_MUS_DEWFORD"
   },
   "preview": {
     "file": "preview.mid",
@@ -2636,7 +2636,7 @@
       "\t.globl SongHeader_MUS_DEWFORD",
       "SongHeader_MUS_DEWFORD: @ 0x088A3F58",
       "\t@ M4A song header: song 427 (MUS_DEWFORD)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_08612794",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_DEWFORD",
       "\t.4byte SongTrack_MUS_DEWFORD_01",
       "\t.4byte SongTrack_MUS_DEWFORD_02",
       "\t.4byte SongTrack_MUS_DEWFORD_03",

@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 511,
   "symbol": "SongHeader_MUS_RG_VS_CHAMPION",
-  "voiceGroup": "VoiceGroup_JP_08631778",
+  "voiceGroup": "VoiceGroup_MUS_RG_VS_CHAMPION",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08631778"
+    "voiceGroup": "VoiceGroup_MUS_RG_VS_CHAMPION"
   },
   "preview": {
     "file": "preview.mid",
@@ -7561,7 +7561,7 @@
       "\t.globl SongHeader_MUS_RG_VS_CHAMPION",
       "SongHeader_MUS_RG_VS_CHAMPION: @ 0x088EFE10",
       "\t@ M4A song header: song 511 (MUS_RG_VS_CHAMPION)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_08631778",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_RG_VS_CHAMPION",
       "\t.4byte SongTrack_MUS_RG_VS_CHAMPION_01",
       "\t.4byte SongTrack_MUS_RG_VS_CHAMPION_02",
       "\t.4byte SongTrack_MUS_RG_VS_CHAMPION_03",

@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 404,
   "symbol": "SongHeader_MUS_POKE_MART",
-  "voiceGroup": "VoiceGroup_JP_0860A1F0",
+  "voiceGroup": "VoiceGroup_MUS_POKE_MART",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0860A1F0"
+    "voiceGroup": "VoiceGroup_MUS_POKE_MART"
   },
   "preview": {
     "file": "preview.mid",
@@ -3285,7 +3285,7 @@
       "\t.globl SongHeader_MUS_POKE_MART",
       "SongHeader_MUS_POKE_MART: @ 0x0888D220",
       "\t@ M4A song header: song 404 (MUS_POKE_MART)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_0860A1F0",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_POKE_MART",
       "\t.4byte SongTrack_MUS_POKE_MART_01",
       "\t.4byte SongTrack_MUS_POKE_MART_02",
       "\t.4byte SongTrack_MUS_POKE_MART_03",

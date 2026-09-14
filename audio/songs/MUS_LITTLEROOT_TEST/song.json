@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 350,
   "symbol": "SongHeader_MUS_LITTLEROOT_TEST",
-  "voiceGroup": "VoiceGroup_JP_08605048",
+  "voiceGroup": "VoiceGroup_MUS_LITTLEROOT_TEST",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08605048"
+    "voiceGroup": "VoiceGroup_MUS_LITTLEROOT_TEST"
   },
   "preview": {
     "file": "preview.mid",
@@ -1729,7 +1729,7 @@
       "\t.globl SongHeader_MUS_LITTLEROOT_TEST",
       "SongHeader_MUS_LITTLEROOT_TEST: @ 0x08870718",
       "\t@ M4A song header: song 350 (MUS_LITTLEROOT_TEST)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_08605048",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_LITTLEROOT_TEST",
       "\t.4byte SongTrack_MUS_LITTLEROOT_TEST_01",
       "\t.4byte SongTrack_MUS_LITTLEROOT_TEST_02",
       "\t.4byte SongTrack_MUS_LITTLEROOT_TEST_03",

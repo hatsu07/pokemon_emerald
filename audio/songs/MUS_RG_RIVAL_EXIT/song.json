@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 528,
   "symbol": "SongHeader_MUS_RG_RIVAL_EXIT",
-  "voiceGroup": "VoiceGroup_JP_08637028",
+  "voiceGroup": "VoiceGroup_MUS_RG_RivalEncounterExit",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_f60_c6_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08637028"
+    "voiceGroup": "VoiceGroup_MUS_RG_RivalEncounterExit"
   },
   "preview": {
     "file": "preview.mid",
@@ -1438,7 +1438,7 @@
       "\t.globl SongHeader_MUS_RG_RIVAL_EXIT",
       "SongHeader_MUS_RG_RIVAL_EXIT: @ 0x088FC650",
       "\t@ M4A song header: song 528 (MUS_RG_RIVAL_EXIT)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_08637028",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_RG_RivalEncounterExit",
       "\t.4byte SongTrack_MUS_RG_RIVAL_EXIT_01",
       "\t.4byte SongTrack_MUS_RG_RIVAL_EXIT_02",
       "\t.4byte SongTrack_MUS_RG_RIVAL_EXIT_03",

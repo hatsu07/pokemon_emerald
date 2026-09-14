@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 469,
   "symbol": "SongHeader_MUS_B_FACTORY",
-  "voiceGroup": "VoiceGroup_JP_08620774",
+  "voiceGroup": "VoiceGroup_MUS_B_FACTORY",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08620774"
+    "voiceGroup": "VoiceGroup_MUS_B_FACTORY"
   },
   "preview": {
     "file": "preview.mid",
@@ -5484,7 +5484,7 @@
       "\t.globl SongHeader_MUS_B_FACTORY",
       "SongHeader_MUS_B_FACTORY: @ 0x088C6968",
       "\t@ M4A song header: song 469 (MUS_B_FACTORY)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_08620774",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_B_FACTORY",
       "\t.4byte SongTrack_MUS_B_FACTORY_01",
       "\t.4byte SongTrack_MUS_B_FACTORY_02",
       "\t.4byte SongTrack_MUS_B_FACTORY_03",

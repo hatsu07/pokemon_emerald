@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 481,
   "symbol": "SongHeader_MUS_VS_RIVAL",
-  "voiceGroup": "VoiceGroup_JP_08623E10",
+  "voiceGroup": "VoiceGroup_MUS_VS_RIVAL",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 1,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08623E10"
+    "voiceGroup": "VoiceGroup_MUS_VS_RIVAL"
   },
   "preview": {
     "file": "preview.mid",
@@ -2240,7 +2240,7 @@
       "\t.globl SongHeader_MUS_VS_RIVAL",
       "SongHeader_MUS_VS_RIVAL: @ 0x088D1658",
       "\t@ M4A song header: song 481 (MUS_VS_RIVAL)",
-      "\tm4a_song_header 8, 0, 1, 0xB2, VoiceGroup_JP_08623E10",
+      "\tm4a_song_header 8, 0, 1, 0xB2, VoiceGroup_MUS_VS_RIVAL",
       "\t.4byte SongTrack_MUS_VS_RIVAL_01",
       "\t.4byte SongTrack_MUS_VS_RIVAL_02",
       "\t.4byte SongTrack_MUS_VS_RIVAL_03",

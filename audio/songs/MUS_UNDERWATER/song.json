@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 411,
   "symbol": "SongHeader_MUS_UNDERWATER",
-  "voiceGroup": "VoiceGroup_JP_0860C968",
+  "voiceGroup": "VoiceGroup_MUS_UNDERWATER",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0860C968"
+    "voiceGroup": "VoiceGroup_MUS_UNDERWATER"
   },
   "preview": {
     "file": "preview.mid",
@@ -3808,7 +3808,7 @@
       "\t.globl SongHeader_MUS_UNDERWATER",
       "SongHeader_MUS_UNDERWATER: @ 0x08894AEC",
       "\t@ M4A song header: song 411 (MUS_UNDERWATER)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_0860C968",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_UNDERWATER",
       "\t.4byte SongTrack_MUS_UNDERWATER_01",
       "\t.4byte SongTrack_MUS_UNDERWATER_02",
       "\t.4byte SongTrack_MUS_UNDERWATER_03",

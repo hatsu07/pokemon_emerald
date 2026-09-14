@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 38,
   "symbol": "SongHeader_SE_CONTEST_CONDITION_LOSE",
-  "voiceGroup": "VoiceGroup_JP_08624C14",
+  "voiceGroup": "VoiceGroup_SE_SystemAndUI",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 4,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08624C14"
+    "voiceGroup": "VoiceGroup_SE_SystemAndUI"
   },
   "preview": {
     "file": "preview.mid",
@@ -87,7 +87,7 @@
       "\t.globl SongHeader_SE_CONTEST_CONDITION_LOSE",
       "SongHeader_SE_CONTEST_CONDITION_LOSE: @ 0x08868B5C",
       "\t@ M4A song header: song 38 (SE_CONTEST_CONDITION_LOSE)",
-      "\tm4a_song_header 1, 0, 4, 0xB2, VoiceGroup_JP_08624C14",
+      "\tm4a_song_header 1, 0, 4, 0xB2, VoiceGroup_SE_SystemAndUI",
       "\t.4byte SongTrack_SE_CONTEST_CONDITION_LOSE_01"
     ]
   },

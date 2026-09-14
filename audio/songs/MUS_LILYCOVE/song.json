@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 408,
   "symbol": "SongHeader_MUS_LILYCOVE",
-  "voiceGroup": "VoiceGroup_JP_0860B768",
+  "voiceGroup": "VoiceGroup_MUS_LILYCOVE",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0860B768"
+    "voiceGroup": "VoiceGroup_MUS_LILYCOVE"
   },
   "preview": {
     "file": "preview.mid",
@@ -2970,7 +2970,7 @@
       "\t.globl SongHeader_MUS_LILYCOVE",
       "SongHeader_MUS_LILYCOVE: @ 0x08892198",
       "\t@ M4A song header: song 408 (MUS_LILYCOVE)",
-      "\tm4a_song_header 6, 0, 0, 0xB2, VoiceGroup_JP_0860B768",
+      "\tm4a_song_header 6, 0, 0, 0xB2, VoiceGroup_MUS_LILYCOVE",
       "\t.4byte SongTrack_MUS_LILYCOVE_01",
       "\t.4byte SongTrack_MUS_LILYCOVE_02",
       "\t.4byte SongTrack_MUS_LILYCOVE_03",

@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 466,
   "symbol": "SongHeader_MUS_OBTAIN_SYMBOL",
-  "voiceGroup": "VoiceGroup_JP_0861D09C",
+  "voiceGroup": "VoiceGroup_MUS_BattleFrontier",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 5,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0861D09C"
+    "voiceGroup": "VoiceGroup_MUS_BattleFrontier"
   },
   "preview": {
     "file": "preview.mid",
@@ -771,7 +771,7 @@
       "\t.globl SongHeader_MUS_OBTAIN_SYMBOL",
       "SongHeader_MUS_OBTAIN_SYMBOL: @ 0x088C2144",
       "\t@ M4A song header: song 466 (MUS_OBTAIN_SYMBOL)",
-      "\tm4a_song_header 9, 0, 5, 0xB2, VoiceGroup_JP_0861D09C",
+      "\tm4a_song_header 9, 0, 5, 0xB2, VoiceGroup_MUS_BattleFrontier",
       "\t.4byte SongTrack_MUS_OBTAIN_SYMBOL_01",
       "\t.4byte SongTrack_MUS_OBTAIN_SYMBOL_02",
       "\t.4byte SongTrack_MUS_OBTAIN_SYMBOL_03",

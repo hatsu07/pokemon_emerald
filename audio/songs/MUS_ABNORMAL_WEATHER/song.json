@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 443,
   "symbol": "SongHeader_MUS_ABNORMAL_WEATHER",
-  "voiceGroup": "VoiceGroup_JP_08617F9C",
+  "voiceGroup": "VoiceGroup_MUS_ABNORMAL_WEATHER",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_b077_f_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08617F9C"
+    "voiceGroup": "VoiceGroup_MUS_ABNORMAL_WEATHER"
   },
   "preview": {
     "file": "preview.mid",
@@ -1069,7 +1069,7 @@
       "\t.globl SongHeader_MUS_ABNORMAL_WEATHER",
       "SongHeader_MUS_ABNORMAL_WEATHER: @ 0x088B1758",
       "\t@ M4A song header: song 443 (MUS_ABNORMAL_WEATHER)",
-      "\tm4a_song_header 6, 0, 0, 0xB2, VoiceGroup_JP_08617F9C",
+      "\tm4a_song_header 6, 0, 0, 0xB2, VoiceGroup_MUS_ABNORMAL_WEATHER",
       "\t.4byte SongTrack_MUS_ABNORMAL_WEATHER_01",
       "\t.4byte SongTrack_MUS_ABNORMAL_WEATHER_02",
       "\t.4byte SongTrack_MUS_ABNORMAL_WEATHER_03",

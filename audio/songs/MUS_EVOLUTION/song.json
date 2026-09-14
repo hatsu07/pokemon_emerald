@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 377,
   "symbol": "SongHeader_MUS_EVOLUTION",
-  "voiceGroup": "VoiceGroup_JP_08602EC4",
+  "voiceGroup": "VoiceGroup_MUS_Evolution",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08602EC4"
+    "voiceGroup": "VoiceGroup_MUS_Evolution"
   },
   "preview": {
     "file": "preview.mid",
@@ -845,7 +845,7 @@
       "\t.globl SongHeader_MUS_EVOLUTION",
       "SongHeader_MUS_EVOLUTION: @ 0x0887D45C",
       "\t@ M4A song header: song 377 (MUS_EVOLUTION)",
-      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_JP_08602EC4",
+      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_MUS_Evolution",
       "\t.4byte SongTrack_MUS_EVOLUTION_01",
       "\t.4byte SongTrack_MUS_EVOLUTION_02",
       "\t.4byte SongTrack_MUS_EVOLUTION_03",

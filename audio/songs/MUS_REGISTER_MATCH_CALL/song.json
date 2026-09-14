@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 460,
   "symbol": "SongHeader_MUS_REGISTER_MATCH_CALL",
-  "voiceGroup": "VoiceGroup_JP_0861DBAC",
+  "voiceGroup": "VoiceGroup_MUS_REGISTER_MATCH_CALL",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 5,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0861DBAC"
+    "voiceGroup": "VoiceGroup_MUS_REGISTER_MATCH_CALL"
   },
   "preview": {
     "file": "preview.mid",
@@ -248,7 +248,7 @@
       "\t.globl SongHeader_MUS_REGISTER_MATCH_CALL",
       "SongHeader_MUS_REGISTER_MATCH_CALL: @ 0x088BC9C8",
       "\t@ M4A song header: song 460 (MUS_REGISTER_MATCH_CALL)",
-      "\tm4a_song_header 5, 0, 5, 0xB2, VoiceGroup_JP_0861DBAC",
+      "\tm4a_song_header 5, 0, 5, 0xB2, VoiceGroup_MUS_REGISTER_MATCH_CALL",
       "\t.4byte SongTrack_MUS_REGISTER_MATCH_CALL_01",
       "\t.4byte SongTrack_MUS_REGISTER_MATCH_CALL_02",
       "\t.4byte SongTrack_MUS_REGISTER_MATCH_CALL_03",

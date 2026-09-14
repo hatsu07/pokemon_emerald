@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 551,
   "symbol": "SongHeader_MUS_RG_VS_DEOXYS",
-  "voiceGroup": "VoiceGroup_JP_08639F08",
+  "voiceGroup": "VoiceGroup_MUS_RG_VS_DEOXYS",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_f60_c6_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08639F08"
+    "voiceGroup": "VoiceGroup_MUS_RG_VS_DEOXYS"
   },
   "preview": {
     "file": "preview.mid",
@@ -5761,7 +5761,7 @@
       "\t.globl SongHeader_MUS_RG_VS_DEOXYS",
       "SongHeader_MUS_RG_VS_DEOXYS: @ 0x0890A7E4",
       "\t@ M4A song header: song 551 (MUS_RG_VS_DEOXYS)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_08639F08",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_RG_VS_DEOXYS",
       "\t.4byte SongTrack_MUS_RG_VS_DEOXYS_01",
       "\t.4byte SongTrack_MUS_RG_VS_DEOXYS_02",
       "\t.4byte SongTrack_MUS_RG_VS_DEOXYS_03",

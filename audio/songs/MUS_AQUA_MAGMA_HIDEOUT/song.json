@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 430,
   "symbol": "SongHeader_MUS_AQUA_MAGMA_HIDEOUT",
-  "voiceGroup": "VoiceGroup_JP_08613994",
+  "voiceGroup": "VoiceGroup_MUS_AQUA_MAGMA_HIDEOUT",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_a1975_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08613994"
+    "voiceGroup": "VoiceGroup_MUS_AQUA_MAGMA_HIDEOUT"
   },
   "preview": {
     "file": "preview.mid",
@@ -1501,7 +1501,7 @@
       "\t.globl SongHeader_MUS_AQUA_MAGMA_HIDEOUT",
       "SongHeader_MUS_AQUA_MAGMA_HIDEOUT: @ 0x088A6394",
       "\t@ M4A song header: song 430 (MUS_AQUA_MAGMA_HIDEOUT)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_08613994",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_AQUA_MAGMA_HIDEOUT",
       "\t.4byte SongTrack_MUS_AQUA_MAGMA_HIDEOUT_01",
       "\t.4byte SongTrack_MUS_AQUA_MAGMA_HIDEOUT_02",
       "\t.4byte SongTrack_MUS_AQUA_MAGMA_HIDEOUT_03",

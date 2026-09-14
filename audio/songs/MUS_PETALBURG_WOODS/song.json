@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 366,
   "symbol": "SongHeader_MUS_PETALBURG_WOODS",
-  "voiceGroup": "VoiceGroup_JP_08600EE4",
+  "voiceGroup": "VoiceGroup_MUS_PETALBURG_WOODS",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08600EE4"
+    "voiceGroup": "VoiceGroup_MUS_PETALBURG_WOODS"
   },
   "preview": {
     "file": "preview.mid",
@@ -1585,7 +1585,7 @@
       "\t.globl SongHeader_MUS_PETALBURG_WOODS",
       "SongHeader_MUS_PETALBURG_WOODS: @ 0x08879DA8",
       "\t@ M4A song header: song 366 (MUS_PETALBURG_WOODS)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_08600EE4",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_PETALBURG_WOODS",
       "\t.4byte SongTrack_MUS_PETALBURG_WOODS_01",
       "\t.4byte SongTrack_MUS_PETALBURG_WOODS_02",
       "\t.4byte SongTrack_MUS_PETALBURG_WOODS_03",

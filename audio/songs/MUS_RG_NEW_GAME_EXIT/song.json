@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 537,
   "symbol": "SongHeader_MUS_RG_NEW_GAME_EXIT",
-  "voiceGroup": "VoiceGroup_JP_086390E0",
+  "voiceGroup": "VoiceGroup_MUS_RG_NewGame",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_f60_c6_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_086390E0"
+    "voiceGroup": "VoiceGroup_MUS_RG_NewGame"
   },
   "preview": {
     "file": "preview.mid",
@@ -187,7 +187,7 @@
       "\t.globl SongHeader_MUS_RG_NEW_GAME_EXIT",
       "SongHeader_MUS_RG_NEW_GAME_EXIT: @ 0x088FDF84",
       "\t@ M4A song header: song 537 (MUS_RG_NEW_GAME_EXIT)",
-      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_JP_086390E0",
+      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_MUS_RG_NewGame",
       "\t.4byte SongTrack_MUS_RG_NEW_GAME_EXIT_01",
       "\t.4byte SongTrack_MUS_RG_NEW_GAME_EXIT_02",
       "\t.4byte SongTrack_MUS_RG_NEW_GAME_EXIT_03",

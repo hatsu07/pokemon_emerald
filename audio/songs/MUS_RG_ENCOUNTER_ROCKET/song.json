@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 495,
   "symbol": "SongHeader_MUS_RG_ENCOUNTER_ROCKET",
-  "voiceGroup": "VoiceGroup_JP_0862C0C0",
+  "voiceGroup": "VoiceGroup_MUS_RG_ENCOUNTER_ROCKET",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0862C0C0"
+    "voiceGroup": "VoiceGroup_MUS_RG_ENCOUNTER_ROCKET"
   },
   "preview": {
     "file": "preview.mid",
@@ -719,7 +719,7 @@
       "\t.globl SongHeader_MUS_RG_ENCOUNTER_ROCKET",
       "SongHeader_MUS_RG_ENCOUNTER_ROCKET: @ 0x088DB5B4",
       "\t@ M4A song header: song 495 (MUS_RG_ENCOUNTER_ROCKET)",
-      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_JP_0862C0C0",
+      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_MUS_RG_ENCOUNTER_ROCKET",
       "\t.4byte SongTrack_MUS_RG_ENCOUNTER_ROCKET_01",
       "\t.4byte SongTrack_MUS_RG_ENCOUNTER_ROCKET_02",
       "\t.4byte SongTrack_MUS_RG_ENCOUNTER_ROCKET_03",

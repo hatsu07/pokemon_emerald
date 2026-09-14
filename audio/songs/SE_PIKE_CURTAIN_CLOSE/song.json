@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 267,
   "symbol": "SongHeader_SE_PIKE_CURTAIN_CLOSE",
-  "voiceGroup": "VoiceGroup_JP_08627C74",
+  "voiceGroup": "VoiceGroup_SE_FRLGAndFrontier",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 5,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08627C74"
+    "voiceGroup": "VoiceGroup_SE_FRLGAndFrontier"
   },
   "preview": {
     "file": "preview.mid",
@@ -205,7 +205,7 @@
       "\t.globl SongHeader_SE_PIKE_CURTAIN_CLOSE",
       "SongHeader_SE_PIKE_CURTAIN_CLOSE: @ 0x0886FC04",
       "\t@ M4A song header: song 267 (SE_PIKE_CURTAIN_CLOSE)",
-      "\tm4a_song_header 3, 0, 5, 0xB2, VoiceGroup_JP_08627C74",
+      "\tm4a_song_header 3, 0, 5, 0xB2, VoiceGroup_SE_FRLGAndFrontier",
       "\t.4byte SongTrack_SE_PIKE_CURTAIN_CLOSE_01",
       "\t.4byte SongTrack_SE_PIKE_CURTAIN_CLOSE_02",
       "\t.4byte SongTrack_SE_PIKE_CURTAIN_CLOSE_03"

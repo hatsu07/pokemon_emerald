@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 477,
   "symbol": "SongHeader_MUS_VS_GYM_LEADER",
-  "voiceGroup": "VoiceGroup_JP_08622BD4",
+  "voiceGroup": "VoiceGroup_MUS_VS_GYM_LEADER",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 1,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08622BD4"
+    "voiceGroup": "VoiceGroup_MUS_VS_GYM_LEADER"
   },
   "preview": {
     "file": "preview.mid",
@@ -2443,7 +2443,7 @@
       "\t.globl SongHeader_MUS_VS_GYM_LEADER",
       "SongHeader_MUS_VS_GYM_LEADER: @ 0x088CEABC",
       "\t@ M4A song header: song 477 (MUS_VS_GYM_LEADER)",
-      "\tm4a_song_header 8, 0, 1, 0xB2, VoiceGroup_JP_08622BD4",
+      "\tm4a_song_header 8, 0, 1, 0xB2, VoiceGroup_MUS_VS_GYM_LEADER",
       "\t.4byte SongTrack_MUS_VS_GYM_LEADER_01",
       "\t.4byte SongTrack_MUS_VS_GYM_LEADER_02",
       "\t.4byte SongTrack_MUS_VS_GYM_LEADER_03",

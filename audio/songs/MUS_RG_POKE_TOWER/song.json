@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 518,
   "symbol": "SongHeader_MUS_RG_POKE_TOWER",
-  "voiceGroup": "VoiceGroup_JP_08633DF4",
+  "voiceGroup": "VoiceGroup_MUS_RG_PokeFluteTower",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08633DF4"
+    "voiceGroup": "VoiceGroup_MUS_RG_PokeFluteTower"
   },
   "preview": {
     "file": "preview.mid",
@@ -1613,7 +1613,7 @@
       "\t.globl SongHeader_MUS_RG_POKE_TOWER",
       "SongHeader_MUS_RG_POKE_TOWER: @ 0x088F46E4",
       "\t@ M4A song header: song 518 (MUS_RG_POKE_TOWER)",
-      "\tm4a_song_header 6, 0, 0, 0xB2, VoiceGroup_JP_08633DF4",
+      "\tm4a_song_header 6, 0, 0, 0xB2, VoiceGroup_MUS_RG_PokeFluteTower",
       "\t.4byte SongTrack_MUS_RG_POKE_TOWER_01",
       "\t.4byte SongTrack_MUS_RG_POKE_TOWER_02",
       "\t.4byte SongTrack_MUS_RG_POKE_TOWER_03",

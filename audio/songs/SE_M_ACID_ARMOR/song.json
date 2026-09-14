@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 218,
   "symbol": "SongHeader_SE_M_ACID_ARMOR",
-  "voiceGroup": "VoiceGroup_JP_08625214",
+  "voiceGroup": "VoiceGroup_SE_FieldBattleAndMoves",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 4,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08625214"
+    "voiceGroup": "VoiceGroup_SE_FieldBattleAndMoves"
   },
   "preview": {
     "file": "preview.mid",
@@ -241,7 +241,7 @@
       "\t.globl SongHeader_SE_M_ACID_ARMOR",
       "SongHeader_SE_M_ACID_ARMOR: @ 0x0886DD60",
       "\t@ M4A song header: song 218 (SE_M_ACID_ARMOR)",
-      "\tm4a_song_header 1, 0, 4, 0xB2, VoiceGroup_JP_08625214",
+      "\tm4a_song_header 1, 0, 4, 0xB2, VoiceGroup_SE_FieldBattleAndMoves",
       "\t.4byte SongTrack_SE_M_ACID_ARMOR_01"
     ]
   },

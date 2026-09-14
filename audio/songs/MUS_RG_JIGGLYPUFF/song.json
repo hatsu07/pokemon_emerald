@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 488,
   "symbol": "SongHeader_MUS_RG_JIGGLYPUFF",
-  "voiceGroup": "VoiceGroup_JP_08629EAC",
+  "voiceGroup": "VoiceGroup_MUS_RG_JIGGLYPUFF",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 5,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08629EAC"
+    "voiceGroup": "VoiceGroup_MUS_RG_JIGGLYPUFF"
   },
   "preview": {
     "file": "preview.mid",
@@ -541,7 +541,7 @@
       "\t.globl SongHeader_MUS_RG_JIGGLYPUFF",
       "SongHeader_MUS_RG_JIGGLYPUFF: @ 0x088D6E18",
       "\t@ M4A song header: song 488 (MUS_RG_JIGGLYPUFF)",
-      "\tm4a_song_header 4, 0, 5, 0xB2, VoiceGroup_JP_08629EAC",
+      "\tm4a_song_header 4, 0, 5, 0xB2, VoiceGroup_MUS_RG_JIGGLYPUFF",
       "\t.4byte SongTrack_MUS_RG_JIGGLYPUFF_01",
       "\t.4byte SongTrack_MUS_RG_JIGGLYPUFF_02",
       "\t.4byte SongTrack_MUS_RG_JIGGLYPUFF_03",

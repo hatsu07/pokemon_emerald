@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 406,
   "symbol": "SongHeader_MUS_MT_CHIMNEY",
-  "voiceGroup": "VoiceGroup_JP_0860AB68",
+  "voiceGroup": "VoiceGroup_MUS_MT_CHIMNEY",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0860AB68"
+    "voiceGroup": "VoiceGroup_MUS_MT_CHIMNEY"
   },
   "preview": {
     "file": "preview.mid",
@@ -6235,7 +6235,7 @@
       "\t.globl SongHeader_MUS_MT_CHIMNEY",
       "SongHeader_MUS_MT_CHIMNEY: @ 0x08890934",
       "\t@ M4A song header: song 406 (MUS_MT_CHIMNEY)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_0860AB68",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_MT_CHIMNEY",
       "\t.4byte SongTrack_MUS_MT_CHIMNEY_01",
       "\t.4byte SongTrack_MUS_MT_CHIMNEY_02",
       "\t.4byte SongTrack_MUS_MT_CHIMNEY_03",

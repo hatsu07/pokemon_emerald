@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 461,
   "symbol": "SongHeader_MUS_B_PYRAMID",
-  "voiceGroup": "VoiceGroup_JP_0861DF90",
+  "voiceGroup": "VoiceGroup_MUS_B_PYRAMID",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0861DF90"
+    "voiceGroup": "VoiceGroup_MUS_B_PYRAMID"
   },
   "preview": {
     "file": "preview.mid",
@@ -6118,7 +6118,7 @@
       "\t.globl SongHeader_MUS_B_PYRAMID",
       "SongHeader_MUS_B_PYRAMID: @ 0x088BEC64",
       "\t@ M4A song header: song 461 (MUS_B_PYRAMID)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_0861DF90",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_B_PYRAMID",
       "\t.4byte SongTrack_MUS_B_PYRAMID_01",
       "\t.4byte SongTrack_MUS_B_PYRAMID_02",
       "\t.4byte SongTrack_MUS_B_PYRAMID_03",

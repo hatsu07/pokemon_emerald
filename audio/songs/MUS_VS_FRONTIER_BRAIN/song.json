@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 471,
   "symbol": "SongHeader_MUS_VS_FRONTIER_BRAIN",
-  "voiceGroup": "VoiceGroup_JP_08621374",
+  "voiceGroup": "VoiceGroup_MUS_VS_FRONTIER_BRAIN",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 1,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08621374"
+    "voiceGroup": "VoiceGroup_MUS_VS_FRONTIER_BRAIN"
   },
   "preview": {
     "file": "preview.mid",
@@ -7744,7 +7744,7 @@
       "\t.globl SongHeader_MUS_VS_FRONTIER_BRAIN",
       "SongHeader_MUS_VS_FRONTIER_BRAIN: @ 0x088C97A8",
       "\t@ M4A song header: song 471 (MUS_VS_FRONTIER_BRAIN)",
-      "\tm4a_song_header 10, 0, 1, 0xB2, VoiceGroup_JP_08621374",
+      "\tm4a_song_header 10, 0, 1, 0xB2, VoiceGroup_MUS_VS_FRONTIER_BRAIN",
       "\t.4byte SongTrack_MUS_VS_FRONTIER_BRAIN_01",
       "\t.4byte SongTrack_MUS_VS_FRONTIER_BRAIN_02",
       "\t.4byte SongTrack_MUS_VS_FRONTIER_BRAIN_03",

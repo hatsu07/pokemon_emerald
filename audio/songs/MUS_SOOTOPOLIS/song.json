@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 445,
   "symbol": "SongHeader_MUS_SOOTOPOLIS",
-  "voiceGroup": "VoiceGroup_JP_08618B9C",
+  "voiceGroup": "VoiceGroup_MUS_SOOTOPOLIS",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_b077_f_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08618B9C"
+    "voiceGroup": "VoiceGroup_MUS_SOOTOPOLIS"
   },
   "preview": {
     "file": "preview.mid",
@@ -3105,7 +3105,7 @@
       "\t.globl SongHeader_MUS_SOOTOPOLIS",
       "SongHeader_MUS_SOOTOPOLIS: @ 0x088B2B10",
       "\t@ M4A song header: song 445 (MUS_SOOTOPOLIS)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_08618B9C",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_SOOTOPOLIS",
       "\t.4byte SongTrack_MUS_SOOTOPOLIS_01",
       "\t.4byte SongTrack_MUS_SOOTOPOLIS_02",
       "\t.4byte SongTrack_MUS_SOOTOPOLIS_03",

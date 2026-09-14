@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 407,
   "symbol": "SongHeader_MUS_ENCOUNTER_FEMALE",
-  "voiceGroup": "VoiceGroup_JP_0860B168",
+  "voiceGroup": "VoiceGroup_MUS_ENCOUNTER_FEMALE",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0860B168"
+    "voiceGroup": "VoiceGroup_MUS_ENCOUNTER_FEMALE"
   },
   "preview": {
     "file": "preview.mid",
@@ -1275,7 +1275,7 @@
       "\t.globl SongHeader_MUS_ENCOUNTER_FEMALE",
       "SongHeader_MUS_ENCOUNTER_FEMALE: @ 0x08890FA4",
       "\t@ M4A song header: song 407 (MUS_ENCOUNTER_FEMALE)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_0860B168",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_ENCOUNTER_FEMALE",
       "\t.4byte SongTrack_MUS_ENCOUNTER_FEMALE_01",
       "\t.4byte SongTrack_MUS_ENCOUNTER_FEMALE_02",
       "\t.4byte SongTrack_MUS_ENCOUNTER_FEMALE_03",

@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 521,
   "symbol": "SongHeader_MUS_RG_CELADON",
-  "voiceGroup": "VoiceGroup_JP_08634FF4",
+  "voiceGroup": "VoiceGroup_MUS_RG_CELADON",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_f60_c6_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08634FF4"
+    "voiceGroup": "VoiceGroup_MUS_RG_CELADON"
   },
   "preview": {
     "file": "preview.mid",
@@ -2154,7 +2154,7 @@
       "\t.globl SongHeader_MUS_RG_CELADON",
       "SongHeader_MUS_RG_CELADON: @ 0x088F7394",
       "\t@ M4A song header: song 521 (MUS_RG_CELADON)",
-      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_JP_08634FF4",
+      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_MUS_RG_CELADON",
       "\t.4byte SongTrack_MUS_RG_CELADON_01",
       "\t.4byte SongTrack_MUS_RG_CELADON_02",
       "\t.4byte SongTrack_MUS_RG_CELADON_03",

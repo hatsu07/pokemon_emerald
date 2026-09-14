@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 553,
   "symbol": "SongHeader_MUS_RG_VS_LEGEND",
-  "voiceGroup": "VoiceGroup_JP_08631178",
+  "voiceGroup": "VoiceGroup_MUS_RG_LegendWildBattles",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_f60_c6_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08631178"
+    "voiceGroup": "VoiceGroup_MUS_RG_LegendWildBattles"
   },
   "preview": {
     "file": "preview.mid",
@@ -3544,7 +3544,7 @@
       "\t.globl SongHeader_MUS_RG_VS_LEGEND",
       "SongHeader_MUS_RG_VS_LEGEND: @ 0x0890CC14",
       "\t@ M4A song header: song 553 (MUS_RG_VS_LEGEND)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_08631178",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_RG_LegendWildBattles",
       "\t.4byte SongTrack_MUS_RG_VS_LEGEND_01",
       "\t.4byte SongTrack_MUS_RG_VS_LEGEND_02",
       "\t.4byte SongTrack_MUS_RG_VS_LEGEND_03",

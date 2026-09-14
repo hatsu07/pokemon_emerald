@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 538,
   "symbol": "SongHeader_MUS_RG_POKE_JUMP",
-  "voiceGroup": "VoiceGroup_JP_08628E74",
+  "voiceGroup": "VoiceGroup_MUS_RG_LinkRoomsAndMinigames",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_f60_c6_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08628E74"
+    "voiceGroup": "VoiceGroup_MUS_RG_LinkRoomsAndMinigames"
   },
   "preview": {
     "file": "preview.mid",
@@ -2715,7 +2715,7 @@
       "\t.globl SongHeader_MUS_RG_POKE_JUMP",
       "SongHeader_MUS_RG_POKE_JUMP: @ 0x088FEEF8",
       "\t@ M4A song header: song 538 (MUS_RG_POKE_JUMP)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_08628E74",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_RG_LinkRoomsAndMinigames",
       "\t.4byte SongTrack_MUS_RG_POKE_JUMP_01",
       "\t.4byte SongTrack_MUS_RG_POKE_JUMP_02",
       "\t.4byte SongTrack_MUS_RG_POKE_JUMP_03",

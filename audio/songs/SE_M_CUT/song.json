@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 128,
   "symbol": "SongHeader_SE_M_CUT",
-  "voiceGroup": "VoiceGroup_JP_08625214",
+  "voiceGroup": "VoiceGroup_SE_FieldBattleAndMoves",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 4,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08625214"
+    "voiceGroup": "VoiceGroup_SE_FieldBattleAndMoves"
   },
   "preview": {
     "file": "preview.mid",
@@ -143,7 +143,7 @@
       "\t.globl SongHeader_SE_M_CUT",
       "SongHeader_SE_M_CUT: @ 0x0886A92C",
       "\t@ M4A song header: song 128 (SE_M_CUT)",
-      "\tm4a_song_header 2, 0, 4, 0xB2, VoiceGroup_JP_08625214",
+      "\tm4a_song_header 2, 0, 4, 0xB2, VoiceGroup_SE_FieldBattleAndMoves",
       "\t.4byte SongTrack_SE_M_CUT_01",
       "\t.4byte SongTrack_SE_M_CUT_02"
     ]

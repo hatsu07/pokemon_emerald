@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 494,
   "symbol": "SongHeader_MUS_RG_CYCLING",
-  "voiceGroup": "VoiceGroup_JP_0862BAC0",
+  "voiceGroup": "VoiceGroup_MUS_RG_CYCLING",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0862BAC0"
+    "voiceGroup": "VoiceGroup_MUS_RG_CYCLING"
   },
   "preview": {
     "file": "preview.mid",
@@ -2314,7 +2314,7 @@
       "\t.globl SongHeader_MUS_RG_CYCLING",
       "SongHeader_MUS_RG_CYCLING: @ 0x088DB1F4",
       "\t@ M4A song header: song 494 (MUS_RG_CYCLING)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_0862BAC0",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_RG_CYCLING",
       "\t.4byte SongTrack_MUS_RG_CYCLING_01",
       "\t.4byte SongTrack_MUS_RG_CYCLING_02",
       "\t.4byte SongTrack_MUS_RG_CYCLING_03",

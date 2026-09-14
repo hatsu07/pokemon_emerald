@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 444,
   "symbol": "SongHeader_MUS_WEATHER_GROUDON",
-  "voiceGroup": "VoiceGroup_JP_0861859C",
+  "voiceGroup": "VoiceGroup_MUS_WEATHER_GROUDON",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_b077_f_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0861859C"
+    "voiceGroup": "VoiceGroup_MUS_WEATHER_GROUDON"
   },
   "preview": {
     "file": "preview.mid",
@@ -551,7 +551,7 @@
       "\t.globl SongHeader_MUS_WEATHER_GROUDON",
       "SongHeader_MUS_WEATHER_GROUDON: @ 0x088B1A34",
       "\t@ M4A song header: song 444 (MUS_WEATHER_GROUDON)",
-      "\tm4a_song_header 3, 0, 0, 0xB2, VoiceGroup_JP_0861859C",
+      "\tm4a_song_header 3, 0, 0, 0xB2, VoiceGroup_MUS_WEATHER_GROUDON",
       "\t.4byte SongTrack_MUS_WEATHER_GROUDON_01",
       "\t.4byte SongTrack_MUS_WEATHER_GROUDON_02",
       "\t.4byte SongTrack_MUS_WEATHER_GROUDON_03",

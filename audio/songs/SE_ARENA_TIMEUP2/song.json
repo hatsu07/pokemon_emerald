@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 266,
   "symbol": "SongHeader_SE_ARENA_TIMEUP2",
-  "voiceGroup": "VoiceGroup_JP_08627C74",
+  "voiceGroup": "VoiceGroup_SE_FRLGAndFrontier",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 5,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08627C74"
+    "voiceGroup": "VoiceGroup_SE_FRLGAndFrontier"
   },
   "preview": {
     "file": "preview.mid",
@@ -109,7 +109,7 @@
       "\t.globl SongHeader_SE_ARENA_TIMEUP2",
       "SongHeader_SE_ARENA_TIMEUP2: @ 0x0886FB30",
       "\t@ M4A song header: song 266 (SE_ARENA_TIMEUP2)",
-      "\tm4a_song_header 2, 0, 5, 0xB2, VoiceGroup_JP_08627C74",
+      "\tm4a_song_header 2, 0, 5, 0xB2, VoiceGroup_SE_FRLGAndFrontier",
       "\t.4byte SongTrack_SE_ARENA_TIMEUP2_01",
       "\t.4byte SongTrack_SE_ARENA_TIMEUP2_02"
     ]

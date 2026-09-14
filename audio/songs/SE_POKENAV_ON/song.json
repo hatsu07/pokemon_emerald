@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 110,
   "symbol": "SongHeader_SE_POKENAV_ON",
-  "voiceGroup": "VoiceGroup_JP_08624C14",
+  "voiceGroup": "VoiceGroup_SE_SystemAndUI",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 5,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08624C14"
+    "voiceGroup": "VoiceGroup_SE_SystemAndUI"
   },
   "preview": {
     "file": "preview.mid",
@@ -125,7 +125,7 @@
       "\t.globl SongHeader_SE_POKENAV_ON",
       "SongHeader_SE_POKENAV_ON: @ 0x0886A0E0",
       "\t@ M4A song header: song 110 (SE_POKENAV_ON)",
-      "\tm4a_song_header 2, 0, 5, 0xB2, VoiceGroup_JP_08624C14",
+      "\tm4a_song_header 2, 0, 5, 0xB2, VoiceGroup_SE_SystemAndUI",
       "\t.4byte SongTrack_SE_POKENAV_ON_01",
       "\t.4byte SongTrack_SE_POKENAV_ON_02"
     ]

@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 380,
   "symbol": "SongHeader_MUS_ENCOUNTER_MALE",
-  "voiceGroup": "VoiceGroup_JP_086038C0",
+  "voiceGroup": "VoiceGroup_MUS_ENCOUNTER_MALE",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_086038C0"
+    "voiceGroup": "VoiceGroup_MUS_ENCOUNTER_MALE"
   },
   "preview": {
     "file": "preview.mid",
@@ -1252,7 +1252,7 @@
       "\t.globl SongHeader_MUS_ENCOUNTER_MALE",
       "SongHeader_MUS_ENCOUNTER_MALE: @ 0x0887E124",
       "\t@ M4A song header: song 380 (MUS_ENCOUNTER_MALE)",
-      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_JP_086038C0",
+      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_MUS_ENCOUNTER_MALE",
       "\t.4byte SongTrack_MUS_ENCOUNTER_MALE_01",
       "\t.4byte SongTrack_MUS_ENCOUNTER_MALE_02",
       "\t.4byte SongTrack_MUS_ENCOUNTER_MALE_03",

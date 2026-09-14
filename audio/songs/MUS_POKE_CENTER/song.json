@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 400,
   "symbol": "SongHeader_MUS_POKE_CENTER",
-  "voiceGroup": "VoiceGroup_JP_08608BD0",
+  "voiceGroup": "VoiceGroup_MUS_POKE_CENTER",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08608BD0"
+    "voiceGroup": "VoiceGroup_MUS_POKE_CENTER"
   },
   "preview": {
     "file": "preview.mid",
@@ -2328,7 +2328,7 @@
       "\t.globl SongHeader_MUS_POKE_CENTER",
       "SongHeader_MUS_POKE_CENTER: @ 0x088876AC",
       "\t@ M4A song header: song 400 (MUS_POKE_CENTER)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_08608BD0",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_POKE_CENTER",
       "\t.4byte SongTrack_MUS_POKE_CENTER_01",
       "\t.4byte SongTrack_MUS_POKE_CENTER_02",
       "\t.4byte SongTrack_MUS_POKE_CENTER_03",

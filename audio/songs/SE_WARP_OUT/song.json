@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 46,
   "symbol": "SongHeader_SE_WARP_OUT",
-  "voiceGroup": "VoiceGroup_JP_08624C14",
+  "voiceGroup": "VoiceGroup_SE_SystemAndUI",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 4,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08624C14"
+    "voiceGroup": "VoiceGroup_SE_SystemAndUI"
   },
   "preview": {
     "file": "preview.mid",
@@ -99,7 +99,7 @@
       "\t.globl SongHeader_SE_WARP_OUT",
       "SongHeader_SE_WARP_OUT: @ 0x08868D88",
       "\t@ M4A song header: song 46 (SE_WARP_OUT)",
-      "\tm4a_song_header 1, 0, 4, 0xB2, VoiceGroup_JP_08624C14",
+      "\tm4a_song_header 1, 0, 4, 0xB2, VoiceGroup_SE_SystemAndUI",
       "\t.4byte SongTrack_SE_WARP_OUT_01"
     ]
   },

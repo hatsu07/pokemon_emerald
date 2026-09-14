@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 164,
   "symbol": "SongHeader_SE_M_HYDRO_PUMP",
-  "voiceGroup": "VoiceGroup_JP_08625214",
+  "voiceGroup": "VoiceGroup_SE_FieldBattleAndMoves",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 4,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08625214"
+    "voiceGroup": "VoiceGroup_SE_FieldBattleAndMoves"
   },
   "preview": {
     "file": "preview.mid",
@@ -165,7 +165,7 @@
       "\t.globl SongHeader_SE_M_HYDRO_PUMP",
       "SongHeader_SE_M_HYDRO_PUMP: @ 0x0886BA10",
       "\t@ M4A song header: song 164 (SE_M_HYDRO_PUMP)",
-      "\tm4a_song_header 2, 0, 4, 0xB2, VoiceGroup_JP_08625214",
+      "\tm4a_song_header 2, 0, 4, 0xB2, VoiceGroup_SE_FieldBattleAndMoves",
       "\t.4byte SongTrack_SE_M_HYDRO_PUMP_01",
       "\t.4byte SongTrack_SE_M_HYDRO_PUMP_02"
     ]

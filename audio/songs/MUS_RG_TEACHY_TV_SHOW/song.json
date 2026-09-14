@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 544,
   "symbol": "SongHeader_MUS_RG_TEACHY_TV_SHOW",
-  "voiceGroup": "VoiceGroup_JP_08628874",
+  "voiceGroup": "VoiceGroup_MUS_RG_TeachyTVFollowMe",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_f60_c6_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08628874"
+    "voiceGroup": "VoiceGroup_MUS_RG_TeachyTVFollowMe"
   },
   "preview": {
     "file": "preview.mid",
@@ -1046,7 +1046,7 @@
       "\t.globl SongHeader_MUS_RG_TEACHY_TV_SHOW",
       "SongHeader_MUS_RG_TEACHY_TV_SHOW: @ 0x08903570",
       "\t@ M4A song header: song 544 (MUS_RG_TEACHY_TV_SHOW)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_08628874",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_RG_TeachyTVFollowMe",
       "\t.4byte SongTrack_MUS_RG_TEACHY_TV_SHOW_01",
       "\t.4byte SongTrack_MUS_RG_TEACHY_TV_SHOW_02",
       "\t.4byte SongTrack_MUS_RG_TEACHY_TV_SHOW_03",

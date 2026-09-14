@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 419,
   "symbol": "SongHeader_MUS_ENCOUNTER_AQUA",
-  "voiceGroup": "VoiceGroup_JP_0860F794",
+  "voiceGroup": "VoiceGroup_MUS_ENCOUNTER_AQUA",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0860F794"
+    "voiceGroup": "VoiceGroup_MUS_ENCOUNTER_AQUA"
   },
   "preview": {
     "file": "preview.mid",
@@ -2690,7 +2690,7 @@
       "\t.globl SongHeader_MUS_ENCOUNTER_AQUA",
       "SongHeader_MUS_ENCOUNTER_AQUA: @ 0x0889E4A0",
       "\t@ M4A song header: song 419 (MUS_ENCOUNTER_AQUA)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_0860F794",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_ENCOUNTER_AQUA",
       "\t.4byte SongTrack_MUS_ENCOUNTER_AQUA_01",
       "\t.4byte SongTrack_MUS_ENCOUNTER_AQUA_02",
       "\t.4byte SongTrack_MUS_ENCOUNTER_AQUA_03",

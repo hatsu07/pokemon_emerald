@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 557,
   "symbol": "SongHeader_MUS_RG_SLOW_PALLET",
-  "voiceGroup": "VoiceGroup_JP_08631D78",
+  "voiceGroup": "VoiceGroup_MUS_RG_PalletTown",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_f60_c6_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08631D78"
+    "voiceGroup": "VoiceGroup_MUS_RG_PalletTown"
   },
   "preview": {
     "file": "preview.mid",
@@ -1634,7 +1634,7 @@
       "\t.globl SongHeader_MUS_RG_SLOW_PALLET",
       "SongHeader_MUS_RG_SLOW_PALLET: @ 0x0890EBE0",
       "\t@ M4A song header: song 557 (MUS_RG_SLOW_PALLET)",
-      "\tm4a_song_header 6, 0, 0, 0xB2, VoiceGroup_JP_08631D78",
+      "\tm4a_song_header 6, 0, 0, 0xB2, VoiceGroup_MUS_RG_PalletTown",
       "\t.4byte SongTrack_MUS_RG_SLOW_PALLET_01",
       "\t.4byte SongTrack_MUS_RG_SLOW_PALLET_02",
       "\t.4byte SongTrack_MUS_RG_SLOW_PALLET_03",

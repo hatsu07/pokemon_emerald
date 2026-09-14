@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 456,
   "symbol": "SongHeader_MUS_END",
-  "voiceGroup": "VoiceGroup_JP_0861CCC4",
+  "voiceGroup": "VoiceGroup_MUS_END",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_b077_f_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0861CCC4"
+    "voiceGroup": "VoiceGroup_MUS_END"
   },
   "preview": {
     "file": "preview.mid",
@@ -914,7 +914,7 @@
       "\t.globl SongHeader_MUS_END",
       "SongHeader_MUS_END: @ 0x088BA568",
       "\t@ M4A song header: song 456 (MUS_END)",
-      "\tm4a_song_header 2, 0, 0, 0xB2, VoiceGroup_JP_0861CCC4",
+      "\tm4a_song_header 2, 0, 0, 0xB2, VoiceGroup_MUS_END",
       "\t.4byte SongTrack_MUS_END_01",
       "\t.4byte SongTrack_MUS_END_02"
     ]

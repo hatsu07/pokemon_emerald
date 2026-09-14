@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 475,
   "symbol": "SongHeader_MUS_VS_AQUA_MAGMA",
-  "voiceGroup": "VoiceGroup_JP_0862234C",
+  "voiceGroup": "VoiceGroup_MUS_VS_AQUA_MAGMA",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 1,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0862234C"
+    "voiceGroup": "VoiceGroup_MUS_VS_AQUA_MAGMA"
   },
   "preview": {
     "file": "preview.mid",
@@ -2914,7 +2914,7 @@
       "\t.globl SongHeader_MUS_VS_AQUA_MAGMA",
       "SongHeader_MUS_VS_AQUA_MAGMA: @ 0x088CCBE8",
       "\t@ M4A song header: song 475 (MUS_VS_AQUA_MAGMA)",
-      "\tm4a_song_header 8, 0, 1, 0xB2, VoiceGroup_JP_0862234C",
+      "\tm4a_song_header 8, 0, 1, 0xB2, VoiceGroup_MUS_VS_AQUA_MAGMA",
       "\t.4byte SongTrack_MUS_VS_AQUA_MAGMA_01",
       "\t.4byte SongTrack_MUS_VS_AQUA_MAGMA_02",
       "\t.4byte SongTrack_MUS_VS_AQUA_MAGMA_03",

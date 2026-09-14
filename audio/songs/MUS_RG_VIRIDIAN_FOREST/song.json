@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 499,
   "symbol": "SongHeader_MUS_RG_VIRIDIAN_FOREST",
-  "voiceGroup": "VoiceGroup_JP_0862D6B0",
+  "voiceGroup": "VoiceGroup_MUS_RG_DungeonsAndForest",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0862D6B0"
+    "voiceGroup": "VoiceGroup_MUS_RG_DungeonsAndForest"
   },
   "preview": {
     "file": "preview.mid",
@@ -2899,7 +2899,7 @@
       "\t.globl SongHeader_MUS_RG_VIRIDIAN_FOREST",
       "SongHeader_MUS_RG_VIRIDIAN_FOREST: @ 0x088DDAE8",
       "\t@ M4A song header: song 499 (MUS_RG_VIRIDIAN_FOREST)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_0862D6B0",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_RG_DungeonsAndForest",
       "\t.4byte SongTrack_MUS_RG_VIRIDIAN_FOREST_01",
       "\t.4byte SongTrack_MUS_RG_VIRIDIAN_FOREST_02",
       "\t.4byte SongTrack_MUS_RG_VIRIDIAN_FOREST_03",

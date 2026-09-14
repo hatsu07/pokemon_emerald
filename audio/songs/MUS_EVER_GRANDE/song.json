@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 422,
   "symbol": "SongHeader_MUS_EVER_GRANDE",
-  "voiceGroup": "VoiceGroup_JP_08610994",
+  "voiceGroup": "VoiceGroup_MUS_EVER_GRANDE",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08610994"
+    "voiceGroup": "VoiceGroup_MUS_EVER_GRANDE"
   },
   "preview": {
     "file": "preview.mid",
@@ -2767,7 +2767,7 @@
       "\t.globl SongHeader_MUS_EVER_GRANDE",
       "SongHeader_MUS_EVER_GRANDE: @ 0x088A05DC",
       "\t@ M4A song header: song 422 (MUS_EVER_GRANDE)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_08610994",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_EVER_GRANDE",
       "\t.4byte SongTrack_MUS_EVER_GRANDE_01",
       "\t.4byte SongTrack_MUS_EVER_GRANDE_02",
       "\t.4byte SongTrack_MUS_EVER_GRANDE_03",

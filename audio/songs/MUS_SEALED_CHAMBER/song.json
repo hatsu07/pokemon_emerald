@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 438,
   "symbol": "SongHeader_MUS_SEALED_CHAMBER",
-  "voiceGroup": "VoiceGroup_JP_0861619C",
+  "voiceGroup": "VoiceGroup_MUS_SEALED_CHAMBER",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_a1975_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0861619C"
+    "voiceGroup": "VoiceGroup_MUS_SEALED_CHAMBER"
   },
   "preview": {
     "file": "preview.mid",
@@ -1339,7 +1339,7 @@
       "\t.globl SongHeader_MUS_SEALED_CHAMBER",
       "SongHeader_MUS_SEALED_CHAMBER: @ 0x088AE4A4",
       "\t@ M4A song header: song 438 (MUS_SEALED_CHAMBER)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_0861619C",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_SEALED_CHAMBER",
       "\t.4byte SongTrack_MUS_SEALED_CHAMBER_01",
       "\t.4byte SongTrack_MUS_SEALED_CHAMBER_02",
       "\t.4byte SongTrack_MUS_SEALED_CHAMBER_03",

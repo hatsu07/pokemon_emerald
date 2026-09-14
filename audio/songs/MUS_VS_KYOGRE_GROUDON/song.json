@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 480,
   "symbol": "SongHeader_MUS_VS_KYOGRE_GROUDON",
-  "voiceGroup": "VoiceGroup_JP_08623810",
+  "voiceGroup": "VoiceGroup_MUS_VS_KYOGRE_GROUDON",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 1,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08623810"
+    "voiceGroup": "VoiceGroup_MUS_VS_KYOGRE_GROUDON"
   },
   "preview": {
     "file": "preview.mid",
@@ -1126,7 +1126,7 @@
       "\t.globl SongHeader_MUS_VS_KYOGRE_GROUDON",
       "SongHeader_MUS_VS_KYOGRE_GROUDON: @ 0x088D09B0",
       "\t@ M4A song header: song 480 (MUS_VS_KYOGRE_GROUDON)",
-      "\tm4a_song_header 6, 0, 1, 0xB2, VoiceGroup_JP_08623810",
+      "\tm4a_song_header 6, 0, 1, 0xB2, VoiceGroup_MUS_VS_KYOGRE_GROUDON",
       "\t.4byte SongTrack_MUS_VS_KYOGRE_GROUDON_01",
       "\t.4byte SongTrack_MUS_VS_KYOGRE_GROUDON_02",
       "\t.4byte SongTrack_MUS_VS_KYOGRE_GROUDON_03",

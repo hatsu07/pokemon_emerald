@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 425,
   "symbol": "SongHeader_MUS_CABLE_CAR",
-  "voiceGroup": "VoiceGroup_JP_08611B94",
+  "voiceGroup": "VoiceGroup_MUS_CABLE_CAR",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08611B94"
+    "voiceGroup": "VoiceGroup_MUS_CABLE_CAR"
   },
   "preview": {
     "file": "preview.mid",
@@ -1422,7 +1422,7 @@
       "\t.globl SongHeader_MUS_CABLE_CAR",
       "SongHeader_MUS_CABLE_CAR: @ 0x088A19E8",
       "\t@ M4A song header: song 425 (MUS_CABLE_CAR)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_08611B94",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_CABLE_CAR",
       "\t.4byte SongTrack_MUS_CABLE_CAR_01",
       "\t.4byte SongTrack_MUS_CABLE_CAR_02",
       "\t.4byte SongTrack_MUS_CABLE_CAR_03",

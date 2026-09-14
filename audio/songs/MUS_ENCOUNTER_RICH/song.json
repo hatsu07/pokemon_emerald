@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 397,
   "symbol": "SongHeader_MUS_ENCOUNTER_RICH",
-  "voiceGroup": "VoiceGroup_JP_08607E38",
+  "voiceGroup": "VoiceGroup_MUS_ENCOUNTER_RICH",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08607E38"
+    "voiceGroup": "VoiceGroup_MUS_ENCOUNTER_RICH"
   },
   "preview": {
     "file": "preview.mid",
@@ -1158,7 +1158,7 @@
       "\t.globl SongHeader_MUS_ENCOUNTER_RICH",
       "SongHeader_MUS_ENCOUNTER_RICH: @ 0x08884CC0",
       "\t@ M4A song header: song 397 (MUS_ENCOUNTER_RICH)",
-      "\tm4a_song_header 5, 0, 0, 0xB2, VoiceGroup_JP_08607E38",
+      "\tm4a_song_header 5, 0, 0, 0xB2, VoiceGroup_MUS_ENCOUNTER_RICH",
       "\t.4byte SongTrack_MUS_ENCOUNTER_RICH_01",
       "\t.4byte SongTrack_MUS_ENCOUNTER_RICH_02",
       "\t.4byte SongTrack_MUS_ENCOUNTER_RICH_03",

@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 506,
   "symbol": "SongHeader_MUS_RG_ROUTE11",
-  "voiceGroup": "VoiceGroup_JP_0862FB1C",
+  "voiceGroup": "VoiceGroup_MUS_RG_ROUTE11",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0862FB1C"
+    "voiceGroup": "VoiceGroup_MUS_RG_ROUTE11"
   },
   "preview": {
     "file": "preview.mid",
@@ -2563,7 +2563,7 @@
       "\t.globl SongHeader_MUS_RG_ROUTE11",
       "SongHeader_MUS_RG_ROUTE11: @ 0x088E712C",
       "\t@ M4A song header: song 506 (MUS_RG_ROUTE11)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_0862FB1C",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_RG_ROUTE11",
       "\t.4byte SongTrack_MUS_RG_ROUTE11_01",
       "\t.4byte SongTrack_MUS_RG_ROUTE11_02",
       "\t.4byte SongTrack_MUS_RG_ROUTE11_03",

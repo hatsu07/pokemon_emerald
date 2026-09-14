@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 429,
   "symbol": "SongHeader_MUS_VICTORY_ROAD",
-  "voiceGroup": "VoiceGroup_JP_08613394",
+  "voiceGroup": "VoiceGroup_MUS_VICTORY_ROAD",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_a1975_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08613394"
+    "voiceGroup": "VoiceGroup_MUS_VICTORY_ROAD"
   },
   "preview": {
     "file": "preview.mid",
@@ -3990,7 +3990,7 @@
       "\t.globl SongHeader_MUS_VICTORY_ROAD",
       "SongHeader_MUS_VICTORY_ROAD: @ 0x088A5A84",
       "\t@ M4A song header: song 429 (MUS_VICTORY_ROAD)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_08613394",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_VICTORY_ROAD",
       "\t.4byte SongTrack_MUS_VICTORY_ROAD_01",
       "\t.4byte SongTrack_MUS_VICTORY_ROAD_02",
       "\t.4byte SongTrack_MUS_VICTORY_ROAD_03",

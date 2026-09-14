@@ -44,7 +44,7 @@ audio/songs/SE_SELECT/
   "mode": "exact",
   "songNumber": 359,
   "symbol": "SongHeader_MUS_ROUTE101",
-  "voiceGroup": "VoiceGroup_JP_085FF048",
+  "voiceGroup": "VoiceGroup_MUS_ROUTE101",
   "preview": "preview.mid",
   "tracks": []
 }

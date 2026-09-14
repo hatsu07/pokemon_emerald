@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 465,
   "symbol": "SongHeader_MUS_B_TOWER",
-  "voiceGroup": "VoiceGroup_JP_0861F574",
+  "voiceGroup": "VoiceGroup_MUS_B_TOWER",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0861F574"
+    "voiceGroup": "VoiceGroup_MUS_B_TOWER"
   },
   "preview": {
     "file": "preview.mid",
@@ -3511,7 +3511,7 @@
       "\t.globl SongHeader_MUS_B_TOWER",
       "SongHeader_MUS_B_TOWER: @ 0x088C1D80",
       "\t@ M4A song header: song 465 (MUS_B_TOWER)",
-      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_JP_0861F574",
+      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_MUS_B_TOWER",
       "\t.4byte SongTrack_MUS_B_TOWER_01",
       "\t.4byte SongTrack_MUS_B_TOWER_02",
       "\t.4byte SongTrack_MUS_B_TOWER_03",

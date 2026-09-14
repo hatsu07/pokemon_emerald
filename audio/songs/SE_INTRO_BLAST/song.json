@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 103,
   "symbol": "SongHeader_SE_INTRO_BLAST",
-  "voiceGroup": "VoiceGroup_JP_08624C14",
+  "voiceGroup": "VoiceGroup_SE_SystemAndUI",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 5,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08624C14"
+    "voiceGroup": "VoiceGroup_SE_SystemAndUI"
   },
   "preview": {
     "file": "preview.mid",
@@ -214,7 +214,7 @@
       "\t.globl SongHeader_SE_INTRO_BLAST",
       "SongHeader_SE_INTRO_BLAST: @ 0x08869CE4",
       "\t@ M4A song header: song 103 (SE_INTRO_BLAST)",
-      "\tm4a_song_header 1, 0, 5, 0xB2, VoiceGroup_JP_08624C14",
+      "\tm4a_song_header 1, 0, 5, 0xB2, VoiceGroup_SE_SystemAndUI",
       "\t.4byte SongTrack_SE_INTRO_BLAST_01"
     ]
   },

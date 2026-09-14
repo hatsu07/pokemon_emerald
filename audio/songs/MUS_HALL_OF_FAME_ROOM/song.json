@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 447,
   "symbol": "SongHeader_MUS_HALL_OF_FAME_ROOM",
-  "voiceGroup": "VoiceGroup_JP_0861979C",
+  "voiceGroup": "VoiceGroup_MUS_HALL_OF_FAME_ROOM",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_b077_f_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0861979C"
+    "voiceGroup": "VoiceGroup_MUS_HALL_OF_FAME_ROOM"
   },
   "preview": {
     "file": "preview.mid",
@@ -1605,7 +1605,7 @@
       "\t.globl SongHeader_MUS_HALL_OF_FAME_ROOM",
       "SongHeader_MUS_HALL_OF_FAME_ROOM: @ 0x088B3730",
       "\t@ M4A song header: song 447 (MUS_HALL_OF_FAME_ROOM)",
-      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_JP_0861979C",
+      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_MUS_HALL_OF_FAME_ROOM",
       "\t.4byte SongTrack_MUS_HALL_OF_FAME_ROOM_01",
       "\t.4byte SongTrack_MUS_HALL_OF_FAME_ROOM_02",
       "\t.4byte SongTrack_MUS_HALL_OF_FAME_ROOM_03",

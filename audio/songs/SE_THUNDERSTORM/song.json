@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 81,
   "symbol": "SongHeader_SE_THUNDERSTORM",
-  "voiceGroup": "VoiceGroup_JP_08625214",
+  "voiceGroup": "VoiceGroup_SE_FieldBattleAndMoves",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 2,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08625214"
+    "voiceGroup": "VoiceGroup_SE_FieldBattleAndMoves"
   },
   "preview": {
     "file": "preview.mid",
@@ -102,7 +102,7 @@
       "\t.globl SongHeader_SE_THUNDERSTORM",
       "SongHeader_SE_THUNDERSTORM: @ 0x08869640",
       "\t@ M4A song header: song 81 (SE_THUNDERSTORM)",
-      "\tm4a_song_header 1, 0, 2, 0xB2, VoiceGroup_JP_08625214",
+      "\tm4a_song_header 1, 0, 2, 0xB2, VoiceGroup_SE_FieldBattleAndMoves",
       "\t.4byte SongTrack_SE_THUNDERSTORM_01"
     ]
   },

@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 434,
   "symbol": "SongHeader_MUS_MT_PYRE_EXTERIOR",
-  "voiceGroup": "VoiceGroup_JP_08615194",
+  "voiceGroup": "VoiceGroup_MUS_MT_PYRE_EXTERIOR",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_a1975_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08615194"
+    "voiceGroup": "VoiceGroup_MUS_MT_PYRE_EXTERIOR"
   },
   "preview": {
     "file": "preview.mid",
@@ -5891,7 +5891,7 @@
       "\t.globl SongHeader_MUS_MT_PYRE_EXTERIOR",
       "SongHeader_MUS_MT_PYRE_EXTERIOR: @ 0x088ABEDC",
       "\t@ M4A song header: song 434 (MUS_MT_PYRE_EXTERIOR)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_08615194",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_MT_PYRE_EXTERIOR",
       "\t.4byte SongTrack_MUS_MT_PYRE_EXTERIOR_01",
       "\t.4byte SongTrack_MUS_MT_PYRE_EXTERIOR_02",
       "\t.4byte SongTrack_MUS_MT_PYRE_EXTERIOR_03",

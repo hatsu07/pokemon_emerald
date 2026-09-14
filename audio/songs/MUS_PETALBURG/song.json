@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 362,
   "symbol": "SongHeader_MUS_PETALBURG",
-  "voiceGroup": "VoiceGroup_JP_08600344",
+  "voiceGroup": "VoiceGroup_MUS_PETALBURG",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08600344"
+    "voiceGroup": "VoiceGroup_MUS_PETALBURG"
   },
   "preview": {
     "file": "preview.mid",
@@ -1900,7 +1900,7 @@
       "\t.globl SongHeader_MUS_PETALBURG",
       "SongHeader_MUS_PETALBURG: @ 0x088772F8",
       "\t@ M4A song header: song 362 (MUS_PETALBURG)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_08600344",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_PETALBURG",
       "\t.4byte SongTrack_MUS_PETALBURG_01",
       "\t.4byte SongTrack_MUS_PETALBURG_02",
       "\t.4byte SongTrack_MUS_PETALBURG_03",

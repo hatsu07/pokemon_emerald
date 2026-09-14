@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 498,
   "symbol": "SongHeader_MUS_RG_HALL_OF_FAME",
-  "voiceGroup": "VoiceGroup_JP_0862D0B0",
+  "voiceGroup": "VoiceGroup_MUS_RG_HALL_OF_FAME",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0862D0B0"
+    "voiceGroup": "VoiceGroup_MUS_RG_HALL_OF_FAME"
   },
   "preview": {
     "file": "preview.mid",
@@ -1904,7 +1904,7 @@
       "\t.globl SongHeader_MUS_RG_HALL_OF_FAME",
       "SongHeader_MUS_RG_HALL_OF_FAME: @ 0x088DC8D0",
       "\t@ M4A song header: song 498 (MUS_RG_HALL_OF_FAME)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_0862D0B0",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_RG_HALL_OF_FAME",
       "\t.4byte SongTrack_MUS_RG_HALL_OF_FAME_01",
       "\t.4byte SongTrack_MUS_RG_HALL_OF_FAME_02",
       "\t.4byte SongTrack_MUS_RG_HALL_OF_FAME_03",

@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 520,
   "symbol": "SongHeader_MUS_RG_FUCHSIA",
-  "voiceGroup": "VoiceGroup_JP_086349F4",
+  "voiceGroup": "VoiceGroup_MUS_RG_FUCHSIA",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_086349F4"
+    "voiceGroup": "VoiceGroup_MUS_RG_FUCHSIA"
   },
   "preview": {
     "file": "preview.mid",
@@ -1795,7 +1795,7 @@
       "\t.globl SongHeader_MUS_RG_FUCHSIA",
       "SongHeader_MUS_RG_FUCHSIA: @ 0x088F6814",
       "\t@ M4A song header: song 520 (MUS_RG_FUCHSIA)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_086349F4",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_RG_FUCHSIA",
       "\t.4byte SongTrack_MUS_RG_FUCHSIA_01",
       "\t.4byte SongTrack_MUS_RG_FUCHSIA_02",
       "\t.4byte SongTrack_MUS_RG_FUCHSIA_03",

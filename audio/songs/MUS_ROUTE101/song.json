@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 359,
   "symbol": "SongHeader_MUS_ROUTE101",
-  "voiceGroup": "VoiceGroup_JP_085FF048",
+  "voiceGroup": "VoiceGroup_MUS_ROUTE101",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_085FF048"
+    "voiceGroup": "VoiceGroup_MUS_ROUTE101"
   },
   "preview": {
     "file": "preview.mid",
@@ -1675,7 +1675,7 @@
       "\t.globl SongHeader_MUS_ROUTE101",
       "SongHeader_MUS_ROUTE101: @ 0x08874A20",
       "\t@ M4A song header: song 359 (MUS_ROUTE101)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_085FF048",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_ROUTE101",
       "\t.4byte SongTrack_MUS_ROUTE101_01",
       "\t.4byte SongTrack_MUS_ROUTE101_02",
       "\t.4byte SongTrack_MUS_ROUTE101_03",

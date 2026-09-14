@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 441,
   "symbol": "SongHeader_MUS_ENCOUNTER_MAGMA",
-  "voiceGroup": "VoiceGroup_JP_0861739C",
+  "voiceGroup": "VoiceGroup_MUS_ENCOUNTER_MAGMA",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_a1975_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0861739C"
+    "voiceGroup": "VoiceGroup_MUS_ENCOUNTER_MAGMA"
   },
   "preview": {
     "file": "preview.mid",
@@ -2170,7 +2170,7 @@
       "\t.globl SongHeader_MUS_ENCOUNTER_MAGMA",
       "SongHeader_MUS_ENCOUNTER_MAGMA: @ 0x088B04D4",
       "\t@ M4A song header: song 441 (MUS_ENCOUNTER_MAGMA)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_0861739C",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_ENCOUNTER_MAGMA",
       "\t.4byte SongTrack_MUS_ENCOUNTER_MAGMA_01",
       "\t.4byte SongTrack_MUS_ENCOUNTER_MAGMA_02",
       "\t.4byte SongTrack_MUS_ENCOUNTER_MAGMA_03",

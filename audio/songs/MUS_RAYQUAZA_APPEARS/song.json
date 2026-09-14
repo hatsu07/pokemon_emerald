@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 464,
   "symbol": "SongHeader_MUS_RAYQUAZA_APPEARS",
-  "voiceGroup": "VoiceGroup_JP_0861F190",
+  "voiceGroup": "VoiceGroup_MUS_RAYQUAZA_APPEARS",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0861F190"
+    "voiceGroup": "VoiceGroup_MUS_RAYQUAZA_APPEARS"
   },
   "preview": {
     "file": "preview.mid",
@@ -877,7 +877,7 @@
       "\t.globl SongHeader_MUS_RAYQUAZA_APPEARS",
       "SongHeader_MUS_RAYQUAZA_APPEARS: @ 0x088C0A4C",
       "\t@ M4A song header: song 464 (MUS_RAYQUAZA_APPEARS)",
-      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_JP_0861F190",
+      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_MUS_RAYQUAZA_APPEARS",
       "\t.4byte SongTrack_MUS_RAYQUAZA_APPEARS_01",
       "\t.4byte SongTrack_MUS_RAYQUAZA_APPEARS_02",
       "\t.4byte SongTrack_MUS_RAYQUAZA_APPEARS_03",

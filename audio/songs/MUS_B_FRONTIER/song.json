@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 457,
   "symbol": "SongHeader_MUS_B_FRONTIER",
-  "voiceGroup": "VoiceGroup_JP_0861D09C",
+  "voiceGroup": "VoiceGroup_MUS_BattleFrontier",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0861D09C"
+    "voiceGroup": "VoiceGroup_MUS_BattleFrontier"
   },
   "preview": {
     "file": "preview.mid",
@@ -3986,7 +3986,7 @@
       "\t.globl SongHeader_MUS_B_FRONTIER",
       "SongHeader_MUS_B_FRONTIER: @ 0x088BB90C",
       "\t@ M4A song header: song 457 (MUS_B_FRONTIER)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_0861D09C",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_BattleFrontier",
       "\t.4byte SongTrack_MUS_B_FRONTIER_01",
       "\t.4byte SongTrack_MUS_B_FRONTIER_02",
       "\t.4byte SongTrack_MUS_B_FRONTIER_03",

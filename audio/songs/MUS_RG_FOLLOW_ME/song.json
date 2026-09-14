@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 484,
   "symbol": "SongHeader_MUS_RG_FOLLOW_ME",
-  "voiceGroup": "VoiceGroup_JP_08628874",
+  "voiceGroup": "VoiceGroup_MUS_RG_TeachyTVFollowMe",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08628874"
+    "voiceGroup": "VoiceGroup_MUS_RG_TeachyTVFollowMe"
   },
   "preview": {
     "file": "preview.mid",
@@ -1046,7 +1046,7 @@
       "\t.globl SongHeader_MUS_RG_FOLLOW_ME",
       "SongHeader_MUS_RG_FOLLOW_ME: @ 0x088D3614",
       "\t@ M4A song header: song 484 (MUS_RG_FOLLOW_ME)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_08628874",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_RG_TeachyTVFollowMe",
       "\t.4byte SongTrack_MUS_RG_FOLLOW_ME_01",
       "\t.4byte SongTrack_MUS_RG_FOLLOW_ME_02",
       "\t.4byte SongTrack_MUS_RG_FOLLOW_ME_03",

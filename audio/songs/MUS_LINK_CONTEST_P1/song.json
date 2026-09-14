@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 393,
   "symbol": "SongHeader_MUS_LINK_CONTEST_P1",
-  "voiceGroup": "VoiceGroup_JP_08606638",
+  "voiceGroup": "VoiceGroup_MUS_LINK_CONTEST_P1",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08606638"
+    "voiceGroup": "VoiceGroup_MUS_LINK_CONTEST_P1"
   },
   "preview": {
     "file": "preview.mid",
@@ -1763,7 +1763,7 @@
       "\t.globl SongHeader_MUS_LINK_CONTEST_P1",
       "SongHeader_MUS_LINK_CONTEST_P1: @ 0x08882B18",
       "\t@ M4A song header: song 393 (MUS_LINK_CONTEST_P1)",
-      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_JP_08606638",
+      "\tm4a_song_header 7, 0, 0, 0xB2, VoiceGroup_MUS_LINK_CONTEST_P1",
       "\t.4byte SongTrack_MUS_LINK_CONTEST_P1_01",
       "\t.4byte SongTrack_MUS_LINK_CONTEST_P1_02",
       "\t.4byte SongTrack_MUS_LINK_CONTEST_P1_03",

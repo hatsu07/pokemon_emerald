@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 357,
   "symbol": "SongHeader_MUS_GSC_PEWTER",
-  "voiceGroup": "VoiceGroup_JP_085FD824",
+  "voiceGroup": "VoiceGroup_MUS_GSC_Crystal",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_085FD824"
+    "voiceGroup": "VoiceGroup_MUS_GSC_Crystal"
   },
   "preview": {
     "file": "preview.mid",
@@ -1023,7 +1023,7 @@
       "\t.globl SongHeader_MUS_GSC_PEWTER",
       "SongHeader_MUS_GSC_PEWTER: @ 0x0887377C",
       "\t@ M4A song header: song 357 (MUS_GSC_PEWTER)",
-      "\tm4a_song_header 4, 0, 0, 0xB2, VoiceGroup_JP_085FD824",
+      "\tm4a_song_header 4, 0, 0, 0xB2, VoiceGroup_MUS_GSC_Crystal",
       "\t.4byte SongTrack_MUS_GSC_PEWTER_01",
       "\t.4byte SongTrack_MUS_GSC_PEWTER_02",
       "\t.4byte SongTrack_MUS_GSC_PEWTER_03",

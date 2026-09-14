@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 501,
   "symbol": "SongHeader_MUS_RG_POKE_MANSION",
-  "voiceGroup": "VoiceGroup_JP_0862E0A0",
+  "voiceGroup": "VoiceGroup_MUS_RG_POKE_MANSION",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_0862E0A0"
+    "voiceGroup": "VoiceGroup_MUS_RG_POKE_MANSION"
   },
   "preview": {
     "file": "preview.mid",
@@ -2779,7 +2779,7 @@
       "\t.globl SongHeader_MUS_RG_POKE_MANSION",
       "SongHeader_MUS_RG_POKE_MANSION: @ 0x088E0174",
       "\t@ M4A song header: song 501 (MUS_RG_POKE_MANSION)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_0862E0A0",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_RG_POKE_MANSION",
       "\t.4byte SongTrack_MUS_RG_POKE_MANSION_01",
       "\t.4byte SongTrack_MUS_RG_POKE_MANSION_02",
       "\t.4byte SongTrack_MUS_RG_POKE_MANSION_03",

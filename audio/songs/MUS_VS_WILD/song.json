@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 474,
   "symbol": "SongHeader_MUS_VS_WILD",
-  "voiceGroup": "VoiceGroup_JP_08621F74",
+  "voiceGroup": "VoiceGroup_MUS_VS_WILD",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 1,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08621F74"
+    "voiceGroup": "VoiceGroup_MUS_VS_WILD"
   },
   "preview": {
     "file": "preview.mid",
@@ -1903,7 +1903,7 @@
       "\t.globl SongHeader_MUS_VS_WILD",
       "SongHeader_MUS_VS_WILD: @ 0x088CB980",
       "\t@ M4A song header: song 474 (MUS_VS_WILD)",
-      "\tm4a_song_header 8, 0, 1, 0xB2, VoiceGroup_JP_08621F74",
+      "\tm4a_song_header 8, 0, 1, 0xB2, VoiceGroup_MUS_VS_WILD",
       "\t.4byte SongTrack_MUS_VS_WILD_01",
       "\t.4byte SongTrack_MUS_VS_WILD_02",
       "\t.4byte SongTrack_MUS_VS_WILD_03",

@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 24,
   "symbol": "SongHeader_SE_CONTEST_PLACE",
-  "voiceGroup": "VoiceGroup_JP_08624C14",
+  "voiceGroup": "VoiceGroup_SE_SystemAndUI",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 4,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08624C14"
+    "voiceGroup": "VoiceGroup_SE_SystemAndUI"
   },
   "preview": {
     "file": "preview.mid",
@@ -121,7 +121,7 @@
       "\t.globl SongHeader_SE_CONTEST_PLACE",
       "SongHeader_SE_CONTEST_PLACE: @ 0x088688F0",
       "\t@ M4A song header: song 24 (SE_CONTEST_PLACE)",
-      "\tm4a_song_header 3, 0, 4, 0xB2, VoiceGroup_JP_08624C14",
+      "\tm4a_song_header 3, 0, 4, 0xB2, VoiceGroup_SE_SystemAndUI",
       "\t.4byte SongTrack_SE_CONTEST_PLACE_01",
       "\t.4byte SongTrack_SE_CONTEST_PLACE_02",
       "\t.4byte SongTrack_SE_CONTEST_PLACE_03"

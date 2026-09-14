@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 519,
   "symbol": "SongHeader_MUS_RG_SILPH",
-  "voiceGroup": "VoiceGroup_JP_086343F4",
+  "voiceGroup": "VoiceGroup_MUS_RG_SILPH",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_086343F4"
+    "voiceGroup": "VoiceGroup_MUS_RG_SILPH"
   },
   "preview": {
     "file": "preview.mid",
@@ -4471,7 +4471,7 @@
       "\t.globl SongHeader_MUS_RG_SILPH",
       "SongHeader_MUS_RG_SILPH: @ 0x088F5DD8",
       "\t@ M4A song header: song 519 (MUS_RG_SILPH)",
-      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_JP_086343F4",
+      "\tm4a_song_header 9, 0, 0, 0xB2, VoiceGroup_MUS_RG_SILPH",
       "\t.4byte SongTrack_MUS_RG_SILPH_01",
       "\t.4byte SongTrack_MUS_RG_SILPH_02",
       "\t.4byte SongTrack_MUS_RG_SILPH_03",

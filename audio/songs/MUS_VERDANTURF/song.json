@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 398,
   "symbol": "SongHeader_MUS_VERDANTURF",
-  "voiceGroup": "VoiceGroup_JP_08608204",
+  "voiceGroup": "VoiceGroup_MUS_VERDANTURF",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_876047_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08608204"
+    "voiceGroup": "VoiceGroup_MUS_VERDANTURF"
   },
   "preview": {
     "file": "preview.mid",
@@ -2088,7 +2088,7 @@
       "\t.globl SongHeader_MUS_VERDANTURF",
       "SongHeader_MUS_VERDANTURF: @ 0x08885770",
       "\t@ M4A song header: song 398 (MUS_VERDANTURF)",
-      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_JP_08608204",
+      "\tm4a_song_header 10, 0, 0, 0xB2, VoiceGroup_MUS_VERDANTURF",
       "\t.4byte SongTrack_MUS_VERDANTURF_01",
       "\t.4byte SongTrack_MUS_VERDANTURF_02",
       "\t.4byte SongTrack_MUS_VERDANTURF_03",

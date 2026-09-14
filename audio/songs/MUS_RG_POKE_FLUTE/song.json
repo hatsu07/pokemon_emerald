@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 550,
   "symbol": "SongHeader_MUS_RG_POKE_FLUTE",
-  "voiceGroup": "VoiceGroup_JP_08633DF4",
+  "voiceGroup": "VoiceGroup_MUS_RG_PokeFluteTower",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_f60_c6_text.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 5,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08633DF4"
+    "voiceGroup": "VoiceGroup_MUS_RG_PokeFluteTower"
   },
   "preview": {
     "file": "preview.mid",
@@ -344,7 +344,7 @@
       "\t.globl SongHeader_MUS_RG_POKE_FLUTE",
       "SongHeader_MUS_RG_POKE_FLUTE: @ 0x0890865C",
       "\t@ M4A song header: song 550 (MUS_RG_POKE_FLUTE)",
-      "\tm4a_song_header 2, 0, 5, 0xB2, VoiceGroup_JP_08633DF4",
+      "\tm4a_song_header 2, 0, 5, 0xB2, VoiceGroup_MUS_RG_PokeFluteTower",
       "\t.4byte SongTrack_MUS_RG_POKE_FLUTE_01",
       "\t.4byte SongTrack_MUS_RG_POKE_FLUTE_02",
       ""

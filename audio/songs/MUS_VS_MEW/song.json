@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 472,
   "symbol": "SongHeader_MUS_VS_MEW",
-  "voiceGroup": "VoiceGroup_JP_08621974",
+  "voiceGroup": "VoiceGroup_MUS_VS_MEW",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 0,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08621974"
+    "voiceGroup": "VoiceGroup_MUS_VS_MEW"
   },
   "preview": {
     "file": "preview.mid",
@@ -3816,7 +3816,7 @@
       "\t.globl SongHeader_MUS_VS_MEW",
       "SongHeader_MUS_VS_MEW: @ 0x088CAC64",
       "\t@ M4A song header: song 472 (MUS_VS_MEW)",
-      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_JP_08621974",
+      "\tm4a_song_header 8, 0, 0, 0xB2, VoiceGroup_MUS_VS_MEW",
       "\t.4byte SongTrack_MUS_VS_MEW_01",
       "\t.4byte SongTrack_MUS_VS_MEW_02",
       "\t.4byte SongTrack_MUS_VS_MEW_03",

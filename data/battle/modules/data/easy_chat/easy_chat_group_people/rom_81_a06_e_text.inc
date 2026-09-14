@@ -376,7 +376,7 @@ DirectSoundWaveData_Instrument_104_JP_088662E0: @ 0x088662E0
 	.globl SongHeader_MUS_DUMMY
 SongHeader_MUS_DUMMY: @ 0x088683E0
 	@ M4A song header: song 0 (MUS_DUMMY)
-	m4a_song_header 0, 0, 0, 0xA8, VoiceGroup_JP_085FD824
+	m4a_song_header 0, 0, 0, 0xA8, VoiceGroup_MUS_GSC_Crystal
 
 	@ Generated from audio/songs/SE_USE_ITEM/song.json by tools/export_m4a_songs.sh.
 	.include "build/audio/songs/SE_USE_ITEM.inc"

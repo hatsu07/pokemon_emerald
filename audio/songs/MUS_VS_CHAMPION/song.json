@@ -4,7 +4,7 @@
   "mode": "exact",
   "songNumber": 478,
   "symbol": "SongHeader_MUS_VS_CHAMPION",
-  "voiceGroup": "VoiceGroup_JP_08623018",
+  "voiceGroup": "VoiceGroup_MUS_VS_CHAMPION",
   "source": {
     "kind": "m4a-macro",
     "file": "data/battle/libc_m4a_audio_data.inc",
@@ -21,7 +21,7 @@
     "blockCount": 0,
     "priority": 1,
     "reverb": 178,
-    "voiceGroup": "VoiceGroup_JP_08623018"
+    "voiceGroup": "VoiceGroup_MUS_VS_CHAMPION"
   },
   "preview": {
     "file": "preview.mid",
@@ -2444,7 +2444,7 @@
       "\t.globl SongHeader_MUS_VS_CHAMPION",
       "SongHeader_MUS_VS_CHAMPION: @ 0x088CF9AC",
       "\t@ M4A song header: song 478 (MUS_VS_CHAMPION)",
-      "\tm4a_song_header 8, 0, 1, 0xB2, VoiceGroup_JP_08623018",
+      "\tm4a_song_header 8, 0, 1, 0xB2, VoiceGroup_MUS_VS_CHAMPION",
       "\t.4byte SongTrack_MUS_VS_CHAMPION_01",
       "\t.4byte SongTrack_MUS_VS_CHAMPION_02",
       "\t.4byte SongTrack_MUS_VS_CHAMPION_03",
