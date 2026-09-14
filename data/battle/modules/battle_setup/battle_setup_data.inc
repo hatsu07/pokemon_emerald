@@ -1,8 +1,8 @@
-	.globl gFieldScreenEffectData_0852AB00
-gFieldScreenEffectData_0852AB00: @ 0x0852AB00
-	@ analyzed canonical ROM range 0x0852AB00-0x0852AB13
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x14 entries=10
+	.globl sFlashLevelToRadius
+sFlashLevelToRadius: @ 0x0852AB00
+	@ upstream static const u16 sFlashLevelToRadius[] = {200,72,64,56,48,40,32,24,0}
+	@ 9 u16 entries (0x12 bytes) followed by 2-byte alignment before gMaxFlashLevel
+	@ ANALYSIS: FLASH_LEVEL_RADIUS_TABLE payload_size=0x12 pad_size=0x2
 	.2byte 0x00C8, 0x0048, 0x0040, 0x0038, 0x0030, 0x0028, 0x0020, 0x0018
 	.2byte 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0852AB14: overworld.s: Overworld_SetFlashLevel, SetDefaultFlashLevel
@@ -14,11 +14,11 @@ gMaxFlashLevel: @ 0x0852AB14
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x08, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0852AB18: field_screen_effect.s: Task_OrbEffect
-	.globl gFieldScreenEffectData_0852AB18
-gFieldScreenEffectData_0852AB18: @ 0x0852AB18
-	@ analyzed canonical ROM range 0x0852AB18-0x0852AB23
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0xC entries=6
+	.globl sFieldScreenEffectFlashEffectParams
+sFieldScreenEffectFlashEffectParams: @ 0x0852AB18
+	@ upstream static const struct ScanlineEffectParams sFlashEffectParams
+	@ fields: &REG_WIN0H, HBlank DMA control 0xA2600001, initState=1
+	@ ANALYSIS: SCANLINE_EFFECT_PARAMS size=0xC
 	.2byte 0x0040, 0x0400, 0x0001, 0xA260, 0x0001, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0852AB24: battle_setup.s: GetWildBattleTransition
 	.globl sBattleSetupTransitionTable_Wild
