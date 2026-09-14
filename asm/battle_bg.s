@@ -211,7 +211,7 @@ _08035670:
 	.align 2, 0
 _08035690: .4byte gBattleEnvironmentTiles_Rayquaza
 _08035694: .4byte VRAM + 0x8000
-_08035698: .4byte gBattleBgData_08D7DCA8
+_08035698: .4byte gBattleEnvironmentTilemap_Rayquaza
 _0803569C: .4byte VRAM + 0xD000
 _080356A0: .4byte gBattleEnvironmentPalette_Rayquaza
 _080356A4:
@@ -683,7 +683,7 @@ PrintLinkBattleVsScreenText:
 	b _08035BBC
 	.align 2, 0
 _08035AB4: .4byte gBattleOutcome
-_08035AB8: .4byte gBattleBgData_085ABC8E
+_08035AB8: .4byte gText_Draw
 _08035ABC:
 	ldr r0, _08035AEC
 	ldr r0, [r0]
@@ -770,8 +770,8 @@ _08035B50:
 	.align 2, 0
 _08035B64: .4byte gLinkPlayers
 _08035B68: .4byte gBattleScripting
-_08035B6C: .4byte gBattleBgData_085ABC82
-_08035B70: .4byte gBattleBgData_085ABC88
+_08035B6C: .4byte gText_Win
+_08035B70: .4byte gText_Loss
 _08035B74:
 	ldr r2, _08035B9C
 	ldr r0, _08035BA0
@@ -795,8 +795,8 @@ _08035B8A:
 	.align 2, 0
 _08035B9C: .4byte gLinkPlayers
 _08035BA0: .4byte gBattleScripting
-_08035BA4: .4byte gBattleBgData_085ABC82
-_08035BA8: .4byte gBattleBgData_085ABC88
+_08035BA4: .4byte gText_Win
+_08035BA8: .4byte gText_Loss
 _08035BAC:
 	ldr r0, _08035BC0
 	movs r1, #0x17
@@ -808,8 +808,8 @@ _08035BBC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08035BC0: .4byte gBattleBgData_085ABC82
-_08035BC4: .4byte gBattleBgData_085ABC88
+_08035BC0: .4byte gText_Win
+_08035BC4: .4byte gText_Loss
 	thumb_func_end PrintLinkBattleVsScreenText
 
 	thumb_func_start InitLinkBattleVsScreen

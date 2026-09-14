@@ -1599,22 +1599,25 @@ gText_BattleWallyName: @ 0x085ABC7E
 	.space 0x4 - (. - gText_BattleWallyName)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085ABC82: battle_bg.s: PrintLinkBattleVsScreenText
-	.globl gBattleBgData_085ABC82
-gBattleBgData_085ABC82: @ 0x085ABC82
+	.globl gText_Win
+gText_Win: @ 0x085ABC82
+	@ upstream link-battle VS outcome text: Win
 	@ analyzed canonical ROM range 0x085ABC82-0x085ABC87
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0xFC, 0x02, 0x00, 0x06, 0x11, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085ABC88: battle_bg.s: PrintLinkBattleVsScreenText
-	.globl gBattleBgData_085ABC88
-gBattleBgData_085ABC88: @ 0x085ABC88
+	.globl gText_Loss
+gText_Loss: @ 0x085ABC88
+	@ upstream link-battle VS outcome text: Loss
 	@ analyzed canonical ROM range 0x085ABC88-0x085ABC8D
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0xFC, 0x02, 0x00, 0x1F, 0x09, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085ABC8E: battle_bg.s: PrintLinkBattleVsScreenText
-	.globl gBattleBgData_085ABC8E
-gBattleBgData_085ABC8E: @ 0x085ABC8E
+	.globl gText_Draw
+gText_Draw: @ 0x085ABC8E
+	@ upstream link-battle VS outcome text: Draw
 	@ analyzed canonical ROM range 0x085ABC8E-0x085ABC95
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8

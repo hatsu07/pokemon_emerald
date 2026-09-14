@@ -1523,10 +1523,11 @@ gBattleEnvironmentTiles_Rayquaza: @ 0x08D7D634
 	.error "gBattleEnvironmentTiles_Rayquaza compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08D7DCA8: battle_bg.s: DrawMainBattleBackground
-	.globl gBattleBgData_08D7DCA8
-gBattleBgData_08D7DCA8: @ 0x08D7DCA8
+	.globl gBattleEnvironmentTilemap_Rayquaza
+gBattleEnvironmentTilemap_Rayquaza: @ 0x08D7DCA8
+	@ upstream Rayquaza battle-environment tilemap
+	@ exact compressed stream is 0x2AE bytes followed by two preserved alignment bytes
 	@ confirmed GBA LZ77 stream: compressed=0x2AE, decompressed=0x1000
-sLz77Block_08D7DCA8:
 	@ analyzed canonical ROM range 0x08D7DCA8-0x08D7DF97
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 2 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
