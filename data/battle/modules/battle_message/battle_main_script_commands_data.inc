@@ -67,10 +67,10 @@ gBattleStringsTable: @ 0x085AB3DC
 	@ analyzed canonical ROM range 0x085AB3DC-0x085AB99F
 	@ pointer/nullable table
 	@ ANALYSIS: POINTER_TABLE entries=4 size=0x10
-	.4byte gBattleControllerLinkPartnerData_085A9544 + 0xE4
-	.4byte gBattleControllerLinkPartnerData_085A9544 + 0xE7
-	.4byte gBattleControllerLinkPartnerData_085A9544 + 0x105
-	.4byte gBattleControllerLinkPartnerData_085A9544 + 0x11A
+	.4byte gBattleStringJP_TRAINER1LOSETEXT
+	.4byte gBattleStringJP_PKMNGAINEDEXP
+	.4byte gBattleStringJP_PKMNGREWTOLV
+	.4byte gBattleStringJP_PKMNLEARNEDMOVE
 	.4byte gBattleStringJP_TRYTOLEARNMOVE1 @ +0x10
 	.4byte gBattleStringJP_TRYTOLEARNMOVE2 @ +0x14
 	.4byte gBattleStringJP_TRYTOLEARNMOVE3 @ +0x18
@@ -412,8 +412,8 @@ gBattleStringsTable: @ 0x085AB3DC
 	@ ANALYSIS: POINTER_TABLE entries=4 size=0x10
 	.4byte gBattleStringJP_PKMNPROTECTEDBY + 0x36
 	.4byte gBattleStringJP_PKMNTRAPPEDBYSANDTOMB
-	.4byte gBattleControllerLinkPartnerData_085A9544 + 0xFA
-	.4byte gBattleControllerLinkPartnerData_085A9544 + 0xFD
+	.4byte gBattleStringJP_EMPTYSTRING4
+	.4byte gBattleStringJP_ABOOSTED
 	.4byte gBattleStringJP_PKMNSXINTENSIFIEDSUN @ +0x4FC
 	@ ANALYSIS: POINTER_TABLE entries=3 size=0xC
 	.4byte gBattleStringJP_PKMNMAKESGROUNDMISS

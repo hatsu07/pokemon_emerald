@@ -1028,12 +1028,11 @@ gBattleTransitionPhase32RevealOrder: @ 0x085A9503
 	.byte 0x1D, 0x32, 0x28, 0x36, 0x0E, 0x03, 0x2F, 0x14, 0x12, 0x19, 0x04, 0x24, 0x1A, 0x2A, 0x1F, 0x08
 	.byte 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085A9544: battle_controller_link_partner.s: LinkPartnerBufferRunCommand
-	.globl gBattleControllerLinkPartnerData_085A9544
-gBattleControllerLinkPartnerData_085A9544: @ 0x085A9544
-	@ confirmed contiguous ROM pointer table: 57 entries from this address
-	@ analyzed canonical ROM range 0x085A9544-0x085A966E
-	@ semantic recovery: rodata; byte-verified against linked ROM
+	@ confirmed contiguous ROM function-pointer table: 57 entries / 0xE4 bytes.
+	@ canonical role matches pret/pokeemerald sLinkPartnerBufferCommands.
+	@ command table ROM range: 0x085A9544-0x085A9627.
 gLinkPartnerBufferCommandHandlers: @ 0x085A9544
+	.globl sLinkPartnerBufferCommands
 sLinkPartnerBufferCommands: @ 0x085A9544
 	@ proven function-pointer table
 	.4byte LinkPartnerHandleGetMonData
@@ -1093,6 +1092,24 @@ sLinkPartnerBufferCommands: @ 0x085A9544
 	.4byte LinkPartnerHandleResetActionMoveSelection
 	.4byte LinkPartnerHandleCmd55
 	.4byte LinkPartnerCmdEnd
+
+	.if (. - sLinkPartnerBufferCommands) != 0xE4
+	.error "sLinkPartnerBufferCommands must remain 57 pointers / 0xE4 bytes"
+	.endif
+	@ JP battle-message strings immediately follow the command table.
+	@ Non-emitting aliases preserve the exact existing string payload.
+	.globl gBattleStringJP_TRAINER1LOSETEXT
+	.set gBattleStringJP_TRAINER1LOSETEXT, sLinkPartnerBufferCommands + 0xE4
+	.globl gBattleStringJP_PKMNGAINEDEXP
+	.set gBattleStringJP_PKMNGAINEDEXP, sLinkPartnerBufferCommands + 0xE7
+	.globl gBattleStringJP_EMPTYSTRING4
+	.set gBattleStringJP_EMPTYSTRING4, sLinkPartnerBufferCommands + 0xFA
+	.globl gBattleStringJP_ABOOSTED
+	.set gBattleStringJP_ABOOSTED, sLinkPartnerBufferCommands + 0xFD
+	.globl gBattleStringJP_PKMNGREWTOLV
+	.set gBattleStringJP_PKMNGREWTOLV, sLinkPartnerBufferCommands + 0x105
+	.globl gBattleStringJP_PKMNLEARNEDMOVE
+	.set gBattleStringJP_PKMNLEARNEDMOVE, sLinkPartnerBufferCommands + 0x11A
 	.byte 0xFD, 0x24, 0xFF, 0xFD, 0x00, 0xFD, 0x01, 0x00, 0x09, 0x02, 0x09, 0x2E, 0x11, 0x2D, 0x00, 0x23
 	.byte 0x27, 0x50, 0x10, 0xAB, 0xFB, 0xFF, 0x1A, 0xFE, 0xFF, 0x1A, 0x00, 0x05, 0x05, 0x22, 0x16, 0xFE
 	.byte 0xFF, 0xFD, 0x00, 0x1A, 0xFE, 0x7A, 0x99, 0x79, 0xFD, 0x01, 0x00, 0x16, 0x00, 0x01, 0x37, 0x50

@@ -57,7 +57,7 @@ _0814AFC0: .4byte gBattleControllerExecFlags
 _0814AFC4: .4byte gBitTable
 _0814AFC8: .4byte gActiveBattler
 _0814AFCC: .4byte gBattleBufferA
-_0814AFD0: .4byte gBattleControllerLinkPartnerData_085A9544
+_0814AFD0: .4byte sLinkPartnerBufferCommands
 _0814AFD4:
 	bl LinkPartnerBufferExecCompleted
 _0814AFD8:
