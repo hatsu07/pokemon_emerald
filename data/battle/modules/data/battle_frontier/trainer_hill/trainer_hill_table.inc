@@ -1,6 +1,7 @@
 	@ pret/pokeemerald-jp direct xref for 0x085FB90C: trainer_hill.s: PrintOnTrainerHillRecordsWindow
-	.globl gTrainerHillData_085FB90C
-gTrainerHillData_085FB90C: @ 0x085FB90C
+	.globl sFloorStrings
+sFloorStrings: @ 0x085FB90C
+	@ upstream unused Trainer Hill 1F/2F/3F/4F string pointer table
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
 	@ analyzed canonical ROM range 0x085FB90C-0x085FB91B
 	@ pointer/nullable table

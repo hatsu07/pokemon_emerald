@@ -308,7 +308,7 @@ _081D4D54:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D4D5C: .4byte gTrainerHillData_085FAF38
+_081D4D5C: .4byte sChallenge_JPDefault
 _081D4D60: .4byte REG_BASE + 0x3B2
 	thumb_func_end SetUpDataStruct
 
@@ -1311,7 +1311,7 @@ _081D551E:
 	b _081D562C
 	.align 2, 0
 _081D5560: .4byte sTrainerHillNoRecordText
-_081D5564: .4byte gTrainerHillData_085FB8E0
+_081D5564: .4byte sRecordWinColors
 _081D5568: .4byte gText_TimeBoard
 _081D556C: .4byte gText_TimeCleared
 _081D5570: .4byte sTrainerHillDataStruct
@@ -1324,7 +1324,7 @@ _081D5588: .4byte gStringVar4
 _081D558C: .4byte TrainerHill_Entrance_Text_ChallengeTime_Copy_Battle
 _081D5590: .4byte gSaveBlock2Ptr
 _081D5594: .4byte 0x00000EF9
-_081D5598: .4byte gTrainerHillData_085FB90C
+_081D5598: .4byte sFloorStrings
 _081D559C: .4byte 0x00034BBF
 _081D55A0:
 	movs r5, #0
@@ -1407,7 +1407,7 @@ _081D5636:
 	.align 2, 0
 _081D5638: .4byte sTrainerHillDataStruct
 _081D563C: .4byte gFacilityClassToTrainerClass
-_081D5640: .4byte gTrainerHillData_085FB8E0
+_081D5640: .4byte sRecordWinColors
 _081D5644: .4byte gTrainerClassNames
 _081D5648:
 	movs r4, #0
@@ -1486,7 +1486,7 @@ _081D56C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D56E4: .4byte gTrainerHillData_085FB90C
+_081D56E4: .4byte sFloorStrings
 	thumb_func_end PrintOnTrainerHillRecordsWindow
 
 	thumb_func_start GetTimerValue
@@ -2389,7 +2389,7 @@ _081D5DA4:
 	.align 2, 0
 _081D5DB0: .4byte sTrainerHillDataStruct
 _081D5DB4: .4byte gFacilityClassToTrainerClass
-_081D5DB8: .4byte gTrainerHillData_085FB6A0
+_081D5DB8: .4byte sTrainerClassesAndMusic
 _081D5DBC:
 	adds r1, #4
 	adds r2, #1
@@ -2749,7 +2749,7 @@ _081D6042:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D6050: .4byte gTrainerHillData_085FB8B8
+_081D6050: .4byte sPrizeListSets
 _081D6054: .4byte gSaveBlock1Ptr
 _081D6058: .4byte 0x00003D64
 	thumb_func_end TrainerHill_GetPrizeItemId

@@ -145,8 +145,9 @@ gFarawayIslandData_085FAF2A: @ 0x085FAF2A
 	@ ANALYSIS: U16_TABLE size=0xE entries=7
 	.2byte 0x0010, 0x0019, 0x0010, 0x0010, 0x0011, 0x0014, 0x0014
 	@ pret/pokeemerald-jp direct xref for 0x085FAF38: trainer_hill.s: SetUpDataStruct
-	.globl gTrainerHillData_085FAF38
-gTrainerHillData_085FAF38: @ 0x085FAF38
+	.globl sChallenge_JPDefault
+sChallenge_JPDefault: @ 0x085FAF38
+	@ upstream JP-only default Trainer Hill challenge header; following floor payload remains byte-identical
 	@ analyzed canonical ROM range 0x085FAF38-0x085FAF9F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x68 entries=52

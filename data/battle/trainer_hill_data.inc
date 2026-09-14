@@ -1,6 +1,7 @@
 	@ pret/pokeemerald-jp direct xref for 0x085FB6A0: trainer_hill.s: GetTrainerEncounterMusicIdInTrainerHill
-	.globl gTrainerHillData_085FB6A0
-gTrainerHillData_085FB6A0: @ 0x085FB6A0
+	.globl sTrainerClassesAndMusic
+sTrainerClassesAndMusic: @ 0x085FB6A0
+	@ upstream trainer-class to encounter-music table; contiguous prize-list payload remains byte-identical
 	@ analyzed canonical ROM range 0x085FB6A0-0x085FB8B7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x218 entries=268
@@ -39,20 +40,22 @@ gTrainerHillData_085FB6A0: @ 0x085FB6A0
 	.2byte 0xB820, 0x085F, 0xB82C, 0x085F, 0xB838, 0x085F, 0xB844, 0x085F
 	.2byte 0xB850, 0x085F, 0xB85C, 0x085F
 	@ pret/pokeemerald-jp direct xref for 0x085FB8B8: trainer_hill.s: TrainerHill_GetPrizeItemId
-	.globl gTrainerHillData_085FB8B8
-gTrainerHillData_085FB8B8: @ 0x085FB8B8
+	.globl sPrizeListSets
+sPrizeListSets: @ 0x085FB8B8
+	@ upstream sPrizeListSets; two pointers to the two contiguous prize-list pointer tables
 	@ analyzed canonical ROM range 0x085FB8B8-0x085FB8BF
 	@ pointer/nullable table
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
-	.4byte gTrainerHillData_085FB6A0 + 0x1C8
-	.4byte gTrainerHillData_085FB6A0 + 0x1F0
+	.4byte sTrainerClassesAndMusic + 0x1C8
+	.4byte sTrainerClassesAndMusic + 0x1F0
 	.globl sEReader_Pal
 sEReader_Pal: @ 0x085FB8C0
 	@ Upstream trainer_hill.c e-Reader 16-color palette (32 bytes).
 	.space 0x20, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085FB8E0: trainer_hill.s: PrintOnTrainerHillRecordsWindow
-	.globl gTrainerHillData_085FB8E0
-gTrainerHillData_085FB8E0: @ 0x085FB8E0
+	.globl sRecordWinColors
+sRecordWinColors: @ 0x085FB8E0
+	@ upstream record-window text colors: transparent, dark gray, light gray
 	@ analyzed canonical ROM range 0x085FB8E0-0x085FB8E2
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
