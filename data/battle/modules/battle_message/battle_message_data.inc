@@ -70,9 +70,9 @@ gBattleStringJP_PKMNCRASHED: @ 0x085A9CFB
 	.error "gBattleStringJP_PKMNCRASHED must retain its original byte length"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085A9D15: pokemon.s: UseStatIncreaseItem
-	.globl gPokemonData_085A9D15
-gPokemonData_085A9D15:
-	.globl gPokemonData_085A9D15
+	.globl gText_PkmnShroudedInMist
+gText_PkmnShroudedInMist:
+	@ upstream role: gText_PkmnShroudedInMist; battle message payload preserved byte-for-byte
 	@ analyzed canonical ROM range 0x085A9D15-0x085A9D25
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x11 bytes=17
@@ -85,9 +85,9 @@ gBattleStringJP_PKMNPROTECTEDBYMIST: @ 0x085A9D26
 	.error "gBattleStringJP_PKMNPROTECTEDBYMIST must retain its original byte length"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085A9D39: pokemon.s: UseStatIncreaseItem
-	.globl gPokemonData_085A9D39
-gPokemonData_085A9D39:
-	.globl gPokemonData_085A9D39
+	.globl gText_PkmnGettingPumped
+gText_PkmnGettingPumped:
+	@ upstream role: gText_PkmnGettingPumped; battle message payload preserved byte-for-byte
 	@ analyzed canonical ROM range 0x085A9D39-0x085A9D45
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xD bytes=13
@@ -204,9 +204,9 @@ gText_StatFell: @ 0x085AA883
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x0F, 0x19, 0xFE, 0xFD, 0x00, 0x37, 0x00, 0xFD, 0x01, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085AA894: pokemon.s: BufferStatRoseMessage
-	.globl gPokemonData_085AA894
-gPokemonData_085AA894:
-	.globl gPokemonData_085AA894
+	.globl gText_DefendersStatRose
+gText_DefendersStatRose:
+	@ upstream role: gText_DefendersStatRose; battle message payload preserved byte-for-byte
 	@ analyzed canonical ROM range 0x085AA894-0x085AA8ED
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5A bytes=90

@@ -10685,7 +10685,7 @@ _0806CA28: .4byte gStatNamesTable
 _0806CA2C: .4byte sStatsToRaise
 _0806CA30: .4byte gBattleTextBuff2
 _0806CA34: .4byte gText_StatRose
-_0806CA38: .4byte gPokemonData_085AA894
+_0806CA38: .4byte gText_DefendersStatRose
 	thumb_func_end BufferStatRoseMessage
 
 	thumb_func_start UseStatIncreaseItem
@@ -10800,9 +10800,9 @@ _0806CB12:
 	bx r1
 	.align 2, 0
 _0806CB20: .4byte gBattlerInMenuId
-_0806CB24: .4byte gPokemonData_085A9D39
+_0806CB24: .4byte gText_PkmnGettingPumped
 _0806CB28: .4byte gBattlerAttacker
-_0806CB2C: .4byte gPokemonData_085A9D15
+_0806CB2C: .4byte gText_PkmnShroudedInMist
 _0806CB30: .4byte gDisplayedStringBattle
 	thumb_func_end UseStatIncreaseItem
 

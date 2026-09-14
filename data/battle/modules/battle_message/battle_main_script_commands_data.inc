@@ -161,9 +161,9 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gBattleStringJP_PKMNHURTBY @ +0x148
 	.4byte gBattleStringJP_PKMNFREEDFROM @ +0x14C
 	.4byte gBattleStringJP_PKMNCRASHED @ +0x150
-	.4byte gPokemonData_085A9D15 @ +0x154
+	.4byte gText_PkmnShroudedInMist @ +0x154
 	.4byte gBattleStringJP_PKMNPROTECTEDBYMIST @ +0x158
-	.4byte gPokemonData_085A9D39 @ +0x15C
+	.4byte gText_PkmnGettingPumped @ +0x15C
 	.4byte gBattleStringJP_PKMNHITWITHRECOIL @ +0x160
 	.4byte gBattleStringJP_PKMNPROTECTEDITSELF2 @ +0x164
 	.4byte gBattleStringJP_PKMNBUFFETEDBYSANDSTORM @ +0x168
@@ -289,7 +289,7 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_StatRose + 0x6 @ +0x31C
 	.4byte gText_StatFell @ +0x320
 	.4byte gText_StatFell + 0x6 @ +0x324
-	.4byte gPokemonData_085AA894 @ +0x328
+	.4byte gText_DefendersStatRose @ +0x328
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
 	.4byte gText_StatFell + 0x2B
 	.4byte gText_StatFell + 0x36
