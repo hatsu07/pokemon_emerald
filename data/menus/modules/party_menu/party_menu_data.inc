@@ -242,16 +242,24 @@ sCursorOptions: @ 0x085E14C0
 	.4byte CursorCb_FieldMove @ +0xFC
 	.4byte gMoveName_SweetScent @ +0x100
 	.4byte CursorCb_FieldMove @ +0x104
-	.4byte 0x0A020100 @ +0x108
-	.4byte 0x000B0200 @ +0x10C
-	.4byte 0x0C020002 @ +0x110
-	.4byte 0x000D0200 @ +0x114
-	.4byte 0x02000E02 @ +0x118
-	.4byte MovementType_FaceDownRightAndLeft_CodeAddress + 4 @ +0x11C
-	.4byte 0x000F0907 @ +0x120
-	.4byte 0x02001002 @ +0x124
-	.4byte 0x05020011 @ +0x128
-	.4byte 0x00000212 @ +0x12C
+	@ Party selection action lists. Canonical upstream type: static const u8[].
+	@ MENU ids: SUMMARY=0, SWITCH=1, CANCEL1=2, GIVE=4, TAKE_ITEM=5,
+	@ TAKE_MAIL=7, READ=8, CANCEL2=9, SHIFT=10, SEND_OUT=11, ENTER=12,
+	@ NO_ENTRY=13, STORE=14, REGISTER=15, TRADE1=16, TRADE2=17, TOSS=18.
+	.byte 0x00, 0x01, 0x02 @ sPartyMenuAction_SummarySwitchCancel
+	.byte 0x0A, 0x00, 0x02 @ sPartyMenuAction_ShiftSummaryCancel
+	.byte 0x0B, 0x00, 0x02 @ sPartyMenuAction_SendOutSummaryCancel
+	.byte 0x00, 0x02       @ sPartyMenuAction_SummaryCancel
+	.byte 0x0C, 0x00, 0x02 @ sPartyMenuAction_EnterSummaryCancel
+	.byte 0x0D, 0x00, 0x02 @ sPartyMenuAction_NoEntrySummaryCancel
+	.byte 0x0E, 0x00, 0x02 @ sPartyMenuAction_StoreSummaryCancel
+	.byte 0x04, 0x05, 0x09 @ sPartyMenuAction_GiveTakeItemCancel
+	.byte 0x08, 0x07, 0x09 @ sPartyMenuAction_ReadTakeMailCancel
+	.byte 0x0F, 0x00, 0x02 @ sPartyMenuAction_RegisterSummaryCancel
+	.byte 0x10, 0x00, 0x02 @ sPartyMenuAction_TradeSummaryCancel1
+	.byte 0x11, 0x00, 0x02 @ sPartyMenuAction_TradeSummaryCancel2
+	.byte 0x05, 0x12, 0x02 @ sPartyMenuAction_TakeItemTossCancel
+	.byte 0x00, 0x00       @ alignment padding before sPartyMenuActions
 	@ pret/pokeemerald-jp direct xref for 0x085E15F0: party_menu.s: SetPartyMonSelectionActions
 	.globl sPartyMenuActions
 	.globl sPartyMenuAction_SummarySwitchCancel
