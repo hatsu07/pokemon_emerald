@@ -1427,7 +1427,7 @@ _08153122:
 	.align 2, 0
 _08153140: .4byte sSaveAndFrontendWork11
 _08153144: .4byte gSaveBlock2Ptr
-_08153148: .4byte gSaveData_085ACA08
+_08153148: .4byte sSaveSlotLayout
 _0815314C: .4byte gSaveBlock1Ptr
 _08153150: .4byte gPokemonStoragePtr
 	thumb_func_end UpdateSaveAddresses
