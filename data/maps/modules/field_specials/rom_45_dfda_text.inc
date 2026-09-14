@@ -61,7 +61,7 @@ gMapHeader_Route124_DivingTreasureHuntersHouse: @ 0x0845E164
 	@ struct MapHeader
 	semantic_map_header gMapLayout_Route124_DivingTreasureHuntersHouse, Route124_DivingTreasureHuntersHouse_MapEvents, 0x08241C4F, 0, 0x0198, 0x012D, 0x27, 0x00, 0x00, 0x08, 0x00, 0x00
 
-MapGroup_JP_00: @ 0x0845E180
+gMapGroup_TownsAndRoutes: @ 0x0845E180
 	@ 57 MapHeader pointers
 	.4byte gMapHeader_PetalburgCity, gMapHeader_SlateportCity, gMapHeader_MauvilleCity, gMapHeader_RustboroCity, gMapHeader_FortreeCity, gMapHeader_LilycoveCity
 	.4byte gMapHeader_MossdeepCity, gMapHeader_SootopolisCity, gMapHeader_EverGrandeCity, gMapHeader_LittlerootTown, gMapHeader_OldaleTown, gMapHeader_DewfordTown
@@ -74,119 +74,119 @@ MapGroup_JP_00: @ 0x0845E180
 	.4byte gMapHeader_Route133, gMapHeader_Route134, gMapHeader_Underwater_Route124, gMapHeader_Underwater_Route126, gMapHeader_Underwater_Route127, gMapHeader_Underwater_Route128
 	.4byte gMapHeader_Underwater_Route129, gMapHeader_Underwater_Route105, gMapHeader_Underwater_Route125
 
-MapGroup_JP_01: @ 0x0845E264
+gMapGroup_LittlerootTownBuildings: @ 0x0845E264
 	@ 5 MapHeader pointers
 	.4byte gMapHeader_LittlerootTown_BrendansHouse_1F, gMapHeader_LittlerootTown_BrendansHouse_2F, gMapHeader_LittlerootTown_MaysHouse_1F, gMapHeader_LittlerootTown_MaysHouse_2F, gMapHeader_LittlerootTown_ProfessorBirchsLab
 
-MapGroup_JP_02: @ 0x0845E278
+gMapGroup_OldaleTownBuildings: @ 0x0845E278
 	@ 5 MapHeader pointers
 	.4byte gMapHeader_OldaleTown_House1, gMapHeader_OldaleTown_House2, gMapHeader_OldaleTown_PokemonCenter_1F, gMapHeader_OldaleTown_PokemonCenter_2F, gMapHeader_OldaleTown_Mart
 
-MapGroup_JP_03: @ 0x0845E28C
+gMapGroup_DewfordTownBuildings: @ 0x0845E28C
 	@ 6 MapHeader pointers
 	.4byte gMapHeader_DewfordTown_House1, gMapHeader_DewfordTown_PokemonCenter_1F, gMapHeader_DewfordTown_PokemonCenter_2F, gMapHeader_DewfordTown_Gym, gMapHeader_DewfordTown_Hall, gMapHeader_DewfordTown_House2
 
-MapGroup_JP_04: @ 0x0845E2A4
+gMapGroup_LavaridgeTownBuildings: @ 0x0845E2A4
 	@ 7 MapHeader pointers
 	.4byte gMapHeader_LavaridgeTown_HerbShop, gMapHeader_LavaridgeTown_Gym_1F, gMapHeader_LavaridgeTown_Gym_B1F, gMapHeader_LavaridgeTown_House, gMapHeader_LavaridgeTown_Mart, gMapHeader_LavaridgeTown_PokemonCenter_1F
 	.4byte gMapHeader_LavaridgeTown_PokemonCenter_2F
 
-MapGroup_JP_05: @ 0x0845E2C0
+gMapGroup_FallarborTownBuildings: @ 0x0845E2C0
 	@ 8 MapHeader pointers
 	.4byte gMapHeader_FallarborTown_Mart, gMapHeader_FallarborTown_BattleTentLobby, gMapHeader_FallarborTown_BattleTentCorridor, gMapHeader_FallarborTown_BattleTentBattleRoom, gMapHeader_FallarborTown_PokemonCenter_1F, gMapHeader_FallarborTown_PokemonCenter_2F
 	.4byte gMapHeader_FallarborTown_CozmosHouse, gMapHeader_FallarborTown_MoveRelearnersHouse
 
-MapGroup_JP_06: @ 0x0845E2E0
+gMapGroup_VerdanturfTownBuildings: @ 0x0845E2E0
 	@ 9 MapHeader pointers
 	.4byte gMapHeader_VerdanturfTown_BattleTentLobby, gMapHeader_VerdanturfTown_BattleTentCorridor, gMapHeader_VerdanturfTown_BattleTentBattleRoom, gMapHeader_VerdanturfTown_Mart, gMapHeader_VerdanturfTown_PokemonCenter_1F, gMapHeader_VerdanturfTown_PokemonCenter_2F
 	.4byte gMapHeader_VerdanturfTown_WandasHouse, gMapHeader_VerdanturfTown_FriendshipRatersHouse, gMapHeader_VerdanturfTown_House
 
-MapGroup_JP_07: @ 0x0845E304
+gMapGroup_PacifidlogTownBuildings: @ 0x0845E304
 	@ 7 MapHeader pointers
 	.4byte gMapHeader_PacifidlogTown_PokemonCenter_1F, gMapHeader_PacifidlogTown_PokemonCenter_2F, gMapHeader_PacifidlogTown_House1, gMapHeader_PacifidlogTown_House2, gMapHeader_PacifidlogTown_House3, gMapHeader_PacifidlogTown_House4
 	.4byte gMapHeader_PacifidlogTown_House5
 
-MapGroup_JP_08: @ 0x0845E320
+gMapGroup_PetalburgCityBuildings: @ 0x0845E320
 	@ 7 MapHeader pointers
 	.4byte gMapHeader_PetalburgCity_WallysHouse, gMapHeader_PetalburgCity_Gym, gMapHeader_PetalburgCity_House1, gMapHeader_PetalburgCity_House2, gMapHeader_PetalburgCity_PokemonCenter_1F, gMapHeader_PetalburgCity_PokemonCenter_2F
 	.4byte gMapHeader_PetalburgCity_Mart
 
-MapGroup_JP_09: @ 0x0845E33C
+gMapGroup_SlateportCityBuildings: @ 0x0845E33C
 	@ 14 MapHeader pointers
 	.4byte gMapHeader_SlateportCity_SternsShipyard_1F, gMapHeader_SlateportCity_SternsShipyard_2F, gMapHeader_SlateportCity_BattleTentLobby, gMapHeader_SlateportCity_BattleTentCorridor, gMapHeader_SlateportCity_BattleTentBattleRoom, gMapHeader_SlateportCity_NameRatersHouse
 	.4byte gMapHeader_SlateportCity_PokemonFanClub, gMapHeader_SlateportCity_OceanicMuseum_1F, gMapHeader_SlateportCity_OceanicMuseum_2F, gMapHeader_SlateportCity_Harbor, gMapHeader_SlateportCity_House, gMapHeader_SlateportCity_PokemonCenter_1F
 	.4byte gMapHeader_SlateportCity_PokemonCenter_2F, gMapHeader_SlateportCity_Mart
 
-MapGroup_JP_10: @ 0x0845E374
+gMapGroup_MauvilleCityBuildings: @ 0x0845E374
 	@ 8 MapHeader pointers
 	.4byte gMapHeader_MauvilleCity_Gym, gMapHeader_MauvilleCity_BikeShop, gMapHeader_MauvilleCity_House1, gMapHeader_MauvilleCity_GameCorner, gMapHeader_MauvilleCity_House2, gMapHeader_MauvilleCity_PokemonCenter_1F
 	.4byte gMapHeader_MauvilleCity_PokemonCenter_2F, gMapHeader_MauvilleCity_Mart
 
-MapGroup_JP_11: @ 0x0845E394
+gMapGroup_RustboroCityBuildings: @ 0x0845E394
 	@ 17 MapHeader pointers
 	.4byte gMapHeader_RustboroCity_DevonCorp_1F, gMapHeader_RustboroCity_DevonCorp_2F, gMapHeader_RustboroCity_DevonCorp_3F, gMapHeader_RustboroCity_Gym, gMapHeader_RustboroCity_PokemonSchool, gMapHeader_RustboroCity_PokemonCenter_1F
 	.4byte gMapHeader_RustboroCity_PokemonCenter_2F, gMapHeader_RustboroCity_Mart, gMapHeader_RustboroCity_Flat1_1F, gMapHeader_RustboroCity_Flat1_2F, gMapHeader_RustboroCity_House1, gMapHeader_RustboroCity_CuttersHouse
 	.4byte gMapHeader_RustboroCity_House2, gMapHeader_RustboroCity_Flat2_1F, gMapHeader_RustboroCity_Flat2_2F, gMapHeader_RustboroCity_Flat2_3F, gMapHeader_RustboroCity_House3
 
-MapGroup_JP_12: @ 0x0845E3D8
+gMapGroup_FortreeCityBuildings: @ 0x0845E3D8
 	@ 10 MapHeader pointers
 	.4byte gMapHeader_FortreeCity_House1, gMapHeader_FortreeCity_Gym, gMapHeader_FortreeCity_PokemonCenter_1F, gMapHeader_FortreeCity_PokemonCenter_2F, gMapHeader_FortreeCity_Mart, gMapHeader_FortreeCity_House2
 	.4byte gMapHeader_FortreeCity_House3, gMapHeader_FortreeCity_House4, gMapHeader_FortreeCity_House5, gMapHeader_FortreeCity_DecorationShop
 
-MapGroup_JP_13: @ 0x0845E400
+gMapGroup_LilycoveCityBuildings: @ 0x0845E400
 	@ 23 MapHeader pointers
 	.4byte gMapHeader_LilycoveCity_CoveLilyMotel_1F, gMapHeader_LilycoveCity_CoveLilyMotel_2F, gMapHeader_LilycoveCity_LilycoveMuseum_1F, gMapHeader_LilycoveCity_LilycoveMuseum_2F, gMapHeader_LilycoveCity_ContestLobby, gMapHeader_LilycoveCity_ContestHall
 	.4byte gMapHeader_LilycoveCity_PokemonCenter_1F, gMapHeader_LilycoveCity_PokemonCenter_2F, gMapHeader_LilycoveCity_UnusedMart, gMapHeader_LilycoveCity_PokemonTrainerFanClub, gMapHeader_LilycoveCity_Harbor, gMapHeader_LilycoveCity_MoveDeletersHouse
 	.4byte gMapHeader_LilycoveCity_House1, gMapHeader_LilycoveCity_House2, gMapHeader_LilycoveCity_House3, gMapHeader_LilycoveCity_House4, gMapHeader_LilycoveCity_DepartmentStore_1F, gMapHeader_LilycoveCity_DepartmentStore_2F
 	.4byte gMapHeader_LilycoveCity_DepartmentStore_3F, gMapHeader_LilycoveCity_DepartmentStore_4F, gMapHeader_LilycoveCity_DepartmentStore_5F, gMapHeader_LilycoveCity_DepartmentStoreRooftop, gMapHeader_LilycoveCity_DepartmentStoreElevator
 
-MapGroup_JP_14: @ 0x0845E45C
+gMapGroup_MossdeepCityBuildings: @ 0x0845E45C
 	@ 13 MapHeader pointers
 	.4byte gMapHeader_MossdeepCity_Gym, gMapHeader_MossdeepCity_House1, gMapHeader_MossdeepCity_House2, gMapHeader_MossdeepCity_PokemonCenter_1F, gMapHeader_MossdeepCity_PokemonCenter_2F, gMapHeader_MossdeepCity_Mart
 	.4byte gMapHeader_MossdeepCity_House3, gMapHeader_MossdeepCity_StevensHouse, gMapHeader_MossdeepCity_House4, gMapHeader_MossdeepCity_SpaceCenter_1F, gMapHeader_MossdeepCity_SpaceCenter_2F, gMapHeader_MossdeepCity_GameCorner_1F
 	.4byte gMapHeader_MossdeepCity_GameCorner_B1F
 
-MapGroup_JP_15: @ 0x0845E490
+gMapGroup_SootopolisCityBuildings: @ 0x0845E490
 	@ 15 MapHeader pointers
 	.4byte gMapHeader_SootopolisCity_Gym_1F, gMapHeader_SootopolisCity_Gym_B1F, gMapHeader_SootopolisCity_PokemonCenter_1F, gMapHeader_SootopolisCity_PokemonCenter_2F, gMapHeader_SootopolisCity_Mart, gMapHeader_SootopolisCity_House1
 	.4byte gMapHeader_SootopolisCity_House2, gMapHeader_SootopolisCity_House3, gMapHeader_SootopolisCity_House4, gMapHeader_SootopolisCity_House5, gMapHeader_SootopolisCity_House6, gMapHeader_SootopolisCity_House7
 	.4byte gMapHeader_SootopolisCity_LotadAndSeedotHouse, gMapHeader_SootopolisCity_MysteryEventsHouse_1F, gMapHeader_SootopolisCity_MysteryEventsHouse_B1F
 
-MapGroup_JP_16: @ 0x0845E4CC
+gMapGroup_EverGrandeCityBuildings: @ 0x0845E4CC
 	@ 15 MapHeader pointers
 	.4byte gMapHeader_EverGrandeCity_SidneysRoom, gMapHeader_EverGrandeCity_PhoebesRoom, gMapHeader_EverGrandeCity_GlaciasRoom, gMapHeader_EverGrandeCity_DrakesRoom, gMapHeader_EverGrandeCity_ChampionsRoom, gMapHeader_EverGrandeCity_Hall1
 	.4byte gMapHeader_EverGrandeCity_Hall2, gMapHeader_EverGrandeCity_Hall3, gMapHeader_EverGrandeCity_Hall4, gMapHeader_EverGrandeCity_Hall5, gMapHeader_EverGrandeCity_PokemonLeague_1F, gMapHeader_EverGrandeCity_HallOfFame
 	.4byte gMapHeader_EverGrandeCity_PokemonCenter_1F, gMapHeader_EverGrandeCity_PokemonCenter_2F, gMapHeader_EverGrandeCity_PokemonLeague_2F
 
-MapGroup_JP_17: @ 0x0845E508
+gMapGroup_Route104Buildings: @ 0x0845E508
 	@ 2 MapHeader pointers
 	.4byte gMapHeader_Route104_MrBrineysHouse, gMapHeader_Route104_PrettyPetalFlowerShop
 
-MapGroup_JP_18: @ 0x0845E510
+gMapGroup_Route111Buildings: @ 0x0845E510
 	@ 2 MapHeader pointers
 	.4byte gMapHeader_Route111_WinstrateFamilysHouse, gMapHeader_Route111_OldLadysRestStop
 
-MapGroup_JP_19: @ 0x0845E518
+gMapGroup_Route112MtChimneyCableCarStations: @ 0x0845E518
 	@ 2 MapHeader pointers
 	.4byte gMapHeader_Route112_CableCarStation, gMapHeader_MtChimney_CableCarStation
 
-MapGroup_JP_20: @ 0x0845E520
+gMapGroup_Route114Buildings: @ 0x0845E520
 	@ 3 MapHeader pointers
 	.4byte gMapHeader_Route114_FossilManiacsHouse, gMapHeader_Route114_FossilManiacsTunnel, gMapHeader_Route114_LanettesHouse
 
-MapGroup_JP_21: @ 0x0845E52C
+gMapGroup_Route116TunnelersRestHouse: @ 0x0845E52C
 	@ 1 MapHeader pointers
 	.4byte gMapHeader_Route116_TunnelersRestHouse
 
-MapGroup_JP_22: @ 0x0845E530
+gMapGroup_Route117PokemonDayCare: @ 0x0845E530
 	@ 1 MapHeader pointers
 	.4byte gMapHeader_Route117_PokemonDayCare
 
-MapGroup_JP_23: @ 0x0845E534
+gMapGroup_Route121SafariZoneEntrance: @ 0x0845E534
 	@ 1 MapHeader pointers
 	.4byte gMapHeader_Route121_SafariZoneEntrance
 
-MapGroup_JP_24: @ 0x0845E538
+gMapGroup_CavesAndDungeons: @ 0x0845E538
 	@ 108 MapHeader pointers
 	.4byte gMapHeader_MeteorFalls_1F_1R, gMapHeader_MeteorFalls_1F_2R, gMapHeader_MeteorFalls_B1F_1R, gMapHeader_MeteorFalls_B1F_2R, gMapHeader_RusturfTunnel, gMapHeader_Underwater_SootopolisCity
 	.4byte gMapHeader_DesertRuins, gMapHeader_GraniteCave_1F, gMapHeader_GraniteCave_B1F, gMapHeader_GraniteCave_B2F, gMapHeader_GraniteCave_StevensRoom, gMapHeader_PetalburgWoods
@@ -207,7 +207,7 @@ MapGroup_JP_24: @ 0x0845E538
 	.4byte gMapHeader_MirageTower_3F, gMapHeader_MirageTower_4F, gMapHeader_DesertUnderpass, gMapHeader_ArtisanCave_B1F, gMapHeader_ArtisanCave_1F, gMapHeader_Underwater_MarineCave
 	.4byte gMapHeader_MarineCave_Entrance, gMapHeader_MarineCave_End, gMapHeader_TerraCave_Entrance, gMapHeader_TerraCave_End, gMapHeader_AlteringCave, gMapHeader_MeteorFalls_StevensCave
 
-MapGroup_JP_25: @ 0x0845E6E8
+gMapGroup_SecretBasesLinkContestAndSSTidal: @ 0x0845E6E8
 	@ 61 MapHeader pointers
 	.4byte gMapHeader_SecretBase_RedCave1, gMapHeader_SecretBase_BrownCave1, gMapHeader_SecretBase_BlueCave1, gMapHeader_SecretBase_YellowCave1, gMapHeader_SecretBase_Tree1, gMapHeader_SecretBase_Shrub1
 	.4byte gMapHeader_SecretBase_RedCave2, gMapHeader_SecretBase_BrownCave2, gMapHeader_SecretBase_BlueCave2, gMapHeader_SecretBase_YellowCave2, gMapHeader_SecretBase_Tree2, gMapHeader_SecretBase_Shrub2
@@ -221,7 +221,7 @@ MapGroup_JP_25: @ 0x0845E6E8
 	.4byte gMapHeader_BattlePyramidSquare11, gMapHeader_BattlePyramidSquare12, gMapHeader_BattlePyramidSquare13, gMapHeader_BattlePyramidSquare14, gMapHeader_BattlePyramidSquare15, gMapHeader_BattlePyramidSquare16
 	.4byte gMapHeader_UnionRoom
 
-MapGroup_JP_26: @ 0x0845E7DC
+gMapGroup_BattleFrontierAndEventIslands: @ 0x0845E7DC
 	@ 89 MapHeader pointers
 	.4byte gMapHeader_SafariZone_Northwest, gMapHeader_SafariZone_North, gMapHeader_SafariZone_Southwest, gMapHeader_SafariZone_South, gMapHeader_BattleFrontier_OutsideWest, gMapHeader_BattleFrontier_BattleTowerLobby
 	.4byte gMapHeader_BattleFrontier_BattleTowerElevator, gMapHeader_BattleFrontier_BattleTowerCorridor, gMapHeader_BattleFrontier_BattleTowerBattleRoom, gMapHeader_SouthernIsland_Exterior, gMapHeader_SouthernIsland_Interior, gMapHeader_SafariZone_RestHouse
@@ -239,32 +239,32 @@ MapGroup_JP_26: @ 0x0845E7DC
 	.4byte gMapHeader_NavelRock_Down03, gMapHeader_NavelRock_Down04, gMapHeader_NavelRock_Down05, gMapHeader_NavelRock_Down06, gMapHeader_NavelRock_Down07, gMapHeader_NavelRock_Down08
 	.4byte gMapHeader_NavelRock_Down09, gMapHeader_NavelRock_Down10, gMapHeader_NavelRock_Down11, gMapHeader_NavelRock_Bottom, gMapHeader_TrainerHill_Elevator
 
-MapGroup_JP_27: @ 0x0845E940
+gMapGroup_Route104Prototype: @ 0x0845E940
 	@ 2 MapHeader pointers
 	.4byte gMapHeader_Route104_Prototype, gMapHeader_Route104_PrototypePrettyPetalFlowerShop
 
-MapGroup_JP_28: @ 0x0845E948
+gMapGroup_Route109SeashoreHouse: @ 0x0845E948
 	@ 1 MapHeader pointers
 	.4byte gMapHeader_Route109_SeashoreHouse
 
-MapGroup_JP_29: @ 0x0845E94C
+gMapGroup_Route110TrickHouse: @ 0x0845E94C
 	@ 13 MapHeader pointers
 	.4byte gMapHeader_Route110_TrickHouseEntrance, gMapHeader_Route110_TrickHouseEnd, gMapHeader_Route110_TrickHouseCorridor, gMapHeader_Route110_TrickHousePuzzle1, gMapHeader_Route110_TrickHousePuzzle2, gMapHeader_Route110_TrickHousePuzzle3
 	.4byte gMapHeader_Route110_TrickHousePuzzle4, gMapHeader_Route110_TrickHousePuzzle5, gMapHeader_Route110_TrickHousePuzzle6, gMapHeader_Route110_TrickHousePuzzle7, gMapHeader_Route110_TrickHousePuzzle8, gMapHeader_Route110_SeasideCyclingRoadSouthEntrance
 	.4byte gMapHeader_Route110_SeasideCyclingRoadNorthEntrance
 
-MapGroup_JP_30: @ 0x0845E980
+gMapGroup_Route113GlassWorkshop: @ 0x0845E980
 	@ 1 MapHeader pointers
 	.4byte gMapHeader_Route113_GlassWorkshop
 
-MapGroup_JP_31: @ 0x0845E984
+gMapGroup_Route123BerryMastersHouse: @ 0x0845E984
 	@ 1 MapHeader pointers
 	.4byte gMapHeader_Route123_BerryMastersHouse
 
-MapGroup_JP_32: @ 0x0845E988
+gMapGroup_Route119WeatherInstitute: @ 0x0845E988
 	@ 3 MapHeader pointers
 	.4byte gMapHeader_Route119_WeatherInstitute_1F, gMapHeader_Route119_WeatherInstitute_2F, gMapHeader_Route119_House
 
-MapGroup_JP_33: @ 0x0845E994
+gMapGroup_Route124DivingTreasureHuntersHouse: @ 0x0845E994
 	@ 1 MapHeader pointers
 	.4byte gMapHeader_Route124_DivingTreasureHuntersHouse

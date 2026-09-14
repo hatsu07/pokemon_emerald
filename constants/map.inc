@@ -497,7 +497,7 @@
 	.set MAP_NUM_SAFARI_ZONE_SOUTHEAST,   0x0D
 
 @ BEGIN AUTO-GENERATED COMPLETE CANONICAL MAP CONSTANTS
-@ Canonical names are structurally mapped to local MapGroup_JP_00..33.
+@ Canonical names are structurally mapped to local semantic gMapGroup_* tables.
 @ Existing constants above remain unchanged.
 
 @ Map group 00

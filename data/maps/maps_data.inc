@@ -5,12 +5,12 @@
 	@ pret/pokeemerald-jp direct xref for 0x0845E998: overworld.s: Overworld_GetMapHeaderByGroupAndId
 	.globl gMapGroups
 gMapGroups: @ 0x0845E998
-	.4byte MapGroup_JP_00, MapGroup_JP_01, MapGroup_JP_02, MapGroup_JP_03, MapGroup_JP_04, MapGroup_JP_05
-	.4byte MapGroup_JP_06, MapGroup_JP_07, MapGroup_JP_08, MapGroup_JP_09, MapGroup_JP_10, MapGroup_JP_11
-	.4byte MapGroup_JP_12, MapGroup_JP_13, MapGroup_JP_14, MapGroup_JP_15, MapGroup_JP_16, MapGroup_JP_17
-	.4byte MapGroup_JP_18, MapGroup_JP_19, MapGroup_JP_20, MapGroup_JP_21, MapGroup_JP_22, MapGroup_JP_23
-	.4byte MapGroup_JP_24, MapGroup_JP_25, MapGroup_JP_26, MapGroup_JP_27, MapGroup_JP_28, MapGroup_JP_29
-	.4byte MapGroup_JP_30, MapGroup_JP_31, MapGroup_JP_32, MapGroup_JP_33
+	.4byte gMapGroup_TownsAndRoutes, gMapGroup_LittlerootTownBuildings, gMapGroup_OldaleTownBuildings, gMapGroup_DewfordTownBuildings, gMapGroup_LavaridgeTownBuildings, gMapGroup_FallarborTownBuildings
+	.4byte gMapGroup_VerdanturfTownBuildings, gMapGroup_PacifidlogTownBuildings, gMapGroup_PetalburgCityBuildings, gMapGroup_SlateportCityBuildings, gMapGroup_MauvilleCityBuildings, gMapGroup_RustboroCityBuildings
+	.4byte gMapGroup_FortreeCityBuildings, gMapGroup_LilycoveCityBuildings, gMapGroup_MossdeepCityBuildings, gMapGroup_SootopolisCityBuildings, gMapGroup_EverGrandeCityBuildings, gMapGroup_Route104Buildings
+	.4byte gMapGroup_Route111Buildings, gMapGroup_Route112MtChimneyCableCarStations, gMapGroup_Route114Buildings, gMapGroup_Route116TunnelersRestHouse, gMapGroup_Route117PokemonDayCare, gMapGroup_Route121SafariZoneEntrance
+	.4byte gMapGroup_CavesAndDungeons, gMapGroup_SecretBasesLinkContestAndSSTidal, gMapGroup_BattleFrontierAndEventIslands, gMapGroup_Route104Prototype, gMapGroup_Route109SeashoreHouse, gMapGroup_Route110TrickHouse
+	.4byte gMapGroup_Route113GlassWorkshop, gMapGroup_Route123BerryMastersHouse, gMapGroup_Route119WeatherInstitute, gMapGroup_Route124DivingTreasureHuntersHouse
 
 gMapConnection_LittlerootTown_North_Route101: @ 0x0845EA20
 	@ struct MapConnection
