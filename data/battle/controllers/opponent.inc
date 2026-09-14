@@ -2,9 +2,9 @@
 @ Numeric pointers retained; semantic target names are comments.
 
 	@ pret/pokeemerald-jp direct xref for 0x082ED050: battle_controller_opponent.s: OpponentBufferRunCommand
-	.globl gBattleControllerOpponentData_082ED050
-gBattleControllerOpponentData_082ED050: @ 0x082ED050
-sOpponentBufferCommands:
+	@ Canonical opponent controller command-dispatch table.
+	.globl sOpponentBufferCommands
+sOpponentBufferCommands: @ 0x082ED050
 	.4byte OpponentHandleGetMonData @ OpponentHandleGetMonData (Thumb)
 	.4byte OpponentHandleGetRawMonData @ OpponentHandleGetRawMonData (Thumb)
 	.4byte OpponentHandleSetMonData @ OpponentHandleSetMonData (Thumb)
@@ -62,5 +62,8 @@ sOpponentBufferCommands:
 	.4byte OpponentHandleResetActionMoveSelection @ OpponentHandleResetActionMoveSelection (Thumb)
 	.4byte OpponentHandleEndLinkBattle @ OpponentHandleEndLinkBattle (Thumb)
 	.4byte OpponentCmdEnd @ OpponentCmdEnd (Thumb)
+	.if (. - sOpponentBufferCommands) != 0xE4
+	.error "sOpponentBufferCommands must remain 57 pointers / 0xE4 bytes"
+	.endif
 sOpponentControllerUnused: @ 0x082ED134
 	.byte 0xB0, 0xB0, 0xC8, 0x98, 0x28, 0x28, 0x28, 0x20

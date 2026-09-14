@@ -57,7 +57,7 @@ _0805EDD0: .4byte gBattleControllerExecFlags
 _0805EDD4: .4byte gBitTable
 _0805EDD8: .4byte gActiveBattler
 _0805EDDC: .4byte gBattleBufferA
-_0805EDE0: .4byte gBattleControllerOpponentData_082ED050
+_0805EDE0: .4byte sOpponentBufferCommands
 _0805EDE4:
 	bl OpponentBufferExecCompleted
 _0805EDE8:
