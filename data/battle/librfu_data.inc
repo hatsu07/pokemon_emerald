@@ -1,8 +1,18 @@
-	@ pret/pokeemerald-jp direct xref for 0x0890EEDC: librfu.s: Sio32IDIntr
-	.globl gLibrfuData_0890EEDC
-gLibrfuData_0890EEDC: @ 0x0890EEDC
-	@ analyzed canonical ROM range 0x0890EEDC-0x0890EEF3
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x18 bytes=24
-	.byte 0x4E, 0x49, 0x4E, 0x54, 0x45, 0x4E, 0x44, 0x4F, 0x53, 0x69, 0x6F, 0x33, 0x32, 0x49, 0x44, 0x5F
-	.byte 0x30, 0x33, 0x30, 0x38, 0x32, 0x30, 0x00, 0x00
+	@ SIO32 RFU identification handshake words used by Sio32IDIntr.
+	@ Upstream canonical: static const u16 Sio32ConnectionData[] = { 0x494E, 0x544E, 0x4E45, 0x4F44 }; // NINTENDO
+	@ This split-ASM tree keeps global linkage for the cross-object consumer.
+	.globl Sio32ConnectionData
+Sio32ConnectionData: @ 0x0890EEDC
+	.2byte 0x494E, 0x544E, 0x4E45, 0x4F44
+	.if (. - Sio32ConnectionData) != 0x8
+	.error "Sio32ConnectionData must remain 8 bytes"
+	.endif
+	@ Upstream canonical: static const char Sio32IDLib_Var[] = "Sio32ID_030820".
+Sio32IDLib_Var: @ 0x0890EEE4
+	.ascii "Sio32ID_030820"
+	.byte 0
+	@ One byte of alignment padding before the next 4-byte-aligned rodata symbol.
+	.byte 0
+	.if (. - Sio32ConnectionData) != 0x18
+	.error "Sio32 ID rodata block must remain 0x18 bytes"
+	.endif
