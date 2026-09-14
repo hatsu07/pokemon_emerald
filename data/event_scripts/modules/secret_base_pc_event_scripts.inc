@@ -60,19 +60,16 @@ SecretBase_EventScript_PutAwayDecorations:
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SecretBase_EventScript_ShowPCMainMenu
 	closemessage
-	.byte 0x25 @ special 0x000A; no matching SPECIAL_* constant found
-	.2byte 0x000A
+	special MoveOutOfSecretBase
 	releaseall
 	end
 	.globl SecretBase_EventScript_OpenDecorationMenu
 SecretBase_EventScript_OpenDecorationMenu:
-	.byte 0x25 @ special 0x000E; no matching SPECIAL_* constant found
-	.2byte 0x000E
+	special ShowSecretBaseDecorationMenu
 	end
 	.globl SecretBase_EventScript_OpenPackUpMenu
 SecretBase_EventScript_OpenPackUpMenu:
-	.byte 0x25 @ special 0x000F; no matching SPECIAL_* constant found
-	.2byte 0x000F
+	special ShowSecretBaseRegistryMenu
 	end
 	.globl SecretBase_EventScript_BootUpRecordMixingPC
 SecretBase_EventScript_BootUpRecordMixingPC: @ 0x0821D478
@@ -112,24 +109,20 @@ SecretBase_EventScript_OpenRecordMixingPCMenu: @ 0x0821D4D8
 	end
 	.globl SecretBase_EventScript_RegisterOrDeleteRegistryBase
 SecretBase_EventScript_RegisterOrDeleteRegistryBase:
-	.byte 0x25 @ special 0x000C; no matching SPECIAL_* constant found
-	.2byte 0x000C
+	special GetCurSecretBaseRegistrationValidity
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, SecretBase_EventScript_DeleteRegisteredBase
 	compare_var_to_value 0x800D, 0x0002
 	goto_if 0x01, SecretBase_EventScript_RegistryFull
-	.byte 0x25 @ special 0x012E; no matching SPECIAL_* constant found
-	.2byte 0x012E
+	special DeleteRegistry_Yes
 	loadword 0x00, SecretBase_Text_WantToRegisterSecretBase
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SecretBase_EventScript_ShowRecordMixingPCMenu
 	loadword 0x00, SecretBase_Text_RegistrationCompleted
 	callstd 0x03
-	.byte 0x25 @ special 0x000D; no matching SPECIAL_* constant found
-	.2byte 0x000D
-	.byte 0x25 @ special 0x001A; no matching SPECIAL_* constant found
-	.2byte 0x001A
+	special ToggleCurSecretBaseRegistry
+	special DoSecretBasePCTurnOffEffect
 	releaseall
 	end
 	.globl SecretBase_EventScript_DeleteRegisteredBase
@@ -140,18 +133,15 @@ SecretBase_EventScript_DeleteRegisteredBase:
 	goto_if 0x01, SecretBase_EventScript_ShowRecordMixingPCMenu
 	loadword 0x00, SecretBase_Text_DataUnregistered
 	callstd 0x03
-	.byte 0x25 @ special 0x000D; no matching SPECIAL_* constant found
-	.2byte 0x000D
-	.byte 0x25 @ special 0x001A; no matching SPECIAL_* constant found
-	.2byte 0x001A
+	special ToggleCurSecretBaseRegistry
+	special DoSecretBasePCTurnOffEffect
 	releaseall
 	end
 	.globl SecretBase_EventScript_RegistryFull
 SecretBase_EventScript_RegistryFull:
 	loadword 0x00, SecretBase_Text_TooManyBasesDeleteSome
 	callstd 0x03
-	.byte 0x25 @ special 0x001A; no matching SPECIAL_* constant found
-	.2byte 0x001A
+	special DoSecretBasePCTurnOffEffect
 	closemessage
 	releaseall
 	end
@@ -163,36 +153,29 @@ SecretBase_EventScript_ShowRegistryInfo:
 	end
 	.globl SecretBase_EventScript_TurnOffPC
 SecretBase_EventScript_TurnOffPC:
-	.byte 0x25 @ special 0x001A; no matching SPECIAL_* constant found
-	.2byte 0x001A
+	special DoSecretBasePCTurnOffEffect
 	closemessage
 	releaseall
 	end
-	.byte 0x25 @ special 0x0168; no matching SPECIAL_* constant found
-	.2byte 0x0168
+	special SetSecretBaseSecretsTvFlags_Poster
 	end
-	.byte 0x25 @ special 0x0165; no matching SPECIAL_* constant found
-	.2byte 0x0165
+	special SetSecretBaseSecretsTvFlags_MiscFurnature
 	end
-	.byte 0x25 @ special 0x0166; no matching SPECIAL_* constant found
-	.2byte 0x0166
+	special SetSecretBaseSecretsTvFlags_LargeDecorationSpot
 	end
-	.byte 0x25 @ special 0x0167; no matching SPECIAL_* constant found
-	.2byte 0x0167
+	special SetSecretBaseSecretsTvFlags_SmallDecorationSpot
 	end
 	.globl SecretBase_EventScript_TurnOnPCFieldEffect
 SecretBase_EventScript_TurnOnPCFieldEffect: @ 0x0821D573
 	@ Decoded event bytecode: exact ROM size 0x8
-	.byte 0x25 @ special 0x015E; no matching SPECIAL_* constant found
-	.2byte 0x015E
+	special SetSecretBaseSecretsTvFlags_SandOrnament
 	dofieldeffect 0x0034
 	waitstate
 	end
 	.globl SecretBase_EventScript_ShowDecorationDescription
 SecretBase_EventScript_ShowDecorationDescription: @ 0x0821D57B
 	@ Decoded event bytecode: exact ROM size 0x54
-	.byte 0x25 @ special 0x0132; no matching SPECIAL_* constant found
-	.2byte 0x0132
+	special GetShieldToyTVDecorationInfo
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SecretBase_EventScript_ShowBattleTowerShieldDescription
 	compare_var_to_value 0x800D, 0x0001
