@@ -10,10 +10,10 @@
     "line": 43938
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0831B448",
-    "palettes": "TilesetPalettes_JP_0831CBC0",
-    "metatiles": "Metatiles_JP_0837A5DC",
-    "metatile_attributes": "MetatileAttributes_JP_0837BCCC"
+    "tiles": "gTilesetTiles_Fallarbor",
+    "palettes": "gTilesetPalettes_Fallarbor",
+    "metatiles": "gMetatiles_Fallarbor",
+    "metatile_attributes": "gMetatileAttributes_Fallarbor"
   },
   "tiles": {
     "stored_size": 6008,

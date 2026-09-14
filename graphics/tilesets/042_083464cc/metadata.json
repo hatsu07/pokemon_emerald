@@ -10,10 +10,10 @@
     "line": 44078
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_083464CC",
-    "palettes": "TilesetPalettes_JP_08347598",
-    "metatiles": "Metatiles_JP_08397016",
-    "metatile_attributes": "MetatileAttributes_JP_08397C56"
+    "tiles": "gTilesetTiles_BrendansMaysHouse",
+    "palettes": "gTilesetPalettes_BrendansMaysHouse",
+    "metatiles": "gMetatiles_BrendansMaysHouse",
+    "metatile_attributes": "gMetatileAttributes_BrendansMaysHouse"
   },
   "tiles": {
     "stored_size": 4300,

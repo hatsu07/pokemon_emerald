@@ -10,10 +10,10 @@
     "line": 43914
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_08312228",
-    "palettes": "TilesetPalettes_JP_08312B24",
-    "metatiles": "Metatiles_JP_08370910",
-    "metatile_attributes": "MetatileAttributes_JP_08371210"
+    "tiles": "gTilesetTiles_Petalburg",
+    "palettes": "gTilesetPalettes_Petalburg",
+    "metatiles": "gMetatiles_Petalburg",
+    "metatile_attributes": "gMetatileAttributes_Petalburg"
   },
   "tiles": {
     "stored_size": 2300,

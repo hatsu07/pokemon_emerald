@@ -10,10 +10,10 @@
     "line": 44010
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_08331FEC",
-    "palettes": "TilesetPalettes_JP_08336EEC",
-    "metatiles": "Metatiles_JP_0838E136",
-    "metatile_attributes": "MetatileAttributes_JP_0838F136"
+    "tiles": "gTilesetTiles_CableClub",
+    "palettes": "gTilesetPalettes_CableClub",
+    "metatiles": "gMetatiles_CableClub",
+    "metatile_attributes": "gMetatileAttributes_CableClub"
   },
   "tiles": {
     "stored_size": 20224,

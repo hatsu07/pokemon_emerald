@@ -10,10 +10,10 @@
     "line": 43986
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0832BB94",
-    "palettes": "TilesetPalettes_JP_0832D680",
-    "metatiles": "Metatiles_JP_0838A4D0",
-    "metatile_attributes": "MetatileAttributes_JP_0838BEB0"
+    "tiles": "gTilesetTiles_Cave",
+    "palettes": "gTilesetPalettes_Cave",
+    "metatiles": "gMetatiles_Cave",
+    "metatile_attributes": "gMetatileAttributes_Cave"
   },
   "tiles": {
     "stored_size": 6892,

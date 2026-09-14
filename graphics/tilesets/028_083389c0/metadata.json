@@ -10,10 +10,10 @@
     "line": 44022
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_083389C0",
-    "palettes": "TilesetPalettes_JP_083393FC",
-    "metatiles": "Metatiles_JP_0838FC36",
-    "metatile_attributes": "MetatileAttributes_JP_08390076"
+    "tiles": "gTilesetTiles_PokemonDayCare",
+    "palettes": "gTilesetPalettes_PokemonDayCare",
+    "metatiles": "gMetatiles_PokemonDayCare",
+    "metatile_attributes": "gMetatileAttributes_PokemonDayCare"
   },
   "tiles": {
     "stored_size": 2620,

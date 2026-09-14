@@ -10,10 +10,10 @@
     "line": 43946
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0831E640",
-    "palettes": "TilesetPalettes_JP_0831F9E0",
-    "metatiles": "Metatiles_JP_0837D35A",
-    "metatile_attributes": "MetatileAttributes_JP_0837E94A"
+    "tiles": "gTilesetTiles_Lilycove",
+    "palettes": "gTilesetPalettes_Lilycove",
+    "metatiles": "gMetatiles_Lilycove",
+    "metatile_attributes": "gMetatileAttributes_Lilycove"
   },
   "tiles": {
     "stored_size": 5024,

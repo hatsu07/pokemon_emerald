@@ -10,10 +10,10 @@
     "line": 44014
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_083370EC",
-    "palettes": "TilesetPalettes_JP_083379C8",
-    "metatiles": "Metatiles_JP_0838F336",
-    "metatile_attributes": "MetatileAttributes_JP_0838F6B6"
+    "tiles": "gTilesetTiles_SeashoreHouse",
+    "palettes": "gTilesetPalettes_SeashoreHouse",
+    "metatiles": "gMetatiles_SeashoreHouse",
+    "metatile_attributes": "gMetatileAttributes_SeashoreHouse"
   },
   "tiles": {
     "stored_size": 2268,

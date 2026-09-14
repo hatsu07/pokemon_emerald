@@ -10,10 +10,10 @@
     "line": 44118
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0834E3A4",
-    "palettes": "TilesetPalettes_JP_0834E6CC",
-    "metatiles": "Metatiles_JP_0839D96A",
-    "metatile_attributes": "MetatileAttributes_JP_0839DD3A"
+    "tiles": "gTilesetTiles_LavaridgeGym",
+    "palettes": "gTilesetPalettes_LavaridgeGym",
+    "metatiles": "gMetatiles_LavaridgeGym",
+    "metatile_attributes": "gMetatileAttributes_LavaridgeGym"
   },
   "tiles": {
     "stored_size": 808,

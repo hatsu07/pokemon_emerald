@@ -10,10 +10,10 @@
     "line": 43970
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_08326A04",
-    "palettes": "TilesetPalettes_JP_08327DA4",
-    "metatiles": "Metatiles_JP_08385BC2",
-    "metatile_attributes": "MetatileAttributes_JP_08387BA2"
+    "tiles": "gTilesetTiles_BattleFrontierOutsideEast",
+    "palettes": "gTilesetPalettes_BattleFrontierOutsideEast",
+    "metatiles": "gMetatiles_BattleFrontierOutsideEast",
+    "metatile_attributes": "gMetatileAttributes_BattleFrontierOutsideEast"
   },
   "tiles": {
     "stored_size": 5024,

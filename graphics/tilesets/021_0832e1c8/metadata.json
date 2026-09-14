@@ -10,10 +10,10 @@
     "line": 43994
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0832E1C8",
-    "palettes": "TilesetPalettes_JP_0832EAF4",
-    "metatiles": "Metatiles_JP_0838C600",
-    "metatile_attributes": "MetatileAttributes_JP_0838CC80"
+    "tiles": "gTilesetTiles_PokemonFanClub",
+    "palettes": "gTilesetPalettes_PokemonFanClub",
+    "metatiles": "gMetatiles_PokemonFanClub",
+    "metatile_attributes": "gMetatileAttributes_PokemonFanClub"
   },
   "tiles": {
     "stored_size": 2348,

@@ -10,10 +10,10 @@
     "line": 44034
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0833C9E0",
-    "palettes": "TilesetPalettes_JP_0833D428",
-    "metatiles": "Metatiles_JP_0839365C",
-    "metatile_attributes": "MetatileAttributes_JP_08393B8C"
+    "tiles": "gTilesetTiles_RusturfTunnel",
+    "palettes": "gTilesetPalettes_RusturfTunnel",
+    "metatiles": "gMetatiles_RusturfTunnel",
+    "metatile_attributes": "gMetatileAttributes_RusturfTunnel"
   },
   "tiles": {
     "stored_size": 2632,

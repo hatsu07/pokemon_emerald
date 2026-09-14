@@ -10,10 +10,10 @@
     "line": 53
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_08365C24",
-    "palettes": "TilesetPalettes_JP_083675F4",
-    "metatiles": "Metatiles_JP_083AF688",
-    "metatile_attributes": "MetatileAttributes_JP_083B13E8"
+    "tiles": "gTilesetTiles_IslandHarbor",
+    "palettes": "gTilesetPalettes_IslandHarbor",
+    "metatiles": "gMetatiles_IslandHarbor",
+    "metatile_attributes": "gMetatileAttributes_IslandHarbor"
   },
   "tiles": {
     "stored_size": 6608,

@@ -10,10 +10,10 @@
     "line": 44122
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_083510E4",
-    "palettes": "TilesetPalettes_JP_08351E98",
-    "metatiles": "Metatiles_JP_083A03E2",
-    "metatile_attributes": "MetatileAttributes_JP_083A0FB2"
+    "tiles": "gTilesetTiles_TrickHousePuzzle",
+    "palettes": "gTilesetPalettes_TrickHousePuzzle",
+    "metatiles": "gMetatiles_TrickHousePuzzle",
+    "metatile_attributes": "gMetatileAttributes_TrickHousePuzzle"
   },
   "tiles": {
     "stored_size": 3508,

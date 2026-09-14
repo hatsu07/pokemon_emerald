@@ -10,10 +10,10 @@
     "line": 44018
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_08337BC8",
-    "palettes": "TilesetPalettes_JP_083387C0",
-    "metatiles": "Metatiles_JP_0838F726",
-    "metatile_attributes": "MetatileAttributes_JP_0838FBA6"
+    "tiles": "gTilesetTiles_PrettyPetalFlowerShop",
+    "palettes": "gTilesetPalettes_PrettyPetalFlowerShop",
+    "metatiles": "gMetatiles_PrettyPetalFlowerShop",
+    "metatile_attributes": "gMetatileAttributes_PrettyPetalFlowerShop"
   },
   "tiles": {
     "stored_size": 3064,

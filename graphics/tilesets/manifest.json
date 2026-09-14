@@ -14,10 +14,10 @@
         "line": 43910
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0830FD54",
-        "palettes": "TilesetPalettes_JP_08312028",
-        "metatiles": "Metatiles_JP_0836E510",
-        "metatile_attributes": "MetatileAttributes_JP_08370510"
+        "tiles": "gTilesetTiles_General",
+        "palettes": "gTilesetPalettes_General",
+        "metatiles": "gMetatiles_General",
+        "metatile_attributes": "gMetatileAttributes_General"
       },
       "tiles": {
         "stored_size": 8916,
@@ -54,10 +54,10 @@
         "line": 43914
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08312228",
-        "palettes": "TilesetPalettes_JP_08312B24",
-        "metatiles": "Metatiles_JP_08370910",
-        "metatile_attributes": "MetatileAttributes_JP_08371210"
+        "tiles": "gTilesetTiles_Petalburg",
+        "palettes": "gTilesetPalettes_Petalburg",
+        "metatiles": "gMetatiles_Petalburg",
+        "metatile_attributes": "gMetatileAttributes_Petalburg"
       },
       "tiles": {
         "stored_size": 2300,
@@ -94,10 +94,10 @@
         "line": 43918
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08312D24",
-        "palettes": "TilesetPalettes_JP_083142E0",
-        "metatiles": "Metatiles_JP_08371330",
-        "metatile_attributes": "MetatileAttributes_JP_08372910"
+        "tiles": "gTilesetTiles_Rustboro",
+        "palettes": "gTilesetPalettes_Rustboro",
+        "metatiles": "gMetatiles_Rustboro",
+        "metatile_attributes": "gMetatileAttributes_Rustboro"
       },
       "tiles": {
         "stored_size": 5564,
@@ -134,10 +134,10 @@
         "line": 43922
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_083144E0",
-        "palettes": "TilesetPalettes_JP_08315960",
-        "metatiles": "Metatiles_JP_08372BCC",
-        "metatile_attributes": "MetatileAttributes_JP_0837437C"
+        "tiles": "gTilesetTiles_Dewford",
+        "palettes": "gTilesetPalettes_Dewford",
+        "metatiles": "gMetatiles_Dewford",
+        "metatile_attributes": "gMetatileAttributes_Dewford"
       },
       "tiles": {
         "stored_size": 5248,
@@ -174,10 +174,10 @@
         "line": 43926
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08315B60",
-        "palettes": "TilesetPalettes_JP_08317B28",
-        "metatiles": "Metatiles_JP_08374672",
-        "metatile_attributes": "MetatileAttributes_JP_08375FD2"
+        "tiles": "gTilesetTiles_Slateport",
+        "palettes": "gTilesetPalettes_Slateport",
+        "metatiles": "gMetatiles_Slateport",
+        "metatile_attributes": "gMetatileAttributes_Slateport"
       },
       "tiles": {
         "stored_size": 8136,
@@ -214,10 +214,10 @@
         "line": 43930
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08317D28",
-        "palettes": "TilesetPalettes_JP_08319B4C",
-        "metatiles": "Metatiles_JP_083762FE",
-        "metatile_attributes": "MetatileAttributes_JP_083782DE"
+        "tiles": "gTilesetTiles_Mauville",
+        "palettes": "gTilesetPalettes_Mauville",
+        "metatiles": "gMetatiles_Mauville",
+        "metatile_attributes": "gMetatileAttributes_Mauville"
       },
       "tiles": {
         "stored_size": 7716,
@@ -254,10 +254,10 @@
         "line": 43934
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08319D4C",
-        "palettes": "TilesetPalettes_JP_0831B248",
-        "metatiles": "Metatiles_JP_083786DA",
-        "metatile_attributes": "MetatileAttributes_JP_0837A26A"
+        "tiles": "gTilesetTiles_Lavaridge",
+        "palettes": "gTilesetPalettes_Lavaridge",
+        "metatiles": "gMetatiles_Lavaridge",
+        "metatile_attributes": "gMetatileAttributes_Lavaridge"
       },
       "tiles": {
         "stored_size": 5372,
@@ -294,10 +294,10 @@
         "line": 43938
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0831B448",
-        "palettes": "TilesetPalettes_JP_0831CBC0",
-        "metatiles": "Metatiles_JP_0837A5DC",
-        "metatile_attributes": "MetatileAttributes_JP_0837BCCC"
+        "tiles": "gTilesetTiles_Fallarbor",
+        "palettes": "gTilesetPalettes_Fallarbor",
+        "metatiles": "gMetatiles_Fallarbor",
+        "metatile_attributes": "gMetatileAttributes_Fallarbor"
       },
       "tiles": {
         "stored_size": 6008,
@@ -334,10 +334,10 @@
         "line": 43942
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0831CDC0",
-        "palettes": "TilesetPalettes_JP_0831E440",
-        "metatiles": "Metatiles_JP_0837BFAA",
-        "metatile_attributes": "MetatileAttributes_JP_0837D12A"
+        "tiles": "gTilesetTiles_Fortree",
+        "palettes": "gTilesetPalettes_Fortree",
+        "metatiles": "gMetatiles_Fortree",
+        "metatile_attributes": "gMetatileAttributes_Fortree"
       },
       "tiles": {
         "stored_size": 5760,
@@ -374,10 +374,10 @@
         "line": 43946
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0831E640",
-        "palettes": "TilesetPalettes_JP_0831F9E0",
-        "metatiles": "Metatiles_JP_0837D35A",
-        "metatile_attributes": "MetatileAttributes_JP_0837E94A"
+        "tiles": "gTilesetTiles_Lilycove",
+        "palettes": "gTilesetPalettes_Lilycove",
+        "metatiles": "gMetatiles_Lilycove",
+        "metatile_attributes": "gMetatileAttributes_Lilycove"
       },
       "tiles": {
         "stored_size": 5024,
@@ -414,10 +414,10 @@
         "line": 43950
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0831FBE0",
-        "palettes": "TilesetPalettes_JP_08321230",
-        "metatiles": "Metatiles_JP_0837EC08",
-        "metatile_attributes": "MetatileAttributes_JP_08380868"
+        "tiles": "gTilesetTiles_Mossdeep",
+        "palettes": "gTilesetPalettes_Mossdeep",
+        "metatiles": "gMetatiles_Mossdeep",
+        "metatile_attributes": "gMetatileAttributes_Mossdeep"
       },
       "tiles": {
         "stored_size": 5712,
@@ -454,10 +454,10 @@
         "line": 43954
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08321430",
-        "palettes": "TilesetPalettes_JP_08322048",
-        "metatiles": "Metatiles_JP_08380BF4",
-        "metatile_attributes": "MetatileAttributes_JP_08381674"
+        "tiles": "gTilesetTiles_EverGrande",
+        "palettes": "gTilesetPalettes_EverGrande",
+        "metatiles": "gMetatiles_EverGrande",
+        "metatile_attributes": "gMetatileAttributes_EverGrande"
       },
       "tiles": {
         "stored_size": 3096,
@@ -494,10 +494,10 @@
         "line": 43958
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08322248",
-        "palettes": "TilesetPalettes_JP_083239D4",
-        "metatiles": "Metatiles_JP_083817C4",
-        "metatile_attributes": "MetatileAttributes_JP_08382474"
+        "tiles": "gTilesetTiles_Pacifidlog",
+        "palettes": "gTilesetPalettes_Pacifidlog",
+        "metatiles": "gMetatiles_Pacifidlog",
+        "metatile_attributes": "gMetatileAttributes_Pacifidlog"
       },
       "tiles": {
         "stored_size": 6028,
@@ -534,10 +534,10 @@
         "line": 43962
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08323BD4",
-        "palettes": "TilesetPalettes_JP_08324AD4",
-        "metatiles": "Metatiles_JP_0838260A",
-        "metatile_attributes": "MetatileAttributes_JP_083835EA"
+        "tiles": "gTilesetTiles_Sootopolis",
+        "palettes": "gTilesetPalettes_Sootopolis",
+        "metatiles": "gMetatiles_Sootopolis",
+        "metatile_attributes": "gMetatileAttributes_Sootopolis"
       },
       "tiles": {
         "stored_size": 3840,
@@ -574,10 +574,10 @@
         "line": 43966
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08324CD4",
-        "palettes": "TilesetPalettes_JP_08326804",
-        "metatiles": "Metatiles_JP_083837E6",
-        "metatile_attributes": "MetatileAttributes_JP_083857C6"
+        "tiles": "gTilesetTiles_BattleFrontierOutsideWest",
+        "palettes": "gTilesetPalettes_BattleFrontierOutsideWest",
+        "metatiles": "gMetatiles_BattleFrontierOutsideWest",
+        "metatile_attributes": "gMetatileAttributes_BattleFrontierOutsideWest"
       },
       "tiles": {
         "stored_size": 6960,
@@ -614,10 +614,10 @@
         "line": 43970
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08326A04",
-        "palettes": "TilesetPalettes_JP_08327DA4",
-        "metatiles": "Metatiles_JP_08385BC2",
-        "metatile_attributes": "MetatileAttributes_JP_08387BA2"
+        "tiles": "gTilesetTiles_BattleFrontierOutsideEast",
+        "palettes": "gTilesetPalettes_BattleFrontierOutsideEast",
+        "metatiles": "gMetatiles_BattleFrontierOutsideEast",
+        "metatile_attributes": "gMetatileAttributes_BattleFrontierOutsideEast"
       },
       "tiles": {
         "stored_size": 5024,
@@ -654,10 +654,10 @@
         "line": 43974
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08327FA4",
-        "palettes": "TilesetPalettes_JP_08328CDC",
-        "metatiles": "Metatiles_JP_08387F9E",
-        "metatile_attributes": "MetatileAttributes_JP_0838801E"
+        "tiles": "gTilesetTiles_InsideBuilding",
+        "palettes": "gTilesetPalettes_InsideBuilding",
+        "metatiles": "gMetatiles_InsideBuilding",
+        "metatile_attributes": "gMetatileAttributes_InsideBuilding"
       },
       "tiles": {
         "stored_size": 3384,
@@ -694,10 +694,10 @@
         "line": 43978
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08328EDC",
-        "palettes": "TilesetPalettes_JP_0832A4FC",
-        "metatiles": "Metatiles_JP_0838802E",
-        "metatile_attributes": "MetatileAttributes_JP_0838923E"
+        "tiles": "gTilesetTiles_Shop",
+        "palettes": "gTilesetPalettes_Shop",
+        "metatiles": "gMetatiles_Shop",
+        "metatile_attributes": "gMetatileAttributes_Shop"
       },
       "tiles": {
         "stored_size": 5664,
@@ -734,10 +734,10 @@
         "line": 43982
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0832A6FC",
-        "palettes": "TilesetPalettes_JP_0832B994",
-        "metatiles": "Metatiles_JP_08389480",
-        "metatile_attributes": "MetatileAttributes_JP_0838A300"
+        "tiles": "gTilesetTiles_PokemonCenter",
+        "palettes": "gTilesetPalettes_PokemonCenter",
+        "metatiles": "gMetatiles_PokemonCenter",
+        "metatile_attributes": "gMetatileAttributes_PokemonCenter"
       },
       "tiles": {
         "stored_size": 4760,
@@ -774,10 +774,10 @@
         "line": 43986
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0832BB94",
-        "palettes": "TilesetPalettes_JP_0832D680",
-        "metatiles": "Metatiles_JP_0838A4D0",
-        "metatile_attributes": "MetatileAttributes_JP_0838BEB0"
+        "tiles": "gTilesetTiles_Cave",
+        "palettes": "gTilesetPalettes_Cave",
+        "metatiles": "gMetatiles_Cave",
+        "metatile_attributes": "gMetatileAttributes_Cave"
       },
       "tiles": {
         "stored_size": 6892,
@@ -814,10 +814,10 @@
         "line": 43990
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0832D880",
-        "palettes": "TilesetPalettes_JP_0832DFC8",
-        "metatiles": "Metatiles_JP_0838C1EC",
-        "metatile_attributes": "MetatileAttributes_JP_0838C58C"
+        "tiles": "gTilesetTiles_PokemonSchool",
+        "palettes": "gTilesetPalettes_PokemonSchool",
+        "metatiles": "gMetatiles_PokemonSchool",
+        "metatile_attributes": "gMetatileAttributes_PokemonSchool"
       },
       "tiles": {
         "stored_size": 1864,
@@ -854,10 +854,10 @@
         "line": 43994
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0832E1C8",
-        "palettes": "TilesetPalettes_JP_0832EAF4",
-        "metatiles": "Metatiles_JP_0838C600",
-        "metatile_attributes": "MetatileAttributes_JP_0838CC80"
+        "tiles": "gTilesetTiles_PokemonFanClub",
+        "palettes": "gTilesetPalettes_PokemonFanClub",
+        "metatiles": "gMetatiles_PokemonFanClub",
+        "metatile_attributes": "gMetatileAttributes_PokemonFanClub"
       },
       "tiles": {
         "stored_size": 2348,
@@ -894,10 +894,10 @@
         "line": 43998
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0832ECF4",
-        "palettes": "TilesetPalettes_JP_0832ED40",
-        "metatiles": "Metatiles_JP_0838CD50",
-        "metatile_attributes": "MetatileAttributes_JP_0838CD70"
+        "tiles": "gTilesetTiles_Unused1",
+        "palettes": "gTilesetPalettes_Unused1",
+        "metatiles": "gMetatiles_Unused1",
+        "metatile_attributes": "gMetatileAttributes_Unused1"
       },
       "tiles": {
         "stored_size": 76,
@@ -934,10 +934,10 @@
         "line": 44002
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0832EF40",
-        "palettes": "TilesetPalettes_JP_08330C60",
-        "metatiles": "Metatiles_JP_0838CD74",
-        "metatile_attributes": "MetatileAttributes_JP_0838D764"
+        "tiles": "gTilesetTiles_MeteorFalls",
+        "palettes": "gTilesetPalettes_MeteorFalls",
+        "metatiles": "gMetatiles_MeteorFalls",
+        "metatile_attributes": "gMetatileAttributes_MeteorFalls"
       },
       "tiles": {
         "stored_size": 7456,
@@ -974,10 +974,10 @@
         "line": 44006
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08330E60",
-        "palettes": "TilesetPalettes_JP_08331DEC",
-        "metatiles": "Metatiles_JP_0838D8A2",
-        "metatile_attributes": "MetatileAttributes_JP_0838E042"
+        "tiles": "gTilesetTiles_OceanicMuseum",
+        "palettes": "gTilesetPalettes_OceanicMuseum",
+        "metatiles": "gMetatiles_OceanicMuseum",
+        "metatile_attributes": "gMetatileAttributes_OceanicMuseum"
       },
       "tiles": {
         "stored_size": 3980,
@@ -1014,10 +1014,10 @@
         "line": 44010
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08331FEC",
-        "palettes": "TilesetPalettes_JP_08336EEC",
-        "metatiles": "Metatiles_JP_0838E136",
-        "metatile_attributes": "MetatileAttributes_JP_0838F136"
+        "tiles": "gTilesetTiles_CableClub",
+        "palettes": "gTilesetPalettes_CableClub",
+        "metatiles": "gMetatiles_CableClub",
+        "metatile_attributes": "gMetatileAttributes_CableClub"
       },
       "tiles": {
         "stored_size": 20224,
@@ -1054,10 +1054,10 @@
         "line": 44014
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_083370EC",
-        "palettes": "TilesetPalettes_JP_083379C8",
-        "metatiles": "Metatiles_JP_0838F336",
-        "metatile_attributes": "MetatileAttributes_JP_0838F6B6"
+        "tiles": "gTilesetTiles_SeashoreHouse",
+        "palettes": "gTilesetPalettes_SeashoreHouse",
+        "metatiles": "gMetatiles_SeashoreHouse",
+        "metatile_attributes": "gMetatileAttributes_SeashoreHouse"
       },
       "tiles": {
         "stored_size": 2268,
@@ -1094,10 +1094,10 @@
         "line": 44018
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08337BC8",
-        "palettes": "TilesetPalettes_JP_083387C0",
-        "metatiles": "Metatiles_JP_0838F726",
-        "metatile_attributes": "MetatileAttributes_JP_0838FBA6"
+        "tiles": "gTilesetTiles_PrettyPetalFlowerShop",
+        "palettes": "gTilesetPalettes_PrettyPetalFlowerShop",
+        "metatiles": "gMetatiles_PrettyPetalFlowerShop",
+        "metatile_attributes": "gMetatileAttributes_PrettyPetalFlowerShop"
       },
       "tiles": {
         "stored_size": 3064,
@@ -1134,10 +1134,10 @@
         "line": 44022
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_083389C0",
-        "palettes": "TilesetPalettes_JP_083393FC",
-        "metatiles": "Metatiles_JP_0838FC36",
-        "metatile_attributes": "MetatileAttributes_JP_08390076"
+        "tiles": "gTilesetTiles_PokemonDayCare",
+        "palettes": "gTilesetPalettes_PokemonDayCare",
+        "metatiles": "gMetatiles_PokemonDayCare",
+        "metatile_attributes": "gMetatileAttributes_PokemonDayCare"
       },
       "tiles": {
         "stored_size": 2620,
@@ -1174,10 +1174,10 @@
         "line": 44026
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_083395FC",
-        "palettes": "TilesetPalettes_JP_0833B2B0",
-        "metatiles": "Metatiles_JP_083900FE",
-        "metatile_attributes": "MetatileAttributes_JP_083920EE"
+        "tiles": "gTilesetTiles_Facility",
+        "palettes": "gTilesetPalettes_Facility",
+        "metatiles": "gMetatiles_Facility",
+        "metatile_attributes": "gMetatileAttributes_Facility"
       },
       "tiles": {
         "stored_size": 7348,
@@ -1214,10 +1214,10 @@
         "line": 44030
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0833B4B0",
-        "palettes": "TilesetPalettes_JP_0833C7E0",
-        "metatiles": "Metatiles_JP_083924EC",
-        "metatile_attributes": "MetatileAttributes_JP_0839346C"
+        "tiles": "gTilesetTiles_BikeShop",
+        "palettes": "gTilesetPalettes_BikeShop",
+        "metatiles": "gMetatiles_BikeShop",
+        "metatile_attributes": "gMetatileAttributes_BikeShop"
       },
       "tiles": {
         "stored_size": 4912,
@@ -1254,10 +1254,10 @@
         "line": 44034
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0833C9E0",
-        "palettes": "TilesetPalettes_JP_0833D428",
-        "metatiles": "Metatiles_JP_0839365C",
-        "metatile_attributes": "MetatileAttributes_JP_08393B8C"
+        "tiles": "gTilesetTiles_RusturfTunnel",
+        "palettes": "gTilesetPalettes_RusturfTunnel",
+        "metatiles": "gMetatiles_RusturfTunnel",
+        "metatile_attributes": "gMetatileAttributes_RusturfTunnel"
       },
       "tiles": {
         "stored_size": 2632,
@@ -1294,10 +1294,10 @@
         "line": 44038
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0833FFC0",
-        "palettes": "TilesetPalettes_JP_0833DBA8",
-        "metatiles": "Metatiles_JP_08393C32",
-        "metatile_attributes": "MetatileAttributes_JP_08395072"
+        "tiles": "gTilesetTiles_SecretBaseBrownCave",
+        "palettes": "gTilesetPalettes_SecretBaseBrownCave",
+        "metatiles": "gMetatiles_SecretBaseSecondary",
+        "metatile_attributes": "gMetatileAttributes_SecretBaseSecondary"
       },
       "tiles": {
         "stored_size": 2656,
@@ -1334,10 +1334,10 @@
         "line": 44042
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08340A20",
-        "palettes": "TilesetPalettes_JP_0833E2CC",
-        "metatiles": "Metatiles_JP_08393C32",
-        "metatile_attributes": "MetatileAttributes_JP_08395072"
+        "tiles": "gTilesetTiles_SecretBaseTree",
+        "palettes": "gTilesetPalettes_SecretBaseTree",
+        "metatiles": "gMetatiles_SecretBaseSecondary",
+        "metatile_attributes": "gMetatileAttributes_SecretBaseSecondary"
       },
       "tiles": {
         "stored_size": 2656,
@@ -1374,10 +1374,10 @@
         "line": 44046
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08341480",
-        "palettes": "TilesetPalettes_JP_0833EA34",
-        "metatiles": "Metatiles_JP_08393C32",
-        "metatile_attributes": "MetatileAttributes_JP_08395072"
+        "tiles": "gTilesetTiles_SecretBaseShrub",
+        "palettes": "gTilesetPalettes_SecretBaseShrub",
+        "metatiles": "gMetatiles_SecretBaseSecondary",
+        "metatile_attributes": "gMetatileAttributes_SecretBaseSecondary"
       },
       "tiles": {
         "stored_size": 2656,
@@ -1414,10 +1414,10 @@
         "line": 44050
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08341EE0",
-        "palettes": "TilesetPalettes_JP_0833F050",
-        "metatiles": "Metatiles_JP_08393C32",
-        "metatile_attributes": "MetatileAttributes_JP_08395072"
+        "tiles": "gTilesetTiles_SecretBaseBlueCave",
+        "palettes": "gTilesetPalettes_SecretBaseBlueCave",
+        "metatiles": "gMetatiles_SecretBaseSecondary",
+        "metatile_attributes": "gMetatileAttributes_SecretBaseSecondary"
       },
       "tiles": {
         "stored_size": 2656,
@@ -1454,10 +1454,10 @@
         "line": 44054
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08342940",
-        "palettes": "TilesetPalettes_JP_0833F788",
-        "metatiles": "Metatiles_JP_08393C32",
-        "metatile_attributes": "MetatileAttributes_JP_08395072"
+        "tiles": "gTilesetTiles_SecretBaseYellowCave",
+        "palettes": "gTilesetPalettes_SecretBaseYellowCave",
+        "metatiles": "gMetatiles_SecretBaseSecondary",
+        "metatile_attributes": "gMetatileAttributes_SecretBaseSecondary"
       },
       "tiles": {
         "stored_size": 2656,
@@ -1494,10 +1494,10 @@
         "line": 44058
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_083433A0",
-        "palettes": "TilesetPalettes_JP_0833FDC0",
-        "metatiles": "Metatiles_JP_08393C32",
-        "metatile_attributes": "MetatileAttributes_JP_08395072"
+        "tiles": "gTilesetTiles_SecretBaseRedCave",
+        "palettes": "gTilesetPalettes_SecretBaseRedCave",
+        "metatiles": "gMetatiles_SecretBaseSecondary",
+        "metatile_attributes": "gMetatileAttributes_SecretBaseSecondary"
       },
       "tiles": {
         "stored_size": 2656,
@@ -1534,10 +1534,10 @@
         "line": 44062
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08343E00",
-        "palettes": "TilesetPalettes_JP_0834405C",
-        "metatiles": "Metatiles_JP_083952FA",
-        "metatile_attributes": "MetatileAttributes_JP_0839555A"
+        "tiles": "gTilesetTiles_InsideOfTruck",
+        "palettes": "gTilesetPalettes_InsideOfTruck",
+        "metatiles": "gMetatiles_InsideOfTruck",
+        "metatile_attributes": "gMetatileAttributes_InsideOfTruck"
       },
       "tiles": {
         "stored_size": 604,
@@ -1574,10 +1574,10 @@
         "line": 44066
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0834C8A8",
-        "palettes": "TilesetPalettes_JP_0834CDD0",
-        "metatiles": "Metatiles_JP_0839C452",
-        "metatile_attributes": "MetatileAttributes_JP_0839C7F2"
+        "tiles": "gTilesetTiles_Unused2",
+        "palettes": "gTilesetPalettes_Unused2",
+        "metatiles": "gMetatiles_Unused2",
+        "metatile_attributes": "gMetatileAttributes_Unused2"
       },
       "tiles": {
         "stored_size": 1320,
@@ -1614,10 +1614,10 @@
         "line": 44070
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0834425C",
-        "palettes": "TilesetPalettes_JP_08344DB0",
-        "metatiles": "Metatiles_JP_083955A6",
-        "metatile_attributes": "MetatileAttributes_JP_08396436"
+        "tiles": "gTilesetTiles_Contest",
+        "palettes": "gTilesetPalettes_Contest",
+        "metatiles": "gMetatiles_Contest",
+        "metatile_attributes": "gMetatileAttributes_Contest"
       },
       "tiles": {
         "stored_size": 2900,
@@ -1654,10 +1654,10 @@
         "line": 44074
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08344FB0",
-        "palettes": "TilesetPalettes_JP_083462CC",
-        "metatiles": "Metatiles_JP_08396608",
-        "metatile_attributes": "MetatileAttributes_JP_08396EF8"
+        "tiles": "gTilesetTiles_LilycoveMuseum",
+        "palettes": "gTilesetPalettes_LilycoveMuseum",
+        "metatiles": "gMetatiles_LilycoveMuseum",
+        "metatile_attributes": "gMetatileAttributes_LilycoveMuseum"
       },
       "tiles": {
         "stored_size": 4892,
@@ -1694,10 +1694,10 @@
         "line": 44078
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_083464CC",
-        "palettes": "TilesetPalettes_JP_08347598",
-        "metatiles": "Metatiles_JP_08397016",
-        "metatile_attributes": "MetatileAttributes_JP_08397C56"
+        "tiles": "gTilesetTiles_BrendansMaysHouse",
+        "palettes": "gTilesetPalettes_BrendansMaysHouse",
+        "metatiles": "gMetatiles_BrendansMaysHouse",
+        "metatile_attributes": "gMetatileAttributes_BrendansMaysHouse"
       },
       "tiles": {
         "stored_size": 4300,
@@ -1734,10 +1734,10 @@
         "line": 44082
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08347798",
-        "palettes": "TilesetPalettes_JP_083487FC",
-        "metatiles": "Metatiles_JP_08397DDE",
-        "metatile_attributes": "MetatileAttributes_JP_083987BE"
+        "tiles": "gTilesetTiles_Lab",
+        "palettes": "gTilesetPalettes_Lab",
+        "metatiles": "gMetatiles_Lab",
+        "metatile_attributes": "gMetatileAttributes_Lab"
       },
       "tiles": {
         "stored_size": 4196,
@@ -1774,10 +1774,10 @@
         "line": 44086
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_083489FC",
-        "palettes": "TilesetPalettes_JP_08349BB8",
-        "metatiles": "Metatiles_JP_083988FA",
-        "metatile_attributes": "MetatileAttributes_JP_083997BA"
+        "tiles": "gTilesetTiles_Underwater",
+        "palettes": "gTilesetPalettes_Underwater",
+        "metatiles": "gMetatiles_Underwater",
+        "metatile_attributes": "gMetatileAttributes_Underwater"
       },
       "tiles": {
         "stored_size": 4540,
@@ -1814,10 +1814,10 @@
         "line": 44090
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0834E8CC",
-        "palettes": "TilesetPalettes_JP_0834EF70",
-        "metatiles": "Metatiles_JP_0839DDB4",
-        "metatile_attributes": "MetatileAttributes_JP_0839EBB4"
+        "tiles": "gTilesetTiles_PetalburgGym",
+        "palettes": "gTilesetPalettes_PetalburgGym",
+        "metatiles": "gMetatiles_PetalburgGym",
+        "metatile_attributes": "gMetatileAttributes_PetalburgGym"
       },
       "tiles": {
         "stored_size": 1700,
@@ -1854,10 +1854,10 @@
         "line": 44094
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0834FD50",
-        "palettes": "TilesetPalettes_JP_08350EE4",
-        "metatiles": "Metatiles_JP_0839FB4E",
-        "metatile_attributes": "MetatileAttributes_JP_083A02EE"
+        "tiles": "gTilesetTiles_SootopolisGym",
+        "palettes": "gTilesetPalettes_SootopolisGym",
+        "metatiles": "gMetatiles_SootopolisGym",
+        "metatile_attributes": "gMetatileAttributes_SootopolisGym"
       },
       "tiles": {
         "stored_size": 4500,
@@ -1894,10 +1894,10 @@
         "line": 44098
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08349DB8",
-        "palettes": "TilesetPalettes_JP_0834B7E4",
-        "metatiles": "Metatiles_JP_08399992",
-        "metatile_attributes": "MetatileAttributes_JP_0839B992"
+        "tiles": "gTilesetTiles_GenericBuilding",
+        "palettes": "gTilesetPalettes_GenericBuilding",
+        "metatiles": "gMetatiles_GenericBuilding",
+        "metatile_attributes": "gMetatileAttributes_GenericBuilding"
       },
       "tiles": {
         "stored_size": 6700,
@@ -1934,10 +1934,10 @@
         "line": 44102
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0834B9E4",
-        "palettes": "TilesetPalettes_JP_0834C6A8",
-        "metatiles": "Metatiles_JP_0839BD92",
-        "metatile_attributes": "MetatileAttributes_JP_0839C392"
+        "tiles": "gTilesetTiles_MauvilleGameCorner",
+        "palettes": "gTilesetPalettes_MauvilleGameCorner",
+        "metatiles": "gMetatiles_MauvilleGameCorner",
+        "metatile_attributes": "gMetatileAttributes_MauvilleGameCorner"
       },
       "tiles": {
         "stored_size": 3268,
@@ -1974,10 +1974,10 @@
         "line": 44106
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0834CFD0",
-        "palettes": "TilesetPalettes_JP_0834D354",
-        "metatiles": "Metatiles_JP_0839C866",
-        "metatile_attributes": "MetatileAttributes_JP_0839CBE6"
+        "tiles": "gTilesetTiles_RustboroGym",
+        "palettes": "gTilesetPalettes_RustboroGym",
+        "metatiles": "gMetatiles_RustboroGym",
+        "metatile_attributes": "gMetatileAttributes_RustboroGym"
       },
       "tiles": {
         "stored_size": 900,
@@ -2014,10 +2014,10 @@
         "line": 44110
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0834D554",
-        "palettes": "TilesetPalettes_JP_0834D820",
-        "metatiles": "Metatiles_JP_0839CC56",
-        "metatile_attributes": "MetatileAttributes_JP_0839D0A6"
+        "tiles": "gTilesetTiles_DewfordGym",
+        "palettes": "gTilesetPalettes_DewfordGym",
+        "metatiles": "gMetatiles_DewfordGym",
+        "metatile_attributes": "gMetatileAttributes_DewfordGym"
       },
       "tiles": {
         "stored_size": 716,
@@ -2054,10 +2054,10 @@
         "line": 44114
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0834DA20",
-        "palettes": "TilesetPalettes_JP_0834E1A4",
-        "metatiles": "Metatiles_JP_0839D130",
-        "metatile_attributes": "MetatileAttributes_JP_0839D880"
+        "tiles": "gTilesetTiles_MauvilleGym",
+        "palettes": "gTilesetPalettes_MauvilleGym",
+        "metatiles": "gMetatiles_MauvilleGym",
+        "metatile_attributes": "gMetatileAttributes_MauvilleGym"
       },
       "tiles": {
         "stored_size": 1924,
@@ -2094,10 +2094,10 @@
         "line": 44118
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0834E3A4",
-        "palettes": "TilesetPalettes_JP_0834E6CC",
-        "metatiles": "Metatiles_JP_0839D96A",
-        "metatile_attributes": "MetatileAttributes_JP_0839DD3A"
+        "tiles": "gTilesetTiles_LavaridgeGym",
+        "palettes": "gTilesetPalettes_LavaridgeGym",
+        "metatiles": "gMetatiles_LavaridgeGym",
+        "metatile_attributes": "gMetatileAttributes_LavaridgeGym"
       },
       "tiles": {
         "stored_size": 808,
@@ -2134,10 +2134,10 @@
         "line": 44122
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_083510E4",
-        "palettes": "TilesetPalettes_JP_08351E98",
-        "metatiles": "Metatiles_JP_083A03E2",
-        "metatile_attributes": "MetatileAttributes_JP_083A0FB2"
+        "tiles": "gTilesetTiles_TrickHousePuzzle",
+        "palettes": "gTilesetPalettes_TrickHousePuzzle",
+        "metatiles": "gMetatiles_TrickHousePuzzle",
+        "metatile_attributes": "gMetatileAttributes_TrickHousePuzzle"
       },
       "tiles": {
         "stored_size": 3508,
@@ -2174,10 +2174,10 @@
         "line": 44126
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0834F170",
-        "palettes": "TilesetPalettes_JP_0834F4E4",
-        "metatiles": "Metatiles_JP_0839ED74",
-        "metatile_attributes": "MetatileAttributes_JP_0839F274"
+        "tiles": "gTilesetTiles_FortreeGym",
+        "palettes": "gTilesetPalettes_FortreeGym",
+        "metatiles": "gMetatiles_FortreeGym",
+        "metatile_attributes": "gMetatileAttributes_FortreeGym"
       },
       "tiles": {
         "stored_size": 884,
@@ -2214,10 +2214,10 @@
         "line": 44130
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0834F6E4",
-        "palettes": "TilesetPalettes_JP_0834FB50",
-        "metatiles": "Metatiles_JP_0839F314",
-        "metatile_attributes": "MetatileAttributes_JP_0839FA64"
+        "tiles": "gTilesetTiles_MossdeepGym",
+        "palettes": "gTilesetPalettes_MossdeepGym",
+        "metatiles": "gMetatiles_MossdeepGym",
+        "metatile_attributes": "gMetatileAttributes_MossdeepGym"
       },
       "tiles": {
         "stored_size": 1132,
@@ -2254,10 +2254,10 @@
         "line": 44134
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08352098",
-        "palettes": "TilesetPalettes_JP_08352C68",
-        "metatiles": "Metatiles_JP_083A112C",
-        "metatile_attributes": "MetatileAttributes_JP_083A20EC"
+        "tiles": "gTilesetTiles_InsideShip",
+        "palettes": "gTilesetPalettes_InsideShip",
+        "metatiles": "gMetatiles_InsideShip",
+        "metatile_attributes": "gMetatileAttributes_InsideShip"
       },
       "tiles": {
         "stored_size": 3024,
@@ -2294,10 +2294,10 @@
         "line": 44138
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08352E68",
-        "palettes": "TilesetPalettes_JP_0835AE68",
-        "metatiles": "Metatiles_JP_083A22E4",
-        "metatile_attributes": "MetatileAttributes_JP_083A2304"
+        "tiles": "gTilesetTiles_SecretBase",
+        "palettes": "gTilesetPalettes_SecretBase",
+        "metatiles": "gMetatiles_SecretBasePrimary",
+        "metatile_attributes": "gMetatileAttributes_SecretBasePrimary"
       },
       "tiles": {
         "stored_size": 32768,
@@ -2334,10 +2334,10 @@
         "line": 13
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0835B068",
-        "palettes": "TilesetPalettes_JP_0835C0E4",
-        "metatiles": "Metatiles_JP_083A2308",
-        "metatile_attributes": "MetatileAttributes_JP_083A37C8"
+        "tiles": "gTilesetTiles_EliteFour",
+        "palettes": "gTilesetPalettes_EliteFour",
+        "metatiles": "gMetatiles_EliteFour",
+        "metatile_attributes": "gMetatileAttributes_EliteFour"
       },
       "tiles": {
         "stored_size": 4220,
@@ -2374,10 +2374,10 @@
         "line": 17
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0835C2E4",
-        "palettes": "TilesetPalettes_JP_0835CFE8",
-        "metatiles": "Metatiles_JP_083A3A60",
-        "metatile_attributes": "MetatileAttributes_JP_083A5A30"
+        "tiles": "gTilesetTiles_BattleFrontier",
+        "palettes": "gTilesetPalettes_BattleFrontier",
+        "metatiles": "gMetatiles_BattleFrontier",
+        "metatile_attributes": "gMetatileAttributes_BattleFrontier"
       },
       "tiles": {
         "stored_size": 3332,
@@ -2414,10 +2414,10 @@
         "line": 21
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0835D1E8",
-        "palettes": "TilesetPalettes_JP_0835D960",
-        "metatiles": "Metatiles_JP_083A5E2A",
-        "metatile_attributes": "MetatileAttributes_JP_083A690A"
+        "tiles": "gTilesetTiles_BattlePalace",
+        "palettes": "gTilesetPalettes_BattlePalace",
+        "metatiles": "gMetatiles_BattlePalace",
+        "metatile_attributes": "gMetatileAttributes_BattlePalace"
       },
       "tiles": {
         "stored_size": 1912,
@@ -2454,10 +2454,10 @@
         "line": 25
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0835DB60",
-        "palettes": "TilesetPalettes_JP_0835EDB0",
-        "metatiles": "Metatiles_JP_083A6A66",
-        "metatile_attributes": "MetatileAttributes_JP_083A8516"
+        "tiles": "gTilesetTiles_BattleDome",
+        "palettes": "gTilesetPalettes_BattleDome",
+        "metatiles": "gMetatiles_BattleDome",
+        "metatile_attributes": "gMetatileAttributes_BattleDome"
       },
       "tiles": {
         "stored_size": 4688,
@@ -2494,10 +2494,10 @@
         "line": 29
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0835EFB0",
-        "palettes": "TilesetPalettes_JP_0836019C",
-        "metatiles": "Metatiles_JP_083A886C",
-        "metatile_attributes": "MetatileAttributes_JP_083A9E8C"
+        "tiles": "gTilesetTiles_BattleFactory",
+        "palettes": "gTilesetPalettes_BattleFactory",
+        "metatiles": "gMetatiles_BattleFactory",
+        "metatile_attributes": "gMetatileAttributes_BattleFactory"
       },
       "tiles": {
         "stored_size": 4588,
@@ -2534,10 +2534,10 @@
         "line": 33
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0836039C",
-        "palettes": "TilesetPalettes_JP_08361670",
-        "metatiles": "Metatiles_JP_083AA150",
-        "metatile_attributes": "MetatileAttributes_JP_083AB700"
+        "tiles": "gTilesetTiles_BattlePike",
+        "palettes": "gTilesetPalettes_BattlePike",
+        "metatiles": "gMetatiles_BattlePike",
+        "metatile_attributes": "gMetatileAttributes_BattlePike"
       },
       "tiles": {
         "stored_size": 4820,
@@ -2574,10 +2574,10 @@
         "line": 37
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08361870",
-        "palettes": "TilesetPalettes_JP_083623AC",
-        "metatiles": "Metatiles_JP_083AB9B6",
-        "metatile_attributes": "MetatileAttributes_JP_083AC4C6"
+        "tiles": "gTilesetTiles_BattleArena",
+        "palettes": "gTilesetPalettes_BattleArena",
+        "metatiles": "gMetatiles_BattleArena",
+        "metatile_attributes": "gMetatileAttributes_BattleArena"
       },
       "tiles": {
         "stored_size": 2876,
@@ -2614,10 +2614,10 @@
         "line": 41
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_083625AC",
-        "palettes": "TilesetPalettes_JP_083637BC",
-        "metatiles": "Metatiles_JP_083AC628",
-        "metatile_attributes": "MetatileAttributes_JP_083AD3F8"
+        "tiles": "gTilesetTiles_BattlePyramid",
+        "palettes": "gTilesetPalettes_BattlePyramid",
+        "metatiles": "gMetatiles_BattlePyramid",
+        "metatile_attributes": "gMetatileAttributes_BattlePyramid"
       },
       "tiles": {
         "stored_size": 4624,
@@ -2654,10 +2654,10 @@
         "line": 45
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_083639BC",
-        "palettes": "TilesetPalettes_JP_08365404",
-        "metatiles": "Metatiles_JP_083AD5B2",
-        "metatile_attributes": "MetatileAttributes_JP_083AEF92"
+        "tiles": "gTilesetTiles_MirageTower",
+        "palettes": "gTilesetPalettes_MirageTower",
+        "metatiles": "gMetatiles_MirageTower",
+        "metatile_attributes": "gMetatileAttributes_MirageTower"
       },
       "tiles": {
         "stored_size": 6728,
@@ -2694,10 +2694,10 @@
         "line": 49
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08365604",
-        "palettes": "TilesetPalettes_JP_08365A24",
-        "metatiles": "Metatiles_JP_083AF2CE",
-        "metatile_attributes": "MetatileAttributes_JP_083AF61E"
+        "tiles": "gTilesetTiles_MossdeepGameCorner",
+        "palettes": "gTilesetPalettes_MossdeepGameCorner",
+        "metatiles": "gMetatiles_MossdeepGameCorner",
+        "metatile_attributes": "gMetatileAttributes_MossdeepGameCorner"
       },
       "tiles": {
         "stored_size": 1056,
@@ -2734,10 +2734,10 @@
         "line": 53
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08365C24",
-        "palettes": "TilesetPalettes_JP_083675F4",
-        "metatiles": "Metatiles_JP_083AF688",
-        "metatile_attributes": "MetatileAttributes_JP_083B13E8"
+        "tiles": "gTilesetTiles_IslandHarbor",
+        "palettes": "gTilesetPalettes_IslandHarbor",
+        "metatiles": "gMetatiles_IslandHarbor",
+        "metatile_attributes": "gMetatileAttributes_IslandHarbor"
       },
       "tiles": {
         "stored_size": 6608,
@@ -2774,10 +2774,10 @@
         "line": 57
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_083677F4",
-        "palettes": "TilesetPalettes_JP_083688E4",
-        "metatiles": "Metatiles_JP_083B1794",
-        "metatile_attributes": "MetatileAttributes_JP_083B35F4"
+        "tiles": "gTilesetTiles_TrainerHill",
+        "palettes": "gTilesetPalettes_TrainerHill",
+        "metatiles": "gMetatiles_TrainerHill",
+        "metatile_attributes": "gMetatileAttributes_TrainerHill"
       },
       "tiles": {
         "stored_size": 4336,
@@ -2814,10 +2814,10 @@
         "line": 61
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_08368AE4",
-        "palettes": "TilesetPalettes_JP_0836A678",
-        "metatiles": "Metatiles_JP_083B39C0",
-        "metatile_attributes": "MetatileAttributes_JP_083B55F0"
+        "tiles": "gTilesetTiles_NavelRock",
+        "palettes": "gTilesetPalettes_NavelRock",
+        "metatiles": "gMetatiles_NavelRock",
+        "metatile_attributes": "gMetatileAttributes_NavelRock"
       },
       "tiles": {
         "stored_size": 7060,
@@ -2854,10 +2854,10 @@
         "line": 65
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0836A878",
-        "palettes": "TilesetPalettes_JP_0836B0CC",
-        "metatiles": "Metatiles_JP_083B5976",
-        "metatile_attributes": "MetatileAttributes_JP_083B5F56"
+        "tiles": "gTilesetTiles_BattleFrontierRankingHall",
+        "palettes": "gTilesetPalettes_BattleFrontierRankingHall",
+        "metatiles": "gMetatiles_BattleFrontierRankingHall",
+        "metatile_attributes": "gMetatileAttributes_BattleFrontierRankingHall"
       },
       "tiles": {
         "stored_size": 2132,
@@ -2894,10 +2894,10 @@
         "line": 69
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0836B2CC",
-        "palettes": "TilesetPalettes_JP_0836BD30",
-        "metatiles": "Metatiles_JP_083B6012",
-        "metatile_attributes": "MetatileAttributes_JP_083B70E2"
+        "tiles": "gTilesetTiles_BattleTent",
+        "palettes": "gTilesetPalettes_BattleTent",
+        "metatiles": "gMetatiles_BattleTent",
+        "metatile_attributes": "gMetatileAttributes_BattleTent"
       },
       "tiles": {
         "stored_size": 2660,
@@ -2934,10 +2934,10 @@
         "line": 73
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0836BF30",
-        "palettes": "TilesetPalettes_JP_0836D898",
-        "metatiles": "Metatiles_JP_083B72FC",
-        "metatile_attributes": "MetatileAttributes_JP_083B772C"
+        "tiles": "gTilesetTiles_MysteryEventsHouse",
+        "palettes": "gTilesetPalettes_MysteryEventsHouse",
+        "metatiles": "gMetatiles_MysteryEventsHouse",
+        "metatile_attributes": "gMetatileAttributes_MysteryEventsHouse"
       },
       "tiles": {
         "stored_size": 6504,
@@ -2974,10 +2974,10 @@
         "line": 77
       },
       "labels": {
-        "tiles": "TilesetTiles_JP_0836DC98",
-        "palettes": "TilesetPalettes_JP_0836DA98",
-        "metatiles": "Metatiles_JP_083B77B2",
-        "metatile_attributes": "MetatileAttributes_JP_083B7AC2"
+        "tiles": "gTilesetTiles_UnionRoom",
+        "palettes": "gTilesetPalettes_UnionRoom",
+        "metatiles": "gMetatiles_UnionRoom",
+        "metatile_attributes": "gMetatileAttributes_UnionRoom"
       },
       "tiles": {
         "stored_size": 2168,

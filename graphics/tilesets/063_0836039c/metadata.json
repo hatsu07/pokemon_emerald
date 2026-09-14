@@ -10,10 +10,10 @@
     "line": 33
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0836039C",
-    "palettes": "TilesetPalettes_JP_08361670",
-    "metatiles": "Metatiles_JP_083AA150",
-    "metatile_attributes": "MetatileAttributes_JP_083AB700"
+    "tiles": "gTilesetTiles_BattlePike",
+    "palettes": "gTilesetPalettes_BattlePike",
+    "metatiles": "gMetatiles_BattlePike",
+    "metatile_attributes": "gMetatileAttributes_BattlePike"
   },
   "tiles": {
     "stored_size": 4820,

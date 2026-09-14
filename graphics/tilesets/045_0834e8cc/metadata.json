@@ -10,10 +10,10 @@
     "line": 44090
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0834E8CC",
-    "palettes": "TilesetPalettes_JP_0834EF70",
-    "metatiles": "Metatiles_JP_0839DDB4",
-    "metatile_attributes": "MetatileAttributes_JP_0839EBB4"
+    "tiles": "gTilesetTiles_PetalburgGym",
+    "palettes": "gTilesetPalettes_PetalburgGym",
+    "metatiles": "gMetatiles_PetalburgGym",
+    "metatile_attributes": "gMetatileAttributes_PetalburgGym"
   },
   "tiles": {
     "stored_size": 1700,

@@ -10,10 +10,10 @@
     "line": 77
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0836DC98",
-    "palettes": "TilesetPalettes_JP_0836DA98",
-    "metatiles": "Metatiles_JP_083B77B2",
-    "metatile_attributes": "MetatileAttributes_JP_083B7AC2"
+    "tiles": "gTilesetTiles_UnionRoom",
+    "palettes": "gTilesetPalettes_UnionRoom",
+    "metatiles": "gMetatiles_UnionRoom",
+    "metatile_attributes": "gMetatileAttributes_UnionRoom"
   },
   "tiles": {
     "stored_size": 2168,

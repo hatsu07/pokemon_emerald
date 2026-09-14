@@ -10,10 +10,10 @@
     "line": 44102
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0834B9E4",
-    "palettes": "TilesetPalettes_JP_0834C6A8",
-    "metatiles": "Metatiles_JP_0839BD92",
-    "metatile_attributes": "MetatileAttributes_JP_0839C392"
+    "tiles": "gTilesetTiles_MauvilleGameCorner",
+    "palettes": "gTilesetPalettes_MauvilleGameCorner",
+    "metatiles": "gMetatiles_MauvilleGameCorner",
+    "metatile_attributes": "gMetatileAttributes_MauvilleGameCorner"
   },
   "tiles": {
     "stored_size": 3268,

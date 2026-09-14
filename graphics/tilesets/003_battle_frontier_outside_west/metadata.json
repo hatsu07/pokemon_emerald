@@ -10,10 +10,10 @@
     "line": 43922
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_083144E0",
-    "palettes": "TilesetPalettes_JP_08315960",
-    "metatiles": "Metatiles_JP_08372BCC",
-    "metatile_attributes": "MetatileAttributes_JP_0837437C"
+    "tiles": "gTilesetTiles_Dewford",
+    "palettes": "gTilesetPalettes_Dewford",
+    "metatiles": "gMetatiles_Dewford",
+    "metatile_attributes": "gMetatileAttributes_Dewford"
   },
   "tiles": {
     "stored_size": 5248,

@@ -10,10 +10,10 @@
     "line": 44114
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0834DA20",
-    "palettes": "TilesetPalettes_JP_0834E1A4",
-    "metatiles": "Metatiles_JP_0839D130",
-    "metatile_attributes": "MetatileAttributes_JP_0839D880"
+    "tiles": "gTilesetTiles_MauvilleGym",
+    "palettes": "gTilesetPalettes_MauvilleGym",
+    "metatiles": "gMetatiles_MauvilleGym",
+    "metatile_attributes": "gMetatileAttributes_MauvilleGym"
   },
   "tiles": {
     "stored_size": 1924,

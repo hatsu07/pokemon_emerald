@@ -10,10 +10,10 @@
     "line": 44106
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0834CFD0",
-    "palettes": "TilesetPalettes_JP_0834D354",
-    "metatiles": "Metatiles_JP_0839C866",
-    "metatile_attributes": "MetatileAttributes_JP_0839CBE6"
+    "tiles": "gTilesetTiles_RustboroGym",
+    "palettes": "gTilesetPalettes_RustboroGym",
+    "metatiles": "gMetatiles_RustboroGym",
+    "metatile_attributes": "gMetatileAttributes_RustboroGym"
   },
   "tiles": {
     "stored_size": 900,

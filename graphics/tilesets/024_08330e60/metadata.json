@@ -10,10 +10,10 @@
     "line": 44006
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_08330E60",
-    "palettes": "TilesetPalettes_JP_08331DEC",
-    "metatiles": "Metatiles_JP_0838D8A2",
-    "metatile_attributes": "MetatileAttributes_JP_0838E042"
+    "tiles": "gTilesetTiles_OceanicMuseum",
+    "palettes": "gTilesetPalettes_OceanicMuseum",
+    "metatiles": "gMetatiles_OceanicMuseum",
+    "metatile_attributes": "gMetatileAttributes_OceanicMuseum"
   },
   "tiles": {
     "stored_size": 3980,

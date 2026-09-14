@@ -10,10 +10,10 @@
     "line": 73
   },
   "labels": {
-    "tiles": "TilesetTiles_JP_0836BF30",
-    "palettes": "TilesetPalettes_JP_0836D898",
-    "metatiles": "Metatiles_JP_083B72FC",
-    "metatile_attributes": "MetatileAttributes_JP_083B772C"
+    "tiles": "gTilesetTiles_MysteryEventsHouse",
+    "palettes": "gTilesetPalettes_MysteryEventsHouse",
+    "metatiles": "gMetatiles_MysteryEventsHouse",
+    "metatile_attributes": "gMetatileAttributes_MysteryEventsHouse"
   },
   "tiles": {
     "stored_size": 6504,
