@@ -6,7 +6,7 @@ Route117_EventScript_DaycareMan: @ 0x082576E1
 	faceplayer
 	@ event command: special
 	special GetDaycareMonNicknames
-	specialvar_ 0x800D, 0x00B6
+	specialvar 0x800D, GetDaycareState
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, Route117_EventScript_DaycareEggWaiting
 	compare_var_to_value 0x800D, 0x0002
@@ -36,7 +36,7 @@ Route117_EventScript_DaycareEggWaiting: @ 0x08257716
 	release
 	end
 Route117_EventScript_DaycareAcceptEgg: @ 0x0825774C
-	specialvar_ 0x800D, 0x0083
+	specialvar 0x800D, CalculatePlayerPartyCount
 	compare_var_to_value 0x800D, 0x0006
 	goto_if 0x05, Route117_EventScript_DaycareReceiveEgg
 	loadword 0x00, Route117_Text_YouHaveNoRoomForIt
@@ -58,7 +58,7 @@ Route117_EventScript_DaycareReceiveEgg: @ 0x08257766
 	release
 	end
 Route117_EventScript_CheckMonReceivedMail: @ 0x08257780
-	specialvar_ 0x800D, 0x00C3
+	specialvar 0x800D, CheckDaycareMonReceivedMail
 	compare_var_to_value 0x800D, 0x0001
 	call_if 0x01, Route117_EventScript_MonReceivedMail
 	return
@@ -98,7 +98,7 @@ Route117_EventScript_CheckOnTwoMons: @ 0x082577B1
 Route117_PokemonDayCare_EventScript_DaycareWoman: @ 0x082577DA
 	lock
 	faceplayer
-	specialvar_ 0x800D, 0x00B6
+	specialvar 0x800D, GetDaycareState
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, Route117_PokemonDayCare_EventScript_EggWaiting
 	compare_var_to_value 0x800D, 0x0002
@@ -116,10 +116,10 @@ Route117_PokemonDayCare_EventScript_DaycareWoman: @ 0x082577DA
 Route117_PokemonDayCare_EventScript_GiveMonToRaise: @ 0x0825781F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	specialvar_ 0x800D, 0x0084
+	specialvar 0x800D, CountPartyNonEggMons
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, Route117_PokemonDayCare_EventScript_OnlyOneMon
-	specialvar_ 0x800D, 0x0207
+	specialvar 0x800D, CountPlayerNonEggMons
 	compare_var_to_value 0x800D, 0x0002
 	goto_if 0x01, Route117_PokemonDayCare_EventScript_OnlyTwoAliveMons
 	loadword 0x00, Route117_PokemonDayCare_Text_WhichMonShouldWeRaise
@@ -130,10 +130,10 @@ Route117_PokemonDayCare_EventScript_GiveMonToRaise: @ 0x0825781F
 	waitstate
 	compare_var_to_value 0x8004, 0x00FF
 	goto_if 0x01, Route117_PokemonDayCare_EventScript_ComeAgain
-	specialvar_ 0x800D, 0x0085
+	specialvar 0x800D, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, Route117_PokemonDayCare_EventScript_OnlyOneAliveMon
-	specialvar_ 0x8005, 0x00BA
+	specialvar 0x8005, GetSelectedMonNickAndSpecies
 	waitse
 	playmoncry 0x8005, 0x0000
 	loadword 0x00, Route117_PokemonDayCare_Text_WellRaiseYourMon
@@ -142,7 +142,7 @@ Route117_PokemonDayCare_EventScript_GiveMonToRaise: @ 0x0825781F
 	@ event command: special
 	special StoreSelectedPokemonInDaycare
 	incrementgamestat 0x2F
-	specialvar_ 0x800D, 0x00B6
+	specialvar 0x800D, GetDaycareState
 	compare_var_to_value 0x800D, 0x0002
 	goto_if 0x01, Route117_PokemonDayCare_EventScript_CanRaiseOneMore
 	release
@@ -186,7 +186,7 @@ Route117_PokemonDayCare_EventScript_YourMonHasGrownXLevels: @ 0x082578DE
 	callstd 0x04
 	return
 Route117_PokemonDayCare_EventScript_DisplayLevelsGained: @ 0x082578E7
-	specialvar_ 0x800D, 0x00BE
+	specialvar 0x800D, GetNumLevelsGainedFromDaycare
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x05, Route117_PokemonDayCare_EventScript_YourMonHasGrownXLevels
 	return
@@ -210,10 +210,10 @@ Route117_PokemonDayCare_EventScript_OneMonInDaycare: @ 0x082578F8
 Route117_PokemonDayCare_EventScript_TryRetrieveMon: @ 0x08257936
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	specialvar_ 0x800D, 0x0083
+	specialvar 0x800D, CalculatePlayerPartyCount
 	compare_var_to_value 0x800D, 0x0006
 	goto_if 0x01, Route117_PokemonDayCare_EventScript_NoRoom
-	specialvar_ 0x800D, 0x00B6
+	specialvar 0x800D, GetDaycareState
 	setvar 0x8004, 0x0000
 	compare_var_to_value 0x800D, 0x0002
 	goto_if 0x01, Route117_PokemonDayCare_EventScript_CostPrompt
@@ -237,7 +237,7 @@ Route117_PokemonDayCare_EventScript_CostPrompt: @ 0x08257975
 	goto Route117_PokemonDayCare_EventScript_ComeAgain
 	.byte 0x02
 Route117_PokemonDayCare_EventScript_CheckEnoughMoney: @ 0x08257991
-	specialvar_ 0x800D, 0x00C5
+	specialvar 0x800D, IsEnoughForCostInVar0x8005
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, Route117_PokemonDayCare_EventScript_RetrieveMon
 	loadword 0x00, Route117_PokemonDayCare_Text_NotEnoughMoney
@@ -251,7 +251,7 @@ Route117_PokemonDayCare_EventScript_RetrieveMon: @ 0x082579AB
 	applymovement 0x0001, Route117_PokemonDayCare_Movement_RetrieveDaycareMon
 	@ event command: waitmovement
 	waitmovement 0x0000
-	specialvar_ 0x800D, 0x00C0
+	specialvar 0x800D, TakePokemonFromDaycare
 	@ event command: special
 	special SubtractMoneyFromVar0x8005
 	playse 0x005F
@@ -262,7 +262,7 @@ Route117_PokemonDayCare_EventScript_RetrieveMon: @ 0x082579AB
 	loadword 0x00, Route117_PokemonDayCare_Text_TookBackMon
 	callstd 0x04
 	waitmoncry
-	specialvar_ 0x800D, 0x00B6
+	specialvar 0x800D, GetDaycareState
 	compare_var_to_value 0x800D, 0x0002
 	goto_if 0x01, Route117_PokemonDayCare_EventScript_AskRetrieveOtherMon
 	goto Route117_PokemonDayCare_EventScript_ComeAgain

@@ -110,7 +110,7 @@ LittlerootTown_ProfessorBirchsLab_OnTransition: @ 0x081F123C
 	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter
 	end
 LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter: @ 0x081F1268
-	specialvar_ 0x800D, 0x014E
+	specialvar 0x800D, HasAllHoennMons
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LittlerootTown_ProfessorBirchsLab_EventScript_SetReadyForJohtoStarter
 	setobjectmovementtype 0x0003, 0x03
@@ -1206,7 +1206,7 @@ DewfordTown_Gym_EventScript_Brawly: @ 0x081F2F0D
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, 0x010A, 0x0000, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_EventScript_BrawlyDefeated
-	specialvar_ 0x800D, 0x0039
+	specialvar 0x800D, ShouldTryRematchBattle
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, DewfordTown_Gym_EventScript_BrawlyRematch
 	checkflag 0x00A6
@@ -1980,7 +1980,7 @@ LavaridgeTown_Gym_1F_EventScript_Flannery: @ 0x081F435F
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, 0x010C, 0x0000, LavaridgeTown_Gym_1F_Text_FlanneryIntro, LavaridgeTown_Gym_1F_Text_FlanneryDefeat, LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated
-	specialvar_ 0x800D, 0x0039
+	specialvar 0x800D, ShouldTryRematchBattle
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LavaridgeTown_Gym_1F_EventScript_FlanneryRematch
 	checkflag 0x00A8
@@ -4560,7 +4560,7 @@ VerdanturfTown_FriendshipRatersHouse_EventScript_FriendshipRater: @ 0x081F7557
 	faceplayer
 	loadword 0x00, VerdanturfTown_FriendshipRatersHouse_Text_FriendshipRater
 	callstd 0x04
-	specialvar_ 0x800D, 0x00E6
+	specialvar 0x800D, GetLeadMonFriendshipScore
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
 	goto_if 0x01, VerdanturfTown_FriendshipRatersHouse_EventScript_DetestsYou
@@ -4729,10 +4729,10 @@ PacifidlogTown_House2_EventScript_FanClubYoungerBrother: @ 0x081F7A00
 	checkflag 0x012C
 	call_if 0x00, PacifidlogTown_House2_EventScript_FirstMonAssessment
 	setflag 0x012C
-	specialvar_ 0x800D, 0x00E6
+	specialvar 0x800D, GetLeadMonFriendshipScore
 	compare_var_to_value 0x800D, 0x0004
 	goto_if 0x04, PacifidlogTown_House2_EventScript_GiveReturn
-	specialvar_ 0x800D, 0x00E6
+	specialvar 0x800D, GetLeadMonFriendshipScore
 	compare_var_to_value 0x800D, 0x0002
 	goto_if 0x04, PacifidlogTown_House2_EventScript_PutInEffort
 	goto PacifidlogTown_House2_EventScript_GiveFrustration
@@ -4740,7 +4740,7 @@ PacifidlogTown_House2_EventScript_FanClubYoungerBrother: @ 0x081F7A00
 PacifidlogTown_House2_EventScript_UpdateFanClubTMFlag: @ 0x081F7A4C
 	checkflag 0x012B
 	goto_if 0x00, 0x08244178
-	specialvar_ 0x800D, 0x014D
+	specialvar 0x800D, GetDaysUntilPacifidlogTMAvailable
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, PacifidlogTown_House2_EventScript_ClearReceivedFanClubTM
 	return
@@ -4797,7 +4797,7 @@ PacifidlogTown_House2_EventScript_GiveFrustration: @ 0x081F7ABD
 	release
 	end
 PacifidlogTown_House2_EventScript_ComeBackInXDays: @ 0x081F7AEC
-	specialvar_ 0x800D, 0x014D
+	specialvar 0x800D, GetDaysUntilPacifidlogTMAvailable
 	buffernumberstring 0x00, 0x800D
 	loadword 0x00, PacifidlogTown_House2_Text_ComeBackInXDays
 	callstd 0x04
@@ -4862,7 +4862,7 @@ PacifidlogTown_House3_EventScript_Trader: @ 0x081F7D1B
 	goto_if 0x01, PacifidlogTown_House3_EventScript_TradeCompleted
 	setvar 0x8008, 0x0002
 	copyvar 0x8004, 0x8008
-	specialvar_ 0x800D, 0x00FC
+	specialvar 0x800D, GetInGameTradeSpeciesInfo
 	copyvar 0x8009, 0x800D
 	loadword 0x00, RustboroCity_House_Text_InGameTradeRequest
 	callstd 0x05
@@ -4875,7 +4875,7 @@ PacifidlogTown_House3_EventScript_Trader: @ 0x081F7D1B
 	compare_var_to_value 0x8004, 0x00FF
 	goto_if 0x01, PacifidlogTown_House3_EventScript_DeclineTrade
 	copyvar 0x8005, 0x800A
-	specialvar_ 0x800D, 0x00FF
+	specialvar 0x800D, GetTradeSpecies
 	copyvar 0x800B, 0x800D
 	compare_var_to_var 0x800D, 0x8009
 	goto_if 0x05, PacifidlogTown_House3_EventScript_NotRequestedMon
@@ -4972,7 +4972,7 @@ PacifidlogTown_House4_Text_No: @ 0x081F8015
 PacifidlogTown_House5_EventScript_MirageIslandWatcher: @ 0x081F8056
 	lock
 	faceplayer
-	specialvar_ 0x800D, 0x00D1
+	specialvar 0x800D, IsMirageIslandPresent
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, PacifidlogTown_House5_EventScript_MirageIslandPresent
 	loadword 0x00, PacifidlogTown_House5_Text_MirageIslandWatcher
@@ -5152,7 +5152,7 @@ PetalburgCity_Gym_EventScript_MoveNormanToEntrance: @ 0x081F85EC
 	return
 PetalburgCity_Gym_EventScript_CheckNormanForRematch: @ 0x081F85F4
 	setorcopyvar 0x8015, 0x010D
-	specialvar_ 0x800D, 0x003A
+	specialvar 0x800D, IsTrainerReadyForRematch
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, PetalburgCity_Gym_EventScript_DontMoveNormanToFront
 	compare_var_to_value 0x4085, 0x0008
@@ -5578,7 +5578,7 @@ PetalburgCity_Gym_EventScript_NormanRematch: @ 0x081F8A4A
 	callstd 0x06
 	end
 PetalburgCity_Gym_EventScript_ShouldGiveEnigmaBerry: @ 0x081F8A65
-	specialvar_ 0x800D, 0x0032
+	specialvar 0x800D, IsEnigmaBerryValid
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, PetalburgCity_Gym_EventScript_DontGiveEnigmaBerry
 	checkitem 0x00AF, 0x0001
@@ -6748,7 +6748,7 @@ PetalburgCity_PokemonCenter_1F_EventScript_Woman: @ 0x081FA801
 	faceplayer
 	loadword 0x00, PetalburgCity_PokemonCenter_1F_Text_Woman
 	callstd 0x04
-	specialvar_ 0x800D, 0x012D
+	specialvar 0x800D, IsStarterInParty
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_SayStarterTypeInfo
 	release
@@ -7803,7 +7803,7 @@ SlateportCity_NameRatersHouse_EventScript_DeclineNameRate: @ 0x081FBDE2
 SlateportCity_NameRatersHouse_EventScript_RateMonNickname: @ 0x081FBDEC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	specialvar_ 0x800D, 0x0146
+	specialvar 0x800D, ScriptGetPartyMonSpecies
 	compare_var_to_value 0x800D, 0x019C
 	goto_if 0x01, SlateportCity_NameRatersHouse_EventScript_CantRateEgg
 	@ event command: special
@@ -7812,7 +7812,7 @@ SlateportCity_NameRatersHouse_EventScript_RateMonNickname: @ 0x081FBDEC
 	special TV_CheckMonOTIDEqualsPlayerID
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, SlateportCity_NameRatersHouse_EventScript_PlayerNotMonsOT
-	specialvar_ 0x800D, 0x014F
+	specialvar 0x800D, MonOTNameMatchesPlayer
 	@ event command: special
 	special TV_CopyNicknameToStringVar1AndEnsureTerminated
 	compare_var_to_value 0x800D, 0x0001
@@ -7840,7 +7840,7 @@ SlateportCity_NameRatersHouse_EventScript_ChangeNickname: @ 0x081FBE53
 	loadword 0x00, SlateportCity_NameRater_Text_ChooseNickname
 	callstd 0x04
 	call 0x08243460
-	specialvar_ 0x800D, 0x007B
+	specialvar 0x800D, TV_PutNameRaterShowOnTheAirIfNicknameChanged
 	@ event command: special
 	special TV_CopyNicknameToStringVar1AndEnsureTerminated
 	compare_var_to_value 0x800D, 0x0001
@@ -8042,7 +8042,7 @@ SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf: @ 0x081FC267
 	release
 	end
 SlateportCity_PokemonFanClub_EventScript_CheckMonCool: @ 0x081FC271
-	specialvar_ 0x800D, 0x0109
+	specialvar 0x800D, CheckLeadMonCool
 	compare_var_to_value 0x800D, 0x0001
 	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_SetMonCool
 	return
@@ -8050,7 +8050,7 @@ SlateportCity_PokemonFanClub_EventScript_SetMonCool: @ 0x081FC282
 	setvar 0x4001, 0x0001
 	return
 SlateportCity_PokemonFanClub_EventScript_CheckMonBeauty: @ 0x081FC288
-	specialvar_ 0x800D, 0x010A
+	specialvar 0x800D, CheckLeadMonBeauty
 	compare_var_to_value 0x800D, 0x0001
 	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_SetMonBeauty
 	return
@@ -8058,7 +8058,7 @@ SlateportCity_PokemonFanClub_EventScript_SetMonBeauty: @ 0x081FC299
 	setvar 0x4001, 0x0002
 	return
 SlateportCity_PokemonFanClub_EventScript_CheckMonCute: @ 0x081FC29F
-	specialvar_ 0x800D, 0x010B
+	specialvar 0x800D, CheckLeadMonCute
 	compare_var_to_value 0x800D, 0x0001
 	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_SetMonCute
 	return
@@ -8066,7 +8066,7 @@ SlateportCity_PokemonFanClub_EventScript_SetMonCute: @ 0x081FC2B0
 	setvar 0x4001, 0x0003
 	return
 SlateportCity_PokemonFanClub_EventScript_CheckMonSmart: @ 0x081FC2B6
-	specialvar_ 0x800D, 0x010C
+	specialvar 0x800D, CheckLeadMonSmart
 	compare_var_to_value 0x800D, 0x0001
 	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_SetMonSmart
 	return
@@ -8074,7 +8074,7 @@ SlateportCity_PokemonFanClub_EventScript_SetMonSmart: @ 0x081FC2C7
 	setvar 0x4001, 0x0004
 	return
 SlateportCity_PokemonFanClub_EventScript_CheckMonTough: @ 0x081FC2CD
-	specialvar_ 0x800D, 0x010D
+	specialvar 0x800D, CheckLeadMonTough
 	compare_var_to_value 0x800D, 0x0001
 	call_if 0x01, SlateportCity_PokemonFanClub_EventScript_SetMonTough
 	return
@@ -8107,7 +8107,7 @@ SlateportCity_PokemonFanClub_EventScript_SootheBellWoman: @ 0x081FC310
 	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_ReceivedSootheBell
 	loadword 0x00, SlateportCity_PokemonFanClub_Text_SootheBellWoman
 	callstd 0x04
-	specialvar_ 0x800D, 0x00E6
+	specialvar 0x800D, GetLeadMonFriendshipScore
 	compare_var_to_value 0x800D, 0x0004
 	goto_if 0x04, SlateportCity_PokemonFanClub_EventScript_GiveSootheBell
 	release
@@ -9656,7 +9656,7 @@ MauvilleCity_Gym_EventScript_Wattson: @ 0x081FEB31
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, 0x010B, 0x0000, MauvilleCity_Gym_Text_WattsonIntro, MauvilleCity_Gym_Text_WattsonDefeat, MauvilleCity_Gym_EventScript_WattsonDefeated
-	specialvar_ 0x800D, 0x0039
+	specialvar 0x800D, ShouldTryRematchBattle
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, MauvilleCity_Gym_EventScript_WattsonRematch
 	checkflag 0x00A7
@@ -10841,7 +10841,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine0: @ 0x08200605
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0000
-	specialvar_ 0x800D, 0x011D
+	specialvar 0x800D, GetSlotMachineId
 	playslotmachine 0x800D
 	releaseall
 	end
@@ -10852,7 +10852,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine1: @ 0x08200625
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0001
-	specialvar_ 0x800D, 0x011D
+	specialvar 0x800D, GetSlotMachineId
 	playslotmachine 0x800D
 	releaseall
 	end
@@ -10863,7 +10863,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine2: @ 0x08200645
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0002
-	specialvar_ 0x800D, 0x011D
+	specialvar 0x800D, GetSlotMachineId
 	playslotmachine 0x800D
 	releaseall
 	end
@@ -10874,7 +10874,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine3: @ 0x08200665
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0003
-	specialvar_ 0x800D, 0x011D
+	specialvar 0x800D, GetSlotMachineId
 	playslotmachine 0x800D
 	releaseall
 	end
@@ -10885,7 +10885,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine4: @ 0x08200685
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0004
-	specialvar_ 0x800D, 0x011D
+	specialvar 0x800D, GetSlotMachineId
 	playslotmachine 0x800D
 	releaseall
 	end
@@ -10896,7 +10896,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine5: @ 0x082006A5
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0005
-	specialvar_ 0x800D, 0x011D
+	specialvar 0x800D, GetSlotMachineId
 	playslotmachine 0x800D
 	releaseall
 	end
@@ -10907,7 +10907,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine6: @ 0x082006C5
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0006
-	specialvar_ 0x800D, 0x011D
+	specialvar 0x800D, GetSlotMachineId
 	playslotmachine 0x800D
 	releaseall
 	end
@@ -10918,7 +10918,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine7: @ 0x082006E5
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0007
-	specialvar_ 0x800D, 0x011D
+	specialvar 0x800D, GetSlotMachineId
 	playslotmachine 0x800D
 	releaseall
 	end
@@ -10929,7 +10929,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine8: @ 0x08200705
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0008
-	specialvar_ 0x800D, 0x011D
+	specialvar 0x800D, GetSlotMachineId
 	playslotmachine 0x800D
 	releaseall
 	end
@@ -10940,7 +10940,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine9: @ 0x08200725
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x0009
-	specialvar_ 0x800D, 0x011D
+	specialvar 0x800D, GetSlotMachineId
 	playslotmachine 0x800D
 	releaseall
 	end
@@ -10951,7 +10951,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine10: @ 0x08200745
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x000A
-	specialvar_ 0x800D, 0x011D
+	specialvar 0x800D, GetSlotMachineId
 	playslotmachine 0x800D
 	releaseall
 	end
@@ -10962,7 +10962,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine11: @ 0x08200765
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar 0x8004, 0x000B
-	specialvar_ 0x800D, 0x011D
+	specialvar 0x800D, GetSlotMachineId
 	playslotmachine 0x800D
 	releaseall
 	end
@@ -11931,7 +11931,7 @@ RustboroCity_DevonCorp_3F_Text_RareRocksDisplay: @ 0x082022A7
 RustboroCity_Gym_EventScript_Roxanne: @ 0x082022C6
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, 0x0109, 0x0000, RustboroCity_Gym_Text_RoxanneIntro, RustboroCity_Gym_Text_RoxanneDefeat, RustboroCity_Gym_EventScript_RoxanneDefeated
-	specialvar_ 0x800D, 0x0039
+	specialvar 0x800D, ShouldTryRematchBattle
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, RustboroCity_Gym_EventScript_RoxanneRematch
 	checkflag 0x00A5

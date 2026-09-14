@@ -96,7 +96,7 @@ LilycoveCity_DepartmentStoreElevator_EventScript_Attendant: @ 0x0820B18D
 	message gText_WhichFloorWouldYouLike
 	waitmessage
 	setvar 0x8004, 0x0000
-	specialvar_ 0x800D, 0x01AE
+	specialvar 0x800D, GetDeptStoreDefaultFloorChoice
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
 	goto_if 0x01, LilycoveCity_DepartmentStoreElevator_EventScript_ChooseFloorFrom5th
@@ -270,7 +270,7 @@ MossdeepCity_Gym_EventScript_SetSwitch4Metatiles: @ 0x0820B3EE
 MossdeepCity_Gym_EventScript_TateAndLiza: @ 0x0820B401
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE_NO_MUSIC, 0x010F, 0x0000, MossdeepCity_Gym_Text_TateAndLizaIntro, MossdeepCity_Gym_Text_TateAndLizaDefeat, MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons, MossdeepCity_Gym_EventScript_TateAndLizaDefeated
-	specialvar_ 0x800D, 0x0039
+	specialvar 0x800D, ShouldTryRematchBattle
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, MossdeepCity_Gym_EventScript_TateAndLizaRematch
 	checkflag 0x00AB

@@ -128,40 +128,40 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_UpdateFanMemberPositions: @ 0x082
 	special UpdateMovedLilycoveFanClubMembers
 	call LilycoveCity_PokemonTrainerFanClub_EventScript_CheckSetUpTVShow
 	setvar 0x8004, 0x0008
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_MoveMember1ToFarTable
 	setvar 0x8004, 0x0009
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_MoveMember2ToFarTable
 	setvar 0x8004, 0x000A
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_MoveMember3ToFarTable
 	setvar 0x8004, 0x000B
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_MoveMember4ToFarTable
 	setvar 0x8004, 0x000C
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_MoveMember5ToFarTable
 	setvar 0x8004, 0x000D
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_MoveMember6ToFarTable
 	setvar 0x8004, 0x000E
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_MoveMember7ToFarTable
 	setvar 0x8004, 0x000F
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_MoveMember8ToFarTable
 	end
 LilycoveCity_PokemonTrainerFanClub_EventScript_HideOrShowInterviewer: @ 0x082084F3
-	specialvar_ 0x800D, 0x0158
+	specialvar 0x800D, ShouldHideFanClubInterviewer
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_HideInterviewer
 	clearflag 0x02DA
@@ -173,35 +173,35 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_HideInterviewer: @ 0x0820850A
 LilycoveCity_PokemonTrainerFanClub_EventScript_CheckSetUpTVShow: @ 0x0820850E
 	setvar 0x8005, 0x0008
 	setvar 0x8004, 0x0008
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_CountNotPlayersFan
 	setvar 0x8004, 0x0009
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_CountNotPlayersFan
 	setvar 0x8004, 0x000A
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_CountNotPlayersFan
 	setvar 0x8004, 0x000B
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_CountNotPlayersFan
 	setvar 0x8004, 0x000C
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_CountNotPlayersFan
 	setvar 0x8004, 0x000D
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_CountNotPlayersFan
 	setvar 0x8004, 0x000E
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_CountNotPlayersFan
 	setvar 0x8004, 0x000F
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_CountNotPlayersFan
 	compare_var_to_value 0x8005, 0x0005
@@ -259,10 +259,10 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_Man: @ 0x08208630
 	special BufferStreakTrainerText
 	compare_var_to_value 0x4095, 0x0000
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_ManPlayerNotChampion
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_ManPlayersFan
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0007
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_ManOnlyNonFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_TrainersPowerIsOutOfTheOrdinary
@@ -270,7 +270,7 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_Man: @ 0x08208630
 	release
 	end
 LilycoveCity_PokemonTrainerFanClub_EventScript_ManPlayersFan: @ 0x0820866F
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_ManOnlyFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_YoureOneWeWantToWin
@@ -303,10 +303,10 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_Lass: @ 0x082086A7
 	special BufferStreakTrainerText
 	compare_var_to_value 0x4095, 0x0000
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_LassPlayerNotChampion
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_LassPlayersFan
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0007
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_LassOnlyNonFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_ICantHelpLikingBrawly
@@ -314,7 +314,7 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_Lass: @ 0x082086A7
 	release
 	end
 LilycoveCity_PokemonTrainerFanClub_EventScript_LassPlayersFan: @ 0x082086E6
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_LassOnlyFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_ImPullingForYou
@@ -347,10 +347,10 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_PokefanM: @ 0x0820871E
 	special BufferStreakTrainerText
 	compare_var_to_value 0x4095, 0x0000
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_PokefanMPlayerNotChampion
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_PokefanMPlayersFan
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0007
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_PokefanMOnlyNonFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_LongWayToGoComparedToNorman
@@ -358,7 +358,7 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_PokefanM: @ 0x0820871E
 	release
 	end
 LilycoveCity_PokemonTrainerFanClub_EventScript_PokefanMPlayersFan: @ 0x0820875D
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_PokefanMOnlyFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_YouveSurpassedYourFather
@@ -391,10 +391,10 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_LittleGirl: @ 0x08208795
 	special BufferStreakTrainerText
 	compare_var_to_value 0x4095, 0x0000
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_LittleGirlPlayerNotChampion
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_LittleGirlPlayersFan
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0007
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_LittleGirlOnlyNonFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_EveryoneThinksTrainerIsCool
@@ -402,7 +402,7 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_LittleGirl: @ 0x08208795
 	release
 	end
 LilycoveCity_PokemonTrainerFanClub_EventScript_LittleGirlPlayersFan: @ 0x082087D4
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_LittleGirlOnlyFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_OhWoweeItsPlayer
@@ -433,10 +433,10 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_NinjaBoy: @ 0x0820880C
 	setvar 0x8004, 0x000B
 	@ event command: special
 	special BufferStreakTrainerText
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_NinjaBoyPlayersFan
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0007
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_NinjaBoyOnlyNonFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_TrainerIsWickedlyCool
@@ -444,7 +444,7 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_NinjaBoy: @ 0x0820880C
 	release
 	end
 LilycoveCity_PokemonTrainerFanClub_EventScript_NinjaBoyPlayersFan: @ 0x08208840
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_NinjaBoyOnlyFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_WantToBeStrongLikeYou
@@ -470,10 +470,10 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_Boy: @ 0x0820886E
 	setvar 0x8004, 0x000C
 	@ event command: special
 	special BufferStreakTrainerText
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_BoyPlayersFan
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0007
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_BoyOnlyNonFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_ThinkTrainerIsNumberOne
@@ -481,7 +481,7 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_Boy: @ 0x0820886E
 	release
 	end
 LilycoveCity_PokemonTrainerFanClub_EventScript_BoyPlayersFan: @ 0x082088A2
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_BoyOnlyFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_YoureAmazingAfterAll
@@ -507,10 +507,10 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_Woman: @ 0x082088D0
 	setvar 0x8004, 0x000E
 	@ event command: special
 	special BufferStreakTrainerText
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_WomanPlayersFan
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0007
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_WomanOnlyNonFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_TrainerIsStandout
@@ -518,7 +518,7 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_Woman: @ 0x082088D0
 	release
 	end
 LilycoveCity_PokemonTrainerFanClub_EventScript_WomanPlayersFan: @ 0x08208904
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_WomanOnlyFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_YouChangedMyMind
@@ -544,10 +544,10 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_ExpertF: @ 0x08208932
 	setvar 0x8004, 0x000F
 	@ event command: special
 	special BufferStreakTrainerText
-	specialvar_ 0x800D, 0x00A3
+	specialvar 0x800D, ShouldMoveLilycoveFanClubMember
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_ExpertFPlayersFan
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0007
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_ExpertFOnlyNonFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_HaventRealizedPotential
@@ -555,7 +555,7 @@ LilycoveCity_PokemonTrainerFanClub_EventScript_ExpertF: @ 0x08208932
 	release
 	end
 LilycoveCity_PokemonTrainerFanClub_EventScript_ExpertFPlayersFan: @ 0x08208966
-	specialvar_ 0x800D, 0x00A4
+	specialvar 0x800D, GetNumMovedLilycoveFanClubMembers
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_PokemonTrainerFanClub_EventScript_ExpertFOnlyFan
 	loadword 0x00, LilycoveCity_PokemonTrainerFanClub_Text_YouImpressive

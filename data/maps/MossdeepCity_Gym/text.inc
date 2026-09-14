@@ -526,7 +526,7 @@ MossdeepCity_House1_EventScript_BlackBelt: @ 0x0820C333
 	bufferleadmonspeciesname 0x00
 	loadword 0x00, MossdeepCity_House1_Text_HmmYourPokemon
 	callstd 0x04
-	specialvar_ 0x800D, 0x0115
+	specialvar 0x800D, GetPokeblockNameByMonNature
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MossdeepCity_House1_EventScript_NeutralNature
 	loadword 0x00, MossdeepCity_House1_Text_ItLikesXPokeblocks

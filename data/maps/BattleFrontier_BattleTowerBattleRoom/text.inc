@@ -253,7 +253,7 @@ SouthernIsland_Interior_OnResume: @ 0x082227ED
 SouthernIsland_Interior_EventScript_TryRemoveLati: @ 0x082227F7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	specialvar_ 0x800D, 0x00B4
+	specialvar 0x800D, GetBattleOutcome
 	compare_var_to_value 0x800D, 0x0007
 	goto_if 0x05, 0x08244178
 	@ event command: removeobject
@@ -341,7 +341,7 @@ SouthernIsland_Interior_EventScript_Lati: @ 0x0822286D
 	special BattleSetup_StartLatiBattle
 	waitstate
 	clearflag 0x08C1
-	specialvar_ 0x800D, 0x00B4
+	specialvar 0x800D, GetBattleOutcome
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, SouthernIsland_Interior_EventScript_LatiDefeated
 	compare_var_to_value 0x800D, 0x0004
@@ -454,7 +454,7 @@ BattleFrontier_OutsideEast_OnResume: @ 0x082229AC
 BattleFrontier_OutsideEast_EventScript_TryRemoveSudowoodo: @ 0x082229B6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	specialvar_ 0x800D, 0x00B4
+	specialvar 0x800D, GetBattleOutcome
 	compare_var_to_value 0x800D, 0x0007
 	goto_if 0x05, 0x08244178
 	@ event command: removeobject

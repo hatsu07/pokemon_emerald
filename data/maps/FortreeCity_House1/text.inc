@@ -96,7 +96,7 @@ FortreeCity_Gym_EventScript_InitRotatingGates: @ 0x082043B7
 FortreeCity_Gym_EventScript_Winona: @ 0x082043BB
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, 0x010E, 0x0000, FortreeCity_Gym_Text_WinonaIntro, FortreeCity_Gym_Text_WinonaDefeat, FortreeCity_Gym_EventScript_WinonaDefeated
-	specialvar_ 0x800D, 0x0039
+	specialvar 0x800D, ShouldTryRematchBattle
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, FortreeCity_Gym_EventScript_WinonaRematch
 	checkflag 0x00AA

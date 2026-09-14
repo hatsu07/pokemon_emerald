@@ -25,7 +25,7 @@ RustboroCity_Flat1_1F_Text_PokemonStrange: @ 0x08203755
 RustboroCity_Flat1_2F_EventScript_WaldaMan: @ 0x08203771
 	lock
 	faceplayer
-	specialvar_ 0x800D, 0x01FD
+	specialvar 0x800D, TryBufferWaldaPhrase
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, RustboroCity_Flat1_2F_EventScript_FirstPhrasePrompt
 	compare_var_to_value 0x800D, 0x0001
@@ -40,7 +40,7 @@ RustboroCity_Flat1_2F_EventScript_OpenWaldaNamingScreen: @ 0x0820378E
 	goto_if 0x01, RustboroCity_Flat1_2F_EventScript_NoPhraseKnown
 	compare_var_to_value 0x8004, 0x0002
 	goto_if 0x01, RustboroCity_Flat1_2F_EventScript_UseOwnPhrase
-	specialvar_ 0x800D, 0x01FF
+	specialvar 0x800D, TryGetWallpaperWithWaldaPhrase
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, RustboroCity_Flat1_2F_EventScript_CorrectPhrase
 	compare_var_to_value 0x800D, 0x0000

@@ -591,6 +591,58 @@
 .set SPECIAL_PlayerNotAtTrainerHillEntrance, 0x0200
 .set SPECIAL_TryPrepareSecondApproachingTrainer, 0x0208
 
+@ BULK_REMAINING_MAP_TEXT_SPECIALVAR_IDS
+@ Remaining map/text specialvar operands resolved through local gSpecials.
+.set SPECIAL_IsEnigmaBerryValid, 0x0032
+.set SPECIAL_ShouldTryRematchBattle, 0x0039
+.set SPECIAL_IsLeadMonNicknamedOrNotEnglish, 0x0045
+.set SPECIAL_IsContestDebugActive, 0x005A
+.set SPECIAL_GiveMonArtistRibbon, 0x005B
+.set SPECIAL_ScrSpecial_StorytellerInitializeRandomStat, 0x006B
+.set SPECIAL_ScrSpecial_StorytellerUpdateStat, 0x006E
+.set SPECIAL_SanitizeReceivedEmeraldOldMan, 0x006F
+.set SPECIAL_ScrSpecial_HasStorytellerAlreadyRecorded, 0x0070
+.set SPECIAL_TV_PutNameRaterShowOnTheAirIfNicknameChanged, 0x007B
+.set SPECIAL_CalculatePlayerPartyCount, 0x0083
+.set SPECIAL_CountPartyAliveNonEggMons_IgnoreVar0x8004Slot, 0x0085
+.set SPECIAL_CountPlayerContestPaintings, 0x0089
+.set SPECIAL_ShouldMoveLilycoveFanClubMember, 0x00A3
+.set SPECIAL_GetNumMovedLilycoveFanClubMembers, 0x00A4
+.set SPECIAL_GabbyAndTyGetLastQuote, 0x00B1
+.set SPECIAL_GabbyAndTyGetLastBattleTrivia, 0x00B2
+.set SPECIAL_GetDaycareState, 0x00B6
+.set SPECIAL_GetSelectedMonNickAndSpecies, 0x00BA
+.set SPECIAL_GetNumLevelsGainedFromDaycare, 0x00BE
+.set SPECIAL_TakePokemonFromDaycare, 0x00C0
+.set SPECIAL_CheckDaycareMonReceivedMail, 0x00C3
+.set SPECIAL_IsEnoughForCostInVar0x8005, 0x00C5
+.set SPECIAL_IsMirageIslandPresent, 0x00D1
+.set SPECIAL_GetLeadMonFriendshipScore, 0x00E6
+.set SPECIAL_GetInGameTradeSpeciesInfo, 0x00FC
+.set SPECIAL_GetTradeSpecies, 0x00FF
+.set SPECIAL_GetWeekCount, 0x0100
+.set SPECIAL_CheckLeadMonCool, 0x0109
+.set SPECIAL_CheckLeadMonBeauty, 0x010A
+.set SPECIAL_CheckLeadMonCute, 0x010B
+.set SPECIAL_CheckLeadMonSmart, 0x010C
+.set SPECIAL_CheckLeadMonTough, 0x010D
+.set SPECIAL_GetPokeblockNameByMonNature, 0x0115
+.set SPECIAL_GetSlotMachineId, 0x011D
+.set SPECIAL_LeadMonHasEffortRibbon, 0x0123
+.set SPECIAL_Special_AreLeadMonEVsMaxedOut, 0x0125
+.set SPECIAL_IsStarterInParty, 0x012D
+.set SPECIAL_ScriptGetPartyMonSpecies, 0x0146
+.set SPECIAL_GetDaysUntilPacifidlogTMAvailable, 0x014D
+.set SPECIAL_HasAllHoennMons, 0x014E
+.set SPECIAL_MonOTNameMatchesPlayer, 0x014F
+.set SPECIAL_ShouldHideFanClubInterviewer, 0x0158
+.set SPECIAL_GetDeptStoreDefaultFloorChoice, 0x01AE
+.set SPECIAL_IsContestWithRSPlayer, 0x01B8
+.set SPECIAL_HasEnoughBerryPowder, 0x01CE
+.set SPECIAL_TryBufferWaldaPhrase, 0x01FD
+.set SPECIAL_TryGetWallpaperWithWaldaPhrase, 0x01FF
+.set SPECIAL_CountPlayerNonEggMons, 0x0207
+
 	.macro special function:req
 	.byte 0x25
 	.2byte SPECIAL_\function

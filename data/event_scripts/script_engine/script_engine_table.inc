@@ -966,10 +966,10 @@ SlateportCity_EventScript_EffortRibbonWoman: @ 0x081DC158
 	bufferleadmonspeciesname 0x00
 	loadword 0x00, SlateportCity_Text_OhYourPokemon
 	callstd 0x04
-	specialvar_ 0x800D, 0x0123
+	specialvar 0x800D, LeadMonHasEffortRibbon
 	compare_var_to_value 0x800D, 0x0001
 	call_if 0x01, SlateportCity_EventScript_MonHasEffortRibbon
-	specialvar_ 0x800D, 0x0125
+	specialvar 0x800D, Special_AreLeadMonEVsMaxedOut
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, SlateportCity_EventScript_MonEVsNotMaxed
 	loadword 0x00, SlateportCity_Text_PleaseGiveItThisEffortRibbon
@@ -1666,7 +1666,7 @@ SlateportCity_EventScript_ReceivedPowderJar: @ 0x081DC70E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	setvar 0x8004, 0x0001
-	specialvar_ 0x800D, 0x01CE
+	specialvar 0x800D, HasEnoughBerryPowder
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SlateportCity_EventScript_ExplainBerryPowder
 	loadword 0x00, SlateportCity_Text_BroughtMeSomeBerryPowder
@@ -1822,7 +1822,7 @@ SlateportCity_EventScript_TryBuyBerryPowderItem: @ 0x081DC8CB
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SlateportCity_EventScript_ChooseBerryPowderItem
 	copyvar 0x8004, 0x8009
-	specialvar_ 0x800D, 0x01CE
+	specialvar 0x800D, HasEnoughBerryPowder
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SlateportCity_EventScript_NotEnoughBerryPowder
 	setorcopyvar 0x8000, 0x8008

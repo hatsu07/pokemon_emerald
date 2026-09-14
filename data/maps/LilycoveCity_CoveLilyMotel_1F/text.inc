@@ -79,7 +79,7 @@ LilycoveCity_CoveLilyMotel_2F_EventScript_GameDesigner: @ 0x08205888
 	call_if 0x00, LilycoveCity_CoveLilyMotel_2F_EventScript_ShowMeCompletedDex
 	checkflag 0x0002
 	call_if 0x01, LilycoveCity_CoveLilyMotel_2F_EventScript_ShowDiploma
-	specialvar_ 0x800D, 0x014E
+	specialvar 0x800D, HasAllHoennMons
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_CoveLilyMotel_2F_EventScript_AllHoennMonsFanfare
 	release

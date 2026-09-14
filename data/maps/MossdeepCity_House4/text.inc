@@ -103,7 +103,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_RocketLaunchCounter: @ 0x0820CDF4
 	compare_var_to_value 0x405D, 0x0002
 	goto_if 0x01, MossdeepCity_SpaceCenter_1F_EventScript_RocketLaunchCounterMagma
 	dotimebasedevents
-	specialvar_ 0x800D, 0x0100
+	specialvar 0x800D, GetWeekCount
 	buffernumberstring 0x00, 0x800D
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, MossdeepCity_SpaceCenter_1F_EventScript_NoLaunchesYet
@@ -128,7 +128,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_RocketLaunchCounterMagma: @ 0x0820CE40
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	dotimebasedevents
-	specialvar_ 0x800D, 0x0100
+	specialvar 0x800D, GetWeekCount
 	buffernumberstring 0x00, 0x800D
 	compare_var_to_value 0x800D, 0x0000
 	call_if 0x01, MossdeepCity_SpaceCenter_1F_EventScript_NoLaunchesYetMagma

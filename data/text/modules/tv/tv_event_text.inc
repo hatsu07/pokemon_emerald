@@ -4584,7 +4584,7 @@ SlateportCity_PokemonFanClub_EventScript_Reporter: @ 0x08253D5B
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lock
 	faceplayer
-	specialvar_ 0x800D, 0x0045
+	specialvar 0x800D, IsLeadMonNicknamedOrNotEnglish
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SlateportCity_PokemonFanClub_EventScript_ReporterNoNickname
 	setvar 0x8005, 0x0003
@@ -5022,12 +5022,12 @@ GabbyAndTy_EventScript_RequestInterview: @ 0x082543DB
 	call_if 0x01, GabbyAndTy_EventScript_FacePlayerEast
 	checkflag 0x0001
 	goto_if 0x01, GabbyAndTy_EventScript_KeepingAnEyeOutForYou
-	specialvar_ 0x800D, 0x00B1
+	specialvar 0x800D, GabbyAndTyGetLastQuote
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, GabbyAndTy_EventScript_DidntInterviewLastTime
 	loadword 0x00, GabbyAndTy_Text_QuoteFromLastInterview
 	callstd 0x04
-	specialvar_ 0x800D, 0x00B2
+	specialvar 0x800D, GabbyAndTyGetLastBattleTrivia
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
 	goto_if 0x01, GabbyAndTy_EventScript_RequestInterviewNoTrivia

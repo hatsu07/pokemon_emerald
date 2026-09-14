@@ -646,7 +646,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_Storyteller: @ 0x0825627D
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
-	specialvar_ 0x800D, 0x006B
+	specialvar 0x800D, ScrSpecial_StorytellerInitializeRandomStat
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_KnowNoTales
 	message MauvilleCity_PokemonCenter_1F_Text_WhichTaleToTell
@@ -661,7 +661,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_Storyteller: @ 0x0825627D
 	special Script_StorytellerDisplayStory
 	waitmessage
 	waitbuttonpress
-	specialvar_ 0x800D, 0x006E
+	specialvar 0x800D, ScrSpecial_StorytellerUpdateStat
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_AreThereOtherTales
 	goto MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale
@@ -673,7 +673,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_CancelStorySelection: @ 0x082562EA
 MauvilleCity_PokemonCenter_1F_EventScript_AreThereOtherTales: @ 0x082562F0
 	loadword 0x00, MauvilleCity_PokemonCenter_1F_Text_CouldThereBeOtherLegends
 	callstd 0x04
-	specialvar_ 0x800D, 0x0070
+	specialvar 0x800D, ScrSpecial_HasStorytellerAlreadyRecorded
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_StorytellerEnd
 	goto MauvilleCity_PokemonCenter_1F_EventScript_DoYouHaveAnyTales
@@ -685,7 +685,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_DoYouHaveAnyTales: @ 0x08256315
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
-	specialvar_ 0x800D, 0x006F
+	specialvar 0x800D, SanitizeReceivedEmeraldOldMan
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale
 	loadword 0x00, MauvilleCity_PokemonCenter_1F_Text_NotWorthyOfLegend

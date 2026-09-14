@@ -102,7 +102,7 @@ SootopolisCity_Gym_1F_Movement_FallThroughIce: @ 0x0820E31A
 SootopolisCity_Gym_1F_EventScript_Juan: @ 0x0820E31C
 	@ event command: trainerbattle
 	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, 0x0110, 0x0000, SootopolisCity_Gym_1F_Text_JuanIntro, SootopolisCity_Gym_1F_Text_JuanDefeat, SootopolisCity_Gym_1F_EventScript_JuanDefeated
-	specialvar_ 0x800D, 0x0039
+	specialvar 0x800D, ShouldTryRematchBattle
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, SootopolisCity_Gym_1F_EventScript_JuanRematch
 	checkflag 0x00AC

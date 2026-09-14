@@ -308,7 +308,7 @@ LilycoveCity_EventScript_MotelSign: @ 0x081E0346
 .globl LilycoveCity_EventScript_MuseumSign
 LilycoveCity_EventScript_MuseumSign: @ 0x081E034F
 	lockall
-	specialvar_ 0x8004, 0x0089
+	specialvar 0x8004, CountPlayerContestPaintings
 	copyvar 0x8000, 0x8004
 	compare_var_to_value 0x8000, 0x0000
 	goto_if 0x01, LilycoveCity_EventScript_MuseumSignNoPaintings

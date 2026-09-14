@@ -261,7 +261,7 @@ LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseum: @ 0x0820696A
 	@ event command: special
 	special SaveMuseumContestPainting
 	setvar 0x4099, 0x0000
-	specialvar_ 0x800D, 0x005B
+	specialvar 0x800D, GiveMonArtistRibbon
 	compare_var_to_value 0x800D, 0x0001
 	call_if 0x01, LilycoveCity_ContestLobby_EventScript_ReceivedArtistRibbon
 	@ event command: applymovement
@@ -325,7 +325,7 @@ LilycoveCity_ContestLobby_EventScript_ReceivedArtistRibbon: @ 0x082069D4
 	closemessage
 	return
 LilycoveCity_ContestLobby_EventScript_UpdateMuseumPatrons: @ 0x08206A20
-	specialvar_ 0x8004, 0x0089
+	specialvar 0x8004, CountPlayerContestPaintings
 	copyvar 0x8000, 0x8004
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_ShowPatron1
@@ -463,7 +463,7 @@ LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseumLink: @ 0x08206B3A
 	@ event command: special
 	special SaveMuseumContestPainting
 	setvar 0x4099, 0x0000
-	specialvar_ 0x800D, 0x005B
+	specialvar 0x800D, GiveMonArtistRibbon
 	compare_var_to_value 0x800D, 0x0001
 	call_if 0x01, LilycoveCity_ContestLobby_EventScript_ReceivedLinkArtistRibbon
 	@ event command: applymovement
@@ -576,7 +576,7 @@ LilycoveCity_ContestLobby_EventScript_ContestReceptionist: @ 0x08206C14
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special ClearLinkContestFlags
-	specialvar_ 0x800D, 0x005A
+	specialvar 0x800D, IsContestDebugActive
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_SetDebug
 	call LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist
@@ -953,7 +953,7 @@ LilycoveCity_ContestLobby_EventScript_TryEnterLinkContest: @ 0x08206F16
 	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelLinkContest
 	message LilycoveCity_ContestLobby_Text_WhichContestMode
 	waitmessage
-	specialvar_ 0x400D, 0x019C
+	specialvar 0x400D, IsWirelessAdapterConnected
 	multichoice 0x00, 0x00, 0x55, 0x00
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
