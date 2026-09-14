@@ -7,8 +7,9 @@ gText_BattleMenu: @ 0x085ABB72
 	.if (. - gText_BattleMenu) != 0x14
 	.error "gText_BattleMenu size mismatch"
 	.endif
-	.globl gBattleControllerSafariData_085ABB86
-gBattleControllerSafariData_085ABB86: @ 0x085ABB86
+	.globl gText_SafariZoneMenu
+gText_SafariZoneMenu: @ 0x085ABB86
+	@ upstream Safari action-menu text used by SafariHandleChooseAction
 	@ analyzed canonical ROM range 0x085ABB86-0x085ABB9A
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x15 bytes=21

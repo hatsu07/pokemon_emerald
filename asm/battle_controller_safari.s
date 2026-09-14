@@ -57,7 +57,7 @@ _081592F8: .4byte gBattleControllerExecFlags
 _081592FC: .4byte gBitTable
 _08159300: .4byte gActiveBattler
 _08159304: .4byte gBattleBufferA
-_08159308: .4byte gBattleControllerSafariData_085ACD28
+_08159308: .4byte sSafariBufferCommands
 _0815930C:
 	bl SafariBufferExecCompleted
 _08159310:
@@ -989,7 +989,7 @@ _081599EA:
 _08159A1C: .4byte sRuntimeWork6
 _08159A20: .4byte gActiveBattler
 _08159A24: .4byte SafariHandleChooseActionAfterDma3
-_08159A28: .4byte gBattleControllerSafariData_085ABB86
+_08159A28: .4byte gText_SafariZoneMenu
 _08159A2C: .4byte gActionSelectionCursor
 _08159A30: .4byte gText_WhatWillPkmnDo2
 _08159A34: .4byte gDisplayedStringBattle

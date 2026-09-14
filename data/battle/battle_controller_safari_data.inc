@@ -1,10 +1,17 @@
 	@ pret/pokeemerald-jp direct xref for 0x085ACD28: battle_controller_safari.s: SafariBufferRunCommand
-	.globl gBattleControllerSafariData_085ACD28
-gBattleControllerSafariData_085ACD28: @ 0x085ACD28
+	.globl sSafariBufferCommands
 	@ confirmed contiguous ROM pointer table: 57 entries from this address
 	@ analyzed canonical ROM range 0x085ACD28-0x085AD0A7
 	@ semantic recovery: rodata; byte-verified against linked ROM
 sSafariBufferCommands: @ 0x085ACD28
+	@ upstream Safari controller command dispatch table
+	@ semantic aliases for JP-local Spotlight affine data embedded later in this ROM block
+	.globl gSpotlightAffineAnimCmds1
+	.set gSpotlightAffineAnimCmds1, sSafariBufferCommands + 0x2D4
+	.globl gSpotlightAffineAnimCmds2
+	.set gSpotlightAffineAnimCmds2, sSafariBufferCommands + 0x2EC
+	.globl gSpotlightAffineAnimTable
+	.set gSpotlightAffineAnimTable, sSafariBufferCommands + 0x304
 	@ ANALYSIS: SEMANTIC_NUMERIC_SAFARI_COMMAND_TABLE
 	@ proven function-pointer table
 	.4byte SafariHandleGetMonData

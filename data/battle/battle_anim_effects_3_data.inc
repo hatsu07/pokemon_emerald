@@ -180,7 +180,7 @@ gFlatterSpotlightSpriteTemplate:
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085AD3D0 size=0x4 source=v54_multi_pointer
 	.4byte gDummySpriteAnimTable
 	.4byte 0 @ images = NULL
-	.4byte gBattleControllerSafariData_085ACD28 + 0x304 @ affineAnims; JP-local numeric pointer preserved
+	.4byte gSpotlightAffineAnimTable @ affineAnims
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085AD3DC size=0x4 source=v54_multi_pointer
 	.4byte AnimFlatterSpotlight
 	@ struct SpriteTemplate gReversalOrbSpriteTemplate (24 bytes total).
