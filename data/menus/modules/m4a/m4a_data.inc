@@ -226,7 +226,7 @@ VoiceGroup_Common_CGBChannels: @ 0x085FDB0C
 	voice_square_1 0, 2, 0, 1, 6, 0 @ 0x085FDB6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDB78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDB84
-	voice_programmable_wave M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x085FDB90
+	voice_programmable_wave M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x085FDB90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDB9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDBA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDBB4
@@ -234,7 +234,7 @@ VoiceGroup_Common_CGBChannels: @ 0x085FDB0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDBCC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDBD8
 	voice_square_2 2, 0, 1, 6, 0 @ 0x085FDBE4
-	voice_programmable_wave M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 1 @ 0x085FDBF0
+	voice_programmable_wave M4aProgrammableWave_Pattern02, 0, 7, 15, 1 @ 0x085FDBF0
 	voice_square_1 0, 2, 0, 1, 6, 0 @ 0x085FDBFC
 	voice_square_2 3, 0, 1, 6, 0 @ 0x085FDC08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FDC14
@@ -674,7 +674,7 @@ VoiceGroup_MUS_ROUTE110: @ 0x085FEC58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF000
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF00C
 	voice_square_2 3, 0, 1, 7, 1 @ 0x085FF018
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 2 @ 0x085FF024
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 2 @ 0x085FF024
 	voice_square_1 0, 3, 0, 1, 7, 1 @ 0x085FF030
 	voice_square_1 0, 3, 0, 0, 7, 1 @ 0x085FF03C
 VoiceGroup_MUS_ROUTE101: @ 0x085FF048
@@ -752,7 +752,7 @@ VoiceGroup_MUS_ROUTE101: @ 0x085FF048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF39C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF3A8
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x085FF3B4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x085FF3C0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x085FF3C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF3CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF3D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FF3E4
@@ -894,8 +894,8 @@ VoiceGroup_MUS_Hoenn_Jingles: @ 0x085FF648
 	voice_square_2_alt 2, 0, 1, 4, 1 @ 0x085FFA38
 	voice_square_1_alt 0, 2, 0, 1, 4, 1 @ 0x085FFA44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FFA50
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 2 @ 0x085FFA5C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 2 @ 0x085FFA68
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 2 @ 0x085FFA5C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 2 @ 0x085FFA68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FFA74
 	voice_square_2 2, 0, 1, 4, 1 @ 0x085FFA80
 	voice_square_1 0, 2, 0, 1, 4, 1 @ 0x085FFA8C
@@ -997,7 +997,7 @@ VoiceGroup_MUS_GYM: @ 0x085FFB10
 	voice_square_2_alt 3, 0, 1, 7, 1 @ 0x085FFF00
 	voice_square_1_alt 0, 3, 0, 1, 7, 1 @ 0x085FFF0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x085FFF18
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 1 @ 0x085FFF24
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 1 @ 0x085FFF24
 	voice_square_1_alt 0, 1, 0, 0, 7, 1 @ 0x085FFF30
 	voice_square_1_alt 0, 3, 0, 0, 7, 1 @ 0x085FFF3C
 VoiceGroup_MUS_ROUTE120: @ 0x085FFF48
@@ -1082,9 +1082,9 @@ VoiceGroup_MUS_ROUTE120: @ 0x085FFF48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086002F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086002FC
 	voice_square_2_alt 3, 0, 1, 7, 1 @ 0x08600308
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 1 @ 0x08600314
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 1 @ 0x08600314
 	voice_square_1_alt 0, 3, 0, 1, 7, 1 @ 0x08600320
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 0 @ 0x0860032C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 0 @ 0x0860032C
 	voice_square_1_alt 0, 3, 0, 0, 7, 0 @ 0x08600338
 VoiceGroup_MUS_PETALBURG: @ 0x08600344
 	voice_keysplit_all VoiceGroup_PetalburgFortree_SharedLayer @ 0x08600344
@@ -1161,14 +1161,14 @@ VoiceGroup_MUS_PETALBURG: @ 0x08600344
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600698
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086006A4
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x086006B0
-	voice_programmable_wave M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x086006BC
+	voice_programmable_wave M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x086006BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086006C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086006D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086006E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086006EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086006F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600704
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 2 @ 0x08600710
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 2 @ 0x08600710
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860071C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600728
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600734
@@ -1320,18 +1320,18 @@ VoiceGroup_MUS_SURF: @ 0x08600AA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600DF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600E00
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x08600E0C
-	voice_programmable_wave M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x08600E18
+	voice_programmable_wave M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x08600E18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600E24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600E30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600E3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600E48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08600E54
 	voice_square_2_alt 2, 1, 1, 7, 2 @ 0x08600E60
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 2 @ 0x08600E6C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 2 @ 0x08600E6C
 	voice_square_1_alt 0, 2, 1, 1, 7, 2 @ 0x08600E78
 	voice_square_2_alt 3, 1, 1, 7, 2 @ 0x08600E84
 	voice_square_1_alt 0, 3, 1, 1, 7, 2 @ 0x08600E90
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 3 @ 0x08600E9C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 3 @ 0x08600E9C
 	voice_square_1_alt 0, 2, 0, 0, 7, 2 @ 0x08600EA8
 	voice_square_1_alt 0, 3, 0, 0, 7, 2 @ 0x08600EB4
 	voice_square_2_alt 1, 1, 2, 6, 2 @ 0x08600EC0
@@ -1419,7 +1419,7 @@ VoiceGroup_MUS_PETALBURG_WOODS: @ 0x08600EE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860128C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601298
 	voice_square_2_alt 2, 0, 1, 7, 1 @ 0x086012A4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 2 @ 0x086012B0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 2 @ 0x086012B0
 	voice_square_1_alt 0, 2, 0, 1, 7, 1 @ 0x086012BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086012C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086012D4
@@ -1548,7 +1548,7 @@ VoiceGroup_MUS_OLDALE: @ 0x086014E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860188C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08601898
 	voice_square_2_alt 2, 0, 1, 7, 1 @ 0x086018A4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 2 @ 0x086018B0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 2 @ 0x086018B0
 	voice_square_1_alt 0, 2, 0, 1, 7, 1 @ 0x086018BC
 	voice_square_1_alt 0, 2, 0, 0, 7, 1 @ 0x086018C8
 	voice_square_1_alt 0, 1, 0, 0, 7, 1 @ 0x086018D4
@@ -1723,11 +1723,11 @@ VoiceGroup_Route101_SharedLayer: @ 0x08601F58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860209C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086020A8
 	voice_square_2_alt 0, 0, 1, 7, 0 @ 0x086020B4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 1 @ 0x086020C0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 1 @ 0x086020C0
 	voice_square_1_alt 0, 0, 0, 1, 7, 0 @ 0x086020CC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 0 @ 0x086020D8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x086020E4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 1 @ 0x086020F0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 0 @ 0x086020D8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x086020E4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 1 @ 0x086020F0
 	voice_square_1_alt 0, 0, 0, 0, 7, 0 @ 0x086020FC
 	voice_directsound_no_resample 60, 64, DirectSoundWaveData_Instrument_014_JP_0864CD90, 255, 0, 255, 242 @ 0x08602108
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602114
@@ -1840,7 +1840,7 @@ VoiceGroup_MUS_OCEANIC_MUSEUM: @ 0x08602264
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860260C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602618
 	voice_square_2_alt 2, 0, 1, 7, 0 @ 0x08602624
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 1 @ 0x08602630
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 1 @ 0x08602630
 	voice_square_1_alt 0, 2, 0, 1, 7, 0 @ 0x0860263C
 	voice_square_2_alt 2, 0, 1, 6, 1 @ 0x08602648
 	voice_square_1_alt 0, 2, 0, 1, 6, 1 @ 0x08602654
@@ -1930,7 +1930,7 @@ VoiceGroup_MUS_VICTORY_GYM_LEADER: @ 0x08602690
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602A38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602A44
 	voice_square_2_alt 2, 0, 1, 7, 0 @ 0x08602A50
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 1 @ 0x08602A5C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 1 @ 0x08602A5C
 	voice_square_1_alt 0, 2, 0, 1, 7, 0 @ 0x08602A68
 	voice_square_2_alt 2, 0, 2, 0, 0 @ 0x08602A74
 	voice_square_2_alt 3, 0, 1, 7, 0 @ 0x08602A80
@@ -1938,8 +1938,8 @@ VoiceGroup_MUS_VICTORY_GYM_LEADER: @ 0x08602690
 	voice_square_1_alt 0, 2, 0, 2, 0, 0 @ 0x08602A98
 	voice_square_1_alt 0, 3, 0, 0, 7, 0 @ 0x08602AA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602AB0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 0 @ 0x08602ABC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 1 @ 0x08602AC8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 0 @ 0x08602ABC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 1 @ 0x08602AC8
 VoiceGroup_MUS_CaughtVictoryWild: @ 0x08602AD4
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x08602AD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602AE0
@@ -2022,7 +2022,7 @@ VoiceGroup_MUS_CaughtVictoryWild: @ 0x08602AD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602E7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08602E88
 	voice_square_2_alt 1, 0, 1, 7, 1 @ 0x08602E94
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x08602EA0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x08602EA0
 	voice_square_1_alt 0, 1, 0, 1, 7, 1 @ 0x08602EAC
 	voice_square_2_alt 2, 0, 1, 0, 0 @ 0x08602EB8
 VoiceGroup_MUS_Evolution: @ 0x08602EC4
@@ -2107,7 +2107,7 @@ VoiceGroup_MUS_Evolution: @ 0x08602EC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860326C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603278
 	voice_square_2_alt 2, 0, 1, 9, 0 @ 0x08603284
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 0 @ 0x08603290
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 0 @ 0x08603290
 	voice_square_1_alt 0, 2, 0, 1, 9, 0 @ 0x0860329C
 	voice_square_2_alt 3, 0, 1, 7, 0 @ 0x086032A8
 	voice_square_1_alt 0, 3, 0, 1, 7, 0 @ 0x086032B4
@@ -2185,7 +2185,7 @@ VoiceGroup_MUS_ENCOUNTER_GIRL: @ 0x086032C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603608
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603614
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603620
-	voice_programmable_wave M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0860362C
+	voice_programmable_wave M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0860362C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603638
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603644
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603650
@@ -2193,7 +2193,7 @@ VoiceGroup_MUS_ENCOUNTER_GIRL: @ 0x086032C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603668
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603674
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603680
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0860368C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0860368C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603698
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086036A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086036B0
@@ -2322,7 +2322,7 @@ VoiceGroup_MUS_ENCOUNTER_MALE: @ 0x086038C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603C68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08603C74
 	voice_square_2 2, 0, 2, 0, 0 @ 0x08603C80
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08603C8C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08603C8C
 	voice_square_2 3, 0, 4, 0, 0 @ 0x08603C98
 VoiceGroup_MUS_VICTORY_LEAGUE: @ 0x08603CA4
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x08603CA4
@@ -2406,7 +2406,7 @@ VoiceGroup_MUS_VICTORY_LEAGUE: @ 0x08603CA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860404C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604058
 	voice_square_2_alt 3, 0, 1, 7, 0 @ 0x08604064
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 1 @ 0x08604070
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 1 @ 0x08604070
 	voice_square_1_alt 0, 3, 0, 1, 7, 0 @ 0x0860407C
 	voice_square_2_alt 3, 0, 1, 0, 0 @ 0x08604088
 	voice_square_1_alt 0, 3, 0, 1, 0, 0 @ 0x08604094
@@ -2496,7 +2496,7 @@ VoiceGroup_Hoenn_MuseumTowerCaveSharedLayer: @ 0x08604358
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860446C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604478
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604484
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 1 @ 0x08604490
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 1 @ 0x08604490
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860449C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086044A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086044B4
@@ -2610,14 +2610,14 @@ VoiceGroup_MUS_FORTREE: @ 0x08604664
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086049B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086049C4
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 127, 231, 127 @ 0x086049D0
-	voice_programmable_wave M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x086049DC
+	voice_programmable_wave M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x086049DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086049E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086049F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604A00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604A0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604A18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604A24
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 2 @ 0x08604A30
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 2 @ 0x08604A30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604A3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604A48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08604A54
@@ -2832,7 +2832,7 @@ VoiceGroup_MUS_LITTLEROOT_TEST: @ 0x08605048
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605408
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605414
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605420
-	voice_programmable_wave M4aProgrammableWave_JP_0863C1DC, 0, 7, 15, 2 @ 0x0860542C
+	voice_programmable_wave M4aProgrammableWave_Pattern15, 0, 7, 15, 2 @ 0x0860542C
 VoiceGroup_MUS_B_TOWER_RS: @ 0x08605438
 	voice_keysplit_all VoiceGroup_Hoenn_MuseumTowerCaveSharedLayer @ 0x08605438
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08605444
@@ -2915,9 +2915,9 @@ VoiceGroup_MUS_B_TOWER_RS: @ 0x08605438
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086057E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086057EC
 	voice_square_2_alt 3, 0, 1, 6, 1 @ 0x086057F8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 2 @ 0x08605804
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 2 @ 0x08605804
 	voice_square_1_alt 0, 3, 0, 1, 6, 1 @ 0x08605810
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 0 @ 0x0860581C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 0 @ 0x0860581C
 	voice_square_1_alt 0, 3, 0, 0, 6, 1 @ 0x08605828
 VoiceGroup_MUS_ENCOUNTER_SWIMMER: @ 0x08605834
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x08605834
@@ -2993,7 +2993,7 @@ VoiceGroup_MUS_ENCOUNTER_SWIMMER: @ 0x08605834
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605B7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605B88
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605B94
-	voice_programmable_wave M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x08605BA0
+	voice_programmable_wave M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x08605BA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605BAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605BB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08605BC4
@@ -3130,14 +3130,14 @@ VoiceGroup_MUS_CAVE_OF_ORIGIN: @ 0x08605E34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086061DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086061E8
 	voice_square_2_alt 0, 0, 1, 7, 1 @ 0x086061F4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 2 @ 0x08606200
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 2 @ 0x08606200
 	voice_square_1_alt 0, 0, 0, 1, 7, 1 @ 0x0860620C
 	voice_square_1_alt 0, 0, 0, 0, 7, 1 @ 0x08606218
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606224
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606230
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860623C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606248
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 2 @ 0x08606254
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 2 @ 0x08606254
 VoiceGroup_MUS_ROULETTE: @ 0x08606260
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x08606260
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860626C
@@ -3220,7 +3220,7 @@ VoiceGroup_MUS_ROULETTE: @ 0x08606260
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606608
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606614
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606620
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 0 @ 0x0860662C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 0 @ 0x0860662C
 VoiceGroup_MUS_LINK_CONTEST_P1: @ 0x08606638
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x08606638
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606644
@@ -3305,7 +3305,7 @@ VoiceGroup_MUS_LINK_CONTEST_P1: @ 0x08606638
 	voice_square_1_alt 0, 2, 0, 2, 4, 0 @ 0x086069F8
 	voice_square_2_alt 1, 0, 2, 4, 0 @ 0x08606A04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606A10
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08606A1C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08606A1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606A28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606A34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08606A40
@@ -3434,7 +3434,7 @@ VoiceGroup_MUS_LINK_CONTEST_P2: @ 0x08606C38
 	voice_square_1_alt 0, 2, 0, 2, 4, 0 @ 0x08606FF8
 	voice_square_2_alt 1, 0, 2, 4, 0 @ 0x08607004
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607010
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0860701C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0860701C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607028
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607034
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607040
@@ -3563,7 +3563,7 @@ VoiceGroup_MUS_LINK_CONTEST_P3: @ 0x08607238
 	voice_square_1_alt 0, 2, 0, 2, 4, 0 @ 0x086075F8
 	voice_square_2_alt 1, 0, 2, 4, 0 @ 0x08607604
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607610
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0860761C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0860761C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607628
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607634
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607640
@@ -3692,7 +3692,7 @@ VoiceGroup_MUS_LINK_CONTEST_P4: @ 0x08607838
 	voice_square_1_alt 0, 2, 0, 2, 4, 0 @ 0x08607BF8
 	voice_square_2_alt 1, 0, 2, 4, 0 @ 0x08607C04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607C10
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08607C1C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08607C1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607C28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607C34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08607C40
@@ -3900,16 +3900,16 @@ VoiceGroup_MUS_VERDANTURF: @ 0x08608204
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086085A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086085AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086085B8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 1 @ 0x086085C4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 1 @ 0x086085C4
 VoiceGroup_MUS_RUSTBORO: @ 0x086085D0
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x086085D0
 	voice_square_1_alt 0, 1, 0, 2, 0, 1 @ 0x086085DC
 	voice_square_1_alt 0, 3, 1, 2, 6, 0 @ 0x086085E8
 	voice_square_2_alt 3, 1, 2, 6, 0 @ 0x086085F4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x08608600
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x08608600
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860860C
 	voice_square_2_alt 1, 0, 2, 0, 1 @ 0x08608618
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C11C, 1, 7, 15, 1 @ 0x08608624
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern03, 1, 7, 15, 1 @ 0x08608624
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608630
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860863C
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08608648
@@ -4032,10 +4032,10 @@ VoiceGroup_MUS_RUSTBORO: @ 0x086085D0
 	voice_noise_alt 0, 0, 1, 0, 0 @ 0x08608BC4
 VoiceGroup_MUS_POKE_CENTER: @ 0x08608BD0
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08608BD0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1BC, 0, 1, 12, 0 @ 0x08608BDC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern13, 0, 1, 12, 0 @ 0x08608BDC
 	voice_square_1_alt 0, 0, 1, 1, 9, 0 @ 0x08608BE8
 	voice_square_2_alt 2, 0, 2, 6, 3 @ 0x08608BF4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 1 @ 0x08608C00
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 1 @ 0x08608C00
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_002_JP_0863E2C4, 255, 253, 0, 216 @ 0x08608C0C
 	voice_square_2_alt 1, 0, 2, 6, 3 @ 0x08608C18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08608C24
@@ -4241,9 +4241,9 @@ VoiceGroup_MUS_ROUTE104: @ 0x086091D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609578
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609584
 	voice_square_2_alt 2, 0, 1, 6, 2 @ 0x08609590
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1DC, 0, 7, 15, 0 @ 0x0860959C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern15, 0, 7, 15, 0 @ 0x0860959C
 	voice_square_2_alt 3, 0, 1, 4, 1 @ 0x086095A8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 1, 7, 15, 2 @ 0x086095B4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 1, 7, 15, 2 @ 0x086095B4
 	voice_square_2_alt 1, 1, 1, 4, 1 @ 0x086095C0
 	voice_square_1_alt 0, 1, 1, 2, 4, 1 @ 0x086095CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086095D8
@@ -4362,7 +4362,7 @@ VoiceGroup_MUS_ROUTE119: @ 0x086097D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609B18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609B24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609B30
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x08609B3C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x08609B3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609B48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609B54
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609B60
@@ -4373,7 +4373,7 @@ VoiceGroup_MUS_ROUTE119: @ 0x086097D0
 	voice_square_1_alt 0, 3, 0, 3, 6, 0 @ 0x08609B9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609BA8
 	voice_square_1_alt 0, 0, 0, 3, 3, 0 @ 0x08609BB4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 12, 1 @ 0x08609BC0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 12, 1 @ 0x08609BC0
 	voice_square_2_alt 1, 0, 1, 4, 3 @ 0x08609BCC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609BD8
 	voice_square_2_alt 0, 0, 2, 4, 0 @ 0x08609BE4
@@ -4461,7 +4461,7 @@ VoiceGroup_MUS_CYCLING: @ 0x08609BF0
 	voice_square_1_alt 0, 2, 0, 2, 4, 1 @ 0x08609FB0
 	voice_square_2_alt 1, 1, 3, 4, 2 @ 0x08609FBC
 	voice_square_1_alt 0, 3, 0, 1, 4, 1 @ 0x08609FC8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 1, 7, 15, 0 @ 0x08609FD4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 1, 7, 15, 0 @ 0x08609FD4
 	voice_square_2_alt 2, 0, 2, 4, 2 @ 0x08609FE0
 	voice_square_2_alt 1, 1, 3, 4, 2 @ 0x08609FEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08609FF8
@@ -4590,7 +4590,7 @@ VoiceGroup_MUS_POKE_MART: @ 0x0860A1F0
 	voice_square_2_alt 3, 0, 1, 4, 1 @ 0x0860A5B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A5BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A5C8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 1 @ 0x0860A5D4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 1 @ 0x0860A5D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A5E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A5EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860A5F8
@@ -4740,7 +4740,7 @@ VoiceGroup_MUS_MT_CHIMNEY: @ 0x0860AB68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ACA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ACAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ACB8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C11C, 0, 7, 15, 0 @ 0x0860ACC4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern03, 0, 7, 15, 0 @ 0x0860ACC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ACD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ACDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860ACE8
@@ -4793,9 +4793,9 @@ VoiceGroup_MUS_MT_CHIMNEY: @ 0x0860AB68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AF1C
 	voice_square_2_alt 1, 0, 1, 6, 1 @ 0x0860AF28
 	voice_square_1_alt 0, 0, 0, 1, 7, 1 @ 0x0860AF34
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 1 @ 0x0860AF40
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 1 @ 0x0860AF40
 	voice_square_2_alt 0, 0, 1, 4, 2 @ 0x0860AF4C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 1 @ 0x0860AF58
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 1 @ 0x0860AF58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AF64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860AF70
 	voice_square_1_alt 0, 1, 0, 7, 6, 1 @ 0x0860AF7C
@@ -4923,7 +4923,7 @@ VoiceGroup_MUS_ENCOUNTER_FEMALE: @ 0x0860B168
 	voice_square_2_alt 2, 0, 1, 4, 2 @ 0x0860B528
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B534
 	voice_square_1_alt 0, 3, 0, 1, 4, 1 @ 0x0860B540
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 12, 0 @ 0x0860B54C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 12, 0 @ 0x0860B54C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B558
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B564
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860B570
@@ -5051,7 +5051,7 @@ VoiceGroup_MUS_LILYCOVE: @ 0x0860B768
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BB1C
 	voice_square_2_alt 2, 0, 1, 5, 2 @ 0x0860BB28
 	voice_square_1_alt 0, 3, 0, 1, 4, 1 @ 0x0860BB34
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0860BB40
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0860BB40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BB4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BB58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860BB64
@@ -5180,8 +5180,8 @@ VoiceGroup_MUS_DESERT: @ 0x0860BD68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C11C
 	voice_square_2_alt 2, 0, 1, 4, 1 @ 0x0860C128
 	voice_square_1_alt 0, 3, 0, 1, 6, 0 @ 0x0860C134
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0860C140
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C11C, 0, 7, 15, 2 @ 0x0860C14C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0860C140
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern03, 0, 7, 15, 2 @ 0x0860C14C
 	voice_square_2_alt 1, 1, 1, 4, 1 @ 0x0860C158
 	voice_square_1_alt 0, 1, 0, 1, 4, 2 @ 0x0860C164
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C170
@@ -5314,7 +5314,7 @@ VoiceGroup_MUS_HELP: @ 0x0860C368
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C758
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C764
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C770
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 1 @ 0x0860C77C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 1 @ 0x0860C77C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C788
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860C7A0
@@ -5438,7 +5438,7 @@ VoiceGroup_MUS_UNDERWATER: @ 0x0860C968
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CD1C
 	voice_square_1_alt 0, 2, 0, 1, 4, 1 @ 0x0860CD28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CD34
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 1, 4, 10, 1 @ 0x0860CD40
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 1, 4, 10, 1 @ 0x0860CD40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CD4C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CD58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860CD64
@@ -5560,7 +5560,7 @@ VoiceGroup_MUS_VICTORY_TRAINER: @ 0x0860CF68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D2C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D2D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D2E0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x0860D2EC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x0860D2EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D2F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D304
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D310
@@ -5619,8 +5619,8 @@ VoiceGroup_MUS_TITLE: @ 0x0860D568
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D580
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D58C
 	voice_square_2_alt 1, 1, 1, 6, 2 @ 0x0860D598
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0860D5A4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0860D5B0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0860D5A4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0860D5B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D5BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D5C8
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_000_JP_0863D428, 255, 165, 51, 242 @ 0x0860D5D4
@@ -5696,12 +5696,12 @@ VoiceGroup_MUS_TITLE: @ 0x0860D568
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D91C
 	voice_square_1_alt 0, 2, 0, 1, 6, 2 @ 0x0860D928
 	voice_square_2_alt 2, 0, 1, 6, 0 @ 0x0860D934
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x0860D940
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x0860D940
 	voice_square_1_alt 0, 1, 0, 1, 4, 1 @ 0x0860D94C
 	voice_square_1_alt 0, 1, 1, 2, 4, 0 @ 0x0860D958
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D964
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860D970
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0860D97C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0860D97C
 	voice_square_2_alt 3, 0, 1, 6, 2 @ 0x0860D988
 VoiceGroup_MUS_INTRO: @ 0x0860D994
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x0860D994
@@ -5916,8 +5916,8 @@ VoiceGroup_MUS_ENCOUNTER_MAY: @ 0x0860DF94
 	voice_square_1_alt 0, 2, 0, 1, 4, 1 @ 0x0860E354
 	voice_square_2_alt 2, 0, 1, 4, 1 @ 0x0860E360
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x0860E36C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x0860E378
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0860E384
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x0860E378
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0860E384
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E390
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E39C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E3A8
@@ -5991,7 +5991,7 @@ VoiceGroup_MUS_ENCOUNTER_INTENSE: @ 0x0860E594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E6CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E6D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E6E4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1CC, 0, 7, 15, 0 @ 0x0860E6F0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern14, 0, 7, 15, 0 @ 0x0860E6F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E6FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E708
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860E714
@@ -6174,8 +6174,8 @@ VoiceGroup_MUS_ENCOUNTER_COOL: @ 0x0860EB94
 	voice_square_1_alt 0, 1, 0, 1, 4, 1 @ 0x0860EF54
 	voice_square_2_alt 1, 0, 1, 4, 1 @ 0x0860EF60
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x0860EF6C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x0860EF78
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0860EF84
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x0860EF78
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0860EF84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860EF90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860EF9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860EFA8
@@ -6302,7 +6302,7 @@ VoiceGroup_MUS_ROUTE113: @ 0x0860F194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F548
 	voice_square_1_alt 0, 0, 0, 1, 4, 1 @ 0x0860F554
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x0860F560
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0860F56C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0860F56C
 	voice_square_2_alt 3, 0, 1, 4, 1 @ 0x0860F578
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F584
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860F590
@@ -6432,11 +6432,11 @@ VoiceGroup_MUS_ENCOUNTER_AQUA: @ 0x0860F794
 	voice_square_1_alt 0, 1, 0, 1, 4, 1 @ 0x0860FB54
 	voice_square_2_alt 1, 0, 1, 4, 1 @ 0x0860FB60
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x0860FB6C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 0 @ 0x0860FB78
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0860FB84
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 0 @ 0x0860FB78
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0860FB84
 	voice_square_1_alt 0, 2, 0, 1, 4, 1 @ 0x0860FB90
 	voice_square_2_alt 2, 0, 1, 4, 1 @ 0x0860FB9C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1DC, 0, 7, 15, 0 @ 0x0860FBA8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern15, 0, 7, 15, 0 @ 0x0860FBA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FBB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FBC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0860FBCC
@@ -6560,7 +6560,7 @@ VoiceGroup_MUS_FOLLOW_ME: @ 0x0860FD94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610148
 	voice_square_1 0, 1, 0, 1, 4, 1 @ 0x08610154
 	voice_square_2_alt 1, 0, 1, 4, 1 @ 0x08610160
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 3 @ 0x0861016C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 3 @ 0x0861016C
 	voice_square_2_alt 3, 0, 1, 4, 1 @ 0x08610178
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610184
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610190
@@ -6690,8 +6690,8 @@ VoiceGroup_MUS_ENCOUNTER_BRENDAN: @ 0x08610394
 	voice_square_1_alt 0, 1, 0, 1, 4, 1 @ 0x08610754
 	voice_square_2_alt 1, 0, 1, 4, 1 @ 0x08610760
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x0861076C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x08610778
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08610784
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x08610778
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08610784
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610790
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861079C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086107A8
@@ -6819,8 +6819,8 @@ VoiceGroup_MUS_EVER_GRANDE: @ 0x08610994
 	voice_square_1 0, 2, 0, 2, 3, 1 @ 0x08610D54
 	voice_square_2_alt 2, 0, 2, 3, 1 @ 0x08610D60
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x08610D6C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x08610D78
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08610D84
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x08610D78
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08610D84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610D90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610D9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08610DA8
@@ -6948,7 +6948,7 @@ VoiceGroup_MUS_ENCOUNTER_SUSPICIOUS: @ 0x08610F94
 	voice_square_1_alt 0, 0, 0, 1, 4, 1 @ 0x08611354
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x08611360
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861136C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 3 @ 0x08611378
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 3 @ 0x08611378
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611384
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611390
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861139C
@@ -7077,7 +7077,7 @@ VoiceGroup_MUS_VICTORY_AQUA_MAGMA: @ 0x08611594
 	voice_square_1_alt 0, 0, 0, 1, 4, 1 @ 0x08611954
 	voice_square_2_alt 2, 0, 1, 4, 1 @ 0x08611960
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x0861196C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x08611978
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x08611978
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611984
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611990
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861199C
@@ -7206,7 +7206,7 @@ VoiceGroup_MUS_CABLE_CAR: @ 0x08611B94
 	voice_square_1_alt 0, 0, 0, 1, 4, 1 @ 0x08611F54
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x08611F60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611F6C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 2 @ 0x08611F78
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 2 @ 0x08611F78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611F84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611F90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08611F9C
@@ -7334,8 +7334,8 @@ VoiceGroup_MUS_GAME_CORNER: @ 0x08612194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612548
 	voice_square_1_alt 0, 2, 0, 1, 4, 1 @ 0x08612554
 	voice_square_2_alt 2, 0, 1, 4, 1 @ 0x08612560
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0861256C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x08612578
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0861256C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x08612578
 	voice_square_2_alt 0, 0, 1, 4, 0 @ 0x08612584
 	voice_square_1_alt 0, 0, 0, 1, 4, 0 @ 0x08612590
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861259C
@@ -7463,7 +7463,7 @@ VoiceGroup_MUS_DEWFORD: @ 0x08612794
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612B48
 	voice_square_1_alt 0, 2, 0, 2, 4, 1 @ 0x08612B54
 	voice_square_2_alt 2, 0, 2, 4, 1 @ 0x08612B60
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08612B6C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08612B6C
 	voice_square_2_alt 0, 0, 1, 4, 0 @ 0x08612B78
 	voice_square_1_alt 0, 0, 0, 1, 4, 0 @ 0x08612B84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08612B90
@@ -7592,12 +7592,12 @@ VoiceGroup_MUS_SAFARI_ZONE: @ 0x08612D94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613148
 	voice_square_1_alt 0, 2, 0, 1, 4, 0 @ 0x08613154
 	voice_square_2_alt 2, 0, 1, 4, 0 @ 0x08613160
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x0861316C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x0861316C
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x08613178
 	voice_square_1_alt 0, 1, 0, 1, 4, 1 @ 0x08613184
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613190
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861319C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x086131A8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x086131A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086131B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086131C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086131CC
@@ -7721,10 +7721,10 @@ VoiceGroup_MUS_VICTORY_ROAD: @ 0x08613394
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613748
 	voice_square_1_alt 0, 1, 0, 2, 3, 1 @ 0x08613754
 	voice_square_2_alt 2, 0, 1, 4, 1 @ 0x08613760
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0861376C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 0 @ 0x08613778
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0861376C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 0 @ 0x08613778
 	voice_square_2_alt 1, 0, 1, 4, 1 @ 0x08613784
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 1 @ 0x08613790
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 1 @ 0x08613790
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861379C
 	voice_square_1_alt 0, 0, 0, 2, 3, 1 @ 0x086137A8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086137B4
@@ -7850,8 +7850,8 @@ VoiceGroup_MUS_AQUA_MAGMA_HIDEOUT: @ 0x08613994
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613D48
 	voice_square_1_alt 0, 1, 0, 1, 4, 1 @ 0x08613D54
 	voice_square_2_alt 1, 0, 1, 4, 1 @ 0x08613D60
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08613D6C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1CC, 0, 7, 15, 0 @ 0x08613D78
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08613D6C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern14, 0, 7, 15, 0 @ 0x08613D78
 	voice_square_1_alt 0, 0, 0, 1, 4, 1 @ 0x08613D84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613D90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08613D9C
@@ -7979,7 +7979,7 @@ VoiceGroup_MUS_SAILING: @ 0x08613F94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614348
 	voice_square_1_alt 0, 1, 0, 1, 4, 1 @ 0x08614354
 	voice_square_2_alt 1, 0, 1, 4, 1 @ 0x08614360
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x0861436C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x0861436C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614378
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614384
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614390
@@ -8108,7 +8108,7 @@ VoiceGroup_MUS_MT_PYRE: @ 0x08614594
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614948
 	voice_square_1_alt 0, 1, 0, 1, 4, 1 @ 0x08614954
 	voice_square_2_alt 1, 0, 1, 4, 1 @ 0x08614960
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0861496C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0861496C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614978
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614984
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614990
@@ -8194,7 +8194,7 @@ VoiceGroup_MUS_SLATEPORT: @ 0x08614B94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614D44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614D50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614D5C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 6, 2 @ 0x08614D68
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 6, 2 @ 0x08614D68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614D74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614D80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614D8C
@@ -8237,9 +8237,9 @@ VoiceGroup_MUS_SLATEPORT: @ 0x08614B94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614F48
 	voice_square_1_alt 0, 3, 0, 2, 4, 1 @ 0x08614F54
 	voice_square_2_alt 3, 0, 1, 6, 2 @ 0x08614F60
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 0 @ 0x08614F6C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 0 @ 0x08614F6C
 	voice_square_1_alt 0, 2, 0, 2, 6, 5 @ 0x08614F78
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 4, 4 @ 0x08614F84
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 4, 4 @ 0x08614F84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614F90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08614F9C
 	voice_square_2_alt 2, 0, 1, 6, 2 @ 0x08614FA8
@@ -8366,7 +8366,7 @@ VoiceGroup_MUS_MT_PYRE_EXTERIOR: @ 0x08615194
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615548
 	voice_square_1_alt 0, 1, 0, 1, 4, 1 @ 0x08615554
 	voice_square_2_alt 1, 0, 1, 4, 1 @ 0x08615560
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0861556C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0861556C
 	voice_square_2_alt 3, 0, 1, 4, 1 @ 0x08615578
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615584
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615590
@@ -8498,8 +8498,8 @@ VoiceGroup_MUS_HALL_OF_FAME: @ 0x086157AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615B60
 	voice_square_1_alt 0, 3, 0, 2, 4, 1 @ 0x08615B6C
 	voice_square_2_alt 3, 0, 1, 6, 2 @ 0x08615B78
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08615B84
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 4, 4 @ 0x08615B90
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08615B84
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 4, 4 @ 0x08615B90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615B9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615BA8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08615BB4
@@ -8627,8 +8627,8 @@ VoiceGroup_MUS_FALLARBOR: @ 0x08615DAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616160
 	voice_square_1_alt 0, 2, 0, 1, 4, 1 @ 0x0861616C
 	voice_square_2_alt 2, 0, 1, 4, 2 @ 0x08616178
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 6, 4 @ 0x08616184
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 2, 6, 1 @ 0x08616190
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 6, 4 @ 0x08616184
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 2, 6, 1 @ 0x08616190
 VoiceGroup_MUS_SEALED_CHAMBER: @ 0x0861619C
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x0861619C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086161A8
@@ -8717,7 +8717,7 @@ VoiceGroup_MUS_SEALED_CHAMBER: @ 0x0861619C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861658C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616598
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086165A4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 1 @ 0x086165B0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 1 @ 0x086165B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086165BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086165C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086165D4
@@ -8842,8 +8842,8 @@ VoiceGroup_MUS_CONTEST_WINNER: @ 0x0861679C
 	voice_square_1_alt 0, 2, 1, 2, 4, 0 @ 0x08616B5C
 	voice_square_2_alt 1, 0, 2, 4, 0 @ 0x08616B68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616B74
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x08616B80
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 13, 1 @ 0x08616B8C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x08616B80
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 13, 1 @ 0x08616B8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616B98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616BA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08616BB0
@@ -8971,7 +8971,7 @@ VoiceGroup_MUS_CONTEST: @ 0x08616D9C
 	voice_square_1_alt 0, 2, 0, 2, 4, 0 @ 0x0861715C
 	voice_square_2_alt 1, 0, 2, 4, 0 @ 0x08617168
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617174
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08617180
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08617180
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861718C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617198
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086171A4
@@ -9046,7 +9046,7 @@ VoiceGroup_MUS_ENCOUNTER_MAGMA: @ 0x0861739C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086174D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086174E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086174EC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1CC, 0, 7, 15, 0 @ 0x086174F8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern14, 0, 7, 15, 0 @ 0x086174F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617504
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617510
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861751C
@@ -9100,7 +9100,7 @@ VoiceGroup_MUS_ENCOUNTER_MAGMA: @ 0x0861739C
 	voice_square_1_alt 0, 0, 0, 1, 4, 1 @ 0x0861775C
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x08617768
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617774
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1DC, 0, 7, 15, 0 @ 0x08617780
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern15, 0, 7, 15, 0 @ 0x08617780
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861778C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617798
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086177A4
@@ -9152,7 +9152,7 @@ VoiceGroup_MUS_INTRO_BATTLE: @ 0x0861799C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086179C0
 	voice_square_2_alt 1, 1, 1, 6, 2 @ 0x086179CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086179D8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x086179E4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x086179E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086179F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086179FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617A08
@@ -9228,12 +9228,12 @@ VoiceGroup_MUS_INTRO_BATTLE: @ 0x0861799C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617D50
 	voice_square_1_alt 0, 1, 0, 1, 6, 2 @ 0x08617D5C
 	voice_square_2_alt 1, 0, 2, 4, 0 @ 0x08617D68
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x08617D74
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x08617D74
 	voice_square_1_alt 0, 1, 0, 1, 4, 1 @ 0x08617D80
 	voice_square_1_alt 0, 1, 1, 1, 6, 0 @ 0x08617D8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617D98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617DA4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 0 @ 0x08617DB0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 0 @ 0x08617DB0
 	voice_square_2_alt 3, 0, 1, 6, 2 @ 0x08617DBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617DC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08617DD4
@@ -9357,9 +9357,9 @@ VoiceGroup_MUS_ABNORMAL_WEATHER: @ 0x08617F9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618350
 	voice_square_1_alt 0, 1, 0, 2, 4, 3 @ 0x0861835C
 	voice_square_2_alt 2, 0, 2, 4, 0 @ 0x08618368
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x08618374
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1DC, 0, 7, 15, 0 @ 0x08618380
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0861838C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x08618374
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern15, 0, 7, 15, 0 @ 0x08618380
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0861838C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618398
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086183A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086183B0
@@ -9486,7 +9486,7 @@ VoiceGroup_MUS_WEATHER_GROUDON: @ 0x0861859C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618950
 	voice_square_1_alt 0, 0, 0, 2, 4, 1 @ 0x0861895C
 	voice_square_2_alt 0, 0, 2, 4, 1 @ 0x08618968
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08618974
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08618974
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618980
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861898C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618998
@@ -9615,8 +9615,8 @@ VoiceGroup_MUS_SOOTOPOLIS: @ 0x08618B9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618F50
 	voice_square_1_alt 0, 2, 0, 1, 5, 2 @ 0x08618F5C
 	voice_square_2_alt 2, 0, 1, 5, 2 @ 0x08618F68
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 7, 0 @ 0x08618F74
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 2, 6, 1 @ 0x08618F80
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 7, 0 @ 0x08618F74
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 2, 6, 1 @ 0x08618F80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618F8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618F98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08618FA4
@@ -9744,7 +9744,7 @@ VoiceGroup_MUS_CONTEST_RESULTS: @ 0x0861919C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619550
 	voice_square_1_alt 0, 2, 0, 1, 4, 1 @ 0x0861955C
 	voice_square_2_alt 2, 0, 1, 4, 2 @ 0x08619568
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 7, 0 @ 0x08619574
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 7, 0 @ 0x08619574
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619580
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861958C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619598
@@ -9873,7 +9873,7 @@ VoiceGroup_MUS_HALL_OF_FAME_ROOM: @ 0x0861979C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619B50
 	voice_square_1_alt 0, 1, 0, 1, 4, 1 @ 0x08619B5C
 	voice_square_2_alt 1, 0, 1, 4, 1 @ 0x08619B68
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 7, 0 @ 0x08619B74
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 7, 0 @ 0x08619B74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619B80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619B8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08619B98
@@ -10002,7 +10002,7 @@ VoiceGroup_MUS_TRICK_HOUSE: @ 0x08619D9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A150
 	voice_square_1_alt 0, 0, 0, 1, 4, 1 @ 0x0861A15C
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x0861A168
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 7, 0 @ 0x0861A174
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 7, 0 @ 0x0861A174
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A180
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A18C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A198
@@ -10131,7 +10131,7 @@ VoiceGroup_MUS_ENCOUNTER_TWINS: @ 0x0861A39C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A750
 	voice_square_1_alt 0, 1, 0, 1, 4, 1 @ 0x0861A75C
 	voice_square_2_alt 1, 0, 1, 4, 1 @ 0x0861A768
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 3 @ 0x0861A774
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 3 @ 0x0861A774
 	voice_square_2_alt 3, 0, 1, 4, 1 @ 0x0861A780
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A78C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861A798
@@ -10262,7 +10262,7 @@ VoiceGroup_MUS_ENCOUNTER_ELITE_FOUR: @ 0x0861A99C
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x0861AD68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AD74
 	voice_square_1_alt 0, 0, 0, 1, 4, 1 @ 0x0861AD80
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1CC, 0, 7, 15, 0 @ 0x0861AD8C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern14, 0, 7, 15, 0 @ 0x0861AD8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861AD98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ADA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861ADB0
@@ -10389,7 +10389,7 @@ VoiceGroup_MUS_ENCOUNTER_HIKER: @ 0x0861AF9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B350
 	voice_square_1_alt 0, 3, 0, 1, 4, 1 @ 0x0861B35C
 	voice_square_2_alt 3, 0, 1, 4, 1 @ 0x0861B368
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 7, 0 @ 0x0861B374
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 7, 0 @ 0x0861B374
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B380
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B38C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B398
@@ -10518,7 +10518,7 @@ VoiceGroup_MUS_CONTEST_LOBBY: @ 0x0861B59C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B950
 	voice_square_1_alt 0, 0, 0, 1, 4, 0 @ 0x0861B95C
 	voice_square_2_alt 0, 0, 1, 4, 0 @ 0x0861B968
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 7, 0 @ 0x0861B974
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 7, 0 @ 0x0861B974
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B980
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B98C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861B998
@@ -10647,7 +10647,7 @@ VoiceGroup_MUS_ENCOUNTER_INTERVIEWER: @ 0x0861BB9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BF50
 	voice_square_1_alt 0, 0, 0, 1, 4, 0 @ 0x0861BF5C
 	voice_square_2_alt 0, 0, 1, 4, 0 @ 0x0861BF68
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 7, 0 @ 0x0861BF74
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 7, 0 @ 0x0861BF74
 	voice_square_1_alt 0, 1, 2, 1, 5, 0 @ 0x0861BF80
 	voice_square_2_alt 1, 2, 1, 5, 0 @ 0x0861BF8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861BF98
@@ -10723,7 +10723,7 @@ VoiceGroup_MUS_ENCOUNTER_CHAMPION: @ 0x0861C19C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C2D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C2E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C2EC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1CC, 0, 7, 15, 0 @ 0x0861C2F8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern14, 0, 7, 15, 0 @ 0x0861C2F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C304
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C310
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C31C
@@ -10779,7 +10779,7 @@ VoiceGroup_MUS_ENCOUNTER_CHAMPION: @ 0x0861C19C
 	voice_square_2_alt 2, 1, 1, 4, 1 @ 0x0861C574
 	voice_square_2_alt 1, 0, 1, 4, 1 @ 0x0861C580
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C58C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0861C598
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0861C598
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C5A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C5B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C5BC
@@ -10829,7 +10829,7 @@ VoiceGroup_MUS_CREDITS: @ 0x0861C79C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C7C0
 	voice_square_1_alt 0, 1, 1, 5, 2, 4 @ 0x0861C7CC
 	voice_square_2_alt 1, 1, 5, 2, 4 @ 0x0861C7D8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0861C7E4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0861C7E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C7F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C7FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861C808
@@ -10897,7 +10897,7 @@ VoiceGroup_MUS_CREDITS: @ 0x0861C79C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CAF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CAFC
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0861CB08
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0861CB14
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0861CB14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CB20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CB2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CB38
@@ -10905,12 +10905,12 @@ VoiceGroup_MUS_CREDITS: @ 0x0861C79C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CB50
 	voice_square_2_alt 1, 1, 1, 6, 0 @ 0x0861CB5C
 	voice_square_1_alt 0, 0, 0, 4, 6, 2 @ 0x0861CB68
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x0861CB74
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x0861CB74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CB80
 	voice_square_1_alt 0, 0, 0, 1, 6, 0 @ 0x0861CB8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CB98
 	voice_square_2_alt 1, 1, 4, 6, 1 @ 0x0861CBA4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0861CBB0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0861CBB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CBBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CBC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861CBD4
@@ -11100,8 +11100,8 @@ VoiceGroup_MUS_BattleFrontier: @ 0x0861D09C
 	voice_square_1_alt 0, 1, 1, 1, 6, 0 @ 0x0861D45C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D468
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D474
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 1 @ 0x0861D480
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 1 @ 0x0861D48C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 1 @ 0x0861D480
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 1 @ 0x0861D48C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D498
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D4A4
 	voice_square_2_alt 1, 0, 0, 10, 1 @ 0x0861D4B0
@@ -11109,7 +11109,7 @@ VoiceGroup_MUS_BattleFrontier: @ 0x0861D09C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D4C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D4D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D4E0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x0861D4EC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x0861D4EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D4F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D504
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861D510
@@ -11229,8 +11229,8 @@ VoiceGroup_MUS_B_ARENA: @ 0x0861D69C
 	voice_square_1_alt 0, 1, 2, 0, 12, 5 @ 0x0861DA5C
 	voice_square_2_alt 0, 0, 0, 10, 4 @ 0x0861DA68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DA74
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 0, 15, 0 @ 0x0861DA80
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x0861DA8C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 0, 15, 0 @ 0x0861DA80
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x0861DA8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DA98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DAA4
 	voice_square_2_alt 1, 2, 0, 12, 5 @ 0x0861DAB0
@@ -11238,7 +11238,7 @@ VoiceGroup_MUS_B_ARENA: @ 0x0861D69C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DAC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DAD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DAE0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 0, 15, 0 @ 0x0861DAEC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 0, 15, 0 @ 0x0861DAEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DAF8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DB04
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DB10
@@ -11337,7 +11337,7 @@ VoiceGroup_MUS_REGISTER_MATCH_CALL: @ 0x0861DBAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DF60
 	voice_square_1_alt 0, 2, 0, 2, 9, 4 @ 0x0861DF6C
 	voice_square_2_alt 2, 0, 2, 9, 4 @ 0x0861DF78
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x0861DF84
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x0861DF84
 VoiceGroup_MUS_B_PYRAMID: @ 0x0861DF90
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x0861DF90
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x0861DF9C
@@ -11345,7 +11345,7 @@ VoiceGroup_MUS_B_PYRAMID: @ 0x0861DF90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DFB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DFC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DFCC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0861DFD8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0861DFD8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DFE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DFF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861DFFC
@@ -11413,7 +11413,7 @@ VoiceGroup_MUS_B_PYRAMID: @ 0x0861DF90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E2E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E2F0
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_052_JP_08686D80, 255, 0, 255, 165 @ 0x0861E2FC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0861E308
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0861E308
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E314
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E320
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E32C
@@ -11423,10 +11423,10 @@ VoiceGroup_MUS_B_PYRAMID: @ 0x0861DF90
 	voice_square_2_alt 2, 0, 1, 4, 1 @ 0x0861E35C
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x0861E368
 	voice_square_1_alt 0, 0, 0, 1, 4, 1 @ 0x0861E374
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 0 @ 0x0861E380
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 0 @ 0x0861E380
 	voice_square_1_alt 0, 3, 0, 1, 4, 1 @ 0x0861E38C
 	voice_square_2_alt 3, 0, 1, 4, 1 @ 0x0861E398
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0861E3A4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0861E3A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E3B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E3BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E3C8
@@ -11474,7 +11474,7 @@ VoiceGroup_MUS_B_PYRAMID_TOP: @ 0x0861E590
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E5B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E5C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E5CC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0861E5D8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0861E5D8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E5E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E5F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E5FC
@@ -11542,7 +11542,7 @@ VoiceGroup_MUS_B_PYRAMID_TOP: @ 0x0861E590
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E8E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E8F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E8FC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0861E908
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0861E908
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E914
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E920
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E92C
@@ -11552,10 +11552,10 @@ VoiceGroup_MUS_B_PYRAMID_TOP: @ 0x0861E590
 	voice_square_2_alt 2, 0, 1, 4, 1 @ 0x0861E95C
 	voice_square_2_alt 0, 0, 1, 4, 1 @ 0x0861E968
 	voice_square_1_alt 0, 0, 0, 1, 4, 1 @ 0x0861E974
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 0 @ 0x0861E980
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 0 @ 0x0861E980
 	voice_square_1_alt 0, 3, 0, 1, 4, 1 @ 0x0861E98C
 	voice_square_2_alt 3, 0, 1, 4, 1 @ 0x0861E998
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0861E9A4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0861E9A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E9B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E9BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861E9C8
@@ -11681,15 +11681,15 @@ VoiceGroup_MUS_B_PALACE: @ 0x0861EB90
 	voice_square_2_alt 0, 0, 0, 9, 2 @ 0x0861EF5C
 	voice_square_2_alt 1, 0, 0, 7, 1 @ 0x0861EF68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EF74
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C11C, 0, 7, 15, 1 @ 0x0861EF80
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern03, 0, 7, 15, 1 @ 0x0861EF80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EF8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EF98
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 0, 15, 0 @ 0x0861EFA4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 0, 15, 0 @ 0x0861EFA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EFB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EFBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EFC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EFD4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x0861EFE0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x0861EFE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EFEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861EFF8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F004
@@ -11808,7 +11808,7 @@ VoiceGroup_MUS_RAYQUAZA_APPEARS: @ 0x0861F190
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F544
 	voice_square_1_alt 0, 0, 0, 0, 13, 1 @ 0x0861F550
 	voice_square_2_alt 0, 0, 0, 12, 1 @ 0x0861F55C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1DC, 0, 7, 15, 0 @ 0x0861F568
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern15, 0, 7, 15, 0 @ 0x0861F568
 VoiceGroup_MUS_B_TOWER: @ 0x0861F574
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x0861F574
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x0861F580
@@ -11893,8 +11893,8 @@ VoiceGroup_MUS_B_TOWER: @ 0x0861F574
 	voice_square_1_alt 0, 1, 1, 1, 6, 0 @ 0x0861F934
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F940
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F94C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 1 @ 0x0861F958
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 1 @ 0x0861F964
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 1 @ 0x0861F958
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 1 @ 0x0861F964
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F970
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F97C
 	voice_square_2_alt 3, 0, 0, 10, 1 @ 0x0861F988
@@ -11902,7 +11902,7 @@ VoiceGroup_MUS_B_TOWER: @ 0x0861F574
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F9A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F9AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F9B8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x0861F9C4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x0861F9C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F9D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F9DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861F9E8
@@ -12022,8 +12022,8 @@ VoiceGroup_MUS_BattleDome: @ 0x0861FB74
 	voice_square_1_alt 0, 1, 0, 1, 7, 1 @ 0x0861FF34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FF40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FF4C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 1 @ 0x0861FF58
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1CC, 0, 7, 15, 1 @ 0x0861FF64
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 1 @ 0x0861FF58
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern14, 0, 7, 15, 1 @ 0x0861FF64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FF70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FF7C
 	voice_square_2_alt 3, 0, 1, 7, 1 @ 0x0861FF88
@@ -12031,7 +12031,7 @@ VoiceGroup_MUS_BattleDome: @ 0x0861FB74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FFA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FFAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FFB8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x0861FFC4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x0861FFC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FFD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FFDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0861FFE8
@@ -12072,7 +12072,7 @@ VoiceGroup_MUS_B_PIKE: @ 0x08620174
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08620180
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862018C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620198
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C22C, 0, 7, 15, 1 @ 0x086201A4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern20, 0, 7, 15, 1 @ 0x086201A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086201B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086201BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086201C8
@@ -12198,16 +12198,16 @@ VoiceGroup_MUS_B_PIKE: @ 0x08620174
 	voice_noise_alt 0, 0, 2, 6, 1 @ 0x08620768
 VoiceGroup_MUS_B_FACTORY: @ 0x08620774
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x08620774
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C24C, 0, 7, 15, 1 @ 0x08620780
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C26C, 0, 7, 15, 1 @ 0x0862078C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C25C, 0, 7, 15, 1 @ 0x08620798
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C22C, 0, 7, 15, 1 @ 0x086207A4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C23C, 0, 7, 15, 1 @ 0x086207B0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C16C, 0, 7, 15, 1 @ 0x086207BC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C17C, 0, 7, 15, 1 @ 0x086207C8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C18C, 0, 7, 15, 1 @ 0x086207D4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C19C, 0, 7, 15, 1 @ 0x086207E0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1AC, 0, 7, 15, 1 @ 0x086207EC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern22, 0, 7, 15, 1 @ 0x08620780
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern24, 0, 7, 15, 1 @ 0x0862078C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern23, 0, 7, 15, 1 @ 0x08620798
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern20, 0, 7, 15, 1 @ 0x086207A4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern21, 0, 7, 15, 1 @ 0x086207B0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern08, 0, 7, 15, 1 @ 0x086207BC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern09, 0, 7, 15, 1 @ 0x086207C8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern10, 0, 7, 15, 1 @ 0x086207D4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern11, 0, 7, 15, 1 @ 0x086207E0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern12, 0, 7, 15, 1 @ 0x086207EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086207F8
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_087_JP_086C59C8, 255, 235, 0, 204 @ 0x08620804
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620810
@@ -12236,7 +12236,7 @@ VoiceGroup_MUS_B_FACTORY: @ 0x08620774
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_003_JP_0863EE90, 255, 235, 128, 99 @ 0x08620924
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620930
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_004_JP_0863FDC8, 255, 252, 0, 115 @ 0x0862093C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1DC, 0, 7, 15, 1 @ 0x08620948
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern15, 0, 7, 15, 1 @ 0x08620948
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620954
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620960
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862096C
@@ -12284,7 +12284,7 @@ VoiceGroup_MUS_B_FACTORY: @ 0x08620774
 	voice_square_2_alt 3, 0, 7, 7, 0 @ 0x08620B64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620B70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620B7C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1CC, 0, 7, 15, 1 @ 0x08620B88
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern14, 0, 7, 15, 1 @ 0x08620B88
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620B94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620BA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08620BAC
@@ -12542,9 +12542,9 @@ VoiceGroup_MUS_VS_FRONTIER_BRAIN: @ 0x08621374
 	voice_square_2_alt 0, 0, 2, 6, 5 @ 0x08621764
 	voice_square_1_alt 0, 0, 0, 1, 6, 0 @ 0x08621770
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862177C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C22C, 0, 7, 15, 1 @ 0x08621788
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x08621794
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1CC, 0, 1, 9, 2 @ 0x086217A0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern20, 0, 7, 15, 1 @ 0x08621788
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x08621794
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern14, 0, 1, 9, 2 @ 0x086217A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086217AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086217B8
 	voice_square_2_alt 2, 0, 2, 6, 3 @ 0x086217C4
@@ -12666,12 +12666,12 @@ VoiceGroup_MUS_VS_MEW: @ 0x08621974
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621D28
 	voice_square_1_alt 0, 1, 0, 2, 7, 2 @ 0x08621D34
 	voice_square_2_alt 3, 0, 3, 3, 0 @ 0x08621D40
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C22C, 0, 3, 6, 5 @ 0x08621D4C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern20, 0, 3, 6, 5 @ 0x08621D4C
 	voice_square_1_alt 0, 0, 0, 2, 7, 2 @ 0x08621D58
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C22C, 0, 7, 15, 0 @ 0x08621D64
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern20, 0, 7, 15, 0 @ 0x08621D64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621D70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621D7C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08621D88
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08621D88
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621D94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621DA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08621DAC
@@ -12794,7 +12794,7 @@ VoiceGroup_MUS_VS_WILD: @ 0x08621F74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862231C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622328
 	voice_square_2 3, 0, 1, 7, 1 @ 0x08622334
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 2 @ 0x08622340
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 2 @ 0x08622340
 VoiceGroup_MUS_VS_AQUA_MAGMA: @ 0x0862234C
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x0862234C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622358
@@ -12877,10 +12877,10 @@ VoiceGroup_MUS_VS_AQUA_MAGMA: @ 0x0862234C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086226F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622700
 	voice_square_2 2, 0, 1, 7, 1 @ 0x0862270C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 2 @ 0x08622718
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 2 @ 0x08622718
 	voice_square_1 0, 2, 0, 1, 7, 1 @ 0x08622724
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622730
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 2 @ 0x0862273C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 2 @ 0x0862273C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622748
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622754
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622760
@@ -12969,7 +12969,7 @@ VoiceGroup_MUS_VS_TRAINER: @ 0x08622790
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622B38
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622B44
 	voice_square_2 2, 0, 1, 7, 1 @ 0x08622B50
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 2 @ 0x08622B5C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 2 @ 0x08622B5C
 	voice_square_1 0, 2, 0, 1, 7, 1 @ 0x08622B68
 	voice_square_2 1, 0, 1, 9, 1 @ 0x08622B74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622B80
@@ -12978,7 +12978,7 @@ VoiceGroup_MUS_VS_TRAINER: @ 0x08622790
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622BA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622BB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622BBC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 2 @ 0x08622BC8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 2 @ 0x08622BC8
 VoiceGroup_MUS_VS_GYM_LEADER: @ 0x08622BD4
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x08622BD4
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08622BE0
@@ -13061,7 +13061,7 @@ VoiceGroup_MUS_VS_GYM_LEADER: @ 0x08622BD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622F7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622F88
 	voice_square_2 2, 0, 1, 7, 1 @ 0x08622F94
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 2 @ 0x08622FA0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 2 @ 0x08622FA0
 	voice_square_1 0, 2, 0, 1, 7, 1 @ 0x08622FAC
 	voice_square_1 0, 2, 0, 0, 7, 1 @ 0x08622FB8
 	voice_square_2 3, 0, 1, 7, 1 @ 0x08622FC4
@@ -13070,7 +13070,7 @@ VoiceGroup_MUS_VS_GYM_LEADER: @ 0x08622BD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622FE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08622FF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08623000
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 2 @ 0x0862300C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 2 @ 0x0862300C
 VoiceGroup_MUS_VS_CHAMPION: @ 0x08623018
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x08623018
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08623024
@@ -13153,7 +13153,7 @@ VoiceGroup_MUS_VS_CHAMPION: @ 0x08623018
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086233C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086233CC
 	voice_square_2 2, 0, 1, 7, 1 @ 0x086233D8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 2 @ 0x086233E4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 2 @ 0x086233E4
 	voice_square_1 0, 2, 0, 1, 7, 1 @ 0x086233F0
 	voice_square_2 0, 0, 1, 7, 1 @ 0x086233FC
 	voice_square_1 0, 0, 0, 1, 7, 1 @ 0x08623408
@@ -13240,7 +13240,7 @@ VoiceGroup_MUS_VS_REGI: @ 0x08623420
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086237C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086237D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086237E0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 2 @ 0x086237EC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 2 @ 0x086237EC
 	voice_square_1 0, 3, 0, 1, 9, 1 @ 0x086237F8
 	voice_square_1 0, 3, 0, 0, 9, 1 @ 0x08623804
 VoiceGroup_MUS_VS_KYOGRE_GROUDON: @ 0x08623810
@@ -13454,7 +13454,7 @@ VoiceGroup_MUS_VS_RIVAL: @ 0x08623E10
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086241B8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086241C4
 	voice_square_2 3, 0, 1, 7, 1 @ 0x086241D0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 2 @ 0x086241DC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 2 @ 0x086241DC
 	voice_square_1 0, 3, 0, 1, 7, 1 @ 0x086241E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086241F4
 	voice_square_2 2, 0, 1, 7, 1 @ 0x08624200
@@ -13542,7 +13542,7 @@ VoiceGroup_MUS_VS_ELITE_FOUR: @ 0x08624224
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086245CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086245D8
 	voice_square_2 3, 0, 1, 7, 1 @ 0x086245E4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 2 @ 0x086245F0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 2 @ 0x086245F0
 	voice_square_1 0, 3, 0, 1, 7, 1 @ 0x086245FC
 	voice_square_1 0, 3, 0, 0, 7, 1 @ 0x08624608
 VoiceGroup_MUS_VS_AQUA_MAGMA_LEADER: @ 0x08624614
@@ -13627,7 +13627,7 @@ VoiceGroup_MUS_VS_AQUA_MAGMA_LEADER: @ 0x08624614
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086249BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086249C8
 	voice_square_2 3, 1, 1, 6, 1 @ 0x086249D4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 2 @ 0x086249E0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 2 @ 0x086249E0
 	voice_square_1 0, 3, 1, 1, 6, 1 @ 0x086249EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086249F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08624A04
@@ -14287,7 +14287,7 @@ VoiceGroup_MUS_RG_TeachyTVFollowMe: @ 0x08628874
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628CA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628CAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628CB8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 9, 1 @ 0x08628CC4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 9, 1 @ 0x08628CC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628CD0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628CDC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08628CE8
@@ -14406,9 +14406,9 @@ VoiceGroup_MUS_RG_LinkRoomsAndMinigames: @ 0x08628E74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629228
 	voice_square_1_alt 0, 2, 0, 4, 2, 2 @ 0x08629234
 	voice_square_2_alt 3, 0, 1, 7, 5 @ 0x08629240
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 4, 6, 0 @ 0x0862924C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 4, 6, 0 @ 0x0862924C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629258
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1DC, 0, 4, 6, 0 @ 0x08629264
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern15, 0, 4, 6, 0 @ 0x08629264
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629270
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862927C
 	voice_square_1_alt 0, 0, 0, 4, 2, 2 @ 0x08629288
@@ -14416,7 +14416,7 @@ VoiceGroup_MUS_RG_LinkRoomsAndMinigames: @ 0x08628E74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086292A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086292AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086292B8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 2, 9, 1 @ 0x086292C4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 2, 9, 1 @ 0x086292C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086292D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086292DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086292E8
@@ -14540,12 +14540,12 @@ VoiceGroup_MUS_RG_ROCKET_HIDEOUT: @ 0x08629474
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629864
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629870
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862987C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x08629888
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x08629888
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629894
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086298A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086298AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086298B8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 0, 15, 0 @ 0x086298C4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 0, 15, 0 @ 0x086298C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086298D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086298DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086298E8
@@ -14669,7 +14669,7 @@ VoiceGroup_MUS_RG_GymsAndTrainerTower: @ 0x08629A74
 	voice_square_2_alt 3, 0, 1, 7, 1 @ 0x08629E64
 	voice_square_1_alt 0, 3, 0, 1, 7, 1 @ 0x08629E70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08629E7C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 1 @ 0x08629E88
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 1 @ 0x08629E88
 	voice_square_1_alt 0, 2, 0, 0, 7, 1 @ 0x08629E94
 	voice_square_1_alt 0, 3, 0, 0, 7, 1 @ 0x08629EA0
 VoiceGroup_MUS_RG_JIGGLYPUFF: @ 0x08629EAC
@@ -14843,8 +14843,8 @@ VoiceGroup_MUS_RG_INTRO_FIGHT: @ 0x0862A290
 	voice_square_2_alt 0, 0, 5, 0, 0 @ 0x0862A674
 	voice_square_1_alt 0, 1, 0, 5, 0, 0 @ 0x0862A680
 	voice_square_2_alt 3, 2, 4, 10, 0 @ 0x0862A68C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 1, 5, 0, 3 @ 0x0862A698
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 1, 5, 0, 3 @ 0x0862A6A4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 1, 5, 0, 3 @ 0x0862A698
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 1, 5, 0, 3 @ 0x0862A6A4
 	voice_square_2_alt 1, 0, 1, 10, 2 @ 0x0862A6B0
 	voice_square_1_alt 0, 1, 0, 1, 10, 0 @ 0x0862A6BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862A6C8
@@ -14973,8 +14973,8 @@ VoiceGroup_MUS_RG_TITLE: @ 0x0862A890
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AC80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AC8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862AC98
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 2, 4, 1 @ 0x0862ACA4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 2, 4, 1 @ 0x0862ACB0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 2, 4, 1 @ 0x0862ACA4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 2, 4, 1 @ 0x0862ACB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862ACBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862ACC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862ACD4
@@ -15107,7 +15107,7 @@ VoiceGroup_MUS_RG_CINNABAR: @ 0x0862AE90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B2BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B2C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B2D4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 0, 12, 0 @ 0x0862B2E0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 0, 12, 0 @ 0x0862B2E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B2EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B2F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B304
@@ -15236,7 +15236,7 @@ VoiceGroup_MUS_RG_LAVENDER: @ 0x0862B490
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B8BC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B8C8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B8D4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0862B8E0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0862B8E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B8EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B8F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862B904
@@ -15276,7 +15276,7 @@ VoiceGroup_MUS_RG_HEAL: @ 0x0862BA90
 	voice_keysplit_all VoiceGroup_Common_CGBChannels @ 0x0862BA90
 	voice_square_1 0, 2, 0, 2, 3, 1 @ 0x0862BA9C
 	voice_square_2_alt 2, 0, 2, 3, 1 @ 0x0862BAA8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0862BAB4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0862BAB4
 VoiceGroup_MUS_RG_CYCLING: @ 0x0862BAC0
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x0862BAC0
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x0862BACC
@@ -15361,9 +15361,9 @@ VoiceGroup_MUS_RG_CYCLING: @ 0x0862BAC0
 	voice_square_1_alt 0, 0, 0, 2, 5, 2 @ 0x0862BE80
 	voice_square_2_alt 3, 0, 2, 7, 3 @ 0x0862BE8C
 	voice_square_2_alt 2, 0, 2, 6, 5 @ 0x0862BE98
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 1, 7, 0, 6 @ 0x0862BEA4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 1, 7, 0, 6 @ 0x0862BEA4
 	voice_square_1_alt 0, 1, 0, 2, 4, 2 @ 0x0862BEB0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 2, 9, 0 @ 0x0862BEBC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 2, 9, 0 @ 0x0862BEBC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BEC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BED4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862BEE0
@@ -15490,7 +15490,7 @@ VoiceGroup_MUS_RG_ENCOUNTER_ROCKET: @ 0x0862C0C0
 	voice_square_1_alt 0, 2, 0, 2, 6, 4 @ 0x0862C480
 	voice_square_2_alt 2, 0, 2, 5, 5 @ 0x0862C48C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C498
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1BC, 0, 7, 15, 0 @ 0x0862C4A4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern13, 0, 7, 15, 0 @ 0x0862C4A4
 VoiceGroup_MUS_RG_ENCOUNTER_GIRL: @ 0x0862C4B0
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x0862C4B0
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x0862C4BC
@@ -15575,7 +15575,7 @@ VoiceGroup_MUS_RG_ENCOUNTER_GIRL: @ 0x0862C4B0
 	voice_square_2_alt 3, 0, 2, 3, 2 @ 0x0862C870
 	voice_square_1_alt 0, 2, 0, 2, 3, 1 @ 0x0862C87C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C888
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0862C894
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0862C894
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C8A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C8AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862C8B8
@@ -15704,7 +15704,7 @@ VoiceGroup_MUS_RG_EncounterBoyGymLeader: @ 0x0862CAB0
 	voice_square_2_alt 3, 0, 2, 4, 2 @ 0x0862CE70
 	voice_square_2_alt 1, 0, 2, 4, 3 @ 0x0862CE7C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CE88
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0862CE94
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0862CE94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CEA0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CEAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862CEB8
@@ -15842,7 +15842,7 @@ VoiceGroup_MUS_RG_HALL_OF_FAME: @ 0x0862D0B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D4DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D4E8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D4F4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 0, 12, 0 @ 0x0862D500
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 0, 12, 0 @ 0x0862D500
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D50C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D518
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862D524
@@ -15971,7 +15971,7 @@ VoiceGroup_MUS_RG_DungeonsAndForest: @ 0x0862D6B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DADC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DAE8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DAF4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0862DB00
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0862DB00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DB0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DB18
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862DB24
@@ -16091,7 +16091,7 @@ VoiceGroup_MUS_RG_Caves: @ 0x0862DCB0
 	voice_square_1_alt 0, 2, 0, 0, 6, 1 @ 0x0862E070
 	voice_square_2_alt 2, 0, 0, 6, 1 @ 0x0862E07C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E088
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 2, 4, 2 @ 0x0862E094
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 2, 4, 2 @ 0x0862E094
 VoiceGroup_MUS_RG_POKE_MANSION: @ 0x0862E0A0
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x0862E0A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E0AC
@@ -16180,7 +16180,7 @@ VoiceGroup_MUS_RG_POKE_MANSION: @ 0x0862E0A0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E490
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E49C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E4A8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0862E4B4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0862E4B4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E4C0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E4CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862E4D8
@@ -16309,12 +16309,12 @@ VoiceGroup_MUS_RG_CREDITS: @ 0x0862E6A0
 	voice_square_1_alt 0, 0, 0, 2, 3, 1 @ 0x0862EA90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EA9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EAA8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0862EAB4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0862EAB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EAC0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EACC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EAD8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EAE4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x0862EAF0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x0862EAF0
 VoiceGroup_MUS_RG_ROUTE1: @ 0x0862EAFC
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x0862EAFC
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_102_JP_088646BC, 255, 165, 103, 235 @ 0x0862EB08
@@ -16399,7 +16399,7 @@ VoiceGroup_MUS_RG_ROUTE1: @ 0x0862EAFC
 	voice_square_2_alt 1, 0, 1, 4, 6 @ 0x0862EEBC
 	voice_square_1_alt 0, 1, 0, 2, 4, 5 @ 0x0862EEC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EED4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x0862EEE0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x0862EEE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EEEC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EEF8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862EF04
@@ -16532,7 +16532,7 @@ VoiceGroup_MUS_RG_ROUTE24: @ 0x0862F0FC
 	voice_square_1_alt 0, 0, 0, 2, 3, 1 @ 0x0862F4EC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F4F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F504
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0862F510
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0862F510
 VoiceGroup_MUS_RG_ROUTE3: @ 0x0862F51C
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x0862F51C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F528
@@ -16616,9 +16616,9 @@ VoiceGroup_MUS_RG_ROUTE3: @ 0x0862F51C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F8D0
 	voice_square_1_alt 0, 2, 0, 4, 2, 1 @ 0x0862F8DC
 	voice_square_2_alt 3, 0, 1, 5, 2 @ 0x0862F8E8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 4, 6, 0 @ 0x0862F8F4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 4, 6, 0 @ 0x0862F8F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F900
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1DC, 0, 4, 6, 0 @ 0x0862F90C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern15, 0, 4, 6, 0 @ 0x0862F90C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F918
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F924
 	voice_square_1_alt 0, 1, 0, 2, 4, 1 @ 0x0862F930
@@ -16626,7 +16626,7 @@ VoiceGroup_MUS_RG_ROUTE3: @ 0x0862F51C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F948
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F954
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F960
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 2, 9, 1 @ 0x0862F96C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 2, 9, 1 @ 0x0862F96C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F978
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F984
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862F990
@@ -16755,7 +16755,7 @@ VoiceGroup_MUS_RG_ROUTE11: @ 0x0862FB1C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FF48
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FF54
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FF60
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C15C, 0, 1, 12, 0 @ 0x0862FF6C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern07, 0, 1, 12, 0 @ 0x0862FF6C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FF78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FF84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0862FF90
@@ -16879,12 +16879,12 @@ VoiceGroup_MUS_RG_VICTORY_ROAD: @ 0x0863011C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863050C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630518
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630524
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C11C, 0, 0, 12, 0 @ 0x08630530
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern03, 0, 0, 12, 0 @ 0x08630530
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863053C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630548
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630554
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630560
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 0, 12, 0 @ 0x0863056C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 0, 12, 0 @ 0x0863056C
 VoiceGroup_MUS_RG_VS_GYM_LEADER: @ 0x08630578
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x08630578
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08630584
@@ -16969,13 +16969,13 @@ VoiceGroup_MUS_RG_VS_GYM_LEADER: @ 0x08630578
 	voice_square_1_alt 0, 1, 0, 2, 7, 2 @ 0x08630938
 	voice_square_2_alt 3, 0, 3, 6, 2 @ 0x08630944
 	voice_square_2_alt 3, 0, 2, 6, 5 @ 0x08630950
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 3, 6, 5 @ 0x0863095C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 3, 6, 5 @ 0x0863095C
 	voice_square_2_alt 0, 0, 2, 6, 5 @ 0x08630968
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630974
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630980
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C10C, 0, 7, 15, 1 @ 0x0863098C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x08630998
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1CC, 0, 1, 9, 2 @ 0x086309A4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern02, 0, 7, 15, 1 @ 0x0863098C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x08630998
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern14, 0, 1, 9, 2 @ 0x086309A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086309B0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086309BC
 	voice_square_2_alt 2, 0, 2, 6, 3 @ 0x086309C8
@@ -17018,7 +17018,7 @@ VoiceGroup_MUS_RG_VS_TRAINER: @ 0x08630B78
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x08630B78
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08630B84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630B90
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x08630B9C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x08630B9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630BA8
 	voice_directsound 60, 0, DirectSoundWaveData_Instrument_065_JP_086A42F0, 255, 249, 0, 165 @ 0x08630BB4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08630BC0
@@ -17226,12 +17226,12 @@ VoiceGroup_MUS_RG_LegendWildBattles: @ 0x08631178
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863152C
 	voice_square_1_alt 0, 1, 0, 2, 7, 2 @ 0x08631538
 	voice_square_2_alt 3, 0, 3, 3, 0 @ 0x08631544
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 3, 6, 5 @ 0x08631550
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 3, 6, 5 @ 0x08631550
 	voice_square_1_alt 0, 0, 0, 2, 7, 2 @ 0x0863155C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x08631568
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x08631568
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631574
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631580
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x0863158C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x0863158C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631598
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086315A4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086315B0
@@ -17357,15 +17357,15 @@ VoiceGroup_MUS_RG_VS_CHAMPION: @ 0x08631778
 	voice_square_2_alt 3, 0, 1, 10, 1 @ 0x08631B44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631B50
 	voice_square_2_alt 2, 1, 0, 9, 1 @ 0x08631B5C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08631B68
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08631B68
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631B74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631B80
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x08631B8C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x08631B8C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631B98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631BA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631BB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631BBC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 0, 15, 0 @ 0x08631BC8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 0, 15, 0 @ 0x08631BC8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631BD4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631BE0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08631BEC
@@ -17484,7 +17484,7 @@ VoiceGroup_MUS_RG_PalletTown: @ 0x08631D78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863212C
 	voice_square_1_alt 0, 2, 0, 7, 0, 6 @ 0x08632138
 	voice_square_2_alt 1, 1, 5, 1, 6 @ 0x08632144
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 1, 7, 0, 6 @ 0x08632150
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 1, 7, 0, 6 @ 0x08632150
 	voice_square_1_alt 0, 0, 1, 4, 3, 6 @ 0x0863215C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632168
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632174
@@ -17618,7 +17618,7 @@ VoiceGroup_MUS_RG_OAK_LAB: @ 0x08632378
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632768
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632774
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632780
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0863278C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0863278C
 VoiceGroup_MUS_RG_OAK: @ 0x08632798
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x08632798
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x086327A4
@@ -17707,7 +17707,7 @@ VoiceGroup_MUS_RG_OAK: @ 0x08632798
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632B88
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632B94
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632BA0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x08632BAC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x08632BAC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632BB8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632BC4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08632BD0
@@ -17841,7 +17841,7 @@ VoiceGroup_MUS_RG_PokemonCenters: @ 0x08632D98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086331C4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086331D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086331DC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x086331E8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x086331E8
 VoiceGroup_MUS_RG_SS_ANNE: @ 0x086331F4
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x086331F4
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08633200
@@ -17935,7 +17935,7 @@ VoiceGroup_MUS_RG_SS_ANNE: @ 0x086331F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633620
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863362C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633638
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1BC, 0, 0, 12, 0 @ 0x08633644
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern13, 0, 0, 12, 0 @ 0x08633644
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633650
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863365C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633668
@@ -18054,7 +18054,7 @@ VoiceGroup_MUS_RG_SURF: @ 0x086337F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633BA8
 	voice_square_2_alt 2, 0, 2, 6, 2 @ 0x08633BB4
 	voice_square_1_alt 0, 2, 0, 1, 7, 4 @ 0x08633BC0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1DC, 0, 0, 12, 0 @ 0x08633BCC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern15, 0, 0, 12, 0 @ 0x08633BCC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633BD8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633BE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633BF0
@@ -18064,7 +18064,7 @@ VoiceGroup_MUS_RG_SURF: @ 0x086337F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633C20
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633C2C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633C38
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 0, 12, 0 @ 0x08633C44
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 0, 12, 0 @ 0x08633C44
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633C50
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633C5C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08633C68
@@ -18193,7 +18193,7 @@ VoiceGroup_MUS_RG_PokeFluteTower: @ 0x08633DF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634220
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863422C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634238
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x08634244
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x08634244
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634250
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863425C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634268
@@ -18317,12 +18317,12 @@ VoiceGroup_MUS_RG_SILPH: @ 0x086343F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086347E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086347F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086347FC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x08634808
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x08634808
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634814
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634820
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863482C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634838
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 0, 15, 0 @ 0x08634844
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 0, 15, 0 @ 0x08634844
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634850
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863485C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634868
@@ -18443,7 +18443,7 @@ VoiceGroup_MUS_RG_FUCHSIA: @ 0x086349F4
 	voice_square_2_alt 3, 0, 2, 8, 3 @ 0x08634DC0
 	voice_square_2_alt 2, 0, 2, 6, 5 @ 0x08634DCC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634DD8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 0, 6, 0 @ 0x08634DE4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 0, 6, 0 @ 0x08634DE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634DF0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634DFC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08634E08
@@ -18580,7 +18580,7 @@ VoiceGroup_MUS_RG_CELADON: @ 0x08634FF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635420
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863542C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635438
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1BC, 0, 0, 12, 0 @ 0x08635444
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern13, 0, 0, 12, 0 @ 0x08635444
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635450
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863545C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635468
@@ -18692,7 +18692,7 @@ VoiceGroup_MUS_RG_VICTORY_TRAINER: @ 0x086355F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635954
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635960
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863596C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x08635978
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x08635978
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635984
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635990
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863599C
@@ -18827,7 +18827,7 @@ VoiceGroup_MUS_RG_CaughtVictoryWild: @ 0x08635BF4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635F9C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08635FA8
 	voice_square_2_alt 1, 0, 1, 7, 1 @ 0x08635FB4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 1 @ 0x08635FC0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 1 @ 0x08635FC0
 	voice_square_1_alt 0, 1, 0, 1, 7, 1 @ 0x08635FCC
 	voice_square_2_alt 2, 0, 1, 0, 0 @ 0x08635FD8
 VoiceGroup_MUS_RG_VICTORY_GYM_LEADER: @ 0x08635FE4
@@ -18912,7 +18912,7 @@ VoiceGroup_MUS_RG_VICTORY_GYM_LEADER: @ 0x08635FE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863638C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636398
 	voice_square_2_alt 2, 0, 1, 7, 0 @ 0x086363A4
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 1 @ 0x086363B0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 1 @ 0x086363B0
 	voice_square_1_alt 0, 2, 0, 1, 7, 0 @ 0x086363BC
 	voice_square_2_alt 2, 0, 2, 0, 0 @ 0x086363C8
 	voice_square_2_alt 3, 0, 1, 7, 0 @ 0x086363D4
@@ -18920,8 +18920,8 @@ VoiceGroup_MUS_RG_VICTORY_GYM_LEADER: @ 0x08635FE4
 	voice_square_1_alt 0, 2, 0, 2, 0, 0 @ 0x086363EC
 	voice_square_1_alt 0, 3, 0, 0, 7, 0 @ 0x086363F8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636404
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C13C, 0, 7, 15, 0 @ 0x08636410
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C14C, 0, 7, 15, 1 @ 0x0863641C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern05, 0, 7, 15, 0 @ 0x08636410
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern06, 0, 7, 15, 1 @ 0x0863641C
 VoiceGroup_MUS_RG_VERMILLION: @ 0x08636428
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x08636428
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x08636434
@@ -19015,7 +19015,7 @@ VoiceGroup_MUS_RG_VERMILLION: @ 0x08636428
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636854
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636860
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863686C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1BC, 0, 0, 12, 0 @ 0x08636878
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern13, 0, 0, 12, 0 @ 0x08636878
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636884
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636890
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863689C
@@ -19144,7 +19144,7 @@ VoiceGroup_MUS_RG_PewterSevii123: @ 0x08636A28
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636E54
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636E60
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636E6C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x08636E78
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x08636E78
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636E84
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636E90
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08636E9C
@@ -19273,7 +19273,7 @@ VoiceGroup_MUS_RG_RivalEncounterExit: @ 0x08637028
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637454
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637460
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863746C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0FC, 0, 7, 15, 0 @ 0x08637478
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern01, 0, 7, 15, 0 @ 0x08637478
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637484
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637490
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863749C
@@ -19312,7 +19312,7 @@ VoiceGroup_MUS_RG_RivalEncounterExit: @ 0x08637028
 	voice_keysplit_all VoiceGroup_RG_KeyItemCaughtSharedLayer @ 0x08637628
 	voice_square_1_alt 0, 2, 0, 2, 9, 1 @ 0x08637634
 	voice_square_2_alt 2, 0, 2, 9, 1 @ 0x08637640
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0863764C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0863764C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637658
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637664
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637670
@@ -19337,7 +19337,7 @@ VoiceGroup_MUS_RG_RivalEncounterExit: @ 0x08637028
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x08637754
 	voice_square_1_alt 0, 2, 0, 2, 3, 1 @ 0x08637760
 	voice_square_2_alt 2, 0, 2, 3, 1 @ 0x0863776C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x08637778
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x08637778
 VoiceGroup_MUS_RG_DEX_RATING: @ 0x08637784
 	voice_keysplit_all VoiceGroup_RG_KeyItemCaughtSharedLayer @ 0x08637784
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637790
@@ -19427,7 +19427,7 @@ VoiceGroup_RG_CaughtIntroLayer: @ 0x086379F4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637B74
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637B80
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637B8C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x08637B98
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x08637B98
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637BA4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637BB0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08637BBC
@@ -19619,7 +19619,7 @@ VoiceGroup_MUS_RG_OBTAIN_KEY_ITEM: @ 0x0863806C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863845C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638468
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638474
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 0, 15, 1 @ 0x08638480
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 0, 15, 1 @ 0x08638480
 VoiceGroup_MUS_RG_CAUGHT_INTRO: @ 0x0863848C
 	voice_keysplit_all VoiceGroup_RG_KeyItemCaughtSharedLayer @ 0x0863848C
 	voice_keysplit_all VoiceGroup_RG_CaughtIntroLayer @ 0x08638498
@@ -19708,7 +19708,7 @@ VoiceGroup_MUS_RG_CAUGHT_INTRO: @ 0x0863848C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863887C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638888
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638894
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 0 @ 0x086388A0
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 0 @ 0x086388A0
 VoiceGroup_MUS_RG_PHOTO: @ 0x086388AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086388AC
 	voice_keysplit VoiceGroup_Common_MelodicKeySplit, M4aKeySplitTable_Common_MelodicKeySplit @ 0x086388B8
@@ -19802,7 +19802,7 @@ VoiceGroup_MUS_RG_PHOTO: @ 0x086388AC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638CD8
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638CE4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638CF0
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x08638CFC
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x08638CFC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638D08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638D14
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08638D20
@@ -19974,7 +19974,7 @@ VoiceGroup_MUS_RG_NewGame: @ 0x086390E0
 	voice_square_1_alt 0, 0, 0, 2, 3, 1 @ 0x086394D0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086394DC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086394E8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x086394F4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x086394F4
 VoiceGroup_MUS_RG_MYSTERY_GIFT: @ 0x08639500
 	voice_keysplit_all VoiceGroup_BattleFrontier_CommonSamples @ 0x08639500
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863950C
@@ -20059,7 +20059,7 @@ VoiceGroup_MUS_RG_MYSTERY_GIFT: @ 0x08639500
 	voice_square_1_alt 0, 2, 0, 2, 4, 1 @ 0x086398C0
 	voice_square_2_alt 2, 0, 2, 4, 1 @ 0x086398CC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086398D8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x086398E4
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x086398E4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086398F0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x086398FC
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639908
@@ -20108,7 +20108,7 @@ VoiceGroup_MUS_RG_ENCOUNTER_DEOXYS: @ 0x08639B00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639B00
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639B0C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639B18
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x08639B24
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x08639B24
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639B30
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639B3C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x08639B48
@@ -20276,10 +20276,10 @@ VoiceGroup_MUS_RG_VS_DEOXYS: @ 0x08639F08
 	voice_square_1_alt 0, 2, 0, 0, 15, 0 @ 0x0863A2D4
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A2E0
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A2EC
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1DC, 0, 7, 15, 0 @ 0x0863A2F8
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C1CC, 0, 7, 15, 0 @ 0x0863A304
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern15, 0, 7, 15, 0 @ 0x0863A2F8
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern14, 0, 7, 15, 0 @ 0x0863A304
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A310
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C12C, 0, 7, 15, 0 @ 0x0863A31C
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern04, 0, 7, 15, 0 @ 0x0863A31C
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A328
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A334
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863A340
@@ -20542,7 +20542,7 @@ VoiceGroup_MUS_RG_SEVII_ROUTE: @ 0x0863AB08
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AF34
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AF40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AF4C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 0, 12, 0 @ 0x0863AF58
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 0, 12, 0 @ 0x0863AF58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AF64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AF70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863AF7C
@@ -20671,7 +20671,7 @@ VoiceGroup_MUS_RG_SEVII_45: @ 0x0863B108
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B534
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B540
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B54C
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 2 @ 0x0863B558
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 2 @ 0x0863B558
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B564
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B570
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863B57C
@@ -20801,7 +20801,7 @@ VoiceGroup_MUS_RG_SEVII_67: @ 0x0863B708
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BB40
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BB4C
 VoiceGroup_RG_CreditsSharedLayer: @ 0x0863BB58
-	voice_programmable_wave_alt M4aProgrammableWave_JP_0863C0EC, 0, 7, 15, 2 @ 0x0863BB58
+	voice_programmable_wave_alt M4aProgrammableWave_Pattern00, 0, 7, 15, 2 @ 0x0863BB58
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BB64
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BB70
 	voice_square_1 0, 2, 0, 0, 15, 0 @ 0x0863BB7C
@@ -20935,79 +20935,79 @@ M4aKeySplitTable_Hoenn_CommonKeySplit4: @ 0x0863C080
 	.byte 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01
 	.byte 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01
 
-M4aProgrammableWave_JP_0863C0EC: @ 0x0863C0EC
+M4aProgrammableWave_Pattern00: @ 0x0863C0EC
 	m4a_programmable_wave 0x01, 0x25, 0x8A, 0xDE, 0xFE, 0xC9, 0x63, 0x10, 0x01, 0x25, 0x8A, 0xDE, 0xFE, 0xC9, 0x63, 0x10
 
-M4aProgrammableWave_JP_0863C0FC: @ 0x0863C0FC
+M4aProgrammableWave_Pattern01: @ 0x0863C0FC
 	m4a_programmable_wave 0x02, 0x46, 0x8A, 0xCE, 0xFD, 0xB9, 0x75, 0x31, 0x02, 0x46, 0x8A, 0xCE, 0xFD, 0xB9, 0x75, 0x31
 
-M4aProgrammableWave_JP_0863C10C: @ 0x0863C10C
+M4aProgrammableWave_Pattern02: @ 0x0863C10C
 	m4a_programmable_wave 0xFE, 0xDC, 0xBA, 0x98, 0x76, 0x54, 0x32, 0x10, 0xFE, 0xDC, 0xBA, 0x98, 0x76, 0x54, 0x32, 0x10
 
-M4aProgrammableWave_JP_0863C11C: @ 0x0863C11C
+M4aProgrammableWave_Pattern03: @ 0x0863C11C
 	m4a_programmable_wave 0xFD, 0xB9, 0x88, 0x88, 0x77, 0x77, 0x65, 0x31, 0xFD, 0xB9, 0x88, 0x88, 0x77, 0x77, 0x65, 0x31
 
-M4aProgrammableWave_JP_0863C12C: @ 0x0863C12C
+M4aProgrammableWave_Pattern04: @ 0x0863C12C
 	m4a_programmable_wave 0x04, 0x8C, 0xCA, 0x86, 0xFF, 0xED, 0x43, 0x21, 0x04, 0x8C, 0xCA, 0x86, 0xFF, 0xED, 0x43, 0x21
 
-M4aProgrammableWave_JP_0863C13C: @ 0x0863C13C
+M4aProgrammableWave_Pattern05: @ 0x0863C13C
 	m4a_programmable_wave 0xFF, 0xFF, 0xFE, 0x86, 0x43, 0x03, 0x46, 0x8E, 0xFF, 0xFF, 0xFE, 0x86, 0x43, 0x03, 0x46, 0x8E
 
-M4aProgrammableWave_JP_0863C14C: @ 0x0863C14C
+M4aProgrammableWave_Pattern06: @ 0x0863C14C
 	m4a_programmable_wave 0xAA, 0xAA, 0xA8, 0x21, 0x00, 0x00, 0x01, 0x28, 0xAA, 0xAA, 0xA8, 0x21, 0x00, 0x00, 0x01, 0x28
 
-M4aProgrammableWave_JP_0863C15C: @ 0x0863C15C
+M4aProgrammableWave_Pattern07: @ 0x0863C15C
 	m4a_programmable_wave 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xEE, 0x88, 0x66, 0x44, 0x33, 0x00, 0x33, 0x44, 0x66, 0x88, 0xEE
 
-M4aProgrammableWave_JP_0863C16C: @ 0x0863C16C
+M4aProgrammableWave_Pattern08: @ 0x0863C16C
 	m4a_programmable_wave 0x87, 0x66, 0x55, 0x44, 0x33, 0x22, 0x11, 0x00, 0x87, 0x66, 0x55, 0x44, 0x33, 0x22, 0x11, 0x00
 
-M4aProgrammableWave_JP_0863C17C: @ 0x0863C17C
+M4aProgrammableWave_Pattern09: @ 0x0863C17C
 	m4a_programmable_wave 0x87, 0x66, 0x55, 0x44, 0x33, 0x22, 0x22, 0x20, 0x87, 0x66, 0x55, 0x44, 0x33, 0x22, 0x22, 0x20
 
-M4aProgrammableWave_JP_0863C18C: @ 0x0863C18C
+M4aProgrammableWave_Pattern10: @ 0x0863C18C
 	m4a_programmable_wave 0x87, 0x66, 0x55, 0x44, 0x44, 0x44, 0x44, 0x40, 0x87, 0x66, 0x55, 0x44, 0x44, 0x44, 0x44, 0x40
 
-M4aProgrammableWave_JP_0863C19C: @ 0x0863C19C
+M4aProgrammableWave_Pattern11: @ 0x0863C19C
 	m4a_programmable_wave 0x87, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x60, 0x87, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x60
 
-M4aProgrammableWave_JP_0863C1AC: @ 0x0863C1AC
+M4aProgrammableWave_Pattern12: @ 0x0863C1AC
 	m4a_programmable_wave 0x88, 0x88, 0x88, 0x88, 0x88, 0x88, 0x88, 0x80, 0x88, 0x88, 0x88, 0x88, 0x88, 0x88, 0x88, 0x80
 
-M4aProgrammableWave_JP_0863C1BC: @ 0x0863C1BC
+M4aProgrammableWave_Pattern13: @ 0x0863C1BC
 	m4a_programmable_wave 0x67, 0x89, 0xAB, 0xC8, 0x98, 0x96, 0x56, 0x54, 0x67, 0x89, 0xAB, 0xC8, 0x98, 0x96, 0x56, 0x54
 
-M4aProgrammableWave_JP_0863C1CC: @ 0x0863C1CC
+M4aProgrammableWave_Pattern14: @ 0x0863C1CC
 	m4a_programmable_wave 0x02, 0x14, 0x26, 0x38, 0x4A, 0x5C, 0x6E, 0x7F, 0x7E, 0x6C, 0x5A, 0x48, 0x36, 0x24, 0x12, 0x00
 
-M4aProgrammableWave_JP_0863C1DC: @ 0x0863C1DC
+M4aProgrammableWave_Pattern15: @ 0x0863C1DC
 	m4a_programmable_wave 0x04, 0x26, 0x38, 0x4A, 0x5C, 0x5A, 0x48, 0x36, 0x04, 0x26, 0x38, 0x4A, 0x5C, 0x5A, 0x48, 0x36
 
-M4aProgrammableWave_JP_0863C1EC: @ 0x0863C1EC
+@ Unreferenced M4A programmable wave slot 16 retained for ROM layout.
 	m4a_programmable_wave 0x66, 0x65, 0x55, 0x44, 0x43, 0x33, 0x22, 0x10, 0x66, 0x65, 0x55, 0x44, 0x43, 0x33, 0x22, 0x10
 
-M4aProgrammableWave_JP_0863C1FC: @ 0x0863C1FC
+@ Unreferenced M4A programmable wave slot 17 retained for ROM layout.
 	m4a_programmable_wave 0xAA, 0x88, 0x77, 0x66, 0x55, 0x44, 0x32, 0x10, 0xAA, 0x88, 0x77, 0x66, 0x55, 0x44, 0x32, 0x10
 
-M4aProgrammableWave_JP_0863C20C: @ 0x0863C20C
+@ Unreferenced M4A programmable wave slot 18 retained for ROM layout.
 	m4a_programmable_wave 0xCC, 0xAA, 0x88, 0x66, 0x55, 0x44, 0x32, 0x10, 0xCC, 0xAA, 0x88, 0x66, 0x55, 0x44, 0x32, 0x10
 
-M4aProgrammableWave_JP_0863C21C: @ 0x0863C21C
+@ Unreferenced M4A programmable wave slot 19 retained for ROM layout.
 	m4a_programmable_wave 0xEE, 0xCC, 0xAA, 0x88, 0x76, 0x54, 0x32, 0x10, 0xEE, 0xCC, 0xAA, 0x88, 0x76, 0x54, 0x32, 0x10
 
-M4aProgrammableWave_JP_0863C22C: @ 0x0863C22C
+M4aProgrammableWave_Pattern20: @ 0x0863C22C
 	m4a_programmable_wave 0x88, 0x87, 0x77, 0x66, 0x65, 0x55, 0x44, 0x32, 0x88, 0x87, 0x77, 0x66, 0x65, 0x55, 0x44, 0x32
 
-M4aProgrammableWave_JP_0863C23C: @ 0x0863C23C
+M4aProgrammableWave_Pattern21: @ 0x0863C23C
 	m4a_programmable_wave 0x88, 0x87, 0x65, 0x54, 0x33, 0x22, 0x22, 0x10, 0x88, 0x87, 0x65, 0x54, 0x33, 0x22, 0x22, 0x10
 
-M4aProgrammableWave_JP_0863C24C: @ 0x0863C24C
+M4aProgrammableWave_Pattern22: @ 0x0863C24C
 	m4a_programmable_wave 0x87, 0x54, 0x33, 0x22, 0x11, 0x10, 0x00, 0x08, 0x75, 0x43, 0x32, 0x21, 0x11, 0x00, 0x00, 0x00
 
-M4aProgrammableWave_JP_0863C25C: @ 0x0863C25C
+M4aProgrammableWave_Pattern23: @ 0x0863C25C
 	m4a_programmable_wave 0x84, 0x21, 0x11, 0x10, 0x00, 0x00, 0x00, 0x08, 0x42, 0x11, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00
 
-M4aProgrammableWave_JP_0863C26C: @ 0x0863C26C
+M4aProgrammableWave_Pattern24: @ 0x0863C26C
 	m4a_programmable_wave 0x88, 0x52, 0x21, 0x11, 0x00, 0x00, 0x00, 0x08, 0x85, 0x22, 0x11, 0x10, 0x00, 0x00, 0x00, 0x00
 .elseif .L__inc_fragment_select_bcc897a871e4 == 4
 	.globl gMPlayTable
