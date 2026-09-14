@@ -3,83 +3,71 @@ CableClub_EventScript_OpenWirelessCommunicationScreen: @ 0x08247044
 	@ Decoded event bytecode: exact ROM size 0xF
 	lockall
 	setvar 0x8004, 0x0000
-	.byte 0x25 @ special 0x00C4; no matching SPECIAL_* constant found
-	.2byte 0x00C4
+	special ShowLinkBattleRecords
 	waitbuttonpress
-	.byte 0x25 @ special 0x0209; no matching SPECIAL_* constant found
-	.2byte 0x0209
+	special RemoveRecordsWindow
 	releaseall
 	end
 	.globl EventScript_BattleColosseum_2P_PlayerSpot0
 EventScript_BattleColosseum_2P_PlayerSpot0: @ 0x08247053
 	@ Decoded event bytecode: exact ROM size 0xA
 	setvar 0x8005, 0x0000
-	.byte 0x25 @ special 0x0020; no matching SPECIAL_* constant found
-	.2byte 0x0020
+	special ColosseumPlayerSpotTriggered
 	waitstate
 	end
 	.globl EventScript_BattleColosseum_2P_PlayerSpot1
 EventScript_BattleColosseum_2P_PlayerSpot1: @ 0x0824705D
 	@ Decoded event bytecode: exact ROM size 0xA
 	setvar 0x8005, 0x0001
-	.byte 0x25 @ special 0x0020; no matching SPECIAL_* constant found
-	.2byte 0x0020
+	special ColosseumPlayerSpotTriggered
 	waitstate
 	end
 	.globl EventScript_BattleColosseum_4P_PlayerSpot0
 EventScript_BattleColosseum_4P_PlayerSpot0: @ 0x08247067
 	@ Decoded event bytecode: exact ROM size 0x1B
 	fadescreen 0x01
-	.byte 0x25 @ special 0x0029; no matching SPECIAL_* constant found
-	.2byte 0x0029
+	special ChooseHalfPartyForBattle
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BattleColosseum_EventScript_Cancel4PSeatEntry
 	setvar 0x8005, 0x0000
-	.byte 0x25 @ special 0x0020; no matching SPECIAL_* constant found
-	.2byte 0x0020
+	special ColosseumPlayerSpotTriggered
 	waitstate
 	end
 	.globl EventScript_BattleColosseum_4P_PlayerSpot1
 EventScript_BattleColosseum_4P_PlayerSpot1: @ 0x08247082
 	@ Decoded event bytecode: exact ROM size 0x1B
 	fadescreen 0x01
-	.byte 0x25 @ special 0x0029; no matching SPECIAL_* constant found
-	.2byte 0x0029
+	special ChooseHalfPartyForBattle
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BattleColosseum_EventScript_Cancel4PSeatEntry
 	setvar 0x8005, 0x0001
-	.byte 0x25 @ special 0x0020; no matching SPECIAL_* constant found
-	.2byte 0x0020
+	special ColosseumPlayerSpotTriggered
 	waitstate
 	end
 	.globl EventScript_BattleColosseum_4P_PlayerSpot2
 EventScript_BattleColosseum_4P_PlayerSpot2: @ 0x0824709D
 	@ Decoded event bytecode: exact ROM size 0x1B
 	fadescreen 0x01
-	.byte 0x25 @ special 0x0029; no matching SPECIAL_* constant found
-	.2byte 0x0029
+	special ChooseHalfPartyForBattle
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BattleColosseum_EventScript_Cancel4PSeatEntry
 	setvar 0x8005, 0x0002
-	.byte 0x25 @ special 0x0020; no matching SPECIAL_* constant found
-	.2byte 0x0020
+	special ColosseumPlayerSpotTriggered
 	waitstate
 	end
 	.globl EventScript_BattleColosseum_4P_PlayerSpot3
 EventScript_BattleColosseum_4P_PlayerSpot3: @ 0x082470B8
 	@ Decoded event bytecode: exact ROM size 0x1C
 	fadescreen 0x01
-	.byte 0x25 @ special 0x0029; no matching SPECIAL_* constant found
-	.2byte 0x0029
+	special ChooseHalfPartyForBattle
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BattleColosseum_EventScript_Cancel4PSeatEntry
 	setvar 0x8005, 0x0003
-	.byte 0x25 @ special 0x0020; no matching SPECIAL_* constant found
-	.2byte 0x0020
+	special ColosseumPlayerSpotTriggered
 	waitstate
 	end
 	.globl BattleColosseum_EventScript_Cancel4PSeatEntry
@@ -89,34 +77,29 @@ BattleColosseum_EventScript_Cancel4PSeatEntry:
 EventScript_TradeCenter_Chair0: @ 0x082470D4
 	@ Decoded event bytecode: exact ROM size 0xA
 	setvar 0x8005, 0x0000
-	.byte 0x25 @ special 0x0021; no matching SPECIAL_* constant found
-	.2byte 0x0021
+	special PlayerEnteredTradeSeat
 	waitstate
 	end
 	.globl EventScript_TradeCenter_Chair1
 EventScript_TradeCenter_Chair1: @ 0x082470DE
 	@ Decoded event bytecode: exact ROM size 0x1E
 	setvar 0x8005, 0x0001
-	.byte 0x25 @ special 0x0021; no matching SPECIAL_* constant found
-	.2byte 0x0021
+	special PlayerEnteredTradeSeat
 	waitstate
 	end
 	setvar 0x8005, 0x0002
-	.byte 0x25 @ special 0x0021; no matching SPECIAL_* constant found
-	.2byte 0x0021
+	special PlayerEnteredTradeSeat
 	waitstate
 	end
 	setvar 0x8005, 0x0003
-	.byte 0x25 @ special 0x0021; no matching SPECIAL_* constant found
-	.2byte 0x0021
+	special PlayerEnteredTradeSeat
 	waitstate
 	end
 	.globl EventScript_RecordCenter_Spot0
 EventScript_RecordCenter_Spot0: @ 0x082470FC
 	@ Decoded event bytecode: exact ROM size 0x15
 	setvar 0x8005, 0x0000
-	.byte 0x25 @ special 0x001B; no matching SPECIAL_* constant found
-	.2byte 0x001B
+	special RecordMixingPlayerSpotTriggered
 	waitstate
 	compare_var_to_value 0x4001, 0x0000
 	goto_if 0x05, RecordCorner_EventScript_ShowSentOverItem
@@ -125,8 +108,7 @@ EventScript_RecordCenter_Spot0: @ 0x082470FC
 EventScript_RecordCenter_Spot1: @ 0x08247111
 	@ Decoded event bytecode: exact ROM size 0x15
 	setvar 0x8005, 0x0001
-	.byte 0x25 @ special 0x001B; no matching SPECIAL_* constant found
-	.2byte 0x001B
+	special RecordMixingPlayerSpotTriggered
 	waitstate
 	compare_var_to_value 0x4001, 0x0000
 	goto_if 0x05, RecordCorner_EventScript_ShowSentOverItem
@@ -135,8 +117,7 @@ EventScript_RecordCenter_Spot1: @ 0x08247111
 EventScript_RecordCenter_Spot2: @ 0x08247126
 	@ Decoded event bytecode: exact ROM size 0x15
 	setvar 0x8005, 0x0002
-	.byte 0x25 @ special 0x001B; no matching SPECIAL_* constant found
-	.2byte 0x001B
+	special RecordMixingPlayerSpotTriggered
 	waitstate
 	compare_var_to_value 0x4001, 0x0000
 	goto_if 0x05, RecordCorner_EventScript_ShowSentOverItem
@@ -145,8 +126,7 @@ EventScript_RecordCenter_Spot2: @ 0x08247126
 EventScript_RecordCenter_Spot3: @ 0x0824713B
 	@ Decoded event bytecode: exact ROM size 0x22
 	setvar 0x8005, 0x0003
-	.byte 0x25 @ special 0x001B; no matching SPECIAL_* constant found
-	.2byte 0x001B
+	special RecordMixingPlayerSpotTriggered
 	waitstate
 	compare_var_to_value 0x4001, 0x0000
 	goto_if 0x05, RecordCorner_EventScript_ShowSentOverItem
@@ -165,8 +145,7 @@ CableClub_EventScript_ShowTrainerCard: @ 0x0824715D
 	loadword 0x00, CableClub_Text_GotToLookAtTrainerCard
 	callstd 0x04
 	fadescreen 0x01
-	.byte 0x25 @ special 0x002A; no matching SPECIAL_* constant found
-	.2byte 0x002A
+	special sp02A_crash_sound
 	waitstate
 	end
 	.globl CableClub_EventScript_ShowColoredTrainerCard
@@ -175,8 +154,7 @@ CableClub_EventScript_ShowColoredTrainerCard: @ 0x0824716C
 	loadword 0x00, CableClub_Text_GotToLookAtColoredTrainerCard
 	callstd 0x04
 	fadescreen 0x01
-	.byte 0x25 @ special 0x002A; no matching SPECIAL_* constant found
-	.2byte 0x002A
+	special sp02A_crash_sound
 	waitstate
 	end
 	.globl CableClub_EventScript_AttendantMessages
@@ -186,42 +164,34 @@ CableClub_EventScript_AttendantMessages: @ 0x0824717B
 	callstd 0x04
 	closemessage
 	end
-	.byte 0x25 @ special 0x0126; no matching SPECIAL_* constant found
-	.2byte 0x0126
+	special Special_FaceSelectedObjectToPlayer
 	loadword 0x00, BattleColosseum_2P_Text_TakePlaceStartBattle
 	callstd 0x04
-	.byte 0x25 @ special 0x0127; no matching SPECIAL_* constant found
-	.2byte 0x0127
+	special Special_ClearSelectedObjectHeldMovement
 	closemessage
 	end
-	.byte 0x25 @ special 0x0126; no matching SPECIAL_* constant found
-	.2byte 0x0126
+	special Special_FaceSelectedObjectToPlayer
 	loadword 0x00, TradeCenter_Text_TakeSeatStartTrade
 	callstd 0x04
-	.byte 0x25 @ special 0x0127; no matching SPECIAL_* constant found
-	.2byte 0x0127
+	special Special_ClearSelectedObjectHeldMovement
 	closemessage
 	end
 	compare_var_to_value 0x4000, 0x0000
 	goto_if 0x05, RecordCorner_EventScript_ThanksForComing
-	.byte 0x25 @ special 0x0126; no matching SPECIAL_* constant found
-	.2byte 0x0126
+	special Special_FaceSelectedObjectToPlayer
 	message RecordCorner_Text_TakeSeatAndWait
 	waitmessage
 	waitbuttonpress
-	.byte 0x25 @ special 0x0127; no matching SPECIAL_* constant found
-	.2byte 0x0127
+	special Special_ClearSelectedObjectHeldMovement
 	closemessage
 	end
 	.globl RecordCorner_EventScript_ThanksForComing
 RecordCorner_EventScript_ThanksForComing:
-	.byte 0x25 @ special 0x0126; no matching SPECIAL_* constant found
-	.2byte 0x0126
+	special Special_FaceSelectedObjectToPlayer
 	message RecordCorner_Text_ThanksForComing
 	waitmessage
 	waitbuttonpress
-	.byte 0x25 @ special 0x0127; no matching SPECIAL_* constant found
-	.2byte 0x0127
+	special Special_ClearSelectedObjectHeldMovement
 	closemessage
 	end
 	.globl CableClub_EventScript_TerminateLinkPrompt
@@ -239,18 +209,15 @@ CableClub_EventScript_TerminateLink: @ 0x082471E8
 	@ Decoded event bytecode: exact ROM size 0xA
 	messageautoscroll Text_TerminateLinkPleaseWait
 	waitmessage
-	.byte 0x25 @ special 0x0005; no matching SPECIAL_* constant found
-	.2byte 0x0005
+	special ExitLinkRoom
 	end
 	.globl CableClub_EventScript_InitWirelessLink
 CableClub_EventScript_InitWirelessLink: @ 0x082471F2
 	@ Embedded ROM bytes: file offset 0x2471F2, size 0x677
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x8 residual=0x79
-	.byte 0x25 @ special 0x0004; no matching SPECIAL_* constant
-	.2byte 0x0004
-	.byte 0x25 @ special 0x0003; no matching SPECIAL_* constant
-	.2byte 0x0003
+	special CleanupLinkRoomState
+	special ReturnFromLinkRoom
 	waitstate
 	end
 	@ ANALYSIS: RESIDUAL_CFG_RECOVERY addr=0x082471FA original_size=0x79 semantic_bytes=0x77
@@ -293,7 +260,7 @@ CableClub_EventScript_ShowUnionRoomMenu:
 	waitmessage
 	@ goto CableClub_EventScript_ShowUnionRoomMenu @ 0x08247278
 	goto CableClub_EventScript_ShowUnionRoomMenu
-	.byte 0x02
+	end
 	call 0x08247305
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, CableClub_EventScript_AbortLink
@@ -303,13 +270,11 @@ CableClub_EventScript_ShowUnionRoomMenu:
 	loadword 0x00, CableClub_Text_EnjoyUnionRoom
 	callstd 0x04
 	closemessage
-	.byte 0x25 @ special 0x0000; no matching SPECIAL_* constant
-	.2byte 0x0000
+	special HealPlayerParty
 	setvar 0x8004, 0x0006
 	copyvar 0x4087, 0x8004
 	call 0x0824789D
-	.byte 0x25 @ special 0x008E; no matching SPECIAL_* constant
-	.2byte 0x008E
+	special DrawWholeMapView
 	playse 0x0024
 	delay 0x003C
 	applymovement 0x800F, 0x0824702C
@@ -323,14 +288,11 @@ CableClub_EventScript_ShowUnionRoomMenu:
 	hideobjectat 0x00FF, 0x0000
 	closedoor 0x0005, 0x0001
 	waitdooranim
-	.byte 0x25 @ special 0x01A5; no matching SPECIAL_* constant
-	.2byte 0x01A5
-	.byte 0x25 @ special 0x0001; no matching SPECIAL_* constant
-	.2byte 0x0001
+	special Script_ResetUnionRoomTrade
+	special SetCableClubWarp
 	warpteleport2 0x193C, 0xFF, 0x0007, 0x000B
 	waitstate
-	.byte 0x25 @ special 0x019F; no matching SPECIAL_* constant
-	.2byte 0x019F
+	special UnionRoomSpecial
 	waitstate
 	end
 	specialvar_ 0x800D, 0x0084
@@ -512,11 +474,10 @@ CableClub_EventScript_ShowUnionRoomMenu:
 	setvar 0x8004, 0x0000
 	@ goto 0x08247610 @ 0x08247572
 	goto 0x08247610
-	.byte 0x02
+	end
 	@ ANALYSIS: PROVEN_EVENT_INTERNAL_RANGE addr=0x08247578 size=0x18 source=v45_trusted_consumer
-	@ special 0x003D @ 0x08247578
-	.byte 0x25
-	.2byte 0x003D
+	@ special HasEnoughMonsForDoubleBattle
+	special HasEnoughMonsForDoubleBattle
 	@ compare_var_to_value 0x800D, 0x0000 @ 0x0824757B
 	compare_var_to_value 0x800D, 0x0000
 	@ goto_if 0x05, 0x08247591 @ 0x08247580
@@ -525,7 +486,7 @@ CableClub_EventScript_ShowUnionRoomMenu:
 	setvar 0x8004, 0x0001
 	@ goto 0x08247610 @ 0x0824758B
 	goto 0x08247610
-	.byte 0x02
+	end
 	@ Recovered proven split event command at 0x08247591
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x08247591 raw_tail=0x2 continuation=0x4; reachability not claimed
 	loadword 0x00, CableClub_Text_NeedTwoMonsForDoubleBattle
@@ -534,13 +495,13 @@ CableClub_EventScript_ShowUnionRoomMenu:
 	callstd 0x04
 	@ goto 0x0824751A @ 0x08247599
 	goto 0x0824751A
-	.byte 0x02
+	end
 	@ ANALYSIS: PROVEN_EVENT_INTERNAL_RANGE addr=0x0824759F size=0xA source=v45_trusted_consumer
 	@ setvar 0x8004, 0x0002 @ 0x0824759F
 	setvar 0x8004, 0x0002
 	@ goto 0x08247610 @ 0x082475A4
 	goto 0x08247610
-	.byte 0x02
+	end
 	@ ANALYSIS: PROVEN_EVENT_INTERNAL_RANGE addr=0x082475AA size=0xD source=v45_trusted_consumer
 	@ loadword 0x00, CableClub_Text_ExplainBattleModes @ 0x082475AA
 	loadword 0x00, CableClub_Text_ExplainBattleModes
@@ -548,7 +509,7 @@ CableClub_EventScript_ShowUnionRoomMenu:
 	callstd 0x04
 	@ goto 0x0824751A @ 0x082475B2
 	goto 0x0824751A
-	.byte 0x02
+	end
 	loadword 0x00, CableClub_Text_AccessRecordCorner
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
@@ -562,8 +523,7 @@ CableClub_EventScript_ShowUnionRoomMenu:
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, CableClub_EventScript_AbortLink
-	.byte 0x25 @ special 0x01A8; no matching SPECIAL_* constant
-	.2byte 0x01A8
+	special HasAtLeastOneBerry
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x08247602
 	setvar 0x8004, 0x0005
@@ -693,12 +653,10 @@ CableClub_EventScript_ShowUnionRoomMenu:
 	goto_if 0x01, .LClosedEvent_082477E7
 	release
 	return
-	.byte 0x25 @ special 0x019D; no matching SPECIAL_* constant
-	.2byte 0x019D
+	special BerryBlenderLinkBecomeLeader
 	waitstate
 	return
-	.byte 0x25 @ special 0x019E; no matching SPECIAL_* constant
-	.2byte 0x019E
+	special BerryBlenderLinkJoinGroup
 	waitstate
 	return
 	messageautoscroll CableClub_Text_DirectYouToYourRoom
@@ -707,8 +665,7 @@ CableClub_EventScript_ShowUnionRoomMenu:
 	closemessage
 	copyvar 0x8007, 0x800F
 	call 0x082478C3
-	.byte 0x25 @ special 0x008E; no matching SPECIAL_* constant
-	.2byte 0x008E
+	special DrawWholeMapView
 	playse 0x0024
 	delay 0x003C
 	applymovement 0x800F, 0x0824702C
@@ -738,8 +695,7 @@ CableClub_EventScript_CheckWirelessClub: @ 0x08247869
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, CableClub_EventScript_ShowAdapterNotConnected
 	fadescreen 0x01
-	.byte 0x25 @ special 0x01A0; no matching SPECIAL_* constant
-	.2byte 0x01A0
+	special ShowWirelessCommunicationScreen
 	waitstate
 	loadword 0x00, CableClub_Text_ParticipantsStepUpToCounter
 	callstd 0x04
@@ -786,9 +742,8 @@ CableClub_EventScript_SetMetatiles_082478FC:
 	@ ANALYSIS: PROVEN_SHARED_MAP_SCRIPT addr=0x0824790F size=0x4 source=16_type5_MapScripts_entries
 	.globl SharedMapScript_0824790F
 SharedMapScript_0824790F:
-	@ special 0x01A1: local SPECIAL_* constant name is not proven
-	.byte 0x25
-	.2byte 0x01A1
+	@ special InitUnionRoom
+	special InitUnionRoom
 	end
 	lock
 	faceplayer
@@ -839,8 +794,7 @@ SharedMapScript_0824790F:
 	goto_if 0x01, 0x08246FE5
 	end
 	setvar 0x8005, 0x0000
-	.byte 0x25 @ special 0x01A9; no matching SPECIAL_* constant
-	.2byte 0x01A9
+	special IsPokemonJumpSpeciesInParty
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x08247B31
 	@ Recovered proven split event command at 0x082479DB
@@ -853,9 +807,8 @@ SharedMapScript_0824790F:
 	fadescreen 0x01
 	@ setvar 0x8005, 0x0000 @ 0x082479E5
 	setvar 0x8005, 0x0000
-	@ special 0x01A4 @ 0x082479EA
-	.byte 0x25
-	.2byte 0x01A4
+	@ special ChooseMonForWirelessMinigame
+	special ChooseMonForWirelessMinigame
 	@ waitstate @ 0x082479ED
 	waitstate
 	@ compare_var_to_value 0x8004, 0x0006 @ 0x082479EE
@@ -876,8 +829,7 @@ SharedMapScript_0824790F:
 	@ end @ 0x08247A13
 	end
 	setvar 0x8005, 0x0001
-	.byte 0x25 @ special 0x01AB; no matching SPECIAL_* constant
-	.2byte 0x01AB
+	special IsDodrioInParty
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, 0x08247B31
 	@ Recovered proven split event command at 0x08247A27
@@ -891,8 +843,7 @@ SharedMapScript_0824790F:
 	callstd 0x04
 	fadescreen 0x01
 	setvar 0x8005, 0x0001
-	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x01A4; no matching SPECIAL_* constant
-	.2byte 0x01A4
+	special ChooseMonForWirelessMinigame
 	waitstate
 	compare_var_to_value 0x8004, 0x0006
 	goto_if 0x04, 0x08246FE5
@@ -979,34 +930,24 @@ SharedMapScript_0824790F:
 	copyvar 0x8007, 0x800F
 	@ call CableClub_EventScript_SetMetatiles_082478E9 @ 0x08247AFC
 	call CableClub_EventScript_SetMetatiles_082478E9
-	@ special 0x008E @ 0x08247B01
-	.byte 0x25
-	.2byte 0x008E
+	@ special DrawWholeMapView
+	special DrawWholeMapView
 	@ playse 0x0024 @ 0x08247B04
 	playse 0x0024
 	@ delay 0x003C @ 0x08247B07
 	delay 0x003C
 	@ applymovement 0x800F, 0x0824702C @ 0x08247B0A
-	.byte 0x4F
-	.2byte 0x800F
-	.4byte CableClub_EventScript_WirelessClubAdjustements + 0xE
+	applymovement 0x800F, CableClub_EventScript_WirelessClubAdjustements + 0xE
 	@ waitmovement 0x0000 @ 0x08247B11
-	.byte 0x51
-	.2byte 0x0000
+	waitmovement 0x0000
 	@ closemessage @ 0x08247B14
 	closemessage
 	@ applymovement 0x00FF, 0x0824703F @ 0x08247B15
-	.byte 0x4F
-	.2byte 0x00FF
-	.4byte CableClub_EventScript_WirelessClubAdjustements + 0x21
+	applymovement 0x00FF, CableClub_EventScript_WirelessClubAdjustements + 0x21
 	@ waitmovement 0x0000 @ 0x08247B1C
-	.byte 0x51
-	.2byte 0x0000
+	waitmovement 0x0000
 	@ hideobjectat 0x00FF, 0x00, 0x00 @ 0x08247B1F
-	.byte 0x59
-	.2byte 0x00FF
-	.byte 0x00
-	.byte 0x00
+	hideobjectat 0x00FF, 0x0000
 	@ release @ 0x08247B24
 	release
 	@ waitstate @ 0x08247B25
@@ -1041,15 +982,12 @@ SharedMapScript_0824790F:
 	callstd 0x04
 	return
 	lockall
-	.byte 0x25 @ special 0x01AA; no matching SPECIAL_* constant
-	.2byte 0x01AA
+	special ShowPokemonJumpRecords
 	waitstate
 	releaseall
 	end
 	lockall
-	.byte 0x25 @ special 0x01AC; no matching SPECIAL_* constant
-	.2byte 0x01AC
+	special ShowDodrioBerryPickingRecords
 	waitstate
 	releaseall
 	end
-

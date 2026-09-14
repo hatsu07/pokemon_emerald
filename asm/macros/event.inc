@@ -260,12 +260,21 @@
 @ BATCH102_SHARED_SPECIAL_FUNCTION_IDS
 @ ROM-proven gSpecials IDs with unique semantic ELF function symbols.
 .set SPECIAL_HealPlayerParty, 0x0000
+.set SPECIAL_SetCableClubWarp, 0x0001
+.set SPECIAL_ReturnFromLinkRoom, 0x0003
+.set SPECIAL_CleanupLinkRoomState, 0x0004
+.set SPECIAL_ExitLinkRoom, 0x0005
 .set SPECIAL_CheckPlayerHasSecretBase, 0x0007
+.set SPECIAL_RecordMixingPlayerSpotTriggered, 0x001B
 .set SPECIAL_CloseLink, 0x001F
+.set SPECIAL_ColosseumPlayerSpotTriggered, 0x0020
+.set SPECIAL_PlayerEnteredTradeSeat, 0x0021
 .set SPECIAL_SpawnLinkPartnerEventObject, 0x0026
 .set SPECIAL_SavePlayerParty, 0x0027
 .set SPECIAL_LoadPlayerParty, 0x0028
 .set SPECIAL_ChooseHalfPartyForBattle, 0x0029
+.set SPECIAL_sp02A_crash_sound, 0x002A
+.set SPECIAL_HasEnoughMonsForDoubleBattle, 0x003D
 .set SPECIAL_TurnOffTVScreen, 0x003E
 .set SPECIAL_InterviewBefore, 0x0043
 .set SPECIAL_InterviewAfter, 0x0044
@@ -314,6 +323,7 @@
 .set SPECIAL_ShowDaycareLevelMenu, 0x00BD
 .set SPECIAL_GetDaycareCost, 0x00BF
 .set SPECIAL_EggHatch, 0x00C2
+.set SPECIAL_ShowLinkBattleRecords, 0x00C4
 .set SPECIAL_SubtractMoneyFromVar0x8005, 0x00C6
 .set SPECIAL_sp0C8_whiteout_maybe, 0x00C8
 .set SPECIAL_RotatingGate_InitPuzzle, 0x00C9
@@ -347,6 +357,8 @@
 .set SPECIAL_WaitWeather, 0x011B
 .set SPECIAL_BufferEReaderTrainerName, 0x011C
 .set SPECIAL_GiveLeadMonEffortRibbon, 0x0124
+.set SPECIAL_Special_FaceSelectedObjectToPlayer, 0x0126
+.set SPECIAL_Special_ClearSelectedObjectHeldMovement, 0x0127
 .set SPECIAL_InitRoamer, 0x0128
 .set SPECIAL_SetSootopolisGymCrackedIceMetatiles, 0x0134
 .set SPECIAL_SetEReaderTrainerGfxId, 0x0141
@@ -358,6 +370,16 @@
 .set SPECIAL_ShowMapNamePopup, 0x0197
 .set SPECIAL_BerryBlenderLinkBecomeLeader, 0x019D
 .set SPECIAL_BerryBlenderLinkJoinGroup, 0x019E
+.set SPECIAL_UnionRoomSpecial, 0x019F
+.set SPECIAL_ShowWirelessCommunicationScreen, 0x01A0
+.set SPECIAL_InitUnionRoom, 0x01A1
+.set SPECIAL_ChooseMonForWirelessMinigame, 0x01A4
+.set SPECIAL_Script_ResetUnionRoomTrade, 0x01A5
+.set SPECIAL_HasAtLeastOneBerry, 0x01A8
+.set SPECIAL_IsPokemonJumpSpeciesInParty, 0x01A9
+.set SPECIAL_ShowPokemonJumpRecords, 0x01AA
+.set SPECIAL_IsDodrioInParty, 0x01AB
+.set SPECIAL_ShowDodrioBerryPickingRecords, 0x01AC
 .set SPECIAL_DisplayBerryPowderVendorMenu, 0x01CC
 .set SPECIAL_RemoveBerryPowderVendorMenu, 0x01CD
 .set SPECIAL_TakeBerryPowder, 0x01CF
