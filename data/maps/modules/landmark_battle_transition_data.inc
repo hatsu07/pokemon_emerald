@@ -433,10 +433,11 @@ sLandmarkList_08598C5C: @ 0x08598C5C
 	.4byte sLandmarkInfo_08598A20
 	.4byte sLandmarkInfo_08598A98
 	.4byte 0
-	@ pret/pokeemerald-jp direct xref for 0x08598C68: landmark.s: GetLandmarks
-	.globl gLandmarkData_08598C68
-gLandmarkData_08598C68: @ 0x08598C68
-	@ analyzed canonical ROM range 0x08598C68-0x08598DDF
+	@ Landmark lookup table used by GetLandmarks.
+	@ Upstream canonical: static const struct LandmarkList sLandmarkLists[].
+	@ This split-ASM tree keeps global linkage for the C consumer.
+	.globl sLandmarkLists
+sLandmarkLists: @ 0x08598C68
 .macro landmark_table_entry mapsec, idx, candidates
 	.byte \mapsec, \idx
 	@ ANALYSIS: ZERO_PADDING size=0x2
@@ -495,6 +496,9 @@ gLandmarkData_08598C68: @ 0x08598C68
 	.byte 0xD5, 0
 	.2byte 0
 	.4byte 0
+	.if (. - sLandmarkLists) != 0x178
+	.error "sLandmarkLists must remain 0x178 bytes"
+	.endif
 .purgem landmark_table_entry
 	@ pret/pokeemerald-jp direct xref for 0x08598DE0: battle_transition.s: Phase2_BigPokeball_Func1
 	@ analyzed canonical ROM range 0x08598DE0-0x0859935F

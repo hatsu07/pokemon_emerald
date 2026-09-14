@@ -18,9 +18,7 @@ struct LandmarkListJP
     const struct LandmarkJP *const *landmarks;
 };
 
-extern const struct LandmarkListJP gLandmarkData_08598C68[];
-
-#define sLandmarkLists gLandmarkData_08598C68
+extern const struct LandmarkListJP sLandmarkLists[];
 
 u8 FlagGet(u16 flag);
 
