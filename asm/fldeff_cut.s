@@ -623,7 +623,7 @@ _080D349C: .4byte sFldeffCutWork3
 _080D34A0: .4byte sCutGrassSpriteArrayPtr
 _080D34A4: .4byte gSprites
 _080D34A8: .4byte gPlayerAvatar
-_080D34AC: .4byte gFldeffCutData_085571C8
+_080D34AC: .4byte sSpriteTemplate_CutGrass
 	thumb_func_end FldEff_CutGrass
 
 	thumb_func_start SetCutGrassMetatile
