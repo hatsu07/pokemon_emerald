@@ -1,6 +1,7 @@
 	@ pret/pokeemerald-jp direct xref for 0x08579ED8: easy_chat.s: GetEasyChatWordGroupName, BufferEasyChatWordGroupName
-	.globl gEasyChatData_08579ED8
-gEasyChatData_08579ED8: @ 0x08579ED8
+	.globl sEasyChatGroupNamePointers
+sEasyChatGroupNamePointers: @ 0x08579ED8
+	@ upstream sEasyChatGroupNamePointers: 22 Easy Chat group-name pointers
 	@ confirmed contiguous ROM pointer table: 22 entries from this address
 	@ analyzed canonical ROM range 0x08579ED8-0x08579F2F
 	@ pointer/nullable table
@@ -27,15 +28,17 @@ gEasyChatData_08579ED8: @ 0x08579ED8
 	.4byte gText_EasyChatGroupTrendySaying @ +0x50
 	.4byte gText_EasyChatGroupPokemon2 @ +0x54
 	@ pret/pokeemerald-jp direct xref for 0x08579F30: easy_chat.s: CopyEasyChatWord, GetEasyChatWordStringLength
-	.globl gEasyChatData_08579F30
-gEasyChatData_08579F30: @ 0x08579F30
+	.globl gText_ThreeQuestionMarks_Copy_EasyChat
+gText_ThreeQuestionMarks_Copy_EasyChat: @ 0x08579F30
+	@ JP local copy of upstream gText_ThreeQuestionMarks used for invalid Easy Chat words
 	@ analyzed canonical ROM range 0x08579F30-0x08579F33
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0xAC, 0xAC, 0xAC, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x08579F34: easy_chat.s: GetFooterOptionXOffset
-	.globl gEasyChatData_08579F34
-gEasyChatData_08579F34: @ 0x08579F34
+	.globl sRestrictedWordSpecies
+sRestrictedWordSpecies: @ 0x08579F34
+	@ upstream restricted Easy Chat species list; JP payload contains Deoxys (0x019A) plus alignment
 	@ analyzed canonical ROM range 0x08579F34-0x08579F37
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4

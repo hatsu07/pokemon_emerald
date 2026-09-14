@@ -9612,7 +9612,7 @@ CopyEasyChatWord:
 	ldr r1, _0811F198
 	b _0811F1AE
 	.align 2, 0
-_0811F198: .4byte gEasyChatData_08579F30
+_0811F198: .4byte gText_ThreeQuestionMarks_Copy_EasyChat
 _0811F19C:
 	ldr r0, _0811F1B8
 	cmp r4, r0
@@ -9753,7 +9753,7 @@ _0811F29A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0811F2A0: .4byte gEasyChatData_08579F30
+_0811F2A0: .4byte gText_ThreeQuestionMarks_Copy_EasyChat
 	thumb_func_end GetEasyChatWordStringLength
 
 	thumb_func_start CanPhraseFitInXRowsYCols
@@ -10676,7 +10676,7 @@ _0811F970:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0811F97C: .4byte gEasyChatData_08579ED8
+_0811F97C: .4byte sEasyChatGroupNamePointers
 	thumb_func_end BufferEasyChatWordGroupName
 
 	thumb_func_start GetEasyChatWordGroupName
@@ -10688,7 +10688,7 @@ GetEasyChatWordGroupName:
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
-_0811F98C: .4byte gEasyChatData_08579ED8
+_0811F98C: .4byte sEasyChatGroupNamePointers
 	thumb_func_end GetEasyChatWordGroupName
 
 	thumb_func_start CopyEasyChatWordPadded
@@ -11233,7 +11233,7 @@ _0811FD96:
 	movs r0, #1
 	b _0811FDAE
 	.align 2, 0
-_0811FDA0: .4byte gEasyChatData_08579F34
+_0811FDA0: .4byte sRestrictedWordSpecies
 _0811FDA4:
 	adds r1, #2
 	adds r2, #1
