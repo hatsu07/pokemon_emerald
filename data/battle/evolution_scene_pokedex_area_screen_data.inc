@@ -154,8 +154,10 @@ sBgAnim_Outer_Tilemap:
 	.error "sBgAnim_Outer_Tilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08594D50: evolution_scene.s: InitMovingBackgroundTask
-	.globl gEvolutionSceneData_08594D50
-gEvolutionSceneData_08594D50: @ 0x08594D50
+	.globl sBgAnim_Intro_Pal
+sBgAnim_Intro_Pal: @ 0x08594D50
+	@ upstream evolution background intro palette begins here
+	@ raw 0x6A0 region also preserves following unused_2/unused_3/unused_4 palettes
 	@ analyzed canonical ROM range 0x08594D50-0x085953EF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6A0 bytes=1696
@@ -266,8 +268,9 @@ gEvolutionSceneData_08594D50: @ 0x08594D50
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085953F0: evolution_scene.s: InitMovingBgValues
-	.globl gEvolutionSceneData_085953F0
-gEvolutionSceneData_085953F0: @ 0x085953F0
+	.globl sBgAnim_Pal
+sBgAnim_Pal: @ 0x085953F0
+	@ upstream 32-color BGR555 palette used to build the moving background palette
 	@ analyzed canonical ROM range 0x085953F0-0x0859542F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x40 bytes=64

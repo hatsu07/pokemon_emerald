@@ -4040,7 +4040,7 @@ _0813FF26:
 	b _0813FF52
 	.align 2, 0
 _0813FF34: .4byte sTaskWork1
-_0813FF38: .4byte gEvolutionSceneData_08595475
+_0813FF38: .4byte sBgAnim_PaletteControl
 _0813FF3C:
 	ldr r0, _0813FF68
 	lsls r1, r1, #5
@@ -4241,8 +4241,8 @@ _0814009E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081400C0: .4byte gEvolutionSceneData_085953F0
-_081400C4: .4byte gEvolutionSceneData_08595485
+_081400C0: .4byte sBgAnim_Pal
+_081400C4: .4byte sBgAnim_PalIndexes
 	thumb_func_end InitMovingBgValues
 
 	thumb_func_start InitMovingBackgroundTask
@@ -4319,7 +4319,7 @@ _081400F4:
 	bl ShowBg
 	b _081401A6
 	.align 2, 0
-_08140174: .4byte gEvolutionSceneData_08594D50
+_08140174: .4byte sBgAnim_Intro_Pal
 _08140178: .4byte sBgAnim_Gfx
 _0814017C: .4byte sBgAnim_Inner_Tilemap
 _08140180: .4byte sBgAnim_Outer_Tilemap

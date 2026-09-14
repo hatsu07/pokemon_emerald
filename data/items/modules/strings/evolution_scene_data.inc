@@ -1,13 +1,15 @@
 	@ pret/pokeemerald-jp direct xref for 0x08595475: evolution_scene.s: Task_UpdateBgPalette
-	.globl gEvolutionSceneData_08595475
-gEvolutionSceneData_08595475: @ 0x08595475
+	.globl sBgAnim_PaletteControl
+sBgAnim_PaletteControl: @ 0x08595475
+	@ upstream 4x4 u8 control rows: start index, end index, cycles, delay
 	@ analyzed canonical ROM range 0x08595475-0x08595484
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0C00, 0x0601, 0x240D, 0x0205, 0x180D, 0x0201, 0x3125, 0x0601
 	@ pret/pokeemerald-jp direct xref for 0x08595485: evolution_scene.s: InitMovingBgValues
-	.globl gEvolutionSceneData_08595485
-gEvolutionSceneData_08595485: @ 0x08595485
+	.globl sBgAnim_PalIndexes
+sBgAnim_PalIndexes: @ 0x08595485
+	@ upstream 50x16 u8 indexes into sBgAnim_Pal; 3 trailing alignment bytes preserved
 	@ analyzed canonical ROM range 0x08595485-0x085957A7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x323 bytes=803
