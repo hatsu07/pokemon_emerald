@@ -1,9 +1,10 @@
 	@ pret/pokeemerald-jp direct xref for 0x0890EF58: libgcc.s: __divdi3
-	.globl gLibgccData_0890EF58
-gLibgccData_0890EF58: @ 0x0890EF58
-	@ analyzed canonical ROM range 0x0890EF58-0x0890F057
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x100 entries=128
+	.globl sDivdi3ClzTable
+sDivdi3ClzTable: @ 0x0890EF58
+	@ semantic table range 0x0890EF58-0x0890F057 (256 bytes)
+	@ GCC __clz_tab[256] lookup copy used by __divdi3
+	@ byte values are bit lengths: 0,1,2,2,3,3,3,3,...,8
+	@ ANALYSIS: GCC_CLZ_U8_TABLE size=0x100 entries=256
 	.2byte 0x0100, 0x0202, 0x0303, 0x0303, 0x0404, 0x0404, 0x0404, 0x0404
 	.2byte 0x0505, 0x0505, 0x0505, 0x0505, 0x0505, 0x0505, 0x0505, 0x0505
 	.2byte 0x0606, 0x0606, 0x0606, 0x0606, 0x0606, 0x0606, 0x0606, 0x0606
@@ -21,11 +22,12 @@ gLibgccData_0890EF58: @ 0x0890EF58
 	.2byte 0x0808, 0x0808, 0x0808, 0x0808, 0x0808, 0x0808, 0x0808, 0x0808
 	.2byte 0x0808, 0x0808, 0x0808, 0x0808, 0x0808, 0x0808, 0x0808, 0x0808
 	@ pret/pokeemerald-jp direct xref for 0x0890F058: libgcc.s: __udivdi3
-	.globl gLibgccData_0890F058
-gLibgccData_0890F058: @ 0x0890F058
-	@ analyzed canonical ROM range 0x0890F058-0x0890F15B
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x104 entries=130
+	.globl sUdivdi3ClzTable
+sUdivdi3ClzTable: @ 0x0890F058
+	@ semantic table range 0x0890F058-0x0890F157 (256 bytes); 0x0890F158-0x0890F15B opaque
+	@ GCC __clz_tab[256] lookup copy used by __udivdi3
+	@ first 0x100 bytes are the canonical table; trailing 4 bytes remain opaque
+	@ ANALYSIS: GCC_CLZ_U8_TABLE size=0x100 entries=256 + opaque tail 0x4
 	.2byte 0x0100, 0x0202, 0x0303, 0x0303, 0x0404, 0x0404, 0x0404, 0x0404
 	.2byte 0x0505, 0x0505, 0x0505, 0x0505, 0x0505, 0x0505, 0x0505, 0x0505
 	.2byte 0x0606, 0x0606, 0x0606, 0x0606, 0x0606, 0x0606, 0x0606, 0x0606
