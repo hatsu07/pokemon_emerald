@@ -311,7 +311,7 @@ ShowSafariBallsWindow:
 	bx r0
 	.align 2, 0
 _0809EF88: .4byte sSafariBallsWindowId
-_0809EF8C: .4byte gStartMenuData_084E8B94
+_0809EF8C: .4byte sWindowTemplate_SafariBalls
 _0809EF90: .4byte gStringVar1
 _0809EF94: .4byte gNumSafariBalls
 _0809EF98: .4byte gStringVar4
@@ -336,7 +336,7 @@ ShowPyramidFloorWindow:
 _0809EFB8: .4byte gSaveBlock2Ptr
 _0809EFBC: .4byte 0x00000CB2
 _0809EFC0: .4byte sBattlePyramidFloorWindowId
-_0809EFC4: .4byte gStartMenuData_084E8C24
+_0809EFC4: .4byte sWindowTemplate_PyramidPeak
 _0809EFC8:
 	ldr r4, _0809F02C
 	ldr r0, _0809F030
@@ -384,7 +384,7 @@ _0809EFCC:
 	bx r0
 	.align 2, 0
 _0809F02C: .4byte sBattlePyramidFloorWindowId
-_0809F030: .4byte gStartMenuData_084E8C1C
+_0809F030: .4byte sWindowTemplate_PyramidFloor
 _0809F034: .4byte gStringVar1
 _0809F038: .4byte sPyramidFloorNames
 _0809F03C: .4byte gSaveBlock2Ptr
@@ -473,7 +473,7 @@ _0809F0B2:
 	bl PrintPlayerNameOnWindow
 	b _0809F130
 	.align 2, 0
-_0809F0F0: .4byte gStartMenuData_084E8C2C
+_0809F0F0: .4byte sStartMenuItems
 _0809F0F4: .4byte gStringVar4
 _0809F0F8: .4byte sCurrentStartMenuActions
 _0809F0FC: .4byte StartMenuPlayerNameCallback
@@ -903,7 +903,7 @@ _0809F40C:
 	.align 2, 0
 _0809F448: .4byte gMain
 _0809F44C: .4byte sStartMenuCursorPos
-_0809F450: .4byte gStartMenuData_084E8C2C
+_0809F450: .4byte sStartMenuItems
 _0809F454: .4byte sCurrentStartMenuActions
 _0809F458: .4byte StartMenuPokedexCallback
 _0809F45C: .4byte sRuntimeWork22
@@ -2148,8 +2148,8 @@ _0809FD64: .4byte 0x81000800
 	bl Menu_LoadStdPalAt
 	b _0809FDD4
 	.align 2, 0
-_0809FDA4: .4byte gStartMenuData_084E8C94
-_0809FDA8: .4byte gStartMenuData_084E8C98
+_0809FDA4: .4byte sBgTemplates_LinkBattleSave
+_0809FDA8: .4byte sWindowTemplates_LinkBattleSave
 .LInitSaveWindowAfterLinkBattle_Case3:
 	movs r0, #0
 	bl ShowBg
@@ -2549,7 +2549,7 @@ _080A00B6:
 	bl AddTextPrinterParameterized
 	b _080A0130
 	.align 2, 0
-_080A00F4: .4byte gStartMenuData_084E8CA8
+_080A00F4: .4byte sSaveInfoWindowTemplate
 _080A00F8: .4byte 0x861
 _080A00FC: .4byte 0xFFFFFF00
 _080A0100: .4byte sSaveInfoWindowId

@@ -10,8 +10,9 @@ gText_SafariBallStock: @ 0x084E8B84
 	.space 0x10 - (. - gText_SafariBallStock)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x084E8B94: start_menu.s: ShowSafariBallsWindow
-	.globl gStartMenuData_084E8B94
-gStartMenuData_084E8B94: @ 0x084E8B94
+	.globl sWindowTemplate_SafariBalls
+sWindowTemplate_SafariBalls: @ 0x084E8B94
+	@ upstream role: sWindowTemplate_SafariBalls; JP dimensions preserved
 	@ analyzed canonical ROM range 0x084E8B94-0x084E8B9B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
