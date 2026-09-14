@@ -58,7 +58,7 @@ struct SaveBlock1RoamerJP
 extern struct SaveBlock1RoamerJP *gSaveBlock1Ptr;
 extern struct Pokemon gEnemyParty[];
 extern u16 gSpecialVar_0x8004;
-extern const u8 gRoamerData_085ADB74[21][6];
+extern const u8 sRoamerLocations[21][6];
 extern u8 sLocationHistory[3][2];
 extern u8 sRoamerLocation[2];
 
@@ -110,7 +110,7 @@ void CreateInitialRoamerMon(bool16 createLatios)
     ROAMER->smart = GetMonData(&gEnemyParty[0], MON_DATA_SMART);
     ROAMER->tough = GetMonData(&gEnemyParty[0], MON_DATA_TOUGH);
     sRoamerLocation[0] = 0;
-    sRoamerLocation[1] = gRoamerData_085ADB74[Random() % 20][0];
+    sRoamerLocation[1] = sRoamerLocations[Random() % 20][0];
 }
 
 void InitRoamer(void)
@@ -138,7 +138,7 @@ void RoamerMoveToOtherLocationSet(void)
     sRoamerLocation[0] = 0;
     while (1)
     {
-        mapNum = gRoamerData_085ADB74[Random() % 20][0];
+        mapNum = sRoamerLocations[Random() % 20][0];
         if (sRoamerLocation[1] != mapNum)
         {
             sRoamerLocation[1] = mapNum;
@@ -160,12 +160,12 @@ void RoamerMove(void)
             return;
         while (locSet < 20)
         {
-            if (sRoamerLocation[1] == gRoamerData_085ADB74[locSet][0])
+            if (sRoamerLocation[1] == sRoamerLocations[locSet][0])
             {
                 u8 mapNum;
                 while (1)
                 {
-                    mapNum = gRoamerData_085ADB74[locSet][(Random() % 5) + 1];
+                    mapNum = sRoamerLocations[locSet][(Random() % 5) + 1];
                     if (!(sLocationHistory[2][0] == 0
                        && sLocationHistory[2][1] == mapNum)
                        && mapNum != 0xFF)
