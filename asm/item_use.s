@@ -1414,7 +1414,7 @@ _080FE31E:
 	bx r0
 	.align 2, 0
 _080FE324: .4byte gObjectEvents
-_080FE328: .4byte gItemUseData_085C958E
+_080FE328: .4byte gText_ItemFinderNearby
 _080FE32C: .4byte Task_CloseItemfinderMessage
 	thumb_func_end Task_HiddenItemNearby
 

@@ -10,15 +10,17 @@ sText_CantDismountBike: @ 0x085C957F
 	.if (. - sText_CantDismountBike) < 0xf
 	.space 0xf - (. - sText_CantDismountBike)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085C958E: item_use.s: Task_HiddenItemNearby
-	.globl gItemUseData_085C958E
-gItemUseData_085C958E: @ 0x085C958E
-	@ analyzed canonical ROM range 0x085C958E-0x085C95B5
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x28 bytes=40
+	@ Itemfinder response shown when a hidden item is nearby.
+	@ Upstream canonical: const u8 gText_ItemFinderNearby[].
+	@ JP encoded payload is retained byte-for-byte; no text re-encoding in this batch.
+	.globl gText_ItemFinderNearby
+gText_ItemFinderNearby: @ 0x085C958E
 	.byte 0x05, 0x50, 0xAB, 0xFE, 0x6F, 0x5C, 0x7E, 0x37, 0x00, 0x1A, 0x2E, 0x19, 0x03, 0x00, 0x0C, 0x13
 	.byte 0x02, 0x29, 0x40, 0xAB, 0xFB, 0x11, 0x06, 0x08, 0x16, 0x00, 0x45, 0x03, 0x39, 0x37, 0x00, 0x03
 	.byte 0x1F, 0x50, 0x13, 0x29, 0xAB, 0xFC, 0x09, 0xFF
+	.if (. - gText_ItemFinderNearby) != 0x28
+	.error "gText_ItemFinderNearby must remain 0x28 bytes"
+	.endif
 
 	@ src/item_use.c:90 sText_ItemFinderOnTop
 	.globl sText_ItemFinderOnTop
