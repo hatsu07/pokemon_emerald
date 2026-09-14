@@ -539,8 +539,6 @@ sBallCatchBonuses:
 	.byte 0, 0, 0 @ alignment
 
 	@ pret/pokeemerald-jp direct xref for 0x082ECE18: battle_gfx_sfx_util.s: ChooseMoveAndTargetInBattlePalace
-	.globl gBattleGfxSfxUtilData_082ECE18
-gBattleGfxSfxUtilData_082ECE18:
 	.globl gBattlePalaceNatureToMoveGroupLikelihood
 gBattlePalaceNatureToMoveGroupLikelihood: @ 0x082ECE18
 	@ ANALYSIS: SEMANTIC_NUMERIC_BATTLE_PALACE_NATURE_TABLE

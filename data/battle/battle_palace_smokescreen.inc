@@ -2,8 +2,6 @@
 @ ROM 0x082ECF8C-0x082ED04F.
 
 	@ pret/pokeemerald-jp direct xref for 0x082ECF8C: battle_gfx_sfx_util.s: BattlePalaceGetTargetRetValue
-	.globl gBattleGfxSfxUtilData_082ECF8C
-gBattleGfxSfxUtilData_082ECF8C:
 	.globl gBattlePalaceNatureToMoveTarget
 gBattlePalaceNatureToMoveTarget: @ 0x082ECF8C
 	.byte 0 @ NATURE_HARDY: PALACE_TARGET_STRONGER
@@ -95,8 +93,6 @@ sSmokescreenImpactSpriteTemplate:
 	.4byte SpriteCB_SmokescreenImpact @ callback
 
 	@ pret/pokeemerald-jp direct xref for 0x082ED028: battle_gfx_sfx_util.s: LoadAndCreateEnemyShadowSprites
-	.globl gBattleGfxSfxUtilData_082ED028
-gBattleGfxSfxUtilData_082ED028:
 	.globl gSpriteSheet_EnemyShadow
 gSpriteSheet_EnemyShadow: @ 0x082ED028
 	.4byte gEnemyMonShadow_Gfx
@@ -108,8 +104,6 @@ sOamData_EnemyShadow: @ 0x082ED030
 	.2byte 0x0000
 
 	@ pret/pokeemerald-jp direct xref for 0x082ED038: battle_gfx_sfx_util.s: LoadAndCreateEnemyShadowSprites
-	.globl gBattleGfxSfxUtilData_082ED038
-gBattleGfxSfxUtilData_082ED038:
 	.globl gSpriteTemplate_EnemyShadow
 gSpriteTemplate_EnemyShadow: @ 0x082ED038
 	.2byte 0xD759, 0xD6FF
