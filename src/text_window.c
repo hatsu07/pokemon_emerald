@@ -28,10 +28,10 @@ struct SaveBlock2TextWindowJP
 
 extern struct SaveBlock2TextWindowJP *gSaveBlock2Ptr;
 
-extern const u8 gTextWindowData_084E85E0[];
-extern const u16 gTextWindowData_084E87A0[][16];
-extern const u16 gTextWindowData_084E8840[];
-extern const struct TilesPal gTextWindowData_084E8860[];
+extern const u8 gMessageBoxFrameTiles[];
+extern const u16 sTextWindowPalettes[][16];
+extern const u16 gOverworldTextboxPalette[];
+extern const struct TilesPal sWindowFrames[];
 
 u32 GetWindowAttribute(u8 windowId, u8 attributeId);
 void LoadBgTiles(u8 bg, const void *src, u16 size, u16 destOffset);
@@ -46,15 +46,15 @@ void LoadWindowGfx(u8 windowId, u8 frameId, u16 destOffset, u8 palOffset);
 const struct TilesPal *GetWindowFrameTilesPal(u8 id)
 {
     if (id >= WINDOW_FRAMES_COUNT)
-        return &gTextWindowData_084E8860[0];
+        return &sWindowFrames[0];
     else
-        return &gTextWindowData_084E8860[id];
+        return &sWindowFrames[id];
 }
 
 void LoadMessageBoxGfx(u8 windowId, u16 destOffset, u8 palOffset)
 {
     LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG),
-                gTextWindowData_084E85E0,
+                gMessageBoxFrameTiles,
                 0x1C0,
                 destOffset);
     LoadPalette(GetOverworldTextboxPalettePtr(), palOffset, PLTT_SIZE_4BPP);
@@ -68,10 +68,10 @@ void LoadUserWindowBorderGfx_(u8 windowId, u16 destOffset, u8 palOffset)
 void LoadWindowGfx(u8 windowId, u8 frameId, u16 destOffset, u8 palOffset)
 {
     LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG),
-                gTextWindowData_084E8860[frameId].tiles,
+                sWindowFrames[frameId].tiles,
                 0x120,
                 destOffset);
-    LoadPalette(gTextWindowData_084E8860[frameId].pal,
+    LoadPalette(sWindowFrames[frameId].pal,
                 palOffset,
                 PLTT_SIZE_4BPP);
 }
@@ -159,18 +159,18 @@ const u16 *stdpal_get(u8 id)
         break;
     }
 
-    return (const u16 *)gTextWindowData_084E87A0 + id;
+    return (const u16 *)sTextWindowPalettes + id;
 }
 
 const u16 *GetOverworldTextboxPalettePtr(void)
 {
-    return gTextWindowData_084E8840;
+    return gOverworldTextboxPalette;
 }
 
 void LoadUserWindowBorderGfxOnBg(u8 bg, u16 destOffset, u8 palOffset)
 {
     LoadBgTiles(bg,
-                gTextWindowData_084E8860[gSaveBlock2Ptr->options >> 3].tiles,
+                sWindowFrames[gSaveBlock2Ptr->options >> 3].tiles,
                 0x120,
                 destOffset);
     LoadPalette(GetWindowFrameTilesPal(gSaveBlock2Ptr->options >> 3)->pal,

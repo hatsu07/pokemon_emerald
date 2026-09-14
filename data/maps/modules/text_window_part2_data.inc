@@ -1,6 +1,5 @@
 	@ pret/pokeemerald-jp direct xref for 0x084E85E0: text_window.s: LoadMessageBoxGfx
-	.globl gTextWindowData_084E85E0
-gTextWindowData_084E85E0: @ 0x084E85E0
+	.globl gMessageBoxFrameTiles
 gMessageBoxFrameTiles: @ 0x084E85E0
 	@ Message box frame graphics loaded by LoadMessageBoxGfx; 14 4bpp tiles (0x1C0 bytes).
 	@ Editable 56x16 indexed PNG; canonical 7x2 tile message-box sheet.
@@ -9,8 +8,9 @@ gMessageBoxFrameTiles: @ 0x084E85E0
 	.error "gMessageBoxFrameTiles must be 0x1C0 bytes"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x084E87A0: text_window.s: stdpal_get
-	.globl gTextWindowData_084E87A0
-gTextWindowData_084E87A0: @ 0x084E87A0
+	.globl sTextWindowPalettes
+sTextWindowPalettes: @ 0x084E87A0
+	@ upstream 5x16 text-window palettes; individual gStandardTextPalette_0..4 aliases preserved
 	@ Standard text palettes returned by stdpal_get; 5 entries.
 gStandardTextPalette_0: @ 0x084E87A0
 	rodata_rgb5 14, 25, 20 @ [00] raw=0x532E
@@ -98,8 +98,7 @@ gStandardTextPalette_4: @ 0x084E8820
 	rodata_rgb5 28, 28, 29 @ [14] raw=0x779C
 	rodata_rgb5  8, 11, 13 @ [15] raw=0x3568
 	@ pret/pokeemerald-jp direct xref for 0x084E8840: text_window.s: GetOverworldTextboxPalettePtr
-	.globl gTextWindowData_084E8840
-gTextWindowData_084E8840: @ 0x084E8840
+	.globl gOverworldTextboxPalette
 	@ Palette returned by GetOverworldTextboxPalettePtr.
 gOverworldTextboxPalette: @ 0x084E8840
 	rodata_rgb5 14, 25, 20 @ [00] raw=0x532E
@@ -119,8 +118,9 @@ gOverworldTextboxPalette: @ 0x084E8840
 	rodata_rgb5  0, 25, 23 @ [14] raw=0x5F20
 	rodata_rgb5  9, 14, 20 @ [15] raw=0x51C9
 	@ pret/pokeemerald-jp direct xref for 0x084E8860: text_window.s: GetWindowFrameTilesPal, LoadWindowGfx, LoadUserWindowBorderGfxOnBg
-	.globl gTextWindowData_084E8860
-gTextWindowData_084E8860: @ 0x084E8860
+	.globl sWindowFrames
+sWindowFrames: @ 0x084E8860
+	@ upstream 20-entry TilesPal table indexed by the saved window-frame option
 	@ 20-entry table of {tiles, palette} pairs indexed by window frame type.
 	.4byte gTextWindowFrameTiles_0
 	.4byte gTextWindowFramePalette_0
