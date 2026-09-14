@@ -268,7 +268,7 @@ RtcGetInfo:
 	b _0802EF16
 	.align 2, 0
 _0802EF08: .4byte sRtcWork1
-_0802EF0C: .4byte gRtcData_082D254C
+_0802EF0C: .4byte sRtcDummy
 _0802EF10:
 	adds r0, r2, #0
 	bl RtcGetRawInfo
