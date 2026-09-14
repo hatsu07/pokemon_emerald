@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x085F79B4: pokenav_match_call_data.s: MatchCallFlagGetByIndex, MatchCallMapSecGetByIndex, MatchCall_GetMessage, MatchCall_GetRematchTableIdx, MatchCall_IsRematchable (+2 more)
-	.globl gPokenavMatchCallDataData_085F79B4
-gPokenavMatchCallDataData_085F79B4: @ 0x085F79B4
+	.globl sMatchCallHeaders
+sMatchCallHeaders: @ 0x085F79B4
 	@ analyzed canonical ROM range 0x085F79B4-0x085F7A07
 	@ pointer/nullable table
 	@ ANALYSIS: POINTER_TABLE entries=21 size=0x54
@@ -75,8 +75,8 @@ sMatchCall_GetNameAndDescFunctions: @ 0x085F7A80
 	.4byte MatchCall_GetNameAndDesc_Type4
 	.4byte MatchCall_GetNameAndDesc_Type0
 	@ pret/pokeemerald-jp direct xref for 0x085F7A94: pokenav_match_call_data.s: MatchCall_HasCheckPage, MatchCall_GetOverrideFlavorText, MatchCall_GetOverrideFacilityClass
-	.globl gPokenavMatchCallDataData_085F7A94
-gPokenavMatchCallDataData_085F7A94: @ 0x085F7A94
+	.globl sCheckPageOverrides
+sCheckPageOverrides: @ 0x085F7A94
 	@ analyzed canonical ROM range 0x085F7A94-0x085F7AF3
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
