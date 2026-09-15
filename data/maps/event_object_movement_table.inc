@@ -318,9 +318,9 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_JP_197 @ OBJ_EVENT_GFX index 197
 	.4byte gObjectEventGraphicsInfo_JP_198 @ OBJ_EVENT_GFX index 198
 	.4byte gObjectEventGraphicsInfo_Fossil @ OBJ_EVENT_GFX index 199
-	.4byte gObjectEventGraphicsInfo_JP_200 @ OBJ_EVENT_GFX index 200
-	.4byte gObjectEventGraphicsInfo_JP_201 @ OBJ_EVENT_GFX index 201
-	.4byte gObjectEventGraphicsInfo_JP_202 @ OBJ_EVENT_GFX index 202
+	.4byte gObjectEventGraphicsInfo_Regirock @ OBJ_EVENT_GFX index 200
+	.4byte gObjectEventGraphicsInfo_Regice @ OBJ_EVENT_GFX index 201
+	.4byte gObjectEventGraphicsInfo_Registeel @ OBJ_EVENT_GFX index 202
 	.4byte gObjectEventGraphicsInfo_Skitty @ OBJ_EVENT_GFX index 203
 	.4byte gObjectEventGraphicsInfo_JP_204 @ OBJ_EVENT_GFX index 204
 	.4byte gObjectEventGraphicsInfo_JP_205 @ OBJ_EVENT_GFX index 205

@@ -3697,14 +3697,14 @@ gObjectEventGraphicsInfo_JP_222: @ 0x084E39EC
 	.globl gObjectEventGraphicsInfo_Fossil
 gObjectEventGraphicsInfo_Fossil: @ 0x084E3A10
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0080, 16, 16, 0x42, 0, sObjectEventOam_16x16, sObjectEventSubspriteTables_16x16, sObjectEventAnimTable_084E1500, sSpriteFrameImages_Fossil, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_200
-gObjectEventGraphicsInfo_JP_200: @ 0x084E3A34
+	.globl gObjectEventGraphicsInfo_Regirock
+gObjectEventGraphicsInfo_Regirock: @ 0x084E3A34
 	object_event_graphics_info 0xFFFF, 0x1104, 0x11FF, 0x0200, 32, 32, 0x53, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Regi, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_201
-gObjectEventGraphicsInfo_JP_201: @ 0x084E3A58
+	.globl gObjectEventGraphicsInfo_Regice
+gObjectEventGraphicsInfo_Regice: @ 0x084E3A58
 	object_event_graphics_info 0xFFFF, 0x1105, 0x11FF, 0x0200, 32, 32, 0x54, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Regi, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_202
-gObjectEventGraphicsInfo_JP_202: @ 0x084E3A7C
+	.globl gObjectEventGraphicsInfo_Registeel
+gObjectEventGraphicsInfo_Registeel: @ 0x084E3A7C
 	object_event_graphics_info 0xFFFF, 0x1106, 0x11FF, 0x0200, 32, 32, 0x55, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Regi, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_Skitty
 gObjectEventGraphicsInfo_Skitty: @ 0x084E3AA0
