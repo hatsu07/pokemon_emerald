@@ -218,16 +218,16 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_BirchsBag @ OBJ_EVENT_GFX index 97
 	.4byte gObjectEventGraphicsInfo_EnemyZigzagoon @ OBJ_EVENT_GFX index 98
 	.4byte gObjectEventGraphicsInfo_Artist @ OBJ_EVENT_GFX index 99
-	.4byte gObjectEventGraphicsInfo_BrendanRival @ OBJ_EVENT_GFX index 100
-	.4byte gObjectEventGraphicsInfo_JP_101 @ OBJ_EVENT_GFX index 101
-	.4byte gObjectEventGraphicsInfo_JP_102 @ OBJ_EVENT_GFX index 102
-	.4byte gObjectEventGraphicsInfo_JP_103 @ OBJ_EVENT_GFX index 103
-	.4byte gObjectEventGraphicsInfo_JP_104 @ OBJ_EVENT_GFX index 104
-	.4byte gObjectEventGraphicsInfo_MayRival @ OBJ_EVENT_GFX index 105
-	.4byte gObjectEventGraphicsInfo_JP_106 @ OBJ_EVENT_GFX index 106
-	.4byte gObjectEventGraphicsInfo_JP_107 @ OBJ_EVENT_GFX index 107
-	.4byte gObjectEventGraphicsInfo_JP_108 @ OBJ_EVENT_GFX index 108
-	.4byte gObjectEventGraphicsInfo_JP_109 @ OBJ_EVENT_GFX index 109
+	.4byte gObjectEventGraphicsInfo_RivalBrendanNormal @ OBJ_EVENT_GFX index 100
+	.4byte gObjectEventGraphicsInfo_RivalBrendanMachBike @ OBJ_EVENT_GFX index 101
+	.4byte gObjectEventGraphicsInfo_RivalBrendanAcroBike @ OBJ_EVENT_GFX index 102
+	.4byte gObjectEventGraphicsInfo_RivalBrendanSurfing @ OBJ_EVENT_GFX index 103
+	.4byte gObjectEventGraphicsInfo_RivalBrendanFieldMove @ OBJ_EVENT_GFX index 104
+	.4byte gObjectEventGraphicsInfo_RivalMayNormal @ OBJ_EVENT_GFX index 105
+	.4byte gObjectEventGraphicsInfo_RivalMayMachBike @ OBJ_EVENT_GFX index 106
+	.4byte gObjectEventGraphicsInfo_RivalMayAcroBike @ OBJ_EVENT_GFX index 107
+	.4byte gObjectEventGraphicsInfo_RivalMaySurfing @ OBJ_EVENT_GFX index 108
+	.4byte gObjectEventGraphicsInfo_RivalMayFieldMove @ OBJ_EVENT_GFX index 109
 	.4byte gObjectEventGraphicsInfo_Cameraman @ OBJ_EVENT_GFX index 110
 	.4byte gObjectEventGraphicsInfo_BrendanUnderwater @ OBJ_EVENT_GFX index 111
 	.4byte gObjectEventGraphicsInfo_MayUnderwater @ OBJ_EVENT_GFX index 112
