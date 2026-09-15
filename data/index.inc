@@ -579,7 +579,7 @@
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_trainer/easy_chat_group_trainer_data.inc"
 	.set .L__inc_fragment_select_fedab3ea4f48, 2
 	.include "data/menus/modules/main_menu/main_menu_data.inc"
-	.include "data/menus/modules/strings/rom_5_c8_d26_text.inc"
+	.include "data/menus/modules/strings/strings_g_jp_text_please_wait_a_moment_copy_menus_text.inc"
 	.set .L__inc_fragment_select_fedab3ea4f48, 3
 	.include "data/menus/modules/main_menu/main_menu_data.inc"
 	.set .L__inc_fragment_select_83da6c8dfbd5, 2
