@@ -2821,8 +2821,16 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
                     "${CMAKE_SOURCE_DIR}/tools/build_deps/lz77_exact.py"
                 VERBATIM)
         else()
-            set(LZ77_RAW_INPUT
-                "${CMAKE_SOURCE_DIR}/assets/lz77_raw/u8/${LZ77_RAW_KEY}.u8")
+            # The Berry Fix multiboot payload is the sole non-image raw LZ77 source.
+            # Keep its address-keyed generated output/manifest key, but give the
+            # editable source a semantic filename.
+            if(LZ77_RAW_KEY STREQUAL "08912744")
+                set(LZ77_RAW_INPUT
+                    "${CMAKE_SOURCE_DIR}/assets/lz77_raw/u8/berry_fix_multiboot_program_compressed.u8")
+            else()
+                set(LZ77_RAW_INPUT
+                    "${CMAKE_SOURCE_DIR}/assets/lz77_raw/u8/${LZ77_RAW_KEY}.u8")
+            endif()
             add_custom_command(
                 OUTPUT "${OUTPUT_ABS}"
                 COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"

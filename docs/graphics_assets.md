@@ -44,7 +44,7 @@ graphics/lz77_raw/contest_applause_meter_tiles.png
 
 ## 残してよい `.u8`
 
-`assets/lz77_raw/u8/08912744.u8` は、4bppタイル境界に合わず、
+`assets/lz77_raw/u8/berry_fix_multiboot_program_compressed.u8` は、4bppタイル境界に合わず、
 berry fix program 系のコード/データを含む非画像ブロックとして扱う。
 
 このようなファイルは、画像化すると意味が失われるため `.u8` のまま残す。

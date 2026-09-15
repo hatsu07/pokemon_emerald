@@ -43,7 +43,7 @@ cmake --build build --parallel
 - **BGM/SEを資産化**：export済み478曲を `audio/songs/<song_id>/song.json`、`preview.mid`、`studio.mid`、曲別 `.sf2`、`track_map.json` で管理する。
 - **DirectSound波形をWAV化**：493件を `audio/direct_sound/**/*.wav` から生成する。
 - **マップ確認/編集HTMLを追加**：全マップ分のHTMLを `map_layout_editor/` に置き、メタタイル、進入値、Z coord/高さを確認できる。
-- **raw LZ77画像をPNG化**：画像として往復可能な35件を `graphics/lz77_raw/*.png` に移行し、非画像の `08912744.u8` だけを `.u8` として残した。
+- **raw LZ77画像をPNG化**：画像として往復可能な35件を `graphics/lz77_raw/*.png` に移行し、非画像の `berry_fix_multiboot_program_compressed.u8` だけを `.u8` として残した。
 - **map event/script semanticizationを継続**：`data/maps/modules/map_events_data.inc` と `data/generated/event_scripts/maps/` で map event table、script、text を意味名化している。
 - **matching C化を継続**：`src/*.c` は287ファイル。隣接配置できる小断片は結合済みで、ASMを挟む断片は分割を維持する。
 - テキスト編集方法は [text_editing.md](text_editing.md) に集約。
