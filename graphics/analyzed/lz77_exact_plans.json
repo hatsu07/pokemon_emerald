@@ -100735,7 +100735,7 @@
       "compressed_size": 68,
       "decompressed_size": 64,
       "flags": "0x00 0x00 0x00 0x00 0x08 0x00 0x00",
-      "label": "sAnalyzedGfx_08DA5050",
+      "label": "gRaySceneTakesFlight_Rayquaza_Pal",
       "rom_address": "0x08DA5050",
       "source": "data/moves/8171-8173_moves_data.inc",
       "source_line": 83,
