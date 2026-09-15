@@ -23,25 +23,17 @@ gObjectEventPal_ObjectEventGfx094: @ 0x084BE12C
 	.byte 0x0E, 0x53, 0xF0, 0x32, 0xF0, 0x32, 0xF0, 0x32, 0xF0
 	.byte 0x32, 0x9B, 0x77, 0xB4, 0x62, 0xED, 0x4D, 0x27, 0x3D, 0x8B, 0x7E, 0x8B, 0x7D, 0x08, 0x61, 0x08
 	.byte 0x3D, 0xC6, 0x28, 0xFF, 0x7F, 0x00, 0x00
-	.globl gObjectEventFrameGfx_Vigoroth_Frame0
-gObjectEventFrameGfx_Vigoroth_Frame0: @ 0x084BE14C
+	.globl gObjectEventPic_Vigoroth
+gObjectEventPic_Vigoroth: @ 0x084BE14C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/vigoroth.4bpp", 0x0, 0x200 @ gObjectEventPic_Vigoroth frame slice
-	.globl gObjectEventFrameGfx_Vigoroth_Frame1
-gObjectEventFrameGfx_Vigoroth_Frame1: @ 0x084BE34C
-	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
+		@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/vigoroth.4bpp", 0x200, 0x200 @ gObjectEventPic_Vigoroth frame slice
-	.globl gObjectEventFrameGfx_Vigoroth_Frame2
-gObjectEventFrameGfx_Vigoroth_Frame2: @ 0x084BE54C
-	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
+		@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/vigoroth.4bpp", 0x400, 0x200 @ gObjectEventPic_Vigoroth frame slice
-	.globl gObjectEventFrameGfx_Vigoroth_Frame3
-gObjectEventFrameGfx_Vigoroth_Frame3: @ 0x084BE74C
-	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
+		@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/vigoroth.4bpp", 0x600, 0x200 @ gObjectEventPic_Vigoroth frame slice
-	.globl gObjectEventFrameGfx_Vigoroth_Frame4
-gObjectEventFrameGfx_Vigoroth_Frame4: @ 0x084BE94C
-	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
+		@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/vigoroth.4bpp", 0x800, 0x200 @ gObjectEventPic_Vigoroth frame slice
 	.globl gObjectEventPal_Vigoroth
 gObjectEventPal_Vigoroth: @ 0x084BEB4C

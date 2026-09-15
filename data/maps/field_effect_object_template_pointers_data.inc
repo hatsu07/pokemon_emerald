@@ -881,29 +881,29 @@ sSpriteFrameImages_MrBrineysBoat: @ 0x084DF3D8
 	sprite_frame_image gObjectEventFrame_MrBrineysBoat_Frame2, 0x200
 	.globl sSpriteFrameImages_Truck
 sSpriteFrameImages_Truck: @ 0x084DF420
-	sprite_frame_image gObjectEventFrame_ObjectEventGfx094_Frame0, 0x480
+	sprite_frame_image gObjectEventPic_Truck, 0x480
 	.globl sSpriteFrameImages_VigorothCarryingBox
 sSpriteFrameImages_VigorothCarryingBox: @ 0x084DF428
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame0, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame0, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame0, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame1, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame2, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame1, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame2, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame1, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame2, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x000, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x000, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x000, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x200, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x400, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x200, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x400, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x200, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x400, 0x200
 	.globl sSpriteFrameImages_VigorothFacingAway
 sSpriteFrameImages_VigorothFacingAway: @ 0x084DF470
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame3, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame3, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame3, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame4, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame4, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame4, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame4, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame4, 0x200
-	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame4, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x600, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x600, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x600, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x800, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x800, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x800, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x800, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x800, 0x200
+	sprite_frame_image gObjectEventPic_Vigoroth + 0x800, 0x200
 	.globl sSpriteFrameImages_BirchsBag
 sSpriteFrameImages_BirchsBag: @ 0x084DF4B8
 	sprite_frame_image gObjectEventFrameGfx_BirchsBag_Frame0, 0x80
