@@ -42,7 +42,6 @@ gBattleAnimSpritePal_WhipHit: @ 0x08D91000
 	.globl gBattleAnimBgPalette_SolarBeam
 gBattleAnimBgPalette_SolarBeam: @ 0x08D91028
 	.incbin "build/graphics/battle_anims/backgrounds/solar_beam/palette_rom_exact.gbapal.lz"
-	.globl gLz77Asset_08D91050
-gLz77Asset_08D91050: @ 0x08D91050
+sBattleAnimBgTilemap_ImpactOpponent_UnusedCopy: @ 0x08D91050
 	.incbin "build/graphics/battle_anims/backgrounds/exact_lz/impact_opponent_rom_exact.tilemap.lz"
 	.byte 0x00
