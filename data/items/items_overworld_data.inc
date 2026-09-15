@@ -234,19 +234,19 @@ gTilesetPalettes_PrettyPetalFlowerShop: @ 0x083387C0
 
 gTilesetTiles_PokemonDayCare: @ 0x083389C0
 	@ TilesetTiles, size=0xA3C
-	.incbin "build/graphics/tilesets/028_083389c0/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/pokemon_day_care/tiles.4bpp.lz"
 
 gTilesetPalettes_PokemonDayCare: @ 0x083393FC
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/028_083389c0/palettes.gbapal"
+	.incbin "build/graphics/tilesets/pokemon_day_care/palettes.gbapal"
 
 gTilesetTiles_Facility: @ 0x083395FC
 	@ TilesetTiles, size=0x1CB4
-	.incbin "build/graphics/tilesets/029_083395fc/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/facility/tiles.4bpp.lz"
 
 gTilesetPalettes_Facility: @ 0x0833B2B0
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/029_083395fc/palettes.gbapal"
+	.incbin "build/graphics/tilesets/facility/palettes.gbapal"
 
 gTilesetTiles_BikeShop: @ 0x0833B4B0
 	@ TilesetTiles, size=0x1330
@@ -258,12 +258,12 @@ gTilesetPalettes_BikeShop: @ 0x0833C7E0
 
 gTilesetTiles_RusturfTunnel: @ 0x0833C9E0
 	@ TilesetTiles, size=0xA48
-	.incbin "build/graphics/tilesets/031_0833c9e0/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/rusturf_tunnel/tiles.4bpp.lz"
 
 gTilesetPalettes_RusturfTunnel: @ 0x0833D428
 	@ ANALYSIS: SEMANTIC_NUMERIC_TILESET_PALETTE_ASSET
 	@ TilesetPalettes, size=0x780
-	.incbin "build/graphics/tilesets/031_0833c9e0/palettes.gbapal"
+	.incbin "build/graphics/tilesets/rusturf_tunnel/palettes.gbapal"
 	.2byte 0x4010, 0x000A, 0x0033, 0xF000, 0x9001, 0xFF01, 0xF0FF, 0x9001
 	.2byte 0x0001, 0x4431, 0x5555, 0x5543, 0x5555, 0x5450, 0x0330, 0x0045
 	.2byte 0x3402, 0x5555, 0x8144, 0x1200, 0x4444, 0x4555, 0x1544, 0x0F00
@@ -356,7 +356,7 @@ gTilesetPalettes_RusturfTunnel: @ 0x0833D428
 gTilesetPalettes_SecretBaseBrownCave: @ 0x0833DBA8
 	@ ANALYSIS: SEMANTIC_NUMERIC_TILESET_PALETTE_ASSET
 	@ TilesetPalettes, size=0x724
-	.incbin "build/graphics/tilesets/032_0833ffc0/palettes.gbapal"
+	.incbin "build/graphics/tilesets/secret_base_brown_cave/palettes.gbapal"
 	.2byte 0x4010, 0x000A, 0x0033, 0xF000, 0x9001, 0xFF01, 0xF0FF, 0x9001
 	.2byte 0x0001, 0x4223, 0x4223, 0x2234, 0x2234, 0x4420, 0x0023, 0x4401
 	.2byte 0x4444, 0x3224, 0x2400, 0x2232, 0x2243, 0x3253, 0x2844, 0x5432
@@ -444,7 +444,7 @@ gTilesetPalettes_SecretBaseBrownCave: @ 0x0833DBA8
 gTilesetPalettes_SecretBaseTree: @ 0x0833E2CC
 	@ ANALYSIS: SEMANTIC_NUMERIC_TILESET_PALETTE_ASSET
 	@ TilesetPalettes, size=0x768
-	.incbin "build/graphics/tilesets/033_08340a20/palettes.gbapal"
+	.incbin "build/graphics/tilesets/secret_base_tree/palettes.gbapal"
 	.2byte 0x4010, 0x000A, 0x0033, 0xF000, 0x9001, 0xFF01, 0xF0FF, 0x9001
 	.2byte 0x0B01, 0x2233, 0x4433, 0x0310, 0x0044, 0x1006, 0xAD01, 0x0B00
 	.2byte 0x0042, 0x5403, 0x1200, 0x0310, 0x0035, 0x4012, 0x0042, 0x5403
@@ -536,7 +536,7 @@ gTilesetPalettes_SecretBaseTree: @ 0x0833E2CC
 gTilesetPalettes_SecretBaseShrub: @ 0x0833EA34
 	@ ANALYSIS: SEMANTIC_NUMERIC_TILESET_PALETTE_ASSET
 	@ TilesetPalettes, size=0x61C
-	.incbin "build/graphics/tilesets/034_08341480/palettes.gbapal"
+	.incbin "build/graphics/tilesets/secret_base_shrub/palettes.gbapal"
 	.2byte 0x4010, 0x000A, 0x0033, 0xF000, 0x9001, 0xFF01, 0xF0FF, 0x9001
 	.2byte 0x2001, 0x5555, 0x0100, 0x5558, 0x5534, 0x0255, 0x4345, 0x8555
 	.2byte 0x5434, 0x0610, 0x8255, 0x0640, 0x5435, 0x5555, 0x0044, 0x3303
@@ -607,7 +607,7 @@ gTilesetPalettes_SecretBaseShrub: @ 0x0833EA34
 gTilesetPalettes_SecretBaseBlueCave: @ 0x0833F050
 	@ ANALYSIS: SEMANTIC_NUMERIC_TILESET_PALETTE_ASSET
 	@ TilesetPalettes, size=0x738
-	.incbin "build/graphics/tilesets/035_08341ee0/palettes.gbapal"
+	.incbin "build/graphics/tilesets/secret_base_blue_cave/palettes.gbapal"
 	.2byte 0x4010, 0x000A, 0x0033, 0xF000, 0x9001, 0xFF01, 0xF0FF, 0x9001
 	.2byte 0x0001, 0x9878, 0x7788, 0x8987, 0x7777, 0x770A, 0x7778, 0x0087
 	.2byte 0x9701, 0x0900, 0x3487, 0x7477, 0x0500, 0x1100, 0x1078, 0x8705
@@ -696,7 +696,7 @@ gTilesetPalettes_SecretBaseBlueCave: @ 0x0833F050
 gTilesetPalettes_SecretBaseYellowCave: @ 0x0833F788
 	@ ANALYSIS: SEMANTIC_NUMERIC_TILESET_PALETTE_ASSET
 	@ TilesetPalettes, size=0x638
-	.incbin "build/graphics/tilesets/036_08342940/palettes.gbapal"
+	.incbin "build/graphics/tilesets/secret_base_yellow_cave/palettes.gbapal"
 	.2byte 0x4010, 0x000A, 0x0033, 0xF000, 0x9001, 0xFF01, 0xF0FF, 0x9001
 	.2byte 0x2001, 0x5555, 0x0100, 0x5558, 0x5534, 0x0255, 0x4345, 0x8555
 	.2byte 0x5434, 0x0610, 0x8255, 0x0640, 0x5435, 0x5555, 0x0044, 0x3303
@@ -768,39 +768,39 @@ gTilesetPalettes_SecretBaseYellowCave: @ 0x0833F788
 
 gTilesetPalettes_SecretBaseRedCave: @ 0x0833FDC0
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/037_083433a0/palettes.gbapal"
+	.incbin "build/graphics/tilesets/secret_base_red_cave/palettes.gbapal"
 
 gTilesetTiles_SecretBaseBrownCave: @ 0x0833FFC0
 	@ TilesetTiles, size=0xA60
-	.incbin "build/graphics/tilesets/032_0833ffc0/tiles.4bpp"
+	.incbin "build/graphics/tilesets/secret_base_brown_cave/tiles.4bpp"
 
 gTilesetTiles_SecretBaseTree: @ 0x08340A20
 	@ TilesetTiles, size=0xA60
-	.incbin "build/graphics/tilesets/033_08340a20/tiles.4bpp"
+	.incbin "build/graphics/tilesets/secret_base_tree/tiles.4bpp"
 
 gTilesetTiles_SecretBaseShrub: @ 0x08341480
 	@ TilesetTiles, size=0xA60
-	.incbin "build/graphics/tilesets/034_08341480/tiles.4bpp"
+	.incbin "build/graphics/tilesets/secret_base_shrub/tiles.4bpp"
 
 gTilesetTiles_SecretBaseBlueCave: @ 0x08341EE0
 	@ TilesetTiles, size=0xA60
-	.incbin "build/graphics/tilesets/035_08341ee0/tiles.4bpp"
+	.incbin "build/graphics/tilesets/secret_base_blue_cave/tiles.4bpp"
 
 gTilesetTiles_SecretBaseYellowCave: @ 0x08342940
 	@ TilesetTiles, size=0xA60
-	.incbin "build/graphics/tilesets/036_08342940/tiles.4bpp"
+	.incbin "build/graphics/tilesets/secret_base_yellow_cave/tiles.4bpp"
 
 gTilesetTiles_SecretBaseRedCave: @ 0x083433A0
 	@ TilesetTiles, size=0xA60
-	.incbin "build/graphics/tilesets/037_083433a0/tiles.4bpp"
+	.incbin "build/graphics/tilesets/secret_base_red_cave/tiles.4bpp"
 
 gTilesetTiles_InsideOfTruck: @ 0x08343E00
 	@ TilesetTiles, size=0x25C
-	.incbin "build/graphics/tilesets/038_08343e00/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/inside_of_truck/tiles.4bpp.lz"
 
 gTilesetPalettes_InsideOfTruck: @ 0x0834405C
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/038_08343e00/palettes.gbapal"
+	.incbin "build/graphics/tilesets/inside_of_truck/palettes.gbapal"
 
 gTilesetTiles_Contest: @ 0x0834425C
 	@ TilesetTiles, size=0xB54
