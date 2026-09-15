@@ -119,7 +119,7 @@ sBattlePyramidBagSpriteSheet: @ 0x085EF81C
 	@ analyzed canonical ROM range 0x085EF81C-0x085EF823
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085EF81C size=0x4 source=v53_repeated_layout_exact_elf_symbol
-	.4byte gLz77Asset_08D9ABE4
+	.4byte gBattlePyramidBag_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085EF820 parent=sBattlePyramidBagSpriteSheet sheetSize=0x800 tag=0x1024
 	@ ANALYSIS: SOURCE_RANGE addr=0x085EF820 size=0x4
 	.2byte 0x800, 0x1024 @ size, tag

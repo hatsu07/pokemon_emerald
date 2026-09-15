@@ -7,8 +7,8 @@ gBagScreen_GfxTileMap: @ 0x08D9AA84
 	@ ANALYSIS: 2 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/bag/menu_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_08D9ABE4
-gLz77Asset_08D9ABE4: @ 0x08D9ABE4
+	.globl gBattlePyramidBag_Gfx
+gBattlePyramidBag_Gfx: @ 0x08D9ABE4
 	.incbin "build/graphics/bag/bag_pyramid_rom_exact.4bpp.lz"
 	.byte 0x00
 	@ semantic mapping proven by pret/pokeemerald-jp @ 6806c3e507da87a883b437f048969a45b38250c8

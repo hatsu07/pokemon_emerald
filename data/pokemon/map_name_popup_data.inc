@@ -209,14 +209,14 @@ sBagAffineAnimCmds: @ 0x0855A65C
 	.globl gBagMaleSpriteSheet
 gBagMaleSpriteSheet: @ 0x0855A664
 	@ Local JP male bag gfx pointer.
-	.4byte gLz77Asset_08D99030
+	.4byte gBagMaleTiles
 	.2byte 0x3000
 	.2byte 0x0064
 
 	.globl gBagFemaleSpriteSheet
 gBagFemaleSpriteSheet: @ 0x0855A66C
 	@ Local JP female bag gfx pointer.
-	.4byte gLz77Asset_08D99BAC
+	.4byte gBagFemaleTiles
 	.2byte 0x3000
 	.2byte 0x0064
 

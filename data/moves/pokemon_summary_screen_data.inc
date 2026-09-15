@@ -77,12 +77,12 @@ gSummaryPage_InfoEgg_Tilemap: @ 0x08D98E8C
 	@ ANALYSIS: 4 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/summary_screen/page_info_egg_rom_exact.tilemap.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D99030
-gLz77Asset_08D99030: @ 0x08D99030
+	.globl gBagMaleTiles
+gBagMaleTiles: @ 0x08D99030
 	.incbin "build/graphics/bag/bag_male_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D99BAC
-gLz77Asset_08D99BAC: @ 0x08D99BAC
+	.globl gBagFemaleTiles
+gBagFemaleTiles: @ 0x08D99BAC
 	.incbin "build/graphics/bag/bag_female_rom_exact.4bpp.lz"
 	.globl gLz77Asset_08D9A70C
 gLz77Asset_08D9A70C: @ 0x08D9A70C
