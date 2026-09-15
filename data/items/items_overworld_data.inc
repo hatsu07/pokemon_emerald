@@ -146,19 +146,19 @@ gTilesetPalettes_InsideBuilding: @ 0x08328CDC
 
 gTilesetTiles_Shop: @ 0x08328EDC
 	@ TilesetTiles, size=0x1620
-	.incbin "build/graphics/tilesets/017_08328edc/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/shop/tiles.4bpp.lz"
 
 gTilesetPalettes_Shop: @ 0x0832A4FC
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/017_08328edc/palettes.gbapal"
+	.incbin "build/graphics/tilesets/shop/palettes.gbapal"
 
 gTilesetTiles_PokemonCenter: @ 0x0832A6FC
 	@ TilesetTiles, size=0x1298
-	.incbin "build/graphics/tilesets/018_0832a6fc/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/pokemon_center/tiles.4bpp.lz"
 
 gTilesetPalettes_PokemonCenter: @ 0x0832B994
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/018_0832a6fc/palettes.gbapal"
+	.incbin "build/graphics/tilesets/pokemon_center/palettes.gbapal"
 
 gTilesetTiles_Cave: @ 0x0832BB94
 	@ TilesetTiles, size=0x1AEC
@@ -170,67 +170,67 @@ gTilesetPalettes_Cave: @ 0x0832D680
 
 gTilesetTiles_PokemonSchool: @ 0x0832D880
 	@ TilesetTiles, size=0x748
-	.incbin "build/graphics/tilesets/020_0832d880/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/pokemon_school/tiles.4bpp.lz"
 
 gTilesetPalettes_PokemonSchool: @ 0x0832DFC8
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/020_0832d880/palettes.gbapal"
+	.incbin "build/graphics/tilesets/pokemon_school/palettes.gbapal"
 
 gTilesetTiles_PokemonFanClub: @ 0x0832E1C8
 	@ TilesetTiles, size=0x92C
-	.incbin "build/graphics/tilesets/021_0832e1c8/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/pokemon_fan_club/tiles.4bpp.lz"
 
 gTilesetPalettes_PokemonFanClub: @ 0x0832EAF4
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/021_0832e1c8/palettes.gbapal"
+	.incbin "build/graphics/tilesets/pokemon_fan_club/palettes.gbapal"
 
 gTilesetTiles_Unused1: @ 0x0832ECF4
 	@ TilesetTiles, size=0x4C
-	.incbin "build/graphics/tilesets/022_0832ecf4/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/unused1/tiles.4bpp.lz"
 
 gTilesetPalettes_Unused1: @ 0x0832ED40
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/022_0832ecf4/palettes.gbapal"
+	.incbin "build/graphics/tilesets/unused1/palettes.gbapal"
 
 gTilesetTiles_MeteorFalls: @ 0x0832EF40
 	@ TilesetTiles, size=0x1D20
-	.incbin "build/graphics/tilesets/023_0832ef40/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/meteor_falls/tiles.4bpp.lz"
 
 gTilesetPalettes_MeteorFalls: @ 0x08330C60
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/023_0832ef40/palettes.gbapal"
+	.incbin "build/graphics/tilesets/meteor_falls/palettes.gbapal"
 
 gTilesetTiles_OceanicMuseum: @ 0x08330E60
 	@ TilesetTiles, size=0xF8C
-	.incbin "build/graphics/tilesets/024_08330e60/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/oceanic_museum/tiles.4bpp.lz"
 
 gTilesetPalettes_OceanicMuseum: @ 0x08331DEC
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/024_08330e60/palettes.gbapal"
+	.incbin "build/graphics/tilesets/oceanic_museum/palettes.gbapal"
 
 gTilesetTiles_CableClub: @ 0x08331FEC
 	@ TilesetTiles, size=0x4F00
-	.incbin "build/graphics/tilesets/025_08331fec/tiles.4bpp"
+	.incbin "build/graphics/tilesets/cable_club/tiles.4bpp"
 
 gTilesetPalettes_CableClub: @ 0x08336EEC
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/025_08331fec/palettes.gbapal"
+	.incbin "build/graphics/tilesets/cable_club/palettes.gbapal"
 
 gTilesetTiles_SeashoreHouse: @ 0x083370EC
 	@ TilesetTiles, size=0x8DC
-	.incbin "build/graphics/tilesets/026_083370ec/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/seashore_house/tiles.4bpp.lz"
 
 gTilesetPalettes_SeashoreHouse: @ 0x083379C8
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/026_083370ec/palettes.gbapal"
+	.incbin "build/graphics/tilesets/seashore_house/palettes.gbapal"
 
 gTilesetTiles_PrettyPetalFlowerShop: @ 0x08337BC8
 	@ TilesetTiles, size=0xBF8
-	.incbin "build/graphics/tilesets/027_08337bc8/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/pretty_petal_flower_shop/tiles.4bpp.lz"
 
 gTilesetPalettes_PrettyPetalFlowerShop: @ 0x083387C0
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/027_08337bc8/palettes.gbapal"
+	.incbin "build/graphics/tilesets/pretty_petal_flower_shop/palettes.gbapal"
 
 gTilesetTiles_PokemonDayCare: @ 0x083389C0
 	@ TilesetTiles, size=0xA3C
