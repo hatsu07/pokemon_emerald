@@ -394,7 +394,7 @@
 	.set .L__inc_fragment_select_ca4f67f68dc9, 1
 	.include "data/menus/modules/data/script_menu/script_menu_text.inc"
 	.include "data/menus/menu_text_src_data_easy_chat_easy_chat_group_events_gtext_rom_57cc19.inc"
-	.include "data/maps/modules/data/region_map/region_map_entries/rom_57_cc55_text.inc"
+	.include "data/maps/modules/data/region_map/region_map_entries/region_map_entries_g_region_map_text_jp_hesonoiwa_text.inc"
 	.include "data/pokemon/modules/pokemon_storage_system/rom_57_cc6_e_text.inc"
 	.include "data/pokemon/pokemon_data_src_data_easy_chat_easy_chat_group_events_gtext_rom_57cc82.inc"
 	.include "data/pokemon/modules/data/region_map/region_map_entries/region_map_entries_data.inc"
