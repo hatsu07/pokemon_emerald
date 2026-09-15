@@ -107,7 +107,7 @@ LilycoveCity_DepartmentStore_1F_EventScript_ComeBackTomorrow: @ 0x0820A6AA
 	release
 	end
 LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain: @ 0x0820A6B4
-	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain_Copy_Rom_26324A
+	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain_Copy1
 	callstd 0x04
 	release
 	end
@@ -119,7 +119,7 @@ LilycoveCity_DepartmentStore_1F_EventScript_NoMatch: @ 0x0820A6BE
 	goto LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain2
 	.byte 0x02
 LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain2: @ 0x0820A6CC
-	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain_Copy_Rom_263465
+	loadword 0x00, LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain_Copy2
 	callstd 0x04
 	release
 	end

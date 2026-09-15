@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_endings.h:352 easy_chat_group_endings_line_352
-	.globl gEasyChatWordJP_Endings_Masen_Copy_Rom_5CC693
-gEasyChatWordJP_Endings_Masen_Copy_Rom_5CC693: @ 0x085CC693
+	.globl gEasyChatWordJP_Endings_Masen_Copy2
+gEasyChatWordJP_Endings_Masen_Copy2: @ 0x085CC693
 	.string "ません{EOS}"
-	.if (. - gEasyChatWordJP_Endings_Masen_Copy_Rom_5CC693) > 0x4
-	.error "gEasyChatWordJP_Endings_Masen_Copy_Rom_5CC693 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Endings_Masen_Copy2) > 0x4
+	.error "gEasyChatWordJP_Endings_Masen_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Endings_Masen_Copy_Rom_5CC693) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Endings_Masen_Copy_Rom_5CC693)
+	.if (. - gEasyChatWordJP_Endings_Masen_Copy2) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Endings_Masen_Copy2)
 	.endif
 	@ src/strings.c:736 gText_ExitingChat
 	.globl gText_ExitingChat

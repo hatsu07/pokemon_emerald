@@ -787,7 +787,7 @@ ExpandPlaceholder_KunChan:
 	b _08008D5E
 	.align 2, 0
 _08008D54: .4byte gSaveBlock2Ptr
-_08008D58: .4byte gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28
+_08008D58: .4byte gEasyChatWordJP_People_Index50_Copy5
 _08008D5C:
 	ldr r0, _08008D64
 _08008D5E:
@@ -824,7 +824,7 @@ ExpandPlaceholder_Version:
 	ldr r0, _08008D90
 	bx lr
 	.align 2, 0
-_08008D90: .4byte gEasyChatWord_Emerald_Copy_Rom_5C8C36
+_08008D90: .4byte gEasyChatWord_Emerald_Copy1
 	thumb_func_end ExpandPlaceholder_Version
 
 	thumb_func_start ExpandPlaceholder_Aqua

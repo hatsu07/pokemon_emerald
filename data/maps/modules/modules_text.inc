@@ -1,13 +1,13 @@
 .if .L__inc_fragment_select_5e7795a77bd8 == 1
 	@ src/data/easy_chat/easy_chat_group_voices.h:346 easy_chat_group_voices_line_346
-	.globl gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE091
-gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE091: @ 0x084BE091
+	.globl gEasyChatWordJP_Voices_Index57_Copy1
+gEasyChatWordJP_Voices_Index57_Copy1: @ 0x084BE091
 	.string "ラララ{EOS}"
-	.if (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE091) > 0x4
-	.error "gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE091 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Voices_Index57_Copy1) > 0x4
+	.error "gEasyChatWordJP_Voices_Index57_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE091) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE091)
+	.if (. - gEasyChatWordJP_Voices_Index57_Copy1) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Voices_Index57_Copy1)
 	.endif
 	@ analyzed canonical ROM range 0x084BE095-0x084BE0B0
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
@@ -1456,14 +1456,14 @@ gFieldSpecialsMenuText_Block09_Item05: @ 0x085CC23D
 
 .elseif .L__inc_fragment_select_5e7795a77bd8 == 14
 	@ src/data/easy_chat/easy_chat_group_lifestyle.h:184 easy_chat_group_lifestyle_line_184 (+5 aliases)
-	.globl gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F
-gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F: @ 0x085CC31F
+	.globl gEasyChatWordJP_Lifestyle_Namae_Copy2
+gEasyChatWordJP_Lifestyle_Namae_Copy2: @ 0x085CC31F
 	.string "なまえ{EOS}"
-	.if (. - gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F) > 0x4
-	.error "gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Lifestyle_Namae_Copy2) > 0x4
+	.error "gEasyChatWordJP_Lifestyle_Namae_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F)
+	.if (. - gEasyChatWordJP_Lifestyle_Namae_Copy2) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Lifestyle_Namae_Copy2)
 	.endif
 	.globl gText_TrainerCardIDNo
 gText_TrainerCardIDNo: @ 0x085CC323
@@ -1471,13 +1471,13 @@ gText_TrainerCardIDNo: @ 0x085CC323
 	.string "IDNo,{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_lifestyle.h:22 easy_chat_group_lifestyle_line_22 (+1 aliases)
-	.globl gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329
-gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329: @ 0x085CC329
+	.globl gEasyChatWordJP_Lifestyle_Okozukai_Copy1
+gEasyChatWordJP_Lifestyle_Okozukai_Copy1: @ 0x085CC329
 	.string "おこづかい{EOS}"
-	.if (. - gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329) > 0x6
-	.error "gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Lifestyle_Okozukai_Copy1) > 0x6
+	.error "gEasyChatWordJP_Lifestyle_Okozukai_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329) < 0x6
-	.space 0x6 - (. - gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329)
+	.if (. - gEasyChatWordJP_Lifestyle_Okozukai_Copy1) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_Lifestyle_Okozukai_Copy1)
 	.endif
 .endif

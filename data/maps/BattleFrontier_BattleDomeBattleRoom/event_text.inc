@@ -89,14 +89,14 @@ BattleFrontier_BattleDomeBattleRoom_Text_RefereesDecidedWinnerPlayer: @ 0x082296
 	.space 0x46 - (. - BattleFrontier_BattleDomeBattleRoom_Text_RefereesDecidedWinnerPlayer)
 	.endif
 	@ data/maps/BattleFrontier_BattleDomeBattleRoom/scripts.inc:977 BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope (+1 aliases)
-	.globl BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy_Rom_229694
-BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy_Rom_229694: @ 0x08229694
+	.globl BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy1
+BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy1: @ 0x08229694
 	.string "きたいの おおがた しんじん!\p{EOS}"
-	.if (. - BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy_Rom_229694) > 0x11
-	.error "BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy_Rom_229694 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy1) > 0x11
+	.error "BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy_Rom_229694) < 0x11
-	.space 0x11 - (. - BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy_Rom_229694)
+	.if (. - BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy1) < 0x11
+	.space 0x11 - (. - BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy1)
 	.endif
 	@ data/maps/BattleFrontier_BattleDomeBattleRoom/scripts.inc:981 BattleFrontier_BattleDomeBattleRoom_Text_RisingStar
 	.globl BattleFrontier_BattleDomeBattleRoom_Text_RisingStar

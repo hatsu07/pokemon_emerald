@@ -8021,7 +8021,7 @@ _08083168: .4byte sBerryBlenderResultsPlayerRowBaseY
 _0808316C: .4byte gText_BerryBlenderBerryNameSuffix
 _08083170: .4byte sText_MaximumSpeed
 _08083174: .4byte sText_RPM
-_08083178: .4byte gEasyChatWordJP_Time_Jikan_Copy_Rom_30F830
+_08083178: .4byte gEasyChatWordJP_Time_Jikan_Copy1
 _0808317C: .4byte sText_Min
 _08083180: .4byte sText_Sec
 .LBlender_PrintBlendingResults_Case4:

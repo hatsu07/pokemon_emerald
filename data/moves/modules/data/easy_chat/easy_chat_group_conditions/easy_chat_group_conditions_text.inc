@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_conditions.h:250 easy_chat_group_conditions_line_250
-	.globl gEasyChatWordJP_Conditions_Chigau_Copy_Rom_5EBF8B
-gEasyChatWordJP_Conditions_Chigau_Copy_Rom_5EBF8B: @ 0x085EBF8B
+	.globl gEasyChatWordJP_Conditions_Chigau_Copy2
+gEasyChatWordJP_Conditions_Chigau_Copy2: @ 0x085EBF8B
 	.string "ちがう{EOS}"
-	.if (. - gEasyChatWordJP_Conditions_Chigau_Copy_Rom_5EBF8B) > 0x4
-	.error "gEasyChatWordJP_Conditions_Chigau_Copy_Rom_5EBF8B may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Conditions_Chigau_Copy2) > 0x4
+	.error "gEasyChatWordJP_Conditions_Chigau_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Conditions_Chigau_Copy_Rom_5EBF8B) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Conditions_Chigau_Copy_Rom_5EBF8B)
+	.if (. - gEasyChatWordJP_Conditions_Chigau_Copy2) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Conditions_Chigau_Copy2)
 	.endif
 	@ analyzed canonical ROM range 0x085EBF8F-0x085EBFBE
 	@ structured u8 payload; no safe higher-level semantic type was provable

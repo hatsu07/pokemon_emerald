@@ -703,7 +703,7 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsNoReco
 	compare_var_to_value 0x8000, 0x007F
 	goto_if 0x01, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRecordBattle: @ 0x0822689D
-	message BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_2223F2
+	message BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy1
 	waitmessage
 	multichoicedefault 0x14, 0x08, 0x5E, 0x01, 0x00
 	copyvar 0x8000, 0x800D
@@ -931,7 +931,7 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallengeLink: @ 0
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRecordBattleLink: @ 0x08226B5E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	message BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_2223F2
+	message BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy1
 	waitmessage
 	multichoicedefault 0x14, 0x08, 0x5E, 0x01, 0x00
 	copyvar 0x8000, 0x800D

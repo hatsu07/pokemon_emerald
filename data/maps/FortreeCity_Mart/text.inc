@@ -45,13 +45,13 @@ FortreeCity_House2_EventScript_HiddenPowerGiver: @ 0x08204E9C
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, FortreeCity_House2_EventScript_WrongGuess
-	loadword 0x00, FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy_Rom_204FD5
+	loadword 0x00, FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy1
 	callstd 0x04
 	multichoice 0x15, 0x08, 0x36, 0x01
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, FortreeCity_House2_EventScript_WrongGuess
-	loadword 0x00, FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy_Rom_205013
+	loadword 0x00, FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy2
 	callstd 0x04
 	multichoice 0x15, 0x08, 0x36, 0x01
 	copyvar 0x8000, 0x800D

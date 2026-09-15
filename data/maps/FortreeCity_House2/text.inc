@@ -18,19 +18,19 @@ FortreeCity_House2_Text_CoinInWhichHand: @ 0x08204F7F
 	.endif
 	@ data/maps/FortreeCity_House2/scripts.inc:50 FortreeCity_House2_Text_CorrectTryAgainWhichHand (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy_Rom_204FD5
-FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy_Rom_204FD5: @ 0x08204FD5
+	.globl FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy1
+FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy1: @ 0x08204FD5
 	.string "おお! せいかい じゃ!\pつぎは みぎてと ひだりて\nどちらに コインが はいっておるか\lちょっかんで えらんで みなさい{EOS}"
-	.if (. - FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy_Rom_204FD5) != 0x3e
-	.error "FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy_Rom_204FD5 must retain its original byte length"
+	.if (. - FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy1) != 0x3e
+	.error "FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy1 must retain its original byte length"
 	.endif
 	@ data/maps/FortreeCity_House2/scripts.inc:50 FortreeCity_House2_Text_CorrectTryAgainWhichHand (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy_Rom_205013
-FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy_Rom_205013: @ 0x08205013
+	.globl FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy2
+FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy2: @ 0x08205013
 	.string "おお! せいかい じゃ!\pつぎは みぎてと ひだりて\nどちらに コインが はいっておるか\lちょっかんで えらんで みなさい{EOS}"
-	.if (. - FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy_Rom_205013) != 0x3e
-	.error "FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy_Rom_205013 must retain its original byte length"
+	.if (. - FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy2) != 0x3e
+	.error "FortreeCity_House2_Text_CorrectTryAgainWhichHand_Copy2 must retain its original byte length"
 	.endif
 	@ data/maps/FortreeCity_House2/scripts.inc:56 FortreeCity_House2_Text_YourHiddenPowerHasAwoken
 	.globl FortreeCity_House2_Text_YourHiddenPowerHasAwoken

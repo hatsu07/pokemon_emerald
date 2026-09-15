@@ -1,24 +1,24 @@
 	@ src/data/easy_chat/easy_chat_group_voices.h:346 easy_chat_group_voices_line_346
-	.globl gEasyChatWordJP_Voices_Index57_Copy_Rom_5D8140
-gEasyChatWordJP_Voices_Index57_Copy_Rom_5D8140: @ 0x085D8140
+	.globl gEasyChatWordJP_Voices_Index57_Copy4
+gEasyChatWordJP_Voices_Index57_Copy4: @ 0x085D8140
 	.string "ラララ{EOS}"
-	.if (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_5D8140) > 0x4
-	.error "gEasyChatWordJP_Voices_Index57_Copy_Rom_5D8140 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Voices_Index57_Copy4) > 0x4
+	.error "gEasyChatWordJP_Voices_Index57_Copy4 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_5D8140) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_5D8140)
+	.if (. - gEasyChatWordJP_Voices_Index57_Copy4) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Voices_Index57_Copy4)
 	.endif
 	@ analyzed canonical ROM range 0x085D8144-0x085D814B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x77, 0x77, 0x77, 0xEE, 0x77, 0x77, 0x77, 0x77
-	.globl gEasyChatWordJP_Voices_Index57_Copy_Rom_5D814C
-gEasyChatWordJP_Voices_Index57_Copy_Rom_5D814C: @ 0x085D814C
+	.globl gEasyChatWordJP_Voices_Index57_Copy5
+gEasyChatWordJP_Voices_Index57_Copy5: @ 0x085D814C
 	.string "ラララ{EOS}"
-	.if (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_5D814C) > 0x4
-	.error "gEasyChatWordJP_Voices_Index57_Copy_Rom_5D814C may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Voices_Index57_Copy5) > 0x4
+	.error "gEasyChatWordJP_Voices_Index57_Copy5 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_5D814C) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_5D814C)
+	.if (. - gEasyChatWordJP_Voices_Index57_Copy5) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Voices_Index57_Copy5)
 	.endif
 	@ analyzed canonical ROM range 0x085D8150-0x085D9C37
 	@ structured u8 payload; no safe higher-level semantic type was provable

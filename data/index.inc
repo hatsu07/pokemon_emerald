@@ -225,7 +225,7 @@
 	.include "data/battle/modules/data/trainers/rom_560_f9_e_text.inc"
 	.set .L__inc_fragment_select_d0d19ed172ef, 1
 	.include "data/battle/contest_data.inc"
-	.include "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_5611_ec_text.inc"
+	.include "data/battle/modules/data/easy_chat/easy_chat_group_people/easy_chat_word_jp_people_index50_copy1_data.inc"
 	.include "data/battle/modules/data/trainers/rom_56122_c_text.inc"
 	.set .L__inc_fragment_select_8b5791fcba36, 1
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_people/easy_chat_group_people_data.inc"
@@ -235,7 +235,7 @@
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_people/easy_chat_group_people_data.inc"
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_adjectives/easy_chat_group_adjectives_text.inc"
 	.include "data/battle/modules/data/trainers/rom_561_cb7_text.inc"
-	.include "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_5620_ac_text.inc"
+	.include "data/battle/modules/data/easy_chat/easy_chat_group_people/easy_chat_word_jp_people_index50_copy4_data.inc"
 	.set .L__inc_fragment_select_6974679d7573, 2
 	.include "data/battle/modules/data/trainers/trainers_data.inc"
 	.set .L__inc_fragment_select_d0d19ed172ef, 2
@@ -979,7 +979,7 @@
 	.include "data/menus/modules/data/script_menu/rom_5_e816_b_text.inc"
 	.set .L__inc_fragment_select_54a0826dc30b, 7
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
-	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/rom_5_e8326_text.inc"
+	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/easy_chat_word_jp_actions_ageru_copy1_data.inc"
 	.set .L__inc_fragment_select_54a0826dc30b, 8
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
 	.include "data/battle/modules/strings/rom_5_e840_a_text.inc"
@@ -988,14 +988,14 @@
 	.set .L__inc_fragment_select_54a0826dc30b, 9
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
 	.include "data/moves/modules/data/moves_info/rom_5_e87_c3_text.inc"
-	.include "data/moves/modules/data/easy_chat/easy_chat_group_actions/rom_5_e8835_text.inc"
+	.include "data/moves/modules/data/easy_chat/easy_chat_group_actions/easy_chat_word_jp_actions_shimau_copy1_data.inc"
 	.set .L__inc_fragment_select_54a0826dc30b, 10
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
 	.include "data/battle/modules/strings/rom_5_e8_a2_a_text.inc"
 	.set .L__inc_fragment_select_54a0826dc30b, 11
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
 	.include "data/moves/modules/data/moves_info/rom_5_e8_c8_f_text.inc"
-	.include "data/moves/modules/data/easy_chat/easy_chat_group_actions/rom_5_e8_de4_text.inc"
+	.include "data/moves/modules/data/easy_chat/easy_chat_group_actions/easy_chat_word_jp_actions_shimau_copy2_data.inc"
 	.set .L__inc_fragment_select_54a0826dc30b, 12
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
 	.include "data/moves/modules/data/moves_info/rom_5_e9012_text.inc"
@@ -1009,15 +1009,15 @@
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/easy_chat_group_actions_data.inc"
 	.set .L__inc_fragment_select_54a0826dc30b, 14
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
-	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/rom_5_e9_c15_text.inc"
+	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/easy_chat_word_jp_actions_shimau_copy3_data.inc"
 	.set .L__inc_fragment_select_54a0826dc30b, 15
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
 	.set .L__inc_fragment_select_eabef0f87f11, 3
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/easy_chat_group_actions_data.inc"
 	.include "data/battle/modules/battle_debug/rom_5_e9_eb9_text.inc"
-	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/rom_5_e9_f27_text.inc"
+	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/easy_chat_word_jp_actions_shimau_copy4_data.inc"
 	.include "data/battle/modules/battle_debug/rom_5_e9_f62_text.inc"
-	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/rom_5_ea121_text.inc"
+	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/easy_chat_word_jp_actions_ageru_copy3_data.inc"
 	.set .L__inc_fragment_select_54a0826dc30b, 16
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
 	.set .L__inc_fragment_select_eabef0f87f11, 4

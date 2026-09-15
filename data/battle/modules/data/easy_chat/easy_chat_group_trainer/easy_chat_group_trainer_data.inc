@@ -265,66 +265,66 @@ gText_EasyChatGroupTrainer: @ 0x08579E71
 	.endif
 .elseif .L__inc_fragment_select_f3098f780837 == 5
 	@ src/data/easy_chat/easy_chat_group_people.h:304 easy_chat_group_people_line_304 (+1 aliases)
-	.globl gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28
-gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28: @ 0x085C8C28
+	.globl gEasyChatWordJP_People_Index50_Copy5
+gEasyChatWordJP_People_Index50_Copy5: @ 0x085C8C28
 	.string "ちゃん{EOS}"
-	.if (. - gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28) > 0x4
-	.error "gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index50_Copy5) > 0x4
+	.error "gEasyChatWordJP_People_Index50_Copy5 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28)
+	.if (. - gEasyChatWordJP_People_Index50_Copy5) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_People_Index50_Copy5)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:22 easy_chat_group_trainer_line_22 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gEasyChatWord_Sapphire_Copy_Rom_5C8C2C
-gEasyChatWord_Sapphire_Copy_Rom_5C8C2C: @ 0x085C8C2C
+	.globl gEasyChatWord_Sapphire_Copy1
+gEasyChatWord_Sapphire_Copy1: @ 0x085C8C2C
 	.string "サファイア{EOS}"
-	.if (. - gEasyChatWord_Sapphire_Copy_Rom_5C8C2C) != 0x6
-	.error "gEasyChatWord_Sapphire_Copy_Rom_5C8C2C must retain its original byte length"
+	.if (. - gEasyChatWord_Sapphire_Copy1) != 0x6
+	.error "gEasyChatWord_Sapphire_Copy1 must retain its original byte length"
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:106 easy_chat_group_trainer_line_106 (+1 aliases)
-	.globl gEasyChatWord_Ruby_Copy_Rom_5C8C32
-gEasyChatWord_Ruby_Copy_Rom_5C8C32: @ 0x085C8C32
+	.globl gEasyChatWord_Ruby_Copy1
+gEasyChatWord_Ruby_Copy1: @ 0x085C8C32
 	.string "ルビー{EOS}"
-	.if (. - gEasyChatWord_Ruby_Copy_Rom_5C8C32) > 0x4
-	.error "gEasyChatWord_Ruby_Copy_Rom_5C8C32 may not grow beyond its original slot"
+	.if (. - gEasyChatWord_Ruby_Copy1) > 0x4
+	.error "gEasyChatWord_Ruby_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWord_Ruby_Copy_Rom_5C8C32) < 0x4
-	.space 0x4 - (. - gEasyChatWord_Ruby_Copy_Rom_5C8C32)
+	.if (. - gEasyChatWord_Ruby_Copy1) < 0x4
+	.space 0x4 - (. - gEasyChatWord_Ruby_Copy1)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:160 easy_chat_group_trainer_line_160 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gEasyChatWord_Emerald_Copy_Rom_5C8C36
-gEasyChatWord_Emerald_Copy_Rom_5C8C36: @ 0x085C8C36
+	.globl gEasyChatWord_Emerald_Copy1
+gEasyChatWord_Emerald_Copy1: @ 0x085C8C36
 	.string "エメラルド{EOS}"
-	.if (. - gEasyChatWord_Emerald_Copy_Rom_5C8C36) != 0x6
-	.error "gEasyChatWord_Emerald_Copy_Rom_5C8C36 must retain its original byte length"
+	.if (. - gEasyChatWord_Emerald_Copy1) != 0x6
+	.error "gEasyChatWord_Emerald_Copy1 must retain its original byte length"
 	.endif
 .elseif .L__inc_fragment_select_f3098f780837 == 6
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:52 easy_chat_group_trainer_line_52 (+3 aliases)
-	.globl gEasyChatWord_Egg_Copy_Rom_5C8C62
-gEasyChatWord_Egg_Copy_Rom_5C8C62: @ 0x085C8C62
+	.globl gEasyChatWord_Egg_Copy1
+gEasyChatWord_Egg_Copy1: @ 0x085C8C62
 	.string "タマゴ{EOS}"
-	.if (. - gEasyChatWord_Egg_Copy_Rom_5C8C62) > 0x4
-	.error "gEasyChatWord_Egg_Copy_Rom_5C8C62 may not grow beyond its original slot"
+	.if (. - gEasyChatWord_Egg_Copy1) > 0x4
+	.error "gEasyChatWord_Egg_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWord_Egg_Copy_Rom_5C8C62) < 0x4
-	.space 0x4 - (. - gEasyChatWord_Egg_Copy_Rom_5C8C62)
+	.if (. - gEasyChatWord_Egg_Copy1) < 0x4
+	.space 0x4 - (. - gEasyChatWord_Egg_Copy1)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:88 easy_chat_group_trainer_line_88 (+7 aliases)
-	.globl gEasyChatWord_Pokemon_Copy_Rom_5C8C66
-gEasyChatWord_Pokemon_Copy_Rom_5C8C66: @ 0x085C8C66
+	.globl gEasyChatWord_Pokemon_Copy1
+gEasyChatWord_Pokemon_Copy1: @ 0x085C8C66
 	.string "ポケモン{EOS}"
-	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5C8C66) > 0x5
-	.error "gEasyChatWord_Pokemon_Copy_Rom_5C8C66 may not grow beyond its original slot"
+	.if (. - gEasyChatWord_Pokemon_Copy1) > 0x5
+	.error "gEasyChatWord_Pokemon_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5C8C66) < 0x5
-	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy_Rom_5C8C66)
+	.if (. - gEasyChatWord_Pokemon_Copy1) < 0x5
+	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy1)
 	.endif
 .elseif .L__inc_fragment_select_f3098f780837 == 7
 
@@ -379,14 +379,14 @@ sScriptMenuText_MenuOptionPokenav: @ 0x085CADBB
 	.byte 0x9C, 0x77, 0x70, 0xA0, 0x95, 0x19, 0x00
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:88 easy_chat_group_trainer_line_88 (+7 aliases)
-	.globl gEasyChatWord_Pokemon_Copy_Rom_5CAFA3
-gEasyChatWord_Pokemon_Copy_Rom_5CAFA3: @ 0x085CAFA3
+	.globl gEasyChatWord_Pokemon_Copy6
+gEasyChatWord_Pokemon_Copy6: @ 0x085CAFA3
 	.string "ポケモン{EOS}"
-	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5CAFA3) > 0x5
-	.error "gEasyChatWord_Pokemon_Copy_Rom_5CAFA3 may not grow beyond its original slot"
+	.if (. - gEasyChatWord_Pokemon_Copy6) > 0x5
+	.error "gEasyChatWord_Pokemon_Copy6 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5CAFA3) < 0x5
-	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy_Rom_5CAFA3)
+	.if (. - gEasyChatWord_Pokemon_Copy6) < 0x5
+	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy6)
 	.endif
 @ Proven resegmentation of Battle Pyramid menu texts 0x085CAFA8-0x085CAFBF
 .globl sScriptMenuText_PyramidTrainers
@@ -406,35 +406,35 @@ sScriptMenuText_PyramidMaze: @ 0x085CAFB5
 .elseif .L__inc_fragment_select_f3098f780837 == 9
 
 	@ src/data/easy_chat/easy_chat_group_greetings.h:94 easy_chat_group_greetings_line_94 (+1 aliases)
-	.globl gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769
-gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769: @ 0x085CC769
+	.globl gEasyChatWordJP_Greetings_Index15_Copy1
+gEasyChatWordJP_Greetings_Index15_Copy1: @ 0x085CC769
 	.string "こんにちは{EOS}"
-	.if (. - gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769) > 0x6
-	.error "gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Greetings_Index15_Copy1) > 0x6
+	.error "gEasyChatWordJP_Greetings_Index15_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769) < 0x6
-	.space 0x6 - (. - gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769)
+	.if (. - gEasyChatWordJP_Greetings_Index15_Copy1) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_Greetings_Index15_Copy1)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:88 easy_chat_group_trainer_line_88 (+7 aliases)
-	.globl gEasyChatWord_Pokemon_Copy_Rom_5CC76F
-gEasyChatWord_Pokemon_Copy_Rom_5CC76F: @ 0x085CC76F
+	.globl gEasyChatWord_Pokemon_Copy8
+gEasyChatWord_Pokemon_Copy8: @ 0x085CC76F
 	.string "ポケモン{EOS}"
-	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5CC76F) > 0x5
-	.error "gEasyChatWord_Pokemon_Copy_Rom_5CC76F may not grow beyond its original slot"
+	.if (. - gEasyChatWord_Pokemon_Copy8) > 0x5
+	.error "gEasyChatWord_Pokemon_Copy8 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5CC76F) < 0x5
-	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy_Rom_5CC76F)
+	.if (. - gEasyChatWord_Pokemon_Copy8) < 0x5
+	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy8)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:16 easy_chat_group_trainer_line_16 (+2 aliases)
-	.globl gEasyChatWord_Trade_Copy_Rom_5CC774
-gEasyChatWord_Trade_Copy_Rom_5CC774: @ 0x085CC774
+	.globl gEasyChatWord_Trade_Copy2
+gEasyChatWord_Trade_Copy2: @ 0x085CC774
 	.string "こうかん{EOS}"
-	.if (. - gEasyChatWord_Trade_Copy_Rom_5CC774) > 0x5
-	.error "gEasyChatWord_Trade_Copy_Rom_5CC774 may not grow beyond its original slot"
+	.if (. - gEasyChatWord_Trade_Copy2) > 0x5
+	.error "gEasyChatWord_Trade_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWord_Trade_Copy_Rom_5CC774) < 0x5
-	.space 0x5 - (. - gEasyChatWord_Trade_Copy_Rom_5CC774)
+	.if (. - gEasyChatWord_Trade_Copy2) < 0x5
+	.space 0x5 - (. - gEasyChatWord_Trade_Copy2)
 	.endif
 .endif

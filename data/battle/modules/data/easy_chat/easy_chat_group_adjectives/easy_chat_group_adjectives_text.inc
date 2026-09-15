@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_adjectives.h:160 easy_chat_group_adjectives_line_160
-	.globl gEasyChatWordJP_Adjectives_Buruburu_Copy_Rom_561BAA
-gEasyChatWordJP_Adjectives_Buruburu_Copy_Rom_561BAA: @ 0x08561BAA
+	.globl gEasyChatWordJP_Adjectives_Buruburu_Copy1
+gEasyChatWordJP_Adjectives_Buruburu_Copy1: @ 0x08561BAA
 	.string "ブルブル{EOS}"
-	.if (. - gEasyChatWordJP_Adjectives_Buruburu_Copy_Rom_561BAA) > 0x5
-	.error "gEasyChatWordJP_Adjectives_Buruburu_Copy_Rom_561BAA may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Adjectives_Buruburu_Copy1) > 0x5
+	.error "gEasyChatWordJP_Adjectives_Buruburu_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Adjectives_Buruburu_Copy_Rom_561BAA) < 0x5
-	.space 0x5 - (. - gEasyChatWordJP_Adjectives_Buruburu_Copy_Rom_561BAA)
+	.if (. - gEasyChatWordJP_Adjectives_Buruburu_Copy1) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Adjectives_Buruburu_Copy1)
 	.endif
 	@ analyzed canonical ROM range 0x08561BAF-0x08561CB6
 	@ structured u8 payload; no safe higher-level semantic type was provable

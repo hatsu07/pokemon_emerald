@@ -4689,7 +4689,7 @@ CopyConditionMonNameGender:
 	bl StringCopyPadded
 	b _081CCF6C
 	.align 2, 0
-_081CCDCC: .4byte gEasyChatWord_Egg_Copy_Rom_5C8C62
+_081CCDCC: .4byte gEasyChatWord_Egg_Copy1
 _081CCDD0:
 	adds r0, r4, #0
 	adds r1, r6, #0

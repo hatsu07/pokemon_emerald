@@ -1063,7 +1063,7 @@ BerryBlender_EventScript_StartDecideLinkLeader: @ 0x0825931D
 	goto BerryBlender_EventScript_DecideLinkLeader
 	.byte 0x02
 BerryBlender_EventScript_DecideLinkLeader: @ 0x08259328
-	message CableClub_Text_ChooseGroupLeader_Copy_Rom_24A7C2
+	message CableClub_Text_ChooseGroupLeader_Copy2
 	waitmessage
 	multichoice 0x10, 0x06, 0x51, 0x00
 	copyvar 0x8000, 0x800D

@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_people.h:304 easy_chat_group_people_line_304 (+1 aliases)
-	.globl gEasyChatWordJP_People_Index50_Copy_Rom_5611EC
-gEasyChatWordJP_People_Index50_Copy_Rom_5611EC: @ 0x085611EC
+	.globl gEasyChatWordJP_People_Index50_Copy1
+gEasyChatWordJP_People_Index50_Copy1: @ 0x085611EC
 	.string "ちゃん{EOS}"
-	.if (. - gEasyChatWordJP_People_Index50_Copy_Rom_5611EC) > 0x4
-	.error "gEasyChatWordJP_People_Index50_Copy_Rom_5611EC may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index50_Copy1) > 0x4
+	.error "gEasyChatWordJP_People_Index50_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_People_Index50_Copy_Rom_5611EC) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_People_Index50_Copy_Rom_5611EC)
+	.if (. - gEasyChatWordJP_People_Index50_Copy1) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_People_Index50_Copy1)
 	.endif
 	@ analyzed canonical ROM range 0x085611F0-0x0856122B
 	@ structured u16 table (semantic role inferred only to scalar width)

@@ -1,13 +1,13 @@
 .if .L__inc_fragment_select_2e8c2cc88ffd == 1
 	@ src/strings.c:134 gMenuText_Confirm (+2 aliases)
-	.globl gMenuText_Confirm_Copy_Rom_57AA98
-gMenuText_Confirm_Copy_Rom_57AA98: @ 0x0857AA98
+	.globl gMenuText_Confirm_Copy1
+gMenuText_Confirm_Copy1: @ 0x0857AA98
 	.string "けってい{EOS}"
-	.if (. - gMenuText_Confirm_Copy_Rom_57AA98) > 0x5
-	.error "gMenuText_Confirm_Copy_Rom_57AA98 may not grow beyond its original slot"
+	.if (. - gMenuText_Confirm_Copy1) > 0x5
+	.error "gMenuText_Confirm_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gMenuText_Confirm_Copy_Rom_57AA98) < 0x5
-	.space 0x5 - (. - gMenuText_Confirm_Copy_Rom_57AA98)
+	.if (. - gMenuText_Confirm_Copy1) < 0x5
+	.space 0x5 - (. - gMenuText_Confirm_Copy1)
 	.endif
 	.space 0x3, 0x00
 	@ src/mon_markings.c sOamData_MenuWindow; 64x64 menu window OAM.

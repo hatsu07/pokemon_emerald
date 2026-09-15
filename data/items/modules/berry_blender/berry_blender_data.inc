@@ -253,14 +253,14 @@ gText_BerryBlenderBerryNameSuffix: @ 0x0830F82D
 .elseif .L__inc_fragment_select_692f753bcdb8 == 5
 
 	@ src/data/easy_chat/easy_chat_group_time.h:118 easy_chat_group_time_line_118 (+1 aliases)
-	.globl gEasyChatWordJP_Time_Jikan_Copy_Rom_30F830
-gEasyChatWordJP_Time_Jikan_Copy_Rom_30F830: @ 0x0830F830
+	.globl gEasyChatWordJP_Time_Jikan_Copy1
+gEasyChatWordJP_Time_Jikan_Copy1: @ 0x0830F830
 	.string "じかん{EOS}"
-	.if (. - gEasyChatWordJP_Time_Jikan_Copy_Rom_30F830) > 0x4
-	.error "gEasyChatWordJP_Time_Jikan_Copy_Rom_30F830 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Time_Jikan_Copy1) > 0x4
+	.error "gEasyChatWordJP_Time_Jikan_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Time_Jikan_Copy_Rom_30F830) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Time_Jikan_Copy_Rom_30F830)
+	.if (. - gEasyChatWordJP_Time_Jikan_Copy1) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Time_Jikan_Copy1)
 	.endif
 
 	@ asm/berry_blender.s:7981 Blender_PrintBlendingResults

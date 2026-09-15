@@ -109,7 +109,7 @@ LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanNorth: @ 0x081F00B6
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, RivalsHouse_1F_Text_BrendanWhoAreYou_Copy_Rom_1F0F62
+	loadword 0x00, RivalsHouse_1F_Text_BrendanWhoAreYou_Copy2
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
@@ -130,7 +130,7 @@ LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanSouth: @ 0x081F00E5
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, RivalsHouse_1F_Text_BrendanWhoAreYou_Copy_Rom_1F0F62
+	loadword 0x00, RivalsHouse_1F_Text_BrendanWhoAreYou_Copy2
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
@@ -151,7 +151,7 @@ LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanWest: @ 0x081F0114
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterRight
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, RivalsHouse_1F_Text_BrendanWhoAreYou_Copy_Rom_1F0F62
+	loadword 0x00, RivalsHouse_1F_Text_BrendanWhoAreYou_Copy2
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
@@ -172,7 +172,7 @@ LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanEast: @ 0x081F0143
 	applymovement 0x00FF, PetalburgCity_Ext_WalkInPlaceFasterUp
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, RivalsHouse_1F_Text_BrendanWhoAreYou_Copy_Rom_1F0F62
+	loadword 0x00, RivalsHouse_1F_Text_BrendanWhoAreYou_Copy2
 	callstd 0x04
 	closemessage
 	@ event command: applymovement

@@ -7,14 +7,14 @@ gText_NumberItem_TMBerry: @ 0x085C976F
 	.error "gText_NumberItem_TMBerry size mismatch"
 	.endif
 	@ src/pokedex_plus_hgss.c:146 sText_Stats_EvStr1Str2
-	.globl sText_Stats_EvStr1Str2_Copy_Rom_5C9771
-sText_Stats_EvStr1Str2_Copy_Rom_5C9771: @ 0x085C9771
+	.globl sText_Stats_EvStr1Str2_Copy1
+sText_Stats_EvStr1Str2_Copy1: @ 0x085C9771
 	.string "{STR_VAR_1}{STR_VAR_2}{EOS}"
-	.if (. - sText_Stats_EvStr1Str2_Copy_Rom_5C9771) > 0x5
-	.error "sText_Stats_EvStr1Str2_Copy_Rom_5C9771 may not grow beyond its original slot"
+	.if (. - sText_Stats_EvStr1Str2_Copy1) > 0x5
+	.error "sText_Stats_EvStr1Str2_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - sText_Stats_EvStr1Str2_Copy_Rom_5C9771) < 0x5
-	.space 0x5 - (. - sText_Stats_EvStr1Str2_Copy_Rom_5C9771)
+	.if (. - sText_Stats_EvStr1Str2_Copy1) < 0x5
+	.space 0x5 - (. - sText_Stats_EvStr1Str2_Copy1)
 	.endif
 	@ src/strings.c gText_NumberItem_HM; consumed by item_menu GetItemName HM branch.
 	@ The template starts with these two JP spacing bytes and continues
@@ -24,12 +24,12 @@ gText_NumberItem_HM: @ 0x085C9776
 	.space 0x2, 0x00
 
 	@ src/pokedex_plus_hgss.c:146 sText_Stats_EvStr1Str2
-	.globl sText_Stats_EvStr1Str2_Copy_Rom_5C9778
-sText_Stats_EvStr1Str2_Copy_Rom_5C9778: @ 0x085C9778
+	.globl sText_Stats_EvStr1Str2_Copy2
+sText_Stats_EvStr1Str2_Copy2: @ 0x085C9778
 	.string "{STR_VAR_1}{STR_VAR_2}{EOS}"
-	.if (. - sText_Stats_EvStr1Str2_Copy_Rom_5C9778) > 0x5
-	.error "sText_Stats_EvStr1Str2_Copy_Rom_5C9778 may not grow beyond its original slot"
+	.if (. - sText_Stats_EvStr1Str2_Copy2) > 0x5
+	.error "sText_Stats_EvStr1Str2_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - sText_Stats_EvStr1Str2_Copy_Rom_5C9778) < 0x5
-	.space 0x5 - (. - sText_Stats_EvStr1Str2_Copy_Rom_5C9778)
+	.if (. - sText_Stats_EvStr1Str2_Copy2) < 0x5
+	.space 0x5 - (. - sText_Stats_EvStr1Str2_Copy2)
 	.endif

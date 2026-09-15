@@ -29,4 +29,4 @@ gText_ExpandedPlaceholder_Empty: @ 0x085C8C24
     .globl gText_ExpandedPlaceholder_Kun
 gText_ExpandedPlaceholder_Kun:
 	.string "くん{EOS}"
-	.globl gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28
+	.globl gEasyChatWordJP_People_Index50_Copy5

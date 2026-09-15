@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_people.h:304 easy_chat_group_people_line_304 (+1 aliases)
-	.globl gEasyChatWordJP_People_Index50_Copy_Rom_5620AC
-gEasyChatWordJP_People_Index50_Copy_Rom_5620AC: @ 0x085620AC
+	.globl gEasyChatWordJP_People_Index50_Copy4
+gEasyChatWordJP_People_Index50_Copy4: @ 0x085620AC
 	.string "ちゃん{EOS}"
-	.if (. - gEasyChatWordJP_People_Index50_Copy_Rom_5620AC) > 0x4
-	.error "gEasyChatWordJP_People_Index50_Copy_Rom_5620AC may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index50_Copy4) > 0x4
+	.error "gEasyChatWordJP_People_Index50_Copy4 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_People_Index50_Copy_Rom_5620AC) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_People_Index50_Copy_Rom_5620AC)
+	.if (. - gEasyChatWordJP_People_Index50_Copy4) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_People_Index50_Copy4)
 	.endif
 	@ analyzed canonical ROM range 0x085620B0-0x0856256A
 	@ structured u8 payload; no safe higher-level semantic type was provable

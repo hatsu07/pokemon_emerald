@@ -2,11 +2,11 @@
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:100 easy_chat_group_trainer_line_100 (+4 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gEasyChatWord_Pokedex_Copy_Rom_4E8CC0
-gEasyChatWord_Pokedex_Copy_Rom_4E8CC0: @ 0x084E8CC0
+	.globl gEasyChatWord_Pokedex_Copy1
+gEasyChatWord_Pokedex_Copy1: @ 0x084E8CC0
 	.string "ポケモンずかん{EOS}"
-	.if (. - gEasyChatWord_Pokedex_Copy_Rom_4E8CC0) != 0x8
-	.error "gEasyChatWord_Pokedex_Copy_Rom_4E8CC0 must retain its original byte length"
+	.if (. - gEasyChatWord_Pokedex_Copy1) != 0x8
+	.error "gEasyChatWord_Pokedex_Copy1 must retain its original byte length"
 	.endif
 
 	@ src/main_menu.c:275 gText_ContinueMenuTime (+3 aliases)
@@ -39,11 +39,11 @@ tileset_anims_space_0: @ 0x084E8E50
 .elseif .L__inc_fragment_select_83da6c8dfbd5 == 2
 	@ src/data/easy_chat/easy_chat_group_trainer.h:100 easy_chat_group_trainer_line_100 (+4 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gEasyChatWord_Pokedex_Copy_Rom_5C8DE4
-gEasyChatWord_Pokedex_Copy_Rom_5C8DE4: @ 0x085C8DE4
+	.globl gEasyChatWord_Pokedex_Copy2
+gEasyChatWord_Pokedex_Copy2: @ 0x085C8DE4
 	.string "ポケモンずかん{EOS}"
-	.if (. - gEasyChatWord_Pokedex_Copy_Rom_5C8DE4) != 0x8
-	.error "gEasyChatWord_Pokedex_Copy_Rom_5C8DE4 must retain its original byte length"
+	.if (. - gEasyChatWord_Pokedex_Copy2) != 0x8
+	.error "gEasyChatWord_Pokedex_Copy2 must retain its original byte length"
 	.endif
 
 	@ src/main_menu.c:275 gText_ContinueMenuTime (+3 aliases)
@@ -56,14 +56,14 @@ gText_HallOfFamePlayTime: @ 0x085C8DEC
 	.endif
 
 	@ src/main_menu.c:277 gText_ContinueMenuBadges (+2 aliases)
-	.globl gText_ContinueMenuBadges_Copy_Rom_5C8DF3
-gText_ContinueMenuBadges_Copy_Rom_5C8DF3: @ 0x085C8DF3
+	.globl gText_ContinueMenuBadges_Copy1
+gText_ContinueMenuBadges_Copy1: @ 0x085C8DF3
 	.string "もっているバッジ{EOS}"
-	.if (. - gText_ContinueMenuBadges_Copy_Rom_5C8DF3) > 0x9
-	.error "gText_ContinueMenuBadges_Copy_Rom_5C8DF3 may not grow beyond its original slot"
+	.if (. - gText_ContinueMenuBadges_Copy1) > 0x9
+	.error "gText_ContinueMenuBadges_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_ContinueMenuBadges_Copy_Rom_5C8DF3) < 0x9
-	.space 0x9 - (. - gText_ContinueMenuBadges_Copy_Rom_5C8DF3)
+	.if (. - gText_ContinueMenuBadges_Copy1) < 0x9
+	.space 0x9 - (. - gText_ContinueMenuBadges_Copy1)
 	.endif
 .elseif .L__inc_fragment_select_83da6c8dfbd5 == 3
 	@ src/main_menu.c:481 main_menu_line_481

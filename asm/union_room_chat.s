@@ -2731,13 +2731,13 @@ copy_strings_to_sav1:
 	.align 2, 0
 _0801F070: .4byte gSaveBlock1Ptr
 _0801F074: .4byte 0x00003C88
-_0801F078: .4byte gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769
+_0801F078: .4byte gEasyChatWordJP_Greetings_Index15_Copy1
 _0801F07C: .4byte 0x00003C9D
-_0801F080: .4byte gEasyChatWord_Pokemon_Copy_Rom_5CC76F
+_0801F080: .4byte gEasyChatWord_Pokemon_Copy8
 _0801F084: .4byte 0x00003CB2
-_0801F088: .4byte gEasyChatWord_Trade_Copy_Rom_5CC774
+_0801F088: .4byte gEasyChatWord_Trade_Copy2
 _0801F08C: .4byte 0x00003CC7
-_0801F090: .4byte gEasyChatWordJP_Battle_Index28_Copy_Rom_5CC779
+_0801F090: .4byte gEasyChatWordJP_Battle_Index28_Copy1
 _0801F094: .4byte 0x00003CDC
 _0801F098: .4byte gText_Lets
 _0801F09C: .4byte 0x00003CF1
@@ -2747,7 +2747,7 @@ _0801F0A8: .4byte gText_Sorry
 _0801F0AC: .4byte 0x00003D1B
 _0801F0B0: .4byte gText_YaySmileEmoji
 _0801F0B4: .4byte 0x00003D30
-_0801F0B8: .4byte gEasyChatWordJP_Greetings_Index17_Copy_Rom_5CC792
+_0801F0B8: .4byte gEasyChatWordJP_Greetings_Index17_Copy1
 _0801F0BC: .4byte 0x00003D45
 _0801F0C0: .4byte gText_ByeBye
 	thumb_func_end copy_strings_to_sav1

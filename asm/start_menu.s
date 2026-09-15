@@ -2557,7 +2557,7 @@ _080A0104: .4byte gSaveBlock2Ptr
 _080A0108: .4byte gStringVar4
 _080A010C: .4byte gText_ContinueMenuPlayer_Copy_MainMenu
 _080A0110: .4byte gText_ContinueMenuBadges
-_080A0114: .4byte gEasyChatWord_Pokedex_Copy_Rom_4E8CC0
+_080A0114: .4byte gEasyChatWord_Pokedex_Copy1
 _080A0118: .4byte gText_StartMenuPlayTime
 _080A011C:
 	ldrb r0, [r6]

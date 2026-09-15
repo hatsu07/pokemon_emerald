@@ -1,14 +1,14 @@
 .if .L__inc_fragment_select_82dd65bc785b == 1
 
 	@ src/data/easy_chat/easy_chat_group_greetings.h:106 easy_chat_group_greetings_line_106 (+1 aliases)
-	.globl gEasyChatWordJP_Greetings_Index17_Copy_Rom_5CC792
-gEasyChatWordJP_Greetings_Index17_Copy_Rom_5CC792: @ 0x085CC792
+	.globl gEasyChatWordJP_Greetings_Index17_Copy1
+gEasyChatWordJP_Greetings_Index17_Copy1: @ 0x085CC792
 	.string "サンキュー{EOS}"
-	.if (. - gEasyChatWordJP_Greetings_Index17_Copy_Rom_5CC792) > 0x6
-	.error "gEasyChatWordJP_Greetings_Index17_Copy_Rom_5CC792 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Greetings_Index17_Copy1) > 0x6
+	.error "gEasyChatWordJP_Greetings_Index17_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Greetings_Index17_Copy_Rom_5CC792) < 0x6
-	.space 0x6 - (. - gEasyChatWordJP_Greetings_Index17_Copy_Rom_5CC792)
+	.if (. - gEasyChatWordJP_Greetings_Index17_Copy1) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_Greetings_Index17_Copy1)
 	.endif
 
 	@ src/strings.c:752 gText_ByeBye

@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_voices.h:346 easy_chat_group_voices_line_346
-	.globl gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE0F1
-gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE0F1: @ 0x084BE0F1
+	.globl gEasyChatWordJP_Voices_Index57_Copy2
+gEasyChatWordJP_Voices_Index57_Copy2: @ 0x084BE0F1
 	.string "ラララ{EOS}"
-	.if (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE0F1) > 0x4
-	.error "gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE0F1 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Voices_Index57_Copy2) > 0x4
+	.error "gEasyChatWordJP_Voices_Index57_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE0F1) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE0F1)
+	.if (. - gEasyChatWordJP_Voices_Index57_Copy2) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Voices_Index57_Copy2)
 	.endif
 	@ analyzed canonical ROM range 0x084BE0F5-0x084CF8AA
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS

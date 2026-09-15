@@ -1,22 +1,22 @@
 	@ data/maps/Route110_SeasideCyclingRoadNorthEntrance/scripts.inc:55 Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad (+1 aliases)
-	.globl Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy_Rom_24064F
-Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy_Rom_24064F: @ 0x0824064F
+	.globl Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy1
+Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy1: @ 0x0824064F
 	.string "サイクリング ロードでは\nおもいっきり スピードを だせるんだ!\pだれにも ぶつからずに かけぬけると\nすごく きもち いいよ!{EOS}"
-	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy_Rom_24064F) > 0x41
-	.error "Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy_Rom_24064F may not grow beyond its original slot"
+	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy1) > 0x41
+	.error "Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy_Rom_24064F) < 0x41
-	.space 0x41 - (. - Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy_Rom_24064F)
+	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy1) < 0x41
+	.space 0x41 - (. - Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy1)
 	.endif
 	@ data/maps/Route110_SeasideCyclingRoadNorthEntrance/scripts.inc:61 Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk (+1 aliases)
-	.globl Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240690
-Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240690: @ 0x08240690
+	.globl Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy1
+Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy1: @ 0x08240690
 	.string "サイクリング ロードを\nあるいて すすむのは あぶない です!\lじてんしゃに のって きてください{EOS}"
-	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240690) > 0x32
-	.error "Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240690 may not grow beyond its original slot"
+	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy1) > 0x32
+	.error "Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240690) < 0x32
-	.space 0x32 - (. - Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240690)
+	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy1) < 0x32
+	.space 0x32 - (. - Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy1)
 	.endif
 	@ Embedded ROM bytes: file offset 0x2406C2, size 0x82
 	.byte 0x03, 0xC8, 0x06, 0x24, 0x08, 0x00, 0x21, 0xA9, 0x40, 0x03, 0x00, 0x07, 0x01, 0xDF, 0x06, 0x24
@@ -29,24 +29,24 @@ Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240690
 	.byte 0x0A, 0xFE, 0x69, 0x16, 0xA9, 0x40, 0x00, 0x00, 0x2A, 0x8B, 0x08, 0x16, 0x01, 0x40, 0x00, 0x00
 	.byte 0x6B, 0x02
 	@ data/maps/Route110_SeasideCyclingRoadNorthEntrance/scripts.inc:55 Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad (+1 aliases)
-	.globl Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy_Rom_240744
-Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy_Rom_240744: @ 0x08240744
+	.globl Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy2
+Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy2: @ 0x08240744
 	.string "サイクリング ロードでは\nおもいっきり スピードを だせるんだ!\pだれにも ぶつからずに かけぬけると\nすごく きもち いいよ!{EOS}"
-	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy_Rom_240744) > 0x41
-	.error "Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy_Rom_240744 may not grow beyond its original slot"
+	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy2) > 0x41
+	.error "Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy_Rom_240744) < 0x41
-	.space 0x41 - (. - Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy_Rom_240744)
+	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy2) < 0x41
+	.space 0x41 - (. - Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_Copy2)
 	.endif
 	@ data/maps/Route110_SeasideCyclingRoadNorthEntrance/scripts.inc:61 Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk (+1 aliases)
-	.globl Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240785
-Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240785: @ 0x08240785
+	.globl Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy2
+Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy2: @ 0x08240785
 	.string "サイクリング ロードを\nあるいて すすむのは あぶない です!\lじてんしゃに のって きてください{EOS}"
-	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240785) > 0x32
-	.error "Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240785 may not grow beyond its original slot"
+	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy2) > 0x32
+	.error "Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240785) < 0x32
-	.space 0x32 - (. - Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy_Rom_240785)
+	.if (. - Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy2) < 0x32
+	.space 0x32 - (. - Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_Copy2)
 	.endif
 	@ Embedded ROM bytes: file offset 0x2407B7, size 0x49A
 	@ semanticized-mass: resolved embedded ROM pointers

@@ -930,14 +930,14 @@ LilycoveCity_PokemonTrainerFanClub_Text_ThatsWhatYouThink: @ 0x0824DE37
 	.endif
 
 	@ data/text/tv.inc:184 LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer (+1 aliases)
-	.globl LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy_Rom_24DE51
-LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy_Rom_24DE51: @ 0x0824DE51
+	.globl LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy1
+LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy1: @ 0x0824DE51
 	.string "{STR_VAR_1}の こと\nわすれちゃったの……?{EOS}"
-	.if (. - LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy_Rom_24DE51) > 0x13
-	.error "LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy_Rom_24DE51 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy1) > 0x13
+	.error "LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy_Rom_24DE51) < 0x13
-	.space 0x13 - (. - LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy_Rom_24DE51)
+	.if (. - LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy1) < 0x13
+	.space 0x13 - (. - LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy1)
 	.endif
 
 	@ data/text/tv.inc:187 LilycoveCity_PokemonTrainerFanClub_Text_WhatsYourOpinionOfTrainer2
@@ -963,14 +963,14 @@ LilycoveCity_PokemonTrainerFanClub_Text_HowStrongRateTrainer: @ 0x0824DE82
 	.endif
 
 	@ data/text/tv.inc:184 LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer (+1 aliases)
-	.globl LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy_Rom_24DEA3
-LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy_Rom_24DEA3: @ 0x0824DEA3
+	.globl LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy2
+LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy2: @ 0x0824DEA3
 	.string "{STR_VAR_1}の こと\nわすれちゃったの……?{EOS}"
-	.if (. - LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy_Rom_24DEA3) > 0x13
-	.error "LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy_Rom_24DEA3 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy2) > 0x13
+	.error "LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy_Rom_24DEA3) < 0x13
-	.space 0x13 - (. - LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy_Rom_24DEA3)
+	.if (. - LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy2) < 0x13
+	.space 0x13 - (. - LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_Copy2)
 	.endif
 
 	@ data/text/tv.inc:196 LilycoveCity_PokemonTrainerFanClub_Text_YouShouldMeetTrainer

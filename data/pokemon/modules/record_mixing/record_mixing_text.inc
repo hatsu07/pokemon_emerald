@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_time.h:64 easy_chat_group_time_line_64
-	.globl gEasyChatWordJP_Time_Owari_Copy_Rom_566D3E
-gEasyChatWordJP_Time_Owari_Copy_Rom_566D3E: @ 0x08566D3E
+	.globl gEasyChatWordJP_Time_Owari_Copy1
+gEasyChatWordJP_Time_Owari_Copy1: @ 0x08566D3E
 	.string "おわり{EOS}"
-	.if (. - gEasyChatWordJP_Time_Owari_Copy_Rom_566D3E) > 0x4
-	.error "gEasyChatWordJP_Time_Owari_Copy_Rom_566D3E may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Time_Owari_Copy1) > 0x4
+	.error "gEasyChatWordJP_Time_Owari_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Time_Owari_Copy_Rom_566D3E) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Time_Owari_Copy_Rom_566D3E)
+	.if (. - gEasyChatWordJP_Time_Owari_Copy1) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Time_Owari_Copy1)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08566D42: record_mixing.s: Task_InitSoundCheckMenu_CreateWindows
 	.globl sSoundCheckText_BGM

@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_voices.h:52 easy_chat_group_voices_line_52 (+3 aliases)
-	.globl gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
-gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8: @ 0x085DD2E8
+	.globl gEasyChatWordJP_Voices_Index08_Copy1
+gEasyChatWordJP_Voices_Index08_Copy1: @ 0x085DD2E8
 	.string "ーーー{EOS}"
-	.if (. - gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8) > 0x4
-	.error "gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Voices_Index08_Copy1) > 0x4
+	.error "gEasyChatWordJP_Voices_Index08_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8)
+	.if (. - gEasyChatWordJP_Voices_Index08_Copy1) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Voices_Index08_Copy1)
 	.endif
 
 	@ asm/frontier_util.s:847 ShowTowerResultsWindow

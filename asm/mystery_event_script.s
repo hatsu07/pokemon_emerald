@@ -718,7 +718,7 @@ MEScrCmd_givepokemon:
 	b _08153C5E
 	.align 2, 0
 _08153C4C: .4byte gStringVar1
-_08153C50: .4byte gEasyChatWord_Egg_Copy_Rom_5C8C62
+_08153C50: .4byte gEasyChatWord_Egg_Copy1
 _08153C54:
 	ldr r0, _08153C74
 	ldr r1, _08153C78
@@ -736,7 +736,7 @@ _08153C5E:
 	b _08153CF2
 	.align 2, 0
 _08153C74: .4byte gStringVar1
-_08153C78: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C8C66
+_08153C78: .4byte gEasyChatWord_Pokemon_Copy1
 _08153C7C: .4byte gPlayerPartyCount
 _08153C80: .4byte gStringVar4
 _08153C84: .4byte gText_MysteryEventPartyFullPokemonNotReceived

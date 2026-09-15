@@ -699,7 +699,7 @@ TowerPrintRecordStreak:
 	bx r0
 	.align 2, 0
 _081A1BBC: .4byte gSaveBlock2Ptr
-_081A1BC0: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
+_081A1BC0: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
 	thumb_func_end TowerPrintRecordStreak
 
 	thumb_func_start TowerGetWinStreak
@@ -960,7 +960,7 @@ _081A1DC8: .4byte gText_FrontierTowerMultiLinkResultsTitle
 _081A1DCC: .4byte gRecordsWindowId
 _081A1DD0: .4byte gText_Lv502
 _081A1DD4: .4byte gText_FrontierOpenLevelResultsLabel
-_081A1DD8: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
+_081A1DD8: .4byte gEasyChatWordJP_Voices_Index08_Copy1
 	thumb_func_end ShowTowerResultsWindow
 
 	thumb_func_start DomeGetWinStreak
@@ -1305,8 +1305,8 @@ _081A2098: .4byte gText_FrontierDomeDoubleResultsTitle
 _081A209C: .4byte gRecordsWindowId
 _081A20A0: .4byte gText_Lv502
 _081A20A4: .4byte gText_FrontierOpenLevelResultsLabel
-_081A20A8: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
-_081A20AC: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
+_081A20A8: .4byte gEasyChatWordJP_Voices_Index08_Copy1
+_081A20AC: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
 _081A20B0: .4byte gSaveBlock2Ptr
 _081A20B4: .4byte 0x00000D14
 _081A20B8: .4byte gText_ClearStreak
@@ -1415,7 +1415,7 @@ PalacePrintRecordStreak:
 	bx r0
 	.align 2, 0
 _081A2198: .4byte gSaveBlock2Ptr
-_081A219C: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
+_081A219C: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
 	thumb_func_end PalacePrintRecordStreak
 
 	thumb_func_start FactoryGetRentsCount
@@ -1631,7 +1631,7 @@ _081A234C: .4byte gText_FrontierPalaceDoubleResultsTitle
 _081A2350: .4byte gRecordsWindowId
 _081A2354: .4byte gText_Lv502
 _081A2358: .4byte gText_FrontierOpenLevelResultsLabel
-_081A235C: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
+_081A235C: .4byte gEasyChatWordJP_Voices_Index08_Copy1
 	thumb_func_end ShowPalaceResultsWindow
 
 	thumb_func_start ArenaGetWinStreak
@@ -1928,8 +1928,8 @@ _081A25C4: .4byte gStringVar4
 _081A25C8: .4byte gText_FrontierPikeResultsTitle
 _081A25CC: .4byte gText_Lv502
 _081A25D0: .4byte gText_FrontierOpenLevelResultsLabel
-_081A25D4: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
-_081A25D8: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
+_081A25D4: .4byte gEasyChatWordJP_Voices_Index08_Copy1
+_081A25D8: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
 _081A25DC: .4byte gText_RoomsCleared
 _081A25E0: .4byte gSaveBlock2Ptr
 _081A25E4: .4byte 0x00000E08
@@ -2040,7 +2040,7 @@ ArenaPrintRecordStreak:
 	.align 2, 0
 _081A26C4: .4byte gSaveBlock2Ptr
 _081A26C8: .4byte 0x00000DDE
-_081A26CC: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
+_081A26CC: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
 	thumb_func_end ArenaPrintRecordStreak
 
 	thumb_func_start PikeGetWinStreak
@@ -2210,7 +2210,7 @@ _081A277A:
 	.align 2, 0
 _081A2828: .4byte gRecordsWindowId
 _081A282C: .4byte sArenaResultsWindowTemplate
-_081A2830: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
+_081A2830: .4byte gEasyChatWordJP_Voices_Index08_Copy1
 _081A2834: .4byte gStringVar4
 _081A2838: .4byte gText_FrontierArenaResultsTitle
 _081A283C: .4byte gText_Lv502
@@ -2358,7 +2358,7 @@ PyramidPrintRecordStreak:
 _081A2964: .4byte gSaveBlock2Ptr
 _081A2968: .4byte 0x00000DEA
 _081A296C: .4byte 0x00000DFA
-_081A2970: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
+_081A2970: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
 	thumb_func_end PyramidPrintRecordStreak
 
 	thumb_func_start FactoryGetWinStreak
@@ -2626,7 +2626,7 @@ _081A2B88: .4byte gRecordsWindowId
 _081A2B8C: .4byte gText_Lv502
 _081A2B90: .4byte gText_RentalSwap
 _081A2B94: .4byte gText_FrontierOpenLevelResultsLabel
-_081A2B98: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
+_081A2B98: .4byte gEasyChatWordJP_Voices_Index08_Copy1
 	thumb_func_end ShowFactoryResultsWindow
 
 	thumb_func_start PyramidPrintStreak
@@ -2729,7 +2729,7 @@ PyramidGetWinStreak:
 	.align 2, 0
 _081A2C64: .4byte gSaveBlock2Ptr
 _081A2C68: .4byte 0x00000E1E
-_081A2C6C: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
+_081A2C6C: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
 	thumb_func_end PyramidGetWinStreak
 
 	thumb_func_start Pyramid_GetWinStreak
@@ -2904,7 +2904,7 @@ _081A2DD0: .4byte gStringVar4
 _081A2DD4: .4byte gText_FrontierPyramidResultsTitle
 _081A2DD8: .4byte gText_Lv502
 _081A2DDC: .4byte gText_FrontierOpenLevelResultsLabel
-_081A2DE0: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
+_081A2DE0: .4byte gEasyChatWordJP_Voices_Index08_Copy1
 	thumb_func_end ShowPyramidResultsWindow
 
 	thumb_func_start PrintHallRecords

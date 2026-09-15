@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_voices.h:40 easy_chat_group_voices_line_40
-	.globl gEasyChatWordJP_Voices_Index06_Copy_Rom_566D8F
-gEasyChatWordJP_Voices_Index06_Copy_Rom_566D8F: @ 0x08566D8F
+	.globl gEasyChatWordJP_Voices_Index06_Copy1
+gEasyChatWordJP_Voices_Index06_Copy1: @ 0x08566D8F
 	.string "………{EOS}"
-	.if (. - gEasyChatWordJP_Voices_Index06_Copy_Rom_566D8F) > 0x4
-	.error "gEasyChatWordJP_Voices_Index06_Copy_Rom_566D8F may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Voices_Index06_Copy1) > 0x4
+	.error "gEasyChatWordJP_Voices_Index06_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Voices_Index06_Copy_Rom_566D8F) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Voices_Index06_Copy_Rom_566D8F)
+	.if (. - gEasyChatWordJP_Voices_Index06_Copy1) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Voices_Index06_Copy1)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08566D93: record_mixing.s: Task_DrawDriverTestMenu
 	.globl sSoundCheckText_Volume

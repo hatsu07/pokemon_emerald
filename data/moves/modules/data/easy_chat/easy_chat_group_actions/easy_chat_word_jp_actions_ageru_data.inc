@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_actions.h:16 easy_chat_group_actions_line_16 (+1 aliases)
-	.globl gEasyChatWordJP_Actions_Ageru_Copy_Rom_5E9045
-gEasyChatWordJP_Actions_Ageru_Copy_Rom_5E9045: @ 0x085E9045
+	.globl gEasyChatWordJP_Actions_Ageru_Copy2
+gEasyChatWordJP_Actions_Ageru_Copy2: @ 0x085E9045
 	.string "あげる{EOS}"
-	.if (. - gEasyChatWordJP_Actions_Ageru_Copy_Rom_5E9045) > 0x4
-	.error "gEasyChatWordJP_Actions_Ageru_Copy_Rom_5E9045 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Ageru_Copy2) > 0x4
+	.error "gEasyChatWordJP_Actions_Ageru_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Actions_Ageru_Copy_Rom_5E9045) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Actions_Ageru_Copy_Rom_5E9045)
+	.if (. - gEasyChatWordJP_Actions_Ageru_Copy2) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Ageru_Copy2)
 	.endif
 	@ analyzed canonical ROM range 0x085E9049-0x085E90BA
 	@ structured u16 table (semantic role inferred only to scalar width)

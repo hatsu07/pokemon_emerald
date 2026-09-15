@@ -21,85 +21,85 @@ BattleFrontier_Lounge5_Text_NatureGirlNoneShown: @ 0x0823903E
 	.space 0x9 - (. - BattleFrontier_Lounge5_Text_NatureGirlNoneShown)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:50 BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_239047
-BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_239047: @ 0x08239047
+	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy1
+BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy1: @ 0x08239047
 	.string "ふんふん……\pこのこ たたかうの ちゅき! って!\nいっぱい いたいいたい でも\lたたかうよ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_239047) > 0x34
-	.error "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_239047 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy1) > 0x34
+	.error "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_239047) < 0x34
-	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_239047)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy1) < 0x34
+	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy1)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:68 BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy_Rom_23907B
-BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy_Rom_23907B: @ 0x0823907B
+	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy1
+BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy1: @ 0x0823907B
 	.string "ふんふん……\pこのこ ずるいの ちゅき! って!\nでも あんまし いたいいたい だと\lちかえし してやる! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy_Rom_23907B) > 0x3a
-	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy_Rom_23907B may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy1) > 0x3a
+	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy_Rom_23907B) < 0x3a
-	.space 0x3a - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy_Rom_23907B)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy1) < 0x3a
+	.space 0x3a - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy1)
 	.endif
 	@ Embedded ROM bytes: file offset 0x2390B5, size 0x40
 	@ semanticized-mass: charmap string (64 bytes including EOS)
 	.string "ふんふん……\pこのこ　たたかうの　ちゅき！　って！\nだけど　あんまし　いたいいたい　だと\lじぶんが　ちんぱい　なるよ！　って！"
 	.byte EOS
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:50 BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2390F5
-BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2390F5: @ 0x082390F5
+	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy2
+BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy2: @ 0x082390F5
 	.string "ふんふん……\pこのこ たたかうの ちゅき! って!\nいっぱい いたいいたい でも\lたたかうよ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2390F5) > 0x34
-	.error "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2390F5 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy2) > 0x34
+	.error "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2390F5) < 0x34
-	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2390F5)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy2) < 0x34
+	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy2)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:59 BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy_Rom_239129
-BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy_Rom_239129: @ 0x08239129
+	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy1
+BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy1: @ 0x08239129
 	.string "ふんふん……\pこのこ じぶん だいじ! って!\nでも あんまし いたいいたい だと\lちかえし してやる! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy_Rom_239129) > 0x39
-	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy_Rom_239129 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy1) > 0x39
+	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy_Rom_239129) < 0x39
-	.space 0x39 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy_Rom_239129)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy1) < 0x39
+	.space 0x39 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy1)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:71 BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy_Rom_239162
-BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy_Rom_239162: @ 0x08239162
+	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy1
+BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy1: @ 0x08239162
 	.string "ふんふん……\pこのこ ずるいの ちゅき! って!\nでも あんまし いたいいたい だと\lじぶんが ちんぱい なるよ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy_Rom_239162) > 0x3e
-	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy_Rom_239162 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy1) > 0x3e
+	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy_Rom_239162) < 0x3e
-	.space 0x3e - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy_Rom_239162)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy1) < 0x3e
+	.space 0x3e - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy1)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:50 BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2391A0
-BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2391A0: @ 0x082391A0
+	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy3
+BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy3: @ 0x082391A0
 	.string "ふんふん……\pこのこ たたかうの ちゅき! って!\nいっぱい いたいいたい でも\lたたかうよ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2391A0) > 0x34
-	.error "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2391A0 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy3) > 0x34
+	.error "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy3 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2391A0) < 0x34
-	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2391A0)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy3) < 0x34
+	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy3)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:68 BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy_Rom_2391D4
-BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy_Rom_2391D4: @ 0x082391D4
+	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy2
+BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy2: @ 0x082391D4
 	.string "ふんふん……\pこのこ ずるいの ちゅき! って!\nでも あんまし いたいいたい だと\lちかえし してやる! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy_Rom_2391D4) > 0x3a
-	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy_Rom_2391D4 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy2) > 0x3a
+	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy_Rom_2391D4) < 0x3a
-	.space 0x3a - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy_Rom_2391D4)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy2) < 0x3a
+	.space 0x3a - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow_Copy2)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:53 BattleFrontier_Lounge5_Text_NatureGirlAttackHighDefenseLow
 	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighDefenseLow
@@ -113,147 +113,147 @@ BattleFrontier_Lounge5_Text_NatureGirlAttackHighDefenseLow: @ 0x0823920E
 	.space 0x3f - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighDefenseLow)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:74 BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_23924D
-BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_23924D: @ 0x0823924D
+	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy1
+BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy1: @ 0x0823924D
 	.string "ふんふん……\pこのこ ずるいの ちゅき! って!\nいっぱい いたいいたい でも\lずるいのが いい! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_23924D) > 0x36
-	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_23924D may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy1) > 0x36
+	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_23924D) < 0x36
-	.space 0x36 - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_23924D)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy1) < 0x36
+	.space 0x36 - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy1)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:56 BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy_Rom_239283
-BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy_Rom_239283: @ 0x08239283
+	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy1
+BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy1: @ 0x08239283
 	.string "ふんふん……\pこのこ たたかうの ちゅき! って!\nでも あんまし いたいいたい だと\lずるいの するよ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy_Rom_239283) > 0x3a
-	.error "BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy_Rom_239283 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy1) > 0x3a
+	.error "BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy_Rom_239283) < 0x3a
-	.space 0x3a - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy_Rom_239283)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy1) < 0x3a
+	.space 0x3a - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy1)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:50 BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2392BD
-BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2392BD: @ 0x082392BD
+	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy4
+BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy4: @ 0x082392BD
 	.string "ふんふん……\pこのこ たたかうの ちゅき! って!\nいっぱい いたいいたい でも\lたたかうよ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2392BD) > 0x34
-	.error "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2392BD may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy4) > 0x34
+	.error "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy4 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2392BD) < 0x34
-	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_2392BD)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy4) < 0x34
+	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy4)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:74 BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_2392F1
-BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_2392F1: @ 0x082392F1
+	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy2
+BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy2: @ 0x082392F1
 	.string "ふんふん……\pこのこ ずるいの ちゅき! って!\nいっぱい いたいいたい でも\lずるいのが いい! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_2392F1) > 0x36
-	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_2392F1 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy2) > 0x36
+	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_2392F1) < 0x36
-	.space 0x36 - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_2392F1)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy2) < 0x36
+	.space 0x36 - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy2)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:71 BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy_Rom_239327
-BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy_Rom_239327: @ 0x08239327
+	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy2
+BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy2: @ 0x08239327
 	.string "ふんふん……\pこのこ ずるいの ちゅき! って!\nでも あんまし いたいいたい だと\lじぶんが ちんぱい なるよ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy_Rom_239327) > 0x3e
-	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy_Rom_239327 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy2) > 0x3e
+	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy_Rom_239327) < 0x3e
-	.space 0x3e - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy_Rom_239327)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy2) < 0x3e
+	.space 0x3e - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow_Copy2)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:62 BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_239365
-BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_239365: @ 0x08239365
+	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy1
+BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy1: @ 0x08239365
 	.string "ふんふん……\pこのこ じぶん だいじ! って!\nいっぱい いたいいたい でも\lじぶん だいじ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_239365) > 0x34
-	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_239365 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy1) > 0x34
+	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_239365) < 0x34
-	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_239365)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy1) < 0x34
+	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy1)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:65 BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy_Rom_239399
-BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy_Rom_239399: @ 0x08239399
+	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy1
+BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy1: @ 0x08239399
 	.string "ふんふん……\pこのこ じぶん だいじ! って!\nでも あんまし いたいいたい だと\lずるいの するよ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy_Rom_239399) > 0x38
-	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy_Rom_239399 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy1) > 0x38
+	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy_Rom_239399) < 0x38
-	.space 0x38 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy_Rom_239399)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy1) < 0x38
+	.space 0x38 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy1)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:62 BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_2393D1
-BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_2393D1: @ 0x082393D1
+	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy2
+BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy2: @ 0x082393D1
 	.string "ふんふん……\pこのこ じぶん だいじ! って!\nいっぱい いたいいたい でも\lじぶん だいじ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_2393D1) > 0x34
-	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_2393D1 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy2) > 0x34
+	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_2393D1) < 0x34
-	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_2393D1)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy2) < 0x34
+	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy2)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:74 BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_239405
-BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_239405: @ 0x08239405
+	.globl BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy3
+BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy3: @ 0x08239405
 	.string "ふんふん……\pこのこ ずるいの ちゅき! って!\nいっぱい いたいいたい でも\lずるいのが いい! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_239405) > 0x36
-	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_239405 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy3) > 0x36
+	.error "BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy3 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_239405) < 0x36
-	.space 0x36 - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy_Rom_239405)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy3) < 0x36
+	.space 0x36 - (. - BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow_Copy3)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:62 BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_23943B
-BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_23943B: @ 0x0823943B
+	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy3
+BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy3: @ 0x0823943B
 	.string "ふんふん……\pこのこ じぶん だいじ! って!\nいっぱい いたいいたい でも\lじぶん だいじ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_23943B) > 0x34
-	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_23943B may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy3) > 0x34
+	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy3 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_23943B) < 0x34
-	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy_Rom_23943B)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy3) < 0x34
+	.space 0x34 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow_Copy3)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:59 BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy_Rom_23946F
-BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy_Rom_23946F: @ 0x0823946F
+	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy2
+BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy2: @ 0x0823946F
 	.string "ふんふん……\pこのこ じぶん だいじ! って!\nでも あんまし いたいいたい だと\lちかえし してやる! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy_Rom_23946F) > 0x39
-	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy_Rom_23946F may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy2) > 0x39
+	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy_Rom_23946F) < 0x39
-	.space 0x39 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy_Rom_23946F)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy2) < 0x39
+	.space 0x39 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow_Copy2)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:56 BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy_Rom_2394A8
-BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy_Rom_2394A8: @ 0x082394A8
+	.globl BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy2
+BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy2: @ 0x082394A8
 	.string "ふんふん……\pこのこ たたかうの ちゅき! って!\nでも あんまし いたいいたい だと\lずるいの するよ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy_Rom_2394A8) > 0x3a
-	.error "BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy_Rom_2394A8 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy2) > 0x3a
+	.error "BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy_Rom_2394A8) < 0x3a
-	.space 0x3a - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy_Rom_2394A8)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy2) < 0x3a
+	.space 0x3a - (. - BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow_Copy2)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:65 BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow
-	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy_Rom_2394E2
-BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy_Rom_2394E2: @ 0x082394E2
+	.globl BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy2
+BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy2: @ 0x082394E2
 	.string "ふんふん……\pこのこ じぶん だいじ! って!\nでも あんまし いたいいたい だと\lずるいの するよ! って!"
 	.byte EOS
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy_Rom_2394E2) > 0x38
-	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy_Rom_2394E2 may not grow beyond its original slot"
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy2) > 0x38
+	.error "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy_Rom_2394E2) < 0x38
-	.space 0x38 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy_Rom_2394E2)
+	.if (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy2) < 0x38
+	.space 0x38 - (. - BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow_Copy2)
 	.endif
 	@ data/maps/BattleFrontier_Lounge5/scripts.inc:77 BattleFrontier_Lounge5_Text_NatureGirlEgg
 	.globl BattleFrontier_Lounge5_Text_NatureGirlEgg

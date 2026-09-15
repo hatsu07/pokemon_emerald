@@ -1871,7 +1871,7 @@ _080C2BD4: .4byte sTrainerCardData
 _080C2BD8: .4byte 0x516
 _080C2BDC: .4byte sTrainerCardFontIds
 _080C2BE0: .4byte sTrainerCardTextColors
-_080C2BE4: .4byte gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F
+_080C2BE4: .4byte gEasyChatWordJP_Lifestyle_Namae_Copy2
 _080C2BE8:
 	ldr r0, _080C2C40
 	ldrb r1, [r0, #1]
@@ -1918,7 +1918,7 @@ _080C2C04:
 	.align 2, 0
 _080C2C40: .4byte sTrainerCardFontIds
 _080C2C44: .4byte sTrainerCardTextColors
-_080C2C48: .4byte gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F
+_080C2C48: .4byte gEasyChatWordJP_Lifestyle_Namae_Copy2
 _080C2C4C: .4byte sTrainerCardNameXByLayout
 _080C2C50: .4byte sTrainerCardData
 _080C2C54: .4byte 0x517
@@ -2078,7 +2078,7 @@ _080C2D9C: .4byte 0x544
 _080C2DA0: .4byte 0x517
 _080C2DA4: .4byte sTrainerCardFontIds
 _080C2DA8: .4byte sTrainerCardTextColors
-_080C2DAC: .4byte gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329
+_080C2DAC: .4byte gEasyChatWordJP_Lifestyle_Okozukai_Copy1
 _080C2DB0: .4byte gText_TrainerCardYen
 _080C2DB4:
 	ldr r6, _080C2E10
@@ -2127,7 +2127,7 @@ _080C2E08:
 	.align 2, 0
 _080C2E10: .4byte sTrainerCardFontIds
 _080C2E14: .4byte sTrainerCardTextColors
-_080C2E18: .4byte gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329
+_080C2E18: .4byte gEasyChatWordJP_Lifestyle_Okozukai_Copy1
 _080C2E1C: .4byte gText_TrainerCardYen
 	thumb_func_end PrintMoneyOnCard
 

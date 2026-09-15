@@ -359,14 +359,14 @@ gText_NoNeed: @ 0x085CC486
 .elseif .L__inc_fragment_select_6d1b9ee012f2 == 8
 
 	@ src/data/easy_chat/easy_chat_group_battle.h:172 easy_chat_group_battle_line_172 (+1 aliases)
-	.globl gEasyChatWordJP_Battle_Index28_Copy_Rom_5CC779
-gEasyChatWordJP_Battle_Index28_Copy_Rom_5CC779: @ 0x085CC779
+	.globl gEasyChatWordJP_Battle_Index28_Copy1
+gEasyChatWordJP_Battle_Index28_Copy1: @ 0x085CC779
 	.string "たいせん{EOS}"
-	.if (. - gEasyChatWordJP_Battle_Index28_Copy_Rom_5CC779) > 0x5
-	.error "gEasyChatWordJP_Battle_Index28_Copy_Rom_5CC779 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Battle_Index28_Copy1) > 0x5
+	.error "gEasyChatWordJP_Battle_Index28_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Battle_Index28_Copy_Rom_5CC779) < 0x5
-	.space 0x5 - (. - gEasyChatWordJP_Battle_Index28_Copy_Rom_5CC779)
+	.if (. - gEasyChatWordJP_Battle_Index28_Copy1) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Battle_Index28_Copy1)
 	.endif
 
 	@ src/strings.c:747 gText_Lets

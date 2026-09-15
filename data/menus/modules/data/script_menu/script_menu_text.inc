@@ -694,14 +694,14 @@ sScriptMenuText_OpenLevel2: @ 0x085CAEAA
 	@ ANALYSIS: RAW_RANGE offset=0x5CAEB2, size=0x11
 	.string "ポケモンのしゅるいとかず{EOS}もたせる"
 	@ src/data/easy_chat/easy_chat_group_lifestyle.h:178 easy_chat_group_lifestyle_line_178 (+1 aliases)
-	.globl gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3
-gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3: @ 0x085CAEC3
+	.globl gEasyChatWordJP_Lifestyle_Dougu_Copy2
+gEasyChatWordJP_Lifestyle_Dougu_Copy2: @ 0x085CAEC3
 	.string "どうぐ{EOS}"
-	.if (. - gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3) > 0x4
-	.error "gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Lifestyle_Dougu_Copy2) > 0x4
+	.error "gEasyChatWordJP_Lifestyle_Dougu_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3)
+	.if (. - gEasyChatWordJP_Lifestyle_Dougu_Copy2) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Lifestyle_Dougu_Copy2)
 	.endif
 	@ src/data/script_menu.h:652 script_menu_line_652
 	.globl sScriptMenuText_Symbols2
@@ -730,14 +730,14 @@ sScriptMenuText_BattlePts: @ 0x085CAED5
 	.string "タワーについて{EOS}つれていく"
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:88 easy_chat_group_trainer_line_88 (+7 aliases)
-	.globl gEasyChatWord_Pokemon_Copy_Rom_5CAEEA
-gEasyChatWord_Pokemon_Copy_Rom_5CAEEA: @ 0x085CAEEA
+	.globl gEasyChatWord_Pokemon_Copy5
+gEasyChatWord_Pokemon_Copy5: @ 0x085CAEEA
 	.string "ポケモン{EOS}"
-	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5CAEEA) > 0x5
-	.error "gEasyChatWord_Pokemon_Copy_Rom_5CAEEA may not grow beyond its original slot"
+	.if (. - gEasyChatWord_Pokemon_Copy5) > 0x5
+	.error "gEasyChatWord_Pokemon_Copy5 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5CAEEA) < 0x5
-	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy_Rom_5CAEEA)
+	.if (. - gEasyChatWord_Pokemon_Copy5) < 0x5
+	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy5)
 	.endif
 
 	@ src/data/script_menu.h:676 script_menu_line_676

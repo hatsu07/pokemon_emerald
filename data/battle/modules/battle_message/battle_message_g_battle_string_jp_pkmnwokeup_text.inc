@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_endings.h:184 easy_chat_group_endings_line_184
-	.globl gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A9DE0
-gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A9DE0: @ 0x085A9DE0
+	.globl gEasyChatWordJP_Endings_Teiru_Copy4
+gEasyChatWordJP_Endings_Teiru_Copy4: @ 0x085A9DE0
 	.string "ている{EOS}"
-	.if (. - gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A9DE0) > 0x4
-	.error "gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A9DE0 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Endings_Teiru_Copy4) > 0x4
+	.error "gEasyChatWordJP_Endings_Teiru_Copy4 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A9DE0) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A9DE0)
+	.if (. - gEasyChatWordJP_Endings_Teiru_Copy4) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Endings_Teiru_Copy4)
 	.endif
 
 	@ src/battle_message.c:283 battle_message_line_283

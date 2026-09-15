@@ -51,14 +51,14 @@ gBattleStringJP_PKMNFORGOTMOVE: @ STRINGID STRINGID_PKMNFORGOTMOVE semantic alia
 	.byte 0x04, 0x29, 0x19, 0x2D, 0x00
 .elseif .L__inc_fragment_select_d31dea23abe1 == 2
 	@ src/strings.c:618 gText_ChallengeQuestionMark
-	.globl gText_ChallengeQuestionMark_Copy_Rom_5A96F3
-gText_ChallengeQuestionMark_Copy_Rom_5A96F3: @ 0x085A96F3
+	.globl gText_ChallengeQuestionMark_Copy1
+gText_ChallengeQuestionMark_Copy1: @ 0x085A96F3
 	.string "あきらめますか?{EOS}"
-	.if (. - gText_ChallengeQuestionMark_Copy_Rom_5A96F3) > 0x9
-	.error "gText_ChallengeQuestionMark_Copy_Rom_5A96F3 may not grow beyond its original slot"
+	.if (. - gText_ChallengeQuestionMark_Copy1) > 0x9
+	.error "gText_ChallengeQuestionMark_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_ChallengeQuestionMark_Copy_Rom_5A96F3) < 0x9
-	.space 0x9 - (. - gText_ChallengeQuestionMark_Copy_Rom_5A96F3)
+	.if (. - gText_ChallengeQuestionMark_Copy1) < 0x9
+	.space 0x9 - (. - gText_ChallengeQuestionMark_Copy1)
 	.endif
 	@ src/battle_message.c:202 battle_message_line_202
 	.globl gBattleStringJP_DIDNOTLEARNMOVE
@@ -215,14 +215,14 @@ gBattleStringJP_PKMNHURTBYBURN: @ 0x085A990C
 	.byte 0xFD, 0x10, 0x1A, 0x00, 0x0D, 0x44, 0x16, 0xFE, 0x24, 0x09, 0x45, 0x2D, 0x00, 0x05, 0x50
 .elseif .L__inc_fragment_select_d31dea23abe1 == 5
 	@ src/data/easy_chat/easy_chat_group_endings.h:184 easy_chat_group_endings_line_184
-	.globl gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A9931
-gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A9931: @ 0x085A9931
+	.globl gEasyChatWordJP_Endings_Teiru_Copy2
+gEasyChatWordJP_Endings_Teiru_Copy2: @ 0x085A9931
 	.string "ている{EOS}"
-	.if (. - gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A9931) > 0x4
-	.error "gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A9931 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Endings_Teiru_Copy2) > 0x4
+	.error "gEasyChatWordJP_Endings_Teiru_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A9931) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A9931)
+	.if (. - gEasyChatWordJP_Endings_Teiru_Copy2) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Endings_Teiru_Copy2)
 	.endif
 
 	@ src/battle_message.c:228 battle_message_line_228
@@ -296,14 +296,14 @@ gBattleStringJP_PKMNISPARALYZED: @ STRINGID STRINGID_PKMNISPARALYZED semantic al
 	.byte 0xFD, 0x10, 0x1A, 0x00, 0x0D, 0x44, 0x16, 0xFE, 0x1F, 0x1B, 0x0C
 .elseif .L__inc_fragment_select_d31dea23abe1 == 6
 	@ src/data/easy_chat/easy_chat_group_endings.h:184 easy_chat_group_endings_line_184
-	.globl gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A99F1
-gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A99F1: @ 0x085A99F1
+	.globl gEasyChatWordJP_Endings_Teiru_Copy3
+gEasyChatWordJP_Endings_Teiru_Copy3: @ 0x085A99F1
 	.string "ている{EOS}"
-	.if (. - gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A99F1) > 0x4
-	.error "gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A99F1 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Endings_Teiru_Copy3) > 0x4
+	.error "gEasyChatWordJP_Endings_Teiru_Copy3 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A99F1) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A99F1)
+	.if (. - gEasyChatWordJP_Endings_Teiru_Copy3) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Endings_Teiru_Copy3)
 	.endif
 
 	@ src/battle_message.c:237 battle_message_line_237

@@ -832,14 +832,14 @@ sMG_Ereader_TextColor_2:
 	.byte 1, 2, 3 @ WHITE, DARK_GRAY, LIGHT_GRAY
 
 	@ src/data/easy_chat/easy_chat_group_lifestyle.h:154 easy_chat_group_lifestyle_line_154
-	.globl gEasyChatWordJP_Lifestyle_Tesuto_Copy_Rom_2C2B6F
-gEasyChatWordJP_Lifestyle_Tesuto_Copy_Rom_2C2B6F: @ 0x082C2B6F
+	.globl gEasyChatWordJP_Lifestyle_Tesuto_Copy1
+gEasyChatWordJP_Lifestyle_Tesuto_Copy1: @ 0x082C2B6F
 	.string "テスト{EOS}"
-	.if (. - gEasyChatWordJP_Lifestyle_Tesuto_Copy_Rom_2C2B6F) > 0x4
-	.error "gEasyChatWordJP_Lifestyle_Tesuto_Copy_Rom_2C2B6F may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Lifestyle_Tesuto_Copy1) > 0x4
+	.error "gEasyChatWordJP_Lifestyle_Tesuto_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Lifestyle_Tesuto_Copy_Rom_2C2B6F) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Lifestyle_Tesuto_Copy_Rom_2C2B6F)
+	.if (. - gEasyChatWordJP_Lifestyle_Tesuto_Copy1) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Lifestyle_Tesuto_Copy1)
 	.endif
 	@ Decoded text from ROM range: offset=0x2C2B73, size=0x9
 	.string "むげんのチケット{EOS}"

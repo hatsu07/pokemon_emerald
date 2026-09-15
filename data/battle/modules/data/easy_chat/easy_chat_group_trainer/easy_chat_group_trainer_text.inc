@@ -4,14 +4,14 @@ sInfoTextUnknownCategory: @ 0x085C8FA2
 	@ ROM bytes: AC AC AC AC AC
 	.space 0x5, 0xAC
 	@ src/data/easy_chat/easy_chat_group_trainer.h:88 easy_chat_group_trainer_line_88 (+7 aliases)
-	.globl gEasyChatWord_Pokemon_Copy_Rom_5C8FA7
-gEasyChatWord_Pokemon_Copy_Rom_5C8FA7: @ 0x085C8FA7
+	.globl gEasyChatWord_Pokemon_Copy2
+gEasyChatWord_Pokemon_Copy2: @ 0x085C8FA7
 	.string "ポケモン{EOS}"
-	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5C8FA7) > 0x5
-	.error "gEasyChatWord_Pokemon_Copy_Rom_5C8FA7 may not grow beyond its original slot"
+	.if (. - gEasyChatWord_Pokemon_Copy2) > 0x5
+	.error "gEasyChatWord_Pokemon_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5C8FA7) < 0x5
-	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy_Rom_5C8FA7)
+	.if (. - gEasyChatWord_Pokemon_Copy2) < 0x5
+	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy2)
 	.endif
 	.globl sInfoTextUnknownHeight
 sInfoTextUnknownHeight: @ 0x085C8FAC
@@ -29,12 +29,12 @@ sInfoTextOwnedCategory: @ 0x085C8FBB
 	.space 0x5, 0x00
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:88 easy_chat_group_trainer_line_88 (+7 aliases)
-	.globl gEasyChatWord_Pokemon_Copy_Rom_5C8FC0
-gEasyChatWord_Pokemon_Copy_Rom_5C8FC0: @ 0x085C8FC0
+	.globl gEasyChatWord_Pokemon_Copy3
+gEasyChatWord_Pokemon_Copy3: @ 0x085C8FC0
 	.string "ポケモン{EOS}"
-	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5C8FC0) > 0x5
-	.error "gEasyChatWord_Pokemon_Copy_Rom_5C8FC0 may not grow beyond its original slot"
+	.if (. - gEasyChatWord_Pokemon_Copy3) > 0x5
+	.error "gEasyChatWord_Pokemon_Copy3 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5C8FC0) < 0x5
-	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy_Rom_5C8FC0)
+	.if (. - gEasyChatWord_Pokemon_Copy3) < 0x5
+	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy3)
 	.endif

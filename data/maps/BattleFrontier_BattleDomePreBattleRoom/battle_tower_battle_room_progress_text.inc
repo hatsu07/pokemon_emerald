@@ -87,14 +87,14 @@ BattleFrontier_BattleTowerBattleRoom_Text_ReadyFor7thOpponent: @ 0x082223D5
 	.space 0x1d - (. - BattleFrontier_BattleTowerBattleRoom_Text_ReadyFor7thOpponent)
 	.endif
 	@ data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.inc:364 BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch (+2 aliases)
-	.globl BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_2223F2
-BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_2223F2: @ 0x082223F2
+	.globl BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy1
+BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy1: @ 0x082223F2
 	.string "さきほどの たたかいを\nフロンティアパスに きろく しますか?"
 	.byte EOS
-	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_2223F2) > 0x20
-	.error "BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_2223F2 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy1) > 0x20
+	.error "BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_2223F2) < 0x20
-	.space 0x20 - (. - BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_2223F2)
+	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy1) < 0x20
+	.space 0x20 - (. - BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy1)
 	.endif
 

@@ -371,7 +371,7 @@ BattleFrontier_BattlePyramidLobby_EventScript_GiveBattlePoints: @ 0x0822BDA1
 	special CallBattlePyramidFunction
 	playse 0x0037
 	waitse
-	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge_Copy_Rom_22CBF4
+	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge_Copy2
 	callstd 0x04
 	closemessage
 	setvar 0x4000, 0x00FF
@@ -408,7 +408,7 @@ BattleFrontier_BattlePyramidLobby_EventScript_LostChallenge: @ 0x0822BE19
 	special CallBattlePyramidFunction
 	playse 0x0037
 	waitse
-	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge_Copy_Rom_22CBF4
+	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge_Copy2
 	callstd 0x04
 	closemessage
 	setvar 0x4000, 0x00FF
@@ -579,7 +579,7 @@ BattleFrontier_BattlePyramidLobby_EventScript_LoadPartyAndCancelChallenge: @ 0x0
 	@ event command: special
 	special LoadPlayerParty
 BattleFrontier_BattlePyramidLobby_EventScript_CancelChallenge: @ 0x0822C08B
-	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge_Copy_Rom_22C559
+	loadword 0x00, BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge_Copy1
 	callstd 0x04
 BattleFrontier_BattlePyramidLobby_EventScript_EndCancelChallenge: @ 0x0822C093
 	release

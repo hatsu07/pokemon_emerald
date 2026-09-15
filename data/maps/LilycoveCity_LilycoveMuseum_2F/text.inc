@@ -1093,7 +1093,7 @@ LilycoveCity_ContestLobby_EventScript_TrySetUpLinkContest: @ 0x082070D5
 	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_SetLinkGroupType
 	compare_var_to_value 0x400D, 0x0002
 	goto_if 0x04, LilycoveCity_ContestLobby_EventScript_CancelLinkContest
-	message gText_PleaseWaitForLink_Copy_Rom_24A65D
+	message gText_PleaseWaitForLink_Copy1
 	waitmessage
 	copyvar 0x8004, 0x800D
 	compare_var_to_value 0x400C, 0x0000
@@ -1231,7 +1231,7 @@ LilycoveCity_ContestLobby_EventScript_SetLinkGroupToughContest: @ 0x08207260
 	setvar 0x8004, 0x0013
 	return
 LilycoveCity_ContestLobby_EventScript_DecideLinkLeader: @ 0x08207266
-	message CableClub_Text_ChooseGroupLeader_Copy_Rom_24A7C2
+	message CableClub_Text_ChooseGroupLeader_Copy2
 	waitmessage
 	multichoice 0x10, 0x06, 0x51, 0x00
 	copyvar 0x8000, 0x800D

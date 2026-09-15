@@ -596,4 +596,4 @@ sRankingHallRecordsWindowTemplate: @ 0x085DD2E0
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0200, 0x1A01, 0x0F11, 0x0001
-	.globl gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
+	.globl gEasyChatWordJP_Voices_Index08_Copy1

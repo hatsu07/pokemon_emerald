@@ -39,14 +39,14 @@ LilycoveCity_ContestLobby_Text_PlayersMadeDifferentChoice: @ 0x0824A646
 	.space 0x17 - (. - LilycoveCity_ContestLobby_Text_PlayersMadeDifferentChoice)
 	.endif
 	@ data/text/cable_club.inc:29 gText_PleaseWaitForLink
-	.globl gText_PleaseWaitForLink_Copy_Rom_24A65D
-gText_PleaseWaitForLink_Copy_Rom_24A65D: @ 0x0824A65D
+	.globl gText_PleaseWaitForLink_Copy1
+gText_PleaseWaitForLink_Copy1: @ 0x0824A65D
 	.string "しょうしょう おまち ください\n……Bボタンで キャンセル{EOS}"
-	.if (. - gText_PleaseWaitForLink_Copy_Rom_24A65D) > 0x1e
-	.error "gText_PleaseWaitForLink_Copy_Rom_24A65D may not grow beyond its original slot"
+	.if (. - gText_PleaseWaitForLink_Copy1) > 0x1e
+	.error "gText_PleaseWaitForLink_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_PleaseWaitForLink_Copy_Rom_24A65D) < 0x1e
-	.space 0x1e - (. - gText_PleaseWaitForLink_Copy_Rom_24A65D)
+	.if (. - gText_PleaseWaitForLink_Copy1) < 0x1e
+	.space 0x1e - (. - gText_PleaseWaitForLink_Copy1)
 	.endif
 	@ analyzed canonical ROM range 0x0824A67B-0x0824A6A9
 	@ semantic recovery: script_data; byte-verified against linked ROM

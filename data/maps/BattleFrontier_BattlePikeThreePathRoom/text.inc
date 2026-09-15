@@ -120,15 +120,15 @@ BattleFrontier_BattlePikeThreePathRoom_Text_AwaitingReturnSaveBeforeResume: @ 0x
 	.space 0x30 - (. - BattleFrontier_BattlePikeThreePathRoom_Text_AwaitingReturnSaveBeforeResume)
 	.endif
 	@ data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.inc:642 BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge (+2 aliases)
-	.globl BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge_Copy_Rom_2341A6
-BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge_Copy_Rom_2341A6: @ 0x082341A6
+	.globl BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge_Copy1
+BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge_Copy1: @ 0x082341A6
 	.string "それでは ひきつづき\nゲームを おたのしみ ください……"
 	.byte EOS
-	.if (. - BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge_Copy_Rom_2341A6) > 0x1d
-	.error "BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge_Copy_Rom_2341A6 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge_Copy1) > 0x1d
+	.error "BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge_Copy_Rom_2341A6) < 0x1d
-	.space 0x1d - (. - BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge_Copy_Rom_2341A6)
+	.if (. - BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge_Copy1) < 0x1d
+	.space 0x1d - (. - BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge_Copy1)
 	.endif
 	@ data/maps/BattleFrontier_BattlePikeThreePathRoom/scripts.inc:313 BattleFrontier_BattlePikeThreePathRoom_Text_SavingYourData
 	.globl BattleFrontier_BattlePikeThreePathRoom_Text_SavingYourData

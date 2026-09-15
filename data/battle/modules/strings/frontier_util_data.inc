@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_battle.h:244 easy_chat_group_battle_line_244 (+3 aliases)
-	.globl gEasyChatWordJP_Battle_Index40_Copy_Rom_5DD434
-gEasyChatWordJP_Battle_Index40_Copy_Rom_5DD434: @ 0x085DD434
+	.globl gEasyChatWordJP_Battle_Index40_Copy1
+gEasyChatWordJP_Battle_Index40_Copy1: @ 0x085DD434
 	.string "バトル{EOS}"
-	.if (. - gEasyChatWordJP_Battle_Index40_Copy_Rom_5DD434) > 0x4
-	.error "gEasyChatWordJP_Battle_Index40_Copy_Rom_5DD434 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Battle_Index40_Copy1) > 0x4
+	.error "gEasyChatWordJP_Battle_Index40_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Battle_Index40_Copy_Rom_5DD434) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Battle_Index40_Copy_Rom_5DD434)
+	.if (. - gEasyChatWordJP_Battle_Index40_Copy1) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Battle_Index40_Copy1)
 	.endif
 
 	@ src/strings.c:896 gText_RentalSwap

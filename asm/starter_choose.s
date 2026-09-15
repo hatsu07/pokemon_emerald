@@ -889,7 +889,7 @@ _08134558:
 	.align 2, 0
 _0813462C: .4byte gSpeciesNames
 _08134630: .4byte gStarterChooseLabelWindowTemplate
-_08134634: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C9393
+_08134634: .4byte gEasyChatWord_Pokemon_Copy4
 _08134638: .4byte gStarterChooseLabelCoords
 _0813463C: .4byte 0xFFFF00FF
 _08134640: .4byte 0xFF00FFFF

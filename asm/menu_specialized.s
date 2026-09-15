@@ -2108,7 +2108,7 @@ GetConditionMenuMonString:
 	bl StringCopyPadded
 	b _081D24A2
 	.align 2, 0
-_081D2330: .4byte gEasyChatWord_Egg_Copy_Rom_5C8C62
+_081D2330: .4byte gEasyChatWord_Egg_Copy1
 _081D2334:
 	adds r0, r4, #0
 	adds r1, r6, #0

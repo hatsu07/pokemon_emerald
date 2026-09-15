@@ -76,14 +76,14 @@ RustboroCity_Flat1_2F_EventScript_UseOwnPhrase: @ 0x08203818
 	loadword 0x00, RustboroCity_Flat1_2F_Text_ThinkOfMyOwnPhrase
 	callstd 0x04
 	call RustboroCity_Flat1_2F_EventScript_TurnBabyTowardPlayer
-	loadword 0x00, RustboroCity_Flat1_2F_Text_ShesNotSmilingAtAll_Copy_Rom_203A9D
+	loadword 0x00, RustboroCity_Flat1_2F_Text_ShesNotSmilingAtAll_Copy2
 	callstd 0x04
 	release
 	end
 RustboroCity_Flat1_2F_EventScript_CorrectPhrase: @ 0x0820382F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, RustboroCity_Flat1_2F_Text_LetsGiveItATry2_Copy_Rom_2039FB
+	loadword 0x00, RustboroCity_Flat1_2F_Text_LetsGiveItATry2_Copy1
 	callstd 0x04
 	call RustboroCity_Flat1_2F_EventScript_TurnBabyTowardPlayer
 	loadword 0x00, RustboroCity_Flat1_2F_Text_OhShesLaughing
@@ -97,10 +97,10 @@ RustboroCity_Flat1_2F_EventScript_CorrectPhrase: @ 0x0820382F
 	release
 	end
 RustboroCity_Flat1_2F_EventScript_WrongPhrase: @ 0x08203858
-	loadword 0x00, RustboroCity_Flat1_2F_Text_LetsGiveItATry2_Copy_Rom_203A2F
+	loadword 0x00, RustboroCity_Flat1_2F_Text_LetsGiveItATry2_Copy2
 	callstd 0x04
 	call RustboroCity_Flat1_2F_EventScript_TurnBabyTowardPlayer
-	loadword 0x00, RustboroCity_Flat1_2F_Text_ShesNotSmilingAtAll_Copy_Rom_203A44
+	loadword 0x00, RustboroCity_Flat1_2F_Text_ShesNotSmilingAtAll_Copy1
 	callstd 0x04
 	release
 	end

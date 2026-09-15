@@ -209,52 +209,52 @@ BattleFrontier_BattleDomePreBattleRoom_Text_SavingDataPleaseWait: @ 0x082286F9
 	.space 0x1d - (. - BattleFrontier_BattleDomePreBattleRoom_Text_SavingDataPleaseWait)
 	.endif
 	@ data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.inc:364 BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch (+2 aliases)
-	.globl BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_228716
-BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_228716: @ 0x08228716
+	.globl BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy2
+BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy2: @ 0x08228716
 	.string "さきほどの たたかいを\nフロンティアパスに きろく しますか?{EOS}"
-	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_228716) > 0x20
-	.error "BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_228716 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy2) > 0x20
+	.error "BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_228716) < 0x20
-	.space 0x20 - (. - BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy_Rom_228716)
-	.endif
-	@ data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.inc:368 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver (+1 aliases)
-	.globl BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy_Rom_228736
-BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy_Rom_228736: @ 0x08228736
-	.string "けっしょう しんしゅつ\nおめでとう ございます\pつぎは ドームスーパースター ヒースさまに\nいどむ けっしょうせん です!\pじゅんびの ほうは いかがですか?{EOS}"
-	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy_Rom_228736) > 0x50
-	.error "BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy_Rom_228736 may not grow beyond its original slot"
-	.endif
-	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy_Rom_228736) < 0x50
-	.space 0x50 - (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy_Rom_228736)
+	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy2) < 0x20
+	.space 0x20 - (. - BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch_Copy2)
 	.endif
 	@ data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.inc:368 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver (+1 aliases)
-	.globl BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy_Rom_228786
-BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy_Rom_228786: @ 0x08228786
+	.globl BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy1
+BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy1: @ 0x08228736
 	.string "けっしょう しんしゅつ\nおめでとう ございます\pつぎは ドームスーパースター ヒースさまに\nいどむ けっしょうせん です!\pじゅんびの ほうは いかがですか?{EOS}"
-	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy_Rom_228786) > 0x50
-	.error "BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy_Rom_228786 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy1) > 0x50
+	.error "BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy_Rom_228786) < 0x50
-	.space 0x50 - (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy_Rom_228786)
+	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy1) < 0x50
+	.space 0x50 - (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy1)
+	.endif
+	@ data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.inc:368 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver (+1 aliases)
+	.globl BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy2
+BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy2: @ 0x08228786
+	.string "けっしょう しんしゅつ\nおめでとう ございます\pつぎは ドームスーパースター ヒースさまに\nいどむ けっしょうせん です!\pじゅんびの ほうは いかがですか?{EOS}"
+	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy2) > 0x50
+	.error "BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy2 may not grow beyond its original slot"
+	.endif
+	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy2) < 0x50
+	.space 0x50 - (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver_Copy2)
 	.endif
 	@ data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.inc:383 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort (+1 aliases)
-	.globl BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy_Rom_2287D6
-BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy_Rom_2287D6: @ 0x082287D6
+	.globl BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy1
+BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy1: @ 0x082287D6
 	.string "さあ ヒースさまとの けっしょうせん です!\nじゅんびの ほうは いかがですか?{EOS}"
-	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy_Rom_2287D6) > 0x29
-	.error "BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy_Rom_2287D6 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy1) > 0x29
+	.error "BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy_Rom_2287D6) < 0x29
-	.space 0x29 - (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy_Rom_2287D6)
+	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy1) < 0x29
+	.space 0x29 - (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy1)
 	.endif
 	@ data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.inc:383 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort (+1 aliases)
-	.globl BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy_Rom_2287FF
-BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy_Rom_2287FF: @ 0x082287FF
+	.globl BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy2
+BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy2: @ 0x082287FF
 	.string "さあ ヒースさまとの けっしょうせん です!\nじゅんびの ほうは いかがですか?{EOS}"
-	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy_Rom_2287FF) > 0x29
-	.error "BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy_Rom_2287FF may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy2) > 0x29
+	.error "BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy_Rom_2287FF) < 0x29
-	.space 0x29 - (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy_Rom_2287FF)
+	.if (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy2) < 0x29
+	.space 0x29 - (. - BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort_Copy2)
 	.endif

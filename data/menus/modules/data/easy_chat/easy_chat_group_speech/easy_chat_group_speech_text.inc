@@ -17,14 +17,14 @@ sScriptMenuText_BattleBag: @ 0x085CAD69
 	@ ANALYSIS: RAW_RANGE offset=0x5CAD70, size=0x4
 	.byte 0x23, 0x10, 0x0E, 0x10
 	@ src/data/easy_chat/easy_chat_group_lifestyle.h:178 easy_chat_group_lifestyle_line_178 (+1 aliases)
-	.globl gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAD74
-gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAD74: @ 0x085CAD74
+	.globl gEasyChatWordJP_Lifestyle_Dougu_Copy1
+gEasyChatWordJP_Lifestyle_Dougu_Copy1: @ 0x085CAD74
 	.string "どうぐ{EOS}"
-	.if (. - gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAD74) > 0x4
-	.error "gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAD74 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Lifestyle_Dougu_Copy1) > 0x4
+	.error "gEasyChatWordJP_Lifestyle_Dougu_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAD74) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAD74)
+	.if (. - gEasyChatWordJP_Lifestyle_Dougu_Copy1) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Lifestyle_Dougu_Copy1)
 	.endif
 	@ src/data/script_menu.h:565 script_menu_line_565
 	@ Preserve exact byte length: semantic suffix text pointer.

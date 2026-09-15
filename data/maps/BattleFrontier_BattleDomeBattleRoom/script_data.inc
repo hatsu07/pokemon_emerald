@@ -89,7 +89,7 @@ BattleFrontier_BattlePalaceLobby_EventScript_GiveBattlePoints: @ 0x08229E18
 	message BattleFrontier_BattlePalaceLobby_Text_FeatWillBeRecorded
 	waitmessage
 	call BattleFrontier_BattlePalaceLobby_EventScript_SaveAfterChallenge
-	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ReturnFortified_Copy_Rom_22A4E9
+	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ReturnFortified_Copy1
 	callstd 0x04
 	closemessage
 	setvar 0x4000, 0x00FF
@@ -107,7 +107,7 @@ BattleFrontier_BattlePalaceLobby_EventScript_LostChallenge: @ 0x08229E4B
 	@ event command: special
 	special CallBattlePalaceFunction
 	call BattleFrontier_BattlePalaceLobby_EventScript_SaveAfterChallenge
-	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ReturnFortified_Copy_Rom_22A4E9
+	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ReturnFortified_Copy1
 	callstd 0x04
 	closemessage
 	setvar 0x4000, 0x00FF
@@ -235,7 +235,7 @@ BattleFrontier_BattlePalaceLobby_EventScript_TryEnterChallenge: @ 0x08229FBE
 	copyvar 0x8006, 0x800D
 	@ event command: special
 	special CallFrontierUtilFunc
-	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_SelectThreeMons_Copy_Rom_22A67F
+	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_SelectThreeMons_Copy1
 	callstd 0x04
 	fadescreen 0x01
 	call 0x082202F8
@@ -298,7 +298,7 @@ BattleFrontier_BattlePalaceLobby_EventScript_EnterChallenge: @ 0x0822A0CB
 	setvar 0x8005, 0x0003
 	@ event command: special
 	special CallFrontierUtilFunc
-	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_NowFollowMe_Copy_Rom_22A6BB
+	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_NowFollowMe_Copy1
 	callstd 0x04
 	closemessage
 	call BattleFrontier_BattlePalaceLobby_EventScript_WalkToDoor
@@ -344,7 +344,7 @@ BattleFrontier_BattlePalaceLobby_EventScript_LoadPartyAndCancelChallenge: @ 0x08
 	@ event command: special
 	special LoadPlayerParty
 BattleFrontier_BattlePalaceLobby_EventScript_CancelChallenge: @ 0x0822A16C
-	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ReturnFortified_Copy_Rom_22A4E9
+	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ReturnFortified_Copy1
 	callstd 0x04
 BattleFrontier_BattlePalaceLobby_EventScript_EndCancelChallenge: @ 0x0822A174
 	release
@@ -525,14 +525,14 @@ BattleFrontier_BattlePalaceLobby_EventScript_RulesMoves: @ 0x0822A307
 BattleFrontier_BattlePalaceLobby_EventScript_RulesUnderpowered: @ 0x0822A315
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules_Copy_Rom_22AE0B
+	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules_Copy1
 	callstd 0x04
 	goto BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard
 	.byte 0x02
 BattleFrontier_BattlePalaceLobby_EventScript_RulesWhenInDanger: @ 0x0822A323
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ExplainWhenInDangerRules_Copy_Rom_22AEA7
+	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ExplainWhenInDangerRules_Copy1
 	callstd 0x04
 	goto BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard
 	.byte 0x02

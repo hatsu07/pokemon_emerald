@@ -96,12 +96,12 @@ MysteryGift_Text_TheresATicketForYou: @ 0x08244040
 	.endif
 
 	@ data/text/questionnaire.inc:42 MysteryGift_Text_TryUsingItAtLilycovePort
-	.globl MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_244089
-MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_244089: @ 0x08244089
+	.globl MysteryGift_Text_TryUsingItAtLilycovePort_Copy1
+MysteryGift_Text_TryUsingItAtLilycovePort_Copy1: @ 0x08244089
 	.string "ミナモシティの ふなつきば で\nつかえる ようですね\pぜひ ごりよう してみては\nいかがでしょうか?{EOS}"
-	.if (. - MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_244089) > 0x33
-	.error "MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_244089 may not grow beyond its original slot"
+	.if (. - MysteryGift_Text_TryUsingItAtLilycovePort_Copy1) > 0x33
+	.error "MysteryGift_Text_TryUsingItAtLilycovePort_Copy1 may not grow beyond its original slot"
 	.endif
-	.if (. - MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_244089) < 0x33
-	.space 0x33 - (. - MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_244089)
+	.if (. - MysteryGift_Text_TryUsingItAtLilycovePort_Copy1) < 0x33
+	.space 0x33 - (. - MysteryGift_Text_TryUsingItAtLilycovePort_Copy1)
 	.endif

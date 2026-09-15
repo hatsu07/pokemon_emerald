@@ -87,14 +87,14 @@ LilycoveCity_ContestLobby_Text_EnterWhichPokemon3: @ 0x0824A7AE
 	.space 0x14 - (. - LilycoveCity_ContestLobby_Text_EnterWhichPokemon3)
 	.endif
 	@ data/text/cable_club.inc:262 CableClub_Text_ChooseGroupLeader
-	.globl CableClub_Text_ChooseGroupLeader_Copy_Rom_24A7C2
-CableClub_Text_ChooseGroupLeader_Copy_Rom_24A7C2: @ 0x0824A7C2
+	.globl CableClub_Text_ChooseGroupLeader_Copy2
+CableClub_Text_ChooseGroupLeader_Copy2: @ 0x0824A7C2
 	.string "みんなで はなしあって ひとりが\nグループリーダーに なってください\pほかの ひとは グループにはいる を\nえらんでください{EOS}"
-	.if (. - CableClub_Text_ChooseGroupLeader_Copy_Rom_24A7C2) > 0x3f
-	.error "CableClub_Text_ChooseGroupLeader_Copy_Rom_24A7C2 may not grow beyond its original slot"
+	.if (. - CableClub_Text_ChooseGroupLeader_Copy2) > 0x3f
+	.error "CableClub_Text_ChooseGroupLeader_Copy2 may not grow beyond its original slot"
 	.endif
-	.if (. - CableClub_Text_ChooseGroupLeader_Copy_Rom_24A7C2) < 0x3f
-	.space 0x3f - (. - CableClub_Text_ChooseGroupLeader_Copy_Rom_24A7C2)
+	.if (. - CableClub_Text_ChooseGroupLeader_Copy2) < 0x3f
+	.space 0x3f - (. - CableClub_Text_ChooseGroupLeader_Copy2)
 	.endif
 	@ field-script:0x2071A3 LilycoveCity_ContestLobby_Text_PlayerAt4PCounterUseGMode
 	.globl LilycoveCity_ContestLobby_Text_PlayerAt4PCounterUseGMode

@@ -315,6 +315,6 @@ MossdeepCity_GameCorner_1F_EventScript_RightGameAttendant: @ 0x0820E04B
 	.byte 0x6C, 0x02
 .globl SootopolisCity_MysteryEventsHouse_1F_EventScript_LockedDoor
 SootopolisCity_MysteryEventsHouse_1F_EventScript_LockedDoor: @ 0x0820E054
-	loadword 0x00, SootopolisCity_MysteryEventsHouse_1F_Text_DoorAppearsToBeLocked_Copy_Rom_20E0BA
+	loadword 0x00, SootopolisCity_MysteryEventsHouse_1F_Text_DoorAppearsToBeLocked_Copy1
 	callstd 0x03
 	end
