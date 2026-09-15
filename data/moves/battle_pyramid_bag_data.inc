@@ -9,8 +9,8 @@ gBattlePyramidBagInterface_Pal: @ 0x08D9B13C
 	.globl gSwapLineGfx
 gSwapLineGfx: @ 0x08D9B164
 	.incbin "build/graphics/interface/swap_line_rom_exact.4bpp.lz"
-	.globl gLz77Asset_08D9B1A4
-gLz77Asset_08D9B1A4: @ 0x08D9B1A4
+	.globl gSwapLinePal
+gSwapLinePal: @ 0x08D9B1A4
 	.incbin "build/assets/lz77_raw/08D9B1A4.bin.lz"
 	.byte 0x00
 	@ semantic mapping proven by pret/pokeemerald-jp @ 6806c3e507da87a883b437f048969a45b38250c8

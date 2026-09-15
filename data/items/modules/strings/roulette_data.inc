@@ -273,15 +273,13 @@ sBall_Gfx: @ 0x08596204
 sBallCounter_Gfx: @ 0x0859634C
 	.incbin "build/graphics/roulette/ball_counter_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_085963B0
-gLz77Asset_085963B0: @ 0x085963B0
+sShroomishTaillow_Gfx: @ 0x085963B0
 	.incbin "build/assets/lz77_raw/085963B0.bin.lz"
 	.globl sGridIcons_Gfx
 sGridIcons_Gfx: @ 0x085967A0
 	.incbin "build/graphics/roulette/grid_icons_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_08596944
-gLz77Asset_08596944: @ 0x08596944
+sWheelIcons_Gfx: @ 0x08596944
 	.incbin "build/assets/lz77_raw/08596944.bin.lz"
 	.globl sShadow_Gfx
 sShadow_Gfx: @ 0x08596E44

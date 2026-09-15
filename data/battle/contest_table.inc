@@ -35,10 +35,10 @@ sSpriteTemplate_SliderHeart: @ 0x08560A34
 sSpriteSheet_NextTurn: @ 0x08560A4C
 	@ struct CompressedSpriteSheet[4]; loaded by CreateNextTurnSprites with an 8-byte stride.
 	@ JP graphics size is 0x00A0 per record; keep JP-local ROM bytes.
-	rodata_compressed_sprite_sheet gLz77Asset_08D8E920, 0x00A0, 0x4E22
-	rodata_compressed_sprite_sheet gLz77Asset_08D8E920, 0x00A0, 0x4E23
-	rodata_compressed_sprite_sheet gLz77Asset_08D8E920, 0x00A0, 0x4E24
-	rodata_compressed_sprite_sheet gLz77Asset_08D8E920, 0x00A0, 0x4E25
+	rodata_compressed_sprite_sheet gContestNextTurnGfx, 0x00A0, 0x4E22
+	rodata_compressed_sprite_sheet gContestNextTurnGfx, 0x00A0, 0x4E23
+	rodata_compressed_sprite_sheet gContestNextTurnGfx, 0x00A0, 0x4E24
+	rodata_compressed_sprite_sheet gContestNextTurnGfx, 0x00A0, 0x4E25
 	@ pret/pokeemerald-jp direct xref for 0x08560A6C: contest.s: CreateNextTurnSprites
 	.globl sSpritePalette_NextTurn
 sSpritePalette_NextTurn: @ 0x08560A6C
@@ -105,7 +105,7 @@ sSpriteSheet_ApplauseMeter: @ 0x08560B14
 	@ analyzed canonical ROM range 0x08560B14-0x08560B1B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x08560B14 size=0x4 source=v53_repeated_layout_exact_elf_symbol
-	.4byte gLz77Asset_08D8EAAC
+	.4byte gContestApplauseGfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08560B18 parent=sSpriteSheet_ApplauseMeter sheetSize=0x400 tag=0xABE2
 	@ ANALYSIS: SOURCE_RANGE addr=0x08560B18 size=0x4
 	.2byte 0x400, 0xABE2 @ size, tag

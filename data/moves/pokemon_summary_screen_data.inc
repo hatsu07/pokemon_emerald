@@ -84,8 +84,8 @@ gBagMaleTiles: @ 0x08D99030
 	.globl gBagFemaleTiles
 gBagFemaleTiles: @ 0x08D99BAC
 	.incbin "build/graphics/bag/bag_female_rom_exact.4bpp.lz"
-	.globl gLz77Asset_08D9A70C
-gLz77Asset_08D9A70C: @ 0x08D9A70C
+	.globl gBagPalette
+gBagPalette: @ 0x08D9A70C
 	.incbin "build/assets/lz77_raw/08D9A70C.bin.lz"
 	@ semantic mapping proven by pret/pokeemerald-jp @ 6806c3e507da87a883b437f048969a45b38250c8
 	@ semantic name/source reference: pret/pokeemerald @ 9a83a2bbe8e097e62c00f1dbd56849766775d7b6

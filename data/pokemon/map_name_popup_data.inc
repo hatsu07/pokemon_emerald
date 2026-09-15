@@ -223,7 +223,7 @@ gBagFemaleSpriteSheet: @ 0x0855A66C
 	.globl gBagPaletteTable
 gBagPaletteTable: @ 0x0855A674
 	@ Local JP bag palette pointer.
-	.4byte gLz77Asset_08D9A70C
+	.4byte gBagPalette
 	.2byte 0x0064
 	.2byte 0
 

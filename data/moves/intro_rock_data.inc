@@ -66,11 +66,11 @@ gIntroRayquaza_Tilemap: @ 0x08D8C150
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 3 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/intro/scene_3/rayquaza_rom_exact.tilemap.lz"
-	.globl gLz77Asset_08D8C358
-gLz77Asset_08D8C358: @ 0x08D8C358
+	.globl gIntroUnused1_Tilemap
+gIntroUnused1_Tilemap: @ 0x08D8C358
 	.incbin "build/assets/lz77_raw/08D8C358.bin.lz"
-	.globl gLz77Asset_08D8C5A8
-gLz77Asset_08D8C5A8: @ 0x08D8C5A8
+	.globl gIntroUnused2_Tilemap
+gIntroUnused2_Tilemap: @ 0x08D8C5A8
 	.incbin "build/assets/lz77_raw/08D8C5A8.bin.lz"
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08D8C81C: intro.s: Task_IntroLoadRayquazaLightningScene

@@ -40,8 +40,8 @@ gBattleAnimSpritePal_SleepPowder: @ 0x08D8EA6C
 gBattleAnimSpritePal_StunSpore: @ 0x08D8EA8C
 	.incbin "build/graphics/battle_anims/sprites/stun_spore_palette_rom_exact.gbapal.lz"
 	.byte 0x00
-	.globl gLz77Asset_08D8EAAC
-gLz77Asset_08D8EAAC: @ 0x08D8EAAC
+	.globl gContestApplauseGfx
+gContestApplauseGfx: @ 0x08D8EAAC
 	.incbin "build/assets/lz77_raw/08D8EAAC.bin.lz"
 	.byte 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08D8EBD8: contest.s: UpdateApplauseMeter

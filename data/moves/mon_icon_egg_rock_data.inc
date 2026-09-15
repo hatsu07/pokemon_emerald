@@ -33,7 +33,7 @@ gBattleAnimSpriteGfx_IcicleSpear: @ 0x08D8E824
 gBattleAnimSpritePal_IcicleSpear: @ 0x08D8E8F8
 	.incbin "build/graphics/battle_anims/sprites/icicle_spear_palette_rom_exact.gbapal.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_08D8E920
-gLz77Asset_08D8E920: @ 0x08D8E920
+	.globl gContestNextTurnGfx
+gContestNextTurnGfx: @ 0x08D8E920
 	.incbin "build/assets/lz77_raw/08D8E920.bin.lz"
 	.byte 0x00, 0x00
