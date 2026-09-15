@@ -118,10 +118,10 @@ sMovementTypeInitialDirections: @ 0x084DDA21
 gObjectEventGraphicsInfoPointers:
 	@ analyzed canonical ROM range 0x084DDA74-0x084DDE2F
 	@ 239-entry OBJ_EVENT_GFX table; boundary corrected from Stage1 pointer-run inference.
-	.4byte gObjectEventGraphicsInfo_JP_000 @ OBJ_EVENT_GFX index 0
-	.4byte gObjectEventGraphicsInfo_JP_001 @ OBJ_EVENT_GFX index 1
-	.4byte gObjectEventGraphicsInfo_JP_002 @ OBJ_EVENT_GFX index 2
-	.4byte gObjectEventGraphicsInfo_JP_003 @ OBJ_EVENT_GFX index 3
+	.4byte gObjectEventGraphicsInfo_BrendanNormal @ OBJ_EVENT_GFX index 0
+	.4byte gObjectEventGraphicsInfo_BrendanMachBike @ OBJ_EVENT_GFX index 1
+	.4byte gObjectEventGraphicsInfo_BrendanSurfing @ OBJ_EVENT_GFX index 2
+	.4byte gObjectEventGraphicsInfo_BrendanFieldMove @ OBJ_EVENT_GFX index 3
 	.4byte gObjectEventGraphicsInfo_QuintyPlump @ OBJ_EVENT_GFX index 4
 	.4byte gObjectEventGraphicsInfo_NinjaBoy @ OBJ_EVENT_GFX index 5
 	.4byte gObjectEventGraphicsInfo_Twin @ OBJ_EVENT_GFX index 6
@@ -181,7 +181,7 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_BerryTreeStage0 @ OBJ_EVENT_GFX index 60
 	.4byte gObjectEventGraphicsInfo_BerryTreeStages1_2 @ OBJ_EVENT_GFX index 61
 	.4byte gObjectEventGraphicsInfo_BerryTreeStages3_5 @ OBJ_EVENT_GFX index 62
-	.4byte gObjectEventGraphicsInfo_JP_063 @ OBJ_EVENT_GFX index 63
+	.4byte gObjectEventGraphicsInfo_BrendanAcroBike @ OBJ_EVENT_GFX index 63
 	.4byte gObjectEventGraphicsInfo_ProfBirch @ OBJ_EVENT_GFX index 64
 	.4byte gObjectEventGraphicsInfo_Man4 @ OBJ_EVENT_GFX index 65
 	.4byte gObjectEventGraphicsInfo_Man5 @ OBJ_EVENT_GFX index 66
@@ -207,11 +207,11 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_BreakableRock @ OBJ_EVENT_GFX index 86
 	.4byte gObjectEventGraphicsInfo_PushableBoulder @ OBJ_EVENT_GFX index 87
 	.4byte gObjectEventGraphicsInfo_MrBrineysBoat @ OBJ_EVENT_GFX index 88
-	.4byte gObjectEventGraphicsInfo_JP_089 @ OBJ_EVENT_GFX index 89
-	.4byte gObjectEventGraphicsInfo_JP_090 @ OBJ_EVENT_GFX index 90
-	.4byte gObjectEventGraphicsInfo_JP_091 @ OBJ_EVENT_GFX index 91
-	.4byte gObjectEventGraphicsInfo_JP_092 @ OBJ_EVENT_GFX index 92
-	.4byte gObjectEventGraphicsInfo_JP_093 @ OBJ_EVENT_GFX index 93
+	.4byte gObjectEventGraphicsInfo_MayNormal @ OBJ_EVENT_GFX index 89
+	.4byte gObjectEventGraphicsInfo_MayMachBike @ OBJ_EVENT_GFX index 90
+	.4byte gObjectEventGraphicsInfo_MayAcroBike @ OBJ_EVENT_GFX index 91
+	.4byte gObjectEventGraphicsInfo_MaySurfing @ OBJ_EVENT_GFX index 92
+	.4byte gObjectEventGraphicsInfo_MayFieldMove @ OBJ_EVENT_GFX index 93
 	.4byte gObjectEventGraphicsInfo_JP_094 @ OBJ_EVENT_GFX index 94
 	.4byte gObjectEventGraphicsInfo_Vigoroth2 @ OBJ_EVENT_GFX index 95
 	.4byte gObjectEventGraphicsInfo_Vigoroth1 @ OBJ_EVENT_GFX index 96

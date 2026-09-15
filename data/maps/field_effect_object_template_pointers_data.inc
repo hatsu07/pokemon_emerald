@@ -3088,20 +3088,20 @@ sObjectEventSubspriteTables_88x32: @ 0x084E1D78
 	rodata_subsprite_table 16, sObjectEventSubsprites_084E1CF8
 	rodata_subsprite_table 16, sObjectEventSubsprites_084E1D38
 	rodata_subsprite_table 16, sObjectEventSubsprites_084E1D38
-	.globl gObjectEventGraphicsInfo_JP_000
-gObjectEventGraphicsInfo_JP_000: @ 0x084E1DA8
+	.globl gObjectEventGraphicsInfo_BrendanNormal
+gObjectEventGraphicsInfo_BrendanNormal: @ 0x084E1DA8
 	object_event_graphics_info 0xFFFF, 0x1100, 0x1102, 0x0200, 16, 32, 0x10, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E16DC, sSpriteFrameImages_BrendanNormal, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_001
-gObjectEventGraphicsInfo_JP_001: @ 0x084E1DCC
+	.globl gObjectEventGraphicsInfo_BrendanMachBike
+gObjectEventGraphicsInfo_BrendanMachBike: @ 0x084E1DCC
 	object_event_graphics_info 0xFFFF, 0x1100, 0x1102, 0x0200, 32, 32, 0x10, 2, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_BrendanMachBike, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_063
-gObjectEventGraphicsInfo_JP_063: @ 0x084E1DF0
+	.globl gObjectEventGraphicsInfo_BrendanAcroBike
+gObjectEventGraphicsInfo_BrendanAcroBike: @ 0x084E1DF0
 	object_event_graphics_info 0xFFFF, 0x1100, 0x1102, 0x0200, 32, 32, 0x10, 2, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E173C, sSpriteFrameImages_BrendanAcroBike, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_002
-gObjectEventGraphicsInfo_JP_002: @ 0x084E1E14
+	.globl gObjectEventGraphicsInfo_BrendanSurfing
+gObjectEventGraphicsInfo_BrendanSurfing: @ 0x084E1E14
 	object_event_graphics_info 0xFFFF, 0x1100, 0x11FF, 0x0200, 32, 32, 0x90, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E17DC, sSpriteFrameImages_BrendanSurfing, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_003
-gObjectEventGraphicsInfo_JP_003: @ 0x084E1E38
+	.globl gObjectEventGraphicsInfo_BrendanFieldMove
+gObjectEventGraphicsInfo_BrendanFieldMove: @ 0x084E1E38
 	object_event_graphics_info 0xFFFF, 0x1100, 0x1102, 0x0200, 32, 32, 0x10, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1890, sSpriteFrameImages_BrendanFieldMove, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_QuintyPlump
 gObjectEventGraphicsInfo_QuintyPlump: @ 0x084E1E5C
@@ -3355,20 +3355,20 @@ gObjectEventGraphicsInfo_PushableBoulder: @ 0x084E29E4
 	.globl gObjectEventGraphicsInfo_MrBrineysBoat
 gObjectEventGraphicsInfo_MrBrineysBoat: @ 0x084E2A08
 	object_event_graphics_info 0xFFFF, 0x1105, 0x11FF, 0x0200, 32, 32, 0x14, 0, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_MrBrineysBoat, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_089
-gObjectEventGraphicsInfo_JP_089: @ 0x084E2A2C
+	.globl gObjectEventGraphicsInfo_MayNormal
+gObjectEventGraphicsInfo_MayNormal: @ 0x084E2A2C
 	object_event_graphics_info 0xFFFF, 0x1110, 0x1102, 0x0200, 16, 32, 0x10, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E16DC, sSpriteFrameImages_MayRunning, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_090
-gObjectEventGraphicsInfo_JP_090: @ 0x084E2A50
+	.globl gObjectEventGraphicsInfo_MayMachBike
+gObjectEventGraphicsInfo_MayMachBike: @ 0x084E2A50
 	object_event_graphics_info 0xFFFF, 0x1110, 0x1102, 0x0200, 32, 32, 0x10, 2, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_MayMachBike, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_091
-gObjectEventGraphicsInfo_JP_091: @ 0x084E2A74
+	.globl gObjectEventGraphicsInfo_MayAcroBike
+gObjectEventGraphicsInfo_MayAcroBike: @ 0x084E2A74
 	object_event_graphics_info 0xFFFF, 0x1110, 0x1102, 0x0200, 32, 32, 0x10, 2, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E173C, sSpriteFrameImages_MayAcroBike, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_092
-gObjectEventGraphicsInfo_JP_092: @ 0x084E2A98
+	.globl gObjectEventGraphicsInfo_MaySurfing
+gObjectEventGraphicsInfo_MaySurfing: @ 0x084E2A98
 	object_event_graphics_info 0xFFFF, 0x1110, 0x11FF, 0x0200, 32, 32, 0x90, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E17DC, sSpriteFrameImages_MaySurfing, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_093
-gObjectEventGraphicsInfo_JP_093: @ 0x084E2ABC
+	.globl gObjectEventGraphicsInfo_MayFieldMove
+gObjectEventGraphicsInfo_MayFieldMove: @ 0x084E2ABC
 	object_event_graphics_info 0xFFFF, 0x1110, 0x1102, 0x0200, 32, 32, 0x10, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1890, sSpriteFrameImages_MayFieldMove, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_JP_094
 gObjectEventGraphicsInfo_JP_094: @ 0x084E2AE0
