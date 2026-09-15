@@ -962,7 +962,7 @@
 	.include "data/battle/modules/frontier_util/frontier_util_data.inc"
 	.set .L__inc_fragment_select_b2cc841df96b, 13
 	.include "data/menus/modules/strings/strings_data.inc"
-	.include "data/menus/modules/strings/rom_5_dd42_f_text.inc"
+	.include "data/menus/modules/strings/strings_prev_text.inc"
 	.include "data/battle/modules/strings/frontier_util_data.inc"
 	.include "data/menus/modules/frontier_util/frontier_util_data.inc"
 	.include "data/menus/battle_frontier_facility_data.inc"
