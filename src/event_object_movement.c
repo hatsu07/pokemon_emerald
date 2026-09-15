@@ -9379,6 +9379,7 @@ extern int GetVirtualObjectSpriteId(u8 virtualObjId);
 // AGBアサート
 extern void AGBAssert(const void *file, int line, const void *expr, int stop);
 extern const u8 gEventObjectMovementAssertFile[];
+extern const u8 gEventObjectMovementAssertExpr[];
 
 // ユニオンルームオブジェクトを上に移動
 void MoveUnionRoomObjectUp(struct UnionSprite *sprite)
@@ -9441,7 +9442,7 @@ void VirtualObject_UpdateAnim(struct UnionSprite *sprite)
         AGBAssert(
             gEventObjectMovementAssertFile,
             0x3106,
-            (const void *)0x084E6CB4,
+            gEventObjectMovementAssertExpr,
             TRUE);
         break;
     }

@@ -1740,8 +1740,11 @@ gMovementOffsetShiftCounts2: @ 0x084E6CA4
 gEventObjectMovementAssertFile: @ 0x084E6CA8
 	.ascii "evobjmv.c"
 	.byte 0, 0, 0
-	@ Resolved pointer table; original ROM range 0x4E6CB4..0x4E6CDF.
-	.4byte MAP_NUM_ROUTE133
+	.globl gEventObjectMovementAssertExpr
+gEventObjectMovementAssertExpr: @ 0x084E6CB4
+	.ascii "0"
+	.byte 0, 0, 0
+	@ Resolved pointer table; original ROM range 0x4E6CB8..0x4E6CDF.
 sMovementActionFuncs_StoreAndLockAnim: @ 0x084E6CB8
 	.4byte MovementAction_LockAnim_Step0
 	.4byte EventObjectMovement_MovementAction_Finish
