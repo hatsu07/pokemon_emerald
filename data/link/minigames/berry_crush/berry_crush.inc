@@ -146,19 +146,15 @@ gBerryCrush_Crusher_Gfx: @ 0x082C6104
 	@ ANALYSIS: 5 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/berry_crush/crusher_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_082C6C14
-gLz77Asset_082C6C14: @ 0x082C6C14
+sBerryCrushCrusherBase_Gfx: @ 0x082C6C14
 	.incbin "build/graphics/berry_crush/crusher_base_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_082C6F40
-gLz77Asset_082C6F40: @ 0x082C6F40
+sBerryCrushImpact_Gfx: @ 0x082C6F40
 	.incbin "build/graphics/berry_crush/impact_rom_exact.4bpp.lz"
-	.globl gLz77Asset_082C72BC
-gLz77Asset_082C72BC: @ 0x082C72BC
+sBerryCrushSparkle_Gfx: @ 0x082C72BC
 	.incbin "build/graphics/berry_crush/sparkle_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_082C7408
-gLz77Asset_082C7408: @ 0x082C7408
+sBerryCrushTimerDigits_Gfx: @ 0x082C7408
 	.incbin "build/graphics/berry_crush/timer_digits_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
 	@ semantic exact asset for 0x082C74D4: sCrusherTop_Tilemap
@@ -237,10 +233,10 @@ sBerryCrushPlayerBerrySpriteTags: @ 0x082C7A74
 	.globl sBerryCrushSpriteSheets
 sBerryCrushSpriteSheets: @ 0x082C7A80
 	@ analyzed canonical ROM range 0x082C7A80-0x082C7AA7
-	compressed_sprite_sheet gLz77Asset_082C6C14, 0x800, 1
-	compressed_sprite_sheet gLz77Asset_082C6F40, 0xE00, 2
-	compressed_sprite_sheet gLz77Asset_082C72BC, 0x700, 3
-	compressed_sprite_sheet gLz77Asset_082C7408, 0x2C0, 4
+	compressed_sprite_sheet sBerryCrushCrusherBase_Gfx, 0x800, 1
+	compressed_sprite_sheet sBerryCrushImpact_Gfx, 0xE00, 2
+	compressed_sprite_sheet sBerryCrushSparkle_Gfx, 0x700, 3
+	compressed_sprite_sheet sBerryCrushTimerDigits_Gfx, 0x2C0, 4
 	null_compressed_sprite_sheet
 	@ pret/pokeemerald-jp direct xref for 0x082C7AA8: berry_crush.s: CreateGameSprites
 	.globl sBerryCrushSpritePalettes

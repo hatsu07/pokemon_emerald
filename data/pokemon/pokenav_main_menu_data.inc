@@ -24,8 +24,7 @@ gPokenavHeader_Tilemap: @ 0x085EFC2C
 	.byte 0x00, 0xFF, 0x7F, 0x95, 0x15, 0x55, 0x4A, 0xB6, 0x56, 0x1F, 0x3B, 0xFE, 0x31, 0x94, 0x66, 0x8C
 	.byte 0x79, 0xFF, 0x7F, 0xC1, 0x7E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x39, 0x6B, 0xB5
 	.byte 0x5E
-	.globl gLz77Asset_085EFDC8
-gLz77Asset_085EFDC8: @ 0x085EFDC8
+sSpinningPokenav_Gfx: @ 0x085EFDC8
 	.incbin "build/graphics/pokenav/nav_icon_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
 	.globl sBlueLightCopy
@@ -139,7 +138,7 @@ sPokenavSpinningPokenavSpriteSheet: @ 0x085F1410
 	@ analyzed canonical ROM range 0x085F1410-0x085F1417
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085F1410 size=0x4 source=v53_repeated_layout_exact_elf_symbol
-	.4byte gLz77Asset_085EFDC8
+	.4byte sSpinningPokenav_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085F1414 parent=sPokenavSpinningPokenavSpriteSheet sheetSize=0x1000 tag=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F1414 size=0x4
 	.2byte 0x1000, 0 @ size, tag

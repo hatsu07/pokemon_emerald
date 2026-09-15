@@ -52,9 +52,9 @@ sCableCarPylonPoleTilemap: @ 0x085AC938
 	.globl sCableCarSpriteSheets
 sCableCarSpriteSheets: @ 0x085AC95C
 	@ analyzed canonical ROM range 0x085AC95C-0x085AC97B
-	compressed_sprite_sheet gLz77Asset_08DBC238, 0x800, 1
-	compressed_sprite_sheet gLz77Asset_08DBC538, 0x40, 2
-	compressed_sprite_sheet gLz77Asset_08DBC568, 0x80, 3
+	compressed_sprite_sheet gCableCar_Gfx, 0x800, 1
+	compressed_sprite_sheet gCableCarDoor_Gfx, 0x40, 2
+	compressed_sprite_sheet gCableCarCable_Gfx, 0x80, 3
 	null_compressed_sprite_sheet
 	@ pret/pokeemerald-jp direct xref for 0x085AC97C: cable_car.s: CableCarMainCallback_Setup
 	.globl sCableCarSpritePalettes

@@ -25,15 +25,15 @@ gCableCarBg_Gfx: @ 0x08DBA860
 	@ ANALYSIS: 4 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/cable_car/bg_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_08DBC238
-gLz77Asset_08DBC238: @ 0x08DBC238
+	.globl gCableCar_Gfx
+gCableCar_Gfx: @ 0x08DBC238
 	.incbin "build/graphics/cable_car/cable_car_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_08DBC538
-gLz77Asset_08DBC538: @ 0x08DBC538
+	.globl gCableCarDoor_Gfx
+gCableCarDoor_Gfx: @ 0x08DBC538
 	.incbin "build/graphics/cable_car/door_rom_exact.4bpp.lz"
-	.globl gLz77Asset_08DBC568
-gLz77Asset_08DBC568: @ 0x08DBC568
+	.globl gCableCarCable_Gfx
+gCableCarCable_Gfx: @ 0x08DBC568
 	.incbin "build/graphics/cable_car/cable_rom_exact.4bpp.lz"
 	@ pret/pokeemerald-jp direct xref for 0x08DBC590: roulette.s: CB2_LoadRoulette
 	.globl gRouletteMenu_Gfx
