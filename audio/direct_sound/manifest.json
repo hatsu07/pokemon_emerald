@@ -7,7 +7,7 @@
   "assets": [
     {
       "label": "DirectSoundWaveData_PokemonCry_Gastly",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 36,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Gastly.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Gastly.wav",
@@ -29,7 +29,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Haunter",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 42,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Haunter.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Haunter.wav",
@@ -51,7 +51,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Gengar",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 48,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Gengar.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Gengar.wav",
@@ -73,7 +73,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Onix",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 54,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Onix.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Onix.wav",
@@ -95,7 +95,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Drowzee",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 60,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Drowzee.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Drowzee.wav",
@@ -117,7 +117,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Hypno",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 66,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Hypno.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Hypno.wav",
@@ -139,7 +139,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Krabby",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 72,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Krabby.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Krabby.wav",
@@ -161,7 +161,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Kingler",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 78,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Kingler.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Kingler.wav",
@@ -183,7 +183,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Voltorb",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 84,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Voltorb.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Voltorb.wav",
@@ -205,7 +205,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Electrode",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 90,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Electrode.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Electrode.wav",
@@ -227,7 +227,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Exeggcute",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 96,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Exeggcute.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Exeggcute.wav",
@@ -249,7 +249,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Exeggutor",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 102,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Exeggutor.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Exeggutor.wav",
@@ -271,7 +271,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Cubone",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 108,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Cubone.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Cubone.wav",
@@ -293,7 +293,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Marowak",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 114,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Marowak.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Marowak.wav",
@@ -315,7 +315,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Hitmonlee",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 120,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Hitmonlee.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Hitmonlee.wav",
@@ -337,7 +337,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Hitmonchan",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 126,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Hitmonchan.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Hitmonchan.wav",
@@ -359,7 +359,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Lickitung",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 132,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Lickitung.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Lickitung.wav",
@@ -381,7 +381,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Koffing",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 138,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Koffing.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Koffing.wav",
@@ -403,7 +403,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Weezing",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 144,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Weezing.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Weezing.wav",
@@ -425,7 +425,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Rhyhorn",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 150,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Rhyhorn.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Rhyhorn.wav",
@@ -447,7 +447,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Rhydon",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 156,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Rhydon.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Rhydon.wav",
@@ -469,7 +469,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Chansey",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 162,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Chansey.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Chansey.wav",
@@ -491,7 +491,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Tangela",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 168,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Tangela.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Tangela.wav",
@@ -513,7 +513,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Kangaskhan",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 174,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Kangaskhan.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Kangaskhan.wav",
@@ -535,7 +535,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Horsea",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 180,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Horsea.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Horsea.wav",
@@ -557,7 +557,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Seadra",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 186,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Seadra.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Seadra.wav",
@@ -579,7 +579,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Goldeen",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 192,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Goldeen.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Goldeen.wav",
@@ -601,7 +601,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Seaking",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 198,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Seaking.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Seaking.wav",
@@ -623,7 +623,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Staryu",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 204,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Staryu.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Staryu.wav",
@@ -645,7 +645,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Starmie",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 210,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Starmie.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Starmie.wav",
@@ -667,7 +667,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_MrMime",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 216,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_MrMime.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_MrMime.wav",
@@ -689,7 +689,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Scyther",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 222,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Scyther.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Scyther.wav",
@@ -711,7 +711,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Jynx",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 228,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Jynx.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Jynx.wav",
@@ -733,7 +733,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Electabuzz",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 234,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Electabuzz.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Electabuzz.wav",
@@ -755,7 +755,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Magmar",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 240,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Magmar.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Magmar.wav",
@@ -777,7 +777,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Pinsir",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 246,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Pinsir.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Pinsir.wav",
@@ -799,7 +799,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Tauros",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 252,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Tauros.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Tauros.wav",
@@ -821,7 +821,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Magikarp",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 258,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Magikarp.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Magikarp.wav",
@@ -843,7 +843,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Gyarados",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 264,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Gyarados.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Gyarados.wav",
@@ -865,7 +865,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Lapras",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 270,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Lapras.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Lapras.wav",
@@ -887,7 +887,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Ditto",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 276,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Ditto.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Ditto.wav",
@@ -909,7 +909,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Eevee",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 282,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Eevee.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Eevee.wav",
@@ -931,7 +931,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Vaporeon",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 288,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Vaporeon.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Vaporeon.wav",
@@ -953,7 +953,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Jolteon",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 294,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Jolteon.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Jolteon.wav",
@@ -975,7 +975,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Flareon",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 300,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Flareon.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Flareon.wav",
@@ -997,7 +997,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Porygon",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 306,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Porygon.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Porygon.wav",
@@ -1019,7 +1019,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Omanyte",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 312,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Omanyte.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Omanyte.wav",
@@ -1041,7 +1041,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Omastar",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 318,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Omastar.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Omastar.wav",
@@ -1063,7 +1063,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Kabuto",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 324,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Kabuto.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Kabuto.wav",
@@ -1085,7 +1085,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Kabutops",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 330,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Kabutops.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Kabutops.wav",
@@ -1107,7 +1107,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Aerodactyl",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 336,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Aerodactyl.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Aerodactyl.wav",
@@ -1129,7 +1129,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Snorlax",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 342,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Snorlax.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Snorlax.wav",
@@ -1151,7 +1151,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Articuno",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 348,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Articuno.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Articuno.wav",
@@ -1173,7 +1173,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Zapdos",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 354,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Zapdos.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Zapdos.wav",
@@ -1195,7 +1195,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Moltres",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 360,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Moltres.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Moltres.wav",
@@ -1217,7 +1217,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Dratini",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 366,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Dratini.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Dratini.wav",
@@ -1239,7 +1239,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Dragonair",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 372,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Dragonair.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Dragonair.wav",
@@ -1261,7 +1261,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Dragonite",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 378,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Dragonite.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Dragonite.wav",
@@ -1283,7 +1283,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Mewtwo",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 384,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Mewtwo.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Mewtwo.wav",
@@ -1305,7 +1305,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Mew",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 390,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Mew.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Mew.wav",
@@ -1327,7 +1327,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Chikorita",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 396,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Chikorita.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Chikorita.wav",
@@ -1349,7 +1349,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Bayleef",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 402,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Bayleef.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Bayleef.wav",
@@ -1371,7 +1371,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Meganium",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 408,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Meganium.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Meganium.wav",
@@ -1393,7 +1393,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Cyndaquil",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 414,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Cyndaquil.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Cyndaquil.wav",
@@ -1415,7 +1415,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Quilava",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 420,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Quilava.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Quilava.wav",
@@ -1437,7 +1437,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Typhlosion",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 426,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Typhlosion.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Typhlosion.wav",
@@ -1459,7 +1459,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Totodile",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 432,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Totodile.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Totodile.wav",
@@ -1481,7 +1481,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Croconaw",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 438,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Croconaw.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Croconaw.wav",
@@ -1503,7 +1503,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Feraligatr",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 444,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Feraligatr.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Feraligatr.wav",
@@ -1525,7 +1525,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Sentret",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 450,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Sentret.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Sentret.wav",
@@ -1547,7 +1547,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Furret",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 456,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Furret.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Furret.wav",
@@ -1569,7 +1569,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Hoothoot",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 462,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Hoothoot.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Hoothoot.wav",
@@ -1591,7 +1591,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Noctowl",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 468,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Noctowl.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Noctowl.wav",
@@ -1613,7 +1613,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Ledyba",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 474,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Ledyba.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Ledyba.wav",
@@ -1635,7 +1635,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Ledian",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 480,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Ledian.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Ledian.wav",
@@ -1657,7 +1657,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Spinarak",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 486,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Spinarak.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Spinarak.wav",
@@ -1679,7 +1679,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Ariados",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 492,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Ariados.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Ariados.wav",
@@ -1701,7 +1701,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Crobat",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 498,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Crobat.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Crobat.wav",
@@ -1723,7 +1723,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Chinchou",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 504,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Chinchou.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Chinchou.wav",
@@ -1745,7 +1745,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Lanturn",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 510,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Lanturn.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Lanturn.wav",
@@ -1767,7 +1767,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Pichu",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 516,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Pichu.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Pichu.wav",
@@ -1789,7 +1789,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Cleffa",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 522,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Cleffa.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Cleffa.wav",
@@ -1811,7 +1811,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Igglybuff",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 528,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Igglybuff.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Igglybuff.wav",
@@ -1833,7 +1833,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Togepi",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 534,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Togepi.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Togepi.wav",
@@ -1855,7 +1855,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Togetic",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 540,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Togetic.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Togetic.wav",
@@ -1877,7 +1877,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Natu",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 546,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Natu.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Natu.wav",
@@ -1899,7 +1899,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Xatu",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 552,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Xatu.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Xatu.wav",
@@ -1921,7 +1921,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Mareep",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 558,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Mareep.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Mareep.wav",
@@ -1943,7 +1943,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Flaaffy",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 564,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Flaaffy.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Flaaffy.wav",
@@ -1965,7 +1965,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Ampharos",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 570,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Ampharos.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Ampharos.wav",
@@ -1987,7 +1987,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Bellossom",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 576,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Bellossom.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Bellossom.wav",
@@ -2009,7 +2009,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Marill",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 582,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Marill.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Marill.wav",
@@ -2031,7 +2031,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Azumarill",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 588,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Azumarill.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Azumarill.wav",
@@ -2053,7 +2053,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Sudowoodo",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 594,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Sudowoodo.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Sudowoodo.wav",
@@ -2075,7 +2075,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Politoed",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 600,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Politoed.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Politoed.wav",
@@ -2097,7 +2097,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Hoppip",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 606,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Hoppip.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Hoppip.wav",
@@ -2119,7 +2119,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Skiploom",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 612,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Skiploom.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Skiploom.wav",
@@ -2141,7 +2141,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Jumpluff",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 618,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Jumpluff.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Jumpluff.wav",
@@ -2163,7 +2163,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Aipom",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 624,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Aipom.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Aipom.wav",
@@ -2185,7 +2185,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Sunkern",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 630,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Sunkern.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Sunkern.wav",
@@ -2207,7 +2207,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Sunflora",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 636,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Sunflora.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Sunflora.wav",
@@ -2229,7 +2229,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Yanma",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 642,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Yanma.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Yanma.wav",
@@ -2251,7 +2251,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Wooper",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 648,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Wooper.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Wooper.wav",
@@ -2273,7 +2273,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Quagsire",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 654,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Quagsire.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Quagsire.wav",
@@ -2295,7 +2295,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Espeon",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 660,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Espeon.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Espeon.wav",
@@ -2317,7 +2317,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Umbreon",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 666,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Umbreon.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Umbreon.wav",
@@ -2339,7 +2339,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Murkrow",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 672,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Murkrow.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Murkrow.wav",
@@ -2361,7 +2361,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Slowking",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 678,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Slowking.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Slowking.wav",
@@ -2383,7 +2383,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Misdreavus",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 684,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Misdreavus.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Misdreavus.wav",
@@ -2405,7 +2405,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Unown",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 690,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Unown.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Unown.wav",
@@ -2427,7 +2427,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Wobbuffet",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 696,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Wobbuffet.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Wobbuffet.wav",
@@ -2449,7 +2449,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Girafarig",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 702,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Girafarig.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Girafarig.wav",
@@ -2471,7 +2471,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Pineco",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 708,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Pineco.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Pineco.wav",
@@ -2493,7 +2493,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Forretress",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 714,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Forretress.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Forretress.wav",
@@ -2515,7 +2515,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Dunsparce",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 720,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Dunsparce.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Dunsparce.wav",
@@ -2537,7 +2537,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Gligar",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 726,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Gligar.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Gligar.wav",
@@ -2559,7 +2559,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Steelix",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 732,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Steelix.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Steelix.wav",
@@ -2581,7 +2581,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Snubbull",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 738,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Snubbull.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Snubbull.wav",
@@ -2603,7 +2603,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Granbull",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 744,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Granbull.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Granbull.wav",
@@ -2625,7 +2625,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Qwilfish",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 750,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Qwilfish.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Qwilfish.wav",
@@ -2647,7 +2647,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Scizor",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 756,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Scizor.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Scizor.wav",
@@ -2669,7 +2669,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Shuckle",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 762,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Shuckle.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Shuckle.wav",
@@ -2691,7 +2691,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Heracross",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 768,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Heracross.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Heracross.wav",
@@ -2713,7 +2713,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Sneasel",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 774,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Sneasel.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Sneasel.wav",
@@ -2735,7 +2735,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Teddiursa",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 780,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Teddiursa.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Teddiursa.wav",
@@ -2757,7 +2757,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Ursaring",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 786,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Ursaring.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Ursaring.wav",
@@ -2779,7 +2779,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Slugma",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 792,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Slugma.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Slugma.wav",
@@ -2801,7 +2801,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Magcargo",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 798,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Magcargo.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Magcargo.wav",
@@ -2823,7 +2823,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Swinub",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 804,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Swinub.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Swinub.wav",
@@ -2845,7 +2845,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Piloswine",
-      "source": "data/battle/modules/battle_debug/8088_rom_72_c0_d2_text.inc",
+      "source": "data/battle/modules/battle_debug/8088_battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc",
       "source_line": 810,
       "source_bin": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Piloswine.bin",
       "wav": "audio/direct_sound/8088_rom_72_c0_d2_text/DirectSoundWaveData_PokemonCry_Piloswine.wav",
