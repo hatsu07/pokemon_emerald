@@ -212,7 +212,7 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_MayAcroBike @ OBJ_EVENT_GFX index 91
 	.4byte gObjectEventGraphicsInfo_MaySurfing @ OBJ_EVENT_GFX index 92
 	.4byte gObjectEventGraphicsInfo_MayFieldMove @ OBJ_EVENT_GFX index 93
-	.4byte gObjectEventGraphicsInfo_JP_094 @ OBJ_EVENT_GFX index 94
+	.4byte gObjectEventGraphicsInfo_Truck @ OBJ_EVENT_GFX index 94
 	.4byte gObjectEventGraphicsInfo_Vigoroth2 @ OBJ_EVENT_GFX index 95
 	.4byte gObjectEventGraphicsInfo_Vigoroth1 @ OBJ_EVENT_GFX index 96
 	.4byte gObjectEventGraphicsInfo_BirchsBag @ OBJ_EVENT_GFX index 97
@@ -305,8 +305,8 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_BigRegirockDoll @ OBJ_EVENT_GFX index 184
 	.4byte gObjectEventGraphicsInfo_BigRegiceDoll @ OBJ_EVENT_GFX index 185
 	.4byte gObjectEventGraphicsInfo_BigRegisteelDoll @ OBJ_EVENT_GFX index 186
-	.4byte gObjectEventGraphicsInfo_JP_187 @ OBJ_EVENT_GFX index 187
-	.4byte gObjectEventGraphicsInfo_JP_188 @ OBJ_EVENT_GFX index 188
+	.4byte gObjectEventGraphicsInfo_Latias @ OBJ_EVENT_GFX index 187
+	.4byte gObjectEventGraphicsInfo_Latios @ OBJ_EVENT_GFX index 188
 	.4byte gObjectEventGraphicsInfo_GameboyKid @ OBJ_EVENT_GFX index 189
 	.4byte gObjectEventGraphicsInfo_ContestJudge @ OBJ_EVENT_GFX index 190
 	.4byte gObjectEventGraphicsInfo_BrendanWatering @ OBJ_EVENT_GFX index 191
@@ -315,16 +315,16 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_MayDecorating @ OBJ_EVENT_GFX index 194
 	.4byte gObjectEventGraphicsInfo_Archie @ OBJ_EVENT_GFX index 195
 	.4byte gObjectEventGraphicsInfo_Maxie @ OBJ_EVENT_GFX index 196
-	.4byte gObjectEventGraphicsInfo_JP_197 @ OBJ_EVENT_GFX index 197
-	.4byte gObjectEventGraphicsInfo_JP_198 @ OBJ_EVENT_GFX index 198
+	.4byte gObjectEventGraphicsInfo_KyogreFront @ OBJ_EVENT_GFX index 197
+	.4byte gObjectEventGraphicsInfo_GroudonFront @ OBJ_EVENT_GFX index 198
 	.4byte gObjectEventGraphicsInfo_Fossil @ OBJ_EVENT_GFX index 199
 	.4byte gObjectEventGraphicsInfo_Regirock @ OBJ_EVENT_GFX index 200
 	.4byte gObjectEventGraphicsInfo_Regice @ OBJ_EVENT_GFX index 201
 	.4byte gObjectEventGraphicsInfo_Registeel @ OBJ_EVENT_GFX index 202
 	.4byte gObjectEventGraphicsInfo_Skitty @ OBJ_EVENT_GFX index 203
 	.4byte gObjectEventGraphicsInfo_Kecleon @ OBJ_EVENT_GFX index 204
-	.4byte gObjectEventGraphicsInfo_JP_205 @ OBJ_EVENT_GFX index 205
-	.4byte gObjectEventGraphicsInfo_JP_206 @ OBJ_EVENT_GFX index 206
+	.4byte gObjectEventGraphicsInfo_KyogreAsleep @ OBJ_EVENT_GFX index 205
+	.4byte gObjectEventGraphicsInfo_GroudonAsleep @ OBJ_EVENT_GFX index 206
 	.4byte gObjectEventGraphicsInfo_Rayquaza @ OBJ_EVENT_GFX index 207
 	.4byte gObjectEventGraphicsInfo_Zigzagoon @ OBJ_EVENT_GFX index 208
 	.4byte gObjectEventGraphicsInfo_Pikachu @ OBJ_EVENT_GFX index 209
@@ -334,13 +334,13 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_TuberMSwimming @ OBJ_EVENT_GFX index 213
 	.4byte gObjectEventGraphicsInfo_Azurill @ OBJ_EVENT_GFX index 214
 	.4byte gObjectEventGraphicsInfo_Mom @ OBJ_EVENT_GFX index 215
-	.4byte gObjectEventGraphicsInfo_JP_216 @ OBJ_EVENT_GFX index 216
-	.4byte gObjectEventGraphicsInfo_JP_217 @ OBJ_EVENT_GFX index 217
+	.4byte gObjectEventGraphicsInfo_LinkBrendan @ OBJ_EVENT_GFX index 216
+	.4byte gObjectEventGraphicsInfo_LinkMay @ OBJ_EVENT_GFX index 217
 	.4byte gObjectEventGraphicsInfo_Juan @ OBJ_EVENT_GFX index 218
 	.4byte gObjectEventGraphicsInfo_Scott @ OBJ_EVENT_GFX index 219
 	.4byte gObjectEventGraphicsInfo_Poochyena @ OBJ_EVENT_GFX index 220
-	.4byte gObjectEventGraphicsInfo_JP_221 @ OBJ_EVENT_GFX index 221
-	.4byte gObjectEventGraphicsInfo_JP_222 @ OBJ_EVENT_GFX index 222
+	.4byte gObjectEventGraphicsInfo_KyogreSide @ OBJ_EVENT_GFX index 221
+	.4byte gObjectEventGraphicsInfo_GroudonSide @ OBJ_EVENT_GFX index 222
 	.4byte gObjectEventGraphicsInfo_MysteryEventDeliveryman @ OBJ_EVENT_GFX index 223
 	.4byte gObjectEventGraphicsInfo_Statue @ OBJ_EVENT_GFX index 224
 	.4byte gObjectEventGraphicsInfo_Kirlia @ OBJ_EVENT_GFX index 225
