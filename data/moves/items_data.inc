@@ -1,5 +1,4 @@
 	@ Scene 5 final asset; the next unrelated data begins at 0x08DAB300.
-sLz77Block_08DAB294:
 	.globl gRaySceneChasesAway_Bg_Pal
 gRaySceneChasesAway_Bg_Pal: @ 0x08DAB294
 	.incbin "build/graphics/rayquaza_scene/scene_5/bg.gbapal.lz"
