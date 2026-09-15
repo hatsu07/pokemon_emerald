@@ -21585,7 +21585,6 @@ SongHeader_Dummy: @ 0x0863D424
 	@ m4a sound-driver lookup/header data; numeric representation is part of the audio format.
 	.byte 0x00, 0x00, 0x00, 0x00
 
-DirectSoundWaveData_JP_0863D428: @ 0x0863D428
 	@ pass3: M4A DirectSound sample bank; sample headers are table-proven
 
 	.globl DirectSoundWaveData_Instrument_MUS_GSC_Crystal_Voice09
