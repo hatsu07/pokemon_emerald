@@ -85,34 +85,26 @@ sBerries_Gfx_UnusedCopy: @ 0x082C7FE4
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0xDC, 0x7F, 0xFF, 0x7F, 0xFD, 0x7F, 0xFE, 0x7F, 0x9C, 0x7B, 0xBB
 	.byte 0x7B, 0xDB, 0x7B, 0xBD, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_082C81B8
-gLz77Asset_082C81B8: @ 0x082C81B8
+sDodrioBerryPickingBg_Gfx: @ 0x082C81B8
 	.incbin "build/graphics/dodrio_berry_picking/bg_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_082C8A48
-gLz77Asset_082C8A48: @ 0x082C8A48
+sDodrioBerryPickingTreeBorder_Gfx: @ 0x082C8A48
 	.incbin "build/graphics/dodrio_berry_picking/tree_border_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_082C9814
-gLz77Asset_082C9814: @ 0x082C9814
+sDodrioBerryPickingStatus_Gfx: @ 0x082C9814
 	.incbin "build/graphics/dodrio_berry_picking/status_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_082C98A8
-gLz77Asset_082C98A8: @ 0x082C98A8
+sDodrioBerryPickingCloud_Gfx: @ 0x082C98A8
 	.incbin "build/graphics/dodrio_berry_picking/cloud_rom_exact.4bpp.lz"
-	.globl gLz77Asset_082C99F0
-gLz77Asset_082C99F0: @ 0x082C99F0
+sDodrioBerryPickingDodrio_Gfx: @ 0x082C99F0
 	.incbin "build/graphics/dodrio_berry_picking/dodrio_rom_exact.4bpp.lz"
-	.globl gLz77Asset_082CAC0C
-gLz77Asset_082CAC0C: @ 0x082CAC0C
+sDodrioBerryPickingBg_Tilemap: @ 0x082CAC0C
 	.incbin "build/graphics/dodrio_berry_picking/bg_rom_exact.bin.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_082CAE78
-gLz77Asset_082CAE78: @ 0x082CAE78
+sDodrioBerryPickingTreeBorderRight_Tilemap: @ 0x082CAE78
 	.incbin "build/graphics/dodrio_berry_picking/tree_border_right_rom_exact.bin.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_082CB0C8
-gLz77Asset_082CB0C8: @ 0x082CB0C8
+sDodrioBerryPickingTreeBorderLeft_Tilemap: @ 0x082CB0C8
 	.incbin "build/graphics/dodrio_berry_picking/tree_border_left_rom_exact.bin.lz"
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082CB314: dodrio_berry_picking.s: HandlePickBerries, UpdateFallingBerries
