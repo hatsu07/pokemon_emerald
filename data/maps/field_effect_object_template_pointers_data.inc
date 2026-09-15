@@ -3379,17 +3379,17 @@ gObjectEventGraphicsInfo_JP_095: @ 0x084E2B04
 	.globl gObjectEventGraphicsInfo_JP_096
 gObjectEventGraphicsInfo_JP_096: @ 0x084E2B28
 	object_event_graphics_info 0xFFFF, 0x110E, 0x11FF, 0x0200, 32, 32, 0x1A, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_VigorothGfx096, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_097
-gObjectEventGraphicsInfo_JP_097: @ 0x084E2B4C
+	.globl gObjectEventGraphicsInfo_BirchsBag
+gObjectEventGraphicsInfo_BirchsBag: @ 0x084E2B4C
 	object_event_graphics_info 0xFFFF, 0x1104, 0x11FF, 0x0080, 16, 16, 0x43, 0, sObjectEventOam_16x16, sObjectEventSubspriteTables_16x16, sObjectEventAnimTable_084E1500, sSpriteFrameImages_BirchsBag, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_098
-gObjectEventGraphicsInfo_JP_098: @ 0x084E2B70
+	.globl gObjectEventGraphicsInfo_EnemyZigzagoon
+gObjectEventGraphicsInfo_EnemyZigzagoon: @ 0x084E2B70
 	object_event_graphics_info 0xFFFF, 0x110F, 0x11FF, 0x0200, 32, 32, 0x1A, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_EnemyZigzagoon, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_Poochyena
 gObjectEventGraphicsInfo_Poochyena: @ 0x084E2B94
 	object_event_graphics_info 0xFFFF, 0x111C, 0x11FF, 0x0200, 32, 32, 0x1A, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Poochyena, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_099
-gObjectEventGraphicsInfo_JP_099: @ 0x084E2BB8
+	.globl gObjectEventGraphicsInfo_Artist
+gObjectEventGraphicsInfo_Artist: @ 0x084E2BB8
 	object_event_graphics_info 0xFFFF, 0x1106, 0x11FF, 0x0100, 16, 32, 0x15, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Artist, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_JP_100
 gObjectEventGraphicsInfo_JP_100: @ 0x084E2BDC
