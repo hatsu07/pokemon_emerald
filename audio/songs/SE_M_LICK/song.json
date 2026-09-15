@@ -7,7 +7,7 @@
   "voiceGroup": "VoiceGroup_SE_FieldBattleAndMoves",
   "source": {
     "kind": "m4a-macro",
-    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_people/easy_chat_group_people_direct_sound_wave_data_pokemon_cry_milotic_text.inc",
     "songTable": "data/menus/modules/m4a/m4a_data.inc",
     "headerAddress": "0x0886C71C"
   },

@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 DEFAULT_SOURCE = Path(
     "data/battle/modules/data/easy_chat/easy_chat_group_people/"
-    "rom_81_a06_e_text.inc"
+    "easy_chat_group_people_direct_sound_wave_data_pokemon_cry_milotic_text.inc"
 )
 DEFAULT_SONG_TABLE = Path("data/menus/modules/m4a/m4a_data.inc")
 DEFAULT_AUDIO_ROM = Path("baserom.gba")
