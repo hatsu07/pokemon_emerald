@@ -276,30 +276,30 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_TorchicDoll @ OBJ_EVENT_GFX index 155
 	.4byte gObjectEventGraphicsInfo_MudkipDoll @ OBJ_EVENT_GFX index 156
 	.4byte gObjectEventGraphicsInfo_DuskullDoll @ OBJ_EVENT_GFX index 157
-	.4byte gObjectEventGraphicsInfo_JP_158 @ OBJ_EVENT_GFX index 158
-	.4byte gObjectEventGraphicsInfo_JP_159 @ OBJ_EVENT_GFX index 159
-	.4byte gObjectEventGraphicsInfo_JP_160 @ OBJ_EVENT_GFX index 160
-	.4byte gObjectEventGraphicsInfo_JP_161 @ OBJ_EVENT_GFX index 161
-	.4byte gObjectEventGraphicsInfo_JP_162 @ OBJ_EVENT_GFX index 162
-	.4byte gObjectEventGraphicsInfo_JP_163 @ OBJ_EVENT_GFX index 163
-	.4byte gObjectEventGraphicsInfo_JP_164 @ OBJ_EVENT_GFX index 164
-	.4byte gObjectEventGraphicsInfo_JP_165 @ OBJ_EVENT_GFX index 165
-	.4byte gObjectEventGraphicsInfo_JP_166 @ OBJ_EVENT_GFX index 166
-	.4byte gObjectEventGraphicsInfo_JP_167 @ OBJ_EVENT_GFX index 167
-	.4byte gObjectEventGraphicsInfo_JP_168 @ OBJ_EVENT_GFX index 168
-	.4byte gObjectEventGraphicsInfo_JP_169 @ OBJ_EVENT_GFX index 169
-	.4byte gObjectEventGraphicsInfo_JP_170 @ OBJ_EVENT_GFX index 170
-	.4byte gObjectEventGraphicsInfo_JP_171 @ OBJ_EVENT_GFX index 171
-	.4byte gObjectEventGraphicsInfo_JP_172 @ OBJ_EVENT_GFX index 172
-	.4byte gObjectEventGraphicsInfo_JP_173 @ OBJ_EVENT_GFX index 173
-	.4byte gObjectEventGraphicsInfo_JP_174 @ OBJ_EVENT_GFX index 174
-	.4byte gObjectEventGraphicsInfo_JP_175 @ OBJ_EVENT_GFX index 175
-	.4byte gObjectEventGraphicsInfo_JP_176 @ OBJ_EVENT_GFX index 176
-	.4byte gObjectEventGraphicsInfo_JP_177 @ OBJ_EVENT_GFX index 177
-	.4byte gObjectEventGraphicsInfo_JP_178 @ OBJ_EVENT_GFX index 178
-	.4byte gObjectEventGraphicsInfo_JP_179 @ OBJ_EVENT_GFX index 179
-	.4byte gObjectEventGraphicsInfo_JP_180 @ OBJ_EVENT_GFX index 180
-	.4byte gObjectEventGraphicsInfo_JP_181 @ OBJ_EVENT_GFX index 181
+	.4byte gObjectEventGraphicsInfo_WynautDoll @ OBJ_EVENT_GFX index 158
+	.4byte gObjectEventGraphicsInfo_BaltoyDoll @ OBJ_EVENT_GFX index 159
+	.4byte gObjectEventGraphicsInfo_KecleonDoll @ OBJ_EVENT_GFX index 160
+	.4byte gObjectEventGraphicsInfo_AzurillDoll @ OBJ_EVENT_GFX index 161
+	.4byte gObjectEventGraphicsInfo_SkittyDoll @ OBJ_EVENT_GFX index 162
+	.4byte gObjectEventGraphicsInfo_SwabluDoll @ OBJ_EVENT_GFX index 163
+	.4byte gObjectEventGraphicsInfo_GulpinDoll @ OBJ_EVENT_GFX index 164
+	.4byte gObjectEventGraphicsInfo_LotadDoll @ OBJ_EVENT_GFX index 165
+	.4byte gObjectEventGraphicsInfo_SeedotDoll @ OBJ_EVENT_GFX index 166
+	.4byte gObjectEventGraphicsInfo_PikaCushion @ OBJ_EVENT_GFX index 167
+	.4byte gObjectEventGraphicsInfo_RoundCushion @ OBJ_EVENT_GFX index 168
+	.4byte gObjectEventGraphicsInfo_KissCushion @ OBJ_EVENT_GFX index 169
+	.4byte gObjectEventGraphicsInfo_ZigzagCushion @ OBJ_EVENT_GFX index 170
+	.4byte gObjectEventGraphicsInfo_SpinCushion @ OBJ_EVENT_GFX index 171
+	.4byte gObjectEventGraphicsInfo_DiamondCushion @ OBJ_EVENT_GFX index 172
+	.4byte gObjectEventGraphicsInfo_BallCushion @ OBJ_EVENT_GFX index 173
+	.4byte gObjectEventGraphicsInfo_GrassCushion @ OBJ_EVENT_GFX index 174
+	.4byte gObjectEventGraphicsInfo_FireCushion @ OBJ_EVENT_GFX index 175
+	.4byte gObjectEventGraphicsInfo_WaterCushion @ OBJ_EVENT_GFX index 176
+	.4byte gObjectEventGraphicsInfo_BigSnorlaxDoll @ OBJ_EVENT_GFX index 177
+	.4byte gObjectEventGraphicsInfo_BigRhydonDoll @ OBJ_EVENT_GFX index 178
+	.4byte gObjectEventGraphicsInfo_BigLaprasDoll @ OBJ_EVENT_GFX index 179
+	.4byte gObjectEventGraphicsInfo_BigVenusaurDoll @ OBJ_EVENT_GFX index 180
+	.4byte gObjectEventGraphicsInfo_BigCharizardDoll @ OBJ_EVENT_GFX index 181
 	.4byte gObjectEventGraphicsInfo_JP_182 @ OBJ_EVENT_GFX index 182
 	.4byte gObjectEventGraphicsInfo_JP_183 @ OBJ_EVENT_GFX index 183
 	.4byte gObjectEventGraphicsInfo_JP_184 @ OBJ_EVENT_GFX index 184
