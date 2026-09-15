@@ -336,27 +336,27 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_JP_215 @ OBJ_EVENT_GFX index 215
 	.4byte gObjectEventGraphicsInfo_JP_216 @ OBJ_EVENT_GFX index 216
 	.4byte gObjectEventGraphicsInfo_JP_217 @ OBJ_EVENT_GFX index 217
-	.4byte gObjectEventGraphicsInfo_JP_218 @ OBJ_EVENT_GFX index 218
-	.4byte gObjectEventGraphicsInfo_JP_219 @ OBJ_EVENT_GFX index 219
-	.4byte gObjectEventGraphicsInfo_JP_220 @ OBJ_EVENT_GFX index 220
+	.4byte gObjectEventGraphicsInfo_Juan @ OBJ_EVENT_GFX index 218
+	.4byte gObjectEventGraphicsInfo_Scott @ OBJ_EVENT_GFX index 219
+	.4byte gObjectEventGraphicsInfo_Poochyena @ OBJ_EVENT_GFX index 220
 	.4byte gObjectEventGraphicsInfo_JP_221 @ OBJ_EVENT_GFX index 221
 	.4byte gObjectEventGraphicsInfo_JP_222 @ OBJ_EVENT_GFX index 222
-	.4byte gObjectEventGraphicsInfo_JP_223 @ OBJ_EVENT_GFX index 223
-	.4byte gObjectEventGraphicsInfo_JP_224 @ OBJ_EVENT_GFX index 224
-	.4byte gObjectEventGraphicsInfo_JP_225 @ OBJ_EVENT_GFX index 225
-	.4byte gObjectEventGraphicsInfo_JP_226 @ OBJ_EVENT_GFX index 226
-	.4byte gObjectEventGraphicsInfo_JP_227 @ OBJ_EVENT_GFX index 227
-	.4byte gObjectEventGraphicsInfo_JP_228 @ OBJ_EVENT_GFX index 228
-	.4byte gObjectEventGraphicsInfo_JP_229 @ OBJ_EVENT_GFX index 229
-	.4byte gObjectEventGraphicsInfo_JP_230 @ OBJ_EVENT_GFX index 230
-	.4byte gObjectEventGraphicsInfo_JP_231 @ OBJ_EVENT_GFX index 231
-	.4byte gObjectEventGraphicsInfo_JP_232 @ OBJ_EVENT_GFX index 232
-	.4byte gObjectEventGraphicsInfo_JP_233 @ OBJ_EVENT_GFX index 233
-	.4byte gObjectEventGraphicsInfo_JP_234 @ OBJ_EVENT_GFX index 234
-	.4byte gObjectEventGraphicsInfo_JP_235 @ OBJ_EVENT_GFX index 235
-	.4byte gObjectEventGraphicsInfo_JP_236 @ OBJ_EVENT_GFX index 236
-	.4byte gObjectEventGraphicsInfo_JP_237 @ OBJ_EVENT_GFX index 237
-	.4byte gObjectEventGraphicsInfo_JP_238 @ OBJ_EVENT_GFX index 238
+	.4byte gObjectEventGraphicsInfo_MysteryEventDeliveryman @ OBJ_EVENT_GFX index 223
+	.4byte gObjectEventGraphicsInfo_Statue @ OBJ_EVENT_GFX index 224
+	.4byte gObjectEventGraphicsInfo_Kirlia @ OBJ_EVENT_GFX index 225
+	.4byte gObjectEventGraphicsInfo_Dusclops @ OBJ_EVENT_GFX index 226
+	.4byte gObjectEventGraphicsInfo_UnionRoomAttendant @ OBJ_EVENT_GFX index 227
+	.4byte gObjectEventGraphicsInfo_Sudowoodo @ OBJ_EVENT_GFX index 228
+	.4byte gObjectEventGraphicsInfo_Mew @ OBJ_EVENT_GFX index 229
+	.4byte gObjectEventGraphicsInfo_Red @ OBJ_EVENT_GFX index 230
+	.4byte gObjectEventGraphicsInfo_Leaf @ OBJ_EVENT_GFX index 231
+	.4byte gObjectEventGraphicsInfo_Deoxys @ OBJ_EVENT_GFX index 232
+	.4byte gObjectEventGraphicsInfo_BirthIslandStone @ OBJ_EVENT_GFX index 233
+	.4byte gObjectEventGraphicsInfo_Brandon @ OBJ_EVENT_GFX index 234
+	.4byte gObjectEventGraphicsInfo_RubySapphireBrendanNormal @ OBJ_EVENT_GFX index 235
+	.4byte gObjectEventGraphicsInfo_RubySapphireMayNormal @ OBJ_EVENT_GFX index 236
+	.4byte gObjectEventGraphicsInfo_Lugia @ OBJ_EVENT_GFX index 237
+	.4byte gObjectEventGraphicsInfo_HoOh @ OBJ_EVENT_GFX index 238
 	@ analyzed canonical ROM range 0x084DDE30-0x084DDE4B
 	.globl gMauvilleOldManGraphicsInfoPointers
 gMauvilleOldManGraphicsInfoPointers: @ 0x084DDE30
