@@ -470,7 +470,7 @@
       },
       "slot_key": "B6",
       "source": "graphics/battle_anims/unused/unknown_1.u16",
-      "symbol": "gBattleAnimUnused_Unknown1"
+      "symbol": "sBattleAnimUnusedData1"
     },
     "build/graphics/battle_anims/unused/unknown_2.bin.lz": {
       "kind": "u16",
@@ -491,7 +491,7 @@
       },
       "slot_key": "B7",
       "source": "graphics/battle_anims/unused/unknown_2.u16",
-      "symbol": "gBattleAnimUnused_Unknown2"
+      "symbol": "sBattleAnimUnusedData2"
     },
     "build/graphics/battle_anims/unused/unknown_3.bin.lz": {
       "kind": "u16",
@@ -512,7 +512,7 @@
       },
       "slot_key": "B8",
       "source": "graphics/battle_anims/unused/unknown_3.u16",
-      "symbol": "gBattleAnimUnused_Unknown3"
+      "symbol": "sBattleAnimUnusedData3"
     },
     "build/graphics/battle_anims/unused/unknown_4.bin.lz": {
       "kind": "palette",
@@ -533,7 +533,7 @@
       },
       "slot_key": "C8",
       "source": "graphics/battle_anims/unused/unknown_4_palette.png",
-      "symbol": "gBattleAnimUnused_Unknown4"
+      "symbol": "sBattleAnimUnusedCompressedData4"
     },
     "build/graphics/battle_anims/unused/water_splash.8bpp.lz": {
       "kind": "gfx8",

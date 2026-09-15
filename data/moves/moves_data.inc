@@ -1395,8 +1395,7 @@ gBattleAnimSpriteGfx_FlatRock:
 	.globl gBattleAnimSpritePal_FlatRock
 gBattleAnimSpritePal_FlatRock:
 	.incbin "build/graphics/battle_anims/sprites/exact_lz/flat_rock_palette.pal.lz"
-	.globl gBattleAnimUnusedPal_Unknown2
-gBattleAnimUnusedPal_Unknown2:
+sBattleAnimUnusedPalette2:
 	.incbin "build/graphics/battle_anims/unused/exact_lz/unknown_2_palette.pal.lz"
 	.globl gMonStillFrontPic_Bulbasaur
 gMonStillFrontPic_Bulbasaur:
