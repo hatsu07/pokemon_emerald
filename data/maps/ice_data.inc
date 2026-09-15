@@ -25,7 +25,7 @@ sMistBlendAmounts:
 gPoisonGasCloudSpriteTemplate:
 	@ SpriteTemplate: tileTag=0x27BC, paletteTag=0x27BC
 	.2byte 0x27BC, 0x27BC
-	.4byte gBattleAnimOam_084FD160 @ oam
+	.4byte gOamData_AffineOff_ObjBlend_32x16 @ oam
 	.4byte sAnims_Cloud @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -83,7 +83,7 @@ sAffineAnims_WeatherBallIceDown_2: @ 0x0857190C
 gHailParticleSpriteTemplate: @ 0x08571910
 	@ SpriteTemplate: tileTag=0x2817, paletteTag=0x2817
 	.2byte 0x2817, 0x2817
-	.4byte gBattleAnimOam_084FD078 @ oam
+	.4byte gOamData_AffineNormal_ObjNormal_16x16 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_HailParticle @ affineAnims
@@ -91,7 +91,7 @@ gHailParticleSpriteTemplate: @ 0x08571910
 gWeatherBallIceDownSpriteTemplate: @ 0x08571928
 	@ SpriteTemplate: tileTag=0x2817, paletteTag=0x2817
 	.2byte 0x2817, 0x2817
-	.4byte gBattleAnimOam_084FD078 @ oam
+	.4byte gOamData_AffineNormal_ObjNormal_16x16 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_WeatherBallIceDown_2 @ affineAnims
@@ -156,7 +156,7 @@ sAffineAnims_IceBallChunk: @ 0x085719B4
 gIceBallChunkSpriteTemplate: @ 0x085719C8
 	@ SpriteTemplate: tileTag=0x273B, paletteTag=0x273B
 	.2byte 0x273B, 0x273B
-	.4byte gBattleAnimOam_084FD0E0 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_32x32 @ oam
 	.4byte sAnims_IceBallChunk @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_IceBallChunk @ affineAnims
@@ -283,7 +283,7 @@ sAffineAnims_SpinningKickOrPunch: @ 0x08571AF4
 sSpinningKickOrPunchSpriteTemplate: @ 0x08571AF8
 	@ SpriteTemplate: tileTag=0x279F, paletteTag=0x279F
 	.2byte 0x279F, 0x279F
-	.4byte gBattleAnimOam_084FD0E0 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_32x32 @ oam
 	.4byte sAnims_HandsAndFeet @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_SpinningKickOrPunch @ affineAnims
@@ -302,7 +302,7 @@ sAffineAnims_SpinningKickOrPunch_2: @ 0x08571B28
 sSpinningKickOrPunchSpriteTemplate_2: @ 0x08571B2C
 	@ SpriteTemplate: tileTag=0x279F, paletteTag=0x279F
 	.2byte 0x279F, 0x279F
-	.4byte gBattleAnimOam_084FD0E0 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_32x32 @ oam
 	.4byte sAnims_HandsAndFeet @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_SpinningKickOrPunch_2 @ affineAnims
@@ -326,7 +326,7 @@ sDizzyPunchDuckSpriteTemplate: @ 0x08571B5C
 sBrickBreakWallSpriteTemplate: @ 0x08571B74
 	@ SpriteTemplate: tileTag=0x27B7, paletteTag=0x27B7
 	.2byte 0x27B7, 0x27B7
-	.4byte gBattleAnimOam_084FD148 @ oam
+	.4byte gOamData_AffineOff_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -355,7 +355,7 @@ sAffineAnims_SuperpowerOrb: @ 0x08571BCC
 sSuperpowerOrbSpriteTemplate: @ 0x08571BD0
 	@ SpriteTemplate: tileTag=0x27E4, paletteTag=0x27E4
 	.2byte 0x27E4, 0x27E4
-	.4byte gBattleAnimOam_084FD208 @ oam
+	.4byte gOamData_AffineDouble_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_SuperpowerOrb @ affineAnims
@@ -466,7 +466,7 @@ sAffineAnims_FocusPunchFist: @ 0x08571CE4
 sFocusPunchFistSpriteTemplate: @ 0x08571CE8
 	@ SpriteTemplate: tileTag=0x279F, paletteTag=0x279F
 	.2byte 0x279F, 0x279F
-	.4byte gBattleAnimOam_084FD0E0 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_32x32 @ oam
 	.4byte sAnims_HandsAndFeet @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_FocusPunchFist @ affineAnims
@@ -487,7 +487,7 @@ sAnims_ToxicBubble: @ 0x08571D14
 gToxicBubbleSpriteTemplate: @ 0x08571D18
 	@ SpriteTemplate: tileTag=0x27A7, paletteTag=0x27A7
 	.2byte 0x27A7, 0x27A7
-	.4byte gBattleAnimOam_084FD060 @ oam
+	.4byte gOamData_AffineOff_ObjNormal_16x32 @ oam
 	.4byte sAnims_ToxicBubble @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -556,7 +556,7 @@ gAcidPoisonBubbleSpriteTemplate: @ 0x08571DA4
 gSludgeBombHitParticleSpriteTemplate: @ 0x08571DBC
 	@ SpriteTemplate: tileTag=0x27A6, paletteTag=0x27A6
 	.2byte 0x27A6, 0x27A6
-	.4byte gBattleAnimOam_084FD078 @ oam
+	.4byte gOamData_AffineNormal_ObjNormal_16x16 @ oam
 	.4byte sAnims_PoisonProjectile + 8 @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_SludgeBombHit @ affineAnims
@@ -596,7 +596,7 @@ sAffineAnims_Bubble: @ 0x08571E20
 sBubbleEffectSpriteTemplate: @ 0x08571E24
 	@ SpriteTemplate: tileTag=0x27A6, paletteTag=0x27A6
 	.2byte 0x27A6, 0x27A6
-	.4byte gBattleAnimOam_084FD078 @ oam
+	.4byte gOamData_AffineNormal_ObjNormal_16x16 @ oam
 	.4byte sAnims_PoisonProjectile @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_Bubble @ affineAnims
@@ -632,7 +632,7 @@ sAffineAnims_GustToTarget: @ 0x08571E84
 sGustToTargetSpriteTemplate: @ 0x08571E88
 	@ SpriteTemplate: tileTag=0x2719, paletteTag=0x2719
 	.2byte 0x2719, 0x2719
-	.4byte gBattleAnimOam_084FD0C8 @ oam
+	.4byte gOamData_AffineNormal_ObjNormal_32x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_GustToTarget @ affineAnims
@@ -691,7 +691,7 @@ sAffineAnims_FlyBallAttack: @ 0x08571F1C
 sFlyBallUpSpriteTemplate: @ 0x08571F24
 	@ SpriteTemplate: tileTag=0x27AC, paletteTag=0x27AC
 	.2byte 0x27AC, 0x27AC
-	.4byte gBattleAnimOam_084FD0E8 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_FlyBallUp @ affineAnims
@@ -775,7 +775,7 @@ sAffineAnims_BounceBallShrink: @ 0x08572000
 sBounceBallShrinkSpriteTemplate: @ 0x08572004
 	@ SpriteTemplate: tileTag=0x27AC, paletteTag=0x27AC
 	.2byte 0x27AC, 0x27AC
-	.4byte gBattleAnimOam_084FD0E8 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_BounceBallShrink @ affineAnims
@@ -794,7 +794,7 @@ sAffineAnims_BounceBallLand: @ 0x0857202C
 sBounceBallLandSpriteTemplate: @ 0x08572030
 	@ SpriteTemplate: tileTag=0x27AC, paletteTag=0x27AC
 	.2byte 0x27AC, 0x27AC
-	.4byte gBattleAnimOam_084FD0E8 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_BounceBallLand @ affineAnims
@@ -816,7 +816,7 @@ sAffineAnims_DiveBall: @ 0x08572070
 sDiveBallSpriteTemplate: @ 0x08572074
 	@ SpriteTemplate: tileTag=0x27AC, paletteTag=0x27AC
 	.2byte 0x27AC, 0x27AC
-	.4byte gBattleAnimOam_084FD0E8 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_DiveBall @ affineAnims
@@ -841,7 +841,7 @@ sAffineAnims_UnusedFlyBallStretch: @ 0x085720AC
 gDiveWaterSplashSpriteTemplate:
 	@ SpriteTemplate: tileTag=0x2820, paletteTag=0x2820
 	.2byte 0x2820, 0x2820
-	.4byte gBattleAnimOam_084FD0E8 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -857,7 +857,7 @@ sSprayWaterDropletSpriteTemplate: @ 0x085720C8
 sUnusedFlashingLightSpriteTemplate: @ 0x085720E0
 	@ SpriteTemplate: tileTag=0x27E4, paletteTag=0x27E4
 	.2byte 0x27E4, 0x27E4
-	.4byte gBattleAnimOam_084FD148 @ oam
+	.4byte gOamData_AffineOff_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -865,7 +865,7 @@ sUnusedFlashingLightSpriteTemplate: @ 0x085720E0
 sSkyAttackBirdSpriteTemplate: @ 0x085720F8
 	@ SpriteTemplate: tileTag=0x282C, paletteTag=0x282C
 	.2byte 0x282C, 0x282C
-	.4byte gBattleAnimOam_084FD0E8 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -884,7 +884,7 @@ sAffineAnims_Spiral: @ 0x08572128
 sSpiralSpriteTemplate: @ 0x0857212C
 	@ SpriteTemplate: tileTag=0x27D4, paletteTag=0x27D4
 	.2byte 0x27D4, 0x27D4
-	.4byte gBattleAnimOam_084FD1A8 @ oam
+	.4byte gOamData_AffineNormal_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_Spiral @ affineAnims
@@ -892,7 +892,7 @@ sSpiralSpriteTemplate: @ 0x0857212C
 sDefensiveWallSpriteTemplate: @ 0x08572144
 	@ SpriteTemplate: tileTag=0x27B6, paletteTag=0x27B6
 	.2byte 0x27B6, 0x27B6
-	.4byte gBattleAnimOam_084FD148 @ oam
+	.4byte gOamData_AffineOff_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -900,7 +900,7 @@ sDefensiveWallSpriteTemplate: @ 0x08572144
 sDefensiveWallSpriteTemplate_2: @ 0x0857215C
 	@ SpriteTemplate: tileTag=0x27B7, paletteTag=0x27B7
 	.2byte 0x27B7, 0x27B7
-	.4byte gBattleAnimOam_084FD148 @ oam
+	.4byte gOamData_AffineOff_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -908,7 +908,7 @@ sDefensiveWallSpriteTemplate_2: @ 0x0857215C
 sDefensiveWallSpriteTemplate_3: @ 0x08572174
 	@ SpriteTemplate: tileTag=0x27B8, paletteTag=0x27B8
 	.2byte 0x27B8, 0x27B8
-	.4byte gBattleAnimOam_084FD148 @ oam
+	.4byte gOamData_AffineOff_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -916,7 +916,7 @@ sDefensiveWallSpriteTemplate_3: @ 0x08572174
 sDefensiveWallSpriteTemplate_4: @ 0x0857218C
 	@ SpriteTemplate: tileTag=0x27B9, paletteTag=0x27B9
 	.2byte 0x27B9, 0x27B9
-	.4byte gBattleAnimOam_084FD148 @ oam
+	.4byte gOamData_AffineOff_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -924,7 +924,7 @@ sDefensiveWallSpriteTemplate_4: @ 0x0857218C
 sDefensiveWallSpriteTemplate_5: @ 0x085721A4
 	@ SpriteTemplate: tileTag=0x27BA, paletteTag=0x27BA
 	.2byte 0x27BA, 0x27BA
-	.4byte gBattleAnimOam_084FD148 @ oam
+	.4byte gOamData_AffineOff_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -973,7 +973,7 @@ sWallSparkleSpriteTemplate_2: @ 0x08572208
 sTranslateAnimSpriteToTargetMonLocationSpriteTemplate_2: @ 0x08572220
 	@ SpriteTemplate: tileTag=0x27B3, paletteTag=0x27B3
 	.2byte 0x27B3, 0x27B3
-	.4byte gBattleAnimOam_084FD060 @ oam
+	.4byte gOamData_AffineOff_ObjNormal_16x32 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -1024,7 +1024,7 @@ sAnims_BentSpoon: @ 0x085722B8
 sBentSpoonSpriteTemplate: @ 0x085722C0
 	@ SpriteTemplate: tileTag=0x2771, paletteTag=0x2771
 	.2byte 0x2771, 0x2771
-	.4byte gBattleAnimOam_084FD060 @ oam
+	.4byte gOamData_AffineOff_ObjNormal_16x32 @ oam
 	.4byte sAnims_BentSpoon @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -1167,7 +1167,7 @@ sAffineAnims_SkillSwapOrb: @ 0x08572438
 gSkillSwapOrbSpriteTemplate: @ 0x08572448
 	@ SpriteTemplate: tileTag=0x280B, paletteTag=0x280B
 	.2byte 0x280B, 0x280B
-	.4byte gBattleAnimOam_084FD078 @ oam
+	.4byte gOamData_AffineNormal_ObjNormal_16x16 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_SkillSwapOrb @ affineAnims
@@ -1186,7 +1186,7 @@ sAffineAnims_WhiteCircleOfLight: @ 0x08572478
 sWhiteCircleOfLightSpriteTemplate: @ 0x0857247C
 	@ SpriteTemplate: tileTag=0x281B, paletteTag=0x281B
 	.2byte 0x281B, 0x281B
-	.4byte gBattleAnimOam_084FD208 @ oam
+	.4byte gOamData_AffineDouble_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_WhiteCircleOfLight @ affineAnims
@@ -1220,7 +1220,7 @@ sAffineAnims_PsychoBoost: @ 0x085724FC
 sPsychoBoostSpriteTemplate: @ 0x08572504
 	@ SpriteTemplate: tileTag=0x27E4, paletteTag=0x27E4
 	.2byte 0x27E4, 0x27E4
-	.4byte gBattleAnimOam_084FD208 @ oam
+	.4byte gOamData_AffineDouble_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_PsychoBoost @ affineAnims
@@ -1284,7 +1284,7 @@ sAffineAnims_LeechLifeNeedle: @ 0x085725A0
 sLeechLifeNeedleSpriteTemplate: @ 0x085725AC
 	@ SpriteTemplate: tileTag=0x27B1, paletteTag=0x27B1
 	.2byte 0x27B1, 0x27B1
-	.4byte gBattleAnimOam_084FD078 @ oam
+	.4byte gOamData_AffineNormal_ObjNormal_16x16 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_LeechLifeNeedle @ affineAnims
@@ -1320,7 +1320,7 @@ sAffineAnims_SpiderWeb: @ 0x0857260C
 sSpiderWebSpriteTemplate: @ 0x08572610
 	@ SpriteTemplate: tileTag=0x27C5, paletteTag=0x27C5
 	.2byte 0x27C5, 0x27C5
-	.4byte gBattleAnimOam_084FD208 @ oam
+	.4byte gOamData_AffineDouble_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_SpiderWeb @ affineAnims
@@ -1328,7 +1328,7 @@ sSpiderWebSpriteTemplate: @ 0x08572610
 sTranslateStingerSpriteTemplate: @ 0x08572628
 	@ SpriteTemplate: tileTag=0x27B1, paletteTag=0x27B1
 	.2byte 0x27B1, 0x27B1
-	.4byte gBattleAnimOam_084FD078 @ oam
+	.4byte gOamData_AffineNormal_ObjNormal_16x16 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -1336,7 +1336,7 @@ sTranslateStingerSpriteTemplate: @ 0x08572628
 sMissileArcSpriteTemplate: @ 0x08572640
 	@ SpriteTemplate: tileTag=0x27B1, paletteTag=0x27B1
 	.2byte 0x27B1, 0x27B1
-	.4byte gBattleAnimOam_084FD078 @ oam
+	.4byte gOamData_AffineNormal_ObjNormal_16x16 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -1367,7 +1367,7 @@ sAffineAnims_TailGlowOrb: @ 0x085726A8
 sTailGlowOrbSpriteTemplate: @ 0x085726AC
 	@ SpriteTemplate: tileTag=0x27E4, paletteTag=0x27E4
 	.2byte 0x27E4, 0x27E4
-	.4byte gBattleAnimOam_084FD1A8 @ oam
+	.4byte gOamData_AffineNormal_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_TailGlowOrb @ affineAnims

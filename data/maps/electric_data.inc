@@ -213,7 +213,7 @@ sAffineAnims_CircleOfLight: @ 0x08571534
 sGrowingChargeOrbSpriteTemplate: @ 0x08571540
 	@ SpriteTemplate: tileTag=0x27E4, paletteTag=0x27E4
 	.2byte 0x27E4, 0x27E4
-	.4byte gBattleAnimOam_084FD1A8 @ oam
+	.4byte gOamData_AffineNormal_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_CircleOfLight @ affineAnims
@@ -242,7 +242,7 @@ sElectricPuffSpriteTemplate: @ 0x08571570
 sVoltTackleOrbSlideSpriteTemplate: @ 0x08571588
 	@ SpriteTemplate: tileTag=0x27E4, paletteTag=0x27E4
 	.2byte 0x27E4, 0x27E4
-	.4byte gBattleAnimOam_084FD1A8 @ oam
+	.4byte gOamData_AffineNormal_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_CircleOfLight @ affineAnims
@@ -298,7 +298,7 @@ gVoltTackleBoltSpriteTemplate: @ 0x085715E4
 sGrowingShockWaveOrbSpriteTemplate: @ 0x085715FC
 	@ SpriteTemplate: tileTag=0x27E4, paletteTag=0x27E4
 	.2byte 0x27E4, 0x27E4
-	.4byte gBattleAnimOam_084FD1A8 @ oam
+	.4byte gOamData_AffineNormal_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_CircleOfLight @ affineAnims

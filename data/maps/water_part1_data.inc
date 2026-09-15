@@ -6,7 +6,7 @@
 gRainDropSpriteTemplate: @ 0x08570C04
 	@ SpriteTemplate: tileTag=0x2783, paletteTag=0x2783
 	.2byte 0x2783, 0x2783
-	.4byte gBattleAnimOam_084FD060 @ oam
+	.4byte gOamData_AffineOff_ObjNormal_16x32 @ oam
 	.4byte sAnims_RainDrop @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -146,7 +146,7 @@ gFlamethrowerFlameSpriteTemplate: @ 0x08570D3C
 gPsywaveRingSpriteTemplate: @ 0x08570D54
 	@ SpriteTemplate: tileTag=0x27B5, paletteTag=0x27B5
 	.2byte 0x27B5, 0x27B5
-	.4byte gBattleAnimOam_084FD120 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_16x32 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gSoundWaveAffineAnims @ affineAnims
@@ -322,7 +322,7 @@ gWaterPulseRingBubbleSpriteTemplate: @ 0x08570EF4
 sWeatherBallIceDownSpriteTemplate: @ 0x08570F0C
 	@ SpriteTemplate: tileTag=0x27AB, paletteTag=0x27AB
 	.2byte 0x27AB, 0x27AB
-	.4byte gBattleAnimOam_084FD078 @ oam
+	.4byte gOamData_AffineNormal_ObjNormal_16x16 @ oam
 	.4byte sAnims_WeatherBallIceDown @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_WeatherBallIceDown @ affineAnims
@@ -473,7 +473,7 @@ sAffineAnims_Sunlight: @ 0x08571080
 sSunlightSpriteTemplate: @ 0x08571084
 	@ SpriteTemplate: tileTag=0x27AD, paletteTag=0x27AD
 	.2byte 0x27AD, 0x27AD
-	.4byte gBattleAnimOam_084FD1A0 @ oam
+	.4byte gOamData_AffineNormal_ObjBlend_32x32 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_Sunlight @ affineAnims

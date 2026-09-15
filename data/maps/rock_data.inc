@@ -142,7 +142,7 @@ sAnims_Lick: @ 0x0857296C
 sLickSpriteTemplate: @ 0x08572970
 	@ SpriteTemplate: tileTag=0x27C1, paletteTag=0x27C1
 	.2byte 0x27C1, 0x27C1
-	.4byte gBattleAnimOam_084FD060 @ oam
+	.4byte gOamData_AffineOff_ObjNormal_16x32 @ oam
 	.4byte sAnims_Lick @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -175,7 +175,7 @@ gDestinyBondWhiteShadowSpriteTemplate: @ 0x0857299C
 sCurseNailSpriteTemplate: @ 0x085729B4
 	@ SpriteTemplate: tileTag=0x27D7, paletteTag=0x27D7
 	.2byte 0x27D7, 0x27D7
-	.4byte gBattleAnimOam_084FD160 @ oam
+	.4byte gOamData_AffineOff_ObjBlend_32x16 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -183,7 +183,7 @@ sCurseNailSpriteTemplate: @ 0x085729B4
 sCurseGhostSpriteTemplate: @ 0x085729CC
 	@ SpriteTemplate: tileTag=0x27D8, paletteTag=0x27D8
 	.2byte 0x27D8, 0x27D8
-	.4byte gBattleAnimOam_084FD140 @ oam
+	.4byte gOamData_AffineOff_ObjBlend_32x32 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -191,7 +191,7 @@ sCurseGhostSpriteTemplate: @ 0x085729CC
 sNightmareDevilSpriteTemplate: @ 0x085729E4
 	@ SpriteTemplate: tileTag=0x27ED, paletteTag=0x27ED
 	.2byte 0x27ED, 0x27ED
-	.4byte gBattleAnimOam_084FD140 @ oam
+	.4byte gOamData_AffineOff_ObjBlend_32x32 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
@@ -288,7 +288,7 @@ sAffineAnims_DragonFireToTarget: @ 0x08572AD0
 sDragonFireToTargetSpriteTemplate: @ 0x08572AD8
 	@ SpriteTemplate: tileTag=0x272D, paletteTag=0x272D
 	.2byte 0x272D, 0x272D
-	.4byte gBattleAnimOam_084FD0E0 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_32x32 @ oam
 	.4byte sAnims_DragonFireToTarget @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_DragonFireToTarget @ affineAnims
@@ -347,7 +347,7 @@ sAffineAnims_DragonFireToTarget_2: @ 0x08572B5C
 sDragonFireToTargetSpriteTemplate_2: @ 0x08572B64
 	@ SpriteTemplate: tileTag=0x272D, paletteTag=0x272D
 	.2byte 0x272D, 0x272D
-	.4byte gBattleAnimOam_084FD0E0 @ oam
+	.4byte gOamData_AffineDouble_ObjNormal_32x32 @ oam
 	.4byte sAnims_DragonFireToTarget_2 @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_DragonFireToTarget_2 @ affineAnims
@@ -440,7 +440,7 @@ gAffineAnims_Bite: @ 0x08572C44
 gSharpTeethSpriteTemplate: @ 0x08572C64
 	@ SpriteTemplate: tileTag=0x279B, paletteTag=0x279B
 	.2byte 0x279B, 0x279B
-	.4byte gBattleAnimOam_084FD1A8 @ oam
+	.4byte gOamData_AffineNormal_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gAffineAnims_Bite @ affineAnims
@@ -448,7 +448,7 @@ gSharpTeethSpriteTemplate: @ 0x08572C64
 gClampJawSpriteTemplate: @ 0x08572C7C
 	@ SpriteTemplate: tileTag=0x27A1, paletteTag=0x27A1
 	.2byte 0x27A1, 0x27A1
-	.4byte gBattleAnimOam_084FD1A8 @ oam
+	.4byte gOamData_AffineNormal_ObjBlend_64x64 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte gAffineAnims_Bite @ affineAnims
@@ -475,7 +475,7 @@ sAffineAnims_TearDrop: @ 0x08572CC4
 sTearDropSpriteTemplate: @ 0x08572CCC
 	@ SpriteTemplate: tileTag=0x27AB, paletteTag=0x27AB
 	.2byte 0x27AB, 0x27AB
-	.4byte gBattleAnimOam_084FD078 @ oam
+	.4byte gOamData_AffineNormal_ObjNormal_16x16 @ oam
 	.4byte gDummySpriteAnimTable @ anims
 	.4byte 0 @ images
 	.4byte sAffineAnims_TearDrop @ affineAnims

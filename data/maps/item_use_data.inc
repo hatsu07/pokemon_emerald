@@ -17,38 +17,26 @@ gItemUseYesNoCallbacks: @ 0x0856DCCC
 
 	.set gBattleAnimOam_AffineOff_ObjNormal_32x16, gOamData_AffineOff_ObjNormal_32x16
 
-	.set gBattleAnimOam_084FD060, gOamData_AffineOff_ObjNormal_16x32
 
-	.set gBattleAnimOam_084FD078, gOamData_AffineNormal_ObjNormal_16x16
 
 	.set gBattleAnimOam_AffineOff_ObjNormal_8x16, gOamData_AffineOff_ObjNormal_8x16
 
 	.set gBattleAnimOam_AffineOff_ObjNormal_64x64, gOamData_AffineNormal_ObjNormal_32x32
 
 
-	.set gBattleAnimOam_084FD0C8, gOamData_AffineNormal_ObjNormal_32x64
-
-	.set gBattleAnimOam_084FD0E0, gOamData_AffineDouble_ObjNormal_32x32
-
-	.set gBattleAnimOam_084FD0E8, gOamData_AffineDouble_ObjNormal_64x64
-
-	.set gBattleAnimOam_084FD120, gOamData_AffineDouble_ObjNormal_16x32
-
-
-	.set gBattleAnimOam_084FD140, gOamData_AffineOff_ObjBlend_32x32
-
-	.set gBattleAnimOam_084FD148, gOamData_AffineOff_ObjBlend_64x64
-
-	.set gBattleAnimOam_084FD160, gOamData_AffineOff_ObjBlend_32x16
-
-	.set gBattleAnimOam_084FD1A0, gOamData_AffineNormal_ObjBlend_32x32
-
-	.set gBattleAnimOam_084FD1A8, gOamData_AffineNormal_ObjBlend_64x64
 
 
 
 
-	.set gBattleAnimOam_084FD208, gOamData_AffineDouble_ObjBlend_64x64
+
+
+
+
+
+
+
+
+
 
 
 
