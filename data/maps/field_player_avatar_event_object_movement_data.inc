@@ -17,7 +17,6 @@ sCameraObjectFuncs:
 	.4byte CameraObject_0 @ +0x0
 	.4byte CameraObject_1 @ +0x4
 	.4byte CameraObject_2 @ +0x8
-sFieldObjectTiles_846FA4C:
 	.globl gObjectEventFrame_BrendanWalking_Frame0
 gObjectEventFrame_BrendanWalking_Frame0: @ 0x0846FA4C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 0; size=0x100
@@ -90,8 +89,7 @@ gObjectEventFrame_BrendanRunning_Frame7: @ 0x08470A4C
 gObjectEventFrame_BrendanRunning_Frame8: @ 0x08470B4C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 17; size=0x100
 	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x800, 0x100 @ gObjectEventFrame_BrendanRunning_Frame8 canonical Brendan frame
-sFieldObjectTiles_846FA4C_End:
-	.if (. - sFieldObjectTiles_846FA4C) != 0x1200
+	.if (. - gObjectEventFrame_BrendanWalking_Frame0) != 0x1200
 	.error "field object tiles must be 0x1200 bytes"
 	.endif
 	.globl gObjectEventPal_RubySapphireBrendan
