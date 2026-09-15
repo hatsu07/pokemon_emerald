@@ -456,7 +456,7 @@
 	.include "data/battle/modules/battle_message/battle_message_text.inc"
 	.set .L__inc_fragment_select_c3d2d9fd16ac, 1
 	.include "data/battle/modules/battle_message/battle_message_data.inc"
-	.include "data/battle/modules/battle_message/rom_5_a9_de4_text.inc"
+	.include "data/battle/modules/battle_message/battle_message_g_battle_string_jp_pkmnwokeup_text.inc"
 	.include "data/menus/modules/data/script_menu/rom_5_a9_e04_text.inc"
 	.set .L__inc_fragment_select_d31dea23abe1, 7
 	.include "data/battle/modules/battle_message/battle_message_text.inc"
