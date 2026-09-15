@@ -713,8 +713,8 @@ CableClub_EventScript_ShowAdapterNotConnected: @ 0x08247893
 	setmetatile 0x0005, 0x0003, 0x02E4, 0x0000
 	return
 	@ ANALYSIS: PROVEN_EVENT_SUBROUTINE addr=0x082478B0 size=0x13 source=hidden_entry_call_0x08246A70
-	.globl CableClub_EventScript_SetMetatiles_082478B0
-CableClub_EventScript_SetMetatiles_082478B0:
+	.globl CableClub_EventScript_SetX5Metatiles021E025DWithCollision
+CableClub_EventScript_SetX5Metatiles021E025DWithCollision:
 	setmetatile 0x0005, 0x0002, 0x021E, 0x0001
 	setmetatile 0x0005, 0x0003, 0x025D, 0x0001
 	return
@@ -722,20 +722,20 @@ CableClub_EventScript_SetMetatiles_082478B0:
 	setmetatile 0x0009, 0x0003, 0x02E4, 0x0000
 	return
 	@ ANALYSIS: PROVEN_EVENT_SUBROUTINE addr=0x082478D6 size=0x13 source=hidden_entry_calls_0x082469EB_0x08246A30
-	.globl CableClub_EventScript_SetMetatiles_082478D6
-CableClub_EventScript_SetMetatiles_082478D6:
+	.globl CableClub_EventScript_SetX9Metatiles021E025DWithCollision
+CableClub_EventScript_SetX9Metatiles021E025DWithCollision:
 	setmetatile 0x0009, 0x0002, 0x021E, 0x0001
 	setmetatile 0x0009, 0x0003, 0x025D, 0x0001
 	return
 	@ ANALYSIS: PROVEN_EVENT_SUBROUTINE addr=0x082478E9 size=0x13 source=hidden_entry_call_0x08246933
-	.globl CableClub_EventScript_SetMetatiles_082478E9
-CableClub_EventScript_SetMetatiles_082478E9:
+	.globl CableClub_EventScript_SetX5Metatiles022C0234WithoutCollision
+CableClub_EventScript_SetX5Metatiles022C0234WithoutCollision:
 	setmetatile 0x0005, 0x0002, 0x022C, 0x0000
 	setmetatile 0x0005, 0x0003, 0x0234, 0x0000
 	return
 	@ ANALYSIS: PROVEN_EVENT_SUBROUTINE addr=0x082478FC size=0x13 source=hidden_entry_call_0x082469A1
-	.globl CableClub_EventScript_SetMetatiles_082478FC
-CableClub_EventScript_SetMetatiles_082478FC:
+	.globl CableClub_EventScript_SetX5Metatiles022A0232WithCollision
+CableClub_EventScript_SetX5Metatiles022A0232WithCollision:
 	setmetatile 0x0005, 0x0002, 0x022A, 0x0001
 	setmetatile 0x0005, 0x0003, 0x0232, 0x0001
 	return
@@ -928,8 +928,8 @@ SharedMapScript_0824790F:
 	closemessage
 	@ copyvar 0x8007, 0x800F @ 0x08247AF7
 	copyvar 0x8007, 0x800F
-	@ call CableClub_EventScript_SetMetatiles_082478E9 @ 0x08247AFC
-	call CableClub_EventScript_SetMetatiles_082478E9
+	@ call CableClub_EventScript_SetX5Metatiles022C0234WithoutCollision @ 0x08247AFC
+	call CableClub_EventScript_SetX5Metatiles022C0234WithoutCollision
 	@ special DrawWholeMapView
 	special DrawWholeMapView
 	@ playse 0x0024 @ 0x08247B04
