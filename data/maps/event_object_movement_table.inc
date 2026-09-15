@@ -122,26 +122,26 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_JP_001 @ OBJ_EVENT_GFX index 1
 	.4byte gObjectEventGraphicsInfo_JP_002 @ OBJ_EVENT_GFX index 2
 	.4byte gObjectEventGraphicsInfo_JP_003 @ OBJ_EVENT_GFX index 3
-	.4byte gObjectEventGraphicsInfo_JP_004 @ OBJ_EVENT_GFX index 4
-	.4byte gObjectEventGraphicsInfo_JP_005 @ OBJ_EVENT_GFX index 5
-	.4byte gObjectEventGraphicsInfo_JP_006 @ OBJ_EVENT_GFX index 6
-	.4byte gObjectEventGraphicsInfo_JP_007 @ OBJ_EVENT_GFX index 7
-	.4byte gObjectEventGraphicsInfo_JP_008 @ OBJ_EVENT_GFX index 8
-	.4byte gObjectEventGraphicsInfo_JP_009 @ OBJ_EVENT_GFX index 9
-	.4byte gObjectEventGraphicsInfo_JP_010 @ OBJ_EVENT_GFX index 10
-	.4byte gObjectEventGraphicsInfo_JP_011 @ OBJ_EVENT_GFX index 11
-	.4byte gObjectEventGraphicsInfo_JP_012 @ OBJ_EVENT_GFX index 12
-	.4byte gObjectEventGraphicsInfo_JP_013 @ OBJ_EVENT_GFX index 13
-	.4byte gObjectEventGraphicsInfo_JP_014 @ OBJ_EVENT_GFX index 14
-	.4byte gObjectEventGraphicsInfo_JP_015 @ OBJ_EVENT_GFX index 15
-	.4byte gObjectEventGraphicsInfo_JP_016 @ OBJ_EVENT_GFX index 16
-	.4byte gObjectEventGraphicsInfo_JP_017 @ OBJ_EVENT_GFX index 17
-	.4byte gObjectEventGraphicsInfo_JP_018 @ OBJ_EVENT_GFX index 18
-	.4byte gObjectEventGraphicsInfo_JP_019 @ OBJ_EVENT_GFX index 19
-	.4byte gObjectEventGraphicsInfo_JP_020 @ OBJ_EVENT_GFX index 20
-	.4byte gObjectEventGraphicsInfo_JP_021 @ OBJ_EVENT_GFX index 21
-	.4byte gObjectEventGraphicsInfo_JP_022 @ OBJ_EVENT_GFX index 22
-	.4byte gObjectEventGraphicsInfo_JP_023 @ OBJ_EVENT_GFX index 23
+	.4byte gObjectEventGraphicsInfo_QuintyPlump @ OBJ_EVENT_GFX index 4
+	.4byte gObjectEventGraphicsInfo_NinjaBoy @ OBJ_EVENT_GFX index 5
+	.4byte gObjectEventGraphicsInfo_Twin @ OBJ_EVENT_GFX index 6
+	.4byte gObjectEventGraphicsInfo_Boy1 @ OBJ_EVENT_GFX index 7
+	.4byte gObjectEventGraphicsInfo_Girl1 @ OBJ_EVENT_GFX index 8
+	.4byte gObjectEventGraphicsInfo_Boy2 @ OBJ_EVENT_GFX index 9
+	.4byte gObjectEventGraphicsInfo_Girl2 @ OBJ_EVENT_GFX index 10
+	.4byte gObjectEventGraphicsInfo_LittleBoy @ OBJ_EVENT_GFX index 11
+	.4byte gObjectEventGraphicsInfo_LittleGirl @ OBJ_EVENT_GFX index 12
+	.4byte gObjectEventGraphicsInfo_Boy3 @ OBJ_EVENT_GFX index 13
+	.4byte gObjectEventGraphicsInfo_Girl3 @ OBJ_EVENT_GFX index 14
+	.4byte gObjectEventGraphicsInfo_RichBoy @ OBJ_EVENT_GFX index 15
+	.4byte gObjectEventGraphicsInfo_Woman1 @ OBJ_EVENT_GFX index 16
+	.4byte gObjectEventGraphicsInfo_FatMan @ OBJ_EVENT_GFX index 17
+	.4byte gObjectEventGraphicsInfo_PokefanF @ OBJ_EVENT_GFX index 18
+	.4byte gObjectEventGraphicsInfo_Man1 @ OBJ_EVENT_GFX index 19
+	.4byte gObjectEventGraphicsInfo_Woman2 @ OBJ_EVENT_GFX index 20
+	.4byte gObjectEventGraphicsInfo_ExpertM @ OBJ_EVENT_GFX index 21
+	.4byte gObjectEventGraphicsInfo_ExpertF @ OBJ_EVENT_GFX index 22
+	.4byte gObjectEventGraphicsInfo_Man2 @ OBJ_EVENT_GFX index 23
 	.4byte gObjectEventGraphicsInfo_JP_024 @ OBJ_EVENT_GFX index 24
 	.4byte gObjectEventGraphicsInfo_JP_025 @ OBJ_EVENT_GFX index 25
 	.4byte gObjectEventGraphicsInfo_JP_026 @ OBJ_EVENT_GFX index 26
