@@ -387,7 +387,7 @@
       "width": 8,
       "height": 16,
       "raw_rel": "graphics/moves_8117_lz77/raw/stream_0012_rom_00C13944_w8h16.4bpp",
-      "png_rel": "graphics/battle_anims/sprites/unknown.png",
+      "png_rel": "graphics/battle_anims/sprites/battle_interface_unused_window_3.png",
       "roundtrip_ok": true
     },
     {
@@ -408,7 +408,7 @@
       "width": 16,
       "height": 1,
       "raw_rel": "graphics/moves_8117_lz77/raw/stream_0013_rom_00C13970_pal.gbapal",
-      "png_rel": "graphics/battle_anims/sprites/unknown_palette.png",
+      "png_rel": "graphics/battle_anims/sprites/battle_interface_unused_window_3_palette.png",
       "roundtrip_ok": true
     },
     {
@@ -7991,7 +7991,7 @@
       "width": 16,
       "height": 1,
       "raw_rel": "graphics/moves_8117_lz77/raw/stream_0376_rom_00C2FA84_pal.gbapal",
-      "png_rel": "graphics/battle_anims/unused/unknown_2_palette.png",
+      "png_rel": "graphics/battle_anims/unused/stat_anim_defense_palette.png",
       "roundtrip_ok": true
     },
     {
