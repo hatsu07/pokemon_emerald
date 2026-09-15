@@ -14461,7 +14461,7 @@
       "source_line": 406,
       "tail": ""
     },
-    "gunknown_82cb910_082cb910": {
+    "dodrio_berry_picking_bg_gfx": {
       "backrefs": [
         [
           18,
@@ -16545,7 +16545,7 @@
       "source_line": 1150,
       "tail": "00 00 00"
     },
-    "gunknown_82cc1a0_082cc1a0": {
+    "dodrio_berry_picking_tree_border_gfx": {
       "backrefs": [
         [
           18,
@@ -20197,7 +20197,7 @@
       "source_line": 1158,
       "tail": "00 00 00"
     },
-    "gunknown_82ccf6c_082ccf6c": {
+    "dodrio_berry_picking_status_gfx": {
       "backrefs": [
         [
           11,
@@ -20361,7 +20361,7 @@
       "source_line": 1166,
       "tail": "00"
     },
-    "gunknown_82cd000_082cd000": {
+    "dodrio_berry_picking_cloud_gfx": {
       "backrefs": [
         [
           16,
@@ -20745,7 +20745,7 @@
       "source_line": 1174,
       "tail": ""
     },
-    "gunknown_82cd148_082cd148": {
+    "dodrio_berry_picking_dodrio_gfx": {
       "backrefs": [
         [
           18,
@@ -24957,7 +24957,7 @@
       "source_line": 1182,
       "tail": ""
     },
-    "gunknown_82ce364_082ce364": {
+    "dodrio_berry_picking_bg_tilemap": {
       "backrefs": [
         [
           18,
@@ -25269,7 +25269,7 @@
       "source_line": 1190,
       "tail": "00 00 00"
     },
-    "gunknown_82ce5d0_082ce5d0": {
+    "dodrio_berry_picking_tree_border_right_tilemap": {
       "backrefs": [
         [
           18,
@@ -25569,7 +25569,7 @@
       "source_line": 1198,
       "tail": "00 00 00"
     },
-    "gunknown_82ce820_082ce820": {
+    "dodrio_berry_picking_tree_border_left_tilemap": {
       "backrefs": [
         [
           6,
@@ -25877,7 +25877,7 @@
       "source_line": 1206,
       "tail": "00 00 00"
     },
-    "gunknown_82cf8f0_082cf8f0": {
+    "pokemon_jump_bg_gfx": {
       "backrefs": [
         [
           18,
@@ -26757,7 +26757,7 @@
       "source_line": 300,
       "tail": "00 00"
     },
-    "gunknown_82cfb1c_082cfb1c": {
+    "pokemon_jump_bg_tilemap": {
       "backrefs": [
         [
           6,
@@ -27109,7 +27109,7 @@
       "source_line": 308,
       "tail": "00 00 00"
     },
-    "gunknown_82cfcec_082cfcec": {
+    "pokemon_jump_venusaur_gfx": {
       "backrefs": [
         [
           18,
@@ -29005,7 +29005,7 @@
       "source_line": 323,
       "tail": "00 00"
     },
-    "gunknown_82d063c_082d063c": {
+    "pokemon_jump_venusaur_tilemap": {
       "backrefs": [
         [
           18,
@@ -29929,7 +29929,7 @@
       "source_line": 331,
       "tail": "00 00"
     },
-    "gunknown_82d0a14_082d0a14": {
+    "pokemon_jump_bonuses_gfx": {
       "backrefs": [
         [
           18,
@@ -33573,7 +33573,7 @@
       "source_line": 346,
       "tail": "00"
     },
-    "gunknown_82d14c4_082d14c4": {
+    "pokemon_jump_bonuses_tilemap": {
       "backrefs": [
         [
           14,
@@ -35369,7 +35369,7 @@
       "source_line": 354,
       "tail": "00 00"
     },
-    "gunknown_8517aa0_08517aa0": {
+    "title_screen_pokemon_logo_tilemap": {
       "backrefs": [
         [
           18,
@@ -35425,7 +35425,7 @@
       "source_line": 52,
       "tail": ""
     },
-    "gunknown_8519ab4_08519ab4": {
+    "title_screen_rayquaza_gfx": {
       "backrefs": [
         [
           18,
@@ -38713,7 +38713,7 @@
       "source_line": 604,
       "tail": "00 00"
     },
-    "gunknown_851a6e8_0851a6e8": {
+    "title_screen_clouds_gfx": {
       "backrefs": [
         [
           18,
@@ -39993,7 +39993,7 @@
       "source_line": 686,
       "tail": "00"
     },
-    "gunknown_851a9cc_0851a9cc": {
+    "title_screen_clouds_tilemap": {
       "backrefs": [
         [
           6,
@@ -40481,7 +40481,7 @@
       "source_line": 694,
       "tail": ""
     },
-    "gunknown_8549610_08549610": {
+    "frontier_pass_bg_tilemap": {
       "backrefs": [
         [
           5,
@@ -40765,7 +40765,7 @@
       "source_line": 341,
       "tail": "00"
     },
-    "gunknown_85498f8_085498f8": {
+    "frontier_pass_map_screen_tilemap": {
       "backrefs": [
         [
           3,
@@ -41045,7 +41045,7 @@
       "source_line": 349,
       "tail": "00 00 00"
     },
-    "gunknown_8549e20_08549e20": {
+    "frontier_pass_map_and_card_gfx": {
       "backrefs": [
         [
           18,
@@ -47705,7 +47705,7 @@
       "source_line": 423,
       "tail": ""
     },
-    "gunknown_8565524_08565524": {
+    "naming_screen_background_tilemap": {
       "backrefs": [
         [
           18,
@@ -48021,7 +48021,7 @@
       "source_line": 1238,
       "tail": "00 00 00"
     },
-    "gunknown_8565600_08565600": {
+    "naming_screen_keyboard_upper_tilemap": {
       "backrefs": [
         [
           18,
@@ -49305,7 +49305,7 @@
       "source_line": 849,
       "tail": ""
     },
-    "gunknown_8591074_08591074": {
+    "wallclock_hand_gfx": {
       "backrefs": [
         [
           16,
@@ -49509,7 +49509,7 @@
       "source_line": 5,
       "tail": ""
     },
-    "gunknown_859dc98_0859dc98": {
+    "battle_transition_kyogre_tilemap": {
       "backrefs": [
         [
           8,
@@ -50081,7 +50081,7 @@
       "source_line": 5,
       "tail": "00"
     },
-    "gunknown_859dfcc_0859dfcc": {
+    "battle_transition_groudon_gfx": {
       "backrefs": [
         [
           18,
@@ -52081,7 +52081,7 @@
       "source_line": 13,
       "tail": ""
     },
-    "gunknown_859e538_0859e538": {
+    "battle_transition_groudon_tilemap": {
       "backrefs": [
         [
           5,
@@ -52717,7 +52717,7 @@
       "source_line": 21,
       "tail": "00 00 00"
     },
-    "gunknown_85bf9a0_085bf9a0": {
+    "mon_frame_tilemap": {
       "backrefs": [
         [
           18,
@@ -53021,7 +53021,7 @@
       "source_line": 397,
       "tail": "00 00 00"
     },
-    "gunknown_85bfaac_085bfaac": {
+    "use_pokeblock_graph_gfx": {
       "backrefs": [
         [
           18,
@@ -69873,7 +69873,7 @@
       "source_line": 1062,
       "tail": "00"
     },
-    "gunknown_85c7a74_085c7a74": {
+    "diploma_tilemap": {
       "backrefs": [
         [
           13,
@@ -70657,7 +70657,7 @@
       "source_line": 16,
       "tail": "00"
     },
-    "gunknown_85c81b0_085c81b0": {
+    "diploma_tiles": {
       "backrefs": [
         [
           18,
@@ -74049,7 +74049,7 @@
       "source_line": 771,
       "tail": "00"
     },
-    "gunknown_85fc03c_085fc03c": {
+    "battle_transition_frontier_logo_center_gfx": {
       "backrefs": [
         [
           18,
@@ -74781,7 +74781,7 @@
       "source_line": 6,
       "tail": "00"
     },
-    "gunknown_8d88478_08d88478": {
+    "intro_groudon_gfx": {
       "backrefs": [
         [
           18,
@@ -78913,7 +78913,7 @@
       "source_line": 293,
       "tail": ""
     },
-    "gunknown_8d88d24_08d88d24": {
+    "intro_groudon_tilemap": {
       "backrefs": [
         [
           18,
@@ -80749,7 +80749,7 @@
       "source_line": 301,
       "tail": "00 00"
     },
-    "gunknown_8d89208_08d89208": {
+    "intro_kyogre_gfx": {
       "backrefs": [
         [
           18,
@@ -84865,7 +84865,7 @@
       "source_line": 309,
       "tail": "00 00"
     },
-    "gunknown_8d89aa0_08d89aa0": {
+    "intro_kyogre_tilemap": {
       "backrefs": [
         [
           18,
@@ -86717,7 +86717,7 @@
       "source_line": 317,
       "tail": "00 00"
     },
-    "gunknown_8d89f60_08d89f60": {
+    "intro_legend_bg_gfx": {
       "backrefs": [
         [
           7,
@@ -90641,7 +90641,7 @@
       "source_line": 325,
       "tail": "00 00 00"
     },
-    "gunknown_8d8a7fc_08d8a7fc": {
+    "intro_groudon_bg_tilemap": {
       "backrefs": [
         [
           18,
@@ -91113,7 +91113,7 @@
       "source_line": 333,
       "tail": ""
     },
-    "gunknown_8da3668_08da3668": {
+    "ray_scene_duo_fight_clouds_gfx": {
       "backrefs": [
         [
           18,
@@ -92333,7 +92333,7 @@
       "source_line": 5,
       "tail": "00 00 00"
     },
-    "gunknown_8da3a90_08da3a90": {
+    "ray_scene_duo_fight_clouds_pal": {
       "backrefs": [
         [
           18,
@@ -92349,7 +92349,7 @@
       "source_line": 13,
       "tail": "00 00"
     },
-    "gunknown_8da3acc_08da3acc": {
+    "ray_scene_duo_fight_clouds1_tilemap": {
       "backrefs": [
         [
           18,
@@ -92837,7 +92837,7 @@
       "source_line": 21,
       "tail": ""
     },
-    "gunknown_8da3c30_08da3c30": {
+    "ray_scene_duo_fight_clouds2_tilemap": {
       "backrefs": [
         [
           18,
@@ -93309,7 +93309,7 @@
       "source_line": 29,
       "tail": "00 00 00"
     },
-    "gunknown_8da3f3c_08da3f3c": {
+    "ray_scene_takes_flight_rayquaza_gfx": {
       "backrefs": [
         [
           18,
@@ -100725,7 +100725,7 @@
       "source_line": 75,
       "tail": "00 00"
     },
-    "gunknown_8da5050_08da5050": {
+    "ray_scene_takes_flight_rayquaza_pal": {
       "backrefs": [
         [
           12,
@@ -100741,7 +100741,7 @@
       "source_line": 83,
       "tail": "00 00 00"
     },
-    "gunknown_8da5094_08da5094": {
+    "ray_scene_takes_flight_rayquaza_tilemap": {
       "backrefs": [
         [
           18,
@@ -100969,7 +100969,7 @@
       "source_line": 91,
       "tail": "00 00"
     },
-    "gunknown_8da5218_08da5218": {
+    "ray_scene_takes_flight_bg_gfx": {
       "backrefs": [
         [
           18,
@@ -107189,7 +107189,7 @@
       "source_line": 99,
       "tail": "00 00 00"
     },
-    "gunknown_8da6c64_08da6c64": {
+    "ray_scene_descends_bg_gfx": {
       "backrefs": [
         [
           18,
@@ -110365,7 +110365,7 @@
       "source_line": 257,
       "tail": "00 00"
     },
-    "gunknown_8da77d0_08da77d0": {
+    "ray_scene_descends_light_gfx": {
       "backrefs": [
         [
           18,
@@ -111117,7 +111117,7 @@
       "source_line": 265,
       "tail": "00 00 00"
     },
-    "gunknown_8da79ec_08da79ec": {
+    "ray_scene_descends_bg_pal": {
       "backrefs": [
         [
           4,
@@ -111137,7 +111137,7 @@
       "source_line": 273,
       "tail": "00"
     },
-    "gunknown_8da7a2c_08da7a2c": {
+    "ray_scene_descends_bg_tilemap": {
       "backrefs": [
         [
           18,
@@ -111553,7 +111553,7 @@
       "source_line": 281,
       "tail": "00"
     },
-    "gunknown_8da7d54_08da7d54": {
+    "ray_scene_descends_light_tilemap": {
       "backrefs": [
         [
           18,
@@ -112041,7 +112041,7 @@
       "source_line": 289,
       "tail": "00"
     },
-    "gunknown_8da7ed8_08da7ed8": {
+    "ray_scene_charges_bg_gfx": {
       "backrefs": [
         [
           18,
@@ -112477,7 +112477,7 @@
       "source_line": 297,
       "tail": "00 00"
     },
-    "gunknown_8da8014_08da8014": {
+    "ray_scene_charges_bg_tilemap": {
       "backrefs": [
         [
           18,
@@ -113001,7 +113001,7 @@
       "source_line": 305,
       "tail": "00"
     },
-    "gunknown_8da8154_08da8154": {
+    "ray_scene_charges_streaks_gfx": {
       "backrefs": [
         [
           18,
@@ -113325,7 +113325,7 @@
       "source_line": 313,
       "tail": "00 00"
     },
-    "gunknown_8da825c_08da825c": {
+    "ray_scene_charges_streaks_tilemap": {
       "backrefs": [
         [
           18,
@@ -113801,7 +113801,7 @@
       "source_line": 321,
       "tail": "00 00 00"
     },
-    "gunknown_8da8364_08da8364": {
+    "ray_scene_charges_rayquaza_gfx": {
       "backrefs": [
         [
           18,
@@ -116629,7 +116629,7 @@
       "source_line": 329,
       "tail": ""
     },
-    "gunknown_8da8de8_08da8de8": {
+    "ray_scene_charges_rayquaza_tilemap": {
       "backrefs": [
         [
           18,
@@ -117069,7 +117069,7 @@
       "source_line": 337,
       "tail": ""
     },
-    "gunknown_8da9014_08da9014": {
+    "ray_scene_charges_orbs_tilemap": {
       "backrefs": [
         [
           14,
@@ -117545,7 +117545,7 @@
       "source_line": 345,
       "tail": "00 00"
     },
-    "gunknown_8daab5c_08daab5c": {
+    "ray_scene_chases_away_light_gfx": {
       "backrefs": [
         [
           18,
@@ -118517,7 +118517,7 @@
       "source_line": 777,
       "tail": "00 00 00"
     },
-    "gunknown_8daadcc_08daadcc": {
+    "ray_scene_chases_away_ring_gfx": {
       "backrefs": [
         [
           18,
@@ -118973,7 +118973,7 @@
       "source_line": 785,
       "tail": ""
     },
-    "gunknown_8daaec4_08daaec4": {
+    "ray_scene_chases_away_light_tilemap": {
       "backrefs": [
         [
           18,
@@ -119453,7 +119453,7 @@
       "source_line": 793,
       "tail": "00 00 00"
     },
-    "gunknown_8dab0fc_08dab0fc": {
+    "ray_scene_chases_away_bg_tilemap": {
       "backrefs": [
         [
           18,
@@ -120001,7 +120001,7 @@
       "source_line": 801,
       "tail": "00"
     },
-    "gunknown_8dab240_08dab240": {
+    "ray_scene_chases_away_ring_tilemap": {
       "backrefs": [
         [
           18,
