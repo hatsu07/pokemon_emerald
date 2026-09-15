@@ -478,7 +478,7 @@
 	.include "data/pokemon/modules/pokemon/rom_5_aa7_df_text.inc"
 	.set .L__inc_fragment_select_ca4f67f68dc9, 2
 	.include "data/menus/modules/data/script_menu/script_menu_text.inc"
-	.include "data/battle/modules/battle_message/rom_5_aa826_text.inc"
+	.include "data/battle/modules/battle_message/battle_message_g_battle_string_jp_pkmnsxpreventsflinching_text.inc"
 	.include "data/menus/modules/data/script_menu/rom_5_aa86_c_text.inc"
 	.set .L__inc_fragment_select_c3d2d9fd16ac, 2
 	.include "data/battle/modules/battle_message/battle_message_data.inc"
