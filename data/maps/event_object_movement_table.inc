@@ -300,21 +300,21 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_BigLaprasDoll @ OBJ_EVENT_GFX index 179
 	.4byte gObjectEventGraphicsInfo_BigVenusaurDoll @ OBJ_EVENT_GFX index 180
 	.4byte gObjectEventGraphicsInfo_BigCharizardDoll @ OBJ_EVENT_GFX index 181
-	.4byte gObjectEventGraphicsInfo_JP_182 @ OBJ_EVENT_GFX index 182
-	.4byte gObjectEventGraphicsInfo_JP_183 @ OBJ_EVENT_GFX index 183
-	.4byte gObjectEventGraphicsInfo_JP_184 @ OBJ_EVENT_GFX index 184
-	.4byte gObjectEventGraphicsInfo_JP_185 @ OBJ_EVENT_GFX index 185
-	.4byte gObjectEventGraphicsInfo_JP_186 @ OBJ_EVENT_GFX index 186
+	.4byte gObjectEventGraphicsInfo_BigBlastoiseDoll @ OBJ_EVENT_GFX index 182
+	.4byte gObjectEventGraphicsInfo_BigWailmerDoll @ OBJ_EVENT_GFX index 183
+	.4byte gObjectEventGraphicsInfo_BigRegirockDoll @ OBJ_EVENT_GFX index 184
+	.4byte gObjectEventGraphicsInfo_BigRegiceDoll @ OBJ_EVENT_GFX index 185
+	.4byte gObjectEventGraphicsInfo_BigRegisteelDoll @ OBJ_EVENT_GFX index 186
 	.4byte gObjectEventGraphicsInfo_JP_187 @ OBJ_EVENT_GFX index 187
 	.4byte gObjectEventGraphicsInfo_JP_188 @ OBJ_EVENT_GFX index 188
-	.4byte gObjectEventGraphicsInfo_JP_189 @ OBJ_EVENT_GFX index 189
-	.4byte gObjectEventGraphicsInfo_JP_190 @ OBJ_EVENT_GFX index 190
-	.4byte gObjectEventGraphicsInfo_JP_191 @ OBJ_EVENT_GFX index 191
-	.4byte gObjectEventGraphicsInfo_JP_192 @ OBJ_EVENT_GFX index 192
-	.4byte gObjectEventGraphicsInfo_JP_193 @ OBJ_EVENT_GFX index 193
-	.4byte gObjectEventGraphicsInfo_JP_194 @ OBJ_EVENT_GFX index 194
-	.4byte gObjectEventGraphicsInfo_JP_195 @ OBJ_EVENT_GFX index 195
-	.4byte gObjectEventGraphicsInfo_JP_196 @ OBJ_EVENT_GFX index 196
+	.4byte gObjectEventGraphicsInfo_GameboyKid @ OBJ_EVENT_GFX index 189
+	.4byte gObjectEventGraphicsInfo_ContestJudge @ OBJ_EVENT_GFX index 190
+	.4byte gObjectEventGraphicsInfo_BrendanWatering @ OBJ_EVENT_GFX index 191
+	.4byte gObjectEventGraphicsInfo_MayWatering @ OBJ_EVENT_GFX index 192
+	.4byte gObjectEventGraphicsInfo_BrendanDecorating @ OBJ_EVENT_GFX index 193
+	.4byte gObjectEventGraphicsInfo_MayDecorating @ OBJ_EVENT_GFX index 194
+	.4byte gObjectEventGraphicsInfo_Archie @ OBJ_EVENT_GFX index 195
+	.4byte gObjectEventGraphicsInfo_Maxie @ OBJ_EVENT_GFX index 196
 	.4byte gObjectEventGraphicsInfo_JP_197 @ OBJ_EVENT_GFX index 197
 	.4byte gObjectEventGraphicsInfo_JP_198 @ OBJ_EVENT_GFX index 198
 	.4byte gObjectEventGraphicsInfo_JP_199 @ OBJ_EVENT_GFX index 199
