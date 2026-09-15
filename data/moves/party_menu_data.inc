@@ -6,12 +6,12 @@ gPartyMenuBg_Tilemap: @ 0x08D96B54
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 7 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/party_menu/bg_rom_exact.tilemap.lz"
-	.globl gLz77Asset_08D96C8C
-gLz77Asset_08D96C8C: @ 0x08D96C8C
+	.globl gPartyMenuPokeball_Gfx
+gPartyMenuPokeball_Gfx: @ 0x08D96C8C
 	.incbin "build/graphics/party_menu/pokeball_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_08D96E0C
-gLz77Asset_08D96E0C: @ 0x08D96E0C
+	.globl gPartyMenuPokeballSmall_Gfx
+gPartyMenuPokeballSmall_Gfx: @ 0x08D96E0C
 	.incbin "build/graphics/party_menu/pokeball_small_rom_exact.4bpp.lz"
 	.globl gPartyMenuPokeball_Pal
 gPartyMenuPokeball_Pal: @ 0x08D96F20

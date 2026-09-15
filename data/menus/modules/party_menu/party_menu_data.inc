@@ -400,7 +400,7 @@ sSpriteSheet_MenuPokeball: @ 0x085E17B0
 	@ analyzed canonical ROM range 0x085E17B0-0x085E17B7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085E17B0 size=0x4 source=v53_repeated_layout_exact_elf_symbol
-	.4byte gLz77Asset_08D96C8C
+	.4byte gPartyMenuPokeball_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085E17B4 parent=sSpriteSheet_MenuPokeball sheetSize=0x400 tag=0x4B0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E17B4 size=0x4
 	.2byte 0x400, 0x4B0 @ size, tag
@@ -433,7 +433,7 @@ sSpriteSheet_MenuPokeballSmall: @ 0x085E1828
 	@ analyzed canonical ROM range 0x085E1828-0x085E182F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085E1828 size=0x4 source=v53_repeated_layout_exact_elf_symbol
-	.4byte gLz77Asset_08D96E0C
+	.4byte gPartyMenuPokeballSmall_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085E182C parent=sSpriteSheet_MenuPokeballSmall sheetSize=0x300 tag=0x4B1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E182C size=0x4
 	.2byte 0x300, 0x4B1 @ size, tag
