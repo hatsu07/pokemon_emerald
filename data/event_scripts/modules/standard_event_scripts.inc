@@ -1377,8 +1377,8 @@ Std_SetRegionMapStoryFlagGroupLate:
 	setvar 0x4096, 0x0000
 	return
 	@ ANALYSIS: PROVEN_EVENT_SUBROUTINE addr=0x08243299 size=0x15 source=reachable_call_0x0821371F
-	.globl RusturfTunnel_EventScript_RemoveObstacles_08243299
-RusturfTunnel_EventScript_RemoveObstacles_08243299:
+	.globl RusturfTunnel_EventScript_RemoveObstacles
+RusturfTunnel_EventScript_RemoveObstacles:
 	removeobject 0x0001
 	removeobject 0x000A
 	clearflag 0x0328
@@ -1652,8 +1652,8 @@ Movement_0824344A:
 	@ ANALYSIS: PROVEN_MOVEMENT_SEQUENCE addr=0x08243621 size=0x2 source_backed=YES
 	.byte 0x3E, 0xFE
 	@ ANALYSIS: PROVEN_MOVEMENT addr=0x08243623 size=0x2 source=reachable_applymovement_0x0821ECE0
-	.globl BattleFrontier_OutsideWest_Movement_08243623
-BattleFrontier_OutsideWest_Movement_08243623:
+	.globl BattleFrontier_OutsideWest_Movement
+BattleFrontier_OutsideWest_Movement:
 	.byte 0x3F, 0xFE
 	@ ANALYSIS: PROVEN_MOVEMENT_SEQUENCE addr=0x08243625 size=0x2 source_backed=YES
 	.byte 0x4E, 0xFE
@@ -1683,8 +1683,8 @@ Movement_08243637:
 Movement_08243639:
 	.byte 0x1F, 0xFE
 	@ ANALYSIS: PROVEN_MOVEMENT addr=0x0824363B size=0x2 source=reachable_applymovement_0x081EE0FA
-	.globl Route121_Movement_0824363B
-Route121_Movement_0824363B:
+	.globl Route121_Movement
+Route121_Movement:
 	.byte 0x20, 0xFE
 	@ ANALYSIS: PROVEN_MOVEMENT_SEQUENCE addr=0x0824363D size=0x7 origins=0x082434F8
 	.byte 0x09, 0x09, 0x09, 0x09, 0x09, 0x09, 0xFE
@@ -1694,8 +1694,8 @@ Movement_08243644:
 	@ ANALYSIS: PROVEN_MOVEMENT_SEQUENCE addr=0x08243649 size=0x3 origins=0x0824347B
 	.byte 0x14, 0x14, 0xFE
 	@ ANALYSIS: PROVEN_MOVEMENT addr=0x0824364C size=0x2 source=reachable_applymovement_0x0823CF06
-	.globl Route110_TrickHouseEntrance_Movement_0824364C
-Route110_TrickHouseEntrance_Movement_0824364C:
+	.globl Route110_TrickHouseEntrance_Movement
+Route110_TrickHouseEntrance_Movement:
 	.byte 0x09, 0xFE
 	@ ANALYSIS: PROVEN_MOVEMENT_SUBSEQUENCE addr=0x0824364E size=0x3 source=v49_owner_second_FE_sequence
 sUnusedMovement1: @ 0x0824364E

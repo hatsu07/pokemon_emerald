@@ -183,7 +183,9 @@ BattleFrontier_OutsideWest_EventScript_Fisherman2: @ 0x0821ECD8
 	.byte 0x6A, 0x5A
 	.byte 0x67
 	.4byte BattleFrontier_OutsideWest_Text_GotSeasickOnWayHere
-	.byte 0x66, 0x4F, 0x12, 0x00, 0x23, 0x36, 0x24, 0x08, 0x51, 0x00, 0x00
+	.byte 0x66
+	applymovement 0x0012, BattleFrontier_OutsideWest_Movement
+	waitmovement 0x0000
 	.byte 0x6D, 0x6C, 0x02
 	.globl BattleFrontier_OutsideWest_EventScript_Man1
 BattleFrontier_OutsideWest_EventScript_Man1: @ 0x0821ECED
