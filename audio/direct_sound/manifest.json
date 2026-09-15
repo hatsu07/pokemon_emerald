@@ -9269,7 +9269,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice125",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 25,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice125.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice125.wav",
@@ -9291,7 +9291,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice126",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 31,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice126.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice126.wav",
@@ -9313,7 +9313,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice127",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 37,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice127.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice127.wav",
@@ -9335,7 +9335,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_None",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 43,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_None.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_None.wav",
@@ -9357,7 +9357,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Bulbasaur",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 49,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Bulbasaur.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Bulbasaur.wav",
@@ -9379,7 +9379,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Ivysaur",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 55,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Ivysaur.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Ivysaur.wav",
@@ -9401,7 +9401,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Venusaur",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 61,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Venusaur.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Venusaur.wav",
@@ -9423,7 +9423,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Charmander",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 67,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Charmander.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Charmander.wav",
@@ -9445,7 +9445,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Charmeleon",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 73,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Charmeleon.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Charmeleon.wav",
@@ -9467,7 +9467,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Charizard",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 79,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Charizard.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Charizard.wav",
@@ -9489,7 +9489,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Squirtle",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 85,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Squirtle.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Squirtle.wav",
@@ -9511,7 +9511,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Wartortle",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 91,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Wartortle.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Wartortle.wav",
@@ -9533,7 +9533,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Blastoise",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 97,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Blastoise.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Blastoise.wav",
@@ -9555,7 +9555,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Caterpie",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 103,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Caterpie.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Caterpie.wav",
@@ -9577,7 +9577,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Metapod",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 109,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Metapod.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Metapod.wav",
@@ -9599,7 +9599,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Butterfree",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 115,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Butterfree.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Butterfree.wav",
@@ -9621,7 +9621,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Weedle",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 121,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Weedle.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Weedle.wav",
@@ -9643,7 +9643,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Kakuna",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 127,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Kakuna.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Kakuna.wav",
@@ -9665,7 +9665,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Beedrill",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 133,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Beedrill.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Beedrill.wav",
@@ -9687,7 +9687,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Pidgey",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 139,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Pidgey.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Pidgey.wav",
@@ -9709,7 +9709,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Pidgeotto",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 145,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Pidgeotto.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Pidgeotto.wav",
@@ -9731,7 +9731,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Pidgeot",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 151,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Pidgeot.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Pidgeot.wav",
@@ -9753,7 +9753,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Rattata",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 157,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Rattata.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Rattata.wav",
@@ -9775,7 +9775,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Raticate",
-      "source": "data/moves/modules/data/moves_info/8085_rom_6_cbda9_text.inc",
+      "source": "data/moves/modules/data/moves_info/8085_moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc",
       "source_line": 163,
       "source_bin": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Raticate.bin",
       "wav": "audio/direct_sound/8085_rom_6_cbda9_text/DirectSoundWaveData_PokemonCry_Raticate.wav",

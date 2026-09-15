@@ -1126,7 +1126,7 @@
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_battle/easy_chat_group_battle_text.inc"
 	.include "data/battle/modules/match_call/match_call_text.inc"
 	.include "data/pokemon/modules/pokemon_sprite_visualizer/rom_6_ad436_text.inc"
-	.include "data/moves/modules/data/moves_info/rom_6_cbda9_text.inc"
+	.include "data/moves/modules/data/moves_info/moves_info_direct_sound_wave_data_instrument_se_field_battle_and_moves_voice125_text.inc"
 	.include "data/moves/modules/data/easy_chat/easy_chat_group_voices/easy_chat_group_voices_text.inc"
 	.include "data/battle/modules/battle_debug/battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc"
 	.include "data/battle/modules/battle_debug/battle_debug_direct_sound_wave_data_pokemon_cry_corsola_text.inc"
