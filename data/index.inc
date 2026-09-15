@@ -421,7 +421,7 @@
 	.include "data/pokemon/modules/strings/strings_data.inc"
 	.include "data/battle/modules/battle_records/battle_records_data.inc"
 	.include "data/battle/evolution_scene_pokedex_area_screen_data.inc"
-	.include "data/items/modules/berry_blender/rom_595430_text.inc"
+	.include "data/items/modules/berry_blender/berry_blender_communication_standby_copy_berry_blender_text.inc"
 	.include "data/items/modules/strings/strings_core_data.inc"
 	.include "data/items/modules/strings/evolution_scene_data.inc"
 	.include "data/items/modules/strings/roulette_data.inc"
