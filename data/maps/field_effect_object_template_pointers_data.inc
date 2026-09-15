@@ -3271,14 +3271,14 @@ gObjectEventGraphicsInfo_Nurse: @ 0x084E25F4
 	.globl gObjectEventGraphicsInfo_ItemBall
 gObjectEventGraphicsInfo_ItemBall: @ 0x084E2618
 	object_event_graphics_info 0xFFFF, 0x1105, 0x11FF, 0x0080, 16, 16, 0x44, 0, sObjectEventOam_16x16, sObjectEventSubspriteTables_16x16, sObjectEventAnimTable_084E1500, sSpriteFrameImages_ItemBall, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_060
-gObjectEventGraphicsInfo_JP_060: @ 0x084E263C
+	.globl gObjectEventGraphicsInfo_BerryTreeStage0
+gObjectEventGraphicsInfo_BerryTreeStage0: @ 0x084E263C
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0100, 16, 16, 0x42, 0, sObjectEventOam_16x16, 0, sObjectEventAnimTable_084E1894, sSpriteFrameImages_BerryTree_Pecha, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_061
-gObjectEventGraphicsInfo_JP_061: @ 0x084E2660
+	.globl gObjectEventGraphicsInfo_BerryTreeStages1_2
+gObjectEventGraphicsInfo_BerryTreeStages1_2: @ 0x084E2660
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0100, 16, 16, 0x42, 0, sObjectEventOam_16x16, sObjectEventSubspriteTables_16x16, sObjectEventAnimTable_084E1894, sSpriteFrameImages_BerryTree_Pecha, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_062
-gObjectEventGraphicsInfo_JP_062: @ 0x084E2684
+	.globl gObjectEventGraphicsInfo_BerryTreeStages3_5
+gObjectEventGraphicsInfo_BerryTreeStages3_5: @ 0x084E2684
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0100, 16, 32, 0x42, 0, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1894, sSpriteFrameImages_BerryTree_Pecha, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_ProfBirch
 gObjectEventGraphicsInfo_ProfBirch: @ 0x084E26A8

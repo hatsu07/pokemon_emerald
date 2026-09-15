@@ -178,9 +178,9 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_CyclingTriathleteF @ OBJ_EVENT_GFX index 57
 	.4byte gObjectEventGraphicsInfo_Nurse @ OBJ_EVENT_GFX index 58
 	.4byte gObjectEventGraphicsInfo_ItemBall @ OBJ_EVENT_GFX index 59
-	.4byte gObjectEventGraphicsInfo_JP_060 @ OBJ_EVENT_GFX index 60
-	.4byte gObjectEventGraphicsInfo_JP_061 @ OBJ_EVENT_GFX index 61
-	.4byte gObjectEventGraphicsInfo_JP_062 @ OBJ_EVENT_GFX index 62
+	.4byte gObjectEventGraphicsInfo_BerryTreeStage0 @ OBJ_EVENT_GFX index 60
+	.4byte gObjectEventGraphicsInfo_BerryTreeStages1_2 @ OBJ_EVENT_GFX index 61
+	.4byte gObjectEventGraphicsInfo_BerryTreeStages3_5 @ OBJ_EVENT_GFX index 62
 	.4byte gObjectEventGraphicsInfo_JP_063 @ OBJ_EVENT_GFX index 63
 	.4byte gObjectEventGraphicsInfo_ProfBirch @ OBJ_EVENT_GFX index 64
 	.4byte gObjectEventGraphicsInfo_Man4 @ OBJ_EVENT_GFX index 65
