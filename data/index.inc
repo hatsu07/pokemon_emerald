@@ -386,7 +386,7 @@
 	.include "data/pokemon/modules/pokemon_storage_system/pokemon_storage_system_data.inc"
 	.set .L__inc_fragment_select_491dfd6fddc3, 1
 	.include "data/menus/modules/data/party_menu/party_menu_text.inc"
-	.include "data/maps/modules/data/region_map/region_map_entries/rom_57_cb07_text.inc"
+	.include "data/maps/modules/data/region_map/region_map_entries/region_map_entries_g_region_map_text_jp_chanpionroodo_text.inc"
 	.include "data/maps/map_text_src_strings_gtext_rom_57cb17.inc"
 	.set .L__inc_fragment_select_5e7795a77bd8, 6
 	.include "data/maps/modules/modules_text.inc"
