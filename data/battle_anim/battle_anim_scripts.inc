@@ -9954,19 +9954,16 @@ BattleAnimScript_08286B6A: @ 0x08286B6A
 	ba_createvisualtask AnimTask_FreeHealthboxPalsForLevelUp, 2
 	ba_end
 Special_SwitchOutPlayerMon:
-BattleAnimScript_08286B8B: @ 0x08286B8B
 	ba_createvisualtask AnimTask_SwitchOutBallEffect, 2
 	ba_delay 10
 	ba_createvisualtask AnimTask_SwitchOutShrinkMon, 2
 	ba_end
 Special_SwitchOutOpponentMon:
-BattleAnimScript_08286B9C: @ 0x08286B9C
 	ba_createvisualtask AnimTask_SwitchOutBallEffect, 2
 	ba_delay 10
 	ba_createvisualtask AnimTask_SwitchOutShrinkMon, 2
 	ba_end
 Special_BallThrow:
-BattleAnimScript_08286BAD: @ 0x08286BAD
 	ba_createvisualtask AnimTask_LoadBallGfx, 2
 	ba_delay 0
 	ba_playsewithpan 0x003D, 0x00
@@ -9990,7 +9987,6 @@ BattleAnimScript_08286BD9: @ 0x08286BD9
 	ba_blendoff
 	ba_goto BattleAnimScript_08286BD0
 Special_BallThrowWithTrainer:
-BattleAnimScript_08286C01: @ 0x08286C01
 	ba_createvisualtask AnimTask_LoadBallGfx, 2
 	ba_delay 0
 	ba_createvisualtask AnimTask_ThrowBall_StandingTrainer, 2
@@ -9998,11 +9994,9 @@ BattleAnimScript_08286C01: @ 0x08286C01
 	ba_createvisualtask AnimTask_FreeBallGfx, 2
 	ba_end
 Special_SubstituteToMon:
-BattleAnimScript_08286C1A: @ 0x08286C1A
 	ba_createvisualtask AnimTask_SwapMonSpriteToFromSubstitute, 2, 1
 	ba_end
 Special_MonToSubstitute:
-BattleAnimScript_08286C24: @ 0x08286C24
 	ba_createvisualtask AnimTask_SwapMonSpriteToFromSubstitute, 2, 0
 	ba_end
 
