@@ -59,8 +59,8 @@ gLz77Asset_085F0428: @ 0x085F0428
 gLz77Asset_085F0598: @ 0x085F0598
 	.incbin "build/assets/lz77_raw/085F0598.bin.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_085F073C
-gLz77Asset_085F073C: @ 0x085F073C
+	.globl gPokenavLeftHeaderCondition_Gfx
+gPokenavLeftHeaderCondition_Gfx: @ 0x085F073C
 	.incbin "build/graphics/pokeblock/use_screen/condition_rom_exact.4bpp.lz"
 	.byte 0x00
 	.globl gLz77Asset_085F08B0
@@ -171,7 +171,7 @@ sPokenavMenuLeftHeaderSpriteSheets: @ 0x085F1430
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F1434 size=0x4
 	.2byte 32, 3 @ tileOffset, paletteIndex
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1438 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F073C
+	.4byte gPokenavLeftHeaderCondition_Gfx
 	@ ANALYSIS: POKENAV_LEFT_HEADER_MENU_META size=0x4 addr=0x085F143C parent=sPokenavMenuLeftHeaderSpriteSheets offset=0xC tileOffset=32 paletteIndex=1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F143C size=0x4
 	.2byte 32, 1 @ tileOffset, paletteIndex
