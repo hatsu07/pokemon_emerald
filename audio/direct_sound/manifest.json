@@ -5331,7 +5331,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice02",
-      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_rom_66_a596_text.inc",
+      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_easy_chat_group_battle_text.inc",
       "source_line": 97,
       "source_bin": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice02.bin",
       "wav": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice02.wav",
@@ -5353,7 +5353,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice03",
-      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_rom_66_a596_text.inc",
+      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_easy_chat_group_battle_text.inc",
       "source_line": 103,
       "source_bin": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice03.bin",
       "wav": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice03.wav",
@@ -5375,7 +5375,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice00",
-      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_rom_66_a596_text.inc",
+      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_easy_chat_group_battle_text.inc",
       "source_line": 109,
       "source_bin": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice00.bin",
       "wav": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice00.wav",
@@ -5397,7 +5397,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice01",
-      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_rom_66_a596_text.inc",
+      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_easy_chat_group_battle_text.inc",
       "source_line": 115,
       "source_bin": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice01.bin",
       "wav": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice01.wav",
@@ -5419,7 +5419,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice02",
-      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_rom_66_a596_text.inc",
+      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_easy_chat_group_battle_text.inc",
       "source_line": 121,
       "source_bin": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice02.bin",
       "wav": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit1_Voice02.wav",
@@ -5441,7 +5441,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit2_Voice00",
-      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_rom_66_a596_text.inc",
+      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_easy_chat_group_battle_text.inc",
       "source_line": 127,
       "source_bin": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit2_Voice00.bin",
       "wav": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit2_Voice00.wav",
@@ -5463,7 +5463,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit2_Voice01",
-      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_rom_66_a596_text.inc",
+      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_easy_chat_group_battle_text.inc",
       "source_line": 133,
       "source_bin": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit2_Voice01.bin",
       "wav": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit2_Voice01.wav",
@@ -5485,7 +5485,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit2_Voice02",
-      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_rom_66_a596_text.inc",
+      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_easy_chat_group_battle_text.inc",
       "source_line": 139,
       "source_bin": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit2_Voice02.bin",
       "wav": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit2_Voice02.wav",
@@ -5507,7 +5507,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit3_Voice00",
-      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_rom_66_a596_text.inc",
+      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_easy_chat_group_battle_text.inc",
       "source_line": 145,
       "source_bin": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit3_Voice00.bin",
       "wav": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit3_Voice00.wav",
@@ -5529,7 +5529,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit3_Voice01",
-      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_rom_66_a596_text.inc",
+      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_easy_chat_group_battle_text.inc",
       "source_line": 151,
       "source_bin": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit3_Voice01.bin",
       "wav": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit3_Voice01.wav",
@@ -5551,7 +5551,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit4_Voice00",
-      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_rom_66_a596_text.inc",
+      "source": "data/battle/modules/data/easy_chat/easy_chat_group_battle/8079_easy_chat_group_battle_text.inc",
       "source_line": 157,
       "source_bin": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit4_Voice00.bin",
       "wav": "audio/direct_sound/8079_rom_66_a596_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit4_Voice00.wav",
@@ -6937,7 +6937,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit4_Voice01",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 521,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit4_Voice01.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_Hoenn_CommonKeySplit4_Voice01.wav",
@@ -6959,7 +6959,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 527,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice73.wav",
@@ -6981,7 +6981,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 533,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_FORTREE_Voice35.wav",
@@ -7003,7 +7003,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_B_ARENA_Voice03",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 539,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_ARENA_Voice03.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_ARENA_Voice03.wav",
@@ -7025,7 +7025,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_B_ARENA_Voice77",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 545,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_ARENA_Voice77.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_ARENA_Voice77.wav",
@@ -7047,7 +7047,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_B_ARENA_Voice107",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 551,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_ARENA_Voice107.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_ARENA_Voice107.wav",
@@ -7069,7 +7069,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 557,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice29.wav",
@@ -7091,7 +7091,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 563,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice30.wav",
@@ -7113,7 +7113,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 569,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_PYRAMID_Voice62.wav",
@@ -7135,7 +7135,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_B_PALACE_Voice10",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 575,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_PALACE_Voice10.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_PALACE_Voice10.wav",
@@ -7157,7 +7157,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_RAYQUAZA_APPEARS_Voice19",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 581,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_RAYQUAZA_APPEARS_Voice19.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_RAYQUAZA_APPEARS_Voice19.wav",
@@ -7179,7 +7179,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_RAYQUAZA_APPEARS_Voice20",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 587,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_RAYQUAZA_APPEARS_Voice20.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_RAYQUAZA_APPEARS_Voice20.wav",
@@ -7201,7 +7201,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_B_PIKE_Voice53",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 593,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_PIKE_Voice53.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_PIKE_Voice53.wav",
@@ -7223,7 +7223,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_B_PIKE_Voice54",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 599,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_PIKE_Voice54.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_B_PIKE_Voice54.wav",
@@ -7245,7 +7245,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 605,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice04.wav",
@@ -7267,7 +7267,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 611,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_VS_FRONTIER_BRAIN_Voice05.wav",
@@ -7289,7 +7289,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_VS_TRAINER_Voice46",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 617,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_VS_TRAINER_Voice46.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_MUS_VS_TRAINER_Voice46.wav",
@@ -7311,7 +7311,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice00",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 623,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice00.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice00.wav",
@@ -7333,7 +7333,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 629,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_SE_SystemAndUI_Voice13.wav",
@@ -7355,7 +7355,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice00",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 635,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice00.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice00.wav",
@@ -7377,7 +7377,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice08",
-      "source": "data/battle/modules/match_call/8083_rom_680867_text.inc",
+      "source": "data/battle/modules/match_call/8083_match_call_text.inc",
       "source_line": 641,
       "source_bin": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice08.bin",
       "wav": "audio/direct_sound/8083_rom_680867_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice08.wav",
@@ -7597,7 +7597,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice02",
-      "source": "data/menus/modules/data/easy_chat/easy_chat_group_people/8077_rom_645142_text.inc",
+      "source": "data/menus/modules/data/easy_chat/easy_chat_group_people/8077_easy_chat_group_people_text.inc",
       "source_line": 56,
       "source_bin": "audio/direct_sound/8077_rom_645142_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice02.bin",
       "wav": "audio/direct_sound/8077_rom_645142_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice02.wav",
@@ -7619,7 +7619,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice03",
-      "source": "data/menus/modules/data/easy_chat/easy_chat_group_people/8077_rom_645142_text.inc",
+      "source": "data/menus/modules/data/easy_chat/easy_chat_group_people/8077_easy_chat_group_people_text.inc",
       "source_line": 62,
       "source_bin": "audio/direct_sound/8077_rom_645142_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice03.bin",
       "wav": "audio/direct_sound/8077_rom_645142_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice03.wav",
@@ -7641,7 +7641,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice04",
-      "source": "data/menus/modules/data/easy_chat/easy_chat_group_people/8077_rom_645142_text.inc",
+      "source": "data/menus/modules/data/easy_chat/easy_chat_group_people/8077_easy_chat_group_people_text.inc",
       "source_line": 68,
       "source_bin": "audio/direct_sound/8077_rom_645142_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice04.bin",
       "wav": "audio/direct_sound/8077_rom_645142_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice04.wav",
@@ -7663,7 +7663,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice05",
-      "source": "data/menus/modules/data/easy_chat/easy_chat_group_people/8077_rom_645142_text.inc",
+      "source": "data/menus/modules/data/easy_chat/easy_chat_group_people/8077_easy_chat_group_people_text.inc",
       "source_line": 74,
       "source_bin": "audio/direct_sound/8077_rom_645142_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice05.bin",
       "wav": "audio/direct_sound/8077_rom_645142_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice05.wav",
@@ -7685,7 +7685,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice06",
-      "source": "data/menus/modules/data/easy_chat/easy_chat_group_people/8077_rom_645142_text.inc",
+      "source": "data/menus/modules/data/easy_chat/easy_chat_group_people/8077_easy_chat_group_people_text.inc",
       "source_line": 80,
       "source_bin": "audio/direct_sound/8077_rom_645142_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice06.bin",
       "wav": "audio/direct_sound/8077_rom_645142_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice06.wav",
@@ -7707,7 +7707,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Spearow",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 216,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Spearow.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Spearow.wav",
@@ -7729,7 +7729,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Fearow",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 222,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Fearow.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Fearow.wav",
@@ -7751,7 +7751,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Ekans",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 228,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Ekans.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Ekans.wav",
@@ -7773,7 +7773,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Arbok",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 234,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Arbok.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Arbok.wav",
@@ -7795,7 +7795,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Pikachu",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 240,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Pikachu.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Pikachu.wav",
@@ -7817,7 +7817,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Raichu",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 246,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Raichu.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Raichu.wav",
@@ -7839,7 +7839,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Sandshrew",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 252,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Sandshrew.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Sandshrew.wav",
@@ -7861,7 +7861,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Sandslash",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 258,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Sandslash.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Sandslash.wav",
@@ -7883,7 +7883,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_NidoranF",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 264,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_NidoranF.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_NidoranF.wav",
@@ -7905,7 +7905,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Nidorina",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 270,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Nidorina.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Nidorina.wav",
@@ -7927,7 +7927,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Nidoqueen",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 276,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Nidoqueen.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Nidoqueen.wav",
@@ -7949,7 +7949,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_NidoranM",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 282,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_NidoranM.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_NidoranM.wav",
@@ -7971,7 +7971,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Nidorino",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 288,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Nidorino.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Nidorino.wav",
@@ -7993,7 +7993,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Nidoking",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 294,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Nidoking.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Nidoking.wav",
@@ -8015,7 +8015,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Clefairy",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 300,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Clefairy.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Clefairy.wav",
@@ -8037,7 +8037,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Clefable",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 306,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Clefable.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Clefable.wav",
@@ -8059,7 +8059,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Vulpix",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 312,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Vulpix.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Vulpix.wav",
@@ -8081,7 +8081,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Ninetales",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 318,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Ninetales.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Ninetales.wav",
@@ -8103,7 +8103,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Jigglypuff",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 324,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Jigglypuff.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Jigglypuff.wav",
@@ -8125,7 +8125,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Wigglytuff",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 330,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Wigglytuff.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Wigglytuff.wav",
@@ -8147,7 +8147,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Zubat",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 336,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Zubat.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Zubat.wav",
@@ -8169,7 +8169,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Golbat",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 342,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Golbat.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Golbat.wav",
@@ -8191,7 +8191,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Oddish",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 348,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Oddish.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Oddish.wav",
@@ -8213,7 +8213,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Gloom",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 354,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Gloom.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Gloom.wav",
@@ -8235,7 +8235,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Vileplume",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 360,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Vileplume.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Vileplume.wav",
@@ -8257,7 +8257,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Paras",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 366,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Paras.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Paras.wav",
@@ -8279,7 +8279,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Parasect",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 372,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Parasect.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Parasect.wav",
@@ -8301,7 +8301,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Venonat",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 378,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Venonat.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Venonat.wav",
@@ -8323,7 +8323,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Venomoth",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 384,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Venomoth.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Venomoth.wav",
@@ -8345,7 +8345,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Diglett",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 390,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Diglett.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Diglett.wav",
@@ -8367,7 +8367,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Dugtrio",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 396,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Dugtrio.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Dugtrio.wav",
@@ -8389,7 +8389,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Meowth",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 402,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Meowth.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Meowth.wav",
@@ -8411,7 +8411,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Persian",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 408,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Persian.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Persian.wav",
@@ -8433,7 +8433,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Psyduck",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 414,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Psyduck.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Psyduck.wav",
@@ -8455,7 +8455,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Golduck",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 420,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Golduck.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Golduck.wav",
@@ -8477,7 +8477,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Mankey",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 426,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Mankey.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Mankey.wav",
@@ -8499,7 +8499,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Primeape",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 432,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Primeape.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Primeape.wav",
@@ -8521,7 +8521,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Growlithe",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 438,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Growlithe.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Growlithe.wav",
@@ -8543,7 +8543,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Arcanine",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 444,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Arcanine.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Arcanine.wav",
@@ -8565,7 +8565,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Poliwag",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 450,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Poliwag.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Poliwag.wav",
@@ -8587,7 +8587,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Poliwhirl",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 456,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Poliwhirl.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Poliwhirl.wav",
@@ -8609,7 +8609,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Poliwrath",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 462,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Poliwrath.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Poliwrath.wav",
@@ -8631,7 +8631,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Abra",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 468,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Abra.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Abra.wav",
@@ -8653,7 +8653,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Kadabra",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 474,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Kadabra.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Kadabra.wav",
@@ -8675,7 +8675,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Alakazam",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 480,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Alakazam.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Alakazam.wav",
@@ -8697,7 +8697,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Machop",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 486,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Machop.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Machop.wav",
@@ -8719,7 +8719,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Machoke",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 492,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Machoke.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Machoke.wav",
@@ -8741,7 +8741,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Machamp",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 498,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Machamp.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Machamp.wav",
@@ -8763,7 +8763,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Bellsprout",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 504,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Bellsprout.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Bellsprout.wav",
@@ -8785,7 +8785,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Weepinbell",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 510,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Weepinbell.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Weepinbell.wav",
@@ -8807,7 +8807,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Victreebel",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 516,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Victreebel.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Victreebel.wav",
@@ -8829,7 +8829,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Tentacool",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 522,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Tentacool.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Tentacool.wav",
@@ -8851,7 +8851,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Tentacruel",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 528,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Tentacruel.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Tentacruel.wav",
@@ -8873,7 +8873,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Geodude",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 534,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Geodude.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Geodude.wav",
@@ -8895,7 +8895,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Graveler",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 540,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Graveler.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Graveler.wav",
@@ -8917,7 +8917,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Golem",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 546,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Golem.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Golem.wav",
@@ -8939,7 +8939,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Ponyta",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 552,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Ponyta.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Ponyta.wav",
@@ -8961,7 +8961,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Rapidash",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 558,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Rapidash.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Rapidash.wav",
@@ -8983,7 +8983,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Slowpoke",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 564,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Slowpoke.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Slowpoke.wav",
@@ -9005,7 +9005,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Slowbro",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 570,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Slowbro.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Slowbro.wav",
@@ -9027,7 +9027,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Magnemite",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 576,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Magnemite.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Magnemite.wav",
@@ -9049,7 +9049,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Magneton",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 582,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Magneton.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Magneton.wav",
@@ -9071,7 +9071,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Farfetchd",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 588,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Farfetchd.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Farfetchd.wav",
@@ -9093,7 +9093,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Doduo",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 594,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Doduo.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Doduo.wav",
@@ -9115,7 +9115,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Dodrio",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 600,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Dodrio.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Dodrio.wav",
@@ -9137,7 +9137,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Seel",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 606,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Seel.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Seel.wav",
@@ -9159,7 +9159,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Dewgong",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 612,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Dewgong.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Dewgong.wav",
@@ -9181,7 +9181,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Grimer",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 618,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Grimer.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Grimer.wav",
@@ -9203,7 +9203,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Muk",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 624,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Muk.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Muk.wav",
@@ -9225,7 +9225,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Shellder",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 630,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Shellder.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Shellder.wav",
@@ -9247,7 +9247,7 @@
     },
     {
       "label": "DirectSoundWaveData_PokemonCry_Cloyster",
-      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_rom_6_e1026_text.inc",
+      "source": "data/moves/modules/data/easy_chat/easy_chat_group_voices/8087_easy_chat_group_voices_text.inc",
       "source_line": 636,
       "source_bin": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Cloyster.bin",
       "wav": "audio/direct_sound/8087_rom_6_e1026_text/DirectSoundWaveData_PokemonCry_Cloyster.wav",

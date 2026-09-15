@@ -170,7 +170,7 @@
 	.include "data/maps/VictoryRoad_B2F/text.inc"
 	.include "data/event_scripts/field/focus_band_trainer_text.inc"
 	.include "data/text/abandoned_ship_locked_door.inc"
-	.include "data/event_scripts/field_scripts/gtext_rom_21a416.inc"
+	.include "data/event_scripts/field_scripts/field_scripts_text.inc"
 	.include "data/event_scripts/field/new_mauville_generator_text.inc"
 	.include "data/maps/AbandonedShip_Corridors_1F/text.inc"
 	.include "data/maps/AbandonedShip_Rooms_1F/text.inc"
