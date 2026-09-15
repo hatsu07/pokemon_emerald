@@ -17,8 +17,5 @@ gShopMenu_Tilemap: @ 0x08D9B2E8
 	.byte 0x00, 0x00
 	.globl gShopMenuMoney_Gfx
 gShopMenuMoney_Gfx: @ 0x08D9B428
-	@ Compatibility alias retained for the existing generic asset symbol.
-	.globl gLz77Asset_08D9B428
-gLz77Asset_08D9B428:
 	.incbin "build/assets/lz77_raw/08D9B428.bin.lz"
 	@ pret/pokeemerald-jp direct xref for 0x08D9B4B4: pokeblock.s: LoadPokeblockMenuGfx
