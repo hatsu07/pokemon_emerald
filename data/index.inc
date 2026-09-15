@@ -446,7 +446,7 @@
 	.include "data/battle/modules/battle_message/battle_message_text.inc"
 	.set .L__inc_fragment_select_bbed4fda48c1, 4
 	.include "data/credits/modules/data/easy_chat/easy_chat_group_endings/easy_chat_group_endings_text.inc"
-	.include "data/menus/modules/data/script_menu/rom_5_a987_d_text.inc"
+	.include "data/menus/modules/data/script_menu/script_menu_g_battle_string_jp_pkmnwaspoisoned_text.inc"
 	.include "data/credits/modules/data/easy_chat/easy_chat_group_endings/easy_chat_group_endings_g_battle_string_jp_pkmnbadlypoisoned_text.inc"
 	.set .L__inc_fragment_select_d31dea23abe1, 4
 	.include "data/battle/modules/battle_message/battle_message_text.inc"
