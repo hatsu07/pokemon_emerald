@@ -3373,11 +3373,11 @@ gObjectEventGraphicsInfo_JP_093: @ 0x084E2ABC
 	.globl gObjectEventGraphicsInfo_JP_094
 gObjectEventGraphicsInfo_JP_094: @ 0x084E2AE0
 	object_event_graphics_info 0xFFFF, 0x110D, 0x11FF, 0x0480, 48, 48, 0x5A, 0, sObjectEventOam_32x32, sObjectEventSubspriteTables_48x48, sObjectEventAnimTable_084E1500, sSpriteFrameImages_ObjectEventGfx094, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_095
-gObjectEventGraphicsInfo_JP_095: @ 0x084E2B04
+	.globl gObjectEventGraphicsInfo_Vigoroth2
+gObjectEventGraphicsInfo_Vigoroth2: @ 0x084E2B04
 	object_event_graphics_info 0xFFFF, 0x110E, 0x11FF, 0x0200, 32, 32, 0x1A, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_VigorothGfx095, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_096
-gObjectEventGraphicsInfo_JP_096: @ 0x084E2B28
+	.globl gObjectEventGraphicsInfo_Vigoroth1
+gObjectEventGraphicsInfo_Vigoroth1: @ 0x084E2B28
 	object_event_graphics_info 0xFFFF, 0x110E, 0x11FF, 0x0200, 32, 32, 0x1A, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_VigorothGfx096, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_BirchsBag
 gObjectEventGraphicsInfo_BirchsBag: @ 0x084E2B4C

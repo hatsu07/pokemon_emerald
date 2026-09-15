@@ -213,8 +213,8 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_JP_092 @ OBJ_EVENT_GFX index 92
 	.4byte gObjectEventGraphicsInfo_JP_093 @ OBJ_EVENT_GFX index 93
 	.4byte gObjectEventGraphicsInfo_JP_094 @ OBJ_EVENT_GFX index 94
-	.4byte gObjectEventGraphicsInfo_JP_095 @ OBJ_EVENT_GFX index 95
-	.4byte gObjectEventGraphicsInfo_JP_096 @ OBJ_EVENT_GFX index 96
+	.4byte gObjectEventGraphicsInfo_Vigoroth2 @ OBJ_EVENT_GFX index 95
+	.4byte gObjectEventGraphicsInfo_Vigoroth1 @ OBJ_EVENT_GFX index 96
 	.4byte gObjectEventGraphicsInfo_BirchsBag @ OBJ_EVENT_GFX index 97
 	.4byte gObjectEventGraphicsInfo_EnemyZigzagoon @ OBJ_EVENT_GFX index 98
 	.4byte gObjectEventGraphicsInfo_Artist @ OBJ_EVENT_GFX index 99
