@@ -1129,7 +1129,7 @@
 	.include "data/moves/modules/data/moves_info/rom_6_cbda9_text.inc"
 	.include "data/moves/modules/data/easy_chat/easy_chat_group_voices/easy_chat_group_voices_text.inc"
 	.include "data/battle/modules/battle_debug/battle_debug_direct_sound_wave_data_pokemon_cry_gastly_text.inc"
-	.include "data/battle/modules/battle_debug/rom_7_b40_ca_text.inc"
+	.include "data/battle/modules/battle_debug/battle_debug_direct_sound_wave_data_pokemon_cry_corsola_text.inc"
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_people/rom_81_a06_e_text.inc"
 	.set .L__inc_fragment_select_dad7bc188d45, 4
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_voices/easy_chat_group_voices_data.inc"
