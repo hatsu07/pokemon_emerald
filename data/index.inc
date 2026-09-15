@@ -811,7 +811,7 @@
 	.set .L__inc_fragment_select_408eedb34782, 7
 	.include "data/pokemon/modules/pokemon_storage_system/pokemon_storage_system_data.inc"
 	.include "data/menus/modules/pokenav_menu_handler_gfx/pokenav_menu_handler_gfx_data.inc"
-	.include "data/credits/modules/data/easy_chat/easy_chat_group_endings/rom_5_cb602_text.inc"
+	.include "data/credits/modules/data/easy_chat/easy_chat_group_endings/easy_chat_word_jp_endings_masen_data.inc"
 	.include "data/menus/modules/pokenav_menu_handler_gfx/pokenav_menu_handler_gfx_text.inc"
 	.include "data/menus/modules/pokenav_match_call_gfx/pokenav_match_call_gfx_data.inc"
 	.include "data/pokemon/modules/pokenav_match_call_list/pokenav_match_call_list_text.inc"
@@ -999,7 +999,7 @@
 	.set .L__inc_fragment_select_54a0826dc30b, 12
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
 	.include "data/moves/modules/data/moves_info/rom_5_e9012_text.inc"
-	.include "data/moves/modules/data/easy_chat/easy_chat_group_actions/rom_5_e9045_text.inc"
+	.include "data/moves/modules/data/easy_chat/easy_chat_group_actions/easy_chat_word_jp_actions_ageru_data.inc"
 	.include "data/battle/modules/battle_debug/rom_5_e90_bb_text.inc"
 	.set .L__inc_fragment_select_eabef0f87f11, 1
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/easy_chat_group_actions_data.inc"
@@ -1040,7 +1040,7 @@
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/easy_chat_group_actions_data.inc"
 	.set .L__inc_fragment_select_54a0826dc30b, 19
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
-	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/rom_5_ec8_b5_text.inc"
+	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/easy_chat_word_jp_actions_rarenai_data.inc"
 	.include "data/battle/modules/battle_debug/rom_5_ec8_f0_text.inc"
 	.set .L__inc_fragment_select_eabef0f87f11, 8
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/easy_chat_group_actions_data.inc"
