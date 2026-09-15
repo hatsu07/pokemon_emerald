@@ -110,8 +110,8 @@ IslandCave_EventScript_ResetRegiPuzzleVars:
 	.byte 0x02
 
 	@ ANALYSIS: PROVEN_MAPSCRIPTS_TABLE addr=0x0821B8F8 size=0x10 source=MapHeader_plus_8_v48
-	.globl MapScripts_0821B8F8
-MapScripts_0821B8F8: @ 0x0821B8F8
+	.globl AncientTomb_MapScripts
+AncientTomb_MapScripts: @ 0x0821B8F8
 	@ map script type 0x05 -> MapScript_0821B908
 	.byte 0x05
 	.4byte MapScript_0821B908
@@ -268,8 +268,8 @@ MapScript_0821B941: @ 0x0821B941
 	.byte 0x02
 
 	@ ANALYSIS: PROVEN_MAPSCRIPTS_TABLE addr=0x0821B9FA size=0x6 source=MapHeader_plus_8_v48
-	.globl MapScripts_0821B9FA
-MapScripts_0821B9FA: @ 0x0821B9FA
+	.globl Underwater_Route134_MapScripts
+Underwater_Route134_MapScripts: @ 0x0821B9FA
 	@ map script type 0x05 -> MapScript_0821BA00
 	.byte 0x05
 	.4byte MapScript_0821BA00
@@ -290,8 +290,8 @@ MapScript_0821BA00: @ 0x0821BA00
 	end
 
 	@ ANALYSIS: PROVEN_MAPSCRIPTS_TABLE addr=0x0821BA09 size=0x6 source=MapHeader_plus_8_v50
-	.globl MapScripts_0821BA09
-MapScripts_0821BA09: @ 0x0821BA09
+	.globl Underwater_SealedChamber_MapScripts
+Underwater_SealedChamber_MapScripts: @ 0x0821BA09
 	@ map script type 0x06 -> MapScript_0821BA0F
 	.byte 0x06
 	.4byte MapScript_0821BA0F

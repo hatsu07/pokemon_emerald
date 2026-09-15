@@ -1302,15 +1302,15 @@ gMapHeader_IslandCave: @ 0x0845CA34
 
 gMapHeader_AncientTomb: @ 0x0845CA50
 	@ struct MapHeader
-	semantic_map_header gMapLayout_AncientTomb, AncientTomb_MapEvents, 0x0821B8F8, 0, 0x01B6, 0x0119, 0x53, 0x00, 0x00, 0x04, 0x0F, 0x00
+	semantic_map_header gMapLayout_AncientTomb, AncientTomb_MapEvents, AncientTomb_MapScripts, 0, 0x01B6, 0x0119, 0x53, 0x00, 0x00, 0x04, 0x0F, 0x00
 
 gMapHeader_Underwater_Route134: @ 0x0845CA6C
 	@ struct MapHeader
-	semantic_map_header gMapLayout_Underwater_Route134, Underwater_Route134_MapEvents, 0x0821B9FA, 0, 0x019B, 0x011A, 0x4F, 0x00, 0x0E, 0x05, 0x0D, 0x00
+	semantic_map_header gMapLayout_Underwater_Route134, Underwater_Route134_MapEvents, Underwater_Route134_MapScripts, 0, 0x019B, 0x011A, 0x4F, 0x00, 0x0E, 0x05, 0x0D, 0x00
 
 gMapHeader_Underwater_SealedChamber: @ 0x0845CA88
 	@ struct MapHeader
-	semantic_map_header gMapLayout_Underwater_SealedChamber, Underwater_SealedChamber_MapEvents, 0x0821BA09, 0, 0x019B, 0x011B, 0x4F, 0x00, 0x0E, 0x05, 0x0D, 0x00
+	semantic_map_header gMapLayout_Underwater_SealedChamber, Underwater_SealedChamber_MapEvents, Underwater_SealedChamber_MapScripts, 0, 0x019B, 0x011B, 0x4F, 0x00, 0x0E, 0x05, 0x0D, 0x00
 
 gMapHeader_SealedChamber_OuterRoom: @ 0x0845CAA4
 	@ struct MapHeader
