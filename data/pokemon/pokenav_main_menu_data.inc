@@ -47,51 +47,51 @@ gPokenavLeftHeader_Pal: @ 0x085F021C
 	.byte 0xB6, 0x3E, 0x5B, 0x53, 0xF0, 0x25, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x7F
 	.byte 0x00, 0x00, 0xFF, 0x7F, 0x4A, 0x25, 0xB5, 0x56, 0x1E, 0x1B, 0xBF, 0x33, 0x5C, 0x02, 0x00, 0x00
 	.byte 0x1F, 0x11, 0x5F, 0x2E, 0x16, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.globl gLz77Asset_085F02BC
-gLz77Asset_085F02BC: @ 0x085F02BC
+	.globl gPokenavLeftHeaderMainMenu_Gfx
+gPokenavLeftHeaderMainMenu_Gfx: @ 0x085F02BC
 	.incbin "build/assets/lz77_raw/085F02BC.bin.lz"
 	.byte 0x00
-	.globl gLz77Asset_085F0428
-gLz77Asset_085F0428: @ 0x085F0428
+	.globl gPokenavLeftHeaderMatchCall_Gfx
+gPokenavLeftHeaderMatchCall_Gfx: @ 0x085F0428
 	.incbin "build/assets/lz77_raw/085F0428.bin.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_085F0598
-gLz77Asset_085F0598: @ 0x085F0598
+	.globl gPokenavLeftHeaderRibbons_Gfx
+gPokenavLeftHeaderRibbons_Gfx: @ 0x085F0598
 	.incbin "build/assets/lz77_raw/085F0598.bin.lz"
 	.byte 0x00, 0x00
 	.globl gPokenavLeftHeaderCondition_Gfx
 gPokenavLeftHeaderCondition_Gfx: @ 0x085F073C
 	.incbin "build/graphics/pokeblock/use_screen/condition_rom_exact.4bpp.lz"
 	.byte 0x00
-	.globl gLz77Asset_085F08B0
-gLz77Asset_085F08B0: @ 0x085F08B0
+	.globl gPokenavLeftHeaderHoennMap_Gfx
+gPokenavLeftHeaderHoennMap_Gfx: @ 0x085F08B0
 	.incbin "build/assets/lz77_raw/085F08B0.bin.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_085F0B24
-gLz77Asset_085F0B24: @ 0x085F0B24
+	.globl gPokenavLeftHeaderParty_Gfx
+gPokenavLeftHeaderParty_Gfx: @ 0x085F0B24
 	.incbin "build/assets/lz77_raw/085F0B24.bin.lz"
 	.byte 0x00
-	.globl gLz77Asset_085F0C8C
-gLz77Asset_085F0C8C: @ 0x085F0C8C
+	.globl gPokenavLeftHeaderSearch_Gfx
+gPokenavLeftHeaderSearch_Gfx: @ 0x085F0C8C
 	.incbin "build/assets/lz77_raw/085F0C8C.bin.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_085F0DEC
-gLz77Asset_085F0DEC: @ 0x085F0DEC
+	.globl gPokenavLeftHeaderCool_Gfx
+gPokenavLeftHeaderCool_Gfx: @ 0x085F0DEC
 	.incbin "build/assets/lz77_raw/085F0DEC.bin.lz"
-	.globl gLz77Asset_085F0F00
-gLz77Asset_085F0F00: @ 0x085F0F00
+	.globl gPokenavLeftHeaderBeauty_Gfx
+gPokenavLeftHeaderBeauty_Gfx: @ 0x085F0F00
 	.incbin "build/assets/lz77_raw/085F0F00.bin.lz"
 	.byte 0x00
-	.globl gLz77Asset_085F1034
-gLz77Asset_085F1034: @ 0x085F1034
+	.globl gPokenavLeftHeaderCute_Gfx
+gPokenavLeftHeaderCute_Gfx: @ 0x085F1034
 	.incbin "build/assets/lz77_raw/085F1034.bin.lz"
 	.byte 0x00, 0x00
-	.globl gLz77Asset_085F116C
-gLz77Asset_085F116C: @ 0x085F116C
+	.globl gPokenavLeftHeaderSmart_Gfx
+gPokenavLeftHeaderSmart_Gfx: @ 0x085F116C
 	.incbin "build/assets/lz77_raw/085F116C.bin.lz"
 	.byte 0x00
-	.globl gLz77Asset_085F1288
-gLz77Asset_085F1288: @ 0x085F1288
+	.globl gPokenavLeftHeaderTough_Gfx
+gPokenavLeftHeaderTough_Gfx: @ 0x085F1288
 	.incbin "build/assets/lz77_raw/085F1288.bin.lz"
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085F13C8: pokenav_main_menu.s: LoopedTask_InitPokenavMenu
@@ -156,7 +156,7 @@ sPokenavMenuLeftHeaderSpriteSheet: @ 0x085F1428
 	@ analyzed canonical ROM range 0x085F1428-0x085F142F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085F1428 size=0x4 source=v53_repeated_layout_exact_elf_symbol
-	.4byte gLz77Asset_085F08B0
+	.4byte gPokenavLeftHeaderHoennMap_Gfx
 	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085F142C parent=sPokenavMenuLeftHeaderSpriteSheet sheetSize=0xC00 tag=2
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F142C size=0x4
 	.2byte 0xC00, 2 @ size, tag
@@ -166,7 +166,7 @@ sPokenavMenuLeftHeaderSpriteSheets: @ 0x085F1430
 	@ analyzed canonical ROM range 0x085F1430-0x085F145F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1430 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F02BC
+	.4byte gPokenavLeftHeaderMainMenu_Gfx
 	@ ANALYSIS: POKENAV_LEFT_HEADER_MENU_META size=0x4 addr=0x085F1434 parent=sPokenavMenuLeftHeaderSpriteSheets offset=0x4 tileOffset=32 paletteIndex=3
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F1434 size=0x4
 	.2byte 32, 3 @ tileOffset, paletteIndex
@@ -176,22 +176,22 @@ sPokenavMenuLeftHeaderSpriteSheets: @ 0x085F1430
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F143C size=0x4
 	.2byte 32, 1 @ tileOffset, paletteIndex
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1440 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F0598
+	.4byte gPokenavLeftHeaderRibbons_Gfx
 	@ ANALYSIS: POKENAV_LEFT_HEADER_MENU_META size=0x4 addr=0x085F1444 parent=sPokenavMenuLeftHeaderSpriteSheets offset=0x14 tileOffset=32 paletteIndex=2
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F1444 size=0x4
 	.2byte 32, 2 @ tileOffset, paletteIndex
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1448 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F0428
+	.4byte gPokenavLeftHeaderMatchCall_Gfx
 	@ ANALYSIS: POKENAV_LEFT_HEADER_MENU_META size=0x4 addr=0x085F144C parent=sPokenavMenuLeftHeaderSpriteSheets offset=0x1C tileOffset=32 paletteIndex=4
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F144C size=0x4
 	.2byte 32, 4 @ tileOffset, paletteIndex
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1450 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F08B0
+	.4byte gPokenavLeftHeaderHoennMap_Gfx
 	@ ANALYSIS: POKENAV_LEFT_HEADER_MENU_META size=0x4 addr=0x085F1454 parent=sPokenavMenuLeftHeaderSpriteSheets offset=0x24 tileOffset=32 paletteIndex=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F1454 size=0x4
 	.2byte 32, 0 @ tileOffset, paletteIndex
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1458 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F08B0
+	.4byte gPokenavLeftHeaderHoennMap_Gfx
 	@ ANALYSIS: POKENAV_LEFT_HEADER_MENU_META size=0x4 addr=0x085F145C parent=sPokenavMenuLeftHeaderSpriteSheets offset=0x2C tileOffset=64 paletteIndex=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F145C size=0x4
 	.2byte 64, 0 @ tileOffset, paletteIndex
@@ -201,37 +201,37 @@ sPokenavSubMenuLeftHeaderSpriteSheets: @ 0x085F1460
 	@ analyzed canonical ROM range 0x085F1460-0x085F14C7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1460 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F0B24
+	.4byte gPokenavLeftHeaderParty_Gfx
 	@ ANALYSIS: POKENAV_LEFT_HEADER_SUBMENU_PALETTE_INDEX size=0x4 addr=0x085F1464 parent=sPokenavSubMenuLeftHeaderSpriteSheets offset=0x4 paletteIndex=1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F1464 size=0x4
 	.4byte 1 @ paletteIndex
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1468 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F0C8C
+	.4byte gPokenavLeftHeaderSearch_Gfx
 	@ ANALYSIS: POKENAV_LEFT_HEADER_SUBMENU_PALETTE_INDEX size=0x4 addr=0x085F146C parent=sPokenavSubMenuLeftHeaderSpriteSheets offset=0xC paletteIndex=1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F146C size=0x4
 	.4byte 1 @ paletteIndex
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1470 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F0DEC
+	.4byte gPokenavLeftHeaderCool_Gfx
 	@ ANALYSIS: POKENAV_LEFT_HEADER_SUBMENU_PALETTE_INDEX size=0x4 addr=0x085F1474 parent=sPokenavSubMenuLeftHeaderSpriteSheets offset=0x14 paletteIndex=4
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F1474 size=0x4
 	.4byte 4 @ paletteIndex
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1478 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F0F00
+	.4byte gPokenavLeftHeaderBeauty_Gfx
 	@ ANALYSIS: POKENAV_LEFT_HEADER_SUBMENU_PALETTE_INDEX size=0x4 addr=0x085F147C parent=sPokenavSubMenuLeftHeaderSpriteSheets offset=0x1C paletteIndex=1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F147C size=0x4
 	.4byte 1 @ paletteIndex
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1480 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F1034
+	.4byte gPokenavLeftHeaderCute_Gfx
 	@ ANALYSIS: POKENAV_LEFT_HEADER_SUBMENU_PALETTE_INDEX size=0x4 addr=0x085F1484 parent=sPokenavSubMenuLeftHeaderSpriteSheets offset=0x24 paletteIndex=2
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F1484 size=0x4
 	.4byte 2 @ paletteIndex
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1488 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F116C
+	.4byte gPokenavLeftHeaderSmart_Gfx
 	@ ANALYSIS: POKENAV_LEFT_HEADER_SUBMENU_PALETTE_INDEX size=0x4 addr=0x085F148C parent=sPokenavSubMenuLeftHeaderSpriteSheets offset=0x2C paletteIndex=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085F148C size=0x4
 	.byte 0x00, 0x00, 0x00, 0x00
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1490 size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_085F1288
+	.4byte gPokenavLeftHeaderTough_Gfx
 	@ 4-byte alignment/unused zero before the spinning Pokenav sprite OAM.
 	.space 0x4, 0
 	.globl gSpinningPokenavSpriteOam
