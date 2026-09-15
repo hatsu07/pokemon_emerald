@@ -406,7 +406,7 @@
 	.include "data/pokemon/modules/data/easy_chat/easy_chat_group_voices/rom_582_a2_d_text.inc"
 	.include "data/slot_machine/tables_and_graphics.inc"
 	.include "data/pokemon/modules/slot_machine/slot_machine_data.inc"
-	.include "data/pokemon/modules/data/easy_chat/easy_chat_group_time/rom_5886_a4_text.inc"
+	.include "data/pokemon/modules/data/easy_chat/easy_chat_group_time/easy_chat_group_time_text.inc"
 	.include "data/contest_painting/graphics.inc"
 	.include "data/pokemon/modules/pokemon/starter_pokemon/starter_pokemon_sprite_positions.inc"
 	.include "data/wallclock/graphics.inc"
