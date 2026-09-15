@@ -228,30 +228,30 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_JP_107 @ OBJ_EVENT_GFX index 107
 	.4byte gObjectEventGraphicsInfo_JP_108 @ OBJ_EVENT_GFX index 108
 	.4byte gObjectEventGraphicsInfo_JP_109 @ OBJ_EVENT_GFX index 109
-	.4byte gObjectEventGraphicsInfo_JP_110 @ OBJ_EVENT_GFX index 110
-	.4byte gObjectEventGraphicsInfo_JP_111 @ OBJ_EVENT_GFX index 111
-	.4byte gObjectEventGraphicsInfo_JP_112 @ OBJ_EVENT_GFX index 112
-	.4byte gObjectEventGraphicsInfo_JP_113 @ OBJ_EVENT_GFX index 113
-	.4byte gObjectEventGraphicsInfo_JP_114 @ OBJ_EVENT_GFX index 114
-	.4byte gObjectEventGraphicsInfo_JP_115 @ OBJ_EVENT_GFX index 115
-	.4byte gObjectEventGraphicsInfo_JP_116 @ OBJ_EVENT_GFX index 116
-	.4byte gObjectEventGraphicsInfo_JP_117 @ OBJ_EVENT_GFX index 117
-	.4byte gObjectEventGraphicsInfo_JP_118 @ OBJ_EVENT_GFX index 118
-	.4byte gObjectEventGraphicsInfo_JP_119 @ OBJ_EVENT_GFX index 119
-	.4byte gObjectEventGraphicsInfo_JP_120 @ OBJ_EVENT_GFX index 120
-	.4byte gObjectEventGraphicsInfo_JP_121 @ OBJ_EVENT_GFX index 121
-	.4byte gObjectEventGraphicsInfo_JP_122 @ OBJ_EVENT_GFX index 122
-	.4byte gObjectEventGraphicsInfo_JP_123 @ OBJ_EVENT_GFX index 123
-	.4byte gObjectEventGraphicsInfo_JP_124 @ OBJ_EVENT_GFX index 124
-	.4byte gObjectEventGraphicsInfo_JP_125 @ OBJ_EVENT_GFX index 125
-	.4byte gObjectEventGraphicsInfo_JP_126 @ OBJ_EVENT_GFX index 126
-	.4byte gObjectEventGraphicsInfo_JP_127 @ OBJ_EVENT_GFX index 127
-	.4byte gObjectEventGraphicsInfo_JP_128 @ OBJ_EVENT_GFX index 128
-	.4byte gObjectEventGraphicsInfo_JP_129 @ OBJ_EVENT_GFX index 129
-	.4byte gObjectEventGraphicsInfo_JP_130 @ OBJ_EVENT_GFX index 130
-	.4byte gObjectEventGraphicsInfo_JP_131 @ OBJ_EVENT_GFX index 131
-	.4byte gObjectEventGraphicsInfo_JP_132 @ OBJ_EVENT_GFX index 132
-	.4byte gObjectEventGraphicsInfo_JP_133 @ OBJ_EVENT_GFX index 133
+	.4byte gObjectEventGraphicsInfo_Cameraman @ OBJ_EVENT_GFX index 110
+	.4byte gObjectEventGraphicsInfo_BrendanUnderwater @ OBJ_EVENT_GFX index 111
+	.4byte gObjectEventGraphicsInfo_MayUnderwater @ OBJ_EVENT_GFX index 112
+	.4byte gObjectEventGraphicsInfo_MovingBox @ OBJ_EVENT_GFX index 113
+	.4byte gObjectEventGraphicsInfo_CableCar @ OBJ_EVENT_GFX index 114
+	.4byte gObjectEventGraphicsInfo_Scientist2 @ OBJ_EVENT_GFX index 115
+	.4byte gObjectEventGraphicsInfo_DevonEmployee @ OBJ_EVENT_GFX index 116
+	.4byte gObjectEventGraphicsInfo_AquaMemberM @ OBJ_EVENT_GFX index 117
+	.4byte gObjectEventGraphicsInfo_AquaMemberF @ OBJ_EVENT_GFX index 118
+	.4byte gObjectEventGraphicsInfo_MagmaMemberM @ OBJ_EVENT_GFX index 119
+	.4byte gObjectEventGraphicsInfo_MagmaMemberF @ OBJ_EVENT_GFX index 120
+	.4byte gObjectEventGraphicsInfo_Sidney @ OBJ_EVENT_GFX index 121
+	.4byte gObjectEventGraphicsInfo_Phoebe @ OBJ_EVENT_GFX index 122
+	.4byte gObjectEventGraphicsInfo_Glacia @ OBJ_EVENT_GFX index 123
+	.4byte gObjectEventGraphicsInfo_Drake @ OBJ_EVENT_GFX index 124
+	.4byte gObjectEventGraphicsInfo_Roxanne @ OBJ_EVENT_GFX index 125
+	.4byte gObjectEventGraphicsInfo_Brawly @ OBJ_EVENT_GFX index 126
+	.4byte gObjectEventGraphicsInfo_Wattson @ OBJ_EVENT_GFX index 127
+	.4byte gObjectEventGraphicsInfo_Flannery @ OBJ_EVENT_GFX index 128
+	.4byte gObjectEventGraphicsInfo_Norman @ OBJ_EVENT_GFX index 129
+	.4byte gObjectEventGraphicsInfo_Winona @ OBJ_EVENT_GFX index 130
+	.4byte gObjectEventGraphicsInfo_Liza @ OBJ_EVENT_GFX index 131
+	.4byte gObjectEventGraphicsInfo_Tate @ OBJ_EVENT_GFX index 132
+	.4byte gObjectEventGraphicsInfo_Wallace @ OBJ_EVENT_GFX index 133
 	.4byte gObjectEventGraphicsInfo_JP_134 @ OBJ_EVENT_GFX index 134
 	.4byte gObjectEventGraphicsInfo_JP_135 @ OBJ_EVENT_GFX index 135
 	.4byte gObjectEventGraphicsInfo_JP_136 @ OBJ_EVENT_GFX index 136
