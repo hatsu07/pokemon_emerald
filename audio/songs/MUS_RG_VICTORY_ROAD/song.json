@@ -7,7 +7,7 @@
   "voiceGroup": "VoiceGroup_MUS_RG_VICTORY_ROAD",
   "source": {
     "kind": "m4a-macro",
-    "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_cf3_b0_text.inc",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/generated_song_include_block_04.inc",
     "songTable": "data/menus/modules/m4a/m4a_data.inc",
     "headerAddress": "0x088E7E6C"
   },

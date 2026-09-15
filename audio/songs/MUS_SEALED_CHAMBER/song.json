@@ -7,7 +7,7 @@
   "voiceGroup": "VoiceGroup_MUS_SEALED_CHAMBER",
   "source": {
     "kind": "m4a-macro",
-    "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_a1975_text.inc",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/generated_song_include_block_02.inc",
     "songTable": "data/menus/modules/m4a/m4a_data.inc",
     "headerAddress": "0x088AE4A4"
   },

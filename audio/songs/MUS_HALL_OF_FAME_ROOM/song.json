@@ -7,7 +7,7 @@
   "voiceGroup": "VoiceGroup_MUS_HALL_OF_FAME_ROOM",
   "source": {
     "kind": "m4a-macro",
-    "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/rom_8_b077_f_text.inc",
+    "file": "data/battle/modules/data/easy_chat/easy_chat_group_voices/generated_song_include_block_03.inc",
     "songTable": "data/menus/modules/m4a/m4a_data.inc",
     "headerAddress": "0x088B3730"
   },
