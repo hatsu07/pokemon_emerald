@@ -88,7 +88,7 @@ sSubspriteTable_NextTurn: @ 0x08560AE4
 	@ pointer/nullable table
 	.4byte 0x00000002 @ +0x0
 	.4byte sSpriteTemplates_NextTurn + 0x60 @ +0x4
-	.4byte gMoveLz77Data_Rom_C192AC @ +0x8
+	.4byte gContestFaces_Gfx @ +0x8
 	.4byte 0xABE10180 @ +0xC
 	.4byte 0x40000000 @ +0x10
 	.4byte 0 @ +0x14

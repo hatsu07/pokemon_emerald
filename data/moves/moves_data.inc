@@ -244,7 +244,6 @@ BattleInterface_BallStatusBarPal:
   .byte 0x22, 0x73, 0x06, 0x00, 0x23, 0x73, 0x06, 0x00, 0x38, 0x73, 0x06, 0x00, 0x82, 0x73, 0x06, 0x00
   .byte 0x82, 0x73, 0x06, 0x00, 0x38, 0x74, 0x06, 0x00, 0x23, 0x88, 0x05, 0x00, 0x42, 0x67, 0x00, 0x00
 
-gMoveLz77Data_Rom_C12AA4:
 	@ ANALYSIS: SOURCE_RANGE offset=0xC12AA4, size=0x33E4
 	.globl gBattleInterfaceGfx_UnusedWindow3
 gBattleInterfaceGfx_UnusedWindow3:
@@ -376,7 +375,6 @@ gJPContestBgTilemap:
 gJPContestWindowsTilemap:
 	.incbin "build/graphics/contest/japanese/exact_lz/windows.tilemap.lz"
 	@ 0xC12AA4 - 0xC15E87
-gMoveLz77Data_Rom_C15E88:
 	@ ANALYSIS: SOURCE_RANGE offset=0xC15E88, size=0x3424
 	.globl gJPContestGfx2
 gJPContestGfx2:
@@ -406,7 +404,6 @@ gContestInterfaceGfx:
 gContestAudienceGfx:
 	.incbin "build/graphics/contest/exact_lz/audience.gfx.lz"
 	@ 0xC15E88 - 0xC192AB
-gMoveLz77Data_Rom_C192AC:
 	@ ANALYSIS: SOURCE_RANGE offset=0xC192AC, size=0x304C
 	.globl gContestFaces_Gfx
 gContestFaces_Gfx:
@@ -614,7 +611,6 @@ gBattleAnimSpritePal_BlueRing:
 gBattleAnimSpriteGfx_GreenLightWall:
 	.incbin "build/graphics/battle_anims/sprites/exact_lz/green_light_wall.gfx.lz"
 	@ 0xC192AC - 0xC1C2F7
-gMoveLz77Data_Rom_C1C2F8:
 	@ ANALYSIS: SOURCE_RANGE offset=0xC1C2F8, size=0x2EF4
 	.globl gBattleAnimSpritePal_GreenLightWall
 gBattleAnimSpritePal_GreenLightWall:
@@ -767,7 +763,6 @@ gBattleAnimSpritePal_Eye:
 gBattleAnimSpriteGfx_Tendrils:
 	.incbin "build/graphics/battle_anims/sprites/exact_lz/tendrils.gfx.lz"
 	@ 0xC1C2F8 - 0xC1F1EB
-gMoveLz77Data_Rom_C1F1EC:
 	@ ANALYSIS: SOURCE_RANGE offset=0xC1F1EC, size=0x2F38
 	.globl gBattleAnimSpritePal_Tendrils
 gBattleAnimSpritePal_Tendrils:
@@ -893,7 +888,6 @@ gBattleAnimSpritePal_WarmRock:
 gBattleAnimSpriteGfx_PunchImpact:
 	.incbin "build/graphics/battle_anims/sprites/exact_lz/punch_impact.gfx.lz"
 	@ 0xC1F1EC - 0xC22123
-gMoveLz77Data_Rom_C22124:
 	@ ANALYSIS: SOURCE_RANGE offset=0xC22124, size=0x312C
 	.globl gBattleAnimSpritePal_PunchImpact
 gBattleAnimSpritePal_PunchImpact:
@@ -1028,7 +1022,6 @@ gBattleAnimSpritePal_Devil:
 gBattleAnimSpriteGfx_Devil:
 	.incbin "build/graphics/battle_anims/sprites/exact_lz/devil.gfx.lz"
 	@ 0xC22124 - 0xC2524F
-gMoveLz77Data_Rom_C25250:
 	@ ANALYSIS: SOURCE_RANGE offset=0xC25250, size=0x31C0
 	.globl gBattleAnimSpriteGfx_Swipe
 gBattleAnimSpriteGfx_Swipe:
@@ -1106,7 +1099,6 @@ gBattleAnimSpritePal_MilkBottle:
 gBattleAnimSpriteGfx_WispFire:
 	.incbin "build/graphics/battle_anims/sprites/exact_lz/wisp_fire.gfx.lz"
 	@ 0xC25250 - 0xC2840F
-gMoveLz77Data_Rom_C28410:
 	@ ANALYSIS: SOURCE_RANGE offset=0xC28410, size=0x2CF0
 	.globl gBattleAnimSpritePal_WispOrb
 gBattleAnimSpritePal_WispOrb:
@@ -1202,7 +1194,6 @@ gBattleAnimBgTilemap_GuillotinePlayer:
 gBattleAnimBgTilemap_GuillotineContests:
 	.incbin "build/graphics/battle_anims/backgrounds/exact_lz/guillotine_contests.tilemap.lz"
 	@ 0xC28410 - 0xC2B0FF
-gMoveLz77Data_Rom_C2B100:
 	@ ANALYSIS: SOURCE_RANGE offset=0xC2B100, size=0x2B0C
 	.globl gBattleAnimBgImage_Guillotine
 gBattleAnimBgImage_Guillotine:
@@ -1280,7 +1271,6 @@ gStatAnim_Increase_Tilemap:
 gStatAnim_Decrease_Tilemap:
 	.incbin "build/graphics/battle_anims/stat_change/exact_lz/decrease.tilemap.lz"
 	@ 0xC2B100 - 0xC2DC0B
-gMoveLz77Data_Rom_C2DC0C:
 	@ ANALYSIS: SOURCE_RANGE offset=0xC2DC0C, size=0x2138
 	.globl gStatAnim_Defense_Pal
 gStatAnim_Defense_Pal:
