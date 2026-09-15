@@ -9797,7 +9797,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_SURF_Voice45",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 304,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_SURF_Voice45.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_SURF_Voice45.wav",
@@ -9819,7 +9819,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice10",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 310,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice10.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice10.wav",
@@ -9841,7 +9841,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice15",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 316,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice15.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice15.wav",
@@ -9863,7 +9863,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice18",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 322,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice18.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice18.wav",
@@ -9885,7 +9885,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice22",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 328,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice22.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice22.wav",
@@ -9907,7 +9907,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_UNDERWATER_Voice23",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 334,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_UNDERWATER_Voice23.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_UNDERWATER_Voice23.wav",
@@ -9929,7 +9929,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice26",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 340,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice26.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice26.wav",
@@ -9951,7 +9951,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice29",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 346,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice29.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice29.wav",
@@ -9973,7 +9973,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice02",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 352,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice02.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice02.wav",
@@ -9995,7 +9995,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice36",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 358,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice36.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice36.wav",
@@ -10017,7 +10017,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice38",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 364,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice38.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice38.wav",
@@ -10039,7 +10039,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 370,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice14.wav",
@@ -10061,7 +10061,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice41",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 376,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice41.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice41.wav",
@@ -10083,7 +10083,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Hoenn_MuseumTowerCaveSharedLayer_Voice35",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 382,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_Hoenn_MuseumTowerCaveSharedLayer_Voice35.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_Hoenn_MuseumTowerCaveSharedLayer_Voice35.wav",
@@ -10105,7 +10105,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 388,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_ROUTE110_Voice46.wav",
@@ -10127,7 +10127,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 394,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_Hoenn_Jingles_Voice13.wav",
@@ -10149,7 +10149,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_CONTEST_LOBBY_Voice125",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 400,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_CONTEST_LOBBY_Voice125.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_CONTEST_LOBBY_Voice125.wav",
@@ -10171,7 +10171,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice63",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 406,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice63.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice63.wav",
@@ -10193,7 +10193,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 412,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_MUS_PETALBURG_Voice56.wav",
@@ -10215,7 +10215,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice122",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 418,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice122.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice122.wav",
@@ -10237,7 +10237,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice123",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 424,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice123.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice123.wav",
@@ -10259,7 +10259,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice124",
-      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_rom_6_ad436_text.inc",
+      "source": "data/pokemon/modules/pokemon_sprite_visualizer/8084_pokemon_sprite_visualizer_text.inc",
       "source_line": 430,
       "source_bin": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice124.bin",
       "wav": "audio/direct_sound/8084_rom_6_ad436_text/DirectSoundWaveData_Instrument_SE_FieldBattleAndMoves_Voice124.wav",
@@ -10281,7 +10281,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice07",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 91,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice07.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice07.wav",
@@ -10303,7 +10303,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 97,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice09.wav",
@@ -10325,7 +10325,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice10",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 103,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice10.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice10.wav",
@@ -10347,7 +10347,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 109,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice11.wav",
@@ -10369,7 +10369,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice12",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 115,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice12.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice12.wav",
@@ -10391,7 +10391,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice13",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 121,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice13.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice13.wav",
@@ -10413,7 +10413,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice17",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 127,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice17.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice17.wav",
@@ -10435,7 +10435,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice24",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 133,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice24.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice24.wav",
@@ -10457,7 +10457,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice25",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 139,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice25.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice25.wav",
@@ -10479,7 +10479,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice26",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 145,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice26.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice26.wav",
@@ -10501,7 +10501,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 151,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice28.wav",
@@ -10523,7 +10523,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 157,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice33.wav",
@@ -10545,7 +10545,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 163,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice35.wav",
@@ -10567,7 +10567,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice36",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 169,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice36.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice36.wav",
@@ -10589,7 +10589,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice37",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 175,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice37.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice37.wav",
@@ -10611,7 +10611,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 181,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice41.wav",
@@ -10633,7 +10633,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice53",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 187,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice53.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_CommonSamples_Voice53.wav",
@@ -10655,7 +10655,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice02",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 193,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice02.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice02.wav",
@@ -10677,7 +10677,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice07",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 199,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice07.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice07.wav",
@@ -10699,7 +10699,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 205,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice26.wav",
@@ -10721,7 +10721,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice29",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 211,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice29.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice29.wav",
@@ -10743,7 +10743,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice32",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 217,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice32.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice32.wav",
@@ -10765,7 +10765,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice33",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 223,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice33.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice33.wav",
@@ -10787,7 +10787,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice34",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 229,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice34.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_BattleFrontier_ArenaPikeSamples_Voice34.wav",
@@ -10809,7 +10809,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice00",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 235,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice00.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice00.wav",
@@ -10831,7 +10831,7 @@
     },
     {
       "label": "DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice01",
-      "source": "data/pokemon/modules/pokemon_summary_screen/8078_rom_64_c8_fc_text.inc",
+      "source": "data/pokemon/modules/pokemon_summary_screen/8078_pokemon_summary_screen_text.inc",
       "source_line": 241,
       "source_bin": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice01.bin",
       "wav": "audio/direct_sound/8078_rom_64_c8_fc_text/DirectSoundWaveData_Instrument_Common_MelodicKeySplit_Voice01.wav",
