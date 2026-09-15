@@ -798,7 +798,7 @@
 	.include "data/pokemon/modules/pokemon_storage_system/pokemon_storage_system_data.inc"
 	.set .L__inc_fragment_select_408eedb34782, 3
 	.include "data/pokemon/modules/pokemon_storage_system/pokemon_storage_system_data.inc"
-	.include "data/menus/modules/data/script_menu/rom_5_cb3_b7_text.inc"
+	.include "data/menus/modules/data/script_menu/script_menu_g_pokemon_storage_menu_text_jump_text.inc"
 	.set .L__inc_fragment_select_491dfd6fddc3, 4
 	.include "data/menus/modules/data/party_menu/party_menu_text.inc"
 	.set .L__inc_fragment_select_408eedb34782, 4
