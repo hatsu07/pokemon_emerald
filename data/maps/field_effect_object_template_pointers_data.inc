@@ -3235,41 +3235,41 @@ gObjectEventGraphicsInfo_Scientist1: @ 0x084E2444
 	.globl gObjectEventGraphicsInfo_Lass
 gObjectEventGraphicsInfo_Lass: @ 0x084E2468
 	object_event_graphics_info 0xFFFF, 0x1106, 0x11FF, 0x0100, 16, 32, 0x15, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Lass, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_048
-gObjectEventGraphicsInfo_JP_048: @ 0x084E248C
+	.globl gObjectEventGraphicsInfo_Gentleman
+gObjectEventGraphicsInfo_Gentleman: @ 0x084E248C
 	object_event_graphics_info 0xFFFF, 0x1105, 0x11FF, 0x0100, 16, 32, 0x14, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Gentleman, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_049
-gObjectEventGraphicsInfo_JP_049: @ 0x084E24B0
+	.globl gObjectEventGraphicsInfo_Sailor
+gObjectEventGraphicsInfo_Sailor: @ 0x084E24B0
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0100, 16, 32, 0x12, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Sailor, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_050
-gObjectEventGraphicsInfo_JP_050: @ 0x084E24D4
+	.globl gObjectEventGraphicsInfo_Fisherman
+gObjectEventGraphicsInfo_Fisherman: @ 0x084E24D4
 	object_event_graphics_info 0xFFFF, 0x1104, 0x11FF, 0x0100, 16, 32, 0x13, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Fisherman, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_051
-gObjectEventGraphicsInfo_JP_051: @ 0x084E24F8
+	.globl gObjectEventGraphicsInfo_RunningTriathleteM
+gObjectEventGraphicsInfo_RunningTriathleteM: @ 0x084E24F8
 	object_event_graphics_info 0xFFFF, 0x1106, 0x11FF, 0x0100, 16, 32, 0x15, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_RunningTriathleteM, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_052
-gObjectEventGraphicsInfo_JP_052: @ 0x084E251C
+	.globl gObjectEventGraphicsInfo_RunningTriathleteF
+gObjectEventGraphicsInfo_RunningTriathleteF: @ 0x084E251C
 	object_event_graphics_info 0xFFFF, 0x1104, 0x11FF, 0x0100, 16, 32, 0x13, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_RunningTriathleteF, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_053
-gObjectEventGraphicsInfo_JP_053: @ 0x084E2540
+	.globl gObjectEventGraphicsInfo_TuberF
+gObjectEventGraphicsInfo_TuberF: @ 0x084E2540
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0080, 16, 16, 0x12, 1, sObjectEventOam_16x16, sObjectEventSubspriteTables_16x16, sObjectEventAnimTable_084E1554, sSpriteFrameImages_TuberF, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_054
-gObjectEventGraphicsInfo_JP_054: @ 0x084E2564
+	.globl gObjectEventGraphicsInfo_TuberM
+gObjectEventGraphicsInfo_TuberM: @ 0x084E2564
 	object_event_graphics_info 0xFFFF, 0x1104, 0x11FF, 0x0080, 16, 16, 0x13, 1, sObjectEventOam_16x16, sObjectEventSubspriteTables_16x16, sObjectEventAnimTable_084E1554, sSpriteFrameImages_TuberM, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_055
-gObjectEventGraphicsInfo_JP_055: @ 0x084E2588
+	.globl gObjectEventGraphicsInfo_Hiker
+gObjectEventGraphicsInfo_Hiker: @ 0x084E2588
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0100, 16, 32, 0x12, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Hiker, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_056
-gObjectEventGraphicsInfo_JP_056: @ 0x084E25AC
+	.globl gObjectEventGraphicsInfo_CyclingTriathleteM
+gObjectEventGraphicsInfo_CyclingTriathleteM: @ 0x084E25AC
 	object_event_graphics_info 0xFFFF, 0x1105, 0x11FF, 0x0200, 32, 32, 0x14, 2, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E173C, sSpriteFrameImages_CyclingTriathleteM, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_057
-gObjectEventGraphicsInfo_JP_057: @ 0x084E25D0
+	.globl gObjectEventGraphicsInfo_CyclingTriathleteF
+gObjectEventGraphicsInfo_CyclingTriathleteF: @ 0x084E25D0
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0200, 32, 32, 0x12, 2, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E173C, sSpriteFrameImages_CyclingTriathleteF, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_058
-gObjectEventGraphicsInfo_JP_058: @ 0x084E25F4
+	.globl gObjectEventGraphicsInfo_Nurse
+gObjectEventGraphicsInfo_Nurse: @ 0x084E25F4
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0100, 16, 32, 0x12, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E183C, sSpriteFrameImages_Nurse, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_059
-gObjectEventGraphicsInfo_JP_059: @ 0x084E2618
+	.globl gObjectEventGraphicsInfo_ItemBall
+gObjectEventGraphicsInfo_ItemBall: @ 0x084E2618
 	object_event_graphics_info 0xFFFF, 0x1105, 0x11FF, 0x0080, 16, 16, 0x44, 0, sObjectEventOam_16x16, sObjectEventSubspriteTables_16x16, sObjectEventAnimTable_084E1500, sSpriteFrameImages_ItemBall, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_JP_060
 gObjectEventGraphicsInfo_JP_060: @ 0x084E263C
@@ -3280,23 +3280,23 @@ gObjectEventGraphicsInfo_JP_061: @ 0x084E2660
 	.globl gObjectEventGraphicsInfo_JP_062
 gObjectEventGraphicsInfo_JP_062: @ 0x084E2684
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0100, 16, 32, 0x42, 0, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1894, sSpriteFrameImages_BerryTree_Pecha, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_064
-gObjectEventGraphicsInfo_JP_064: @ 0x084E26A8
+	.globl gObjectEventGraphicsInfo_ProfBirch
+gObjectEventGraphicsInfo_ProfBirch: @ 0x084E26A8
 	object_event_graphics_info 0xFFFF, 0x1105, 0x11FF, 0x0100, 16, 32, 0x14, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_ProfBirch, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_065
-gObjectEventGraphicsInfo_JP_065: @ 0x084E26CC
+	.globl gObjectEventGraphicsInfo_Man4
+gObjectEventGraphicsInfo_Man4: @ 0x084E26CC
 	object_event_graphics_info 0xFFFF, 0x1106, 0x11FF, 0x0100, 16, 32, 0x15, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Man4, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_066
-gObjectEventGraphicsInfo_JP_066: @ 0x084E26F0
+	.globl gObjectEventGraphicsInfo_Man5
+gObjectEventGraphicsInfo_Man5: @ 0x084E26F0
 	object_event_graphics_info 0xFFFF, 0x1104, 0x11FF, 0x0100, 16, 32, 0x13, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Man5, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_067
-gObjectEventGraphicsInfo_JP_067: @ 0x084E2714
+	.globl gObjectEventGraphicsInfo_ReporterM
+gObjectEventGraphicsInfo_ReporterM: @ 0x084E2714
 	object_event_graphics_info 0xFFFF, 0x1106, 0x11FF, 0x0100, 16, 32, 0x15, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_ReporterM, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_068
-gObjectEventGraphicsInfo_JP_068: @ 0x084E2738
+	.globl gObjectEventGraphicsInfo_ReporterF
+gObjectEventGraphicsInfo_ReporterF: @ 0x084E2738
 	object_event_graphics_info 0xFFFF, 0x1106, 0x11FF, 0x0100, 16, 32, 0x15, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_ReporterF, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_069
-gObjectEventGraphicsInfo_JP_069: @ 0x084E275C
+	.globl gObjectEventGraphicsInfo_MauvilleOldMan1
+gObjectEventGraphicsInfo_MauvilleOldMan1: @ 0x084E275C
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0100, 16, 32, 0x12, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_MauvilleOldMan1, gDummySpriteAffineAnimTable
 	.globl gMauvilleOldManGraphicsInfo_JP_01
 gMauvilleOldManGraphicsInfo_JP_01: @ 0x084E2780
@@ -3790,11 +3790,11 @@ gObjectEventGraphicsInfo_JP_232: @ 0x084E3E48
 	.globl gObjectEventGraphicsInfo_JP_233
 gObjectEventGraphicsInfo_JP_233: @ 0x084E3E6C
 	object_event_graphics_info 0xFFFF, 0x111F, 0x11FF, 0x0200, 32, 32, 0x5A, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1500, sSpriteFrameImages_BirthIslandStone, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_070
-gObjectEventGraphicsInfo_JP_070: @ 0x084E3E90
+	.globl gObjectEventGraphicsInfo_Anabel
+gObjectEventGraphicsInfo_Anabel: @ 0x084E3E90
 	object_event_graphics_info 0xFFFF, 0x1106, 0x11FF, 0x0100, 16, 32, 0x15, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Anabel, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_071
-gObjectEventGraphicsInfo_JP_071: @ 0x084E3EB4
+	.globl gObjectEventGraphicsInfo_Tucker
+gObjectEventGraphicsInfo_Tucker: @ 0x084E3EB4
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0100, 16, 32, 0x12, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Tucker, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_JP_072
 gObjectEventGraphicsInfo_JP_072: @ 0x084E3ED8

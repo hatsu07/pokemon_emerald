@@ -166,30 +166,30 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_Beauty @ OBJ_EVENT_GFX index 45
 	.4byte gObjectEventGraphicsInfo_Scientist1 @ OBJ_EVENT_GFX index 46
 	.4byte gObjectEventGraphicsInfo_Lass @ OBJ_EVENT_GFX index 47
-	.4byte gObjectEventGraphicsInfo_JP_048 @ OBJ_EVENT_GFX index 48
-	.4byte gObjectEventGraphicsInfo_JP_049 @ OBJ_EVENT_GFX index 49
-	.4byte gObjectEventGraphicsInfo_JP_050 @ OBJ_EVENT_GFX index 50
-	.4byte gObjectEventGraphicsInfo_JP_051 @ OBJ_EVENT_GFX index 51
-	.4byte gObjectEventGraphicsInfo_JP_052 @ OBJ_EVENT_GFX index 52
-	.4byte gObjectEventGraphicsInfo_JP_053 @ OBJ_EVENT_GFX index 53
-	.4byte gObjectEventGraphicsInfo_JP_054 @ OBJ_EVENT_GFX index 54
-	.4byte gObjectEventGraphicsInfo_JP_055 @ OBJ_EVENT_GFX index 55
-	.4byte gObjectEventGraphicsInfo_JP_056 @ OBJ_EVENT_GFX index 56
-	.4byte gObjectEventGraphicsInfo_JP_057 @ OBJ_EVENT_GFX index 57
-	.4byte gObjectEventGraphicsInfo_JP_058 @ OBJ_EVENT_GFX index 58
-	.4byte gObjectEventGraphicsInfo_JP_059 @ OBJ_EVENT_GFX index 59
+	.4byte gObjectEventGraphicsInfo_Gentleman @ OBJ_EVENT_GFX index 48
+	.4byte gObjectEventGraphicsInfo_Sailor @ OBJ_EVENT_GFX index 49
+	.4byte gObjectEventGraphicsInfo_Fisherman @ OBJ_EVENT_GFX index 50
+	.4byte gObjectEventGraphicsInfo_RunningTriathleteM @ OBJ_EVENT_GFX index 51
+	.4byte gObjectEventGraphicsInfo_RunningTriathleteF @ OBJ_EVENT_GFX index 52
+	.4byte gObjectEventGraphicsInfo_TuberF @ OBJ_EVENT_GFX index 53
+	.4byte gObjectEventGraphicsInfo_TuberM @ OBJ_EVENT_GFX index 54
+	.4byte gObjectEventGraphicsInfo_Hiker @ OBJ_EVENT_GFX index 55
+	.4byte gObjectEventGraphicsInfo_CyclingTriathleteM @ OBJ_EVENT_GFX index 56
+	.4byte gObjectEventGraphicsInfo_CyclingTriathleteF @ OBJ_EVENT_GFX index 57
+	.4byte gObjectEventGraphicsInfo_Nurse @ OBJ_EVENT_GFX index 58
+	.4byte gObjectEventGraphicsInfo_ItemBall @ OBJ_EVENT_GFX index 59
 	.4byte gObjectEventGraphicsInfo_JP_060 @ OBJ_EVENT_GFX index 60
 	.4byte gObjectEventGraphicsInfo_JP_061 @ OBJ_EVENT_GFX index 61
 	.4byte gObjectEventGraphicsInfo_JP_062 @ OBJ_EVENT_GFX index 62
 	.4byte gObjectEventGraphicsInfo_JP_063 @ OBJ_EVENT_GFX index 63
-	.4byte gObjectEventGraphicsInfo_JP_064 @ OBJ_EVENT_GFX index 64
-	.4byte gObjectEventGraphicsInfo_JP_065 @ OBJ_EVENT_GFX index 65
-	.4byte gObjectEventGraphicsInfo_JP_066 @ OBJ_EVENT_GFX index 66
-	.4byte gObjectEventGraphicsInfo_JP_067 @ OBJ_EVENT_GFX index 67
-	.4byte gObjectEventGraphicsInfo_JP_068 @ OBJ_EVENT_GFX index 68
-	.4byte gObjectEventGraphicsInfo_JP_069 @ OBJ_EVENT_GFX index 69
-	.4byte gObjectEventGraphicsInfo_JP_070 @ OBJ_EVENT_GFX index 70
-	.4byte gObjectEventGraphicsInfo_JP_071 @ OBJ_EVENT_GFX index 71
+	.4byte gObjectEventGraphicsInfo_ProfBirch @ OBJ_EVENT_GFX index 64
+	.4byte gObjectEventGraphicsInfo_Man4 @ OBJ_EVENT_GFX index 65
+	.4byte gObjectEventGraphicsInfo_Man5 @ OBJ_EVENT_GFX index 66
+	.4byte gObjectEventGraphicsInfo_ReporterM @ OBJ_EVENT_GFX index 67
+	.4byte gObjectEventGraphicsInfo_ReporterF @ OBJ_EVENT_GFX index 68
+	.4byte gObjectEventGraphicsInfo_MauvilleOldMan1 @ OBJ_EVENT_GFX index 69
+	.4byte gObjectEventGraphicsInfo_Anabel @ OBJ_EVENT_GFX index 70
+	.4byte gObjectEventGraphicsInfo_Tucker @ OBJ_EVENT_GFX index 71
 	.4byte gObjectEventGraphicsInfo_JP_072 @ OBJ_EVENT_GFX index 72
 	.4byte gObjectEventGraphicsInfo_JP_073 @ OBJ_EVENT_GFX index 73
 	.4byte gObjectEventGraphicsInfo_JP_074 @ OBJ_EVENT_GFX index 74
@@ -361,7 +361,7 @@ gObjectEventGraphicsInfoPointers:
 	.globl gMauvilleOldManGraphicsInfoPointers
 gMauvilleOldManGraphicsInfoPointers: @ 0x084DDE30
 	@ 7-entry Mauville old-man graphics-info selector table.
-	.4byte gObjectEventGraphicsInfo_JP_069 @ MAUVILLE_MAN_BARD
+	.4byte gObjectEventGraphicsInfo_MauvilleOldMan1 @ MAUVILLE_MAN_BARD
 	.4byte gMauvilleOldManGraphicsInfo_JP_01 @ MAUVILLE_MAN_HIPSTER
 	.4byte gMauvilleOldManGraphicsInfo_JP_02 @ MAUVILLE_MAN_TRADER
 	.4byte gMauvilleOldManGraphicsInfo_JP_03 @ MAUVILLE_MAN_STORYTELLER
