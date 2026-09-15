@@ -345,7 +345,6 @@ extern void Task_EReader(u8 taskId);
 
 // eリーダータスク状態ベースアドレス
 #define EREADER_TASK_STATE_BASE 0x03005B68
-#define EREADER_TASK_CALLBACK_PTR 0x081D4705
 
 // eリーダータスク状態構造体
 struct EReaderTaskState
@@ -369,7 +368,7 @@ struct EReaderTaskState
 // eリーダータスクを追加する
 void task_add_00_ereader(void)
 {
-    u8 taskId = CreateTask((void (*)(u8))EREADER_TASK_CALLBACK_PTR, 0);
+    u8 taskId = CreateTask(Task_EReader, 0);
     struct EReaderTaskState *state =
         &((struct EReaderTaskState *)EREADER_TASK_STATE_BASE)[taskId];
     u16 zero16 = 0;
