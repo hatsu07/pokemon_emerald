@@ -330,7 +330,7 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_Pikachu @ OBJ_EVENT_GFX index 209
 	.4byte gObjectEventGraphicsInfo_Azumarill @ OBJ_EVENT_GFX index 210
 	.4byte gObjectEventGraphicsInfo_Wingull @ OBJ_EVENT_GFX index 211
-	.4byte gObjectEventGraphicsInfo_JP_212 @ OBJ_EVENT_GFX index 212
+	.4byte gObjectEventGraphicsInfo_KecleonBridgeShadow @ OBJ_EVENT_GFX index 212
 	.4byte gObjectEventGraphicsInfo_TuberMSwimming @ OBJ_EVENT_GFX index 213
 	.4byte gObjectEventGraphicsInfo_Azurill @ OBJ_EVENT_GFX index 214
 	.4byte gObjectEventGraphicsInfo_Mom @ OBJ_EVENT_GFX index 215

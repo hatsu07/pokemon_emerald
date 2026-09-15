@@ -3733,8 +3733,8 @@ gObjectEventGraphicsInfo_Azumarill: @ 0x084E3B9C
 	.globl gObjectEventGraphicsInfo_Wingull
 gObjectEventGraphicsInfo_Wingull: @ 0x084E3BC0
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0080, 16, 16, 0x12, 1, sObjectEventOam_16x16, sObjectEventSubspriteTables_16x16, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Wingull, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_212
-gObjectEventGraphicsInfo_JP_212: @ 0x084E3BE4
+	.globl gObjectEventGraphicsInfo_KecleonBridgeShadow
+gObjectEventGraphicsInfo_KecleonBridgeShadow: @ 0x084E3BE4
 	object_event_graphics_info 0xFFFF, 0x1105, 0x1102, 0x0080, 16, 16, 0x1A, 1, sObjectEventOam_16x16, sObjectEventSubspriteTables_16x16, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Kecleon, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_TuberMSwimming
 gObjectEventGraphicsInfo_TuberMSwimming: @ 0x084E3C08
