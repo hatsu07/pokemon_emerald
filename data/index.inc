@@ -441,7 +441,7 @@
 	.include "data/battle/modules/battle_message/battle_message_text.inc"
 	.set .L__inc_fragment_select_d31dea23abe1, 2
 	.include "data/battle/modules/battle_message/battle_message_text.inc"
-	.include "data/menus/modules/data/script_menu/rom_5_a9783_text.inc"
+	.include "data/menus/modules/data/script_menu/script_menu_g_battle_string_jp_itdoesntaffect_text.inc"
 	.set .L__inc_fragment_select_d31dea23abe1, 3
 	.include "data/battle/modules/battle_message/battle_message_text.inc"
 	.set .L__inc_fragment_select_bbed4fda48c1, 4
