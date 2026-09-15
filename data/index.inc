@@ -537,7 +537,7 @@
 	.include "data/moves/modules/move_relearner/move_relearner_data.inc"
 	.set .L__inc_fragment_select_7d1b860d3ed6, 1
 	.include "data/moves/modules/strings/strings_data.inc"
-	.include "data/moves/modules/strings/rom_5_adac9_text.inc"
+	.include "data/moves/modules/strings/strings_move_relearner_give_up_text.inc"
 	.include "data/moves/move_relearner_contest_ui_data.inc"
 	.include "data/moves/roamer_data.inc"
 	.include "data/battle_frontier/frontier_trainers.inc"
