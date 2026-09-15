@@ -164,10 +164,9 @@ gMapConnections_MossdeepCity: @ 0x0845EC08
 	@ struct MapConnections
 	semantic_map_connections 3, gMapConnection_MossdeepCity_North_Route125
 
-UnusedMapConnections_JP_0845EC10: @ 0x0845EC10
-	@ unreferenced zero-count MapConnections placeholder
-	.4byte 0
-	.4byte UnusedMapConnections_JP_0845EC10
+sUnusedMapConnections_SootopolisCity: @ 0x0845EC10
+	@ SootopolisCity's map header uses a null connections pointer; this zero-count placeholder is unreferenced.
+	semantic_map_connections 0, sUnusedMapConnections_SootopolisCity
 
 gMapConnection_EverGrandeCity_West_Route128: @ 0x0845EC18
 	@ struct MapConnection
