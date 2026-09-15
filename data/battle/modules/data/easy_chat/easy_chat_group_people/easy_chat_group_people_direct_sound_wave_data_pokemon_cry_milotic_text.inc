@@ -5,373 +5,373 @@
 DirectSoundWaveData_PokemonCry_Milotic: @ 0x0881A1BC
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00004C03
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Milotic.bin" @ 10036 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Milotic.bin" @ 10036 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Absol
 DirectSoundWaveData_PokemonCry_Absol: @ 0x0881C900
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001435
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Absol.bin" @ 2668 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Absol.bin" @ 2668 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Meditite
 DirectSoundWaveData_PokemonCry_Meditite: @ 0x0881D37C
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00000F9B
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Meditite.bin" @ 2064 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Meditite.bin" @ 2064 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Medicham
 DirectSoundWaveData_PokemonCry_Medicham: @ 0x0881DB9C
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001FE3
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Medicham.bin" @ 4212 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Medicham.bin" @ 4212 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Spheal
 DirectSoundWaveData_PokemonCry_Spheal: @ 0x0881EC20
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00000AEE
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Spheal.bin" @ 1444 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Spheal.bin" @ 1444 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Sealeo
 DirectSoundWaveData_PokemonCry_Sealeo: @ 0x0881F1D4
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x000016D6
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Sealeo.bin" @ 3016 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Sealeo.bin" @ 3016 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Walrein
 DirectSoundWaveData_PokemonCry_Walrein: @ 0x0881FDAC
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00004640
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Walrein.bin" @ 9276 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Walrein.bin" @ 9276 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Clamperl
 DirectSoundWaveData_PokemonCry_Clamperl: @ 0x088221F8
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00002363
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Clamperl.bin" @ 4672 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Clamperl.bin" @ 4672 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Huntail
 DirectSoundWaveData_PokemonCry_Huntail: @ 0x08823448
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001EB6
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Huntail.bin" @ 4056 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Huntail.bin" @ 4056 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Gorebyss
 DirectSoundWaveData_PokemonCry_Gorebyss: @ 0x08824430
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00002B55
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Gorebyss.bin" @ 5724 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Gorebyss.bin" @ 5724 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Lileep
 DirectSoundWaveData_PokemonCry_Lileep: @ 0x08825A9C
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001294
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Lileep.bin" @ 2456 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Lileep.bin" @ 2456 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Cradily
 DirectSoundWaveData_PokemonCry_Cradily: @ 0x08826444
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x0000387C
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Cradily.bin" @ 7456 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Cradily.bin" @ 7456 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Anorith
 DirectSoundWaveData_PokemonCry_Anorith: @ 0x08828174
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001693
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Anorith.bin" @ 2984 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Anorith.bin" @ 2984 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Armaldo
 DirectSoundWaveData_PokemonCry_Armaldo: @ 0x08828D2C
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00002C21
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Armaldo.bin" @ 5828 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Armaldo.bin" @ 5828 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Beldum
 DirectSoundWaveData_PokemonCry_Beldum: @ 0x0882A400
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x0000128A
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Beldum.bin" @ 2448 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Beldum.bin" @ 2448 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Metang
 DirectSoundWaveData_PokemonCry_Metang: @ 0x0882ADA0
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00002464
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Metang.bin" @ 4804 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Metang.bin" @ 4804 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Metagross
 DirectSoundWaveData_PokemonCry_Metagross: @ 0x0882C074
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00004C6A
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Metagross.bin" @ 10088 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Metagross.bin" @ 10088 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Bagon
 DirectSoundWaveData_PokemonCry_Bagon: @ 0x0882E7EC
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00000F0B
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Bagon.bin" @ 1988 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Bagon.bin" @ 1988 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Shelgon
 DirectSoundWaveData_PokemonCry_Shelgon: @ 0x0882EFC0
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x000026B5
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Shelgon.bin" @ 5112 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Shelgon.bin" @ 5112 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Regirock
 DirectSoundWaveData_PokemonCry_Regirock: @ 0x088303C8
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00003DA3
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Regirock.bin" @ 8140 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Regirock.bin" @ 8140 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Regice
 DirectSoundWaveData_PokemonCry_Regice: @ 0x088323A4
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00003DEE
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Regice.bin" @ 8176 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Regice.bin" @ 8176 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Registeel
 DirectSoundWaveData_PokemonCry_Registeel: @ 0x088343A4
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00002C82
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Registeel.bin" @ 5876 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Registeel.bin" @ 5876 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_CastformNormal
 DirectSoundWaveData_PokemonCry_CastformNormal: @ 0x08835AA8
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x0000184B
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_CastformNormal.bin" @ 3208 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_CastformNormal.bin" @ 3208 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Volbeat
 DirectSoundWaveData_PokemonCry_Volbeat: @ 0x08836740
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001639
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Volbeat.bin" @ 2936 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Volbeat.bin" @ 2936 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Illumise
 DirectSoundWaveData_PokemonCry_Illumise: @ 0x088372C8
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00002106
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Illumise.bin" @ 4360 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Illumise.bin" @ 4360 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Poochyena
 DirectSoundWaveData_PokemonCry_Poochyena: @ 0x088383E0
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x000011DE
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Poochyena.bin" @ 2360 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Poochyena.bin" @ 2360 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Mightyena
 DirectSoundWaveData_PokemonCry_Mightyena: @ 0x08838D28
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x000025C1
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Mightyena.bin" @ 4988 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Mightyena.bin" @ 4988 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Dusclops
 DirectSoundWaveData_PokemonCry_Dusclops: @ 0x0883A0B4
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001A77
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Dusclops.bin" @ 3496 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Dusclops.bin" @ 3496 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Sableye
 DirectSoundWaveData_PokemonCry_Sableye: @ 0x0883AE6C
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001670
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Sableye.bin" @ 2964 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Sableye.bin" @ 2964 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Mawile
 DirectSoundWaveData_PokemonCry_Mawile: @ 0x0883BA10
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001629
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Mawile.bin" @ 2928 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Mawile.bin" @ 2928 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Aron
 DirectSoundWaveData_PokemonCry_Aron: @ 0x0883C590
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x000011A6
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Aron.bin" @ 2332 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Aron.bin" @ 2332 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Lairon
 DirectSoundWaveData_PokemonCry_Lairon: @ 0x0883CEBC
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00002845
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Lairon.bin" @ 5320 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Lairon.bin" @ 5320 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Aggron
 DirectSoundWaveData_PokemonCry_Aggron: @ 0x0883E394
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00003196
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Aggron.bin" @ 6548 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Aggron.bin" @ 6548 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Relicanth
 DirectSoundWaveData_PokemonCry_Relicanth: @ 0x0883FD38
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00002705
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Relicanth.bin" @ 5152 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Relicanth.bin" @ 5152 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Luvdisc
 DirectSoundWaveData_PokemonCry_Luvdisc: @ 0x08841168
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00000946
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Luvdisc.bin" @ 1228 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Luvdisc.bin" @ 1228 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Groudon
 DirectSoundWaveData_PokemonCry_Groudon: @ 0x08841644
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x000047B4
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Groudon.bin" @ 9468 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Groudon.bin" @ 9468 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Kyogre
 DirectSoundWaveData_PokemonCry_Kyogre: @ 0x08843B50
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00004524
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Kyogre.bin" @ 9128 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Kyogre.bin" @ 9128 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Rayquaza
 DirectSoundWaveData_PokemonCry_Rayquaza: @ 0x08845F08
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00003871
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Rayquaza.bin" @ 7452 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Rayquaza.bin" @ 7452 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Salamence
 DirectSoundWaveData_PokemonCry_Salamence: @ 0x08847C34
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x0000308F
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Salamence.bin" @ 6412 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Salamence.bin" @ 6412 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Breloom
 DirectSoundWaveData_PokemonCry_Breloom: @ 0x08849550
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001896
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Breloom.bin" @ 3248 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Breloom.bin" @ 3248 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Shroomish
 DirectSoundWaveData_PokemonCry_Shroomish: @ 0x0884A210
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001102
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Shroomish.bin" @ 2248 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Shroomish.bin" @ 2248 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Linoone
 DirectSoundWaveData_PokemonCry_Linoone: @ 0x0884AAE8
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00003B3D
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Linoone.bin" @ 7820 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Linoone.bin" @ 7820 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Tropius
 DirectSoundWaveData_PokemonCry_Tropius: @ 0x0884C984
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00003F6C
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Tropius.bin" @ 8372 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Tropius.bin" @ 8372 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Wailmer
 DirectSoundWaveData_PokemonCry_Wailmer: @ 0x0884EA48
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x000036E3
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Wailmer.bin" @ 7248 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Wailmer.bin" @ 7248 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Zigzagoon
 DirectSoundWaveData_PokemonCry_Zigzagoon: @ 0x088506A8
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001648
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Zigzagoon.bin" @ 2944 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Zigzagoon.bin" @ 2944 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Exploud
 DirectSoundWaveData_PokemonCry_Exploud: @ 0x08851238
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x000036B4
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Exploud.bin" @ 7224 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Exploud.bin" @ 7224 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Loudred
 DirectSoundWaveData_PokemonCry_Loudred: @ 0x08852E80
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001964
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Loudred.bin" @ 3352 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Loudred.bin" @ 3352 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Wailord
 DirectSoundWaveData_PokemonCry_Wailord: @ 0x08853BA8
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x0000516E
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Wailord.bin" @ 10752 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Wailord.bin" @ 10752 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Whismur
 DirectSoundWaveData_PokemonCry_Whismur: @ 0x088565B8
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00000FA9
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Whismur.bin" @ 2068 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Whismur.bin" @ 2068 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Snorunt
 DirectSoundWaveData_PokemonCry_Snorunt: @ 0x08856DDC
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x000020E2
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Snorunt.bin" @ 4344 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Snorunt.bin" @ 4344 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Latios
 DirectSoundWaveData_PokemonCry_Latios: @ 0x08857EE4
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00002A7C
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Latios.bin" @ 5608 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Latios.bin" @ 5608 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Jirachi
 DirectSoundWaveData_PokemonCry_Jirachi: @ 0x088594DC
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00001A14
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Jirachi.bin" @ 3444 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Jirachi.bin" @ 3444 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_DeoxysNormal
 DirectSoundWaveData_PokemonCry_DeoxysNormal: @ 0x0885A260
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x00002842
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_DeoxysNormal.bin" @ 5316 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_DeoxysNormal.bin" @ 5316 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_PokemonCry_Chimecho
 DirectSoundWaveData_PokemonCry_Chimecho: @ 0x0885B734
 	@ M4A DirectSound WaveData (cry)
 	m4a_wave_data_header 0x00000001, 0x00A44000, 0x00000000, 0x0000135D
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_PokemonCry_Chimecho.bin" @ 2560 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/pokemon_cries/DirectSoundWaveData_PokemonCry_Chimecho.bin" @ 2560 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice08
 DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice08: @ 0x0885C144
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x00000000, 0x00D10C00, 0x00000000, 0x00001F4F
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice08.bin" @ 8016 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/se_frlg_and_frontier/DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice08.bin" @ 8016 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice09
 DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice09: @ 0x0885E0A4
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x000013E6, 0x00001A8E
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice09.bin" @ 6800 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/se_frlg_and_frontier/DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice09.bin" @ 6800 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24
 DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24: @ 0x0885FB44
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00688600, 0x00001693, 0x00001F5D
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24.bin" @ 8032 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/mus_route101/DirectSoundWaveData_Instrument_MUS_ROUTE101_Voice24.bin" @ 8032 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31
 DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31: @ 0x08861AB4
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x000014A8, 0x00001827
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31.bin" @ 6184 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/mus_battle_dome/DirectSoundWaveData_Instrument_MUS_BattleDome_Voice31.bin" @ 6184 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice149
 DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice149: @ 0x088632EC
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00688600, 0x000007C2, 0x000013BE
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice149.bin" @ 5056 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/se_frlg_and_frontier/DirectSoundWaveData_Instrument_SE_FRLGAndFrontier_Voice149.bin" @ 5056 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_Instrument_MUS_RG_TeachyTVFollowMe_Voice02
 DirectSoundWaveData_Instrument_MUS_RG_TeachyTVFollowMe_Voice02: @ 0x088646BC
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x00000CE5, 0x000011B0
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_MUS_RG_TeachyTVFollowMe_Voice02.bin" @ 4532 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/mus_rg_teachy_tv_follow_me/DirectSoundWaveData_Instrument_MUS_RG_TeachyTVFollowMe_Voice02.bin" @ 4532 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78
 DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78: @ 0x08865880
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x0000051A, 0x00000A4C
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78.bin" @ 2640 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/mus_rg_rocket_hideout/DirectSoundWaveData_Instrument_MUS_RG_ROCKET_HIDEOUT_Voice78.bin" @ 2640 DirectSound sample bytes
 
 	.globl DirectSoundWaveData_Instrument_MUS_RG_PokeFluteTower_Voice75
 DirectSoundWaveData_Instrument_MUS_RG_PokeFluteTower_Voice75: @ 0x088662E0
 	@ M4A DirectSound WaveData (instrument)
 	m4a_wave_data_header 0x40000000, 0x00D10C00, 0x00001A23, 0x000020EE
-	.incbin "build/audio/direct_sound/8092_rom_81_a06_e_text/DirectSoundWaveData_Instrument_MUS_RG_PokeFluteTower_Voice75.bin" @ 8432 DirectSound sample bytes
+	.incbin "build/audio/direct_sound/mus_rg_poke_flute_tower/DirectSoundWaveData_Instrument_MUS_RG_PokeFluteTower_Voice75.bin" @ 8432 DirectSound sample bytes
 
 	.globl SongHeader_MUS_DUMMY
 SongHeader_MUS_DUMMY: @ 0x088683E0
