@@ -804,35 +804,35 @@ gTilesetPalettes_InsideOfTruck: @ 0x0834405C
 
 gTilesetTiles_Contest: @ 0x0834425C
 	@ TilesetTiles, size=0xB54
-	.incbin "build/graphics/tilesets/040_0834425c/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/contest/tiles.4bpp.lz"
 
 gTilesetPalettes_Contest: @ 0x08344DB0
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/040_0834425c/palettes.gbapal"
+	.incbin "build/graphics/tilesets/contest/palettes.gbapal"
 
 gTilesetTiles_LilycoveMuseum: @ 0x08344FB0
 	@ TilesetTiles, size=0x131C
-	.incbin "build/graphics/tilesets/041_08344fb0/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/lilycove_museum/tiles.4bpp.lz"
 
 gTilesetPalettes_LilycoveMuseum: @ 0x083462CC
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/041_08344fb0/palettes.gbapal"
+	.incbin "build/graphics/tilesets/lilycove_museum/palettes.gbapal"
 
 gTilesetTiles_BrendansMaysHouse: @ 0x083464CC
 	@ TilesetTiles, size=0x10CC
-	.incbin "build/graphics/tilesets/042_083464cc/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/brendans_mays_house/tiles.4bpp.lz"
 
 gTilesetPalettes_BrendansMaysHouse: @ 0x08347598
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/042_083464cc/palettes.gbapal"
+	.incbin "build/graphics/tilesets/brendans_mays_house/palettes.gbapal"
 
 gTilesetTiles_Lab: @ 0x08347798
 	@ TilesetTiles, size=0x1064
-	.incbin "build/graphics/tilesets/043_08347798/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/lab/tiles.4bpp.lz"
 
 gTilesetPalettes_Lab: @ 0x083487FC
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/043_08347798/palettes.gbapal"
+	.incbin "build/graphics/tilesets/lab/palettes.gbapal"
 
 gTilesetTiles_Underwater: @ 0x083489FC
 	@ TilesetTiles, size=0x11BC
@@ -844,43 +844,43 @@ gTilesetPalettes_Underwater: @ 0x08349BB8
 
 gTilesetTiles_GenericBuilding: @ 0x08349DB8
 	@ TilesetTiles, size=0x1A2C
-	.incbin "build/graphics/tilesets/047_08349db8/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/generic_building/tiles.4bpp.lz"
 
 gTilesetPalettes_GenericBuilding: @ 0x0834B7E4
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/047_08349db8/palettes.gbapal"
+	.incbin "build/graphics/tilesets/generic_building/palettes.gbapal"
 
 gTilesetTiles_MauvilleGameCorner: @ 0x0834B9E4
 	@ TilesetTiles, size=0xCC4
-	.incbin "build/graphics/tilesets/048_0834b9e4/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/mauville_game_corner/tiles.4bpp.lz"
 
 gTilesetPalettes_MauvilleGameCorner: @ 0x0834C6A8
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/048_0834b9e4/palettes.gbapal"
+	.incbin "build/graphics/tilesets/mauville_game_corner/palettes.gbapal"
 
 gTilesetTiles_Unused2: @ 0x0834C8A8
 	@ TilesetTiles, size=0x528
-	.incbin "build/graphics/tilesets/039_0834c8a8/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/unused2/tiles.4bpp.lz"
 
 gTilesetPalettes_Unused2: @ 0x0834CDD0
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/039_0834c8a8/palettes.gbapal"
+	.incbin "build/graphics/tilesets/unused2/palettes.gbapal"
 
 gTilesetTiles_RustboroGym: @ 0x0834CFD0
 	@ TilesetTiles, size=0x384
-	.incbin "build/graphics/tilesets/049_0834cfd0/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/rustboro_gym/tiles.4bpp.lz"
 
 gTilesetPalettes_RustboroGym: @ 0x0834D354
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/049_0834cfd0/palettes.gbapal"
+	.incbin "build/graphics/tilesets/rustboro_gym/palettes.gbapal"
 
 gTilesetTiles_DewfordGym: @ 0x0834D554
 	@ TilesetTiles, size=0x2CC
-	.incbin "build/graphics/tilesets/050_0834d554/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/dewford_gym/tiles.4bpp.lz"
 
 gTilesetPalettes_DewfordGym: @ 0x0834D820
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/050_0834d554/palettes.gbapal"
+	.incbin "build/graphics/tilesets/dewford_gym/palettes.gbapal"
 
 gTilesetTiles_MauvilleGym: @ 0x0834DA20
 	@ TilesetTiles, size=0x784
@@ -900,11 +900,11 @@ gTilesetPalettes_LavaridgeGym: @ 0x0834E6CC
 
 gTilesetTiles_PetalburgGym: @ 0x0834E8CC
 	@ TilesetTiles, size=0x6A4
-	.incbin "build/graphics/tilesets/045_0834e8cc/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/petalburg_gym/tiles.4bpp.lz"
 
 gTilesetPalettes_PetalburgGym: @ 0x0834EF70
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/045_0834e8cc/palettes.gbapal"
+	.incbin "build/graphics/tilesets/petalburg_gym/palettes.gbapal"
 
 gTilesetTiles_FortreeGym: @ 0x0834F170
 	@ TilesetTiles, size=0x374
