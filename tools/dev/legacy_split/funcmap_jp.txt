@@ -5624,7 +5624,7 @@ battle_anim_mons.s
 080a5fa4 battle_anim_mons.s TranslateSpriteLinearAndFlicker
 080a6014 battle_anim_mons.s DestroySpriteAndMatrix
 080a6028 battle_anim_mons.s TranslateSpriteToBattleAttackerPos
-080a606c battle_anim_mons.s EndUnkPaletteAnim
+080a606c battle_anim_mons.s ResetPaletteStructAndDestroySpriteAndMatrix
 080a6084 battle_anim_mons.s RunStoredCallbackWhenAffineAnimEnds
 080a60a0 battle_anim_mons.s RunStoredCallbackWhenAnimEnds
 080a60bc battle_anim_mons.s DestroyAnimSpriteAndDisableBlend

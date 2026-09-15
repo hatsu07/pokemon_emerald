@@ -686,8 +686,8 @@ _080A6064: .4byte gBattleAnimAttacker
 _080A6068: .4byte AnimPosToTranslateLinear
 	thumb_func_end TranslateSpriteToBattleAttackerPos
 
-	thumb_func_start EndUnkPaletteAnim
-EndUnkPaletteAnim:
+	thumb_func_start ResetPaletteStructAndDestroySpriteAndMatrix
+ResetPaletteStructAndDestroySpriteAndMatrix:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x38]
@@ -698,7 +698,7 @@ EndUnkPaletteAnim:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end EndUnkPaletteAnim
+	thumb_func_end ResetPaletteStructAndDestroySpriteAndMatrix
 
 	thumb_func_start RunStoredCallbackWhenAffineAnimEnds
 RunStoredCallbackWhenAffineAnimEnds:
