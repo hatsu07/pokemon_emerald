@@ -247,7 +247,6 @@ Move_SWIFT:
 	ba_blendoff
 	ba_end
 Move_STRENGTH:
-BattleAnimScript_08277DEE: @ 0x08277DEE
 	ba_loadspritegfx 0x2797
 	ba_monbg ANIM_DEF_PARTNER
 	ba_setalpha 12, 8
@@ -1140,7 +1139,6 @@ BattleAnimScript_0827942B: @ 0x0827942B
 	ba_delay 6
 	ba_return
 Move_SLAM:
-BattleAnimScript_08279495: @ 0x08279495
 	ba_loadspritegfx 0x2748
 	ba_loadspritegfx 0x2797
 	ba_monbg ANIM_TARGET
@@ -1192,7 +1190,6 @@ Move_DRILL_PECK:
 	ba_waitforvisualfinish
 	ba_end
 Move_WATERFALL:
-BattleAnimScript_082795AD: @ 0x082795AD
 	ba_loadspritegfx 0x27A4
 	ba_loadspritegfx 0x27AB
 	ba_loadspritegfx 0x279D
@@ -1728,7 +1725,6 @@ Move_MEAN_LOOK:
 	ba_waitforvisualfinish
 	ba_end
 Move_ROCK_THROW:
-BattleAnimScript_0827A4EB: @ 0x0827A4EB
 	ba_loadspritegfx 0x274A
 	ba_createsprite 0x08572EBC, ANIM_TARGET, 2, 6, 1, 15, 1
 	ba_createsprite 0x085726E8, ANIM_TARGET, 2, 0, 1, 0, 0
@@ -1817,7 +1813,6 @@ Move_THIEF:
 	ba_waitbgfadein
 	ba_end
 Move_BUBBLE_BEAM:
-BattleAnimScript_0827A6FF: @ 0x0827A6FF
 	ba_loadspritegfx 0x27A2
 	ba_loadspritegfx 0x27AB
 	ba_monbg ANIM_TARGET
@@ -3049,7 +3044,6 @@ Move_HEAT_WAVE:
 	ba_createsprite 0x08572784, ANIM_ATTACKER, 40, 60, 0x0A00, 96, 1
 	ba_end
 Move_HAIL:
-BattleAnimScript_0827C202: @ 0x0827C202
 	ba_loadspritegfx 0x2817
 	ba_loadspritegfx 0x279D
 	ba_createvisualtask AnimTask_BlendBattleAnimPal, 10, 1, 3, 0, 6, 0
@@ -3598,7 +3592,6 @@ Move_MUD_SPORT:
 	ba_waitplaysewithpan 0x007D, 0x00, 10
 	ba_end
 Move_NEEDLE_ARM:
-BattleAnimScript_0827CEBB: @ 0x0827CEBB
 	ba_loadspritegfx 0x281A
 	ba_loadspritegfx 0x2797
 	ba_loadspritegfx 0x279F
@@ -4768,7 +4761,6 @@ Move_RAIN_DANCE:
 	ba_waitforvisualfinish
 	ba_end
 Move_BITE:
-BattleAnimScript_0827EAE1: @ 0x0827EAE1
 	ba_loadspritegfx 0x279B
 	ba_loadspritegfx 0x2797
 	ba_monbg ANIM_TARGET
@@ -5169,7 +5161,6 @@ BattleAnimScript_0827F505: @ 0x0827F505
 	ba_delay 1
 	ba_return
 Move_ABSORB:
-BattleAnimScript_0827F526: @ 0x0827F526
 	ba_loadspritegfx 0x27A3
 	ba_loadspritegfx 0x272F
 	ba_loadspritegfx 0x2797
@@ -5749,7 +5740,6 @@ Move_CRABHAMMER:
 	ba_blendoff
 	ba_end
 Move_SURF:
-BattleAnimScript_08280351: @ 0x08280351
 	ba_createvisualtask AnimTask_CreateSurfWave, 2, 0
 	ba_delay 24
 	ba_panse_1B 0x00A3, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
@@ -5787,7 +5777,6 @@ BattleAnimScript_082803DF: @ 0x082803DF
 	ba_delay 2
 	ba_return
 Move_SANDSTORM:
-BattleAnimScript_08280402: @ 0x08280402
 	ba_loadspritegfx 0x2815
 	ba_playsewithpan 0x00DB, 0x00
 	ba_createvisualtask AnimTask_LoadSandstormBackground, 5, 0
@@ -6144,7 +6133,6 @@ BattleAnimScript_08280C5A: @ 0x08280C5A
 	ba_delay 8
 	ba_return
 Move_SUNNY_DAY:
-BattleAnimScript_08280C8E: @ 0x08280C8E
 	ba_loadspritegfx 0x27AD
 	ba_monbg ANIM_ATK_PARTNER
 	ba_setalpha 13, 3
@@ -8020,7 +8008,6 @@ BattleAnimScript_08283B08: @ 0x08283B08
 	ba_return
 	ba_end
 Move_MUD_SHOT:
-BattleAnimScript_08283B94: @ 0x08283B94
 	ba_loadspritegfx 0x2813
 	ba_monbg ANIM_DEF_PARTNER
 	ba_monbgprio_28 ANIM_TARGET
@@ -9003,7 +8990,6 @@ Move_TWISTER:
 	ba_blendoff
 	ba_end
 Move_MAGICAL_LEAF:
-BattleAnimScript_0828570A: @ 0x0828570A
 	ba_loadspritegfx 0x274F
 	ba_loadspritegfx 0x27B0
 	ba_loadspritegfx 0x2797
@@ -9945,7 +9931,6 @@ BattleAnimScript_08286B5B: @ 0x08286B5B
 	ba_waitforvisualfinish
 	ba_goto BattleAnimScript_08286B59
 Special_LevelUp:
-BattleAnimScript_08286B6A: @ 0x08286B6A
 	ba_playsewithpan 0x005B, 0x00
 	ba_createvisualtask AnimTask_LoadHealthboxPalsForLevelUp, 2
 	ba_delay 0
