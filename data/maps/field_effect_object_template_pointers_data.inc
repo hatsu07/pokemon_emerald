@@ -882,8 +882,8 @@ sSpriteFrameImages_MrBrineysBoat: @ 0x084DF3D8
 	.globl sSpriteFrameImages_Truck
 sSpriteFrameImages_Truck: @ 0x084DF420
 	sprite_frame_image gObjectEventFrame_ObjectEventGfx094_Frame0, 0x480
-	.globl sSpriteFrameImages_VigorothGfx095
-sSpriteFrameImages_VigorothGfx095: @ 0x084DF428
+	.globl sSpriteFrameImages_VigorothCarryingBox
+sSpriteFrameImages_VigorothCarryingBox: @ 0x084DF428
 	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame0, 0x200
 	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame0, 0x200
 	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame0, 0x200
@@ -893,8 +893,8 @@ sSpriteFrameImages_VigorothGfx095: @ 0x084DF428
 	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame2, 0x200
 	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame1, 0x200
 	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame2, 0x200
-	.globl sSpriteFrameImages_VigorothGfx096
-sSpriteFrameImages_VigorothGfx096: @ 0x084DF470
+	.globl sSpriteFrameImages_VigorothFacingAway
+sSpriteFrameImages_VigorothFacingAway: @ 0x084DF470
 	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame3, 0x200
 	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame3, 0x200
 	sprite_frame_image gObjectEventFrameGfx_Vigoroth_Frame3, 0x200
@@ -3373,12 +3373,12 @@ gObjectEventGraphicsInfo_MayFieldMove: @ 0x084E2ABC
 	.globl gObjectEventGraphicsInfo_Truck
 gObjectEventGraphicsInfo_Truck: @ 0x084E2AE0
 	object_event_graphics_info 0xFFFF, 0x110D, 0x11FF, 0x0480, 48, 48, 0x5A, 0, sObjectEventOam_32x32, sObjectEventSubspriteTables_48x48, sObjectEventAnimTable_084E1500, sSpriteFrameImages_Truck, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_Vigoroth2
-gObjectEventGraphicsInfo_Vigoroth2: @ 0x084E2B04
-	object_event_graphics_info 0xFFFF, 0x110E, 0x11FF, 0x0200, 32, 32, 0x1A, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_VigorothGfx095, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_Vigoroth1
-gObjectEventGraphicsInfo_Vigoroth1: @ 0x084E2B28
-	object_event_graphics_info 0xFFFF, 0x110E, 0x11FF, 0x0200, 32, 32, 0x1A, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_VigorothGfx096, gDummySpriteAffineAnimTable
+	.globl gObjectEventGraphicsInfo_VigorothCarryingBox
+gObjectEventGraphicsInfo_VigorothCarryingBox: @ 0x084E2B04
+	object_event_graphics_info 0xFFFF, 0x110E, 0x11FF, 0x0200, 32, 32, 0x1A, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_VigorothCarryingBox, gDummySpriteAffineAnimTable
+	.globl gObjectEventGraphicsInfo_VigorothFacingAway
+gObjectEventGraphicsInfo_VigorothFacingAway: @ 0x084E2B28
+	object_event_graphics_info 0xFFFF, 0x110E, 0x11FF, 0x0200, 32, 32, 0x1A, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_VigorothFacingAway, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_BirchsBag
 gObjectEventGraphicsInfo_BirchsBag: @ 0x084E2B4C
 	object_event_graphics_info 0xFFFF, 0x1104, 0x11FF, 0x0080, 16, 16, 0x43, 0, sObjectEventOam_16x16, sObjectEventSubspriteTables_16x16, sObjectEventAnimTable_084E1500, sSpriteFrameImages_BirchsBag, gDummySpriteAffineAnimTable

@@ -213,8 +213,8 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_MaySurfing @ OBJ_EVENT_GFX index 92
 	.4byte gObjectEventGraphicsInfo_MayFieldMove @ OBJ_EVENT_GFX index 93
 	.4byte gObjectEventGraphicsInfo_Truck @ OBJ_EVENT_GFX index 94
-	.4byte gObjectEventGraphicsInfo_Vigoroth2 @ OBJ_EVENT_GFX index 95
-	.4byte gObjectEventGraphicsInfo_Vigoroth1 @ OBJ_EVENT_GFX index 96
+	.4byte gObjectEventGraphicsInfo_VigorothCarryingBox @ OBJ_EVENT_GFX index 95
+	.4byte gObjectEventGraphicsInfo_VigorothFacingAway @ OBJ_EVENT_GFX index 96
 	.4byte gObjectEventGraphicsInfo_BirchsBag @ OBJ_EVENT_GFX index 97
 	.4byte gObjectEventGraphicsInfo_EnemyZigzagoon @ OBJ_EVENT_GFX index 98
 	.4byte gObjectEventGraphicsInfo_Artist @ OBJ_EVENT_GFX index 99
