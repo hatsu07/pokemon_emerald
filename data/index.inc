@@ -607,7 +607,7 @@
 	.include "data/maps/modules/hall_of_fame_data.inc"
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_actions/easy_chat_group_actions_fly_to_where_text.inc"
 	.include "data/menus/modules/data/party_menu/rom_5_c93_b0_text.inc"
-	.include "data/items/modules/strings/rom_5_c93_bb_text.inc"
+	.include "data/items/modules/strings/strings_item_action_view_tag_text.inc"
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_lifestyle/easy_chat_group_lifestyle_info_viewer_text.inc"
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_lifestyle/easy_chat_group_lifestyle_field_specials_text.inc"
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_lifestyle/easy_chat_group_lifestyle_item_menu_text.inc"
