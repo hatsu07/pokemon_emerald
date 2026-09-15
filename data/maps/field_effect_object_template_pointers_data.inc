@@ -3709,8 +3709,8 @@ gObjectEventGraphicsInfo_Registeel: @ 0x084E3A7C
 	.globl gObjectEventGraphicsInfo_Skitty
 gObjectEventGraphicsInfo_Skitty: @ 0x084E3AA0
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0080, 16, 16, 0x12, 1, sObjectEventOam_16x16, sObjectEventSubspriteTables_16x16, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Skitty, gDummySpriteAffineAnimTable
-	.globl gObjectEventGraphicsInfo_JP_204
-gObjectEventGraphicsInfo_JP_204: @ 0x084E3AC4
+	.globl gObjectEventGraphicsInfo_Kecleon
+gObjectEventGraphicsInfo_Kecleon: @ 0x084E3AC4
 	object_event_graphics_info 0xFFFF, 0x1105, 0x11FF, 0x0080, 16, 16, 0x14, 1, sObjectEventOam_16x16, sObjectEventSubspriteTables_16x16, sObjectEventAnimTable_084E1554, sSpriteFrameImages_Kecleon, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_JP_205
 gObjectEventGraphicsInfo_JP_205: @ 0x084E3AE8
