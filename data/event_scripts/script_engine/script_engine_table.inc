@@ -948,13 +948,13 @@ SlateportCity_EventScript_EnergyGuru: @ 0x081DC12F
 	faceplayer
 	message SlateportCity_Text_EnergyGuruSellWhatYouNeed
 	waitmessage
-	pokemart MartItems_JP_081DC148
+	pokemart SlateportCity_EnergyGuruMartItems
 	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
-	.byte 0x00, 0x00 @ padding before MartItems_JP_081DC148
-MartItems_JP_081DC148: @ 0x081DC148
+	.byte 0x00, 0x00 @ padding before SlateportCity_EnergyGuruMartItems
+SlateportCity_EnergyGuruMartItems: @ 0x081DC148
 	.byte 0x40, 0x00, 0x41, 0x00, 0x42, 0x00, 0x46, 0x00, 0x43, 0x00, 0x3F, 0x00, 0x00, 0x00
 	.byte 0x6C, 0x02
 .globl SlateportCity_EventScript_EffortRibbonWoman
@@ -1397,13 +1397,13 @@ SlateportCity_EventScript_DollClerk: @ 0x081DC4DE
 	faceplayer
 	message CommonShop_Text_Welcome
 	waitmessage
-	pokemartdecoration DecorationMartItems_JP_081DC4F8
+	pokemartdecoration SlateportCity_DollClerkDecorationMartItems
 	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
-	.byte 0x00, 0x00, 0x00 @ padding before DecorationMartItems_JP_081DC4F8
-DecorationMartItems_JP_081DC4F8: @ 0x081DC4F8
+	.byte 0x00, 0x00, 0x00 @ padding before SlateportCity_DollClerkDecorationMartItems
+SlateportCity_DollClerkDecorationMartItems: @ 0x081DC4F8
 	@ ANALYSIS: SEMANTIC_NUMERIC_DECORATION_MART_ITEMS
 	@ Decoration Mart item-ID list.
 	.byte 0x5F, 0x00, 0x4E, 0x00, 0x60, 0x00, 0x00, 0x00, 0x6C, 0x02
@@ -1420,12 +1420,12 @@ SlateportCity_EventScript_DecorClerk: @ 0x081DC50C
 	goto_if 0x00, SlateportCity_EventScript_ComeBackWithSecretPower
 	message CommonShop_Text_Welcome
 	waitmessage
-	pokemartdecoration DecorationMartItems_JP_081DC52C
+	pokemartdecoration SlateportCity_DecorClerkDecorationMartItems
 	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
-DecorationMartItems_JP_081DC52C: @ 0x081DC52C
+SlateportCity_DecorClerkDecorationMartItems: @ 0x081DC52C
 	.byte 0x19, 0x00, 0x1B, 0x00, 0x1A, 0x00, 0x1C, 0x00, 0x1D, 0x00, 0x1E, 0x00, 0x33, 0x00, 0x34, 0x00
 	.byte 0x35, 0x00, 0x36, 0x00, 0x37, 0x00, 0x38, 0x00, 0x39, 0x00, 0x3A, 0x00, 0x00, 0x00, 0x6C, 0x02
 .globl SlateportCity_EventScript_PowerTMClerk
@@ -1436,13 +1436,13 @@ SlateportCity_EventScript_PowerTMClerk: @ 0x081DC54C
 	faceplayer
 	message CommonShop_Text_Welcome
 	waitmessage
-	pokemart MartItems_JP_081DC564
+	pokemart SlateportCity_PowerTMClerkMartItems
 	loadword 0x00, CommonShop_Text_ComeAgain
 	callstd 0x04
 	release
 	end
-	.byte 0x00 @ padding before MartItems_JP_081DC564
-MartItems_JP_081DC564: @ 0x081DC564
+	.byte 0x00 @ padding before SlateportCity_PowerTMClerkMartItems
+SlateportCity_PowerTMClerkMartItems: @ 0x081DC564
 	.byte 0x2A, 0x01, 0x4B, 0x01, 0x00, 0x00, 0x6C, 0x02
 .globl SlateportCity_EventScript_CaptStern
 SlateportCity_EventScript_CaptStern: @ 0x081DC56C
