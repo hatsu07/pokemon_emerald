@@ -164,7 +164,7 @@ SecretBase_EventScript_CreateBaseEntrance:
 SecretBase_EventScript_AskMakeBaseHere:
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT_FRAGMENT
 	@ Event-script bytecode fragment retained as numeric command/operand data.
-	applymovement 0x00FF, .LMovement_JP_08245C63
+	applymovement 0x00FF, SecretBase_Movement_PlayerStepUpToMakeBasePrompt
 	waitmovement 0x0000
 	setvar 0x4097, 0x0001
 	loadword 0x00, SecretBase_Text_WantToMakeYourSecretBaseHere
@@ -183,9 +183,10 @@ SecretBase_EventScript_AskMakeBaseHere:
 	special EnterNewlyCreatedSecretBase
 	waitstate
 	end
-.LMovement_JP_08245C63:
-	@ Exact movement bytes; local constants do not yet prove names for 0x09.
-	.byte 0x09, 0x09, 0xFE
+SecretBase_Movement_PlayerStepUpToMakeBasePrompt:
+	walk_up
+	walk_up
+	step_end
 	.globl SecretBase_EventScript_LeaveSecretBase
 SecretBase_EventScript_LeaveSecretBase: @ 0x08245C66
 	@ Embedded ROM bytes: file offset 0x245C66, size 0x155
