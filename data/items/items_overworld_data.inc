@@ -892,11 +892,11 @@ gTilesetPalettes_MauvilleGym: @ 0x0834E1A4
 
 gTilesetTiles_LavaridgeGym: @ 0x0834E3A4
 	@ TilesetTiles, size=0x328
-	.incbin "build/graphics/tilesets/052_0834e3a4/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/lavaridge_gym/tiles.4bpp.lz"
 
 gTilesetPalettes_LavaridgeGym: @ 0x0834E6CC
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/052_0834e3a4/palettes.gbapal"
+	.incbin "build/graphics/tilesets/lavaridge_gym/palettes.gbapal"
 
 gTilesetTiles_PetalburgGym: @ 0x0834E8CC
 	@ TilesetTiles, size=0x6A4
@@ -908,19 +908,19 @@ gTilesetPalettes_PetalburgGym: @ 0x0834EF70
 
 gTilesetTiles_FortreeGym: @ 0x0834F170
 	@ TilesetTiles, size=0x374
-	.incbin "build/graphics/tilesets/054_0834f170/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/fortree_gym/tiles.4bpp.lz"
 
 gTilesetPalettes_FortreeGym: @ 0x0834F4E4
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/054_0834f170/palettes.gbapal"
+	.incbin "build/graphics/tilesets/fortree_gym/palettes.gbapal"
 
 gTilesetTiles_MossdeepGym: @ 0x0834F6E4
 	@ TilesetTiles, size=0x46C
-	.incbin "build/graphics/tilesets/055_0834f6e4/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/mossdeep_gym/tiles.4bpp.lz"
 
 gTilesetPalettes_MossdeepGym: @ 0x0834FB50
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/055_0834f6e4/palettes.gbapal"
+	.incbin "build/graphics/tilesets/mossdeep_gym/palettes.gbapal"
 
 gTilesetTiles_SootopolisGym: @ 0x0834FD50
 	@ TilesetTiles, size=0x1194
@@ -932,28 +932,28 @@ gTilesetPalettes_SootopolisGym: @ 0x08350EE4
 
 gTilesetTiles_TrickHousePuzzle: @ 0x083510E4
 	@ TilesetTiles, size=0xDB4
-	.incbin "build/graphics/tilesets/053_083510e4/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/trick_house_puzzle/tiles.4bpp.lz"
 
 gTilesetPalettes_TrickHousePuzzle: @ 0x08351E98
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/053_083510e4/palettes.gbapal"
+	.incbin "build/graphics/tilesets/trick_house_puzzle/palettes.gbapal"
 
 gTilesetTiles_InsideShip: @ 0x08352098
 	@ TilesetTiles, size=0xBD0
-	.incbin "build/graphics/tilesets/056_08352098/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/inside_ship/tiles.4bpp.lz"
 
 gTilesetPalettes_InsideShip: @ 0x08352C68
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/056_08352098/palettes.gbapal"
+	.incbin "build/graphics/tilesets/inside_ship/palettes.gbapal"
 
 gTilesetTiles_SecretBase: @ 0x08352E68
 	@ TilesetTiles, size=0x8000
-	.incbin "build/graphics/tilesets/057_08352e68/tiles.4bpp"
+	.incbin "build/graphics/tilesets/secret_base/tiles.4bpp"
 
 	.globl gTilesetPalettes_SecretBase
 gTilesetPalettes_SecretBase:
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/057_08352e68/palettes.gbapal"
+	.incbin "build/graphics/tilesets/secret_base/palettes.gbapal"
 
 gTilesetTiles_EliteFour: @ 0x0835B068
 	@ TilesetTiles, size=0x107C
@@ -965,19 +965,19 @@ gTilesetPalettes_EliteFour: @ 0x0835C0E4
 
 gTilesetTiles_BattleFrontier: @ 0x0835C2E4
 	@ TilesetTiles, size=0xD04
-	.incbin "build/graphics/tilesets/059_0835c2e4/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/battle_frontier/tiles.4bpp.lz"
 
 gTilesetPalettes_BattleFrontier: @ 0x0835CFE8
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/059_0835c2e4/palettes.gbapal"
+	.incbin "build/graphics/tilesets/battle_frontier/palettes.gbapal"
 
 gTilesetTiles_BattlePalace: @ 0x0835D1E8
 	@ TilesetTiles, size=0x778
-	.incbin "build/graphics/tilesets/060_0835d1e8/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/battle_palace/tiles.4bpp.lz"
 
 gTilesetPalettes_BattlePalace: @ 0x0835D960
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/060_0835d1e8/palettes.gbapal"
+	.incbin "build/graphics/tilesets/battle_palace/palettes.gbapal"
 
 gTilesetTiles_BattleDome: @ 0x0835DB60
 	@ TilesetTiles, size=0x1250
@@ -989,19 +989,19 @@ gTilesetPalettes_BattleDome: @ 0x0835EDB0
 
 gTilesetTiles_BattleFactory: @ 0x0835EFB0
 	@ TilesetTiles, size=0x11EC
-	.incbin "build/graphics/tilesets/062_0835efb0/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/battle_factory/tiles.4bpp.lz"
 
 gTilesetPalettes_BattleFactory: @ 0x0836019C
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/062_0835efb0/palettes.gbapal"
+	.incbin "build/graphics/tilesets/battle_factory/palettes.gbapal"
 
 gTilesetTiles_BattlePike: @ 0x0836039C
 	@ TilesetTiles, size=0x12D4
-	.incbin "build/graphics/tilesets/063_0836039c/tiles.4bpp.lz"
+	.incbin "build/graphics/tilesets/battle_pike/tiles.4bpp.lz"
 
 gTilesetPalettes_BattlePike: @ 0x08361670
 	@ TilesetPalettes, size=0x200
-	.incbin "build/graphics/tilesets/063_0836039c/palettes.gbapal"
+	.incbin "build/graphics/tilesets/battle_pike/palettes.gbapal"
 
 gTilesetTiles_BattleArena: @ 0x08361870
 	@ TilesetTiles, size=0xB3C
