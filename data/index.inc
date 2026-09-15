@@ -601,7 +601,7 @@
 	.include "data/moves/modules/strings/strings_data.inc"
 	.set .L__inc_fragment_select_7d1b860d3ed6, 3
 	.include "data/moves/modules/strings/strings_data.inc"
-	.include "data/battle/modules/data/easy_chat/easy_chat_group_trainer/rom_5_c918_a_text.inc"
+	.include "data/battle/modules/data/easy_chat/easy_chat_group_trainer/easy_chat_group_trainer_dex_search_color_green_text.inc"
 	.set .L__inc_fragment_select_6d1b9ee012f2, 2
 	.include "data/battle/modules/strings/strings_data.inc"
 	.include "data/maps/modules/hall_of_fame_data.inc"
