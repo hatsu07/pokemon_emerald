@@ -765,7 +765,7 @@
 	.set .L__inc_fragment_select_ca4f67f68dc9, 14
 	.include "data/menus/modules/data/script_menu/script_menu_text.inc"
 	.include "data/battle/modules/data/easy_chat/easy_chat_group_trainer/easy_chat_group_trainer_s_script_menu_text_pokemon_jump_text.inc"
-	.include "data/menus/modules/data/script_menu/rom_5_cae7_b_text.inc"
+	.include "data/menus/modules/data/script_menu/script_menu_s_script_menu_text_dodrio_berry_picking_text.inc"
 	.include "data/menus/modules/data/script_menu/union_room_text.inc"
 	.set .L__inc_fragment_select_ca4f67f68dc9, 15
 	.include "data/menus/modules/data/script_menu/script_menu_text.inc"
