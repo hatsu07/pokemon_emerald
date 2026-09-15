@@ -830,8 +830,7 @@ Movement_082649C0:
 Movement_082649C3:
 	.byte 0x02, 0x13, 0xFE
 	@ ANALYSIS: PROVEN_MOVEMENT_SUBSEQUENCE addr=0x082649C6 size=0x2 source=v49_owner_second_FE_sequence
-	.globl Movement_082649C6
-Movement_082649C6: @ 0x082649C6
+sUnusedMovement2: @ 0x082649C6
 	.byte 0x00, 0xFE
 	@ ANALYSIS: PROVEN_MOVEMENT_SEQUENCE addr=0x082649C8 size=0x2 source_backed=YES
 Movement_082649C8:

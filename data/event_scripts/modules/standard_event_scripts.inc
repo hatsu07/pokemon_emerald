@@ -1698,8 +1698,7 @@ Movement_08243644:
 Route110_TrickHouseEntrance_Movement_0824364C:
 	.byte 0x09, 0xFE
 	@ ANALYSIS: PROVEN_MOVEMENT_SUBSEQUENCE addr=0x0824364E size=0x3 source=v49_owner_second_FE_sequence
-	.globl Movement_0824364E
-Movement_0824364E: @ 0x0824364E
+sUnusedMovement1: @ 0x0824364E
 	.byte 0x09, 0x09, 0xFE
 
 	.globl Common_EventScript_PictureBookShelf
