@@ -25,7 +25,6 @@ gItemUseYesNoCallbacks: @ 0x0856DCCC
 
 	.set gBattleAnimOam_AffineOff_ObjNormal_64x64, gOamData_AffineNormal_ObjNormal_32x32
 
-	.set gBattleAnimOam_084FD0A8, gOamData_AffineNormal_ObjNormal_64x32
 
 	.set gBattleAnimOam_084FD0C8, gOamData_AffineNormal_ObjNormal_32x64
 
@@ -35,7 +34,6 @@ gItemUseYesNoCallbacks: @ 0x0856DCCC
 
 	.set gBattleAnimOam_084FD120, gOamData_AffineDouble_ObjNormal_16x32
 
-	.set gBattleAnimOam_084FD128, gOamData_AffineDouble_ObjNormal_32x64
 
 	.set gBattleAnimOam_084FD140, gOamData_AffineOff_ObjBlend_32x32
 
@@ -47,17 +45,12 @@ gItemUseYesNoCallbacks: @ 0x0856DCCC
 
 	.set gBattleAnimOam_084FD1A8, gOamData_AffineNormal_ObjBlend_64x64
 
-	.set gBattleAnimOam_084FD1E8, gOamData_AffineNormal_ObjBlend_32x64
 
-	.set gBattleAnimOam_084FD1F0, gOamData_AffineDouble_ObjBlend_8x8
 
-	.set gBattleAnimOam_084FD200, gOamData_AffineDouble_ObjBlend_32x32
 
 	.set gBattleAnimOam_084FD208, gOamData_AffineDouble_ObjBlend_64x64
 
-	.set gBattleAnimOam_084FD220, gOamData_AffineDouble_ObjBlend_32x16
 
-	.set gBattleAnimOam_084FD228, gOamData_AffineDouble_ObjBlend_64x32
 
 	.set gBattleAnimOam_AffineDouble_ObjNormal_8x8, gOamData_AffineDouble_ObjNormal_8x8
 
