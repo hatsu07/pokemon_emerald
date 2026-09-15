@@ -190,23 +190,23 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_MauvilleOldMan1 @ OBJ_EVENT_GFX index 69
 	.4byte gObjectEventGraphicsInfo_Anabel @ OBJ_EVENT_GFX index 70
 	.4byte gObjectEventGraphicsInfo_Tucker @ OBJ_EVENT_GFX index 71
-	.4byte gObjectEventGraphicsInfo_JP_072 @ OBJ_EVENT_GFX index 72
-	.4byte gObjectEventGraphicsInfo_JP_073 @ OBJ_EVENT_GFX index 73
-	.4byte gObjectEventGraphicsInfo_JP_074 @ OBJ_EVENT_GFX index 74
-	.4byte gObjectEventGraphicsInfo_JP_075 @ OBJ_EVENT_GFX index 75
-	.4byte gObjectEventGraphicsInfo_JP_076 @ OBJ_EVENT_GFX index 76
-	.4byte gObjectEventGraphicsInfo_JP_077 @ OBJ_EVENT_GFX index 77
-	.4byte gObjectEventGraphicsInfo_JP_078 @ OBJ_EVENT_GFX index 78
-	.4byte gObjectEventGraphicsInfo_JP_079 @ OBJ_EVENT_GFX index 79
-	.4byte gObjectEventGraphicsInfo_JP_080 @ OBJ_EVENT_GFX index 80
-	.4byte gObjectEventGraphicsInfo_JP_081 @ OBJ_EVENT_GFX index 81
-	.4byte gObjectEventGraphicsInfo_JP_082 @ OBJ_EVENT_GFX index 82
-	.4byte gObjectEventGraphicsInfo_JP_083 @ OBJ_EVENT_GFX index 83
-	.4byte gObjectEventGraphicsInfo_JP_084 @ OBJ_EVENT_GFX index 84
-	.4byte gObjectEventGraphicsInfo_JP_085 @ OBJ_EVENT_GFX index 85
-	.4byte gObjectEventGraphicsInfo_JP_086 @ OBJ_EVENT_GFX index 86
-	.4byte gObjectEventGraphicsInfo_JP_087 @ OBJ_EVENT_GFX index 87
-	.4byte gObjectEventGraphicsInfo_JP_088 @ OBJ_EVENT_GFX index 88
+	.4byte gObjectEventGraphicsInfo_Greta @ OBJ_EVENT_GFX index 72
+	.4byte gObjectEventGraphicsInfo_Spenser @ OBJ_EVENT_GFX index 73
+	.4byte gObjectEventGraphicsInfo_Noland @ OBJ_EVENT_GFX index 74
+	.4byte gObjectEventGraphicsInfo_Lucy @ OBJ_EVENT_GFX index 75
+	.4byte gObjectEventGraphicsInfo_UnusedNatuDoll @ OBJ_EVENT_GFX index 76
+	.4byte gObjectEventGraphicsInfo_UnusedMagnemiteDoll @ OBJ_EVENT_GFX index 77
+	.4byte gObjectEventGraphicsInfo_UnusedSquirtleDoll @ OBJ_EVENT_GFX index 78
+	.4byte gObjectEventGraphicsInfo_UnusedWooperDoll @ OBJ_EVENT_GFX index 79
+	.4byte gObjectEventGraphicsInfo_UnusedPikachuDoll @ OBJ_EVENT_GFX index 80
+	.4byte gObjectEventGraphicsInfo_UnusedPorygon2Doll @ OBJ_EVENT_GFX index 81
+	.4byte gObjectEventGraphicsInfo_CuttableTree @ OBJ_EVENT_GFX index 82
+	.4byte gObjectEventGraphicsInfo_MartEmployee @ OBJ_EVENT_GFX index 83
+	.4byte gObjectEventGraphicsInfo_RooftopSaleWoman @ OBJ_EVENT_GFX index 84
+	.4byte gObjectEventGraphicsInfo_Teala @ OBJ_EVENT_GFX index 85
+	.4byte gObjectEventGraphicsInfo_BreakableRock @ OBJ_EVENT_GFX index 86
+	.4byte gObjectEventGraphicsInfo_PushableBoulder @ OBJ_EVENT_GFX index 87
+	.4byte gObjectEventGraphicsInfo_MrBrineysBoat @ OBJ_EVENT_GFX index 88
 	.4byte gObjectEventGraphicsInfo_JP_089 @ OBJ_EVENT_GFX index 89
 	.4byte gObjectEventGraphicsInfo_JP_090 @ OBJ_EVENT_GFX index 90
 	.4byte gObjectEventGraphicsInfo_JP_091 @ OBJ_EVENT_GFX index 91
