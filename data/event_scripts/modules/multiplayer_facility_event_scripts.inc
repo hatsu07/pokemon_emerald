@@ -740,8 +740,8 @@ CableClub_EventScript_SetX5Metatiles022A0232WithCollision:
 	setmetatile 0x0005, 0x0003, 0x0232, 0x0001
 	return
 	@ ANALYSIS: PROVEN_SHARED_MAP_SCRIPT addr=0x0824790F size=0x4 source=16_type5_MapScripts_entries
-	.globl SharedMapScript_0824790F
-SharedMapScript_0824790F:
+	.globl CableClub_MapScript_InitUnionRoom
+CableClub_MapScript_InitUnionRoom:
 	@ special InitUnionRoom
 	special InitUnionRoom
 	end

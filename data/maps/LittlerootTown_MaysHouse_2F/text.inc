@@ -905,7 +905,7 @@ gMapScriptDispatch_OldaleTown_PokemonCenter_1F_OnTransition_OnResume: @ 0x081F29
 	.byte 0x03
 	.4byte OldaleTown_PokemonCenter_1F_OnTransition
 	.byte 0x05
-	.4byte SharedMapScript_0824790F
+	.4byte CableClub_MapScript_InitUnionRoom
 	.byte 0
 OldaleTown_PokemonCenter_1F_OnTransition: @ 0x081F29AD
 	setrespawn 0x000E
@@ -1037,7 +1037,7 @@ gMapScriptDispatch_DewfordTown_PokemonCenter_1F_OnTransition_OnResume: @ 0x081F2
 	.byte 0x03
 	.4byte DewfordTown_PokemonCenter_1F_OnTransition
 	.byte 0x05
-	.4byte SharedMapScript_0824790F
+	.4byte CableClub_MapScript_InitUnionRoom
 	.byte 0
 DewfordTown_PokemonCenter_1F_OnTransition: @ 0x081F2CDA
 	setrespawn 0x000F
@@ -2332,7 +2332,7 @@ gMapScriptDispatch_LavaridgeTown_PokemonCenter_1F_OnTransition_OnResume: @ 0x081
 	.byte 0x03
 	.4byte LavaridgeTown_PokemonCenter_1F_OnTransition
 	.byte 0x05
-	.4byte SharedMapScript_0824790F
+	.4byte CableClub_MapScript_InitUnionRoom
 	.byte 0
 LavaridgeTown_PokemonCenter_1F_OnTransition: @ 0x081F4F90
 	setrespawn 0x0010
@@ -3261,7 +3261,7 @@ gMapScriptDispatch_FallarborTown_PokemonCenter_1F_OnTransition_OnResume: @ 0x081
 	.byte 0x03
 	.4byte FallarborTown_PokemonCenter_1F_OnTransition
 	.byte 0x05
-	.4byte SharedMapScript_0824790F
+	.4byte CableClub_MapScript_InitUnionRoom
 	.byte 0
 FallarborTown_PokemonCenter_1F_OnTransition: @ 0x081F5C59
 	setrespawn 0x0011
@@ -4404,7 +4404,7 @@ gMapScriptDispatch_VerdanturfTown_PokemonCenter_1F_OnTransition_OnResume: @ 0x08
 	.byte 0x03
 	.4byte VerdanturfTown_PokemonCenter_1F_OnTransition
 	.byte 0x05
-	.4byte SharedMapScript_0824790F
+	.4byte CableClub_MapScript_InitUnionRoom
 	.byte 0
 VerdanturfTown_PokemonCenter_1F_OnTransition: @ 0x081F702C
 	setrespawn 0x0012
@@ -4662,7 +4662,7 @@ gMapScriptDispatch_PacifidlogTown_PokemonCenter_1F_OnTransition_OnResume: @ 0x08
 	.byte 0x03
 	.4byte PacifidlogTown_PokemonCenter_1F_OnTransition
 	.byte 0x05
-	.4byte SharedMapScript_0824790F
+	.4byte CableClub_MapScript_InitUnionRoom
 	.byte 0
 PacifidlogTown_PokemonCenter_1F_OnTransition: @ 0x081F7835
 	setrespawn 0x0013
@@ -6718,7 +6718,7 @@ gMapScriptDispatch_PetalburgCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x081
 	.byte 0x03
 	.4byte PetalburgCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
-	.4byte SharedMapScript_0824790F
+	.4byte CableClub_MapScript_InitUnionRoom
 	.byte 0
 PetalburgCity_PokemonCenter_1F_OnTransition: @ 0x081FA7D8
 	setrespawn 0x0003
@@ -9504,7 +9504,7 @@ gMapScriptDispatch_SlateportCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x081
 	.byte 0x03
 	.4byte SlateportCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
-	.4byte SharedMapScript_0824790F
+	.4byte CableClub_MapScript_InitUnionRoom
 	.byte 0
 SlateportCity_PokemonCenter_1F_OnTransition: @ 0x081FE814
 	setrespawn 0x0004
@@ -11107,7 +11107,7 @@ gMapScriptDispatch_MauvilleCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x0820
 	.byte 0x03
 	.4byte MauvilleCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
-	.4byte SharedMapScript_0824790F
+	.4byte CableClub_MapScript_InitUnionRoom
 	.byte 0
 MauvilleCity_PokemonCenter_1F_OnTransition: @ 0x08200DDF
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT

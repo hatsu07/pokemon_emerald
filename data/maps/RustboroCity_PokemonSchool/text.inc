@@ -191,7 +191,7 @@ gMapScriptDispatch_RustboroCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x0820
 	.byte 0x03
 	.4byte RustboroCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
-	.4byte SharedMapScript_0824790F
+	.4byte CableClub_MapScript_InitUnionRoom
 	.byte 0
 RustboroCity_PokemonCenter_1F_OnTransition: @ 0x082034BE
 	setrespawn 0x0006

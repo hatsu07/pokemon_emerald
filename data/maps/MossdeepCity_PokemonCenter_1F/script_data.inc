@@ -5,7 +5,7 @@ gMapScriptDispatch_MossdeepCity_PokemonCenter_1F_OnTransition_OnResume: @ 0x0820
 	.byte 0x03
 	.4byte MossdeepCity_PokemonCenter_1F_OnTransition
 	.byte 0x05
-	.4byte SharedMapScript_0824790F
+	.4byte CableClub_MapScript_InitUnionRoom
 	.byte 0
 MossdeepCity_PokemonCenter_1F_OnTransition: @ 0x0820C4BD
 	setrespawn 0x0009

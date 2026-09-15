@@ -200,7 +200,7 @@ gMapScriptDispatch_EverGrandeCity_PokemonLeague_1F_OnTransition_OnResume: @ 0x08
 	.byte 0x03
 	.4byte EverGrandeCity_PokemonLeague_1F_OnTransition
 	.byte 0x05
-	.4byte SharedMapScript_0824790F
+	.4byte CableClub_MapScript_InitUnionRoom
 	.byte 0
 EverGrandeCity_PokemonLeague_1F_OnTransition: @ 0x082110DF
 	setrespawn 0x0014
