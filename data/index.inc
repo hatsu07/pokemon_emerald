@@ -95,7 +95,7 @@
 	.include "data/items/modules/berry_blender/berry_blender_data.inc"
 	.set .L__inc_fragment_select_692f753bcdb8, 3
 	.include "data/items/modules/berry_blender/berry_blender_data.inc"
-	.include "data/items/modules/berry_blender/rom_30_f76_c_text.inc"
+	.include "data/items/modules/berry_blender/berry_blender_local_woman_name_text.inc"
 	.set .L__inc_fragment_select_692f753bcdb8, 4
 	.include "data/items/modules/berry_blender/berry_blender_data.inc"
 	.set .L__inc_fragment_select_692f753bcdb8, 5
