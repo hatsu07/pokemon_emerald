@@ -451,7 +451,7 @@
       "source": "graphics/battle_anims/unused/spinning_ball_2_palette.png",
       "symbol": "gBattleAnimSpritePal_SpinningBall2"
     },
-    "build/graphics/battle_anims/unused/unknown_1.bin.lz": {
+    "build/graphics/battle_anims/unused/battle_anim_unused_data_1.bin.lz": {
       "kind": "u16",
       "legacy_output": "build/graphics/unknown/B6_palette.gbapal.lz",
       "legacy_source": "graphics/unknown/B6_palette.png",
@@ -472,7 +472,7 @@
       "source": "graphics/battle_anims/unused/battle_anim_unused_data_1.u16",
       "symbol": "sBattleAnimUnusedData1"
     },
-    "build/graphics/battle_anims/unused/unknown_2.bin.lz": {
+    "build/graphics/battle_anims/unused/battle_anim_unused_data_2.bin.lz": {
       "kind": "u16",
       "legacy_output": "build/graphics/unknown/B7_palette.gbapal.lz",
       "legacy_source": "graphics/unknown/B7_palette.png",
@@ -493,7 +493,7 @@
       "source": "graphics/battle_anims/unused/battle_anim_unused_data_2.u16",
       "symbol": "sBattleAnimUnusedData2"
     },
-    "build/graphics/battle_anims/unused/unknown_3.bin.lz": {
+    "build/graphics/battle_anims/unused/battle_anim_unused_data_3.bin.lz": {
       "kind": "u16",
       "legacy_output": "build/graphics/unknown/B8_palette.gbapal.lz",
       "legacy_source": "graphics/unknown/B8_palette.png",
@@ -514,7 +514,7 @@
       "source": "graphics/battle_anims/unused/battle_anim_unused_data_3.u16",
       "symbol": "sBattleAnimUnusedData3"
     },
-    "build/graphics/battle_anims/unused/unknown_4.bin.lz": {
+    "build/graphics/battle_anims/unused/battle_anim_unused_compressed_data_4.bin.lz": {
       "kind": "palette",
       "legacy_output": "build/graphics/unknown/C8_palette.gbapal.lz",
       "legacy_source": "graphics/unknown/C8_palette.png",

@@ -5144,7 +5144,7 @@
       "png_rel": "graphics/battle_anims/sprites/battle_interface_unused_window_3.png",
       "roundtrip_ok": true,
       "key": "stream_0012",
-      "build_rel": "build/graphics/battle_anims/sprites/exact_lz/unknown.gfx.lz",
+      "build_rel": "build/graphics/battle_anims/sprites/exact_lz/battle_interface_unused_window_3.gfx.lz",
       "slot_sha1": "a30ea68393a94207e33f5a91d141c0eecf023caf",
       "exact_plan": {
         "decompressed_size": 64,
@@ -5213,7 +5213,7 @@
       "png_rel": "graphics/battle_anims/sprites/battle_interface_unused_window_3_palette.png",
       "roundtrip_ok": true,
       "key": "stream_0013",
-      "build_rel": "build/graphics/battle_anims/sprites/exact_lz/unknown_palette.pal.lz",
+      "build_rel": "build/graphics/battle_anims/sprites/exact_lz/battle_interface_unused_window_3_palette.pal.lz",
       "slot_sha1": "e34fcecab328685a448c84de468a8f0a506ec639",
       "exact_plan": {
         "decompressed_size": 32,
@@ -138571,7 +138571,7 @@
       "png_rel": "graphics/battle_anims/unused/stat_anim_defense_palette.png",
       "roundtrip_ok": true,
       "key": "stream_0376",
-      "build_rel": "build/graphics/battle_anims/unused/exact_lz/unknown_2_palette.pal.lz",
+      "build_rel": "build/graphics/battle_anims/unused/exact_lz/stat_anim_defense_palette.pal.lz",
       "slot_sha1": "86f08e2066f52a94b41808f50a67397d461ffc53",
       "exact_plan": {
         "decompressed_size": 32,

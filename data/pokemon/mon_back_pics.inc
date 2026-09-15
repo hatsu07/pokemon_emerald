@@ -750,13 +750,13 @@ gBattleAnimSpritePal_PinkGlove:
   .incbin "build/graphics/battle_anims/sprites/pink_glove_palette.gbapal.lz"
   .balign 4, 0
 sBattleAnimUnusedData1:
-  .incbin "build/graphics/battle_anims/unused/unknown_1.bin.lz"
+  .incbin "build/graphics/battle_anims/unused/battle_anim_unused_data_1.bin.lz"
   .balign 4, 0
 sBattleAnimUnusedData2:
-  .incbin "build/graphics/battle_anims/unused/unknown_2.bin.lz"
+  .incbin "build/graphics/battle_anims/unused/battle_anim_unused_data_2.bin.lz"
   .balign 4, 0
 sBattleAnimUnusedData3:
-  .incbin "build/graphics/battle_anims/unused/unknown_3.bin.lz"
+  .incbin "build/graphics/battle_anims/unused/battle_anim_unused_data_3.bin.lz"
   .balign 4, 0
   .globl gBattleAnimUnusedGfx_LineSketch2
 gBattleAnimUnusedGfx_LineSketch2:
@@ -822,7 +822,7 @@ gBattleAnimSpritePal_String2:
   .incbin "build/graphics/battle_anims/sprites/string_2_palette.gbapal.lz"
   .balign 4, 0
 sBattleAnimUnusedCompressedData4:
-  .incbin "build/graphics/battle_anims/unused/unknown_4.bin.lz"
+  .incbin "build/graphics/battle_anims/unused/battle_anim_unused_compressed_data_4.bin.lz"
   .balign 4, 0
   .globl gBattleAnimSpritePal_Pencil2
 gBattleAnimSpritePal_Pencil2:

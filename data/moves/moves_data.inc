@@ -283,10 +283,10 @@ gBattleAnimSpritePal_WhiteBag:
 	.incbin "build/graphics/battle_anims/sprites/exact_lz/white_bag_palette.pal.lz"
 	.globl gBattleAnimSpriteGfx_Unknown
 gBattleAnimSpriteGfx_Unknown:
-	.incbin "build/graphics/battle_anims/sprites/exact_lz/unknown.gfx.lz"
+	.incbin "build/graphics/battle_anims/sprites/exact_lz/battle_interface_unused_window_3.gfx.lz"
 	.globl gBattleAnimSpritePal_Unknown
 gBattleAnimSpritePal_Unknown:
-	.incbin "build/graphics/battle_anims/sprites/exact_lz/unknown_palette.pal.lz"
+	.incbin "build/graphics/battle_anims/sprites/exact_lz/battle_interface_unused_window_3_palette.pal.lz"
 	.globl gBattleAnimSpriteGfx_PurpleCoral
 gBattleAnimSpriteGfx_PurpleCoral:
 	.incbin "build/graphics/battle_anims/sprites/exact_lz/purple_coral.gfx.lz"
@@ -1396,7 +1396,7 @@ gBattleAnimSpriteGfx_FlatRock:
 gBattleAnimSpritePal_FlatRock:
 	.incbin "build/graphics/battle_anims/sprites/exact_lz/flat_rock_palette.pal.lz"
 sBattleAnimUnusedPalette2:
-	.incbin "build/graphics/battle_anims/unused/exact_lz/unknown_2_palette.pal.lz"
+	.incbin "build/graphics/battle_anims/unused/exact_lz/stat_anim_defense_palette.pal.lz"
 	.globl gMonStillFrontPic_Bulbasaur
 gMonStillFrontPic_Bulbasaur:
 	.incbin "build/graphics/pokemon/bulbasaur/exact_lz/front_still_jp.gfx.lz"
