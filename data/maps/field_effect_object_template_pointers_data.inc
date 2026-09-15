@@ -2791,7 +2791,6 @@ sObjectEventGraphicsResources: @ 0x084E1900
 	@ Layout: const union AnimCmd *const *anims; u8 animPos[4].
 	.globl gObjectEventStepAnimTables
 gObjectEventStepAnimTables: @ 0x084E1900
-sObjectEventAnimTableLookup_084E1900:
 	.4byte sObjectEventAnimTable_084E1504 @ Quinty/Plump
 	.byte 1, 3, 0, 2
 	.4byte sObjectEventAnimTable_084E1554 @ Standard
