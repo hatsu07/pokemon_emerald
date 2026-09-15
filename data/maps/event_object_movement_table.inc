@@ -317,23 +317,23 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_Maxie @ OBJ_EVENT_GFX index 196
 	.4byte gObjectEventGraphicsInfo_JP_197 @ OBJ_EVENT_GFX index 197
 	.4byte gObjectEventGraphicsInfo_JP_198 @ OBJ_EVENT_GFX index 198
-	.4byte gObjectEventGraphicsInfo_JP_199 @ OBJ_EVENT_GFX index 199
+	.4byte gObjectEventGraphicsInfo_Fossil @ OBJ_EVENT_GFX index 199
 	.4byte gObjectEventGraphicsInfo_JP_200 @ OBJ_EVENT_GFX index 200
 	.4byte gObjectEventGraphicsInfo_JP_201 @ OBJ_EVENT_GFX index 201
 	.4byte gObjectEventGraphicsInfo_JP_202 @ OBJ_EVENT_GFX index 202
-	.4byte gObjectEventGraphicsInfo_JP_203 @ OBJ_EVENT_GFX index 203
+	.4byte gObjectEventGraphicsInfo_Skitty @ OBJ_EVENT_GFX index 203
 	.4byte gObjectEventGraphicsInfo_JP_204 @ OBJ_EVENT_GFX index 204
 	.4byte gObjectEventGraphicsInfo_JP_205 @ OBJ_EVENT_GFX index 205
 	.4byte gObjectEventGraphicsInfo_JP_206 @ OBJ_EVENT_GFX index 206
-	.4byte gObjectEventGraphicsInfo_JP_207 @ OBJ_EVENT_GFX index 207
-	.4byte gObjectEventGraphicsInfo_JP_208 @ OBJ_EVENT_GFX index 208
-	.4byte gObjectEventGraphicsInfo_JP_209 @ OBJ_EVENT_GFX index 209
-	.4byte gObjectEventGraphicsInfo_JP_210 @ OBJ_EVENT_GFX index 210
-	.4byte gObjectEventGraphicsInfo_JP_211 @ OBJ_EVENT_GFX index 211
+	.4byte gObjectEventGraphicsInfo_Rayquaza @ OBJ_EVENT_GFX index 207
+	.4byte gObjectEventGraphicsInfo_Zigzagoon @ OBJ_EVENT_GFX index 208
+	.4byte gObjectEventGraphicsInfo_Pikachu @ OBJ_EVENT_GFX index 209
+	.4byte gObjectEventGraphicsInfo_Azumarill @ OBJ_EVENT_GFX index 210
+	.4byte gObjectEventGraphicsInfo_Wingull @ OBJ_EVENT_GFX index 211
 	.4byte gObjectEventGraphicsInfo_JP_212 @ OBJ_EVENT_GFX index 212
-	.4byte gObjectEventGraphicsInfo_JP_213 @ OBJ_EVENT_GFX index 213
-	.4byte gObjectEventGraphicsInfo_JP_214 @ OBJ_EVENT_GFX index 214
-	.4byte gObjectEventGraphicsInfo_JP_215 @ OBJ_EVENT_GFX index 215
+	.4byte gObjectEventGraphicsInfo_TuberMSwimming @ OBJ_EVENT_GFX index 213
+	.4byte gObjectEventGraphicsInfo_Azurill @ OBJ_EVENT_GFX index 214
+	.4byte gObjectEventGraphicsInfo_Mom @ OBJ_EVENT_GFX index 215
 	.4byte gObjectEventGraphicsInfo_JP_216 @ OBJ_EVENT_GFX index 216
 	.4byte gObjectEventGraphicsInfo_JP_217 @ OBJ_EVENT_GFX index 217
 	.4byte gObjectEventGraphicsInfo_Juan @ OBJ_EVENT_GFX index 218
