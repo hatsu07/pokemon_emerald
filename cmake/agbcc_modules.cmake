@@ -1637,62 +1637,20 @@ add_agbcc_module(MON_MARKINGS_MENU_SPRITES mon_markings_menu_sprites
     SYMBOL_SIZES
         "CreateMonMarkingsMenuSprites=700")
 
-# Pokedex cry meter needle target: matching-C replacement.
-add_agbcc_module(POKEDEX_CRY_NEEDLE_TARGET pokedex_cry_needle_target
+# Pokedex cry screen: unified functional translation unit.
+# Keep this as one C owner rather than one C file per historical ASM split.
+add_agbcc_module(POKEDEX_CRY_SCREEN pokedex_cry_screen
     SYMBOL_SIZES
+        "UpdateCryWaveformWindow=216"
+        "CryScreenPlayButton=84"
+        "PlayCryScreenCry=32"
+        "BufferCryWaveformSegment=100"
+        "DrawWaveformFlatline=60"
+        "AdvancePlayhead=96"
+        "DrawWaveformSegment=364"
+        "DrawWaveformWindow=16"
+        "ShiftWaveformOver=44"
+        "LoadCryMeter=196"
+        "FreeCryScreen=88"
+        "SpriteCB_CryMeterNeedle=440"
         "SetCryMeterNeedleTarget=48")
-
-# Pokedex cry meter needle callback: matching-C replacement.
-add_agbcc_module(POKEDEX_CRY_NEEDLE_CALLBACK pokedex_cry_needle_callback
-    SYMBOL_SIZES
-        "SpriteCB_CryMeterNeedle=440")
-
-# Pokedex cry screen cleanup: matching-C replacement.
-add_agbcc_module(POKEDEX_CRY_FREE_SCREEN pokedex_cry_free_screen
-    SYMBOL_SIZES
-        "FreeCryScreen=88")
-
-# Pokedex cry meter loading: matching-C replacement.
-add_agbcc_module(POKEDEX_CRY_LOAD_METER pokedex_cry_load_meter
-    SYMBOL_SIZES
-        "LoadCryMeter=196")
-
-# Pokedex cry waveform scrolling: matching-C replacement.
-add_agbcc_module(POKEDEX_CRY_SHIFT_WAVEFORM pokedex_cry_shift_waveform
-    SYMBOL_SIZES
-        "ShiftWaveformOver=44")
-
-# Pokedex cry waveform window copy: matching-C replacement.
-add_agbcc_module(POKEDEX_CRY_DRAW_WAVEFORM_WINDOW pokedex_cry_draw_waveform_window
-    SYMBOL_SIZES
-        "DrawWaveformWindow=16")
-
-# Pokedex cry waveform segment drawing: matching-C replacement.
-add_agbcc_module(POKEDEX_CRY_DRAW_WAVEFORM_SEGMENT pokedex_cry_draw_waveform_segment
-    SYMBOL_SIZES
-        "DrawWaveformSegment=364")
-
-# Pokedex cry waveform playhead advance: matching-C replacement.
-add_agbcc_module(POKEDEX_CRY_ADVANCE_PLAYHEAD pokedex_cry_advance_playhead
-    SYMBOL_SIZES
-        "AdvancePlayhead=96")
-
-# Pokedex cry waveform flatline drawing: matching-C replacement.
-add_agbcc_module(POKEDEX_CRY_DRAW_WAVEFORM_FLATLINE pokedex_cry_draw_waveform_flatline
-    SYMBOL_SIZES
-        "DrawWaveformFlatline=60")
-
-# Pokedex cry waveform sample buffering: matching-C replacement.
-add_agbcc_module(POKEDEX_CRY_BUFFER_WAVEFORM_SEGMENT pokedex_cry_buffer_waveform_segment
-    SYMBOL_SIZES
-        "BufferCryWaveformSegment=100")
-
-# Pokedex cry playback helper: matching-C replacement.
-add_agbcc_module(POKEDEX_CRY_PLAY_CRY pokedex_cry_play_cry
-    SYMBOL_SIZES
-        "PlayCryScreenCry=32")
-
-# Pokedex cry play-button handling: matching-C replacement.
-add_agbcc_module(POKEDEX_CRY_PLAY_BUTTON pokedex_cry_play_button
-    SYMBOL_SIZES
-        "CryScreenPlayButton=84")
