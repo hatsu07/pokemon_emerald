@@ -329,9 +329,9 @@ add_agbcc_module(FLDEFF_SOFTBOILED fldeff_softboiled)
 # END MATCHING AGBCC SEMANTIC BATCH372
 
 # BEGIN MATCHING AGBCC BLIT HYBRID BATCH382
-add_agbcc_module(BLIT_WRAPPER blit_wrapper)
-add_agbcc_module(BLIT_FILL4 blit_fill4)
-add_agbcc_module(BLIT_FILL8 blit_fill8)
+add_agbcc_module(BLIT_WRAPPER blit_wrapper SOURCE blit DEFINES BLIT_WRAPPER)
+add_agbcc_module(BLIT_FILL4 blit_fill4 SOURCE blit DEFINES BLIT_FILL4)
+add_agbcc_module(BLIT_FILL8 blit_fill8 SOURCE blit DEFINES BLIT_FILL8)
 # END MATCHING AGBCC BLIT HYBRID BATCH382
 
 # BEGIN MATCHING AGBCC MOSSDEEP GYM HYBRID BATCH383
@@ -1445,3 +1445,9 @@ add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_7 mystery_gift_client_mainseq_7 SOU
 
 # mystery_gift_client_exec: matching-C replacement.
 add_agbcc_module(MYSTERY_GIFT_CLIENT_EXEC mystery_gift_client_exec SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_EXEC)
+
+# blit_rect4: matching-C replacement.
+add_agbcc_module(BLIT_RECT4 blit_rect4 SOURCE blit DEFINES BLIT_RECT4)
+
+# blit_rect4_to8: matching-C replacement.
+add_agbcc_module(BLIT_RECT4_TO8 blit_rect4_to8 SOURCE blit DEFINES BLIT_RECT4_TO8)
