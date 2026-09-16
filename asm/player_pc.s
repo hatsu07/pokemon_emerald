@@ -2843,7 +2843,7 @@ ItemStorage_ItemSwapChoosePrompt:
 	ldrb r0, [r1, #0xa]
 	movs r1, #0x10
 	movs r2, #1
-	bl ListMenuSetUnkIndicatorsStructField
+	bl ListMenuSetTemplateField
 	ldr r6, _0816C2F8
 	ldr r2, [r6]
 	ldr r1, _0816C2FC

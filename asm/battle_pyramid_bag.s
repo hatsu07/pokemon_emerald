@@ -3113,7 +3113,7 @@ Task_BeginItemSwap:
 	ldrb r0, [r1]
 	movs r1, #0x10
 	movs r2, #1
-	bl ListMenuSetUnkIndicatorsStructField
+	bl ListMenuSetTemplateField
 	ldr r0, _081C60AC
 	ldr r3, [r0]
 	mov r0, r8

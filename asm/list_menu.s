@@ -1655,8 +1655,8 @@ _081AED5E:
 	.align 2, 0
 	thumb_func_end ListMenuDefaultCursorMoveFunc
 
-	thumb_func_start ListMenuGetUnkIndicatorsStructFields
-ListMenuGetUnkIndicatorsStructFields:
+	thumb_func_start ListMenuGetTemplateField
+ListMenuGetTemplateField:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1762,10 +1762,10 @@ _081AEE2C:
 _081AEE30:
 	pop {r1}
 	bx r1
-	thumb_func_end ListMenuGetUnkIndicatorsStructFields
+	thumb_func_end ListMenuGetTemplateField
 
-	thumb_func_start ListMenuSetUnkIndicatorsStructField
-ListMenuSetUnkIndicatorsStructField:
+	thumb_func_start ListMenuSetTemplateField
+ListMenuSetTemplateField:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1901,7 +1901,7 @@ _081AEF34:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end ListMenuSetUnkIndicatorsStructField
+	thumb_func_end ListMenuSetTemplateField
 
 	thumb_func_start SpriteCallback_ScrollIndicatorArrow
 SpriteCallback_ScrollIndicatorArrow:

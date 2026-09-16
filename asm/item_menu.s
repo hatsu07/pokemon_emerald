@@ -2979,7 +2979,7 @@ BagMenu_SwapItems:
 	ldrb r0, [r6]
 	movs r1, #0x10
 	movs r2, #1
-	bl ListMenuSetUnkIndicatorsStructField
+	bl ListMenuSetTemplateField
 	ldr r3, _081AC168
 	ldrb r0, [r3, #5]
 	lsls r0, r0, #1

@@ -14093,8 +14093,8 @@ list_menu.s
 081aecd8 list_menu.s ListMenuCallSelectionChangedCallback
 081aed00 list_menu.s ListMenuOverrideSetColors
 081aed50 list_menu.s ListMenuDefaultCursorMoveFunc
-081aed64 list_menu.s ListMenuGetUnkIndicatorsStructFields
-081aee34 list_menu.s ListMenuSetUnkIndicatorsStructField
+081aed64 list_menu.s ListMenuGetTemplateField
+081aee34 list_menu.s ListMenuSetTemplateField
 081aef3c list_menu.s SpriteCallback_ScrollIndicatorArrow
 081aefc8 list_menu.s AddScrollIndicatorArrowObject
 081af058 list_menu.s AddScrollIndicatorArrowPair
