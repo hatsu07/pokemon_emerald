@@ -1485,3 +1485,6 @@ add_agbcc_module(BATTLE_ANIM_DRAGON battle_anim_dragon)
 
 # Bug battle-animation matching-C owner.
 add_agbcc_module(BATTLE_ANIM_BUG battle_anim_bug)
+
+# Braille puzzles matching-C owner.
+add_agbcc_module(BRAILLE_PUZZLES braille_puzzles)

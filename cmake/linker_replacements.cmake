@@ -769,3 +769,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1692_BUG_OBJECT_REPLACEMENT
+
+# BATCH1697_BRAILLE_PUZZLES_OBJECT_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/braille_puzzles.o(.text);"
+    _BATCH1697_BRAILLE_PUZZLES_POS)
+if(_BATCH1697_BRAILLE_PUZZLES_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1697 expected linker selector missing: ${ASM_BUILD_DIR}/braille_puzzles.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/braille_puzzles.o(.text);"
+    "${C_BUILD_DIR}/braille_puzzles.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1697_BRAILLE_PUZZLES_OBJECT_REPLACEMENT
