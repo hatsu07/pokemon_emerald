@@ -1000,3 +1000,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1763_BATTLE_ANIM_STATUS_STATS_CHANGE_SPLIT
+
+# BATCH1766_BATTLE_ANIM_STATUS_LAUNCHER_FULL_C
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/battle_anim_status_effects_status_launcher_suffix.o(.text);"
+    _BATCH1766_STATUS_POS)
+if(_BATCH1766_STATUS_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1766 expected status-launcher ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/battle_anim_status_effects_status_launcher_suffix.o(.text);"
+    "${C_BUILD_DIR}/battle_anim_status_effects_status_launcher.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1766_BATTLE_ANIM_STATUS_LAUNCHER_FULL_C

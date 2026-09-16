@@ -1598,3 +1598,11 @@ add_agbcc_module(BATTLE_ANIM_STATUS_FROZEN_ICE_CUBE battle_anim_status_effects_f
 add_agbcc_module(BATTLE_ANIM_STATUS_STATS_CHANGE battle_anim_status_effects_stats_change
     SYMBOL_SIZES
         "AnimTask_StatsChange=472")
+
+# battle_anim_status_effects status launcher: matching-C replacement.
+# The old internal-only Task_DoStatusAnimation_CheckDone ASM symbol is
+# naturally consolidated into Task_DoStatusAnimation by C.
+add_agbcc_module(BATTLE_ANIM_STATUS_LAUNCHER battle_anim_status_effects_status_launcher
+    SYMBOL_SIZES
+        "LaunchStatusAnimation=80"
+        "Task_DoStatusAnimation=88")
