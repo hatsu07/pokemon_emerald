@@ -1554,3 +1554,8 @@ add_agbcc_module(POKEMON_SIZE_RECORD pokemon_size_record
         "InitLotadSizeRecord=20"
         "GetLotadSizeRecordInfo=28"
         "CompareLotadSize=44")
+
+# give_gift_ribbon_to_party: matching-C replacement.
+add_agbcc_module(GIVE_GIFT_RIBBON_TO_PARTY give_gift_ribbon_to_party
+    SYMBOL_SIZES
+        "GiveGiftRibbonToParty=156")

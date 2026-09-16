@@ -920,3 +920,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1741_POKEMON_SIZE_RECORD_SECOND_SPLIT
+
+# BATCH1745_GIVE_GIFT_RIBBON_TO_PARTY_C_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/give_gift_ribbon_to_party.o(.text);"
+    _BATCH1745_GIFT_RIBBON_POS)
+if(_BATCH1745_GIFT_RIBBON_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1745 expected give_gift_ribbon_to_party ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/give_gift_ribbon_to_party.o(.text);"
+    "${C_BUILD_DIR}/give_gift_ribbon_to_party.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1745_GIVE_GIFT_RIBBON_TO_PARTY_C_REPLACEMENT
