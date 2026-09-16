@@ -1666,3 +1666,8 @@ add_agbcc_module(POKEDEX_CRY_SHIFT_WAVEFORM pokedex_cry_shift_waveform
 add_agbcc_module(POKEDEX_CRY_DRAW_WAVEFORM_WINDOW pokedex_cry_draw_waveform_window
     SYMBOL_SIZES
         "DrawWaveformWindow=16")
+
+# Pokedex cry waveform segment drawing: matching-C replacement.
+add_agbcc_module(POKEDEX_CRY_DRAW_WAVEFORM_SEGMENT pokedex_cry_draw_waveform_segment
+    SYMBOL_SIZES
+        "DrawWaveformSegment=364")
