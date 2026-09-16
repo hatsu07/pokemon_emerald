@@ -1584,3 +1584,12 @@ add_agbcc_module(BATTLE_ANIM_STATUS_FLASHING_CIRCLE battle_anim_status_effects_f
         "Task_UpdateFlashingCircleImpacts=144"
         "AnimFlashingCircleImpact=52"
         "AnimFlashingCircleImpact_Step=124")
+
+# battle_anim_status_effects Frozen Ice Cube group: matching-C replacement.
+add_agbcc_module(BATTLE_ANIM_STATUS_FROZEN_ICE_CUBE battle_anim_status_effects_frozen_ice_cube
+    SYMBOL_SIZES
+        "AnimTask_FrozenIceCube=220"
+        "AnimTask_FrozenIceCube_Step1=80"
+        "AnimTask_FrozenIceCube_Step2=176"
+        "AnimTask_FrozenIceCube_Step3=84"
+        "AnimTask_FrozenIceCube_Step4=104")
