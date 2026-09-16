@@ -3277,7 +3277,7 @@ _0801F488: .4byte .LDisplay_LoadGfx_JumpTable
 	bl LoadChatWindowGfx
 	b _0801F4F8
 .LDisplay_LoadGfx_Case4:
-	bl LoadChatUnkPalette
+	bl LoadChatUnusedPaletteAndClearBg3Tile
 	b _0801F4F8
 .LDisplay_LoadGfx_Case5:
 	bl LoadChatMessagesWindow
@@ -5231,8 +5231,8 @@ _08020394: .4byte 0x2148
 _08020398: .4byte gUnionRoomChat_Background_Tilemap
 	thumb_func_end LoadChatWindowGfx
 
-	thumb_func_start LoadChatUnkPalette
-LoadChatUnkPalette:
+	thumb_func_start LoadChatUnusedPaletteAndClearBg3Tile
+LoadChatUnusedPaletteAndClearBg3Tile:
 	push {lr}
 	ldr r0, _080203B8
 	movs r1, #0x80
@@ -5248,7 +5248,7 @@ LoadChatUnkPalette:
 	.align 2, 0
 _080203B8: .4byte sUnusedPalette
 _080203BC: .4byte VRAM + 0x4020
-	thumb_func_end LoadChatUnkPalette
+	thumb_func_end LoadChatUnusedPaletteAndClearBg3Tile
 
 	thumb_func_start LoadChatMessagesWindow
 LoadChatMessagesWindow:

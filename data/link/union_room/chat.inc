@@ -138,7 +138,7 @@ gUnionRoomChat_Background_Tilemap:
 	.if (. - gUnionRoomChat_Background_Tilemap) != 0xF8
 	.error "gUnionRoomChat_Background_Tilemap compressed size mismatch"
 	.endif
-	@ Upstream union_room_chat.c palette loaded by LoadChatUnkPalette.
+	@ Upstream union_room_chat.c palette loaded by LoadChatUnusedPaletteAndClearBg3Tile.
 	.globl sUnusedPalette
 sUnusedPalette: @ 0x082C56B4
 	@ Resolved pointer table; original ROM range 0x2C56B4..0x2C56D3.
