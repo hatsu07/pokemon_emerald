@@ -318,7 +318,7 @@ replace_linker_text_placement(
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT CLIENT HYBRID BATCH386
 string(CONCAT MYSTERY_GIFT_CLIENT_NEW_PLACEMENT
-    "${ASM_BUILD_DIR}/mystery_gift_client_do_init.o(.text);\n"
+    "${C_BUILD_DIR}/mystery_gift_client_do_init.o(.text);\n"
     "        ${ASM_BUILD_DIR}/mystery_gift_client_do_exec.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_inc_flag.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_get_buffer.o(.text);\n"

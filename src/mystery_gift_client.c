@@ -205,3 +205,35 @@ u32 mevent_client_exec(void *client)
     return funcs.funcs[funcId](client);
 }
 #endif
+
+/* batch1668_finish_mystery_gift_client_typed_struct_v1: MYSTERY_GIFT_CLIENT_DO_INIT, typed struct candidate. */
+#if defined(MYSTERY_GIFT_CLIENT_DO_INIT)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+struct MEventClientTyped
+{
+    u32 unused;
+    u32 param;
+    u32 funcId;
+    u32 funcState;
+    u32 cmdidx;
+    void *sendBuffer;
+    void *recvBuffer;
+    void *script;
+    void *msg;
+    u8 link[0x28];
+    u32 isWonderNews;
+};
+
+extern struct MEventClientTyped *MEVENT_CLIENT;
+extern void *AllocZeroed(u32 size);
+extern void mevent_client_init(struct MEventClientTyped *client, u32 sendPlayerId, u32 recvPlayerId);
+
+void mevent_client_do_init(u32 isWonderNews)
+{
+    MEVENT_CLIENT = AllocZeroed(sizeof(*MEVENT_CLIENT));
+    mevent_client_init(MEVENT_CLIENT, 1, 0);
+    MEVENT_CLIENT->isWonderNews = isWonderNews;
+}
+#endif

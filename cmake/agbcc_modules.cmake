@@ -1451,3 +1451,6 @@ add_agbcc_module(BLIT_RECT4 blit_rect4 SOURCE blit DEFINES BLIT_RECT4)
 
 # blit_rect4_to8: matching-C replacement.
 add_agbcc_module(BLIT_RECT4_TO8 blit_rect4_to8 SOURCE blit DEFINES BLIT_RECT4_TO8)
+
+# mystery_gift_client_do_init: matching-C replacement.
+add_agbcc_module(MYSTERY_GIFT_CLIENT_DO_INIT mystery_gift_client_do_init SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_DO_INIT)
