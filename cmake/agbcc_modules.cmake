@@ -1662,4 +1662,8 @@ add_agbcc_module(POKEDEX_AREA_SCREEN pokedex_area_screen
         "ResetDrawAreaGlowState=20"
         "DrawAreaGlow=216"
         "FindMapsWithMon=452"
-        "SetAreaHasMon=96")
+        "SetAreaHasMon=96"
+        "SetSpecialMapHasMon=208"
+        "GetRegionMapSectionId=20"
+        "MapHasMon=140"
+        "MonListHasMon=56")

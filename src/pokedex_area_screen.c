@@ -78,15 +78,29 @@ struct SaveBlock1Compat
     struct RoamerCompat roamer;
 };
 
+struct WildPokemonCompat
+{
+    u8 minLevel;
+    u8 maxLevel;
+    u16 species;
+};
+
+struct WildPokemonInfoCompat
+{
+    u8 encounterRate;
+    u8 padding[3];
+    const struct WildPokemonCompat *wildPokemon;
+};
+
 struct WildPokemonHeaderCompat
 {
     u8 mapGroup;
     u8 mapNum;
     u16 padding;
-    const void *landMonsInfo;
-    const void *waterMonsInfo;
-    const void *rockSmashMonsInfo;
-    const void *fishingMonsInfo;
+    const struct WildPokemonInfoCompat *landMonsInfo;
+    const struct WildPokemonInfoCompat *waterMonsInfo;
+    const struct WildPokemonInfoCompat *rockSmashMonsInfo;
+    const struct WildPokemonInfoCompat *fishingMonsInfo;
 };
 
 struct MapHeaderCompat
@@ -109,6 +123,7 @@ extern const u16 sLandmarkData[][2];
 extern u16 CorrectSpecialMapSecId(u16 regionMapSectionId);
 extern bool8 FlagGet(u16 flag);
 extern u16 GetRegionMapSectionId(u8 mapGroup, u8 mapNum);
+extern bool8 MonListHasMon(const struct WildPokemonInfoCompat *info, u16 species, u16 size);
 
 extern u16 VarGet(u16 id);
 extern void SetAreaHasMon(u16 mapGroup, u16 mapNum);
@@ -258,5 +273,82 @@ void SetAreaHasMon(u16 mapGroup, u16 mapNum)
             CorrectSpecialMapSecId(Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId);
         sPokedexAreaScreen->numOverworldAreas++;
     }
+}
+
+void SetSpecialMapHasMon(u16 mapGroup, u16 mapNum)
+{
+    s32 i;
+
+    if (sPokedexAreaScreen->numSpecialAreas < MAX_AREA_MARKERS)
+    {
+        u16 regionMapSectionId = GetRegionMapSectionId(mapGroup, mapNum);
+        if (regionMapSectionId < MAPSEC_NONE)
+        {
+            for (i = 0; (u32)i < 3; i++)
+            {
+                if (regionMapSectionId == sMovingRegionMapSections[i])
+                    return;
+            }
+
+            for (i = 0; sLandmarkData[i][0] != MAPSEC_NONE; i++)
+            {
+                if (regionMapSectionId == sLandmarkData[i][0]
+                 && !FlagGet(sLandmarkData[i][1]))
+                    return;
+            }
+
+            for (i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
+            {
+                if (sPokedexAreaScreen->specialAreaRegionMapSectionIds[i] == regionMapSectionId)
+                    break;
+            }
+
+            if (i == sPokedexAreaScreen->numSpecialAreas)
+            {
+                sPokedexAreaScreen->specialAreaRegionMapSectionIds[i] = regionMapSectionId;
+                sPokedexAreaScreen->numSpecialAreas++;
+            }
+        }
+    }
+}
+
+u16 GetRegionMapSectionId(u8 mapGroup, u8 mapNum)
+{
+    return Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId;
+}
+
+bool8 MapHasMon(const struct WildPokemonHeaderCompat *info, u16 species)
+{
+    if (GetRegionMapSectionId(info->mapGroup, info->mapNum) == MAPSEC_ALTERING_CAVE)
+    {
+        sPokedexAreaScreen->alteringCaveCounter++;
+        if (sPokedexAreaScreen->alteringCaveCounter != sPokedexAreaScreen->alteringCaveId + 1)
+            return FALSE;
+    }
+
+    if (MonListHasMon(info->landMonsInfo, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
+        return TRUE;
+    if (MonListHasMon(info->waterMonsInfo, species, NUM_WATER_MONS_ENCOUNTER_SLOTS))
+        return TRUE;
+    if (MonListHasMon(info->fishingMonsInfo, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
+        return TRUE;
+    if (MonListHasMon(info->rockSmashMonsInfo, species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))
+        return TRUE;
+    return FALSE;
+}
+
+bool8 MonListHasMon(const struct WildPokemonInfoCompat *info, u16 species, u16 size)
+{
+    u16 i;
+
+    if (info != 0)
+    {
+        for (i = 0; i < size; i++)
+        {
+            if (info->wildPokemon[i].species == species)
+                return TRUE;
+        }
+    }
+    return FALSE;
 }
 
