@@ -142,3 +142,18 @@ void mevent_client_free_resources(void *client)
     Free(*(void **)(p + 0x20));
 }
 #endif
+
+/* batch1667_use_literal_c_link_slots_for_mg_and_blit_v1: MYSTERY_GIFT_CLIENT_JMP_BUFFER. */
+#if defined(MYSTERY_GIFT_CLIENT_JMP_BUFFER)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+extern void *memcpy(void *dest, const void *src, unsigned long size);
+
+void mevent_client_jmp_buffer(void *client)
+{
+    u8 *p = client;
+    memcpy(*(void **)(p + 0x1C), *(void **)(p + 0x18), 0x400);
+    *(u32 *)(p + 0x10) = 0;
+}
+#endif

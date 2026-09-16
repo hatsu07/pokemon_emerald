@@ -1436,3 +1436,6 @@ add_agbcc_module(POKEMON_STORAGE_FIRST49 pokemon_storage_system
 
 # mystery_gift_client_free_resources: matching-C replacement.
 add_agbcc_module(MYSTERY_GIFT_CLIENT_FREE_RESOURCES mystery_gift_client_free_resources SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_FREE_RESOURCES)
+
+# mystery_gift_client_jmp_buffer: matching-C replacement.
+add_agbcc_module(MYSTERY_GIFT_CLIENT_JMP_BUFFER mystery_gift_client_jmp_buffer SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_JMP_BUFFER)
