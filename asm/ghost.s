@@ -3284,3 +3284,90 @@ _081137FC: .4byte gBattleAnimArgs
 _08113800: .4byte AnimMonMoveCircular_Step + 1
 _08113804: .4byte gSprites
 	thumb_func_end AnimMonMoveCircular
+
+thumb_func_start AnimMonMoveCircular_Step
+AnimMonMoveCircular_Step:
+	push {r4, r5, lr}
+	adds r5, r0, #0
+	ldrh r0, [r5, #0x34]
+	movs r1, #0x34
+	ldrsh r3, [r5, r1]
+	cmp r3, #0
+	beq _08113870
+	subs r0, #1
+	strh r0, [r5, #0x34]
+	movs r2, #0x2e
+	ldrsh r0, [r5, r2]
+	movs r2, #0x30
+	ldrsh r1, [r5, r2]
+	bl Sin
+	ldr r4, _08113868
+	movs r1, #0x38
+	ldrsh r2, [r5, r1]
+	lsls r1, r2, #4
+	adds r1, r1, r2
+	lsls r1, r1, #2
+	adds r1, r1, r4
+	strh r0, [r1, #0x24]
+	movs r2, #0x2e
+	ldrsh r0, [r5, r2]
+	movs r2, #0x30
+	ldrsh r1, [r5, r2]
+	bl Cos
+	movs r1, #0x38
+	ldrsh r2, [r5, r1]
+	lsls r1, r2, #4
+	adds r1, r1, r2
+	lsls r1, r1, #2
+	adds r1, r1, r4
+	strh r0, [r1, #0x26]
+	ldrh r0, [r5, #0x32]
+	ldrh r2, [r5, #0x2e]
+	adds r1, r0, r2
+	strh r1, [r5, #0x2e]
+	lsls r0, r1, #0x10
+	asrs r0, r0, #0x10
+	cmp r0, #0xff
+	ble _081138A4
+	ldr r2, _0811386C
+	adds r0, r1, r2
+	strh r0, [r5, #0x2e]
+	b _081138A4
+	.align 2, 0
+_08113868: .4byte gSprites
+_0811386C: .4byte 0xFFFFFF00
+_08113870:
+	ldr r2, _081138AC
+	movs r0, #0x38
+	ldrsh r1, [r5, r0]
+	lsls r0, r1, #4
+	adds r0, r0, r1
+	lsls r0, r0, #2
+	adds r0, r0, r2
+	strh r3, [r0, #0x24]
+	movs r0, #0x38
+	ldrsh r1, [r5, r0]
+	lsls r0, r1, #4
+	adds r0, r0, r1
+	lsls r0, r0, #2
+	adds r0, r0, r2
+	strh r3, [r0, #0x26]
+	movs r0, #0x38
+	ldrsh r1, [r5, r0]
+	lsls r0, r1, #4
+	adds r0, r0, r1
+	lsls r0, r0, #2
+	adds r0, r0, r2
+	ldrh r1, [r0, #0x22]
+	subs r1, #8
+	strh r1, [r0, #0x22]
+	ldr r0, _081138B0
+	str r0, [r5, #0x1c]
+_081138A4:
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+	.align 2, 0
+_081138AC: .4byte gSprites
+_081138B0: .4byte DestroySpriteAndMatrix
+	thumb_func_end AnimMonMoveCircular_Step
