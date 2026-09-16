@@ -984,3 +984,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1760_BATTLE_ANIM_STATUS_FROZEN_ICE_CUBE_SPLIT
+
+# BATCH1763_BATTLE_ANIM_STATUS_STATS_CHANGE_SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/battle_anim_status_effects_stats_status_suffix.o(.text);"
+    _BATCH1763_STATS_POS)
+if(_BATCH1763_STATS_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1763 expected Stats/Status ASM suffix selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/battle_anim_status_effects_stats_status_suffix.o(.text);"
+    "${C_BUILD_DIR}/battle_anim_status_effects_stats_change.o(.text);\n        ${ASM_BUILD_DIR}/battle_anim_status_effects_status_launcher_suffix.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1763_BATTLE_ANIM_STATUS_STATS_CHANGE_SPLIT

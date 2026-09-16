@@ -1593,3 +1593,8 @@ add_agbcc_module(BATTLE_ANIM_STATUS_FROZEN_ICE_CUBE battle_anim_status_effects_f
         "AnimTask_FrozenIceCube_Step2=176"
         "AnimTask_FrozenIceCube_Step3=84"
         "AnimTask_FrozenIceCube_Step4=104")
+
+# battle_anim_status_effects stat-change animation: matching-C replacement.
+add_agbcc_module(BATTLE_ANIM_STATUS_STATS_CHANGE battle_anim_status_effects_stats_change
+    SYMBOL_SIZES
+        "AnimTask_StatsChange=472")
