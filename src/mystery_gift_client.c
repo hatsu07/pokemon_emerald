@@ -270,3 +270,36 @@ u32 mainseq_2(struct MEventClientTyped *client)
     return 1;
 }
 #endif
+
+/* batch1669_finish_mg_mainseq23_and_profile_standalones_v1: exact JP symbol candidate MYSTERY_GIFT_CLIENT_MAINSEQ_3. */
+#if defined(MYSTERY_GIFT_CLIENT_MAINSEQ_3)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+struct MEventClientTyped
+{
+    u32 unused;
+    u32 param;
+    u32 funcId;
+    u32 funcState;
+    u32 cmdidx;
+    void *sendBuffer;
+    void *recvBuffer;
+    void *script;
+    void *msg;
+    u8 link[0x28];
+    u32 isWonderNews;
+};
+
+extern u32 mevent_srv_sub_send(void *link);
+
+u32 mainseq_3(struct MEventClientTyped *client)
+{
+    if (mevent_srv_sub_send(&client->link))
+    {
+        client->funcId = 4;
+        client->funcState = 0;
+    }
+    return 1;
+}
+#endif
