@@ -1109,11 +1109,11 @@ SlotAction9:
 	bl DrawLuckyFlags
 	bl DestroyDigitalDisplayScene
 	movs r0, #0
-	bl ReelTasks_SetUnkTaskData
+	bl StartSlotReel
 	movs r0, #1
-	bl ReelTasks_SetUnkTaskData
+	bl StartSlotReel
 	movs r0, #2
-	bl ReelTasks_SetUnkTaskData
+	bl StartSlotReel
 	bl IncrementDailySlotsUses
 	movs r0, #0
 	strh r0, [r4, #8]
@@ -3350,8 +3350,8 @@ _0812BEAC: .4byte gTasks
 _0812BEB0: .4byte sSlotMachine
 	thumb_func_end GameplayTask_StopSlotReel
 
-	thumb_func_start ReelTasks_SetUnkTaskData
-ReelTasks_SetUnkTaskData:
+	thumb_func_start StartSlotReel
+StartSlotReel:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3379,7 +3379,7 @@ ReelTasks_SetUnkTaskData:
 	.align 2, 0
 _0812BEE4: .4byte gTasks
 _0812BEE8: .4byte sSlotMachine
-	thumb_func_end ReelTasks_SetUnkTaskData
+	thumb_func_end StartSlotReel
 
 	thumb_func_start StopSlotReel
 StopSlotReel:

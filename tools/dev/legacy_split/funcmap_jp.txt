@@ -10103,7 +10103,7 @@ slot_machine.s
 0812bde4 slot_machine.s AdvanceReeltimeReel
 0812be1c slot_machine.s AdvanceReeltimeReelToNextTag
 0812be6c slot_machine.s GameplayTask_StopSlotReel
-0812beb4 slot_machine.s ReelTasks_SetUnkTaskData
+0812beb4 slot_machine.s StartSlotReel
 0812beec slot_machine.s StopSlotReel
 0812bf14 slot_machine.s IsSlotReelMoving
 0812bf3c slot_machine.s RunSlotReelActions
