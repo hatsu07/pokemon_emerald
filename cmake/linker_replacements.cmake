@@ -1128,3 +1128,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1784_POKEDEX_CRY_FREE_SCREEN_SPLIT
+
+# BATCH1786_POKEDEX_CRY_LOAD_METER_SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_waveform_prefix.o(.text);"
+    _BATCH1786_POKEDEX_CRY_LOAD_METER_POS)
+if(_BATCH1786_POKEDEX_CRY_LOAD_METER_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1786 expected current pokedex_cry waveform ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_waveform_prefix.o(.text);"
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_waveform_draw_prefix.o(.text);\n        ${C_BUILD_DIR}/pokedex_cry_load_meter.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1786_POKEDEX_CRY_LOAD_METER_SPLIT

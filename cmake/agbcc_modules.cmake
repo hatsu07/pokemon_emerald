@@ -1651,3 +1651,8 @@ add_agbcc_module(POKEDEX_CRY_NEEDLE_CALLBACK pokedex_cry_needle_callback
 add_agbcc_module(POKEDEX_CRY_FREE_SCREEN pokedex_cry_free_screen
     SYMBOL_SIZES
         "FreeCryScreen=88")
+
+# Pokedex cry meter loading: matching-C replacement.
+add_agbcc_module(POKEDEX_CRY_LOAD_METER pokedex_cry_load_meter
+    SYMBOL_SIZES
+        "LoadCryMeter=196")
