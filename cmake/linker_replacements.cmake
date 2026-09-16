@@ -894,3 +894,13 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1731_FLDEFF_FLASH_OBJECT_REPLACEMENT
+
+# BATCH1736_FIELD_POISON_PREFIX_REPLACEMENT
+string(CONCAT BATCH1736_FIELD_POISON_NEW_PLACEMENT
+    "${C_BUILD_DIR}/field_poison.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/field_poison_size_ribbon_suffix.o(.text);")
+replace_linker_text_placement(
+    field_poison
+    "${BATCH1736_FIELD_POISON_NEW_PLACEMENT}"
+    "Batch1736 field_poison poison/whiteout prefix")
+# END BATCH1736_FIELD_POISON_PREFIX_REPLACEMENT

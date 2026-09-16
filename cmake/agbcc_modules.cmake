@@ -1527,3 +1527,14 @@ add_agbcc_module(FIELD_SPECIAL_SCENE field_special_scene)
 
 # Consolidated Mystery Gift link matching-C owner.
 add_agbcc_module(MYSTERY_GIFT_LINK mystery_gift_link)
+
+# field_poison poison/whiteout prefix: matching-C split-owner replacement.
+add_agbcc_module(FIELD_POISON_PREFIX field_poison
+    SYMBOL_SIZES
+        "IsMonValidSpecies=36"
+        "AllMonsFainted=52"
+        "FaintFromFieldPoison=76"
+        "MonFaintedFromPoison=72"
+        "Task_WhiteOut=216"
+        "ExecuteWhiteOut=24"
+        "DoPoisonFieldEffect=132")
