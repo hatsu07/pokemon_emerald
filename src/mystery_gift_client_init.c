@@ -1,5 +1,5 @@
-#include "global.h"
-#include "malloc.h"
+typedef unsigned char u8;
+typedef unsigned int u32;
 
 struct MEventClientInitState
 {
@@ -15,6 +15,7 @@ struct MEventClientInitState
     u8 serverSubState[1];
 };
 
+extern void *AllocZeroed(u32 size);
 extern void mevent_srv_sub_init(void *state, void *arg1, void *arg2);
 
 void mevent_client_init(struct MEventClientInitState *client, void *arg1, void *arg2)

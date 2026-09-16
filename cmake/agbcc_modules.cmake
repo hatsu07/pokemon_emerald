@@ -1460,3 +1460,6 @@ add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_2 mystery_gift_client_mainseq_2 SOU
 
 # mystery_gift_client_mainseq_3: matching-C replacement.
 add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_3 mystery_gift_client_mainseq_3 SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_MAINSEQ_3)
+
+# mystery_gift_client_init: matching-C replacement.
+add_agbcc_module(MYSTERY_GIFT_CLIENT_INIT mystery_gift_client_init)

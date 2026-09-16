@@ -323,7 +323,7 @@ string(CONCAT MYSTERY_GIFT_CLIENT_NEW_PLACEMENT
     "        ${C_BUILD_DIR}/mystery_gift_client_inc_flag.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_get_buffer.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_set_param.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/mystery_gift_client_init.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_client_init.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_free_resources.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_jmp_buffer.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_send_word.o(.text);\n"
