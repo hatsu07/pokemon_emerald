@@ -904,3 +904,19 @@ replace_linker_text_placement(
     "${BATCH1736_FIELD_POISON_NEW_PLACEMENT}"
     "Batch1736 field_poison poison/whiteout prefix")
 # END BATCH1736_FIELD_POISON_PREFIX_REPLACEMENT
+
+# BATCH1741_POKEMON_SIZE_RECORD_SECOND_SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/field_poison_size_ribbon_suffix.o(.text);"
+    _BATCH1741_SIZE_RIBBON_POS)
+if(_BATCH1741_SIZE_RIBBON_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1741 expected current size/ribbon selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/field_poison_size_ribbon_suffix.o(.text);"
+    "${C_BUILD_DIR}/pokemon_size_record.o(.text);\n        ${ASM_BUILD_DIR}/give_gift_ribbon_to_party.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1741_POKEMON_SIZE_RECORD_SECOND_SPLIT

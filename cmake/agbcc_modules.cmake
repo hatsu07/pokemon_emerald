@@ -1538,3 +1538,19 @@ add_agbcc_module(FIELD_POISON_PREFIX field_poison
         "Task_WhiteOut=216"
         "ExecuteWhiteOut=24"
         "DoPoisonFieldEffect=132")
+
+# pokemon_size_record: matching-C split-owner replacement.
+add_agbcc_module(POKEMON_SIZE_RECORD pokemon_size_record
+    SYMBOL_SIZES
+        "GetMonSizeHash=164"
+        "TranslateBigMonSizeTableIndex=48"
+        "GetMonSize=116"
+        "FormatMonSizeRecord=80"
+        "CompareMonSize=144"
+        "GetMonSizeRecordInfo=108"
+        "InitSeedotSizeRecord=20"
+        "GetSeedotSizeRecordInfo=28"
+        "CompareSeedotSize=40"
+        "InitLotadSizeRecord=20"
+        "GetLotadSizeRecordInfo=28"
+        "CompareLotadSize=44")
