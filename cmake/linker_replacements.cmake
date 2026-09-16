@@ -706,6 +706,22 @@ string(REPLACE
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1676_DIPLOMA_SHOW_OBJECT_REPLACEMENT
 
+# BATCH1723_DIPLOMA_VBLANK_OBJECT_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/diploma_vblank.o(.text);"
+    _BATCH1723_DIPLOMA_VBLANK_POS)
+if(_BATCH1723_DIPLOMA_VBLANK_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1723 expected linker selector missing: ${ASM_BUILD_DIR}/diploma_vblank.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/diploma_vblank.o(.text);"
+    "${C_BUILD_DIR}/diploma_vblank.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1723_DIPLOMA_VBLANK_OBJECT_REPLACEMENT
+
 # BATCH1682_TRADER_OBJECT_REPLACEMENT
 string(FIND
     "${LINKER_SCRIPT_CONTENT}"

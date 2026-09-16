@@ -1472,6 +1472,11 @@ add_agbcc_module(LOTTERY_CORNER lottery_corner)
 # diploma_show: matching-C replacement.
 add_agbcc_module(DIPLOMA_SHOW diploma_show)
 
+# diploma_vblank: matching-C replacement.
+add_agbcc_module(DIPLOMA_VBLANK diploma_vblank
+    SYMBOL_SIZES
+        "VBlankCB=12")
+
 # Trader matching-C owner.
 add_agbcc_module(TRADER trader)
 
