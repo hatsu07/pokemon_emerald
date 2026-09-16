@@ -170,6 +170,30 @@ add_agbcc_module(ITEM_ICON item_icon
 add_agbcc_module(HOF_PC hof_pc)
 add_agbcc_module(CLOCK clock)
 add_agbcc_module(FLDEFF_TELEPORT fldeff_teleport)
+
+# fldeff_flash: matching-C whole-owner replacement.
+add_agbcc_module(FLDEFF_FLASH fldeff_flash
+    SYMBOL_SIZES
+        "SetUpFieldMove_Flash=124"
+        "hm2_flash=60"
+        "FldEff_UseFlash=32"
+        "CB2_ChangeMapMain=24"
+        "VBC_ChangeMapVBlank=20"
+        "c2_change_map=260"
+        "TryDoMapTransition=92"
+        "GetMapPairFadeToType=72"
+        "GetMapPairFadeFromType=72"
+        "DoExitCaveTransition=20"
+        "Task_ExitCaveTransition1=28"
+        "Task_ExitCaveTransition2=164"
+        "Task_ExitCaveTransition3=72"
+        "Task_ExitCaveTransition4=104"
+        "Task_ExitCaveTransition5=52"
+        "DoEnterCaveTransition=20"
+        "Task_EnterCaveTransition1=28"
+        "Task_EnterCaveTransition2=160"
+        "Task_EnterCaveTransition3=100"
+        "Task_EnterCaveTransition4=88")
 add_agbcc_module(GYM_LEADER_REMATCH gym_leader_rematch
     SYMBOL_SIZES
         "UpdateGymLeaderRematchFromArray=248"

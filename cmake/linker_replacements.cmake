@@ -878,3 +878,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1710_MYSTERY_GIFT_LINK_WHOLE_OWNER
+
+# BATCH1731_FLDEFF_FLASH_OBJECT_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/fldeff_flash.o(.text);"
+    _BATCH1731_FLDEFF_FLASH_POS)
+if(_BATCH1731_FLDEFF_FLASH_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1731 expected linker selector missing: ${ASM_BUILD_DIR}/fldeff_flash.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/fldeff_flash.o(.text);"
+    "${C_BUILD_DIR}/fldeff_flash.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1731_FLDEFF_FLASH_OBJECT_REPLACEMENT
