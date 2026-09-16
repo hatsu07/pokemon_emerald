@@ -952,3 +952,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1749_DEWFORD_TREND_C_REPLACEMENT
+
+# BATCH1757_BATTLE_ANIM_STATUS_FLASHING_CIRCLE_PREFIX
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/battle_anim_status_effects.o(.text);"
+    _BATCH1757_STATUS_POS)
+if(_BATCH1757_STATUS_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1757 expected battle_anim_status_effects ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/battle_anim_status_effects.o(.text);"
+    "${C_BUILD_DIR}/battle_anim_status_effects_flashing_circle.o(.text);\n        ${ASM_BUILD_DIR}/battle_anim_status_effects_frozen_stats_status_suffix.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1757_BATTLE_ANIM_STATUS_FLASHING_CIRCLE_PREFIX

@@ -1576,3 +1576,11 @@ add_agbcc_module(DEWFORD_TREND dewford_trend
         "SB1ContainsWords=64"
         "IsEasyChatPairEqual=44"
         "GetEqualEasyChatPairIndex=64")
+
+# battle_anim_status_effects flashing-circle prefix: matching-C replacement.
+add_agbcc_module(BATTLE_ANIM_STATUS_FLASHING_CIRCLE battle_anim_status_effects_flashing_circle
+    SYMBOL_SIZES
+        "Task_FlashingCircleImpacts=324"
+        "Task_UpdateFlashingCircleImpacts=144"
+        "AnimFlashingCircleImpact=52"
+        "AnimFlashingCircleImpact_Step=124")
