@@ -1473,3 +1473,6 @@ add_agbcc_module(LOTTERY_CORNER lottery_corner)
 
 # diploma_show: matching-C replacement.
 add_agbcc_module(DIPLOMA_SHOW diploma_show)
+
+# Trader matching-C owner.
+add_agbcc_module(TRADER trader)

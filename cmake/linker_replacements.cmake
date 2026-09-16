@@ -705,3 +705,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1676_DIPLOMA_SHOW_OBJECT_REPLACEMENT
+
+# BATCH1682_TRADER_OBJECT_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/trader.o(.text);"
+    _BATCH1682_TRADER_POS)
+if(_BATCH1682_TRADER_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1682 expected linker selector missing: ${ASM_BUILD_DIR}/trader.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/trader.o(.text);"
+    "${C_BUILD_DIR}/trader.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1682_TRADER_OBJECT_REPLACEMENT
