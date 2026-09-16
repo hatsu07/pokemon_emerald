@@ -183,3 +183,25 @@ u32 mainseq_7(void *client)
     return 1;
 }
 #endif
+
+/* batch1667_use_literal_c_link_slots_for_mg_and_blit_v1: MYSTERY_GIFT_CLIENT_EXEC. */
+#if defined(MYSTERY_GIFT_CLIENT_EXEC)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef u32 (*MEventClientFunc)(void *);
+
+struct MEventClientFuncTable
+{
+    MEventClientFunc funcs[8];
+};
+
+extern const MEventClientFunc sMEventClientMainSeqFuncs[];
+
+u32 mevent_client_exec(void *client)
+{
+    struct MEventClientFuncTable funcs = *(const struct MEventClientFuncTable *)sMEventClientMainSeqFuncs;
+    u32 funcId = *(u32 *)((u8 *)client + 8);
+    return funcs.funcs[funcId](client);
+}
+#endif
