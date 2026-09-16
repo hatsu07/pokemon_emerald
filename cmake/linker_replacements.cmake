@@ -817,3 +817,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1704_RESHOW_BATTLE_SCREEN_OBJECT_REPLACEMENT
+
+# BATCH1707_FIELD_SPECIAL_SCENE_OBJECT_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/field_special_scene.o(.text);"
+    _BATCH1707_FIELD_SPECIAL_SCENE_POS)
+if(_BATCH1707_FIELD_SPECIAL_SCENE_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1707 expected linker selector missing: ${ASM_BUILD_DIR}/field_special_scene.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/field_special_scene.o(.text);"
+    "${C_BUILD_DIR}/field_special_scene.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1707_FIELD_SPECIAL_SCENE_OBJECT_REPLACEMENT

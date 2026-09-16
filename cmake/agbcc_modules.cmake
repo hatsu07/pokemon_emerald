@@ -1494,3 +1494,6 @@ add_agbcc_module(MAIL mail)
 
 # Reshow battle screen matching-C owner.
 add_agbcc_module(RESHOW_BATTLE_SCREEN reshow_battle_screen)
+
+# Field special scene matching-C owner.
+add_agbcc_module(FIELD_SPECIAL_SCENE field_special_scene)
