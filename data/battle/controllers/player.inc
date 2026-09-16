@@ -39,10 +39,10 @@ sPlayerBufferCommands:
 	.4byte PlayerHandleChosenMonReturnValue
 	.4byte PlayerHandleOneReturnValue
 	.4byte PlayerHandleOneReturnValue_Duplicate
-	.4byte PlayerHandleClearUnkVar
-	.4byte PlayerHandleSetUnkVar
-	.4byte PlayerHandleClearUnkFlag
-	.4byte PlayerHandleToggleUnkFlag
+	.4byte PlayerHandleClearUnusedControllerStateValue
+	.4byte PlayerHandleSetUnusedControllerStateValue
+	.4byte PlayerHandleClearUnusedControllerStateFlag
+	.4byte PlayerHandleToggleUnusedControllerStateFlag
 	.4byte PlayerHandleHitAnimation
 	.4byte PlayerHandleCantSwitch
 	.4byte PlayerHandlePlaySE

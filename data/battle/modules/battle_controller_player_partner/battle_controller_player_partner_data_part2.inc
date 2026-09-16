@@ -40,10 +40,10 @@ sPlayerPartnerBufferCommands: @ 0x085E732C
 	.4byte PlayerPartnerHandleChosenMonReturnValue
 	.4byte PlayerPartnerHandleOneReturnValue
 	.4byte PlayerPartnerHandleOneReturnValue_Duplicate
-	.4byte PlayerPartnerHandleCmd37
-	.4byte PlayerPartnerHandleCmd38
-	.4byte PlayerPartnerHandleCmd39
-	.4byte PlayerPartnerHandleCmd40
+	.4byte PlayerPartnerHandleClearUnusedControllerStateValue
+	.4byte PlayerPartnerHandleSetUnusedControllerStateValue
+	.4byte PlayerPartnerHandleClearUnusedControllerStateFlag
+	.4byte PlayerPartnerHandleToggleUnusedControllerStateFlag
 	.4byte PlayerPartnerHandleHitAnimation
 	.4byte PlayerPartnerHandleCmd42
 	.4byte PlayerPartnerHandlePlaySE

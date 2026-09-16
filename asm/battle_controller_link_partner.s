@@ -5114,8 +5114,8 @@ LinkPartnerHandleOneReturnValue_Duplicate:
 	.align 2, 0
 	thumb_func_end LinkPartnerHandleOneReturnValue_Duplicate
 
-	thumb_func_start LinkPartnerHandleCmd37
-LinkPartnerHandleCmd37:
+	thumb_func_start LinkPartnerHandleClearUnusedControllerStateValue
+LinkPartnerHandleClearUnusedControllerStateValue:
 	push {lr}
 	ldr r2, _0814D95C
 	ldrb r1, [r2]
@@ -5128,10 +5128,10 @@ LinkPartnerHandleCmd37:
 	bx r0
 	.align 2, 0
 _0814D95C: .4byte gUnusedControllerStruct
-	thumb_func_end LinkPartnerHandleCmd37
+	thumb_func_end LinkPartnerHandleClearUnusedControllerStateValue
 
-	thumb_func_start LinkPartnerHandleCmd38
-LinkPartnerHandleCmd38:
+	thumb_func_start LinkPartnerHandleSetUnusedControllerStateValue
+LinkPartnerHandleSetUnusedControllerStateValue:
 	push {lr}
 	ldr r3, _0814D98C
 	ldr r1, _0814D990
@@ -5156,10 +5156,10 @@ LinkPartnerHandleCmd38:
 _0814D98C: .4byte gUnusedControllerStruct
 _0814D990: .4byte gBattleBufferA
 _0814D994: .4byte gActiveBattler
-	thumb_func_end LinkPartnerHandleCmd38
+	thumb_func_end LinkPartnerHandleSetUnusedControllerStateValue
 
-	thumb_func_start LinkPartnerHandleCmd39
-LinkPartnerHandleCmd39:
+	thumb_func_start LinkPartnerHandleClearUnusedControllerStateFlag
+LinkPartnerHandleClearUnusedControllerStateFlag:
 	push {lr}
 	ldr r2, _0814D9AC
 	ldrb r1, [r2]
@@ -5171,10 +5171,10 @@ LinkPartnerHandleCmd39:
 	bx r0
 	.align 2, 0
 _0814D9AC: .4byte gUnusedControllerStruct
-	thumb_func_end LinkPartnerHandleCmd39
+	thumb_func_end LinkPartnerHandleClearUnusedControllerStateFlag
 
-	thumb_func_start LinkPartnerHandleCmd40
-LinkPartnerHandleCmd40:
+	thumb_func_start LinkPartnerHandleToggleUnusedControllerStateFlag
+LinkPartnerHandleToggleUnusedControllerStateFlag:
 	push {lr}
 	ldr r3, _0814D9D4
 	ldr r1, [r3]
@@ -5193,7 +5193,7 @@ LinkPartnerHandleCmd40:
 	bx r0
 	.align 2, 0
 _0814D9D4: .4byte gUnusedControllerStruct
-	thumb_func_end LinkPartnerHandleCmd40
+	thumb_func_end LinkPartnerHandleToggleUnusedControllerStateFlag
 
 	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandleHitAnimation
 BattleControllerLinkPartner_LinkPartnerHandleHitAnimation:

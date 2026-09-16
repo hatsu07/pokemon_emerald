@@ -69,12 +69,12 @@ sWallyBufferCommands: @ 0x085C0AA4
 	.4byte WallyHandleCmd32
 	.4byte WallyHandleTwoReturnValues
 	.4byte BattleControllerWally_WallyHandleChosenMonReturnValue
-	.4byte WallyHandleClearUnkVar
+	.4byte WallyHandleOneReturnValue
 	.4byte WallyHandleOneReturnValue_Duplicate
-	.4byte WallyHandleCmd37
-	.4byte WallyHandleCmd38
-	.4byte WallyHandleClearUnkFlag
-	.4byte WallyHandleCmd40
+	.4byte WallyHandleClearUnusedControllerStateValue
+	.4byte WallyHandleSetUnusedControllerStateValue
+	.4byte WallyHandleClearUnusedControllerStateFlag
+	.4byte WallyHandleToggleUnusedControllerStateFlag
 	.4byte WallyHandleHitAnimation
 	.4byte WallyHandleCmd42
 	.4byte WallyHandlePlaySE

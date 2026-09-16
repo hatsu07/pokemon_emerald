@@ -5733,8 +5733,8 @@ RecordedPlayerHandleOneReturnValue_Duplicate:
 	.align 2, 0
 	thumb_func_end RecordedPlayerHandleOneReturnValue_Duplicate
 
-	thumb_func_start RecordedPlayerHandleClearUnkVar
-RecordedPlayerHandleClearUnkVar:
+	thumb_func_start RecordedPlayerHandleClearUnusedControllerStateValue
+RecordedPlayerHandleClearUnusedControllerStateValue:
 	push {lr}
 	ldr r2, _0818C584
 	ldrb r1, [r2]
@@ -5747,10 +5747,10 @@ RecordedPlayerHandleClearUnkVar:
 	bx r0
 	.align 2, 0
 _0818C584: .4byte gUnusedControllerStruct
-	thumb_func_end RecordedPlayerHandleClearUnkVar
+	thumb_func_end RecordedPlayerHandleClearUnusedControllerStateValue
 
-	thumb_func_start RecordedPlayerHandleSetUnkVar
-RecordedPlayerHandleSetUnkVar:
+	thumb_func_start RecordedPlayerHandleSetUnusedControllerStateValue
+RecordedPlayerHandleSetUnusedControllerStateValue:
 	push {lr}
 	ldr r3, _0818C5B4
 	ldr r1, _0818C5B8
@@ -5775,10 +5775,10 @@ RecordedPlayerHandleSetUnkVar:
 _0818C5B4: .4byte gUnusedControllerStruct
 _0818C5B8: .4byte gBattleBufferA
 _0818C5BC: .4byte gActiveBattler
-	thumb_func_end RecordedPlayerHandleSetUnkVar
+	thumb_func_end RecordedPlayerHandleSetUnusedControllerStateValue
 
-	thumb_func_start RecordedPlayerHandleClearUnkFlag
-RecordedPlayerHandleClearUnkFlag:
+	thumb_func_start RecordedPlayerHandleClearUnusedControllerStateFlag
+RecordedPlayerHandleClearUnusedControllerStateFlag:
 	push {lr}
 	ldr r2, _0818C5D4
 	ldrb r1, [r2]
@@ -5790,10 +5790,10 @@ RecordedPlayerHandleClearUnkFlag:
 	bx r0
 	.align 2, 0
 _0818C5D4: .4byte gUnusedControllerStruct
-	thumb_func_end RecordedPlayerHandleClearUnkFlag
+	thumb_func_end RecordedPlayerHandleClearUnusedControllerStateFlag
 
-	thumb_func_start RecordedPlayerHandleToggleUnkFlag
-RecordedPlayerHandleToggleUnkFlag:
+	thumb_func_start RecordedPlayerHandleToggleUnusedControllerStateFlag
+RecordedPlayerHandleToggleUnusedControllerStateFlag:
 	push {lr}
 	ldr r3, _0818C5FC
 	ldr r1, [r3]
@@ -5812,7 +5812,7 @@ RecordedPlayerHandleToggleUnkFlag:
 	bx r0
 	.align 2, 0
 _0818C5FC: .4byte gUnusedControllerStruct
-	thumb_func_end RecordedPlayerHandleToggleUnkFlag
+	thumb_func_end RecordedPlayerHandleToggleUnusedControllerStateFlag
 
 	thumb_func_start RecordedPlayerHandleHitAnimation
 RecordedPlayerHandleHitAnimation:

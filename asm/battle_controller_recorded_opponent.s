@@ -3944,8 +3944,8 @@ RecordedOpponentHandleOneReturnValue_Duplicate:
 	.align 2, 0
 	thumb_func_end RecordedOpponentHandleOneReturnValue_Duplicate
 
-	thumb_func_start RecordedOpponentHandleCmd37
-RecordedOpponentHandleCmd37:
+	thumb_func_start RecordedOpponentHandleClearUnusedControllerStateValue
+RecordedOpponentHandleClearUnusedControllerStateValue:
 	push {lr}
 	ldr r2, _08188F5C
 	ldrb r1, [r2]
@@ -3958,10 +3958,10 @@ RecordedOpponentHandleCmd37:
 	bx r0
 	.align 2, 0
 _08188F5C: .4byte gUnusedControllerStruct
-	thumb_func_end RecordedOpponentHandleCmd37
+	thumb_func_end RecordedOpponentHandleClearUnusedControllerStateValue
 
-	thumb_func_start RecordedOpponentHandleCmd38
-RecordedOpponentHandleCmd38:
+	thumb_func_start RecordedOpponentHandleSetUnusedControllerStateValue
+RecordedOpponentHandleSetUnusedControllerStateValue:
 	push {lr}
 	ldr r3, _08188F8C
 	ldr r1, _08188F90
@@ -3986,10 +3986,10 @@ RecordedOpponentHandleCmd38:
 _08188F8C: .4byte gUnusedControllerStruct
 _08188F90: .4byte gBattleBufferA
 _08188F94: .4byte gActiveBattler
-	thumb_func_end RecordedOpponentHandleCmd38
+	thumb_func_end RecordedOpponentHandleSetUnusedControllerStateValue
 
-	thumb_func_start RecordedOpponentHandleCmd39
-RecordedOpponentHandleCmd39:
+	thumb_func_start RecordedOpponentHandleClearUnusedControllerStateFlag
+RecordedOpponentHandleClearUnusedControllerStateFlag:
 	push {lr}
 	ldr r2, _08188FAC
 	ldrb r1, [r2]
@@ -4001,10 +4001,10 @@ RecordedOpponentHandleCmd39:
 	bx r0
 	.align 2, 0
 _08188FAC: .4byte gUnusedControllerStruct
-	thumb_func_end RecordedOpponentHandleCmd39
+	thumb_func_end RecordedOpponentHandleClearUnusedControllerStateFlag
 
-	thumb_func_start RecordedOpponentHandleCmd40
-RecordedOpponentHandleCmd40:
+	thumb_func_start RecordedOpponentHandleToggleUnusedControllerStateFlag
+RecordedOpponentHandleToggleUnusedControllerStateFlag:
 	push {lr}
 	ldr r3, _08188FD4
 	ldr r1, [r3]
@@ -4023,7 +4023,7 @@ RecordedOpponentHandleCmd40:
 	bx r0
 	.align 2, 0
 _08188FD4: .4byte gUnusedControllerStruct
-	thumb_func_end RecordedOpponentHandleCmd40
+	thumb_func_end RecordedOpponentHandleToggleUnusedControllerStateFlag
 
 	thumb_func_start RecordedOpponentHandleHitAnimation
 RecordedOpponentHandleHitAnimation:

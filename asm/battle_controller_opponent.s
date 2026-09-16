@@ -6266,8 +6266,8 @@ OpponentHandleOneReturnValue_Duplicate:
 	.align 2, 0
 	thumb_func_end OpponentHandleOneReturnValue_Duplicate
 
-	thumb_func_start OpponentHandleClearUnkVar
-OpponentHandleClearUnkVar:
+	thumb_func_start OpponentHandleClearUnusedControllerStateValue
+OpponentHandleClearUnusedControllerStateValue:
 	push {lr}
 	ldr r2, _080620D8
 	ldrb r1, [r2]
@@ -6280,10 +6280,10 @@ OpponentHandleClearUnkVar:
 	bx r0
 	.align 2, 0
 _080620D8: .4byte gUnusedControllerStruct
-	thumb_func_end OpponentHandleClearUnkVar
+	thumb_func_end OpponentHandleClearUnusedControllerStateValue
 
-	thumb_func_start OpponentHandleSetUnkVar
-OpponentHandleSetUnkVar:
+	thumb_func_start OpponentHandleSetUnusedControllerStateValue
+OpponentHandleSetUnusedControllerStateValue:
 	push {lr}
 	ldr r3, _08062108
 	ldr r1, _0806210C
@@ -6308,10 +6308,10 @@ OpponentHandleSetUnkVar:
 _08062108: .4byte gUnusedControllerStruct
 _0806210C: .4byte gBattleBufferA
 _08062110: .4byte gActiveBattler
-	thumb_func_end OpponentHandleSetUnkVar
+	thumb_func_end OpponentHandleSetUnusedControllerStateValue
 
-	thumb_func_start OpponentHandleClearUnkFlag
-OpponentHandleClearUnkFlag:
+	thumb_func_start OpponentHandleClearUnusedControllerStateFlag
+OpponentHandleClearUnusedControllerStateFlag:
 	push {lr}
 	ldr r2, _08062128
 	ldrb r1, [r2]
@@ -6323,10 +6323,10 @@ OpponentHandleClearUnkFlag:
 	bx r0
 	.align 2, 0
 _08062128: .4byte gUnusedControllerStruct
-	thumb_func_end OpponentHandleClearUnkFlag
+	thumb_func_end OpponentHandleClearUnusedControllerStateFlag
 
-	thumb_func_start OpponentHandleToggleUnkFlag
-OpponentHandleToggleUnkFlag:
+	thumb_func_start OpponentHandleToggleUnusedControllerStateFlag
+OpponentHandleToggleUnusedControllerStateFlag:
 	push {lr}
 	ldr r3, _08062150
 	ldr r1, [r3]
@@ -6345,7 +6345,7 @@ OpponentHandleToggleUnkFlag:
 	bx r0
 	.align 2, 0
 _08062150: .4byte gUnusedControllerStruct
-	thumb_func_end OpponentHandleToggleUnkFlag
+	thumb_func_end OpponentHandleToggleUnusedControllerStateFlag
 
 	thumb_func_start OpponentHandleHitAnimation
 OpponentHandleHitAnimation:

@@ -10240,8 +10240,8 @@ PlayerHandleOneReturnValue_Duplicate:
 	.align 2, 0
 	thumb_func_end PlayerHandleOneReturnValue_Duplicate
 
-	thumb_func_start PlayerHandleClearUnkVar
-PlayerHandleClearUnkVar:
+	thumb_func_start PlayerHandleClearUnusedControllerStateValue
+PlayerHandleClearUnusedControllerStateValue:
 	push {lr}
 	ldr r2, _0805C490
 	ldrb r1, [r2]
@@ -10254,10 +10254,10 @@ PlayerHandleClearUnkVar:
 	bx r0
 	.align 2, 0
 _0805C490: .4byte gUnusedControllerStruct
-	thumb_func_end PlayerHandleClearUnkVar
+	thumb_func_end PlayerHandleClearUnusedControllerStateValue
 
-	thumb_func_start PlayerHandleSetUnkVar
-PlayerHandleSetUnkVar:
+	thumb_func_start PlayerHandleSetUnusedControllerStateValue
+PlayerHandleSetUnusedControllerStateValue:
 	push {lr}
 	ldr r3, _0805C4C0
 	ldr r1, _0805C4C4
@@ -10282,10 +10282,10 @@ PlayerHandleSetUnkVar:
 _0805C4C0: .4byte gUnusedControllerStruct
 _0805C4C4: .4byte gBattleBufferA
 _0805C4C8: .4byte gActiveBattler
-	thumb_func_end PlayerHandleSetUnkVar
+	thumb_func_end PlayerHandleSetUnusedControllerStateValue
 
-	thumb_func_start PlayerHandleClearUnkFlag
-PlayerHandleClearUnkFlag:
+	thumb_func_start PlayerHandleClearUnusedControllerStateFlag
+PlayerHandleClearUnusedControllerStateFlag:
 	push {lr}
 	ldr r2, _0805C4E0
 	ldrb r1, [r2]
@@ -10297,10 +10297,10 @@ PlayerHandleClearUnkFlag:
 	bx r0
 	.align 2, 0
 _0805C4E0: .4byte gUnusedControllerStruct
-	thumb_func_end PlayerHandleClearUnkFlag
+	thumb_func_end PlayerHandleClearUnusedControllerStateFlag
 
-	thumb_func_start PlayerHandleToggleUnkFlag
-PlayerHandleToggleUnkFlag:
+	thumb_func_start PlayerHandleToggleUnusedControllerStateFlag
+PlayerHandleToggleUnusedControllerStateFlag:
 	push {lr}
 	ldr r3, _0805C508
 	ldr r1, [r3]
@@ -10319,7 +10319,7 @@ PlayerHandleToggleUnkFlag:
 	bx r0
 	.align 2, 0
 _0805C508: .4byte gUnusedControllerStruct
-	thumb_func_end PlayerHandleToggleUnkFlag
+	thumb_func_end PlayerHandleToggleUnusedControllerStateFlag
 
 	thumb_func_start PlayerHandleHitAnimation
 PlayerHandleHitAnimation:

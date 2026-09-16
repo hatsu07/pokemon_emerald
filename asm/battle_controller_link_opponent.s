@@ -5792,8 +5792,8 @@ LinkOpponentHandleOneReturnValue_Duplicate:
 	.align 2, 0
 	thumb_func_end LinkOpponentHandleOneReturnValue_Duplicate
 
-	thumb_func_start LinkOpponentHandleClearUnkVar
-LinkOpponentHandleClearUnkVar:
+	thumb_func_start LinkOpponentHandleClearUnusedControllerStateValue
+LinkOpponentHandleClearUnusedControllerStateValue:
 	push {lr}
 	ldr r2, _08066EE4
 	ldrb r1, [r2]
@@ -5806,10 +5806,10 @@ LinkOpponentHandleClearUnkVar:
 	bx r0
 	.align 2, 0
 _08066EE4: .4byte gUnusedControllerStruct
-	thumb_func_end LinkOpponentHandleClearUnkVar
+	thumb_func_end LinkOpponentHandleClearUnusedControllerStateValue
 
-	thumb_func_start LinkOpponentHandleSetUnkVar
-LinkOpponentHandleSetUnkVar:
+	thumb_func_start LinkOpponentHandleSetUnusedControllerStateValue
+LinkOpponentHandleSetUnusedControllerStateValue:
 	push {lr}
 	ldr r3, _08066F14
 	ldr r1, _08066F18
@@ -5834,10 +5834,10 @@ LinkOpponentHandleSetUnkVar:
 _08066F14: .4byte gUnusedControllerStruct
 _08066F18: .4byte gBattleBufferA
 _08066F1C: .4byte gActiveBattler
-	thumb_func_end LinkOpponentHandleSetUnkVar
+	thumb_func_end LinkOpponentHandleSetUnusedControllerStateValue
 
-	thumb_func_start LinkOpponentHandleClearUnkFlag
-LinkOpponentHandleClearUnkFlag:
+	thumb_func_start LinkOpponentHandleClearUnusedControllerStateFlag
+LinkOpponentHandleClearUnusedControllerStateFlag:
 	push {lr}
 	ldr r2, _08066F34
 	ldrb r1, [r2]
@@ -5849,10 +5849,10 @@ LinkOpponentHandleClearUnkFlag:
 	bx r0
 	.align 2, 0
 _08066F34: .4byte gUnusedControllerStruct
-	thumb_func_end LinkOpponentHandleClearUnkFlag
+	thumb_func_end LinkOpponentHandleClearUnusedControllerStateFlag
 
-	thumb_func_start LinkOpponentHandleToggleUnkFlag
-LinkOpponentHandleToggleUnkFlag:
+	thumb_func_start LinkOpponentHandleToggleUnusedControllerStateFlag
+LinkOpponentHandleToggleUnusedControllerStateFlag:
 	push {lr}
 	ldr r3, _08066F5C
 	ldr r1, [r3]
@@ -5871,7 +5871,7 @@ LinkOpponentHandleToggleUnkFlag:
 	bx r0
 	.align 2, 0
 _08066F5C: .4byte gUnusedControllerStruct
-	thumb_func_end LinkOpponentHandleToggleUnkFlag
+	thumb_func_end LinkOpponentHandleToggleUnusedControllerStateFlag
 
 	thumb_func_start LinkOpponentHandleHitAnimation
 LinkOpponentHandleHitAnimation:

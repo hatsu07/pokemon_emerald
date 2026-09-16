@@ -5966,8 +5966,8 @@ PlayerPartnerHandleOneReturnValue_Duplicate:
 	.align 2, 0
 	thumb_func_end PlayerPartnerHandleOneReturnValue_Duplicate
 
-	thumb_func_start PlayerPartnerHandleCmd37
-PlayerPartnerHandleCmd37:
+	thumb_func_start PlayerPartnerHandleClearUnusedControllerStateValue
+PlayerPartnerHandleClearUnusedControllerStateValue:
 	push {lr}
 	ldr r2, _081BDB9C
 	ldrb r1, [r2]
@@ -5980,10 +5980,10 @@ PlayerPartnerHandleCmd37:
 	bx r0
 	.align 2, 0
 _081BDB9C: .4byte gUnusedControllerStruct
-	thumb_func_end PlayerPartnerHandleCmd37
+	thumb_func_end PlayerPartnerHandleClearUnusedControllerStateValue
 
-	thumb_func_start PlayerPartnerHandleCmd38
-PlayerPartnerHandleCmd38:
+	thumb_func_start PlayerPartnerHandleSetUnusedControllerStateValue
+PlayerPartnerHandleSetUnusedControllerStateValue:
 	push {lr}
 	ldr r3, _081BDBCC
 	ldr r1, _081BDBD0
@@ -6008,10 +6008,10 @@ PlayerPartnerHandleCmd38:
 _081BDBCC: .4byte gUnusedControllerStruct
 _081BDBD0: .4byte gBattleBufferA
 _081BDBD4: .4byte gActiveBattler
-	thumb_func_end PlayerPartnerHandleCmd38
+	thumb_func_end PlayerPartnerHandleSetUnusedControllerStateValue
 
-	thumb_func_start PlayerPartnerHandleCmd39
-PlayerPartnerHandleCmd39:
+	thumb_func_start PlayerPartnerHandleClearUnusedControllerStateFlag
+PlayerPartnerHandleClearUnusedControllerStateFlag:
 	push {lr}
 	ldr r2, _081BDBEC
 	ldrb r1, [r2]
@@ -6023,10 +6023,10 @@ PlayerPartnerHandleCmd39:
 	bx r0
 	.align 2, 0
 _081BDBEC: .4byte gUnusedControllerStruct
-	thumb_func_end PlayerPartnerHandleCmd39
+	thumb_func_end PlayerPartnerHandleClearUnusedControllerStateFlag
 
-	thumb_func_start PlayerPartnerHandleCmd40
-PlayerPartnerHandleCmd40:
+	thumb_func_start PlayerPartnerHandleToggleUnusedControllerStateFlag
+PlayerPartnerHandleToggleUnusedControllerStateFlag:
 	push {lr}
 	ldr r3, _081BDC14
 	ldr r1, [r3]
@@ -6045,7 +6045,7 @@ PlayerPartnerHandleCmd40:
 	bx r0
 	.align 2, 0
 _081BDC14: .4byte gUnusedControllerStruct
-	thumb_func_end PlayerPartnerHandleCmd40
+	thumb_func_end PlayerPartnerHandleToggleUnusedControllerStateFlag
 
 	thumb_func_start PlayerPartnerHandleHitAnimation
 PlayerPartnerHandleHitAnimation:

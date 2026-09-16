@@ -1198,41 +1198,41 @@ SafariHandleOneReturnValue_Duplicate:
 	.align 2, 0
 	thumb_func_end SafariHandleOneReturnValue_Duplicate
 
-	thumb_func_start SafariHandleCmd37
-SafariHandleCmd37:
+	thumb_func_start SafariHandleClearUnusedControllerStateValue
+SafariHandleClearUnusedControllerStateValue:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end SafariHandleCmd37
+	thumb_func_end SafariHandleClearUnusedControllerStateValue
 
-	thumb_func_start SafariHandleCmd38
-SafariHandleCmd38:
+	thumb_func_start SafariHandleSetUnusedControllerStateValue
+SafariHandleSetUnusedControllerStateValue:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end SafariHandleCmd38
+	thumb_func_end SafariHandleSetUnusedControllerStateValue
 
-	thumb_func_start SafariHandleCmd39
-SafariHandleCmd39:
+	thumb_func_start SafariHandleClearUnusedControllerStateFlag
+SafariHandleClearUnusedControllerStateFlag:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end SafariHandleCmd39
+	thumb_func_end SafariHandleClearUnusedControllerStateFlag
 
-	thumb_func_start SafariHandleCmd40
-SafariHandleCmd40:
+	thumb_func_start SafariHandleToggleUnusedControllerStateFlag
+SafariHandleToggleUnusedControllerStateFlag:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end SafariHandleCmd40
+	thumb_func_end SafariHandleToggleUnusedControllerStateFlag
 
 	thumb_func_start SafariHandleHitAnimation
 SafariHandleHitAnimation:

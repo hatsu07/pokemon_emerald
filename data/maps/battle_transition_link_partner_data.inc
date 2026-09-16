@@ -1072,10 +1072,10 @@ sLinkPartnerBufferCommands: @ 0x085A9544
 	.4byte LinkPartnerHandleChosenMonReturnValue
 	.4byte LinkPartnerHandleOneReturnValue
 	.4byte LinkPartnerHandleOneReturnValue_Duplicate
-	.4byte LinkPartnerHandleCmd37
-	.4byte LinkPartnerHandleCmd38
-	.4byte LinkPartnerHandleCmd39
-	.4byte LinkPartnerHandleCmd40
+	.4byte LinkPartnerHandleClearUnusedControllerStateValue
+	.4byte LinkPartnerHandleSetUnusedControllerStateValue
+	.4byte LinkPartnerHandleClearUnusedControllerStateFlag
+	.4byte LinkPartnerHandleToggleUnusedControllerStateFlag
 	.4byte BattleControllerLinkPartner_LinkPartnerHandleHitAnimation
 	.4byte LinkPartnerHandleCmd42
 	.4byte BattleControllerLinkPartner_LinkPartnerHandlePlaySE

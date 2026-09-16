@@ -51,10 +51,10 @@ sSafariBufferCommands: @ 0x085ACD28
 	.4byte SafariHandleChosenMonReturnValue
 	.4byte SafariHandleOneReturnValue
 	.4byte SafariHandleOneReturnValue_Duplicate
-	.4byte SafariHandleCmd37
-	.4byte SafariHandleCmd38
-	.4byte SafariHandleCmd39
-	.4byte SafariHandleCmd40
+	.4byte SafariHandleClearUnusedControllerStateValue
+	.4byte SafariHandleSetUnusedControllerStateValue
+	.4byte SafariHandleClearUnusedControllerStateFlag
+	.4byte SafariHandleToggleUnusedControllerStateFlag
 	.4byte SafariHandleHitAnimation
 	.4byte SafariHandleCmd42
 	.4byte SafariHandlePlaySE

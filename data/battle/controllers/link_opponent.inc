@@ -38,10 +38,10 @@ sLinkOpponentBufferCommands:
 	.4byte LinkOpponentHandleChosenMonReturnValue
 	.4byte LinkOpponentHandleOneReturnValue
 	.4byte LinkOpponentHandleOneReturnValue_Duplicate
-	.4byte LinkOpponentHandleClearUnkVar
-	.4byte LinkOpponentHandleSetUnkVar
-	.4byte LinkOpponentHandleClearUnkFlag
-	.4byte LinkOpponentHandleToggleUnkFlag
+	.4byte LinkOpponentHandleClearUnusedControllerStateValue
+	.4byte LinkOpponentHandleSetUnusedControllerStateValue
+	.4byte LinkOpponentHandleClearUnusedControllerStateFlag
+	.4byte LinkOpponentHandleToggleUnusedControllerStateFlag
 	.4byte LinkOpponentHandleHitAnimation
 	.4byte LinkOpponentHandleCantSwitch
 	.4byte LinkOpponentHandlePlaySE

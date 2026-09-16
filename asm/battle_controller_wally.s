@@ -862,8 +862,8 @@ _08168890: .4byte gSprites
 _08168894: .4byte sRuntimeWork7
 	thumb_func_end WallyFreeMonSpriteAfterSwitchOutAnim
 
-	thumb_func_start WallyHandleOneReturnValue
-WallyHandleOneReturnValue:
+	thumb_func_start WallyCompleteOnBattlerSpriteCallbackDummy
+WallyCompleteOnBattlerSpriteCallbackDummy:
 	push {lr}
 	ldr r2, _081688C0
 	ldr r1, _081688C4
@@ -889,7 +889,7 @@ _081688C0: .4byte gSprites
 _081688C4: .4byte gBattlerSpriteIds
 _081688C8: .4byte gActiveBattler
 _081688CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
-	thumb_func_end WallyHandleOneReturnValue
+	thumb_func_end WallyCompleteOnBattlerSpriteCallbackDummy
 
 	thumb_func_start WallyCompleteOnFinishedBattleAnimation
 WallyCompleteOnFinishedBattleAnimation:
@@ -3457,7 +3457,7 @@ _08169E54: .4byte gSprites
 _08169E58: .4byte 0x0000FFA0
 _08169E5C: .4byte SpriteCB_TrainerSlideIn
 _08169E60: .4byte sRuntimeWork6
-_08169E64: .4byte WallyHandleOneReturnValue
+_08169E64: .4byte WallyCompleteOnBattlerSpriteCallbackDummy
 	thumb_func_end WallyHandleTrainerSlide
 
 	thumb_func_start WallyHandleTrainerSlideBack
@@ -4362,14 +4362,14 @@ BattleControllerWally_WallyHandleChosenMonReturnValue:
 	.align 2, 0
 	thumb_func_end BattleControllerWally_WallyHandleChosenMonReturnValue
 
-	thumb_func_start WallyHandleClearUnkVar
-WallyHandleClearUnkVar:
+	thumb_func_start WallyHandleOneReturnValue
+WallyHandleOneReturnValue:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end WallyHandleClearUnkVar
+	thumb_func_end WallyHandleOneReturnValue
 
 	thumb_func_start WallyHandleOneReturnValue_Duplicate
 WallyHandleOneReturnValue_Duplicate:
@@ -4380,41 +4380,41 @@ WallyHandleOneReturnValue_Duplicate:
 	.align 2, 0
 	thumb_func_end WallyHandleOneReturnValue_Duplicate
 
-	thumb_func_start WallyHandleCmd37
-WallyHandleCmd37:
+	thumb_func_start WallyHandleClearUnusedControllerStateValue
+WallyHandleClearUnusedControllerStateValue:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end WallyHandleCmd37
+	thumb_func_end WallyHandleClearUnusedControllerStateValue
 
-	thumb_func_start WallyHandleCmd38
-WallyHandleCmd38:
+	thumb_func_start WallyHandleSetUnusedControllerStateValue
+WallyHandleSetUnusedControllerStateValue:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end WallyHandleCmd38
+	thumb_func_end WallyHandleSetUnusedControllerStateValue
 
-	thumb_func_start WallyHandleClearUnkFlag
-WallyHandleClearUnkFlag:
+	thumb_func_start WallyHandleClearUnusedControllerStateFlag
+WallyHandleClearUnusedControllerStateFlag:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end WallyHandleClearUnkFlag
+	thumb_func_end WallyHandleClearUnusedControllerStateFlag
 
-	thumb_func_start WallyHandleCmd40
-WallyHandleCmd40:
+	thumb_func_start WallyHandleToggleUnusedControllerStateFlag
+WallyHandleToggleUnusedControllerStateFlag:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end WallyHandleCmd40
+	thumb_func_end WallyHandleToggleUnusedControllerStateFlag
 
 	thumb_func_start WallyHandleHitAnimation
 WallyHandleHitAnimation:
