@@ -1476,3 +1476,6 @@ add_agbcc_module(DIPLOMA_SHOW diploma_show)
 
 # Trader matching-C owner.
 add_agbcc_module(TRADER trader)
+
+# Script movement matching-C owner.
+add_agbcc_module(SCRIPT_MOVEMENT script_movement)

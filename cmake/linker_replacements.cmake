@@ -721,3 +721,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1682_TRADER_OBJECT_REPLACEMENT
+
+# BATCH1686_SCRIPT_MOVEMENT_OBJECT_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/script_movement.o(.text);"
+    _BATCH1686_SCRIPT_MOVEMENT_POS)
+if(_BATCH1686_SCRIPT_MOVEMENT_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1686 expected linker selector missing: ${ASM_BUILD_DIR}/script_movement.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/script_movement.o(.text);"
+    "${C_BUILD_DIR}/script_movement.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1686_SCRIPT_MOVEMENT_OBJECT_REPLACEMENT
