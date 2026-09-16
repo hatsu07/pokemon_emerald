@@ -1620,3 +1620,14 @@ add_agbcc_module(MON_MARKINGS_MENU_INTERACTION mon_markings_menu_interaction
         "OpenMonMarkingsMenu=84"
         "FreeMonMarkingsMenu=172"
         "HandleMonMarkingsMenuInput=220")
+
+# mon_markings sprite callbacks/helpers: matching-C replacement.
+add_agbcc_module(MON_MARKINGS_SPRITE_HELPERS mon_markings_sprite_helpers
+    SYMBOL_SIZES
+        "TaskDummy7=4"
+        "SpriteCB_Marking=60"
+        "SpriteCB_MonMarkingAllCombos=24"
+        "CreateMonMarkingAllCombosSprite=32"
+        "CreateMonMarkingComboSprite=32"
+        "CreateMonMarkingSprite=176"
+        "UpdateMonMarkingTiles=28")

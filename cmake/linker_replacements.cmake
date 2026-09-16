@@ -1048,3 +1048,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1771_MON_MARKINGS_MENU_INTERACTION_SPLIT
+
+# BATCH1773_MON_MARKINGS_SPRITE_HELPERS_SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/mon_markings_sprite_suffix.o(.text);"
+    _BATCH1773_MON_MARKINGS_SPRITE_POS)
+if(_BATCH1773_MON_MARKINGS_SPRITE_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1773 expected mon_markings sprite ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/mon_markings_sprite_suffix.o(.text);"
+    "${ASM_BUILD_DIR}/mon_markings_menu_sprites_only.o(.text);\n        ${C_BUILD_DIR}/mon_markings_sprite_helpers.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1773_MON_MARKINGS_SPRITE_HELPERS_SPLIT
