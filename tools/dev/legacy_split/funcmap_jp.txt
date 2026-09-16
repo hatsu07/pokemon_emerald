@@ -11474,10 +11474,10 @@ field_effect_helpers.s
 08154f90 field_effect_helpers.s FldEff_Ripple
 08154ff0 field_effect_helpers.s FldEff_HotSpringsWater
 08155094 field_effect_helpers.s UpdateHotSpringsWaterFieldEffect
-0815512c field_effect_helpers.s FldEff_Unknown19
-08155198 field_effect_helpers.s FldEff_Unknown20
-08155204 field_effect_helpers.s FldEff_Unknown21
-08155270 field_effect_helpers.s FldEff_Unknown22
+0815512c field_effect_helpers.s FldEff_UnusedGrass
+08155198 field_effect_helpers.s FldEff_UnusedGrass2
+08155204 field_effect_helpers.s FldEff_UnusedSand
+08155270 field_effect_helpers.s FldEff_WaterSurfacing
 081552dc field_effect_helpers.s StartAshFieldEffect
 08155310 field_effect_helpers.s FldEff_Ash
 0815539c field_effect_helpers.s UpdateAshFieldEffect

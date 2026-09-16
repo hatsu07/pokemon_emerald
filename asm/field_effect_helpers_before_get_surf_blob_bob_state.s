@@ -2481,8 +2481,8 @@ _08155120:
 _08155128: .4byte gSprites
 	thumb_func_end UpdateHotSpringsWaterFieldEffect
 
-	thumb_func_start FldEff_Unknown19
-FldEff_Unknown19:
+	thumb_func_start FldEff_UnusedGrass
+FldEff_UnusedGrass:
 	push {r4, lr}
 	ldr r4, _0815518C
 	adds r1, r4, #4
@@ -2534,10 +2534,10 @@ _08155184:
 _0815518C: .4byte gFieldEffectArguments
 _08155190: .4byte gFieldEffectObjectTemplatePointers
 _08155194: .4byte gSprites
-	thumb_func_end FldEff_Unknown19
+	thumb_func_end FldEff_UnusedGrass
 
-	thumb_func_start FldEff_Unknown20
-FldEff_Unknown20:
+	thumb_func_start FldEff_UnusedGrass2
+FldEff_UnusedGrass2:
 	push {r4, lr}
 	ldr r4, _081551F8
 	adds r1, r4, #4
@@ -2589,10 +2589,10 @@ _081551F0:
 _081551F8: .4byte gFieldEffectArguments
 _081551FC: .4byte gFieldEffectObjectTemplatePointers
 _08155200: .4byte gSprites
-	thumb_func_end FldEff_Unknown20
+	thumb_func_end FldEff_UnusedGrass2
 
-	thumb_func_start FldEff_Unknown21
-FldEff_Unknown21:
+	thumb_func_start FldEff_UnusedSand
+FldEff_UnusedSand:
 	push {r4, lr}
 	ldr r4, _08155264
 	adds r1, r4, #4
@@ -2644,10 +2644,10 @@ _0815525C:
 _08155264: .4byte gFieldEffectArguments
 _08155268: .4byte gFieldEffectObjectTemplatePointers
 _0815526C: .4byte gSprites
-	thumb_func_end FldEff_Unknown21
+	thumb_func_end FldEff_UnusedSand
 
-	thumb_func_start FldEff_Unknown22
-FldEff_Unknown22:
+	thumb_func_start FldEff_WaterSurfacing
+FldEff_WaterSurfacing:
 	push {r4, lr}
 	ldr r4, _081552D0
 	adds r1, r4, #4
@@ -2699,7 +2699,7 @@ _081552C8:
 _081552D0: .4byte gFieldEffectArguments
 _081552D4: .4byte gFieldEffectObjectTemplatePointers
 _081552D8: .4byte gSprites
-	thumb_func_end FldEff_Unknown22
+	thumb_func_end FldEff_WaterSurfacing
 
 	thumb_func_start StartAshFieldEffect
 StartAshFieldEffect:
