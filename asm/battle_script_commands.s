@@ -19430,7 +19430,7 @@ _0804F81C: .4byte 0x000002A1
 _0804F820: .4byte gDisableStructs
 .Latk76_various_Case13:
 	movs r0, #0
-	bl BtlController_EmitUnknownYesNoBox
+	bl BtlController_EmitYesNoBox
 	ldr r0, _0804F834
 	ldrb r0, [r0]
 	bl MarkBattlerForControllerExec

@@ -3015,8 +3015,8 @@ BtlController_EmitChooseAction:
 _08033C64: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitChooseAction
 
-	thumb_func_start BtlController_EmitUnknownYesNoBox
-BtlController_EmitUnknownYesNoBox:
+	thumb_func_start BtlController_EmitYesNoBox
+BtlController_EmitYesNoBox:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3032,7 +3032,7 @@ BtlController_EmitUnknownYesNoBox:
 	bx r0
 	.align 2, 0
 _08033C84: .4byte sBattleBuffersTransferData
-	thumb_func_end BtlController_EmitUnknownYesNoBox
+	thumb_func_end BtlController_EmitYesNoBox
 
 	thumb_func_start BtlController_EmitChooseMove
 BtlController_EmitChooseMove:
