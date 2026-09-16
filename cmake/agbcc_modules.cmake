@@ -344,8 +344,6 @@ add_agbcc_module(PALETTE_CONFETTI_SET_ANIM palette_confetti_set_anim)
 # END MATCHING AGBCC PALETTE CONFETTI HYBRID BATCH384
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT LINK HYBRID BATCH385
-add_agbcc_module(MYSTERY_GIFT_LINK_INIT_RECV mystery_gift_link_init_recv SOURCE mystery_gift_link DEFINES MYSTERY_GIFT_LINK_INIT_RECV)
-add_agbcc_module(MYSTERY_GIFT_LINK_RECV_BLOCK mystery_gift_link_recv_block SOURCE mystery_gift_link DEFINES MYSTERY_GIFT_LINK_RECV_BLOCK)
 # END MATCHING AGBCC MYSTERY GIFT LINK HYBRID BATCH385
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT CLIENT HYBRID BATCH386
@@ -1497,3 +1495,6 @@ add_agbcc_module(RESHOW_BATTLE_SCREEN reshow_battle_screen)
 
 # Field special scene matching-C owner.
 add_agbcc_module(FIELD_SPECIAL_SCENE field_special_scene)
+
+# Consolidated Mystery Gift link matching-C owner.
+add_agbcc_module(MYSTERY_GIFT_LINK mystery_gift_link)

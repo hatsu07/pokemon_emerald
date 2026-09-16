@@ -833,3 +833,32 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1707_FIELD_SPECIAL_SCENE_OBJECT_REPLACEMENT
+
+# BATCH1710_MYSTERY_GIFT_LINK_WHOLE_OWNER
+string(CONCAT _BATCH1710_MG_OLD
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_srv_recv.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_srv_send.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_srv_init.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_init_send.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_link_init_recv.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_link_recv_block.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_has_received.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_reset_recv.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_receive_func.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_link_send_func.o(.text);\n")
+set(_BATCH1710_MG_NEW
+    "        ${C_BUILD_DIR}/mystery_gift_link.o(.text);\n")
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${_BATCH1710_MG_OLD}"
+    _BATCH1710_MG_POS)
+if(_BATCH1710_MG_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1710 expected contiguous Mystery Gift link selector family missing")
+endif()
+string(REPLACE
+    "${_BATCH1710_MG_OLD}"
+    "${_BATCH1710_MG_NEW}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1710_MYSTERY_GIFT_LINK_WHOLE_OWNER
