@@ -1946,8 +1946,8 @@ _0808916C:
 	bx r1
 	thumb_func_end MetatileBehavior_IsClosedSootopolisDoor
 
-	thumb_func_start MetatileBehavior_IsUnknownClosedDoor
-MetatileBehavior_IsUnknownClosedDoor:
+	thumb_func_start MetatileBehavior_IsClosedSkyPillarDoor
+MetatileBehavior_IsClosedSkyPillarDoor:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1960,7 +1960,7 @@ _0808917E:
 _08089180:
 	pop {r1}
 	bx r1
-	thumb_func_end MetatileBehavior_IsUnknownClosedDoor
+	thumb_func_end MetatileBehavior_IsClosedSkyPillarDoor
 
 	thumb_func_start MetatileBehavior_IsRoulette
 MetatileBehavior_IsRoulette:
