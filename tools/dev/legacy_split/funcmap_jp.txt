@@ -7863,7 +7863,7 @@ contest_effect.s
 record_mixing.s
 080e63c4 record_mixing.s RecordMixingPlayerSpotTriggered
 080e63d4 record_mixing.s SetSrcLookupPointers
-080e647c record_mixing.s PrepareUnknownExchangePacket
+080e647c record_mixing.s PrepareExchangePacketForJapaneseRubySapphire
 080e6530 record_mixing.s PrepareExchangePacketForRubySapphire
 080e6604 record_mixing.s PrepareExchangePacket
 080e6738 record_mixing.s ReceiveExchangePacket

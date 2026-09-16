@@ -83,8 +83,8 @@ _080E6474: .4byte sRecordMixingWork10
 _080E6478: .4byte sRecordMixingWork11
 	thumb_func_end SetSrcLookupPointers
 
-	thumb_func_start PrepareUnknownExchangePacket
-PrepareUnknownExchangePacket:
+	thumb_func_start PrepareExchangePacketForJapaneseRubySapphire
+PrepareExchangePacketForJapaneseRubySapphire:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _080E6500
@@ -154,7 +154,7 @@ _080E6520: .4byte 0x000010AC
 _080E6524: .4byte sRecordMixingWork8
 _080E6528: .4byte 0x1124
 _080E652C: .4byte 0x000011C8
-	thumb_func_end PrepareUnknownExchangePacket
+	thumb_func_end PrepareExchangePacketForJapaneseRubySapphire
 
 	thumb_func_start PrepareExchangePacketForRubySapphire
 PrepareExchangePacketForRubySapphire:
@@ -255,7 +255,7 @@ PrepareExchangePacket:
 	bne _080E6630
 	ldr r0, _080E662C
 	ldr r0, [r0]
-	bl PrepareUnknownExchangePacket
+	bl PrepareExchangePacketForJapaneseRubySapphire
 	b _080E66EA
 	.align 2, 0
 _080E662C: .4byte sSentRecord
