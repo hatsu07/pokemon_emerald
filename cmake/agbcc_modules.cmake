@@ -1559,3 +1559,20 @@ add_agbcc_module(POKEMON_SIZE_RECORD pokemon_size_record
 add_agbcc_module(GIVE_GIFT_RIBBON_TO_PARTY give_gift_ribbon_to_party
     SYMBOL_SIZES
         "GiveGiftRibbonToParty=156")
+
+# dewford_trend: matching-C whole-owner replacement.
+add_agbcc_module(DEWFORD_TREND dewford_trend
+    SYMBOL_SIZES
+        "InitDewfordTrend=172"
+        "UpdateDewfordTrendPerDay=344"
+        "TrySetTrendyPhrase=300"
+        "SortTrends=120"
+        "ReceiveEasyChatPairsData=284"
+        "BufferTrendyPhraseString=48"
+        "TrendyPhraseIsOld=104"
+        "GetDewfordHallPaintingNameIndex=40"
+        "CompareTrends=208"
+        "SeedTrendRng=136"
+        "SB1ContainsWords=64"
+        "IsEasyChatPairEqual=44"
+        "GetEqualEasyChatPairIndex=64")

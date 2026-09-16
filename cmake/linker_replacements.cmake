@@ -936,3 +936,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1745_GIVE_GIFT_RIBBON_TO_PARTY_C_REPLACEMENT
+
+# BATCH1749_DEWFORD_TREND_C_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/dewford_trend.o(.text);"
+    _BATCH1749_DEWFORD_POS)
+if(_BATCH1749_DEWFORD_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1749 expected dewford_trend ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/dewford_trend.o(.text);"
+    "${C_BUILD_DIR}/dewford_trend.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1749_DEWFORD_TREND_C_REPLACEMENT
