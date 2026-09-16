@@ -1092,6 +1092,6 @@ if(_POKEDEX_CRY_SCREEN_UNIFIED_POS EQUAL -1)
 endif()
 string(REPLACE
     "${ASM_BUILD_DIR}/pokedex_cry_screen.o(.text);"
-    "${ASM_BUILD_DIR}/pokedex_cry_screen_load_prefix.o(.text);\n        ${C_BUILD_DIR}/pokedex_cry_screen.o(.text);"
+    "${C_BUILD_DIR}/pokedex_cry_screen.o(.text);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")

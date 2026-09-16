@@ -1641,6 +1641,7 @@ add_agbcc_module(MON_MARKINGS_MENU_SPRITES mon_markings_menu_sprites
 # Keep this as one C owner rather than one C file per historical ASM split.
 add_agbcc_module(POKEDEX_CRY_SCREEN pokedex_cry_screen
     SYMBOL_SIZES
+        "LoadCryWaveformWindow=264"
         "UpdateCryWaveformWindow=216"
         "CryScreenPlayButton=84"
         "PlayCryScreenCry=32"

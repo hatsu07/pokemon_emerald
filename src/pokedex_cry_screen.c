@@ -14,6 +14,7 @@ typedef u8 bool8;
 #define TILE_SIZE_4BPP 32
 #define COPYWIN_GFX 2
 #define WINDOW_BG 0
+#define WINDOW_TILE_DATA 7
 #define BG_COORD_SET 0
 #define ST_OAM_AFFINE_NORMAL 1
 #define MIN_NEEDLE_POS 32
@@ -125,6 +126,7 @@ extern u8 gDexCryScreenStateJP;
 extern struct SpriteCompat gSprites[];
 extern const s16 gSineTable[];
 extern const u8 sCryScreenBg_Gfx[];
+extern const u16 sCryScreenBg_Pal[];
 extern const u8 sWaveformTileDataNybbleMasks[];
 extern const u16 sWaveformOffsets[][72];
 extern const u8 sWaveformColor[][16];
@@ -157,6 +159,7 @@ extern void ObjAffineSet(
     u32 offset);
 extern void SetOamMatrix(u8 matrixNum, u16 a, u16 b, u16 c, u16 d);
 
+bool8 LoadCryWaveformWindow(struct CryScreenWindowCompat *window, u8 windowId);
 void UpdateCryWaveformWindow(u8 windowId);
 void CryScreenPlayButton(u16 species);
 void PlayCryScreenCry(u16 species);
@@ -170,6 +173,49 @@ bool8 LoadCryMeter(struct CryScreenWindowCompat *window, u8 windowId);
 void FreeCryScreen(void);
 void SpriteCB_CryMeterNeedle(struct SpriteCompat *sprite);
 void SetCryMeterNeedleTarget(s8 offset);
+
+bool8 LoadCryWaveformWindow(struct CryScreenWindowCompat *window, u8 windowId)
+{
+    u8 i;
+    bool8 finished = FALSE;
+
+    switch (gDexCryScreenStateJP)
+    {
+    case 0:
+        if (!sDexCryScreen)
+        {
+            sDexCryScreen = AllocZeroed(sizeof(*sDexCryScreen));
+            sCryWaveformWindowTiledata = (u8 *)GetWindowAttribute(windowId, WINDOW_TILE_DATA);
+        }
+
+        sDexCryScreen->unk = window->unk0;
+        sDexCryScreen->playStartPos = window->yPos;
+        sDexCryScreen->cryOverrideCountdown = 0;
+        sDexCryScreen->cryRepeatDelay = 0;
+        sDexCryScreen->cryState = 0;
+        sDexCryScreen->waveformPreviousY = WAVEFORM_WINDOW_HEIGHT / 2;
+        sDexCryScreen->playhead = 0;
+        ShiftWaveformOver(windowId, -8 * window->xPos, TRUE);
+        for (i = 0; i < 224; i++)
+            CopyToWindowPixelBuffer(windowId, sCryScreenBg_Gfx, TILE_SIZE_4BPP, i);
+
+        gDexCryScreenStateJP++;
+        break;
+    case 1:
+        for (i = 0; i < sDexCryScreen->playStartPos * 8; i++)
+            DrawWaveformSegment(i, 0);
+
+        gDexCryScreenStateJP++;
+        break;
+    case 2:
+        DrawWaveformWindow(windowId);
+        LoadPalette(sCryScreenBg_Pal, window->paletteNo * 16, 0x20);
+        finished = TRUE;
+        break;
+    }
+
+    return finished;
+}
 
 void UpdateCryWaveformWindow(u8 windowId)
 {
