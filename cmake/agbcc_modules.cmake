@@ -1656,3 +1656,8 @@ add_agbcc_module(POKEDEX_CRY_FREE_SCREEN pokedex_cry_free_screen
 add_agbcc_module(POKEDEX_CRY_LOAD_METER pokedex_cry_load_meter
     SYMBOL_SIZES
         "LoadCryMeter=196")
+
+# Pokedex cry waveform scrolling: matching-C replacement.
+add_agbcc_module(POKEDEX_CRY_SHIFT_WAVEFORM pokedex_cry_shift_waveform
+    SYMBOL_SIZES
+        "ShiftWaveformOver=44")

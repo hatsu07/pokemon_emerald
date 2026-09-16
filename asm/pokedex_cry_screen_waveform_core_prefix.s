@@ -626,28 +626,3 @@ DrawWaveformWindow:
 	bx r0
 	thumb_func_end DrawWaveformWindow
 
-	thumb_func_start ShiftWaveformOver
-ShiftWaveformOver:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x10
-	lsrs r4, r1, #0x10
-	lsls r2, r2, #0x18
-	cmp r2, #0
-	bne _08145914
-	movs r1, #0
-	bl GetWindowAttribute
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r4, #0x10
-	asrs r1, r1, #8
-	movs r2, #0
-	bl ChangeBgX
-_08145914:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ShiftWaveformOver
-
