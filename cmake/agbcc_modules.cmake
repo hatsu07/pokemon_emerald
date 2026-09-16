@@ -1666,4 +1666,6 @@ add_agbcc_module(POKEDEX_AREA_SCREEN pokedex_area_screen
         "SetSpecialMapHasMon=208"
         "GetRegionMapSectionId=20"
         "MapHasMon=140"
-        "MonListHasMon=56")
+        "MonListHasMon=56"
+        "BuildAreaGlowTilemap=996"
+        "StartAreaGlow=148")

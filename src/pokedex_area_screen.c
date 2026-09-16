@@ -124,6 +124,9 @@ extern u16 CorrectSpecialMapSecId(u16 regionMapSectionId);
 extern bool8 FlagGet(u16 flag);
 extern u16 GetRegionMapSectionId(u8 mapGroup, u8 mapNum);
 extern bool8 MonListHasMon(const struct WildPokemonInfoCompat *info, u16 species, u16 size);
+extern u16 GetRegionMapSectionIdAt(u16 x, u16 y);
+extern void SetGpuReg(u16 regOffset, u16 value);
+extern void DoAreaGlow(void);
 
 extern u16 VarGet(u16 id);
 extern void SetAreaHasMon(u16 mapGroup, u16 mapNum);
@@ -350,5 +353,159 @@ bool8 MonListHasMon(const struct WildPokemonInfoCompat *info, u16 species, u16 s
         }
     }
     return FALSE;
+}
+
+void BuildAreaGlowTilemap(void)
+{
+    u16 i, y, x, j;
+    u16 val;
+
+    for (i = 0; i < 0x280; i++)
+        sPokedexAreaScreen->areaGlowTilemap[i] = 0;
+
+    for (i = 0; i < sPokedexAreaScreen->numOverworldAreas; i++)
+    {
+        j = 0;
+        for (y = 0; y < 20; y++)
+        {
+            for (x = 0; x < 32; x++)
+            {
+                if (GetRegionMapSectionIdAt(x, y) == sPokedexAreaScreen->overworldAreasWithMons[i].regionMapSectionId)
+                    sPokedexAreaScreen->areaGlowTilemap[j] = 0xFFFF;
+                j++;
+            }
+        }
+    }
+
+    j = 0;
+    for (y = 0; y < 20; y++)
+    {
+        for (x = 0; x < 32; x++)
+        {
+            if (sPokedexAreaScreen->areaGlowTilemap[j] == 0xFFFF)
+            {
+                if (x != 0 && sPokedexAreaScreen->areaGlowTilemap[j - 1] != 0xFFFF)
+                    sPokedexAreaScreen->areaGlowTilemap[j - 1] |= 0x02;
+                if (x != 31 && sPokedexAreaScreen->areaGlowTilemap[j + 1] != 0xFFFF)
+                    sPokedexAreaScreen->areaGlowTilemap[j + 1] |= 0x01;
+                if (y != 0 && sPokedexAreaScreen->areaGlowTilemap[j - 32] != 0xFFFF)
+                    sPokedexAreaScreen->areaGlowTilemap[j - 32] |= 0x08;
+                if (y != 19 && sPokedexAreaScreen->areaGlowTilemap[j + 32] != 0xFFFF)
+                    sPokedexAreaScreen->areaGlowTilemap[j + 32] |= 0x04;
+                if (x != 0 && y != 0 && sPokedexAreaScreen->areaGlowTilemap[j - 33] != 0xFFFF)
+                    sPokedexAreaScreen->areaGlowTilemap[j - 33] |= 0x10;
+                if (x != 31 && y != 0 && sPokedexAreaScreen->areaGlowTilemap[j - 31] != 0xFFFF)
+                    sPokedexAreaScreen->areaGlowTilemap[j - 31] |= 0x40;
+                if (x != 0 && y != 19 && sPokedexAreaScreen->areaGlowTilemap[j + 31] != 0xFFFF)
+                    sPokedexAreaScreen->areaGlowTilemap[j + 31] |= 0x20;
+                if (x != 31 && y != 19 && sPokedexAreaScreen->areaGlowTilemap[j + 33] != 0xFFFF)
+                    sPokedexAreaScreen->areaGlowTilemap[j + 33] |= 0x80;
+            }
+            j++;
+        }
+    }
+
+    for (i = 0; i < 0x280; i++)
+    {
+        if (sPokedexAreaScreen->areaGlowTilemap[i] == 0xFFFF)
+        {
+            sPokedexAreaScreen->areaGlowTilemap[i] = 0x10;
+            sPokedexAreaScreen->areaGlowTilemap[i] |= 0xA000;
+        }
+        else if (sPokedexAreaScreen->areaGlowTilemap[i])
+        {
+            sPokedexAreaScreen->areaGlowTilemap[i] |= 0xA000;
+            if (sPokedexAreaScreen->areaGlowTilemap[i] & 0x02)
+                sPokedexAreaScreen->areaGlowTilemap[i] &= 0xFFCF;
+            if (sPokedexAreaScreen->areaGlowTilemap[i] & 0x01)
+                sPokedexAreaScreen->areaGlowTilemap[i] &= 0xFF3F;
+            if (sPokedexAreaScreen->areaGlowTilemap[i] & 0x08)
+                sPokedexAreaScreen->areaGlowTilemap[i] &= 0xFFAF;
+            if (sPokedexAreaScreen->areaGlowTilemap[i] & 0x04)
+                sPokedexAreaScreen->areaGlowTilemap[i] &= 0xFF5F;
+
+            {
+                u16 low;
+                u16 high;
+                u8 key;
+                val = sPokedexAreaScreen->areaGlowTilemap[i];
+                low = 0xF;
+                low &= val;
+                key = low & 0xF;
+                high = 0xF0;
+                high &= val;
+                if (high)
+                {
+                    sPokedexAreaScreen->areaGlowTilemap[i] = low;
+                    switch (key)
+                    {
+                case 0:
+                    if (high)
+                        sPokedexAreaScreen->areaGlowTilemap[i] += 0x10 + (high >>= 4);
+                    break;
+                case 2:
+                    if (high)
+                        sPokedexAreaScreen->areaGlowTilemap[i] += 0x1E + (high >>= 4);
+                    break;
+                case 1:
+                    if (high)
+                        sPokedexAreaScreen->areaGlowTilemap[i] += 0x20 + (high >>= 6);
+                    break;
+                case 8:
+                {
+                    if (high)
+                    {
+                        u16 temp;
+                        temp = high & 0x80;
+                        key = !!temp;
+                        if (high & 0x20)
+                            key |= 2;
+                        sPokedexAreaScreen->areaGlowTilemap[i] += 0x20 + key;
+                    }
+                    break;
+                }
+                case 4:
+                {
+                    if (high)
+                    {
+                        u16 temp;
+                        temp = high & 0x40;
+                        key = !!temp;
+                        if (high & 0x10)
+                            key |= 2;
+                        sPokedexAreaScreen->areaGlowTilemap[i] += 0x21 + key;
+                    }
+                    break;
+                }
+                case 5:
+                case 6:
+                    sPokedexAreaScreen->areaGlowTilemap[i] += 0x27;
+                    break;
+                case 9:
+                case 10:
+                    sPokedexAreaScreen->areaGlowTilemap[i] += 0x25;
+                    break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void StartAreaGlow(void)
+{
+    if (sPokedexAreaScreen->numSpecialAreas && sPokedexAreaScreen->numOverworldAreas == 0)
+        sPokedexAreaScreen->showingMarkers = 1;
+    else
+        sPokedexAreaScreen->showingMarkers = 0;
+
+    sPokedexAreaScreen->markerTimer = 0;
+    sPokedexAreaScreen->glowTimer = 0;
+    sPokedexAreaScreen->areaShadeBldArgLo = 0;
+    sPokedexAreaScreen->areaShadeBldArgHi = 0x40;
+    sPokedexAreaScreen->markerFlashCounter = 1;
+    SetGpuReg(0x50, 0x3F44);
+    SetGpuReg(0x52, 0x1000);
+    DoAreaGlow();
 }
 
