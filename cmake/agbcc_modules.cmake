@@ -1613,3 +1613,10 @@ add_agbcc_module(MON_MARKINGS_MENU_TILE_BUFFER mon_markings_menu_tile_buffer
         "BufferMenuWindowTiles=72"
         "BufferMenuFrameTiles=304"
         "BufferMonMarkingsMenuTiles=20")
+
+# mon_markings menu interaction group: matching-C replacement.
+add_agbcc_module(MON_MARKINGS_MENU_INTERACTION mon_markings_menu_interaction
+    SYMBOL_SIZES
+        "OpenMonMarkingsMenu=84"
+        "FreeMonMarkingsMenu=172"
+        "HandleMonMarkingsMenuInput=220")

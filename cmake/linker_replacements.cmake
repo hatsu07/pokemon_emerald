@@ -1032,3 +1032,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1769_MON_MARKINGS_MENU_TILE_BUFFER_SPLIT
+
+# BATCH1771_MON_MARKINGS_MENU_INTERACTION_SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/mon_markings_menu_interaction_sprite_suffix.o(.text);"
+    _BATCH1771_MON_MARKINGS_INTERACTION_POS)
+if(_BATCH1771_MON_MARKINGS_INTERACTION_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1771 expected current mon_markings interaction/sprite ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/mon_markings_menu_interaction_sprite_suffix.o(.text);"
+    "${C_BUILD_DIR}/mon_markings_menu_interaction.o(.text);\n        ${ASM_BUILD_DIR}/mon_markings_sprite_suffix.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1771_MON_MARKINGS_MENU_INTERACTION_SPLIT
