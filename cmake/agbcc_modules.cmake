@@ -1676,3 +1676,8 @@ add_agbcc_module(POKEDEX_CRY_DRAW_WAVEFORM_SEGMENT pokedex_cry_draw_waveform_seg
 add_agbcc_module(POKEDEX_CRY_ADVANCE_PLAYHEAD pokedex_cry_advance_playhead
     SYMBOL_SIZES
         "AdvancePlayhead=96")
+
+# Pokedex cry waveform flatline drawing: matching-C replacement.
+add_agbcc_module(POKEDEX_CRY_DRAW_WAVEFORM_FLATLINE pokedex_cry_draw_waveform_flatline
+    SYMBOL_SIZES
+        "DrawWaveformFlatline=60")

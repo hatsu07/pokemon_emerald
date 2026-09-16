@@ -358,34 +358,3 @@ _081456D0: .4byte gSoundInfo_JP
 _081456D4: .4byte sDexCryScreen
 	thumb_func_end BufferCryWaveformSegment
 
-	thumb_func_start DrawWaveformFlatline
-DrawWaveformFlatline:
-	push {r4, lr}
-	ldr r4, _08145710
-	ldr r1, [r4]
-	ldrb r0, [r1, #0x16]
-	lsls r0, r0, #3
-	ldrb r1, [r1, #0x11]
-	adds r0, r0, r1
-	subs r0, #2
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0
-	bl DrawWaveformSegment
-	ldr r1, [r4]
-	ldrb r0, [r1, #0x16]
-	lsls r0, r0, #3
-	ldrb r1, [r1, #0x11]
-	adds r0, r0, r1
-	subs r0, #1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0
-	bl DrawWaveformSegment
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08145710: .4byte sDexCryScreen
-	thumb_func_end DrawWaveformFlatline
-

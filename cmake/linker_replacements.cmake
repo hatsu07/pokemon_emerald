@@ -1208,3 +1208,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1794_POKEDEX_CRY_ADVANCE_PLAYHEAD_SPLIT
+
+# BATCH1796_POKEDEX_CRY_DRAW_WAVEFORM_FLATLINE_SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_waveform_flatline_prefix.o(.text);"
+    _BATCH1796_POKEDEX_CRY_FLATLINE_POS)
+if(_BATCH1796_POKEDEX_CRY_FLATLINE_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1796 expected current pokedex_cry waveform/flatline ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_waveform_flatline_prefix.o(.text);"
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_waveform_buffer_prefix.o(.text);\n        ${C_BUILD_DIR}/pokedex_cry_draw_waveform_flatline.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1796_POKEDEX_CRY_DRAW_WAVEFORM_FLATLINE_SPLIT
