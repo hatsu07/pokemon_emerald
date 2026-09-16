@@ -615,14 +615,3 @@ _081458D8: .4byte sWaveformColor
 _081458DC: .4byte sDexCryScreen
 	thumb_func_end DrawWaveformSegment
 
-	thumb_func_start DrawWaveformWindow
-DrawWaveformWindow:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl CopyWindowToVram
-	pop {r0}
-	bx r0
-	thumb_func_end DrawWaveformWindow
-

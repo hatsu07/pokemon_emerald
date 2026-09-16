@@ -1661,3 +1661,8 @@ add_agbcc_module(POKEDEX_CRY_LOAD_METER pokedex_cry_load_meter
 add_agbcc_module(POKEDEX_CRY_SHIFT_WAVEFORM pokedex_cry_shift_waveform
     SYMBOL_SIZES
         "ShiftWaveformOver=44")
+
+# Pokedex cry waveform window copy: matching-C replacement.
+add_agbcc_module(POKEDEX_CRY_DRAW_WAVEFORM_WINDOW pokedex_cry_draw_waveform_window
+    SYMBOL_SIZES
+        "DrawWaveformWindow=16")
