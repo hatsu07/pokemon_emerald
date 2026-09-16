@@ -223,6 +223,7 @@ SECTIONS {
         asm/hall_of_fame.o(.text);
         asm/credits.o(.text);
         asm/lottery_corner.o(.text);
+        asm/diploma_show.o(.text);
         asm/option_menu.o(.text);
         asm/berry_tag_screen.o(.text);
         asm/save_failed_screen.o(.text);
