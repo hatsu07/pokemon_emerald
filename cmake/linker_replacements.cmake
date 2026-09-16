@@ -689,3 +689,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1676_LOTTERY_OBJECT_REPLACEMENT
+
+# BATCH1676_DIPLOMA_SHOW_OBJECT_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/diploma_show.o(.text);"
+    _BATCH1676_DIPLOMA_SHOW_POS)
+if(_BATCH1676_DIPLOMA_SHOW_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1676 expected linker selector missing: ${ASM_BUILD_DIR}/diploma_show.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/diploma_show.o(.text);"
+    "${C_BUILD_DIR}/diploma_show.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1676_DIPLOMA_SHOW_OBJECT_REPLACEMENT
