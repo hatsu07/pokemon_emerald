@@ -331,7 +331,7 @@ string(CONCAT MYSTERY_GIFT_CLIENT_NEW_PLACEMENT
     "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_1.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_2.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_3.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/mystery_gift_client_mainseq_4.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_4.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_5.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_6.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_7.o(.text);\n"

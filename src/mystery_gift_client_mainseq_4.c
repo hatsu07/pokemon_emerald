@@ -1,8 +1,11 @@
-#include "global.h"
-#include "battle_tower.h"
-#include "decompress.h"
-#include "mystery_gift.h"
-#include "script.h"
+typedef signed int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef u32 bool32;
+
+#define FALSE 0
+#define TRUE 1
 
 struct MEventLinkCompat
 {
@@ -43,6 +46,25 @@ struct MEventClientCompat
     struct MEventLinkCompat link;
     bool32 isWonderNews;
 };
+
+struct SaveBlock2Compat
+{
+    u8 filler[0xBEC];
+    u8 ereaderTrainer[0xBC];
+};
+
+extern struct SaveBlock2Compat *gSaveBlock2Ptr;
+extern u8 gDecompressionBuffer[];
+
+extern void *memcpy(void *dest, const void *src, unsigned long size);
+extern u32 GetGameStat(u8 statId);
+extern void InitRamScript_NoEventObject(const void *script, u32 size);
+extern bool32 IsWonderNewsSameAsSaved(const void *news);
+extern void MysteryGift_LoadLinkGameData(void *dest, bool32 isWonderNews);
+extern void MysteryGift_TrySaveStamp(const void *data);
+extern void SaveWonderCard(const void *card);
+extern void SaveWonderNews(const void *news);
+extern void ValidateEReaderTrainer(void);
 
 extern void mevent_srv_sub_init_recv(struct MEventLinkCompat *link, u32 ident, void *dest);
 extern void mevent_srv_sub_init_send(struct MEventLinkCompat *link, u32 ident, const void *src, u32 size);
@@ -144,7 +166,7 @@ u32 mainseq_4(struct MEventClientCompat *client)
         InitRamScript_NoEventObject(client->recvBuffer, 0x3E8);
         break;
     case 18:
-        memcpy(&gSaveBlock2Ptr->frontier.ereaderTrainer, client->recvBuffer, 0xBC);
+        memcpy(gSaveBlock2Ptr->ereaderTrainer, client->recvBuffer, 0xBC);
         ValidateEReaderTrainer();
         break;
     case 21:
