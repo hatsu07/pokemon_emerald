@@ -1691,3 +1691,8 @@ add_agbcc_module(POKEDEX_CRY_BUFFER_WAVEFORM_SEGMENT pokedex_cry_buffer_waveform
 add_agbcc_module(POKEDEX_CRY_PLAY_CRY pokedex_cry_play_cry
     SYMBOL_SIZES
         "PlayCryScreenCry=32")
+
+# Pokedex cry play-button handling: matching-C replacement.
+add_agbcc_module(POKEDEX_CRY_PLAY_BUTTON pokedex_cry_play_button
+    SYMBOL_SIZES
+        "CryScreenPlayButton=84")
