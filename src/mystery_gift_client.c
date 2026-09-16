@@ -1,3 +1,5 @@
+/* BATCH1663_MG_OWNER_DISPATCH: one physical source, preserved object slots. */
+#if defined(MYSTERY_GIFT_CLIENT_INC_FLAG) || defined(MYSTERY_GIFT_CLIENT_GET_BUFFER) || defined(MYSTERY_GIFT_CLIENT_SET_PARAM) || defined(MYSTERY_GIFT_CLIENT_SEND_WORD) || defined(MYSTERY_GIFT_CLIENT_MAINSEQ_0) || defined(MYSTERY_GIFT_CLIENT_MAINSEQ_1) || defined(MYSTERY_GIFT_CLIENT_MAINSEQ_5) || defined(MYSTERY_GIFT_CLIENT_MAINSEQ_6)
 /* Consolidated Mystery Gift client C source. Each block is compiled separately by cmake/agbcc_modules.cmake. */
 
 #if defined(MYSTERY_GIFT_CLIENT_INC_FLAG)
@@ -123,3 +125,4 @@ u32 mainseq_6(u8 *client)
     return 1;
 }
 #endif /* MYSTERY_GIFT_CLIENT_MAINSEQ_6 */
+#endif
