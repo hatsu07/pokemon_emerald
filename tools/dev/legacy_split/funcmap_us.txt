@@ -7137,7 +7137,7 @@
 080d7500 item.s ItemId_GetHoldEffectParam
 080d7524 item.s ItemId_GetDescription
 080d7548 item.s ItemId_GetImportance
-080d756c item.s ItemId_GetUnknownValue
+080d756c item.s ItemId_GetRegistrability
 080d7590 item.s ItemId_GetPocket
 080d75b4 item.s ItemId_GetType
 080d75d8 item.s ItemId_GetFieldFunc

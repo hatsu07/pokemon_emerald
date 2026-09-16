@@ -2135,8 +2135,8 @@ ItemId_GetImportance:
 _080D6D88: .4byte gItemsInfo
 	thumb_func_end ItemId_GetImportance
 
-	thumb_func_start ItemId_GetUnknownValue
-ItemId_GetUnknownValue:
+	thumb_func_start ItemId_GetRegistrability
+ItemId_GetRegistrability:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -2154,7 +2154,7 @@ ItemId_GetUnknownValue:
 	bx r1
 	.align 2, 0
 _080D6DAC: .4byte gItemsInfo
-	thumb_func_end ItemId_GetUnknownValue
+	thumb_func_end ItemId_GetRegistrability
 
 	thumb_func_start ItemId_GetPocket
 ItemId_GetPocket:
