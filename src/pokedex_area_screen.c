@@ -21,6 +21,12 @@ typedef u8 bool8;
 #define MAP_GROUP_TOWNS_AND_ROUTES 0
 #define MAP_GROUP_DUNGEONS 24
 #define MAP_GROUP_SPECIAL_AREA 26
+#define MAX_AREA_MARKERS 32
+#define MAPSEC_NONE 0xD5 /* JP-local region-map sentinel, proven from ASM/data */
+#define MAPSEC_ALTERING_CAVE 0xD2 /* JP-local Altering Cave map section */
+#define NUM_LAND_MONS_ENCOUNTER_SLOTS 12
+#define NUM_WATER_MONS_ENCOUNTER_SLOTS 5
+#define NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS 5
 
 struct OverworldAreaCompat
 {
@@ -38,7 +44,14 @@ struct PokedexAreaScreenCompat
     u16 numSpecialAreas;
     u16 drawAreaGlowState;
     u16 areaGlowTilemap[AREA_SCREEN_WIDTH * AREA_SCREEN_HEIGHT];
-    u8 raw616[0xCC];
+    u16 markerTimer;
+    u16 glowTimer;
+    u16 areaShadeBldArgLo;
+    u16 areaShadeBldArgHi;
+    u8 showingMarkers;
+    u8 markerFlashCounter;
+    u16 specialAreaRegionMapSectionIds[MAX_AREA_MARKERS];
+    u8 raw660[0x82];
     u16 alteringCaveCounter;
     u16 alteringCaveId;
 };
@@ -90,6 +103,12 @@ extern struct SaveBlock1Compat *gSaveBlock1Ptr;
 extern const u16 sSpeciesHiddenFromAreaScreen[];
 extern const u16 sFeebasData[][3];
 extern const struct WildPokemonHeaderCompat gWildMonHeaders[];
+extern const u16 sMovingRegionMapSections[];
+extern const u16 sLandmarkData[][2];
+
+extern u16 CorrectSpecialMapSecId(u16 regionMapSectionId);
+extern bool8 FlagGet(u16 flag);
+extern u16 GetRegionMapSectionId(u8 mapGroup, u8 mapNum);
 
 extern u16 VarGet(u16 id);
 extern void SetAreaHasMon(u16 mapGroup, u16 mapNum);
@@ -226,6 +245,18 @@ void FindMapsWithMon(u16 species)
         {
             sPokedexAreaScreen->numOverworldAreas = 0;
         }
+    }
+}
+
+void SetAreaHasMon(u16 mapGroup, u16 mapNum)
+{
+    if (sPokedexAreaScreen->numOverworldAreas < MAX_AREA_HIGHLIGHTS)
+    {
+        sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas].mapGroup = mapGroup;
+        sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas].mapNum = mapNum;
+        sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas].regionMapSectionId =
+            CorrectSpecialMapSecId(Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId);
+        sPokedexAreaScreen->numOverworldAreas++;
     }
 }
 

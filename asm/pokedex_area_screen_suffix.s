@@ -3,56 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start SetAreaHasMon
-SetAreaHasMon:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-	lsls r1, r1, #0x10
-	lsrs r3, r1, #0x10
-	ldr r4, _0813CD3C
-	ldr r2, [r4]
-	movs r0, #0x88
-	lsls r0, r0, #1
-	adds r1, r2, r0
-	ldrh r0, [r1]
-	cmp r0, #0x3f
-	bhi _0813CD34
-	lsls r0, r0, #2
-	adds r0, r2, r0
-	strb r5, [r0, #0x10]
-	ldr r1, [r4]
-	movs r2, #0x88
-	lsls r2, r2, #1
-	adds r0, r1, r2
-	ldrh r0, [r0]
-	lsls r0, r0, #2
-	adds r1, r1, r0
-	strb r3, [r1, #0x11]
-	adds r0, r5, #0
-	adds r1, r3, #0
-	bl Overworld_GetMapHeaderByGroupAndId
-	ldrb r0, [r0, #0x14]
-	bl CorrectSpecialMapSecId
-	ldr r2, [r4]
-	movs r1, #0x88
-	lsls r1, r1, #1
-	adds r3, r2, r1
-	ldrh r1, [r3]
-	lsls r1, r1, #2
-	adds r2, r2, r1
-	strh r0, [r2, #0x12]
-	ldrh r0, [r3]
-	adds r0, #1
-	strh r0, [r3]
-_0813CD34:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0813CD3C: .4byte sPokedexAreaScreen
-	thumb_func_end SetAreaHasMon
-
 	thumb_func_start SetSpecialMapHasMon
 SetSpecialMapHasMon:
 	push {r4, r5, r6, r7, lr}
