@@ -801,3 +801,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1699_MAIL_OBJECT_REPLACEMENT
+
+# BATCH1704_RESHOW_BATTLE_SCREEN_OBJECT_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/reshow_battle_screen.o(.text);"
+    _BATCH1704_RESHOW_BATTLE_SCREEN_POS)
+if(_BATCH1704_RESHOW_BATTLE_SCREEN_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1704 expected linker selector missing: ${ASM_BUILD_DIR}/reshow_battle_screen.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/reshow_battle_screen.o(.text);"
+    "${C_BUILD_DIR}/reshow_battle_screen.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1704_RESHOW_BATTLE_SCREEN_OBJECT_REPLACEMENT

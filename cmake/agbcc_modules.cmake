@@ -1491,3 +1491,6 @@ add_agbcc_module(BRAILLE_PUZZLES braille_puzzles)
 
 # Mail reader matching-C text owner.
 add_agbcc_module(MAIL mail)
+
+# Reshow battle screen matching-C owner.
+add_agbcc_module(RESHOW_BATTLE_SCREEN reshow_battle_screen)
