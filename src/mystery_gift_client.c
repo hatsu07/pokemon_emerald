@@ -126,3 +126,19 @@ u32 mainseq_6(u8 *client)
 }
 #endif /* MYSTERY_GIFT_CLIENT_MAINSEQ_6 */
 #endif
+
+/* batch1667_use_literal_c_link_slots_for_mg_and_blit_v1: MYSTERY_GIFT_CLIENT_FREE_RESOURCES. */
+#if defined(MYSTERY_GIFT_CLIENT_FREE_RESOURCES)
+typedef unsigned char u8;
+
+extern void Free(void *ptr);
+
+void mevent_client_free_resources(void *client)
+{
+    u8 *p = client;
+    Free(*(void **)(p + 0x14));
+    Free(*(void **)(p + 0x18));
+    Free(*(void **)(p + 0x1C));
+    Free(*(void **)(p + 0x20));
+}
+#endif
