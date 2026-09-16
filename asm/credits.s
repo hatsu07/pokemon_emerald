@@ -372,7 +372,7 @@ _081756B8:
 	ldr r0, _081756E4
 	b _08175702
 	.align 2, 0
-_081756E0: .4byte sCreditsUnkVar
+_081756E0: .4byte sCreditsUnused
 _081756E4: .4byte Task_ReadyBikeScene
 _081756E8:
 	cmp r0, #2
@@ -1148,7 +1148,7 @@ _08175D1E:
 	b _08175F0A
 	.align 2, 0
 _08175D34: .4byte gPaletteFade
-_08175D38: .4byte sCreditsUnkVar
+_08175D38: .4byte sCreditsUnused
 .LTask_UpdatePage_Case1:
 	lsls r0, r6, #2
 	adds r0, r0, r6
