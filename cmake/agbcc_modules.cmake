@@ -1671,3 +1671,8 @@ add_agbcc_module(POKEDEX_CRY_DRAW_WAVEFORM_WINDOW pokedex_cry_draw_waveform_wind
 add_agbcc_module(POKEDEX_CRY_DRAW_WAVEFORM_SEGMENT pokedex_cry_draw_waveform_segment
     SYMBOL_SIZES
         "DrawWaveformSegment=364")
+
+# Pokedex cry waveform playhead advance: matching-C replacement.
+add_agbcc_module(POKEDEX_CRY_ADVANCE_PLAYHEAD pokedex_cry_advance_playhead
+    SYMBOL_SIZES
+        "AdvancePlayhead=96")

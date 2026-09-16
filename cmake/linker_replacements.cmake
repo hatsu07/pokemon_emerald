@@ -1192,3 +1192,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1792_POKEDEX_CRY_DRAW_WAVEFORM_SEGMENT_SPLIT
+
+# BATCH1794_POKEDEX_CRY_ADVANCE_PLAYHEAD_SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_waveform_playhead_prefix.o(.text);"
+    _BATCH1794_POKEDEX_CRY_ADVANCE_POS)
+if(_BATCH1794_POKEDEX_CRY_ADVANCE_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1794 expected current pokedex_cry waveform/playhead ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_waveform_playhead_prefix.o(.text);"
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_waveform_flatline_prefix.o(.text);\n        ${C_BUILD_DIR}/pokedex_cry_advance_playhead.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1794_POKEDEX_CRY_ADVANCE_PLAYHEAD_SPLIT
