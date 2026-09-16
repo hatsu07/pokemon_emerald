@@ -2,7 +2,7 @@
 	.byte 0xFC, 0x05, 0x05, 0xFC, 0x04, 0x0D, 0x0E, 0x0F, 0xFF, 0xFC, 0x05, 0x05, 0xFC, 0x04, 0x0D, 0x0E
 	.byte 0x0F, 0x45, 0x19, 0x00, 0x2C, 0x3C, 0x2D, 0xFE, 0x2C, 0x0D, 0x2A, 0x0B, 0x0E, 0x10, 0x02, 0xAC
 	.byte 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085ABBC9: battle_controller_player.s: PlayerHandleUnknownYesNoBox; battle_main.s: AskRecordBattle; battle_script_commands.s: atk5A_yesnoboxlearnmove, atk5B_yesnoboxstoplearningmove, atk67_yesnobox, atkF3_trygivecaughtmonnick; evolution_scene.s: Task_...
+	@ pret/pokeemerald-jp direct xref for 0x085ABBC9: battle_controller_player.s: PlayerHandleYesNoBox; battle_main.s: AskRecordBattle; battle_script_commands.s: atk5A_yesnoboxlearnmove, atk5B_yesnoboxstoplearningmove, atk67_yesnobox, atkF3_trygivecaughtmonnick; evolution_scene.s: Task_...
 	.globl gText_BattleYesNoChoice
 gText_BattleYesNoChoice: @ 0x085ABBC9
 	@ JP battle Yes/No choice encoded text/control string.
