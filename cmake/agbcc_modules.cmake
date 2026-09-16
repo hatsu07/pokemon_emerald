@@ -1655,3 +1655,9 @@ add_agbcc_module(POKEDEX_CRY_SCREEN pokedex_cry_screen
         "FreeCryScreen=88"
         "SpriteCB_CryMeterNeedle=440"
         "SetCryMeterNeedleTarget=48")
+
+# Pokedex area screen: growing matching-C functional translation unit.
+add_agbcc_module(POKEDEX_AREA_SCREEN pokedex_area_screen
+    SYMBOL_SIZES
+        "ResetDrawAreaGlowState=20"
+        "DrawAreaGlow=216")

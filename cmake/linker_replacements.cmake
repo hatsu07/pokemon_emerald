@@ -1095,3 +1095,18 @@ string(REPLACE
     "${C_BUILD_DIR}/pokedex_cry_screen.o(.text);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
+
+# Pokedex area screen functional translation unit.
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/pokedex_area_screen.o(.text);"
+    _POKEDEX_AREA_SCREEN_FUNCTIONAL_TU_POS)
+if(_POKEDEX_AREA_SCREEN_FUNCTIONAL_TU_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected original pokedex_area_screen ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/pokedex_area_screen.o(.text);"
+    "${C_BUILD_DIR}/pokedex_area_screen.o(.text);\n        ${ASM_BUILD_DIR}/pokedex_area_screen_area_suffix.o(.text);\n        ${ASM_BUILD_DIR}/evolution_scene_pokedex_area_tail.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
