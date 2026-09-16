@@ -673,3 +673,19 @@ replace_linker_text_placement(
     "${POKEMON_STORAGE_FIRST49_NEW_PLACEMENT}"
     "Pokemon storage first49 matching C")
 # END MATCHING AGBCC POKEMON STORAGE FIRST49
+
+# BATCH1676_LOTTERY_OBJECT_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/lottery_corner.o(.text);"
+    _BATCH1676_LOTTERY_POS)
+if(_BATCH1676_LOTTERY_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1676 expected linker selector missing: ${ASM_BUILD_DIR}/lottery_corner.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/lottery_corner.o(.text);"
+    "${C_BUILD_DIR}/lottery_corner.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1676_LOTTERY_OBJECT_REPLACEMENT
