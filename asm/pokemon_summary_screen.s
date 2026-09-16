@@ -138,7 +138,7 @@ _081BF382:
 	adds r0, r0, r2
 	strb r1, [r0]
 	movs r0, #0xff
-	bl SummaryScreen_SetUnknownTaskId
+	bl SummaryScreen_SetAnimDelayTaskId
 	ldr r0, _081BF3C4
 	ldr r0, [r0]
 	cmp r0, #0
@@ -1347,7 +1347,7 @@ CloseSummaryScreen:
 	adds r0, r0, r2
 	ldrb r0, [r0]
 	strb r0, [r1]
-	bl SummaryScreen_DestroyUnknownTask
+	bl SummaryScreen_DestroyAnimDelayTask
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
 	bl StopCryAndClearCrySongs
@@ -1664,7 +1664,7 @@ _081C0060: .4byte .LTask_ChangeSummaryMon_JumpTable
 	bl StopCryAndClearCrySongs
 	b _081C0220
 .LTask_ChangeSummaryMon_Case1:
-	bl SummaryScreen_DestroyUnknownTask
+	bl SummaryScreen_DestroyAnimDelayTask
 	ldr r0, _081C00AC
 	ldr r0, [r0]
 	ldr r1, _081C00B0
@@ -9583,17 +9583,17 @@ _081C408C: .4byte sMonSummaryScreen
 _081C4090: .4byte gPaletteFade
 	thumb_func_end SpriteCB_Pokemon
 
-	thumb_func_start SummaryScreen_SetUnknownTaskId
-SummaryScreen_SetUnknownTaskId:
+	thumb_func_start SummaryScreen_SetAnimDelayTaskId
+SummaryScreen_SetAnimDelayTaskId:
 	ldr r1, _081C409C
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
 _081C409C: .4byte sAnimDelayTaskId
-	thumb_func_end SummaryScreen_SetUnknownTaskId
+	thumb_func_end SummaryScreen_SetAnimDelayTaskId
 
-	thumb_func_start SummaryScreen_DestroyUnknownTask
-SummaryScreen_DestroyUnknownTask:
+	thumb_func_start SummaryScreen_DestroyAnimDelayTask
+SummaryScreen_DestroyAnimDelayTask:
 	push {r4, lr}
 	ldr r4, _081C40B8
 	ldrb r0, [r4]
@@ -9608,7 +9608,7 @@ _081C40B2:
 	bx r0
 	.align 2, 0
 _081C40B8: .4byte sAnimDelayTaskId
-	thumb_func_end SummaryScreen_DestroyUnknownTask
+	thumb_func_end SummaryScreen_DestroyAnimDelayTask
 
 	thumb_func_start SummaryScreen_DoesSpriteHaveCallback
 SummaryScreen_DoesSpriteHaveCallback:

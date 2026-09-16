@@ -14580,7 +14580,7 @@ Task_PokemonSummaryAnimateAfterDelay:
 	ldrb r1, [r2, #0xc]
 	bl StartMonSummaryAnimation
 	movs r0, #0xff
-	bl SummaryScreen_SetUnknownTaskId
+	bl SummaryScreen_SetAnimDelayTaskId
 	adds r0, r4, #0
 	bl DestroyTask
 _0806E76E:
@@ -14781,7 +14781,7 @@ _0806E8BA:
 	strh r1, [r2, #0xc]
 	ldrb r1, [r6]
 	strh r1, [r2, #0xe]
-	bl SummaryScreen_SetUnknownTaskId
+	bl SummaryScreen_SetAnimDelayTaskId
 	adds r0, r5, #0
 	bl SetSpriteCB_MonAnimDummy
 	b _0806E918
