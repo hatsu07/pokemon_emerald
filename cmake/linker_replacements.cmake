@@ -1016,3 +1016,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1766_BATTLE_ANIM_STATUS_LAUNCHER_FULL_C
+
+# BATCH1769_MON_MARKINGS_MENU_TILE_BUFFER_SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/mon_markings.o(.text);"
+    _BATCH1769_MON_MARKINGS_POS)
+if(_BATCH1769_MON_MARKINGS_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1769 expected mon_markings ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/mon_markings.o(.text);"
+    "${C_BUILD_DIR}/mon_markings_menu_tile_buffer.o(.text);\n        ${ASM_BUILD_DIR}/mon_markings_menu_interaction_sprite_suffix.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1769_MON_MARKINGS_MENU_TILE_BUFFER_SPLIT

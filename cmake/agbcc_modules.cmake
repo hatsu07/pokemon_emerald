@@ -1606,3 +1606,10 @@ add_agbcc_module(BATTLE_ANIM_STATUS_LAUNCHER battle_anim_status_effects_status_l
     SYMBOL_SIZES
         "LaunchStatusAnimation=80"
         "Task_DoStatusAnimation=88")
+
+# mon_markings menu-tile buffering prefix: matching-C replacement.
+add_agbcc_module(MON_MARKINGS_MENU_TILE_BUFFER mon_markings_menu_tile_buffer
+    SYMBOL_SIZES
+        "BufferMenuWindowTiles=72"
+        "BufferMenuFrameTiles=304"
+        "BufferMonMarkingsMenuTiles=20")
