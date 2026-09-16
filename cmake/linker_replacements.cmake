@@ -753,3 +753,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1692_DRAGON_OBJECT_REPLACEMENT
+
+# BATCH1692_BUG_OBJECT_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/bug.o(.text);"
+    _BATCH1692_BUG_POS)
+if(_BATCH1692_BUG_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1692 expected linker selector missing: ${ASM_BUILD_DIR}/bug.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/bug.o(.text);"
+    "${C_BUILD_DIR}/battle_anim_bug.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1692_BUG_OBJECT_REPLACEMENT

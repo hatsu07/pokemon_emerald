@@ -1482,3 +1482,6 @@ add_agbcc_module(SCRIPT_MOVEMENT script_movement)
 
 # Dragon battle-animation matching-C owner.
 add_agbcc_module(BATTLE_ANIM_DRAGON battle_anim_dragon)
+
+# Bug battle-animation matching-C owner.
+add_agbcc_module(BATTLE_ANIM_BUG battle_anim_bug)
