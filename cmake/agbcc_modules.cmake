@@ -1439,3 +1439,6 @@ add_agbcc_module(MYSTERY_GIFT_CLIENT_FREE_RESOURCES mystery_gift_client_free_res
 
 # mystery_gift_client_jmp_buffer: matching-C replacement.
 add_agbcc_module(MYSTERY_GIFT_CLIENT_JMP_BUFFER mystery_gift_client_jmp_buffer SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_JMP_BUFFER)
+
+# mystery_gift_client_mainseq_7: matching-C replacement.
+add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_7 mystery_gift_client_mainseq_7 SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_MAINSEQ_7)

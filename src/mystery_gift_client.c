@@ -157,3 +157,29 @@ void mevent_client_jmp_buffer(void *client)
     *(u32 *)(p + 0x10) = 0;
 }
 #endif
+
+/* batch1667_use_literal_c_link_slots_for_mg_and_blit_v1: MYSTERY_GIFT_CLIENT_MAINSEQ_7. */
+#if defined(MYSTERY_GIFT_CLIENT_MAINSEQ_7)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+struct SaveBlock1;
+struct SaveBlock2;
+
+extern u8 gDecompressionBuffer[];
+extern struct SaveBlock2 *gSaveBlock2Ptr;
+extern struct SaveBlock1 *gSaveBlock1Ptr;
+
+u32 mainseq_7(void *client)
+{
+    u8 *p = client;
+    u32 (*func)(u32 *, struct SaveBlock2 *, struct SaveBlock1 *) = (void *)gDecompressionBuffer;
+
+    if (func((u32 *)(p + 4), gSaveBlock2Ptr, gSaveBlock1Ptr) == 1)
+    {
+        *(u32 *)(p + 8) = 4;
+        *(u32 *)(p + 0xC) = 0;
+    }
+    return 1;
+}
+#endif

@@ -334,7 +334,7 @@ string(CONCAT MYSTERY_GIFT_CLIENT_NEW_PLACEMENT
     "        ${ASM_BUILD_DIR}/mystery_gift_client_mainseq_4.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_5.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_6.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/mystery_gift_client_mainseq_7.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_client_mainseq_7.o(.text);\n"
     "        ${ASM_BUILD_DIR}/mystery_gift_client_exec.o(.text);")
 replace_linker_text_placement(
     mystery_gift_client
