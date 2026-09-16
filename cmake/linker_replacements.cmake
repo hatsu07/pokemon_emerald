@@ -785,3 +785,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1697_BRAILLE_PUZZLES_OBJECT_REPLACEMENT
+
+# BATCH1699_MAIL_OBJECT_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/mail.o(.text);"
+    _BATCH1699_MAIL_POS)
+if(_BATCH1699_MAIL_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1699 expected linker selector missing: ${ASM_BUILD_DIR}/mail.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/mail.o(.text);"
+    "${C_BUILD_DIR}/mail.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1699_MAIL_OBJECT_REPLACEMENT

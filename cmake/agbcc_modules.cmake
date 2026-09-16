@@ -1488,3 +1488,6 @@ add_agbcc_module(BATTLE_ANIM_BUG battle_anim_bug)
 
 # Braille puzzles matching-C owner.
 add_agbcc_module(BRAILLE_PUZZLES braille_puzzles)
+
+# Mail reader matching-C text owner.
+add_agbcc_module(MAIL mail)
