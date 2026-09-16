@@ -1646,3 +1646,8 @@ add_agbcc_module(POKEDEX_CRY_NEEDLE_TARGET pokedex_cry_needle_target
 add_agbcc_module(POKEDEX_CRY_NEEDLE_CALLBACK pokedex_cry_needle_callback
     SYMBOL_SIZES
         "SpriteCB_CryMeterNeedle=440")
+
+# Pokedex cry screen cleanup: matching-C replacement.
+add_agbcc_module(POKEDEX_CRY_FREE_SCREEN pokedex_cry_free_screen
+    SYMBOL_SIZES
+        "FreeCryScreen=88")
