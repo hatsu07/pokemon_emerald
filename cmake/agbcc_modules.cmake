@@ -1686,3 +1686,8 @@ add_agbcc_module(POKEDEX_CRY_DRAW_WAVEFORM_FLATLINE pokedex_cry_draw_waveform_fl
 add_agbcc_module(POKEDEX_CRY_BUFFER_WAVEFORM_SEGMENT pokedex_cry_buffer_waveform_segment
     SYMBOL_SIZES
         "BufferCryWaveformSegment=100")
+
+# Pokedex cry playback helper: matching-C replacement.
+add_agbcc_module(POKEDEX_CRY_PLAY_CRY pokedex_cry_play_cry
+    SYMBOL_SIZES
+        "PlayCryScreenCry=32")

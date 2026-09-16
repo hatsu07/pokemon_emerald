@@ -1240,3 +1240,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1798_POKEDEX_CRY_BUFFER_WAVEFORM_SEGMENT_SPLIT
+
+# BATCH1800_POKEDEX_CRY_PLAY_CRY_SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_play_prefix.o(.text);"
+    _BATCH1800_POKEDEX_CRY_PLAY_POS)
+if(_BATCH1800_POKEDEX_CRY_PLAY_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1800 expected current pokedex_cry play ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_play_prefix.o(.text);"
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_button_prefix.o(.text);\n        ${C_BUILD_DIR}/pokedex_cry_play_cry.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1800_POKEDEX_CRY_PLAY_CRY_SPLIT

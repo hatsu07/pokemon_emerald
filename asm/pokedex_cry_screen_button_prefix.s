@@ -284,22 +284,3 @@ _0814564E:
 	bx r0
 	thumb_func_end CryScreenPlayButton
 
-	thumb_func_start PlayCryScreenCry
-PlayCryScreenCry:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	movs r1, #0
-	movs r2, #0x7d
-	movs r3, #0xa
-	bl PlayCry2
-	ldr r0, _08145670
-	ldr r1, [r0]
-	movs r0, #1
-	strb r0, [r1, #0x10]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08145670: .4byte sDexCryScreen
-	thumb_func_end PlayCryScreenCry
-
