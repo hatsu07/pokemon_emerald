@@ -1016,31 +1016,3 @@ _08145BE8: .4byte 0x0000FFFF
 _08145BEC: .4byte gSineTable
 	thumb_func_end SpriteCB_CryMeterNeedle
 
-	thumb_func_start SetCryMeterNeedleTarget
-SetCryMeterNeedleTarget:
-	push {lr}
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	movs r1, #0x20
-	subs r2, r1, r0
-	movs r0, #0xff
-	ands r2, r0
-	adds r0, r2, #0
-	subs r0, #0x21
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #0xbe
-	bhi _08145C0C
-	movs r2, #0xe0
-_08145C0C:
-	ldr r1, _08145C1C
-	ldr r0, [r1]
-	strb r2, [r0, #1]
-	ldr r1, [r1]
-	movs r0, #5
-	strb r0, [r1, #2]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08145C1C: .4byte sCryMeterNeedle
-	thumb_func_end SetCryMeterNeedleTarget

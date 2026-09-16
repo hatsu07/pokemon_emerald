@@ -1636,3 +1636,8 @@ add_agbcc_module(MON_MARKINGS_SPRITE_HELPERS mon_markings_sprite_helpers
 add_agbcc_module(MON_MARKINGS_MENU_SPRITES mon_markings_menu_sprites
     SYMBOL_SIZES
         "CreateMonMarkingsMenuSprites=700")
+
+# Pokedex cry meter needle target: matching-C replacement.
+add_agbcc_module(POKEDEX_CRY_NEEDLE_TARGET pokedex_cry_needle_target
+    SYMBOL_SIZES
+        "SetCryMeterNeedleTarget=48")

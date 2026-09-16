@@ -1080,3 +1080,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1775_MON_MARKINGS_MENU_SPRITES_FULL_C
+
+# BATCH1778_POKEDEX_CRY_NEEDLE_TARGET_SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/pokedex_cry_screen.o(.text);"
+    _BATCH1778_POKEDEX_CRY_POS)
+if(_BATCH1778_POKEDEX_CRY_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1778 expected pokedex_cry_screen ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/pokedex_cry_screen.o(.text);"
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_prefix.o(.text);\n        ${C_BUILD_DIR}/pokedex_cry_needle_target.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1778_POKEDEX_CRY_NEEDLE_TARGET_SPLIT
