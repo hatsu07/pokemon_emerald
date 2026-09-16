@@ -4021,14 +4021,14 @@ _0816A2D8: .4byte gText_WhatWillWallyDo
 _0816A2DC: .4byte gDisplayedStringBattle
 	thumb_func_end WallyHandleChooseAction
 
-	thumb_func_start WallyHandleUnknownYesNoBox
-WallyHandleUnknownYesNoBox:
+	thumb_func_start WallyHandleYesNoBox
+WallyHandleYesNoBox:
 	push {lr}
 	bl WallyBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end WallyHandleUnknownYesNoBox
+	thumb_func_end WallyHandleYesNoBox
 
 	thumb_func_start WallyHandleChooseMove
 WallyHandleChooseMove:

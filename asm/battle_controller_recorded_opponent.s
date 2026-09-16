@@ -3538,14 +3538,14 @@ RecordedOpponentHandleChooseAction:
 _08188C3C: .4byte gActiveBattler
 	thumb_func_end RecordedOpponentHandleChooseAction
 
-	thumb_func_start RecordedOpponentHandleUnknownYesNoBox
-RecordedOpponentHandleUnknownYesNoBox:
+	thumb_func_start RecordedOpponentHandleYesNoBox
+RecordedOpponentHandleYesNoBox:
 	push {lr}
 	bl RecordedOpponentBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end RecordedOpponentHandleUnknownYesNoBox
+	thumb_func_end RecordedOpponentHandleYesNoBox
 
 	thumb_func_start RecordedOpponentHandleChooseMove
 RecordedOpponentHandleChooseMove:

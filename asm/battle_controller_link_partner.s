@@ -4764,14 +4764,14 @@ LinkPartnerHandleChooseAction:
 	.align 2, 0
 	thumb_func_end LinkPartnerHandleChooseAction
 
-	thumb_func_start LinkPartnerHandleUnknownYesNoBox
-LinkPartnerHandleUnknownYesNoBox:
+	thumb_func_start LinkPartnerHandleYesNoBox
+LinkPartnerHandleYesNoBox:
 	push {lr}
 	bl LinkPartnerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end LinkPartnerHandleUnknownYesNoBox
+	thumb_func_end LinkPartnerHandleYesNoBox
 
 	thumb_func_start LinkPartnerHandleChooseMove
 LinkPartnerHandleChooseMove:

@@ -22,7 +22,7 @@ sPlayerPartnerBufferCommands: @ 0x085E732C
 	.4byte PlayerPartnerHandlePrintString
 	.4byte PlayerPartnerHandlePrintSelectionString
 	.4byte PlayerPartnerHandleChooseAction
-	.4byte PlayerPartnerHandleUnknownYesNoBox
+	.4byte PlayerPartnerHandleYesNoBox
 	.4byte PlayerPartnerHandleChooseMove
 	.4byte PlayerPartnerHandleChooseItem
 	.4byte PlayerPartnerHandleChoosePokemon

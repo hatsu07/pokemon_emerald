@@ -53,7 +53,7 @@ sWallyBufferCommands: @ 0x085C0AA4
 	.4byte WallyHandlePrintString
 	.4byte WallyHandlePrintSelectionString
 	.4byte WallyHandleChooseAction
-	.4byte WallyHandleUnknownYesNoBox
+	.4byte WallyHandleYesNoBox
 	.4byte WallyHandleChooseMove
 	.4byte WallyHandleChooseItem
 	.4byte WallyHandleChoosePokemon

@@ -995,14 +995,14 @@ _08159A30: .4byte gText_WhatWillPkmnDo2
 _08159A34: .4byte gDisplayedStringBattle
 	thumb_func_end SafariHandleChooseAction
 
-	thumb_func_start SafariHandleUnknownYesNoBox
-SafariHandleUnknownYesNoBox:
+	thumb_func_start SafariHandleYesNoBox
+SafariHandleYesNoBox:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end SafariHandleUnknownYesNoBox
+	thumb_func_end SafariHandleYesNoBox
 
 	thumb_func_start SafariHandleChooseMove
 SafariHandleChooseMove:

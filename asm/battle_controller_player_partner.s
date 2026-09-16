@@ -5426,14 +5426,14 @@ PlayerPartnerHandleChooseAction:
 	.align 2, 0
 	thumb_func_end PlayerPartnerHandleChooseAction
 
-	thumb_func_start PlayerPartnerHandleUnknownYesNoBox
-PlayerPartnerHandleUnknownYesNoBox:
+	thumb_func_start PlayerPartnerHandleYesNoBox
+PlayerPartnerHandleYesNoBox:
 	push {lr}
 	bl PlayerPartnerBufferExecCompleted
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end PlayerPartnerHandleUnknownYesNoBox
+	thumb_func_end PlayerPartnerHandleYesNoBox
 
 	thumb_func_start PlayerPartnerHandleChooseMove
 PlayerPartnerHandleChooseMove:

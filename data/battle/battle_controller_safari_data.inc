@@ -33,7 +33,7 @@ sSafariBufferCommands: @ 0x085ACD28
 	.4byte SafariHandlePrintString
 	.4byte SafariHandlePrintSelectionString
 	.4byte SafariHandleChooseAction
-	.4byte SafariHandleUnknownYesNoBox
+	.4byte SafariHandleYesNoBox
 	.4byte SafariHandleChooseMove
 	.4byte SafariHandleChooseItem
 	.4byte SafariHandleChoosePokemon

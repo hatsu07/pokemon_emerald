@@ -1054,7 +1054,7 @@ sLinkPartnerBufferCommands: @ 0x085A9544
 	.4byte LinkPartnerHandlePrintString
 	.4byte LinkPartnerHandlePrintSelectionString
 	.4byte LinkPartnerHandleChooseAction
-	.4byte LinkPartnerHandleUnknownYesNoBox
+	.4byte LinkPartnerHandleYesNoBox
 	.4byte LinkPartnerHandleChooseMove
 	.4byte LinkPartnerHandleChooseItem
 	.4byte LinkPartnerHandleChoosePokemon
