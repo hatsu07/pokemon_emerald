@@ -1631,3 +1631,8 @@ add_agbcc_module(MON_MARKINGS_SPRITE_HELPERS mon_markings_sprite_helpers
         "CreateMonMarkingComboSprite=32"
         "CreateMonMarkingSprite=176"
         "UpdateMonMarkingTiles=28")
+
+# mon_markings menu sprite creation: matching-C replacement.
+add_agbcc_module(MON_MARKINGS_MENU_SPRITES mon_markings_menu_sprites
+    SYMBOL_SIZES
+        "CreateMonMarkingsMenuSprites=700")
