@@ -1107,6 +1107,6 @@ if(_POKEDEX_AREA_SCREEN_FUNCTIONAL_TU_POS EQUAL -1)
 endif()
 string(REPLACE
     "${ASM_BUILD_DIR}/pokedex_area_screen.o(.text);"
-    "${C_BUILD_DIR}/pokedex_area_screen.o(.text);\n        ${ASM_BUILD_DIR}/pokedex_area_screen_area_suffix.o(.text);\n        ${ASM_BUILD_DIR}/evolution_scene_pokedex_area_tail.o(.text);"
+    "${C_BUILD_DIR}/pokedex_area_screen.o(.text);\n        ${ASM_BUILD_DIR}/pokedex_area_screen_map_helpers_suffix.o(.text);\n        ${ASM_BUILD_DIR}/evolution_scene_pokedex_area_tail.o(.text);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")

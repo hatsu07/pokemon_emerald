@@ -1660,4 +1660,5 @@ add_agbcc_module(POKEDEX_CRY_SCREEN pokedex_cry_screen
 add_agbcc_module(POKEDEX_AREA_SCREEN pokedex_area_screen
     SYMBOL_SIZES
         "ResetDrawAreaGlowState=20"
-        "DrawAreaGlow=216")
+        "DrawAreaGlow=216"
+        "FindMapsWithMon=452")

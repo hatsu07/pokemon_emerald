@@ -13,20 +13,91 @@ typedef u8 bool8;
 #define BG_SCREEN_SIZE 0x800
 #define BG_COORD_SET 0
 #define CPU_SET_32BIT 0x04000000
+#define MAX_AREA_HIGHLIGHTS 64
+#define NUM_ALTERING_CAVE_TABLES 9
+#define VAR_ALTERING_CAVE_WILD_SET 0x403E
+#define NUM_SPECIES 412
+#define MAP_GROUP_UNDEFINED 0xFF
+#define MAP_GROUP_TOWNS_AND_ROUTES 0
+#define MAP_GROUP_DUNGEONS 24
+#define MAP_GROUP_SPECIAL_AREA 26
+
+struct OverworldAreaCompat
+{
+    u8 mapGroup;
+    u8 mapNum;
+    u16 regionMapSectionId;
+};
 
 struct PokedexAreaScreenCompat
 {
     u8 raw00[0x0E];
     u16 species;
-    u8 raw10[0x104];
+    struct OverworldAreaCompat overworldAreasWithMons[64];
+    u16 numOverworldAreas;
+    u16 numSpecialAreas;
     u16 drawAreaGlowState;
     u16 areaGlowTilemap[AREA_SCREEN_WIDTH * AREA_SCREEN_HEIGHT];
+    u8 raw616[0xCC];
+    u16 alteringCaveCounter;
+    u16 alteringCaveId;
+};
+
+struct RoamerCompat
+{
+    u32 ivs;
+    u32 personality;
+    u16 species;
+    u16 hp;
+    u8 level;
+    u8 status;
+    u8 cool;
+    u8 beauty;
+    u8 cute;
+    u8 smart;
+    u8 tough;
+    u8 active;
+};
+
+struct SaveBlock1Compat
+{
+    u8 raw00[0x31DC];
+    struct RoamerCompat roamer;
+};
+
+struct WildPokemonHeaderCompat
+{
+    u8 mapGroup;
+    u8 mapNum;
+    u16 padding;
+    const void *landMonsInfo;
+    const void *waterMonsInfo;
+    const void *rockSmashMonsInfo;
+    const void *fishingMonsInfo;
+};
+
+struct MapHeaderCompat
+{
+    u8 raw00[0x14];
+    u8 regionMapSectionId;
 };
 
 extern struct PokedexAreaScreenCompat *sPokedexAreaScreen;
 extern const u32 sAreaGlow_Gfx[];
 extern const u32 sAreaGlow_Pal[];
 extern u16 gPlttBufferUnfaded[];
+extern struct SaveBlock1Compat *gSaveBlock1Ptr;
+extern const u16 sSpeciesHiddenFromAreaScreen[];
+extern const u16 sFeebasData[][3];
+extern const struct WildPokemonHeaderCompat gWildMonHeaders[];
+
+extern u16 VarGet(u16 id);
+extern void SetAreaHasMon(u16 mapGroup, u16 mapNum);
+extern void SetSpecialMapHasMon(u16 mapGroup, u16 mapNum);
+extern bool8 MapHasMon(const struct WildPokemonHeaderCompat *info, u16 species);
+extern void GetRoamerLocation(u8 *mapGroup, u8 *mapNum);
+extern const struct MapHeaderCompat *Overworld_GetMapHeaderByGroupAndId(
+    u16 mapGroup, u16 mapNum);
 
 extern void FindMapsWithMon(u16 species);
 extern void BuildAreaGlowTilemap(void);
@@ -79,5 +150,82 @@ bool8 DrawAreaGlow(void)
 
     sPokedexAreaScreen->drawAreaGlowState++;
     return TRUE;
+}
+
+void FindMapsWithMon(u16 species)
+{
+    u16 i;
+    struct RoamerCompat *roamer;
+
+    sPokedexAreaScreen->alteringCaveCounter = 0;
+    sPokedexAreaScreen->alteringCaveId = VarGet(VAR_ALTERING_CAVE_WILD_SET);
+    if (sPokedexAreaScreen->alteringCaveId >= NUM_ALTERING_CAVE_TABLES)
+        sPokedexAreaScreen->alteringCaveId = 0;
+
+    roamer = &gSaveBlock1Ptr->roamer;
+    if (species != roamer->species)
+    {
+        sPokedexAreaScreen->numOverworldAreas = 0;
+        sPokedexAreaScreen->numSpecialAreas = 0;
+
+        for (i = 0; i < 1; i++)
+        {
+            if (sSpeciesHiddenFromAreaScreen[i] == species)
+                return;
+        }
+
+        for (i = 0; sFeebasData[i][0] != NUM_SPECIES; i++)
+        {
+            if (species == sFeebasData[i][0])
+            {
+                switch (sFeebasData[i][1])
+                {
+                case MAP_GROUP_TOWNS_AND_ROUTES:
+                    SetAreaHasMon(sFeebasData[i][1], sFeebasData[i][2]);
+                    break;
+                case MAP_GROUP_DUNGEONS:
+                case MAP_GROUP_SPECIAL_AREA:
+                    SetSpecialMapHasMon(sFeebasData[i][1], sFeebasData[i][2]);
+                    break;
+                }
+            }
+        }
+
+        for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP_UNDEFINED; i++)
+        {
+            if (MapHasMon(&gWildMonHeaders[i], species))
+            {
+                switch (gWildMonHeaders[i].mapGroup)
+                {
+                case MAP_GROUP_TOWNS_AND_ROUTES:
+                    SetAreaHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
+                    break;
+                case MAP_GROUP_DUNGEONS:
+                case MAP_GROUP_SPECIAL_AREA:
+                    SetSpecialMapHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
+                    break;
+                }
+            }
+        }
+    }
+    else
+    {
+        sPokedexAreaScreen->numSpecialAreas = 0;
+        if (roamer->active)
+        {
+            GetRoamerLocation(
+                &sPokedexAreaScreen->overworldAreasWithMons[0].mapGroup,
+                &sPokedexAreaScreen->overworldAreasWithMons[0].mapNum);
+            sPokedexAreaScreen->overworldAreasWithMons[0].regionMapSectionId =
+                Overworld_GetMapHeaderByGroupAndId(
+                    sPokedexAreaScreen->overworldAreasWithMons[0].mapGroup,
+                    sPokedexAreaScreen->overworldAreasWithMons[0].mapNum)->regionMapSectionId;
+            sPokedexAreaScreen->numOverworldAreas = 1;
+        }
+        else
+        {
+            sPokedexAreaScreen->numOverworldAreas = 0;
+        }
+    }
 }
 
