@@ -1096,3 +1096,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH1778_POKEDEX_CRY_NEEDLE_TARGET_SPLIT
+
+# BATCH1782_POKEDEX_CRY_NEEDLE_CALLBACK_SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_prefix.o(.text);"
+    _BATCH1782_POKEDEX_CRY_CALLBACK_POS)
+if(_BATCH1782_POKEDEX_CRY_CALLBACK_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch1782 expected current pokedex_cry_screen_prefix ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_prefix.o(.text);"
+    "${ASM_BUILD_DIR}/pokedex_cry_screen_waveform_meter_prefix.o(.text);\n        ${C_BUILD_DIR}/pokedex_cry_needle_callback.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH1782_POKEDEX_CRY_NEEDLE_CALLBACK_SPLIT
