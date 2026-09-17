@@ -346,6 +346,17 @@ extern void Task_EvolutionScene(u8 taskId);
 extern void EvoDummyFunc(void);
 extern void VBlankCB_EvolutionScene(void);
 extern void CB2_EvolutionSceneUpdate(void);
+extern void VBlankCB_TradeEvolutionScene(void);
+extern void CB2_TradeEvolutionSceneUpdate(void);
+extern void LoadTradeAnimGfx(void);
+extern void FillBgTilemapBufferRect(u8 bg, u16 tileNum, u8 x, u8 y, u8 width, u8 height, u8 palette);
+extern void CopyBgTilemapBufferToVram(u8 bg);
+extern void LinkTradeDrawWindow(void);
+extern u8 gWirelessCommType;
+extern void LoadWirelessStatusIndicatorSpriteGfx(void);
+extern void CreateWirelessStatusIndicatorSprite(u8 x, u8 y);
+extern void BlendPalettes(u32 mask, u8 coeff, u16 color);
+extern void InitTradeSequenceBgGpuRegs(void);
 extern void m4aMPlayAllStop(void);
 extern void LoadAreaUnknownGraphics(void);
 extern void CreateAreaUnknownSprites(void);
@@ -1267,4 +1278,100 @@ void CB2_EvolutionSceneLoadGraphics(void)
     ShowBg(1);
     ShowBg(2);
     ShowBg(3);
+}
+
+struct EvolutionMainStateCompat
+{
+    u8 raw00[0x438];
+    u8 state;
+};
+
+extern struct EvolutionMainStateCompat gEvolutionMainState asm("gMain");
+
+#define EVOLUTION_MAIN_STATE gEvolutionMainState.state
+
+void CB2_TradeEvolutionSceneLoadGraphics(void)
+{
+    struct EvolutionPokemonCompat *mon;
+    u16 postEvoSpecies;
+    u32 trainerId, personality;
+    const struct EvolutionCompressedSpritePaletteCompat *pokePal;
+    u8 id;
+
+    mon = &gPlayerParty[gTasks[sEvoStructPtr->evoTaskId].data[10]];
+    postEvoSpecies = gTasks[sEvoStructPtr->evoTaskId].data[2];
+
+    switch (EVOLUTION_MAIN_STATE)
+    {
+    case 0:
+        SetGpuReg(0, 0);
+        SetHBlankCallback(0);
+        SetVBlankCallback(0);
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        gReservedSpritePaletteCount = 4;
+        gBattle_BG0_X = 0;
+        gBattle_BG0_Y = 0;
+        gBattle_BG1_X = 0;
+        gBattle_BG1_Y = 0;
+        gBattle_BG2_X = 0;
+        gBattle_BG2_Y = 0;
+        gBattle_BG3_X = 256;
+        gBattle_BG3_Y = 0;
+        EVOLUTION_MAIN_STATE++;
+        break;
+    case 1:
+        ResetPaletteFade();
+        SetHBlankCallback(EvoDummyFunc);
+        SetVBlankCallback(VBlankCB_TradeEvolutionScene);
+        EVOLUTION_MAIN_STATE++;
+        break;
+    case 2:
+        LoadTradeAnimGfx();
+        EVOLUTION_MAIN_STATE++;
+        break;
+    case 3:
+        FillBgTilemapBufferRect(1, 0, 0, 0, 32, 32, 17);
+        CopyBgTilemapBufferToVram(1);
+        EVOLUTION_MAIN_STATE++;
+        break;
+    case 4:
+        trainerId = GetMonData(mon, 1);
+        personality = GetMonData(mon, 0);
+        DecompressPicFromTable_2(
+            &gMonFrontPicTable[postEvoSpecies],
+            gMonSpritesGfxPtr->sprites[2],
+            postEvoSpecies);
+        pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
+        LoadCompressedPalette(pokePal->data, 0x120, 0x20);
+        EVOLUTION_MAIN_STATE++;
+        break;
+    case 5:
+        SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, 1);
+        gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
+        sEvoStructPtr->postEvoSpriteId = id =
+            CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
+        gSprites[id].callback = SpriteCallbackDummy_2;
+        gSprites[id].oam.paletteNum = 2;
+        EVOLUTION_MAIN_STATE++;
+        LinkTradeDrawWindow();
+        break;
+    case 6:
+        if (gWirelessCommType != 0)
+        {
+            LoadWirelessStatusIndicatorSpriteGfx();
+            CreateWirelessStatusIndicatorSprite(0, 0);
+        }
+        BlendPalettes(-1, 16, 0);
+        EVOLUTION_MAIN_STATE++;
+        break;
+    case 7:
+        BeginNormalPaletteFade(-1, 0, 16, 0, 0);
+        InitTradeSequenceBgGpuRegs();
+        ShowBg(0);
+        ShowBg(1);
+        SetMainCallback2(CB2_TradeEvolutionSceneUpdate);
+        SetGpuReg(0, 0x1340);
+        break;
+    }
 }
