@@ -4235,3 +4235,109 @@ void SetBallStuck(struct SpriteCompat *sprite)
 #undef sBallAngle
 #undef sStuckOnWheelLeft
 #undef NUM_ROULETTE_SLOTS_STUCK_COMPAT
+
+/* Roulette Shroomish clear-ball callbacks. */
+#define SPR_CLEAR_MON_SHROOMISH_COMPAT 55
+
+#define sMonSpriteId data[4]
+#define sBallShadowSpriteId data[5]
+#define sMonShadowSpriteId data[6]
+
+extern const u16 sShroomishShadowAlphas[];
+extern const u16 sShroomishScreenShakeOffsets[3][4];
+
+void SpriteCB_ShroomishExit(struct SpriteCompat *sprite)
+{
+    if (sprite->data[1]++ >= sprite->data[3])
+    {
+        sprite->x -= 2;
+
+        if (sprite->x < -16)
+        {
+            if (!sRoulette->ballUnstuck)
+                sRoulette->ballUnstuck = TRUE;
+
+            DestroySprite(sprite);
+            sRoulette->shroomishShadowTimer = 0;
+            sRoulette->shroomishShadowAlpha =
+                sShroomishShadowAlphas[0];
+        }
+    }
+}
+
+void SpriteCB_ShroomishShakeScreen(struct SpriteCompat *sprite)
+{
+    int screenShakeIdx;
+    u16 screenShakeOffsets[3][4];
+
+    memcpy(
+        screenShakeOffsets,
+        sShroomishScreenShakeOffsets,
+        sizeof(screenShakeOffsets));
+
+    if (sprite->data[1]++ < sprite->data[3])
+    {
+        if (sprite->data[1] & 1)
+        {
+            gSpriteCoordOffsetY =
+                screenShakeOffsets[sprite->data[2] / 2]
+                                  [sprite->data[7]];
+
+            screenShakeIdx = sprite->data[7] + 1;
+            sprite->data[7] =
+                screenShakeIdx
+                - ((screenShakeIdx / 4) * 4);
+        }
+
+        sprite->invisible ^= 1;
+    }
+    else
+    {
+        gSpriteCoordOffsetY = 0;
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_CLEAR_MON_SHROOMISH_COMPAT]].animPaused = FALSE;
+        DestroySprite(sprite);
+    }
+}
+
+void SpriteCB_ShroomishFall(struct SpriteCompat *sprite)
+{
+    f32 timer;
+
+    sprite->data[1]++;
+    timer = sprite->data[1];
+    sprite->y2 = timer * 0.039f * timer;
+
+    sRoulette->shroomishShadowAlpha =
+        sShroomishShadowAlphas[
+            (sRoulette->shroomishShadowTimer - 1) / 2];
+
+    if (sRoulette->shroomishShadowTimer <= 18)
+        sRoulette->shroomishShadowTimer++;
+
+    if (sprite->data[1] > 60)
+    {
+        sprite->data[1] = 0;
+        sprite->callback = SpriteCB_ShroomishExit;
+
+        gSprites[
+            sprite->sMonShadowSpriteId].callback =
+            SpriteCB_ShroomishExit;
+        gSprites[
+            sprite->sMonShadowSpriteId].data[1] = -2;
+
+        gSprites[
+            sprite->sBallShadowSpriteId].invisible = FALSE;
+        gSprites[
+            sprite->sBallShadowSpriteId].callback =
+            SpriteCB_ShroomishShakeScreen;
+
+        m4aSongNumStart(0xD6);
+    }
+}
+
+#undef sMonShadowSpriteId
+#undef sBallShadowSpriteId
+#undef sMonSpriteId
+#undef SPR_CLEAR_MON_SHROOMISH_COMPAT
