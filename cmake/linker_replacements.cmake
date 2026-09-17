@@ -1230,3 +1230,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH2135_TITLE_SCREEN_LINKER_REPLACEMENT
+
+# BATCH2139_SIIRTC_LINKER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/siirtc.o(.text);"
+    _SIIRTC_FULL_ASM_POS)
+if(_SIIRTC_FULL_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected SIIRTC ASM linker selector missing: ${ASM_BUILD_DIR}/siirtc.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/siirtc.o(.text);"
+    "${C_BUILD_DIR}/siirtc.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2139_SIIRTC_LINKER_REPLACEMENT

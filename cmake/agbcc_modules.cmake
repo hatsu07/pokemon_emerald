@@ -65,7 +65,7 @@ set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
 
 macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
     cmake_parse_arguments(AGBCC_MODULE
-        "NO_APPEND"
+        "NO_APPEND;NO_O2"
         "SOURCE"
         "SYMBOL_SIZES;DEFINES"
         ${ARGN})
@@ -90,6 +90,11 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
             --define "${AGBCC_MODULE_DEFINE}")
     endforeach()
 
+    set(AGBCC_MODULE_OPT_ARGS)
+    if(AGBCC_MODULE_NO_O2)
+        list(APPEND AGBCC_MODULE_OPT_ARGS --no-o2)
+    endif()
+
     add_custom_command(
         OUTPUT "${${VAR_PREFIX}_C_OBJECT}"
         BYPRODUCTS "${${VAR_PREFIX}_C_ASM}"
@@ -102,6 +107,7 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
             --source "${${VAR_PREFIX}_C_SOURCE}"
             --asm-output "${${VAR_PREFIX}_C_ASM}"
             --object-output "${${VAR_PREFIX}_C_OBJECT}"
+            ${AGBCC_MODULE_OPT_ARGS}
             ${AGBCC_MODULE_DEFINE_ARGS}
             ${AGBCC_MODULE_SYMBOL_SIZE_ARGS}
         DEPENDS
@@ -115,6 +121,7 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
         list(APPEND ALL_OBJECTS "${${VAR_PREFIX}_C_OBJECT}")
     endif()
 
+    unset(AGBCC_MODULE_OPT_ARGS)
     unset(AGBCC_MODULE_SYMBOL_SIZE_ARGS)
     unset(AGBCC_MODULE_DEFINE_ARGS)
 endmacro()
@@ -1969,3 +1976,9 @@ add_agbcc_module(BATTLE_TENT battle_tent
 # BATCH2135_TITLE_SCREEN_FULL_C_OWNER
 add_agbcc_module(TITLE_SCREEN title_screen)
 # END BATCH2135_TITLE_SCREEN_FULL_C_OWNER
+
+# BATCH2139_SIIRTC_FULL_C_OWNER
+add_agbcc_module(SIIRTC siirtc NO_O2
+    SYMBOL_SIZES
+        "SiiRtcProbe=216")
+# END BATCH2139_SIIRTC_FULL_C_OWNER

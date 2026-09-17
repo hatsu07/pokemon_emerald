@@ -59,6 +59,11 @@ def main():
         metavar="NAME=SIZE",
         help="append an ELF .size metadata override after final alignment",
     )
+    parser.add_argument(
+        "--no-o2",
+        action="store_true",
+        help="omit the default -O2 compiler flag for modules that require unoptimized agbcc output",
+    )
     args = parser.parse_args()
 
     source = Path(args.source)
@@ -93,7 +98,7 @@ def main():
             "-Wimplicit",
             "-Wparentheses",
             "-Werror",
-            "-O2",
+            *([] if args.no_o2 else ["-O2"]),
             "-fhex-asm",
             "-g",
             "-o",
