@@ -1165,3 +1165,52 @@ void Task_RecordBallHit(u8 taskId)
         }
     }
 }
+
+/* Post-roll grid restore and winning-square flash. */
+void SpriteCB_GridSquare(struct SpriteCompat *sprite);
+void ShowHideWinSlotCursor(u8 selectionId);
+void Task_FlashBallOnWinningSquare(u8 taskId);
+void Task_PrintSpinResult(u8 taskId);
+
+void Task_SlideGridOnscreen(u8 taskId)
+{
+    if (gTasks[taskId].data[1]-- > 0)
+    {
+        if (gTasks[taskId].data[1] > 2)
+            gSpriteCoordOffsetX -= 2;
+
+        if ((sRoulette->gridX -= 4) == 104)
+            gSprites[sRoulette->spriteIds[SPR_MULTIPLIER]].callback = SpriteCB_GridSquare;
+    }
+    else
+    {
+        ShowHideWinSlotCursor(gTasks[taskId].data[12]);
+        if (gTasks[taskId].data[5] == TRUE)
+            gTasks[taskId].data[1] = 121;
+        else
+            gTasks[taskId].data[1] = 61;
+        gTasks[taskId].func = Task_FlashBallOnWinningSquare;
+    }
+}
+
+void Task_FlashBallOnWinningSquare(u8 taskId)
+{
+    if (gTasks[taskId].data[1]-- > 1)
+    {
+        switch (gTasks[taskId].data[1] % 16)
+        {
+        case 8:
+            ShowHideGridIcons(FALSE, 0xFF);
+            ShowHideGridBalls(FALSE, 0xFF);
+            break;
+        case 0:
+            ShowHideGridIcons(FALSE, gTasks[taskId].data[12]);
+            ShowHideGridBalls(FALSE, gTasks[taskId].data[6] - 1);
+            break;
+        }
+    }
+    else
+    {
+        StartTaskAfterDelayOrInput(taskId, Task_PrintSpinResult, 30, 0);
+    }
+}

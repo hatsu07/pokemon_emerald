@@ -1728,5 +1728,7 @@ add_agbcc_module(ROULETTE roulette
         "GetRandomForBallTravelDistance=440"
         "Task_InitBallRoll=536"
         "Task_RollBall=120"
-        "Task_RecordBallHit=256")
+        "Task_RecordBallHit=256"
+        "Task_SlideGridOnscreen=164"
+        "Task_FlashBallOnWinningSquare=136")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
