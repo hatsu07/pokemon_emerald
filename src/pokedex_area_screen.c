@@ -141,6 +141,25 @@ extern struct TaskCompat gTasks[];
 extern void *AllocZeroed(u32 size);
 extern u8 CreateTask(void (*func)(u8 taskId), u8 priority);
 extern void Task_PokedexAreaScreen_0(u8 taskId);
+extern void Task_PokedexAreaScreen_1(u8 taskId);
+extern void ResetSpriteData(void);
+extern void FreeAllSpritePalettes(void);
+extern void HideBg(u8 bg);
+extern void SetBgAttribute(u8 bg, u8 attributeId, u8 value);
+extern const u8 sPokedexAreaMapTemplate[];
+extern void LoadPokedexAreaMapGfx(const void *templateData);
+extern u8 *StringFill(u8 *dest, u8 c, u16 n);
+extern u32 TryShowPokedexAreaMap(void);
+extern void PokedexAreaMapChangeBgY(s32 y);
+extern void ShowRegionMapForPokedexAreaScreen(void *regionMap);
+extern void CreateRegionMapPlayerIcon(u8 x, u8 y);
+extern void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s32 x, s32 y);
+extern void CreateAreaMarkerSprites(void);
+extern void LoadAreaUnknownGraphics(void);
+extern void CreateAreaUnknownSprites(void);
+extern void BeginNormalPaletteFade(u32 selectedPalettes, s32 delay, s32 startY, s32 targetY, u16 blendColor);
+extern void ShowBg(u8 bg);
+extern void SetGpuRegBits(u16 regOffset, u16 mask);
 extern const u32 sAreaGlow_Gfx[];
 extern const u32 sAreaGlow_Pal[];
 extern u16 gPlttBufferUnfaded[];
@@ -604,4 +623,65 @@ void ShowPokedexAreaScreen(u16 species, u8 *screenSwitchState)
     screenSwitchState[0] = 0;
     taskId = CreateTask(Task_PokedexAreaScreen_0, 0);
     gTasks[taskId].data[0] = 0;
+}
+
+void Task_PokedexAreaScreen_0(u8 taskId)
+{
+    switch (gTasks[taskId].data[0])
+    {
+    case 0:
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        HideBg(3);
+        HideBg(2);
+        HideBg(0);
+        break;
+    case 1:
+        SetBgAttribute(3, 1, 3);
+        LoadPokedexAreaMapGfx(sPokedexAreaMapTemplate);
+        StringFill(sPokedexAreaScreen->charBuffer, 0, 10);
+        break;
+    case 2:
+        if (TryShowPokedexAreaMap() == 1)
+            return;
+        PokedexAreaMapChangeBgY(-8);
+        break;
+    case 3:
+        ResetDrawAreaGlowState();
+        break;
+    case 4:
+        if (DrawAreaGlow())
+            return;
+        break;
+    case 5:
+        ShowRegionMapForPokedexAreaScreen(sPokedexAreaScreen->regionMapRaw);
+        CreateRegionMapPlayerIcon(1, 1);
+        PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(0, -8);
+        break;
+    case 6:
+        CreateAreaMarkerSprites();
+        break;
+    case 7:
+        LoadAreaUnknownGraphics();
+        break;
+    case 8:
+        CreateAreaUnknownSprites();
+        break;
+    case 9:
+        BeginNormalPaletteFade(-21, 0, 16, 0, 0);
+        break;
+    case 10:
+        SetGpuReg(0x50, 0x3F41);
+        StartAreaGlow();
+        ShowBg(2);
+        ShowBg(3);
+        SetGpuRegBits(0, 0x1000);
+        break;
+    case 11:
+        gTasks[taskId].func = Task_PokedexAreaScreen_1;
+        gTasks[taskId].data[0] = 0;
+        return;
+    }
+
+    gTasks[taskId].data[0]++;
 }
