@@ -359,7 +359,8 @@ string(CONCAT MYSTERY_GIFT_SERVER_BATCH388_PLACEMENT
     "        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_1.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_2.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_3.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/mystery_gift_server_after_common_mainseq_3.o(.text);")
+    "        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_4.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_server_exec_common.o(.text);")
 replace_linker_text_placement(
     mystery_gift_server
     "${MYSTERY_GIFT_SERVER_BATCH388_PLACEMENT}"
