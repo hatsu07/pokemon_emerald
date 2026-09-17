@@ -1312,3 +1312,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH2156_LIBISAGBPRN_LINKER_REPLACEMENT
+
+# BATCH2159_DECOMPRESS_LINKER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/decompress.o(.text);"
+    _DECOMPRESS_ASM_POS)
+if(_DECOMPRESS_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected decompress ASM linker selector missing: ${ASM_BUILD_DIR}/decompress.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/decompress.o(.text);"
+    "${C_BUILD_DIR}/decompress.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2159_DECOMPRESS_LINKER_REPLACEMENT

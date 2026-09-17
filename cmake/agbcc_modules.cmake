@@ -2039,3 +2039,14 @@ add_agbcc_module(LIBISAGBPRN libisagbprn NO_O2
         "AGBPutcInternal=236"
         "AGBPrintf=68")
 # END BATCH2156_LIBISAGBPRN_C_OWNER
+
+# BATCH2159_DECOMPRESS_C_OWNER
+add_agbcc_module(DECOMPRESS decompress
+    SYMBOL_SIZES
+        "LZDecompressVram=12"
+        "LZDecompressWram=12"
+        "DecompressPicFromTable=56"
+        "GetDecompressedDataSize=20"
+        "DecompressPicFromTable_2=56"
+        "DecompressPicFromTable_DontHandleDeoxys=40")
+# END BATCH2159_DECOMPRESS_C_OWNER
