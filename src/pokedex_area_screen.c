@@ -1453,3 +1453,12 @@ void CB2_EvolutionSceneUpdate(void)
     UpdatePaletteFade();
     RunTasks();
 }
+
+void CB2_TradeEvolutionSceneUpdate(void)
+{
+    AnimateSprites();
+    BuildOamBuffer();
+    RunTextPrinters();
+    UpdatePaletteFade();
+    RunTasks();
+}

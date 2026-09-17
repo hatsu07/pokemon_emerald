@@ -9,18 +9,6 @@
 
 
 
-	thumb_func_start CB2_TradeEvolutionSceneUpdate
-CB2_TradeEvolutionSceneUpdate:
-	push {lr}
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl RunTextPrinters
-	bl UpdatePaletteFade
-	bl RunTasks
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_TradeEvolutionSceneUpdate
 
 	thumb_func_start CreateShedinja
 CreateShedinja:
