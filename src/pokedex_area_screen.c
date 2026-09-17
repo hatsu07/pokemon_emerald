@@ -303,7 +303,7 @@ extern u16 IsTextPrinterActive();
 extern void StopBgAnimation(void);
 extern void StringExpandPlaceholders();
 extern void BattleMessage_BattlePutTextOnWindow();
-extern s32 EvoScene_IsMonAnimFinished();
+extern s32 EvoScene_IsMonAnimFinished(u8 monSpriteId);
 extern void EvoScene_DoMonAnimation(u8 monSpriteId, u16 speciesId);
 extern void PlaySE();
 extern u8 IsSEPlaying();
@@ -315,7 +315,7 @@ extern u8 CycleEvolutionMonSprite();
 extern u8 LaunchTask_PreEvoSparklesSet2();
 extern u8 LaunchTask_PostEvoSparklesSet2AndFlash(u16 species);
 extern void m4aMPlayAllStop();
-extern void RestoreBgAfterAnim();
+extern void RestoreBgAfterAnim(void);
 extern u8 IsCryFinished();
 extern void PlayBGM();
 extern void EvolutionRenameMonIfDefaultNickname(struct EvolutionPokemonCompat *mon, u16 oldSpecies, u16 newSpecies);
@@ -343,6 +343,10 @@ extern void PlayCry1(u16 species, u8 pan);
 extern void m4aSongNumStop(u16 songNum);
 extern void SetGpuReg(u16 regOffset, u16 value);
 extern void Task_AnimateBg(u8 taskId);
+
+extern void SpriteCallbackDummy();
+extern void DoMonFrontSpriteAnimation();
+extern unsigned int GetBattleBgTemplateData(u8 arrayId, u8 caseId);
 
 extern const u16 sBgAnim_Pal[];
 extern const u8 sBgAnim_PalIndexes[][16];
@@ -2665,6 +2669,32 @@ void StopBgAnimation(void)
     FillPalette(0, 0xA0, 0x20);
     RestoreBgAfterAnim();
 }
+
+void RestoreBgAfterAnim(void)
+{
+    SetGpuReg(0x50, 0);
+    gBattle_BG1_X = 0;
+    gBattle_BG1_Y = 0;
+    gBattle_BG2_X = 0;
+    SetBgAttribute(1, 7, GetBattleBgTemplateData(1, 5));
+    SetBgAttribute(2, 7, GetBattleBgTemplateData(2, 5));
+    SetGpuReg(0, 0x1940);
+    Free(sBgAnimPal);
+}
+
+void EvoScene_DoMonAnimation(u8 monSpriteId, u16 speciesId)
+{
+    DoMonFrontSpriteAnimation(&gSprites[monSpriteId], speciesId, 0, 0);
+}
+
+s32 EvoScene_IsMonAnimFinished(u8 monSpriteId)
+{
+    if (gSprites[monSpriteId].callback == SpriteCallbackDummy)
+        return 1;
+
+    return 0;
+}
+
 
 
 
