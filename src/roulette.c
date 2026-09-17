@@ -3740,3 +3740,106 @@ void SpriteCB_RollBall_TryLandAdjacent(struct SpriteCompat *sprite)
 #undef sBallDistToCenter
 #undef sBallWheelAngle
 #undef sStillStuck
+
+/* Roulette ball roll: choose a landing slot or retry an adjacent slot. */
+#define NUM_ROULETTE_SLOTS_ROLL_COMPAT 12
+#define sStillStuck data[0]
+#define sState data[1]
+#define sBallDistToCenter data[4]
+#define sBallWheelAngle data[6]
+
+#define LandBallRollCompat()                                                    \
+{                                                                               \
+    sRoulette->ballState = 0xFF;                                                \
+    sRoulette->ballRolling = FALSE;                                             \
+    StartSpriteAnim(sprite, sprite->animCmdIndex + 3);                           \
+    UpdateSlotBelowBall(sprite);                                                 \
+    sprite->sBallDistToCenter = 30;                                              \
+    UpdateBallRelativeWheelAngle(sprite);                                        \
+    sprite->sBallWheelAngle =                                                    \
+        (sprite->sBallWheelAngle / 30) * 30 + 15;                               \
+    sprite->callback = SpriteCB_BallLandInSlot;                                  \
+    m4aSongNumStartOrChange(0x47);                                               \
+}
+
+void SpriteCB_RollBall_TryLand(struct SpriteCompat *sprite)
+{
+    UpdateBallPos(sprite);
+    sprite->data[2] = 0;
+    UpdateSlotBelowBall(sprite);
+
+    if (!(sRouletteSlots[sRoulette->hitSlot].flag
+        & sRoulette->hitFlags))
+    {
+        LandBallRollCompat()
+    }
+    else
+    {
+        u8 slotId;
+        u32 fallRight;
+
+        m4aSongNumStart(0x38);
+        fallRight = Random() & 1;
+
+        if (fallRight)
+        {
+            sRoulette->ballAngleSpeed = 0.0f;
+            sRoulette->stuckHitSlot = slotId =
+                (sRoulette->hitSlot + 1)
+                % NUM_ROULETTE_SLOTS_ROLL_COMPAT;
+        }
+        else
+        {
+            f32 temp;
+
+            sRoulette->ballAngleSpeed =
+                (temp = sRouletteTables[sRoulette->tableId].var1C)
+                * 2.0f;
+            slotId =
+                (sRoulette->hitSlot
+                 + NUM_ROULETTE_SLOTS_ROLL_COMPAT - 1)
+                % NUM_ROULETTE_SLOTS_ROLL_COMPAT;
+            sRoulette->stuckHitSlot = sRoulette->hitSlot;
+        }
+
+        if (sRouletteSlots[slotId].flag & sRoulette->hitFlags)
+        {
+            sprite->sStillStuck = TRUE;
+            sprite->data[2] =
+                sRouletteTables[sRoulette->tableId].randDistanceLow;
+        }
+        else
+        {
+            sprite->sStillStuck = FALSE;
+
+            if (sRoulette->tableId)
+            {
+                sprite->data[2] =
+                    sRouletteTables[
+                        sRoulette->tableId].randDistanceHigh;
+            }
+            else
+            {
+                sprite->data[2] =
+                    sRouletteTables[
+                        sRoulette->tableId].randDistanceLow;
+
+                if (fallRight)
+                    sRoulette->ballAngleSpeed = 0.5f;
+                else
+                    sRoulette->ballAngleSpeed = -1.5f;
+            }
+        }
+
+        sRoulette->ballFallSpeed = 0.085f;
+        sprite->callback = SpriteCB_RollBall_TryLandAdjacent;
+        sprite->sState = 5;
+    }
+}
+
+#undef LandBallRollCompat
+#undef sBallWheelAngle
+#undef sBallDistToCenter
+#undef sState
+#undef sStillStuck
+#undef NUM_ROULETTE_SLOTS_ROLL_COMPAT
