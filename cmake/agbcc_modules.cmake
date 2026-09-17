@@ -2063,3 +2063,18 @@ add_agbcc_module(RTC rtc
         "FormatHexDate=56"
         "CalcTimeDifference=104")
 # END BATCH2162_RTC_C_OWNER
+
+# BATCH2166_POKENAV_MENU_HANDLER_C_OWNER
+add_agbcc_module(POKENAV_MENU_HANDLER pokenav_menu_handler
+    SYMBOL_SIZES
+        "PokenavCallback_Init_MainMenuCursorOnMatchCall=56"
+        "PokenavCallback_Init_MainMenuCursorOnRibbons=52"
+        "PokenavCallback_Init_ConditionMenu=48"
+        "GetMenuHandlerCallback=20"
+        "HandleMainMenuInputTutorial=104"
+        "HandleMainMenuInputEndTutorial=120"
+        "HandleCantOpenRibbonsInput=60"
+        "GetPokenavMenuType=16"
+        "GetCurrentMenuItemId=16"
+        "GetHelpBarTextId=16")
+# END BATCH2166_POKENAV_MENU_HANDLER_C_OWNER

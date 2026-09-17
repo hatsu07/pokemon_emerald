@@ -1344,3 +1344,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH2162_RTC_LINKER_REPLACEMENT
+
+# BATCH2166_POKENAV_MENU_HANDLER_LINKER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/pokenav_menu_handler.o(.text);"
+    _POKENAV_MENU_HANDLER_ASM_POS)
+if(_POKENAV_MENU_HANDLER_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected pokenav_menu_handler ASM linker selector missing: ${ASM_BUILD_DIR}/pokenav_menu_handler.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/pokenav_menu_handler.o(.text);"
+    "${C_BUILD_DIR}/pokenav_menu_handler.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2166_POKENAV_MENU_HANDLER_LINKER_REPLACEMENT
