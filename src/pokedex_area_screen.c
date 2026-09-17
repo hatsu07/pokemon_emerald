@@ -277,6 +277,68 @@ extern struct EvolutionPokemonCompat gPlayerParty[];
 extern void EvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies, u8 canStopEvo, u8 partyId);
 extern void SetMainCallback2(void (*callback)(void));
 
+struct EvolutionPaletteFadeCompat
+{
+    u8 raw00[7];
+    u8 flags;
+};
+
+extern struct EvolutionPaletteFadeCompat gEvolutionPaletteFade asm("gPaletteFade");
+extern u8 gBattleCommunication[];
+extern u8 gBattleTextBuff1[];
+extern u8 gBattleTextBuff2[];
+extern u8 gDisplayedStringBattle[];
+extern u8 gStringVar4[];
+extern const u8 gText_PkmnIsEvolving[];
+extern const u8 gText_CongratsPkmnEvolved[];
+extern const u8 gText_EvolutionQuestionPause[];
+extern const u8 gText_EvolutionStoppedMessage[];
+extern const u8 gText_BattleYesNoChoice[];
+extern const u8 *const gBattleStringsTable[];
+extern u8 gPlayerPartyCount;
+extern u16 gMoveToLearn;
+extern void (*sSaveAndFrontendWork2)(void);
+
+extern u16 IsTextPrinterActive();
+extern void StopBgAnimation(void);
+extern void StringExpandPlaceholders();
+extern void BattleMessage_BattlePutTextOnWindow();
+extern s32 EvoScene_IsMonAnimFinished();
+extern void EvoScene_DoMonAnimation(u8 monSpriteId, u16 speciesId);
+extern void PlaySE();
+extern u8 IsSEPlaying();
+extern void PlayNewMapMusic();
+extern void InitMovingBackgroundTask();
+extern u8 LaunchTask_PreEvoSparklesSet1();
+extern u8 LaunchTask_PostEvoSparklesSet1();
+extern u8 CycleEvolutionMonSprite();
+extern u8 LaunchTask_PreEvoSparklesSet2();
+extern u8 LaunchTask_PostEvoSparklesSet2AndFlash(u16 species);
+extern void m4aMPlayAllStop();
+extern void RestoreBgAfterAnim();
+extern u8 IsCryFinished();
+extern void PlayBGM();
+extern void EvolutionRenameMonIfDefaultNickname(struct EvolutionPokemonCompat *mon, u16 oldSpecies, u16 newSpecies);
+extern void IncrementGameStat();
+extern u16 MonTryLearningNewMove(struct EvolutionPokemonCompat *mon, u8 firstMove);
+extern void StopMapMusic();
+extern void Overworld_PlaySpecialMapMusic();
+extern void DestroyTask();
+extern void FreeMonSpritesGfx();
+extern void Free();
+extern void FreeAllWindowBuffers();
+extern void BufferMoveToLearnIntoBattleTextBuff2();
+extern void PlayFanfare();
+extern void TryGetStatusString();
+extern void HandleBattleWindow();
+extern void BattleCreateYesNoCursorAt();
+extern void BattleDestroyYesNoCursorAt();
+extern void ShowSelectMovePokemonSummaryScreen(struct EvolutionPokemonCompat *mons, u8 monIndex, u8 maxMonIndex, void (*callback)(void), u16 newMove);
+extern u8 GetMoveSlotToReplace();
+extern s32 IsHMMove2(u16 move);
+extern void RemoveMonPPBonus(struct EvolutionPokemonCompat *mon, u8 moveIndex);
+extern void SetMonMoveSlot(struct EvolutionPokemonCompat *mon, u16 move, u8 slot);
+
 struct EvoInfoCompat
 {
     u8 preEvoSpriteId;
@@ -1305,7 +1367,12 @@ void CB2_EvolutionSceneLoadGraphics(void)
 
 struct EvolutionMainStateCompat
 {
-    u8 raw00[0x438];
+    u8 raw00[4];
+    void (*callback2)(void);
+    u8 raw08[0x24];
+    u16 heldKeys;
+    u16 newKeys;
+    u8 raw30[0x408];
     u8 state;
 };
 
@@ -1525,3 +1592,440 @@ void CreateShedinja(u16 preEvoSpecies, struct EvolutionPokemonCompat *mon)
             3);
     }
 }
+
+#define EVO_TASK_STATE data[0]
+#define EVO_TASK_PRE_SPECIES data[1]
+#define EVO_TASK_POST_SPECIES data[2]
+#define EVO_TASK_BITS data[3]
+#define EVO_TASK_LEARNS_FIRST_MOVE data[4]
+#define EVO_TASK_LEARN_MOVE_STATE data[6]
+#define EVO_TASK_LEARN_MOVE_YES_STATE data[7]
+#define EVO_TASK_LEARN_MOVE_NO_STATE data[8]
+#define EVO_TASK_WAS_STOPPED data[9]
+#define EVO_TASK_PARTY_ID data[10]
+
+void Task_EvolutionScene(u8 taskId)
+{
+    u32 var;
+    struct EvolutionPokemonCompat *mon =
+        &gPlayerParty[gTasks[taskId].EVO_TASK_PARTY_ID];
+
+    if (EVOLUTION_MAIN_STATE || 1)
+    {
+        /* Keep the gMain alias live while using the audited held/new key fields. */
+    }
+
+    if (gEvolutionMainState.heldKeys == 2
+     && gTasks[taskId].EVO_TASK_STATE == 8
+     && gTasks[gBattleCommunication[2]].isActive
+     && (gTasks[taskId].EVO_TASK_BITS & 1))
+    {
+        gTasks[taskId].EVO_TASK_STATE = 17;
+        gTasks[gBattleCommunication[2]].data[8] = 1;
+        StopBgAnimation();
+        return;
+    }
+
+    switch (gTasks[taskId].EVO_TASK_STATE)
+    {
+    case 0:
+        BeginNormalPaletteFade(-1, 0, 0x10, 0, 0);
+        gSprites[sEvoStructPtr->preEvoSpriteId].invisible = FALSE;
+        gTasks[taskId].EVO_TASK_STATE++;
+        ShowBg(0);
+        ShowBg(1);
+        ShowBg(2);
+        ShowBg(3);
+        break;
+    case 1:
+        if (!(gEvolutionPaletteFade.flags & 0x80))
+        {
+            StringExpandPlaceholders(gStringVar4, gText_PkmnIsEvolving);
+            BattleMessage_BattlePutTextOnWindow(gStringVar4, 0);
+            gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 2:
+        if (!IsTextPrinterActive(0))
+        {
+            EvoScene_DoMonAnimation(sEvoStructPtr->preEvoSpriteId, gTasks[taskId].EVO_TASK_PRE_SPECIES);
+            gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 3:
+        if (EvoScene_IsMonAnimFinished(sEvoStructPtr->preEvoSpriteId))
+        {
+            PlaySE(0x178);
+            gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 4:
+        if (!IsSEPlaying())
+        {
+            PlayNewMapMusic(0x179);
+            gTasks[taskId].EVO_TASK_STATE++;
+            BeginNormalPaletteFade(0x1C, 4, 0, 0x10, 0);
+        }
+        break;
+    case 5:
+        if (!(gEvolutionPaletteFade.flags & 0x80))
+        {
+            InitMovingBackgroundTask(0);
+            gBattleCommunication[2] = LaunchTask_PreEvoSparklesSet1(0x11);
+            gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 6:
+        if (!gTasks[gBattleCommunication[2]].isActive)
+        {
+            gTasks[taskId].EVO_TASK_STATE++;
+            sEvoStructPtr->delayTimer = 1;
+            gBattleCommunication[2] = LaunchTask_PostEvoSparklesSet1();
+        }
+        break;
+    case 7:
+        if (!gTasks[gBattleCommunication[2]].isActive)
+        {
+            gBattleCommunication[2] =
+                CycleEvolutionMonSprite(sEvoStructPtr->preEvoSpriteId,
+                                        sEvoStructPtr->postEvoSpriteId);
+            gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 8:
+        if (--sEvoStructPtr->delayTimer == 0)
+        {
+            sEvoStructPtr->delayTimer = 3;
+            if (!gTasks[gBattleCommunication[2]].isActive)
+                gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 9:
+        gBattleCommunication[2] = LaunchTask_PreEvoSparklesSet2();
+        gTasks[taskId].EVO_TASK_STATE++;
+        break;
+    case 10:
+        if (!gTasks[gBattleCommunication[2]].isActive)
+        {
+            gBattleCommunication[2] =
+                LaunchTask_PostEvoSparklesSet2AndFlash(gTasks[taskId].EVO_TASK_POST_SPECIES);
+            gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 11:
+        if (!gTasks[gBattleCommunication[2]].isActive)
+        {
+            PlaySE(0x21);
+            gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 12:
+        if (IsSEPlaying())
+        {
+            m4aMPlayAllStop();
+            memcpy(&gPlttBufferUnfaded[0x20], &sEvoStructPtr->savedPalette[0], 0x60);
+            RestoreBgAfterAnim();
+            BeginNormalPaletteFade(0x1C, 0, 0x10, 0, 0);
+            gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 13:
+        if (!(gEvolutionPaletteFade.flags & 0x80))
+        {
+            EvoScene_DoMonAnimation(sEvoStructPtr->postEvoSpriteId,
+                                    gTasks[taskId].EVO_TASK_POST_SPECIES);
+            gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 14:
+        if (IsCryFinished())
+        {
+            StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
+            BattleMessage_BattlePutTextOnWindow(gStringVar4, 0);
+            PlayBGM(0x173);
+            gTasks[taskId].EVO_TASK_STATE++;
+            SetMonData(mon, 11, &gTasks[taskId].EVO_TASK_POST_SPECIES);
+            CalculateMonStats(mon);
+            EvolutionRenameMonIfDefaultNickname(
+                mon, gTasks[taskId].EVO_TASK_PRE_SPECIES, gTasks[taskId].EVO_TASK_POST_SPECIES);
+            GetSetPokedexFlag(HoennToNationalOrder(gTasks[taskId].EVO_TASK_POST_SPECIES), 2);
+            GetSetPokedexFlag(HoennToNationalOrder(gTasks[taskId].EVO_TASK_POST_SPECIES), 3);
+            IncrementGameStat(0xE);
+        }
+        break;
+    case 15:
+        if (!IsTextPrinterActive(0))
+        {
+            var = MonTryLearningNewMove(mon, gTasks[taskId].EVO_TASK_LEARNS_FIRST_MOVE);
+            if (var != 0 && !gTasks[taskId].EVO_TASK_WAS_STOPPED)
+            {
+                u8 nickname[20];
+
+                if (!(gTasks[taskId].EVO_TASK_BITS & 0x80))
+                {
+                    StopMapMusic();
+                    Overworld_PlaySpecialMapMusic();
+                }
+
+                gTasks[taskId].EVO_TASK_BITS |= 0x80;
+                gTasks[taskId].EVO_TASK_LEARNS_FIRST_MOVE = 0;
+                gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE = 0;
+                GetMonData(mon, 2, nickname);
+                StringCopy10(gBattleTextBuff1, nickname);
+
+                if (var == 0xFFFF)
+                    gTasks[taskId].EVO_TASK_STATE = 22;
+                else if (var == 0xFFFE)
+                    break;
+                else
+                    gTasks[taskId].EVO_TASK_STATE = 20;
+            }
+            else
+            {
+                BeginNormalPaletteFade(-1, 0, 0, 0x10, 0);
+                gTasks[taskId].EVO_TASK_STATE++;
+            }
+        }
+        break;
+    case 16:
+        if (!(gEvolutionPaletteFade.flags & 0x80))
+        {
+            if (!(gTasks[taskId].EVO_TASK_BITS & 0x80))
+            {
+                StopMapMusic();
+                Overworld_PlaySpecialMapMusic();
+            }
+            if (!gTasks[taskId].EVO_TASK_WAS_STOPPED)
+                CreateShedinja(gTasks[taskId].EVO_TASK_PRE_SPECIES, mon);
+
+            DestroyTask(taskId);
+            FreeMonSpritesGfx();
+            Free(sEvoStructPtr);
+            sEvoStructPtr = 0;
+            FreeAllWindowBuffers();
+            SetMainCallback2(sSaveAndFrontendWork2);
+        }
+        break;
+    case 17:
+        if (!gTasks[gBattleCommunication[2]].isActive)
+        {
+            m4aMPlayAllStop();
+            BeginNormalPaletteFade(0x6001C, 0, 0x10, 0, 0x7FFF);
+            gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 18:
+        if (!(gEvolutionPaletteFade.flags & 0x80))
+        {
+            EvoScene_DoMonAnimation(sEvoStructPtr->preEvoSpriteId,
+                                    gTasks[taskId].EVO_TASK_PRE_SPECIES);
+            gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 19:
+        if (EvoScene_IsMonAnimFinished(sEvoStructPtr->preEvoSpriteId))
+        {
+            if (gTasks[taskId].EVO_TASK_WAS_STOPPED)
+                StringExpandPlaceholders(gStringVar4, gText_EvolutionQuestionPause);
+            else
+                StringExpandPlaceholders(gStringVar4, gText_EvolutionStoppedMessage);
+
+            BattleMessage_BattlePutTextOnWindow(gStringVar4, 0);
+            gTasks[taskId].EVO_TASK_WAS_STOPPED = 1;
+            gTasks[taskId].EVO_TASK_STATE = 15;
+        }
+        break;
+    case 20:
+        if (!IsTextPrinterActive(0) && !IsSEPlaying())
+        {
+            BufferMoveToLearnIntoBattleTextBuff2();
+            PlayFanfare(0x16F);
+            TryGetStatusString(gBattleStringsTable[3]);
+            BattleMessage_BattlePutTextOnWindow(gDisplayedStringBattle, 0);
+            gTasks[taskId].EVO_TASK_LEARNS_FIRST_MOVE = 0x40;
+            gTasks[taskId].EVO_TASK_STATE++;
+        }
+        break;
+    case 21:
+        if (!IsTextPrinterActive(0)
+         && !IsSEPlaying()
+         && --gTasks[taskId].EVO_TASK_LEARNS_FIRST_MOVE == 0)
+            gTasks[taskId].EVO_TASK_STATE = 15;
+        break;
+    case 22:
+        switch (gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE)
+        {
+        case 0:
+            if (!IsTextPrinterActive(0) && !IsSEPlaying())
+            {
+                BufferMoveToLearnIntoBattleTextBuff2();
+                TryGetStatusString(gBattleStringsTable[4]);
+                BattleMessage_BattlePutTextOnWindow(gDisplayedStringBattle, 0);
+                gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE++;
+            }
+            break;
+        case 1:
+            if (!IsTextPrinterActive(0) && !IsSEPlaying())
+            {
+                TryGetStatusString(gBattleStringsTable[5]);
+                BattleMessage_BattlePutTextOnWindow(gDisplayedStringBattle, 0);
+                gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE++;
+            }
+            break;
+        case 2:
+            if (!IsTextPrinterActive(0) && !IsSEPlaying())
+            {
+                TryGetStatusString(gBattleStringsTable[6]);
+                BattleMessage_BattlePutTextOnWindow(gDisplayedStringBattle, 0);
+                gTasks[taskId].EVO_TASK_LEARN_MOVE_YES_STATE = 5;
+                gTasks[taskId].EVO_TASK_LEARN_MOVE_NO_STATE = 10;
+                gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE++;
+            }
+        case 3:
+            if (!IsTextPrinterActive(0) && !IsSEPlaying())
+            {
+                HandleBattleWindow(0x18, 8, 0x1D, 0xD, 0);
+                BattleMessage_BattlePutTextOnWindow(gText_BattleYesNoChoice, 12);
+                gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE++;
+                gBattleCommunication[1] = 0;
+                BattleCreateYesNoCursorAt(0);
+            }
+            break;
+        case 4:
+            if ((gEvolutionMainState.newKeys & 0x40) && gBattleCommunication[1] != 0)
+            {
+                PlaySE(5);
+                BattleDestroyYesNoCursorAt(gBattleCommunication[1]);
+                gBattleCommunication[1] = 0;
+                BattleCreateYesNoCursorAt(0);
+            }
+            if ((gEvolutionMainState.newKeys & 0x80) && gBattleCommunication[1] == 0)
+            {
+                PlaySE(5);
+                BattleDestroyYesNoCursorAt(gBattleCommunication[1]);
+                gBattleCommunication[1] = 1;
+                BattleCreateYesNoCursorAt(1);
+            }
+            if (gEvolutionMainState.newKeys & 1)
+            {
+                HandleBattleWindow(0x18, 8, 0x1D, 0xD, 1);
+                PlaySE(5);
+                if (gBattleCommunication[1] != 0)
+                {
+                    gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE =
+                        gTasks[taskId].EVO_TASK_LEARN_MOVE_NO_STATE;
+                }
+                else
+                {
+                    gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE =
+                        gTasks[taskId].EVO_TASK_LEARN_MOVE_YES_STATE;
+                    if (gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE == 5)
+                        BeginNormalPaletteFade(-1, 0, 0, 0x10, 0);
+                }
+            }
+            if (gEvolutionMainState.newKeys & 2)
+            {
+                HandleBattleWindow(0x18, 8, 0x1D, 0xD, 1);
+                PlaySE(5);
+                gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE =
+                    gTasks[taskId].EVO_TASK_LEARN_MOVE_NO_STATE;
+            }
+            break;
+        case 5:
+            if (!(gEvolutionPaletteFade.flags & 0x80))
+            {
+                FreeAllWindowBuffers();
+                ShowSelectMovePokemonSummaryScreen(
+                    gPlayerParty,
+                    gTasks[taskId].EVO_TASK_PARTY_ID,
+                    gPlayerPartyCount - 1,
+                    CB2_EvolutionSceneLoadGraphics,
+                    gMoveToLearn);
+                gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE++;
+            }
+            break;
+        case 6:
+            if (!(gEvolutionPaletteFade.flags & 0x80)
+             && gEvolutionMainState.callback2 == CB2_EvolutionSceneUpdate)
+            {
+                var = GetMoveSlotToReplace();
+                if (var == 4)
+                {
+                    gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE = 10;
+                }
+                else
+                {
+                    u16 move = GetMonData(mon, var + 13);
+
+                    if (IsHMMove2(move))
+                    {
+                        TryGetStatusString(gBattleStringsTable[0x133]);
+                        BattleMessage_BattlePutTextOnWindow(gDisplayedStringBattle, 0);
+                        gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE = 12;
+                    }
+                    else
+                    {
+                        gBattleTextBuff2[0] = 0xFD;
+                        gBattleTextBuff2[1] = 2;
+                        gBattleTextBuff2[2] = move & 0xFF;
+                        gBattleTextBuff2[3] = (move & 0xFF00) >> 8;
+                        gBattleTextBuff2[4] = 0xFF;
+                        RemoveMonPPBonus(mon, var);
+                        SetMonMoveSlot(mon, gMoveToLearn, var);
+                        gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE++;
+                    }
+                }
+            }
+            break;
+        case 7:
+            TryGetStatusString(gBattleStringsTable[0xCF]);
+            BattleMessage_BattlePutTextOnWindow(gDisplayedStringBattle, 0);
+            gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE++;
+            break;
+        case 8:
+            if (!IsTextPrinterActive(0) && !IsSEPlaying())
+            {
+                TryGetStatusString(gBattleStringsTable[7]);
+                BattleMessage_BattlePutTextOnWindow(gDisplayedStringBattle, 0);
+                gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE++;
+            }
+            break;
+        case 9:
+            if (!IsTextPrinterActive(0) && !IsSEPlaying())
+            {
+                TryGetStatusString(gBattleStringsTable[0xD0]);
+                BattleMessage_BattlePutTextOnWindow(gDisplayedStringBattle, 0);
+                gTasks[taskId].EVO_TASK_STATE = 20;
+            }
+            break;
+        case 10:
+            TryGetStatusString(gBattleStringsTable[8]);
+            BattleMessage_BattlePutTextOnWindow(gDisplayedStringBattle, 0);
+            gTasks[taskId].EVO_TASK_LEARN_MOVE_YES_STATE = 11;
+            gTasks[taskId].EVO_TASK_LEARN_MOVE_NO_STATE = 0;
+            gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE = 3;
+            break;
+        case 11:
+            TryGetStatusString(gBattleStringsTable[9]);
+            BattleMessage_BattlePutTextOnWindow(gDisplayedStringBattle, 0);
+            gTasks[taskId].EVO_TASK_STATE = 15;
+            break;
+        case 12:
+            if (!IsTextPrinterActive(0) && !IsSEPlaying())
+                gTasks[taskId].EVO_TASK_LEARN_MOVE_STATE = 5;
+            break;
+        }
+        break;
+    }
+}
+
+#undef EVO_TASK_STATE
+#undef EVO_TASK_PRE_SPECIES
+#undef EVO_TASK_POST_SPECIES
+#undef EVO_TASK_BITS
+#undef EVO_TASK_LEARNS_FIRST_MOVE
+#undef EVO_TASK_LEARN_MOVE_STATE
+#undef EVO_TASK_LEARN_MOVE_YES_STATE
+#undef EVO_TASK_LEARN_MOVE_NO_STATE
+#undef EVO_TASK_WAS_STOPPED
+#undef EVO_TASK_PARTY_ID
