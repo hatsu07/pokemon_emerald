@@ -342,6 +342,17 @@ extern void DrawTextOnTradeWindow();
 extern void PlayCry1(u16 species, u8 pan);
 extern void m4aSongNumStop(u16 songNum);
 extern void SetGpuReg(u16 regOffset, u16 value);
+
+struct EvolutionBgTaskWork1Compat
+{
+    short data[16];
+    u8 taskTail[8];
+};
+
+extern struct EvolutionBgTaskWork1Compat sTaskWork1[];
+extern const u8 sBgAnim_PaletteControl[][4];
+extern u16 *sBgAnimPal;
+extern void LoadPalette(const void *src, u16 offset, u16 size);
 extern void LoadOam(void);
 extern void ProcessSpriteCopyRequests(void);
 extern void TransferPlttBuffer(void);
@@ -2477,5 +2488,40 @@ void VBlankCB_TradeEvolutionScene(void)
     TransferPlttBuffer();
     ScanlineEffect_InitHBlankDmaTransfer();
 }
+
+void Task_UpdateBgPalette(u8 taskId)
+{
+    struct EvolutionBgTaskWork1Compat *task = &sTaskWork1[taskId];
+
+    if (task->data[6] == 0)
+    {
+        if (task->data[5]++ > 19)
+        {
+            if (task->data[0]++ > sBgAnim_PaletteControl[task->data[2]][3])
+            {
+                if (sBgAnim_PaletteControl[task->data[2]][1] == task->data[1])
+                {
+                    task->data[3]++;
+                    if (task->data[3] == sBgAnim_PaletteControl[task->data[2]][2])
+                    {
+                        task->data[3] = 0;
+                        task->data[2]++;
+                    }
+                    task->data[1] = sBgAnim_PaletteControl[task->data[2]][0];
+                }
+                else
+                {
+                    LoadPalette(sBgAnimPal + task->data[1] * 16, 0xA0, 0x20);
+                    task->data[0] = 0;
+                    task->data[1]++;
+                }
+            }
+
+            if (task->data[2] == 4)
+                DestroyTask(taskId);
+        }
+    }
+}
+
 
 
