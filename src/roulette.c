@@ -1300,3 +1300,64 @@ void Task_PrintSpinResult(u8 taskId)
     gTasks[taskId].data[1] = 0;
     gTasks[taskId].func = Task_TryIncrementWins;
 }
+
+/* Payout display and coin transfer flow. */
+#define MAX_COINS_COMPAT 9999
+#define SE_ROULETTE_PAYOUT_COMPAT 0x15
+#define STR_CONV_MODE_LEFT_ALIGN_COMPAT 0
+
+extern u8 gStringVar1[];
+extern u8 gStringVar4[];
+extern const u8 Roulette_Text_YouveWonXCoins[];
+
+void m4aSongNumStop(u16 songNum);
+u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, u8 mode, u8 n);
+u8 *StringExpandPlaceholders(u8 *dest, const u8 *src);
+void Task_GivePayout(u8 taskId);
+
+void Task_GivePayout(u8 taskId)
+{
+    switch (gTasks[taskId].data[7])
+    {
+    case 0:
+        gTasks[taskId].data[13]++;
+        m4aSongNumStart(SE_ROULETTE_PAYOUT_COMPAT);
+        SetCreditDigits(gTasks[taskId].data[13]);
+        if (gTasks[taskId].data[13] > MAX_COINS_COMPAT - 1)
+        {
+            gTasks[taskId].data[1] = 0;
+            break;
+        }
+        gTasks[taskId].data[1]--;
+        gTasks[taskId].data[7]++;
+        break;
+    case 3:
+        m4aSongNumStop(SE_ROULETTE_PAYOUT_COMPAT);
+        gTasks[taskId].data[7] = 0;
+        break;
+    default:
+        gTasks[taskId].data[7]++;
+        break;
+    }
+
+    if (gTasks[taskId].data[1] == 0)
+        StartTaskAfterDelayOrInput(taskId, Task_EndTurn, 0xFFFF, A_BUTTON | 2);
+}
+
+void Task_PrintPayout(u8 taskId)
+{
+    ConvertIntToDecimalStringN(
+        gStringVar1,
+        sRoulette->minBet * gTasks[taskId].data[2],
+        STR_CONV_MODE_LEFT_ALIGN_COMPAT,
+        2);
+    StringExpandPlaceholders(gStringVar4, Roulette_Text_YouveWonXCoins);
+    ClearStdWindowAndFrame(sRouletteTextWindowId, FALSE);
+    AddTextPrinterParameterized(
+        sRouletteTextWindowId, 1, gStringVar4, 2, 2, 0xFF, NULL);
+    CopyWindowToVram(sRouletteTextWindowId, 3);
+    gTasks[taskId].data[1] =
+        sRoulette->minBet * gTasks[taskId].data[2];
+    gTasks[taskId].data[7] = 0;
+    gTasks[taskId].func = Task_GivePayout;
+}
