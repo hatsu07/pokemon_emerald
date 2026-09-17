@@ -175,3 +175,93 @@ u8 SetupBytecodeScript(struct ScriptContextInit *ctx, const u8 *ptr)
 #undef SCRIPT_MODE_BYTECODE
 #undef SCRIPT_MODE_STOPPED
 #endif /* SCRIPT_INIT_CONTEXT */
+
+#if defined(SCRIPT_RUN_COMMAND)
+typedef unsigned char u8;
+typedef u8 bool8;
+typedef u8 (*NativeScriptFuncRun)(void);
+
+#define FALSE 0
+#define TRUE 1
+#define SCRIPT_MODE_STOPPED 0
+#define SCRIPT_MODE_BYTECODE 1
+#define SCRIPT_MODE_NATIVE 2
+#define SCRIPT_STACK_COUNT 20
+
+struct ScriptContextRun;
+typedef bool8 (*ScrCmdFuncRun)(struct ScriptContextRun *);
+
+struct ScriptContextRun
+{
+    u8 stackDepth;
+    u8 mode;
+    u8 comparisonResult;
+    NativeScriptFuncRun nativePtr;
+    const u8 *scriptPtr;
+    const u8 *stack[SCRIPT_STACK_COUNT];
+    ScrCmdFuncRun *cmdTable;
+    ScrCmdFuncRun *cmdTableEnd;
+};
+
+extern void *const gNullScriptPtr;
+
+bool8 RunScriptCommand(struct ScriptContextRun *ctx)
+{
+    if (ctx->mode == SCRIPT_MODE_STOPPED)
+        return FALSE;
+
+    switch (ctx->mode)
+    {
+    case SCRIPT_MODE_STOPPED:
+        return FALSE;
+    case SCRIPT_MODE_NATIVE:
+        if (ctx->nativePtr)
+        {
+            if (ctx->nativePtr() == TRUE)
+                ctx->mode = SCRIPT_MODE_BYTECODE;
+            return TRUE;
+        }
+        ctx->mode = SCRIPT_MODE_BYTECODE;
+    case SCRIPT_MODE_BYTECODE:
+        while (1)
+        {
+            u8 cmdCode;
+            ScrCmdFuncRun *func;
+
+            if (!ctx->scriptPtr)
+            {
+                ctx->mode = SCRIPT_MODE_STOPPED;
+                return FALSE;
+            }
+
+            if (ctx->scriptPtr == gNullScriptPtr)
+            {
+                while (1)
+                    asm("svc 2");
+            }
+
+            cmdCode = *(ctx->scriptPtr);
+            ctx->scriptPtr++;
+            func = &ctx->cmdTable[cmdCode];
+
+            if (func >= ctx->cmdTableEnd)
+            {
+                ctx->mode = SCRIPT_MODE_STOPPED;
+                return FALSE;
+            }
+
+            if ((*func)(ctx) == TRUE)
+                return TRUE;
+        }
+    }
+
+    return TRUE;
+}
+
+#undef SCRIPT_STACK_COUNT
+#undef SCRIPT_MODE_NATIVE
+#undef SCRIPT_MODE_BYTECODE
+#undef SCRIPT_MODE_STOPPED
+#undef TRUE
+#undef FALSE
+#endif /* SCRIPT_RUN_COMMAND */
