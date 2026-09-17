@@ -170,6 +170,9 @@ extern struct PaletteFadeControlCompat gPaletteFade;
 extern struct SaveBlock2OptionsCompat *gSaveBlock2Ptr;
 extern void PlaySE(u16 songNum);
 extern void DestroyAreaMarkerSprites(void);
+extern void DestroySprite(struct SpriteCompat *sprite);
+extern void FreeSpriteTilesByTag(u16 tag);
+extern void FreeSpritePaletteByTag(u16 tag);
 extern void ResetPokedexAreaMapBg(void);
 extern void DestroyTask(u8 taskId);
 extern void FreePokedexAreaMapBgNum(void);
@@ -868,4 +871,24 @@ void CreateAreaMarkerSprites(void)
     }
 
     sPokedexAreaScreen->numAreaMarkerSprites = sPokedexAreaScreenWork5;
+}
+
+void DestroyAreaMarkerSprites(void)
+{
+    u16 i;
+
+    FreeSpriteTilesByTag(2);
+    FreeSpritePaletteByTag(2);
+
+    for (i = 0; i < sPokedexAreaScreen->numAreaMarkerSprites; i++)
+        DestroySprite(sPokedexAreaScreen->areaMarkerSprites[i]);
+
+    FreeSpriteTilesByTag(3);
+    FreeSpritePaletteByTag(3);
+
+    for (i = 0; i < 3; i++)
+    {
+        if (sPokedexAreaScreen->areaUnknownSprites[i] != 0)
+            DestroySprite(sPokedexAreaScreen->areaUnknownSprites[i]);
+    }
 }
