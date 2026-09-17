@@ -1597,3 +1597,145 @@ void StartTaskAfterDelayOrInput(u8 taskId, TaskFunc task, u16 delay, u16 key)
 
     gTasks[taskId].func = Task_WaitForNextTask;
 }
+
+/* Ball-reset and hit tracking flow. */
+#define NUM_ROULETTE_SLOTS_HIT_COMPAT 12
+#define NUM_BOARD_POKES_HIT_COMPAT 4
+#define NUM_BOARD_COLORS_HIT_COMPAT 3
+#define NUM_GRID_SELECTIONS_HIT_COMPAT 19
+
+#define COL_WYNAUT_HIT_COMPAT 1
+#define COL_AZURILL_HIT_COMPAT 2
+#define COL_SKITTY_HIT_COMPAT 3
+#define COL_MAKUHITA_HIT_COMPAT 4
+#define ROW_ORANGE_HIT_COMPAT 5
+#define ROW_GREEN_HIT_COMPAT 10
+#define ROW_PURPLE_HIT_COMPAT 15
+
+struct RouletteSlotHitCompat
+{
+    u8 id1;
+    u8 id2;
+    u8 gridSquare;
+    u8 filler3;
+    u32 flag;
+};
+
+typedef char RouletteSlotHitCompatSizeCheck[
+    (sizeof(struct RouletteSlotHitCompat) == 8) ? 1 : -1];
+
+extern const struct RouletteSlotHitCompat sRouletteSlots[];
+extern const u32 sRouletteColumnFlags[NUM_BOARD_POKES_HIT_COMPAT];
+extern const u32 sRouletteRowFlags[NUM_BOARD_COLORS_HIT_COMPAT];
+
+void ResetBallDataForNewSpin(u8 taskId)
+{
+    u8 i = 0;
+
+    sRoulette->unk0 = FALSE;
+    sRoulette->ballRolling = FALSE;
+    sRoulette->ballStuck = FALSE;
+    sRoulette->ballUnstuck = FALSE;
+    sRoulette->useTaillow = FALSE;
+
+    for (i = 0; i < ROULETTE_BALLS_PER_ROUND; i++)
+        sRoulette->betSelection[i] = SELECTION_NONE;
+
+    sRoulette->curBallNum = 0;
+    gTasks[taskId].data[1] = 0;
+}
+
+void ResetHits(void)
+{
+    u8 i;
+
+    sRoulette->hitFlags = 0;
+
+    for (i = 0; i < ROULETTE_BALLS_PER_ROUND; i++)
+        sRoulette->hitSquares[i] = 0;
+
+    for (i = 0; i < NUM_BOARD_POKES_HIT_COMPAT; i++)
+        sRoulette->pokeHits[i] = 0;
+
+    for (i = 0; i < NUM_BOARD_COLORS_HIT_COMPAT; i++)
+        sRoulette->colorHits[i] = 0;
+
+    ShowHideGridBalls(TRUE, 0xFF);
+}
+
+u8 RecordHit(u8 taskId, u8 slotId)
+{
+    u8 i;
+    u8 j;
+    u32 columnFlags[NUM_BOARD_POKES_HIT_COMPAT];
+    u32 rowFlags[NUM_BOARD_COLORS_HIT_COMPAT];
+
+    memcpy(columnFlags, sRouletteColumnFlags, sizeof(columnFlags));
+    memcpy(rowFlags, sRouletteRowFlags, sizeof(rowFlags));
+
+    if (slotId >= NUM_ROULETTE_SLOTS_HIT_COMPAT)
+        return 0;
+
+    sRoulette->hitSquares[gTasks[taskId].data[6] - 1] =
+        sRouletteSlots[slotId].gridSquare;
+    gTasks[taskId].data[12] = sRouletteSlots[slotId].gridSquare;
+    sRoulette->hitFlags |= sRouletteSlots[slotId].flag;
+
+    for (i = 0; i < NUM_BOARD_POKES_HIT_COMPAT; i++)
+    {
+        if (sRouletteSlots[slotId].flag & columnFlags[i])
+            sRoulette->pokeHits[i]++;
+
+        if (sRoulette->pokeHits[i] >= NUM_BOARD_COLORS_HIT_COMPAT)
+            sRoulette->hitFlags |= columnFlags[i];
+    }
+
+    for (j = 0; j < NUM_BOARD_COLORS_HIT_COMPAT; j++)
+    {
+        if (sRouletteSlots[slotId].flag & rowFlags[j])
+            sRoulette->colorHits[j]++;
+
+        if (sRoulette->colorHits[j] >= NUM_BOARD_POKES_HIT_COMPAT)
+            sRoulette->hitFlags |= rowFlags[j];
+    }
+
+    return sRouletteSlots[slotId].gridSquare;
+}
+
+bool8 IsHitInBetSelection(u8 gridSquare, u8 betSelection)
+{
+    u8 hit = gridSquare;
+
+    if (--gridSquare < NUM_GRID_SELECTIONS_HIT_COMPAT)
+    {
+        switch (betSelection)
+        {
+        case SELECTION_NONE:
+            return 3;
+
+        case COL_WYNAUT_HIT_COMPAT:
+        case COL_AZURILL_HIT_COMPAT:
+        case COL_SKITTY_HIT_COMPAT:
+        case COL_MAKUHITA_HIT_COMPAT:
+            if (hit == betSelection + ROW_ORANGE_HIT_COMPAT
+             || hit == betSelection + ROW_GREEN_HIT_COMPAT
+             || hit == betSelection + ROW_PURPLE_HIT_COMPAT)
+                return TRUE;
+            break;
+
+        case ROW_ORANGE_HIT_COMPAT:
+        case ROW_GREEN_HIT_COMPAT:
+        case ROW_PURPLE_HIT_COMPAT:
+            if (hit >= betSelection + COL_WYNAUT_HIT_COMPAT
+             && hit <= betSelection + COL_MAKUHITA_HIT_COMPAT)
+                return TRUE;
+            break;
+
+        default:
+            if (hit == betSelection)
+                return TRUE;
+        }
+    }
+
+    return FALSE;
+}

@@ -1741,5 +1741,9 @@ add_agbcc_module(ROULETTE roulette
         "ExitRoulette=152"
         "Task_ExitRoulette=124"
         "Task_WaitForNextTask=132"
-        "StartTaskAfterDelayOrInput=120")
+        "StartTaskAfterDelayOrInput=120"
+        "ResetBallDataForNewSpin=124"
+        "ResetHits=96"
+        "RecordHit=280"
+        "IsHitInBetSelection=156")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
