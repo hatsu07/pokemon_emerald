@@ -1759,5 +1759,7 @@ add_agbcc_module(ROULETTE roulette
         "Task_PrintRouletteEntryMsg=324"
         "PlayRoulette=68"
         "LoadOrFreeMiscSpritePalettesAndSheets=84"
-        "CreateWheelIconSprite=112")
+        "CreateWheelIconSprite=112"
+        "CreateGridSprites=364"
+        "DestroyGridSprites=52")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B

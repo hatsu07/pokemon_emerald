@@ -2437,3 +2437,101 @@ u8 CreateWheelIconSprite(
 
     return spriteId;
 }
+
+/* Roulette bet-grid sprite construction helpers. */
+#define NUM_BOARD_COLORS_GRID_COMPAT 3
+#define NUM_BOARD_POKES_GRID_COMPAT 4
+#define NUM_ROULETTE_SLOTS_GRID_COMPAT 12
+#define SPR_GRID_ICONS_GRID_COMPAT 29
+#define SPR_POKE_HEADERS_GRID_COMPAT 41
+#define SPR_COLOR_HEADERS_GRID_COMPAT 45
+
+void CreateGridSprites(void)
+{
+    u8 i;
+    u8 j;
+    u8 spriteId;
+    struct SpriteSheetCompat sheet;
+
+    LZ77UnCompWram(
+        sRouletteSpriteSheetHeaders.data,
+        gDecompressionBuffer);
+    sheet.data = gDecompressionBuffer;
+    sheet.size = sRouletteSpriteSheetHeaders.size;
+    sheet.tag = sRouletteSpriteSheetHeaders.tag;
+    LoadSpriteSheet(&sheet);
+
+    LZ77UnCompWram(
+        sRouletteSpriteSheetGridIcons.data,
+        gDecompressionBuffer);
+    sheet.data = gDecompressionBuffer;
+    sheet.size = sRouletteSpriteSheetGridIcons.size;
+    sheet.tag = sRouletteSpriteSheetGridIcons.tag;
+    LoadSpriteSheet(&sheet);
+
+    for (i = 0; i < NUM_BOARD_COLORS_GRID_COMPAT; i++)
+    {
+        u8 y = i * 24;
+
+        for (j = 0; j < NUM_BOARD_POKES_GRID_COMPAT; j++)
+        {
+            spriteId =
+                sRoulette->spriteIds[
+                    (i * NUM_BOARD_POKES_GRID_COMPAT)
+                    + SPR_GRID_ICONS_GRID_COMPAT
+                    + j]
+                = CreateSprite(
+                    &sRouletteSpriteTemplatesGridIcons[j],
+                    (j * 24) + 148,
+                    y + 92,
+                    30);
+
+            gSprites[spriteId].animPaused = TRUE;
+
+            y += 24;
+            if (y >= 72)
+                y = 0;
+        }
+    }
+
+    for (i = 0; i < NUM_BOARD_POKES_GRID_COMPAT; i++)
+    {
+        spriteId =
+            sRoulette->spriteIds[
+                i + SPR_POKE_HEADERS_GRID_COMPAT]
+            = CreateSprite(
+                &sRouletteSpriteTemplatesPokeHeaders[i],
+                (i * 24) + 148,
+                70,
+                30);
+
+        gSprites[spriteId].animPaused = TRUE;
+    }
+
+    for (i = 0; i < NUM_BOARD_COLORS_GRID_COMPAT; i++)
+    {
+        spriteId =
+            sRoulette->spriteIds[
+                i + SPR_COLOR_HEADERS_GRID_COMPAT]
+            = CreateSprite(
+                &sRouletteSpriteTemplatesColorHeaders[i],
+                126,
+                (i * 24) + 92,
+                30);
+
+        gSprites[spriteId].animPaused = TRUE;
+    }
+}
+
+void DestroyGridSprites(void)
+{
+    u8 i;
+
+    for (i = 0; i < NUM_ROULETTE_SLOTS_GRID_COMPAT; i++)
+    {
+        DestroySprite(
+            &gSprites[
+                sRoulette->spriteIds[
+                    i + SPR_GRID_ICONS_GRID_COMPAT]]);
+    }
+}
