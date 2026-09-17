@@ -4119,3 +4119,119 @@ void CreateTaillowSprite(struct SpriteCompat *ball)
 #undef SPR_CLEAR_MON_SHADOW_2_COMPAT
 #undef SPR_CLEAR_MON_SHADOW_1_COMPAT
 #undef SPR_CLEAR_MON_COMPAT
+
+/* Roulette stuck-ball relocation selection. */
+#define NUM_ROULETTE_SLOTS_STUCK_COMPAT 12
+#define sStuckOnWheelLeft data[0]
+#define sBallAngle data[3]
+
+void PlayCry1(u16 species, s8 pan);
+
+void SetBallStuck(struct SpriteCompat *sprite)
+{
+    u8 slotId;
+    u16 angle;
+    u8 numCandidates = 0;
+    u8 maxSlotToCheck = 5;
+    u8 betSlotId = 0;
+    u8 i = 0;
+    u8 slotsToSkip;
+    u8 slotCandidates[NUM_ROULETTE_SLOTS_STUCK_COMPAT - 2] = {};
+    u16 rand = Random();
+
+    sRoulette->ballState = 1;
+    sRoulette->ballStuck = TRUE;
+    sRoulette->ballUnstuck = FALSE;
+    sRoulette->hitSlot = 0xFF;
+    sRoulette->ballAngle = sprite->sBallAngle;
+    sRoulette->ballFallSpeed = 0.0f;
+    sRoulette->ballAngleSpeed =
+        sRouletteTables[sRoulette->tableId].var1C;
+
+    angle =
+        (sRoulette->tableId * 30 + 33)
+        + (1 - sRoulette->useTaillow) * 15;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (angle < sprite->sBallAngle
+         && sprite->sBallAngle <= angle + 90)
+        {
+            sprite->sStuckOnWheelLeft = i / 2;
+            sRoulette->useTaillow = i % 2;
+            break;
+        }
+
+        if (i == 3)
+        {
+            sprite->sStuckOnWheelLeft = TRUE;
+            sRoulette->useTaillow = TRUE;
+            break;
+        }
+
+        angle += 90;
+    }
+
+    if (sRoulette->useTaillow)
+    {
+        if (sprite->sStuckOnWheelLeft)
+            PlayCry1(SPECIES_TAILLOW, -63);
+        else
+            PlayCry1(SPECIES_TAILLOW, 63);
+    }
+    else
+    {
+        PlayCry1(SPECIES_SHROOMISH, -63);
+    }
+
+    slotsToSkip = 2;
+    slotId =
+        (sRoulette->stuckHitSlot + 2)
+        % NUM_ROULETTE_SLOTS_STUCK_COMPAT;
+
+    if (sRoulette->useTaillow == TRUE
+     && sRoulette->tableId == 1)
+        maxSlotToCheck += 6;
+    else
+        maxSlotToCheck += slotsToSkip;
+
+    for (i = slotsToSkip; i < maxSlotToCheck; i++)
+    {
+        if (!(sRoulette->hitFlags & sRouletteSlots[slotId].flag))
+        {
+            slotCandidates[numCandidates++] = i;
+
+            if (betSlotId == 0
+             && (sRouletteSlots[slotId].flag
+              & sRouletteGridSelections[
+                    sRoulette->betSelection[
+                        sRoulette->curBallNum]].inSelectionFlags))
+                betSlotId = i;
+        }
+
+        slotId =
+            (slotId + 1)
+            % NUM_ROULETTE_SLOTS_STUCK_COMPAT;
+    }
+
+    if ((sRoulette->useTaillow + 1)
+      & sRoulette->partySpeciesFlags)
+    {
+        if (betSlotId && (rand % 256) < 192)
+            sprite->data[7] = betSlotId;
+        else
+            sprite->data[7] =
+                slotCandidates[rand % numCandidates];
+    }
+    else
+    {
+        sprite->data[7] =
+            slotCandidates[rand % numCandidates];
+    }
+
+    sprite->callback = SpriteCB_UnstickBall;
+}
+
+#undef sBallAngle
+#undef sStuckOnWheelLeft
+#undef NUM_ROULETTE_SLOTS_STUCK_COMPAT

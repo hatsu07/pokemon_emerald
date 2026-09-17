@@ -1796,5 +1796,6 @@ add_agbcc_module(ROULETTE roulette
         "SpriteCB_RollBall_Fast=212"
         "SpriteCB_RollBall_Start=48"
         "CreateShroomishSprite=476"
-        "CreateTaillowSprite=364")
+        "CreateTaillowSprite=364"
+        "SetBallStuck=588")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
