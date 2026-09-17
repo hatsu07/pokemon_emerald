@@ -746,8 +746,8 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1DE, SetDeoxysRockPalette
 	script_special_handler 0x1DF, CreateObedientEnemyMon
 	script_special_handler 0x1E0, StartMirageTowerDisintegration
-	script_special_handler 0x1E1, StartMirageTowerFossilFallAndSink
-	script_special_handler 0x1E2, StartMirageTowerShake
+	script_special_handler 0x1E1, StartMirageTowerShake
+	script_special_handler 0x1E2, StartMirageTowerFossilFallAndSink
 	script_special_handler 0x1E3, ChangeBoxPokemonNickname
 	script_special_handler 0x1E4, get_unknown_box_id
 	script_special_handler 0x1E5, ShouldShowBoxWasFullMessage
