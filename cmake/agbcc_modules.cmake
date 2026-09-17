@@ -1757,5 +1757,7 @@ add_agbcc_module(ROULETTE roulette
         "Task_NotEnoughForMinBet=80"
         "Task_PrintMinBet=152"
         "Task_PrintRouletteEntryMsg=324"
-        "PlayRoulette=68")
+        "PlayRoulette=68"
+        "LoadOrFreeMiscSpritePalettesAndSheets=84"
+        "CreateWheelIconSprite=112")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B

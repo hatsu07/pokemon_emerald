@@ -764,7 +764,19 @@ struct SpriteCompat
     const void *template;
     const void *subspriteTables;
     SpriteCallbackCompat callback;
-    u8 filler20[0x1E];
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
+    s8 centerToCornerVecX;
+    s8 centerToCornerVecY;
+    u8 animNum;
+    u8 animCmdIndex;
+    u8 animDelayCounter:6;
+    u8 animPaused:1;
+    u8 affineAnimPaused:1;
+    u8 animLoopCounter;
+    s16 data[8];
     u8 inUse:1;
     u8 coordOffsetEnabled:1;
     u8 invisible:1;
@@ -2308,4 +2320,120 @@ void PlayRoulette(void)
     ShowCoinsWindow(GetCoins(), 1, 1);
     taskId = CreateTask(Task_PrintRouletteEntryMsg, 0);
     gTasks[taskId].data[13] = GetCoins();
+}
+
+/* Roulette sprite resource and wheel-icon helpers. */
+#define GFXTAG_BALL_SPRITE_COMPAT 12
+#define GFXTAG_SHROOMISH_TAILLOW_SPRITE_COMPAT 13
+#define GFXTAG_SHADOW_SPRITE_COMPAT 14
+#define DEGREES_PER_SLOT_SPRITE_COMPAT 30
+
+struct SpritePaletteCompat
+{
+    const u16 *data;
+    u16 tag;
+};
+
+struct CompressedSpriteSheetCompat
+{
+    const u32 *data;
+    u16 size;
+    u16 tag;
+};
+
+struct SpriteSheetCompat
+{
+    const void *data;
+    u16 size;
+    u16 tag;
+};
+
+struct SpriteTemplateCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    const struct OamDataCompat *oam;
+    const union AnimCmdCompat *const *anims;
+    const void *images;
+    const void *affineAnims;
+    SpriteCallbackCompat callback;
+};
+
+typedef char CompressedSpriteSheetCompatSizeCheck[
+    (sizeof(struct CompressedSpriteSheetCompat) == 8) ? 1 : -1];
+typedef char SpriteSheetCompatSizeCheck[
+    (sizeof(struct SpriteSheetCompat) == 8) ? 1 : -1];
+typedef char SpriteTemplateCompatSizeCheck[
+    (sizeof(struct SpriteTemplateCompat) == 24) ? 1 : -1];
+
+extern const struct SpritePaletteCompat sRouletteSpritePalettes[];
+extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetBall;
+extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetShroomishTaillow;
+extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetShadow;
+extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetHeaders;
+extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetGridIcons;
+extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetWheelIcons;
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplatesGridIcons[];
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplatesPokeHeaders[];
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplatesColorHeaders[];
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplatesWheelIcons[];
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplateBall;
+extern u8 gDecompressionBuffer[];
+extern struct OamMatrix gOamMatrices[];
+
+void FreeAllSpritePalettes(void);
+void LoadSpritePalettes(const struct SpritePaletteCompat *palettes);
+void LoadCompressedSpriteSheet(const struct CompressedSpriteSheetCompat *sheet);
+void FreeSpriteTilesByTag(u16 tag);
+void LZ77UnCompWram(const void *src, void *dest);
+void LoadSpriteSheet(const struct SpriteSheetCompat *sheet);
+u8 CreateSprite(
+    const struct SpriteTemplateCompat *template,
+    s16 x,
+    s16 y,
+    u8 subpriority);
+void DestroySprite(struct SpriteCompat *sprite);
+void StartSpriteAnim(struct SpriteCompat *sprite, u8 animNum);
+void SpriteCB_GridSquare(struct SpriteCompat *sprite);
+
+void LoadOrFreeMiscSpritePalettesAndSheets(u8 free)
+{
+    if (!free)
+    {
+        FreeAllSpritePalettes();
+        LoadSpritePalettes(sRouletteSpritePalettes);
+        LoadCompressedSpriteSheet(&sRouletteSpriteSheetBall);
+        LoadCompressedSpriteSheet(&sRouletteSpriteSheetShroomishTaillow);
+        LoadCompressedSpriteSheet(&sRouletteSpriteSheetShadow);
+    }
+    else
+    {
+        FreeSpriteTilesByTag(GFXTAG_SHADOW_SPRITE_COMPAT);
+        FreeSpriteTilesByTag(GFXTAG_SHROOMISH_TAILLOW_SPRITE_COMPAT);
+        FreeSpriteTilesByTag(GFXTAG_BALL_SPRITE_COMPAT);
+        FreeAllSpritePalettes();
+    }
+}
+
+u8 CreateWheelIconSprite(
+    const struct SpriteTemplateCompat *template,
+    u8 r1,
+    u16 *angle)
+{
+    u16 temp;
+    u8 spriteId =
+        CreateSprite(template, 116, 80, template->oam->y);
+
+    gSprites[spriteId].data[0] = *angle;
+    gSprites[spriteId].data[1] = r1;
+    gSprites[spriteId].coordOffsetEnabled = TRUE;
+    gSprites[spriteId].animPaused = TRUE;
+    gSprites[spriteId].affineAnimPaused = TRUE;
+
+    temp = *angle;
+    *angle += DEGREES_PER_SLOT_SPRITE_COMPAT;
+    if (*angle >= 360)
+        *angle = temp - (360 - DEGREES_PER_SLOT_SPRITE_COMPAT);
+
+    return spriteId;
 }
