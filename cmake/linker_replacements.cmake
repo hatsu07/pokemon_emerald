@@ -1138,3 +1138,33 @@ replace_linker_text_placement(
     "${ROULETTE_LIFECYCLE_NEW_PLACEMENT}"
     "Batch2022b Roulette lifecycle prefix")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
+
+# BATCH2113_BRAILLE_MULTIBOOT_CANONICAL_OWNER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/font6_text_util.o(.text);"
+    _BATCH2113_FONT6_POS)
+if(_BATCH2113_FONT6_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch2113 expected linker selector missing: ${ASM_BUILD_DIR}/font6_text_util.o(.text);")
+endif()
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/multiboot.o(.text);"
+    _BATCH2113_MULTIBOOT_POS)
+if(_BATCH2113_MULTIBOOT_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch2113 expected linker selector missing: ${ASM_BUILD_DIR}/multiboot.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/font6_text_util.o(.text);"
+    "${C_BUILD_DIR}/braille.o(.text);
+        ${C_BUILD_DIR}/multiboot.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+string(REPLACE
+    "${ASM_BUILD_DIR}/multiboot.o(.text);"
+    ""
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2113_BRAILLE_MULTIBOOT_CANONICAL_OWNER_REPLACEMENT

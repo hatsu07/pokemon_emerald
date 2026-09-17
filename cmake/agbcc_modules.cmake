@@ -1932,3 +1932,18 @@ add_agbcc_module(ROULETTE roulette
         "SpriteCB_TaillowShadow_FlyIn=124"
         "SpriteCB_Taillow=192")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
+
+# Braille font matching-C owner.
+add_agbcc_module(BRAILLE_FONT braille
+    SYMBOL_SIZES
+        "DecompressGlyph_Braille=100")
+
+# GBA MultiBoot matching-C owner.
+add_agbcc_module(MULTIBOOT_OWNER multiboot
+    SYMBOL_SIZES
+        "MultiBootMain=1008"
+        "MultiBootSend=76"
+        "MultiBootStartProbe=36"
+        "MultiBootStartMaster=196"
+        "MultiBootCheckComplete=20"
+        "MultiBootHandShake=236")
