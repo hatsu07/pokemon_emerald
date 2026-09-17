@@ -622,12 +622,29 @@ string(CONCAT WALDA_PHRASE_GET_SET_NEW_PLACEMENT
 "
     "        ${C_BUILD_DIR}/walda_phrase.o(.text);
 "
-    "        ${ASM_BUILD_DIR}/walda_phrase_after_set_wallpaper_data_bit.o(.text);")
+    "        ${C_BUILD_DIR}/contest_link_util.o(.text);")
 replace_linker_text_placement(
     walda_phrase
     "${WALDA_PHRASE_GET_SET_NEW_PLACEMENT}"
     "Batch437 v2 walda phrase Get/Set helpers")
 # END MATCHING AGBCC WALDA_PHRASE GET_SET_HELPERS BATCH437_V2
+
+
+# BEGIN MATCHING AGBCC CONTEST LINK UTIL COMPLETE BATCH2104
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/contest_link_util.o(.text);"
+    _BATCH2104_CONTEST_LINK_UTIL_STALE_POS)
+if(_BATCH2104_CONTEST_LINK_UTIL_STALE_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch2104 expected stale contest_link_util ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/contest_link_util.o(.text);"
+    ""
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC CONTEST LINK UTIL COMPLETE BATCH2104
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT DIRECTION_ACTIONS BATCH439
 # Batch405 before ASM refined into before / grouped C / after; downstream C/ASM placements stay intact.

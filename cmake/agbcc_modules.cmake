@@ -1477,6 +1477,23 @@ add_agbcc_module(MYSTERY_GIFT_SERVER_COMPARE_POINTERS mystery_gift_server_compar
 add_agbcc_module(WALDA_PHRASE_MATCHING walda_phrase)
 # END MATCHING AGBCC WALDA_PHRASE GET_SET_HELPERS BATCH437_V2
 
+# BEGIN MATCHING AGBCC CONTEST LINK UTIL COMPLETE BATCH2104
+add_agbcc_module(CONTEST_LINK_UTIL_MATCHING contest_link_util
+    SYMBOL_SIZES
+        "Task_LinkContest_StartCommunicationEm=304"
+        "Task_LinkContest_StartCommunicateRngEm=28"
+        "Task_LinkContest_StartCommunicateLeaderIdsEm=28"
+        "Task_LinkContest_StartCommunicateCategoryEm=28"
+        "Task_LinkContest_SetUpContestEm=420"
+        "Task_LinkContest_CalculateRound1Em=44"
+        "Task_LinkContest_CalculateTurnOrderEm=40"
+        "Task_LinkContest_CommunicateMonsEm=200"
+        "Task_LinkContest_CommunicateRngEm=164"
+        "Task_LinkContest_CommunicateLeaderIdsEm=208"
+        "Task_LinkContest_CommunicateCategoryEm=208"
+        "Task_LinkContest_CommunicateAIMonsEm=180")
+# END MATCHING AGBCC CONTEST LINK UTIL COMPLETE BATCH2104
+
 # BEGIN MATCHING AGBCC EVENT_OBJECT DIRECTION_ACTIONS BATCH439
 add_agbcc_module(EVENT_OBJECT_DIRECTION_ACTIONS event_object_movement_direction_actions SOURCE event_object_movement DEFINES EVENT_OBJECT_MOVEMENT_DIRECTION_ACTIONS)
 add_agbcc_module(EVENT_OBJECT_DIRECTION_ACTIONS_STANDARD event_object_movement_direction_actions_standard SOURCE event_object_movement DEFINES EVENT_OBJECT_MOVEMENT_DIRECTION_ACTIONS_STANDARD)
