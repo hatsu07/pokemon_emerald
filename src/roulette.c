@@ -95,7 +95,9 @@ struct RouletteTable
     u8 wheelSpeed;
     u8 wheelDelay;
     /* 0x05..0x0B remain unknown here; 0x0C is Shroomish fall slowdown. */
-    u8 filler05[7];
+    u8 filler05[3];
+    u16 shroomishStartAngle;
+    u16 shroomishDropAngle;
     u16 shroomishFallSlowdown;
     u8 filler0E[2];
     u16 taillowBaseDropDelay;
@@ -4341,3 +4343,76 @@ void SpriteCB_ShroomishFall(struct SpriteCompat *sprite)
 #undef sBallShadowSpriteId
 #undef sMonSpriteId
 #undef SPR_CLEAR_MON_SHROOMISH_COMPAT
+
+/* Roulette Shroomish approach/drop controller. */
+#define sStuckOnWheelLeft data[0]
+#define sBallAngle data[3]
+#define sMonSpriteId data[4]
+
+void gPriorityABattleAnimSpriteCallbackDummy(
+    struct SpriteCompat *sprite);
+
+void SpriteCB_Shroomish(struct SpriteCompat *sprite)
+{
+    if (sprite->data[7] == 0)
+    {
+        if (sRoulette->ball->sStuckOnWheelLeft == FALSE)
+        {
+            if (sRoulette->ball->sBallAngle
+             != sRouletteTables[
+                    sRoulette->tableId].shroomishStartAngle)
+                return;
+        }
+        else
+        {
+            if (sRoulette->ball->sBallAngle
+             != sRouletteTables[
+                    sRoulette->tableId].shroomishStartAngle + 180)
+                return;
+        }
+
+        sprite->invisible = FALSE;
+        sprite->data[7]++;
+        m4aSongNumStart(0x2B);
+        sRoulette->shroomishShadowTimer = 1;
+        sRoulette->shroomishShadowAlpha =
+            sShroomishShadowAlphas[0];
+    }
+    else
+    {
+        sRoulette->shroomishShadowAlpha =
+            sShroomishShadowAlphas[
+                (sRoulette->shroomishShadowTimer - 1) / 2];
+
+        if (sRoulette->shroomishShadowTimer <= 18)
+            sRoulette->shroomishShadowTimer++;
+
+        if (sRoulette->ball->sStuckOnWheelLeft == FALSE)
+        {
+            if (sRoulette->ball->sBallAngle
+             != sRouletteTables[
+                    sRoulette->tableId].shroomishDropAngle)
+                return;
+        }
+        else
+        {
+            if (sRoulette->ball->sBallAngle
+             != sRouletteTables[
+                    sRoulette->tableId].shroomishDropAngle + 180)
+                return;
+        }
+
+        gSprites[
+            sprite->sMonSpriteId].callback =
+            SpriteCB_ShroomishFall;
+        gSprites[
+            sprite->sMonSpriteId].invisible = FALSE;
+        sprite->callback =
+            gPriorityABattleAnimSpriteCallbackDummy;
+        sprite->data[7] = 0;
+    }
+}
+
+#undef sMonSpriteId
+#undef sBallAngle
+#undef sStuckOnWheelLeft
