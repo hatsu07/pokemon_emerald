@@ -2910,3 +2910,123 @@ void Roulette_CreateInterfaceSprites(void)
             SPR_WIN_SLOT_CURSOR_INTERFACE_COMPAT]]
         .invisible = TRUE;
 }
+
+/* Roulette credit and multiplier display helpers.
+ * SetCreditDigits v1 intentionally repeats gSprites member expressions,
+ * matching the original agbcc source shape that produced gSprites_Anims.
+ */
+#define MAX_COIN_DIGITS_DISPLAY_COMPAT 4
+#define NUM_GRID_SELECTIONS_DISPLAY_COMPAT 19
+#define NUM_BOARD_COLORS_DISPLAY_COMPAT 3
+#define NUM_BOARD_POKES_DISPLAY_COMPAT 4
+#define NUM_ROULETTE_SLOTS_DISPLAY_COMPAT 12
+#define SPR_CREDIT_DIGITS_DISPLAY_COMPAT 21
+#define SPR_MULTIPLIER_DISPLAY_COMPAT 25
+#define ROW_ORANGE_DISPLAY_COMPAT 5
+
+extern const u8 sRouletteMultiplierAnimIds[5];
+
+void SetCreditDigits(u16 num)
+{
+    u8 i;
+    u16 divisor = 1000;
+    u8 printZero = FALSE;
+
+    for (i = 0; i < MAX_COIN_DIGITS_DISPLAY_COMPAT; i++)
+    {
+        u8 digit = num / divisor;
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_CREDIT_DIGITS_DISPLAY_COMPAT]]
+            .invisible = TRUE;
+
+        if (digit > 0
+         || printZero
+         || i == MAX_COIN_DIGITS_DISPLAY_COMPAT - 1)
+        {
+            gSprites[
+                sRoulette->spriteIds[
+                    i + SPR_CREDIT_DIGITS_DISPLAY_COMPAT]]
+                .invisible = FALSE;
+
+            gSprites[
+                sRoulette->spriteIds[
+                    i + SPR_CREDIT_DIGITS_DISPLAY_COMPAT]]
+                .oam.tileNum =
+                    gSprites[
+                        sRoulette->spriteIds[
+                            i + SPR_CREDIT_DIGITS_DISPLAY_COMPAT]]
+                        .sheetTileStart
+                    + (*gSprites[
+                        sRoulette->spriteIds[
+                            i + SPR_CREDIT_DIGITS_DISPLAY_COMPAT]]
+                        .anims + digit)->type;
+
+            printZero = TRUE;
+        }
+
+        num = num % divisor;
+        divisor = divisor / 10;
+    }
+}
+
+u8 GetMultiplierAnimId(u8 selectionId)
+{
+    u8 animIds[5];
+
+    memcpy(
+        animIds,
+        sRouletteMultiplierAnimIds,
+        sizeof(animIds));
+
+    if (selectionId > NUM_GRID_SELECTIONS_DISPLAY_COMPAT)
+        selectionId = 0;
+
+    switch (sRouletteGridSelections[selectionId].baseMultiplier)
+    {
+    case NUM_BOARD_COLORS_DISPLAY_COMPAT:
+        selectionId =
+            selectionId / ROW_ORANGE_DISPLAY_COMPAT - 1;
+
+        if (sRoulette->colorHits[selectionId] > 3)
+            return 0;
+
+        return animIds[
+            sRoulette->colorHits[selectionId] + 1];
+
+    case NUM_BOARD_POKES_DISPLAY_COMPAT:
+        selectionId--;
+
+        if (sRoulette->pokeHits[selectionId] > 2)
+            return 0;
+
+        return animIds[
+            sRoulette->pokeHits[selectionId] + 2];
+
+    case NUM_ROULETTE_SLOTS_DISPLAY_COMPAT:
+        if (sRoulette->hitFlags
+            & sRouletteGridSelections[selectionId].flag)
+            return 0;
+
+        return animIds[4];
+
+    default:
+        return 0;
+    }
+}
+
+void SetMultiplierSprite(u8 selectionId)
+{
+    struct SpriteCompat *sprite =
+        &gSprites[
+            sRoulette->spriteIds[
+                SPR_MULTIPLIER_DISPLAY_COMPAT]];
+
+    sprite->animCmdIndex =
+        GetMultiplierAnimId(selectionId);
+
+    sprite->oam.tileNum =
+        sprite->sheetTileStart
+        + (*sprite->anims + sprite->animCmdIndex)->type;
+}
