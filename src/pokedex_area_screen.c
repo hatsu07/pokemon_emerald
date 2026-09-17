@@ -236,7 +236,9 @@ struct OamDataCompat
 struct AreaMarkerSpriteCompat
 {
     struct OamDataCompat oam;
-    u8 raw08[0x36];
+    u8 raw08[0x14];
+    void (*callback)(void *);
+    u8 raw20[0x1E];
     u8 flags_0_1:2;
     u8 invisible:1;
     u8 flags_3_7:5;
@@ -274,6 +276,77 @@ struct EvolutionPokemonCompat
 extern struct EvolutionPokemonCompat gPlayerParty[];
 extern void EvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies, u8 canStopEvo, u8 partyId);
 extern void SetMainCallback2(void (*callback)(void));
+
+struct EvoInfoCompat
+{
+    u8 preEvoSpriteId;
+    u8 postEvoSpriteId;
+    u8 evoTaskId;
+    u8 delayTimer;
+    u16 savedPalette[48];
+};
+
+struct EvolutionCompressedSpriteSheetCompat
+{
+    const void *data;
+    u16 size;
+    u16 tag;
+};
+
+struct EvolutionCompressedSpritePaletteCompat
+{
+    const void *data;
+    u16 tag;
+};
+
+struct EvolutionMonSpritesGfxCompat
+{
+    u8 raw00[8];
+    void *sprites[4];
+};
+
+extern struct EvoInfoCompat *sEvoStructPtr;
+extern u16 gBattle_BG0_X;
+extern u16 gBattle_BG0_Y;
+extern u16 gBattle_BG1_X;
+extern u16 gBattle_BG1_Y;
+extern u16 gBattle_BG2_X;
+extern u16 gBattle_BG2_Y;
+extern u16 gBattle_BG3_X;
+extern u16 gBattle_BG3_Y;
+extern u8 gBattleEnvironment;
+extern u8 gReservedSpritePaletteCount;
+extern u8 gStringVar1[];
+extern u8 gStringVar2[];
+extern const u8 gSpeciesNames[][6];
+extern const struct EvolutionCompressedSpriteSheetCompat gMonFrontPicTable[];
+extern struct EvolutionMonSpritesGfxCompat *gMonSpritesGfxPtr;
+extern struct SpriteTemplateCompat gMultiuseSpriteTemplate;
+extern const u8 gDummySpriteAffineAnimTable[];
+extern u16 gPlttBufferUnfaded[];
+
+extern void SetHBlankCallback(void (*callback)(void));
+extern void SetVBlankCallback(void (*callback)(void));
+extern void ResetPaletteFade(void);
+extern void InitBattleBgsVideo(void);
+extern void LoadBattleTextboxAndBackground(void);
+extern void ScanlineEffect_Stop(void);
+extern void ResetTasks(void);
+extern void AllocateMonSpritesGfx(void);
+extern u32 GetMonData();
+extern u8 *StringCopy10(u8 *dest, const u8 *src);
+extern u8 *StringCopy(u8 *dest, const u8 *src);
+extern void DecompressPicFromTable_2(const void *src, void *dest, u32 species);
+extern const struct EvolutionCompressedSpritePaletteCompat *GetMonSpritePalStructFromOtIdPersonality(u16 species, u32 trainerId, u32 personality);
+extern void LoadCompressedPalette(const void *src, u16 offset, u16 size);
+extern void SetMultiuseSpriteTemplateToPokemon(u16 species, u8 battlerPosition);
+extern void SpriteCallbackDummy_2(void *sprite);
+extern void LoadEvoSparkleSpriteAndPal(void);
+extern void Task_EvolutionScene(u8 taskId);
+extern void EvoDummyFunc(void);
+extern void VBlankCB_EvolutionScene(void);
+extern void CB2_EvolutionSceneUpdate(void);
+extern void m4aMPlayAllStop(void);
 extern void LoadAreaUnknownGraphics(void);
 extern void CreateAreaUnknownSprites(void);
 extern void BeginNormalPaletteFade(u32 selectedPalettes, s32 delay, s32 startY, s32 targetY, u16 blendColor);
@@ -1006,4 +1079,116 @@ void BeginEvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies,
     gTasks[taskId].data[3] = canStopEvo;
     gTasks[taskId].data[10] = partyId;
     SetMainCallback2(CB2_BeginEvolutionScene);
+}
+
+void EvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies, u8 canStopEvo, u8 partyId)
+{
+    u8 name[20];
+    u16 currSpecies;
+    u32 trainerId, personality;
+    const struct EvolutionCompressedSpritePaletteCompat *pokePal;
+    u8 id;
+
+    SetHBlankCallback(0);
+    SetVBlankCallback(0);
+    {
+        volatile u32 zero = 0;
+        CpuSet((const void *)&zero, (void *)0x06000000, 0x05006000);
+    }
+
+    SetGpuReg(0x4C, 0);
+    SetGpuReg(0x40, 0);
+    SetGpuReg(0x44, 0);
+    SetGpuReg(0x42, 0);
+    SetGpuReg(0x46, 0);
+    SetGpuReg(0x48, 0);
+    SetGpuReg(0x4A, 0);
+
+    ResetPaletteFade();
+
+    gBattle_BG0_X = 0;
+    gBattle_BG0_Y = 0;
+    gBattle_BG1_X = 0;
+    gBattle_BG1_Y = 0;
+    gBattle_BG2_X = 0;
+    gBattle_BG2_Y = 0;
+    gBattle_BG3_X = 256;
+    gBattle_BG3_Y = 0;
+
+    gBattleEnvironment = 9;
+
+    InitBattleBgsVideo();
+    LoadBattleTextboxAndBackground();
+    ResetSpriteData();
+    ScanlineEffect_Stop();
+    ResetTasks();
+    FreeAllSpritePalettes();
+
+    gReservedSpritePaletteCount = 4;
+
+    sEvoStructPtr = AllocZeroed(sizeof(struct EvoInfoCompat));
+    AllocateMonSpritesGfx();
+
+    GetMonData(mon, 2, name);
+    StringCopy10(gStringVar1, name);
+    StringCopy(gStringVar2, gSpeciesNames[postEvoSpecies]);
+
+    currSpecies = GetMonData(mon, 11);
+    trainerId = GetMonData(mon, 1);
+    personality = GetMonData(mon, 0);
+
+    DecompressPicFromTable_2(
+        &gMonFrontPicTable[currSpecies],
+        gMonSpritesGfxPtr->sprites[0],
+        currSpecies);
+    pokePal = GetMonSpritePalStructFromOtIdPersonality(currSpecies, trainerId, personality);
+    LoadCompressedPalette(pokePal->data, 0x110, 0x20);
+
+    SetMultiuseSpriteTemplateToPokemon(currSpecies, 1);
+    gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
+    sEvoStructPtr->preEvoSpriteId = id =
+        CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
+
+    gSprites[id].callback = SpriteCallbackDummy_2;
+    gSprites[id].oam.paletteNum = 1;
+    gSprites[id].invisible = TRUE;
+
+    DecompressPicFromTable_2(
+        &gMonFrontPicTable[postEvoSpecies],
+        gMonSpritesGfxPtr->sprites[2],
+        postEvoSpecies);
+    pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
+    LoadCompressedPalette(pokePal->data, 0x120, 0x20);
+
+    SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, 3);
+    gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
+    sEvoStructPtr->postEvoSpriteId = id =
+        CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
+
+    gSprites[id].callback = SpriteCallbackDummy_2;
+    gSprites[id].oam.paletteNum = 2;
+    gSprites[id].invisible = TRUE;
+
+    LoadEvoSparkleSpriteAndPal();
+
+    sEvoStructPtr->evoTaskId = id = CreateTask(Task_EvolutionScene, 0);
+    gTasks[id].data[0] = 0;
+    gTasks[id].data[1] = currSpecies;
+    gTasks[id].data[2] = postEvoSpecies;
+    gTasks[id].data[3] = canStopEvo;
+    gTasks[id].data[4] = 1;
+    gTasks[id].data[9] = 0;
+    gTasks[id].data[10] = partyId;
+
+    memcpy(
+        &sEvoStructPtr->savedPalette,
+        &gPlttBufferUnfaded[32],
+        sizeof(sEvoStructPtr->savedPalette));
+
+    SetGpuReg(0, 0x1F40);
+
+    SetHBlankCallback(EvoDummyFunc);
+    SetVBlankCallback(VBlankCB_EvolutionScene);
+    m4aMPlayAllStop();
+    SetMainCallback2(CB2_EvolutionSceneUpdate);
 }
