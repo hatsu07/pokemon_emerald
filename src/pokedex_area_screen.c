@@ -142,6 +142,38 @@ extern void *AllocZeroed(u32 size);
 extern u8 CreateTask(void (*func)(u8 taskId), u8 priority);
 extern void Task_PokedexAreaScreen_0(u8 taskId);
 extern void Task_PokedexAreaScreen_1(u8 taskId);
+
+struct MainInputCompat
+{
+    u8 raw00[0x2E];
+    u16 newKeys;
+};
+
+struct PaletteFadeControlCompat
+{
+    u32 multipurpose1;
+    u8 delayCounter:6;
+    u16 y:5;
+    u16 targetY:5;
+    u16 blendColor:15;
+    u16 active:1;
+};
+
+struct SaveBlock2OptionsCompat
+{
+    u8 raw00[0x13];
+    u8 optionsButtonMode;
+};
+
+extern struct MainInputCompat gMain;
+extern struct PaletteFadeControlCompat gPaletteFade;
+extern struct SaveBlock2OptionsCompat *gSaveBlock2Ptr;
+extern void PlaySE(u16 songNum);
+extern void DestroyAreaMarkerSprites(void);
+extern void ResetPokedexAreaMapBg(void);
+extern void DestroyTask(u8 taskId);
+extern void FreePokedexAreaMapBgNum(void);
+extern void Free(void *ptr);
 extern void ResetSpriteData(void);
 extern void FreeAllSpritePalettes(void);
 extern void HideBg(u8 bg);
@@ -680,6 +712,54 @@ void Task_PokedexAreaScreen_0(u8 taskId)
     case 11:
         gTasks[taskId].func = Task_PokedexAreaScreen_1;
         gTasks[taskId].data[0] = 0;
+        return;
+    }
+
+    gTasks[taskId].data[0]++;
+}
+
+void Task_PokedexAreaScreen_1(u8 taskId)
+{
+    DoAreaGlow();
+
+    switch (gTasks[taskId].data[0])
+    {
+    default:
+        gTasks[taskId].data[0] = 0;
+    case 0:
+        if (gPaletteFade.active)
+            return;
+        break;
+    case 1:
+        if (gMain.newKeys & 2)
+        {
+            gTasks[taskId].data[1] = 1;
+            PlaySE(3);
+        }
+        else if ((gMain.newKeys & 0x10)
+              || ((gMain.newKeys & 0x100) && gSaveBlock2Ptr->optionsButtonMode == 1))
+        {
+            gTasks[taskId].data[1] = 2;
+            PlaySE(0x6D);
+        }
+        else
+        {
+            return;
+        }
+        break;
+    case 2:
+        BeginNormalPaletteFade(-21, 0, 0, 16, 0);
+        break;
+    case 3:
+        if (gPaletteFade.active)
+            return;
+        DestroyAreaMarkerSprites();
+        sPokedexAreaScreen->screenSwitchState[0] = gTasks[taskId].data[1];
+        ResetPokedexAreaMapBg();
+        DestroyTask(taskId);
+        FreePokedexAreaMapBgNum();
+        Free(sPokedexAreaScreen);
+        sPokedexAreaScreen = 0;
         return;
     }
 
