@@ -56,3 +56,55 @@ u32 common_mainseq_1(void *unused)
     return 3;
 }
 #endif /* MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_1 */
+
+#if defined(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_2)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+#define FUNC_RUN 4
+#define SVR_RET_ACTIVE 1
+
+struct MysteryGiftServerMainSeq2Layout
+{
+    u32 unused;
+    u32 param;
+    u32 funcId;
+    u8 filler0C[0x2C];
+    u8 link[1];
+};
+
+extern u32 mevent_srv_sub_recv(void *link);
+
+u32 common_mainseq_2(struct MysteryGiftServerMainSeq2Layout *svr)
+{
+    if (mevent_srv_sub_recv(svr->link))
+        svr->funcId = FUNC_RUN;
+    return SVR_RET_ACTIVE;
+}
+#endif /* MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_2 */
+
+#if defined(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_3)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+#define FUNC_RUN 4
+#define SVR_RET_ACTIVE 1
+
+struct MysteryGiftServerMainSeq3Layout
+{
+    u32 unused;
+    u32 param;
+    u32 funcId;
+    u8 filler0C[0x2C];
+    u8 link[1];
+};
+
+extern u32 mevent_srv_sub_send(void *link);
+
+u32 common_mainseq_3(struct MysteryGiftServerMainSeq3Layout *svr)
+{
+    if (mevent_srv_sub_send(svr->link))
+        svr->funcId = FUNC_RUN;
+    return SVR_RET_ACTIVE;
+}
+#endif /* MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_3 */

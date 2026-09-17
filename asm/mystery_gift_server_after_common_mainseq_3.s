@@ -3,42 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start common_mainseq_2
-common_mainseq_2:
-	push {r4, lr}
-	adds r4, r0, #0
-	adds r0, #0x38
-	bl mevent_srv_sub_recv
-	cmp r0, #0
-	beq _0801CCA2
-	movs r0, #4
-	str r0, [r4, #8]
-_0801CCA2:
-	movs r0, #1
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end common_mainseq_2
-
-	thumb_func_start common_mainseq_3
-common_mainseq_3:
-	push {r4, lr}
-	adds r4, r0, #0
-	adds r0, #0x38
-	bl mevent_srv_sub_send
-	cmp r0, #0
-	beq _0801CCBE
-	movs r0, #4
-	str r0, [r4, #8]
-_0801CCBE:
-	movs r0, #1
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end common_mainseq_3
-
 	thumb_func_start common_mainseq_4
 common_mainseq_4:
 	push {r4, r5, lr}

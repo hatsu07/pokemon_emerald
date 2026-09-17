@@ -357,7 +357,9 @@ replace_linker_text_placement(
 string(CONCAT MYSTERY_GIFT_SERVER_BATCH388_PLACEMENT
     "${ASM_BUILD_DIR}/mystery_gift_server_before_first_nonnull.o(.text);\n        ${C_BUILD_DIR}/mystery_gift_server_first_nonnull.o(.text);\n        ${C_BUILD_DIR}/mystery_gift_server_compare_pointers.o(.text);\n        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_0.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_1.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/mystery_gift_server_after_common_mainseq_1.o(.text);")
+    "        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_2.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_3.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/mystery_gift_server_after_common_mainseq_3.o(.text);")
 replace_linker_text_placement(
     mystery_gift_server
     "${MYSTERY_GIFT_SERVER_BATCH388_PLACEMENT}"
