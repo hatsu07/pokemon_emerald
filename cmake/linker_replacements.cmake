@@ -1198,3 +1198,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MIRAGE_TOWER_FULL_C_OWNER_BERRY_FIX
+
+# BATCH2129_BATTLE_TENT_LINKER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/battle_tent.o(.text);"
+    _BATTLE_TENT_FULL_ASM_POS)
+if(_BATTLE_TENT_FULL_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected Battle Tent ASM linker selector missing: ${ASM_BUILD_DIR}/battle_tent.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/battle_tent.o(.text);"
+    "${C_BUILD_DIR}/battle_tent.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2129_BATTLE_TENT_LINKER_REPLACEMENT

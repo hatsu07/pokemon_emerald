@@ -1958,3 +1958,10 @@ add_agbcc_module(BERRY_FIX_PROGRAM berry_fix_program
     SYMBOL_SIZES
         "CB2_BerryFixProgram=12"
         "Task_BerryFixProgram=452")
+
+# BATCH2129_BATTLE_TENT_FULL_C_OWNER
+add_agbcc_module(BATTLE_TENT battle_tent
+    SYMBOL_SIZES
+        "SlateportTent_SelectInitialRentalMons=16"
+        "SlateportTent_SwapRentalMons=12")
+# END BATCH2129_BATTLE_TENT_FULL_C_OWNER
