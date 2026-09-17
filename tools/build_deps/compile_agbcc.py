@@ -64,6 +64,11 @@ def main():
         action="store_true",
         help="omit the default -O2 compiler flag for modules that require unoptimized agbcc output",
     )
+    parser.add_argument(
+        "--agbcc-arm-profile",
+        action="store_true",
+        help="use the agbcc_arm-compatible compiler flag profile",
+    )
     args = parser.parse_args()
 
     source = Path(args.source)
@@ -94,13 +99,19 @@ def main():
     assembly = run_capture(
         [
             args.agbcc,
-            "-mthumb-interwork",
-            "-Wimplicit",
-            "-Wparentheses",
-            "-Werror",
-            *([] if args.no_o2 else ["-O2"]),
-            "-fhex-asm",
-            "-g",
+            *(
+                ["-O2", "-mthumb-interwork", "-quiet"]
+                if args.agbcc_arm_profile
+                else [
+                    "-mthumb-interwork",
+                    "-Wimplicit",
+                    "-Wparentheses",
+                    "-Werror",
+                    *([] if args.no_o2 else ["-O2"]),
+                    "-fhex-asm",
+                    "-g",
+                ]
+            ),
             "-o",
             "-",
             "-",

@@ -30,6 +30,9 @@ endif()
 
 set(AGBCC_EXECUTABLE
     "${AGBCC_ROOT}/bin/agbcc")
+set(AGBCC_ARM_COMPILER_NAME "agbcc_arm")
+set(AGBCC_ARM_EXECUTABLE
+    "${AGBCC_ROOT}/bin/${AGBCC_ARM_COMPILER_NAME}")
 set(AGBCC_LIBRARY_DIR
     "${AGBCC_ROOT}/lib")
 set(AGBCC_REVISION_FILE
@@ -38,6 +41,10 @@ set(AGBCC_REVISION_FILE
 if(NOT EXISTS "${AGBCC_EXECUTABLE}")
     message(FATAL_ERROR
         "matching agbcc missing: ${AGBCC_EXECUTABLE}")
+endif()
+if(NOT EXISTS "${AGBCC_ARM_EXECUTABLE}")
+    message(FATAL_ERROR
+        "matching agbcc_arm missing: ${AGBCC_ARM_EXECUTABLE}")
 endif()
 if(NOT EXISTS "${AGBCC_LIBRARY_DIR}/libgcc.a"
         OR NOT EXISTS "${AGBCC_LIBRARY_DIR}/libc.a")
@@ -65,7 +72,7 @@ set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
 
 macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
     cmake_parse_arguments(AGBCC_MODULE
-        "NO_APPEND;NO_O2"
+        "NO_APPEND;NO_O2;AGBCC_ARM"
         "SOURCE"
         "SYMBOL_SIZES;DEFINES"
         ${ARGN})
@@ -95,6 +102,15 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
         list(APPEND AGBCC_MODULE_OPT_ARGS --no-o2)
     endif()
 
+    set(AGBCC_MODULE_COMPILER "${AGBCC_EXECUTABLE}")
+    if(AGBCC_MODULE_AGBCC_ARM)
+        if(AGBCC_MODULE_NO_O2)
+            message(FATAL_ERROR "AGBCC_ARM and NO_O2 cannot be combined")
+        endif()
+        set(AGBCC_MODULE_COMPILER "${AGBCC_ARM_EXECUTABLE}")
+        list(APPEND AGBCC_MODULE_OPT_ARGS --agbcc-arm-profile)
+    endif()
+
     add_custom_command(
         OUTPUT "${${VAR_PREFIX}_C_OBJECT}"
         BYPRODUCTS "${${VAR_PREFIX}_C_ASM}"
@@ -102,7 +118,7 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
         COMMAND "${PYTHON3_EXECUTABLE}"
             "${AGBCC_COMPILE_DRIVER}"
             --cpp "${ARM_NONE_EABI_CPP}"
-            --agbcc "${AGBCC_EXECUTABLE}"
+            --agbcc "${AGBCC_MODULE_COMPILER}"
             --as "${AS}"
             --source "${${VAR_PREFIX}_C_SOURCE}"
             --asm-output "${${VAR_PREFIX}_C_ASM}"
@@ -113,7 +129,7 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
         DEPENDS
             "${${VAR_PREFIX}_C_SOURCE}"
             "${AGBCC_COMPILE_DRIVER}"
-            "${AGBCC_EXECUTABLE}"
+            "${AGBCC_MODULE_COMPILER}"
         WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
         VERBATIM)
 
@@ -121,6 +137,7 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
         list(APPEND ALL_OBJECTS "${${VAR_PREFIX}_C_OBJECT}")
     endif()
 
+    unset(AGBCC_MODULE_COMPILER)
     unset(AGBCC_MODULE_OPT_ARGS)
     unset(AGBCC_MODULE_SYMBOL_SIZE_ARGS)
     unset(AGBCC_MODULE_DEFINE_ARGS)
@@ -1982,3 +1999,7 @@ add_agbcc_module(SIIRTC siirtc NO_O2
     SYMBOL_SIZES
         "SiiRtcProbe=216")
 # END BATCH2139_SIIRTC_FULL_C_OWNER
+
+# BATCH2143_LIBRFU_INTR_FULL_C_OWNER
+add_agbcc_module(LIBRFU_INTR librfu_intr AGBCC_ARM)
+# END BATCH2143_LIBRFU_INTR_FULL_C_OWNER

@@ -1246,3 +1246,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH2139_SIIRTC_LINKER_REPLACEMENT
+
+# BATCH2143_LIBRFU_INTR_LINKER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/librfu_intr.o(.text);"
+    _LIBRFU_INTR_FULL_ASM_POS)
+if(_LIBRFU_INTR_FULL_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected librfu_intr ASM linker selector missing: ${ASM_BUILD_DIR}/librfu_intr.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/librfu_intr.o(.text);"
+    "${C_BUILD_DIR}/librfu_intr.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2143_LIBRFU_INTR_LINKER_REPLACEMENT
