@@ -3173,3 +3173,99 @@ void SpriteCB_GridSquare(struct SpriteCompat *sprite)
 {
     sprite->x2 = sRoulette->gridX;
 }
+
+/* Roulette wheel center and wheel-ball helpers. */
+#define BALLS_PER_ROUND_WHEEL_COMPAT 6
+#define MAX_SPRITES_WHEEL_COMPAT 64
+#define SPR_WHEEL_BALLS_WHEEL_COMPAT 0
+
+extern const struct CompressedSpriteSheetCompat gRouletteWheelCenterSpriteSheet;
+extern const struct SpriteTemplateCompat gRouletteWheelCenterSpriteTemplate;
+
+void CreateWheelCenterSprite(void)
+{
+    u8 spriteId;
+    struct SpriteSheetCompat sheet;
+
+    LZ77UnCompWram(
+        gRouletteWheelCenterSpriteSheet.data,
+        gDecompressionBuffer);
+
+    sheet.data = gDecompressionBuffer;
+    sheet.size = gRouletteWheelCenterSpriteSheet.size;
+    sheet.tag = gRouletteWheelCenterSpriteSheet.tag;
+    LoadSpriteSheet(&sheet);
+
+    spriteId =
+        CreateSprite(
+            &gRouletteWheelCenterSpriteTemplate,
+            116,
+            80,
+            81);
+
+    gSprites[spriteId].data[0] = sRoulette->wheelAngle;
+    gSprites[spriteId].data[1] = 0;
+    gSprites[spriteId].animPaused = TRUE;
+    gSprites[spriteId].affineAnimPaused = TRUE;
+    gSprites[spriteId].coordOffsetEnabled = TRUE;
+}
+
+void SpriteCB_WheelCenter(struct SpriteCompat *sprite)
+{
+    u32 matrixNum = sprite->oam.matrixNum;
+    struct OamMatrix *matrix = &gOamMatrices[0];
+
+    matrix[matrixNum].d = sRoulette->wheelRotation.a;
+    matrix[matrixNum].a = sRoulette->wheelRotation.a;
+    matrix[matrixNum].b = sRoulette->wheelRotation.b;
+    matrix[matrixNum].c = sRoulette->wheelRotation.c;
+}
+
+void CreateWheelBallSprites(void)
+{
+    u8 i;
+
+    for (i = 0; i < BALLS_PER_ROUND_WHEEL_COMPAT; i++)
+    {
+        sRoulette->spriteIds[i] =
+            CreateSprite(
+                &sRouletteSpriteTemplateBall,
+                116,
+                80,
+                57 - i);
+
+        if (sRoulette->spriteIds[i] != MAX_SPRITES_WHEEL_COMPAT)
+        {
+            gSprites[
+                sRoulette->spriteIds[i]]
+                .invisible = TRUE;
+
+            gSprites[
+                sRoulette->spriteIds[i]]
+                .coordOffsetEnabled = TRUE;
+        }
+    }
+}
+
+void HideWheelBalls(void)
+{
+    u8 spriteId =
+        sRoulette->spriteIds[
+            SPR_WHEEL_BALLS_WHEEL_COMPAT];
+    u8 i;
+
+    for (i = 0; i < BALLS_PER_ROUND_WHEEL_COMPAT; i++)
+    {
+        u8 j;
+
+        gSprites[spriteId].invisible = TRUE;
+        gSprites[spriteId].callback =
+            &gPriorityABattleAnimSpriteCallbackDummy;
+        StartSpriteAnim(&gSprites[spriteId], 0);
+
+        for (j = 0; j < 8; j++)
+            gSprites[spriteId].data[j] = 0;
+
+        spriteId++;
+    }
+}
