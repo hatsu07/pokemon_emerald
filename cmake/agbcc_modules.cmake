@@ -2032,3 +2032,10 @@ add_agbcc_module(AGB_FLASH_MX agb_flash_mx O1
 # BATCH2150_LIBRFU_SIO32ID_C_OWNER
 add_agbcc_module(LIBRFU_SIO32ID librfu_sio32id)
 # END BATCH2150_LIBRFU_SIO32ID_C_OWNER
+
+# BATCH2156_LIBISAGBPRN_C_OWNER
+add_agbcc_module(LIBISAGBPRN libisagbprn NO_O2
+    SYMBOL_SIZES
+        "AGBPutcInternal=236"
+        "AGBPrintf=68")
+# END BATCH2156_LIBISAGBPRN_C_OWNER

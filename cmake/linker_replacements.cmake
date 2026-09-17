@@ -1296,3 +1296,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH2150_LIBRFU_SIO32ID_LINKER_REPLACEMENT
+
+# BATCH2156_LIBISAGBPRN_LINKER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/libisagbprn.o(.text);"
+    _LIBISAGBPRN_ASM_POS)
+if(_LIBISAGBPRN_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected libisagbprn ASM linker selector missing: ${ASM_BUILD_DIR}/libisagbprn.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/libisagbprn.o(.text);"
+    "${C_BUILD_DIR}/libisagbprn.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2156_LIBISAGBPRN_LINKER_REPLACEMENT
