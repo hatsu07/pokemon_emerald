@@ -224,9 +224,19 @@ struct RegionMapEntryCompat
     u8 raw04[4];
 };
 
+struct OamDataCompat
+{
+    u32 raw00;
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
 struct AreaMarkerSpriteCompat
 {
-    u8 raw00[0x3E];
+    struct OamDataCompat oam;
+    u8 raw08[0x36];
     u8 flags_0_1:2;
     u8 invisible:1;
     u8 flags_3_7:5;
@@ -248,6 +258,11 @@ extern short sPokedexAreaScreenWork5;
 extern void LoadSpriteSheet(const struct SpriteSheetCompat *sheet);
 extern void LoadSpritePalette(const struct SpritePaletteCompat *palette);
 extern u8 CreateSprite(const struct SpriteTemplateCompat *template, short x, short y, u8 subpriority);
+extern const struct SpritePaletteCompat sAreaUnknownSpritePalette;
+extern const struct SpriteTemplateCompat sAreaUnknownSpriteTemplate;
+extern const u8 gPokedexAreaScreenAreaUnknown_Gfx[];
+
+extern void LZ77UnCompWram(const void *src, void *dest);
 extern void LoadAreaUnknownGraphics(void);
 extern void CreateAreaUnknownSprites(void);
 extern void BeginNormalPaletteFade(u32 selectedPalettes, s32 delay, s32 startY, s32 targetY, u16 blendColor);
@@ -890,5 +905,48 @@ void DestroyAreaMarkerSprites(void)
     {
         if (sPokedexAreaScreen->areaUnknownSprites[i] != 0)
             DestroySprite(sPokedexAreaScreen->areaUnknownSprites[i]);
+    }
+}
+
+void LoadAreaUnknownGraphics(void)
+{
+    struct SpriteSheetCompat spriteSheet = {
+        sPokedexAreaScreen->areaUnknownGraphicsBuffer,
+        sizeof(sPokedexAreaScreen->areaUnknownGraphicsBuffer),
+        3,
+    };
+
+    LZ77UnCompWram(gPokedexAreaScreenAreaUnknown_Gfx,
+                    sPokedexAreaScreen->areaUnknownGraphicsBuffer);
+    LoadSpriteSheet(&spriteSheet);
+    LoadSpritePalette(&sAreaUnknownSpritePalette);
+}
+
+void CreateAreaUnknownSprites(void)
+{
+    u16 i;
+
+    if (sPokedexAreaScreen->numOverworldAreas || sPokedexAreaScreen->numSpecialAreas)
+    {
+        for (i = 0; i < 3; i++)
+            sPokedexAreaScreen->areaUnknownSprites[i] = 0;
+    }
+    else
+    {
+        for (i = 0; i < 3; i++)
+        {
+            u8 spriteId = CreateSprite(&sAreaUnknownSpriteTemplate,
+                                       i * 32 + 160, 140, 0);
+            if (spriteId != 64)
+            {
+                gSprites[spriteId].oam.tileNum += i * 16;
+                sPokedexAreaScreen->areaUnknownSprites[i] =
+                    (struct SpriteCompat *)&gSprites[spriteId];
+            }
+            else
+            {
+                sPokedexAreaScreen->areaUnknownSprites[i] = 0;
+            }
+        }
     }
 }
