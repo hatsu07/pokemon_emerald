@@ -1262,3 +1262,21 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH2143_LIBRFU_INTR_LINKER_REPLACEMENT
+
+# BATCH2147_AGB_FLASH_LINKER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/agb_flash.o(.text);"
+    _AGB_FLASH_FULL_ASM_POS)
+if(_AGB_FLASH_FULL_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected agb_flash ASM linker selector missing: ${ASM_BUILD_DIR}/agb_flash.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/agb_flash.o(.text);"
+    "${C_BUILD_DIR}/agb_flash.o(.text);
+        ${C_BUILD_DIR}/agb_flash_1m.o(.text);
+        ${C_BUILD_DIR}/agb_flash_mx.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2147_AGB_FLASH_LINKER_REPLACEMENT

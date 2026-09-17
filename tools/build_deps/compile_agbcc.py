@@ -69,7 +69,17 @@ def main():
         action="store_true",
         help="use the agbcc_arm-compatible compiler flag profile",
     )
+    parser.add_argument(
+        "--o1",
+        action="store_true",
+        help="use -O instead of the default -O2 for matching regular-agbcc modules",
+    )
     args = parser.parse_args()
+
+    if args.o1 and args.no_o2:
+        parser.error("--o1 and --no-o2 cannot be combined")
+    if args.o1 and args.agbcc_arm_profile:
+        parser.error("--o1 and --agbcc-arm-profile cannot be combined")
 
     source = Path(args.source)
     asm_output = Path(args.asm_output)
@@ -107,7 +117,7 @@ def main():
                     "-Wimplicit",
                     "-Wparentheses",
                     "-Werror",
-                    *([] if args.no_o2 else ["-O2"]),
+                    *([] if args.no_o2 else ["-O" if args.o1 else "-O2"]),
                     "-fhex-asm",
                     "-g",
                 ]

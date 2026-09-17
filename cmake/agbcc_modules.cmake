@@ -72,7 +72,7 @@ set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
 
 macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
     cmake_parse_arguments(AGBCC_MODULE
-        "NO_APPEND;NO_O2;AGBCC_ARM"
+        "NO_APPEND;NO_O2;AGBCC_ARM;O1"
         "SOURCE"
         "SYMBOL_SIZES;DEFINES"
         ${ARGN})
@@ -101,11 +101,20 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
     if(AGBCC_MODULE_NO_O2)
         list(APPEND AGBCC_MODULE_OPT_ARGS --no-o2)
     endif()
+    if(AGBCC_MODULE_O1)
+        if(AGBCC_MODULE_NO_O2)
+            message(FATAL_ERROR "O1 and NO_O2 cannot be combined")
+        endif()
+        list(APPEND AGBCC_MODULE_OPT_ARGS --o1)
+    endif()
 
     set(AGBCC_MODULE_COMPILER "${AGBCC_EXECUTABLE}")
     if(AGBCC_MODULE_AGBCC_ARM)
         if(AGBCC_MODULE_NO_O2)
             message(FATAL_ERROR "AGBCC_ARM and NO_O2 cannot be combined")
+        endif()
+        if(AGBCC_MODULE_O1)
+            message(FATAL_ERROR "AGBCC_ARM and O1 cannot be combined")
         endif()
         set(AGBCC_MODULE_COMPILER "${AGBCC_ARM_EXECUTABLE}")
         list(APPEND AGBCC_MODULE_OPT_ARGS --agbcc-arm-profile)
@@ -2003,3 +2012,19 @@ add_agbcc_module(SIIRTC siirtc NO_O2
 # BATCH2143_LIBRFU_INTR_FULL_C_OWNER
 add_agbcc_module(LIBRFU_INTR librfu_intr AGBCC_ARM)
 # END BATCH2143_LIBRFU_INTR_FULL_C_OWNER
+
+# BATCH2147_AGB_FLASH_THREE_TU_C_OWNER
+add_agbcc_module(AGB_FLASH agb_flash O1
+    SYMBOL_SIZES
+        "ReadFlashId=156"
+        "SetFlashTimerIntr=60"
+        "SetReadFlash1=64"
+        "ReadFlash_Core=36"
+        "VerifyFlashSector_Core=48")
+add_agbcc_module(AGB_FLASH_1M agb_flash_1m O1
+    SYMBOL_SIZES
+        "WaitForFlashWrite_Common=160")
+add_agbcc_module(AGB_FLASH_MX agb_flash_mx O1
+    SYMBOL_SIZES
+        "ProgramFlashSector_MX=164")
+# END BATCH2147_AGB_FLASH_THREE_TU_C_OWNER
