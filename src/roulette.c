@@ -202,7 +202,9 @@ struct Task
 
 struct MainCompat
 {
-    u8 filler[0x438];
+    u8 filler0[0x2E];
+    u16 newKeys;
+    u8 filler30[0x408];
     u8 state;
 };
 
@@ -705,4 +707,242 @@ void Task_SelectFirstEmptySquare(u8 taskId)
     FlashSelectionOnWheel(gTasks[taskId].data[4]);
     gTasks[taskId].data[1] = 0;
     gTasks[taskId].func = Task_StartHandleBetGridInput;
+}
+
+/* Bet-grid input and slide-to-wheel transition. */
+#define DPAD_UP 0x40
+#define DPAD_DOWN 0x80
+#define DPAD_LEFT 0x20
+#define DPAD_RIGHT 0x10
+#define A_BUTTON 0x1
+#define SPR_POKE_HEADERS 41
+#define SPR_MULTIPLIER 25
+#define FLASH_ICON 13
+#define FLASH_ICON_2 14
+#define FLASH_ICON_3 15
+
+struct OamDataCompat
+{
+    u32 y:8;
+    u32 affineMode:2;
+    u32 objMode:2;
+    u32 mosaic:1;
+    u32 bpp:1;
+    u32 shape:2;
+
+    u32 x:9;
+    u32 matrixNum:5;
+    u32 size:2;
+
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+union AnimCmdCompat
+{
+    s16 type;
+    u32 raw;
+};
+
+struct SpriteCompat;
+typedef void (*SpriteCallbackCompat)(struct SpriteCompat *);
+
+struct SpriteCompat
+{
+    struct OamDataCompat oam;
+    const union AnimCmdCompat *const *anims;
+    const void *images;
+    const void *affineAnims;
+    const void *template;
+    const void *subspriteTables;
+    SpriteCallbackCompat callback;
+    u8 filler20[0x20];
+    u16 sheetTileStart;
+    u8 filler42[2];
+};
+
+typedef char OamDataCompatSizeCheck[(sizeof(struct OamDataCompat) == 0x8) ? 1 : -1];
+typedef char SpriteCompatSizeCheck[(sizeof(struct SpriteCompat) == 0x44) ? 1 : -1];
+
+extern const s8 sRouletteSelectionMoveOffsets[4];
+extern struct SpriteCompat gSprites[];
+extern void gPriorityABattleAnimSpriteCallbackDummy(struct SpriteCompat *);
+
+void RouletteFlash_Stop(struct RouletteFlashUtil *flash, u16 flags);
+void PlaySE(u16 songNum);
+void m4aSongNumStart(u16 songNum);
+void IncrementDailyRouletteUses(void);
+u8 GetMultiplier(u8 selectionId);
+void ShowHideGridIcons(u8 hide, u8 arg);
+void ShowHideGridBalls(u8 hide, u8 arg);
+void Task_InitBallRoll(u8 taskId);
+void Task_PlaceBet(u8 taskId);
+void Task_StartSpin(u8 taskId);
+void Task_SlideGridOffscreen(u8 taskId);
+
+bool8 CanMoveSelectionInDir(s16 *selectionId, u8 dir)
+{
+    s8 temp1 = 0;
+    s8 temp = 0;
+    s8 moveOffsets[4];
+    s8 originalSelection;
+
+    memcpy(moveOffsets, sRouletteSelectionMoveOffsets, sizeof(moveOffsets));
+    originalSelection = *selectionId;
+
+    switch (dir)
+    {
+    case 0:
+    case 1:
+        temp1 = GET_COL(*selectionId);
+        temp = temp1 + ROW_PURPLE;
+        if (temp1 == SELECTION_NONE)
+            temp1 = 5;
+        break;
+    case 2:
+    case 3:
+        temp1 = GET_ROW(*selectionId);
+        temp = temp1 + COL_MAKUHITA;
+        if (temp1 == SELECTION_NONE)
+            temp1 = 1;
+        break;
+    }
+
+    *selectionId += moveOffsets[dir];
+
+    if (*selectionId < temp1)
+        *selectionId = temp;
+
+    if (*selectionId > temp)
+        *selectionId = temp1;
+
+    if (*selectionId != originalSelection)
+        return TRUE;
+
+    return FALSE;
+}
+
+void ProcessBetGridInput(u8 taskId)
+{
+    u8 headerOffset = 0;
+    bool8 dirPressed = FALSE;
+
+    if ((!(gMain.newKeys & DPAD_UP)    || ((dirPressed = TRUE) && CanMoveSelectionInDir(&gTasks[taskId].data[4], 0)))
+     && (!(gMain.newKeys & DPAD_DOWN)  || ((dirPressed = TRUE) && CanMoveSelectionInDir(&gTasks[taskId].data[4], 1)))
+     && (!(gMain.newKeys & DPAD_LEFT)  || ((dirPressed = TRUE) && CanMoveSelectionInDir(&gTasks[taskId].data[4], 2)))
+     && (!(gMain.newKeys & DPAD_RIGHT) || ((dirPressed = TRUE) && CanMoveSelectionInDir(&gTasks[taskId].data[4], 3)))
+     && dirPressed)
+    {
+        u8 i;
+
+        DrawGridBackground(gTasks[taskId].data[4]);
+        UpdateGridSelection(taskId);
+        gTasks[taskId].data[1] = 0;
+        PlaySE(5);
+        RouletteFlash_Stop(&sRoulette->flashUtil, 0xFFFF);
+        sRoulette->flashUtil.palettes[FLASH_ICON].available =
+        sRoulette->flashUtil.palettes[FLASH_ICON_2].available =
+        sRoulette->flashUtil.palettes[FLASH_ICON_3].available = FALSE;
+        FlashSelectionOnWheel(gTasks[taskId].data[4]);
+
+        for (i = 0; i < 4; i++)
+        {
+            gSprites[sRoulette->spriteIds[i + SPR_POKE_HEADERS]].oam.tileNum =
+                gSprites[sRoulette->spriteIds[i + SPR_POKE_HEADERS]].sheetTileStart
+                + (*gSprites[sRoulette->spriteIds[i + SPR_POKE_HEADERS]].anims)->type;
+        }
+
+        if ((u16)(gTasks[taskId].data[4] - 1) < COL_MAKUHITA
+         && !(sRoulette->hitFlags & sRouletteGridSelections[gTasks[taskId].data[4]].flag))
+        {
+            headerOffset = gTasks[taskId].data[4] - 1;
+            gSprites[sRoulette->spriteIds[headerOffset + SPR_POKE_HEADERS]].oam.tileNum =
+                gSprites[sRoulette->spriteIds[headerOffset + SPR_POKE_HEADERS]].sheetTileStart
+                + (*gSprites[sRoulette->spriteIds[headerOffset + SPR_POKE_HEADERS]].anims + 1)->type;
+        }
+    }
+}
+
+void Task_StartSpin(u8 taskId)
+{
+    IncrementDailyRouletteUses();
+    sRoulette->selectionRectDrawState = SELECT_STATE_ERASE;
+    if (sRoulette->minBet == 1)
+        sRoulette->wheelDelay = 1;
+    else
+        sRoulette->wheelDelay = 0;
+
+    sRoulette->wheelDelayTimer = 0;
+    gTasks[taskId].data[1] = 32;
+    gTasks[taskId].func = Task_SlideGridOffscreen;
+}
+
+void Task_PlaceBet(u8 taskId)
+{
+    sRoulette->betSelection[sRoulette->curBallNum] = gTasks[taskId].data[4];
+    gTasks[taskId].data[2] = GetMultiplier(sRoulette->betSelection[sRoulette->curBallNum]);
+    SetMultiplierSprite(sRoulette->betSelection[sRoulette->curBallNum]);
+
+    if ((gTasks[taskId].data[13] -= sRoulette->minBet) < 0)
+        gTasks[taskId].data[13] = 0;
+
+    SetCreditDigits(gTasks[taskId].data[13]);
+    gTasks[taskId].func = Task_StartSpin;
+}
+
+void Task_HandleBetGridInput(u8 taskId)
+{
+    ProcessBetGridInput(taskId);
+
+    switch (gTasks[taskId].data[1])
+    {
+    case 0:
+        UpdateGridSelectionRect(gTasks[taskId].data[4]);
+        gTasks[taskId].data[1]++;
+        break;
+    case 30:
+        UpdateGridSelectionRect(SELECTION_NONE);
+        gTasks[taskId].data[1]++;
+        break;
+    case 59:
+        gTasks[taskId].data[1] = 0;
+        break;
+    default:
+        gTasks[taskId].data[1]++;
+        break;
+    }
+
+    if (gMain.newKeys & A_BUTTON)
+    {
+        if (sRoulette->hitFlags & sRouletteGridSelections[gTasks[taskId].data[4]].flag)
+        {
+            PlaySE(0x16);
+        }
+        else
+        {
+            m4aSongNumStart(0x5F);
+            gTasks[taskId].func = Task_PlaceBet;
+        }
+    }
+}
+
+void Task_SlideGridOffscreen(u8 taskId)
+{
+    if (gTasks[taskId].data[1]-- > 0)
+    {
+        if (gTasks[taskId].data[1] > 2)
+            gSpriteCoordOffsetX += 2;
+
+        if ((sRoulette->gridX += 4) == 104)
+            gSprites[sRoulette->spriteIds[SPR_MULTIPLIER]].callback = &gPriorityABattleAnimSpriteCallbackDummy;
+    }
+    else
+    {
+        ShowHideGridIcons(TRUE, 0xFF);
+        ShowHideGridBalls(TRUE, 0xFF);
+        gTasks[taskId].func = Task_InitBallRoll;
+        gTasks[taskId].data[1] = 0;
+    }
 }

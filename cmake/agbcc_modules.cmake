@@ -1718,5 +1718,11 @@ add_agbcc_module(ROULETTE roulette
         "UpdateGridSelectionRect=428"
         "UpdateGridSelection=40"
         "Task_StartHandleBetGridInput=68"
-        "Task_SelectFirstEmptySquare=216")
+        "Task_SelectFirstEmptySquare=216"
+        "CanMoveSelectionInDir=196"
+        "ProcessBetGridInput=512"
+        "Task_StartSpin=88"
+        "Task_PlaceBet=124"
+        "Task_HandleBetGridInput=188"
+        "Task_SlideGridOffscreen=144")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
