@@ -347,6 +347,9 @@ extern void EvoDummyFunc(void);
 extern void VBlankCB_EvolutionScene(void);
 extern void CB2_EvolutionSceneUpdate(void);
 extern void VBlankCB_TradeEvolutionScene(void);
+extern void Task_TradeEvolutionScene(u8 taskId);
+extern u8 sAffineAnimPaused;
+extern u8 gTextFlags;
 extern void CB2_TradeEvolutionSceneUpdate(void);
 extern void LoadTradeAnimGfx(void);
 extern void FillBgTilemapBufferRect(u8 bg, u16 tileNum, u8 x, u8 y, u8 width, u8 height, u8 palette);
@@ -1374,4 +1377,67 @@ void CB2_TradeEvolutionSceneLoadGraphics(void)
         SetGpuReg(0, 0x1340);
         break;
     }
+}
+
+void TradeEvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies, u8 preEvoSpriteId, u8 partyId)
+{
+    u8 name[20];
+    u16 currSpecies;
+    u32 personality;
+    u32 trainerId;
+    const struct EvolutionCompressedSpritePaletteCompat *pokePal;
+    u8 id;
+
+    GetMonData(mon, 2, name);
+    StringCopy10(gStringVar1, name);
+    StringCopy(gStringVar2, gSpeciesNames[postEvoSpecies]);
+
+    sAffineAnimPaused = TRUE;
+
+    currSpecies = GetMonData(mon, 11);
+    personality = GetMonData(mon, 0);
+    trainerId = GetMonData(mon, 1);
+
+    sEvoStructPtr = AllocZeroed(sizeof(struct EvoInfoCompat));
+    sEvoStructPtr->preEvoSpriteId = preEvoSpriteId;
+
+    DecompressPicFromTable_2(
+        &gMonFrontPicTable[postEvoSpecies],
+        gMonSpritesGfxPtr->sprites[0],
+        postEvoSpecies);
+    pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
+    LoadCompressedPalette(pokePal->data, 0x120, 0x20);
+
+    SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, 1);
+    gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
+    sEvoStructPtr->postEvoSpriteId = id =
+        CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
+
+    gSprites[id].callback = SpriteCallbackDummy_2;
+    gSprites[id].oam.paletteNum = 2;
+    gSprites[id].invisible = TRUE;
+
+    LoadEvoSparkleSpriteAndPal();
+
+    sEvoStructPtr->evoTaskId = id = CreateTask(Task_TradeEvolutionScene, 0);
+    gTasks[id].data[0] = 0;
+    gTasks[id].data[1] = currSpecies;
+    gTasks[id].data[2] = postEvoSpecies;
+    gTasks[id].data[4] = 1;
+    gTasks[id].data[9] = 0;
+    gTasks[id].data[10] = partyId;
+
+    gBattle_BG0_X = 0;
+    gBattle_BG0_Y = 0;
+    gBattle_BG1_X = 0;
+    gBattle_BG1_Y = 0;
+    gBattle_BG2_X = 0;
+    gBattle_BG2_Y = 0;
+    gBattle_BG3_X = 256;
+    gBattle_BG3_Y = 0;
+
+    gTextFlags |= 2;
+
+    SetVBlankCallback(VBlankCB_TradeEvolutionScene);
+    SetMainCallback2(CB2_TradeEvolutionSceneUpdate);
 }
