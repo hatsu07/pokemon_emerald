@@ -1280,3 +1280,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH2147_AGB_FLASH_LINKER_REPLACEMENT
+
+# BATCH2150_LIBRFU_SIO32ID_LINKER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/librfu.o(.text);"
+    _LIBRFU_SIO32ID_ASM_POS)
+if(_LIBRFU_SIO32ID_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected librfu ASM linker selector missing: ${ASM_BUILD_DIR}/librfu.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/librfu.o(.text);"
+    "${C_BUILD_DIR}/librfu_sio32id.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2150_LIBRFU_SIO32ID_LINKER_REPLACEMENT
