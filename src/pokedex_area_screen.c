@@ -1192,3 +1192,79 @@ void EvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies, u8 c
     m4aMPlayAllStop();
     SetMainCallback2(CB2_EvolutionSceneUpdate);
 }
+
+void CB2_EvolutionSceneLoadGraphics(void)
+{
+    struct EvolutionPokemonCompat *mon;
+    u16 postEvoSpecies;
+    u32 trainerId, personality;
+    const struct EvolutionCompressedSpritePaletteCompat *pokePal;
+    u8 id;
+    u32 zero;
+
+    mon = &gPlayerParty[gTasks[sEvoStructPtr->evoTaskId].data[10]];
+    postEvoSpecies = gTasks[sEvoStructPtr->evoTaskId].data[2];
+    trainerId = GetMonData(mon, 1);
+    personality = GetMonData(mon, 0);
+
+    SetHBlankCallback(0);
+    SetVBlankCallback(0);
+    zero = 0;
+    CpuSet(&zero, (void *)0x06000000, 0x05006000);
+
+    SetGpuReg(0x4C, 0);
+    SetGpuReg(0x40, 0);
+    SetGpuReg(0x44, 0);
+    SetGpuReg(0x42, 0);
+    SetGpuReg(0x46, 0);
+    SetGpuReg(0x48, 0);
+    SetGpuReg(0x4A, 0);
+
+    ResetPaletteFade();
+
+    gBattle_BG0_X = 0;
+    gBattle_BG0_Y = 0;
+    gBattle_BG1_X = 0;
+    gBattle_BG1_Y = 0;
+    gBattle_BG2_X = 0;
+    gBattle_BG2_Y = 0;
+    gBattle_BG3_X = 256;
+    gBattle_BG3_Y = 0;
+
+    gBattleEnvironment = 9;
+
+    InitBattleBgsVideo();
+    LoadBattleTextboxAndBackground();
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+
+    gReservedSpritePaletteCount = 4;
+
+    DecompressPicFromTable_2(
+        &gMonFrontPicTable[postEvoSpecies],
+        gMonSpritesGfxPtr->sprites[2],
+        postEvoSpecies);
+    pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
+    LoadCompressedPalette(pokePal->data, 0x120, 0x20);
+
+    SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, 3);
+    gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
+    sEvoStructPtr->postEvoSpriteId = id =
+        CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
+
+    gSprites[id].callback = SpriteCallbackDummy_2;
+    gSprites[id].oam.paletteNum = 2;
+
+    SetGpuReg(0, 0x1F40);
+
+    SetHBlankCallback(EvoDummyFunc);
+    SetVBlankCallback(VBlankCB_EvolutionScene);
+    SetMainCallback2(CB2_EvolutionSceneUpdate);
+
+    BeginNormalPaletteFade(-1, 0, 16, 0, 0);
+
+    ShowBg(0);
+    ShowBg(1);
+    ShowBg(2);
+    ShowBg(3);
+}
