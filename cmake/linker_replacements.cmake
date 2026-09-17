@@ -1360,3 +1360,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH2166_POKENAV_MENU_HANDLER_LINKER_REPLACEMENT
+
+# BATCH2170_BATTLE_ANIM_SOUND_TASKS_LINKER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/battle_anim_sound_tasks.o(.text);"
+    _BATTLE_ANIM_SOUND_TASKS_ASM_POS)
+if(_BATTLE_ANIM_SOUND_TASKS_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected battle_anim_sound_tasks ASM linker selector missing: ${ASM_BUILD_DIR}/battle_anim_sound_tasks.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/battle_anim_sound_tasks.o(.text);"
+    "${C_BUILD_DIR}/battle_anim_sound_tasks.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2170_BATTLE_ANIM_SOUND_TASKS_LINKER_REPLACEMENT

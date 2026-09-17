@@ -2078,3 +2078,7 @@ add_agbcc_module(POKENAV_MENU_HANDLER pokenav_menu_handler
         "GetCurrentMenuItemId=16"
         "GetHelpBarTextId=16")
 # END BATCH2166_POKENAV_MENU_HANDLER_C_OWNER
+
+# BATCH2170_BATTLE_ANIM_SOUND_TASKS_C_OWNER
+add_agbcc_module(BATTLE_ANIM_SOUND_TASKS battle_anim_sound_tasks)
+# END BATCH2170_BATTLE_ANIM_SOUND_TASKS_C_OWNER
