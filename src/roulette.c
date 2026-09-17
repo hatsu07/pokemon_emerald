@@ -1739,3 +1739,157 @@ bool8 IsHitInBetSelection(u8 gridSquare, u8 betSelection)
 
     return FALSE;
 }
+
+/* Flash the selected roulette-wheel row, column, or square. */
+#define NUM_ROULETTE_SLOTS_FLASH_COMPAT 12
+#define NUM_BOARD_COLORS_FLASH_COMPAT 3
+
+#define COL_WYNAUT_FLASH_COMPAT 1
+#define COL_AZURILL_FLASH_COMPAT 2
+#define COL_SKITTY_FLASH_COMPAT 3
+#define COL_MAKUHITA_FLASH_COMPAT 4
+#define ROW_ORANGE_FLASH_COMPAT 5
+#define ROW_GREEN_FLASH_COMPAT 10
+#define ROW_PURPLE_FLASH_COMPAT 15
+
+#define SPR_WHEEL_ICON_ORANGE_WYNAUT_COMPAT 7
+#define SPR_WHEEL_ICON_GREEN_AZURILL_COMPAT 8
+#define SPR_WHEEL_ICON_PURPLE_SKITTY_COMPAT 9
+#define SPR_WHEEL_ICON_ORANGE_MAKUHITA_COMPAT 10
+
+#define F_FLASH_ICON_FLAG_COMPAT (1 << 13)
+#define GET_COL_FLASH_COMPAT(selectionId) ((selectionId) % 5)
+#define GET_ROW_IDX_FLASH_COMPAT(selectionId) ((selectionId) / 5 - 1)
+#define PLTT_ID_FLASH_COMPAT(paletteNum) ((paletteNum) << 4)
+
+extern const struct RouletteFlashSettings sRouletteFlashDataPokeIcons[];
+
+void FlashSelectionOnWheel(u8 selectionId)
+{
+    u16 flashFlags = 0;
+    u8 numSelected;
+    u16 palOffset;
+    u8 i;
+
+    switch (selectionId)
+    {
+    case ROW_ORANGE_FLASH_COMPAT:
+    case ROW_GREEN_FLASH_COMPAT:
+    case ROW_PURPLE_FLASH_COMPAT:
+        for (i = selectionId + 1; i < selectionId + 5; i++)
+        {
+            if (!(sRoulette->hitFlags & sRouletteGridSelections[i].flag))
+                flashFlags |= sRouletteGridSelections[i].flashFlags;
+        }
+
+        RouletteFlash_Enable(
+            &sRoulette->flashUtil,
+            flashFlags &= ~F_FLASH_ICON_FLAG_COMPAT);
+        break;
+
+    default:
+    {
+        struct RouletteFlashSettings iconFlash[NUM_BOARD_COLORS_FLASH_COMPAT];
+
+        memcpy(
+            iconFlash,
+            sRouletteFlashDataPokeIcons,
+            sizeof(iconFlash));
+
+        if (selectionId >= COL_WYNAUT_FLASH_COMPAT
+         && selectionId <= COL_MAKUHITA_FLASH_COMPAT)
+            numSelected = NUM_BOARD_COLORS_FLASH_COMPAT;
+        else
+            numSelected = 1;
+
+        palOffset = GET_ROW_IDX_FLASH_COMPAT(selectionId);
+
+        switch (GET_COL_FLASH_COMPAT(selectionId))
+        {
+        case COL_WYNAUT_FLASH_COMPAT:
+            palOffset = PLTT_ID_FLASH_COMPAT(
+                gSprites[
+                    sRoulette->spriteIds[
+                        SPR_WHEEL_ICON_ORANGE_WYNAUT_COMPAT]].oam.paletteNum);
+            break;
+
+        case COL_AZURILL_FLASH_COMPAT:
+            palOffset = PLTT_ID_FLASH_COMPAT(
+                gSprites[
+                    sRoulette->spriteIds[
+                        SPR_WHEEL_ICON_GREEN_AZURILL_COMPAT]].oam.paletteNum);
+            break;
+
+        case COL_SKITTY_FLASH_COMPAT:
+            palOffset = PLTT_ID_FLASH_COMPAT(
+                gSprites[
+                    sRoulette->spriteIds[
+                        SPR_WHEEL_ICON_PURPLE_SKITTY_COMPAT]].oam.paletteNum);
+            break;
+
+        case COL_MAKUHITA_FLASH_COMPAT:
+            palOffset = PLTT_ID_FLASH_COMPAT(
+                gSprites[
+                    sRoulette->spriteIds[
+                        SPR_WHEEL_ICON_ORANGE_MAKUHITA_COMPAT]].oam.paletteNum);
+            break;
+        }
+
+        if (numSelected == 1)
+        {
+            if (!(sRoulette->hitFlags
+                & sRouletteGridSelections[selectionId].flag))
+            {
+                iconFlash[
+                    GET_ROW_IDX_FLASH_COMPAT(selectionId)].paletteOffset
+                    += palOffset;
+
+                RouletteFlash_Add(
+                    &sRoulette->flashUtil,
+                    NUM_ROULETTE_SLOTS_FLASH_COMPAT + 1,
+                    &iconFlash[
+                        GET_ROW_IDX_FLASH_COMPAT(selectionId)]);
+            }
+            else
+            {
+                break;
+            }
+        }
+        else
+        {
+            for (i = 0; i < NUM_BOARD_COLORS_FLASH_COMPAT; i++)
+            {
+                u8 columnSlotId = i * 5 + selectionId + 5;
+
+                if (!(sRoulette->hitFlags
+                    & sRouletteGridSelections[columnSlotId].flag))
+                {
+                    iconFlash[
+                        GET_ROW_IDX_FLASH_COMPAT(columnSlotId)].paletteOffset
+                        += palOffset;
+
+                    RouletteFlash_Add(
+                        &sRoulette->flashUtil,
+                        i + NUM_ROULETTE_SLOTS_FLASH_COMPAT + 1,
+                        &iconFlash[
+                            GET_ROW_IDX_FLASH_COMPAT(columnSlotId)]);
+
+                    if (numSelected == 3)
+                        flashFlags =
+                            sRouletteGridSelections[columnSlotId].flashFlags;
+
+                    numSelected--;
+                }
+            }
+
+            if (numSelected != 2)
+                flashFlags = 0;
+        }
+
+        RouletteFlash_Enable(
+            &sRoulette->flashUtil,
+            flashFlags |= sRouletteGridSelections[selectionId].flashFlags);
+        break;
+    }
+    }
+}

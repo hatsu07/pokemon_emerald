@@ -1745,5 +1745,6 @@ add_agbcc_module(ROULETTE roulette
         "ResetBallDataForNewSpin=124"
         "ResetHits=96"
         "RecordHit=280"
-        "IsHitInBetSelection=156")
+        "IsHitInBetSelection=156"
+        "FlashSelectionOnWheel=632")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
