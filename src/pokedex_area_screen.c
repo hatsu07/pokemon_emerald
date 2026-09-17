@@ -273,6 +273,7 @@ struct EvolutionPokemonCompat
 
 extern struct EvolutionPokemonCompat gPlayerParty[];
 extern void EvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies, u8 canStopEvo, u8 partyId);
+extern void SetMainCallback2(void (*callback)(void));
 extern void LoadAreaUnknownGraphics(void);
 extern void CreateAreaUnknownSprites(void);
 extern void BeginNormalPaletteFade(u32 selectedPalettes, s32 delay, s32 startY, s32 targetY, u16 blendColor);
@@ -994,4 +995,15 @@ void Task_BeginEvolutionScene(u8 taskId)
         }
         break;
     }
+}
+
+void BeginEvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies, u8 canStopEvo, u8 partyId)
+{
+    u8 taskId = CreateTask(Task_BeginEvolutionScene, 0);
+
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].data[2] = postEvoSpecies;
+    gTasks[taskId].data[3] = canStopEvo;
+    gTasks[taskId].data[10] = partyId;
+    SetMainCallback2(CB2_BeginEvolutionScene);
 }

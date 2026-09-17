@@ -3,43 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start BeginEvolutionScene
-BeginEvolutionScene:
-	push {r4, r5, r6, lr}
-	adds r4, r1, #0
-	adds r5, r2, #0
-	adds r6, r3, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r6, r6, #0x18
-	lsrs r6, r6, #0x18
-	ldr r0, _0813DB84
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0813DB88
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	movs r0, #0
-	strh r0, [r1, #8]
-	strh r4, [r1, #0xc]
-	strh r5, [r1, #0xe]
-	strh r6, [r1, #0x1c]
-	ldr r0, _0813DB8C
-	bl SetMainCallback2
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0813DB84: .4byte Task_BeginEvolutionScene
-_0813DB88: .4byte gTasks
-_0813DB8C: .4byte CB2_BeginEvolutionScene
-	thumb_func_end BeginEvolutionScene
 
 	thumb_func_start EvolutionScene
 EvolutionScene:
