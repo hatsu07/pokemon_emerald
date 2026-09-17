@@ -2082,3 +2082,12 @@ add_agbcc_module(POKENAV_MENU_HANDLER pokenav_menu_handler
 # BATCH2170_BATTLE_ANIM_SOUND_TASKS_C_OWNER
 add_agbcc_module(BATTLE_ANIM_SOUND_TASKS battle_anim_sound_tasks)
 # END BATCH2170_BATTLE_ANIM_SOUND_TASKS_C_OWNER
+
+# BATCH2174_DIGIT_OBJ_UTIL_C_OWNER
+add_agbcc_module(DIGIT_OBJ_UTIL digit_obj_util
+    SYMBOL_SIZES
+        "DigitObjUtil_Init=116"
+        "DigitObjUtil_PrintNumOn=108"
+        "DrawNumObjsMinusInFront=348"
+        "CB2_UnusedBattleInit=16")
+# END BATCH2174_DIGIT_OBJ_UTIL_C_OWNER

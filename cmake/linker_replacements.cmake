@@ -1376,3 +1376,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH2170_BATTLE_ANIM_SOUND_TASKS_LINKER_REPLACEMENT
+
+# BATCH2174_DIGIT_OBJ_UTIL_LINKER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/digit_obj_util.o(.text);"
+    _DIGIT_OBJ_UTIL_ASM_POS)
+if(_DIGIT_OBJ_UTIL_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected digit_obj_util ASM linker selector missing: ${ASM_BUILD_DIR}/digit_obj_util.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/digit_obj_util.o(.text);"
+    "${C_BUILD_DIR}/digit_obj_util.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2174_DIGIT_OBJ_UTIL_LINKER_REPLACEMENT
