@@ -265,6 +265,14 @@ extern const u8 gPokedexAreaScreenAreaUnknown_Gfx[];
 extern void LZ77UnCompWram(const void *src, void *dest);
 extern void UpdatePaletteFade(void);
 extern void RunTasks(void);
+
+struct EvolutionPokemonCompat
+{
+    u8 raw[100];
+};
+
+extern struct EvolutionPokemonCompat gPlayerParty[];
+extern void EvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies, u8 canStopEvo, u8 partyId);
 extern void LoadAreaUnknownGraphics(void);
 extern void CreateAreaUnknownSprites(void);
 extern void BeginNormalPaletteFade(u32 selectedPalettes, s32 delay, s32 startY, s32 targetY, u16 blendColor);
@@ -957,4 +965,33 @@ void CB2_BeginEvolutionScene(void)
 {
     UpdatePaletteFade();
     RunTasks();
+}
+
+void Task_BeginEvolutionScene(u8 taskId)
+{
+    struct EvolutionPokemonCompat *mon = 0;
+
+    switch (gTasks[taskId].data[0])
+    {
+    case 0:
+        BeginNormalPaletteFade(-1, 0, 0, 16, 0);
+        gTasks[taskId].data[0]++;
+        break;
+    case 1:
+        if (!gPaletteFade.active)
+        {
+            u16 postEvoSpecies;
+            u8 canStopEvo;
+            u8 partyId;
+
+            mon = &gPlayerParty[gTasks[taskId].data[10]];
+            postEvoSpecies = gTasks[taskId].data[2];
+            canStopEvo = gTasks[taskId].data[3];
+            partyId = gTasks[taskId].data[10];
+
+            DestroyTask(taskId);
+            EvolutionScene(mon, postEvoSpecies, canStopEvo, partyId);
+        }
+        break;
+    }
 }
