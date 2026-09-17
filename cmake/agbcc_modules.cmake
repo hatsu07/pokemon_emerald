@@ -1767,5 +1767,6 @@ add_agbcc_module(ROULETTE roulette
         "ShowHideGridBalls=280"
         "ShowHideWinSlotCursor=148"
         "CreateWheelIconSprites=156"
-        "SpriteCB_WheelIcon=148")
+        "SpriteCB_WheelIcon=148"
+        "Roulette_CreateInterfaceSprites=512")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B

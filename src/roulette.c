@@ -2790,3 +2790,123 @@ void SpriteCB_WheelIcon(struct SpriteCompat *sprite)
     gOamMatrices[matrixNum].b = sin;
     gOamMatrices[matrixNum].c = -sin;
 }
+
+/* Roulette interface sprite construction. */
+#define NUM_INTERFACE_SHEETS_COMPAT 5
+#define MAX_COIN_DIGITS_COMPAT 4
+#define BALLS_PER_ROUND_INTERFACE_COMPAT 6
+#define SPR_CREDIT_COMPAT 20
+#define SPR_CREDIT_DIGITS_COMPAT 21
+#define SPR_MULTIPLIER_INTERFACE_COMPAT 25
+#define SPR_BALL_COUNTER_INTERFACE_COMPAT 26
+#define SPR_WIN_SLOT_CURSOR_INTERFACE_COMPAT 48
+
+extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetsInterface[];
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplateCredit;
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplateCreditDigit;
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplateMultiplier;
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplateBallCounter;
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplateCursor;
+
+void Roulette_CreateInterfaceSprites(void)
+{
+    u8 i;
+
+    for (i = 0; i < NUM_INTERFACE_SHEETS_COMPAT; i++)
+    {
+        struct SpriteSheetCompat sheet;
+
+        LZ77UnCompWram(
+            sRouletteSpriteSheetsInterface[i].data,
+            gDecompressionBuffer);
+        sheet.data = gDecompressionBuffer;
+        sheet.size = sRouletteSpriteSheetsInterface[i].size;
+        sheet.tag = sRouletteSpriteSheetsInterface[i].tag;
+        LoadSpriteSheet(&sheet);
+    }
+
+    sRoulette->spriteIds[SPR_CREDIT_COMPAT] =
+        CreateSprite(
+            &sRouletteSpriteTemplateCredit,
+            208,
+            16,
+            4);
+    gSprites[
+        sRoulette->spriteIds[SPR_CREDIT_COMPAT]]
+        .animPaused = TRUE;
+
+    for (i = 0; i < MAX_COIN_DIGITS_COMPAT; i++)
+    {
+        sRoulette->spriteIds[
+            i + SPR_CREDIT_DIGITS_COMPAT]
+            = CreateSprite(
+                &sRouletteSpriteTemplateCreditDigit,
+                i * 8 + 196,
+                24,
+                0);
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_CREDIT_DIGITS_COMPAT]]
+            .invisible = TRUE;
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_CREDIT_DIGITS_COMPAT]]
+            .animPaused = TRUE;
+    }
+
+    sRoulette->spriteIds[SPR_MULTIPLIER_INTERFACE_COMPAT] =
+        CreateSprite(
+            &sRouletteSpriteTemplateMultiplier,
+            120,
+            68,
+            4);
+    gSprites[
+        sRoulette->spriteIds[
+            SPR_MULTIPLIER_INTERFACE_COMPAT]]
+        .animPaused = TRUE;
+
+    for (i = 0; i < BALLS_PER_ROUND_INTERFACE_COMPAT / 2; i++)
+    {
+        sRoulette->spriteIds[
+            i + SPR_BALL_COUNTER_INTERFACE_COMPAT]
+            = CreateSprite(
+                &sRouletteSpriteTemplateBallCounter,
+                i * 16 + 192,
+                36,
+                4);
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_BALL_COUNTER_INTERFACE_COMPAT]]
+            .invisible = TRUE;
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_BALL_COUNTER_INTERFACE_COMPAT]]
+            .animPaused = TRUE;
+    }
+
+    sRoulette->spriteIds[SPR_WIN_SLOT_CURSOR_INTERFACE_COMPAT] =
+        CreateSprite(
+            &sRouletteSpriteTemplateCursor,
+            152,
+            96,
+            9);
+
+    gSprites[
+        sRoulette->spriteIds[
+            SPR_WIN_SLOT_CURSOR_INTERFACE_COMPAT]]
+        .oam.priority = 1;
+
+    gSprites[
+        sRoulette->spriteIds[
+            SPR_WIN_SLOT_CURSOR_INTERFACE_COMPAT]]
+        .animPaused = TRUE;
+
+    gSprites[
+        sRoulette->spriteIds[
+            SPR_WIN_SLOT_CURSOR_INTERFACE_COMPAT]]
+        .invisible = TRUE;
+}
