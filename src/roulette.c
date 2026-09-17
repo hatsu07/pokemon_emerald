@@ -101,7 +101,9 @@ struct RouletteTable
     u16 shroomishFallSlowdown;
     u8 filler0E[2];
     u16 taillowBaseDropDelay;
-    u8 filler12[6];
+    u16 taillowRightStartAngle;
+    u16 taillowLeftStartAngle;
+    u8 filler16[2];
     u16 ballSpeed;
     u16 baseTravelDist;
     f32 var1C;
@@ -4590,3 +4592,58 @@ void SpriteCB_TaillowShadow_FlyIn(struct SpriteCompat *sprite)
 #undef SE_FALL_TAILLOW_COMPAT
 #undef SE_TAILLOW_WING_FLAP_COMPAT
 #undef SPR_CLEAR_MON_SHADOW_1_TAILLOW_COMPAT
+
+/* Roulette Taillow approach controller. */
+#define sStuckOnWheelLeft data[0]
+#define sBallAngle data[3]
+#define sMonSpriteId data[4]
+#define sMonShadowSpriteId data[6]
+
+void SpriteCB_Taillow(struct SpriteCompat *sprite)
+{
+    if (sRoulette->ball->sStuckOnWheelLeft == FALSE)
+    {
+        if (sRoulette->ball->sBallAngle
+         == sRouletteTables[
+                sRoulette->tableId].taillowRightStartAngle + 90)
+        {
+            gSprites[
+                sprite->sMonShadowSpriteId].data[1] = 52;
+            gSprites[
+                sprite->sMonSpriteId].data[1] = 52;
+        }
+        else
+        {
+            return;
+        }
+    }
+    else
+    {
+        if (sRoulette->ball->sBallAngle
+         == sRouletteTables[
+                sRoulette->tableId].taillowLeftStartAngle + 270)
+        {
+            gSprites[
+                sprite->sMonShadowSpriteId].data[1] = 46;
+            gSprites[
+                sprite->sMonSpriteId].data[1] = 46;
+        }
+        else
+        {
+            return;
+        }
+    }
+
+    gSprites[
+        sprite->sMonShadowSpriteId].callback =
+        SpriteCB_TaillowShadow_FlyIn;
+    gSprites[
+        sprite->sMonSpriteId].callback =
+        SpriteCB_Taillow_FlyIn;
+    m4aSongNumStart(0x2B);
+}
+
+#undef sMonShadowSpriteId
+#undef sMonSpriteId
+#undef sBallAngle
+#undef sStuckOnWheelLeft

@@ -1806,5 +1806,6 @@ add_agbcc_module(ROULETTE roulette
         "SpriteCB_Taillow_FlyAway=128"
         "SpriteCB_Taillow_PickUpBall=168"
         "SpriteCB_Taillow_FlyIn=320"
-        "SpriteCB_TaillowShadow_FlyIn=124")
+        "SpriteCB_TaillowShadow_FlyIn=124"
+        "SpriteCB_Taillow=192")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
