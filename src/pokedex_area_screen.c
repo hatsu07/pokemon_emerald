@@ -263,6 +263,8 @@ extern const struct SpriteTemplateCompat sAreaUnknownSpriteTemplate;
 extern const u8 gPokedexAreaScreenAreaUnknown_Gfx[];
 
 extern void LZ77UnCompWram(const void *src, void *dest);
+extern void UpdatePaletteFade(void);
+extern void RunTasks(void);
 extern void LoadAreaUnknownGraphics(void);
 extern void CreateAreaUnknownSprites(void);
 extern void BeginNormalPaletteFade(u32 selectedPalettes, s32 delay, s32 startY, s32 targetY, u16 blendColor);
@@ -949,4 +951,10 @@ void CreateAreaUnknownSprites(void)
             }
         }
     }
+}
+
+void CB2_BeginEvolutionScene(void)
+{
+    UpdatePaletteFade();
+    RunTasks();
 }

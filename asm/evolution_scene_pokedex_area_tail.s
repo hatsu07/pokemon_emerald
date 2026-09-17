@@ -3,15 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start CB2_BeginEvolutionScene
-CB2_BeginEvolutionScene:
-	push {lr}
-	bl UpdatePaletteFade
-	bl RunTasks
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_BeginEvolutionScene
 
 	thumb_func_start Task_BeginEvolutionScene
 Task_BeginEvolutionScene:
