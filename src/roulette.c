@@ -3692,3 +3692,51 @@ void SpriteCB_UnstickBall(struct SpriteCompat *sprite)
 #undef sBallDistToCenter
 #undef sBallAngle
 #undef sStuckOnWheelLeft
+
+/* Roulette roll callback: try the adjacent slot after a blocked landing. */
+#define sStillStuck data[0]
+#define sBallWheelAngle data[6]
+#define sBallDistToCenter data[4]
+
+void SetBallStuck(struct SpriteCompat *sprite);
+
+#define LandBallCompat()                                                        \
+{                                                                               \
+    sRoulette->ballState = 0xFF;                                                \
+    sRoulette->ballRolling = FALSE;                                             \
+    StartSpriteAnim(sprite, sprite->animCmdIndex + 3);                           \
+    UpdateSlotBelowBall(sprite);                                                 \
+    sprite->sBallDistToCenter = 30;                                              \
+    UpdateBallRelativeWheelAngle(sprite);                                        \
+    sprite->sBallWheelAngle =                                                    \
+        (sprite->sBallWheelAngle / 30) * 30 + 15;                               \
+    sprite->callback = SpriteCB_BallLandInSlot;                                  \
+    m4aSongNumStartOrChange(0x47);                                               \
+}
+
+void SpriteCB_RollBall_TryLandAdjacent(struct SpriteCompat *sprite)
+{
+    UpdateBallPos(sprite);
+
+    if (sprite->data[2]-- == 16)
+        sRoulette->ballFallSpeed *= -1.0f;
+
+    if (sprite->data[2] == 0)
+    {
+        if (!sprite->sStillStuck)
+        {
+            LandBallCompat()
+        }
+        else
+        {
+            sprite->animPaused = TRUE;
+            m4aSongNumStart(0x38);
+            SetBallStuck(sprite);
+        }
+    }
+}
+
+#undef LandBallCompat
+#undef sBallDistToCenter
+#undef sBallWheelAngle
+#undef sStillStuck

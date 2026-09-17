@@ -2,96 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start prev_quest_read_x24_hm_usage
-prev_quest_read_x24_hm_usage:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl UpdateBallPos
-	ldrh r0, [r5, #0x32]
-	subs r0, #1
-	strh r0, [r5, #0x32]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0xf
-	bne _0814429A
-	ldr r0, _08144304
-	ldr r4, [r0]
-	adds r4, #0x98
-	ldr r0, [r4]
-	ldr r1, _08144308
-	bl __mulsf3
-	str r0, [r4]
-_0814429A:
-	movs r1, #0x32
-	ldrsh r0, [r5, r1]
-	cmp r0, #0
-	bne _08144328
-	movs r1, #0x2e
-	ldrsh r0, [r5, r1]
-	cmp r0, #0
-	bne _08144310
-	ldr r2, _08144304
-	ldr r0, [r2]
-	adds r0, #0x7d
-	movs r1, #0xff
-	strb r1, [r0]
-	ldr r2, [r2]
-	ldrb r1, [r2, #3]
-	movs r0, #0x7f
-	ands r0, r1
-	strb r0, [r2, #3]
-	adds r0, r5, #0
-	adds r0, #0x2b
-	ldrb r1, [r0]
-	adds r1, #3
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r5, #0
-	bl StartSpriteAnim
-	adds r0, r5, #0
-	bl UpdateSlotBelowBall
-	movs r0, #0x1e
-	strh r0, [r5, #0x36]
-	adds r0, r5, #0
-	bl UpdateBallRelativeWheelAngle
-	movs r1, #0x3a
-	ldrsh r0, [r5, r1]
-	movs r1, #0x1e
-	bl __divsi3
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	lsls r1, r0, #4
-	subs r1, r1, r0
-	lsls r1, r1, #1
-	adds r1, #0xf
-	strh r1, [r5, #0x3a]
-	ldr r0, _0814430C
-	str r0, [r5, #0x1c]
-	movs r0, #0x47
-	bl m4aSongNumStartOrChange
-	b _08144328
-	.align 2, 0
-_08144304: .4byte sRoulette
-_08144308: .4byte 0xBF800000
-_0814430C: .4byte SpriteCB_BallLandInSlot
-_08144310:
-	adds r0, r5, #0
-	adds r0, #0x2c
-	ldrb r1, [r0]
-	movs r2, #0x40
-	orrs r1, r2
-	strb r1, [r0]
-	movs r0, #0x38
-	bl m4aSongNumStart
-	adds r0, r5, #0
-	bl SetBallStuck
-_08144328:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end prev_quest_read_x24_hm_usage
-
 	thumb_func_start SpriteCB_RollBall_TryLand
 SpriteCB_RollBall_TryLand:
 	push {r4, r5, r6, r7, lr}
@@ -295,7 +205,7 @@ _081444C4:
 	.align 2, 0
 _081444D0: .4byte 0xBFC00000
 _081444D4: .4byte 0x3DAE147B
-_081444D8: .4byte prev_quest_read_x24_hm_usage
+_081444D8: .4byte SpriteCB_RollBall_TryLandAdjacent
 	thumb_func_end SpriteCB_RollBall_TryLand
 
 	thumb_func_start SpriteCB_RollBall_Slow

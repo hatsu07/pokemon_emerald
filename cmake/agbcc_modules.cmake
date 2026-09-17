@@ -1788,5 +1788,6 @@ add_agbcc_module(ROULETTE roulette
         "SpriteCB_UnstickBall_TaillowDrop=172"
         "SpriteCB_UnstickBall_TaillowPickUp=216"
         "SpriteCB_UnstickBall_Taillow=64"
-        "SpriteCB_UnstickBall=64")
+        "SpriteCB_UnstickBall=64"
+        "SpriteCB_RollBall_TryLandAdjacent=188")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
