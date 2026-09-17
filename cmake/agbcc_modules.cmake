@@ -1714,5 +1714,9 @@ add_agbcc_module(ROULETTE roulette
         "Task_StartPlaying=108"
         "Task_AskKeepPlaying=84"
         "Task_ContinuePlaying=44"
-        "Task_StopPlaying=36")
+        "Task_StopPlaying=36"
+        "UpdateGridSelectionRect=428"
+        "UpdateGridSelection=40"
+        "Task_StartHandleBetGridInput=68"
+        "Task_SelectFirstEmptySquare=216")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B

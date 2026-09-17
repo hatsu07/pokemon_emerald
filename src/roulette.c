@@ -586,3 +586,123 @@ void Task_StopPlaying(u8 taskId)
     DestroyTask(sRoulette->spinTaskId);
     ExitRoulette(taskId);
 }
+
+/* Grid selection setup. */
+#define SELECTION_NONE 0
+#define COL_MAKUHITA 4
+#define ROW_ORANGE 5
+#define SQU_ORANGE_WYNAUT 6
+#define SQU_ORANGE_MAKUHITA 9
+#define ROW_GREEN 10
+#define SQU_GREEN_WYNAUT 11
+#define SQU_GREEN_MAKUHITA 14
+#define ROW_PURPLE 15
+
+#define GET_COL(selectionId) ((selectionId) % 5)
+#define GET_ROW(selectionId) ((selectionId) / 5 * 5)
+
+struct GridSelectionCompat
+{
+    u8 spriteIdOffset;
+    u8 baseMultiplier:4;
+    u8 column:4;
+    u8 row;
+    u8 x;
+    u8 y;
+    u8 var05;
+    u8 tilemapOffset;
+    u8 filler7;
+    u32 flag;
+    u32 inSelectionFlags;
+    u16 flashFlags;
+    u16 filler12;
+};
+
+typedef char GridSelectionCompatSizeCheck[(sizeof(struct GridSelectionCompat) == 0x14) ? 1 : -1];
+
+extern const struct GridSelectionCompat sRouletteGridSelections[];
+
+void FillTilemapRect(u16 *dest, u16 value, u8 left, u8 top, u8 width, u8 height);
+void SetTilemapRect(u16 *dest, const u16 *src, u8 left, u8 top, u8 width, u8 height);
+void FlashSelectionOnWheel(u8 selectionId);
+void Task_HandleBetGridInput(u8 taskId);
+void Task_StartHandleBetGridInput(u8 taskId);
+
+void UpdateGridSelectionRect(u8 selectionId)
+{
+    u8 temp0;
+    u8 temp1;
+
+    switch (selectionId)
+    {
+    case SELECTION_NONE:
+        FillTilemapRect(&sRoulette->tilemapBuffers[0][0], 0, 14, 7, 16, 13);
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        temp0 = selectionId * 3 + 14;
+        FillTilemapRect(&sRoulette->tilemapBuffers[0][0], 0, 14, 7, 16, 13);
+        SetTilemapRect(&sRoulette->tilemapBuffers[0][0], &sRoulette->gridTilemap[281], temp0, 7, 3, 13);
+        break;
+    case ROW_ORANGE:
+    case ROW_GREEN:
+    case ROW_PURPLE:
+        temp1 = (selectionId - 1) / 5 * 3 + 10;
+        FillTilemapRect(&sRoulette->tilemapBuffers[0][0], 0, 14, 7, 16, 13);
+        SetTilemapRect(&sRoulette->tilemapBuffers[0][0], &sRoulette->gridTilemap[320], 14, temp1, 16, 3);
+        break;
+    default:
+        temp0 = GET_COL(selectionId) * 3 + 14;
+        temp1 = (selectionId - 1) / 5 * 3 + 7;
+        FillTilemapRect(&sRoulette->tilemapBuffers[0][0], 0, 14, 7, 16, 13);
+        SetTilemapRect(&sRoulette->tilemapBuffers[0][0], &sRoulette->gridTilemap[272], temp0, temp1, 3, 3);
+        break;
+    }
+}
+
+void UpdateGridSelection(u8 taskId)
+{
+    SetMultiplierSprite(gTasks[taskId].data[4]);
+    UpdateGridSelectionRect(gTasks[taskId].data[4]);
+}
+
+void Task_StartHandleBetGridInput(u8 taskId)
+{
+    sRoulette->selectionRectDrawState = SELECT_STATE_DRAW;
+    UpdateGridSelectionRect(gTasks[taskId].data[4]);
+    sRoulette->wheelDelay = 2;
+    sRoulette->wheelDelayTimer = 0;
+    gTasks[taskId].func = Task_HandleBetGridInput;
+}
+
+void Task_SelectFirstEmptySquare(u8 taskId)
+{
+    s16 i;
+
+    if (sRoulette->hitFlags & (1 << ROW_ORANGE))
+    {
+        for (i = SQU_GREEN_WYNAUT; i < SQU_GREEN_MAKUHITA; i++)
+        {
+            if (!(sRoulette->hitFlags & sRouletteGridSelections[i].flag))
+                break;
+        }
+    }
+    else
+    {
+        for (i = SQU_ORANGE_WYNAUT; i <= SQU_ORANGE_MAKUHITA; i++)
+        {
+            if (!(sRoulette->hitFlags & sRouletteGridSelections[i].flag))
+                break;
+        }
+    }
+
+    gTasks[taskId].data[4] = i;
+    ResetBallDataForNewSpin(taskId);
+    DrawGridBackground(gTasks[taskId].data[4]);
+    SetMultiplierSprite(gTasks[taskId].data[4]);
+    FlashSelectionOnWheel(gTasks[taskId].data[4]);
+    gTasks[taskId].data[1] = 0;
+    gTasks[taskId].func = Task_StartHandleBetGridInput;
+}
