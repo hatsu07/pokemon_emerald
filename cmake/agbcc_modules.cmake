@@ -1389,6 +1389,21 @@ add_agbcc_module(SCRIPT_CONTEXT_TAIL script_context_tail SOURCE script DEFINES S
         "ScriptContext2_RunNewScript=56"
 )
 # END MATCHING AGBCC SCRIPT SCRIPT_CONTEXT_TAIL BATCH2073
+# BEGIN MATCHING AGBCC SCRIPT SCRIPT_MAP_DISPATCH BATCH2073
+add_agbcc_module(SCRIPT_MAP_DISPATCH script_map_dispatch SOURCE script DEFINES SCRIPT_MAP_DISPATCH
+    SYMBOL_SIZES
+        "MapHeaderGetScriptTable=64"
+        "MapHeaderRunScriptType=24"
+        "MapHeaderCheckScriptTable=96"
+        "RunOnLoadMapScript=12"
+        "RunOnTransitionMapScript=12"
+        "RunOnResumeMapScript=12"
+        "RunOnReturnToFieldMapScript=12"
+        "RunOnDiveWarpMapScript=12"
+        "TryRunOnFrameMapScript=28"
+        "TryRunOnWarpIntoMapScript=20"
+)
+# END MATCHING AGBCC SCRIPT SCRIPT_MAP_DISPATCH BATCH2073
 
 # BEGIN MATCHING AGBCC CONTEST GET_STAR_TILE_OFFSET BATCH425
 add_agbcc_module(CONTEST_GET_STAR_TILE_OFFSET contest_get_star_tile_offset)

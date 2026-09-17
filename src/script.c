@@ -434,3 +434,146 @@ void ScriptContext2_RunNewScript(const u8 *ptr)
 #undef TRUE
 #undef FALSE
 #endif /* SCRIPT_CONTEXT_TAIL */
+
+#if defined(SCRIPT_MAP_DISPATCH)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef u8 bool8;
+
+#define FALSE 0
+#define TRUE 1
+#define NULL ((void *)0)
+
+#define MAP_SCRIPT_ON_LOAD 1
+#define MAP_SCRIPT_ON_FRAME_TABLE 2
+#define MAP_SCRIPT_ON_TRANSITION 3
+#define MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE 4
+#define MAP_SCRIPT_ON_RESUME 5
+#define MAP_SCRIPT_ON_DIVE_WARP 6
+#define MAP_SCRIPT_ON_RETURN_TO_FIELD 7
+
+struct MapHeaderScriptCompat
+{
+    u8 pad00[8];
+    const u8 *mapScripts;
+};
+
+extern struct MapHeaderScriptCompat gMapHeader;
+
+u16 VarGet(u16 id);
+void ScriptContext1_SetupScript(const u8 *ptr);
+void ScriptContext2_RunNewScript(const u8 *ptr);
+
+#define READ_PTR_ADD(ptr) \
+    ((u32)(ptr)[0] + ((u32)(ptr)[1] << 8) + \
+     ((u32)(ptr)[2] << 16) + ((u32)(ptr)[3] << 24))
+
+u8 *MapHeaderGetScriptTable(u8 tag)
+{
+    const u8 *mapScripts = gMapHeader.mapScripts;
+
+    if (!mapScripts)
+        return NULL;
+
+    while (1)
+    {
+        if (!*mapScripts)
+            return NULL;
+        if (*mapScripts == tag)
+        {
+            mapScripts++;
+            return (u8 *)READ_PTR_ADD(mapScripts);
+        }
+        mapScripts += 5;
+    }
+}
+
+void MapHeaderRunScriptType(u8 tag)
+{
+    u8 *ptr = MapHeaderGetScriptTable(tag);
+    if (ptr)
+        ScriptContext2_RunNewScript(ptr);
+}
+
+u8 *MapHeaderCheckScriptTable(u8 tag)
+{
+    u8 *ptr = MapHeaderGetScriptTable(tag);
+
+    if (!ptr)
+        return NULL;
+
+    while (1)
+    {
+        u16 varIndex1;
+        u16 varIndex2;
+
+        varIndex1 = ptr[0] | (ptr[1] << 8);
+        if (!varIndex1)
+            return NULL;
+        ptr += 2;
+
+        varIndex2 = ptr[0] | (ptr[1] << 8);
+        ptr += 2;
+
+        if (VarGet(varIndex1) == VarGet(varIndex2))
+            return (u8 *)READ_PTR_ADD(ptr);
+        ptr += 4;
+    }
+}
+
+void RunOnLoadMapScript(void)
+{
+    MapHeaderRunScriptType(MAP_SCRIPT_ON_LOAD);
+}
+
+void RunOnTransitionMapScript(void)
+{
+    MapHeaderRunScriptType(MAP_SCRIPT_ON_TRANSITION);
+}
+
+void RunOnResumeMapScript(void)
+{
+    MapHeaderRunScriptType(MAP_SCRIPT_ON_RESUME);
+}
+
+void RunOnReturnToFieldMapScript(void)
+{
+    MapHeaderRunScriptType(MAP_SCRIPT_ON_RETURN_TO_FIELD);
+}
+
+void RunOnDiveWarpMapScript(void)
+{
+    MapHeaderRunScriptType(MAP_SCRIPT_ON_DIVE_WARP);
+}
+
+bool8 TryRunOnFrameMapScript(void)
+{
+    u8 *ptr = MapHeaderCheckScriptTable(MAP_SCRIPT_ON_FRAME_TABLE);
+
+    if (!ptr)
+        return FALSE;
+
+    ScriptContext1_SetupScript(ptr);
+    return TRUE;
+}
+
+void TryRunOnWarpIntoMapScript(void)
+{
+    u8 *ptr = MapHeaderCheckScriptTable(MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE);
+    if (ptr)
+        ScriptContext2_RunNewScript(ptr);
+}
+
+#undef READ_PTR_ADD
+#undef MAP_SCRIPT_ON_RETURN_TO_FIELD
+#undef MAP_SCRIPT_ON_DIVE_WARP
+#undef MAP_SCRIPT_ON_RESUME
+#undef MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE
+#undef MAP_SCRIPT_ON_TRANSITION
+#undef MAP_SCRIPT_ON_FRAME_TABLE
+#undef MAP_SCRIPT_ON_LOAD
+#undef NULL
+#undef TRUE
+#undef FALSE
+#endif /* SCRIPT_MAP_DISPATCH */
