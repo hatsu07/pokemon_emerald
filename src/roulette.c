@@ -3269,3 +3269,167 @@ void HideWheelBalls(void)
         spriteId++;
     }
 }
+
+/* Roulette ball position core.
+ *
+ * These names mirror the semantic aliases used by the upstream roulette
+ * source while preserving the existing 0x44-byte SpriteCompat layout.
+ */
+#define DEGREES_PER_SLOT_BALL_COMPAT 30
+#define SLOT_MIDPOINT_BALL_COMPAT \
+    (DEGREES_PER_SLOT_BALL_COMPAT / 2 - 1)
+
+#define sSlotMidpointDist data[2]
+#define sBallAngle data[3]
+#define sBallDistToCenter data[4]
+#define sBallWheelAngle data[6]
+
+struct MusicPlayerInfo;
+
+extern struct MusicPlayerInfo gMPlayInfo_SE1;
+extern struct MusicPlayerInfo gMPlayInfo_SE2;
+extern s16 gSpriteCoordOffsetY;
+
+bool8 IsSEPlaying(void);
+void m4aMPlayPanpotControl(
+    struct MusicPlayerInfo *mplayInfo,
+    u16 trackBits,
+    s8 pan);
+
+s16 UpdateBallRelativeWheelAngle(struct SpriteCompat *sprite)
+{
+    if (sRoulette->wheelAngle > sprite->sBallAngle)
+    {
+        sprite->sBallWheelAngle =
+            360
+            - sRoulette->wheelAngle
+            + sprite->sBallAngle;
+
+        if (sprite->sBallWheelAngle >= 360)
+            sprite->sBallWheelAngle -= 360;
+    }
+    else
+    {
+        sprite->sBallWheelAngle =
+            sprite->sBallAngle
+            - sRoulette->wheelAngle;
+    }
+
+    return sprite->sBallWheelAngle;
+}
+
+u8 UpdateSlotBelowBall(struct SpriteCompat *sprite)
+{
+    sRoulette->hitSlot =
+        UpdateBallRelativeWheelAngle(sprite)
+        / (f32)DEGREES_PER_SLOT_BALL_COMPAT;
+
+    return sRoulette->hitSlot;
+}
+
+s16 GetBallDistanceToSlotMidpoint(struct SpriteCompat *sprite)
+{
+    s16 angleIntoSlot =
+        UpdateBallRelativeWheelAngle(sprite)
+        % DEGREES_PER_SLOT_BALL_COMPAT;
+    u16 distanceToMidpoint;
+
+    if (angleIntoSlot == SLOT_MIDPOINT_BALL_COMPAT)
+    {
+        return sprite->sSlotMidpointDist = 0;
+    }
+    else
+    {
+        if (angleIntoSlot < SLOT_MIDPOINT_BALL_COMPAT)
+        {
+            distanceToMidpoint =
+                SLOT_MIDPOINT_BALL_COMPAT
+                - angleIntoSlot;
+        }
+        else
+        {
+            distanceToMidpoint =
+                DEGREES_PER_SLOT_BALL_COMPAT
+                - 1
+                + SLOT_MIDPOINT_BALL_COMPAT
+                - angleIntoSlot;
+        }
+
+        return sprite->sSlotMidpointDist =
+            distanceToMidpoint;
+    }
+}
+
+void UpdateBallPos(struct SpriteCompat *sprite)
+{
+    s16 sin;
+    s16 cos;
+
+    sRoulette->ballAngleSpeed +=
+        sRoulette->ballAngleAccel;
+    sRoulette->ballAngle +=
+        sRoulette->ballAngleSpeed;
+
+    if (sRoulette->ballAngle >= 360.0f)
+        sRoulette->ballAngle -= 360.0f;
+    else if (sRoulette->ballAngle < 0.0f)
+        sRoulette->ballAngle += 360.0f;
+
+    sprite->sBallAngle =
+        sRoulette->ballAngle;
+
+    sRoulette->ballFallSpeed +=
+        sRoulette->ballFallAccel;
+    sRoulette->ballDistToCenter +=
+        sRoulette->ballFallSpeed;
+
+    sprite->sBallDistToCenter =
+        sRoulette->ballDistToCenter;
+
+    sin = Sin2(sprite->sBallAngle);
+    cos = Cos2(sprite->sBallAngle);
+
+    sprite->x2 =
+        sin * sprite->sBallDistToCenter >> 12;
+    sprite->y2 =
+        -cos * sprite->sBallDistToCenter >> 12;
+
+    if (IsSEPlaying())
+    {
+        m4aMPlayPanpotControl(
+            &gMPlayInfo_SE1,
+            0xFFFF,
+            (s8)sprite->x2);
+        m4aMPlayPanpotControl(
+            &gMPlayInfo_SE2,
+            0xFFFF,
+            (s8)sprite->x2);
+    }
+}
+
+void SpriteCB_BallLandInSlot(struct SpriteCompat *sprite)
+{
+    s16 sin;
+    s16 cos;
+
+    sprite->sBallAngle =
+        sRoulette->wheelAngle
+        + sprite->sBallWheelAngle;
+
+    if (sprite->sBallAngle >= 360)
+        sprite->sBallAngle -= 360;
+
+    sin = Sin2(sprite->sBallAngle);
+    cos = Cos2(sprite->sBallAngle);
+
+    sprite->x2 =
+        sin * sprite->sBallDistToCenter >> 12;
+    sprite->y2 =
+        (-cos * sprite->sBallDistToCenter >> 12)
+        + gSpriteCoordOffsetY;
+}
+
+#undef sBallWheelAngle
+#undef sBallDistToCenter
+#undef sBallAngle
+#undef sSlotMidpointDist

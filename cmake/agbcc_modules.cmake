@@ -1777,5 +1777,10 @@ add_agbcc_module(ROULETTE roulette
         "CreateWheelCenterSprite=128"
         "SpriteCB_WheelCenter=44"
         "CreateWheelBallSprites=120"
-        "HideWheelBalls=136")
+        "HideWheelBalls=136"
+        "UpdateBallRelativeWheelAngle=76"
+        "UpdateSlotBelowBall=52"
+        "GetBallDistanceToSlotMidpoint=60"
+        "UpdateBallPos=268"
+        "SpriteCB_BallLandInSlot=108")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
