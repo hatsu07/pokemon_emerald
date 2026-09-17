@@ -2,23 +2,7 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-
-	thumb_func_start MathUtil_Inv32
-MathUtil_Inv32:
-	push {lr}
-	adds r2, r0, #0
-	ldr r1, _08151650
-	ldr r0, _0815164C
-	asrs r3, r2, #0x1f
-	bl __divdi3
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0815164C: .4byte 0x10000
-_08151650: .4byte 0x0
-	thumb_func_end MathUtil_Inv32
-
-	thumb_func_start RouletteFlash_Reset
+thumb_func_start RouletteFlash_Reset
 RouletteFlash_Reset:
 	push {lr}
 	movs r1, #0
