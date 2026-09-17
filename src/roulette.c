@@ -3572,3 +3572,123 @@ void SpriteCB_UnstickBall_Shroomish(struct SpriteCompat *sprite)
     sprite->callback = SpriteCB_UnstickBall_ShroomishBallFall;
     sprite->data[2] = 0;
 }
+
+/* Roulette ball unstick callbacks: Taillow dispatch path. */
+#define SPR_CLEAR_MON_UNSTICK_COMPAT 55
+#define SE_BALL_THROW_UNSTICK_COMPAT 0x3D
+
+void CreateShroomishSprite(struct SpriteCompat *sprite);
+void CreateTaillowSprite(struct SpriteCompat *sprite);
+
+void SpriteCB_UnstickBall_TaillowDrop(struct SpriteCompat *sprite)
+{
+    sprite->y2 =
+        (s16)(sprite->data[2] * 0.05f * sprite->data[2]) - 45;
+    sprite->data[2]++;
+
+    if (sprite->data[2] >= DEGREES_PER_SLOT_UNSTICK_COMPAT
+     && sprite->y2 >= 0)
+    {
+        LandBallCompat()
+        sRoulette->ballUnstuck = TRUE;
+    }
+}
+
+void SpriteCB_UnstickBall_TaillowPickUp(struct SpriteCompat *sprite)
+{
+    if (sprite->data[2]++ < 45)
+    {
+        sprite->y2--;
+
+        if (sprite->data[2] == 45)
+        {
+            if (gSprites[
+                    sRoulette->spriteIds[
+                        SPR_CLEAR_MON_UNSTICK_COMPAT]]
+                    .animCmdIndex == 1)
+                sprite->y2++;
+        }
+    }
+    else
+    {
+        if (sprite->data[2] < sprite->data[7])
+        {
+            if (gSprites[
+                    sRoulette->spriteIds[
+                        SPR_CLEAR_MON_UNSTICK_COMPAT]]
+                    .animDelayCounter == 0)
+            {
+                if (gSprites[
+                        sRoulette->spriteIds[
+                            SPR_CLEAR_MON_UNSTICK_COMPAT]]
+                        .animCmdIndex == 1)
+                    sprite->y2++;
+                else
+                    sprite->y2--;
+            }
+        }
+        else
+        {
+            sprite->animPaused = FALSE;
+            sprite->animNum = 1;
+            sprite->animBeginning = TRUE;
+            sprite->animEnded = FALSE;
+            sprite->data[2] = 0;
+            sprite->callback = SpriteCB_UnstickBall_TaillowDrop;
+            m4aSongNumStart(SE_BALL_THROW_UNSTICK_COMPAT);
+        }
+    }
+}
+
+void SpriteCB_UnstickBall_Taillow(struct SpriteCompat *sprite)
+{
+    UpdateBallPos(sprite);
+
+    switch (sprite->sBallAngle)
+    {
+    case 90:
+        if (sprite->sStuckOnWheelLeft != TRUE)
+        {
+            sprite->callback =
+                &SpriteCB_UnstickBall_TaillowPickUp;
+            sprite->data[2] = 0;
+        }
+        break;
+
+    case 270:
+        if (sprite->sStuckOnWheelLeft)
+        {
+            sprite->callback =
+                &SpriteCB_UnstickBall_TaillowPickUp;
+            sprite->data[2] = 0;
+        }
+        break;
+    }
+}
+
+void SpriteCB_UnstickBall(struct SpriteCompat *sprite)
+{
+    UpdateBallPos(sprite);
+
+    switch (sRoulette->useTaillow)
+    {
+    default:
+    case FALSE:
+        CreateShroomishSprite(sprite);
+        sprite->callback =
+            SpriteCB_UnstickBall_Shroomish;
+        break;
+
+    case TRUE:
+        CreateTaillowSprite(sprite);
+        sprite->callback =
+            SpriteCB_UnstickBall_Taillow;
+        break;
+    }
+}
+
+#undef LandBallCompat
+#undef sBallWheelAngle
+#undef sBallDistToCenter
+#undef sBallAngle
+#undef sStuckOnWheelLeft
