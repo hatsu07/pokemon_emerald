@@ -1739,5 +1739,7 @@ add_agbcc_module(ROULETTE roulette
         "Task_TryPrintEndTurnMsg=436"
         "Task_ClearBoard=216"
         "ExitRoulette=152"
-        "Task_ExitRoulette=124")
+        "Task_ExitRoulette=124"
+        "Task_WaitForNextTask=132"
+        "StartTaskAfterDelayOrInput=120")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B

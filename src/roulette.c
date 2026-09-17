@@ -1553,3 +1553,47 @@ void Task_ExitRoulette(u8 taskId)
         DestroyTask(taskId);
     }
 }
+
+/* Generic delayed/input-gated task handoff helpers. */
+#define NO_DELAY_COMPAT 0xFFFF
+#define SE_SELECT_COMPAT 5
+
+void PlaySE(u16 songNum);
+void Task_WaitForNextTask(u8 taskId);
+
+void Task_WaitForNextTask(u8 taskId)
+{
+    if (sRoulette->taskWaitDelay == 0
+     || (gMain.newKeys & sRoulette->taskWaitKey))
+    {
+        gTasks[taskId].func = sRoulette->nextTask;
+
+        if (sRoulette->taskWaitKey > 0)
+            PlaySE(SE_SELECT_COMPAT);
+
+        sRoulette->nextTask = NULL;
+        sRoulette->taskWaitKey = 0;
+        sRoulette->taskWaitDelay = 0;
+    }
+
+    if (sRoulette->taskWaitDelay != NO_DELAY_COMPAT)
+        sRoulette->taskWaitDelay--;
+}
+
+void StartTaskAfterDelayOrInput(u8 taskId, TaskFunc task, u16 delay, u16 key)
+{
+    sRoulette->prevTask = gTasks[taskId].func;
+
+    if (task == NULL)
+        task = sRoulette->prevTask;
+
+    sRoulette->nextTask = task;
+    sRoulette->taskWaitDelay = delay;
+
+    if (delay == NO_DELAY_COMPAT && key == 0)
+        sRoulette->taskWaitKey = NO_DELAY_COMPAT;
+    else
+        sRoulette->taskWaitKey = key;
+
+    gTasks[taskId].func = Task_WaitForNextTask;
+}
