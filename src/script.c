@@ -265,3 +265,27 @@ bool8 RunScriptCommand(struct ScriptContextRun *ctx)
 #undef TRUE
 #undef FALSE
 #endif /* SCRIPT_RUN_COMMAND */
+
+#if defined(SCRIPT_POP)
+typedef unsigned char u8;
+
+#define SCRIPT_STACK_COUNT 20
+
+struct ScriptContextPop
+{
+    u8 stackDepth;
+    u8 pad01[11];
+    const u8 *stack[SCRIPT_STACK_COUNT];
+};
+
+const u8 *ScriptPop(struct ScriptContextPop *ctx)
+{
+    if (ctx->stackDepth == 0)
+        return 0;
+
+    ctx->stackDepth--;
+    return ctx->stack[ctx->stackDepth];
+}
+
+#undef SCRIPT_STACK_COUNT
+#endif /* SCRIPT_POP */
