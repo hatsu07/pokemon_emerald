@@ -764,7 +764,12 @@ struct SpriteCompat
     const void *template;
     const void *subspriteTables;
     SpriteCallbackCompat callback;
-    u8 filler20[0x20];
+    u8 filler20[0x1E];
+    u8 inUse:1;
+    u8 coordOffsetEnabled:1;
+    u8 invisible:1;
+    u8 flags3E:5;
+    u8 filler3F;
     u16 sheetTileStart;
     u8 filler42[2];
 };
@@ -1360,4 +1365,136 @@ void Task_PrintPayout(u8 taskId)
         sRoulette->minBet * gTasks[taskId].data[2];
     gTasks[taskId].data[7] = 0;
     gTasks[taskId].func = Task_GivePayout;
+}
+
+/* End-turn messaging and board reset. */
+#define SPR_WHEEL_ICONS_COMPAT 7
+#define SPR_WIN_SLOT_CURSOR_COMPAT 48
+#define NUM_ROULETTE_SLOTS_COMPAT 12
+
+extern const u8 Roulette_Text_BoardWillBeCleared[];
+extern const u8 Roulette_Text_CoinCaseIsFull[];
+extern const u8 Roulette_Text_NoCoinsLeft[];
+
+void Task_TryPrintEndTurnMsg(u8 taskId);
+void Task_ClearBoard(u8 taskId);
+void Task_AskKeepPlaying(u8 taskId);
+void Task_StopPlaying(u8 taskId);
+
+void Task_EndTurn(u8 taskId)
+{
+    RouletteFlash_Stop(&sRoulette->flashUtil, 0xFFFF);
+    sRoulette->flashUtil.palettes[FLASH_ICON].available =
+    sRoulette->flashUtil.palettes[FLASH_ICON_2].available =
+    sRoulette->flashUtil.palettes[FLASH_ICON_3].available = FALSE;
+
+    gSprites[
+        sRoulette->spriteIds[
+            SPR_WHEEL_ICONS_COMPAT
+            + sRouletteGridSelections[
+                gTasks[taskId].data[12]].spriteIdOffset]].invisible = TRUE;
+
+    gTasks[taskId].func = Task_TryPrintEndTurnMsg;
+}
+
+void Task_TryPrintEndTurnMsg(u8 taskId)
+{
+    u8 i = 0;
+
+    gTasks[taskId].data[4] = i;
+    sRoulette->betSelection[sRoulette->curBallNum] = SELECTION_NONE;
+    DrawGridBackground(SELECTION_NONE);
+
+    gSprites[
+        sRoulette->spriteIds[
+            SPR_WIN_SLOT_CURSOR_COMPAT]].invisible = TRUE;
+
+    for (i = 0; i < 4; i++)
+    {
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_POKE_HEADERS]].oam.tileNum =
+            gSprites[
+                sRoulette->spriteIds[
+                    i + SPR_POKE_HEADERS]].sheetTileStart
+            + (*gSprites[
+                sRoulette->spriteIds[
+                    i + SPR_POKE_HEADERS]].anims)->type;
+    }
+
+    if (gTasks[taskId].data[13] >= sRoulette->minBet)
+    {
+        if (gTasks[taskId].data[6] == ROULETTE_BALLS_PER_ROUND)
+        {
+            ClearStdWindowAndFrame(sRouletteTextWindowId, FALSE);
+            AddTextPrinterParameterized(
+                sRouletteTextWindowId, 1,
+                Roulette_Text_BoardWillBeCleared,
+                2, 2, 0xFF, NULL);
+            CopyWindowToVram(sRouletteTextWindowId, 3);
+            StartTaskAfterDelayOrInput(
+                taskId, Task_ClearBoard, 0xFFFF, A_BUTTON | 2);
+        }
+        else if (gTasks[taskId].data[13] == MAX_COINS_COMPAT)
+        {
+            ClearStdWindowAndFrame(sRouletteTextWindowId, FALSE);
+            AddTextPrinterParameterized(
+                sRouletteTextWindowId, 1,
+                Roulette_Text_CoinCaseIsFull,
+                2, 2, 0xFF, NULL);
+            CopyWindowToVram(sRouletteTextWindowId, 3);
+            StartTaskAfterDelayOrInput(
+                taskId, Task_AskKeepPlaying, 0xFFFF, A_BUTTON | 2);
+        }
+        else
+        {
+            gTasks[taskId].func = Task_AskKeepPlaying;
+        }
+    }
+    else
+    {
+        ClearStdWindowAndFrame(sRouletteTextWindowId, FALSE);
+        AddTextPrinterParameterized(
+            sRouletteTextWindowId, 1,
+            Roulette_Text_NoCoinsLeft,
+            2, 2, 0xFF, NULL);
+        CopyWindowToVram(sRouletteTextWindowId, 3);
+        StartTaskAfterDelayOrInput(
+            taskId, Task_StopPlaying, 60, A_BUTTON | 2);
+    }
+}
+
+void Task_ClearBoard(u8 taskId)
+{
+    u8 i = 0;
+
+    gTasks[taskId].data[6] = 0;
+    ResetBallDataForNewSpin(taskId);
+    ResetHits();
+    HideWheelBalls();
+    DrawGridBackground(SELECTION_NONE);
+    SetBallCounterNumLeft(ROULETTE_BALLS_PER_ROUND);
+
+    for (i = 0; i < NUM_ROULETTE_SLOTS_COMPAT; i++)
+    {
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_WHEEL_ICONS_COMPAT]].invisible = FALSE;
+    }
+
+    if (gTasks[taskId].data[13] == MAX_COINS_COMPAT)
+    {
+        ClearStdWindowAndFrame(sRouletteTextWindowId, FALSE);
+        AddTextPrinterParameterized(
+            sRouletteTextWindowId, 1,
+            Roulette_Text_CoinCaseIsFull,
+            2, 2, 0xFF, NULL);
+        CopyWindowToVram(sRouletteTextWindowId, 3);
+        StartTaskAfterDelayOrInput(
+            taskId, Task_AskKeepPlaying, 0xFFFF, A_BUTTON | 2);
+    }
+    else
+    {
+        gTasks[taskId].func = Task_AskKeepPlaying;
+    }
 }
