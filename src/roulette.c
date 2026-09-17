@@ -4416,3 +4416,177 @@ void SpriteCB_Shroomish(struct SpriteCompat *sprite)
 #undef sMonSpriteId
 #undef sBallAngle
 #undef sStuckOnWheelLeft
+
+/* Roulette Taillow clear-ball callbacks. */
+#define SPR_CLEAR_MON_SHADOW_1_TAILLOW_COMPAT 56
+#define SE_TAILLOW_WING_FLAP_COMPAT 0x5E
+#define SE_FALL_TAILLOW_COMPAT 0x2B
+
+#define sMonShadowSpriteId data[6]
+
+extern const s8 sTaillowHorizontalDirections[2];
+extern const s8 sRouletteTaillowFlyInYMoveOffsets[8][2];
+
+void m4aSongNumStop(u16 songNum);
+void FreeOamMatrix(u8 matrixNum);
+
+void SpriteCB_TaillowShadow_Flash(struct SpriteCompat *sprite)
+{
+    sprite->invisible ^= 1;
+}
+
+void SpriteCB_Taillow_FlyAway(struct SpriteCompat *sprite)
+{
+    if (sprite->y > -16)
+    {
+        sprite->y--;
+    }
+    else
+    {
+        sprite->callback =
+            gPriorityABattleAnimSpriteCallbackDummy;
+        sprite->invisible = TRUE;
+        sprite->animPaused = TRUE;
+        m4aSongNumStop(SE_TAILLOW_WING_FLAP_COMPAT);
+        DestroySprite(sprite);
+        FreeOamMatrix(
+            gSprites[
+                sRoulette->spriteIds[
+                    SPR_CLEAR_MON_SHADOW_1_TAILLOW_COMPAT]]
+                .oam.matrixNum);
+        DestroySprite(
+            &gSprites[
+                sRoulette->spriteIds[
+                    SPR_CLEAR_MON_SHADOW_1_TAILLOW_COMPAT]]);
+    }
+}
+
+void SpriteCB_Taillow_PickUpBall(struct SpriteCompat *sprite)
+{
+    if (sprite->data[1] >= 0)
+    {
+        sprite->data[1]--;
+        sprite->y--;
+
+        if (sprite->data[1] == 0
+         && sprite->animCmdIndex == 1)
+            sprite->y2++;
+    }
+    else
+    {
+        if (sprite->data[3] >= 0)
+        {
+            sprite->data[3]--;
+
+            if (sprite->animDelayCounter == 0)
+            {
+                if (sprite->animCmdIndex == 1)
+                    sprite->y2++;
+                else
+                    sprite->y2--;
+            }
+        }
+        else
+        {
+            m4aSongNumStart(SE_FALL_TAILLOW_COMPAT);
+            StartSpriteAnim(
+                sprite,
+                sRoulette->ball->data[0] + 4);
+            sprite->callback = SpriteCB_Taillow_FlyAway;
+            gSprites[
+                sprite->sMonShadowSpriteId]
+                .affineAnimPaused = FALSE;
+        }
+    }
+}
+
+void SpriteCB_Taillow_FlyIn(struct SpriteCompat *sprite)
+{
+    s8 xMoveOffsets[2];
+    s8 yMoveOffsets[8][2];
+
+    memcpy(
+        xMoveOffsets,
+        sTaillowHorizontalDirections,
+        sizeof(xMoveOffsets));
+    memcpy(
+        yMoveOffsets,
+        sRouletteTaillowFlyInYMoveOffsets,
+        sizeof(yMoveOffsets));
+
+    if (sprite->data[1]-- > 7)
+    {
+        sprite->x +=
+            xMoveOffsets[sRoulette->ball->data[0]] * 2;
+
+        if (IsSEPlaying())
+        {
+            s8 pan = -((116 - sprite->x) / 2);
+
+            m4aMPlayPanpotControl(
+                &gMPlayInfo_SE1,
+                0xFFFF,
+                pan);
+            m4aMPlayPanpotControl(
+                &gMPlayInfo_SE2,
+                0xFFFF,
+                pan);
+        }
+    }
+    else
+    {
+        if (sprite->data[1] >= 0)
+        {
+            sprite->x +=
+                xMoveOffsets[sRoulette->ball->data[0]]
+                * yMoveOffsets[7 - sprite->data[1]][0];
+            sprite->y +=
+                yMoveOffsets[7 - sprite->data[1]][1];
+        }
+        else
+        {
+            m4aSongNumStartOrChange(
+                SE_TAILLOW_WING_FLAP_COMPAT);
+
+            if (sRoulette->ball->data[0] == 0)
+                PlayCry1(SPECIES_TAILLOW, 63);
+            else
+                PlayCry1(SPECIES_TAILLOW, -63);
+
+            StartSpriteAnim(
+                sprite,
+                sRoulette->ball->data[0] + 2);
+            sprite->data[1] = 45;
+            sprite->callback =
+                SpriteCB_Taillow_PickUpBall;
+        }
+    }
+}
+
+void SpriteCB_TaillowShadow_FlyIn(struct SpriteCompat *sprite)
+{
+    s8 moveDir[2];
+
+    memcpy(
+        moveDir,
+        sTaillowHorizontalDirections,
+        sizeof(moveDir));
+
+    if (sprite->data[1]-- >= 0)
+    {
+        sprite->x +=
+            moveDir[sRoulette->ball->data[0]] * 2;
+        gSprites[
+            sprite->sMonShadowSpriteId].invisible ^= 1;
+    }
+    else
+    {
+        sprite->callback =
+            SpriteCB_TaillowShadow_Flash;
+    }
+}
+
+#undef sMonShadowSpriteId
+#undef SE_FALL_TAILLOW_COMPAT
+#undef SE_TAILLOW_WING_FLAP_COMPAT
+#undef SPR_CLEAR_MON_SHADOW_1_TAILLOW_COMPAT

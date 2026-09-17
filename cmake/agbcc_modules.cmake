@@ -1801,5 +1801,10 @@ add_agbcc_module(ROULETTE roulette
         "SpriteCB_ShroomishExit=96"
         "SpriteCB_ShroomishShakeScreen=196"
         "SpriteCB_ShroomishFall=204"
-        "SpriteCB_Shroomish=308")
+        "SpriteCB_Shroomish=308"
+        "SpriteCB_TaillowShadow_Flash=28"
+        "SpriteCB_Taillow_FlyAway=128"
+        "SpriteCB_Taillow_PickUpBall=168"
+        "SpriteCB_Taillow_FlyIn=320"
+        "SpriteCB_TaillowShadow_FlyIn=124")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
