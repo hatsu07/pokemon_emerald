@@ -1668,4 +1668,5 @@ add_agbcc_module(POKEDEX_AREA_SCREEN pokedex_area_screen
         "MapHasMon=140"
         "MonListHasMon=56"
         "BuildAreaGlowTilemap=996"
-        "StartAreaGlow=148")
+        "StartAreaGlow=148"
+        "DoAreaGlow=380")
