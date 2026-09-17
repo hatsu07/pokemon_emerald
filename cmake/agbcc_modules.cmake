@@ -1771,5 +1771,7 @@ add_agbcc_module(ROULETTE roulette
         "Roulette_CreateInterfaceSprites=512"
         "SetCreditDigits=256"
         "GetMultiplierAnimId=188"
-        "SetMultiplierSprite=92")
+        "SetMultiplierSprite=92"
+        "SetBallCounterNumLeft=480"
+        "SpriteCB_GridSquare=16")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B

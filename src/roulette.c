@@ -3030,3 +3030,146 @@ void SetMultiplierSprite(u8 selectionId)
         sprite->sheetTileStart
         + (*sprite->anims + sprite->animCmdIndex)->type;
 }
+
+/* Roulette ball-counter display helpers.
+ * Keep the original repeated gSprites[...] expressions: agbcc uses that
+ * source shape to reproduce the JP literal-pool/register allocation.
+ */
+#define BALLS_PER_ROUND_COUNTER_COMPAT 6
+#define SPR_BALL_COUNTER_COUNTER_COMPAT 26
+#define SPR_BALL_COUNTER_1_COUNTER_COMPAT 26
+#define SPR_BALL_COUNTER_2_COUNTER_COMPAT 27
+#define SPR_BALL_COUNTER_3_COUNTER_COMPAT 28
+
+void SetBallCounterNumLeft(u8 numBalls)
+{
+    u8 i;
+    u8 t = 0;
+
+    if (sRoulette->minBet == 1)
+        t = 2;
+
+    switch (numBalls)
+    {
+    case 6:
+        for (i = 0; i < BALLS_PER_ROUND_COUNTER_COMPAT / 2; i++)
+        {
+            gSprites[
+                sRoulette->spriteIds[
+                    i + SPR_BALL_COUNTER_COUNTER_COMPAT]]
+                .invisible = FALSE;
+
+            gSprites[
+                sRoulette->spriteIds[
+                    i + SPR_BALL_COUNTER_COUNTER_COMPAT]]
+                .oam.tileNum =
+                    gSprites[
+                        sRoulette->spriteIds[
+                            i + SPR_BALL_COUNTER_COUNTER_COMPAT]]
+                        .sheetTileStart
+                    + (*gSprites[
+                        sRoulette->spriteIds[
+                            i + SPR_BALL_COUNTER_COUNTER_COMPAT]]
+                        .anims)->type;
+        }
+        break;
+
+    case 5:
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_BALL_COUNTER_3_COUNTER_COMPAT]]
+            .oam.tileNum =
+                gSprites[
+                    sRoulette->spriteIds[
+                        SPR_BALL_COUNTER_3_COUNTER_COMPAT]]
+                    .sheetTileStart
+                + (*gSprites[
+                    sRoulette->spriteIds[
+                        SPR_BALL_COUNTER_3_COUNTER_COMPAT]]
+                    .anims + t + 1)->type;
+        break;
+
+    case 4:
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_BALL_COUNTER_3_COUNTER_COMPAT]]
+            .oam.tileNum =
+                gSprites[
+                    sRoulette->spriteIds[
+                        SPR_BALL_COUNTER_3_COUNTER_COMPAT]]
+                    .sheetTileStart
+                + (*gSprites[
+                    sRoulette->spriteIds[
+                        SPR_BALL_COUNTER_3_COUNTER_COMPAT]]
+                    .anims + t + 2)->type;
+        break;
+
+    case 3:
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_BALL_COUNTER_2_COUNTER_COMPAT]]
+            .oam.tileNum =
+                gSprites[
+                    sRoulette->spriteIds[
+                        SPR_BALL_COUNTER_2_COUNTER_COMPAT]]
+                    .sheetTileStart
+                + (*gSprites[
+                    sRoulette->spriteIds[
+                        SPR_BALL_COUNTER_2_COUNTER_COMPAT]]
+                    .anims + t + 1)->type;
+        break;
+
+    case 2:
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_BALL_COUNTER_2_COUNTER_COMPAT]]
+            .oam.tileNum =
+                gSprites[
+                    sRoulette->spriteIds[
+                        SPR_BALL_COUNTER_2_COUNTER_COMPAT]]
+                    .sheetTileStart
+                + (*gSprites[
+                    sRoulette->spriteIds[
+                        SPR_BALL_COUNTER_2_COUNTER_COMPAT]]
+                    .anims + t + 2)->type;
+        break;
+
+    case 1:
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_BALL_COUNTER_1_COUNTER_COMPAT]]
+            .oam.tileNum =
+                gSprites[
+                    sRoulette->spriteIds[
+                        SPR_BALL_COUNTER_1_COUNTER_COMPAT]]
+                    .sheetTileStart
+                + (*gSprites[
+                    sRoulette->spriteIds[
+                        SPR_BALL_COUNTER_1_COUNTER_COMPAT]]
+                    .anims + t + 1)->type;
+        break;
+
+    case 0:
+    default:
+        for (i = 0; i < BALLS_PER_ROUND_COUNTER_COMPAT / 2; i++)
+        {
+            gSprites[
+                sRoulette->spriteIds[
+                    i + SPR_BALL_COUNTER_COUNTER_COMPAT]]
+                .oam.tileNum =
+                    gSprites[
+                        sRoulette->spriteIds[
+                            i + SPR_BALL_COUNTER_COUNTER_COMPAT]]
+                        .sheetTileStart
+                    + (*gSprites[
+                        sRoulette->spriteIds[
+                            i + SPR_BALL_COUNTER_COUNTER_COMPAT]]
+                        .anims + t + 2)->type;
+        }
+    }
+}
+
+void SpriteCB_GridSquare(struct SpriteCompat *sprite)
+{
+    sprite->x2 = sRoulette->gridX;
+}
