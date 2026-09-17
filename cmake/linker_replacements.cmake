@@ -1328,3 +1328,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH2159_DECOMPRESS_LINKER_REPLACEMENT
+
+# BATCH2162_RTC_LINKER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/rtc.o(.text);"
+    _RTC_ASM_POS)
+if(_RTC_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected rtc ASM linker selector missing: ${ASM_BUILD_DIR}/rtc.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/rtc.o(.text);"
+    "${C_BUILD_DIR}/rtc.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2162_RTC_LINKER_REPLACEMENT

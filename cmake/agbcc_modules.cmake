@@ -2050,3 +2050,16 @@ add_agbcc_module(DECOMPRESS decompress
         "DecompressPicFromTable_2=56"
         "DecompressPicFromTable_DontHandleDeoxys=40")
 # END BATCH2159_DECOMPRESS_C_OWNER
+
+# BATCH2162_RTC_C_OWNER
+add_agbcc_module(RTC rtc
+    SYMBOL_SIZES
+        "IsLeapYear=52"
+        "RtcGetDayCount=60"
+        "RtcReset=20"
+        "FormatDecimalTime=56"
+        "FormatHexTime=56"
+        "FormatDecimalDate=56"
+        "FormatHexDate=56"
+        "CalcTimeDifference=104")
+# END BATCH2162_RTC_C_OWNER
