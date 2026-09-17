@@ -1109,3 +1109,13 @@ string(REPLACE
     "${C_BUILD_DIR}/pokedex_area_screen.o(.text);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
+
+# BEGIN MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
+string(CONCAT ROULETTE_LIFECYCLE_NEW_PLACEMENT
+    "${C_BUILD_DIR}/roulette.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/roulette.o(.text);")
+replace_linker_text_placement(
+    roulette
+    "${ROULETTE_LIFECYCLE_NEW_PLACEMENT}"
+    "Batch2022b Roulette lifecycle prefix")
+# END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B

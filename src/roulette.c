@@ -1,0 +1,503 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef signed int s32;
+typedef unsigned int u32;
+typedef float f32;
+typedef u8 bool8;
+typedef void (*TaskFunc)(u8);
+typedef void (*MainCallback)(void);
+
+#define FALSE 0
+#define TRUE 1
+#define NULL ((void *)0)
+
+#define PARTY_SIZE 6
+/* Gen III internal species IDs; keep these aligned with the JP ASM compares. */
+#define SPECIES_TAILLOW 0x130
+#define SPECIES_SHROOMISH 0x132
+#define MON_DATA_SPECIES_OR_EGG 0x41
+#define ROULETTE_SPECIAL_RATE 0x80
+
+#define SELECT_STATE_WAIT 0
+#define SELECT_STATE_DRAW 1
+#define SELECT_STATE_UPDATE 2
+#define SELECT_STATE_ERASE 0xFF
+
+#define REG_OFFSET_DISPCNT 0x00
+#define REG_OFFSET_BG1HOFS 0x14
+#define REG_OFFSET_BLDCNT 0x50
+#define REG_OFFSET_BLDALPHA 0x52
+
+#define REG_ADDR_DMA3 0x040000D4
+#define BG_SCREEN_ADDR(n) (0x06000000 + ((n) * 0x800))
+
+#define DMA_ENABLE 0x8000
+#define DMA_START_NOW 0
+#define DMA_16BIT 0
+#define DMA_SRC_INC 0
+#define DMA_DEST_INC 0
+#define DMA_SRC_FIXED 0x0100
+
+#define DmaSetUnchecked(dmaNum, src, dest, control) \
+{                                                    \
+    volatile u32 *dmaRegs = (volatile u32 *)REG_ADDR_DMA3; \
+    dmaRegs[0] = (u32)(src);                         \
+    dmaRegs[1] = (u32)(dest);                        \
+    dmaRegs[2] = (u32)(control);                     \
+    dmaRegs[2];                                      \
+}
+
+#define DmaCopy16(dmaNum, src, dest, size) \
+    DmaSetUnchecked(dmaNum, src, dest, \
+        ((DMA_ENABLE | DMA_START_NOW | DMA_16BIT | DMA_SRC_INC | DMA_DEST_INC) << 16) | ((size) / 2))
+
+#define DmaFill16(dmaNum, value, dest, size) \
+{                                               \
+    volatile u16 tmp = (u16)(value);            \
+    DmaSetUnchecked(dmaNum, &tmp, dest,         \
+        ((DMA_ENABLE | DMA_START_NOW | DMA_16BIT | DMA_SRC_FIXED | DMA_DEST_INC) << 16) | ((size) / 2)); \
+}
+
+struct OamMatrix
+{
+    s16 a;
+    s16 b;
+    s16 c;
+    s16 d;
+};
+
+struct Shroomish
+{
+    u16 startAngle;
+    u16 dropAngle;
+    u16 fallSlowdown;
+};
+
+struct Taillow
+{
+    u16 baseDropDelay;
+    u16 rightStartAngle;
+    u16 leftStartAngle;
+};
+
+/*
+ * JP ROM data uses a 0x20-byte RouletteTable stride.  The lifecycle group
+ * only reads wheelSpeed/wheelDelay, so keep the proven offsets and stride
+ * explicit until the rest of roulette.c is converted.
+ */
+struct RouletteTable
+{
+    u8 minBet;
+    u8 randDistanceHigh;
+    u8 randDistanceLow;
+    u8 wheelSpeed;
+    u8 wheelDelay;
+    u8 filler[0x1B];
+};
+
+struct RouletteFlashSettings
+{
+    u16 color;
+    u16 paletteOffset;
+    u8 numColors;
+    u8 delay;
+    s8 unk6;
+    s8 numFadeCycles:5;
+    s8 unk7_5:2;
+    s8 colorDeltaDir:1;
+};
+
+struct RouletteFlashPalette
+{
+    u8 state:7;
+    bool8 available:1;
+    u8 delayCounter;
+    s8 fadeCycleCounter;
+    s8 colorDelta;
+    struct RouletteFlashSettings settings;
+};
+
+struct RouletteFlashUtil
+{
+    u8 enabled;
+    u8 unused;
+    u16 flags;
+    struct RouletteFlashPalette palettes[16];
+};
+
+struct Roulette
+{
+    u8 unk0;
+    u8 shroomishShadowTimer;
+    u8 partySpeciesFlags;
+    bool8 useTaillow:5;
+    bool8 ballStuck:1;
+    bool8 ballUnstuck:1;
+    bool8 ballRolling:1;
+    u8 tableId:2;
+    u8 unused:5;
+    bool8 isSpecialRate:1;
+    u32 hitFlags;
+    u8 hitSquares[6];
+    u8 pokeHits[4];
+    u8 colorHits[3];
+    u8 minBet;
+    u8 curBallNum:4;
+    u8 unk1:4;
+    u8 betSelection[6];
+    u8 wheelDelayTimer;
+    u8 wheelSpeed;
+    u8 wheelDelay;
+    s16 wheelAngle;
+    s16 gridX;
+    s16 selectionRectDrawState;
+    s16 updateGridHighlight;
+    struct OamMatrix wheelRotation;
+    u16 shroomishShadowAlpha;
+    void *ball;
+    u8 spriteIds[64];
+    u8 curBallSpriteId;
+    u8 ballState;
+    u8 hitSlot;
+    u8 stuckHitSlot;
+    s16 ballTravelDist;
+    s16 ballTravelDistFast;
+    u16 ballTravelDistMed;
+    u16 ballTravelDistSlow;
+    f32 ballAngle;
+    f32 ballAngleSpeed;
+    f32 ballAngleAccel;
+    f32 ballDistToCenter;
+    f32 ballFallSpeed;
+    f32 ballFallAccel;
+    f32 varA0;
+    u8 playTaskId;
+    u8 spinTaskId;
+    u8 filler_1[2];
+    u16 taskWaitDelay;
+    u16 taskWaitKey;
+    TaskFunc nextTask;
+    u8 filler_2[4];
+    TaskFunc prevTask;
+    struct RouletteFlashUtil flashUtil;
+    u16 tilemapBuffers[7][0x400];
+    u16 *gridTilemap;
+};
+
+typedef char RouletteSizeCheck[(sizeof(struct Roulette) == 0x3980) ? 1 : -1];
+typedef char RouletteFlashUtilSizeCheck[(sizeof(struct RouletteFlashUtil) == 0xC4) ? 1 : -1];
+typedef char RouletteTableSizeCheck[(sizeof(struct RouletteTable) == 0x20) ? 1 : -1];
+
+struct Task
+{
+    TaskFunc func;
+    u8 isActive;
+    u8 prev;
+    u8 next;
+    u8 priority;
+    s16 data[16];
+};
+
+struct MainCompat
+{
+    u8 filler[0x438];
+    u8 state;
+};
+
+struct PokemonCompat
+{
+    u8 raw[100];
+};
+
+extern struct Roulette *sRoulette;
+extern u8 sRouletteTextWindowId;
+extern struct MainCompat gMain;
+extern struct Task gTasks[];
+extern struct PokemonCompat gPlayerParty[];
+extern u16 gSpecialVar_0x8004;
+extern u16 gPlttBufferUnfaded[];
+extern u16 gPlttBufferFaded[];
+extern s16 gSpriteCoordOffsetX;
+extern s16 gSpriteCoordOffsetY;
+
+extern const u16 sRouletteWheelPal[];
+extern const u8 sGrid_Tilemap[];
+extern const u8 sWheel_Tilemap[];
+extern const u8 sRouletteBgTemplates[];
+extern const u8 sRouletteWindowTemplates[];
+extern const struct RouletteTable sRouletteTables[];
+extern const u8 sTableMinBets[];
+extern const struct RouletteFlashSettings sRouletteFlashDataColors[];
+extern const u16 sRouletteTableBgColors[];
+extern const u8 gRouletteMenu_Gfx[];
+extern const u8 gRouletteWheel_Gfx[];
+extern const u8 Roulette_Text_ControlsInstruction[];
+
+void RunTasks(void);
+void AnimateSprites(void);
+void BuildOamBuffer(void);
+void task_tutorial_controls_fadein(struct RouletteFlashUtil *flash);
+void LoadOam(void);
+void ProcessSpriteCopyRequests(void);
+void TransferPlttBuffer(void);
+void UpdateWheelPosition(void);
+void SetGpuReg(u16 regOffset, u16 value);
+void SetBgAttribute(u8 bg, u8 attributeId, u8 value);
+void ShowBg(u8 bg);
+void *AllocZeroed(unsigned long size);
+void ResetBgsAndClearDma3BusyFlags(u8 mode);
+void InitBgsFromTemplates(u8 bgMode, const void *templates, u8 numTemplates);
+void SetBgTilemapBuffer(u8 bg, void *tilemap);
+void InitWindows(const void *templates);
+void InitTextBoxGfxAndPrinters(void);
+void *malloc_and_decompress(const void *src, u32 *sizeOut);
+void Free(void *ptr);
+void FreeAllWindowBuffers(void);
+void UnsetBgTilemapBuffer(u8 bg);
+void *memcpy(void *dest, const void *src, unsigned long size);
+void *memset(void *dest, int value, unsigned long size);
+void RouletteFlash_Reset(struct RouletteFlashUtil *flash);
+u8 RouletteFlash_Add(struct RouletteFlashUtil *flash, u8 id, const struct RouletteFlashSettings *settings);
+u32 GetMonData(struct PokemonCompat *mon, s32 field);
+void RtcCalcLocalTime(void);
+void SetVBlankCallback(MainCallback cb);
+void ScanlineEffect_Stop(void);
+void SetVBlankHBlankCallbacksToNull(void);
+void ResetVramOamAndBgCntRegs(void);
+void ResetAllBgsCoordinates(void);
+void DeactivateAllTextPrinters(void);
+void ResetPaletteFade(void);
+void ResetSpriteData(void);
+void ResetTasks(void);
+void reset_temp_tile_data_buffers(void);
+void LoadPalette(const void *src, u16 offset, u16 size);
+void decompress_and_copy_tile_data_to_vram(u8 bg, const void *src, u32 size, u16 offset, u8 mode);
+u8 free_temp_tile_data_buffers_if_possible(void);
+void CopyToBgTilemapBuffer(u8 bg, const void *src, u16 mode, u16 destOffset);
+void LoadOrFreeMiscSpritePalettesAndSheets(u8 mode);
+void CreateWheelBallSprites(void);
+void CreateWheelCenterSprite(void);
+void Roulette_CreateInterfaceSprites(void);
+void CreateGridSprites(void);
+void CreateGridBallSprites(void);
+void CreateWheelIconSprites(void);
+u16 GetCoins(void);
+void SetCreditDigits(u16 coins);
+void SetBallCounterNumLeft(u8 count);
+void SetMultiplierSprite(u8 selection);
+void DrawGridBackground(u8 selection);
+void ClearStdWindowAndFrame(u8 windowId, u8 copyToVram);
+void AddTextPrinterParameterized(u8 windowId, u8 fontId, const u8 *str, u8 x, u8 y, u8 speed, void *callback);
+void CopyWindowToVram(u8 windowId, u8 mode);
+void CopyBgTilemapBufferToVram(u8 bg);
+void EnableInterrupts(u16 flags);
+void BeginHardwarePaletteFade(u8 mask, u8 delay, u8 startY, u8 targetY, u16 color);
+u8 CreateTask(TaskFunc func, u8 priority);
+void AlertTVThatPlayerPlayedRoulette(u16 coins);
+void SetMainCallback2(MainCallback cb);
+
+void Task_SpinWheel(u8 taskId);
+void Task_StartPlaying(u8 taskId);
+
+void CB2_Roulette(void)
+{
+    RunTasks();
+    AnimateSprites();
+    BuildOamBuffer();
+    if (sRoulette->flashUtil.enabled)
+        task_tutorial_controls_fadein(&sRoulette->flashUtil);
+}
+
+void VBlankCB_Roulette(void)
+{
+    LoadOam();
+    ProcessSpriteCopyRequests();
+    TransferPlttBuffer();
+    UpdateWheelPosition();
+    SetGpuReg(REG_OFFSET_BG1HOFS, 0x200 - sRoulette->gridX);
+
+    if (sRoulette->shroomishShadowTimer)
+        SetGpuReg(REG_OFFSET_BLDALPHA, sRoulette->shroomishShadowAlpha);
+
+    if (sRoulette->updateGridHighlight)
+    {
+        DmaCopy16(3, &sRoulette->tilemapBuffers[2][0xE0], (void *)(BG_SCREEN_ADDR(4) + 0x1C0), 0x340);
+        sRoulette->updateGridHighlight = FALSE;
+    }
+
+    switch (sRoulette->selectionRectDrawState)
+    {
+    case SELECT_STATE_DRAW:
+        SetBgAttribute(0, 1, 0);
+        ShowBg(0);
+        DmaCopy16(3, &sRoulette->tilemapBuffers[0][0xE0], (void *)(BG_SCREEN_ADDR(31) + 0x1C0), 0x340);
+        sRoulette->selectionRectDrawState = SELECT_STATE_UPDATE;
+        break;
+    case SELECT_STATE_UPDATE:
+        DmaCopy16(3, &sRoulette->tilemapBuffers[0][0xE0], (void *)(BG_SCREEN_ADDR(31) + 0x1C0), 0x340);
+        break;
+    case SELECT_STATE_ERASE:
+        SetBgAttribute(0, 1, 2);
+        ShowBg(0);
+        DmaFill16(3, 0, (void *)(BG_SCREEN_ADDR(31) + 0x1C0), 0x340);
+        sRoulette->selectionRectDrawState = SELECT_STATE_WAIT;
+    case SELECT_STATE_WAIT:
+        break;
+    }
+}
+
+void InitRouletteBgAndWindows(void)
+{
+    u32 size = 0;
+
+    sRoulette = AllocZeroed(sizeof(*sRoulette));
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(1, sRouletteBgTemplates, 3);
+    SetBgTilemapBuffer(0, sRoulette->tilemapBuffers[0]);
+    SetBgTilemapBuffer(1, sRoulette->tilemapBuffers[2]);
+    SetBgTilemapBuffer(2, sRoulette->tilemapBuffers[6]);
+    InitWindows(sRouletteWindowTemplates);
+    InitTextBoxGfxAndPrinters();
+    sRouletteTextWindowId = 0;
+    sRoulette->gridTilemap = malloc_and_decompress(sGrid_Tilemap, &size);
+}
+
+void FreeRoulette(void)
+{
+    Free(sRoulette->gridTilemap);
+    sRoulette->gridTilemap = NULL;
+    FreeAllWindowBuffers();
+    UnsetBgTilemapBuffer(0);
+    UnsetBgTilemapBuffer(1);
+    UnsetBgTilemapBuffer(2);
+    ResetBgsAndClearDma3BusyFlags(0);
+    memset(sRoulette, 0, sizeof(*sRoulette));
+    Free(sRoulette);
+    sRoulette = NULL;
+}
+
+void InitRouletteTableData(void)
+{
+    u8 i;
+    u16 bgColors[3];
+
+    memcpy(bgColors, sRouletteTableBgColors, sizeof(bgColors));
+    sRoulette->tableId = gSpecialVar_0x8004 & 1;
+
+    if (gSpecialVar_0x8004 & ROULETTE_SPECIAL_RATE)
+        sRoulette->isSpecialRate = TRUE;
+
+    sRoulette->wheelSpeed = sRouletteTables[sRoulette->tableId].wheelSpeed;
+    sRoulette->wheelDelay = sRouletteTables[sRoulette->tableId].wheelDelay;
+    sRoulette->minBet = sTableMinBets[sRoulette->tableId + sRoulette->isSpecialRate * 2];
+    sRoulette->unk1 = 1;
+
+    if (sRoulette->minBet == 1)
+        gPlttBufferUnfaded[0] = gPlttBufferUnfaded[81] = gPlttBufferFaded[0] = gPlttBufferFaded[81] = bgColors[0];
+    else
+        gPlttBufferUnfaded[0] = gPlttBufferUnfaded[81] = gPlttBufferFaded[0] = gPlttBufferFaded[81] = bgColors[1];
+
+    RouletteFlash_Reset(&sRoulette->flashUtil);
+
+    for (i = 0; i < 13; i++)
+        RouletteFlash_Add(&sRoulette->flashUtil, i, &sRouletteFlashDataColors[i]);
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        switch (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG))
+        {
+        case SPECIES_SHROOMISH:
+            sRoulette->partySpeciesFlags |= 1;
+            break;
+        case SPECIES_TAILLOW:
+            sRoulette->partySpeciesFlags |= 2;
+            break;
+        }
+    }
+
+    RtcCalcLocalTime();
+}
+
+void CB2_LoadRoulette(void)
+{
+    u8 taskId;
+
+    switch (gMain.state)
+    {
+    case 0:
+        SetVBlankCallback(0);
+        ScanlineEffect_Stop();
+        SetVBlankHBlankCallbacksToNull();
+        ResetVramOamAndBgCntRegs();
+        ResetAllBgsCoordinates();
+        break;
+    case 1:
+        InitRouletteBgAndWindows();
+        DeactivateAllTextPrinters();
+        SetGpuReg(REG_OFFSET_BLDCNT, 0x2400);
+        SetGpuReg(REG_OFFSET_BLDALPHA, 0x060A);
+        break;
+    case 2:
+        ResetPaletteFade();
+        ResetSpriteData();
+        ResetTasks();
+        reset_temp_tile_data_buffers();
+        break;
+    case 3:
+        LoadPalette(sRouletteWheelPal, 0, 0x1C0);
+        decompress_and_copy_tile_data_to_vram(1, gRouletteMenu_Gfx, 0, 0, 0);
+        decompress_and_copy_tile_data_to_vram(2, gRouletteWheel_Gfx, 0, 0, 0);
+        break;
+    case 4:
+        if (free_temp_tile_data_buffers_if_possible())
+            return;
+        InitRouletteTableData();
+        CopyToBgTilemapBuffer(2, sWheel_Tilemap, 0, 0);
+        break;
+    case 5:
+        LoadOrFreeMiscSpritePalettesAndSheets(0);
+        CreateWheelBallSprites();
+        CreateWheelCenterSprite();
+        Roulette_CreateInterfaceSprites();
+        CreateGridSprites();
+        CreateGridBallSprites();
+        CreateWheelIconSprites();
+        break;
+    case 6:
+        AnimateSprites();
+        BuildOamBuffer();
+        SetCreditDigits(GetCoins());
+        SetBallCounterNumLeft(6);
+        SetMultiplierSprite(0);
+        DrawGridBackground(0);
+        ClearStdWindowAndFrame(sRouletteTextWindowId, 0);
+        AddTextPrinterParameterized(sRouletteTextWindowId, 1, Roulette_Text_ControlsInstruction, 2, 2, 0xFF, NULL);
+        CopyWindowToVram(sRouletteTextWindowId, 3);
+        gSpriteCoordOffsetX = -60;
+        gSpriteCoordOffsetY = 0;
+        break;
+    case 7:
+        SetGpuReg(REG_OFFSET_DISPCNT, 0x1040);
+        CopyBgTilemapBufferToVram(1);
+        CopyBgTilemapBufferToVram(2);
+        ShowBg(0);
+        ShowBg(1);
+        ShowBg(2);
+        break;
+    case 8:
+        EnableInterrupts(1);
+        SetVBlankCallback(VBlankCB_Roulette);
+        BeginHardwarePaletteFade(0xFF, 0, 16, 0, 1);
+        taskId = sRoulette->playTaskId = CreateTask(Task_StartPlaying, 0);
+        gTasks[taskId].data[6] = 6;
+        gTasks[taskId].data[13] = GetCoins();
+        AlertTVThatPlayerPlayedRoulette(GetCoins());
+        sRoulette->spinTaskId = CreateTask(Task_SpinWheel, 1);
+        SetMainCallback2(CB2_Roulette);
+        return;
+    }
+
+    gMain.state++;
+}

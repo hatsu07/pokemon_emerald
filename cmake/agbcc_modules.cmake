@@ -1700,3 +1700,14 @@ add_agbcc_module(PALETTE_UTIL palette_util
         "FillTilemapRect_Unused=140"
         "SetTilemapRect_Unused=140")
 # END MATCHING AGBCC PALETTE UTIL
+
+# BEGIN MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
+add_agbcc_module(ROULETTE roulette
+    SYMBOL_SIZES
+        "CB2_Roulette=44"
+        "VBlankCB_Roulette=292"
+        "InitRouletteBgAndWindows=144"
+        "FreeRoulette=88"
+        "InitRouletteTableData=348"
+        "CB2_LoadRoulette=584")
+# END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
