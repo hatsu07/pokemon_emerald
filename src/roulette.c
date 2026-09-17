@@ -1214,3 +1214,89 @@ void Task_FlashBallOnWinningSquare(u8 taskId)
         StartTaskAfterDelayOrInput(taskId, Task_PrintSpinResult, 30, 0);
     }
 }
+
+/* Spin result and consecutive-win flow. */
+#define GAME_STAT_CONSECUTIVE_ROULETTE_WINS_COMPAT 29
+#define MUS_SLOTS_JACKPOT_COMPAT 389
+#define MUS_SLOTS_WIN_COMPAT 390
+#define SE_FAILURE_COMPAT 32
+#define MAX_ROULETTE_MULTIPLIER 12
+
+extern const u8 Roulette_Text_Jackpot[];
+extern const u8 Roulette_Text_ItsAHit[];
+extern const u8 Roulette_Text_NothingDoing[];
+
+bool8 IsFanfareTaskInactive(void);
+bool8 IsSEPlaying(void);
+u32 GetGameStat(u8 statId);
+void SetGameStat(u8 statId, u32 value);
+void PlayFanfare(u16 songNum);
+void Task_PrintPayout(u8 taskId);
+void Task_EndTurn(u8 taskId);
+void Task_TryIncrementWins(u8 taskId);
+
+void Task_TryIncrementWins(u8 taskId)
+{
+    switch (gTasks[taskId].data[5])
+    {
+    case TRUE:
+    case 2:
+        if (IsFanfareTaskInactive())
+        {
+            u32 wins = GetGameStat(GAME_STAT_CONSECUTIVE_ROULETTE_WINS_COMPAT);
+            if (wins < ++gTasks[taskId].data[11])
+                SetGameStat(GAME_STAT_CONSECUTIVE_ROULETTE_WINS_COMPAT,
+                            gTasks[taskId].data[11]);
+            StartTaskAfterDelayOrInput(taskId, Task_PrintPayout, 0xFFFF, A_BUTTON | 2);
+        }
+        break;
+    case FALSE:
+    default:
+        if (!IsSEPlaying())
+        {
+            gTasks[taskId].data[11] = 0;
+            StartTaskAfterDelayOrInput(taskId, Task_EndTurn, 0xFFFF, A_BUTTON | 2);
+        }
+        break;
+    }
+}
+
+void Task_PrintSpinResult(u8 taskId)
+{
+    switch (gTasks[taskId].data[5])
+    {
+    case TRUE:
+    case 2:
+        if (gTasks[taskId].data[2] == MAX_ROULETTE_MULTIPLIER)
+        {
+            PlayFanfare(MUS_SLOTS_JACKPOT_COMPAT);
+            ClearStdWindowAndFrame(sRouletteTextWindowId, FALSE);
+            AddTextPrinterParameterized(sRouletteTextWindowId, 1,
+                                        Roulette_Text_Jackpot,
+                                        2, 2, 0xFF, NULL);
+            CopyWindowToVram(sRouletteTextWindowId, 3);
+        }
+        else
+        {
+            PlayFanfare(MUS_SLOTS_WIN_COMPAT);
+            ClearStdWindowAndFrame(sRouletteTextWindowId, FALSE);
+            AddTextPrinterParameterized(sRouletteTextWindowId, 1,
+                                        Roulette_Text_ItsAHit,
+                                        2, 2, 0xFF, NULL);
+            CopyWindowToVram(sRouletteTextWindowId, 3);
+        }
+        break;
+    case FALSE:
+    default:
+        m4aSongNumStart(SE_FAILURE_COMPAT);
+        ClearStdWindowAndFrame(sRouletteTextWindowId, FALSE);
+        AddTextPrinterParameterized(sRouletteTextWindowId, 1,
+                                    Roulette_Text_NothingDoing,
+                                    2, 2, 0xFF, NULL);
+        CopyWindowToVram(sRouletteTextWindowId, 3);
+        break;
+    }
+
+    gTasks[taskId].data[1] = 0;
+    gTasks[taskId].func = Task_TryIncrementWins;
+}

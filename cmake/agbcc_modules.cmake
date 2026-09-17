@@ -1730,5 +1730,7 @@ add_agbcc_module(ROULETTE roulette
         "Task_RollBall=120"
         "Task_RecordBallHit=256"
         "Task_SlideGridOnscreen=164"
-        "Task_FlashBallOnWinningSquare=136")
+        "Task_FlashBallOnWinningSquare=136"
+        "Task_TryIncrementWins=156"
+        "Task_PrintSpinResult=232")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
