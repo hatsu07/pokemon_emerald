@@ -307,3 +307,130 @@ u16 ScriptReadHalfword(struct ScriptContextReadHalfword *ctx)
     return value;
 }
 #endif /* SCRIPT_READ_HALFWORD */
+
+#if defined(SCRIPT_CONTEXT_TAIL)
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef u8 bool8;
+typedef u8 (*NativeScriptFuncTail)(void);
+
+#define FALSE 0
+#define TRUE 1
+#define CONTEXT_RUNNING 0
+#define CONTEXT_WAITING 1
+#define CONTEXT_SHUTDOWN 2
+#define SCRIPT_STACK_COUNT 20
+#define SCRIPT_DATA_COUNT 4
+
+struct ScriptContextTail;
+typedef bool8 (*ScrCmdFuncTail)(struct ScriptContextTail *);
+
+struct ScriptContextTail
+{
+    u8 stackDepth;
+    u8 mode;
+    u8 comparisonResult;
+    NativeScriptFuncTail nativePtr;
+    const u8 *scriptPtr;
+    const u8 *stack[SCRIPT_STACK_COUNT];
+    ScrCmdFuncTail *cmdTable;
+    ScrCmdFuncTail *cmdTableEnd;
+    u32 data[SCRIPT_DATA_COUNT];
+};
+
+extern u8 sScriptContextWork1;
+extern struct ScriptContextTail sScriptContextWork2;
+extern struct ScriptContextTail sScriptContextWork3;
+extern u8 sScriptContextWork4;
+extern ScrCmdFuncTail gScriptCmdTable[];
+extern ScrCmdFuncTail gScriptCmdTableEnd[];
+
+void InitScriptContext(struct ScriptContextTail *ctx, void *cmdTable, void *cmdTableEnd);
+u8 SetupBytecodeScript(struct ScriptContextTail *ctx, const u8 *ptr);
+bool8 RunScriptCommand(struct ScriptContextTail *ctx);
+
+void ScriptContext2_Enable(void)
+{
+    sScriptContextWork4 = TRUE;
+}
+
+void ScriptContext2_Disable(void)
+{
+    sScriptContextWork4 = FALSE;
+}
+
+bool8 ScriptContext2_IsEnabled(void)
+{
+    return sScriptContextWork4;
+}
+
+bool8 ScriptContext1_IsScriptSetUp(void)
+{
+    if (sScriptContextWork1 == CONTEXT_RUNNING)
+        return TRUE;
+    else
+        return FALSE;
+}
+
+void ScriptContext1_Init(void)
+{
+    InitScriptContext(&sScriptContextWork2, gScriptCmdTable, gScriptCmdTableEnd);
+    sScriptContextWork1 = CONTEXT_SHUTDOWN;
+}
+
+bool8 ScriptContext2_RunScript(void)
+{
+    if (sScriptContextWork1 == CONTEXT_SHUTDOWN)
+        return FALSE;
+
+    if (sScriptContextWork1 == CONTEXT_WAITING)
+        return FALSE;
+
+    ScriptContext2_Enable();
+
+    if (!RunScriptCommand(&sScriptContextWork2))
+    {
+        sScriptContextWork1 = CONTEXT_SHUTDOWN;
+        ScriptContext2_Disable();
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+void ScriptContext1_SetupScript(const u8 *ptr)
+{
+    InitScriptContext(&sScriptContextWork2, gScriptCmdTable, gScriptCmdTableEnd);
+    SetupBytecodeScript(&sScriptContextWork2, ptr);
+    ScriptContext2_Enable();
+    sScriptContextWork1 = CONTEXT_RUNNING;
+}
+
+void ScriptContext1_Stop(void)
+{
+    sScriptContextWork1 = CONTEXT_WAITING;
+}
+
+void EnableBothScriptContexts(void)
+{
+    sScriptContextWork1 = CONTEXT_RUNNING;
+    ScriptContext2_Enable();
+}
+
+void ScriptContext2_RunNewScript(const u8 *ptr)
+{
+    InitScriptContext(&sScriptContextWork3, gScriptCmdTable, gScriptCmdTableEnd);
+    SetupBytecodeScript(&sScriptContextWork3, ptr);
+
+    while (RunScriptCommand(&sScriptContextWork3) == TRUE)
+        ;
+}
+
+#undef SCRIPT_DATA_COUNT
+#undef SCRIPT_STACK_COUNT
+#undef CONTEXT_SHUTDOWN
+#undef CONTEXT_WAITING
+#undef CONTEXT_RUNNING
+#undef TRUE
+#undef FALSE
+#endif /* SCRIPT_CONTEXT_TAIL */

@@ -1374,6 +1374,21 @@ add_agbcc_module(SCRIPT_READ_HALFWORD script_read_halfword SOURCE script DEFINES
         "ScriptReadHalfword=24"
 )
 # END MATCHING AGBCC SCRIPT SCRIPT_READ_HALFWORD BATCH2071
+# BEGIN MATCHING AGBCC SCRIPT SCRIPT_CONTEXT_TAIL BATCH2073
+add_agbcc_module(SCRIPT_CONTEXT_TAIL script_context_tail SOURCE script DEFINES SCRIPT_CONTEXT_TAIL
+    SYMBOL_SIZES
+        "ScriptContext2_Enable=12"
+        "ScriptContext2_Disable=12"
+        "ScriptContext2_IsEnabled=12"
+        "ScriptContext1_IsScriptSetUp=28"
+        "ScriptContext1_Init=40"
+        "ScriptContext2_RunScript=60"
+        "ScriptContext1_SetupScript=56"
+        "ScriptContext1_Stop=12"
+        "EnableBothScriptContexts=20"
+        "ScriptContext2_RunNewScript=56"
+)
+# END MATCHING AGBCC SCRIPT SCRIPT_CONTEXT_TAIL BATCH2073
 
 # BEGIN MATCHING AGBCC CONTEST GET_STAR_TILE_OFFSET BATCH425
 add_agbcc_module(CONTEST_GET_STAR_TILE_OFFSET contest_get_star_tile_offset)
