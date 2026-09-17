@@ -1709,5 +1709,10 @@ add_agbcc_module(ROULETTE roulette
         "InitRouletteBgAndWindows=144"
         "FreeRoulette=88"
         "InitRouletteTableData=348"
-        "CB2_LoadRoulette=584")
+        "CB2_LoadRoulette=584"
+        "Task_SpinWheel=148"
+        "Task_StartPlaying=108"
+        "Task_AskKeepPlaying=84"
+        "Task_ContinuePlaying=44"
+        "Task_StopPlaying=36")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B

@@ -501,3 +501,88 @@ void CB2_LoadRoulette(void)
 
     gMain.state++;
 }
+
+/* Round start / continue flow. */
+struct YesNoFuncTableCompat
+{
+    TaskFunc yesFunc;
+    TaskFunc noFunc;
+};
+
+extern const u8 Roulette_Text_KeepPlaying[];
+extern const struct YesNoFuncTableCompat sYesNoTable_KeepPlaying;
+
+s16 Sin2(u16 angle);
+s16 Cos2(u16 angle);
+u8 UpdatePaletteFade(void);
+void ResetBallDataForNewSpin(u8 taskId);
+void ResetHits(void);
+void HideWheelBalls(void);
+void StartTaskAfterDelayOrInput(u8 taskId, TaskFunc func, u16 delay, u16 key);
+void DisplayYesNoMenuDefaultYes(void);
+void DoYesNoFuncWithChoice(u8 taskId, const struct YesNoFuncTableCompat *table);
+void DrawStdWindowFrame(u8 windowId, u8 copyToVram);
+void DestroyTask(u8 taskId);
+void ExitRoulette(u8 taskId);
+void Task_SelectFirstEmptySquare(u8 taskId);
+
+void Task_AskKeepPlaying(u8 taskId);
+void Task_ContinuePlaying(u8 taskId);
+void Task_StopPlaying(u8 taskId);
+
+void Task_SpinWheel(u8 taskId)
+{
+    s16 sin;
+    s16 cos;
+
+    if (sRoulette->wheelDelayTimer++ == sRoulette->wheelDelay)
+    {
+        sRoulette->wheelDelayTimer = 0;
+        if ((sRoulette->wheelAngle -= sRoulette->wheelSpeed) < 0)
+            sRoulette->wheelAngle = 360 - sRoulette->wheelSpeed;
+    }
+
+    sin = Sin2(sRoulette->wheelAngle);
+    cos = Cos2(sRoulette->wheelAngle);
+    sin = sin / 16;
+    sRoulette->wheelRotation.a = sRoulette->wheelRotation.d = cos / 16;
+    sRoulette->wheelRotation.b = sin;
+    sRoulette->wheelRotation.c = -sin;
+}
+
+void Task_StartPlaying(u8 taskId)
+{
+    if (UpdatePaletteFade() == 0)
+    {
+        SetGpuReg(REG_OFFSET_BLDCNT, 0x2400);
+        SetGpuReg(REG_OFFSET_BLDALPHA, 0x0808);
+        gTasks[taskId].data[6] = 0;
+        ResetBallDataForNewSpin(taskId);
+        ResetHits();
+        HideWheelBalls();
+        DrawGridBackground(0);
+        SetBallCounterNumLeft(6);
+        StartTaskAfterDelayOrInput(taskId, Task_ContinuePlaying, 0xFFFF, 3);
+    }
+}
+
+void Task_AskKeepPlaying(u8 taskId)
+{
+    DisplayYesNoMenuDefaultYes();
+    ClearStdWindowAndFrame(sRouletteTextWindowId, 0);
+    AddTextPrinterParameterized(sRouletteTextWindowId, 1, Roulette_Text_KeepPlaying, 2, 2, 0xFF, NULL);
+    CopyWindowToVram(sRouletteTextWindowId, 3);
+    DoYesNoFuncWithChoice(taskId, &sYesNoTable_KeepPlaying);
+}
+
+void Task_ContinuePlaying(u8 taskId)
+{
+    DrawStdWindowFrame(0, 1);
+    gTasks[taskId].func = Task_SelectFirstEmptySquare;
+}
+
+void Task_StopPlaying(u8 taskId)
+{
+    DestroyTask(sRoulette->spinTaskId);
+    ExitRoulette(taskId);
+}
