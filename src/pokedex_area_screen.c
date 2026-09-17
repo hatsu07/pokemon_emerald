@@ -765,3 +765,9 @@ void Task_PokedexAreaScreen_1(u8 taskId)
 
     gTasks[taskId].data[0]++;
 }
+
+void ResetPokedexAreaMapBg(void)
+{
+    SetBgAttribute(3, 1, 0);
+    SetBgAttribute(3, 4, 0);
+}

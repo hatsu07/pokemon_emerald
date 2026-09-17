@@ -6,21 +6,6 @@
 
 
 
-	thumb_func_start ResetPokedexAreaMapBg
-ResetPokedexAreaMapBg:
-	push {lr}
-	movs r0, #3
-	movs r1, #1
-	movs r2, #0
-	bl SetBgAttribute
-	movs r0, #3
-	movs r1, #4
-	movs r2, #0
-	bl SetBgAttribute
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ResetPokedexAreaMapBg
 
 	thumb_func_start CreateAreaMarkerSprites
 CreateAreaMarkerSprites:
