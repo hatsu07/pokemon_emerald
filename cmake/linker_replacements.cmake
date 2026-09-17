@@ -1214,3 +1214,19 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH2129_BATTLE_TENT_LINKER_REPLACEMENT
+
+# BATCH2135_TITLE_SCREEN_LINKER_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/title_screen.o(.text);"
+    _TITLE_SCREEN_FULL_ASM_POS)
+if(_TITLE_SCREEN_FULL_ASM_POS EQUAL -1)
+    message(FATAL_ERROR
+        "expected Title Screen ASM linker selector missing: ${ASM_BUILD_DIR}/title_screen.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/title_screen.o(.text);"
+    "${C_BUILD_DIR}/title_screen.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2135_TITLE_SCREEN_LINKER_REPLACEMENT

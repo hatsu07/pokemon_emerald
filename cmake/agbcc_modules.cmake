@@ -1965,3 +1965,7 @@ add_agbcc_module(BATTLE_TENT battle_tent
         "SlateportTent_SelectInitialRentalMons=16"
         "SlateportTent_SwapRentalMons=12")
 # END BATCH2129_BATTLE_TENT_FULL_C_OWNER
+
+# BATCH2135_TITLE_SCREEN_FULL_C_OWNER
+add_agbcc_module(TITLE_SCREEN title_screen)
+# END BATCH2135_TITLE_SCREEN_FULL_C_OWNER
