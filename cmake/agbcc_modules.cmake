@@ -1676,3 +1676,27 @@ add_agbcc_module(POKEDEX_AREA_SCREEN pokedex_area_screen
         "CB2_TradeEvolutionSceneUpdate=28"
         "EvoDummyFunc=4"
         "EvoScene_IsMonAnimFinished=48")
+
+# BEGIN MATCHING AGBCC PALETTE UTIL
+add_agbcc_module(PALETTE_UTIL palette_util
+    SYMBOL_SIZES
+        "RouletteFlash_Reset=20"
+        "RouletteFlash_Add=132"
+        "RouletteFlash_Remove=52"
+        "RouletteFlash_FadePalette=520"
+        "RouletteFlash_FlashPalette=144"
+        "task_tutorial_controls_fadein=108"
+        "RouletteFlash_Enable=84"
+        "RouletteFlash_Stop=160"
+        "InitPulseBlend=44"
+        "InitPulseBlendPaletteSettings=108"
+        "ClearPulseBlendPalettesSettings=124"
+        "UnloadUsedPulseBlendPalettes=88"
+        "MarkUsedPulseBlendPalettes=128"
+        "UnmarkUsedPulseBlendPalettes=296"
+        "UpdatePulseBlend=440"
+        "FillTilemapRect=80"
+        "SetTilemapRect=80"
+        "FillTilemapRect_Unused=140"
+        "SetTilemapRect_Unused=140")
+# END MATCHING AGBCC PALETTE UTIL

@@ -137,6 +137,7 @@ set(MATCHING_C_LINKER_TEXT_REPLACEMENTS
     union_room_player_avatar union_room_player_avatar
     mevent_news mevent_news
     math_util math_util
+    roulette_util palette_util
     fldeff_escalator fldeff_escalator
     fldeff_softboiled fldeff_softboiled)
 
@@ -282,8 +283,6 @@ replace_linker_text_placement(
 
 # BEGIN MATCHING AGBCC PALETTE CONFETTI HYBRID BATCH384
 string(CONCAT PALETTE_CONFETTI_NEW_PLACEMENT
-    "${ASM_BUILD_DIR}/palette_confetti_fill_tilemap_rect.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/palette_confetti_set_tilemap_rect.o(.text);\n"
     "        ${ASM_BUILD_DIR}/palette_confetti_init.o(.text);\n"
     "        ${ASM_BUILD_DIR}/palette_confetti_free.o(.text);\n"
     "        ${ASM_BUILD_DIR}/palette_confetti_update.o(.text);\n"
