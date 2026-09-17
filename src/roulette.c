@@ -94,7 +94,11 @@ struct RouletteTable
     u8 randDistanceLow;
     u8 wheelSpeed;
     u8 wheelDelay;
-    u8 filler[0x1B];
+    /* 0x05..0x17 are RouletteTable substructure fields not needed by this unit. */
+    u8 filler05[0x13];
+    u16 ballSpeed;
+    u16 baseTravelDist;
+    f32 var1C;
 };
 
 struct RouletteFlashSettings
@@ -127,6 +131,8 @@ struct RouletteFlashUtil
     struct RouletteFlashPalette palettes[16];
 };
 
+struct SpriteCompat;
+
 struct Roulette
 {
     u8 unk0;
@@ -156,7 +162,7 @@ struct Roulette
     s16 updateGridHighlight;
     struct OamMatrix wheelRotation;
     u16 shroomishShadowAlpha;
-    void *ball;
+    struct SpriteCompat *ball;
     u8 spriteIds[64];
     u8 curBallSpriteId;
     u8 ballState;
@@ -944,5 +950,218 @@ void Task_SlideGridOffscreen(u8 taskId)
         ShowHideGridBalls(TRUE, 0xFF);
         gTasks[taskId].func = Task_InitBallRoll;
         gTasks[taskId].data[1] = 0;
+    }
+}
+
+/* Ball roll initialization and hit recording. */
+#define ROULETTE_BALLS_PER_ROUND 6
+#define ROULETTE_HAS_SHROOMISH (1 << 0)
+#define ROULETTE_HAS_TAILLOW (1 << 1)
+#define ROULETTE_FLASH_OUTER_EDGES (1 << 12)
+#define SE_ROULETTE_BALL_COMPAT 0x5C
+
+#define S16TOPOSFLOAT_COMPAT(val) \
+({                                \
+    s16 v = (val);                \
+    f32 f = (f32)v;               \
+    if (v < 0)                    \
+        f += 65536.0f;            \
+    f;                            \
+})
+
+struct TimeCompat
+{
+    s16 days;
+    s8 hours;
+    s8 minutes;
+    s8 seconds;
+};
+
+extern struct TimeCompat gLocalTime;
+extern const u16 sRouletteBallStartAngles[4];
+
+u16 Random(void);
+void RouletteFlash_Enable(struct RouletteFlashUtil *flash, u16 flags);
+u8 RecordHit(u8 taskId, u8 hitSlot);
+bool8 IsHitInBetSelection(u8 hit, u8 selectionId);
+void SpriteCB_RollBall_Start(struct SpriteCompat *sprite);
+void Task_RollBall(u8 taskId);
+void Task_RecordBallHit(u8 taskId);
+void Task_SlideGridOnscreen(u8 taskId);
+
+u8 GetRandomForBallTravelDistance(u16 ballNum, u16 rand)
+{
+    switch (sRoulette->partySpeciesFlags)
+    {
+    case ROULETTE_HAS_SHROOMISH:
+    case ROULETTE_HAS_TAILLOW:
+        if (gLocalTime.hours > 3 && gLocalTime.hours < 10)
+        {
+            if (ballNum < ROULETTE_BALLS_PER_ROUND * 2 || (rand & 1))
+                return sRouletteTables[sRoulette->tableId].randDistanceLow / 2;
+            else
+                return 1;
+        }
+        else if (!(rand & 3))
+        {
+            return sRouletteTables[sRoulette->tableId].randDistanceLow / 2;
+        }
+        else
+        {
+            return sRouletteTables[sRoulette->tableId].randDistanceLow;
+        }
+
+    case ROULETTE_HAS_SHROOMISH | ROULETTE_HAS_TAILLOW:
+        if (gLocalTime.hours > 3 && gLocalTime.hours < 11)
+        {
+            if (ballNum < ROULETTE_BALLS_PER_ROUND || (rand & 1))
+                return sRouletteTables[sRoulette->tableId].randDistanceLow / 2;
+            else
+                return 1;
+        }
+        else if ((rand & 1) && ballNum > ROULETTE_BALLS_PER_ROUND)
+        {
+            return sRouletteTables[sRoulette->tableId].randDistanceLow / 4;
+        }
+        else
+        {
+            return sRouletteTables[sRoulette->tableId].randDistanceLow / 2;
+        }
+
+    case 0:
+    default:
+        if (gLocalTime.hours > 3 && gLocalTime.hours < 10)
+        {
+            if (!(rand & 3))
+                return 1;
+            else
+                return sRouletteTables[sRoulette->tableId].randDistanceLow / 2;
+        }
+        else if (!(rand & 3))
+        {
+            if (ballNum > ROULETTE_BALLS_PER_ROUND * 2)
+                return sRouletteTables[sRoulette->tableId].randDistanceLow / 2;
+            else
+                return sRouletteTables[sRoulette->tableId].randDistanceLow;
+        }
+        else if (rand & (1 << 15))
+        {
+            if (ballNum > ROULETTE_BALLS_PER_ROUND * 2)
+                return sRouletteTables[sRoulette->tableId].randDistanceLow;
+            else
+                return sRouletteTables[sRoulette->tableId].randDistanceHigh;
+        }
+        else
+        {
+            return sRouletteTables[sRoulette->tableId].randDistanceHigh * 2;
+        }
+    }
+}
+
+void Task_InitBallRoll(u8 taskId)
+{
+    u8 randTravelMod;
+    s8 randTravelDist;
+    s8 startAngleId;
+    u16 travelDist = 0;
+    u16 rand;
+    u16 randmod;
+    u16 startAngles[4];
+
+    memcpy(startAngles, sRouletteBallStartAngles, sizeof(startAngles));
+
+    rand = Random();
+    randmod = rand % 100;
+    sRoulette->curBallSpriteId = gTasks[taskId].data[6];
+    sRoulette->ballState = sRoulette->hitSlot = sRoulette->stuckHitSlot = 0;
+    randTravelMod = GetRandomForBallTravelDistance(gTasks[taskId].data[8], rand);
+    randTravelDist = (rand % randTravelMod) - (randTravelMod / 2);
+
+    if (gLocalTime.hours < 13)
+        startAngleId = 0;
+    else
+        startAngleId = 1;
+
+    if (randmod < 80)
+        startAngleId *= 2;
+    else
+        startAngleId = (1 - startAngleId) * 2;
+
+    sRoulette->ballTravelDist = travelDist =
+        sRouletteTables[sRoulette->tableId].baseTravelDist + randTravelDist;
+
+    travelDist = S16TOPOSFLOAT_COMPAT(travelDist) / 5.0f;
+    sRoulette->ballTravelDistFast = travelDist * 3;
+    sRoulette->ballTravelDistSlow = sRoulette->ballTravelDistMed = travelDist;
+
+    sRoulette->ballAngle =
+        S16TOPOSFLOAT_COMPAT(startAngles[(rand & 1) + startAngleId]);
+    sRoulette->ballAngleSpeed =
+        S16TOPOSFLOAT_COMPAT(sRouletteTables[sRoulette->tableId].ballSpeed);
+    sRoulette->ballAngleAccel =
+        ((sRoulette->ballAngleSpeed * 0.5f) - sRoulette->ballAngleSpeed)
+        / S16TOPOSFLOAT_COMPAT(sRoulette->ballTravelDistFast);
+    sRoulette->ballDistToCenter = 68.0f;
+    sRoulette->ballFallAccel = 0.0f;
+    sRoulette->ballFallSpeed =
+        -(8.0f / S16TOPOSFLOAT_COMPAT(sRoulette->ballTravelDistFast));
+    sRoulette->varA0 = 36.0f;
+    gTasks[taskId].func = Task_RollBall;
+}
+
+void Task_RollBall(u8 taskId)
+{
+    sRoulette->ballRolling = TRUE;
+    sRoulette->ball = &gSprites[sRoulette->spriteIds[sRoulette->curBallSpriteId]];
+    sRoulette->ball->callback = SpriteCB_RollBall_Start;
+    gTasks[taskId].data[6]++;
+    gTasks[taskId].data[8]++;
+    SetBallCounterNumLeft(ROULETTE_BALLS_PER_ROUND - gTasks[taskId].data[6]);
+    m4aSongNumStart(SE_ROULETTE_BALL_COMPAT);
+    gTasks[taskId].func = Task_RecordBallHit;
+}
+
+void Task_RecordBallHit(u8 taskId)
+{
+    if (sRoulette->ballState != 0)
+    {
+        if (sRoulette->ballStuck)
+        {
+            if (sRoulette->ballUnstuck)
+            {
+                sRoulette->ballUnstuck = FALSE;
+                sRoulette->ballStuck = FALSE;
+            }
+        }
+        else
+        {
+            if (gTasks[taskId].data[1] == 0)
+            {
+                bool8 won = IsHitInBetSelection(
+                    RecordHit(taskId, sRoulette->hitSlot),
+                    sRoulette->betSelection[sRoulette->curBallNum]);
+                gTasks[taskId].data[5] = won;
+                if (won == TRUE)
+                    RouletteFlash_Enable(
+                        &sRoulette->flashUtil,
+                        ROULETTE_FLASH_OUTER_EDGES);
+            }
+
+            if (gTasks[taskId].data[1] <= 60)
+            {
+                if (gMain.newKeys & A_BUTTON)
+                    gTasks[taskId].data[1] = 60;
+                gTasks[taskId].data[1]++;
+            }
+            else
+            {
+                DrawGridBackground(
+                    sRoulette->betSelection[sRoulette->curBallNum]);
+                ShowHideGridIcons(FALSE, gTasks[taskId].data[12]);
+                ShowHideGridBalls(FALSE, gTasks[taskId].data[6] - 1);
+                gTasks[taskId].data[1] = 32;
+                gTasks[taskId].func = Task_SlideGridOnscreen;
+            }
+        }
     }
 }
