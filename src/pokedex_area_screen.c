@@ -334,6 +334,23 @@ extern void ScanlineEffect_Stop(void);
 extern void ResetTasks(void);
 extern void AllocateMonSpritesGfx(void);
 extern u32 GetMonData();
+
+struct EvolutionEntryCompat
+{
+    u16 method;
+    u16 param;
+    u16 targetSpecies;
+    u16 unused;
+};
+
+extern struct EvolutionEntryCompat gEvolutionTable_None[][5];
+extern u8 gPlayerPartyCount;
+extern void CopyMon(void *dest, void *src, u32 size);
+extern void SetMonData(struct EvolutionPokemonCompat *mon, s32 field, const void *data);
+extern void CalculateMonStats(struct EvolutionPokemonCompat *mon);
+extern u8 CalculatePlayerPartyCount(void);
+extern u16 HoennToNationalOrder(u16 species);
+extern u8 GetSetPokedexFlag(u16 nationalNum, u8 mode);
 extern u8 *StringCopy10(u8 *dest, const u8 *src);
 extern u8 *StringCopy(u8 *dest, const u8 *src);
 extern void DecompressPicFromTable_2(const void *src, void *dest, u32 species);
@@ -1461,4 +1478,50 @@ void CB2_TradeEvolutionSceneUpdate(void)
     RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();
+}
+
+void CreateShedinja(u16 preEvoSpecies, struct EvolutionPokemonCompat *mon)
+{
+    u32 data = 0;
+    s32 i;
+
+    if (gEvolutionTable_None[preEvoSpecies][0].method == 13
+     && gPlayerPartyCount < 6)
+    {
+        CopyMon(&gPlayerParty[gPlayerPartyCount], mon, sizeof(struct EvolutionPokemonCompat));
+
+        SetMonData(
+            &gPlayerParty[gPlayerPartyCount],
+            11,
+            &gEvolutionTable_None[preEvoSpecies][1].targetSpecies);
+        SetMonData(
+            &gPlayerParty[gPlayerPartyCount],
+            2,
+            gSpeciesNames[gEvolutionTable_None[preEvoSpecies][1].targetSpecies]);
+
+        SetMonData(&gPlayerParty[gPlayerPartyCount], 12, &data);
+        SetMonData(&gPlayerParty[gPlayerPartyCount], 8, &data);
+        SetMonData(&gPlayerParty[gPlayerPartyCount], 10, &data);
+
+        for (i = 0x32; i <= 0x36; i++)
+            SetMonData(&gPlayerParty[gPlayerPartyCount], i, &data);
+
+        for (i = 0x43; i <= 0x4F; i++)
+            SetMonData(&gPlayerParty[gPlayerPartyCount], i, &data);
+
+        SetMonData(&gPlayerParty[gPlayerPartyCount], 0x37, &data);
+
+        data = 0xFF;
+        SetMonData(&gPlayerParty[gPlayerPartyCount], 0x40, &data);
+
+        CalculateMonStats(&gPlayerParty[gPlayerPartyCount]);
+        CalculatePlayerPartyCount();
+
+        GetSetPokedexFlag(
+            HoennToNationalOrder(gEvolutionTable_None[preEvoSpecies][1].targetSpecies),
+            2);
+        GetSetPokedexFlag(
+            HoennToNationalOrder(gEvolutionTable_None[preEvoSpecies][1].targetSpecies),
+            3);
+    }
 }
