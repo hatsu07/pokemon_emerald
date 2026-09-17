@@ -1404,6 +1404,18 @@ add_agbcc_module(SCRIPT_MAP_DISPATCH script_map_dispatch SOURCE script DEFINES S
         "TryRunOnWarpIntoMapScript=20"
 )
 # END MATCHING AGBCC SCRIPT SCRIPT_MAP_DISPATCH BATCH2073
+# BEGIN MATCHING AGBCC SCRIPT SCRIPT_RAM_TAIL BATCH2075
+add_agbcc_module(SCRIPT_RAM_TAIL script_ram_tail SOURCE script DEFINES SCRIPT_RAM_TAIL
+    SYMBOL_SIZES
+        "CalculateRamScriptChecksum=36"
+        "ClearRamScript=44"
+        "InitRamScript=140"
+        "GetRamScript=112"
+        "ValidateSavedRamScript=76"
+        "GetSavedRamScriptIfValid=92"
+        "InitRamScript_NoEventObject=44"
+)
+# END MATCHING AGBCC SCRIPT SCRIPT_RAM_TAIL BATCH2075
 
 # BEGIN MATCHING AGBCC CONTEST GET_STAR_TILE_OFFSET BATCH425
 add_agbcc_module(CONTEST_GET_STAR_TILE_OFFSET contest_get_star_tile_offset)

@@ -577,3 +577,189 @@ void TryRunOnWarpIntoMapScript(void)
 #undef TRUE
 #undef FALSE
 #endif /* SCRIPT_MAP_DISPATCH */
+
+#if defined(SCRIPT_RAM_TAIL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef u8 bool8;
+typedef u32 bool32;
+
+#define FALSE 0
+#define TRUE 1
+#define NULL ((void *)0)
+#define RAM_SCRIPT_MAGIC 51
+#define RAM_SCRIPT_SIZE 995
+#define CPU_SET_SRC_FIXED 0x01000000
+#define CPU_SET_32BIT 0x04000000
+#define NO_EVENT_OBJECT 0xFF
+
+struct RamScriptDataCompat
+{
+    u8 magic;
+    u8 mapGroup;
+    u8 mapNum;
+    u8 localId;
+    u8 script[RAM_SCRIPT_SIZE];
+};
+
+struct RamScriptCompat
+{
+    u32 checksum;
+    struct RamScriptDataCompat data;
+};
+
+struct SaveBlock1ScriptCompat
+{
+    u8 locationPad[4];
+    s8 mapGroup;
+    s8 mapNum;
+    u8 pad0006[0x3722];
+    struct RamScriptCompat ramScript;
+};
+
+extern struct SaveBlock1ScriptCompat *gSaveBlock1Ptr;
+extern const u8 *gRamScriptRetAddr;
+
+u16 CalcCRC16WithTable(u8 *data, u32 length);
+void CpuSet(const void *src, void *dst, u32 control);
+void *memcpy(void *dst, const void *src, unsigned long size);
+bool32 ValidateReceivedWonderCard(void);
+
+u32 CalculateRamScriptChecksum(void)
+{
+    return CalcCRC16WithTable(
+        (u8 *)&gSaveBlock1Ptr->ramScript.data,
+        sizeof(gSaveBlock1Ptr->ramScript.data));
+}
+
+void ClearRamScript(void)
+{
+    u32 zero = 0;
+    CpuSet(
+        &zero,
+        &gSaveBlock1Ptr->ramScript,
+        CPU_SET_SRC_FIXED | CPU_SET_32BIT |
+        (sizeof(struct RamScriptCompat) / 4));
+}
+
+bool8 InitRamScript(
+    const u8 *script,
+    u16 scriptSize,
+    u8 mapGroup,
+    u8 mapNum,
+    u8 localId)
+{
+    struct RamScriptDataCompat *scriptData =
+        &gSaveBlock1Ptr->ramScript.data;
+
+    ClearRamScript();
+
+    if (scriptSize > sizeof(scriptData->script))
+        return FALSE;
+
+    scriptData->magic = RAM_SCRIPT_MAGIC;
+    scriptData->mapGroup = mapGroup;
+    scriptData->mapNum = mapNum;
+    scriptData->localId = localId;
+    memcpy(scriptData->script, script, scriptSize);
+    gSaveBlock1Ptr->ramScript.checksum = CalculateRamScriptChecksum();
+    return TRUE;
+}
+
+const u8 *GetRamScript(u8 localId, const u8 *script)
+{
+    struct RamScriptDataCompat *scriptData =
+        &gSaveBlock1Ptr->ramScript.data;
+
+    gRamScriptRetAddr = NULL;
+
+    if (scriptData->magic != RAM_SCRIPT_MAGIC)
+        return script;
+    if (scriptData->mapGroup != gSaveBlock1Ptr->mapGroup)
+        return script;
+    if (scriptData->mapNum != gSaveBlock1Ptr->mapNum)
+        return script;
+    if (scriptData->localId != localId)
+        return script;
+
+    if (CalculateRamScriptChecksum() != gSaveBlock1Ptr->ramScript.checksum)
+    {
+        ClearRamScript();
+        return script;
+    }
+    else
+    {
+        gRamScriptRetAddr = script;
+        return scriptData->script;
+    }
+}
+
+bool32 ValidateSavedRamScript(void)
+{
+    struct RamScriptDataCompat *scriptData =
+        &gSaveBlock1Ptr->ramScript.data;
+
+    if (scriptData->magic != RAM_SCRIPT_MAGIC)
+        return FALSE;
+    if (scriptData->mapGroup != NO_EVENT_OBJECT)
+        return FALSE;
+    if (scriptData->mapNum != NO_EVENT_OBJECT)
+        return FALSE;
+    if (scriptData->localId != NO_EVENT_OBJECT)
+        return FALSE;
+    if (CalculateRamScriptChecksum() != gSaveBlock1Ptr->ramScript.checksum)
+        return FALSE;
+    return TRUE;
+}
+
+u8 *GetSavedRamScriptIfValid(void)
+{
+    struct RamScriptDataCompat *scriptData =
+        &gSaveBlock1Ptr->ramScript.data;
+
+    if (!ValidateReceivedWonderCard())
+        return NULL;
+    if (scriptData->magic != RAM_SCRIPT_MAGIC)
+        return NULL;
+    if (scriptData->mapGroup != NO_EVENT_OBJECT)
+        return NULL;
+    if (scriptData->mapNum != NO_EVENT_OBJECT)
+        return NULL;
+    if (scriptData->localId != NO_EVENT_OBJECT)
+        return NULL;
+
+    if (CalculateRamScriptChecksum() != gSaveBlock1Ptr->ramScript.checksum)
+    {
+        ClearRamScript();
+        return NULL;
+    }
+    else
+    {
+        return scriptData->script;
+    }
+}
+
+void InitRamScript_NoEventObject(u8 *script, u16 scriptSize)
+{
+    if (scriptSize > RAM_SCRIPT_SIZE)
+        scriptSize = RAM_SCRIPT_SIZE;
+
+    InitRamScript(
+        script,
+        scriptSize,
+        NO_EVENT_OBJECT,
+        NO_EVENT_OBJECT,
+        NO_EVENT_OBJECT);
+}
+
+#undef NO_EVENT_OBJECT
+#undef CPU_SET_32BIT
+#undef CPU_SET_SRC_FIXED
+#undef RAM_SCRIPT_SIZE
+#undef RAM_SCRIPT_MAGIC
+#undef NULL
+#undef TRUE
+#undef FALSE
+#endif /* SCRIPT_RAM_TAIL */
