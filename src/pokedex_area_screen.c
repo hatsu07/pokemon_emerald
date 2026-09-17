@@ -342,6 +342,10 @@ extern void DrawTextOnTradeWindow();
 extern void PlayCry1(u16 species, u8 pan);
 extern void m4aSongNumStop(u16 songNum);
 extern void SetGpuReg(u16 regOffset, u16 value);
+extern void LoadOam(void);
+extern void ProcessSpriteCopyRequests(void);
+extern void TransferPlttBuffer(void);
+extern void ScanlineEffect_InitHBlankDmaTransfer(void);
 extern u8 LaunchTask_PostEvoSparklesSet2AndFlash_Trade(u16 species);
 extern u8 IsFanfareTaskInactive();
 extern void LoadUserWindowBorderGfx();
@@ -2436,4 +2440,42 @@ void Task_TradeEvolutionScene(u8 taskId)
 #undef TRADE_EVO_TASK_LEARN_MOVE_NO_STATE
 #undef TRADE_EVO_TASK_WAS_STOPPED
 #undef TRADE_EVO_TASK_PARTY_ID
+
+
+void EvoDummyFunc(void)
+{
+}
+
+void VBlankCB_EvolutionScene(void)
+{
+    SetGpuReg(0x10, gBattle_BG0_X);
+    SetGpuReg(0x12, gBattle_BG0_Y);
+    SetGpuReg(0x14, gBattle_BG1_X);
+    SetGpuReg(0x16, gBattle_BG1_Y);
+    SetGpuReg(0x18, gBattle_BG2_X);
+    SetGpuReg(0x1A, gBattle_BG2_Y);
+    SetGpuReg(0x1C, gBattle_BG3_X);
+    SetGpuReg(0x1E, gBattle_BG3_Y);
+    LoadOam();
+    ProcessSpriteCopyRequests();
+    TransferPlttBuffer();
+    ScanlineEffect_InitHBlankDmaTransfer();
+}
+
+void VBlankCB_TradeEvolutionScene(void)
+{
+    SetGpuReg(0x10, gBattle_BG0_X);
+    SetGpuReg(0x12, gBattle_BG0_Y);
+    SetGpuReg(0x14, gBattle_BG1_X);
+    SetGpuReg(0x16, gBattle_BG1_Y);
+    SetGpuReg(0x18, gBattle_BG2_X);
+    SetGpuReg(0x1A, gBattle_BG2_Y);
+    SetGpuReg(0x1C, gBattle_BG3_X);
+    SetGpuReg(0x1E, gBattle_BG3_Y);
+    LoadOam();
+    ProcessSpriteCopyRequests();
+    TransferPlttBuffer();
+    ScanlineEffect_InitHBlankDmaTransfer();
+}
+
 
