@@ -343,6 +343,9 @@ extern void PlayCry1(u16 species, u8 pan);
 extern void m4aSongNumStop(u16 songNum);
 extern void SetGpuReg(u16 regOffset, u16 value);
 extern void Task_AnimateBg(u8 taskId);
+extern short Cos(short angle, short amplitude);
+extern short Sin(short angle, short amplitude);
+extern u8 FuncIsActiveTask(void (*func)(u8));
 
 struct EvolutionBgTaskWork1Compat
 {
@@ -2533,6 +2536,41 @@ void CreateBgAnimTask(u8 useBg1)
     else
         gTasks[taskId].data[2] = 1;
 }
+
+void Task_AnimateBg(u8 taskId)
+{
+    u16 *outer_X, *outer_Y;
+    u16 *inner_X = &gBattle_BG1_X;
+    u16 *inner_Y = &gBattle_BG1_Y;
+
+    if (!gTasks[taskId].data[2])
+    {
+        outer_X = &gBattle_BG2_X;
+        outer_Y = &gBattle_BG2_Y;
+    }
+    else
+    {
+        outer_X = &gBattle_BG3_X;
+        outer_Y = &gBattle_BG3_Y;
+    }
+
+    gTasks[taskId].data[0] = (gTasks[taskId].data[0] + 5) & 0xFF;
+    gTasks[taskId].data[1] = (gTasks[taskId].data[0] + 0x80) & 0xFF;
+    *inner_X = Cos(gTasks[taskId].data[0], 4) + 8;
+    *inner_Y = Sin(gTasks[taskId].data[0], 4) + 16;
+    *outer_X = Cos(gTasks[taskId].data[1], 4) + 8;
+    *outer_Y = Sin(gTasks[taskId].data[1], 4) + 16;
+
+    if (!FuncIsActiveTask(Task_UpdateBgPalette))
+    {
+        DestroyTask(taskId);
+        *inner_X = 0;
+        *inner_Y = 0;
+        *outer_X = 0x100;
+        *outer_Y = 0;
+    }
+}
+
 
 
 
