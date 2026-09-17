@@ -342,6 +342,7 @@ extern void DrawTextOnTradeWindow();
 extern void PlayCry1(u16 species, u8 pan);
 extern void m4aSongNumStop(u16 songNum);
 extern void SetGpuReg(u16 regOffset, u16 value);
+extern void Task_AnimateBg(u8 taskId);
 
 struct EvolutionBgTaskWork1Compat
 {
@@ -2522,6 +2523,17 @@ void Task_UpdateBgPalette(u8 taskId)
         }
     }
 }
+
+void CreateBgAnimTask(u8 useBg1)
+{
+    u8 taskId = CreateTask(Task_AnimateBg, 7);
+
+    if (useBg1 == 0)
+        gTasks[taskId].data[2] = 0;
+    else
+        gTasks[taskId].data[2] = 1;
+}
+
 
 
 

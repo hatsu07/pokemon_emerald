@@ -2,44 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start CreateBgAnimTask
-CreateBgAnimTask:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _0813FF90
-	movs r1, #7
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	cmp r4, #0
-	bne _0813FF98
-	ldr r1, _0813FF94
-	lsls r0, r2, #2
-	adds r0, r0, r2
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	strh r4, [r0, #0xc]
-	b _0813FFA6
-	.align 2, 0
-_0813FF90: .4byte Task_AnimateBg
-_0813FF94: .4byte gTasks
-_0813FF98:
-	ldr r0, _0813FFAC
-	lsls r1, r2, #2
-	adds r1, r1, r2
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	movs r0, #1
-	strh r0, [r1, #0xc]
-_0813FFA6:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0813FFAC: .4byte gTasks
-	thumb_func_end CreateBgAnimTask
-
 	thumb_func_start Task_AnimateBg
 Task_AnimateBg:
 	push {r4, r5, r6, r7, lr}
