@@ -1112,8 +1112,7 @@ string(REPLACE
 
 # BEGIN MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
 string(CONCAT ROULETTE_LIFECYCLE_NEW_PLACEMENT
-    "${C_BUILD_DIR}/roulette.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/roulette.o(.text);")
+    "${C_BUILD_DIR}/roulette.o(.text);")
 replace_linker_text_placement(
     roulette
     "${ROULETTE_LIFECYCLE_NEW_PLACEMENT}"
