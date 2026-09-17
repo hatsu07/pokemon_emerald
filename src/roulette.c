@@ -1972,3 +1972,98 @@ void DrawGridBackground(u8 selectionId)
         }
     }
 }
+
+/* Roulette multiplier and wheel-affine helpers. */
+#define MAX_ROULETTE_SELECTION_ID_COMPAT 19
+#define BASE_MULT_COLOR_COMPAT 3
+#define BASE_MULT_POKE_COMPAT 4
+#define BASE_MULT_SQUARE_COMPAT 12
+#define NUM_BOARD_POKES_MULT_COMPAT 4
+#define NUM_BOARD_COLORS_MULT_COMPAT 3
+#define ROW_ORANGE_MULT_COMPAT 5
+
+extern const u8 sRouletteMultiplierValues[5];
+extern s16 gSpriteCoordOffsetX;
+extern s16 gSpriteCoordOffsetY;
+
+u8 GetMultiplier(u8 selectionId)
+{
+    u8 multipliers[5];
+
+    memcpy(
+        multipliers,
+        sRouletteMultiplierValues,
+        sizeof(multipliers));
+
+    if (selectionId > MAX_ROULETTE_SELECTION_ID_COMPAT)
+        selectionId = 0;
+
+    switch (sRouletteGridSelections[selectionId].baseMultiplier)
+    {
+    case BASE_MULT_COLOR_COMPAT:
+        selectionId = selectionId / ROW_ORANGE_MULT_COMPAT - 1;
+
+        if (sRoulette->colorHits[selectionId]
+            >= NUM_BOARD_POKES_MULT_COMPAT)
+            return 0;
+
+        return multipliers[
+            sRoulette->colorHits[selectionId] + 1];
+
+    case BASE_MULT_POKE_COMPAT:
+        selectionId--;
+
+        if (sRoulette->pokeHits[selectionId]
+            >= NUM_BOARD_COLORS_MULT_COMPAT)
+            return 0;
+
+        return multipliers[
+            sRoulette->pokeHits[selectionId] + 2];
+
+    case BASE_MULT_SQUARE_COMPAT:
+        if (sRoulette->hitFlags
+            & sRouletteGridSelections[selectionId].flag)
+            return 0;
+
+        return multipliers[4];
+
+    default:
+        return 0;
+    }
+}
+
+void UpdateWheelPosition(void)
+{
+    s32 bg2x;
+    s32 bg2y;
+
+    SetGpuReg(0x20, sRoulette->wheelRotation.a);
+    SetGpuReg(0x22, sRoulette->wheelRotation.b);
+    SetGpuReg(0x24, sRoulette->wheelRotation.c);
+    SetGpuReg(0x26, sRoulette->wheelRotation.d);
+
+    /*
+     * Keep the original source operand order.  This agbcc evaluates the
+     * right-hand product first, producing the JP instruction order:
+     *   b * (Y + 80), then a * (X + 116)
+     *   d * (Y + 80), then c * (X + 116)
+     */
+    bg2x =
+        0x7400
+        - sRoulette->wheelRotation.a
+            * (gSpriteCoordOffsetX + 116)
+        - sRoulette->wheelRotation.b
+            * (gSpriteCoordOffsetY + 80);
+
+    bg2y =
+        0x5400
+        - sRoulette->wheelRotation.c
+            * (gSpriteCoordOffsetX + 116)
+        - sRoulette->wheelRotation.d
+            * (gSpriteCoordOffsetY + 80);
+
+    SetGpuReg(0x28, bg2x);
+    SetGpuReg(0x2A, (bg2x & 0x0FFF0000) >> 16);
+    SetGpuReg(0x2C, bg2y);
+    SetGpuReg(0x2E, (bg2y & 0x0FFF0000) >> 16);
+}
