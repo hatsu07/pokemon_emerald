@@ -559,7 +559,7 @@ replace_linker_text_placement(
 # END MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
 # BEGIN MATCHING AGBCC SCRIPT NATIVE CONTROL BATCH414
 string(CONCAT SCRIPT_NATIVE_CONTROL_NEW_PLACEMENT
-    "${ASM_BUILD_DIR}/script_before_setup_native_script.o(.text);\\n"
+    "${C_BUILD_DIR}/script_init_context.o(.text);\\n"
     "        ${C_BUILD_DIR}/script_native_control.o(.text);\\n"
     "        ${ASM_BUILD_DIR}/script_after_stop_script_before_script_push.o(.text);\n        ${C_BUILD_DIR}/script_push.o(.text);\n        ${ASM_BUILD_DIR}/script_after_script_push_before_script_jump.o(.text);\n        ${C_BUILD_DIR}/script_jump_call_return.o(.text);\n        ${ASM_BUILD_DIR}/script_after_script_return_before_read_word.o(.text);\n        ${C_BUILD_DIR}/script_read_word.o(.text);\n        ${ASM_BUILD_DIR}/script_after_read_word.o(.text);")
 replace_linker_text_placement(

@@ -113,3 +113,65 @@ void ScriptReturn(struct ScriptContextLayout *ctx)
     ctx->scriptPtr = ScriptPop(ctx);
 }
 #endif /* SCRIPT_JUMP_CALL_RETURN */
+
+#if defined(SCRIPT_INIT_CONTEXT)
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 (*NativeScriptFunc)(void);
+
+#define SCRIPT_MODE_STOPPED 0
+#define SCRIPT_MODE_BYTECODE 1
+#define SCRIPT_STACK_COUNT 20
+#define SCRIPT_DATA_COUNT 4
+#define ARRAY_COUNT(array) (sizeof(array) / sizeof((array)[0]))
+#define NULL ((void *)0)
+
+struct ScriptContextInit;
+typedef u8 (*ScrCmdFuncInit)(struct ScriptContextInit *);
+
+struct ScriptContextInit
+{
+    u8 stackDepth;
+    u8 mode;
+    u8 comparisonResult;
+    NativeScriptFunc nativePtr;
+    const u8 *scriptPtr;
+    const u8 *stack[SCRIPT_STACK_COUNT];
+    ScrCmdFuncInit *cmdTable;
+    ScrCmdFuncInit *cmdTableEnd;
+    u32 data[SCRIPT_DATA_COUNT];
+};
+
+void InitScriptContext(struct ScriptContextInit *ctx, void *cmdTable, void *cmdTableEnd)
+{
+    s32 i;
+
+    ctx->mode = SCRIPT_MODE_STOPPED;
+    ctx->scriptPtr = NULL;
+    ctx->stackDepth = 0;
+    ctx->nativePtr = NULL;
+    ctx->cmdTable = cmdTable;
+    ctx->cmdTableEnd = cmdTableEnd;
+
+    for (i = 0; i < (int)ARRAY_COUNT(ctx->data); i++)
+        ctx->data[i] = 0;
+
+    for (i = 0; i < (int)ARRAY_COUNT(ctx->stack); i++)
+        ctx->stack[i] = NULL;
+}
+
+u8 SetupBytecodeScript(struct ScriptContextInit *ctx, const u8 *ptr)
+{
+    ctx->scriptPtr = ptr;
+    ctx->mode = SCRIPT_MODE_BYTECODE;
+    return 1;
+}
+
+#undef NULL
+#undef ARRAY_COUNT
+#undef SCRIPT_DATA_COUNT
+#undef SCRIPT_STACK_COUNT
+#undef SCRIPT_MODE_BYTECODE
+#undef SCRIPT_MODE_STOPPED
+#endif /* SCRIPT_INIT_CONTEXT */
