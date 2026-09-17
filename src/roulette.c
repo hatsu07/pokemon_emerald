@@ -94,8 +94,10 @@ struct RouletteTable
     u8 randDistanceLow;
     u8 wheelSpeed;
     u8 wheelDelay;
-    /* 0x05..0x17 are RouletteTable substructure fields not needed by this unit. */
-    u8 filler05[0x13];
+    /* 0x05..0x0B remain unknown here; 0x0C is Shroomish fall slowdown. */
+    u8 filler05[7];
+    u16 shroomishFallSlowdown;
+    u8 filler0E[0x0A];
     u16 ballSpeed;
     u16 baseTravelDist;
     f32 var1C;
@@ -781,7 +783,14 @@ struct SpriteCompat
     u8 coordOffsetEnabled:1;
     u8 invisible:1;
     u8 flags3E:5;
-    u8 filler3F;
+    u8 hFlip:1;
+    u8 vFlip:1;
+    u8 animBeginning:1;
+    u8 affineAnimBeginning:1;
+    u8 animEnded:1;
+    u8 affineAnimEnded:1;
+    u8 usingSheet:1;
+    u8 anchored:1;
     u16 sheetTileStart;
     u8 filler42[2];
 };
@@ -3433,3 +3442,133 @@ void SpriteCB_BallLandInSlot(struct SpriteCompat *sprite)
 #undef sBallDistToCenter
 #undef sBallAngle
 #undef sSlotMidpointDist
+
+/* Roulette ball unstick callbacks: Shroomish path. */
+#define DEGREES_PER_SLOT_UNSTICK_COMPAT 30
+#define BALL_STATE_LANDED_UNSTICK_COMPAT 0xFF
+#define SE_BRIDGE_WALK_UNSTICK_COMPAT 0x47
+
+#define sStuckOnWheelLeft data[0]
+#define sBallAngle data[3]
+#define sBallDistToCenter data[4]
+#define sBallWheelAngle data[6]
+
+void m4aSongNumStartOrChange(u16 songNum);
+
+#define LandBallCompat()                                                        \
+{                                                                               \
+    sRoulette->ballState = BALL_STATE_LANDED_UNSTICK_COMPAT;                    \
+    sRoulette->ballRolling = FALSE;                                              \
+    StartSpriteAnim(sprite, sprite->animCmdIndex + 3);                           \
+    UpdateSlotBelowBall(sprite);                                                 \
+    sprite->sBallDistToCenter = 30;                                              \
+    UpdateBallRelativeWheelAngle(sprite);                                        \
+    sprite->sBallWheelAngle =                                                    \
+        (sprite->sBallWheelAngle / DEGREES_PER_SLOT_UNSTICK_COMPAT)              \
+        * DEGREES_PER_SLOT_UNSTICK_COMPAT + 15;                                 \
+    sprite->callback = SpriteCB_BallLandInSlot;                                  \
+    m4aSongNumStartOrChange(SE_BRIDGE_WALK_UNSTICK_COMPAT);                      \
+}
+
+void SpriteCB_UnstickBall_ShroomishBallFall(struct SpriteCompat *sprite)
+{
+    UpdateBallPos(sprite);
+    sprite->data[2]++;
+
+    if (sprite->sBallDistToCenter < -132
+     || sprite->sBallDistToCenter > 80)
+        sprite->invisible = TRUE;
+    else
+        sprite->invisible = FALSE;
+
+    if (sprite->data[2] >= DEGREES_PER_SLOT_UNSTICK_COMPAT)
+    {
+        if (!sprite->sStuckOnWheelLeft)
+        {
+            if (sRoulette->ballDistToCenter
+             <= sRoulette->varA0 - 2.0f)
+            {
+                LandBallCompat()
+                sRoulette->ballFallAccel =
+                    sRoulette->ballFallSpeed = 0.0f;
+                sRoulette->ballAngleSpeed = -1.0f;
+            }
+        }
+        else
+        {
+            if (sRoulette->ballDistToCenter
+             >= sRoulette->varA0 - 2.0f)
+            {
+                LandBallCompat()
+                sRoulette->ballFallAccel =
+                    sRoulette->ballFallSpeed = 0.0f;
+                sRoulette->ballAngleSpeed = -1.0f;
+            }
+        }
+    }
+}
+
+void SpriteCB_UnstickBall_Shroomish(struct SpriteCompat *sprite)
+{
+    f32 slotOffset;
+    f32 ballFallDist;
+    f32 ballFallSpeed;
+
+    UpdateBallPos(sprite);
+
+    switch (sprite->sBallAngle)
+    {
+    case 0:
+        if (sprite->sStuckOnWheelLeft != TRUE)
+        {
+            slotOffset = sprite->data[7];
+            ballFallDist =
+                slotOffset
+                    * sRouletteTables[sRoulette->tableId].randDistanceHigh
+                + (sRouletteTables[sRoulette->tableId].randDistanceLow - 1);
+            ballFallSpeed =
+                slotOffset
+                / sRouletteTables[sRoulette->tableId].shroomishFallSlowdown;
+        }
+        else
+        {
+            return;
+        }
+        break;
+
+    case 180:
+        if (sprite->sStuckOnWheelLeft)
+        {
+            slotOffset = sprite->data[7];
+            ballFallDist =
+                slotOffset
+                    * sRouletteTables[sRoulette->tableId].randDistanceHigh
+                + (sRouletteTables[sRoulette->tableId].randDistanceLow - 1);
+            ballFallSpeed =
+                -(slotOffset
+                  / sRouletteTables[sRoulette->tableId].shroomishFallSlowdown);
+        }
+        else
+        {
+            return;
+        }
+        break;
+
+    default:
+        return;
+    }
+
+    sRoulette->varA0 = sRoulette->ballDistToCenter;
+    sRoulette->ballFallSpeed = ballFallSpeed;
+    sRoulette->ballFallAccel =
+        -((ballFallSpeed * 2.0f) / ballFallDist
+          + (2.0f / (ballFallDist * ballFallDist)));
+    sRoulette->ballAngleSpeed = 0.0f;
+
+    sprite->animPaused = FALSE;
+    sprite->animNum = 0;
+    sprite->animBeginning = TRUE;
+    sprite->animEnded = FALSE;
+    sprite->callback = SpriteCB_UnstickBall_ShroomishBallFall;
+    sprite->data[2] = 0;
+}

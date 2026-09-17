@@ -1782,5 +1782,7 @@ add_agbcc_module(ROULETTE roulette
         "UpdateSlotBelowBall=52"
         "GetBallDistanceToSlotMidpoint=60"
         "UpdateBallPos=268"
-        "SpriteCB_BallLandInSlot=108")
+        "SpriteCB_BallLandInSlot=108"
+        "SpriteCB_UnstickBall_ShroomishBallFall=280"
+        "SpriteCB_UnstickBall_Shroomish=400")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
