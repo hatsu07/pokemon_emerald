@@ -634,7 +634,7 @@ replace_linker_text_placement(
 string(CONCAT UNION_ROOM_PARTNER_TRAINER_CARD_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/union_room.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_start_script_interaction.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/union_room_after_start_script_interaction.o(.text);\n"
+    "        ${C_BUILD_DIR}/union_room_active_partners_info.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_partner_trainer_card.o(.text);")
 replace_linker_text_placement(
     union_room
