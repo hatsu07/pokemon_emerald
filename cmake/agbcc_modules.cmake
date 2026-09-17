@@ -1947,3 +1947,12 @@ add_agbcc_module(MULTIBOOT_OWNER multiboot
         "MultiBootStartMaster=196"
         "MultiBootCheckComplete=20"
         "MultiBootHandShake=236")
+
+# Matching-C Mirage Tower tail currently adjacent to the remaining ASM owner.
+add_agbcc_module(MIRAGE_TOWER_TAIL mirage_tower)
+
+# Berry Fix multiboot frontend.
+add_agbcc_module(BERRY_FIX_PROGRAM berry_fix_program
+    SYMBOL_SIZES
+        "CB2_BerryFixProgram=12"
+        "Task_BerryFixProgram=452")

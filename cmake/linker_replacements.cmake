@@ -1168,3 +1168,20 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH2113_BRAILLE_MULTIBOOT_CANONICAL_OWNER_REPLACEMENT
+
+# BATCH2119_MIRAGE_TAIL_BERRY_FIX_SEMANTIC_SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/berry_fix_program.o(.text);"
+    _BATCH2119_BERRY_FIX_POS)
+if(_BATCH2119_BERRY_FIX_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch2119 expected linker selector missing: ${ASM_BUILD_DIR}/berry_fix_program.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/berry_fix_program.o(.text);"
+    "${C_BUILD_DIR}/mirage_tower.o(.text);
+        ${C_BUILD_DIR}/berry_fix_program.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH2119_MIRAGE_TAIL_BERRY_FIX_SEMANTIC_SPLIT

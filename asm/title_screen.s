@@ -1378,7 +1378,7 @@ _080AA83A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA840: .4byte berry_fix_bg_hide
+_080AA840: .4byte CB2_InitBerryFixProgram
 	thumb_func_end CB2_GoToBerryFixScreen
 
 	thumb_func_start UpdateLegendaryMarkingColor

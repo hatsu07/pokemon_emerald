@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x08912454: berry_fix_program.s: berry_fix_main; ereader_screen.s: Task_EReader
+	@ pret/pokeemerald-jp direct xref for 0x08912454: berry_fix_program.c: Task_BerryFixProgram; ereader_screen.s: Task_EReader
 	@ analyzed canonical ROM range 0x08912454-0x089158DF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
@@ -52,4 +52,6 @@
 sBerryFixMultibootProgramCompressed: @ 0x08912744
 	.incbin "build/assets/lz77_raw/08912744.bin.lz"
 	.byte 0x00, 0x00
+	.global gBerryFixMultibootTransferEnd
+gBerryFixMultibootTransferEnd: @ 0x089158E0
 	.space 0x1EA720, 0xFF
