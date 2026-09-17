@@ -97,7 +97,9 @@ struct RouletteTable
     /* 0x05..0x0B remain unknown here; 0x0C is Shroomish fall slowdown. */
     u8 filler05[7];
     u16 shroomishFallSlowdown;
-    u8 filler0E[0x0A];
+    u8 filler0E[2];
+    u16 taillowBaseDropDelay;
+    u8 filler12[6];
     u16 ballSpeed;
     u16 baseTravelDist;
     f32 var1C;
@@ -3928,3 +3930,192 @@ void SpriteCB_RollBall_Start(struct SpriteCompat *sprite)
 }
 
 #undef sState
+
+/* Roulette clear-mon sprite creation helpers. */
+#define SPR_CLEAR_MON_COMPAT 55
+#define SPR_CLEAR_MON_SHADOW_1_COMPAT 56
+#define SPR_CLEAR_MON_SHADOW_2_COMPAT 57
+
+#define sStuckOnWheelLeft data[0]
+#define sMonSpriteId data[4]
+#define sBallShadowSpriteId data[5]
+#define sMonShadowSpriteId data[6]
+
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplateShroomish;
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplatesShroomishShadow[2];
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplateTaillow;
+extern const struct SpriteTemplateCompat sRouletteSpriteTemplateTaillowShadow;
+extern const s16 sRouletteShroomishShadowCoords[2][2];
+extern const s16 sRouletteTaillowApproachCoords[2][2];
+
+void CreateShroomishSprite(struct SpriteCompat *ball)
+{
+    u16 t;
+    u8 i;
+    s16 coords[2][2];
+    struct Roulette *roulette;
+
+    memcpy(
+        coords,
+        sRouletteShroomishShadowCoords,
+        sizeof(coords));
+
+    t = ball->data[7] - 2;
+    /* Unnecessary logically; required by agbcc for the JP literal-load order. */
+    roulette = sRoulette;
+
+    sRoulette->spriteIds[SPR_CLEAR_MON_COMPAT] =
+        CreateSprite(
+            &sRouletteSpriteTemplateShroomish,
+            36,
+            -12,
+            50);
+
+    sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1_COMPAT] =
+        CreateSprite(
+            &sRouletteSpriteTemplatesShroomishShadow[0],
+            coords[ball->sStuckOnWheelLeft][0],
+            coords[ball->sStuckOnWheelLeft][1],
+            59);
+
+    sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_2_COMPAT] =
+        CreateSprite(
+            &sRouletteSpriteTemplatesShroomishShadow[1],
+            36,
+            140,
+            51);
+
+    gSprites[
+        sRoulette->spriteIds[
+            SPR_CLEAR_MON_SHADOW_2_COMPAT]].oam.objMode = 1;
+
+    for (i = 0; i < 3; i++)
+    {
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_CLEAR_MON_COMPAT]].coordOffsetEnabled = FALSE;
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_CLEAR_MON_COMPAT]].invisible = TRUE;
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_CLEAR_MON_COMPAT]].animPaused = TRUE;
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_CLEAR_MON_COMPAT]].affineAnimPaused = TRUE;
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_CLEAR_MON_COMPAT]].sMonSpriteId =
+            sRoulette->spriteIds[SPR_CLEAR_MON_COMPAT];
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_CLEAR_MON_COMPAT]].sBallShadowSpriteId =
+            sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1_COMPAT];
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_CLEAR_MON_COMPAT]].sMonShadowSpriteId =
+            sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_2_COMPAT];
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_CLEAR_MON_COMPAT]].data[2] = t;
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_CLEAR_MON_COMPAT]].data[3] =
+            (ball->data[7]
+             * sRouletteTables[sRoulette->tableId].randDistanceHigh)
+            + (sRouletteTables[sRoulette->tableId].randDistanceLow
+               + 0xFFFF);
+    }
+
+    gSprites[
+        sRoulette->spriteIds[
+            SPR_CLEAR_MON_SHADOW_1_COMPAT]].coordOffsetEnabled = TRUE;
+
+    sRoulette->ball = ball;
+}
+
+void CreateTaillowSprite(struct SpriteCompat *ball)
+{
+    u8 i = 0;
+    s16 t;
+    s16 coords[2][2];
+
+    memcpy(
+        coords,
+        sRouletteTaillowApproachCoords,
+        sizeof(coords));
+
+    t = ball->data[7] - 2;
+
+    sRoulette->spriteIds[SPR_CLEAR_MON_COMPAT] =
+        CreateSprite(
+            &sRouletteSpriteTemplateTaillow,
+            coords[ball->sStuckOnWheelLeft][0],
+            coords[ball->sStuckOnWheelLeft][1],
+            50);
+
+    StartSpriteAnim(
+        &gSprites[
+            sRoulette->spriteIds[SPR_CLEAR_MON_COMPAT]],
+        ball->sStuckOnWheelLeft);
+
+    sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1_COMPAT] =
+        CreateSprite(
+            &sRouletteSpriteTemplateTaillowShadow,
+            coords[ball->sStuckOnWheelLeft][0],
+            coords[ball->sStuckOnWheelLeft][1],
+            51);
+
+    gSprites[
+        sRoulette->spriteIds[
+            SPR_CLEAR_MON_SHADOW_1_COMPAT]].affineAnimPaused = TRUE;
+    gSprites[
+        sRoulette->spriteIds[
+            SPR_CLEAR_MON_SHADOW_1_COMPAT]].animPaused = TRUE;
+
+    ball->data[7] =
+        (t * sRouletteTables[sRoulette->tableId].randDistanceHigh)
+        + (sRouletteTables[sRoulette->tableId].taillowBaseDropDelay + 45);
+
+    for (; i < 2; i++)
+    {
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_CLEAR_MON_COMPAT + i]].sMonSpriteId =
+            sRoulette->spriteIds[SPR_CLEAR_MON_COMPAT];
+
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_CLEAR_MON_COMPAT + i]].sBallShadowSpriteId =
+            sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1_COMPAT];
+
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_CLEAR_MON_COMPAT + i]].sMonShadowSpriteId =
+            sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1_COMPAT];
+
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_CLEAR_MON_COMPAT + i]].data[2] = t;
+
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_CLEAR_MON_COMPAT + i]].data[3] =
+            ball->data[7] - 45;
+    }
+
+    sRoulette->ball = ball;
+}
+
+#undef sMonShadowSpriteId
+#undef sBallShadowSpriteId
+#undef sMonSpriteId
+#undef sStuckOnWheelLeft
+#undef SPR_CLEAR_MON_SHADOW_2_COMPAT
+#undef SPR_CLEAR_MON_SHADOW_1_COMPAT
+#undef SPR_CLEAR_MON_COMPAT
