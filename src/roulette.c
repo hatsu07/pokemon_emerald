@@ -2202,3 +2202,110 @@ void Task_PrintMinBet(u8 taskId)
         gTasks[taskId].func = Task_ShowMinBetYesNo;
     }
 }
+
+/* Roulette entry message and script entry point. */
+#define ROULETTE_SPECIAL_RATE_ENTRY_COMPAT 0x80
+#define STR_CONV_MODE_LEADING_ZEROS_ENTRY_COMPAT 2
+#define GET_MIN_BET_ID_ENTRY_COMPAT(var) \
+    (((var) & 1) + (((var) >> 7) * 2))
+
+extern const u8 Roulette_Text_SpecialRateTable[];
+extern const u8 Roulette_Text_PlayMinimumWagerIsX[];
+extern const u8 Roulette_Text_NotEnoughCoins[];
+extern u8 gStringVar1[];
+extern u8 gStringVar4[];
+
+/*
+ * The JP baseline sign-extends task data[13] before PrintCoinsString.
+ * Keep the signed parameter declaration so agbcc emits mov #0x22 + ldrsh,
+ * rather than the shorter ldrh immediate form.
+ */
+void PrintCoinsString(s16 coins);
+void ScriptContext2_Enable(void);
+u8 CreateTask(TaskFunc func, u8 priority);
+void ShowCoinsWindow(u16 coins, u8 x, u8 y);
+void Task_PrintRouletteEntryMsg(u8 taskId);
+void PlayRoulette(void);
+
+void Task_PrintRouletteEntryMsg(u8 taskId)
+{
+    s32 minBet;
+
+    PrintCoinsString(gTasks[taskId].data[13]);
+
+    minBet =
+        sTableMinBets[
+            GET_MIN_BET_ID_ENTRY_COMPAT(gSpecialVar_0x8004)];
+
+    ConvertIntToDecimalStringN(
+        gStringVar1,
+        minBet,
+        STR_CONV_MODE_LEADING_ZEROS_ENTRY_COMPAT,
+        1);
+
+    if (gTasks[taskId].data[13] >= minBet)
+    {
+        if ((gSpecialVar_0x8004
+                & ROULETTE_SPECIAL_RATE_ENTRY_COMPAT)
+         && (gSpecialVar_0x8004 & 1))
+        {
+            ClearStdWindowAndFrame(0, FALSE);
+            AddTextPrinterParameterized(
+                0,
+                1,
+                Roulette_Text_SpecialRateTable,
+                2,
+                2,
+                0xFF,
+                NULL);
+            CopyWindowToVram(0, 3);
+            gTasks[taskId].func = Task_PrintMinBet;
+        }
+        else
+        {
+            StringExpandPlaceholders(
+                gStringVar4,
+                Roulette_Text_PlayMinimumWagerIsX);
+            ClearStdWindowAndFrame(0, FALSE);
+            AddTextPrinterParameterized(
+                0,
+                1,
+                gStringVar4,
+                2,
+                2,
+                0xFF,
+                NULL);
+            CopyWindowToVram(0, 3);
+            gTasks[taskId].func = Task_ShowMinBetYesNo;
+        }
+    }
+    else
+    {
+        StringExpandPlaceholders(
+            gStringVar4,
+            Roulette_Text_NotEnoughCoins);
+        ClearStdWindowAndFrame(0, FALSE);
+        AddTextPrinterParameterized(
+            0,
+            1,
+            gStringVar4,
+            2,
+            2,
+            0xFF,
+            NULL);
+        CopyWindowToVram(0, 3);
+        gTasks[taskId].func = Task_NotEnoughForMinBet;
+        gTasks[taskId].data[13] = 0;
+        gTasks[taskId].data[0] = 0;
+    }
+}
+
+void PlayRoulette(void)
+{
+    u8 taskId;
+
+    ScriptContext2_Enable();
+    ShowCoinsWindow(GetCoins(), 1, 1);
+    taskId = CreateTask(Task_PrintRouletteEntryMsg, 0);
+    gTasks[taskId].data[13] = GetCoins();
+}
