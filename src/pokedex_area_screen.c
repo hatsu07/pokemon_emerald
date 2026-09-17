@@ -308,7 +308,7 @@ extern void EvoScene_DoMonAnimation(u8 monSpriteId, u16 speciesId);
 extern void PlaySE();
 extern u8 IsSEPlaying();
 extern void PlayNewMapMusic();
-extern void InitMovingBackgroundTask();
+extern void InitMovingBackgroundTask(u8 isLink);
 extern u8 LaunchTask_PreEvoSparklesSet1();
 extern u8 LaunchTask_PostEvoSparklesSet1();
 extern u8 CycleEvolutionMonSprite();
@@ -343,6 +343,17 @@ extern void PlayCry1(u16 species, u8 pan);
 extern void m4aSongNumStop(u16 songNum);
 extern void SetGpuReg(u16 regOffset, u16 value);
 extern void Task_AnimateBg(u8 taskId);
+
+extern const u16 sBgAnim_Pal[];
+extern const u8 sBgAnim_PalIndexes[][16];
+extern const u16 sBgAnim_Intro_Pal[];
+extern const u8 sBgAnim_Gfx[];
+extern const u8 sBgAnim_Inner_Tilemap[];
+extern const u8 sBgAnim_Outer_Tilemap[];
+extern void DecompressAndLoadBgGfxUsingHeap();
+extern void CopyToBgTilemapBuffer();
+extern u8 FindTaskIdByFunc(void (*func)(u8));
+extern void FillPalette(u16 value, u16 offset, u16 size);
 extern short Cos(short angle, short amplitude);
 extern short Sin(short angle, short amplitude);
 extern u8 FuncIsActiveTask(void (*func)(u8));
@@ -2570,6 +2581,91 @@ void Task_AnimateBg(u8 taskId)
         *outer_Y = 0;
     }
 }
+
+void InitMovingBgValues(u16 *dest)
+{
+    int i;
+    int j;
+
+    for (i = 0; i < 50; i++)
+    {
+        for (j = 0; j < 16; j++)
+            dest[i * 16 + j] = sBgAnim_Pal[sBgAnim_PalIndexes[i][j]];
+    }
+}
+
+void InitMovingBackgroundTask(u8 isLink)
+{
+    u8 innerBg;
+    u8 outerBg;
+
+    sBgAnimPal = AllocZeroed(0x640);
+    InitMovingBgValues(sBgAnimPal);
+
+    if (!isLink)
+    {
+        innerBg = 1;
+        outerBg = 2;
+    }
+    else
+    {
+        innerBg = 1;
+        outerBg = 3;
+    }
+
+    LoadPalette(sBgAnim_Intro_Pal, 0xA0, 0x20);
+    DecompressAndLoadBgGfxUsingHeap(1, sBgAnim_Gfx, 0, 0, 0);
+    CopyToBgTilemapBuffer(1, sBgAnim_Inner_Tilemap, 0, 0);
+    CopyToBgTilemapBuffer(outerBg, sBgAnim_Outer_Tilemap, 0, 0);
+    CopyBgTilemapBufferToVram(1);
+    CopyBgTilemapBufferToVram(outerBg);
+
+    if (isLink == 0)
+    {
+        SetGpuReg(0x50, 0x442);
+        SetGpuReg(0x52, 0x808);
+        SetGpuReg(0, 0x1740);
+        SetBgAttribute(innerBg, 7, 2);
+        SetBgAttribute(outerBg, 7, 2);
+        ShowBg(1);
+        ShowBg(2);
+    }
+    else
+    {
+        SetGpuReg(0x50, 0x842);
+        SetGpuReg(0x52, 0x808);
+        SetGpuReg(0, 0x1B40);
+    }
+
+    CreateTask(Task_UpdateBgPalette, 5);
+    CreateBgAnimTask(isLink);
+}
+
+void PauseBgPaletteAnim(void)
+{
+    u8 taskId = FindTaskIdByFunc(Task_UpdateBgPalette);
+
+    if (taskId != 0xFF)
+        gTasks[taskId].data[6] = 1;
+
+    FillPalette(0, 0xA0, 0x20);
+}
+
+void StopBgAnimation(void)
+{
+    u8 taskId = FindTaskIdByFunc(Task_UpdateBgPalette);
+
+    if (taskId != 0xFF)
+        DestroyTask(taskId);
+
+    taskId = FindTaskIdByFunc(Task_AnimateBg);
+    if (taskId != 0xFF)
+        DestroyTask(taskId);
+
+    FillPalette(0, 0xA0, 0x20);
+    RestoreBgAfterAnim();
+}
+
 
 
 
