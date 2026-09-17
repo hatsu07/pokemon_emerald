@@ -1498,3 +1498,58 @@ void Task_ClearBoard(u8 taskId)
         gTasks[taskId].func = Task_AskKeepPlaying;
     }
 }
+
+/* Roulette exit flow. */
+void Task_ExitRoulette(u8 taskId);
+void RouletteFlash_Reset(struct RouletteFlashUtil *flash);
+void SetCoins(u16 coins);
+u16 GetCoins(void);
+void AlertTVOfNewCoinTotal(u16 coins);
+void SetVBlankCallback(void (*callback)(void));
+void ResetVramOamAndBgCntRegs(void);
+void ResetAllBgsCoordinates(void);
+void FreeAllSpritePalettes(void);
+void ResetPaletteFade(void);
+void ResetSpriteData(void);
+void SetMainCallback2(void (*callback)(void));
+void FieldCallback_ReturnToEventScript2(void);
+void CB2_ReturnToField(void);
+
+extern void (*gFieldCallback)(void);
+
+void ExitRoulette(u8 taskId)
+{
+    RouletteFlash_Stop(&sRoulette->flashUtil, 0xFFFF);
+    RouletteFlash_Reset(&sRoulette->flashUtil);
+    SetCoins(gTasks[taskId].data[13]);
+
+    if (GetCoins() < sRoulette->minBet)
+        gSpecialVar_0x8004 = TRUE;
+    else
+        gSpecialVar_0x8004 = FALSE;
+
+    AlertTVOfNewCoinTotal(GetCoins());
+    BeginHardwarePaletteFade(0xFF, 0, 0, 16, 0);
+    gTasks[taskId].func = Task_ExitRoulette;
+}
+
+void Task_ExitRoulette(u8 taskId)
+{
+    if (UpdatePaletteFade() == 0)
+    {
+        SetVBlankCallback(NULL);
+        gSpriteCoordOffsetX = gSpriteCoordOffsetY = 0;
+        ResetVramOamAndBgCntRegs();
+        ResetAllBgsCoordinates();
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+        SetGpuReg(0x54, 0);
+        FreeAllSpritePalettes();
+        ResetPaletteFade();
+        ResetSpriteData();
+        FreeRoulette();
+        gFieldCallback = FieldCallback_ReturnToEventScript2;
+        SetMainCallback2(CB2_ReturnToField);
+        DestroyTask(taskId);
+    }
+}
