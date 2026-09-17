@@ -346,6 +346,9 @@ extern void Task_EvolutionScene(u8 taskId);
 extern void EvoDummyFunc(void);
 extern void VBlankCB_EvolutionScene(void);
 extern void CB2_EvolutionSceneUpdate(void);
+extern void AnimateSprites(void);
+extern void BuildOamBuffer(void);
+extern void RunTextPrinters(void);
 extern void VBlankCB_TradeEvolutionScene(void);
 extern void Task_TradeEvolutionScene(u8 taskId);
 extern u8 sAffineAnimPaused;
@@ -1440,4 +1443,13 @@ void TradeEvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies,
 
     SetVBlankCallback(VBlankCB_TradeEvolutionScene);
     SetMainCallback2(CB2_TradeEvolutionSceneUpdate);
+}
+
+void CB2_EvolutionSceneUpdate(void)
+{
+    AnimateSprites();
+    BuildOamBuffer();
+    RunTextPrinters();
+    UpdatePaletteFade();
+    RunTasks();
 }

@@ -1671,4 +1671,5 @@ add_agbcc_module(POKEDEX_AREA_SCREEN pokedex_area_screen
         "StartAreaGlow=148"
         "DoAreaGlow=380"
         "ResetPokedexAreaMapBg=28"
-        "CB2_BeginEvolutionScene=16")
+        "CB2_BeginEvolutionScene=16"
+        "CB2_EvolutionSceneUpdate=28")
