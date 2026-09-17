@@ -1749,5 +1749,11 @@ add_agbcc_module(ROULETTE roulette
         "FlashSelectionOnWheel=632"
         "DrawGridBackground=604"
         "GetMultiplier=188"
-        "UpdateWheelPosition=176")
+        "UpdateWheelPosition=176"
+        "Task_ShowMinBetYesNo=32"
+        "Task_FadeToRouletteGame=52"
+        "Task_AcceptMinBet=100"
+        "Task_DeclineMinBet=36"
+        "Task_NotEnoughForMinBet=80"
+        "Task_PrintMinBet=152")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B

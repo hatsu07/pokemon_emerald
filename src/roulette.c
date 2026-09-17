@@ -2067,3 +2067,138 @@ void UpdateWheelPosition(void)
     SetGpuReg(0x2C, bg2y);
     SetGpuReg(0x2E, (bg2y & 0x0FFF0000) >> 16);
 }
+
+/* Roulette minimum-bet prompt flow. */
+#define ROULETTE_SPECIAL_RATE_COMPAT 0x80
+#define B_BUTTON_COMPAT 2
+#define STR_CONV_MODE_LEADING_ZEROS_COMPAT 2
+#define GET_MIN_BET_ID_COMPAT(var) (((var) & 1) + (((var) >> 7) * 2))
+
+struct PaletteFadeCompatEntry
+{
+    u8 filler0[4];
+    u8 delayCounter:6;
+    u8 filler4:2;
+    u8 filler5[2];
+    u8 filler7:7;
+    u8 active:1;
+    u8 multipurpose2:6;
+    u8 filler8:2;
+};
+
+extern u8 gPaletteFade[];
+
+#define ROULETTE_PALETTE_FADE \
+    (*(struct PaletteFadeCompatEntry *)&gPaletteFade)
+
+extern const struct YesNoFuncTableCompat sYesNoTable_AcceptMinBet;
+extern const u8 Roulette_Text_PlayMinimumWagerIsX[];
+extern u8 gStringVar1[];
+extern u8 gStringVar4[];
+
+void DisplayYesNoMenuDefaultYes(void);
+void DoYesNoFuncWithChoice(
+    u8 taskId,
+    const struct YesNoFuncTableCompat *funcTable);
+void HideCoinsWindow(void);
+void FreeAllWindowBuffers(void);
+void BeginNormalPaletteFade(
+    u32 selectedPalettes,
+    s8 delay,
+    u8 startY,
+    u8 targetY,
+    u16 blendColor);
+void ScriptContext2_Disable(void);
+void Task_ShowMinBetYesNo(u8 taskId);
+void Task_FadeToRouletteGame(u8 taskId);
+void Task_AcceptMinBet(u8 taskId);
+void Task_DeclineMinBet(u8 taskId);
+void Task_NotEnoughForMinBet(u8 taskId);
+void Task_PrintMinBet(u8 taskId);
+
+void Task_ShowMinBetYesNo(u8 taskId)
+{
+    DisplayYesNoMenuDefaultYes();
+    DoYesNoFuncWithChoice(
+        taskId,
+        &sYesNoTable_AcceptMinBet);
+}
+
+void Task_FadeToRouletteGame(u8 taskId)
+{
+    if (!ROULETTE_PALETTE_FADE.active)
+    {
+        SetVBlankCallback(NULL);
+        SetMainCallback2(CB2_LoadRoulette);
+        DestroyTask(taskId);
+    }
+}
+
+void Task_AcceptMinBet(u8 taskId)
+{
+    DrawStdWindowFrame(0, TRUE);
+    HideCoinsWindow();
+    FreeAllWindowBuffers();
+    BeginNormalPaletteFade(
+        0xFFFFFFFF,
+        0,
+        0,
+        16,
+        0);
+    ROULETTE_PALETTE_FADE.delayCounter =
+        ROULETTE_PALETTE_FADE.multipurpose2;
+    UpdatePaletteFade();
+    gTasks[taskId].func = Task_FadeToRouletteGame;
+}
+
+void Task_DeclineMinBet(u8 taskId)
+{
+    DrawStdWindowFrame(0, FALSE);
+    HideCoinsWindow();
+    ScriptContext2_Disable();
+    DestroyTask(taskId);
+}
+
+void Task_NotEnoughForMinBet(u8 taskId)
+{
+    gTasks[taskId].data[0]++;
+
+    if (gMain.newKeys & (A_BUTTON | B_BUTTON_COMPAT))
+    {
+        gSpecialVar_0x8004 = 1;
+        HideCoinsWindow();
+        DrawStdWindowFrame(0, TRUE);
+        ScriptContext2_Disable();
+        DestroyTask(taskId);
+    }
+}
+
+void Task_PrintMinBet(u8 taskId)
+{
+    if (gMain.newKeys & (A_BUTTON | B_BUTTON_COMPAT))
+    {
+        u32 minBet =
+            sTableMinBets[
+                GET_MIN_BET_ID_COMPAT(gSpecialVar_0x8004)];
+
+        ConvertIntToDecimalStringN(
+            gStringVar1,
+            minBet,
+            STR_CONV_MODE_LEADING_ZEROS_COMPAT,
+            1);
+        StringExpandPlaceholders(
+            gStringVar4,
+            Roulette_Text_PlayMinimumWagerIsX);
+        ClearStdWindowAndFrame(0, FALSE);
+        AddTextPrinterParameterized(
+            0,
+            1,
+            gStringVar4,
+            2,
+            2,
+            0xFF,
+            NULL);
+        CopyWindowToVram(0, 3);
+        gTasks[taskId].func = Task_ShowMinBetYesNo;
+    }
+}
