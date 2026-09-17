@@ -289,3 +289,21 @@ const u8 *ScriptPop(struct ScriptContextPop *ctx)
 
 #undef SCRIPT_STACK_COUNT
 #endif /* SCRIPT_POP */
+
+#if defined(SCRIPT_READ_HALFWORD)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+struct ScriptContextReadHalfword
+{
+    u8 pad00[8];
+    const u8 *scriptPtr;
+};
+
+u16 ScriptReadHalfword(struct ScriptContextReadHalfword *ctx)
+{
+    u16 value = *(ctx->scriptPtr++);
+    value |= *(ctx->scriptPtr++) << 8;
+    return value;
+}
+#endif /* SCRIPT_READ_HALFWORD */
