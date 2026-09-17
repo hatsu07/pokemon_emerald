@@ -1893,3 +1893,82 @@ void FlashSelectionOnWheel(u8 selectionId)
     }
     }
 }
+
+/* Draw roulette grid selection highlights. */
+#define COL_WYNAUT_BOARD_COMPAT 1
+#define COL_AZURILL_BOARD_COMPAT 2
+#define COL_SKITTY_BOARD_COMPAT 3
+#define COL_MAKUHITA_BOARD_COMPAT 4
+#define ROW_ORANGE_BOARD_COMPAT 5
+#define ROW_GREEN_BOARD_COMPAT 10
+#define ROW_PURPLE_BOARD_COMPAT 15
+#define NUM_BOARD_POKES_BOARD_COMPAT 4
+#define NUM_BOARD_COLORS_BOARD_COMPAT 3
+
+void DrawGridBackground(u8 selectionId)
+{
+    volatile u8 i;
+    volatile u8 j;
+    volatile u16 x;
+    volatile u16 y;
+    volatile u8 tilemapOffset;
+    u8 selectionIds[NUM_BOARD_POKES_BOARD_COMPAT + 1];
+    u8 numSquares;
+
+    sRoulette->updateGridHighlight = TRUE;
+    ShowHideGridIcons(FALSE, 0);
+    SetTilemapRect(
+        sRoulette->tilemapBuffers[2],
+        sRoulette->gridTilemap,
+        14, 7, 16, 13);
+
+    switch (selectionId)
+    {
+    case SELECTION_NONE:
+        return;
+
+    case COL_WYNAUT_BOARD_COMPAT:
+    case COL_AZURILL_BOARD_COMPAT:
+    case COL_SKITTY_BOARD_COMPAT:
+    case COL_MAKUHITA_BOARD_COMPAT:
+        numSquares = NUM_BOARD_COLORS_BOARD_COMPAT + 1;
+        for (i = 0; i < numSquares; i++)
+            selectionIds[i] = i * ROW_ORANGE_BOARD_COMPAT + selectionId;
+        break;
+
+    case ROW_ORANGE_BOARD_COMPAT:
+    case ROW_GREEN_BOARD_COMPAT:
+    case ROW_PURPLE_BOARD_COMPAT:
+        numSquares = NUM_BOARD_POKES_BOARD_COMPAT + 1;
+        for (i = 0; i < numSquares; i++)
+            selectionIds[i] = i + selectionId;
+        break;
+
+    default:
+        numSquares = 1;
+        selectionIds[0] = selectionId;
+        break;
+    }
+
+    for (i = 0; i < numSquares; i++)
+    {
+        tilemapOffset =
+            sRouletteGridSelections[selectionIds[i]].tilemapOffset;
+        x = sRouletteGridSelections[selectionIds[i]].x;
+
+        for (j = 0; j < 3; j++)
+        {
+            y = (sRouletteGridSelections[selectionIds[i]].y + j) * 32;
+
+            sRoulette->tilemapBuffers[2][x + y + 0] =
+                sRoulette->gridTilemap[
+                    (tilemapOffset + j) * 3 + 208 + 0];
+            sRoulette->tilemapBuffers[2][x + y + 1] =
+                sRoulette->gridTilemap[
+                    (tilemapOffset + j) * 3 + 208 + 1];
+            sRoulette->tilemapBuffers[2][x + y + 2] =
+                sRoulette->gridTilemap[
+                    (tilemapOffset + j) * 3 + 208 + 2];
+        }
+    }
+}

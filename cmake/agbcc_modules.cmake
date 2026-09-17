@@ -1746,5 +1746,6 @@ add_agbcc_module(ROULETTE roulette
         "ResetHits=96"
         "RecordHit=280"
         "IsHitInBetSelection=156"
-        "FlashSelectionOnWheel=632")
+        "FlashSelectionOnWheel=632"
+        "DrawGridBackground=604")
 # END MATCHING AGBCC ROULETTE LIFECYCLE BATCH2022B
