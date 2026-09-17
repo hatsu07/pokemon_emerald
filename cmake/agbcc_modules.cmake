@@ -1685,7 +1685,7 @@ add_agbcc_module(PALETTE_UTIL palette_util
         "RouletteFlash_Remove=52"
         "RouletteFlash_FadePalette=520"
         "RouletteFlash_FlashPalette=144"
-        "task_tutorial_controls_fadein=108"
+        "RouletteFlash_Run=108"
         "RouletteFlash_Enable=84"
         "RouletteFlash_Stop=160"
         "InitPulseBlend=44"

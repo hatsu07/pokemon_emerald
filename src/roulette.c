@@ -254,7 +254,7 @@ extern const u8 Roulette_Text_ControlsInstruction[];
 void RunTasks(void);
 void AnimateSprites(void);
 void BuildOamBuffer(void);
-void task_tutorial_controls_fadein(struct RouletteFlashUtil *flash);
+void RouletteFlash_Run(struct RouletteFlashUtil *flash);
 void LoadOam(void);
 void ProcessSpriteCopyRequests(void);
 void TransferPlttBuffer(void);
@@ -323,7 +323,7 @@ void CB2_Roulette(void)
     AnimateSprites();
     BuildOamBuffer();
     if (sRoulette->flashUtil.enabled)
-        task_tutorial_controls_fadein(&sRoulette->flashUtil);
+        RouletteFlash_Run(&sRoulette->flashUtil);
 }
 
 void VBlankCB_Roulette(void)

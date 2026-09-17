@@ -239,8 +239,7 @@ static u8 RouletteFlash_FlashPalette(struct RouletteFlashPalette *pal)
     return 1;
 }
 
-/* Upstream semantic name is RouletteFlash_Run. */
-void task_tutorial_controls_fadein(struct RouletteFlashUtil *flash)
+void RouletteFlash_Run(struct RouletteFlashUtil *flash)
 {
     u8 i = 0;
 
