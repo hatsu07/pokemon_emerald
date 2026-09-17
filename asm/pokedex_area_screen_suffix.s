@@ -3,45 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start ShowPokedexAreaScreen
-ShowPokedexAreaScreen:
-	push {r4, r5, r6, lr}
-	adds r4, r0, #0
-	adds r6, r1, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	ldr r5, _0813D520
-	ldr r0, _0813D524
-	bl AllocZeroed
-	str r0, [r5]
-	movs r1, #0
-	movs r5, #0
-	strh r4, [r0, #0xe]
-	movs r2, #0xdd
-	lsls r2, r2, #3
-	adds r0, r0, r2
-	str r6, [r0]
-	strb r1, [r6]
-	ldr r0, _0813D528
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0813D52C
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	strh r5, [r1, #8]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0813D520: .4byte sPokedexAreaScreen
-_0813D524: .4byte 0x000015BC
-_0813D528: .4byte Task_PokedexAreaScreen_0
-_0813D52C: .4byte gTasks
-	thumb_func_end ShowPokedexAreaScreen
 
 	thumb_func_start Task_PokedexAreaScreen_0
 Task_PokedexAreaScreen_0:

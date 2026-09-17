@@ -64,6 +64,12 @@ struct PokedexAreaScreenCompat
     u16 numAreaMarkerSprites;
     u16 alteringCaveCounter;
     u16 alteringCaveId;
+    u8 padding_6E6[2];
+    u8 *screenSwitchState;
+    u8 regionMapRaw[0x884];
+    u8 charBuffer[0x40];
+    struct SpriteCompat *areaUnknownSprites[3];
+    u8 areaUnknownGraphicsBuffer[0x600];
 };
 
 struct RoamerCompat
@@ -120,6 +126,21 @@ struct MapHeaderCompat
 };
 
 extern struct PokedexAreaScreenCompat *sPokedexAreaScreen;
+
+struct TaskCompat
+{
+    void (*func)(u8 taskId);
+    u8 isActive;
+    u8 prev;
+    u8 next;
+    u8 priority;
+    short data[16];
+};
+
+extern struct TaskCompat gTasks[];
+extern void *AllocZeroed(u32 size);
+extern u8 CreateTask(void (*func)(u8 taskId), u8 priority);
+extern void Task_PokedexAreaScreen_0(u8 taskId);
 extern const u32 sAreaGlow_Gfx[];
 extern const u32 sAreaGlow_Pal[];
 extern u16 gPlttBufferUnfaded[];
@@ -573,3 +594,14 @@ void DoAreaGlow(void)
     }
 }
 
+void ShowPokedexAreaScreen(u16 species, u8 *screenSwitchState)
+{
+    u8 taskId;
+
+    sPokedexAreaScreen = AllocZeroed(sizeof(*sPokedexAreaScreen));
+    sPokedexAreaScreen->species = species;
+    sPokedexAreaScreen->screenSwitchState = screenSwitchState;
+    screenSwitchState[0] = 0;
+    taskId = CreateTask(Task_PokedexAreaScreen_0, 0);
+    gTasks[taskId].data[0] = 0;
+}
