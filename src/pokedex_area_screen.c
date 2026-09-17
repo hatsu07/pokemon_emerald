@@ -187,6 +187,64 @@ extern void ShowRegionMapForPokedexAreaScreen(void *regionMap);
 extern void CreateRegionMapPlayerIcon(u8 x, u8 y);
 extern void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s32 x, s32 y);
 extern void CreateAreaMarkerSprites(void);
+
+struct SpriteSheetCompat
+{
+    const void *data;
+    u16 size;
+    u16 tag;
+};
+
+struct SpritePaletteCompat
+{
+    const void *data;
+    u16 tag;
+};
+
+struct SpriteTemplateCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    const void *oam;
+    const void *anims;
+    const void *images;
+    const void *affineAnims;
+    void (*callback)(void *);
+};
+
+struct RegionMapEntryCompat
+{
+    u8 x;
+    u8 y;
+    u8 width;
+    u8 height;
+    u8 raw04[4];
+};
+
+struct AreaMarkerSpriteCompat
+{
+    u8 raw00[0x3E];
+    u8 flags_0_1:2;
+    u8 invisible:1;
+    u8 flags_3_7:5;
+    u8 raw3F[5];
+};
+
+extern const struct SpriteSheetCompat sAreaMarkerSpriteSheet;
+extern const struct SpritePaletteCompat sAreaMarkerSpritePalette;
+extern const struct SpriteTemplateCompat sAreaMarkerSpriteTemplate;
+extern const struct RegionMapEntryCompat gRegionMapEntries[];
+extern struct AreaMarkerSpriteCompat gSprites[];
+
+extern short sPokedexAreaScreenWork1;
+extern short sPokedexAreaScreenWork2;
+extern short sPokedexAreaScreenWork3;
+extern short sPokedexAreaScreenWork4;
+extern short sPokedexAreaScreenWork5;
+
+extern void LoadSpriteSheet(const struct SpriteSheetCompat *sheet);
+extern void LoadSpritePalette(const struct SpritePaletteCompat *palette);
+extern u8 CreateSprite(const struct SpriteTemplateCompat *template, short x, short y, u8 subpriority);
 extern void LoadAreaUnknownGraphics(void);
 extern void CreateAreaUnknownSprites(void);
 extern void BeginNormalPaletteFade(u32 selectedPalettes, s32 delay, s32 startY, s32 targetY, u16 blendColor);
@@ -770,4 +828,44 @@ void ResetPokedexAreaMapBg(void)
 {
     SetBgAttribute(3, 1, 0);
     SetBgAttribute(3, 4, 0);
+}
+
+void CreateAreaMarkerSprites(void)
+{
+    u8 spriteId;
+
+    LoadSpriteSheet(&sAreaMarkerSpriteSheet);
+    LoadSpritePalette(&sAreaMarkerSpritePalette);
+    sPokedexAreaScreenWork5 = 0;
+    sPokedexAreaScreenWork3 = 0;
+
+    while (sPokedexAreaScreenWork3 < sPokedexAreaScreen->numSpecialAreas)
+    {
+        sPokedexAreaScreenWork4 =
+            sPokedexAreaScreen->specialAreaRegionMapSectionIds[sPokedexAreaScreenWork3];
+        sPokedexAreaScreenWork1 =
+            8 * (gRegionMapEntries[sPokedexAreaScreenWork4].x + 1) + 4;
+        sPokedexAreaScreenWork2 =
+            8 * gRegionMapEntries[sPokedexAreaScreenWork4].y + 28;
+        sPokedexAreaScreenWork1 +=
+            4 * (gRegionMapEntries[sPokedexAreaScreenWork4].width - 1);
+        sPokedexAreaScreenWork2 +=
+            4 * (gRegionMapEntries[sPokedexAreaScreenWork4].height - 1);
+
+        spriteId = CreateSprite(
+            &sAreaMarkerSpriteTemplate,
+            sPokedexAreaScreenWork1,
+            sPokedexAreaScreenWork2,
+            0);
+        if (spriteId != 64)
+        {
+            gSprites[spriteId].invisible = 1;
+            sPokedexAreaScreen->areaMarkerSprites[sPokedexAreaScreenWork5++] =
+                (struct SpriteCompat *)&gSprites[spriteId];
+        }
+
+        sPokedexAreaScreenWork3++;
+    }
+
+    sPokedexAreaScreen->numAreaMarkerSprites = sPokedexAreaScreenWork5;
 }
