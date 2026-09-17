@@ -2535,3 +2535,258 @@ void DestroyGridSprites(void)
                     i + SPR_GRID_ICONS_GRID_COMPAT]]);
     }
 }
+
+/* Roulette grid visibility and wheel-icon callback helpers. */
+#define BALLS_PER_ROUND_SPRITE_COMPAT 6
+#define NUM_BOARD_COLORS_SPRITE_COMPAT 3
+#define NUM_BOARD_POKES_SPRITE_COMPAT 4
+#define NUM_ROULETTE_SLOTS_SPRITE_COMPAT 12
+#define NUM_GRID_SPRITES_COMPAT 19
+#define SPR_WHEEL_ICONS_SPRITE_COMPAT 7
+#define SPR_GRID_ICONS_SPRITE_COMPAT 29
+#define SPR_WIN_SLOT_CURSOR_SPRITE_COMPAT 48
+#define SPR_GRID_BALLS_SPRITE_COMPAT 49
+
+void ShowHideGridIcons(u8 hideAll, u8 hideSquare)
+{
+    u8 i;
+
+    switch (hideAll)
+    {
+    case TRUE:
+        for (i = 0; i < NUM_GRID_SPRITES_COMPAT; i++)
+        {
+            gSprites[
+                sRoulette->spriteIds[
+                    i + SPR_GRID_ICONS_SPRITE_COMPAT]]
+                .invisible = TRUE;
+        }
+        break;
+
+    case FALSE:
+        for (i = 0; i < NUM_ROULETTE_SLOTS_SPRITE_COMPAT; i++)
+        {
+            if (!(sRoulette->hitFlags
+                & sRouletteSlots[i].flag))
+            {
+                gSprites[
+                    sRoulette->spriteIds[
+                        i + SPR_GRID_ICONS_SPRITE_COMPAT]]
+                    .invisible = FALSE;
+            }
+            else if (sRouletteSlots[i].gridSquare != hideSquare)
+            {
+                gSprites[
+                    sRoulette->spriteIds[
+                        i + SPR_GRID_ICONS_SPRITE_COMPAT]]
+                    .invisible = TRUE;
+            }
+            else
+            {
+                gSprites[
+                    sRoulette->spriteIds[
+                        i + SPR_GRID_ICONS_SPRITE_COMPAT]]
+                    .invisible = FALSE;
+            }
+        }
+
+        for (; i < NUM_GRID_SPRITES_COMPAT; i++)
+        {
+            gSprites[
+                sRoulette->spriteIds[
+                    i + SPR_GRID_ICONS_SPRITE_COMPAT]]
+                .invisible = FALSE;
+        }
+        break;
+    }
+}
+
+void CreateGridBallSprites(void)
+{
+    u8 i;
+
+    for (i = 0; i < BALLS_PER_ROUND_SPRITE_COMPAT; i++)
+    {
+        sRoulette->spriteIds[
+            i + SPR_GRID_BALLS_SPRITE_COMPAT]
+            = CreateSprite(
+                &sRouletteSpriteTemplateBall,
+                116,
+                20,
+                10);
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_GRID_BALLS_SPRITE_COMPAT]]
+            .invisible = TRUE;
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_GRID_BALLS_SPRITE_COMPAT]]
+            .data[0] = 1;
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_GRID_BALLS_SPRITE_COMPAT]]
+            .callback = SpriteCB_GridSquare;
+
+        gSprites[
+            sRoulette->spriteIds[
+                i + SPR_GRID_BALLS_SPRITE_COMPAT]]
+            .oam.priority = 1;
+
+        StartSpriteAnim(
+            &gSprites[
+                sRoulette->spriteIds[
+                    i + SPR_GRID_BALLS_SPRITE_COMPAT]],
+            8);
+    }
+}
+
+void ShowHideGridBalls(u8 hideAll, u8 hideBallId)
+{
+    u8 i = 0;
+
+    if (hideAll)
+    {
+        for (; i < BALLS_PER_ROUND_SPRITE_COMPAT; i++)
+        {
+            gSprites[
+                sRoulette->spriteIds[
+                    i + SPR_GRID_BALLS_SPRITE_COMPAT]]
+                .invisible = TRUE;
+        }
+    }
+    else
+    {
+        for (; i < BALLS_PER_ROUND_SPRITE_COMPAT; i++)
+        {
+            if (!sRoulette->hitSquares[i]
+             || i == hideBallId)
+            {
+                gSprites[
+                    sRoulette->spriteIds[
+                        i + SPR_GRID_BALLS_SPRITE_COMPAT]]
+                    .invisible = TRUE;
+            }
+            else
+            {
+                gSprites[
+                    sRoulette->spriteIds[
+                        i + SPR_GRID_BALLS_SPRITE_COMPAT]]
+                    .invisible = FALSE;
+
+                gSprites[
+                    sRoulette->spriteIds[
+                        i + SPR_GRID_BALLS_SPRITE_COMPAT]]
+                    .x =
+                        (sRouletteGridSelections[
+                            sRoulette->hitSquares[i]].x + 1)
+                        * 8 + 4;
+
+                gSprites[
+                    sRoulette->spriteIds[
+                        i + SPR_GRID_BALLS_SPRITE_COMPAT]]
+                    .y =
+                        (sRouletteGridSelections[
+                            sRoulette->hitSquares[i]].y + 1)
+                        * 8 + 3;
+            }
+        }
+    }
+}
+
+void ShowHideWinSlotCursor(u8 selectionId)
+{
+    if (selectionId == 0)
+    {
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_WIN_SLOT_CURSOR_SPRITE_COMPAT]]
+            .invisible = TRUE;
+    }
+    else
+    {
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_WIN_SLOT_CURSOR_SPRITE_COMPAT]]
+            .invisible = FALSE;
+
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_WIN_SLOT_CURSOR_SPRITE_COMPAT]]
+            .x =
+                (sRouletteGridSelections[selectionId].x + 2) * 8;
+
+        gSprites[
+            sRoulette->spriteIds[
+                SPR_WIN_SLOT_CURSOR_SPRITE_COMPAT]]
+            .y =
+                (sRouletteGridSelections[selectionId].y + 2) * 8;
+    }
+}
+
+void CreateWheelIconSprites(void)
+{
+    u8 i;
+    u8 j;
+    u16 angle;
+    struct SpriteSheetCompat sheet;
+
+    LZ77UnCompWram(
+        sRouletteSpriteSheetWheelIcons.data,
+        gDecompressionBuffer);
+    sheet.data = gDecompressionBuffer;
+    sheet.size = sRouletteSpriteSheetWheelIcons.size;
+    sheet.tag = sRouletteSpriteSheetWheelIcons.tag;
+    LoadSpriteSheet(&sheet);
+
+    angle = 15;
+
+    for (i = 0; i < NUM_BOARD_COLORS_SPRITE_COMPAT; i++)
+    {
+        for (j = 0; j < NUM_BOARD_POKES_SPRITE_COMPAT; j++)
+        {
+            u8 spriteId;
+
+            spriteId =
+                sRoulette->spriteIds[
+                    (i * NUM_BOARD_POKES_SPRITE_COMPAT)
+                    + SPR_WHEEL_ICONS_SPRITE_COMPAT
+                    + j]
+                = CreateWheelIconSprite(
+                    &sRouletteSpriteTemplatesWheelIcons[
+                        i * NUM_BOARD_POKES_SPRITE_COMPAT + j],
+                    40,
+                    &angle);
+
+            gSprites[spriteId].animPaused = TRUE;
+            gSprites[spriteId].affineAnimPaused = TRUE;
+        }
+    }
+}
+
+void SpriteCB_WheelIcon(struct SpriteCompat *sprite)
+{
+    s16 cos;
+    s16 sin;
+    u32 matrixNum;
+    s16 angle = sRoulette->wheelAngle + sprite->data[0];
+
+    if (angle >= 360)
+        angle -= 360;
+
+    sin = Sin2(angle);
+    cos = Cos2(angle);
+
+    sprite->x2 = sin * sprite->data[1] >> 12;
+    sprite->y2 = -cos * sprite->data[1] >> 12;
+
+    matrixNum = sprite->oam.matrixNum;
+    sin /= 16;
+
+    gOamMatrices[matrixNum].d = cos /= 16;
+    gOamMatrices[matrixNum].a = cos;
+    gOamMatrices[matrixNum].b = sin;
+    gOamMatrices[matrixNum].c = -sin;
+}
