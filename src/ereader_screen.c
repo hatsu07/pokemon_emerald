@@ -842,3 +842,34 @@ void Task_EReader(u8 taskId)
     }
 }
 #endif /* EREADER_SCREEN_TASK_MAIN */
+
+#if defined(EREADER_SCREEN_IS_CHILD)
+typedef unsigned char u8;
+typedef unsigned int bool32;
+
+#define FALSE 0
+#define TRUE 1
+
+extern u8 IsLinkMaster(void);
+extern u8 GetLinkPlayerCount_2(void);
+
+bool32 IsChildConnected(void)
+{
+    if (IsLinkMaster() && GetLinkPlayerCount_2() == 2)
+        return TRUE;
+
+    return FALSE;
+}
+
+#undef TRUE
+#undef FALSE
+#endif /* EREADER_SCREEN_IS_CHILD */
+
+#if defined(EREADER_SCREEN_RESET_TIMER)
+typedef unsigned short u16;
+
+void ResetTimer(u16 *timer)
+{
+    *timer = 0;
+}
+#endif /* EREADER_SCREEN_RESET_TIMER */
