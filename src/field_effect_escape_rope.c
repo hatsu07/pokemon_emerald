@@ -1,4 +1,5 @@
 #include "task.h"
+#include "palette_fade_byte7.h"
 
 #define OBJECT_EVENTS_COUNT 16
 #define DIR_SOUTH 1
@@ -59,7 +60,7 @@ struct PlayerAvatar {
 };
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
-extern u8 gPaletteFade[];
+extern struct PaletteFadeByte7 gPaletteFade;
 extern MainCallback gFieldCallback;
 extern const u8 sFieldEffectSpinDirections[8];
 extern EscapeRopeFunc const sEscapeRopeWarpOutEffectFuncs[2];
@@ -123,7 +124,7 @@ void EscapeRopeWarpOutEffect_Spin(struct Task *task) {
   objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
   if (!EventObjectIsMovementOverridden(objectEvent) ||
       ObjectEventClearHeldMovementIfFinished(objectEvent)) {
-    if (task->tTimer == 0 && !(gPaletteFade[7] & 0x80) &&
+    if (task->tTimer == 0 && !(gPaletteFade.byte7 & 0x80) &&
         BGMusicStopped() == TRUE) {
       SetEventObjectDirection(objectEvent, task->tStartDir);
       SetWarpDestinationToEscapeWarp();

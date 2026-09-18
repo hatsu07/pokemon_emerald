@@ -1,5 +1,6 @@
 #include "sprite.h"
 #include "task.h"
+#include "palette_fade_byte7.h"
 
 #define OBJECT_EVENTS_COUNT 16
 #define SPRITES_COUNT 64
@@ -82,7 +83,7 @@ struct Sprite {
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct Sprite gSprites[SPRITES_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
-extern u8 gPaletteFade[];
+extern struct PaletteFadeByte7 gPaletteFade;
 extern MainCallback gFieldCallback;
 extern s16 gSpriteCoordOffsetY;
 extern const u8 sFieldEffectSpinDirections[8];
@@ -175,7 +176,7 @@ void TeleportWarpOutFieldEffect_SpinExit(struct Task *task) {
 }
 
 void TeleportWarpOutFieldEffect_End(struct Task *task) {
-  if (!(gPaletteFade[7] & 0x80)) {
+  if (!(gPaletteFade.byte7 & 0x80)) {
     if (task->data[5] == FALSE) {
       ClearMirageTowerPulseBlendEffect();
       task->data[5] = TRUE;

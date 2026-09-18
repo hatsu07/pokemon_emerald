@@ -1,4 +1,5 @@
 typedef unsigned char u8;
+#include "palette_fade_byte7.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef volatile unsigned short vu16;
@@ -91,10 +92,6 @@ struct StoragePcMainInput {
   u16 newKeys;
 };
 
-struct StoragePcPaletteFade {
-  u8 filler[7];
-  u8 flags;
-};
 
 struct StoragePcMenuText {
   const u8 *text;
@@ -103,7 +100,7 @@ struct StoragePcMenuText {
 
 extern struct StoragePcTask gTasks[];
 extern struct StoragePcMainInput gMain;
-extern struct StoragePcPaletteFade gPaletteFade;
+extern struct PaletteFadeByte7 gPaletteFade;
 extern const struct StoragePcMenuText gPokemonStorageMainMenuTexts[];
 extern const u8 gText_JustOnePkmn[];
 extern const u8 gText_PartyFull[];
@@ -444,7 +441,7 @@ void Task_PokemonStorageSystemPC(u8 taskId) {
     break;
 
   case STORAGE_PC_STATE_ENTER_PC:
-    if (!(gPaletteFade.flags & 0x80)) {
+    if (!(gPaletteFade.byte7 & 0x80)) {
       CleanupOverworldWindowsAndTilemaps();
       Cb2_EnterPSS(task->tInput);
       RemoveWindow(task->tWindowId);

@@ -1,5 +1,6 @@
 #include "sprite.h"
 #include "task.h"
+#include "palette_fade_byte7.h"
 
 /* Consolidated Lavaridge Gym field effect C source. Each block is compiled
  * separately by cmake/agbcc_modules.cmake. */
@@ -90,7 +91,7 @@ extern struct Sprite gSprites[SPRITES_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
 extern s32 gFieldEffectArguments[];
 extern s16 gSpriteCoordOffsetY;
-extern u8 gPaletteFade[];
+extern struct PaletteFadeByte7 gPaletteFade;
 extern MainCallback gFieldCallback;
 extern LavaridgeWarpFunc const sLavaridgeGymB1FWarpEffectFuncs[6];
 extern LavaridgeWarpFunc const sLavaridgeGymB1FWarpExitEffectFuncs[4];
@@ -264,7 +265,7 @@ extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct Sprite gSprites[SPRITES_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
 extern s32 gFieldEffectArguments[];
-extern u8 gPaletteFade[];
+extern struct PaletteFadeByte7 gPaletteFade;
 extern MainCallback gFieldCallback;
 extern const struct SpriteTemplate *const gFieldEffectObjectTemplatePointers[];
 extern LavaridgeWarpFunc const sLavaridgeGym1FWarpEffectFuncs[5];
@@ -370,7 +371,7 @@ bool8 LavaridgeGym1FWarpEffect_FadeOut(struct Task *task,
 bool8 LavaridgeGym1FWarpEffect_Warp(struct Task *task,
                                     struct ObjectEvent *objectEvent,
                                     struct Sprite *sprite) {
-  if (!(gPaletteFade[7] & 0x80) && BGMusicStopped() == TRUE) {
+  if (!(gPaletteFade.byte7 & 0x80) && BGMusicStopped() == TRUE) {
     WarpIntoMap();
     gFieldCallback = FieldCB_FallWarpExit;
     SetMainCallback2(CB2_LoadMap);
@@ -460,7 +461,7 @@ bool8 LavaridgeGymB1FWarpEffect_FadeOut(struct Task *task,
 bool8 LavaridgeGymB1FWarpEffect_Warp(struct Task *task,
                                      struct ObjectEvent *objectEvent,
                                      struct Sprite *sprite) {
-  if (!(gPaletteFade[7] & 0x80) && BGMusicStopped() == TRUE) {
+  if (!(gPaletteFade.byte7 & 0x80) && BGMusicStopped() == TRUE) {
     WarpIntoMap();
     gFieldCallback = FieldCB_LavaridgeGymB1FWarpExit;
     SetMainCallback2(CB2_LoadMap);
