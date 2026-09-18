@@ -1,3 +1,90 @@
+#if defined(BATTLE_PALACE_MATCHING)
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef unsigned char bool8;
+
+#define FALSE 0
+#define TRUE 1
+
+#define WARP_ID_NONE (-1)
+#define VAR_FRONTIER_BATTLE_MODE 0x40CE
+#define VAR_TEMP_CHALLENGE_STATUS 0x4000
+
+#define PALACE_DATA_PRIZE 0
+#define PALACE_DATA_WIN_STREAK 1
+#define PALACE_DATA_WIN_STREAK_ACTIVE 2
+
+#define FRONTIER_TRAINERS_COUNT 300
+#define MAX_STREAK 9999
+
+struct BattlePalaceFrontierData
+{
+    u8 challengeStatus;
+    u8 lvlMode:2;
+    u8 challengePaused:1;
+    u8 disableRecordBattle:1;
+    u8 fillerFlags:4;
+    u8 filler02[8];
+    u16 curChallengeBattleNum;
+    u8 filler0C[0x28];
+    u32 winStreakActiveFlags;
+    u8 filler38[0xE6];
+    u16 palacePrize;
+    u16 palaceWinStreaks[2][2];
+    u16 palaceRecordWinStreaks[2][2];
+};
+
+struct BattlePalaceSaveBlock2
+{
+    u8 filler0000[0xCA8];
+    struct BattlePalaceFrontierData frontier;
+};
+
+struct BattlePalaceLocation
+{
+    s8 mapGroup;
+    s8 mapNum;
+};
+
+struct BattlePalaceSaveBlock1
+{
+    u8 filler0000[4];
+    struct BattlePalaceLocation location;
+};
+
+struct BattlePalaceFacilityTrainer
+{
+    u8 filler00[12];
+    u16 speechBefore[6];
+    u8 filler18[28];
+};
+
+extern struct BattlePalaceSaveBlock1 *gSaveBlock1Ptr;
+extern struct BattlePalaceSaveBlock2 *gSaveBlock2Ptr;
+extern struct BattlePalaceFacilityTrainer *gFacilityTrainers;
+
+extern u16 gSpecialVar_0x8004;
+extern u16 gSpecialVar_0x8005;
+extern u16 gSpecialVar_0x8006;
+extern u16 gSpecialVar_Result;
+extern u16 gTrainerBattleOpponent_A;
+extern u8 gStringVar1[];
+
+extern u16 VarGet(u16 varId);
+extern void VarSet(u16 varId, u16 value);
+extern u16 Random(void);
+extern void SetDynamicWarp(u8 warpId, s8 mapGroup, s8 mapNum, s8 targetWarpId);
+extern void SetBattleFacilityTrainerGfxId(u16 trainerId, u8 battlerId);
+extern void FrontierSpeechToString(const u16 *speech);
+extern void SaveGameFrontier(void);
+extern bool8 AddBagItem(u16 itemId, u16 count);
+extern void CopyItemName(u16 itemId, u8 *dst);
+
+#else
+
 #include "global.h"
 #include "event_data.h"
 #include "battle_setup.h"
@@ -11,6 +98,8 @@
 #include "constants/battle_palace.h"
 #include "constants/frontier_util.h"
 #include "constants/trainers.h"
+
+#endif
 
 extern void (*const gBattlePalaceFunctions[])(void);
 extern const u32 gBattlePalaceWinStreakFlags[][2];

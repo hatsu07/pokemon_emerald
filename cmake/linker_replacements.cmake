@@ -1391,3 +1391,10 @@ replace_linker_text_placement(
     "${C_BUILD_DIR}/event_obj_lock.o(.text);"
     "Batch2238 event_obj_lock matching C owner")
 # END MATCHING AGBCC EVENT_OBJ_LOCK OWNER
+
+# BEGIN MATCHING AGBCC BATTLE_PALACE OWNER
+replace_linker_text_placement(
+    battle_palace
+    "${C_BUILD_DIR}/battle_palace.o(.text);"
+    "Batch2242 Battle Palace matching C owner")
+# END MATCHING AGBCC BATTLE_PALACE OWNER

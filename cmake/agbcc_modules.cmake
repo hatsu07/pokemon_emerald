@@ -2193,3 +2193,20 @@ add_agbcc_module(EVENT_OBJ_LOCK_MATCHING event_obj_lock
         "FreezeForApproachingTrainers=260"
         "IsFreezeForApproachingTrainersFinished=36")
 # END MATCHING AGBCC EVENT_OBJ_LOCK OWNER
+
+# BEGIN MATCHING AGBCC BATTLE_PALACE OWNER
+add_agbcc_module(BATTLE_PALACE_MATCHING battle_palace
+    DEFINES BATTLE_PALACE_MATCHING
+    SYMBOL_SIZES
+        "CallBattlePalaceFunction=32"
+        "InitPalaceChallenge=184"
+        "GetPalaceData=172"
+        "SetPalaceData=204"
+        "GetPalaceCommentId=112"
+        "SetPalaceOpponent=48"
+        "BufferOpponentIntroSpeech=44"
+        "IncrementPalaceStreak=104"
+        "SavePalaceChallenge=68"
+        "SetRandomPalacePrize=144"
+        "GivePalacePrize=88")
+# END MATCHING AGBCC BATTLE_PALACE OWNER
