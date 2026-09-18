@@ -24,35 +24,32 @@ typedef u16 bool16;
 #define MON_DATA_MAX_HP 0x3A
 #define MON_DATA_IVS 0x42
 
-struct Pokemon
-{
-    u8 raw[100];
+struct Pokemon {
+  u8 raw[100];
 };
 
-struct RoamerJP
-{
-    u32 ivs;
-    u32 personality;
-    u16 species;
-    u16 hp;
-    u8 level;
-    u8 status;
-    u8 cool;
-    u8 beauty;
-    u8 cute;
-    u8 smart;
-    u8 tough;
-    u8 active;
-    u8 padding14[8];
+struct RoamerJP {
+  u32 ivs;
+  u32 personality;
+  u16 species;
+  u16 hp;
+  u8 level;
+  u8 status;
+  u8 cool;
+  u8 beauty;
+  u8 cute;
+  u8 smart;
+  u8 tough;
+  u8 active;
+  u8 padding14[8];
 };
 
-struct SaveBlock1RoamerJP
-{
-    u8 padding0[4];
-    u8 mapGroup;
-    u8 mapNum;
-    u8 padding6[0x31DC - 6];
-    struct RoamerJP roamer;
+struct SaveBlock1RoamerJP {
+  u8 padding0[4];
+  u8 mapGroup;
+  u8 mapNum;
+  u8 padding6[0x31DC - 6];
+  struct RoamerJP roamer;
 };
 
 extern struct SaveBlock1RoamerJP *gSaveBlock1Ptr;
@@ -63,174 +60,150 @@ extern u8 sLocationHistory[3][2];
 extern u8 sRoamerLocation[2];
 
 void *memset(void *dest, int value, unsigned long size);
-void CreateMon(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV, u8 hasFixedPersonality, u32 personality, u8 otIdType, u32 fixedOtId);
+void CreateMon(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV,
+               u8 hasFixedPersonality, u32 personality, u8 otIdType,
+               u32 fixedOtId);
 u32 GetMonData(struct Pokemon *mon, s32 field);
 u16 Random(void);
 void ZeroEnemyPartyMons(void);
-void CreateMonWithIVsPersonality(struct Pokemon *mon, u16 species, u8 level, u32 ivs, u32 personality);
+void CreateMonWithIVsPersonality(struct Pokemon *mon, u16 species, u8 level,
+                                 u32 ivs, u32 personality);
 void SetMonData(struct Pokemon *mon, s32 field, const void *data);
 
 #define ROAMER (&gSaveBlock1Ptr->roamer)
 
-void ClearRoamerData(void)
-{
-    memset(ROAMER, 0, sizeof(*ROAMER));
+void ClearRoamerData(void) {
+  memset(ROAMER, 0, sizeof(*ROAMER));
+  ROAMER->species = SPECIES_LATIAS;
+}
+
+void ClearRoamerLocationData(void) {
+  u8 i;
+  for (i = 0; i < 3; i++) {
+    sLocationHistory[i][0] = 0;
+    sLocationHistory[i][1] = 0;
+  }
+  sRoamerLocation[0] = 0;
+  sRoamerLocation[1] = 0;
+}
+
+void CreateInitialRoamerMon(bool16 createLatios) {
+  if (!createLatios)
     ROAMER->species = SPECIES_LATIAS;
+  else
+    ROAMER->species = SPECIES_LATIOS;
+
+  CreateMon(&gEnemyParty[0], ROAMER->species, 40, 32, FALSE, 0, 0, 0);
+  ROAMER->level = 40;
+  ROAMER->status = 0;
+  ROAMER->active = TRUE;
+  ROAMER->ivs = GetMonData(&gEnemyParty[0], MON_DATA_IVS);
+  ROAMER->personality = GetMonData(&gEnemyParty[0], MON_DATA_PERSONALITY);
+  ROAMER->hp = GetMonData(&gEnemyParty[0], MON_DATA_MAX_HP);
+  ROAMER->cool = GetMonData(&gEnemyParty[0], MON_DATA_COOL);
+  ROAMER->beauty = GetMonData(&gEnemyParty[0], MON_DATA_BEAUTY);
+  ROAMER->cute = GetMonData(&gEnemyParty[0], MON_DATA_CUTE);
+  ROAMER->smart = GetMonData(&gEnemyParty[0], MON_DATA_SMART);
+  ROAMER->tough = GetMonData(&gEnemyParty[0], MON_DATA_TOUGH);
+  sRoamerLocation[0] = 0;
+  sRoamerLocation[1] = sRoamerLocations[Random() % 20][0];
 }
 
-void ClearRoamerLocationData(void)
-{
-    u8 i;
-    for (i = 0; i < 3; i++)
-    {
-        sLocationHistory[i][0] = 0;
-        sLocationHistory[i][1] = 0;
+void InitRoamer(void) {
+  ClearRoamerData();
+  ClearRoamerLocationData();
+  CreateInitialRoamerMon(gSpecialVar_0x8004);
+}
+
+void UpdateLocationHistoryForRoamer(void) {
+  sLocationHistory[2][0] = sLocationHistory[1][0];
+  sLocationHistory[2][1] = sLocationHistory[1][1];
+  sLocationHistory[1][0] = sLocationHistory[0][0];
+  sLocationHistory[1][1] = sLocationHistory[0][1];
+  sLocationHistory[0][0] = gSaveBlock1Ptr->mapGroup;
+  sLocationHistory[0][1] = gSaveBlock1Ptr->mapNum;
+}
+
+void RoamerMoveToOtherLocationSet(void) {
+  u8 mapNum = 0;
+  if (!ROAMER->active)
+    return;
+  sRoamerLocation[0] = 0;
+  while (1) {
+    mapNum = sRoamerLocations[Random() % 20][0];
+    if (sRoamerLocation[1] != mapNum) {
+      sRoamerLocation[1] = mapNum;
+      return;
     }
-    sRoamerLocation[0] = 0;
-    sRoamerLocation[1] = 0;
+  }
 }
 
-void CreateInitialRoamerMon(bool16 createLatios)
-{
-    if (!createLatios)
-        ROAMER->species = SPECIES_LATIAS;
-    else
-        ROAMER->species = SPECIES_LATIOS;
-
-    CreateMon(&gEnemyParty[0], ROAMER->species, 40, 32, FALSE, 0, 0, 0);
-    ROAMER->level = 40;
-    ROAMER->status = 0;
-    ROAMER->active = TRUE;
-    ROAMER->ivs = GetMonData(&gEnemyParty[0], MON_DATA_IVS);
-    ROAMER->personality = GetMonData(&gEnemyParty[0], MON_DATA_PERSONALITY);
-    ROAMER->hp = GetMonData(&gEnemyParty[0], MON_DATA_MAX_HP);
-    ROAMER->cool = GetMonData(&gEnemyParty[0], MON_DATA_COOL);
-    ROAMER->beauty = GetMonData(&gEnemyParty[0], MON_DATA_BEAUTY);
-    ROAMER->cute = GetMonData(&gEnemyParty[0], MON_DATA_CUTE);
-    ROAMER->smart = GetMonData(&gEnemyParty[0], MON_DATA_SMART);
-    ROAMER->tough = GetMonData(&gEnemyParty[0], MON_DATA_TOUGH);
-    sRoamerLocation[0] = 0;
-    sRoamerLocation[1] = sRoamerLocations[Random() % 20][0];
-}
-
-void InitRoamer(void)
-{
-    ClearRoamerData();
-    ClearRoamerLocationData();
-    CreateInitialRoamerMon(gSpecialVar_0x8004);
-}
-
-void UpdateLocationHistoryForRoamer(void)
-{
-    sLocationHistory[2][0] = sLocationHistory[1][0];
-    sLocationHistory[2][1] = sLocationHistory[1][1];
-    sLocationHistory[1][0] = sLocationHistory[0][0];
-    sLocationHistory[1][1] = sLocationHistory[0][1];
-    sLocationHistory[0][0] = gSaveBlock1Ptr->mapGroup;
-    sLocationHistory[0][1] = gSaveBlock1Ptr->mapNum;
-}
-
-void RoamerMoveToOtherLocationSet(void)
-{
-    u8 mapNum = 0;
-    if (!ROAMER->active)
-        return;
-    sRoamerLocation[0] = 0;
-    while (1)
-    {
-        mapNum = sRoamerLocations[Random() % 20][0];
-        if (sRoamerLocation[1] != mapNum)
-        {
-            sRoamerLocation[1] = mapNum;
-            return;
-        }
-    }
-}
-
-void RoamerMove(void)
-{
-    u8 locSet = 0;
-    if ((Random() % 16) == 0)
-    {
-        RoamerMoveToOtherLocationSet();
-    }
-    else
-    {
-        if (!ROAMER->active)
-            return;
-        while (locSet < 20)
-        {
-            if (sRoamerLocation[1] == sRoamerLocations[locSet][0])
-            {
-                u8 mapNum;
-                while (1)
-                {
-                    mapNum = sRoamerLocations[locSet][(Random() % 5) + 1];
-                    if (!(sLocationHistory[2][0] == 0
-                       && sLocationHistory[2][1] == mapNum)
-                       && mapNum != 0xFF)
-                        break;
-                }
-                sRoamerLocation[1] = mapNum;
-                return;
-            }
-            locSet++;
-        }
-    }
-}
-
-bool8 IsRoamerAt(u8 mapGroup, u8 mapNum)
-{
-    if (ROAMER->active
-     && mapGroup == sRoamerLocation[0]
-     && mapNum == sRoamerLocation[1])
-        return TRUE;
-    else
-        return FALSE;
-}
-
-void CreateRoamerMonInstance(void)
-{
-    struct Pokemon *mon = &gEnemyParty[0];
-    ZeroEnemyPartyMons();
-    CreateMonWithIVsPersonality(mon, ROAMER->species, ROAMER->level, ROAMER->ivs, ROAMER->personality);
-    SetMonData(mon, MON_DATA_STATUS, &ROAMER->status);
-    SetMonData(mon, MON_DATA_HP, &ROAMER->hp);
-    SetMonData(mon, MON_DATA_COOL, &ROAMER->cool);
-    SetMonData(mon, MON_DATA_BEAUTY, &ROAMER->beauty);
-    SetMonData(mon, MON_DATA_CUTE, &ROAMER->cute);
-    SetMonData(mon, MON_DATA_SMART, &ROAMER->smart);
-    SetMonData(mon, MON_DATA_TOUGH, &ROAMER->tough);
-}
-
-bool8 TryStartRoamerEncounter(void)
-{
-    if (IsRoamerAt(gSaveBlock1Ptr->mapGroup, gSaveBlock1Ptr->mapNum) == TRUE
-     && (Random() % 4) == 0)
-    {
-        CreateRoamerMonInstance();
-        return TRUE;
-    }
-    else
-    {
-        return FALSE;
-    }
-}
-
-void UpdateRoamerHPStatus(struct Pokemon *mon)
-{
-    ROAMER->hp = GetMonData(mon, MON_DATA_HP);
-    ROAMER->status = GetMonData(mon, MON_DATA_STATUS);
+void RoamerMove(void) {
+  u8 locSet = 0;
+  if ((Random() % 16) == 0) {
     RoamerMoveToOtherLocationSet();
+  } else {
+    if (!ROAMER->active)
+      return;
+    while (locSet < 20) {
+      if (sRoamerLocation[1] == sRoamerLocations[locSet][0]) {
+        u8 mapNum;
+        while (1) {
+          mapNum = sRoamerLocations[locSet][(Random() % 5) + 1];
+          if (!(sLocationHistory[2][0] == 0 &&
+                sLocationHistory[2][1] == mapNum) &&
+              mapNum != 0xFF)
+            break;
+        }
+        sRoamerLocation[1] = mapNum;
+        return;
+      }
+      locSet++;
+    }
+  }
 }
 
-void SetRoamerInactive(void)
-{
-    ROAMER->active = FALSE;
+bool8 IsRoamerAt(u8 mapGroup, u8 mapNum) {
+  if (ROAMER->active && mapGroup == sRoamerLocation[0] &&
+      mapNum == sRoamerLocation[1])
+    return TRUE;
+  else
+    return FALSE;
 }
 
-void GetRoamerLocation(u8 *mapGroup, u8 *mapNum)
-{
-    *mapGroup = sRoamerLocation[0];
-    *mapNum = sRoamerLocation[1];
+void CreateRoamerMonInstance(void) {
+  struct Pokemon *mon = &gEnemyParty[0];
+  ZeroEnemyPartyMons();
+  CreateMonWithIVsPersonality(mon, ROAMER->species, ROAMER->level, ROAMER->ivs,
+                              ROAMER->personality);
+  SetMonData(mon, MON_DATA_STATUS, &ROAMER->status);
+  SetMonData(mon, MON_DATA_HP, &ROAMER->hp);
+  SetMonData(mon, MON_DATA_COOL, &ROAMER->cool);
+  SetMonData(mon, MON_DATA_BEAUTY, &ROAMER->beauty);
+  SetMonData(mon, MON_DATA_CUTE, &ROAMER->cute);
+  SetMonData(mon, MON_DATA_SMART, &ROAMER->smart);
+  SetMonData(mon, MON_DATA_TOUGH, &ROAMER->tough);
+}
+
+bool8 TryStartRoamerEncounter(void) {
+  if (IsRoamerAt(gSaveBlock1Ptr->mapGroup, gSaveBlock1Ptr->mapNum) == TRUE &&
+      (Random() % 4) == 0) {
+    CreateRoamerMonInstance();
+    return TRUE;
+  } else {
+    return FALSE;
+  }
+}
+
+void UpdateRoamerHPStatus(struct Pokemon *mon) {
+  ROAMER->hp = GetMonData(mon, MON_DATA_HP);
+  ROAMER->status = GetMonData(mon, MON_DATA_STATUS);
+  RoamerMoveToOtherLocationSet();
+}
+
+void SetRoamerInactive(void) { ROAMER->active = FALSE; }
+
+void GetRoamerLocation(u8 *mapGroup, u8 *mapNum) {
+  *mapGroup = sRoamerLocation[0];
+  *mapNum = sRoamerLocation[1];
 }

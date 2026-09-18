@@ -11,20 +11,18 @@ typedef unsigned int u32;
 
 #define VAR_MIRAGE_RND_H 0x4024
 #define VAR_MIRAGE_RND_L 0x4025
-#define VAR_BIRCH_STATE  0x4049
+#define VAR_BIRCH_STATE 0x4049
 #define FLAG_SYS_SHOAL_TIDE 0x089A
 
-struct PokemonJP
-{
-    u8 data[100];
+struct PokemonJP {
+  u8 data[100];
 };
 
-struct LocalTimeJP
-{
-    s16 days;
-    s8 hours;
-    s8 minutes;
-    s8 seconds;
+struct LocalTimeJP {
+  s16 days;
+  s8 hours;
+  s8 minutes;
+  s8 seconds;
 };
 
 extern struct PokemonJP gPlayerParty[PARTY_SIZE];
@@ -48,89 +46,68 @@ void EnableBothScriptContexts(void);
 void DestroyTask(u8 taskId);
 u8 CreateTask(void (*func)(u8), u8 priority);
 
-u32 GetMirageRnd(void)
-{
-    u32 hi = VarGet(VAR_MIRAGE_RND_H);
-    u32 lo = VarGet(VAR_MIRAGE_RND_L);
-    return (hi << 16) | lo;
+u32 GetMirageRnd(void) {
+  u32 hi = VarGet(VAR_MIRAGE_RND_H);
+  u32 lo = VarGet(VAR_MIRAGE_RND_L);
+  return (hi << 16) | lo;
 }
 
-void SetMirageRnd(u32 rnd)
-{
-    VarSet(VAR_MIRAGE_RND_H, rnd >> 16);
-    VarSet(VAR_MIRAGE_RND_L, rnd);
+void SetMirageRnd(u32 rnd) {
+  VarSet(VAR_MIRAGE_RND_H, rnd >> 16);
+  VarSet(VAR_MIRAGE_RND_L, rnd);
 }
 
-void InitMirageRnd(void)
-{
-    SetMirageRnd((Random() << 16) | Random());
+void InitMirageRnd(void) { SetMirageRnd((Random() << 16) | Random()); }
+
+void UpdateMirageRnd(u16 days) {
+  u32 rnd = GetMirageRnd();
+
+  while (days != 0) {
+    rnd = 0x41C64E6D * rnd + 0x3039;
+    days--;
+  }
+
+  SetMirageRnd(rnd);
 }
 
-void UpdateMirageRnd(u16 days)
-{
-    u32 rnd = GetMirageRnd();
+u8 IsMirageIslandPresent(void) {
+  u16 rnd = GetMirageRnd() >> 16;
+  s32 i;
 
-    while (days != 0)
-    {
-        rnd = 0x41C64E6D * rnd + 0x3039;
-        days--;
-    }
+  for (i = 0; i < PARTY_SIZE; i++) {
+    struct PokemonJP *mon = &gPlayerParty[i];
+    if (GetMonData(mon, 11) != 0 && (GetMonData(mon, 0) & 0xFFFF) == rnd)
+      return TRUE;
+  }
 
-    SetMirageRnd(rnd);
+  return FALSE;
 }
 
-u8 IsMirageIslandPresent(void)
-{
-    u16 rnd = GetMirageRnd() >> 16;
-    s32 i;
+void UpdateShoalTideFlag(void) {
+  if (IsMapTypeOutdoors(GetLastUsedWarpMapType())) {
+    RtcCalcLocalTime();
 
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        struct PokemonJP *mon = &gPlayerParty[i];
-        if (GetMonData(mon, 11) != 0
-         && (GetMonData(mon, 0) & 0xFFFF) == rnd)
-            return TRUE;
-    }
-
-    return FALSE;
+    if (sShoalTideByHour[gLocalTime_JP.hours])
+      FlagSet(FLAG_SYS_SHOAL_TIDE);
+    else
+      FlagClear(FLAG_SYS_SHOAL_TIDE);
+  }
 }
 
-void UpdateShoalTideFlag(void)
-{
-    if (IsMapTypeOutdoors(GetLastUsedWarpMapType()))
-    {
-        RtcCalcLocalTime();
-
-        if (sShoalTideByHour[gLocalTime_JP.hours])
-            FlagSet(FLAG_SYS_SHOAL_TIDE);
-        else
-            FlagClear(FLAG_SYS_SHOAL_TIDE);
-    }
+void Task_WaitWeather(u8 taskId) {
+  if (IsWeatherChangeComplete()) {
+    EnableBothScriptContexts();
+    DestroyTask(taskId);
+  }
 }
 
-void Task_WaitWeather(u8 taskId)
-{
-    if (IsWeatherChangeComplete())
-    {
-        EnableBothScriptContexts();
-        DestroyTask(taskId);
-    }
-}
+void WaitWeather(void) { CreateTask(Task_WaitWeather, 80); }
 
-void WaitWeather(void)
-{
-    CreateTask(Task_WaitWeather, 80);
-}
+void InitBirchState(void) { *GetVarPointer(VAR_BIRCH_STATE) = 0; }
 
-void InitBirchState(void)
-{
-    *GetVarPointer(VAR_BIRCH_STATE) = 0;
-}
+void UpdateBirchState(u16 days) {
+  u16 *state = GetVarPointer(VAR_BIRCH_STATE);
 
-void UpdateBirchState(u16 days)
-{
-    u16 *state = GetVarPointer(VAR_BIRCH_STATE);
-
-    *state += days;
-    *state %= 7;
+  *state += days;
+  *state %= 7;
 }

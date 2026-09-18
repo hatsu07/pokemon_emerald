@@ -41,23 +41,20 @@ typedef u32 bool32;
 
 #define STR_CONV_MODE_LEFT_ALIGN 0
 
-struct Pokemon
-{
-    u8 raw[POKEMON_SIZE];
+struct Pokemon {
+  u8 raw[POKEMON_SIZE];
 };
 
-struct BigMonSizeEntry
-{
-    u16 base;
-    u8 divisor;
-    u8 pad3;
-    u16 threshold;
-    u16 pad6;
+struct BigMonSizeEntry {
+  u16 base;
+  u8 divisor;
+  u8 pad3;
+  u16 threshold;
+  u16 pad6;
 };
 
-struct SaveBlock2Compat
-{
-    u8 playerName[8];
+struct SaveBlock2Compat {
+  u8 playerName[8];
 };
 
 extern struct Pokemon gPlayerParty[PARTY_SIZE];
@@ -94,159 +91,129 @@ void InitLotadSizeRecord(void);
 void GetLotadSizeRecordInfo(void);
 void CompareLotadSize(void);
 
-u32 GetMonSizeHash(struct Pokemon *pokemon)
-{
-    u16 personality = GetMonData(pokemon, MON_DATA_PERSONALITY);
-    u16 hpIV = GetMonData(pokemon, MON_DATA_HP_IV) & 0xF;
-    u16 attackIV = GetMonData(pokemon, MON_DATA_ATK_IV) & 0xF;
-    u16 defenseIV = GetMonData(pokemon, MON_DATA_DEF_IV) & 0xF;
-    u16 speedIV = GetMonData(pokemon, MON_DATA_SPEED_IV) & 0xF;
-    u16 spAtkIV = GetMonData(pokemon, MON_DATA_SPATK_IV) & 0xF;
-    u16 spDefIV = GetMonData(pokemon, MON_DATA_SPDEF_IV) & 0xF;
-    u32 high = ((attackIV ^ defenseIV) * hpIV) ^ (personality & 0xFF);
-    u32 low = ((spAtkIV ^ spDefIV) * speedIV) ^ (personality >> 8);
+u32 GetMonSizeHash(struct Pokemon *pokemon) {
+  u16 personality = GetMonData(pokemon, MON_DATA_PERSONALITY);
+  u16 hpIV = GetMonData(pokemon, MON_DATA_HP_IV) & 0xF;
+  u16 attackIV = GetMonData(pokemon, MON_DATA_ATK_IV) & 0xF;
+  u16 defenseIV = GetMonData(pokemon, MON_DATA_DEF_IV) & 0xF;
+  u16 speedIV = GetMonData(pokemon, MON_DATA_SPEED_IV) & 0xF;
+  u16 spAtkIV = GetMonData(pokemon, MON_DATA_SPATK_IV) & 0xF;
+  u16 spDefIV = GetMonData(pokemon, MON_DATA_SPDEF_IV) & 0xF;
+  u32 high = ((attackIV ^ defenseIV) * hpIV) ^ (personality & 0xFF);
+  u32 low = ((spAtkIV ^ spDefIV) * speedIV) ^ (personality >> 8);
 
-    return (high << 8) + low;
+  return (high << 8) + low;
 }
 
-u8 TranslateBigMonSizeTableIndex(u16 value)
-{
-    u8 i;
+u8 TranslateBigMonSizeTableIndex(u16 value) {
+  u8 i;
 
-    for (i = 1; i < 15; i++)
-    {
-        if (value < sBigMonSizeTable[i].threshold)
-            return i - 1;
+  for (i = 1; i < 15; i++) {
+    if (value < sBigMonSizeTable[i].threshold)
+      return i - 1;
+  }
+
+  return i;
+}
+
+u32 GetMonSize(u16 species, u16 sizeParams) {
+  u64 divisor;
+  u64 threshold;
+  u64 scale;
+  u32 height;
+  u32 index;
+
+  height = GetPokedexHeightWeight(HoennToNationalOrder(species), 0);
+  index = TranslateBigMonSizeTableIndex(sizeParams);
+
+  scale = sBigMonSizeTable[index].base;
+  divisor = sBigMonSizeTable[index].divisor;
+  threshold = sBigMonSizeTable[index].threshold;
+
+  scale += (sizeParams - threshold) / divisor;
+  return height * scale / 10;
+}
+
+void FormatMonSizeRecord(u8 *string, u32 size) {
+  u8 decimalPoint[2];
+
+  memcpy(decimalPoint, gText_DecimalPoint, 2);
+
+  string = ConvertIntToDecimalStringN(string, size / 10,
+                                      STR_CONV_MODE_LEFT_ALIGN, 8);
+  string = StringAppend(string, decimalPoint);
+  ConvertIntToDecimalStringN(string, size % 10, STR_CONV_MODE_LEFT_ALIGN, 1);
+}
+
+u8 CompareMonSize(u16 species, u16 *sizeRecord) {
+  if (gSpecialVar_Result == PARTY_NOTHING_CHOSEN) {
+    return COMPARE_SIZE_NONE;
+  } else {
+    struct Pokemon *pokemon = &gPlayerParty[gSpecialVar_Result];
+
+    if (GetMonData(pokemon, MON_DATA_IS_EGG) == TRUE ||
+        GetMonData(pokemon, MON_DATA_SPECIES) != species) {
+      return COMPARE_SIZE_INCORRECT_SPECIES;
+    } else {
+      u32 oldSize;
+      u32 newSize;
+      u16 sizeParams;
+
+      *(&sizeParams) = GetMonSizeHash(pokemon);
+      newSize = GetMonSize(species, sizeParams);
+      oldSize = GetMonSize(species, *sizeRecord);
+      FormatMonSizeRecord(gStringVar2, newSize);
+
+      if (newSize <= oldSize) {
+        return COMPARE_SIZE_SMALLER;
+      } else {
+        *sizeRecord = sizeParams;
+        return COMPARE_SIZE_LARGER;
+      }
     }
-
-    return i;
+  }
 }
 
-u32 GetMonSize(u16 species, u16 sizeParams)
-{
-    u64 divisor;
-    u64 threshold;
-    u64 scale;
-    u32 height;
-    u32 index;
+void GetMonSizeRecordInfo(u16 species, u16 *sizeRecord) {
+  u32 size = GetMonSize(species, *sizeRecord);
 
-    height = GetPokedexHeightWeight(HoennToNationalOrder(species), 0);
-    index = TranslateBigMonSizeTableIndex(sizeParams);
+  FormatMonSizeRecord(gStringVar3, size);
+  StringCopy(gStringVar1, gSpeciesNames[species]);
 
-    scale = sBigMonSizeTable[index].base;
-    divisor = sBigMonSizeTable[index].divisor;
-    threshold = sBigMonSizeTable[index].threshold;
-
-    scale += (sizeParams - threshold) / divisor;
-    return height * scale / 10;
+  if (*sizeRecord == DEFAULT_MAX_SIZE)
+    StringCopy(gStringVar2, gText_Marco);
+  else
+    StringCopy(gStringVar2, gSaveBlock2Ptr->playerName);
 }
 
-void FormatMonSizeRecord(u8 *string, u32 size)
-{
-    u8 decimalPoint[2];
-
-    memcpy(decimalPoint, gText_DecimalPoint, 2);
-
-    string = ConvertIntToDecimalStringN(
-        string,
-        size / 10,
-        STR_CONV_MODE_LEFT_ALIGN,
-        8);
-    string = StringAppend(string, decimalPoint);
-    ConvertIntToDecimalStringN(
-        string,
-        size % 10,
-        STR_CONV_MODE_LEFT_ALIGN,
-        1);
+void InitSeedotSizeRecord(void) {
+  VarSet(VAR_SEEDOT_SIZE_RECORD, DEFAULT_MAX_SIZE);
 }
 
-u8 CompareMonSize(u16 species, u16 *sizeRecord)
-{
-    if (gSpecialVar_Result == PARTY_NOTHING_CHOSEN)
-    {
-        return COMPARE_SIZE_NONE;
-    }
-    else
-    {
-        struct Pokemon *pokemon = &gPlayerParty[gSpecialVar_Result];
+void GetSeedotSizeRecordInfo(void) {
+  u16 *sizeRecord = GetVarPointer(VAR_SEEDOT_SIZE_RECORD);
 
-        if (GetMonData(pokemon, MON_DATA_IS_EGG) == TRUE
-         || GetMonData(pokemon, MON_DATA_SPECIES) != species)
-        {
-            return COMPARE_SIZE_INCORRECT_SPECIES;
-        }
-        else
-        {
-            u32 oldSize;
-            u32 newSize;
-            u16 sizeParams;
-
-            *(&sizeParams) = GetMonSizeHash(pokemon);
-            newSize = GetMonSize(species, sizeParams);
-            oldSize = GetMonSize(species, *sizeRecord);
-            FormatMonSizeRecord(gStringVar2, newSize);
-
-            if (newSize <= oldSize)
-            {
-                return COMPARE_SIZE_SMALLER;
-            }
-            else
-            {
-                *sizeRecord = sizeParams;
-                return COMPARE_SIZE_LARGER;
-            }
-        }
-    }
+  GetMonSizeRecordInfo(SPECIES_SEEDOT, sizeRecord);
 }
 
-void GetMonSizeRecordInfo(u16 species, u16 *sizeRecord)
-{
-    u32 size = GetMonSize(species, *sizeRecord);
+void CompareSeedotSize(void) {
+  u16 *sizeRecord = GetVarPointer(VAR_SEEDOT_SIZE_RECORD);
 
-    FormatMonSizeRecord(gStringVar3, size);
-    StringCopy(gStringVar1, gSpeciesNames[species]);
-
-    if (*sizeRecord == DEFAULT_MAX_SIZE)
-        StringCopy(gStringVar2, gText_Marco);
-    else
-        StringCopy(gStringVar2, gSaveBlock2Ptr->playerName);
+  gSpecialVar_Result = CompareMonSize(SPECIES_SEEDOT, sizeRecord);
 }
 
-void InitSeedotSizeRecord(void)
-{
-    VarSet(VAR_SEEDOT_SIZE_RECORD, DEFAULT_MAX_SIZE);
+void InitLotadSizeRecord(void) {
+  VarSet(VAR_LOTAD_SIZE_RECORD, DEFAULT_MAX_SIZE);
 }
 
-void GetSeedotSizeRecordInfo(void)
-{
-    u16 *sizeRecord = GetVarPointer(VAR_SEEDOT_SIZE_RECORD);
+void GetLotadSizeRecordInfo(void) {
+  u16 *sizeRecord = GetVarPointer(VAR_LOTAD_SIZE_RECORD);
 
-    GetMonSizeRecordInfo(SPECIES_SEEDOT, sizeRecord);
+  GetMonSizeRecordInfo(SPECIES_LOTAD, sizeRecord);
 }
 
-void CompareSeedotSize(void)
-{
-    u16 *sizeRecord = GetVarPointer(VAR_SEEDOT_SIZE_RECORD);
+void CompareLotadSize(void) {
+  u16 *sizeRecord = GetVarPointer(VAR_LOTAD_SIZE_RECORD);
 
-    gSpecialVar_Result = CompareMonSize(SPECIES_SEEDOT, sizeRecord);
+  gSpecialVar_Result = CompareMonSize(SPECIES_LOTAD, sizeRecord);
 }
-
-void InitLotadSizeRecord(void)
-{
-    VarSet(VAR_LOTAD_SIZE_RECORD, DEFAULT_MAX_SIZE);
-}
-
-void GetLotadSizeRecordInfo(void)
-{
-    u16 *sizeRecord = GetVarPointer(VAR_LOTAD_SIZE_RECORD);
-
-    GetMonSizeRecordInfo(SPECIES_LOTAD, sizeRecord);
-}
-
-void CompareLotadSize(void)
-{
-    u16 *sizeRecord = GetVarPointer(VAR_LOTAD_SIZE_RECORD);
-
-    gSpecialVar_Result = CompareMonSize(SPECIES_LOTAD, sizeRecord);
-}
-

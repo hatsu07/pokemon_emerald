@@ -13,14 +13,13 @@ typedef u16 bool16;
 
 typedef void (*TaskFunc)(u8 taskId);
 
-struct Task
-{
-    TaskFunc func;
-    bool8 isActive;
-    u8 prev;
-    u8 next;
-    u8 priority;
-    s16 data[16];
+struct Task {
+  TaskFunc func;
+  bool8 isActive;
+  u8 prev;
+  u8 next;
+  u8 priority;
+  s16 data[16];
 };
 
 extern struct Task gTasks[];
@@ -37,7 +36,7 @@ extern u8 sEscalatorAnim_TaskId;
 void SetEscalatorMetatile(u8 taskId, const s16 *metatileIds, u16 metatileMasks);
 void Task_DrawEscalator(u8 taskId);
 
-#define ESCALATOR_STAGES     3
+#define ESCALATOR_STAGES 3
 #define LAST_ESCALATOR_STAGE (ESCALATOR_STAGES - 1)
 
 extern const s16 sEscalatorMetatiles_1F_0[ESCALATOR_STAGES];
@@ -48,140 +47,123 @@ extern const s16 sEscalatorMetatiles_2F_0[ESCALATOR_STAGES];
 extern const s16 sEscalatorMetatiles_2F_1[ESCALATOR_STAGES];
 extern const s16 sEscalatorMetatiles_2F_2[ESCALATOR_STAGES];
 
-
-
-
-
-
-
-
-#define tState            data[0]
-#define tTransitionStage  data[1]
-#define tGoingUp          data[2]
+#define tState data[0]
+#define tTransitionStage data[1]
+#define tGoingUp data[2]
 #define tDrawingEscalator data[3]
-#define tPlayerX          data[4]
-#define tPlayerY          data[5]
+#define tPlayerX data[4]
+#define tPlayerY data[5]
 
-void SetEscalatorMetatile(u8 taskId, const s16 *metatileIds, u16 metatileMasks)
-{
-    s16 x = gTasks[taskId].tPlayerX - 1;
-    s16 y = gTasks[taskId].tPlayerY - 1;
-    s16 transitionStage = gTasks[taskId].tTransitionStage;
-    s16 i;
-    s16 j;
+void SetEscalatorMetatile(u8 taskId, const s16 *metatileIds,
+                          u16 metatileMasks) {
+  s16 x = gTasks[taskId].tPlayerX - 1;
+  s16 y = gTasks[taskId].tPlayerY - 1;
+  s16 transitionStage = gTasks[taskId].tTransitionStage;
+  s16 i;
+  s16 j;
 
-    // Check all the escalator sections and only progress the selected one to the next stage
-    if (!gTasks[taskId].tGoingUp)
-    {
-        for (i = 0; i < 3; i++)
-        {
-            for (j = 0; j < 3; j++)
-            {
-                s16 metatileId = MapGridGetMetatileIdAt(x + j, y + i);
+  // Check all the escalator sections and only progress the selected one to the
+  // next stage
+  if (!gTasks[taskId].tGoingUp) {
+    for (i = 0; i < 3; i++) {
+      for (j = 0; j < 3; j++) {
+        s16 metatileId = MapGridGetMetatileIdAt(x + j, y + i);
 
-                if (metatileIds[transitionStage] == metatileId)
-                {
-                    if (transitionStage != LAST_ESCALATOR_STAGE)
-                        MapGridSetMetatileIdAt(x + j, y + i, metatileMasks | metatileIds[transitionStage + 1]);
-                    else
-                        MapGridSetMetatileIdAt(x + j, y + i, metatileMasks | metatileIds[0]);
-                }
-            }
+        if (metatileIds[transitionStage] == metatileId) {
+          if (transitionStage != LAST_ESCALATOR_STAGE)
+            MapGridSetMetatileIdAt(
+                x + j, y + i, metatileMasks | metatileIds[transitionStage + 1]);
+          else
+            MapGridSetMetatileIdAt(x + j, y + i,
+                                   metatileMasks | metatileIds[0]);
         }
+      }
     }
-    else
-    {
-        for (i = 0; i < 3; i++)
-        {
-            for (j = 0; j < 3; j++)
-            {
-                s16 metatileId = MapGridGetMetatileIdAt(x + j, y + i);
+  } else {
+    for (i = 0; i < 3; i++) {
+      for (j = 0; j < 3; j++) {
+        s16 metatileId = MapGridGetMetatileIdAt(x + j, y + i);
 
-                if (metatileIds[LAST_ESCALATOR_STAGE - transitionStage] == metatileId)
-                {
-                    if (transitionStage != LAST_ESCALATOR_STAGE)
-                        MapGridSetMetatileIdAt(x + j, y + i, metatileMasks | metatileIds[1 - transitionStage]);
-                    else
-                        MapGridSetMetatileIdAt(x + j, y + i, metatileMasks | metatileIds[LAST_ESCALATOR_STAGE]);
-                }
-            }
+        if (metatileIds[LAST_ESCALATOR_STAGE - transitionStage] == metatileId) {
+          if (transitionStage != LAST_ESCALATOR_STAGE)
+            MapGridSetMetatileIdAt(
+                x + j, y + i, metatileMasks | metatileIds[1 - transitionStage]);
+          else
+            MapGridSetMetatileIdAt(x + j, y + i,
+                                   metatileMasks |
+                                       metatileIds[LAST_ESCALATOR_STAGE]);
         }
+      }
     }
+  }
 }
 
-void Task_DrawEscalator(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
+void Task_DrawEscalator(u8 taskId) {
+  s16 *data = gTasks[taskId].data;
 
-    tDrawingEscalator = TRUE;
+  tDrawingEscalator = TRUE;
 
-    // Set tile for each section of the escalator in sequence for current transition stage
-    switch (tState)
-    {
-        case 0:
-            SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_0, 0);
-            break;
-        case 1:
-            SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_1, 0);
-            break;
-        case 2:
-            SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_2, MAPGRID_IMPASSABLE);
-            break;
-        case 3:
-            SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_3, 0);
-            break;
-        case 4:
-            SetEscalatorMetatile(taskId, sEscalatorMetatiles_2F_0, MAPGRID_IMPASSABLE);
-            break;
-        case 5:
-            SetEscalatorMetatile(taskId, sEscalatorMetatiles_2F_1, 0);
-            break;
-        case 6:
-            SetEscalatorMetatile(taskId, sEscalatorMetatiles_2F_2, 0);
-            break;
-    }
+  // Set tile for each section of the escalator in sequence for current
+  // transition stage
+  switch (tState) {
+  case 0:
+    SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_0, 0);
+    break;
+  case 1:
+    SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_1, 0);
+    break;
+  case 2:
+    SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_2, MAPGRID_IMPASSABLE);
+    break;
+  case 3:
+    SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_3, 0);
+    break;
+  case 4:
+    SetEscalatorMetatile(taskId, sEscalatorMetatiles_2F_0, MAPGRID_IMPASSABLE);
+    break;
+  case 5:
+    SetEscalatorMetatile(taskId, sEscalatorMetatiles_2F_1, 0);
+    break;
+  case 6:
+    SetEscalatorMetatile(taskId, sEscalatorMetatiles_2F_2, 0);
+    break;
+  }
 
-    tState = (tState + 1) & 7;
+  tState = (tState + 1) & 7;
 
-    // If all metatiles of the escalator have been set, draw map and progress to next stage
-    if (tState == 0)
-    {
-        DrawWholeMapView();
-        tTransitionStage = (tTransitionStage + 1) % ESCALATOR_STAGES;
-        tDrawingEscalator = FALSE;
-    }
+  // If all metatiles of the escalator have been set, draw map and progress to
+  // next stage
+  if (tState == 0) {
+    DrawWholeMapView();
+    tTransitionStage = (tTransitionStage + 1) % ESCALATOR_STAGES;
+    tDrawingEscalator = FALSE;
+  }
 }
 
-u8 CreateEscalatorTask(bool16 goingUp)
-{
-    u8 taskId = CreateTask(Task_DrawEscalator, 0);
-    s16 *data = gTasks[taskId].data;
+u8 CreateEscalatorTask(bool16 goingUp) {
+  u8 taskId = CreateTask(Task_DrawEscalator, 0);
+  s16 *data = gTasks[taskId].data;
 
-    PlayerGetDestCoords(&tPlayerX, &tPlayerY);
-    tState = 0;
-    tTransitionStage = 0;
-    tGoingUp = goingUp;
-    Task_DrawEscalator(taskId);
-    return taskId;
+  PlayerGetDestCoords(&tPlayerX, &tPlayerY);
+  tState = 0;
+  tTransitionStage = 0;
+  tGoingUp = goingUp;
+  Task_DrawEscalator(taskId);
+  return taskId;
 }
 
-void StartEscalator(bool8 goingUp)
-{
-    sEscalatorAnim_TaskId = CreateEscalatorTask(goingUp);
+void StartEscalator(bool8 goingUp) {
+  sEscalatorAnim_TaskId = CreateEscalatorTask(goingUp);
 }
 
-void StopEscalator(void)
-{
-    DestroyTask(sEscalatorAnim_TaskId);
-}
+void StopEscalator(void) { DestroyTask(sEscalatorAnim_TaskId); }
 
-bool8 IsEscalatorMoving(void)
-{
-    if (gTasks[sEscalatorAnim_TaskId].tDrawingEscalator == FALSE
-     && gTasks[sEscalatorAnim_TaskId].tTransitionStage == LAST_ESCALATOR_STAGE)
-        return FALSE;
-    else
-        return TRUE;
+bool8 IsEscalatorMoving(void) {
+  if (gTasks[sEscalatorAnim_TaskId].tDrawingEscalator == FALSE &&
+      gTasks[sEscalatorAnim_TaskId].tTransitionStage == LAST_ESCALATOR_STAGE)
+    return FALSE;
+  else
+    return TRUE;
 }
 
 #undef tState

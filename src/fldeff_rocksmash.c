@@ -29,79 +29,70 @@ typedef unsigned char bool8;
 #define SE_M_ROCK_THROW 0x83
 #define PLAYER_AVATAR_FLAG_ON_FOOT 1
 
-struct MapPosition
-{
-    u16 x;
-    u16 y;
-    u8 elevation;
+struct MapPosition {
+  u16 x;
+  u16 y;
+  u8 elevation;
 };
 
-struct ObjectEvent
-{
-    u8 filler00[5];
-    u8 graphicsId;
-    u8 filler06[2];
-    u8 localId;
-    u8 filler09[0x24 - 9];
+struct ObjectEvent {
+  u8 filler00[5];
+  u8 graphicsId;
+  u8 filler06[2];
+  u8 localId;
+  u8 filler09[0x24 - 9];
 };
 
-struct PlayerAvatar
-{
-    u8 filler00[4];
-    u8 spriteId;
-    u8 objectEventId;
-    u8 preventStep;
+struct PlayerAvatar {
+  u8 filler00[4];
+  u8 spriteId;
+  u8 objectEventId;
+  u8 preventStep;
 };
 
-struct MapHeader
-{
-    u8 filler00[0x17];
-    u8 mapType;
+struct MapHeader {
+  u8 filler00[0x17];
+  u8 mapType;
 };
 
-struct Task
-{
-    void (*func)(u8 taskId);
-    u8 filler04[4];
-    s16 data[16];
+struct Task {
+  void (*func)(u8 taskId);
+  u8 filler04[4];
+  s16 data[16];
 };
 
-struct Sprite
-{
-    u8 data[0x44];
+struct Sprite {
+  u8 data[0x44];
 };
 
-typedef char Check_MapPositionY[
-    ((u32)&((struct MapPosition *)0)->y == 2) ? 1 : -1];
-typedef char Check_MapPositionElevation[
-    ((u32)&((struct MapPosition *)0)->elevation == 4) ? 1 : -1];
+typedef char
+    Check_MapPositionY[((u32) & ((struct MapPosition *)0)->y == 2) ? 1 : -1];
+typedef char Check_MapPositionElevation
+    [((u32) & ((struct MapPosition *)0)->elevation == 4) ? 1 : -1];
 
-typedef char Check_ObjectEventSize[
-    (sizeof(struct ObjectEvent) == 0x24) ? 1 : -1];
-typedef char Check_ObjectEventGraphicsId[
-    ((u32)&((struct ObjectEvent *)0)->graphicsId == 5) ? 1 : -1];
-typedef char Check_ObjectEventLocalId[
-    ((u32)&((struct ObjectEvent *)0)->localId == 8) ? 1 : -1];
+typedef char
+    Check_ObjectEventSize[(sizeof(struct ObjectEvent) == 0x24) ? 1 : -1];
+typedef char Check_ObjectEventGraphicsId
+    [((u32) & ((struct ObjectEvent *)0)->graphicsId == 5) ? 1 : -1];
+typedef char Check_ObjectEventLocalId
+    [((u32) & ((struct ObjectEvent *)0)->localId == 8) ? 1 : -1];
 
-typedef char Check_PlayerAvatarSpriteId[
-    ((u32)&((struct PlayerAvatar *)0)->spriteId == 4) ? 1 : -1];
-typedef char Check_PlayerAvatarObjectEventId[
-    ((u32)&((struct PlayerAvatar *)0)->objectEventId == 5) ? 1 : -1];
-typedef char Check_PlayerAvatarPreventStep[
-    ((u32)&((struct PlayerAvatar *)0)->preventStep == 6) ? 1 : -1];
+typedef char Check_PlayerAvatarSpriteId
+    [((u32) & ((struct PlayerAvatar *)0)->spriteId == 4) ? 1 : -1];
+typedef char Check_PlayerAvatarObjectEventId
+    [((u32) & ((struct PlayerAvatar *)0)->objectEventId == 5) ? 1 : -1];
+typedef char Check_PlayerAvatarPreventStep
+    [((u32) & ((struct PlayerAvatar *)0)->preventStep == 6) ? 1 : -1];
 
-typedef char Check_MapHeaderMapType[
-    ((u32)&((struct MapHeader *)0)->mapType == 0x17) ? 1 : -1];
+typedef char Check_MapHeaderMapType
+    [((u32) & ((struct MapHeader *)0)->mapType == 0x17) ? 1 : -1];
 
-typedef char Check_TaskSize[
-    (sizeof(struct Task) == 0x28) ? 1 : -1];
-typedef char Check_TaskData[
-    ((u32)&((struct Task *)0)->data == 8) ? 1 : -1];
-typedef char Check_TaskData8[
-    ((u32)&((struct Task *)0)->data[8] == 0x18) ? 1 : -1];
+typedef char Check_TaskSize[(sizeof(struct Task) == 0x28) ? 1 : -1];
+typedef char Check_TaskData[((u32) & ((struct Task *)0)->data == 8) ? 1 : -1];
+typedef char
+    Check_TaskData8[((u32) & ((struct Task *)0)->data[8] == 0x18) ? 1 : -1];
 
-typedef char Check_SpriteSize[
-    (sizeof(struct Sprite) == 0x44) ? 1 : -1];
+typedef char Check_SpriteSize[(sizeof(struct Sprite) == 0x44) ? 1 : -1];
 
 extern struct MapPosition sFieldMovePosition;
 extern struct ObjectEvent gObjectEvents[];
@@ -131,14 +122,14 @@ extern void EnableBothScriptContexts(void);
 extern void ScriptContext1_SetupScript(const u8 *script);
 
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *objectEvent);
-extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *objectEvent);
-extern bool8 EventObjectCheckHeldMovementStatus(struct ObjectEvent *objectEvent);
-extern void EventObjectSetHeldMovement(
-    struct ObjectEvent *objectEvent,
-    u8 movementAction);
-extern void EventObjectSetGraphicsId(
-    struct ObjectEvent *objectEvent,
-    u8 graphicsId);
+extern bool8
+ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *objectEvent);
+extern bool8
+EventObjectCheckHeldMovementStatus(struct ObjectEvent *objectEvent);
+extern void EventObjectSetHeldMovement(struct ObjectEvent *objectEvent,
+                                       u8 movementAction);
+extern void EventObjectSetGraphicsId(struct ObjectEvent *objectEvent,
+                                     u8 graphicsId);
 
 extern u32 FieldEffectStart(u8 id);
 extern bool8 FieldEffectActiveListContains(u8 id);
@@ -178,183 +169,164 @@ void FldEff_UseRockSmashFinish(void);
 void FieldCallback_Dig(void);
 void FldEff_UseDigFinish(void);
 
-bool8 CheckObjectGraphicsInFrontOfPlayer(u8 graphicsId)
-{
-    u8 objectEventId;
+bool8 CheckObjectGraphicsInFrontOfPlayer(u8 graphicsId) {
+  u8 objectEventId;
 
-    GetXYCoordsOneStepInFrontOfPlayer(&sFieldMovePosition.x, &sFieldMovePosition.y);
-    sFieldMovePosition.elevation = PlayerGetZCoord();
-    objectEventId = GetEventObjectIdByXYZ(sFieldMovePosition.x, sFieldMovePosition.y, sFieldMovePosition.elevation);
+  GetXYCoordsOneStepInFrontOfPlayer(&sFieldMovePosition.x,
+                                    &sFieldMovePosition.y);
+  sFieldMovePosition.elevation = PlayerGetZCoord();
+  objectEventId = GetEventObjectIdByXYZ(
+      sFieldMovePosition.x, sFieldMovePosition.y, sFieldMovePosition.elevation);
 
-    if (gObjectEvents[objectEventId].graphicsId != graphicsId)
-        return FALSE;
+  if (gObjectEvents[objectEventId].graphicsId != graphicsId)
+    return FALSE;
 
-    gSpecialVar_LastTalked = gObjectEvents[objectEventId].localId;
+  gSpecialVar_LastTalked = gObjectEvents[objectEventId].localId;
+  return TRUE;
+}
+
+u8 oei_task_add(void) {
+  GetXYCoordsOneStepInFrontOfPlayer(&sFieldMovePosition.x,
+                                    &sFieldMovePosition.y);
+  return CreateTask(Task_DoFieldMove_Init, 8);
+}
+
+void Task_DoFieldMove_Init(u8 taskId) {
+  u8 objectEventId;
+
+  ScriptContext2_Enable();
+  gPlayerAvatar.preventStep = TRUE;
+  objectEventId = gPlayerAvatar.objectEventId;
+
+  if (!EventObjectIsMovementOverridden(&gObjectEvents[objectEventId]) ||
+      ObjectEventClearHeldMovementIfFinished(&gObjectEvents[objectEventId])) {
+    if (gMapHeader.mapType == MAP_TYPE_UNDERWATER) {
+      FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+      gTasks[taskId].func = Task_DoFieldMove_WaitForMon;
+    } else {
+      SetPlayerAvatarFieldMove();
+      EventObjectSetHeldMovement(&gObjectEvents[objectEventId],
+                                 MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
+      gTasks[taskId].func = Task_DoFieldMove_ShowMonAfterPose;
+    }
+  }
+}
+
+void Task_DoFieldMove_ShowMonAfterPose(u8 taskId) {
+  if (EventObjectCheckHeldMovementStatus(
+          &gObjectEvents[gPlayerAvatar.objectEventId]) == TRUE) {
+    FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+    gTasks[taskId].func = Task_DoFieldMove_WaitForMon;
+  }
+}
+
+void Task_DoFieldMove_WaitForMon(u8 taskId) {
+  if (!FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON)) {
+    gFieldEffectArguments[1] = GetPlayerFacingDirection();
+
+    if (gFieldEffectArguments[1] == DIR_SOUTH)
+      gFieldEffectArguments[2] = 0;
+    if (gFieldEffectArguments[1] == DIR_NORTH)
+      gFieldEffectArguments[2] = 1;
+    if (gFieldEffectArguments[1] == DIR_WEST)
+      gFieldEffectArguments[2] = 2;
+    if (gFieldEffectArguments[1] == DIR_EAST)
+      gFieldEffectArguments[2] = 3;
+
+    EventObjectSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId],
+                             GetPlayerAvatarGraphicsIdByCurrentState());
+    StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId],
+                    gFieldEffectArguments[2]);
+    FieldEffectActiveListRemove(FLDEFF_FIELD_MOVE_SHOW_MON);
+    gTasks[taskId].func = Task_DoFieldMove_RunFunc;
+  }
+}
+
+void Task_DoFieldMove_RunFunc(u8 taskId) {
+  void (*fieldMoveFunc)(void);
+
+  fieldMoveFunc = (void (*)(void))(((u16)gTasks[taskId].data[8] << 16) |
+                                   (u16)gTasks[taskId].data[9]);
+  fieldMoveFunc();
+  gPlayerAvatar.preventStep = FALSE;
+  DestroyTask(taskId);
+}
+
+bool8 SetUpFieldMove_RockSmash(void) {
+  if (ShouldDoBrailleRegirockEffect()) {
+    gSpecialVar_Result = GetCursorSelectionMonId();
+    gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+    gPostMenuFieldCallback = SetUpPuzzleEffectRegirock;
     return TRUE;
+  }
+
+  if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_BREAKABLE_ROCK) ==
+      TRUE) {
+    gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+    gPostMenuFieldCallback = FieldCallback_RockSmash;
+    return TRUE;
+  }
+
+  return FALSE;
 }
 
-u8 oei_task_add(void)
-{
-    GetXYCoordsOneStepInFrontOfPlayer(&sFieldMovePosition.x, &sFieldMovePosition.y);
-    return CreateTask(Task_DoFieldMove_Init, 8);
+void FieldCallback_RockSmash(void) {
+  gFieldEffectArguments[0] = GetCursorSelectionMonId();
+  ScriptContext1_SetupScript(EventScript_UseRockSmash);
 }
 
-void Task_DoFieldMove_Init(u8 taskId)
-{
-    u8 objectEventId;
+bool8 FldEff_UseRockSmash(void) {
+  u8 taskId = oei_task_add();
 
-    ScriptContext2_Enable();
-    gPlayerAvatar.preventStep = TRUE;
-    objectEventId = gPlayerAvatar.objectEventId;
-
-    if (!EventObjectIsMovementOverridden(&gObjectEvents[objectEventId])
-     || ObjectEventClearHeldMovementIfFinished(&gObjectEvents[objectEventId]))
-    {
-        if (gMapHeader.mapType == MAP_TYPE_UNDERWATER)
-        {
-            FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
-            gTasks[taskId].func = Task_DoFieldMove_WaitForMon;
-        }
-        else
-        {
-            SetPlayerAvatarFieldMove();
-            EventObjectSetHeldMovement(&gObjectEvents[objectEventId], MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
-            gTasks[taskId].func = Task_DoFieldMove_ShowMonAfterPose;
-        }
-    }
+  gTasks[taskId].data[8] = (u32)FldEff_UseRockSmashFinish >> 16;
+  gTasks[taskId].data[9] = (u32)FldEff_UseRockSmashFinish;
+  IncrementGameStat(GAME_STAT_USED_ROCK_SMASH);
+  return FALSE;
 }
 
-void Task_DoFieldMove_ShowMonAfterPose(u8 taskId)
-{
-    if (EventObjectCheckHeldMovementStatus(&gObjectEvents[gPlayerAvatar.objectEventId]) == TRUE)
-    {
-        FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
-        gTasks[taskId].func = Task_DoFieldMove_WaitForMon;
-    }
+void FldEff_UseRockSmashFinish(void) {
+  PlaySE(SE_M_ROCK_THROW);
+  FieldEffectActiveListRemove(FLDEFF_USE_ROCK_SMASH);
+  EnableBothScriptContexts();
 }
 
-void Task_DoFieldMove_WaitForMon(u8 taskId)
-{
-    if (!FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON))
-    {
-        gFieldEffectArguments[1] = GetPlayerFacingDirection();
+bool8 SetUpFieldMove_Dig(void) {
+  if (CanUseEscapeRopeOnCurrMap() == TRUE) {
+    gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+    gPostMenuFieldCallback = FieldCallback_Dig;
+    return TRUE;
+  }
 
-        if (gFieldEffectArguments[1] == DIR_SOUTH)
-            gFieldEffectArguments[2] = 0;
-        if (gFieldEffectArguments[1] == DIR_NORTH)
-            gFieldEffectArguments[2] = 1;
-        if (gFieldEffectArguments[1] == DIR_WEST)
-            gFieldEffectArguments[2] = 2;
-        if (gFieldEffectArguments[1] == DIR_EAST)
-            gFieldEffectArguments[2] = 3;
-
-        EventObjectSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId],
-                                 GetPlayerAvatarGraphicsIdByCurrentState());
-        StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], gFieldEffectArguments[2]);
-        FieldEffectActiveListRemove(FLDEFF_FIELD_MOVE_SHOW_MON);
-        gTasks[taskId].func = Task_DoFieldMove_RunFunc;
-    }
+  return FALSE;
 }
 
-void Task_DoFieldMove_RunFunc(u8 taskId)
-{
-    void (*fieldMoveFunc)(void);
-
-    fieldMoveFunc = (void (*)(void))(((u16)gTasks[taskId].data[8] << 16)
-                                  | (u16)gTasks[taskId].data[9]);
-    fieldMoveFunc();
-    gPlayerAvatar.preventStep = FALSE;
-    DestroyTask(taskId);
+void FieldCallback_Dig(void) {
+  Overworld_ResetStateAfterFly();
+  FieldEffectStart(FLDEFF_USE_DIG);
+  gFieldEffectArguments[0] = GetCursorSelectionMonId();
 }
 
-bool8 SetUpFieldMove_RockSmash(void)
-{
-    if (ShouldDoBrailleRegirockEffect())
-    {
-        gSpecialVar_Result = GetCursorSelectionMonId();
-        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = SetUpPuzzleEffectRegirock;
-        return TRUE;
-    }
+bool8 FldEff_UseDig(void) {
+  u8 taskId = oei_task_add();
 
-    if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_BREAKABLE_ROCK) == TRUE)
-    {
-        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = FieldCallback_RockSmash;
-        return TRUE;
-    }
+  gTasks[taskId].data[8] = (u32)FldEff_UseDigFinish >> 16;
+  gTasks[taskId].data[9] = (u32)FldEff_UseDigFinish;
 
-    return FALSE;
+  if (!ShouldDoBrailleDigEffect())
+    SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
+
+  return FALSE;
 }
 
-void FieldCallback_RockSmash(void)
-{
-    gFieldEffectArguments[0] = GetCursorSelectionMonId();
-    ScriptContext1_SetupScript(EventScript_UseRockSmash);
-}
+void FldEff_UseDigFinish(void) {
+  u8 taskId;
 
-bool8 FldEff_UseRockSmash(void)
-{
-    u8 taskId = oei_task_add();
+  FieldEffectActiveListRemove(FLDEFF_USE_DIG);
 
-    gTasks[taskId].data[8] = (u32)FldEff_UseRockSmashFinish >> 16;
-    gTasks[taskId].data[9] = (u32)FldEff_UseRockSmashFinish;
-    IncrementGameStat(GAME_STAT_USED_ROCK_SMASH);
-    return FALSE;
-}
-
-void FldEff_UseRockSmashFinish(void)
-{
-    PlaySE(SE_M_ROCK_THROW);
-    FieldEffectActiveListRemove(FLDEFF_USE_ROCK_SMASH);
-    EnableBothScriptContexts();
-}
-
-bool8 SetUpFieldMove_Dig(void)
-{
-    if (CanUseEscapeRopeOnCurrMap() == TRUE)
-    {
-        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = FieldCallback_Dig;
-        return TRUE;
-    }
-
-    return FALSE;
-}
-
-void FieldCallback_Dig(void)
-{
-    Overworld_ResetStateAfterFly();
-    FieldEffectStart(FLDEFF_USE_DIG);
-    gFieldEffectArguments[0] = GetCursorSelectionMonId();
-}
-
-bool8 FldEff_UseDig(void)
-{
-    u8 taskId = oei_task_add();
-
-    gTasks[taskId].data[8] = (u32)FldEff_UseDigFinish >> 16;
-    gTasks[taskId].data[9] = (u32)FldEff_UseDigFinish;
-
-    if (!ShouldDoBrailleDigEffect())
-        SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
-
-    return FALSE;
-}
-
-void FldEff_UseDigFinish(void)
-{
-    u8 taskId;
-
-    FieldEffectActiveListRemove(FLDEFF_USE_DIG);
-
-    if (ShouldDoBrailleDigEffect())
-    {
-        DoBrailleDigEffect();
-    }
-    else
-    {
-        taskId = CreateTask(Task_UseDigEscapeRopeOnField, 8);
-        gTasks[taskId].data[0] = 0;
-    }
+  if (ShouldDoBrailleDigEffect()) {
+    DoBrailleDigEffect();
+  } else {
+    taskId = CreateTask(Task_UseDigEscapeRopeOnField, 8);
+    gTasks[taskId].data[0] = 0;
+  }
 }

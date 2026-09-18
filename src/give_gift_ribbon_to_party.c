@@ -20,9 +20,8 @@ typedef u32 bool32;
 #define SAVE_BLOCK1_GIFT_RIBBONS_OFFSET 0x31A8
 #define FLAG_SYS_RIBBON_GET 0x089B
 
-struct Pokemon
-{
-    u8 raw[POKEMON_SIZE];
+struct Pokemon {
+  u8 raw[POKEMON_SIZE];
 };
 
 extern struct Pokemon gPlayerParty[PARTY_SIZE];
@@ -34,35 +33,30 @@ extern void SetMonData(struct Pokemon *pokemon, s32 field, const void *data);
 extern void FlagSet(u16 flag);
 extern void *memcpy(void *dest, const void *src, unsigned long size);
 
-void GiveGiftRibbonToParty(u8 index, u8 ribbonId)
-{
-    s32 i;
-    bool32 gotRibbon = FALSE;
-    u8 data = 1;
-    u8 array[7];
+void GiveGiftRibbonToParty(u8 index, u8 ribbonId) {
+  s32 i;
+  bool32 gotRibbon = FALSE;
+  u8 data = 1;
+  u8 array[7];
 
-    memcpy(array, sGiftRibbonsMonDataIds, sizeof(sGiftRibbonsMonDataIds));
+  memcpy(array, sGiftRibbonsMonDataIds, sizeof(sGiftRibbonsMonDataIds));
 
-    if (index < GIFT_RIBBONS_COUNT && ribbonId <= MAX_GIFT_RIBBON)
-    {
-        u8 *giftRibbons = gSaveBlock1Ptr + SAVE_BLOCK1_GIFT_RIBBONS_OFFSET;
+  if (index < GIFT_RIBBONS_COUNT && ribbonId <= MAX_GIFT_RIBBON) {
+    u8 *giftRibbons = gSaveBlock1Ptr + SAVE_BLOCK1_GIFT_RIBBONS_OFFSET;
 
-        giftRibbons[index] = ribbonId;
+    giftRibbons[index] = ribbonId;
 
-        for (i = 0; i < PARTY_SIZE; i++)
-        {
-            struct Pokemon *mon = &gPlayerParty[i];
+    for (i = 0; i < PARTY_SIZE; i++) {
+      struct Pokemon *mon = &gPlayerParty[i];
 
-            if (GetMonData(mon, MON_DATA_SPECIES) != 0
-             && GetMonData(mon, MON_DATA_SANITY_IS_EGG) == 0)
-            {
-                SetMonData(mon, array[index], &data);
-                gotRibbon = TRUE;
-            }
-        }
-
-        if (gotRibbon)
-            FlagSet(FLAG_SYS_RIBBON_GET);
+      if (GetMonData(mon, MON_DATA_SPECIES) != 0 &&
+          GetMonData(mon, MON_DATA_SANITY_IS_EGG) == 0) {
+        SetMonData(mon, array[index], &data);
+        gotRibbon = TRUE;
+      }
     }
-}
 
+    if (gotRibbon)
+      FlagSet(FLAG_SYS_RIBBON_GET);
+  }
+}

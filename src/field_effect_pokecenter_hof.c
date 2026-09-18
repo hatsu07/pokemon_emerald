@@ -6,11 +6,10 @@ typedef u16 bool16;
 
 struct Task;
 typedef void (*TaskStateFunc)(struct Task *task);
-struct SpriteStub
-{
-    u8 pad[0x2E];
-    s16 data[8];
-    u8 tail[6];
+struct SpriteStub {
+  u8 pad[0x2E];
+  s16 data[8];
+  u8 tail[6];
 };
 extern struct SpriteStub gSprites[64];
 
@@ -19,7 +18,8 @@ extern u8 FindTaskIdByFunc(TaskFunc func);
 extern void DestroySprite(struct SpriteStub *sprite);
 extern void FieldEffectActiveListRemove(u8 id);
 
-extern u8 CreatePokeballGlowSprite(s16 numMons, s16 x, s16 y, bool16 playHealSe);
+extern u8 CreatePokeballGlowSprite(s16 numMons, s16 x, s16 y,
+                                   bool16 playHealSe);
 extern u8 CreatePokecenterMonitorSprite(s16 x, s16 y);
 extern void CreateHofMonitorSprite(u8 taskId, s16 x, s16 y, bool8 mode);
 
@@ -42,116 +42,101 @@ extern const TaskStateFunc sHallOfFameRecordEffectFuncs[4];
 void Task_PokecenterHeal(u8 taskId);
 void Task_HallOfFameRecord(u8 taskId);
 
-bool8 FldEff_PokecenterHeal(void)
-{
-    u8 nPokemon;
-    struct Task *task;
+bool8 FldEff_PokecenterHeal(void) {
+  u8 nPokemon;
+  struct Task *task;
 
-    nPokemon = CalculatePlayerPartyCount();
-    task = &gTasks[CreateTask(Task_PokecenterHeal, 0xFF)];
-    task->tNumMons = nPokemon;
-    task->tFirstBallX = 93;
-    task->tFirstBallY = 36;
-    task->tMonitorX = 124;
-    task->tMonitorY = 24;
-    return FALSE;
+  nPokemon = CalculatePlayerPartyCount();
+  task = &gTasks[CreateTask(Task_PokecenterHeal, 0xFF)];
+  task->tNumMons = nPokemon;
+  task->tFirstBallX = 93;
+  task->tFirstBallY = 36;
+  task->tMonitorX = 124;
+  task->tMonitorY = 24;
+  return FALSE;
 }
 
-void Task_PokecenterHeal(u8 taskId)
-{
-    struct Task *task = &gTasks[taskId];
-    POKECENTER_FUNCS[task->tState](task);
+void Task_PokecenterHeal(u8 taskId) {
+  struct Task *task = &gTasks[taskId];
+  POKECENTER_FUNCS[task->tState](task);
 }
 
-void PokecenterHealEffect_Init(struct Task *task)
-{
+void PokecenterHealEffect_Init(struct Task *task) {
+  task->tState++;
+  task->tGlowEffectSpriteId = CreatePokeballGlowSprite(
+      task->tNumMons, task->tFirstBallX, task->tFirstBallY, TRUE);
+  task->tMonitorSpriteId =
+      CreatePokecenterMonitorSprite(task->tMonitorX, task->tMonitorY);
+}
+
+void PokecenterHealEffect_WaitForBallPlacement(struct Task *task) {
+  if (gSprites[task->tGlowEffectSpriteId].sState > 1) {
+    gSprites[task->tMonitorSpriteId].sState++;
     task->tState++;
-    task->tGlowEffectSpriteId =
-        CreatePokeballGlowSprite(task->tNumMons, task->tFirstBallX, task->tFirstBallY, TRUE);
-    task->tMonitorSpriteId = CreatePokecenterMonitorSprite(task->tMonitorX, task->tMonitorY);
+  }
 }
 
-void PokecenterHealEffect_WaitForBallPlacement(struct Task *task)
-{
-    if (gSprites[task->tGlowEffectSpriteId].sState > 1)
-    {
-        gSprites[task->tMonitorSpriteId].sState++;
-        task->tState++;
-    }
-}
-
-void PokecenterHealEffect_WaitForBallFlashing(struct Task *task)
-{
-    if (gSprites[task->tGlowEffectSpriteId].sState > 4)
-        task->tState++;
-}
-
-void PokecenterHealEffect_WaitForSoundAndEnd(struct Task *task)
-{
-    if (gSprites[task->tGlowEffectSpriteId].sState > 6)
-    {
-        DestroySprite(&gSprites[task->tGlowEffectSpriteId]);
-        FieldEffectActiveListRemove(FLDEFF_POKECENTER_HEAL);
-        DestroyTask(FindTaskIdByFunc(Task_PokecenterHeal));
-    }
-}
-
-bool8 FldEff_HallOfFameRecord(void)
-{
-    u8 nPokemon;
-    struct Task *task;
-
-    nPokemon = CalculatePlayerPartyCount();
-    task = &gTasks[CreateTask(Task_HallOfFameRecord, 0xFF)];
-    task->tNumMons = nPokemon;
-    task->tFirstBallX = 117;
-    task->tFirstBallY = 52;
-    return FALSE;
-}
-
-void Task_HallOfFameRecord(u8 taskId)
-{
-    struct Task *task = &gTasks[taskId];
-    HOF_FUNCS[task->tState](task);
-}
-
-void HallOfFameRecordEffect_Init(struct Task *task)
-{
-    u8 taskId;
-
+void PokecenterHealEffect_WaitForBallFlashing(struct Task *task) {
+  if (gSprites[task->tGlowEffectSpriteId].sState > 4)
     task->tState++;
-    task->tGlowEffectSpriteId =
-        CreatePokeballGlowSprite(task->tNumMons, task->tFirstBallX, task->tFirstBallY, FALSE);
-
-    taskId = FindTaskIdByFunc(Task_HallOfFameRecord);
-    CreateHofMonitorSprite(taskId, 120, 24, FALSE);
-    CreateHofMonitorSprite(taskId, 40, 8, TRUE);
-    CreateHofMonitorSprite(taskId, 72, 8, TRUE);
-    CreateHofMonitorSprite(taskId, 168, 8, TRUE);
-    CreateHofMonitorSprite(taskId, 200, 8, TRUE);
 }
 
-void HallOfFameRecordEffect_WaitForBallPlacement(struct Task *task)
-{
-    if (gSprites[task->tGlowEffectSpriteId].sState > 1)
-    {
-        task->data[15]++;
-        task->tState++;
-    }
+void PokecenterHealEffect_WaitForSoundAndEnd(struct Task *task) {
+  if (gSprites[task->tGlowEffectSpriteId].sState > 6) {
+    DestroySprite(&gSprites[task->tGlowEffectSpriteId]);
+    FieldEffectActiveListRemove(FLDEFF_POKECENTER_HEAL);
+    DestroyTask(FindTaskIdByFunc(Task_PokecenterHeal));
+  }
 }
 
-void HallOfFameRecordEffect_WaitForBallFlashing(struct Task *task)
-{
-    if (gSprites[task->tGlowEffectSpriteId].sState > 4)
-        task->tState++;
+bool8 FldEff_HallOfFameRecord(void) {
+  u8 nPokemon;
+  struct Task *task;
+
+  nPokemon = CalculatePlayerPartyCount();
+  task = &gTasks[CreateTask(Task_HallOfFameRecord, 0xFF)];
+  task->tNumMons = nPokemon;
+  task->tFirstBallX = 117;
+  task->tFirstBallY = 52;
+  return FALSE;
 }
 
-void HallOfFameRecordEffect_WaitForSoundAndEnd(struct Task *task)
-{
-    if (gSprites[task->tGlowEffectSpriteId].sState > 6)
-    {
-        DestroySprite(&gSprites[task->tGlowEffectSpriteId]);
-        FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD);
-        DestroyTask(FindTaskIdByFunc(Task_HallOfFameRecord));
-    }
+void Task_HallOfFameRecord(u8 taskId) {
+  struct Task *task = &gTasks[taskId];
+  HOF_FUNCS[task->tState](task);
+}
+
+void HallOfFameRecordEffect_Init(struct Task *task) {
+  u8 taskId;
+
+  task->tState++;
+  task->tGlowEffectSpriteId = CreatePokeballGlowSprite(
+      task->tNumMons, task->tFirstBallX, task->tFirstBallY, FALSE);
+
+  taskId = FindTaskIdByFunc(Task_HallOfFameRecord);
+  CreateHofMonitorSprite(taskId, 120, 24, FALSE);
+  CreateHofMonitorSprite(taskId, 40, 8, TRUE);
+  CreateHofMonitorSprite(taskId, 72, 8, TRUE);
+  CreateHofMonitorSprite(taskId, 168, 8, TRUE);
+  CreateHofMonitorSprite(taskId, 200, 8, TRUE);
+}
+
+void HallOfFameRecordEffect_WaitForBallPlacement(struct Task *task) {
+  if (gSprites[task->tGlowEffectSpriteId].sState > 1) {
+    task->data[15]++;
+    task->tState++;
+  }
+}
+
+void HallOfFameRecordEffect_WaitForBallFlashing(struct Task *task) {
+  if (gSprites[task->tGlowEffectSpriteId].sState > 4)
+    task->tState++;
+}
+
+void HallOfFameRecordEffect_WaitForSoundAndEnd(struct Task *task) {
+  if (gSprites[task->tGlowEffectSpriteId].sState > 6) {
+    DestroySprite(&gSprites[task->tGlowEffectSpriteId]);
+    FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD);
+    DestroyTask(FindTaskIdByFunc(Task_HallOfFameRecord));
+  }
 }

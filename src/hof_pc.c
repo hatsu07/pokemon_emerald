@@ -3,10 +3,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-struct PaletteFadeJP
-{
-    u8 bytes[7];
-    u8 flags;
+struct PaletteFadeJP {
+  u8 bytes[7];
+  u8 flags;
 };
 
 extern void (*gFieldCallback)(void);
@@ -21,37 +20,34 @@ void ScriptContext2_Enable(void);
 void Overworld_PlaySpecialMapMusic(void);
 void ScriptMenu_CreatePCMultichoice(void);
 void ScriptMenu_DisplayPCStartupPrompt(void);
-void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targetY, u16 blendColor);
+void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY,
+                            u8 targetY, u16 blendColor);
 u8 CreateTask(void (*func)(u8), u8 priority);
 void DestroyTask(u8 taskId);
 
 void ReshowPCMenuAfterHallOfFamePC(void);
 void Task_WaitForPaletteFade(u8 taskId);
 
-void AccessHallOfFamePC(void)
-{
-    SetMainCallback2(CB2_DoHallOfFamePC);
-    ScriptContext2_Enable();
+void AccessHallOfFamePC(void) {
+  SetMainCallback2(CB2_DoHallOfFamePC);
+  ScriptContext2_Enable();
 }
 
-void ReturnFromHallOfFamePC(void)
-{
-    SetMainCallback2(CB2_ReturnToField);
-    gFieldCallback_JP = ReshowPCMenuAfterHallOfFamePC;
+void ReturnFromHallOfFamePC(void) {
+  SetMainCallback2(CB2_ReturnToField);
+  gFieldCallback_JP = ReshowPCMenuAfterHallOfFamePC;
 }
 
-void ReshowPCMenuAfterHallOfFamePC(void)
-{
-    ScriptContext2_Enable();
-    Overworld_PlaySpecialMapMusic();
-    ScriptMenu_CreatePCMultichoice();
-    ScriptMenu_DisplayPCStartupPrompt();
-    BeginNormalPaletteFade((u32)-1, 0, 16, 0, 0);
-    CreateTask(Task_WaitForPaletteFade, 10);
+void ReshowPCMenuAfterHallOfFamePC(void) {
+  ScriptContext2_Enable();
+  Overworld_PlaySpecialMapMusic();
+  ScriptMenu_CreatePCMultichoice();
+  ScriptMenu_DisplayPCStartupPrompt();
+  BeginNormalPaletteFade((u32)-1, 0, 16, 0, 0);
+  CreateTask(Task_WaitForPaletteFade, 10);
 }
 
-void Task_WaitForPaletteFade(u8 taskId)
-{
-    if (!(gPaletteFade.flags & 0x80))
-        DestroyTask(taskId);
+void Task_WaitForPaletteFade(u8 taskId) {
+  if (!(gPaletteFade.flags & 0x80))
+    DestroyTask(taskId);
 }

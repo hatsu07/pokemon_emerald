@@ -22,29 +22,26 @@ typedef u8 bool8;
 
 typedef void (*TaskFunc)(u8 taskId);
 
-struct Task
-{
-    TaskFunc func;
-    bool8 isActive;
-    u8 prev;
-    u8 next;
-    u8 priority;
-    s16 data[16];
+struct Task {
+  TaskFunc func;
+  bool8 isActive;
+  u8 prev;
+  u8 next;
+  u8 priority;
+  s16 data[16];
 };
 
-struct Pokemon
-{
-    u8 raw[100];
+struct Pokemon {
+  u8 raw[100];
 };
 
-struct PartyMenu
-{
-    u8 padding0[9];
-    s8 slotId;
-    s8 slotId2;
-    u8 action;
-    u16 bagItem;
-    s16 data[2];
+struct PartyMenu {
+  u8 padding0[9];
+  s8 slotId;
+  s8 slotId2;
+  u8 action;
+  u16 bagItem;
+  s16 data[2];
 };
 
 extern struct Task gTasks[];
@@ -61,7 +58,8 @@ extern void AnimatePartySlot(u8 slot, u8 animNum);
 extern void DisplayPartyMenuStdMessage(u32 stringId);
 extern void Task_HandleChooseMonInput(u8 taskId);
 extern void PlaySE(u16 songNum);
-extern void PartyMenuModifyHP(u8 taskId, u8 slot, s8 hpIncrement, s16 hpDifference, TaskFunc task);
+extern void PartyMenuModifyHP(u8 taskId, u8 slot, s8 hpIncrement,
+                              s16 hpDifference, TaskFunc task);
 extern u8 *GetMonNickname(struct Pokemon *mon, u8 *dest);
 extern void StringExpandPlaceholders(u8 *dest, const u8 *src);
 extern u8 DisplayPartyMenuMessage(const u8 *str, bool8 keepOpen);
@@ -75,97 +73,93 @@ void Task_DisplaySoftboiledHPRestoredMessage(u8 taskId);
 void Task_FinishSoftboiled(u8 taskId);
 void CantUseSoftboiledOnMon(u8 taskId);
 
-bool8 SetUpFieldMove_SoftBoiled(void)
-{
-    u16 maxHp;
-    u16 hp;
-    u16 minHp;
+bool8 SetUpFieldMove_SoftBoiled(void) {
+  u16 maxHp;
+  u16 hp;
+  u16 minHp;
 
-    maxHp = GetMonData(&gPlayerParty[GetCursorSelectionMonId()], MON_DATA_MAX_HP);
-    hp = GetMonData(&gPlayerParty[GetCursorSelectionMonId()], MON_DATA_HP);
+  maxHp = GetMonData(&gPlayerParty[GetCursorSelectionMonId()], MON_DATA_MAX_HP);
+  hp = GetMonData(&gPlayerParty[GetCursorSelectionMonId()], MON_DATA_HP);
 
-    minHp = (maxHp / 5);
-    if (hp > minHp)
-        return TRUE;
-    return FALSE;
+  minHp = (maxHp / 5);
+  if (hp > minHp)
+    return TRUE;
+  return FALSE;
 }
 
-void ChooseMonForSoftboiled(u8 taskId)
-{
-    gPartyMenu.action = PARTY_ACTION_SOFTBOILED;
-    gPartyMenu.slotId2 =  gPartyMenu.slotId;
-    AnimatePartySlot(GetCursorSelectionMonId(), 1);
-    DisplayPartyMenuStdMessage(PARTY_MSG_USE_ON_WHICH_MON);
-    gTasks[taskId].func = Task_HandleChooseMonInput;
+void ChooseMonForSoftboiled(u8 taskId) {
+  gPartyMenu.action = PARTY_ACTION_SOFTBOILED;
+  gPartyMenu.slotId2 = gPartyMenu.slotId;
+  AnimatePartySlot(GetCursorSelectionMonId(), 1);
+  DisplayPartyMenuStdMessage(PARTY_MSG_USE_ON_WHICH_MON);
+  gTasks[taskId].func = Task_HandleChooseMonInput;
 }
 
-void Task_TryUseSoftboiledOnPartyMon(u8 taskId)
-{
-    u16 hp;
+void Task_TryUseSoftboiledOnPartyMon(u8 taskId) {
+  u16 hp;
 
-    u8 userPartyId = gPartyMenu.slotId;
-    u8 recipientPartyId = gPartyMenu.slotId2;
-    if(recipientPartyId > PARTY_SIZE)
-    {
-        gPartyMenu.action = 0;
-        DisplayPartyMenuStdMessage(PARTY_MSG_CHOOSE_MON);
-        gTasks[taskId].func = Task_HandleChooseMonInput;
-        return;
-    }
-
-    hp = GetMonData(&gPlayerParty[recipientPartyId], MON_DATA_HP);
-    if(hp == 0 || userPartyId == recipientPartyId || GetMonData(&gPlayerParty[recipientPartyId], MON_DATA_MAX_HP) == hp)
-    {
-        CantUseSoftboiledOnMon(taskId);
-        return;
-    }
-
-    // Take away Softboiled user's health first (-1)
-    PlaySE(SE_USE_ITEM);
-    PartyMenuModifyHP(taskId, userPartyId, -1, GetMonData(&gPlayerParty[userPartyId], MON_DATA_MAX_HP)/5, Task_SoftboiledRestoreHealth);
-}
-
-void Task_SoftboiledRestoreHealth(u8 taskId)
-{
-    PlaySE(SE_USE_ITEM);
-    PartyMenuModifyHP(taskId, gPartyMenu.slotId2, 1, GetMonData(&gPlayerParty[gPartyMenu.slotId], MON_DATA_MAX_HP)/5, Task_DisplaySoftboiledHPRestoredMessage);
-}
-
-void Task_DisplaySoftboiledHPRestoredMessage(u8 taskId)
-{
-    GetMonNickname(&gPlayerParty[gPartyMenu.slotId2], gStringVar1);
-    StringExpandPlaceholders(gStringVar4, gText_PkmnHPRestoredByVar2);
-    DisplayPartyMenuMessage(gStringVar4, FALSE);
-    ScheduleBgCopyTilemapToVram(2);
-    gTasks[taskId].func = Task_FinishSoftboiled;
-}
-
-void Task_FinishSoftboiled(u8 taskId)
-{
-    if(IsPartyMenuTextPrinterActive() == TRUE)
-        return;
+  u8 userPartyId = gPartyMenu.slotId;
+  u8 recipientPartyId = gPartyMenu.slotId2;
+  if (recipientPartyId > PARTY_SIZE) {
     gPartyMenu.action = 0;
-    AnimatePartySlot(gPartyMenu.slotId, 0);
-    gPartyMenu.slotId = gPartyMenu.slotId2;
-    AnimatePartySlot(gPartyMenu.slotId2, 1);
-    ClearStdWindowAndFrameToTransparent(6, FALSE);
-    ClearWindowTilemap(6);
     DisplayPartyMenuStdMessage(PARTY_MSG_CHOOSE_MON);
     gTasks[taskId].func = Task_HandleChooseMonInput;
+    return;
+  }
+
+  hp = GetMonData(&gPlayerParty[recipientPartyId], MON_DATA_HP);
+  if (hp == 0 || userPartyId == recipientPartyId ||
+      GetMonData(&gPlayerParty[recipientPartyId], MON_DATA_MAX_HP) == hp) {
+    CantUseSoftboiledOnMon(taskId);
+    return;
+  }
+
+  // Take away Softboiled user's health first (-1)
+  PlaySE(SE_USE_ITEM);
+  PartyMenuModifyHP(taskId, userPartyId, -1,
+                    GetMonData(&gPlayerParty[userPartyId], MON_DATA_MAX_HP) / 5,
+                    Task_SoftboiledRestoreHealth);
 }
 
-void Task_ChooseNewMonForSoftboiled(u8 taskId)
-{
-    if(IsPartyMenuTextPrinterActive() == TRUE)
-        return;
-    DisplayPartyMenuStdMessage(PARTY_MSG_USE_ON_WHICH_MON);
-    gTasks[taskId].func = Task_HandleChooseMonInput;
+void Task_SoftboiledRestoreHealth(u8 taskId) {
+  PlaySE(SE_USE_ITEM);
+  PartyMenuModifyHP(
+      taskId, gPartyMenu.slotId2, 1,
+      GetMonData(&gPlayerParty[gPartyMenu.slotId], MON_DATA_MAX_HP) / 5,
+      Task_DisplaySoftboiledHPRestoredMessage);
 }
 
-void CantUseSoftboiledOnMon(u8 taskId)
-{
-    PlaySE(SE_SELECT);
-    DisplayPartyMenuMessage(gText_CantBeUsedOnPkmn, FALSE);
-    ScheduleBgCopyTilemapToVram(2);
-    gTasks[taskId].func = Task_ChooseNewMonForSoftboiled;
+void Task_DisplaySoftboiledHPRestoredMessage(u8 taskId) {
+  GetMonNickname(&gPlayerParty[gPartyMenu.slotId2], gStringVar1);
+  StringExpandPlaceholders(gStringVar4, gText_PkmnHPRestoredByVar2);
+  DisplayPartyMenuMessage(gStringVar4, FALSE);
+  ScheduleBgCopyTilemapToVram(2);
+  gTasks[taskId].func = Task_FinishSoftboiled;
+}
+
+void Task_FinishSoftboiled(u8 taskId) {
+  if (IsPartyMenuTextPrinterActive() == TRUE)
+    return;
+  gPartyMenu.action = 0;
+  AnimatePartySlot(gPartyMenu.slotId, 0);
+  gPartyMenu.slotId = gPartyMenu.slotId2;
+  AnimatePartySlot(gPartyMenu.slotId2, 1);
+  ClearStdWindowAndFrameToTransparent(6, FALSE);
+  ClearWindowTilemap(6);
+  DisplayPartyMenuStdMessage(PARTY_MSG_CHOOSE_MON);
+  gTasks[taskId].func = Task_HandleChooseMonInput;
+}
+
+void Task_ChooseNewMonForSoftboiled(u8 taskId) {
+  if (IsPartyMenuTextPrinterActive() == TRUE)
+    return;
+  DisplayPartyMenuStdMessage(PARTY_MSG_USE_ON_WHICH_MON);
+  gTasks[taskId].func = Task_HandleChooseMonInput;
+}
+
+void CantUseSoftboiledOnMon(u8 taskId) {
+  PlaySE(SE_SELECT);
+  DisplayPartyMenuMessage(gText_CantBeUsedOnPkmn, FALSE);
+  ScheduleBgCopyTilemapToVram(2);
+  gTasks[taskId].func = Task_ChooseNewMonForSoftboiled;
 }

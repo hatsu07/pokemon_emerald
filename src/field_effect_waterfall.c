@@ -9,27 +9,24 @@
 struct Task;
 struct ObjectEvent;
 
-typedef bool8 (*WaterfallFieldEffectFunc)(
-    struct Task *task,
-    struct ObjectEvent *objectEvent);
-struct ObjectEvent
-{
-    u8 flags[4];
-    u8 pad04[26];
-    u8 currentMetatileBehavior;
-    u8 pad1F[5];
+typedef bool8 (*WaterfallFieldEffectFunc)(struct Task *task,
+                                          struct ObjectEvent *objectEvent);
+struct ObjectEvent {
+  u8 flags[4];
+  u8 pad04[26];
+  u8 currentMetatileBehavior;
+  u8 pad1F[5];
 };
 
-struct PlayerAvatar
-{
-    u8 flags;
-    u8 transitionFlags;
-    u8 runningState;
-    u8 tileTransitionState;
-    u8 spriteId;
-    u8 objectEventId;
-    u8 preventStep;
-    u8 pad7;
+struct PlayerAvatar {
+  u8 flags;
+  u8 transitionFlags;
+  u8 runningState;
+  u8 tileTransitionState;
+  u8 spriteId;
+  u8 objectEventId;
+  u8 preventStep;
+  u8 pad7;
 };
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
@@ -41,11 +38,10 @@ extern void ScriptContext2_Enable(void);
 extern void ScriptContext2_Disable(void);
 
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *objectEvent);
-extern bool8 ObjectEventClearHeldMovementIfFinished(
-    struct ObjectEvent *objectEvent);
-extern void EventObjectSetHeldMovement(
-    struct ObjectEvent *objectEvent,
-    u8 movementActionId);
+extern bool8
+ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *objectEvent);
+extern void EventObjectSetHeldMovement(struct ObjectEvent *objectEvent,
+                                       u8 movementActionId);
 extern u8 GetWalkSlowMovementAction(u8 direction);
 
 extern u8 FieldEffectStart(u8 id);
@@ -59,102 +55,81 @@ extern bool8 MetatileBehavior_IsWaterfall(u8 metatileBehavior);
 
 bool8 FldEff_UseWaterfall(void);
 void Task_UseWaterfall(u8 taskId);
-bool8 WaterfallFieldEffect_Init(
-    struct Task *task,
-    struct ObjectEvent *objectEvent);
-bool8 WaterfallFieldEffect_ShowMon(
-    struct Task *task,
-    struct ObjectEvent *objectEvent);
-bool8 WaterfallFieldEffect_WaitForShowMon(
-    struct Task *task,
-    struct ObjectEvent *objectEvent);
-bool8 WaterfallFieldEffect_RideUp(
-    struct Task *task,
-    struct ObjectEvent *objectEvent);
-bool8 WaterfallFieldEffect_ContinueRideOrEnd(
-    struct Task *task,
-    struct ObjectEvent *objectEvent);
+bool8 WaterfallFieldEffect_Init(struct Task *task,
+                                struct ObjectEvent *objectEvent);
+bool8 WaterfallFieldEffect_ShowMon(struct Task *task,
+                                   struct ObjectEvent *objectEvent);
+bool8 WaterfallFieldEffect_WaitForShowMon(struct Task *task,
+                                          struct ObjectEvent *objectEvent);
+bool8 WaterfallFieldEffect_RideUp(struct Task *task,
+                                  struct ObjectEvent *objectEvent);
+bool8 WaterfallFieldEffect_ContinueRideOrEnd(struct Task *task,
+                                             struct ObjectEvent *objectEvent);
 
-bool8 FldEff_UseWaterfall(void)
-{
-    u8 taskId;
+bool8 FldEff_UseWaterfall(void) {
+  u8 taskId;
 
-    taskId = CreateTask(Task_UseWaterfall, 0xff);
-    gTasks[taskId].tMonId = gFieldEffectArguments[0];
-    Task_UseWaterfall(taskId);
-    return FALSE;
+  taskId = CreateTask(Task_UseWaterfall, 0xff);
+  gTasks[taskId].tMonId = gFieldEffectArguments[0];
+  Task_UseWaterfall(taskId);
+  return FALSE;
 }
 
-void Task_UseWaterfall(u8 taskId)
-{
-    while (sWaterfallFieldEffectFuncs[gTasks[taskId].tState](
-        &gTasks[taskId],
-        &gObjectEvents[gPlayerAvatar.objectEventId]));
+void Task_UseWaterfall(u8 taskId) {
+  while (sWaterfallFieldEffectFuncs[gTasks[taskId].tState](
+      &gTasks[taskId], &gObjectEvents[gPlayerAvatar.objectEventId]))
+    ;
 }
 
-bool8 WaterfallFieldEffect_Init(
-    struct Task *task,
-    struct ObjectEvent *objectEvent)
-{
-    ScriptContext2_Enable();
-    gPlayerAvatar.preventStep = TRUE;
+bool8 WaterfallFieldEffect_Init(struct Task *task,
+                                struct ObjectEvent *objectEvent) {
+  ScriptContext2_Enable();
+  gPlayerAvatar.preventStep = TRUE;
+  task->tState++;
+  return FALSE;
+}
+
+bool8 WaterfallFieldEffect_ShowMon(struct Task *task,
+                                   struct ObjectEvent *objectEvent) {
+  ScriptContext2_Enable();
+  if (!EventObjectIsMovementOverridden(objectEvent)) {
+    ObjectEventClearHeldMovementIfFinished(objectEvent);
+    gFieldEffectArguments[0] = task->tMonId;
+    FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
     task->tState++;
-    return FALSE;
+  }
+  return FALSE;
 }
 
-bool8 WaterfallFieldEffect_ShowMon(
-    struct Task *task,
-    struct ObjectEvent *objectEvent)
-{
-    ScriptContext2_Enable();
-    if (!EventObjectIsMovementOverridden(objectEvent))
-    {
-        ObjectEventClearHeldMovementIfFinished(objectEvent);
-        gFieldEffectArguments[0] = task->tMonId;
-        FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
-        task->tState++;
-    }
+bool8 WaterfallFieldEffect_WaitForShowMon(struct Task *task,
+                                          struct ObjectEvent *objectEvent) {
+  if (FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON))
     return FALSE;
+
+  task->tState++;
+  return TRUE;
 }
 
-bool8 WaterfallFieldEffect_WaitForShowMon(
-    struct Task *task,
-    struct ObjectEvent *objectEvent)
-{
-    if (FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON))
-        return FALSE;
+bool8 WaterfallFieldEffect_RideUp(struct Task *task,
+                                  struct ObjectEvent *objectEvent) {
+  EventObjectSetHeldMovement(objectEvent, GetWalkSlowMovementAction(DIR_NORTH));
+  task->tState++;
+  return FALSE;
+}
 
-    task->tState++;
+bool8 WaterfallFieldEffect_ContinueRideOrEnd(struct Task *task,
+                                             struct ObjectEvent *objectEvent) {
+  if (!ObjectEventClearHeldMovementIfFinished(objectEvent))
+    return FALSE;
+
+  if (MetatileBehavior_IsWaterfall(objectEvent->currentMetatileBehavior)) {
+    task->tState = 3;
     return TRUE;
-}
+  }
 
-bool8 WaterfallFieldEffect_RideUp(
-    struct Task *task,
-    struct ObjectEvent *objectEvent)
-{
-    EventObjectSetHeldMovement(
-        objectEvent,
-        GetWalkSlowMovementAction(DIR_NORTH));
-    task->tState++;
-    return FALSE;
-}
-
-bool8 WaterfallFieldEffect_ContinueRideOrEnd(
-    struct Task *task,
-    struct ObjectEvent *objectEvent)
-{
-    if (!ObjectEventClearHeldMovementIfFinished(objectEvent))
-        return FALSE;
-
-    if (MetatileBehavior_IsWaterfall(objectEvent->currentMetatileBehavior))
-    {
-        task->tState = 3;
-        return TRUE;
-    }
-
-    ScriptContext2_Disable();
-    gPlayerAvatar.preventStep = FALSE;
-    DestroyTask(FindTaskIdByFunc(Task_UseWaterfall));
-    FieldEffectActiveListRemove(FLDEFF_USE_WATERFALL);
-    return FALSE;
+  ScriptContext2_Disable();
+  gPlayerAvatar.preventStep = FALSE;
+  DestroyTask(FindTaskIdByFunc(Task_UseWaterfall));
+  FieldEffectActiveListRemove(FLDEFF_USE_WATERFALL);
+  return FALSE;
 }

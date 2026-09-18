@@ -1,8 +1,8 @@
 #ifndef GUARD_SCANLINE_EFFECT_H
 #define GUARD_SCANLINE_EFFECT_H
 
-#include "global.h"
 #include "gba.h"
+#include "global.h"
 #include "task.h"
 
 #define SCANLINE_EFFECT_DMACNT_16BIT 0xA2600001
@@ -16,27 +16,25 @@
 #define SCANLINE_EFFECT_REG_BG3HOFS 12
 #define SCANLINE_EFFECT_REG_BG3VOFS 14
 
-struct ScanlineEffect
-{
-    void *dmaSrcBuffers[2];
-    void *dmaDest;
-    u32 dmaControl;
-    void (*setFirstScanlineReg)(void);
-    u8 srcBuffer;
-    u8 state;
-    u8 unused16;
-    u8 unused17;
-    u8 waveTaskId;
-    u8 pad19[3];
+struct ScanlineEffect {
+  void *dmaSrcBuffers[2];
+  void *dmaDest;
+  u32 dmaControl;
+  void (*setFirstScanlineReg)(void);
+  u8 srcBuffer;
+  u8 state;
+  u8 unused16;
+  u8 unused17;
+  u8 waveTaskId;
+  u8 pad19[3];
 };
 
-struct ScanlineEffectParams
-{
-    void *dmaDest;
-    u32 dmaControl;
-    u8 initState;
-    u8 unused9;
-    u16 padA;
+struct ScanlineEffectParams {
+  void *dmaDest;
+  u32 dmaControl;
+  u8 initState;
+  u8 unused9;
+  u16 padA;
 };
 
 extern u16 gScanlineEffectRegBuffers[2][0x3C0];
@@ -58,13 +56,8 @@ void ScanlineEffect_Stop(void);
 void ScanlineEffect_Clear(void);
 void ScanlineEffect_SetParams(struct ScanlineEffectParams params);
 void ScanlineEffect_InitHBlankDmaTransfer(void);
-u8 ScanlineEffect_InitWave(
-    u8 startLine,
-    u8 endLine,
-    u8 frequency,
-    u8 amplitude,
-    u8 delayInterval,
-    u8 regOffset,
-    bool8 applyBattleBgOffsets);
+u8 ScanlineEffect_InitWave(u8 startLine, u8 endLine, u8 frequency, u8 amplitude,
+                           u8 delayInterval, u8 regOffset,
+                           bool8 applyBattleBgOffsets);
 
 #endif

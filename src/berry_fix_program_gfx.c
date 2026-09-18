@@ -5,11 +5,10 @@ typedef unsigned int u32;
 typedef volatile unsigned short vu16;
 
 // きのみ修正プログラムグラフィックエントリ構造体
-struct BerryFixProgramGfxEntry
-{
-    const void *gfx;       // グラフィックデータ
-    const void *tilemap;   // タイルマップデータ
-    const void *palette;   // パレットデータ
+struct BerryFixProgramGfxEntry {
+  const void *gfx;     // グラフィックデータ
+  const void *tilemap; // タイルマップデータ
+  const void *palette; // パレットデータ
 };
 
 extern const struct BerryFixProgramGfxEntry gBerryFixProgramGfxTable[];
@@ -29,18 +28,17 @@ void CpuSet(const void *src, void *dest, u32 mode);
 #define REG_BLDCNT (*(vu16 *)(REG_BASE + 0x50))
 
 // きのみ修正プログラムのグラフィックをロード
-void LoadBerryFixProgramGfx(u32 id)
-{
-    REG_DISPCNT = 0;
-    REG_BG0HOFS = 0;
-    REG_BG0VOFS = 0;
-    REG_BLDCNT = 0;
+void LoadBerryFixProgramGfx(u32 id) {
+  REG_DISPCNT = 0;
+  REG_BG0HOFS = 0;
+  REG_BG0VOFS = 0;
+  REG_BLDCNT = 0;
 
-    // グラフィックデータを展開
-    LZ77UnCompVram(gBerryFixProgramGfxTable[id].gfx, BG_VRAM);
-    LZ77UnCompVram(gBerryFixProgramGfxTable[id].tilemap, (void *)0x0600F800);
-    CpuSet(gBerryFixProgramGfxTable[id].palette, BG_PLTT, 0x100);
+  // グラフィックデータを展開
+  LZ77UnCompVram(gBerryFixProgramGfxTable[id].gfx, BG_VRAM);
+  LZ77UnCompVram(gBerryFixProgramGfxTable[id].tilemap, (void *)0x0600F800);
+  CpuSet(gBerryFixProgramGfxTable[id].palette, BG_PLTT, 0x100);
 
-    REG_BG0CNT = 0x1F00;
-    REG_DISPCNT = 0x0100;
+  REG_BG0CNT = 0x1F00;
+  REG_DISPCNT = 0x0100;
 }

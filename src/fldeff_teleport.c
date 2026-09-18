@@ -9,20 +9,18 @@ typedef unsigned int u32;
 #define FLDEFF_USE_TELEPORT 0x3F
 #define PLAYER_AVATAR_FLAG_ON_FOOT 1
 
-struct MapHeaderJP
-{
-    u8 padding[0x17];
-    u8 mapType;
+struct MapHeaderJP {
+  u8 padding[0x17];
+  u8 mapType;
 };
 
-struct TaskJP
-{
-    void (*func)(u8 taskId);
-    u8 isActive;
-    u8 prev;
-    u8 next;
-    u8 priority;
-    s16 data[16];
+struct TaskJP {
+  void (*func)(u8 taskId);
+  u8 isActive;
+  u8 prev;
+  u8 next;
+  u8 priority;
+  s16 data[16];
 };
 
 extern struct MapHeaderJP gMapHeader;
@@ -47,37 +45,32 @@ void FldEff_TeleportWarpOut(void);
 void FieldCallback_Teleport(void);
 void StartTeleportFieldEffect(void);
 
-u8 SetUpFieldMove_Teleport(void)
-{
-    if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)
-    {
-        gFieldCallback2_JP = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = FieldCallback_Teleport;
-        return TRUE;
-    }
+u8 SetUpFieldMove_Teleport(void) {
+  if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE) {
+    gFieldCallback2_JP = FieldCallback_PrepareFadeInFromMenu;
+    gPostMenuFieldCallback = FieldCallback_Teleport;
+    return TRUE;
+  }
 
-    return FALSE;
+  return FALSE;
 }
 
-void FieldCallback_Teleport(void)
-{
-    Overworld_ResetStateAfterTeleport();
-    FieldEffectStart(FLDEFF_USE_TELEPORT);
-    gFieldEffectArguments[0] = (u32)GetCursorSelectionMonId();
+void FieldCallback_Teleport(void) {
+  Overworld_ResetStateAfterTeleport();
+  FieldEffectStart(FLDEFF_USE_TELEPORT);
+  gFieldEffectArguments[0] = (u32)GetCursorSelectionMonId();
 }
 
-u8 FldEff_UseTeleport(void)
-{
-    u8 taskId = oei_task_add();
+u8 FldEff_UseTeleport(void) {
+  u8 taskId = oei_task_add();
 
-    gTasks_JP[taskId].data[8] = (u32)StartTeleportFieldEffect >> 16;
-    gTasks_JP[taskId].data[9] = (u32)StartTeleportFieldEffect;
-    SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
-    return FALSE;
+  gTasks_JP[taskId].data[8] = (u32)StartTeleportFieldEffect >> 16;
+  gTasks_JP[taskId].data[9] = (u32)StartTeleportFieldEffect;
+  SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
+  return FALSE;
 }
 
-void StartTeleportFieldEffect(void)
-{
-    FieldEffectActiveListRemove(FLDEFF_USE_TELEPORT);
-    FldEff_TeleportWarpOut();
+void StartTeleportFieldEffect(void) {
+  FieldEffectActiveListRemove(FLDEFF_USE_TELEPORT);
+  FldEff_TeleportWarpOut();
 }

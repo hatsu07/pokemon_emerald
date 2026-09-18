@@ -13,49 +13,44 @@ typedef volatile unsigned int vu32;
 #define FLASH_ROM_SIZE_1M 131072
 #define SECTORS_PER_BANK 16
 
-#define REG_IE      (*(vu16 *)0x04000200)
-#define REG_IF      (*(vu16 *)0x04000202)
+#define REG_IE (*(vu16 *)0x04000200)
+#define REG_IF (*(vu16 *)0x04000202)
 #define REG_WAITCNT (*(vu16 *)0x04000204)
-#define REG_IME     (*(vu16 *)0x04000208)
+#define REG_IME (*(vu16 *)0x04000208)
 #define REG_TMCNT_L(timer) (*(vu16 *)(0x04000100 + ((timer) * 4)))
 
 #define INTR_FLAG_TIMER0 0x0008
 #define WAITCNT_SRAM_MASK 0x0003
-#define WAITCNT_SRAM_8    0x0003
+#define WAITCNT_SRAM_8 0x0003
 
-struct FlashSector
-{
-    u32 size;
-    u8 shift;
-    u16 count;
-    u16 top;
+struct FlashSector {
+  u32 size;
+  u8 shift;
+  u16 count;
+  u16 top;
 };
 
-struct FlashType
-{
-    u32 romSize;
-    struct FlashSector sector;
-    u16 wait[2];
-    union
-    {
-        struct
-        {
-            u8 makerId;
-            u8 deviceId;
-        } separate;
-        u16 joined;
-    } ids;
+struct FlashType {
+  u32 romSize;
+  struct FlashSector sector;
+  u16 wait[2];
+  union {
+    struct {
+      u8 makerId;
+      u8 deviceId;
+    } separate;
+    u16 joined;
+  } ids;
 };
 
-struct FlashSetupInfo
-{
-    u16 (*programFlashByte)(u16, u32, u8);
-    u16 (*programFlashSector)(u16, u8 *);
-    u16 (*eraseFlashChip)(void);
-    u16 (*eraseFlashSector)(u16);
-    u16 (*waitForFlashWrite)(u8, u8 *, u8);
-    const u16 *maxTime;
-    struct FlashType type;
+struct FlashSetupInfo {
+  u16 (*programFlashByte)(u16, u32, u8);
+  u16 (*programFlashSector)(u16, u8 *);
+  u16 (*eraseFlashChip)(void);
+  u16 (*eraseFlashSector)(u16);
+  u16 (*waitForFlashWrite)(u8, u8 *, u8);
+  const u16 *maxTime;
+  struct FlashType type;
 };
 
 /* JP baseline storage owners, semanticized from sAgbFlashWork1..14. */

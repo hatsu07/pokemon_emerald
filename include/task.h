@@ -7,14 +7,13 @@
 
 typedef void (*TaskFunc)(u8);
 
-struct Task
-{
-    TaskFunc func;
-    u8 isActive;
-    u8 prev;
-    u8 next;
-    u8 priority;
-    s16 data[16];
+struct Task {
+  TaskFunc func;
+  u8 isActive;
+  u8 prev;
+  u8 next;
+  u8 priority;
+  s16 data[16];
 };
 
 extern struct Task gTasks[16];

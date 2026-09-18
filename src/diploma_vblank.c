@@ -1,6 +1,3 @@
 extern void TransferPlttBuffer(void);
 
-void VBlankCB(void)
-{
-    TransferPlttBuffer();
-}
+void VBlankCB(void) { TransferPlttBuffer(); }

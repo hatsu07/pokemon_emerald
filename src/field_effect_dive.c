@@ -6,24 +6,22 @@
 #define FLDEFF_USE_DIVE 0x2C
 struct Task;
 typedef bool8 (*DiveFieldEffectFunc)(struct Task *task);
-struct ObjectEvent
-{
-    u8 flags[4];
-    u8 pad04[26];
-    u8 currentMetatileBehavior;
-    u8 pad1F[5];
+struct ObjectEvent {
+  u8 flags[4];
+  u8 pad04[26];
+  u8 currentMetatileBehavior;
+  u8 pad1F[5];
 };
 
-struct PlayerAvatar
-{
-    u8 flags;
-    u8 transitionFlags;
-    u8 runningState;
-    u8 tileTransitionState;
-    u8 spriteId;
-    u8 objectEventId;
-    u8 preventStep;
-    u8 pad7;
+struct PlayerAvatar {
+  u8 flags;
+  u8 transitionFlags;
+  u8 runningState;
+  u8 tileTransitionState;
+  u8 spriteId;
+  u8 objectEventId;
+  u8 preventStep;
+  u8 pad7;
 };
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
@@ -47,48 +45,45 @@ bool8 DiveFieldEffect_Init(struct Task *task);
 bool8 DiveFieldEffect_ShowMon(struct Task *task);
 bool8 DiveFieldEffect_TryWarp(struct Task *task);
 
-bool8 FldEff_UseDive(void)
-{
-    u8 taskId;
+bool8 FldEff_UseDive(void) {
+  u8 taskId;
 
-    taskId = CreateTask(Task_UseDive, 0xff);
-    gTasks[taskId].tMonId = gFieldEffectArguments[0];
-    gTasks[taskId].tDiveWarp = gFieldEffectArguments[1];
-    Task_UseDive(taskId);
-    return FALSE;
+  taskId = CreateTask(Task_UseDive, 0xff);
+  gTasks[taskId].tMonId = gFieldEffectArguments[0];
+  gTasks[taskId].tDiveWarp = gFieldEffectArguments[1];
+  Task_UseDive(taskId);
+  return FALSE;
 }
 
-void Task_UseDive(u8 taskId)
-{
-    while (sDiveFieldEffectFuncs[gTasks[taskId].tState](&gTasks[taskId]));
+void Task_UseDive(u8 taskId) {
+  while (sDiveFieldEffectFuncs[gTasks[taskId].tState](&gTasks[taskId]))
+    ;
 }
 
-bool8 DiveFieldEffect_Init(struct Task *task)
-{
-    gPlayerAvatar.preventStep = TRUE;
-    task->tState++;
-    return FALSE;
+bool8 DiveFieldEffect_Init(struct Task *task) {
+  gPlayerAvatar.preventStep = TRUE;
+  task->tState++;
+  return FALSE;
 }
 
-bool8 DiveFieldEffect_ShowMon(struct Task *task)
-{
-    ScriptContext2_Enable();
-    gFieldEffectArguments[0] = task->tMonId;
-    FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
-    task->tState++;
-    return FALSE;
+bool8 DiveFieldEffect_ShowMon(struct Task *task) {
+  ScriptContext2_Enable();
+  gFieldEffectArguments[0] = task->tMonId;
+  FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+  task->tState++;
+  return FALSE;
 }
 
-bool8 DiveFieldEffect_TryWarp(struct Task *task)
-{
-    s16 coords[4];
+bool8 DiveFieldEffect_TryWarp(struct Task *task) {
+  s16 coords[4];
 
-    PlayerGetDestCoords(&coords[0], &coords[1]);
-    if (!FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON))
-    {
-        dive_warp(&coords[0], gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior);
-        DestroyTask(FindTaskIdByFunc(Task_UseDive));
-        FieldEffectActiveListRemove(FLDEFF_USE_DIVE);
-    }
-    return FALSE;
+  PlayerGetDestCoords(&coords[0], &coords[1]);
+  if (!FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON)) {
+    dive_warp(
+        &coords[0],
+        gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior);
+    DestroyTask(FindTaskIdByFunc(Task_UseDive));
+    FieldEffectActiveListRemove(FLDEFF_USE_DIVE);
+  }
+  return FALSE;
 }

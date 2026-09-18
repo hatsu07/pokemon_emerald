@@ -9,32 +9,28 @@ typedef unsigned int u32;
 #define ITEM_LIST_END 0xFFFF
 #define ITEMS_COUNT 0x179
 
-struct SpriteSheetJP
-{
-    const void *data;
-    u16 size;
-    u16 tag;
+struct SpriteSheetJP {
+  const void *data;
+  u16 size;
+  u16 tag;
 };
 
-struct CompressedSpritePaletteJP
-{
-    const void *data;
-    u16 tag;
-    u16 padding;
+struct CompressedSpritePaletteJP {
+  const void *data;
+  u16 tag;
+  u16 padding;
 };
 
-struct SpriteTemplateJP
-{
-    u16 tileTag;
-    u16 paletteTag;
-    u8 rest[20];
+struct SpriteTemplateJP {
+  u16 tileTag;
+  u16 paletteTag;
+  u8 rest[20];
 };
 
 extern u8 *gItemIconDecompressionBuffer;
 extern u8 *gItemIcon4x4Buffer;
 extern const void *const gItemIconTable[][2];
 extern const struct SpriteTemplateJP gItemIconSpriteTemplate_JP;
-
 
 void *Alloc(u32 size);
 void *AllocZeroed(u32 size);
@@ -43,122 +39,115 @@ void CpuSet(const void *src, void *dest, u32 control);
 void LZDecompressVram(const void *src, void *dest);
 u16 LoadSpriteSheet(const struct SpriteSheetJP *sheet);
 u8 LoadCompressedSpritePalette(const struct CompressedSpritePaletteJP *palette);
-u8 CreateSprite(const struct SpriteTemplateJP *template, s16 x, s16 y, u8 subpriority);
+u8 CreateSprite(const struct SpriteTemplateJP *template, s16 x, s16 y,
+                u8 subpriority);
 
 const void *GetItemIconPicOrPalette(u16 itemId, u8 which);
 
-u8 AllocItemIconTemporaryBuffers(void)
-{
-    gItemIconDecompressionBuffer = Alloc(0x120);
-    if (gItemIconDecompressionBuffer == 0)
-        return FALSE;
+u8 AllocItemIconTemporaryBuffers(void) {
+  gItemIconDecompressionBuffer = Alloc(0x120);
+  if (gItemIconDecompressionBuffer == 0)
+    return FALSE;
 
-    gItemIcon4x4Buffer = AllocZeroed(0x200);
-    if (gItemIcon4x4Buffer == 0)
-    {
-        Free(gItemIconDecompressionBuffer);
-        return FALSE;
-    }
-
-    return TRUE;
-}
-
-void FreeItemIconTemporaryBuffers(void)
-{
+  gItemIcon4x4Buffer = AllocZeroed(0x200);
+  if (gItemIcon4x4Buffer == 0) {
     Free(gItemIconDecompressionBuffer);
-    Free(gItemIcon4x4Buffer);
+    return FALSE;
+  }
+
+  return TRUE;
 }
 
-void CopyItemIconPicTo4x4Buffer(const void *src, void *dest)
-{
-    u8 i;
-
-    for (i = 0; i < 3; i++)
-        CpuSet((const u8 *)src + i * 96, (u8 *)dest + i * 128, 0x30);
+void FreeItemIconTemporaryBuffers(void) {
+  Free(gItemIconDecompressionBuffer);
+  Free(gItemIcon4x4Buffer);
 }
 
-u8 AddItemIconSprite(u16 tilesTag, u16 paletteTag, u16 itemId)
-{
-    if (!AllocItemIconTemporaryBuffers())
-    {
-        return MAX_SPRITES;
-    }
-    else
-    {
-        u8 spriteId;
-        struct SpriteSheetJP spriteSheet;
-        struct CompressedSpritePaletteJP spritePalette;
-        struct SpriteTemplateJP *spriteTemplate;
+void CopyItemIconPicTo4x4Buffer(const void *src, void *dest) {
+  u8 i;
 
-        LZDecompressVram(GetItemIconPicOrPalette(itemId, 0), gItemIconDecompressionBuffer);
-        CopyItemIconPicTo4x4Buffer(gItemIconDecompressionBuffer, gItemIcon4x4Buffer);
-
-        spriteSheet.data = gItemIcon4x4Buffer;
-        spriteSheet.size = 0x200;
-        spriteSheet.tag = tilesTag;
-        LoadSpriteSheet(&spriteSheet);
-
-        spritePalette.data = GetItemIconPicOrPalette(itemId, 1);
-        spritePalette.tag = paletteTag;
-        LoadCompressedSpritePalette(&spritePalette);
-
-        spriteTemplate = Alloc(0x18);
-        CpuSet(&gItemIconSpriteTemplate_JP, spriteTemplate, 0xC);
-        spriteTemplate->tileTag = tilesTag;
-        spriteTemplate->paletteTag = paletteTag;
-        spriteId = CreateSprite(spriteTemplate, 0, 0, 0);
-
-        FreeItemIconTemporaryBuffers();
-        Free(spriteTemplate);
-
-        return spriteId;
-    }
+  for (i = 0; i < 3; i++)
+    CpuSet((const u8 *)src + i * 96, (u8 *)dest + i * 128, 0x30);
 }
 
-u8 AddCustomItemIconSprite(const struct SpriteTemplateJP *customSpriteTemplate, u16 tilesTag, u16 paletteTag, u16 itemId)
-{
-    if (!AllocItemIconTemporaryBuffers())
-    {
-        return MAX_SPRITES;
-    }
-    else
-    {
-        u8 spriteId;
-        struct SpriteSheetJP spriteSheet;
-        struct CompressedSpritePaletteJP spritePalette;
-        struct SpriteTemplateJP *spriteTemplate;
+u8 AddItemIconSprite(u16 tilesTag, u16 paletteTag, u16 itemId) {
+  if (!AllocItemIconTemporaryBuffers()) {
+    return MAX_SPRITES;
+  } else {
+    u8 spriteId;
+    struct SpriteSheetJP spriteSheet;
+    struct CompressedSpritePaletteJP spritePalette;
+    struct SpriteTemplateJP *spriteTemplate;
 
-        LZDecompressVram(GetItemIconPicOrPalette(itemId, 0), gItemIconDecompressionBuffer);
-        CopyItemIconPicTo4x4Buffer(gItemIconDecompressionBuffer, gItemIcon4x4Buffer);
+    LZDecompressVram(GetItemIconPicOrPalette(itemId, 0),
+                     gItemIconDecompressionBuffer);
+    CopyItemIconPicTo4x4Buffer(gItemIconDecompressionBuffer,
+                               gItemIcon4x4Buffer);
 
-        spriteSheet.data = gItemIcon4x4Buffer;
-        spriteSheet.size = 0x200;
-        spriteSheet.tag = tilesTag;
-        LoadSpriteSheet(&spriteSheet);
+    spriteSheet.data = gItemIcon4x4Buffer;
+    spriteSheet.size = 0x200;
+    spriteSheet.tag = tilesTag;
+    LoadSpriteSheet(&spriteSheet);
 
-        spritePalette.data = GetItemIconPicOrPalette(itemId, 1);
-        spritePalette.tag = paletteTag;
-        LoadCompressedSpritePalette(&spritePalette);
+    spritePalette.data = GetItemIconPicOrPalette(itemId, 1);
+    spritePalette.tag = paletteTag;
+    LoadCompressedSpritePalette(&spritePalette);
 
-        spriteTemplate = Alloc(0x18);
-        CpuSet(customSpriteTemplate, spriteTemplate, 0xC);
-        spriteTemplate->tileTag = tilesTag;
-        spriteTemplate->paletteTag = paletteTag;
-        spriteId = CreateSprite(spriteTemplate, 0, 0, 0);
+    spriteTemplate = Alloc(0x18);
+    CpuSet(&gItemIconSpriteTemplate_JP, spriteTemplate, 0xC);
+    spriteTemplate->tileTag = tilesTag;
+    spriteTemplate->paletteTag = paletteTag;
+    spriteId = CreateSprite(spriteTemplate, 0, 0, 0);
 
-        FreeItemIconTemporaryBuffers();
-        Free(spriteTemplate);
+    FreeItemIconTemporaryBuffers();
+    Free(spriteTemplate);
 
-        return spriteId;
-    }
+    return spriteId;
+  }
 }
 
-const void *GetItemIconPicOrPalette(u16 itemId, u8 which)
-{
-    if (itemId == ITEM_LIST_END)
-        itemId = ITEMS_COUNT;
-    else if (itemId >= ITEMS_COUNT)
-        itemId = 0;
+u8 AddCustomItemIconSprite(const struct SpriteTemplateJP *customSpriteTemplate,
+                           u16 tilesTag, u16 paletteTag, u16 itemId) {
+  if (!AllocItemIconTemporaryBuffers()) {
+    return MAX_SPRITES;
+  } else {
+    u8 spriteId;
+    struct SpriteSheetJP spriteSheet;
+    struct CompressedSpritePaletteJP spritePalette;
+    struct SpriteTemplateJP *spriteTemplate;
 
-    return gItemIconTable[itemId][which];
+    LZDecompressVram(GetItemIconPicOrPalette(itemId, 0),
+                     gItemIconDecompressionBuffer);
+    CopyItemIconPicTo4x4Buffer(gItemIconDecompressionBuffer,
+                               gItemIcon4x4Buffer);
+
+    spriteSheet.data = gItemIcon4x4Buffer;
+    spriteSheet.size = 0x200;
+    spriteSheet.tag = tilesTag;
+    LoadSpriteSheet(&spriteSheet);
+
+    spritePalette.data = GetItemIconPicOrPalette(itemId, 1);
+    spritePalette.tag = paletteTag;
+    LoadCompressedSpritePalette(&spritePalette);
+
+    spriteTemplate = Alloc(0x18);
+    CpuSet(customSpriteTemplate, spriteTemplate, 0xC);
+    spriteTemplate->tileTag = tilesTag;
+    spriteTemplate->paletteTag = paletteTag;
+    spriteId = CreateSprite(spriteTemplate, 0, 0, 0);
+
+    FreeItemIconTemporaryBuffers();
+    Free(spriteTemplate);
+
+    return spriteId;
+  }
+}
+
+const void *GetItemIconPicOrPalette(u16 itemId, u8 which) {
+  if (itemId == ITEM_LIST_END)
+    itemId = ITEMS_COUNT;
+  else if (itemId >= ITEMS_COUNT)
+    itemId = 0;
+
+  return gItemIconTable[itemId][which];
 }

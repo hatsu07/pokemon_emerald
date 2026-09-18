@@ -3,37 +3,34 @@
 typedef unsigned int bool32;
 #define DISPLAY_HEIGHT 160
 #define DISPLAY_WIDTH 240
-struct ConfettiUtil
-{
-    struct OamData oam;
-    s16 x;
-    s16 y;
-    s16 xDelta;
-    s16 yDelta;
-    u16 tileTag;
-    u16 palTag;
-    u16 tileNum;
-    u8 id;
-    u8 filler;
-    u8 animNum;
-    u8 active:1;
-    u8 allowUpdates:1;
-    u8 dummied:1;
-    u8 priority:2;
-    s16 data[8];
-    void (*callback)(struct ConfettiUtil *);
+struct ConfettiUtil {
+  struct OamData oam;
+  s16 x;
+  s16 y;
+  s16 xDelta;
+  s16 yDelta;
+  u16 tileTag;
+  u16 palTag;
+  u16 tileNum;
+  u8 id;
+  u8 filler;
+  u8 animNum;
+  u8 active : 1;
+  u8 allowUpdates : 1;
+  u8 dummied : 1;
+  u8 priority : 2;
+  s16 data[8];
+  void (*callback)(struct ConfettiUtil *);
 };
 
-struct ConfettiUtilWork
-{
-    u8 count;
-    struct ConfettiUtil *array;
+struct ConfettiUtilWork {
+  u8 count;
+  struct ConfettiUtil *array;
 };
 
-struct Main_JP_Confetti
-{
-    u8 filler[0x38];
-    struct OamData oamBuffer[128];
+struct Main_JP_Confetti {
+  u8 filler[0x38];
+  struct OamData oamBuffer[128];
 };
 
 extern struct ConfettiUtilWork *sConfettiWork;
@@ -51,178 +48,167 @@ extern u8 GetTilesPerImage(u8 shape, u8 size);
 
 u8 SetAnimAndTileNum(u8 *entry, u8 animNum);
 
-bool32 ConfettiUtil_Init(u8 count)
-{
-    u8 i = 0;
+bool32 ConfettiUtil_Init(u8 count) {
+  u8 i = 0;
 
-    if (count == 0)
-        return FALSE;
-    if (count > 64)
-        count = 64;
+  if (count == 0)
+    return FALSE;
+  if (count > 64)
+    count = 64;
 
-    sConfettiWork = AllocZeroed(sizeof(*sConfettiWork));
-    if (sConfettiWork == NULL)
-        return FALSE;
+  sConfettiWork = AllocZeroed(sizeof(*sConfettiWork));
+  if (sConfettiWork == NULL)
+    return FALSE;
 
-    sConfettiWork->array = AllocZeroed(count * sizeof(struct ConfettiUtil));
-    if (sConfettiWork->array == NULL)
-    {
-        Free(sConfettiWork);
-        sConfettiWork = NULL;
-        return FALSE;
-    }
-
-    sConfettiWork->count = count;
-    for (i = 0; i < count; i++)
-    {
-        memcpy(&sConfettiWork->array[i].oam, &gDummyOamData, sizeof(struct OamData));
-        sConfettiWork->array[i].dummied = TRUE;
-    }
-
-    return TRUE;
-}
-
-bool32 ConfettiUtil_Free(void)
-{
-    u8 i = 0;
-
-    if (sConfettiWork == NULL)
-        return FALSE;
-
-    for (i = 0; i < sConfettiWork->count; i++)
-        memcpy(&sMainRuntimeWork6[i], &gDummyOamData, sizeof(struct OamData));
-
-    memset(sConfettiWork->array, 0, sConfettiWork->count * sizeof(struct ConfettiUtil));
-    Free(sConfettiWork->array);
-    sConfettiWork->array = NULL;
-    memset(sConfettiWork, 0, sizeof(*sConfettiWork));
+  sConfettiWork->array = AllocZeroed(count * sizeof(struct ConfettiUtil));
+  if (sConfettiWork->array == NULL) {
     Free(sConfettiWork);
     sConfettiWork = NULL;
+    return FALSE;
+  }
 
-    return TRUE;
+  sConfettiWork->count = count;
+  for (i = 0; i < count; i++) {
+    memcpy(&sConfettiWork->array[i].oam, &gDummyOamData,
+           sizeof(struct OamData));
+    sConfettiWork->array[i].dummied = TRUE;
+  }
+
+  return TRUE;
 }
 
-bool32 ConfettiUtil_Update(void)
-{
-    u8 i = 0;
+bool32 ConfettiUtil_Free(void) {
+  u8 i = 0;
 
-    if (sConfettiWork == NULL || sConfettiWork->array == NULL)
-        return FALSE;
+  if (sConfettiWork == NULL)
+    return FALSE;
 
-    for (i = 0; i < sConfettiWork->count; i++)
-    {
-        if (sConfettiWork->array[i].active && sConfettiWork->array[i].allowUpdates)
-        {
-            if (sConfettiWork->array[i].callback != NULL)
-                sConfettiWork->array[i].callback(&sConfettiWork->array[i]);
+  for (i = 0; i < sConfettiWork->count; i++)
+    memcpy(&sMainRuntimeWork6[i], &gDummyOamData, sizeof(struct OamData));
 
-            if (sConfettiWork->array[i].dummied)
-            {
-                memcpy(&sMainRuntimeWork6[i], &gDummyOamData, sizeof(struct OamData));
-            }
-            else
-            {
-                sConfettiWork->array[i].oam.y = sConfettiWork->array[i].y + sConfettiWork->array[i].yDelta;
-                sConfettiWork->array[i].oam.x = sConfettiWork->array[i].x + sConfettiWork->array[i].xDelta;
-                sConfettiWork->array[i].oam.priority = sConfettiWork->array[i].priority;
-                sConfettiWork->array[i].oam.tileNum = sConfettiWork->array[i].tileNum;
-                memcpy(&sMainRuntimeWork6[i], &sConfettiWork->array[i], sizeof(struct OamData));
-            }
-        }
+  memset(sConfettiWork->array, 0,
+         sConfettiWork->count * sizeof(struct ConfettiUtil));
+  Free(sConfettiWork->array);
+  sConfettiWork->array = NULL;
+  memset(sConfettiWork, 0, sizeof(*sConfettiWork));
+  Free(sConfettiWork);
+  sConfettiWork = NULL;
+
+  return TRUE;
+}
+
+bool32 ConfettiUtil_Update(void) {
+  u8 i = 0;
+
+  if (sConfettiWork == NULL || sConfettiWork->array == NULL)
+    return FALSE;
+
+  for (i = 0; i < sConfettiWork->count; i++) {
+    if (sConfettiWork->array[i].active &&
+        sConfettiWork->array[i].allowUpdates) {
+      if (sConfettiWork->array[i].callback != NULL)
+        sConfettiWork->array[i].callback(&sConfettiWork->array[i]);
+
+      if (sConfettiWork->array[i].dummied) {
+        memcpy(&sMainRuntimeWork6[i], &gDummyOamData, sizeof(struct OamData));
+      } else {
+        sConfettiWork->array[i].oam.y =
+            sConfettiWork->array[i].y + sConfettiWork->array[i].yDelta;
+        sConfettiWork->array[i].oam.x =
+            sConfettiWork->array[i].x + sConfettiWork->array[i].xDelta;
+        sConfettiWork->array[i].oam.priority = sConfettiWork->array[i].priority;
+        sConfettiWork->array[i].oam.tileNum = sConfettiWork->array[i].tileNum;
+        memcpy(&sMainRuntimeWork6[i], &sConfettiWork->array[i],
+               sizeof(struct OamData));
+      }
     }
+  }
 
-    return TRUE;
+  return TRUE;
 }
 
-u8 SetAnimAndTileNum(u8 *entry, u8 animNum)
-{
-    u16 tileStart;
+u8 SetAnimAndTileNum(u8 *entry, u8 animNum) {
+  u16 tileStart;
 
-    if (entry == 0)
-        return 0;
+  if (entry == 0)
+    return 0;
 
-    tileStart = GetSpriteTileStartByTag(*(u16 *)(entry + 16));
-    if (tileStart == 0xFFFF)
-        return 0;
+  tileStart = GetSpriteTileStartByTag(*(u16 *)(entry + 16));
+  if (tileStart == 0xFFFF)
+    return 0;
 
-    entry[24] = animNum;
-    *(u16 *)(entry + 20) =
-        tileStart + animNum * GetTilesPerImage(entry[1] >> 6, entry[3] >> 6);
+  entry[24] = animNum;
+  *(u16 *)(entry + 20) =
+      tileStart + animNum * GetTilesPerImage(entry[1] >> 6, entry[3] >> 6);
 
-    return 1;
+  return 1;
 }
 
-u8 ConfettiUtil_SetCallback(u8 id, void (*func)(struct ConfettiUtil *))
-{
-    if (sConfettiWork == NULL || id >= sConfettiWork->count)
-        return 0xFF;
-    else if (!sConfettiWork->array[id].active)
-        return 0xFF;
+u8 ConfettiUtil_SetCallback(u8 id, void (*func)(struct ConfettiUtil *)) {
+  if (sConfettiWork == NULL || id >= sConfettiWork->count)
+    return 0xFF;
+  else if (!sConfettiWork->array[id].active)
+    return 0xFF;
 
-    sConfettiWork->array[id].callback = func;
-    return id;
+  sConfettiWork->array[id].callback = func;
+  return id;
 }
 
-u8 ConfettiUtil_SetData(u8 id, u8 dataArrayId, s16 dataValue)
-{
-    if (sConfettiWork == NULL || id >= sConfettiWork->count)
-        return 0xFF;
-    else if (!sConfettiWork->array[id].active || dataArrayId > 7)
-        return 0xFF;
+u8 ConfettiUtil_SetData(u8 id, u8 dataArrayId, s16 dataValue) {
+  if (sConfettiWork == NULL || id >= sConfettiWork->count)
+    return 0xFF;
+  else if (!sConfettiWork->array[id].active || dataArrayId > 7)
+    return 0xFF;
 
-    sConfettiWork->array[id].data[dataArrayId] = dataValue;
-    return id;
+  sConfettiWork->array[id].data[dataArrayId] = dataValue;
+  return id;
 }
 
-u8 ConfettiUtil_AddNew(const struct OamData *oam, u16 tileTag, u16 palTag, s16 x, s16 y, u8 animNum, u8 priority)
-{
-    struct ConfettiUtil *structPtr = NULL;
-    u8 i;
+u8 ConfettiUtil_AddNew(const struct OamData *oam, u16 tileTag, u16 palTag,
+                       s16 x, s16 y, u8 animNum, u8 priority) {
+  struct ConfettiUtil *structPtr = NULL;
+  u8 i;
 
-    if (sConfettiWork == NULL || oam == NULL)
-        return 0xFF;
+  if (sConfettiWork == NULL || oam == NULL)
+    return 0xFF;
 
-    for (i = 0; i < sConfettiWork->count; i++)
-    {
-        if (!sConfettiWork->array[i].active)
-        {
-            structPtr = &sConfettiWork->array[i];
-            memset(structPtr, 0, sizeof(*structPtr));
-            structPtr->id = i;
-            structPtr->active = TRUE;
-            structPtr->allowUpdates = TRUE;
-            break;
-        }
+  for (i = 0; i < sConfettiWork->count; i++) {
+    if (!sConfettiWork->array[i].active) {
+      structPtr = &sConfettiWork->array[i];
+      memset(structPtr, 0, sizeof(*structPtr));
+      structPtr->id = i;
+      structPtr->active = TRUE;
+      structPtr->allowUpdates = TRUE;
+      break;
     }
+  }
 
-    if (structPtr == NULL)
-        return 0xFF;
+  if (structPtr == NULL)
+    return 0xFF;
 
-    memcpy(&structPtr->oam, oam, sizeof(*oam));
-    structPtr->tileTag = tileTag;
-    structPtr->palTag = palTag;
-    structPtr->x = x;
-    structPtr->y = y;
-    structPtr->oam.paletteNum = IndexOfSpritePaletteTag(palTag);
-    if (priority < 4)
-    {
-        structPtr->priority = priority;
-        structPtr->oam.priority = priority;
-    }
-    SetAnimAndTileNum((u8 *)structPtr, animNum);
+  memcpy(&structPtr->oam, oam, sizeof(*oam));
+  structPtr->tileTag = tileTag;
+  structPtr->palTag = palTag;
+  structPtr->x = x;
+  structPtr->y = y;
+  structPtr->oam.paletteNum = IndexOfSpritePaletteTag(palTag);
+  if (priority < 4) {
+    structPtr->priority = priority;
+    structPtr->oam.priority = priority;
+  }
+  SetAnimAndTileNum((u8 *)structPtr, animNum);
 
-    return structPtr->id;
+  return structPtr->id;
 }
 
-u8 ConfettiUtil_Remove(u8 id)
-{
-    if (sConfettiWork == NULL || !sConfettiWork->array[id].active)
-        return 0xFF;
+u8 ConfettiUtil_Remove(u8 id) {
+  if (sConfettiWork == NULL || !sConfettiWork->array[id].active)
+    return 0xFF;
 
-    memset(&sConfettiWork->array[id], 0, sizeof(struct ConfettiUtil));
-    sConfettiWork->array[id].oam.y = DISPLAY_HEIGHT;
-    sConfettiWork->array[id].oam.x = DISPLAY_WIDTH;
-    sConfettiWork->array[id].dummied = TRUE;
-    memcpy(&sMainRuntimeWork6[id], &gDummyOamData, sizeof(struct OamData));
-    return id;
+  memset(&sConfettiWork->array[id], 0, sizeof(struct ConfettiUtil));
+  sConfettiWork->array[id].oam.y = DISPLAY_HEIGHT;
+  sConfettiWork->array[id].oam.x = DISPLAY_WIDTH;
+  sConfettiWork->array[id].dummied = TRUE;
+  memcpy(&sMainRuntimeWork6[id], &gDummyOamData, sizeof(struct OamData));
+  return id;
 }

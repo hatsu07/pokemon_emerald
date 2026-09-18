@@ -25,29 +25,25 @@ typedef void (*MainCallback)(void);
 #define DISPCNT_OBJ_ON 0x1000
 #define PALETTES_ALL 0xFFFFFFFF
 
-struct BgTemplate
-{
-    u8 data[4];
+struct BgTemplate {
+  u8 data[4];
 };
 
-struct WindowTemplate
-{
-    u8 data[8];
+struct WindowTemplate {
+  u8 data[8];
 };
 
-struct RegionMap
-{
-    u8 filler00[2];
-    u8 mapSecType;
-    u8 filler03;
-    u8 mapSecName[0x880];
+struct RegionMap {
+  u8 filler00[2];
+  u8 mapSecType;
+  u8 filler03;
+  u8 mapSecName[0x880];
 };
 
-struct PaletteFade
-{
-    u8 filler00[7];
-    u8 fillerBits : 7;
-    u8 active : 1;
+struct PaletteFade {
+  u8 filler00[7];
+  u8 fillerBits : 7;
+  u8 active : 1;
 };
 
 extern struct PaletteFade gPaletteFade;
@@ -63,16 +59,11 @@ extern void SetGpuRegBits(u8 regOffset, u16 mask);
 extern void ResetSpriteData(void);
 extern void FreeAllSpritePalettes(void);
 extern void ResetBgsAndClearDma3BusyFlags(u8 mode);
-extern void InitBgsFromTemplates(
-    u8 bgMode,
-    const struct BgTemplate *templates,
-    u8 numTemplates);
+extern void InitBgsFromTemplates(u8 bgMode, const struct BgTemplate *templates,
+                                 u8 numTemplates);
 extern bool8 InitWindows(const struct WindowTemplate *templates);
 extern void DeactivateAllTextPrinters(void);
-extern void LoadUserWindowBorderGfx(
-    u8 windowId,
-    u16 tileStart,
-    u8 paletteNum);
+extern void LoadUserWindowBorderGfx(u8 windowId, u16 tileStart, u8 paletteNum);
 
 extern void LoadOam(void);
 extern void ProcessSpriteCopyRequests(void);
@@ -86,50 +77,35 @@ extern void CreateRegionMapPlayerIcon(u8 a0, u8 a1);
 extern void CreateRegionMapCursor(u8 a0, u8 a1);
 extern void FreeRegionMapIconResources(void);
 
-extern void DrawStdFrameWithCustomTileAndPalette(
-    u8 windowId,
-    bool8 copyToVram,
-    u16 tileNum,
-    u8 paletteNum);
-extern void AddTextPrinterParameterized(
-    u8 windowId,
-    u8 fontId,
-    const u8 *str,
-    u8 x,
-    u8 y,
-    u8 speed,
-    void *callback);
+extern void DrawStdFrameWithCustomTileAndPalette(u8 windowId, bool8 copyToVram,
+                                                 u16 tileNum, u8 paletteNum);
+extern void AddTextPrinterParameterized(u8 windowId, u8 fontId, const u8 *str,
+                                        u8 x, u8 y, u8 speed, void *callback);
 extern void ScheduleBgCopyTilemapToVram(u8 bg);
-extern void BeginNormalPaletteFade(
-    u32 selectedPalettes,
-    s8 delay,
-    u8 startY,
-    u8 targetY,
-    u16 blendColor);
+extern void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY,
+                                   u8 targetY, u16 blendColor);
 extern void ShowBg(u8 bg);
 extern void FreeAllWindowBuffers(void);
 extern void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
 extern void CopyWindowToVram(u8 windowId, u8 mode);
 
-struct FieldRegionMapHandlerCompat
-{
-    MainCallback callback;
-    u32 unused;
-    struct RegionMap regionMap;
-    u16 state;
+struct FieldRegionMapHandlerCompat {
+  MainCallback callback;
+  u32 unused;
+  struct RegionMap regionMap;
+  u16 state;
 };
 
-
-typedef char Check_RegionMapSize[
-    (sizeof(struct RegionMap) == 0x884) ? 1 : -1];
-typedef char Check_HandlerSize[
-    (sizeof(struct FieldRegionMapHandlerCompat) == 0x890) ? 1 : -1];
-typedef char Check_HandlerState[
-    ((u32)&((struct FieldRegionMapHandlerCompat *)0)->state == 0x88C) ? 1 : -1];
-typedef char Check_RegionMapType[
-    ((u32)&((struct RegionMap *)0)->mapSecType == 2) ? 1 : -1];
-typedef char Check_RegionMapName[
-    ((u32)&((struct RegionMap *)0)->mapSecName == 4) ? 1 : -1];
+typedef char Check_RegionMapSize[(sizeof(struct RegionMap) == 0x884) ? 1 : -1];
+typedef char Check_HandlerSize
+    [(sizeof(struct FieldRegionMapHandlerCompat) == 0x890) ? 1 : -1];
+typedef char Check_HandlerState
+    [((u32) & ((struct FieldRegionMapHandlerCompat *)0)->state == 0x88C) ? 1
+                                                                         : -1];
+typedef char Check_RegionMapType
+    [((u32) & ((struct RegionMap *)0)->mapSecType == 2) ? 1 : -1];
+typedef char Check_RegionMapName
+    [((u32) & ((struct RegionMap *)0)->mapSecName == 4) ? 1 : -1];
 
 extern struct FieldRegionMapHandlerCompat *sFieldRegionMapHandler;
 extern const struct BgTemplate sFieldRegionMapBgTemplates[];
@@ -146,125 +122,113 @@ void MCB2_FieldUpdateRegionMap(void);
 void FieldUpdateRegionMap(void);
 void PrintRegionMapSecName(void);
 
-void FieldInitRegionMap(MainCallback callback)
-{
-    SetVBlankCallback(NULL);
-    sFieldRegionMapHandler = Alloc(sizeof(*sFieldRegionMapHandler));
-    sFieldRegionMapHandler->state = 0;
-    sFieldRegionMapHandler->callback = callback;
-    SetMainCallback2(MCB2_InitRegionMapRegisters);
+void FieldInitRegionMap(MainCallback callback) {
+  SetVBlankCallback(NULL);
+  sFieldRegionMapHandler = Alloc(sizeof(*sFieldRegionMapHandler));
+  sFieldRegionMapHandler->state = 0;
+  sFieldRegionMapHandler->callback = callback;
+  SetMainCallback2(MCB2_InitRegionMapRegisters);
 }
 
-void MCB2_InitRegionMapRegisters(void)
-{
-    SetGpuReg(REG_OFFSET_DISPCNT, 0);
-    SetGpuReg(REG_OFFSET_BG0HOFS, 0);
-    SetGpuReg(REG_OFFSET_BG0VOFS, 0);
-    SetGpuReg(REG_OFFSET_BG1HOFS, 0);
-    SetGpuReg(REG_OFFSET_BG1VOFS, 0);
-    SetGpuReg(REG_OFFSET_BG2HOFS, 0);
-    SetGpuReg(REG_OFFSET_BG2VOFS, 0);
-    SetGpuReg(REG_OFFSET_BG3HOFS, 0);
-    SetGpuReg(REG_OFFSET_BG3VOFS, 0);
-    ResetSpriteData();
-    FreeAllSpritePalettes();
-    ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(1, sFieldRegionMapBgTemplates, 2);
-    InitWindows(sFieldRegionMapWindowTemplates);
-    DeactivateAllTextPrinters();
-    LoadUserWindowBorderGfx(0, 0x23, 0xD0);
-    clear_scheduled_bg_copies_to_vram();
-    SetMainCallback2(MCB2_FieldUpdateRegionMap);
-    SetVBlankCallback(VBCB_FieldUpdateRegionMap);
+void MCB2_InitRegionMapRegisters(void) {
+  SetGpuReg(REG_OFFSET_DISPCNT, 0);
+  SetGpuReg(REG_OFFSET_BG0HOFS, 0);
+  SetGpuReg(REG_OFFSET_BG0VOFS, 0);
+  SetGpuReg(REG_OFFSET_BG1HOFS, 0);
+  SetGpuReg(REG_OFFSET_BG1VOFS, 0);
+  SetGpuReg(REG_OFFSET_BG2HOFS, 0);
+  SetGpuReg(REG_OFFSET_BG2VOFS, 0);
+  SetGpuReg(REG_OFFSET_BG3HOFS, 0);
+  SetGpuReg(REG_OFFSET_BG3VOFS, 0);
+  ResetSpriteData();
+  FreeAllSpritePalettes();
+  ResetBgsAndClearDma3BusyFlags(0);
+  InitBgsFromTemplates(1, sFieldRegionMapBgTemplates, 2);
+  InitWindows(sFieldRegionMapWindowTemplates);
+  DeactivateAllTextPrinters();
+  LoadUserWindowBorderGfx(0, 0x23, 0xD0);
+  clear_scheduled_bg_copies_to_vram();
+  SetMainCallback2(MCB2_FieldUpdateRegionMap);
+  SetVBlankCallback(VBCB_FieldUpdateRegionMap);
 }
 
-void VBCB_FieldUpdateRegionMap(void)
-{
-    LoadOam();
-    ProcessSpriteCopyRequests();
-    TransferPlttBuffer();
+void VBCB_FieldUpdateRegionMap(void) {
+  LoadOam();
+  ProcessSpriteCopyRequests();
+  TransferPlttBuffer();
 }
 
-void MCB2_FieldUpdateRegionMap(void)
-{
-    FieldUpdateRegionMap();
-    AnimateSprites();
-    BuildOamBuffer();
-    UpdatePaletteFade();
-    do_scheduled_bg_tilemap_copies_to_vram();
+void MCB2_FieldUpdateRegionMap(void) {
+  FieldUpdateRegionMap();
+  AnimateSprites();
+  BuildOamBuffer();
+  UpdatePaletteFade();
+  do_scheduled_bg_tilemap_copies_to_vram();
 }
 
-void FieldUpdateRegionMap(void)
-{
-    switch (sFieldRegionMapHandler->state)
-    {
-    case 0:
-        InitRegionMap(&sFieldRegionMapHandler->regionMap, FALSE);
-        CreateRegionMapPlayerIcon(0, 0);
-        CreateRegionMapCursor(1, 1);
-        sFieldRegionMapHandler->state++;
-        break;
-    case 1:
-        DrawStdFrameWithCustomTileAndPalette(1, FALSE, 0x23, 0xD);
-        AddTextPrinterParameterized(1, 1, gText_Hoenn, 0, 2, 0, NULL);
-        ScheduleBgCopyTilemapToVram(0);
-        DrawStdFrameWithCustomTileAndPalette(0, FALSE, 0x23, 0xD);
-        PrintRegionMapSecName();
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, 0);
-        sFieldRegionMapHandler->state++;
-        break;
-    case 2:
-        SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
-        ShowBg(0);
-        ShowBg(2);
-        sFieldRegionMapHandler->state++;
-        break;
+void FieldUpdateRegionMap(void) {
+  switch (sFieldRegionMapHandler->state) {
+  case 0:
+    InitRegionMap(&sFieldRegionMapHandler->regionMap, FALSE);
+    CreateRegionMapPlayerIcon(0, 0);
+    CreateRegionMapCursor(1, 1);
+    sFieldRegionMapHandler->state++;
+    break;
+  case 1:
+    DrawStdFrameWithCustomTileAndPalette(1, FALSE, 0x23, 0xD);
+    AddTextPrinterParameterized(1, 1, gText_Hoenn, 0, 2, 0, NULL);
+    ScheduleBgCopyTilemapToVram(0);
+    DrawStdFrameWithCustomTileAndPalette(0, FALSE, 0x23, 0xD);
+    PrintRegionMapSecName();
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, 0);
+    sFieldRegionMapHandler->state++;
+    break;
+  case 2:
+    SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
+    ShowBg(0);
+    ShowBg(2);
+    sFieldRegionMapHandler->state++;
+    break;
+  case 3:
+    if (!gPaletteFade.active)
+      sFieldRegionMapHandler->state++;
+    break;
+  case 4:
+    switch (ProcessRegionMapInput()) {
     case 3:
-        if (!gPaletteFade.active)
-            sFieldRegionMapHandler->state++;
-        break;
+      PrintRegionMapSecName();
+      break;
     case 4:
-        switch (ProcessRegionMapInput())
-        {
-        case 3:
-            PrintRegionMapSecName();
-            break;
-        case 4:
-        case 5:
-            sFieldRegionMapHandler->state++;
-            break;
-        }
-        break;
     case 5:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, 0);
-        sFieldRegionMapHandler->state++;
-        break;
-    case 6:
-        if (!gPaletteFade.active)
-        {
-            FreeRegionMapIconResources();
-            SetMainCallback2(sFieldRegionMapHandler->callback);
-            if (sFieldRegionMapHandler != NULL)
-            {
-                Free(sFieldRegionMapHandler);
-                sFieldRegionMapHandler = NULL;
-            }
-            FreeAllWindowBuffers();
-        }
-        break;
+      sFieldRegionMapHandler->state++;
+      break;
     }
+    break;
+  case 5:
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, 0);
+    sFieldRegionMapHandler->state++;
+    break;
+  case 6:
+    if (!gPaletteFade.active) {
+      FreeRegionMapIconResources();
+      SetMainCallback2(sFieldRegionMapHandler->callback);
+      if (sFieldRegionMapHandler != NULL) {
+        Free(sFieldRegionMapHandler);
+        sFieldRegionMapHandler = NULL;
+      }
+      FreeAllWindowBuffers();
+    }
+    break;
+  }
 }
 
-void PrintRegionMapSecName(void)
-{
-    if (sFieldRegionMapHandler->regionMap.mapSecType != 0)
-    {
-        AddTextPrinterParameterized(0, 1, sFieldRegionMapHandler->regionMap.mapSecName, 0, 2, 0, NULL);
-        ScheduleBgCopyTilemapToVram(0);
-    }
-    else
-    {
-        FillWindowPixelBuffer(0, 0x11);
-        CopyWindowToVram(0, 3);
-    }
+void PrintRegionMapSecName(void) {
+  if (sFieldRegionMapHandler->regionMap.mapSecType != 0) {
+    AddTextPrinterParameterized(
+        0, 1, sFieldRegionMapHandler->regionMap.mapSecName, 0, 2, 0, NULL);
+    ScheduleBgCopyTilemapToVram(0);
+  } else {
+    FillWindowPixelBuffer(0, 0x11);
+    CopyWindowToVram(0, 3);
+  }
 }
