@@ -281,21 +281,12 @@ replace_linker_text_placement(
     "Batch383 mossdeep gym")
 # END MATCHING AGBCC MOSSDEEP GYM HYBRID BATCH383
 
-# BEGIN MATCHING AGBCC PALETTE CONFETTI HYBRID BATCH384
-string(CONCAT PALETTE_CONFETTI_NEW_PLACEMENT
-    "        ${ASM_BUILD_DIR}/palette_confetti_init.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/palette_confetti_free.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/palette_confetti_update.o(.text);\n"
-    "        ${C_BUILD_DIR}/palette_confetti_set_anim.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/palette_confetti_set_callback.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/palette_confetti_set_data.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/palette_confetti_add_new.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/palette_confetti_remove.o(.text);")
+# BEGIN MATCHING AGBCC CONFETTI UTIL BATCH2183
 replace_linker_text_placement(
     palette_confetti_util
-    "${PALETTE_CONFETTI_NEW_PLACEMENT}"
-    "Batch384 palette confetti")
-# END MATCHING AGBCC PALETTE CONFETTI HYBRID BATCH384
+    "${C_BUILD_DIR}/confetti_util.o(.text);"
+    "Batch2183 confetti util")
+# END MATCHING AGBCC CONFETTI UTIL BATCH2183
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT LINK HYBRID BATCH385
 string(CONCAT MYSTERY_GIFT_LINK_NEW_PLACEMENT
