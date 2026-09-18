@@ -1,24 +1,7 @@
 #include "task.h"
+#include "battle_anim_status_sprite_compat.h"
 
-struct SpriteCompat;
-typedef void (*SpriteCallback)(struct SpriteCompat *);
 
-struct SpriteCompat {
-  u8 raw00[0x1C];
-  SpriteCallback callback;
-  s16 x;
-  s16 y;
-  s16 x2;
-  s16 y2;
-  u8 raw28[6];
-  s16 data[8];
-  u8 animEnded : 1;
-  u8 affineAnimEnded : 1;
-  u8 invisible : 1;
-  u8 flagsRest : 5;
-  u8 raw3F[4];
-  u8 subpriority;
-};
 
 
 #define REG_OFFSET_BLDCNT 0x50
@@ -33,7 +16,7 @@ struct SpriteCompat {
 #define OBJ_PLTT_OFFSET 0x100
 #define OBJ_PLTT_ID(n) (OBJ_PLTT_OFFSET + PLTT_ID(n))
 
-extern struct SpriteCompat gSprites[];
+extern struct BattleAnimStatusSpriteCompat gSprites[];
 extern u8 gBattleAnimTarget;
 extern u16 gPlttBufferFaded[];
 
@@ -45,11 +28,11 @@ extern bool8 IsContest(void);
 extern void SetGpuReg(u8 regOffset, u16 value);
 extern u8 CreateSprite(const void *template, s16 x, s16 y, u8 subpriority);
 extern u16 GetSpriteTileStartByTag(u16 tag);
-extern void SetSubspriteTables(struct SpriteCompat *sprite,
+extern void SetSubspriteTables(struct BattleAnimStatusSpriteCompat *sprite,
                                const void *subspriteTables);
 extern u8 IndexOfSpritePaletteTag(u16 tag);
-extern void FreeSpriteOamMatrix(struct SpriteCompat *sprite);
-extern void DestroySprite(struct SpriteCompat *sprite);
+extern void FreeSpriteOamMatrix(struct BattleAnimStatusSpriteCompat *sprite);
+extern void DestroySprite(struct BattleAnimStatusSpriteCompat *sprite);
 extern void DestroyAnimVisualTask(u8 taskId);
 
 void AnimTask_FrozenIceCube_Step1(u8 taskId);
