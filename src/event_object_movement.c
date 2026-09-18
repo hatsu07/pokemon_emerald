@@ -8073,11 +8073,7 @@ u8 FindLockedObjectEventIndex(struct ObjectEvent *objectEvent) {
 }
 #endif /* EVENT_OBJECT_MOVEMENT_LOCK_ANIM */
 #if defined(EVENT_OBJECT_MOVEMENT_LEVITATE_TASK)
-// 基本型定義
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
+#include "task.h"
 
 // オブジェクトイベント構造体
 struct ObjectEvent {
@@ -8095,18 +8091,11 @@ struct Sprite {
 };
 
 // タスク構造体
-struct Task {
-  u8 filler00[8]; // フィラー
-  s16 data[16];   // データ
-};
 
 extern struct Sprite gSprites[];
-extern struct Task gTasks[];
 
 // タスクを作成
-extern u8 CreateTask(void (*func)(u8), u8 priority);
 // タスクを破棄
-extern void DestroyTask(u8 taskId);
 // 2つのハーフワードにワードを格納
 extern void StoreWordInTwoHalfwords(s16 *h, u32 word);
 // 2つのハーフワードからワードを読み込み
