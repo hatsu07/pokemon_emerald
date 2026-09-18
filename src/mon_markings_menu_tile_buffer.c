@@ -2,6 +2,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
+#include "window_frame_tiles_pal.h"
 typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
@@ -11,10 +12,6 @@ typedef u8 bool8;
 
 #define CPU_SET_SRC_FIXED 0x01000000
 
-struct TilesPalCompat {
-  const u8 *tiles;
-  const u16 *pal;
-};
 
 struct SaveBlock2Compat {
   u8 raw00[0x14];
@@ -43,7 +40,7 @@ struct MonMarkingsMenuCompat {
 extern struct SaveBlock2Compat *gSaveBlock2Ptr;
 extern struct MonMarkingsMenuCompat *sMonMarkingsMenu;
 
-extern const struct TilesPalCompat *GetWindowFrameTilesPal(u8 id);
+extern const struct WindowFrameTilesPal *GetWindowFrameTilesPal(u8 id);
 extern void CpuSet(const void *src, void *dest, u32 control);
 extern void CpuFastSet(const void *src, void *dest, u32 control);
 
@@ -58,7 +55,7 @@ extern void CpuFastSet(const void *src, void *dest, u32 control);
 #define TILE_SIZE_4BPP 32
 
 static void BufferMenuWindowTiles(void) {
-  const struct TilesPalCompat *frame =
+  const struct WindowFrameTilesPal *frame =
       GetWindowFrameTilesPal(gSaveBlock2Ptr->options >> 3);
 
   sMonMarkingsMenu->frameTiles = frame->tiles;

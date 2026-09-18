@@ -1,4 +1,5 @@
 #include "task.h"
+#include "window_frame_tiles_pal.h"
 #include "window_template_jp.h"
 #include "main_new_keys.h"
 #include "palette_fade_active.h"
@@ -298,10 +299,6 @@ struct SaveBlock2 {
   u16 padding : 4;
 };
 
-struct WindowFrameTilesPal {
-  const u8 *tiles;
-  const u16 *pal;
-};
 
 struct BgTemplate {
   u32 raw;
