@@ -1,17 +1,10 @@
+#include "sprite.h"
+
 /* Consolidated Deoxys rock field effect C source. Each block is compiled
  * separately by cmake/agbcc_modules.cmake. */
 
 #if defined(DEOXYS_ROCK_DESTROY_FIELD_EFFECT)
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
 
-#define TRUE 1
-#define FALSE 0
 #define MAX_TASKS 16
 #define MAX_OBJECT_EVENTS 16
 #define MAX_SPRITES 64
@@ -61,21 +54,6 @@ struct ObjectEvent {
   u8 pad05[0x1F];
 };
 
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct Sprite {
   struct OamData oam;
@@ -247,16 +225,7 @@ void CreateDeoxysRockFragments(struct Sprite *sprite) {
 #endif /* DEOXYS_ROCK_DESTROY_FIELD_EFFECT */
 
 #if defined(DEOXYS_ROCK_MOVE_FIELD_EFFECT)
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
 
-#define FALSE 0
-#define TRUE 1
 #define DISPLAY_WIDTH 240
 #define DISPLAY_HEIGHT 160
 #define MAP_OFFSET 7
@@ -311,21 +280,6 @@ struct ObjectEvent {
   u8 pad14[0x10];
 };
 
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct Sprite {
   struct OamData oam;

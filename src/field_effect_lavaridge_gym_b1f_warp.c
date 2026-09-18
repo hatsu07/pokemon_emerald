@@ -1,16 +1,9 @@
+#include "sprite.h"
+
 /* Consolidated Lavaridge Gym field effect C source. Each block is compiled
  * separately by cmake/agbcc_modules.cmake. */
 
 #if defined(FIELD_EFFECT_LAVARIDGE_GYM_B1F_WARP)
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
-#define FALSE 0
-#define TRUE 1
 #define OBJECT_EVENTS_COUNT 16
 #define SPRITES_COUNT 64
 #define FLDEFF_ASH_PUFF 0x31
@@ -21,7 +14,6 @@ typedef u8 bool8;
 #define SUBSPRITES_IGNORE_PRIORITY 2
 
 typedef void (*TaskFunc)(u8);
-typedef void (*MainCallback)(void);
 struct Task;
 struct ObjectEvent;
 struct Sprite;
@@ -32,21 +24,6 @@ struct Task {
   TaskFunc func;
   u8 isActive, prev, next, priority;
   s16 data[16];
-};
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
 };
 struct ObjectEvent {
   u32 active : 1;
@@ -200,15 +177,6 @@ bool8 LavaridgeGymB1FWarpEffect_CameraShake(struct Task *task,
 #endif /* FIELD_EFFECT_LAVARIDGE_GYM_B1F_WARP */
 
 #if defined(FIELD_EFFECT_LAVARIDGE_GYM_1F_WARP)
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
-#define FALSE 0
-#define TRUE 1
 #define OBJECT_EVENTS_COUNT 16
 #define SPRITES_COUNT 64
 #define FLDEFF_ASH_PUFF 0x31
@@ -218,7 +186,6 @@ typedef u8 bool8;
 #define SE_LAVARIDGE_WARP 0x27
 
 typedef void (*TaskFunc)(u8);
-typedef void (*MainCallback)(void);
 struct Task;
 struct ObjectEvent;
 struct Sprite;
@@ -229,21 +196,6 @@ struct Task {
   TaskFunc func;
   u8 isActive, prev, next, priority;
   s16 data[16];
-};
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
 };
 struct ObjectEvent {
   u32 active : 1;
