@@ -3,6 +3,7 @@ typedef unsigned char u8;
 #include "palette_fade_byte7.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
+#include "oam_data_u32.h"
 typedef volatile unsigned short vu16;
 typedef volatile unsigned int vu32;
 typedef signed int s32;
@@ -605,21 +606,6 @@ u8 HandleBoxChooseSelectionInput(void) {
 
 #undef STORAGE_MAIN_KEY_STATE
 
-struct StorageChooseBoxOamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct StorageChooseBoxSprite;
 typedef void (*StorageChooseBoxSpriteCallback)(struct StorageChooseBoxSprite *);
@@ -627,7 +613,7 @@ typedef void (*StorageChooseBoxSpriteCallback)(struct StorageChooseBoxSprite *);
 struct StorageChooseBoxSpriteTemplate {
   u16 tileTag;
   u16 paletteTag;
-  const struct StorageChooseBoxOamData *oam;
+  const struct OamData *oam;
   const void *anims;
   const void *images;
   const void *affineAnims;
@@ -635,7 +621,7 @@ struct StorageChooseBoxSpriteTemplate {
 };
 
 struct StorageChooseBoxSprite {
-  struct StorageChooseBoxOamData oam;
+  struct OamData oam;
   const void *anims;
   const void *images;
   const void *affineAnims;
@@ -678,7 +664,7 @@ void ChooseBoxMenu_CreateSprites(u8 curBox) {
   u16 i;
   u8 spriteId;
   struct StorageChooseBoxSpriteTemplate template;
-  struct StorageChooseBoxOamData oamData = {};
+  struct OamData oamData = {};
 
   oamData.size = 3;
   oamData.paletteNum = 1;
