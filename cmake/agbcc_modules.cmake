@@ -1420,6 +1420,16 @@ add_agbcc_module(FIELD_EFFECT_HELPERS_GET_SURF_BLOB_BOB_STATE field_effect_helpe
 add_agbcc_module(FIELD_EFFECT_HELPERS_INIT_RAYQUAZA_FIGURE8 field_effect_helpers_init_rayquaza_figure8 SOURCE field_effect_helpers DEFINES FIELD_EFFECT_HELPERS_INIT_RAYQUAZA_FIGURE8)
 # END MATCHING AGBCC FIELD_EFFECT_HELPERS INIT_RAYQUAZA_FIGURE8 BATCH410
 
+add_agbcc_module(FIELD_EFFECT_HELPERS_AFTER_INIT_RAYQUAZA_FIGURE8 field_effect_helpers_after_init_rayquaza_figure8_c
+    SOURCE field_effect_helpers
+    DEFINES FIELD_EFFECT_HELPERS_AFTER_INIT_RAYQUAZA_FIGURE8
+    SYMBOL_SIZES
+        "AnimateRayquazaInFigure8=216"
+        "UpdateRayquazaSpotlightEffect=532"
+        "UpdateJumpImpactEffect=60"
+        "WaitFieldEffectSpriteAnim=44"
+        "UpdateGrassFieldEffectSubpriority=200")
+
 # BEGIN MATCHING AGBCC FIELD_WEATHER LOAD_DROUGHT_WEATHER_PALETTE BATCH411
 add_agbcc_module(FIELD_WEATHER_LOAD_DROUGHT_WEATHER_PALETTE field_weather_load_drought_palette)
 # END MATCHING AGBCC FIELD_WEATHER LOAD_DROUGHT_WEATHER_PALETTE BATCH411
