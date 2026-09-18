@@ -6765,28 +6765,11 @@ struct ProofObjectEvent {
 };
 
 // OAMデータ構造体（検証用）
-struct ProofOamData {
-  u32 y : 8;          // Y座標
-  u32 affineMode : 2; // アフィンモード
-  u32 objMode : 2;    // オブジェクトモード
-  u32 mosaic : 1;     // モザイク
-  u32 bpp : 1;        // ビット深度
-  u32 shape : 2;      // 形状
-
-  u32 x : 9;         // X座標
-  u32 matrixNum : 5; // マトリックス番号
-  u32 size : 2;      // サイズ
-
-  u16 tileNum : 10;   // タイル番号
-  u16 priority : 2;   // 優先度
-  u16 paletteNum : 4; // パレット番号
-
-  u16 affineParam; // アフィンパラメータ
-};
+#include "oam_data_u32.h"
 
 // スプライト構造体（検証用）
 struct ProofSprite {
-  struct ProofOamData oam;  // OAMデータ
+  struct OamData oam;  // OAMデータ
   u8 filler08[0x3A];        // フィラー
   u8 subspriteTableNum : 6; // サブスプライトテーブル番号
   u8 subspriteMode : 2;     // サブスプライトモード
