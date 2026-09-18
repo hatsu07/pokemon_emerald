@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "sprite_palette_u16.h"
 
 typedef unsigned short bool16;
 typedef unsigned int bool32;
@@ -14,10 +15,6 @@ struct CompressedSpriteSheet {
   u16 tag;
 };
 
-struct SpritePalette {
-  const u16 *data;
-  u16 tag;
-};
 
 struct DigitObjUtilTemplate {
   u8 strConvMode : 2;

@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "sprite_palette_u16.h"
 
 typedef u16 bool16;
 typedef u32 bool32;
@@ -91,10 +92,6 @@ struct Sprite {
   u8 subpriority;
 };
 
-struct SpritePalette {
-  const u16 *data;
-  u16 tag;
-};
 
 struct MonIconSpriteTemplate {
   const struct OamData *oam;

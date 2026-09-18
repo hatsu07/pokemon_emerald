@@ -1,9 +1,6 @@
 #include "sprite.h"
+#include "sprite_palette_u16.h"
 
-struct SpritePalette {
-  const u16 *data;
-  u16 tag;
-};
 
 extern u8 *gFieldEffectScriptPointers[];
 extern bool8 (*gFieldEffectScriptFuncs[])(u8 **script, u32 *val);
