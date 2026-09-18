@@ -1,6 +1,7 @@
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
+#include "battle_anim_sprite_compat.h"
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
@@ -26,23 +27,8 @@ typedef u8 bool8;
 #define BLDCNT_EFFECT_BLEND 0x0040
 #define BLDALPHA_BLEND(a, b) ((a) | ((b) << 8))
 
-struct SpriteCompat;
-typedef void (*SpriteCallback)(struct SpriteCompat *);
+typedef void (*SpriteCallback)(struct BattleAnimSpriteCompat *);
 
-struct SpriteCompat {
-  u8 raw00[0x1C];
-  SpriteCallback callback;
-  s16 x;
-  s16 y;
-  s16 x2;
-  s16 y2;
-  u8 raw28[6];
-  s16 data[8];
-  u8 animEnded : 1;
-  u8 affineAnimEnded : 1;
-  u8 invisible : 1;
-  u8 flagsRest : 5;
-};
 
 extern s16 gBattleAnimArgs[];
 extern u8 gBattleAnimAttacker;
@@ -54,46 +40,46 @@ extern u8 GetBattlerPosition(u8 battlerId);
 extern u8 GetBattlerSpriteCoord(u8 battlerId, u8 coordType);
 extern u8 GetBattlerSpriteCoord2(u8 battlerId, u8 coordType);
 
-extern void StartSpriteAffineAnim(struct SpriteCompat *sprite, u8 animNum);
-extern void InitSpritePosToAnimAttacker(struct SpriteCompat *sprite,
+extern void StartSpriteAffineAnim(struct BattleAnimSpriteCompat *sprite, u8 animNum);
+extern void InitSpritePosToAnimAttacker(struct BattleAnimSpriteCompat *sprite,
                                         bool8 respectMonPicOffsets);
 extern void SetAverageBattlerPositions(u8 battlerId, bool8 respectMonPicOffsets,
                                        s16 *x, s16 *y);
 
-extern void InitAnimLinearTranslationWithSpeed(struct SpriteCompat *sprite);
-extern bool8 AnimTranslateLinear(struct SpriteCompat *sprite);
-extern void InitAnimArcTranslation(struct SpriteCompat *sprite);
-extern bool8 TranslateAnimHorizontalArc(struct SpriteCompat *sprite);
+extern void InitAnimLinearTranslationWithSpeed(struct BattleAnimSpriteCompat *sprite);
+extern bool8 AnimTranslateLinear(struct BattleAnimSpriteCompat *sprite);
+extern void InitAnimArcTranslation(struct BattleAnimSpriteCompat *sprite);
+extern bool8 TranslateAnimHorizontalArc(struct BattleAnimSpriteCompat *sprite);
 
 extern s16 Sin(s16 angle, s16 amplitude);
 extern u16 ArcTan2Neg(s16 x, s16 y);
-extern void TrySetSpriteRotScale(struct SpriteCompat *sprite, bool8 doubleSize,
+extern void TrySetSpriteRotScale(struct BattleAnimSpriteCompat *sprite, bool8 doubleSize,
                                  s16 xScale, s16 yScale, u16 rotation);
 
 extern void SetGpuReg(u8 regOffset, u16 value);
 
-extern void StoreSpriteCallbackInData6(struct SpriteCompat *sprite,
+extern void StoreSpriteCallbackInData6(struct BattleAnimSpriteCompat *sprite,
                                        SpriteCallback callback);
-extern void InitAndRunAnimFastLinearTranslation(struct SpriteCompat *sprite);
-extern void DestroyAnimSprite(struct SpriteCompat *sprite);
-extern void DestroySpriteAndMatrix(struct SpriteCompat *sprite);
-extern void RunStoredCallbackWhenAffineAnimEnds(struct SpriteCompat *sprite);
+extern void InitAndRunAnimFastLinearTranslation(struct BattleAnimSpriteCompat *sprite);
+extern void DestroyAnimSprite(struct BattleAnimSpriteCompat *sprite);
+extern void DestroySpriteAndMatrix(struct BattleAnimSpriteCompat *sprite);
+extern void RunStoredCallbackWhenAffineAnimEnds(struct BattleAnimSpriteCompat *sprite);
 
-void AnimMegahornHorn(struct SpriteCompat *sprite);
-void AnimLeechLifeNeedle(struct SpriteCompat *sprite);
-void AnimTranslateWebThread(struct SpriteCompat *sprite);
-void AnimTranslateWebThread_Step(struct SpriteCompat *sprite);
-void AnimStringWrap(struct SpriteCompat *sprite);
-void AnimStringWrap_Step(struct SpriteCompat *sprite);
-void AnimSpiderWeb(struct SpriteCompat *sprite);
-void AnimSpiderWeb_Step(struct SpriteCompat *sprite);
-void AnimSpiderWeb_End(struct SpriteCompat *sprite);
-void AnimTranslateStinger(struct SpriteCompat *sprite);
-void AnimMissileArc(struct SpriteCompat *sprite);
-void AnimMissileArcStep(struct SpriteCompat *sprite);
-void AnimTailGlowOrb(struct SpriteCompat *sprite);
+void AnimMegahornHorn(struct BattleAnimSpriteCompat *sprite);
+void AnimLeechLifeNeedle(struct BattleAnimSpriteCompat *sprite);
+void AnimTranslateWebThread(struct BattleAnimSpriteCompat *sprite);
+void AnimTranslateWebThread_Step(struct BattleAnimSpriteCompat *sprite);
+void AnimStringWrap(struct BattleAnimSpriteCompat *sprite);
+void AnimStringWrap_Step(struct BattleAnimSpriteCompat *sprite);
+void AnimSpiderWeb(struct BattleAnimSpriteCompat *sprite);
+void AnimSpiderWeb_Step(struct BattleAnimSpriteCompat *sprite);
+void AnimSpiderWeb_End(struct BattleAnimSpriteCompat *sprite);
+void AnimTranslateStinger(struct BattleAnimSpriteCompat *sprite);
+void AnimMissileArc(struct BattleAnimSpriteCompat *sprite);
+void AnimMissileArcStep(struct BattleAnimSpriteCompat *sprite);
+void AnimTailGlowOrb(struct BattleAnimSpriteCompat *sprite);
 
-void AnimMegahornHorn(struct SpriteCompat *sprite) {
+void AnimMegahornHorn(struct BattleAnimSpriteCompat *sprite) {
   if (IsContest()) {
     StartSpriteAffineAnim(sprite, 2);
     gBattleAnimArgs[2] = -gBattleAnimArgs[2];
@@ -124,7 +110,7 @@ void AnimMegahornHorn(struct SpriteCompat *sprite) {
   StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
-void AnimLeechLifeNeedle(struct SpriteCompat *sprite) {
+void AnimLeechLifeNeedle(struct BattleAnimSpriteCompat *sprite) {
   if (IsContest()) {
     gBattleAnimArgs[0] = -gBattleAnimArgs[0];
     StartSpriteAffineAnim(sprite, 2);
@@ -148,7 +134,7 @@ void AnimLeechLifeNeedle(struct SpriteCompat *sprite) {
   StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
-void AnimTranslateWebThread(struct SpriteCompat *sprite) {
+void AnimTranslateWebThread(struct BattleAnimSpriteCompat *sprite) {
   if (IsContest())
     gBattleAnimArgs[2] /= 2;
 
@@ -172,7 +158,7 @@ void AnimTranslateWebThread(struct SpriteCompat *sprite) {
   sprite->callback = AnimTranslateWebThread_Step;
 }
 
-void AnimTranslateWebThread_Step(struct SpriteCompat *sprite) {
+void AnimTranslateWebThread_Step(struct BattleAnimSpriteCompat *sprite) {
   if (AnimTranslateLinear(sprite)) {
     DestroyAnimSprite(sprite);
     return;
@@ -182,7 +168,7 @@ void AnimTranslateWebThread_Step(struct SpriteCompat *sprite) {
   sprite->data[6] = (sprite->data[6] + 13) & 0xFF;
 }
 
-void AnimStringWrap(struct SpriteCompat *sprite) {
+void AnimStringWrap(struct BattleAnimSpriteCompat *sprite) {
   SetAverageBattlerPositions(gBattleAnimTarget, FALSE, &sprite->x, &sprite->y);
 
   if (GetBattlerSide(gBattleAnimAttacker))
@@ -198,7 +184,7 @@ void AnimStringWrap(struct SpriteCompat *sprite) {
   sprite->callback = AnimStringWrap_Step;
 }
 
-void AnimStringWrap_Step(struct SpriteCompat *sprite) {
+void AnimStringWrap_Step(struct BattleAnimSpriteCompat *sprite) {
   if (++sprite->data[0] == 3) {
     sprite->data[0] = 0;
     sprite->invisible ^= 1;
@@ -208,7 +194,7 @@ void AnimStringWrap_Step(struct SpriteCompat *sprite) {
     DestroyAnimSprite(sprite);
 }
 
-void AnimSpiderWeb(struct SpriteCompat *sprite) {
+void AnimSpiderWeb(struct BattleAnimSpriteCompat *sprite) {
   SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND);
   SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(16, 0));
 
@@ -216,7 +202,7 @@ void AnimSpiderWeb(struct SpriteCompat *sprite) {
   sprite->callback = AnimSpiderWeb_Step;
 }
 
-void AnimSpiderWeb_Step(struct SpriteCompat *sprite) {
+void AnimSpiderWeb_Step(struct BattleAnimSpriteCompat *sprite) {
   if (sprite->data[2] < 20) {
     sprite->data[2]++;
   } else if (sprite->data[1]++ & 1) {
@@ -231,13 +217,13 @@ void AnimSpiderWeb_Step(struct SpriteCompat *sprite) {
   }
 }
 
-void AnimSpiderWeb_End(struct SpriteCompat *sprite) {
+void AnimSpiderWeb_End(struct BattleAnimSpriteCompat *sprite) {
   SetGpuReg(REG_OFFSET_BLDCNT, 0);
   SetGpuReg(REG_OFFSET_BLDALPHA, 0);
   DestroyAnimSprite(sprite);
 }
 
-void AnimTranslateStinger(struct SpriteCompat *sprite) {
+void AnimTranslateStinger(struct BattleAnimSpriteCompat *sprite) {
   s16 lVarX;
   s16 lVarY;
   u16 rot;
@@ -281,7 +267,7 @@ void AnimTranslateStinger(struct SpriteCompat *sprite) {
   StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
-void AnimMissileArc(struct SpriteCompat *sprite) {
+void AnimMissileArc(struct BattleAnimSpriteCompat *sprite) {
   InitSpritePosToAnimAttacker(sprite, TRUE);
 
   if (GetBattlerSide(gBattleAnimAttacker))
@@ -301,7 +287,7 @@ void AnimMissileArc(struct SpriteCompat *sprite) {
   sprite->invisible = TRUE;
 }
 
-void AnimMissileArcStep(struct SpriteCompat *sprite) {
+void AnimMissileArcStep(struct BattleAnimSpriteCompat *sprite) {
   s16 tempData[8];
   s16 x2;
   s16 y2;
@@ -332,7 +318,7 @@ void AnimMissileArcStep(struct SpriteCompat *sprite) {
   }
 }
 
-void AnimTailGlowOrb(struct SpriteCompat *sprite) {
+void AnimTailGlowOrb(struct BattleAnimSpriteCompat *sprite) {
   if (gBattleAnimArgs[0] == ANIM_ATTACKER) {
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     sprite->y =

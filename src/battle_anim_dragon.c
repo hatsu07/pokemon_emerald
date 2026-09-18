@@ -1,4 +1,5 @@
 #include "task.h"
+#include "battle_anim_sprite_compat.h"
 
 #define B_SIDE_PLAYER 0
 #define ANIM_ATTACKER 0
@@ -16,23 +17,8 @@
 #define REG_BG1HOFS (*(volatile u16 *)0x04000014)
 #define REG_BG2HOFS (*(volatile u16 *)0x04000018)
 
-struct SpriteCompat;
-typedef void (*SpriteCallback)(struct SpriteCompat *);
+typedef void (*SpriteCallback)(struct BattleAnimSpriteCompat *);
 
-struct SpriteCompat {
-  u8 raw00[0x1C];
-  SpriteCallback callback;
-  s16 x;
-  s16 y;
-  s16 x2;
-  s16 y2;
-  u8 raw28[6];
-  s16 data[8];
-  u8 animEnded : 1;
-  u8 affineAnimEnded : 1;
-  u8 invisible : 1;
-  u8 flagsRest : 5;
-};
 
 
 struct ScanlineEffectParamsCompat {
@@ -68,37 +54,37 @@ extern u8 GetBattlerYCoordWithElevation(u8 battlerId);
 extern s16 Sin(s16 angle, s16 amplitude);
 extern s16 Cos(s16 angle, s16 amplitude);
 
-extern void SetSpriteCoordsToAnimAttackerCoords(struct SpriteCompat *sprite);
-extern void SetAnimSpriteInitialXOffset(struct SpriteCompat *sprite,
+extern void SetSpriteCoordsToAnimAttackerCoords(struct BattleAnimSpriteCompat *sprite);
+extern void SetAnimSpriteInitialXOffset(struct BattleAnimSpriteCompat *sprite,
                                         s16 xOffset);
-extern void StartSpriteAnim(struct SpriteCompat *sprite, u8 animNum);
-extern void StartSpriteAffineAnim(struct SpriteCompat *sprite, u8 animNum);
-extern void StoreSpriteCallbackInData6(struct SpriteCompat *sprite,
+extern void StartSpriteAnim(struct BattleAnimSpriteCompat *sprite, u8 animNum);
+extern void StartSpriteAffineAnim(struct BattleAnimSpriteCompat *sprite, u8 animNum);
+extern void StoreSpriteCallbackInData6(struct BattleAnimSpriteCompat *sprite,
                                        SpriteCallback callback);
 extern void ScanlineEffect_SetParams(struct ScanlineEffectParamsCompat params);
 
-extern void DestroySpriteAndMatrix(struct SpriteCompat *sprite);
-extern void TranslateSpriteLinearAndFlicker(struct SpriteCompat *sprite);
-extern void InitAndRunAnimFastLinearTranslation(struct SpriteCompat *sprite);
-extern void RunStoredCallbackWhenAnimEnds(struct SpriteCompat *sprite);
-extern void DestroyAnimSprite(struct SpriteCompat *sprite);
+extern void DestroySpriteAndMatrix(struct BattleAnimSpriteCompat *sprite);
+extern void TranslateSpriteLinearAndFlicker(struct BattleAnimSpriteCompat *sprite);
+extern void InitAndRunAnimFastLinearTranslation(struct BattleAnimSpriteCompat *sprite);
+extern void RunStoredCallbackWhenAnimEnds(struct BattleAnimSpriteCompat *sprite);
+extern void DestroyAnimSprite(struct BattleAnimSpriteCompat *sprite);
 extern void DestroyAnimVisualTask(u8 taskId);
 
-extern void AnimOverheatFlame_Step(struct SpriteCompat *sprite);
+extern void AnimOverheatFlame_Step(struct BattleAnimSpriteCompat *sprite);
 extern u16 sOverheatFlameData[7];
 
-void AnimOutrageFlame(struct SpriteCompat *sprite);
-void StartDragonFireTranslation(struct SpriteCompat *sprite);
-void AnimDragonRageFirePlume(struct SpriteCompat *sprite);
-void AnimDragonFireToTarget(struct SpriteCompat *sprite);
-void AnimDragonDanceOrb(struct SpriteCompat *sprite);
-void AnimDragonDanceOrb_Step(struct SpriteCompat *sprite);
+void AnimOutrageFlame(struct BattleAnimSpriteCompat *sprite);
+void StartDragonFireTranslation(struct BattleAnimSpriteCompat *sprite);
+void AnimDragonRageFirePlume(struct BattleAnimSpriteCompat *sprite);
+void AnimDragonFireToTarget(struct BattleAnimSpriteCompat *sprite);
+void AnimDragonDanceOrb(struct BattleAnimSpriteCompat *sprite);
+void AnimDragonDanceOrb_Step(struct BattleAnimSpriteCompat *sprite);
 void AnimTask_DragonDanceWaver(u8 taskId);
 void AnimTask_DragonDanceWaver_Step(u8 taskId);
 void UpdateDragonDanceScanlineEffect(struct Task *task);
-void AnimOverheatFlame(struct SpriteCompat *sprite);
+void AnimOverheatFlame(struct BattleAnimSpriteCompat *sprite);
 
-void AnimOutrageFlame(struct SpriteCompat *sprite) {
+void AnimOutrageFlame(struct BattleAnimSpriteCompat *sprite) {
   sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
   sprite->y =
       GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
@@ -121,7 +107,7 @@ void AnimOutrageFlame(struct SpriteCompat *sprite) {
   sprite->callback = TranslateSpriteLinearAndFlicker;
 }
 
-void StartDragonFireTranslation(struct SpriteCompat *sprite) {
+void StartDragonFireTranslation(struct BattleAnimSpriteCompat *sprite) {
   SetSpriteCoordsToAnimAttackerCoords(sprite);
 
   sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
@@ -146,7 +132,7 @@ void StartDragonFireTranslation(struct SpriteCompat *sprite) {
   StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
 }
 
-void AnimDragonRageFirePlume(struct SpriteCompat *sprite) {
+void AnimDragonRageFirePlume(struct BattleAnimSpriteCompat *sprite) {
   if (gBattleAnimArgs[0] == ANIM_ATTACKER) {
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X);
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y);
@@ -161,14 +147,14 @@ void AnimDragonRageFirePlume(struct SpriteCompat *sprite) {
   StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
 }
 
-void AnimDragonFireToTarget(struct SpriteCompat *sprite) {
+void AnimDragonFireToTarget(struct BattleAnimSpriteCompat *sprite) {
   if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
     StartSpriteAffineAnim(sprite, 1);
 
   StartDragonFireTranslation(sprite);
 }
 
-void AnimDragonDanceOrb(struct SpriteCompat *sprite) {
+void AnimDragonDanceOrb(struct BattleAnimSpriteCompat *sprite) {
   u16 height;
   u16 width;
 
@@ -194,7 +180,7 @@ void AnimDragonDanceOrb(struct SpriteCompat *sprite) {
   sprite->callback = AnimDragonDanceOrb_Step;
 }
 
-void AnimDragonDanceOrb_Step(struct SpriteCompat *sprite) {
+void AnimDragonDanceOrb_Step(struct BattleAnimSpriteCompat *sprite) {
   switch (sprite->data[0]) {
   case 0:
     sprite->data[6] = (sprite->data[6] - sprite->data[5]) & 0xFF;
@@ -327,7 +313,7 @@ void UpdateDragonDanceScanlineEffect(struct Task *task) {
   task->data[5] = (task->data[5] + 9) & 0xFF;
 }
 
-void AnimOverheatFlame(struct SpriteCompat *sprite) {
+void AnimOverheatFlame(struct BattleAnimSpriteCompat *sprite) {
   s32 i;
   s32 yAmplitude;
 

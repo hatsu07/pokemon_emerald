@@ -1,5 +1,5 @@
 #include "task.h"
-#include "battle_anim_status_sprite_compat.h"
+#include "battle_anim_sprite_compat.h"
 
 
 
@@ -16,7 +16,7 @@
 #define OBJ_PLTT_OFFSET 0x100
 #define OBJ_PLTT_ID(n) (OBJ_PLTT_OFFSET + PLTT_ID(n))
 
-extern struct BattleAnimStatusSpriteCompat gSprites[];
+extern struct BattleAnimSpriteCompat gSprites[];
 extern u8 gBattleAnimTarget;
 extern u16 gPlttBufferFaded[];
 
@@ -28,11 +28,11 @@ extern bool8 IsContest(void);
 extern void SetGpuReg(u8 regOffset, u16 value);
 extern u8 CreateSprite(const void *template, s16 x, s16 y, u8 subpriority);
 extern u16 GetSpriteTileStartByTag(u16 tag);
-extern void SetSubspriteTables(struct BattleAnimStatusSpriteCompat *sprite,
+extern void SetSubspriteTables(struct BattleAnimSpriteCompat *sprite,
                                const void *subspriteTables);
 extern u8 IndexOfSpritePaletteTag(u16 tag);
-extern void FreeSpriteOamMatrix(struct BattleAnimStatusSpriteCompat *sprite);
-extern void DestroySprite(struct BattleAnimStatusSpriteCompat *sprite);
+extern void FreeSpriteOamMatrix(struct BattleAnimSpriteCompat *sprite);
+extern void DestroySprite(struct BattleAnimSpriteCompat *sprite);
 extern void DestroyAnimVisualTask(u8 taskId);
 
 void AnimTask_FrozenIceCube_Step1(u8 taskId);

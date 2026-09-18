@@ -1,14 +1,13 @@
-#ifndef GUARD_BATTLE_ANIM_STATUS_SPRITE_COMPAT_H
-#define GUARD_BATTLE_ANIM_STATUS_SPRITE_COMPAT_H
+#ifndef GUARD_BATTLE_ANIM_SPRITE_COMPAT_H
+#define GUARD_BATTLE_ANIM_SPRITE_COMPAT_H
 
 /*
- * Sprite prefix/view shared by the flashing-circle and frozen-ice-cube
- * battle animation status effects.
+ * Sprite compatibility view shared by battle animation owners.
  * The owner must define u8 and s16 before including this header.
  */
-struct BattleAnimStatusSpriteCompat {
+struct BattleAnimSpriteCompat {
     u8 raw00[0x1C];
-    void (*callback)(struct BattleAnimStatusSpriteCompat *);
+    void (*callback)(struct BattleAnimSpriteCompat *);
     s16 x;
     s16 y;
     s16 x2;

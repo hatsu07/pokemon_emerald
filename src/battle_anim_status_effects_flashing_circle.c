@@ -1,5 +1,5 @@
 #include "task.h"
-#include "battle_anim_status_sprite_compat.h"
+#include "battle_anim_sprite_compat.h"
 
 
 
@@ -11,15 +11,15 @@
 #define OBJ_PLTT_ID(n) (OBJ_PLTT_OFFSET + PLTT_ID(n))
 
 extern u8 gBattlerSpriteIds[];
-extern struct BattleAnimStatusSpriteCompat gSprites[];
+extern struct BattleAnimSpriteCompat gSprites[];
 
 extern const u8 gBattleAnimPicTable[];
 extern const u8 gBattleAnimPaletteTable[];
 extern const u8 gBattleAnimFlashingCircleImpactSpriteTemplate[];
 
 extern u8 CreateSprite(const void *template, s16 x, s16 y, u8 subpriority);
-extern void DestroySprite(struct BattleAnimStatusSpriteCompat *sprite);
-extern void DestroySpriteAndFreeResources(struct BattleAnimStatusSpriteCompat *sprite);
+extern void DestroySprite(struct BattleAnimSpriteCompat *sprite);
+extern void DestroySpriteAndFreeResources(struct BattleAnimSpriteCompat *sprite);
 extern void LoadCompressedSpriteSheetUsingHeap(const void *sheet);
 extern void LoadCompressedSpritePaletteUsingHeap(const void *palette);
 extern void BlendPalette(u16 palOffset, u16 numEntries, u8 coeff,
@@ -28,8 +28,8 @@ extern s16 Cos(s16 angle, s16 amplitude);
 extern s16 Sin(s16 angle, s16 amplitude);
 
 void Task_UpdateFlashingCircleImpacts(u8 taskId);
-void AnimFlashingCircleImpact(struct BattleAnimStatusSpriteCompat *sprite);
-void AnimFlashingCircleImpact_Step(struct BattleAnimStatusSpriteCompat *sprite);
+void AnimFlashingCircleImpact(struct BattleAnimSpriteCompat *sprite);
+void AnimFlashingCircleImpact_Step(struct BattleAnimSpriteCompat *sprite);
 
 u8 Task_FlashingCircleImpacts(u8 battler, bool8 red) {
   u8 battlerSpriteId = gBattlerSpriteIds[battler];
@@ -97,7 +97,7 @@ void Task_UpdateFlashingCircleImpacts(u8 taskId) {
   }
 }
 
-void AnimFlashingCircleImpact(struct BattleAnimStatusSpriteCompat *sprite) {
+void AnimFlashingCircleImpact(struct BattleAnimSpriteCompat *sprite) {
   if (sprite->data[6] == 0) {
     sprite->invisible = 0;
     sprite->callback = AnimFlashingCircleImpact_Step;
@@ -107,7 +107,7 @@ void AnimFlashingCircleImpact(struct BattleAnimStatusSpriteCompat *sprite) {
   }
 }
 
-void AnimFlashingCircleImpact_Step(struct BattleAnimStatusSpriteCompat *sprite) {
+void AnimFlashingCircleImpact_Step(struct BattleAnimSpriteCompat *sprite) {
   sprite->x2 = Cos(sprite->data[0], 32);
   sprite->y2 = Sin(sprite->data[0], 8);
 
