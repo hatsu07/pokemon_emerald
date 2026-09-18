@@ -1,13 +1,5 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
-#define FALSE 0
-#define TRUE 1
-#define NULL 0
+#include "sprite.h"
+
 #define OBJECT_EVENTS_COUNT 16
 #define SPRITES_COUNT 64
 #define DISPLAY_HEIGHT 160
@@ -20,28 +12,12 @@ typedef u8 bool8;
 #define SE_WARP_IN 0x2D
 
 typedef void (*TaskFunc)(u8);
-typedef void (*MainCallback)(void);
 struct Task;
 typedef void (*TeleportWarpFunc)(struct Task *);
 struct Task {
   TaskFunc func;
   u8 isActive, prev, next, priority;
   s16 data[16];
-};
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
 };
 struct ObjectEvent {
   u32 active : 1;

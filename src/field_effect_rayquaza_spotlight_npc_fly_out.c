@@ -1,13 +1,5 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
+#include "sprite.h"
 
-#define FALSE 0
-#define TRUE 1
 #define FLDEFFOBJ_BIRD 26
 #define FLDEFFOBJ_RAYQUAZA 36
 #define FLDEFF_NPCFLY_OUT 30
@@ -39,21 +31,6 @@ typedef u8 bool8;
 #define BG_CHAR_ADDR(n) (VRAM + (n) * 0x4000)
 #define BG_SCREEN_ADDR(n) (VRAM + (n) * 0x800)
 
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);

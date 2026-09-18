@@ -1,14 +1,5 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
+#include "sprite.h"
 
-#define FALSE 0
-#define TRUE 1
-#define NULL ((void *)0)
 #define MAX_SPRITES 64
 #define OBJECT_EVENTS_COUNT 16
 #define SUBSPRITES_IGNORE_PRIORITY 2
@@ -17,21 +8,6 @@ typedef u8 bool8;
 
 typedef void (*TaskFunc)(u8 taskId);
 
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);

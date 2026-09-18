@@ -1,17 +1,11 @@
+#include "sprite.h"
+
 /* Consolidated Pokeball glow field effect C source. Each block is compiled
  * separately by cmake/agbcc_modules.cmake. */
 
 #if defined(FIELD_EFFECT_POKEBALL_GLOW)
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef u8 bool8;
 typedef u16 bool16;
 
-#define FALSE 0
-#define TRUE 1
 #define MAX_SPRITES 64
 #define PARTY_SIZE 6
 #define FLDEFF_PAL_TAG_POKEBALL_GLOW 0x1007
@@ -22,23 +16,6 @@ typedef u16 bool16;
 #define OBJ_PLTT_OFFSET 0x100
 #define OBJ_PLTT_ID(n) (OBJ_PLTT_OFFSET + PLTT_ID(n))
 
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
@@ -224,35 +201,9 @@ void PokeballGlowEffect_WaitAfterFlash(struct Sprite *sprite) {
 #endif /* FIELD_EFFECT_POKEBALL_GLOW */
 
 #if defined(FIELD_EFFECT_POKEBALL_GLOW_MONITOR)
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
 
-#define FALSE 0
-#define TRUE 1
 #define MAX_SPRITES 64
 
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
