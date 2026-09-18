@@ -5,6 +5,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
+#include "saveblock2_player_gender.h"
 #include "palette_fade_buffer_transfer.h"
 #include "pokemon_compat.h"
 
@@ -81,10 +82,6 @@ struct BattleSpriteDataCompat {
   void *battleBars;
 };
 
-struct SaveBlock2Compat {
-  u8 raw00[8];
-  u8 playerGender;
-};
 
 struct TrainerBackPicCoordsCompat {
   u8 size;
@@ -116,7 +113,7 @@ struct SpriteCompat {
 extern struct PaletteFadeCompat gPaletteFade;
 extern struct BattleScriptingCompat gBattleScripting;
 extern struct BattleSpriteDataCompat *gBattleSpritesDataPtr;
-extern struct SaveBlock2Compat *gSaveBlock2Ptr;
+extern struct SaveBlock2PlayerGender *gSaveBlock2Ptr;
 
 extern u32 gBattleTypeFlags;
 extern u8 gBattlersCount;

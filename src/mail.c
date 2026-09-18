@@ -6,6 +6,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 
 typedef u8 bool8;
+#include "saveblock2_player_gender.h"
 #include "palette_fade_buffer_transfer.h"
 typedef void (*MainCallback)(void);
 
@@ -119,10 +120,6 @@ struct MainCompat {
 };
 
 
-struct SaveBlock2Compat {
-  u8 raw00[8];
-  u8 playerGender;
-};
 
 struct SpriteCompat {
   u8 raw00[0x44];
@@ -141,7 +138,7 @@ extern struct MainCompat gMain;
 extern struct PaletteFadeCompat gPaletteFade;
 extern u16 gPlttBufferUnfaded[];
 extern u16 gPlttBufferFaded[];
-extern struct SaveBlock2Compat *gSaveBlock2Ptr;
+extern struct SaveBlock2PlayerGender *gSaveBlock2Ptr;
 extern struct SpriteCompat gSprites[];
 extern const u8 gText_FromSpace[];
 
