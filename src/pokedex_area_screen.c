@@ -1,4 +1,5 @@
-#include "sprite.h"
+#include "sprite_sheet.h"
+#include "sprite_template_opaque.h"
 #include "sprite_palette_void.h"
 
 #include "task.h"
@@ -166,15 +167,6 @@ extern void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s32 x,
 extern void CreateAreaMarkerSprites(void);
 
 
-struct SpriteTemplateCompat {
-  u16 tileTag;
-  u16 paletteTag;
-  const void *oam;
-  const void *anims;
-  const void *images;
-  const void *affineAnims;
-  void (*callback)(void *);
-};
 
 struct RegionMapEntryCompat {
   u8 x;
@@ -205,7 +197,7 @@ struct AreaMarkerSpriteCompat {
 
 extern const struct SpriteSheet sAreaMarkerSpriteSheet;
 extern const struct SpritePalette sAreaMarkerSpritePalette;
-extern const struct SpriteTemplateCompat sAreaMarkerSpriteTemplate;
+extern const struct SpriteTemplate sAreaMarkerSpriteTemplate;
 extern const struct RegionMapEntryCompat gRegionMapEntries[];
 extern struct AreaMarkerSpriteCompat gSprites[];
 
@@ -217,10 +209,10 @@ extern short sPokedexAreaScreenWork5;
 
 extern void LoadSpriteSheet(const struct SpriteSheet *sheet);
 extern void LoadSpritePalette(const struct SpritePalette *palette);
-extern u8 CreateSprite(const struct SpriteTemplateCompat *template, short x,
+extern u8 CreateSprite(const struct SpriteTemplate *template, short x,
                        short y, u8 subpriority);
 extern const struct SpritePalette sAreaUnknownSpritePalette;
-extern const struct SpriteTemplateCompat sAreaUnknownSpriteTemplate;
+extern const struct SpriteTemplate sAreaUnknownSpriteTemplate;
 extern const u8 gPokedexAreaScreenAreaUnknown_Gfx[];
 
 extern void LZ77UnCompWram(const void *src, void *dest);
@@ -391,7 +383,7 @@ extern u8 gStringVar2[];
 extern const u8 gSpeciesNames[][6];
 extern const struct EvolutionCompressedSpriteSheetCompat gMonFrontPicTable[];
 extern struct EvolutionMonSpritesGfxCompat *gMonSpritesGfxPtr;
-extern struct SpriteTemplateCompat gMultiuseSpriteTemplate;
+extern struct SpriteTemplate gMultiuseSpriteTemplate;
 extern const u8 gDummySpriteAffineAnimTable[];
 extern u16 gPlttBufferUnfaded[];
 

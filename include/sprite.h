@@ -2,6 +2,7 @@
 #define GUARD_SPRITE_H
 
 #include "global.h"
+#include "sprite_sheet.h"
 
 struct OamData {
   u32 y : 8;
@@ -19,11 +20,6 @@ struct OamData {
   u16 affineParam;
 };
 
-struct SpriteSheet {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
 
 struct Sprite;
 union AnimCmd;

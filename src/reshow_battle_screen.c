@@ -6,6 +6,8 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
 
+#include "sprite_template_opaque.h"
+
 #define FALSE 0
 #define TRUE 1
 #define NULL ((void *)0)
@@ -116,9 +118,6 @@ struct SpriteCompat {
   u8 raw3F[5];
 };
 
-struct SpriteTemplateCompat {
-  u8 raw[24];
-};
 
 extern struct PaletteFadeCompat gPaletteFade;
 extern struct BattleScriptingCompat gBattleScripting;
@@ -149,7 +148,7 @@ extern u16 gBattle_BG3_Y;
 extern struct PokemonCompat gEnemyParty[PARTY_SIZE];
 extern struct PokemonCompat gPlayerParty[PARTY_SIZE];
 
-extern struct SpriteTemplateCompat gMultiuseSpriteTemplate;
+extern struct SpriteTemplate gMultiuseSpriteTemplate;
 extern struct SpriteCompat gSprites[64];
 extern struct TrainerBackPicCoordsCompat gTrainerBackPicCoords[];
 extern const void *gMonFrontPicAnimTable[];
@@ -204,7 +203,7 @@ extern void SetMultiuseSpriteTemplateToTrainerBack(u16 trainerBackPic,
                                                    u8 battlerPosition);
 extern u8 GetBattlerSpriteCoord(u8 battler, u8 coordType);
 extern u8 GetBattlerSpriteSubpriority(u8 battler);
-extern u8 CreateSprite(const struct SpriteTemplateCompat *template, s16 x,
+extern u8 CreateSprite(const struct SpriteTemplate *template, s16 x,
                        s16 y, u8 subpriority);
 extern void StartSpriteAnim(struct SpriteCompat *sprite, u8 animNum);
 
