@@ -1,4 +1,5 @@
 typedef unsigned char u8;
+#include "siirtc_info.h"
 typedef unsigned short u16;
 typedef volatile u16 vu16;
 typedef u8 bool8;
@@ -23,18 +24,6 @@ typedef u8 bool8;
 #define ALARM_AM 0x00
 #define ALARM_PM 0x80
 
-struct SiiRtcInfo {
-  u8 year;
-  u8 month;
-  u8 day;
-  u8 dayOfWeek;
-  u8 hour;
-  u8 minute;
-  u8 second;
-  u8 status;
-  u8 alarmHour;
-  u8 alarmMinute;
-};
 
 #define OFFSET_YEAR 0
 #define OFFSET_MONTH 1

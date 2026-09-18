@@ -1,4 +1,5 @@
 typedef unsigned char u8;
+#include "siirtc_info.h"
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -42,18 +43,6 @@ typedef volatile unsigned short vu16;
 #define CHAR_HYPHEN 0xAE
 #define EOS 0xFF
 
-struct SiiRtcInfo {
-  u8 year;
-  u8 month;
-  u8 day;
-  u8 dayOfWeek;
-  u8 hour;
-  u8 minute;
-  u8 second;
-  u8 status;
-  u8 alarmHour;
-  u8 alarmMinute;
-};
 
 
 struct SaveBlock2RtcPrefix {
