@@ -1471,6 +1471,16 @@ add_agbcc_module(SCRIPT_INIT_CONTEXT script_init_context SOURCE script DEFINES S
 add_agbcc_module(BATTLE_GFX_SFX_UTIL_SPRITE_SET_INVISIBLE battle_gfx_sfx_util_sprite_set_invisible)
 # END MATCHING AGBCC BATTLE_GFX_SFX_UTIL SPRITE_SET_INVISIBLE BATCH416
 
+add_agbcc_module(RECORD_MIXING_RECEIVE_PREFIX record_mixing_receive_prefix
+    SOURCE record_mixing
+    DEFINES RECORD_MIXING_RECEIVE_PREFIX
+    SYMBOL_SIZES
+        "GetMultiplayerId_=16"
+        "GetPlayerRecvBuffer=16"
+        "ShufflePlayerIndices=148"
+        "ReceiveOldManData=128"
+        "ReceiveBattleTowerData=200"
+        "ReceiveLilycoveLadyData=136")
 # BEGIN MATCHING AGBCC RECORD_MIXING GET_DAYCARE_MAIL_ITEM_ID BATCH417
 add_agbcc_module(RECORD_MIXING_GET_DAYCARE_MAIL_ITEM_ID record_mixing_get_daycare_mail_item_id SOURCE record_mixing DEFINES RECORD_MIXING_GET_DAYCARE_MAIL_ITEM_ID)
 # END MATCHING AGBCC RECORD_MIXING GET_DAYCARE_MAIL_ITEM_ID BATCH417
