@@ -1421,3 +1421,10 @@ replace_linker_text_placement(
     "${C_BUILD_DIR}/map_name_popup.o(.text);"
     "Map name popup whole-TU C owner")
 # END MAP_NAME_POPUP_C_OWNER
+
+# BEGIN BATTLE_UTIL2_C_OWNER
+replace_linker_text_placement(
+    battle_util2
+    "${C_BUILD_DIR}/battle_util2.o(.text);"
+    "Battle util2 whole-TU C owner")
+# END BATTLE_UTIL2_C_OWNER

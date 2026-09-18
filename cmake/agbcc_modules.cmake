@@ -2236,3 +2236,13 @@ add_agbcc_module(MAP_NAME_POPUP_C_OWNER map_name_popup
         "DrawMapNamePopUpFrame=360"
         "LoadMapNamePopUpWindowBg=200")
 # END MAP_NAME_POPUP_C_OWNER
+
+# BEGIN BATTLE_UTIL2_C_OWNER
+add_agbcc_module(BATTLE_UTIL2_C_OWNER battle_util2
+    SYMBOL_SIZES
+        "AllocateBattleResources=256"
+        "FreeBattleResources=204"
+        "AdjustFriendshipOnBattleFaint=232"
+        "SwitchPartyOrderInGameMulti=128"
+        "BattlePalace_TryEscapeStatus=508")
+# END BATTLE_UTIL2_C_OWNER
