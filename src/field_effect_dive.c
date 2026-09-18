@@ -1,5 +1,6 @@
 #include "task.h"
 #include "player_avatar_compat.h"
+#include "object_event_metatile_compat.h"
 
 #define OBJECT_EVENTS_COUNT 16
 #define FLDEFF_FIELD_MOVE_SHOW_MON 6
@@ -7,12 +8,6 @@
 #define FLDEFF_USE_DIVE 0x2C
 struct Task;
 typedef bool8 (*DiveFieldEffectFunc)(struct Task *task);
-struct ObjectEvent {
-  u8 flags[4];
-  u8 pad04[26];
-  u8 currentMetatileBehavior;
-  u8 pad1F[5];
-};
 
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
