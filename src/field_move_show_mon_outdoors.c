@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "task.h"
 
 /* Consolidated field move show-mon C source. Each block is compiled separately
  * by cmake/agbcc_modules.cmake. */
@@ -30,18 +31,12 @@ typedef u32 bool32;
 #define REG_OFFSET_WININ 0x48
 #define REG_OFFSET_WINOUT 0x4A
 
-typedef void (*TaskFunc)(u8);
 typedef void (*IntrCallback)(void);
 
 struct Task;
 struct Sprite;
 typedef void (*FieldMoveShowMonFunc)(struct Task *);
 
-struct Task {
-  TaskFunc func;
-  u8 isActive, prev, next, priority;
-  s16 data[16];
-};
 
 struct Sprite {
   struct OamData oam;
@@ -62,7 +57,6 @@ struct Main {
   IntrCallback vblankCallback;
 };
 
-extern struct Task gTasks[16];
 extern struct Sprite gSprites[MAX_SPRITES];
 extern s32 gFieldEffectArguments[8];
 extern struct Pokemon gPlayerParty[PARTY_SIZE];
@@ -70,9 +64,7 @@ extern struct Main gMain;
 
 extern FieldMoveShowMonFunc const sFieldMoveShowMonOutdoorsEffectFuncs[7];
 
-extern u8 CreateTask(TaskFunc, u8);
 extern u8 FindTaskIdByFunc(TaskFunc);
-extern void DestroyTask(u8);
 extern u8 GetCurrentMapType(void);
 extern bool8 IsMapTypeOutdoors(u8);
 extern u8 InitFieldMoveMonSprite(u32, u32, u32);
@@ -300,17 +292,11 @@ void LoadFieldMoveOutdoorStreaksTilemap(u16 offs) {
   CpuSet(src, dest, CPU_SET_##bit##BIT | ((size) / (bit / 8) & 0x1FFFFF))
 #define CpuCopy16(src, dest, size) CPU_COPY_UNCHECKED(src, dest, size, 16)
 
-typedef void (*TaskFunc)(u8);
 typedef void (*IntrCallback)(void);
 
 struct Task;
 typedef void (*FieldMoveShowMonFunc)(struct Task *);
 
-struct Task {
-  TaskFunc func;
-  u8 isActive, prev, next, priority;
-  s16 data[16];
-};
 
 struct Sprite {
   struct OamData oam;
@@ -327,13 +313,11 @@ struct Main {
   IntrCallback vblankCallback;
 };
 
-extern struct Task gTasks[16];
 extern struct Sprite gSprites[MAX_SPRITES];
 extern struct Main gMain;
 extern FieldMoveShowMonFunc const sFieldMoveShowMonIndoorsEffectFuncs[7];
 
 extern u8 FindTaskIdByFunc(TaskFunc);
-extern void DestroyTask(u8);
 extern void StoreWordInTwoHalfwords(u16 *, u32);
 extern void LoadWordFromTwoHalfwords(u16 *, u32 *);
 extern void SetGpuReg(u16, u16);
