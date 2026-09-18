@@ -1,5 +1,3 @@
-#if defined(EVENT_OBJ_LOCK_MATCHING)
-
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
@@ -61,21 +59,6 @@ extern void EventObjectFaceOppositeDirection(struct ObjectEvent *objectEvent, u8
 
 extern void ScriptMovement_UnfreezeObjectEvents(void);
 
-#else
-
-#include "global.h"
-#include "event_data.h"
-#include "event_object_movement.h"
-#include "field_player_avatar.h"
-#include "script_movement.h"
-#include "task.h"
-#include "trainer_see.h"
-#include "constants/event_objects.h"
-
-extern u8 sRuntimeWork21;
-extern u8 sTaskWork5;
-
-#endif
 
 bool8 walkrun_is_standing_still(void)
 {

@@ -2176,7 +2176,6 @@ add_agbcc_module(DIGIT_OBJ_UTIL digit_obj_util
 
 # BEGIN MATCHING AGBCC EVENT_OBJ_LOCK OWNER
 add_agbcc_module(EVENT_OBJ_LOCK_MATCHING event_obj_lock
-    DEFINES EVENT_OBJ_LOCK_MATCHING
     SYMBOL_SIZES
         "walkrun_is_standing_still=28"
         "Task_FreezePlayer=32"
@@ -2196,7 +2195,6 @@ add_agbcc_module(EVENT_OBJ_LOCK_MATCHING event_obj_lock
 
 # BEGIN MATCHING AGBCC BATTLE_PALACE OWNER
 add_agbcc_module(BATTLE_PALACE_MATCHING battle_palace
-    DEFINES BATTLE_PALACE_MATCHING
     SYMBOL_SIZES
         "CallBattlePalaceFunction=32"
         "InitPalaceChallenge=184"

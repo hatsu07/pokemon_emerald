@@ -1,5 +1,3 @@
-#if defined(BATTLE_PALACE_MATCHING)
-
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -83,23 +81,6 @@ extern void SaveGameFrontier(void);
 extern bool8 AddBagItem(u16 itemId, u16 count);
 extern void CopyItemName(u16 itemId, u8 *dst);
 
-#else
-
-#include "global.h"
-#include "event_data.h"
-#include "battle_setup.h"
-#include "overworld.h"
-#include "random.h"
-#include "battle_tower.h"
-#include "frontier_util.h"
-#include "item.h"
-#include "string_util.h"
-#include "constants/battle_frontier.h"
-#include "constants/battle_palace.h"
-#include "constants/frontier_util.h"
-#include "constants/trainers.h"
-
-#endif
 
 extern void (*const gBattlePalaceFunctions[])(void);
 extern const u32 gBattlePalaceWinStreakFlags[][2];
