@@ -2,6 +2,7 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
+#include "compressed_sprite_palette.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -15,11 +16,6 @@ struct SpriteSheetJP {
   u16 tag;
 };
 
-struct CompressedSpritePaletteJP {
-  const void *data;
-  u16 tag;
-  u16 padding;
-};
 
 struct SpriteTemplateJP {
   u16 tileTag;
@@ -38,7 +34,7 @@ void Free(void *ptr);
 void CpuSet(const void *src, void *dest, u32 control);
 void LZDecompressVram(const void *src, void *dest);
 u16 LoadSpriteSheet(const struct SpriteSheetJP *sheet);
-u8 LoadCompressedSpritePalette(const struct CompressedSpritePaletteJP *palette);
+u8 LoadCompressedSpritePalette(const struct CompressedSpritePalette *palette);
 u8 CreateSprite(const struct SpriteTemplateJP *template, s16 x, s16 y,
                 u8 subpriority);
 
@@ -76,7 +72,7 @@ u8 AddItemIconSprite(u16 tilesTag, u16 paletteTag, u16 itemId) {
   } else {
     u8 spriteId;
     struct SpriteSheetJP spriteSheet;
-    struct CompressedSpritePaletteJP spritePalette;
+    struct CompressedSpritePalette spritePalette;
     struct SpriteTemplateJP *spriteTemplate;
 
     LZDecompressVram(GetItemIconPicOrPalette(itemId, 0),
@@ -113,7 +109,7 @@ u8 AddCustomItemIconSprite(const struct SpriteTemplateJP *customSpriteTemplate,
   } else {
     u8 spriteId;
     struct SpriteSheetJP spriteSheet;
-    struct CompressedSpritePaletteJP spritePalette;
+    struct CompressedSpritePalette spritePalette;
     struct SpriteTemplateJP *spriteTemplate;
 
     LZDecompressVram(GetItemIconPicOrPalette(itemId, 0),
