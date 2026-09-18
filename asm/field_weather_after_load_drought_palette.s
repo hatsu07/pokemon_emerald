@@ -2,58 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start SetRainStrengthFromSoundEffect
-SetRainStrengthFromSoundEffect:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	ldr r1, _080ABC38
-	ldr r3, _080ABC3C
-	adds r0, r1, r3
-	ldrb r0, [r0]
-	cmp r0, #2
-	beq _080ABC6A
-	cmp r2, #0x53
-	beq _080ABC50
-	cmp r2, #0x53
-	bgt _080ABC40
-	cmp r2, #0x51
-	beq _080ABC5C
-	b _080ABC6A
-	.align 2, 0
-_080ABC38: .4byte gWeather
-_080ABC3C: .4byte 0x000006C6
-_080ABC40:
-	cmp r2, #0x55
-	bne _080ABC6A
-	ldr r0, _080ABC4C
-	adds r1, r1, r0
-	movs r0, #0
-	b _080ABC62
-	.align 2, 0
-_080ABC4C: .4byte 0x000006DD
-_080ABC50:
-	ldr r3, _080ABC58
-	adds r1, r1, r3
-	movs r0, #1
-	b _080ABC62
-	.align 2, 0
-_080ABC58: .4byte 0x000006DD
-_080ABC5C:
-	ldr r0, _080ABC70
-	adds r1, r1, r0
-	movs r0, #2
-_080ABC62:
-	strb r0, [r1]
-	adds r0, r2, #0
-	bl PlaySE
-_080ABC6A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ABC70: .4byte 0x000006DD
-	thumb_func_end SetRainStrengthFromSoundEffect
-
 	thumb_func_start PlayRainStoppingSoundEffect
 PlayRainStoppingSoundEffect:
 	push {lr}
