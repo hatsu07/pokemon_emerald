@@ -1,13 +1,4 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-
-#define FALSE 0
-#define TRUE 1
-#define NULL ((void *)0)
+#include "task.h"
 
 #define DOOR_SOUND_NORMAL 0
 #define DOOR_SOUND_SLIDING 1
@@ -36,16 +27,6 @@ struct DoorAnimFrame {
   u16 offset;
 };
 
-typedef void (*TaskFunc)(u8);
-
-struct TaskJP {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct WarpDataJP {
   u8 mapGroup;
@@ -60,7 +41,6 @@ struct SaveBlock1DoorJP {
   struct WarpDataJP location;
 };
 
-extern struct TaskJP gTasks[16];
 extern u16 gSpecialVar_0x8004;
 extern u16 gSpecialVar_0x8005;
 extern struct SaveBlock1DoorJP *gSaveBlock1Ptr;
@@ -74,8 +54,6 @@ void CpuFastSet(const void *src, void *dest, u32 control);
 void DrawDoorMetatileAt(u32 x, u32 y, const u16 *tiles);
 void CurrentMapDrawMetatileAt(u32 x, u32 y);
 u8 FuncIsActiveTask(TaskFunc func);
-u8 CreateTask(TaskFunc func, u8 priority);
-void DestroyTask(u8 taskId);
 u16 MapGridGetMetatileIdAt(s32 x, s32 y);
 u8 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
 u8 MetatileBehavior_IsDoor(u8 behavior);

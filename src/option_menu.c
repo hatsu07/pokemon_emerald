@@ -1,27 +1,14 @@
+#include "task.h"
+
 /* Consolidated option menu C source. Each block is compiled separately by
  * cmake/agbcc_modules.cmake. */
 #if defined(OPTION_MENU)
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
 
-#define TRUE 1
 #define EOS 0xFF
 #define A_BUTTON 1
 #define B_BUTTON 2
 #define PALETTES_ALL 0xFFFFFFFFu
 
-struct TaskJP {
-  void (*func)(u8 taskId);
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct PaletteFadeJP {
   u8 padding[7];
@@ -34,7 +21,6 @@ struct MainJP {
 };
 
 extern struct PaletteFadeJP gPaletteFade;
-extern struct TaskJP gTasks[];
 extern struct MainJP gMain;
 extern u8 *sDiplomaTilemapPtr;
 extern u8 *gSaveBlock2Ptr;
@@ -63,7 +49,6 @@ void BeginNormalPaletteFade(u32 mask, s8 delay, u8 startY, u8 targetY,
                             u16 color);
 void Free(void *ptr);
 void FreeAllWindowBuffers(void);
-void DestroyTask(u8 taskId);
 void SetMainCallback2(void (*callback)(void));
 void CB2_ReturnToFieldFadeFromBlack(void);
 u8 *StringCopy(u8 *dest, const u8 *src);
@@ -172,7 +157,6 @@ void PrintDiplomaText(const u8 *text, u8 x, u8 y) {
 }
 #endif /* OPTION_MENU */
 #if defined(OPTION_MENU_SETTINGS_CORE)
-#include "task.h"
 
 
 #define A_BUTTON 0x0001

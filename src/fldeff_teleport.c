@@ -1,11 +1,5 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "task.h"
 
-#define FALSE 0
-#define TRUE 1
 #define FLDEFF_USE_TELEPORT 0x3F
 #define PLAYER_AVATAR_FLAG_ON_FOOT 1
 
@@ -14,20 +8,11 @@ struct MapHeaderJP {
   u8 mapType;
 };
 
-struct TaskJP {
-  void (*func)(u8 taskId);
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 extern struct MapHeaderJP gMapHeader;
 extern void (*gFieldCallback2)(void);
 extern void (*gPostMenuFieldCallback)(void);
 extern u32 gFieldEffectArguments[];
-extern struct TaskJP gTasks[];
 
 #define gFieldCallback2_JP gFieldCallback2
 #define gTasks_JP gTasks

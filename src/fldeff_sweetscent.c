@@ -1,24 +1,10 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "task.h"
 
-#define FALSE 0
-#define TRUE 1
 #define FLDEFF_SWEET_SCENT 0x33
 #define SE_M_SWEET_SCENT 0xEC
 #define RGB_RED 0x1F
 #define PLTT_SIZE 0x200
 
-struct TaskJP {
-  void (*func)(u8 taskId);
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct SpriteJP {
   u8 padding[5];
@@ -34,7 +20,6 @@ struct PaletteFadeJP {
 extern void (*gFieldCallback2)(void);
 extern void (*gPostMenuFieldCallback)(void);
 extern u32 gFieldEffectArguments[];
-extern struct TaskJP gTasks[];
 extern u16 gPlttBufferUnfaded[];
 extern u16 gPlttBufferFaded[];
 extern u16 gPaletteDecompressionBuffer[];
@@ -56,12 +41,10 @@ void CpuFastSet(const void *src, void *dest, u32 control);
 u8 GetPlayerAvatarObjectId(void);
 void BeginNormalPaletteFade(u32 mask, s8 delay, u8 startY, u8 targetY,
                             u16 blendColor);
-u8 CreateTask(void (*func)(u8 taskId), u8 priority);
 void FieldEffectActiveListRemove(u8 id);
 void ClearMirageTowerPulseBlendEffect(void);
 void BlendPalettes(u32 mask, u8 coeff, u16 color);
 u8 SweetScentWildEncounter(void);
-void DestroyTask(u8 taskId);
 void TryStartMirageTowerPulseBlendEffect(void);
 void SetWeatherPalStateIdle(void);
 void ScriptContext1_SetupScript(const u8 *script);

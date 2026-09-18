@@ -1,27 +1,18 @@
+#include "task.h"
+
 // 基本型定義
-typedef signed char s8;
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 
 // 真偽値と入力定義
-#define FALSE 0
-#define TRUE 1
 #define MENU_B_PRESSED (-1)
 #define SE_SELECT 5
 
 // タスク構造体
-struct TaskJP {
-  void (*func)(u8 taskId); // タスク関数
-  u8 data[36];             // タスクデータ
-};
 
 // ウィンドウテンプレート構造体
 struct WindowTemplateJP {
   u8 data[8]; // ウィンドウデータ
 };
 
-extern struct TaskJP gTasks[];
 extern const u8 gText_ClearAllSaveDataPrompt[];
 extern const u8 gText_ClearingSaveData[];
 extern const struct WindowTemplateJP gClearSaveDataMenuWindowTemplate;
@@ -31,7 +22,6 @@ extern const struct WindowTemplateJP gClearSaveDataMenuWindowTemplate;
 // セーブデータ削除画面セットアップ関数
 u8 SetupClearSaveDataScreen(void);
 // タスク作成関数
-u8 CreateTask(void (*func)(u8), u8 priority);
 // ウィンドウ描画関数
 void DrawStdFrameWithCustomTileAndPalette(u8 windowId, u8 copyToVram,
                                           u16 tileStart, u8 palette);
@@ -46,7 +36,6 @@ void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
 // 効果音再生関数
 void PlaySE(u16 songNum);
 // タスク管理関数
-void DestroyTask(u8 taskId);
 // コールバック設定関数
 void SetMainCallback2(void (*callback)(void));
 void CB2_FadeAndDoReset(void);
