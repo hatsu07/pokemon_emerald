@@ -1,5 +1,110 @@
 /* Consolidated Mystery Gift server C source. Each block is compiled separately by cmake/agbcc_modules.cmake. */
 
+#if defined(MYSTERY_GIFT_SERVER_PREFIX)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+#define NULL ((void *)0)
+#define SVR_RET_END 3
+#define MG_LINK_BUFFER_SIZE 0x400
+
+struct MysteryGiftServerPrefixLayout
+{
+    u32 unused;
+    u32 param;
+    u32 funcId;
+    u32 cmdidx;
+    const void *script;
+    void *recvBuffer;
+    void *card;
+    void *news;
+    void *linkGameData;
+    const void *ramScript;
+    u32 ramScriptSize;
+    const void *clientScript;
+    u32 clientScriptSize;
+    u32 stamp;
+    u8 link[0x28];
+};
+
+extern struct MysteryGiftServerPrefixLayout *sMysteryGiftServer;
+extern const u8 gMysteryGiftServerScript_SendWonderCard[];
+extern const u8 gMysteryGiftServerScript_SendWonderNews[];
+extern const u8 sDebugFile_MEventServer[];
+extern const u8 sAssert_MEventSendSize[];
+
+extern void *AllocZeroed(u32 size);
+extern void Free(void *ptr);
+extern void AGBAssert(const u8 *file, int line, const u8 *expr, int value);
+extern void mevent_srv_sub_init(void *link, u32 sendPlayerId, u32 recvPlayerId);
+extern void mevent_srv_sub_init_send(void *link, u32 ident, const void *src, u32 size);
+extern u32 mevent_srv_exec_common(struct MysteryGiftServerPrefixLayout *svr);
+
+void mevent_srv_init_common(struct MysteryGiftServerPrefixLayout *svr, const void *script, u32 sendPlayerId, u32 recvPlayerId);
+void mevent_srv_free_resources(struct MysteryGiftServerPrefixLayout *svr);
+
+void mevent_srv_init_wnews(void)
+{
+    sMysteryGiftServer = AllocZeroed(sizeof(*sMysteryGiftServer));
+    mevent_srv_init_common(sMysteryGiftServer, gMysteryGiftServerScript_SendWonderNews, 0, 1);
+}
+
+void mevent_srv_new_wcard(void)
+{
+    sMysteryGiftServer = AllocZeroed(sizeof(*sMysteryGiftServer));
+    mevent_srv_init_common(sMysteryGiftServer, gMysteryGiftServerScript_SendWonderCard, 0, 1);
+}
+
+u32 mevent_srv_common_do_exec(u16 *endVal)
+{
+    u32 result;
+
+    if (sMysteryGiftServer == NULL)
+        return SVR_RET_END;
+
+    result = mevent_srv_exec_common(sMysteryGiftServer);
+    if (result == SVR_RET_END)
+    {
+        *endVal = sMysteryGiftServer->param;
+        mevent_srv_free_resources(sMysteryGiftServer);
+        Free(sMysteryGiftServer);
+        sMysteryGiftServer = NULL;
+    }
+
+    return result;
+}
+
+void mevent_srv_init_common(struct MysteryGiftServerPrefixLayout *svr, const void *script, u32 sendPlayerId, u32 recvPlayerId)
+{
+    svr->unused = 0;
+    svr->funcId = 0;
+    svr->card = AllocZeroed(0xA4);
+    svr->news = AllocZeroed(0xE0);
+    svr->recvBuffer = AllocZeroed(MG_LINK_BUFFER_SIZE);
+    svr->linkGameData = AllocZeroed(0x64);
+    svr->script = script;
+    svr->cmdidx = 0;
+    mevent_srv_sub_init(svr->link, sendPlayerId, recvPlayerId);
+}
+
+void mevent_srv_free_resources(struct MysteryGiftServerPrefixLayout *svr)
+{
+    Free(svr->card);
+    Free(svr->news);
+    Free(svr->recvBuffer);
+    Free(svr->linkGameData);
+}
+
+void mevent_srv_common_init_send(struct MysteryGiftServerPrefixLayout *svr, u32 ident, const void *src, u32 size)
+{
+    if (size > MG_LINK_BUFFER_SIZE)
+        AGBAssert(sDebugFile_MEventServer, 0x101, sAssert_MEventSendSize, 1);
+
+    mevent_srv_sub_init_send(svr->link, ident, src, size);
+}
+#endif /* MYSTERY_GIFT_SERVER_PREFIX */
+
 #if defined(MYSTERY_GIFT_SERVER_FIRST_NONNULL_ELSE_SECOND)
 #define NULL ((void *)0)
 

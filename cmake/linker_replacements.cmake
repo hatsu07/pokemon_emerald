@@ -347,7 +347,7 @@ replace_linker_text_placement(
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER COMMON_MAINSEQ_1 BATCH388
 string(CONCAT MYSTERY_GIFT_SERVER_BATCH388_PLACEMENT
-    "${ASM_BUILD_DIR}/mystery_gift_server_before_first_nonnull.o(.text);\n        ${C_BUILD_DIR}/mystery_gift_server_first_nonnull.o(.text);\n        ${C_BUILD_DIR}/mystery_gift_server_compare_pointers.o(.text);\n        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_0.o(.text);\n"
+    "${C_BUILD_DIR}/mystery_gift_server_prefix.o(.text);\n        ${C_BUILD_DIR}/mystery_gift_server_first_nonnull.o(.text);\n        ${C_BUILD_DIR}/mystery_gift_server_compare_pointers.o(.text);\n        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_0.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_1.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_2.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_server_common_mainseq_3.o(.text);\n"

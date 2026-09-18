@@ -442,6 +442,18 @@ add_agbcc_module(DIPLOMA_FADE_AND_DO_RESET diploma_fade_and_do_reset)
 add_agbcc_module(DIPLOMA_INIT_CLEAR_SAVE_DATA_SCREEN_WINDOWS diploma_init_clear_save_data_screen_windows)
 # END MATCHING AGBCC DIPLOMA REMAINING TWO C BATCH2198
 
+# Mystery Gift server prefix matching-C owner.
+add_agbcc_module(MYSTERY_GIFT_SERVER_PREFIX mystery_gift_server_prefix
+    SOURCE mystery_gift_server
+    DEFINES MYSTERY_GIFT_SERVER_PREFIX
+    SYMBOL_SIZES
+        "mevent_srv_init_wnews=36"
+        "mevent_srv_new_wcard=36"
+        "mevent_srv_common_do_exec=60"
+        "mevent_srv_init_common=84"
+        "mevent_srv_free_resources=36"
+        "mevent_srv_common_init_send=64")
+
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER COMMON_MAINSEQ_1 BATCH388
 add_agbcc_module(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_1 mystery_gift_server_common_mainseq_1 SOURCE mystery_gift_server DEFINES MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_1)
 # END MATCHING AGBCC MYSTERY GIFT SERVER COMMON_MAINSEQ_1 BATCH388
