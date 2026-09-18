@@ -1,13 +1,10 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
+#include "saveblock2_encryption_key.h"
 
-struct SaveBlock2Prefix {
-  u8 filler[0xAC];
-  u32 encryptionKey;
-};
 
-extern struct SaveBlock2Prefix *gSaveBlock2Ptr;
+extern struct SaveBlock2EncryptionKey *gSaveBlock2Ptr;
 
 u16 GetBagItemQuantity(u16 *quantity) {
   return gSaveBlock2Ptr->encryptionKey ^ *quantity;

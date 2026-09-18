@@ -4,16 +4,16 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
+#include "saveblock2_encryption_key.h"
 #include "window_template_jp.h"
 
 #define FALSE 0
 #define TRUE 1
 #define MAX_MONEY 999999
 
-struct SaveBlock2JP;
 struct SaveBlock1JP;
 
-extern struct SaveBlock2JP *gSaveBlock2Ptr;
+extern struct SaveBlock2EncryptionKey *gSaveBlock2Ptr;
 extern struct SaveBlock1JP *gSaveBlock1Ptr;
 extern u16 gSpecialVar_0x8005;
 extern u8 gStringVar1[];
@@ -30,10 +30,6 @@ extern u8 MONEY_BOX_WINDOW_ID;
 extern u8 MONEY_LABEL_SPRITE_ID;
 #define SPRITES ((struct SpriteJP *)gSprites)
 
-struct SaveBlock2JP {
-  u8 padding[0xAC];
-  u32 encryptionKey;
-};
 
 struct SaveBlock1JP {
   u8 padding[0x490];

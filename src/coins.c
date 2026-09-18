@@ -2,6 +2,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
+#include "saveblock2_encryption_key.h"
 typedef signed int s32;
 #include "window_template_jp.h"
 
@@ -22,17 +23,13 @@ struct SaveBlock1CoinsJP {
 };
 
 // セーブブロック2（暗号化キー）構造体
-struct SaveBlock2KeyJP {
-  u8 filler[0xAC];   // フィラー
-  u32 encryptionKey; // 暗号化キー
-};
 
 extern u8 gStringVar1[];
 extern u8 gStringVar4[];
 extern const u8 gText_Coins[];
 extern u8 sCoinsWindowId;
 extern struct SaveBlock1CoinsJP *gSaveBlock1Ptr;
-extern struct SaveBlock2KeyJP *gSaveBlock2Ptr;
+extern struct SaveBlock2EncryptionKey *gSaveBlock2Ptr;
 
 #define gSaveBlock1Ptr_JP gSaveBlock1Ptr
 
