@@ -459,16 +459,12 @@ ${C_BUILD_DIR}/event_object_movement_reflection_helpers.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ledge_jump.o(.text);
 ${C_BUILD_DIR}/event_object_movement_long_grass_zcoord.o(.text);
 ${C_BUILD_DIR}/event_object_movement_subpriority_frontier.o(.text);
-${ASM_BUILD_DIR}/event_object_movement_after_subpriority_frontier_before_init_figure8_sprite.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_tall_long_grass.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_reflection_wrappers.o(.text);
-${ASM_BUILD_DIR}/event_object_movement_ground_effect_bridge_after_reflections.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_track_dispatch.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_tracks_none.o(.text);
-${ASM_BUILD_DIR}/event_object_movement_ground_effect_bridge_after_tracks_none.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_footprints_bike_tracks.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_ripple_puddle_sandheap.o(.text);
-${ASM_BUILD_DIR}/event_object_movement_ground_effect_bridge_after_puddle_sandheap.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_jump_family.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_short_grass_hot_springs.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ground_effect_dispatch.o(.text);
@@ -516,7 +512,7 @@ ${C_BUILD_DIR}/field_effect_fly_out.o(.text);
 ${C_BUILD_DIR}/field_effect_fly_in.o(.text);
 ${C_BUILD_DIR}/field_effect_deoxys_rock_destroy.o(.text);
 ${C_BUILD_DIR}/field_effect_deoxys_rock_move.o(.text);
-${ASM_BUILD_DIR}/field_effect_after_pokeball_glow_effect5.o(.text);")
+")
 replace_linker_text_placement(
     field_effect
     "${FIELD_EFFECT_POKEBALL_GLOW_EFFECT5_NEW_PLACEMENT}"
