@@ -9381,6 +9381,10 @@ extern void AGBAssert(const void *file, int line, const void *expr, int stop);
 extern const u8 gEventObjectMovementAssertFile[];
 extern const u8 gEventObjectMovementAssertExpr[];
 
+// VirtualObject_UpdateAnim の default 分岐で報告する元ソース行番号
+// (値は10進 12550。他の AGBAssert 呼び出しは10進表記が主流)。
+#define VIRTUAL_OBJECT_ANIM_ASSERT_LINE 12550
+
 // ユニオンルームオブジェクトを上に移動
 void MoveUnionRoomObjectUp(struct UnionSprite *sprite)
 {
@@ -9441,7 +9445,7 @@ void VirtualObject_UpdateAnim(struct UnionSprite *sprite)
         // AGBアサート
         AGBAssert(
             gEventObjectMovementAssertFile,
-            0x3106,
+            VIRTUAL_OBJECT_ANIM_ASSERT_LINE,
             gEventObjectMovementAssertExpr,
             TRUE);
         break;
