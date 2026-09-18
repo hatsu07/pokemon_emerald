@@ -1,4 +1,5 @@
 #include "task.h"
+#include "player_avatar_compat.h"
 
 #define MAP_TYPE_UNDERWATER 5
 
@@ -33,12 +34,6 @@ struct ObjectEvent {
   u8 filler09[0x24 - 9];
 };
 
-struct PlayerAvatar {
-  u8 filler00[4];
-  u8 spriteId;
-  u8 objectEventId;
-  u8 preventStep;
-};
 
 struct MapHeader {
   u8 filler00[0x17];

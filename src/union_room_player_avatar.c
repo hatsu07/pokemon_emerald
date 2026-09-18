@@ -1,5 +1,6 @@
 typedef signed char s8;
 typedef unsigned char u8;
+#include "player_avatar_compat.h"
 typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
@@ -17,10 +18,6 @@ typedef u32 bool32;
 #define FLAG_HIDE_UNION_ROOM_PLAYER_1 0x2BF
 #define VAR_OBJ_GFX_ID_0 0x4010
 
-struct PlayerAvatarJP {
-  u8 pad0[3];
-  u8 tileTransitionState;
-};
 
 struct SaveBlock1UnionJP {
   u8 pad0[4];
@@ -29,7 +26,7 @@ struct SaveBlock1UnionJP {
 };
 
 
-extern struct PlayerAvatarJP gPlayerAvatar;
+extern struct PlayerAvatar gPlayerAvatar;
 extern const u8 sUnionRoomObjGfxIds[2][10];
 extern const s16 sUnionRoomPlayerCoords[8][2];
 extern const s8 sUnionRoomGroupOffsets[5][2];

@@ -1,6 +1,7 @@
 #include "task.h"
 #include "main_new_keys.h"
 #include "palette_fade_active.h"
+#include "player_avatar_compat.h"
 
 #define LOCALID_PLAYER 0xFF
 #define LOCALID_TRUCK_BOX_TOP 1
@@ -66,10 +67,6 @@ struct SaveBlock1SceneCompat {
 
 
 
-struct PlayerAvatarCompat {
-  u8 raw00[5];
-  u8 objectEventId;
-};
 
 struct ObjectEventCompat {
   u8 raw00;
@@ -93,7 +90,7 @@ struct SpriteCompat {
 extern struct SaveBlock1SceneCompat *gSaveBlock1Ptr;
 extern struct PaletteFadeActive gPaletteFade;
 extern struct MainNewKeys gMain;
-extern struct PlayerAvatarCompat gPlayerAvatar;
+extern struct PlayerAvatar gPlayerAvatar;
 extern struct ObjectEventCompat gObjectEvents[];
 extern struct SpriteCompat gSprites[];
 extern u16 gPlttBufferFaded[];

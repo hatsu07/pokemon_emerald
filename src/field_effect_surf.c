@@ -1,4 +1,5 @@
 #include "task.h"
+#include "player_avatar_compat.h"
 
 #define MAX_TASKS 16
 #define MAX_OBJECT_EVENTS 16
@@ -19,12 +20,6 @@
 #define tDestY data[2]
 #define tMonId data[15]
 
-struct PlayerAvatar {
-  u8 flags;
-  u8 pad01[4];
-  u8 objectEventId;
-  u8 preventStep;
-};
 
 struct ObjectEvent {
   u8 pad00[0x18];

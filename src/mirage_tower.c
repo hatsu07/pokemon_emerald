@@ -2,6 +2,7 @@
 #include "sprite_template_opaque.h"
 #include "task.h"
 #include "palette_util.h"
+#include "player_avatar_compat.h"
 
 /*
  * Matching-C owner for Mirage Tower.
@@ -25,10 +26,6 @@ struct ObjectEvent {
   u8 filler05[31];
 };
 
-struct PlayerAvatar {
-  u8 filler00[5];
-  u8 objectEventId;
-};
 
 struct OamData {
   u16 attr0;
