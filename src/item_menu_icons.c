@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "sprite_palette_void.h"
 
 typedef u32 bool32;
 #define TAG_BAG_GFX 100
@@ -77,11 +78,6 @@ struct Sprite {
   u8 subpriority;
 };
 
-
-struct SpritePalette {
-  const void *data;
-  u16 tag;
-};
 
 struct CompressedSpritePalette {
   const void *data;

@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "sprite_palette_void.h"
 
 #define NUM_SPECIES 412
 #define SPECIES_UNOWN 201
@@ -26,10 +27,6 @@ struct CompressedSpritePalette {
   u16 tag;
 };
 
-struct SpritePalette {
-  const void *data;
-  u16 tag;
-};
 
 extern u8 gDecompressionBuffer[];
 extern const struct CompressedSpriteSheet gMonFrontPicTable[];
