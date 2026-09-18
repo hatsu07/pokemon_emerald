@@ -1,25 +1,14 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef u8 bool8;
-
-#define FALSE 0
-#define TRUE 1
+#include "task.h"
 
 struct Pokemon {
   u8 raw[100];
 };
 
-struct Task {
-  u8 pad0[8];
-  u16 data[16];
-};
 
 extern u16 gSpecialVar_Result;
 extern void (*gFieldCallback2)(void);
 extern void (*gPostMenuFieldCallback)(void);
 extern u32 gFieldEffectArguments[];
-extern struct Task gTasks[];
 extern struct Pokemon gPlayerParty[];
 extern u8 gStringVar1[];
 extern const u8 EventScript_UseStrength[];
