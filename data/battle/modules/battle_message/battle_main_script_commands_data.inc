@@ -464,15 +464,15 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gBattleStringJP_LOSTTOOPPONENTBYREFEREE @ +0x59C
 	@ ANALYSIS: POINTER_TABLE entries=3 size=0xC
 	.4byte gBattleStringJP_TIEDOPPONENTBYREFEREE
-	.4byte sBattleStatusText_JP_0
-	.4byte sBattleStatusText_JP_1
+	.4byte gBattleStringJP_WONBYREFEREE
+	.4byte gBattleStringJP_LOSTBYREFEREE
 	.4byte gText_NamingScreen_SentToSomeonesPC @ +0x5AC
 	.4byte gText_NamingScreen_SentToLanettesPC @ +0x5B0
 	.4byte gText_NamingScreen_SomeonesPCBoxFullSentToBox @ +0x5B4
 	.4byte gText_NamingScreen_LanettesPCBoxFullSentToBox @ +0x5B8
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
-	.4byte sBattleStatusText_JP_2
-	.4byte sBattleStatusText_JP_3
+	.4byte gBattleStringJP_REFEREE_DECISION_WIN
+	.4byte gBattleStringJP_REFEREE_DECISION_LOSE
 	@ pret/pokeemerald-jp direct xref for 0x085AB9A0: battle_script_commands.s: atk0F_resultmessage
 	@ Semantic split matching pret/pokeemerald src/battle_message.c array order.
 	.globl gMissStringIds

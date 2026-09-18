@@ -1920,26 +1920,26 @@ gStatusConditionStringsTable: @ 0x085AC04C
 	@ The first four are externally pointed to from the preceding battle data;
 	@ the fifth is the contiguous terminal control string before 0x085AC0B1.
 
-	.globl sBattleStatusText_JP_0
-sBattleStatusText_JP_0: @ 0x085AC070
+	.globl gBattleStringJP_WONBYREFEREE
+gBattleStringJP_WONBYREFEREE: @ 0x085AC070
 	.byte 0x0C, 0x36, 0x03, 0x48, 0x2D, 0x00, 0x01, 0x07, 0x27, 0x22, 0x13, 0xFE, 0x0A, 0x03, 0x0B, 0x2E
 	.byte 0x00, 0x0C, 0x1F, 0x0D, 0x06, 0xAC, 0xFF
 
-	.globl sBattleStatusText_JP_1
-sBattleStatusText_JP_1: @ 0x085AC087
+	.globl gBattleStringJP_LOSTBYREFEREE
+gBattleStringJP_LOSTBYREFEREE: @ 0x085AC087
 	.byte 0xFD, 0x23, 0x1A, 0xFE, 0x0C, 0x36, 0x03, 0x48, 0x2D, 0x00, 0x01, 0x07, 0x27, 0x22, 0x10, 0xAB
 	.byte 0xFF
 
-	.globl sBattleStatusText_JP_2
-sBattleStatusText_JP_2: @ 0x085AC098
+	.globl gBattleStringJP_REFEREE_DECISION_WIN
+gBattleStringJP_REFEREE_DECISION_WIN: @ 0x085AC098
 	.byte 0xFD, 0x25, 0xFF
 
-	.globl sBattleStatusText_JP_3
-sBattleStatusText_JP_3: @ 0x085AC09B
+	.globl gBattleStringJP_REFEREE_DECISION_LOSE
+gBattleStringJP_REFEREE_DECISION_LOSE: @ 0x085AC09B
 	.byte 0xFD, 0x31, 0xFF
 
-	.globl sBattleStatusText_JP_4
-sBattleStatusText_JP_4: @ 0x085AC09E
+	.globl gBattleStringJP_UNUSED_REFEREE_STATUS
+gBattleStringJP_UNUSED_REFEREE_STATUS: @ 0x085AC09E
 	.byte 0xFC, 0x10, 0x11, 0x00, 0xFD, 0x1C, 0x19, 0x00, 0xFD, 0x1D, 0x1A, 0xFE, 0x16, 0x3A, 0x41, 0x0C
 	.byte 0x10, 0xAB, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085AC0B1: battle_message.s: BufferStringBattle

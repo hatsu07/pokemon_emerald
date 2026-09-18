@@ -362,9 +362,9 @@ gObjectEventGraphicsInfoPointers:
 gMauvilleOldManGraphicsInfoPointers: @ 0x084DDE30
 	@ 7-entry Mauville old-man graphics-info selector table.
 	.4byte gObjectEventGraphicsInfo_MauvilleOldMan1 @ MAUVILLE_MAN_BARD
-	.4byte gMauvilleOldManGraphicsInfo_JP_01 @ MAUVILLE_MAN_HIPSTER
-	.4byte gMauvilleOldManGraphicsInfo_JP_02 @ MAUVILLE_MAN_TRADER
-	.4byte gMauvilleOldManGraphicsInfo_JP_03 @ MAUVILLE_MAN_STORYTELLER
-	.4byte gMauvilleOldManGraphicsInfo_JP_04 @ MAUVILLE_MAN_GIDDY
-	.4byte gMauvilleOldManGraphicsInfo_JP_05 @ MAUVILLE_MAN_UNUSED1
-	.4byte gMauvilleOldManGraphicsInfo_JP_06 @ MAUVILLE_MAN_UNUSED2
+	.4byte gMauvilleOldManGraphicsInfo_Hipster @ MAUVILLE_MAN_HIPSTER
+	.4byte gMauvilleOldManGraphicsInfo_Trader @ MAUVILLE_MAN_TRADER
+	.4byte gMauvilleOldManGraphicsInfo_Storyteller @ MAUVILLE_MAN_STORYTELLER
+	.4byte gMauvilleOldManGraphicsInfo_Giddy @ MAUVILLE_MAN_GIDDY
+	.4byte gMauvilleOldManGraphicsInfo_Unused1 @ MAUVILLE_MAN_UNUSED1
+	.4byte gMauvilleOldManGraphicsInfo_Unused2 @ MAUVILLE_MAN_UNUSED2

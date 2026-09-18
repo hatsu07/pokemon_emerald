@@ -3298,23 +3298,23 @@ gObjectEventGraphicsInfo_ReporterF: @ 0x084E2738
 	.globl gObjectEventGraphicsInfo_MauvilleOldMan1
 gObjectEventGraphicsInfo_MauvilleOldMan1: @ 0x084E275C
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0100, 16, 32, 0x12, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_MauvilleOldMan1, gDummySpriteAffineAnimTable
-	.globl gMauvilleOldManGraphicsInfo_JP_01
-gMauvilleOldManGraphicsInfo_JP_01: @ 0x084E2780
+	.globl gMauvilleOldManGraphicsInfo_Hipster
+gMauvilleOldManGraphicsInfo_Hipster: @ 0x084E2780
 	object_event_graphics_info 0xFFFF, 0x1104, 0x11FF, 0x0100, 16, 32, 0x13, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_MauvilleOldMan1, gDummySpriteAffineAnimTable
-	.globl gMauvilleOldManGraphicsInfo_JP_02
-gMauvilleOldManGraphicsInfo_JP_02: @ 0x084E27A4
+	.globl gMauvilleOldManGraphicsInfo_Trader
+gMauvilleOldManGraphicsInfo_Trader: @ 0x084E27A4
 	object_event_graphics_info 0xFFFF, 0x1105, 0x11FF, 0x0100, 16, 32, 0x14, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_MauvilleOldMan1, gDummySpriteAffineAnimTable
-	.globl gMauvilleOldManGraphicsInfo_JP_03
-gMauvilleOldManGraphicsInfo_JP_03: @ 0x084E27C8
+	.globl gMauvilleOldManGraphicsInfo_Storyteller
+gMauvilleOldManGraphicsInfo_Storyteller: @ 0x084E27C8
 	object_event_graphics_info 0xFFFF, 0x1103, 0x11FF, 0x0100, 16, 32, 0x12, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_MauvilleOldMan2, gDummySpriteAffineAnimTable
-	.globl gMauvilleOldManGraphicsInfo_JP_04
-gMauvilleOldManGraphicsInfo_JP_04: @ 0x084E27EC
+	.globl gMauvilleOldManGraphicsInfo_Giddy
+gMauvilleOldManGraphicsInfo_Giddy: @ 0x084E27EC
 	object_event_graphics_info 0xFFFF, 0x1104, 0x11FF, 0x0100, 16, 32, 0x13, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_MauvilleOldMan2, gDummySpriteAffineAnimTable
-	.globl gMauvilleOldManGraphicsInfo_JP_05
-gMauvilleOldManGraphicsInfo_JP_05: @ 0x084E2810
+	.globl gMauvilleOldManGraphicsInfo_Unused1
+gMauvilleOldManGraphicsInfo_Unused1: @ 0x084E2810
 	object_event_graphics_info 0xFFFF, 0x1105, 0x11FF, 0x0100, 16, 32, 0x14, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_MauvilleOldMan2, gDummySpriteAffineAnimTable
-	.globl gMauvilleOldManGraphicsInfo_JP_06
-gMauvilleOldManGraphicsInfo_JP_06: @ 0x084E2834
+	.globl gMauvilleOldManGraphicsInfo_Unused2
+gMauvilleOldManGraphicsInfo_Unused2: @ 0x084E2834
 	object_event_graphics_info 0xFFFF, 0x1106, 0x11FF, 0x0100, 16, 32, 0x15, 1, sObjectEventOam_16x32, sObjectEventSubspriteTables_16x32, sObjectEventAnimTable_084E1554, sSpriteFrameImages_MauvilleOldMan2, gDummySpriteAffineAnimTable
 	.globl gObjectEventGraphicsInfo_UnusedNatuDoll
 gObjectEventGraphicsInfo_UnusedNatuDoll: @ 0x084E2858
