@@ -5,6 +5,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
+#include "main_new_keys.h"
 
 struct Sprite;
 
@@ -27,10 +28,6 @@ struct MonMarkingsMenuCompat {
   u8 tileLoadState;
 };
 
-struct MainCompat {
-  u8 raw00[0x2E];
-  u16 newKeys;
-};
 
 #define FALSE 0
 #define TRUE 1
@@ -47,7 +44,7 @@ struct MainCompat {
 #define SELECTION_CANCEL (SELECTION_OK + 1)
 
 extern struct MonMarkingsMenuCompat *sMonMarkingsMenu;
-extern struct MainCompat gMain;
+extern struct MainNewKeys gMain;
 
 extern void CreateMonMarkingsMenuSprites(s16 x, s16 y, u16 baseTileTag,
                                          u16 basePaletteTag);

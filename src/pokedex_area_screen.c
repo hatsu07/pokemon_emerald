@@ -4,6 +4,7 @@
 #include "sprite_palette_void.h"
 
 #include "task.h"
+#include "main_new_keys.h"
 #include "palette_fade_byte7.h"
 #include "pokemon_compat.h"
 #include "compressed_sprite_sheet.h"
@@ -126,10 +127,6 @@ extern void *AllocZeroed(u32 size);
 extern void Task_PokedexAreaScreen_0(u8 taskId);
 extern void Task_PokedexAreaScreen_1(u8 taskId);
 
-struct MainInputCompat {
-  u8 raw00[0x2E];
-  u16 newKeys;
-};
 
 struct PaletteFadeControlCompat {
   u32 multipurpose1;
@@ -145,7 +142,7 @@ struct SaveBlock2OptionsCompat {
   u8 optionsButtonMode;
 };
 
-extern struct MainInputCompat gMain;
+extern struct MainNewKeys gMain;
 extern struct PaletteFadeControlCompat gPaletteFade;
 extern struct SaveBlock2OptionsCompat *gSaveBlock2Ptr;
 extern void PlaySE(u16 songNum);
