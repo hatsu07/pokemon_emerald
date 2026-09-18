@@ -46,6 +46,13 @@ def main():
     parser.add_argument("--asm-output", required=True)
     parser.add_argument("--object-output", required=True)
     parser.add_argument(
+        "--include-dir",
+        action="append",
+        default=[],
+        metavar="DIR",
+        help="header search directory passed to cpp",
+    )
+    parser.add_argument(
         "--define",
         action="append",
         default=[],
@@ -87,6 +94,10 @@ def main():
     asm_output.parent.mkdir(parents=True, exist_ok=True)
     object_output.parent.mkdir(parents=True, exist_ok=True)
 
+    include_args = []
+    for include_dir in args.include_dir:
+        include_args.extend(["-I", include_dir])
+
     define_args = []
     for define in args.define:
         if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(=.*)?", define):
@@ -102,6 +113,7 @@ def main():
         "-std=gnu89",
         "-x",
         "c",
+        *include_args,
         *define_args,
         str(source),
     ])

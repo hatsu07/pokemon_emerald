@@ -1,4 +1,4 @@
-#include "../include/save_failed_screen.h"
+#include "save_failed_screen.h"
 
 #define CLOCK_RUNNING 0
 #define DEBUG_TIMER 1

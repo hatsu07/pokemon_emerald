@@ -66,6 +66,11 @@ endif()
 set(C_BUILD_DIR "${CMAKE_BINARY_DIR}/c")
 set(AGBCC_COMPILE_DRIVER
     "${CMAKE_SOURCE_DIR}/tools/build_deps/compile_agbcc.py")
+set(AGBCC_PROJECT_INCLUDE_DIR
+    "${CMAKE_SOURCE_DIR}/include")
+file(GLOB_RECURSE AGBCC_PROJECT_HEADERS
+    CONFIGURE_DEPENDS
+    "${AGBCC_PROJECT_INCLUDE_DIR}/*.h")
 
 set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
     "${C_BUILD_DIR}")
@@ -127,6 +132,7 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
         COMMAND "${PYTHON3_EXECUTABLE}"
             "${AGBCC_COMPILE_DRIVER}"
             --cpp "${ARM_NONE_EABI_CPP}"
+            --include-dir "${AGBCC_PROJECT_INCLUDE_DIR}"
             --agbcc "${AGBCC_MODULE_COMPILER}"
             --as "${AS}"
             --source "${${VAR_PREFIX}_C_SOURCE}"
@@ -137,6 +143,7 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
             ${AGBCC_MODULE_SYMBOL_SIZE_ARGS}
         DEPENDS
             "${${VAR_PREFIX}_C_SOURCE}"
+            ${AGBCC_PROJECT_HEADERS}
             "${AGBCC_COMPILE_DRIVER}"
             "${AGBCC_MODULE_COMPILER}"
         WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
