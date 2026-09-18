@@ -2,6 +2,7 @@
 #include "sprite_palette_u16.h"
 
 #include "task.h"
+#include "local_time.h"
 #include "compressed_sprite_sheet.h"
 #include "pokemon_compat.h"
 #include "palette_util.h"
@@ -916,14 +917,8 @@ void Task_SlideGridOffscreen(u8 taskId) {
     f;                                                                         \
   })
 
-struct TimeCompat {
-  s16 days;
-  s8 hours;
-  s8 minutes;
-  s8 seconds;
-};
 
-extern struct TimeCompat gLocalTime;
+extern struct Time gLocalTime;
 extern const u16 sRouletteBallStartAngles[4];
 
 u16 Random(void);

@@ -4,6 +4,7 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
+#include "local_time.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -18,15 +19,9 @@ struct PokemonJP {
   u8 data[100];
 };
 
-struct LocalTimeJP {
-  s16 days;
-  s8 hours;
-  s8 minutes;
-  s8 seconds;
-};
 
 extern struct PokemonJP gPlayerParty[PARTY_SIZE];
-extern struct LocalTimeJP gLocalTime;
+extern struct Time gLocalTime;
 extern const u8 sShoalTideByHour[24];
 
 #define gLocalTime_JP gLocalTime

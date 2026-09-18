@@ -6,6 +6,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef unsigned char bool8;
 typedef volatile unsigned short vu16;
+#include "local_time.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -54,12 +55,6 @@ struct SiiRtcInfo {
   u8 alarmMinute;
 };
 
-struct Time {
-  s16 days;
-  s8 hours;
-  s8 minutes;
-  s8 seconds;
-};
 
 struct SaveBlock2RtcPrefix {
   u8 filler[0x98];
