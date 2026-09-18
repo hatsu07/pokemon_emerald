@@ -1,4 +1,5 @@
 #include "task.h"
+#include "palette_fade_active.h"
 
 /* Consolidated option menu C source. Each block is compiled separately by
  * cmake/agbcc_modules.cmake. */
@@ -317,12 +318,7 @@ struct BgTemplate {
 extern struct Main gMain;
 extern struct SaveBlock2 *gSaveBlock2Ptr;
 
-struct PaletteFade {
-  u8 pad00[7];
-  u8 flags : 7;
-  u8 active : 1;
-};
-extern struct PaletteFade gPaletteFade;
+extern struct PaletteFadeActive gPaletteFade;
 
 extern const u16 sOptionMenuText_Pal[16];
 extern const u8 *const sOptionMenuItemsNames[7];
