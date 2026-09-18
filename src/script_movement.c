@@ -1,34 +1,15 @@
-typedef signed short s16;
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef u8 bool8;
-typedef void (*TaskFunc)(u8);
-
-#define FALSE 0
-#define TRUE 1
+#include "task.h"
 
 #define OBJECT_EVENTS_COUNT 16
 #define NUM_TASK_DATA 16
-#define TASK_NONE 0xFF
 #define LOCALID_PLAYER 0xFF
 #define MOVEMENT_ACTION_STEP_END 0xFE
 
-struct TaskCompat {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[NUM_TASK_DATA];
-};
 
 struct ObjectEventCompat {
   u8 raw[36];
 };
 
-extern struct TaskCompat gTasks[];
 extern struct ObjectEventCompat gObjectEvents[];
 extern const u32 gBitTable[];
 extern const u8 *sMovementScripts[OBJECT_EVENTS_COUNT];
@@ -36,9 +17,7 @@ extern const u8 *sMovementScripts[OBJECT_EVENTS_COUNT];
 extern bool8 TryGetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum,
                                                 u8 mapGroup, u8 *objEventId);
 extern bool8 FuncIsActiveTask(TaskFunc func);
-extern u8 CreateTask(TaskFunc func, u8 priority);
 extern u8 FindTaskIdByFunc(TaskFunc func);
-extern void DestroyTask(u8 taskId);
 extern void UnfreezeEventObject(struct ObjectEventCompat *objectEvent);
 extern bool8
 EventObjectIsHeldMovementActive(struct ObjectEventCompat *objectEvent);

@@ -1,11 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
-typedef u8 bool8;
-
-#define FALSE 0
-#define TRUE 1
+#include "task.h"
 
 #define AREA_SCREEN_WIDTH 32
 #define AREA_SCREEN_HEIGHT 20
@@ -119,18 +112,8 @@ struct MapHeaderCompat {
 
 extern struct PokedexAreaScreenCompat *sPokedexAreaScreen;
 
-struct TaskCompat {
-  void (*func)(u8 taskId);
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  short data[16];
-};
 
-extern struct TaskCompat gTasks[];
 extern void *AllocZeroed(u32 size);
-extern u8 CreateTask(void (*func)(u8 taskId), u8 priority);
 extern void Task_PokedexAreaScreen_0(u8 taskId);
 extern void Task_PokedexAreaScreen_1(u8 taskId);
 
@@ -162,7 +145,6 @@ extern void DestroySprite(struct SpriteCompat *sprite);
 extern void FreeSpriteTilesByTag(u16 tag);
 extern void FreeSpritePaletteByTag(u16 tag);
 extern void ResetPokedexAreaMapBg(void);
-extern void DestroyTask(u8 taskId);
 extern void FreePokedexAreaMapBgNum(void);
 extern void Free(void *ptr);
 extern void ResetSpriteData(void);
@@ -310,7 +292,6 @@ extern u16 MonTryLearningNewMove(struct EvolutionPokemonCompat *mon,
                                  u8 firstMove);
 extern void StopMapMusic();
 extern void Overworld_PlaySpecialMapMusic();
-extern void DestroyTask();
 extern void FreeMonSpritesGfx();
 extern void Free();
 extern void FreeAllWindowBuffers();
@@ -347,7 +328,7 @@ extern const u8 sBgAnim_Inner_Tilemap[];
 extern const u8 sBgAnim_Outer_Tilemap[];
 extern void DecompressAndLoadBgGfxUsingHeap();
 extern void CopyToBgTilemapBuffer();
-extern u8 FindTaskIdByFunc(void (*func)(u8));
+extern u8 FindTaskIdByFunc(TaskFunc func);
 extern void FillPalette(u16 value, u16 offset, u16 size);
 extern short Cos(short angle, short amplitude);
 extern short Sin(short angle, short amplitude);
