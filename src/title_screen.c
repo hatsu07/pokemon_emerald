@@ -1,14 +1,7 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
+#include "task.h"
+
 #include "oam_data_u16.h"
 
-#define TRUE 1
-#define FALSE 0
 
 #define DISPLAY_WIDTH 240
 #define VERSION_BANNER_Y_GOAL 48
@@ -52,20 +45,9 @@ struct Sprite {
   u8 filler3F[5];
 };
 
-typedef void (*TaskFunc)(u8);
-
-struct Task {
-  TaskFunc func;
-  bool8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct SpriteTemplate;
 
-extern struct Task gTasks[];
 extern struct Sprite gSprites[];
 extern u16 gPlttBufferFaded[];
 extern const u16 gTitleScreenAlphaBlend[];
@@ -238,8 +220,6 @@ static void VBlankCB(void) {
 
 /* Remaining title-screen owner compatibility declarations. */
 typedef u32 bool32;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
 
 #define A_BUTTON 0x0001
 #define B_BUTTON 0x0002
@@ -360,7 +340,6 @@ extern void FreeAllSpritePalettes(void);
 extern void
 LoadCompressedSpriteSheet(const struct CompressedSpriteSheetCompat *sheet);
 extern void LoadSpritePalette(const struct SpritePaletteCompat *palette);
-extern u8 CreateTask(void (*func)(u8), u8 priority);
 extern void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY,
                                    u8 targetY, u16 blendColor);
 extern void PanFadeAndZoomScreen(s16 x, s16 y, s16 zoom, s16 alpha);

@@ -1,31 +1,10 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef u8 bool8;
+#include "task.h"
+
 typedef u16 bool16;
 
-#define FALSE 0
-#define TRUE 1
 #define MAPGRID_IMPASSABLE 0x0C00
 
-typedef void (*TaskFunc)(u8 taskId);
 
-struct Task {
-  TaskFunc func;
-  bool8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
-
-extern struct Task gTasks[];
-
-extern u8 CreateTask(TaskFunc func, u8 priority);
-extern void DestroyTask(u8 taskId);
 extern void DrawWholeMapView(void);
 extern s32 MapGridGetMetatileIdAt(s32 x, s32 y);
 extern void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatile);

@@ -1,13 +1,4 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef u8 bool8;
-
-#define FALSE 0
-#define TRUE 1
+#include "task.h"
 
 #define PARTY_SIZE 6
 #define PARTY_ACTION_SOFTBOILED 10
@@ -20,16 +11,6 @@ typedef u8 bool8;
 #define SE_USE_ITEM 1
 #define SE_SELECT 5
 
-typedef void (*TaskFunc)(u8 taskId);
-
-struct Task {
-  TaskFunc func;
-  bool8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct Pokemon {
   u8 raw[100];
@@ -44,7 +25,6 @@ struct PartyMenu {
   s16 data[2];
 };
 
-extern struct Task gTasks[];
 extern struct Pokemon gPlayerParty[PARTY_SIZE];
 extern struct PartyMenu gPartyMenu;
 extern u8 gStringVar1[];

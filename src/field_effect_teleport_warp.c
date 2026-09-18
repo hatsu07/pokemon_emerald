@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "task.h"
 
 #define OBJECT_EVENTS_COUNT 16
 #define SPRITES_COUNT 64
@@ -11,14 +12,8 @@
 #define SUBSPRITES_IGNORE_PRIORITY 2
 #define SE_WARP_IN 0x2D
 
-typedef void (*TaskFunc)(u8);
 struct Task;
 typedef void (*TeleportWarpFunc)(struct Task *);
-struct Task {
-  TaskFunc func;
-  u8 isActive, prev, next, priority;
-  s16 data[16];
-};
 struct ObjectEvent {
   u32 active : 1;
   u32 singleMovementActive : 1;
@@ -84,7 +79,6 @@ struct Sprite {
   u8 subspriteMode : 2;
   u8 subpriority;
 };
-extern struct Task gTasks[16];
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct Sprite gSprites[SPRITES_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
@@ -94,8 +88,6 @@ extern s16 gSpriteCoordOffsetY;
 extern const u8 sFieldEffectSpinDirections[8];
 extern TeleportWarpFunc const sTeleportWarpOutFieldEffectFuncs[4];
 extern TeleportWarpFunc const sTeleportWarpInFieldEffectFuncs[3];
-extern u8 CreateTask(TaskFunc, u8);
-extern void DestroyTask(u8);
 extern u8 FindTaskIdByFunc(TaskFunc);
 extern void ScriptContext2_Enable(void);
 extern void ScriptContext2_Disable(void);

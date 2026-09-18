@@ -1,14 +1,7 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef unsigned char bool8;
+#include "task.h"
+
 typedef unsigned int bool32;
 
-#define FALSE 0
-#define TRUE 1
 
 #define SOUND_PAN_ATTACKER (-64)
 #define SOUND_PAN_TARGET 63
@@ -34,16 +27,6 @@ typedef unsigned int bool32;
 #define CRY_MODE_GROWL_1 9
 #define CRY_MODE_GROWL_2 10
 
-typedef void (*TaskFunc)(u8 taskId);
-
-struct Task {
-  TaskFunc func;
-  bool8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct Pokemon {
   u8 raw[100];
@@ -63,7 +46,6 @@ struct ContestResources_JP {
   struct ContestMoveAnimData_JP *moveAnim;
 };
 
-extern struct Task gTasks[];
 extern s16 gBattleAnimArgs[];
 extern u8 gBattleAnimAttacker;
 extern u8 gBattleAnimTarget;

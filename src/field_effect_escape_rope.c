@@ -1,28 +1,13 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
-#define FALSE 0
-#define TRUE 1
-#define NULL 0
+#include "task.h"
+
 #define OBJECT_EVENTS_COUNT 16
 #define DIR_SOUTH 1
 #define DIR_NORTH 2
 #define DIR_WEST 3
 #define DIR_EAST 4
 
-typedef void (*TaskFunc)(u8);
-typedef void (*MainCallback)(void);
 struct Task;
 typedef void (*EscapeRopeFunc)(struct Task *);
-struct Task {
-  TaskFunc func;
-  u8 isActive, prev, next, priority;
-  s16 data[16];
-};
 struct ObjectEvent {
   u32 active : 1;
   u32 singleMovementActive : 1;
@@ -72,7 +57,6 @@ struct PlayerAvatar {
   u8 flags, transitionFlags, runningState, tileTransitionState, spriteId,
       objectEventId, preventStep, pad7;
 };
-extern struct Task gTasks[16];
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
 extern u8 gPaletteFade[];
@@ -84,8 +68,6 @@ extern void ScriptContext2_Enable(void);
 extern void ScriptContext2_Disable(void);
 extern void FreezeEventObjects(void);
 extern void UnfreezeEventObjects(void);
-extern u8 CreateTask(TaskFunc, u8);
-extern void DestroyTask(u8);
 extern u8 FindTaskIdByFunc(TaskFunc);
 extern u8 GetPlayerFacingDirection(void);
 extern void TryFadeOutOldMapMusic(void);
