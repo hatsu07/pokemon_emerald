@@ -61,15 +61,6 @@ struct SpriteFrameImage;
 
 typedef void (*SpriteCallback)(struct Sprite *);
 
-struct SpriteTemplate {
-  u16 tileTag;
-  u16 paletteTag;
-  const struct OamData *oam;
-  const union AnimCmd *const *anims;
-  const struct SpriteFrameImage *images;
-  const union AffineAnimCmd *const *affineAnims;
-  SpriteCallback callback;
-};
 
 struct Sprite {
   struct OamData oam;
