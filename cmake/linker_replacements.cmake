@@ -561,6 +561,7 @@ replace_linker_text_placement(
 string(CONCAT BATTLE_GFX_SFX_UTIL_SPRITE_SET_INVISIBLE_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/battle_gfx_sfx_util_before_sprite_set_invisible.o(.text);\\n"
     "        ${C_BUILD_DIR}/battle_gfx_sfx_util_sprite_set_invisible.o(.text);\\n"
+    "        ${C_BUILD_DIR}/battle_gfx_sfx_util_shadow_callbacks.o(.text);\\n"
     "        ${ASM_BUILD_DIR}/battle_gfx_sfx_util_after_sprite_set_invisible.o(.text);")
 replace_linker_text_placement(
     battle_gfx_sfx_util
