@@ -1,43 +1,12 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef unsigned char bool8;
+#include "sprite.h"
+
 typedef unsigned short bool16;
 typedef unsigned int bool32;
-typedef volatile unsigned short vu16;
-
-#define FALSE 0
-#define TRUE 1
-#define NULL ((void *)0)
-
 #define ST_OAM_AFFINE_OFF 0
 #define ST_OAM_AFFINE_ERASE 2
 
 #define CPU_SET_SRC_FIXED (1 << 24)
 #define CPU_SET_16BIT 0
-
-struct OamData
-{
-    u32 y:8;
-    u32 affineMode:2;
-    u32 objMode:2;
-    u32 mosaic:1;
-    u32 bpp:1;
-    u32 shape:2;
-
-    u32 x:9;
-    u32 matrixNum:5;
-    u32 size:2;
-
-    u16 tileNum:10;
-    u16 priority:2;
-    u16 paletteNum:4;
-    u16 affineParam;
-};
-
 struct SpriteSheet
 {
     const void *data;
