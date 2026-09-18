@@ -1,4 +1,5 @@
 #include "task.h"
+#include "pokemon_compat.h"
 
 #define PARTY_SIZE 6
 #define PARTY_ACTION_SOFTBOILED 10
@@ -12,9 +13,6 @@
 #define SE_SELECT 5
 
 
-struct Pokemon {
-  u8 raw[100];
-};
 
 struct PartyMenu {
   u8 padding0[9];
@@ -25,7 +23,7 @@ struct PartyMenu {
   s16 data[2];
 };
 
-extern struct Pokemon gPlayerParty[PARTY_SIZE];
+extern struct PokemonCompat gPlayerParty[PARTY_SIZE];
 extern struct PartyMenu gPartyMenu;
 extern u8 gStringVar1[];
 extern u8 gStringVar4[];
@@ -33,14 +31,14 @@ extern const u8 gText_PkmnHPRestoredByVar2[];
 extern const u8 gText_CantBeUsedOnPkmn[];
 
 extern u8 GetCursorSelectionMonId(void);
-extern u32 GetMonData(struct Pokemon *mon, s32 field);
+extern u32 GetMonData(struct PokemonCompat *mon, s32 field);
 extern void AnimatePartySlot(u8 slot, u8 animNum);
 extern void DisplayPartyMenuStdMessage(u32 stringId);
 extern void Task_HandleChooseMonInput(u8 taskId);
 extern void PlaySE(u16 songNum);
 extern void PartyMenuModifyHP(u8 taskId, u8 slot, s8 hpIncrement,
                               s16 hpDifference, TaskFunc task);
-extern u8 *GetMonNickname(struct Pokemon *mon, u8 *dest);
+extern u8 *GetMonNickname(struct PokemonCompat *mon, u8 *dest);
 extern void StringExpandPlaceholders(u8 *dest, const u8 *src);
 extern u8 DisplayPartyMenuMessage(const u8 *str, bool8 keepOpen);
 extern void ScheduleBgCopyTilemapToVram(u8 bg);

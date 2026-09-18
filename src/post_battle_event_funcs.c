@@ -4,14 +4,12 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef u8 bool8;
 typedef u32 bool32;
+#include "pokemon_compat.h"
 
 #define FALSE 0
 #define TRUE 1
 #define PARTY_SIZE 6
 
-struct Pokemon {
-  u8 raw[100];
-};
 
 struct SaveBlock2PostBattleJP {
   u8 pad0[8];
@@ -23,7 +21,7 @@ struct SaveBlock2PostBattleJP {
 };
 
 extern struct SaveBlock2PostBattleJP *gSaveBlock2Ptr;
-extern struct Pokemon gPlayerParty[];
+extern struct PokemonCompat gPlayerParty[];
 extern u8 gHasHallOfFameRecords;
 
 void HealPlayerParty(void);
@@ -33,11 +31,11 @@ u32 GetGameStat(u8 statId);
 void SetGameStat(u8 statId, u32 value);
 void SetContinueGameWarpStatus(void);
 void SetContinueGameWarpToHealLocation(u16 healLocation);
-u32 GetMonData(struct Pokemon *mon, s32 field);
-void SetMonData(struct Pokemon *mon, s32 field, const void *data);
-u8 GetRibbonCount(struct Pokemon *mon);
+u32 GetMonData(struct PokemonCompat *mon, s32 field);
+void SetMonData(struct PokemonCompat *mon, s32 field, const void *data);
+u8 GetRibbonCount(struct PokemonCompat *mon);
 void IncrementGameStat(u8 statId);
-void TryPutSpotTheCutiesOnAir(struct Pokemon *mon, u8 ribbonField);
+void TryPutSpotTheCutiesOnAir(struct PokemonCompat *mon, u8 ribbonField);
 void SetMainCallback2(void (*callback)(void));
 void CB2_DoHallOfFameScreen(void);
 void CB2_WhiteOut(void);
@@ -74,7 +72,7 @@ int GameClear(void) {
   ribbonGet = FALSE;
 
   for (i = 0; i < PARTY_SIZE; i++) {
-    struct Pokemon *mon = &gPlayerParty[i];
+    struct PokemonCompat *mon = &gPlayerParty[i];
 
     ribbonCounts[i].partyIndex = i;
     ribbonCounts[i].count = 0;

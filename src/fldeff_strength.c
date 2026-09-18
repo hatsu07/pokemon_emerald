@@ -1,15 +1,13 @@
 #include "task.h"
+#include "pokemon_compat.h"
 
-struct Pokemon {
-  u8 raw[100];
-};
 
 
 extern u16 gSpecialVar_Result;
 extern void (*gFieldCallback2)(void);
 extern void (*gPostMenuFieldCallback)(void);
 extern u32 gFieldEffectArguments[];
-extern struct Pokemon gPlayerParty[];
+extern struct PokemonCompat gPlayerParty[];
 extern u8 gStringVar1[];
 extern const u8 EventScript_UseStrength[];
 
@@ -18,7 +16,7 @@ u8 GetCursorSelectionMonId(void);
 void FieldCallback_PrepareFadeInFromMenu(void);
 void ScriptContext1_SetupScript(const u8 *script);
 u8 oei_task_add(void);
-u8 *GetMonNickname(struct Pokemon *mon, u8 *dest);
+u8 *GetMonNickname(struct PokemonCompat *mon, u8 *dest);
 void FieldEffectActiveListRemove(u8 id);
 void EnableBothScriptContexts(void);
 

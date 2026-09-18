@@ -1,4 +1,5 @@
 #include "task.h"
+#include "pokemon_compat.h"
 
 typedef unsigned int bool32;
 
@@ -28,9 +29,6 @@ typedef unsigned int bool32;
 #define CRY_MODE_GROWL_2 10
 
 
-struct Pokemon {
-  u8 raw[100];
-};
 
 struct ContestMoveAnimData_JP {
   u16 species;
@@ -50,8 +48,8 @@ extern s16 gBattleAnimArgs[];
 extern u8 gBattleAnimAttacker;
 extern u8 gBattleAnimTarget;
 extern u16 gBattlerPartyIndexes[];
-extern struct Pokemon gEnemyParty[];
-extern struct Pokemon gPlayerParty[];
+extern struct PokemonCompat gEnemyParty[];
+extern struct PokemonCompat gPlayerParty[];
 extern struct ContestResources_JP *gContestResources;
 extern u16 gAnimBattlerSpecies[];
 extern s8 gAnimCustomPanning;
@@ -62,7 +60,7 @@ extern s16 CalculatePanIncrement(s16 sourcePan, s16 targetPan,
 extern void DestroyAnimSoundTask(u8 taskId);
 extern void DestroyAnimVisualTask(u8 taskId);
 extern u8 GetBattlerSide(u8 battler);
-extern u32 GetMonData(struct Pokemon *mon, s32 field);
+extern u32 GetMonData(struct PokemonCompat *mon, s32 field);
 extern bool8 IsBattlerSpriteVisible(u8 battler);
 extern bool8 IsContest(void);
 extern bool8 IsCryPlaying(void);

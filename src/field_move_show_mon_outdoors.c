@@ -1,5 +1,6 @@
 #include "sprite.h"
 #include "task.h"
+#include "pokemon_compat.h"
 
 /* Consolidated field move show-mon C source. Each block is compiled separately
  * by cmake/agbcc_modules.cmake. */
@@ -48,9 +49,6 @@ struct Sprite {
   u8 pad3E[6];
 };
 
-struct Pokemon {
-  u8 raw[100];
-};
 
 struct Main {
   u8 pad00[12];
@@ -59,7 +57,7 @@ struct Main {
 
 extern struct Sprite gSprites[MAX_SPRITES];
 extern s32 gFieldEffectArguments[8];
-extern struct Pokemon gPlayerParty[PARTY_SIZE];
+extern struct PokemonCompat gPlayerParty[PARTY_SIZE];
 extern struct Main gMain;
 
 extern FieldMoveShowMonFunc const sFieldMoveShowMonOutdoorsEffectFuncs[7];
@@ -68,7 +66,7 @@ extern u8 FindTaskIdByFunc(TaskFunc);
 extern u8 GetCurrentMapType(void);
 extern bool8 IsMapTypeOutdoors(u8);
 extern u8 InitFieldMoveMonSprite(u32, u32, u32);
-extern u32 GetMonData(struct Pokemon *, s32);
+extern u32 GetMonData(struct PokemonCompat *, s32);
 extern u32 FieldEffectStart(u8);
 extern void FieldEffectActiveListRemove(u8);
 extern void StoreWordInTwoHalfwords(u16 *, u32);
@@ -114,7 +112,7 @@ bool8 FldEff_FieldMoveShowMon(void) {
 }
 
 bool8 FldEff_FieldMoveShowMonInit(void) {
-  struct Pokemon *pokemon;
+  struct PokemonCompat *pokemon;
   bool32 noDucking = gFieldEffectArguments[0] & SHOW_MON_CRY_NO_DUCKING;
 
   pokemon = &gPlayerParty[(u8)gFieldEffectArguments[0]];

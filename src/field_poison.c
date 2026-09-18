@@ -5,6 +5,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 typedef u32 bool32;
+#include "pokemon_compat.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -34,11 +35,8 @@ typedef u32 bool32;
 #define FLDPSN_WHITEOUT 1
 #define FLDPSN_FRONTIER_WHITEOUT 2
 
-struct Pokemon {
-  u8 raw[100];
-};
 
-extern struct Pokemon gPlayerParty[PARTY_SIZE];
+extern struct PokemonCompat gPlayerParty[PARTY_SIZE];
 extern u8 gStringVar1[];
 extern u16 gSpecialVar_Result;
 extern const u8 gText_PkmnFainted_FldPsn[];
@@ -47,8 +45,8 @@ extern const u8 gText_PkmnFainted_FldPsn[];
 extern s16 sTaskWork1[][20];
 
 extern u32 GetMonData();
-extern void SetMonData(struct Pokemon *pokemon, s32 field, const void *data);
-extern void AdjustFriendship(struct Pokemon *pokemon, u8 event);
+extern void SetMonData(struct PokemonCompat *pokemon, s32 field, const void *data);
+extern void AdjustFriendship(struct PokemonCompat *pokemon, u8 event);
 extern void StringGetEnd10(u8 *str);
 extern u8 pokemon_ailments_get_primary(u32 status);
 extern u8 IsFieldMessageBoxHidden(void);
@@ -62,7 +60,7 @@ extern u8 CreateTask(void (*func)(u8), u8 priority);
 extern void ScriptContext1_Stop(void);
 extern void FldEffPoison_Start(void);
 
-bool32 IsMonValidSpecies(struct Pokemon *pokemon);
+bool32 IsMonValidSpecies(struct PokemonCompat *pokemon);
 bool32 AllMonsFainted(void);
 void FaintFromFieldPoison(u8 partyIdx);
 bool32 MonFaintedFromPoison(u8 partyIdx);
@@ -70,7 +68,7 @@ void Task_WhiteOut(u8 taskId);
 void ExecuteWhiteOut(void);
 s32 DoPoisonFieldEffect(void);
 
-bool32 IsMonValidSpecies(struct Pokemon *pokemon) {
+bool32 IsMonValidSpecies(struct PokemonCompat *pokemon) {
   u16 species = GetMonData(pokemon, MON_DATA_SPECIES_OR_EGG);
 
   if (species == SPECIES_NONE || species == SPECIES_EGG)
@@ -81,7 +79,7 @@ bool32 IsMonValidSpecies(struct Pokemon *pokemon) {
 
 bool32 AllMonsFainted(void) {
   int i;
-  struct Pokemon *pokemon = gPlayerParty;
+  struct PokemonCompat *pokemon = gPlayerParty;
 
   for (i = 0; i < PARTY_SIZE; i++, pokemon++) {
     if (IsMonValidSpecies(pokemon) && GetMonData(pokemon, MON_DATA_HP) != 0)
@@ -92,7 +90,7 @@ bool32 AllMonsFainted(void) {
 }
 
 void FaintFromFieldPoison(u8 partyIdx) {
-  struct Pokemon *pokemon = &gPlayerParty[partyIdx];
+  struct PokemonCompat *pokemon = &gPlayerParty[partyIdx];
   u32 status = STATUS1_NONE;
 
   AdjustFriendship(pokemon, FRIENDSHIP_EVENT_FAINT_FIELD_PSN);
@@ -102,7 +100,7 @@ void FaintFromFieldPoison(u8 partyIdx) {
 }
 
 bool32 MonFaintedFromPoison(u8 partyIdx) {
-  struct Pokemon *pokemon = &gPlayerParty[partyIdx];
+  struct PokemonCompat *pokemon = &gPlayerParty[partyIdx];
 
   if (IsMonValidSpecies(pokemon) && GetMonData(pokemon, MON_DATA_HP) == 0 &&
       pokemon_ailments_get_primary(GetMonData(pokemon, MON_DATA_STATUS)) ==
@@ -161,7 +159,7 @@ void ExecuteWhiteOut(void) {
 s32 DoPoisonFieldEffect(void) {
   int i;
   u32 hp;
-  struct Pokemon *pokemon = gPlayerParty;
+  struct PokemonCompat *pokemon = gPlayerParty;
   u32 numPoisoned = 0;
   u32 numFainted = 0;
 

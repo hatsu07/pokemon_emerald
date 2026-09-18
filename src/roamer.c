@@ -6,6 +6,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
 typedef u16 bool16;
+#include "pokemon_compat.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -24,9 +25,6 @@ typedef u16 bool16;
 #define MON_DATA_MAX_HP 0x3A
 #define MON_DATA_IVS 0x42
 
-struct Pokemon {
-  u8 raw[100];
-};
 
 struct RoamerJP {
   u32 ivs;
@@ -53,22 +51,22 @@ struct SaveBlock1RoamerJP {
 };
 
 extern struct SaveBlock1RoamerJP *gSaveBlock1Ptr;
-extern struct Pokemon gEnemyParty[];
+extern struct PokemonCompat gEnemyParty[];
 extern u16 gSpecialVar_0x8004;
 extern const u8 sRoamerLocations[21][6];
 extern u8 sLocationHistory[3][2];
 extern u8 sRoamerLocation[2];
 
 void *memset(void *dest, int value, unsigned long size);
-void CreateMon(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV,
+void CreateMon(struct PokemonCompat *mon, u16 species, u8 level, u8 fixedIV,
                u8 hasFixedPersonality, u32 personality, u8 otIdType,
                u32 fixedOtId);
-u32 GetMonData(struct Pokemon *mon, s32 field);
+u32 GetMonData(struct PokemonCompat *mon, s32 field);
 u16 Random(void);
 void ZeroEnemyPartyMons(void);
-void CreateMonWithIVsPersonality(struct Pokemon *mon, u16 species, u8 level,
+void CreateMonWithIVsPersonality(struct PokemonCompat *mon, u16 species, u8 level,
                                  u32 ivs, u32 personality);
-void SetMonData(struct Pokemon *mon, s32 field, const void *data);
+void SetMonData(struct PokemonCompat *mon, s32 field, const void *data);
 
 #define ROAMER (&gSaveBlock1Ptr->roamer)
 
@@ -172,7 +170,7 @@ bool8 IsRoamerAt(u8 mapGroup, u8 mapNum) {
 }
 
 void CreateRoamerMonInstance(void) {
-  struct Pokemon *mon = &gEnemyParty[0];
+  struct PokemonCompat *mon = &gEnemyParty[0];
   ZeroEnemyPartyMons();
   CreateMonWithIVsPersonality(mon, ROAMER->species, ROAMER->level, ROAMER->ivs,
                               ROAMER->personality);
@@ -195,7 +193,7 @@ bool8 TryStartRoamerEncounter(void) {
   }
 }
 
-void UpdateRoamerHPStatus(struct Pokemon *mon) {
+void UpdateRoamerHPStatus(struct PokemonCompat *mon) {
   ROAMER->hp = GetMonData(mon, MON_DATA_HP);
   ROAMER->status = GetMonData(mon, MON_DATA_STATUS);
   RoamerMoveToOtherLocationSet();
