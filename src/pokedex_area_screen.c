@@ -6,6 +6,7 @@
 #include "task.h"
 #include "main_new_keys.h"
 #include "palette_fade_byte7.h"
+#include "palette_fade_active.h"
 #include "pokemon_compat.h"
 #include "compressed_sprite_sheet.h"
 #include "compressed_sprite_palette.h"
@@ -128,14 +129,6 @@ extern void Task_PokedexAreaScreen_0(u8 taskId);
 extern void Task_PokedexAreaScreen_1(u8 taskId);
 
 
-struct PaletteFadeControlCompat {
-  u32 multipurpose1;
-  u8 delayCounter : 6;
-  u16 y : 5;
-  u16 targetY : 5;
-  u16 blendColor : 15;
-  u16 active : 1;
-};
 
 struct SaveBlock2OptionsCompat {
   u8 raw00[0x13];
@@ -143,7 +136,7 @@ struct SaveBlock2OptionsCompat {
 };
 
 extern struct MainNewKeys gMain;
-extern struct PaletteFadeControlCompat gPaletteFade;
+extern struct PaletteFadeActive gPaletteFade;
 extern struct SaveBlock2OptionsCompat *gSaveBlock2Ptr;
 extern void PlaySE(u16 songNum);
 extern void DestroyAreaMarkerSprites(void);
