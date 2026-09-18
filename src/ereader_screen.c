@@ -187,6 +187,7 @@ u32 ValidateEReaderConnection(void) {
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
+#include "main_new_keys.h"
 
 // 外部関数宣言
 extern u8 HasLinkErrorOccurred(void);
@@ -199,15 +200,11 @@ extern u8 IsLinkPlayerDataExchangeComplete(void);
 extern void SetCloseLinkCallbackAndType(u32 value);
 
 // メインキースタブ構造体
-struct MainKeysStub {
-  u8 pad00[0x2E]; // パディング
-  u16 newKeys;    // 新規キー
-};
 
-extern struct MainKeysStub gMain;
+extern struct MainNewKeys gMain;
 
 // アドレス定義
-#define MAIN_KEYS ((volatile struct MainKeysStub *)&gMain)
+#define MAIN_KEYS ((volatile struct MainNewKeys *)&gMain)
 #define RECEIVED_REMOTE_LINK_PLAYERS (*(volatile u8 *)0x030031C4)
 #define B_BUTTON 2
 #define SE_DING_DONG 0x49
@@ -383,6 +380,7 @@ u32 UpdateTimer(u16 *timer, u16 max) {
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
+#include "main_new_keys.h"
 
 // eリーダータスクデータ構造体
 struct EReaderTaskData {
@@ -457,18 +455,14 @@ extern const u8 gMultiBootProgram_EReader_Start[];
 extern const u8 gMultiBootProgram_EReader_End[];
 
 // メインキースタブ構造体
-struct MainKeysStub {
-  u8 pad00[0x2E]; // パディング
-  u16 newKeys;    // 新規キー
-};
 
 // アドレス定義
 extern unsigned char gDecompressionBuffer[];
-extern struct MainKeysStub gMain;
+extern struct MainNewKeys gMain;
 extern struct EReaderData sSaveAndFrontendWork30;
 
 #define TASK_DATA_BASE ((struct EReaderTaskData *)0x03005B68)
-#define MAIN ((volatile struct MainKeysStub *)&gMain)
+#define MAIN ((volatile struct MainNewKeys *)&gMain)
 #define RECEIVED_REMOTE_LINK_PLAYERS (*(volatile u8 *)0x030031C4)
 #define EREADER_DATA (&sSaveAndFrontendWork30)
 #define DECOMP_BUFFER ((void *)gDecompressionBuffer)
