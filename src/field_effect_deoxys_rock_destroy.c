@@ -64,7 +64,6 @@ struct Sprite {
   u8 pad3E[6];
 };
 
-struct SpriteTemplate;
 
 typedef void (*DestroyDeoxysRockEffectFunc)(s16 *, u8);
 

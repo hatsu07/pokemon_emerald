@@ -36,7 +36,6 @@ struct Sprite {
   u8 tail[6];
 };
 
-struct SpriteTemplate;
 struct Coords16 {
   s16 x;
   s16 y;
@@ -240,7 +239,6 @@ struct Sprite {
 
 struct Task;
 
-struct SpriteTemplate;
 struct SubspriteTable;
 
 extern struct Sprite gSprites[MAX_SPRITES + 1];

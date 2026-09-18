@@ -1,4 +1,5 @@
 #include "task.h"
+#include "sprite_template_opaque.h"
 
 #include "oam_data_u16.h"
 typedef u32 bool32;
@@ -377,7 +378,6 @@ extern const u8 sText_No000[];
 extern const u8 sCaughtBall_Gfx[];
 extern const u8 gSpeciesNames[][6];
 
-struct SpriteTemplate;
 
 extern const struct SpriteTemplate gPokedexScrollArrowSpriteTemplate;
 extern const struct SpriteTemplate gPokedexScrollBarSpriteTemplate;

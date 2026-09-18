@@ -1,4 +1,5 @@
 #include "task.h"
+#include "sprite_template_opaque.h"
 #include "compressed_sprite_sheet.h"
 #include "sprite_palette_u16.h"
 
@@ -48,7 +49,6 @@ struct Sprite {
 };
 
 
-struct SpriteTemplate;
 
 extern struct Sprite gSprites[];
 extern u16 gPlttBufferFaded[];

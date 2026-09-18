@@ -55,7 +55,6 @@ struct Main_JP_DigitObj {
   struct OamData oamBuffer[128];
 };
 
-struct SpriteTemplate;
 
 struct Sprite_JP_DigitObj {
   u8 filler[0x3E];

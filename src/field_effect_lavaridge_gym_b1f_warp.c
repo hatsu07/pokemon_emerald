@@ -181,7 +181,6 @@ bool8 LavaridgeGymB1FWarpEffect_CameraShake(struct Task *task,
 struct Task;
 struct ObjectEvent;
 struct Sprite;
-struct SpriteTemplate;
 typedef bool8 (*LavaridgeWarpFunc)(struct Task *, struct ObjectEvent *,
                                    struct Sprite *);
 struct ObjectEvent {
