@@ -1,10 +1,5 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef u8 bool8;
+#include "sprite.h"
+#include "sprite_palette_u16.h"
 
 struct OamDataCompat {
   u32 y : 8;
@@ -41,16 +36,6 @@ struct SpriteCompat {
   u8 raw3E[6];
 };
 
-struct SpriteSheetCompat {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
-
-struct SpritePaletteCompat {
-  const u16 *data;
-  u16 tag;
-};
 
 struct SpriteTemplateCompat {
   u16 tileTag;
@@ -113,8 +98,8 @@ extern void SpriteCB_MonMarkingAllCombos(struct SpriteCompat *sprite);
 extern void
 gPriorityABattleAnimSpriteCallbackDummy(struct SpriteCompat *sprite);
 
-extern void LoadSpriteSheets(const struct SpriteSheetCompat *sheets);
-extern void LoadSpritePalettes(const struct SpritePaletteCompat *palettes);
+extern void LoadSpriteSheets(const struct SpriteSheet *sheets);
+extern void LoadSpritePalettes(const struct SpritePalette *palettes);
 extern u8 CreateSprite(const struct SpriteTemplateCompat *template, s16 x,
                        s16 y, u8 subpriority);
 extern void StartSpriteAnim(struct SpriteCompat *sprite, u8 animNum);
@@ -126,12 +111,12 @@ void CreateMonMarkingsMenuSprites(s16 x, s16 y, u16 baseTileTag,
   u16 i;
   u8 spriteId;
 
-  struct SpriteSheetCompat sheets[] = {
+  struct SpriteSheet sheets[] = {
       {sMonMarkingsMenu->windowSpriteTiles, 0x1000, baseTileTag},
       {gMonMarkingsMenu_Gfx, 0x320, baseTileTag + 1},
       {}};
 
-  struct SpritePaletteCompat palettes[] = {
+  struct SpritePalette palettes[] = {
       {sMonMarkingsMenu->framePalette, basePaletteTag},
       {gMonMarkingsMenu_Pal, basePaletteTag + 1},
       {}};

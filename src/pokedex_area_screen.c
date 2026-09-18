@@ -1,3 +1,6 @@
+#include "sprite.h"
+#include "sprite_palette_void.h"
+
 #include "task.h"
 
 #define AREA_SCREEN_WIDTH 32
@@ -162,16 +165,6 @@ extern void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s32 x,
                                                                    s32 y);
 extern void CreateAreaMarkerSprites(void);
 
-struct SpriteSheetCompat {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
-
-struct SpritePaletteCompat {
-  const void *data;
-  u16 tag;
-};
 
 struct SpriteTemplateCompat {
   u16 tileTag;
@@ -210,8 +203,8 @@ struct AreaMarkerSpriteCompat {
   u8 raw3F[5];
 };
 
-extern const struct SpriteSheetCompat sAreaMarkerSpriteSheet;
-extern const struct SpritePaletteCompat sAreaMarkerSpritePalette;
+extern const struct SpriteSheet sAreaMarkerSpriteSheet;
+extern const struct SpritePalette sAreaMarkerSpritePalette;
 extern const struct SpriteTemplateCompat sAreaMarkerSpriteTemplate;
 extern const struct RegionMapEntryCompat gRegionMapEntries[];
 extern struct AreaMarkerSpriteCompat gSprites[];
@@ -222,11 +215,11 @@ extern short sPokedexAreaScreenWork3;
 extern short sPokedexAreaScreenWork4;
 extern short sPokedexAreaScreenWork5;
 
-extern void LoadSpriteSheet(const struct SpriteSheetCompat *sheet);
-extern void LoadSpritePalette(const struct SpritePaletteCompat *palette);
+extern void LoadSpriteSheet(const struct SpriteSheet *sheet);
+extern void LoadSpritePalette(const struct SpritePalette *palette);
 extern u8 CreateSprite(const struct SpriteTemplateCompat *template, short x,
                        short y, u8 subpriority);
-extern const struct SpritePaletteCompat sAreaUnknownSpritePalette;
+extern const struct SpritePalette sAreaUnknownSpritePalette;
 extern const struct SpriteTemplateCompat sAreaUnknownSpriteTemplate;
 extern const u8 gPokedexAreaScreenAreaUnknown_Gfx[];
 
@@ -1051,7 +1044,7 @@ void DestroyAreaMarkerSprites(void) {
 }
 
 void LoadAreaUnknownGraphics(void) {
-  struct SpriteSheetCompat spriteSheet = {
+  struct SpriteSheet spriteSheet = {
       sPokedexAreaScreen->areaUnknownGraphicsBuffer,
       sizeof(sPokedexAreaScreen->areaUnknownGraphicsBuffer),
       3,

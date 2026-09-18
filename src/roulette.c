@@ -1,3 +1,6 @@
+#include "sprite.h"
+#include "sprite_palette_u16.h"
+
 #include "task.h"
 #include "palette_util.h"
 
@@ -2026,10 +2029,6 @@ void PlayRoulette(void) {
 #define GFXTAG_SHADOW_SPRITE_COMPAT 14
 #define DEGREES_PER_SLOT_SPRITE_COMPAT 30
 
-struct SpritePaletteCompat {
-  const u16 *data;
-  u16 tag;
-};
 
 struct CompressedSpriteSheetCompat {
   const u32 *data;
@@ -2037,11 +2036,6 @@ struct CompressedSpriteSheetCompat {
   u16 tag;
 };
 
-struct SpriteSheetCompat {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
 
 struct SpriteTemplateCompat {
   u16 tileTag;
@@ -2055,13 +2049,13 @@ struct SpriteTemplateCompat {
 
 typedef char CompressedSpriteSheetCompatSizeCheck
     [(sizeof(struct CompressedSpriteSheetCompat) == 8) ? 1 : -1];
-typedef char SpriteSheetCompatSizeCheck[(sizeof(struct SpriteSheetCompat) == 8)
+typedef char SpriteSheetSizeCheck[(sizeof(struct SpriteSheet) == 8)
                                             ? 1
                                             : -1];
 typedef char SpriteTemplateCompatSizeCheck
     [(sizeof(struct SpriteTemplateCompat) == 24) ? 1 : -1];
 
-extern const struct SpritePaletteCompat sRouletteSpritePalettes[];
+extern const struct SpritePalette sRouletteSpritePalettes[];
 extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetBall;
 extern const struct CompressedSpriteSheetCompat
     sRouletteSpriteSheetShroomishTaillow;
@@ -2078,11 +2072,11 @@ extern u8 gDecompressionBuffer[];
 extern struct OamMatrix gOamMatrices[];
 
 void FreeAllSpritePalettes(void);
-void LoadSpritePalettes(const struct SpritePaletteCompat *palettes);
+void LoadSpritePalettes(const struct SpritePalette *palettes);
 void LoadCompressedSpriteSheet(const struct CompressedSpriteSheetCompat *sheet);
 void FreeSpriteTilesByTag(u16 tag);
 void LZ77UnCompWram(const void *src, void *dest);
-void LoadSpriteSheet(const struct SpriteSheetCompat *sheet);
+void LoadSpriteSheet(const struct SpriteSheet *sheet);
 u8 CreateSprite(const struct SpriteTemplateCompat *template, s16 x, s16 y,
                 u8 subpriority);
 void DestroySprite(struct SpriteCompat *sprite);
@@ -2135,7 +2129,7 @@ void CreateGridSprites(void) {
   u8 i;
   u8 j;
   u8 spriteId;
-  struct SpriteSheetCompat sheet;
+  struct SpriteSheet sheet;
 
   LZ77UnCompWram(sRouletteSpriteSheetHeaders.data, gDecompressionBuffer);
   sheet.data = gDecompressionBuffer;
@@ -2307,7 +2301,7 @@ void CreateWheelIconSprites(void) {
   u8 i;
   u8 j;
   u16 angle;
-  struct SpriteSheetCompat sheet;
+  struct SpriteSheet sheet;
 
   LZ77UnCompWram(sRouletteSpriteSheetWheelIcons.data, gDecompressionBuffer);
   sheet.data = gDecompressionBuffer;
@@ -2379,7 +2373,7 @@ void Roulette_CreateInterfaceSprites(void) {
   u8 i;
 
   for (i = 0; i < NUM_INTERFACE_SHEETS_COMPAT; i++) {
-    struct SpriteSheetCompat sheet;
+    struct SpriteSheet sheet;
 
     LZ77UnCompWram(sRouletteSpriteSheetsInterface[i].data,
                    gDecompressionBuffer);
@@ -2643,7 +2637,7 @@ extern const struct SpriteTemplateCompat gRouletteWheelCenterSpriteTemplate;
 
 void CreateWheelCenterSprite(void) {
   u8 spriteId;
-  struct SpriteSheetCompat sheet;
+  struct SpriteSheet sheet;
 
   LZ77UnCompWram(gRouletteWheelCenterSpriteSheet.data, gDecompressionBuffer);
 

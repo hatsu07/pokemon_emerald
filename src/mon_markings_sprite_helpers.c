@@ -1,10 +1,5 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef u8 bool8;
+#include "sprite.h"
+#include "sprite_palette_u16.h"
 
 typedef void (*SpriteCallback)(void *);
 
@@ -41,16 +36,6 @@ struct MonMarkingsMenuCompat {
   u8 tileLoadState;
 };
 
-struct SpriteSheetCompat {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
-
-struct SpritePaletteCompat {
-  const u16 *data;
-  u16 tag;
-};
 
 struct SpriteTemplateCompat {
   u16 tileTag;
@@ -75,8 +60,8 @@ extern const void *const sAnims_MarkingCombo[];
 extern const void *const gDummySpriteAffineAnimTable[];
 
 extern void StartSpriteAnim(struct SpriteCompat *sprite, u8 animNum);
-extern void LoadSpriteSheet(const struct SpriteSheetCompat *sheet);
-extern void LoadSpritePalette(const struct SpritePaletteCompat *palette);
+extern void LoadSpriteSheet(const struct SpriteSheet *sheet);
+extern void LoadSpritePalette(const struct SpritePalette *palette);
 extern u8 CreateSprite(const struct SpriteTemplateCompat *template, s16 x,
                        s16 y, u8 subpriority);
 extern void RequestDma3Copy(const void *src, void *dest, u16 size, u8 mode);
@@ -119,8 +104,8 @@ struct SpriteCompat *CreateMonMarkingSprite(u16 tileTag, u16 paletteTag,
                                             const u16 *palette, u16 size) {
   u8 spriteId;
   struct SpriteTemplateCompat template;
-  struct SpriteSheetCompat sheet = {sMonMarkings_Gfx, 0x80, tileTag};
-  struct SpritePaletteCompat sprPalette = {palette, paletteTag};
+  struct SpriteSheet sheet = {sMonMarkings_Gfx, 0x80, tileTag};
+  struct SpritePalette sprPalette = {palette, paletteTag};
 
   template.tileTag = tileTag;
   template.paletteTag = paletteTag;
