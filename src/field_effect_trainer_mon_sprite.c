@@ -6,6 +6,7 @@ typedef unsigned int u32;
 typedef u8 bool8;
 
 #include "compressed_sprite_sheet.h"
+#include "oam_data_u16.h"
 #include "compressed_sprite_palette.h"
 #include "sprite_palette_void.h"
 #include "sprite_template_opaque.h"
@@ -17,31 +18,16 @@ typedef u8 bool8;
 
 
 
-struct OamDataStub {
-  u16 y : 8;
-  u16 affineMode : 2;
-  u16 objMode : 2;
-  u16 mosaic : 1;
-  u16 bpp : 1;
-  u16 shape : 2;
-  u16 x : 9;
-  u16 matrixNum : 5;
-  u16 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 
 struct SpriteStub {
-  struct OamDataStub oam;
+  struct OamData oam;
 };
 
 extern const struct CompressedSpriteSheet gTrainerFrontPicTable[];
 extern const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[];
 extern struct CompressedSpritePalette gMonPaletteTable[];
-extern const struct OamDataStub sFieldEffectTrainerOamAndBirchImageData;
+extern const struct OamData sFieldEffectTrainerOamAndBirchImageData;
 /* The first 8 bytes are a SpritePalette; animation data follows. */
 extern const struct SpritePalette sNewGameBirchPaletteAndAnimData;
 extern const struct SpriteTemplate gNewGameBirchSpriteTemplate;

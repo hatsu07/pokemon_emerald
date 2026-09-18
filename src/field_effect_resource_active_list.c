@@ -3,6 +3,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef u8 bool8;
 typedef u16 bool16;
+#include "oam_data_u16.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -11,17 +12,9 @@ typedef u16 bool16;
 #define ACTIVE_LIST_COUNT 32
 #define ACTIVE_LIST_NONE 0xFF
 
-struct OamDataStub {
-  u16 attr0;
-  u16 attr1;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct SpriteBitfieldStub {
-  struct OamDataStub oam;
+  struct OamData oam;
   u8 filler08[0x36];
 
   bool16 inUse : 1;
