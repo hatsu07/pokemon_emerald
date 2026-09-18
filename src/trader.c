@@ -2,6 +2,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
+#include "window_template_jp.h"
 typedef unsigned int u32;
 
 #define FALSE 0
@@ -37,9 +38,6 @@ struct BattleResourcesTraderCompat {
   struct TraderGiveMenuCompat *menu;
 };
 
-struct WindowTemplateCompat {
-  u8 raw[8];
-};
 
 struct DecorationCompat {
   u8 prefix[DECORATION_CATEGORY_OFFSET];
@@ -52,7 +50,7 @@ extern u8 *gSaveBlock2Ptr;
 extern struct BattleResourcesTraderCompat *gBattleResources;
 extern u32 gAIScriptPtr;
 extern u8 sTaskWork1[];
-extern const struct WindowTemplateCompat sTraderDecorationMenuWindowTemplate;
+extern const struct WindowTemplateJP sTraderDecorationMenuWindowTemplate;
 extern const u8 *const sDefaultTraderNames[NUM_TRADER_ITEMS];
 extern const u8 sDefaultTraderDecorations[NUM_TRADER_ITEMS];
 extern const u8 gDecorationNameFields[];
@@ -70,7 +68,7 @@ extern u8 *gCurDecorationItems;
 extern u8 gCurDecorationIndex;
 
 extern u8 *StringCopy(u8 *dest, const u8 *src);
-extern u16 AddWindow(const struct WindowTemplateCompat *template);
+extern u16 AddWindow(const struct WindowTemplateJP *template);
 extern void DrawStdFrameWithCustomTileAndPalette(u8 windowId, u8 copyToVram,
                                                  u16 tileStart, u8 palette);
 extern void AddTextPrinterParameterized(u8 windowId, u8 fontId, const u8 *str,

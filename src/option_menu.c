@@ -1,4 +1,5 @@
 #include "task.h"
+#include "window_template_jp.h"
 #include "main_new_keys.h"
 #include "palette_fade_active.h"
 #include "palette_fade_byte7.h"
@@ -302,9 +303,6 @@ struct WindowFrameTilesPal {
   const u16 *pal;
 };
 
-struct WindowTemplate {
-  u8 raw[8];
-};
 struct BgTemplate {
   u32 raw;
 };
@@ -319,7 +317,7 @@ extern const u8 *const sOptionMenuItemsNames[7];
 extern const u8 gText_BattleSceneOn[];
 extern const u8 gText_BattleSceneOff[];
 extern const u8 gText_ButtonTypeLEqualsA[];
-extern const struct WindowTemplate sOptionMenuWinTemplates[3];
+extern const struct WindowTemplateJP sOptionMenuWinTemplates[3];
 extern const struct BgTemplate sOptionMenuBgTemplates[2];
 extern const u16 sOptionMenuBg_Pal[1];
 extern u8 sArrowPressed;
@@ -353,7 +351,7 @@ extern void InitBgsFromTemplates(u8 bgMode, const struct BgTemplate *templates,
 extern void ChangeBgX(u8 bg, s32 value, u8 op);
 extern void ChangeBgY(u8 bg, s32 value, u8 op);
 extern void ShowBg(u8 bg);
-extern bool8 InitWindows(const struct WindowTemplate *templates);
+extern bool8 InitWindows(const struct WindowTemplateJP *templates);
 extern void DeactivateAllTextPrinters(void);
 extern void ResetPaletteFade(void);
 extern void ScanlineEffect_Stop(void);
