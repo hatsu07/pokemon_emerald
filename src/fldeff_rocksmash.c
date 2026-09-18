@@ -1,14 +1,4 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef unsigned char bool8;
-
-#define FALSE 0
-#define TRUE 1
-#define NULL ((void *)0)
+#include "task.h"
 
 #define MAP_TYPE_UNDERWATER 5
 
@@ -55,11 +45,6 @@ struct MapHeader {
   u8 mapType;
 };
 
-struct Task {
-  void (*func)(u8 taskId);
-  u8 filler04[4];
-  s16 data[16];
-};
 
 struct Sprite {
   u8 data[0x44];
@@ -98,7 +83,6 @@ extern struct MapPosition sFieldMovePosition;
 extern struct ObjectEvent gObjectEvents[];
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct MapHeader gMapHeader;
-extern struct Task gTasks[];
 extern struct Sprite gSprites[];
 
 extern u16 gSpecialVar_LastTalked;
@@ -114,8 +98,6 @@ extern void GetXYCoordsOneStepInFrontOfPlayer(u16 *x, u16 *y);
 extern u8 PlayerGetZCoord(void);
 extern u8 GetEventObjectIdByXYZ(u16 x, u16 y, u8 elevation);
 
-extern u8 CreateTask(void (*func)(u8), u8 priority);
-extern void DestroyTask(u8 taskId);
 
 extern void ScriptContext2_Enable(void);
 extern void EnableBothScriptContexts(void);
