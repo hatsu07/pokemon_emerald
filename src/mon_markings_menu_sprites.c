@@ -1,31 +1,15 @@
 #include "sprite_sheet.h"
+#include "oam_data_u32.h"
 #include "sprite_template_opaque.h"
 #include "sprite_palette_u16.h"
 
-struct OamDataCompat {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct SpriteCompat;
 
 typedef void (*SpriteCallback)(struct SpriteCompat *);
 
 struct SpriteCompat {
-  struct OamDataCompat oam;
+  struct OamData oam;
   u8 raw08[0x14];
   SpriteCallback callback;
   s16 x;
@@ -78,8 +62,8 @@ extern struct SpriteCompat gSprites[];
 
 extern const u8 gMonMarkingsMenu_Gfx[];
 extern const u16 gMonMarkingsMenu_Pal[];
-extern const struct OamDataCompat sOamData_MenuWindow;
-extern const struct OamDataCompat sOamData_8x8;
+extern const struct OamData sOamData_MenuWindow;
+extern const struct OamData sOamData_8x8;
 extern const void *const sAnims_MenuWindow[];
 extern const void *const sAnims_MenuSprite[];
 extern const void *const gDummySpriteAffineAnimTable[];

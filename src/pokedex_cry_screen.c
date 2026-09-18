@@ -6,6 +6,8 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
 
+#include "oam_data_u32.h"
+
 #define FALSE 0
 #define TRUE 1
 #define MUSICPLAYER_STATUS_PAUSE ((u32)0x80000000)
@@ -66,24 +68,9 @@ struct MusicPlayerInfoCompat {
   u32 status;
 };
 
-struct OamDataCompat {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct SpriteCompat {
-  struct OamDataCompat oam;
+  struct OamData oam;
   u8 raw08[0x14];
   void (*callback)(struct SpriteCompat *);
   s16 x;

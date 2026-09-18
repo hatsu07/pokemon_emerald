@@ -671,23 +671,6 @@ void Task_SelectFirstEmptySquare(u8 taskId) {
 #define FLASH_ICON_2 14
 #define FLASH_ICON_3 15
 
-struct OamDataCompat {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 union AnimCmdCompat {
   s16 type;
@@ -698,7 +681,7 @@ struct SpriteCompat;
 typedef void (*SpriteCallbackCompat)(struct SpriteCompat *);
 
 struct SpriteCompat {
-  struct OamDataCompat oam;
+  struct OamData oam;
   const union AnimCmdCompat *const *anims;
   const void *images;
   const void *affineAnims;
@@ -735,7 +718,7 @@ struct SpriteCompat {
 };
 
 typedef char
-    OamDataCompatSizeCheck[(sizeof(struct OamDataCompat) == 0x8) ? 1 : -1];
+    OamDataSizeCheck[(sizeof(struct OamData) == 0x8) ? 1 : -1];
 typedef char
     SpriteCompatSizeCheck[(sizeof(struct SpriteCompat) == 0x44) ? 1 : -1];
 

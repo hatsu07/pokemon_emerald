@@ -1,4 +1,5 @@
 #include "sprite_sheet.h"
+#include "oam_data_u32.h"
 #include "sprite_template_opaque.h"
 #include "sprite_palette_void.h"
 
@@ -176,16 +177,9 @@ struct RegionMapEntryCompat {
   u8 raw04[4];
 };
 
-struct OamDataCompat {
-  u32 raw00;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct AreaMarkerSpriteCompat {
-  struct OamDataCompat oam;
+  struct OamData oam;
   u8 raw08[0x14];
   void (*callback)(void *);
   u8 raw20[0x1E];
