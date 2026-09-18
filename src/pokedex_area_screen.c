@@ -4,6 +4,8 @@
 #include "sprite_palette_void.h"
 
 #include "task.h"
+#include "compressed_sprite_sheet.h"
+#include "compressed_sprite_palette.h"
 
 #define AREA_SCREEN_WIDTH 32
 #define AREA_SCREEN_HEIGHT 20
@@ -345,16 +347,7 @@ struct EvoInfoCompat {
   u16 savedPalette[48];
 };
 
-struct EvolutionCompressedSpriteSheetCompat {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
 
-struct EvolutionCompressedSpritePaletteCompat {
-  const void *data;
-  u16 tag;
-};
 
 struct EvolutionMonSpritesGfxCompat {
   u8 raw00[8];
@@ -375,7 +368,7 @@ extern u8 gReservedSpritePaletteCount;
 extern u8 gStringVar1[];
 extern u8 gStringVar2[];
 extern const u8 gSpeciesNames[][6];
-extern const struct EvolutionCompressedSpriteSheetCompat gMonFrontPicTable[];
+extern const struct CompressedSpriteSheet gMonFrontPicTable[];
 extern struct EvolutionMonSpritesGfxCompat *gMonSpritesGfxPtr;
 extern struct SpriteTemplate gMultiuseSpriteTemplate;
 extern const u8 gDummySpriteAffineAnimTable[];
@@ -409,8 +402,8 @@ extern u16 HoennToNationalOrder(u16 species);
 extern u8 GetSetPokedexFlag(u16 nationalNum, u8 mode);
 extern u8 *StringCopy10(u8 *dest, const u8 *src);
 extern u8 *StringCopy(u8 *dest, const u8 *src);
-extern void DecompressPicFromTable_2(const void *src, void *dest, u32 species);
-extern const struct EvolutionCompressedSpritePaletteCompat *
+extern void DecompressPicFromTable_2(const struct CompressedSpriteSheet *src, void *dest, u32 species);
+extern const struct CompressedSpritePalette *
 GetMonSpritePalStructFromOtIdPersonality(u16 species, u32 trainerId,
                                          u32 personality);
 extern void LoadCompressedPalette(const void *src, u16 offset, u16 size);
@@ -1111,7 +1104,7 @@ void EvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies,
   u8 name[20];
   u16 currSpecies;
   u32 trainerId, personality;
-  const struct EvolutionCompressedSpritePaletteCompat *pokePal;
+  const struct CompressedSpritePalette *pokePal;
   u8 id;
 
   SetHBlankCallback(0);
@@ -1218,7 +1211,7 @@ void CB2_EvolutionSceneLoadGraphics(void) {
   struct EvolutionPokemonCompat *mon;
   u16 postEvoSpecies;
   u32 trainerId, personality;
-  const struct EvolutionCompressedSpritePaletteCompat *pokePal;
+  const struct CompressedSpritePalette *pokePal;
   u8 id;
   u32 zero;
 
@@ -1306,7 +1299,7 @@ void CB2_TradeEvolutionSceneLoadGraphics(void) {
   struct EvolutionPokemonCompat *mon;
   u16 postEvoSpecies;
   u32 trainerId, personality;
-  const struct EvolutionCompressedSpritePaletteCompat *pokePal;
+  const struct CompressedSpritePalette *pokePal;
   u8 id;
 
   mon = &gPlayerParty[gTasks[sEvoStructPtr->evoTaskId].data[10]];
@@ -1390,7 +1383,7 @@ void TradeEvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies,
   u16 currSpecies;
   u32 personality;
   u32 trainerId;
-  const struct EvolutionCompressedSpritePaletteCompat *pokePal;
+  const struct CompressedSpritePalette *pokePal;
   u8 id;
 
   GetMonData(mon, 2, name);
