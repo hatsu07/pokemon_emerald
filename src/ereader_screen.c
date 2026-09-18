@@ -343,51 +343,54 @@ extern u8 CreateTask(void (*func)(u8), u8 priority);
 extern void *AllocZeroed(u32 size);
 extern void Task_EReader(u8 taskId);
 
-// eリーダータスク状態ベースアドレス
-#define EREADER_TASK_STATE_BASE 0x03005B68
+// eリーダータスクデータベースアドレス
+// TASK_MAIN 側の TASK_DATA_BASE と同一 IWRAM 実体 (0x03005B68)。
+#define EREADER_TASK_DATA_BASE ((struct EReaderTaskData *)0x03005B68)
 
-// eリーダータスク状態構造体
-struct EReaderTaskState
+// eリーダータスクデータ構造体
+// TASK_MAIN 側と同一レイアウト: timer=field0, state=byte8, textState=byte9,
+// unusedBuffer=buffer。
+struct EReaderTaskData
 {
-    u16 field0;          // フィールド0
-    u16 field2;          // フィールド2
-    u16 field4;          // フィールド4
-    u16 field6;          // フィールド6
-    u8 byte8;            // バイト8
-    u8 byte9;            // バイト9
-    u8 byteA;            // バイトA
-    u8 byteB;            // バイトB
-    u8 byteC;            // バイトC
-    u8 byteD;            // バイトD
-    u8 byteE;            // バイトE
-    u8 byteF;            // バイトF
-    void *buffer;        // バッファ
-    u8 reserved14[0x14]; // 予約領域
+    u16 timer;           // タイマー
+    u16 unused1;         // 未使用1
+    u16 unused2;         // 未使用2
+    u16 unused3;         // 未使用3
+    u8 state;            // 状態
+    u8 textState;        // テキスト状態
+    u8 unused4;          // 未使用4
+    u8 unused5;          // 未使用5
+    u8 unused6;          // 未使用6
+    u8 unused7;          // 未使用7
+    u8 status;           // ステータス
+    u8 padF;             // パディング
+    u8 *unusedBuffer;    // 未使用バッファ
+    u8 tail[0x14];       // テール
 };
 
 // eリーダータスクを追加する
 void task_add_00_ereader(void)
 {
     u8 taskId = CreateTask(Task_EReader, 0);
-    struct EReaderTaskState *state =
-        &((struct EReaderTaskState *)EREADER_TASK_STATE_BASE)[taskId];
+    struct EReaderTaskData *data =
+        &EREADER_TASK_DATA_BASE[taskId];
     u16 zero16 = 0;
 
-    state->byte8 = 0;
-    state->byte9 = 0;
-    state->byteA = 0;
-    state->byteB = 0;
-    state->byteC = 0;
-    state->byteD = 0;
-    state->field0 = zero16;
-    state->field2 = zero16;
-    state->field4 = zero16;
-    state->field6 = zero16;
+    data->state = 0;
+    data->textState = 0;
+    data->unused4 = 0;
+    data->unused5 = 0;
+    data->unused6 = 0;
+    data->unused7 = 0;
+    data->timer = zero16;
+    data->unused1 = zero16;
+    data->unused2 = zero16;
+    data->unused3 = zero16;
     {
         u8 zero8 = 0;
-        state->byteE = zero8;
+        data->status = zero8;
     }
-    state->buffer = AllocZeroed(0x40);
+    data->unusedBuffer = AllocZeroed(0x40);
 }
 #endif /* EREADER_SCREEN_TASK_ADD */
 
