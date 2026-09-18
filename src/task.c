@@ -1,31 +1,10 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-
-#define FALSE 0
-#define TRUE 1
+#include "task.h"
 
 #define NUM_TASKS 16
 #define NUM_TASK_DATA 16
 #define HEAD_SENTINEL 0xFE
 #define TAIL_SENTINEL 0xFF
-#define TASK_NONE 0xFF
 
-typedef void (*TaskFunc)(u8 taskId);
-
-struct TaskJP {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[NUM_TASK_DATA];
-};
-
-extern struct TaskJP gTasks[NUM_TASKS];
 
 void *memset(void *dest, int value, unsigned long size);
 
