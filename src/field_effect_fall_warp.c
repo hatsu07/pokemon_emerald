@@ -1,5 +1,6 @@
 #include "sprite.h"
 #include "task.h"
+#include "player_avatar_compat.h"
 
 #define MAX_SPRITES 64
 #define OBJECT_EVENTS_COUNT 16
@@ -77,16 +78,6 @@ struct ObjectEvent {
   u8 tail[32];
 };
 
-struct PlayerAvatar {
-  u8 flags;
-  u8 transitionFlags;
-  u8 runningState;
-  u8 tileTransitionState;
-  u8 spriteId;
-  u8 objectEventId;
-  u8 preventStep;
-  u8 pad7;
-};
 
 struct Task;
 typedef bool8 (*FallWarpFunc)(struct Task *);

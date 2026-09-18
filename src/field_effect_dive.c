@@ -1,4 +1,5 @@
 #include "task.h"
+#include "player_avatar_compat.h"
 
 #define OBJECT_EVENTS_COUNT 16
 #define FLDEFF_FIELD_MOVE_SHOW_MON 6
@@ -13,16 +14,6 @@ struct ObjectEvent {
   u8 pad1F[5];
 };
 
-struct PlayerAvatar {
-  u8 flags;
-  u8 transitionFlags;
-  u8 runningState;
-  u8 tileTransitionState;
-  u8 spriteId;
-  u8 objectEventId;
-  u8 preventStep;
-  u8 pad7;
-};
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
 extern u32 gFieldEffectArguments[];

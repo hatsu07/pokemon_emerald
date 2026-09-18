@@ -1,5 +1,6 @@
 #include "task.h"
 #include "palette_fade_byte7.h"
+#include "player_avatar_compat.h"
 
 #define OBJECT_EVENTS_COUNT 16
 #define DIR_SOUTH 1
@@ -53,10 +54,6 @@ struct ObjectEvent {
   u8 currentMetatileBehavior, previousMetatileBehavior,
       previousMovementDirection, directionSequenceIndex, playerCopyableMovement,
       pad23;
-};
-struct PlayerAvatar {
-  u8 flags, transitionFlags, runningState, tileTransitionState, spriteId,
-      objectEventId, preventStep, pad7;
 };
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;

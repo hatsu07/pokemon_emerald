@@ -1,6 +1,7 @@
 #include "sprite.h"
 #include "task.h"
 #include "palette_fade_byte7.h"
+#include "player_avatar_compat.h"
 
 #define OBJECT_EVENTS_COUNT 16
 #define SPRITES_COUNT 64
@@ -59,10 +60,6 @@ struct ObjectEvent {
   u8 currentMetatileBehavior, previousMetatileBehavior,
       previousMovementDirection, directionSequenceIndex, playerCopyableMovement,
       pad23;
-};
-struct PlayerAvatar {
-  u8 flags, transitionFlags, runningState, tileTransitionState, spriteId,
-      objectEventId, preventStep, pad7;
 };
 struct Sprite {
   struct OamData oam;
