@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "field_effect_warp_sprite_compat.h"
 #include "task.h"
 #include "palette_fade_active.h"
 #include "player_avatar_compat.h"
@@ -19,38 +20,6 @@ typedef bool8 (*EscalatorWarpFunc)(struct Task *);
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
 
-struct Sprite {
-  struct OamData oam;
-  const void *anims;
-  const void *images;
-  const void *affineAnims;
-  const void *template;
-  const void *subspriteTables;
-  SpriteCallback callback;
-  s16 x;
-  s16 y;
-  s16 x2;
-  s16 y2;
-  s8 centerToCornerVecX;
-  s8 centerToCornerVecY;
-  u8 pad2A[4];
-  s16 data[8];
-  u8 inUse : 1;
-  u8 coordOffsetEnabled : 1;
-  u8 invisible : 1;
-  u8 flags3ERest : 5;
-  u8 animPaused : 1;
-  u8 affineAnimPaused : 1;
-  u8 animBeginning : 1;
-  u8 affineAnimBeginning : 1;
-  u8 animEnded : 1;
-  u8 affineAnimEnded : 1;
-  u8 flags3FRest : 2;
-  u8 pad40[2];
-  u8 flags42Low : 6;
-  u8 subspriteMode : 2;
-  u8 pad43;
-};
 
 struct ObjectEvent {
   u32 active : 1;
