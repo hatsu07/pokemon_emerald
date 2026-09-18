@@ -375,23 +375,7 @@ typedef u32 bool32;
 #define FALSE 0
 #define TRUE 1
 
-struct MEventLinkCompat {
-  s32 state;
-  u8 sendPlayerId;
-  u8 recvPlayerId;
-  u16 recvIdent;
-  u16 recvCounter;
-  u16 recvCRC;
-  u16 recvSize;
-  u16 sendIdent;
-  u16 sendCounter;
-  u16 sendCRC;
-  u16 sendSize;
-  void *recvBuffer;
-  const void *sendBuffer;
-  u32 (*recvFunc)(struct MEventLinkCompat *);
-  u32 (*sendFunc)(struct MEventLinkCompat *);
-};
+#include "mystery_gift_link_compat.h"
 
 struct MEventClientCmdCompat {
   u32 instr;
