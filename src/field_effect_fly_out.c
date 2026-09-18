@@ -1,5 +1,6 @@
 #include "sprite.h"
 #include "task.h"
+#include "palette_fade_byte7.h"
 
 /* Consolidated Fly field effect C source. Each block is compiled separately by
  * cmake/agbcc_modules.cmake. */
@@ -110,10 +111,6 @@ struct Sprite {
 #define sPlayerSpriteId data[6]
 #define sAnimCompleted data[7]
 
-struct PaletteFadeRaw {
-  u8 pad00[7];
-  u8 byte7;
-};
 
 typedef void (*FlyOutFieldEffectFunc)(struct Task *);
 
@@ -121,7 +118,7 @@ extern s32 gFieldEffectArguments[8];
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct ObjectEvent gObjectEvents[MAX_OBJECT_EVENTS];
 extern struct Sprite gSprites[MAX_SPRITES];
-extern struct PaletteFadeRaw gPaletteFade;
+extern struct PaletteFadeByte7 gPaletteFade;
 extern const void *const gFieldEffectObjectTemplatePointers[];
 
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *);

@@ -1,5 +1,6 @@
 #include "task.h"
 #include "palette_fade_active.h"
+#include "palette_fade_byte7.h"
 
 /* Consolidated option menu C source. Each block is compiled separately by
  * cmake/agbcc_modules.cmake. */
@@ -11,17 +12,13 @@
 #define PALETTES_ALL 0xFFFFFFFFu
 
 
-struct PaletteFadeJP {
-  u8 padding[7];
-  u8 activeByte;
-};
 
 struct MainJP {
   u8 padding[0x2E];
   u16 newKeys;
 };
 
-extern struct PaletteFadeJP gPaletteFade;
+extern struct PaletteFadeByte7 gPaletteFade;
 extern struct MainJP gMain;
 extern u8 *sDiplomaTilemapPtr;
 extern u8 *gSaveBlock2Ptr;
@@ -82,7 +79,7 @@ void MainCB2(void) {
 }
 
 void Task_DiplomaFadeIn(u8 taskId) {
-  if (!(gPaletteFade.activeByte & 0x80))
+  if (!(gPaletteFade.byte7 & 0x80))
     gTasks_JP[taskId].func = Task_DiplomaWaitForKeyPress;
 }
 
@@ -94,7 +91,7 @@ void Task_DiplomaWaitForKeyPress(u8 taskId) {
 }
 
 void Task_DiplomaFadeOut(u8 taskId) {
-  if (!(gPaletteFade.activeByte & 0x80)) {
+  if (!(gPaletteFade.byte7 & 0x80)) {
     Free(sDiplomaTilemapPtr);
     FreeAllWindowBuffers();
     DestroyTask(taskId);

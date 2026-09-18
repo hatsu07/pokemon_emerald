@@ -2,14 +2,11 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
+#include "palette_fade_byte7.h"
 
-struct PaletteFadeJP {
-  u8 bytes[7];
-  u8 flags;
-};
 
 extern void (*gFieldCallback)(void);
-extern struct PaletteFadeJP gPaletteFade;
+extern struct PaletteFadeByte7 gPaletteFade;
 
 #define gFieldCallback_JP gFieldCallback
 
@@ -48,6 +45,6 @@ void ReshowPCMenuAfterHallOfFamePC(void) {
 }
 
 void Task_WaitForPaletteFade(u8 taskId) {
-  if (!(gPaletteFade.flags & 0x80))
+  if (!(gPaletteFade.byte7 & 0x80))
     DestroyTask(taskId);
 }

@@ -1,4 +1,5 @@
 #include "task.h"
+#include "palette_fade_byte7.h"
 
 #define FLDEFF_SWEET_SCENT 0x33
 #define SE_M_SWEET_SCENT 0xEC
@@ -12,10 +13,6 @@ struct SpriteJP {
   u8 rest[62];
 };
 
-struct PaletteFadeJP {
-  u8 padding[7];
-  u8 activeByte;
-};
 
 extern void (*gFieldCallback2)(void);
 extern void (*gPostMenuFieldCallback)(void);
@@ -24,7 +21,7 @@ extern u16 gPlttBufferUnfaded[];
 extern u16 gPlttBufferFaded[];
 extern u16 gPaletteDecompressionBuffer[];
 extern struct SpriteJP gSprites[];
-extern struct PaletteFadeJP gPaletteFade;
+extern struct PaletteFadeByte7 gPaletteFade;
 extern const u8 EventScript_FailSweetScent[];
 
 #define gFieldCallback2_JP gFieldCallback2
@@ -95,7 +92,7 @@ void StartSweetScentFieldEffect(void) {
 void TrySweetScentEncounter(u8 taskId) {
   u8 zero = 0;
 
-  if (!(gPaletteFade.activeByte & 0x80)) {
+  if (!(gPaletteFade.byte7 & 0x80)) {
     ClearMirageTowerPulseBlendEffect();
     BlendPalettes(1 << 6, 8, RGB_RED);
     if (gTasks_JP[taskId].data[0] == 64) {
@@ -119,7 +116,7 @@ void TrySweetScentEncounter(u8 taskId) {
 }
 
 void FailSweetScentEncounter(u8 taskId) {
-  if (!(gPaletteFade.activeByte & 0x80)) {
+  if (!(gPaletteFade.byte7 & 0x80)) {
     CpuFastSet(gPaletteDecompressionBuffer, gPlttBufferUnfaded, PLTT_SIZE / 2);
     SetWeatherPalStateIdle();
     ScriptContext1_SetupScript(EventScript_FailSweetScent_JP);
