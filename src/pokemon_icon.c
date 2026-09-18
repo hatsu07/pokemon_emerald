@@ -1,16 +1,8 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef u8 bool8;
+#include "sprite.h"
+
 typedef u16 bool16;
 typedef u32 bool32;
 
-#define FALSE 0
-#define TRUE 1
-#define NULL ((void *)0)
 
 #define NUM_SPECIES 0x19C
 #define SPECIES_UNOWN 0x00C9
@@ -25,21 +17,6 @@ typedef u32 bool32;
 #define UNOWN_PERSONALITY_LETTER_MASK_1 (3 << 8)
 #define UNOWN_PERSONALITY_LETTER_MASK_0 3
 
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct AnimFrameCmd {
   u32 imageValue : 16;

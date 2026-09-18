@@ -1,18 +1,10 @@
+#include "sprite.h"
+
 /* Consolidated field move show-mon C source. Each block is compiled separately
  * by cmake/agbcc_modules.cmake. */
 #if defined(FIELD_MOVE_SHOW_MON_OUTDOORS)
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
 typedef u32 bool32;
 
-#define FALSE 0
-#define TRUE 1
-#define NULL 0
 #define PARTY_SIZE 6
 #define MAX_SPRITES 64
 #define DISPLAY_WIDTH 240
@@ -51,21 +43,6 @@ struct Task {
   s16 data[16];
 };
 
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct Sprite {
   struct OamData oam;
@@ -296,17 +273,7 @@ void LoadFieldMoveOutdoorStreaksTilemap(u16 offs) {
 }
 #endif /* FIELD_MOVE_SHOW_MON_OUTDOORS */
 #if defined(FIELD_MOVE_SHOW_MON_INDOORS)
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef volatile u32 vu32;
-typedef u8 bool8;
 
-#define FALSE 0
-#define TRUE 1
 #define FLDEFF_FIELD_MOVE_SHOW_MON 6
 #define MAX_SPRITES 64
 #define DISPLAY_WIDTH 240
@@ -346,21 +313,6 @@ struct Task {
   s16 data[16];
 };
 
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct Sprite {
   struct OamData oam;
@@ -550,37 +502,14 @@ bool8 SlideIndoorBannerOffscreen(struct Task *task) {
 }
 #endif /* FIELD_MOVE_SHOW_MON_INDOORS */
 #if defined(FIELD_MOVE_MON_SPRITE)
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
 typedef u16 bool16;
-typedef u8 bool8;
 
-#define TRUE 1
-#define FALSE 0
 #define DISPLAY_WIDTH 240
 #define SHOW_MON_CRY_NO_DUCKING (1u << 31)
 #define CRY_VOLUME_RS 125
 #define CRY_PRIORITY_NORMAL 10
 #define MAX_SPRITES 64
 
-struct OamData {
-  u32 y : 8;
-  u32 affineMode : 2;
-  u32 objMode : 2;
-  u32 mosaic : 1;
-  u32 bpp : 1;
-  u32 shape : 2;
-  u32 x : 9;
-  u32 matrixNum : 5;
-  u32 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
