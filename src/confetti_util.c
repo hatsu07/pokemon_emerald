@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "main_oam_buffer_compat.h"
 
 typedef unsigned int bool32;
 #define DISPLAY_HEIGHT 160
@@ -28,15 +29,11 @@ struct ConfettiUtilWork {
   struct ConfettiUtil *array;
 };
 
-struct Main_JP_Confetti {
-  u8 filler[0x38];
-  struct OamData oamBuffer[128];
-};
 
 extern struct ConfettiUtilWork *sConfettiWork;
 extern struct OamData sMainRuntimeWork6[];
 extern const struct OamData gDummyOamData;
-extern struct Main_JP_Confetti gMain;
+extern struct MainOamBufferCompat gMain;
 
 extern void *AllocZeroed(u32 size);
 extern void Free(void *ptr);

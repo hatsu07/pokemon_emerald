@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "main_oam_buffer_compat.h"
 #include "compressed_sprite_sheet.h"
 #include "sprite_palette_u16.h"
 
@@ -50,10 +51,6 @@ struct DigitPrinterAlloc {
   struct DigitPrinter *array;
 };
 
-struct Main_JP_DigitObj {
-  u8 filler[0x38];
-  struct OamData oamBuffer[128];
-};
 
 
 struct Sprite_JP_DigitObj {
@@ -83,7 +80,7 @@ extern int sDigitObjUtilWork2;
 extern int sDigitObjUtilWork3;
 extern const u8 sTilesPerImage[][4];
 
-extern struct Main_JP_DigitObj gMain;
+extern struct MainOamBufferCompat gMain;
 extern struct OamData sMainRuntimeWork5[];
 asm(".globl sMainRuntimeWork5");
 extern struct Sprite_JP_DigitObj gSprites[];
