@@ -2,6 +2,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
+#include "cry_screen_window.h"
 typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
@@ -36,14 +37,6 @@ struct PokedexCryScreenCompat {
   u16 species;
   u8 cryOverrideCountdown;
   u8 cryRepeatDelay;
-};
-
-struct CryScreenWindowCompat {
-  u16 unk0;
-  u8 unk2;
-  u8 paletteNo;
-  u8 xPos;
-  u8 yPos;
 };
 
 struct PokedexCryMeterNeedleCompat {
@@ -135,7 +128,7 @@ extern void ObjAffineSet(const struct ObjAffineSrcDataCompat *src,
                          struct OamMatrixCompat *dest, u32 num, u32 offset);
 extern void SetOamMatrix(u8 matrixNum, u16 a, u16 b, u16 c, u16 d);
 
-bool8 LoadCryWaveformWindow(struct CryScreenWindowCompat *window, u8 windowId);
+bool8 LoadCryWaveformWindow(struct CryScreenWindow *window, u8 windowId);
 void UpdateCryWaveformWindow(u8 windowId);
 void CryScreenPlayButton(u16 species);
 void PlayCryScreenCry(u16 species);
@@ -145,12 +138,12 @@ void AdvancePlayhead(u8 windowId);
 void DrawWaveformSegment(u8 position, u8 amplitude);
 void DrawWaveformWindow(u8 windowId);
 void ShiftWaveformOver(u8 windowId, s16 offset, bool8 rsVertical);
-bool8 LoadCryMeter(struct CryScreenWindowCompat *window, u8 windowId);
+bool8 LoadCryMeter(struct CryScreenWindow *window, u8 windowId);
 void FreeCryScreen(void);
 void SpriteCB_CryMeterNeedle(struct SpriteCompat *sprite);
 void SetCryMeterNeedleTarget(s8 offset);
 
-bool8 LoadCryWaveformWindow(struct CryScreenWindowCompat *window, u8 windowId) {
+bool8 LoadCryWaveformWindow(struct CryScreenWindow *window, u8 windowId) {
   u8 i;
   bool8 finished = FALSE;
 
@@ -162,7 +155,7 @@ bool8 LoadCryWaveformWindow(struct CryScreenWindowCompat *window, u8 windowId) {
           (u8 *)GetWindowAttribute(windowId, WINDOW_TILE_DATA);
     }
 
-    sDexCryScreen->unk = window->unk0;
+    sDexCryScreen->unk = window->unusedValue;
     sDexCryScreen->playStartPos = window->yPos;
     sDexCryScreen->cryOverrideCountdown = 0;
     sDexCryScreen->cryRepeatDelay = 0;
@@ -352,7 +345,7 @@ void ShiftWaveformOver(u8 windowId, s16 offset, bool8 rsVertical) {
   }
 }
 
-bool8 LoadCryMeter(struct CryScreenWindowCompat *window, u8 windowId) {
+bool8 LoadCryMeter(struct CryScreenWindow *window, u8 windowId) {
   bool8 finished = FALSE;
 
   switch (gDexCryScreenStateJP) {

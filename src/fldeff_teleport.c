@@ -1,15 +1,10 @@
 #include "task.h"
+#include "map_header_map_type.h"
 
 #define FLDEFF_USE_TELEPORT 0x3F
 #define PLAYER_AVATAR_FLAG_ON_FOOT 1
 
-struct MapHeaderJP {
-  u8 padding[0x17];
-  u8 mapType;
-};
-
-
-extern struct MapHeaderJP gMapHeader;
+extern struct MapHeaderMapType gMapHeader;
 extern void (*gFieldCallback2)(void);
 extern void (*gPostMenuFieldCallback)(void);
 extern u32 gFieldEffectArguments[];

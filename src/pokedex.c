@@ -2,6 +2,7 @@
 #include "sprite_template_opaque.h"
 
 #include "oam_data_u16.h"
+#include "cry_screen_window.h"
 typedef u32 bool32;
 
 #define ARRAY_COUNT(a) (sizeof(a) / sizeof((a)[0]))
@@ -441,14 +442,6 @@ extern void FreeCryScreen(void);
 extern void Task_HandleCryScreenInput(u8 taskId);
 extern void Task_SwitchScreensFromCryScreen(u8 taskId);
 void LoadPlayArrowPalette(bool8 cryPlaying);
-
-struct CryScreenWindowJP {
-  u16 unusedValue;
-  u8 unused;
-  u8 paletteNo;
-  u8 xPos;
-  u8 yPos;
-};
 
 #define gMPlayInfoBgmJP ((void *)&gMPlayInfo_BGM)
 extern u8 gDexCryScreenStateJP;
@@ -2491,7 +2484,7 @@ void Task_LoadCryScreen(u8 taskId) {
     gMain.state++;
     break;
   case 6: {
-    struct CryScreenWindowJP waveformWindow;
+    struct CryScreenWindow waveformWindow;
 
     waveformWindow.unusedValue = 0x4020;
     waveformWindow.unused = 31;
@@ -2504,7 +2497,7 @@ void Task_LoadCryScreen(u8 taskId) {
     }
   } break;
   case 7: {
-    struct CryScreenWindowJP cryMeter;
+    struct CryScreenWindow cryMeter;
 
     cryMeter.paletteNo = 9;
     cryMeter.xPos = 18;

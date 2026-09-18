@@ -1,5 +1,6 @@
 #include "task.h"
 #include "player_avatar_compat.h"
+#include "map_header_map_type.h"
 
 #define MAP_TYPE_UNDERWATER 5
 
@@ -35,12 +36,6 @@ struct ObjectEvent {
 };
 
 
-struct MapHeader {
-  u8 filler00[0x17];
-  u8 mapType;
-};
-
-
 struct Sprite {
   u8 data[0x44];
 };
@@ -65,7 +60,7 @@ typedef char Check_PlayerAvatarPreventStep
     [((u32) & ((struct PlayerAvatar *)0)->preventStep == 6) ? 1 : -1];
 
 typedef char Check_MapHeaderMapType
-    [((u32) & ((struct MapHeader *)0)->mapType == 0x17) ? 1 : -1];
+    [((u32) & ((struct MapHeaderMapType *)0)->mapType == 0x17) ? 1 : -1];
 
 typedef char Check_TaskSize[(sizeof(struct Task) == 0x28) ? 1 : -1];
 typedef char Check_TaskData[((u32) & ((struct Task *)0)->data == 8) ? 1 : -1];
@@ -77,7 +72,7 @@ typedef char Check_SpriteSize[(sizeof(struct Sprite) == 0x44) ? 1 : -1];
 extern struct MapPosition sFieldMovePosition;
 extern struct ObjectEvent gObjectEvents[];
 extern struct PlayerAvatar gPlayerAvatar;
-extern struct MapHeader gMapHeader;
+extern struct MapHeaderMapType gMapHeader;
 extern struct Sprite gSprites[];
 
 extern u16 gSpecialVar_LastTalked;
