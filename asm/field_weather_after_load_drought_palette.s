@@ -2,39 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start Weather_SetBlendCoeffs
-Weather_SetBlendCoeffs:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r3, _080ABA58
-	movs r4, #0xe6
-	lsls r4, r4, #3
-	adds r2, r3, r4
-	strh r0, [r2]
-	adds r4, #2
-	adds r2, r3, r4
-	strh r1, [r2]
-	adds r4, #2
-	adds r2, r3, r4
-	strh r0, [r2]
-	ldr r2, _080ABA5C
-	adds r3, r3, r2
-	strh r1, [r3]
-	lsls r1, r1, #8
-	orrs r1, r0
-	movs r0, #0x52
-	bl SetGpuReg
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ABA58: .4byte gWeather
-_080ABA5C: .4byte 0x736
-	thumb_func_end Weather_SetBlendCoeffs
-
 	thumb_func_start Weather_SetTargetBlendCoeffs
 Weather_SetTargetBlendCoeffs:
 	push {r4, r5, lr}
