@@ -5,6 +5,7 @@ typedef unsigned int u32;
 typedef volatile u16 vu16;
 typedef volatile u32 vu32;
 typedef void (*MainCallback)(void);
+#include "main_input_state.h"
 
 #define TRUE 1
 #define FALSE 0
@@ -42,15 +43,8 @@ typedef void (*MainCallback)(void);
   DMA_FILL(dmaNum, value, dest, size, 32)
 
 /* Proven exact in the already-materialized title-screen owner. */
-struct MainCompat {
-  u8 filler00[0x2C];
-  u16 heldKeys;
-  u16 newKeys;
-  u8 filler30[0x408];
-  u8 state;
-};
 
-extern struct MainCompat gMain;
+extern struct MainInputState gMain;
 extern u16 gPlttBufferUnfaded[];
 extern u16 gPlttBufferFaded[];
 extern const u8 gClearSaveDataScreenBgTemplates[];

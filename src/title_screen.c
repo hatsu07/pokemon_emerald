@@ -1,4 +1,5 @@
 #include "task.h"
+#include "main_input_state.h"
 #include "sprite_template_opaque.h"
 #include "compressed_sprite_sheet.h"
 #include "sprite_palette_u16.h"
@@ -294,13 +295,6 @@ typedef u32 bool32;
 #define DmaFill32Compat(value, dest, size)                                     \
   DMA_FILL_COMPAT(value, dest, size, 32)
 
-struct MainCompat {
-  u8 filler00[0x2C];
-  u16 heldKeys;
-  u16 newKeys;
-  u8 filler30[0x408];
-  u8 state;
-};
 
 struct MPlayInfoCompat {
   u32 filler00;
@@ -308,7 +302,7 @@ struct MPlayInfoCompat {
 };
 
 
-extern struct MainCompat gMain;
+extern struct MainInputState gMain;
 extern struct MPlayInfoCompat gMPlayInfo_BGM;
 extern u16 gBattle_BG1_X;
 extern u8 gReservedSpritePaletteCount;
