@@ -4,6 +4,7 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
+#include "window_template_jp.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -39,15 +40,6 @@ struct SaveBlock1JP {
   u32 money;
 };
 
-struct WindowTemplateJP {
-  u8 bg;
-  u8 tilemapLeft;
-  u8 tilemapTop;
-  u8 width;
-  u8 height;
-  u8 paletteNum;
-  u16 baseBlock;
-};
 
 struct SpriteJP {
   u8 data[68];

@@ -3,6 +3,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
+#include "window_template_jp.h"
 
 // 真偽値
 #define FALSE 0
@@ -13,9 +14,6 @@ typedef signed int s32;
 #define STR_CONV_MODE_RIGHT_ALIGN 1
 
 // ウィンドウテンプレート構造体
-struct WindowTemplateJP {
-  u8 data[8]; // ウィンドウデータ
-};
 
 // セーブブロック1（コイン）構造体
 struct SaveBlock1CoinsJP {

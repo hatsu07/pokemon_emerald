@@ -1,4 +1,5 @@
 #include "task.h"
+#include "window_template_jp.h"
 
 // 基本型定義
 
@@ -9,9 +10,6 @@
 // タスク構造体
 
 // ウィンドウテンプレート構造体
-struct WindowTemplateJP {
-  u8 data[8]; // ウィンドウデータ
-};
 
 extern const u8 gText_ClearAllSaveDataPrompt[];
 extern const u8 gText_ClearingSaveData[];

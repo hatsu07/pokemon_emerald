@@ -5,6 +5,7 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
+#include "window_template_jp.h"
 
 // 真偽値定義
 #define FALSE 0
@@ -26,15 +27,6 @@ extern const u8 gText_Powder[];
 extern u8 BERRY_POWDER_VENDOR_WINDOW_ID;
 
 // ウィンドウテンプレート構造体
-struct WindowTemplateJP {
-  u8 bg;          // 背景レイヤー
-  u8 tilemapLeft; // タイルマップ左位置
-  u8 tilemapTop;  // タイルマップ上位置
-  u8 width;       // 幅
-  u8 height;      // 高さ
-  u8 paletteNum;  // パレット番号
-  u16 baseBlock;  // ベースブロック
-};
 
 // 暗号化関数
 void ApplyNewEncryptionKeyToWord(u32 *word, u32 encryptionKey);
