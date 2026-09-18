@@ -6,6 +6,7 @@ typedef volatile u16 vu16;
 typedef volatile u32 vu32;
 typedef void (*MainCallback)(void);
 #include "main_input_state.h"
+#include "palette_fade_active.h"
 
 #define TRUE 1
 #define FALSE 0
@@ -69,26 +70,7 @@ extern void DoSoftReset(void);
 
 extern void VBlankCB(void);
 extern void MainCB(void);
-struct PaletteFadeControlCompat {
-  u32 multipurpose1;
-  u8 delayCounter : 6;
-  u16 y : 5;
-  u16 targetY : 5;
-  u16 blendColor : 15;
-  u16 active : 1;
-  u16 multipurpose2 : 6;
-  u16 yDec : 1;
-  u16 bufferTransferDisabled : 1;
-  u16 mode : 2;
-  u16 shouldResetBlendRegisters : 1;
-  u16 hardwareFadeFinishing : 1;
-  u16 softwareFadeFinishingCounter : 5;
-  u16 softwareFadeFinishing : 1;
-  u16 objPaletteToggle : 1;
-  u8 deltaY : 4;
-  u32 unused;
-};
-extern struct PaletteFadeControlCompat gPaletteFade;
+extern struct PaletteFadeActive gPaletteFade;
 #define PALETTE_FADE_ACTIVE (gPaletteFade.active)
 u8 SetupClearSaveDataScreen(void) {
   u16 i;
