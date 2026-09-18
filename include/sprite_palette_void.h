@@ -1,7 +1,7 @@
 #ifndef GUARD_SPRITE_PALETTE_VOID_H
 #define GUARD_SPRITE_PALETTE_VOID_H
 
-#include "global.h"
+/* The owner must define u16 before including this header. */
 
 struct SpritePalette {
   const void *data;

@@ -4,6 +4,10 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
+
+#include "compressed_sprite_sheet.h"
+#include "compressed_sprite_palette.h"
+#include "sprite_palette_void.h"
 #include "sprite_template_opaque.h"
 
 #define TRUE 1
@@ -11,17 +15,7 @@ typedef u8 bool8;
 #define PLTT_SIZE_4BPP 0x20
 
 
-struct CompressedSpriteSheet {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
 
-struct CompressedSpritePalette {
-  const void *data;
-  u16 tag;
-  u16 padding;
-};
 
 struct OamDataStub {
   u16 y : 8;
@@ -48,7 +42,8 @@ extern const struct CompressedSpriteSheet gTrainerFrontPicTable[];
 extern const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[];
 extern struct CompressedSpritePalette gMonPaletteTable[];
 extern const struct OamDataStub sFieldEffectTrainerOamAndBirchImageData;
-extern const struct CompressedSpritePalette sNewGameBirchPaletteAndAnimData;
+/* The first 8 bytes are a SpritePalette; animation data follows. */
+extern const struct SpritePalette sNewGameBirchPaletteAndAnimData;
 extern const struct SpriteTemplate gNewGameBirchSpriteTemplate;
 extern const void *const gDummySpriteAnimTable[];
 extern const void *const gDummySpriteAffineAnimTable[];
@@ -62,7 +57,7 @@ extern u8 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y,
                        u8 subpriority);
 extern void LZDecompressWram(const void *src, void *dest);
 extern void LoadCompressedPalette(const void *src, u16 offset, u16 size);
-extern u8 LoadSpritePalette(const struct CompressedSpritePalette *palette);
+extern u8 LoadSpritePalette(const struct SpritePalette *palette);
 extern u16 CreateMonPicSprite_HandleDeoxys(u16 species, u32 otId,
                                            u32 personality, bool8 isFrontPic,
                                            s16 x, s16 y, u8 paletteSlot,
