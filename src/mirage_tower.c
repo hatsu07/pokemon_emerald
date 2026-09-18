@@ -3,6 +3,7 @@
 #include "task.h"
 #include "palette_util.h"
 #include "player_avatar_compat.h"
+#include "saveblock1_map_location.h"
 
 /*
  * Matching-C owner for Mirage Tower.
@@ -10,15 +11,7 @@
  */
 
 
-struct WarpDataMirageCompat {
-  u8 filler00[4];
-  u8 mapGroup;
-  u8 mapNum;
-};
 
-struct SaveBlock1MirageCompat {
-  struct WarpDataMirageCompat location;
-};
 
 struct ObjectEvent {
   u8 filler00[4];
@@ -87,7 +80,7 @@ struct FallAnim_Fossil {
   u16 filler12;
 };
 
-extern struct SaveBlock1MirageCompat *gSaveBlock1Ptr;
+extern struct SaveBlock1MapLocation *gSaveBlock1Ptr;
 extern struct ObjectEvent gObjectEvents[];
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct Sprite gSprites[];
@@ -208,8 +201,8 @@ void CreateCeilingCrumbleSprites(void);
 void SpriteCB_CeilingCrumble(struct Sprite *sprite);
 
 bool8 IsMirageTowerVisible(void) {
-  if (!(gSaveBlock1Ptr->location.mapGroup == ROUTE111_MAP_GROUP_JP &&
-        gSaveBlock1Ptr->location.mapNum == ROUTE111_MAP_NUM_JP))
+  if (!(gSaveBlock1Ptr->mapGroup == ROUTE111_MAP_GROUP_JP &&
+        gSaveBlock1Ptr->mapNum == ROUTE111_MAP_NUM_JP))
     return FALSE;
   return FlagGet(FLAG_MIRAGE_TOWER_VISIBLE_JP);
 }
@@ -226,8 +219,8 @@ void TryStartMirageTowerPulseBlendEffect(void) {
     return;
   }
 
-  if (gSaveBlock1Ptr->location.mapGroup != ROUTE111_MAP_GROUP_JP ||
-      gSaveBlock1Ptr->location.mapNum != ROUTE111_MAP_NUM_JP ||
+  if (gSaveBlock1Ptr->mapGroup != ROUTE111_MAP_GROUP_JP ||
+      gSaveBlock1Ptr->mapNum != ROUTE111_MAP_NUM_JP ||
       !FlagGet(FLAG_MIRAGE_TOWER_VISIBLE_JP))
     return;
 
@@ -241,8 +234,8 @@ void TryStartMirageTowerPulseBlendEffect(void) {
 }
 
 void ClearMirageTowerPulseBlendEffect(void) {
-  if (gSaveBlock1Ptr->location.mapGroup != ROUTE111_MAP_GROUP_JP ||
-      gSaveBlock1Ptr->location.mapNum != ROUTE111_MAP_NUM_JP ||
+  if (gSaveBlock1Ptr->mapGroup != ROUTE111_MAP_GROUP_JP ||
+      gSaveBlock1Ptr->mapNum != ROUTE111_MAP_NUM_JP ||
       !FlagGet(FLAG_MIRAGE_TOWER_VISIBLE_JP) || sMirageTowerPulseBlend == NULL)
     return;
 
@@ -288,8 +281,8 @@ static void PlayerDescendMirageTower(u8 taskId) {
   struct ObjectEvent *player;
 
   TryGetEventObjectIdByLocalIdAndMap(
-      LOCALID_ROUTE111_PLAYER_FALLING_JP, gSaveBlock1Ptr->location.mapNum,
-      gSaveBlock1Ptr->location.mapGroup, &objectEventId);
+      LOCALID_ROUTE111_PLAYER_FALLING_JP, gSaveBlock1Ptr->mapNum,
+      gSaveBlock1Ptr->mapGroup, &objectEventId);
 
   fallingPlayer = &gObjectEvents[objectEventId];
   gSprites[fallingPlayer->spriteId].y2 += 4;

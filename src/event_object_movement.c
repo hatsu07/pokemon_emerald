@@ -7014,15 +7014,11 @@ struct GrassObjectEvent {
 };
 
 // セーブロック1草構造体
-struct SaveBlock1GrassJP {
-  u8 filler00[4]; // フィラー
-  u8 mapGroup;    // マップグループ
-  u8 mapNum;      // マップ番号
-};
+#include "saveblock1_map_location.h"
 
 // 外部変数宣言
 extern u32 gFieldEffectArguments[];
-extern struct SaveBlock1GrassJP *gSaveBlock1Ptr;
+extern struct SaveBlock1MapLocation *gSaveBlock1Ptr;
 
 // 外部関数宣言
 extern u32 FieldEffectStart(u8 fieldEffectId);
