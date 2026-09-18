@@ -9,24 +9,7 @@ typedef u8 bool8;
 
 struct Sprite;
 
-struct MonMarkingsMenuCompat {
-  u16 baseTileTag;
-  u16 basePaletteTag;
-  u8 markings;
-  s8 cursorPos;
-  bool8 markingsArray[4];
-  u8 cursorBaseY;
-  bool8 spriteSheetLoadRequired;
-  struct Sprite *windowSprites[2];
-  struct Sprite *markingSprites[4];
-  struct Sprite *cursorSprite;
-  struct Sprite *textSprite;
-  const u8 *frameTiles;
-  const u16 *framePalette;
-  u8 windowSpriteTiles[0x1000];
-  u8 unused[0x80];
-  u8 tileLoadState;
-};
+#include "mon_markings_menu_compat.h"
 
 
 #define FALSE 0
@@ -50,7 +33,7 @@ extern void CreateMonMarkingsMenuSprites(s16 x, s16 y, u16 baseTileTag,
                                          u16 basePaletteTag);
 extern void FreeSpriteTilesByTag(u16 tag);
 extern void FreeSpritePaletteByTag(u16 tag);
-extern void DestroySprite(struct Sprite *sprite);
+extern void DestroySprite(struct SpriteCompat *sprite);
 extern void PlaySE(u16 songNum);
 
 void OpenMonMarkingsMenu(u8 markings, s16 x, s16 y) {
