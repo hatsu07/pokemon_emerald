@@ -12,6 +12,8 @@
 #define OBJ_VRAM0 ((u8 *)0x06010000)
 #define BG_SCREEN_ADDR(n) (0x06000000 + ((n) * 0x800))
 
+#define REG_ADDR_DMA0 0x040000B0
+#define REG_ADDR_BG0HOFS 0x04000010
 #define REG_ADDR_DMA3 0x040000D4
 
 #define DMA_DEST_INC   0x0000
@@ -20,6 +22,14 @@
 #define DMA_32BIT      0x0400
 #define DMA_START_NOW  0x0000
 #define DMA_ENABLE     0x8000
+
+#define DmaStop(dmaNum) \
+{ \
+    vu16 *dmaRegs = (vu16 *)REG_ADDR_DMA##dmaNum; \
+    dmaRegs[5] &= 0xC5FF; \
+    dmaRegs[5] &= 0x7FFF; \
+    dmaRegs[5]; \
+}
 
 #define DmaSet(dmaNum, src, dest, control) \
 { \
@@ -51,6 +61,13 @@
 
 extern void CpuSet(const void *src, void *dest, u32 control);
 extern void CpuFastSet(const void *src, void *dest, u32 control);
+
+#define CpuFill16(value, dest, size) \
+{ \
+    vu16 tmp = (vu16)(value); \
+    CpuSet((void *)&tmp, dest, \
+           CPU_SET_SRC_FIXED | ((size) / 2 & 0x1FFFFF)); \
+}
 
 #define CpuFill32(value, dest, size) \
 { \
