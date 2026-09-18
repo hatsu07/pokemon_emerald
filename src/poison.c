@@ -1,6 +1,7 @@
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
+#include "sprite_compat.h"
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
@@ -8,19 +9,6 @@ typedef u8 bool8;
 
 #define B_SIDE_PLAYER 0
 
-struct Sprite {
-  u8 pad00[0x1C];
-  void (*callback)(struct Sprite *);
-  s16 x;
-  s16 y;
-  s16 x2;
-  s16 y2;
-  u8 pad28[6];
-  s16 data[8];
-  u8 pad3E;
-  u8 flags3F;
-  u8 pad40[4];
-};
 
 extern s16 gBattleAnimArgs[];
 extern u8 gBattleAnimAttacker;
