@@ -2173,3 +2173,23 @@ add_agbcc_module(DIGIT_OBJ_UTIL digit_obj_util
         "DrawNumObjsMinusInFront=348"
         "CB2_UnusedBattleInit=16")
 # END BATCH2174_DIGIT_OBJ_UTIL_C_OWNER
+
+# BEGIN MATCHING AGBCC EVENT_OBJ_LOCK OWNER
+add_agbcc_module(EVENT_OBJ_LOCK_MATCHING event_obj_lock
+    DEFINES EVENT_OBJ_LOCK_MATCHING
+    SYMBOL_SIZES
+        "walkrun_is_standing_still=28"
+        "Task_FreezePlayer=32"
+        "IsFreezePlayerFinished=36"
+        "ScriptFreezeEventObjects=24"
+        "Task_FreezeSelectedObjectAndPlayer=124"
+        "IsFreezeSelectedObjectAndPlayerFinished=36"
+        "LockSelectedEventObject=84"
+        "ScriptUnfreezeEventObjects=48"
+        "ReleaseSelectedObjectAndPlayer=80"
+        "Special_FaceSelectedObjectToPlayer=40"
+        "Special_ClearSelectedObjectHeldMovement=32"
+        "Task_FreezeObjectAndPlayer=116"
+        "FreezeForApproachingTrainers=260"
+        "IsFreezeForApproachingTrainersFinished=36")
+# END MATCHING AGBCC EVENT_OBJ_LOCK OWNER

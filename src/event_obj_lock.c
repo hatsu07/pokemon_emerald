@@ -1,3 +1,68 @@
+#if defined(EVENT_OBJ_LOCK_MATCHING)
+
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef unsigned char bool8;
+
+#define FALSE 0
+#define TRUE 1
+#define T_TILE_TRANSITION 1
+#define LOCALID_PLAYER 0xFF
+
+struct PlayerAvatar
+{
+    u8 filler[3];
+    u8 tileTransitionState;
+};
+
+struct ObjectEvent
+{
+    u8 active:1;
+    u8 singleMovementActive:1;
+    u8 fillerFlags:6;
+    u8 filler[35];
+};
+
+struct Task
+{
+    u8 filler[8];
+    s16 data[16];
+};
+
+extern struct PlayerAvatar gPlayerAvatar;
+extern struct ObjectEvent gObjectEvents[];
+extern struct Task gTasks[];
+
+extern u16 gSpecialVar_Facing;
+extern u8 sRuntimeWork21;
+extern u8 sTaskWork5;
+
+extern void PlayerFreeze(void);
+extern void StopPlayerAvatar(void);
+
+extern bool8 FuncIsActiveTask(void (*func)(u8));
+extern u8 CreateTask(void (*func)(u8), u8 priority);
+extern void DestroyTask(u8 taskId);
+
+extern void FreezeEventObjects(void);
+extern void FreezeEventObjectsExceptOne(u8 objectEventId);
+extern void FreezeObjectEventsExceptTwo(u8 objectEventId1, u8 objectEventId2);
+extern void FreezeEventObject(struct ObjectEvent *objectEvent);
+extern void UnfreezeEventObjects(void);
+
+extern u8 GetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup);
+extern u8 GetChosenApproachingTrainerEventObjectId(u8 trainerNum);
+
+extern void ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *objectEvent);
+extern void EventObjectClearHeldMovementIfActive(struct ObjectEvent *objectEvent);
+extern void EventObjectFaceOppositeDirection(struct ObjectEvent *objectEvent, u8 direction);
+
+extern void ScriptMovement_UnfreezeObjectEvents(void);
+
+#else
+
 #include "global.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -9,6 +74,8 @@
 
 extern u8 sRuntimeWork21;
 extern u8 sTaskWork5;
+
+#endif
 
 bool8 walkrun_is_standing_still(void)
 {
