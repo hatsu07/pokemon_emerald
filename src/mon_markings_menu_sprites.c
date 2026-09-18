@@ -1,4 +1,5 @@
 #include "sprite_sheet.h"
+#include "mon_markings_menu_compat.h"
 #include "oam_data_u32.h"
 #include "sprite_template_opaque.h"
 #include "sprite_palette_u16.h"
@@ -23,24 +24,6 @@ struct SpriteCompat {
 
 
 
-struct MonMarkingsMenuCompat {
-  u16 baseTileTag;
-  u16 basePaletteTag;
-  u8 markings;
-  s8 cursorPos;
-  bool8 markingsArray[4];
-  u8 cursorBaseY;
-  bool8 spriteSheetLoadRequired;
-  struct SpriteCompat *windowSprites[2];
-  struct SpriteCompat *markingSprites[4];
-  struct SpriteCompat *cursorSprite;
-  struct SpriteCompat *textSprite;
-  const u8 *frameTiles;
-  const u16 *framePalette;
-  u8 windowSpriteTiles[0x1000];
-  u8 unused[0x80];
-  u8 tileLoadState;
-};
 
 #define MAX_SPRITES 64
 #define NUM_MON_MARKINGS 4
