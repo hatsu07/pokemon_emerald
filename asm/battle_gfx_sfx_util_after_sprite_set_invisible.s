@@ -3,36 +3,6 @@
 .text
 .syntax unified
 
-	thumb_func_start ClearTemporarySpeciesSpriteData
-ClearTemporarySpeciesSpriteData:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	lsls r1, r1, #0x18
-	ldr r0, _0805EBD0
-	ldr r0, [r0]
-	ldr r2, [r0]
-	lsls r0, r4, #2
-	adds r0, r0, r2
-	movs r3, #0
-	movs r2, #0
-	strh r2, [r0, #2]
-	ldr r0, _0805EBD4
-	adds r0, r4, r0
-	strb r3, [r0]
-	cmp r1, #0
-	bne _0805EBC8
-	adds r0, r4, #0
-	bl ClearBehindSubstituteBit
-_0805EBC8:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805EBD0: .4byte gBattleSpritesDataPtr
-_0805EBD4: .4byte gBattleMonForms
-	thumb_func_end ClearTemporarySpeciesSpriteData
-
 	thumb_func_start AllocateMonSpritesGfx
 AllocateMonSpritesGfx:
 	push {r4, r5, r6, r7, lr}
