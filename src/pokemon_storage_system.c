@@ -1,14 +1,9 @@
-typedef unsigned char u8;
+#include "global.h"
 #include "pokemon_compat.h"
 #include "palette_fade_byte7.h"
-typedef unsigned short u16;
-typedef unsigned int u32;
 #include "oam_data_u32.h"
-typedef volatile unsigned short vu16;
-typedef volatile unsigned int vu32;
-typedef signed int s32;
-typedef signed short s16;
-typedef signed char s8;
+#include "sprite_palette_u16.h"
+#include "sprite_sheet.h"
 
 
 #define POKEMON_STORAGE_BOX_CAPACITY 30
@@ -145,16 +140,7 @@ void SetBoxWallpaper(u8 boxId, u8 wallpaperId);
 void ResetWaldaWallpaper(void);
 extern const u8 gText_Box[];
 
-struct StorageChooseBoxMenuSpritePalette {
-  const u16 *data;
-  u16 tag;
-};
 
-struct StorageChooseBoxMenuSpriteSheet {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
 
 struct StorageChooseBoxMenu {
   struct Sprite *menuSprite;
@@ -552,9 +538,9 @@ void ResetPokemonStorageSystem(void) {
 
 void LoadChooseBoxMenuGfx(struct StorageChooseBoxMenu *menu, u16 tileTag,
                           u16 palTag, u8 subpriority, u32 loadPal) {
-  struct StorageChooseBoxMenuSpritePalette palette = {sChooseBoxMenu_Pal,
+  struct SpritePalette palette = {sChooseBoxMenu_Pal,
                                                       palTag};
-  struct StorageChooseBoxMenuSpriteSheet sheets[] = {
+  struct SpriteSheet sheets[] = {
       {sChooseBoxMenuCenter_Gfx, 0x800, tileTag},
       {sChooseBoxMenuSides_Gfx, 0x180, tileTag + 1},
       {}};
