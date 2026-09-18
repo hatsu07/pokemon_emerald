@@ -406,10 +406,7 @@ void SpriteCB_FlyBirdSwoopDown(struct Sprite *sprite) {
 #define tAvatarFlags data[15]
 
 
-struct Coords16 {
-  s16 x;
-  s16 y;
-};
+#include "coords16.h"
 
 struct ObjectEvent {
   u32 active : 1;

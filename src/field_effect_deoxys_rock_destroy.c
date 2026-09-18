@@ -221,10 +221,7 @@ void CreateDeoxysRockFragments(struct Sprite *sprite) {
 #define MAX_OBJECT_EVENTS 16
 #define MAX_SPRITES 64
 
-struct Coords16 {
-  s16 x;
-  s16 y;
-};
+#include "coords16.h"
 
 
 struct ObjectEvent {

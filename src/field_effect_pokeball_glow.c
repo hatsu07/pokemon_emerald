@@ -36,10 +36,7 @@ struct Sprite {
   u8 tail[6];
 };
 
-struct Coords16 {
-  s16 x;
-  s16 y;
-};
+#include "coords16.h"
 
 extern struct Sprite gSprites[MAX_SPRITES + 1];
 

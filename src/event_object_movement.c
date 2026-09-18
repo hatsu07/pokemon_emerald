@@ -3732,10 +3732,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 
 // 向き座標構造体
-struct FaceCoords {
-  s16 x; // X座標
-  s16 y; // Y座標
-};
+#include "coords16.h"
 
 // 向きオブジェクト構造体
 struct FaceObject {
@@ -3770,7 +3767,7 @@ struct FaceObject {
   u32 fillerFlags : 7;                  // フィラーフラグ
 
   u8 filler[12];                   // フィラー
-  struct FaceCoords currentCoords; // 現在の座標
+  struct Coords16 currentCoords; // 現在の座標
   u8 filler2[16];                  // フィラー2
 };
 
@@ -6577,10 +6574,7 @@ typedef unsigned int u32;
 typedef u8 bool8;
 
 // 16ビット座標構造体
-struct Coords16 {
-  s16 x; // X座標
-  s16 y; // Y座標
-};
+#include "coords16.h"
 
 // 反射用オブジェクト構造体
 struct ReflectionObject {
@@ -6725,10 +6719,7 @@ typedef u8 bool8;
 #define ZCOORD_MULTI_LEVEL 15 // Z座標マルチレベル
 
 // 16ビット座標構造体
-struct Coords16 {
-  s16 x; // X座標
-  s16 y; // Y座標
-};
+#include "coords16.h"
 
 // オブジェクトイベント構造体（検証用）
 struct ProofObjectEvent {
@@ -6996,10 +6987,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 
 // 座標16構造体
-struct Coords16 {
-  s16 x; // X座標
-  s16 y; // Y座標
-};
+#include "coords16.h"
 
 // 草オブジェクトイベント構造体
 struct GrassObjectEvent {
@@ -7191,10 +7179,7 @@ typedef unsigned int u32;
 typedef u8 bool8;
 
 // 座標16構造体
-struct Coords16 {
-  s16 x; // X座標
-  s16 y; // Y座標
-};
+#include "coords16.h"
 
 // 足跡オブジェクトイベント構造体
 struct TracksObjectEvent {
@@ -7298,10 +7283,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 
 // 座標16構造体
-struct Coords16 {
-  s16 x; // X座標
-  s16 y; // Y座標
-};
+#include "coords16.h"
 
 // ジャンプオブジェクトイベント構造体
 struct JumpObjectEvent {
@@ -7439,10 +7421,7 @@ typedef signed short s16;
 #define GROUND_EFFECT_FLAG_HOT_SPRINGS (1u << 18)    // 温泉
 
 // 座標16構造体
-struct Coords16 {
-  s16 x; // X座標
-  s16 y; // Y座標
-};
+#include "coords16.h"
 
 // 地面エフェクトオブジェクト構造体
 struct GroundEffectObject {
@@ -7741,10 +7720,7 @@ typedef unsigned short u16;
 typedef signed short s16;
 
 // 16ビット座標構造体
-struct Coords16 {
-  s16 x; // X座標
-  s16 y; // Y座標
-};
+#include "coords16.h"
 
 // ミニステップスプライト構造体
 struct MinistepSprite {
