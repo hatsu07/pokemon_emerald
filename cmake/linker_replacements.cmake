@@ -610,7 +610,7 @@ replace_linker_text_placement(
 # END MATCHING AGBCC MYSTERY GIFT SERVER COMPARE_POINTERS BATCH434
 # BEGIN MATCHING AGBCC WALDA_PHRASE GET_SET_HELPERS BATCH437_V2
 string(CONCAT WALDA_PHRASE_GET_SET_NEW_PLACEMENT
-    "${ASM_BUILD_DIR}/walda_phrase_before_bit_helpers.o(.text);
+    "${C_BUILD_DIR}/walda_phrase_prefix.o(.text);
 "
     "        ${C_BUILD_DIR}/walda_phrase.o(.text);
 "

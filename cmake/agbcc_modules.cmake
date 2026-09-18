@@ -1574,6 +1574,20 @@ add_agbcc_module(MYSTERY_GIFT_SERVER_FIRST_NONNULL_ELSE_SECOND mystery_gift_serv
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER COMPARE_POINTERS BATCH434
 add_agbcc_module(MYSTERY_GIFT_SERVER_COMPARE_POINTERS mystery_gift_server_compare_pointers SOURCE mystery_gift_server DEFINES MYSTERY_GIFT_SERVER_COMPARE_POINTERS)
 # END MATCHING AGBCC MYSTERY GIFT SERVER COMPARE_POINTERS BATCH434
+# BEGIN MATCHING AGBCC WALDA_PHRASE PREFIX
+add_agbcc_module(WALDA_PHRASE_PREFIX walda_phrase_prefix
+    SOURCE walda_phrase
+    DEFINES WALDA_PHRASE_PREFIX
+    SYMBOL_SIZES
+        "TryBufferWaldaPhrase=40"
+        "DoWaldaNamingScreen=56"
+        "CB2_HandleGivenWaldaPhrase=124"
+        "GetWaldaPhraseInputCase=44"
+        "TryGetWallpaperWithWaldaPhrase=124"
+        "TryCalculateWallpaper=248"
+        "RotateWallpaperDataLeft=76"
+        "MaskWallpaperData=48")
+# END MATCHING AGBCC WALDA_PHRASE PREFIX
 # BEGIN MATCHING AGBCC WALDA_PHRASE GET_SET_HELPERS BATCH437_V2
 add_agbcc_module(WALDA_PHRASE_MATCHING walda_phrase)
 # END MATCHING AGBCC WALDA_PHRASE GET_SET_HELPERS BATCH437_V2
