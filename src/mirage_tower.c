@@ -1,20 +1,11 @@
 #include "task.h"
+#include "palette_util.h"
 
 /*
  * Matching-C owner for Mirage Tower.
  * Function order and ABI are kept byte-identical to the Japanese ROM.
  */
 
-#ifndef NULL
-#endif
-
-struct PulseBlend {
-  u8 raw[0xC4];
-};
-
-struct PulseBlendSettings {
-  u8 raw[1];
-};
 
 struct WarpDataMirageCompat {
   u8 filler00[4];
@@ -136,7 +127,6 @@ extern u16 sDebug_DisintegrationData[8];
 #define ROUTE111_MAP_GROUP_JP 0
 #define ROUTE111_MAP_NUM_JP 26
 
-#define TASK_NONE 0xFF
 #define MIRAGE_TOWER_GFX_LENGTH 0x920
 #define BG_SCREEN_SIZE 0x800
 #define FOSSIL_GFX_LENGTH 0x80
@@ -168,17 +158,6 @@ extern const struct SpriteTemplate sSpriteTemplate_CeilingCrumbleSmall;
 
 extern u8 TryGetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup,
                                              u8 *objectEventId);
-extern void InitPulseBlend(struct PulseBlend *pulseBlend);
-extern int
-InitPulseBlendPaletteSettings(struct PulseBlend *pulseBlend,
-                              const struct PulseBlendSettings *settings);
-extern void MarkUsedPulseBlendPalettes(struct PulseBlend *pulseBlend,
-                                       u16 selector, u8 multiSelection);
-extern void UnmarkUsedPulseBlendPalettes(struct PulseBlend *pulseBlend,
-                                         u16 selector, u8 multiSelection);
-extern void UnloadUsedPulseBlendPalettes(struct PulseBlend *pulseBlend,
-                                         u16 selector, u8 multiSelection);
-extern void UpdatePulseBlend(struct PulseBlend *pulseBlend);
 
 extern void *AllocZeroed(u32 size);
 extern void Free(void *ptr);
