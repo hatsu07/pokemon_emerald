@@ -4,6 +4,7 @@
 #include "sprite_palette_void.h"
 
 #include "task.h"
+#include "palette_fade_byte7.h"
 #include "pokemon_compat.h"
 #include "compressed_sprite_sheet.h"
 #include "compressed_sprite_palette.h"
@@ -222,12 +223,8 @@ extern void EvolutionScene(struct PokemonCompat *mon,
                            u16 postEvoSpecies, u8 canStopEvo, u8 partyId);
 extern void SetMainCallback2(void (*callback)(void));
 
-struct EvolutionPaletteFadeCompat {
-  u8 raw00[7];
-  u8 flags;
-};
 
-extern struct EvolutionPaletteFadeCompat
+extern struct PaletteFadeByte7
     gEvolutionPaletteFade asm("gPaletteFade");
 extern u8 gBattleCommunication[];
 extern u8 gBattleTextBuff1[];
@@ -1535,7 +1532,7 @@ void Task_EvolutionScene(u8 taskId) {
     ShowBg(3);
     break;
   case 1:
-    if (!(gEvolutionPaletteFade.flags & 0x80)) {
+    if (!(gEvolutionPaletteFade.byte7 & 0x80)) {
       StringExpandPlaceholders(gStringVar4, gText_PkmnIsEvolving);
       BattleMessage_BattlePutTextOnWindow(gStringVar4, 0);
       gTasks[taskId].EVO_TASK_STATE++;
@@ -1562,7 +1559,7 @@ void Task_EvolutionScene(u8 taskId) {
     }
     break;
   case 5:
-    if (!(gEvolutionPaletteFade.flags & 0x80)) {
+    if (!(gEvolutionPaletteFade.byte7 & 0x80)) {
       InitMovingBackgroundTask(0);
       gBattleCommunication[2] = LaunchTask_PreEvoSparklesSet1(0x11);
       gTasks[taskId].EVO_TASK_STATE++;
@@ -1616,7 +1613,7 @@ void Task_EvolutionScene(u8 taskId) {
     }
     break;
   case 13:
-    if (!(gEvolutionPaletteFade.flags & 0x80)) {
+    if (!(gEvolutionPaletteFade.byte7 & 0x80)) {
       EvoScene_DoMonAnimation(sEvoStructPtr->postEvoSpriteId,
                               gTasks[taskId].EVO_TASK_POST_SPECIES);
       gTasks[taskId].EVO_TASK_STATE++;
@@ -1671,7 +1668,7 @@ void Task_EvolutionScene(u8 taskId) {
     }
     break;
   case 16:
-    if (!(gEvolutionPaletteFade.flags & 0x80)) {
+    if (!(gEvolutionPaletteFade.byte7 & 0x80)) {
       if (!(gTasks[taskId].EVO_TASK_BITS & 0x80)) {
         StopMapMusic();
         Overworld_PlaySpecialMapMusic();
@@ -1695,7 +1692,7 @@ void Task_EvolutionScene(u8 taskId) {
     }
     break;
   case 18:
-    if (!(gEvolutionPaletteFade.flags & 0x80)) {
+    if (!(gEvolutionPaletteFade.byte7 & 0x80)) {
       EvoScene_DoMonAnimation(sEvoStructPtr->preEvoSpriteId,
                               gTasks[taskId].EVO_TASK_PRE_SPECIES);
       gTasks[taskId].EVO_TASK_STATE++;
@@ -1798,7 +1795,7 @@ void Task_EvolutionScene(u8 taskId) {
       }
       break;
     case 5:
-      if (!(gEvolutionPaletteFade.flags & 0x80)) {
+      if (!(gEvolutionPaletteFade.byte7 & 0x80)) {
         FreeAllWindowBuffers();
         ShowSelectMovePokemonSummaryScreen(
             gPlayerParty, gTasks[taskId].EVO_TASK_PARTY_ID,
@@ -1808,7 +1805,7 @@ void Task_EvolutionScene(u8 taskId) {
       }
       break;
     case 6:
-      if (!(gEvolutionPaletteFade.flags & 0x80) &&
+      if (!(gEvolutionPaletteFade.byte7 & 0x80) &&
           gEvolutionMainState.callback2 == CB2_EvolutionSceneUpdate) {
         var = GetMoveSlotToReplace();
         if (var == 4) {
@@ -1935,7 +1932,7 @@ void Task_TradeEvolutionScene(u8 taskId) {
     }
     break;
   case 4:
-    if (!(gEvolutionPaletteFade.flags & 0x80)) {
+    if (!(gEvolutionPaletteFade.byte7 & 0x80)) {
       InitMovingBackgroundTask(1);
       var = gSprites[sEvoStructPtr->preEvoSpriteId].oam.paletteNum + 0x10;
       gBattleCommunication[2] = LaunchTask_PreEvoSparklesSet1(var);
@@ -2055,7 +2052,7 @@ void Task_TradeEvolutionScene(u8 taskId) {
     }
     break;
   case 16:
-    if (!(gEvolutionPaletteFade.flags & 0x80)) {
+    if (!(gEvolutionPaletteFade.byte7 & 0x80)) {
       EvoScene_DoMonAnimation(sEvoStructPtr->preEvoSpriteId,
                               gTasks[taskId].TRADE_EVO_TASK_PRE_SPECIES);
       gTasks[taskId].TRADE_EVO_TASK_STATE++;
@@ -2140,7 +2137,7 @@ void Task_TradeEvolutionScene(u8 taskId) {
       }
       break;
     case 5:
-      if (!(gEvolutionPaletteFade.flags & 0x80)) {
+      if (!(gEvolutionPaletteFade.byte7 & 0x80)) {
         if (gWirelessCommType)
           DestroyWirelessStatusIndicatorSprite();
 
@@ -2157,7 +2154,7 @@ void Task_TradeEvolutionScene(u8 taskId) {
       }
       break;
     case 6:
-      if (!(gEvolutionPaletteFade.flags & 0x80) &&
+      if (!(gEvolutionPaletteFade.byte7 & 0x80) &&
           gEvolutionMainState.callback2 == CB2_TradeEvolutionSceneUpdate) {
         var = GetMoveSlotToReplace();
         if (var == 4) {
