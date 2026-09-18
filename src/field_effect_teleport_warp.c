@@ -61,22 +61,7 @@ struct ObjectEvent {
       previousMovementDirection, directionSequenceIndex, playerCopyableMovement,
       pad23;
 };
-struct Sprite {
-  struct OamData oam;
-  u8 pad08[0x18];
-  s16 x;
-  s16 y;
-  s16 x2;
-  s16 y2;
-  s8 centerToCornerVecX;
-  s8 centerToCornerVecY;
-  u8 animNum;
-  u8 animCmdIndex;
-  u8 pad2C[0x16];
-  u8 subspriteTableNum : 6;
-  u8 subspriteMode : 2;
-  u8 subpriority;
-};
+#include "field_effect_warp_sprite_compat.h"
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct Sprite gSprites[SPRITES_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
