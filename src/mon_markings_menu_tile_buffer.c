@@ -18,24 +18,7 @@ struct SaveBlock2Compat {
   u8 options;
 };
 
-struct MonMarkingsMenuCompat {
-  u16 baseTileTag;
-  u16 basePaletteTag;
-  u8 markings;
-  s8 cursorPos;
-  bool8 markingsArray[4];
-  u8 cursorBaseY;
-  bool8 spriteSheetLoadRequired;
-  void *windowSprites[2];
-  void *markingSprites[4];
-  void *cursorSprite;
-  void *textSprite;
-  const u8 *frameTiles;
-  const u16 *framePalette;
-  u8 windowSpriteTiles[0x1000];
-  u8 unused[0x80];
-  u8 tileLoadState;
-};
+#include "mon_markings_menu_compat.h"
 
 extern struct SaveBlock2Compat *gSaveBlock2Ptr;
 extern struct MonMarkingsMenuCompat *sMonMarkingsMenu;
