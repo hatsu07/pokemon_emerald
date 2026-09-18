@@ -2,17 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start SetDroughtColorMap
-SetDroughtColorMap:
-	push {lr}
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	mvns r0, r0
-	bl ApplyWeatherColorMapIfIdle
-	pop {r0}
-	bx r0
-	thumb_func_end SetDroughtColorMap
-
 	thumb_func_start DroughtStateInit
 DroughtStateInit:
 	ldr r1, _080AB90C
