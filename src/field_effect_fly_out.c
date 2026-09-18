@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "task.h"
 
 /* Consolidated Fly field effect C source. Each block is compiled separately by
  * cmake/agbcc_modules.cmake. */
@@ -27,10 +28,6 @@
 #define ST_OAM_AFFINE_OFF 0
 #define ST_OAM_AFFINE_DOUBLE 3
 
-struct Task {
-  u8 pad00[8];
-  s16 data[16];
-};
 
 #define tState data[0]
 #define tMonId data[1]
@@ -118,10 +115,8 @@ struct PaletteFadeRaw {
   u8 byte7;
 };
 
-typedef void (*TaskFunc)(u8);
 typedef void (*FlyOutFieldEffectFunc)(struct Task *);
 
-extern struct Task gTasks[MAX_TASKS];
 extern s32 gFieldEffectArguments[8];
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct ObjectEvent gObjectEvents[MAX_OBJECT_EVENTS];
@@ -129,7 +124,6 @@ extern struct Sprite gSprites[MAX_SPRITES];
 extern struct PaletteFadeRaw gPaletteFade;
 extern const void *const gFieldEffectObjectTemplatePointers[];
 
-extern u8 CreateTask(TaskFunc func, u8 priority);
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *);
 extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *);
 extern void SetPlayerAvatarStateMask(u8 flags);
@@ -151,7 +145,6 @@ extern void CameraObjectReset2(void);
 extern void WarpFadeScreen(void);
 extern void FieldEffectActiveListRemove(u8 id);
 extern u8 FindTaskIdByFunc(TaskFunc func);
-extern void DestroyTask(u8 taskId);
 extern u8 CreateSprite(const void *template, s16 x, s16 y, u8 subpriority);
 extern void *memset(void *dst, int value, unsigned long size);
 extern void InitSpriteAffineAnim(struct Sprite *);
@@ -414,10 +407,6 @@ void SpriteCB_FlyBirdSwoopDown(struct Sprite *sprite) {
 #define ST_OAM_AFFINE_OFF 0
 #define ST_OAM_AFFINE_DOUBLE 3
 
-struct Task {
-  u8 pad00[8];
-  s16 data[16];
-};
 
 #define tState data[0]
 #define tBirdSpriteId data[1]
@@ -509,15 +498,12 @@ struct Sprite {
 #define sPlayerSpriteId data[6]
 #define sAnimCompleted data[7]
 
-typedef void (*TaskFunc)(u8);
 typedef void (*FlyInFieldEffectFunc)(struct Task *);
 
-extern struct Task gTasks[MAX_TASKS];
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct ObjectEvent gObjectEvents[MAX_OBJECT_EVENTS];
 extern struct Sprite gSprites[MAX_SPRITES];
 
-extern u8 CreateTask(TaskFunc func, u8 priority);
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *);
 extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *);
 extern void SetPlayerAvatarStateMask(u8 flags);
@@ -533,7 +519,6 @@ extern void EventObjectSetHeldMovement(struct ObjectEvent *,
 extern void MoveEventObjectToMapCoords(struct ObjectEvent *, s16 x, s16 y);
 extern void FieldEffectActiveListRemove(u8 id);
 extern u8 FindTaskIdByFunc(TaskFunc func);
-extern void DestroyTask(u8 taskId);
 extern void DestroySprite(struct Sprite *);
 extern void InitSpriteAffineAnim(struct Sprite *);
 extern void StartSpriteAffineAnim(struct Sprite *, u8 animNum);

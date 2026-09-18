@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "task.h"
 
 /* Consolidated Lavaridge Gym field effect C source. Each block is compiled
  * separately by cmake/agbcc_modules.cmake. */
@@ -13,18 +14,12 @@
 #define DIR_EAST 4
 #define SUBSPRITES_IGNORE_PRIORITY 2
 
-typedef void (*TaskFunc)(u8);
 struct Task;
 struct ObjectEvent;
 struct Sprite;
 typedef bool8 (*LavaridgeWarpFunc)(struct Task *, struct ObjectEvent *,
                                    struct Sprite *);
 
-struct Task {
-  TaskFunc func;
-  u8 isActive, prev, next, priority;
-  s16 data[16];
-};
 struct ObjectEvent {
   u32 active : 1;
   u32 singleMovementActive : 1;
@@ -90,7 +85,6 @@ struct Sprite {
   u8 subpriority;
 };
 
-extern struct Task gTasks[16];
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct Sprite gSprites[SPRITES_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
@@ -101,9 +95,7 @@ extern MainCallback gFieldCallback;
 extern LavaridgeWarpFunc const sLavaridgeGymB1FWarpEffectFuncs[6];
 extern LavaridgeWarpFunc const sLavaridgeGymB1FWarpExitEffectFuncs[4];
 
-extern u8 CreateTask(TaskFunc, u8);
 extern u8 FindTaskIdByFunc(TaskFunc);
-extern void DestroyTask(u8);
 extern void FreezeEventObjects(void);
 extern void UnfreezeEventObjects(void);
 extern void CameraObjectReset1(void);
@@ -185,18 +177,12 @@ bool8 LavaridgeGymB1FWarpEffect_CameraShake(struct Task *task,
 #define FLDEFFOBJ_ASH_LAUNCH 33
 #define SE_LAVARIDGE_WARP 0x27
 
-typedef void (*TaskFunc)(u8);
 struct Task;
 struct ObjectEvent;
 struct Sprite;
 struct SpriteTemplate;
 typedef bool8 (*LavaridgeWarpFunc)(struct Task *, struct ObjectEvent *,
                                    struct Sprite *);
-struct Task {
-  TaskFunc func;
-  u8 isActive, prev, next, priority;
-  s16 data[16];
-};
 struct ObjectEvent {
   u32 active : 1;
   u32 singleMovementActive : 1;
@@ -274,7 +260,6 @@ struct Sprite {
   u8 subspriteMode : 2;
   u8 subpriority;
 };
-extern struct Task gTasks[16];
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct Sprite gSprites[SPRITES_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
@@ -286,7 +271,6 @@ extern LavaridgeWarpFunc const sLavaridgeGym1FWarpEffectFuncs[5];
 extern void SetSpritePosToOffsetMapCoords(s16 *, s16 *, s16, s16);
 extern u8 CreateSpriteAtEnd(const struct SpriteTemplate *, s16, s16, u8);
 extern void FieldEffectStop(struct Sprite *, u8);
-extern u8 CreateTask(TaskFunc, u8);
 extern void FreezeEventObjects(void);
 extern void CameraObjectReset2(void);
 extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *);
@@ -303,7 +287,6 @@ extern void FieldCB_FallWarpExit(void);
 extern void CB2_LoadMap(void);
 extern void SetMainCallback2(MainCallback);
 extern u8 FindTaskIdByFunc(TaskFunc);
-extern void DestroyTask(u8);
 #define tState data[0]
 #define tAshPuffSpriteId data[1]
 

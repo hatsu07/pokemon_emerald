@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "task.h"
 
 /* Consolidated Deoxys rock field effect C source. Each block is compiled
  * separately by cmake/agbcc_modules.cmake. */
@@ -15,10 +16,6 @@
 #define PALETTES_BG 0x0000FFFF
 #define RGB_WHITE 0x7FFF
 
-struct Task {
-  u8 pad00[8];
-  s16 data[16];
-};
 
 struct ObjectEvent {
   u32 active : 1;
@@ -68,7 +65,6 @@ struct Sprite {
 
 struct SpriteTemplate;
 
-typedef void (*TaskFunc)(u8);
 typedef void (*DestroyDeoxysRockEffectFunc)(s16 *, u8);
 
 struct PaletteFade {
@@ -78,7 +74,6 @@ struct PaletteFade {
 };
 extern struct PaletteFade gPaletteFade;
 
-extern struct Task gTasks[MAX_TASKS];
 extern struct ObjectEvent gObjectEvents[MAX_OBJECT_EVENTS];
 extern struct Sprite gSprites[MAX_SPRITES];
 extern s32 gFieldEffectArguments[8];
@@ -87,8 +82,6 @@ extern s16 gTotalCameraPixelOffsetY;
 
 extern bool8 TryGetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum,
                                                 u8 mapGroup, u8 *objectEventId);
-extern u8 CreateTask(TaskFunc func, u8 priority);
-extern void DestroyTask(u8 taskId);
 extern void FieldEffectActiveListRemove(u8 id);
 extern void SetCameraPanning(s16 x, s16 y);
 extern void UpdateCameraPanning(void);
@@ -238,10 +231,6 @@ struct Coords16 {
   s16 y;
 };
 
-struct Task {
-  u8 pad00[8];
-  s16 data[16];
-};
 
 struct ObjectEvent {
   u32 active : 1;
@@ -291,22 +280,18 @@ struct Sprite {
   u8 pad3E[6];
 };
 
-typedef void (*TaskFunc)(u8);
 
 extern s32 gFieldEffectArguments[8];
 extern struct ObjectEvent gObjectEvents[MAX_OBJECT_EVENTS];
 extern struct Sprite gSprites[MAX_SPRITES];
-extern struct Task gTasks[MAX_TASKS];
 
 extern void DestroySprite(struct Sprite *sprite);
 extern bool8 TryGetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum,
                                                 u8 mapGroup, u8 *objectEventId);
 extern void ShiftEventObjectCoords(struct ObjectEvent *objectEvent, s16 x,
                                    s16 y);
-extern u8 CreateTask(TaskFunc func, u8 priority);
 extern void ShiftStillEventObjectCoords(struct ObjectEvent *objectEvent);
 extern void FieldEffectActiveListRemove(u8 id);
-extern void DestroyTask(u8 taskId);
 
 void Task_MoveDeoxysRock(u8 taskId);
 
