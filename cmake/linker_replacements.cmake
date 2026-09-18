@@ -113,6 +113,7 @@ set(MATCHING_C_LINKER_TEXT_REPLACEMENTS
     decoration_inventory decoration_inventory
     mail_data mail_data
     alloc alloc
+    dma3_manager dma3_manager
     field_door field_door
     event_data event_data
     util util

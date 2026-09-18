@@ -267,6 +267,13 @@ add_agbcc_module(ALLOC alloc
     SYMBOL_SIZES
         "PutFirstMemBlockHeader=20"
         "AllocZeroedInternal=64")
+add_agbcc_module(DMA3_MANAGER dma3_manager
+    SYMBOL_SIZES
+        "ClearDma3Requests=56"
+        "ProcessDma3Requests=632"
+        "RequestDma3Copy=152"
+        "RequestDma3Fill=164"
+        "CheckForSpaceForDma3Request=64")
 add_agbcc_module(FIELD_DOOR field_door
     SYMBOL_SIZES
         "AnimateDoorFrame=100"

@@ -1,5 +1,114 @@
-#include "global.h"
-#include "dma3.h"
+// Self-contained matching-C definitions used by the current AGBCC pipeline.
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed short s16;
+typedef signed int s32;
+typedef volatile u16 vu16;
+typedef volatile u32 vu32;
+
+#define FALSE 0
+#define TRUE 1
+#define NULL ((void *)0)
+
+#define REG_ADDR_VCOUNT 0x04000006
+#define REG_ADDR_DMA3 0x040000D4
+
+#define DMA_DEST_INC   0x0000
+#define DMA_SRC_INC    0x0000
+#define DMA_SRC_FIXED  0x0100
+#define DMA_16BIT      0x0000
+#define DMA_32BIT      0x0400
+#define DMA_START_NOW  0x0000
+#define DMA_ENABLE     0x8000
+
+#define DmaSet(dmaNum, src, dest, control) \
+{ \
+    vu32 *dmaRegs = (vu32 *)REG_ADDR_DMA##dmaNum; \
+    dmaRegs[0] = (vu32)(src); \
+    dmaRegs[1] = (vu32)(dest); \
+    dmaRegs[2] = (vu32)(control); \
+    dmaRegs[2]; \
+}
+
+#define DmaFill16(dmaNum, value, dest, size) \
+{ \
+    vu16 tmp = (vu16)(value); \
+    DmaSet(dmaNum, \
+           &tmp, \
+           dest, \
+           (DMA_ENABLE | DMA_START_NOW | DMA_16BIT | DMA_SRC_FIXED | DMA_DEST_INC) << 16 \
+         | ((size) / 2)); \
+}
+
+#define DmaFill32(dmaNum, value, dest, size) \
+{ \
+    vu32 tmp = (vu32)(value); \
+    DmaSet(dmaNum, \
+           &tmp, \
+           dest, \
+           (DMA_ENABLE | DMA_START_NOW | DMA_32BIT | DMA_SRC_FIXED | DMA_DEST_INC) << 16 \
+         | ((size) / 4)); \
+}
+
+#define DmaCopy16(dmaNum, src, dest, size) \
+    DmaSet(dmaNum, \
+           src, \
+           dest, \
+           (DMA_ENABLE | DMA_START_NOW | DMA_16BIT | DMA_SRC_INC | DMA_DEST_INC) << 16 \
+         | ((size) / 2))
+
+#define DmaCopy32(dmaNum, src, dest, size) \
+    DmaSet(dmaNum, \
+           src, \
+           dest, \
+           (DMA_ENABLE | DMA_START_NOW | DMA_32BIT | DMA_SRC_INC | DMA_DEST_INC) << 16 \
+         | ((size) / 4))
+
+#define MAX_DMA_BLOCK_SIZE 0x1000
+
+#define Dma3CopyLarge_(src, dest, size, bit) \
+{ \
+    const void *_src = src; \
+    void *_dest = dest; \
+    u32 _size = size; \
+    while (1) \
+    { \
+        if (_size <= MAX_DMA_BLOCK_SIZE) \
+        { \
+            DmaCopy##bit(3, _src, _dest, _size); \
+            break; \
+        } \
+        DmaCopy##bit(3, _src, _dest, MAX_DMA_BLOCK_SIZE); \
+        _src += MAX_DMA_BLOCK_SIZE; \
+        _dest += MAX_DMA_BLOCK_SIZE; \
+        _size -= MAX_DMA_BLOCK_SIZE; \
+    } \
+}
+
+#define Dma3CopyLarge16_(src, dest, size) Dma3CopyLarge_(src, dest, size, 16)
+#define Dma3CopyLarge32_(src, dest, size) Dma3CopyLarge_(src, dest, size, 32)
+
+#define Dma3FillLarge_(value, dest, size, bit) \
+{ \
+    void *_dest = dest; \
+    u32 _size = size; \
+    while (1) \
+    { \
+        if (_size <= MAX_DMA_BLOCK_SIZE) \
+        { \
+            DmaFill##bit(3, value, _dest, _size); \
+            break; \
+        } \
+        DmaFill##bit(3, value, _dest, MAX_DMA_BLOCK_SIZE); \
+        _dest += MAX_DMA_BLOCK_SIZE; \
+        _size -= MAX_DMA_BLOCK_SIZE; \
+    } \
+}
+
+#define Dma3FillLarge16_(value, dest, size) Dma3FillLarge_(value, dest, size, 16)
+#define Dma3FillLarge32_(value, dest, size) Dma3FillLarge_(value, dest, size, 32)
+
 
 #define MAX_DMA_REQUESTS 128
 #define DMA_REQUEST_COPY32 1
