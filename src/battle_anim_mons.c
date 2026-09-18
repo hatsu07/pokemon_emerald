@@ -8,6 +8,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 typedef unsigned char bool8;
+#include "pokemon_compat.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -59,9 +60,6 @@ struct MonCoords {
   u8 filler[2];
 };
 
-struct Pokemon {
-  u8 raw[100];
-};
 
 struct BattleSpriteInfo {
   u8 filler0[2];
@@ -92,8 +90,8 @@ extern u32 gBattleTypeFlags;
 extern struct BattleSpritesData *gBattleSpritesDataPtr;
 extern struct ContestResources *gContestResources;
 
-extern struct Pokemon gPlayerParty[];
-extern struct Pokemon gEnemyParty[];
+extern struct PokemonCompat gPlayerParty[];
+extern struct PokemonCompat gEnemyParty[];
 extern u16 gBattlerPartyIndexes[];
 extern u16 gAnimBattlerSpecies[];
 extern u32 gTransformedPersonalities[];
@@ -114,7 +112,7 @@ extern const struct MonCoords gMonFrontPicCoords[];
 extern bool8 IsContest(void);
 extern u8 GetBattlerPosition(u8 battler);
 extern u8 GetBattlerSide(u8 battler);
-extern u32 GetMonData(struct Pokemon *mon, s32 field);
+extern u32 GetMonData(struct PokemonCompat *mon, s32 field);
 extern bool8 IsBattlerSpritePresent(u8 battler);
 extern bool8 IsBattlerSpriteVisible(u8 battler);
 
