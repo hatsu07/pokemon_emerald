@@ -1,16 +1,6 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef u8 bool8;
+#include "sprite.h"
+
 typedef u32 bool32;
-
-#define FALSE 0
-#define TRUE 1
-#define NULL ((void *)0)
-
 #define TAG_BAG_GFX 100
 #define TAG_ROTATING_BALL_GFX 101
 #define TAG_ITEM_ICON 102
@@ -29,24 +19,6 @@ typedef u32 bool32;
 #define ANIM_BAG_NORMAL 0
 #define ANIM_BAG_SHAKE 1
 #define ITEM_ENIGMA_BERRY_INDEX 42
-
-struct OamData
-{
-    u32 y:8;
-    u32 affineMode:2;
-    u32 objMode:2;
-    u32 mosaic:1;
-    u32 bpp:1;
-    u32 shape:2;
-    u32 x:9;
-    u32 matrixNum:5;
-    u32 size:2;
-    u16 tileNum:10;
-    u16 priority:2;
-    u16 paletteNum:4;
-    u16 affineParam;
-};
-
 struct Sprite;
 union AnimCmd;
 union AffineAnimCmd;
