@@ -1,5 +1,6 @@
 #include "sprite.h"
 #include "task.h"
+#include "palette_fade_active.h"
 
 /* Consolidated Deoxys rock field effect C source. Each block is compiled
  * separately by cmake/agbcc_modules.cmake. */
@@ -67,12 +68,7 @@ struct SpriteTemplate;
 
 typedef void (*DestroyDeoxysRockEffectFunc)(s16 *, u8);
 
-struct PaletteFade {
-  u8 pad00[7];
-  u8 padFlags : 7;
-  u8 active : 1;
-};
-extern struct PaletteFade gPaletteFade;
+extern struct PaletteFadeActive gPaletteFade;
 
 extern struct ObjectEvent gObjectEvents[MAX_OBJECT_EVENTS];
 extern struct Sprite gSprites[MAX_SPRITES];

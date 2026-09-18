@@ -1,4 +1,5 @@
 #include "task.h"
+#include "palette_fade_active.h"
 
 #define LOCALID_PLAYER 0xFF
 #define LOCALID_TRUCK_BOX_TOP 1
@@ -62,11 +63,6 @@ struct SaveBlock1SceneCompat {
   struct WarpDataCompat location;
 };
 
-struct PaletteFadeCompat {
-  u8 raw00[7];
-  u8 rawFlags : 7;
-  u8 active : 1;
-};
 
 struct MainCompat {
   u8 raw00[0x2E];
@@ -98,7 +94,7 @@ struct SpriteCompat {
 };
 
 extern struct SaveBlock1SceneCompat *gSaveBlock1Ptr;
-extern struct PaletteFadeCompat gPaletteFade;
+extern struct PaletteFadeActive gPaletteFade;
 extern struct MainCompat gMain;
 extern struct PlayerAvatarCompat gPlayerAvatar;
 extern struct ObjectEventCompat gObjectEvents[];

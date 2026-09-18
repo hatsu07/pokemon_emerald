@@ -6,6 +6,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef unsigned char bool8;
 typedef void (*MainCallback)(void);
+#include "palette_fade_active.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -40,13 +41,8 @@ struct RegionMap {
   u8 mapSecName[0x880];
 };
 
-struct PaletteFade {
-  u8 filler00[7];
-  u8 fillerBits : 7;
-  u8 active : 1;
-};
 
-extern struct PaletteFade gPaletteFade;
+extern struct PaletteFadeActive gPaletteFade;
 
 extern void SetVBlankCallback(MainCallback callback);
 extern void SetMainCallback2(MainCallback callback);

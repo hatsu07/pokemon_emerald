@@ -1,5 +1,6 @@
 #include "sprite.h"
 #include "task.h"
+#include "palette_fade_active.h"
 
 #define MAX_SPRITES 64
 #define OBJECT_EVENTS_COUNT 16
@@ -93,16 +94,11 @@ struct PlayerAvatar {
   u8 tail[2];
 };
 
-struct PaletteFade {
-  u8 pad0[7];
-  u8 padBits : 7;
-  u8 active : 1;
-};
 
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct Sprite gSprites[MAX_SPRITES + 1];
-extern struct PaletteFade gPaletteFade;
+extern struct PaletteFadeActive gPaletteFade;
 extern void (*gFieldCallback)(void);
 
 extern EscalatorWarpFunc const sEscalatorWarpOutFieldEffectFuncs[6];
