@@ -6,6 +6,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 
 typedef u8 bool8;
+#include "palette_fade_buffer_transfer.h"
 typedef void (*MainCallback)(void);
 
 #define FALSE 0
@@ -117,11 +118,6 @@ struct MainCompat {
   u8 state;
 };
 
-struct PaletteFadeCompat {
-  u8 raw00[8];
-  u8 rawFlags : 7;
-  u8 bufferTransferDisabled : 1;
-};
 
 struct SaveBlock2Compat {
   u8 raw00[8];
