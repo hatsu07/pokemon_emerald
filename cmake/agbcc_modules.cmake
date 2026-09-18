@@ -2276,3 +2276,21 @@ add_agbcc_module(FLDEFF_ROCKSMASH_C_OWNER fldeff_rocksmash
         "FldEff_UseDig=60"
         "FldEff_UseDigFinish=64")
 # END FLDEFF_ROCKSMASH_C_OWNER
+
+# BEGIN NEW_GAME_C_OWNER
+add_agbcc_module(NEW_GAME_C_OWNER new_game
+    SYMBOL_SIZES
+        "SetTrainerId=16"
+        "GetTrainerId=24"
+        "CopyTrainerId=28"
+        "InitPlayerTrainerId=44"
+        "SetDefaultOptions=84"
+        "ClearPokedexFlags=48"
+        "ClearAllContestWinnerPics=64"
+        "ClearFrontierRecord=76"
+        "WarpToTruck=32"
+        "Sav2_ClearSetDefault=16"
+        "ResetMenuAndMonGlobals=36"
+        "NewGameInitData=300"
+        "ResetMiniGamesResults=84")
+# END NEW_GAME_C_OWNER

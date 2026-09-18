@@ -1442,3 +1442,10 @@ replace_linker_text_placement(
     "${C_BUILD_DIR}/fldeff_rocksmash.o(.text);"
     "Rock Smash and Dig field effect whole-TU C owner")
 # END FLDEFF_ROCKSMASH_C_OWNER
+
+# BEGIN NEW_GAME_C_OWNER
+replace_linker_text_placement(
+    new_game
+    "${C_BUILD_DIR}/new_game.o(.text);"
+    "New game whole-TU C owner")
+# END NEW_GAME_C_OWNER
