@@ -1,20 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef u8 bool8;
-
-typedef void (*TaskFunc)(u8);
-
-struct Task {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
+#include "task.h"
 
 struct Pokemon {
   u8 raw[0x64];
@@ -38,8 +22,6 @@ typedef char AssertContestHighestRankOffset
 typedef char AssertContestGameClearedOffset
     [(((u32) & ((struct ContestPokemon *)0)->gameCleared) == 0x2D) ? 1 : -1];
 
-#define FALSE 0
-#define TRUE 1
 
 #define CONTESTANT_COUNT 4
 #define CONTEST_CATEGORY_COOL 0
@@ -56,7 +38,6 @@ typedef char AssertContestGameClearedOffset
 
 #define FLAG_SYS_GAME_CLEAR 0x864
 
-extern struct Task gTasks[];
 extern struct Pokemon gPlayerParty[];
 extern struct ContestPokemon gContestMons[];
 extern u8 gContestMonPartyIndex;

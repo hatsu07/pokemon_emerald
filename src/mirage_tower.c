@@ -1,21 +1,12 @@
+#include "task.h"
+
 /*
  * Matching-C owner for Mirage Tower.
  * Function order and ABI are kept byte-identical to the Japanese ROM.
  */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
-typedef void (*TaskFunc)(u8);
 
 #ifndef NULL
-#define NULL ((void *)0)
 #endif
-#define TRUE 1
-#define FALSE 0
 
 struct PulseBlend {
   u8 raw[0xC4];
@@ -86,14 +77,6 @@ struct SpriteTemplate {
   void (*callback)(struct Sprite *);
 };
 
-struct Task {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct MetatileCoords {
   u8 x;
@@ -132,7 +115,6 @@ extern struct SaveBlock1MirageCompat *gSaveBlock1Ptr;
 extern struct ObjectEvent gObjectEvents[];
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct Sprite gSprites[];
-extern struct Task gTasks[];
 extern const struct MetatileCoords sInvisibleMirageTowerMetatiles[18];
 extern struct BgRegOffsets *sBgShakeOffsets;
 extern u8 *sMirageTowerGfxBuffer;
@@ -205,8 +187,6 @@ extern void FlagSet(u16 flag);
 extern void FlagClear(u16 flag);
 extern u16 VarGet(u16 var);
 extern u16 Random(void);
-extern u8 CreateTask(TaskFunc func, u8 priority);
-extern void DestroyTask(u8 taskId);
 extern u8 FuncIsActiveTask(TaskFunc func);
 extern u8 FindTaskIdByFunc(TaskFunc func);
 extern void EnableBothScriptContexts(void);

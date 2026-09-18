@@ -172,22 +172,8 @@ void PrintDiplomaText(const u8 *text, u8 x, u8 y) {
 }
 #endif /* OPTION_MENU */
 #if defined(OPTION_MENU_SETTINGS_CORE)
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-typedef u8 bool8;
+#include "task.h"
 
-#define FALSE 0
-#define TRUE 1
-#define NULL ((void *)0)
-
-typedef void (*MainCallback)(void);
-typedef void (*TaskFunc)(u8);
 
 #define A_BUTTON 0x0001
 #define B_BUTTON 0x0002
@@ -319,14 +305,6 @@ struct Main {
   u8 state;
 };
 
-struct Task {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct SaveBlock2 {
   u8 pad00[0x13];
@@ -353,7 +331,6 @@ struct BgTemplate {
 };
 
 extern struct Main gMain;
-extern struct Task gTasks[16];
 extern struct SaveBlock2 *gSaveBlock2Ptr;
 
 struct PaletteFade {
@@ -412,8 +389,6 @@ extern const struct WindowFrameTilesPal *GetWindowFrameTilesPal(u8 id);
 extern void LoadBgTiles(u8 bg, const void *src, u32 size, u16 destOffset);
 extern void LoadPalette(const void *src, u16 offset, u16 size);
 extern void PutWindowTilemap(u8 windowId);
-extern u8 CreateTask(TaskFunc func, u8 priority);
-extern void DestroyTask(u8 taskId);
 extern void FreeAllWindowBuffers(void);
 extern void CopyWindowToVram(u8 windowId, u8 mode);
 extern void BeginNormalPaletteFade(u32 mask, s8 delay, u8 startY, u8 targetY,

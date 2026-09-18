@@ -1,17 +1,7 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef float f32;
-typedef u8 bool8;
-typedef void (*TaskFunc)(u8);
-typedef void (*MainCallback)(void);
+#include "task.h"
 
-#define FALSE 0
-#define TRUE 1
-#define NULL ((void *)0)
+typedef float f32;
+
 
 #define PARTY_SIZE 6
 /* Gen III internal species IDs; keep these aligned with the JP ASM compares. */
@@ -205,14 +195,6 @@ typedef char
 typedef char
     RouletteTableSizeCheck[(sizeof(struct RouletteTable) == 0x20) ? 1 : -1];
 
-struct Task {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct MainCompat {
   u8 filler0[0x2E];
@@ -228,7 +210,6 @@ struct PokemonCompat {
 extern struct Roulette *sRoulette;
 extern u8 sRouletteTextWindowId;
 extern struct MainCompat gMain;
-extern struct Task gTasks[];
 extern struct PokemonCompat gPlayerParty[];
 extern u16 gSpecialVar_0x8004;
 extern u16 gPlttBufferUnfaded[];
@@ -312,7 +293,6 @@ void CopyBgTilemapBufferToVram(u8 bg);
 void EnableInterrupts(u16 flags);
 void BeginHardwarePaletteFade(u8 mask, u8 delay, u8 startY, u8 targetY,
                               u16 color);
-u8 CreateTask(TaskFunc func, u8 priority);
 void AlertTVThatPlayerPlayedRoulette(u16 coins);
 void SetMainCallback2(MainCallback cb);
 
@@ -536,7 +516,6 @@ void StartTaskAfterDelayOrInput(u8 taskId, TaskFunc func, u16 delay, u16 key);
 void DisplayYesNoMenuDefaultYes(void);
 void DoYesNoFuncWithChoice(u8 taskId, const struct YesNoFuncTableCompat *table);
 void DrawStdWindowFrame(u8 windowId, u8 copyToVram);
-void DestroyTask(u8 taskId);
 void ExitRoulette(u8 taskId);
 void Task_SelectFirstEmptySquare(u8 taskId);
 
@@ -2028,7 +2007,6 @@ extern u8 gStringVar4[];
  */
 void PrintCoinsString(s16 coins);
 void ScriptContext2_Enable(void);
-u8 CreateTask(TaskFunc func, u8 priority);
 void ShowCoinsWindow(u16 coins, u8 x, u8 y);
 void Task_PrintRouletteEntryMsg(u8 taskId);
 void PlayRoulette(void);
