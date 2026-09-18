@@ -8476,6 +8476,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef u8 bool8;
 typedef u32 bool32;
+#include "oam_data_u16.h"
 
 // 定数定義
 #define FALSE 0                      // 偽
@@ -8490,21 +8491,6 @@ struct VirtualSprite;
 typedef void (*SpriteCallback)(struct VirtualSprite *);
 
 // OAMデータ構造体
-struct OamData {
-  u16 y : 8;          // Y座標
-  u16 affineMode : 2; // アフィンモード
-  u16 objMode : 2;    // オブジェクトモード
-  u16 mosaic : 1;     // モザイク
-  u16 bpp : 1;        // ビット深度
-  u16 shape : 2;      // 形状
-  u16 x : 9;          // X座標
-  u16 matrixNum : 5;  // マトリックス番号
-  u16 size : 2;       // サイズ
-  u16 tileNum : 10;   // タイル番号
-  u16 priority : 2;   // 優先度
-  u16 paletteNum : 4; // パレット番号
-  u16 affineParam;    // アフィンパラメータ
-};
 
 // 仮想スプライト構造体
 struct VirtualSprite {

@@ -7,6 +7,7 @@ typedef signed int s32;
 typedef volatile u16 vu16;
 typedef volatile u32 vu32;
 typedef u8 bool8;
+#include "oam_data_u16.h"
 typedef u32 bool32;
 
 #define FALSE 0
@@ -239,21 +240,6 @@ struct Task {
   s16 data[16];
 };
 
-struct OamData {
-  u16 y : 8;
-  u16 affineMode : 2;
-  u16 objMode : 2;
-  u16 mosaic : 1;
-  u16 bpp : 1;
-  u16 shape : 2;
-  u16 x : 9;
-  u16 matrixNum : 5;
-  u16 size : 2;
-  u16 tileNum : 10;
-  u16 priority : 2;
-  u16 paletteNum : 4;
-  u16 affineParam;
-};
 
 struct Sprite {
   struct OamData oam;
