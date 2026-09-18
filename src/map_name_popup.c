@@ -1,20 +1,104 @@
-#include "global.h"
-#include "battle_pyramid.h"
-#include "bg.h"
-#include "event_data.h"
-#include "gpu_regs.h"
-#include "map_name_popup.h"
-#include "palette.h"
-#include "region_map.h"
-#include "start_menu.h"
-#include "string_util.h"
-#include "task.h"
-#include "text.h"
-#include "window.h"
-#include "constants/battle_frontier.h"
-#include "constants/layouts.h"
-#include "constants/region_map_sections.h"
-#include "constants/weather.h"
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed short s16;
+typedef signed int s32;
+typedef unsigned char bool8;
+
+#define FALSE 0
+#define TRUE 1
+#define NULL ((void *)0)
+
+#define FLAG_HIDE_MAP_NAME_POPUP 0x4000
+#define REG_OFFSET_BG0VOFS 0x12
+#define LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP 0x017A
+#define FRONTIER_STAGES_PER_CHALLENGE 7
+#define WEATHER_UNDERWATER_BUBBLES 14
+
+#define EXT_CTRL_CODE_BEGIN 0xFC
+#define EXT_CTRL_CODE_HIGHLIGHT 2
+#define TEXT_COLOR_TRANSPARENT 0
+
+struct Task
+{
+    u8 filler0[8];
+    s16 data[16];
+};
+
+struct MapHeader
+{
+    u8 filler00[0x12];
+    u16 mapLayoutId;
+    u8 regionMapSectionId;
+    u8 filler15;
+    u8 weather;
+};
+
+struct BattleFrontierSaveData
+{
+    u8 filler00[10];
+    u16 curChallengeBattleNum;
+};
+
+struct SaveBlock2
+{
+    u8 filler0000[0xCA8];
+    struct BattleFrontierSaveData frontier;
+};
+
+extern struct Task gTasks[];
+extern struct MapHeader gMapHeader;
+extern struct SaveBlock2 *gSaveBlock2Ptr;
+
+extern void HideStartMenu(void);
+extern void ShowMapNamePopup(void);
+extern void HideMapNamePopUpWindow(void);
+extern u8 FlagGet(u16 flag);
+extern u8 FuncIsActiveTask(void (*func)(u8));
+extern u8 CreateTask(void (*func)(u8), u8 priority);
+extern void SetGpuReg(u8 regOffset, u16 value);
+extern u8 GetMapNamePopUpWindowId(void);
+extern void DrawStdWindowFrame(u8 windowId, u8 copyToVram);
+extern void RemoveStartMenuWindow(void);
+extern void DestroyTask(u8 taskId);
+extern bool8 InBattlePyramid(void);
+extern u8 *StringCopy(u8 *dst, const u8 *src);
+extern void GetMapName(u8 *dest, u16 regionMapId, u8 padLength);
+extern void AddMapNamePopUpWindow(void);
+extern u16 StringLength(const u8 *str);
+extern void AddTextPrinterParameterized(
+    u8 windowId,
+    u8 fontId,
+    const u8 *str,
+    u8 x,
+    u8 y,
+    u8 speed,
+    void *callback);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
+extern void FillBgTilemapBufferRect(
+    u8 bg,
+    u16 tileNum,
+    u8 x,
+    u8 y,
+    u8 width,
+    u8 height,
+    u8 palette);
+extern u32 GetWindowAttribute(u8 windowId, u8 attributeId);
+extern void LoadBgTiles(u8 bg, const void *src, u16 size, u16 destOffset);
+extern void CallWindowFunction(
+    u8 windowId,
+    void (*func)(u8, u8, u8, u8, u8, u8));
+extern void PutWindowTilemap(u8 windowId);
+extern void LoadPalette(const void *src, u16 destOffset, u16 size);
+extern void BlitBitmapToWindow(
+    u8 windowId,
+    const u8 *src,
+    u16 srcX,
+    u16 srcY,
+    u16 width,
+    u16 height);
+
 
 extern u8 sPopupTaskId;
 extern const u8 *const sBattlePyramid_MapHeaderStrings[];
@@ -128,32 +212,29 @@ void HideMapNamePopUpWindow(void)
 
 void ShowMapNamePopUpWindow(void)
 {
-    u8 mapDisplayHeader[36];
-    u8 *name = &mapDisplayHeader[15];
+    u8 mapDisplayHeader[24];
     u8 x;
 
     if (InBattlePyramid())
     {
-        const u8 *src;
         if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP)
-            src = sBattlePyramid_MapHeaderStrings[FRONTIER_STAGES_PER_CHALLENGE];
+            StringCopy(&mapDisplayHeader[3], sBattlePyramid_MapHeaderStrings[FRONTIER_STAGES_PER_CHALLENGE]);
         else
-            src = sBattlePyramid_MapHeaderStrings[gSaveBlock2Ptr->frontier.curChallengeBattleNum];
-        StringCopy(name, src);
+            StringCopy(&mapDisplayHeader[3], sBattlePyramid_MapHeaderStrings[gSaveBlock2Ptr->frontier.curChallengeBattleNum]);
     }
     else
     {
-        GetMapName(name, gMapHeader.regionMapSectionId, 0);
+        GetMapName(&mapDisplayHeader[3], gMapHeader.regionMapSectionId, 0);
     }
 
     AddMapNamePopUpWindow();
     LoadMapNamePopUpWindowBg();
 
-    x = (10 - StringLength(name)) * 4;
-    mapDisplayHeader[12] = EXT_CTRL_CODE_BEGIN;
-    mapDisplayHeader[13] = EXT_CTRL_CODE_HIGHLIGHT;
-    mapDisplayHeader[14] = TEXT_COLOR_TRANSPARENT;
-    AddTextPrinterParameterized(GetMapNamePopUpWindowId(), 1, &mapDisplayHeader[12], x, 4, 0xFF, NULL);
+    x = (10 - StringLength(&mapDisplayHeader[3])) * 4;
+    mapDisplayHeader[0] = EXT_CTRL_CODE_BEGIN;
+    mapDisplayHeader[1] = EXT_CTRL_CODE_HIGHLIGHT;
+    mapDisplayHeader[2] = TEXT_COLOR_TRANSPARENT;
+    AddTextPrinterParameterized(GetMapNamePopUpWindowId(), 1, mapDisplayHeader, x, 4, 0xFF, NULL);
     CopyWindowToVram(GetMapNamePopUpWindowId(), 3);
 }
 
@@ -162,7 +243,7 @@ void DrawMapNamePopUpFrame(u8 bg, u8 x, u8 y, u8 deltaX, u8 deltaY, u8 unused)
     s32 i;
 
     for (i = 0; i < 12; i++)
-        FillBgTilemapBufferRect(bg, 0x21D + i, x - 1 + i, y - 1, 1, 1, 14);
+        FillBgTilemapBufferRect(bg, 0x21D + i, (s8)(x - 1) + i, y - 1, 1, 1, 14);
 
     FillBgTilemapBufferRect(bg, 0x229, x - 1, y, 1, 1, 14);
     FillBgTilemapBufferRect(bg, 0x22A, x + deltaX, y, 1, 1, 14);
@@ -172,7 +253,7 @@ void DrawMapNamePopUpFrame(u8 bg, u8 x, u8 y, u8 deltaX, u8 deltaY, u8 unused)
     FillBgTilemapBufferRect(bg, 0x22E, x + deltaX, y + 2, 1, 1, 14);
 
     for (i = 0; i < 12; i++)
-        FillBgTilemapBufferRect(bg, 0x22F + i, x - 1 + i, y + deltaY, 1, 1, 14);
+        FillBgTilemapBufferRect(bg, 0x22F + i, (s8)(x - 1) + i, y + deltaY, 1, 1, 14);
 }
 
 void LoadMapNamePopUpWindowBg(void)

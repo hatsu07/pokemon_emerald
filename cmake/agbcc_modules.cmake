@@ -2224,3 +2224,15 @@ add_agbcc_module(BATTLE_ANIM_MONS_PREFIX battle_anim_mons_prefix
         "GetBattlerYCoordWithElevation=176"
         "GetAnimBattlerSpriteId=148")
 # END MATCHING AGBCC BATTLE_ANIM_MONS PREFIX
+
+# BEGIN MAP_NAME_POPUP_C_OWNER
+add_agbcc_module(MAP_NAME_POPUP_C_OWNER map_name_popup
+    SYMBOL_SIZES
+        "StartMenu_ShowMapNamePopup=16"
+        "ShowMapNamePopup=152"
+        "Task_MapNamePopUpWindow=248"
+        "HideMapNamePopUpWindow=60"
+        "ShowMapNamePopUpWindow=200"
+        "DrawMapNamePopUpFrame=360"
+        "LoadMapNamePopUpWindowBg=200")
+# END MAP_NAME_POPUP_C_OWNER

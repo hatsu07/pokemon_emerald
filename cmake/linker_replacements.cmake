@@ -1414,3 +1414,10 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING AGBCC BATTLE_ANIM_MONS PREFIX
+
+# BEGIN MAP_NAME_POPUP_C_OWNER
+replace_linker_text_placement(
+    map_name_popup
+    "${C_BUILD_DIR}/map_name_popup.o(.text);"
+    "Map name popup whole-TU C owner")
+# END MAP_NAME_POPUP_C_OWNER
