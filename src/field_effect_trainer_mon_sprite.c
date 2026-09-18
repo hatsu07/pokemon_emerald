@@ -4,12 +4,12 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
+#include "sprite_template_opaque.h"
 
 #define TRUE 1
 #define MAX_SPRITES 64
 #define PLTT_SIZE_4BPP 0x20
 
-typedef void (*SpriteCallback)(void *);
 
 struct CompressedSpriteSheet {
   const void *data;
@@ -39,15 +39,6 @@ struct OamDataStub {
   u16 affineParam;
 };
 
-struct SpriteTemplate {
-  u16 tileTag;
-  u16 paletteTag;
-  const void *oam;
-  const void *anims;
-  const void *images;
-  const void *affineAnims;
-  SpriteCallback callback;
-};
 
 struct SpriteStub {
   struct OamDataStub oam;

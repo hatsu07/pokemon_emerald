@@ -4,20 +4,12 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
+#include "sprite_template_opaque.h"
 #define FALSE 0
 #define TRUE 1
 #define NULL ((void *)0)
 #define ALIGNED(n) __attribute__((aligned(n)))
 
-struct SpriteTemplate {
-  u16 tileTag;
-  u16 paletteTag;
-  const void *oam;
-  const void *anims;
-  const void *images;
-  const void *affineAnims;
-  void (*callback)(void *);
-};
 struct SpriteJP {
   u8 padding0[0x1C];
   void (*callback)(struct SpriteJP *);
