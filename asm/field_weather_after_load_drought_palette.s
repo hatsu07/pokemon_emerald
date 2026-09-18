@@ -2,18 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start GetCurrentWeather
-GetCurrentWeather:
-	ldr r0, _080ABC14
-	movs r1, #0xda
-	lsls r1, r1, #3
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_080ABC14: .4byte gWeather
-	thumb_func_end GetCurrentWeather
-
 	thumb_func_start SetRainStrengthFromSoundEffect
 SetRainStrengthFromSoundEffect:
 	push {lr}
