@@ -1398,3 +1398,19 @@ replace_linker_text_placement(
     "${C_BUILD_DIR}/battle_palace.o(.text);"
     "Batch2242 Battle Palace matching C owner")
 # END MATCHING AGBCC BATTLE_PALACE OWNER
+
+# BEGIN MATCHING AGBCC BATTLE_ANIM_MONS PREFIX
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/battle_anim_mons_before_store_sprite_callback.o(.text);"
+    _BATTLE_ANIM_MONS_PREFIX_POS)
+if(_BATTLE_ANIM_MONS_PREFIX_POS EQUAL -1)
+    message(FATAL_ERROR
+        "battle_anim_mons prefix ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/battle_anim_mons_before_store_sprite_callback.o(.text);"
+    "${C_BUILD_DIR}/battle_anim_mons_prefix.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING AGBCC BATTLE_ANIM_MONS PREFIX

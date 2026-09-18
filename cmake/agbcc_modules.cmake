@@ -2210,3 +2210,19 @@ add_agbcc_module(BATTLE_PALACE_MATCHING battle_palace
         "SetRandomPalacePrize=144"
         "GivePalacePrize=88")
 # END MATCHING AGBCC BATTLE_PALACE OWNER
+
+# BEGIN MATCHING AGBCC BATTLE_ANIM_MONS PREFIX
+add_agbcc_module(BATTLE_ANIM_MONS_PREFIX battle_anim_mons_prefix
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_PREFIX
+    SYMBOL_SIZES
+        "GetBattlerSpriteCoord=332"
+        "GetBattlerYDelta=488"
+        "GetBattlerElevation=108"
+        "GetBattlerSpriteFinal_Y=160"
+        "GetBattlerSpriteCoord2=140"
+        "GetBattlerSpriteDefault_Y=20"
+        "GetSubstituteSpriteDefault_Y=68"
+        "GetBattlerYCoordWithElevation=176"
+        "GetAnimBattlerSpriteId=148")
+# END MATCHING AGBCC BATTLE_ANIM_MONS PREFIX
