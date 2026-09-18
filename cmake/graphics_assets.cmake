@@ -1724,6 +1724,31 @@ macro(add_graphics_rule RELATIVE_OUTPUT)
             "${CMAKE_SOURCE_DIR}/graphics/interface/blank_compressed.png")
         add_png_to_4bpp_rule("${INPUT_PNG}" NO_PAD)
 
+    # BEGIN LINK WIRELESS DISPLAY EDITABLE TILEMAP PIPELINE
+    elseif("${RELATIVE_OUTPUT}" STREQUAL
+            "build/graphics/link/wireless_display.bin.lz")
+        set(LINK_WIRELESS_DISPLAY_TILEMAP
+            "${CMAKE_SOURCE_DIR}/graphics/link/wireless_display.tilemap.u16")
+        set(LINK_WIRELESS_DISPLAY_RAW
+            "${OUTPUT_DIR}/wireless_display.raw.bin")
+        add_custom_command(
+            OUTPUT "${OUTPUT_ABS}"
+            BYPRODUCTS "${LINK_WIRELESS_DISPLAY_RAW}"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
+            COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/u16_text_to_binary.py"
+                --expected-words 1024
+                "${LINK_WIRELESS_DISPLAY_TILEMAP}"
+                "${LINK_WIRELESS_DISPLAY_RAW}"
+            COMMAND "${GBAGFX}"
+                "${LINK_WIRELESS_DISPLAY_RAW}" "${OUTPUT_ABS}"
+            DEPENDS
+                "${LINK_WIRELESS_DISPLAY_TILEMAP}"
+                "${CMAKE_SOURCE_DIR}/tools/build_deps/u16_text_to_binary.py"
+                "${GBAGFX}"
+            VERBATIM)
+    # END LINK WIRELESS DISPLAY EDITABLE TILEMAP PIPELINE
+
     elseif("${RELATIVE_OUTPUT}" STREQUAL
             "build/graphics/link/wireless_icon.4bpp.lz")
         set(INPUT_PNG
