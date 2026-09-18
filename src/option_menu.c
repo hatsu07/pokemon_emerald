@@ -1,4 +1,5 @@
 #include "task.h"
+#include "main_new_keys.h"
 #include "palette_fade_active.h"
 #include "palette_fade_byte7.h"
 
@@ -13,13 +14,9 @@
 
 
 
-struct MainJP {
-  u8 padding[0x2E];
-  u16 newKeys;
-};
 
 extern struct PaletteFadeByte7 gPaletteFade;
-extern struct MainJP gMain;
+extern struct MainNewKeys gMain;
 extern u8 *sDiplomaTilemapPtr;
 extern u8 *gSaveBlock2Ptr;
 

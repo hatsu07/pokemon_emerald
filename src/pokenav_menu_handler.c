@@ -6,6 +6,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef unsigned int bool32;
 typedef unsigned char bool8;
+#include "main_new_keys.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -74,17 +75,13 @@ typedef unsigned char bool8;
 #define SE_SELECT 5
 #define SE_FAILURE 0x20
 
-struct Main_JP_Prefix {
-  u8 filler[0x2E];
-  u16 newKeys;
-};
 
 struct SaveBlock2_JP_Prefix {
   u8 filler[0x15];
   u8 regionMapZoomByte;
 };
 
-extern struct Main_JP_Prefix gMain;
+extern struct MainNewKeys gMain;
 extern struct SaveBlock2_JP_Prefix *gSaveBlock2Ptr;
 
 extern void *AllocSubstruct(u32 id, u32 size);

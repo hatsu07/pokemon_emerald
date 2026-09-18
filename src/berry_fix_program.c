@@ -2,14 +2,11 @@
  * Matching-C owner for the Berry Fix multiboot frontend.
  */
 #include "task.h"
+#include "main_new_keys.h"
 
 #define A_BUTTON 1
 #define INTR_FLAG_VBLANK 1
 
-struct Main {
-  u8 filler00[0x2E];
-  u16 newKeys;
-};
 
 
 struct MultiBootParam {
@@ -42,7 +39,7 @@ struct DmaChannel {
 
 #define REG_DMA3 ((volatile struct DmaChannel *)0x040000D4)
 
-extern struct Main gMain;
+extern struct MainNewKeys gMain;
 
 extern const u8 gMultiBootProgram_EReader_End[];
 extern const u8 gBerryFixMultibootTransferEnd[];
