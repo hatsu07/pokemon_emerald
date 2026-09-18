@@ -1,12 +1,9 @@
 #include "task.h"
+#include "player_avatar_compat.h"
 
 #define T_TILE_TRANSITION 1
 #define LOCALID_PLAYER 0xFF
 
-struct PlayerAvatar {
-  u8 filler[3];
-  u8 tileTransitionState;
-};
 
 struct ObjectEvent {
   u8 active : 1;
