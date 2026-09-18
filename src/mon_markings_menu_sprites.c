@@ -1,4 +1,5 @@
-#include "sprite.h"
+#include "sprite_sheet.h"
+#include "sprite_template_opaque.h"
 #include "sprite_palette_u16.h"
 
 struct OamDataCompat {
@@ -37,15 +38,6 @@ struct SpriteCompat {
 };
 
 
-struct SpriteTemplateCompat {
-  u16 tileTag;
-  u16 paletteTag;
-  const struct OamDataCompat *oam;
-  const void *const *anims;
-  const void *images;
-  const void *const *affineAnims;
-  SpriteCallback callback;
-};
 
 struct MonMarkingsMenuCompat {
   u16 baseTileTag;
@@ -100,7 +92,7 @@ gPriorityABattleAnimSpriteCallbackDummy(struct SpriteCompat *sprite);
 
 extern void LoadSpriteSheets(const struct SpriteSheet *sheets);
 extern void LoadSpritePalettes(const struct SpritePalette *palettes);
-extern u8 CreateSprite(const struct SpriteTemplateCompat *template, s16 x,
+extern u8 CreateSprite(const struct SpriteTemplate *template, s16 x,
                        s16 y, u8 subpriority);
 extern void StartSpriteAnim(struct SpriteCompat *sprite, u8 animNum);
 extern void CalcCenterToCornerVec(struct SpriteCompat *sprite, u8 shape,
@@ -121,7 +113,7 @@ void CreateMonMarkingsMenuSprites(s16 x, s16 y, u16 baseTileTag,
       {gMonMarkingsMenu_Pal, basePaletteTag + 1},
       {}};
 
-  struct SpriteTemplateCompat template = {
+  struct SpriteTemplate template = {
       .tileTag = baseTileTag,
       .paletteTag = basePaletteTag,
       .oam = &sOamData_MenuWindow,

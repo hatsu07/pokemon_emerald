@@ -2037,15 +2037,6 @@ struct CompressedSpriteSheetCompat {
 };
 
 
-struct SpriteTemplateCompat {
-  u16 tileTag;
-  u16 paletteTag;
-  const struct OamDataCompat *oam;
-  const union AnimCmdCompat *const *anims;
-  const void *images;
-  const void *affineAnims;
-  SpriteCallbackCompat callback;
-};
 
 typedef char CompressedSpriteSheetCompatSizeCheck
     [(sizeof(struct CompressedSpriteSheetCompat) == 8) ? 1 : -1];
@@ -2053,7 +2044,7 @@ typedef char SpriteSheetSizeCheck[(sizeof(struct SpriteSheet) == 8)
                                             ? 1
                                             : -1];
 typedef char SpriteTemplateCompatSizeCheck
-    [(sizeof(struct SpriteTemplateCompat) == 24) ? 1 : -1];
+    [(sizeof(struct SpriteTemplate) == 24) ? 1 : -1];
 
 extern const struct SpritePalette sRouletteSpritePalettes[];
 extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetBall;
@@ -2063,11 +2054,11 @@ extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetShadow;
 extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetHeaders;
 extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetGridIcons;
 extern const struct CompressedSpriteSheetCompat sRouletteSpriteSheetWheelIcons;
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplatesGridIcons[];
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplatesPokeHeaders[];
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplatesColorHeaders[];
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplatesWheelIcons[];
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplateBall;
+extern const struct SpriteTemplate sRouletteSpriteTemplatesGridIcons[];
+extern const struct SpriteTemplate sRouletteSpriteTemplatesPokeHeaders[];
+extern const struct SpriteTemplate sRouletteSpriteTemplatesColorHeaders[];
+extern const struct SpriteTemplate sRouletteSpriteTemplatesWheelIcons[];
+extern const struct SpriteTemplate sRouletteSpriteTemplateBall;
 extern u8 gDecompressionBuffer[];
 extern struct OamMatrix gOamMatrices[];
 
@@ -2077,7 +2068,7 @@ void LoadCompressedSpriteSheet(const struct CompressedSpriteSheetCompat *sheet);
 void FreeSpriteTilesByTag(u16 tag);
 void LZ77UnCompWram(const void *src, void *dest);
 void LoadSpriteSheet(const struct SpriteSheet *sheet);
-u8 CreateSprite(const struct SpriteTemplateCompat *template, s16 x, s16 y,
+u8 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y,
                 u8 subpriority);
 void DestroySprite(struct SpriteCompat *sprite);
 void StartSpriteAnim(struct SpriteCompat *sprite, u8 animNum);
@@ -2098,7 +2089,7 @@ void LoadOrFreeMiscSpritePalettesAndSheets(u8 free) {
   }
 }
 
-u8 CreateWheelIconSprite(const struct SpriteTemplateCompat *template, u8 r1,
+u8 CreateWheelIconSprite(const struct SpriteTemplate *template, u8 r1,
                          u16 *angle) {
   u16 temp;
   u8 spriteId = CreateSprite(template, 116, 80, template->oam->y);
@@ -2363,11 +2354,11 @@ void SpriteCB_WheelIcon(struct SpriteCompat *sprite) {
 
 extern const struct CompressedSpriteSheetCompat
     sRouletteSpriteSheetsInterface[];
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplateCredit;
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplateCreditDigit;
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplateMultiplier;
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplateBallCounter;
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplateCursor;
+extern const struct SpriteTemplate sRouletteSpriteTemplateCredit;
+extern const struct SpriteTemplate sRouletteSpriteTemplateCreditDigit;
+extern const struct SpriteTemplate sRouletteSpriteTemplateMultiplier;
+extern const struct SpriteTemplate sRouletteSpriteTemplateBallCounter;
+extern const struct SpriteTemplate sRouletteSpriteTemplateCursor;
 
 void Roulette_CreateInterfaceSprites(void) {
   u8 i;
@@ -2633,7 +2624,7 @@ void SpriteCB_GridSquare(struct SpriteCompat *sprite) {
 #define SPR_WHEEL_BALLS_WHEEL_COMPAT 0
 
 extern const struct CompressedSpriteSheetCompat gRouletteWheelCenterSpriteSheet;
-extern const struct SpriteTemplateCompat gRouletteWheelCenterSpriteTemplate;
+extern const struct SpriteTemplate gRouletteWheelCenterSpriteTemplate;
 
 void CreateWheelCenterSprite(void) {
   u8 spriteId;
@@ -3212,11 +3203,11 @@ void SpriteCB_RollBall_Start(struct SpriteCompat *sprite) {
 #define sBallShadowSpriteId data[5]
 #define sMonShadowSpriteId data[6]
 
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplateShroomish;
-extern const struct SpriteTemplateCompat
+extern const struct SpriteTemplate sRouletteSpriteTemplateShroomish;
+extern const struct SpriteTemplate
     sRouletteSpriteTemplatesShroomishShadow[2];
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplateTaillow;
-extern const struct SpriteTemplateCompat sRouletteSpriteTemplateTaillowShadow;
+extern const struct SpriteTemplate sRouletteSpriteTemplateTaillow;
+extern const struct SpriteTemplate sRouletteSpriteTemplateTaillowShadow;
 extern const s16 sRouletteShroomishShadowCoords[2][2];
 extern const s16 sRouletteTaillowApproachCoords[2][2];
 

@@ -1,4 +1,5 @@
-#include "sprite.h"
+#include "sprite_sheet.h"
+#include "sprite_template_opaque.h"
 #include "sprite_palette_u16.h"
 
 typedef void (*SpriteCallback)(void *);
@@ -37,15 +38,6 @@ struct MonMarkingsMenuCompat {
 };
 
 
-struct SpriteTemplateCompat {
-  u16 tileTag;
-  u16 paletteTag;
-  const void *oam;
-  const void *const *anims;
-  const void *images;
-  const void *const *affineAnims;
-  void (*callback)(struct SpriteCompat *);
-};
 
 #define MAX_SPRITES 64
 #define NUM_MON_MARKINGS 4
@@ -62,7 +54,7 @@ extern const void *const gDummySpriteAffineAnimTable[];
 extern void StartSpriteAnim(struct SpriteCompat *sprite, u8 animNum);
 extern void LoadSpriteSheet(const struct SpriteSheet *sheet);
 extern void LoadSpritePalette(const struct SpritePalette *palette);
-extern u8 CreateSprite(const struct SpriteTemplateCompat *template, s16 x,
+extern u8 CreateSprite(const struct SpriteTemplate *template, s16 x,
                        s16 y, u8 subpriority);
 extern void RequestDma3Copy(const void *src, void *dest, u16 size, u8 mode);
 
@@ -103,7 +95,7 @@ struct SpriteCompat *CreateMonMarkingComboSprite(u16 tileTag, u16 paletteTag,
 struct SpriteCompat *CreateMonMarkingSprite(u16 tileTag, u16 paletteTag,
                                             const u16 *palette, u16 size) {
   u8 spriteId;
-  struct SpriteTemplateCompat template;
+  struct SpriteTemplate template;
   struct SpriteSheet sheet = {sMonMarkings_Gfx, 0x80, tileTag};
   struct SpritePalette sprPalette = {palette, paletteTag};
 

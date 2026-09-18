@@ -8,7 +8,7 @@ struct SpriteTemplate {
   const void *anims;
   const void *images;
   const void *affineAnims;
-  void (*callback)(void *);
+  void (*callback)();
 };
 
 #endif
