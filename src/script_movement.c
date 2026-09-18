@@ -1,4 +1,5 @@
 #include "task.h"
+#include "object_event_opaque.h"
 
 #define OBJECT_EVENTS_COUNT 16
 #define NUM_TASK_DATA 16
@@ -6,11 +7,8 @@
 #define MOVEMENT_ACTION_STEP_END 0xFE
 
 
-struct ObjectEventCompat {
-  u8 raw[36];
-};
 
-extern struct ObjectEventCompat gObjectEvents[];
+extern struct ObjectEventOpaque gObjectEvents[];
 extern const u32 gBitTable[];
 extern const u8 *sMovementScripts[OBJECT_EVENTS_COUNT];
 
@@ -18,13 +16,13 @@ extern bool8 TryGetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum,
                                                 u8 mapGroup, u8 *objEventId);
 extern bool8 FuncIsActiveTask(TaskFunc func);
 extern u8 FindTaskIdByFunc(TaskFunc func);
-extern void UnfreezeEventObject(struct ObjectEventCompat *objectEvent);
+extern void UnfreezeEventObject(struct ObjectEventOpaque *objectEvent);
 extern bool8
-EventObjectIsHeldMovementActive(struct ObjectEventCompat *objectEvent);
+EventObjectIsHeldMovementActive(struct ObjectEventOpaque *objectEvent);
 extern bool8
-ObjectEventClearHeldMovementIfFinished(struct ObjectEventCompat *objectEvent);
-extern void FreezeEventObject(struct ObjectEventCompat *objectEvent);
-extern bool8 EventObjectSetHeldMovement(struct ObjectEventCompat *objectEvent,
+ObjectEventClearHeldMovementIfFinished(struct ObjectEventOpaque *objectEvent);
+extern void FreezeEventObject(struct ObjectEventOpaque *objectEvent);
+extern bool8 EventObjectSetHeldMovement(struct ObjectEventOpaque *objectEvent,
                                         u8 movementActionId);
 
 void ScriptMovement_StartMoveObjects(u8 priority);

@@ -8,6 +8,7 @@ typedef signed long long s64;
 typedef unsigned long long u64;
 typedef u8 bool8;
 typedef u32 bool32;
+#include "object_event_opaque.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -27,9 +28,6 @@ struct SaveBlock1UnionJP {
   u8 mapNum;
 };
 
-struct EventObjectJP {
-  u8 raw[36];
-};
 
 extern struct PlayerAvatarJP gPlayerAvatar;
 extern const u8 sUnionRoomObjGfxIds[2][10];
@@ -37,7 +35,7 @@ extern const s16 sUnionRoomPlayerCoords[8][2];
 extern const s8 sUnionRoomGroupOffsets[5][2];
 extern const u8 sUnionRoomLocalIds[8];
 extern struct SaveBlock1UnionJP *gSaveBlock1Ptr;
-extern struct EventObjectJP gEventObjects[];
+extern struct ObjectEventOpaque gEventObjects[];
 extern const u8 sUnionRoomAssertFile[];
 extern const u8 sUnionRoomAssertExpr[];
 
@@ -49,8 +47,8 @@ u8 TrySpawnEventObject(u8 localId, u8 mapNum, u8 mapGroup);
 void RemoveEventObjectByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup);
 bool8 TryGetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup,
                                          u8 *eventObjectId);
-bool8 EventObjectIsMovementOverridden(struct EventObjectJP *eventObject);
-bool8 EventObjectSetHeldMovement(struct EventObjectJP *eventObject,
+bool8 EventObjectIsMovementOverridden(struct ObjectEventOpaque *eventObject);
+bool8 EventObjectSetHeldMovement(struct ObjectEventOpaque *eventObject,
                                  u8 movement);
 void AGBAssert(const u8 *file, int line, const u8 *expr, int value);
 
@@ -114,7 +112,7 @@ void RemoveUnionRoomPlayerEventObject(u32 leaderId) {
 
 bool32 SetUnionRoomPlayerEnterExitMovement(u32 leaderId, const u8 *movement) {
   u8 eventObjectId;
-  struct EventObjectJP *eventObject;
+  struct ObjectEventOpaque *eventObject;
 
   if (TryGetEventObjectIdByLocalIdAndMap(
           sUnionRoomLocalIds[leaderId], gSaveBlock1Ptr->mapNum,

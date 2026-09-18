@@ -6,6 +6,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef volatile unsigned short vu16;
 typedef u32 bool32;
+#include "object_event_opaque.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -33,9 +34,6 @@ typedef u32 bool32;
 
 struct Pokemon {
   u8 raw[100];
-};
-struct ObjectEvent {
-  u8 raw[36];
 };
 struct Mail {
   u8 raw[36];
@@ -68,7 +66,7 @@ struct SaveBlock1JP {
   struct ItemSlot bagPocket_TMHM[BAG_TMHM_COUNT];
   struct ItemSlot bagPocket_Berries[BAG_BERRIES_COUNT];
   u8 pad848[0xA30 - 0x848];
-  struct ObjectEvent objectEvents[OBJECT_EVENTS_COUNT];
+  struct ObjectEventOpaque objectEvents[OBJECT_EVENTS_COUNT];
   u8 padC70[0x2BE0 - 0xC70];
   struct Mail mail[MAIL_COUNT];
   u8 pad2E20[0x3D88 - 0x2E20];
@@ -107,7 +105,7 @@ extern u8 gPokemonStorage[0x8450];
 
 extern u8 gPlayerPartyCount;
 extern struct Pokemon gPlayerParty[PARTY_SIZE];
-extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
+extern struct ObjectEventOpaque gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct LoadedSaveDataJP gLoadedSaveData;
 extern u32 gLastEncryptionKey;
 
