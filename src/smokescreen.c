@@ -8,6 +8,8 @@ typedef signed long long s64;
 typedef unsigned long long u64;
 typedef u8 bool8;
 typedef u32 bool32;
+#include "compressed_sprite_sheet.h"
+#include "compressed_sprite_palette.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -26,27 +28,18 @@ struct Sprite {
   u8 pad40[4];
 };
 
-struct CompressedSpriteSheetJP {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
 
-struct CompressedSpritePaletteJP {
-  const void *data;
-  u16 tag;
-};
 
 extern struct Sprite gSprites[];
-extern const struct CompressedSpriteSheetJP sSmokescreenImpactSpriteSheet;
-extern const struct CompressedSpritePaletteJP sSmokescreenImpactSpritePalette;
+extern const struct CompressedSpriteSheet sSmokescreenImpactSpriteSheet;
+extern const struct CompressedSpritePalette sSmokescreenImpactSpritePalette;
 extern const u8 sSmokescreenImpactSpriteTemplate[];
 
 u16 GetSpriteTileStartByTag(u16 tag);
 void LoadCompressedSpriteSheetUsingHeap(
-    const struct CompressedSpriteSheetJP *sheet);
+    const struct CompressedSpriteSheet *sheet);
 void LoadCompressedSpritePaletteUsingHeap(
-    const struct CompressedSpritePaletteJP *pal);
+    const struct CompressedSpritePalette *pal);
 u8 CreateInvisibleSpriteWithCallback(void (*callback)(struct Sprite *));
 u8 CreateSprite(const void *template, s16 x, s16 y, u8 subpriority);
 void AnimateSprite(struct Sprite *sprite);
