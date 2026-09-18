@@ -200,6 +200,7 @@ void PokeballGlowEffect_WaitAfterFlash(struct Sprite *sprite) {
 #endif /* FIELD_EFFECT_POKEBALL_GLOW */
 
 #if defined(FIELD_EFFECT_POKEBALL_GLOW_MONITOR)
+#include "task.h"
 
 #define MAX_SPRITES 64
 
@@ -238,21 +239,11 @@ struct Sprite {
 };
 
 struct Task;
-typedef void (*TaskFunc)(u8 taskId);
-struct Task {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct SpriteTemplate;
 struct SubspriteTable;
 
 extern struct Sprite gSprites[MAX_SPRITES + 1];
-extern struct Task gTasks[16];
 
 extern bool8 IsFanfareTaskInactive(void);
 extern void FieldEffectFreeGraphicsResources(struct Sprite *sprite);

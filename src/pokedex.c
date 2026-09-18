@@ -1,22 +1,10 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-typedef u8 bool8;
+#include "task.h"
+
 #include "oam_data_u16.h"
 typedef u32 bool32;
 
-#define FALSE 0
-#define TRUE 1
-#define NULL ((void *)0)
 #define ARRAY_COUNT(a) (sizeof(a) / sizeof((a)[0]))
 
-typedef void (*MainCallback)(void);
-typedef void (*TaskFunc)(u8);
 
 #define NATIONAL_DEX_COUNT 386
 #define NUM_DEX_FLAG_BYTES 0x34
@@ -231,14 +219,6 @@ struct Main {
   u8 state;
 };
 
-struct Task {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct Sprite {
   struct OamData oam;
@@ -291,7 +271,6 @@ extern u8 gMPlayInfo_BGM;
 extern struct SaveBlock2 *gSaveBlock2Ptr;
 extern struct SaveBlock1 *gSaveBlock1Ptr;
 extern struct Main gMain;
-extern struct Task gTasks[16];
 extern struct Sprite gSprites[64];
 
 extern void DisableNationalPokedex(void);
@@ -307,7 +286,6 @@ extern void ResetPaletteFade(void);
 extern void FreeAllSpritePalettes(void);
 extern void ResetAllPicSprites(void);
 extern void *AllocZeroed(u32 size);
-extern u8 CreateTask(TaskFunc func, u8 priority);
 extern bool32 IsNationalPokedexEnabled(void);
 extern u16 GetHoennPokedexCount(u8 caseId);
 extern u16 GetNationalPokedexCount(u8 caseId);
@@ -335,7 +313,6 @@ extern u8 LoadInfoScreen(struct PokedexListItem *item, u8 monSpriteId);
 extern bool8 IsInfoScreenScrolling(u8 taskId);
 extern bool8 TryDoInfoScreenScroll(void);
 extern u8 StartInfoScreenScroll(struct PokedexListItem *item, u8 taskId);
-extern void DestroyTask(u8 taskId);
 extern void CB2_ReturnToFieldWithOpenMenu(void);
 extern void Free(void *ptr);
 
@@ -421,7 +398,6 @@ extern void DestroySprite(struct Sprite *sprite);
 extern void SetOamMatrix(u8 matrixNum, u16 a, u16 b, u16 c, u16 d);
 extern const s16 gSineTable[];
 
-extern u8 CreateTask(void (*func)(u8), u8 priority);
 extern void ResetBgsAndClearDma3BusyFlags(u8 mode);
 extern void InitBgsFromTemplates(u8 bgMode, const void *templates,
                                  u8 numTemplates);

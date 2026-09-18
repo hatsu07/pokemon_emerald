@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "task.h"
 
 #define MAX_SPRITES 64
 #define OBJECT_EVENTS_COUNT 16
@@ -6,7 +7,6 @@
 #define SE_FALL 0x2B
 #define SE_M_STRENGTH 0xD6
 
-typedef void (*TaskFunc)(u8 taskId);
 
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
@@ -91,16 +91,7 @@ struct PlayerAvatar {
 struct Task;
 typedef bool8 (*FallWarpFunc)(struct Task *);
 
-struct Task {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
-extern struct Task gTasks[16];
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct Sprite gSprites[MAX_SPRITES + 1];
@@ -114,8 +105,6 @@ extern void ScriptContext2_Enable(void);
 extern void ScriptContext2_Disable(void);
 extern void FreezeEventObjects(void);
 extern void UnfreezeEventObjects(void);
-extern u8 CreateTask(TaskFunc func, u8 priority);
-extern void DestroyTask(u8 taskId);
 extern u8 FindTaskIdByFunc(TaskFunc func);
 extern void CameraObjectReset2(void);
 extern void CameraObjectReset1(void);

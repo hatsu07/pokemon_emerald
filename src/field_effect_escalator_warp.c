@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "task.h"
 
 #define MAX_SPRITES 64
 #define OBJECT_EVENTS_COUNT 16
@@ -8,19 +9,10 @@
 #define SE_ESCALATOR 0x50
 #define DIR_EAST 4
 
-typedef void (*TaskFunc)(u8 taskId);
 
 struct Task;
 typedef bool8 (*EscalatorWarpFunc)(struct Task *);
 
-struct Task {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
@@ -107,7 +99,6 @@ struct PaletteFade {
   u8 active : 1;
 };
 
-extern struct Task gTasks[16];
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct Sprite gSprites[MAX_SPRITES + 1];
@@ -117,8 +108,6 @@ extern void (*gFieldCallback)(void);
 extern EscalatorWarpFunc const sEscalatorWarpOutFieldEffectFuncs[6];
 extern EscalatorWarpFunc const sEscalatorWarpInFieldEffectFuncs[7];
 
-extern u8 CreateTask(TaskFunc func, u8 priority);
-extern void DestroyTask(u8 taskId);
 extern u8 FindTaskIdByFunc(TaskFunc func);
 
 extern void FreezeEventObjects(void);
