@@ -3,6 +3,7 @@
 
 #include "task.h"
 #include "local_time.h"
+#include "main_input_state.h"
 #include "compressed_sprite_sheet.h"
 #include "pokemon_compat.h"
 #include "palette_util.h"
@@ -177,17 +178,11 @@ typedef char
     RouletteTableSizeCheck[(sizeof(struct RouletteTable) == 0x20) ? 1 : -1];
 
 
-struct MainCompat {
-  u8 filler0[0x2E];
-  u16 newKeys;
-  u8 filler30[0x408];
-  u8 state;
-};
 
 
 extern struct Roulette *sRoulette;
 extern u8 sRouletteTextWindowId;
-extern struct MainCompat gMain;
+extern struct MainInputState gMain;
 extern struct PokemonCompat gPlayerParty[];
 extern u16 gSpecialVar_0x8004;
 extern u16 gPlttBufferUnfaded[];

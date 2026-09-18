@@ -7,6 +7,7 @@ typedef unsigned int u32;
 
 typedef u8 bool8;
 #include "saveblock2_player_gender.h"
+#include "main_input_state.h"
 #include "palette_fade_buffer_transfer.h"
 typedef void (*MainCallback)(void);
 
@@ -112,12 +113,6 @@ struct MailReadCompat {
   u8 bg2TilemapBuffer[0x1000];
 };
 
-struct MainCompat {
-  u8 raw00[0x2E];
-  u16 newKeys;
-  u8 raw30[0x408];
-  u8 state;
-};
 
 
 
@@ -134,7 +129,7 @@ extern const u8 sMailWindowTemplates[];
 extern const u8 sMailTextColors[];
 extern const u16 sMailBgColors[][2];
 
-extern struct MainCompat gMain;
+extern struct MainInputState gMain;
 extern struct PaletteFadeCompat gPaletteFade;
 extern u16 gPlttBufferUnfaded[];
 extern u16 gPlttBufferFaded[];
