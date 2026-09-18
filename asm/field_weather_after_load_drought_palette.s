@@ -2,30 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start DroughtStateInit
-DroughtStateInit:
-	ldr r1, _080AB90C
-	ldr r2, _080AB910
-	adds r0, r1, r2
-	movs r2, #0
-	strh r2, [r0]
-	movs r3, #0xe8
-	lsls r3, r3, #3
-	adds r0, r1, r3
-	strh r2, [r0]
-	adds r3, #2
-	adds r0, r1, r3
-	strh r2, [r0]
-	ldr r0, _080AB914
-	adds r1, r1, r0
-	strh r2, [r1]
-	bx lr
-	.align 2, 0
-_080AB90C: .4byte gWeather
-_080AB910: .4byte 0x0000073C
-_080AB914: .4byte 0x0000073E
-	thumb_func_end DroughtStateInit
-
 	thumb_func_start DroughtStateRun
 DroughtStateRun:
 	push {r4, r5, r6, r7, lr}
