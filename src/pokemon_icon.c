@@ -3,7 +3,6 @@
 typedef u16 bool16;
 typedef u32 bool32;
 
-
 #define NUM_SPECIES 0x19C
 #define SPECIES_UNOWN 0x00C9
 #define SPECIES_DEOXYS 0x019A
@@ -16,7 +15,6 @@ typedef u32 bool32;
 #define UNOWN_PERSONALITY_LETTER_MASK_2 (3 << 16)
 #define UNOWN_PERSONALITY_LETTER_MASK_1 (3 << 8)
 #define UNOWN_PERSONALITY_LETTER_MASK_0 3
-
 
 struct AnimFrameCmd {
   u32 imageValue : 16;

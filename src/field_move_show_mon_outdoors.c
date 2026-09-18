@@ -43,7 +43,6 @@ struct Task {
   s16 data[16];
 };
 
-
 struct Sprite {
   struct OamData oam;
   u8 pad08[0x14];
@@ -313,7 +312,6 @@ struct Task {
   s16 data[16];
 };
 
-
 struct Sprite {
   struct OamData oam;
   u8 pad08[0x14];
@@ -509,7 +507,6 @@ typedef u16 bool16;
 #define CRY_VOLUME_RS 125
 #define CRY_PRIORITY_NORMAL 10
 #define MAX_SPRITES 64
-
 
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);

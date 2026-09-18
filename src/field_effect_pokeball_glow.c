@@ -16,7 +16,6 @@ typedef u16 bool16;
 #define OBJ_PLTT_OFFSET 0x100
 #define OBJ_PLTT_ID(n) (OBJ_PLTT_OFFSET + PLTT_ID(n))
 
-
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
 
@@ -203,7 +202,6 @@ void PokeballGlowEffect_WaitAfterFlash(struct Sprite *sprite) {
 #if defined(FIELD_EFFECT_POKEBALL_GLOW_MONITOR)
 
 #define MAX_SPRITES 64
-
 
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);

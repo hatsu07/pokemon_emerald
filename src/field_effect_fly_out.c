@@ -81,7 +81,6 @@ struct ObjectEvent {
   u8 pad1B[9];
 };
 
-
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
 
@@ -475,7 +474,6 @@ struct ObjectEvent {
   u8 fieldEffectSpriteId;
   u8 pad1B[9];
 };
-
 
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);

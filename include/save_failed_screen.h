@@ -39,7 +39,6 @@
 
 #define SECTOR_SIZE 0x1000
 
-
 struct Main {
   u8 filler000[0x24];
   u32 vblankCounter2;

@@ -54,7 +54,6 @@ struct ObjectEvent {
   u8 pad05[0x1F];
 };
 
-
 struct Sprite {
   struct OamData oam;
   u8 pad08[0x18];
@@ -279,7 +278,6 @@ struct ObjectEvent {
   struct Coords16 currentCoords;
   u8 pad14[0x10];
 };
-
 
 struct Sprite {
   struct OamData oam;

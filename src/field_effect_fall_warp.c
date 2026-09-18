@@ -8,7 +8,6 @@
 
 typedef void (*TaskFunc)(u8 taskId);
 
-
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
 

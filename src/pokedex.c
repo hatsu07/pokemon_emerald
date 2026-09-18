@@ -240,7 +240,6 @@ struct Task {
   s16 data[16];
 };
 
-
 struct Sprite {
   struct OamData oam;
   u8 pad008[0x1C - 8];

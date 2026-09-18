@@ -33,7 +33,6 @@ enum {
   SHINE_MODE_SINGLE,
 };
 
-
 struct Sprite {
   struct OamData oam;
   u8 filler08[0x14];

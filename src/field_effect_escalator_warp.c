@@ -22,7 +22,6 @@ struct Task {
   s16 data[16];
 };
 
-
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
 

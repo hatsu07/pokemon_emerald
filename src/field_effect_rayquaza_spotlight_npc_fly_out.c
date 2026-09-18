@@ -31,7 +31,6 @@
 #define BG_CHAR_ADDR(n) (VRAM + (n) * 0x4000)
 #define BG_SCREEN_ADDR(n) (VRAM + (n) * 0x800)
 
-
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
 
