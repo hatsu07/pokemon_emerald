@@ -5,9 +5,11 @@
 
 #define TASK_NONE 0xFF
 
+typedef void (*TaskFunc)(u8);
+
 struct Task
 {
-    void (*func)(u8);
+    TaskFunc func;
     u8 isActive;
     u8 prev;
     u8 next;
@@ -17,7 +19,7 @@ struct Task
 
 extern struct Task gTasks[16];
 
-u8 CreateTask(void (*func)(u8), u8 priority);
+u8 CreateTask(TaskFunc func, u8 priority);
 void DestroyTask(u8 taskId);
 
 #endif

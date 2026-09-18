@@ -1,32 +1,11 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
+#include "task.h"
 
-#define FALSE 0
-#define TRUE 1
 #define OBJECT_EVENTS_COUNT 16
 #define FLDEFF_FIELD_MOVE_SHOW_MON 6
 #define FLDEFF_FIELD_MOVE_SHOW_MON_INIT 0x3B
 #define FLDEFF_USE_DIVE 0x2C
-
-typedef void (*TaskFunc)(u8 taskId);
 struct Task;
 typedef bool8 (*DiveFieldEffectFunc)(struct Task *task);
-
-struct Task
-{
-    TaskFunc func;
-    u8 isActive;
-    u8 prev;
-    u8 next;
-    u8 priority;
-    s16 data[16];
-};
-
 struct ObjectEvent
 {
     u8 flags[4];
@@ -46,16 +25,11 @@ struct PlayerAvatar
     u8 preventStep;
     u8 pad7;
 };
-
-extern struct Task gTasks[16];
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
 extern u32 gFieldEffectArguments[];
 extern DiveFieldEffectFunc const sDiveFieldEffectFuncs[3];
-
-extern u8 CreateTask(TaskFunc func, u8 priority);
 extern u8 FindTaskIdByFunc(TaskFunc func);
-extern void DestroyTask(u8 taskId);
 extern void ScriptContext2_Enable(void);
 extern u32 FieldEffectStart(u8 id);
 extern bool8 FieldEffectActiveListContains(u8 id);

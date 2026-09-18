@@ -1,44 +1,20 @@
+#include "task.h"
 
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef u8 bool8;
 typedef u16 bool16;
-
-#define FALSE 0
-#define TRUE 1
 #define FLDEFF_POKECENTER_HEAL 0x19
 #define FLDEFF_HALL_OF_FAME_RECORD 0x3E
 
 struct Task;
-typedef void (*TaskFunc)(u8 taskId);
 typedef void (*TaskStateFunc)(struct Task *task);
-
-struct Task
-{
-    TaskFunc func;
-    u8 isActive;
-    u8 prev;
-    u8 next;
-    u8 priority;
-    s16 data[16];
-};
-
 struct SpriteStub
 {
     u8 pad[0x2E];
     s16 data[8];
     u8 tail[6];
 };
-
-extern struct Task gTasks[16];
 extern struct SpriteStub gSprites[64];
 
 extern u8 CalculatePlayerPartyCount(void);
-extern u8 CreateTask(TaskFunc func, u8 priority);
-extern void DestroyTask(u8 taskId);
 extern u8 FindTaskIdByFunc(TaskFunc func);
 extern void DestroySprite(struct SpriteStub *sprite);
 extern void FieldEffectActiveListRemove(u8 id);

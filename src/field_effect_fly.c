@@ -1,15 +1,5 @@
+#include "task.h"
 
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
-
-#define FALSE 0
-#define TRUE 1
-#define NULL ((void *)0)
 #define PARTY_SIZE 6
 #define OBJECT_EVENTS_COUNT 16
 
@@ -17,20 +7,6 @@ typedef u8 bool8;
 #define FLDEFF_FLY_IN  0x20
 #define PLAYER_AVATAR_FLAG_SURFING 0x08
 #define DIR_WEST 3
-
-typedef void (*MainCallback)(void);
-typedef void (*TaskFunc)(u8 taskId);
-
-struct Task
-{
-    TaskFunc func;
-    u8 isActive;
-    u8 prev;
-    u8 next;
-    u8 priority;
-    s16 data[16];
-};
-
 struct ObjectEvent
 {
     u32 active:1;
@@ -82,8 +58,6 @@ struct PaletteFade
     u8 padBits:7;
     u8 active:1;
 };
-
-extern struct Task gTasks[16];
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct PaletteFade gPaletteFade;
@@ -94,8 +68,6 @@ extern void SetMainCallback2(MainCallback callback);
 extern void CB2_ReturnToField(void);
 extern void CB2_LoadMap(void);
 extern void pal_fill_black(void);
-extern u8 CreateTask(TaskFunc func, u8 priority);
-extern void DestroyTask(u8 taskId);
 extern void ScriptContext2_Enable(void);
 extern void ScriptContext2_Disable(void);
 extern void FreezeEventObjects(void);
