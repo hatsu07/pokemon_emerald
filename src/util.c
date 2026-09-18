@@ -2,6 +2,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
+#include "pltt_data.h"
 typedef signed int s32;
 typedef unsigned int u32;
 #include "sprite_template_opaque.h"
@@ -36,12 +37,6 @@ struct BgAffineDstData {
   s16 pd;
   s32 dx;
   s32 dy;
-};
-struct PlttData {
-  u16 r : 5;
-  u16 g : 5;
-  u16 b : 5;
-  u16 unused : 1;
 };
 
 extern const struct SpriteTemplate sInvisibleSpriteTemplate;

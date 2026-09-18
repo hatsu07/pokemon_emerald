@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pltt_data.h"
 #include "palette_util.h"
 
 typedef signed long long s64;
@@ -13,12 +14,6 @@ typedef u32 bool32;
 #define UNUSED
 #define FLASHUTIL_USE_EXISTING_COLOR (1 << 15)
 
-struct PlttData {
-  u16 r : 5;
-  u16 g : 5;
-  u16 b : 5;
-  u16 unused : 1;
-};
 
 struct PaletteFadeControl {
   u32 multipurpose1;
