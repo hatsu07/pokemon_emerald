@@ -7,6 +7,7 @@ typedef unsigned int u32;
 typedef u8 bool8;
 typedef u16 bool16;
 #include "pokemon_compat.h"
+#include "saveblock1_map_location.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -43,9 +44,7 @@ struct RoamerJP {
 };
 
 struct SaveBlock1RoamerJP {
-  u8 padding0[4];
-  u8 mapGroup;
-  u8 mapNum;
+  SAVEBLOCK1_MAP_LOCATION_FIELDS;
   u8 padding6[0x31DC - 6];
   struct RoamerJP roamer;
 };

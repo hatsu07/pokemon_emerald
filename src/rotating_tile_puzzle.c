@@ -1,4 +1,5 @@
 typedef unsigned char u8;
+#include "saveblock1_map_location.h"
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -51,9 +52,7 @@ struct ObjectEventTemplateCompat {
 };
 
 struct SaveBlock1FlatCompat {
-  u8 filler0[4];
-  u8 mapGroup;
-  u8 mapNum;
+  SAVEBLOCK1_MAP_LOCATION_FIELDS;
   u8 filler6[0xC70 - 6];
   struct ObjectEventTemplateCompat
       objectEventTemplates[OBJECT_EVENT_TEMPLATES_COUNT];

@@ -1,6 +1,7 @@
 typedef signed char s8;
 typedef unsigned char u8;
 #include "player_avatar_compat.h"
+#include "saveblock1_map_location.h"
 typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
@@ -19,19 +20,12 @@ typedef u32 bool32;
 #define VAR_OBJ_GFX_ID_0 0x4010
 
 
-struct SaveBlock1UnionJP {
-  u8 pad0[4];
-  u8 mapGroup;
-  u8 mapNum;
-};
-
-
 extern struct PlayerAvatar gPlayerAvatar;
 extern const u8 sUnionRoomObjGfxIds[2][10];
 extern const s16 sUnionRoomPlayerCoords[8][2];
 extern const s8 sUnionRoomGroupOffsets[5][2];
 extern const u8 sUnionRoomLocalIds[8];
-extern struct SaveBlock1UnionJP *gSaveBlock1Ptr;
+extern struct SaveBlock1MapLocation *gSaveBlock1Ptr;
 extern struct ObjectEventOpaque gEventObjects[];
 extern const u8 sUnionRoomAssertFile[];
 extern const u8 sUnionRoomAssertExpr[];
