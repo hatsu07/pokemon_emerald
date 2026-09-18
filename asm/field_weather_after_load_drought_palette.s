@@ -2,41 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start Weather_SetTargetBlendCoeffs
-Weather_SetTargetBlendCoeffs:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r3, _080ABA94
-	ldr r5, _080ABA98
-	adds r4, r3, r5
-	movs r5, #0
-	strh r0, [r4]
-	ldr r4, _080ABA9C
-	adds r0, r3, r4
-	strh r1, [r0]
-	ldr r1, _080ABAA0
-	adds r0, r3, r1
-	strb r2, [r0]
-	adds r4, #3
-	adds r0, r3, r4
-	strb r5, [r0]
-	movs r0, #0xe7
-	lsls r0, r0, #3
-	adds r3, r3, r0
-	strb r5, [r3]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ABA94: .4byte gWeather
-_080ABA98: .4byte 0x734
-_080ABA9C: .4byte 0x736
-_080ABAA0: .4byte 0x0000073A
-	thumb_func_end Weather_SetTargetBlendCoeffs
-
 	thumb_func_start Weather_UpdateBlend
 Weather_UpdateBlend:
 	push {r4, r5, r6, lr}
