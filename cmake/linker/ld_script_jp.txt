@@ -120,7 +120,7 @@ SECTIONS {
         asm/map_name_popup.o(.text);
         asm/item_menu_icons.o(.text);
         asm/battle_anim_mon_movement.o(.text);
-        asm/item.o(.text);
+        asm/item_suffix.o(.text);
         asm/contest.o(.text);
         asm/shop.o(.text);
         asm/fldeff_escalator.o(.text);

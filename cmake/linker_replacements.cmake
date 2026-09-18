@@ -66,10 +66,9 @@ endmacro()
 
 # BEGIN MATCHING AGBCC ITEM QUANTITY LINKER LAYOUT BATCH285
 set(ITEM_QUANTITY_LD_PREFIX
-    "${ASM_BUILD_DIR}/item.o(.text);")
+    "${ASM_BUILD_DIR}/item_suffix.o(.text);")
 set(ITEM_QUANTITY_LD_LAYOUT
-    "${ASM_BUILD_DIR}/item.o(.text);
-        ${ITEM_QUANTITY_C_OBJECT}(.text);
+    "${ITEM_QUANTITY_C_OBJECT}(.text);
         ${ASM_BUILD_DIR}/item_suffix.o(.text);")
 
 string(FIND
@@ -78,7 +77,7 @@ string(FIND
     ITEM_QUANTITY_LD_PREFIX_POS)
 if(ITEM_QUANTITY_LD_PREFIX_POS EQUAL -1)
     message(FATAL_ERROR
-        "item.o(.text) anchor missing from generated linker script content")
+        "item_suffix.o(.text) anchor missing from generated linker script content")
 endif()
 
 string(REPLACE
