@@ -1428,3 +1428,10 @@ replace_linker_text_placement(
     "${C_BUILD_DIR}/battle_util2.o(.text);"
     "Battle util2 whole-TU C owner")
 # END BATTLE_UTIL2_C_OWNER
+
+# BEGIN FIELD_REGION_MAP_C_OWNER
+replace_linker_text_placement(
+    field_region_map
+    "${C_BUILD_DIR}/field_region_map.o(.text);"
+    "Field region map whole-TU C owner")
+# END FIELD_REGION_MAP_C_OWNER

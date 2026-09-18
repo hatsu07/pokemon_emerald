@@ -2246,3 +2246,14 @@ add_agbcc_module(BATTLE_UTIL2_C_OWNER battle_util2
         "SwitchPartyOrderInGameMulti=128"
         "BattlePalace_TryEscapeStatus=508")
 # END BATTLE_UTIL2_C_OWNER
+
+# BEGIN FIELD_REGION_MAP_C_OWNER
+add_agbcc_module(FIELD_REGION_MAP_C_OWNER field_region_map
+    SYMBOL_SIZES
+        "FieldInitRegionMap=56"
+        "MCB2_InitRegionMapRegisters=156"
+        "VBCB_FieldUpdateRegionMap=20"
+        "MCB2_FieldUpdateRegionMap=28"
+        "FieldUpdateRegionMap=396"
+        "PrintRegionMapSecName=72")
+# END FIELD_REGION_MAP_C_OWNER

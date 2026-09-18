@@ -1,14 +1,115 @@
-#include "global.h"
-#include "bg.h"
-#include "gpu_regs.h"
-#include "main.h"
-#include "malloc.h"
-#include "menu.h"
-#include "palette.h"
-#include "region_map.h"
-#include "text.h"
-#include "text_window.h"
-#include "window.h"
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef unsigned char bool8;
+typedef void (*MainCallback)(void);
+
+#define FALSE 0
+#define TRUE 1
+#define NULL ((void *)0)
+
+#define REG_OFFSET_DISPCNT 0x00
+#define REG_OFFSET_BG0HOFS 0x10
+#define REG_OFFSET_BG0VOFS 0x12
+#define REG_OFFSET_BG1HOFS 0x14
+#define REG_OFFSET_BG1VOFS 0x16
+#define REG_OFFSET_BG2HOFS 0x18
+#define REG_OFFSET_BG2VOFS 0x1A
+#define REG_OFFSET_BG3HOFS 0x1C
+#define REG_OFFSET_BG3VOFS 0x1E
+
+#define DISPCNT_OBJ_1D_MAP 0x0040
+#define DISPCNT_OBJ_ON 0x1000
+#define PALETTES_ALL 0xFFFFFFFF
+
+struct BgTemplate
+{
+    u8 data[4];
+};
+
+struct WindowTemplate
+{
+    u8 data[8];
+};
+
+struct RegionMap
+{
+    u8 filler00[2];
+    u8 mapSecType;
+    u8 filler03;
+    u8 mapSecName[0x880];
+};
+
+struct PaletteFade
+{
+    u8 filler00[7];
+    u8 fillerBits : 7;
+    u8 active : 1;
+};
+
+extern struct PaletteFade gPaletteFade;
+
+extern void SetVBlankCallback(MainCallback callback);
+extern void SetMainCallback2(MainCallback callback);
+extern void *Alloc(u32 size);
+extern void Free(void *ptr);
+
+extern void SetGpuReg(u8 regOffset, u16 value);
+extern void SetGpuRegBits(u8 regOffset, u16 mask);
+
+extern void ResetSpriteData(void);
+extern void FreeAllSpritePalettes(void);
+extern void ResetBgsAndClearDma3BusyFlags(u8 mode);
+extern void InitBgsFromTemplates(
+    u8 bgMode,
+    const struct BgTemplate *templates,
+    u8 numTemplates);
+extern bool8 InitWindows(const struct WindowTemplate *templates);
+extern void DeactivateAllTextPrinters(void);
+extern void LoadUserWindowBorderGfx(
+    u8 windowId,
+    u16 tileStart,
+    u8 paletteNum);
+
+extern void LoadOam(void);
+extern void ProcessSpriteCopyRequests(void);
+extern void TransferPlttBuffer(void);
+extern void AnimateSprites(void);
+extern void BuildOamBuffer(void);
+extern void UpdatePaletteFade(void);
+
+extern void InitRegionMap(struct RegionMap *regionMap, bool8 zoomed);
+extern void CreateRegionMapPlayerIcon(u8 a0, u8 a1);
+extern void CreateRegionMapCursor(u8 a0, u8 a1);
+extern void FreeRegionMapIconResources(void);
+
+extern void DrawStdFrameWithCustomTileAndPalette(
+    u8 windowId,
+    bool8 copyToVram,
+    u16 tileNum,
+    u8 paletteNum);
+extern void AddTextPrinterParameterized(
+    u8 windowId,
+    u8 fontId,
+    const u8 *str,
+    u8 x,
+    u8 y,
+    u8 speed,
+    void *callback);
+extern void ScheduleBgCopyTilemapToVram(u8 bg);
+extern void BeginNormalPaletteFade(
+    u32 selectedPalettes,
+    s8 delay,
+    u8 startY,
+    u8 targetY,
+    u16 blendColor);
+extern void ShowBg(u8 bg);
+extern void FreeAllWindowBuffers(void);
+extern void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
 
 struct FieldRegionMapHandlerCompat
 {
@@ -17,6 +118,18 @@ struct FieldRegionMapHandlerCompat
     struct RegionMap regionMap;
     u16 state;
 };
+
+
+typedef char Check_RegionMapSize[
+    (sizeof(struct RegionMap) == 0x884) ? 1 : -1];
+typedef char Check_HandlerSize[
+    (sizeof(struct FieldRegionMapHandlerCompat) == 0x890) ? 1 : -1];
+typedef char Check_HandlerState[
+    ((u32)&((struct FieldRegionMapHandlerCompat *)0)->state == 0x88C) ? 1 : -1];
+typedef char Check_RegionMapType[
+    ((u32)&((struct RegionMap *)0)->mapSecType == 2) ? 1 : -1];
+typedef char Check_RegionMapName[
+    ((u32)&((struct RegionMap *)0)->mapSecName == 4) ? 1 : -1];
 
 extern struct FieldRegionMapHandlerCompat *sFieldRegionMapHandler;
 extern const struct BgTemplate sFieldRegionMapBgTemplates[];
