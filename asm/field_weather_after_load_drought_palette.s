@@ -2,23 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start ResetDroughtWeatherPaletteLoading
-ResetDroughtWeatherPaletteLoading:
-	ldr r0, _080AB894
-	ldr r2, _080AB898
-	adds r1, r0, r2
-	movs r2, #1
-	strb r2, [r1]
-	ldr r1, _080AB89C
-	adds r0, r0, r1
-	strb r2, [r0]
-	bx lr
-	.align 2, 0
-_080AB894: .4byte gWeather
-_080AB898: .4byte 0x0000074D
-_080AB89C: .4byte 0x0000074E
-	thumb_func_end ResetDroughtWeatherPaletteLoading
-
 	thumb_func_start LoadDroughtWeatherPalettes
 LoadDroughtWeatherPalettes:
 	push {r4, lr}

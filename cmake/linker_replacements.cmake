@@ -531,6 +531,7 @@ replace_linker_text_placement(
 string(CONCAT FIELD_WEATHER_LOAD_DROUGHT_WEATHER_PALETTE_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/field_weather_before_load_drought_palette.o(.text);\\n"
     "        ${C_BUILD_DIR}/field_weather_load_drought_palette.o(.text);\\n"
+    "        ${C_BUILD_DIR}/field_weather_reset_drought_palette_loading.o(.text);\\n"
     "        ${ASM_BUILD_DIR}/field_weather_after_load_drought_palette.o(.text);")
 replace_linker_text_placement(
     field_weather
