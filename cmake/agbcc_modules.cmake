@@ -2294,3 +2294,20 @@ add_agbcc_module(NEW_GAME_C_OWNER new_game
         "NewGameInitData=300"
         "ResetMiniGamesResults=84")
 # END NEW_GAME_C_OWNER
+
+# BEGIN SAVE_FAILED_SCREEN_C_OWNER
+add_agbcc_module(SAVE_FAILED_SCREEN_C_OWNER save_failed_screen
+    SYMBOL_SIZES
+        "SaveFailedScreenTextPrint=76"
+        "DoSaveFailedScreen=56"
+        "VBlankCB_SaveFailedScreen=20"
+        "CB2_SaveFailedScreen=684"
+        "CB2_WipeSave=264"
+        "CB2_GameplayCannotBeContinued=80"
+        "CB2_FadeAndReturnToTitleScreen=72"
+        "CB2_ReturnToTitleScreen=44"
+        "VBlankCB_UpdateClockGraphics=192"
+        "VerifySectorWipe=64"
+        "WipeSector=88"
+        "WipeSectors=60")
+# END SAVE_FAILED_SCREEN_C_OWNER

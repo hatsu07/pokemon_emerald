@@ -1,20 +1,4 @@
-#include "global.h"
-#include "bg.h"
-#include "decompress.h"
-#include "gba/flash_internal.h"
-#include "gpu_regs.h"
-#include "graphics.h"
-#include "main.h"
-#include "menu.h"
-#include "palette.h"
-#include "save.h"
-#include "sprite.h"
-#include "starter_choose.h"
-#include "task.h"
-#include "text.h"
-#include "text_window.h"
-#include "window.h"
-#include "constants/rgb.h"
+#include "../include/save_failed_screen.h"
 
 #define CLOCK_RUNNING 0
 #define DEBUG_TIMER 1
@@ -71,7 +55,7 @@ void SaveFailedScreenTextPrint(const u8 *text, u8 x, u8 y)
     AddTextPrinterParameterized4(sSaveFailedWindowIds[TEXT_WIN_ID],
                                  FONT_NORMAL,
                                  x * 8,
-                                 y * 8 + 1,
+                                 y * 8 + 2,
                                  0,
                                  0,
                                  color,
@@ -283,7 +267,7 @@ void VBlankCB_UpdateClockGraphics(void)
         gMain.oamBuffer[0].tileNum = 1;
     }
 
-    CpuFastCopy(gMain.oamBuffer, (void *)OAM, 4);
+    CpuFastCopy(sMainRuntimeWork5, (void *)OAM, 4);
 
     if (sSaveFailedClockInfo[DEBUG_TIMER])
         sSaveFailedClockInfo[DEBUG_TIMER]--;

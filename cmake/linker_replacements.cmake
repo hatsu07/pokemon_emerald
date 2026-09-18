@@ -1449,3 +1449,10 @@ replace_linker_text_placement(
     "${C_BUILD_DIR}/new_game.o(.text);"
     "New game whole-TU C owner")
 # END NEW_GAME_C_OWNER
+
+# BEGIN SAVE_FAILED_SCREEN_C_OWNER
+replace_linker_text_placement(
+    save_failed_screen
+    "${C_BUILD_DIR}/save_failed_screen.o(.text);"
+    "Save failed screen whole-TU C owner")
+# END SAVE_FAILED_SCREEN_C_OWNER
