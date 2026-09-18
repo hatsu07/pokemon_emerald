@@ -1,23 +1,11 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef u8 bool8;
+#include "task.h"
+
 typedef u32 bool32;
 
-#define FALSE 0
-#define TRUE 1
-#define TASK_NONE 0xFF
 #define FIELD_MESSAGE_BOX_HIDDEN 0
 #define FIELD_MESSAGE_BOX_NORMAL 2
 #define FIELD_MESSAGE_BOX_AUTO_SCROLL 3
 
-struct Task {
-  u8 pad0[8];
-  s16 data[16];
-};
 
 struct TextFlagsJP {
   u8 canABSpeedUpPrint : 1;
@@ -27,19 +15,15 @@ struct TextFlagsJP {
   u8 rest : 4;
 };
 
-typedef void (*TaskFunc)(u8);
 
 extern u8 sFieldMessageBoxMode;
 extern struct TextFlagsJP gTextFlags;
 extern u8 gStringVar4[];
-extern struct Task gTasks[];
 
 void LoadMessageBoxAndBorderGfx(void);
 void ClearDialogWindowAndFrame(u8 windowId, bool8 copyToVram);
 u16 RunTextPrintersAndIsPrinter0Active(void);
-u8 CreateTask(TaskFunc func, u8 priority);
 u8 FindTaskIdByFunc(TaskFunc func);
-void DestroyTask(u8 taskId);
 bool32 IsMatchCallTaskActive(void);
 u8 *StringExpandPlaceholders(u8 *dest, const u8 *src);
 void StartMatchCallFromScript(const u8 *str);

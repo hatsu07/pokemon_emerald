@@ -1,13 +1,5 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
+#include "task.h"
 
-#define TRUE 1
-#define FALSE 0
 #define MAX_TASKS 16
 #define MAX_OBJECT_EVENTS 16
 #define MUS_SURF 0x016D
@@ -22,10 +14,6 @@ typedef u8 bool8;
 #define FLDEFF_FIELD_MOVE_SHOW_MON_INIT 0x3B
 #define BOB_PLAYER_AND_MON 1
 
-struct Task {
-  u8 pad00[8];
-  s16 data[16];
-};
 #define tState data[0]
 #define tDestX data[1]
 #define tDestY data[2]
@@ -47,14 +35,11 @@ struct ObjectEvent {
   u8 pad1B[9];
 };
 
-typedef void (*TaskFunc)(u8);
 typedef void (*SurfFieldEffectFunc)(struct Task *);
 
-extern struct Task gTasks[MAX_TASKS];
 extern s32 gFieldEffectArguments[8];
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct ObjectEvent gObjectEvents[MAX_OBJECT_EVENTS];
-extern u8 CreateTask(TaskFunc func, u8 priority);
 extern void Overworld_ClearSavedMusic(void);
 extern void Overworld_ChangeMusicTo(u16 songNum);
 extern void ScriptContext2_Enable(void);
@@ -82,7 +67,6 @@ extern void UnfreezeEventObjects(void);
 extern void ScriptContext2_Disable(void);
 extern void FieldEffectActiveListRemove(u8 id);
 extern u8 FindTaskIdByFunc(TaskFunc func);
-extern void DestroyTask(u8 taskId);
 extern SurfFieldEffectFunc const sSurfFieldEffectFuncs[5];
 
 void Task_SurfFieldEffect(u8 taskId);

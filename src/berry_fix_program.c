@@ -1,13 +1,7 @@
 /*
  * Matching-C owner for the Berry Fix multiboot frontend.
  */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef volatile unsigned int vu32;
+#include "task.h"
 
 #define A_BUTTON 1
 #define INTR_FLAG_VBLANK 1
@@ -17,10 +11,6 @@ struct Main {
   u16 newKeys;
 };
 
-struct Task {
-  u8 filler00[8];
-  s16 data[16];
-};
 
 struct MultiBootParam {
   u32 system_work[5];
@@ -53,7 +43,6 @@ struct DmaChannel {
 #define REG_DMA3 ((volatile struct DmaChannel *)0x040000D4)
 
 extern struct Main gMain;
-extern struct Task gTasks[];
 
 extern const u8 gMultiBootProgram_EReader_End[];
 extern const u8 gBerryFixMultibootTransferEnd[];
@@ -71,10 +60,8 @@ extern void SetVBlankCallback(void (*callback)(void));
 extern void ResetSpriteData(void);
 extern void ResetTasks(void);
 extern void ScanlineEffect_Stop(void);
-extern u8 CreateTask(void (*func)(u8), u8 priority);
 extern void SetMainCallback2(void (*callback)(void));
 extern void RunTasks(void);
-extern void DestroyTask(u8 taskId);
 extern void DoSoftReset(void);
 extern void MultiBootInit(struct MultiBootParam *mp);
 extern int MultiBootMain(struct MultiBootParam *mp);

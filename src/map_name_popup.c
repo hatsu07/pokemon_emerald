@@ -1,14 +1,4 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef unsigned char bool8;
-
-#define FALSE 0
-#define TRUE 1
-#define NULL ((void *)0)
+#include "task.h"
 
 #define FLAG_HIDE_MAP_NAME_POPUP 0x4000
 #define REG_OFFSET_BG0VOFS 0x12
@@ -20,10 +10,6 @@ typedef unsigned char bool8;
 #define EXT_CTRL_CODE_HIGHLIGHT 2
 #define TEXT_COLOR_TRANSPARENT 0
 
-struct Task {
-  u8 filler0[8];
-  s16 data[16];
-};
 
 struct MapHeader {
   u8 filler00[0x12];
@@ -43,7 +29,6 @@ struct SaveBlock2 {
   struct BattleFrontierSaveData frontier;
 };
 
-extern struct Task gTasks[];
 extern struct MapHeader gMapHeader;
 extern struct SaveBlock2 *gSaveBlock2Ptr;
 
@@ -52,12 +37,10 @@ extern void ShowMapNamePopup(void);
 extern void HideMapNamePopUpWindow(void);
 extern u8 FlagGet(u16 flag);
 extern u8 FuncIsActiveTask(void (*func)(u8));
-extern u8 CreateTask(void (*func)(u8), u8 priority);
 extern void SetGpuReg(u8 regOffset, u16 value);
 extern u8 GetMapNamePopUpWindowId(void);
 extern void DrawStdWindowFrame(u8 windowId, u8 copyToVram);
 extern void RemoveStartMenuWindow(void);
-extern void DestroyTask(u8 taskId);
 extern bool8 InBattlePyramid(void);
 extern u8 *StringCopy(u8 *dst, const u8 *src);
 extern void GetMapName(u8 *dest, u16 regionMapId, u8 padLength);

@@ -1,11 +1,5 @@
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef unsigned char bool8;
+#include "task.h"
 
-#define FALSE 0
-#define TRUE 1
 #define T_TILE_TRANSITION 1
 #define LOCALID_PLAYER 0xFF
 
@@ -21,14 +15,9 @@ struct ObjectEvent {
   u8 filler[35];
 };
 
-struct Task {
-  u8 filler[8];
-  s16 data[16];
-};
 
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct ObjectEvent gObjectEvents[];
-extern struct Task gTasks[];
 
 extern u16 gSpecialVar_Facing;
 extern u8 sRuntimeWork21;
@@ -38,8 +27,6 @@ extern void PlayerFreeze(void);
 extern void StopPlayerAvatar(void);
 
 extern bool8 FuncIsActiveTask(void (*func)(u8));
-extern u8 CreateTask(void (*func)(u8), u8 priority);
-extern void DestroyTask(u8 taskId);
 
 extern void FreezeEventObjects(void);
 extern void FreezeEventObjectsExceptOne(u8 objectEventId);
