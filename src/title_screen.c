@@ -1,4 +1,5 @@
 #include "task.h"
+#include "sprite_palette_u16.h"
 
 #include "oam_data_u16.h"
 
@@ -306,7 +307,6 @@ struct MPlayInfoCompat {
 };
 
 struct CompressedSpriteSheetCompat;
-struct SpritePaletteCompat;
 
 extern struct MainCompat gMain;
 extern struct MPlayInfoCompat gMPlayInfo_BGM;
@@ -324,7 +324,7 @@ extern const u8 gTitleScreenClouds_Tilemap[];
 extern const struct CompressedSpriteSheetCompat sSpriteSheet_EmeraldVersion;
 extern const struct CompressedSpriteSheetCompat sSpriteSheet_PressStart;
 extern const struct CompressedSpriteSheetCompat sPokemonLogoShineSpriteSheet;
-extern const struct SpritePaletteCompat sSpritePalette_PressStart;
+extern const struct SpritePalette sSpritePalette_PressStart;
 extern const struct SpriteTemplate sVersionBannerLeftSpriteTemplate;
 extern const struct SpriteTemplate sVersionBannerRightSpriteTemplate;
 
@@ -339,7 +339,7 @@ extern void ResetSpriteData(void);
 extern void FreeAllSpritePalettes(void);
 extern void
 LoadCompressedSpriteSheet(const struct CompressedSpriteSheetCompat *sheet);
-extern void LoadSpritePalette(const struct SpritePaletteCompat *palette);
+extern void LoadSpritePalette(const struct SpritePalette *palette);
 extern void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY,
                                    u8 targetY, u16 blendColor);
 extern void PanFadeAndZoomScreen(s16 x, s16 y, s16 zoom, s16 alpha);
