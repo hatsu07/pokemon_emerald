@@ -2257,3 +2257,22 @@ add_agbcc_module(FIELD_REGION_MAP_C_OWNER field_region_map
         "FieldUpdateRegionMap=396"
         "PrintRegionMapSecName=72")
 # END FIELD_REGION_MAP_C_OWNER
+
+# BEGIN FLDEFF_ROCKSMASH_C_OWNER
+add_agbcc_module(FLDEFF_ROCKSMASH_C_OWNER fldeff_rocksmash
+    SYMBOL_SIZES
+        "CheckObjectGraphicsInFrontOfPlayer=84"
+        "oei_task_add=36"
+        "Task_DoFieldMove_Init=144"
+        "Task_DoFieldMove_ShowMonAfterPose=76"
+        "Task_DoFieldMove_WaitForMon=164"
+        "Task_DoFieldMove_RunFunc=56"
+        "SetUpFieldMove_RockSmash=112"
+        "FieldCallback_RockSmash=32"
+        "FldEff_UseRockSmash=48"
+        "FldEff_UseRockSmashFinish=24"
+        "SetUpFieldMove_Dig=52"
+        "FieldCallback_Dig=32"
+        "FldEff_UseDig=60"
+        "FldEff_UseDigFinish=64")
+# END FLDEFF_ROCKSMASH_C_OWNER

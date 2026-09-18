@@ -1435,3 +1435,10 @@ replace_linker_text_placement(
     "${C_BUILD_DIR}/field_region_map.o(.text);"
     "Field region map whole-TU C owner")
 # END FIELD_REGION_MAP_C_OWNER
+
+# BEGIN FLDEFF_ROCKSMASH_C_OWNER
+replace_linker_text_placement(
+    fldeff_rocksmash
+    "${C_BUILD_DIR}/fldeff_rocksmash.o(.text);"
+    "Rock Smash and Dig field effect whole-TU C owner")
+# END FLDEFF_ROCKSMASH_C_OWNER

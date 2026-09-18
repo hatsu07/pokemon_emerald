@@ -1,23 +1,171 @@
-#include "global.h"
-#include "braille_puzzles.h"
-#include "event_data.h"
-#include "event_object_movement.h"
-#include "event_scripts.h"
-#include "field_effect.h"
-#include "field_player_avatar.h"
-#include "fldeff.h"
-#include "item_use.h"
-#include "overworld.h"
-#include "party_menu.h"
-#include "script.h"
-#include "sound.h"
-#include "sprite.h"
-#include "task.h"
-#include "constants/event_object_movement.h"
-#include "constants/event_objects.h"
-#include "constants/field_effects.h"
-#include "constants/map_types.h"
-#include "constants/songs.h"
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef unsigned char bool8;
+
+#define FALSE 0
+#define TRUE 1
+#define NULL ((void *)0)
+
+#define MAP_TYPE_UNDERWATER 5
+
+#define DIR_SOUTH 1
+#define DIR_NORTH 2
+#define DIR_WEST 3
+#define DIR_EAST 4
+
+#define MOVEMENT_ACTION_START_ANIM_IN_DIRECTION 0x39
+#define OBJ_EVENT_GFX_BREAKABLE_ROCK 0x56
+
+#define FLDEFF_FIELD_MOVE_SHOW_MON 6
+#define FLDEFF_USE_ROCK_SMASH 0x25
+#define FLDEFF_USE_DIG 0x26
+#define FLDEFF_FIELD_MOVE_SHOW_MON_INIT 0x3B
+
+#define GAME_STAT_USED_ROCK_SMASH 0x13
+#define SE_M_ROCK_THROW 0x83
+#define PLAYER_AVATAR_FLAG_ON_FOOT 1
+
+struct MapPosition
+{
+    u16 x;
+    u16 y;
+    u8 elevation;
+};
+
+struct ObjectEvent
+{
+    u8 filler00[5];
+    u8 graphicsId;
+    u8 filler06[2];
+    u8 localId;
+    u8 filler09[0x24 - 9];
+};
+
+struct PlayerAvatar
+{
+    u8 filler00[4];
+    u8 spriteId;
+    u8 objectEventId;
+    u8 preventStep;
+};
+
+struct MapHeader
+{
+    u8 filler00[0x17];
+    u8 mapType;
+};
+
+struct Task
+{
+    void (*func)(u8 taskId);
+    u8 filler04[4];
+    s16 data[16];
+};
+
+struct Sprite
+{
+    u8 data[0x44];
+};
+
+typedef char Check_MapPositionY[
+    ((u32)&((struct MapPosition *)0)->y == 2) ? 1 : -1];
+typedef char Check_MapPositionElevation[
+    ((u32)&((struct MapPosition *)0)->elevation == 4) ? 1 : -1];
+
+typedef char Check_ObjectEventSize[
+    (sizeof(struct ObjectEvent) == 0x24) ? 1 : -1];
+typedef char Check_ObjectEventGraphicsId[
+    ((u32)&((struct ObjectEvent *)0)->graphicsId == 5) ? 1 : -1];
+typedef char Check_ObjectEventLocalId[
+    ((u32)&((struct ObjectEvent *)0)->localId == 8) ? 1 : -1];
+
+typedef char Check_PlayerAvatarSpriteId[
+    ((u32)&((struct PlayerAvatar *)0)->spriteId == 4) ? 1 : -1];
+typedef char Check_PlayerAvatarObjectEventId[
+    ((u32)&((struct PlayerAvatar *)0)->objectEventId == 5) ? 1 : -1];
+typedef char Check_PlayerAvatarPreventStep[
+    ((u32)&((struct PlayerAvatar *)0)->preventStep == 6) ? 1 : -1];
+
+typedef char Check_MapHeaderMapType[
+    ((u32)&((struct MapHeader *)0)->mapType == 0x17) ? 1 : -1];
+
+typedef char Check_TaskSize[
+    (sizeof(struct Task) == 0x28) ? 1 : -1];
+typedef char Check_TaskData[
+    ((u32)&((struct Task *)0)->data == 8) ? 1 : -1];
+typedef char Check_TaskData8[
+    ((u32)&((struct Task *)0)->data[8] == 0x18) ? 1 : -1];
+
+typedef char Check_SpriteSize[
+    (sizeof(struct Sprite) == 0x44) ? 1 : -1];
+
+extern struct MapPosition sFieldMovePosition;
+extern struct ObjectEvent gObjectEvents[];
+extern struct PlayerAvatar gPlayerAvatar;
+extern struct MapHeader gMapHeader;
+extern struct Task gTasks[];
+extern struct Sprite gSprites[];
+
+extern u16 gSpecialVar_LastTalked;
+extern u16 gSpecialVar_Result;
+extern u32 gFieldEffectArguments[];
+
+extern void (*gFieldCallback2)(void);
+extern void (*gPostMenuFieldCallback)(void);
+
+extern const u8 EventScript_UseRockSmash[];
+
+extern void GetXYCoordsOneStepInFrontOfPlayer(u16 *x, u16 *y);
+extern u8 PlayerGetZCoord(void);
+extern u8 GetEventObjectIdByXYZ(u16 x, u16 y, u8 elevation);
+
+extern u8 CreateTask(void (*func)(u8), u8 priority);
+extern void DestroyTask(u8 taskId);
+
+extern void ScriptContext2_Enable(void);
+extern void EnableBothScriptContexts(void);
+extern void ScriptContext1_SetupScript(const u8 *script);
+
+extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *objectEvent);
+extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *objectEvent);
+extern bool8 EventObjectCheckHeldMovementStatus(struct ObjectEvent *objectEvent);
+extern void EventObjectSetHeldMovement(
+    struct ObjectEvent *objectEvent,
+    u8 movementAction);
+extern void EventObjectSetGraphicsId(
+    struct ObjectEvent *objectEvent,
+    u8 graphicsId);
+
+extern u32 FieldEffectStart(u8 id);
+extern bool8 FieldEffectActiveListContains(u8 id);
+extern void FieldEffectActiveListRemove(u8 id);
+
+extern void SetPlayerAvatarFieldMove(void);
+extern u8 GetPlayerFacingDirection(void);
+extern u8 GetPlayerAvatarGraphicsIdByCurrentState(void);
+extern void SetPlayerAvatarTransitionFlags(u16 flags);
+
+extern void StartSpriteAnim(struct Sprite *sprite, u8 animNum);
+
+extern bool8 ShouldDoBrailleRegirockEffect(void);
+extern void SetUpPuzzleEffectRegirock(void);
+
+extern u8 GetCursorSelectionMonId(void);
+extern void FieldCallback_PrepareFadeInFromMenu(void);
+
+extern void IncrementGameStat(u8 statId);
+extern void PlaySE(u16 songNum);
+
+extern bool8 CanUseEscapeRopeOnCurrMap(void);
+extern void Overworld_ResetStateAfterFly(void);
+
+extern bool8 ShouldDoBrailleDigEffect(void);
+extern void DoBrailleDigEffect(void);
+extern void Task_UseDigEscapeRopeOnField(u8 taskId);
 
 extern struct MapPosition sFieldMovePosition;
 
