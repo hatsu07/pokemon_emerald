@@ -1,15 +1,4 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-
-typedef u8 bool8;
-typedef void (*TaskFunc)(u8);
-
-#define FALSE 0
-#define TRUE 1
+#include "task.h"
 
 #define FLAG_SYS_BRAILLE_DIG 0x08AF
 #define FLAG_SYS_REGIROCK_PUZZLE_COMPLETED 0x08B0
@@ -46,14 +35,6 @@ typedef void (*TaskFunc)(u8);
 #define PARTY_SIZE 6
 #define REGICE_REQUIRED_POSITION_COUNT 36
 
-struct TaskCompat {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct SaveBlock1BrailleCompat {
   s16 posX;
@@ -65,7 +46,6 @@ struct PokemonCompat {
   u8 raw[100];
 };
 
-extern struct TaskCompat gTasks[];
 extern struct SaveBlock1BrailleCompat *gSaveBlock1Ptr;
 extern struct PokemonCompat gPlayerParty[PARTY_SIZE];
 extern u8 gPlayerPartyCount;
@@ -88,8 +68,6 @@ extern void PlaySE(u16 songNum);
 extern u32 GetMonData(struct PokemonCompat *mon, s32 field, u8 *data);
 extern void CalculatePlayerPartyCount(void);
 
-extern u8 CreateTask(TaskFunc func, u8 priority);
-extern void DestroyTask(u8 taskId);
 extern void SetCameraPanningCallback(void *callback);
 extern void SetCameraPanning(s16 x, s16 y);
 extern void InstallCameraPanAheadCallback(void);
@@ -180,7 +158,7 @@ void DoSealedChamberShakingEffect2(void) {
 }
 
 void SealedChamberShakingEffect(u8 taskId) {
-  struct TaskCompat *task;
+  struct Task *task;
 
   task = &gTasks[taskId];
 

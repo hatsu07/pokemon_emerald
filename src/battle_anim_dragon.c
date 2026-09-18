@@ -1,14 +1,4 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-
-typedef u8 bool8;
-
-#define FALSE 0
-#define TRUE 1
+#include "task.h"
 
 #define B_SIDE_PLAYER 0
 #define ANIM_ATTACKER 0
@@ -28,7 +18,6 @@ typedef u8 bool8;
 
 struct SpriteCompat;
 typedef void (*SpriteCallback)(struct SpriteCompat *);
-typedef void (*TaskFunc)(u8);
 
 struct SpriteCompat {
   u8 raw00[0x1C];
@@ -45,14 +34,6 @@ struct SpriteCompat {
   u8 flagsRest : 5;
 };
 
-struct TaskCompat {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct ScanlineEffectParamsCompat {
   volatile u16 *dmaDest;
@@ -68,7 +49,6 @@ struct ScanlineEffectCompat {
   u8 state;
 };
 
-extern struct TaskCompat gTasks[];
 extern s16 gBattleAnimArgs[];
 extern u8 gBattleAnimAttacker;
 extern u8 gBattleAnimTarget;
@@ -115,7 +95,7 @@ void AnimDragonDanceOrb(struct SpriteCompat *sprite);
 void AnimDragonDanceOrb_Step(struct SpriteCompat *sprite);
 void AnimTask_DragonDanceWaver(u8 taskId);
 void AnimTask_DragonDanceWaver_Step(u8 taskId);
-void UpdateDragonDanceScanlineEffect(struct TaskCompat *task);
+void UpdateDragonDanceScanlineEffect(struct Task *task);
 void AnimOverheatFlame(struct SpriteCompat *sprite);
 
 void AnimOutrageFlame(struct SpriteCompat *sprite) {
@@ -256,7 +236,7 @@ void AnimDragonDanceOrb_Step(struct SpriteCompat *sprite) {
 
 void AnimTask_DragonDanceWaver(u8 taskId) {
   struct ScanlineEffectParamsCompat scanlineParams;
-  struct TaskCompat *task;
+  struct Task *task;
   u16 i;
   u8 y;
 
@@ -291,7 +271,7 @@ void AnimTask_DragonDanceWaver(u8 taskId) {
 }
 
 void AnimTask_DragonDanceWaver_Step(u8 taskId) {
-  struct TaskCompat *task;
+  struct Task *task;
 
   task = &gTasks[taskId];
 
@@ -331,7 +311,7 @@ void AnimTask_DragonDanceWaver_Step(u8 taskId) {
   }
 }
 
-void UpdateDragonDanceScanlineEffect(struct TaskCompat *task) {
+void UpdateDragonDanceScanlineEffect(struct Task *task) {
   u16 sineIndex;
   u16 i;
 

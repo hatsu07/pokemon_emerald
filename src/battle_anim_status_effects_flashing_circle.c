@@ -1,12 +1,4 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef u8 bool8;
-
-typedef void (*TaskFunc)(u8);
+#include "task.h"
 
 struct SpriteCompat;
 typedef void (*SpriteCallback)(struct SpriteCompat *);
@@ -28,14 +20,6 @@ struct SpriteCompat {
   u8 subpriority;
 };
 
-struct TaskCompat {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 #define RGB_RED 0x001F
 #define RGB_BLUE 0x7C00
@@ -44,15 +28,12 @@ struct TaskCompat {
 #define OBJ_PLTT_ID(n) (OBJ_PLTT_OFFSET + PLTT_ID(n))
 
 extern u8 gBattlerSpriteIds[];
-extern struct TaskCompat gTasks[];
 extern struct SpriteCompat gSprites[];
 
 extern const u8 gBattleAnimPicTable[];
 extern const u8 gBattleAnimPaletteTable[];
 extern const u8 gBattleAnimFlashingCircleImpactSpriteTemplate[];
 
-extern u8 CreateTask(TaskFunc func, u8 priority);
-extern void DestroyTask(u8 taskId);
 extern u8 CreateSprite(const void *template, s16 x, s16 y, u8 subpriority);
 extern void DestroySprite(struct SpriteCompat *sprite);
 extern void DestroySpriteAndFreeResources(struct SpriteCompat *sprite);

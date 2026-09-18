@@ -1,21 +1,7 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
+#include "task.h"
+
 typedef u16 bool16;
 
-typedef void (*TaskFunc)(u8);
-
-struct TaskCompat {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct BattleAnimationDataCompat {
   u16 animArg;
@@ -26,8 +12,6 @@ struct BattleSpritesDataCompat {
   struct BattleAnimationDataCompat *animationData;
 };
 
-#define FALSE 0
-#define TRUE 1
 
 #define STAT_ANIM_PAL_ATK 0
 #define STAT_ANIM_PAL_DEF 1
@@ -77,7 +61,6 @@ struct BattleSpritesDataCompat {
 
 extern struct BattleSpritesDataCompat *gBattleSpritesDataPtr;
 extern s16 gBattleAnimArgs[];
-extern struct TaskCompat gTasks[];
 
 extern void DestroyAnimVisualTask(u8 taskId);
 extern void InitStatsChangeAnimation(u8 taskId);

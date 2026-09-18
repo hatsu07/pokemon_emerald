@@ -1,14 +1,4 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-
-typedef u8 bool8;
-
-#define FALSE 0
-#define TRUE 1
+#include "task.h"
 
 #define LOCALID_PLAYER 0xFF
 #define LOCALID_TRUCK_BOX_TOP 1
@@ -57,16 +47,6 @@ typedef u8 bool8;
 
 #define CPU_FAST_FILL_512_HALFWORDS 0x01000100
 
-struct TaskCompat;
-typedef void (*TaskFunc)(u8);
-struct TaskCompat {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct WarpDataCompat {
   s8 mapGroup;
@@ -117,7 +97,6 @@ struct SpriteCompat {
   u8 raw3F[5];
 };
 
-extern struct TaskCompat gTasks[];
 extern struct SaveBlock1SceneCompat *gSaveBlock1Ptr;
 extern struct PaletteFadeCompat gPaletteFade;
 extern struct MainCompat gMain;
@@ -134,8 +113,6 @@ extern void gPriorityABattleAnimSpriteCallbackDummy(struct SpriteCompat *);
 
 extern s32 __modsi3(s32, s32);
 
-extern u8 CreateTask(TaskFunc func, u8 priority);
-extern void DestroyTask(u8 taskId);
 extern bool8 FuncIsActiveTask(TaskFunc func);
 
 extern void SetCameraPanning(s16 x, s16 y);

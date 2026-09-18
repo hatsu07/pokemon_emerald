@@ -1,19 +1,4 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-
-typedef u8 bool8;
-typedef void (*MainCallback)(void);
-typedef void (*TaskFunc)(u8);
-
-#define FALSE 0
-#define TRUE 1
-#define NULL ((void *)0)
+#include "task.h"
 
 #define FLAG_SYS_USE_FLASH 0x0888
 #define SE_M_REFLECT 0x00CF
@@ -46,14 +31,6 @@ typedef void (*TaskFunc)(u8);
 
 #define DMA3_REGS ((vu32 *)0x040000D4)
 
-struct TaskCompat {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct MapHeaderFlashCompat {
   u8 raw00[0x15];
@@ -78,7 +55,6 @@ extern MainCallback gFieldCallback2;
 extern MainCallback gPostMenuFieldCallback;
 extern struct MapHeaderFlashCompat gMapHeader;
 extern u32 gFieldEffectArguments[];
-extern struct TaskCompat gTasks[];
 extern struct MainFlashCompat gMain;
 
 extern const u8 EventScript_UseFlash[];
@@ -117,7 +93,6 @@ extern void ResetSpriteData(void);
 extern u8 GetLastUsedWarpMapType(void);
 extern u8 GetCurrentMapType(void);
 
-extern u8 CreateTask(TaskFunc func, u8 priority);
 extern void LZ77UnCompVram(const void *src, void *dest);
 extern void LoadPalette(const void *src, u16 offset, u16 size);
 

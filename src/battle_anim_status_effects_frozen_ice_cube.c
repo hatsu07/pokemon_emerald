@@ -1,12 +1,4 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef u8 bool8;
-
-typedef void (*TaskFunc)(u8);
+#include "task.h"
 
 struct SpriteCompat;
 typedef void (*SpriteCallback)(struct SpriteCompat *);
@@ -28,14 +20,6 @@ struct SpriteCompat {
   u8 subpriority;
 };
 
-struct TaskCompat {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 #define REG_OFFSET_BLDCNT 0x50
 #define REG_OFFSET_BLDALPHA 0x52
@@ -49,7 +33,6 @@ struct TaskCompat {
 #define OBJ_PLTT_OFFSET 0x100
 #define OBJ_PLTT_ID(n) (OBJ_PLTT_OFFSET + PLTT_ID(n))
 
-extern struct TaskCompat gTasks[];
 extern struct SpriteCompat gSprites[];
 extern u8 gBattleAnimTarget;
 extern u16 gPlttBufferFaded[];

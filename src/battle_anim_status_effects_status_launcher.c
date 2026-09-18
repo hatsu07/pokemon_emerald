@@ -1,22 +1,7 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef u8 bool8;
+#include "task.h"
 
-typedef void (*TaskFunc)(u8);
 typedef void (*AnimScriptCallback)(void);
 
-struct TaskCompat {
-  TaskFunc func;
-  u8 isActive;
-  u8 prev;
-  u8 next;
-  u8 priority;
-  s16 data[16];
-};
 
 struct HealthBoxDataCompat {
   u8 rawFlagsLow : 4;
@@ -32,20 +17,16 @@ struct BattleSpritesDataCompat {
   void *battleBars;
 };
 
-#define FALSE 0
 
 extern u8 gBattleAnimAttacker;
 extern u8 gBattleAnimTarget;
 extern const u8 gBattleAnims_StatusConditions[];
-extern struct TaskCompat gTasks[];
 extern AnimScriptCallback gAnimScriptCallback;
 extern u8 gAnimScriptActive;
 extern struct BattleSpritesDataCompat *gBattleSpritesDataPtr;
 
 extern void LaunchBattleAnimation(const void *const *anims, u8 animId,
                                   bool8 isMoveAnim);
-extern u8 CreateTask(TaskFunc func, u8 priority);
-extern void DestroyTask(u8 taskId);
 
 void Task_DoStatusAnimation(u8 taskId);
 
