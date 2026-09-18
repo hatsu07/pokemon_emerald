@@ -880,6 +880,18 @@ add_agbcc_module(EVENT_OBJECT_MOVEMENT_OFFSCREEN_SPRITE_VISIBILITY event_object_
 # END MATCHING AGBCC EVENT_OBJECT INIT_MOVEMENT_DELAY BATCH406
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT INIT_FIGURE8_SPRITE BATCH407
+add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_PREFIX event_object_movement_ground_effect_prefix
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_PREFIX
+    SYMBOL_SIZES
+        "GetAllGroundEffectFlags_OnSpawn=72"
+        "GetAllGroundEffectFlags_OnBeginStep=88"
+        "GetAllGroundEffectFlags_OnFinishStep=80"
+        "EventObjectUpdateMetatileBehaviors=40"
+        "GetGroundEffectFlags_Reflection=92"
+        "GetGroundEffectFlags_TallGrassOnSpawn=32"
+        "GetGroundEffectFlags_LongGrassOnSpawn=32"
+        "EventObjectMovement_GetGroundEffectFlags_LongGrassOnSpawn=32")
 add_agbcc_module(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_FLAG_HELPERS event_object_movement_ground_effect_flag_helpers SOURCE event_object_movement DEFINES EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_FLAG_HELPERS
     SYMBOL_SIZES
         "GetGroundEffectFlags_LongGrassOnBeginStep=32"

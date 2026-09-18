@@ -454,7 +454,7 @@ ${C_BUILD_DIR}/event_object_movement_acro_wheelie_in_place_pop.o(.text);
 ${C_BUILD_DIR}/event_object_movement_acro_wheelie_move_end.o(.text);
 ${C_BUILD_DIR}/event_object_movement_levitate_anim_visibility.o(.text);
 ${C_BUILD_DIR}/event_object_movement_offscreen_sprite_visibility.o(.text);
-${ASM_BUILD_DIR}/event_object_movement_after_init_movement_delay_before_ground_effect_flag_helpers.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_ground_effect_flag_helpers.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_ground_effect_jump_landing.o(.text);
+${C_BUILD_DIR}/event_object_movement_ground_effect_prefix.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_ground_effect_flag_helpers.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_ground_effect_jump_landing.o(.text);
 ${C_BUILD_DIR}/event_object_movement_reflection_helpers.o(.text);
 ${C_BUILD_DIR}/event_object_movement_ledge_jump.o(.text);
 ${C_BUILD_DIR}/event_object_movement_long_grass_zcoord.o(.text);

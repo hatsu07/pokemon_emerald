@@ -7203,6 +7203,180 @@ void UpdateEventObjSpriteVisibility(
         sprite->invisible = 1;
 }
 #endif /* EVENT_OBJECT_MOVEMENT_OFFSCREEN_SPRITE_VISIBILITY */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_PREFIX)
+
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef u8 bool8;
+
+#define FALSE 0
+#define TRUE  1
+
+#define GROUND_EFFECT_FLAG_TALL_GRASS_ON_SPAWN  (1u << 0)
+#define GROUND_EFFECT_FLAG_LONG_GRASS_ON_SPAWN  (1u << 1)
+#define GROUND_EFFECT_FLAG_LONG_GRASS_ON_MOVE   (1u << 2)
+
+struct GroundEffectPrefixObject
+{
+    u32 active:1;
+    u32 singleMovementActive:1;
+    u32 triggerGroundEffectsOnMove:1;
+    u32 triggerGroundEffectsOnStop:1;
+    u32 disableCoveringGroundEffects:1;
+    u32 landingJump:1;
+    u32 heldMovementActive:1;
+    u32 heldMovementFinished:1;
+
+    u32 frozen:1;
+    u32 facingDirectionLocked:1;
+    u32 disableAnim:1;
+    u32 enableAnim:1;
+    u32 inanimate:1;
+    u32 invisible:1;
+    u32 offScreen:1;
+    u32 trackedByCamera:1;
+
+    u32 isPlayer:1;
+    u32 hasReflection:1;
+    u32 inShortGrass:1;
+    u32 inShallowFlowingWater:1;
+    u32 inSandPile:1;
+    u32 inHotSprings:1;
+    u32 hasShadow:1;
+    u32 spriteAnimPausedBackup:1;
+
+    u32 spriteAffineAnimPausedBackup:1;
+    u32 disableJumpLandingGroundEffect:1;
+    u32 fixedPriority:1;
+    u32 hideReflection:1;
+    u32 fillerFlags:4;
+
+    u8 pad04[0x0C];
+    s16 currentX;
+    s16 currentY;
+    s16 previousX;
+    s16 previousY;
+    u8 pad18[6];
+    u8 currentMetatileBehavior;
+    u8 previousMetatileBehavior;
+};
+
+extern const u32 sReflectionGroundEffectFlags[2];
+
+extern u8 MapGridGetMetatileBehaviorAt(s16 x, s16 y);
+extern u8 EventObjectCheckForReflectiveSurface(struct GroundEffectPrefixObject *objEvent);
+extern bool8 MetatileBehavior_IsTallGrass(u8 metatileBehavior);
+extern bool8 MetatileBehavior_IsLongGrass_Duplicate(u8 metatileBehavior);
+
+extern void GetGroundEffectFlags_LongGrassOnBeginStep(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+extern void GetGroundEffectFlags_Tracks(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+extern void GetGroundEffectFlags_SandHeap(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+extern void GetGroundEffectFlags_ShallowFlowingWater(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+extern void GetGroundEffectFlags_Puddle(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+extern void GetGroundEffectFlags_Ripple(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+extern void GetGroundEffectFlags_ShortGrass(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+extern void GetGroundEffectFlags_HotSprings(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+extern void GetGroundEffectFlags_Seaweed(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+extern void GetGroundEffectFlags_JumpLanding(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+
+void EventObjectUpdateMetatileBehaviors(struct GroundEffectPrefixObject *objEvent);
+void GetGroundEffectFlags_Reflection(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+void GetGroundEffectFlags_TallGrassOnSpawn(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+void GetGroundEffectFlags_LongGrassOnSpawn(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+void EventObjectMovement_GetGroundEffectFlags_LongGrassOnSpawn(struct GroundEffectPrefixObject *objEvent, u32 *flags);
+
+void GetAllGroundEffectFlags_OnSpawn(struct GroundEffectPrefixObject *objEvent, u32 *flags)
+{
+    EventObjectUpdateMetatileBehaviors(objEvent);
+    GetGroundEffectFlags_Reflection(objEvent, flags);
+    GetGroundEffectFlags_TallGrassOnSpawn(objEvent, flags);
+    EventObjectMovement_GetGroundEffectFlags_LongGrassOnSpawn(objEvent, flags);
+    GetGroundEffectFlags_SandHeap(objEvent, flags);
+    GetGroundEffectFlags_ShallowFlowingWater(objEvent, flags);
+    GetGroundEffectFlags_ShortGrass(objEvent, flags);
+    GetGroundEffectFlags_HotSprings(objEvent, flags);
+}
+
+void GetAllGroundEffectFlags_OnBeginStep(struct GroundEffectPrefixObject *objEvent, u32 *flags)
+{
+    EventObjectUpdateMetatileBehaviors(objEvent);
+    GetGroundEffectFlags_Reflection(objEvent, flags);
+    GetGroundEffectFlags_LongGrassOnSpawn(objEvent, flags);
+    GetGroundEffectFlags_LongGrassOnBeginStep(objEvent, flags);
+    GetGroundEffectFlags_Tracks(objEvent, flags);
+    GetGroundEffectFlags_SandHeap(objEvent, flags);
+    GetGroundEffectFlags_ShallowFlowingWater(objEvent, flags);
+    GetGroundEffectFlags_Puddle(objEvent, flags);
+    GetGroundEffectFlags_ShortGrass(objEvent, flags);
+    GetGroundEffectFlags_HotSprings(objEvent, flags);
+}
+
+void GetAllGroundEffectFlags_OnFinishStep(struct GroundEffectPrefixObject *objEvent, u32 *flags)
+{
+    EventObjectUpdateMetatileBehaviors(objEvent);
+    GetGroundEffectFlags_ShallowFlowingWater(objEvent, flags);
+    GetGroundEffectFlags_SandHeap(objEvent, flags);
+    GetGroundEffectFlags_Puddle(objEvent, flags);
+    GetGroundEffectFlags_Ripple(objEvent, flags);
+    GetGroundEffectFlags_ShortGrass(objEvent, flags);
+    GetGroundEffectFlags_HotSprings(objEvent, flags);
+    GetGroundEffectFlags_Seaweed(objEvent, flags);
+    GetGroundEffectFlags_JumpLanding(objEvent, flags);
+}
+
+void EventObjectUpdateMetatileBehaviors(struct GroundEffectPrefixObject *objEvent)
+{
+    objEvent->previousMetatileBehavior =
+        MapGridGetMetatileBehaviorAt(objEvent->previousX, objEvent->previousY);
+    objEvent->currentMetatileBehavior =
+        MapGridGetMetatileBehaviorAt(objEvent->currentX, objEvent->currentY);
+}
+
+void GetGroundEffectFlags_Reflection(struct GroundEffectPrefixObject *objEvent, u32 *flags)
+{
+    u32 reflectionFlags[2];
+    u32 secondReflectionFlag = sReflectionGroundEffectFlags[1];
+    u8 reflectionType;
+
+    reflectionFlags[0] = sReflectionGroundEffectFlags[0];
+    reflectionFlags[1] = secondReflectionFlag;
+    reflectionType = EventObjectCheckForReflectiveSurface(objEvent);
+
+    if (reflectionType)
+    {
+        if (!objEvent->hasReflection)
+        {
+            objEvent->hasReflection++;
+            *flags |= reflectionFlags[reflectionType - 1];
+        }
+    }
+    else
+    {
+        objEvent->hasReflection = FALSE;
+    }
+}
+
+void GetGroundEffectFlags_TallGrassOnSpawn(struct GroundEffectPrefixObject *objEvent, u32 *flags)
+{
+    if (MetatileBehavior_IsTallGrass(objEvent->currentMetatileBehavior))
+        *flags |= GROUND_EFFECT_FLAG_TALL_GRASS_ON_SPAWN;
+}
+
+void GetGroundEffectFlags_LongGrassOnSpawn(struct GroundEffectPrefixObject *objEvent, u32 *flags)
+{
+    if (MetatileBehavior_IsTallGrass(objEvent->currentMetatileBehavior))
+        *flags |= GROUND_EFFECT_FLAG_LONG_GRASS_ON_SPAWN;
+}
+
+void EventObjectMovement_GetGroundEffectFlags_LongGrassOnSpawn(struct GroundEffectPrefixObject *objEvent, u32 *flags)
+{
+    if (MetatileBehavior_IsLongGrass_Duplicate(objEvent->currentMetatileBehavior))
+        *flags |= GROUND_EFFECT_FLAG_LONG_GRASS_ON_MOVE;
+}
+
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_PREFIX */
+
 #if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_FLAG_HELPERS)
 // 基本型定義
 typedef unsigned char u8;
