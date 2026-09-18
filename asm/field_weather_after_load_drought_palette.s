@@ -2,38 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start LoadDroughtWeatherPalettes
-LoadDroughtWeatherPalettes:
-	push {r4, lr}
-	ldr r1, _080AB8C8
-	ldr r0, _080AB8CC
-	adds r4, r1, r0
-	movs r0, #0
-	ldrsb r0, [r4, r0]
-	cmp r0, #0x1f
-	bgt _080AB8D4
-	ldr r0, _080AB8D0
-	adds r1, r1, r0
-	adds r0, r4, #0
-	bl LoadDroughtWeatherPalette
-	movs r0, #0
-	ldrsb r0, [r4, r0]
-	cmp r0, #0x1f
-	bgt _080AB8D4
-	movs r0, #1
-	b _080AB8D6
-	.align 2, 0
-_080AB8C8: .4byte gWeather
-_080AB8CC: .4byte 0x0000074D
-_080AB8D0: .4byte 0x0000074E
-_080AB8D4:
-	movs r0, #0
-_080AB8D6:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end LoadDroughtWeatherPalettes
-
 	thumb_func_start SetDroughtColorMap
 SetDroughtColorMap:
 	push {lr}
