@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "compressed_sprite_palette.h"
 #include "sprite_palette_void.h"
 
 typedef u32 bool32;
@@ -70,10 +71,6 @@ struct Sprite {
 };
 
 
-struct CompressedSpritePalette {
-  const void *data;
-  u16 tag;
-};
 
 struct CompressedTilesPal {
   const u32 *tiles;

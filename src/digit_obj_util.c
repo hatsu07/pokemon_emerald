@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "compressed_sprite_sheet.h"
 #include "sprite_palette_u16.h"
 
 typedef unsigned short bool16;
@@ -9,11 +10,6 @@ typedef unsigned int bool32;
 #define CPU_SET_SRC_FIXED (1 << 24)
 #define CPU_SET_16BIT 0
 
-struct CompressedSpriteSheet {
-  const u32 *data;
-  u16 size;
-  u16 tag;
-};
 
 
 struct DigitObjUtilTemplate {

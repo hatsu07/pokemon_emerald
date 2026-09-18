@@ -1,4 +1,6 @@
 #include "sprite.h"
+#include "compressed_sprite_sheet.h"
+#include "compressed_sprite_palette.h"
 #include "sprite_palette_void.h"
 
 #define NUM_SPECIES 412
@@ -15,17 +17,8 @@
     (((personality) & 0x00000300) >> 6) | ((personality) & 0x00000003)) %      \
    28)
 
-struct CompressedSpriteSheet {
-  const u32 *data;
-  u16 size;
-  u16 tag;
-};
 
 
-struct CompressedSpritePalette {
-  const u32 *data;
-  u16 tag;
-};
 
 
 extern u8 gDecompressionBuffer[];
