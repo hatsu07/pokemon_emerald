@@ -173,12 +173,12 @@
 詳細な環境構築手順は [INSTALL.md](INSTALL.md) を参照してください。
 
 ```sh
-# 日本版ROMを baserom.gba として配置したうえで
+# baserom.gba は通常ビルドには不要（手動照合・tools/dev の抽出・検証時のみ使用）
 # このワークスペースでは Docker 上のビルド環境を使う
 docker run --rm \
   -v "$PWD:$PWD" \
   -w "$PWD" \
-  pokeemerald-jp-build-opt-tools-check-opt-tools-check \
+  pokeemerald-jp-build-opt-tools-check \
   sh -lc 'cmake -S . -B build && cmake --build build --target compare -j"$(nproc)"'
 ```
 

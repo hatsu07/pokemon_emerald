@@ -34,11 +34,11 @@
 ## script_data セクション（data/event_scripts.s）
 
 `data/event_scripts.s` は ROM 内のイベントスクリプトと文字列データを定義するセクションです。
-多くのデータは現在も `.incbin "baserom.gba"` による生バイナリ取り込みですが、
-一部のテキストと map script は `.include` によって `.string` や event script macro 形式で編集可能になっています。
+現在の tracked source には `.incbin "baserom.gba"` による直接取り込みは残っておらず、
+テキストや map script は `.include`、`.string`、event script macro、構造化データとしてビルドされます。
 map 別に semanticize 済みのソースは主に `data/generated/event_scripts/maps/<Map>/` にあります。
 
-### incbin ブロック一覧
+### 旧 incbin ブロック一覧（移行履歴）
 
 以下は `data/event_scripts.s` に定義されたブロックの一覧です。
 「テキストか」列はそのブロックに編集可能な日本語テキストが含まれる可能性があることを示します。

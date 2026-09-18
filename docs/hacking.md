@@ -11,10 +11,10 @@ ROM一致を保ちながら段階的に semanticize します。
 
 ## クイックスタート
 
-1. リポジトリ直下に日本版ROMを `baserom.gba` として置く
-2. ツールが未ビルドなら `tools/build_deps/build_tools.sh`
-3. ソースを編集する
-4. ビルドする
+1. ツールが未ビルドなら `tools/build_deps/build_tools.sh`
+2. ソースを編集する
+3. ビルドする
+4. 手動の byte-for-byte 比較や `tools/dev/` の抽出・検証が必要な場合だけ `baserom.gba` を用意する
 
 ```sh
 cmake -S . -B build
@@ -139,7 +139,7 @@ build/pokeemerald_jp.gba
 | `tools/dev/legacy_split/funcmap_jp.txt` | 関数名↔アドレス対応 | 旧分割ツール用の解析補助 |
 | `tools/build_deps/` | preproc / as / ld / gbafix など | リポジトリ同梱のビルド依存 |
 | `tools/dev/` | 抽出・検証・移行用ツール | 単発調査や手動作業用 |
-| `baserom.gba` | オリジナルROM（配布しない） | `.incbin` の元データ |
+| `baserom.gba` | オリジナルROM（配布しない・任意） | 手動 byte compare / `tools/dev/` の抽出・検証用。通常ビルド入力ではない |
 | `build/pokeemerald_jp.gba` | ビルド成果物 | エミュレータで起動するROM |
 
 ---
@@ -252,8 +252,8 @@ Phase 3 で C・JSON・Porymap 連携を目指します。
    `.4byte 0x08xxxxxx` のまま長さを変えると参照が壊れる。`gText_*` のようにラベル参照にする。
 4. **1箇所ずつビルドしてエミュレータ確認**  
    特にオープニング・ダイアログ・戦闘開始など。
-5. **ROMは自分で用意する**  
-   `baserom.gba` は配布しません。
+5. **原作ROMを使う場合は自分で用意する**
+   `baserom.gba` は配布しません。通常の CMake ビルドには不要です。
 
 ---
 
@@ -294,6 +294,8 @@ Phase 3 で C・JSON・Porymap 連携を目指します。
 | テキスト参照元 | 現在は repo 内の `data/text/maps/littleroot_town.inc` と `data/event_scripts.s` |
 
 `0x081E27F7` ブロックは以下のように分割済み：
+
+> **移行履歴:** 以下の `.incbin baserom.gba` は、テキスト semanticization を進めていた時点の旧構成例です。現在の通常ビルドは `baserom.gba` を入力にしません。
 
 ```
 .incbin baserom.gba, 0x1e27f7, 0x1d35  ← 手前
@@ -371,7 +373,7 @@ preproc のバイト出力と ROM のバイト列を比較して一致を確認�
 
 ### ステップ 3: incbin ブロックを分割する
 
-例（ミシロタウン3テキストの場合）：
+過去の移行例（ミシロタウン3テキストの場合）：
 
 ```
 # 変更前

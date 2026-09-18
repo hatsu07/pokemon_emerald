@@ -40,7 +40,7 @@ docker build \
   -t pokeemerald-jp-build-opt-tools-check .
 ```
 
-以降のビルドは、リポジトリ直下に `baserom.gba` を置いた状態で実行します。
+通常の CMake 構成・ビルド・`compare` ターゲットには `baserom.gba` は不要です。`baserom.gba` は、手動の byte-for-byte 比較や `tools/dev/` の抽出・検証ツールを使う場合にのみ用意してください。
 
 ```sh
 docker run --rm \
@@ -88,13 +88,13 @@ git clone <リポジトリURL>
 cd pokeemerald-jp
 ```
 
-### 2. 日本版ROMの準備
+### 2. 日本版ROMの準備（任意: 手動照合・抽出用）
 
-日本版『ポケットモンスター エメラルド』のROMファイルをリポジトリルートに `baserom.gba` として配置します。
+手動の byte-for-byte 比較や `tools/dev/` の抽出・検証ツールを使う場合は、日本版『ポケットモンスター エメラルド』のROMファイルをリポジトリルートに `baserom.gba` として配置します。
 
 **注意**: ROMファイルは著作権保護のため配布しません。自身で所有する日本版ROMを使用してください。
 
-正しいROMであることを確認するには、以下のSHA-1ハッシュと照合します：
+`baserom.gba` を使う場合は、正しいROMであることを以下のSHA-1ハッシュと照合します：
 
 ```sh
 sha1sum baserom.gba
@@ -202,7 +202,7 @@ cmake --build build --parallel
 
 ### SHA-1 が一致しない場合
 
-1. `baserom.gba` が正しいROMかを確認
+1. `cmake --build build --target compare` の結果と、生成ROMの期待 SHA-1 を確認
 2. テキスト等を編集している場合は、編集内容がバイト数を超えていないか確認
 3. `cmake --build build --parallel` で再ビルド
 
