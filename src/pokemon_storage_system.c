@@ -1,4 +1,5 @@
 typedef unsigned char u8;
+#include "pokemon_compat.h"
 #include "palette_fade_byte7.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -8,15 +9,12 @@ typedef signed int s32;
 typedef signed short s16;
 typedef signed char s8;
 
-struct Pokemon {
-  u8 data[100];
-};
 
 #define POKEMON_STORAGE_BOX_CAPACITY 30
 #define BOX_MON_DATA_SPECIES 11
 
 u32 GetBoxMonDataAt(u8 boxId, u8 monPosition, s32 field);
-u32 GetMonData(struct Pokemon *mon, s32 field);
+u32 GetMonData(struct PokemonCompat *mon, s32 field);
 u8 *StringCopy(u8 *dest, const u8 *src);
 void CpuSet(const void *src, void *dest, u32 control);
 #define REG_BASE (0x4 << 24)
@@ -230,7 +228,7 @@ extern u8 sStoragePcPreviousOption;
 #define tNextOption data[3]
 #define tWindowId data[15]
 
-extern struct Pokemon gPlayerParty[6];
+extern struct PokemonCompat gPlayerParty[6];
 extern u16 gSpecialVar_0x8004;
 
 u8 CountMonsInBox(u8 boxId) {
@@ -261,7 +259,7 @@ u8 CountPartyNonEggMons(void) {
   u16 count;
 
   for (i = 0, count = 0; i < 6; i++) {
-    struct Pokemon *mon = &gPlayerParty[i];
+    struct PokemonCompat *mon = &gPlayerParty[i];
 
     if (GetMonData(mon, 11) != 0 && GetMonData(mon, 45) == 0)
       count++;
@@ -276,7 +274,7 @@ u8 CountPartyAliveNonEggMonsExcept(u8 ignoredSlot) {
 
   for (i = 0, count = 0; i < 6; i++) {
     if (i != ignoredSlot) {
-      struct Pokemon *mon = &gPlayerParty[i];
+      struct PokemonCompat *mon = &gPlayerParty[i];
 
       if (GetMonData(mon, 11) != 0 && GetMonData(mon, 45) == 0 &&
           GetMonData(mon, 57) != 0)

@@ -1,5 +1,6 @@
 typedef signed char s8;
 typedef unsigned char u8;
+#include "pokemon_compat.h"
 typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
@@ -10,7 +11,6 @@ typedef u32 bool32;
 #define TRUE 1
 
 #define PARTY_SIZE 6
-#define POKEMON_SIZE 100
 
 #define MON_DATA_SANITY_IS_EGG 6
 #define MON_DATA_SPECIES 11
@@ -20,16 +20,13 @@ typedef u32 bool32;
 #define SAVE_BLOCK1_GIFT_RIBBONS_OFFSET 0x31A8
 #define FLAG_SYS_RIBBON_GET 0x089B
 
-struct Pokemon {
-  u8 raw[POKEMON_SIZE];
-};
 
-extern struct Pokemon gPlayerParty[PARTY_SIZE];
+extern struct PokemonCompat gPlayerParty[PARTY_SIZE];
 extern u8 *gSaveBlock1Ptr;
 extern const u8 sGiftRibbonsMonDataIds[7];
 
 extern u32 GetMonData();
-extern void SetMonData(struct Pokemon *pokemon, s32 field, const void *data);
+extern void SetMonData(struct PokemonCompat *pokemon, s32 field, const void *data);
 extern void FlagSet(u16 flag);
 extern void *memcpy(void *dest, const void *src, unsigned long size);
 
@@ -47,7 +44,7 @@ void GiveGiftRibbonToParty(u8 index, u8 ribbonId) {
     giftRibbons[index] = ribbonId;
 
     for (i = 0; i < PARTY_SIZE; i++) {
-      struct Pokemon *mon = &gPlayerParty[i];
+      struct PokemonCompat *mon = &gPlayerParty[i];
 
       if (GetMonData(mon, MON_DATA_SPECIES) != 0 &&
           GetMonData(mon, MON_DATA_SANITY_IS_EGG) == 0) {

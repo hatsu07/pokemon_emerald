@@ -1,5 +1,6 @@
 typedef signed char s8;
 typedef unsigned char u8;
+#include "pokemon_compat.h"
 typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
@@ -11,7 +12,6 @@ typedef u32 bool32;
 #define TRUE 1
 
 #define PARTY_SIZE 6
-#define POKEMON_SIZE 100
 #define SPECIES_NAME_LENGTH 6
 
 #define MON_DATA_PERSONALITY 0x00
@@ -41,9 +41,6 @@ typedef u32 bool32;
 
 #define STR_CONV_MODE_LEFT_ALIGN 0
 
-struct Pokemon {
-  u8 raw[POKEMON_SIZE];
-};
 
 struct BigMonSizeEntry {
   u16 base;
@@ -57,7 +54,7 @@ struct SaveBlock2Compat {
   u8 playerName[8];
 };
 
-extern struct Pokemon gPlayerParty[PARTY_SIZE];
+extern struct PokemonCompat gPlayerParty[PARTY_SIZE];
 extern u16 gSpecialVar_Result;
 extern u8 gStringVar1[];
 extern u8 gStringVar2[];
@@ -78,7 +75,7 @@ extern void *memcpy(void *dest, const void *src, unsigned long size);
 extern void VarSet(u16 id, u16 value);
 extern u16 *GetVarPointer(u16 id);
 
-u32 GetMonSizeHash(struct Pokemon *pokemon);
+u32 GetMonSizeHash(struct PokemonCompat *pokemon);
 u8 TranslateBigMonSizeTableIndex(u16 value);
 u32 GetMonSize(u16 species, u16 sizeParams);
 void FormatMonSizeRecord(u8 *string, u32 size);
@@ -91,7 +88,7 @@ void InitLotadSizeRecord(void);
 void GetLotadSizeRecordInfo(void);
 void CompareLotadSize(void);
 
-u32 GetMonSizeHash(struct Pokemon *pokemon) {
+u32 GetMonSizeHash(struct PokemonCompat *pokemon) {
   u16 personality = GetMonData(pokemon, MON_DATA_PERSONALITY);
   u16 hpIV = GetMonData(pokemon, MON_DATA_HP_IV) & 0xF;
   u16 attackIV = GetMonData(pokemon, MON_DATA_ATK_IV) & 0xF;
@@ -149,7 +146,7 @@ u8 CompareMonSize(u16 species, u16 *sizeRecord) {
   if (gSpecialVar_Result == PARTY_NOTHING_CHOSEN) {
     return COMPARE_SIZE_NONE;
   } else {
-    struct Pokemon *pokemon = &gPlayerParty[gSpecialVar_Result];
+    struct PokemonCompat *pokemon = &gPlayerParty[gSpecialVar_Result];
 
     if (GetMonData(pokemon, MON_DATA_IS_EGG) == TRUE ||
         GetMonData(pokemon, MON_DATA_SPECIES) != species) {

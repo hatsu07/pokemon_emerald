@@ -1,4 +1,5 @@
 typedef unsigned char u8;
+#include "pokemon_compat.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -14,9 +15,6 @@ typedef unsigned int u32;
 #define VAR_POKELOT_RND1 0x404B
 #define VAR_POKELOT_RND2 0x404C
 
-struct Pokemon {
-  u8 raw[0x64];
-};
 struct BoxPokemon {
   u8 raw[0x50];
 };
@@ -32,7 +30,7 @@ extern u32 GetMonData();
 extern u32 GetBoxMonData();
 extern void StringGetEnd10(u8 *str);
 
-extern struct Pokemon gPlayerParty[PARTY_SIZE];
+extern struct PokemonCompat gPlayerParty[PARTY_SIZE];
 extern struct PokemonStorage *gPokemonStoragePtr;
 extern u16 gSpecialVar_Result;
 extern u16 gSpecialVar_0x8004;
@@ -76,7 +74,7 @@ void PickLotteryCornerTicket(void) {
   box = 0;
 
   for (i = 0; i < PARTY_SIZE; i++) {
-    struct Pokemon *mon = &gPlayerParty[i];
+    struct PokemonCompat *mon = &gPlayerParty[i];
     if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE) {
       if (!GetMonData(mon, MON_DATA_IS_EGG)) {
         u32 otId = GetMonData(mon, MON_DATA_OT_ID);

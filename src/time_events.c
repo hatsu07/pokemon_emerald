@@ -1,5 +1,6 @@
 typedef signed char s8;
 typedef unsigned char u8;
+#include "pokemon_compat.h"
 typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
@@ -15,12 +16,9 @@ typedef unsigned int u32;
 #define VAR_BIRCH_STATE 0x4049
 #define FLAG_SYS_SHOAL_TIDE 0x089A
 
-struct PokemonJP {
-  u8 data[100];
-};
 
 
-extern struct PokemonJP gPlayerParty[PARTY_SIZE];
+extern struct PokemonCompat gPlayerParty[PARTY_SIZE];
 extern struct Time gLocalTime;
 extern const u8 sShoalTideByHour[24];
 
@@ -30,7 +28,7 @@ u16 VarGet(u16 id);
 void VarSet(u16 id, u16 value);
 u16 *GetVarPointer(u16 id);
 u16 Random(void);
-u32 GetMonData(struct PokemonJP *mon, s32 field);
+u32 GetMonData(struct PokemonCompat *mon, s32 field);
 u8 GetLastUsedWarpMapType(void);
 u8 IsMapTypeOutdoors(u8 mapType);
 void RtcCalcLocalTime(void);
@@ -70,7 +68,7 @@ u8 IsMirageIslandPresent(void) {
   s32 i;
 
   for (i = 0; i < PARTY_SIZE; i++) {
-    struct PokemonJP *mon = &gPlayerParty[i];
+    struct PokemonCompat *mon = &gPlayerParty[i];
     if (GetMonData(mon, 11) != 0 && (GetMonData(mon, 0) & 0xFFFF) == rnd)
       return TRUE;
   }

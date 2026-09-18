@@ -1,8 +1,6 @@
 #include "task.h"
+#include "pokemon_compat.h"
 
-struct Pokemon {
-  u8 raw[0x64];
-};
 
 struct ContestPokemon {
   u8 raw00[0x2C];
@@ -14,7 +12,7 @@ struct ContestPokemon {
 typedef char AssertTaskSize[(sizeof(struct Task) == 0x28) ? 1 : -1];
 typedef char
     AssertTaskDataOffset[(((u32) & ((struct Task *)0)->data) == 0x08) ? 1 : -1];
-typedef char AssertPokemonSize[(sizeof(struct Pokemon) == 0x64) ? 1 : -1];
+typedef char AssertPokemonSize[(sizeof(struct PokemonCompat) == 0x64) ? 1 : -1];
 typedef char
     AssertContestPokemonSize[(sizeof(struct ContestPokemon) == 0x40) ? 1 : -1];
 typedef char AssertContestHighestRankOffset
@@ -38,7 +36,7 @@ typedef char AssertContestGameClearedOffset
 
 #define FLAG_SYS_GAME_CLEAR 0x864
 
-extern struct Pokemon gPlayerParty[];
+extern struct PokemonCompat gPlayerParty[];
 extern struct ContestPokemon gContestMons[];
 extern u8 gContestMonPartyIndex;
 extern u8 gContestPlayerMonIndex;
@@ -63,7 +61,7 @@ extern u8 LinkContest_GetLeaderIndex(u8 *);
 extern void SetLinkAIContestants(u8, u8, u32);
 extern void CalculateRound1Points(u8);
 extern void SortContestants(bool8);
-extern u32 GetMonData(struct Pokemon *, s32);
+extern u32 GetMonData(struct PokemonCompat *, s32);
 extern bool8 FlagGet(u16);
 
 extern void *memcpy(void *, const void *, unsigned long);
