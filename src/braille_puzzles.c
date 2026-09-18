@@ -1,4 +1,5 @@
 #include "task.h"
+#include "pokemon_compat.h"
 
 #define FLAG_SYS_BRAILLE_DIG 0x08AF
 #define FLAG_SYS_REGIROCK_PUZZLE_COMPLETED 0x08B0
@@ -42,9 +43,6 @@ struct SaveBlock1BrailleCompat {
   u16 mapId;
 };
 
-struct PokemonCompat {
-  u8 raw[100];
-};
 
 extern struct SaveBlock1BrailleCompat *gSaveBlock1Ptr;
 extern struct PokemonCompat gPlayerParty[PARTY_SIZE];

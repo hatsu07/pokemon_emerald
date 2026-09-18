@@ -2,6 +2,7 @@
 #include "sprite_palette_u16.h"
 
 #include "task.h"
+#include "pokemon_compat.h"
 #include "palette_util.h"
 
 typedef float f32;
@@ -181,9 +182,6 @@ struct MainCompat {
   u8 state;
 };
 
-struct PokemonCompat {
-  u8 raw[100];
-};
 
 extern struct Roulette *sRoulette;
 extern u8 sRouletteTextWindowId;

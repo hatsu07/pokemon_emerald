@@ -5,6 +5,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
+#include "pokemon_compat.h"
 
 #include "sprite_template_opaque.h"
 
@@ -54,9 +55,6 @@ struct BgCntCompat {
 };
 typedef volatile struct BgCntCompat vBgCntCompat;
 
-struct PokemonCompat {
-  u8 raw[100];
-};
 
 struct PaletteFadeCompat {
   u8 raw00[8];
