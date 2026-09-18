@@ -4,6 +4,7 @@
 #include "sprite_palette_void.h"
 
 #include "task.h"
+#include "pokemon_compat.h"
 #include "compressed_sprite_sheet.h"
 #include "compressed_sprite_palette.h"
 
@@ -215,12 +216,9 @@ extern void LZ77UnCompWram(const void *src, void *dest);
 extern void UpdatePaletteFade(void);
 extern void RunTasks(void);
 
-struct EvolutionPokemonCompat {
-  u8 raw[100];
-};
 
-extern struct EvolutionPokemonCompat gPlayerParty[];
-extern void EvolutionScene(struct EvolutionPokemonCompat *mon,
+extern struct PokemonCompat gPlayerParty[];
+extern void EvolutionScene(struct PokemonCompat *mon,
                            u16 postEvoSpecies, u8 canStopEvo, u8 partyId);
 extern void SetMainCallback2(void (*callback)(void));
 
@@ -266,10 +264,10 @@ extern void RestoreBgAfterAnim(void);
 extern u8 IsCryFinished();
 extern void PlayBGM();
 extern void
-EvolutionRenameMonIfDefaultNickname(struct EvolutionPokemonCompat *mon,
+EvolutionRenameMonIfDefaultNickname(struct PokemonCompat *mon,
                                     u16 oldSpecies, u16 newSpecies);
 extern void IncrementGameStat();
-extern u16 MonTryLearningNewMove(struct EvolutionPokemonCompat *mon,
+extern u16 MonTryLearningNewMove(struct PokemonCompat *mon,
                                  u8 firstMove);
 extern void StopMapMusic();
 extern void Overworld_PlaySpecialMapMusic();
@@ -283,13 +281,13 @@ extern void HandleBattleWindow();
 extern void BattleCreateYesNoCursorAt();
 extern void BattleDestroyYesNoCursorAt();
 extern void
-ShowSelectMovePokemonSummaryScreen(struct EvolutionPokemonCompat *mons,
+ShowSelectMovePokemonSummaryScreen(struct PokemonCompat *mons,
                                    u8 monIndex, u8 maxMonIndex,
                                    void (*callback)(void), u16 newMove);
 extern u8 GetMoveSlotToReplace();
 extern s32 IsHMMove2(u16 move);
-extern void RemoveMonPPBonus(struct EvolutionPokemonCompat *mon, u8 moveIndex);
-extern void SetMonMoveSlot(struct EvolutionPokemonCompat *mon, u16 move,
+extern void RemoveMonPPBonus(struct PokemonCompat *mon, u8 moveIndex);
+extern void SetMonMoveSlot(struct PokemonCompat *mon, u16 move,
                            u8 slot);
 extern void DrawTextOnTradeWindow();
 extern void PlayCry1(u16 species, u8 pan);
@@ -394,9 +392,9 @@ struct EvolutionEntryCompat {
 extern struct EvolutionEntryCompat gEvolutionTable_None[][5];
 extern u8 gPlayerPartyCount;
 extern void CopyMon(void *dest, void *src, u32 size);
-extern void SetMonData(struct EvolutionPokemonCompat *mon, s32 field,
+extern void SetMonData(struct PokemonCompat *mon, s32 field,
                        const void *data);
-extern void CalculateMonStats(struct EvolutionPokemonCompat *mon);
+extern void CalculateMonStats(struct PokemonCompat *mon);
 extern u8 CalculatePlayerPartyCount(void);
 extern u16 HoennToNationalOrder(u16 species);
 extern u8 GetSetPokedexFlag(u16 nationalNum, u8 mode);
@@ -1063,7 +1061,7 @@ void CB2_BeginEvolutionScene(void) {
 }
 
 void Task_BeginEvolutionScene(u8 taskId) {
-  struct EvolutionPokemonCompat *mon = 0;
+  struct PokemonCompat *mon = 0;
 
   switch (gTasks[taskId].data[0]) {
   case 0:
@@ -1088,7 +1086,7 @@ void Task_BeginEvolutionScene(u8 taskId) {
   }
 }
 
-void BeginEvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies,
+void BeginEvolutionScene(struct PokemonCompat *mon, u16 postEvoSpecies,
                          u8 canStopEvo, u8 partyId) {
   u8 taskId = CreateTask(Task_BeginEvolutionScene, 0);
 
@@ -1099,7 +1097,7 @@ void BeginEvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies,
   SetMainCallback2(CB2_BeginEvolutionScene);
 }
 
-void EvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies,
+void EvolutionScene(struct PokemonCompat *mon, u16 postEvoSpecies,
                     u8 canStopEvo, u8 partyId) {
   u8 name[20];
   u16 currSpecies;
@@ -1208,7 +1206,7 @@ void EvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies,
 }
 
 void CB2_EvolutionSceneLoadGraphics(void) {
-  struct EvolutionPokemonCompat *mon;
+  struct PokemonCompat *mon;
   u16 postEvoSpecies;
   u32 trainerId, personality;
   const struct CompressedSpritePalette *pokePal;
@@ -1296,7 +1294,7 @@ extern struct EvolutionMainStateCompat gEvolutionMainState asm("gMain");
 #define EVOLUTION_MAIN_STATE gEvolutionMainState.state
 
 void CB2_TradeEvolutionSceneLoadGraphics(void) {
-  struct EvolutionPokemonCompat *mon;
+  struct PokemonCompat *mon;
   u16 postEvoSpecies;
   u32 trainerId, personality;
   const struct CompressedSpritePalette *pokePal;
@@ -1377,7 +1375,7 @@ void CB2_TradeEvolutionSceneLoadGraphics(void) {
   }
 }
 
-void TradeEvolutionScene(struct EvolutionPokemonCompat *mon, u16 postEvoSpecies,
+void TradeEvolutionScene(struct PokemonCompat *mon, u16 postEvoSpecies,
                          u8 preEvoSpriteId, u8 partyId) {
   u8 name[20];
   u16 currSpecies;
@@ -1455,14 +1453,14 @@ void CB2_TradeEvolutionSceneUpdate(void) {
   RunTasks();
 }
 
-void CreateShedinja(u16 preEvoSpecies, struct EvolutionPokemonCompat *mon) {
+void CreateShedinja(u16 preEvoSpecies, struct PokemonCompat *mon) {
   u32 data = 0;
   s32 i;
 
   if (gEvolutionTable_None[preEvoSpecies][0].method == 13 &&
       gPlayerPartyCount < 6) {
     CopyMon(&gPlayerParty[gPlayerPartyCount], mon,
-            sizeof(struct EvolutionPokemonCompat));
+            sizeof(struct PokemonCompat));
 
     SetMonData(&gPlayerParty[gPlayerPartyCount], 11,
                &gEvolutionTable_None[preEvoSpecies][1].targetSpecies);
@@ -1510,7 +1508,7 @@ void CreateShedinja(u16 preEvoSpecies, struct EvolutionPokemonCompat *mon) {
 
 void Task_EvolutionScene(u8 taskId) {
   u32 var;
-  struct EvolutionPokemonCompat *mon =
+  struct PokemonCompat *mon =
       &gPlayerParty[gTasks[taskId].EVO_TASK_PARTY_ID];
 
   if (EVOLUTION_MAIN_STATE || 1) {
@@ -1907,7 +1905,7 @@ extern struct EvolutionTradeTextFlagsCompat
 
 void Task_TradeEvolutionScene(u8 taskId) {
   u32 var = 0;
-  struct EvolutionPokemonCompat *mon =
+  struct PokemonCompat *mon =
       &gPlayerParty[gTasks[taskId].TRADE_EVO_TASK_PARTY_ID];
 
   switch (gTasks[taskId].TRADE_EVO_TASK_STATE) {
