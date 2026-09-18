@@ -1,12 +1,8 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
+#include "global.h"
+#include "palette_util.h"
+
 typedef signed long long s64;
 typedef unsigned long long u64;
-typedef u8 bool8;
 typedef u16 bool16;
 typedef u32 bool32;
 
@@ -43,61 +39,6 @@ struct PaletteFadeControl {
   u8 deltaY : 4;
 };
 
-struct PulseBlendSettings {
-  u16 blendColor;
-  u16 paletteOffset;
-  u8 numColors;
-  u8 delay;
-  u8 numFadeCycles;
-  s8 maxBlendCoeff : 4;
-  s8 fadeType : 2;
-  s8 restorePaletteOnUnload : 1;
-  s8 unk7_7 : 1;
-};
-
-struct PulseBlendPalette {
-  u8 paletteSelector;
-  u8 blendCoeff : 4;
-  u8 fadeDirection : 1;
-  s8 unk1_5 : 1;
-  s8 available : 1;
-  u32 inUse : 1;
-  u8 delayCounter;
-  u8 fadeCycleCounter;
-  struct PulseBlendSettings pulseBlendSettings;
-};
-
-struct PulseBlend {
-  u16 usedPulseBlendPalettes;
-  struct PulseBlendPalette pulseBlendPalettes[16];
-};
-
-struct RouletteFlashSettings {
-  u16 color;
-  u16 paletteOffset;
-  u8 numColors;
-  u8 delay;
-  s8 unk6;
-  s8 numFadeCycles : 5;
-  s8 unk7_5 : 2;
-  s8 colorDeltaDir : 1;
-};
-
-struct RouletteFlashPalette {
-  u8 state : 7;
-  bool8 available : 1;
-  u8 delayCounter;
-  s8 fadeCycleCounter;
-  s8 colorDelta;
-  struct RouletteFlashSettings settings;
-};
-
-struct RouletteFlashUtil {
-  u8 enabled;
-  u8 unused;
-  u16 flags;
-  struct RouletteFlashPalette palettes[16];
-};
 
 extern struct PaletteFadeControl gPaletteFade;
 extern u16 gPlttBufferUnfaded[];

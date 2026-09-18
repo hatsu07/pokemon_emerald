@@ -1,4 +1,5 @@
 #include "task.h"
+#include "palette_util.h"
 
 typedef float f32;
 
@@ -101,32 +102,6 @@ struct RouletteTable {
   f32 var1C;
 };
 
-struct RouletteFlashSettings {
-  u16 color;
-  u16 paletteOffset;
-  u8 numColors;
-  u8 delay;
-  s8 unk6;
-  s8 numFadeCycles : 5;
-  s8 unk7_5 : 2;
-  s8 colorDeltaDir : 1;
-};
-
-struct RouletteFlashPalette {
-  u8 state : 7;
-  bool8 available : 1;
-  u8 delayCounter;
-  s8 fadeCycleCounter;
-  s8 colorDelta;
-  struct RouletteFlashSettings settings;
-};
-
-struct RouletteFlashUtil {
-  u8 enabled;
-  u8 unused;
-  u16 flags;
-  struct RouletteFlashPalette palettes[16];
-};
 
 struct SpriteCompat;
 
@@ -233,7 +208,6 @@ extern const u8 Roulette_Text_ControlsInstruction[];
 void RunTasks(void);
 void AnimateSprites(void);
 void BuildOamBuffer(void);
-void RouletteFlash_Run(struct RouletteFlashUtil *flash);
 void LoadOam(void);
 void ProcessSpriteCopyRequests(void);
 void TransferPlttBuffer(void);
@@ -253,9 +227,6 @@ void FreeAllWindowBuffers(void);
 void UnsetBgTilemapBuffer(u8 bg);
 void *memcpy(void *dest, const void *src, unsigned long size);
 void *memset(void *dest, int value, unsigned long size);
-void RouletteFlash_Reset(struct RouletteFlashUtil *flash);
-u8 RouletteFlash_Add(struct RouletteFlashUtil *flash, u8 id,
-                     const struct RouletteFlashSettings *settings);
 u32 GetMonData(struct PokemonCompat *mon, s32 field);
 void RtcCalcLocalTime(void);
 void SetVBlankCallback(MainCallback cb);
@@ -609,10 +580,6 @@ typedef char GridSelectionCompatSizeCheck
 
 extern const struct GridSelectionCompat sRouletteGridSelections[];
 
-void FillTilemapRect(u16 *dest, u16 value, u8 left, u8 top, u8 width,
-                     u8 height);
-void SetTilemapRect(u16 *dest, const u16 *src, u8 left, u8 top, u8 width,
-                    u8 height);
 void FlashSelectionOnWheel(u8 selectionId);
 void Task_HandleBetGridInput(u8 taskId);
 void Task_StartHandleBetGridInput(u8 taskId);
@@ -773,7 +740,6 @@ extern const s8 sRouletteSelectionMoveOffsets[4];
 extern struct SpriteCompat gSprites[];
 extern void gPriorityABattleAnimSpriteCallbackDummy(struct SpriteCompat *);
 
-void RouletteFlash_Stop(struct RouletteFlashUtil *flash, u16 flags);
 void PlaySE(u16 songNum);
 void m4aSongNumStart(u16 songNum);
 void IncrementDailyRouletteUses(void);
@@ -976,7 +942,6 @@ extern struct TimeCompat gLocalTime;
 extern const u16 sRouletteBallStartAngles[4];
 
 u16 Random(void);
-void RouletteFlash_Enable(struct RouletteFlashUtil *flash, u16 flags);
 u8 RecordHit(u8 taskId, u8 hitSlot);
 bool8 IsHitInBetSelection(u8 hit, u8 selectionId);
 void SpriteCB_RollBall_Start(struct SpriteCompat *sprite);
@@ -1398,7 +1363,6 @@ void Task_ClearBoard(u8 taskId) {
 
 /* Roulette exit flow. */
 void Task_ExitRoulette(u8 taskId);
-void RouletteFlash_Reset(struct RouletteFlashUtil *flash);
 void SetCoins(u16 coins);
 u16 GetCoins(void);
 void AlertTVOfNewCoinTotal(u16 coins);
