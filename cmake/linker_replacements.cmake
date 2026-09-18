@@ -268,18 +268,18 @@ replace_linker_text_placement(
     "Batch382 blit")
 # END MATCHING AGBCC BLIT HYBRID BATCH382
 
-# BEGIN MATCHING AGBCC MOSSDEEP GYM HYBRID BATCH383
+# BEGIN MATCHING AGBCC MOSSDEEP GYM ROTATING TILE BATCH2193
 string(CONCAT MOSSDEEP_GYM_NEW_PLACEMENT
     "${C_BUILD_DIR}/mossdeep_gym.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/mossdeep_gym_move_events.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/mossdeep_gym_turn_events.o(.text);\n"
+    "        ${C_BUILD_DIR}/mossdeep_gym_move_events.o(.text);\n"
+    "        ${C_BUILD_DIR}/mossdeep_gym_turn_events.o(.text);\n"
     "        ${C_BUILD_DIR}/mossdeep_gym_add_event_object.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/mossdeep_gym_turn_unsaved_rotating_tile_object.o(.text);")
+    "        ${C_BUILD_DIR}/mossdeep_gym_turn_unsaved_rotating_tile_object.o(.text);")
 replace_linker_text_placement(
     mossdeep_gym
     "${MOSSDEEP_GYM_NEW_PLACEMENT}"
-    "Batch383 mossdeep gym")
-# END MATCHING AGBCC MOSSDEEP GYM HYBRID BATCH383
+    "Batch2193 Mossdeep Gym rotating tile C")
+# END MATCHING AGBCC MOSSDEEP GYM ROTATING TILE BATCH2193
 
 # BEGIN MATCHING AGBCC CONFETTI UTIL BATCH2183
 replace_linker_text_placement(
