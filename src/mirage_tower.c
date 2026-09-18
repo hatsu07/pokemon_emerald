@@ -1,3 +1,5 @@
+#include "sprite_sheet.h"
+#include "sprite_template_opaque.h"
 #include "task.h"
 #include "palette_util.h"
 
@@ -52,21 +54,7 @@ struct Sprite {
   u8 filler3E[6];
 };
 
-struct SpriteSheet {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
 
-struct SpriteTemplate {
-  u16 tileTag;
-  u16 paletteTag;
-  const struct OamData *oam;
-  const void *anims;
-  const void *images;
-  const void *affineAnims;
-  void (*callback)(struct Sprite *);
-};
 
 
 struct MetatileCoords {

@@ -103,7 +103,6 @@ struct Sprite {
   u8 subpriority;
 };
 
-struct SpriteSheet;
 
 struct SaveBlock1RotatingJP {
   s16 posX;
