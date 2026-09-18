@@ -1,11 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef unsigned char bool8;
-
-#define FALSE 0
-#define TRUE 1
+#include "sprite.h"
 
 #define NUM_SPECIES 412
 #define SPECIES_UNOWN 201
@@ -27,11 +20,6 @@ struct CompressedSpriteSheet {
   u16 tag;
 };
 
-struct SpriteSheet {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
 
 struct CompressedSpritePalette {
   const u32 *data;

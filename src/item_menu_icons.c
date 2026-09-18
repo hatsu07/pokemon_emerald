@@ -77,11 +77,6 @@ struct Sprite {
   u8 subpriority;
 };
 
-struct SpriteSheet {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
 
 struct SpritePalette {
   const void *data;

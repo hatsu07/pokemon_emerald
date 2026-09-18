@@ -1,16 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef u8 bool8;
-
-#define FALSE 0
-#define TRUE 1
-
-struct SpriteSheet {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
+#include "sprite.h"
 
 struct SpritePalette {
   const u16 *data;

@@ -19,4 +19,10 @@ struct OamData {
   u16 affineParam;
 };
 
+struct SpriteSheet {
+  const void *data;
+  u16 size;
+  u16 tag;
+};
+
 #endif

@@ -7,11 +7,6 @@ typedef unsigned int bool32;
 
 #define CPU_SET_SRC_FIXED (1 << 24)
 #define CPU_SET_16BIT 0
-struct SpriteSheet {
-  const void *data;
-  u16 size;
-  u16 tag;
-};
 
 struct CompressedSpriteSheet {
   const u32 *data;
