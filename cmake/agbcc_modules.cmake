@@ -543,6 +543,26 @@ add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER1 battle_anim_mons_cluster1
         "RunStoredCallbackWhenAnimEnds=28"
         "SetAnimSpriteInitialXOffset=112"
         "InitAnimArcTranslation=44")
+
+add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER2 battle_anim_mons_cluster2
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_CLUSTER2
+    SYMBOL_SIZES
+        "GetBattlerSide=20"
+        "GetBattlerPosition=16"
+        "GetBattlerAtPosition=60"
+        "IsBattlerSpritePresent=144"
+        "IsDoubleBattle=16"
+        "GetBattleAnimBg1Data=96"
+        "GetBattleAnimBgData=108"
+        "GetBgDataForTransform=108"
+        "ClearBattleAnimBg=88"
+        "AnimLoadCompressedBgGfx=80"
+        "InitAnimBgTilemapBuffer=56"
+        "AnimLoadCompressedBgTilemap=24"
+        "AnimLoadCompressedBgTilemapHandleContest=52"
+        "GetBattleBgPaletteNum=24"
+        "UpdateAnimBg3ScreenSize=64")
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_POINTER_IN_VARS BATCH404

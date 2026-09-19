@@ -860,6 +860,273 @@ void InitSpritePosToAnimAttacker(struct Sprite *sprite, bool8 respectMonPicOffse
 
 #endif /* BATTLE_ANIM_MONS_CLUSTER1 */
 
+
+#if defined(BATTLE_ANIM_MONS_CLUSTER2)
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+typedef u32 bool32;
+
+#include "pokemon/pokemon_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+
+#define B_SIDE_PLAYER 0
+#define BATTLE_TYPE_DOUBLE 1
+#define MON_DATA_HP 0x39
+
+#define BG_ANIM_PAL_1 8
+#define BG_ANIM_PAL_2 9
+#define BG_ANIM_PAL_CONTEST 14
+
+#define BG_ANIM_SCREEN_SIZE 0
+#define BG_ANIM_AREA_OVERFLOW_MODE 1
+
+#define CPU_SET_FILL_32_0x2000 0x05000800
+
+struct BattleAnimBgData
+{
+    void *bgTiles;
+    u16 *bgTilemap;
+    u8 paletteId;
+    u8 bgId;
+    u16 tilesOffset;
+    u16 unused;
+};
+
+extern u8 gBattlerPositions[];
+extern u8 gBattlersCount;
+extern u8 gBattleAnimAttacker;
+extern u8 gBattleAnimTarget;
+extern u16 gBattlerPartyIndexes[];
+extern struct PokemonCompat gPlayerParty[];
+extern struct PokemonCompat gEnemyParty[];
+extern u32 gBattleTypeFlags;
+
+extern void *gBattleAnimBgTileBuffer;
+extern void *gBattleAnimBgTilemapBuffer;
+
+extern bool8 IsContest(void);
+extern u32 GetMonData(struct PokemonCompat *mon, s32 field);
+extern u8 GetBattlerSpriteBGPriorityRank(u8 battler);
+
+extern void CpuSet(const void *src, void *dst, u32 control);
+extern void LZDecompressVram(const void *src, void *dst);
+extern void LoadBgTiles(u8 bgId, const void *src, u32 size, u16 offset);
+extern void FillBgTilemapBufferRect(u8 bgId, u16 tileNum, u8 x, u8 y,
+                                    u8 width, u8 height, u8 palette);
+extern void CopyBgTilemapBufferToVram(u8 bgId);
+extern void CopyToBgTilemapBuffer(u8 bgId, const void *src, u8 x, u8 y);
+extern void RelocateBattleBgPal(u8 paletteId, u16 *tilemap, u32 offset,
+                                bool8 largeScreen);
+extern void SetAnimBgAttribute(u8 bgId, u8 attributeId, u8 value);
+
+u8 GetBattlerSide(u8 battler)
+{
+    return gBattlerPositions[battler] & 1;
+}
+
+u8 GetBattlerPosition(u8 battler)
+{
+    return gBattlerPositions[battler];
+}
+
+u8 GetBattlerAtPosition(u8 position)
+{
+    u8 i;
+
+    for (i = 0; i < gBattlersCount; i++)
+    {
+        if (gBattlerPositions[i] == position)
+            break;
+    }
+    return i;
+}
+
+bool8 IsBattlerSpritePresent(u8 battler)
+{
+    if (IsContest())
+    {
+        if (gBattleAnimAttacker == battler)
+            return TRUE;
+        else if (gBattleAnimTarget == battler)
+            return TRUE;
+        else
+            return FALSE;
+    }
+    else
+    {
+        if (gBattlerPositions[battler] == 0xFF)
+        {
+            return FALSE;
+        }
+        else if (GetBattlerSide(battler) != B_SIDE_PLAYER)
+        {
+            if (GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_HP) != 0)
+                return TRUE;
+        }
+        else
+        {
+            if (GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_HP) != 0)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+bool8 IsDoubleBattle(void)
+{
+    return gBattleTypeFlags & BATTLE_TYPE_DOUBLE;
+}
+
+void GetBattleAnimBg1Data(struct BattleAnimBgData *out)
+{
+    if (IsContest())
+    {
+        out->bgTiles = gBattleAnimBgTileBuffer;
+        out->bgTilemap = (u16 *)gBattleAnimBgTilemapBuffer;
+        out->paletteId = BG_ANIM_PAL_CONTEST;
+        out->bgId = 1;
+        out->tilesOffset = 0;
+        out->unused = 0;
+    }
+    else
+    {
+        out->bgTiles = gBattleAnimBgTileBuffer;
+        out->bgTilemap = (u16 *)gBattleAnimBgTilemapBuffer;
+        out->paletteId = BG_ANIM_PAL_1;
+        out->bgId = 1;
+        out->tilesOffset = 0x200;
+        out->unused = 0;
+    }
+}
+
+void GetBattleAnimBgData(struct BattleAnimBgData *out, u32 bgId)
+{
+    if (IsContest())
+    {
+        out->bgTiles = gBattleAnimBgTileBuffer;
+        out->bgTilemap = (u16 *)gBattleAnimBgTilemapBuffer;
+        out->paletteId = BG_ANIM_PAL_CONTEST;
+        out->bgId = 1;
+        out->tilesOffset = 0;
+        out->unused = 0;
+    }
+    else if (bgId == 1)
+    {
+        GetBattleAnimBg1Data(out);
+    }
+    else
+    {
+        out->bgTiles = gBattleAnimBgTileBuffer;
+        out->bgTilemap = (u16 *)gBattleAnimBgTilemapBuffer;
+        out->paletteId = BG_ANIM_PAL_2;
+        out->bgId = 2;
+        out->tilesOffset = 0x300;
+        out->unused = 0;
+    }
+}
+
+void GetBgDataForTransform(struct BattleAnimBgData *out, u8 battler)
+{
+    out->bgTiles = gBattleAnimBgTileBuffer;
+    out->bgTilemap = (u16 *)gBattleAnimBgTilemapBuffer;
+
+    if (IsContest())
+    {
+        out->paletteId = BG_ANIM_PAL_CONTEST;
+        out->bgId = 1;
+        out->tilesOffset = 0;
+        out->unused = 0;
+    }
+    else if (GetBattlerSpriteBGPriorityRank(gBattleAnimAttacker) == 1)
+    {
+        out->paletteId = BG_ANIM_PAL_1;
+        out->bgId = 1;
+        out->tilesOffset = 0x200;
+        out->unused = 0;
+    }
+    else
+    {
+        out->paletteId = BG_ANIM_PAL_2;
+        out->bgId = 2;
+        out->tilesOffset = 0x300;
+        out->unused = 0;
+    }
+}
+
+void ClearBattleAnimBg(u32 bgId)
+{
+    struct BattleAnimBgData bgAnimData;
+    u32 zero;
+
+    GetBattleAnimBgData(&bgAnimData, bgId);
+    zero = 0;
+    CpuSet(&zero, bgAnimData.bgTiles, CPU_SET_FILL_32_0x2000);
+    LoadBgTiles(bgAnimData.bgId, bgAnimData.bgTiles, 0x2000, bgAnimData.tilesOffset);
+    FillBgTilemapBufferRect(bgAnimData.bgId, 0, 0, 0, 32, 64, 17);
+    CopyBgTilemapBufferToVram(bgAnimData.bgId);
+}
+
+void AnimLoadCompressedBgGfx(u32 bgId, const u32 *src, u32 tilesOffset)
+{
+    u32 zero = 0;
+
+    CpuSet(&zero, gBattleAnimBgTileBuffer, CPU_SET_FILL_32_0x2000);
+    LZDecompressVram(src, gBattleAnimBgTileBuffer);
+    LoadBgTiles(bgId, gBattleAnimBgTileBuffer, 0x2000, tilesOffset);
+}
+
+void InitAnimBgTilemapBuffer(u32 bgId, const void *src)
+{
+    FillBgTilemapBufferRect(bgId, 0, 0, 0, 32, 64, 17);
+    CopyToBgTilemapBuffer(bgId, src, 0, 0);
+}
+
+void AnimLoadCompressedBgTilemap(u32 bgId, const void *src)
+{
+    InitAnimBgTilemapBuffer(bgId, src);
+    CopyBgTilemapBufferToVram(bgId);
+}
+
+void AnimLoadCompressedBgTilemapHandleContest(struct BattleAnimBgData *data,
+                                              const void *src,
+                                              bool32 largeScreen)
+{
+    InitAnimBgTilemapBuffer(data->bgId, src);
+    if (IsContest() == TRUE)
+        RelocateBattleBgPal(data->paletteId, data->bgTilemap, 0, largeScreen);
+    CopyBgTilemapBufferToVram(data->bgId);
+}
+
+u8 GetBattleBgPaletteNum(void)
+{
+    if (IsContest())
+        return 1;
+    else
+        return 2;
+}
+
+void UpdateAnimBg3ScreenSize(bool8 largeScreenSize)
+{
+    if (!largeScreenSize || IsContest())
+    {
+        SetAnimBgAttribute(3, BG_ANIM_SCREEN_SIZE, 0);
+        SetAnimBgAttribute(3, BG_ANIM_AREA_OVERFLOW_MODE, 1);
+    }
+    else
+    {
+        SetAnimBgAttribute(3, BG_ANIM_SCREEN_SIZE, 1);
+        SetAnimBgAttribute(3, BG_ANIM_AREA_OVERFLOW_MODE, 0);
+    }
+}
+
+#endif /* BATTLE_ANIM_MONS_CLUSTER2 */
+
 #if defined(BATTLE_ANIM_MONS_STORE_POINTER_IN_VARS)
 typedef signed int s32;
 typedef unsigned int u32;
