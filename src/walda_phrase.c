@@ -4,7 +4,6 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef unsigned char bool8;
 
-#if defined(WALDA_PHRASE_PREFIX)
 
 #define FALSE 0
 #define TRUE 1
@@ -188,7 +187,6 @@ void MaskWallpaperData(u8 *data, u32 size, u8 mask) {
     data[i] ^= mask;
 }
 
-#else
 bool8 GetWallpaperDataBit(const u8 *data, u32 bitNum) {
   u32 i = bitNum / 8;
   u32 flag = (1 << 7) >> (bitNum % 8);
@@ -221,5 +219,3 @@ void SetWallpaperDataFromLetter(u8 *data, const u8 *letterTableIds,
       ClearWallpaperDataBit(data, setOffset + i);
   }
 }
-
-#endif /* WALDA_PHRASE_PREFIX */

@@ -1569,9 +1569,8 @@ add_agbcc_module(FIELD_CAMERA_OFFSET field_camera_offset)
 
 # END MATCHING AGBCC MYSTERY GIFT SERVER COMPARE_POINTERS BATCH434
 # BEGIN MATCHING AGBCC WALDA_PHRASE PREFIX
-add_agbcc_module(WALDA_PHRASE_PREFIX walda_phrase_prefix
+add_agbcc_module(WALDA_PHRASE_ALL walda_phrase_prefix
     SOURCE walda_phrase
-    DEFINES WALDA_PHRASE_PREFIX
     SYMBOL_SIZES
         "TryBufferWaldaPhrase=40"
         "DoWaldaNamingScreen=56"
@@ -1580,10 +1579,12 @@ add_agbcc_module(WALDA_PHRASE_PREFIX walda_phrase_prefix
         "TryGetWallpaperWithWaldaPhrase=124"
         "TryCalculateWallpaper=248"
         "RotateWallpaperDataLeft=76"
-        "MaskWallpaperData=48")
+        "MaskWallpaperData=48"
+)
+
 # END MATCHING AGBCC WALDA_PHRASE PREFIX
 # BEGIN MATCHING AGBCC WALDA_PHRASE GET_SET_HELPERS BATCH437_V2
-add_agbcc_module(WALDA_PHRASE_MATCHING walda_phrase)
+
 # END MATCHING AGBCC WALDA_PHRASE GET_SET_HELPERS BATCH437_V2
 
 # BEGIN MATCHING AGBCC CONTEST LINK UTIL COMPLETE BATCH2104

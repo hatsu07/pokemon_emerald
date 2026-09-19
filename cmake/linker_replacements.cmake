@@ -592,7 +592,7 @@ replace_linker_text_placement(
 string(CONCAT WALDA_PHRASE_GET_SET_NEW_PLACEMENT
     "${C_BUILD_DIR}/walda_phrase_prefix.o(.text);
 "
-    "        ${C_BUILD_DIR}/walda_phrase.o(.text);
+    "
 "
     "        ${C_BUILD_DIR}/contest_link_util.o(.text);")
 replace_linker_text_placement(
