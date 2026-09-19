@@ -1281,7 +1281,8 @@ add_agbcc_module(FIELD_EFFECT_TELEPORT_WARP field_effect_teleport_warp
         "TeleportWarpInFieldEffect_SpinEnter=260"
         "TeleportWarpInFieldEffect_SpinGround=140")
 
-add_agbcc_module(FIELD_MOVE_SHOW_MON_OUTDOORS field_move_show_mon_outdoors SOURCE field_move_show_mon_outdoors DEFINES FIELD_MOVE_SHOW_MON_OUTDOORS
+add_agbcc_module(FIELD_MOVE_SHOW_MON field_move_show_mon_outdoors
+    SOURCE field_move_show_mon_outdoors
     SYMBOL_SIZES
         "FldEff_FieldMoveShowMon=92"
         "FldEff_FieldMoveShowMonInit=92"
@@ -1294,10 +1295,7 @@ add_agbcc_module(FIELD_MOVE_SHOW_MON_OUTDOORS field_move_show_mon_outdoors SOURC
         "FieldMoveShowMonOutdoorsEffect_RestoreBg=72"
         "FieldMoveShowMonOutdoorsEffect_End=84"
         "VBlankCB_FieldMoveShowMonOutdoors=104"
-        "LoadFieldMoveOutdoorStreaksTilemap=64")
-
-add_agbcc_module(FIELD_MOVE_SHOW_MON_INDOORS field_move_show_mon_indoors SOURCE field_move_show_mon_outdoors DEFINES FIELD_MOVE_SHOW_MON_INDOORS
-    SYMBOL_SIZES
+        "LoadFieldMoveOutdoorStreaksTilemap=64"
         "Task_FieldMoveShowMonIndoors=48"
         "FieldMoveShowMonIndoorsEffect_Init=60"
         "FieldMoveShowMonIndoorsEffect_LoadGfx=108"
@@ -1309,14 +1307,14 @@ add_agbcc_module(FIELD_MOVE_SHOW_MON_INDOORS field_move_show_mon_indoors SOURCE 
         "VBlankCB_FieldMoveShowMonIndoors=72"
         "AnimateIndoorShowMonBg=16"
         "SlideIndoorBannerOnscreen=184"
-        "SlideIndoorBannerOffscreen=112")
-
-add_agbcc_module(FIELD_MOVE_MON_SPRITE field_move_mon_sprite SOURCE field_move_show_mon_outdoors DEFINES FIELD_MOVE_MON_SPRITE
-    SYMBOL_SIZES
+        "SlideIndoorBannerOffscreen=112"
         "InitFieldMoveMonSprite=96"
         "SpriteCB_FieldMoveMonSlideOnscreen=68"
         "SpriteCB_FieldMoveMonWaitAfterCry=28"
-        "SpriteCB_FieldMoveMonSlideOffscreen=36")
+        "SpriteCB_FieldMoveMonSlideOffscreen=36"
+)
+
+
 
 add_agbcc_module(SURF_FIELD_EFFECT field_effect_surf
     SYMBOL_SIZES

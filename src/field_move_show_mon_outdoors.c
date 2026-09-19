@@ -4,7 +4,6 @@
 
 /* Consolidated field move show-mon C source. Each block is compiled separately
  * by cmake/agbcc_modules.cmake. */
-#if defined(FIELD_MOVE_SHOW_MON_OUTDOORS)
 typedef u32 bool32;
 
 #define PARTY_SIZE 6
@@ -260,22 +259,10 @@ void LoadFieldMoveOutdoorStreaksTilemap(u16 offs) {
   for (i = 0; i < 320; i++, dest++)
     *dest = sFieldMoveStreaksOutdoors_Tilemap[i] | 0xF000;
 }
-#endif /* FIELD_MOVE_SHOW_MON_OUTDOORS */
-#if defined(FIELD_MOVE_SHOW_MON_INDOORS)
 
-#define FLDEFF_FIELD_MOVE_SHOW_MON 6
-#define MAX_SPRITES 64
-#define DISPLAY_WIDTH 240
-#define DISPLAY_HEIGHT 160
-#define REG_BASE (0x4u << 24)
-#define REG_BG0CNT (*(volatile u16 *)(REG_BASE + 0x08))
-#define VRAM (0x6u << 24)
-#define REG_OFFSET_BG0HOFS 0x10
-#define REG_OFFSET_BG0VOFS 0x12
+
 #define REG_OFFSET_WIN1H 0x42
 #define REG_OFFSET_WIN1V 0x46
-#define CPU_SET_SRC_FIXED (1u << 24)
-#define CPU_SET_32BIT (1u << 26)
 #define CPU_SET_16BIT 0
 
 #define CPU_FILL_UNCHECKED(value, dest, size, bit)                             \
@@ -290,56 +277,27 @@ void LoadFieldMoveOutdoorStreaksTilemap(u16 offs) {
   CpuSet(src, dest, CPU_SET_##bit##BIT | ((size) / (bit / 8) & 0x1FFFFF))
 #define CpuCopy16(src, dest, size) CPU_COPY_UNCHECKED(src, dest, size, 16)
 
-typedef void (*IntrCallback)(void);
+
 
 struct Task;
-typedef void (*FieldMoveShowMonFunc)(struct Task *);
 
 
-struct Sprite {
-  struct OamData oam;
-  u8 pad08[0x14];
-  void (*callback)(struct Sprite *);
-  s16 x, y, x2, y2;
-  u8 pad28[6];
-  s16 data[8];
-  u8 pad3E[6];
-};
 
-struct Main {
-  u8 pad00[12];
-  IntrCallback vblankCallback;
-};
 
-extern struct Sprite gSprites[MAX_SPRITES];
-extern struct Main gMain;
 extern FieldMoveShowMonFunc const sFieldMoveShowMonIndoorsEffectFuncs[7];
 
-extern u8 FindTaskIdByFunc(TaskFunc);
-extern void StoreWordInTwoHalfwords(u16 *, u32);
-extern void LoadWordFromTwoHalfwords(u16 *, u32 *);
-extern void SetGpuReg(u16, u16);
-extern void SetVBlankCallback(IntrCallback);
-extern void CpuSet(const void *, void *, u32);
-extern void LoadPalette(const void *, u16, u32);
-extern void InitTextBoxGfxAndPrinters(void);
-extern void FreeResourcesAndDestroySprite(struct Sprite *, u8);
-extern void FieldEffectActiveListRemove(u8);
-extern void SpriteCB_FieldMoveMonSlideOnscreen(struct Sprite *);
 
 extern const u32 sFieldMoveStreaksIndoors_Gfx[32];
 extern const u16 sFieldMoveStreaksIndoors_Pal[16];
 extern const u16 sFieldMoveStreaksIndoors_Tilemap[320];
 
-#define tState data[0]
+#undef tBgHoriz
 #define tBgHoriz data[1]
+#undef tBgVert
 #define tBgVert data[2]
 #define tBgOffsetIdx data[3]
 #define tBgOffset data[4]
-#define tMonSpriteId data[15]
-#define sSlidOffscreen data[7]
 
-void Task_FieldMoveShowMonIndoors(u8 taskId);
 void VBlankCB_FieldMoveShowMonIndoors(void);
 void AnimateIndoorShowMonBg(struct Task *task);
 bool8 SlideIndoorBannerOnscreen(struct Task *task);
@@ -480,37 +438,19 @@ bool8 SlideIndoorBannerOffscreen(struct Task *task) {
   }
   return FALSE;
 }
-#endif /* FIELD_MOVE_SHOW_MON_INDOORS */
-#if defined(FIELD_MOVE_MON_SPRITE)
+
 typedef u16 bool16;
 
-#define DISPLAY_WIDTH 240
-#define SHOW_MON_CRY_NO_DUCKING (1u << 31)
 #define CRY_VOLUME_RS 125
 #define CRY_PRIORITY_NORMAL 10
-#define MAX_SPRITES 64
 
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
 
-struct Sprite {
-  struct OamData oam;
-  u8 pad08[0x14];
-  SpriteCallback callback;
-  s16 x;
-  s16 y;
-  s16 x2;
-  s16 y2;
-  u8 pad28[6];
-  s16 data[8];
-  u8 pad3E[6];
-};
 
 #define sSpecies data[0]
 #define sOnscreenTimer data[1]
-#define sSlidOffscreen data[7]
 
-extern struct Sprite gSprites[MAX_SPRITES];
 extern u8 CreateMonSprite_FieldMove(u16 species, u32 otId, u32 personality,
                                     s16 x, s16 y, u8 subpriority);
 extern void PlayCry1(u16 species, s8 pan);
@@ -561,4 +501,3 @@ void SpriteCB_FieldMoveMonSlideOffscreen(struct Sprite *sprite) {
   else
     sprite->x -= 20;
 }
-#endif /* FIELD_MOVE_MON_SPRITE */
