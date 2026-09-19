@@ -506,7 +506,6 @@ ${C_BUILD_DIR}/field_move_show_mon_outdoors.o(.text);
 ${C_BUILD_DIR}/field_effect_surf.o(.text);
 ${C_BUILD_DIR}/field_effect_rayquaza_spotlight_npc_fly_out.o(.text);
 ${C_BUILD_DIR}/field_effect_fly_out.o(.text);
-${C_BUILD_DIR}/field_effect_fly_in.o(.text);
 ${C_BUILD_DIR}/field_effect_deoxys_rock_destroy.o(.text);
 ")
 replace_linker_text_placement(

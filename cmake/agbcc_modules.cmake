@@ -1332,7 +1332,8 @@ add_agbcc_module(RAYQUAZA_SPOTLIGHT_NPC_FLY_OUT field_effect_rayquaza_spotlight_
         "FldEff_NPCFlyOut=92"
         "SpriteCB_NPCFlyOut=124")
 
-add_agbcc_module(FLY_OUT_FIELD_EFFECT field_effect_fly_out SOURCE field_effect_fly_out DEFINES FLY_OUT_FIELD_EFFECT
+add_agbcc_module(FIELD_EFFECT_FLY_OUT_IN field_effect_fly_out
+    SOURCE field_effect_fly_out
     SYMBOL_SIZES
         "FldEff_UseFly=48"
         "Task_FlyOut=48"
@@ -1350,10 +1351,7 @@ add_agbcc_module(FLY_OUT_FIELD_EFFECT field_effect_fly_out SOURCE field_effect_f
         "StartFlyBirdSwoopDown=60"
         "SetFlyBirdPlayerSpriteId=28"
         "SpriteCB_FlyBirdLeaveBall=192"
-        "SpriteCB_FlyBirdSwoopDown=116")
-
-add_agbcc_module(FLY_IN_FIELD_EFFECT field_effect_fly_in SOURCE field_effect_fly_out DEFINES FLY_IN_FIELD_EFFECT
-    SYMBOL_SIZES
+        "SpriteCB_FlyBirdSwoopDown=116"
         "SpriteCB_FlyBirdReturnToBall=228"
         "StartFlyBirdReturnToBall=44"
         "FldEff_FlyIn=20"
@@ -1364,7 +1362,9 @@ add_agbcc_module(FLY_IN_FIELD_EFFECT field_effect_fly_in SOURCE field_effect_fly
         "FlyInFieldEffect_FieldMovePose=120"
         "FlyInFieldEffect_BirdReturnToBall=56"
         "FlyInFieldEffect_WaitBirdReturn=56"
-        "FlyInFieldEffect_End=124")
+        "FlyInFieldEffect_End=124"
+)
+
 
 add_agbcc_module(FIELD_EFFECT_DEOXYS_ROCK field_effect_deoxys_rock_destroy
     SOURCE field_effect_deoxys_rock_destroy

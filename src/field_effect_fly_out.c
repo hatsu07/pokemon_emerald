@@ -5,7 +5,7 @@
 
 /* Consolidated Fly field effect C source. Each block is compiled separately by
  * cmake/agbcc_modules.cmake. */
-#if defined(FLY_OUT_FIELD_EFFECT)
+#include "field/coords16.h"
 
 #define MAX_TASKS 16
 #define MAX_OBJECT_EVENTS 16
@@ -69,7 +69,9 @@ struct ObjectEvent {
   u32 hideReflection : 1;
   u32 padding : 4;
   u8 spriteId;
-  u8 pad05[0x15];
+  u8 pad05[0x0B];
+  struct Coords16 currentCoords;
+  u8 pad14[6];
   u8 fieldEffectSpriteId;
   u8 pad1B[9];
 };
@@ -89,14 +91,14 @@ struct Sprite {
   s16 y2;
   u8 pad28[6];
   s16 data[8];
-  u8 invisible : 1;
+  u8 flag0 : 1;
   u8 coordOffsetEnabled : 1;
-  u8 animPaused : 1;
-  u8 affineAnimPaused : 1;
-  u8 animBeginning : 1;
-  u8 affineAnimBeginning : 1;
-  u8 animEnded : 1;
-  u8 affineAnimEnded : 1;
+  u8 invisible : 1;
+  u8 flag3 : 1;
+  u8 flag4 : 1;
+  u8 flag5 : 1;
+  u8 flag6 : 1;
+  u8 flag7 : 1;
   u8 pad3F[5];
 };
 
@@ -374,17 +376,10 @@ void SpriteCB_FlyBirdSwoopDown(struct Sprite *sprite) {
   if (sprite->sAngleDelta > 0x7F)
     sprite->sAnimCompleted = TRUE;
 }
-#endif /* FLY_OUT_FIELD_EFFECT */
-#if defined(FLY_IN_FIELD_EFFECT)
 
-#define MAX_TASKS 16
-#define MAX_OBJECT_EVENTS 16
-#define MAX_SPRITES 64
 
-#define PLAYER_AVATAR_FLAG_ON_FOOT 1
-#define PLAYER_AVATAR_FLAG_SURFING 8
+
 #define PLAYER_AVATAR_STATE_NORMAL 0
-#define PLAYER_AVATAR_STATE_SURFING 3
 
 #define FLDEFF_FLY_IN 0x20
 
@@ -393,120 +388,24 @@ void SpriteCB_FlyBirdSwoopDown(struct Sprite *sprite) {
 
 #define DIR_SOUTH 1
 #define DIR_WEST 3
-#define MOVEMENT_ACTION_START_ANIM_IN_DIRECTION 0x39
-#define PLAYER_SPRITE_ANIM_SURF 0x16
-
-#define ST_OAM_AFFINE_OFF 0
-#define ST_OAM_AFFINE_DOUBLE 3
 
 
-#define tState data[0]
-#define tBirdSpriteId data[1]
-#define tTimer data[2]
-#define tAvatarFlags data[15]
 
 
-#include "field/coords16.h"
 
-struct ObjectEvent {
-  u32 active : 1;
-  u32 singleMovementActive : 1;
-  u32 triggerGroundEffectsOnMove : 1;
-  u32 triggerGroundEffectsOnStop : 1;
-  u32 disableCoveringGroundEffects : 1;
-  u32 landingJump : 1;
-  u32 heldMovementActive : 1;
-  u32 heldMovementFinished : 1;
-  u32 frozen : 1;
-  u32 facingDirectionLocked : 1;
-  u32 disableAnim : 1;
-  u32 enableAnim : 1;
-  u32 inanimate : 1;
-  u32 invisible : 1;
-  u32 offScreen : 1;
-  u32 trackedByCamera : 1;
-  u32 isPlayer : 1;
-  u32 hasReflection : 1;
-  u32 inShortGrass : 1;
-  u32 inShallowFlowingWater : 1;
-  u32 inSandPile : 1;
-  u32 inHotSprings : 1;
-  u32 hasShadow : 1;
-  u32 spriteAnimPausedBackup : 1;
-  u32 spriteAffineAnimPausedBackup : 1;
-  u32 disableJumpLandingGroundEffect : 1;
-  u32 fixedPriority : 1;
-  u32 hideReflection : 1;
-  u32 padding : 4;
-  u8 spriteId;
-  u8 pad05[0x0B];
-  struct Coords16 currentCoords;
-  u8 pad14[6];
-  u8 fieldEffectSpriteId;
-  u8 pad1B[9];
-};
+
 
 struct Sprite;
-typedef void (*SpriteCallback)(struct Sprite *);
 
-struct Sprite {
-  struct OamData oam;
-  u8 pad08[8];
-  const void *const *affineAnims;
-  u8 pad14[8];
-  SpriteCallback callback;
-  s16 x;
-  s16 y;
-  s16 x2;
-  s16 y2;
-  u8 pad28[6];
-  s16 data[8];
-  u8 flag0 : 1;
-  u8 coordOffsetEnabled : 1;
-  u8 invisible : 1;
-  u8 flag3 : 1;
-  u8 flag4 : 1;
-  u8 flag5 : 1;
-  u8 flag6 : 1;
-  u8 flag7 : 1;
-  u8 pad3F[5];
-};
 
-#define sState data[0]
-#define sAngle data[1]
-#define sAngleDelta data[2]
 #define sAccum data[3]
 #define sAccel data[4]
-#define sPlayerSpriteId data[6]
-#define sAnimCompleted data[7]
 
 typedef void (*FlyInFieldEffectFunc)(struct Task *);
 
-extern struct PlayerAvatar gPlayerAvatar;
-extern struct ObjectEvent gObjectEvents[MAX_OBJECT_EVENTS];
-extern struct Sprite gSprites[MAX_SPRITES];
 
-extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *);
-extern bool8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *);
-extern void SetPlayerAvatarStateMask(u8 flags);
-extern void SetSurfBlob_BobState(u8 spriteId, u8 state);
-extern u8 GetPlayerAvatarGraphicsIdByStateId(u8 state);
-extern void EventObjectSetGraphicsId(struct ObjectEvent *, u8 graphicsId);
-extern void CameraObjectReset2(void);
 extern void EventObjectTurn(struct ObjectEvent *, u8 direction);
-extern void StartSpriteAnim(struct Sprite *, u8 animNum);
-extern void SetPlayerAvatarFieldMove(void);
-extern void EventObjectSetHeldMovement(struct ObjectEvent *,
-                                       u8 movementActionId);
 extern void MoveEventObjectToMapCoords(struct ObjectEvent *, s16 x, s16 y);
-extern void FieldEffectActiveListRemove(u8 id);
-extern u8 FindTaskIdByFunc(TaskFunc func);
-extern void DestroySprite(struct Sprite *);
-extern void InitSpriteAffineAnim(struct Sprite *);
-extern void StartSpriteAffineAnim(struct Sprite *, u8 animNum);
-extern s16 Cos(s16 angle, s16 amplitude);
-extern s16 Sin(s16 angle, s16 amplitude);
-extern void FreeOamMatrix(u8 matrixNum);
 extern void *memcpy(void *dst, const void *src, unsigned long size);
 
 extern u8 CreateFlyBirdSprite(void);
@@ -514,13 +413,9 @@ extern u8 GetFlyBirdAnimCompleted(u8 spriteId);
 extern void StartFlyBirdSwoopDown(u8 spriteId);
 extern void SetFlyBirdPlayerSpriteId(u8 birdSpriteId, u8 playerSpriteId);
 
-#define ObjectEventIsMovementOverridden EventObjectIsMovementOverridden
-#define ObjectEventSetGraphicsId EventObjectSetGraphicsId
-#define ObjectEventSetHeldMovement EventObjectSetHeldMovement
 #define MoveObjectEventToMapCoords MoveEventObjectToMapCoords
 
 extern FlyInFieldEffectFunc const sFlyInFieldEffectFuncs[7];
-extern const void *const sAffineAnims_FlyBird[2];
 extern const s16 sFlyInJumpYOffsets[18];
 
 void SpriteCB_FlyBirdReturnToBall(struct Sprite *sprite);
@@ -699,4 +594,3 @@ void FlyInFieldEffect_End(struct Task *task) {
     DestroyTask(FindTaskIdByFunc(Task_FlyIn));
   }
 }
-#endif /* FLY_IN_FIELD_EFFECT */
