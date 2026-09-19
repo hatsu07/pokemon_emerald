@@ -1446,7 +1446,19 @@ add_agbcc_module(FIELD_EFFECT_HELPERS_AFTER_INIT_RAYQUAZA_FIGURE8 field_effect_h
 
 
 # BEGIN MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
-add_agbcc_module(RECORD_MIXING_STORE_PTR_IN_TASK_DATA record_mixing_store_ptr_in_task_data SOURCE record_mixing DEFINES RECORD_MIXING_STORE_PTR_IN_TASK_DATA)
+# BEGIN RECORD_MIXING_C_OWNER
+add_agbcc_module(RECORD_MIXING_C_OWNER record_mixing
+    SYMBOL_SIZES
+        "StorePtrInTaskData=8"
+        "GetMultiplayerId_=16"
+        "GetPlayerRecvBuffer=16"
+        "ShufflePlayerIndices=148"
+        "ReceiveOldManData=128"
+        "ReceiveBattleTowerData=200"
+        "ReceiveLilycoveLadyData=136"
+        "GetDaycareMailItemId=8"
+)
+# END RECORD_MIXING_C_OWNER
 # END MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
 
 # BEGIN MATCHING AGBCC SCRIPT NATIVE CONTROL BATCH414
@@ -1485,18 +1497,7 @@ add_agbcc_module(SCRIPT_INIT_CONTEXT script_init_context SOURCE script DEFINES S
 
 # END MATCHING AGBCC BATTLE_GFX_SFX_UTIL SPRITE_SET_INVISIBLE BATCH416
 
-add_agbcc_module(RECORD_MIXING_RECEIVE_PREFIX record_mixing_receive_prefix
-    SOURCE record_mixing
-    DEFINES RECORD_MIXING_RECEIVE_PREFIX
-    SYMBOL_SIZES
-        "GetMultiplayerId_=16"
-        "GetPlayerRecvBuffer=16"
-        "ShufflePlayerIndices=148"
-        "ReceiveOldManData=128"
-        "ReceiveBattleTowerData=200"
-        "ReceiveLilycoveLadyData=136")
 # BEGIN MATCHING AGBCC RECORD_MIXING GET_DAYCARE_MAIL_ITEM_ID BATCH417
-add_agbcc_module(RECORD_MIXING_GET_DAYCARE_MAIL_ITEM_ID record_mixing_get_daycare_mail_item_id SOURCE record_mixing DEFINES RECORD_MIXING_GET_DAYCARE_MAIL_ITEM_ID)
 # END MATCHING AGBCC RECORD_MIXING GET_DAYCARE_MAIL_ITEM_ID BATCH417
 
 # BEGIN MATCHING AGBCC SCRIPT SCRIPT_READ_WORD BATCH419
