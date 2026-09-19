@@ -499,7 +499,6 @@ ${C_BUILD_DIR}/field_effect_escalator_warp.o(.text);
 ${C_BUILD_DIR}/field_effect_waterfall.o(.text);
 ${C_BUILD_DIR}/field_effect_dive.o(.text);
 ${C_BUILD_DIR}/field_effect_lavaridge_gym_b1f_warp.o(.text);
-${C_BUILD_DIR}/field_effect_lavaridge_gym_1f_warp.o(.text);
 ${C_BUILD_DIR}/field_effect_escape_rope.o(.text);
 ${C_BUILD_DIR}/field_effect_teleport_warp.o(.text);
 ${C_BUILD_DIR}/field_move_show_mon_outdoors.o(.text);

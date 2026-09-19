@@ -1225,7 +1225,8 @@ add_agbcc_module(FIELD_EFFECT_DIVE field_effect_dive
         "DiveFieldEffect_ShowMon=40"
         "DiveFieldEffect_TryWarp=88")
 
-add_agbcc_module(FIELD_EFFECT_LAVARIDGE_GYM_B1F_WARP field_effect_lavaridge_gym_b1f_warp SOURCE field_effect_lavaridge_gym_b1f_warp DEFINES FIELD_EFFECT_LAVARIDGE_GYM_B1F_WARP
+add_agbcc_module(FIELD_EFFECT_LAVARIDGE_GYM_WARP_ALL field_effect_lavaridge_gym_b1f_warp
+    SOURCE field_effect_lavaridge_gym_b1f_warp
     SYMBOL_SIZES
         "StartLavaridgeGymB1FWarp=24"
         "Task_LavaridgeGymB1FWarp=92"
@@ -1240,10 +1241,7 @@ add_agbcc_module(FIELD_EFFECT_LAVARIDGE_GYM_B1F_WARP field_effect_lavaridge_gym_
         "LavaridgeGymB1FWarpExitEffect_Init=48"
         "LavaridgeGymB1FWarpExitEffect_StartPopOut=76"
         "LavaridgeGymB1FWarpExitEffect_PopOut=84"
-        "LavaridgeGymB1FWarpExitEffect_End=56")
-
-add_agbcc_module(FIELD_EFFECT_LAVARIDGE_GYM_1F_WARP field_effect_lavaridge_gym_1f_warp SOURCE field_effect_lavaridge_gym_b1f_warp DEFINES FIELD_EFFECT_LAVARIDGE_GYM_1F_WARP
-    SYMBOL_SIZES
+        "LavaridgeGymB1FWarpExitEffect_End=56"
         "FldEff_LavaridgeGymWarp=100"
         "SpriteCB_AshLaunch=28"
         "StartLavaridgeGym1FWarp=24"
@@ -1254,7 +1252,9 @@ add_agbcc_module(FIELD_EFFECT_LAVARIDGE_GYM_1F_WARP field_effect_lavaridge_gym_1
         "LavaridgeGym1FWarpEffect_FadeOut=40"
         "LavaridgeGym1FWarpEffect_Warp=84"
         "FldEff_PopOutOfAsh=100"
-        "SpriteCB_AshPuff=28")
+        "SpriteCB_AshPuff=28"
+)
+
 
 add_agbcc_module(FIELD_EFFECT_ESCAPE_ROPE field_effect_escape_rope
     SYMBOL_SIZES
