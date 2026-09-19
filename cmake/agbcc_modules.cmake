@@ -698,6 +698,17 @@ add_agbcc_module(BATTLE_ANIM_MONS_PUNCH_TRACE battle_anim_mons_punch_trace
         "CreateBattlerTrace=132"
         "AnimBattlerTrace=52"
 )
+
+# BEGIN MATCHING AGBCC BATTLE_ANIM_MONS WEATHER BALL
+add_agbcc_module(BATTLE_ANIM_MONS_WEATHER_BALL battle_anim_mons_weather_ball
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_WEATHER_BALL
+    SYMBOL_SIZES
+        "AnimWeatherBallUp=88"
+        "AnimWeatherBallUp_Step=92"
+        "AnimWeatherBallDown=108"
+)
+# END MATCHING AGBCC BATTLE_ANIM_MONS WEATHER BALL
 # END MATCHING AGBCC BATTLE_ANIM_MONS PUNCH TRACE
 # END MATCHING AGBCC BATTLE_ANIM_MONS LINEAR FLICKER SPARKLE
 # END MATCHING AGBCC BATTLE_ANIM_MONS SPRITE COORD UTILS

@@ -3358,3 +3358,88 @@ static void AnimBattlerTrace(struct Sprite *sprite)
 }
 
 #endif /* BATTLE_ANIM_MONS_PUNCH_TRACE */
+
+#if defined(BATTLE_ANIM_MONS_WEATHER_BALL)
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#define B_SIDE_PLAYER 0
+#define BATTLER_COORD_X_2 2
+#define BATTLER_COORD_Y_PIC_OFFSET 3
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_full_compat.h"
+
+extern u8 gBattleAnimAttacker;
+extern u8 gBattleAnimTarget;
+extern s16 gBattleAnimArgs[];
+
+extern u8 GetBattlerSpriteCoord(u8 battler, u8 coordType);
+extern u8 GetBattlerSide(u8 battler);
+extern void DestroyAnimSprite(struct Sprite *sprite);
+extern void InitAndRunAnimFastLinearTranslation(struct Sprite *sprite);
+extern void StoreSpriteCallbackInData6(struct Sprite *sprite, SpriteCallback callback);
+
+static void AnimWeatherBallUp_Step(struct Sprite *sprite);
+
+void AnimWeatherBallUp(struct Sprite *sprite)
+{
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
+    if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
+        sprite->data[0] = 5;
+    else
+        sprite->data[0] = -10;
+    sprite->data[1] = -40;
+    sprite->callback = AnimWeatherBallUp_Step;
+}
+
+static void AnimWeatherBallUp_Step(struct Sprite *sprite)
+{
+    sprite->data[2] += sprite->data[0];
+    sprite->data[3] += sprite->data[1];
+    sprite->x2 = sprite->data[2] / 10;
+    sprite->y2 = sprite->data[3] / 10;
+    if (sprite->data[1] < -20)
+        sprite->data[1]++;
+    if (sprite->y + sprite->y2 < -32)
+        DestroyAnimSprite(sprite);
+}
+
+void AnimWeatherBallDown(struct Sprite *sprite)
+{
+    int x;
+
+    sprite->data[0] = gBattleAnimArgs[2];
+    sprite->data[2] = sprite->x + gBattleAnimArgs[4];
+    sprite->data[4] = sprite->y + gBattleAnimArgs[5];
+    if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
+    {
+        x = (u16)gBattleAnimArgs[4] + 30;
+        sprite->x += x;
+        sprite->y = gBattleAnimArgs[5] - 20;
+    }
+    else
+    {
+        x = (u16)gBattleAnimArgs[4] - 30;
+        sprite->x += x;
+        sprite->y = gBattleAnimArgs[5] - 80;
+    }
+    sprite->callback = InitAndRunAnimFastLinearTranslation;
+    StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
+}
+
+#endif /* BATTLE_ANIM_MONS_WEATHER_BALL */
