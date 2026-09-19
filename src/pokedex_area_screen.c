@@ -10,6 +10,7 @@
 #include "pokemon/pokemon_compat.h"
 #include "graphics/compressed_sprite_sheet.h"
 #include "graphics/compressed_sprite_palette.h"
+#include "battle/battle_gfx_sfx_util.h"
 
 #define AREA_SCREEN_WIDTH 32
 #define AREA_SCREEN_HEIGHT 20
@@ -258,7 +259,6 @@ extern u16 MonTryLearningNewMove(struct PokemonCompat *mon,
                                  u8 firstMove);
 extern void StopMapMusic();
 extern void Overworld_PlaySpecialMapMusic();
-extern void FreeMonSpritesGfx();
 extern void Free();
 extern void FreeAllWindowBuffers();
 extern void BufferMoveToLearnIntoBattleTextBuff2();
@@ -366,7 +366,6 @@ extern void InitBattleBgsVideo(void);
 extern void LoadBattleTextboxAndBackground(void);
 extern void ScanlineEffect_Stop(void);
 extern void ResetTasks(void);
-extern void AllocateMonSpritesGfx(void);
 extern u32 GetMonData();
 
 struct EvolutionEntryCompat {

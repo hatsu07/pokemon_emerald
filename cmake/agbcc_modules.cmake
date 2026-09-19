@@ -1483,45 +1483,6 @@ add_agbcc_module(SCRIPT_INIT_CONTEXT script_init_context SOURCE script DEFINES S
 )
 # END MATCHING AGBCC SCRIPT SCRIPT_INIT_CONTEXT BATCH2071
 
-# BEGIN MATCHING AGBCC BATTLE_GFX_SFX_UTIL SPRITE_SET_INVISIBLE BATCH416
-add_agbcc_module(BATTLE_GFX_SFX_UTIL_SPRITE_SET_INVISIBLE battle_gfx_sfx_util_sprite_set_invisible)
-# BEGIN MATCHING AGBCC BATTLE_GFX_SFX_UTIL SHADOW CALLBACKS BATCH2570
-add_agbcc_module(BATTLE_GFX_SFX_UTIL_SHADOW_CALLBACKS battle_gfx_sfx_util_shadow_callbacks
-    SYMBOL_SIZES
-        "SetBattlerShadowSpriteCallback=140"
-        "HideBattlerShadowSprite=52"
-)
-# END MATCHING AGBCC BATTLE_GFX_SFX_UTIL SHADOW CALLBACKS BATCH2570
-# BEGIN MATCHING AGBCC BATTLE_GFX_SFX_UTIL FILL AROUND WINDOWS BATCH2572
-add_agbcc_module(BATTLE_GFX_SFX_UTIL_FILL_AROUND_WINDOWS battle_gfx_sfx_util_fill_around_windows
-    SYMBOL_SIZES
-        "FillAroundBattleWindows=112"
-)
-# END MATCHING AGBCC BATTLE_GFX_SFX_UTIL FILL AROUND WINDOWS BATCH2572
-# BEGIN MATCHING AGBCC BATTLE_GFX_SFX_UTIL CLEAR TEMPORARY SPECIES BATCH2574
-add_agbcc_module(BATTLE_GFX_SFX_UTIL_CLEAR_TEMPORARY_SPECIES battle_gfx_sfx_util_clear_temporary_species
-    SYMBOL_SIZES
-        "ClearTemporarySpeciesSpriteData=56"
-)
-# END MATCHING AGBCC BATTLE_GFX_SFX_UTIL CLEAR TEMPORARY SPECIES BATCH2574
-# BEGIN MATCHING AGBCC BATTLE_GFX_SFX_UTIL ALLOCATE MON SPRITES GFX BATCH2582
-add_agbcc_module(BATTLE_GFX_SFX_UTIL_ALLOCATE_MON_SPRITES_GFX battle_gfx_sfx_util_allocate_mon_sprites_gfx
-    SYMBOL_SIZES
-        "AllocateMonSpritesGfx=216"
-)
-# END MATCHING AGBCC BATTLE_GFX_SFX_UTIL ALLOCATE MON SPRITES GFX BATCH2582
-# BEGIN MATCHING AGBCC BATTLE_GFX_SFX_UTIL FREE MON SPRITES GFX BATCH2579
-add_agbcc_module(BATTLE_GFX_SFX_UTIL_FREE_MON_SPRITES_GFX battle_gfx_sfx_util_free_mon_sprites_gfx
-    SYMBOL_SIZES
-        "FreeMonSpritesGfx=124"
-)
-# END MATCHING AGBCC BATTLE_GFX_SFX_UTIL FREE MON SPRITES GFX BATCH2579
-# BEGIN MATCHING AGBCC BATTLE_GFX_SFX_UTIL SHOULD PLAY NORMAL CRY BATCH2577
-add_agbcc_module(BATTLE_GFX_SFX_UTIL_SHOULD_PLAY_NORMAL_CRY battle_gfx_sfx_util_should_play_normal_cry
-    SYMBOL_SIZES
-        "ShouldPlayNormalMonCry=80"
-)
-# END MATCHING AGBCC BATTLE_GFX_SFX_UTIL SHOULD PLAY NORMAL CRY BATCH2577
 # END MATCHING AGBCC BATTLE_GFX_SFX_UTIL SPRITE_SET_INVISIBLE BATCH416
 
 add_agbcc_module(RECORD_MIXING_RECEIVE_PREFIX record_mixing_receive_prefix
@@ -2388,3 +2349,17 @@ add_agbcc_module(FIELD_WEATHER_C_OWNER field_weather
         "ResetPreservedPalettesInWeather=16"
 )
 # END FIELD_WEATHER_C_OWNER
+
+# BEGIN BATTLE_GFX_SFX_UTIL_C_OWNER
+add_agbcc_module(BATTLE_GFX_SFX_UTIL_C_OWNER battle_gfx_sfx_util
+    SYMBOL_SIZES
+        "SpriteCB_SetInvisible=12"
+        "SetBattlerShadowSpriteCallback=140"
+        "HideBattlerShadowSprite=52"
+        "FillAroundBattleWindows=112"
+        "ClearTemporarySpeciesSpriteData=56"
+        "AllocateMonSpritesGfx=216"
+        "FreeMonSpritesGfx=124"
+        "ShouldPlayNormalMonCry=80"
+)
+# END BATTLE_GFX_SFX_UTIL_C_OWNER

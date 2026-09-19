@@ -10,6 +10,7 @@ typedef u8 bool8;
 #include "pokemon/pokemon_compat.h"
 
 #include "graphics/sprite_template_opaque.h"
+#include "battle/battle_gfx_sfx_util.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -167,7 +168,6 @@ extern bool8 BattleLoadAllHealthBoxesGfx(u8 state);
 extern void LoadAndCreateEnemyShadowSprites(void);
 extern u8 GetBattlerAtPosition(u8 position);
 extern u32 GetMonData(struct PokemonCompat *mon, s32 field);
-extern void SetBattlerShadowSpriteCallback(u8 battler, u16 species);
 extern bool8 IsDoubleBattle(void);
 extern void SetCB2ToReshowScreenAfterMenu(u8 cursor, u8 unused);
 extern void LoadWirelessStatusIndicatorSpriteGfx(void);
@@ -175,7 +175,6 @@ extern void CreateWirelessStatusIndicatorSprite(u8 x, u8 y);
 
 extern void BeginHardwarePaletteFade(u8 blendCnt, u8 delay, u8 startY,
                                      u8 targetY, u16 blendColor);
-extern void FillAroundBattleWindows(void);
 extern void VBlankCB_Battle(void);
 extern void BattleMainCB2(void);
 
