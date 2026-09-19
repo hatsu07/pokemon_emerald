@@ -2328,3 +2328,107 @@ void StorePointerInVars(u16 *lo, u16 *hi, s32 value) {
 }
 
 #endif /* BATTLE_ANIM_MONS_MIDDLE */
+
+#if defined(BATTLE_ANIM_MONS_POST_POINTER_CORE)
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#define ARG_RET_ID 7
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_full_compat.h"
+
+typedef void (*TaskFunc)(u8 taskId);
+
+struct Task
+{
+    TaskFunc func;
+    u8 isActive;
+    u8 prev;
+    u8 next;
+    u8 priority;
+    s16 data[16];
+};
+
+extern struct Sprite gSprites[];
+extern struct Task gTasks[];
+extern s16 gBattleAnimArgs[];
+extern u8 gAnimFriendship;
+
+extern void SetSpriteRotScale(u8 spriteId, s16 xScale, s16 yScale, u16 rotation);
+extern void SetBattlerSpriteYOffsetFromYScale(u8 spriteId);
+extern void DestroyAnimVisualTask(u8 taskId);
+
+void *LoadPointerFromVars(s16 lo, s16 hi)
+{
+    return (void *)((u16)lo | ((u16)hi << 16));
+}
+
+void PrepareEruptAnimTaskData(struct Task *task, u8 spriteId, s16 xScaleStart, s16 yScaleStart, s16 xScaleEnd, s16 yScaleEnd, u16 duration)
+{
+    task->data[8] = duration;
+    task->data[15] = spriteId;
+    task->data[9] = xScaleStart;
+    task->data[10] = yScaleStart;
+    task->data[13] = xScaleEnd;
+    task->data[14] = yScaleEnd;
+    task->data[11] = (xScaleEnd - xScaleStart) / duration;
+    task->data[12] = (yScaleEnd - yScaleStart) / duration;
+}
+
+u8 UpdateEruptAnimTask(struct Task *task)
+{
+    if (!task->data[8])
+        return 0;
+
+    if (--task->data[8] != 0)
+    {
+        task->data[9] += task->data[11];
+        task->data[10] += task->data[12];
+    }
+    else
+    {
+        task->data[9] = task->data[13];
+        task->data[10] = task->data[14];
+    }
+
+    SetSpriteRotScale(task->data[15], task->data[9], task->data[10], 0);
+    if (task->data[8])
+        SetBattlerSpriteYOffsetFromYScale(task->data[15]);
+    else
+        gSprites[task->data[15]].y2 = 0;
+
+    return task->data[8];
+}
+
+void AnimTask_GetFrustrationPowerLevel(u8 taskId)
+{
+    u16 powerLevel;
+
+    if (gAnimFriendship <= 30)
+        powerLevel = 0;
+    else if (gAnimFriendship <= 100)
+        powerLevel = 1;
+    else if (gAnimFriendship <= 200)
+        powerLevel = 2;
+    else
+        powerLevel = 3;
+
+    gBattleAnimArgs[ARG_RET_ID] = powerLevel;
+    DestroyAnimVisualTask(taskId);
+}
+
+#endif /* BATTLE_ANIM_MONS_POST_POINTER_CORE */

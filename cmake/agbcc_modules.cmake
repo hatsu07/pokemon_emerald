@@ -635,6 +635,19 @@ add_agbcc_module(BATTLE_ANIM_MONS_MIDDLE battle_anim_mons_middle
         "StorePointerInVars=8"
 )
 
+
+# BEGIN MATCHING AGBCC BATTLE_ANIM_MONS POST_POINTER_CORE
+add_agbcc_module(BATTLE_ANIM_MONS_POST_POINTER_CORE battle_anim_mons_post_pointer_core
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_POST_POINTER_CORE
+    SYMBOL_SIZES
+        "LoadPointerFromVars=12"
+        "PrepareEruptAnimTaskData=108"
+        "UpdateEruptAnimTask=120"
+        "AnimTask_GetFrustrationPowerLevel=52"
+)
+# END MATCHING AGBCC BATTLE_ANIM_MONS POST_POINTER CORE
+
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_POINTER_IN_VARS BATCH404
