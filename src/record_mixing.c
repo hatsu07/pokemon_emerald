@@ -68,6 +68,13 @@ extern void ReceiveExchangePacket(u32 multiplayerId);
 #define tNumChunksRecv(i) data[1 + (i)]
 #define tRecvRecords data[5]
 
+void Task_RecordMixing_SoundEffect(u8 taskId) {
+  if (++gTasks[taskId].data[0] == 50) {
+    PlaySE(0xE2);
+    gTasks[taskId].data[0] = 0;
+  }
+}
+
 void Task_RecordMixing_Main(u8 taskId) {
   register u8 id asm("r4") = taskId;
   s16 *data = sTaskWork1[id];

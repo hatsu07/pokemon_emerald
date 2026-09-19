@@ -560,32 +560,3 @@ PrintTextOnRecordMixing:
 	bx r0
 	.align 2, 0
 	thumb_func_end PrintTextOnRecordMixing
-
-	thumb_func_start Task_RecordMixing_SoundEffect
-Task_RecordMixing_SoundEffect:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080E6930
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r4, r1, r2
-	ldrh r0, [r4, #8]
-	adds r0, #1
-	strh r0, [r4, #8]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0x32
-	bne _080E6928
-	movs r0, #0xe2
-	bl PlaySE
-	movs r0, #0
-	strh r0, [r4, #8]
-_080E6928:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E6930: .4byte gTasks
-	thumb_func_end Task_RecordMixing_SoundEffect
