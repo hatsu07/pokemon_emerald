@@ -1127,6 +1127,268 @@ void UpdateAnimBg3ScreenSize(bool8 largeScreenSize)
 
 #endif /* BATTLE_ANIM_MONS_CLUSTER2 */
 
+
+#if defined(BATTLE_ANIM_MONS_CLUSTER3)
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#define FALSE 0
+#define TRUE 1
+
+/* Intentionally leave abs unmacroed: matching agbcc lowers the original
+ * abs(...) expression differently from the MODERN/global.h macro form. */
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_full_compat.h"
+
+extern void TranslateSpriteLinearFixedPointIconFrame(struct Sprite *sprite);
+extern void SetCallbackToStoredInData6(struct Sprite *sprite);
+extern void AnimSetCenterToCornerVecX(struct Sprite *sprite);
+
+void InitSpriteDataForLinearTranslation(struct Sprite *sprite);
+void InitAnimLinearTranslation(struct Sprite *sprite);
+void InitAndRunAnimFastLinearTranslation(struct Sprite *sprite);
+void StartAnimLinearTranslation_SetCornerVecX(struct Sprite *sprite);
+bool8 AnimTranslateLinear(struct Sprite *sprite);
+void AnimTranslateLinear_WithFollowup(struct Sprite *sprite);
+void AnimTranslateLinear_WithFollowup_SetCornerVecX(struct Sprite *sprite);
+void InitAnimLinearTranslationWithSpeed(struct Sprite *sprite);
+void InitAnimLinearTranslationWithSpeedAndPos(struct Sprite *sprite);
+void InitAnimFastLinearTranslation(struct Sprite *sprite);
+void StartAnimLinearTranslation(struct Sprite *sprite);
+bool8 AnimFastTranslateLinear(struct Sprite *sprite);
+void AnimFastTranslateLinearWaitEnd(struct Sprite *sprite);
+void InitAnimFastLinearTranslationWithSpeed(struct Sprite *sprite);
+void InitAnimFastLinearTranslationWithSpeedAndPos(struct Sprite *sprite);
+
+void Trade_MoveSelectedMonToTarget(struct Sprite *sprite)
+{
+    sprite->data[1] = sprite->x;
+    sprite->data[3] = sprite->y;
+    InitSpriteDataForLinearTranslation(sprite);
+    sprite->callback = TranslateSpriteLinearFixedPointIconFrame;
+    sprite->callback(sprite);
+}
+
+void InitSpriteDataForLinearTranslation(struct Sprite *sprite)
+{
+    s16 x = (sprite->data[2] - sprite->data[1]) << 8;
+    s16 y = (sprite->data[4] - sprite->data[3]) << 8;
+    sprite->data[1] = x / sprite->data[0];
+    sprite->data[2] = y / sprite->data[0];
+    sprite->data[4] = 0;
+    sprite->data[3] = 0;
+}
+
+void InitAnimLinearTranslation(struct Sprite *sprite)
+{
+    int x = sprite->data[2] - sprite->data[1];
+    int y = sprite->data[4] - sprite->data[3];
+    bool8 movingLeft = x < 0;
+    bool8 movingUp = y < 0;
+    u16 xDelta = abs(x) << 8;
+    u16 yDelta = abs(y) << 8;
+
+    xDelta = xDelta / sprite->data[0];
+    yDelta = yDelta / sprite->data[0];
+
+    if (movingLeft)
+        xDelta |= 1;
+    else
+        xDelta &= ~1;
+
+    if (movingUp)
+        yDelta |= 1;
+    else
+        yDelta &= ~1;
+
+    sprite->data[1] = xDelta;
+    sprite->data[2] = yDelta;
+    sprite->data[4] = 0;
+    sprite->data[3] = 0;
+}
+
+void InitAndRunAnimFastLinearTranslation(struct Sprite *sprite)
+{
+    sprite->data[1] = sprite->x;
+    sprite->data[3] = sprite->y;
+    InitAnimLinearTranslation(sprite);
+    sprite->callback = AnimTranslateLinear_WithFollowup;
+    sprite->callback(sprite);
+}
+
+void StartAnimLinearTranslation_SetCornerVecX(struct Sprite *sprite)
+{
+    sprite->data[1] = sprite->x;
+    sprite->data[3] = sprite->y;
+    InitAnimLinearTranslation(sprite);
+    sprite->callback = AnimTranslateLinear_WithFollowup_SetCornerVecX;
+    sprite->callback(sprite);
+}
+
+bool8 AnimTranslateLinear(struct Sprite *sprite)
+{
+    u16 v1, v2, x, y;
+
+    if (!sprite->data[0])
+        return TRUE;
+
+    v1 = sprite->data[1];
+    v2 = sprite->data[2];
+    x = sprite->data[3];
+    y = sprite->data[4];
+    x += v1;
+    y += v2;
+
+    if (v1 & 1)
+        sprite->x2 = -(x >> 8);
+    else
+        sprite->x2 = x >> 8;
+
+    if (v2 & 1)
+        sprite->y2 = -(y >> 8);
+    else
+        sprite->y2 = y >> 8;
+
+    sprite->data[3] = x;
+    sprite->data[4] = y;
+    sprite->data[0]--;
+    return FALSE;
+}
+
+void AnimTranslateLinear_WithFollowup(struct Sprite *sprite)
+{
+    if (AnimTranslateLinear(sprite))
+        SetCallbackToStoredInData6(sprite);
+}
+
+void AnimTranslateLinear_WithFollowup_SetCornerVecX(struct Sprite *sprite)
+{
+    AnimSetCenterToCornerVecX(sprite);
+    if (AnimTranslateLinear(sprite))
+        SetCallbackToStoredInData6(sprite);
+}
+
+void InitAnimLinearTranslationWithSpeed(struct Sprite *sprite)
+{
+    int v1 = abs(sprite->data[2] - sprite->data[1]) << 8;
+    sprite->data[0] = v1 / sprite->data[0];
+    InitAnimLinearTranslation(sprite);
+}
+
+void InitAnimLinearTranslationWithSpeedAndPos(struct Sprite *sprite)
+{
+    sprite->data[1] = sprite->x;
+    sprite->data[3] = sprite->y;
+    InitAnimLinearTranslationWithSpeed(sprite);
+    sprite->callback = AnimTranslateLinear_WithFollowup;
+    sprite->callback(sprite);
+}
+
+void InitAnimFastLinearTranslation(struct Sprite *sprite)
+{
+    int xDiff = sprite->data[2] - sprite->data[1];
+    int yDiff = sprite->data[4] - sprite->data[3];
+    bool8 x_sign = xDiff < 0;
+    bool8 y_sign = yDiff < 0;
+    u16 x2 = abs(xDiff) << 4;
+    u16 y2 = abs(yDiff) << 4;
+
+    x2 /= sprite->data[0];
+    y2 /= sprite->data[0];
+
+    if (x_sign)
+        x2 |= 1;
+    else
+        x2 &= ~1;
+
+    if (y_sign)
+        y2 |= 1;
+    else
+        y2 &= ~1;
+
+    sprite->data[1] = x2;
+    sprite->data[2] = y2;
+    sprite->data[4] = 0;
+    sprite->data[3] = 0;
+}
+
+void StartAnimLinearTranslation(struct Sprite *sprite)
+{
+    sprite->data[1] = sprite->x;
+    sprite->data[3] = sprite->y;
+    InitAnimFastLinearTranslation(sprite);
+    sprite->callback = AnimFastTranslateLinearWaitEnd;
+    sprite->callback(sprite);
+}
+
+bool8 AnimFastTranslateLinear(struct Sprite *sprite)
+{
+    u16 v1, v2, x, y;
+
+    if (!sprite->data[0])
+        return TRUE;
+
+    v1 = sprite->data[1];
+    v2 = sprite->data[2];
+    x = sprite->data[3];
+    y = sprite->data[4];
+    x += v1;
+    y += v2;
+
+    if (v1 & 1)
+        sprite->x2 = -(x >> 4);
+    else
+        sprite->x2 = x >> 4;
+
+    if (v2 & 1)
+        sprite->y2 = -(y >> 4);
+    else
+        sprite->y2 = y >> 4;
+
+    sprite->data[3] = x;
+    sprite->data[4] = y;
+    sprite->data[0]--;
+    return FALSE;
+}
+
+void AnimFastTranslateLinearWaitEnd(struct Sprite *sprite)
+{
+    if (AnimFastTranslateLinear(sprite))
+        SetCallbackToStoredInData6(sprite);
+}
+
+void InitAnimFastLinearTranslationWithSpeed(struct Sprite *sprite)
+{
+    int xDiff = abs(sprite->data[2] - sprite->data[1]) << 4;
+    sprite->data[0] = xDiff / sprite->data[0];
+    InitAnimFastLinearTranslation(sprite);
+}
+
+void InitAnimFastLinearTranslationWithSpeedAndPos(struct Sprite *sprite)
+{
+    sprite->data[1] = sprite->x;
+    sprite->data[3] = sprite->y;
+    InitAnimFastLinearTranslationWithSpeed(sprite);
+    sprite->callback = AnimFastTranslateLinearWaitEnd;
+    sprite->callback(sprite);
+}
+
+#endif /* BATTLE_ANIM_MONS_CLUSTER3 */
+
 #if defined(BATTLE_ANIM_MONS_STORE_POINTER_IN_VARS)
 typedef signed int s32;
 typedef unsigned int u32;

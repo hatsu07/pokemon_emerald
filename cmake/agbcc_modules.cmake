@@ -563,6 +563,27 @@ add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER2 battle_anim_mons_cluster2
         "AnimLoadCompressedBgTilemapHandleContest=52"
         "GetBattleBgPaletteNum=24"
         "UpdateAnimBg3ScreenSize=64")
+
+add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER3 battle_anim_mons_cluster3
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_CLUSTER3
+    SYMBOL_SIZES
+        "Trade_MoveSelectedMonToTarget=40"
+        "InitSpriteDataForLinearTranslation=64"
+        "InitAnimLinearTranslation=152"
+        "InitAndRunAnimFastLinearTranslation=40"
+        "StartAnimLinearTranslation_SetCornerVecX=40"
+        "AnimTranslateLinear=92"
+        "AnimTranslateLinear_WithFollowup=28"
+        "AnimTranslateLinear_WithFollowup_SetCornerVecX=32"
+        "InitAnimLinearTranslationWithSpeed=44"
+        "InitAnimLinearTranslationWithSpeedAndPos=40"
+        "InitAnimFastLinearTranslation=152"
+        "StartAnimLinearTranslation=40"
+        "AnimFastTranslateLinear=92"
+        "AnimFastTranslateLinearWaitEnd=28"
+        "InitAnimFastLinearTranslationWithSpeed=44"
+        "InitAnimFastLinearTranslationWithSpeedAndPos=40")
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_POINTER_IN_VARS BATCH404
