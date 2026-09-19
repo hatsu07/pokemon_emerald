@@ -23,6 +23,11 @@ extern void PrepareExchangePacket(void);
 extern void SetPlayerSecretBaseParty(void);
 extern void DeactivateAllNormalTVShows(void);
 extern void SetSrcLookupPointers(void);
+extern void *sRecordMixingWork7;
+extern void *sRecordMixingWork11;
+extern u8 sRecordMixMail;
+extern void *gSaveBlock1Ptr;
+extern void *gSaveBlock2Ptr;
 extern u32 AreAnyLinkPlayersNotJapanese(void);
 extern void PrepareExchangePacketForJapaneseRubySapphire(void *record);
 extern void SanitizeTVShowLocationsForRuby(void *shows);
@@ -107,6 +112,19 @@ void ReceiveLilycoveLadyData(void *records, u32 recordSize, u8 multiplayerId);
 #define tParentTaskId data[0]
 #define tNumChunksRecv(i) data[1 + (i)]
 #define tRecvRecords data[5]
+
+void SetSrcLookupPointers(void) {
+  sRecordMixingWork2 = (u8 *)gSaveBlock1Ptr + 0x1A9C;
+  sRecordMixingWork3 = (u8 *)gSaveBlock1Ptr + 0x27CC;
+  sRecordMixingWork4 = (u8 *)gSaveBlock1Ptr + 0x2B50;
+  sRecordMixingWork5 = (u8 *)gSaveBlock1Ptr + 0x2E28;
+  sRecordMixingWork6 = (u8 *)gSaveBlock1Ptr + 0x2E68;
+  sRecordMixingWork7 = &sRecordMixMail;
+  sRecordMixingWork8 = (u8 *)gSaveBlock2Ptr + 0x64C;
+  sRecordMixingWork9 = (u8 *)gSaveBlock1Ptr + 0x3B58;
+  sRecordMixingWork10 = (u8 *)gSaveBlock2Ptr + 0xDC;
+  sRecordMixingWork11 = (u8 *)gSaveBlock2Ptr + 0x64C;
+}
 
 void PrepareExchangePacketForJapaneseRubySapphire(void *record) {
   memcpy((u8 *)record + 0x0000, sRecordMixingWork2, 0xC80);
