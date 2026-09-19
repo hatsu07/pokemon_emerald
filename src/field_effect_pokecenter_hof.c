@@ -1,4 +1,5 @@
 #include "core/task.h"
+#include "field/field_effect_pokeball_glow.h"
 
 typedef u16 bool16;
 #define FLDEFF_POKECENTER_HEAL 0x19
@@ -17,11 +18,6 @@ extern u8 CalculatePlayerPartyCount(void);
 extern u8 FindTaskIdByFunc(TaskFunc func);
 extern void DestroySprite(struct SpriteStub *sprite);
 extern void FieldEffectActiveListRemove(u8 id);
-
-extern u8 CreatePokeballGlowSprite(s16 numMons, s16 x, s16 y,
-                                   bool16 playHealSe);
-extern u8 CreatePokecenterMonitorSprite(s16 x, s16 y);
-extern void CreateHofMonitorSprite(u8 taskId, s16 x, s16 y, bool8 mode);
 
 extern const TaskStateFunc sPokecenterHealEffectFuncs[4];
 extern const TaskStateFunc sHallOfFameRecordEffectFuncs[4];

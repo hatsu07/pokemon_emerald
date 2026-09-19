@@ -3,7 +3,7 @@
 /* Consolidated Pokeball glow field effect C source. Each block is compiled
  * separately by cmake/agbcc_modules.cmake. */
 
-#if defined(FIELD_EFFECT_POKEBALL_GLOW)
+
 typedef u16 bool16;
 
 #define MAX_SPRITES 64
@@ -33,7 +33,21 @@ struct Sprite {
   s16 y2;
   u8 pad28[6];
   s16 data[8];
-  u8 tail[6];
+
+  u8 inUse : 1;
+  u8 coordOffsetEnabled : 1;
+  u8 invisible : 1;
+  u8 flags3ERest : 5;
+
+  u8 animPaused : 1;
+  u8 affineAnimPaused : 1;
+  u8 animBeginning : 1;
+  u8 affineAnimBeginning : 1;
+  u8 animEnded : 1;
+  u8 affineAnimEnded : 1;
+  u8 flags3FRest : 2;
+
+  u8 tail40[4];
 };
 
 #include "field/coords16.h"
@@ -193,57 +207,21 @@ void PokeballGlowEffect_WaitAfterFlash(struct Sprite *sprite) {
   if ((--sprite->sTimer) == 0)
     sprite->sState++;
 }
-#endif /* FIELD_EFFECT_POKEBALL_GLOW */
 
-#if defined(FIELD_EFFECT_POKEBALL_GLOW_MONITOR)
 #include "core/task.h"
+#include "field/field_effect_pokeball_glow.h"
 
-#define MAX_SPRITES 64
 
 struct Sprite;
-typedef void (*SpriteCallback)(struct Sprite *);
 
-struct Sprite {
-  struct OamData oam;
-  const void *anims;
-  const void *images;
-  const void *affineAnims;
-  const void *template;
-  const void *subspriteTables;
-  SpriteCallback callback;
-  s16 x;
-  s16 y;
-  s16 x2;
-  s16 y2;
-  u8 pad28[6];
-  s16 data[8];
-
-  u8 inUse : 1;
-  u8 coordOffsetEnabled : 1;
-  u8 invisible : 1;
-  u8 flags3ERest : 5;
-
-  u8 animPaused : 1;
-  u8 affineAnimPaused : 1;
-  u8 animBeginning : 1;
-  u8 affineAnimBeginning : 1;
-  u8 animEnded : 1;
-  u8 affineAnimEnded : 1;
-  u8 flags3FRest : 2;
-
-  u8 tail40[4];
-};
 
 struct Task;
 
 struct SubspriteTable;
 
-extern struct Sprite gSprites[MAX_SPRITES + 1];
 
 extern bool8 IsFanfareTaskInactive(void);
 extern void FieldEffectFreeGraphicsResources(struct Sprite *sprite);
-extern u8 CreateSpriteAtEnd(const struct SpriteTemplate *template, s16 x, s16 y,
-                            u8 subpriority);
 extern void SetSubspriteTables(struct Sprite *sprite,
                                const struct SubspriteTable *subspriteTables);
 extern void StartSpriteAnim(struct Sprite *sprite, u8 animNum);
@@ -254,9 +232,6 @@ extern const struct SpriteTemplate sSpriteTemplate_PokecenterMonitor;
 extern const struct SpriteTemplate sSpriteTemplate_HofMonitorBig;
 extern const struct SpriteTemplate sSpriteTemplate_HofMonitorSmall;
 
-#define sState data[0]
-#define sPlayHealSe data[5]
-#define sEffectSpriteId data[0]
 #define tStartHofFlash data[15]
 
 void PokeballGlowEffect_Dummy(struct Sprite *sprite) { sprite->sState++; }
@@ -321,4 +296,3 @@ void SpriteCB_HallOfFameMonitor(struct Sprite *sprite) {
     FieldEffectFreeGraphicsResources(sprite);
   }
 }
-#endif /* FIELD_EFFECT_POKEBALL_GLOW_MONITOR */

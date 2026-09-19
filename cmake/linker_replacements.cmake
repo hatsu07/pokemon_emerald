@@ -492,7 +492,6 @@ string(CONCAT FIELD_EFFECT_POKEBALL_GLOW_EFFECT5_NEW_PLACEMENT
         ${C_BUILD_DIR}/field_effect_palette_rgb.o(.text);
         ${C_BUILD_DIR}/field_effect_pokecenter_hof.o(.text);
         ${C_BUILD_DIR}/field_effect_pokeball_glow.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_effect_pokeball_glow_monitor.o(.text);\\n"
     "        ${C_BUILD_DIR}/field_effect_fly.o(.text);
         ${C_BUILD_DIR}/field_effect_fall_warp.o(.text);
 ${C_BUILD_DIR}/field_effect_escalator_warp.o(.text);

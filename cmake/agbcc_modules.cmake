@@ -1142,7 +1142,8 @@ add_agbcc_module(FIELD_EFFECT_POKECENTER_HOF field_effect_pokecenter_hof
         "HallOfFameRecordEffect_WaitForBallFlashing=40"
         "HallOfFameRecordEffect_WaitForSoundAndEnd=64")
 
-add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW field_effect_pokeball_glow SOURCE field_effect_pokeball_glow DEFINES FIELD_EFFECT_POKEBALL_GLOW
+add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW_ALL field_effect_pokeball_glow
+    SOURCE field_effect_pokeball_glow
     SYMBOL_SIZES
         "CreatePokeballGlowSprite=84"
         "SpriteCB_PokeballGlowEffect=28"
@@ -1150,10 +1151,7 @@ add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW field_effect_pokeball_glow SOURCE fi
         "PokeballGlowEffect_TryPlaySe=52"
         "PokeballGlowEffect_Flash1=320"
         "PokeballGlowEffect_Flash2=244"
-        "PokeballGlowEffect_WaitAfterFlash=28")
-
-add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW_MONITOR field_effect_pokeball_glow_monitor SOURCE field_effect_pokeball_glow DEFINES FIELD_EFFECT_POKEBALL_GLOW_MONITOR
-    SYMBOL_SIZES
+        "PokeballGlowEffect_WaitAfterFlash=28"
         "PokeballGlowEffect_Dummy=8"
         "PokeballGlowEffect_WaitForSound=36"
         "PokeballGlowEffect_Idle=4"
@@ -1161,7 +1159,9 @@ add_agbcc_module(FIELD_EFFECT_POKEBALL_GLOW_MONITOR field_effect_pokeball_glow_m
         "CreatePokecenterMonitorSprite=92"
         "SpriteCB_PokecenterMonitor=64"
         "CreateHofMonitorSprite=132"
-        "SpriteCB_HallOfFameMonitor=108")
+        "SpriteCB_HallOfFameMonitor=108"
+)
+
 
 add_agbcc_module(FIELD_EFFECT_FLY field_effect_fly
     SYMBOL_SIZES
