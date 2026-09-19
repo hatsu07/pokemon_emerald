@@ -6,6 +6,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 #include "system/local_time.h"
+#include "field/field_weather.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -15,7 +16,6 @@ typedef unsigned int u32;
 #define VAR_MIRAGE_RND_L 0x4025
 #define VAR_BIRCH_STATE 0x4049
 #define FLAG_SYS_SHOAL_TIDE 0x089A
-
 
 
 extern struct PokemonCompat gPlayerParty[PARTY_SIZE];
@@ -34,7 +34,7 @@ u8 IsMapTypeOutdoors(u8 mapType);
 void RtcCalcLocalTime(void);
 void FlagSet(u16 flag);
 void FlagClear(u16 flag);
-u8 IsWeatherChangeComplete(void);
+
 void EnableBothScriptContexts(void);
 void DestroyTask(u8 taskId);
 u8 CreateTask(void (*func)(u8), u8 priority);

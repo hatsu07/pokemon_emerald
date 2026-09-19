@@ -1,3 +1,4 @@
+#include "field/field_weather.h"
 // 基本型定義
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -13,8 +14,6 @@ struct CoordEventWeatherJP {
 
 // 外部関数宣言
 extern const struct CoordEventWeatherJP gCoordEventWeatherFuncs[];
-
-void SetWeather(u32 weather);
 
 // 天候を曇りに設定
 void CoordEventWeather_Clouds(void) { SetWeather(1); }

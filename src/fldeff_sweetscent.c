@@ -1,5 +1,6 @@
 #include "core/task.h"
 #include "graphics/palette_fade_byte7.h"
+#include "field/field_weather.h"
 
 #define FLDEFF_SWEET_SCENT 0x33
 #define SE_M_SWEET_SCENT 0xEC
@@ -31,7 +32,7 @@ extern const u8 EventScript_FailSweetScent[];
 void FieldCallback_PrepareFadeInFromMenu(void);
 u32 FieldEffectStart(u8 id);
 u8 GetCursorSelectionMonId(void);
-void SetWeatherPalStateScreenFadingOut(void);
+
 u8 oei_task_add(void);
 void PlaySE(u16 songNum);
 void CpuFastSet(const void *src, void *dest, u32 control);
@@ -43,7 +44,7 @@ void ClearMirageTowerPulseBlendEffect(void);
 void BlendPalettes(u32 mask, u8 coeff, u16 color);
 u8 SweetScentWildEncounter(void);
 void TryStartMirageTowerPulseBlendEffect(void);
-void SetWeatherPalStateIdle(void);
+
 void ScriptContext1_SetupScript(const u8 *script);
 
 void FieldCallback_SweetScent(void);

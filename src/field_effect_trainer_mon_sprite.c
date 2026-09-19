@@ -10,14 +10,11 @@ typedef u8 bool8;
 #include "graphics/compressed_sprite_palette.h"
 #include "graphics/sprite_palette_void.h"
 #include "graphics/sprite_template_opaque.h"
+#include "field/field_weather.h"
 
 #define TRUE 1
 #define MAX_SPRITES 64
 #define PLTT_SIZE_4BPP 0x20
-
-
-
-
 
 
 struct SpriteStub {
@@ -49,11 +46,11 @@ extern u16 CreateMonPicSprite_HandleDeoxys(u16 species, u32 otId,
                                            s16 x, s16 y, u8 paletteSlot,
                                            u16 paletteTag);
 extern u8 IndexOfSpritePaletteTag(u16 tag);
-extern void PreservePaletteInWeather(u8 paletteIndex);
+
 extern const struct CompressedSpritePalette *
 GetMonSpritePalStructFromOtIdPersonality(u16 species, u32 otId,
                                          u32 personality);
-extern void ResetPreservedPalettesInWeather(void);
+
 extern void FreeOamMatrix(u8 matrixNum);
 extern void FreeAndDestroyMonPicSprite(u8 spriteId);
 

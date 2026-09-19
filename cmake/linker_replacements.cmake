@@ -530,24 +530,7 @@ replace_linker_text_placement(
 # BEGIN MATCHING AGBCC FIELD_WEATHER LOAD_DROUGHT_WEATHER_PALETTE BATCH411
 string(CONCAT FIELD_WEATHER_LOAD_DROUGHT_WEATHER_PALETTE_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/field_weather_before_load_drought_palette.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_load_drought_palette.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_reset_drought_palette_loading.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_load_drought_palettes.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_set_drought_color_map.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_drought_state_init.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_drought_state_run.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_set_blend_coeffs.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_set_target_blend_coeffs.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_update_blend.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_set_field_weather.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_get_current_weather.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_set_rain_strength_from_sound_effect.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_play_rain_stopping_sound_effect.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_is_weather_change_complete.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_set_pal_state_screen_fading_out.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_set_pal_state_idle.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_preserve_palette.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_reset_preserved_palettes.o(.text);")
+    "        ${C_BUILD_DIR}/field_weather.o(.text);")
 replace_linker_text_placement(
     field_weather
     "${FIELD_WEATHER_LOAD_DROUGHT_WEATHER_PALETTE_NEW_PLACEMENT}"
