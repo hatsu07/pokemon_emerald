@@ -2,18 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start IsWeatherChangeComplete
-IsWeatherChangeComplete:
-	ldr r0, _080ABCC4
-	ldr r1, _080ABCC8
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_080ABCC4: .4byte gWeather
-_080ABCC8: .4byte 0x000006D3
-	thumb_func_end IsWeatherChangeComplete
-
 	thumb_func_start SetWeatherPalStateScreenFadingOut
 SetWeatherPalStateScreenFadingOut:
 	ldr r0, _080ABCD8
