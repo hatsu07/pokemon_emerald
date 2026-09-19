@@ -59,6 +59,18 @@ void *GetPlayerRecvBuffer(u8 id);
 void *LoadPtrFromTaskData(const u16 *asShort);
 void Task_SendPacket_SwitchToReceive(u8 taskId);
 extern void ReceiveExchangePacket(u32 multiplayerId);
+extern void CalculateDaycareMailRandSum(void *records);
+extern void ReceiveSecretBasesData(void *records, u32 recordSize, u8 multiplayerId);
+extern void ReceiveDaycareMailData(void *records, u32 recordSize, u8 multiplayerId, void *tvShows);
+extern void ReceiveTvShowsData(void *records, u32 recordSize, u8 multiplayerId);
+extern void ReceivePokeNewsData(void *records, u32 recordSize, u8 multiplayerId);
+extern void ReceiveEasyChatPairsData(void *records, u32 recordSize, u8 multiplayerId);
+extern void ReceiveGiftItem(void *item, u8 multiplayerId);
+extern void ReceiveApprenticeData(void *records, u32 recordSize, u8 multiplayerId);
+extern void ReceiveRankingHallRecords(void *records, u32 recordSize, u8 multiplayerId);
+void ReceiveOldManData(void *records, u32 recordSize, u8 multiplayerId);
+void ReceiveBattleTowerData(void *records, u32 recordSize, u8 multiplayerId);
+void ReceiveLilycoveLadyData(void *records, u32 recordSize, u8 multiplayerId);
 
 #define BUFFER_CHUNK_SIZE 200
 #define BLOCK_REQ_SIZE_200 1
@@ -70,6 +82,37 @@ extern void ReceiveExchangePacket(u32 multiplayerId);
 #define tParentTaskId data[0]
 #define tNumChunksRecv(i) data[1 + (i)]
 #define tRecvRecords data[5]
+
+void ReceiveExchangePacket(u32 multiplayerId) {
+  if (Link_AnyPartnersPlayingRubyOrSapphire()) {
+    // Ruby/Sapphire record: size 0x1230.
+    CalculateDaycareMailRandSum((u8 *)sReceivedRecords + 0xC80);
+    ReceiveSecretBasesData((u8 *)sReceivedRecords + 0x0000, 0x1230, (u8)multiplayerId);
+    ReceiveDaycareMailData((u8 *)sReceivedRecords + 0x10AC, 0x1230, (u8)multiplayerId,
+                           (u8 *)sReceivedRecords + 0xC80);
+    ReceiveBattleTowerData((u8 *)sReceivedRecords + 0x1124, 0x1230, (u8)multiplayerId);
+    ReceiveTvShowsData((u8 *)sReceivedRecords + 0x0C80, 0x1230, (u8)multiplayerId);
+    ReceivePokeNewsData((u8 *)sReceivedRecords + 0x1004, 0x1230, (u8)multiplayerId);
+    ReceiveOldManData((u8 *)sReceivedRecords + 0x1044, 0x1230, (u8)multiplayerId);
+    ReceiveEasyChatPairsData((u8 *)sReceivedRecords + 0x1084, 0x1230, (u8)multiplayerId);
+    ReceiveGiftItem((u8 *)sReceivedRecords + 0x11C8, (u8)multiplayerId);
+  } else {
+    // Emerald record: size 0x1444.
+    CalculateDaycareMailRandSum((u8 *)sReceivedRecords + 0xC80);
+    ReceiveSecretBasesData((u8 *)sReceivedRecords + 0x0000, 0x1444, (u8)multiplayerId);
+    ReceiveTvShowsData((u8 *)sReceivedRecords + 0x0C80, 0x1444, (u8)multiplayerId);
+    ReceivePokeNewsData((u8 *)sReceivedRecords + 0x1004, 0x1444, (u8)multiplayerId);
+    ReceiveOldManData((u8 *)sReceivedRecords + 0x1044, 0x1444, (u8)multiplayerId);
+    ReceiveEasyChatPairsData((u8 *)sReceivedRecords + 0x1084, 0x1444, (u8)multiplayerId);
+    ReceiveDaycareMailData((u8 *)sReceivedRecords + 0x10AC, 0x1444, (u8)multiplayerId,
+                           (u8 *)sReceivedRecords + 0xC80);
+    ReceiveBattleTowerData((u8 *)sReceivedRecords + 0x1124, 0x1444, (u8)multiplayerId);
+    ReceiveGiftItem((u8 *)sReceivedRecords + 0x1210, (u8)multiplayerId);
+    ReceiveLilycoveLadyData((u8 *)sReceivedRecords + 0x1214, 0x1444, (u8)multiplayerId);
+    ReceiveApprenticeData((u8 *)sReceivedRecords + 0x1254, 0x1444, (u8)multiplayerId);
+    ReceiveRankingHallRecords((u8 *)sReceivedRecords + 0x12DC, 0x1444, (u8)multiplayerId);
+  }
+}
 
 void PrintTextOnRecordMixing(const u8 *text) {
   ClearDialogWindowAndFrame(0, FALSE);
