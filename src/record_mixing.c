@@ -26,6 +26,12 @@ extern void SetSrcLookupPointers(void);
 extern u32 AreAnyLinkPlayersNotJapanese(void);
 extern void PrepareExchangePacketForJapaneseRubySapphire(void *record);
 extern void PrepareExchangePacketForRubySapphire(void *record);
+extern void ClearJapaneseSecretBases(void *record);
+extern void TranslateShowNames(void *shows, u32 language);
+extern void StorytellerDisplayStory(void *oldMan);
+extern void SanitizeEmeraldBattleTowerRecord(void *record);
+extern void EmeraldBattleTowerRecordToRuby(void *dest, void *src);
+extern void SanitizeRubyBattleTowerRecord(void *record);
 extern void GetRecordMixingDaycareMail(void *mail);
 extern u16 GetRecordMixingGift(void);
 extern void GetSavedApprentices(void *dest, void *src);
@@ -100,6 +106,23 @@ void ReceiveLilycoveLadyData(void *records, u32 recordSize, u8 multiplayerId);
 #define tParentTaskId data[0]
 #define tNumChunksRecv(i) data[1 + (i)]
 #define tRecvRecords data[5]
+
+void PrepareExchangePacketForRubySapphire(void *record) {
+  memcpy((u8 *)record + 0x0000, sRecordMixingWork2, 0xC80);
+  ClearJapaneseSecretBases((u8 *)record + 0x0000);
+  memcpy((u8 *)record + 0x0C80, sRecordMixingWork3, 0x384);
+  TranslateShowNames((u8 *)record + 0x0C80, 2);
+  memcpy((u8 *)record + 0x1004, sRecordMixingWork4, 0x40);
+  memcpy((u8 *)record + 0x1044, sRecordMixingWork5, 0x40);
+  StorytellerDisplayStory((u8 *)record + 0x1044);
+  memcpy((u8 *)record + 0x1084, sRecordMixingWork6, 0x28);
+  GetRecordMixingDaycareMail((u8 *)record + 0x10AC);
+  SanitizeEmeraldBattleTowerRecord((u8 *)record + 0x10AC);
+  EmeraldBattleTowerRecordToRuby((u8 *)record + 0x1124, sRecordMixingWork8);
+  SanitizeRubyBattleTowerRecord((u8 *)record + 0x1124);
+  if (GetMultiplayerId() == 0)
+    *(u16 *)((u8 *)record + 0x11C8) = GetRecordMixingGift();
+}
 
 void PrepareExchangePacket(void) {
   SetPlayerSecretBaseParty();
