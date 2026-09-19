@@ -2,7 +2,7 @@
  * cmake/agbcc_modules.cmake. */
 
 #if defined(UNION_ROOM_START_SCRIPT_INTERACTION)
-extern void ScriptContext2_Enable(void);
+#include "script.h"
 extern void ScriptFreezeEventObjects(void);
 
 void StartScriptInteraction(void) {

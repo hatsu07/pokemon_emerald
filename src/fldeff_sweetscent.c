@@ -45,7 +45,7 @@ void BlendPalettes(u32 mask, u8 coeff, u16 color);
 u8 SweetScentWildEncounter(void);
 void TryStartMirageTowerPulseBlendEffect(void);
 
-void ScriptContext1_SetupScript(const u8 *script);
+#include "script.h"
 
 void FieldCallback_SweetScent(void);
 void StartSweetScentFieldEffect(void);

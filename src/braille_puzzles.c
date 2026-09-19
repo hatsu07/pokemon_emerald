@@ -70,8 +70,7 @@ extern void SetCameraPanningCallback(void *callback);
 extern void SetCameraPanning(s16 x, s16 y);
 extern void InstallCameraPanAheadCallback(void);
 
-extern void EnableBothScriptContexts(void);
-extern void ScriptContext2_Disable(void);
+#include "script.h"
 
 extern u8 GetCursorSelectionMonId(void);
 extern u32 FieldEffectStart(u8 id);

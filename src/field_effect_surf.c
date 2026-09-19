@@ -37,7 +37,7 @@ extern struct PlayerAvatar gPlayerAvatar;
 extern struct ObjectEvent gObjectEvents[MAX_OBJECT_EVENTS];
 extern void Overworld_ClearSavedMusic(void);
 extern void Overworld_ChangeMusicTo(u16 songNum);
-extern void ScriptContext2_Enable(void);
+#include "script.h"
 extern void FreezeEventObjects(void);
 extern void SetPlayerAvatarStateMask(u8 flags);
 extern void PlayerGetDestCoords(s16 *x, s16 *y);
@@ -59,7 +59,7 @@ extern u8 GetJumpSpecialMovementAction(u8 direction);
 extern u8 GetFaceDirectionMovementAction(u8 direction);
 extern void SetSurfBlob_BobState(u8 spriteId, u8 bobState);
 extern void UnfreezeEventObjects(void);
-extern void ScriptContext2_Disable(void);
+#include "script.h"
 extern void FieldEffectActiveListRemove(u8 id);
 extern u8 FindTaskIdByFunc(TaskFunc func);
 extern SurfFieldEffectFunc const sSurfFieldEffectFuncs[5];

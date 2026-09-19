@@ -30,8 +30,7 @@ extern FallWarpFunc const sFallWarpFieldEffectFuncs[7];
 
 extern void Overworld_PlaySpecialMapMusic(void);
 extern void pal_fill_for_maplights(void);
-extern void ScriptContext2_Enable(void);
-extern void ScriptContext2_Disable(void);
+#include "script.h"
 extern void FreezeEventObjects(void);
 extern void UnfreezeEventObjects(void);
 extern u8 FindTaskIdByFunc(TaskFunc func);

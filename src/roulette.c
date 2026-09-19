@@ -1864,7 +1864,7 @@ void HideCoinsWindow(void);
 void FreeAllWindowBuffers(void);
 void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY,
                             u8 targetY, u16 blendColor);
-void ScriptContext2_Disable(void);
+#include "script.h"
 void Task_ShowMinBetYesNo(u8 taskId);
 void Task_FadeToRouletteGame(u8 taskId);
 void Task_AcceptMinBet(u8 taskId);
@@ -1945,7 +1945,7 @@ extern u8 gStringVar4[];
  * rather than the shorter ldrh immediate form.
  */
 void PrintCoinsString(s16 coins);
-void ScriptContext2_Enable(void);
+#include "script.h"
 void ShowCoinsWindow(u16 coins, u8 x, u8 y);
 void Task_PrintRouletteEntryMsg(u8 taskId);
 void PlayRoulette(void);

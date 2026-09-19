@@ -290,7 +290,7 @@ extern u16 MysteryGift_GetCardStatFromLinkData(const void *, u32);
 extern u32 MysteryGift_DoesQuestionnaireMatch(const void *, const void *);
 extern void *GetSavedWonderCard(void);
 extern void *GetSavedWonderNews(void);
-extern void *GetSavedRamScriptIfValid(void);
+#include "script.h"
 extern void WonderCard_ResetInternalReceivedFlag(void *);
 extern void *memcpy(void *, const void *, unsigned long);
 

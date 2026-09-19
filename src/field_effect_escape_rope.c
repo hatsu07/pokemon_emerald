@@ -18,8 +18,7 @@ extern MainCallback gFieldCallback;
 extern const u8 sFieldEffectSpinDirections[8];
 extern EscapeRopeFunc const sEscapeRopeWarpOutEffectFuncs[2];
 extern EscapeRopeFunc const sEscapeRopeWarpInEffectFuncs[2];
-extern void ScriptContext2_Enable(void);
-extern void ScriptContext2_Disable(void);
+#include "script.h"
 extern void FreezeEventObjects(void);
 extern void UnfreezeEventObjects(void);
 extern u8 FindTaskIdByFunc(TaskFunc);

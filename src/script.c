@@ -1,3 +1,5 @@
+#include "script.h"
+
 /* Consolidated script C source. Each block is compiled separately by
  * cmake/agbcc_modules.cmake. */
 typedef unsigned char u8;

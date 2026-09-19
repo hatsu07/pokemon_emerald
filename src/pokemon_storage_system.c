@@ -110,8 +110,7 @@ void CopyWindowToVram(u8 windowId, u8 mode);
 u8 IsWeatherNotFadingIn(void);
 s8 Menu_ProcessInput(void);
 void DrawStdWindowFrame(u8 windowId, u8 copyToVram);
-void ScriptContext2_Disable(void);
-void EnableBothScriptContexts(void);
+#include "script.h"
 void RemoveWindow(u8 windowId);
 void DestroyTask(u8 taskId);
 void FadeScreen(u8 mode, s8 delay);
@@ -120,7 +119,7 @@ u8 Menu_GetCursorPos(void);
 void CleanupOverworldWindowsAndTilemaps(void);
 void Cb2_EnterPSS(u8 mode);
 u8 CreateTask(void (*func)(u8), u8 priority);
-void ScriptContext2_Enable(void);
+#include "script.h"
 void SetVBlankCallback(void (*callback)(void));
 void pal_fill_black(void);
 extern const u8 gPokemonStorageMainMenuWindowTemplate[];

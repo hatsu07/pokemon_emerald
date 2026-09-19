@@ -89,9 +89,7 @@ extern u8 PlayerGetZCoord(void);
 extern u8 GetEventObjectIdByXYZ(u16 x, u16 y, u8 elevation);
 
 
-extern void ScriptContext2_Enable(void);
-extern void EnableBothScriptContexts(void);
-extern void ScriptContext1_SetupScript(const u8 *script);
+#include "script.h"
 
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *objectEvent);
 extern bool8

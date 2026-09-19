@@ -65,9 +65,7 @@ void FlagSet(u16 flag);
 void FlagClear(u16 flag);
 void IncrementGameStat(u8 statId);
 void TryPutSafariFanClubOnAir(u8 caughtMons, u8 pokeblockUses);
-void ScriptContext1_SetupScript(const u8 *script);
-void ScriptContext2_RunNewScript(const u8 *script);
-void ScriptContext1_Stop(void);
+#include "script.h"
 void SetMainCallback2(void (*callback)(void));
 void CB2_ReturnToField(void);
 void CB2_LoadMap(void);

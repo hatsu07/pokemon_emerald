@@ -146,7 +146,7 @@ extern u16 VarGet(u16 var);
 extern u16 Random(void);
 extern u8 FuncIsActiveTask(TaskFunc func);
 extern u8 FindTaskIdByFunc(TaskFunc func);
-extern void EnableBothScriptContexts(void);
+#include "script.h"
 extern void SetCameraPanningCallback(void *callback);
 extern void SetCameraPanning(s16 x, s16 y);
 extern void InstallCameraPanAheadCallback(void);

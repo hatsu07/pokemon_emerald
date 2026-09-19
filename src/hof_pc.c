@@ -13,7 +13,7 @@ extern struct PaletteFadeByte7 gPaletteFade;
 void CB2_DoHallOfFamePC(void);
 void CB2_ReturnToField(void);
 void SetMainCallback2(void (*callback)(void));
-void ScriptContext2_Enable(void);
+#include "script.h"
 void Overworld_PlaySpecialMapMusic(void);
 void ScriptMenu_CreatePCMultichoice(void);
 void ScriptMenu_DisplayPCStartupPrompt(void);

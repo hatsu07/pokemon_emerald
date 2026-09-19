@@ -22,8 +22,7 @@ extern void SetMainCallback2(MainCallback callback);
 extern void CB2_ReturnToField(void);
 extern void CB2_LoadMap(void);
 extern void pal_fill_black(void);
-extern void ScriptContext2_Enable(void);
-extern void ScriptContext2_Disable(void);
+#include "script.h"
 extern void FreezeEventObjects(void);
 extern void UnfreezeEventObjects(void);
 extern bool8 IsWeatherNotFadingIn(void);

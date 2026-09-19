@@ -66,8 +66,7 @@ extern void CB2_LoadMap(void);
 
 extern void Overworld_PlaySpecialMapMusic(void);
 extern void pal_fill_for_maplights(void);
-extern void ScriptContext2_Enable(void);
-extern void ScriptContext2_Disable(void);
+#include "script.h"
 
 extern void PlayerGetDestCoords(s16 *x, s16 *y);
 extern u8 MapGridGetMetatileBehaviorAt(s32 x, s32 y);

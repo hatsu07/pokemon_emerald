@@ -95,8 +95,7 @@ extern void SetMainCallback2(MainCallback);
 extern void CB2_LoadMap(void);
 extern void Overworld_PlaySpecialMapMusic(void);
 extern void pal_fill_for_maplights(void);
-extern void ScriptContext2_Enable(void);
-extern void ScriptContext2_Disable(void);
+#include "script.h"
 extern bool8 IsWeatherNotFadingIn(void);
 extern u8 GetJumpMovementAction(u8);
 extern u8 EventObjectSetHeldMovement(struct ObjectEvent *, u8);

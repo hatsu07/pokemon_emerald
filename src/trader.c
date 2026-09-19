@@ -80,7 +80,7 @@ extern void ClearStdWindowAndFrameToTransparent(u8 windowId, u8 copyToVram);
 extern void ClearWindowTilemap(u8 windowId);
 extern void RemoveWindow(u8 windowId);
 extern void DestroyTask(u8 taskId);
-extern void EnableBothScriptContexts(void);
+#include "script.h"
 extern s8 Menu_ProcessInput(void);
 extern void PlaySE(u16 songNum);
 extern u8 GetNumOwnedDecorationsInCategory(u8 category);

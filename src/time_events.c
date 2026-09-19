@@ -35,7 +35,7 @@ void RtcCalcLocalTime(void);
 void FlagSet(u16 flag);
 void FlagClear(u16 flag);
 
-void EnableBothScriptContexts(void);
+#include "script.h"
 void DestroyTask(u8 taskId);
 u8 CreateTask(void (*func)(u8), u8 priority);
 

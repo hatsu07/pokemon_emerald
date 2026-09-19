@@ -204,7 +204,7 @@ extern void SetMauvilleOldMan(void);
 extern void InitDewfordTrend(void);
 extern void ResetFanClub(void);
 extern void ResetLotteryCorner(void);
-extern void ScriptContext2_RunNewScript(const u8 *script);
+#include "script.h"
 extern void copy_strings_to_sav1(void);
 extern void SetLilycoveLady(void);
 extern void ResetAllApprenticeData(void);

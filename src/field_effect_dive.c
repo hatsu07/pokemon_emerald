@@ -14,7 +14,7 @@ extern struct PlayerAvatar gPlayerAvatar;
 extern u32 gFieldEffectArguments[];
 extern DiveFieldEffectFunc const sDiveFieldEffectFuncs[3];
 extern u8 FindTaskIdByFunc(TaskFunc func);
-extern void ScriptContext2_Enable(void);
+#include "script.h"
 extern u32 FieldEffectStart(u8 id);
 extern bool8 FieldEffectActiveListContains(u8 id);
 extern void FieldEffectActiveListRemove(u8 id);

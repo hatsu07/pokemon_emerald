@@ -20,8 +20,7 @@ extern u32 gFieldEffectArguments[];
 
 extern WaterfallFieldEffectFunc const sWaterfallFieldEffectFuncs[5];
 extern u8 FindTaskIdByFunc(TaskFunc func);
-extern void ScriptContext2_Enable(void);
-extern void ScriptContext2_Disable(void);
+#include "script.h"
 
 extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *objectEvent);
 extern bool8

@@ -73,7 +73,7 @@ extern bool8 FlagGet(u16 flag);
 extern void FlagSet(u16 flag);
 extern u8 oei_task_add(void);
 extern void PlaySE(u16 songNum);
-extern void ScriptContext1_SetupScript(const u8 *script);
+#include "script.h"
 
 extern void RunTasks(void);
 extern void AnimateSprites(void);

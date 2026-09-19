@@ -116,8 +116,7 @@ extern void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatileId);
 extern void DrawWholeMapView(void);
 extern void PlaySE(u16 songNum);
 
-extern void ScriptContext2_Enable(void);
-extern void ScriptContext2_Disable(void);
+#include "script.h"
 extern void pal_fill_black(void);
 
 extern void CpuFastSet(const void *src, void *dest, u32 control);

@@ -14,11 +14,11 @@ extern const u8 EventScript_UseStrength[];
 bool8 CheckObjectGraphicsInFrontOfPlayer(u8 graphicsId);
 u8 GetCursorSelectionMonId(void);
 void FieldCallback_PrepareFadeInFromMenu(void);
-void ScriptContext1_SetupScript(const u8 *script);
+#include "script.h"
 u8 oei_task_add(void);
 u8 *GetMonNickname(struct PokemonCompat *mon, u8 *dest);
 void FieldEffectActiveListRemove(u8 id);
-void EnableBothScriptContexts(void);
+#include "script.h"
 
 void FieldCallback_Strength(void);
 bool8 FldEff_UseStrength(void);

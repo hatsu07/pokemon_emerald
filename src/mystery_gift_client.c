@@ -406,7 +406,7 @@ extern u8 gDecompressionBuffer[];
 
 extern void *memcpy(void *dest, const void *src, unsigned long size);
 extern u32 GetGameStat(u8 statId);
-extern void InitRamScript_NoEventObject(const void *script, u32 size);
+#include "script.h"
 extern bool32 IsWonderNewsSameAsSaved(const void *news);
 extern void MysteryGift_LoadLinkGameData(void *dest, bool32 isWonderNews);
 extern void MysteryGift_TrySaveStamp(const void *data);

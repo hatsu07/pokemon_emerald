@@ -54,10 +54,10 @@ extern u8 InBattlePyramid(void);
 extern u8 InBattlePike(void);
 extern u8 InTrainerHillChallenge(void);
 extern void ShowFieldMessage(const u8 *str);
-extern void EnableBothScriptContexts(void);
+#include "script.h"
 extern void DestroyTask(u8 taskId);
 extern u8 CreateTask(void (*func)(u8), u8 priority);
-extern void ScriptContext1_Stop(void);
+#include "script.h"
 extern void FldEffPoison_Start(void);
 
 bool32 IsMonValidSpecies(struct PokemonCompat *pokemon);
