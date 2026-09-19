@@ -598,6 +598,16 @@ add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER4 battle_anim_mons_cluster4
         "ResetSpriteRotScale_PreserveAffine=64"
         "ArcTan2_=24"
         "ArcTan2Neg=24")
+
+add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER5 battle_anim_mons_cluster5
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_CLUSTER5
+    SYMBOL_SIZES
+        "SetGreyscaleOrOriginalPalette=160"
+        "GetBattlePalettesMask=280"
+        "GetBattleMonSpritePalettesMask=232"
+        "GetSpritePalIdxByBattler=8"
+        "GetBattlerAtPosition_=20")
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_POINTER_IN_VARS BATCH404

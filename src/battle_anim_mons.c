@@ -1582,6 +1582,192 @@ u16 ArcTan2Neg(s16 x, s16 y)
 #endif /* BATTLE_ANIM_MONS_CLUSTER4 */
 
 
+
+#if defined(BATTLE_ANIM_MONS_CLUSTER5)
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef u8 bool8;
+
+#define BATTLE_PARTNER(battler) ((battler) ^ 2)
+
+#define B_POSITION_PLAYER_LEFT 0
+#define B_POSITION_OPPONENT_LEFT 1
+#define B_POSITION_PLAYER_RIGHT 2
+#define B_POSITION_OPPONENT_RIGHT 3
+
+#define BG_ANIM_PAL_1 8
+#define BG_ANIM_PAL_2 9
+#define BG_ANIM_PAL_CONTEST 14
+
+struct PlttData
+{
+    u16 r:5;
+    u16 g:5;
+    u16 b:5;
+    u16 unused:1;
+};
+
+extern u16 gPlttBufferUnfaded[];
+extern u16 gPlttBufferFaded[];
+extern u8 gBattleAnimAttacker;
+extern u8 gBattleAnimTarget;
+
+extern void CpuSet(const void *src, void *dest, u32 mode);
+extern bool8 IsContest(void);
+extern u8 GetBattleBgPaletteNum(void);
+extern bool8 IsBattlerSpriteVisible(u8 battler);
+extern u8 GetBattlerAtPosition(u8 position);
+
+void SetGreyscaleOrOriginalPalette(u16 paletteNum, bool8 restoreOriginalColor)
+{
+    int i;
+    struct PlttData *originalColor;
+    struct PlttData *destColor;
+    u16 average;
+    u16 paletteOffset = paletteNum * 16;
+
+    if (!restoreOriginalColor)
+    {
+        for (i = 0; i < 16; i++)
+        {
+            originalColor = (struct PlttData *)&gPlttBufferUnfaded[paletteOffset + i];
+            average = originalColor->r + originalColor->g + originalColor->b;
+            average /= 3;
+
+            destColor = (struct PlttData *)&gPlttBufferFaded[paletteOffset + i];
+            destColor->r = average;
+            destColor->g = average;
+            destColor->b = average;
+        }
+    }
+    else
+    {
+        CpuSet(&gPlttBufferUnfaded[paletteOffset],
+               &gPlttBufferFaded[paletteOffset],
+               0x04000008);
+    }
+}
+
+u32 GetBattlePalettesMask(bool8 battleBackground, bool8 attacker, bool8 target,
+                          bool8 attackerPartner, bool8 targetPartner,
+                          bool8 anim1, bool8 anim2)
+{
+    u32 selectedPalettes = 0;
+    u32 shift;
+
+    if (battleBackground)
+    {
+        if (!IsContest())
+            selectedPalettes = 0xe;
+        else
+            selectedPalettes = 1 << GetBattleBgPaletteNum();
+    }
+    if (attacker)
+    {
+        shift = gBattleAnimAttacker + 16;
+        selectedPalettes |= 1 << shift;
+    }
+    if (target)
+    {
+        shift = gBattleAnimTarget + 16;
+        selectedPalettes |= 1 << shift;
+    }
+    if (attackerPartner)
+    {
+        if (IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimAttacker)))
+        {
+            shift = BATTLE_PARTNER(gBattleAnimAttacker) + 16;
+            selectedPalettes |= 1 << shift;
+        }
+    }
+    if (targetPartner)
+    {
+        if (IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimTarget)))
+        {
+            shift = BATTLE_PARTNER(gBattleAnimTarget) + 16;
+            selectedPalettes |= 1 << shift;
+        }
+    }
+    if (anim1)
+    {
+        if (!IsContest())
+            selectedPalettes |= 1 << BG_ANIM_PAL_1;
+        else
+            selectedPalettes |= 1 << BG_ANIM_PAL_CONTEST;
+    }
+    if (anim2)
+    {
+        if (!IsContest())
+            selectedPalettes |= 1 << BG_ANIM_PAL_2;
+    }
+    return selectedPalettes;
+}
+
+u32 GetBattleMonSpritePalettesMask(u8 playerLeft, u8 playerRight,
+                                   u8 opponentLeft, u8 opponentRight)
+{
+    u32 selectedPalettes = 0;
+    u32 shift;
+
+    if (IsContest())
+    {
+        if (playerLeft)
+        {
+            selectedPalettes |= 1 << 18;
+            return selectedPalettes;
+        }
+    }
+    else
+    {
+        if (playerLeft)
+        {
+            if (IsBattlerSpriteVisible(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)))
+                selectedPalettes |= 1 << (GetBattlerAtPosition(B_POSITION_PLAYER_LEFT) + 16);
+        }
+        if (playerRight)
+        {
+            if (IsBattlerSpriteVisible(GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)))
+            {
+                shift = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT) + 16;
+                selectedPalettes |= 1 << shift;
+            }
+        }
+        if (opponentLeft)
+        {
+            if (IsBattlerSpriteVisible(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
+            {
+                shift = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT) + 16;
+                selectedPalettes |= 1 << shift;
+            }
+        }
+        if (opponentRight)
+        {
+            if (IsBattlerSpriteVisible(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)))
+            {
+                shift = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT) + 16;
+                selectedPalettes |= 1 << shift;
+            }
+        }
+    }
+    return selectedPalettes;
+}
+
+u8 GetSpritePalIdxByBattler(u8 battler)
+{
+    return battler;
+}
+
+u8 GetBattlerAtPosition_(u8 position)
+{
+    return GetBattlerAtPosition(position);
+}
+
+#endif /* BATTLE_ANIM_MONS_CLUSTER5 */
+
+
 #if defined(BATTLE_ANIM_MONS_STORE_POINTER_IN_VARS)
 typedef signed int s32;
 typedef unsigned int u32;
