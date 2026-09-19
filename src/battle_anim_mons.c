@@ -1961,6 +1961,187 @@ void obj_delete_but_dont_free_vram(struct Sprite *sprite)
 #endif /* BATTLE_ANIM_MONS_CLUSTER6 */
 
 
+
+#if defined(BATTLE_ANIM_MONS_CLUSTER7)
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#define SPRITE_NONE 0xFF
+#define REG_OFFSET_BLDALPHA 0x52
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_full_compat.h"
+
+typedef void (*TaskFunc)(u8 taskId);
+
+struct Task
+{
+    TaskFunc func;
+    u8 isActive;
+    u8 prev;
+    u8 next;
+    u8 priority;
+    s16 data[16];
+};
+
+extern struct Sprite gSprites[];
+extern struct Task gTasks[];
+extern s16 gBattleAnimArgs[];
+
+extern void SetGpuReg(u16 regOffset, u16 value);
+extern void DestroyAnimVisualTask(u8 taskId);
+extern u8 GetAnimBattlerSpriteId(u8 animBattler);
+extern void BlendPalette(u16 startOffset, u16 numEntries, u8 coeff, u16 blendColor);
+extern u8 IndexOfSpritePaletteTag(u16 tag);
+
+void AnimTask_AlphaFadeIn_Step(u8 taskId);
+void AnimTask_BlendMonInAndOutSetup(struct Task *task);
+void AnimTask_BlendMonInAndOutStep(u8 taskId);
+
+void AnimTask_AlphaFadeIn(u8 taskId)
+{
+    s16 v1 = 0;
+    s16 v2 = 0;
+
+    if (gBattleAnimArgs[2] > gBattleAnimArgs[0])
+        v2 = 1;
+    if (gBattleAnimArgs[2] < gBattleAnimArgs[0])
+        v2 = -1;
+    if (gBattleAnimArgs[3] > gBattleAnimArgs[1])
+        v1 = 1;
+    if (gBattleAnimArgs[3] < gBattleAnimArgs[1])
+        v1 = -1;
+
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].data[1] = gBattleAnimArgs[4];
+    gTasks[taskId].data[2] = 0;
+    gTasks[taskId].data[3] = gBattleAnimArgs[0];
+    gTasks[taskId].data[4] = gBattleAnimArgs[1];
+    gTasks[taskId].data[5] = v2;
+    gTasks[taskId].data[6] = v1;
+    gTasks[taskId].data[7] = gBattleAnimArgs[2];
+    gTasks[taskId].data[8] = gBattleAnimArgs[3];
+    SetGpuReg(REG_OFFSET_BLDALPHA, (u16)(gBattleAnimArgs[0] | (gBattleAnimArgs[1] << 8)));
+    gTasks[taskId].func = AnimTask_AlphaFadeIn_Step;
+}
+
+void AnimTask_AlphaFadeIn_Step(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    if (++task->data[0] > task->data[1])
+    {
+        task->data[0] = 0;
+        if (++task->data[2] & 1)
+        {
+            if (task->data[3] != task->data[7])
+                task->data[3] += task->data[5];
+        }
+        else
+        {
+            if (task->data[4] != task->data[8])
+                task->data[4] += task->data[6];
+        }
+        SetGpuReg(REG_OFFSET_BLDALPHA, (u16)(task->data[3] | (task->data[4] << 8)));
+        if (task->data[3] == task->data[7] && task->data[4] == task->data[8])
+        {
+            DestroyAnimVisualTask(taskId);
+            return;
+        }
+    }
+}
+
+void AnimTask_BlendMonInAndOut(u8 taskId)
+{
+    u8 spriteId = GetAnimBattlerSpriteId(gBattleAnimArgs[0]);
+
+    if (spriteId == SPRITE_NONE)
+    {
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
+
+    gTasks[taskId].data[0] = (gSprites[spriteId].oam.paletteNum << 4) + 0x101;
+    AnimTask_BlendMonInAndOutSetup(&gTasks[taskId]);
+}
+
+void AnimTask_BlendMonInAndOutSetup(struct Task *task)
+{
+    task->data[1] = gBattleAnimArgs[1];
+    task->data[2] = 0;
+    task->data[3] = gBattleAnimArgs[2];
+    task->data[4] = 0;
+    task->data[5] = gBattleAnimArgs[3];
+    task->data[6] = 0;
+    task->data[7] = gBattleAnimArgs[4];
+    task->func = AnimTask_BlendMonInAndOutStep;
+}
+
+void AnimTask_BlendMonInAndOutStep(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    if (++task->data[4] >= task->data[5])
+    {
+        task->data[4] = 0;
+        if (!task->data[6])
+        {
+            task->data[2]++;
+            BlendPalette(task->data[0], 15, task->data[2], task->data[1]);
+            if (task->data[2] == task->data[3])
+                task->data[6] = 1;
+        }
+        else
+        {
+            task->data[2]--;
+            BlendPalette(task->data[0], 15, task->data[2], task->data[1]);
+            if (!task->data[2])
+            {
+                if (--task->data[7])
+                {
+                    task->data[4] = 0;
+                    task->data[6] = 0;
+                }
+                else
+                {
+                    DestroyAnimVisualTask(taskId);
+                    return;
+                }
+            }
+        }
+    }
+}
+
+void AnimTask_BlendPalInAndOutByTag(u8 taskId)
+{
+    u8 palette = IndexOfSpritePaletteTag(gBattleAnimArgs[0]);
+
+    if (palette == SPRITE_NONE)
+    {
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
+
+    gTasks[taskId].data[0] = (palette << 4) + 0x101;
+    AnimTask_BlendMonInAndOutSetup(&gTasks[taskId]);
+}
+
+#endif /* BATTLE_ANIM_MONS_CLUSTER7 */
+
+
 #if defined(BATTLE_ANIM_MONS_STORE_POINTER_IN_VARS)
 typedef signed int s32;
 typedef unsigned int u32;

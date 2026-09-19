@@ -620,6 +620,17 @@ add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER6 battle_anim_mons_cluster6
         "AnimTravelDiagonally=176"
         "CloneBattlerSpriteWithBlend=116"
         "obj_delete_but_dont_free_vram=24")
+
+add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER7 battle_anim_mons_cluster7
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_CLUSTER7
+    SYMBOL_SIZES
+        "AnimTask_AlphaFadeIn=136"
+        "AnimTask_AlphaFadeIn_Step=156"
+        "AnimTask_BlendMonInAndOut=92"
+        "AnimTask_BlendMonInAndOutSetup=40"
+        "AnimTask_BlendMonInAndOutStep=152"
+        "AnimTask_BlendPalInAndOutByTag=72")
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_POINTER_IN_VARS BATCH404
