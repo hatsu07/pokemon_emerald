@@ -373,7 +373,7 @@ string(CONCAT BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/battle_anim_mons_before_store_sprite_callback.o(.text);\\n"
     "        ${C_BUILD_DIR}/battle_anim_mons_store_sprite_callback.o(.text);\\n"
     "        ${C_BUILD_DIR}/battle_anim_mons_cluster1.o(.text);
-${C_BUILD_DIR}/battle_anim_mons_cluster2.o(.text);\n${C_BUILD_DIR}/battle_anim_mons_cluster3.o(.text);\n${C_BUILD_DIR}/battle_anim_mons_cluster4.o(.text);\n${C_BUILD_DIR}/battle_anim_mons_cluster5.o(.text);\n${C_BUILD_DIR}/battle_anim_mons_cluster6.o(.text);\n${C_BUILD_DIR}/battle_anim_mons_cluster7.o(.text);\n${C_BUILD_DIR}/battle_anim_mons_cluster8.o(.text);\n${ASM_BUILD_DIR}/battle_anim_mons_after_store_sprite_callback_before_store_pointer_in_vars.o(.text);\n        ${C_BUILD_DIR}/battle_anim_mons_store_pointer_in_vars.o(.text);\n        ${ASM_BUILD_DIR}/battle_anim_mons_after_store_pointer_in_vars.o(.text);")
+${C_BUILD_DIR}/battle_anim_mons_cluster2.o(.text);\n${C_BUILD_DIR}/battle_anim_mons_cluster3.o(.text);\n${C_BUILD_DIR}/battle_anim_mons_cluster4.o(.text);\n${C_BUILD_DIR}/battle_anim_mons_cluster5.o(.text);\n${C_BUILD_DIR}/battle_anim_mons_cluster6.o(.text);\n${C_BUILD_DIR}/battle_anim_mons_cluster7.o(.text);\n${C_BUILD_DIR}/battle_anim_mons_cluster8.o(.text);\n        ${C_BUILD_DIR}/battle_anim_mons_store_pointer_in_vars.o(.text);\n        ${ASM_BUILD_DIR}/battle_anim_mons_after_store_pointer_in_vars.o(.text);")
 replace_linker_text_placement(
     battle_anim_mons
     "${BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK_NEW_PLACEMENT}"
