@@ -25,6 +25,7 @@ extern void DeactivateAllNormalTVShows(void);
 extern void SetSrcLookupPointers(void);
 extern u32 AreAnyLinkPlayersNotJapanese(void);
 extern void PrepareExchangePacketForJapaneseRubySapphire(void *record);
+extern void SanitizeTVShowLocationsForRuby(void *shows);
 extern void PrepareExchangePacketForRubySapphire(void *record);
 extern void ClearJapaneseSecretBases(void *record);
 extern void TranslateShowNames(void *shows, u32 language);
@@ -106,6 +107,19 @@ void ReceiveLilycoveLadyData(void *records, u32 recordSize, u8 multiplayerId);
 #define tParentTaskId data[0]
 #define tNumChunksRecv(i) data[1 + (i)]
 #define tRecvRecords data[5]
+
+void PrepareExchangePacketForJapaneseRubySapphire(void *record) {
+  memcpy((u8 *)record + 0x0000, sRecordMixingWork2, 0xC80);
+  memcpy((u8 *)record + 0x0C80, sRecordMixingWork3, 0x384);
+  SanitizeTVShowLocationsForRuby((u8 *)record + 0x0C80);
+  memcpy((u8 *)record + 0x1004, sRecordMixingWork4, 0x40);
+  memcpy((u8 *)record + 0x1044, sRecordMixingWork5, 0x40);
+  memcpy((u8 *)record + 0x1084, sRecordMixingWork6, 0x28);
+  GetRecordMixingDaycareMail((u8 *)record + 0x10AC);
+  EmeraldBattleTowerRecordToRuby(sRecordMixingWork8, (u8 *)record + 0x1124);
+  if (GetMultiplayerId() == 0)
+    *(u16 *)((u8 *)record + 0x11C8) = GetRecordMixingGift();
+}
 
 void PrepareExchangePacketForRubySapphire(void *record) {
   memcpy((u8 *)record + 0x0000, sRecordMixingWork2, 0xC80);
