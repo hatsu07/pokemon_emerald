@@ -527,6 +527,22 @@ add_agbcc_module(EREADER_SCREEN_ALL ereader_screen_load
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 add_agbcc_module(BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK battle_anim_mons_store_sprite_callback SOURCE battle_anim_mons DEFINES BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK)
+add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER1 battle_anim_mons_cluster1
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_CLUSTER1
+    SYMBOL_SIZES
+        "SetCallbackToStoredInData6=16"
+        "WaitAnimForDuration=32"
+        "ConvertPosDataToTranslateLinearData=80"
+        "TranslateSpriteLinear=48"
+        "TranslateSpriteLinearFixedPoint=60"
+        "TranslateSpriteLinearFixedPointIconFrame=68"
+        "TranslateSpriteLinearAndFlicker=112"
+        "ResetPaletteStructAndDestroySpriteAndMatrix=24"
+        "RunStoredCallbackWhenAffineAnimEnds=28"
+        "RunStoredCallbackWhenAnimEnds=28"
+        "SetAnimSpriteInitialXOffset=112"
+        "InitAnimArcTranslation=44")
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_POINTER_IN_VARS BATCH404
