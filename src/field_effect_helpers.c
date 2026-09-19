@@ -1,10 +1,12 @@
-/* Consolidated field effect helpers C source. Each block is compiled separately
- * by cmake/agbcc_modules.cmake. */
-#if defined(FIELD_EFFECT_HELPERS_GET_SURF_BLOB_BOB_STATE)
-
 typedef unsigned char u8;
+typedef signed char s8;
 typedef unsigned short u16;
+typedef signed short s16;
 typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+/* Consolidated field effect helpers C source. */
 
 struct SurfBlobSpriteStub {
   u8 pad00[0x2E];
@@ -14,16 +16,6 @@ struct SurfBlobSpriteStub {
 u8 GetSurfBlob_BobState(struct SurfBlobSpriteStub *sprite) {
   return sprite->data0 & 0xF;
 }
-#endif /* FIELD_EFFECT_HELPERS_GET_SURF_BLOB_BOB_STATE */
-#if defined(FIELD_EFFECT_HELPERS_CORE)
-
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
 
 #define FALSE 0
 #define TRUE 1
@@ -81,7 +73,7 @@ extern const u8 sSurfBlobDirectionAnims[];
 extern const u16 sSurfBlobBobbingIntervals[];
 
 extern void *memcpy(void *dst, const void *src, unsigned long size);
-extern u8 GetSurfBlob_BobState(void *sprite);
+
 extern void StartSpriteAnimIfDifferent(struct Sprite *sprite, u8 animNum);
 extern void MoveCoords(u8 direction, s16 *x, s16 *y);
 extern u8 MapGridGetZCoordAt(s32 x, s32 y);
@@ -167,7 +159,7 @@ void CreateBobbingEffect(struct ObjectEvent *playerObj, struct Sprite *playerSpr
     u8 bobState;
 
     memcpy(intervals, sSurfBlobBobbingIntervals, sizeof(intervals));
-    bobState = GetSurfBlob_BobState(sprite);
+    bobState = GetSurfBlob_BobState((struct SurfBlobSpriteStub *)sprite);
     if (bobState != BOB_NONE)
     {
         if (((u16)(++sprite->sTimer) & intervals[sprite->sIntervalIdx]) == 0)
@@ -525,14 +517,6 @@ void UpdateSparkleFieldEffect(struct Sprite *sprite)
 #undef sFinished
 #undef sEndTimer
 
-#endif /* FIELD_EFFECT_HELPERS_CORE */
-
-#if defined(FIELD_EFFECT_HELPERS_INIT_RAYQUAZA_FIGURE8)
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
 struct RayquazaFigure8SpriteStub {
   u8 pad00[0x3A];
   u16 animCounter;
@@ -543,17 +527,6 @@ void InitRayquazaForFigure8Anim(struct RayquazaFigure8SpriteStub *sprite) {
   sprite->animCounter = 0;
   sprite->animState = 0;
 }
-#endif /* FIELD_EFFECT_HELPERS_INIT_RAYQUAZA_FIGURE8 */
-
-#if defined(FIELD_EFFECT_HELPERS_AFTER_INIT_RAYQUAZA_FIGURE8)
-
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-
-typedef u8 bool8;
 
 #define FALSE 0
 #define TRUE 1
@@ -604,20 +577,11 @@ struct FieldEffectObjectEventTailStub {
 #define sJumpFldEff data[1]
 #define sWaitFldEff data[0]
 
-extern struct FieldEffectObjectEventTailStub gObjectEvents[];
-extern struct FieldEffectSpriteTailStub gSprites[];
 extern const s16 gSineTable[];
 
 extern s16 GetFigure8XOffset(s16 counter);
 extern s16 GetFigure8YOffset(s16 counter);
-extern void
-InitRayquazaForFigure8Anim(struct FieldEffectSpriteTailStub *sprite);
 extern void SetGpuReg(u16 regOffset, u16 value);
-extern void FieldEffectStop(struct FieldEffectSpriteTailStub *sprite,
-                            u8 fieldEffectId);
-extern void
-UpdateEventObjectSpriteVisibility(struct FieldEffectSpriteTailStub *sprite,
-                                  bool8 invisible);
 extern void SetObjectSubpriorityByZCoord(
     u8 elevation, struct FieldEffectSpriteTailStub *sprite, u8 subpriority);
 extern const void *GetEventObjectGraphicsInfo(u8 graphicsId);
@@ -724,7 +688,7 @@ void UpdateRayquazaSpotlightEffect(struct FieldEffectSpriteTailStub *sprite) {
     }
     break;
   case 5:
-    InitRayquazaForFigure8Anim(sprite);
+    InitRayquazaForFigure8Anim((struct RayquazaFigure8SpriteStub *)sprite);
     sprite->sState = 6;
     sprite->sTimer = 0;
     break;
@@ -732,7 +696,7 @@ void UpdateRayquazaSpotlightEffect(struct FieldEffectSpriteTailStub *sprite) {
     if (AnimateRayquazaInFigure8(sprite)) {
       sprite->sTimer = 0;
       if (++sprite->sCounter <= 2) {
-        InitRayquazaForFigure8Anim(sprite);
+        InitRayquazaForFigure8Anim((struct RayquazaFigure8SpriteStub *)sprite);
       } else {
         sprite->sCounter = 0;
         sprite->sState = 7;
@@ -752,7 +716,7 @@ void UpdateRayquazaSpotlightEffect(struct FieldEffectSpriteTailStub *sprite) {
     }
 
     SetGpuReg(REG_OFFSET_BG0VOFS, 0);
-    FieldEffectStop(sprite, FLDEFF_RAYQUAZA_SPOTLIGHT);
+    FieldEffectStop((struct Sprite *)sprite, FLDEFF_RAYQUAZA_SPOTLIGHT);
     break;
   }
 
@@ -771,18 +735,18 @@ void UpdateRayquazaSpotlightEffect(struct FieldEffectSpriteTailStub *sprite) {
 
 void UpdateJumpImpactEffect(struct FieldEffectSpriteTailStub *sprite) {
   if (sprite->animEnded) {
-    FieldEffectStop(sprite, sprite->sJumpFldEff);
+    FieldEffectStop((struct Sprite *)sprite, sprite->sJumpFldEff);
   } else {
-    UpdateEventObjectSpriteVisibility(sprite, FALSE);
+    UpdateEventObjectSpriteVisibility((struct Sprite *)sprite, FALSE);
     SetObjectSubpriorityByZCoord(sprite->sJumpElevation, sprite, 0);
   }
 }
 
 void WaitFieldEffectSpriteAnim(struct FieldEffectSpriteTailStub *sprite) {
   if (sprite->animEnded)
-    FieldEffectStop(sprite, sprite->sWaitFldEff);
+    FieldEffectStop((struct Sprite *)sprite, sprite->sWaitFldEff);
   else
-    UpdateEventObjectSpriteVisibility(sprite, FALSE);
+    UpdateEventObjectSpriteVisibility((struct Sprite *)sprite, FALSE);
 }
 
 void UpdateGrassFieldEffectSubpriority(struct FieldEffectSpriteTailStub *sprite,
@@ -797,13 +761,13 @@ void UpdateGrassFieldEffectSubpriority(struct FieldEffectSpriteTailStub *sprite,
   SetObjectSubpriorityByZCoord(elevation, sprite, subpriority);
 
   for (i = 0; i < OBJECT_EVENTS_COUNT; i++) {
-    struct FieldEffectObjectEventTailStub *objectEvent = &gObjectEvents[i];
+    struct FieldEffectObjectEventTailStub *objectEvent = &((struct FieldEffectObjectEventTailStub *)gObjectEvents)[i];
 
     if (objectEvent->active) {
       struct FieldEffectSpriteTailStub *linkedSprite;
 
       (void)GetEventObjectGraphicsInfo(objectEvent->graphicsId);
-      linkedSprite = &gSprites[objectEvent->spriteId];
+      linkedSprite = &((struct FieldEffectSpriteTailStub *)gSprites)[objectEvent->spriteId];
 
       xhi = sprite->x + sprite->centerToCornerVecX;
       var = sprite->x - sprite->centerToCornerVecX;
@@ -835,5 +799,3 @@ void UpdateGrassFieldEffectSubpriority(struct FieldEffectSpriteTailStub *sprite,
 #undef sJumpElevation
 #undef sJumpFldEff
 #undef sWaitFldEff
-
-#endif /* FIELD_EFFECT_HELPERS_AFTER_INIT_RAYQUAZA_FIGURE8 */
