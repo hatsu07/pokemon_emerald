@@ -10,6 +10,24 @@ extern u32 sRecordMixingWork12;
 extern u8 gBlockSendBuffer[];
 extern u8 GetBlockReceivedStatus(void);
 extern u8 GetLinkPlayerCountAsBitFlags(void);
+extern u8 sLinkWork37;
+extern u8 gStringVar1[];
+extern const u8 gText_MixingRecords[];
+extern void *sSentRecord;
+extern void *sReceivedRecords;
+extern void PrintTextOnRecordMixing(const u8 *text);
+extern void ClearLinkCallback_2(void);
+extern u8 GetLinkPlayerCount_2(void);
+extern u8 IsLinkMaster(void);
+extern u8 GetSavedPlayerCount(void);
+extern void PlaySE(u16 songNum);
+extern void CheckShouldAdvanceLinkState(void);
+extern u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, u8 mode, u8 n);
+extern u32 Link_AnyPartnersPlayingRubyOrSapphire(void);
+u8 GetMultiplayerId_(void);
+void StorePtrInTaskData(void *records, u16 *asShort);
+void Task_SendPacket(u8 taskId);
+void Task_CopyReceiveBuffer(u8 taskId);
 extern void ResetBlockReceivedFlag(u8 playerId);
 extern void SendBlockRequest(u8 requestType);
 extern u8 GetMultiplayerId(void);
@@ -29,6 +47,89 @@ extern void ReceiveExchangePacket(u32 multiplayerId);
 #define tParentTaskId data[0]
 #define tNumChunksRecv(i) data[1 + (i)]
 #define tRecvRecords data[5]
+
+void Task_MixingRecordsRecv(u8 taskId) {
+  struct Task *task = &gTasks[taskId];
+
+  switch (task->tState) {
+  case 0:
+    PrintTextOnRecordMixing(gText_MixingRecords);
+    task->data[8] = 0x708;
+    task->tState = 400;
+    ClearLinkCallback_2();
+    break;
+  case 100:
+    if (++task->data[12] > 20) {
+      task->data[12] = 0;
+      task->tState = 101;
+    }
+    break;
+  case 101: {
+    u8 players = GetLinkPlayerCount_2();
+    if (IsLinkMaster() == TRUE) {
+      if (players == GetSavedPlayerCount()) {
+        PlaySE(0x15);
+        task->tState = 201;
+        task->data[12] = 0;
+      }
+    } else {
+      PlaySE(0x16);
+      task->tState = 301;
+    }
+  } break;
+  case 201:
+    if (GetSavedPlayerCount() == GetLinkPlayerCount_2() &&
+        ++task->data[12] > GetLinkPlayerCount_2() * 30) {
+      CheckShouldAdvanceLinkState();
+      task->tState = 1;
+    }
+    break;
+  case 301:
+    if (GetSavedPlayerCount() == GetLinkPlayerCount_2())
+      task->tState = 1;
+    break;
+  case 400:
+    if (++task->data[12] > 20) {
+      task->tState = 1;
+      task->data[12] = 0;
+    }
+    break;
+  case 1:
+    if (sLinkWork37) {
+      ConvertIntToDecimalStringN(gStringVar1, GetMultiplayerId_(), 2, 2);
+      task->tState = 5;
+    }
+    break;
+  case 2: {
+    u8 subTaskId;
+    task->data[6] = GetLinkPlayerCount_2();
+    task->tState = 0;
+    task->data[5] = GetMultiplayerId_();
+    task->func = Task_SendPacket;
+    if (Link_AnyPartnersPlayingRubyOrSapphire()) {
+      StorePtrInTaskData(sSentRecord, &task->tSentRecord);
+      subTaskId = CreateTask(Task_CopyReceiveBuffer, 80);
+      task->tCopyTaskId = subTaskId;
+      gTasks[subTaskId].data[0] = taskId;
+      StorePtrInTaskData(sReceivedRecords, &gTasks[subTaskId].data[5]);
+      sRecordMixingWork12 = 0x1230;
+    } else {
+      StorePtrInTaskData(sSentRecord, &task->tSentRecord);
+      subTaskId = CreateTask(Task_CopyReceiveBuffer, 80);
+      task->tCopyTaskId = subTaskId;
+      gTasks[subTaskId].data[0] = taskId;
+      StorePtrInTaskData(sReceivedRecords, &gTasks[subTaskId].data[5]);
+      sRecordMixingWork12 = 0x1444;
+    }
+  } break;
+  case 5:
+    if (++task->data[10] > 60) {
+      task->data[10] = 0;
+      task->tState = 2;
+    }
+    break;
+  }
+}
 
 void Task_SendPacket(u8 taskId) {
   struct Task *task = &gTasks[taskId];

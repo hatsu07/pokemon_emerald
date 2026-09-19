@@ -1634,6 +1634,7 @@ add_agbcc_module(FIELD_EFFECT_HELPERS_C_OWNER field_effect_helpers
 # BEGIN RECORD_MIXING_C_OWNER
 add_agbcc_module(RECORD_MIXING_C_OWNER record_mixing
     SYMBOL_SIZES
+        "Task_MixingRecordsRecv=584"
         "Task_SendPacket=196"
         "Task_CopyReceiveBuffer=316"
         "Task_WaitReceivePacket=52"
