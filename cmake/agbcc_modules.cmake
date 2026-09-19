@@ -1634,6 +1634,10 @@ add_agbcc_module(FIELD_EFFECT_HELPERS_C_OWNER field_effect_helpers
 # BEGIN RECORD_MIXING_C_OWNER
 add_agbcc_module(RECORD_MIXING_C_OWNER record_mixing
     SYMBOL_SIZES
+        "Task_WaitReceivePacket=52"
+        "Task_ReceivePacket=52"
+        "Task_SendPacket_SwitchToReceive=40"
+        "LoadPtrFromTaskData=12"
         "StorePtrInTaskData=8"
         "GetMultiplayerId_=16"
         "GetPlayerRecvBuffer=16"

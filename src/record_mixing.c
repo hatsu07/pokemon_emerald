@@ -1,18 +1,42 @@
 /* Consolidated record_mixing C source. */
 
-typedef unsigned char u8;
-typedef signed int s32;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef u8 bool8;
+#include "core/task.h"
+
+#define FALSE 0
+#define TRUE 1
+
+extern u8 sRecordMixingWork1;
+extern void ReceiveExchangePacket(u32 multiplayerId);
+
+void Task_WaitReceivePacket(u8 taskId) {
+  struct Task *task = &gTasks[taskId];
+
+  if (!gTasks[task->data[10]].isActive)
+    DestroyTask(taskId);
+}
+
+void Task_ReceivePacket(u8 taskId) {
+  struct Task *task = &gTasks[taskId];
+
+  task->func = Task_WaitReceivePacket;
+  if (sRecordMixingWork1 == TRUE)
+    ReceiveExchangePacket(task->data[5]);
+}
+
+void Task_SendPacket_SwitchToReceive(u8 taskId) {
+  gTasks[taskId].func = Task_ReceivePacket;
+  sRecordMixingWork1 = TRUE;
+}
+
+void *LoadPtrFromTaskData(const u16 *asShort) {
+  return (void *)(asShort[0] | (asShort[1] << 16));
+}
 
 void StorePtrInTaskData(void *records, u16 *asShort) {
   asShort[0] = (u32)records;
   asShort[1] = ((u32)records >> 16);
 }
 
-#define FALSE 0
-#define TRUE 1
 #define MAX_LINK_PLAYERS 4
 
 struct RecordMixingLinkPlayerLayout {
