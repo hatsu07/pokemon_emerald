@@ -625,9 +625,7 @@ string(REPLACE
 # BEGIN MATCHING AGBCC UNION ROOM PARTNER TRAINER CARD SUB705
 string(CONCAT UNION_ROOM_PARTNER_TRAINER_CARD_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/union_room.o(.text);\n"
-    "        ${C_BUILD_DIR}/union_room_start_script_interaction.o(.text);\n"
-    "        ${C_BUILD_DIR}/union_room_active_partners_info.o(.text);\n"
-    "        ${C_BUILD_DIR}/union_room_partner_trainer_card.o(.text);")
+    "        ${C_BUILD_DIR}/union_room_start_script_interaction.o(.text);")
 replace_linker_text_placement(
     union_room
     "${UNION_ROOM_PARTNER_TRAINER_CARD_NEW_PLACEMENT}"

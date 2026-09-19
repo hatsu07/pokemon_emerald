@@ -1,7 +1,3 @@
-/* Consolidated Union Room C source. Each block is compiled separately by
- * cmake/agbcc_modules.cmake. */
-
-#if defined(UNION_ROOM_START_SCRIPT_INTERACTION)
 #include "script.h"
 extern void ScriptFreezeEventObjects(void);
 
@@ -9,9 +5,50 @@ void StartScriptInteraction(void) {
   ScriptContext2_Enable();
   ScriptFreezeEventObjects();
 }
-#endif /* UNION_ROOM_START_SCRIPT_INTERACTION */
+/*
+ * Layout-compatible subset used by GetActivePartnersInfo.
+ * Upstream fields:
+ *   WirelessLink_URoom.incomingParentList @ +0x0C
+ *   RfuIncomingPlayer size              = 0x1C
+ *   compatibility.playerTrainerId[0]    @ +0x02
+ *   RfuGameData.playerGender bit        @ +0x0B bit 0
+ *   RfuIncomingPlayer.active bit        @ +0x18 bit 0
+ */
+struct ActivePartnersIncomingPlayer {
+  unsigned char pad00[2];
+  unsigned char trainerIdLow;
+  unsigned char pad03[8];
+  unsigned char playerGender : 1;
+  unsigned char pad0C[12];
+  unsigned char active : 1;
+  unsigned char pad19[3];
+};
 
-#if defined(UNION_ROOM_PARTNER_TRAINER_CARD)
+struct ActivePartnersIncomingList {
+  struct ActivePartnersIncomingPlayer players[5];
+};
+
+struct ActivePartnersURoom {
+  void *playerList;
+  void *incomingChildList;
+  void *spawnPlayer;
+  struct ActivePartnersIncomingList *incomingParentList;
+};
+
+unsigned char GetActivePartnersInfo(struct ActivePartnersURoom *data) {
+  unsigned char retVal = 0x80;
+  unsigned char i;
+
+  for (i = 0; i < 4; i++) {
+    if (data->incomingParentList->players[i].active) {
+      retVal |= data->incomingParentList->players[i].playerGender << 3;
+      retVal |= data->incomingParentList->players[i].trainerIdLow & 7;
+      break;
+    }
+  }
+
+  return retVal;
+}
 typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -154,51 +191,3 @@ void ViewURoomPartnerTrainerCard(u8 *unused, struct WirelessLink_URoomJP *data,
     StringAppend(gStringVar4, data->trainerCardMsgStrBuffer);
   }
 }
-#endif /* UNION_ROOM_PARTNER_TRAINER_CARD */
-
-#if defined(UNION_ROOM_ACTIVE_PARTNERS_INFO)
-/*
- * Layout-compatible subset used by GetActivePartnersInfo.
- * Upstream fields:
- *   WirelessLink_URoom.incomingParentList @ +0x0C
- *   RfuIncomingPlayer size              = 0x1C
- *   compatibility.playerTrainerId[0]    @ +0x02
- *   RfuGameData.playerGender bit        @ +0x0B bit 0
- *   RfuIncomingPlayer.active bit        @ +0x18 bit 0
- */
-struct ActivePartnersIncomingPlayer {
-  unsigned char pad00[2];
-  unsigned char trainerIdLow;
-  unsigned char pad03[8];
-  unsigned char playerGender : 1;
-  unsigned char pad0C[12];
-  unsigned char active : 1;
-  unsigned char pad19[3];
-};
-
-struct ActivePartnersIncomingList {
-  struct ActivePartnersIncomingPlayer players[5];
-};
-
-struct ActivePartnersURoom {
-  void *playerList;
-  void *incomingChildList;
-  void *spawnPlayer;
-  struct ActivePartnersIncomingList *incomingParentList;
-};
-
-unsigned char GetActivePartnersInfo(struct ActivePartnersURoom *data) {
-  unsigned char retVal = 0x80;
-  unsigned char i;
-
-  for (i = 0; i < 4; i++) {
-    if (data->incomingParentList->players[i].active) {
-      retVal |= data->incomingParentList->players[i].playerGender << 3;
-      retVal |= data->incomingParentList->players[i].trainerIdLow & 7;
-      break;
-    }
-  }
-
-  return retVal;
-}
-#endif /* UNION_ROOM_ACTIVE_PARTNERS_INFO */
