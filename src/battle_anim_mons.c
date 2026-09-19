@@ -2779,3 +2779,342 @@ u8 CreateAdditionalMonSpriteForMoveAnim(
 }
 
 #endif /* BATTLE_ANIM_MONS_CREATE_ADDITIONAL_MON */
+
+#if defined(BATTLE_ANIM_MONS_SPRITE_COORD_UTILS)
+
+/*
+ * pokemon_compat.h is intentionally included after the fundamental typedefs.
+ * The header uses u8/u16/u32 in struct PokemonCompat and does not own those
+ * typedefs in this matching-C compatibility environment.
+ */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "pokemon/pokemon_compat.h"
+
+#define TRUE 1
+#define FALSE 0
+#define B_SIDE_PLAYER 0
+#define BATTLE_PARTNER(battler) ((battler) ^ 2)
+
+#define MON_DATA_PERSONALITY 0
+#define MON_DATA_SPECIES 11
+
+#define SPECIES_UNOWN 201
+#define SPECIES_CASTFORM 385
+#define SPECIES_EGG 412
+#define NUM_SPECIES 412
+#define SPECIES_UNOWN_B 413
+#define NUM_UNOWN_FORMS 28
+
+#define GET_UNOWN_LETTER(personality)                                          \
+    (((((personality) & 0x3000000) >> 18) | (((personality) & 0x30000) >> 12) | \
+      (((personality) & 0x300) >> 6) | ((personality) & 3)) %                  \
+     NUM_UNOWN_FORMS)
+
+#define GET_MON_COORDS_WIDTH(size) (((size) >> 4) * 8)
+#define GET_MON_COORDS_HEIGHT(size) (((size) & 0xF) * 8)
+
+#define BATTLER_COORD_X 0
+#define BATTLER_COORD_Y 1
+#define BATTLER_COORD_X_2 2
+#define BATTLER_COORD_Y_PIC_OFFSET 3
+#define BATTLER_COORD_Y_PIC_OFFSET_DEFAULT 4
+
+#define BATTLER_COORD_ATTR_HEIGHT 0
+#define BATTLER_COORD_ATTR_WIDTH 1
+#define BATTLER_COORD_ATTR_TOP 2
+#define BATTLER_COORD_ATTR_BOTTOM 3
+#define BATTLER_COORD_ATTR_LEFT 4
+#define BATTLER_COORD_ATTR_RIGHT 5
+#define BATTLER_COORD_ATTR_RAW_BOTTOM 6
+
+#define ST_OAM_OBJ_WINDOW 2
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_full_compat.h"
+
+struct MonCoordsSpriteCoordCompat
+{
+    u8 size;
+    u8 y_offset;
+    u8 filler[2];
+};
+
+struct BattleSpriteInfoSpriteCoordCompat
+{
+    u8 filler0[2];
+    u16 transformSpecies;
+};
+
+struct BattleSpritesDataSpriteCoordCompat
+{
+    struct BattleSpriteInfoSpriteCoordCompat *battlerData;
+};
+
+struct ContestMoveAnimSpriteCoordCompat
+{
+    u16 species;
+    u16 targetSpecies;
+    u8 hasTargetAnim : 1;
+    u8 fillerFlags : 7;
+    u8 filler5[3];
+    u32 personality;
+    u8 filler12[4];
+    u32 targetPersonality;
+};
+
+struct ContestResourcesSpriteCoordCompat
+{
+    u8 filler0[24];
+    struct ContestMoveAnimSpriteCoordCompat *moveAnim;
+};
+
+extern struct BattleSpritesDataSpriteCoordCompat *gBattleSpritesDataPtr;
+extern struct ContestResourcesSpriteCoordCompat *gContestResources;
+extern struct PokemonCompat gPlayerParty[];
+extern struct PokemonCompat gEnemyParty[];
+extern u16 gBattlerPartyIndexes[];
+extern u32 gTransformedPersonalities[];
+extern u8 gBattleMonForms[];
+
+extern const struct MonCoordsSpriteCoordCompat gCastformFrontSpriteCoords[];
+extern const struct MonCoordsSpriteCoordCompat gMonBackPicCoords[];
+extern const struct MonCoordsSpriteCoordCompat gMonFrontPicCoords[];
+
+extern struct Sprite gSprites[];
+
+extern bool8 IsContest(void);
+extern bool8 IsDoubleBattle(void);
+extern u8 GetBattlerSide(u8 battler);
+extern u8 GetBattlerSpriteCoord(u8 battler, u8 coordType);
+extern u32 GetMonData(struct PokemonCompat *mon, s32 field);
+
+extern void DestroySpriteAndFreeResources(struct Sprite *sprite);
+extern u8 CreateInvisibleSpriteWithCallback(SpriteCallback callback);
+extern void SpriteCallbackDummy(struct Sprite *sprite);
+
+void DestroySpriteAndFreeResources_(struct Sprite *sprite)
+{
+    DestroySpriteAndFreeResources(sprite);
+}
+
+s16 GetBattlerSpriteCoordAttr(u8 battler, u8 attr)
+{
+    u16 species;
+    u32 personality;
+    u16 letter;
+    u16 unownSpecies;
+    int ret;
+    const struct MonCoordsSpriteCoordCompat *coords;
+    struct BattleSpriteInfoSpriteCoordCompat *spriteInfo;
+
+    if (IsContest())
+    {
+        if (gContestResources->moveAnim->hasTargetAnim)
+        {
+            species = gContestResources->moveAnim->targetSpecies;
+            personality = gContestResources->moveAnim->targetPersonality;
+        }
+        else
+        {
+            species = gContestResources->moveAnim->species;
+            personality = gContestResources->moveAnim->personality;
+        }
+
+        if (species == SPECIES_UNOWN)
+        {
+            letter = GET_UNOWN_LETTER(personality);
+            if (!letter)
+                unownSpecies = SPECIES_UNOWN;
+            else
+                unownSpecies = letter + SPECIES_UNOWN_B - 1;
+            coords = &gMonBackPicCoords[unownSpecies];
+        }
+        else if (species == SPECIES_CASTFORM)
+        {
+            coords = &gCastformFrontSpriteCoords[gBattleMonForms[battler]];
+        }
+        else if (species <= SPECIES_EGG)
+        {
+            coords = &gMonBackPicCoords[species];
+        }
+        else
+        {
+            coords = &gMonBackPicCoords[0];
+        }
+    }
+    else
+    {
+        if (GetBattlerSide(battler) == B_SIDE_PLAYER)
+        {
+            spriteInfo = gBattleSpritesDataPtr->battlerData;
+            if (!spriteInfo[battler].transformSpecies)
+            {
+                species = GetMonData(
+                    &gPlayerParty[gBattlerPartyIndexes[battler]],
+                    MON_DATA_SPECIES);
+                personality = GetMonData(
+                    &gPlayerParty[gBattlerPartyIndexes[battler]],
+                    MON_DATA_PERSONALITY);
+            }
+            else
+            {
+                species = spriteInfo[battler].transformSpecies;
+                personality = gTransformedPersonalities[battler];
+            }
+
+            if (species == SPECIES_UNOWN)
+            {
+                letter = GET_UNOWN_LETTER(personality);
+                if (!letter)
+                    unownSpecies = SPECIES_UNOWN;
+                else
+                    unownSpecies = letter + SPECIES_UNOWN_B - 1;
+                coords = &gMonBackPicCoords[unownSpecies];
+            }
+            else if (species > NUM_SPECIES)
+            {
+                coords = &gMonBackPicCoords[0];
+            }
+            else
+            {
+                coords = &gMonBackPicCoords[species];
+            }
+        }
+        else
+        {
+            spriteInfo = gBattleSpritesDataPtr->battlerData;
+            if (!spriteInfo[battler].transformSpecies)
+            {
+                species = GetMonData(
+                    &gEnemyParty[gBattlerPartyIndexes[battler]],
+                    MON_DATA_SPECIES);
+                personality = GetMonData(
+                    &gEnemyParty[gBattlerPartyIndexes[battler]],
+                    MON_DATA_PERSONALITY);
+            }
+            else
+            {
+                species = spriteInfo[battler].transformSpecies;
+                personality = gTransformedPersonalities[battler];
+            }
+
+            if (species == SPECIES_UNOWN)
+            {
+                letter = GET_UNOWN_LETTER(personality);
+                if (!letter)
+                    unownSpecies = SPECIES_UNOWN;
+                else
+                    unownSpecies = letter + SPECIES_UNOWN_B - 1;
+                coords = &gMonFrontPicCoords[unownSpecies];
+            }
+            else if (species == SPECIES_CASTFORM)
+            {
+                coords = &gCastformFrontSpriteCoords[gBattleMonForms[battler]];
+            }
+            else if (species > NUM_SPECIES)
+            {
+                coords = &gMonFrontPicCoords[0];
+            }
+            else
+            {
+                coords = &gMonFrontPicCoords[species];
+            }
+        }
+    }
+
+    switch (attr)
+    {
+    case BATTLER_COORD_ATTR_HEIGHT:
+        return GET_MON_COORDS_HEIGHT(coords->size);
+    case BATTLER_COORD_ATTR_WIDTH:
+        return GET_MON_COORDS_WIDTH(coords->size);
+    case BATTLER_COORD_ATTR_LEFT:
+        return GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2)
+             - (GET_MON_COORDS_WIDTH(coords->size) / 2);
+    case BATTLER_COORD_ATTR_RIGHT:
+        return GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2)
+             + (GET_MON_COORDS_WIDTH(coords->size) / 2);
+    case BATTLER_COORD_ATTR_TOP:
+        return GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET)
+             - (GET_MON_COORDS_HEIGHT(coords->size) / 2);
+    case BATTLER_COORD_ATTR_BOTTOM:
+        return GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET)
+             + (GET_MON_COORDS_HEIGHT(coords->size) / 2);
+    case BATTLER_COORD_ATTR_RAW_BOTTOM:
+        ret = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y) + 31;
+        return ret - coords->y_offset;
+    default:
+        return 0;
+    }
+}
+
+void SetAverageBattlerPositions(
+    u8 battler,
+    bool8 respectMonPicOffsets,
+    s16 *x,
+    s16 *y)
+{
+    u8 xCoordType;
+    u8 yCoordType;
+    s16 battlerX;
+    s16 battlerY;
+    s16 partnerX;
+    s16 partnerY;
+
+    if (!respectMonPicOffsets)
+    {
+        xCoordType = BATTLER_COORD_X;
+        yCoordType = BATTLER_COORD_Y;
+    }
+    else
+    {
+        xCoordType = BATTLER_COORD_X_2;
+        yCoordType = BATTLER_COORD_Y_PIC_OFFSET;
+    }
+
+    battlerX = GetBattlerSpriteCoord(battler, xCoordType);
+    battlerY = GetBattlerSpriteCoord(battler, yCoordType);
+    if (IsDoubleBattle() && !IsContest())
+    {
+        partnerX = GetBattlerSpriteCoord(BATTLE_PARTNER(battler), xCoordType);
+        partnerY = GetBattlerSpriteCoord(BATTLE_PARTNER(battler), yCoordType);
+    }
+    else
+    {
+        partnerX = battlerX;
+        partnerY = battlerY;
+    }
+
+    *x = (battlerX + partnerX) / 2;
+    *y = (battlerY + partnerY) / 2;
+}
+
+u8 CreateInvisibleSpriteCopy(int battler, u8 spriteId, int species)
+{
+    u8 newSpriteId = CreateInvisibleSpriteWithCallback(SpriteCallbackDummy);
+
+    gSprites[newSpriteId] = gSprites[spriteId];
+    gSprites[newSpriteId].usingSheet = TRUE;
+    gSprites[newSpriteId].oam.priority = 0;
+    gSprites[newSpriteId].oam.objMode = ST_OAM_OBJ_WINDOW;
+    gSprites[newSpriteId].oam.tileNum = gSprites[spriteId].oam.tileNum;
+    gSprites[newSpriteId].callback = SpriteCallbackDummy;
+
+    return newSpriteId;
+}
+
+#endif /* BATTLE_ANIM_MONS_SPRITE_COORD_UTILS */

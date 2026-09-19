@@ -666,6 +666,18 @@ add_agbcc_module(BATTLE_ANIM_MONS_CREATE_ADDITIONAL_MON battle_anim_mons_create_
     SYMBOL_SIZES
         "CreateAdditionalMonSpriteForMoveAnim=636"
 )
+
+# BEGIN MATCHING AGBCC BATTLE_ANIM_MONS SPRITE COORD UTILS
+add_agbcc_module(BATTLE_ANIM_MONS_SPRITE_COORD_UTILS battle_anim_mons_sprite_coord_utils
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_SPRITE_COORD_UTILS
+    SYMBOL_SIZES
+        "DestroySpriteAndFreeResources_=12"
+        "GetBattlerSpriteCoordAttr=776"
+        "SetAverageBattlerPositions=164"
+        "CreateInvisibleSpriteCopy=164"
+)
+# END MATCHING AGBCC BATTLE_ANIM_MONS SPRITE COORD UTILS
 # END MATCHING AGBCC BATTLE_ANIM_MONS CREATE ADDITIONAL MON
 # END MATCHING AGBCC BATTLE_ANIM_MONS PRIORITY HELPERS
 # END MATCHING AGBCC BATTLE_ANIM_MONS POST_POINTER CORE
