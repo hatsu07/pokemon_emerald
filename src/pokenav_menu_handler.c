@@ -6,7 +6,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef unsigned int bool32;
 typedef unsigned char bool8;
-#include "main_new_keys.h"
+#include "system/main_new_keys.h"
 
 #define FALSE 0
 #define TRUE 1

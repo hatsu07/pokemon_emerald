@@ -2,10 +2,10 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
-#include "pltt_data.h"
+#include "graphics/pltt_data.h"
 typedef signed int s32;
 typedef unsigned int u32;
-#include "sprite_template_opaque.h"
+#include "graphics/sprite_template_opaque.h"
 #define FALSE 0
 #define TRUE 1
 #define NULL ((void *)0)

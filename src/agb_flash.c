@@ -1,4 +1,4 @@
-#include "agb_flash_internal.h"
+#include "hardware/agb_flash_internal.h"
 
 void SwitchFlashBank(u8 bankNum) {
   FLASH_WRITE(0x5555, 0xAA);

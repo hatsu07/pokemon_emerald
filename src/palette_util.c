@@ -1,6 +1,6 @@
-#include "global.h"
-#include "pltt_data.h"
-#include "palette_util.h"
+#include "core/global.h"
+#include "graphics/pltt_data.h"
+#include "graphics/palette_util.h"
 
 typedef signed long long s64;
 typedef unsigned long long u64;

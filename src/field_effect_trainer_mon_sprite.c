@@ -5,11 +5,11 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
 
-#include "compressed_sprite_sheet.h"
-#include "oam_data_u16.h"
-#include "compressed_sprite_palette.h"
-#include "sprite_palette_void.h"
-#include "sprite_template_opaque.h"
+#include "graphics/compressed_sprite_sheet.h"
+#include "graphics/oam_data_u16.h"
+#include "graphics/compressed_sprite_palette.h"
+#include "graphics/sprite_palette_void.h"
+#include "graphics/sprite_template_opaque.h"
 
 #define TRUE 1
 #define MAX_SPRITES 64

@@ -1,6 +1,6 @@
-#include "task.h"
-#include "player_avatar_compat.h"
-#include "map_header_map_type.h"
+#include "core/task.h"
+#include "field/player_avatar_compat.h"
+#include "field/map_header_map_type.h"
 
 #define MAP_TYPE_UNDERWATER 5
 

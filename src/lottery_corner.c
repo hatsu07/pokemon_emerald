@@ -1,5 +1,5 @@
 typedef unsigned char u8;
-#include "pokemon_compat.h"
+#include "pokemon/pokemon_compat.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
 

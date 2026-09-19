@@ -1,5 +1,5 @@
-#include "task.h"
-#include "battle_anim_sprite_compat.h"
+#include "core/task.h"
+#include "battle/battle_anim_sprite_compat.h"
 
 #define B_SIDE_PLAYER 0
 #define ANIM_ATTACKER 0

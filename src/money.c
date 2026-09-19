@@ -4,8 +4,8 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
-#include "saveblock2_encryption_key.h"
-#include "window_template_jp.h"
+#include "save/saveblock2_encryption_key.h"
+#include "graphics/window_template_jp.h"
 
 #define FALSE 0
 #define TRUE 1

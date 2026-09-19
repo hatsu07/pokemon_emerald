@@ -1,9 +1,9 @@
 #ifndef GUARD_SAVE_FAILED_SCREEN_H
 #define GUARD_SAVE_FAILED_SCREEN_H
 
-#include "gba.h"
-#include "global.h"
-#include "oam_data_u16.h"
+#include "hardware/gba.h"
+#include "core/global.h"
+#include "graphics/oam_data_u16.h"
 
 #define TEXT_COLOR_TRANSPARENT 0
 #define TEXT_DYNAMIC_COLOR_6 15

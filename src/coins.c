@@ -2,9 +2,9 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-#include "saveblock2_encryption_key.h"
+#include "save/saveblock2_encryption_key.h"
 typedef signed int s32;
-#include "window_template_jp.h"
+#include "graphics/window_template_jp.h"
 
 // 真偽値
 #define FALSE 0

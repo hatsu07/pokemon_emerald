@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
-#include "window_template_jp.h"
+#include "graphics/window_template_jp.h"
 typedef unsigned int u32;
 
 #define FALSE 0

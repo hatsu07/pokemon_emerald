@@ -1,4 +1,4 @@
-#include "sprite.h"
+#include "graphics/sprite.h"
 
 /* Consolidated Pokeball glow field effect C source. Each block is compiled
  * separately by cmake/agbcc_modules.cmake. */
@@ -36,7 +36,7 @@ struct Sprite {
   u8 tail[6];
 };
 
-#include "coords16.h"
+#include "field/coords16.h"
 
 extern struct Sprite gSprites[MAX_SPRITES + 1];
 
@@ -196,7 +196,7 @@ void PokeballGlowEffect_WaitAfterFlash(struct Sprite *sprite) {
 #endif /* FIELD_EFFECT_POKEBALL_GLOW */
 
 #if defined(FIELD_EFFECT_POKEBALL_GLOW_MONITOR)
-#include "task.h"
+#include "core/task.h"
 
 #define MAX_SPRITES 64
 

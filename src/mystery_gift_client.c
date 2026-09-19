@@ -375,7 +375,7 @@ typedef u32 bool32;
 #define FALSE 0
 #define TRUE 1
 
-#include "mystery_gift_link_compat.h"
+#include "link/mystery_gift_link_compat.h"
 
 struct MEventClientCmdCompat {
   u32 instr;

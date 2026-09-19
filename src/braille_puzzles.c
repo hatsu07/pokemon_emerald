@@ -1,5 +1,5 @@
-#include "task.h"
-#include "pokemon_compat.h"
+#include "core/task.h"
+#include "pokemon/pokemon_compat.h"
 
 #define FLAG_SYS_BRAILLE_DIG 0x08AF
 #define FLAG_SYS_REGIROCK_PUZZLE_COMPLETED 0x08B0

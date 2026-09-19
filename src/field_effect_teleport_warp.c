@@ -1,7 +1,7 @@
-#include "sprite.h"
-#include "task.h"
-#include "palette_fade_byte7.h"
-#include "player_avatar_compat.h"
+#include "graphics/sprite.h"
+#include "core/task.h"
+#include "graphics/palette_fade_byte7.h"
+#include "field/player_avatar_compat.h"
 
 #define OBJECT_EVENTS_COUNT 16
 #define SPRITES_COUNT 64
@@ -16,8 +16,8 @@
 
 struct Task;
 typedef void (*TeleportWarpFunc)(struct Task *);
-#include "object_event_full_compat.h"
-#include "field_effect_warp_sprite_compat.h"
+#include "field/object_event_full_compat.h"
+#include "field/field_effect_warp_sprite_compat.h"
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct Sprite gSprites[SPRITES_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;

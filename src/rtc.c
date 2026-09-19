@@ -1,5 +1,5 @@
 typedef unsigned char u8;
-#include "siirtc_info.h"
+#include "system/siirtc_info.h"
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -7,7 +7,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef unsigned char bool8;
 typedef volatile unsigned short vu16;
-#include "local_time.h"
+#include "system/local_time.h"
 
 #define FALSE 0
 #define TRUE 1

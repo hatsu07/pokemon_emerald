@@ -8,7 +8,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 typedef unsigned char bool8;
-#include "pokemon_compat.h"
+#include "pokemon/pokemon_compat.h"
 
 #define FALSE 0
 #define TRUE 1

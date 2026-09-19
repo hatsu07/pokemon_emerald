@@ -1,5 +1,5 @@
-#include "task.h"
-#include "window_template_jp.h"
+#include "core/task.h"
+#include "graphics/window_template_jp.h"
 
 // 基本型定義
 

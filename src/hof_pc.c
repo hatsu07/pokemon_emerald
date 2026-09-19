@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-#include "palette_fade_byte7.h"
+#include "graphics/palette_fade_byte7.h"
 
 
 extern void (*gFieldCallback)(void);

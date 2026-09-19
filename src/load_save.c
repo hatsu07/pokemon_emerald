@@ -6,8 +6,8 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef volatile unsigned short vu16;
 typedef u32 bool32;
-#include "object_event_opaque.h"
-#include "pokemon_compat.h"
+#include "field/object_event_opaque.h"
+#include "pokemon/pokemon_compat.h"
 
 #define FALSE 0
 #define TRUE 1

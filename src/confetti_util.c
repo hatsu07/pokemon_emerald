@@ -1,5 +1,5 @@
-#include "sprite.h"
-#include "main_oam_buffer_compat.h"
+#include "graphics/sprite.h"
+#include "system/main_oam_buffer_compat.h"
 
 typedef unsigned int bool32;
 #define DISPLAY_HEIGHT 160

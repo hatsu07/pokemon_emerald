@@ -1,6 +1,6 @@
-#include "task.h"
-#include "player_avatar_compat.h"
-#include "object_event_metatile_compat.h"
+#include "core/task.h"
+#include "field/player_avatar_compat.h"
+#include "field/object_event_metatile_compat.h"
 
 #define OBJECT_EVENTS_COUNT 16
 

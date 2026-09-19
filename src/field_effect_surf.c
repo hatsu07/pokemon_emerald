@@ -1,5 +1,5 @@
-#include "task.h"
-#include "player_avatar_compat.h"
+#include "core/task.h"
+#include "field/player_avatar_compat.h"
 
 #define MAX_TASKS 16
 #define MAX_OBJECT_EVENTS 16

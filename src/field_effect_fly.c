@@ -1,7 +1,7 @@
-#include "task.h"
-#include "object_event_flags_compat.h"
-#include "palette_fade_active.h"
-#include "player_avatar_compat.h"
+#include "core/task.h"
+#include "field/object_event_flags_compat.h"
+#include "graphics/palette_fade_active.h"
+#include "field/player_avatar_compat.h"
 
 #define PARTY_SIZE 6
 #define OBJECT_EVENTS_COUNT 16

@@ -1,7 +1,7 @@
-#include "sprite.h"
-#include "task.h"
-#include "palette_fade_byte7.h"
-#include "player_avatar_compat.h"
+#include "graphics/sprite.h"
+#include "core/task.h"
+#include "graphics/palette_fade_byte7.h"
+#include "field/player_avatar_compat.h"
 
 /* Consolidated Fly field effect C source. Each block is compiled separately by
  * cmake/agbcc_modules.cmake. */
@@ -406,7 +406,7 @@ void SpriteCB_FlyBirdSwoopDown(struct Sprite *sprite) {
 #define tAvatarFlags data[15]
 
 
-#include "coords16.h"
+#include "field/coords16.h"
 
 struct ObjectEvent {
   u32 active : 1;

@@ -12,7 +12,7 @@ typedef u32 size_t;
 #define MG_LINK_BUFFER_SIZE 0x400
 #define BLOCK_BUFFER_SIZE 0x100
 
-#include "mystery_gift_link_compat.h"
+#include "link/mystery_gift_link_compat.h"
 
 struct MEventSendRecvHeader {
   u16 ident;

@@ -1,7 +1,7 @@
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
-#include "sprite_compat.h"
+#include "graphics/sprite_compat.h"
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;

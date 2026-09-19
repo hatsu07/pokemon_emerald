@@ -3732,7 +3732,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 
 // 向き座標構造体
-#include "coords16.h"
+#include "field/coords16.h"
 
 // 向きオブジェクト構造体
 struct FaceObject {
@@ -6574,7 +6574,7 @@ typedef unsigned int u32;
 typedef u8 bool8;
 
 // 16ビット座標構造体
-#include "coords16.h"
+#include "field/coords16.h"
 
 // 反射用オブジェクト構造体
 struct ReflectionObject {
@@ -6719,7 +6719,7 @@ typedef u8 bool8;
 #define ZCOORD_MULTI_LEVEL 15 // Z座標マルチレベル
 
 // 16ビット座標構造体
-#include "coords16.h"
+#include "field/coords16.h"
 
 // オブジェクトイベント構造体（検証用）
 struct ProofObjectEvent {
@@ -6765,7 +6765,7 @@ struct ProofObjectEvent {
 };
 
 // OAMデータ構造体（検証用）
-#include "oam_data_u32.h"
+#include "graphics/oam_data_u32.h"
 
 // スプライト構造体（検証用）
 struct ProofSprite {
@@ -6970,7 +6970,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 
 // 座標16構造体
-#include "coords16.h"
+#include "field/coords16.h"
 
 // 草オブジェクトイベント構造体
 struct GrassObjectEvent {
@@ -6985,7 +6985,7 @@ struct GrassObjectEvent {
 };
 
 // セーブロック1草構造体
-#include "saveblock1_map_location.h"
+#include "save/saveblock1_map_location.h"
 
 // 外部変数宣言
 extern u32 gFieldEffectArguments[];
@@ -7162,7 +7162,7 @@ typedef unsigned int u32;
 typedef u8 bool8;
 
 // 座標16構造体
-#include "coords16.h"
+#include "field/coords16.h"
 
 // 足跡オブジェクトイベント構造体
 struct TracksObjectEvent {
@@ -7266,7 +7266,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 
 // 座標16構造体
-#include "coords16.h"
+#include "field/coords16.h"
 
 // ジャンプオブジェクトイベント構造体
 struct JumpObjectEvent {
@@ -7404,7 +7404,7 @@ typedef signed short s16;
 #define GROUND_EFFECT_FLAG_HOT_SPRINGS (1u << 18)    // 温泉
 
 // 座標16構造体
-#include "coords16.h"
+#include "field/coords16.h"
 
 // 地面エフェクトオブジェクト構造体
 struct GroundEffectObject {
@@ -7703,7 +7703,7 @@ typedef unsigned short u16;
 typedef signed short s16;
 
 // 16ビット座標構造体
-#include "coords16.h"
+#include "field/coords16.h"
 
 // ミニステップスプライト構造体
 struct MinistepSprite {
@@ -8028,7 +8028,7 @@ u8 FindLockedObjectEventIndex(struct ObjectEvent *objectEvent) {
 }
 #endif /* EVENT_OBJECT_MOVEMENT_LOCK_ANIM */
 #if defined(EVENT_OBJECT_MOVEMENT_LEVITATE_TASK)
-#include "task.h"
+#include "core/task.h"
 
 // オブジェクトイベント構造体
 struct ObjectEvent {
@@ -8420,7 +8420,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef u8 bool8;
 typedef u32 bool32;
-#include "oam_data_u16.h"
+#include "graphics/oam_data_u16.h"
 
 // 定数定義
 #define FALSE 0                      // 偽

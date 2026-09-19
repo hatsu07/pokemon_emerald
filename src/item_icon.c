@@ -1,6 +1,6 @@
-#include "sprite_sheet.h"
-#include "sprite_template_opaque.h"
-#include "compressed_sprite_palette.h"
+#include "graphics/sprite_sheet.h"
+#include "graphics/sprite_template_opaque.h"
+#include "graphics/compressed_sprite_palette.h"
 
 #define MAX_SPRITES 64
 #define ITEM_LIST_END 0xFFFF

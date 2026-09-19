@@ -1,7 +1,7 @@
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
-#include "sprite_compat.h"
+#include "graphics/sprite_compat.h"
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
@@ -9,8 +9,8 @@ typedef signed long long s64;
 typedef unsigned long long u64;
 typedef u8 bool8;
 typedef u32 bool32;
-#include "compressed_sprite_sheet.h"
-#include "compressed_sprite_palette.h"
+#include "graphics/compressed_sprite_sheet.h"
+#include "graphics/compressed_sprite_palette.h"
 
 #define FALSE 0
 #define TRUE 1

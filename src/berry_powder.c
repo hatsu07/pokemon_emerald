@@ -5,7 +5,7 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
-#include "window_template_jp.h"
+#include "graphics/window_template_jp.h"
 
 // 真偽値定義
 #define FALSE 0

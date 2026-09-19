@@ -1,6 +1,6 @@
-#include "sprite.h"
-#include "task.h"
-#include "pokemon_compat.h"
+#include "graphics/sprite.h"
+#include "core/task.h"
+#include "pokemon/pokemon_compat.h"
 
 /* Consolidated field move show-mon C source. Each block is compiled separately
  * by cmake/agbcc_modules.cmake. */

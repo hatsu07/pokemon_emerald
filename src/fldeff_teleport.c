@@ -1,5 +1,5 @@
-#include "task.h"
-#include "map_header_map_type.h"
+#include "core/task.h"
+#include "field/map_header_map_type.h"
 
 #define FLDEFF_USE_TELEPORT 0x3F
 #define PLAYER_AVATAR_FLAG_ON_FOOT 1

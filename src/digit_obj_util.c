@@ -1,7 +1,7 @@
-#include "sprite.h"
-#include "main_oam_buffer_compat.h"
-#include "compressed_sprite_sheet.h"
-#include "sprite_palette_u16.h"
+#include "graphics/sprite.h"
+#include "system/main_oam_buffer_compat.h"
+#include "graphics/compressed_sprite_sheet.h"
+#include "graphics/sprite_palette_u16.h"
 
 typedef unsigned short bool16;
 typedef unsigned int bool32;

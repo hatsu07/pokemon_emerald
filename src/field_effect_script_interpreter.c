@@ -1,5 +1,5 @@
-#include "sprite.h"
-#include "sprite_palette_u16.h"
+#include "graphics/sprite.h"
+#include "graphics/sprite_palette_u16.h"
 
 
 extern u8 *gFieldEffectScriptPointers[];

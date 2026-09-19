@@ -1,8 +1,8 @@
-#include "sprite_sheet.h"
-#include "mon_markings_menu_compat.h"
-#include "oam_data_u32.h"
-#include "sprite_template_opaque.h"
-#include "sprite_palette_u16.h"
+#include "graphics/sprite_sheet.h"
+#include "pokemon/mon_markings_menu_compat.h"
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_template_opaque.h"
+#include "graphics/sprite_palette_u16.h"
 
 
 struct SpriteCompat;

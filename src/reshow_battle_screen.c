@@ -5,11 +5,11 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
-#include "saveblock2_player_gender.h"
-#include "palette_fade_buffer_transfer.h"
-#include "pokemon_compat.h"
+#include "save/saveblock2_player_gender.h"
+#include "graphics/palette_fade_buffer_transfer.h"
+#include "pokemon/pokemon_compat.h"
 
-#include "sprite_template_opaque.h"
+#include "graphics/sprite_template_opaque.h"
 
 #define FALSE 0
 #define TRUE 1

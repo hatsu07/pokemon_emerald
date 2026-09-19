@@ -1,4 +1,4 @@
-#include "sprite.h"
+#include "graphics/sprite.h"
 
 typedef u32 bool32;
 #define ROTATING_GATE_TILE_TAG 0x1300
@@ -62,7 +62,7 @@ struct SpriteFrameImage;
 typedef void (*SpriteCallback)(struct Sprite *);
 
 
-#include "sprite_full_compat.h"
+#include "graphics/sprite_full_compat.h"
 
 
 struct SaveBlock1RotatingJP {

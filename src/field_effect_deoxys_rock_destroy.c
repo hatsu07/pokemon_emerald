@@ -1,6 +1,6 @@
-#include "sprite.h"
-#include "task.h"
-#include "palette_fade_active.h"
+#include "graphics/sprite.h"
+#include "core/task.h"
+#include "graphics/palette_fade_active.h"
 
 /* Consolidated Deoxys rock field effect C source. Each block is compiled
  * separately by cmake/agbcc_modules.cmake. */
@@ -221,7 +221,7 @@ void CreateDeoxysRockFragments(struct Sprite *sprite) {
 #define MAX_OBJECT_EVENTS 16
 #define MAX_SPRITES 64
 
-#include "coords16.h"
+#include "field/coords16.h"
 
 
 struct ObjectEvent {

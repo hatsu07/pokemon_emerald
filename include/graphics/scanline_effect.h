@@ -1,9 +1,9 @@
 #ifndef GUARD_SCANLINE_EFFECT_H
 #define GUARD_SCANLINE_EFFECT_H
 
-#include "gba.h"
-#include "global.h"
-#include "task.h"
+#include "hardware/gba.h"
+#include "core/global.h"
+#include "core/task.h"
 
 #define SCANLINE_EFFECT_DMACNT_16BIT 0xA2600001
 

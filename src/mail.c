@@ -6,9 +6,9 @@ typedef signed int s32;
 typedef unsigned int u32;
 
 typedef u8 bool8;
-#include "saveblock2_player_gender.h"
-#include "main_input_state.h"
-#include "palette_fade_buffer_transfer.h"
+#include "save/saveblock2_player_gender.h"
+#include "system/main_input_state.h"
+#include "graphics/palette_fade_buffer_transfer.h"
 typedef void (*MainCallback)(void);
 
 #define FALSE 0

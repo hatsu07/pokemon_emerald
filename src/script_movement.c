@@ -1,5 +1,5 @@
-#include "task.h"
-#include "object_event_opaque.h"
+#include "core/task.h"
+#include "field/object_event_opaque.h"
 
 #define OBJECT_EVENTS_COUNT 16
 #define NUM_TASK_DATA 16

@@ -1,6 +1,6 @@
-#include "sprite.h"
-#include "compressed_sprite_palette.h"
-#include "sprite_palette_void.h"
+#include "graphics/sprite.h"
+#include "graphics/compressed_sprite_palette.h"
+#include "graphics/sprite_palette_void.h"
 
 typedef u32 bool32;
 #define TAG_BAG_GFX 100
@@ -29,7 +29,7 @@ struct SpriteFrameImage;
 typedef void (*SpriteCallback)(struct Sprite *);
 
 
-#include "sprite_full_compat.h"
+#include "graphics/sprite_full_compat.h"
 
 
 

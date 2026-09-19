@@ -6,7 +6,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef unsigned char bool8;
 typedef void (*MainCallback)(void);
-#include "palette_fade_active.h"
+#include "graphics/palette_fade_active.h"
 
 #define FALSE 0
 #define TRUE 1

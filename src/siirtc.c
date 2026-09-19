@@ -1,5 +1,5 @@
 typedef unsigned char u8;
-#include "siirtc_info.h"
+#include "system/siirtc_info.h"
 typedef unsigned short u16;
 typedef volatile u16 vu16;
 typedef u8 bool8;

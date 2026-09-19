@@ -1,7 +1,7 @@
 #ifndef GUARD_TASK_H
 #define GUARD_TASK_H
 
-#include "global.h"
+#include "core/global.h"
 
 #define TASK_NONE 0xFF
 

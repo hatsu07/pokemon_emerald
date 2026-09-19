@@ -1,8 +1,8 @@
-#include "task.h"
-#include "sprite_template_opaque.h"
+#include "core/task.h"
+#include "graphics/sprite_template_opaque.h"
 
-#include "oam_data_u16.h"
-#include "cry_screen_window.h"
+#include "graphics/oam_data_u16.h"
+#include "pokemon/cry_screen_window.h"
 typedef u32 bool32;
 
 #define ARRAY_COUNT(a) (sizeof(a) / sizeof((a)[0]))

@@ -1,12 +1,12 @@
-#include "sprite.h"
-#include "sprite_palette_u16.h"
+#include "graphics/sprite.h"
+#include "graphics/sprite_palette_u16.h"
 
-#include "task.h"
-#include "local_time.h"
-#include "main_input_state.h"
-#include "compressed_sprite_sheet.h"
-#include "pokemon_compat.h"
-#include "palette_util.h"
+#include "core/task.h"
+#include "system/local_time.h"
+#include "system/main_input_state.h"
+#include "graphics/compressed_sprite_sheet.h"
+#include "pokemon/pokemon_compat.h"
+#include "graphics/palette_util.h"
 
 typedef float f32;
 

@@ -5,8 +5,8 @@ typedef unsigned int u32;
 typedef volatile u16 vu16;
 typedef volatile u32 vu32;
 typedef void (*MainCallback)(void);
-#include "main_input_state.h"
-#include "palette_fade_active.h"
+#include "system/main_input_state.h"
+#include "graphics/palette_fade_active.h"
 
 #define TRUE 1
 #define FALSE 0

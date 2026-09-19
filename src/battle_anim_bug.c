@@ -1,7 +1,7 @@
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
-#include "battle_anim_sprite_compat.h"
+#include "battle/battle_anim_sprite_compat.h"
 typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;

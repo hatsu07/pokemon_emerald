@@ -1,9 +1,9 @@
-#include "sprite.h"
-#include "field_effect_warp_sprite_compat.h"
-#include "task.h"
-#include "object_event_flags_compat.h"
-#include "palette_fade_active.h"
-#include "player_avatar_compat.h"
+#include "graphics/sprite.h"
+#include "field/field_effect_warp_sprite_compat.h"
+#include "core/task.h"
+#include "field/object_event_flags_compat.h"
+#include "graphics/palette_fade_active.h"
+#include "field/player_avatar_compat.h"
 
 #define MAX_SPRITES 64
 #define OBJECT_EVENTS_COUNT 16

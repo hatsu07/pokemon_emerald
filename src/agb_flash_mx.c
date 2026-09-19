@@ -1,4 +1,4 @@
-#include "agb_flash_internal.h"
+#include "hardware/agb_flash_internal.h"
 
 u16 EraseFlashChip_MX(void) {
   u16 result;

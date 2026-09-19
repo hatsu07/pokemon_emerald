@@ -1,4 +1,4 @@
-#include "scanline_effect.h"
+#include "graphics/scanline_effect.h"
 
 static void CopyValue16Bit(void);
 static void CopyValue32Bit(void);

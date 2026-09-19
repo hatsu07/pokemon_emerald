@@ -5,11 +5,11 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
-#include "main_new_keys.h"
+#include "system/main_new_keys.h"
 
 struct Sprite;
 
-#include "mon_markings_menu_compat.h"
+#include "pokemon/mon_markings_menu_compat.h"
 
 
 #define FALSE 0

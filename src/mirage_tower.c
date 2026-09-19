@@ -1,9 +1,9 @@
-#include "sprite_sheet.h"
-#include "sprite_template_opaque.h"
-#include "task.h"
-#include "palette_util.h"
-#include "player_avatar_compat.h"
-#include "saveblock1_map_location.h"
+#include "graphics/sprite_sheet.h"
+#include "graphics/sprite_template_opaque.h"
+#include "core/task.h"
+#include "graphics/palette_util.h"
+#include "field/player_avatar_compat.h"
+#include "save/saveblock1_map_location.h"
 
 /*
  * Matching-C owner for Mirage Tower.

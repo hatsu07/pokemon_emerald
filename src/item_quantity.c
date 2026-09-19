@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-#include "saveblock2_encryption_key.h"
+#include "save/saveblock2_encryption_key.h"
 
 
 extern struct SaveBlock2EncryptionKey *gSaveBlock2Ptr;

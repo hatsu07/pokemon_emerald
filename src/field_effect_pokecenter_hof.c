@@ -1,4 +1,4 @@
-#include "task.h"
+#include "core/task.h"
 
 typedef u16 bool16;
 #define FLDEFF_POKECENTER_HEAL 0x19

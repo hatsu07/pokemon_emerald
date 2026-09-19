@@ -2,12 +2,12 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
-#include "cry_screen_window.h"
+#include "pokemon/cry_screen_window.h"
 typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
 
-#include "oam_data_u32.h"
+#include "graphics/oam_data_u32.h"
 
 #define FALSE 0
 #define TRUE 1

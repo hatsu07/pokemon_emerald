@@ -1,8 +1,8 @@
 /*
  * Matching-C owner for the Berry Fix multiboot frontend.
  */
-#include "task.h"
-#include "main_new_keys.h"
+#include "core/task.h"
+#include "system/main_new_keys.h"
 
 #define A_BUTTON 1
 #define INTR_FLAG_VBLANK 1

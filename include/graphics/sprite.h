@@ -1,9 +1,9 @@
 #ifndef GUARD_SPRITE_H
 #define GUARD_SPRITE_H
 
-#include "global.h"
-#include "oam_data_u32.h"
-#include "sprite_sheet.h"
+#include "core/global.h"
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_sheet.h"
 
 
 

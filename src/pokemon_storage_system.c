@@ -1,9 +1,9 @@
-#include "global.h"
-#include "pokemon_compat.h"
-#include "palette_fade_byte7.h"
-#include "oam_data_u32.h"
-#include "sprite_palette_u16.h"
-#include "sprite_sheet.h"
+#include "core/global.h"
+#include "pokemon/pokemon_compat.h"
+#include "graphics/palette_fade_byte7.h"
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_palette_u16.h"
+#include "graphics/sprite_sheet.h"
 
 
 #define POKEMON_STORAGE_BOX_CAPACITY 30

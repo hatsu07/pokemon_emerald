@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef u8 bool8;
 typedef u32 bool32;
-#include "pokemon_compat.h"
+#include "pokemon/pokemon_compat.h"
 
 #define FALSE 0
 #define TRUE 1

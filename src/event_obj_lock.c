@@ -1,5 +1,5 @@
-#include "task.h"
-#include "player_avatar_compat.h"
+#include "core/task.h"
+#include "field/player_avatar_compat.h"
 
 #define T_TILE_TRANSITION 1
 #define LOCALID_PLAYER 0xFF

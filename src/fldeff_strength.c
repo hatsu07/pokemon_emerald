@@ -1,5 +1,5 @@
-#include "task.h"
-#include "pokemon_compat.h"
+#include "core/task.h"
+#include "pokemon/pokemon_compat.h"
 
 
 

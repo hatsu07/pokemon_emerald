@@ -1,5 +1,5 @@
-#include "task.h"
-#include "palette_fade_byte7.h"
+#include "core/task.h"
+#include "graphics/palette_fade_byte7.h"
 
 #define FLDEFF_SWEET_SCENT 0x33
 #define SE_M_SWEET_SCENT 0xEC

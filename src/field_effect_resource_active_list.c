@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef u8 bool8;
 typedef u16 bool16;
-#include "oam_data_u16.h"
+#include "graphics/oam_data_u16.h"
 
 #define FALSE 0
 #define TRUE 1

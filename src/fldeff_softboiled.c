@@ -1,5 +1,5 @@
-#include "task.h"
-#include "pokemon_compat.h"
+#include "core/task.h"
+#include "pokemon/pokemon_compat.h"
 
 #define PARTY_SIZE 6
 #define PARTY_ACTION_SOFTBOILED 10

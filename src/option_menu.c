@@ -1,9 +1,9 @@
-#include "task.h"
-#include "window_frame_tiles_pal.h"
-#include "window_template_jp.h"
-#include "main_new_keys.h"
-#include "palette_fade_active.h"
-#include "palette_fade_byte7.h"
+#include "core/task.h"
+#include "graphics/window_frame_tiles_pal.h"
+#include "graphics/window_template_jp.h"
+#include "system/main_new_keys.h"
+#include "graphics/palette_fade_active.h"
+#include "graphics/palette_fade_byte7.h"
 
 /* Consolidated option menu C source. Each block is compiled separately by
  * cmake/agbcc_modules.cmake. */

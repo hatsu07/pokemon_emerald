@@ -1,7 +1,7 @@
 #ifndef GUARD_SPRITE_SHEET_H
 #define GUARD_SPRITE_SHEET_H
 
-#include "global.h"
+#include "core/global.h"
 
 struct SpriteSheet {
   const void *data;

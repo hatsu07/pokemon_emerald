@@ -6,8 +6,8 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
 typedef u16 bool16;
-#include "pokemon_compat.h"
-#include "saveblock1_map_location.h"
+#include "pokemon/pokemon_compat.h"
+#include "save/saveblock1_map_location.h"
 
 #define FALSE 0
 #define TRUE 1

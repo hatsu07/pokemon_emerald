@@ -1,7 +1,7 @@
 #ifndef GUARD_GBA_H
 #define GUARD_GBA_H
 
-#include "global.h"
+#include "core/global.h"
 
 #define VRAM ((void *)0x06000000)
 #define VRAM_SIZE 0x18000

@@ -1,15 +1,15 @@
-#include "sprite_sheet.h"
-#include "oam_data_u32.h"
-#include "sprite_template_opaque.h"
-#include "sprite_palette_void.h"
+#include "graphics/sprite_sheet.h"
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_template_opaque.h"
+#include "graphics/sprite_palette_void.h"
 
-#include "task.h"
-#include "main_new_keys.h"
-#include "palette_fade_byte7.h"
-#include "palette_fade_active.h"
-#include "pokemon_compat.h"
-#include "compressed_sprite_sheet.h"
-#include "compressed_sprite_palette.h"
+#include "core/task.h"
+#include "system/main_new_keys.h"
+#include "graphics/palette_fade_byte7.h"
+#include "graphics/palette_fade_active.h"
+#include "pokemon/pokemon_compat.h"
+#include "graphics/compressed_sprite_sheet.h"
+#include "graphics/compressed_sprite_palette.h"
 
 #define AREA_SCREEN_WIDTH 32
 #define AREA_SCREEN_HEIGHT 20

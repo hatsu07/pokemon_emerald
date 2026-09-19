@@ -1,7 +1,7 @@
-#include "sprite.h"
-#include "task.h"
-#include "palette_fade_byte7.h"
-#include "player_avatar_compat.h"
+#include "graphics/sprite.h"
+#include "core/task.h"
+#include "graphics/palette_fade_byte7.h"
+#include "field/player_avatar_compat.h"
 
 /* Consolidated Lavaridge Gym field effect C source. Each block is compiled
  * separately by cmake/agbcc_modules.cmake. */
@@ -66,7 +66,7 @@ struct ObjectEvent {
   s16 currentY;
   u8 pad14[16];
 };
-#include "field_effect_warp_sprite_compat.h"
+#include "field/field_effect_warp_sprite_compat.h"
 
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct Sprite gSprites[SPRITES_COUNT];
@@ -165,7 +165,7 @@ struct ObjectEvent;
 struct Sprite;
 typedef bool8 (*LavaridgeWarpFunc)(struct Task *, struct ObjectEvent *,
                                    struct Sprite *);
-#include "object_event_full_compat.h"
+#include "field/object_event_full_compat.h"
 struct Sprite {
   struct OamData oam;
   u8 pad08[0x18];

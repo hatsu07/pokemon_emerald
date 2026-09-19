@@ -1,7 +1,7 @@
-#include "task.h"
-#include "main_new_keys.h"
-#include "palette_fade_active.h"
-#include "player_avatar_compat.h"
+#include "core/task.h"
+#include "system/main_new_keys.h"
+#include "graphics/palette_fade_active.h"
+#include "field/player_avatar_compat.h"
 
 #define LOCALID_PLAYER 0xFF
 #define LOCALID_TRUCK_BOX_TOP 1

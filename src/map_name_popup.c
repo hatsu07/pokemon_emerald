@@ -1,4 +1,4 @@
-#include "task.h"
+#include "core/task.h"
 
 #define FLAG_HIDE_MAP_NAME_POPUP 0x4000
 #define REG_OFFSET_BG0VOFS 0x12

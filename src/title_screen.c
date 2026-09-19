@@ -1,10 +1,10 @@
-#include "task.h"
-#include "main_input_state.h"
-#include "sprite_template_opaque.h"
-#include "compressed_sprite_sheet.h"
-#include "sprite_palette_u16.h"
+#include "core/task.h"
+#include "system/main_input_state.h"
+#include "graphics/sprite_template_opaque.h"
+#include "graphics/compressed_sprite_sheet.h"
+#include "graphics/sprite_palette_u16.h"
 
-#include "oam_data_u16.h"
+#include "graphics/oam_data_u16.h"
 
 
 #define DISPLAY_WIDTH 240

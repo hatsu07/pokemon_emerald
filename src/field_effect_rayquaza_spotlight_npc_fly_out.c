@@ -1,4 +1,4 @@
-#include "sprite.h"
+#include "graphics/sprite.h"
 
 #define FLDEFFOBJ_BIRD 26
 #define FLDEFFOBJ_RAYQUAZA 36

@@ -1,7 +1,7 @@
 typedef signed char s8;
 typedef unsigned char u8;
-#include "player_avatar_compat.h"
-#include "saveblock1_map_location.h"
+#include "field/player_avatar_compat.h"
+#include "save/saveblock1_map_location.h"
 typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
@@ -10,7 +10,7 @@ typedef signed long long s64;
 typedef unsigned long long u64;
 typedef u8 bool8;
 typedef u32 bool32;
-#include "object_event_opaque.h"
+#include "field/object_event_opaque.h"
 
 #define FALSE 0
 #define TRUE 1

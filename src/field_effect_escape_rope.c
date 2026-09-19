@@ -1,6 +1,6 @@
-#include "task.h"
-#include "palette_fade_byte7.h"
-#include "player_avatar_compat.h"
+#include "core/task.h"
+#include "graphics/palette_fade_byte7.h"
+#include "field/player_avatar_compat.h"
 
 #define OBJECT_EVENTS_COUNT 16
 #define DIR_SOUTH 1
@@ -10,7 +10,7 @@
 
 struct Task;
 typedef void (*EscapeRopeFunc)(struct Task *);
-#include "object_event_full_compat.h"
+#include "field/object_event_full_compat.h"
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct PaletteFadeByte7 gPaletteFade;

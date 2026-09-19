@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
-#include "window_frame_tiles_pal.h"
+#include "graphics/window_frame_tiles_pal.h"
 typedef signed int s32;
 typedef unsigned int u32;
 typedef u8 bool8;
@@ -18,7 +18,7 @@ struct SaveBlock2Compat {
   u8 options;
 };
 
-#include "mon_markings_menu_compat.h"
+#include "pokemon/mon_markings_menu_compat.h"
 
 extern struct SaveBlock2Compat *gSaveBlock2Ptr;
 extern struct MonMarkingsMenuCompat *sMonMarkingsMenu;

@@ -187,7 +187,7 @@ u32 ValidateEReaderConnection(void) {
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-#include "main_new_keys.h"
+#include "system/main_new_keys.h"
 
 // 外部関数宣言
 extern u8 HasLinkErrorOccurred(void);
@@ -380,7 +380,7 @@ u32 UpdateTimer(u16 *timer, u16 max) {
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-#include "main_new_keys.h"
+#include "system/main_new_keys.h"
 
 // eリーダータスクデータ構造体
 struct EReaderTaskData {

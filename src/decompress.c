@@ -1,7 +1,7 @@
-#include "sprite.h"
-#include "compressed_sprite_sheet.h"
-#include "compressed_sprite_palette.h"
-#include "sprite_palette_void.h"
+#include "graphics/sprite.h"
+#include "graphics/compressed_sprite_sheet.h"
+#include "graphics/compressed_sprite_palette.h"
+#include "graphics/sprite_palette_void.h"
 
 #define NUM_SPECIES 412
 #define SPECIES_UNOWN 201

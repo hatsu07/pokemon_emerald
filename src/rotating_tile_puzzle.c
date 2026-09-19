@@ -1,5 +1,5 @@
 typedef unsigned char u8;
-#include "saveblock1_map_location.h"
+#include "save/saveblock1_map_location.h"
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
