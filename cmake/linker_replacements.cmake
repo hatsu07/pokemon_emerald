@@ -372,7 +372,7 @@ replace_linker_text_placement(
 string(CONCAT BATTLE_ANIM_MONS_MIDDLE_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/battle_anim_mons_before_store_sprite_callback.o(.text);\\n"
     "        ${C_BUILD_DIR}/battle_anim_mons_middle.o(.text);\\n"
-    "        ${C_BUILD_DIR}/battle_anim_mons_post_pointer_core.o(.text);\n        ${C_BUILD_DIR}/battle_anim_mons_priority_helpers.o(.text);\n        ${C_BUILD_DIR}/battle_anim_mons_create_additional_mon.o(.text);\n        ${C_BUILD_DIR}/battle_anim_mons_sprite_coord_utils.o(.text);\n        ${ASM_BUILD_DIR}/battle_anim_mons_after_store_pointer_in_vars.o(.text);")
+    "        ${C_BUILD_DIR}/battle_anim_mons_post_pointer_core.o(.text);\n        ${C_BUILD_DIR}/battle_anim_mons_priority_helpers.o(.text);\n        ${C_BUILD_DIR}/battle_anim_mons_create_additional_mon.o(.text);\n        ${C_BUILD_DIR}/battle_anim_mons_sprite_coord_utils.o(.text);\n        ${C_BUILD_DIR}/battle_anim_mons_linear_flicker_sparkle.o(.text);\n        ${ASM_BUILD_DIR}/battle_anim_mons_after_store_pointer_in_vars.o(.text);")
 replace_linker_text_placement(
     battle_anim_mons
     "${BATTLE_ANIM_MONS_MIDDLE_NEW_PLACEMENT}"

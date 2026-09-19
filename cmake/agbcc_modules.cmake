@@ -677,6 +677,17 @@ add_agbcc_module(BATTLE_ANIM_MONS_SPRITE_COORD_UTILS battle_anim_mons_sprite_coo
         "SetAverageBattlerPositions=164"
         "CreateInvisibleSpriteCopy=164"
 )
+
+# BEGIN MATCHING AGBCC BATTLE_ANIM_MONS LINEAR FLICKER SPARKLE
+add_agbcc_module(BATTLE_ANIM_MONS_LINEAR_FLICKER_SPARKLE battle_anim_mons_linear_flicker_sparkle
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_LINEAR_FLICKER_SPARKLE
+    SYMBOL_SIZES
+        "AnimTranslateLinearAndFlicker_Flipped=128"
+        "AnimTranslateLinearAndFlicker=120"
+        "AnimSpinningSparkle=96"
+)
+# END MATCHING AGBCC BATTLE_ANIM_MONS LINEAR FLICKER SPARKLE
 # END MATCHING AGBCC BATTLE_ANIM_MONS SPRITE COORD UTILS
 # END MATCHING AGBCC BATTLE_ANIM_MONS CREATE ADDITIONAL MON
 # END MATCHING AGBCC BATTLE_ANIM_MONS PRIORITY HELPERS

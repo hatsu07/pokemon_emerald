@@ -3118,3 +3118,95 @@ u8 CreateInvisibleSpriteCopy(int battler, u8 spriteId, int species)
 }
 
 #endif /* BATTLE_ANIM_MONS_SPRITE_COORD_UTILS */
+
+#if defined(BATTLE_ANIM_MONS_LINEAR_FLICKER_SPARKLE)
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#define B_SIDE_PLAYER 0
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_full_compat.h"
+
+extern struct Sprite gSprites[];
+extern u8 gBattleAnimAttacker;
+extern s16 gBattleAnimArgs[];
+
+extern void SetSpriteCoordsToAnimAttackerCoords(struct Sprite *sprite);
+extern u8 GetBattlerSide(u8 battler);
+extern void StoreSpriteCallbackInData6(struct Sprite *sprite, SpriteCallback callback);
+extern void DestroySpriteAndMatrix(struct Sprite *sprite);
+extern void TranslateSpriteLinearAndFlicker(struct Sprite *sprite);
+extern void StartSpriteAnim(struct Sprite *sprite, u8 animNum);
+extern void RunStoredCallbackWhenAnimEnds(struct Sprite *sprite);
+extern void DestroyAnimSprite(struct Sprite *sprite);
+
+void AnimTranslateLinearAndFlicker_Flipped(struct Sprite *sprite)
+{
+    SetSpriteCoordsToAnimAttackerCoords(sprite);
+    if (GetBattlerSide(gBattleAnimAttacker))
+    {
+        sprite->x -= gBattleAnimArgs[0];
+        gBattleAnimArgs[3] = -gBattleAnimArgs[3];
+        sprite->hFlip = 1;
+    }
+    else
+    {
+        sprite->x += gBattleAnimArgs[0];
+    }
+    sprite->y += gBattleAnimArgs[1];
+    sprite->data[0] = gBattleAnimArgs[2];
+    sprite->data[1] = gBattleAnimArgs[3];
+    sprite->data[3] = gBattleAnimArgs[4];
+    sprite->data[5] = gBattleAnimArgs[5];
+    StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
+    sprite->callback = TranslateSpriteLinearAndFlicker;
+}
+
+void AnimTranslateLinearAndFlicker(struct Sprite *sprite)
+{
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
+    {
+        sprite->x -= gBattleAnimArgs[0];
+        gBattleAnimArgs[3] *= -1;
+    }
+    else
+    {
+        sprite->x += gBattleAnimArgs[0];
+    }
+    sprite->y += gBattleAnimArgs[1];
+    sprite->data[0] = gBattleAnimArgs[2];
+    sprite->data[1] = gBattleAnimArgs[3];
+    sprite->data[3] = gBattleAnimArgs[4];
+    sprite->data[5] = gBattleAnimArgs[5];
+    StartSpriteAnim(sprite, gBattleAnimArgs[6]);
+    StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
+    sprite->callback = TranslateSpriteLinearAndFlicker;
+}
+
+void AnimSpinningSparkle(struct Sprite *sprite)
+{
+    SetSpriteCoordsToAnimAttackerCoords(sprite);
+    if (GetBattlerSide(gBattleAnimAttacker))
+        sprite->x -= gBattleAnimArgs[0];
+    else
+        sprite->x += gBattleAnimArgs[0];
+    sprite->y += gBattleAnimArgs[1];
+    sprite->callback = RunStoredCallbackWhenAnimEnds;
+    StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
+}
+
+#endif /* BATTLE_ANIM_MONS_LINEAR_FLICKER_SPARKLE */
