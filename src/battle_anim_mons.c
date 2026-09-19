@@ -2553,3 +2553,229 @@ u8 GetBattlerSpriteBGPriorityRank(u8 battler)
 }
 
 #endif /* BATTLE_ANIM_MONS_PRIORITY_HELPERS */
+
+#if defined(BATTLE_ANIM_MONS_CREATE_ADDITIONAL_MON)
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+typedef u32 bool32;
+
+#define TRUE 1
+#define FALSE 0
+#define NULL ((void *)0)
+#define MON_PIC_SIZE 0x800
+#define MAX_MON_PIC_FRAMES 4
+#define PLTT_SIZE_4BPP 0x20
+#define OBJ_VRAM0 ((u8 *)0x06010000)
+#define OBJ_PLTT_ID(n) (0x100 + ((n) << 4))
+#define BATTLER_AFFINE_NORMAL 0
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_full_compat.h"
+
+struct SpriteSheetCompat
+{
+    const void *data;
+    u16 size;
+    u16 tag;
+};
+
+struct CompressedSpriteSheetCompat
+{
+    const void *data;
+    u16 size;
+    u16 tag;
+};
+
+struct SpriteTemplateCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    const struct OamData *oam;
+    const union AnimCmd *const *anims;
+    const struct SpriteFrameImage *images;
+    const union AffineAnimCmd *const *affineAnims;
+    SpriteCallback callback;
+};
+
+struct MonCoordsCreateAdditionalCompat
+{
+    u8 size;
+    u8 y_offset;
+    u16 unused;
+};
+
+struct MonSpritesGfxCreateAdditionalCompat
+{
+    u8 padding[0x17C];
+    void *buffer;
+};
+
+struct BattleSpriteInfoCreateAdditionalCompat
+{
+    u16 flags;
+    u16 transformSpecies;
+};
+
+struct BattleSpritesDataCreateAdditionalCompat
+{
+    struct BattleSpriteInfoCreateAdditionalCompat *battlerData;
+};
+
+extern const struct SpriteSheetCompat sSpriteSheets_MoveEffectMons[];
+extern const struct SpriteTemplateCompat sSpriteTemplates_MoveEffectMons[];
+extern struct MonSpritesGfxCreateAdditionalCompat *gMonSpritesGfxPtr;
+extern struct BattleSpritesDataCreateAdditionalCompat *gBattleSpritesDataPtr;
+extern const struct CompressedSpriteSheetCompat gMonFrontPicTable[];
+extern const struct CompressedSpriteSheetCompat gMonBackPicTable[];
+extern const struct MonCoordsCreateAdditionalCompat gMonFrontPicCoords[];
+extern const struct MonCoordsCreateAdditionalCompat gMonBackPicCoords[];
+extern const union AffineAnimCmd *const gAffineAnims_BattleSpriteContest[];
+extern struct Sprite gSprites[];
+
+extern u16 LoadSpriteSheet(const struct SpriteSheetCompat *sheet);
+extern u8 AllocSpritePalette(u16 tag);
+extern void *AllocZeroed(u32 size);
+extern void Free(void *ptr);
+extern const u32 *GetMonSpritePalFromSpeciesAndPersonality(u16 species, u32 trainerId, u32 personality);
+extern void LoadCompressedPalette(const void *src, u16 offset, u16 size);
+extern bool8 ShouldIgnoreDeoxysForm(u8 caseId, u8 battler);
+extern void LoadSpecialPokePic_DontHandleDeoxys(
+    const struct CompressedSpriteSheetCompat *src,
+    void *dest,
+    u16 species,
+    u32 personality,
+    bool8 isFrontPic);
+extern void LoadSpecialPokePic_2(
+    const struct CompressedSpriteSheetCompat *src,
+    void *dest,
+    u16 species,
+    u32 personality,
+    bool8 isFrontPic);
+extern s16 RequestDma3Copy(const void *src, void *dest, u16 size, u8 mode);
+extern u8 CreateSprite(const struct SpriteTemplateCompat *template, s16 x, s16 y, u8 subpriority);
+extern bool8 IsContest(void);
+extern void StartSpriteAffineAnim(struct Sprite *sprite, u8 animNum);
+
+u8 CreateAdditionalMonSpriteForMoveAnim(
+    u16 species,
+    bool8 isBackpic,
+    u8 id,
+    s16 x,
+    s16 y,
+    u8 subpriority,
+    u32 personality,
+    u32 trainerId,
+    u32 battler,
+    bool32 ignoreDeoxysForm)
+{
+    u8 spriteId;
+    u16 sheet = LoadSpriteSheet(&sSpriteSheets_MoveEffectMons[id]);
+    u16 palette = AllocSpritePalette(sSpriteTemplates_MoveEffectMons[id].paletteTag);
+
+    if (gMonSpritesGfxPtr != NULL && gMonSpritesGfxPtr->buffer == NULL)
+        gMonSpritesGfxPtr->buffer = AllocZeroed(MON_PIC_SIZE * MAX_MON_PIC_FRAMES);
+
+    if (!isBackpic)
+    {
+        LoadCompressedPalette(
+            GetMonSpritePalFromSpeciesAndPersonality(species, trainerId, personality),
+            OBJ_PLTT_ID(palette),
+            PLTT_SIZE_4BPP);
+
+        if (ignoreDeoxysForm == TRUE
+         || ShouldIgnoreDeoxysForm(5, battler) == TRUE
+         || gBattleSpritesDataPtr->battlerData[battler].transformSpecies != 0)
+        {
+            LoadSpecialPokePic_DontHandleDeoxys(
+                &gMonFrontPicTable[species],
+                gMonSpritesGfxPtr->buffer,
+                species,
+                personality,
+                TRUE);
+        }
+        else
+        {
+            LoadSpecialPokePic_2(
+                &gMonFrontPicTable[species],
+                gMonSpritesGfxPtr->buffer,
+                species,
+                personality,
+                TRUE);
+        }
+    }
+    else
+    {
+        LoadCompressedPalette(
+            GetMonSpritePalFromSpeciesAndPersonality(species, trainerId, personality),
+            OBJ_PLTT_ID(palette),
+            PLTT_SIZE_4BPP);
+
+        if (ignoreDeoxysForm == TRUE
+         || ShouldIgnoreDeoxysForm(5, battler) == TRUE
+         || gBattleSpritesDataPtr->battlerData[battler].transformSpecies != 0)
+        {
+            LoadSpecialPokePic_DontHandleDeoxys(
+                &gMonBackPicTable[species],
+                gMonSpritesGfxPtr->buffer,
+                species,
+                personality,
+                FALSE);
+        }
+        else
+        {
+            LoadSpecialPokePic_2(
+                &gMonBackPicTable[species],
+                gMonSpritesGfxPtr->buffer,
+                species,
+                personality,
+                FALSE);
+        }
+    }
+
+    RequestDma3Copy(
+        gMonSpritesGfxPtr->buffer,
+        OBJ_VRAM0 + (sheet * 0x20),
+        MON_PIC_SIZE,
+        1);
+    Free(gMonSpritesGfxPtr->buffer);
+    gMonSpritesGfxPtr->buffer = NULL;
+
+    if (!isBackpic)
+    {
+        spriteId = CreateSprite(
+            &sSpriteTemplates_MoveEffectMons[id],
+            x,
+            y + gMonFrontPicCoords[species].y_offset,
+            subpriority);
+    }
+    else
+    {
+        spriteId = CreateSprite(
+            &sSpriteTemplates_MoveEffectMons[id],
+            x,
+            y + gMonBackPicCoords[species].y_offset,
+            subpriority);
+    }
+
+    if (IsContest())
+    {
+        gSprites[spriteId].affineAnims = gAffineAnims_BattleSpriteContest;
+        StartSpriteAffineAnim(&gSprites[spriteId], BATTLER_AFFINE_NORMAL);
+    }
+
+    return spriteId;
+}
+
+#endif /* BATTLE_ANIM_MONS_CREATE_ADDITIONAL_MON */
