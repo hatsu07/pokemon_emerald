@@ -2,19 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start SetWeatherPalStateScreenFadingOut
-SetWeatherPalStateScreenFadingOut:
-	ldr r0, _080ABCD8
-	ldr r1, _080ABCDC
-	adds r0, r0, r1
-	movs r1, #2
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_080ABCD8: .4byte gWeather
-_080ABCDC: .4byte 0x000006C6
-	thumb_func_end SetWeatherPalStateScreenFadingOut
-
 	thumb_func_start SetWeatherPalStateIdle
 SetWeatherPalStateIdle:
 	ldr r0, _080ABCEC

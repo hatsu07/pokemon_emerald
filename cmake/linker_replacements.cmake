@@ -544,6 +544,7 @@ string(CONCAT FIELD_WEATHER_LOAD_DROUGHT_WEATHER_PALETTE_NEW_PLACEMENT
     "        ${C_BUILD_DIR}/field_weather_set_rain_strength_from_sound_effect.o(.text);\\n"
     "        ${C_BUILD_DIR}/field_weather_play_rain_stopping_sound_effect.o(.text);\\n"
     "        ${C_BUILD_DIR}/field_weather_is_weather_change_complete.o(.text);\\n"
+    "        ${C_BUILD_DIR}/field_weather_set_pal_state_screen_fading_out.o(.text);\\n"
     "        ${ASM_BUILD_DIR}/field_weather_after_load_drought_palette.o(.text);")
 replace_linker_text_placement(
     field_weather
