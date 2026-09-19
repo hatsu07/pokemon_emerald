@@ -257,11 +257,7 @@ add_linker_absolute_bindings("Batch372" [=[
 
 # BEGIN MATCHING AGBCC BLIT HYBRID BATCH382
 string(CONCAT BLIT_NEW_PLACEMENT
-    "${C_BUILD_DIR}/blit_wrapper.o(.text);\n"
-    "        ${C_BUILD_DIR}/blit_rect4.o(.text);\n"
-    "        ${C_BUILD_DIR}/blit_fill4.o(.text);\n"
-    "        ${C_BUILD_DIR}/blit_rect4_to8.o(.text);\n"
-    "        ${C_BUILD_DIR}/blit_fill8.o(.text);")
+    "${C_BUILD_DIR}/blit_wrapper.o(.text);")
 replace_linker_text_placement(
     blit
     "${BLIT_NEW_PLACEMENT}"

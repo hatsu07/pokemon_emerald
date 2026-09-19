@@ -1,6 +1,9 @@
 /* One physical Blit owner; compile/link slots remain independent. */
 
-#if defined(BLIT_WRAPPER)
+
+
+
+
 // 基本型定義
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -11,32 +14,15 @@ struct Bitmap {
   u16 width;  // 幅
   u16 height; // 高さ
 };
-
-// 4ビットビットマップの矩形を転送
-void BlitBitmapRect4Bit(struct Bitmap *src, struct Bitmap *dest, u16 srcX,
-                        u16 srcY, u16 destX, u16 destY, u16 width, u16 height,
-                        u8 colorKey);
-
+typedef unsigned int u32;
+typedef signed int s32;
+void BlitBitmapRect4Bit(const struct Bitmap *src, struct Bitmap *dst, u16 srcX, u16 srcY, u16 dstX, u16 dstY, u16 width, u16 height, u8 colorKey);
 // カラーキーなしで4ビットビットマップの矩形を転送
 void BlitBitmapRect4BitWithoutColorKey(struct Bitmap *src, struct Bitmap *dest,
                                        u16 srcX, u16 srcY, u16 destX, u16 destY,
                                        u16 width, u16 height) {
   BlitBitmapRect4Bit(src, dest, srcX, srcY, destX, destY, width, height, 0xFF);
 }
-#endif
-
-#if defined(BLIT_RECT4)
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-
-struct Bitmap {
-  u8 *pixels;
-  u16 width;
-  u16 height;
-};
-
 void BlitBitmapRect4Bit(const struct Bitmap *src, struct Bitmap *dst, u16 srcX,
                         u16 srcY, u16 dstX, u16 dstY, u16 width, u16 height,
                         u8 colorKey) {
@@ -109,22 +95,6 @@ void BlitBitmapRect4Bit(const struct Bitmap *src, struct Bitmap *dst, u16 srcX,
     }
   }
 }
-#endif
-
-#if defined(BLIT_FILL4)
-// 基本型定義
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-
-// ビットマップ構造体
-struct Bitmap {
-  u8 *pixels; // ピクセルデータ
-  u16 width;  // 幅
-  u16 height; // 高さ
-};
-
 // 4ビットビットマップの矩形を塗りつぶす
 void FillBitmapRect4Bit(struct Bitmap *surface, u16 x, u16 y, u16 width,
                         u16 height, u8 fillValue) {
@@ -161,20 +131,6 @@ void FillBitmapRect4Bit(struct Bitmap *surface, u16 x, u16 y, u16 width,
     }
   }
 }
-#endif
-
-#if defined(BLIT_RECT4_TO8)
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-
-struct Bitmap {
-  u8 *pixels;
-  u16 width;
-  u16 height;
-};
-
 void BlitBitmapRect4BitTo8Bit(const struct Bitmap *src, struct Bitmap *dst,
                               u16 srcX, u16 srcY, u16 dstX, u16 dstY, u16 width,
                               u16 height, u8 colorKey, u8 paletteOffset) {
@@ -258,22 +214,6 @@ void BlitBitmapRect4BitTo8Bit(const struct Bitmap *src, struct Bitmap *dst,
     }
   }
 }
-#endif
-
-#if defined(BLIT_FILL8)
-// 基本型定義
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-
-// ビットマップ構造体
-struct Bitmap {
-  u8 *pixels; // ピクセルデータ
-  u16 width;  // 幅
-  u16 height; // 高さ
-};
-
 // 8ビットビットマップの矩形を塗りつぶす
 void FillBitmapRect8Bit(struct Bitmap *surface, u16 x, u16 y, u16 width,
                         u16 height, u8 fillValue) {
@@ -306,4 +246,3 @@ void FillBitmapRect8Bit(struct Bitmap *surface, u16 x, u16 y, u16 width,
     }
   }
 }
-#endif
