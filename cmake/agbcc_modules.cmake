@@ -631,6 +631,16 @@ add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER7 battle_anim_mons_cluster7
         "AnimTask_BlendMonInAndOutSetup=40"
         "AnimTask_BlendMonInAndOutStep=152"
         "AnimTask_BlendPalInAndOutByTag=72")
+
+add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER8 battle_anim_mons_cluster8
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_CLUSTER8
+    SYMBOL_SIZES
+        "PrepareAffineAnimInTaskData=56"
+        "RunAffineAnimFromTaskData=312"
+        "SetBattlerSpriteYOffsetFromYScale=84"
+        "SetBattlerSpriteYOffsetFromOtherYScale=88"
+        "GetBattlerYDeltaFromSpriteId=304")
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_POINTER_IN_VARS BATCH404

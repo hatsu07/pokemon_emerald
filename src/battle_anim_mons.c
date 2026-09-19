@@ -2142,6 +2142,317 @@ void AnimTask_BlendPalInAndOutByTag(u8 taskId)
 #endif /* BATTLE_ANIM_MONS_CLUSTER7 */
 
 
+
+#if defined(BATTLE_ANIM_MONS_CLUSTER8)
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#define TRUE 1
+#define FALSE 0
+
+#define B_SIDE_PLAYER 0
+#define MAX_BATTLERS_COUNT 4
+#define MON_PIC_HEIGHT 64
+#define SPECIES_CASTFORM 0x181
+#define MON_DATA_SPECIES 11
+#define ST_OAM_OBJ_NORMAL 0
+
+#define AFFINEANIMCMDTYPE_LOOP 0x7FFD
+#define AFFINEANIMCMDTYPE_JUMP 0x7FFE
+#define AFFINEANIMCMDTYPE_END  0x7FFF
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_full_compat.h"
+#include "pokemon/pokemon_compat.h"
+
+typedef void (*TaskFunc)(u8 taskId);
+
+struct Task
+{
+    TaskFunc func;
+    u8 isActive;
+    u8 prev;
+    u8 next;
+    u8 priority;
+    s16 data[16];
+};
+
+struct AffineAnimFrameCmd
+{
+    s16 xScale;
+    s16 yScale;
+    u8 rotation;
+    u8 duration;
+};
+
+struct AffineAnimLoopCmd
+{
+    s16 type;
+    s16 count;
+};
+
+struct AffineAnimJumpCmd
+{
+    s16 type;
+    u16 target;
+};
+
+union AffineAnimCmd
+{
+    s16 type;
+    struct AffineAnimFrameCmd frame;
+    struct AffineAnimLoopCmd loop;
+    struct AffineAnimJumpCmd jump;
+};
+
+struct OamMatrixCompat
+{
+    s16 a;
+    s16 b;
+    s16 c;
+    s16 d;
+};
+
+struct MonCoordsCompat
+{
+    u8 size;
+    u8 y_offset;
+    u8 filler[2];
+};
+
+struct BattleSpriteInfoCompat
+{
+    u8 filler0[2];
+    u16 transformSpecies;
+};
+
+struct BattleSpritesDataCompat
+{
+    struct BattleSpriteInfoCompat *battlerData;
+};
+
+struct ContestMoveAnimCompat
+{
+    u16 species;
+};
+
+struct ContestResourcesCompat
+{
+    u8 filler0[24];
+    struct ContestMoveAnimCompat *moveAnim;
+};
+
+extern struct Sprite gSprites[];
+extern struct OamMatrixCompat gOamMatrices[];
+extern union AffineAnimCmd *sAnimTaskAffineAnim;
+
+extern u8 gBattlerSpriteIds[];
+extern u8 gBattleMonForms[];
+extern u16 gBattlerPartyIndexes[];
+extern struct PokemonCompat gPlayerParty[];
+extern struct PokemonCompat gEnemyParty[];
+extern struct BattleSpritesDataCompat *gBattleSpritesDataPtr;
+extern struct ContestResourcesCompat *gContestResources;
+extern const struct MonCoordsCompat gMonBackPicCoords[];
+extern const struct MonCoordsCompat gMonFrontPicCoords[];
+extern const u8 sCastformBackSpriteYCoords[];
+extern const u8 sCastformElevations[];
+
+extern void StorePointerInVars(u16 *lo, u16 *hi, s32 value);
+extern void *LoadPointerFromVars(s16 lo, s16 hi);
+extern void PrepareBattlerSpriteForRotScale(u8 spriteId, u8 objMode);
+extern void SetSpriteRotScale(u8 spriteId, s16 xScale, s16 yScale, u16 rotation);
+extern void ResetSpriteRotScale(u8 spriteId);
+extern bool8 IsContest(void);
+extern u8 GetBattlerSide(u8 battler);
+extern u32 GetMonData(struct PokemonCompat *mon, s32 field);
+
+u16 GetBattlerYDeltaFromSpriteId(u8 spriteId);
+void SetBattlerSpriteYOffsetFromYScale(u8 spriteId);
+
+void PrepareAffineAnimInTaskData(struct Task *task, u8 spriteId, const union AffineAnimCmd *affineAnimCmds)
+{
+    task->data[7] = 0;
+    task->data[8] = 0;
+    task->data[9] = 0;
+    task->data[15] = spriteId;
+    task->data[10] = 0x100;
+    task->data[11] = 0x100;
+    task->data[12] = 0;
+    StorePointerInVars((u16 *)&task->data[13], (u16 *)&task->data[14], (s32)affineAnimCmds);
+    PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_NORMAL);
+}
+
+bool8 RunAffineAnimFromTaskData(struct Task *task)
+{
+    sAnimTaskAffineAnim = &((union AffineAnimCmd *)LoadPointerFromVars(task->data[13], task->data[14]))[task->data[7]];
+
+    switch (sAnimTaskAffineAnim->type)
+    {
+    default:
+        if (!sAnimTaskAffineAnim->frame.duration)
+        {
+            task->data[10] = sAnimTaskAffineAnim->frame.xScale;
+            task->data[11] = sAnimTaskAffineAnim->frame.yScale;
+            task->data[12] = sAnimTaskAffineAnim->frame.rotation;
+            task->data[7]++;
+            sAnimTaskAffineAnim++;
+        }
+
+        task->data[10] += sAnimTaskAffineAnim->frame.xScale;
+        task->data[11] += sAnimTaskAffineAnim->frame.yScale;
+        task->data[12] += sAnimTaskAffineAnim->frame.rotation;
+        SetSpriteRotScale(task->data[15], task->data[10], task->data[11], task->data[12]);
+        SetBattlerSpriteYOffsetFromYScale(task->data[15]);
+
+        if (++task->data[8] >= sAnimTaskAffineAnim->frame.duration)
+        {
+            task->data[8] = 0;
+            task->data[7]++;
+        }
+        break;
+
+    case AFFINEANIMCMDTYPE_JUMP:
+        task->data[7] = sAnimTaskAffineAnim->jump.target;
+        break;
+
+    case AFFINEANIMCMDTYPE_LOOP:
+        if (sAnimTaskAffineAnim->loop.count)
+        {
+            if (task->data[9])
+            {
+                if (!--task->data[9])
+                {
+                    task->data[7]++;
+                    break;
+                }
+            }
+            else
+            {
+                task->data[9] = sAnimTaskAffineAnim->loop.count;
+            }
+
+            if (!task->data[7])
+                break;
+
+            for (;;)
+            {
+                task->data[7]--;
+                sAnimTaskAffineAnim--;
+
+                if (sAnimTaskAffineAnim->type == AFFINEANIMCMDTYPE_LOOP)
+                {
+                    task->data[7]++;
+                    return TRUE;
+                }
+
+                if (!task->data[7])
+                    return TRUE;
+            }
+        }
+
+        task->data[7]++;
+        break;
+
+    case AFFINEANIMCMDTYPE_END:
+        gSprites[task->data[15]].y2 = 0;
+        ResetSpriteRotScale(task->data[15]);
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+void SetBattlerSpriteYOffsetFromYScale(u8 spriteId)
+{
+    int var = MON_PIC_HEIGHT - GetBattlerYDeltaFromSpriteId(spriteId) * 2;
+    u16 matrix = gSprites[spriteId].oam.matrixNum;
+    int var2 = (var << 8) / gOamMatrices[matrix].d;
+
+    if (var2 > MON_PIC_HEIGHT * 2)
+        var2 = MON_PIC_HEIGHT * 2;
+
+    gSprites[spriteId].y2 = (var - var2) / 2;
+}
+
+void SetBattlerSpriteYOffsetFromOtherYScale(u8 spriteId, u8 otherSpriteId)
+{
+    int var = MON_PIC_HEIGHT - GetBattlerYDeltaFromSpriteId(otherSpriteId) * 2;
+    u16 matrix = gSprites[spriteId].oam.matrixNum;
+    int var2 = (var << 8) / gOamMatrices[matrix].d;
+
+    if (var2 > MON_PIC_HEIGHT * 2)
+        var2 = MON_PIC_HEIGHT * 2;
+
+    gSprites[spriteId].y2 = (var - var2) / 2;
+}
+
+u16 GetBattlerYDeltaFromSpriteId(u8 spriteId)
+{
+    struct BattleSpriteInfoCompat *spriteInfo;
+    u8 battler = gSprites[spriteId].data[0];
+    u16 species;
+    u16 i;
+
+    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+    {
+        if (gBattlerSpriteIds[i] == spriteId)
+        {
+            if (IsContest())
+            {
+                species = gContestResources->moveAnim->species;
+                return gMonBackPicCoords[species].y_offset;
+            }
+            else
+            {
+                if (GetBattlerSide(i) == B_SIDE_PLAYER)
+                {
+                    spriteInfo = gBattleSpritesDataPtr->battlerData;
+                    if (!spriteInfo[battler].transformSpecies)
+                        species = GetMonData(&gPlayerParty[gBattlerPartyIndexes[i]], MON_DATA_SPECIES);
+                    else
+                        species = spriteInfo[battler].transformSpecies;
+
+                    if (species == SPECIES_CASTFORM)
+                        return sCastformBackSpriteYCoords[gBattleMonForms[battler]];
+                    else
+                        return gMonBackPicCoords[species].y_offset;
+                }
+                else
+                {
+                    spriteInfo = gBattleSpritesDataPtr->battlerData;
+                    if (!spriteInfo[battler].transformSpecies)
+                        species = GetMonData(&gEnemyParty[gBattlerPartyIndexes[i]], MON_DATA_SPECIES);
+                    else
+                        species = spriteInfo[battler].transformSpecies;
+
+                    if (species == SPECIES_CASTFORM)
+                        return sCastformElevations[gBattleMonForms[battler]];
+                    else
+                        return gMonFrontPicCoords[species].y_offset;
+                }
+            }
+        }
+    }
+
+    return MON_PIC_HEIGHT;
+}
+
+#endif /* BATTLE_ANIM_MONS_CLUSTER8 */
+
+
 #if defined(BATTLE_ANIM_MONS_STORE_POINTER_IN_VARS)
 typedef signed int s32;
 typedef unsigned int u32;
