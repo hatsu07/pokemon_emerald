@@ -687,6 +687,18 @@ add_agbcc_module(BATTLE_ANIM_MONS_LINEAR_FLICKER_SPARKLE battle_anim_mons_linear
         "AnimTranslateLinearAndFlicker=120"
         "AnimSpinningSparkle=96"
 )
+
+# BEGIN MATCHING AGBCC BATTLE_ANIM_MONS PUNCH TRACE
+add_agbcc_module(BATTLE_ANIM_MONS_PUNCH_TRACE battle_anim_mons_punch_trace
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_PUNCH_TRACE
+    SYMBOL_SIZES
+        "AnimTask_AttackerPunchWithTrace=232"
+        "AnimTask_AttackerPunchWithTrace_Step=204"
+        "CreateBattlerTrace=132"
+        "AnimBattlerTrace=52"
+)
+# END MATCHING AGBCC BATTLE_ANIM_MONS PUNCH TRACE
 # END MATCHING AGBCC BATTLE_ANIM_MONS LINEAR FLICKER SPARKLE
 # END MATCHING AGBCC BATTLE_ANIM_MONS SPRITE COORD UTILS
 # END MATCHING AGBCC BATTLE_ANIM_MONS CREATE ADDITIONAL MON

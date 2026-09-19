@@ -3210,3 +3210,151 @@ void AnimSpinningSparkle(struct Sprite *sprite)
 }
 
 #endif /* BATTLE_ANIM_MONS_LINEAR_FLICKER_SPARKLE */
+
+#if defined(BATTLE_ANIM_MONS_PUNCH_TRACE)
+
+/*
+ * hardware/gba.h owns the fundamental GBA typedefs in this repository.
+ * Keep it before the compatibility declarations to avoid duplicate typedefs.
+ */
+#include "hardware/gba.h"
+
+#define B_SIDE_PLAYER 0
+#define ANIM_ATTACKER 0
+#define ANIM_TAG_BENT_SPOON 10097
+#define PLTT_SIZE_4BPP 0x20
+#define PLTT_ID(n) ((n) * 16)
+#define OBJ_PLTT_ID2(n) (PLTT_ID((n) + 16))
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_full_compat.h"
+#include "core/task.h"
+
+/*
+ * This project does not expose CpuCopy32 from a common header. Reuse the
+ * existing local pattern used by util.c/decompress.c: CpuSet with 32-bit mode
+ * and a word count. For this constant 0x20-byte copy the control value matches
+ * the original GBA macro expansion.
+ */
+#define CpuCopy32(src, dest, size) \
+    CpuSet((src), (dest), CPU_SET_32BIT | (((size) / 4) & 0x1FFFFF))
+
+extern struct Sprite gSprites[];
+extern u8 gBattleAnimAttacker;
+extern s16 gBattleAnimArgs[];
+extern u16 gPlttBufferUnfaded[];
+extern u16 gPlttBufferFaded[];
+
+extern u8 GetAnimBattlerSpriteId(u8 animBattler);
+extern u8 GetBattlerSide(u8 battler);
+extern u8 AllocSpritePalette(u16 tag);
+extern u8 GetBattlerSpriteSubpriority(u8 battler);
+extern void BlendPalette(u16 startOffset, u16 numEntries, u8 coeff, u16 blendColor);
+extern s16 CloneBattlerSpriteWithBlend(u8 battler);
+extern void FreeSpritePaletteByTag(u16 tag);
+extern void DestroyAnimVisualTask(u8 taskId);
+extern void obj_delete_but_dont_free_vram(struct Sprite *sprite);
+
+static void AnimTask_AttackerPunchWithTrace_Step(u8 taskId);
+static void CreateBattlerTrace(struct Task *task, u8 taskId);
+static void AnimBattlerTrace(struct Sprite *sprite);
+
+void AnimTask_AttackerPunchWithTrace(u8 taskId)
+{
+    u16 src;
+    u16 dest;
+    struct Task *task = &gTasks[taskId];
+
+    task->data[0] = GetAnimBattlerSpriteId(ANIM_ATTACKER);
+    task->data[1] = (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER) ? -8 : 8;
+    task->data[2] = 0;
+    task->data[3] = 0;
+    gSprites[task->data[0]].x2 -= task->data[0];
+    task->data[4] = AllocSpritePalette(ANIM_TAG_BENT_SPOON);
+    task->data[5] = 0;
+
+    dest = OBJ_PLTT_ID2(task->data[4]);
+    src = OBJ_PLTT_ID2(gSprites[task->data[0]].oam.paletteNum);
+
+    task->data[6] = GetBattlerSpriteSubpriority(gBattleAnimAttacker);
+    if (task->data[6] == 20 || task->data[6] == 40)
+        task->data[6] = 2;
+    else
+        task->data[6] = 3;
+
+    CpuCopy32(
+        &gPlttBufferUnfaded[src],
+        &gPlttBufferFaded[dest],
+        PLTT_SIZE_4BPP);
+    BlendPalette(dest, 16, gBattleAnimArgs[1], gBattleAnimArgs[0]);
+    task->func = AnimTask_AttackerPunchWithTrace_Step;
+}
+
+static void AnimTask_AttackerPunchWithTrace_Step(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    switch (task->data[2])
+    {
+    case 0:
+        CreateBattlerTrace(task, taskId);
+        gSprites[task->data[0]].x2 += task->data[1];
+        if (++task->data[3] == 5)
+        {
+            task->data[3]--;
+            task->data[2]++;
+        }
+        break;
+    case 1:
+        CreateBattlerTrace(task, taskId);
+        gSprites[task->data[0]].x2 -= task->data[1];
+        if (--task->data[3] == 0)
+        {
+            gSprites[task->data[0]].x2 = 0;
+            task->data[2]++;
+        }
+        break;
+    case 2:
+        if (task->data[5] == 0)
+        {
+            FreeSpritePaletteByTag(ANIM_TAG_BENT_SPOON);
+            DestroyAnimVisualTask(taskId);
+        }
+        break;
+    }
+}
+
+static void CreateBattlerTrace(struct Task *task, u8 taskId)
+{
+    s16 spriteId = CloneBattlerSpriteWithBlend(0);
+
+    if (spriteId >= 0)
+    {
+        gSprites[spriteId].oam.priority = task->data[6];
+        gSprites[spriteId].oam.paletteNum = task->data[4];
+        gSprites[spriteId].data[0] = 8;
+        gSprites[spriteId].data[1] = taskId;
+        gSprites[spriteId].data[2] = spriteId;
+        gSprites[spriteId].x2 = gSprites[task->data[0]].x2;
+        gSprites[spriteId].callback = AnimBattlerTrace;
+        task->data[5]++;
+    }
+}
+
+static void AnimBattlerTrace(struct Sprite *sprite)
+{
+    if (--sprite->data[0] == 0)
+    {
+        gTasks[sprite->data[1]].data[5]--;
+        obj_delete_but_dont_free_vram(sprite);
+    }
+}
+
+#endif /* BATTLE_ANIM_MONS_PUNCH_TRACE */
