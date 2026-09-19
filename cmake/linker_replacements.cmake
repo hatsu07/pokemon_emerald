@@ -368,17 +368,16 @@ replace_linker_text_placement(
     "${EREADER_SCREEN_BATCH389_PLACEMENT}"
     "Batch389 ereader UpdateTimer")
 # END MATCHING AGBCC EREADER UPDATE_TIMER BATCH389
-# BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
-string(CONCAT BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK_NEW_PLACEMENT
+# BEGIN MATCHING AGBCC BATTLE_ANIM_MONS MIDDLE C
+string(CONCAT BATTLE_ANIM_MONS_MIDDLE_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/battle_anim_mons_before_store_sprite_callback.o(.text);\\n"
-    "        ${C_BUILD_DIR}/battle_anim_mons_store_sprite_callback.o(.text);\\n"
-    "        ${C_BUILD_DIR}/battle_anim_mons_converted.o(.text);
-\n\n\n\n\n\n\n        ${C_BUILD_DIR}/battle_anim_mons_store_pointer_in_vars.o(.text);\n        ${ASM_BUILD_DIR}/battle_anim_mons_after_store_pointer_in_vars.o(.text);")
+    "        ${C_BUILD_DIR}/battle_anim_mons_middle.o(.text);\\n"
+    "        ${ASM_BUILD_DIR}/battle_anim_mons_after_store_pointer_in_vars.o(.text);")
 replace_linker_text_placement(
     battle_anim_mons
-    "${BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK_NEW_PLACEMENT}"
-    "Batch402 StoreSpriteCallbackInData6")
-# END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
+    "${BATTLE_ANIM_MONS_MIDDLE_NEW_PLACEMENT}"
+    "Battle anim mons middle C")
+# END MATCHING AGBCC BATTLE_ANIM_MONS MIDDLE C
 # BEGIN MATCHING AGBCC EVENT_OBJECT SINGLE_MOVEMENT BATCH405
 string(CONCAT EVENT_OBJECT_SINGLE_MOVEMENT_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/event_object_movement_before_direction_actions.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_direction_actions.o(.text);\n        ${ASM_BUILD_DIR}/event_object_movement_after_direction_actions_before_set_single_movement.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_direction_actions_standard.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_face_opposite_direction.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_direction_actions_acro.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_get_opposite_direction.o(.text);\n        ${C_BUILD_DIR}/event_object_movement_facing_direction_pair.o(.text);

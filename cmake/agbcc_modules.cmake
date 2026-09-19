@@ -526,7 +526,6 @@ add_agbcc_module(EREADER_SCREEN_ALL ereader_screen_load
 # END MATCHING AGBCC EREADER TASK_MAIN BATCH398
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
-add_agbcc_module(BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK battle_anim_mons_store_sprite_callback SOURCE battle_anim_mons DEFINES BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK)
 
 
 
@@ -534,10 +533,12 @@ add_agbcc_module(BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK battle_anim_mons_store_s
 
 
 
-add_agbcc_module(BATTLE_ANIM_MONS_CONVERTED battle_anim_mons_converted
+
+add_agbcc_module(BATTLE_ANIM_MONS_MIDDLE battle_anim_mons_middle
     SOURCE battle_anim_mons
-    DEFINES BATTLE_ANIM_MONS_CONVERTED
+    DEFINES BATTLE_ANIM_MONS_MIDDLE
     SYMBOL_SIZES
+        "StoreSpriteCallbackInData6=8"
         "SetCallbackToStoredInData6=16"
         "TranslateSpriteInCircleOverDuration=96"
         "TranslateSpriteInGrowingCircleOverDuration=124"
@@ -631,12 +632,12 @@ add_agbcc_module(BATTLE_ANIM_MONS_CONVERTED battle_anim_mons_converted
         "SetBattlerSpriteYOffsetFromYScale=84"
         "SetBattlerSpriteYOffsetFromOtherYScale=88"
         "GetBattlerYDeltaFromSpriteId=304"
+        "StorePointerInVars=8"
 )
 
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_POINTER_IN_VARS BATCH404
-add_agbcc_module(BATTLE_ANIM_MONS_STORE_POINTER_IN_VARS battle_anim_mons_store_pointer_in_vars SOURCE battle_anim_mons DEFINES BATTLE_ANIM_MONS_STORE_POINTER_IN_VARS)
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_POINTER_IN_VARS BATCH404
 
 # BEGIN MATCHING AGBCC EVENT_OBJECT SINGLE_MOVEMENT BATCH405

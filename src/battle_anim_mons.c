@@ -375,28 +375,8 @@ u8 GetAnimBattlerSpriteId(u8 animBattler) {
 
 #endif /* BATTLE_ANIM_MONS_PREFIX */
 
-#if defined(BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK)
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#if defined(BATTLE_ANIM_MONS_MIDDLE)
 
-typedef void (*SpriteCallback)(void *);
-
-struct SpriteCallbackSlots {
-  u8 pad00[0x3A];
-  u16 callbackLo;
-  u16 callbackHi;
-};
-
-void StoreSpriteCallbackInData6(struct SpriteCallbackSlots *sprite,
-                                SpriteCallback callback) {
-  u32 ptr = (u32)callback;
-  sprite->callbackLo = ptr;
-  sprite->callbackHi = ptr >> 16;
-}
-#endif /* BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK */
-
-#if defined(BATTLE_ANIM_MONS_CONVERTED)
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -444,7 +424,20 @@ extern void DestroyAnimVisualTask(u8 taskId);
 extern u8 GetBattlerSpriteCoord(u8 battler, u8 coordType);
 extern u8 GetBattlerSpriteCoord2(u8 battler, u8 coordType);
 extern u8 GetBattlerSide(u8 battler);
-extern void StoreSpriteCallbackInData6(struct Sprite *sprite, SpriteCallback callback);
+
+struct SpriteCallbackSlots {
+  u8 pad00[0x3A];
+  u16 callbackLo;
+  u16 callbackHi;
+};
+
+void StoreSpriteCallbackInData6(struct Sprite *sprite,
+                                SpriteCallback callback) {
+  struct SpriteCallbackSlots *slots = (struct SpriteCallbackSlots *)sprite;
+  u32 ptr = (u32)callback;
+  slots->callbackLo = ptr;
+  slots->callbackHi = ptr >> 16;
+}
 
 void SetCallbackToStoredInData6(struct Sprite *sprite);
 void ConvertPosDataToTranslateLinearData(struct Sprite *sprite);
@@ -2329,18 +2322,9 @@ u16 GetBattlerYDeltaFromSpriteId(u8 spriteId)
     return MON_PIC_HEIGHT;
 }
 
-#endif /* BATTLE_ANIM_MONS_CONVERTED */
-
-
-#if defined(BATTLE_ANIM_MONS_STORE_POINTER_IN_VARS)
-typedef signed int s32;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef unsigned char u8;
-
 void StorePointerInVars(u16 *lo, u16 *hi, s32 value) {
   *lo = value;
   *hi = value >> 16;
 }
-#endif /* BATTLE_ANIM_MONS_STORE_POINTER_IN_VARS */
+
+#endif /* BATTLE_ANIM_MONS_MIDDLE */
