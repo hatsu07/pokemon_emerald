@@ -2,31 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start PreservePaletteInWeather
-PreservePaletteInWeather:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _080ABD18
-	ldr r5, _080ABD1C
-	adds r1, r5, #0
-	movs r2, #0x10
-	bl CpuSet
-	adds r4, r4, r5
-	movs r0, #0
-	strb r0, [r4]
-	ldr r0, _080ABD20
-	str r5, [r0]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ABD18: .4byte sBasePaletteColorMapTypes
-_080ABD1C: .4byte sFieldEffectPaletteColorMapTypes
-_080ABD20: .4byte sFieldWeatherWork1
-	thumb_func_end PreservePaletteInWeather
-
 	thumb_func_start ResetPreservedPalettesInWeather
 ResetPreservedPalettesInWeather:
 	ldr r1, _080ABD2C

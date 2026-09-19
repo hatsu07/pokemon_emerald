@@ -546,6 +546,7 @@ string(CONCAT FIELD_WEATHER_LOAD_DROUGHT_WEATHER_PALETTE_NEW_PLACEMENT
     "        ${C_BUILD_DIR}/field_weather_is_weather_change_complete.o(.text);\\n"
     "        ${C_BUILD_DIR}/field_weather_set_pal_state_screen_fading_out.o(.text);\\n"
     "        ${C_BUILD_DIR}/field_weather_set_pal_state_idle.o(.text);\\n"
+    "        ${C_BUILD_DIR}/field_weather_preserve_palette.o(.text);\\n"
     "        ${ASM_BUILD_DIR}/field_weather_after_load_drought_palette.o(.text);")
 replace_linker_text_placement(
     field_weather
