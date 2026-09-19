@@ -533,30 +533,3 @@ _080E68C0: .4byte 0x1214
 _080E68C4: .4byte 0x1254
 _080E68C8: .4byte 0x000012DC
 	thumb_func_end ReceiveExchangePacket
-
-	thumb_func_start PrintTextOnRecordMixing
-PrintTextOnRecordMixing:
-	push {r4, lr}
-	sub sp, #0xc
-	adds r4, r0, #0
-	movs r0, #0
-	movs r1, #0
-	bl ClearDialogWindowAndFrame
-	movs r0, #2
-	str r0, [sp]
-	movs r0, #0
-	str r0, [sp, #4]
-	str r0, [sp, #8]
-	movs r1, #1
-	adds r2, r4, #0
-	movs r3, #0
-	bl AddTextPrinterParameterized
-	movs r0, #0
-	movs r1, #3
-	bl CopyWindowToVram
-	add sp, #0xc
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PrintTextOnRecordMixing

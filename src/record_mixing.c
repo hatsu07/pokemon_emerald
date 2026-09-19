@@ -30,6 +30,9 @@ extern u8 CreateTask_ReestablishCableClubLink(void);
 extern void SetLinkWaitingForScript(void);
 extern void Task_ReturnToFieldRecordMixing(u8 taskId);
 extern void DrawDialogueFrame(u8 windowId, u8 copyToVram);
+extern void ClearDialogWindowAndFrame(u8 windowId, u8 copyToVram);
+extern u16 AddTextPrinterParameterized(u8 windowId, u8 fontId, const u8 *text, u8 x, u8 y, u8 speed, void *callback);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
 extern void EnableBothScriptContexts(void);
 extern u8 gStringVar1[];
 extern const u8 gText_MixingRecords[];
@@ -67,6 +70,12 @@ extern void ReceiveExchangePacket(u32 multiplayerId);
 #define tParentTaskId data[0]
 #define tNumChunksRecv(i) data[1 + (i)]
 #define tRecvRecords data[5]
+
+void PrintTextOnRecordMixing(const u8 *text) {
+  ClearDialogWindowAndFrame(0, FALSE);
+  AddTextPrinterParameterized(0, 1, text, 0, 2, 0, 0);
+  CopyWindowToVram(0, 3);
+}
 
 void Task_RecordMixing_SoundEffect(u8 taskId) {
   if (++gTasks[taskId].data[0] == 50) {
