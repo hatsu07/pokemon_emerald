@@ -426,14 +426,17 @@ add_agbcc_module(CONFETTI_UTIL confetti_util
 # END MATCHING AGBCC MYSTERY GIFT LINK HYBRID BATCH385
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT CLIENT HYBRID BATCH386
-add_agbcc_module(MYSTERY_GIFT_CLIENT_INC_FLAG mystery_gift_client_inc_flag SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_INC_FLAG)
-add_agbcc_module(MYSTERY_GIFT_CLIENT_GET_BUFFER mystery_gift_client_get_buffer SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_GET_BUFFER)
-add_agbcc_module(MYSTERY_GIFT_CLIENT_SET_PARAM mystery_gift_client_set_param SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_SET_PARAM)
-add_agbcc_module(MYSTERY_GIFT_CLIENT_SEND_WORD mystery_gift_client_send_word SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_SEND_WORD)
-add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_0 mystery_gift_client_mainseq_0 SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_MAINSEQ_0)
-add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_1 mystery_gift_client_mainseq_1 SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_MAINSEQ_1)
-add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_5 mystery_gift_client_mainseq_5 SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_MAINSEQ_5)
-add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_6 mystery_gift_client_mainseq_6 SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_MAINSEQ_6)
+add_agbcc_module(MYSTERY_GIFT_CLIENT_ALL mystery_gift_client_do_init
+    SOURCE mystery_gift_client
+)
+
+
+
+
+
+
+
+
 # END MATCHING AGBCC MYSTERY GIFT CLIENT HYBRID BATCH386
 
 # BEGIN MATCHING AGBCC DIPLOMA REMAINING TWO C BATCH2198
@@ -1687,36 +1690,36 @@ add_agbcc_module(POKEMON_STORAGE_FIRST49 pokemon_storage_system
 # END MATCHING AGBCC POKEMON STORAGE FIRST49
 
 # mystery_gift_client_free_resources: matching-C replacement.
-add_agbcc_module(MYSTERY_GIFT_CLIENT_FREE_RESOURCES mystery_gift_client_free_resources SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_FREE_RESOURCES)
+
 
 # mystery_gift_client_jmp_buffer: matching-C replacement.
-add_agbcc_module(MYSTERY_GIFT_CLIENT_JMP_BUFFER mystery_gift_client_jmp_buffer SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_JMP_BUFFER)
+
 
 # mystery_gift_client_mainseq_7: matching-C replacement.
-add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_7 mystery_gift_client_mainseq_7 SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_MAINSEQ_7)
+
 
 # mystery_gift_client_exec: matching-C replacement.
-add_agbcc_module(MYSTERY_GIFT_CLIENT_EXEC mystery_gift_client_exec SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_EXEC)
+
 
 # blit_rect4: matching-C replacement.
 
 # blit_rect4_to8: matching-C replacement.
 
 # mystery_gift_client_do_init: matching-C replacement.
-add_agbcc_module(MYSTERY_GIFT_CLIENT_DO_INIT mystery_gift_client_do_init SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_DO_INIT)
+
 
 # mystery_gift_client_mainseq_2: matching-C replacement.
-add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_2 mystery_gift_client_mainseq_2 SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_MAINSEQ_2)
+
 
 # mystery_gift_client_mainseq_3: matching-C replacement.
-add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_3 mystery_gift_client_mainseq_3 SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_MAINSEQ_3)
+
 
 # mystery_gift_client_init: matching-C replacement.
-add_agbcc_module(MYSTERY_GIFT_CLIENT_INIT mystery_gift_client_init SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_INIT)
+
 # mystery_gift_client_mainseq_4: matching-C replacement.
-add_agbcc_module(MYSTERY_GIFT_CLIENT_MAINSEQ_4 mystery_gift_client_mainseq_4 SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_MAINSEQ_4)
+
 # Mystery Gift client execution wrapper.
-add_agbcc_module(MYSTERY_GIFT_CLIENT_DO_EXEC mystery_gift_client_do_exec SOURCE mystery_gift_client DEFINES MYSTERY_GIFT_CLIENT_DO_EXEC)
+
 
 # lottery_corner: matching-C replacement.
 add_agbcc_module(LOTTERY_CORNER lottery_corner)
