@@ -6,7 +6,106 @@
 #define TRUE 1
 
 extern u8 sRecordMixingWork1;
+extern u32 sRecordMixingWork12;
+extern u8 gBlockSendBuffer[];
+extern u8 GetBlockReceivedStatus(void);
+extern u8 GetLinkPlayerCountAsBitFlags(void);
+extern void ResetBlockReceivedFlag(u8 playerId);
+extern void SendBlockRequest(u8 requestType);
+extern u8 GetMultiplayerId(void);
+extern u8 GetLinkPlayerCount(void);
+void *GetPlayerRecvBuffer(u8 id);
+void *LoadPtrFromTaskData(const u16 *asShort);
+void Task_SendPacket_SwitchToReceive(u8 taskId);
 extern void ReceiveExchangePacket(u32 multiplayerId);
+
+#define BUFFER_CHUNK_SIZE 200
+#define BLOCK_REQ_SIZE_200 1
+
+#define tState data[0]
+#define tSentRecord data[2]
+#define tNumChunksSent data[4]
+#define tCopyTaskId data[10]
+#define tParentTaskId data[0]
+#define tNumChunksRecv(i) data[1 + (i)]
+#define tRecvRecords data[5]
+
+void Task_SendPacket(u8 taskId) {
+  struct Task *task = &gTasks[taskId];
+
+  switch (task->tState) {
+  case 0: {
+    void *recordData =
+        LoadPtrFromTaskData(&task->tSentRecord) +
+        task->tNumChunksSent * BUFFER_CHUNK_SIZE;
+
+    memcpy(gBlockSendBuffer, recordData, BUFFER_CHUNK_SIZE);
+    task->tState++;
+  } break;
+  case 1:
+    if (GetMultiplayerId() == 0)
+      SendBlockRequest(BLOCK_REQ_SIZE_200);
+    task->tState++;
+    break;
+  case 2:
+    break;
+  case 3:
+    task->tNumChunksSent++;
+    if (task->tNumChunksSent == sRecordMixingWork12 / BUFFER_CHUNK_SIZE + 1)
+      task->tState++;
+    else
+      task->tState = 0;
+    break;
+  case 4:
+    if (!gTasks[task->tCopyTaskId].isActive)
+      task->func = Task_SendPacket_SwitchToReceive;
+    break;
+  }
+}
+
+void Task_CopyReceiveBuffer(u8 taskId) {
+  struct Task *task = &gTasks[taskId];
+  u8 status = GetBlockReceivedStatus();
+  u8 handledPlayers = 0;
+
+  if (status == GetLinkPlayerCountAsBitFlags()) {
+    u8 i;
+    for (i = 0; i < GetLinkPlayerCount(); i++) {
+      if ((status >> i) & 1) {
+        void *dest = LoadPtrFromTaskData(&task->tRecvRecords) +
+                     task->tNumChunksRecv(i) * BUFFER_CHUNK_SIZE +
+                     sRecordMixingWork12 * i;
+        void *src = GetPlayerRecvBuffer(i);
+        if ((task->tNumChunksRecv(i) + 1) * BUFFER_CHUNK_SIZE >
+            sRecordMixingWork12)
+          memcpy(dest, src,
+                 sRecordMixingWork12 -
+                     task->tNumChunksRecv(i) * BUFFER_CHUNK_SIZE);
+        else
+          memcpy(dest, src, BUFFER_CHUNK_SIZE);
+        ResetBlockReceivedFlag(i);
+        task->tNumChunksRecv(i)++;
+        if (task->tNumChunksRecv(i) ==
+            sRecordMixingWork12 / BUFFER_CHUNK_SIZE + 1)
+          handledPlayers++;
+      }
+    }
+    gTasks[task->tParentTaskId].tState++;
+  }
+
+  if (handledPlayers == GetLinkPlayerCount())
+    DestroyTask(taskId);
+}
+
+#undef tRecvRecords
+#undef tNumChunksRecv
+#undef tParentTaskId
+#undef tCopyTaskId
+#undef tNumChunksSent
+#undef tSentRecord
+#undef tState
+#undef BLOCK_REQ_SIZE_200
+#undef BUFFER_CHUNK_SIZE
 
 void Task_WaitReceivePacket(u8 taskId) {
   struct Task *task = &gTasks[taskId];
