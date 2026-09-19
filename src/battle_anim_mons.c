@@ -396,7 +396,7 @@ void StoreSpriteCallbackInData6(struct SpriteCallbackSlots *sprite,
 }
 #endif /* BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK */
 
-#if defined(BATTLE_ANIM_MONS_CLUSTER1)
+#if defined(BATTLE_ANIM_MONS_CONVERTED)
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -857,17 +857,6 @@ void InitSpritePosToAnimAttacker(struct Sprite *sprite, bool8 respectMonPicOffse
     SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[0]);
     sprite->y += gBattleAnimArgs[1];
 }
-
-#endif /* BATTLE_ANIM_MONS_CLUSTER1 */
-
-
-#if defined(BATTLE_ANIM_MONS_CLUSTER2)
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
 typedef u32 bool32;
 
 #include "pokemon/pokemon_compat.h"
@@ -1125,19 +1114,6 @@ void UpdateAnimBg3ScreenSize(bool8 largeScreenSize)
     }
 }
 
-#endif /* BATTLE_ANIM_MONS_CLUSTER2 */
-
-
-#if defined(BATTLE_ANIM_MONS_CLUSTER3)
-
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
-
 #define FALSE 0
 #define TRUE 1
 
@@ -1145,7 +1121,6 @@ typedef u8 bool8;
  * abs(...) expression differently from the MODERN/global.h macro form. */
 
 struct Sprite;
-typedef void (*SpriteCallback)(struct Sprite *);
 union AnimCmd;
 union AffineAnimCmd;
 struct SpriteFrameImage;
@@ -1387,19 +1362,6 @@ void InitAnimFastLinearTranslationWithSpeedAndPos(struct Sprite *sprite)
     sprite->callback(sprite);
 }
 
-#endif /* BATTLE_ANIM_MONS_CLUSTER3 */
-
-
-#if defined(BATTLE_ANIM_MONS_CLUSTER4)
-
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
-
 #define FALSE 0
 #define TRUE 1
 
@@ -1410,7 +1372,6 @@ typedef u8 bool8;
 #define ST_OAM_OBJ_NORMAL 0
 
 struct Sprite;
-typedef void (*SpriteCallback)(struct Sprite *);
 union AnimCmd;
 union AffineAnimCmd;
 struct SpriteFrameImage;
@@ -1446,9 +1407,11 @@ struct BattleHealthboxInfoCompat
     u8 filler7[5];
 };
 
+struct BattleSpriteInfoCompat;
+
 struct BattleSpriteDataCompat
 {
-    void *battlerData;
+    struct BattleSpriteInfoCompat *battlerData;
     struct BattleHealthboxInfoCompat *healthBoxesData;
 };
 
@@ -1578,18 +1541,6 @@ u16 ArcTan2Neg(s16 x, s16 y)
     u16 var = ArcTan2_(x, y);
     return -var;
 }
-
-#endif /* BATTLE_ANIM_MONS_CLUSTER4 */
-
-
-
-#if defined(BATTLE_ANIM_MONS_CLUSTER5)
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef u8 bool8;
 
 #define BATTLE_PARTNER(battler) ((battler) ^ 2)
 
@@ -1765,20 +1716,6 @@ u8 GetBattlerAtPosition_(u8 position)
     return GetBattlerAtPosition(position);
 }
 
-#endif /* BATTLE_ANIM_MONS_CLUSTER5 */
-
-
-
-#if defined(BATTLE_ANIM_MONS_CLUSTER6)
-
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
-
 #define FALSE 0
 #define TRUE 1
 
@@ -1794,7 +1731,6 @@ typedef u8 bool8;
 #define ST_OAM_OBJ_BLEND 1
 
 struct Sprite;
-typedef void (*SpriteCallback)(struct Sprite *);
 union AnimCmd;
 union AffineAnimCmd;
 struct SpriteFrameImage;
@@ -1958,25 +1894,10 @@ void obj_delete_but_dont_free_vram(struct Sprite *sprite)
     DestroySprite(sprite);
 }
 
-#endif /* BATTLE_ANIM_MONS_CLUSTER6 */
-
-
-
-#if defined(BATTLE_ANIM_MONS_CLUSTER7)
-
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
-
 #define SPRITE_NONE 0xFF
 #define REG_OFFSET_BLDALPHA 0x52
 
 struct Sprite;
-typedef void (*SpriteCallback)(struct Sprite *);
 union AnimCmd;
 union AffineAnimCmd;
 struct SpriteFrameImage;
@@ -2139,20 +2060,6 @@ void AnimTask_BlendPalInAndOutByTag(u8 taskId)
     AnimTask_BlendMonInAndOutSetup(&gTasks[taskId]);
 }
 
-#endif /* BATTLE_ANIM_MONS_CLUSTER7 */
-
-
-
-#if defined(BATTLE_ANIM_MONS_CLUSTER8)
-
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef u8 bool8;
-
 #define TRUE 1
 #define FALSE 0
 
@@ -2168,7 +2075,6 @@ typedef u8 bool8;
 #define AFFINEANIMCMDTYPE_END  0x7FFF
 
 struct Sprite;
-typedef void (*SpriteCallback)(struct Sprite *);
 union AnimCmd;
 struct SpriteFrameImage;
 struct SpriteTemplate;
@@ -2176,18 +2082,6 @@ struct SpriteTemplate;
 #include "graphics/oam_data_u32.h"
 #include "graphics/sprite_full_compat.h"
 #include "pokemon/pokemon_compat.h"
-
-typedef void (*TaskFunc)(u8 taskId);
-
-struct Task
-{
-    TaskFunc func;
-    u8 isActive;
-    u8 prev;
-    u8 next;
-    u8 priority;
-    s16 data[16];
-};
 
 struct AffineAnimFrameCmd
 {
@@ -2216,15 +2110,6 @@ union AffineAnimCmd
     struct AffineAnimLoopCmd loop;
     struct AffineAnimJumpCmd jump;
 };
-
-struct OamMatrixCompat
-{
-    s16 a;
-    s16 b;
-    s16 c;
-    s16 d;
-};
-
 struct MonCoordsCompat
 {
     u8 size;
@@ -2237,12 +2122,6 @@ struct BattleSpriteInfoCompat
     u8 filler0[2];
     u16 transformSpecies;
 };
-
-struct BattleSpritesDataCompat
-{
-    struct BattleSpriteInfoCompat *battlerData;
-};
-
 struct ContestMoveAnimCompat
 {
     u16 species;
@@ -2255,7 +2134,7 @@ struct ContestResourcesCompat
 };
 
 extern struct Sprite gSprites[];
-extern struct OamMatrixCompat gOamMatrices[];
+extern struct OamMatrix gOamMatrices[];
 extern union AffineAnimCmd *sAnimTaskAffineAnim;
 
 extern u8 gBattlerSpriteIds[];
@@ -2263,7 +2142,7 @@ extern u8 gBattleMonForms[];
 extern u16 gBattlerPartyIndexes[];
 extern struct PokemonCompat gPlayerParty[];
 extern struct PokemonCompat gEnemyParty[];
-extern struct BattleSpritesDataCompat *gBattleSpritesDataPtr;
+extern struct BattleSpriteDataCompat *gBattleSpritesDataPtr;
 extern struct ContestResourcesCompat *gContestResources;
 extern const struct MonCoordsCompat gMonBackPicCoords[];
 extern const struct MonCoordsCompat gMonFrontPicCoords[];
@@ -2450,7 +2329,7 @@ u16 GetBattlerYDeltaFromSpriteId(u8 spriteId)
     return MON_PIC_HEIGHT;
 }
 
-#endif /* BATTLE_ANIM_MONS_CLUSTER8 */
+#endif /* BATTLE_ANIM_MONS_CONVERTED */
 
 
 #if defined(BATTLE_ANIM_MONS_STORE_POINTER_IN_VARS)

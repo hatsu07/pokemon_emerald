@@ -527,27 +527,47 @@ add_agbcc_module(EREADER_SCREEN_ALL ereader_screen_load
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 add_agbcc_module(BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK battle_anim_mons_store_sprite_callback SOURCE battle_anim_mons DEFINES BATTLE_ANIM_MONS_STORE_SPRITE_CALLBACK)
-add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER1 battle_anim_mons_cluster1
+
+
+
+
+
+
+
+add_agbcc_module(BATTLE_ANIM_MONS_CONVERTED battle_anim_mons_converted
     SOURCE battle_anim_mons
-    DEFINES BATTLE_ANIM_MONS_CLUSTER1
+    DEFINES BATTLE_ANIM_MONS_CONVERTED
     SYMBOL_SIZES
         "SetCallbackToStoredInData6=16"
+        "TranslateSpriteInCircleOverDuration=96"
+        "TranslateSpriteInGrowingCircleOverDuration=124"
+        "TranslateSpriteInLissajousCurve=136"
+        "TranslateSpriteInEllipseOverDuration=96"
         "WaitAnimForDuration=32"
+        "AnimPosToTranslateLinear=28"
         "ConvertPosDataToTranslateLinearData=80"
         "TranslateSpriteLinear=48"
         "TranslateSpriteLinearFixedPoint=60"
         "TranslateSpriteLinearFixedPointIconFrame=68"
+        "TranslateSpriteToBattleTargetPos=68"
+        "TranslateMonSpriteLinear=80"
+        "TranslateMonSpriteLinearFixedPoint=92"
         "TranslateSpriteLinearAndFlicker=112"
+        "DestroySpriteAndMatrix=20"
+        "TranslateSpriteToBattleAttackerPos=68"
         "ResetPaletteStructAndDestroySpriteAndMatrix=24"
         "RunStoredCallbackWhenAffineAnimEnds=28"
         "RunStoredCallbackWhenAnimEnds=28"
+        "DestroyAnimSpriteAndDisableBlend=32"
+        "DestroyAnimVisualTaskAndDisableBlend=36"
+        "SetSpriteCoordsToAnimAttackerCoords=44"
         "SetAnimSpriteInitialXOffset=112"
-        "InitAnimArcTranslation=44")
-
-add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER2 battle_anim_mons_cluster2
-    SOURCE battle_anim_mons
-    DEFINES BATTLE_ANIM_MONS_CLUSTER2
-    SYMBOL_SIZES
+        "InitAnimArcTranslation=44"
+        "TranslateAnimHorizontalArc=52"
+        "TranslateAnimVerticalArc=52"
+        "SetSpritePrimaryCoordsFromSecondaryCoords=24"
+        "InitSpritePosToAnimTarget=76"
+        "InitSpritePosToAnimAttacker=100"
         "GetBattlerSide=20"
         "GetBattlerPosition=16"
         "GetBattlerAtPosition=60"
@@ -562,12 +582,7 @@ add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER2 battle_anim_mons_cluster2
         "AnimLoadCompressedBgTilemap=24"
         "AnimLoadCompressedBgTilemapHandleContest=52"
         "GetBattleBgPaletteNum=24"
-        "UpdateAnimBg3ScreenSize=64")
-
-add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER3 battle_anim_mons_cluster3
-    SOURCE battle_anim_mons
-    DEFINES BATTLE_ANIM_MONS_CLUSTER3
-    SYMBOL_SIZES
+        "UpdateAnimBg3ScreenSize=64"
         "Trade_MoveSelectedMonToTarget=40"
         "InitSpriteDataForLinearTranslation=64"
         "InitAnimLinearTranslation=152"
@@ -583,12 +598,7 @@ add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER3 battle_anim_mons_cluster3
         "AnimFastTranslateLinear=92"
         "AnimFastTranslateLinearWaitEnd=28"
         "InitAnimFastLinearTranslationWithSpeed=44"
-        "InitAnimFastLinearTranslationWithSpeedAndPos=40")
-
-add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER4 battle_anim_mons_cluster4
-    SOURCE battle_anim_mons
-    DEFINES BATTLE_ANIM_MONS_CLUSTER4
-    SYMBOL_SIZES
+        "InitAnimFastLinearTranslationWithSpeedAndPos=40"
         "SetSpriteRotScale=132"
         "ShouldRotScaleSpeciesBeFlipped=56"
         "PrepareBattlerSpriteForRotScale=212"
@@ -597,50 +607,32 @@ add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER4 battle_anim_mons_cluster4
         "TrySetSpriteRotScale=188"
         "ResetSpriteRotScale_PreserveAffine=64"
         "ArcTan2_=24"
-        "ArcTan2Neg=24")
-
-add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER5 battle_anim_mons_cluster5
-    SOURCE battle_anim_mons
-    DEFINES BATTLE_ANIM_MONS_CLUSTER5
-    SYMBOL_SIZES
+        "ArcTan2Neg=24"
         "SetGreyscaleOrOriginalPalette=160"
         "GetBattlePalettesMask=280"
         "GetBattleMonSpritePalettesMask=232"
         "GetSpritePalIdxByBattler=8"
-        "GetBattlerAtPosition_=20")
-
-add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER6 battle_anim_mons_cluster6
-    SOURCE battle_anim_mons
-    DEFINES BATTLE_ANIM_MONS_CLUSTER6
-    SYMBOL_SIZES
+        "GetBattlerAtPosition_=20"
         "AnimSpriteOnMonPos=88"
         "TranslateAnimSpriteToTargetMonLocation=140"
         "AnimThrowProjectile=112"
         "AnimThrowProjectile_Step=28"
         "AnimTravelDiagonally=176"
         "CloneBattlerSpriteWithBlend=116"
-        "obj_delete_but_dont_free_vram=24")
-
-add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER7 battle_anim_mons_cluster7
-    SOURCE battle_anim_mons
-    DEFINES BATTLE_ANIM_MONS_CLUSTER7
-    SYMBOL_SIZES
+        "obj_delete_but_dont_free_vram=24"
         "AnimTask_AlphaFadeIn=136"
         "AnimTask_AlphaFadeIn_Step=156"
         "AnimTask_BlendMonInAndOut=92"
         "AnimTask_BlendMonInAndOutSetup=40"
         "AnimTask_BlendMonInAndOutStep=152"
-        "AnimTask_BlendPalInAndOutByTag=72")
-
-add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER8 battle_anim_mons_cluster8
-    SOURCE battle_anim_mons
-    DEFINES BATTLE_ANIM_MONS_CLUSTER8
-    SYMBOL_SIZES
+        "AnimTask_BlendPalInAndOutByTag=72"
         "PrepareAffineAnimInTaskData=56"
         "RunAffineAnimFromTaskData=312"
         "SetBattlerSpriteYOffsetFromYScale=84"
         "SetBattlerSpriteYOffsetFromOtherYScale=88"
-        "GetBattlerYDeltaFromSpriteId=304")
+        "GetBattlerYDeltaFromSpriteId=304"
+)
+
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_POINTER_IN_VARS BATCH404
