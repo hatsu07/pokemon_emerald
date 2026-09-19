@@ -11,6 +11,26 @@ extern u8 gBlockSendBuffer[];
 extern u8 GetBlockReceivedStatus(void);
 extern u8 GetLinkPlayerCountAsBitFlags(void);
 extern u8 sLinkWork37;
+extern s16 sTaskWork1[][20];
+extern u8 gSpecialVar_0x8005;
+extern u8 gWirelessCommType;
+extern const u8 gText_RecordMixingComplete[];
+extern void *Alloc(u32 size);
+extern void Free(void *ptr);
+extern void SetLocalLinkPlayerId(u8 id);
+extern void VarSet(u16 varId, u16 value);
+extern void PrepareExchangePacket(void);
+extern void CreateRecordMixingSprite(void);
+extern void DestroyRecordMixingSprite(void);
+void Task_MixingRecordsRecv(u8 taskId);
+extern void Task_RecordMixing_SoundEffect(u8 taskId);
+extern void Task_DoRecordMixing(u8 taskId);
+extern u8 FlagSet(u16 flagId);
+extern u8 CreateTask_ReestablishCableClubLink(void);
+extern void SetLinkWaitingForScript(void);
+extern void Task_ReturnToFieldRecordMixing(u8 taskId);
+extern void DrawDialogueFrame(u8 windowId, u8 copyToVram);
+extern void EnableBothScriptContexts(void);
 extern u8 gStringVar1[];
 extern const u8 gText_MixingRecords[];
 extern void *sSentRecord;
@@ -47,6 +67,70 @@ extern void ReceiveExchangePacket(u32 multiplayerId);
 #define tParentTaskId data[0]
 #define tNumChunksRecv(i) data[1 + (i)]
 #define tRecvRecords data[5]
+
+void Task_RecordMixing_Main(u8 taskId) {
+  register u8 id asm("r4") = taskId;
+  s16 *data = sTaskWork1[id];
+
+  switch (tState) {
+  case 0: {
+    void **recordPtr;
+
+    recordPtr = &sSentRecord;
+    *recordPtr = Alloc(0x1444);
+    recordPtr = &sReceivedRecords;
+    *recordPtr = Alloc(0x5110);
+    SetLocalLinkPlayerId(gSpecialVar_0x8005);
+    VarSet(0x4000, 1);
+    sRecordMixingWork1 = FALSE;
+    PrepareExchangePacket();
+    CreateRecordMixingSprite();
+    tState = 1;
+    data[10] = CreateTask(Task_MixingRecordsRecv, 80);
+    data[15] = CreateTask(Task_RecordMixing_SoundEffect, 81);
+    break;
+  }
+  case 1:
+    if (!gTasks[data[10]].isActive) {
+      tState = 2;
+      FlagSet(0x894);
+      DestroyRecordMixingSprite();
+      DestroyTask(data[15]);
+    }
+    break;
+  case 2:
+    data[10] = CreateTask(Task_DoRecordMixing, 10);
+    tState = 3;
+    PlaySE(0xE0);
+    break;
+  case 3:
+    if (!gTasks[data[10]].isActive) {
+      tState = 4;
+      if (gWirelessCommType == 0)
+        data[10] = CreateTask_ReestablishCableClubLink();
+
+      PrintTextOnRecordMixing(gText_RecordMixingComplete);
+      data[8] = 0;
+    }
+    break;
+  case 4:
+    if (++data[8] > 60)
+      tState = 5;
+    break;
+  case 5:
+    if (!gTasks[data[10]].isActive) {
+      Free(sReceivedRecords);
+      Free(sSentRecord);
+      SetLinkWaitingForScript();
+      if (gWirelessCommType != 0)
+        CreateTask(Task_ReturnToFieldRecordMixing, 10);
+      DrawDialogueFrame(0, TRUE);
+      DestroyTask(id);
+      EnableBothScriptContexts();
+    }
+    break;
+  }
+}
 
 void Task_MixingRecordsRecv(u8 taskId) {
   struct Task *task = &gTasks[taskId];
