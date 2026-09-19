@@ -5,19 +5,11 @@
 /* Consolidated Deoxys rock field effect C source. Each block is compiled
  * separately by cmake/agbcc_modules.cmake. */
 
-#if defined(DEOXYS_ROCK_DESTROY_FIELD_EFFECT)
 
-#define MAX_TASKS 16
-#define MAX_OBJECT_EVENTS 16
-#define MAX_SPRITES 64
-
-#define FLDEFF_DESTROY_DEOXYS_ROCK 0x41
-#define SE_THUNDER 0x57
-#define SE_THUNDER2 0x58
-#define PALETTES_BG 0x0000FFFF
-#define RGB_WHITE 0x7FFF
-
-
+#include "field/coords16.h"
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+#include "graphics/sprite_full_compat.h"
 struct ObjectEvent {
   u32 active : 1;
   u32 singleMovementActive : 1;
@@ -49,20 +41,23 @@ struct ObjectEvent {
   u32 hideReflection : 1;
   u32 padding : 4;
   u8 spriteId;
-  u8 pad05[0x1F];
+  u8 pad05[0x0B];
+  struct Coords16 currentCoords;
+  u8 pad14[0x10];
 };
 
-struct Sprite {
-  struct OamData oam;
-  u8 pad08[0x18];
-  s16 x;
-  s16 y;
-  s16 x2;
-  s16 y2;
-  u8 pad28[6];
-  s16 data[8];
-  u8 pad3E[6];
-};
+#define MAX_TASKS 16
+#define MAX_OBJECT_EVENTS 16
+#define MAX_SPRITES 64
+
+#define FLDEFF_DESTROY_DEOXYS_ROCK 0x41
+#define SE_THUNDER 0x57
+#define SE_THUNDER2 0x58
+#define PALETTES_BG 0x0000FFFF
+#define RGB_WHITE 0x7FFF
+
+
+
 
 
 typedef void (*DestroyDeoxysRockEffectFunc)(s16 *, u8);
@@ -209,81 +204,23 @@ void CreateDeoxysRockFragments(struct Sprite *sprite) {
     }
   }
 }
-#endif /* DEOXYS_ROCK_DESTROY_FIELD_EFFECT */
 
-#if defined(DEOXYS_ROCK_MOVE_FIELD_EFFECT)
 
 #define DISPLAY_WIDTH 240
 #define DISPLAY_HEIGHT 160
 #define MAP_OFFSET 7
 #define FLDEFF_MOVE_DEOXYS_ROCK 0x42
-#define MAX_TASKS 16
-#define MAX_OBJECT_EVENTS 16
-#define MAX_SPRITES 64
-
-#include "field/coords16.h"
 
 
-struct ObjectEvent {
-  u32 active : 1;
-  u32 singleMovementActive : 1;
-  u32 triggerGroundEffectsOnMove : 1;
-  u32 triggerGroundEffectsOnStop : 1;
-  u32 disableCoveringGroundEffects : 1;
-  u32 landingJump : 1;
-  u32 heldMovementActive : 1;
-  u32 heldMovementFinished : 1;
-  u32 frozen : 1;
-  u32 facingDirectionLocked : 1;
-  u32 disableAnim : 1;
-  u32 enableAnim : 1;
-  u32 inanimate : 1;
-  u32 invisible : 1;
-  u32 offScreen : 1;
-  u32 trackedByCamera : 1;
-  u32 isPlayer : 1;
-  u32 hasReflection : 1;
-  u32 inShortGrass : 1;
-  u32 inShallowFlowingWater : 1;
-  u32 inSandPile : 1;
-  u32 inHotSprings : 1;
-  u32 hasShadow : 1;
-  u32 spriteAnimPausedBackup : 1;
-  u32 spriteAffineAnimPausedBackup : 1;
-  u32 disableJumpLandingGroundEffect : 1;
-  u32 fixedPriority : 1;
-  u32 hideReflection : 1;
-  u32 padding : 4;
-  u8 spriteId;
-  u8 pad05[0x0B];
-  struct Coords16 currentCoords;
-  u8 pad14[0x10];
-};
-
-struct Sprite {
-  struct OamData oam;
-  u8 pad08[0x18];
-  s16 x;
-  s16 y;
-  s16 x2;
-  s16 y2;
-  u8 pad28[6];
-  s16 data[8];
-  u8 pad3E[6];
-};
 
 
-extern s32 gFieldEffectArguments[8];
-extern struct ObjectEvent gObjectEvents[MAX_OBJECT_EVENTS];
-extern struct Sprite gSprites[MAX_SPRITES];
+
+
 
 extern void DestroySprite(struct Sprite *sprite);
-extern bool8 TryGetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum,
-                                                u8 mapGroup, u8 *objectEventId);
 extern void ShiftEventObjectCoords(struct ObjectEvent *objectEvent, s16 x,
                                    s16 y);
 extern void ShiftStillEventObjectCoords(struct ObjectEvent *objectEvent);
-extern void FieldEffectActiveListRemove(u8 id);
 
 void Task_MoveDeoxysRock(u8 taskId);
 
@@ -382,4 +319,3 @@ void Task_MoveDeoxysRock(u8 taskId) {
     break;
   }
 }
-#endif /* DEOXYS_ROCK_MOVE_FIELD_EFFECT */

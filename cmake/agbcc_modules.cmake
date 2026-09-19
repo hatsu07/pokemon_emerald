@@ -1366,7 +1366,8 @@ add_agbcc_module(FLY_IN_FIELD_EFFECT field_effect_fly_in SOURCE field_effect_fly
         "FlyInFieldEffect_WaitBirdReturn=56"
         "FlyInFieldEffect_End=124")
 
-add_agbcc_module(DEOXYS_ROCK_DESTROY_FIELD_EFFECT field_effect_deoxys_rock_destroy SOURCE field_effect_deoxys_rock_destroy DEFINES DEOXYS_ROCK_DESTROY_FIELD_EFFECT
+add_agbcc_module(FIELD_EFFECT_DEOXYS_ROCK field_effect_deoxys_rock_destroy
+    SOURCE field_effect_deoxys_rock_destroy
     SYMBOL_SIZES
         "FldEff_DestroyDeoxysRock=96"
         "Task_DeoxysRockCameraShake=148"
@@ -1375,13 +1376,12 @@ add_agbcc_module(DEOXYS_ROCK_DESTROY_FIELD_EFFECT field_effect_deoxys_rock_destr
         "DestroyDeoxysRockEffect_CameraShake=44"
         "DestroyDeoxysRockEffect_RockFragments=136"
         "DestroyDeoxysRockEffect_WaitAndEnd=72"
-        "CreateDeoxysRockFragments=148")
-
-add_agbcc_module(DEOXYS_ROCK_MOVE_FIELD_EFFECT field_effect_deoxys_rock_move SOURCE field_effect_deoxys_rock_destroy DEFINES DEOXYS_ROCK_MOVE_FIELD_EFFECT
-    SYMBOL_SIZES
+        "CreateDeoxysRockFragments=148"
         "SpriteCB_DeoxysRockFragment=112"
         "FldEff_MoveDeoxysRock=180"
-        "Task_MoveDeoxysRock=220")
+        "Task_MoveDeoxysRock=220"
+)
+
 
 add_agbcc_module(SCANLINE_EFFECT_CORE scanline_effect
     SYMBOL_SIZES
