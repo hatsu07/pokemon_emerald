@@ -20,6 +20,24 @@ extern void Free(void *ptr);
 extern void SetLocalLinkPlayerId(u8 id);
 extern void VarSet(u16 varId, u16 value);
 extern void PrepareExchangePacket(void);
+extern void SetPlayerSecretBaseParty(void);
+extern void DeactivateAllNormalTVShows(void);
+extern void SetSrcLookupPointers(void);
+extern u32 AreAnyLinkPlayersNotJapanese(void);
+extern void PrepareExchangePacketForJapaneseRubySapphire(void *record);
+extern void PrepareExchangePacketForRubySapphire(void *record);
+extern void GetRecordMixingDaycareMail(void *mail);
+extern u16 GetRecordMixingGift(void);
+extern void GetSavedApprentices(void *dest, void *src);
+extern void GetPlayerHallRecords(void *dest);
+extern void *sRecordMixingWork2;
+extern void *sRecordMixingWork3;
+extern void *sRecordMixingWork4;
+extern void *sRecordMixingWork5;
+extern void *sRecordMixingWork6;
+extern void *sRecordMixingWork8;
+extern void *sRecordMixingWork9;
+extern void *sRecordMixingWork10;
 extern void CreateRecordMixingSprite(void);
 extern void DestroyRecordMixingSprite(void);
 void Task_MixingRecordsRecv(u8 taskId);
@@ -82,6 +100,32 @@ void ReceiveLilycoveLadyData(void *records, u32 recordSize, u8 multiplayerId);
 #define tParentTaskId data[0]
 #define tNumChunksRecv(i) data[1 + (i)]
 #define tRecvRecords data[5]
+
+void PrepareExchangePacket(void) {
+  SetPlayerSecretBaseParty();
+  DeactivateAllNormalTVShows();
+  SetSrcLookupPointers();
+
+  if (Link_AnyPartnersPlayingRubyOrSapphire()) {
+    if (!AreAnyLinkPlayersNotJapanese())
+      PrepareExchangePacketForJapaneseRubySapphire(sSentRecord);
+    else
+      PrepareExchangePacketForRubySapphire(sSentRecord);
+  } else {
+    memcpy((u8 *)sSentRecord + 0x0000, sRecordMixingWork2, 0xC80);
+    memcpy((u8 *)sSentRecord + 0x0C80, sRecordMixingWork3, 0x384);
+    memcpy((u8 *)sSentRecord + 0x1004, sRecordMixingWork4, 0x40);
+    memcpy((u8 *)sSentRecord + 0x1044, sRecordMixingWork5, 0x40);
+    memcpy((u8 *)sSentRecord + 0x1214, sRecordMixingWork9, 0x40);
+    memcpy((u8 *)sSentRecord + 0x1084, sRecordMixingWork6, 0x28);
+    GetRecordMixingDaycareMail((u8 *)sSentRecord + 0x10AC);
+    memcpy((u8 *)sSentRecord + 0x1124, sRecordMixingWork8, 0xEC);
+    if (GetMultiplayerId() == 0)
+      *(u16 *)((u8 *)sSentRecord + 0x1210) = GetRecordMixingGift();
+    GetSavedApprentices((u8 *)sSentRecord + 0x1254, sRecordMixingWork10);
+    GetPlayerHallRecords((u8 *)sSentRecord + 0x12DC);
+  }
+}
 
 void ReceiveExchangePacket(u32 multiplayerId) {
   if (Link_AnyPartnersPlayingRubyOrSapphire()) {
@@ -400,8 +444,6 @@ extern const u8 sPlayerIdxOrders_2Player[2];
 extern const u8 sPlayerIdxOrders_3Player[2][3];
 extern const u8 sPlayerIdxOrders_4Player[9][4];
 
-extern void *sRecordMixingWork5;
-extern void *sRecordMixingWork9;
 
 extern void SetMauvilleOldManLanguage(void *oldMan, u8 language, u16 version,
                                       u16 linkLanguage);
