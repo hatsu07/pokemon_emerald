@@ -608,6 +608,18 @@ add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER5 battle_anim_mons_cluster5
         "GetBattleMonSpritePalettesMask=232"
         "GetSpritePalIdxByBattler=8"
         "GetBattlerAtPosition_=20")
+
+add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER6 battle_anim_mons_cluster6
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_CLUSTER6
+    SYMBOL_SIZES
+        "AnimSpriteOnMonPos=88"
+        "TranslateAnimSpriteToTargetMonLocation=140"
+        "AnimThrowProjectile=112"
+        "AnimThrowProjectile_Step=28"
+        "AnimTravelDiagonally=176"
+        "CloneBattlerSpriteWithBlend=116"
+        "obj_delete_but_dont_free_vram=24")
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_POINTER_IN_VARS BATCH404

@@ -1768,6 +1768,199 @@ u8 GetBattlerAtPosition_(u8 position)
 #endif /* BATTLE_ANIM_MONS_CLUSTER5 */
 
 
+
+#if defined(BATTLE_ANIM_MONS_CLUSTER6)
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#define FALSE 0
+#define TRUE 1
+
+#define B_SIDE_PLAYER 0
+#define ANIM_ATTACKER 0
+#define SPRITE_NONE 0xFF
+#define MAX_SPRITES 64
+
+#define BATTLER_COORD_Y 1
+#define BATTLER_COORD_X_2 2
+#define BATTLER_COORD_Y_PIC_OFFSET 3
+
+#define ST_OAM_OBJ_BLEND 1
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_full_compat.h"
+
+extern struct Sprite gSprites[];
+extern s16 gBattleAnimArgs[];
+extern u8 gBattleAnimAttacker;
+extern u8 gBattleAnimTarget;
+
+extern void InitSpritePosToAnimAttacker(struct Sprite *sprite, bool8 respectMonPicOffsets);
+extern void InitSpritePosToAnimTarget(struct Sprite *sprite, bool8 respectMonPicOffsets);
+extern void DestroySpriteAndMatrix(struct Sprite *sprite);
+extern u8 GetBattlerSide(u8 battler);
+extern u8 GetBattlerSpriteCoord(u8 battler, u8 coordType);
+extern void StoreSpriteCallbackInData6(struct Sprite *sprite, SpriteCallback callback);
+extern void InitAndRunAnimFastLinearTranslation(struct Sprite *sprite);
+extern void DestroyAnimSprite(struct Sprite *sprite);
+extern void InitAnimArcTranslation(struct Sprite *sprite);
+extern bool8 TranslateAnimHorizontalArc(struct Sprite *sprite);
+extern u8 GetAnimBattlerSpriteId(u8 animBattler);
+extern void DestroySprite(struct Sprite *sprite);
+
+void AnimThrowProjectile_Step(struct Sprite *sprite);
+
+void AnimSpriteOnMonPos(struct Sprite *sprite)
+{
+    bool8 respectMonPicOffsets;
+
+    if (!sprite->data[0])
+    {
+        if (!gBattleAnimArgs[3])
+            respectMonPicOffsets = TRUE;
+        else
+            respectMonPicOffsets = FALSE;
+
+        if (!gBattleAnimArgs[2])
+            InitSpritePosToAnimAttacker(sprite, respectMonPicOffsets);
+        else
+            InitSpritePosToAnimTarget(sprite, respectMonPicOffsets);
+        sprite->data[0]++;
+    }
+    else if (sprite->animEnded || sprite->affineAnimEnded)
+    {
+        DestroySpriteAndMatrix(sprite);
+    }
+}
+
+void TranslateAnimSpriteToTargetMonLocation(struct Sprite *sprite)
+{
+    bool8 respectMonPicOffsets;
+    u8 coordType;
+
+    if (!(gBattleAnimArgs[5] & 0xff00))
+        respectMonPicOffsets = TRUE;
+    else
+        respectMonPicOffsets = FALSE;
+
+    if (!(gBattleAnimArgs[5] & 0xff))
+        coordType = BATTLER_COORD_Y_PIC_OFFSET;
+    else
+        coordType = BATTLER_COORD_Y;
+
+    InitSpritePosToAnimAttacker(sprite, respectMonPicOffsets);
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
+        gBattleAnimArgs[2] = -gBattleAnimArgs[2];
+
+    sprite->data[0] = gBattleAnimArgs[4];
+    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + gBattleAnimArgs[2];
+    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, coordType) + gBattleAnimArgs[3];
+    sprite->callback = InitAndRunAnimFastLinearTranslation;
+    StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
+}
+
+void AnimThrowProjectile(struct Sprite *sprite)
+{
+    InitSpritePosToAnimAttacker(sprite, TRUE);
+    if (GetBattlerSide(gBattleAnimAttacker))
+        gBattleAnimArgs[2] = -gBattleAnimArgs[2];
+
+    sprite->data[0] = gBattleAnimArgs[4];
+    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + gBattleAnimArgs[2];
+    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[3];
+    sprite->data[5] = gBattleAnimArgs[5];
+    InitAnimArcTranslation(sprite);
+    sprite->callback = AnimThrowProjectile_Step;
+}
+
+void AnimThrowProjectile_Step(struct Sprite *sprite)
+{
+    if (TranslateAnimHorizontalArc(sprite))
+        DestroyAnimSprite(sprite);
+}
+
+void AnimTravelDiagonally(struct Sprite *sprite)
+{
+    bool8 respectMonPicOffsets;
+    u8 battler;
+    u8 coordType;
+
+    if (!gBattleAnimArgs[6])
+    {
+        respectMonPicOffsets = TRUE;
+        coordType = BATTLER_COORD_Y_PIC_OFFSET;
+    }
+    else
+    {
+        respectMonPicOffsets = FALSE;
+        coordType = BATTLER_COORD_Y;
+    }
+
+    if (gBattleAnimArgs[5] == ANIM_ATTACKER)
+    {
+        InitSpritePosToAnimAttacker(sprite, respectMonPicOffsets);
+        battler = gBattleAnimAttacker;
+    }
+    else
+    {
+        InitSpritePosToAnimTarget(sprite, respectMonPicOffsets);
+        battler = gBattleAnimTarget;
+    }
+
+    if (GetBattlerSide(gBattleAnimAttacker))
+        gBattleAnimArgs[2] = -gBattleAnimArgs[2];
+
+    InitSpritePosToAnimTarget(sprite, respectMonPicOffsets);
+    sprite->data[0] = gBattleAnimArgs[4];
+    sprite->data[2] = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2) + gBattleAnimArgs[2];
+    sprite->data[4] = GetBattlerSpriteCoord(battler, coordType) + gBattleAnimArgs[3];
+    sprite->callback = InitAndRunAnimFastLinearTranslation;
+    StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
+}
+
+s16 CloneBattlerSpriteWithBlend(u8 animBattler)
+{
+    u16 i;
+    u8 spriteId = GetAnimBattlerSpriteId(animBattler);
+
+    if (spriteId != SPRITE_NONE)
+    {
+        for (i = 0; i < MAX_SPRITES; i++)
+        {
+            if (!gSprites[i].inUse)
+            {
+                gSprites[i] = gSprites[spriteId];
+                gSprites[i].oam.objMode = ST_OAM_OBJ_BLEND;
+                gSprites[i].invisible = FALSE;
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+
+void obj_delete_but_dont_free_vram(struct Sprite *sprite)
+{
+    sprite->usingSheet = TRUE;
+    DestroySprite(sprite);
+}
+
+#endif /* BATTLE_ANIM_MONS_CLUSTER6 */
+
+
 #if defined(BATTLE_ANIM_MONS_STORE_POINTER_IN_VARS)
 typedef signed int s32;
 typedef unsigned int u32;
