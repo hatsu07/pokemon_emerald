@@ -2432,3 +2432,124 @@ void AnimTask_GetFrustrationPowerLevel(u8 taskId)
 }
 
 #endif /* BATTLE_ANIM_MONS_POST_POINTER_CORE */
+
+#if defined(BATTLE_ANIM_MONS_PRIORITY_HELPERS)
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#define B_POSITION_PLAYER_LEFT 0
+#define B_POSITION_OPPONENT_LEFT 1
+#define B_POSITION_PLAYER_RIGHT 2
+#define B_POSITION_OPPONENT_RIGHT 3
+#define BATTLE_PARTNER(id) ((id) ^ 2)
+#define BG_ANIM_PRIORITY 4
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_full_compat.h"
+
+extern struct Sprite gSprites[];
+extern u8 gBattlerSpriteIds[];
+extern u8 gBattlersCount;
+extern u8 gBattleAnimAttacker;
+extern u8 gBattleAnimTarget;
+
+extern bool8 IsBattlerSpriteVisible(u8 battler);
+extern bool8 IsContest(void);
+extern u8 GetBattlerPosition(u8 battler);
+extern int GetAnimBgAttribute(u8 bgId, u8 attributeId);
+
+static void SetPriorityForVisibleBattlers(u8 priority)
+{
+    if (IsBattlerSpriteVisible(gBattleAnimTarget))
+        gSprites[gBattlerSpriteIds[gBattleAnimTarget]].oam.priority = priority;
+    if (IsBattlerSpriteVisible(gBattleAnimAttacker))
+        gSprites[gBattlerSpriteIds[gBattleAnimAttacker]].oam.priority = priority;
+    if (IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimTarget)))
+        gSprites[gBattlerSpriteIds[BATTLE_PARTNER(gBattleAnimTarget)]].oam.priority = priority;
+    if (IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimAttacker)))
+        gSprites[gBattlerSpriteIds[BATTLE_PARTNER(gBattleAnimAttacker)]].oam.priority = priority;
+}
+
+u8 GetBattlerSpriteSubpriority(u8 battler);
+
+void InitPrioritiesForVisibleBattlers(void)
+{
+    int i;
+
+    for (i = 0; i < gBattlersCount; i++)
+    {
+        if (IsBattlerSpriteVisible(i))
+        {
+            gSprites[gBattlerSpriteIds[i]].subpriority = GetBattlerSpriteSubpriority(i);
+            gSprites[gBattlerSpriteIds[i]].oam.priority = 2;
+        }
+    }
+}
+
+u8 GetBattlerSpriteSubpriority(u8 battler)
+{
+    u8 position;
+    u8 subpriority;
+
+    if (IsContest())
+    {
+        if (battler == 2)
+            return 30;
+        else
+            return 40;
+    }
+    else
+    {
+        position = GetBattlerPosition(battler);
+        if (position == B_POSITION_PLAYER_LEFT)
+            subpriority = 30;
+        else if (position == B_POSITION_PLAYER_RIGHT)
+            subpriority = 20;
+        else if (position == B_POSITION_OPPONENT_LEFT)
+            subpriority = 40;
+        else
+            subpriority = 50;
+    }
+
+    return subpriority;
+}
+
+u8 GetBattlerSpriteBGPriority(u8 battler)
+{
+    u8 position = GetBattlerPosition(battler);
+
+    if (IsContest())
+        return 2;
+    else if (position == B_POSITION_PLAYER_LEFT || position == B_POSITION_OPPONENT_RIGHT)
+        return GetAnimBgAttribute(2, BG_ANIM_PRIORITY);
+    else
+        return GetAnimBgAttribute(1, BG_ANIM_PRIORITY);
+}
+
+u8 GetBattlerSpriteBGPriorityRank(u8 battler)
+{
+    if (!IsContest())
+    {
+        u8 position = GetBattlerPosition(battler);
+        if (position == B_POSITION_PLAYER_LEFT || position == B_POSITION_OPPONENT_RIGHT)
+            return 2;
+        else
+            return 1;
+    }
+    return 1;
+}
+
+#endif /* BATTLE_ANIM_MONS_PRIORITY_HELPERS */

@@ -646,6 +646,19 @@ add_agbcc_module(BATTLE_ANIM_MONS_POST_POINTER_CORE battle_anim_mons_post_pointe
         "UpdateEruptAnimTask=120"
         "AnimTask_GetFrustrationPowerLevel=52"
 )
+
+# BEGIN MATCHING AGBCC BATTLE_ANIM_MONS PRIORITY HELPERS
+add_agbcc_module(BATTLE_ANIM_MONS_PRIORITY_HELPERS battle_anim_mons_priority_helpers
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_PRIORITY_HELPERS
+    SYMBOL_SIZES
+        "SetPriorityForVisibleBattlers=260"
+        "InitPrioritiesForVisibleBattlers=108"
+        "GetBattlerSpriteSubpriority=68"
+        "GetBattlerSpriteBGPriority=60"
+        "GetBattlerSpriteBGPriorityRank=48"
+)
+# END MATCHING AGBCC BATTLE_ANIM_MONS PRIORITY HELPERS
 # END MATCHING AGBCC BATTLE_ANIM_MONS POST_POINTER CORE
 
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
