@@ -1389,6 +1389,199 @@ void InitAnimFastLinearTranslationWithSpeedAndPos(struct Sprite *sprite)
 
 #endif /* BATTLE_ANIM_MONS_CLUSTER3 */
 
+
+#if defined(BATTLE_ANIM_MONS_CLUSTER4)
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#define FALSE 0
+#define TRUE 1
+
+#define ANIM_ATTACKER 0
+#define SPECIES_UNOWN 201
+#define ST_OAM_AFFINE_NORMAL 1
+#define ST_OAM_AFFINE_DOUBLE 3
+#define ST_OAM_OBJ_NORMAL 0
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/oam_data_u32.h"
+#include "graphics/sprite_full_compat.h"
+
+struct ObjAffineSrcData
+{
+    s16 xScale;
+    s16 yScale;
+    u16 rotation;
+};
+
+struct OamMatrix
+{
+    s16 a;
+    s16 b;
+    s16 c;
+    s16 d;
+};
+
+struct BattleHealthboxInfoCompat
+{
+    u8 flags0;
+    u8 flags1;
+    u8 healthboxBounceSpriteId;
+    u8 battlerBounceSpriteId;
+    u8 animationState;
+    u8 partyStatusDelayTimer;
+    u8 matrixNum;
+    u8 filler7[5];
+};
+
+struct BattleSpriteDataCompat
+{
+    void *battlerData;
+    struct BattleHealthboxInfoCompat *healthBoxesData;
+};
+
+extern struct Sprite gSprites[];
+extern struct OamMatrix gOamMatrices[];
+extern struct BattleSpriteDataCompat *gBattleSpritesDataPtr;
+
+extern bool8 IsContest(void);
+extern u8 GetAnimBattlerSpriteId(u8 animBattler);
+extern bool8 IsBattlerSpriteVisible(u8 battler);
+extern void ObjAffineSet(const struct ObjAffineSrcData *src, struct OamMatrix *dest, s32 num, s32 offset);
+extern void CalcCenterToCornerVec(struct Sprite *sprite, u8 shape, u8 size, u8 affineMode);
+extern u16 ArcTan2(s16 x, s16 y);
+
+bool8 ShouldRotScaleSpeciesBeFlipped(void);
+void TrySetSpriteRotScale(struct Sprite *sprite, bool8 recalcCenterVector, s16 xScale, s16 yScale, u16 rotation);
+u16 ArcTan2_(s16 x, s16 y);
+
+void SetSpriteRotScale(u8 spriteId, s16 xScale, s16 yScale, u16 rotation)
+{
+    int i;
+    struct ObjAffineSrcData src;
+    struct OamMatrix matrix;
+
+    src.xScale = xScale;
+    src.yScale = yScale;
+    src.rotation = rotation;
+    if (ShouldRotScaleSpeciesBeFlipped())
+        src.xScale = -src.xScale;
+    i = gSprites[spriteId].oam.matrixNum;
+    ObjAffineSet(&src, &matrix, 1, 2);
+    gOamMatrices[i].a = matrix.a;
+    gOamMatrices[i].b = matrix.b;
+    gOamMatrices[i].c = matrix.c;
+    gOamMatrices[i].d = matrix.d;
+}
+
+bool8 ShouldRotScaleSpeciesBeFlipped(void)
+{
+    if (IsContest())
+    {
+        if (gSprites[GetAnimBattlerSpriteId(ANIM_ATTACKER)].data[2] == SPECIES_UNOWN)
+            return FALSE;
+        else
+            return TRUE;
+    }
+    else
+    {
+        return FALSE;
+    }
+}
+
+void PrepareBattlerSpriteForRotScale(u8 spriteId, u8 objMode)
+{
+    u8 battler = gSprites[spriteId].data[0];
+
+    if (IsContest() || IsBattlerSpriteVisible(battler))
+        gSprites[spriteId].invisible = FALSE;
+    gSprites[spriteId].oam.objMode = objMode;
+    gSprites[spriteId].affineAnimPaused = TRUE;
+    if (!IsContest() && !gSprites[spriteId].oam.affineMode)
+        gSprites[spriteId].oam.matrixNum = gBattleSpritesDataPtr->healthBoxesData[battler].matrixNum;
+    gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+    CalcCenterToCornerVec(&gSprites[spriteId], gSprites[spriteId].oam.shape,
+                          gSprites[spriteId].oam.size, gSprites[spriteId].oam.affineMode);
+}
+
+void ResetSpriteRotScale(u8 spriteId)
+{
+    SetSpriteRotScale(spriteId, 0x100, 0x100, 0);
+    gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
+    gSprites[spriteId].oam.objMode = ST_OAM_OBJ_NORMAL;
+    gSprites[spriteId].affineAnimPaused = FALSE;
+    CalcCenterToCornerVec(&gSprites[spriteId], gSprites[spriteId].oam.shape,
+                          gSprites[spriteId].oam.size, gSprites[spriteId].oam.affineMode);
+}
+
+void SetBattlerSpriteYOffsetFromRotation(u8 spriteId)
+{
+    u16 matrixNum = gSprites[spriteId].oam.matrixNum;
+    s16 c = gOamMatrices[matrixNum].c;
+
+    if (c < 0)
+        c = -c;
+    gSprites[spriteId].y2 = c >> 3;
+}
+
+void TrySetSpriteRotScale(struct Sprite *sprite, bool8 recalcCenterVector, s16 xScale, s16 yScale, u16 rotation)
+{
+    int i;
+    struct ObjAffineSrcData src;
+    struct OamMatrix matrix;
+
+    if (sprite->oam.affineMode & 1)
+    {
+        sprite->affineAnimPaused = TRUE;
+        if (recalcCenterVector)
+            CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
+        src.xScale = xScale;
+        src.yScale = yScale;
+        src.rotation = rotation;
+        if (ShouldRotScaleSpeciesBeFlipped())
+            src.xScale = -src.xScale;
+        i = sprite->oam.matrixNum;
+        ObjAffineSet(&src, &matrix, 1, 2);
+        gOamMatrices[i].a = matrix.a;
+        gOamMatrices[i].b = matrix.b;
+        gOamMatrices[i].c = matrix.c;
+        gOamMatrices[i].d = matrix.d;
+    }
+}
+
+void ResetSpriteRotScale_PreserveAffine(struct Sprite *sprite)
+{
+    TrySetSpriteRotScale(sprite, TRUE, 0x100, 0x100, 0);
+    sprite->affineAnimPaused = FALSE;
+    CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
+}
+
+u16 ArcTan2_(s16 x, s16 y)
+{
+    return ArcTan2(x, y);
+}
+
+u16 ArcTan2Neg(s16 x, s16 y)
+{
+    u16 var = ArcTan2_(x, y);
+    return -var;
+}
+
+#endif /* BATTLE_ANIM_MONS_CLUSTER4 */
+
+
 #if defined(BATTLE_ANIM_MONS_STORE_POINTER_IN_VARS)
 typedef signed int s32;
 typedef unsigned int u32;

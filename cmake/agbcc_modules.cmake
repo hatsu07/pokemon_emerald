@@ -584,6 +584,20 @@ add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER3 battle_anim_mons_cluster3
         "AnimFastTranslateLinearWaitEnd=28"
         "InitAnimFastLinearTranslationWithSpeed=44"
         "InitAnimFastLinearTranslationWithSpeedAndPos=40")
+
+add_agbcc_module(BATTLE_ANIM_MONS_CLUSTER4 battle_anim_mons_cluster4
+    SOURCE battle_anim_mons
+    DEFINES BATTLE_ANIM_MONS_CLUSTER4
+    SYMBOL_SIZES
+        "SetSpriteRotScale=132"
+        "ShouldRotScaleSpeciesBeFlipped=56"
+        "PrepareBattlerSpriteForRotScale=212"
+        "ResetSpriteRotScale=92"
+        "SetBattlerSpriteYOffsetFromRotation=64"
+        "TrySetSpriteRotScale=188"
+        "ResetSpriteRotScale_PreserveAffine=64"
+        "ArcTan2_=24"
+        "ArcTan2Neg=24")
 # END MATCHING AGBCC BATTLE_ANIM_MONS STORE_SPRITE_CALLBACK BATCH402
 
 # BEGIN MATCHING AGBCC BATTLE_ANIM_MONS STORE_POINTER_IN_VARS BATCH404
