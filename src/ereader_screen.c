@@ -1,7 +1,3 @@
-/* Consolidated e-Reader screen C source. Each block is compiled separately by
- * cmake/agbcc_modules.cmake. */
-
-#if defined(EREADER_SCREEN_LOAD)
 // 基本型定義
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -48,15 +44,9 @@ void EReader_Load(struct EReaderData *eReader, int size, u32 *data) {
   eReader->size = size;
   eReader->data = data;
 }
-#endif /* EREADER_SCREEN_LOAD */
-
-#if defined(EREADER_SCREEN_RESET)
 // 基本型定義
-typedef unsigned short u16;
-typedef unsigned int u32;
 
 // 外部関数宣言
-extern void EReaderHelper_ClearsSendRecvMgr(void);
 extern void EReaderHelper_RestoreRegsState(void);
 extern void RestoreSerialTimer3IntrHandlers(void);
 
@@ -64,7 +54,7 @@ extern void RestoreSerialTimer3IntrHandlers(void);
 #define REG_IME_ADDR (REG_BASE + 0x208)
 
 // eリーダーをリセットする
-void EReader_Reset(void) {
+void EReader_Reset(struct EReaderData *data) {
   volatile u16 saved;
 
   saved = *(volatile u16 *)REG_IME_ADDR;
@@ -74,13 +64,8 @@ void EReader_Reset(void) {
   RestoreSerialTimer3IntrHandlers();
   *(volatile u16 *)REG_IME_ADDR = saved;
 }
-#endif /* EREADER_SCREEN_RESET */
-
-#if defined(EREADER_SCREEN_TRANSFER)
 // 基本型定義
 typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 
 // eリーダー転送データ構造体
 struct EReaderTransferData {
@@ -97,7 +82,7 @@ struct EReaderTransferData {
 extern u32 EReaderHandleTransfer(u32, u32, u32, u32);
 
 // eリーダー転送を行う
-u32 EReader_Transfer(void *ptr) {
+u32 EReader_Transfer(struct EReaderData *ptr) {
   u32 *words = (u32 *)ptr;
   u32 result;
   u32 status = 0;
@@ -115,12 +100,7 @@ u32 EReader_Transfer(void *ptr) {
   EREADER_TRANSFER_STATE = 0;
   return status;
 }
-#endif /* EREADER_SCREEN_TRANSFER */
-
-#if defined(EREADER_SCREEN_OPEN_LINK)
 // 基本型定義
-typedef unsigned short u16;
-typedef unsigned int u32;
 
 /* memset is an AGBCC built-in; do not redeclare it in this proof harness. */
 // 外部関数宣言
@@ -140,12 +120,7 @@ void OpenEReaderLink(void) {
   OpenLink();
   SetSuppressLinkErrorMessage(1);
 }
-#endif /* EREADER_SCREEN_OPEN_LINK */
-
-#if defined(EREADER_SCREEN_VALIDATE)
 // 基本型定義
-typedef unsigned short u16;
-typedef unsigned int u32;
 typedef unsigned long long u64;
 
 // レジスタアドレス定義
@@ -180,19 +155,28 @@ u32 ValidateEReaderConnection(void) {
     return 1;
   return 0;
 }
-#endif /* EREADER_SCREEN_VALIDATE */
+typedef unsigned int bool32;
 
-#if defined(EREADER_SCREEN_TRY_RECEIVE_CARD)
+#define FALSE 0
+#define TRUE 1
+
+extern u8 IsLinkMaster(void);
+extern u8 GetLinkPlayerCount_2(void);
+
+bool32 IsChildConnected(void) {
+  if (IsLinkMaster() && GetLinkPlayerCount_2() == 2)
+    return TRUE;
+
+  return FALSE;
+}
+
+#undef TRUE
+#undef FALSE
 // 基本型定義
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 #include "system/main_new_keys.h"
 
 // 外部関数宣言
 extern u8 HasLinkErrorOccurred(void);
-extern u8 IsLinkMaster(void);
-extern u8 GetLinkPlayerCount_2(void);
 extern void PlaySE(u16 songNum);
 extern void CheckShouldAdvanceLinkState(void);
 extern u8 IsLinkConnectionEstablished(void);
@@ -297,13 +281,7 @@ u32 TryReceiveCard(u8 *state, u16 *timer) {
   }
   return RECV_ACTIVE;
 }
-#endif /* EREADER_SCREEN_TRY_RECEIVE_CARD */
-
-#if defined(EREADER_SCREEN_TASK_ADD)
 // 基本型定義
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 
 // 外部関数宣言
 extern u8 CreateTask(void (*func)(u8), u8 priority);
@@ -356,13 +334,9 @@ void task_add_00_ereader(void) {
   }
   data->unusedBuffer = AllocZeroed(0x40);
 }
-#endif /* EREADER_SCREEN_TASK_ADD */
 
-#if defined(EREADER_SCREEN_UPDATE_TIMER)
+void ResetTimer(u16 *timer) { *timer = 0; }
 // 基本型定義
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 
 // タイマーを更新する
 u32 UpdateTimer(u16 *timer, u16 max) {
@@ -373,40 +347,11 @@ u32 UpdateTimer(u16 *timer, u16 max) {
   }
   return 0;
 }
-#endif /* EREADER_SCREEN_UPDATE_TIMER */
-
-#if defined(EREADER_SCREEN_TASK_MAIN)
 // 基本型定義
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-#include "system/main_new_keys.h"
 
 // eリーダータスクデータ構造体
-struct EReaderTaskData {
-  u16 timer;        // タイマー
-  u16 unused1;      // 未使用1
-  u16 unused2;      // 未使用2
-  u16 unused3;      // 未使用3
-  u8 state;         // 状態
-  u8 textState;     // テキスト状態
-  u8 unused4;       // 未使用4
-  u8 unused5;       // 未使用5
-  u8 unused6;       // 未使用6
-  u8 unused7;       // 未使用7
-  u8 status;        // ステータス
-  u8 padF;          // パディング
-  u8 *unusedBuffer; // 未使用バッファ
-  u8 tail[0x14];    // テール
-};
 
 // eリーダーデータ構造体
-struct EReaderData {
-  u16 status; // ステータス
-  u16 pad2;   // パディング
-  u32 size;   // サイズ
-  u32 *data;  // データポインタ
-};
 
 // 関数マクロ定義
 #define F_PRINT MG_PrintTextOnWindow1AndWaitButton
@@ -431,14 +376,11 @@ extern u32 F_UPDATE_TIMER(u16 *timer, u16 time);
 extern u32 F_IS_CHILD(void);
 extern void CloseLink(void);
 extern void F_ADD_TEXT(const u8 *text);
-extern void PlaySE(u16 songNum);
-extern u8 GetLinkPlayerCount_2(void);
 extern u32 F_VALIDATE_CONN(void);
 extern void F_LOAD(struct EReaderData *data, int size, u32 *src);
 extern u32 F_TRANSFER(struct EReaderData *data);
 extern void F_RESET(struct EReaderData *data);
 extern u32 F_TRY_RECV(u8 *state, u16 *timer);
-extern u8 HasLinkErrorOccurred(void);
 extern u8 GetBlockReceivedStatus(void);
 extern void ResetBlockReceivedFlags(void);
 extern u8 F_VALIDATE_DATA(void *data);
@@ -457,8 +399,6 @@ extern const u8 gMultiBootProgram_EReader_End[];
 // メインキースタブ構造体
 
 // アドレス定義
-extern unsigned char gDecompressionBuffer[];
-extern struct MainNewKeys gMain;
 extern struct EReaderData sSaveAndFrontendWork30;
 
 #define TASK_DATA_BASE ((struct EReaderTaskData *)0x03005B68)
@@ -534,14 +474,6 @@ enum {
 };
 
 // 受信状態列挙
-enum {
-  RECV_ACTIVE,       // アクティブ
-  RECV_CANCELED,     // キャンセル
-  RECV_SUCCESS,      // 成功
-  RECV_ERROR,        // エラー
-  RECV_DISCONNECTED, // 切断
-  RECV_TIMEOUT,      // タイムアウト
-};
 
 // 転送状態列挙
 enum {
@@ -765,31 +697,3 @@ void Task_EReader(u8 taskId) {
     break;
   }
 }
-#endif /* EREADER_SCREEN_TASK_MAIN */
-
-#if defined(EREADER_SCREEN_IS_CHILD)
-typedef unsigned char u8;
-typedef unsigned int bool32;
-
-#define FALSE 0
-#define TRUE 1
-
-extern u8 IsLinkMaster(void);
-extern u8 GetLinkPlayerCount_2(void);
-
-bool32 IsChildConnected(void) {
-  if (IsLinkMaster() && GetLinkPlayerCount_2() == 2)
-    return TRUE;
-
-  return FALSE;
-}
-
-#undef TRUE
-#undef FALSE
-#endif /* EREADER_SCREEN_IS_CHILD */
-
-#if defined(EREADER_SCREEN_RESET_TIMER)
-typedef unsigned short u16;
-
-void ResetTimer(u16 *timer) { *timer = 0; }
-#endif /* EREADER_SCREEN_RESET_TIMER */

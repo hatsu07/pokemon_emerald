@@ -357,12 +357,12 @@ replace_linker_text_placement(
 # BEGIN MATCHING AGBCC EREADER UPDATE_TIMER BATCH389
 string(CONCAT EREADER_SCREEN_BATCH389_PLACEMENT
     "${C_BUILD_DIR}/ereader_screen_load.o(.text);\n"
-    "        ${C_BUILD_DIR}/ereader_screen_reset.o(.text);\n"
-    "        ${C_BUILD_DIR}/ereader_screen_transfer.o(.text);\n"
-    "        ${C_BUILD_DIR}/ereader_screen_open_ereader_link.o(.text);\n"
-    "        ${C_BUILD_DIR}/ereader_screen_validate_ereader_connection.o(.text);\n        ${C_BUILD_DIR}/ereader_screen_is_child.o(.text);\n        ${C_BUILD_DIR}/ereader_screen_try_receive_card.o(.text);\n        ${C_BUILD_DIR}/ereader_screen_task_add.o(.text);\n        ${C_BUILD_DIR}/ereader_screen_reset_timer.o(.text);\n"
-    "        ${C_BUILD_DIR}/ereader_screen_update_timer.o(.text);\n"
-    "        ${C_BUILD_DIR}/ereader_screen_task_main.o(.text);")
+    "        \n"
+    "        \n"
+    "        \n"
+    "        \n        \n        \n        \n        \n"
+    "        \n"
+    "        ")
 replace_linker_text_placement(
     ereader_screen
     "${EREADER_SCREEN_BATCH389_PLACEMENT}"
