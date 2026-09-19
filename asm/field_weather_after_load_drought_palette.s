@@ -2,19 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start SetWeatherPalStateIdle
-SetWeatherPalStateIdle:
-	ldr r0, _080ABCEC
-	ldr r1, _080ABCF0
-	adds r0, r0, r1
-	movs r1, #3
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_080ABCEC: .4byte gWeather
-_080ABCF0: .4byte 0x000006C6
-	thumb_func_end SetWeatherPalStateIdle
-
 	thumb_func_start PreservePaletteInWeather
 PreservePaletteInWeather:
 	push {r4, r5, lr}
