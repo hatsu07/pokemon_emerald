@@ -1462,13 +1462,50 @@ add_agbcc_module(RECORD_MIXING_C_OWNER record_mixing
 # END MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
 
 # BEGIN MATCHING AGBCC SCRIPT NATIVE CONTROL BATCH414
-add_agbcc_module(SCRIPT_NATIVE_CONTROL script_native_control SOURCE script DEFINES SCRIPT_NATIVE_CONTROL)
+add_agbcc_module(SCRIPT_CORE script
+    SYMBOL_SIZES
+        "InitScriptContext=60"
+        "SetupBytecodeScript=12"
+        "SetupNativeScript=8"
+        "StopScript=8"
+        "RunScriptCommand=136"
+        "ScriptPush=40"
+        "ScriptPop=36"
+        "ScriptJump=4"
+        "ScriptCall=20"
+        "ScriptReturn=16"
+        "ScriptReadHalfword=24"
+        "ScriptReadWord=48"
+        "ScriptContext2_Enable=12"
+        "ScriptContext2_Disable=12"
+        "ScriptContext2_IsEnabled=12"
+        "ScriptContext1_IsScriptSetUp=28"
+        "ScriptContext1_Init=40"
+        "ScriptContext2_RunScript=60"
+        "ScriptContext1_SetupScript=56"
+        "ScriptContext1_Stop=12"
+        "EnableBothScriptContexts=20"
+        "ScriptContext2_RunNewScript=56"
+        "MapHeaderGetScriptTable=64"
+        "MapHeaderRunScriptType=24"
+        "MapHeaderCheckScriptTable=96"
+        "RunOnLoadMapScript=12"
+        "RunOnTransitionMapScript=12"
+        "RunOnResumeMapScript=12"
+        "RunOnReturnToFieldMapScript=12"
+        "RunOnDiveWarpMapScript=12"
+        "TryRunOnFrameMapScript=28"
+        "TryRunOnWarpIntoMapScript=20"
+        "CalculateRamScriptChecksum=36"
+        "ClearRamScript=44"
+        "InitRamScript=140"
+        "GetRamScript=112"
+        "ValidateSavedRamScript=76"
+        "GetSavedRamScriptIfValid=92"
+        "InitRamScript_NoEventObject=44"
+)
 # END MATCHING AGBCC SCRIPT NATIVE CONTROL BATCH414
 # BEGIN MATCHING AGBCC SCRIPT SCRIPT_RUN_COMMAND BATCH2071
-add_agbcc_module(SCRIPT_RUN_COMMAND script_run_command SOURCE script DEFINES SCRIPT_RUN_COMMAND
-    SYMBOL_SIZES
-        "RunScriptCommand=136"
-)
 
 
 
@@ -1488,11 +1525,6 @@ add_agbcc_module(SCRIPT_RUN_COMMAND script_run_command SOURCE script DEFINES SCR
 
 # END MATCHING AGBCC SCRIPT SCRIPT_RUN_COMMAND BATCH2071
 # BEGIN MATCHING AGBCC SCRIPT SCRIPT_INIT_CONTEXT BATCH2071
-add_agbcc_module(SCRIPT_INIT_CONTEXT script_init_context SOURCE script DEFINES SCRIPT_INIT_CONTEXT
-    SYMBOL_SIZES
-        "InitScriptContext=60"
-        "SetupBytecodeScript=12"
-)
 # END MATCHING AGBCC SCRIPT SCRIPT_INIT_CONTEXT BATCH2071
 
 # END MATCHING AGBCC BATTLE_GFX_SFX_UTIL SPRITE_SET_INVISIBLE BATCH416
@@ -1501,69 +1533,22 @@ add_agbcc_module(SCRIPT_INIT_CONTEXT script_init_context SOURCE script DEFINES S
 # END MATCHING AGBCC RECORD_MIXING GET_DAYCARE_MAIL_ITEM_ID BATCH417
 
 # BEGIN MATCHING AGBCC SCRIPT SCRIPT_READ_WORD BATCH419
-add_agbcc_module(SCRIPT_READ_WORD script_read_word SOURCE script DEFINES SCRIPT_READ_WORD)
 # END MATCHING AGBCC SCRIPT SCRIPT_READ_WORD BATCH419
 
 # BEGIN MATCHING AGBCC SCRIPT SCRIPT_PUSH BATCH420
-add_agbcc_module(SCRIPT_PUSH script_push SOURCE script DEFINES SCRIPT_PUSH)
 # END MATCHING AGBCC SCRIPT SCRIPT_PUSH BATCH420
 # BEGIN MATCHING AGBCC SCRIPT SCRIPT_POP BATCH2071
-add_agbcc_module(SCRIPT_POP script_pop SOURCE script DEFINES SCRIPT_POP
-    SYMBOL_SIZES
-        "ScriptPop=36"
-)
 # END MATCHING AGBCC SCRIPT SCRIPT_POP BATCH2071
 
 # BEGIN MATCHING AGBCC SCRIPT JUMP_CALL_RETURN BATCH422
-add_agbcc_module(SCRIPT_JUMP_CALL_RETURN script_jump_call_return SOURCE script DEFINES SCRIPT_JUMP_CALL_RETURN)
 # END MATCHING AGBCC SCRIPT JUMP_CALL_RETURN BATCH422
 # BEGIN MATCHING AGBCC SCRIPT SCRIPT_READ_HALFWORD BATCH2071
-add_agbcc_module(SCRIPT_READ_HALFWORD script_read_halfword SOURCE script DEFINES SCRIPT_READ_HALFWORD
-    SYMBOL_SIZES
-        "ScriptReadHalfword=24"
-)
 # END MATCHING AGBCC SCRIPT SCRIPT_READ_HALFWORD BATCH2071
 # BEGIN MATCHING AGBCC SCRIPT SCRIPT_CONTEXT_TAIL BATCH2073
-add_agbcc_module(SCRIPT_CONTEXT_TAIL script_context_tail SOURCE script DEFINES SCRIPT_CONTEXT_TAIL
-    SYMBOL_SIZES
-        "ScriptContext2_Enable=12"
-        "ScriptContext2_Disable=12"
-        "ScriptContext2_IsEnabled=12"
-        "ScriptContext1_IsScriptSetUp=28"
-        "ScriptContext1_Init=40"
-        "ScriptContext2_RunScript=60"
-        "ScriptContext1_SetupScript=56"
-        "ScriptContext1_Stop=12"
-        "EnableBothScriptContexts=20"
-        "ScriptContext2_RunNewScript=56"
-)
 # END MATCHING AGBCC SCRIPT SCRIPT_CONTEXT_TAIL BATCH2073
 # BEGIN MATCHING AGBCC SCRIPT SCRIPT_MAP_DISPATCH BATCH2073
-add_agbcc_module(SCRIPT_MAP_DISPATCH script_map_dispatch SOURCE script DEFINES SCRIPT_MAP_DISPATCH
-    SYMBOL_SIZES
-        "MapHeaderGetScriptTable=64"
-        "MapHeaderRunScriptType=24"
-        "MapHeaderCheckScriptTable=96"
-        "RunOnLoadMapScript=12"
-        "RunOnTransitionMapScript=12"
-        "RunOnResumeMapScript=12"
-        "RunOnReturnToFieldMapScript=12"
-        "RunOnDiveWarpMapScript=12"
-        "TryRunOnFrameMapScript=28"
-        "TryRunOnWarpIntoMapScript=20"
-)
 # END MATCHING AGBCC SCRIPT SCRIPT_MAP_DISPATCH BATCH2073
 # BEGIN MATCHING AGBCC SCRIPT SCRIPT_RAM_TAIL BATCH2075
-add_agbcc_module(SCRIPT_RAM_TAIL script_ram_tail SOURCE script DEFINES SCRIPT_RAM_TAIL
-    SYMBOL_SIZES
-        "CalculateRamScriptChecksum=36"
-        "ClearRamScript=44"
-        "InitRamScript=140"
-        "GetRamScript=112"
-        "ValidateSavedRamScript=76"
-        "GetSavedRamScriptIfValid=92"
-        "InitRamScript_NoEventObject=44"
-)
 # END MATCHING AGBCC SCRIPT SCRIPT_RAM_TAIL BATCH2075
 
 # BEGIN MATCHING AGBCC CONTEST GET_STAR_TILE_OFFSET BATCH425

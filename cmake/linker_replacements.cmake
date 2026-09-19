@@ -545,16 +545,14 @@ replace_linker_text_placement(
     "${RECORD_MIXING_STORE_PTR_IN_TASK_DATA_NEW_PLACEMENT}"
     "Batch413 StorePtrInTaskData")
 # END MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
-# BEGIN MATCHING AGBCC SCRIPT NATIVE CONTROL BATCH414
-string(CONCAT SCRIPT_NATIVE_CONTROL_NEW_PLACEMENT
-    "${C_BUILD_DIR}/script_init_context.o(.text);\\n"
-    "        ${C_BUILD_DIR}/script_native_control.o(.text);\\n"
-    "        ${C_BUILD_DIR}/script_run_command.o(.text);\n        ${C_BUILD_DIR}/script_push.o(.text);\n        ${C_BUILD_DIR}/script_pop.o(.text);\n        ${C_BUILD_DIR}/script_jump_call_return.o(.text);\n        ${C_BUILD_DIR}/script_read_halfword.o(.text);\n        ${C_BUILD_DIR}/script_read_word.o(.text);\n        ${C_BUILD_DIR}/script_context_tail.o(.text);\n        ${C_BUILD_DIR}/script_map_dispatch.o(.text);\n        ${C_BUILD_DIR}/script_ram_tail.o(.text);")
+# BEGIN MATCHING AGBCC SCRIPT CORE UNIT
+string(CONCAT SCRIPT_CORE_NEW_PLACEMENT
+    "${C_BUILD_DIR}/script.o(.text);")
 replace_linker_text_placement(
     script
-    "${SCRIPT_NATIVE_CONTROL_NEW_PLACEMENT}"
-    "Batch414 script native control")
-# END MATCHING AGBCC SCRIPT NATIVE CONTROL BATCH414
+    "${SCRIPT_CORE_NEW_PLACEMENT}"
+    "script core consolidated unit")
+# END MATCHING AGBCC SCRIPT CORE UNIT
 # BEGIN MATCHING AGBCC BATTLE_GFX_SFX_UTIL SPRITE_SET_INVISIBLE BATCH416
 string(CONCAT BATTLE_GFX_SFX_UTIL_SPRITE_SET_INVISIBLE_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/battle_gfx_sfx_util_before_sprite_set_invisible.o(.text);\\n"
