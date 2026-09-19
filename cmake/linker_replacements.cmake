@@ -511,7 +511,7 @@ replace_linker_text_placement(
 string(CONCAT FIELD_EFFECT_HELPERS_GET_SURF_BLOB_BOB_STATE_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/field_effect_helpers_before_get_surf_blob_bob_state.o(.text);\\n"
     "        ${C_BUILD_DIR}/field_effect_helpers_get_surf_blob_bob_state.o(.text);\\n"
-    "        ${ASM_BUILD_DIR}/field_effect_helpers_after_get_surf_blob_bob_state_before_init_rayquaza_figure8.o(.text);\n        ${C_BUILD_DIR}/field_effect_helpers_init_rayquaza_figure8.o(.text);\n        ${C_BUILD_DIR}/field_effect_helpers_after_init_rayquaza_figure8_c.o(.text);")
+    "        ${C_BUILD_DIR}/field_effect_helpers_core.o(.text);\n        ${C_BUILD_DIR}/field_effect_helpers_init_rayquaza_figure8.o(.text);\n        ${C_BUILD_DIR}/field_effect_helpers_after_init_rayquaza_figure8_c.o(.text);")
 replace_linker_text_placement(
     field_effect_helpers
     "${FIELD_EFFECT_HELPERS_GET_SURF_BLOB_BOB_STATE_NEW_PLACEMENT}"

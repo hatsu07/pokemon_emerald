@@ -1422,6 +1422,13 @@ add_agbcc_module(OPTION_MENU_SETTINGS_CORE option_menu_settings SOURCE option_me
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
 add_agbcc_module(FIELD_EFFECT_HELPERS_GET_SURF_BLOB_BOB_STATE field_effect_helpers_get_surf_blob_bob_state SOURCE field_effect_helpers DEFINES FIELD_EFFECT_HELPERS_GET_SURF_BLOB_BOB_STATE)
+add_agbcc_module(FIELD_EFFECT_HELPERS_CORE field_effect_helpers_core
+    SOURCE field_effect_helpers
+    DEFINES FIELD_EFFECT_HELPERS_CORE
+    SYMBOL_SIZES
+        "GetSurfBlob_DontSyncAnim=12"
+        "CreateBobbingEffect=132"
+        "UpdateSparkleFieldEffect=80")
 # END MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
 
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS INIT_RAYQUAZA_FIGURE8 BATCH410
