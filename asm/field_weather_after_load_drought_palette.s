@@ -2,42 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start PlayRainStoppingSoundEffect
-PlayRainStoppingSoundEffect:
-	push {lr}
-	bl IsSpecialSEPlaying
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _080ABCB2
-	ldr r0, _080ABC9C
-	ldr r1, _080ABCA0
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	cmp r0, #1
-	beq _080ABCA4
-	cmp r0, #1
-	bgt _080ABCAC
-	cmp r0, #0
-	bne _080ABCAC
-	movs r0, #0x56
-	bl PlaySE
-	b _080ABCB2
-	.align 2, 0
-_080ABC9C: .4byte gWeather
-_080ABCA0: .4byte 0x000006DD
-_080ABCA4:
-	movs r0, #0x54
-	bl PlaySE
-	b _080ABCB2
-_080ABCAC:
-	movs r0, #0x52
-	bl PlaySE
-_080ABCB2:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayRainStoppingSoundEffect
-
 	thumb_func_start IsWeatherChangeComplete
 IsWeatherChangeComplete:
 	ldr r0, _080ABCC4
