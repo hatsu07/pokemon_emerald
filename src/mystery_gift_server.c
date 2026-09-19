@@ -1,7 +1,3 @@
-/* Consolidated Mystery Gift server C source. Each block is compiled separately
- * by cmake/agbcc_modules.cmake. */
-
-#if defined(MYSTERY_GIFT_SERVER_PREFIX)
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -39,13 +35,8 @@ extern void Free(void *ptr);
 extern void AGBAssert(const u8 *file, int line, const u8 *expr, int value);
 extern void mevent_srv_sub_init(void *link, u32 sendPlayerId, u32 recvPlayerId);
 extern void mevent_srv_sub_init_send(void *link, u32 ident, const void *src,
-                                     u32 size);
-extern u32 mevent_srv_exec_common(struct MysteryGiftServerPrefixLayout *svr);
-
-void mevent_srv_init_common(struct MysteryGiftServerPrefixLayout *svr,
-                            const void *script, u32 sendPlayerId,
-                            u32 recvPlayerId);
-void mevent_srv_free_resources(struct MysteryGiftServerPrefixLayout *svr);
+                                     u32 size);struct MysteryGiftServerExecLayout;
+u32 mevent_srv_exec_common(struct MysteryGiftServerExecLayout *svr);void mevent_srv_init_common(struct MysteryGiftServerPrefixLayout *svr, const void *script, u32 sendPlayerId, u32 recvPlayerId);void mevent_srv_free_resources(struct MysteryGiftServerPrefixLayout *svr);
 
 void mevent_srv_init_wnews(void) {
   sMysteryGiftServer = AllocZeroed(sizeof(*sMysteryGiftServer));
@@ -65,7 +56,7 @@ u32 mevent_srv_common_do_exec(u16 *endVal) {
   if (sMysteryGiftServer == NULL)
     return SVR_RET_END;
 
-  result = mevent_srv_exec_common(sMysteryGiftServer);
+  result = mevent_srv_exec_common((struct MysteryGiftServerExecLayout *)sMysteryGiftServer);
   if (result == SVR_RET_END) {
     *endVal = sMysteryGiftServer->param;
     mevent_srv_free_resources(sMysteryGiftServer);
@@ -104,9 +95,6 @@ void mevent_srv_common_init_send(struct MysteryGiftServerPrefixLayout *svr,
 
   mevent_srv_sub_init_send(svr->link, ident, src, size);
 }
-#endif /* MYSTERY_GIFT_SERVER_PREFIX */
-
-#if defined(MYSTERY_GIFT_SERVER_FIRST_NONNULL_ELSE_SECOND)
 #define NULL ((void *)0)
 
 void *mevent_first_if_not_null_else_second(void *first, void *second) {
@@ -115,10 +103,6 @@ void *mevent_first_if_not_null_else_second(void *first, void *second) {
   else
     return second;
 }
-#endif /* MYSTERY_GIFT_SERVER_FIRST_NONNULL_ELSE_SECOND */
-
-#if defined(MYSTERY_GIFT_SERVER_COMPARE_POINTERS)
-typedef unsigned int u32;
 
 u32 mevent_compare_pointers(void *first, void *second) {
   if (second < first)
@@ -128,11 +112,6 @@ u32 mevent_compare_pointers(void *first, void *second) {
   else
     return 2;
 }
-#endif /* MYSTERY_GIFT_SERVER_COMPARE_POINTERS */
-
-#if defined(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_0)
-typedef unsigned char u8;
-typedef unsigned int u32;
 
 #define FUNC_RUN 4
 #define SVR_RET_INIT 0
@@ -147,18 +126,8 @@ u32 common_mainseq_0(struct MysteryGiftServerLayout *svr) {
   svr->funcId = FUNC_RUN;
   return SVR_RET_INIT;
 }
-#endif /* MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_0 */
-
-#if defined(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_1)
-typedef unsigned int u32;
-typedef unsigned char u8;
 
 u32 common_mainseq_1(void *unused) { return 3; }
-#endif /* MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_1 */
-
-#if defined(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_2)
-typedef unsigned char u8;
-typedef unsigned int u32;
 
 #define FUNC_RUN 4
 #define SVR_RET_ACTIVE 1
@@ -178,11 +147,6 @@ u32 common_mainseq_2(struct MysteryGiftServerMainSeq2Layout *svr) {
     svr->funcId = FUNC_RUN;
   return SVR_RET_ACTIVE;
 }
-#endif /* MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_2 */
-
-#if defined(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_3)
-typedef unsigned char u8;
-typedef unsigned int u32;
 
 #define FUNC_RUN 4
 #define SVR_RET_ACTIVE 1
@@ -202,12 +166,6 @@ u32 common_mainseq_3(struct MysteryGiftServerMainSeq3Layout *svr) {
     svr->funcId = FUNC_RUN;
   return SVR_RET_ACTIVE;
 }
-#endif /* MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_3 */
-
-#if defined(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_4)
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 #define NULL ((void *)0)
 #define FUNC_DONE 1
 #define FUNC_RECV 2
@@ -273,15 +231,10 @@ struct MysteryGiftServerRunLayout {
 };
 
 extern void AGBAssert(const u8 *, int, const u8 *, int);
-extern const u8 sDebugFile_MEventServer[];
 extern const u8 sAssert_MEventCmdParameterNull[];
 extern const u8 sAssert_MEventCmdFlagFalse[];
 extern const u8 sAssert_MEventCmdFlagFalseParameterNull[];
-extern void mevent_srv_sub_init_recv(void *, u32, void *);
-extern void mevent_srv_common_init_send(struct MysteryGiftServerRunLayout *,
-                                        u32, const void *, u32);
-extern void *mevent_first_if_not_null_else_second(void *, void *);
-extern u32 mevent_compare_pointers(void *, void *);
+extern void mevent_srv_sub_init_recv(void *, u32, void *);void mevent_srv_common_init_send(struct MysteryGiftServerPrefixLayout *svr, u32 ident, const void *src, u32 size);void *mevent_first_if_not_null_else_second(void *first, void *second);u32 mevent_compare_pointers(void *first, void *second);
 extern u32 MysteryGift_ValidateLinkGameData(void *, u32);
 extern u32 MysteryGift_CompareCardFlags(const void *, const void *,
                                         const void *);
@@ -395,50 +348,47 @@ u32 common_mainseq_4(struct MysteryGiftServerRunLayout *svr) {
   case SVR_LOAD_NEWS:
     if (cmd->parameter != 0)
       AGBAssert(sDebugFile_MEventServer, 438, sAssert_MEventCmdFlagFalse, 1);
-    mevent_srv_common_init_send(
-        svr, 0x17,
+    mevent_srv_common_init_send((struct MysteryGiftServerPrefixLayout *)svr, 0x17,
         mevent_first_if_not_null_else_second((void *)cmd->ptr, svr->news),
         0xE0);
     break;
   case SVR_LOAD_CARD:
     if (cmd->parameter != 0)
       AGBAssert(sDebugFile_MEventServer, 444, sAssert_MEventCmdFlagFalse, 1);
-    mevent_srv_common_init_send(
-        svr, 0x16,
+    mevent_srv_common_init_send((struct MysteryGiftServerPrefixLayout *)svr, 0x16,
         mevent_first_if_not_null_else_second((void *)cmd->ptr, svr->card),
         0xA4);
     break;
   case SVR_LOAD_STAMP:
     if (cmd->parameter != 0)
       AGBAssert(sDebugFile_MEventServer, 450, sAssert_MEventCmdFlagFalse, 1);
-    mevent_srv_common_init_send(
-        svr, 0x18,
+    mevent_srv_common_init_send((struct MysteryGiftServerPrefixLayout *)svr, 0x18,
         mevent_first_if_not_null_else_second((void *)cmd->ptr, &svr->stamp), 4);
     break;
   case SVR_LOAD_RAM_SCRIPT:
     if (cmd->ptr == NULL)
-      mevent_srv_common_init_send(svr, 0x19, svr->ramScript,
+      mevent_srv_common_init_send((struct MysteryGiftServerPrefixLayout *)svr, 0x19, svr->ramScript,
                                   svr->ramScriptSize);
     else
-      mevent_srv_common_init_send(svr, 0x19, cmd->ptr, cmd->parameter);
+      mevent_srv_common_init_send((struct MysteryGiftServerPrefixLayout *)svr, 0x19, cmd->ptr, cmd->parameter);
     break;
   case SVR_LOAD_CLIENT_SCRIPT:
     if (cmd->ptr == NULL)
-      mevent_srv_common_init_send(svr, 0x10, svr->clientScript,
+      mevent_srv_common_init_send((struct MysteryGiftServerPrefixLayout *)svr, 0x10, svr->clientScript,
                                   svr->clientScriptSize);
     else
-      mevent_srv_common_init_send(svr, 0x10, cmd->ptr, cmd->parameter);
+      mevent_srv_common_init_send((struct MysteryGiftServerPrefixLayout *)svr, 0x10, cmd->ptr, cmd->parameter);
     break;
   case SVR_LOAD_EREADER_TRAINER:
     if (cmd->parameter != 0)
       AGBAssert(sDebugFile_MEventServer, 472, sAssert_MEventCmdFlagFalse, 1);
-    mevent_srv_common_init_send(svr, 0x1A, cmd->ptr, 0xBC);
+    mevent_srv_common_init_send((struct MysteryGiftServerPrefixLayout *)svr, 0x1A, cmd->ptr, 0xBC);
     break;
   case SVR_LOAD_MSG:
-    mevent_srv_common_init_send(svr, 0x15, cmd->ptr, cmd->parameter);
+    mevent_srv_common_init_send((struct MysteryGiftServerPrefixLayout *)svr, 0x15, cmd->ptr, cmd->parameter);
     break;
   case SVR_LOAD_UNK_2:
-    mevent_srv_common_init_send(svr, 0x1C, cmd->ptr, cmd->parameter);
+    mevent_srv_common_init_send((struct MysteryGiftServerPrefixLayout *)svr, 0x1C, cmd->ptr, cmd->parameter);
     break;
   case SVR_COPY_CARD:
     if (cmd->parameter != 0)
@@ -483,23 +433,16 @@ u32 common_mainseq_4(struct MysteryGiftServerRunLayout *svr) {
     svr->ramScript = GetSavedRamScriptIfValid();
     break;
   case SVR_LOAD_UNK_1:
-    mevent_srv_common_init_send(svr, 0x1B, cmd->ptr, cmd->parameter);
+    mevent_srv_common_init_send((struct MysteryGiftServerPrefixLayout *)svr, 0x1B, cmd->ptr, cmd->parameter);
     break;
   }
   return SVR_RET_ACTIVE;
 }
-#endif
-
-#if defined(MYSTERY_GIFT_SERVER_EXEC_COMMON)
-typedef unsigned char u8;
-typedef unsigned int u32;
 struct MysteryGiftServerExecLayout {
   u32 unused;
   u32 param;
   u32 funcId;
 };
-extern void AGBAssert(const u8 *, int, const u8 *, int);
-extern const u8 sDebugFile_MEventServer[];
 extern const u8 sAssert_MEventServerMainSeqInRange[];
 extern u32 (*const sMEventServerMainSeqFuncs[])(
     struct MysteryGiftServerExecLayout *);
@@ -514,4 +457,3 @@ u32 mevent_srv_exec_common(struct MysteryGiftServerExecLayout *svr) {
               1);
   return response;
 }
-#endif

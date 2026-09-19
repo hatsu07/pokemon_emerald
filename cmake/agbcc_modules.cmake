@@ -445,40 +445,33 @@ add_agbcc_module(DIPLOMA_INIT_CLEAR_SAVE_DATA_SCREEN_WINDOWS diploma_init_clear_
 # END MATCHING AGBCC DIPLOMA REMAINING TWO C BATCH2198
 
 # Mystery Gift server prefix matching-C owner.
-add_agbcc_module(MYSTERY_GIFT_SERVER_PREFIX mystery_gift_server_prefix
+add_agbcc_module(MYSTERY_GIFT_SERVER_ALL mystery_gift_server_prefix
     SOURCE mystery_gift_server
-    DEFINES MYSTERY_GIFT_SERVER_PREFIX
     SYMBOL_SIZES
         "mevent_srv_init_wnews=36"
         "mevent_srv_new_wcard=36"
         "mevent_srv_common_do_exec=60"
         "mevent_srv_init_common=84"
         "mevent_srv_free_resources=36"
-        "mevent_srv_common_init_send=64")
+        "mevent_srv_common_init_send=64"
+        "common_mainseq_2=28"
+        "common_mainseq_3=28"
+        "common_mainseq_4=1400"
+        "mevent_srv_exec_common=84"
+)
+
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER COMMON_MAINSEQ_1 BATCH388
-add_agbcc_module(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_1 mystery_gift_server_common_mainseq_1 SOURCE mystery_gift_server DEFINES MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_1)
+
 # END MATCHING AGBCC MYSTERY GIFT SERVER COMMON_MAINSEQ_1 BATCH388
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER RECV SEND BATCH2086
-add_agbcc_module(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_2 mystery_gift_server_common_mainseq_2 SOURCE mystery_gift_server DEFINES MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_2
-    SYMBOL_SIZES
-        "common_mainseq_2=28"
-)
-add_agbcc_module(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_3 mystery_gift_server_common_mainseq_3 SOURCE mystery_gift_server DEFINES MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_3
-    SYMBOL_SIZES
-        "common_mainseq_3=28"
-)
+
+
 # END MATCHING AGBCC MYSTERY GIFT SERVER RECV SEND BATCH2086
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER RUN EXEC BATCH2088
-add_agbcc_module(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_4 mystery_gift_server_common_mainseq_4 SOURCE mystery_gift_server DEFINES MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_4
-    SYMBOL_SIZES
-        "common_mainseq_4=1400"
-)
-add_agbcc_module(MYSTERY_GIFT_SERVER_EXEC_COMMON mystery_gift_server_exec_common SOURCE mystery_gift_server DEFINES MYSTERY_GIFT_SERVER_EXEC_COMMON
-    SYMBOL_SIZES
-        "mevent_srv_exec_common=84"
-)
+
+
 # END MATCHING AGBCC MYSTERY GIFT SERVER RUN EXEC BATCH2088
 
 # BEGIN MATCHING AGBCC EREADER UPDATE_TIMER BATCH389
@@ -1558,7 +1551,7 @@ add_agbcc_module(MYSTERY_GIFT_MENU_GET_MYSTERY_GIFT_BASE_BLOCK mystery_gift_menu
 # END MATCHING AGBCC MYSTERY_GIFT_MENU GET_MYSTERY_GIFT_BASE_BLOCK BATCH426
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER COMMON_MAINSEQ_0 BATCH427
-add_agbcc_module(MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_0 mystery_gift_server_common_mainseq_0 SOURCE mystery_gift_server DEFINES MYSTERY_GIFT_SERVER_COMMON_MAINSEQ_0)
+
 # END MATCHING AGBCC MYSTERY GIFT SERVER COMMON_MAINSEQ_0 BATCH427
 
 # BEGIN MATCHING AGBCC FIELD_CAMERA OFFSET BATCH431
@@ -1566,11 +1559,11 @@ add_agbcc_module(FIELD_CAMERA_OFFSET field_camera_offset)
 # END MATCHING AGBCC FIELD_CAMERA OFFSET BATCH431
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER FIRST_NONNULL_ELSE_SECOND BATCH433
-add_agbcc_module(MYSTERY_GIFT_SERVER_FIRST_NONNULL_ELSE_SECOND mystery_gift_server_first_nonnull SOURCE mystery_gift_server DEFINES MYSTERY_GIFT_SERVER_FIRST_NONNULL_ELSE_SECOND)
+
 # END MATCHING AGBCC MYSTERY GIFT SERVER FIRST_NONNULL_ELSE_SECOND BATCH433
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER COMPARE_POINTERS BATCH434
-add_agbcc_module(MYSTERY_GIFT_SERVER_COMPARE_POINTERS mystery_gift_server_compare_pointers SOURCE mystery_gift_server DEFINES MYSTERY_GIFT_SERVER_COMPARE_POINTERS)
+
 # END MATCHING AGBCC MYSTERY GIFT SERVER COMPARE_POINTERS BATCH434
 # BEGIN MATCHING AGBCC WALDA_PHRASE PREFIX
 add_agbcc_module(WALDA_PHRASE_PREFIX walda_phrase_prefix
