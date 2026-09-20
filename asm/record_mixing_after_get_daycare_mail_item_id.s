@@ -2,30 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start CalculateDaycareMailRandSum
-CalculateDaycareMailRandSum:
-	push {r4, lr}
-	adds r3, r0, #0
-	movs r2, #0
-	movs r1, #0
-	ldr r4, _080E7320
-_080E7306:
-	adds r0, r3, r1
-	ldrb r0, [r0]
-	adds r0, r2, r0
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	adds r1, #1
-	cmp r1, #0xff
-	ble _080E7306
-	strb r2, [r4]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E7320: .4byte sRecordMixingWork13
-	thumb_func_end CalculateDaycareMailRandSum
-
 	thumb_func_start GetDaycareMailRandSum
 GetDaycareMailRandSum:
 	ldr r0, _080E732C

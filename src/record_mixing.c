@@ -50,6 +50,7 @@ extern void *sRecordMixingWork6;
 extern void *sRecordMixingWork8;
 extern void *sRecordMixingWork9;
 extern void *sRecordMixingWork10;
+extern u8 sRecordMixingWork13;
 extern void CreateRecordMixingSprite(void);
 extern void DestroyRecordMixingSprite(void);
 void Task_RecordMixing_Main(u8 taskId);
@@ -91,7 +92,7 @@ void *GetPlayerRecvBuffer(u8 id);
 void *LoadPtrFromTaskData(const u16 *asShort);
 void Task_SendPacket_SwitchToReceive(u8 taskId);
 extern void ReceiveExchangePacket(u32 multiplayerId);
-extern void CalculateDaycareMailRandSum(void *records);
+void CalculateDaycareMailRandSum(const u8 *src);
 extern void ReceiveSecretBasesData(void *records, u32 recordSize, u8 multiplayerId);
 extern void ReceiveDaycareMailData(void *records, u32 recordSize, u8 multiplayerId, void *tvShows);
 extern void ReceiveTvShowsData(void *records, u32 recordSize, u8 multiplayerId);
@@ -669,4 +670,15 @@ void SwapDaycareMail(void *records, u32 recordSize, u8 (*idxs)[2], u8 playerSlot
 
   mixMail2 += idxs[playerSlot2][1] * 0x38;
   memcpy(mixMail2, temp, 0x38);
+}
+
+void CalculateDaycareMailRandSum(const u8 *src) {
+  u8 sum;
+  s32 i;
+
+  sum = 0;
+  for (i = 0; i < 256; i++)
+    sum += src[i];
+
+  sRecordMixingWork13 = sum;
 }
