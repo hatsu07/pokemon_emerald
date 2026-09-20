@@ -651,3 +651,22 @@ struct DaycareMailLayout {
 u8 GetDaycareMailItemId(struct DaycareMailLayout *mail) {
   return mail->message.itemId;
 }
+
+void SwapDaycareMail(void *records, u32 recordSize, u8 (*idxs)[2], u8 playerSlot1, u8 playerSlot2) {
+  u8 temp[0x38];
+  u8 *mixMail1;
+  u8 *mixMail2;
+  u8 *mail1;
+
+  mixMail1 = (u8 *)records + recordSize * idxs[playerSlot1][0];
+  mail1 = mixMail1;
+  mail1 += idxs[playerSlot1][1] * 0x38;
+  memcpy(temp, mail1, 0x38);
+
+  mixMail2 = (u8 *)records + recordSize * idxs[playerSlot2][0];
+  mixMail1 += idxs[playerSlot1][1] * 0x38;
+  memcpy(mixMail1, mixMail2 + idxs[playerSlot2][1] * 0x38, 0x38);
+
+  mixMail2 += idxs[playerSlot2][1] * 0x38;
+  memcpy(mixMail2, temp, 0x38);
+}

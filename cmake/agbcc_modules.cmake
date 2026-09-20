@@ -1658,6 +1658,7 @@ add_agbcc_module(RECORD_MIXING_C_OWNER record_mixing
         "ReceiveBattleTowerData=200"
         "ReceiveLilycoveLadyData=136"
         "GetDaycareMailItemId=8"
+        "SwapDaycareMail=136"
 )
 # END RECORD_MIXING_C_OWNER
 # END MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
