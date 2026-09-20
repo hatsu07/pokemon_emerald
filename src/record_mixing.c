@@ -52,10 +52,12 @@ extern void *sRecordMixingWork9;
 extern void *sRecordMixingWork10;
 extern void CreateRecordMixingSprite(void);
 extern void DestroyRecordMixingSprite(void);
+void Task_RecordMixing_Main(u8 taskId);
 void Task_MixingRecordsRecv(u8 taskId);
 extern void Task_RecordMixing_SoundEffect(u8 taskId);
 extern void Task_DoRecordMixing(u8 taskId);
 extern u8 FlagSet(u16 flagId);
+extern void CreateTask_EnterCableClubSeat(TaskFunc followupFunc);
 extern u8 CreateTask_ReestablishCableClubLink(void);
 extern void SetLinkWaitingForScript(void);
 extern void Task_ReturnToFieldRecordMixing(u8 taskId);
@@ -112,6 +114,10 @@ void ReceiveLilycoveLadyData(void *records, u32 recordSize, u8 multiplayerId);
 #define tParentTaskId data[0]
 #define tNumChunksRecv(i) data[1 + (i)]
 #define tRecvRecords data[5]
+
+void RecordMixingPlayerSpotTriggered(void) {
+  CreateTask_EnterCableClubSeat(Task_RecordMixing_Main);
+}
 
 void SetSrcLookupPointers(void) {
   sRecordMixingWork2 = (u8 *)gSaveBlock1Ptr + 0x1A9C;
