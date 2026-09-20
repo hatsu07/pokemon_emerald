@@ -682,3 +682,7 @@ void CalculateDaycareMailRandSum(const u8 *src) {
 
   sRecordMixingWork13 = sum;
 }
+
+u8 GetDaycareMailRandSum(void) {
+  return sRecordMixingWork13;
+}

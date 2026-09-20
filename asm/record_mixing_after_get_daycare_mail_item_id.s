@@ -2,15 +2,6 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
-	thumb_func_start GetDaycareMailRandSum
-GetDaycareMailRandSum:
-	ldr r0, _080E732C
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_080E732C: .4byte sRecordMixingWork13
-	thumb_func_end GetDaycareMailRandSum
-
 	thumb_func_start ReceiveDaycareMailData
 ReceiveDaycareMailData:
 	push {r4, r5, r6, r7, lr}
