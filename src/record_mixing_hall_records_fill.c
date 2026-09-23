@@ -12,6 +12,19 @@ struct RankingHall2PLayout {
   u8 pad0A[18];
 };
 
+struct SaveBlock2HallRecordsLayout {
+  u8 pad00[0x21C];
+  struct RankingHall1PLayout hallRecords1P[9][2][3];
+  struct RankingHall2PLayout hallRecords2P[2][3];
+};
+
+struct RecordMixingHallRecordsLayout {
+  struct RankingHall1PLayout hallRecords1P[9][2][6];
+  struct RankingHall2PLayout hallRecords2P[2][6];
+};
+
+extern struct SaveBlock2HallRecordsLayout *gSaveBlock2Ptr;
+
 void FillWinStreakRecords1P(struct RankingHall1PLayout *playerRecords, struct RankingHall1PLayout *mixRecords) {
   s32 i;
   s32 j;
@@ -52,4 +65,16 @@ void FillWinStreakRecords2P(struct RankingHall2PLayout *playerRecords, struct Ra
       mixRecords[highestId].winStreak = 0;
     }
   }
+}
+
+void SaveHighestWinStreakRecords(struct RecordMixingHallRecordsLayout *mixHallRecords) {
+  s32 i;
+  s32 j;
+
+  for (i = 0; i < 9; i++) {
+    for (j = 0; j < 2; j++)
+      FillWinStreakRecords1P(gSaveBlock2Ptr->hallRecords1P[i][j], mixHallRecords->hallRecords1P[i][j]);
+  }
+  for (j = 0; j < 2; j++)
+    FillWinStreakRecords2P(gSaveBlock2Ptr->hallRecords2P[j], mixHallRecords->hallRecords2P[j]);
 }

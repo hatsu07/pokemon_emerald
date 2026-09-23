@@ -655,6 +655,7 @@ _080E8100:
 .endif
 
 .ifdef RECORD_MIXING_EMIT_SUFFIX
+.ifndef RECORD_MIXING_SKIP_SAVE_HIGHEST_WIN_STREAK_RECORDS
 	thumb_func_start SaveHighestWinStreakRecords
 SaveHighestWinStreakRecords:
 	push {r4, r5, r6, r7, lr}
@@ -726,6 +727,8 @@ _080E815A:
 _080E818C: .4byte gSaveBlock2Ptr
 _080E8190: .4byte 0x0000057C
 	thumb_func_end SaveHighestWinStreakRecords
+
+.endif
 
 	thumb_func_start ReceiveRankingHallRecords
 ReceiveRankingHallRecords:
