@@ -730,6 +730,7 @@ _080E8190: .4byte 0x0000057C
 
 .endif
 
+.ifndef RECORD_MIXING_SKIP_RECEIVE_RANKING_HALL_RECORDS
 	thumb_func_start ReceiveRankingHallRecords
 ReceiveRankingHallRecords:
 	push {r4, r5, r6, lr}
@@ -766,6 +767,8 @@ ReceiveRankingHallRecords:
 	bx r0
 	.align 2, 0
 	thumb_func_end ReceiveRankingHallRecords
+
+.endif
 
 	thumb_func_start GetRecordMixingDaycareMail
 GetRecordMixingDaycareMail:

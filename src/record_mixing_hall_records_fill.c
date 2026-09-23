@@ -24,6 +24,10 @@ struct RecordMixingHallRecordsLayout {
 };
 
 extern struct SaveBlock2HallRecordsLayout *gSaveBlock2Ptr;
+extern u8 GetLinkPlayerCount(void);
+extern void *AllocZeroed(u32 size);
+extern void GetNewHallRecords(void *dst, void *records, u32 recordSize, u32 multiplayerId, u32 linkPlayerCount);
+extern void Free(void *ptr);
 
 void FillWinStreakRecords1P(struct RankingHall1PLayout *playerRecords, struct RankingHall1PLayout *mixRecords) {
   s32 i;
@@ -77,4 +81,13 @@ void SaveHighestWinStreakRecords(struct RecordMixingHallRecordsLayout *mixHallRe
   }
   for (j = 0; j < 2; j++)
     FillWinStreakRecords2P(gSaveBlock2Ptr->hallRecords2P[j], mixHallRecords->hallRecords2P[j]);
+}
+
+void ReceiveRankingHallRecords(void *records, u32 recordSize, u32 multiplayerId) {
+  u8 linkPlayerCount = GetLinkPlayerCount();
+  struct RecordMixingHallRecordsLayout *mixHallRecords = AllocZeroed(sizeof(*mixHallRecords));
+
+  GetNewHallRecords(mixHallRecords, records, recordSize, multiplayerId, linkPlayerCount);
+  SaveHighestWinStreakRecords(mixHallRecords);
+  Free(mixHallRecords);
 }
