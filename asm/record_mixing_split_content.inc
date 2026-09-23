@@ -814,6 +814,7 @@ _080E8238: .4byte sRecordMixingWork7
 
 .endif
 
+.ifndef RECORD_MIXING_SKIP_SANITIZE_EMERALD_BATTLE_TOWER_RECORD
 	thumb_func_start SanitizeEmeraldBattleTowerRecord
 SanitizeEmeraldBattleTowerRecord:
 	push {r4, r5, r6, r7, lr}
@@ -857,6 +858,8 @@ _080E8280:
 _080E8288: .4byte gText_SomeoneNameFallback
 _080E828C: .4byte gText_EmeraldBattleTowerRecordPokemonFallback
 	thumb_func_end SanitizeEmeraldBattleTowerRecord
+
+.endif
 
 	thumb_func_start SanitizeRubyBattleTowerRecord
 SanitizeRubyBattleTowerRecord:

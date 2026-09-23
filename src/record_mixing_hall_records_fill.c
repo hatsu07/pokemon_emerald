@@ -32,6 +32,15 @@ extern u8 sRecordMixMail[];
 extern u8 *gSaveBlock1Ptr;
 extern u8 *sRecordMixingWork7;
 extern void InitDaycareMailRecordMixing(void *daycare, void *mail);
+extern u32 IsStringJapanese(const u8 *str);
+extern u8 *StringCopy(u8 *dest, const u8 *src);
+extern const u8 gText_SomeoneNameFallback[];
+extern const u8 gText_EmeraldBattleTowerRecordPokemonFallback[];
+
+struct EmeraldBattleTowerRecordView {
+  u8 pad00[0x70];
+  u32 count;
+};
 
 void FillWinStreakRecords1P(struct RankingHall1PLayout *playerRecords, struct RankingHall1PLayout *mixRecords) {
   s32 i;
@@ -106,4 +115,24 @@ void GetRecordMixingDaycareMail(void *dst) {
   }
   InitDaycareMailRecordMixing(gSaveBlock1Ptr + 0x3030, sRecordMixMail);
   memcpy(dst, sRecordMixingWork7, 0x78);
+}
+
+void SanitizeEmeraldBattleTowerRecord(struct EmeraldBattleTowerRecordView *record) {
+  s32 i = 0;
+  u8 *name;
+  u8 *pokemonName;
+
+  if (i < record->count) {
+    pokemonName = (u8 *)record + 0x2C;
+    name = (u8 *)record + 0x24;
+    do {
+      if (IsStringJapanese(name))
+        StringCopy(name, gText_SomeoneNameFallback);
+      if (IsStringJapanese(pokemonName))
+        StringCopy(name, gText_EmeraldBattleTowerRecordPokemonFallback);
+      pokemonName += 0x38;
+      name += 0x38;
+      i++;
+    } while (i < record->count);
+  }
 }
