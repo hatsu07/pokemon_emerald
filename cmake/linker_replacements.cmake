@@ -528,7 +528,7 @@ replace_linker_text_placement(
 # END MATCHING AGBCC FIELD_WEATHER LOAD_DROUGHT_WEATHER_PALETTE BATCH411
 # BEGIN MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
 string(CONCAT RECORD_MIXING_STORE_PTR_IN_TASK_DATA_NEW_PLACEMENT
-    "        ${C_BUILD_DIR}/record_mixing.o(.text);\n        ${ASM_BUILD_DIR}/record_mixing_before_receive_gift_item.o(.text);\n        ${C_BUILD_DIR}/record_mixing_gift_item.o(.text);\n        ${ASM_BUILD_DIR}/record_mixing_after_receive_gift_item.o(.text);")
+    "        ${C_BUILD_DIR}/record_mixing.o(.text);\n        ${ASM_BUILD_DIR}/record_mixing_before_receive_gift_item.o(.text);\n        ${C_BUILD_DIR}/record_mixing_gift_item.o(.text);\n        ${ASM_BUILD_DIR}/record_mixing_hall_records.o(.text);\n        ${C_BUILD_DIR}/record_mixing_apprentice_saved.o(.text);\n        ${ASM_BUILD_DIR}/record_mixing_after_is_apprentice_already_saved.o(.text);")
 replace_linker_text_placement(
     record_mixing
     "${RECORD_MIXING_STORE_PTR_IN_TASK_DATA_NEW_PLACEMENT}"
