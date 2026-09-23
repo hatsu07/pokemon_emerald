@@ -770,6 +770,7 @@ ReceiveRankingHallRecords:
 
 .endif
 
+.ifndef RECORD_MIXING_SKIP_GET_RECORD_MIXING_DAYCARE_MAIL
 	thumb_func_start GetRecordMixingDaycareMail
 GetRecordMixingDaycareMail:
 	push {r4, r5, r6, lr}
@@ -810,6 +811,8 @@ _080E8230: .4byte 0x0000310C
 _080E8234: .4byte 0x3030
 _080E8238: .4byte sRecordMixingWork7
 	thumb_func_end GetRecordMixingDaycareMail
+
+.endif
 
 	thumb_func_start SanitizeEmeraldBattleTowerRecord
 SanitizeEmeraldBattleTowerRecord:

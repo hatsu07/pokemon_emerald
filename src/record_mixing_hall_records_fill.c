@@ -28,6 +28,10 @@ extern u8 GetLinkPlayerCount(void);
 extern void *AllocZeroed(u32 size);
 extern void GetNewHallRecords(void *dst, void *records, u32 recordSize, u32 multiplayerId, u32 linkPlayerCount);
 extern void Free(void *ptr);
+extern u8 sRecordMixMail[];
+extern u8 *gSaveBlock1Ptr;
+extern u8 *sRecordMixingWork7;
+extern void InitDaycareMailRecordMixing(void *daycare, void *mail);
 
 void FillWinStreakRecords1P(struct RankingHall1PLayout *playerRecords, struct RankingHall1PLayout *mixRecords) {
   s32 i;
@@ -90,4 +94,16 @@ void ReceiveRankingHallRecords(void *records, u32 recordSize, u32 multiplayerId)
   GetNewHallRecords(mixHallRecords, records, recordSize, multiplayerId, linkPlayerCount);
   SaveHighestWinStreakRecords(mixHallRecords);
   Free(mixHallRecords);
+}
+
+void GetRecordMixingDaycareMail(void *dst) {
+  memcpy(sRecordMixMail, gSaveBlock1Ptr + 0x3080, 0x38);
+  {
+    register u8 *src asm("r1") = gSaveBlock1Ptr + 0x310C;
+    register u8 *dest asm("r0") = sRecordMixMail + 0x38;
+
+    memcpy(dest, src, 0x38);
+  }
+  InitDaycareMailRecordMixing(gSaveBlock1Ptr + 0x3030, sRecordMixMail);
+  memcpy(dst, sRecordMixingWork7, 0x78);
 }

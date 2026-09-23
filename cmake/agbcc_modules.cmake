@@ -1680,6 +1680,7 @@ add_agbcc_module(RECORD_MIXING_HALL_RECORDS_FILL record_mixing_hall_records_fill
         "FillWinStreakRecords2P=76"
         "SaveHighestWinStreakRecords=136"
         "ReceiveRankingHallRecords=76"
+        "GetRecordMixingDaycareMail=92"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_HALL_RECORDS_FILL_C_OBJECT}")
 # END RECORD_MIXING_C_OWNER
