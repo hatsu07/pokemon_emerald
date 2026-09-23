@@ -3,6 +3,7 @@
 .text
 .syntax unified
 
+.ifdef RECORD_MIXING_EMIT_PREFIX
 	thumb_func_start ReceiveApprenticeData
 ReceiveApprenticeData:
 	push {r4, r5, r6, r7, lr}
@@ -550,6 +551,9 @@ _080E8060: .4byte sRecordMixingWork14
 _080E8064: .4byte 0x0000057C
 	thumb_func_end GetNewHallRecords
 
+.endif
+
+.ifdef RECORD_MIXING_EMIT_FILL_WIN_STREAK_RECORDS
 	thumb_func_start FillWinStreakRecords1P
 FillWinStreakRecords1P:
 	push {r4, r5, r6, r7, lr}
@@ -648,6 +652,9 @@ _080E8100:
 	bx r0
 	thumb_func_end FillWinStreakRecords2P
 
+.endif
+
+.ifdef RECORD_MIXING_EMIT_SUFFIX
 	thumb_func_start SaveHighestWinStreakRecords
 SaveHighestWinStreakRecords:
 	push {r4, r5, r6, r7, lr}
@@ -3406,3 +3413,5 @@ DestroyWindow:
 	bx r0
 	.align 2, 0
 	thumb_func_end DestroyWindow
+
+.endif

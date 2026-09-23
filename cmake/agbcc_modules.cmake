@@ -1674,6 +1674,12 @@ add_agbcc_module(RECORD_MIXING_APPRENTICE_SAVED record_mixing_apprentice_saved N
         "IsApprenticeAlreadySaved=76"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_APPRENTICE_SAVED_C_OBJECT}")
+add_agbcc_module(RECORD_MIXING_HALL_RECORDS_FILL record_mixing_hall_records_fill NO_APPEND
+    SYMBOL_SIZES
+        "FillWinStreakRecords1P=76"
+        "FillWinStreakRecords2P=76"
+)
+list(APPEND ALL_OBJECTS "${RECORD_MIXING_HALL_RECORDS_FILL_C_OBJECT}")
 # END RECORD_MIXING_C_OWNER
 # END MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
 
