@@ -1666,6 +1666,7 @@ add_agbcc_module(RECORD_MIXING_GIFT_ITEM record_mixing_gift_item NO_APPEND
     SYMBOL_SIZES
         "ReceiveGiftItem=152"
         "Task_DoRecordMixing=424"
+        "GetSavedApprentices=336"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_GIFT_ITEM_C_OBJECT}")
 # END RECORD_MIXING_C_OWNER

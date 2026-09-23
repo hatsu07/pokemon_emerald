@@ -22,6 +22,23 @@ extern u8 FuncIsActiveTask(TaskFunc func);
 extern u8 gWirelessCommType;
 extern void SetLinkStandbyCallback(void);
 extern u8 IsLinkTaskFinished(void);
+extern u16 Random2(void);
+extern u32 GetTrainerId(const u8 *trainerId);
+
+struct ApprenticeLayout {
+  u8 pad00[0x34];
+  u8 playerId[4];
+  u8 playerName[12];
+};
+
+struct SaveBlock2ApprenticeLayout {
+  u8 pad00[0xB2];
+  u8 playerApprentice;
+};
+
+extern struct SaveBlock2ApprenticeLayout *gSaveBlock2Ptr;
+
+#define PLAYER_APPRENTICE_SAVE_ID ((s32)(((u32)gSaveBlock2Ptr->playerApprentice << 27) >> 30))
 
 void ReceiveGiftItem(u16 *item, u8 multiplayerId) {
   if (multiplayerId != 0 && *item != 0 && GetPocketByItemId(*item) == 5) {
@@ -94,6 +111,54 @@ void Task_DoRecordMixing(u8 taskId) {
   case 9:
     if (IsLinkTaskFinished())
       DestroyTask(taskId);
+    break;
+  }
+}
+
+void GetSavedApprentices(struct ApprenticeLayout *dst, struct ApprenticeLayout *src) {
+  s32 i;
+  s32 id;
+  s32 apprenticeSaveId;
+  s32 oldPlayerApprenticeSaveId;
+  s32 numOldPlayerApprentices;
+  s32 numMixApprentices;
+
+  dst[0].playerName[0] = 0xFF;
+  dst[1].playerName[0] = 0xFF;
+  memcpy(dst, src, 0x44);
+
+  oldPlayerApprenticeSaveId = 0;
+  numOldPlayerApprentices = 0;
+  apprenticeSaveId = 0;
+  numMixApprentices = 0;
+  for (i = 0; i < 2; i++) {
+    id = (i + PLAYER_APPRENTICE_SAVE_ID) % 3 + 1;
+    if (src[id].playerName[0] != 0xFF) {
+      if (GetTrainerId(src[id].playerId) != GetTrainerId((u8 *)gSaveBlock2Ptr + 0xA)) {
+        numMixApprentices++;
+        apprenticeSaveId = id;
+      }
+      if (GetTrainerId(src[id].playerId) == GetTrainerId((u8 *)gSaveBlock2Ptr + 0xA)) {
+        numOldPlayerApprentices++;
+        oldPlayerApprenticeSaveId = id;
+      }
+    }
+  }
+
+  if (numMixApprentices == 0 && numOldPlayerApprentices != 0) {
+    numMixApprentices = numOldPlayerApprentices;
+    apprenticeSaveId = oldPlayerApprenticeSaveId;
+  }
+
+  switch (numMixApprentices) {
+  case 1:
+    memcpy(&dst[1], &src[apprenticeSaveId], 0x44);
+    break;
+  case 2:
+    if (Random2() > 0x3333)
+      memcpy(&dst[1], &src[PLAYER_APPRENTICE_SAVE_ID + 1], 0x44);
+    else
+      memcpy(&dst[1], &src[((PLAYER_APPRENTICE_SAVE_ID + 1) % 3) + 1], 0x44);
     break;
   }
 }
