@@ -1673,6 +1673,7 @@ _080E88E4: .4byte CB2_InitTitleScreen
 
 .endif
 
+.ifndef RECORD_MIXING_SKIP_HIGHLIGHT_SELECTED_WINDOW
 	thumb_func_start HighlightSelectedWindow
 HighlightSelectedWindow:
 	push {lr}
@@ -1706,6 +1707,8 @@ _080E8920:
 	.align 2, 0
 _080E8924: .4byte 0x000070A0
 	thumb_func_end HighlightSelectedWindow
+
+.endif
 
 	thumb_func_start PrintSoundNumber
 PrintSoundNumber:

@@ -1698,6 +1698,7 @@ add_agbcc_module(RECORD_MIXING_SOUND_CHECK_POST_INPUT record_mixing_sound_check_
     SYMBOL_SIZES
         "Task_ProcessSoundCheckMenuInputAndRedraw=48"
         "Task_ExitToTitleScreen=64"
+        "HighlightSelectedWindow=64"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_POST_INPUT_C_OBJECT}")
 # END RECORD_MIXING_C_OWNER
