@@ -1608,7 +1608,7 @@ _080E8874: .4byte sSoundCheckPlayBgm
 .endif
 
 .ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT
-.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_EARLY
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_EARLY_BEFORE_ADJUST
 .ifndef RECORD_MIXING_SKIP_TASK_PROCESS_SOUND_CHECK_MENU_INPUT_AND_REDRAW
 	thumb_func_start Task_ProcessSoundCheckMenuInputAndRedraw
 Task_ProcessSoundCheckMenuInputAndRedraw:
@@ -2499,6 +2499,10 @@ _080E8F9C: .4byte sDriverTestSoundId
 _080E8FA0: .4byte sDriverTestSoundIdHi
 	thumb_func_end Task_ProcessDriverTestInput
 
+.endif
+
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_EARLY_ADJUST
+.ifndef RECORD_MIXING_SKIP_ADJUST_SELECTED_DRIVER_PARAM
 	thumb_func_start AdjustSelectedDriverParam
 AdjustSelectedDriverParam:
 	push {r4, r5, r6, lr}
@@ -2552,6 +2556,11 @@ _080E8FFA:
 _080E9004: .4byte sSoundCheckParamRanges
 _080E9008: .4byte sDriverTestMenuItems
 	thumb_func_end AdjustSelectedDriverParam
+
+.endif
+.endif
+
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_EARLY_AFTER_ADJUST
 
 	thumb_func_start PrintDriverTestMenuText
 PrintDriverTestMenuText:
