@@ -1720,6 +1720,13 @@ add_agbcc_module(RECORD_MIXING_SOUND_CHECK_PAN record_mixing_sound_check_pan NO_
         "Task_DrawPanTestMenu=160"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_PAN_C_OBJECT}")
+add_agbcc_module(RECORD_MIXING_SOUND_CHECK_CORE_HELPERS record_mixing_sound_check_core_helpers NO_APPEND
+    SYMBOL_SIZES
+        "SoundCheck_ClearTasksAndGraphicalStructs=32"
+        "SetupDispcnt=20"
+        "SoundCheck_ResetBgPositions=64"
+)
+list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_CORE_HELPERS_C_OBJECT}")
 # END RECORD_MIXING_C_OWNER
 # END MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
 

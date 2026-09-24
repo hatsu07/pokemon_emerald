@@ -2803,6 +2803,7 @@ _080E91E0: .4byte sSoundCheckPowersOfTen
 .endif
 
 .ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_LATE
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_LATE_BEFORE_CORE_HELPERS
 .ifndef RECORD_MIXING_SKIP_TASK_DRAW_PAN_TEST_MENU
 	thumb_func_start Task_DrawPanTestMenu
 Task_DrawPanTestMenu:
@@ -3385,6 +3386,9 @@ _080E96A0: .4byte REG_DMA3
 _080E96A4: .4byte 0x81000800
 	thumb_func_end SoundCheck_InitGpuRegs
 
+.endif
+
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_LATE_CORE_HELPERS
 	thumb_func_start SoundCheck_ClearTasksAndGraphicalStructs
 SoundCheck_ClearTasksAndGraphicalStructs:
 	push {lr}
@@ -3451,6 +3455,9 @@ SoundCheck_ResetBgPositions:
 	.align 2, 0
 	thumb_func_end SoundCheck_ResetBgPositions
 
+.endif
+
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_LATE_AFTER_CORE_HELPERS
 	thumb_func_start PutWindowTilemapAndCopyWindowToVram
 PutWindowTilemapAndCopyWindowToVram:
 	push {r4, lr}
@@ -3489,6 +3496,7 @@ DestroyWindow:
 	.align 2, 0
 	thumb_func_end DestroyWindow
 
+.endif
 .endif
 .endif
 .endif
