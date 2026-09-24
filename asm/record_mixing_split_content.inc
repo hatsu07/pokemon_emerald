@@ -921,8 +921,10 @@ CB2_SoundCheckMenu:
 	.align 2, 0
 	thumb_func_end CB2_SoundCheckMenu
 
+
 .endif
 
+.ifndef RECORD_MIXING_SKIP_VBLANK_CB_SOUND_CHECK_MENU
 	thumb_func_start VBlankCB_SoundCheckMenu
 VBlankCB_SoundCheckMenu:
 	push {lr}
@@ -942,6 +944,8 @@ _080E8316:
 	.align 2, 0
 _080E831C: .4byte sSoundCheckPlayBgm
 	thumb_func_end VBlankCB_SoundCheckMenu
+
+.endif
 
 	thumb_func_start CB2_StartSoundCheckMenu
 CB2_StartSoundCheckMenu:
