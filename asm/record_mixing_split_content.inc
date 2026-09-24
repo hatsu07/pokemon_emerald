@@ -947,6 +947,7 @@ _080E831C: .4byte sSoundCheckPlayBgm
 
 .endif
 
+.ifndef RECORD_MIXING_SKIP_CB2_START_SOUND_CHECK_MENU
 	thumb_func_start CB2_StartSoundCheckMenu
 CB2_StartSoundCheckMenu:
 	push {r4, lr}
@@ -1117,6 +1118,8 @@ _080E8498: .4byte gTasks
 _080E849C: .4byte sSoundCheckPlayBgm
 _080E84A0: .4byte gMain
 	thumb_func_end CB2_StartSoundCheckMenu
+
+.endif
 
 	thumb_func_start Task_InitSoundCheckMenu_CreateWindows
 Task_InitSoundCheckMenu_CreateWindows:

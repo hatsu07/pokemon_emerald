@@ -10,6 +10,43 @@ extern void TransferPlttBuffer(void);
 extern void m4aSoundMain(void);
 extern u8 sSoundCheckPlayBgm;
 
+struct SoundCheckMain {
+  u8 pad00[0x438];
+  u8 state;
+};
+
+struct BgTemplate {
+  u32 raw;
+};
+
+struct WindowTemplate {
+  u32 raw;
+};
+
+extern struct SoundCheckMain gMain;
+extern const struct BgTemplate sSoundDriverTestBgTemplate[];
+extern const struct WindowTemplate sSoundDriverTestWindowTemplates[];
+extern void SetVBlankCallback(MainCallback callback);
+extern void SetMainCallback2(MainCallback callback);
+extern void SoundCheck_InitGpuRegs(void);
+extern void SoundCheck_ClearTasksAndGraphicalStructs(void);
+extern void ResetBgsAndClearDma3BusyFlags(u8 mode);
+extern void InitBgsFromTemplates(u8 bgMode, const struct BgTemplate *templates,
+                                 u8 numTemplates);
+extern void SoundCheck_ResetBgPositions(void);
+extern bool8 IsDma3ManagerBusyWithBgCopy(void);
+extern void ShowBg(u8 bg);
+extern bool8 InitWindows(const struct WindowTemplate *templates);
+extern void DeactivateAllTextPrinters(void);
+extern void LoadMessageBoxAndBorderGfx(void);
+extern void BeginNormalPaletteFade(u32 mask, s8 delay, u8 startY, u8 targetY,
+                                   u16 color);
+extern void SetupDispcnt(void);
+extern void SetGpuReg(u8 regOffset, u16 value);
+extern void EnableInterrupts(u16 flags);
+extern void Task_InitSoundCheckMenu_CreateWindows(u8 taskId);
+extern void m4aSoundInit(void);
+
 void CB2_SoundCheckMenu(void) {
   RunTasks();
   AnimateSprites();
@@ -25,5 +62,66 @@ void VBlankCB_SoundCheckMenu(void) {
     m4aSoundMain();
     m4aSoundMain();
     m4aSoundMain();
+  }
+}
+
+void CB2_StartSoundCheckMenu(void) {
+  u8 taskId;
+
+  switch (gMain.state) {
+  case 0:
+    SetVBlankCallback(NULL);
+    SoundCheck_InitGpuRegs();
+    gMain.state++;
+    break;
+  case 1:
+    SoundCheck_ClearTasksAndGraphicalStructs();
+    gMain.state++;
+    break;
+  case 2:
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sSoundDriverTestBgTemplate, 1);
+    SoundCheck_ResetBgPositions();
+    gMain.state++;
+    break;
+  case 3:
+    gMain.state++;
+    break;
+  case 4:
+    if (IsDma3ManagerBusyWithBgCopy() == 1)
+      return;
+    ShowBg(0);
+    gMain.state++;
+    break;
+  case 5:
+    InitWindows(sSoundDriverTestWindowTemplates);
+    DeactivateAllTextPrinters();
+    LoadMessageBoxAndBorderGfx();
+    gMain.state++;
+    break;
+  case 6:
+    BeginNormalPaletteFade(-1, 0, 16, 0, 0);
+    gMain.state++;
+    break;
+  case 7:
+    SetupDispcnt();
+    SetGpuReg(0x48, 0x1111);
+    SetGpuReg(0x4A, 0x31);
+    SetGpuReg(0x50, 0xE1);
+    SetGpuReg(0x52, 0);
+    SetGpuReg(0x54, 7);
+    EnableInterrupts(1);
+    SetVBlankCallback(VBlankCB_SoundCheckMenu);
+    SetMainCallback2(CB2_SoundCheckMenu);
+    taskId = CreateTask(Task_InitSoundCheckMenu_CreateWindows, 0);
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].data[1] = 0;
+    gTasks[taskId].data[2] = 0;
+    gTasks[taskId].data[3] = 0;
+    gTasks[taskId].data[4] = 0;
+    sSoundCheckPlayBgm = 0;
+    m4aSoundInit();
+    gMain.state = 0;
+    break;
   }
 }
