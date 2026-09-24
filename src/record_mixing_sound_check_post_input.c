@@ -49,3 +49,16 @@ void PrintSoundNumber(u16 soundNum, u8 windowId) {
   AddTextPrinterParameterized(windowId, 1, gStringVar1, 0, 14, -1, NULL);
   PutWindowTilemapAndCopyWindowToVram(windowId);
 }
+
+void PrintPaddedString(const u8 *str, u8 windowId) {
+  u8 paddedStr[16];
+  u8 i;
+
+  for (i = 0; i < 16; i++)
+    paddedStr[i] = 0;
+  paddedStr[15] = 0xFF;
+  for (i = 0; str[i] != 0xFF && i < 15; i++)
+    paddedStr[i] = str[i];
+  AddTextPrinterParameterized(windowId, 1, paddedStr, 40, 14, -1, NULL);
+  PutWindowTilemapAndCopyWindowToVram(windowId);
+}

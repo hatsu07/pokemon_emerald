@@ -1754,6 +1754,7 @@ _080E8974: .4byte gStringVar1
 
 .endif
 
+.ifndef RECORD_MIXING_SKIP_PRINT_PADDED_STRING
 	thumb_func_start PrintPaddedString
 PrintPaddedString:
 	push {r4, lr}
@@ -1816,6 +1817,8 @@ _080E89C4:
 	bx r0
 	.align 2, 0
 	thumb_func_end PrintPaddedString
+
+.endif
 
 	thumb_func_start Task_DrawSubmenu
 Task_DrawSubmenu:

@@ -1700,6 +1700,7 @@ add_agbcc_module(RECORD_MIXING_SOUND_CHECK_POST_INPUT record_mixing_sound_check_
         "Task_ExitToTitleScreen=64"
         "HighlightSelectedWindow=64"
         "PrintSoundNumber=80"
+        "PrintPaddedString=116"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_POST_INPUT_C_OBJECT}")
 # END RECORD_MIXING_C_OWNER
