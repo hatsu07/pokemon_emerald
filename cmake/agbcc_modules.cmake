@@ -1682,6 +1682,7 @@ add_agbcc_module(RECORD_MIXING_HALL_RECORDS_FILL record_mixing_hall_records_fill
         "ReceiveRankingHallRecords=76"
         "GetRecordMixingDaycareMail=92"
         "SanitizeEmeraldBattleTowerRecord=84"
+        "SanitizeRubyBattleTowerRecord=76"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_HALL_RECORDS_FILL_C_OBJECT}")
 # END RECORD_MIXING_C_OWNER

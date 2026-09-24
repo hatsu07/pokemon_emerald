@@ -42,6 +42,11 @@ struct EmeraldBattleTowerRecordView {
   u32 count;
 };
 
+struct RubyBattleTowerRecordView {
+  u8 pad00[2];
+  u16 count;
+};
+
 void FillWinStreakRecords1P(struct RankingHall1PLayout *playerRecords, struct RankingHall1PLayout *mixRecords) {
   s32 i;
   s32 j;
@@ -134,5 +139,36 @@ void SanitizeEmeraldBattleTowerRecord(struct EmeraldBattleTowerRecordView *recor
       name += 0x38;
       i++;
     } while (i < record->count);
+  }
+}
+
+void SanitizeRubyBattleTowerRecord(struct RubyBattleTowerRecordView *recordParam) {
+  register struct RubyBattleTowerRecordView *record asm("r6") = recordParam;
+  register s32 i asm("r4");
+  u32 shouldClear;
+  u32 stringResult;
+
+  if (record->count != 0) {
+    stringResult = IsStringJapanese((u8 *)record + 4);
+    shouldClear = (-stringResult | stringResult) >> 31;
+    if (!shouldClear) {
+      i = 0;
+      goto CheckRubyTowerPokemon;
+NextRubyTowerPokemon:
+      i++;
+CheckRubyTowerPokemon:
+      if (i <= 2) {
+        register u32 offset asm("r0") = 0x2C;
+
+        offset *= i;
+        offset += (u32)record;
+        offset += 0x3C;
+        if (!IsStringJapanese((u8 *)offset))
+          goto NextRubyTowerPokemon;
+        shouldClear++;
+      }
+    }
+    if (shouldClear)
+      memset(record, 0, 0xA4);
   }
 }

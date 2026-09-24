@@ -861,6 +861,7 @@ _080E828C: .4byte gText_EmeraldBattleTowerRecordPokemonFallback
 
 .endif
 
+.ifndef RECORD_MIXING_SKIP_SANITIZE_RUBY_BATTLE_TOWER_RECORD
 	thumb_func_start SanitizeRubyBattleTowerRecord
 SanitizeRubyBattleTowerRecord:
 	push {r4, r5, r6, lr}
@@ -904,6 +905,8 @@ _080E82D4:
 	bx r0
 	.align 2, 0
 	thumb_func_end SanitizeRubyBattleTowerRecord
+
+.endif
 
 	thumb_func_start CB2_SoundCheckMenu
 CB2_SoundCheckMenu:
