@@ -1269,6 +1269,7 @@ _080E85F0: .4byte Task_HandleDrawingSoundCheckMenuText
 
 .endif
 
+.ifndef RECORD_MIXING_SKIP_TASK_HANDLE_DRAWING_SOUND_CHECK_MENU_TEXT
 	thumb_func_start Task_HandleDrawingSoundCheckMenuText
 Task_HandleDrawingSoundCheckMenuText:
 	push {r4, r5, r6, lr}
@@ -1336,6 +1337,8 @@ _080E867C: .4byte gBGMNames + 0x438
 _080E8680: .4byte gBGMNames
 _080E8684: .4byte Task_ProcessSoundCheckMenuInputAndRedraw
 	thumb_func_end Task_HandleDrawingSoundCheckMenuText
+
+.endif
 
 	thumb_func_start Task_ProcessSoundCheckMenuInput
 Task_ProcessSoundCheckMenuInput:

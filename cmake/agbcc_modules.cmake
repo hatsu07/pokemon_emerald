@@ -1691,6 +1691,7 @@ add_agbcc_module(RECORD_MIXING_SOUND_CHECK record_mixing_sound_check NO_APPEND
         "VBlankCB_SoundCheckMenu=44"
         "CB2_StartSoundCheckMenu=392"
         "Task_InitSoundCheckMenu_CreateWindows=336"
+        "Task_HandleDrawingSoundCheckMenuText=148"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_C_OBJECT}")
 # END RECORD_MIXING_C_OWNER

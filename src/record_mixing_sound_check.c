@@ -59,6 +59,12 @@ extern void AddTextPrinterParameterized(u8 windowId, u8 fontId, const u8 *str,
 extern void PutWindowTilemapAndCopyWindowToVram(u8 windowId);
 extern void HighlightSelectedWindow(u8 windowId);
 extern void Task_HandleDrawingSoundCheckMenuText(u8 taskId);
+extern void FillWindowPixelRect(u8 windowId, u8 fillValue, u16 x, u16 y,
+                                u16 width, u16 height);
+extern const u8 *gBGMNames[];
+extern void PrintSoundNumber(u16 soundNum, u8 windowId);
+extern void PrintPaddedString(const u8 *str, u8 windowId);
+extern void Task_ProcessSoundCheckMenuInputAndRedraw(u8 taskId);
 
 void CB2_SoundCheckMenu(void) {
   RunTasks();
@@ -169,4 +175,23 @@ void Task_InitSoundCheckMenu_CreateWindows(u8 taskId) {
     HighlightSelectedWindow(0);
     gTasks[taskId].func = Task_HandleDrawingSoundCheckMenuText;
   }
+}
+
+void Task_HandleDrawingSoundCheckMenuText(u8 taskId) {
+  struct Task *task = &gTasks[taskId];
+  register u16 fillWidth asm("r6") = 0xE0;
+
+  FillWindowPixelRect(1, 0x11, 0, 14, fillWidth, 12);
+  PrintSoundNumber((u16)task->data[1] + 0x15D, 1);
+  {
+    register const u8 **bgmNames asm("r1") = gBGMNames + 0x10E;
+    PrintPaddedString(bgmNames[task->data[1]], 1);
+  }
+  FillWindowPixelRect(2, 0x11, 0, 14, fillWidth, 12);
+  PrintSoundNumber(task->data[2], 2);
+  {
+    register const u8 **bgmNames asm("r1") = gBGMNames;
+    PrintPaddedString(bgmNames[task->data[2]], 2);
+  }
+  task->func = Task_ProcessSoundCheckMenuInputAndRedraw;
 }
