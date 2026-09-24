@@ -1,7 +1,9 @@
+.set FIELD_CAMERA_SKIP_COORDS8_ADD, 1
 .include "asm/macros.inc"
 .include "constants/constants.inc"
 .text
 .syntax unified
+	.ifndef FIELD_CAMERA_SKIP_COORDS8_ADD
 	thumb_func_start coords8_add
 coords8_add:
 	ldrb r3, [r0]
@@ -13,6 +15,7 @@ coords8_add:
 	bx lr
 	.align 2, 0
 	thumb_func_end coords8_add
+	.endif
 
 	thumb_func_start move_tilemap_camera_to_upper_left_corner
 move_tilemap_camera_to_upper_left_corner:
@@ -1155,4 +1158,3 @@ _08089D60:
 	pop {r0}
 	bx r0
 	thumb_func_end CameraPanningCB_PanAhead
-

@@ -574,7 +574,9 @@ replace_linker_text_placement(
 # END MATCHING AGBCC MYSTERY_GIFT_MENU GET_MYSTERY_GIFT_BASE_BLOCK BATCH426
 # BEGIN MATCHING AGBCC FIELD_CAMERA OFFSET BATCH431
 string(CONCAT FIELD_CAMERA_OFFSET_NEW_PLACEMENT
-    "${C_BUILD_DIR}/field_camera_offset.o(.text);\n        ${ASM_BUILD_DIR}/field_camera_after_add_tile_offset.o(.text);")
+    "${C_BUILD_DIR}/field_camera_offset.o(.text);\n"
+    "        ${C_BUILD_DIR}/field_camera_coords8_add.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/field_camera_after_add_tile_offset.o(.text);")
 replace_linker_text_placement(
     field_camera
     "${FIELD_CAMERA_OFFSET_NEW_PLACEMENT}"
