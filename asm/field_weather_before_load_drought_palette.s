@@ -1,3 +1,4 @@
+.set FIELD_WEATHER_SKIP_LOAD_CUSTOM_SPRITE_PALETTE, 1
 .include "asm/macros.inc"
 .include "constants/constants.inc"
 .text
@@ -2063,6 +2064,7 @@ _080AB83E:
 _080AB844: .4byte 0x000006CA
 	thumb_func_end IsFirstFrameOfWeatherFadeIn
 
+	.ifndef FIELD_WEATHER_SKIP_LOAD_CUSTOM_SPRITE_PALETTE
 	thumb_func_start LoadCustomWeatherSpritePalette
 LoadCustomWeatherSpritePalette:
 	push {r4, lr}
@@ -2086,3 +2088,4 @@ LoadCustomWeatherSpritePalette:
 _080AB870: .4byte gWeather
 _080AB874: .4byte 0x000006D4
 	thumb_func_end LoadCustomWeatherSpritePalette
+	.endif

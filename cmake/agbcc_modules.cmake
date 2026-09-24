@@ -2621,6 +2621,13 @@ add_agbcc_module(FIELD_WEATHER_C_OWNER field_weather
 )
 # END FIELD_WEATHER_C_OWNER
 
+# BEGIN FIELD_WEATHER_CUSTOM_PALETTE_C_OWNER
+add_agbcc_module(FIELD_WEATHER_CUSTOM_PALETTE_C_OWNER field_weather_custom_palette
+    SYMBOL_SIZES
+        "LoadCustomWeatherSpritePalette=48"
+)
+# END FIELD_WEATHER_CUSTOM_PALETTE_C_OWNER
+
 # BEGIN BATTLE_GFX_SFX_UTIL_C_OWNER
 add_agbcc_module(BATTLE_GFX_SFX_UTIL_C_OWNER battle_gfx_sfx_util
     SYMBOL_SIZES
