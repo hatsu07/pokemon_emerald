@@ -12,6 +12,25 @@ extern u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, u8 mode, u8 n);
 extern void AddTextPrinterParameterized(u8 windowId, u8 fontId, const u8 *str,
                                         u8 x, u8 y, u8 speed, void *callback);
 extern void PutWindowTilemapAndCopyWindowToVram(u8 windowId);
+extern void SetStandardWindowBorderStyle(u8 windowId, u8 style);
+struct BgTemplate {
+  u32 raw;
+};
+
+struct WindowTemplate {
+  u32 raw;
+};
+extern const struct BgTemplate sSoundDriverTestBgTemplate[];
+extern const struct WindowTemplate sSoundDriverTestLargeWindowTemplates[];
+extern void FreeAllWindowBuffers(void);
+extern void ResetBgsAndClearDma3BusyFlags(u8 mode);
+extern void InitBgsFromTemplates(u8 bgMode, const struct BgTemplate *templates,
+                                 u8 numTemplates);
+extern bool8 IsDma3ManagerBusyWithBgCopy(void);
+extern bool8 InitWindows(const struct WindowTemplate *templates);
+extern void ShowBg(u8 bg);
+extern void Task_DrawPanTestMenu(u8 taskId);
+extern void Task_DrawDriverTestMenu(u8 taskId);
 
 void Task_ProcessSoundCheckMenuInputAndRedraw(u8 taskId) {
   if (Task_ProcessSoundCheckMenuInput(taskId))
@@ -61,4 +80,35 @@ void PrintPaddedString(const u8 *str, u8 windowId) {
     paddedStr[i] = str[i];
   AddTextPrinterParameterized(windowId, 1, paddedStr, 40, 14, -1, NULL);
   PutWindowTilemapAndCopyWindowToVram(windowId);
+}
+
+void Task_DrawSubmenu(u8 taskId) {
+  struct Task *task = &gTasks[taskId];
+  u8 windowId;
+
+  switch (task->data[15]) {
+  case 0:
+    for (windowId = 0; windowId <= 2; windowId++)
+      DestroyWindow(windowId);
+    FreeAllWindowBuffers();
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sSoundDriverTestBgTemplate, 1);
+    task->data[15]++;
+    break;
+  case 1:
+    if (IsDma3ManagerBusyWithBgCopy() == 1)
+      return;
+    InitWindows(sSoundDriverTestLargeWindowTemplates);
+    SetStandardWindowBorderStyle(0, 1);
+    task->data[15]++;
+    break;
+  case 2:
+    ShowBg(0);
+    SetGpuReg(0, 0x3140);
+    if (task->data[14] == 0)
+      task->func = Task_DrawPanTestMenu;
+    else
+      task->func = Task_DrawDriverTestMenu;
+    break;
+  }
 }

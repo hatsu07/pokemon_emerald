@@ -1701,6 +1701,7 @@ add_agbcc_module(RECORD_MIXING_SOUND_CHECK_POST_INPUT record_mixing_sound_check_
         "HighlightSelectedWindow=64"
         "PrintSoundNumber=80"
         "PrintPaddedString=116"
+        "Task_DrawSubmenu=180"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_POST_INPUT_C_OBJECT}")
 # END RECORD_MIXING_C_OWNER

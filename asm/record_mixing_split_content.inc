@@ -1820,6 +1820,7 @@ _080E89C4:
 
 .endif
 
+.ifndef RECORD_MIXING_SKIP_TASK_DRAW_SUBMENU
 	thumb_func_start Task_DrawSubmenu
 Task_DrawSubmenu:
 	push {r4, r5, lr}
@@ -1909,6 +1910,8 @@ _080E8A94:
 	.align 2, 0
 _080E8A9C: .4byte Task_DrawDriverTestMenu
 	thumb_func_end Task_DrawSubmenu
+
+.endif
 
 	thumb_func_start Task_DrawDriverTestMenu
 Task_DrawDriverTestMenu:
