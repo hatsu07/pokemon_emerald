@@ -1694,6 +1694,11 @@ add_agbcc_module(RECORD_MIXING_SOUND_CHECK record_mixing_sound_check NO_APPEND
         "Task_HandleDrawingSoundCheckMenuText=148"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_C_OBJECT}")
+add_agbcc_module(RECORD_MIXING_SOUND_CHECK_POST_INPUT record_mixing_sound_check_post_input NO_APPEND
+    SYMBOL_SIZES
+        "Task_ProcessSoundCheckMenuInputAndRedraw=48"
+)
+list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_POST_INPUT_C_OBJECT}")
 # END RECORD_MIXING_C_OWNER
 # END MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
 

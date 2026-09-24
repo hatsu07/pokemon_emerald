@@ -655,6 +655,7 @@ _080E8100:
 .endif
 
 .ifdef RECORD_MIXING_EMIT_SUFFIX
+.ifdef RECORD_MIXING_EMIT_SUFFIX_PRE_INPUT
 .ifndef RECORD_MIXING_SKIP_SAVE_HIGHEST_WIN_STREAK_RECORDS
 	thumb_func_start SaveHighestWinStreakRecords
 SaveHighestWinStreakRecords:
@@ -1604,6 +1605,10 @@ _080E886A:
 _080E8874: .4byte sSoundCheckPlayBgm
 	thumb_func_end Task_ProcessSoundCheckMenuInput
 
+.endif
+
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT
+.ifndef RECORD_MIXING_SKIP_TASK_PROCESS_SOUND_CHECK_MENU_INPUT_AND_REDRAW
 	thumb_func_start Task_ProcessSoundCheckMenuInputAndRedraw
 Task_ProcessSoundCheckMenuInputAndRedraw:
 	push {r4, lr}
@@ -1629,6 +1634,8 @@ _080E8898:
 _080E88A0: .4byte gTasks
 _080E88A4: .4byte Task_HandleDrawingSoundCheckMenuText
 	thumb_func_end Task_ProcessSoundCheckMenuInputAndRedraw
+
+.endif
 
 	thumb_func_start Task_ExitToTitleScreen
 Task_ExitToTitleScreen:
@@ -3445,4 +3452,5 @@ DestroyWindow:
 	.align 2, 0
 	thumb_func_end DestroyWindow
 
+.endif
 .endif
