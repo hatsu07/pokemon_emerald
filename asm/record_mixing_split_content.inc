@@ -3458,6 +3458,7 @@ SoundCheck_ResetBgPositions:
 .endif
 
 .ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_LATE_AFTER_CORE_HELPERS
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_LATE_WINDOW_HELPERS
 	thumb_func_start PutWindowTilemapAndCopyWindowToVram
 PutWindowTilemapAndCopyWindowToVram:
 	push {r4, lr}
@@ -3496,6 +3497,7 @@ DestroyWindow:
 	.align 2, 0
 	thumb_func_end DestroyWindow
 
+.endif
 .endif
 .endif
 .endif

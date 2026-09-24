@@ -1727,6 +1727,12 @@ add_agbcc_module(RECORD_MIXING_SOUND_CHECK_CORE_HELPERS record_mixing_sound_chec
         "SoundCheck_ResetBgPositions=64"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_CORE_HELPERS_C_OBJECT}")
+add_agbcc_module(RECORD_MIXING_SOUND_CHECK_WINDOW_HELPERS record_mixing_sound_check_window_helpers NO_APPEND
+    SYMBOL_SIZES
+        "PutWindowTilemapAndCopyWindowToVram=28"
+        "DestroyWindow=36"
+)
+list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_WINDOW_HELPERS_C_OBJECT}")
 # END RECORD_MIXING_C_OWNER
 # END MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
 
