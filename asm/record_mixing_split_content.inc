@@ -1710,6 +1710,7 @@ _080E8924: .4byte 0x000070A0
 
 .endif
 
+.ifndef RECORD_MIXING_SKIP_PRINT_SOUND_NUMBER
 	thumb_func_start PrintSoundNumber
 PrintSoundNumber:
 	push {r4, r5, lr}
@@ -1750,6 +1751,8 @@ PrintSoundNumber:
 	.align 2, 0
 _080E8974: .4byte gStringVar1
 	thumb_func_end PrintSoundNumber
+
+.endif
 
 	thumb_func_start PrintPaddedString
 PrintPaddedString:
