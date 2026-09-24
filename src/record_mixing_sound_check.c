@@ -46,6 +46,19 @@ extern void SetGpuReg(u8 regOffset, u16 value);
 extern void EnableInterrupts(u16 flags);
 extern void Task_InitSoundCheckMenu_CreateWindows(u8 taskId);
 extern void m4aSoundInit(void);
+extern void *memcpy(void *dest, const void *src, unsigned long size);
+extern const u8 sSoundCheckText_SoundCheck[];
+extern const u8 sSoundCheckText_BGM[];
+extern const u8 sSoundCheckText_SE[];
+extern const u8 sSoundCheckText_UpDown[];
+extern const u8 sSoundCheckText_DriverTest[];
+extern u8 gPaletteFade[];
+extern void SetStandardWindowBorderStyle(u8 windowId, u8 style);
+extern void AddTextPrinterParameterized(u8 windowId, u8 fontId, const u8 *str,
+                                        u8 x, u8 y, u8 speed, void *callback);
+extern void PutWindowTilemapAndCopyWindowToVram(u8 windowId);
+extern void HighlightSelectedWindow(u8 windowId);
+extern void Task_HandleDrawingSoundCheckMenuText(u8 taskId);
 
 void CB2_SoundCheckMenu(void) {
   RunTasks();
@@ -123,5 +136,37 @@ void CB2_StartSoundCheckMenu(void) {
     m4aSoundInit();
     gMain.state = 0;
     break;
+  }
+}
+
+void Task_InitSoundCheckMenu_CreateWindows(u8 taskId) {
+  u8 soundCheckText[0x16];
+  u8 bgmText[4];
+  u8 seText[4];
+  u8 upDownText[0xC];
+  u8 driverTestText[0xE];
+
+  memcpy(soundCheckText, sSoundCheckText_SoundCheck, sizeof(soundCheckText));
+  memcpy(bgmText, sSoundCheckText_BGM, sizeof(bgmText));
+  memcpy(seText, sSoundCheckText_SE, sizeof(seText));
+  memcpy(upDownText, sSoundCheckText_UpDown, sizeof(upDownText));
+  memcpy(driverTestText, sSoundCheckText_DriverTest, sizeof(driverTestText));
+  if (!(gPaletteFade[7] & 0x80)) {
+    SetStandardWindowBorderStyle(0, 0);
+    AddTextPrinterParameterized(0, 1, soundCheckText, 0, 0, -1, NULL);
+    AddTextPrinterParameterized(0, 1, driverTestText, 100, 14, -1, NULL);
+    PutWindowTilemapAndCopyWindowToVram(0);
+    SetStandardWindowBorderStyle(1, 0);
+    AddTextPrinterParameterized(1, 1, bgmText, 0, 0, -1, NULL);
+    AddTextPrinterParameterized(1, 1, upDownText, 100, 0, -1, NULL);
+    PutWindowTilemapAndCopyWindowToVram(1);
+    SetStandardWindowBorderStyle(2, 0);
+    AddTextPrinterParameterized(2, 1, seText, 0, 0, -1, NULL);
+    AddTextPrinterParameterized(2, 1, upDownText, 100, 0, -1, NULL);
+    PutWindowTilemapAndCopyWindowToVram(2);
+    SetGpuReg(0x40, 0xEF);
+    SetGpuReg(0x44, 0x30);
+    HighlightSelectedWindow(0);
+    gTasks[taskId].func = Task_HandleDrawingSoundCheckMenuText;
   }
 }

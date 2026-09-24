@@ -1121,6 +1121,7 @@ _080E84A0: .4byte gMain
 
 .endif
 
+.ifndef RECORD_MIXING_SKIP_TASK_INIT_SOUND_CHECK_MENU_CREATE_WINDOWS
 	thumb_func_start Task_InitSoundCheckMenu_CreateWindows
 Task_InitSoundCheckMenu_CreateWindows:
 	push {r4, r5, r6, r7, lr}
@@ -1265,6 +1266,8 @@ _080E85E8: .4byte gPaletteFade
 _080E85EC: .4byte gTasks
 _080E85F0: .4byte Task_HandleDrawingSoundCheckMenuText
 	thumb_func_end Task_InitSoundCheckMenu_CreateWindows
+
+.endif
 
 	thumb_func_start Task_HandleDrawingSoundCheckMenuText
 Task_HandleDrawingSoundCheckMenuText:
