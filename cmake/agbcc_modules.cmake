@@ -1861,6 +1861,7 @@ add_agbcc_module(FIELD_CAMERA_OFFSET field_camera_offset)
 add_agbcc_module(FIELD_CAMERA_COORDS8_ADD_C_OWNER field_camera_coords8_add
     SYMBOL_SIZES
         "coords8_add=16"
+        "move_tilemap_camera_to_upper_left_corner=16"
 )
 # END FIELD_CAMERA_COORDS8_ADD_C_OWNER
 

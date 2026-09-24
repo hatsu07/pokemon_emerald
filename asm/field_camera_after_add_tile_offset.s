@@ -1,4 +1,5 @@
 .set FIELD_CAMERA_SKIP_COORDS8_ADD, 1
+.set FIELD_CAMERA_SKIP_MOVE_TILEMAP_CAMERA_TO_UPPER_LEFT_CORNER, 1
 .include "asm/macros.inc"
 .include "constants/constants.inc"
 .text
@@ -17,6 +18,7 @@ coords8_add:
 	thumb_func_end coords8_add
 	.endif
 
+	.ifndef FIELD_CAMERA_SKIP_MOVE_TILEMAP_CAMERA_TO_UPPER_LEFT_CORNER
 	thumb_func_start move_tilemap_camera_to_upper_left_corner
 move_tilemap_camera_to_upper_left_corner:
 	push {lr}
@@ -27,6 +29,7 @@ move_tilemap_camera_to_upper_left_corner:
 	.align 2, 0
 _08089504: .4byte sFieldCameraWork1
 	thumb_func_end move_tilemap_camera_to_upper_left_corner
+	.endif
 
 	thumb_func_start FieldUpdateBgTilemapScroll
 FieldUpdateBgTilemapScroll:
