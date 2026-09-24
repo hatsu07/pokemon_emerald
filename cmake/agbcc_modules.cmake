@@ -1661,6 +1661,7 @@ add_agbcc_module(RECORD_MIXING_C_OWNER record_mixing
         "SwapDaycareMail=136"
         "CalculateDaycareMailRandSum=40"
         "GetDaycareMailRandSum=12"
+        "ReceiveDaycareMailData=1056"
 )
 add_agbcc_module(RECORD_MIXING_GIFT_ITEM record_mixing_gift_item NO_APPEND
     SYMBOL_SIZES

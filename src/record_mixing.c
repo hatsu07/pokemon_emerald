@@ -1,6 +1,7 @@
 /* Consolidated record_mixing C source. */
 
 #include "core/task.h"
+#include "record_mixing/receive_daycare_mail_data.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -94,7 +95,6 @@ void Task_SendPacket_SwitchToReceive(u8 taskId);
 extern void ReceiveExchangePacket(u32 multiplayerId);
 void CalculateDaycareMailRandSum(const u8 *src);
 extern void ReceiveSecretBasesData(void *records, u32 recordSize, u8 multiplayerId);
-extern void ReceiveDaycareMailData(void *records, u32 recordSize, u8 multiplayerId, void *tvShows);
 extern void ReceiveTvShowsData(void *records, u32 recordSize, u8 multiplayerId);
 extern void ReceivePokeNewsData(void *records, u32 recordSize, u8 multiplayerId);
 extern void ReceiveEasyChatPairsData(void *records, u32 recordSize, u8 multiplayerId);
@@ -194,7 +194,7 @@ void ReceiveExchangePacket(u32 multiplayerId) {
     // Ruby/Sapphire record: size 0x1230.
     CalculateDaycareMailRandSum((u8 *)sReceivedRecords + 0xC80);
     ReceiveSecretBasesData((u8 *)sReceivedRecords + 0x0000, 0x1230, (u8)multiplayerId);
-    ReceiveDaycareMailData((u8 *)sReceivedRecords + 0x10AC, 0x1230, (u8)multiplayerId,
+    ReceiveDaycareMailData((struct ReceiveRecordMixingDaycareMailLayout *)((u8 *)sReceivedRecords + 0x10AC), 0x1230, (u8)multiplayerId,
                            (u8 *)sReceivedRecords + 0xC80);
     ReceiveBattleTowerData((u8 *)sReceivedRecords + 0x1124, 0x1230, (u8)multiplayerId);
     ReceiveTvShowsData((u8 *)sReceivedRecords + 0x0C80, 0x1230, (u8)multiplayerId);
@@ -210,7 +210,7 @@ void ReceiveExchangePacket(u32 multiplayerId) {
     ReceivePokeNewsData((u8 *)sReceivedRecords + 0x1004, 0x1444, (u8)multiplayerId);
     ReceiveOldManData((u8 *)sReceivedRecords + 0x1044, 0x1444, (u8)multiplayerId);
     ReceiveEasyChatPairsData((u8 *)sReceivedRecords + 0x1084, 0x1444, (u8)multiplayerId);
-    ReceiveDaycareMailData((u8 *)sReceivedRecords + 0x10AC, 0x1444, (u8)multiplayerId,
+    ReceiveDaycareMailData((struct ReceiveRecordMixingDaycareMailLayout *)((u8 *)sReceivedRecords + 0x10AC), 0x1444, (u8)multiplayerId,
                            (u8 *)sReceivedRecords + 0xC80);
     ReceiveBattleTowerData((u8 *)sReceivedRecords + 0x1124, 0x1444, (u8)multiplayerId);
     ReceiveGiftItem((u8 *)sReceivedRecords + 0x1210, (u8)multiplayerId);
@@ -685,4 +685,144 @@ void CalculateDaycareMailRandSum(const u8 *src) {
 
 u8 GetDaycareMailRandSum(void) {
   return sRecordMixingWork13;
+}
+
+
+extern const u8 sDaycareMailSwapIds_3Player[][2];
+extern const u8 sDaycareMailSwapIds_4Player[][4];
+extern u16 Random2(void);
+extern void SeedRng2(u16 seed);
+extern void SeedRng(u16 seed);
+
+void ReceiveDaycareMailData(struct ReceiveRecordMixingDaycareMailLayout *records, u32 recordSize, u8 multiplayerId, void *tvShows) {
+  u16 i, j;
+  u16 linkPlayerCount[1];
+  u8 linkPlayerCountScalar;
+  u8 tableId;
+  struct ReceiveRecordMixingDaycareMailLayout *mixMail;
+
+  u8 unusedArr1[MAX_LINK_PLAYERS];
+  u8 unusedArr2[MAX_LINK_PLAYERS];
+  struct ReceiveRecordMixingDaycareMailLayout *unusedMixMail[MAX_LINK_PLAYERS];
+  u8 canHoldItem[MAX_LINK_PLAYERS][2];
+  u8 idxs[MAX_LINK_PLAYERS][2];
+  u8 numDaycareCanHold;
+  u16 oldSeed;
+  struct ReceiveDaycareMailUnitLayout *recordMixingMail;
+  u8 item1;
+  u8 item2;
+  u8 playerSlot1, playerSlot2;
+
+  oldSeed = Random2();
+  SeedRng2(((struct ReceiveLinkPlayerSeedLayout *)gLinkPlayers)->trainerId);
+  linkPlayerCount[0] = (u8)GetLinkPlayerCount();
+  linkPlayerCountScalar = linkPlayerCount[0];
+
+  for (i = 0; i < MAX_LINK_PLAYERS; i++) {
+    unusedArr1[i] = 0xFF;
+    unusedArr2[i] = 0;
+    canHoldItem[i][0] = 0;
+    canHoldItem[i][1] = 0;
+  }
+
+  for (i = 0; i < GetLinkPlayerCount(); i++) {
+    mixMail = (void *)records + i * recordSize;
+    if (gLinkPlayers[i].language == 1) {
+      for (j = 0; j < 2; j++) {
+        if (IsStringJapanese(mixMail->mail[j].otName))
+          mixMail->mail[j].gameLanguage = 1;
+        else
+          mixMail->mail[j].gameLanguage = 2;
+        if (IsStringJapanese(mixMail->mail[j].monName))
+          mixMail->mail[j].monLanguage = 1;
+        else
+          mixMail->mail[j].monLanguage = 2;
+      }
+    } else {
+      for (j = 0; j < 2; j++) {
+        if (IsStringJapanese(mixMail->mail[j].otName))
+          mixMail->mail[j].gameLanguage = 1;
+        else
+          mixMail->mail[j].gameLanguage = gLinkPlayers[i].language;
+        if (IsStringJapanese(mixMail->mail[j].monName))
+          mixMail->mail[j].monLanguage = 1;
+        else
+          mixMail->mail[j].monLanguage = gLinkPlayers[i].language;
+      }
+    }
+  }
+
+  numDaycareCanHold = 0;
+  for (i = 0; i < linkPlayerCountScalar; i++) {
+    mixMail = (void *)records + i * recordSize;
+    if (mixMail->numDaycareMons != 0) {
+      for (j = 0; j < mixMail->numDaycareMons; j++) {
+        if (mixMail->cantHoldItem[j] == 0)
+          canHoldItem[i][j] = 1;
+      }
+    }
+  }
+
+  j = 0;
+  for (i = 0; i < linkPlayerCountScalar; i++) {
+    mixMail = (void *)records + i * recordSize;
+
+    if (canHoldItem[i][0] == 1 || canHoldItem[i][1] == 1)
+      numDaycareCanHold = (u8)(numDaycareCanHold + 1);
+
+    if (canHoldItem[i][0] == 1 && canHoldItem[i][1] == 0) {
+      idxs[j][0] = i;
+      idxs[j][1] = 0;
+      j++;
+    } else if (canHoldItem[i][0] == 0 && canHoldItem[i][1] == 1) {
+      idxs[j][0] = i;
+      idxs[j][1] = 1;
+      j++;
+    } else if (canHoldItem[i][0] == 1 && canHoldItem[i][1] == 1) {
+      idxs[j][0] = i;
+      item1 = GetDaycareMailItemId((struct DaycareMailLayout *)&mixMail->mail[0]);
+      item2 = GetDaycareMailItemId((struct DaycareMailLayout *)&mixMail->mail[1]);
+
+      if (!item1 && item2)
+      {
+        register u8 one asm("r0") = 1;
+        idxs[j][1] = one;
+      }
+      else if ((item1 && item2) || (!item1 && !item2))
+        idxs[j][1] = Random2() % 2;
+      else if (item1 && !item2)
+        idxs[j][1] = 0;
+      j++;
+    }
+  }
+
+  for (i = 0; i < MAX_LINK_PLAYERS; i++) {
+    mixMail = &records[multiplayerId * recordSize];
+    unusedMixMail[i] = mixMail;
+  }
+
+  tableId = GetDaycareMailRandSum() % 3;
+  switch (numDaycareCanHold) {
+  case 2:
+    SwapDaycareMail(records, recordSize, idxs, 0, 1);
+    break;
+  case 3:
+    playerSlot1 = sDaycareMailSwapIds_3Player[tableId][0];
+    playerSlot2 = sDaycareMailSwapIds_3Player[tableId][1];
+    SwapDaycareMail(records, recordSize, idxs, playerSlot1, playerSlot2);
+    break;
+  case 4:
+    SwapDaycareMail(records, recordSize, idxs,
+                    sDaycareMailSwapIds_4Player[tableId][0],
+                    sDaycareMailSwapIds_4Player[tableId][1]);
+    SwapDaycareMail(records, recordSize, idxs,
+                    sDaycareMailSwapIds_4Player[tableId][2],
+                    sDaycareMailSwapIds_4Player[tableId][3]);
+    break;
+  }
+
+  mixMail = (void *)records + multiplayerId * recordSize;
+  memcpy((u8 *)gSaveBlock1Ptr + 0x3080, &mixMail->mail[0], 0x38);
+  memcpy((u8 *)gSaveBlock1Ptr + 0x310C, &mixMail->mail[1], 0x38);
+  SeedRng(oldSeed);
 }
