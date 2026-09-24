@@ -2803,7 +2803,7 @@ _080E91E0: .4byte sSoundCheckPowersOfTen
 .endif
 
 .ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_LATE
-.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_LATE_BEFORE_CORE_HELPERS
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_LATE_BEFORE_TASK_INIT
 .ifndef RECORD_MIXING_SKIP_TASK_DRAW_PAN_TEST_MENU
 	thumb_func_start Task_DrawPanTestMenu
 Task_DrawPanTestMenu:
@@ -3080,6 +3080,9 @@ _080E9408: .4byte sDriverTestMenuItems
 _080E940C: .4byte 0x0000010D
 	thumb_func_end Task_ProcessPanTestInput
 
+.endif
+
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_LATE_TASK_INIT
 	thumb_func_start Task_InitSoundCheckMenu
 Task_InitSoundCheckMenu:
 	push {r4, lr}
@@ -3157,6 +3160,10 @@ _080E94AC: .4byte 0x000011DF
 _080E94B0: .4byte 0x0000011F
 _080E94B4: .4byte Task_InitSoundCheckMenu_CreateWindows
 	thumb_func_end Task_InitSoundCheckMenu
+
+.endif
+
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_LATE_AFTER_TASK_INIT_BEFORE_CORE_HELPERS
 
 	thumb_func_start PrintPanTestMenuText
 PrintPanTestMenuText:
