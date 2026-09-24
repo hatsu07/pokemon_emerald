@@ -2560,7 +2560,8 @@ _080E9008: .4byte sDriverTestMenuItems
 .endif
 .endif
 
-.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_EARLY_AFTER_ADJUST
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_EARLY_PRINT_DRIVER
+.ifndef RECORD_MIXING_SKIP_PRINT_DRIVER_TEST_MENU_TEXT
 
 	thumb_func_start PrintDriverTestMenuText
 PrintDriverTestMenuText:
@@ -2639,6 +2640,11 @@ _080E90B4: .4byte sDriverTestSoundId
 _080E90B8: .4byte sDriverTestStereo
 _080E90BC: .4byte sDriverTestPanning
 	thumb_func_end PrintDriverTestMenuText
+
+.endif
+.endif
+
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_EARLY_AFTER_PRINT_DRIVER
 
 	thumb_func_start PrintSignedNumber
 PrintSignedNumber:

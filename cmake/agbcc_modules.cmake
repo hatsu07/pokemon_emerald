@@ -1710,6 +1710,11 @@ add_agbcc_module(RECORD_MIXING_SOUND_CHECK_DRIVER_PARAM record_mixing_sound_chec
         "AdjustSelectedDriverParam=104"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_DRIVER_PARAM_C_OBJECT}")
+add_agbcc_module(RECORD_MIXING_SOUND_CHECK_DRIVER_TEXT record_mixing_sound_check_driver_text NO_APPEND
+    SYMBOL_SIZES
+        "PrintDriverTestMenuText=180"
+)
+list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_DRIVER_TEXT_C_OBJECT}")
 add_agbcc_module(RECORD_MIXING_SOUND_CHECK_PAN record_mixing_sound_check_pan NO_APPEND
     SYMBOL_SIZES
         "Task_DrawPanTestMenu=160"
