@@ -3247,6 +3247,7 @@ _080E9556:
 	.align 2, 0
 	thumb_func_end PrintPanTestMenuText
 
+.ifndef RECORD_MIXING_SKIP_SOUND_CHECK_INIT_GPU_REGS
 	thumb_func_start SoundCheck_InitGpuRegs
 SoundCheck_InitGpuRegs:
 	push {r4, r5, r6, r7, lr}
@@ -3392,6 +3393,7 @@ _080E9586:
 _080E96A0: .4byte REG_DMA3
 _080E96A4: .4byte 0x81000800
 	thumb_func_end SoundCheck_InitGpuRegs
+.endif
 
 .endif
 

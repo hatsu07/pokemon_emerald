@@ -1725,6 +1725,11 @@ add_agbcc_module(RECORD_MIXING_SOUND_CHECK_TASK_INIT record_mixing_sound_check_t
         "Task_InitSoundCheckMenu=152"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_TASK_INIT_C_OBJECT}")
+add_agbcc_module(RECORD_MIXING_SOUND_CHECK_GPU record_mixing_sound_check_gpu NO_APPEND
+    SYMBOL_SIZES
+        "SoundCheck_InitGpuRegs=328"
+)
+list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_GPU_C_OBJECT}")
 add_agbcc_module(RECORD_MIXING_SOUND_CHECK_CORE_HELPERS record_mixing_sound_check_core_helpers NO_APPEND
     SYMBOL_SIZES
         "SoundCheck_ClearTasksAndGraphicalStructs=32"
