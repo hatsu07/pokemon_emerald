@@ -1608,6 +1608,7 @@ _080E8874: .4byte sSoundCheckPlayBgm
 .endif
 
 .ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_EARLY
 .ifndef RECORD_MIXING_SKIP_TASK_PROCESS_SOUND_CHECK_MENU_INPUT_AND_REDRAW
 	thumb_func_start Task_ProcessSoundCheckMenuInputAndRedraw
 Task_ProcessSoundCheckMenuInputAndRedraw:
@@ -2784,6 +2785,10 @@ _080E91AE:
 _080E91E0: .4byte sSoundCheckPowersOfTen
 	thumb_func_end PrintSignedNumber
 
+.endif
+
+.ifdef RECORD_MIXING_EMIT_SUFFIX_POST_INPUT_LATE
+.ifndef RECORD_MIXING_SKIP_TASK_DRAW_PAN_TEST_MENU
 	thumb_func_start Task_DrawPanTestMenu
 Task_DrawPanTestMenu:
 	push {r4, r5, r6, lr}
@@ -2856,6 +2861,8 @@ _080E9278: .4byte sDriverTestMenuItems
 _080E927C: .4byte gTasks
 _080E9280: .4byte Task_ProcessPanTestInput
 	thumb_func_end Task_DrawPanTestMenu
+
+.endif
 
 	thumb_func_start Task_ProcessPanTestInput
 Task_ProcessPanTestInput:
@@ -3467,5 +3474,6 @@ DestroyWindow:
 	.align 2, 0
 	thumb_func_end DestroyWindow
 
+.endif
 .endif
 .endif
