@@ -1637,6 +1637,7 @@ _080E88A4: .4byte Task_HandleDrawingSoundCheckMenuText
 
 .endif
 
+.ifndef RECORD_MIXING_SKIP_TASK_EXIT_TO_TITLE_SCREEN
 	thumb_func_start Task_ExitToTitleScreen
 Task_ExitToTitleScreen:
 	push {r4, r5, lr}
@@ -1669,6 +1670,8 @@ _080E88D8:
 _080E88E0: .4byte gPaletteFade
 _080E88E4: .4byte CB2_InitTitleScreen
 	thumb_func_end Task_ExitToTitleScreen
+
+.endif
 
 	thumb_func_start HighlightSelectedWindow
 HighlightSelectedWindow:
