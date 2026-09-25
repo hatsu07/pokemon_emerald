@@ -181,17 +181,7 @@ _080924E0: .4byte gSprites
 _080924E4: .4byte sMovementTypeCallbacks
 	thumb_func_end SetTrainerMovementType
 
-	thumb_func_start GroundEffect_DeepSandTracks
-GroundEffect_DeepSandTracks:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _080924F4
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_080924F4: .4byte gDeepSandTracksSpriteAnimByDirection
-	thumb_func_end GroundEffect_DeepSandTracks
+.section .text.event_object_coord_after_deep_sand, "ax", %progbits
 
 	thumb_func_start GetCollisionInDirection
 GetCollisionInDirection:
@@ -697,110 +687,9 @@ _080928A4: .4byte gSprites
 _080928A8: .4byte gObjectEvents
 	thumb_func_end SetBerryTreeJustPicked
 
-	thumb_func_start MoveCoords
-MoveCoords:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	ldr r3, _080928CC
-	lsrs r0, r0, #0x16
-	adds r0, r0, r3
-	ldrh r3, [r0]
-	ldrh r4, [r1]
-	adds r3, r3, r4
-	strh r3, [r1]
-	ldrh r0, [r0, #2]
-	ldrh r1, [r2]
-	adds r0, r0, r1
-	strh r0, [r2]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080928CC: .4byte gMoveCoordOffsetsByDirection
-	thumb_func_end MoveCoords
 
-	thumb_func_start MoveCoordsInMapCoordIncrement
-MoveCoordsInMapCoordIncrement:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	ldr r3, _080928F4
-	lsrs r0, r0, #0x16
-	adds r0, r0, r3
-	ldrh r3, [r0]
-	lsls r3, r3, #4
-	ldrh r4, [r1]
-	adds r3, r3, r4
-	strh r3, [r1]
-	ldrh r0, [r0, #2]
-	lsls r0, r0, #4
-	ldrh r1, [r2]
-	adds r0, r0, r1
-	strh r0, [r2]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080928F4: .4byte gMoveCoordOffsetsByDirection
-	thumb_func_end MoveCoordsInMapCoordIncrement
 
-	thumb_func_start MoveCoordsInDirection
-MoveCoordsInDirection:
-	push {r4, r5, r6, r7, lr}
-	adds r4, r1, #0
-	ldr r1, [sp, #0x14]
-	lsls r0, r0, #0x18
-	lsls r3, r3, #0x10
-	lsrs r3, r3, #0x10
-	adds r7, r3, #0
-	lsls r1, r1, #0x10
-	lsrs r6, r1, #0x10
-	mov ip, r6
-	ldr r1, _0809295C
-	lsrs r0, r0, #0x16
-	adds r5, r0, r1
-	movs r0, #0
-	ldrsh r1, [r5, r0]
-	cmp r1, #0
-	ble _08092924
-	lsls r0, r3, #0x10
-	asrs r0, r0, #0x10
-	ldrh r3, [r4]
-	adds r0, r0, r3
-	strh r0, [r4]
-_08092924:
-	cmp r1, #0
-	bge _08092932
-	ldrh r1, [r4]
-	lsls r0, r7, #0x10
-	asrs r0, r0, #0x10
-	subs r1, r1, r0
-	strh r1, [r4]
-_08092932:
-	movs r0, #2
-	ldrsh r1, [r5, r0]
-	cmp r1, #0
-	ble _08092944
-	lsls r0, r6, #0x10
-	asrs r0, r0, #0x10
-	ldrh r3, [r2]
-	adds r0, r0, r3
-	strh r0, [r2]
-_08092944:
-	cmp r1, #0
-	bge _08092954
-	ldrh r1, [r2]
-	mov r3, ip
-	lsls r0, r3, #0x10
-	asrs r0, r0, #0x10
-	subs r1, r1, r0
-	strh r1, [r2]
-_08092954:
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0809295C: .4byte gMoveCoordOffsetsByDirection
-	thumb_func_end MoveCoordsInDirection
+.section .text.event_object_coord_after_move_coords, "ax", %progbits
 
 	thumb_func_start GetMapCoordsFromSpritePos
 GetMapCoordsFromSpritePos:
@@ -1007,24 +896,7 @@ _08092AD4:
 _08092AD8: .4byte sRuntimeWork20
 	thumb_func_end GetEventObjectMovingCameraOffset
 
-	thumb_func_start EventObjectMoveDestCoords
-EventObjectMoveDestCoords:
-	push {r4, lr}
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldrh r4, [r0, #0x10]
-	strh r4, [r2]
-	ldrh r0, [r0, #0x12]
-	strh r0, [r3]
-	adds r0, r1, #0
-	adds r1, r2, #0
-	adds r2, r3, #0
-	bl MoveCoords
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end EventObjectMoveDestCoords
+.section .text.event_object_coord_after_move_dest, "ax", %progbits
 
 	thumb_func_start EventObjectIsMovementOverridden
 EventObjectIsMovementOverridden:

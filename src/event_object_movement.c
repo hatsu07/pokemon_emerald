@@ -9455,3 +9455,69 @@ u8 EventObjectExecSingleMovementAction(
   return 0;
 }
 #endif /* EVENT_OBJECT_MOVEMENT_EXEC_SINGLE_ACTION */
+
+/* BEGIN EVENT_OBJECT_COORD_HELPERS_B3117 */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DEEP_SAND_TRACKS_HELPER)
+typedef unsigned char u8;
+
+extern const u8 gDeepSandTracksSpriteAnimByDirection[];
+
+u8 GroundEffect_DeepSandTracks(u8 direction) {
+  return gDeepSandTracksSpriteAnimByDirection[direction];
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DEEP_SAND_TRACKS_HELPER */
+
+#if defined(EVENT_OBJECT_MOVEMENT_COORD_HELPERS)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectMoveCoordOffset {
+  s16 x;
+  s16 y;
+};
+
+extern const struct EventObjectMoveCoordOffset gMoveCoordOffsetsByDirection[];
+
+void MoveCoords(u8 direction, s16 *x, s16 *y) {
+  *x += gMoveCoordOffsetsByDirection[direction].x;
+  *y += gMoveCoordOffsetsByDirection[direction].y;
+}
+
+void MoveCoordsInMapCoordIncrement(u8 direction, s16 *x, s16 *y) {
+  *x += gMoveCoordOffsetsByDirection[direction].x << 4;
+  *y += gMoveCoordOffsetsByDirection[direction].y << 4;
+}
+
+void MoveCoordsInDirection(u8 direction, s16 *x, s16 *y, s16 deltaX,
+                           s16 deltaY) {
+  if (gMoveCoordOffsetsByDirection[direction].x > 0)
+    *x += deltaX;
+  if (gMoveCoordOffsetsByDirection[direction].x < 0)
+    *x -= deltaX;
+  if (gMoveCoordOffsetsByDirection[direction].y > 0)
+    *y += deltaY;
+  if (gMoveCoordOffsetsByDirection[direction].y < 0)
+    *y -= deltaY;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_COORD_HELPERS */
+
+#if defined(EVENT_OBJECT_MOVEMENT_MOVE_DEST_COORDS)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectMoveDestCoordsStub {
+  u8 filler00[0x10];
+  s16 currentX;
+  s16 currentY;
+};
+
+extern void MoveCoords(u8 direction, s16 *x, s16 *y);
+
+void EventObjectMoveDestCoords(struct EventObjectMoveDestCoordsStub *eventObject,
+                               u8 direction, s16 *x, s16 *y) {
+  *x = eventObject->currentX;
+  *y = eventObject->currentY;
+  MoveCoords(direction, x, y);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_MOVE_DEST_COORDS */
+/* END EVENT_OBJECT_COORD_HELPERS_B3117 */

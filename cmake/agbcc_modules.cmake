@@ -1948,6 +1948,19 @@ add_agbcc_module(CONTEST_LINK_UTIL_MATCHING contest_link_util
         "Task_LinkContest_CommunicateAIMonsEm=180")
 # END MATCHING AGBCC CONTEST LINK UTIL COMPLETE BATCH2104
 
+# BEGIN MATCHING AGBCC EVENT OBJECT COORD HELPERS BATCH3117
+add_agbcc_module(EVENT_OBJECT_GROUND_EFFECT_DEEP_SAND_TRACKS_HELPER event_object_movement_ground_effect_deep_sand_tracks_helper
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DEEP_SAND_TRACKS_HELPER)
+add_agbcc_module(EVENT_OBJECT_COORD_HELPERS event_object_movement_coord_helpers
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_COORD_HELPERS)
+add_agbcc_module(EVENT_OBJECT_MOVE_DEST_COORDS event_object_movement_move_dest_coords
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_MOVE_DEST_COORDS
+    SYMBOL_SIZES
+        "EventObjectMoveDestCoords=32")
+# END MATCHING AGBCC EVENT OBJECT COORD HELPERS BATCH3117
 # BEGIN MATCHING AGBCC EVENT_OBJECT DIRECTION_ACTIONS BATCH439
 add_agbcc_module(EVENT_OBJECT_DIRECTION_ACTIONS event_object_movement_direction_actions SOURCE event_object_movement DEFINES EVENT_OBJECT_MOVEMENT_DIRECTION_ACTIONS)
 add_agbcc_module(EVENT_OBJECT_AFTER_CLEAR_HELD event_object_movement_after_clear_held_if_finished
