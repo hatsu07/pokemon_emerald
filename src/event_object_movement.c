@@ -12750,3 +12750,171 @@ u8 MovementType_WalkSequenceRightDownLeftUp_Step1(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_BACK_AND_FORTH)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+#define COLLISION_OUTSIDE_RANGE 1
+
+typedef bool8 (*MovementTypeFunc)(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+extern struct ObjectEvent gObjectEvents[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkBackAndForth[];
+extern u8 sMovementTypeInitialDirections[];
+
+extern void UpdateEventObjectCurrentMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    bool8 (*callback)(struct ObjectEvent *, struct Sprite *));
+extern void ClearEventObjectMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern void SetEventObjectDirection(
+    struct ObjectEvent *objectEvent,
+    u32 direction);
+extern u8 GetOppositeDirection(u8 direction);
+extern u8 GetCollisionInDirection(
+    struct ObjectEvent *objectEvent,
+    u32 direction);
+extern u8 GetWalkNormalMovementAction(u32 direction);
+extern u8 GetWalkInPlaceNormalMovementAction(u32 direction);
+extern void EventObjectSetSingleMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 movementActionId);
+extern bool8 EventObjectExecSingleMovementAction(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+bool8 MovementType_WalkBackAndForth_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkBackAndForth(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkBackAndForth_Dispatch);
+}
+
+bool8 MovementType_WalkBackAndForth_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkBackAndForth[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+bool8 MovementType_WalkBackAndForth_Step0(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    ClearEventObjectMovement(objectEvent, sprite);
+    sprite->data[1] = 1;
+    return TRUE;
+}
+
+bool8 MovementType_WalkBackAndForth_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 direction;
+
+    direction =
+        sMovementTypeInitialDirections[objectEvent->movementType];
+    if (objectEvent->directionSequenceIndex)
+        direction = GetOppositeDirection(direction);
+    SetEventObjectDirection(objectEvent, direction);
+    sprite->data[1] = 2;
+    return TRUE;
+}
+
+bool8 MovementType_WalkBackAndForth_Step2(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    bool8 collision;
+    u8 movementActionId;
+
+    if (
+        objectEvent->directionSequenceIndex
+        && objectEvent->initialX == objectEvent->currentX
+        && objectEvent->initialY == objectEvent->currentY
+    )
+    {
+        objectEvent->directionSequenceIndex = 0;
+        SetEventObjectDirection(
+            objectEvent,
+            GetOppositeDirection(objectEvent->movementDirection));
+    }
+
+    collision =
+        GetCollisionInDirection(
+            objectEvent,
+            objectEvent->movementDirection);
+    movementActionId =
+        GetWalkNormalMovementAction(objectEvent->movementDirection);
+
+    if (collision == COLLISION_OUTSIDE_RANGE)
+    {
+        objectEvent->directionSequenceIndex++;
+        SetEventObjectDirection(
+            objectEvent,
+            GetOppositeDirection(objectEvent->movementDirection));
+        movementActionId =
+            GetWalkNormalMovementAction(objectEvent->movementDirection);
+        collision =
+            GetCollisionInDirection(
+                objectEvent,
+                objectEvent->movementDirection);
+    }
+
+    if (collision)
+        movementActionId =
+            GetWalkInPlaceNormalMovementAction(objectEvent->facingDirection);
+
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        movementActionId);
+    objectEvent->singleMovementActive = TRUE;
+    sprite->data[1] = 3;
+    return TRUE;
+}
+
+bool8 MovementType_WalkBackAndForth_Step3(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (EventObjectExecSingleMovementAction(objectEvent, sprite))
+    {
+        objectEvent->singleMovementActive = FALSE;
+        sprite->data[1] = 1;
+    }
+    return FALSE;
+}
+#endif
+
