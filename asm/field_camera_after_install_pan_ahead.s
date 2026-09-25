@@ -1,7 +1,9 @@
+.set FIELD_CAMERA_SKIP_UPDATE_PANNING, 1
 .include "asm/macros.inc"
 .include "constants/constants.inc"
 .text
 .syntax unified
+	.ifndef FIELD_CAMERA_SKIP_UPDATE_PANNING
 	thumb_func_start UpdateCameraPanning
 UpdateCameraPanning:
 	push {lr}
@@ -37,6 +39,7 @@ _08089CB8: .4byte gSpriteCoordOffsetY
 _08089CBC: .4byte gTotalCameraPixelOffsetY
 _08089CC0: .4byte sFieldCameraWork3
 	thumb_func_end UpdateCameraPanning
+	.endif @ FIELD_CAMERA_SKIP_UPDATE_PANNING
 
 	thumb_func_start CameraPanningCB_PanAhead
 CameraPanningCB_PanAhead:

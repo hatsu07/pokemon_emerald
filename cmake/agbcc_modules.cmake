@@ -1884,6 +1884,11 @@ add_agbcc_module(FIELD_CAMERA_INSTALL_PAN_AHEAD field_camera_install_pan_ahead
         "InstallCameraPanAheadCallback=48"
 )
 
+add_agbcc_module(FIELD_CAMERA_UPDATE_PANNING field_camera_update_panning
+    SYMBOL_SIZES
+        "UpdateCameraPanning=68"
+)
+
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER FIRST_NONNULL_ELSE_SECOND BATCH433
 
 # END MATCHING AGBCC MYSTERY GIFT SERVER FIRST_NONNULL_ELSE_SECOND BATCH433

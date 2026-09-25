@@ -582,6 +582,7 @@ string(CONCAT FIELD_CAMERA_OFFSET_NEW_PLACEMENT
     "        ${C_BUILD_DIR}/field_camera_set_panning.o(.text);\n"
     "        ${ASM_BUILD_DIR}/field_camera_after_set_panning.o(.text);\n"
     "        ${C_BUILD_DIR}/field_camera_install_pan_ahead.o(.text);\n"
+    "        ${C_BUILD_DIR}/field_camera_update_panning.o(.text);\n"
     "        ${ASM_BUILD_DIR}/field_camera_after_install_pan_ahead.o(.text);")
 replace_linker_text_placement(
     field_camera
