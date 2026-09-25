@@ -463,9 +463,9 @@ gCopyPlayerMovementFuncs: @ 0x084E5EB8
 	.4byte CopyablePlayerMovement_GoSpeed1
 	.4byte CopyablePlayerMovement_GoSpeed2
 	.4byte CopyablePlayerMovement_Slide
-	.4byte cph_IM_DIFFERENT
-	.4byte CopyablePlayerMovement_GoSpeed4
+	.4byte CopyablePlayerMovement_JumpInPlace
 	.4byte CopyablePlayerMovement_Jump
+	.4byte CopyablePlayerMovement_Jump2
 	.4byte CopyablePlayerMovement_None
 	.4byte CopyablePlayerMovement_None
     .globl gMovementTypeFuncs_CopyPlayerInGrass
