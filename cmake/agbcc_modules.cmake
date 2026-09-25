@@ -2033,6 +2033,19 @@ add_agbcc_module(EVENT_OBJECT_CHECK_HELD_MOVEMENT_STATUS event_object_movement_c
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_CHECK_HELD_MOVEMENT_STATUS)
 # END MATCHING AGBCC EVENT OBJECT HELD MOVEMENT BATCH3139
+# BEGIN MATCHING AGBCC EVENT OBJECT FINAL ANIMATION TRIO B3142
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_get_step_anim_table
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_GET_STEP_ANIM_TABLE)
+add_agbcc_module(EVENT_OBJECT_NPC_APPLY_ANIM_LOOPING event_object_movement_npc_apply_anim_looping
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_NPC_APPLY_ANIM_LOOPING)
+add_agbcc_module(EVENT_OBJECT_OBJ_NPC_ANIMATION_STEP event_object_movement_obj_npc_animation_step
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_OBJ_NPC_ANIMATION_STEP
+    SYMBOL_SIZES
+        "obj_npc_animation_step=64")
+# END MATCHING AGBCC EVENT OBJECT FINAL ANIMATION TRIO B3142
 # BEGIN MATCHING AGBCC EVENT OBJECT COORD HELPERS BATCH3117
 add_agbcc_module(EVENT_OBJECT_GROUND_EFFECT_DEEP_SAND_TRACKS_HELPER event_object_movement_ground_effect_deep_sand_tracks_helper
     SOURCE event_object_movement

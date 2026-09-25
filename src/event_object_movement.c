@@ -10239,3 +10239,148 @@ u8 EventObjectCheckHeldMovementStatus(struct ObjectEvent *objectEvent)
 }
 #endif /* EVENT_OBJECT_MOVEMENT_CHECK_HELD_MOVEMENT_STATUS */
 /* END EVENT_OBJECT_HELD_MOVEMENT_B3139 */
+
+/* BEGIN EVENT_OBJECT_FINAL_ANIMATION_TRIO_B3142 */
+#if defined(EVENT_OBJECT_MOVEMENT_GET_STEP_ANIM_TABLE)
+typedef unsigned char u8;
+
+union AnimCmd;
+
+struct StepAnimTable
+{
+    const union AnimCmd *const *anims;
+    u8 animPos[4];
+};
+
+extern const struct StepAnimTable gObjectEventStepAnimTables[];
+
+const struct StepAnimTable *GetStepAnimTable(
+    const union AnimCmd *const *anims)
+{
+    const struct StepAnimTable *stepTable;
+
+    for (stepTable = gObjectEventStepAnimTables;
+         stepTable->anims != 0;
+         stepTable++)
+    {
+        if (stepTable->anims == anims)
+            return stepTable;
+    }
+
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GET_STEP_ANIM_TABLE */
+
+#if defined(EVENT_OBJECT_MOVEMENT_NPC_APPLY_ANIM_LOOPING)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+struct StepAnimTable
+{
+    const union AnimCmd *const *anims;
+    u8 animPos[4];
+};
+
+extern const struct StepAnimTable *GetStepAnimTable(
+    const union AnimCmd *const *anims);
+extern void SeekSpriteAnim(struct Sprite *sprite, u8 animCmdIndex);
+
+void npc_apply_anim_looping(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 animNum)
+{
+    const struct StepAnimTable *stepTable;
+
+    if (!objectEvent->inanimate)
+    {
+        sprite->animNum = animNum;
+        stepTable = GetStepAnimTable(sprite->anims);
+
+        if (stepTable != 0)
+        {
+            if (sprite->animCmdIndex == stepTable->animPos[0])
+                sprite->animCmdIndex = stepTable->animPos[3];
+            else if (sprite->animCmdIndex == stepTable->animPos[1])
+                sprite->animCmdIndex = stepTable->animPos[2];
+        }
+
+        SeekSpriteAnim(sprite, sprite->animCmdIndex);
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_NPC_APPLY_ANIM_LOOPING */
+
+#if defined(EVENT_OBJECT_MOVEMENT_OBJ_NPC_ANIMATION_STEP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+struct StepAnimTable
+{
+    const union AnimCmd *const *anims;
+    u8 animPos[4];
+};
+
+extern const struct StepAnimTable *GetStepAnimTable(
+    const union AnimCmd *const *anims);
+extern void SeekSpriteAnim(struct Sprite *sprite, u8 animCmdIndex);
+
+void obj_npc_animation_step(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 animNum)
+{
+    const struct StepAnimTable *stepTable;
+
+    if (!objectEvent->inanimate)
+    {
+        u8 animPos;
+
+        sprite->animNum = animNum;
+        stepTable = GetStepAnimTable(sprite->anims);
+
+        if (stepTable != 0)
+        {
+            animPos = stepTable->animPos[1];
+            if (sprite->animCmdIndex <= stepTable->animPos[0])
+                animPos = stepTable->animPos[0];
+
+            SeekSpriteAnim(sprite, animPos);
+        }
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_OBJ_NPC_ANIMATION_STEP */
+/* END EVENT_OBJECT_FINAL_ANIMATION_TRIO_B3142 */
