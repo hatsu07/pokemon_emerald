@@ -2706,3 +2706,7 @@ add_agbcc_module(STARTER_CHOOSE_C_OWNER starter_choose
         "StarterPokemonSpriteCallback=64"
 )
 # END STARTER_CHOOSE_C_OWNER
+
+# BEGIN CONTEST_LINK_C_OWNER
+add_agbcc_module(CONTEST_LINK_C_OWNER contest_link)
+# END CONTEST_LINK_C_OWNER

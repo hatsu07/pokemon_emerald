@@ -1439,3 +1439,10 @@ replace_linker_text_placement(
     "${C_BUILD_DIR}/starter_choose.o(.text);"
     "Starter choose C owner")
 # END STARTER_CHOOSE_C_OWNER
+
+# BEGIN CONTEST_LINK_C_OWNER
+replace_linker_text_placement(
+    contest_link
+    "${C_BUILD_DIR}/contest_link.o(.text);"
+    "Contest link C owner")
+# END CONTEST_LINK_C_OWNER

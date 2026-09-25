@@ -1,0 +1,723 @@
+#include "core/task.h"
+#include "pokemon/pokemon_compat.h"
+
+
+struct ContestPokemon {
+  u8 raw00[0x2C];
+  u8 highestRank;
+  u8 gameCleared;
+  u8 raw2E[0x12];
+};
+
+typedef char AssertTaskSize[(sizeof(struct Task) == 0x28) ? 1 : -1];
+typedef char
+    AssertTaskDataOffset[(((u32) & ((struct Task *)0)->data) == 0x08) ? 1 : -1];
+typedef char AssertPokemonSize[(sizeof(struct PokemonCompat) == 0x64) ? 1 : -1];
+typedef char
+    AssertContestPokemonSize[(sizeof(struct ContestPokemon) == 0x40) ? 1 : -1];
+typedef char AssertContestHighestRankOffset
+    [(((u32) & ((struct ContestPokemon *)0)->highestRank) == 0x2C) ? 1 : -1];
+typedef char AssertContestGameClearedOffset
+    [(((u32) & ((struct ContestPokemon *)0)->gameCleared) == 0x2D) ? 1 : -1];
+
+
+#define CONTESTANT_COUNT 4
+#define CONTEST_CATEGORY_COOL 0
+#define CONTEST_CATEGORY_BEAUTY 1
+#define CONTEST_CATEGORY_CUTE 2
+#define CONTEST_CATEGORY_SMART 3
+#define CONTEST_CATEGORY_TOUGH 4
+
+#define MON_DATA_COOL_RIBBON 0x32
+#define MON_DATA_BEAUTY_RIBBON 0x33
+#define MON_DATA_CUTE_RIBBON 0x34
+#define MON_DATA_SMART_RIBBON 0x35
+#define MON_DATA_TOUGH_RIBBON 0x36
+
+#define FLAG_SYS_GAME_CLEAR 0x864
+
+extern struct PokemonCompat gPlayerParty[];
+extern struct ContestPokemon gContestMons[];
+extern u8 gContestMonPartyIndex;
+extern u8 gContestPlayerMonIndex;
+extern u8 gHighestRibbonRank;
+extern u8 gNumLinkContestPlayers;
+extern u16 gSpecialVar_0x8004;
+extern u16 gSpecialVar_ContestCategory;
+extern u8 gContestLinkLeaderIndex;
+extern u32 gRngValue;
+extern u32 sTaskWork8;
+extern u16 gBlockRecvBuffer[4][0x80];
+
+extern void SetTaskFuncWithFollowupFunc(u8, TaskFunc, TaskFunc);
+extern void SwitchTaskToFollowupFunc(u8);
+extern u8 GetMultiplayerId(void);
+extern bool8 IsLinkTaskFinished(void);
+extern u32 LinkContest_TryLinkStandby(s16 *);
+extern u32 LinkContest_SendBlock(void *, u16);
+extern bool8 LinkContest_GetBlockReceived(u8);
+extern bool8 LinkContest_GetBlockReceivedFromAllPlayers(void);
+extern u8 LinkContest_GetLeaderIndex(u8 *);
+extern void SetLinkAIContestants(u8, u8, u32);
+extern void CalculateRound1Points(u8);
+extern void SortContestants(bool8);
+extern u32 GetMonData(struct PokemonCompat *, s32);
+extern bool8 FlagGet(u16);
+
+extern void *memcpy(void *, const void *, unsigned long);
+extern void *memset(void *, int, unsigned long);
+
+void Task_LinkContest_CommunicateMonsEm(u8 taskId);
+void Task_LinkContest_CommunicateRngEm(u8 taskId);
+void Task_LinkContest_StartCommunicateLeaderIdsEm(u8 taskId);
+void Task_LinkContest_CommunicateLeaderIdsEm(u8 taskId);
+void Task_LinkContest_StartCommunicateCategoryEm(u8 taskId);
+void Task_LinkContest_CommunicateCategoryEm(u8 taskId);
+void Task_LinkContest_SetUpContestEm(u8 taskId);
+void Task_LinkContest_CommunicateAIMonsEm(u8 taskId);
+void Task_LinkContest_CalculateRound1Em(u8 taskId);
+void Task_LinkContest_CalculateTurnOrderEm(u8 taskId);
+
+void Task_LinkContest_StartCommunicateRngEm(u8 taskId);
+void Task_LinkContest_CommunicateRound1Points(u8 taskId);
+void Task_LinkContest_CommunicateRngJP(u8 taskId);
+void Task_LinkContest_FinalizeConnection(u8 taskId);
+
+#define tCategory data[9]
+
+
+#include "contest_link.h"
+
+struct LinkPlayerCompat
+{
+    u16 version;
+    u8 raw02[0x18];
+    u16 language;
+};
+
+extern u8 sLinkWork37;
+extern u8 gDecompressionBuffer[];
+extern u8 gBlockSendBuffer[];
+extern u8 gLinkContestFlags;
+extern u8 gWirelessCommType;
+extern struct LinkPlayerCompat gLinkPlayers[];
+
+extern u8 bitmask_all_link_players_but_self(void);
+extern bool8 SendBlock(u8, const void *, u16);
+extern u8 GetBlockReceivedStatus(void);
+extern void ResetBlockReceivedFlags(void);
+extern void ResetBlockReceivedFlag(u8);
+extern u8 GetLinkPlayerCount(void);
+extern u8 GetLinkPlayerCountAsBitFlags(void);
+extern void SetLinkStandbyCallback(void);
+extern bool8 SendBlockRequest(u8);
+
+extern s16 gContestMonRound1Points[4];
+
+
+struct ContestantStatusLinkCompat
+{
+    u8 raw00[6];
+    u16 currMove;
+    u8 raw08[20];
+};
+
+struct ContestAppealMoveResultsLinkCompat
+{
+    u8 raw00[20];
+};
+
+struct ContestExcitementLinkCompat
+{
+    u8 raw00[4];
+};
+
+struct ContestResourcesLinkCompat
+{
+    void *contest;
+    struct ContestantStatusLinkCompat *status;
+    struct ContestAppealMoveResultsLinkCompat *appealResults;
+    void *aiData;
+    struct ContestExcitementLinkCompat *excitement;
+};
+
+typedef char AssertContestantStatusLinkCompatSize[(sizeof(struct ContestantStatusLinkCompat) == 28) ? 1 : -1];
+typedef char AssertContestantStatusCurrMoveOffset[(((u32)&((struct ContestantStatusLinkCompat *)0)->currMove) == 6) ? 1 : -1];
+typedef char AssertContestAppealMoveResultsLinkCompatSize[(sizeof(struct ContestAppealMoveResultsLinkCompat) == 20) ? 1 : -1];
+typedef char AssertContestExcitementLinkCompatSize[(sizeof(struct ContestExcitementLinkCompat) == 4) ? 1 : -1];
+typedef char AssertContestResourcesStatusOffset[(((u32)&((struct ContestResourcesLinkCompat *)0)->status) == 4) ? 1 : -1];
+typedef char AssertContestResourcesAppealOffset[(((u32)&((struct ContestResourcesLinkCompat *)0)->appealResults) == 8) ? 1 : -1];
+typedef char AssertContestResourcesExcitementOffset[(((u32)&((struct ContestResourcesLinkCompat *)0)->excitement) == 16) ? 1 : -1];
+
+extern struct ContestResourcesLinkCompat *gContestResources;
+extern s16 gContestMonTotalPoints[4];
+extern s16 gContestMonAppealPointTotals[4];
+extern s16 gContestMonRound2Points[4];
+extern u8 gContestFinalStandings[4];
+extern u8 gContestantTurnOrder[4];
+
+
+#undef tState
+#undef tDelayTimer
+#undef tCategories
+#undef tLeaderIds
+#undef tCategory
+#undef tTimer
+#undef tStandbyState
+#undef eContestantStatus
+
+#define tState         data[0]
+#define tDelayTimer    data[1]
+#define tCategories(i) data[(i) + 1]
+#define tLeaderIds(i)  data[(i) + 5]
+#define tCategory      data[9]
+#define tTimer         data[11]
+#define tStandbyState  data[12]
+
+#define eContestantStatus (gContestResources->status)
+
+void Task_LinkContest_StartInitFlags(u8);
+void Task_LinkContest_InitFlags(u8);
+
+
+u32 LinkContest_SendBlock(void *src, u16 size)
+{
+    memcpy(gDecompressionBuffer, src, size);
+    if (SendBlock(bitmask_all_link_players_but_self(), gDecompressionBuffer, size))
+        return TRUE;
+    else
+        return FALSE;
+}
+
+bool8 LinkContest_GetBlockReceived(u8 flag)
+{
+    u8 mask = (1 << flag);
+
+    if (!(GetBlockReceivedStatus() & mask))
+        return FALSE;
+    else
+    {
+        ResetBlockReceivedFlag(flag);
+        return TRUE;
+    }
+}
+
+bool8 LinkContest_GetBlockReceivedFromAllPlayers(void)
+{
+    if (GetBlockReceivedStatus() == GetLinkPlayerCountAsBitFlags())
+    {
+        ResetBlockReceivedFlags();
+        return TRUE;
+    }
+    else
+        return FALSE;
+}
+
+void Task_LinkContest_Init(u8 taskId)
+{
+    u8 i;
+
+    for (i = 0; i < 4; i++)
+        gBlockRecvBuffer[i][0] = 0xFF;
+
+    gTasks[taskId].tState = 0;
+    gTasks[taskId].func = Task_LinkContest_StartInitFlags;
+}
+
+void Task_LinkContest_StartInitFlags(u8 taskId)
+{
+    gTasks[taskId].func = Task_LinkContest_InitFlags;
+}
+
+void Task_LinkContest_InitFlags(u8 taskId)
+{
+    int i;
+
+    if (!sLinkWork37)
+        return;
+
+    gContestPlayerMonIndex = GetMultiplayerId();
+    gNumLinkContestPlayers = GetLinkPlayerCount();
+    gLinkContestFlags = 1;
+    if (gWirelessCommType == 1)
+        gLinkContestFlags = 3;
+
+    for (i = 0; i < gNumLinkContestPlayers && (u32)(gLinkPlayers[i].version & 0xFF) - 1 > 1; i++)
+        ;
+
+    if (i < gNumLinkContestPlayers)
+        gLinkContestFlags |= 4;
+
+    SwitchTaskToFollowupFunc(taskId);
+}
+
+u32 LinkContest_TryLinkStandby(s16 *state)
+{
+    if (gLinkContestFlags & 4)
+        return TRUE;
+
+    switch (*state)
+    {
+    case 0:
+        if (IsLinkTaskFinished())
+        {
+            SetLinkStandbyCallback();
+            (*state)++;
+        }
+        return FALSE;
+    case 1:
+        (*state)++;
+        return FALSE;
+    default:
+        if (IsLinkTaskFinished() != TRUE)
+            return FALSE;
+        else
+            return TRUE;
+    }
+}
+
+void Task_LinkContest_CommunicateMonsRS(u8 taskId)
+{
+    int i;
+
+    if (!LinkContest_TryLinkStandby(&gTasks[taskId].tStandbyState))
+        return;
+
+    switch (gTasks[taskId].tState)
+    {
+    case 0:
+        if (GetMultiplayerId() == 0)
+        {
+            if (IsLinkTaskFinished())
+            {
+                memcpy(gBlockSendBuffer, &gContestMons[gContestPlayerMonIndex], sizeof(struct ContestPokemon));
+                gTasks[taskId].tState = 10;
+            }
+        }
+        else
+        {
+            memcpy(gBlockSendBuffer, &gContestMons[gContestPlayerMonIndex], sizeof(struct ContestPokemon));
+            gTasks[taskId].tState = 1;
+        }
+        break;
+    case 1:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            for (i = 0; i < gNumLinkContestPlayers; i++)
+            {
+                memcpy(&gContestMons[i], gBlockRecvBuffer[i], sizeof(struct ContestPokemon));
+
+            }
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 10:
+        if (++gTasks[taskId].tTimer > 300)
+        {
+            SendBlockRequest(2);
+            gTasks[taskId].tState = 1;
+        }
+        break;
+    default:
+        gTasks[taskId].tState = 0;
+        gTasks[taskId].tTimer = 0;
+        gTasks[taskId].tStandbyState = 0;
+        SwitchTaskToFollowupFunc(taskId);
+        break;
+    }
+}
+
+void Task_LinkContest_CommunicateRngRS(u8 taskId)
+{
+    switch (gTasks[taskId].tState)
+    {
+    case 0:
+        if (GetMultiplayerId() == 0)
+        {
+            if (IsLinkTaskFinished() && LinkContest_SendBlock(&gRngValue, sizeof(gRngValue)) == TRUE)
+                gTasks[taskId].tState++;
+        }
+        else
+        {
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 1:
+        if (LinkContest_GetBlockReceived(0))
+        {
+            memcpy(&gRngValue, gBlockRecvBuffer[0], sizeof(gRngValue));
+            memcpy(&sTaskWork8, gBlockRecvBuffer[0], sizeof(sTaskWork8));
+            gTasks[taskId].tState++;
+        }
+        break;
+    default:
+        gTasks[taskId].tState = 0;
+        SwitchTaskToFollowupFunc(taskId);
+        break;
+    }
+}
+
+void Task_LinkContest_CommunicateCategoryRS(u8 taskId)
+{
+    int i;
+
+    if (!LinkContest_TryLinkStandby(&gTasks[taskId].tStandbyState))
+        return;
+
+    switch (gTasks[taskId].tState)
+    {
+    case 0:
+        gBlockSendBuffer[0] = gTasks[taskId].tCategory;
+        if (GetMultiplayerId() == 0)
+        {
+            if (IsLinkTaskFinished())
+                gTasks[taskId].tState = 10;
+        }
+        else
+        {
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 1:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            for (i = 0; i < gNumLinkContestPlayers; i++)
+                gTasks[taskId].tCategories(i) = gBlockRecvBuffer[i][0];
+
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 10:
+        if (++gTasks[taskId].tTimer > 10)
+        {
+            SendBlockRequest(2);
+            gTasks[taskId].tState = 1;
+        }
+        break;
+    default:
+        gTasks[taskId].tState = 0;
+        gTasks[taskId].tTimer = 0;
+        gTasks[taskId].tStandbyState = 0;
+        SwitchTaskToFollowupFunc(taskId);
+        break;
+    }
+}
+
+void Task_LinkContest_CommunicateMonIdxs(u8 taskId)
+{
+    switch (gTasks[taskId].tState)
+    {
+    case 0:
+        if (IsLinkTaskFinished())
+        {
+            if (LinkContest_SendBlock(&gContestPlayerMonIndex, sizeof(gContestPlayerMonIndex)) == TRUE)
+                gTasks[taskId].tState++;
+        }
+        break;
+    case 1:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+            gTasks[taskId].tState++;
+        break;
+    default:
+        gTasks[taskId].tState = 0;
+        SwitchTaskToFollowupFunc(taskId);
+        break;
+    }
+}
+
+void Task_LinkContest_CommunicateMoveSelections(u8 taskId)
+{
+    int i;
+
+    switch (gTasks[taskId].tState)
+    {
+    case 0:
+        if (IsLinkTaskFinished())
+        {
+            if (LinkContest_SendBlock(&eContestantStatus[gContestPlayerMonIndex].currMove,
+                                      sizeof(eContestantStatus[gContestPlayerMonIndex].currMove)) == TRUE)
+                gTasks[taskId].tState++;
+        }
+        break;
+    case 1:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            for (i = 0; i < gNumLinkContestPlayers; i++)
+                eContestantStatus[i].currMove = gBlockRecvBuffer[i][0];
+
+            gTasks[taskId].tState++;
+        }
+        break;
+    default:
+        gTasks[taskId].tState = 0;
+        SwitchTaskToFollowupFunc(taskId);
+        break;
+    }
+}
+
+void Task_LinkContest_CommunicateFinalStandings(u8 taskId)
+{
+    switch (gTasks[taskId].tState)
+    {
+    case 0:
+        if (IsLinkTaskFinished())
+        {
+            if (LinkContest_SendBlock(gContestMonTotalPoints, sizeof(gContestMonTotalPoints)) == 1)
+                gTasks[taskId].tState++;
+        }
+        break;
+    case 1:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            memcpy(gContestMonTotalPoints, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof(gContestMonTotalPoints));
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 2:
+    case 5:
+    case 8:
+    case 11:
+        if (gTasks[taskId].tDelayTimer++ > 10)
+        {
+            gTasks[taskId].tDelayTimer = 0;
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 3:
+        if (IsLinkTaskFinished())
+        {
+            if (LinkContest_SendBlock(gContestMonAppealPointTotals, sizeof(gContestMonAppealPointTotals)) == 1)
+                gTasks[taskId].tState++;
+        }
+        break;
+    case 4:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            memcpy(gContestMonAppealPointTotals, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof(gContestMonAppealPointTotals));
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 6:
+        if (IsLinkTaskFinished())
+        {
+            if (LinkContest_SendBlock(gContestMonRound2Points, sizeof(gContestMonRound2Points)) == 1)
+                gTasks[taskId].tState++;
+        }
+        break;
+    case 7:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            memcpy(gContestMonRound2Points, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof(gContestMonRound2Points));
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 9:
+        if (IsLinkTaskFinished())
+        {
+            if (LinkContest_SendBlock(gContestFinalStandings, sizeof(gContestFinalStandings)) == 1)
+                gTasks[taskId].tState++;
+        }
+        break;
+    case 10:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            memcpy(gContestFinalStandings, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof(gContestFinalStandings));
+            gTasks[taskId].tState++;
+        }
+        break;
+    default:
+        gTasks[taskId].tState = 0;
+        SwitchTaskToFollowupFunc(taskId);
+        break;
+    }
+}
+
+void Task_LinkContest_CommunicateAppealsState(u8 taskId)
+{
+    switch (gTasks[taskId].tState)
+    {
+    case 0:
+        if (IsLinkTaskFinished())
+        {
+            if (LinkContest_SendBlock(eContestantStatus, 4 * sizeof(struct ContestantStatusLinkCompat)) == 1)
+                gTasks[taskId].tState++;
+        }
+        break;
+    case 1:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            memcpy(eContestantStatus, gBlockRecvBuffer[gContestLinkLeaderIndex],
+                   4 * sizeof(struct ContestantStatusLinkCompat));
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 2:
+    case 5:
+    case 8:
+    case 11:
+        if (gTasks[taskId].tDelayTimer++ > 10)
+        {
+            gTasks[taskId].tDelayTimer = 0;
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 3:
+        if (IsLinkTaskFinished())
+        {
+            if (LinkContest_SendBlock(gContestResources->appealResults,
+                                      sizeof(struct ContestAppealMoveResultsLinkCompat)) == 1)
+                gTasks[taskId].tState++;
+        }
+        break;
+    case 4:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            memcpy(gContestResources->appealResults, gBlockRecvBuffer[gContestLinkLeaderIndex],
+                   sizeof(struct ContestAppealMoveResultsLinkCompat));
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 6:
+        if (IsLinkTaskFinished())
+        {
+            if (LinkContest_SendBlock(gContestResources->excitement,
+                                      sizeof(struct ContestExcitementLinkCompat)) == 1)
+                gTasks[taskId].tState++;
+        }
+        break;
+    case 7:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            memcpy(gContestResources->excitement, gBlockRecvBuffer[gContestLinkLeaderIndex],
+                   sizeof(struct ContestExcitementLinkCompat));
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 9:
+        if (IsLinkTaskFinished())
+        {
+            if (LinkContest_SendBlock(gContestantTurnOrder, sizeof(gContestantTurnOrder)) == 1)
+                gTasks[taskId].tState++;
+        }
+        break;
+    case 10:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            memcpy(gContestantTurnOrder, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof(gContestantTurnOrder));
+            gTasks[taskId].tState++;
+        }
+        break;
+    default:
+        gTasks[taskId].tState = 0;
+        SwitchTaskToFollowupFunc(taskId);
+        break;
+    }
+}
+
+void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId)
+{
+    int i;
+
+    if (!LinkContest_TryLinkStandby(&gTasks[taskId].tStandbyState))
+        return;
+
+    switch (gTasks[taskId].tState)
+    {
+    case 0:
+        gBlockSendBuffer[0] = 0x6E;
+        if (GetMultiplayerId() == 0)
+        {
+            if (IsLinkTaskFinished())
+                gTasks[taskId].tState = 10;
+        }
+        else
+        {
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 1:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            for (i = 0; i < 4; i++)
+                gTasks[taskId].tLeaderIds(i) = gBlockRecvBuffer[i][0];
+
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 10:
+        if (++gTasks[taskId].tTimer > 10)
+        {
+            SendBlockRequest(2);
+            gTasks[taskId].tState = 1;
+        }
+        break;
+    default:
+        gTasks[taskId].tState = 0;
+        gTasks[taskId].tTimer = 0;
+        gTasks[taskId].tStandbyState = 0;
+        SwitchTaskToFollowupFunc(taskId);
+        break;
+    }
+}
+
+void Task_LinkContest_CommunicateRound1Points(u8 taskId)
+{
+    if (!LinkContest_TryLinkStandby(&gTasks[taskId].tStandbyState))
+        return;
+
+    switch (gTasks[taskId].tState)
+    {
+    case 0:
+        if (IsLinkTaskFinished())
+        {
+            if (LinkContest_SendBlock(gContestMonRound1Points, sizeof(gContestMonRound1Points)) == 1)
+                gTasks[taskId].tState++;
+        }
+        break;
+    case 1:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            memcpy(gContestMonRound1Points,
+                   gBlockRecvBuffer[gContestLinkLeaderIndex],
+                   sizeof(gContestMonRound1Points));
+            gTasks[taskId].tState++;
+        }
+        break;
+    default:
+        gTasks[taskId].tState = 0;
+        gTasks[taskId].tStandbyState = 0;
+        SwitchTaskToFollowupFunc(taskId);
+        break;
+    }
+}
+
+void Task_LinkContest_CommunicateRngJP(u8 taskId)
+{
+    if (!LinkContest_TryLinkStandby(&gTasks[taskId].tStandbyState))
+        return;
+
+    switch (gTasks[taskId].tState)
+    {
+    case 0:
+        if (IsLinkTaskFinished())
+        {
+            if (LinkContest_SendBlock(gContestantTurnOrder, sizeof(gContestantTurnOrder)) == 1)
+                gTasks[taskId].tState++;
+        }
+        break;
+    case 1:
+        if (LinkContest_GetBlockReceivedFromAllPlayers())
+        {
+            memcpy(gContestantTurnOrder,
+                   gBlockRecvBuffer[gContestLinkLeaderIndex],
+                   sizeof(gContestantTurnOrder));
+            gTasks[taskId].tState++;
+        }
+        break;
+    default:
+        gTasks[taskId].tState = 0;
+        gTasks[taskId].tStandbyState = 0;
+        SwitchTaskToFollowupFunc(taskId);
+        break;
+    }
+}
