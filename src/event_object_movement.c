@@ -11593,3 +11593,1160 @@ bool8 MovementType_CopyPlayer_Step2(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SEQUENCE_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+#define COLLISION_OUTSIDE_RANGE 1
+
+typedef bool8 (*MovementTypeFunc)(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+extern struct ObjectEvent gObjectEvents[];
+
+extern void UpdateEventObjectCurrentMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    bool8 (*callback)(struct ObjectEvent *, struct Sprite *));
+extern void ClearEventObjectMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern void SetEventObjectDirection(
+    struct ObjectEvent *objectEvent,
+    u32 direction);
+extern u8 GetWalkNormalMovementAction(u32 direction);
+extern u8 GetCollisionInDirection(
+    struct ObjectEvent *objectEvent,
+    u32 direction);
+extern u8 GetWalkInPlaceNormalMovementAction(u32 direction);
+extern void EventObjectSetSingleMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 movementActionId);
+extern bool8 EventObjectExecSingleMovementAction(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern void *memcpy(void *dest, const void *src, unsigned long n);
+
+bool8 MovementType_WalkSequence_Step0(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    ClearEventObjectMovement(objectEvent, sprite);
+    sprite->data[1] = 1;
+    return TRUE;
+}
+
+bool8 MoveNextDirectionInSequence(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 *route)
+{
+    u8 collision;
+    u8 movementActionId;
+
+    if (
+        objectEvent->directionSequenceIndex == 3
+        && objectEvent->initialX == objectEvent->currentX
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 0;
+
+    SetEventObjectDirection(
+        objectEvent,
+        route[objectEvent->directionSequenceIndex]);
+    movementActionId =
+        GetWalkNormalMovementAction(objectEvent->movementDirection);
+    collision =
+        GetCollisionInDirection(objectEvent, objectEvent->movementDirection);
+
+    if (collision == COLLISION_OUTSIDE_RANGE)
+    {
+        objectEvent->directionSequenceIndex++;
+        SetEventObjectDirection(
+            objectEvent,
+            route[objectEvent->directionSequenceIndex]);
+        movementActionId =
+            GetWalkNormalMovementAction(objectEvent->movementDirection);
+        collision =
+            GetCollisionInDirection(
+                objectEvent,
+                objectEvent->movementDirection);
+    }
+
+    if (collision)
+        movementActionId =
+            GetWalkInPlaceNormalMovementAction(objectEvent->facingDirection);
+
+    EventObjectSetSingleMovement(objectEvent, sprite, movementActionId);
+    objectEvent->singleMovementActive = TRUE;
+    sprite->data[1] = 2;
+    return TRUE;
+}
+
+bool8 MovementType_WalkSequence_Step2(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (EventObjectExecSingleMovementAction(objectEvent, sprite))
+    {
+        objectEvent->singleMovementActive = FALSE;
+        sprite->data[1] = 1;
+    }
+    return FALSE;
+}
+
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceUpRightLeftDown[];
+extern u8 sMovementDirections_WalkSequenceUpRightLeftDown[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceRightLeftDownUp[];
+extern u8 sMovementDirections_WalkSequenceRightLeftDownUp[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceDownUpRightLeft[];
+extern u8 sMovementDirections_WalkSequenceDownUpRightLeft[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceLeftDownUpRight[];
+extern u8 sMovementDirections_WalkSequenceLeftDownUpRight[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceUpLeftRightDown[];
+extern u8 sMovementDirections_WalkSequenceUpLeftRightDown[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceLeftRightDownUp[];
+extern u8 sMovementDirections_WalkSequenceLeftRightDownUp[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceDownUpLeftRight[];
+extern u8 sMovementDirections_DownUpLeftRight[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceRightDownUpLeft[];
+extern u8 sMovementDirections_WalkSequenceRightDownUpLeft[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceLeftUpDownRight[];
+extern u8 sMovementDirections_WalkSequenceLeftUpDownRight[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceUpDownRightLeft[];
+extern u8 sMovementDirections_WalkSequenceUpDownRightLeft[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceRightLeftUpDown[];
+extern u8 sMovementDirections_WalkSequenceRightLeftUpDown[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceDownRightLeftUp[];
+extern u8 sMovementDirections_WalkSequenceDownRightLeftUp[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceRightUpDownLeft[];
+extern u8 sMovementDirections_WalkSequenceRightUpDownLeft[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceUpDownLeftRight[];
+extern u8 sMovementDirections_WalkSequenceUpDownLeftRight[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceLeftRightUpDown[];
+extern u8 sMovementDirections_WalkSequenceLeftRightUpDown[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceDownLeftRightUp[];
+extern u8 sMovementDirections_WalkSequenceDownLeftRightUp[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceUpLeftDownRight[];
+extern u8 sMovementDirections_WalkSequenceUpLeftDownRight[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceDownRightUpLeft[];
+extern u8 sMovementDirections_WalkSequenceDownRightUpLeft[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceLeftDownRightUp[];
+extern u8 sMovementDirections_WalkSequenceLeftDownRightUp[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceRightUpLeftDown[];
+extern u8 sMovementDirections_WalkSequenceRightUpLeftDown[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceUpRightDownLeft[];
+extern u8 sMovementDirections_WalkSequenceUpRightDownLeft[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceDownLeftUpRight[];
+extern u8 sMovementDirections_WalkSequenceDownLeftUpRight[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceLeftUpRightDown[];
+extern u8 sMovementDirections_WalkSequenceLeftUpRightDown[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSequenceRightDownLeftUp[];
+extern u8 sMovementDirections_WalkSequenceRightDownLeftUp[];
+
+
+bool8 MovementType_WalkSequenceUpRightLeftDown_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceUpRightLeftDown(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceUpRightLeftDown_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceUpRightLeftDown_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceUpRightLeftDown[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceUpRightLeftDown_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceUpRightLeftDown, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialX == objectEvent->currentX
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceRightLeftDownUp_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceRightLeftDownUp(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceRightLeftDownUp_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceRightLeftDownUp_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceRightLeftDownUp[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceRightLeftDownUp_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceRightLeftDownUp, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 1
+        && objectEvent->initialX == objectEvent->currentX
+    )
+        objectEvent->directionSequenceIndex = 2;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceDownUpRightLeft_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceDownUpRightLeft(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceDownUpRightLeft_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceDownUpRightLeft_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceDownUpRightLeft[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceDownUpRightLeft_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceDownUpRightLeft, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 1
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 2;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceLeftDownUpRight_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceLeftDownUpRight(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceLeftDownUpRight_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceLeftDownUpRight_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceLeftDownUpRight[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceLeftDownUpRight_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceLeftDownUpRight, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceUpLeftRightDown_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceUpLeftRightDown(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceUpLeftRightDown_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceUpLeftRightDown_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceUpLeftRightDown[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceUpLeftRightDown_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceUpLeftRightDown, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialX == objectEvent->currentX
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceLeftRightDownUp_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceLeftRightDownUp(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceLeftRightDownUp_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceLeftRightDownUp_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceLeftRightDownUp[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceLeftRightDownUp_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceLeftRightDownUp, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 1
+        && objectEvent->initialX == objectEvent->currentX
+    )
+        objectEvent->directionSequenceIndex = 2;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceDownUpLeftRight_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceDownUpLeftRight(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceDownUpLeftRight_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceDownUpLeftRight_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceDownUpLeftRight[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceDownUpLeftRight_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_DownUpLeftRight, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 1
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 2;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceRightDownUpLeft_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceRightDownUpLeft(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceRightDownUpLeft_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceRightDownUpLeft_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceRightDownUpLeft[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceRightDownUpLeft_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceRightDownUpLeft, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceLeftUpDownRight_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceLeftUpDownRight(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceLeftUpDownRight_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceLeftUpDownRight_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceLeftUpDownRight[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceLeftUpDownRight_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceLeftUpDownRight, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceUpDownRightLeft_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceUpDownRightLeft(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceUpDownRightLeft_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceUpDownRightLeft_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceUpDownRightLeft[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceUpDownRightLeft_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceUpDownRightLeft, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 1
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 2;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceRightLeftUpDown_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceRightLeftUpDown(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceRightLeftUpDown_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceRightLeftUpDown_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceRightLeftUpDown[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceRightLeftUpDown_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceRightLeftUpDown, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 1
+        && objectEvent->initialX == objectEvent->currentX
+    )
+        objectEvent->directionSequenceIndex = 2;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceDownRightLeftUp_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceDownRightLeftUp(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceDownRightLeftUp_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceDownRightLeftUp_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceDownRightLeftUp[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceDownRightLeftUp_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceDownRightLeftUp, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialX == objectEvent->currentX
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceRightUpDownLeft_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceRightUpDownLeft(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceRightUpDownLeft_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceRightUpDownLeft_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceRightUpDownLeft[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceRightUpDownLeft_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceRightUpDownLeft, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceUpDownLeftRight_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceUpDownLeftRight(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceUpDownLeftRight_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceUpDownLeftRight_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceUpDownLeftRight[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceUpDownLeftRight_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceUpDownLeftRight, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 1
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 2;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceLeftRightUpDown_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceLeftRightUpDown(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceLeftRightUpDown_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceLeftRightUpDown_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceLeftRightUpDown[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceLeftRightUpDown_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceLeftRightUpDown, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 1
+        && objectEvent->initialX == objectEvent->currentX
+    )
+        objectEvent->directionSequenceIndex = 2;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceDownLeftRightUp_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceDownLeftRightUp(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceDownLeftRightUp_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceDownLeftRightUp_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceDownLeftRightUp[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceDownLeftRightUp_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceDownLeftRightUp, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialX == objectEvent->currentX
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceUpLeftDownRight_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceUpLeftDownRight(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceUpLeftDownRight_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceUpLeftDownRight_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceUpLeftDownRight[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceUpLeftDownRight_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceUpLeftDownRight, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceDownRightUpLeft_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceDownRightUpLeft(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceDownRightUpLeft_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceDownRightUpLeft_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceDownRightUpLeft[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceDownRightUpLeft_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceDownRightUpLeft, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceLeftDownRightUp_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceLeftDownRightUp(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceLeftDownRightUp_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceLeftDownRightUp_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceLeftDownRightUp[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceLeftDownRightUp_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceLeftDownRightUp, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialX == objectEvent->currentX
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceRightUpLeftDown_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceRightUpLeftDown(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceRightUpLeftDown_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceRightUpLeftDown_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceRightUpLeftDown[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceRightUpLeftDown_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceRightUpLeftDown, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialX == objectEvent->currentX
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceUpRightDownLeft_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceUpRightDownLeft(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceUpRightDownLeft_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceUpRightDownLeft_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceUpRightDownLeft[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceUpRightDownLeft_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceUpRightDownLeft, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceDownLeftUpRight_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceDownLeftUpRight(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceDownLeftUpRight_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceDownLeftUpRight_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceDownLeftUpRight[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceDownLeftUpRight_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceDownLeftUpRight, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialY == objectEvent->currentY
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceLeftUpRightDown_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceLeftUpRightDown(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceLeftUpRightDown_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceLeftUpRightDown_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceLeftUpRightDown[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceLeftUpRightDown_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceLeftUpRightDown, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialX == objectEvent->currentX
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+
+
+bool8 MovementType_WalkSequenceRightDownLeftUp_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSequenceRightDownLeftUp(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSequenceRightDownLeftUp_Dispatch);
+}
+
+bool8 MovementType_WalkSequenceRightDownLeftUp_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSequenceRightDownLeftUp[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+u8 MovementType_WalkSequenceRightDownLeftUp_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_WalkSequenceRightDownLeftUp, sizeof(directions));
+    if (
+        objectEvent->directionSequenceIndex == 2
+        && objectEvent->initialX == objectEvent->currentX
+    )
+        objectEvent->directionSequenceIndex = 3;
+
+    return MoveNextDirectionInSequence(
+        objectEvent,
+        sprite,
+        directions);
+}
+#endif
+
