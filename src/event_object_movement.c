@@ -9521,3 +9521,24 @@ void EventObjectMoveDestCoords(struct EventObjectMoveDestCoordsStub *eventObject
 }
 #endif /* EVENT_OBJECT_MOVEMENT_MOVE_DEST_COORDS */
 /* END EVENT_OBJECT_COORD_HELPERS_B3117 */
+
+/* BEGIN EVENT_OBJECT_GET_DIRECTION_TO_FACE_B3120 */
+#if defined(EVENT_OBJECT_MOVEMENT_GET_DIRECTION_TO_FACE)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+u8 GetDirectionToFace(s16 x1, s16 y1, s16 x2, s16 y2)
+{
+/* B3120_VARIANT_BODY_BEGIN */
+    if (x1 > x2)
+        return 3;
+    if (x1 < x2)
+        return 4;
+    if (y1 > y2)
+        return 2;
+    return 1;
+/* B3120_VARIANT_BODY_END */
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GET_DIRECTION_TO_FACE */
+/* END EVENT_OBJECT_GET_DIRECTION_TO_FACE_B3120 */

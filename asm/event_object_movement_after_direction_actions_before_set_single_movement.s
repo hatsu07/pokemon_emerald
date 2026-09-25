@@ -106,39 +106,7 @@ _08092460:
 	.align 2, 0
 	thumb_func_end obj_npc_animation_step
 
-	thumb_func_start GetDirectionToFace
-GetDirectionToFace:
-	push {lr}
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	lsls r3, r3, #0x10
-	lsrs r3, r3, #0x10
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	lsls r2, r2, #0x10
-	asrs r2, r2, #0x10
-	cmp r0, r2
-	ble _08092482
-	movs r0, #3
-	b _08092498
-_08092482:
-	cmp r0, r2
-	bge _0809248A
-	movs r0, #4
-	b _08092498
-_0809248A:
-	lsls r1, r1, #0x10
-	lsls r0, r3, #0x10
-	cmp r1, r0
-	bgt _08092496
-	movs r0, #1
-	b _08092498
-_08092496:
-	movs r0, #2
-_08092498:
-	pop {r1}
-	bx r1
-	thumb_func_end GetDirectionToFace
+.section .text.event_object_after_get_direction_to_face, "ax", %progbits
 
 	thumb_func_start SetTrainerMovementType
 SetTrainerMovementType:
