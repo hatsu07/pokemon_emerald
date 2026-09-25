@@ -63,7 +63,7 @@ sMovementTypeCallbacks: @ 0x084DD88C
 	.4byte MovementType_CopyPlayerInGrass
 	.4byte MovementType_CopyPlayerInGrass
 	.4byte MovementType_CopyPlayerInGrass
-	.4byte MovementType_Hidden
+	.4byte MovementType_Buried
 	.4byte MovementType_WalkInPlace
 	.4byte MovementType_WalkInPlace
 	.4byte MovementType_WalkInPlace

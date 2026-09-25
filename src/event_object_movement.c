@@ -10766,3 +10766,81 @@ bool8 MovementType_RunInPlace_Step0(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_BURIED_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+#define SUBSPRITES_IGNORE_PRIORITY 2
+
+typedef bool8 (*MovementTypeFunc)(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+extern struct ObjectEvent gObjectEvents[];
+extern MovementTypeFunc gMovementTypeFuncs_Buried[];
+
+extern void UpdateEventObjectCurrentMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    bool8 (*callback)(struct ObjectEvent *, struct Sprite *));
+extern void ClearEventObjectMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+bool8 MovementType_Buried_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_Buried(struct Sprite *sprite)
+{
+    if (!sprite->data[7])
+    {
+        gObjectEvents[sprite->data[0]].fixedPriority = TRUE;
+        sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+        sprite->oam.priority = 3;
+        sprite->data[7]++;
+    }
+
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_Buried_Dispatch);
+}
+
+bool8 MovementType_Buried_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_Buried[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+bool8 MovementType_Buried_Step0(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    ClearEventObjectMovement(objectEvent, sprite);
+    return FALSE;
+}
+#endif
+

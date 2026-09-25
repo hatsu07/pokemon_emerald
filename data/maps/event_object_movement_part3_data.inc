@@ -475,7 +475,7 @@ gMovementTypeFuncs_CopyPlayerInGrass: @ 0x084E5EE4
 	.4byte MovementType_CopyPlayer_Step2
     .globl gMovementTypeFuncs_Buried
 gMovementTypeFuncs_Buried: @ 0x084E5EF0
-	.4byte MovementType_Hidden_Step0
+	.4byte MovementType_Buried_Step0
     .globl gMovementTypeFuncs_WalkInPlace
 gMovementTypeFuncs_WalkInPlace: @ 0x084E5EF4
 	.4byte MovementType_WalkInPlace_Step0
