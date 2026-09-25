@@ -10958,3 +10958,92 @@ void MovementType_MountainDisguise(struct Sprite *sprite)
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_COPY_PLAYER_IN_GRASS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "field/player_avatar_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define MOVEMENT_ACTION_NONE 0xFF
+#define T_TILE_CENTER 2
+
+typedef bool8 (*MovementTypeFunc)(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+typedef bool8 (*CopyPlayerMovementFunc)(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 playerDirection,
+    bool8 (*tileCallback)(u8 metatileBehavior));
+
+extern struct ObjectEvent gObjectEvents[];
+extern struct PlayerAvatar gPlayerAvatar;
+extern MovementTypeFunc gMovementTypeFuncs_CopyPlayerInGrass[];
+extern CopyPlayerMovementFunc gCopyPlayerMovementFuncs[];
+
+extern void UpdateEventObjectCurrentMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    bool8 (*callback)(struct ObjectEvent *, struct Sprite *));
+extern u8 PlayerGetCopyableMovement(void);
+extern u8 GetPlayerMovementDirection(void);
+extern bool8 MetatileBehavior_IsPokeGrass(u8 metatileBehavior);
+
+bool8 MovementType_CopyPlayerInGrass_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_CopyPlayerInGrass(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_CopyPlayerInGrass_Dispatch);
+}
+
+bool8 MovementType_CopyPlayerInGrass_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_CopyPlayerInGrass[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+bool8 MovementType_CopyPlayerInGrass_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (
+        gObjectEvents[gPlayerAvatar.objectEventId].movementActionId
+            == MOVEMENT_ACTION_NONE
+        || gPlayerAvatar.tileTransitionState == T_TILE_CENTER
+    )
+        return FALSE;
+
+    return gCopyPlayerMovementFuncs[PlayerGetCopyableMovement()](
+        objectEvent,
+        sprite,
+        GetPlayerMovementDirection(),
+        MetatileBehavior_IsPokeGrass);
+}
+#endif
+
