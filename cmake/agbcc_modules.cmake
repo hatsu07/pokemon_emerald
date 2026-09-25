@@ -1995,6 +1995,35 @@ add_agbcc_module(EVENT_OBJECT_GET_EVENT_OBJECT_MOVING_CAMERA_OFFSET event_object
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_MOVING_CAMERA_OFFSET)
 # END MATCHING AGBCC EVENT OBJECT COORD TRANSFORM BATCH3136
+# BEGIN MATCHING AGBCC EVENT OBJECT HELD MOVEMENT BATCH3139
+add_agbcc_module(EVENT_OBJECT_IS_MOVEMENT_OVERRIDDEN event_object_movement_is_movement_overridden
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_IS_MOVEMENT_OVERRIDDEN
+    SYMBOL_SIZES
+        "EventObjectIsMovementOverridden=24")
+add_agbcc_module(EVENT_OBJECT_IS_HELD_MOVEMENT_ACTIVE event_object_movement_is_held_movement_active
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_IS_HELD_MOVEMENT_ACTIVE)
+add_agbcc_module(EVENT_OBJECT_SET_HELD_MOVEMENT event_object_movement_set_held_movement
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_SET_HELD_MOVEMENT)
+add_agbcc_module(EVENT_OBJECT_FORCE_SET_HELD_MOVEMENT event_object_movement_force_set_held_movement
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_FORCE_SET_HELD_MOVEMENT
+    SYMBOL_SIZES
+        "EventObjectForceSetHeldMovement=28")
+add_agbcc_module(EVENT_OBJECT_CLEAR_HELD_MOVEMENT_IF_ACTIVE event_object_movement_clear_held_movement_if_active
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_CLEAR_HELD_MOVEMENT_IF_ACTIVE
+    SYMBOL_SIZES
+        "EventObjectClearHeldMovementIfActive=24")
+add_agbcc_module(EVENT_OBJECT_CLEAR_HELD_MOVEMENT event_object_movement_clear_held_movement
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_CLEAR_HELD_MOVEMENT)
+add_agbcc_module(EVENT_OBJECT_CHECK_HELD_MOVEMENT_STATUS event_object_movement_check_held_movement_status
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_CHECK_HELD_MOVEMENT_STATUS)
+# END MATCHING AGBCC EVENT OBJECT HELD MOVEMENT BATCH3139
 # BEGIN MATCHING AGBCC EVENT OBJECT COORD HELPERS BATCH3117
 add_agbcc_module(EVENT_OBJECT_GROUND_EFFECT_DEEP_SAND_TRACKS_HELPER event_object_movement_ground_effect_deep_sand_tracks_helper
     SOURCE event_object_movement

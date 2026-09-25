@@ -10064,3 +10064,178 @@ void GetEventObjectMovingCameraOffset(s16 *x, s16 *y)
 }
 #endif /* EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_MOVING_CAMERA_OFFSET */
 /* END EVENT_OBJECT_COORD_TRANSFORM_B3136 */
+
+/* BEGIN EVENT_OBJECT_HELD_MOVEMENT_B3139 */
+#if defined(EVENT_OBJECT_MOVEMENT_IS_MOVEMENT_OVERRIDDEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+bool8 EventObjectIsMovementOverridden(struct ObjectEvent *objectEvent)
+{
+    if (objectEvent->singleMovementActive || objectEvent->heldMovementActive)
+        return 1;
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_IS_MOVEMENT_OVERRIDDEN */
+
+#if defined(EVENT_OBJECT_MOVEMENT_IS_HELD_MOVEMENT_ACTIVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+bool8 EventObjectIsHeldMovementActive(struct ObjectEvent *objectEvent)
+{
+    if (objectEvent->heldMovementActive
+        && objectEvent->movementActionId != 0xff)
+        return 1;
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_IS_HELD_MOVEMENT_ACTIVE */
+
+#if defined(EVENT_OBJECT_MOVEMENT_SET_HELD_MOVEMENT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+extern struct Sprite gSprites[];
+extern bool8 EventObjectIsMovementOverridden(struct ObjectEvent *);
+extern void UnfreezeEventObject(struct ObjectEvent *);
+
+bool8 EventObjectSetHeldMovement(
+    struct ObjectEvent *objectEvent,
+    u8 movementActionId)
+{
+    if (EventObjectIsMovementOverridden(objectEvent))
+        return 1;
+
+    UnfreezeEventObject(objectEvent);
+    objectEvent->movementActionId = movementActionId;
+    objectEvent->heldMovementActive = 1;
+    objectEvent->heldMovementFinished = 0;
+    gSprites[objectEvent->spriteId].data[2] = 0;
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SET_HELD_MOVEMENT */
+
+#if defined(EVENT_OBJECT_MOVEMENT_FORCE_SET_HELD_MOVEMENT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+extern void EventObjectClearHeldMovementIfActive(struct ObjectEvent *);
+extern bool8 EventObjectSetHeldMovement(struct ObjectEvent *, u8);
+
+void EventObjectForceSetHeldMovement(
+    struct ObjectEvent *objectEvent,
+    u8 movementActionId)
+{
+    EventObjectClearHeldMovementIfActive(objectEvent);
+    EventObjectSetHeldMovement(objectEvent, movementActionId);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FORCE_SET_HELD_MOVEMENT */
+
+#if defined(EVENT_OBJECT_MOVEMENT_CLEAR_HELD_MOVEMENT_IF_ACTIVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+
+#include "field/object_event_full_compat.h"
+
+extern void EventObjectClearHeldMovement(struct ObjectEvent *);
+
+void EventObjectClearHeldMovementIfActive(struct ObjectEvent *objectEvent)
+{
+    if (objectEvent->heldMovementActive)
+        EventObjectClearHeldMovement(objectEvent);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_CLEAR_HELD_MOVEMENT_IF_ACTIVE */
+
+#if defined(EVENT_OBJECT_MOVEMENT_CLEAR_HELD_MOVEMENT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+extern struct Sprite gSprites[];
+
+void EventObjectClearHeldMovement(struct ObjectEvent *objectEvent)
+{
+    objectEvent->movementActionId = 0xff;
+    objectEvent->heldMovementActive = 0;
+    objectEvent->heldMovementFinished = 0;
+    gSprites[objectEvent->spriteId].data[1] = 0;
+    gSprites[objectEvent->spriteId].data[2] = 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_CLEAR_HELD_MOVEMENT */
+
+#if defined(EVENT_OBJECT_MOVEMENT_CHECK_HELD_MOVEMENT_STATUS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+
+#include "field/object_event_full_compat.h"
+
+u8 EventObjectCheckHeldMovementStatus(struct ObjectEvent *objectEvent)
+{
+    if (objectEvent->heldMovementActive)
+        return objectEvent->heldMovementFinished;
+    return 16;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_CHECK_HELD_MOVEMENT_STATUS */
+/* END EVENT_OBJECT_HELD_MOVEMENT_B3139 */
