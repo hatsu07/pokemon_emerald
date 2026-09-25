@@ -1,7 +1,9 @@
+.set FIELD_CAMERA_SKIP_INSTALL_PAN_AHEAD, 1
 .include "asm/macros.inc"
 .include "constants/constants.inc"
 .text
 .syntax unified
+	.ifndef FIELD_CAMERA_SKIP_INSTALL_PAN_AHEAD
 	thumb_func_start InstallCameraPanAheadCallback
 InstallCameraPanAheadCallback:
 	ldr r1, _08089C64
@@ -24,7 +26,9 @@ _08089C6C: .4byte sFieldCameraWork4
 _08089C70: .4byte sFieldCameraWork2
 _08089C74: .4byte sFieldCameraWork3
 	thumb_func_end InstallCameraPanAheadCallback
+	.endif @ FIELD_CAMERA_SKIP_INSTALL_PAN_AHEAD
 
+	.if 0 @ moved to field_camera_after_install_pan_ahead.s
 	thumb_func_start UpdateCameraPanning
 UpdateCameraPanning:
 	push {lr}
@@ -146,3 +150,4 @@ _08089D60:
 	pop {r0}
 	bx r0
 	thumb_func_end CameraPanningCB_PanAhead
+	.endif
