@@ -12918,3 +12918,219 @@ bool8 MovementType_WalkBackAndForth_Step3(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_ROTATE_PAIR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+
+typedef bool8 (*MovementTypeFunc)(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+extern struct ObjectEvent gObjectEvents[];
+extern MovementTypeFunc gMovementTypeFuncs_RotateCounterclockwise[];
+extern MovementTypeFunc gMovementTypeFuncs_RotateClockwise[];
+extern u8 sMovementDirections_RotateCounterclockwise[];
+extern u8 sMovementDirections_RotateClockwise[];
+
+extern void UpdateEventObjectCurrentMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    bool8 (*callback)(struct ObjectEvent *, struct Sprite *));
+extern void ClearEventObjectMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern u8 GetFaceDirectionMovementAction(u32 direction);
+extern void EventObjectSetSingleMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 movementActionId);
+extern bool8 EventObjectExecSingleMovementAction(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern void SetMovementDelay(struct Sprite *sprite, s16 timer);
+extern bool8 WaitForMovementDelay(struct Sprite *sprite);
+extern bool8 EventObjectIsTrainerAndCloseToPlayer(
+    struct ObjectEvent *objectEvent);
+extern u8 TryGetTrainerEncounterDirection(
+    struct ObjectEvent *objectEvent,
+    u32 runFollowPatterns);
+extern void SetEventObjectDirection(
+    struct ObjectEvent *objectEvent,
+    u32 direction);
+extern void *memcpy(void *dest, const void *src, unsigned long n);
+
+bool8 MovementType_RotateCounterclockwise_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_RotateCounterclockwise(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_RotateCounterclockwise_Dispatch);
+}
+
+bool8 MovementType_RotateCounterclockwise_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_RotateCounterclockwise[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+bool8 MovementType_RotateCounterclockwise_Step0(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    ClearEventObjectMovement(objectEvent, sprite);
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetFaceDirectionMovementAction(objectEvent->facingDirection));
+    sprite->data[1] = 1;
+    return TRUE;
+}
+
+bool8 MovementType_RotateCounterclockwise_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (EventObjectExecSingleMovementAction(objectEvent, sprite))
+    {
+        SetMovementDelay(sprite, 48);
+        sprite->data[1] = 2;
+    }
+    return FALSE;
+}
+
+bool8 MovementType_RotateCounterclockwise_Step2(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (
+        WaitForMovementDelay(sprite)
+        || EventObjectIsTrainerAndCloseToPlayer(objectEvent)
+    )
+        sprite->data[1] = 3;
+    return FALSE;
+}
+
+bool8 MovementType_RotateCounterclockwise_Step3(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 direction;
+    u8 directions[5];
+
+    memcpy(
+        directions,
+        sMovementDirections_RotateCounterclockwise,
+        sizeof(directions));
+    direction = TryGetTrainerEncounterDirection(objectEvent, 0);
+    if (direction == 0)
+        direction = directions[objectEvent->facingDirection];
+    SetEventObjectDirection(objectEvent, direction);
+    sprite->data[1] = 0;
+    return TRUE;
+}
+
+bool8 MovementType_RotateClockwise_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_RotateClockwise(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_RotateClockwise_Dispatch);
+}
+
+bool8 MovementType_RotateClockwise_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_RotateClockwise[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+bool8 MovementType_RotateClockwise_Step0(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    ClearEventObjectMovement(objectEvent, sprite);
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetFaceDirectionMovementAction(objectEvent->facingDirection));
+    sprite->data[1] = 1;
+    return TRUE;
+}
+
+bool8 MovementType_RotateClockwise_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (EventObjectExecSingleMovementAction(objectEvent, sprite))
+    {
+        SetMovementDelay(sprite, 48);
+        sprite->data[1] = 2;
+    }
+    return FALSE;
+}
+
+bool8 MovementType_RotateClockwise_Step2(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (
+        WaitForMovementDelay(sprite)
+        || EventObjectIsTrainerAndCloseToPlayer(objectEvent)
+    )
+        sprite->data[1] = 3;
+    return FALSE;
+}
+
+bool8 MovementType_RotateClockwise_Step3(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 direction;
+    u8 directions[5];
+
+    memcpy(
+        directions,
+        sMovementDirections_RotateClockwise,
+        sizeof(directions));
+    direction = TryGetTrainerEncounterDirection(objectEvent, 0);
+    if (direction == 0)
+        direction = directions[objectEvent->facingDirection];
+    SetEventObjectDirection(objectEvent, direction);
+    sprite->data[1] = 0;
+    return TRUE;
+}
+#endif
+

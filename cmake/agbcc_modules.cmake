@@ -2102,6 +2102,11 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_rotate_pair
+    SOURCE event_object_movement
+    SYMBOL_SIZES "MovementType_RotateCounterclockwise_Step1=36;MovementType_RotateCounterclockwise_Step2=44;MovementType_RotateClockwise_Step1=36;MovementType_RotateClockwise_Step2=44"
+    DEFINES EVENT_OBJECT_MOVEMENT_ROTATE_PAIR)
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_walk_back_and_forth
     SOURCE event_object_movement
     SYMBOL_SIZES "MovementType_WalkBackAndForth_Step0=20;MovementType_WalkBackAndForth_Step2=184;MovementType_WalkBackAndForth_Step3=40"
