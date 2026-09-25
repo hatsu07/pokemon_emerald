@@ -149,22 +149,10 @@
 - [ ] ポケモン・技・アイテム等のデータ編集基盤
 - [ ] 新規BGM/SEの `mode=authored` 追加経路
 
-**最新更新**: 2026-09-07
+**進捗の扱い**
 
-- Phase 1 (Matching) 完了
-- SHA-1: `d7cf8f156ba9c455d164e1ea780a6bf1945465c2`（オリジナルと一致）
-- 最新 checkpoint: `d47ffffa076a42755b3b7563eb224c818045bc77`（`build/pokeemerald_jp.gba` と `baserom.gba` の `cmp` 一致確認済み）
-- Phase 2: オダマキOP・ミシロタウンNPC 3件・オダマキ研究所テキスト 25件・ミシロタウン看板を `.string` 化
-- **全体テキスト抽出基盤 構築完了**: `script_data`（6,741スロット）と `.rodata`（6,158スロット）の全通常テキストを `data/text/generated/`、`data/text/rodata/`、`data/rodata.inc` に固定アドレスで抽出
-- **rodata テキスト/データの分割・構造化完了**: `data/` 以下に戦闘・コンテスト・クレジット・アイテム・マップ・メニュー・技・ポケモン・リボンデータを分割・構造化
-- **主要ゲームデータを構造化**: `data/pokemon/`、`data/moves/`、`data/items/`、`data/abilities/`、`data/trainers/`、`data/wild_encounters/`、`data/decorations/`、`data/pokeball/` に編集可能な定義を配置
-- **`.rodata` 冒頭の機能別分割**: 旧 `data/rodata.inc` 相当の冒頭データを `data/rodata/main.inc`、`window.inc`、`text.inc`、`fonts.inc`、`sprite.inc` などへ分割。`sDummyWindowTemplate` は `.incbin` を使わない8バイトのフィールド定義に変換
-- **音源資産化**: export済みBGM/SE 478件を `audio/songs/` に統一し、DirectSound波形493件を `.wav` 化
-- **マップ編集補助**: 全マップHTMLを `map_layout_editor/` に生成し、マップチップ、進入値、Z coord/高さを確認可能
-- **画像資産化**: 画像化可能なraw LZ77タイル35件を `graphics/lz77_raw/*.png` に移行
-- **イベントスクリプト semanticization**: map event table と一部 map script/text を `data/generated/event_scripts/maps/` で意味名・固定長ガード付きの編集可能ソースへ移行中
-- テキスト編集方法は [docs/text_editing.md](docs/text_editing.md) に集約
-- ハック手順は [docs/hacking.md](docs/hacking.md) に集約
+現在の作業状態やcheckpointは頻繁に変わるため、このREADMEには特定のHEADを固定しません。
+作業時は current local Git と実際の build/compare 結果を正とします。
 
 ---
 
@@ -173,35 +161,19 @@
 詳細な環境構築手順は [INSTALL.md](INSTALL.md) を参照してください。
 
 ```sh
-# baserom.gba は通常ビルドには不要（手動照合・tools/dev の抽出・検証時のみ使用）
-# このワークスペースでは Docker 上のビルド環境を使う
-docker run --rm \
-  -v "$PWD:$PWD" \
-  -w "$PWD" \
-  pokeemerald-jp-build-opt-tools-check \
-  sh -lc 'cmake -S . -B build && cmake --build build --target compare -j"$(nproc)"'
+cmake -S . -B build          # build/ が未構成の場合のみ
+cmake --build build --target compare
 ```
 
 成果物: `build/pokeemerald_jp.gba`
 
-ホスト上の `cmake --build` は Codex 検証では使用しません。`gbafix` など
-必要な GBA tools がホスト PATH にない場合があるため、ROM 一致確認は Docker
-上で行います。
-
-Docker イメージを作成する場合:
+デコンパイル変更の最終 hard gate では、ローカルに正しい `baserom.gba` がある場合に次も確認します。
 
 ```sh
-docker build \
-  --build-arg USER_ID="$(id -u)" \
-  --build-arg GROUP_ID="$(id -g)" \
-  -t pokeemerald-jp-build-opt-tools-check .
-
-docker run --rm \
-  -v "$PWD:$PWD" \
-  -w "$PWD" \
-  pokeemerald-jp-build-opt-tools-check \
-  sh -lc 'cmake -S . -B build && cmake --build build --target compare -j"$(nproc)"'
+cmp -s baserom.gba build/pokeemerald_jp.gba
 ```
+
+通常のC/ASM/linker変更では `distclean` やfresh buildを使わず、既存 `build/` をインクリメンタルに検証します。画像・音声assetも変更していない限り再生成しません。Dockerは任意の再現環境として利用できます。詳細は [INSTALL.md](INSTALL.md) を参照してください。
 
 ---
 

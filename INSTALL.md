@@ -26,9 +26,9 @@ sudo apt install build-essential git libpng-dev cmake python3-pil gcc-arm-none-e
 
 `build-essential` には `make`, `gcc`, `g++` が含まれます。
 
-### Docker
+### Docker（任意）
 
-ホストに Docker がある場合は、同梱の `Dockerfile` でビルド環境を作れます。
+ホスト環境を汚さずに再現可能なビルド環境を使いたい場合は、同梱の `Dockerfile` も利用できます。通常のUbuntu開発環境ではDockerは必須ではありません。
 image build 時に固定 revision の `pret/agbcc` と `pret/pokeemerald-jp` 由来の
 `gbagfx`、`preproc`、`gbafix` を `/opt` へインストールします。
 ROM は image に含めず、リポジトリを bind mount して使います。
@@ -40,7 +40,7 @@ docker build \
   -t pokeemerald-jp-build-opt-tools-check .
 ```
 
-通常の CMake 構成・ビルド・`compare` ターゲットには `baserom.gba` は不要です。`baserom.gba` は、手動の byte-for-byte 比較や `tools/dev/` の抽出・検証ツールを使う場合にのみ用意してください。
+通常の CMake 構成・ビルド自体には `baserom.gba` は不要です。デコンパイル作業の最終 hard gate として byte-for-byte 比較を行う場合や、`tools/dev/` の抽出・検証ツールを使う場合は、ローカルに `baserom.gba` を用意してください。ROMは配布・コミットしません。
 
 ```sh
 docker run --rm \
@@ -104,8 +104,7 @@ sha1sum baserom.gba
 ### 3. agbcc のインストール
 
 matching C のビルドには、固定 revision の `pret/agbcc` が必要です。
-CMake は既定で `/opt/pokeemerald-jp/agbcc-da598c1d918402c42c0c0d7128ba14567f3175e9`
-を優先します。別の場所へ入れる場合は `AGBCC_ROOT` を指定してください。
+この開発環境ではリポジトリの隣に `/home/arash/workspaces/agbcc` を置く構成を基本とします。別の場所を使う場合は、プロジェクトのCMake設定に従って `AGBCC_ROOT` を指定してください。Dockerを使う場合は image 内の固定 revision を利用できます。
 
 ```sh
 AGBCC_REV=da598c1d918402c42c0c0d7128ba14567f3175e9
@@ -175,6 +174,12 @@ cmake --build build --parallel
 cmake --build build --target compare
 ```
 
+デコンパイル変更の最終確認では、ローカルに正しい `baserom.gba` がある場合に byte-for-byte 比較も行います。
+
+```sh
+cmp -s baserom.gba build/pokeemerald_jp.gba
+```
+
 SHA-1: `d7cf8f156ba9c455d164e1ea780a6bf1945465c2` と一致すれば成功です。
 
 ### エミュレータで実行
@@ -183,12 +188,15 @@ SHA-1: `d7cf8f156ba9c455d164e1ea780a6bf1945465c2` と一致すれば成功です
 
 ---
 
-## クリーンビルド
+## クリーンと再検証
+
+通常のC/ASM/linker変更では、まずインクリメンタルに次を実行します。
 
 ```sh
-cmake --build build --target clean
-cmake --build build --parallel
+cmake --build build --target compare
 ```
+
+`clean` は stale なC/ASM/linker生成物が疑われ、限定再生成では解決できない場合にだけ使用してください。`distclean` は `build/graphics` や `build/audio` などの変換済みasset生成物まで削除するため、通常検証では使用しません。fresh build directory を毎回作る運用もしません。
 
 ---
 
