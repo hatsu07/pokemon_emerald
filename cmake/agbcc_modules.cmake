@@ -2663,6 +2663,10 @@ add_agbcc_module(FIELD_WEATHER_C_OWNER field_weather
 # END FIELD_WEATHER_C_OWNER
 
 # BEGIN FIELD_WEATHER_CUSTOM_PALETTE_C_OWNER
+add_agbcc_module(FIELD_WEATHER_FIRST_FADE_FRAME field_weather_first_fade_frame
+    SYMBOL_SIZES
+        "IsFirstFrameOfWeatherFadeIn=32"
+)
 add_agbcc_module(FIELD_WEATHER_CUSTOM_PALETTE_C_OWNER field_weather_custom_palette
     SYMBOL_SIZES
         "LoadCustomWeatherSpritePalette=48"

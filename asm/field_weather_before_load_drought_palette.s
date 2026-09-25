@@ -2039,6 +2039,8 @@ ApplyWeatherGammaShiftToPal:
 _080AB818: .4byte gWeather
 	thumb_func_end ApplyWeatherGammaShiftToPal
 
+	.set FIELD_WEATHER_SKIP_FIRST_FADE_FRAME, 1
+	.ifndef FIELD_WEATHER_SKIP_FIRST_FADE_FRAME
 	thumb_func_start IsFirstFrameOfWeatherFadeIn
 IsFirstFrameOfWeatherFadeIn:
 	push {lr}
@@ -2063,6 +2065,7 @@ _080AB83E:
 	.align 2, 0
 _080AB844: .4byte 0x000006CA
 	thumb_func_end IsFirstFrameOfWeatherFadeIn
+	.endif @ FIELD_WEATHER_SKIP_FIRST_FADE_FRAME
 
 	.ifndef FIELD_WEATHER_SKIP_LOAD_CUSTOM_SPRITE_PALETTE
 	thumb_func_start LoadCustomWeatherSpritePalette

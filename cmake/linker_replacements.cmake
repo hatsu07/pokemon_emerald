@@ -520,6 +520,7 @@ replace_linker_text_placement(
 # BEGIN MATCHING AGBCC FIELD_WEATHER LOAD_DROUGHT_WEATHER_PALETTE BATCH411
 string(CONCAT FIELD_WEATHER_LOAD_DROUGHT_WEATHER_PALETTE_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/field_weather_before_load_drought_palette.o(.text);\\n"
+    "        ${C_BUILD_DIR}/field_weather_first_fade_frame.o(.text);\\n"
     "        ${C_BUILD_DIR}/field_weather_custom_palette.o(.text);\\n"
     "        ${C_BUILD_DIR}/field_weather.o(.text);")
 replace_linker_text_placement(
