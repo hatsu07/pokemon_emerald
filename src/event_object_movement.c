@@ -9887,6 +9887,7 @@ struct SpriteTemplate;
 
 #define OBJECT_EVENTS_COUNT 16
 #define BERRY_FLAG_SPARKLING (1 << 1)
+#define BERRY_FLAG_JUST_PICKED (1 << 2)
 
 extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct Sprite gSprites[];
@@ -9909,5 +9910,16 @@ bool8 IsBerryTreeSparkling(u8 localId, u8 mapNum, u8 mapGroup)
 
     return 0;
 }
+
+void SetBerryTreeJustPicked(u8 localId, u8 mapNum, u8 mapGroup)
+{
+    u8 objectEventId;
+
+    if (!TryGetEventObjectIdByLocalIdAndMap(
+            localId, mapNum, mapGroup, &objectEventId))
+        gSprites[gObjectEvents[objectEventId].spriteId].data[7]
+            |= BERRY_FLAG_JUST_PICKED;
+}
+
 #endif /* EVENT_OBJECT_MOVEMENT_IS_BERRY_TREE_SPARKLING */
 /* END EVENT_OBJECT_TRAINER_BERRY_B3131 */

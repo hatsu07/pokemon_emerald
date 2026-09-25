@@ -118,48 +118,6 @@ _08092460:
 
 .section .text.event_object_collision_after_does_object, "ax", %progbits
 
-.section .text.event_object_after_berry_tree_sparkling, "ax", %progbits
-
-	thumb_func_start SetBerryTreeJustPicked
-SetBerryTreeJustPicked:
-	push {lr}
-	sub sp, #4
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	mov r3, sp
-	bl TryGetEventObjectIdByLocalIdAndMap
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0809289E
-	ldr r3, _080928A4
-	ldr r2, _080928A8
-	mov r0, sp
-	ldrb r1, [r0]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r0, [r0, #4]
-	lsls r1, r0, #4
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r3
-	ldrh r2, [r1, #0x3c]
-	movs r0, #4
-	orrs r0, r2
-	strh r0, [r1, #0x3c]
-_0809289E:
-	add sp, #4
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080928A4: .4byte gSprites
-_080928A8: .4byte gObjectEvents
-	thumb_func_end SetBerryTreeJustPicked
 
 
 
