@@ -108,46 +108,6 @@ _08092460:
 
 .section .text.event_object_after_get_direction_to_face, "ax", %progbits
 
-	thumb_func_start SetTrainerMovementType
-SetTrainerMovementType:
-	push {r4, lr}
-	mov ip, r0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r3, #0
-	strb r1, [r0, #6]
-	adds r0, #0x21
-	strb r3, [r0]
-	adds r0, #1
-	strb r3, [r0]
-	ldr r4, _080924E0
-	mov r0, ip
-	ldrb r2, [r0, #4]
-	lsls r0, r2, #4
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	adds r2, r4, #0
-	adds r2, #0x1c
-	adds r0, r0, r2
-	ldr r2, _080924E4
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldr r1, [r1]
-	str r1, [r0]
-	mov r0, ip
-	ldrb r1, [r0, #4]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r4
-	strh r3, [r0, #0x30]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080924E0: .4byte gSprites
-_080924E4: .4byte sMovementTypeCallbacks
-	thumb_func_end SetTrainerMovementType
 
 .section .text.event_object_coord_after_deep_sand, "ax", %progbits
 
@@ -158,51 +118,7 @@ _080924E4: .4byte sMovementTypeCallbacks
 
 .section .text.event_object_collision_after_does_object, "ax", %progbits
 
-	thumb_func_start IsBerryTreeSparkling
-IsBerryTreeSparkling:
-	push {lr}
-	sub sp, #4
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	mov r3, sp
-	bl TryGetEventObjectIdByLocalIdAndMap
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _08092858
-	ldr r3, _08092850
-	ldr r2, _08092854
-	mov r0, sp
-	ldrb r1, [r0]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0, #4]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r3
-	ldrh r1, [r0, #0x3c]
-	movs r0, #2
-	ands r0, r1
-	cmp r0, #0
-	beq _08092858
-	movs r0, #1
-	b _0809285A
-	.align 2, 0
-_08092850: .4byte gSprites
-_08092854: .4byte gObjectEvents
-_08092858:
-	movs r0, #0
-_0809285A:
-	add sp, #4
-	pop {r1}
-	bx r1
-	thumb_func_end IsBerryTreeSparkling
+.section .text.event_object_after_berry_tree_sparkling, "ax", %progbits
 
 	thumb_func_start SetBerryTreeJustPicked
 SetBerryTreeJustPicked:

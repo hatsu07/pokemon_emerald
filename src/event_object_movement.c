@@ -9829,3 +9829,85 @@ u8 DoesObjectCollideWithObjectAt(
 }
 #endif /* EVENT_OBJECT_MOVEMENT_DOES_OBJECT_COLLIDE */
 /* END EVENT_OBJECT_COLLISION_REMAINING_B3128 */
+
+/* BEGIN EVENT_OBJECT_TRAINER_BERRY_B3131 */
+#if defined(EVENT_OBJECT_MOVEMENT_SET_TRAINER_MOVEMENT_TYPE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+extern struct Sprite gSprites[];
+extern SpriteCallback const sMovementTypeCallbacks[];
+
+void SetTrainerMovementType(struct ObjectEvent *objectEvent, u8 movementType)
+{
+    objectEvent->movementType = movementType;
+    objectEvent->directionSequenceIndex = 0;
+    objectEvent->playerCopyableMovement = 0;
+    gSprites[objectEvent->spriteId].callback =
+        sMovementTypeCallbacks[movementType];
+    gSprites[objectEvent->spriteId].data[1] = 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SET_TRAINER_MOVEMENT_TYPE */
+
+#if defined(EVENT_OBJECT_MOVEMENT_IS_BERRY_TREE_SPARKLING)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define OBJECT_EVENTS_COUNT 16
+#define BERRY_FLAG_SPARKLING (1 << 1)
+
+extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
+extern struct Sprite gSprites[];
+
+extern u8 TryGetEventObjectIdByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup,
+    u8 *objectEventId);
+
+bool8 IsBerryTreeSparkling(u8 localId, u8 mapNum, u8 mapGroup)
+{
+    u8 objectEventId;
+
+    if (!TryGetEventObjectIdByLocalIdAndMap(
+            localId, mapNum, mapGroup, &objectEventId)
+        && (gSprites[gObjectEvents[objectEventId].spriteId].data[7]
+            & BERRY_FLAG_SPARKLING))
+        return 1;
+
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_IS_BERRY_TREE_SPARKLING */
+/* END EVENT_OBJECT_TRAINER_BERRY_B3131 */

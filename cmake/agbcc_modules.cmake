@@ -1971,6 +1971,14 @@ add_agbcc_module(EVENT_OBJECT_DOES_OBJECT_COLLIDE event_object_movement_does_obj
     SYMBOL_SIZES
         "DoesObjectCollideWithObjectAt=124")
 # END MATCHING AGBCC EVENT OBJECT COLLISION REMAINING BATCH3128
+# BEGIN MATCHING AGBCC EVENT OBJECT TRAINER BERRY BATCH3131
+add_agbcc_module(EVENT_OBJECT_SET_TRAINER_MOVEMENT_TYPE event_object_movement_set_trainer_movement_type
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_SET_TRAINER_MOVEMENT_TYPE)
+add_agbcc_module(EVENT_OBJECT_IS_BERRY_TREE_SPARKLING event_object_movement_is_berry_tree_sparkling
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_IS_BERRY_TREE_SPARKLING)
+# END MATCHING AGBCC EVENT OBJECT TRAINER BERRY BATCH3131
 # BEGIN MATCHING AGBCC EVENT OBJECT COORD HELPERS BATCH3117
 add_agbcc_module(EVENT_OBJECT_GROUND_EFFECT_DEEP_SAND_TRACKS_HELPER event_object_movement_ground_effect_deep_sand_tracks_helper
     SOURCE event_object_movement
