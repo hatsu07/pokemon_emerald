@@ -2082,6 +2082,11 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_player_core
+    SOURCE event_object_movement
+    SYMBOL_SIZES "MovementType_CopyPlayer_Step0=36;MovementType_CopyPlayer_Step2=40"
+    DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_CORE)
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_player_walk_slide_family
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_WALK_SLIDE_FAMILY)
