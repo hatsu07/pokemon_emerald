@@ -2000,6 +2000,24 @@ add_agbcc_module(EVENT_OBJECT_SET_SPRITE_POS_TO_OFFSET_MAP_COORDS event_object_m
     DEFINES EVENT_OBJECT_MOVEMENT_SET_SPRITE_POS_TO_OFFSET_MAP_COORDS
     SYMBOL_SIZES
         "SetSpritePosToOffsetMapCoords=76")
+
+add_agbcc_module(EVENT_OBJECT_SET_SPRITE_POS_TO_OFFSET_MAP_COORDS event_object_movement_invisible_step1
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_INVISIBLE_STEP1
+    SYMBOL_SIZES
+        "MovementType_Invisible_Step1=32")
+
+add_agbcc_module(EVENT_OBJECT_SET_SPRITE_POS_TO_OFFSET_MAP_COORDS event_object_movement_invisible_step2
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_INVISIBLE_STEP2_TAIL
+    SYMBOL_SIZES
+        "MovementType_Invisible_Step2=16")
+
+add_agbcc_module(EVENT_OBJECT_SET_SPRITE_POS_TO_OFFSET_MAP_COORDS event_object_movement_clear_event_object_movement
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_CLEAR_EVENT_OBJECT_MOVEMENT
+    SYMBOL_SIZES
+        "ClearEventObjectMovement=32")
 add_agbcc_module(EVENT_OBJECT_GET_EVENT_OBJECT_MOVING_CAMERA_OFFSET event_object_movement_get_event_object_moving_camera_offset
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_MOVING_CAMERA_OFFSET)

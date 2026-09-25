@@ -69,7 +69,7 @@ sMovementDirections_LeftRight: @ 0x084E5BE4
 gMovementTypeFuncs_FaceDirection: @ 0x084E5BE8
 	.4byte MovementType_FaceDirection_Step0
 	.4byte MovementType_FaceDirection_Step1
-	.4byte MovementType_Invisible_Step2
+	.4byte MovementType_FaceDirection_Step2
     .globl gMovementTypeFuncs_BerryTreeGrowth
 gMovementTypeFuncs_BerryTreeGrowth: @ 0x084E5BF4
 	.4byte MovementType_BerryTreeGrowth_Step0
@@ -496,7 +496,7 @@ gMovementTypeFuncs_RunInPlace: @ 0x084E5F0C
 gMovementTypeFuncs_Invisible: @ 0x084E5F14
 	.4byte MovementType_Invisible_Step0
 	.4byte MovementType_Invisible_Step1
-	.4byte MovementType_FaceDirection_Step2
+	.4byte MovementType_Invisible_Step2
 	@ pret/pokeemerald-jp direct xref for 0x084E5F20: event_object_movement.s: GetFaceDirectionAnimNum
 .global gFaceDirectionAnimNumsByDirection
 gFaceDirectionAnimNumsByDirection: @ 0x084E5F20

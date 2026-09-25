@@ -5882,8 +5882,8 @@ _0808F784:
 	.align 2, 0
 	thumb_func_end MovementType_FaceDirection_Step1
 
-	thumb_func_start MovementType_Invisible_Step2
-MovementType_Invisible_Step2:
+	thumb_func_start MovementType_FaceDirection_Step2
+MovementType_FaceDirection_Step2:
 	ldrb r2, [r0]
 	movs r1, #3
 	rsbs r1, r1, #0
@@ -5892,7 +5892,7 @@ MovementType_Invisible_Step2:
 	movs r0, #0
 	bx lr
 	.align 2, 0
-	thumb_func_end MovementType_Invisible_Step2
+	thumb_func_end MovementType_FaceDirection_Step2
 
 	thumb_func_start MovementType_BerryTreeGrowth
 MovementType_BerryTreeGrowth:
@@ -12013,55 +12013,3 @@ MovementType_Invisible_Step0:
 	bx r1
 	thumb_func_end MovementType_Invisible_Step0
 
-	thumb_func_start MovementType_Invisible_Step1
-MovementType_Invisible_Step1:
-	push {r4, lr}
-	adds r4, r1, #0
-	bl EventObjectExecSingleMovementAction
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0809228E
-	movs r0, #0
-	b _08092294
-_0809228E:
-	movs r0, #2
-	strh r0, [r4, #0x30]
-	movs r0, #1
-_08092294:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MovementType_Invisible_Step1
-
-	thumb_func_start MovementType_FaceDirection_Step2
-MovementType_FaceDirection_Step2:
-	ldrb r2, [r0]
-	movs r1, #3
-	rsbs r1, r1, #0
-	ands r1, r2
-	strb r1, [r0]
-	movs r0, #0
-	bx lr
-	.align 2, 0
-	thumb_func_end MovementType_FaceDirection_Step2
-
-	thumb_func_start ClearEventObjectMovement
-ClearEventObjectMovement:
-	ldrb r3, [r0]
-	movs r2, #3
-	rsbs r2, r2, #0
-	ands r2, r3
-	movs r3, #0x41
-	rsbs r3, r3, #0
-	ands r2, r3
-	movs r3, #0x7f
-	ands r2, r3
-	strb r2, [r0]
-	movs r2, #0xff
-	strb r2, [r0, #0x1c]
-	movs r0, #0
-	strh r0, [r1, #0x30]
-	bx lr
-	.align 2, 0
-	thumb_func_end ClearEventObjectMovement

@@ -10384,3 +10384,104 @@ void obj_npc_animation_step(
 }
 #endif /* EVENT_OBJECT_MOVEMENT_OBJ_NPC_ANIMATION_STEP */
 /* END EVENT_OBJECT_FINAL_ANIMATION_TRIO_B3142 */
+
+#if defined(EVENT_OBJECT_MOVEMENT_INVISIBLE_STEP1)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+
+extern bool8 EventObjectExecSingleMovementAction(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+bool8 MovementType_Invisible_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (EventObjectExecSingleMovementAction(objectEvent, sprite))
+    {
+        sprite->data[1] = 2;
+        return TRUE;
+    }
+    return FALSE;
+}
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_INVISIBLE_STEP2_TAIL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+#define FALSE 0
+
+bool8 MovementType_Invisible_Step2(
+    struct ObjectEvent *objectEvent,
+    void *unusedSprite)
+{
+    (void)unusedSprite;
+    objectEvent->singleMovementActive = FALSE;
+    return FALSE;
+}
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_CLEAR_EVENT_OBJECT_MOVEMENT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define MOVEMENT_ACTION_NONE 0xFF
+
+void ClearEventObjectMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    objectEvent->singleMovementActive = FALSE;
+    objectEvent->heldMovementActive = FALSE;
+    objectEvent->heldMovementFinished = FALSE;
+    objectEvent->movementActionId = MOVEMENT_ACTION_NONE;
+    sprite->data[1] = 0;
+}
+#endif
+
