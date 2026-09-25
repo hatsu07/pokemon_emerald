@@ -1,4 +1,5 @@
 #include "core/task.h"
+#include "record_mixing/apprentice_hall.h"
 
 struct RankingHall1PLayout {
   u8 pad00[4];
@@ -26,7 +27,7 @@ struct RecordMixingHallRecordsLayout {
 extern struct SaveBlock2HallRecordsLayout *gSaveBlock2Ptr;
 extern u8 GetLinkPlayerCount(void);
 extern void *AllocZeroed(u32 size);
-extern void GetNewHallRecords(void *dst, void *records, u32 recordSize, u32 multiplayerId, u32 linkPlayerCount);
+
 extern void Free(void *ptr);
 extern u8 sRecordMixMail[];
 extern u8 *gSaveBlock1Ptr;

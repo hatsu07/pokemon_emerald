@@ -2,6 +2,7 @@
 
 #include "core/task.h"
 #include "record_mixing/receive_daycare_mail_data.h"
+#include "record_mixing/apprentice_hall.h"
 
 #define FALSE 0
 #define TRUE 1
@@ -99,7 +100,7 @@ extern void ReceiveTvShowsData(void *records, u32 recordSize, u8 multiplayerId);
 extern void ReceivePokeNewsData(void *records, u32 recordSize, u8 multiplayerId);
 extern void ReceiveEasyChatPairsData(void *records, u32 recordSize, u8 multiplayerId);
 extern void ReceiveGiftItem(void *item, u8 multiplayerId);
-extern void ReceiveApprenticeData(void *records, u32 recordSize, u8 multiplayerId);
+
 extern void ReceiveRankingHallRecords(void *records, u32 recordSize, u8 multiplayerId);
 void ReceiveOldManData(void *records, u32 recordSize, u8 multiplayerId);
 void ReceiveBattleTowerData(void *records, u32 recordSize, u8 multiplayerId);
