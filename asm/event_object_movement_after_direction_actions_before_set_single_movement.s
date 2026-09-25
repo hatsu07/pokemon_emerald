@@ -1181,6 +1181,8 @@ _08092BF0:
 	bx r1
 	thumb_func_end EventObjectCheckHeldMovementStatus
 
+	.set EVENT_OBJECT_SKIP_CLEAR_HELD_IF_FINISHED, 1
+	.ifndef EVENT_OBJECT_SKIP_CLEAR_HELD_IF_FINISHED
 	thumb_func_start ObjectEventClearHeldMovementIfFinished
 ObjectEventClearHeldMovementIfFinished:
 	push {r4, r5, lr}
@@ -1201,7 +1203,9 @@ _08092C0E:
 	bx r1
 	.align 2, 0
 	thumb_func_end ObjectEventClearHeldMovementIfFinished
+	.endif
 
+	.if 0
 	thumb_func_start EventObjectGetHeldMovementActionId
 EventObjectGetHeldMovementActionId:
 	push {lr}
@@ -1272,5 +1276,6 @@ _08092C70:
 	bx r0
 	.align 2, 0
 	thumb_func_end UpdateEventObjectCurrentMovement
+	.endif
 
 .section .text.event_object_direction_actions_middle, "ax", %progbits
