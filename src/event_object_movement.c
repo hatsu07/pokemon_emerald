@@ -9542,3 +9542,96 @@ u8 GetDirectionToFace(s16 x1, s16 y1, s16 x2, s16 y2)
 }
 #endif /* EVENT_OBJECT_MOVEMENT_GET_DIRECTION_TO_FACE */
 /* END EVENT_OBJECT_GET_DIRECTION_TO_FACE_B3120 */
+
+/* BEGIN EVENT_OBJECT_COLLISION_EXACT_HELPERS_B3125 */
+#if defined(EVENT_OBJECT_MOVEMENT_GET_COLLISION_IN_DIRECTION)
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned int u32;
+
+struct EventObjectCollisionCompat
+{
+    u8 flags0;
+    u8 flags1;
+    u8 filler02[9];
+    u8 elevation;
+    s16 initialX;
+    s16 initialY;
+    s16 currentX;
+    s16 currentY;
+    s16 previousX;
+    s16 previousY;
+    u8 filler18;
+    u8 range;
+    u8 filler1A[4];
+    u8 currentMetatileBehavior;
+    u8 filler1F[5];
+};
+
+extern void MoveCoords(u8 direction, s16 *x, s16 *y);
+extern u8 GetCollisionAtCoords(
+    struct EventObjectCollisionCompat *eventObject,
+    s16 x,
+    s16 y,
+    u32 direction);
+
+u8 GetCollisionInDirection(
+    struct EventObjectCollisionCompat *eventObject,
+    u8 direction)
+{
+    s16 x = eventObject->currentX;
+    s16 y = eventObject->currentY;
+
+    MoveCoords(direction, &x, &y);
+    return GetCollisionAtCoords(eventObject, x, y, direction);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GET_COLLISION_IN_DIRECTION */
+
+#if defined(EVENT_OBJECT_MOVEMENT_IS_METATILE_DIRECTIONALLY_IMPASSABLE)
+typedef unsigned char u8;
+typedef signed short s16;
+typedef signed int s32;
+typedef u8 bool8;
+typedef bool8 (*EventObjectMetatileBlockedFunc)(u8);
+
+struct EventObjectCollisionCompat
+{
+    u8 flags0;
+    u8 flags1;
+    u8 filler02[9];
+    u8 elevation;
+    s16 initialX;
+    s16 initialY;
+    s16 currentX;
+    s16 currentY;
+    s16 previousX;
+    s16 previousY;
+    u8 filler18;
+    u8 range;
+    u8 filler1A[4];
+    u8 currentMetatileBehavior;
+    u8 filler1F[5];
+};
+
+extern const EventObjectMetatileBlockedFunc
+    gOppositeDirectionBlockedMetatileFuncs[];
+extern const EventObjectMetatileBlockedFunc
+    gDirectionBlockedMetatileFuncs[];
+extern u8 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
+
+u8 IsMetatileDirectionallyImpassable(
+    struct EventObjectCollisionCompat *eventObject,
+    s16 x,
+    s16 y,
+    u8 direction)
+{
+    if (gOppositeDirectionBlockedMetatileFuncs[direction - 1](
+            eventObject->currentMetatileBehavior)
+        || gDirectionBlockedMetatileFuncs[direction - 1](
+            MapGridGetMetatileBehaviorAt(x, y)))
+        return 1;
+
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_IS_METATILE_DIRECTIONALLY_IMPASSABLE */
+/* END EVENT_OBJECT_COLLISION_EXACT_HELPERS_B3125 */

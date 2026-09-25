@@ -151,39 +151,7 @@ _080924E4: .4byte sMovementTypeCallbacks
 
 .section .text.event_object_coord_after_deep_sand, "ax", %progbits
 
-	thumb_func_start GetCollisionInDirection
-GetCollisionInDirection:
-	push {r4, r5, r6, lr}
-	sub sp, #4
-	adds r6, r0, #0
-	lsls r5, r1, #0x18
-	lsrs r5, r5, #0x18
-	ldrh r1, [r6, #0x10]
-	mov r0, sp
-	strh r1, [r0]
-	ldrh r0, [r6, #0x12]
-	mov r4, sp
-	adds r4, #2
-	strh r0, [r4]
-	adds r0, r5, #0
-	mov r1, sp
-	adds r2, r4, #0
-	bl MoveCoords
-	mov r0, sp
-	movs r2, #0
-	ldrsh r1, [r0, r2]
-	movs r0, #0
-	ldrsh r2, [r4, r0]
-	adds r0, r6, #0
-	adds r3, r5, #0
-	bl GetCollisionAtCoords
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	add sp, #4
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	thumb_func_end GetCollisionInDirection
+.section .text.event_object_collision_after_in_direction, "ax", %progbits
 
 	thumb_func_start GetCollisionAtCoords
 GetCollisionAtCoords:
@@ -453,51 +421,7 @@ _08092732:
 	bx r1
 	thumb_func_end IsCoordOutsideEventObjectMovementRange
 
-	thumb_func_start IsMetatileDirectionallyImpassable
-IsMetatileDirectionallyImpassable:
-	push {r4, r5, r6, r7, lr}
-	lsls r1, r1, #0x10
-	lsrs r6, r1, #0x10
-	lsls r2, r2, #0x10
-	lsrs r7, r2, #0x10
-	lsls r3, r3, #0x18
-	ldr r1, _08092780
-	lsrs r3, r3, #0x16
-	subs r5, r3, #4
-	adds r1, r5, r1
-	ldrb r0, [r0, #0x1e]
-	ldr r1, [r1]
-	bl _call_via_r1
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0809277A
-	ldr r4, _08092784
-	adds r4, r5, r4
-	lsls r0, r6, #0x10
-	asrs r0, r0, #0x10
-	lsls r1, r7, #0x10
-	asrs r1, r1, #0x10
-	bl MapGridGetMetatileBehaviorAt
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, [r4]
-	bl _call_via_r1
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _08092788
-_0809277A:
-	movs r0, #1
-	b _0809278A
-	.align 2, 0
-_08092780: .4byte gOppositeDirectionBlockedMetatileFuncs
-_08092784: .4byte gDirectionBlockedMetatileFuncs
-_08092788:
-	movs r0, #0
-_0809278A:
-	pop {r4, r5, r6, r7}
-	pop {r1}
-	bx r1
-	thumb_func_end IsMetatileDirectionallyImpassable
+.section .text.event_object_collision_after_metatile_direction, "ax", %progbits
 
 	thumb_func_start DoesObjectCollideWithObjectAt
 DoesObjectCollideWithObjectAt:
