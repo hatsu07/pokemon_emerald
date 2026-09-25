@@ -10565,3 +10565,204 @@ bool8 MovementType_Invisible_Step0(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_MOVE_IN_PLACE_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+
+typedef bool8 (*MovementTypeFunc)(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+extern struct ObjectEvent gObjectEvents[];
+
+extern MovementTypeFunc gMovementTypeFuncs_WalkInPlace[];
+extern MovementTypeFunc gMovementTypeFuncs_WalkSlowlyInPlace[];
+extern MovementTypeFunc gMovementTypeFuncs_JogInPlace[];
+extern MovementTypeFunc gMovementTypeFuncs_RunInPlace[];
+
+extern bool8 EventObjectExecSingleMovementAction(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern void UpdateEventObjectCurrentMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    bool8 (*callback)(struct ObjectEvent *, struct Sprite *));
+extern void ClearEventObjectMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern void EventObjectSetSingleMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 movementActionId);
+
+extern u8 GetWalkInPlaceNormalMovementAction(u8 direction);
+extern u8 GetWalkInPlaceSlowMovementAction(u8 direction);
+extern u8 GetWalkInPlaceFastMovementAction(u8 direction);
+extern u8 GetWalkInPlaceFastestMovementAction(u8 direction);
+
+bool8 MovementType_MoveInPlace_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (EventObjectExecSingleMovementAction(objectEvent, sprite))
+        sprite->data[1] = 0;
+    return FALSE;
+}
+
+bool8 MovementType_WalkInPlace_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkInPlace(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkInPlace_Dispatch);
+}
+
+bool8 MovementType_WalkInPlace_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkInPlace[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+bool8 MovementType_WalkInPlace_Step0(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    ClearEventObjectMovement(objectEvent, sprite);
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetWalkInPlaceNormalMovementAction(objectEvent->facingDirection));
+    sprite->data[1] = 1;
+    return TRUE;
+}
+
+bool8 MovementType_WalkSlowlyInPlace_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WalkSlowlyInPlace(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WalkSlowlyInPlace_Dispatch);
+}
+
+bool8 MovementType_WalkSlowlyInPlace_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WalkSlowlyInPlace[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+bool8 MovementType_WalkSlowlyInPlace_Step0(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    ClearEventObjectMovement(objectEvent, sprite);
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetWalkInPlaceSlowMovementAction(objectEvent->facingDirection));
+    sprite->data[1] = 1;
+    return TRUE;
+}
+
+bool8 MovementType_JogInPlace_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_JogInPlace(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_JogInPlace_Dispatch);
+}
+
+bool8 MovementType_JogInPlace_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_JogInPlace[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+bool8 MovementType_JogInPlace_Step0(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    ClearEventObjectMovement(objectEvent, sprite);
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetWalkInPlaceFastMovementAction(objectEvent->facingDirection));
+    sprite->data[1] = 1;
+    return TRUE;
+}
+
+bool8 MovementType_RunInPlace_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_RunInPlace(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_RunInPlace_Dispatch);
+}
+
+bool8 MovementType_RunInPlace_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_RunInPlace[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+bool8 MovementType_RunInPlace_Step0(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    ClearEventObjectMovement(objectEvent, sprite);
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetWalkInPlaceFastestMovementAction(objectEvent->facingDirection));
+    sprite->data[1] = 1;
+    return TRUE;
+}
+#endif
+

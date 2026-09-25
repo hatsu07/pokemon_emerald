@@ -2001,6 +2001,12 @@ add_agbcc_module(EVENT_OBJECT_SET_SPRITE_POS_TO_OFFSET_MAP_COORDS event_object_m
     SYMBOL_SIZES
         "SetSpritePosToOffsetMapCoords=76")
 
+add_agbcc_module(EVENT_OBJECT_SET_SPRITE_POS_TO_OFFSET_MAP_COORDS event_object_movement_move_in_place_family
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_MOVE_IN_PLACE_FAMILY
+    SYMBOL_SIZES
+        "MovementType_MoveInPlace_Step1=28")
+
 add_agbcc_module(EVENT_OBJECT_SET_SPRITE_POS_TO_OFFSET_MAP_COORDS event_object_movement_invisible_step1
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_INVISIBLE_STEP1
