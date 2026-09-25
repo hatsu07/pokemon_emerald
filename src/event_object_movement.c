@@ -9923,3 +9923,144 @@ void SetBerryTreeJustPicked(u8 localId, u8 mapNum, u8 mapGroup)
 
 #endif /* EVENT_OBJECT_MOVEMENT_IS_BERRY_TREE_SPARKLING */
 /* END EVENT_OBJECT_TRAINER_BERRY_B3131 */
+
+/* BEGIN EVENT_OBJECT_COORD_TRANSFORM_B3136 */
+#if defined(EVENT_OBJECT_MOVEMENT_GET_MAP_COORDS_FROM_SPRITE_POS)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed short s16;
+typedef signed int s32;
+
+#include "field/coords16.h"
+
+struct SaveBlock1PositionCompat
+{
+    struct Coords16 pos;
+};
+
+extern struct SaveBlock1PositionCompat *gSaveBlock1Ptr;
+extern u16 gTotalCameraPixelOffsetX[];
+extern u16 gTotalCameraPixelOffsetY[];
+
+void GetMapCoordsFromSpritePos(s16 x, s16 y, s16 *destX, s16 *destY)
+{
+    *destX = (x - gSaveBlock1Ptr->pos.x) << 4;
+    *destY = (y - gSaveBlock1Ptr->pos.y) << 4;
+    *destX -= gTotalCameraPixelOffsetX[0];
+    *destY -= gTotalCameraPixelOffsetY[0];
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GET_MAP_COORDS_FROM_SPRITE_POS */
+
+#if defined(EVENT_OBJECT_MOVEMENT_SET_SPRITE_POS_TO_MAP_COORDS)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed short s16;
+typedef signed int s32;
+
+#include "field/coords16.h"
+
+struct SaveBlock1PositionCompat
+{
+    struct Coords16 pos;
+};
+
+struct CameraObjectPositionCompat
+{
+    void (*callback)(struct CameraObjectPositionCompat *);
+    u32 spriteId;
+    s32 movementSpeedX;
+    s32 movementSpeedY;
+    s32 x;
+    s32 y;
+};
+
+extern struct SaveBlock1PositionCompat *gSaveBlock1Ptr;
+extern struct CameraObjectPositionCompat sRuntimeWork20;
+#define gFieldCamera sRuntimeWork20
+
+extern u16 gTotalCameraPixelOffsetX[];
+extern u16 gTotalCameraPixelOffsetY[];
+
+void SetSpritePosToMapCoords(
+    s16 mapX,
+    s16 mapY,
+    s16 *destX,
+    s16 *destY)
+{
+    s16 dx = -gTotalCameraPixelOffsetX[0] - gFieldCamera.x;
+    s16 dy = -gTotalCameraPixelOffsetY[0] - gFieldCamera.y;
+
+    if (gFieldCamera.x > 0)
+        dx += 16;
+
+    if (gFieldCamera.x < 0)
+        dx -= 16;
+
+    if (gFieldCamera.y > 0)
+        dy += 16;
+
+    if (gFieldCamera.y < 0)
+        dy -= 16;
+
+    *destX = ((mapX - gSaveBlock1Ptr->pos.x) << 4) + dx;
+    *destY = ((mapY - gSaveBlock1Ptr->pos.y) << 4) + dy;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SET_SPRITE_POS_TO_MAP_COORDS */
+
+#if defined(EVENT_OBJECT_MOVEMENT_SET_SPRITE_POS_TO_OFFSET_MAP_COORDS)
+typedef signed short s16;
+
+extern void SetSpritePosToMapCoords(
+    s16 mapX,
+    s16 mapY,
+    s16 *destX,
+    s16 *destY);
+
+void SetSpritePosToOffsetMapCoords(s16 *x, s16 *y, s16 dx, s16 dy)
+{
+    SetSpritePosToMapCoords(*x, *y, x, y);
+    *x += dx;
+    *y += dy;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SET_SPRITE_POS_TO_OFFSET_MAP_COORDS */
+
+#if defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_MOVING_CAMERA_OFFSET)
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef signed short s16;
+typedef signed int s32;
+
+struct CameraObjectPositionCompat
+{
+    void (*callback)(struct CameraObjectPositionCompat *);
+    u32 spriteId;
+    s32 movementSpeedX;
+    s32 movementSpeedY;
+    s32 x;
+    s32 y;
+};
+
+extern struct CameraObjectPositionCompat sRuntimeWork20;
+#define gFieldCamera sRuntimeWork20
+
+void GetEventObjectMovingCameraOffset(s16 *x, s16 *y)
+{
+    *x = 0;
+    *y = 0;
+
+    if (gFieldCamera.x > 0)
+        (*x)++;
+
+    if (gFieldCamera.x < 0)
+        (*x)--;
+
+    if (gFieldCamera.y > 0)
+        (*y)++;
+
+    if (gFieldCamera.y < 0)
+        (*y)--;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_MOVING_CAMERA_OFFSET */
+/* END EVENT_OBJECT_COORD_TRANSFORM_B3136 */

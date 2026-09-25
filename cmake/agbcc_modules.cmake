@@ -1979,6 +1979,22 @@ add_agbcc_module(EVENT_OBJECT_IS_BERRY_TREE_SPARKLING event_object_movement_is_b
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_IS_BERRY_TREE_SPARKLING)
 # END MATCHING AGBCC EVENT OBJECT TRAINER BERRY BATCH3131
+# BEGIN MATCHING AGBCC EVENT OBJECT COORD TRANSFORM BATCH3136
+add_agbcc_module(EVENT_OBJECT_GET_MAP_COORDS_FROM_SPRITE_POS event_object_movement_get_map_coords_from_sprite_pos
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_GET_MAP_COORDS_FROM_SPRITE_POS)
+add_agbcc_module(EVENT_OBJECT_SET_SPRITE_POS_TO_MAP_COORDS event_object_movement_set_sprite_pos_to_map_coords
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_SET_SPRITE_POS_TO_MAP_COORDS)
+add_agbcc_module(EVENT_OBJECT_SET_SPRITE_POS_TO_OFFSET_MAP_COORDS event_object_movement_set_sprite_pos_to_offset_map_coords
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_SET_SPRITE_POS_TO_OFFSET_MAP_COORDS
+    SYMBOL_SIZES
+        "SetSpritePosToOffsetMapCoords=76")
+add_agbcc_module(EVENT_OBJECT_GET_EVENT_OBJECT_MOVING_CAMERA_OFFSET event_object_movement_get_event_object_moving_camera_offset
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_MOVING_CAMERA_OFFSET)
+# END MATCHING AGBCC EVENT OBJECT COORD TRANSFORM BATCH3136
 # BEGIN MATCHING AGBCC EVENT OBJECT COORD HELPERS BATCH3117
 add_agbcc_module(EVENT_OBJECT_GROUND_EFFECT_DEEP_SAND_TRACKS_HELPER event_object_movement_ground_effect_deep_sand_tracks_helper
     SOURCE event_object_movement
