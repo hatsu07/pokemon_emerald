@@ -160,8 +160,17 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
 endmacro()
 
 add_agbcc_module(ITEM_QUANTITY item_quantity NO_APPEND)
+add_agbcc_module(MYSTERY_EVENT_SCRIPT mystery_event_script NO_APPEND
+    SYMBOL_SIZES
+        "MEScrCmd_setstatus=16"
+        "MEScrCmd_setenigmaberry=200"
+        "MEScrCmd_initramscript=104"
+        "MEScrCmd_setrecordmixinggift=44"
+        "MEScrCmd_checksum=72"
+        "MEScrCmd_crc=76")
 
 set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
+list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/item_suffix.o"
     ITEM_SUFFIX_OBJECT_INDEX)

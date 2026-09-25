@@ -25,6 +25,12 @@ macro(replace_linker_text_module OLD_MODULE NEW_MODULE CONTEXT)
         "${CONTEXT}")
 endmacro()
 
+# BATCH: whole-owner Mystery Event script replacement.
+replace_linker_text_module(
+    mystery_event_script
+    mystery_event_script
+    "Mystery Event script whole-owner")
+
 macro(add_linker_absolute_bindings CONTEXT BINDINGS)
     string(REPLACE "\r\n" "\n" LINKER_BINDINGS_NORMALIZED "${BINDINGS}")
     string(REPLACE "\n" ";" LINKER_BINDING_LINES "${LINKER_BINDINGS_NORMALIZED}")
