@@ -9635,3 +9635,197 @@ u8 IsMetatileDirectionallyImpassable(
 }
 #endif /* EVENT_OBJECT_MOVEMENT_IS_METATILE_DIRECTIONALLY_IMPASSABLE */
 /* END EVENT_OBJECT_COLLISION_EXACT_HELPERS_B3125 */
+
+/* BEGIN EVENT_OBJECT_COLLISION_REMAINING_B3128 */
+#if defined(EVENT_OBJECT_MOVEMENT_COLLISION_REMAINING_PREFIX)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed short s16;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+#define COLLISION_NONE 0
+#define COLLISION_OUTSIDE_RANGE 1
+#define COLLISION_IMPASSABLE 2
+#define COLLISION_ELEVATION_MISMATCH 3
+#define COLLISION_OBJECT_EVENT 4
+
+struct CollisionNibblePair
+{
+    u8 low : 4;
+    u8 high : 4;
+} __attribute__((packed));
+
+#define EVENT_OBJECT_CURRENT_ELEVATION(obj) \
+    (((struct CollisionNibblePair *)&(obj)->elevation)->low)
+
+#define EVENT_OBJECT_RANGE_NIBBLES(obj) \
+    (*(struct CollisionNibblePair *)((u8 *)(obj) + 0x19))
+
+extern bool8 MapGridIsImpassableAt(s32 x, s32 y);
+extern s32 GetMapBorderIdAt(s32 x, s32 y);
+/* The original Japanese object had implicit-int call semantics here. */
+extern s32 CanCameraMoveInDirection(u8 direction);
+extern bool8 IsZCoordMismatchAt(u8 zCoord, s16 x, s16 y);
+
+extern u8 IsMetatileDirectionallyImpassable(
+    struct ObjectEvent *objectEvent,
+    s16 x,
+    s16 y,
+    u8 direction);
+extern u8 DoesObjectCollideWithObjectAt(
+    struct ObjectEvent *objectEvent,
+    s16 x,
+    s16 y);
+
+u8 IsCoordOutsideEventObjectMovementRange(
+    struct ObjectEvent *objectEvent,
+    s16 x,
+    s16 y);
+
+u8 GetCollisionAtCoords(
+    struct ObjectEvent *objectEvent,
+    s16 x,
+    s16 y,
+    u32 dir)
+{
+    u8 direction = dir;
+
+    if (IsCoordOutsideEventObjectMovementRange(objectEvent, x, y))
+        return COLLISION_OUTSIDE_RANGE;
+    else if (MapGridIsImpassableAt(x, y)
+             || GetMapBorderIdAt(x, y) == -1
+             || IsMetatileDirectionallyImpassable(objectEvent, x, y, direction))
+        return COLLISION_IMPASSABLE;
+    else if (objectEvent->trackedByCamera
+             && !CanCameraMoveInDirection(direction))
+        return COLLISION_IMPASSABLE;
+    else if (IsZCoordMismatchAt(
+                 EVENT_OBJECT_CURRENT_ELEVATION(objectEvent), x, y))
+        return COLLISION_ELEVATION_MISMATCH;
+    else if (DoesObjectCollideWithObjectAt(objectEvent, x, y))
+        return COLLISION_OBJECT_EVENT;
+
+    return COLLISION_NONE;
+}
+
+u8 GetCollisionFlagsAtCoords(
+    struct ObjectEvent *objectEvent,
+    s16 x,
+    s16 y,
+    u8 direction)
+{
+    u8 flags = 0;
+
+    if (IsCoordOutsideEventObjectMovementRange(objectEvent, x, y))
+        flags |= 1 << (COLLISION_OUTSIDE_RANGE - 1);
+
+    if (MapGridIsImpassableAt(x, y)
+        || GetMapBorderIdAt(x, y) == -1
+        || IsMetatileDirectionallyImpassable(objectEvent, x, y, direction)
+        || (objectEvent->trackedByCamera
+            && !CanCameraMoveInDirection(direction)))
+        flags |= 1 << (COLLISION_IMPASSABLE - 1);
+
+    if (IsZCoordMismatchAt(
+            EVENT_OBJECT_CURRENT_ELEVATION(objectEvent), x, y))
+        flags |= 1 << (COLLISION_ELEVATION_MISMATCH - 1);
+
+    if (DoesObjectCollideWithObjectAt(objectEvent, x, y))
+        flags |= 1 << (COLLISION_OBJECT_EVENT - 1);
+
+    return flags;
+}
+
+u8 IsCoordOutsideEventObjectMovementRange(
+    struct ObjectEvent *objectEvent,
+    s16 x,
+    s16 y)
+{
+    s16 left;
+    s16 right;
+    s16 top;
+    s16 bottom;
+
+    if (EVENT_OBJECT_RANGE_NIBBLES(objectEvent).low != 0)
+    {
+        left = objectEvent->initialX
+             - EVENT_OBJECT_RANGE_NIBBLES(objectEvent).low;
+        right = objectEvent->initialX
+              + EVENT_OBJECT_RANGE_NIBBLES(objectEvent).low;
+
+        if (left > x || right < x)
+            return 1;
+    }
+
+    if (EVENT_OBJECT_RANGE_NIBBLES(objectEvent).high != 0)
+    {
+        top = objectEvent->initialY
+            - EVENT_OBJECT_RANGE_NIBBLES(objectEvent).high;
+        bottom = objectEvent->initialY
+               + EVENT_OBJECT_RANGE_NIBBLES(objectEvent).high;
+
+        if (top > y || bottom < y)
+            return 1;
+    }
+
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_COLLISION_REMAINING_PREFIX */
+
+#if defined(EVENT_OBJECT_MOVEMENT_DOES_OBJECT_COLLIDE)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed short s16;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+#define OBJECT_EVENTS_COUNT 16
+
+struct CollisionNibblePair
+{
+    u8 low : 4;
+    u8 high : 4;
+} __attribute__((packed));
+
+#define EVENT_OBJECT_CURRENT_ELEVATION(obj) \
+    (((struct CollisionNibblePair *)&(obj)->elevation)->low)
+
+extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
+extern bool8 AreZCoordsCompatible(u8 a, u8 b);
+
+u8 DoesObjectCollideWithObjectAt(
+    struct ObjectEvent *objectEvent,
+    s16 x,
+    s16 y)
+{
+    u8 i;
+    struct ObjectEvent *curObject;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        curObject = &gObjectEvents[i];
+
+        if (curObject->active && curObject != objectEvent)
+        {
+            if ((curObject->currentX == x && curObject->currentY == y)
+                || (curObject->previousX == x
+                    && curObject->previousY == y))
+            {
+                if (AreZCoordsCompatible(
+                        EVENT_OBJECT_CURRENT_ELEVATION(objectEvent),
+                        EVENT_OBJECT_CURRENT_ELEVATION(curObject)))
+                    return 1;
+            }
+        }
+    }
+
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DOES_OBJECT_COLLIDE */
+/* END EVENT_OBJECT_COLLISION_REMAINING_B3128 */
