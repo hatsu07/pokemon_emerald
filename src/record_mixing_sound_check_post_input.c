@@ -1,4 +1,5 @@
 #include "core/task.h"
+#include "record_mixing/sound_check_driver.h"
 
 extern bool8 Task_ProcessSoundCheckMenuInput(u8 taskId);
 extern void Task_HandleDrawingSoundCheckMenuText(u8 taskId);
@@ -30,7 +31,7 @@ extern bool8 IsDma3ManagerBusyWithBgCopy(void);
 extern bool8 InitWindows(const struct WindowTemplate *templates);
 extern void ShowBg(u8 bg);
 extern void Task_DrawPanTestMenu(u8 taskId);
-extern void Task_DrawDriverTestMenu(u8 taskId);
+
 
 void Task_ProcessSoundCheckMenuInputAndRedraw(u8 taskId) {
   if (Task_ProcessSoundCheckMenuInput(taskId))
