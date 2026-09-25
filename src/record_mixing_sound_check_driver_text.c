@@ -1,10 +1,11 @@
 #include "core/global.h"
+#include "record_mixing/sound_check.h"
 
 extern u32 sDriverTestMenuItems[];
 extern u8 sDriverTestSoundId;
 extern u8 sDriverTestStereo;
 extern u8 sDriverTestPanning;
-extern void PrintSignedNumber(s32 value, u8 x, u8 y, u8 n);
+
 
 void PrintDriverTestMenuText(void) {
   register u32 *items asm("r4") = sDriverTestMenuItems;

@@ -1,4 +1,5 @@
 #include "core/task.h"
+#include "record_mixing/sound_check.h"
 
 extern void *memcpy(void *dest, const void *src, unsigned long size);
 extern const u8 sPanTestText_SE[];
@@ -8,7 +9,7 @@ extern void AddTextPrinterParameterized(u8 windowId, u8 fontId, const u8 *str,
 extern void SetGpuReg(u8 regOffset, u16 value);
 extern u32 sDriverTestMenuItems[];
 extern void PrintPanTestMenuText(void);
-extern void Task_ProcessPanTestInput(u8 taskId);
+
 
 void Task_DrawPanTestMenu(u8 taskId) {
   u8 seText[3];

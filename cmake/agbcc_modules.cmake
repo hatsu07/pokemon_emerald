@@ -1722,11 +1722,15 @@ add_agbcc_module(RECORD_MIXING_SOUND_CHECK_DRIVER_TEXT record_mixing_sound_check
         "PrintDriverTestMenuText=180"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_DRIVER_TEXT_C_OBJECT}")
+add_agbcc_module(RECORD_MIXING_SOUND_CHECK_SIGNED_NUMBER record_mixing_sound_check_signed_number NO_APPEND)
+list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_SIGNED_NUMBER_C_OBJECT}")
 add_agbcc_module(RECORD_MIXING_SOUND_CHECK_PAN record_mixing_sound_check_pan NO_APPEND
     SYMBOL_SIZES
         "Task_DrawPanTestMenu=160"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_PAN_C_OBJECT}")
+add_agbcc_module(RECORD_MIXING_SOUND_CHECK_PAN_INPUT record_mixing_sound_check_pan_input NO_APPEND)
+list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_PAN_INPUT_C_OBJECT}")
 add_agbcc_module(RECORD_MIXING_SOUND_CHECK_TASK_INIT record_mixing_sound_check_task_init NO_APPEND
     SYMBOL_SIZES
         "Task_InitSoundCheckMenu=152"
