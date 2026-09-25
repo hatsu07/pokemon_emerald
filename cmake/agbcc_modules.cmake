@@ -2688,3 +2688,12 @@ add_agbcc_module(BATTLE_GFX_SFX_UTIL_C_OWNER battle_gfx_sfx_util
         "ShouldPlayNormalMonCry=80"
 )
 # END BATTLE_GFX_SFX_UTIL_C_OWNER
+
+# BEGIN STARTER_CHOOSE_SPRITE_CALLBACKS_C_OWNER
+add_agbcc_module(STARTER_CHOOSE_SPRITE_CALLBACKS_C_OWNER starter_choose
+    SYMBOL_SIZES
+        "SpriteCB_SelectionHand=96"
+        "SpriteCB_Pokeball=56"
+        "StarterPokemonSpriteCallback=64"
+)
+# END STARTER_CHOOSE_SPRITE_CALLBACKS_C_OWNER
