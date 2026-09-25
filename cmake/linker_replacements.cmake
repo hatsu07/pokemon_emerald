@@ -578,7 +578,9 @@ string(CONCAT FIELD_CAMERA_OFFSET_NEW_PLACEMENT
     "        ${C_BUILD_DIR}/field_camera_coords8_add.o(.text);\n"
     "        ${ASM_BUILD_DIR}/field_camera_after_add_tile_offset.o(.text);\n"
     "        ${C_BUILD_DIR}/field_camera_set_panning_callback.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/field_camera_after_set_panning_callback.o(.text);")
+    "        ${ASM_BUILD_DIR}/field_camera_after_set_panning_callback.o(.text);\n"
+    "        ${C_BUILD_DIR}/field_camera_set_panning.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/field_camera_after_set_panning.o(.text);")
 replace_linker_text_placement(
     field_camera
     "${FIELD_CAMERA_OFFSET_NEW_PLACEMENT}"
