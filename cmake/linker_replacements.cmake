@@ -1454,3 +1454,10 @@ replace_linker_text_placement(
     "${C_BUILD_DIR}/contest_link.o(.text);"
     "Contest link C owner")
 # END CONTEST_LINK_C_OWNER
+
+# BEGIN WALLCLOCK_C_OWNER
+replace_linker_text_module(
+    wallclock
+    wallclock
+    "Wallclock whole-owner C replacement")
+# END WALLCLOCK_C_OWNER
