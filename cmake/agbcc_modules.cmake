@@ -1853,45 +1853,39 @@ add_agbcc_module(MYSTERY_GIFT_MENU_GET_MYSTERY_GIFT_BASE_BLOCK mystery_gift_menu
 
 # END MATCHING AGBCC MYSTERY GIFT SERVER COMMON_MAINSEQ_0 BATCH427
 
-# BEGIN MATCHING AGBCC FIELD_CAMERA OFFSET BATCH431
-add_agbcc_module(FIELD_CAMERA_OFFSET field_camera_offset)
-# END MATCHING AGBCC FIELD_CAMERA OFFSET BATCH431
-
-# BEGIN FIELD_CAMERA_COORDS8_ADD_C_OWNER
-add_agbcc_module(FIELD_CAMERA_COORDS8_ADD_C_OWNER field_camera_coords8_add
+# BEGIN FIELD_CAMERA_C_OWNER
+add_agbcc_module(FIELD_CAMERA_C_OWNER field_camera
     SYMBOL_SIZES
+        "move_tilemap_camera_to_upper_left_corner_=16"
+        "tilemap_move_something=28"
         "coords8_add=16"
         "move_tilemap_camera_to_upper_left_corner=16"
-)
-# END FIELD_CAMERA_COORDS8_ADD_C_OWNER
-
-# BEGIN FIELD_CAMERA_SET_PANNING_CALLBACK
-add_agbcc_module(FIELD_CAMERA_SET_PANNING_CALLBACK field_camera_set_panning_callback
-    SYMBOL_SIZES
+        "FieldUpdateBgTilemapScroll=100"
+        "GetCameraOffsetWithPan=44"
+        "DrawWholeMapView=44"
+        "DrawWholeMapViewInternal=132"
+        "RedrawMapSlicesForCameraUpdate=76"
+        "RedrawMapSliceNorth=96"
+        "RedrawMapSliceSouth=76"
+        "RedrawMapSliceEast=88"
+        "RedrawMapSliceWest=108"
+        "CurrentMapDrawMetatileAt=60"
+        "DrawDoorMetatileAt=52"
+        "DrawMetatileAt=104"
+        "DrawMetatile=308"
+        "MapPosToBgTilemapOffset=72"
+        "CameraUpdateCallback=40"
+        "ResetCameraUpdateInfo=24"
+        "InitCameraUpdateCallback=64"
+        "CameraUpdate=272"
+        "MoveCameraAndRedrawMap=60"
         "SetCameraPanningCallback=12"
-)
-# END FIELD_CAMERA_SET_PANNING_CALLBACK
-
-# BEGIN FIELD_CAMERA_SET_PANNING
-add_agbcc_module(FIELD_CAMERA_SET_PANNING field_camera_set_panning
-    SYMBOL_SIZES
-        "SetCameraPanning=28"
-)
-# END FIELD_CAMERA_SET_PANNING
-
-add_agbcc_module(FIELD_CAMERA_INSTALL_PAN_AHEAD field_camera_install_pan_ahead
-    SYMBOL_SIZES
+        "SetCameraPanning=24"
         "InstallCameraPanAheadCallback=48"
+        "UpdateCameraPanning=76"
+        "CameraPanningCB_PanAhead=160"
 )
-
-add_agbcc_module(FIELD_CAMERA_UPDATE_PANNING field_camera_update_panning
-    SYMBOL_SIZES
-        "UpdateCameraPanning=68"
-)
-add_agbcc_module(FIELD_CAMERA_PAN_AHEAD field_camera_pan_ahead
-    SYMBOL_SIZES
-        "CameraPanningCB_PanAhead=144"
-)
+# END FIELD_CAMERA_C_OWNER
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER FIRST_NONNULL_ELSE_SECOND BATCH433
 

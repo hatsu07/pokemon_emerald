@@ -573,24 +573,12 @@ replace_linker_text_placement(
     "${MYSTERY_GIFT_MENU_GET_MYSTERY_GIFT_BASE_BLOCK_NEW_PLACEMENT}"
     "Batch426 GetMysteryGiftBaseBlock")
 # END MATCHING AGBCC MYSTERY_GIFT_MENU GET_MYSTERY_GIFT_BASE_BLOCK BATCH426
-# BEGIN MATCHING AGBCC FIELD_CAMERA OFFSET BATCH431
-string(CONCAT FIELD_CAMERA_OFFSET_NEW_PLACEMENT
-    "${C_BUILD_DIR}/field_camera_offset.o(.text);\n"
-    "        ${C_BUILD_DIR}/field_camera_coords8_add.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/field_camera_after_add_tile_offset.o(.text);\n"
-    "        ${C_BUILD_DIR}/field_camera_set_panning_callback.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/field_camera_after_set_panning_callback.o(.text);\n"
-    "        ${C_BUILD_DIR}/field_camera_set_panning.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/field_camera_after_set_panning.o(.text);\n"
-    "        ${C_BUILD_DIR}/field_camera_install_pan_ahead.o(.text);\n"
-    "        ${C_BUILD_DIR}/field_camera_update_panning.o(.text);\n"
-    "        ${C_BUILD_DIR}/field_camera_pan_ahead.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/field_camera_after_install_pan_ahead.o(.text);")
+# BEGIN FIELD_CAMERA_C_OWNER
 replace_linker_text_placement(
     field_camera
-    "${FIELD_CAMERA_OFFSET_NEW_PLACEMENT}"
-    "Batch431 field camera offset")
-# END MATCHING AGBCC FIELD_CAMERA OFFSET BATCH431
+    "${C_BUILD_DIR}/field_camera.o(.text);"
+    "Field camera C owner")
+# END FIELD_CAMERA_C_OWNER
 
 # BEGIN MATCHING AGBCC MYSTERY GIFT SERVER FIRST_NONNULL_ELSE_SECOND BATCH433
 # Batch427 before-ASM refined into before/C/after around first-nonnull helper.
