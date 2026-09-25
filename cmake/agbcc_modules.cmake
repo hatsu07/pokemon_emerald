@@ -2081,6 +2081,10 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_player_jump_tail
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
+
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_player_walk_slide_family
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_WALK_SLIDE_FAMILY)
 add_agbcc_module(EVENT_OBJECT_NPC_APPLY_ANIM_LOOPING event_object_movement_npc_apply_anim_looping
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_NPC_APPLY_ANIM_LOOPING)

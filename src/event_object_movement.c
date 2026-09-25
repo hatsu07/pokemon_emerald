@@ -11209,3 +11209,267 @@ bool8 CopyablePlayerMovement_Jump2(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_COPY_PLAYER_WALK_SLIDE_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+
+extern u8 sMovementTypeInitialDirections[];
+
+/*
+ * Matching declaration for these historical call sites. The separately
+ * materialized helper definition remains unchanged.
+ */
+extern u32 state_to_direction(
+    u8 initialDirection,
+    u32 directionSequenceIndex,
+    u32 playerDirection);
+
+extern void EventObjectMoveDestCoords(
+    struct ObjectEvent *objectEvent,
+    u32 direction,
+    s16 *x,
+    s16 *y);
+extern void EventObjectSetSingleMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 movementActionId);
+extern u8 GetFaceDirectionMovementAction(u32 direction);
+extern u8 GetWalkNormalMovementAction(u32 direction);
+extern u8 GetWalkFastMovementAction(u32 direction);
+extern u8 GetWalkFastestMovementAction(u32 direction);
+extern u8 GetSlideMovementAction(u32 direction);
+extern u8 GetCollisionAtCoords(
+    struct ObjectEvent *objectEvent,
+    s16 x,
+    s16 y,
+    u32 direction);
+extern u8 MapGridGetMetatileBehaviorAt(s16 x, s16 y);
+extern bool8 EventObjectIsFarawayIslandMew(
+    struct ObjectEvent *objectEvent);
+extern u32 GetMewMoveDirection(void);
+
+bool8 CopyablePlayerMovement_None(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 playerDirection,
+    bool8 (*tileCallback)(u8))
+{
+    return FALSE;
+}
+
+bool8 CopyablePlayerMovement_FaceDirection(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 playerDirection,
+    bool8 (*tileCallback)(u8))
+{
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetFaceDirectionMovementAction(
+            state_to_direction(
+                sMovementTypeInitialDirections[objectEvent->movementType],
+                objectEvent->directionSequenceIndex,
+                playerDirection)));
+    objectEvent->singleMovementActive = TRUE;
+    sprite->data[1] = 2;
+    return TRUE;
+}
+
+bool8 CopyablePlayerMovement_WalkNormal(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 playerDirection,
+    bool8 (*tileCallback)(u8))
+{
+    u32 direction;
+    s16 x;
+    s16 y;
+
+    direction = playerDirection;
+    if (EventObjectIsFarawayIslandMew(objectEvent))
+    {
+        direction = GetMewMoveDirection();
+        if (direction == 0)
+        {
+            direction = playerDirection;
+            direction = state_to_direction(
+                sMovementTypeInitialDirections[objectEvent->movementType],
+                objectEvent->directionSequenceIndex,
+                direction);
+            EventObjectMoveDestCoords(objectEvent, direction, &x, &y);
+            EventObjectSetSingleMovement(
+                objectEvent,
+                sprite,
+                GetFaceDirectionMovementAction(direction));
+            objectEvent->singleMovementActive = TRUE;
+            sprite->data[1] = 2;
+            return TRUE;
+        }
+    }
+    else
+    {
+        direction = state_to_direction(
+            sMovementTypeInitialDirections[objectEvent->movementType],
+            objectEvent->directionSequenceIndex,
+            direction);
+    }
+
+    EventObjectMoveDestCoords(objectEvent, direction, &x, &y);
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetWalkNormalMovementAction(direction));
+
+    if (
+        GetCollisionAtCoords(objectEvent, x, y, direction)
+        || (
+            tileCallback != 0
+            && !tileCallback(MapGridGetMetatileBehaviorAt(x, y))
+        )
+    )
+        EventObjectSetSingleMovement(
+            objectEvent,
+            sprite,
+            GetFaceDirectionMovementAction(direction));
+
+    objectEvent->singleMovementActive = TRUE;
+    sprite->data[1] = 2;
+    return TRUE;
+}
+
+bool8 CopyablePlayerMovement_WalkFast(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 playerDirection,
+    bool8 (*tileCallback)(u8))
+{
+    u32 direction;
+    s16 x;
+    s16 y;
+
+    direction = playerDirection;
+    direction = state_to_direction(
+        sMovementTypeInitialDirections[objectEvent->movementType],
+        objectEvent->directionSequenceIndex,
+        direction);
+    EventObjectMoveDestCoords(objectEvent, direction, &x, &y);
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetWalkFastMovementAction(direction));
+
+    if (
+        GetCollisionAtCoords(objectEvent, x, y, direction)
+        || (
+            tileCallback != 0
+            && !tileCallback(MapGridGetMetatileBehaviorAt(x, y))
+        )
+    )
+        EventObjectSetSingleMovement(
+            objectEvent,
+            sprite,
+            GetFaceDirectionMovementAction(direction));
+
+    objectEvent->singleMovementActive = TRUE;
+    sprite->data[1] = 2;
+    return TRUE;
+}
+
+bool8 CopyablePlayerMovement_WalkFaster(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 playerDirection,
+    bool8 (*tileCallback)(u8))
+{
+    u32 direction;
+    s16 x;
+    s16 y;
+
+    direction = playerDirection;
+    direction = state_to_direction(
+        sMovementTypeInitialDirections[objectEvent->movementType],
+        objectEvent->directionSequenceIndex,
+        direction);
+    EventObjectMoveDestCoords(objectEvent, direction, &x, &y);
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetWalkFastestMovementAction(direction));
+
+    if (
+        GetCollisionAtCoords(objectEvent, x, y, direction)
+        || (
+            tileCallback != 0
+            && !tileCallback(MapGridGetMetatileBehaviorAt(x, y))
+        )
+    )
+        EventObjectSetSingleMovement(
+            objectEvent,
+            sprite,
+            GetFaceDirectionMovementAction(direction));
+
+    objectEvent->singleMovementActive = TRUE;
+    sprite->data[1] = 2;
+    return TRUE;
+}
+
+bool8 CopyablePlayerMovement_Slide(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 playerDirection,
+    bool8 (*tileCallback)(u8))
+{
+    u32 direction;
+    s16 x;
+    s16 y;
+
+    direction = playerDirection;
+    direction = state_to_direction(
+        sMovementTypeInitialDirections[objectEvent->movementType],
+        objectEvent->directionSequenceIndex,
+        direction);
+    EventObjectMoveDestCoords(objectEvent, direction, &x, &y);
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetSlideMovementAction(direction));
+
+    if (
+        GetCollisionAtCoords(objectEvent, x, y, direction)
+        || (
+            tileCallback != 0
+            && !tileCallback(MapGridGetMetatileBehaviorAt(x, y))
+        )
+    )
+        EventObjectSetSingleMovement(
+            objectEvent,
+            sprite,
+            GetFaceDirectionMovementAction(direction));
+
+    objectEvent->singleMovementActive = TRUE;
+    sprite->data[1] = 2;
+    return TRUE;
+}
+#endif
+

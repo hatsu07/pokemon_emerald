@@ -459,9 +459,9 @@ gMovementTypeFuncs_CopyPlayer: @ 0x084E5EAC
 gCopyPlayerMovementFuncs: @ 0x084E5EB8
 	.4byte CopyablePlayerMovement_None
 	.4byte CopyablePlayerMovement_FaceDirection
-	.4byte CopyablePlayerMovement_GoSpeed0
-	.4byte CopyablePlayerMovement_GoSpeed1
-	.4byte CopyablePlayerMovement_GoSpeed2
+	.4byte CopyablePlayerMovement_WalkNormal
+	.4byte CopyablePlayerMovement_WalkFast
+	.4byte CopyablePlayerMovement_WalkFaster
 	.4byte CopyablePlayerMovement_Slide
 	.4byte CopyablePlayerMovement_JumpInPlace
 	.4byte CopyablePlayerMovement_Jump
