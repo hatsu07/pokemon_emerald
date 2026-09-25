@@ -10844,3 +10844,117 @@ bool8 MovementType_Buried_Step0(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_DISGUISE_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+#define FLDEFF_TREE_DISGUISE 28
+#define FLDEFF_MOUNTAIN_DISGUISE 29
+
+extern struct ObjectEvent gObjectEvents[];
+extern u32 gFieldEffectArguments[];
+
+extern void EventObjectGetLocalIdAndMap(
+    struct ObjectEvent *objectEvent,
+    u32 *localId,
+    u32 *mapNum,
+    u32 *mapGroup);
+extern u8 FieldEffectStart(u8 fieldEffectId);
+extern void UpdateEventObjectCurrentMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    bool8 (*callback)(struct ObjectEvent *, struct Sprite *));
+extern void ClearEventObjectMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+bool8 MovementType_Disguise_Callback(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_TreeDisguise(struct Sprite *sprite)
+{
+    struct ObjectEvent *objectEvent;
+
+    objectEvent = &gObjectEvents[sprite->data[0]];
+    if (
+        objectEvent->directionSequenceIndex == 0
+        || (
+            objectEvent->directionSequenceIndex == 1
+            && !sprite->data[7]
+        )
+    )
+    {
+        EventObjectGetLocalIdAndMap(
+            objectEvent,
+            &gFieldEffectArguments[0],
+            &gFieldEffectArguments[1],
+            &gFieldEffectArguments[2]);
+        objectEvent->fieldEffectSpriteId =
+            FieldEffectStart(FLDEFF_TREE_DISGUISE);
+        objectEvent->directionSequenceIndex = 1;
+        sprite->data[7]++;
+    }
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_Disguise_Callback);
+}
+
+bool8 MovementType_Disguise_Callback(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    ClearEventObjectMovement(objectEvent, sprite);
+    return FALSE;
+}
+
+void MovementType_MountainDisguise(struct Sprite *sprite)
+{
+    struct ObjectEvent *objectEvent;
+
+    objectEvent = &gObjectEvents[sprite->data[0]];
+    if (
+        objectEvent->directionSequenceIndex == 0
+        || (
+            objectEvent->directionSequenceIndex == 1
+            && !sprite->data[7]
+        )
+    )
+    {
+        EventObjectGetLocalIdAndMap(
+            objectEvent,
+            &gFieldEffectArguments[0],
+            &gFieldEffectArguments[1],
+            &gFieldEffectArguments[2]);
+        objectEvent->fieldEffectSpriteId =
+            FieldEffectStart(FLDEFF_MOUNTAIN_DISGUISE);
+        objectEvent->directionSequenceIndex = 1;
+        sprite->data[7]++;
+    }
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_Disguise_Callback);
+}
+#endif
+
