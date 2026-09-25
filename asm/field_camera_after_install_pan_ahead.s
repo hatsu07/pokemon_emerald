@@ -1,4 +1,5 @@
 .set FIELD_CAMERA_SKIP_UPDATE_PANNING, 1
+.set FIELD_CAMERA_SKIP_PAN_AHEAD, 1
 .include "asm/macros.inc"
 .include "constants/constants.inc"
 .text
@@ -41,6 +42,7 @@ _08089CC0: .4byte sFieldCameraWork3
 	thumb_func_end UpdateCameraPanning
 	.endif @ FIELD_CAMERA_SKIP_UPDATE_PANNING
 
+	.ifndef FIELD_CAMERA_SKIP_PAN_AHEAD
 	thumb_func_start CameraPanningCB_PanAhead
 CameraPanningCB_PanAhead:
 	push {lr}
@@ -126,3 +128,4 @@ _08089D60:
 	pop {r0}
 	bx r0
 	thumb_func_end CameraPanningCB_PanAhead
+	.endif @ FIELD_CAMERA_SKIP_PAN_AHEAD
