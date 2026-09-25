@@ -1700,6 +1700,11 @@ add_agbcc_module(RECORD_MIXING_SOUND_CHECK record_mixing_sound_check NO_APPEND
         "Task_HandleDrawingSoundCheckMenuText=148"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_C_OBJECT}")
+add_agbcc_module(RECORD_MIXING_SOUND_CHECK_MENU_INPUT record_mixing_sound_check_menu_input NO_APPEND
+    SYMBOL_SIZES
+        "Task_ProcessSoundCheckMenuInput=496"
+)
+list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_MENU_INPUT_C_OBJECT}")
 add_agbcc_module(RECORD_MIXING_SOUND_CHECK_POST_INPUT record_mixing_sound_check_post_input NO_APPEND
     SYMBOL_SIZES
         "Task_ProcessSoundCheckMenuInputAndRedraw=48"
@@ -1736,6 +1741,11 @@ add_agbcc_module(RECORD_MIXING_SOUND_CHECK_TASK_INIT record_mixing_sound_check_t
         "Task_InitSoundCheckMenu=152"
 )
 list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_TASK_INIT_C_OBJECT}")
+add_agbcc_module(RECORD_MIXING_SOUND_CHECK_PAN_TEXT record_mixing_sound_check_pan_text NO_APPEND
+    SYMBOL_SIZES
+        "PrintPanTestMenuText=168"
+)
+list(APPEND ALL_OBJECTS "${RECORD_MIXING_SOUND_CHECK_PAN_TEXT_C_OBJECT}")
 add_agbcc_module(RECORD_MIXING_SOUND_CHECK_GPU record_mixing_sound_check_gpu NO_APPEND
     SYMBOL_SIZES
         "SoundCheck_InitGpuRegs=328"

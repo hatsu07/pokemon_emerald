@@ -1,7 +1,8 @@
 #include "core/task.h"
 #include "record_mixing/sound_check_driver.h"
+#include "record_mixing/sound_check.h"
 
-extern bool8 Task_ProcessSoundCheckMenuInput(u8 taskId);
+
 extern void Task_HandleDrawingSoundCheckMenuText(u8 taskId);
 extern u8 gPaletteFade[];
 extern void DestroyWindow(u8 windowId);

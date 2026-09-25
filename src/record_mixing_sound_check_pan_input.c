@@ -22,7 +22,7 @@ extern const s8 sPanTestPanningValues[5];
 extern void SE12PanpotControl(s8 panpot);
 extern void PlaySE12WithPanning(u16 songNum, s8 panpot);
 extern void Task_InitSoundCheckMenu(u8 taskId);
-extern void PrintPanTestMenuText(void);
+
 
 void Task_ProcessPanTestInput(u8 taskId)
 {

@@ -8,7 +8,7 @@ extern void AddTextPrinterParameterized(u8 windowId, u8 fontId, const u8 *str,
                                         u8 x, u8 y, u8 speed, void *callback);
 extern void SetGpuReg(u8 regOffset, u16 value);
 extern u32 sDriverTestMenuItems[];
-extern void PrintPanTestMenuText(void);
+
 
 
 void Task_DrawPanTestMenu(u8 taskId) {
