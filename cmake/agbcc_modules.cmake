@@ -2689,11 +2689,26 @@ add_agbcc_module(BATTLE_GFX_SFX_UTIL_C_OWNER battle_gfx_sfx_util
 )
 # END BATTLE_GFX_SFX_UTIL_C_OWNER
 
-# BEGIN STARTER_CHOOSE_SPRITE_CALLBACKS_C_OWNER
-add_agbcc_module(STARTER_CHOOSE_SPRITE_CALLBACKS_C_OWNER starter_choose
+# BEGIN STARTER_CHOOSE_C_OWNER
+add_agbcc_module(STARTER_CHOOSE_C_OWNER starter_choose
     SYMBOL_SIZES
+        "GetStarterPokemon=28"
+        "VblankCB_StarterChoose=20"
+        "CB2_ChooseStarter=724"
+        "MainCallback2_StarterChoose=28"
+        "Task_StarterChoose1=96"
+        "Task_StarterChoose2=228"
+        "Task_StarterChoose3=80"
+        "Task_StarterChoose4=112"
+        "Task_StarterChoose5=172"
+        "Task_StarterChoose6=28"
+        "CreateStarterPokemonLabel=460"
+        "ClearStarterLabel=60"
+        "Task_MoveStarterChooseCursor=40"
+        "Task_CreateStarterLabel=40"
+        "CreatePokemonFrontSprite=76"
         "SpriteCB_SelectionHand=96"
         "SpriteCB_Pokeball=56"
         "StarterPokemonSpriteCallback=64"
 )
-# END STARTER_CHOOSE_SPRITE_CALLBACKS_C_OWNER
+# END STARTER_CHOOSE_C_OWNER

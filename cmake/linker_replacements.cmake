@@ -1445,12 +1445,9 @@ replace_linker_text_placement(
     "Save failed screen whole-TU C owner")
 # END SAVE_FAILED_SCREEN_C_OWNER
 
-# BEGIN STARTER_CHOOSE_SPRITE_CALLBACKS_C_OWNER
-string(CONCAT STARTER_CHOOSE_SPRITE_CALLBACKS_NEW_PLACEMENT
-    "${ASM_BUILD_DIR}/starter_choose_before_sprite_callbacks.o(.text);\n"
-    "        ${C_BUILD_DIR}/starter_choose.o(.text);")
+# BEGIN STARTER_CHOOSE_C_OWNER
 replace_linker_text_placement(
     starter_choose
-    "${STARTER_CHOOSE_SPRITE_CALLBACKS_NEW_PLACEMENT}"
-    "Starter choose sprite callbacks C owner")
-# END STARTER_CHOOSE_SPRITE_CALLBACKS_C_OWNER
+    "${C_BUILD_DIR}/starter_choose.o(.text);"
+    "Starter choose C owner")
+# END STARTER_CHOOSE_C_OWNER
