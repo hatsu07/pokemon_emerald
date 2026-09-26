@@ -14748,6 +14748,32 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_DOES_Z_COORD_MATCH)
+typedef unsigned char u8;
+typedef unsigned char bool8;
+
+#define FALSE 0
+#define TRUE 1
+#define ELEVATION_TRANSITION 0
+
+struct EventObjectZCompat
+{
+    u8 filler00[0x0B];
+    u8 currentElevation:4;
+    u8 previousElevation:4;
+};
+
+bool8 EventObjectDoesZCoordMatch(struct EventObjectZCompat *eventObject, u8 elevation)
+{
+    if (eventObject->currentElevation != ELEVATION_TRANSITION
+     && elevation != ELEVATION_TRANSITION
+     && eventObject->currentElevation != elevation)
+        return FALSE;
+
+    return TRUE;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_DOES_Z_COORD_MATCH */
+
 #if defined(EVENT_OBJECT_MOVEMENT_UPDATE_EVENT_OBJECTS_FOR_CAMERA_UPDATE)
 typedef signed short s16;
 

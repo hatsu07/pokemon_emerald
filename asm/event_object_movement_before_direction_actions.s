@@ -3378,29 +3378,3 @@ _0808E644:
 	bx r1
 	.align 2, 0
 	thumb_func_end GetEventObjectIdByXYZ
-
-	thumb_func_start EventObjectDoesZCoordMatch
-EventObjectDoesZCoordMatch:
-	push {lr}
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldrb r2, [r0, #0xb]
-	movs r0, #0xf
-	ands r0, r2
-	cmp r0, #0
-	beq _0808E670
-	cmp r1, #0
-	beq _0808E670
-	lsls r0, r2, #0x1c
-	lsrs r0, r0, #0x1c
-	cmp r0, r1
-	beq _0808E670
-	movs r0, #0
-	b _0808E672
-_0808E670:
-	movs r0, #1
-_0808E672:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end EventObjectDoesZCoordMatch
