@@ -14748,6 +14748,52 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_COPY_SPRITE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+
+#define MAX_SPRITES 64
+
+struct SpriteCopyCompat
+{
+    u8 filler00[0x20];
+    s16 x;
+    s16 y;
+    u8 filler24[0x1A];
+    u8 inUse:1;
+    u8 filler3F[4];
+    u8 subpriority;
+};
+
+extern struct SpriteCopyCompat gSprites[MAX_SPRITES];
+
+u8 CopySprite(
+    struct SpriteCopyCompat *sprite,
+    s16 x,
+    s16 y,
+    u8 subpriority)
+{
+    u8 i;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (!gSprites[i].inUse)
+        {
+            gSprites[i] = *sprite;
+            gSprites[i].x = x;
+            gSprites[i].y = y;
+            gSprites[i].subpriority = subpriority;
+            break;
+        }
+    }
+    return i;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_COPY_SPRITE */
+
 #if defined(EVENT_OBJECT_MOVEMENT_CREATE_COPY_SPRITE_AT)
 typedef unsigned char u8;
 typedef signed char s8;
