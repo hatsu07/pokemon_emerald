@@ -2102,6 +2102,13 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_template_lookup_family
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_TEMPLATE_LOOKUP_FAMILY
+    SYMBOL_SIZES
+        "GetEventObjectTemplateByLocalIdAndMap=84"
+        "FindEventObjectTemplateByLocalId=56")
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_get_base_template
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_GET_BASE_TEMPLATE)

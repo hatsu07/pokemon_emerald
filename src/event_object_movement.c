@@ -14748,6 +14748,94 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_TEMPLATE_LOOKUP_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+struct ObjectEventTemplateCompat
+{
+    u8 localId;
+    u8 filler1[23];
+};
+
+struct MapEventsCompat
+{
+    u8 objectEventCount;
+    u8 filler1[3];
+    const struct ObjectEventTemplateCompat *objectEvents;
+};
+
+struct MapHeaderCompat
+{
+    const void *mapLayout;
+    const struct MapEventsCompat *events;
+};
+
+struct SaveBlock1LookupCompat
+{
+    u8 filler0[4];
+    s8 locationMapGroup;
+    s8 locationMapNum;
+    u8 filler6[0xC70 - 6];
+    struct ObjectEventTemplateCompat objectEventTemplates[64];
+};
+
+extern struct SaveBlock1LookupCompat *gSaveBlock1Ptr;
+extern struct MapHeaderCompat gMapHeader;
+extern struct MapHeaderCompat *Overworld_GetMapHeaderByGroupAndId(
+    u8 mapGroup,
+    u8 mapNum);
+
+const struct ObjectEventTemplateCompat *FindEventObjectTemplateByLocalId(
+    u8 localId,
+    const struct ObjectEventTemplateCompat *templates,
+    u8 count);
+
+const struct ObjectEventTemplateCompat *GetEventObjectTemplateByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup)
+{
+    const struct ObjectEventTemplateCompat *templates;
+    const struct MapHeaderCompat *mapHeader;
+    u8 count;
+
+    if (gSaveBlock1Ptr->locationMapNum == mapNum
+     && gSaveBlock1Ptr->locationMapGroup == mapGroup)
+    {
+        templates = gSaveBlock1Ptr->objectEventTemplates;
+        count = gMapHeader.events->objectEventCount;
+    }
+    else
+    {
+        mapHeader = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum);
+        templates = mapHeader->events->objectEvents;
+        count = mapHeader->events->objectEventCount;
+    }
+    return FindEventObjectTemplateByLocalId(localId, templates, count);
+}
+
+const struct ObjectEventTemplateCompat *FindEventObjectTemplateByLocalId(
+    u8 localId,
+    const struct ObjectEventTemplateCompat *templates,
+    u8 count)
+{
+    u8 i;
+
+    for (i = 0; i < count; i++)
+    {
+        if (templates[i].localId == localId)
+            return &templates[i];
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_TEMPLATE_LOOKUP_FAMILY */
+
 #if defined(EVENT_OBJECT_MOVEMENT_GET_BASE_TEMPLATE)
 typedef unsigned char u8;
 typedef signed char s8;
