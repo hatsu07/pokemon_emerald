@@ -14748,6 +14748,35 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_TRY_MOVE_EVENT_OBJECT_TO_MAP_COORDS)
+typedef unsigned char u8;
+typedef signed short s16;
+
+#define MAP_OFFSET 7
+#define EVENT_OBJECTS_COUNT 16
+
+struct EventObjectTryMoveCompat
+{
+    u8 filler00[0x24];
+};
+
+extern struct EventObjectTryMoveCompat gObjectEvents[EVENT_OBJECTS_COUNT];
+extern u8 TryGetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, u8 *eventObjectId);
+extern void MoveEventObjectToMapCoords(struct EventObjectTryMoveCompat *eventObject, s16 x, s16 y);
+
+void TryMoveEventObjectToMapCoords(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y)
+{
+    u8 eventObjectId;
+
+    if (!TryGetEventObjectIdByLocalIdAndMap(localId, mapNum, mapGroup, &eventObjectId))
+    {
+        x += MAP_OFFSET;
+        y += MAP_OFFSET;
+        MoveEventObjectToMapCoords(&gObjectEvents[eventObjectId], x, y);
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_TRY_MOVE_EVENT_OBJECT_TO_MAP_COORDS */
+
 #if defined(EVENT_OBJECT_MOVEMENT_SHIFT_STILL_EVENT_OBJECT_COORDS)
 typedef unsigned char u8;
 typedef signed short s16;
