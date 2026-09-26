@@ -14748,6 +14748,28 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_SET_EVENT_OBJECT_DIRECTION)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+void SetEventObjectDirection(
+    struct ObjectEvent *objectEvent,
+    u8 direction)
+{
+    objectEvent->previousMovementDirection = objectEvent->facingDirection;
+    if (!objectEvent->facingDirectionLocked)
+        objectEvent->facingDirection = direction;
+    objectEvent->movementDirection = direction;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SET_EVENT_OBJECT_DIRECTION */
+
 #if defined(EVENT_OBJECT_MOVEMENT_SCRIPT_POINTER_FAMILY)
 typedef unsigned char u8;
 typedef signed char s8;
