@@ -14748,6 +14748,82 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_CAMERA_OBJECT_CALLBACK_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+
+#define MAX_SPRITES 64
+
+struct SpriteCameraUpdateCompat;
+typedef void (*SpriteCameraUpdateFunc)(struct SpriteCameraUpdateCompat *);
+
+struct SpriteCameraUpdateCompat
+{
+    u8 filler00[0x20];
+    s16 x;
+    s16 y;
+    u8 filler24[0xA];
+    s16 followedObjectId;
+    s16 cameraState;
+    s16 moveX;
+    s16 moveY;
+    u8 filler36[8];
+    u8 inUse:1;
+    u8 coordOffsetEnabled:1;
+    u8 invisible:1;
+    u8 otherFlags:5;
+    u8 filler3F[5];
+};
+
+extern struct SpriteCameraUpdateCompat gSprites[MAX_SPRITES];
+extern SpriteCameraUpdateFunc const sCameraObjectFuncs[3];
+
+void CameraObject_1(struct SpriteCameraUpdateCompat *sprite);
+void CameraObject_2(struct SpriteCameraUpdateCompat *sprite);
+
+extern void *memcpy(void *dst, const void *src, unsigned long size);
+
+void ObjectCB_CameraObject(struct SpriteCameraUpdateCompat *sprite)
+{
+    SpriteCameraUpdateFunc callbacks[3];
+
+    memcpy(callbacks, sCameraObjectFuncs, sizeof sCameraObjectFuncs);
+    callbacks[sprite->cameraState](sprite);
+}
+
+void CameraObject_0(struct SpriteCameraUpdateCompat *sprite)
+{
+    sprite->x = gSprites[sprite->followedObjectId].x;
+    sprite->y = gSprites[sprite->followedObjectId].y;
+    sprite->invisible = 1;
+    sprite->cameraState = 1;
+    CameraObject_1(sprite);
+}
+
+void CameraObject_1(struct SpriteCameraUpdateCompat *sprite)
+{
+    s16 x = gSprites[sprite->followedObjectId].x;
+    s16 y = gSprites[sprite->followedObjectId].y;
+
+    sprite->moveX = x - sprite->x;
+    sprite->moveY = y - sprite->y;
+    sprite->x = x;
+    sprite->y = y;
+}
+
+void CameraObject_2(struct SpriteCameraUpdateCompat *sprite)
+{
+    sprite->x = gSprites[sprite->followedObjectId].x;
+    sprite->y = gSprites[sprite->followedObjectId].y;
+    sprite->moveX = 0;
+    sprite->moveY = 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_CAMERA_OBJECT_CALLBACK_FAMILY */
+
 #if defined(EVENT_OBJECT_MOVEMENT_CAMERA_OBJECT_CONTROL_FAMILY)
 typedef unsigned char u8;
 typedef signed char s8;
