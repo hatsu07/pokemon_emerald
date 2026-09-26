@@ -14747,3 +14747,93 @@ bool8 MovementType_None_callback(
     return FALSE;
 }
 #endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_PALETTE_HELPERS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#define OBJ_EVENT_PAL_TAG_NONE 0x11FF
+#define PALSLOT_PLAYER 0
+#define PALSLOT_NPC_SPECIAL 10
+#define PALSLOT_NPC_4_PLUS_ONE 6
+#define PALSLOT_NPC_4_REFLECTION_PLUS_ONE 10
+
+struct SpecialObjectReflectionPaletteOverride
+{
+    u16 tag;
+    u16 padding;
+    const u16 *data;
+};
+
+extern u8 sCurrentReflectionType;
+extern u16 sCurrentSpecialObjectPaletteTag;
+extern u8 gReservedSpritePaletteCount;
+
+extern const u16 *sObjectEventDefaultPaletteTagListPointers[];
+extern const struct SpecialObjectReflectionPaletteOverride
+    sSpecialObjectReflectionPaletteOverrides[];
+
+extern void FreeAndReserveObjectSpritePalettes(void);
+extern void PatchObjectPaletteRange(
+    const u16 *paletteTags,
+    u8 minSlot,
+    u8 maxSlot);
+
+void InitEventObjectPalettes(u8 reflectionType)
+{
+    FreeAndReserveObjectSpritePalettes();
+    sCurrentSpecialObjectPaletteTag = OBJ_EVENT_PAL_TAG_NONE;
+    sCurrentReflectionType = reflectionType;
+
+    if (reflectionType == 1)
+    {
+        PatchObjectPaletteRange(
+            sObjectEventDefaultPaletteTagListPointers[sCurrentReflectionType],
+            PALSLOT_PLAYER,
+            PALSLOT_NPC_4_PLUS_ONE);
+        gReservedSpritePaletteCount = 8;
+    }
+    else
+    {
+        PatchObjectPaletteRange(
+            sObjectEventDefaultPaletteTagListPointers[sCurrentReflectionType],
+            PALSLOT_PLAYER,
+            PALSLOT_NPC_4_REFLECTION_PLUS_ONE);
+    }
+}
+
+u16 GetObjectPaletteTag(u8 palSlot)
+{
+    u8 i;
+
+    if (palSlot < PALSLOT_NPC_SPECIAL)
+    {
+        return sObjectEventDefaultPaletteTagListPointers
+            [sCurrentReflectionType][palSlot];
+    }
+
+    for (
+        i = 0;
+        sSpecialObjectReflectionPaletteOverrides[i].tag
+            != OBJ_EVENT_PAL_TAG_NONE;
+        i++
+    )
+    {
+        if (
+            sSpecialObjectReflectionPaletteOverrides[i].tag
+            == sCurrentSpecialObjectPaletteTag
+        )
+        {
+            return sSpecialObjectReflectionPaletteOverrides[i]
+                .data[sCurrentReflectionType];
+        }
+    }
+
+    return OBJ_EVENT_PAL_TAG_NONE;
+}
+#endif
