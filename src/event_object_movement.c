@@ -14748,6 +14748,46 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_ID_BY_XYZ)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned char bool8;
+
+#define EVENT_OBJECTS_COUNT 16
+
+struct EventObjectXYZCompat
+{
+    u8 active:1;
+    u8 flags00:7;
+    u8 filler01[0x0F];
+    s16 currentX;
+    s16 currentY;
+    u8 filler14[0x10];
+};
+
+extern struct EventObjectXYZCompat gObjectEvents[EVENT_OBJECTS_COUNT];
+extern bool8 EventObjectDoesZCoordMatch(struct EventObjectXYZCompat *eventObject, u8 elevation);
+
+u8 GetEventObjectIdByXYZ(u16 x, u16 y, u8 elevation)
+{
+    u8 i;
+
+    for (i = 0; i < EVENT_OBJECTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active)
+        {
+            if (gObjectEvents[i].currentX == x
+             && gObjectEvents[i].currentY == y
+             && EventObjectDoesZCoordMatch(&gObjectEvents[i], elevation))
+                return i;
+        }
+    }
+
+    return EVENT_OBJECTS_COUNT;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_ID_BY_XYZ */
+
 #if defined(EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_DOES_Z_COORD_MATCH)
 typedef unsigned char u8;
 typedef unsigned char bool8;
