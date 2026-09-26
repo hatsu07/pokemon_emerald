@@ -13403,3 +13403,201 @@ DEFINE_FACE_DIRECTION_FAMILY(
     10,
     3)
 #endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_BERRY_TREE_GROWTH)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+
+#define BERRY_FLAG_SET_GFX     (1 << 0)
+#define BERRY_FLAG_SPARKLING   (1 << 1)
+#define BERRY_FLAG_JUST_PICKED (1 << 2)
+
+#define BERRY_STAGE_NO_BERRY   0
+#define BERRY_STAGE_FLOWERING  5
+#define FLDEFF_BERRY_TREE_GROWTH_SPARKLE 0x17
+#define MOVEMENT_ACTION_START_ANIM_IN_DIRECTION 0x39
+
+typedef bool8 (*MovementTypeFunc)(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+extern struct ObjectEvent gObjectEvents[];
+extern MovementTypeFunc gMovementTypeFuncs_BerryTreeGrowth[];
+extern u32 gFieldEffectArguments[];
+
+extern void UpdateEventObjectCurrentMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    bool8 (*callback)(struct ObjectEvent *, struct Sprite *));
+extern void ClearEventObjectMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern void get_berry_tree_graphics(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern u8 GetStageByBerryTreeId(u8 berryTreeId);
+extern u8 FieldEffectStart(u8 fieldEffectId);
+extern void EventObjectSetSingleMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 movementActionId);
+extern bool8 EventObjectExecSingleMovementAction(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+bool8 MovementType_BerryTreeGrowth_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_BerryTreeGrowth(struct Sprite *sprite)
+{
+    struct ObjectEvent *objectEvent;
+
+    objectEvent = &gObjectEvents[sprite->data[0]];
+    if (!(sprite->data[7] & BERRY_FLAG_SET_GFX))
+    {
+        get_berry_tree_graphics(objectEvent, sprite);
+        sprite->data[7] |= BERRY_FLAG_SET_GFX;
+    }
+    UpdateEventObjectCurrentMovement(
+        objectEvent,
+        sprite,
+        MovementType_BerryTreeGrowth_Dispatch);
+}
+
+bool8 MovementType_BerryTreeGrowth_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_BerryTreeGrowth[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+bool8 MovementType_BerryTreeGrowth_Step0(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 berryStage;
+
+    ClearEventObjectMovement(objectEvent, sprite);
+    objectEvent->invisible = TRUE;
+    sprite->invisible = TRUE;
+    berryStage = GetStageByBerryTreeId(
+        objectEvent->trainerRange_berryTreeId);
+    if (berryStage == BERRY_STAGE_NO_BERRY)
+    {
+        if (
+            !(sprite->data[7] & BERRY_FLAG_JUST_PICKED)
+            && sprite->animNum == BERRY_STAGE_FLOWERING - 1
+        )
+        {
+            gFieldEffectArguments[0] = objectEvent->currentX;
+            gFieldEffectArguments[1] = objectEvent->currentY;
+            gFieldEffectArguments[2] = sprite->subpriority - 1;
+            gFieldEffectArguments[3] = sprite->oam.priority;
+            FieldEffectStart(FLDEFF_BERRY_TREE_GROWTH_SPARKLE);
+            sprite->animNum = berryStage;
+        }
+        return FALSE;
+    }
+
+    objectEvent->invisible = FALSE;
+    sprite->invisible = FALSE;
+    berryStage--;
+    if (sprite->animNum != berryStage)
+    {
+        sprite->data[1] = 2;
+        return TRUE;
+    }
+
+    get_berry_tree_graphics(objectEvent, sprite);
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
+    sprite->data[1] = 1;
+    return TRUE;
+}
+
+bool8 MovementType_BerryTreeGrowth_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (EventObjectExecSingleMovementAction(objectEvent, sprite))
+    {
+        sprite->data[1] = 0;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+bool8 MovementType_BerryTreeGrowth_Step2(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    objectEvent->singleMovementActive = TRUE;
+    sprite->data[1] = 3;
+    sprite->data[2] = 0;
+    sprite->data[7] |= BERRY_FLAG_SPARKLING;
+    gFieldEffectArguments[0] = objectEvent->currentX;
+    gFieldEffectArguments[1] = objectEvent->currentY;
+    gFieldEffectArguments[2] = sprite->subpriority - 1;
+    gFieldEffectArguments[3] = sprite->oam.priority;
+    FieldEffectStart(FLDEFF_BERRY_TREE_GROWTH_SPARKLE);
+    return TRUE;
+}
+
+bool8 MovementType_BerryTreeGrowth_Step3(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    sprite->data[2]++;
+    objectEvent->invisible = (sprite->data[2] & 2) >> 1;
+    sprite->animPaused = TRUE;
+    if (sprite->data[2] > 64)
+    {
+        get_berry_tree_graphics(objectEvent, sprite);
+        sprite->data[1] = 4;
+        sprite->data[2] = 0;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+bool8 MovementType_BerryTreeGrowth_Step4(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    sprite->data[2]++;
+    objectEvent->invisible = (sprite->data[2] & 2) >> 1;
+    sprite->animPaused = TRUE;
+    if (sprite->data[2] > 64)
+    {
+        sprite->data[1] = 0;
+        sprite->data[7] &= ~BERRY_FLAG_SPARKLING;
+        return TRUE;
+    }
+    return FALSE;
+}
+#endif
