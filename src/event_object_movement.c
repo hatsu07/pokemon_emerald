@@ -14748,6 +14748,48 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_TRAINER_TYPE_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+extern struct ObjectEvent gObjectEvents[];
+
+extern u8 TryGetEventObjectIdByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup,
+    u8 *objectEventId);
+
+u8 GetObjectTrainerTypeByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup)
+{
+    u8 objectEventId;
+
+    if (TryGetEventObjectIdByLocalIdAndMap(
+            localId,
+            mapNum,
+            mapGroup,
+            &objectEventId))
+        return 0xFF;
+
+    return gObjectEvents[objectEventId].trainerType;
+}
+
+u8 GetObjectTrainerTypeByObjectEventId(u8 objectEventId)
+{
+    return gObjectEvents[objectEventId].trainerType;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_TRAINER_TYPE_FAMILY */
+
 #if defined(EVENT_OBJECT_MOVEMENT_BERRY_TREE_ID_FAMILY)
 typedef unsigned char u8;
 typedef signed char s8;
