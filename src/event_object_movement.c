@@ -14697,3 +14697,53 @@ bool8 MovementType_WanderAround_Step6(
     return FALSE;
 }
 #endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_NONE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+
+extern struct ObjectEvent gObjectEvents[];
+
+extern void UpdateEventObjectCurrentMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    bool8 (*callback)(struct ObjectEvent *, struct Sprite *));
+
+bool8 MovementType_None_callback(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_None(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_None_callback);
+}
+
+bool8 MovementType_None_callback(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return FALSE;
+}
+#endif

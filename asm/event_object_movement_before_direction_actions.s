@@ -4392,31 +4392,6 @@ _0808ED48: .4byte 0x000011FF
 _0808ED4C: .4byte sCurrentSpecialObjectPaletteTag
 	thumb_func_end GetObjectPaletteTag
 
-	thumb_func_start MovementType_None
-MovementType_None:
-	push {lr}
-	adds r1, r0, #0
-	movs r0, #0x2e
-	ldrsh r2, [r1, r0]
-	lsls r0, r2, #3
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	ldr r2, _0808ED6C
-	adds r0, r0, r2
-	ldr r2, _0808ED70
-	bl UpdateEventObjectCurrentMovement
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808ED6C: .4byte gObjectEvents
-_0808ED70: .4byte MovementType_None_callback
-	thumb_func_end MovementType_None
-
-	thumb_func_start MovementType_None_callback
-MovementType_None_callback:
-	movs r0, #0
-	bx lr
-	thumb_func_end MovementType_None_callback
 
 
 

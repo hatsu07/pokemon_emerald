@@ -2102,6 +2102,10 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_none
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_NONE)
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_wander_around
     SOURCE event_object_movement
     SYMBOL_SIZES "MovementType_WanderAround_Step0=20;MovementType_WanderAround_Step1=44;MovementType_WanderAround_Step6=40"
