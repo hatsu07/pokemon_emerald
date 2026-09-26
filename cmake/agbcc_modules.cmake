@@ -2102,6 +2102,10 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_update_event_object_coords_for_camera_update
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_UPDATE_EVENT_OBJECT_COORDS_FOR_CAMERA_UPDATE)
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_get_event_object_id_by_xyz
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_ID_BY_XYZ

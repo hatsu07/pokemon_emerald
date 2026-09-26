@@ -14748,6 +14748,68 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_UPDATE_EVENT_OBJECT_COORDS_FOR_CAMERA_UPDATE)
+typedef unsigned char u8;
+typedef signed short s16;
+typedef signed int s32;
+
+#define EVENT_OBJECTS_COUNT 16
+
+struct Coords16Compat
+{
+    s16 x;
+    s16 y;
+};
+
+struct EventObjectCameraCompat
+{
+    u8 active:1;
+    u8 flags00:7;
+    u8 filler01[0x0B];
+    struct Coords16Compat initialCoords;
+    struct Coords16Compat currentCoords;
+    struct Coords16Compat previousCoords;
+    u8 filler18[0x0C];
+};
+
+struct CameraCompat
+{
+    u8 active:1;
+    u8 flags00:7;
+    u8 filler01[3];
+    s32 x;
+    s32 y;
+};
+
+extern struct EventObjectCameraCompat gObjectEvents[EVENT_OBJECTS_COUNT];
+extern struct CameraCompat gCamera;
+
+void UpdateEventObjectCoordsForCameraUpdate(void)
+{
+    u8 i;
+    s16 dx;
+    s16 dy;
+
+    if (gCamera.active)
+    {
+        dx = gCamera.x;
+        dy = gCamera.y;
+        for (i = 0; i < EVENT_OBJECTS_COUNT; i++)
+        {
+            if (gObjectEvents[i].active)
+            {
+                gObjectEvents[i].initialCoords.x -= dx;
+                gObjectEvents[i].initialCoords.y -= dy;
+                gObjectEvents[i].currentCoords.x -= dx;
+                gObjectEvents[i].currentCoords.y -= dy;
+                gObjectEvents[i].previousCoords.x -= dx;
+                gObjectEvents[i].previousCoords.y -= dy;
+            }
+        }
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_UPDATE_EVENT_OBJECT_COORDS_FOR_CAMERA_UPDATE */
+
 #if defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_ID_BY_XYZ)
 typedef unsigned char u8;
 typedef unsigned short u16;
