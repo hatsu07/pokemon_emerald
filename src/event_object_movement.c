@@ -14748,6 +14748,48 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_ADD_CAMERA_OBJECT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+
+#define MAX_SPRITES 64
+
+struct SpriteTemplateCompat;
+
+struct SpriteCameraCreateCompat
+{
+    u8 filler00[0x2E];
+    s16 followedObjectId;
+    u8 filler30[0xE];
+    u8 inUse:1;
+    u8 coordOffsetEnabled:1;
+    u8 invisible:1;
+    u8 otherFlags:5;
+    u8 filler3F[5];
+};
+
+extern struct SpriteCameraCreateCompat gSprites[MAX_SPRITES];
+extern const struct SpriteTemplateCompat sCameraObjectSpriteTemplate;
+extern u8 CreateSprite(
+    const struct SpriteTemplateCompat *template,
+    s16 x,
+    s16 y,
+    u8 subpriority);
+
+u8 AddCameraObject(u8 followSpriteId)
+{
+    u8 spriteId = CreateSprite(&sCameraObjectSpriteTemplate, 0, 0, 4);
+
+    gSprites[spriteId].invisible = 1;
+    gSprites[spriteId].followedObjectId = followSpriteId;
+    return spriteId;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_ADD_CAMERA_OBJECT */
+
 #if defined(EVENT_OBJECT_MOVEMENT_CAMERA_OBJECT_CALLBACK_FAMILY)
 typedef unsigned char u8;
 typedef signed char s8;

@@ -3427,38 +3427,3 @@ UpdateEventObjectsForCameraUpdate:
 	pop {r0}
 	bx r0
 	thumb_func_end UpdateEventObjectsForCameraUpdate
-
-	thumb_func_start AddCameraObject
-AddCameraObject:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _0808E6E0
-	movs r1, #0
-	movs r2, #0
-	movs r3, #4
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0808E6E4
-	lsls r1, r0, #4
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	movs r2, #0x3e
-	adds r2, r2, r1
-	mov ip, r2
-	ldrb r2, [r2]
-	movs r3, #4
-	orrs r2, r3
-	mov r3, ip
-	strb r2, [r3]
-	strh r4, [r1, #0x2e]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808E6E0: .4byte sCameraObjectSpriteTemplate
-_0808E6E4: .4byte gSprites
-	thumb_func_end AddCameraObject
