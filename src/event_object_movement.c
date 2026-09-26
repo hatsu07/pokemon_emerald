@@ -14748,6 +14748,52 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_GET_BASE_TEMPLATE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+struct ObjectEventTemplateCompat
+{
+    u8 localId;
+    u8 filler1[23];
+};
+
+struct SaveBlock1TemplateCompat
+{
+    u8 filler0[4];
+    s8 locationMapGroup;
+    s8 locationMapNum;
+    u8 filler6[0xC70 - 6];
+    struct ObjectEventTemplateCompat objectEventTemplates[64];
+};
+
+extern struct SaveBlock1TemplateCompat *gSaveBlock1Ptr;
+
+struct ObjectEventTemplateCompat *GetBaseTemplateForEventObject(
+    struct ObjectEvent *objectEvent)
+{
+    int i;
+
+    if (objectEvent->mapNum != gSaveBlock1Ptr->locationMapNum
+     || objectEvent->mapGroup != gSaveBlock1Ptr->locationMapGroup)
+        return 0;
+
+    for (i = 0; i < 64; i++)
+    {
+        if (objectEvent->localId == gSaveBlock1Ptr->objectEventTemplates[i].localId)
+            return &gSaveBlock1Ptr->objectEventTemplates[i];
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GET_BASE_TEMPLATE */
+
 #if defined(EVENT_OBJECT_MOVEMENT_TEMPLATE_OVERRIDE_FAMILY)
 typedef unsigned char u8;
 typedef signed char s8;
