@@ -14748,6 +14748,53 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_FLAG_ID_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+struct ObjectEventTemplateFlagCompat
+{
+    u8 filler0[0x14];
+    u16 flagId;
+    u8 filler16[2];
+};
+
+extern struct ObjectEvent gObjectEvents[];
+
+extern const struct ObjectEventTemplateFlagCompat *
+GetEventObjectTemplateByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup);
+
+u16 GetEventObjectFlagIdByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup)
+{
+    const struct ObjectEventTemplateFlagCompat *objectEventTemplate;
+
+    objectEventTemplate =
+        GetEventObjectTemplateByLocalIdAndMap(localId, mapNum, mapGroup);
+    return objectEventTemplate->flagId;
+}
+
+u16 GetEventObjectFlagIdByEventObjectId(u8 objectEventId)
+{
+    return GetEventObjectFlagIdByLocalIdAndMap(
+        gObjectEvents[objectEventId].localId,
+        gObjectEvents[objectEventId].mapNum,
+        gObjectEvents[objectEventId].mapGroup);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FLAG_ID_FAMILY */
+
 #if defined(EVENT_OBJECT_MOVEMENT_TRAINER_TYPE_FAMILY)
 typedef unsigned char u8;
 typedef signed char s8;
