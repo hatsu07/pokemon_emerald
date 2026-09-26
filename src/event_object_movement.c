@@ -14526,3 +14526,174 @@ u8 TryGetTrainerEncounterDirection(
         absdy);
 }
 #endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_WANDER_AROUND)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+
+typedef bool8 (*MovementTypeFunc)(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+extern struct ObjectEvent gObjectEvents[];
+extern MovementTypeFunc gMovementTypeFuncs_WanderAround[];
+extern s16 sMovementDelayDurations_Wander[];
+extern u8 sMovementDirections_DownUpLeftRight[];
+
+extern void UpdateEventObjectCurrentMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    bool8 (*callback)(struct ObjectEvent *, struct Sprite *));
+extern void ClearEventObjectMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern u8 GetFaceDirectionMovementAction(u32 direction);
+extern void EventObjectSetSingleMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 movementActionId);
+extern bool8 EventObjectExecSingleMovementAction(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern u16 Random(void);
+extern void SetMovementDelay(struct Sprite *sprite, s16 timer);
+extern bool8 WaitForMovementDelay(struct Sprite *sprite);
+extern void SetEventObjectDirection(
+    struct ObjectEvent *objectEvent,
+    u8 direction);
+extern u8 GetCollisionInDirection(
+    struct ObjectEvent *objectEvent,
+    u8 direction);
+extern u8 GetWalkNormalMovementAction(u32 direction);
+extern void *memcpy(void *dst, const void *src, unsigned long size);
+
+bool8 MovementType_WanderAround_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_WanderAround(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_WanderAround_Dispatch);
+}
+
+bool8 MovementType_WanderAround_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_WanderAround[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+bool8 MovementType_WanderAround_Step0(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    ClearEventObjectMovement(objectEvent, sprite);
+    sprite->data[1] = 1;
+    return TRUE;
+}
+
+bool8 MovementType_WanderAround_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetFaceDirectionMovementAction(objectEvent->facingDirection));
+    sprite->data[1] = 2;
+    return TRUE;
+}
+
+bool8 MovementType_WanderAround_Step2(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (!EventObjectExecSingleMovementAction(objectEvent, sprite))
+        return FALSE;
+
+    SetMovementDelay(
+        sprite,
+        sMovementDelayDurations_Wander[Random() & 3]);
+    sprite->data[1] = 3;
+    return TRUE;
+}
+
+bool8 MovementType_WanderAround_Step3(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (WaitForMovementDelay(sprite))
+    {
+        sprite->data[1] = 4;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+bool8 MovementType_WanderAround_Step4(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    u8 direction;
+    u8 directions[4];
+
+    memcpy(directions, sMovementDirections_DownUpLeftRight, sizeof(directions));
+    direction = directions[Random() & 3];
+    SetEventObjectDirection(objectEvent, direction);
+    sprite->data[1] = 5;
+    if (GetCollisionInDirection(objectEvent, direction))
+        sprite->data[1] = 1;
+
+    return TRUE;
+}
+
+bool8 MovementType_WanderAround_Step5(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetWalkNormalMovementAction(objectEvent->movementDirection));
+    objectEvent->singleMovementActive = TRUE;
+    sprite->data[1] = 6;
+    return TRUE;
+}
+
+bool8 MovementType_WanderAround_Step6(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (EventObjectExecSingleMovementAction(objectEvent, sprite))
+    {
+        objectEvent->singleMovementActive = FALSE;
+        sprite->data[1] = 1;
+    }
+    return FALSE;
+}
+#endif
