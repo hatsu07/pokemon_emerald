@@ -2102,6 +2102,11 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_face_direction_family
+    SOURCE event_object_movement
+    SYMBOL_SIZES "MovementType_FaceDirection_Step1=32;MovementType_FaceDirection_Step2=16"
+    DEFINES EVENT_OBJECT_MOVEMENT_FACE_DIRECTION_FAMILY)
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_berry_tree_growth
     SOURCE event_object_movement
     SYMBOL_SIZES "MovementType_BerryTreeGrowth_Step1=32;MovementType_BerryTreeGrowth_Step4=76"

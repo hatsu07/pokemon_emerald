@@ -13601,3 +13601,105 @@ bool8 MovementType_BerryTreeGrowth_Step4(
     return FALSE;
 }
 #endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_FACE_DIRECTION_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+
+typedef bool8 (*MovementTypeFunc)(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+extern struct ObjectEvent gObjectEvents[];
+extern MovementTypeFunc gMovementTypeFuncs_FaceDirection[];
+
+extern void UpdateEventObjectCurrentMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    bool8 (*callback)(struct ObjectEvent *, struct Sprite *));
+extern void ClearEventObjectMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern u8 GetFaceDirectionMovementAction(u32 direction);
+extern void EventObjectSetSingleMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 movementActionId);
+extern bool8 EventObjectExecSingleMovementAction(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+bool8 MovementType_FaceDirection_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+void MovementType_FaceDirection(struct Sprite *sprite)
+{
+    UpdateEventObjectCurrentMovement(
+        &gObjectEvents[sprite->data[0]],
+        sprite,
+        MovementType_FaceDirection_Dispatch);
+}
+
+bool8 MovementType_FaceDirection_Dispatch(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    return gMovementTypeFuncs_FaceDirection[sprite->data[1]](
+        objectEvent,
+        sprite);
+}
+
+bool8 MovementType_FaceDirection_Step0(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    ClearEventObjectMovement(objectEvent, sprite);
+    EventObjectSetSingleMovement(
+        objectEvent,
+        sprite,
+        GetFaceDirectionMovementAction(objectEvent->facingDirection));
+    sprite->data[1] = 1;
+    return TRUE;
+}
+
+bool8 MovementType_FaceDirection_Step1(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    if (EventObjectExecSingleMovementAction(objectEvent, sprite))
+    {
+        sprite->data[1] = 2;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+bool8 MovementType_FaceDirection_Step2(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite)
+{
+    objectEvent->singleMovementActive = FALSE;
+    return FALSE;
+}
+#endif
