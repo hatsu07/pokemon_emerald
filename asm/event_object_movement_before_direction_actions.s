@@ -3404,26 +3404,3 @@ _0808E672:
 	bx r1
 	.align 2, 0
 	thumb_func_end EventObjectDoesZCoordMatch
-
-	thumb_func_start UpdateEventObjectsForCameraUpdate
-UpdateEventObjectsForCameraUpdate:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	bl UpdateEventObjectCoordsForCameraUpdate
-	lsls r4, r4, #0x10
-	asrs r4, r4, #0x10
-	lsls r5, r5, #0x10
-	asrs r5, r5, #0x10
-	adds r0, r4, #0
-	adds r1, r5, #0
-	bl TrySpawnEventObjects
-	bl RemoveEventObjectsOutsideView
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	thumb_func_end UpdateEventObjectsForCameraUpdate

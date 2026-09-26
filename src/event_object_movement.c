@@ -14748,6 +14748,21 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_UPDATE_EVENT_OBJECTS_FOR_CAMERA_UPDATE)
+typedef signed short s16;
+
+extern void UpdateEventObjectCoordsForCameraUpdate(void);
+extern void TrySpawnEventObjects(s16 x, s16 y);
+extern void RemoveEventObjectsOutsideView(void);
+
+void UpdateEventObjectsForCameraUpdate(s16 x, s16 y)
+{
+    UpdateEventObjectCoordsForCameraUpdate();
+    TrySpawnEventObjects(x, y);
+    RemoveEventObjectsOutsideView();
+}
+#endif /* EVENT_OBJECT_MOVEMENT_UPDATE_EVENT_OBJECTS_FOR_CAMERA_UPDATE */
+
 #if defined(EVENT_OBJECT_MOVEMENT_ADD_CAMERA_OBJECT)
 typedef unsigned char u8;
 typedef signed char s8;
