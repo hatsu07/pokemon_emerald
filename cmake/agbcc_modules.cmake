@@ -2102,6 +2102,12 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_template_override_family
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_TEMPLATE_OVERRIDE_FAMILY
+    SYMBOL_SIZES
+        "TryOverrideTemplateCoordsForEventObject=24")
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_override_secret_base_decoration
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_OVERRIDE_SECRET_BASE_DECORATION)

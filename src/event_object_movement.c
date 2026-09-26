@@ -14748,6 +14748,91 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_TEMPLATE_OVERRIDE_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+struct ObjectEventTemplateCompat
+{
+    u8 filler0[4];
+    u16 x;
+    u16 y;
+    u8 elevation;
+    u8 movementType;
+    u8 filler10[6];
+    const u8 *script;
+};
+
+extern struct ObjectEvent gObjectEvents[];
+
+extern struct ObjectEventTemplateCompat *GetBaseTemplateForEventObject(
+    struct ObjectEvent *objectEvent);
+
+extern u8 TryGetEventObjectIdByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup,
+    u8 *objectEventId);
+
+void OverrideTemplateCoordsForEventObject(struct ObjectEvent *objectEvent)
+{
+    struct ObjectEventTemplateCompat *template;
+
+    template = GetBaseTemplateForEventObject(objectEvent);
+    if (template != 0)
+    {
+        template->x = *(u16 *)((u8 *)objectEvent + 0x10) - 7;
+        template->y = *(u16 *)((u8 *)objectEvent + 0x12) - 7;
+    }
+}
+
+void OverrideEventObjectTemplateScript(
+    struct ObjectEvent *objectEvent,
+    const u8 *script)
+{
+    struct ObjectEventTemplateCompat *template;
+
+    template = GetBaseTemplateForEventObject(objectEvent);
+    if (template != 0)
+        template->script = script;
+}
+
+void TryOverrideTemplateCoordsForEventObject(
+    struct ObjectEvent *objectEvent,
+    u8 movementType)
+{
+    struct ObjectEventTemplateCompat *template;
+
+    template = GetBaseTemplateForEventObject(objectEvent);
+    if (template != 0)
+        template->movementType = movementType;
+}
+
+void TryOverrideEventObjectTemplateCoords(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup)
+{
+    u8 objectEventId;
+
+    if (!TryGetEventObjectIdByLocalIdAndMap(
+            localId,
+            mapNum,
+            mapGroup,
+            &objectEventId))
+    {
+        OverrideTemplateCoordsForEventObject(&gObjectEvents[objectEventId]);
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_TEMPLATE_OVERRIDE_FAMILY */
+
 #if defined(EVENT_OBJECT_MOVEMENT_OVERRIDE_SECRET_BASE_DECORATION)
 typedef unsigned char u8;
 typedef signed char s8;
