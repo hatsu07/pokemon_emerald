@@ -14199,3 +14199,330 @@ bool8 MovementType_LookAround_Step4(
     return TRUE;
 }
 #endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_TRAINER_DIRECTION_HELPERS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+
+#define PLAYER_AVATAR_FLAG_DASH 0x80
+
+#define TRAINER_TYPE_NORMAL 1
+#define TRAINER_TYPE_BURIED 3
+
+#define DIR_NONE 0
+#define DIR_SOUTH 1
+#define DIR_NORTH 2
+#define DIR_WEST 3
+#define DIR_EAST 4
+
+typedef u8 (*VectorDirectionFunc)(
+    s16 dx,
+    s16 dy,
+    s16 absdx,
+    s16 absdy);
+
+extern bool8 TestPlayerAvatarFlags(u8 flags);
+extern void PlayerGetDestCoords(s16 *x, s16 *y);
+extern VectorDirectionFunc gGetVectorDirectionFuncs[];
+
+bool8 EventObjectIsTrainerAndCloseToPlayer(struct ObjectEvent *objectEvent)
+{
+    s16 playerX;
+    s16 playerY;
+    s16 objX;
+    s16 objY;
+    s16 minX;
+    s16 maxX;
+    s16 minY;
+    s16 maxY;
+
+    if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH))
+        return FALSE;
+
+    if (
+        objectEvent->trainerType != TRAINER_TYPE_NORMAL
+        && objectEvent->trainerType != TRAINER_TYPE_BURIED
+    )
+        return FALSE;
+
+    PlayerGetDestCoords(&playerX, &playerY);
+    objX = objectEvent->currentX;
+    objY = objectEvent->currentY;
+    minX = objX - objectEvent->trainerRange_berryTreeId;
+    minY = objY - objectEvent->trainerRange_berryTreeId;
+    maxX = objX + objectEvent->trainerRange_berryTreeId;
+    maxY = objY + objectEvent->trainerRange_berryTreeId;
+
+    if (
+        minX > playerX
+        || maxX < playerX
+        || minY > playerY
+        || maxY < playerY
+    )
+        return FALSE;
+
+    return TRUE;
+}
+
+u8 GetVectorDirection(s16 dx, s16 dy, s16 absdx, s16 absdy)
+{
+    u8 direction;
+
+    if (absdx > absdy)
+    {
+        direction = DIR_EAST;
+        if (dx < 0)
+            direction = DIR_WEST;
+    }
+    else
+    {
+        direction = DIR_SOUTH;
+        if (dy < 0)
+            direction = DIR_NORTH;
+    }
+
+    return direction;
+}
+
+u8 GetLimitedVectorDirection_SouthNorth(
+    s16 dx,
+    s16 dy,
+    s16 absdx,
+    s16 absdy)
+{
+    u8 direction;
+
+    direction = DIR_SOUTH;
+    if (dy < 0)
+        direction = DIR_NORTH;
+
+    return direction;
+}
+
+u8 GetLimitedVectorDirection_WestEast(
+    s16 dx,
+    s16 dy,
+    s16 absdx,
+    s16 absdy)
+{
+    u8 direction;
+
+    direction = DIR_EAST;
+    if (dx < 0)
+        direction = DIR_WEST;
+
+    return direction;
+}
+
+u8 GetLimitedVectorDirection_WestNorth(
+    s16 dx,
+    s16 dy,
+    s16 absdx,
+    s16 absdy)
+{
+    u8 direction;
+
+    direction = GetVectorDirection(dx, dy, absdx, absdy);
+    if (direction == DIR_SOUTH)
+    {
+        direction = GetLimitedVectorDirection_WestEast(
+            dx, dy, absdx, absdy);
+        if (direction == DIR_EAST)
+            direction = DIR_NORTH;
+    }
+    else if (direction == DIR_EAST)
+    {
+        direction = GetLimitedVectorDirection_SouthNorth(
+            dx, dy, absdx, absdy);
+        if (direction == DIR_SOUTH)
+            direction = DIR_NORTH;
+    }
+
+    return direction;
+}
+
+u8 GetLimitedVectorDirection_EastNorth(
+    s16 dx,
+    s16 dy,
+    s16 absdx,
+    s16 absdy)
+{
+    u8 direction;
+
+    direction = GetVectorDirection(dx, dy, absdx, absdy);
+    if (direction == DIR_SOUTH)
+    {
+        direction = GetLimitedVectorDirection_WestEast(
+            dx, dy, absdx, absdy);
+        if (direction == DIR_WEST)
+            direction = DIR_NORTH;
+    }
+    else if (direction == DIR_WEST)
+    {
+        direction = GetLimitedVectorDirection_SouthNorth(
+            dx, dy, absdx, absdy);
+        if (direction == DIR_SOUTH)
+            direction = DIR_NORTH;
+    }
+
+    return direction;
+}
+
+u8 GetLimitedVectorDirection_WestSouth(
+    s16 dx,
+    s16 dy,
+    s16 absdx,
+    s16 absdy)
+{
+    u8 direction;
+
+    direction = GetVectorDirection(dx, dy, absdx, absdy);
+    if (direction == DIR_NORTH)
+    {
+        direction = GetLimitedVectorDirection_WestEast(
+            dx, dy, absdx, absdy);
+        if (direction == DIR_EAST)
+            direction = DIR_SOUTH;
+    }
+    else if (direction == DIR_EAST)
+    {
+        direction = GetLimitedVectorDirection_SouthNorth(
+            dx, dy, absdx, absdy);
+        if (direction == DIR_NORTH)
+            direction = DIR_SOUTH;
+    }
+
+    return direction;
+}
+
+u8 GetLimitedVectorDirection_EastSouth(
+    s16 dx,
+    s16 dy,
+    s16 absdx,
+    s16 absdy)
+{
+    u8 direction;
+
+    direction = GetVectorDirection(dx, dy, absdx, absdy);
+    if (direction == DIR_NORTH)
+    {
+        direction = GetLimitedVectorDirection_WestEast(
+            dx, dy, absdx, absdy);
+        if (direction == DIR_WEST)
+            direction = DIR_SOUTH;
+    }
+    else if (direction == DIR_WEST)
+    {
+        direction = GetLimitedVectorDirection_SouthNorth(
+            dx, dy, absdx, absdy);
+        if (direction == DIR_NORTH)
+            direction = DIR_SOUTH;
+    }
+
+    return direction;
+}
+
+u8 GetLimitedVectorDirection_SouthNorthWest(
+    s16 dx,
+    s16 dy,
+    s16 absdx,
+    s16 absdy)
+{
+    u8 direction;
+
+    direction = GetVectorDirection(dx, dy, absdx, absdy);
+    if (direction == DIR_EAST)
+        direction = GetLimitedVectorDirection_SouthNorth(
+            dx, dy, absdx, absdy);
+
+    return direction;
+}
+
+u8 GetLimitedVectorDirection_SouthNorthEast(
+    s16 dx,
+    s16 dy,
+    s16 absdx,
+    s16 absdy)
+{
+    u8 direction;
+
+    direction = GetVectorDirection(dx, dy, absdx, absdy);
+    if (direction == DIR_WEST)
+        direction = GetLimitedVectorDirection_SouthNorth(
+            dx, dy, absdx, absdy);
+
+    return direction;
+}
+
+u8 GetLimitedVectorDirection_NorthWestEast(
+    s16 dx,
+    s16 dy,
+    s16 absdx,
+    s16 absdy)
+{
+    u8 direction;
+
+    direction = GetVectorDirection(dx, dy, absdx, absdy);
+    if (direction == DIR_SOUTH)
+        direction = GetLimitedVectorDirection_WestEast(
+            dx, dy, absdx, absdy);
+
+    return direction;
+}
+
+u8 GetLimitedVectorDirection_SouthWestEast(
+    s16 dx,
+    s16 dy,
+    s16 absdx,
+    s16 absdy)
+{
+    u8 direction;
+
+    direction = GetVectorDirection(dx, dy, absdx, absdy);
+    if (direction == DIR_NORTH)
+        direction = GetLimitedVectorDirection_WestEast(
+            dx, dy, absdx, absdy);
+
+    return direction;
+}
+
+u8 TryGetTrainerEncounterDirection(
+    struct ObjectEvent *objectEvent,
+    u8 movementType)
+{
+    s16 dx;
+    s16 dy;
+    s16 absdx;
+    s16 absdy;
+
+    if (!EventObjectIsTrainerAndCloseToPlayer(objectEvent))
+        return DIR_NONE;
+
+    PlayerGetDestCoords(&dx, &dy);
+    dx -= objectEvent->currentX;
+    dy -= objectEvent->currentY;
+    absdx = dx;
+    absdy = dy;
+
+    if (absdx < 0)
+        absdx = -absdx;
+    if (absdy < 0)
+        absdy = -absdy;
+
+    return gGetVectorDirectionFuncs[movementType](
+        dx,
+        dy,
+        absdx,
+        absdy);
+}
+#endif
