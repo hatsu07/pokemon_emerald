@@ -14748,6 +14748,84 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_CAMERA_OBJECT_CONTROL_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+
+#define MAX_SPRITES 64
+
+struct SpriteCameraCompat;
+typedef void (*SpriteCameraCallback)(struct SpriteCameraCompat *);
+
+struct SpriteCameraCompat
+{
+    u8 filler00[0x1C];
+    SpriteCameraCallback callback;
+    u8 filler20[0xE];
+    s16 followedObjectId;
+    s16 cameraState;
+    u8 filler32[0xC];
+    u8 inUse:1;
+    u8 filler3F[5];
+};
+
+extern struct SpriteCameraCompat gSprites[MAX_SPRITES];
+extern void ObjectCB_CameraObject(struct SpriteCameraCompat *sprite);
+
+struct SpriteCameraCompat *FindCameraObject(void)
+{
+    u8 i;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == ObjectCB_CameraObject)
+            return &gSprites[i];
+    }
+    return 0;
+}
+
+void CameraObjectReset1(void)
+{
+    struct SpriteCameraCompat *camera = FindCameraObject();
+
+    if (camera != 0)
+    {
+        camera->cameraState = 0;
+        camera->callback(camera);
+    }
+}
+
+void CameraObjectSetFollowedObjectId(u8 spriteId)
+{
+    struct SpriteCameraCompat *camera = FindCameraObject();
+
+    if (camera != 0)
+    {
+        camera->followedObjectId = spriteId;
+        CameraObjectReset1();
+    }
+}
+
+u8 CameraObjectGetFollowedObjectId(void)
+{
+    struct SpriteCameraCompat *camera = FindCameraObject();
+
+    if (camera == 0)
+        return MAX_SPRITES;
+    return camera->followedObjectId;
+}
+
+void CameraObjectReset2(void)
+{
+    struct SpriteCameraCompat *camera = FindCameraObject();
+    camera->cameraState = 2;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_CAMERA_OBJECT_CONTROL_FAMILY */
+
 #if defined(EVENT_OBJECT_MOVEMENT_COPY_SPRITE)
 typedef unsigned char u8;
 typedef signed char s8;

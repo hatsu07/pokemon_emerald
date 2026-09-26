@@ -2102,6 +2102,14 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_camera_object_control_family
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_CAMERA_OBJECT_CONTROL_FAMILY
+    SYMBOL_SIZES
+        "FindCameraObject=72"
+        "CameraObjectSetFollowedObjectId=28"
+        "CameraObjectReset2=16")
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_sprite
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_SPRITE
