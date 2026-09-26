@@ -3250,16 +3250,3 @@ _0808E560:
 	.align 2, 0
 _0808E568: .4byte gObjectEvents
 	thumb_func_end TryMoveEventObjectToMapCoords
-
-	thumb_func_start ShiftStillEventObjectCoords
-ShiftStillEventObjectCoords:
-	push {lr}
-	movs r2, #0x10
-	ldrsh r1, [r0, r2]
-	movs r3, #0x12
-	ldrsh r2, [r0, r3]
-	bl ShiftEventObjectCoords
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ShiftStillEventObjectCoords

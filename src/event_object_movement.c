@@ -14748,6 +14748,26 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_SHIFT_STILL_EVENT_OBJECT_COORDS)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectShiftStillCompat
+{
+    u8 filler00[0x10];
+    s16 currentX;
+    s16 currentY;
+    u8 filler14[0x10];
+};
+
+extern void ShiftEventObjectCoords(struct EventObjectShiftStillCompat *eventObject, s16 x, s16 y);
+
+void ShiftStillEventObjectCoords(struct EventObjectShiftStillCompat *eventObject)
+{
+    ShiftEventObjectCoords(eventObject, eventObject->currentX, eventObject->currentY);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SHIFT_STILL_EVENT_OBJECT_COORDS */
+
 #if defined(EVENT_OBJECT_MOVEMENT_UPDATE_EVENT_OBJECT_COORDS_FOR_CAMERA_UPDATE)
 typedef unsigned char u8;
 typedef signed short s16;
