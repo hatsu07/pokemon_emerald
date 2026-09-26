@@ -3835,38 +3835,3 @@ _0808E960:
 	bx r0
 	.align 2, 0
 	thumb_func_end SetEventObjectDirection
-
-	thumb_func_start GetEventObjectScriptPointerByLocalIdAndMap
-GetEventObjectScriptPointerByLocalIdAndMap:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	bl GetEventObjectTemplateByLocalIdAndMap
-	ldr r0, [r0, #0x10]
-	pop {r1}
-	bx r1
-	thumb_func_end GetEventObjectScriptPointerByLocalIdAndMap
-
-	thumb_func_start GetEventObjectScriptPointerByEventObjectId
-GetEventObjectScriptPointerByEventObjectId:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0808E9AC
-	lsls r2, r0, #3
-	adds r2, r2, r0
-	lsls r2, r2, #2
-	adds r2, r2, r1
-	ldrb r0, [r2, #8]
-	ldrb r1, [r2, #9]
-	ldrb r2, [r2, #0xa]
-	bl GetEventObjectScriptPointerByLocalIdAndMap
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808E9AC: .4byte gObjectEvents
-	thumb_func_end GetEventObjectScriptPointerByEventObjectId

@@ -14748,6 +14748,52 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_SCRIPT_POINTER_FAMILY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+
+struct ObjectEventTemplateScriptCompat
+{
+    u8 filler0[0x10];
+    const u8 *script;
+    u8 filler14[4];
+};
+
+extern struct ObjectEvent gObjectEvents[];
+
+extern const struct ObjectEventTemplateScriptCompat *
+GetEventObjectTemplateByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup);
+
+const u8 *GetEventObjectScriptPointerByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup)
+{
+    return GetEventObjectTemplateByLocalIdAndMap(
+        localId,
+        mapNum,
+        mapGroup)->script;
+}
+
+const u8 *GetEventObjectScriptPointerByEventObjectId(u8 objectEventId)
+{
+    return GetEventObjectScriptPointerByLocalIdAndMap(
+        gObjectEvents[objectEventId].localId,
+        gObjectEvents[objectEventId].mapNum,
+        gObjectEvents[objectEventId].mapGroup);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SCRIPT_POINTER_FAMILY */
+
 #if defined(EVENT_OBJECT_MOVEMENT_FLAG_ID_FAMILY)
 typedef unsigned char u8;
 typedef signed char s8;
