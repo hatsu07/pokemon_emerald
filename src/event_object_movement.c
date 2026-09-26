@@ -13134,3 +13134,272 @@ bool8 MovementType_RotateClockwise_Step3(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_FACE_DIRECTION_FAMILIES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+#include "field/object_event_full_compat.h"
+#include "graphics/oam_data_u16.h"
+
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+struct SpriteTemplate;
+
+#include "graphics/sprite_full_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+
+typedef bool8 (*MovementTypeFunc)(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+
+extern struct ObjectEvent gObjectEvents[];
+
+extern MovementTypeFunc gMovementTypeFuncs_FaceDownAndUp[];
+extern MovementTypeFunc gMovementTypeFuncs_FaceLeftAndRight[];
+extern MovementTypeFunc gMovementTypeFuncs_FaceUpAndLeft[];
+extern MovementTypeFunc gMovementTypeFuncs_FaceUpAndRight[];
+extern MovementTypeFunc gMovementTypeFuncs_FaceDownAndLeft[];
+extern MovementTypeFunc gMovementTypeFuncs_FaceDownAndRight[];
+extern MovementTypeFunc gMovementTypeFuncs_FaceDownUpAndLeft[];
+extern MovementTypeFunc gMovementTypeFuncs_FaceDownUpAndRight[];
+extern MovementTypeFunc gMovementTypeFuncs_FaceUpLeftAndRight[];
+extern MovementTypeFunc gMovementTypeFuncs_FaceDownLeftAndRight[];
+
+extern s16 sMovementDelayDurations_Wander[];
+extern s16 sMovementDelayDurations_FaceDirectionPairs[];
+
+extern u8 sMovementDirections_DownUp[];
+extern u8 sMovementDirections_LeftRight[];
+extern u8 sMovementDirections_UpLeft[];
+extern u8 sMovementDirections_UpRight[];
+extern u8 sMovementDirections_DownLeft[];
+extern u8 sMovementDirections_DownRight[];
+extern u8 sMovementDirections_DownUpLeft[];
+extern u8 sMovementDirections_DownUpRight[];
+extern u8 sMovementDirections_UpLeftRight[];
+extern u8 sMovementDirections_DownLeftRight[];
+
+extern void UpdateEventObjectCurrentMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    bool8 (*callback)(struct ObjectEvent *, struct Sprite *));
+extern void ClearEventObjectMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern u8 GetFaceDirectionMovementAction(u32 direction);
+extern void EventObjectSetSingleMovement(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite,
+    u8 movementActionId);
+extern bool8 EventObjectExecSingleMovementAction(
+    struct ObjectEvent *objectEvent,
+    struct Sprite *sprite);
+extern u16 Random(void);
+extern void SetMovementDelay(struct Sprite *sprite, s16 timer);
+extern bool8 WaitForMovementDelay(struct Sprite *sprite);
+extern bool8 EventObjectIsTrainerAndCloseToPlayer(
+    struct ObjectEvent *objectEvent);
+extern u8 TryGetTrainerEncounterDirection(
+    struct ObjectEvent *objectEvent,
+    u32 runFollowPatterns);
+extern void SetEventObjectDirection(
+    struct ObjectEvent *objectEvent,
+    u32 direction);
+extern void *memcpy(void *dest, const void *src, unsigned long n);
+
+#define DEFINE_FACE_DIRECTION_FAMILY(                                     \
+    WRAPPER, STEP_PREFIX, TABLE, DELAYS, DIRECTIONS, DIR_COUNT, FOLLOW, MASK) \
+bool8 WRAPPER##_Dispatch(                                                 \
+    struct ObjectEvent *objectEvent,                                      \
+    struct Sprite *sprite);                                               \
+                                                                           \
+void WRAPPER(struct Sprite *sprite)                                       \
+{                                                                          \
+    UpdateEventObjectCurrentMovement(                                     \
+        &gObjectEvents[sprite->data[0]],                                  \
+        sprite,                                                           \
+        WRAPPER##_Dispatch);                                              \
+}                                                                          \
+                                                                           \
+bool8 WRAPPER##_Dispatch(                                                 \
+    struct ObjectEvent *objectEvent,                                      \
+    struct Sprite *sprite)                                                \
+{                                                                          \
+    return TABLE[sprite->data[1]](objectEvent, sprite);                   \
+}                                                                          \
+                                                                           \
+bool8 STEP_PREFIX##_Step0(                                                \
+    struct ObjectEvent *objectEvent,                                      \
+    struct Sprite *sprite)                                                \
+{                                                                          \
+    ClearEventObjectMovement(objectEvent, sprite);                        \
+    sprite->data[1] = 1;                                                  \
+    return TRUE;                                                          \
+}                                                                          \
+                                                                           \
+bool8 STEP_PREFIX##_Step1(                                                \
+    struct ObjectEvent *objectEvent,                                      \
+    struct Sprite *sprite)                                                \
+{                                                                          \
+    EventObjectSetSingleMovement(                                         \
+        objectEvent,                                                      \
+        sprite,                                                           \
+        GetFaceDirectionMovementAction(objectEvent->facingDirection));    \
+    sprite->data[1] = 2;                                                  \
+    return TRUE;                                                          \
+}                                                                          \
+                                                                           \
+bool8 STEP_PREFIX##_Step2(                                                \
+    struct ObjectEvent *objectEvent,                                      \
+    struct Sprite *sprite)                                                \
+{                                                                          \
+    if (EventObjectExecSingleMovementAction(objectEvent, sprite))         \
+    {                                                                      \
+        SetMovementDelay(sprite, DELAYS[Random() & 3]);                   \
+        objectEvent->singleMovementActive = FALSE;                        \
+        sprite->data[1] = 3;                                              \
+    }                                                                      \
+    return FALSE;                                                         \
+}                                                                          \
+                                                                           \
+bool8 STEP_PREFIX##_Step3(                                                \
+    struct ObjectEvent *objectEvent,                                      \
+    struct Sprite *sprite)                                                \
+{                                                                          \
+    if (                                                                  \
+        WaitForMovementDelay(sprite)                                      \
+        || EventObjectIsTrainerAndCloseToPlayer(objectEvent)              \
+    )                                                                      \
+    {                                                                      \
+        sprite->data[1] = 4;                                              \
+        return TRUE;                                                      \
+    }                                                                      \
+    return FALSE;                                                         \
+}                                                                          \
+                                                                           \
+bool8 STEP_PREFIX##_Step4(                                                \
+    struct ObjectEvent *objectEvent,                                      \
+    struct Sprite *sprite)                                                \
+{                                                                          \
+    u8 direction;                                                         \
+    u8 localDirections[DIR_COUNT];                                        \
+                                                                           \
+    memcpy(localDirections, DIRECTIONS, sizeof(localDirections));         \
+    direction = TryGetTrainerEncounterDirection(objectEvent, FOLLOW);     \
+    if (direction == 0)                                                   \
+        direction = localDirections[Random() & MASK];                     \
+    SetEventObjectDirection(objectEvent, direction);                      \
+    sprite->data[1] = 1;                                                  \
+    return TRUE;                                                          \
+}
+
+DEFINE_FACE_DIRECTION_FAMILY(
+    MovementType_FaceDownAndUp,
+    MovementType_FaceDownAndUp,
+    gMovementTypeFuncs_FaceDownAndUp,
+    sMovementDelayDurations_Wander,
+    sMovementDirections_DownUp,
+    2,
+    1,
+    1)
+
+DEFINE_FACE_DIRECTION_FAMILY(
+    MovementType_FaceLeftAndRight,
+    MovementType_FaceLeftAndRight,
+    gMovementTypeFuncs_FaceLeftAndRight,
+    sMovementDelayDurations_Wander,
+    sMovementDirections_LeftRight,
+    2,
+    2,
+    1)
+
+DEFINE_FACE_DIRECTION_FAMILY(
+    MovementType_FaceUpAndLeft,
+    MovementType_FaceUpAndLeft,
+    gMovementTypeFuncs_FaceUpAndLeft,
+    sMovementDelayDurations_FaceDirectionPairs,
+    sMovementDirections_UpLeft,
+    2,
+    3,
+    1)
+
+DEFINE_FACE_DIRECTION_FAMILY(
+    MovementType_FaceUpAndRight,
+    MovementType_FaceUpAndRight,
+    gMovementTypeFuncs_FaceUpAndRight,
+    sMovementDelayDurations_FaceDirectionPairs,
+    sMovementDirections_UpRight,
+    2,
+    4,
+    1)
+
+DEFINE_FACE_DIRECTION_FAMILY(
+    MovementType_FaceDownAndLeft,
+    MovementType_FaceDownAndLeft,
+    gMovementTypeFuncs_FaceDownAndLeft,
+    sMovementDelayDurations_FaceDirectionPairs,
+    sMovementDirections_DownLeft,
+    2,
+    5,
+    1)
+
+DEFINE_FACE_DIRECTION_FAMILY(
+    MovementType_FaceDownAndRight,
+    MovementType_FaceDownAndRight,
+    gMovementTypeFuncs_FaceDownAndRight,
+    sMovementDelayDurations_FaceDirectionPairs,
+    sMovementDirections_DownRight,
+    2,
+    6,
+    1)
+
+DEFINE_FACE_DIRECTION_FAMILY(
+    MovementType_FaceDownUpAndLeft,
+    MovementType_FaceDownUpAndLeft,
+    gMovementTypeFuncs_FaceDownUpAndLeft,
+    sMovementDelayDurations_FaceDirectionPairs,
+    sMovementDirections_DownUpLeft,
+    4,
+    7,
+    3)
+
+DEFINE_FACE_DIRECTION_FAMILY(
+    MovementType_FaceDownUpAndRight,
+    MovementType_FaceDownUpAndRight,
+    gMovementTypeFuncs_FaceDownUpAndRight,
+    sMovementDelayDurations_FaceDirectionPairs,
+    sMovementDirections_DownUpRight,
+    4,
+    8,
+    3)
+
+DEFINE_FACE_DIRECTION_FAMILY(
+    MovementType_FaceUpRightAndLeft,
+    MovementType_FaceUpLeftAndRight,
+    gMovementTypeFuncs_FaceUpLeftAndRight,
+    sMovementDelayDurations_FaceDirectionPairs,
+    sMovementDirections_UpLeftRight,
+    4,
+    9,
+    3)
+
+DEFINE_FACE_DIRECTION_FAMILY(
+    MovementType_FaceDownRightAndLeft,
+    MovementType_FaceDownLeftAndRight,
+    gMovementTypeFuncs_FaceDownLeftAndRight,
+    sMovementDelayDurations_FaceDirectionPairs,
+    sMovementDirections_DownLeftRight,
+    4,
+    10,
+    3)
+#endif

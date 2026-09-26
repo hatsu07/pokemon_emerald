@@ -130,7 +130,7 @@ Route118_EventScript_Rose: @ 0x081EC9B4
 	.4byte Route118_Text_RoseRegister @ ROM pointer 0x0825E37F
 	@ semanticized-mass: resolved embedded ROM pointers
 	.byte 0x09, 0x04, 0x16, 0x04, 0x80, 0x25, 0x00, 0x25, 0xE6, 0x01, 0x1A, 0x00, 0x80
-	.4byte MovementType_FaceUpAndRight_callback @ ROM pointer 0x08090025
+	.4byte MovementType_FaceDownAndRight_Dispatch @ ROM pointer 0x08090025
 	.byte 0x6C, 0x02, 0x5C, 0x05, 0x25, 0x00, 0x00, 0x00
 	.4byte Route118_Text_RoseRematchIntro @ ROM pointer 0x0825E3A3
 	.4byte Route118_Text_RoseRematchDefeat @ ROM pointer 0x0825E3BB

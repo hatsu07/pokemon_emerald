@@ -174,7 +174,7 @@ Route126_EventScript_Pablo: @ 0x081EEBAB
 	.4byte Route126_Text_PabloRegister
 	.byte 0x09, 0x04, 0x16, 0x04, 0x80
 	.byte 0x79, 0x01, 0x25, 0xE6, 0x01, 0x1A, 0x00, 0x80
-	.4byte MovementType_FaceUpRightAndLeft_callback_Return @ ROM pointer 0x08090179
+	.4byte MovementType_FaceDownUpAndLeft_Dispatch + 0x14 @ ROM pointer 0x08090179
 	.byte 0x6C, 0x02, 0x5C, 0x05, 0x79, 0x01, 0x00, 0x00
 	.4byte Route126_Text_PabloRematchIntro @ ROM pointer 0x08260CF1
 	.4byte Route126_Text_PabloRematchDefeat @ ROM pointer 0x08260D12
