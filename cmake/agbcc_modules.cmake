@@ -3554,3 +3554,8 @@ add_agbcc_module(POKENAV_SET_VBLANK_CALLBACK pokenav_set_vblank_callback
 add_agbcc_module(POKENAV_SET_ACTIVE_MENU pokenav_set_active_menu
     SOURCE pokenav
     DEFINES POKENAV_SET_ACTIVE_MENU)
+
+# Pokenav main task
+add_agbcc_module(POKENAV_TASK pokenav_task
+    SOURCE pokenav
+    DEFINES POKENAV_TASK)

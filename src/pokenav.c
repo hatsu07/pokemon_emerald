@@ -11,6 +11,16 @@ struct PokenavResources
     void *substructPtrs[1];
 };
 
+struct PokenavTaskCompat
+{
+    void (*func)(u8 taskId);
+    u8 isActive;
+    u8 prev;
+    u8 next;
+    u8 priority;
+    s16 data[16];
+};
+
 struct PokenavCallbacksCompat
 {
     u32 (*init)(void);
@@ -23,6 +33,7 @@ struct PokenavCallbacksCompat
 };
 
 extern struct PokenavResources *gPokenavResources;
+extern struct PokenavTaskCompat gTasks[];
 extern void *Alloc(u32 size);
 extern void Free(void *ptr);
 extern u32 IsActiveMenuLoopTaskActive(void);
@@ -33,6 +44,19 @@ extern const struct PokenavCallbacksCompat PokenavMenuCallbacks[];
 extern void SetActiveMenuLoopTasks(
     void (*createLoopTask)(s32),
     u32 (*isLoopTaskActive)(void));
+extern void InitPokenavMainMenu(void);
+extern u32 PokenavMainMenuLoopedTaskIsActive(void);
+extern u32 SetActivePokenavMenu(u32 menuId);
+extern u32 GetCurrentMenuCB(void);
+extern void ShutdownPokenav(void);
+extern void RunMainMenuLoopedTask(u32 menuId);
+extern u32 IsActiveMenuLoopTaskActive_(void);
+extern u32 WaitForPokenavShutdownFade(void);
+extern void FreeMenuHandlerSubstruct1(void);
+extern void FreePokenavResources(void);
+extern void SetMainCallback2(void (*callback)(void));
+extern void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
+extern void CB2_ReturnToFieldWithOpenMenu(void);
 
 typedef char PokenavModeOffset[
     ((u32)&((struct PokenavResources *)0)->mode == 0x08) ? 1 : -1];
@@ -42,6 +66,77 @@ typedef char PokenavHasAnyRibbonsOffset[
     ((u32)&((struct PokenavResources *)0)->hasAnyRibbons == 0x0C) ? 1 : -1];
 typedef char PokenavSubstructPtrsOffset[
     ((u32)&((struct PokenavResources *)0)->substructPtrs == 0x10) ? 1 : -1];
+
+#if defined(POKENAV_TASK)
+void Task_Pokenav(u8 taskId)
+{
+    u32 menuId;
+    s16 *data = gTasks[taskId].data;
+
+    switch (data[0])
+    {
+    case 0:
+        InitPokenavMainMenu();
+        data[0] = 1;
+        break;
+    case 1:
+        if (PokenavMainMenuLoopedTaskIsActive())
+            break;
+        SetActivePokenavMenu(100000);
+        data[0] = 4;
+        break;
+    case 2:
+        if (IsActiveMenuLoopTaskActive())
+            break;
+        data[0] = 3;
+    case 3:
+        menuId = GetCurrentMenuCB();
+        if (menuId == (u32)-1)
+        {
+            ShutdownPokenav();
+            data[0] = 5;
+        }
+        else if (menuId >= 100000)
+        {
+            PokenavMenuCallbacks[gPokenavResources->currentMenuIndex].free2();
+            PokenavMenuCallbacks[gPokenavResources->currentMenuIndex].free1();
+            if (SetActivePokenavMenu(menuId))
+            {
+                data[0] = 4;
+            }
+            else
+            {
+                ShutdownPokenav();
+                data[0] = 5;
+            }
+        }
+        else if (menuId != 0)
+        {
+            RunMainMenuLoopedTask(menuId);
+            if (IsActiveMenuLoopTaskActive())
+                data[0] = 2;
+        }
+        break;
+    case 4:
+        if (!IsActiveMenuLoopTaskActive_())
+            data[0] = 3;
+        break;
+    case 5:
+        if (!WaitForPokenavShutdownFade())
+        {
+            u32 calledFromScript = (gPokenavResources->mode != 0);
+
+            FreeMenuHandlerSubstruct1();
+            FreePokenavResources();
+            if (calledFromScript)
+                SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+            else
+                SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
+        }
+        break;
+    }
+}
+#endif
 
 #if defined(POKENAV_SET_ACTIVE_MENU)
 u32 SetActivePokenavMenu(u32 menuId)
