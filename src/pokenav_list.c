@@ -12,6 +12,12 @@
 #define POKENAV_LIST_BG_SCREEN_SIZE 0x800
 #define SPRITE_INVISIBLE_FLAG 0x04
 
+#define POKENAV_TEXT_SKIP_DRAW (-1)
+#define POKENAV_COPYWIN_GFX 2
+#define POKENAV_COPYWIN_FULL 3
+#define POKENAV_FONT_NARROW 1
+#define POKENAV_PIXEL_FILL(n) ((n) | ((n) << 4))
+
 
 struct PokenavCompressedSpriteSheetCompat
 {
@@ -32,6 +38,32 @@ extern struct Sprite gSprites[];
 
 extern u16 LoadCompressedSpriteSheet(const struct PokenavCompressedSpriteSheetCompat *sheet);
 extern u8 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 subpriority);
+
+extern void FillWindowPixelRect(u8 windowId, u8 fillValue, u16 x, u16 y, u16 width, u16 height);
+extern void AddTextPrinterParameterized(
+    u8 windowId, u8 fontId, const u8 *str, u8 x, u8 y, u8 speed, void *callback);
+#if defined(POKENAV_LIST_PRINT_MATCH_CALL_FIELD_NAMES)
+extern void AddTextPrinterParameterized3(
+    u8 windowId, u8 fontId, u8 x, u8 y, const u8 *colors, s32 speed, const u8 *str);
+#else
+extern void AddTextPrinterParameterized3(
+    u8 windowId, u8 fontId, u8 x, u8 y, const u8 *colors, s8 speed, const u8 *str);
+#endif
+/*
+ * No typed declaration is present in the current C/header tree.  Keep this
+ * old-style declaration so the JP caller preserves the full-width argument
+ * expressions proven by the baseline ASM.
+ */
+extern void CopyWindowRectToVram();
+extern void CopyWindowToVram(u8 windowId, u8 mode);
+extern u8 *StringCopyPadded(u8 *dest, const u8 *src, u8 padChar, u16 length);
+extern u8 *StringFill(u8 *dest, u8 value, u16 length);
+extern const u8 *GetMatchCallFlavorText(s32 index, s32 checkPageEntry);
+
+extern const u8 sMatchCallCheckPageTrainerNameTextColors[3];
+extern const u8 *const gPokenavMatchCallInfoLabelTexts[3];
+extern const u8 sMatchCallFieldNameTextColors[3];
+extern const u8 sMatchCallFlavorTextLineOffsets[4];
 
 struct PokenavBgTemplateCompat
 {
@@ -139,6 +171,8 @@ extern u32 ShouldShowUpArrow(void);
 void SpriteCB_MatchCallRightArrow(struct Sprite *sprite);
 void SpriteCB_MatchCallDownArrow(struct Sprite *sprite);
 void SpriteCB_MatchCallUpArrow(struct Sprite *sprite);
+
+extern void SetListMarginTile(struct PokenavListMenuWindow *listWindow, u32 setRed);
 
 typedef char PokenavCompressedSpriteSheetCompatSize[
     (sizeof(struct PokenavCompressedSpriteSheetCompat) == 8) ? 1 : -1];
@@ -403,5 +437,159 @@ void CreateListArrowSprites(
     list->upArrow = &gSprites[spriteId];
     POKENAV_SPRITE_OAM(list->upArrow).tileNum += 4;
     list->upArrow->callback = SpriteCB_MatchCallUpArrow;
+}
+#endif
+
+#if defined(POKENAV_LIST_PRINT_CHECK_PAGE_TRAINER_NAME)
+void PrintCheckPageTrainerName(
+    struct PokenavListWindowState *state,
+    struct PokenavList *list)
+{
+    u8 colors[3];
+
+    memcpy(colors, sMatchCallCheckPageTrainerNameTextColors, 3);
+    list->bufferItemFunc(
+        state->listPtr + state->listItemSize * state->windowTopIndex,
+        list->itemTextBuffer);
+    list->iconDrawFunc(
+        list->listWindow.windowId,
+        state->windowTopIndex,
+        list->listWindow.unkA);
+    FillWindowPixelRect(
+        list->listWindow.windowId,
+        POKENAV_PIXEL_FILL(4),
+        0,
+        list->listWindow.unkA * 16,
+        list->listWindow.width * 8,
+        16);
+    AddTextPrinterParameterized3(
+        list->listWindow.windowId,
+        POKENAV_FONT_NARROW,
+        0,
+        list->listWindow.unkA * 16 + 2,
+        colors,
+        POKENAV_TEXT_SKIP_DRAW,
+        list->itemTextBuffer);
+    SetListMarginTile(&list->listWindow, 1);
+    CopyWindowRectToVram(
+        list->listWindow.windowId,
+        POKENAV_COPYWIN_FULL,
+        0,
+        list->listWindow.unkA * 2,
+        list->listWindow.width,
+        2);
+}
+#endif
+
+#if defined(POKENAV_LIST_PRINT_MATCH_CALL_TRAINER_NAME)
+void PrintMatchCallListTrainerName(
+    struct PokenavListWindowState *state,
+    struct PokenavList *list)
+{
+    list->bufferItemFunc(
+        state->listPtr + state->listItemSize * state->windowTopIndex,
+        list->itemTextBuffer);
+    FillWindowPixelRect(
+        list->listWindow.windowId,
+        POKENAV_PIXEL_FILL(1),
+        0,
+        list->listWindow.unkA * 16,
+        list->listWindow.width * 8,
+        16);
+    AddTextPrinterParameterized(
+        list->listWindow.windowId,
+        POKENAV_FONT_NARROW,
+        list->itemTextBuffer,
+        0,
+        list->listWindow.unkA * 16 + 2,
+        POKENAV_TEXT_SKIP_DRAW,
+        NULL);
+    SetListMarginTile(&list->listWindow, 0);
+    CopyWindowToVram(list->listWindow.windowId, POKENAV_COPYWIN_FULL);
+}
+#endif
+
+#if defined(POKENAV_LIST_PRINT_MATCH_CALL_FIELD_NAMES)
+void PrintMatchCallFieldNames(struct PokenavList *list, u32 fieldId)
+{
+    const u8 *fieldNames[3];
+    u8 colors[3];
+    u32 row;
+
+    memcpy(fieldNames, gPokenavMatchCallInfoLabelTexts, sizeof(fieldNames));
+    memcpy(colors, sMatchCallFieldNameTextColors, 3);
+
+    row = (list->listWindow.unkA + 1 + fieldId * 2) & 0xF;
+    FillWindowPixelRect(
+        list->listWindow.windowId,
+        POKENAV_PIXEL_FILL(1),
+        0,
+        row << 4,
+        list->listWindow.width,
+        16);
+    AddTextPrinterParameterized3(
+        list->listWindow.windowId,
+        POKENAV_FONT_NARROW,
+        0,
+        (row << 4) + 2,
+        colors,
+        POKENAV_TEXT_SKIP_DRAW,
+        fieldNames[fieldId]);
+    CopyWindowRectToVram(
+        list->listWindow.windowId,
+        POKENAV_COPYWIN_GFX,
+        0,
+        row << 1,
+        list->listWindow.width,
+        2);
+}
+#endif
+
+#if defined(POKENAV_LIST_PRINT_MATCH_CALL_FLAVOR_TEXT)
+void PrintMatchCallFlavorText(
+    struct PokenavListWindowState *windowState,
+    struct PokenavList *list,
+    u32 checkPageEntry)
+{
+    u32 row =
+        (list->listWindow.unkA
+         + sMatchCallFlavorTextLineOffsets[checkPageEntry]) & 0xF;
+    const u8 *str =
+        GetMatchCallFlavorText(windowState->windowTopIndex, checkPageEntry);
+
+    if (str != NULL)
+    {
+        StringCopyPadded(
+            list->itemTextBuffer,
+            str,
+            0,
+            list->listWindow.width);
+    }
+    else
+    {
+        StringFill(
+            list->itemTextBuffer,
+            0,
+            list->listWindow.width);
+    }
+
+    if (str != NULL)
+    {
+        AddTextPrinterParameterized(
+            list->listWindow.windowId,
+            POKENAV_FONT_NARROW,
+            list->itemTextBuffer,
+            0,
+            (row << 4) | 2,
+            POKENAV_TEXT_SKIP_DRAW,
+            NULL);
+        CopyWindowRectToVram(
+            list->listWindow.windowId,
+            POKENAV_COPYWIN_GFX,
+            0,
+            row << 1,
+            list->listWindow.width,
+            2);
+    }
 }
 #endif

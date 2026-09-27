@@ -4004,3 +4004,20 @@ add_agbcc_module(POKENAV_LIST_LOAD_ARROW_GFX pokenav_list_load_arrow_gfx
 add_agbcc_module(POKENAV_LIST_CREATE_ARROW_SPRITES pokenav_list_create_arrow_sprites
     SOURCE pokenav_list
     DEFINES POKENAV_LIST_CREATE_ARROW_SPRITES)
+
+# pokenav_list Match Call text suffix
+add_agbcc_module(POKENAV_LIST_PRINT_CHECK_PAGE_TRAINER_NAME pokenav_list_print_check_page_trainer_name
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_PRINT_CHECK_PAGE_TRAINER_NAME)
+
+add_agbcc_module(POKENAV_LIST_PRINT_MATCH_CALL_TRAINER_NAME pokenav_list_print_match_call_trainer_name
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_PRINT_MATCH_CALL_TRAINER_NAME)
+
+add_agbcc_module(POKENAV_LIST_PRINT_MATCH_CALL_FIELD_NAMES pokenav_list_print_match_call_field_names
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_PRINT_MATCH_CALL_FIELD_NAMES)
+
+add_agbcc_module(POKENAV_LIST_PRINT_MATCH_CALL_FLAVOR_TEXT pokenav_list_print_match_call_flavor_text
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_PRINT_MATCH_CALL_FLAVOR_TEXT)
