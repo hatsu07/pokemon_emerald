@@ -5,6 +5,8 @@
 
 #define POKENAV_SUBSTRUCT_COUNT 19
 
+void CB2_InitPokeNav(void);
+void OpenPokenavForTutorial(void);
 void InitKeys_(void);
 void SetVBlankCallback_(void (*callback)(void));
 void SetPokenavVBlankCallback(void);

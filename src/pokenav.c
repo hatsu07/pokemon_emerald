@@ -38,6 +38,7 @@ struct PokenavCallbacksCompat
 };
 
 extern struct PokenavResources *gPokenavResources;
+extern u8 gPaletteFade[];
 extern struct PokenavTaskCompat gTasks[];
 extern struct PokemonCompat gPlayerParty[];
 extern u32 GetMonData(struct PokemonCompat *mon, s32 field);
@@ -67,6 +68,16 @@ extern void FreePokenavResources(void);
 extern void SetMainCallback2(void (*callback)(void));
 extern void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
 extern void CB2_ReturnToFieldWithOpenMenu(void);
+extern void CB2_InitPokenavForTutorial(void);
+extern void InitPokenavResources(struct PokenavResources *resources);
+extern void ResetTasks(void);
+extern u8 CreateTask(void (*func)(u8), u8 priority);
+extern void ResetSpriteData(void);
+extern void FreeAllSpritePalettes(void);
+extern void FadeScreen(u8 mode, s8 delay);
+extern void Task_Pokenav(u8 taskId);
+extern void CB2_Pokenav(void);
+extern void VBlankCB_Pokenav(void);
 extern void RunTasks(void);
 extern void AnimateSprites(void);
 extern void BuildOamBuffer(void);
@@ -74,6 +85,9 @@ extern void UpdatePaletteFade(void);
 extern void TransferPlttBuffer(void);
 extern void LoadOam(void);
 extern void ProcessSpriteCopyRequests(void);
+
+typedef char PokenavResourcesSize[
+    (sizeof(struct PokenavResources) == 0x5C) ? 1 : -1];
 
 typedef char PokenavModeOffset[
     ((u32)&((struct PokenavResources *)0)->mode == 0x08) ? 1 : -1];
@@ -83,6 +97,61 @@ typedef char PokenavHasAnyRibbonsOffset[
     ((u32)&((struct PokenavResources *)0)->hasAnyRibbons == 0x0C) ? 1 : -1];
 typedef char PokenavSubstructPtrsOffset[
     ((u32)&((struct PokenavResources *)0)->substructPtrs == 0x10) ? 1 : -1];
+
+#if defined(POKENAV_INIT_STANDARD)
+void CB2_InitPokeNav(void)
+{
+    gPokenavResources = Alloc(sizeof(*gPokenavResources));
+    if (gPokenavResources == 0)
+    {
+        SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
+    }
+    else
+    {
+        InitPokenavResources(gPokenavResources);
+        ResetTasks();
+        SetVBlankCallback(0);
+        CreateTask(Task_Pokenav, 0);
+        SetMainCallback2(CB2_Pokenav);
+        SetVBlankCallback(VBlankCB_Pokenav);
+    }
+}
+#endif
+
+#if defined(POKENAV_OPEN_TUTORIAL)
+void OpenPokenavForTutorial(void)
+{
+    SetMainCallback2(CB2_InitPokenavForTutorial);
+    FadeScreen(1, 0);
+}
+#endif
+
+#if defined(POKENAV_INIT_TUTORIAL)
+void CB2_InitPokenavForTutorial(void)
+{
+    UpdatePaletteFade();
+    if ((gPaletteFade[7] & 0x80))
+        return;
+
+    gPokenavResources = Alloc(sizeof(*gPokenavResources));
+    if (gPokenavResources == 0)
+    {
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    }
+    else
+    {
+        InitPokenavResources(gPokenavResources);
+        gPokenavResources->mode = 1;
+        ResetTasks();
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        SetVBlankCallback(0);
+        CreateTask(Task_Pokenav, 0);
+        SetMainCallback2(CB2_Pokenav);
+        SetVBlankCallback(VBlankCB_Pokenav);
+    }
+}
+#endif
 
 #if defined(POKENAV_ANY_MON_HAS_RIBBON)
 u32 AnyMonHasRibbon(void)

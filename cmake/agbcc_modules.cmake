@@ -3581,3 +3581,16 @@ add_agbcc_module(POKENAV_INIT_RESOURCES pokenav_init_resources
 add_agbcc_module(POKENAV_ANY_MON_HAS_RIBBON pokenav_any_mon_has_ribbon
     SOURCE pokenav
     DEFINES POKENAV_ANY_MON_HAS_RIBBON)
+
+# pokenav initialization callbacks
+add_agbcc_module(POKENAV_INIT_STANDARD pokenav_init_standard
+    SOURCE pokenav
+    DEFINES POKENAV_INIT_STANDARD)
+
+add_agbcc_module(POKENAV_OPEN_TUTORIAL pokenav_open_tutorial
+    SOURCE pokenav
+    DEFINES POKENAV_OPEN_TUTORIAL)
+
+add_agbcc_module(POKENAV_INIT_TUTORIAL pokenav_init_tutorial
+    SOURCE pokenav
+    DEFINES POKENAV_INIT_TUTORIAL)
