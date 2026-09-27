@@ -1261,21 +1261,3 @@ MakeObjectTemplateFromEventObjectGraphicsInfo:
 	pop {r0}
 	bx r0
 	thumb_func_end MakeObjectTemplateFromEventObjectGraphicsInfo
-
-	thumb_func_start MakeObjectTemplateFromEventObjectGraphicsInfoWithCallbackIndex
-MakeObjectTemplateFromEventObjectGraphicsInfoWithCallbackIndex:
-	push {r4, lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	lsls r1, r1, #0x10
-	ldr r4, _0808D6BC
-	lsrs r1, r1, #0xe
-	adds r1, r1, r4
-	ldr r1, [r1]
-	bl MakeObjectTemplateFromEventObjectGraphicsInfo
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808D6BC: .4byte sMovementTypeCallbacks
-	thumb_func_end MakeObjectTemplateFromEventObjectGraphicsInfoWithCallbackIndex
