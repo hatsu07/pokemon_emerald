@@ -14748,6 +14748,33 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_INCREMENT_EVENT_OBJECT_COORDS)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct Coords16IncrementCompat
+{
+    s16 x;
+    s16 y;
+};
+
+struct EventObjectIncrementCompat
+{
+    u8 filler00[0x10];
+    struct Coords16IncrementCompat currentCoords;
+    struct Coords16IncrementCompat previousCoords;
+    u8 filler18[0x0C];
+};
+
+void IncrementObjectEventCoords(struct EventObjectIncrementCompat *eventObject, s16 x, s16 y)
+{
+    eventObject->previousCoords.x = eventObject->currentCoords.x;
+    eventObject->previousCoords.y = eventObject->currentCoords.y;
+    eventObject->currentCoords.x += x;
+    eventObject->currentCoords.y += y;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_INCREMENT_EVENT_OBJECT_COORDS */
+
 #if defined(EVENT_OBJECT_MOVEMENT_SHIFT_EVENT_OBJECT_COORDS)
 typedef unsigned char u8;
 typedef signed short s16;

@@ -3079,23 +3079,3 @@ _PatchObjectPalette:
 	bx r0
 	.align 2, 0
 	thumb_func_end _PatchObjectPalette
-
-	thumb_func_start IncrementObjectEventCoords
-IncrementObjectEventCoords:
-	push {r4, lr}
-	ldrh r3, [r0, #0x10]
-	strh r3, [r0, #0x14]
-	ldrh r4, [r0, #0x12]
-	strh r4, [r0, #0x16]
-	lsls r1, r1, #0x10
-	asrs r1, r1, #0x10
-	adds r1, r1, r3
-	strh r1, [r0, #0x10]
-	lsls r2, r2, #0x10
-	asrs r2, r2, #0x10
-	adds r2, r2, r4
-	strh r2, [r0, #0x12]
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end IncrementObjectEventCoords
