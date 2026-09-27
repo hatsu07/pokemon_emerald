@@ -3615,3 +3615,20 @@ add_agbcc_module(POKENAV_TASK_RUN_LOOPED_TASK pokenav_task_run_looped_task
 add_agbcc_module(POKENAV_TASK_RUN_LOOPED_TASK_LINK pokenav_task_run_looped_task_link
     SOURCE pokenav
     DEFINES POKENAV_TASK_RUN_LOOPED_TASK_LINK)
+
+# pokenav_match_call_data tail
+add_agbcc_module(POKENAV_MATCH_CALL_OVERRIDE_FLAVOR_TEXT pokenav_match_call_override_flavor_text
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_OVERRIDE_FLAVOR_TEXT)
+
+add_agbcc_module(POKENAV_MATCH_CALL_OVERRIDE_FACILITY_CLASS pokenav_match_call_override_facility_class
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_OVERRIDE_FACILITY_CLASS)
+
+add_agbcc_module(POKENAV_MATCH_CALL_HAS_REMATCH_ID pokenav_match_call_has_rematch_id
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_HAS_REMATCH_ID)
+
+add_agbcc_module(POKENAV_MATCH_CALL_SET_REGISTERED_FLAG pokenav_match_call_set_registered_flag
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_SET_REGISTERED_FLAG)

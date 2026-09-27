@@ -1489,3 +1489,10 @@ replace_linker_text_placement(
     pokenav
     "${POKENAV_TEXT_PLACEMENT}"
     LINKER_SCRIPT_CONTENT)
+
+# pokenav_match_call_data incremental decompilation
+set(POKENAV_MATCH_CALL_DATA_TEXT_PLACEMENT "${ASM_BUILD_DIR}/pokenav_match_call_data.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_override_flavor_text.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_override_facility_class.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_has_rematch_id.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_set_registered_flag.o(.text);")
+replace_linker_text_placement(
+    pokenav_match_call_data
+    "${POKENAV_MATCH_CALL_DATA_TEXT_PLACEMENT}"
+    "pokenav_match_call_data C replacements")
