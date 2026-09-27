@@ -14748,6 +14748,56 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_RESET_OBJECT_EVENT_FLD_EFF_DATA)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+struct ObjectEventCompat
+{
+    u32 active:1;
+    u32 singleMovementActive:1;
+    u32 triggerGroundEffectsOnMove:1;
+    u32 triggerGroundEffectsOnStop:1;
+    u32 disableCoveringGroundEffects:1;
+    u32 landingJump:1;
+    u32 heldMovementActive:1;
+    u32 heldMovementFinished:1;
+    u32 frozen:1;
+    u32 facingDirectionLocked:1;
+    u32 disableAnim:1;
+    u32 enableAnim:1;
+    u32 inanimate:1;
+    u32 invisible:1;
+    u32 offScreen:1;
+    u32 trackedByCamera:1;
+    u32 isPlayer:1;
+    u32 hasReflection:1;
+    u32 inShortGrass:1;
+    u32 inShallowFlowingWater:1;
+    u32 inSandPile:1;
+    u32 inHotSprings:1;
+    u32 hasShadow:1;
+    u32 spriteAnimPausedBackup:1;
+    u32 restFlags:8;
+    u8 rest04[0x20];
+};
+
+extern void EventObjectClearHeldMovement(struct ObjectEventCompat *objectEvent);
+
+void ResetObjectEventFldEffData(struct ObjectEventCompat *objectEvent)
+{
+    objectEvent->singleMovementActive = 0;
+    objectEvent->triggerGroundEffectsOnMove = 1;
+    objectEvent->hasShadow = 0;
+    objectEvent->hasReflection = 0;
+    objectEvent->inShortGrass = 0;
+    objectEvent->inShallowFlowingWater = 0;
+    objectEvent->inSandPile = 0;
+    objectEvent->inHotSprings = 0;
+    EventObjectClearHeldMovement(objectEvent);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_RESET_OBJECT_EVENT_FLD_EFF_DATA */
+
 #if defined(EVENT_OBJECT_MOVEMENT_SET_PLAYER_AVATAR_EVENT_OBJECT_ID_AND_OBJECT_ID)
 typedef unsigned char u8;
 

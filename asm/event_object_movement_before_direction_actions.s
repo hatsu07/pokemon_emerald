@@ -2085,34 +2085,3 @@ _0808DCE4:
 _0808DCF4: .4byte 0x0000FFFF
 _0808DCF8: .4byte gSprites
 	thumb_func_end SpawnObjectEventOnReturnToField
-
-	thumb_func_start ResetObjectEventFldEffData
-ResetObjectEventFldEffData:
-	push {lr}
-	ldrb r2, [r0]
-	movs r3, #3
-	rsbs r3, r3, #0
-	adds r1, r3, #0
-	ands r1, r2
-	movs r2, #4
-	orrs r1, r2
-	strb r1, [r0]
-	ldrb r2, [r0, #2]
-	movs r1, #0x41
-	rsbs r1, r1, #0
-	ands r1, r2
-	ands r1, r3
-	movs r2, #5
-	rsbs r2, r2, #0
-	ands r1, r2
-	subs r2, #4
-	ands r1, r2
-	subs r2, #8
-	ands r1, r2
-	subs r2, #0x10
-	ands r1, r2
-	strb r1, [r0, #2]
-	bl EventObjectClearHeldMovement
-	pop {r0}
-	bx r0
-	thumb_func_end ResetObjectEventFldEffData
