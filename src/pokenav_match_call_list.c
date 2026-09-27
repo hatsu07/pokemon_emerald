@@ -481,3 +481,74 @@ u32 IsRematchEntryRegistered(s32 rematchIndex)
     return 0;
 }
 #endif
+
+extern u8 MatchCallMapSecGetByIndex(u32 idx);
+extern u32 MatchCall_HasRematchId(u32 idx);
+extern u8 GetMatchTableMapSectionId(s32 rematchIndex);
+
+#define MATCH_CALL_LIST_LT_INC_AND_CONTINUE 1
+#define MATCH_CALL_LIST_LT_CONTINUE 3
+#define MATCH_CALL_LIST_LT_FINISH 4
+
+#if defined(POKENAV_MATCH_CALL_LIST_BUILD_TASK)
+u32 LoopedTask_BuildMatchCallList(s32 taskState)
+{
+    s32 i;
+    s32 j;
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+
+    switch (taskState)
+    {
+    case 0:
+        state->buildIndex = 0;
+        state->numRegistered = 0;
+        return MATCH_CALL_LIST_LT_INC_AND_CONTINUE;
+    case 1:
+        for (i = 0, j = state->buildIndex; i < 30; i++, j++)
+        {
+            if (MatchCallFlagGetByIndex(j))
+            {
+                state->matchCallEntries[state->numRegistered].headerId = j;
+                state->matchCallEntries[state->numRegistered].isSpecialTrainer = 1;
+                state->matchCallEntries[state->numRegistered].mapSec =
+                    MatchCallMapSecGetByIndex(j);
+                state->numRegistered++;
+            }
+
+            if (++state->buildIndex >= MATCH_CALL_HEADER_COUNT)
+            {
+                state->numSpecialTrainers = state->buildIndex;
+                state->buildIndex = 0;
+                return MATCH_CALL_LIST_LT_INC_AND_CONTINUE;
+            }
+        }
+
+        return MATCH_CALL_LIST_LT_CONTINUE;
+    case 2:
+        for (i = 0, j = state->buildIndex; i < 30; i++, j++)
+        {
+            if (!MatchCall_HasRematchId(state->buildIndex)
+                && IsRematchEntryRegistered(state->buildIndex))
+            {
+                state->matchCallEntries[state->numRegistered].headerId =
+                    state->buildIndex;
+                state->matchCallEntries[state->numRegistered].isSpecialTrainer = 0;
+                state->matchCallEntries[state->numRegistered].mapSec =
+                    GetMatchTableMapSectionId(j);
+                state->numRegistered++;
+            }
+
+            if (++state->buildIndex > REMATCH_TABLE_ENTRIES - 1)
+                return MATCH_CALL_LIST_LT_INC_AND_CONTINUE;
+        }
+
+        return MATCH_CALL_LIST_LT_CONTINUE;
+    case 3:
+        state->initFinished = 1;
+        break;
+    }
+
+    return MATCH_CALL_LIST_LT_FINISH;
+}
+#endif

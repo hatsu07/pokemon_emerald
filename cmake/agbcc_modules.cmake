@@ -3921,3 +3921,8 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_NUM_NORMAL pokenav_match_call_list_num_
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_REMATCH_REGISTERED pokenav_match_call_list_rematch_registered
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_REMATCH_REGISTERED)
+
+# pokenav_match_call_list build task
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_BUILD_TASK pokenav_match_call_list_build_task
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_BUILD_TASK)
