@@ -3876,3 +3876,12 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_MESSAGE_TEXT pokenav_match_call_list_me
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_FLAVOR_TEXT pokenav_match_call_list_flavor_text
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_FLAVOR_TEXT)
+
+# pokenav_match_call_list IconTrainerPic helpers
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_REMATCH_ICON pokenav_match_call_list_rematch_icon
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_REMATCH_ICON)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_TRAINER_PIC pokenav_match_call_list_trainer_pic
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_TRAINER_PIC)

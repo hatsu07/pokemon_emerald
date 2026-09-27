@@ -340,3 +340,64 @@ const u8 *GetMatchCallFlavorText(s32 index, s32 checkPageEntry)
     return gMatchCallFlavorTexts[rematchIdx][checkPageEntry];
 }
 #endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_REMATCH_ICON)
+u32 ShouldDrawRematchPokeballIcon(s32 index)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+
+    if (!state->matchCallEntries[index].isSpecialTrainer)
+        index = state->matchCallEntries[index].headerId;
+    else
+        index = MatchCall_GetRematchTableIdx(
+            state->matchCallEntries[index].headerId);
+
+    if (index == REMATCH_TABLE_ENTRIES)
+        return 0;
+
+    return gSaveBlock1Ptr->trainerRematches[index] != 0;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_TRAINER_PIC)
+struct TrainerPicMatchCallListCompat
+{
+    u8 pad00[3];
+    u8 trainerPic;
+    u8 pad04[TRAINER_ENTRY_SIZE - 4];
+};
+
+typedef char TrainerPicMatchCallListCompatSize[
+    (sizeof(struct TrainerPicMatchCallListCompat) == TRAINER_ENTRY_SIZE) ? 1 : -1];
+typedef char TrainerPicMatchCallListCompatPicOffset[
+    ((u32)&((struct TrainerPicMatchCallListCompat *)0)->trainerPic == 0x03) ? 1 : -1];
+
+extern const struct TrainerPicMatchCallListCompat
+    gTrainerPicMatchCallList[] __asm__("gTrainers");
+
+s32 GetMatchCallTrainerPic(s32 index)
+{
+    s32 headerId;
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+
+    if (!state->matchCallEntries[index].isSpecialTrainer)
+    {
+        index = GetTrainerIdxByRematchIdx(
+            state->matchCallEntries[index].headerId);
+        return gTrainerPicMatchCallList[index].trainerPic;
+    }
+
+    headerId = state->matchCallEntries[index].headerId;
+    index = MatchCall_GetRematchTableIdx(headerId);
+    if (index != REMATCH_TABLE_ENTRIES)
+    {
+        index = GetTrainerIdxByRematchIdx(index);
+        return gTrainerPicMatchCallList[index].trainerPic;
+    }
+
+    index = MatchCall_GetOverrideFacilityClass(headerId);
+    return gFacilityClassToPicIndex[index];
+}
+#endif
