@@ -3769,3 +3769,28 @@ add_agbcc_module(POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE4 pokenav_match_call_is_r
 add_agbcc_module(POKENAV_MATCH_CALL_IS_REMATCHABLE_BIRCH pokenav_match_call_is_rematchable_birch
     SOURCE pokenav_match_call_data
     DEFINES POKENAV_MATCH_CALL_IS_REMATCHABLE_BIRCH)
+
+# pokenav_match_call_data GetMapSec helpers
+add_agbcc_module(POKENAV_MATCH_CALL_MAPSEC_DISPATCH pokenav_match_call_mapsec_dispatch
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_MAPSEC_DISPATCH)
+
+add_agbcc_module(POKENAV_MATCH_CALL_MAPSEC_TYPE0 pokenav_match_call_mapsec_type0
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_MAPSEC_TYPE0)
+
+add_agbcc_module(POKENAV_MATCH_CALL_MAPSEC_TYPE1 pokenav_match_call_mapsec_type1
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_MAPSEC_TYPE1)
+
+add_agbcc_module(POKENAV_MATCH_CALL_MAPSEC_TYPE2 pokenav_match_call_mapsec_type2
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_MAPSEC_TYPE2)
+
+add_agbcc_module(POKENAV_MATCH_CALL_MAPSEC_TYPE4 pokenav_match_call_mapsec_type4
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_MAPSEC_TYPE4)
+
+add_agbcc_module(POKENAV_MATCH_CALL_MAPSEC_TYPE3 pokenav_match_call_mapsec_type3
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_MAPSEC_TYPE3)

@@ -554,3 +554,91 @@ u32 MatchCall_IsRematchable_Birch(void *matchCall)
     return 0;
 }
 #endif
+
+#define MATCH_CALL_MAPSEC_NONE 0xD5
+
+struct MatchCallMapSecSimple
+{
+    u8 type;
+    u8 mapSec;
+};
+
+struct MatchCallLocationData
+{
+    u16 flag;
+    u8 mapSec;
+    u8 pad;
+};
+
+struct MatchCallMapSecWally
+{
+    u8 pad[0x10];
+    const struct MatchCallLocationData *locationData;
+};
+
+typedef u8 (*MatchCallGetMapSecFunc)(void *matchCall);
+extern MatchCallGetMapSecFunc const sMatchCallGetMapSecFuncs[];
+
+typedef char MatchCallMapSecSimpleMapSecOffset[
+    ((u32)&((struct MatchCallMapSecSimple *)0)->mapSec == 0x01) ? 1 : -1];
+typedef char MatchCallLocationDataSize[
+    (sizeof(struct MatchCallLocationData) == 0x04) ? 1 : -1];
+typedef char MatchCallMapSecWallyLocationOffset[
+    ((u32)&((struct MatchCallMapSecWally *)0)->locationData == 0x10) ? 1 : -1];
+
+#if defined(POKENAV_MATCH_CALL_MAPSEC_DISPATCH)
+u8 MatchCallMapSecGetByIndex(u32 idx)
+{
+    void *matchCall;
+    u32 i;
+
+    if (idx >= MATCH_CALL_HEADER_COUNT)
+        return 0;
+
+    matchCall = sMatchCallHeaders[idx];
+    i = MatchCallGetFunctionIndex(matchCall);
+    return sMatchCallGetMapSecFuncs[i](matchCall);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_MAPSEC_TYPE0)
+u8 MatchCallGetMapSec_Type0(struct MatchCallMapSecSimple *matchCall)
+{
+    return matchCall->mapSec;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_MAPSEC_TYPE1)
+u8 MatchCallGetMapSec_Type1(struct MatchCallMapSecSimple *matchCall)
+{
+    return matchCall->mapSec;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_MAPSEC_TYPE2)
+u8 MatchCallGetMapSec_Type2(struct MatchCallMapSecWally *matchCall)
+{
+    s32 i;
+
+    for (i = 0; matchCall->locationData[i].flag != MATCH_CALL_ALWAYS_AVAILABLE; i++)
+    {
+        if (!FlagGet(matchCall->locationData[i].flag))
+            break;
+    }
+    return matchCall->locationData[i].mapSec;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_MAPSEC_TYPE4)
+u8 MatchCallGetMapSec_Type4(void *matchCall)
+{
+    return MATCH_CALL_MAPSEC_NONE;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_MAPSEC_TYPE3)
+u8 MatchCallGetMapSec_Type3(void *matchCall)
+{
+    return MATCH_CALL_MAPSEC_NONE;
+}
+#endif
