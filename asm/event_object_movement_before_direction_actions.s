@@ -2851,32 +2851,3 @@ _0808E284:
 	bx r1
 	.align 2, 0
 	thumb_func_end LoadSpritePaletteIfTagExists
-
-	thumb_func_start PatchObjectPalette
-PatchObjectPalette:
-	push {r4, lr}
-	adds r4, r1, #0
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	bl FindEventObjectPaletteIndexByTag
-	lsls r0, r0, #0x18
-	ldr r1, _0808E2C0
-	lsrs r0, r0, #0x15
-	adds r0, r0, r1
-	ldr r0, [r0]
-	lsls r4, r4, #0x14
-	movs r1, #0x80
-	lsls r1, r1, #0x11
-	adds r4, r4, r1
-	lsrs r4, r4, #0x10
-	adds r1, r4, #0
-	movs r2, #0x20
-	bl LoadPalette
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808E2C0: .4byte sObjectEventSpritePalettes
-	thumb_func_end PatchObjectPalette
