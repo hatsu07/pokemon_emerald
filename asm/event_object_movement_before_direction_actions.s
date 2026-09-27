@@ -2354,38 +2354,3 @@ _0808DEFA:
 	.align 2, 0
 _0808DF00: .4byte gSprites
 	thumb_func_end EventObjectTurn
-
-	thumb_func_start EventObjectTurnByLocalIdAndMap
-EventObjectTurnByLocalIdAndMap:
-	push {r4, lr}
-	sub sp, #4
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	lsls r3, r3, #0x18
-	lsrs r4, r3, #0x18
-	mov r3, sp
-	bl TryGetEventObjectIdByLocalIdAndMap
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808DF38
-	mov r0, sp
-	ldrb r1, [r0]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808DF40
-	adds r0, r0, r1
-	adds r1, r4, #0
-	bl EventObjectTurn
-_0808DF38:
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808DF40: .4byte gObjectEvents
-	thumb_func_end EventObjectTurnByLocalIdAndMap
