@@ -1505,7 +1505,7 @@ replace_linker_text_placement(
     "pokenav_match_call_list C replacements")
 
 # pokenav_match_call_ui incremental decompilation through canonical pokenav_list owner
-set(POKENAV_MATCH_CALL_UI_TEXT_PLACEMENT "${ASM_BUILD_DIR}/pokenav_match_call_ui.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_destroy_arrows.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_toggle_arrows.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_right_arrow_cb.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_down_arrow_cb.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_up_arrow_cb.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_toggle_vertical_arrows.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_init_window_state.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_copy_menu_template.o(.text);")
+set(POKENAV_MATCH_CALL_UI_TEXT_PLACEMENT "${ASM_BUILD_DIR}/pokenav_match_call_ui.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_load_arrow_gfx.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_create_arrow_sprites.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_destroy_arrows.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_toggle_arrows.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_right_arrow_cb.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_down_arrow_cb.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_up_arrow_cb.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_toggle_vertical_arrows.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_init_window_state.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_copy_menu_template.o(.text);")
 replace_linker_text_placement(
     pokenav_match_call_ui
     "${POKENAV_MATCH_CALL_UI_TEXT_PLACEMENT}"

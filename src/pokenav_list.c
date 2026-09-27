@@ -1,5 +1,6 @@
 #include "core/global.h"
 #include "pokenav_list.h"
+#include "graphics/sprite.h"
 #include "graphics/sprite_compat.h"
 #include "pokenav.h"
 
@@ -11,6 +12,26 @@
 #define POKENAV_LIST_BG_SCREEN_SIZE 0x800
 #define SPRITE_INVISIBLE_FLAG 0x04
 
+
+struct PokenavCompressedSpriteSheetCompat
+{
+    const void *data;
+    u16 size;
+    u16 tag;
+};
+
+struct SpritePalette;
+
+#define POKENAV_SPRITE_OAM(sprite) (*(struct OamData *)(sprite))
+
+extern const struct PokenavCompressedSpriteSheetCompat sPokenavListArrowSpriteSheets[1];
+extern const u8 sPokenavListArrowPalettes[];
+extern const struct SpriteTemplate sPokenavListArrowSpriteTemplate_RightArrow;
+extern const struct SpriteTemplate sPokenavListArrowSpriteTemplate_UpDownArrow;
+extern struct Sprite gSprites[];
+
+extern u16 LoadCompressedSpriteSheet(const struct PokenavCompressedSpriteSheetCompat *sheet);
+extern u8 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 subpriority);
 
 struct PokenavBgTemplateCompat
 {
@@ -118,6 +139,13 @@ extern u32 ShouldShowUpArrow(void);
 void SpriteCB_MatchCallRightArrow(struct Sprite *sprite);
 void SpriteCB_MatchCallDownArrow(struct Sprite *sprite);
 void SpriteCB_MatchCallUpArrow(struct Sprite *sprite);
+
+typedef char PokenavCompressedSpriteSheetCompatSize[
+    (sizeof(struct PokenavCompressedSpriteSheetCompat) == 8) ? 1 : -1];
+typedef char PokenavOamDataSize[
+    (sizeof(struct OamData) == 8) ? 1 : -1];
+typedef char PokenavSpriteSize[
+    (sizeof(struct Sprite) == 0x44) ? 1 : -1];
 
 typedef char PokenavBgTemplateCompatSize[(sizeof(struct PokenavBgTemplateCompat) == 4) ? 1 : -1];
 typedef char PokenavWindowTemplateCompatSize[(sizeof(struct PokenavWindowTemplateCompat) == 8) ? 1 : -1];
@@ -320,5 +348,60 @@ void ToggleMatchCallVerticalArrows(u32 invisible)
 
     list->upArrow->data[7] = invisible;
     list->downArrow->data[7] = invisible;
+}
+#endif
+
+#if defined(POKENAV_LIST_LOAD_ARROW_GFX)
+void LoadListArrowGfx(void)
+{
+    u32 i;
+    const struct PokenavCompressedSpriteSheetCompat *sheet;
+
+    for (i = 0, sheet = sPokenavListArrowSpriteSheets; i < 1; sheet++, i++)
+        LoadCompressedSpriteSheet(sheet);
+
+    Pokenav_AllocAndLoadPalettes(
+        (const struct SpritePalette *)sPokenavListArrowPalettes);
+}
+#endif
+
+#if defined(POKENAV_LIST_CREATE_ARROW_SPRITES)
+void CreateListArrowSprites(
+    const struct PokenavListWindowState *windowState,
+    struct PokenavList *list)
+{
+    u32 spriteId;
+    s16 x;
+
+    /*
+     * JP differs from upstream here: the right arrow X position is x * 8 - 4,
+     * proven by the 0xFFFC0000 literal in the baseline instruction stream.
+     */
+    spriteId = CreateSprite(
+        &sPokenavListArrowSpriteTemplate_RightArrow,
+        list->listWindow.x * 8 - 4,
+        (list->listWindow.y + 1) * 8,
+        7);
+    list->rightArrow = &gSprites[spriteId];
+
+    x = list->listWindow.x * 8 + (list->listWindow.width - 1) * 4;
+
+    spriteId = CreateSprite(
+        &sPokenavListArrowSpriteTemplate_UpDownArrow,
+        x,
+        list->listWindow.y * 8 + windowState->entriesOnscreen * 16,
+        7);
+    list->downArrow = &gSprites[spriteId];
+    POKENAV_SPRITE_OAM(list->downArrow).tileNum += 2;
+    list->downArrow->callback = SpriteCB_MatchCallDownArrow;
+
+    spriteId = CreateSprite(
+        &sPokenavListArrowSpriteTemplate_UpDownArrow,
+        x,
+        list->listWindow.y * 8,
+        7);
+    list->upArrow = &gSprites[spriteId];
+    POKENAV_SPRITE_OAM(list->upArrow).tileNum += 4;
+    list->upArrow->callback = SpriteCB_MatchCallUpArrow;
 }
 #endif

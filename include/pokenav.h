@@ -22,4 +22,7 @@ void SetSelectedConditionSearch(u32 cursorPos);
 u32 GetSelectedConditionSearch(void);
 u32 PokenavHasAnyRibbonMon(void);
 
+struct SpritePalette;
+void Pokenav_AllocAndLoadPalettes(const struct SpritePalette *palettes);
+
 #endif

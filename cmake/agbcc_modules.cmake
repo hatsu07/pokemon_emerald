@@ -3995,3 +3995,12 @@ add_agbcc_module(POKENAV_LIST_UP_ARROW_CB pokenav_list_up_arrow_cb
 add_agbcc_module(POKENAV_LIST_TOGGLE_VERTICAL_ARROWS pokenav_list_toggle_vertical_arrows
     SOURCE pokenav_list
     DEFINES POKENAV_LIST_TOGGLE_VERTICAL_ARROWS)
+
+# pokenav_list arrow gfx/creation suffix
+add_agbcc_module(POKENAV_LIST_LOAD_ARROW_GFX pokenav_list_load_arrow_gfx
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_LOAD_ARROW_GFX)
+
+add_agbcc_module(POKENAV_LIST_CREATE_ARROW_SPRITES pokenav_list_create_arrow_sprites
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_CREATE_ARROW_SPRITES)
