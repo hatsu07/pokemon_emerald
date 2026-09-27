@@ -14748,6 +14748,125 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_TRY_SPAWN_EVENT_OBJECTS)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed short s16;
+
+struct Coords16Compat
+{
+    s16 x;
+    s16 y;
+};
+
+struct WarpDataCompat
+{
+    signed char mapGroup;
+    signed char mapNum;
+    signed char warpId;
+    s16 x;
+    s16 y;
+};
+
+struct ObjectEventTemplateCompat
+{
+    u8 localId;
+    u8 graphicsId;
+    u8 kind;
+    u8 padding03;
+    s16 x;
+    s16 y;
+    u8 elevation;
+    u8 movementType;
+    u16 movementRangeX:4;
+    u16 movementRangeY:4;
+    u16 padding0A:8;
+    u16 trainerType;
+    u16 trainerRange_berryTreeId;
+    const u8 *script;
+    u16 flagId;
+    u16 padding16;
+};
+
+struct SaveBlock1Compat
+{
+    struct Coords16Compat pos;
+    struct WarpDataCompat location;
+    u8 padding0C[0x0C70 - 0x0C];
+    struct ObjectEventTemplateCompat objectEventTemplates[64];
+};
+
+struct MapEventsCompat
+{
+    u8 objectEventCount;
+    u8 warpCount;
+    u8 coordEventCount;
+    u8 bgEventCount;
+    const struct ObjectEventTemplateCompat *objectEvents;
+    const void *warps;
+    const void *coordEvents;
+    const void *bgEvents;
+};
+
+struct MapHeaderCompat
+{
+    const void *mapLayout;
+    const struct MapEventsCompat *events;
+};
+
+extern struct SaveBlock1Compat *gSaveBlock1Ptr;
+extern struct MapHeaderCompat gMapHeader;
+
+extern u8 InBattlePyramid(void);
+extern u8 GetNumBattlePyramidEventObjects(void);
+extern u32 InTrainerHill(void);
+extern u8 FlagGet(u16 id);
+extern u8 TrySpawnEventObjectTemplate(
+    const struct ObjectEventTemplateCompat *objectEventTemplate,
+    u8 mapNum,
+    u8 mapGroup,
+    s16 cameraX,
+    s16 cameraY);
+
+void TrySpawnEventObjects(s16 cameraX, s16 cameraY)
+{
+    u8 i;
+    u8 objectCount;
+
+    if (gMapHeader.events != 0)
+    {
+        s16 left = gSaveBlock1Ptr->pos.x - 2;
+        s16 right = gSaveBlock1Ptr->pos.x + 17;
+        s16 top = gSaveBlock1Ptr->pos.y;
+        s16 bottom = gSaveBlock1Ptr->pos.y + 16;
+
+        if (InBattlePyramid() != 0)
+            objectCount = GetNumBattlePyramidEventObjects();
+        else if (InTrainerHill())
+            objectCount = 2;
+        else
+            objectCount = gMapHeader.events->objectEventCount;
+
+        for (i = 0; i < objectCount; i++)
+        {
+            struct ObjectEventTemplateCompat *template = &gSaveBlock1Ptr->objectEventTemplates[i];
+            s16 npcX = template->x + 7;
+            s16 npcY = template->y + 7;
+
+            if (top <= npcY && bottom >= npcY && left <= npcX && right >= npcX
+             && !FlagGet(template->flagId))
+                TrySpawnEventObjectTemplate(
+                    template,
+                    gSaveBlock1Ptr->location.mapNum,
+                    gSaveBlock1Ptr->location.mapGroup,
+                    cameraX,
+                    cameraY);
+        }
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_TRY_SPAWN_EVENT_OBJECTS */
+
 #if defined(EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECTS_OUTSIDE_VIEW)
 typedef unsigned char u8;
 typedef unsigned int u32;
