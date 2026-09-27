@@ -90,3 +90,119 @@ void SetMatchCallRegisteredFlag(void)
         FlagSet(TRAINER_REGISTERED_FLAGS_START + index);
 }
 #endif
+
+#define TRAINER_ENTRY_SIZE 0x20
+#define TRAINER_CLASS_NAME_LENGTH 11
+
+struct MatchCallNameDescSimple
+{
+    u32 type;
+    const u8 *desc;
+    const u8 *name;
+};
+
+struct MatchCallNameDescTrainer
+{
+    u32 type;
+    u16 rematchTableIdx;
+    u16 unused;
+    const u8 *desc;
+    const u8 *name;
+};
+
+struct MatchCallNameDescWally
+{
+    u32 type;
+    u16 rematchTableIdx;
+    u16 unused;
+    const u8 *desc;
+};
+
+typedef void (*MatchCallGetNameDescFunc)(void *matchCall, const u8 **desc, const u8 **name);
+
+extern void *const sMatchCallHeaders[MATCH_CALL_HEADER_COUNT];
+extern MatchCallGetNameDescFunc const sMatchCall_GetNameAndDescFunctions[];
+extern u32 MatchCallGetFunctionIndex(void *matchCall);
+extern u32 GetTrainerIdxByRematchIdx(u32 rematchIdx);
+extern const u8 gTrainers[];
+extern const u8 gTrainerClassNames[][TRAINER_CLASS_NAME_LENGTH];
+
+void MatchCall_GetNameAndDescByRematchIdx(u32 idx, const u8 **desc, const u8 **name);
+
+typedef char MatchCallNameDescSimpleSize[
+    (sizeof(struct MatchCallNameDescSimple) == 0x0C) ? 1 : -1];
+typedef char MatchCallNameDescTrainerSize[
+    (sizeof(struct MatchCallNameDescTrainer) == 0x10) ? 1 : -1];
+typedef char MatchCallNameDescWallySize[
+    (sizeof(struct MatchCallNameDescWally) == 0x0C) ? 1 : -1];
+
+#if defined(POKENAV_MATCH_CALL_GET_NAME_DESC)
+void MatchCall_GetNameAndDesc(u32 idx, const u8 **desc, const u8 **name)
+{
+    void *matchCall;
+    u32 i;
+
+    if (idx >= MATCH_CALL_HEADER_COUNT)
+        return;
+
+    matchCall = sMatchCallHeaders[idx];
+    i = MatchCallGetFunctionIndex(matchCall);
+    sMatchCall_GetNameAndDescFunctions[i](matchCall, desc, name);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_NAME_DESC_TYPE3)
+void MatchCall_GetNameAndDesc_Type3(struct MatchCallNameDescSimple *matchCall, const u8 **desc, const u8 **name)
+{
+    *desc = matchCall->desc;
+    *name = matchCall->name;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_NAME_DESC_TYPE1)
+void MatchCall_GetNameAndDesc_Type1(struct MatchCallNameDescTrainer *matchCall, const u8 **desc, const u8 **name)
+{
+    struct MatchCallNameDescTrainer *_matchCall = matchCall;
+
+    if (_matchCall->name == 0)
+        MatchCall_GetNameAndDescByRematchIdx(_matchCall->rematchTableIdx, desc, name);
+    else
+        *name = _matchCall->name;
+
+    *desc = _matchCall->desc;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_NAME_DESC_TYPE2)
+void MatchCall_GetNameAndDesc_Type2(struct MatchCallNameDescWally *matchCall, const u8 **desc, const u8 **name)
+{
+    MatchCall_GetNameAndDescByRematchIdx(matchCall->rematchTableIdx, desc, name);
+    *desc = matchCall->desc;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_NAME_DESC_TYPE4)
+void MatchCall_GetNameAndDesc_Type4(struct MatchCallNameDescSimple *matchCall, const u8 **desc, const u8 **name)
+{
+    *desc = matchCall->desc;
+    *name = matchCall->name;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_NAME_DESC_TYPE0)
+void MatchCall_GetNameAndDesc_Type0(struct MatchCallNameDescSimple *matchCall, const u8 **desc, const u8 **name)
+{
+    *desc = matchCall->desc;
+    *name = matchCall->name;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_NAME_DESC_BY_REMATCH_IDX)
+void MatchCall_GetNameAndDescByRematchIdx(u32 idx, const u8 **desc, const u8 **name)
+{
+    const u8 *trainer = gTrainers + GetTrainerIdxByRematchIdx(idx) * TRAINER_ENTRY_SIZE;
+
+    *desc = gTrainerClassNames[trainer[1]];
+    *name = trainer + 4;
+}
+#endif
