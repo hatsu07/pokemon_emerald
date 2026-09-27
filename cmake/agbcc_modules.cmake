@@ -3916,3 +3916,8 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_NUM_SPECIAL pokenav_match_call_list_num
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_NUM_NORMAL pokenav_match_call_list_num_normal
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_NUM_NORMAL)
+
+# pokenav_match_call_list RematchRegistration helpers
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_REMATCH_REGISTERED pokenav_match_call_list_rematch_registered
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_REMATCH_REGISTERED)

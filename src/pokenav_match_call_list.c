@@ -471,3 +471,13 @@ s32 GetNumNormalTrainers(void)
     return state->numRegistered - state->numSpecialTrainers;
 }
 #endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_REMATCH_REGISTERED)
+u32 IsRematchEntryRegistered(s32 rematchIndex)
+{
+    if (rematchIndex < REMATCH_TABLE_ENTRIES)
+        return FlagGet(TRAINER_REGISTERED_FLAGS_START_JP + rematchIndex);
+
+    return 0;
+}
+#endif
