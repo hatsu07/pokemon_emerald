@@ -15042,6 +15042,125 @@ u8 GetEventObjectIdByLocalIdAndMap(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_CLEAR_EVENT_OBJECT) \
+ || defined(EVENT_OBJECT_MOVEMENT_CLEAR_ALL_EVENT_OBJECTS) \
+ || defined(EVENT_OBJECT_MOVEMENT_RESET_EVENT_OBJECTS) \
+ || defined(EVENT_OBJECT_MOVEMENT_CREATE_REFLECTION_EFFECT_SPRITES)
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+#define OBJECT_EVENTS_COUNT_FINAL 16
+#define LOCALID_PLAYER_FINAL 0xFF
+#define MAP_UNDEFINED_FINAL 0xFF
+#define MOVEMENT_ACTION_NONE_FINAL 0xFF
+#define FLDEFFOBJ_REFLECTION_DISTORTION_FINAL 21
+
+struct ObjectEventFinalCompat
+{
+    u8 filler00[8];
+    u8 localId;
+    u8 mapNum;
+    u8 mapGroup;
+    u8 filler0B[0x1C - 0x0B];
+    u8 movementActionId;
+    u8 filler1D[0x24 - 0x1D];
+};
+
+struct SpriteFinalCompat
+{
+    u8 filler00;
+    u8 affineMode:2;
+    u8 filler01_hi:6;
+    u8 filler02[0x3E - 2];
+    u8 animPaused:1;
+    u8 affineAnimPaused:1;
+    u8 invisible:1;
+    u8 filler3E_hi:5;
+    u8 filler3F[0x44 - 0x3F];
+};
+
+extern struct ObjectEventFinalCompat gObjectEvents[];
+extern struct SpriteFinalCompat gSprites[];
+extern const void *const gFieldEffectObjectTemplatePointers[];
+
+extern void *memset(void *dest, int value, unsigned long size);
+extern u8 CreateSpriteAtEnd(const void *template, short x, short y, u8 subpriority);
+extern void InitSpriteAffineAnim(struct SpriteFinalCompat *sprite);
+extern void StartSpriteAffineAnim(struct SpriteFinalCompat *sprite, u8 animNum);
+extern void ClearLinkPlayerEventObjects(void);
+extern void ClearPlayerAvatarInfo(void);
+
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_CLEAR_EVENT_OBJECT)
+void ClearEventObject(struct ObjectEventFinalCompat *objectEvent)
+{
+    memset(objectEvent, 0, sizeof(*objectEvent));
+    objectEvent->localId = LOCALID_PLAYER_FINAL;
+    objectEvent->mapNum = MAP_UNDEFINED_FINAL;
+    objectEvent->mapGroup = MAP_UNDEFINED_FINAL;
+    objectEvent->movementActionId = MOVEMENT_ACTION_NONE_FINAL;
+}
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_CLEAR_ALL_EVENT_OBJECTS)
+extern void ClearEventObject(struct ObjectEventFinalCompat *objectEvent);
+
+void ClearAllEventObjects(void)
+{
+    u8 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT_FINAL; i++)
+        ClearEventObject(&gObjectEvents[i]);
+}
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_CREATE_REFLECTION_EFFECT_SPRITES)
+void CreateReflectionEffectSprites(void)
+{
+    u8 spriteId =
+        CreateSpriteAtEnd(
+            gFieldEffectObjectTemplatePointers[
+                FLDEFFOBJ_REFLECTION_DISTORTION_FINAL],
+            0,
+            0,
+            31);
+
+    gSprites[spriteId].affineMode = 1;
+    InitSpriteAffineAnim(&gSprites[spriteId]);
+    StartSpriteAffineAnim(&gSprites[spriteId], 0);
+    gSprites[spriteId].invisible = 1;
+
+    spriteId =
+        CreateSpriteAtEnd(
+            gFieldEffectObjectTemplatePointers[
+                FLDEFFOBJ_REFLECTION_DISTORTION_FINAL],
+            0,
+            0,
+            31);
+
+    gSprites[spriteId].affineMode = 1;
+    InitSpriteAffineAnim(&gSprites[spriteId]);
+    StartSpriteAffineAnim(&gSprites[spriteId], 1);
+    gSprites[spriteId].invisible = 1;
+}
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_RESET_EVENT_OBJECTS)
+extern void ClearAllEventObjects(void);
+extern void CreateReflectionEffectSprites(void);
+
+void ResetEventObjects(void)
+{
+    ClearLinkPlayerEventObjects();
+    ClearAllEventObjects();
+    ClearPlayerAvatarInfo();
+    CreateReflectionEffectSprites();
+}
+#endif
+
 #if defined(EVENT_OBJECT_MOVEMENT_GET_FIRST_INACTIVE_EVENT_OBJECT_ID)
 u8 GetFirstInactiveEventObjectId(void)
 {
