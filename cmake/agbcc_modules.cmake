@@ -182,6 +182,11 @@ add_custom_target(wallclock_candidate DEPENDS "${WALLCLOCK_CANDIDATE_C_OBJECT}")
 add_agbcc_module(METATILE_BEHAVIOR_CANDIDATE metatile_behavior NO_APPEND)
 add_custom_target(metatile_behavior_candidate DEPENDS "${METATILE_BEHAVIOR_CANDIDATE_C_OBJECT}")
 
+# Prospective canonical reset RTC screen owner. Raw linker placement remains
+# active until the full owner has static proof.
+add_agbcc_module(RESET_RTC_SCREEN_CANDIDATE reset_rtc_screen NO_APPEND)
+add_custom_target(reset_rtc_screen_candidate DEPENDS "${RESET_RTC_SCREEN_CANDIDATE_C_OBJECT}")
+
 set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
@@ -213,6 +218,16 @@ list(REMOVE_AT LINK_ASM_OBJECTS ${METATILE_BEHAVIOR_OBJECT_INDEX})
 list(INSERT LINK_ASM_OBJECTS
     ${METATILE_BEHAVIOR_OBJECT_INDEX}
     "${METATILE_BEHAVIOR_CANDIDATE_C_OBJECT}")
+list(FIND LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/reset_rtc_screen.o"
+    RESET_RTC_SCREEN_OBJECT_INDEX)
+if(RESET_RTC_SCREEN_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "reset_rtc_screen.o anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${RESET_RTC_SCREEN_OBJECT_INDEX})
+list(INSERT LINK_ASM_OBJECTS
+    ${RESET_RTC_SCREEN_OBJECT_INDEX}
+    "${RESET_RTC_SCREEN_CANDIDATE_C_OBJECT}")
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})
 # END MATCHING AGBCC ITEM QUANTITY BATCH285

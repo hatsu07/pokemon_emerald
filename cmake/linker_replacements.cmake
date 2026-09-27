@@ -1468,3 +1468,10 @@ replace_linker_text_module(
     metatile_behavior
     "Metatile behavior whole-owner C replacement")
 # END METATILE_BEHAVIOR_C_OWNER
+
+# BEGIN RESET_RTC_SCREEN_C_OWNER
+replace_linker_text_module(
+    reset_rtc_screen
+    reset_rtc_screen
+    "Reset RTC screen whole-owner C replacement")
+# END RESET_RTC_SCREEN_C_OWNER
