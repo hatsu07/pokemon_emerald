@@ -536,7 +536,7 @@ _081C6C4C: .4byte 0x000186A0
 	movs r0, #3
 	strh r0, [r7]
 .LTask_Pokenav_Case3:
-	bl RunActivePokenavMenuCallback
+	bl GetCurrentMenuCB
 	adds r6, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -637,7 +637,7 @@ CanViewRibbonsMenu:
 	push {r4, r5, r6, lr}
 	ldr r1, _081C6D80
 	adds r6, r0, r1
-	bl SetVBlankCallback_
+	bl InitKeys_
 	ldr r5, _081C6D84
 	lsls r0, r6, #3
 	subs r0, r0, r6
@@ -687,58 +687,3 @@ _081C6D8E:
 	pop {r1}
 	bx r1
 	thumb_func_end SetActivePokenavMenu
-
-	thumb_func_start IsActiveMenuLoopTaskActive_
-IsActiveMenuLoopTaskActive_:
-	push {lr}
-	bl IsActiveMenuLoopTaskActive
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsActiveMenuLoopTaskActive_
-
-	thumb_func_start RunActivePokenavMenuCallback
-RunActivePokenavMenuCallback:
-	push {lr}
-	ldr r0, _081C6DB0
-	ldr r0, [r0]
-	ldr r0, [r0]
-	bl _call_via_r0
-	thumb_func_end RunActivePokenavMenuCallback
-
-	thumb_func_start RunActivePokenavMenuCallback_Return
-RunActivePokenavMenuCallback_Return:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081C6DB0: .4byte gPokenavResources
-	thumb_func_end RunActivePokenavMenuCallback_Return
-
-	thumb_func_start SetVBlankCallback_
-SetVBlankCallback_:
-	push {lr}
-	bl InitKeys
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetVBlankCallback_
-
-	thumb_func_start InitKeys_
-InitKeys_:
-	push {lr}
-	bl SetVBlankCallback
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end InitKeys_
-
-	thumb_func_start SetPokenavVBlankCallback
-SetPokenavVBlankCallback:
-	push {lr}
-	ldr r0, _081C6DD8
-	bl SetVBlankCallback
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C6DD8: .4byte VBlankCB_Pokenav
-	thumb_func_end SetPokenavVBlankCallback

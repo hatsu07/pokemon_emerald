@@ -2173,7 +2173,7 @@ SetupPokenavMenuScanlineEffects:
 	ldr r2, [r2, #8]
 	bl ScanlineEffect_SetParams
 	ldr r0, _081CA138
-	bl InitKeys_
+	bl SetVBlankCallback_
 	ldr r0, _081CA13C
 	movs r1, #3
 	bl CreateTask

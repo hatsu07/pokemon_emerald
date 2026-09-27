@@ -2706,7 +2706,7 @@ _081CBE64: .4byte .LLoopedTask_OpenRegionMap_JumpTable
 	.4byte .LLoopedTask_OpenRegionMap_Case7 @ case 7
 .LLoopedTask_OpenRegionMap_Case0:
 	movs r0, #0
-	bl InitKeys_
+	bl SetVBlankCallback_
 	movs r0, #1
 	bl HideBg
 	movs r0, #2
@@ -2787,7 +2787,7 @@ _081CBF0E:
 	movs r0, #2
 	bl ShowBg
 	ldr r0, _081CBF54
-	bl InitKeys_
+	bl SetVBlankCallback_
 	b _081CBED0
 	.align 2, 0
 _081CBF54: .4byte VBlankCB_RegionMap
@@ -6156,7 +6156,7 @@ _081CD95C:
 	bne _081CDA20
 _081CD990:
 	ldr r0, _081CD998
-	bl InitKeys_
+	bl SetVBlankCallback_
 	b _081CD710
 	.align 2, 0
 _081CD998: .4byte VBlankCB_PokenavConditionGraph

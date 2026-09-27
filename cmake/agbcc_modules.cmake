@@ -3528,3 +3528,24 @@ add_agbcc_module(POKENAV_GET_SELECTED_CONDITION_SEARCH pokenav_get_selected_cond
 add_agbcc_module(POKENAV_HAS_ANY_RIBBON_MON pokenav_has_any_ribbon_mon
     SOURCE pokenav
     DEFINES POKENAV_HAS_ANY_RIBBON_MON)
+
+# pokenav callback wrapper semanticization
+add_agbcc_module(POKENAV_IS_ACTIVE_MENU_LOOP_TASK_ACTIVE pokenav_is_active_menu_loop_task_active
+    SOURCE pokenav
+    DEFINES POKENAV_IS_ACTIVE_MENU_LOOP_TASK_ACTIVE)
+
+add_agbcc_module(POKENAV_GET_CURRENT_MENU_CB pokenav_get_current_menu_cb
+    SOURCE pokenav
+    DEFINES POKENAV_GET_CURRENT_MENU_CB)
+
+add_agbcc_module(POKENAV_INIT_KEYS_WRAPPER pokenav_init_keys_wrapper
+    SOURCE pokenav
+    DEFINES POKENAV_INIT_KEYS_WRAPPER)
+
+add_agbcc_module(POKENAV_SET_VBLANK_CALLBACK_WRAPPER pokenav_set_vblank_callback_wrapper
+    SOURCE pokenav
+    DEFINES POKENAV_SET_VBLANK_CALLBACK_WRAPPER)
+
+add_agbcc_module(POKENAV_SET_VBLANK_CALLBACK pokenav_set_vblank_callback
+    SOURCE pokenav
+    DEFINES POKENAV_SET_VBLANK_CALLBACK)
