@@ -14748,6 +14748,33 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_FIND_EVENT_OBJECT_PALETTE_INDEX_BY_TAG)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+#define OBJ_EVENT_PAL_TAG_NONE 0x11FF
+
+struct SpritePaletteCompat
+{
+    const u16 *data;
+    u16 tag;
+};
+
+extern const struct SpritePaletteCompat sObjectEventSpritePalettes[];
+
+u8 FindEventObjectPaletteIndexByTag(u16 tag)
+{
+    u8 i;
+
+    for (i = 0; sObjectEventSpritePalettes[i].tag != OBJ_EVENT_PAL_TAG_NONE; i++)
+    {
+        if (sObjectEventSpritePalettes[i].tag == tag)
+            return i;
+    }
+    return 0xFF;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FIND_EVENT_OBJECT_PALETTE_INDEX_BY_TAG */
+
 #if defined(EVENT_OBJECT_MOVEMENT_LOAD_PLAYER_OBJECT_REFLECTION_PALETTE)
 typedef unsigned char u8;
 typedef unsigned short u16;
