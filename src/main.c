@@ -12,12 +12,38 @@
 #define MAIN_POKEMON_CRY_SONG_BYTES (2 * 52)
 #define MAIN_FLAG_IN_BATTLE 0x02
 #define MAIN_BATTLE_TYPE_RNG_SYNC_MASK 0x013F0102
+#define MAIN_REG_KEYINPUT (*(vu16 *)0x04000130)
+#define MAIN_INTR_VECTOR (*(IntrFunc *)0x03007FFC)
+#define MAIN_KEYS_MASK 0x03FF
+#define MAIN_KEY_A 0x0001
+#define MAIN_KEY_L 0x0200
+#define MAIN_KEY_REPEAT_CONTINUE_DELAY 5
+#define MAIN_KEY_REPEAT_START_DELAY 40
+#define MAIN_SAVE_BLOCK2_BUTTON_MODE_OFFSET 0x13
+#define MAIN_BUTTON_MODE_L_EQUALS_A 2
+#define MAIN_VCOUNT_LINE 150
+#define MAIN_OFFSET_REG_DISPSTAT 4
+#define MAIN_DISPSTAT_VCOUNT_INTR 0x20
+#define MAIN_INTR_TABLE_COUNT 14
+#define MAIN_INTR_COPY_BYTES 0x800
+#define MAIN_INTR_DMA_CONTROL 0x84000200
 
 struct MainSoundInfoCompat
 {
     u8 filler00[4];
     u8 pcmDmaCounter;
 };
+
+extern u16 gKeyRepeatContinueDelay;
+extern u16 gKeyRepeatStartDelay;
+extern u8 *gSaveBlock2PtrCompat __asm__("gSaveBlock2Ptr");
+extern IntrFunc gIntrTableTemplateCompat[] __asm__("gIntrTableTemplate");
+extern u32 IntrMain_BufferCompat[0x200] __asm__("IntrMain_Buffer");
+extern void IntrMain(void);
+
+extern u16 GetGpuReg(u16 regOffset);
+extern void SetGpuReg(u16 regOffset, u16 value);
+extern void EnableInterrupts(u16 mask);
 
 extern u8 gWirelessCommType;
 extern u8 gLinkVSyncDisabled;
@@ -41,6 +67,101 @@ extern void ScanlineEffect_Stop(void);
 extern void SiiRtcProtect(void);
 extern void SoftReset(u32 resetFlags);
 extern u8 gPokemonCrySongs[MAIN_POKEMON_CRY_SONG_BYTES];
+
+#if defined(MAIN_ENABLE_VCOUNT_INTR_AT_LINE_150)
+void EnableVCountIntrAtLine150(void)
+{
+    u16 gpuReg = (GetGpuReg(MAIN_OFFSET_REG_DISPSTAT) & 0xFF)
+               | (MAIN_VCOUNT_LINE << 8);
+
+    SetGpuReg(
+        MAIN_OFFSET_REG_DISPSTAT,
+        gpuReg | MAIN_DISPSTAT_VCOUNT_INTR);
+    EnableInterrupts(INTR_FLAG_VCOUNT);
+}
+#endif
+
+#if defined(MAIN_INIT_KEYS)
+void InitKeys(void)
+{
+    gKeyRepeatContinueDelay = MAIN_KEY_REPEAT_CONTINUE_DELAY;
+    gKeyRepeatStartDelay = MAIN_KEY_REPEAT_START_DELAY;
+
+    gMain.heldKeys = 0;
+    gMain.newKeys = 0;
+    gMain.newAndRepeatedKeys = 0;
+    gMain.heldKeysRaw = 0;
+    gMain.newKeysRaw = 0;
+}
+#endif
+
+#if defined(MAIN_READ_KEYS)
+void ReadKeys(void)
+{
+    u16 keyInput = MAIN_REG_KEYINPUT ^ MAIN_KEYS_MASK;
+
+    gMain.newKeysRaw = keyInput & ~gMain.heldKeysRaw;
+    gMain.newKeys = gMain.newKeysRaw;
+    gMain.newAndRepeatedKeys = gMain.newKeysRaw;
+
+    if (keyInput != 0 && gMain.heldKeys == keyInput)
+    {
+        gMain.keyRepeatCounter--;
+
+        if (gMain.keyRepeatCounter == 0)
+        {
+            gMain.newAndRepeatedKeys = keyInput;
+            gMain.keyRepeatCounter = gKeyRepeatContinueDelay;
+        }
+    }
+    else
+    {
+        gMain.keyRepeatCounter = gKeyRepeatStartDelay;
+    }
+
+    gMain.heldKeysRaw = keyInput;
+    gMain.heldKeys = gMain.heldKeysRaw;
+
+    if (gSaveBlock2PtrCompat[MAIN_SAVE_BLOCK2_BUTTON_MODE_OFFSET]
+        == MAIN_BUTTON_MODE_L_EQUALS_A)
+    {
+        if (gMain.newKeys & MAIN_KEY_L)
+            gMain.newKeys |= MAIN_KEY_A;
+
+        if (gMain.heldKeys & MAIN_KEY_L)
+            gMain.heldKeys |= MAIN_KEY_A;
+    }
+
+    if (gMain.newKeys & gMain.watchedKeysMask)
+        gMain.watchedKeysPressed = 1;
+}
+#endif
+
+#if defined(MAIN_INIT_INTR_HANDLERS)
+void InitIntrHandlers(void)
+{
+    int i;
+    vu32 *dmaRegs;
+
+    for (i = 0; i < MAIN_INTR_TABLE_COUNT; i++)
+        gIntrTable[i] = gIntrTableTemplateCompat[i];
+
+    dmaRegs = (vu32 *)REG_ADDR_DMA3;
+    dmaRegs[0] = (vu32)IntrMain;
+    dmaRegs[1] = (vu32)IntrMain_BufferCompat;
+    dmaRegs[2] = (vu32)MAIN_INTR_DMA_CONTROL;
+    dmaRegs[2];
+
+    MAIN_INTR_VECTOR = (IntrFunc)IntrMain_BufferCompat;
+
+    SetVBlankCallback(0);
+    SetHBlankCallback(0);
+    SetSerialCallback(0);
+
+    MAIN_REG_IME = 1;
+    EnableInterrupts(INTR_FLAG_VBLANK);
+}
+#endif
 
 #if defined(MAIN_SET_VBLANK_CALLBACK)
 void SetVBlankCallback(IntrCallback callback)

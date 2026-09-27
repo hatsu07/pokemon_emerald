@@ -3443,3 +3443,20 @@ add_agbcc_module(MAIN_SET_SERIAL_CALLBACK main_set_serial_callback
 add_agbcc_module(MAIN_VBLANK_INTR main_vblank_intr
     SOURCE main
     DEFINES MAIN_VBLANK_INTR)
+
+# main key/input interrupt initialization incremental decompilation
+add_agbcc_module(MAIN_ENABLE_VCOUNT_INTR_AT_LINE_150 main_enable_vcount_intr_at_line_150
+    SOURCE main
+    DEFINES MAIN_ENABLE_VCOUNT_INTR_AT_LINE_150)
+
+add_agbcc_module(MAIN_INIT_KEYS main_init_keys
+    SOURCE main
+    DEFINES MAIN_INIT_KEYS)
+
+add_agbcc_module(MAIN_READ_KEYS main_read_keys
+    SOURCE main
+    DEFINES MAIN_READ_KEYS)
+
+add_agbcc_module(MAIN_INIT_INTR_HANDLERS main_init_intr_handlers
+    SOURCE main
+    DEFINES MAIN_INIT_INTR_HANDLERS)

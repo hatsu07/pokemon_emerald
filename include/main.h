@@ -26,7 +26,15 @@ struct Main
     u8 filler1E[2];
     u32 vblankCounter1;
     u32 vblankCounter2;
-    u8 filler28[0x439 - 0x28];
+    u16 heldKeysRaw;
+    u16 newKeysRaw;
+    u16 heldKeys;
+    u16 newKeys;
+    u16 newAndRepeatedKeys;
+    u16 keyRepeatCounter;
+    u16 watchedKeysPressed;
+    u16 watchedKeysMask;
+    u8 filler38[0x439 - 0x38];
     u8 flags;
 };
 
@@ -34,6 +42,9 @@ extern struct Main gMain;
 extern IntrFunc gIntrTable[];
 extern u32 *gTrainerHillVBlankCounter;
 
+void EnableVCountIntrAtLine150(void);
+void InitKeys(void);
+void InitIntrHandlers(void);
 void SetVBlankCallback(IntrCallback callback);
 void SetHBlankCallback(IntrCallback callback);
 void SetVCountCallback(IntrCallback callback);
@@ -60,6 +71,22 @@ typedef char MainVBlankCounter1Offset[
     ((u32)&((struct Main *)0)->vblankCounter1 == 0x20) ? 1 : -1];
 typedef char MainVBlankCounter2Offset[
     ((u32)&((struct Main *)0)->vblankCounter2 == 0x24) ? 1 : -1];
+typedef char MainHeldKeysRawOffset[
+    ((u32)&((struct Main *)0)->heldKeysRaw == 0x28) ? 1 : -1];
+typedef char MainNewKeysRawOffset[
+    ((u32)&((struct Main *)0)->newKeysRaw == 0x2A) ? 1 : -1];
+typedef char MainHeldKeysOffset[
+    ((u32)&((struct Main *)0)->heldKeys == 0x2C) ? 1 : -1];
+typedef char MainNewKeysOffset[
+    ((u32)&((struct Main *)0)->newKeys == 0x2E) ? 1 : -1];
+typedef char MainNewAndRepeatedKeysOffset[
+    ((u32)&((struct Main *)0)->newAndRepeatedKeys == 0x30) ? 1 : -1];
+typedef char MainKeyRepeatCounterOffset[
+    ((u32)&((struct Main *)0)->keyRepeatCounter == 0x32) ? 1 : -1];
+typedef char MainWatchedKeysPressedOffset[
+    ((u32)&((struct Main *)0)->watchedKeysPressed == 0x34) ? 1 : -1];
+typedef char MainWatchedKeysMaskOffset[
+    ((u32)&((struct Main *)0)->watchedKeysMask == 0x36) ? 1 : -1];
 typedef char MainFlagsOffset[
     ((u32)&((struct Main *)0)->flags == 0x439) ? 1 : -1];
 
