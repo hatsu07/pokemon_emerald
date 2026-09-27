@@ -3935,3 +3935,12 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_CHECK_PAGE_INPUT pokenav_match_call_lis
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_CALL_EXIT_INPUT pokenav_match_call_list_call_exit_input
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_CALL_EXIT_INPUT)
+
+# pokenav_match_call_list OptionsAndExitMenu helpers
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_EXIT_MENU_ID pokenav_match_call_list_exit_menu_id
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_EXIT_MENU_ID)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_OPTIONS_INPUT pokenav_match_call_list_options_input
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_OPTIONS_INPUT)

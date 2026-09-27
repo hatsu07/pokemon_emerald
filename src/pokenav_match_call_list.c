@@ -619,3 +619,58 @@ u32 CB2_HandleCallExitInput(struct PokenavMatchCallMenuCompat *state)
     return MATCH_CALL_FUNC_NONE_JP;
 }
 #endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_EXIT_MENU_ID)
+u32 GetExitMatchCallMenuId(struct PokenavMatchCallMenuCompat *state)
+{
+    return MATCH_CALL_EXIT_MENU_ID_JP;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_OPTIONS_INPUT)
+u32 CB2_HandleMatchCallOptionsInput(struct PokenavMatchCallMenuCompat *state)
+{
+    if ((gMain.newKeys & MATCH_CALL_KEY_DPAD_UP) && state->optionCursorPos)
+    {
+        state->optionCursorPos--;
+        return MATCH_CALL_FUNC_MOVE_OPTIONS_CURSOR_JP;
+    }
+
+    if ((gMain.newKeys & MATCH_CALL_KEY_DPAD_DOWN)
+        && state->optionCursorPos < state->maxOptionId)
+    {
+        state->optionCursorPos++;
+        return MATCH_CALL_FUNC_MOVE_OPTIONS_CURSOR_JP;
+    }
+
+    if (gMain.newKeys & MATCH_CALL_KEY_A)
+    {
+        switch (state->matchCallOptions[state->optionCursorPos])
+        {
+        case MATCH_CALL_OPTION_CANCEL_JP:
+            state->callback = (void *)CB2_HandleMatchCallInput;
+            return MATCH_CALL_FUNC_CANCEL_JP;
+        case MATCH_CALL_OPTION_CALL_JP:
+            if (GetPokenavMode() == MATCH_CALL_MODE_FORCE_CALL_READY_JP)
+                SetPokenavMode(MATCH_CALL_MODE_FORCE_CALL_EXIT_JP);
+
+            state->callback = (void *)CB2_HandleCallExitInput;
+            if (ShouldDoNearbyMessage())
+                return MATCH_CALL_FUNC_NEARBY_MSG_JP;
+
+            return MATCH_CALL_FUNC_CALL_MSG_JP;
+        case MATCH_CALL_OPTION_CHECK_JP:
+            state->callback = (void *)CB2_HandleCheckPageInput;
+            return MATCH_CALL_FUNC_SHOW_CHECK_PAGE_JP;
+        }
+    }
+
+    if (gMain.newKeys & MATCH_CALL_KEY_B)
+    {
+        state->callback = (void *)CB2_HandleMatchCallInput;
+        return MATCH_CALL_FUNC_CANCEL_JP;
+    }
+
+    return MATCH_CALL_FUNC_NONE_JP;
+}
+#endif
