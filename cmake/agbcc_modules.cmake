@@ -3477,3 +3477,16 @@ add_agbcc_module(MAIN_SEED_RNG_AND_SET_TRAINER_ID main_seed_rng_and_set_trainer_
 add_agbcc_module(MAIN_GET_GENERATED_TRAINER_ID_LOWER main_get_generated_trainer_id_lower
     SOURCE main
     DEFINES MAIN_GET_GENERATED_TRAINER_ID_LOWER)
+
+# remaining main callback helpers
+add_agbcc_module(MAIN_UPDATE_LINK_AND_CALL_CALLBACKS main_update_link_and_call_callbacks
+    SOURCE main
+    DEFINES MAIN_UPDATE_LINK_AND_CALL_CALLBACKS)
+
+add_agbcc_module(MAIN_INIT_MAIN_CALLBACKS main_init_main_callbacks
+    SOURCE main
+    DEFINES MAIN_INIT_MAIN_CALLBACKS)
+
+add_agbcc_module(MAIN_CALL_CALLBACKS main_call_callbacks
+    SOURCE main
+    DEFINES MAIN_CALL_CALLBACKS)

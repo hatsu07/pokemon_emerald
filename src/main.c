@@ -39,6 +39,11 @@ struct MainSoundInfoCompat
 
 extern u16 sTrainerIdCompat __asm__("sTrainerId");
 extern void SeedRng(u16 seed);
+extern u8 HandleLinkConnection(void);
+extern void CB2_InitCopyrightScreenAfterBootup(void);
+extern u8 gSaveblock2[];
+extern u8 gPokemonStorage[];
+extern u8 *gPokemonStoragePtrCompat __asm__("gPokemonStoragePtr");
 
 extern u16 gKeyRepeatContinueDelay;
 extern u16 gKeyRepeatStartDelay;
@@ -73,6 +78,38 @@ extern void ScanlineEffect_Stop(void);
 extern void SiiRtcProtect(void);
 extern void SoftReset(u32 resetFlags);
 extern u8 gPokemonCrySongs[MAIN_POKEMON_CRY_SONG_BYTES];
+
+#if defined(MAIN_UPDATE_LINK_AND_CALL_CALLBACKS)
+void UpdateLinkAndCallCallbacks(void)
+{
+    if (!HandleLinkConnection())
+        CallCallbacks();
+}
+#endif
+
+#if defined(MAIN_INIT_MAIN_CALLBACKS)
+void InitMainCallbacks(void)
+{
+    gMain.vblankCounter1 = 0;
+    gTrainerHillVBlankCounter = 0;
+    gMain.vblankCounter2 = 0;
+    gMain.callback1 = 0;
+    SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);
+    gSaveBlock2PtrCompat = gSaveblock2;
+    gPokemonStoragePtrCompat = gPokemonStorage;
+}
+#endif
+
+#if defined(MAIN_CALL_CALLBACKS)
+void CallCallbacks(void)
+{
+    if (gMain.callback1)
+        gMain.callback1();
+
+    if (gMain.callback2)
+        gMain.callback2();
+}
+#endif
 
 #if defined(MAIN_SET_MAIN_CALLBACK2)
 void SetMainCallback2(IntrCallback callback)
