@@ -719,3 +719,63 @@ u32 MatchCallGetFlag_Type3(struct MatchCallEnabledCommon *matchCall)
     return FlagGet(matchCall->flag);
 }
 #endif
+
+#define MATCH_CALL_TYPE_NPC 0
+#define MATCH_CALL_TYPE_TRAINER 1
+#define MATCH_CALL_TYPE_WALLY 2
+#define MATCH_CALL_TYPE_BIRCH 3
+#define MATCH_CALL_TYPE_RIVAL 4
+
+struct MatchCallRematchEntryCompat
+{
+    u16 trainerIds[6];
+    u16 mapGroup;
+    u16 mapNum;
+};
+
+extern const struct MatchCallRematchEntryCompat gRematchTable[];
+
+typedef char MatchCallRematchEntryCompatSize[
+    (sizeof(struct MatchCallRematchEntryCompat) == 0x10) ? 1 : -1];
+
+#if defined(POKENAV_MATCH_CALL_FUNCTION_INDEX)
+u32 MatchCallGetFunctionIndex(void *matchCall)
+{
+    switch (*(u8 *)matchCall)
+    {
+    default:
+    case MATCH_CALL_TYPE_NPC:
+        return 0;
+    case MATCH_CALL_TYPE_TRAINER:
+    case MATCH_CALL_TYPE_LEADER:
+        return 1;
+    case MATCH_CALL_TYPE_WALLY:
+        return 2;
+    case MATCH_CALL_TYPE_RIVAL:
+        return 3;
+    case MATCH_CALL_TYPE_BIRCH:
+        return 4;
+    }
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_TRAINER_BY_REMATCH)
+u32 GetTrainerIdxByRematchIdx(u32 rematchIdx)
+{
+    return gRematchTable[rematchIdx].trainerIds[0];
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_REMATCH_BY_TRAINER)
+s32 GetRematchIdxByTrainerIdx(s32 trainerIdx)
+{
+    s32 rematchIdx;
+
+    for (rematchIdx = 0; rematchIdx < REMATCH_TABLE_ENTRIES; rematchIdx++)
+    {
+        if (gRematchTable[rematchIdx].trainerIds[0] == trainerIdx)
+            return rematchIdx;
+    }
+    return -1;
+}
+#endif

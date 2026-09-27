@@ -3819,3 +3819,16 @@ add_agbcc_module(POKENAV_MATCH_CALL_ENABLED_TYPE4 pokenav_match_call_enabled_typ
 add_agbcc_module(POKENAV_MATCH_CALL_ENABLED_TYPE3 pokenav_match_call_enabled_type3
     SOURCE pokenav_match_call_data
     DEFINES POKENAV_MATCH_CALL_ENABLED_TYPE3)
+
+# pokenav_match_call_data CoreHelpers helpers
+add_agbcc_module(POKENAV_MATCH_CALL_FUNCTION_INDEX pokenav_match_call_function_index
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_FUNCTION_INDEX)
+
+add_agbcc_module(POKENAV_MATCH_CALL_TRAINER_BY_REMATCH pokenav_match_call_trainer_by_rematch
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_TRAINER_BY_REMATCH)
+
+add_agbcc_module(POKENAV_MATCH_CALL_REMATCH_BY_TRAINER pokenav_match_call_rematch_by_trainer
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_REMATCH_BY_TRAINER)
