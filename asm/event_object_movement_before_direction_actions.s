@@ -2773,26 +2773,3 @@ FreeAndReserveObjectSpritePalettes:
 	.align 2, 0
 _0808E200: .4byte gReservedSpritePaletteCount
 	thumb_func_end FreeAndReserveObjectSpritePalettes
-
-	thumb_func_start LoadEventObjectPalette
-LoadEventObjectPalette:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl FindEventObjectPaletteIndexByTag
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	ldr r0, _0808E228
-	cmp r1, r0
-	beq _0808E222
-	lsls r0, r1, #3
-	ldr r1, _0808E22C
-	adds r0, r0, r1
-	bl LoadSpritePaletteIfTagExists
-_0808E222:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808E228: .4byte 0x000011FF
-_0808E22C: .4byte sObjectEventSpritePalettes
-	thumb_func_end LoadEventObjectPalette
