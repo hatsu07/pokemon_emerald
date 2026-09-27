@@ -2102,6 +2102,12 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_load_player_object_reflection_palette
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_LOAD_PLAYER_OBJECT_REFLECTION_PALETTE
+    SYMBOL_SIZES
+        "LoadPlayerObjectReflectionPalette=112")
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_load_special_object_reflection_palette
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_LOAD_SPECIAL_OBJECT_REFLECTION_PALETTE
