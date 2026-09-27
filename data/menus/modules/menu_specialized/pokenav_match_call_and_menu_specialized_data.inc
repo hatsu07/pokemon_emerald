@@ -52,7 +52,7 @@ sMatchCall_HasCheckPageFunctions: @ 0x085F7A44
 	.4byte MatchCall_HasCheckPage_Trainer
 	.4byte MatchCall_HasCheckPage_Wally
 	.4byte MatchCall_HasCheckPage_Rival
-	.4byte MatchCall_IsRematchable_Type0
+	.4byte MatchCall_HasCheckPage_Birch
     .globl sMatchCall_GetRematchTableIdxFunctions
 sMatchCall_GetRematchTableIdxFunctions: @ 0x085F7A58
 	.4byte MatchCall_GetRematchTableIdx_Type0

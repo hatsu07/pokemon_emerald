@@ -436,3 +436,64 @@ u32 MatchCall_GetRematchTableIdx_Type3(void *matchCall)
     return REMATCH_TABLE_ENTRIES;
 }
 #endif
+
+typedef u32 (*MatchCallHasCheckPageFunc)(void *matchCall);
+extern MatchCallHasCheckPageFunc const sMatchCall_HasCheckPageFunctions[];
+
+#if defined(POKENAV_MATCH_CALL_HAS_CHECK_PAGE)
+u32 MatchCall_HasCheckPage(u32 idx)
+{
+    void *matchCall;
+    u32 i;
+
+    if (idx >= MATCH_CALL_HEADER_COUNT)
+        return 0;
+
+    matchCall = sMatchCallHeaders[idx];
+    i = MatchCallGetFunctionIndex(matchCall);
+    if (sMatchCall_HasCheckPageFunctions[i](matchCall))
+        return 1;
+
+    for (i = 0; i < CHECK_PAGE_OVERRIDE_COUNT; i++)
+    {
+        if (sCheckPageOverrides[i].idx == idx)
+            return 1;
+    }
+    return 0;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_HAS_CHECK_PAGE_NPC)
+u32 MatchCall_HasCheckPage_NPC(void *matchCall)
+{
+    return 0;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_HAS_CHECK_PAGE_TRAINER)
+u32 MatchCall_HasCheckPage_Trainer(void *matchCall)
+{
+    return 1;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_HAS_CHECK_PAGE_WALLY)
+u32 MatchCall_HasCheckPage_Wally(void *matchCall)
+{
+    return 1;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_HAS_CHECK_PAGE_RIVAL)
+u32 MatchCall_HasCheckPage_Rival(void *matchCall)
+{
+    return 0;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_HAS_CHECK_PAGE_BIRCH)
+u32 MatchCall_HasCheckPage_Birch(void *matchCall)
+{
+    return 0;
+}
+#endif

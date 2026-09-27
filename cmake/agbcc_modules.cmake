@@ -3719,3 +3719,28 @@ add_agbcc_module(POKENAV_MATCH_CALL_GET_REMATCH_IDX_TYPE4 pokenav_match_call_get
 add_agbcc_module(POKENAV_MATCH_CALL_GET_REMATCH_IDX_TYPE3 pokenav_match_call_get_rematch_idx_type3
     SOURCE pokenav_match_call_data
     DEFINES POKENAV_MATCH_CALL_GET_REMATCH_IDX_TYPE3)
+
+# pokenav_match_call_data HasCheckPage helpers
+add_agbcc_module(POKENAV_MATCH_CALL_HAS_CHECK_PAGE pokenav_match_call_has_check_page
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_HAS_CHECK_PAGE)
+
+add_agbcc_module(POKENAV_MATCH_CALL_HAS_CHECK_PAGE_NPC pokenav_match_call_has_check_page_npc
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_HAS_CHECK_PAGE_NPC)
+
+add_agbcc_module(POKENAV_MATCH_CALL_HAS_CHECK_PAGE_TRAINER pokenav_match_call_has_check_page_trainer
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_HAS_CHECK_PAGE_TRAINER)
+
+add_agbcc_module(POKENAV_MATCH_CALL_HAS_CHECK_PAGE_WALLY pokenav_match_call_has_check_page_wally
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_HAS_CHECK_PAGE_WALLY)
+
+add_agbcc_module(POKENAV_MATCH_CALL_HAS_CHECK_PAGE_RIVAL pokenav_match_call_has_check_page_rival
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_HAS_CHECK_PAGE_RIVAL)
+
+add_agbcc_module(POKENAV_MATCH_CALL_HAS_CHECK_PAGE_BIRCH pokenav_match_call_has_check_page_birch
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_HAS_CHECK_PAGE_BIRCH)
