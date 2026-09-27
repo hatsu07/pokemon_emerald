@@ -435,3 +435,39 @@ s32 GetNormalTrainerHeaderId(s32 index)
     return state->matchCallEntries[index].headerId;
 }
 #endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_INIT_FINISHED)
+s32 IsMatchCallListInitFinished(void)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+    return state->initFinished;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_NUMBER_REGISTERED)
+s32 GetNumberRegistered(void)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+    return state->numRegistered;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_NUM_SPECIAL)
+s32 GetNumSpecialTrainers(void)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+    return state->numSpecialTrainers;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_NUM_NORMAL)
+s32 GetNumNormalTrainers(void)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+    return state->numRegistered - state->numSpecialTrainers;
+}
+#endif

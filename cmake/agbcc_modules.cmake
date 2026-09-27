@@ -3899,3 +3899,20 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_GET_MAPSEC pokenav_match_call_list_get_
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_NORMAL_TRAINER_HEADER pokenav_match_call_list_normal_trainer_header
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_NORMAL_TRAINER_HEADER)
+
+# pokenav_match_call_list StateAccessors helpers
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_INIT_FINISHED pokenav_match_call_list_init_finished
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_INIT_FINISHED)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_NUMBER_REGISTERED pokenav_match_call_list_number_registered
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_NUMBER_REGISTERED)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_NUM_SPECIAL pokenav_match_call_list_num_special
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_NUM_SPECIAL)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_NUM_NORMAL pokenav_match_call_list_num_normal
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_NUM_NORMAL)
