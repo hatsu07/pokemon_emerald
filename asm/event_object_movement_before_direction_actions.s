@@ -2588,17 +2588,3 @@ _0808E0AA:
 	.align 2, 0
 _0808E0B4: .4byte gObjectEvents
 	thumb_func_end npc_by_local_id_and_map_set_field_1_bit_x20
-
-	thumb_func_start EventObjectGetLocalIdAndMap
-EventObjectGetLocalIdAndMap:
-	push {r4, lr}
-	ldrb r4, [r0, #8]
-	strb r4, [r1]
-	ldrb r1, [r0, #9]
-	strb r1, [r2]
-	ldrb r0, [r0, #0xa]
-	strb r0, [r3]
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end EventObjectGetLocalIdAndMap

@@ -14748,6 +14748,30 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_GET_LOCAL_ID_AND_MAP)
+typedef unsigned char u8;
+
+struct ObjectEventCompat
+{
+    u8 flags[4];
+    u8 spriteId;
+    u8 graphicsId;
+    u8 movementType;
+    u8 trainerType;
+    u8 localId;
+    u8 mapNum;
+    u8 mapGroup;
+    u8 rest[25];
+};
+
+void EventObjectGetLocalIdAndMap(struct ObjectEventCompat *objectEvent, void *localId, void *mapNum, void *mapGroup)
+{
+    *(u8 *)(localId) = objectEvent->localId;
+    *(u8 *)(mapNum) = objectEvent->mapNum;
+    *(u8 *)(mapGroup) = objectEvent->mapGroup;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_GET_LOCAL_ID_AND_MAP */
+
 #if defined(EVENT_OBJECT_MOVEMENT_ALLOW_OBJECT_AT_POS_TRIGGER_GROUND_EFFECTS)
 typedef unsigned char u8;
 typedef signed short s16;
