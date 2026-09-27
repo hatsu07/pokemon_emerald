@@ -14748,6 +14748,556 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT_INTERNAL)
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+struct OamDataRemoveInternalCompat
+{
+    u32 y:8;
+    u32 affineMode:2;
+    u32 objMode:2;
+    u32 mosaic:1;
+    u32 bpp:1;
+    u32 shape:2;
+    u32 x:9;
+    u32 matrixNum:5;
+    u32 size:2;
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+struct SpriteFrameImageRemoveInternalCompat
+{
+    const void *data;
+    u16 size;
+};
+
+struct SpriteRemoveInternalCompat
+{
+    struct OamDataRemoveInternalCompat oam;
+    const void *anims;
+    const struct SpriteFrameImageRemoveInternalCompat *images;
+    u8 rest10[0x34];
+};
+
+struct ObjectEventRemoveInternalCompat
+{
+    u8 flags[4];
+    u8 spriteId;
+    u8 graphicsId;
+    u8 rest06[0x1e];
+};
+
+struct ObjectEventGraphicsInfoRemoveInternalCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    u16 reflectionPaletteTag;
+    u16 size;
+    s16 width;
+    s16 height;
+    u8 paletteSlot:4;
+    u8 shadowSize:2;
+    u8 inanimate:1;
+    u8 disableReflectionPaletteLoad:1;
+    u8 tracks;
+    u8 pad0E[2];
+    const struct OamDataRemoveInternalCompat *oam;
+    const void *subspriteTables;
+    const void *anims;
+    const struct SpriteFrameImageRemoveInternalCompat *images;
+    const void *affineAnims;
+};
+
+extern struct SpriteRemoveInternalCompat gSprites[];
+extern const struct ObjectEventGraphicsInfoRemoveInternalCompat *GetEventObjectGraphicsInfo(u8 graphicsId);
+extern void DestroySprite(struct SpriteRemoveInternalCompat *sprite);
+
+void RemoveEventObjectInternal(struct ObjectEventRemoveInternalCompat *objectEvent)
+{
+    struct SpriteFrameImageRemoveInternalCompat image;
+
+    image.size = GetEventObjectGraphicsInfo(objectEvent->graphicsId)->size;
+    gSprites[objectEvent->spriteId].images = &image;
+    DestroySprite(&gSprites[objectEvent->spriteId]);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT_INTERNAL */
+
+#if defined(EVENT_OBJECT_MOVEMENT_REMOVE_ALL_EVENT_OBJECTS_EXCEPT_PLAYER)
+typedef unsigned char u8;
+
+#define OBJECT_EVENTS_COUNT_REMOVE_ALL 16
+
+struct ObjectEventRemoveAllCompat
+{
+    u8 raw[0x24];
+};
+
+struct PlayerAvatarRemoveAllCompat
+{
+    u8 flags[4];
+    u8 spriteId;
+    u8 objectEventId;
+};
+
+extern struct PlayerAvatarRemoveAllCompat gPlayerAvatar;
+extern struct ObjectEventRemoveAllCompat gObjectEvents[];
+extern void RemoveEventObject(struct ObjectEventRemoveAllCompat *objectEvent);
+
+void RemoveAllEventObjectsExceptPlayer(void)
+{
+    u8 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT_REMOVE_ALL; i++)
+    {
+        if (i != gPlayerAvatar.objectEventId)
+            RemoveEventObject(&gObjectEvents[i]);
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_REMOVE_ALL_EVENT_OBJECTS_EXCEPT_PLAYER */
+
+#if defined(EVENT_OBJECT_MOVEMENT_TRY_SETUP_EVENT_OBJECT_SPRITE)
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+#define OBJECT_EVENTS_COUNT_TRY_SETUP 16
+#define MAX_SPRITES_TRY_SETUP 64
+#define MOVEMENT_TYPE_INVISIBLE_TRY_SETUP 0x4C
+
+struct Coords16TrySetupCompat
+{
+    s16 x;
+    s16 y;
+};
+
+struct OamDataTrySetupCompat
+{
+    u32 y:8;
+    u32 affineMode:2;
+    u32 objMode:2;
+    u32 mosaic:1;
+    u32 bpp:1;
+    u32 shape:2;
+    u32 x:9;
+    u32 matrixNum:5;
+    u32 size:2;
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+struct SpriteFrameImageTrySetupCompat
+{
+    const void *data;
+    u16 size;
+};
+
+struct SpriteTemplateTrySetupCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    const struct OamDataTrySetupCompat *oam;
+    const void *anims;
+    const struct SpriteFrameImageTrySetupCompat *images;
+    const void *affineAnims;
+    void (*callback)(void *);
+};
+
+struct SpriteTrySetupCompat
+{
+    struct OamDataTrySetupCompat oam;
+    const void *anims;
+    const struct SpriteFrameImageTrySetupCompat *images;
+    const void *affineAnims;
+    const struct SpriteTemplateTrySetupCompat *template;
+    const void *subspriteTables;
+    void (*callback)(void *);
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
+    s8 centerToCornerVecX;
+    s8 centerToCornerVecY;
+    u8 animNum;
+    u8 animCmdIndex;
+    u8 animFlags;
+    u8 animLoopCounter;
+    s16 data[8];
+    u16 inUse:1;
+    u16 coordOffsetEnabled:1;
+    u16 invisible:1;
+    u16 flags3:1;
+    u16 flags4:1;
+    u16 flags5:1;
+    u16 flags6:1;
+    u16 flags7:1;
+    u16 hFlip:1;
+    u16 vFlip:1;
+    u16 animBeginning:1;
+    u16 affineAnimBeginning:1;
+    u16 animEnded:1;
+    u16 affineAnimEnded:1;
+    u16 usingSheet:1;
+    u16 anchored:1;
+    u16 sheetTileStart;
+    u8 subspriteTableNum:6;
+    u8 subspriteMode:2;
+    u8 subpriority;
+};
+
+struct ObjectEventTemplateTrySetupCompat
+{
+    u8 localId;
+    u8 graphicsId;
+    u8 kind;
+    u8 padding03;
+    s16 x;
+    s16 y;
+    u8 elevation;
+    u8 movementType;
+    u16 movementRangeX:4;
+    u16 movementRangeY:4;
+    u16 trainerType;
+    u16 trainerRange_berryTreeId;
+    const u8 *script;
+    u16 flagId;
+};
+
+struct ObjectEventTrySetupCompat
+{
+    u32 active:1;
+    u32 singleMovementActive:1;
+    u32 triggerGroundEffectsOnMove:1;
+    u32 triggerGroundEffectsOnStop:1;
+    u32 disableCoveringGroundEffects:1;
+    u32 landingJump:1;
+    u32 heldMovementActive:1;
+    u32 heldMovementFinished:1;
+
+    u32 frozen:1;
+    u32 facingDirectionLocked:1;
+    u32 disableAnim:1;
+    u32 enableAnim:1;
+    u32 inanimate:1;
+    u32 invisible:1;
+    u32 offScreen:1;
+    u32 trackedByCamera:1;
+
+    u32 isPlayer:1;
+    u32 hasReflection:1;
+    u32 inShortGrass:1;
+    u32 inShallowFlowingWater:1;
+    u32 inSandPile:1;
+    u32 inHotSprings:1;
+    u32 hasShadow:1;
+    u32 spriteAnimPausedBackup:1;
+
+    u32 spriteAffineAnimPausedBackup:1;
+    u32 disableJumpLandingGroundEffect:1;
+    u32 fixedPriority:1;
+    u32 hideReflection:1;
+    u32 restFlags:4;
+
+    u8 spriteId;
+    u8 graphicsId;
+    u8 movementType;
+    u8 trainerType;
+    u8 localId;
+    u8 mapNum;
+    u8 mapGroup;
+    u8 currentElevation:4;
+    u8 previousElevation:4;
+    struct Coords16TrySetupCompat initialCoords;
+    struct Coords16TrySetupCompat currentCoords;
+    struct Coords16TrySetupCompat previousCoords;
+    u16 facingDirection:4;
+    u16 movementDirection:4;
+    u16 range:8;
+    u8 fieldEffectSpriteId;
+    u8 warpArrowSpriteId;
+    u8 movementActionId;
+    u8 trainerRange_berryTreeId;
+    u8 currentMetatileBehavior;
+    u8 previousMetatileBehavior;
+    u8 previousMovementDirection;
+    u8 directionSequenceIndex;
+    u8 playerCopyableMovement;
+    u8 pad23;
+};
+
+struct ObjectEventGraphicsInfoTrySetupCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    u16 reflectionPaletteTag;
+    u16 size;
+    s16 width;
+    s16 height;
+    u8 paletteSlot:4;
+    u8 shadowSize:2;
+    u8 inanimate:1;
+    u8 disableReflectionPaletteLoad:1;
+    u8 tracks;
+    u8 pad0E[2];
+    const struct OamDataTrySetupCompat *oam;
+    const void *subspriteTables;
+    const void *anims;
+    const struct SpriteFrameImageTrySetupCompat *images;
+    const void *affineAnims;
+};
+
+extern struct ObjectEventTrySetupCompat gObjectEvents[];
+extern struct SpriteTrySetupCompat gSprites[];
+
+extern u8 InitEventObjectStateFromTemplate(
+    const struct ObjectEventTemplateTrySetupCompat *objectEventTemplate,
+    u8 mapNum,
+    u8 mapGroup);
+extern const struct ObjectEventGraphicsInfoTrySetupCompat *GetEventObjectGraphicsInfo(u8 graphicsId);
+extern void LoadPlayerObjectReflectionPalette(u16 paletteTag, u8 paletteSlot);
+extern void LoadSpecialObjectReflectionPalette(u16 paletteTag, u8 paletteSlot);
+extern void _PatchObjectPalette(u16 paletteTag, u8 paletteSlot);
+extern u8 CreateSprite(
+    const struct SpriteTemplateTrySetupCompat *spriteTemplate,
+    s16 x,
+    s16 y,
+    u8 subpriority);
+extern void GetMapCoordsFromSpritePos(s16 x, s16 y, s16 *destX, s16 *destY);
+extern u8 GetFaceDirectionAnimNum(u8 direction);
+extern void StartSpriteAnim(struct SpriteTrySetupCompat *sprite, u8 animNum);
+extern void SetObjectSubpriorityByZCoord(
+    u8 elevation,
+    struct SpriteTrySetupCompat *sprite,
+    u8 subpriority);
+extern void UpdateEventObjectVisibility(
+    struct ObjectEventTrySetupCompat *objectEvent,
+    struct SpriteTrySetupCompat *sprite);
+
+u8 TrySetupEventObjectSprite(
+    const struct ObjectEventTemplateTrySetupCompat *objectEventTemplate,
+    struct SpriteTemplateTrySetupCompat *spriteTemplate,
+    u8 mapNum,
+    u8 mapGroup,
+    s16 cameraX,
+    s16 cameraY)
+{
+    u8 spriteId;
+    u8 paletteSlot;
+    u8 objectEventId;
+    struct SpriteTrySetupCompat *sprite;
+    struct ObjectEventTrySetupCompat *objectEvent;
+    const struct ObjectEventGraphicsInfoTrySetupCompat *graphicsInfo;
+
+    objectEventId = InitEventObjectStateFromTemplate(objectEventTemplate, mapNum, mapGroup);
+    if (objectEventId == OBJECT_EVENTS_COUNT_TRY_SETUP)
+        return OBJECT_EVENTS_COUNT_TRY_SETUP;
+
+    objectEvent = &gObjectEvents[objectEventId];
+    graphicsInfo = GetEventObjectGraphicsInfo(objectEvent->graphicsId);
+    paletteSlot = graphicsInfo->paletteSlot;
+    if (paletteSlot == 0)
+    {
+        LoadPlayerObjectReflectionPalette(graphicsInfo->paletteTag, paletteSlot);
+    }
+    else if (paletteSlot == 10)
+    {
+        LoadSpecialObjectReflectionPalette(graphicsInfo->paletteTag, paletteSlot);
+    }
+    else if (paletteSlot >= 16)
+    {
+        paletteSlot -= 16;
+        _PatchObjectPalette(graphicsInfo->paletteTag, paletteSlot);
+    }
+
+    if (objectEvent->movementType == MOVEMENT_TYPE_INVISIBLE_TRY_SETUP)
+        objectEvent->invisible = 1;
+
+    *(u16 *)&spriteTemplate->paletteTag = 0xFFFF;
+    spriteId = CreateSprite(spriteTemplate, 0, 0, 0);
+    if (spriteId == MAX_SPRITES_TRY_SETUP)
+    {
+        gObjectEvents[objectEventId].active = 0;
+        return OBJECT_EVENTS_COUNT_TRY_SETUP;
+    }
+
+    sprite = &gSprites[spriteId];
+    GetMapCoordsFromSpritePos(
+        objectEvent->currentCoords.x + cameraX,
+        objectEvent->currentCoords.y + cameraY,
+        &sprite->x,
+        &sprite->y);
+    sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
+    sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
+    sprite->x += 8;
+    sprite->y += 16 + sprite->centerToCornerVecY;
+    sprite->oam.paletteNum = paletteSlot;
+    sprite->coordOffsetEnabled = 1;
+    sprite->data[0] = objectEventId;
+    objectEvent->spriteId = spriteId;
+    objectEvent->inanimate = graphicsInfo->inanimate;
+    if (!objectEvent->inanimate)
+        StartSpriteAnim(sprite, GetFaceDirectionAnimNum(objectEvent->facingDirection));
+
+    SetObjectSubpriorityByZCoord(objectEvent->previousElevation, sprite, 1);
+    UpdateEventObjectVisibility(objectEvent, sprite);
+    return objectEventId;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_TRY_SETUP_EVENT_OBJECT_SPRITE */
+
+#if defined(EVENT_OBJECT_MOVEMENT_TRY_SPAWN_EVENT_OBJECT_TEMPLATE)
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+#define OBJECT_EVENTS_COUNT_TRY_SPAWN_TEMPLATE 16
+
+struct OamDataTrySpawnTemplateCompat
+{
+    u32 y:8;
+    u32 affineMode:2;
+    u32 objMode:2;
+    u32 mosaic:1;
+    u32 bpp:1;
+    u32 shape:2;
+    u32 x:9;
+    u32 matrixNum:5;
+    u32 size:2;
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+struct SpriteFrameImageTrySpawnTemplateCompat
+{
+    const void *data;
+    u16 size;
+};
+
+struct SpriteTemplateTrySpawnTemplateCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    const struct OamDataTrySpawnTemplateCompat *oam;
+    const void *anims;
+    const struct SpriteFrameImageTrySpawnTemplateCompat *images;
+    const void *affineAnims;
+    void (*callback)(void *);
+};
+
+struct ObjectEventTemplateTrySpawnTemplateCompat
+{
+    u8 localId;
+    u8 graphicsId;
+    u8 rest02[0x12];
+};
+
+struct ObjectEventTrySpawnTemplateCompat
+{
+    u8 flags[4];
+    u8 spriteId;
+    u8 rest05[0x1f];
+};
+
+struct SpriteTrySpawnTemplateCompat
+{
+    struct OamDataTrySpawnTemplateCompat oam;
+    const void *anims;
+    const struct SpriteFrameImageTrySpawnTemplateCompat *images;
+    u8 rest10[0x34];
+};
+
+struct ObjectEventGraphicsInfoTrySpawnTemplateCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    u16 reflectionPaletteTag;
+    u16 size;
+    s16 width;
+    s16 height;
+    u8 paletteSlot:4;
+    u8 shadowSize:2;
+    u8 inanimate:1;
+    u8 disableReflectionPaletteLoad:1;
+    u8 tracks;
+    u8 pad0E[2];
+    const struct OamDataTrySpawnTemplateCompat *oam;
+    const void *subspriteTables;
+    const void *anims;
+    const struct SpriteFrameImageTrySpawnTemplateCompat *images;
+    const void *affineAnims;
+};
+
+extern struct ObjectEventTrySpawnTemplateCompat gObjectEvents[];
+extern struct SpriteTrySpawnTemplateCompat gSprites[];
+
+extern const struct ObjectEventGraphicsInfoTrySpawnTemplateCompat *GetEventObjectGraphicsInfo(u8 graphicsId);
+extern void MakeSpriteTemplateFromObjectEventTemplate(
+    const struct ObjectEventTemplateTrySpawnTemplateCompat *objectEventTemplate,
+    struct SpriteTemplateTrySpawnTemplateCompat *spriteTemplate,
+    const void **subspriteTables);
+extern u8 TrySetupEventObjectSprite(
+    const struct ObjectEventTemplateTrySpawnTemplateCompat *objectEventTemplate,
+    struct SpriteTemplateTrySpawnTemplateCompat *spriteTemplate,
+    u8 mapNum,
+    u8 mapGroup,
+    s16 cameraX,
+    s16 cameraY);
+extern void SetSubspriteTables(
+    struct SpriteTrySpawnTemplateCompat *sprite,
+    const void *subspriteTables);
+
+u8 TrySpawnEventObjectTemplate(
+    const struct ObjectEventTemplateTrySpawnTemplateCompat *objectEventTemplate,
+    u8 mapNum,
+    u8 mapGroup,
+    s16 cameraX,
+    s16 cameraY)
+{
+    u8 objectEventId;
+    struct SpriteTemplateTrySpawnTemplateCompat spriteTemplate;
+    struct SpriteFrameImageTrySpawnTemplateCompat spriteFrameImage;
+    const struct ObjectEventGraphicsInfoTrySpawnTemplateCompat *graphicsInfo;
+    const void *subspriteTables = 0;
+
+    graphicsInfo = GetEventObjectGraphicsInfo(objectEventTemplate->graphicsId);
+    MakeSpriteTemplateFromObjectEventTemplate(
+        objectEventTemplate,
+        &spriteTemplate,
+        &subspriteTables);
+    spriteFrameImage.size = graphicsInfo->size;
+    spriteTemplate.images = &spriteFrameImage;
+    objectEventId = TrySetupEventObjectSprite(
+        objectEventTemplate,
+        &spriteTemplate,
+        mapNum,
+        mapGroup,
+        cameraX,
+        cameraY);
+    if (objectEventId == OBJECT_EVENTS_COUNT_TRY_SPAWN_TEMPLATE)
+        return OBJECT_EVENTS_COUNT_TRY_SPAWN_TEMPLATE;
+
+    gSprites[gObjectEvents[objectEventId].spriteId].images = graphicsInfo->images;
+    if (subspriteTables != 0)
+        SetSubspriteTables(
+            &gSprites[gObjectEvents[objectEventId].spriteId],
+            subspriteTables);
+
+    return objectEventId;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_TRY_SPAWN_EVENT_OBJECT_TEMPLATE */
+
 #if defined(EVENT_OBJECT_MOVEMENT_SPAWN_SPECIAL_EVENT_OBJECT)
 typedef unsigned char u8;
 typedef signed short s16;
