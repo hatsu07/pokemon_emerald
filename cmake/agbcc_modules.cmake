@@ -3832,3 +3832,12 @@ add_agbcc_module(POKENAV_MATCH_CALL_TRAINER_BY_REMATCH pokenav_match_call_traine
 add_agbcc_module(POKENAV_MATCH_CALL_REMATCH_BY_TRAINER pokenav_match_call_rematch_by_trainer
     SOURCE pokenav_match_call_data
     DEFINES POKENAV_MATCH_CALL_REMATCH_BY_TRAINER)
+
+# pokenav_match_call_list RematchNearby helpers
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_HAS_REMATCH_ENTRY pokenav_match_call_list_has_rematch_entry
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_HAS_REMATCH_ENTRY)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_SHOULD_DO_NEARBY_MESSAGE pokenav_match_call_list_should_do_nearby_message
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_SHOULD_DO_NEARBY_MESSAGE)

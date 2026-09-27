@@ -1,0 +1,164 @@
+#include "core/global.h"
+
+#define POKENAV_SUBSTRUCT_MATCH_CALL_MAIN 5
+#define MATCH_CALL_OPTION_COUNT 3
+#define MATCH_CALL_HEADER_COUNT 21
+#define REMATCH_TABLE_ENTRIES 78
+#define MATCH_CALL_HEADER_WATTSON 11
+#define FLAG_BADGE05_GET_JP 0x086B
+#define FLAG_WATTSON_REMATCH_AVAILABLE_JP 0x005B
+#define SAVE_BLOCK1_TRAINER_REMATCHES_OFFSET 0x09CA
+#define TRAINER_ENTRY_SIZE 0x20
+#define TRAINER_CLASS_NAME_LENGTH 11
+
+struct PokenavMatchCallEntryCompat
+{
+    u8 isSpecialTrainer;
+    u8 mapSec;
+    u16 headerId;
+};
+
+struct PokenavMatchCallMenuCompat
+{
+    u16 optionCursorPos;
+    u16 maxOptionId;
+    const u8 *matchCallOptions;
+    u16 buildIndex;
+    u16 numRegistered;
+    u16 numSpecialTrainers;
+    u16 pad0E;
+    u32 initFinished;
+    u32 loopTaskId;
+    void *callback;
+    struct PokenavMatchCallEntryCompat matchCallEntries[1];
+};
+
+struct SaveBlock1MatchCallListCompat
+{
+    u8 pad[SAVE_BLOCK1_TRAINER_REMATCHES_OFFSET];
+    u8 trainerRematches[1];
+};
+
+struct MatchCallRematchEntryListCompat
+{
+    u16 trainerIds[5];
+    u16 mapGroup;
+    u16 mapNum;
+    u16 pad0E;
+};
+
+struct MapHeaderMatchCallListCompat
+{
+    u8 pad[0x14];
+    u8 regionMapSectionId;
+};
+
+extern void *GetSubstructPtr(u32 substructId);
+extern s32 GetTrainerIdxByRematchIdx(u32 rematchIdx);
+extern const u8 gTrainers[];
+extern const u8 gTrainerClassNames[][TRAINER_CLASS_NAME_LENGTH];
+extern void MatchCall_GetNameAndDesc(u32 idx, const u8 **desc, const u8 **name);
+extern void StringFill(u8 *dest, u8 value, u32 size);
+extern u8 *StringCopy(u8 *dest, const u8 *src);
+extern const struct MatchCallRematchEntryListCompat gRematchTable[];
+extern const struct MapHeaderMatchCallListCompat *Overworld_GetMapHeaderByGroupAndId(u16 mapGroup, u16 mapNum);
+extern u32 MatchCall_HasCheckPage(u32 idx);
+extern u32 IsRematchEntryRegistered(s32 rematchIndex);
+extern u32 MatchCallFlagGetByIndex(u32 idx);
+extern u32 MatchCall_GetRematchTableIdx(u32 idx);
+extern struct SaveBlock1MatchCallListCompat *gSaveBlock1Ptr;
+extern u32 GetSelectedMatchCall(void);
+extern u16 GetMatchCallMapSec(s32 index);
+extern struct MapHeaderMatchCallListCompat gMapHeader;
+extern u8 FlagGet(u16 flag);
+
+typedef char PokenavMatchCallEntryCompatSize[
+    (sizeof(struct PokenavMatchCallEntryCompat) == 0x04) ? 1 : -1];
+typedef char PokenavMatchCallEntryMapSecOffset[
+    ((u32)&((struct PokenavMatchCallEntryCompat *)0)->mapSec == 0x01) ? 1 : -1];
+typedef char PokenavMatchCallEntryHeaderIdOffset[
+    ((u32)&((struct PokenavMatchCallEntryCompat *)0)->headerId == 0x02) ? 1 : -1];
+typedef char PokenavMatchCallMenuOptionCursorOffset[
+    ((u32)&((struct PokenavMatchCallMenuCompat *)0)->optionCursorPos == 0x00) ? 1 : -1];
+typedef char PokenavMatchCallMenuMaxOptionOffset[
+    ((u32)&((struct PokenavMatchCallMenuCompat *)0)->maxOptionId == 0x02) ? 1 : -1];
+typedef char PokenavMatchCallMenuOptionsOffset[
+    ((u32)&((struct PokenavMatchCallMenuCompat *)0)->matchCallOptions == 0x04) ? 1 : -1];
+typedef char PokenavMatchCallMenuNumRegisteredOffset[
+    ((u32)&((struct PokenavMatchCallMenuCompat *)0)->numRegistered == 0x0A) ? 1 : -1];
+typedef char PokenavMatchCallMenuNumSpecialOffset[
+    ((u32)&((struct PokenavMatchCallMenuCompat *)0)->numSpecialTrainers == 0x0C) ? 1 : -1];
+typedef char PokenavMatchCallMenuEntriesOffset[
+    ((u32)&((struct PokenavMatchCallMenuCompat *)0)->matchCallEntries == 0x1C) ? 1 : -1];
+typedef char SaveBlock1MatchCallListTrainerRematchesOffset[
+    ((u32)&((struct SaveBlock1MatchCallListCompat *)0)->trainerRematches
+        == SAVE_BLOCK1_TRAINER_REMATCHES_OFFSET) ? 1 : -1];
+typedef char MatchCallRematchEntryListCompatSize[
+    (sizeof(struct MatchCallRematchEntryListCompat) == 0x10) ? 1 : -1];
+typedef char MatchCallRematchEntryListMapGroupOffset[
+    ((u32)&((struct MatchCallRematchEntryListCompat *)0)->mapGroup == 0x0A) ? 1 : -1];
+typedef char MatchCallRematchEntryListMapNumOffset[
+    ((u32)&((struct MatchCallRematchEntryListCompat *)0)->mapNum == 0x0C) ? 1 : -1];
+typedef char MapHeaderMatchCallListRegionMapSectionOffset[
+    ((u32)&((struct MapHeaderMatchCallListCompat *)0)->regionMapSectionId == 0x14) ? 1 : -1];
+
+#if defined(POKENAV_MATCH_CALL_LIST_HAS_REMATCH_ENTRY)
+u32 HasRematchEntry(void)
+{
+    s32 i;
+
+    for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
+    {
+        if (IsRematchEntryRegistered(i)
+            && gSaveBlock1Ptr->trainerRematches[i])
+            return 1;
+    }
+
+    for (i = 0; i < MATCH_CALL_HEADER_COUNT; i++)
+    {
+        if (MatchCallFlagGetByIndex(i))
+        {
+            u32 rematchIdx = MatchCall_GetRematchTableIdx(i);
+            if (gSaveBlock1Ptr->trainerRematches[rematchIdx])
+                return 1;
+        }
+    }
+
+    return 0;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_SHOULD_DO_NEARBY_MESSAGE)
+u32 ShouldDoNearbyMessage(void)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+    s32 selection = GetSelectedMatchCall();
+
+    if (!state->matchCallEntries[selection].isSpecialTrainer)
+    {
+        if (GetMatchCallMapSec(selection) == gMapHeader.regionMapSectionId)
+        {
+            if (!gSaveBlock1Ptr->trainerRematches[
+                    state->matchCallEntries[selection].headerId])
+                return 1;
+        }
+    }
+    else
+    {
+        if (state->matchCallEntries[selection].headerId
+            == MATCH_CALL_HEADER_WATTSON)
+        {
+            if (GetMatchCallMapSec(selection) == gMapHeader.regionMapSectionId
+                && FlagGet(FLAG_BADGE05_GET_JP) == 1)
+            {
+                if (!FlagGet(FLAG_WATTSON_REMATCH_AVAILABLE_JP))
+                    return 1;
+            }
+        }
+    }
+
+    return 0;
+}
+#endif
+

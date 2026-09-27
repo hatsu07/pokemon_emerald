@@ -1496,3 +1496,10 @@ replace_linker_text_placement(
     pokenav_match_call_data
     "${POKENAV_MATCH_CALL_DATA_TEXT_PLACEMENT}"
     "pokenav_match_call_data C replacements")
+
+# pokenav_match_call_list incremental decompilation
+set(POKENAV_MATCH_CALL_LIST_TEXT_PLACEMENT "${ASM_BUILD_DIR}/pokenav_match_call_list.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_has_rematch_entry.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_should_do_nearby_message.o(.text);")
+replace_linker_text_placement(
+    pokenav_match_call_list
+    "${POKENAV_MATCH_CALL_LIST_TEXT_PLACEMENT}"
+    "pokenav_match_call_list C replacements")
