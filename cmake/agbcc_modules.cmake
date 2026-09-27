@@ -3970,3 +3970,28 @@ add_agbcc_module(POKENAV_LIST_INIT_WINDOW_STATE pokenav_list_init_window_state
 add_agbcc_module(POKENAV_LIST_COPY_MENU_TEMPLATE pokenav_list_copy_menu_template
     SOURCE pokenav_list
     DEFINES POKENAV_LIST_COPY_MENU_TEMPLATE)
+
+# pokenav_list arrow suffix
+add_agbcc_module(POKENAV_LIST_DESTROY_ARROWS pokenav_list_destroy_arrows
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_DESTROY_ARROWS)
+
+add_agbcc_module(POKENAV_LIST_TOGGLE_ARROWS pokenav_list_toggle_arrows
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_TOGGLE_ARROWS)
+
+add_agbcc_module(POKENAV_LIST_RIGHT_ARROW_CB pokenav_list_right_arrow_cb
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_RIGHT_ARROW_CB)
+
+add_agbcc_module(POKENAV_LIST_DOWN_ARROW_CB pokenav_list_down_arrow_cb
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_DOWN_ARROW_CB)
+
+add_agbcc_module(POKENAV_LIST_UP_ARROW_CB pokenav_list_up_arrow_cb
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_UP_ARROW_CB)
+
+add_agbcc_module(POKENAV_LIST_TOGGLE_VERTICAL_ARROWS pokenav_list_toggle_vertical_arrows
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_TOGGLE_VERTICAL_ARROWS)

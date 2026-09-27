@@ -1,9 +1,16 @@
 #include "core/global.h"
 #include "pokenav_list.h"
+#include "graphics/sprite_compat.h"
+#include "pokenav.h"
 
 #define WINDOW_NONE_JP 0xFF
 
-struct Sprite;
+#define POKENAV_SUBSTRUCT_LIST 0x11
+#define GFXTAG_ARROW 10
+#define PALTAG_ARROW 20
+#define POKENAV_LIST_BG_SCREEN_SIZE 0x800
+#define SPRITE_INVISIBLE_FLAG 0x04
+
 
 struct PokenavBgTemplateCompat
 {
@@ -26,6 +33,28 @@ struct PokenavWindowTemplateCompat
     u8 paletteNum;
     u16 baseBlock;
 };
+
+struct PokenavSpriteFlagsCompat
+{
+    u8 pad00[0x3E];
+    u16 inUse : 1;
+    u16 coordOffsetEnabled : 1;
+    u16 invisible : 1;
+    u16 flags3 : 1;
+    u16 flags4 : 1;
+    u16 flags5 : 1;
+    u16 flags6 : 1;
+    u16 flags7 : 1;
+    u16 upperFlags : 8;
+};
+
+struct PokenavSpriteFlagsRawCompat
+{
+    u8 pad00[0x3E];
+    u16 flags3E;
+};
+
+#define POKENAV_SPRITE_FLAGS(sprite)     (*(struct PokenavSpriteFlagsCompat *)(sprite))
 
 struct PokenavListMenuWindow
 {
@@ -70,9 +99,25 @@ struct PokenavList
     struct Sprite *rightArrow;
     struct Sprite *upArrow;
     struct Sprite *downArrow;
+    u8 itemTextBuffer[64];
+    u8 tilemapBuffer[POKENAV_LIST_BG_SCREEN_SIZE];
+    struct PokenavListWindowState windowState;
+    s32 eraseIndex;
+    u32 loopedTaskId;
 };
 
 extern u16 AddWindow(const struct PokenavWindowTemplateCompat *template);
+
+extern void DestroySprite(struct Sprite *sprite);
+extern void FreeSpriteTilesByTag(u16 tag);
+extern void FreeSpritePaletteByTag(u16 tag);
+extern void gPriorityABattleAnimSpriteCallbackDummy(struct Sprite *sprite);
+extern u32 ShouldShowDownArrow(void);
+extern u32 ShouldShowUpArrow(void);
+
+void SpriteCB_MatchCallRightArrow(struct Sprite *sprite);
+void SpriteCB_MatchCallDownArrow(struct Sprite *sprite);
+void SpriteCB_MatchCallUpArrow(struct Sprite *sprite);
 
 typedef char PokenavBgTemplateCompatSize[(sizeof(struct PokenavBgTemplateCompat) == 4) ? 1 : -1];
 typedef char PokenavWindowTemplateCompatSize[(sizeof(struct PokenavWindowTemplateCompat) == 8) ? 1 : -1];
@@ -96,6 +141,28 @@ typedef char PokenavListIconDrawFuncOffset[((u32)&((struct PokenavList *)0)->ico
 typedef char PokenavListRightArrowOffset[((u32)&((struct PokenavList *)0)->rightArrow == 0x3C) ? 1 : -1];
 typedef char PokenavListUpArrowOffset[((u32)&((struct PokenavList *)0)->upArrow == 0x40) ? 1 : -1];
 typedef char PokenavListDownArrowOffset[((u32)&((struct PokenavList *)0)->downArrow == 0x44) ? 1 : -1];
+
+typedef char PokenavListWindowStateOffset[
+    ((u32)&((struct PokenavList *)0)->windowState == 0x888) ? 1 : -1];
+typedef char PokenavListSelectedIndexOffset[
+    ((u32)&((struct PokenavList *)0)->windowState.selectedIndexOffset == 0x88E) ? 1 : -1];
+typedef char PokenavListFullSize[
+    (sizeof(struct PokenavList) == 0x8A4) ? 1 : -1];
+
+typedef char PokenavSpriteCallbackOffset[
+    ((u32)&((struct Sprite *)0)->callback == 0x1C) ? 1 : -1];
+typedef char PokenavSpriteY2Offset[
+    ((u32)&((struct Sprite *)0)->y2 == 0x26) ? 1 : -1];
+typedef char PokenavSpriteDataOffset[
+    ((u32)&((struct Sprite *)0)->data == 0x2E) ? 1 : -1];
+typedef char PokenavSpriteFlags3EOffset[
+    ((u32)&((struct Sprite *)0)->pad3E == 0x3E) ? 1 : -1];
+typedef char PokenavSpriteFlagsRawCompatContainerOffset[
+    ((u32)&((struct PokenavSpriteFlagsRawCompat *)0)->flags3E == 0x3E) ? 1 : -1];
+typedef char PokenavSpriteFlagsRawCompatSize[
+    (sizeof(struct PokenavSpriteFlagsRawCompat) == 0x40) ? 1 : -1];
+typedef char PokenavSpriteFlagsCompatSize[
+    (sizeof(struct PokenavSpriteFlagsCompat) == 0x40) ? 1 : -1];
 
 #if defined(POKENAV_LIST_INIT_WINDOW_STATE)
 void InitPokenavListWindowState(struct PokenavListWindowState *dst, const struct PokenavListTemplate *template)
@@ -162,5 +229,96 @@ u32 CopyPokenavListMenuTemplate(struct PokenavList *dest,
     dest->upArrow = NULL;
     dest->downArrow = NULL;
     return 1;
+}
+#endif
+
+#if defined(POKENAV_LIST_DESTROY_ARROWS)
+void DestroyListArrows(struct PokenavList *list)
+{
+    DestroySprite(list->rightArrow);
+    DestroySprite(list->upArrow);
+    DestroySprite(list->downArrow);
+    FreeSpriteTilesByTag(GFXTAG_ARROW);
+    FreeSpritePaletteByTag(PALTAG_ARROW);
+}
+#endif
+
+#if defined(POKENAV_LIST_TOGGLE_ARROWS)
+void ToggleMatchCallArrows(struct PokenavList *list, u32 invisible)
+{
+    if (invisible)
+    {
+        list->rightArrow->callback = gPriorityABattleAnimSpriteCallbackDummy;
+        list->upArrow->callback = gPriorityABattleAnimSpriteCallbackDummy;
+        list->downArrow->callback = gPriorityABattleAnimSpriteCallbackDummy;
+    }
+    else
+    {
+        list->rightArrow->callback = SpriteCB_MatchCallRightArrow;
+        list->upArrow->callback = SpriteCB_MatchCallUpArrow;
+        list->downArrow->callback = SpriteCB_MatchCallDownArrow;
+    }
+
+    POKENAV_SPRITE_FLAGS(list->rightArrow).invisible = invisible;
+    POKENAV_SPRITE_FLAGS(list->upArrow).invisible = invisible;
+    POKENAV_SPRITE_FLAGS(list->downArrow).invisible = invisible;
+}
+#endif
+
+#if defined(POKENAV_LIST_RIGHT_ARROW_CB)
+void SpriteCB_MatchCallRightArrow(struct Sprite *sprite)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+    sprite->y2 = list->windowState.selectedIndexOffset << 4;
+}
+#endif
+
+#if defined(POKENAV_LIST_DOWN_ARROW_CB)
+void SpriteCB_MatchCallDownArrow(struct Sprite *sprite)
+{
+    if (sprite->data[7] == 0 && ShouldShowDownArrow())
+        POKENAV_SPRITE_FLAGS(sprite).invisible = 0;
+    else
+        POKENAV_SPRITE_FLAGS(sprite).invisible = 1;
+
+    if (++sprite->data[0] > 3)
+    {
+        s16 offset;
+
+        sprite->data[0] = 0;
+        offset = (sprite->data[1] + 1) & 7;
+        sprite->data[1] = offset;
+        sprite->y2 = offset;
+    }
+}
+#endif
+
+#if defined(POKENAV_LIST_UP_ARROW_CB)
+void SpriteCB_MatchCallUpArrow(struct Sprite *sprite)
+{
+    if (sprite->data[7] == 0 && ShouldShowUpArrow())
+        POKENAV_SPRITE_FLAGS(sprite).invisible = 0;
+    else
+        POKENAV_SPRITE_FLAGS(sprite).invisible = 1;
+
+    if (++sprite->data[0] > 3)
+    {
+        s16 offset;
+
+        sprite->data[0] = 0;
+        offset = (sprite->data[1] + 1) & 7;
+        sprite->data[1] = offset;
+        sprite->y2 = -offset;
+    }
+}
+#endif
+
+#if defined(POKENAV_LIST_TOGGLE_VERTICAL_ARROWS)
+void ToggleMatchCallVerticalArrows(u32 invisible)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+
+    list->upArrow->data[7] = invisible;
+    list->downArrow->data[7] = invisible;
 }
 #endif

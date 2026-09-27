@@ -18,4 +18,7 @@ struct PokenavListTemplate
     PokenavListBufferItemFunc bufferItemFunc;
     void (*iconDrawFunc)(u16 windowId, u32 listItemId, u32 baseTile);
 };
+
+void ToggleMatchCallVerticalArrows(u32 invisible);
+
 #endif
