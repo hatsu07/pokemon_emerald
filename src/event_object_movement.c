@@ -14748,6 +14748,19 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_FREE_AND_RESERVE_OBJECT_SPRITE_PALETTES)
+typedef unsigned char u8;
+
+extern void FreeAllSpritePalettes(void);
+extern u8 gReservedSpritePaletteCount;
+
+void FreeAndReserveObjectSpritePalettes(void)
+{
+    FreeAllSpritePalettes();
+    gReservedSpritePaletteCount = 12;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FREE_AND_RESERVE_OBJECT_SPRITE_PALETTES */
+
 #if defined(EVENT_OBJECT_MOVEMENT_LOAD_EVENT_OBJECT_PALETTE)
 typedef unsigned char u8;
 typedef unsigned short u16;

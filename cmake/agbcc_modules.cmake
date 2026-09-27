@@ -2116,6 +2116,10 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_free_and_reserve_object_sprite_palettes
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_FREE_AND_RESERVE_OBJECT_SPRITE_PALETTES)
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_load_event_object_palette
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_LOAD_EVENT_OBJECT_PALETTE)

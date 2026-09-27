@@ -2760,16 +2760,3 @@ _0808E1E0:
 _0808E1E8: .4byte gObjectEvents
 _0808E1EC: .4byte gSprites
 	thumb_func_end SetObjectEventSpritePosByLocalIdAndMap
-
-	thumb_func_start FreeAndReserveObjectSpritePalettes
-FreeAndReserveObjectSpritePalettes:
-	push {lr}
-	bl FreeAllSpritePalettes
-	ldr r1, _0808E200
-	movs r0, #0xc
-	strb r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808E200: .4byte gReservedSpritePaletteCount
-	thumb_func_end FreeAndReserveObjectSpritePalettes
