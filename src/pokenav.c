@@ -11,6 +11,17 @@ struct PokenavResources
     void *substructPtrs[1];
 };
 
+struct PokenavCallbacksCompat
+{
+    u32 (*init)(void);
+    u32 (*callback)(void);
+    u32 (*open)(void);
+    void (*createLoopTask)(s32);
+    u32 (*isLoopTaskActive)(void);
+    void (*free1)(void);
+    void (*free2)(void);
+};
+
 extern struct PokenavResources *gPokenavResources;
 extern void *Alloc(u32 size);
 extern void Free(void *ptr);
@@ -18,6 +29,10 @@ extern u32 IsActiveMenuLoopTaskActive(void);
 extern void InitKeys(void);
 extern void SetVBlankCallback(void (*callback)(void));
 extern void VBlankCB_Pokenav(void);
+extern const struct PokenavCallbacksCompat PokenavMenuCallbacks[];
+extern void SetActiveMenuLoopTasks(
+    void (*createLoopTask)(s32),
+    u32 (*isLoopTaskActive)(void));
 
 typedef char PokenavModeOffset[
     ((u32)&((struct PokenavResources *)0)->mode == 0x08) ? 1 : -1];
@@ -27,6 +42,26 @@ typedef char PokenavHasAnyRibbonsOffset[
     ((u32)&((struct PokenavResources *)0)->hasAnyRibbons == 0x0C) ? 1 : -1];
 typedef char PokenavSubstructPtrsOffset[
     ((u32)&((struct PokenavResources *)0)->substructPtrs == 0x10) ? 1 : -1];
+
+#if defined(POKENAV_SET_ACTIVE_MENU)
+u32 SetActivePokenavMenu(u32 menuId)
+{
+    u32 index = menuId - 100000;
+
+    InitKeys_();
+    if (!PokenavMenuCallbacks[index].init())
+        return 0;
+    if (!PokenavMenuCallbacks[index].open())
+        return 0;
+
+    SetActiveMenuLoopTasks(
+        PokenavMenuCallbacks[index].createLoopTask,
+        PokenavMenuCallbacks[index].isLoopTaskActive);
+    gPokenavResources->currentMenuCb1 = PokenavMenuCallbacks[index].callback;
+    gPokenavResources->currentMenuIndex = index;
+    return 1;
+}
+#endif
 
 #if defined(POKENAV_IS_ACTIVE_MENU_LOOP_TASK_ACTIVE)
 u32 IsActiveMenuLoopTaskActive_(void)

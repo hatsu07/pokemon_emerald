@@ -3,6 +3,7 @@
 
 #include "core/global.h"
 
+void InitKeys_(void);
 void SetVBlankCallback_(void (*callback)(void));
 void SetPokenavVBlankCallback(void);
 void *AllocSubstruct(u32 index, u32 size);

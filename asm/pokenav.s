@@ -525,7 +525,7 @@ _081C6C14: .4byte .LTask_Pokenav_JumpTable
 	cmp r0, #0
 	bne _081C6D22
 	ldr r0, _081C6C4C
-	bl CanViewRibbonsMenu
+	bl SetActivePokenavMenu
 	b _081C6CA8
 	.align 2, 0
 _081C6C4C: .4byte 0x000186A0
@@ -567,7 +567,7 @@ _081C6C4C: .4byte 0x000186A0
 	ldr r0, [r0]
 	bl _call_via_r0
 	adds r0, r6, #0
-	bl CanViewRibbonsMenu
+	bl SetActivePokenavMenu
 	cmp r0, #0
 	beq _081C6CBC
 _081C6CA8:
@@ -631,59 +631,3 @@ _081C6D22:
 	.align 2, 0
 _081C6D28: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end Task_Pokenav
-
-	thumb_func_start CanViewRibbonsMenu
-CanViewRibbonsMenu:
-	push {r4, r5, r6, lr}
-	ldr r1, _081C6D80
-	adds r6, r0, r1
-	bl InitKeys_
-	ldr r5, _081C6D84
-	lsls r0, r6, #3
-	subs r0, r0, r6
-	lsls r4, r0, #2
-	adds r0, r4, r5
-	ldr r0, [r0]
-	bl _call_via_r0
-	cmp r0, #0
-	thumb_func_end CanViewRibbonsMenu
-
-	thumb_func_start SetActivePokenavMenu
-SetActivePokenavMenu:
-	beq _081C6D8C
-	adds r0, r5, #0
-	adds r0, #8
-	adds r0, r4, r0
-	ldr r0, [r0]
-	bl _call_via_r0
-	cmp r0, #0
-	beq _081C6D8C
-	adds r0, r5, #0
-	adds r0, #0xc
-	adds r0, r4, r0
-	ldr r0, [r0]
-	adds r1, r5, #0
-	adds r1, #0x10
-	adds r1, r4, r1
-	ldr r1, [r1]
-	bl SetActiveMenuLoopTasks
-	ldr r0, _081C6D88
-	ldr r1, [r0]
-	adds r0, r5, #4
-	adds r0, r4, r0
-	ldr r0, [r0]
-	str r0, [r1]
-	str r6, [r1, #4]
-	movs r0, #1
-	b _081C6D8E
-	.align 2, 0
-_081C6D80: .4byte 0xFFFE7960
-_081C6D84: .4byte PokenavMenuCallbacks
-_081C6D88: .4byte gPokenavResources
-_081C6D8C:
-	movs r0, #0
-_081C6D8E:
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	thumb_func_end SetActivePokenavMenu

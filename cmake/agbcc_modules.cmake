@@ -3549,3 +3549,8 @@ add_agbcc_module(POKENAV_SET_VBLANK_CALLBACK_WRAPPER pokenav_set_vblank_callback
 add_agbcc_module(POKENAV_SET_VBLANK_CALLBACK pokenav_set_vblank_callback
     SOURCE pokenav
     DEFINES POKENAV_SET_VBLANK_CALLBACK)
+
+# semanticized SetActivePokenavMenu (merged old split pair)
+add_agbcc_module(POKENAV_SET_ACTIVE_MENU pokenav_set_active_menu
+    SOURCE pokenav
+    DEFINES POKENAV_SET_ACTIVE_MENU)
