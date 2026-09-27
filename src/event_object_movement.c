@@ -14748,6 +14748,58 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_SPAWN_SPECIAL_EVENT_OBJECT_PARAMETERIZED)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct ObjectEventTemplateCompat
+{
+    u8 localId;
+    u8 graphicsId;
+    u8 kind;
+    u8 padding03;
+    s16 x;
+    s16 y;
+    u8 elevation;
+    u8 movementType;
+    u16 movementRangeX:4;
+    u16 movementRangeY:4;
+    u16 trainerType;
+    u16 trainerRange_berryTreeId;
+    const u8 *script;
+    u16 flagId;
+};
+
+extern u8 SpawnSpecialEventObject(struct ObjectEventTemplateCompat *objectEventTemplate);
+
+u8 SpawnSpecialEventObjectParameterized(
+    u8 graphicsId,
+    u8 movementBehavior,
+    u8 localId,
+    s16 x,
+    s16 y,
+    u8 elevation)
+{
+    struct ObjectEventTemplateCompat objectEventTemplate;
+
+    x -= 7;
+    y -= 7;
+    objectEventTemplate.localId = localId;
+    objectEventTemplate.graphicsId = graphicsId;
+    objectEventTemplate.kind = 0;
+    objectEventTemplate.x = x;
+    objectEventTemplate.y = y;
+    objectEventTemplate.elevation = elevation;
+    objectEventTemplate.movementType = movementBehavior;
+    objectEventTemplate.movementRangeX = 0;
+    objectEventTemplate.movementRangeY = 0;
+    objectEventTemplate.trainerType = 0;
+    objectEventTemplate.trainerRange_berryTreeId = 0;
+    return SpawnSpecialEventObject(&objectEventTemplate);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SPAWN_SPECIAL_EVENT_OBJECT_PARAMETERIZED */
+
 #if defined(EVENT_OBJECT_MOVEMENT_TRY_SPAWN_EVENT_OBJECT)
 typedef unsigned char u8;
 typedef signed short s16;
