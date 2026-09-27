@@ -1461,3 +1461,10 @@ replace_linker_text_module(
     wallclock
     "Wallclock whole-owner C replacement")
 # END WALLCLOCK_C_OWNER
+
+# BEGIN METATILE_BEHAVIOR_C_OWNER
+replace_linker_text_module(
+    metatile_behavior
+    metatile_behavior
+    "Metatile behavior whole-owner C replacement")
+# END METATILE_BEHAVIOR_C_OWNER
