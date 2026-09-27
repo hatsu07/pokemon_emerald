@@ -14748,6 +14748,27 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_SET_GRAPHICS_ID_BY_LOCAL_ID_AND_MAP)
+typedef unsigned char u8;
+
+struct ObjectEventCompat
+{
+    u8 raw[0x24];
+};
+
+extern struct ObjectEventCompat gObjectEvents[];
+extern u8 TryGetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, u8 *objectEventId);
+extern void EventObjectSetGraphicsId(struct ObjectEventCompat *objectEvent, u8 graphicsId);
+
+void EventObjectSetGraphicsIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, u8 graphicsId)
+{
+    u8 objectEventId;
+
+    if (!TryGetEventObjectIdByLocalIdAndMap(localId, mapNum, mapGroup, &objectEventId))
+        EventObjectSetGraphicsId(&gObjectEvents[objectEventId], graphicsId);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_SET_GRAPHICS_ID_BY_LOCAL_ID_AND_MAP */
+
 #if defined(EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_TURN)
 typedef unsigned char u8;
 typedef unsigned short u16;
