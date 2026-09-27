@@ -3099,15 +3099,3 @@ IncrementObjectEventCoords:
 	pop {r0}
 	bx r0
 	thumb_func_end IncrementObjectEventCoords
-
-	thumb_func_start ShiftEventObjectCoords
-ShiftEventObjectCoords:
-	ldrh r3, [r0, #0x10]
-	strh r3, [r0, #0x14]
-	ldrh r3, [r0, #0x12]
-	strh r3, [r0, #0x16]
-	strh r1, [r0, #0x10]
-	strh r2, [r0, #0x12]
-	bx lr
-	.align 2, 0
-	thumb_func_end ShiftEventObjectCoords
