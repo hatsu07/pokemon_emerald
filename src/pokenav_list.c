@@ -24,6 +24,17 @@
 #define POKENAV_CPU_FAST_SET_SRC_FIXED 0x01000000
 #define POKENAV_CPU_FAST_SET_COUNT_MASK 0x001FFFFF
 
+#define POKENAV_LT_INC_AND_PAUSE 0
+#define POKENAV_LT_INC_AND_CONTINUE 1
+#define POKENAV_LT_PAUSE 2
+#define POKENAV_LT_FINISH 4
+#define POKENAV_LT_SET_STATE(state) ((state) + 5)
+
+#define POKENAV_CHECK_PAGE_STRATEGY 0
+#define POKENAV_CHECK_PAGE_POKEMON 1
+#define POKENAV_CHECK_PAGE_INTRO_1 2
+#define POKENAV_CHECK_PAGE_INTRO_2 3
+
 
 struct PokenavCompressedSpriteSheetCompat
 {
@@ -188,6 +199,31 @@ struct PokenavList
     s32 eraseIndex;
     u32 loopedTaskId;
 };
+
+extern bool8 IsDma3ManagerBusyWithBgCopy(void);
+extern void ToggleMatchCallArrows(struct PokenavList *list, u32 invisible);
+extern void EraseListEntry(struct PokenavListMenuWindow *listWindow, s32 offset, s32 entries);
+extern void MatchCall_MoveWindow(s32 delta, u32 printItems);
+extern u32 PokenavList_IsMoveWindowTaskActive(void);
+extern void PrintCheckPageTrainerName(
+    struct PokenavListWindowState *state,
+    struct PokenavList *list);
+extern void PrintMatchCallListTrainerName(
+    struct PokenavListWindowState *state,
+    struct PokenavList *list);
+extern void PrintMatchCallFieldNames(struct PokenavList *list, u32 fieldId);
+extern void PrintMatchCallFlavorText(
+    struct PokenavListWindowState *windowState,
+    struct PokenavList *list,
+    u32 checkPageEntry);
+extern void PrintListItems(
+    void *listPtr,
+    u32 startIndex,
+    u32 count,
+    u32 itemSize,
+    u32 startOffset,
+    struct PokenavList *list);
+extern u32 IsPrintListItemsTaskActive(void);
 
 extern u16 AddWindow(const struct PokenavWindowTemplateCompat *template);
 
@@ -689,5 +725,223 @@ void SetListMarginTile(struct PokenavListMenuWindow *listWindow, u32 draw)
 
     tilemapBuffer[0] = value;
     tilemapBuffer[0x20] = value;
+}
+#endif
+
+#if defined(POKENAV_LIST_LOOPED_TASK_ERASE_CHECK_PAGE)
+u32 LoopedTask_EraseListForCheckPage(s32 state)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+
+    switch (state)
+    {
+    case 0:
+        ToggleMatchCallArrows(list, 1);
+        /* fall through */
+    case 1:
+        if (list->eraseIndex != list->windowState.selectedIndexOffset)
+            EraseListEntry(&list->listWindow, list->eraseIndex, 1);
+
+        list->eraseIndex++;
+        return POKENAV_LT_INC_AND_PAUSE;
+    case 2:
+        if (!IsDma3ManagerBusyWithBgCopy())
+        {
+            if (list->eraseIndex != list->windowState.entriesOnscreen)
+                return POKENAV_LT_SET_STATE(1);
+
+            if (list->windowState.selectedIndexOffset != 0)
+            {
+                EraseListEntry(
+                    &list->listWindow,
+                    list->eraseIndex,
+                    list->windowState.selectedIndexOffset);
+            }
+
+            return POKENAV_LT_INC_AND_PAUSE;
+        }
+        return POKENAV_LT_PAUSE;
+    case 3:
+        if (!IsDma3ManagerBusyWithBgCopy())
+        {
+            if (list->windowState.selectedIndexOffset != 0)
+            {
+                MatchCall_MoveWindow(
+                    list->windowState.selectedIndexOffset,
+                    0);
+                return POKENAV_LT_INC_AND_PAUSE;
+            }
+            return POKENAV_LT_FINISH;
+        }
+        return POKENAV_LT_PAUSE;
+    case 4:
+        if (PokenavList_IsMoveWindowTaskActive())
+            return POKENAV_LT_PAUSE;
+
+        list->windowState.selectedIndexOffset = 0;
+        return POKENAV_LT_FINISH;
+    }
+
+    return POKENAV_LT_FINISH;
+}
+#endif
+
+#if defined(POKENAV_LIST_LOOPED_TASK_PRINT_CHECK_PAGE)
+u32 LoopedTask_PrintCheckPageInfo(s32 state)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+
+    if (IsDma3ManagerBusyWithBgCopy())
+        return POKENAV_LT_PAUSE;
+
+    switch (state)
+    {
+    case 0:
+        PrintCheckPageTrainerName(&list->windowState, list);
+        break;
+    case 1:
+        PrintMatchCallFieldNames(list, 0);
+        break;
+    case 2:
+        PrintMatchCallFlavorText(
+            &list->windowState,
+            list,
+            POKENAV_CHECK_PAGE_STRATEGY);
+        break;
+    case 3:
+        PrintMatchCallFieldNames(list, 1);
+        break;
+    case 4:
+        PrintMatchCallFlavorText(
+            &list->windowState,
+            list,
+            POKENAV_CHECK_PAGE_POKEMON);
+        break;
+    case 5:
+        PrintMatchCallFieldNames(list, 2);
+        break;
+    case 6:
+        PrintMatchCallFlavorText(
+            &list->windowState,
+            list,
+            POKENAV_CHECK_PAGE_INTRO_1);
+        break;
+    case 7:
+        PrintMatchCallFlavorText(
+            &list->windowState,
+            list,
+            POKENAV_CHECK_PAGE_INTRO_2);
+        break;
+    default:
+        return POKENAV_LT_FINISH;
+    }
+
+    return POKENAV_LT_INC_AND_PAUSE;
+}
+#endif
+
+#if defined(POKENAV_LIST_LOOPED_TASK_RESHOW_CHECK_PAGE)
+u32 LoopedTask_ReshowListFromCheckPage(s32 state)
+{
+    struct PokenavList *list;
+    struct PokenavList *listAlias;
+    struct PokenavListWindowState *windowState;
+
+    if (IsDma3ManagerBusyWithBgCopy())
+        return POKENAV_LT_PAUSE;
+
+    list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+    windowState = &list->windowState;
+    listAlias = list;
+
+    switch (state)
+    {
+    case 0:
+        PrintMatchCallListTrainerName(windowState, listAlias);
+        return POKENAV_LT_INC_AND_PAUSE;
+    case 1:
+        if (++list->eraseIndex < list->windowState.entriesOnscreen)
+        {
+            EraseListEntry(
+                &listAlias->listWindow,
+                list->eraseIndex,
+                1);
+            return POKENAV_LT_PAUSE;
+        }
+
+        list->eraseIndex = 0;
+
+        if (windowState->listLength <= windowState->entriesOnscreen)
+        {
+            if (windowState->windowTopIndex != 0)
+            {
+                s32 entries = windowState->windowTopIndex;
+
+                EraseListEntry(
+                    &listAlias->listWindow,
+                    -entries,
+                    entries);
+                windowState->selectedIndexOffset = entries;
+                list->eraseIndex = -entries;
+                return POKENAV_LT_INC_AND_PAUSE;
+            }
+        }
+        else
+        {
+            if (windowState->windowTopIndex + windowState->entriesOnscreen
+                > windowState->listLength)
+            {
+                s32 entries =
+                    windowState->windowTopIndex
+                    + windowState->entriesOnscreen
+                    - windowState->listLength;
+
+                EraseListEntry(
+                    &listAlias->listWindow,
+                    -entries,
+                    entries);
+                windowState->selectedIndexOffset = entries;
+                list->eraseIndex = -entries;
+                return POKENAV_LT_INC_AND_PAUSE;
+            }
+        }
+
+        return POKENAV_LT_SET_STATE(4);
+    case 2:
+        MatchCall_MoveWindow(list->eraseIndex, 0);
+        return POKENAV_LT_INC_AND_PAUSE;
+    case 3:
+        if (!PokenavList_IsMoveWindowTaskActive())
+        {
+            list->eraseIndex = 0;
+            return POKENAV_LT_INC_AND_CONTINUE;
+        }
+        return POKENAV_LT_PAUSE;
+    case 4:
+        PrintListItems(
+            windowState->listPtr,
+            windowState->windowTopIndex + list->eraseIndex,
+            1,
+            windowState->listItemSize,
+            list->eraseIndex,
+            list);
+        return POKENAV_LT_INC_AND_PAUSE;
+    case 5:
+        if (IsPrintListItemsTaskActive())
+            return POKENAV_LT_PAUSE;
+
+        if (++list->eraseIndex >= windowState->listLength
+            || list->eraseIndex >= windowState->entriesOnscreen)
+        {
+            return POKENAV_LT_INC_AND_CONTINUE;
+        }
+
+        return POKENAV_LT_SET_STATE(4);
+    case 6:
+        ToggleMatchCallArrows(listAlias, 0);
+        return POKENAV_LT_FINISH;
+    }
+
+    return POKENAV_LT_FINISH;
 }
 #endif

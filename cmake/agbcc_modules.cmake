@@ -4030,3 +4030,16 @@ add_agbcc_module(POKENAV_LIST_ERASE_LIST_ENTRY pokenav_list_erase_list_entry
 add_agbcc_module(POKENAV_LIST_SET_LIST_MARGIN_TILE pokenav_list_set_list_margin_tile
     SOURCE pokenav_list
     DEFINES POKENAV_LIST_SET_LIST_MARGIN_TILE)
+
+# pokenav_list check-page transition state machine
+add_agbcc_module(POKENAV_LIST_LOOPED_TASK_ERASE_CHECK_PAGE pokenav_list_looped_task_erase_check_page
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_LOOPED_TASK_ERASE_CHECK_PAGE)
+
+add_agbcc_module(POKENAV_LIST_LOOPED_TASK_PRINT_CHECK_PAGE pokenav_list_looped_task_print_check_page
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_LOOPED_TASK_PRINT_CHECK_PAGE)
+
+add_agbcc_module(POKENAV_LIST_LOOPED_TASK_RESHOW_CHECK_PAGE pokenav_list_looped_task_reshow_check_page
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_LOOPED_TASK_RESHOW_CHECK_PAGE)
