@@ -1279,18 +1279,3 @@ MakeObjectTemplateFromEventObjectGraphicsInfoWithCallbackIndex:
 	.align 2, 0
 _0808D6BC: .4byte sMovementTypeCallbacks
 	thumb_func_end MakeObjectTemplateFromEventObjectGraphicsInfoWithCallbackIndex
-
-	thumb_func_start MakeSpriteTemplateFromObjectEventTemplate
-MakeSpriteTemplateFromObjectEventTemplate:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	adds r3, r2, #0
-	ldrb r0, [r4, #1]
-	ldrb r1, [r4, #9]
-	adds r2, r5, #0
-	bl MakeObjectTemplateFromEventObjectGraphicsInfoWithCallbackIndex
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	thumb_func_end MakeSpriteTemplateFromObjectEventTemplate

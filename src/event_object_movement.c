@@ -14748,6 +14748,51 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_MAKE_SPRITE_TEMPLATE_FROM_OBJECT_EVENT_TEMPLATE)
+typedef unsigned char u8;
+
+struct SpriteTemplateCompat
+{
+    unsigned short tileTag;
+    unsigned short paletteTag;
+    const void *oam;
+    const void *anims;
+    const void *images;
+    const void *affineAnims;
+    void (*callback)(void *);
+};
+
+struct ObjectEventTemplateCompat
+{
+    u8 localId;
+    u8 graphicsId;
+    u8 kind;
+    u8 padding03;
+    short x;
+    short y;
+    u8 elevation;
+    u8 movementType;
+};
+
+extern void MakeObjectTemplateFromEventObjectGraphicsInfoWithCallbackIndex(
+    unsigned short graphicsId,
+    unsigned short movementType,
+    struct SpriteTemplateCompat *spriteTemplate,
+    const void **subspriteTables);
+
+void MakeSpriteTemplateFromObjectEventTemplate(
+    const struct ObjectEventTemplateCompat *objectEventTemplate,
+    struct SpriteTemplateCompat *spriteTemplate,
+    const void **subspriteTables)
+{
+    MakeObjectTemplateFromEventObjectGraphicsInfoWithCallbackIndex(
+        objectEventTemplate->graphicsId,
+        objectEventTemplate->movementType,
+        spriteTemplate,
+        subspriteTables);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_MAKE_SPRITE_TEMPLATE_FROM_OBJECT_EVENT_TEMPLATE */
+
 #if defined(EVENT_OBJECT_MOVEMENT_ADD_PSEUDO_EVENT_OBJECT)
 typedef signed char s8;
 typedef unsigned char u8;
