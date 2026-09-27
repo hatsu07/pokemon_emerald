@@ -14748,6 +14748,49 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT_IF_OUTSIDE_VIEW)
+typedef signed short s16;
+typedef unsigned char u8;
+
+struct Coords16Compat
+{
+    s16 x;
+    s16 y;
+};
+
+struct SaveBlock1Compat
+{
+    struct Coords16Compat pos;
+};
+
+extern struct SaveBlock1Compat *gSaveBlock1Ptr;
+
+struct ObjectEventCompat
+{
+    u8 pad00[0x0C];
+    struct Coords16Compat initialCoords;
+    struct Coords16Compat currentCoords;
+};
+
+extern void RemoveEventObject(struct ObjectEventCompat *objectEvent);
+
+void RemoveEventObjectIfOutsideView(struct ObjectEventCompat *objectEvent)
+{
+    s16 left = gSaveBlock1Ptr->pos.x - 2;
+    s16 right = gSaveBlock1Ptr->pos.x + 17;
+    s16 top = gSaveBlock1Ptr->pos.y;
+    s16 bottom = gSaveBlock1Ptr->pos.y + 16;
+
+    if (objectEvent->currentCoords.x >= left && objectEvent->currentCoords.x <= right
+     && objectEvent->currentCoords.y >= top && objectEvent->currentCoords.y <= bottom)
+        return;
+    if (objectEvent->initialCoords.x >= left && objectEvent->initialCoords.x <= right
+     && objectEvent->initialCoords.y >= top && objectEvent->initialCoords.y <= bottom)
+        return;
+    RemoveEventObject(objectEvent);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT_IF_OUTSIDE_VIEW */
+
 #if defined(EVENT_OBJECT_MOVEMENT_SPAWN_OBJECT_EVENTS_ON_RETURN_TO_FIELD)
 typedef unsigned char u8;
 typedef signed short s16;
