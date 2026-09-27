@@ -383,3 +383,56 @@ void MatchCall_BufferCallMessageTextByRematchTeam(const struct MatchCallTextData
     }
 }
 #endif
+
+typedef u32 (*MatchCallGetRematchTableIdxFunc)(void *matchCall);
+extern MatchCallGetRematchTableIdxFunc const sMatchCall_GetRematchTableIdxFunctions[];
+
+#if defined(POKENAV_MATCH_CALL_GET_REMATCH_IDX)
+u32 MatchCall_GetRematchTableIdx(u32 idx)
+{
+    void *matchCall;
+    u32 i;
+
+    if (idx >= MATCH_CALL_HEADER_COUNT)
+        return REMATCH_TABLE_ENTRIES;
+
+    matchCall = sMatchCallHeaders[idx];
+    i = MatchCallGetFunctionIndex(matchCall);
+    return sMatchCall_GetRematchTableIdxFunctions[i](matchCall);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_REMATCH_IDX_TYPE0)
+u32 MatchCall_GetRematchTableIdx_Type0(void *matchCall)
+{
+    return REMATCH_TABLE_ENTRIES;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_REMATCH_IDX_TYPE1)
+u32 MatchCall_GetRematchTableIdx_Type1(struct MatchCallMessageTrainer *matchCall)
+{
+    return matchCall->rematchTableIdx;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_REMATCH_IDX_TYPE2)
+u32 MatchCall_GetRematchTableIdx_Type2(struct MatchCallMessageTrainer *matchCall)
+{
+    return matchCall->rematchTableIdx;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_REMATCH_IDX_TYPE4)
+u32 MatchCall_GetRematchTableIdx_Type4(void *matchCall)
+{
+    return REMATCH_TABLE_ENTRIES;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_REMATCH_IDX_TYPE3)
+u32 MatchCall_GetRematchTableIdx_Type3(void *matchCall)
+{
+    return REMATCH_TABLE_ENTRIES;
+}
+#endif

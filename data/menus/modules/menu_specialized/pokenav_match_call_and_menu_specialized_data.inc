@@ -55,11 +55,11 @@ sMatchCall_HasCheckPageFunctions: @ 0x085F7A44
 	.4byte MatchCall_IsRematchable_Type0
     .globl sMatchCall_GetRematchTableIdxFunctions
 sMatchCall_GetRematchTableIdxFunctions: @ 0x085F7A58
-	.4byte MatchCall_GetRematchTableIdx_Type3
+	.4byte MatchCall_GetRematchTableIdx_Type0
 	.4byte MatchCall_GetRematchTableIdx_Type1
 	.4byte MatchCall_GetRematchTableIdx_Type2
 	.4byte MatchCall_GetRematchTableIdx_Type4
-	.4byte MatchCall_GetRematchTableIdx_Type0
+	.4byte MatchCall_GetRematchTableIdx_Type3
     .globl sMatchCall_GetMessageFunctions
 sMatchCall_GetMessageFunctions: @ 0x085F7A6C
 	.4byte MatchCall_GetMessage_Type0
