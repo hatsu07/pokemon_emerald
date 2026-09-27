@@ -206,3 +206,180 @@ void MatchCall_GetNameAndDescByRematchIdx(u32 idx, const u8 **desc, const u8 **n
     *name = trainer + 4;
 }
 #endif
+
+#define MATCH_CALL_TYPE_LEADER 5
+#define MATCH_CALL_ALWAYS_AVAILABLE 0xFFFF
+#define MATCH_CALL_NO_FLAG_TO_SET 0xFFFF
+#define MATCH_CALL_REMATCH_START 0xFFFE
+#define MATCH_CALL_FLAG_SYS_GAME_CLEAR 0x0864
+#define SAVE_BLOCK1_TRAINER_REMATCHES_OFFSET 0x09CA
+
+struct MatchCallTextData
+{
+    const u8 *text;
+    u16 availabilityFlag;
+    u16 flagToSetOnCompletion;
+};
+
+struct MatchCallMessageSimple
+{
+    u8 pad[0x0C];
+    const struct MatchCallTextData *textData;
+};
+
+struct MatchCallMessageTrainer
+{
+    u8 type;
+    u8 pad1[3];
+    u16 rematchTableIdx;
+    u8 pad6[10];
+    const struct MatchCallTextData *textData;
+};
+
+struct SaveBlock1MatchCallCompat
+{
+    u8 pad[SAVE_BLOCK1_TRAINER_REMATCHES_OFFSET];
+    u8 trainerRematches[1];
+};
+
+typedef void (*MatchCallGetMessageFunc)(void *matchCall, u8 *dest);
+
+extern MatchCallGetMessageFunc const sMatchCall_GetMessageFunctions[];
+extern void BufferPokedexRatingForMatchCall(u8 *dest);
+extern u8 *StringExpandPlaceholders(u8 *dest, const u8 *src);
+extern struct SaveBlock1MatchCallCompat *gSaveBlock1Ptr;
+extern u16 CountBattledRematchTeams(u16 rematchIdx);
+
+void MatchCall_BufferCallMessageText(const struct MatchCallTextData *textData, u8 *dest);
+void MatchCall_BufferCallMessageTextByRematchTeam(const struct MatchCallTextData *textData, u16 rematchIdx, u8 *dest);
+
+typedef char MatchCallTextDataSize[
+    (sizeof(struct MatchCallTextData) == 0x08) ? 1 : -1];
+typedef char MatchCallMessageSimpleTextOffset[
+    ((u32)&((struct MatchCallMessageSimple *)0)->textData == 0x0C) ? 1 : -1];
+typedef char MatchCallMessageTrainerRematchOffset[
+    ((u32)&((struct MatchCallMessageTrainer *)0)->rematchTableIdx == 0x04) ? 1 : -1];
+typedef char MatchCallMessageTrainerTextOffset[
+    ((u32)&((struct MatchCallMessageTrainer *)0)->textData == 0x10) ? 1 : -1];
+typedef char SaveBlock1MatchCallCompatTrainerRematchesOffset[
+    ((u32)&((struct SaveBlock1MatchCallCompat *)0)->trainerRematches
+        == SAVE_BLOCK1_TRAINER_REMATCHES_OFFSET) ? 1 : -1];
+
+#if defined(POKENAV_MATCH_CALL_GET_MESSAGE)
+void MatchCall_GetMessage(u32 idx, u8 *dest)
+{
+    void *matchCall;
+    u32 i;
+
+    if (idx >= MATCH_CALL_HEADER_COUNT)
+        return;
+
+    matchCall = sMatchCallHeaders[idx];
+    i = MatchCallGetFunctionIndex(matchCall);
+    sMatchCall_GetMessageFunctions[i](matchCall, dest);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_MESSAGE_TYPE0)
+void MatchCall_GetMessage_Type0(struct MatchCallMessageSimple *matchCall, u8 *dest)
+{
+    MatchCall_BufferCallMessageText(matchCall->textData, dest);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_MESSAGE_TYPE1)
+void MatchCall_GetMessage_Type1(struct MatchCallMessageTrainer *matchCall, u8 *dest)
+{
+    if (matchCall->type != MATCH_CALL_TYPE_LEADER)
+        MatchCall_BufferCallMessageText(matchCall->textData, dest);
+    else
+        MatchCall_BufferCallMessageTextByRematchTeam(matchCall->textData, matchCall->rematchTableIdx, dest);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_MESSAGE_TYPE2)
+void MatchCall_GetMessage_Type2(struct MatchCallMessageSimple *matchCall, u8 *dest)
+{
+    MatchCall_BufferCallMessageText(matchCall->textData, dest);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_MESSAGE_TYPE4)
+void MatchCall_GetMessage_Type4(struct MatchCallMessageSimple *matchCall, u8 *dest)
+{
+    MatchCall_BufferCallMessageText(matchCall->textData, dest);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_GET_MESSAGE_TYPE3)
+void MatchCall_GetMessage_Type3(void *matchCall, u8 *dest)
+{
+    BufferPokedexRatingForMatchCall(dest);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_BUFFER_MESSAGE_TEXT)
+void MatchCall_BufferCallMessageText(const struct MatchCallTextData *textData, u8 *dest)
+{
+    u32 i;
+
+    for (i = 0; textData[i].text != 0; i++)
+    {
+        if (textData[i].availabilityFlag != MATCH_CALL_ALWAYS_AVAILABLE
+            && !FlagGet(textData[i].availabilityFlag))
+            break;
+    }
+
+    if (i)
+        i--;
+
+    if (textData[i].flagToSetOnCompletion != MATCH_CALL_NO_FLAG_TO_SET)
+        FlagSet(textData[i].flagToSetOnCompletion);
+
+    StringExpandPlaceholders(dest, textData[i].text);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_BUFFER_MESSAGE_REMATCH)
+void MatchCall_BufferCallMessageTextByRematchTeam(const struct MatchCallTextData *textData, u16 rematchIdx, u8 *dest)
+{
+    u32 i;
+
+    for (i = 0; textData[i].text != 0; i++)
+    {
+        if (textData[i].availabilityFlag == MATCH_CALL_REMATCH_START)
+            break;
+        if (textData[i].availabilityFlag != MATCH_CALL_ALWAYS_AVAILABLE
+            && !FlagGet(textData[i].availabilityFlag))
+            break;
+    }
+
+    if (textData[i].availabilityFlag != MATCH_CALL_REMATCH_START)
+    {
+        if (i)
+            i--;
+
+        if (textData[i].flagToSetOnCompletion != MATCH_CALL_NO_FLAG_TO_SET)
+            FlagSet(textData[i].flagToSetOnCompletion);
+
+        StringExpandPlaceholders(dest, textData[i].text);
+    }
+    else
+    {
+        if (FlagGet(MATCH_CALL_FLAG_SYS_GAME_CLEAR))
+        {
+            do
+            {
+                if (gSaveBlock1Ptr->trainerRematches[rematchIdx])
+                    i += 2;
+                else if (CountBattledRematchTeams(rematchIdx) >= 2)
+                    i += 3;
+                else
+                    i++;
+            } while (0);
+        }
+
+        StringExpandPlaceholders(dest, textData[i].text);
+    }
+}
+#endif

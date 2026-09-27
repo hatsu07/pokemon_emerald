@@ -3661,3 +3661,36 @@ add_agbcc_module(POKENAV_MATCH_CALL_GET_NAME_DESC_TYPE0 pokenav_match_call_get_n
 add_agbcc_module(POKENAV_MATCH_CALL_GET_NAME_DESC_BY_REMATCH_IDX pokenav_match_call_get_name_desc_by_rematch_idx
     SOURCE pokenav_match_call_data
     DEFINES POKENAV_MATCH_CALL_GET_NAME_DESC_BY_REMATCH_IDX)
+
+# pokenav_match_call_data message helpers
+add_agbcc_module(POKENAV_MATCH_CALL_GET_MESSAGE pokenav_match_call_get_message
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_GET_MESSAGE)
+
+add_agbcc_module(POKENAV_MATCH_CALL_GET_MESSAGE_TYPE0 pokenav_match_call_get_message_type0
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_GET_MESSAGE_TYPE0)
+
+add_agbcc_module(POKENAV_MATCH_CALL_GET_MESSAGE_TYPE1 pokenav_match_call_get_message_type1
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_GET_MESSAGE_TYPE1)
+
+add_agbcc_module(POKENAV_MATCH_CALL_GET_MESSAGE_TYPE2 pokenav_match_call_get_message_type2
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_GET_MESSAGE_TYPE2)
+
+add_agbcc_module(POKENAV_MATCH_CALL_GET_MESSAGE_TYPE4 pokenav_match_call_get_message_type4
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_GET_MESSAGE_TYPE4)
+
+add_agbcc_module(POKENAV_MATCH_CALL_GET_MESSAGE_TYPE3 pokenav_match_call_get_message_type3
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_GET_MESSAGE_TYPE3)
+
+add_agbcc_module(POKENAV_MATCH_CALL_BUFFER_MESSAGE_TEXT pokenav_match_call_buffer_message_text
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_BUFFER_MESSAGE_TEXT)
+
+add_agbcc_module(POKENAV_MATCH_CALL_BUFFER_MESSAGE_REMATCH pokenav_match_call_buffer_message_rematch
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_BUFFER_MESSAGE_REMATCH)
