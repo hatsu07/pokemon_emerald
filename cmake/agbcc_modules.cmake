@@ -187,6 +187,11 @@ add_custom_target(metatile_behavior_candidate DEPENDS "${METATILE_BEHAVIOR_CANDI
 add_agbcc_module(RESET_RTC_SCREEN_CANDIDATE reset_rtc_screen NO_APPEND)
 add_custom_target(reset_rtc_screen_candidate DEPENDS "${RESET_RTC_SCREEN_CANDIDATE_C_OBJECT}")
 
+# Prospective canonical region map owner. Raw linker placement remains active
+# until the full owner has static proof.
+add_agbcc_module(REGION_MAP_CANDIDATE region_map NO_APPEND)
+add_custom_target(region_map_candidate DEPENDS "${REGION_MAP_CANDIDATE_C_OBJECT}")
+
 set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS

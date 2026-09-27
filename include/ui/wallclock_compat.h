@@ -26,17 +26,29 @@ struct MainWallClockCompat {
     u16 heldKeys;
     u16 newKeys;
     u16 newAndRepeatedKeys;
+    u8 pad32[0x406];
+    u8 state;
 };
 
 struct SaveBlock2ResetRtcCompat {
-    u8 pad00[0xA0];
+    u8 pad00[8];
+    u8 playerGender;
+    u8 pad09[0x97];
     struct Time lastBerryTreeUpdate;
 };
 
 /* Raw wallclock data proves BgTemplate[3] occupies 0x0C bytes and
- * WindowTemplate[3] occupies 0x18 bytes.  These fields are opaque here. */
+ * WindowTemplate[3] occupies 0x18 bytes.  Region-map's three raw template
+ * words (0x000001F0, 0x000011ED, 0x00002DCA) additionally prove the first
+ * 16-bit field packing used by its source. */
 struct BgTemplate {
-    u32 raw;
+    u16 bg:2;
+    u16 charBaseIndex:2;
+    u16 mapBaseIndex:5;
+    u16 screenSize:2;
+    u16 paletteMode:1;
+    u16 priority:2;
+    u16 baseTile;
 };
 
 struct WindowTemplate {
@@ -107,7 +119,7 @@ void RunTasks(void);
 void AnimateSprites(void);
 void BuildOamBuffer(void);
 void do_scheduled_bg_tilemap_copies_to_vram(void);
-void UpdatePaletteFade(void);
+bool8 UpdatePaletteFade(void);
 void DrawStdFrameWithCustomTileAndPalette(u8 windowId, bool8 copyToVram, u16 tileStart, u8 paletteNum);
 void CreateYesNoMenu(const struct WindowTemplate *template,
                      u8 windowId, u8 x, u8 y,
@@ -234,6 +246,7 @@ typedef char WallClockCompat_MainSavedCallback[((u32)&((struct MainWallClockComp
 typedef char WallClockCompat_MainHeldKeys[((u32)&((struct MainWallClockCompat *)0)->heldKeys == 0x2C) ? 1 : -1];
 typedef char WallClockCompat_MainNewKeys[((u32)&((struct MainWallClockCompat *)0)->newKeys == 0x2E) ? 1 : -1];
 typedef char WallClockCompat_MainRepeatKeys[((u32)&((struct MainWallClockCompat *)0)->newAndRepeatedKeys == 0x30) ? 1 : -1];
+typedef char WallClockCompat_MainState[((u32)&((struct MainWallClockCompat *)0)->state == 0x438) ? 1 : -1];
 typedef char WallClockCompat_ResetRtcLastUpdate[((u32)&((struct SaveBlock2ResetRtcCompat *)0)->lastBerryTreeUpdate == 0xA0) ? 1 : -1];
 typedef char WallClockCompat_BgTemplateSize[(sizeof(struct BgTemplate) == 4) ? 1 : -1];
 typedef char WallClockCompat_WindowTemplateSize[(sizeof(struct WindowTemplate) == 8) ? 1 : -1];
