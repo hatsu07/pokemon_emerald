@@ -14748,6 +14748,43 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_LOAD_SPECIAL_OBJECT_REFLECTION_PALETTE)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+#define OBJ_EVENT_PAL_TAG_NONE 0x11FF
+
+struct PairedPalettesCompat
+{
+    u16 tag;
+    const u16 *data;
+};
+
+extern u16 sCurrentSpecialObjectPaletteTag;
+extern const struct PairedPalettesCompat sSpecialObjectReflectionPaletteOverrides[];
+extern u8 sCurrentReflectionType;
+extern const u8 sObjectReflectionPaletteSlots[16];
+extern void PatchObjectPalette(u16 tag, u8 slot);
+
+void LoadSpecialObjectReflectionPalette(u16 tag, u8 slot)
+{
+    u8 i;
+
+    sCurrentSpecialObjectPaletteTag = tag;
+    PatchObjectPalette(tag, slot);
+    for (i = 0; sSpecialObjectReflectionPaletteOverrides[i].tag != OBJ_EVENT_PAL_TAG_NONE; i++)
+    {
+        if (sSpecialObjectReflectionPaletteOverrides[i].tag == tag)
+        {
+            PatchObjectPalette(
+                sSpecialObjectReflectionPaletteOverrides[i].data[sCurrentReflectionType],
+                sObjectReflectionPaletteSlots[slot]);
+            return;
+        }
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_LOAD_SPECIAL_OBJECT_REFLECTION_PALETTE */
+
 #if defined(EVENT_OBJECT_MOVEMENT_PATCH_OBJECT_PALETTE_WRAPPER)
 typedef unsigned char u8;
 typedef unsigned short u16;
