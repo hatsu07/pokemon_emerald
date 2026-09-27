@@ -419,3 +419,19 @@ u16 GetMatchCallMapSec(s32 index)
     return state->matchCallEntries[index].mapSec;
 }
 #endif
+
+#define TRAINER_REGISTERED_FLAGS_START_JP 0x015C
+
+#if defined(POKENAV_MATCH_CALL_LIST_NORMAL_TRAINER_HEADER)
+s32 GetNormalTrainerHeaderId(s32 index)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+
+    index += state->numSpecialTrainers;
+    if (index >= state->numRegistered)
+        return REMATCH_TABLE_ENTRIES;
+
+    return state->matchCallEntries[index].headerId;
+}
+#endif

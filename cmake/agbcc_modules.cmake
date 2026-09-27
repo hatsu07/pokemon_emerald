@@ -3894,3 +3894,8 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_GET_LIST pokenav_match_call_list_get_li
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_GET_MAPSEC pokenav_match_call_list_get_mapsec
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_GET_MAPSEC)
+
+# pokenav_match_call_list NormalTrainerHeader helpers
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_NORMAL_TRAINER_HEADER pokenav_match_call_list_normal_trainer_header
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_NORMAL_TRAINER_HEADER)

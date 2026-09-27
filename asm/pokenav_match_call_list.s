@@ -522,28 +522,3 @@ GetNumNormalTrainers:
 	pop {r1}
 	bx r1
 	thumb_func_end GetNumNormalTrainers
-
-	thumb_func_start GetNormalTrainerHeaderId
-GetNormalTrainerHeaderId:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #5
-	bl GetSubstructPtr
-	adds r1, r0, #0
-	ldrh r0, [r1, #0xc]
-	adds r4, r4, r0
-	ldrh r0, [r1, #0xa]
-	cmp r4, r0
-	bge _081CA636
-	lsls r0, r4, #2
-	adds r0, r1, r0
-	ldrh r0, [r0, #0x1e]
-	b _081CA638
-_081CA636:
-	movs r0, #0x4e
-_081CA638:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetNormalTrainerHeaderId
