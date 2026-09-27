@@ -3794,3 +3794,28 @@ add_agbcc_module(POKENAV_MATCH_CALL_MAPSEC_TYPE4 pokenav_match_call_mapsec_type4
 add_agbcc_module(POKENAV_MATCH_CALL_MAPSEC_TYPE3 pokenav_match_call_mapsec_type3
     SOURCE pokenav_match_call_data
     DEFINES POKENAV_MATCH_CALL_MAPSEC_TYPE3)
+
+# pokenav_match_call_data GetEnabled helpers
+add_agbcc_module(POKENAV_MATCH_CALL_ENABLED_DISPATCH pokenav_match_call_enabled_dispatch
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_ENABLED_DISPATCH)
+
+add_agbcc_module(POKENAV_MATCH_CALL_ENABLED_TYPE0 pokenav_match_call_enabled_type0
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_ENABLED_TYPE0)
+
+add_agbcc_module(POKENAV_MATCH_CALL_ENABLED_TYPE1 pokenav_match_call_enabled_type1
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_ENABLED_TYPE1)
+
+add_agbcc_module(POKENAV_MATCH_CALL_ENABLED_TYPE2 pokenav_match_call_enabled_type2
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_ENABLED_TYPE2)
+
+add_agbcc_module(POKENAV_MATCH_CALL_ENABLED_TYPE4 pokenav_match_call_enabled_type4
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_ENABLED_TYPE4)
+
+add_agbcc_module(POKENAV_MATCH_CALL_ENABLED_TYPE3 pokenav_match_call_enabled_type3
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_ENABLED_TYPE3)

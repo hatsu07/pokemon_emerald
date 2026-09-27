@@ -1,4 +1,5 @@
 #include "core/global.h"
+#include "save/saveblock2_player_gender.h"
 
 #define CHECK_PAGE_OVERRIDE_COUNT 4
 #define MATCH_CALL_HEADER_COUNT 21
@@ -640,5 +641,81 @@ u8 MatchCallGetMapSec_Type4(void *matchCall)
 u8 MatchCallGetMapSec_Type3(void *matchCall)
 {
     return MATCH_CALL_MAPSEC_NONE;
+}
+#endif
+
+struct MatchCallEnabledCommon
+{
+    u8 type;
+    u8 mapSecOrGender;
+    u16 flag;
+};
+
+typedef u32 (*MatchCallGetEnabledFunc)(void *matchCall);
+extern MatchCallGetEnabledFunc const sMatchCallGetEnabledFuncs[];
+extern struct SaveBlock2PlayerGender *gSaveBlock2Ptr;
+
+typedef char MatchCallEnabledCommonSecondByteOffset[
+    ((u32)&((struct MatchCallEnabledCommon *)0)->mapSecOrGender == 0x01) ? 1 : -1];
+typedef char MatchCallEnabledCommonFlagOffset[
+    ((u32)&((struct MatchCallEnabledCommon *)0)->flag == 0x02) ? 1 : -1];
+
+#if defined(POKENAV_MATCH_CALL_ENABLED_DISPATCH)
+u32 MatchCallFlagGetByIndex(u32 idx)
+{
+    void *matchCall;
+    u32 i;
+
+    if (idx >= MATCH_CALL_HEADER_COUNT)
+        return 0;
+
+    matchCall = sMatchCallHeaders[idx];
+    i = MatchCallGetFunctionIndex(matchCall);
+    return sMatchCallGetEnabledFuncs[i](matchCall);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_ENABLED_TYPE0)
+u32 MatchCallGetFlag_Type0(struct MatchCallEnabledCommon *matchCall)
+{
+    if (matchCall->flag == MATCH_CALL_ALWAYS_AVAILABLE)
+        return 1;
+    return FlagGet(matchCall->flag);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_ENABLED_TYPE1)
+u32 MatchCallGetFlag_Type1(struct MatchCallEnabledCommon *matchCall)
+{
+    if (matchCall->flag == MATCH_CALL_ALWAYS_AVAILABLE)
+        return 1;
+    return FlagGet(matchCall->flag);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_ENABLED_TYPE2)
+u32 MatchCallGetFlag_Type2(struct MatchCallEnabledCommon *matchCall)
+{
+    if (matchCall->flag == MATCH_CALL_ALWAYS_AVAILABLE)
+        return 1;
+    return FlagGet(matchCall->flag);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_ENABLED_TYPE4)
+u32 MatchCallGetFlag_Type4(struct MatchCallEnabledCommon *matchCall)
+{
+    if (matchCall->mapSecOrGender != gSaveBlock2Ptr->playerGender)
+        return 0;
+    if (matchCall->flag == MATCH_CALL_ALWAYS_AVAILABLE)
+        return 1;
+    return FlagGet(matchCall->flag);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_ENABLED_TYPE3)
+u32 MatchCallGetFlag_Type3(struct MatchCallEnabledCommon *matchCall)
+{
+    return FlagGet(matchCall->flag);
 }
 #endif
