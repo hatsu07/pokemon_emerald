@@ -5,6 +5,9 @@
 
 #define POKENAV_SUBSTRUCT_COUNT 19
 
+u32 CreateLoopedTask(u32 (*loopedTask)(s32), u32 priority);
+u32 IsLoopedTaskActive(u32 taskId);
+u32 FuncIsActiveLoopedTask(u32 (*func)(s32));
 void CB2_InitPokeNav(void);
 void OpenPokenavForTutorial(void);
 void InitKeys_(void);

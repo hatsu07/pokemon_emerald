@@ -26,6 +26,8 @@ struct PokenavTaskCompat
     s16 data[16];
 };
 
+typedef u32 (*LoopedTaskCompat)(s32 state);
+
 struct PokenavCallbacksCompat
 {
     u32 (*init)(void);
@@ -38,6 +40,12 @@ struct PokenavCallbacksCompat
 };
 
 extern struct PokenavResources *gPokenavResources;
+extern u8 gNextLoopedTaskId;
+extern u32 IsUpdateLinkStateCBActive(void);
+extern u32 Overworld_IsRecvQueueAtMax(void);
+extern void SetWordTaskArg(u8 taskId, u8 dataElem, u32 value);
+extern u32 GetWordTaskArg(u8 taskId, u8 dataElem);
+extern void DestroyTask(u8 taskId);
 extern u8 gPaletteFade[];
 extern struct PokenavTaskCompat gTasks[];
 extern struct PokemonCompat gPlayerParty[];
@@ -86,6 +94,13 @@ extern void TransferPlttBuffer(void);
 extern void LoadOam(void);
 extern void ProcessSpriteCopyRequests(void);
 
+typedef char PokenavTaskCompatSize[
+    (sizeof(struct PokenavTaskCompat) == 0x28) ? 1 : -1];
+typedef char PokenavTaskCompatIsActiveOffset[
+    ((u32)&((struct PokenavTaskCompat *)0)->isActive == 0x04) ? 1 : -1];
+typedef char PokenavTaskCompatDataOffset[
+    ((u32)&((struct PokenavTaskCompat *)0)->data == 0x08) ? 1 : -1];
+
 typedef char PokenavResourcesSize[
     (sizeof(struct PokenavResources) == 0x5C) ? 1 : -1];
 
@@ -97,6 +112,124 @@ typedef char PokenavHasAnyRibbonsOffset[
     ((u32)&((struct PokenavResources *)0)->hasAnyRibbons == 0x0C) ? 1 : -1];
 typedef char PokenavSubstructPtrsOffset[
     ((u32)&((struct PokenavResources *)0)->substructPtrs == 0x10) ? 1 : -1];
+
+void Task_RunLoopedTask(u8 taskId);
+void Task_RunLoopedTask_LinkMode(u8 taskId);
+
+#if defined(POKENAV_CREATE_LOOPED_TASK)
+u32 CreateLoopedTask(LoopedTaskCompat loopedTask, u32 priority)
+{
+    u16 taskId;
+
+    if (!IsUpdateLinkStateCBActive())
+        taskId = CreateTask(Task_RunLoopedTask, priority);
+    else
+        taskId = CreateTask(Task_RunLoopedTask_LinkMode, priority);
+
+    SetWordTaskArg(taskId, 1, (u32)loopedTask);
+
+    gTasks[taskId].data[3] = gNextLoopedTaskId;
+    return taskId | (gNextLoopedTaskId++ << 16);
+}
+#endif
+
+#if defined(POKENAV_IS_LOOPED_TASK_ACTIVE)
+u32 IsLoopedTaskActive(u32 taskId)
+{
+    u32 primaryId = taskId & 0xFFFF;
+    u32 secondaryId = taskId >> 16;
+
+    if (gTasks[primaryId].isActive
+        && (gTasks[primaryId].func == Task_RunLoopedTask
+            || gTasks[primaryId].func == Task_RunLoopedTask_LinkMode)
+        && gTasks[primaryId].data[3] == secondaryId)
+        return 1;
+    else
+        return 0;
+}
+#endif
+
+#if defined(POKENAV_FUNC_IS_ACTIVE_LOOPED_TASK)
+u32 FuncIsActiveLoopedTask(LoopedTaskCompat func)
+{
+    s32 i;
+
+    for (i = 0; i < 16; i++)
+    {
+        if (gTasks[i].isActive
+            && (gTasks[i].func == Task_RunLoopedTask
+                || gTasks[i].func == Task_RunLoopedTask_LinkMode)
+            && (LoopedTaskCompat)GetWordTaskArg(i, 1) == func)
+            return 1;
+    }
+    return 0;
+}
+#endif
+
+#if defined(POKENAV_TASK_RUN_LOOPED_TASK)
+void Task_RunLoopedTask(u8 taskId)
+{
+    LoopedTaskCompat loopedTask = (LoopedTaskCompat)GetWordTaskArg(taskId, 1);
+    s16 *state = &gTasks[taskId].data[0];
+    u32 exitLoop = 0;
+
+    while (!exitLoop)
+    {
+        u32 action = loopedTask(*state);
+        switch (action)
+        {
+        case 1:
+            (*state)++;
+            break;
+        case 0:
+            (*state)++;
+            return;
+        case 4:
+            DestroyTask(taskId);
+            return;
+        default:
+            *state = action - 5;
+            break;
+        case 3:
+            break;
+        case 2:
+            return;
+        }
+    }
+}
+#endif
+
+#if defined(POKENAV_TASK_RUN_LOOPED_TASK_LINK)
+void Task_RunLoopedTask_LinkMode(u8 taskId)
+{
+    LoopedTaskCompat task;
+    s16 *state;
+    u32 action;
+
+    if (Overworld_IsRecvQueueAtMax())
+        return;
+
+    task = (LoopedTaskCompat)GetWordTaskArg(taskId, 1);
+    state = &gTasks[taskId].data[0];
+    action = task(*state);
+    switch (action)
+    {
+    case 0:
+    case 1:
+        (*state)++;
+        break;
+    case 4:
+        DestroyTask(taskId);
+        break;
+    default:
+        *state = action - 5;
+        break;
+    case 2:
+    case 3:
+        break;
+    }
+}
+#endif
 
 #if defined(POKENAV_INIT_STANDARD)
 void CB2_InitPokeNav(void)

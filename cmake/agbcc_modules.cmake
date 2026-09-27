@@ -3594,3 +3594,24 @@ add_agbcc_module(POKENAV_OPEN_TUTORIAL pokenav_open_tutorial
 add_agbcc_module(POKENAV_INIT_TUTORIAL pokenav_init_tutorial
     SOURCE pokenav
     DEFINES POKENAV_INIT_TUTORIAL)
+
+# pokenav looped task core
+add_agbcc_module(POKENAV_CREATE_LOOPED_TASK pokenav_create_looped_task
+    SOURCE pokenav
+    DEFINES POKENAV_CREATE_LOOPED_TASK)
+
+add_agbcc_module(POKENAV_IS_LOOPED_TASK_ACTIVE pokenav_is_looped_task_active
+    SOURCE pokenav
+    DEFINES POKENAV_IS_LOOPED_TASK_ACTIVE)
+
+add_agbcc_module(POKENAV_FUNC_IS_ACTIVE_LOOPED_TASK pokenav_func_is_active_looped_task
+    SOURCE pokenav
+    DEFINES POKENAV_FUNC_IS_ACTIVE_LOOPED_TASK)
+
+add_agbcc_module(POKENAV_TASK_RUN_LOOPED_TASK pokenav_task_run_looped_task
+    SOURCE pokenav
+    DEFINES POKENAV_TASK_RUN_LOOPED_TASK)
+
+add_agbcc_module(POKENAV_TASK_RUN_LOOPED_TASK_LINK pokenav_task_run_looped_task_link
+    SOURCE pokenav
+    DEFINES POKENAV_TASK_RUN_LOOPED_TASK_LINK)
