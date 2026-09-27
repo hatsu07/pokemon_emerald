@@ -162,3 +162,56 @@ u32 ShouldDoNearbyMessage(void)
 }
 #endif
 
+#if defined(POKENAV_MATCH_CALL_LIST_GET_MATCH_TABLE_MAP_SECTION_ID)
+u8 GetMatchTableMapSectionId(s32 rematchIndex)
+{
+    s32 mapGroup = gRematchTable[rematchIndex].mapGroup;
+    s32 mapNum = gRematchTable[rematchIndex].mapNum;
+
+    return Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)
+        ->regionMapSectionId;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_NEXT_CHECK_PAGE_DOWN)
+s32 GetIndexDeltaOfNextCheckPageDown(s32 index)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+    s32 count = 1;
+
+    while (++index < state->numRegistered)
+    {
+        if (!state->matchCallEntries[index].isSpecialTrainer)
+            return count;
+        if (MatchCall_HasCheckPage(state->matchCallEntries[index].headerId))
+            return count;
+
+        count++;
+    }
+
+    return 0;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_NEXT_CHECK_PAGE_UP)
+s32 GetIndexDeltaOfNextCheckPageUp(s32 index)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+    s32 count = -1;
+
+    while (--index >= 0)
+    {
+        if (!state->matchCallEntries[index].isSpecialTrainer)
+            return count;
+        if (MatchCall_HasCheckPage(state->matchCallEntries[index].headerId))
+            return count;
+
+        count--;
+    }
+
+    return 0;
+}
+#endif
+

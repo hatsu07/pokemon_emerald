@@ -3841,3 +3841,16 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_HAS_REMATCH_ENTRY pokenav_match_call_li
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_SHOULD_DO_NEARBY_MESSAGE pokenav_match_call_list_should_do_nearby_message
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_SHOULD_DO_NEARBY_MESSAGE)
+
+# pokenav_match_call_list CheckPageNavigation helpers
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_GET_MATCH_TABLE_MAP_SECTION_ID pokenav_match_call_list_get_match_table_map_section_id
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_GET_MATCH_TABLE_MAP_SECTION_ID)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_NEXT_CHECK_PAGE_DOWN pokenav_match_call_list_next_check_page_down
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_NEXT_CHECK_PAGE_DOWN)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_NEXT_CHECK_PAGE_UP pokenav_match_call_list_next_check_page_up
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_NEXT_CHECK_PAGE_UP)
