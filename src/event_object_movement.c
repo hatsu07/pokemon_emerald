@@ -14748,6 +14748,122 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_GET_BERRY_TREE_GRAPHICS)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+#define BERRY_STAGE_NO_BERRY_LOCAL 0
+#define LAST_BERRY_TYPE_LOCAL 43
+
+struct ObjectEventCompat
+{
+    u32 active:1;
+    u32 singleMovementActive:1;
+    u32 triggerGroundEffectsOnMove:1;
+    u32 triggerGroundEffectsOnStop:1;
+    u32 disableCoveringGroundEffects:1;
+    u32 landingJump:1;
+    u32 heldMovementActive:1;
+    u32 heldMovementFinished:1;
+    u32 frozen:1;
+    u32 facingDirectionLocked:1;
+    u32 disableAnim:1;
+    u32 enableAnim:1;
+    u32 inanimate:1;
+    u32 invisible:1;
+    u32 offScreen:1;
+    u32 trackedByCamera:1;
+    u32 isPlayer:1;
+    u32 hasReflection:1;
+    u32 inShortGrass:1;
+    u32 inShallowFlowingWater:1;
+    u32 inSandPile:1;
+    u32 inHotSprings:1;
+    u32 hasShadow:1;
+    u32 spriteAnimPausedBackup:1;
+    u32 spriteAffineAnimPausedBackup:1;
+    u32 disableJumpLandingGroundEffect:1;
+    u32 fixedPriority:1;
+    u32 hideReflection:1;
+    u32 padding:4;
+    u8 rest04[0x19];
+    u8 trainerRange_berryTreeId;
+};
+
+struct OamDataCompat
+{
+    u32 y:8;
+    u32 affineMode:2;
+    u32 objMode:2;
+    u32 mosaic:1;
+    u32 bpp:1;
+    u32 shape:2;
+    u32 x:9;
+    u32 matrixNum:5;
+    u32 size:2;
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+struct SpriteFrameImageCompat
+{
+    const void *data;
+    u16 size;
+};
+
+struct SpriteCompat
+{
+    struct OamDataCompat oam;
+    u8 pad08[4];
+    const struct SpriteFrameImageCompat *images;
+    u8 pad10[0x2e];
+    u16 inUse:1;
+    u16 coordOffsetEnabled:1;
+    u16 invisible:1;
+    u16 flags_3:1;
+    u16 flags_4:1;
+    u16 flags_5:1;
+    u16 flags_6:1;
+    u16 flags_7:1;
+    u16 upperFlags:8;
+};
+
+extern u8 GetStageByBerryTreeId(u8 berryTreeId);
+extern u8 GetBerryTypeByBerryTreeId(u8 berryTreeId);
+extern void EventObjectSetGraphicsId(struct ObjectEventCompat *objectEvent, u8 graphicsId);
+extern void StartSpriteAnim(struct SpriteCompat *sprite, u8 animNum);
+extern const u8 *const gBerryTreeObjectEventGraphicsIdTablePointers[];
+extern const struct SpriteFrameImageCompat *const gBerryTreePicTablePointers[];
+extern const u8 *const gBerryTreePaletteSlotTablePointers[];
+
+void get_berry_tree_graphics(struct ObjectEventCompat *objectEvent, struct SpriteCompat *sprite)
+{
+    u8 berryStage;
+    u8 berryId;
+
+    objectEvent->invisible = 1;
+    sprite->invisible = 1;
+    berryStage = GetStageByBerryTreeId(objectEvent->trainerRange_berryTreeId);
+    if (berryStage != BERRY_STAGE_NO_BERRY_LOCAL)
+    {
+        objectEvent->invisible = 0;
+        sprite->invisible = 0;
+        berryId = GetBerryTypeByBerryTreeId(objectEvent->trainerRange_berryTreeId) - 1;
+        berryStage--;
+        if (berryId > LAST_BERRY_TYPE_LOCAL)
+            berryId = 0;
+
+        EventObjectSetGraphicsId(objectEvent, gBerryTreeObjectEventGraphicsIdTablePointers[berryId][berryStage]);
+        sprite->images = gBerryTreePicTablePointers[berryId];
+        sprite->oam.paletteNum = gBerryTreePaletteSlotTablePointers[berryId][berryStage];
+        StartSpriteAnim(sprite, berryStage);
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GET_BERRY_TREE_GRAPHICS */
+
 #if defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_GRAPHICS_INFO)
 typedef unsigned char u8;
 
