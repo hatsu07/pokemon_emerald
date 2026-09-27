@@ -3111,17 +3111,3 @@ ShiftEventObjectCoords:
 	bx lr
 	.align 2, 0
 	thumb_func_end ShiftEventObjectCoords
-
-	thumb_func_start SetEventObjectCoords
-SetEventObjectCoords:
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	strh r1, [r0, #0x14]
-	strh r2, [r0, #0x16]
-	strh r1, [r0, #0x10]
-	strh r2, [r0, #0x12]
-	bx lr
-	.align 2, 0
-	thumb_func_end SetEventObjectCoords

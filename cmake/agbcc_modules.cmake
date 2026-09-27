@@ -2102,6 +2102,12 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_set_event_object_coords
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_SET_EVENT_OBJECT_COORDS
+    SYMBOL_SIZES
+        "SetEventObjectCoords=20")
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_move_event_object_to_map_coords
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_MOVE_EVENT_OBJECT_TO_MAP_COORDS)

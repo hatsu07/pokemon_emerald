@@ -14748,6 +14748,33 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_SET_EVENT_OBJECT_COORDS)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct Coords16SetCompat
+{
+    s16 x;
+    s16 y;
+};
+
+struct EventObjectSetCoordsCompat
+{
+    u8 filler00[0x10];
+    struct Coords16SetCompat currentCoords;
+    struct Coords16SetCompat previousCoords;
+    u8 filler18[0x0C];
+};
+
+void SetEventObjectCoords(struct EventObjectSetCoordsCompat *eventObject, s16 x, s16 y)
+{
+    eventObject->previousCoords.x = x;
+    eventObject->previousCoords.y = y;
+    eventObject->currentCoords.x = x;
+    eventObject->currentCoords.y = y;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SET_EVENT_OBJECT_COORDS */
+
 #if defined(EVENT_OBJECT_MOVEMENT_MOVE_EVENT_OBJECT_TO_MAP_COORDS)
 typedef unsigned char u8;
 typedef signed char s8;
