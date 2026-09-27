@@ -2116,6 +2116,10 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_event_object_turn
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_TURN)
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_event_object_turn_by_local_id_and_map
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_TURN_BY_LOCAL_ID_AND_MAP)

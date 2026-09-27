@@ -14748,6 +14748,59 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_TURN)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+struct ObjectEventCompat
+{
+    u32 active:1;
+    u32 singleMovementActive:1;
+    u32 triggerGroundEffectsOnMove:1;
+    u32 triggerGroundEffectsOnStop:1;
+    u32 disableCoveringGroundEffects:1;
+    u32 landingJump:1;
+    u32 heldMovementActive:1;
+    u32 heldMovementFinished:1;
+    u32 frozen:1;
+    u32 facingDirectionLocked:1;
+    u32 disableAnim:1;
+    u32 enableAnim:1;
+    u32 inanimate:1;
+    u32 invisible:1;
+    u32 offScreen:1;
+    u32 trackedByCamera:1;
+    u32 restFlags:16;
+    u8 spriteId;
+    u8 rest05[0x13];
+    u16 facingDirection:4;
+    u16 movementDirection:4;
+    u16 range:8;
+};
+
+struct SpriteCompat
+{
+    u8 raw[0x44];
+};
+
+extern struct SpriteCompat gSprites[];
+extern void SetEventObjectDirection(struct ObjectEventCompat *objectEvent, u8 direction);
+extern u8 GetFaceDirectionAnimNum(u8 direction);
+extern void StartSpriteAnim(struct SpriteCompat *sprite, u8 animNum);
+extern void SeekSpriteAnim(struct SpriteCompat *sprite, u8 animCmdIndex);
+
+void EventObjectTurn(struct ObjectEventCompat *objectEvent, u8 direction)
+{
+    SetEventObjectDirection(objectEvent, direction);
+    if (!objectEvent->inanimate)
+    {
+        StartSpriteAnim(&gSprites[objectEvent->spriteId], GetFaceDirectionAnimNum(objectEvent->facingDirection));
+        SeekSpriteAnim(&gSprites[objectEvent->spriteId], 0);
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_TURN */
+
 #if defined(EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_TURN_BY_LOCAL_ID_AND_MAP)
 typedef unsigned char u8;
 
