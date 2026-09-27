@@ -2602,31 +2602,3 @@ EventObjectGetLocalIdAndMap:
 	pop {r0}
 	bx r0
 	thumb_func_end EventObjectGetLocalIdAndMap
-
-	thumb_func_start AllowObjectAtPosTriggerGroundEffects
-AllowObjectAtPosTriggerGroundEffects:
-	push {lr}
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	lsls r1, r1, #0x10
-	asrs r1, r1, #0x10
-	bl GetEventObjectIdByXY
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0x10
-	beq _0808E0F4
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808E0F8
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	movs r2, #4
-	orrs r1, r2
-	strb r1, [r0]
-_0808E0F4:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808E0F8: .4byte gObjectEvents
-	thumb_func_end AllowObjectAtPosTriggerGroundEffects
