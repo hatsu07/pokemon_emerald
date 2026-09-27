@@ -10,7 +10,30 @@
 #define REG_ADDR_DMA3 0x040000D4
 #define MAIN_RESET_ALL 0xFF
 #define MAIN_POKEMON_CRY_SONG_BYTES (2 * 52)
+#define MAIN_FLAG_IN_BATTLE 0x02
+#define MAIN_BATTLE_TYPE_RNG_SYNC_MASK 0x013F0102
 
+struct MainSoundInfoCompat
+{
+    u8 filler00[4];
+    u8 pcmDmaCounter;
+};
+
+extern u8 gWirelessCommType;
+extern u8 gLinkVSyncDisabled;
+extern u8 gPcmDmaCounter;
+extern struct MainSoundInfoCompat gSoundInfo;
+extern u32 gBattleTypeFlags;
+
+extern void RfuVSync(void);
+extern void LinkVSync(void);
+extern void CopyBufferedValuesToGpuRegs(void);
+extern void ProcessDma3Requests(void);
+extern void m4aSoundMain(void);
+extern void TryReceiveLinkBattleData(void);
+extern u16 Random(void);
+extern void UpdateWirelessStatusIndicatorSprite(void);
+extern void Timer3Intr(void);
 extern u16 SetFlashTimerIntr(u8 timerNum, void (**intrFunc)(void));
 extern void m4aSoundVSync(void);
 extern void m4aSoundVSyncOff(void);
@@ -18,6 +41,81 @@ extern void ScanlineEffect_Stop(void);
 extern void SiiRtcProtect(void);
 extern void SoftReset(u32 resetFlags);
 extern u8 gPokemonCrySongs[MAIN_POKEMON_CRY_SONG_BYTES];
+
+#if defined(MAIN_SET_VBLANK_CALLBACK)
+void SetVBlankCallback(IntrCallback callback)
+{
+    gMain.vblankCallback = callback;
+}
+#endif
+
+#if defined(MAIN_SET_HBLANK_CALLBACK)
+void SetHBlankCallback(IntrCallback callback)
+{
+    gMain.hblankCallback = callback;
+}
+#endif
+
+#if defined(MAIN_SET_VCOUNT_CALLBACK)
+void SetVCountCallback(IntrCallback callback)
+{
+    gMain.vcountCallback = callback;
+}
+#endif
+
+#if defined(MAIN_RESTORE_SERIAL_TIMER3_INTR_HANDLERS)
+extern void SerialIntr(void);
+
+void RestoreSerialTimer3IntrHandlers(void)
+{
+    gIntrTable[1] = SerialIntr;
+    gIntrTable[2] = Timer3Intr;
+}
+#endif
+
+#if defined(MAIN_SET_SERIAL_CALLBACK)
+void SetSerialCallback(IntrCallback callback)
+{
+    gMain.serialCallback = callback;
+}
+#endif
+
+#if defined(MAIN_VBLANK_INTR)
+void VBlankIntr(void)
+{
+    if (gWirelessCommType != 0)
+        RfuVSync();
+    else if (gLinkVSyncDisabled == 0)
+        LinkVSync();
+
+    gMain.vblankCounter1++;
+
+    if (gTrainerHillVBlankCounter && *gTrainerHillVBlankCounter < 0xFFFFFFFF)
+        (*gTrainerHillVBlankCounter)++;
+
+    if (gMain.vblankCallback)
+        gMain.vblankCallback();
+
+    gMain.vblankCounter2++;
+
+    CopyBufferedValuesToGpuRegs();
+    ProcessDma3Requests();
+
+    gPcmDmaCounter = gSoundInfo.pcmDmaCounter;
+
+    m4aSoundMain();
+    TryReceiveLinkBattleData();
+
+    if (!(gMain.flags & MAIN_FLAG_IN_BATTLE)
+     || !(gBattleTypeFlags & MAIN_BATTLE_TYPE_RNG_SYNC_MASK))
+        Random();
+
+    UpdateWirelessStatusIndicatorSprite();
+
+    MAIN_INTR_CHECK |= INTR_FLAG_VBLANK;
+    gMain.intrCheck |= INTR_FLAG_VBLANK;
+}
+#endif
 
 #if defined(MAIN_INIT_FLASH_TIMER)
 void InitFlashTimer(void)

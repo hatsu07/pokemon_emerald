@@ -3418,3 +3418,28 @@ add_agbcc_module(MAIN_SERIAL_INTR main_serial_intr
 add_agbcc_module(MAIN_INTR_DUMMY main_intr_dummy
     SOURCE main
     DEFINES MAIN_INTR_DUMMY)
+
+# main callback/VBlank incremental decompilation
+add_agbcc_module(MAIN_SET_VBLANK_CALLBACK main_set_vblank_callback
+    SOURCE main
+    DEFINES MAIN_SET_VBLANK_CALLBACK)
+
+add_agbcc_module(MAIN_SET_HBLANK_CALLBACK main_set_hblank_callback
+    SOURCE main
+    DEFINES MAIN_SET_HBLANK_CALLBACK)
+
+add_agbcc_module(MAIN_SET_VCOUNT_CALLBACK main_set_vcount_callback
+    SOURCE main
+    DEFINES MAIN_SET_VCOUNT_CALLBACK)
+
+add_agbcc_module(MAIN_RESTORE_SERIAL_TIMER3_INTR_HANDLERS main_restore_serial_timer3_intr_handlers
+    SOURCE main
+    DEFINES MAIN_RESTORE_SERIAL_TIMER3_INTR_HANDLERS)
+
+add_agbcc_module(MAIN_SET_SERIAL_CALLBACK main_set_serial_callback
+    SOURCE main
+    DEFINES MAIN_SET_SERIAL_CALLBACK)
+
+add_agbcc_module(MAIN_VBLANK_INTR main_vblank_intr
+    SOURCE main
+    DEFINES MAIN_VBLANK_INTR)
