@@ -14748,6 +14748,52 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_SPAWN_SPECIAL_EVENT_OBJECT)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct ObjectEventTemplateCompat;
+
+struct WarpDataCompat
+{
+    u8 mapGroup;
+    u8 mapNum;
+    u8 warpId;
+    u8 padding;
+    s16 x;
+    s16 y;
+};
+
+struct SaveBlock1Compat
+{
+    u8 padding00[4];
+    struct WarpDataCompat location;
+};
+
+extern struct SaveBlock1Compat *gSaveBlock1Ptr;
+extern void GetEventObjectMovingCameraOffset(s16 *x, s16 *y);
+extern u8 TrySpawnEventObjectTemplate(
+    const struct ObjectEventTemplateCompat *objectEventTemplate,
+    u8 mapNum,
+    u8 mapGroup,
+    s16 cameraX,
+    s16 cameraY);
+
+u8 SpawnSpecialEventObject(struct ObjectEventTemplateCompat *objectEventTemplate)
+{
+    s16 cameraX;
+    s16 cameraY;
+
+    GetEventObjectMovingCameraOffset(&cameraX, &cameraY);
+    return TrySpawnEventObjectTemplate(
+        objectEventTemplate,
+        gSaveBlock1Ptr->location.mapNum,
+        gSaveBlock1Ptr->location.mapGroup,
+        cameraX,
+        cameraY);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SPAWN_SPECIAL_EVENT_OBJECT */
+
 #if defined(EVENT_OBJECT_MOVEMENT_SPAWN_SPECIAL_EVENT_OBJECT_PARAMETERIZED)
 typedef unsigned char u8;
 typedef unsigned short u16;

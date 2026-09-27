@@ -1103,35 +1103,3 @@ _0808D562:
 _0808D570: .4byte gSprites
 _0808D574: .4byte gObjectEvents
 	thumb_func_end TrySpawnEventObjectTemplate
-
-	thumb_func_start SpawnSpecialEventObject
-SpawnSpecialEventObject:
-	push {r4, r5, r6, lr}
-	sub sp, #8
-	adds r5, r0, #0
-	mov r4, sp
-	adds r4, #6
-	add r0, sp, #4
-	adds r1, r4, #0
-	bl GetEventObjectMovingCameraOffset
-	ldr r0, _0808D5B0
-	ldr r0, [r0]
-	ldrb r1, [r0, #5]
-	ldrb r2, [r0, #4]
-	add r0, sp, #4
-	movs r6, #0
-	ldrsh r3, [r0, r6]
-	movs r6, #0
-	ldrsh r0, [r4, r6]
-	str r0, [sp]
-	adds r0, r5, #0
-	bl TrySpawnEventObjectTemplate
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	add sp, #8
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808D5B0: .4byte gSaveBlock1Ptr
-	thumb_func_end SpawnSpecialEventObject
