@@ -1503,3 +1503,10 @@ replace_linker_text_placement(
     pokenav_match_call_list
     "${POKENAV_MATCH_CALL_LIST_TEXT_PLACEMENT}"
     "pokenav_match_call_list C replacements")
+
+# pokenav_match_call_ui incremental decompilation through canonical pokenav_list owner
+set(POKENAV_MATCH_CALL_UI_TEXT_PLACEMENT "${ASM_BUILD_DIR}/pokenav_match_call_ui.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_init_window_state.o(.text);\n        ${C_BUILD_DIR}/pokenav_list_copy_menu_template.o(.text);")
+replace_linker_text_placement(
+    pokenav_match_call_ui
+    "${POKENAV_MATCH_CALL_UI_TEXT_PLACEMENT}"
+    "pokenav_list C replacements")

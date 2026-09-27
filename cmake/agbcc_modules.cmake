@@ -3961,3 +3961,12 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_FREE pokenav_match_call_list_free
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_MAIN_INPUT pokenav_match_call_list_main_input
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_MAIN_INPUT)
+
+# pokenav_list window state/template tail
+add_agbcc_module(POKENAV_LIST_INIT_WINDOW_STATE pokenav_list_init_window_state
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_INIT_WINDOW_STATE)
+
+add_agbcc_module(POKENAV_LIST_COPY_MENU_TEMPLATE pokenav_list_copy_menu_template
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_COPY_MENU_TEMPLATE)
