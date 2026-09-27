@@ -14748,6 +14748,57 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECTS_OUTSIDE_VIEW)
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+struct LinkPlayerObjectEventCompat
+{
+    u8 active;
+    u8 linkPlayerId;
+    u8 objEventId;
+    u8 movementMode;
+};
+
+struct ObjectEventCompat
+{
+    u32 active:1;
+    u32 restFlagsByte0:7;
+    u32 restFlagsByte1:8;
+    u32 isPlayer:1;
+    u32 restFlags:15;
+    u8 rest04[0x20];
+};
+
+extern struct LinkPlayerObjectEventCompat gLinkPlayerObjectEvents[4];
+extern struct ObjectEventCompat gObjectEvents[];
+extern void RemoveEventObjectIfOutsideView(struct ObjectEventCompat *objectEvent);
+
+void RemoveEventObjectsOutsideView(void)
+{
+    u8 i;
+    u8 j;
+    u8 isActiveLinkPlayer;
+
+    for (i = 0; i < 16; i++)
+    {
+        for (j = 0, isActiveLinkPlayer = 0; j < 4; j++)
+        {
+            if (gLinkPlayerObjectEvents[j].active && i == gLinkPlayerObjectEvents[j].objEventId)
+                isActiveLinkPlayer = 1;
+        }
+
+        if (!isActiveLinkPlayer)
+        {
+            struct ObjectEventCompat *objectEvent = &gObjectEvents[i];
+
+            if (objectEvent->active && !objectEvent->isPlayer)
+                RemoveEventObjectIfOutsideView(objectEvent);
+        }
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECTS_OUTSIDE_VIEW */
+
 #if defined(EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT_IF_OUTSIDE_VIEW)
 typedef signed short s16;
 typedef unsigned char u8;
