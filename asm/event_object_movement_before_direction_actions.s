@@ -2880,30 +2880,3 @@ PatchObjectPalette:
 	.align 2, 0
 _0808E2C0: .4byte sObjectEventSpritePalettes
 	thumb_func_end PatchObjectPalette
-
-	thumb_func_start PatchObjectPaletteRange
-PatchObjectPaletteRange:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r4, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r6, r2, #0x18
-	cmp r4, r6
-	bhs _0808E2E8
-_0808E2D4:
-	ldrh r0, [r5]
-	adds r1, r4, #0
-	bl PatchObjectPalette
-	adds r5, #2
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, r6
-	blo _0808E2D4
-_0808E2E8:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PatchObjectPaletteRange

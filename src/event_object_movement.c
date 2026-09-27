@@ -14748,6 +14748,23 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_PATCH_OBJECT_PALETTE_RANGE)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+extern void PatchObjectPalette(u16 tag, u8 slot);
+
+void PatchObjectPaletteRange(const u16 *paletteTags, u8 minSlot, u8 maxSlot)
+{
+    while (minSlot < maxSlot)
+    {
+        PatchObjectPalette(*paletteTags, minSlot);
+        paletteTags++;
+        minSlot++;
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_PATCH_OBJECT_PALETTE_RANGE */
+
 #if defined(EVENT_OBJECT_MOVEMENT_FIND_EVENT_OBJECT_PALETTE_INDEX_BY_TAG)
 typedef unsigned char u8;
 typedef unsigned short u16;

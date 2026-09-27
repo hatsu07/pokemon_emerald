@@ -2116,6 +2116,12 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_patch_object_palette_range
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_PATCH_OBJECT_PALETTE_RANGE
+    SYMBOL_SIZES
+        "PatchObjectPaletteRange=44")
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_find_event_object_palette_index_by_tag
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_FIND_EVENT_OBJECT_PALETTE_INDEX_BY_TAG)
