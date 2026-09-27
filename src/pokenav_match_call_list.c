@@ -1,4 +1,5 @@
 #include "core/global.h"
+#include "main.h"
 
 #define POKENAV_SUBSTRUCT_MATCH_CALL_MAIN 5
 #define MATCH_CALL_OPTION_COUNT 3
@@ -550,5 +551,71 @@ u32 LoopedTask_BuildMatchCallList(s32 taskState)
     }
 
     return MATCH_CALL_LIST_LT_FINISH;
+}
+#endif
+
+extern u32 GetPokenavMode(void);
+extern void SetPokenavMode(u32 mode);
+extern u32 ShouldDoNearbyMessage(void);
+extern u32 CB2_HandleMatchCallInput(struct PokenavMatchCallMenuCompat *state);
+extern u32 CB2_HandleCheckPageInput(struct PokenavMatchCallMenuCompat *state);
+extern u32 CB2_HandleCallExitInput(struct PokenavMatchCallMenuCompat *state);
+extern const u8 sMatchCallOptionsNoCheckPage[];
+extern const u8 sMatchCallOptionsHasCheckPage[];
+
+#define MATCH_CALL_KEY_A 0x0001
+#define MATCH_CALL_KEY_B 0x0002
+#define MATCH_CALL_KEY_DPAD_UP 0x0040
+#define MATCH_CALL_KEY_DPAD_DOWN 0x0080
+
+#define MATCH_CALL_OPTION_CALL_JP 0
+#define MATCH_CALL_OPTION_CHECK_JP 1
+#define MATCH_CALL_OPTION_CANCEL_JP 2
+
+#define MATCH_CALL_MODE_FORCE_CALL_READY_JP 1
+#define MATCH_CALL_MODE_FORCE_CALL_EXIT_JP 2
+
+#define MATCH_CALL_FUNC_NONE_JP 0
+#define MATCH_CALL_FUNC_MOVE_OPTIONS_CURSOR_JP 6
+#define MATCH_CALL_FUNC_CANCEL_JP 7
+#define MATCH_CALL_FUNC_CALL_MSG_JP 8
+#define MATCH_CALL_FUNC_NEARBY_MSG_JP 9
+#define MATCH_CALL_FUNC_EXIT_CALL_JP 10
+#define MATCH_CALL_FUNC_SHOW_CHECK_PAGE_JP 11
+#define MATCH_CALL_FUNC_CHECK_PAGE_UP_JP 12
+#define MATCH_CALL_FUNC_CHECK_PAGE_DOWN_JP 13
+#define MATCH_CALL_FUNC_EXIT_CHECK_PAGE_JP 14
+
+#define MATCH_CALL_EXIT_MENU_ID_JP 0x000186A4
+
+#if defined(POKENAV_MATCH_CALL_LIST_CHECK_PAGE_INPUT)
+u32 CB2_HandleCheckPageInput(struct PokenavMatchCallMenuCompat *state)
+{
+    if (gMain.newAndRepeatedKeys & MATCH_CALL_KEY_DPAD_UP)
+        return MATCH_CALL_FUNC_CHECK_PAGE_UP_JP;
+
+    if (gMain.newAndRepeatedKeys & MATCH_CALL_KEY_DPAD_DOWN)
+        return MATCH_CALL_FUNC_CHECK_PAGE_DOWN_JP;
+
+    if (gMain.newKeys & MATCH_CALL_KEY_B)
+    {
+        state->callback = (void *)CB2_HandleMatchCallInput;
+        return MATCH_CALL_FUNC_EXIT_CHECK_PAGE_JP;
+    }
+
+    return MATCH_CALL_FUNC_NONE_JP;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_CALL_EXIT_INPUT)
+u32 CB2_HandleCallExitInput(struct PokenavMatchCallMenuCompat *state)
+{
+    if (gMain.newKeys & (MATCH_CALL_KEY_A | MATCH_CALL_KEY_B))
+    {
+        state->callback = (void *)CB2_HandleMatchCallInput;
+        return MATCH_CALL_FUNC_EXIT_CALL_JP;
+    }
+
+    return MATCH_CALL_FUNC_NONE_JP;
 }
 #endif

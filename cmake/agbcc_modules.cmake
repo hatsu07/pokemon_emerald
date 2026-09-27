@@ -3926,3 +3926,12 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_REMATCH_REGISTERED pokenav_match_call_l
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_BUILD_TASK pokenav_match_call_list_build_task
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_BUILD_TASK)
+
+# pokenav_match_call_list CheckAndCallExit helpers
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_CHECK_PAGE_INPUT pokenav_match_call_list_check_page_input
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_CHECK_PAGE_INPUT)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_CALL_EXIT_INPUT pokenav_match_call_list_call_exit_input
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_CALL_EXIT_INPUT)
