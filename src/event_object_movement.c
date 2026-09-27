@@ -14748,6 +14748,144 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_SET_GRAPHICS_ID)
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+struct OamDataCompat
+{
+    u32 y:8;
+    u32 affineMode:2;
+    u32 objMode:2;
+    u32 mosaic:1;
+    u32 bpp:1;
+    u32 shape:2;
+    u32 x:9;
+    u32 matrixNum:5;
+    u32 size:2;
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+struct SpriteCompat
+{
+    struct OamDataCompat oam;
+    const void *anims;
+    const void *images;
+    const void *affineAnims;
+    const void *template;
+    const void *subspriteTables;
+    void (*callback)(void);
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
+    s8 centerToCornerVecX;
+    s8 centerToCornerVecY;
+    u8 rest2A[0x1A];
+};
+
+struct ObjectEventGraphicsInfoCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    u16 reflectionPaletteTag;
+    u16 size;
+    s16 width;
+    s16 height;
+    u8 paletteSlot:4;
+    u8 shadowSize:2;
+    u8 inanimate:1;
+    u8 disableReflectionPaletteLoad:1;
+    u8 tracks;
+    u8 pad0E[2];
+    const struct OamDataCompat *oam;
+    const void *subspriteTables;
+    const void *anims;
+    const void *images;
+    const void *affineAnims;
+};
+
+struct ObjectEventCompat
+{
+    u32 active:1;
+    u32 singleMovementActive:1;
+    u32 triggerGroundEffectsOnMove:1;
+    u32 triggerGroundEffectsOnStop:1;
+    u32 disableCoveringGroundEffects:1;
+    u32 landingJump:1;
+    u32 heldMovementActive:1;
+    u32 heldMovementFinished:1;
+    u32 frozen:1;
+    u32 facingDirectionLocked:1;
+    u32 disableAnim:1;
+    u32 enableAnim:1;
+    u32 inanimate:1;
+    u32 invisible:1;
+    u32 offScreen:1;
+    u32 trackedByCamera:1;
+    u32 restFlags:16;
+    u8 spriteId;
+    u8 graphicsId;
+    u8 pad06[0x0A];
+    s16 currentX;
+    s16 currentY;
+    u8 rest14[0x10];
+};
+
+extern struct SpriteCompat gSprites[];
+extern const struct ObjectEventGraphicsInfoCompat *GetEventObjectGraphicsInfo(u8 graphicsId);
+extern void PatchObjectPalette(u16 paletteTag, u8 paletteSlot);
+extern void LoadSpecialObjectReflectionPalette(u16 paletteTag, u8 paletteSlot);
+extern void _PatchObjectPalette(u16 paletteTag, u8 paletteSlot);
+extern void SetSpritePosToMapCoords(s16 x, s16 y, s16 *spriteX, s16 *spriteY);
+extern void CameraObjectReset1(void);
+
+void EventObjectSetGraphicsId(struct ObjectEventCompat *objectEvent, u8 graphicsId)
+{
+    const struct ObjectEventGraphicsInfoCompat *graphicsInfo;
+    struct SpriteCompat *sprite;
+    u8 paletteSlot;
+
+    graphicsInfo = GetEventObjectGraphicsInfo(graphicsId);
+    sprite = &gSprites[objectEvent->spriteId];
+    paletteSlot = graphicsInfo->paletteSlot;
+    if (paletteSlot == 0)
+    {
+        PatchObjectPalette(graphicsInfo->paletteTag, graphicsInfo->paletteSlot);
+    }
+    else if (paletteSlot == 10)
+    {
+        LoadSpecialObjectReflectionPalette(graphicsInfo->paletteTag, graphicsInfo->paletteSlot);
+    }
+    else if (paletteSlot >= 16)
+    {
+        paletteSlot -= 16;
+        _PatchObjectPalette(graphicsInfo->paletteTag, paletteSlot);
+    }
+    sprite->oam.shape = graphicsInfo->oam->shape;
+    sprite->oam.size = graphicsInfo->oam->size;
+    sprite->images = graphicsInfo->images;
+    sprite->anims = graphicsInfo->anims;
+    sprite->subspriteTables = graphicsInfo->subspriteTables;
+    sprite->oam.paletteNum = paletteSlot;
+    objectEvent->inanimate = graphicsInfo->inanimate;
+    objectEvent->graphicsId = graphicsId;
+    SetSpritePosToMapCoords(objectEvent->currentX, objectEvent->currentY, &sprite->x, &sprite->y);
+    sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
+    sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
+    sprite->x += 8;
+    sprite->y += 16 + sprite->centerToCornerVecY;
+    if (objectEvent->trackedByCamera)
+        CameraObjectReset1();
+}
+#endif /* EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_SET_GRAPHICS_ID */
+
 #if defined(EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_SET_GRAPHICS_ID_BY_LOCAL_ID_AND_MAP)
 typedef unsigned char u8;
 
