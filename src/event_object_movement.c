@@ -14748,6 +14748,41 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_GRAPHICS_INFO)
+typedef unsigned char u8;
+
+#define OBJ_EVENT_GFX_VARS_LOCAL 240
+#define OBJ_EVENT_GFX_BARD_LOCAL 69
+#define NUM_OBJ_EVENT_GFX_LOCAL 239
+#define OBJ_EVENT_GFX_NINJA_BOY_LOCAL 5
+
+struct ObjectEventGraphicsInfoCompat;
+
+extern u8 VarGetEventObjectGraphicsId(u8 graphicsId);
+extern u8 GetCurrentMauvilleOldMan(void);
+extern const struct ObjectEventGraphicsInfoCompat *const gMauvilleOldManGraphicsInfoPointers[];
+extern const struct ObjectEventGraphicsInfoCompat *const gObjectEventGraphicsInfoPointers[];
+
+const struct ObjectEventGraphicsInfoCompat *GetEventObjectGraphicsInfo(u8 graphicsId)
+{
+    u8 bard;
+
+    if (graphicsId >= OBJ_EVENT_GFX_VARS_LOCAL)
+        graphicsId = VarGetEventObjectGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS_LOCAL);
+
+    if (graphicsId == OBJ_EVENT_GFX_BARD_LOCAL)
+    {
+        bard = GetCurrentMauvilleOldMan();
+        return gMauvilleOldManGraphicsInfoPointers[bard];
+    }
+
+    if (graphicsId >= NUM_OBJ_EVENT_GFX_LOCAL)
+        graphicsId = OBJ_EVENT_GFX_NINJA_BOY_LOCAL;
+
+    return gObjectEventGraphicsInfoPointers[graphicsId];
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_GRAPHICS_INFO */
+
 #if defined(EVENT_OBJECT_MOVEMENT_SET_EVENT_OBJECT_DYNAMIC_GRAPHICS_ID)
 typedef unsigned char u8;
 
