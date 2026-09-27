@@ -14748,6 +14748,38 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_SPAWN_OBJECT_EVENTS_ON_RETURN_TO_FIELD)
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned int u32;
+
+extern void ClearPlayerAvatarInfo(void);
+extern void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y);
+extern void CreateReflectionEffectSprites(void);
+
+struct ObjectEventCompat
+{
+    u32 active:1;
+    u32 restFlags:31;
+    u8 rest04[0x20];
+};
+
+extern struct ObjectEventCompat gObjectEvents[];
+
+void SpawnObjectEventsOnReturnToField(s16 x, s16 y)
+{
+    u8 i;
+
+    ClearPlayerAvatarInfo();
+    for (i = 0; i < 16; i++)
+    {
+        if (gObjectEvents[i].active)
+            SpawnObjectEventOnReturnToField(i, x, y);
+    }
+    CreateReflectionEffectSprites();
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SPAWN_OBJECT_EVENTS_ON_RETURN_TO_FIELD */
+
 #if defined(EVENT_OBJECT_MOVEMENT_SPAWN_OBJECT_EVENT_ON_RETURN_TO_FIELD)
 typedef signed char s8;
 typedef unsigned char u8;
