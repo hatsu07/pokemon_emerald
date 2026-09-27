@@ -8,7 +8,12 @@ struct PokenavResources
     u16 mode;
     u16 conditionSearchId;
     u32 hasAnyRibbons;
-    void *substructPtrs[1];
+    void *substructPtrs[POKENAV_SUBSTRUCT_COUNT];
+};
+
+struct PokemonCompat
+{
+    u8 raw[0x64];
 };
 
 struct PokenavTaskCompat
@@ -34,6 +39,11 @@ struct PokenavCallbacksCompat
 
 extern struct PokenavResources *gPokenavResources;
 extern struct PokenavTaskCompat gTasks[];
+extern struct PokemonCompat gPlayerParty[];
+extern u32 GetMonData(struct PokemonCompat *mon, s32 field);
+extern u32 CheckBoxMonSanityAt(u32 boxId, u32 boxPosition);
+extern u32 GetBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request);
+extern u32 AnyMonHasRibbon(void);
 extern void *Alloc(u32 size);
 extern void Free(void *ptr);
 extern u32 IsActiveMenuLoopTaskActive(void);
@@ -73,6 +83,67 @@ typedef char PokenavHasAnyRibbonsOffset[
     ((u32)&((struct PokenavResources *)0)->hasAnyRibbons == 0x0C) ? 1 : -1];
 typedef char PokenavSubstructPtrsOffset[
     ((u32)&((struct PokenavResources *)0)->substructPtrs == 0x10) ? 1 : -1];
+
+#if defined(POKENAV_ANY_MON_HAS_RIBBON)
+u32 AnyMonHasRibbon(void)
+{
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 6; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], 5)
+            && !GetMonData(&gPlayerParty[i], 6)
+            && GetMonData(&gPlayerParty[i], 0x52) != 0)
+        {
+            return 1;
+        }
+    }
+
+    for (j = 0; j < 14; j++)
+    {
+        for (i = 0; i < 30; i++)
+        {
+            if (CheckBoxMonSanityAt(j, i)
+                && GetBoxMonDataAt(j, i, 0x52) != 0)
+            {
+                return 1;
+            }
+        }
+    }
+
+    return 0;
+}
+#endif
+
+#if defined(POKENAV_INIT_RESOURCES)
+void InitPokenavResources(struct PokenavResources *resources)
+{
+    s32 i;
+
+    for (i = 0; i < POKENAV_SUBSTRUCT_COUNT; i++)
+        resources->substructPtrs[i] = 0;
+
+    resources->mode = 0;
+    resources->currentMenuIndex = 0;
+    resources->hasAnyRibbons = AnyMonHasRibbon();
+    resources->currentMenuCb1 = 0;
+}
+#endif
+
+#if defined(POKENAV_FREE_RESOURCES)
+void FreePokenavResources(void)
+{
+    s32 i;
+
+    for (i = 0; i < POKENAV_SUBSTRUCT_COUNT; i++)
+        FreePokenavSubstruct(i);
+
+    Free(gPokenavResources);
+    gPokenavResources = 0;
+    InitKeys();
+}
+#endif
 
 #if defined(POKENAV_CB2)
 void CB2_Pokenav(void)

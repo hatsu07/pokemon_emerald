@@ -3568,3 +3568,16 @@ add_agbcc_module(POKENAV_CB2 pokenav_cb2
 add_agbcc_module(POKENAV_VBLANK pokenav_vblank
     SOURCE pokenav
     DEFINES POKENAV_VBLANK)
+
+# pokenav resource lifecycle
+add_agbcc_module(POKENAV_FREE_RESOURCES pokenav_free_resources
+    SOURCE pokenav
+    DEFINES POKENAV_FREE_RESOURCES)
+
+add_agbcc_module(POKENAV_INIT_RESOURCES pokenav_init_resources
+    SOURCE pokenav
+    DEFINES POKENAV_INIT_RESOURCES)
+
+add_agbcc_module(POKENAV_ANY_MON_HAS_RIBBON pokenav_any_mon_has_ribbon
+    SOURCE pokenav
+    DEFINES POKENAV_ANY_MON_HAS_RIBBON)

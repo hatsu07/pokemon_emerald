@@ -3,6 +3,8 @@
 
 #include "core/global.h"
 
+#define POKENAV_SUBSTRUCT_COUNT 19
+
 void InitKeys_(void);
 void SetVBlankCallback_(void (*callback)(void));
 void SetPokenavVBlankCallback(void);
