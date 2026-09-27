@@ -2389,21 +2389,3 @@ _0808DF38:
 	.align 2, 0
 _0808DF40: .4byte gObjectEvents
 	thumb_func_end EventObjectTurnByLocalIdAndMap
-
-	thumb_func_start PlayerObjectTurn
-PlayerObjectTurn:
-	push {lr}
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldrb r2, [r0, #5]
-	lsls r0, r2, #3
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	ldr r2, _0808DF60
-	adds r0, r0, r2
-	bl EventObjectTurn
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808DF60: .4byte gObjectEvents
-	thumb_func_end PlayerObjectTurn

@@ -14748,6 +14748,33 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_PLAYER_OBJECT_TURN)
+typedef unsigned char u8;
+
+struct ObjectEventCompat
+{
+    u8 raw[0x24];
+};
+
+struct PlayerAvatarCompat
+{
+    u8 flags;
+    u8 transitionFlags;
+    u8 runningState;
+    u8 tileTransitionState;
+    u8 spriteId;
+    u8 objectEventId;
+};
+
+extern struct ObjectEventCompat gObjectEvents[];
+extern void EventObjectTurn(struct ObjectEventCompat *objectEvent, u8 direction);
+
+void PlayerObjectTurn(struct PlayerAvatarCompat *playerAvatar, u8 direction)
+{
+    EventObjectTurn(&gObjectEvents[playerAvatar->objectEventId], direction);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_PLAYER_OBJECT_TURN */
+
 #if defined(EVENT_OBJECT_MOVEMENT_GET_BERRY_TREE_GRAPHICS)
 typedef unsigned char u8;
 typedef unsigned short u16;
