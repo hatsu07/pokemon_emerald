@@ -3944,3 +3944,20 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_EXIT_MENU_ID pokenav_match_call_list_ex
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_OPTIONS_INPUT pokenav_match_call_list_options_input
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_OPTIONS_INPUT)
+
+# pokenav_match_call_list final core
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_INIT pokenav_match_call_list_init
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_INIT)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_GET_CALLBACK pokenav_match_call_list_get_callback
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_GET_CALLBACK)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_FREE pokenav_match_call_list_free
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_FREE)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_MAIN_INPUT pokenav_match_call_list_main_input
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_MAIN_INPUT)

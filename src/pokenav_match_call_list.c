@@ -1,10 +1,12 @@
 #include "core/global.h"
 #include "main.h"
+#include "pokenav.h"
 
 #define POKENAV_SUBSTRUCT_MATCH_CALL_MAIN 5
 #define MATCH_CALL_OPTION_COUNT 3
 #define MATCH_CALL_HEADER_COUNT 21
 #define REMATCH_TABLE_ENTRIES 78
+#define MATCH_CALL_LIST_ENTRY_CAPACITY (MATCH_CALL_HEADER_COUNT + REMATCH_TABLE_ENTRIES)
 #define MATCH_CALL_HEADER_WATTSON 11
 #define FLAG_BADGE05_GET_JP 0x086B
 #define FLAG_WATTSON_REMATCH_AVAILABLE_JP 0x005B
@@ -31,8 +33,11 @@ struct PokenavMatchCallMenuCompat
     u32 initFinished;
     u32 loopTaskId;
     void *callback;
-    struct PokenavMatchCallEntryCompat matchCallEntries[1];
+    struct PokenavMatchCallEntryCompat matchCallEntries[MATCH_CALL_LIST_ENTRY_CAPACITY];
 };
+
+typedef char PokenavMatchCallMenuCompatSize[
+    (sizeof(struct PokenavMatchCallMenuCompat) == 0x1A8) ? 1 : -1];
 
 struct SaveBlock1MatchCallListCompat
 {
@@ -554,8 +559,6 @@ u32 LoopedTask_BuildMatchCallList(s32 taskState)
 }
 #endif
 
-extern u32 GetPokenavMode(void);
-extern void SetPokenavMode(u32 mode);
 extern u32 ShouldDoNearbyMessage(void);
 extern u32 CB2_HandleMatchCallInput(struct PokenavMatchCallMenuCompat *state);
 extern u32 CB2_HandleCheckPageInput(struct PokenavMatchCallMenuCompat *state);
@@ -669,6 +672,113 @@ u32 CB2_HandleMatchCallOptionsInput(struct PokenavMatchCallMenuCompat *state)
     {
         state->callback = (void *)CB2_HandleMatchCallInput;
         return MATCH_CALL_FUNC_CANCEL_JP;
+    }
+
+    return MATCH_CALL_FUNC_NONE_JP;
+}
+#endif
+
+extern u32 CB2_HandleMatchCallOptionsInput(struct PokenavMatchCallMenuCompat *state);
+
+extern u32 GetExitMatchCallMenuId(struct PokenavMatchCallMenuCompat *state);
+
+extern u32 LoopedTask_BuildMatchCallList(s32 taskState);
+
+extern void PlaySE(u16 songNum);
+
+#define MATCH_CALL_KEY_DPAD_LEFT 0x0020
+#define MATCH_CALL_KEY_DPAD_RIGHT 0x0010
+
+#define MATCH_CALL_FUNC_DOWN_JP 1
+#define MATCH_CALL_FUNC_UP_JP 2
+#define MATCH_CALL_FUNC_PAGE_DOWN_JP 3
+#define MATCH_CALL_FUNC_PAGE_UP_JP 4
+#define MATCH_CALL_FUNC_SELECT_JP 5
+#define MATCH_CALL_FUNC_EXIT_JP 15
+
+#define MATCH_CALL_OPTIONS_HAS_CHECK_MAX_ID_JP 2
+#define MATCH_CALL_OPTIONS_NO_CHECK_MAX_ID_JP 1
+#define MATCH_CALL_FAILURE_SE_JP 0x20
+
+#if defined(POKENAV_MATCH_CALL_LIST_INIT)
+u32 PokenavCallback_Init_MatchCall(void)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        AllocSubstruct(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN,
+                       sizeof(struct PokenavMatchCallMenuCompat));
+
+    if (state == NULL)
+        return 0;
+
+    state->callback = (void *)CB2_HandleMatchCallInput;
+    state->buildIndex = 0;
+    state->initFinished = 0;
+    state->loopTaskId = CreateLoopedTask(LoopedTask_BuildMatchCallList, 1);
+    return 1;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_GET_CALLBACK)
+u32 GetMatchCallCallback(void)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+
+    return ((u32 (*)(struct PokenavMatchCallMenuCompat *))state->callback)(state);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_FREE)
+void FreeMatchCallSubstruct1(void)
+{
+    FreePokenavSubstruct(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_MAIN_INPUT)
+u32 CB2_HandleMatchCallInput(struct PokenavMatchCallMenuCompat *state)
+{
+    s32 selection;
+
+    if (gMain.newAndRepeatedKeys & MATCH_CALL_KEY_DPAD_UP)
+        return MATCH_CALL_FUNC_UP_JP;
+    if (gMain.newAndRepeatedKeys & MATCH_CALL_KEY_DPAD_DOWN)
+        return MATCH_CALL_FUNC_DOWN_JP;
+    if (gMain.newAndRepeatedKeys & MATCH_CALL_KEY_DPAD_LEFT)
+        return MATCH_CALL_FUNC_PAGE_UP_JP;
+    if (gMain.newAndRepeatedKeys & MATCH_CALL_KEY_DPAD_RIGHT)
+        return MATCH_CALL_FUNC_PAGE_DOWN_JP;
+
+    if (gMain.newKeys & MATCH_CALL_KEY_A)
+    {
+        state->callback = (void *)CB2_HandleMatchCallOptionsInput;
+        state->optionCursorPos = 0;
+        selection = GetSelectedMatchCall();
+
+        if (!state->matchCallEntries[selection].isSpecialTrainer
+            || MatchCall_HasCheckPage(state->matchCallEntries[selection].headerId))
+        {
+            state->matchCallOptions = sMatchCallOptionsHasCheckPage;
+            state->maxOptionId = MATCH_CALL_OPTIONS_HAS_CHECK_MAX_ID_JP;
+        }
+        else
+        {
+            state->matchCallOptions = sMatchCallOptionsNoCheckPage;
+            state->maxOptionId = MATCH_CALL_OPTIONS_NO_CHECK_MAX_ID_JP;
+        }
+
+        return MATCH_CALL_FUNC_SELECT_JP;
+    }
+
+    if (gMain.newKeys & MATCH_CALL_KEY_B)
+    {
+        if (GetPokenavMode() != MATCH_CALL_MODE_FORCE_CALL_READY_JP)
+        {
+            state->callback = (void *)GetExitMatchCallMenuId;
+            return MATCH_CALL_FUNC_EXIT_JP;
+        }
+
+        PlaySE(MATCH_CALL_FAILURE_SE_JP);
     }
 
     return MATCH_CALL_FUNC_NONE_JP;
