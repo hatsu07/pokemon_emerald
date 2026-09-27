@@ -2827,27 +2827,3 @@ _0808E25A:
 	.align 2, 0
 _0808E260: .4byte 0x000011FF
 	thumb_func_end Unused_LoadEventObjectPaletteSet
-
-	thumb_func_start LoadSpritePaletteIfTagExists
-LoadSpritePaletteIfTagExists:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrh r0, [r4, #4]
-	bl IndexOfSpritePaletteTag
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xff
-	bne _0808E282
-	adds r0, r4, #0
-	bl LoadSpritePalette
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0808E284
-_0808E282:
-	movs r0, #0xff
-_0808E284:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end LoadSpritePaletteIfTagExists

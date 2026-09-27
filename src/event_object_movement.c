@@ -14748,6 +14748,28 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_LOAD_SPRITE_PALETTE_IF_TAG_EXISTS)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+struct SpritePaletteCompat
+{
+    const u16 *data;
+    u16 tag;
+};
+
+extern u8 IndexOfSpritePaletteTag(u16 tag);
+extern u8 LoadSpritePalette(const struct SpritePaletteCompat *spritePalette);
+
+u8 LoadSpritePaletteIfTagExists(const struct SpritePaletteCompat *spritePalette)
+{
+    if (IndexOfSpritePaletteTag(spritePalette->tag) != 0xFF)
+        return 0xFF;
+
+    return LoadSpritePalette(spritePalette);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_LOAD_SPRITE_PALETTE_IF_TAG_EXISTS */
+
 #if defined(EVENT_OBJECT_MOVEMENT_PATCH_OBJECT_PALETTE)
 typedef unsigned char u8;
 typedef unsigned short u16;
