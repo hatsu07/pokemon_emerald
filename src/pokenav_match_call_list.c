@@ -215,3 +215,60 @@ s32 GetIndexDeltaOfNextCheckPageUp(s32 index)
 }
 #endif
 
+#if defined(POKENAV_MATCH_CALL_LIST_OPTION_CURSOR_POS)
+u16 GetMatchCallOptionCursorPos(void)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+    return state->optionCursorPos;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_OPTION_ID)
+u16 GetMatchCallOptionId(s32 optionId)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+
+    if (state->maxOptionId < optionId)
+        return MATCH_CALL_OPTION_COUNT;
+
+    return state->matchCallOptions[optionId];
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_BUFFER_NAME_DESC)
+void BufferMatchCallNameAndDesc(
+    struct PokenavMatchCallEntryCompat *matchCallEntry,
+    u8 *str)
+{
+    const u8 *className;
+    const u8 *trainerName;
+
+    StringFill(str, 0, 15);
+
+    if (!matchCallEntry->isSpecialTrainer)
+    {
+        const u8 *trainer =
+            gTrainers
+            + GetTrainerIdxByRematchIdx(matchCallEntry->headerId)
+                * TRAINER_ENTRY_SIZE;
+        className = gTrainerClassNames[trainer[1]];
+        trainerName = trainer + 4;
+    }
+    else
+    {
+        MatchCall_GetNameAndDesc(
+            matchCallEntry->headerId,
+            &className,
+            &trainerName);
+    }
+
+    if (className && trainerName)
+    {
+        *StringCopy(str, className) = 0;
+        *StringCopy(str + 10, trainerName) = 0;
+        str[15] = 0xFF;
+    }
+}
+#endif

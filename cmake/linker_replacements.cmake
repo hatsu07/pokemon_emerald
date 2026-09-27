@@ -1498,7 +1498,7 @@ replace_linker_text_placement(
     "pokenav_match_call_data C replacements")
 
 # pokenav_match_call_list incremental decompilation
-set(POKENAV_MATCH_CALL_LIST_TEXT_PLACEMENT "${ASM_BUILD_DIR}/pokenav_match_call_list.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_get_match_table_map_section_id.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_next_check_page_down.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_next_check_page_up.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_has_rematch_entry.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_should_do_nearby_message.o(.text);")
+set(POKENAV_MATCH_CALL_LIST_TEXT_PLACEMENT "${ASM_BUILD_DIR}/pokenav_match_call_list.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_option_cursor_pos.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_option_id.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_buffer_name_desc.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_get_match_table_map_section_id.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_next_check_page_down.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_next_check_page_up.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_has_rematch_entry.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_list_should_do_nearby_message.o(.text);")
 replace_linker_text_placement(
     pokenav_match_call_list
     "${POKENAV_MATCH_CALL_LIST_TEXT_PLACEMENT}"

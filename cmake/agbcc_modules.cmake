@@ -3854,3 +3854,16 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_NEXT_CHECK_PAGE_DOWN pokenav_match_call
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_NEXT_CHECK_PAGE_UP pokenav_match_call_list_next_check_page_up
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_NEXT_CHECK_PAGE_UP)
+
+# pokenav_match_call_list OptionNameAccessors helpers
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_OPTION_CURSOR_POS pokenav_match_call_list_option_cursor_pos
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_OPTION_CURSOR_POS)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_OPTION_ID pokenav_match_call_list_option_id
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_OPTION_ID)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_BUFFER_NAME_DESC pokenav_match_call_list_buffer_name_desc
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_BUFFER_NAME_DESC)
