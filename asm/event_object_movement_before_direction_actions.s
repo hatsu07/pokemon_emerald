@@ -2527,21 +2527,3 @@ _0808E042:
 	.align 2, 0
 _0808E048: .4byte gObjectEventGraphicsInfoPointers
 	thumb_func_end GetEventObjectGraphicsInfo
-
-	thumb_func_start SetEventObjectDynamicGraphicsId
-SetEventObjectDynamicGraphicsId:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4, #5]
-	cmp r0, #0xef
-	bls _0808E062
-	adds r0, #0x10
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl VarGetEventObjectGraphicsId
-	strb r0, [r4, #5]
-_0808E062:
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end SetEventObjectDynamicGraphicsId

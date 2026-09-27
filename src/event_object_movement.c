@@ -14748,6 +14748,27 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_SET_EVENT_OBJECT_DYNAMIC_GRAPHICS_ID)
+typedef unsigned char u8;
+
+#define OBJ_EVENT_GFX_VARS_LOCAL 240
+
+struct ObjectEventGraphicsCompat
+{
+    u8 flags[4];
+    u8 spriteId;
+    u8 graphicsId;
+};
+
+extern u8 VarGetEventObjectGraphicsId(u8 graphicsId);
+
+void SetEventObjectDynamicGraphicsId(struct ObjectEventGraphicsCompat *objectEvent)
+{
+    if (objectEvent->graphicsId >= OBJ_EVENT_GFX_VARS_LOCAL)
+        objectEvent->graphicsId = VarGetEventObjectGraphicsId(objectEvent->graphicsId - OBJ_EVENT_GFX_VARS_LOCAL);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SET_EVENT_OBJECT_DYNAMIC_GRAPHICS_ID */
+
 #if defined(EVENT_OBJECT_MOVEMENT_NPC_BY_LOCAL_ID_AND_MAP_SET_FIELD_1_BIT_X20)
 typedef unsigned char u8;
 typedef unsigned int u32;
