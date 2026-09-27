@@ -3460,3 +3460,20 @@ add_agbcc_module(MAIN_READ_KEYS main_read_keys
 add_agbcc_module(MAIN_INIT_INTR_HANDLERS main_init_intr_handlers
     SOURCE main
     DEFINES MAIN_INIT_INTR_HANDLERS)
+
+# main callback/timer/RNG incremental decompilation
+add_agbcc_module(MAIN_SET_MAIN_CALLBACK2 main_set_main_callback2
+    SOURCE main
+    DEFINES MAIN_SET_MAIN_CALLBACK2)
+
+add_agbcc_module(MAIN_START_TIMER1 main_start_timer1
+    SOURCE main
+    DEFINES MAIN_START_TIMER1)
+
+add_agbcc_module(MAIN_SEED_RNG_AND_SET_TRAINER_ID main_seed_rng_and_set_trainer_id
+    SOURCE main
+    DEFINES MAIN_SEED_RNG_AND_SET_TRAINER_ID)
+
+add_agbcc_module(MAIN_GET_GENERATED_TRAINER_ID_LOWER main_get_generated_trainer_id_lower
+    SOURCE main
+    DEFINES MAIN_GET_GENERATED_TRAINER_ID_LOWER)

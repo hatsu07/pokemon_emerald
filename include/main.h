@@ -17,7 +17,9 @@ typedef void (*IntrFunc)(void);
 
 struct Main
 {
-    u8 filler00[0x0C];
+    IntrCallback callback1;
+    IntrCallback callback2;
+    IntrCallback savedCallback;
     IntrCallback vblankCallback;
     IntrCallback hblankCallback;
     IntrCallback vcountCallback;
@@ -34,7 +36,8 @@ struct Main
     u16 keyRepeatCounter;
     u16 watchedKeysPressed;
     u16 watchedKeysMask;
-    u8 filler38[0x439 - 0x38];
+    u8 filler38[0x438 - 0x38];
+    u8 state;
     u8 flags;
 };
 
@@ -42,6 +45,10 @@ extern struct Main gMain;
 extern IntrFunc gIntrTable[];
 extern u32 *gTrainerHillVBlankCounter;
 
+void SetMainCallback2(IntrCallback callback);
+void StartTimer1(void);
+void SeedRngAndSetTrainerId(void);
+u16 GetGeneratedTrainerIdLower(void);
 void EnableVCountIntrAtLine150(void);
 void InitKeys(void);
 void InitIntrHandlers(void);
@@ -57,6 +64,12 @@ void ClearTrainerHillVBlankCounter(void);
 void DoSoftReset(void);
 void ClearPokemonCrySongs(void);
 
+typedef char MainCallback1Offset[
+    ((u32)&((struct Main *)0)->callback1 == 0x00) ? 1 : -1];
+typedef char MainCallback2Offset[
+    ((u32)&((struct Main *)0)->callback2 == 0x04) ? 1 : -1];
+typedef char MainSavedCallbackOffset[
+    ((u32)&((struct Main *)0)->savedCallback == 0x08) ? 1 : -1];
 typedef char MainVBlankCallbackOffset[
     ((u32)&((struct Main *)0)->vblankCallback == 0x0C) ? 1 : -1];
 typedef char MainHBlankCallbackOffset[
@@ -87,6 +100,8 @@ typedef char MainWatchedKeysPressedOffset[
     ((u32)&((struct Main *)0)->watchedKeysPressed == 0x34) ? 1 : -1];
 typedef char MainWatchedKeysMaskOffset[
     ((u32)&((struct Main *)0)->watchedKeysMask == 0x36) ? 1 : -1];
+typedef char MainStateOffset[
+    ((u32)&((struct Main *)0)->state == 0x438) ? 1 : -1];
 typedef char MainFlagsOffset[
     ((u32)&((struct Main *)0)->flags == 0x439) ? 1 : -1];
 

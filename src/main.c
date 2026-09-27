@@ -12,6 +12,9 @@
 #define MAIN_POKEMON_CRY_SONG_BYTES (2 * 52)
 #define MAIN_FLAG_IN_BATTLE 0x02
 #define MAIN_BATTLE_TYPE_RNG_SYNC_MASK 0x013F0102
+#define MAIN_REG_TM1CNT_L (*(vu16 *)0x04000104)
+#define MAIN_REG_TM1CNT_H (*(vu16 *)0x04000106)
+#define MAIN_TIMER_ENABLE 0x0080
 #define MAIN_REG_KEYINPUT (*(vu16 *)0x04000130)
 #define MAIN_INTR_VECTOR (*(IntrFunc *)0x03007FFC)
 #define MAIN_KEYS_MASK 0x03FF
@@ -33,6 +36,9 @@ struct MainSoundInfoCompat
     u8 filler00[4];
     u8 pcmDmaCounter;
 };
+
+extern u16 sTrainerIdCompat __asm__("sTrainerId");
+extern void SeedRng(u16 seed);
 
 extern u16 gKeyRepeatContinueDelay;
 extern u16 gKeyRepeatStartDelay;
@@ -67,6 +73,39 @@ extern void ScanlineEffect_Stop(void);
 extern void SiiRtcProtect(void);
 extern void SoftReset(u32 resetFlags);
 extern u8 gPokemonCrySongs[MAIN_POKEMON_CRY_SONG_BYTES];
+
+#if defined(MAIN_SET_MAIN_CALLBACK2)
+void SetMainCallback2(IntrCallback callback)
+{
+    gMain.callback2 = callback;
+    gMain.state = 0;
+}
+#endif
+
+#if defined(MAIN_START_TIMER1)
+void StartTimer1(void)
+{
+    MAIN_REG_TM1CNT_H = MAIN_TIMER_ENABLE;
+}
+#endif
+
+#if defined(MAIN_SEED_RNG_AND_SET_TRAINER_ID)
+void SeedRngAndSetTrainerId(void)
+{
+    u16 val = MAIN_REG_TM1CNT_L;
+
+    SeedRng(val);
+    MAIN_REG_TM1CNT_H = 0;
+    sTrainerIdCompat = val;
+}
+#endif
+
+#if defined(MAIN_GET_GENERATED_TRAINER_ID_LOWER)
+u16 GetGeneratedTrainerIdLower(void)
+{
+    return sTrainerIdCompat;
+}
+#endif
 
 #if defined(MAIN_ENABLE_VCOUNT_INTR_AT_LINE_150)
 void EnableVCountIntrAtLine150(void)
