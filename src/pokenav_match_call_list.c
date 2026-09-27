@@ -51,6 +51,8 @@ struct MapHeaderMatchCallListCompat
 {
     u8 pad[0x14];
     u8 regionMapSectionId;
+    u8 pad15[2];
+    u8 mapType;
 };
 
 extern void *GetSubstructPtr(u32 substructId);
@@ -101,6 +103,8 @@ typedef char MatchCallRematchEntryListMapNumOffset[
     ((u32)&((struct MatchCallRematchEntryListCompat *)0)->mapNum == 0x0C) ? 1 : -1];
 typedef char MapHeaderMatchCallListRegionMapSectionOffset[
     ((u32)&((struct MapHeaderMatchCallListCompat *)0)->regionMapSectionId == 0x14) ? 1 : -1];
+typedef char MapHeaderMatchCallListMapTypeOffset[
+    ((u32)&((struct MapHeaderMatchCallListCompat *)0)->mapType == 0x17) ? 1 : -1];
 
 #if defined(POKENAV_MATCH_CALL_LIST_HAS_REMATCH_ENTRY)
 u32 HasRematchEntry(void)
@@ -270,5 +274,69 @@ void BufferMatchCallNameAndDesc(
         *StringCopy(str + 10, trainerName) = 0;
         str[15] = 0xFF;
     }
+}
+#endif
+
+extern u8 Overworld_MapTypeAllowsTeleportAndFly(u8 mapType);
+extern const u8 gText_MatchCallCantBeMadeHere[];
+extern u8 SelectMatchCallMessage(s32 trainerIdx, u8 *dest);
+extern u8 gStringVar4[];
+extern void MatchCall_GetMessage(u32 idx, u8 *dest);
+extern const u8 *MatchCall_GetOverrideFlavorText(u32 idx, u32 offset);
+extern const u8 *const gMatchCallFlavorTexts[][4];
+extern s32 MatchCall_GetOverrideFacilityClass(u32 idx);
+extern const u8 gFacilityClassToPicIndex[];
+
+#if defined(POKENAV_MATCH_CALL_LIST_MESSAGE_TEXT)
+const u8 *GetMatchCallMessageText(s32 index, u8 *newRematchRequest)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+
+    *newRematchRequest = 0;
+    if (!Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType))
+        return gText_MatchCallCantBeMadeHere;
+
+    if (!state->matchCallEntries[index].isSpecialTrainer)
+    {
+        *newRematchRequest =
+            SelectMatchCallMessage(
+                GetTrainerIdxByRematchIdx(
+                    state->matchCallEntries[index].headerId),
+                gStringVar4);
+    }
+    else
+    {
+        MatchCall_GetMessage(
+            state->matchCallEntries[index].headerId,
+            gStringVar4);
+    }
+
+    return gStringVar4;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_FLAVOR_TEXT)
+const u8 *GetMatchCallFlavorText(s32 index, s32 checkPageEntry)
+{
+    s32 rematchIdx;
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+
+    if (state->matchCallEntries[index].isSpecialTrainer)
+    {
+        rematchIdx = MatchCall_GetRematchTableIdx(
+            state->matchCallEntries[index].headerId);
+        if (rematchIdx == REMATCH_TABLE_ENTRIES)
+            return MatchCall_GetOverrideFlavorText(
+                state->matchCallEntries[index].headerId,
+                checkPageEntry);
+    }
+    else
+    {
+        rematchIdx = state->matchCallEntries[index].headerId;
+    }
+
+    return gMatchCallFlavorTexts[rematchIdx][checkPageEntry];
 }
 #endif

@@ -3867,3 +3867,12 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_OPTION_ID pokenav_match_call_list_optio
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_BUFFER_NAME_DESC pokenav_match_call_list_buffer_name_desc
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_BUFFER_NAME_DESC)
+
+# pokenav_match_call_list MessageFlavor helpers
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_MESSAGE_TEXT pokenav_match_call_list_message_text
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_MESSAGE_TEXT)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_FLAVOR_TEXT pokenav_match_call_list_flavor_text
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_FLAVOR_TEXT)
