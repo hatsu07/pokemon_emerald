@@ -14748,6 +14748,23 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_UNUSED_LOAD_EVENT_OBJECT_PALETTE_SET)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+#define OBJ_EVENT_PAL_TAG_NONE 0x11FF
+
+extern void LoadEventObjectPalette(u16 paletteTag);
+
+void Unused_LoadEventObjectPaletteSet(u16 *paletteTags)
+{
+    u8 i;
+
+    for (i = 0; paletteTags[i] != OBJ_EVENT_PAL_TAG_NONE; i++)
+        LoadEventObjectPalette(paletteTags[i]);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_UNUSED_LOAD_EVENT_OBJECT_PALETTE_SET */
+
 #if defined(EVENT_OBJECT_MOVEMENT_LOAD_SPRITE_PALETTE_IF_TAG_EXISTS)
 typedef unsigned char u8;
 typedef unsigned short u16;

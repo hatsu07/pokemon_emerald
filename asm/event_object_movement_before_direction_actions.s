@@ -2796,34 +2796,3 @@ _0808E222:
 _0808E228: .4byte 0x000011FF
 _0808E22C: .4byte sObjectEventSpritePalettes
 	thumb_func_end LoadEventObjectPalette
-
-	thumb_func_start Unused_LoadEventObjectPaletteSet
-Unused_LoadEventObjectPaletteSet:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	movs r4, #0
-	ldrh r0, [r5]
-	ldr r1, _0808E260
-	cmp r0, r1
-	beq _0808E25A
-	adds r6, r1, #0
-_0808E240:
-	lsls r0, r4, #1
-	adds r0, r0, r5
-	ldrh r0, [r0]
-	bl LoadEventObjectPalette
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	lsls r0, r4, #1
-	adds r0, r0, r5
-	ldrh r0, [r0]
-	cmp r0, r6
-	bne _0808E240
-_0808E25A:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808E260: .4byte 0x000011FF
-	thumb_func_end Unused_LoadEventObjectPaletteSet
