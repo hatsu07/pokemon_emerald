@@ -14748,6 +14748,315 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_INIT_EVENT_OBJECT_STATE_FROM_TEMPLATE) \
+ || defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_ID_BY_LOCAL_ID) \
+ || defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_ID_BY_LOCAL_ID_AND_MAP_INTERNAL) \
+ || defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_ID_BY_XY) \
+ || defined(EVENT_OBJECT_MOVEMENT_TRY_GET_EVENT_OBJECT_ID_BY_LOCAL_ID_AND_MAP) \
+ || defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_ID_BY_LOCAL_ID_AND_MAP) \
+ || defined(EVENT_OBJECT_MOVEMENT_GET_FIRST_INACTIVE_EVENT_OBJECT_ID)
+
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+#define OBJECT_EVENTS_COUNT_LOOKUP_INIT 16
+#define LOCALID_PLAYER_LOOKUP_INIT 0xFF
+#define MAP_OFFSET_LOOKUP_INIT 7
+
+struct Coords16LookupInitCompat
+{
+    s16 x;
+    s16 y;
+};
+
+struct ObjectEventTemplateLookupInitCompat
+{
+    u8 localId;
+    u8 graphicsId;
+    u8 kind;
+    u8 padding03;
+    s16 x;
+    s16 y;
+    u8 elevation;
+    u8 movementType;
+    u16 movementRangeX:4;
+    u16 movementRangeY:4;
+    u16 padding0A_hi:8;
+    u16 trainerType;
+    u16 trainerRange_berryTreeId;
+    const u8 *script;
+    u16 flagId;
+    u16 padding16;
+};
+
+struct ObjectEventLookupInitCompat
+{
+    u32 active:1;
+    u32 singleMovementActive:1;
+    u32 triggerGroundEffectsOnMove:1;
+    u32 triggerGroundEffectsOnStop:1;
+    u32 disableCoveringGroundEffects:1;
+    u32 landingJump:1;
+    u32 heldMovementActive:1;
+    u32 heldMovementFinished:1;
+
+    u32 frozen:1;
+    u32 facingDirectionLocked:1;
+    u32 disableAnim:1;
+    u32 enableAnim:1;
+    u32 inanimate:1;
+    u32 invisible:1;
+    u32 offScreen:1;
+    u32 trackedByCamera:1;
+
+    u32 isPlayer:1;
+    u32 hasReflection:1;
+    u32 inShortGrass:1;
+    u32 inShallowFlowingWater:1;
+    u32 inSandPile:1;
+    u32 inHotSprings:1;
+    u32 hasShadow:1;
+    u32 spriteAnimPausedBackup:1;
+
+    u32 spriteAffineAnimPausedBackup:1;
+    u32 disableJumpLandingGroundEffect:1;
+    u32 fixedPriority:1;
+    u32 hideReflection:1;
+    u32 paddingFlags:4;
+
+    u8 spriteId;
+    u8 graphicsId;
+    u8 movementType;
+    u8 trainerType;
+    u8 localId;
+    u8 mapNum;
+    u8 mapGroup;
+
+    u8 currentElevation:4;
+    u8 previousElevation:4;
+
+    struct Coords16LookupInitCompat initialCoords;
+    struct Coords16LookupInitCompat currentCoords;
+    struct Coords16LookupInitCompat previousCoords;
+
+    u16 facingDirection:4;
+    u16 movementDirection:4;
+    struct __attribute__((packed))
+    {
+        u8 rangeX:4;
+        u8 rangeY:4;
+    } range;
+
+    u8 fieldEffectSpriteId;
+    u8 warpArrowSpriteId;
+    u8 movementActionId;
+    u8 trainerRange_berryTreeId;
+    u8 currentMetatileBehavior;
+    u8 previousMetatileBehavior;
+    u8 previousMovementDirection;
+    u8 directionSequenceIndex;
+    u8 playerCopyableMovement;
+    u8 padding23;
+};
+
+extern struct ObjectEventLookupInitCompat gObjectEvents[];
+extern const u8 sMovementTypeInitialDirections[];
+extern const u8 sMovementTypeInitialFacingCycleFlags[];
+
+extern u8 GetAvailableEventObjectId(
+    u16 localId,
+    u8 mapNum,
+    u8 mapGroup,
+    u8 *objectEventId);
+extern void ClearEventObject(struct ObjectEventLookupInitCompat *objectEvent);
+extern void SetEventObjectDirection(
+    struct ObjectEventLookupInitCompat *objectEvent,
+    u8 direction);
+extern void SetEventObjectDynamicGraphicsId(
+    struct ObjectEventLookupInitCompat *objectEvent);
+
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_INIT_EVENT_OBJECT_STATE_FROM_TEMPLATE)
+u8 InitEventObjectStateFromTemplate(
+    const struct ObjectEventTemplateLookupInitCompat *objectEventTemplate,
+    u8 mapNum,
+    u8 mapGroup)
+{
+    struct ObjectEventLookupInitCompat *objectEvent;
+    u8 objectEventId;
+    s16 x;
+    s16 y;
+
+    if (GetAvailableEventObjectId(
+            objectEventTemplate->localId,
+            mapNum,
+            mapGroup,
+            &objectEventId))
+        return OBJECT_EVENTS_COUNT_LOOKUP_INIT;
+
+    objectEvent = &gObjectEvents[objectEventId];
+    ClearEventObject(objectEvent);
+
+    x = objectEventTemplate->x + MAP_OFFSET_LOOKUP_INIT;
+    y = objectEventTemplate->y + MAP_OFFSET_LOOKUP_INIT;
+
+    objectEvent->active = 1;
+    objectEvent->triggerGroundEffectsOnMove = 1;
+    objectEvent->graphicsId = objectEventTemplate->graphicsId;
+    objectEvent->movementType = objectEventTemplate->movementType;
+    objectEvent->localId = objectEventTemplate->localId;
+    objectEvent->mapNum = mapNum;
+    objectEvent->mapGroup = mapGroup;
+    objectEvent->initialCoords.x = x;
+    objectEvent->initialCoords.y = y;
+    objectEvent->currentCoords.x = x;
+    objectEvent->currentCoords.y = y;
+    objectEvent->previousCoords.x = x;
+    objectEvent->previousCoords.y = y;
+    objectEvent->currentElevation = objectEventTemplate->elevation;
+    objectEvent->previousElevation = objectEventTemplate->elevation;
+    objectEvent->range.rangeX = objectEventTemplate->movementRangeX;
+    objectEvent->range.rangeY = objectEventTemplate->movementRangeY;
+    objectEvent->trainerType = objectEventTemplate->trainerType;
+    objectEvent->mapNum = mapNum;
+    objectEvent->trainerRange_berryTreeId =
+        objectEventTemplate->trainerRange_berryTreeId;
+    objectEvent->previousMovementDirection =
+        sMovementTypeInitialDirections[objectEventTemplate->movementType];
+
+    SetEventObjectDirection(
+        objectEvent,
+        objectEvent->previousMovementDirection);
+    SetEventObjectDynamicGraphicsId(objectEvent);
+
+    if (sMovementTypeInitialFacingCycleFlags[objectEvent->movementType])
+    {
+        if (objectEvent->range.rangeX == 0)
+            objectEvent->range.rangeX++;
+        if (objectEvent->range.rangeY == 0)
+            objectEvent->range.rangeY++;
+    }
+
+    return objectEventId;
+}
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_ID_BY_LOCAL_ID)
+u8 GetEventObjectIdByLocalId(u8 localId)
+{
+    u8 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT_LOOKUP_INIT; i++)
+    {
+        if (gObjectEvents[i].active
+            && gObjectEvents[i].localId == localId)
+            return i;
+    }
+
+    return OBJECT_EVENTS_COUNT_LOOKUP_INIT;
+}
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_ID_BY_LOCAL_ID_AND_MAP_INTERNAL)
+u8 GetEventObjectIdByLocalIdAndMapInternal(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup)
+{
+    u8 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT_LOOKUP_INIT; i++)
+    {
+        if (gObjectEvents[i].active
+            && gObjectEvents[i].localId == localId
+            && gObjectEvents[i].mapNum == mapNum
+            && gObjectEvents[i].mapGroup == mapGroup)
+            return i;
+    }
+
+    return OBJECT_EVENTS_COUNT_LOOKUP_INIT;
+}
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_ID_BY_XY)
+u8 GetEventObjectIdByXY(s16 x, s16 y)
+{
+    u8 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT_LOOKUP_INIT; i++)
+    {
+        if (gObjectEvents[i].active
+            && gObjectEvents[i].currentCoords.x == x
+            && gObjectEvents[i].currentCoords.y == y)
+            break;
+    }
+
+    return i;
+}
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_TRY_GET_EVENT_OBJECT_ID_BY_LOCAL_ID_AND_MAP)
+extern u8 GetEventObjectIdByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup);
+
+u8 TryGetEventObjectIdByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup,
+    u8 *objectEventId)
+{
+    *objectEventId =
+        GetEventObjectIdByLocalIdAndMap(localId, mapNum, mapGroup);
+
+    if (*objectEventId == OBJECT_EVENTS_COUNT_LOOKUP_INIT)
+        return 1;
+    else
+        return 0;
+}
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_GET_EVENT_OBJECT_ID_BY_LOCAL_ID_AND_MAP)
+extern u8 GetEventObjectIdByLocalId(u8 localId);
+extern u8 GetEventObjectIdByLocalIdAndMapInternal(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup);
+
+u8 GetEventObjectIdByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup)
+{
+    if (localId < LOCALID_PLAYER_LOOKUP_INIT)
+        return GetEventObjectIdByLocalIdAndMapInternal(
+            localId,
+            mapNum,
+            mapGroup);
+
+    return GetEventObjectIdByLocalId(localId);
+}
+#endif
+
+#if defined(EVENT_OBJECT_MOVEMENT_GET_FIRST_INACTIVE_EVENT_OBJECT_ID)
+u8 GetFirstInactiveEventObjectId(void)
+{
+    u8 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT_LOOKUP_INIT; i++)
+    {
+        if (!gObjectEvents[i].active)
+            break;
+    }
+
+    return i;
+}
+#endif
+
 #if defined(EVENT_OBJECT_MOVEMENT_UNREF_TRY_INIT_LOCAL_EVENT_OBJECT)
 typedef unsigned char u8;
 typedef unsigned short u16;
