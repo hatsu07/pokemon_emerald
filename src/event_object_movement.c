@@ -14748,6 +14748,286 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_SPAWN_OBJECT_EVENT_ON_RETURN_TO_FIELD)
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+struct Coords16Compat
+{
+    s16 x;
+    s16 y;
+};
+
+struct OamDataCompat
+{
+    u32 y:8;
+    u32 affineMode:2;
+    u32 objMode:2;
+    u32 mosaic:1;
+    u32 bpp:1;
+    u32 shape:2;
+    u32 x:9;
+    u32 matrixNum:5;
+    u32 size:2;
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+struct SpriteFrameImageCompat
+{
+    const void *data;
+    u16 size;
+};
+
+struct SpriteTemplateCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    const struct OamDataCompat *oam;
+    const void *anims;
+    const struct SpriteFrameImageCompat *images;
+    const void *affineAnims;
+    void (*callback)(void *);
+};
+
+struct ObjectEventGraphicsInfoCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    u16 reflectionPaletteTag;
+    u16 size;
+    s16 width;
+    s16 height;
+    u8 paletteSlot:4;
+    u8 shadowSize:2;
+    u8 inanimate:1;
+    u8 disableReflectionPaletteLoad:1;
+    u8 tracks;
+    u8 pad0E[2];
+    const struct OamDataCompat *oam;
+    const void *subspriteTables;
+    const void *anims;
+    const struct SpriteFrameImageCompat *images;
+    const void *affineAnims;
+};
+
+struct LinkPlayerObjectEventCompat
+{
+    u8 active;
+    u8 linkPlayerId;
+    u8 objEventId;
+    u8 movementMode;
+};
+
+struct ObjectEventCompat
+{
+    u32 active:1;
+    u32 singleMovementActive:1;
+    u32 triggerGroundEffectsOnMove:1;
+    u32 triggerGroundEffectsOnStop:1;
+    u32 disableCoveringGroundEffects:1;
+    u32 landingJump:1;
+    u32 heldMovementActive:1;
+    u32 heldMovementFinished:1;
+
+    u32 frozen:1;
+    u32 facingDirectionLocked:1;
+    u32 disableAnim:1;
+    u32 enableAnim:1;
+    u32 inanimate:1;
+    u32 invisible:1;
+    u32 offScreen:1;
+    u32 trackedByCamera:1;
+
+    u32 isPlayer:1;
+    u32 hasReflection:1;
+    u32 inShortGrass:1;
+    u32 inShallowFlowingWater:1;
+    u32 inSandPile:1;
+    u32 inHotSprings:1;
+    u32 hasShadow:1;
+    u32 spriteAnimPausedBackup:1;
+
+    u32 spriteAffineAnimPausedBackup:1;
+    u32 disableJumpLandingGroundEffect:1;
+    u32 fixedPriority:1;
+    u32 hideReflection:1;
+    u32 restFlags:4;
+
+    u8 spriteId;
+    u8 graphicsId;
+    u8 movementType;
+    u8 trainerType;
+    u8 localId;
+    u8 mapNum;
+    u8 mapGroup;
+    u8 currentElevation:4;
+    u8 previousElevation:4;
+    struct Coords16Compat initialCoords;
+    struct Coords16Compat currentCoords;
+    struct Coords16Compat previousCoords;
+    u16 facingDirection:4;
+    u16 movementDirection:4;
+    u16 range:8;
+    u8 fieldEffectSpriteId;
+    u8 warpArrowSpriteId;
+    u8 movementActionId;
+    u8 trainerRange_berryTreeId;
+    u8 currentMetatileBehavior;
+    u8 previousMetatileBehavior;
+    u8 previousMovementDirection;
+    u8 directionSequenceIndex;
+    u8 playerCopyableMovement;
+    u8 pad23;
+};
+
+struct SpriteCompat
+{
+    struct OamDataCompat oam;
+    const void *anims;
+    const struct SpriteFrameImageCompat *images;
+    const void *affineAnims;
+    const struct SpriteTemplateCompat *template;
+    const void *subspriteTables;
+    void (*callback)(void *);
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
+    s8 centerToCornerVecX;
+    s8 centerToCornerVecY;
+    u8 animNum;
+    u8 animCmdIndex;
+    u8 animFlags;
+    u8 animLoopCounter;
+    s16 data[8];
+    u16 inUse:1;
+    u16 coordOffsetEnabled:1;
+    u16 invisible:1;
+    u16 flags3:1;
+    u16 flags4:1;
+    u16 flags5:1;
+    u16 flags6:1;
+    u16 flags7:1;
+    u16 hFlip:1;
+    u16 vFlip:1;
+    u16 animBeginning:1;
+    u16 affineAnimBeginning:1;
+    u16 animEnded:1;
+    u16 affineAnimEnded:1;
+    u16 usingSheet:1;
+    u16 anchored:1;
+    u16 sheetTileStart;
+    u8 subspriteTableNum:6;
+    u8 subspriteMode:2;
+    u8 subpriority;
+};
+
+extern struct LinkPlayerObjectEventCompat gLinkPlayerObjectEvents[4];
+extern struct ObjectEventCompat gObjectEvents[];
+extern struct SpriteCompat gSprites[];
+
+extern const struct ObjectEventGraphicsInfoCompat *GetEventObjectGraphicsInfo(u8 graphicsId);
+extern void MakeObjectTemplateFromEventObjectGraphicsInfoWithCallbackIndex(
+    u16 graphicsId,
+    u16 movementType,
+    struct SpriteTemplateCompat *spriteTemplate,
+    const void **subspriteTables);
+extern void LoadPlayerObjectReflectionPalette(u16 paletteTag, u8 paletteSlot);
+extern void LoadSpecialObjectReflectionPalette(u16 paletteTag, u8 paletteSlot);
+extern void _PatchObjectPalette(u16 paletteTag, u8 paletteSlot);
+extern u8 CreateSprite(const struct SpriteTemplateCompat *spriteTemplate, s16 x, s16 y, u8 subpriority);
+extern void GetMapCoordsFromSpritePos(s16 x, s16 y, s16 *destX, s16 *destY);
+extern void SetPlayerAvatarEventObjectIdAndObjectId(u8 objectEventId, u8 spriteId);
+extern u8 CreateWarpArrowSprite(void);
+extern void SetSubspriteTables(struct SpriteCompat *sprite, const void *subspriteTables);
+extern u8 GetFaceDirectionAnimNum(u8 direction);
+extern void StartSpriteAnim(struct SpriteCompat *sprite, u8 animNum);
+extern void ResetObjectEventFldEffData(struct ObjectEventCompat *objectEvent);
+extern void SetObjectSubpriorityByZCoord(u8 elevation, struct SpriteCompat *sprite, u8 subpriority);
+
+void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
+{
+    u8 i;
+    u8 paletteSlot;
+    struct SpriteCompat *sprite;
+    struct ObjectEventCompat *objectEvent;
+    struct SpriteTemplateCompat spriteTemplate;
+    struct SpriteFrameImageCompat spriteFrameImage;
+    const void *subspriteTables;
+    const struct ObjectEventGraphicsInfoCompat *graphicsInfo;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (gLinkPlayerObjectEvents[i].active && objectEventId == gLinkPlayerObjectEvents[i].objEventId)
+            return;
+    }
+
+    objectEvent = &gObjectEvents[objectEventId];
+    subspriteTables = 0;
+    graphicsInfo = GetEventObjectGraphicsInfo(objectEvent->graphicsId);
+    spriteFrameImage.size = graphicsInfo->size;
+    MakeObjectTemplateFromEventObjectGraphicsInfoWithCallbackIndex(
+        objectEvent->graphicsId, objectEvent->movementType, &spriteTemplate, &subspriteTables);
+    spriteTemplate.images = &spriteFrameImage;
+
+    *(u16 *)&spriteTemplate.paletteTag = 0xFFFF;
+    paletteSlot = graphicsInfo->paletteSlot;
+    if (paletteSlot == 0)
+    {
+        LoadPlayerObjectReflectionPalette(graphicsInfo->paletteTag, graphicsInfo->paletteSlot);
+    }
+    else if (paletteSlot == 10)
+    {
+        LoadSpecialObjectReflectionPalette(graphicsInfo->paletteTag, graphicsInfo->paletteSlot);
+    }
+    else if (paletteSlot >= 16)
+    {
+        paletteSlot -= 16;
+        _PatchObjectPalette(graphicsInfo->paletteTag, paletteSlot);
+    }
+    *(u16 *)&spriteTemplate.paletteTag = 0xFFFF;
+
+    i = CreateSprite(&spriteTemplate, 0, 0, 0);
+    if (i != 64)
+    {
+        sprite = &gSprites[i];
+        GetMapCoordsFromSpritePos(
+            x + objectEvent->currentCoords.x,
+            y + objectEvent->currentCoords.y,
+            &sprite->x,
+            &sprite->y);
+        sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
+        sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
+        sprite->x += 8;
+        sprite->y += 16 + sprite->centerToCornerVecY;
+        sprite->images = graphicsInfo->images;
+        if (objectEvent->movementType == 11)
+        {
+            SetPlayerAvatarEventObjectIdAndObjectId(objectEventId, i);
+            objectEvent->warpArrowSpriteId = CreateWarpArrowSprite();
+        }
+        if (subspriteTables != 0)
+            SetSubspriteTables(sprite, subspriteTables);
+
+        sprite->oam.paletteNum = paletteSlot;
+        sprite->coordOffsetEnabled = 1;
+        sprite->data[0] = objectEventId;
+        objectEvent->spriteId = i;
+        if (!objectEvent->inanimate && objectEvent->movementType != 11)
+            StartSpriteAnim(sprite, GetFaceDirectionAnimNum(objectEvent->facingDirection));
+
+        ResetObjectEventFldEffData(objectEvent);
+        SetObjectSubpriorityByZCoord(objectEvent->previousElevation, sprite, 1);
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SPAWN_OBJECT_EVENT_ON_RETURN_TO_FIELD */
+
 #if defined(EVENT_OBJECT_MOVEMENT_RESET_OBJECT_EVENT_FLD_EFF_DATA)
 typedef unsigned char u8;
 typedef unsigned int u32;
