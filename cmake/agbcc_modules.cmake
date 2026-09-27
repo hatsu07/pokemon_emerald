@@ -3495,3 +3495,36 @@ add_agbcc_module(MAIN_CALL_CALLBACKS main_call_callbacks
 add_agbcc_module(MAIN_AGB_MAIN main_agb_main
     SOURCE main
     DEFINES MAIN_AGB_MAIN)
+
+# pokenav resource accessor incremental decompilation
+add_agbcc_module(POKENAV_ALLOC_SUBSTRUCT pokenav_alloc_substruct
+    SOURCE pokenav
+    DEFINES POKENAV_ALLOC_SUBSTRUCT)
+
+add_agbcc_module(POKENAV_GET_SUBSTRUCT_PTR pokenav_get_substruct_ptr
+    SOURCE pokenav
+    DEFINES POKENAV_GET_SUBSTRUCT_PTR)
+
+add_agbcc_module(POKENAV_FREE_SUBSTRUCT pokenav_free_substruct
+    SOURCE pokenav
+    DEFINES POKENAV_FREE_SUBSTRUCT)
+
+add_agbcc_module(POKENAV_GET_MODE pokenav_get_mode
+    SOURCE pokenav
+    DEFINES POKENAV_GET_MODE)
+
+add_agbcc_module(POKENAV_SET_MODE pokenav_set_mode
+    SOURCE pokenav
+    DEFINES POKENAV_SET_MODE)
+
+add_agbcc_module(POKENAV_SET_SELECTED_CONDITION_SEARCH pokenav_set_selected_condition_search
+    SOURCE pokenav
+    DEFINES POKENAV_SET_SELECTED_CONDITION_SEARCH)
+
+add_agbcc_module(POKENAV_GET_SELECTED_CONDITION_SEARCH pokenav_get_selected_condition_search
+    SOURCE pokenav
+    DEFINES POKENAV_GET_SELECTED_CONDITION_SEARCH)
+
+add_agbcc_module(POKENAV_HAS_ANY_RIBBON_MON pokenav_has_any_ribbon_mon
+    SOURCE pokenav
+    DEFINES POKENAV_HAS_ANY_RIBBON_MON)

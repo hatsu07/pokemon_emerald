@@ -1482,3 +1482,10 @@ replace_linker_text_placement(
     main
     "${MAIN_TEXT_PLACEMENT}"
     "main tail C replacements")
+
+# pokenav.c incremental decompilation
+set(POKENAV_TEXT_PLACEMENT "${ASM_BUILD_DIR}/pokenav.o(.text);\n        ${C_BUILD_DIR}/pokenav_alloc_substruct.o(.text);\n        ${C_BUILD_DIR}/pokenav_get_substruct_ptr.o(.text);\n        ${C_BUILD_DIR}/pokenav_free_substruct.o(.text);\n        ${C_BUILD_DIR}/pokenav_get_mode.o(.text);\n        ${C_BUILD_DIR}/pokenav_set_mode.o(.text);\n        ${C_BUILD_DIR}/pokenav_set_selected_condition_search.o(.text);\n        ${C_BUILD_DIR}/pokenav_get_selected_condition_search.o(.text);\n        ${C_BUILD_DIR}/pokenav_has_any_ribbon_mon.o(.text);")
+replace_linker_text_placement(
+    pokenav
+    "${POKENAV_TEXT_PLACEMENT}"
+    LINKER_SCRIPT_CONTENT)
