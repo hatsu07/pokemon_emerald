@@ -14748,6 +14748,43 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_SET_OBJECT_EVENT_SPRITE_POS_BY_LOCAL_ID_AND_MAP)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct ObjectEventCompat
+{
+    u8 flags[4];
+    u8 spriteId;
+    u8 rest[31];
+};
+
+struct SpriteCompat
+{
+    u8 pad0[0x24];
+    s16 x2;
+    s16 y2;
+    u8 rest[0x1c];
+};
+
+extern struct ObjectEventCompat gObjectEvents[];
+extern struct SpriteCompat gSprites[];
+extern u8 TryGetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, u8 *objectEventId);
+
+void SetObjectEventSpritePosByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y)
+{
+    u8 objectEventId;
+    struct SpriteCompat *sprite;
+
+    if (!TryGetEventObjectIdByLocalIdAndMap(localId, mapNum, mapGroup, &objectEventId))
+    {
+        sprite = &gSprites[gObjectEvents[objectEventId].spriteId];
+        sprite->x2 = x;
+        sprite->y2 = y;
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SET_OBJECT_EVENT_SPRITE_POS_BY_LOCAL_ID_AND_MAP */
+
 #if defined(EVENT_OBJECT_MOVEMENT_FREE_AND_RESERVE_OBJECT_SPRITE_PALETTES)
 typedef unsigned char u8;
 
