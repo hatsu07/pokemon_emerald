@@ -14748,6 +14748,198 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_UNREF_TRY_INIT_LOCAL_EVENT_OBJECT)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+#define OBJECT_EVENTS_COUNT_UNREF_LOCAL 16
+#define HILL_TRAINERS_PER_FLOOR_UNREF_LOCAL 2
+
+struct ObjectEventTemplateUnrefLocalCompat
+{
+    u8 localId;
+    u8 filler01[0x13];
+    u16 flagId;
+    u8 filler16[2];
+};
+
+struct MapEventsUnrefLocalCompat
+{
+    u8 objectEventCount;
+};
+
+struct MapHeaderUnrefLocalCompat
+{
+    u32 filler00;
+    const struct MapEventsUnrefLocalCompat *events;
+};
+
+struct SaveBlock1UnrefLocalCompat
+{
+    u8 filler00[4];
+    u8 mapGroup;
+    u8 mapNum;
+    u8 filler06[0xC70 - 6];
+    struct ObjectEventTemplateUnrefLocalCompat objectEventTemplates[1];
+};
+
+extern struct MapHeaderUnrefLocalCompat gMapHeader;
+extern struct SaveBlock1UnrefLocalCompat *gSaveBlock1Ptr;
+
+extern u8 InBattlePyramid(void);
+extern u8 GetNumBattlePyramidEventObjects(void);
+extern u32 InTrainerHill(void);
+extern u8 FlagGet(u16 flagId);
+extern u8 InitEventObjectStateFromTemplate(
+    const struct ObjectEventTemplateUnrefLocalCompat *objectEventTemplate,
+    u8 mapNum,
+    u8 mapGroup);
+
+u8 Unref_TryInitLocalEventObject(u8 localId)
+{
+    u8 i;
+    u8 objectEventCount;
+    struct ObjectEventTemplateUnrefLocalCompat *objectEventTemplate;
+
+    if (gMapHeader.events != 0)
+    {
+        if (InBattlePyramid())
+            objectEventCount = GetNumBattlePyramidEventObjects();
+        else if (InTrainerHill())
+            objectEventCount = HILL_TRAINERS_PER_FLOOR_UNREF_LOCAL;
+        else
+            objectEventCount = gMapHeader.events->objectEventCount;
+
+        for (i = 0; i < objectEventCount; i++)
+        {
+            objectEventTemplate = &gSaveBlock1Ptr->objectEventTemplates[i];
+            if (objectEventTemplate->localId == localId
+                && !FlagGet(objectEventTemplate->flagId))
+            {
+                return InitEventObjectStateFromTemplate(
+                    objectEventTemplate,
+                    gSaveBlock1Ptr->mapNum,
+                    gSaveBlock1Ptr->mapGroup);
+            }
+        }
+    }
+
+    return OBJECT_EVENTS_COUNT_UNREF_LOCAL;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_UNREF_TRY_INIT_LOCAL_EVENT_OBJECT */
+
+#if defined(EVENT_OBJECT_MOVEMENT_GET_AVAILABLE_EVENT_OBJECT_ID)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+#define OBJECT_EVENTS_COUNT_GET_AVAILABLE_LOCAL 16
+
+struct ObjectEventGetAvailableCompat
+{
+    u8 active:1;
+    u8 fillerFlag0:7;
+    u8 filler01[7];
+    u8 localId;
+    u8 mapNum;
+    u8 mapGroup;
+    u8 filler0B[0x24 - 0x0B];
+};
+
+extern struct ObjectEventGetAvailableCompat gObjectEvents[];
+
+u8 GetAvailableEventObjectId(
+    u16 localId,
+    u8 mapNum,
+    u8 mapGroup,
+    u8 *objectEventId)
+{
+    u8 i = 0;
+
+    for (i = 0;
+         i < OBJECT_EVENTS_COUNT_GET_AVAILABLE_LOCAL
+             && gObjectEvents[i].active;
+         i++)
+    {
+        if (gObjectEvents[i].localId == localId
+            && gObjectEvents[i].mapNum == mapNum
+            && gObjectEvents[i].mapGroup == mapGroup)
+            return 1;
+    }
+
+    if (i >= OBJECT_EVENTS_COUNT_GET_AVAILABLE_LOCAL)
+        return 1;
+
+    *objectEventId = i;
+
+    for (; i < OBJECT_EVENTS_COUNT_GET_AVAILABLE_LOCAL; i++)
+    {
+        if (gObjectEvents[i].active
+            && gObjectEvents[i].localId == localId
+            && gObjectEvents[i].mapNum == mapNum
+            && gObjectEvents[i].mapGroup == mapGroup)
+            return 1;
+    }
+
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GET_AVAILABLE_EVENT_OBJECT_ID */
+
+#if defined(EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT)
+typedef unsigned char u8;
+
+struct ObjectEventRemoveCompat
+{
+    u8 active:1;
+    u8 fillerFlag0:7;
+    u8 filler01[0x23];
+};
+
+extern void RemoveEventObjectInternal(struct ObjectEventRemoveCompat *objectEvent);
+
+void RemoveEventObject(struct ObjectEventRemoveCompat *objectEvent)
+{
+    objectEvent->active = 0;
+    RemoveEventObjectInternal(objectEvent);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT */
+
+#if defined(EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT_BY_LOCAL_ID_AND_MAP)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+struct ObjectEventRemoveByLocalCompat
+{
+    u8 filler00[0x24];
+};
+
+extern struct ObjectEventRemoveByLocalCompat gObjectEvents[];
+
+extern u8 TryGetEventObjectIdByLocalIdAndMap(
+    u8 localId,
+    u8 mapNum,
+    u8 mapGroup,
+    u8 *objectEventId);
+extern u16 GetEventObjectFlagIdByEventObjectId(u8 objectEventId);
+extern u8 FlagSet(u16 flagId);
+extern void RemoveEventObject(struct ObjectEventRemoveByLocalCompat *objectEvent);
+
+void RemoveEventObjectByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup)
+{
+    u8 objectEventId;
+
+    if (!TryGetEventObjectIdByLocalIdAndMap(
+            localId,
+            mapNum,
+            mapGroup,
+            &objectEventId))
+    {
+        FlagSet(GetEventObjectFlagIdByEventObjectId(objectEventId));
+        RemoveEventObject(&gObjectEvents[objectEventId]);
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT_BY_LOCAL_ID_AND_MAP */
+
 #if defined(EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT_INTERNAL)
 typedef signed char s8;
 typedef unsigned char u8;

@@ -2116,6 +2116,22 @@ add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_copy_pla
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_COPY_PLAYER_JUMP_TAIL)
 
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_unref_try_init_local_event_object
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_UNREF_TRY_INIT_LOCAL_EVENT_OBJECT)
+
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_get_available_event_object_id
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_GET_AVAILABLE_EVENT_OBJECT_ID)
+
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_remove_event_object
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT)
+
+add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_remove_event_object_by_local_id_and_map
+    SOURCE event_object_movement
+    DEFINES EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT_BY_LOCAL_ID_AND_MAP)
+
 add_agbcc_module(EVENT_OBJECT_GET_STEP_ANIM_TABLE event_object_movement_remove_event_object_internal
     SOURCE event_object_movement
     DEFINES EVENT_OBJECT_MOVEMENT_REMOVE_EVENT_OBJECT_INTERNAL)
