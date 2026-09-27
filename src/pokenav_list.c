@@ -18,6 +18,12 @@
 #define POKENAV_FONT_NARROW 1
 #define POKENAV_PIXEL_FILL(n) ((n) | ((n) << 4))
 
+#define POKENAV_WINDOW_BG 0
+#define POKENAV_WINDOW_TILE_DATA 7
+#define POKENAV_COPYWIN_MAP 1
+#define POKENAV_CPU_FAST_SET_SRC_FIXED 0x01000000
+#define POKENAV_CPU_FAST_SET_COUNT_MASK 0x001FFFFF
+
 
 struct PokenavCompressedSpriteSheetCompat
 {
@@ -65,6 +71,11 @@ extern const u8 *const gPokenavMatchCallInfoLabelTexts[3];
 extern const u8 sMatchCallFieldNameTextColors[3];
 extern const u8 sMatchCallFlavorTextLineOffsets[4];
 
+extern u32 GetWindowAttribute(u8 windowId, u8 attributeId);
+extern void *GetBgTilemapBuffer(u8 bg);
+extern void CpuFastSet(const void *src, void *dest, u32 control);
+extern void ClearRematchPokeballIcon(u16 windowId, u32 index);
+
 struct PokenavBgTemplateCompat
 {
     u16 bg:2;
@@ -108,6 +119,25 @@ struct PokenavSpriteFlagsRawCompat
 };
 
 #define POKENAV_SPRITE_FLAGS(sprite)     (*(struct PokenavSpriteFlagsCompat *)(sprite))
+
+#define POKENAV_CPU_FAST_FILL(value, dest, size)                               \
+    {                                                                          \
+        volatile u32 _fillValue = (u32)(value);                                \
+        CpuFastSet(                                                            \
+            (const void *)&_fillValue,                                         \
+            (dest),                                                            \
+            POKENAV_CPU_FAST_SET_SRC_FIXED                                     \
+                | ((((u32)(size)) / 4) & POKENAV_CPU_FAST_SET_COUNT_MASK));   \
+    }
+
+#define POKENAV_CPU_FAST_FILL8(value, dest, size)                              \
+    POKENAV_CPU_FAST_FILL(                                                     \
+        (((u32)(value)) << 24)                                                 \
+            | (((u32)(value)) << 16)                                          \
+            | (((u32)(value)) << 8)                                           \
+            | ((u32)(value)),                                                 \
+        (dest),                                                               \
+        (size))
 
 struct PokenavListMenuWindow
 {
@@ -591,5 +621,73 @@ void PrintMatchCallFlavorText(
             list->listWindow.width,
             2);
     }
+}
+#endif
+
+#if defined(POKENAV_LIST_ERASE_LIST_ENTRY)
+void EraseListEntry(
+    struct PokenavListMenuWindow *listWindow,
+    s32 offset,
+    s32 entries)
+{
+    u8 *tileData =
+        (u8 *)GetWindowAttribute(listWindow->windowId, POKENAV_WINDOW_TILE_DATA);
+    u32 width = listWindow->width * 64;
+
+    offset = (listWindow->unkA + offset) & 0xF;
+    if (offset + entries <= 16)
+    {
+        POKENAV_CPU_FAST_FILL8(
+            POKENAV_PIXEL_FILL(1),
+            tileData + offset * width,
+            entries * width);
+        CopyWindowToVram(listWindow->windowId, POKENAV_COPYWIN_GFX);
+    }
+    else
+    {
+        u32 firstEntries = 16 - offset;
+        u32 remainingEntries = entries - firstEntries;
+
+        POKENAV_CPU_FAST_FILL8(
+            POKENAV_PIXEL_FILL(1),
+            tileData + offset * width,
+            firstEntries * width);
+        POKENAV_CPU_FAST_FILL8(
+            POKENAV_PIXEL_FILL(1),
+            tileData,
+            remainingEntries * width);
+        CopyWindowToVram(listWindow->windowId, POKENAV_COPYWIN_GFX);
+    }
+
+    for (entries--;
+         entries != -1;
+         offset = (offset + 1) & 0xF, entries--)
+    {
+        ClearRematchPokeballIcon(listWindow->windowId, offset);
+    }
+
+    CopyWindowToVram(listWindow->windowId, POKENAV_COPYWIN_MAP);
+}
+#endif
+
+#if defined(POKENAV_LIST_SET_LIST_MARGIN_TILE)
+void SetListMarginTile(struct PokenavListMenuWindow *listWindow, u32 draw)
+{
+    u16 value;
+    u16 *tilemapBuffer =
+        (u16 *)GetBgTilemapBuffer(
+            GetWindowAttribute(listWindow->windowId, POKENAV_WINDOW_BG));
+
+    tilemapBuffer += (listWindow->unkA << 6) + listWindow->x - 1;
+
+    if (draw)
+        value =
+            (listWindow->fillValue << 12) | (listWindow->tileOffset + 1);
+    else
+        value =
+            (listWindow->fillValue << 12) | listWindow->tileOffset;
+
+    tilemapBuffer[0] = value;
+    tilemapBuffer[0x20] = value;
 }
 #endif

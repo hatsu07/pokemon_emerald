@@ -4021,3 +4021,12 @@ add_agbcc_module(POKENAV_LIST_PRINT_MATCH_CALL_FIELD_NAMES pokenav_list_print_ma
 add_agbcc_module(POKENAV_LIST_PRINT_MATCH_CALL_FLAVOR_TEXT pokenav_list_print_match_call_flavor_text
     SOURCE pokenav_list
     DEFINES POKENAV_LIST_PRINT_MATCH_CALL_FLAVOR_TEXT)
+
+# pokenav_list erase/margin suffix
+add_agbcc_module(POKENAV_LIST_ERASE_LIST_ENTRY pokenav_list_erase_list_entry
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_ERASE_LIST_ENTRY)
+
+add_agbcc_module(POKENAV_LIST_SET_LIST_MARGIN_TILE pokenav_list_set_list_margin_tile
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_SET_LIST_MARGIN_TILE)
