@@ -2116,30 +2116,3 @@ ResetObjectEventFldEffData:
 	pop {r0}
 	bx r0
 	thumb_func_end ResetObjectEventFldEffData
-
-	thumb_func_start SetPlayerAvatarEventObjectIdAndObjectId
-SetPlayerAvatarEventObjectIdAndObjectId:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r5, _0808DD60
-	strb r0, [r5, #5]
-	strb r1, [r5, #4]
-	ldr r1, _0808DD64
-	lsls r4, r0, #3
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	adds r4, r4, r1
-	ldrb r0, [r4, #5]
-	bl GetPlayerAvatarGenderByGraphicsId
-	strb r0, [r5, #7]
-	ldrb r0, [r4, #5]
-	movs r1, #0x20
-	bl SetPlayerAvatarExtraStateTransition
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808DD60: .4byte gPlayerAvatar
-_0808DD64: .4byte gObjectEvents
-	thumb_func_end SetPlayerAvatarEventObjectIdAndObjectId

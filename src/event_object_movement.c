@@ -14748,6 +14748,43 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_SET_PLAYER_AVATAR_EVENT_OBJECT_ID_AND_OBJECT_ID)
+typedef unsigned char u8;
+
+struct PlayerAvatarCompat
+{
+    u8 flags;
+    u8 transitionFlags;
+    u8 runningState;
+    u8 tileTransitionState;
+    u8 spriteId;
+    u8 objectEventId;
+    u8 preventStep;
+    u8 gender;
+};
+
+struct ObjectEventCompat
+{
+    u8 flags[4];
+    u8 spriteId;
+    u8 graphicsId;
+    u8 rest06[0x1e];
+};
+
+extern struct PlayerAvatarCompat gPlayerAvatar;
+extern struct ObjectEventCompat gObjectEvents[];
+extern u8 GetPlayerAvatarGenderByGraphicsId(u8 graphicsId);
+extern void SetPlayerAvatarExtraStateTransition(u8 graphicsId, u8 transitionFlag);
+
+void SetPlayerAvatarEventObjectIdAndObjectId(u8 objectEventId, u8 spriteId)
+{
+    gPlayerAvatar.objectEventId = objectEventId;
+    gPlayerAvatar.spriteId = spriteId;
+    gPlayerAvatar.gender = GetPlayerAvatarGenderByGraphicsId(gObjectEvents[objectEventId].graphicsId);
+    SetPlayerAvatarExtraStateTransition(gObjectEvents[objectEventId].graphicsId, 0x20);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SET_PLAYER_AVATAR_EVENT_OBJECT_ID_AND_OBJECT_ID */
+
 #if defined(EVENT_OBJECT_MOVEMENT_EVENT_OBJECT_SET_GRAPHICS_ID)
 typedef signed char s8;
 typedef unsigned char u8;
