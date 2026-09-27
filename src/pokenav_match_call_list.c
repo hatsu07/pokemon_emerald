@@ -401,3 +401,21 @@ s32 GetMatchCallTrainerPic(s32 index)
     return gFacilityClassToPicIndex[index];
 }
 #endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_GET_LIST)
+struct PokenavMatchCallEntryCompat *GetMatchCallList(void)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+    return state->matchCallEntries;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_GET_MAPSEC)
+u16 GetMatchCallMapSec(s32 index)
+{
+    struct PokenavMatchCallMenuCompat *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+    return state->matchCallEntries[index].mapSec;
+}
+#endif

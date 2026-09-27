@@ -547,29 +547,3 @@ _081CA638:
 	bx r1
 	.align 2, 0
 	thumb_func_end GetNormalTrainerHeaderId
-
-	thumb_func_start GetMatchCallList
-GetMatchCallList:
-	push {lr}
-	movs r0, #5
-	bl GetSubstructPtr
-	adds r0, #0x1c
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetMatchCallList
-
-	thumb_func_start GetMatchCallMapSec
-GetMatchCallMapSec:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #5
-	bl GetSubstructPtr
-	lsls r4, r4, #2
-	adds r0, r0, r4
-	ldrb r0, [r0, #0x1d]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetMatchCallMapSec

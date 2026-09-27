@@ -3885,3 +3885,12 @@ add_agbcc_module(POKENAV_MATCH_CALL_LIST_REMATCH_ICON pokenav_match_call_list_re
 add_agbcc_module(POKENAV_MATCH_CALL_LIST_TRAINER_PIC pokenav_match_call_list_trainer_pic
     SOURCE pokenav_match_call_list
     DEFINES POKENAV_MATCH_CALL_LIST_TRAINER_PIC)
+
+# pokenav_match_call_list ListAccessors helpers
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_GET_LIST pokenav_match_call_list_get_list
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_GET_LIST)
+
+add_agbcc_module(POKENAV_MATCH_CALL_LIST_GET_MAPSEC pokenav_match_call_list_get_mapsec
+    SOURCE pokenav_match_call_list
+    DEFINES POKENAV_MATCH_CALL_LIST_GET_MAPSEC)
