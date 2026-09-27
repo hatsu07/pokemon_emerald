@@ -1475,3 +1475,10 @@ replace_linker_text_module(
     reset_rtc_screen
     "Reset RTC screen whole-owner C replacement")
 # END RESET_RTC_SCREEN_C_OWNER
+
+# main.c incremental decompilation
+set(MAIN_TEXT_PLACEMENT "${ASM_BUILD_DIR}/main.o(.text);\n        ${C_BUILD_DIR}/main_wait_for_vblank.o(.text);\n        ${C_BUILD_DIR}/main_set_trainer_hill_vblank_counter.o(.text);\n        ${C_BUILD_DIR}/main_clear_trainer_hill_vblank_counter.o(.text);\n        ${C_BUILD_DIR}/main_do_soft_reset.o(.text);\n        ${C_BUILD_DIR}/main_clear_pokemon_cry_songs.o(.text);")
+replace_linker_text_placement(
+    main
+    "${MAIN_TEXT_PLACEMENT}"
+    "main tail C replacements")

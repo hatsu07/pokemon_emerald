@@ -3376,3 +3376,24 @@ add_agbcc_module(STARTER_CHOOSE_C_OWNER starter_choose
 # BEGIN CONTEST_LINK_C_OWNER
 add_agbcc_module(CONTEST_LINK_C_OWNER contest_link)
 # END CONTEST_LINK_C_OWNER
+
+# main.c incremental decompilation
+add_agbcc_module(MAIN_WAIT_FOR_VBLANK main_wait_for_vblank
+    SOURCE main
+    DEFINES MAIN_WAIT_FOR_VBLANK)
+
+add_agbcc_module(MAIN_SET_TRAINER_HILL_VBLANK_COUNTER main_set_trainer_hill_vblank_counter
+    SOURCE main
+    DEFINES MAIN_SET_TRAINER_HILL_VBLANK_COUNTER)
+
+add_agbcc_module(MAIN_CLEAR_TRAINER_HILL_VBLANK_COUNTER main_clear_trainer_hill_vblank_counter
+    SOURCE main
+    DEFINES MAIN_CLEAR_TRAINER_HILL_VBLANK_COUNTER)
+
+add_agbcc_module(MAIN_DO_SOFT_RESET main_do_soft_reset
+    SOURCE main
+    DEFINES MAIN_DO_SOFT_RESET)
+
+add_agbcc_module(MAIN_CLEAR_POKEMON_CRY_SONGS main_clear_pokemon_cry_songs
+    SOURCE main
+    DEFINES MAIN_CLEAR_POKEMON_CRY_SONGS)
