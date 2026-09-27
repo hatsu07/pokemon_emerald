@@ -57,6 +57,13 @@ extern void FreePokenavResources(void);
 extern void SetMainCallback2(void (*callback)(void));
 extern void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
 extern void CB2_ReturnToFieldWithOpenMenu(void);
+extern void RunTasks(void);
+extern void AnimateSprites(void);
+extern void BuildOamBuffer(void);
+extern void UpdatePaletteFade(void);
+extern void TransferPlttBuffer(void);
+extern void LoadOam(void);
+extern void ProcessSpriteCopyRequests(void);
 
 typedef char PokenavModeOffset[
     ((u32)&((struct PokenavResources *)0)->mode == 0x08) ? 1 : -1];
@@ -66,6 +73,25 @@ typedef char PokenavHasAnyRibbonsOffset[
     ((u32)&((struct PokenavResources *)0)->hasAnyRibbons == 0x0C) ? 1 : -1];
 typedef char PokenavSubstructPtrsOffset[
     ((u32)&((struct PokenavResources *)0)->substructPtrs == 0x10) ? 1 : -1];
+
+#if defined(POKENAV_CB2)
+void CB2_Pokenav(void)
+{
+    RunTasks();
+    AnimateSprites();
+    BuildOamBuffer();
+    UpdatePaletteFade();
+}
+#endif
+
+#if defined(POKENAV_VBLANK)
+void VBlankCB_Pokenav(void)
+{
+    TransferPlttBuffer();
+    LoadOam();
+    ProcessSpriteCopyRequests();
+}
+#endif
 
 #if defined(POKENAV_TASK)
 void Task_Pokenav(u8 taskId)

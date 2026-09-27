@@ -3559,3 +3559,12 @@ add_agbcc_module(POKENAV_SET_ACTIVE_MENU pokenav_set_active_menu
 add_agbcc_module(POKENAV_TASK pokenav_task
     SOURCE pokenav
     DEFINES POKENAV_TASK)
+
+# pokenav frame callbacks
+add_agbcc_module(POKENAV_CB2 pokenav_cb2
+    SOURCE pokenav
+    DEFINES POKENAV_CB2)
+
+add_agbcc_module(POKENAV_VBLANK pokenav_vblank
+    SOURCE pokenav
+    DEFINES POKENAV_VBLANK)

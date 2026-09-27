@@ -460,26 +460,3 @@ _081C6BBA:
 	pop {r1}
 	bx r1
 	thumb_func_end AnyMonHasRibbon
-
-	thumb_func_start CB2_Pokenav
-CB2_Pokenav:
-	push {lr}
-	bl RunTasks
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl UpdatePaletteFade
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_Pokenav
-
-	thumb_func_start VBlankCB_Pokenav
-VBlankCB_Pokenav:
-	push {lr}
-	bl TransferPlttBuffer
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end VBlankCB_Pokenav
