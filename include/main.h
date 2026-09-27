@@ -45,6 +45,7 @@ extern struct Main gMain;
 extern IntrFunc gIntrTable[];
 extern u32 *gTrainerHillVBlankCounter;
 
+void AgbMain(void);
 void UpdateLinkAndCallCallbacks(void);
 void InitMainCallbacks(void);
 void CallCallbacks(void);
@@ -54,6 +55,7 @@ void SeedRngAndSetTrainerId(void);
 u16 GetGeneratedTrainerIdLower(void);
 void EnableVCountIntrAtLine150(void);
 void InitKeys(void);
+void ReadKeys(void);
 void InitIntrHandlers(void);
 void SetVBlankCallback(IntrCallback callback);
 void SetHBlankCallback(IntrCallback callback);

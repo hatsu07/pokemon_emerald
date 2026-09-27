@@ -12,6 +12,13 @@
 #define MAIN_POKEMON_CRY_SONG_BYTES (2 * 52)
 #define MAIN_FLAG_IN_BATTLE 0x02
 #define MAIN_BATTLE_TYPE_RNG_SYNC_MASK 0x013F0102
+#define MAIN_BG_PLTT (*(vu16 *)0x05000000)
+#define MAIN_RGB_WHITE 0x7FFF
+#define MAIN_REG_WAITCNT (*(vu16 *)0x04000204)
+#define MAIN_WAITCNT_CONFIG 0x4014
+#define MAIN_HEAP_SIZE 0x1C000
+#define MAIN_UNUSED_VAR_INITIAL_VALUE 0x0FC0
+#define MAIN_SOFT_RESET_OTHER_KEYS 0x000E
 #define MAIN_REG_TM1CNT_L (*(vu16 *)0x04000104)
 #define MAIN_REG_TM1CNT_H (*(vu16 *)0x04000106)
 #define MAIN_TIMER_ENABLE 0x0080
@@ -36,6 +43,31 @@ struct MainSoundInfoCompat
     u8 filler00[4];
     u8 pcmDmaCounter;
 };
+
+extern u16 sUnusedVarCompat __asm__("sUnusedVar");
+extern u8 gHeap[];
+extern u8 gSoftResetDisabled;
+extern u32 gFlashMemoryPresent;
+extern u8 gLinkTransferringData;
+
+extern void RegisterRamReset(u32 flags);
+extern void InitGpuRegManager(void);
+extern void m4aSoundInit(void);
+extern void InitRFU(void);
+extern void RtcInit(void);
+extern void CheckForFlashMemory(void);
+extern void InitMapMusic(void);
+extern void ClearDma3Requests(void);
+extern void ResetBgs(void);
+extern void SetDefaultFontsPointer(void);
+extern void InitHeap(void *heap, u32 size);
+extern void rfu_REQ_stopMode(void);
+extern void rfu_waitREQComplete(void);
+extern u32 Overworld_SendKeysToLinkIsRunning(void);
+extern u32 Overworld_RecvKeysFromLinkIsRunning(void);
+extern void ClearSpriteCopyRequests(void);
+extern void PlayTimeCounter_Update(void);
+extern void MapMusicMain(void);
 
 extern u16 sTrainerIdCompat __asm__("sTrainerId");
 extern void SeedRng(u16 seed);
@@ -78,6 +110,76 @@ extern void ScanlineEffect_Stop(void);
 extern void SiiRtcProtect(void);
 extern void SoftReset(u32 resetFlags);
 extern u8 gPokemonCrySongs[MAIN_POKEMON_CRY_SONG_BYTES];
+
+#if defined(MAIN_AGB_MAIN)
+void AgbMain(void)
+{
+    RegisterRamReset(MAIN_RESET_ALL);
+    MAIN_BG_PLTT = MAIN_RGB_WHITE;
+    InitGpuRegManager();
+    MAIN_REG_WAITCNT = MAIN_WAITCNT_CONFIG;
+    InitKeys();
+    InitIntrHandlers();
+    m4aSoundInit();
+    EnableVCountIntrAtLine150();
+    InitRFU();
+    RtcInit();
+    CheckForFlashMemory();
+    InitMainCallbacks();
+    InitMapMusic();
+    ClearDma3Requests();
+    ResetBgs();
+    SetDefaultFontsPointer();
+    InitHeap(gHeap, MAIN_HEAP_SIZE);
+
+    gSoftResetDisabled = 0;
+
+    if (gFlashMemoryPresent != 1)
+        SetMainCallback2(0);
+
+    gLinkTransferringData = 0;
+    sUnusedVarCompat = MAIN_UNUSED_VAR_INITIAL_VALUE;
+
+    for (;;)
+    {
+        ReadKeys();
+
+        if (gSoftResetDisabled == 0
+         && (gMain.heldKeysRaw & MAIN_KEY_A)
+         && (gMain.heldKeysRaw & MAIN_SOFT_RESET_OTHER_KEYS) == MAIN_SOFT_RESET_OTHER_KEYS)
+        {
+            rfu_REQ_stopMode();
+            rfu_waitREQComplete();
+            DoSoftReset();
+        }
+
+        if (Overworld_SendKeysToLinkIsRunning() == 1)
+        {
+            gLinkTransferringData = 1;
+            UpdateLinkAndCallCallbacks();
+            gLinkTransferringData = 0;
+        }
+        else
+        {
+            gLinkTransferringData = 0;
+            UpdateLinkAndCallCallbacks();
+
+            if (Overworld_RecvKeysFromLinkIsRunning() == 1)
+            {
+                gMain.newKeys = 0;
+                ClearSpriteCopyRequests();
+                gLinkTransferringData = 1;
+                UpdateLinkAndCallCallbacks();
+                gLinkTransferringData = 0;
+            }
+        }
+
+        PlayTimeCounter_Update();
+        MapMusicMain();
+        WaitForVBlank();
+    }
+}
+#endif
 
 #if defined(MAIN_UPDATE_LINK_AND_CALL_CALLBACKS)
 void UpdateLinkAndCallCallbacks(void)

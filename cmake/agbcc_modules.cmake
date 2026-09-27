@@ -3490,3 +3490,8 @@ add_agbcc_module(MAIN_INIT_MAIN_CALLBACKS main_init_main_callbacks
 add_agbcc_module(MAIN_CALL_CALLBACKS main_call_callbacks
     SOURCE main
     DEFINES MAIN_CALL_CALLBACKS)
+
+# final main function
+add_agbcc_module(MAIN_AGB_MAIN main_agb_main
+    SOURCE main
+    DEFINES MAIN_AGB_MAIN)
