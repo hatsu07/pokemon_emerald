@@ -14748,6 +14748,131 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_ADD_PSEUDO_EVENT_OBJECT)
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+struct OamDataCompat
+{
+    u32 y:8;
+    u32 affineMode:2;
+    u32 objMode:2;
+    u32 mosaic:1;
+    u32 bpp:1;
+    u32 shape:2;
+    u32 x:9;
+    u32 matrixNum:5;
+    u32 size:2;
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+struct SpriteTemplateCompat;
+
+struct SpriteCompat
+{
+    struct OamDataCompat oam;
+    const void *anims;
+    const void *images;
+    const void *affineAnims;
+    const struct SpriteTemplateCompat *template;
+    const void *subspriteTables;
+    void (*callback)(struct SpriteCompat *);
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
+    s8 centerToCornerVecX;
+    s8 centerToCornerVecY;
+    u8 animNum;
+    u8 animCmdIndex;
+    u8 animDelayCounter:6;
+    u8 animPaused:1;
+    u8 affineAnimPaused:1;
+    u8 animLoopCounter;
+    s16 data[8];
+    u16 inUse:1;
+    u16 coordOffsetEnabled:1;
+    u16 invisible:1;
+    u16 flags_3:1;
+    u16 flags_4:1;
+    u16 flags_5:1;
+    u16 flags_6:1;
+    u16 flags_7:1;
+    u16 hFlip:1;
+    u16 vFlip:1;
+    u16 animBeginning:1;
+    u16 affineAnimBeginning:1;
+    u16 animEnded:1;
+    u16 affineAnimEnded:1;
+    u16 usingSheet:1;
+    u16 anchored:1;
+    u16 sheetTileStart;
+    u8 subspriteTableNum:6;
+    u8 subspriteMode:2;
+    u8 subpriority;
+};
+
+struct SpriteTemplateCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    const struct OamDataCompat *oam;
+    const void *anims;
+    const void *images;
+    const void *affineAnims;
+    void (*callback)(struct SpriteCompat *);
+};
+
+extern struct SpriteCompat gSprites[65];
+
+extern void *Alloc(u32 size);
+extern void Free(void *ptr);
+extern void MakeObjectTemplateFromEventObjectGraphicsInfo(
+    u16 graphicsId,
+    void (*callback)(struct SpriteCompat *),
+    struct SpriteTemplateCompat *spriteTemplate,
+    const void **subspriteTables);
+extern void LoadEventObjectPalette(u16 paletteTag);
+extern u8 CreateSprite(
+    const struct SpriteTemplateCompat *template,
+    s16 x,
+    s16 y,
+    u8 subpriority);
+extern void SetSubspriteTables(struct SpriteCompat *sprite, const void *subspriteTables);
+
+
+u8 AddPseudoEventObject(u16 graphicsId, void (*callback)(struct SpriteCompat *), s16 x, s16 y, u8 subpriority)
+{
+    struct SpriteTemplateCompat *spriteTemplate;
+    const void *subspriteTables;
+    struct SpriteCompat *sprite;
+    u8 spriteId;
+
+    spriteTemplate = Alloc(sizeof(struct SpriteTemplateCompat));
+    MakeObjectTemplateFromEventObjectGraphicsInfo(graphicsId, callback, spriteTemplate, &subspriteTables);
+    if (spriteTemplate->paletteTag != 0xFFFF)
+        LoadEventObjectPalette(spriteTemplate->paletteTag);
+
+    spriteId = CreateSprite(spriteTemplate, x, y, subpriority);
+    Free(spriteTemplate);
+
+    if (spriteId != 64 && subspriteTables != 0)
+    {
+        sprite = &gSprites[spriteId];
+        SetSubspriteTables(sprite, subspriteTables);
+        sprite->subspriteMode = 2;
+    }
+
+    return spriteId;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_ADD_PSEUDO_EVENT_OBJECT */
+
 #if defined(EVENT_OBJECT_MOVEMENT_SPRITE_NEW)
 typedef signed char s8;
 typedef unsigned char u8;
