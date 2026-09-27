@@ -1477,7 +1477,7 @@ replace_linker_text_module(
 # END RESET_RTC_SCREEN_C_OWNER
 
 # main.c incremental decompilation
-set(MAIN_TEXT_PLACEMENT "${ASM_BUILD_DIR}/main.o(.text);\n        ${C_BUILD_DIR}/main_wait_for_vblank.o(.text);\n        ${C_BUILD_DIR}/main_set_trainer_hill_vblank_counter.o(.text);\n        ${C_BUILD_DIR}/main_clear_trainer_hill_vblank_counter.o(.text);\n        ${C_BUILD_DIR}/main_do_soft_reset.o(.text);\n        ${C_BUILD_DIR}/main_clear_pokemon_cry_songs.o(.text);")
+set(MAIN_TEXT_PLACEMENT "${ASM_BUILD_DIR}/main.o(.text);\n        ${C_BUILD_DIR}/main_init_flash_timer.o(.text);\n        ${C_BUILD_DIR}/main_hblank_intr.o(.text);\n        ${C_BUILD_DIR}/main_vcount_intr.o(.text);\n        ${C_BUILD_DIR}/main_serial_intr.o(.text);\n        ${C_BUILD_DIR}/main_intr_dummy.o(.text);\n        ${C_BUILD_DIR}/main_wait_for_vblank.o(.text);\n        ${C_BUILD_DIR}/main_set_trainer_hill_vblank_counter.o(.text);\n        ${C_BUILD_DIR}/main_clear_trainer_hill_vblank_counter.o(.text);\n        ${C_BUILD_DIR}/main_do_soft_reset.o(.text);\n        ${C_BUILD_DIR}/main_clear_pokemon_cry_songs.o(.text);")
 replace_linker_text_placement(
     main
     "${MAIN_TEXT_PLACEMENT}"

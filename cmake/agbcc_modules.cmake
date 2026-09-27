@@ -3397,3 +3397,24 @@ add_agbcc_module(MAIN_DO_SOFT_RESET main_do_soft_reset
 add_agbcc_module(MAIN_CLEAR_POKEMON_CRY_SONGS main_clear_pokemon_cry_songs
     SOURCE main
     DEFINES MAIN_CLEAR_POKEMON_CRY_SONGS)
+
+# main interrupt tail incremental decompilation
+add_agbcc_module(MAIN_INIT_FLASH_TIMER main_init_flash_timer
+    SOURCE main
+    DEFINES MAIN_INIT_FLASH_TIMER)
+
+add_agbcc_module(MAIN_HBLANK_INTR main_hblank_intr
+    SOURCE main
+    DEFINES MAIN_HBLANK_INTR)
+
+add_agbcc_module(MAIN_VCOUNT_INTR main_vcount_intr
+    SOURCE main
+    DEFINES MAIN_VCOUNT_INTR)
+
+add_agbcc_module(MAIN_SERIAL_INTR main_serial_intr
+    SOURCE main
+    DEFINES MAIN_SERIAL_INTR)
+
+add_agbcc_module(MAIN_INTR_DUMMY main_intr_dummy
+    SOURCE main
+    DEFINES MAIN_INTR_DUMMY)
