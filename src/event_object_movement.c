@@ -14748,6 +14748,85 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_MAKE_OBJECT_TEMPLATE_FROM_GRAPHICS_INFO)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+struct SpriteCompat;
+
+typedef void (*SpriteCallbackCompat)(struct SpriteCompat *);
+
+struct OamDataCompat
+{
+    unsigned int y:8;
+    unsigned int affineMode:2;
+    unsigned int objMode:2;
+    unsigned int mosaic:1;
+    unsigned int bpp:1;
+    unsigned int shape:2;
+    unsigned int x:9;
+    unsigned int matrixNum:5;
+    unsigned int size:2;
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+struct SpriteTemplateCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    const struct OamDataCompat *oam;
+    const void *anims;
+    const void *images;
+    const void *affineAnims;
+    SpriteCallbackCompat callback;
+};
+
+struct ObjectEventGraphicsInfoCompat
+{
+    u16 tileTag;
+    u16 paletteTag;
+    u16 reflectionPaletteTag;
+    u16 size;
+    short width;
+    short height;
+    u8 paletteSlot:4;
+    u8 shadowSize:2;
+    u8 inanimate:1;
+    u8 disableReflectionPaletteLoad:1;
+    u8 tracks;
+    u16 padding0E;
+    const struct OamDataCompat *oam;
+    const void *subspriteTables;
+    const void *anims;
+    const void *images;
+    const void *affineAnims;
+};
+
+extern const struct ObjectEventGraphicsInfoCompat *GetEventObjectGraphicsInfo(u8 graphicsId);
+
+void MakeObjectTemplateFromEventObjectGraphicsInfo(
+    u16 graphicsId,
+    SpriteCallbackCompat callback,
+    struct SpriteTemplateCompat *spriteTemplate,
+    const void **subspriteTables)
+{
+    const struct ObjectEventGraphicsInfoCompat *graphicsInfo =
+        GetEventObjectGraphicsInfo(graphicsId);
+
+    spriteTemplate->tileTag = graphicsInfo->tileTag;
+    spriteTemplate->paletteTag = graphicsInfo->paletteTag;
+    spriteTemplate->oam = graphicsInfo->oam;
+    spriteTemplate->anims = graphicsInfo->anims;
+    spriteTemplate->images = graphicsInfo->images;
+    spriteTemplate->affineAnims = graphicsInfo->affineAnims;
+    spriteTemplate->callback = callback;
+    *subspriteTables = graphicsInfo->subspriteTables;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_MAKE_OBJECT_TEMPLATE_FROM_GRAPHICS_INFO */
+
 #if defined(EVENT_OBJECT_MOVEMENT_MAKE_OBJECT_TEMPLATE_WITH_CALLBACK_INDEX)
 typedef unsigned short u16;
 

@@ -1232,32 +1232,3 @@ _0808D664:
 	pop {r1}
 	bx r1
 	thumb_func_end TrySpawnEventObject
-
-	thumb_func_start MakeObjectTemplateFromEventObjectGraphicsInfo
-MakeObjectTemplateFromEventObjectGraphicsInfo:
-	push {r4, r5, r6, lr}
-	adds r5, r1, #0
-	adds r4, r2, #0
-	adds r6, r3, #0
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetEventObjectGraphicsInfo
-	ldrh r1, [r0]
-	strh r1, [r4]
-	ldrh r1, [r0, #2]
-	strh r1, [r4, #2]
-	ldr r1, [r0, #0x10]
-	str r1, [r4, #4]
-	ldr r1, [r0, #0x18]
-	str r1, [r4, #8]
-	ldr r1, [r0, #0x1c]
-	str r1, [r4, #0xc]
-	ldr r1, [r0, #0x20]
-	str r1, [r4, #0x10]
-	str r5, [r4, #0x14]
-	ldr r0, [r0, #0x14]
-	str r0, [r6]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	thumb_func_end MakeObjectTemplateFromEventObjectGraphicsInfo
