@@ -3066,16 +3066,3 @@ _0808E418:
 	bx r0
 	.align 2, 0
 	thumb_func_end LoadSpecialObjectReflectionPalette
-
-	thumb_func_start _PatchObjectPalette
-_PatchObjectPalette:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	bl PatchObjectPalette
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end _PatchObjectPalette

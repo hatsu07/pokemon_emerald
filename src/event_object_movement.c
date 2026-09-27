@@ -14748,6 +14748,18 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_PATCH_OBJECT_PALETTE_WRAPPER)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+extern void PatchObjectPalette(u16 tag, u8 slot);
+
+void _PatchObjectPalette(u16 tag, u8 slot)
+{
+    PatchObjectPalette(tag, slot);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_PATCH_OBJECT_PALETTE_WRAPPER */
+
 #if defined(EVENT_OBJECT_MOVEMENT_INCREMENT_EVENT_OBJECT_COORDS)
 typedef unsigned char u8;
 typedef signed short s16;
