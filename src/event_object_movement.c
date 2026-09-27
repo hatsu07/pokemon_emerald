@@ -14748,6 +14748,102 @@ bool8 MovementType_None_callback(
 }
 #endif
 
+#if defined(EVENT_OBJECT_MOVEMENT_MOVE_EVENT_OBJECT_TO_MAP_COORDS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef signed short s16;
+typedef unsigned int u32;
+
+#define MAX_SPRITES 64
+
+struct Coords16MoveCompat
+{
+    s16 x;
+    s16 y;
+};
+
+struct EventObjectMoveCompat
+{
+    u32 active:1;
+    u32 singleMovementActive:1;
+    u32 triggerGroundEffectsOnMove:1;
+    u32 triggerGroundEffectsOnStop:1;
+    u32 disableCoveringGroundEffects:1;
+    u32 landingJump:1;
+    u32 heldMovementActive:1;
+    u32 heldMovementFinished:1;
+    u32 frozen:1;
+    u32 facingDirectionLocked:1;
+    u32 disableAnim:1;
+    u32 enableAnim:1;
+    u32 inanimate:1;
+    u32 invisible:1;
+    u32 offScreen:1;
+    u32 trackedByCamera:1;
+    u32 isPlayer:1;
+    u32 hasReflection:1;
+    u32 inShortGrass:1;
+    u32 inShallowFlowingWater:1;
+    u32 inSandPile:1;
+    u32 inHotSprings:1;
+    u32 hasShadow:1;
+    u32 spriteAnimPausedBackup:1;
+    u32 spriteAffineAnimPausedBackup:1;
+    u32 disableJumpLandingGroundEffect:1;
+    u32 fixedPriority:1;
+    u32 hideReflection:1;
+    u32 padding:4;
+    u8 spriteId;
+    u8 graphicsId;
+    u8 filler06[0x0A];
+    struct Coords16MoveCompat currentCoords;
+    u8 filler14[0x10];
+};
+
+struct SpriteMoveCompat
+{
+    u8 filler00[0x20];
+    s16 x;
+    s16 y;
+    u8 filler24[4];
+    s8 centerToCornerVecX;
+    s8 centerToCornerVecY;
+    u8 filler2A[0x1A];
+};
+
+struct EventObjectGraphicsInfoMoveCompat
+{
+    u8 filler00[8];
+    s16 width;
+    s16 height;
+};
+
+extern struct SpriteMoveCompat gSprites[MAX_SPRITES];
+extern const struct EventObjectGraphicsInfoMoveCompat *GetEventObjectGraphicsInfo(u8 graphicsId);
+extern void SetEventObjectCoords(struct EventObjectMoveCompat *eventObject, s16 x, s16 y);
+extern void SetSpritePosToMapCoords(s16 x, s16 y, s16 *spriteX, s16 *spriteY);
+extern void ResetObjectEventFldEffData(struct EventObjectMoveCompat *eventObject);
+extern void CameraObjectReset1(void);
+
+void MoveEventObjectToMapCoords(struct EventObjectMoveCompat *eventObject, s16 x, s16 y)
+{
+    struct SpriteMoveCompat *sprite;
+    const struct EventObjectGraphicsInfoMoveCompat *graphicsInfo;
+
+    sprite = &gSprites[eventObject->spriteId];
+    graphicsInfo = GetEventObjectGraphicsInfo(eventObject->graphicsId);
+    SetEventObjectCoords(eventObject, x, y);
+    SetSpritePosToMapCoords(eventObject->currentCoords.x, eventObject->currentCoords.y, &sprite->x, &sprite->y);
+    sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
+    sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
+    sprite->x += 8;
+    sprite->y += 16 + sprite->centerToCornerVecY;
+    ResetObjectEventFldEffData(eventObject);
+    if (eventObject->trackedByCamera)
+        CameraObjectReset1();
+}
+#endif /* EVENT_OBJECT_MOVEMENT_MOVE_EVENT_OBJECT_TO_MAP_COORDS */
+
 #if defined(EVENT_OBJECT_MOVEMENT_TRY_MOVE_EVENT_OBJECT_TO_MAP_COORDS)
 typedef unsigned char u8;
 typedef signed short s16;
