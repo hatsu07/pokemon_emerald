@@ -3744,3 +3744,28 @@ add_agbcc_module(POKENAV_MATCH_CALL_HAS_CHECK_PAGE_RIVAL pokenav_match_call_has_
 add_agbcc_module(POKENAV_MATCH_CALL_HAS_CHECK_PAGE_BIRCH pokenav_match_call_has_check_page_birch
     SOURCE pokenav_match_call_data
     DEFINES POKENAV_MATCH_CALL_HAS_CHECK_PAGE_BIRCH)
+
+# pokenav_match_call_data IsRematchable helpers
+add_agbcc_module(POKENAV_MATCH_CALL_IS_REMATCHABLE pokenav_match_call_is_rematchable
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_IS_REMATCHABLE)
+
+add_agbcc_module(POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE0 pokenav_match_call_is_rematchable_type0
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE0)
+
+add_agbcc_module(POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE1 pokenav_match_call_is_rematchable_type1
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE1)
+
+add_agbcc_module(POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE2 pokenav_match_call_is_rematchable_type2
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE2)
+
+add_agbcc_module(POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE4 pokenav_match_call_is_rematchable_type4
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE4)
+
+add_agbcc_module(POKENAV_MATCH_CALL_IS_REMATCHABLE_BIRCH pokenav_match_call_is_rematchable_birch
+    SOURCE pokenav_match_call_data
+    DEFINES POKENAV_MATCH_CALL_IS_REMATCHABLE_BIRCH)

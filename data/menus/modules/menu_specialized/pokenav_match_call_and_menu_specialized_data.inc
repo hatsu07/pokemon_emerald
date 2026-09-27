@@ -41,7 +41,7 @@ sMatchCallGetMapSecFuncs: @ 0x085F7A1C
 	.4byte MatchCallGetMapSec_Type3
     .globl sMatchCall_IsRematchableFunctions
 sMatchCall_IsRematchableFunctions: @ 0x085F7A30
-	.4byte MatchCall_IsRematchable_Type3
+	.4byte MatchCall_IsRematchable_Type0
 	.4byte MatchCall_IsRematchable_Type1
 	.4byte MatchCall_IsRematchable_Type2
 	.4byte MatchCall_IsRematchable_Type4

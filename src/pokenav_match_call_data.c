@@ -497,3 +497,60 @@ u32 MatchCall_HasCheckPage_Birch(void *matchCall)
     return 0;
 }
 #endif
+
+#define MATCH_CALL_REMATCH_ELITE_FOUR_ENTRIES 73
+
+typedef u32 (*MatchCallIsRematchableFunc)(void *matchCall);
+extern MatchCallIsRematchableFunc const sMatchCall_IsRematchableFunctions[];
+
+#if defined(POKENAV_MATCH_CALL_IS_REMATCHABLE)
+u32 MatchCall_IsRematchable(u32 idx)
+{
+    void *matchCall;
+    u32 i;
+
+    if (idx >= MATCH_CALL_HEADER_COUNT)
+        return 0;
+
+    matchCall = sMatchCallHeaders[idx];
+    i = MatchCallGetFunctionIndex(matchCall);
+    return sMatchCall_IsRematchableFunctions[i](matchCall);
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE0)
+u32 MatchCall_IsRematchable_Type0(void *matchCall)
+{
+    return 0;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE1)
+u32 MatchCall_IsRematchable_Type1(struct MatchCallMessageTrainer *matchCall)
+{
+    if (matchCall->rematchTableIdx >= MATCH_CALL_REMATCH_ELITE_FOUR_ENTRIES)
+        return 0;
+    return gSaveBlock1Ptr->trainerRematches[matchCall->rematchTableIdx] ? 1 : 0;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE2)
+u32 MatchCall_IsRematchable_Type2(struct MatchCallMessageTrainer *matchCall)
+{
+    return gSaveBlock1Ptr->trainerRematches[matchCall->rematchTableIdx] ? 1 : 0;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_IS_REMATCHABLE_TYPE4)
+u32 MatchCall_IsRematchable_Type4(void *matchCall)
+{
+    return 0;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_IS_REMATCHABLE_BIRCH)
+u32 MatchCall_IsRematchable_Birch(void *matchCall)
+{
+    return 0;
+}
+#endif
