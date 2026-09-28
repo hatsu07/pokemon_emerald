@@ -1512,7 +1512,7 @@ replace_linker_text_placement(
     "pokenav_match_call_list C replacements")
 
 # pokenav_match_call_gfx incremental decompilation through canonical owner
-set(POKENAV_MATCH_CALL_GFX_TEXT_PLACEMENT "${C_BUILD_DIR}/pokenav_match_call_gfx_lifecycle_core.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_gfx_list_movement_core.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_gfx_option_selection_core.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_gfx_message_lifecycle_core.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_gfx_check_page_navigation_core.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_gfx_list_and_rematch_icons_core.o(.text);\n        ${ASM_BUILD_DIR}/pokenav_match_call_gfx.o(.text);")
+set(POKENAV_MATCH_CALL_GFX_TEXT_PLACEMENT "${C_BUILD_DIR}/pokenav_match_call_gfx_lifecycle_core.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_gfx_list_movement_core.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_gfx_option_selection_core.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_gfx_message_lifecycle_core.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_gfx_check_page_navigation_core.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_gfx_list_and_rematch_icons_core.o(.text);\n        ${C_BUILD_DIR}/pokenav_match_call_gfx_left_column_info_core.o(.text);\n        ${ASM_BUILD_DIR}/pokenav_match_call_gfx.o(.text);")
 replace_linker_text_placement(
     pokenav_match_call_gfx
     "${POKENAV_MATCH_CALL_GFX_TEXT_PLACEMENT}"

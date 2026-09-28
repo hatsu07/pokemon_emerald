@@ -969,3 +969,123 @@ void ClearRematchPokeballIcon(u16 windowId, u32 tileOffset)
     tilemap[0x20] = MATCH_CALL_POKEBALL_ICON_EMPTY;
 }
 #endif
+
+#if defined(POKENAV_MATCH_CALL_LEFT_COLUMN_INFO_CORE)
+struct MatchCallWindowTemplateCompat
+{
+    u8 bg;
+    u8 tilemapLeft;
+    u8 tilemapTop;
+    u8 width;
+    u8 height;
+    u8 paletteNum;
+    u16 baseBlock;
+};
+
+extern const struct MatchCallWindowTemplateCompat sMatchCallLocationWindowTemplate;
+extern const struct MatchCallWindowTemplateCompat sMatchCallInfoBoxWindowTemplate;
+extern const u8 gText_NumberRegistered[];
+extern const u8 gText_NumberOfBattles[];
+extern const u8 gText_Unknown[];
+
+extern u16 AddWindow(const struct MatchCallWindowTemplateCompat *template);
+extern void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
+extern void PutWindowTilemap(u8 windowId);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
+extern u8 *ConvertIntToDecimalStringN(
+    u8 *dest, s32 value, u8 mode, u8 n);
+extern s32 GetNumberRegistered(void);
+extern u32 GetGameStat(u8 statId);
+extern u32 GetStringWidth(u8 fontId, const u8 *str, s32 letterSpacing);
+extern void AddTextPrinterParameterized(
+    u8 windowId, u8 fontId, const u8 *str,
+    u8 x, u8 y, u8 speed, void *callback);
+extern u16 GetMatchCallMapSec(s32 index);
+extern u8 *GetMapName(u8 *dest, u16 mapSecId, u16 padLength);
+extern u8 *StringCopy(u8 *dest, const u8 *src);
+
+void PrintNumberRegisteredLabel(u16 windowId);
+void PrintNumberRegistered(u16 windowId);
+void PrintNumberOfBattlesLabel(u16 windowId);
+void PrintNumberOfBattles(u16 windowId);
+void PrintMatchCallInfoNumber(u16 windowId, const u8 *str, s32 top);
+
+void DrawMatchCallLeftColumnWindows(struct Pokenav_MatchCallGfx *gfx)
+{
+    gfx->locWindowId = AddWindow(&sMatchCallLocationWindowTemplate);
+    gfx->infoBoxWindowId = AddWindow(&sMatchCallInfoBoxWindowTemplate);
+    FillWindowPixelBuffer(gfx->locWindowId, 0x11);
+    PutWindowTilemap(gfx->locWindowId);
+    FillWindowPixelBuffer(gfx->infoBoxWindowId, 0x11);
+    PutWindowTilemap(gfx->infoBoxWindowId);
+    CopyWindowToVram(gfx->locWindowId, 1);
+}
+
+void UpdateMatchCallInfoBox(struct Pokenav_MatchCallGfx *gfx)
+{
+    FillWindowPixelBuffer(gfx->infoBoxWindowId, 0x11);
+    PrintNumberRegisteredLabel(gfx->infoBoxWindowId);
+    PrintNumberRegistered(gfx->infoBoxWindowId);
+    PrintNumberOfBattlesLabel(gfx->infoBoxWindowId);
+    PrintNumberOfBattles(gfx->infoBoxWindowId);
+    CopyWindowToVram(gfx->infoBoxWindowId, 2);
+}
+
+void PrintNumberRegisteredLabel(u16 windowId)
+{
+    PrintMatchCallInfoNumber(windowId, gText_NumberRegistered, 0);
+}
+
+void PrintNumberRegistered(u16 windowId)
+{
+    u8 str[3];
+
+    ConvertIntToDecimalStringN(str, GetNumberRegistered(), 0, 3);
+    PrintMatchCallInfoNumber(windowId, str, 1);
+}
+
+void PrintNumberOfBattlesLabel(u16 windowId)
+{
+    PrintMatchCallInfoNumber(windowId, gText_NumberOfBattles, 2);
+}
+
+void PrintNumberOfBattles(u16 windowId)
+{
+    u8 str[5];
+    s32 battles = GetGameStat(9);
+
+    if (battles > 99999)
+        battles = 99999;
+
+    ConvertIntToDecimalStringN(str, battles, 0, 5);
+    PrintMatchCallInfoNumber(windowId, str, 3);
+}
+
+void PrintMatchCallInfoNumber(u16 windowId, const u8 *str, s32 top)
+{
+    s32 x = 84 - GetStringWidth(1, str, -1);
+    s32 y = top * 16 + 2;
+
+    AddTextPrinterParameterized(
+        windowId, 1, str, x, y, 0xFF, 0);
+}
+
+void PrintMatchCallLocation(
+    struct Pokenav_MatchCallGfx *gfx, s32 delta)
+{
+    u8 mapName[16];
+    s32 x;
+    u16 mapSec =
+        GetMatchCallMapSec(GetSelectedMatchCall() + delta);
+
+    if (mapSec != 0xD5)
+        GetMapName(mapName, mapSec, 0);
+    else
+        StringCopy(mapName, gText_Unknown);
+
+    x = 84 - GetStringWidth(1, mapName, -1);
+    FillWindowPixelBuffer(gfx->locWindowId, 0x11);
+    AddTextPrinterParameterized(
+        gfx->locWindowId, 1, mapName, x, 2, 0, 0);
+}
+#endif

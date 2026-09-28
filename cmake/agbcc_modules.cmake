@@ -4096,6 +4096,13 @@ add_agbcc_module(
     SOURCE pokenav_match_call_gfx
     DEFINES POKENAV_MATCH_CALL_LIST_AND_REMATCH_ICONS_CORE)
 
+# Pokenav Match Call left column info core
+add_agbcc_module(
+    POKENAV_MATCH_CALL_LEFT_COLUMN_INFO_CORE
+    pokenav_match_call_gfx_left_column_info_core
+    SOURCE pokenav_match_call_gfx
+    DEFINES POKENAV_MATCH_CALL_LEFT_COLUMN_INFO_CORE)
+
 # pokenav_list creation / initial rendering core
 add_agbcc_module(POKENAV_LIST_CREATE_LIST pokenav_list_create_list
     SOURCE pokenav_list
