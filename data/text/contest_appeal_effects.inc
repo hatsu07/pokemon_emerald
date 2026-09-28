@@ -1,4 +1,4 @@
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_Contest_JudgeImpressionUnchanged
 gText_Contest_JudgeImpressionUnchanged: @ 0x0824B4F8
 	.string "しんさいんの　{0xFD}{0x02}への\nいんしょうは　かわらない！{EOS}"
@@ -8,7 +8,7 @@ gText_Contest_JudgeImpressionUnchanged: @ 0x0824B4F8
 	.if (. - gText_Contest_JudgeImpressionUnchanged) < 0x1a
 	.space 0x1a - (. - gText_Contest_JudgeImpressionUnchanged)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_Contest_ImpressionBouncedBack
 gText_Contest_ImpressionBouncedBack: @ 0x0824B512
 	.string "{0xFD}{0x02}の　{0xFD}{0x04}は\nいんしょうを　はねかえした！{EOS}"

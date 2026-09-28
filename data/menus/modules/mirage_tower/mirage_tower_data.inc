@@ -262,7 +262,7 @@ sSpriteTemplate_CeilingCrumbleSmall: @ 0x085E7FF0
 	.4byte 0xFFFF0FA0 @ +0x0
 	.4byte sOamData_CeilingCrumbleSmall @ +0x4
 	.4byte sAnims_CeilingCrumbleSmall @ +0x8
-	@ pret/pokeemerald-jp direct xref for 0x085E7FFC: menu_specialized.s: MoveRelearnerCursorCallback; pokemon_summary_screen.s: PrintMoveDetails
+	@ pret/pokeemerald-jp direct xref for 0x085E7FFC: src/menu_specialized.c: MoveRelearnerCursorCallback; pokemon_summary_screen.s: PrintMoveDetails
 	.globl gMoveDescriptionTextIndexBase_JP
 gMoveDescriptionTextIndexBase_JP: @ 0x085E7FFC
 	@ JP fixed-width move-description indexing base. Each move id uses id * 0x38.

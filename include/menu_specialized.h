@@ -39,4 +39,15 @@ void ConditionGraph_CalcPositions(
     u8 *conditions,
     struct ConditionGraphPositionCompat *positions);
 
+
+struct ListMenuItemCompat;
+
+void InitMoveRelearnerWindows(bool8 useContestWindow);
+u8 LoadMoveRelearnerMovesList(
+    const struct ListMenuItemCompat *items,
+    u16 numChoices);
+void MoveRelearnerPrintMessage(u8 *str);
+u16 MoveRelearnerRunTextPrinters(void);
+void MoveRelearnerCreateYesNoMenu(void);
+
 #endif

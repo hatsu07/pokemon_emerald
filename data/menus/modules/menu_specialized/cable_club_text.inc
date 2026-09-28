@@ -236,7 +236,7 @@ ContestHall_Text_LetsAppeal: @ 0x0824ACB0
 	.if (. - ContestHall_Text_LetsAppeal) < 0x19
 	.space 0x19 - (. - ContestHall_Text_LetsAppeal)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_HighlyAppealing
 gContestMoveEffectDescription_HighlyAppealing: @ 0x0824ACC9
@@ -244,7 +244,7 @@ gContestMoveEffectDescription_HighlyAppealing: @ 0x0824ACC9
 	.if (. - gContestMoveEffectDescription_HighlyAppealing) != 0xe
 	.error "gContestMoveEffectDescription_HighlyAppealing must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_UserMoreEasilyStartled
 gContestMoveEffectDescription_UserMoreEasilyStartled: @ 0x0824ACD7
@@ -252,7 +252,7 @@ gContestMoveEffectDescription_UserMoreEasilyStartled: @ 0x0824ACD7
 	.if (. - gContestMoveEffectDescription_UserMoreEasilyStartled) != 0x1d
 	.error "gContestMoveEffectDescription_UserMoreEasilyStartled must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_GreatAppealButNoMoreMoves
 gContestMoveEffectDescription_GreatAppealButNoMoreMoves: @ 0x0824ACF4
 	.string "すごいアピールに　なるが　このあと\nさいごまで　なにも　できなくなる{EOS}"
@@ -262,7 +262,7 @@ gContestMoveEffectDescription_GreatAppealButNoMoreMoves: @ 0x0824ACF4
 	.if (. - gContestMoveEffectDescription_GreatAppealButNoMoreMoves) < 0x23
 	.space 0x23 - (. - gContestMoveEffectDescription_GreatAppealButNoMoreMoves)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_RepetitionNotBoring
 gContestMoveEffectDescription_RepetitionNotBoring: @ 0x0824AD17
@@ -270,7 +270,7 @@ gContestMoveEffectDescription_RepetitionNotBoring: @ 0x0824AD17
 	.if (. - gContestMoveEffectDescription_RepetitionNotBoring) != 0x21
 	.error "gContestMoveEffectDescription_RepetitionNotBoring must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_AvoidStartleOnce
 gContestMoveEffectDescription_AvoidStartleOnce: @ 0x0824AD38
@@ -278,7 +278,7 @@ gContestMoveEffectDescription_AvoidStartleOnce: @ 0x0824AD38
 	.if (. - gContestMoveEffectDescription_AvoidStartleOnce) != 0x21
 	.error "gContestMoveEffectDescription_AvoidStartleOnce must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_AvoidStartle
 gContestMoveEffectDescription_AvoidStartle: @ 0x0824AD59
@@ -286,7 +286,7 @@ gContestMoveEffectDescription_AvoidStartle: @ 0x0824AD59
 	.if (. - gContestMoveEffectDescription_AvoidStartle) != 0x19
 	.error "gContestMoveEffectDescription_AvoidStartle must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_AvoidStartleSlightly
 gContestMoveEffectDescription_AvoidStartleSlightly: @ 0x0824AD72
@@ -294,7 +294,7 @@ gContestMoveEffectDescription_AvoidStartleSlightly: @ 0x0824AD72
 	.if (. - gContestMoveEffectDescription_AvoidStartleSlightly) != 0x23
 	.error "gContestMoveEffectDescription_AvoidStartleSlightly must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_UserLessEasilyStartled
 gContestMoveEffectDescription_UserLessEasilyStartled: @ 0x0824AD95
 	.string "この　わざを　だした　あとは\nあまり　びっくり　しなくなる{EOS}"
@@ -304,7 +304,7 @@ gContestMoveEffectDescription_UserLessEasilyStartled: @ 0x0824AD95
 	.if (. - gContestMoveEffectDescription_UserLessEasilyStartled) < 0x1e
 	.space 0x1e - (. - gContestMoveEffectDescription_UserLessEasilyStartled)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_StartleFrontMon
 gContestMoveEffectDescription_StartleFrontMon: @ 0x0824ADB3
@@ -312,7 +312,7 @@ gContestMoveEffectDescription_StartleFrontMon: @ 0x0824ADB3
 	.if (. - gContestMoveEffectDescription_StartleFrontMon) != 0x21
 	.error "gContestMoveEffectDescription_StartleFrontMon must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_SlightlyStartlePrevMons
 gContestMoveEffectDescription_SlightlyStartlePrevMons: @ 0x0824ADD4
@@ -320,7 +320,7 @@ gContestMoveEffectDescription_SlightlyStartlePrevMons: @ 0x0824ADD4
 	.if (. - gContestMoveEffectDescription_SlightlyStartlePrevMons) != 0x22
 	.error "gContestMoveEffectDescription_SlightlyStartlePrevMons must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+2 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_StartlePrevMon
 gContestMoveEffectDescription_StartlePrevMon: @ 0x0824ADF6
@@ -328,7 +328,7 @@ gContestMoveEffectDescription_StartlePrevMon: @ 0x0824ADF6
 	.if (. - gContestMoveEffectDescription_StartlePrevMon) != 0x1c
 	.error "gContestMoveEffectDescription_StartlePrevMon must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+2 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_StartlePrevMons
 gContestMoveEffectDescription_StartlePrevMons: @ 0x0824AE12
@@ -336,7 +336,7 @@ gContestMoveEffectDescription_StartlePrevMons: @ 0x0824AE12
 	.if (. - gContestMoveEffectDescription_StartlePrevMons) != 0x1d
 	.error "gContestMoveEffectDescription_StartlePrevMons must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_BadlyStartleFrontMon
 gContestMoveEffectDescription_BadlyStartleFrontMon: @ 0x0824AE2F
@@ -344,7 +344,7 @@ gContestMoveEffectDescription_BadlyStartleFrontMon: @ 0x0824AE2F
 	.if (. - gContestMoveEffectDescription_BadlyStartleFrontMon) != 0x20
 	.error "gContestMoveEffectDescription_BadlyStartleFrontMon must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_BadlyStartlePrevMons
 gContestMoveEffectDescription_BadlyStartlePrevMons: @ 0x0824AE4F
@@ -352,7 +352,7 @@ gContestMoveEffectDescription_BadlyStartlePrevMons: @ 0x0824AE4F
 	.if (. - gContestMoveEffectDescription_BadlyStartlePrevMons) != 0x21
 	.error "gContestMoveEffectDescription_BadlyStartlePrevMons must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+2 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_StartlePrevMon2
 gContestMoveEffectDescription_StartlePrevMon2: @ 0x0824AE70
@@ -360,7 +360,7 @@ gContestMoveEffectDescription_StartlePrevMon2: @ 0x0824AE70
 	.if (. - gContestMoveEffectDescription_StartlePrevMon2) != 0x1c
 	.error "gContestMoveEffectDescription_StartlePrevMon2 must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+2 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_StartlePrevMons2
 gContestMoveEffectDescription_StartlePrevMons2: @ 0x0824AE8C
@@ -368,7 +368,7 @@ gContestMoveEffectDescription_StartlePrevMons2: @ 0x0824AE8C
 	.if (. - gContestMoveEffectDescription_StartlePrevMons2) != 0x1d
 	.error "gContestMoveEffectDescription_StartlePrevMons2 must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_ShiftJudgeAttention
 gContestMoveEffectDescription_ShiftJudgeAttention: @ 0x0824AEA9
@@ -376,7 +376,7 @@ gContestMoveEffectDescription_ShiftJudgeAttention: @ 0x0824AEA9
 	.if (. - gContestMoveEffectDescription_ShiftJudgeAttention) != 0x24
 	.error "gContestMoveEffectDescription_ShiftJudgeAttention must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_StartleMonWithJudgesAttention
 gContestMoveEffectDescription_StartleMonWithJudgesAttention: @ 0x0824AECD
@@ -384,7 +384,7 @@ gContestMoveEffectDescription_StartleMonWithJudgesAttention: @ 0x0824AECD
 	.if (. - gContestMoveEffectDescription_StartleMonWithJudgesAttention) != 0x23
 	.error "gContestMoveEffectDescription_StartleMonWithJudgesAttention must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_JamsOthersButMissOneTurn
 gContestMoveEffectDescription_JamsOthersButMissOneTurn: @ 0x0824AEF0
@@ -392,7 +392,7 @@ gContestMoveEffectDescription_JamsOthersButMissOneTurn: @ 0x0824AEF0
 	.if (. - gContestMoveEffectDescription_JamsOthersButMissOneTurn) != 0x22
 	.error "gContestMoveEffectDescription_JamsOthersButMissOneTurn must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_StartleMonsSameTypeAppeal
 gContestMoveEffectDescription_StartleMonsSameTypeAppeal: @ 0x0824AF12
@@ -400,7 +400,7 @@ gContestMoveEffectDescription_StartleMonsSameTypeAppeal: @ 0x0824AF12
 	.if (. - gContestMoveEffectDescription_StartleMonsSameTypeAppeal) != 0x22
 	.error "gContestMoveEffectDescription_StartleMonsSameTypeAppeal must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_StartleMonsCoolAppeal
 gContestMoveEffectDescription_StartleMonsCoolAppeal: @ 0x0824AF34
@@ -408,7 +408,7 @@ gContestMoveEffectDescription_StartleMonsCoolAppeal: @ 0x0824AF34
 	.if (. - gContestMoveEffectDescription_StartleMonsCoolAppeal) != 0x1f
 	.error "gContestMoveEffectDescription_StartleMonsCoolAppeal must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_StartleMonsBeautyAppeal
 gContestMoveEffectDescription_StartleMonsBeautyAppeal: @ 0x0824AF53
@@ -416,7 +416,7 @@ gContestMoveEffectDescription_StartleMonsBeautyAppeal: @ 0x0824AF53
 	.if (. - gContestMoveEffectDescription_StartleMonsBeautyAppeal) != 0x1f
 	.error "gContestMoveEffectDescription_StartleMonsBeautyAppeal must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_StartleMonsCuteAppeal
 gContestMoveEffectDescription_StartleMonsCuteAppeal: @ 0x0824AF72
@@ -424,7 +424,7 @@ gContestMoveEffectDescription_StartleMonsCuteAppeal: @ 0x0824AF72
 	.if (. - gContestMoveEffectDescription_StartleMonsCuteAppeal) != 0x1e
 	.error "gContestMoveEffectDescription_StartleMonsCuteAppeal must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_StartleMonsSmartAppeal
 gContestMoveEffectDescription_StartleMonsSmartAppeal: @ 0x0824AF90
@@ -432,7 +432,7 @@ gContestMoveEffectDescription_StartleMonsSmartAppeal: @ 0x0824AF90
 	.if (. - gContestMoveEffectDescription_StartleMonsSmartAppeal) != 0x1e
 	.error "gContestMoveEffectDescription_StartleMonsSmartAppeal must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_StartleMonsToughAppeal
 gContestMoveEffectDescription_StartleMonsToughAppeal: @ 0x0824AFAE
@@ -440,7 +440,7 @@ gContestMoveEffectDescription_StartleMonsToughAppeal: @ 0x0824AFAE
 	.if (. - gContestMoveEffectDescription_StartleMonsToughAppeal) != 0x1f
 	.error "gContestMoveEffectDescription_StartleMonsToughAppeal must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_MakeFollowingMonNervous
 gContestMoveEffectDescription_MakeFollowingMonNervous: @ 0x0824AFCD
 	.string "このあと　アピールする　ポケモン\n1ひきを　きんちょう　させる{EOS}"
@@ -450,7 +450,7 @@ gContestMoveEffectDescription_MakeFollowingMonNervous: @ 0x0824AFCD
 	.if (. - gContestMoveEffectDescription_MakeFollowingMonNervous) < 0x20
 	.space 0x20 - (. - gContestMoveEffectDescription_MakeFollowingMonNervous)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_MakeFollowingMonsNervous
 gContestMoveEffectDescription_MakeFollowingMonsNervous: @ 0x0824AFED
 	.string "このあと　アピールする　ポケモン\nみんなを　きんちょう　させる{EOS}"
@@ -460,7 +460,7 @@ gContestMoveEffectDescription_MakeFollowingMonsNervous: @ 0x0824AFED
 	.if (. - gContestMoveEffectDescription_MakeFollowingMonsNervous) < 0x20
 	.space 0x20 - (. - gContestMoveEffectDescription_MakeFollowingMonsNervous)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_WorsenConditionOfPrevMons
 gContestMoveEffectDescription_WorsenConditionOfPrevMons: @ 0x0824B00D
 	.string "アピールが　おわった　ポケモンの\nちょうしを　さげる{EOS}"
@@ -470,7 +470,7 @@ gContestMoveEffectDescription_WorsenConditionOfPrevMons: @ 0x0824B00D
 	.if (. - gContestMoveEffectDescription_WorsenConditionOfPrevMons) < 0x1b
 	.space 0x1b - (. - gContestMoveEffectDescription_WorsenConditionOfPrevMons)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_BadlyStartlesMonsInGoodCondition
 gContestMoveEffectDescription_BadlyStartlesMonsInGoodCondition: @ 0x0824B028
@@ -478,7 +478,7 @@ gContestMoveEffectDescription_BadlyStartlesMonsInGoodCondition: @ 0x0824B028
 	.if (. - gContestMoveEffectDescription_BadlyStartlesMonsInGoodCondition) != 0x1d
 	.error "gContestMoveEffectDescription_BadlyStartlesMonsInGoodCondition must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_BetterIfFirst
 gContestMoveEffectDescription_BetterIfFirst: @ 0x0824B045
 	.string "1ばん　はじめに　アピールすると\nアピールが　すごく　うまくいく{EOS}"
@@ -488,7 +488,7 @@ gContestMoveEffectDescription_BetterIfFirst: @ 0x0824B045
 	.if (. - gContestMoveEffectDescription_BetterIfFirst) < 0x21
 	.space 0x21 - (. - gContestMoveEffectDescription_BetterIfFirst)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_BetterIfLast
 gContestMoveEffectDescription_BetterIfLast: @ 0x0824B066
 	.string "1ばん　さいごに　アピールすると\nアピールが　すごく　うまくいく{EOS}"
@@ -498,7 +498,7 @@ gContestMoveEffectDescription_BetterIfLast: @ 0x0824B066
 	.if (. - gContestMoveEffectDescription_BetterIfLast) < 0x21
 	.space 0x21 - (. - gContestMoveEffectDescription_BetterIfLast)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_AppealAsGoodAsPrevOnes
 gContestMoveEffectDescription_AppealAsGoodAsPrevOnes: @ 0x0824B087
@@ -506,7 +506,7 @@ gContestMoveEffectDescription_AppealAsGoodAsPrevOnes: @ 0x0824B087
 	.if (. - gContestMoveEffectDescription_AppealAsGoodAsPrevOnes) != 0x24
 	.error "gContestMoveEffectDescription_AppealAsGoodAsPrevOnes must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_AppealAsGoodAsPrevOne
 gContestMoveEffectDescription_AppealAsGoodAsPrevOne: @ 0x0824B0AB
@@ -514,7 +514,7 @@ gContestMoveEffectDescription_AppealAsGoodAsPrevOne: @ 0x0824B0AB
 	.if (. - gContestMoveEffectDescription_AppealAsGoodAsPrevOne) != 0x21
 	.error "gContestMoveEffectDescription_AppealAsGoodAsPrevOne must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_BetterWhenLater
 gContestMoveEffectDescription_BetterWhenLater: @ 0x0824B0CC
@@ -522,7 +522,7 @@ gContestMoveEffectDescription_BetterWhenLater: @ 0x0824B0CC
 	.if (. - gContestMoveEffectDescription_BetterWhenLater) != 0x22
 	.error "gContestMoveEffectDescription_BetterWhenLater must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_QualityDependsOnTiming
 gContestMoveEffectDescription_QualityDependsOnTiming: @ 0x0824B0EE
 	.string "だすときに　よって　アピールの\nできぐあいが　いろいろと　かわる{EOS}"
@@ -532,7 +532,7 @@ gContestMoveEffectDescription_QualityDependsOnTiming: @ 0x0824B0EE
 	.if (. - gContestMoveEffectDescription_QualityDependsOnTiming) < 0x21
 	.space 0x21 - (. - gContestMoveEffectDescription_QualityDependsOnTiming)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_BetterIfSameType
 gContestMoveEffectDescription_BetterIfSameType: @ 0x0824B10F
@@ -540,7 +540,7 @@ gContestMoveEffectDescription_BetterIfSameType: @ 0x0824B10F
 	.if (. - gContestMoveEffectDescription_BetterIfSameType) != 0x24
 	.error "gContestMoveEffectDescription_BetterIfSameType must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_BetterIfDiffType
 gContestMoveEffectDescription_BetterIfDiffType: @ 0x0824B133
@@ -548,7 +548,7 @@ gContestMoveEffectDescription_BetterIfDiffType: @ 0x0824B133
 	.if (. - gContestMoveEffectDescription_BetterIfDiffType) != 0x24
 	.error "gContestMoveEffectDescription_BetterIfDiffType must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_AffectedByPrevAppeal
 gContestMoveEffectDescription_AffectedByPrevAppeal: @ 0x0824B157
 	.string "1つまえの　ポケモンの　アピールの\nうまさに　えいきょう　される{EOS}"
@@ -558,7 +558,7 @@ gContestMoveEffectDescription_AffectedByPrevAppeal: @ 0x0824B157
 	.if (. - gContestMoveEffectDescription_AffectedByPrevAppeal) < 0x21
 	.space 0x21 - (. - gContestMoveEffectDescription_AffectedByPrevAppeal)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_ImproveConditionPreventNervousness
 gContestMoveEffectDescription_ImproveConditionPreventNervousness: @ 0x0824B178
 	.string "アピールの　ちょうしが　あがる\nきんちょうも　しにくくなる{EOS}"
@@ -568,7 +568,7 @@ gContestMoveEffectDescription_ImproveConditionPreventNervousness: @ 0x0824B178
 	.if (. - gContestMoveEffectDescription_ImproveConditionPreventNervousness) < 0x1e
 	.space 0x1e - (. - gContestMoveEffectDescription_ImproveConditionPreventNervousness)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_BetterWithGoodCondition
 gContestMoveEffectDescription_BetterWithGoodCondition: @ 0x0824B196
 	.string "ちょうしが　いいときに　だすと\nアピールが　とても　うまくいく{EOS}"
@@ -578,7 +578,7 @@ gContestMoveEffectDescription_BetterWithGoodCondition: @ 0x0824B196
 	.if (. - gContestMoveEffectDescription_BetterWithGoodCondition) < 0x20
 	.space 0x20 - (. - gContestMoveEffectDescription_BetterWithGoodCondition)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_NextAppealEarlier
 gContestMoveEffectDescription_NextAppealEarlier: @ 0x0824B1B6
@@ -586,7 +586,7 @@ gContestMoveEffectDescription_NextAppealEarlier: @ 0x0824B1B6
 	.if (. - gContestMoveEffectDescription_NextAppealEarlier) != 0x1f
 	.error "gContestMoveEffectDescription_NextAppealEarlier must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_NextAppealLater
 gContestMoveEffectDescription_NextAppealLater: @ 0x0824B1D5
@@ -594,7 +594,7 @@ gContestMoveEffectDescription_NextAppealLater: @ 0x0824B1D5
 	.if (. - gContestMoveEffectDescription_NextAppealLater) != 0x1f
 	.error "gContestMoveEffectDescription_NextAppealLater must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_MakeScramblingTurnOrderEasier
 gContestMoveEffectDescription_MakeScramblingTurnOrderEasier: @ 0x0824B1F4
 	.string "このつぎの　アピールの\nじゅんばんが　かわりやすく　なる{EOS}"
@@ -604,7 +604,7 @@ gContestMoveEffectDescription_MakeScramblingTurnOrderEasier: @ 0x0824B1F4
 	.if (. - gContestMoveEffectDescription_MakeScramblingTurnOrderEasier) < 0x1d
 	.space 0x1d - (. - gContestMoveEffectDescription_MakeScramblingTurnOrderEasier)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_ScrambleNextTurnOrder
 gContestMoveEffectDescription_ScrambleNextTurnOrder: @ 0x0824B211
 	.string "このつぎの　アピールの\nじゅんばんを　めちゃくちゃに　する{EOS}"
@@ -614,7 +614,7 @@ gContestMoveEffectDescription_ScrambleNextTurnOrder: @ 0x0824B211
 	.if (. - gContestMoveEffectDescription_ScrambleNextTurnOrder) < 0x1e
 	.space 0x1e - (. - gContestMoveEffectDescription_ScrambleNextTurnOrder)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_ExciteAudienceInAnyContest
 gContestMoveEffectDescription_ExciteAudienceInAnyContest: @ 0x0824B22F
@@ -622,7 +622,7 @@ gContestMoveEffectDescription_ExciteAudienceInAnyContest: @ 0x0824B22F
 	.if (. - gContestMoveEffectDescription_ExciteAudienceInAnyContest) != 0x1f
 	.error "gContestMoveEffectDescription_ExciteAudienceInAnyContest must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_BadlyStartleMonsWithGoodAppeals
 gContestMoveEffectDescription_BadlyStartleMonsWithGoodAppeals: @ 0x0824B24E
@@ -630,7 +630,7 @@ gContestMoveEffectDescription_BadlyStartleMonsWithGoodAppeals: @ 0x0824B24E
 	.if (. - gContestMoveEffectDescription_BadlyStartleMonsWithGoodAppeals) != 0x21
 	.error "gContestMoveEffectDescription_BadlyStartleMonsWithGoodAppeals must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gContestMoveEffectDescription_BetterWhenAudienceExcited
 gContestMoveEffectDescription_BetterWhenAudienceExcited: @ 0x0824B26F
@@ -638,7 +638,7 @@ gContestMoveEffectDescription_BetterWhenAudienceExcited: @ 0x0824B26F
 	.if (. - gContestMoveEffectDescription_BetterWhenAudienceExcited) != 0x20
 	.error "gContestMoveEffectDescription_BetterWhenAudienceExcited must retain its original byte length"
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestMoveEffectDescription_DontExciteAudience
 gContestMoveEffectDescription_DontExciteAudience: @ 0x0824B28F
 	.string "このアピールのあと　かいじょうが\nしばらく　もりあがらなく　なる{EOS}"
@@ -648,7 +648,7 @@ gContestMoveEffectDescription_DontExciteAudience: @ 0x0824B28F
 	.if (. - gContestMoveEffectDescription_DontExciteAudience) < 0x21
 	.space 0x21 - (. - gContestMoveEffectDescription_DontExciteAudience)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_MoveRelearnerMoveName_RainDance
 gText_MoveRelearnerMoveName_RainDance: @ 0x0824B2B0
 	.string "あまごい{EOS}"
@@ -658,7 +658,7 @@ gText_MoveRelearnerMoveName_RainDance: @ 0x0824B2B0
 	.if (. - gText_MoveRelearnerMoveName_RainDance) < 0x5
 	.space 0x5 - (. - gText_MoveRelearnerMoveName_RainDance)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+2 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+2 aliases)
 	.globl gText_MoveRelearnerMoveName_Rage
 gText_MoveRelearnerMoveName_Rage: @ 0x0824B2B5
 	.string "いかり{EOS}"
@@ -668,7 +668,7 @@ gText_MoveRelearnerMoveName_Rage: @ 0x0824B2B5
 	.if (. - gText_MoveRelearnerMoveName_Rage) < 0x4
 	.space 0x4 - (. - gText_MoveRelearnerMoveName_Rage)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+2 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+2 aliases)
 	.globl gText_MoveRelearnerMoveName_FocusEnergy
 gText_MoveRelearnerMoveName_FocusEnergy: @ 0x0824B2B9
 	.string "きあいだめ{EOS}"
@@ -678,7 +678,7 @@ gText_MoveRelearnerMoveName_FocusEnergy: @ 0x0824B2B9
 	.if (. - gText_MoveRelearnerMoveName_FocusEnergy) < 0x6
 	.space 0x6 - (. - gText_MoveRelearnerMoveName_FocusEnergy)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_MoveRelearnerMoveName_Hypnosis
 gText_MoveRelearnerMoveName_Hypnosis: @ 0x0824B2BF
 	.string "さいみんじゅつ{EOS}"
@@ -688,7 +688,7 @@ gText_MoveRelearnerMoveName_Hypnosis: @ 0x0824B2BF
 	.if (. - gText_MoveRelearnerMoveName_Hypnosis) < 0x8
 	.space 0x8 - (. - gText_MoveRelearnerMoveName_Hypnosis)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_MoveRelearnerMoveName_SoftBoiled
 gText_MoveRelearnerMoveName_SoftBoiled: @ 0x0824B2C7
 	.string "タマゴうみ{EOS}"
@@ -698,7 +698,7 @@ gText_MoveRelearnerMoveName_SoftBoiled: @ 0x0824B2C7
 	.if (. - gText_MoveRelearnerMoveName_SoftBoiled) < 0x6
 	.space 0x6 - (. - gText_MoveRelearnerMoveName_SoftBoiled)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_MoveRelearnerMoveName_HornAttack
 gText_MoveRelearnerMoveName_HornAttack: @ 0x0824B2CD
 	.string "つのでつく{EOS}"
@@ -708,7 +708,7 @@ gText_MoveRelearnerMoveName_HornAttack: @ 0x0824B2CD
 	.if (. - gText_MoveRelearnerMoveName_HornAttack) < 0x6
 	.space 0x6 - (. - gText_MoveRelearnerMoveName_HornAttack)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_MoveRelearnerMoveName_SwordsDance
 gText_MoveRelearnerMoveName_SwordsDance: @ 0x0824B2D3
 	.string "つるぎのまい{EOS}"
@@ -718,7 +718,7 @@ gText_MoveRelearnerMoveName_SwordsDance: @ 0x0824B2D3
 	.if (. - gText_MoveRelearnerMoveName_SwordsDance) < 0x7
 	.space 0x7 - (. - gText_MoveRelearnerMoveName_SwordsDance)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_MoveRelearnerMoveName_Conversion
 gText_MoveRelearnerMoveName_Conversion: @ 0x0824B2DA
 	.string "テクスチャー{EOS}"
@@ -728,7 +728,7 @@ gText_MoveRelearnerMoveName_Conversion: @ 0x0824B2DA
 	.if (. - gText_MoveRelearnerMoveName_Conversion) < 0x7
 	.space 0x7 - (. - gText_MoveRelearnerMoveName_Conversion)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_MoveRelearnerMoveName_SunnyDay
 gText_MoveRelearnerMoveName_SunnyDay: @ 0x0824B2E1
 	.string "にほんばれ{EOS}"
@@ -738,7 +738,7 @@ gText_MoveRelearnerMoveName_SunnyDay: @ 0x0824B2E1
 	.if (. - gText_MoveRelearnerMoveName_SunnyDay) < 0x6
 	.space 0x6 - (. - gText_MoveRelearnerMoveName_SunnyDay)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_MoveRelearnerMoveName_Rest
 gText_MoveRelearnerMoveName_Rest: @ 0x0824B2E7
 	.string "ねむる{EOS}"
@@ -748,7 +748,7 @@ gText_MoveRelearnerMoveName_Rest: @ 0x0824B2E7
 	.if (. - gText_MoveRelearnerMoveName_Rest) < 0x4
 	.space 0x4 - (. - gText_MoveRelearnerMoveName_Rest)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_MoveRelearnerMoveName_ViceGrip
 gText_MoveRelearnerMoveName_ViceGrip: @ 0x0824B2EB
 	.string "はさむ{EOS}"
@@ -758,7 +758,7 @@ gText_MoveRelearnerMoveName_ViceGrip: @ 0x0824B2EB
 	.if (. - gText_MoveRelearnerMoveName_ViceGrip) < 0x4
 	.space 0x4 - (. - gText_MoveRelearnerMoveName_ViceGrip)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+2 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+2 aliases)
 	.globl gText_MoveRelearnerMoveName_DefenseCurl
 gText_MoveRelearnerMoveName_DefenseCurl: @ 0x0824B2EF
 	.string "まるくなる{EOS}"
@@ -768,7 +768,7 @@ gText_MoveRelearnerMoveName_DefenseCurl: @ 0x0824B2EF
 	.if (. - gText_MoveRelearnerMoveName_DefenseCurl) < 0x6
 	.space 0x6 - (. - gText_MoveRelearnerMoveName_DefenseCurl)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+2 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+2 aliases)
 	.globl gText_MoveRelearnerMoveName_LockOn
 gText_MoveRelearnerMoveName_LockOn: @ 0x0824B2F5
 	.string "ロックオン{EOS}"
@@ -778,7 +778,7 @@ gText_MoveRelearnerMoveName_LockOn: @ 0x0824B2F5
 	.if (. - gText_MoveRelearnerMoveName_LockOn) < 0x6
 	.space 0x6 - (. - gText_MoveRelearnerMoveName_LockOn)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestCategoryName_Cool
 gContestCategoryName_Cool: @ 0x0824B2FB
 	.string "かっこいい{EOS}"
@@ -788,7 +788,7 @@ gContestCategoryName_Cool: @ 0x0824B2FB
 	.if (. - gContestCategoryName_Cool) < 0x6
 	.space 0x6 - (. - gContestCategoryName_Cool)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestCategoryName_Beauty
 gContestCategoryName_Beauty: @ 0x0824B301
 	.string "うつくしい{EOS}"
@@ -798,7 +798,7 @@ gContestCategoryName_Beauty: @ 0x0824B301
 	.if (. - gContestCategoryName_Beauty) < 0x6
 	.space 0x6 - (. - gContestCategoryName_Beauty)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestCategoryName_Cute
 gContestCategoryName_Cute: @ 0x0824B307
 	.string "かわいい{EOS}"
@@ -808,7 +808,7 @@ gContestCategoryName_Cute: @ 0x0824B307
 	.if (. - gContestCategoryName_Cute) < 0x5
 	.space 0x5 - (. - gContestCategoryName_Cute)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestCategoryName_Smart
 gContestCategoryName_Smart: @ 0x0824B30C
 	.string "かしこい{EOS}"
@@ -818,7 +818,7 @@ gContestCategoryName_Smart: @ 0x0824B30C
 	.if (. - gContestCategoryName_Smart) < 0x5
 	.space 0x5 - (. - gContestCategoryName_Smart)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gContestCategoryName_Tough
 gContestCategoryName_Tough: @ 0x0824B311
 	.string "たくましい{EOS}"
@@ -878,7 +878,7 @@ gText_Contest_AppealTimeEnded: @ 0x0824B36F
 	.if (. - gText_Contest_AppealTimeEnded) < 0x1c
 	.space 0x1c - (. - gText_Contest_AppealTimeEnded)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback
 	.globl gText_Contest_AppealInterrupted
 gText_Contest_AppealInterrupted: @ 0x0824B38B
 	.string "しかし　じゃまを　された！{EOS}"
@@ -888,7 +888,7 @@ gText_Contest_AppealInterrupted: @ 0x0824B38B
 	.if (. - gText_Contest_AppealInterrupted) < 0xe
 	.space 0xe - (. - gText_Contest_AppealInterrupted)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback
 	.globl gText_Contest_StartledByOtherPokemon
 gText_Contest_StartledByOtherPokemon: @ 0x0824B399
 	.string "ほかの　ポケモンに　つられた！{EOS}"
@@ -898,7 +898,7 @@ gText_Contest_StartledByOtherPokemon: @ 0x0824B399
 	.if (. - gText_Contest_StartledByOtherPokemon) < 0x10
 	.space 0x10 - (. - gText_Contest_StartledByOtherPokemon)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback
 	.globl gText_Contest_AppealFailed
 gText_Contest_AppealFailed: @ 0x0824B3A9
 	.string "しかし　しっぱいして\nしまった！{EOS}"
@@ -908,7 +908,7 @@ gText_Contest_AppealFailed: @ 0x0824B3A9
 	.if (. - gText_Contest_AppealFailed) < 0x11
 	.space 0x11 - (. - gText_Contest_AppealFailed)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback
 	.globl gText_Contest_AppealWentBetterThanUsual
 gText_Contest_AppealWentBetterThanUsual: @ 0x0824B3BA
 	.string "いつもより　うまく　いった！{EOS}"
@@ -918,7 +918,7 @@ gText_Contest_AppealWentBetterThanUsual: @ 0x0824B3BA
 	.if (. - gText_Contest_AppealWentBetterThanUsual) < 0xf
 	.space 0xf - (. - gText_Contest_AppealWentBetterThanUsual)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback
 	.globl gText_Contest_JudgeLookedAway
 gText_Contest_JudgeLookedAway: @ 0x0824B3C9
 	.string "しんさいんが　なぜか\nめを　そらした！{EOS}"
@@ -928,7 +928,7 @@ gText_Contest_JudgeLookedAway: @ 0x0824B3C9
 	.if (. - gText_Contest_JudgeLookedAway) < 0x14
 	.space 0x14 - (. - gText_Contest_JudgeLookedAway)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback
 	.globl gText_Contest_LearnedFromPastMistakes
 gText_Contest_LearnedFromPastMistakes: @ 0x0824B3DD
 	.string "これまでの　しっぱいを\nいかして　がんばってみた！{EOS}"
@@ -938,7 +938,7 @@ gText_Contest_LearnedFromPastMistakes: @ 0x0824B3DD
 	.if (. - gText_Contest_LearnedFromPastMistakes) < 0x1a
 	.space 0x1a - (. - gText_Contest_LearnedFromPastMistakes)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback
 	.globl gText_Contest_CannotUseAnyMoreMoves
 gText_Contest_CannotUseAnyMoreMoves: @ 0x0824B3F7
 	.string "これいじょう　わざを\nだせなくなった！{EOS}"
@@ -948,7 +948,7 @@ gText_Contest_CannotUseAnyMoreMoves: @ 0x0824B3F7
 	.if (. - gText_Contest_CannotUseAnyMoreMoves) < 0x14
 	.space 0x14 - (. - gText_Contest_CannotUseAnyMoreMoves)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback
 	.globl gText_Contest_ScaryGoodAppeal
 gText_Contest_ScaryGoodAppeal: @ 0x0824B40B
 	.string "こわいくらい　うまく　いった！{EOS}"
@@ -958,7 +958,7 @@ gText_Contest_ScaryGoodAppeal: @ 0x0824B40B
 	.if (. - gText_Contest_ScaryGoodAppeal) < 0x10
 	.space 0x10 - (. - gText_Contest_ScaryGoodAppeal)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback
 	.globl gText_Contest_WorkedAsHardAsSpotlightMon
 gText_Contest_WorkedAsHardAsSpotlightMon: @ 0x0824B41B
 	.string "めだっている　ポケモンと\nおなじくらい　がんばった！{EOS}"
@@ -968,7 +968,7 @@ gText_Contest_WorkedAsHardAsSpotlightMon: @ 0x0824B41B
 	.if (. - gText_Contest_WorkedAsHardAsSpotlightMon) < 0x1b
 	.space 0x1b - (. - gText_Contest_WorkedAsHardAsSpotlightMon)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback
 	.globl gText_Contest_JudgeLookedWithExpectation
 gText_Contest_JudgeLookedWithExpectation: @ 0x0824B436
 	.string "しんさいんが　きたいを\nこめた　めで　みつめた！{EOS}"
@@ -978,7 +978,7 @@ gText_Contest_JudgeLookedWithExpectation: @ 0x0824B436
 	.if (. - gText_Contest_JudgeLookedWithExpectation) < 0x19
 	.space 0x19 - (. - gText_Contest_JudgeLookedWithExpectation)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback
 	.globl gText_Contest_PrettyGoodAppeal
 gText_Contest_PrettyGoodAppeal: @ 0x0824B44F
 	.string "かなり　うまく　いった！{EOS}"
@@ -988,7 +988,7 @@ gText_Contest_PrettyGoodAppeal: @ 0x0824B44F
 	.if (. - gText_Contest_PrettyGoodAppeal) < 0xd
 	.space 0xd - (. - gText_Contest_PrettyGoodAppeal)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback
 	.globl gText_Contest_SlightlyBetterAppeal
 gText_Contest_SlightlyBetterAppeal: @ 0x0824B45C
 	.string "ふつうより　ちょっと\nうまく　いった！{EOS}"
@@ -998,7 +998,7 @@ gText_Contest_SlightlyBetterAppeal: @ 0x0824B45C
 	.if (. - gText_Contest_SlightlyBetterAppeal) < 0x14
 	.space 0x14 - (. - gText_Contest_SlightlyBetterAppeal)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_Contest_NotNoticeableAtAll
 gText_Contest_NotNoticeableAtAll: @ 0x0824B470
 	.string "{0xFD}{0x02}は\nぜんぜん　めだたなかった…{PAUSE_UNTIL_PRESS}{EOS}"
@@ -1008,7 +1008,7 @@ gText_Contest_NotNoticeableAtAll: @ 0x0824B470
 	.if (. - gText_Contest_NotNoticeableAtAll) < 0x14
 	.space 0x14 - (. - gText_Contest_NotNoticeableAtAll)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_Contest_NotVeryNoticeable
 gText_Contest_NotVeryNoticeable: @ 0x0824B484
 	.string "{0xFD}{0x02}は\nあんまり　めだたなかった…{PAUSE_UNTIL_PRESS}{EOS}"
@@ -1018,7 +1018,7 @@ gText_Contest_NotVeryNoticeable: @ 0x0824B484
 	.if (. - gText_Contest_NotVeryNoticeable) < 0x14
 	.space 0x14 - (. - gText_Contest_NotVeryNoticeable)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_Contest_SomewhatNoticeable
 gText_Contest_SomewhatNoticeable: @ 0x0824B498
 	.string "{0xFD}{0x02}は\nまあまあ　めだった！{PAUSE_UNTIL_PRESS}{EOS}"
@@ -1028,7 +1028,7 @@ gText_Contest_SomewhatNoticeable: @ 0x0824B498
 	.if (. - gText_Contest_SomewhatNoticeable) < 0x11
 	.space 0x11 - (. - gText_Contest_SomewhatNoticeable)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_Contest_QuiteNoticeable
 gText_Contest_QuiteNoticeable: @ 0x0824B4A9
 	.string "{0xFD}{0x02}は\nかなり　めだった！{PAUSE_UNTIL_PRESS}{EOS}"
@@ -1038,7 +1038,7 @@ gText_Contest_QuiteNoticeable: @ 0x0824B4A9
 	.if (. - gText_Contest_QuiteNoticeable) < 0x10
 	.space 0x10 - (. - gText_Contest_QuiteNoticeable)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_Contest_IncrediblyNoticeable
 gText_Contest_IncrediblyNoticeable: @ 0x0824B4B9
 	.string "{0xFD}{0x02}は\nものすごく　めだった！{PAUSE_UNTIL_PRESS}{EOS}"
@@ -1048,7 +1048,7 @@ gText_Contest_IncrediblyNoticeable: @ 0x0824B4B9
 	.if (. - gText_Contest_IncrediblyNoticeable) < 0x12
 	.space 0x12 - (. - gText_Contest_IncrediblyNoticeable)
 	.endif
-	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
+	@ src/menu_specialized.c: MoveRelearnerCursorCallback (+1 aliases)
 	.globl gText_Contest_DidNotAppeal
 gText_Contest_DidNotAppeal: @ 0x0824B4CB
 	.string "{0xFD}{0x02}は\nアピール　していない！{PAUSE_UNTIL_PRESS}{EOS}"

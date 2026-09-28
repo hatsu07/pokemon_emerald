@@ -735,3 +735,305 @@ void ConditionGraph_CalcPositions(
             positions[posIdx].x++;
     }
 }
+
+#define RELEARNERWIN_DESC_BATTLE 0
+#define RELEARNERWIN_DESC_CONTEST 1
+#define RELEARNERWIN_MOVE_LIST 2
+#define RELEARNERWIN_MSG 3
+#define MOVE_RELEARNER_VISIBLE_WINDOWS 5
+#define TEXT_SKIP_DRAW 0xFF
+#define COPYWIN_GFX 2
+#define PIXEL_FILL_1 0x11
+#define MOVE_DESCRIPTION_JP_STRIDE 0x38
+
+struct BattleMoveCompat
+{
+    u8 effect;
+    u8 power;
+    u8 type;
+    u8 accuracy;
+    u8 pp;
+    u8 raw05[7];
+};
+
+struct ContestMoveCompat
+{
+    u8 effect;
+    u8 contestCategory:3;
+    u8 raw01:5;
+    u8 raw02[6];
+};
+
+struct TextFlagsCompat
+{
+    u8 canABSpeedUpPrint:1;
+    u8 raw01:7;
+};
+
+typedef char BattleMoveCompatSize[
+    sizeof(struct BattleMoveCompat) == 0x0C ? 1 : -1];
+typedef char ContestMoveCompatSize[
+    sizeof(struct ContestMoveCompat) == 0x08 ? 1 : -1];
+
+extern const struct WindowTemplateCompat sMoveRelearnerWindowTemplates[];
+extern const struct WindowTemplateCompat sMoveRelearnerYesNoMenuTemplate;
+extern const struct ListMenuTemplateCompat sMoveRelearnerMovesListTemplate;
+extern const u16 gStandardMenuPalette[];
+extern const struct BattleMoveCompat gBattleMoves[];
+extern const u8 gTypeNames[][5];
+extern const struct ContestMoveCompat gContestMoves[];
+extern const u8 *const gContestCategoryNameTable[];
+extern const u8 *const gContestMoveEffectDescriptionTable[];
+extern const u8 gMoveDescriptionTextIndexBase_JP[][MOVE_DESCRIPTION_JP_STRIDE];
+extern struct TextFlagsCompat gTextFlags;
+
+extern const u8 gText_BattleMoves_Copy_Battle[];
+extern const u8 gText_MoveInterfaceType[];
+extern const u8 gText_MoveRelearnerPower[];
+extern const u8 gText_MoveRelearnerPP[];
+extern const u8 gText_MoveRelearnerAccuracy[];
+extern const u8 gText_ContestMoves_Copy_Battle[];
+extern const u8 gText_MoveRelearnerAppeal[];
+extern const u8 gText_MoveRelearnerJam[];
+extern const u8 gText_ThreeDashes[];
+
+extern void InitWindows(const struct WindowTemplateCompat *templates);
+extern void DeactivateAllTextPrinters(void);
+extern void LoadUserWindowBorderGfx(u8 windowId, u16 tileStart, u8 paletteNum);
+extern void LoadPalette(const void *src, u16 destOffset, u16 size);
+extern void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
+extern void PutWindowTilemap(u8 windowId);
+extern void DrawStdFrameWithCustomTileAndPalette(
+    u8 windowId, bool8 copyToVram, u16 tileNum, u8 paletteNum);
+extern void ScheduleBgCopyTilemapToVram(u8 bg);
+extern void AddTextPrinterParameterized(
+    u8 windowId, u8 fontId, const u8 *str,
+    u8 x, u8 y, u8 speed, void *callback);
+extern void FillWindowPixelRect(
+    u8 windowId, u8 fillValue, u8 x, u8 y, u8 width, u8 height);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
+extern u8 *StringCopy(u8 *dst, const u8 *src);
+extern u8 *ConvertIntToDecimalStringN(
+    u8 *dst, s32 value, u8 mode, u8 n);
+extern void MoveRelearnerShowHideHearts(s32 itemIndex);
+extern u8 GetPlayerTextSpeedDelay(void);
+extern u16 AddTextPrinterParameterized2(
+    u8 windowId, u8 fontId, const u8 *str, u8 speed,
+    void *callback, u8 fgColor, u8 bgColor, u8 shadowColor);
+extern void RunTextPrinters(void);
+extern u16 IsTextPrinterActive(u8 windowId);
+extern void CreateYesNoMenuInTopLeft(
+    const struct WindowTemplateCompat *template,
+    u8 fontId, u16 baseTileNum, u8 paletteNum);
+
+void MoveRelearnerPrintStaticWindowText(void);
+
+void InitMoveRelearnerWindows(bool8 useContestWindow)
+{
+    u8 i;
+
+    InitWindows(sMoveRelearnerWindowTemplates);
+    DeactivateAllTextPrinters();
+    LoadUserWindowBorderGfx(0, 1, 0xE0);
+    LoadPalette(gStandardMenuPalette, 0xF0, 0x20);
+
+    for (i = 0; i < MOVE_RELEARNER_VISIBLE_WINDOWS; i++)
+        FillWindowPixelBuffer(i, PIXEL_FILL_1);
+
+    if (!useContestWindow)
+    {
+        PutWindowTilemap(RELEARNERWIN_DESC_BATTLE);
+        DrawStdFrameWithCustomTileAndPalette(
+            RELEARNERWIN_DESC_BATTLE, 0, 1, 0x0E);
+    }
+    else
+    {
+        PutWindowTilemap(RELEARNERWIN_DESC_CONTEST);
+        DrawStdFrameWithCustomTileAndPalette(
+            RELEARNERWIN_DESC_CONTEST, 0, 1, 0x0E);
+    }
+
+    PutWindowTilemap(RELEARNERWIN_MOVE_LIST);
+    PutWindowTilemap(RELEARNERWIN_MSG);
+    DrawStdFrameWithCustomTileAndPalette(
+        RELEARNERWIN_MOVE_LIST, 0, 1, 0x0E);
+    DrawStdFrameWithCustomTileAndPalette(
+        RELEARNERWIN_MSG, 0, 1, 0x0E);
+    MoveRelearnerPrintStaticWindowText();
+    ScheduleBgCopyTilemapToVram(1);
+}
+
+void MoveRelearnerPrintStaticWindowText(void)
+{
+    AddTextPrinterParameterized(
+        RELEARNERWIN_DESC_BATTLE, FONT_NORMAL,
+        gText_BattleMoves_Copy_Battle, 0x30, 0x02,
+        TEXT_SKIP_DRAW, 0);
+    AddTextPrinterParameterized(
+        RELEARNERWIN_DESC_BATTLE, FONT_NORMAL,
+        gText_MoveInterfaceType, 0x00, 0x1A,
+        TEXT_SKIP_DRAW, 0);
+    AddTextPrinterParameterized(
+        RELEARNERWIN_DESC_BATTLE, FONT_NORMAL,
+        gText_MoveRelearnerPower, 0x50, 0x1A,
+        TEXT_SKIP_DRAW, 0);
+    AddTextPrinterParameterized(
+        RELEARNERWIN_DESC_BATTLE, FONT_NORMAL,
+        gText_MoveRelearnerPP, 0x08, 0x2A,
+        TEXT_SKIP_DRAW, 0);
+    AddTextPrinterParameterized(
+        RELEARNERWIN_DESC_BATTLE, FONT_NORMAL,
+        gText_MoveRelearnerAccuracy, 0x48, 0x2A,
+        TEXT_SKIP_DRAW, 0);
+
+    AddTextPrinterParameterized(
+        RELEARNERWIN_DESC_CONTEST, FONT_NORMAL,
+        gText_ContestMoves_Copy_Battle, 0x2C, 0x02,
+        TEXT_SKIP_DRAW, 0);
+    AddTextPrinterParameterized(
+        RELEARNERWIN_DESC_CONTEST, FONT_NORMAL,
+        gText_MoveInterfaceType, 0x00, 0x1A,
+        TEXT_SKIP_DRAW, 0);
+    AddTextPrinterParameterized(
+        RELEARNERWIN_DESC_CONTEST, FONT_NORMAL,
+        gText_MoveRelearnerAppeal, 0x00, 0x2A,
+        TEXT_SKIP_DRAW, 0);
+    AddTextPrinterParameterized(
+        RELEARNERWIN_DESC_CONTEST, FONT_NORMAL,
+        gText_MoveRelearnerJam, 0x50, 0x2A,
+        TEXT_SKIP_DRAW, 0);
+}
+
+u8 LoadMoveRelearnerMovesList(
+    const struct ListMenuItemCompat *items,
+    u16 numChoices)
+{
+    sSaveAndFrontendWork24 = sMoveRelearnerMovesListTemplate;
+    sSaveAndFrontendWork24.totalItems = numChoices;
+    sSaveAndFrontendWork24.items = items;
+
+    if (numChoices < 6)
+        sSaveAndFrontendWork24.maxShowed = numChoices;
+    else
+        sSaveAndFrontendWork24.maxShowed = 6;
+
+    return sSaveAndFrontendWork24.maxShowed;
+}
+
+void MoveRelearnerCursorCallback(
+    s32 itemIndex, bool8 onInit, void *list)
+{
+    u8 buffer[8];
+
+    (void)list;
+
+    if (onInit != 1)
+        PlaySE(SE_SELECT);
+
+    FillWindowPixelRect(
+        RELEARNERWIN_DESC_BATTLE, PIXEL_FILL_1,
+        0x20, 0x1A, 0x20, 0x10);
+    FillWindowPixelRect(
+        RELEARNERWIN_DESC_BATTLE, PIXEL_FILL_1,
+        0x78, 0x1A, 0x18, 0x10);
+    FillWindowPixelRect(
+        RELEARNERWIN_DESC_BATTLE, PIXEL_FILL_1,
+        0x20, 0x2A, 0x10, 0x10);
+    FillWindowPixelRect(
+        RELEARNERWIN_DESC_BATTLE, PIXEL_FILL_1,
+        0x78, 0x2A, 0x18, 0x10);
+    FillWindowPixelRect(
+        RELEARNERWIN_DESC_BATTLE, PIXEL_FILL_1,
+        0x00, 0x42, 0x90, 0x20);
+
+    FillWindowPixelRect(
+        RELEARNERWIN_DESC_CONTEST, PIXEL_FILL_1,
+        0x20, 0x1A, 0x28, 0x10);
+    FillWindowPixelRect(
+        RELEARNERWIN_DESC_CONTEST, PIXEL_FILL_1,
+        0x00, 0x42, 0x90, 0x20);
+
+    if (itemIndex == LIST_CANCEL)
+    {
+        CopyWindowToVram(RELEARNERWIN_DESC_BATTLE, COPYWIN_GFX);
+        CopyWindowToVram(RELEARNERWIN_DESC_CONTEST, COPYWIN_GFX);
+    }
+    else
+    {
+        AddTextPrinterParameterized(
+            RELEARNERWIN_DESC_BATTLE, FONT_NORMAL,
+            gTypeNames[gBattleMoves[itemIndex].type], 0x20, 0x1A,
+            TEXT_SKIP_DRAW, 0);
+
+        if (gBattleMoves[itemIndex].power <= 1)
+            StringCopy(buffer, gText_ThreeDashes);
+        else
+            ConvertIntToDecimalStringN(
+                buffer, gBattleMoves[itemIndex].power, 0, 3);
+
+        AddTextPrinterParameterized(
+            RELEARNERWIN_DESC_BATTLE, FONT_NORMAL,
+            buffer, 0x78, 0x1A, TEXT_SKIP_DRAW, 0);
+
+        ConvertIntToDecimalStringN(
+            buffer, gBattleMoves[itemIndex].pp, 0, 2);
+        AddTextPrinterParameterized(
+            RELEARNERWIN_DESC_BATTLE, FONT_NORMAL,
+            buffer, 0x20, 0x2A, TEXT_SKIP_DRAW, 0);
+
+        if (gBattleMoves[itemIndex].accuracy == 0)
+            StringCopy(buffer, gText_ThreeDashes);
+        else
+            ConvertIntToDecimalStringN(
+                buffer, gBattleMoves[itemIndex].accuracy, 0, 3);
+
+        AddTextPrinterParameterized(
+            RELEARNERWIN_DESC_BATTLE, FONT_NORMAL,
+            buffer, 0x78, 0x2A, TEXT_SKIP_DRAW, 0);
+
+        AddTextPrinterParameterized(
+            RELEARNERWIN_DESC_BATTLE, FONT_NORMAL,
+            gMoveDescriptionTextIndexBase_JP[itemIndex],
+            0x00, 0x42, 0, 0);
+
+        AddTextPrinterParameterized(
+            RELEARNERWIN_DESC_CONTEST, FONT_NORMAL,
+            gContestCategoryNameTable[
+                gContestMoves[itemIndex].contestCategory],
+            0x20, 0x1A, TEXT_SKIP_DRAW, 0);
+
+        AddTextPrinterParameterized(
+            RELEARNERWIN_DESC_CONTEST, FONT_NORMAL,
+            gContestMoveEffectDescriptionTable[
+                gContestMoves[itemIndex].effect],
+            0x00, 0x42, 0, 0);
+    }
+
+    MoveRelearnerShowHideHearts(itemIndex);
+}
+
+void MoveRelearnerPrintMessage(u8 *str)
+{
+    u8 speed;
+
+    FillWindowPixelBuffer(
+        RELEARNERWIN_MSG, PIXEL_FILL_1);
+    gTextFlags.canABSpeedUpPrint = 1;
+    speed = GetPlayerTextSpeedDelay();
+    AddTextPrinterParameterized2(
+        RELEARNERWIN_MSG, FONT_NORMAL, str, speed,
+        0, 2, 1, 3);
+}
+
+u16 MoveRelearnerRunTextPrinters(void)
+{
+    RunTextPrinters();
+    return IsTextPrinterActive(RELEARNERWIN_MSG);
+}
+
+void MoveRelearnerCreateYesNoMenu(void)
+{
+    CreateYesNoMenuInTopLeft(
+        &sMoveRelearnerYesNoMenuTemplate,
+        FONT_NORMAL, 1, 0x0E);
+}

@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085F7C80: menu_specialized.s: LoadMoveRelearnerMovesList
+	@ pret/pokeemerald-jp direct xref for 0x085F7C80: src/menu_specialized.c: LoadMoveRelearnerMovesList
 	.globl sMoveRelearnerMovesListTemplate
 sMoveRelearnerMovesListTemplate: @ 0x085F7C80
 	@ upstream struct ListMenuTemplate sMoveRelearnerMovesListTemplate

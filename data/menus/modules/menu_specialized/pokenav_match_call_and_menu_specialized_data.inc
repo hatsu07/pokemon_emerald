@@ -145,7 +145,7 @@ sConditionToLineLength: @ 0x085F7B18
 	.2byte 0x2020, 0x2020, 0x2020, 0x2020, 0x2121, 0x2121, 0x2121, 0x2121
 	.2byte 0x2121, 0x2121, 0x2121, 0x2121, 0x2121, 0x2221, 0x2222, 0x2222
 	.2byte 0x2222, 0x2222, 0x2222, 0x2222, 0x2222, 0x2222, 0x2222, 0x2322
-	@ pret/pokeemerald-jp direct xref for 0x085F7C18: menu_specialized.s: InitMoveRelearnerWindows
+	@ pret/pokeemerald-jp direct xref for 0x085F7C18: src/menu_specialized.c: InitMoveRelearnerWindows
 	.globl sMoveRelearnerWindowTemplates
 sMoveRelearnerWindowTemplates: @ 0x085F7C18
 	@ analyzed canonical ROM range 0x085F7C18-0x085F7C47
@@ -154,7 +154,7 @@ sMoveRelearnerWindowTemplates: @ 0x085F7C18
 	.2byte 0x0101, 0x1201, 0x0F0C, 0x000A, 0x0101, 0x1201, 0x0F0C, 0x00E2
 	.2byte 0x1501, 0x0801, 0x0F0C, 0x01BA, 0x0401, 0x160F, 0x0F04, 0x021A
 	.2byte 0x1600, 0x0508, 0x0F04, 0x0272, 0x00FF, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F7C48: menu_specialized.s: MoveRelearnerCreateYesNoMenu
+	@ pret/pokeemerald-jp direct xref for 0x085F7C48: src/menu_specialized.c: MoveRelearnerCreateYesNoMenu
 	.globl sMoveRelearnerYesNoMenuTemplate
 sMoveRelearnerYesNoMenuTemplate: @ 0x085F7C48
 	@ analyzed canonical ROM range 0x085F7C48-0x085F7C4F
