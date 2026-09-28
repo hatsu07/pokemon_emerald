@@ -1,5 +1,24 @@
 #include "ui/region_map_compat.h"
 
+// The retained source correspondence uses later generic names.  These are
+// the current raw-owner symbols at the same proven function offsets.
+#define DoRegionMapInputCallback ProcessRegionMapInput
+#define GetMapSecIdAt GetRegionMapSectionIdAt_Internal
+#define InitMapBasedOnPlayerLocation RegionMap_InitializeStateBasedOnPlayerLocation
+#define GetMapsecType get_flagnr_blue_points
+#define GetTerraOrMarineCaveMapSecId RegionMap_GetTerraCaveMapSecId
+#define GetMarineCaveCoords RegionMap_GetMarineCaveCoords
+#define IsPlayerInAquaHideout RegionMap_IsPlayerInCave
+#define GetPositionOfCursorWithinMapSec RegionMap_GetPositionOfCursorWithinMapSection
+#define SpriteCB_CursorMapFull SpriteCallback_CursorFull
+#define SpriteCB_CursorMapZoomed SpriteCallback_CursorZoomed
+#define SpriteCB_PlayerIconMapZoomed RegionMapPlayerIconSpriteCallback_Zoomed
+#define SpriteCB_PlayerIconMapFull RegionMapPlayerIconSpriteCallback_Full
+#define SpriteCB_PlayerIcon RegionMapPlayerIconSpriteCallback
+#define GetRegionMapSecIdAt GetRegionMapSectionIdAt
+#define CB2_OpenFlyMap MCB2_FlyMap
+#define CB_HandleFlyMapInput CB_FlyMapInput
+
 #define MAP_WIDTH 28
 #define MAP_HEIGHT 15
 #define MAPCURSOR_X_MIN 1
@@ -47,7 +66,7 @@ static void GetMarineCaveCoords(u16 *x, u16 *y);
 static u32 IsPlayerInAquaHideout(mapsec_u8_t mapSecId);
 static void GetPositionOfCursorWithinMapSec(void);
 static bool8 RegionMap_IsMapSecIdInNextRow(u16 y);
-static void SpriteCB_CursorMapFull(struct Sprite *sprite);
+void SpriteCB_CursorMapFull(struct Sprite *sprite);
 static void FreeRegionMapCursorSprite(void);
 static void HideRegionMapPlayerIcon(void);
 static void UnhideRegionMapPlayerIcon(void);
@@ -55,7 +74,7 @@ static void SpriteCB_PlayerIconMapZoomed(struct Sprite *sprite);
 static void SpriteCB_PlayerIconMapFull(struct Sprite *sprite);
 static void SpriteCB_PlayerIcon(struct Sprite *sprite);
 static void VBlankCB_FlyMap(void);
-static void CB2_FlyMap(void);
+void CB2_FlyMap(void);
 static void SetFlyMapCallback(void callback(void));
 static void DrawFlyDestTextWindow(void);
 static void LoadFlyDestIcons(void);
@@ -917,7 +936,7 @@ static bool8 RegionMap_IsMapSecIdInNextRow(u16 y)
     return FALSE;
 }
 
-static void SpriteCB_CursorMapFull(struct Sprite *sprite)
+void SpriteCB_CursorMapFull(struct Sprite *sprite)
 {
     if (sRegionMap->cursorMovementFrameCounter != 0)
     {
@@ -1303,7 +1322,7 @@ static void VBlankCB_FlyMap(void)
     TransferPlttBuffer();
 }
 
-static void CB2_FlyMap(void)
+void CB2_FlyMap(void)
 {
     sFlyMap->callback();
     AnimateSprites();
@@ -1351,11 +1370,6 @@ static void DrawFlyDestTextWindow(void)
             {
                 ClearStdWindowAndFrameToTransparent(WIN_MAPSEC_NAME_TALL, FALSE);
                 DrawStdFrameWithCustomTileAndPalette(WIN_MAPSEC_NAME, FALSE, 81, 13);
-            }
-            else
-            {
-                // Window is already drawn, just empty it
-                FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(1));
             }
             AddTextPrinterParameterized(WIN_MAPSEC_NAME, FONT_NORMAL, sFlyMap->regionMap.mapSecName, 0, 2, 0, NULL);
             ScheduleBgCopyTilemapToVram(0);

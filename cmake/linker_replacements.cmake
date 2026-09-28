@@ -1476,6 +1476,13 @@ replace_linker_text_module(
     "Reset RTC screen whole-owner C replacement")
 # END RESET_RTC_SCREEN_C_OWNER
 
+# BEGIN REGION_MAP_C_OWNER
+replace_linker_text_module(
+    region_map
+    region_map
+    "Region map whole-owner C replacement")
+# END REGION_MAP_C_OWNER
+
 # main.c incremental decompilation
 set(MAIN_TEXT_PLACEMENT "${ASM_BUILD_DIR}/main.o(.text);\n        ${C_BUILD_DIR}/main_agb_main.o(.text);\n        ${C_BUILD_DIR}/main_update_link_and_call_callbacks.o(.text);\n        ${C_BUILD_DIR}/main_init_main_callbacks.o(.text);\n        ${C_BUILD_DIR}/main_call_callbacks.o(.text);\n        ${C_BUILD_DIR}/main_set_main_callback2.o(.text);\n        ${C_BUILD_DIR}/main_start_timer1.o(.text);\n        ${C_BUILD_DIR}/main_seed_rng_and_set_trainer_id.o(.text);\n        ${C_BUILD_DIR}/main_get_generated_trainer_id_lower.o(.text);\n        ${C_BUILD_DIR}/main_enable_vcount_intr_at_line_150.o(.text);\n        ${C_BUILD_DIR}/main_init_keys.o(.text);\n        ${C_BUILD_DIR}/main_read_keys.o(.text);\n        ${C_BUILD_DIR}/main_init_intr_handlers.o(.text);\n        ${C_BUILD_DIR}/main_set_vblank_callback.o(.text);\n        ${C_BUILD_DIR}/main_set_hblank_callback.o(.text);\n        ${C_BUILD_DIR}/main_set_vcount_callback.o(.text);\n        ${C_BUILD_DIR}/main_restore_serial_timer3_intr_handlers.o(.text);\n        ${C_BUILD_DIR}/main_set_serial_callback.o(.text);\n        ${C_BUILD_DIR}/main_vblank_intr.o(.text);\n        ${C_BUILD_DIR}/main_init_flash_timer.o(.text);\n        ${C_BUILD_DIR}/main_hblank_intr.o(.text);\n        ${C_BUILD_DIR}/main_vcount_intr.o(.text);\n        ${C_BUILD_DIR}/main_serial_intr.o(.text);\n        ${C_BUILD_DIR}/main_intr_dummy.o(.text);\n        ${C_BUILD_DIR}/main_wait_for_vblank.o(.text);\n        ${C_BUILD_DIR}/main_set_trainer_hill_vblank_counter.o(.text);\n        ${C_BUILD_DIR}/main_clear_trainer_hill_vblank_counter.o(.text);\n        ${C_BUILD_DIR}/main_do_soft_reset.o(.text);\n        ${C_BUILD_DIR}/main_clear_pokemon_cry_songs.o(.text);")
 replace_linker_text_placement(

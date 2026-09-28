@@ -100,8 +100,8 @@ struct UCoords16
 
 struct MapLayout
 {
-    u32 width;
-    u32 height;
+    s32 width;
+    s32 height;
 };
 
 struct MapHeader
@@ -168,7 +168,7 @@ void InitRegionMap(struct RegionMap *regionMap, bool8 zoomed);
 u8 DoRegionMapInputCallback(void);
 bool8 UpdateRegionMapZoom(void);
 void FreeRegionMapIconResources(void);
-mapsec_u16_t GetRegionMapSecIdAt(u16 x, u16 y);
+mapsec_u16_t GetRegionMapSectionIdAt(u16 x, u16 y);
 void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag);
 void CreateRegionMapCursor(u16 tileTag, u16 paletteTag);
 u32 IsEventIslandMapSecId(mapsec_u8_t mapSecId);
@@ -329,18 +329,18 @@ u8 GetStringRightAlignXOffset(u8 fontId, const u8 *str, u16 totalWidth);
 #define MAP_TYPE_UNDERWATER 5
 #define MAP_TYPE_OCEAN_ROUTE 6
 #define MAP_TYPE_UNKNOWN 7
-#define MAP_TYPE_SECRET_BASE 8
-#define MAP_TYPE_INDOOR 9
+#define MAP_TYPE_INDOOR 8
+#define MAP_TYPE_SECRET_BASE 9
 #define MAP_SS_TIDAL_CORRIDOR 0x1929
 #define MAP_SS_TIDAL_LOWER_DECK 0x192A
 #define MAP_SS_TIDAL_ROOMS 0x192B
 #define MAP_GROUP(map) ((map) >> 8)
 #define MAP_NUM(map) ((map) & 0xFF)
-#define SS_TIDAL_LOCATION_SLATEPORT 0
-#define SS_TIDAL_LOCATION_LILYCOVE 1
-#define SS_TIDAL_LOCATION_ROUTE124 2
-#define SS_TIDAL_LOCATION_ROUTE131 3
-#define SS_TIDAL_LOCATION_CURRENTS 4
+#define SS_TIDAL_LOCATION_CURRENTS 0
+#define SS_TIDAL_LOCATION_SLATEPORT 1
+#define SS_TIDAL_LOCATION_LILYCOVE 2
+#define SS_TIDAL_LOCATION_ROUTE124 3
+#define SS_TIDAL_LOCATION_ROUTE131 4
 #define VAR_ABNORMAL_WEATHER_LOCATION 0x4037
 #define ABNORMAL_WEATHER_LOCATIONS 16
 #define MARINE_CAVE_LOCATIONS_START 9
