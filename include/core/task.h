@@ -20,5 +20,6 @@ extern struct Task gTasks[16];
 
 u8 CreateTask(TaskFunc func, u8 priority);
 void DestroyTask(u8 taskId);
+bool8 FuncIsActiveTask(TaskFunc func);
 
 #endif
