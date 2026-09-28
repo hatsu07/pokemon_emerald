@@ -1089,3 +1089,97 @@ void PrintMatchCallLocation(
         gfx->locWindowId, 1, mapName, x, 2, 0, 0);
 }
 #endif
+
+#if defined(POKENAV_MATCH_CALL_SELECTION_WINDOW_HELPERS_CORE)
+struct MatchCallSelectionWindowTemplateCompat
+{
+    u8 bg;
+    u8 tilemapLeft;
+    u8 tilemapTop;
+    u8 width;
+    u8 height;
+    u8 paletteNum;
+    u16 baseBlock;
+};
+
+extern const u8 *const sMatchCallOptionTexts[];
+extern const struct MatchCallSelectionWindowTemplateCompat
+    sCallMsgBoxWindowTemplate;
+
+extern u16 GetMatchCallOptionId(s32 optionId);
+extern void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
+extern void AddTextPrinterParameterized(
+    u8 windowId, u8 fontId, const u8 *str,
+    u8 x, u8 y, u8 speed, void *callback);
+extern void CreateOptionsCursorSprite(
+    struct Pokenav_MatchCallGfx *gfx, u16 cursorPos);
+extern void CloseMatchCallSelectOptionsWindow(
+    struct Pokenav_MatchCallGfx *gfx);
+extern u16 AddWindow(
+    const struct MatchCallSelectionWindowTemplateCompat *template);
+extern void MatchCall_LoadWindowTilesAndPalette(
+    u16 windowId, u16 tileStart, u8 paletteNum);
+extern void FadeToBlackExceptPrimary(void);
+
+void PrintMatchCallSelectionOptions(struct Pokenav_MatchCallGfx *gfx)
+{
+    u32 i;
+
+    FillWindowPixelBuffer(gfx->infoBoxWindowId, 0x11);
+    for (i = 0; i < 3; i++)
+    {
+        u16 optionText = GetMatchCallOptionId(i);
+
+        if (optionText == 3)
+            break;
+
+        AddTextPrinterParameterized(
+            gfx->infoBoxWindowId,
+            1,
+            sMatchCallOptionTexts[optionText],
+            20,
+            i * 16 + 2,
+            0xFF,
+            0);
+    }
+
+    CopyWindowToVram(gfx->infoBoxWindowId, 2);
+}
+
+u32 ShowOptionsCursor(struct Pokenav_MatchCallGfx *gfx)
+{
+    if (!IsDma3ManagerBusyWithBgCopy())
+    {
+        CreateOptionsCursorSprite(gfx, GetMatchCallOptionCursorPos());
+        return 0;
+    }
+
+    return 1;
+}
+
+void UpdateWindowsReturnToTrainerList(struct Pokenav_MatchCallGfx *gfx)
+{
+    CloseMatchCallSelectOptionsWindow(gfx);
+    UpdateMatchCallInfoBox(gfx);
+}
+
+u32 IsDma3ManagerBusyWithBgCopy1(struct Pokenav_MatchCallGfx *gfx)
+{
+    return IsDma3ManagerBusyWithBgCopy();
+}
+
+void UpdateWindowsToShowCheckPage(struct Pokenav_MatchCallGfx *gfx)
+{
+    CloseMatchCallSelectOptionsWindow(gfx);
+    FillWindowPixelBuffer(gfx->infoBoxWindowId, 0x11);
+    CopyWindowToVram(gfx->infoBoxWindowId, 2);
+}
+
+void LoadCallWindowAndFade(struct Pokenav_MatchCallGfx *gfx)
+{
+    gfx->msgBoxWindowId = AddWindow(&sCallMsgBoxWindowTemplate);
+    MatchCall_LoadWindowTilesAndPalette(gfx->msgBoxWindowId, 1, 4);
+    FadeToBlackExceptPrimary();
+}
+#endif
