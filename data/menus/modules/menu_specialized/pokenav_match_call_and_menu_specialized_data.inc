@@ -108,7 +108,7 @@ sCheckPageOverrides: @ 0x085F7A94
 	.4byte gText_MatchCallMay_Pokemon @ +0x54
 	.4byte gText_MatchCallMay_Intro1 @ +0x58
 	.4byte gText_MatchCallMay_Intro2 @ +0x5C
-	@ pret/pokeemerald-jp direct xref for 0x085F7AF4: menu_specialized.s: MailboxMenu_AddWindow
+	@ direct xref for 0x085F7AF4: src/menu_specialized.c: MailboxMenu_AddWindow
 	.globl sWindowTemplates_MailboxMenu
 sWindowTemplates_MailboxMenu: @ 0x085F7AF4
 	@ analyzed canonical ROM range 0x085F7AF4-0x085F7B0B

@@ -4379,3 +4379,9 @@ add_agbcc_module(POKENAV_LIST_IS_CHECK_PAGE_TASK_ACTIVE pokenav_list_is_check_pa
 add_agbcc_module(POKENAV_LIST_DRAW_CURRENT_ITEM_ICON pokenav_list_draw_current_item_icon
     SOURCE pokenav_list
     DEFINES POKENAV_LIST_DRAW_CURRENT_ITEM_ICON)
+
+add_agbcc_module(
+    MENU_SPECIALIZED_CORE
+    menu_specialized_core
+    SOURCE menu_specialized
+    DEFINES MENU_SPECIALIZED_CORE)
