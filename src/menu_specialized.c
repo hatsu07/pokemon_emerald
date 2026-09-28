@@ -1,5 +1,15 @@
 #include "core/global.h"
 #include "menu_specialized.h"
+#include "graphics/oam_data_u32.h"
+struct Sprite;
+typedef void (*SpriteCallback)(struct Sprite *);
+union AnimCmd;
+union AffineAnimCmd;
+struct SpriteFrameImage;
+#include "graphics/sprite.h"
+#include "graphics/sprite_full_compat.h"
+#include "graphics/sprite_sheet.h"
+#include "graphics/sprite_palette_u16.h"
 
 #define MAILBOX_WINDOW_COUNT 3
 #define MAILBOXWIN_LIST 1
@@ -1439,5 +1449,431 @@ void GetConditionMenuMonGfx(
             GetMonSpritePalFromSpeciesAndPersonality(
                 species, trainerId, personality),
             palDst);
+    }
+}
+
+#define MAX_CONDITION_SPARKLES_COMPAT 10
+#define TAG_CONDITION_SPARKLE_COMPAT 0x68
+
+#ifndef MAX_SPRITES
+#define MAX_SPRITES 64
+#endif
+
+#define sSparkleId           data[0]
+#define sDelayTimer          data[1]
+#define sNumExtraSparkles    data[2]
+#define sCurSparkleId        data[3]
+#define sMonSpriteId         data[4]
+#define sNextSparkleSpriteId data[5]
+
+struct SpriteSheetArray4Compat
+{
+    struct SpriteSheet entries[4];
+};
+
+struct SpritePaletteArray3Compat
+{
+    struct SpritePalette entries[3];
+};
+
+typedef char SpriteSheetCompatSize[
+    sizeof(struct SpriteSheet) == 8 ? 1 : -1];
+typedef char SpritePaletteCompatSize[
+    sizeof(struct SpritePalette) == 8 ? 1 : -1];
+typedef char SpriteTemplateCompatSize[
+    sizeof(struct SpriteTemplate) == 0x18 ? 1 : -1];
+typedef char SpriteSheetArray4CompatSize[
+    sizeof(struct SpriteSheetArray4Compat) == 0x20 ? 1 : -1];
+typedef char SpritePaletteArray3CompatSize[
+    sizeof(struct SpritePaletteArray3Compat) == 0x18 ? 1 : -1];
+
+extern const struct SpriteSheet sConditionMonPicSheet;
+extern const struct SpriteTemplate sConditionMonPicTemplate;
+extern const struct SpritePalette sConditionMonPicPalette;
+extern const struct SpriteSheetArray4Compat sConditionSelectionIconSheets;
+extern const struct SpritePaletteArray3Compat sConditionSelectionIconPalettes;
+extern const struct SpriteTemplate sConditionSelectionIconTemplate;
+extern const struct SpriteSheet sConditionSparkleSheet;
+extern const struct SpritePalette sConditionSparklePalette;
+extern const struct SpriteTemplate sSpriteTemplate_ConditionSparkle;
+extern const s16 sConditionSparkleCoords[MAX_CONDITION_SPARKLES_COMPAT][2];
+
+extern struct Sprite gSprites[];
+extern u8 CreateSprite(
+    const struct SpriteTemplate *template,
+    s16 x, s16 y, u8 subpriority);
+extern void DestroySprite(struct Sprite *sprite);
+extern void FreeSpriteTilesByTag(u16 tag);
+extern void FreeSpritePaletteByTag(u16 tag);
+extern void SeekSpriteAnim(struct Sprite *sprite, u8 animCmdIndex);
+extern void gPriorityABattleAnimSpriteCallbackDummy(struct Sprite *);
+
+static void SpriteCB_ConditionSparkle_DoNextAfterDelay(
+    struct Sprite *sprite);
+static void SpriteCB_ConditionSparkle_WaitForAllAnim(
+    struct Sprite *sprite);
+static void SetConditionSparklePosition(
+    struct Sprite *sprite);
+static void InitConditionSparkles(
+    u8 count, bool8 allowFirstShowAll,
+    struct Sprite **sprites);
+static void SetNextConditionSparkle(
+    struct Sprite *sprite);
+void SpriteCB_ConditionSparkle(
+    struct Sprite *sprite);
+static void ShowAllConditionSparkles(
+    struct Sprite *sprite);
+
+bool8 MoveConditionMonOnscreen(s16 *x)
+{
+    *x += 24;
+    if (*x > 0)
+        *x = 0;
+
+    return (*x != 0);
+}
+
+bool8 MoveConditionMonOffscreen(s16 *x)
+{
+    *x -= 24;
+    if (*x < -80)
+        *x = -80;
+
+    return (*x != -80);
+}
+
+bool8 ConditionMenu_UpdateMonEnter(
+    struct ConditionGraphCompat *graph,
+    s16 *x)
+{
+    bool8 graphUpdating =
+        ConditionGraph_TryUpdate(graph);
+    bool8 monUpdating =
+        MoveConditionMonOnscreen(x);
+
+    return (graphUpdating || monUpdating);
+}
+
+bool8 ConditionMenu_UpdateMonExit(
+    struct ConditionGraphCompat *graph,
+    s16 *x)
+{
+    bool8 graphUpdating =
+        ConditionGraph_TryUpdate(graph);
+    bool8 monUpdating =
+        MoveConditionMonOffscreen(x);
+
+    return (graphUpdating || monUpdating);
+}
+
+void LoadConditionMonPicTemplate(
+    struct SpriteSheet *sheet,
+    struct SpriteTemplate *template,
+    struct SpritePalette *pal)
+{
+    struct SpriteSheet dataSheet =
+        sConditionMonPicSheet;
+    struct SpriteTemplate dataTemplate =
+        sConditionMonPicTemplate;
+    struct SpritePalette dataPal =
+        sConditionMonPicPalette;
+
+    *sheet = dataSheet;
+    *template = dataTemplate;
+    *pal = dataPal;
+}
+
+void LoadConditionSelectionIcons(
+    struct SpriteSheet *sheets,
+    struct SpriteTemplate *template,
+    struct SpritePalette *pals)
+{
+    u8 i;
+    struct SpriteSheetArray4Compat dataSheets =
+        sConditionSelectionIconSheets;
+    struct SpritePaletteArray3Compat dataPals =
+        sConditionSelectionIconPalettes;
+    struct SpriteTemplate dataTemplate =
+        sConditionSelectionIconTemplate;
+
+    for (i = 0; i < 4; i++)
+        *(sheets++) = dataSheets.entries[i];
+
+    *template = dataTemplate;
+
+    for (i = 0; i < 3; i++)
+        *(pals++) = dataPals.entries[i];
+}
+
+void LoadConditionSparkle(
+    struct SpriteSheet *sheet,
+    struct SpritePalette *pal)
+{
+    struct SpriteSheet dataSheet =
+        sConditionSparkleSheet;
+    struct SpritePalette dataPal =
+        sConditionSparklePalette;
+
+    *sheet = dataSheet;
+    *pal = dataPal;
+}
+
+static void SpriteCB_ConditionSparkle_DoNextAfterDelay(
+    struct Sprite *sprite)
+{
+    if (++sprite->sDelayTimer > 60)
+    {
+        sprite->sDelayTimer = 0;
+        SetNextConditionSparkle(sprite);
+    }
+}
+
+static void SpriteCB_ConditionSparkle_WaitForAllAnim(
+    struct Sprite *sprite)
+{
+    if (sprite->animEnded)
+    {
+        sprite->sDelayTimer = 0;
+        sprite->callback =
+            SpriteCB_ConditionSparkle_DoNextAfterDelay;
+    }
+}
+
+static void SetConditionSparklePosition(
+    struct Sprite *sprite)
+{
+    struct Sprite *mon =
+        &gSprites[sprite->sMonSpriteId];
+
+    if (mon != 0)
+    {
+        sprite->x =
+            mon->x + mon->x2
+            + sConditionSparkleCoords[
+                sprite->sSparkleId][0];
+        sprite->y =
+            mon->y + mon->y2
+            + sConditionSparkleCoords[
+                sprite->sSparkleId][1];
+    }
+    else
+    {
+        sprite->x =
+            sConditionSparkleCoords[
+                sprite->sSparkleId][0] + 40;
+        sprite->y =
+            sConditionSparkleCoords[
+                sprite->sSparkleId][1] + 104;
+    }
+}
+
+static void InitConditionSparkles(
+    u8 count, bool8 allowFirstShowAll,
+    struct Sprite **sprites)
+{
+    u16 i;
+
+    for (i = 0;
+         i < MAX_CONDITION_SPARKLES_COMPAT;
+         i++)
+    {
+        if (sprites[i] != 0)
+        {
+            sprites[i]->sSparkleId = i;
+            sprites[i]->sDelayTimer =
+                (i * 16) + 1;
+            sprites[i]->sNumExtraSparkles =
+                count;
+            sprites[i]->sCurSparkleId = i;
+
+            if (!allowFirstShowAll
+                || count
+                    != MAX_CONDITION_SPARKLES_COMPAT - 1)
+            {
+                sprites[i]->callback =
+                    SpriteCB_ConditionSparkle;
+            }
+            else
+            {
+                SetConditionSparklePosition(
+                    sprites[i]);
+                ShowAllConditionSparkles(
+                    sprites[i]);
+                sprites[i]->callback =
+                    SpriteCB_ConditionSparkle_WaitForAllAnim;
+                sprites[i]->invisible = 0;
+            }
+        }
+    }
+}
+
+static void SetNextConditionSparkle(
+    struct Sprite *sprite)
+{
+    u16 i;
+    u8 id = sprite->sNextSparkleSpriteId;
+
+    for (i = 0;
+         i < sprite->sNumExtraSparkles + 1;
+         i++)
+    {
+        gSprites[id].sDelayTimer =
+            (gSprites[id].sSparkleId * 16) + 1;
+        gSprites[id].callback =
+            SpriteCB_ConditionSparkle;
+        id =
+            gSprites[id].sNextSparkleSpriteId;
+    }
+}
+
+void ResetConditionSparkleSprites(
+    struct Sprite **sprites)
+{
+    u8 i;
+
+    for (i = 0;
+         i < MAX_CONDITION_SPARKLES_COMPAT;
+         i++)
+    {
+        sprites[i] = 0;
+    }
+}
+
+void CreateConditionSparkleSprites(
+    struct Sprite **sprites,
+    u8 monSpriteId,
+    u8 _count)
+{
+    u16 i;
+    u16 spriteId;
+    u16 firstSpriteId = 0;
+    u8 count = _count;
+
+    for (i = 0; i < count + 1; i++)
+    {
+        spriteId =
+            CreateSprite(
+                &sSpriteTemplate_ConditionSparkle,
+                0, 0, 0);
+
+        if (spriteId != MAX_SPRITES)
+        {
+            sprites[i] =
+                &gSprites[spriteId];
+            sprites[i]->invisible = 1;
+            sprites[i]->sMonSpriteId =
+                monSpriteId;
+
+            if (i != 0)
+            {
+                sprites[i - 1]
+                    ->sNextSparkleSpriteId =
+                    spriteId;
+            }
+            else
+            {
+                firstSpriteId = spriteId;
+            }
+        }
+        else
+        {
+            break;
+        }
+    }
+
+    sprites[count]->sNextSparkleSpriteId =
+        firstSpriteId;
+    InitConditionSparkles(
+        count, 1, sprites);
+}
+
+void DestroyConditionSparkleSprites(
+    struct Sprite **sprites)
+{
+    u16 i;
+
+    for (i = 0;
+         i < MAX_CONDITION_SPARKLES_COMPAT;
+         i++)
+    {
+        if (sprites[i] != 0)
+        {
+            DestroySprite(sprites[i]);
+            sprites[i] = 0;
+        }
+        else
+        {
+            break;
+        }
+    }
+}
+
+void FreeConditionSparkles(
+    struct Sprite **sprites)
+{
+    DestroyConditionSparkleSprites(sprites);
+    FreeSpriteTilesByTag(
+        TAG_CONDITION_SPARKLE_COMPAT);
+    FreeSpritePaletteByTag(
+        TAG_CONDITION_SPARKLE_COMPAT);
+}
+
+void SpriteCB_ConditionSparkle(
+    struct Sprite *sprite)
+{
+    if (sprite->sDelayTimer != 0)
+    {
+        if (--sprite->sDelayTimer != 0)
+            return;
+
+        SeekSpriteAnim(sprite, 0);
+        sprite->invisible = 0;
+    }
+
+    SetConditionSparklePosition(sprite);
+
+    if (sprite->animEnded)
+    {
+        sprite->invisible = 1;
+
+        if (sprite->sCurSparkleId
+            == sprite->sNumExtraSparkles)
+        {
+            if (sprite->sCurSparkleId
+                == MAX_CONDITION_SPARKLES_COMPAT - 1)
+            {
+                ShowAllConditionSparkles(
+                    sprite);
+                sprite->callback =
+                    SpriteCB_ConditionSparkle_WaitForAllAnim;
+            }
+            else
+            {
+                sprite->callback =
+                    SpriteCB_ConditionSparkle_DoNextAfterDelay;
+            }
+        }
+        else
+        {
+            sprite->callback =
+                gPriorityABattleAnimSpriteCallbackDummy;
+        }
+    }
+}
+
+static void ShowAllConditionSparkles(
+    struct Sprite *sprite)
+{
+    u8 i;
+    u8 id = sprite->sNextSparkleSpriteId;
+
+    for (i = 0;
+         i < sprite->sNumExtraSparkles + 1;
+         i++)
+    {
+        SeekSpriteAnim(&gSprites[id], 0);
+        gSprites[id].invisible = 0;
+        id =
+            gSprites[id].sNextSparkleSpriteId;
     }
 }

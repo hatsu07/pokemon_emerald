@@ -3,6 +3,11 @@
 
 #include "core/global.h"
 
+struct Sprite;
+struct SpriteSheet;
+struct SpritePalette;
+struct SpriteTemplate;
+
 struct MailboxPageCompat;
 
 bool8 MailboxMenu_Alloc(u8 count);
@@ -66,5 +71,36 @@ void GetConditionMenuMonGfx(
     void *tilesDst, void *palDst,
     u16 boxId, u16 monId, u16 partyId,
     u16 numMons, bool8 excludesCancel);
+
+
+bool8 MoveConditionMonOnscreen(s16 *x);
+bool8 MoveConditionMonOffscreen(s16 *x);
+bool8 ConditionMenu_UpdateMonEnter(
+    struct ConditionGraphCompat *graph,
+    s16 *x);
+bool8 ConditionMenu_UpdateMonExit(
+    struct ConditionGraphCompat *graph,
+    s16 *x);
+void LoadConditionMonPicTemplate(
+    struct SpriteSheet *sheet,
+    struct SpriteTemplate *template,
+    struct SpritePalette *pal);
+void LoadConditionSelectionIcons(
+    struct SpriteSheet *sheets,
+    struct SpriteTemplate *template,
+    struct SpritePalette *pals);
+void LoadConditionSparkle(
+    struct SpriteSheet *sheet,
+    struct SpritePalette *pal);
+void ResetConditionSparkleSprites(
+    struct Sprite **sprites);
+void CreateConditionSparkleSprites(
+    struct Sprite **sprites,
+    u8 monSpriteId,
+    u8 count);
+void DestroyConditionSparkleSprites(
+    struct Sprite **sprites);
+void FreeConditionSparkles(
+    struct Sprite **sprites);
 
 #endif

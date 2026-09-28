@@ -201,14 +201,14 @@ sConditionMonPicAssetBlock: @ 0x085FA278
 	.byte 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0xC0, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0x00
 	.byte 0x08, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x04, 0x00, 0x05, 0x00, 0xFF
 	.byte 0xFF, 0x00, 0x00, 0x80, 0xA8, 0x5F, 0x08, 0x88, 0xA8, 0x5F, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x085FA898: menu_specialized.s: LoadConditionMonPicTemplate
+	@ pret/pokeemerald-jp direct xref for 0x085FA898: src/menu_specialized.c: LoadConditionMonPicTemplate
 	.globl sConditionMonPicSheet
 sConditionMonPicSheet: @ 0x085FA898
 	@ analyzed canonical ROM range 0x085FA898-0x085FA89F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0000, 0x0000, 0x0800, 0x0064
-	@ pret/pokeemerald-jp direct xref for 0x085FA8A0: menu_specialized.s: LoadConditionMonPicTemplate
+	@ pret/pokeemerald-jp direct xref for 0x085FA8A0: src/menu_specialized.c: LoadConditionMonPicTemplate
 	.globl sConditionMonPicTemplate
 sConditionMonPicTemplate: @ 0x085FA8A0
 	@ analyzed canonical ROM range 0x085FA8A0-0x085FA8B7
@@ -219,7 +219,7 @@ sConditionMonPicTemplate: @ 0x085FA8A0
 sConditionMonPicPalette: @ 0x085FA8B8
 	.space 0x4, 0 @ data = NULL
 	.4byte OFFSET_REG_NR13 @ tag 0x0064 + alignment padding
-	@ pret/pokeemerald-jp direct xref for 0x085FA8C0: menu_specialized.s: LoadConditionSelectionIcons
+	@ pret/pokeemerald-jp direct xref for 0x085FA8C0: src/menu_specialized.c: LoadConditionSelectionIcons
 	.globl sConditionSelectionIconSheets
 sConditionSelectionIconSheets: @ 0x085FA8C0
 	@ analyzed canonical ROM range 0x085FA8C0-0x085FA8DF
@@ -233,7 +233,7 @@ sConditionSelectionIconSheets: @ 0x085FA8C0
 	.4byte 0x00660100 @ +0x14
 	.4byte 0 @ +0x18
 	.4byte 0 @ +0x1C
-	@ pret/pokeemerald-jp direct xref for 0x085FA8E0: menu_specialized.s: LoadConditionSelectionIcons
+	@ pret/pokeemerald-jp direct xref for 0x085FA8E0: src/menu_specialized.c: LoadConditionSelectionIcons
 	.globl sConditionSelectionIconPalettes
 sConditionSelectionIconPalettes: @ 0x085FA8E0
 	@ analyzed canonical ROM range 0x085FA8E0-0x085FA8F7
@@ -241,19 +241,19 @@ sConditionSelectionIconPalettes: @ 0x085FA8E0
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x9AD8, 0x085F, 0x0065, 0x0000, 0x9AF8, 0x085F, 0x0066, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085FA8F8: menu_specialized.s: LoadConditionSelectionIcons
+	@ pret/pokeemerald-jp direct xref for 0x085FA8F8: src/menu_specialized.c: LoadConditionSelectionIcons
 	.globl sConditionSelectionIconTemplate
 sConditionSelectionIconTemplate: @ 0x085FA8F8
 	@ analyzed canonical ROM range 0x085FA8F8-0x085FA90F
 	rodata_sprite_template 0x0065, 0x0065, 0x085FA878, 0x085FA890, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ pret/pokeemerald-jp direct xref for 0x085FA910: menu_specialized.s: LoadConditionSparkle
+	@ pret/pokeemerald-jp direct xref for 0x085FA910: src/menu_specialized.c: LoadConditionSparkle
 	.globl sConditionSparkleSheet
 sConditionSparkleSheet: @ 0x085FA910
 	@ analyzed canonical ROM range 0x085FA910-0x085FA917
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0x58, 0x9D, 0x5F, 0x08, 0x80, 0x03, 0x68, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085FA918: menu_specialized.s: LoadConditionSparkle
+	@ pret/pokeemerald-jp direct xref for 0x085FA918: src/menu_specialized.c: LoadConditionSparkle
 	.globl sConditionSparklePalette
 sConditionSparklePalette: @ 0x085FA918
 	@ struct SpritePalette initializer, exact size 0x8
@@ -269,12 +269,12 @@ sAnim_ConditionSparkle: @ 0x085FA928
 sAnims_ConditionSparkle: @ 0x085FA948
 	.byte 0x28, 0xA9, 0x5F, 0x08, 0x30, 0xA9, 0x5F, 0x08, 0x38, 0xA9, 0x5F, 0x08, 0x40, 0xA9, 0x5F, 0x08
 	.byte 0x48, 0xA9, 0x5F, 0x08, 0x50, 0xA9, 0x5F, 0x08, 0x58, 0xA9, 0x5F, 0x08
-	@ pret/pokeemerald-jp direct xref for 0x085FA964: menu_specialized.s: CreateConditionSparkleSprites
+	@ pret/pokeemerald-jp direct xref for 0x085FA964: src/menu_specialized.c: CreateConditionSparkleSprites
 	.globl sSpriteTemplate_ConditionSparkle
 sSpriteTemplate_ConditionSparkle: @ 0x085FA964
 	@ analyzed canonical ROM range 0x085FA964-0x085FA97B
 	rodata_sprite_template 0x0068, 0x0068, sOam_ConditionSparkle, sAnims_ConditionSparkle, 0, gDummySpriteAffineAnimTable, SpriteCB_ConditionSparkle
-	@ pret/pokeemerald-jp direct xref for 0x085FA97C: menu_specialized.s: SetConditionSparklePosition
+	@ pret/pokeemerald-jp direct xref for 0x085FA97C: src/menu_specialized.c: SetConditionSparklePosition
 	.globl sConditionSparkleCoords
 sConditionSparkleCoords: @ 0x085FA97C
 	@ analyzed canonical ROM range 0x085FA97C-0x085FA9A3
