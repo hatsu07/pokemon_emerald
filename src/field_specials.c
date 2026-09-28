@@ -167,3 +167,43 @@ void DoPCTurnOffEffect(void)
     PCTurnOffEffect();
 }
 #endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_PC_TURN_OFF_EFFECT)
+void PCTurnOffEffect(void)
+{
+    s8 dx = 0;
+    s8 dy = 0;
+    u16 metatileId = 0;
+    u8 playerDirection = GetPlayerFacingDirection();
+
+    switch (playerDirection)
+    {
+    case DIR_NORTH:
+        dx = 0;
+        dy = -1;
+        break;
+    case DIR_WEST:
+        dx = -1;
+        dy = -1;
+        break;
+    case DIR_EAST:
+        dx = 1;
+        dy = -1;
+        break;
+    default:
+        break;
+    }
+
+    if (gSpecialVar_0x8004 == 0)
+        metatileId = 4;
+    else if (gSpecialVar_0x8004 == 1)
+        metatileId = 0x25a;
+    else if (gSpecialVar_0x8004 == 2)
+        metatileId = 0x259;
+
+    MapGridSetMetatileIdAt(gSaveBlock1Ptr->pos.x + dx + 7,
+                           gSaveBlock1Ptr->pos.y + dy + 7,
+                           metatileId | 0xc00);
+    DrawWholeMapView();
+}
+#endif
