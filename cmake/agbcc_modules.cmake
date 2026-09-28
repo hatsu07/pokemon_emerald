@@ -4247,6 +4247,12 @@ add_agbcc_module(
     SOURCE pokenav_conditions_gfx
     DEFINES POKENAV_CONDITIONS_GFX_CORE)
 
+add_agbcc_module(
+    POKENAV_CONDITION_SEARCH_RESULTS_CORE
+    pokenav_conditions_search_results_core
+    SOURCE pokenav_conditions_search_results
+    DEFINES POKENAV_CONDITION_SEARCH_RESULTS_CORE)
+
 # pokenav_list creation / initial rendering core
 add_agbcc_module(POKENAV_LIST_CREATE_LIST pokenav_list_create_list
     SOURCE pokenav_list
