@@ -6,6 +6,7 @@
 #include "ui/region_map_compat.h"
 
 u8 GetLeadMonIndex(void);
+void CB2_FieldShowRegionMap(void);
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
@@ -51,5 +52,12 @@ u8 GetLeadMonFriendshipScore(void)
 void CB2_FieldShowRegionMap(void)
 {
     FieldInitRegionMap(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_FIELD_SHOW_REGION_MAP)
+void FieldShowRegionMap(void)
+{
+    SetMainCallback2(CB2_FieldShowRegionMap);
 }
 #endif
