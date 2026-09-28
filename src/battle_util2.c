@@ -1,3 +1,5 @@
+#include "trainer_hill.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -45,7 +47,6 @@ typedef unsigned char bool8;
     (ptr) = NULL;                                                              \
   } while (0)
 
-#define FreeTrainerHillBattleStruct FreeDataStruct
 #define GetPartyIdFromBattlePartyId pokemon_order_func
 
 struct BattleStruct {
@@ -143,8 +144,6 @@ extern const u8 BattleScript_MoveUsedIsAsleep[];
 extern const u8 BattleScript_MoveUsedIsFrozen[];
 extern const u8 BattleScript_MoveUsedUnfroze[];
 
-extern void InitTrainerHillBattleStruct(void);
-extern void FreeDataStruct(void);
 extern void *AllocZeroed(u32 size);
 extern void Free(void *ptr);
 extern u16 VarGet(u16 varId);

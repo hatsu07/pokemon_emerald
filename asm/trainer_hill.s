@@ -7,538 +7,6 @@
 	@ Its final 9 bytes overlap the existing sText_DexNav_NoInfo symbol.
 	.set sTrainerHillNoRecordText, sText_DexNav_NoInfo - 1
 
-	thumb_func_start CallTrainerHillFunction
-CallTrainerHillFunction:
-	push {lr}
-	bl SetUpDataStruct
-	ldr r1, _081D4B34
-	ldr r0, _081D4B38
-	ldrh r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	bl _call_via_r0
-	bl FreeTrainerHillBattleStruct
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081D4B34: .4byte sHillFunctions
-_081D4B38: .4byte gSpecialVar_0x8004
-	thumb_func_end CallTrainerHillFunction
-
-	thumb_func_start ResetTrainerHillResults
-ResetTrainerHillResults:
-	push {r4, lr}
-	ldr r4, _081D4B70
-	ldr r1, [r4]
-	ldr r3, _081D4B74
-	adds r1, r1, r3
-	ldrb r2, [r1]
-	movs r0, #0x7f
-	ands r0, r2
-	strb r0, [r1]
-	ldr r1, [r4]
-	adds r1, r1, r3
-	ldrb r2, [r1]
-	movs r0, #0x80
-	rsbs r0, r0, #0
-	ands r0, r2
-	strb r0, [r1]
-	ldr r0, _081D4B78
-	ldr r0, [r0]
-	ldr r1, _081D4B7C
-	adds r0, r0, r1
-	movs r1, #0
-	str r1, [r0]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081D4B70: .4byte gSaveBlock2Ptr
-_081D4B74: .4byte 0x00000EF9
-_081D4B78: .4byte gSaveBlock1Ptr
-_081D4B7C: .4byte 0x00003D68
-	thumb_func_end ResetTrainerHillResults
-
-	thumb_func_start GetFloorId
-GetFloorId:
-	ldr r0, _081D4B8C
-	ldrb r0, [r0, #0x12]
-	adds r0, #0x61
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bx lr
-	.align 2, 0
-_081D4B8C: .4byte gMapHeader
-	thumb_func_end GetFloorId
-
-	thumb_func_start GetTrainerHillOpponentClass
-GetTrainerHillOpponentClass:
-	lsls r0, r0, #0x18
-	movs r1, #0xff
-	lsls r1, r1, #0x18
-	adds r0, r0, r1
-	lsrs r0, r0, #0x18
-	ldr r2, _081D4BAC
-	ldr r1, _081D4BB0
-	ldr r1, [r1]
-	adds r1, #0x10
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	adds r0, r0, r2
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_081D4BAC: .4byte gFacilityClassToTrainerClass
-_081D4BB0: .4byte sTrainerHillBattleStruct
-	thumb_func_end GetTrainerHillOpponentClass
-
-	thumb_func_start GetTrainerHillTrainerName
-GetTrainerHillTrainerName:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r1, r1, #0x18
-	movs r0, #0xff
-	lsls r0, r0, #0x18
-	adds r1, r1, r0
-	movs r3, #0
-	ldr r0, _081D4BE0
-	ldr r0, [r0]
-	lsrs r1, r1, #0x15
-	adds r2, r1, r0
-_081D4BCA:
-	adds r1, r4, r3
-	ldrb r0, [r2]
-	strb r0, [r1]
-	adds r2, #1
-	adds r3, #1
-	cmp r3, #7
-	ble _081D4BCA
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081D4BE0: .4byte sTrainerHillBattleStruct
-	thumb_func_end GetTrainerHillTrainerName
-
-	thumb_func_start GetTrainerHillTrainerFrontSpriteId
-GetTrainerHillTrainerFrontSpriteId:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	bl SetUpDataStruct
-	subs r4, #1
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _081D4C28
-	ldr r3, [r0]
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #4
-	adds r1, r1, r4
-	lsls r1, r1, #2
-	ldrb r2, [r3]
-	lsls r0, r2, #4
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	subs r0, r0, r2
-	lsls r0, r0, #4
-	adds r1, r1, r0
-	adds r3, r3, r1
-	ldrb r4, [r3, #0x18]
-	bl FreeTrainerHillBattleStruct
-	ldr r0, _081D4C2C
-	adds r4, r4, r0
-	ldrb r0, [r4]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081D4C28: .4byte sTrainerHillDataStruct
-_081D4C2C: .4byte gFacilityClassToPicIndex
-	thumb_func_end GetTrainerHillTrainerFrontSpriteId
-
-	thumb_func_start InitTrainerHillBattleStruct
-InitTrainerHillBattleStruct:
-	push {r4, r5, r6, r7, lr}
-	mov r7, sl
-	mov r6, sb
-	mov r5, r8
-	push {r5, r6, r7}
-	bl SetUpDataStruct
-	ldr r4, _081D4CE0
-	movs r0, #0x14
-	bl AllocZeroed
-	str r0, [r4]
-	movs r6, #0
-	ldr r0, _081D4CE4
-	mov sl, r0
-_081D4C4E:
-	movs r5, #0
-	lsls r1, r6, #2
-	mov r8, r1
-	adds r0, r6, #1
-	mov sb, r0
-	adds r0, r1, r6
-	lsls r0, r0, #4
-	adds r0, r0, r6
-	lsls r0, r0, #2
-	mov ip, r0
-	lsls r7, r6, #3
-_081D4C64:
-	ldr r1, _081D4CE0
-	ldr r4, [r1]
-	adds r0, r5, r7
-	adds r4, r4, r0
-	mov r0, sl
-	ldr r2, [r0]
-	mov r1, ip
-	adds r3, r5, r1
-	ldrb r1, [r2]
-	lsls r0, r1, #4
-	subs r0, r0, r1
-	lsls r0, r0, #2
-	subs r0, r0, r1
-	lsls r0, r0, #4
-	adds r3, r3, r0
-	adds r2, #0x10
-	adds r2, r2, r3
-	ldrb r0, [r2]
-	strb r0, [r4]
-	adds r5, #1
-	cmp r5, #7
-	ble _081D4C64
-	ldr r0, _081D4CE0
-	ldr r4, [r0]
-	adds r4, #0x10
-	adds r4, r4, r6
-	mov r1, sl
-	ldr r3, [r1]
-	mov r0, r8
-	adds r1, r0, r6
-	lsls r1, r1, #4
-	adds r1, r1, r6
-	lsls r1, r1, #2
-	ldrb r2, [r3]
-	lsls r0, r2, #4
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	subs r0, r0, r2
-	lsls r0, r0, #4
-	adds r1, r1, r0
-	adds r3, r3, r1
-	ldrb r0, [r3, #0x18]
-	strb r0, [r4]
-	mov r6, sb
-	cmp r6, #1
-	ble _081D4C4E
-	ldr r1, _081D4CE8
-	ldr r0, [r1]
-	ldr r1, _081D4CEC
-	adds r0, r0, r1
-	bl SetTrainerHillVBlankCounter
-	bl FreeTrainerHillBattleStruct
-	pop {r3, r4, r5}
-	mov r8, r3
-	mov sb, r4
-	mov sl, r5
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081D4CE0: .4byte sTrainerHillBattleStruct
-_081D4CE4: .4byte sTrainerHillDataStruct
-_081D4CE8: .4byte gSaveBlock1Ptr
-_081D4CEC: .4byte 0x00003D64
-	thumb_func_end InitTrainerHillBattleStruct
-
-	thumb_func_start FreeDataStruct
-FreeDataStruct:
-	push {r4, lr}
-	ldr r4, _081D4D08
-	ldr r0, [r4]
-	cmp r0, #0
-	beq _081D4D02
-	bl Free
-	movs r0, #0
-	str r0, [r4]
-_081D4D02:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081D4D08: .4byte sTrainerHillBattleStruct
-	thumb_func_end FreeDataStruct
-
-	thumb_func_start SetUpDataStruct
-SetUpDataStruct:
-	push {r4, lr}
-	ldr r4, _081D4D38
-	ldr r0, [r4]
-	cmp r0, #0
-	bne _081D4D54
-	ldr r0, _081D4D3C
-	bl AllocZeroed
-	str r0, [r4]
-	ldr r1, _081D4D40
-	ldrb r1, [r1, #0x12]
-	adds r1, #0x61
-	strb r1, [r0]
-	bl ReadTrainerHillAndValidate
-	cmp r0, #1
-	bne _081D4D44
-	ldr r0, [r4]
-	adds r0, #4
-	bl TryReadTrainerHill
-	b _081D4D54
-	.align 2, 0
-_081D4D38: .4byte sTrainerHillDataStruct
-_081D4D3C: .4byte 0x00000ECC
-_081D4D40: .4byte gMapHeader
-_081D4D44:
-	ldr r0, _081D4D5C
-	ldr r1, [r4]
-	adds r1, #4
-	ldr r2, _081D4D60
-	bl CpuSet
-	bl TrainerHill_ResetRunStateIfCourseChanged
-_081D4D54:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081D4D5C: .4byte sChallenge_JPDefault
-_081D4D60: .4byte REG_BASE + 0x3B2
-	thumb_func_end SetUpDataStruct
-
-	thumb_func_start FreeTrainerHillBattleStruct
-FreeTrainerHillBattleStruct:
-	push {r4, lr}
-	ldr r4, _081D4D7C
-	ldr r0, [r4]
-	cmp r0, #0
-	beq _081D4D76
-	bl Free
-	movs r0, #0
-	str r0, [r4]
-_081D4D76:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081D4D7C: .4byte sTrainerHillDataStruct
-	thumb_func_end FreeTrainerHillBattleStruct
-
-	thumb_func_start CopyTrainerHillTrainerText
-CopyTrainerHillTrainerText:
-	push {r4, r5, r6, lr}
-	adds r4, r1, #0
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	adds r6, r5, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	bl SetUpDataStruct
-	bl GetFloorId
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	subs r4, #1
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	cmp r5, #3
-	beq _081D4DE4
-	cmp r5, #3
-	bgt _081D4DAE
-	cmp r5, #2
-	beq _081D4DB8
-	b _081D4E60
-_081D4DAE:
-	cmp r6, #4
-	beq _081D4E10
-	cmp r6, #5
-	beq _081D4E3C
-	b _081D4E60
-_081D4DB8:
-	ldr r1, _081D4DE0
-	lsls r0, r2, #4
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	subs r0, r0, r2
-	lsls r0, r0, #4
-	adds r0, #0xc
-	ldr r1, [r1]
-	adds r1, r1, r0
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #4
-	adds r0, r0, r4
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	adds r0, #0x10
-	bl FrontierSpeechToString
-	b _081D4E60
-	.align 2, 0
-_081D4DE0: .4byte sTrainerHillDataStruct
-_081D4DE4:
-	ldr r1, _081D4E0C
-	lsls r0, r2, #4
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	subs r0, r0, r2
-	lsls r0, r0, #4
-	adds r0, #0xc
-	ldr r1, [r1]
-	adds r1, r1, r0
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #4
-	adds r0, r0, r4
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	adds r0, #0x1c
-	bl FrontierSpeechToString
-	b _081D4E60
-	.align 2, 0
-_081D4E0C: .4byte sTrainerHillDataStruct
-_081D4E10:
-	ldr r1, _081D4E38
-	lsls r0, r2, #4
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	subs r0, r0, r2
-	lsls r0, r0, #4
-	adds r0, #0xc
-	ldr r1, [r1]
-	adds r1, r1, r0
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #4
-	adds r0, r0, r4
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	adds r0, #0x28
-	bl FrontierSpeechToString
-	b _081D4E60
-	.align 2, 0
-_081D4E38: .4byte sTrainerHillDataStruct
-_081D4E3C:
-	ldr r1, _081D4E6C
-	lsls r0, r2, #4
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	subs r0, r0, r2
-	lsls r0, r0, #4
-	adds r0, #0xc
-	ldr r1, [r1]
-	adds r1, r1, r0
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #4
-	adds r0, r0, r4
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	adds r0, #0x34
-	bl FrontierSpeechToString
-_081D4E60:
-	bl FreeTrainerHillBattleStruct
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081D4E6C: .4byte sTrainerHillDataStruct
-	thumb_func_end CopyTrainerHillTrainerText
-
-	thumb_func_start TrainerHillStartChallenge
-TrainerHillStartChallenge:
-	push {r4, r5, r6, lr}
-	bl TrainerHill_ResetRunStateIfCourseChanged
-	bl ReadTrainerHillAndValidate
-	cmp r0, #0
-	bne _081D4E98
-	ldr r3, _081D4E90
-	ldr r1, [r3]
-	ldr r0, _081D4E94
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	movs r2, #0x20
-	orrs r0, r2
-	b _081D4EA8
-	.align 2, 0
-_081D4E90: .4byte gSaveBlock1Ptr
-_081D4E94: .4byte 0x00003D6E
-_081D4E98:
-	ldr r3, _081D4F14
-	ldr r1, [r3]
-	ldr r0, _081D4F18
-	adds r1, r1, r0
-	ldrb r2, [r1]
-	movs r0, #0x21
-	rsbs r0, r0, #0
-	ands r0, r2
-_081D4EA8:
-	strb r0, [r1]
-	adds r6, r3, #0
-	ldr r0, [r6]
-	ldr r1, _081D4F1C
-	adds r0, r0, r1
-	movs r5, #0
-	strb r5, [r0]
-	ldr r0, [r6]
-	ldr r4, _081D4F20
-	adds r0, r0, r4
-	bl SetTrainerHillVBlankCounter
-	ldr r1, [r6]
-	adds r4, r1, r4
-	str r5, [r4]
-	ldr r3, _081D4F18
-	adds r1, r1, r3
-	ldrb r2, [r1]
-	movs r0, #5
-	rsbs r0, r0, #0
-	ands r0, r2
-	strb r0, [r1]
-	ldr r1, [r6]
-	adds r1, r1, r3
-	ldrb r2, [r1]
-	movs r0, #3
-	rsbs r0, r0, #0
-	ands r0, r2
-	strb r0, [r1]
-	ldr r1, [r6]
-	adds r1, r1, r3
-	ldrb r2, [r1]
-	movs r0, #0x11
-	rsbs r0, r0, #0
-	ands r0, r2
-	strb r0, [r1]
-	ldr r0, _081D4F24
-	ldr r0, [r0]
-	movs r1, #0xee
-	lsls r1, r1, #4
-	adds r0, r0, r1
-	strb r5, [r0]
-	ldr r0, _081D4F28
-	strb r5, [r0]
-	ldr r1, [r6]
-	adds r1, r1, r3
-	ldrb r2, [r1]
-	movs r0, #2
-	rsbs r0, r0, #0
-	ands r0, r2
-	strb r0, [r1]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081D4F14: .4byte gSaveBlock1Ptr
-_081D4F18: .4byte 0x00003D6E
-_081D4F1C: .4byte 0x00003D6C
-_081D4F20: .4byte 0x00003D64
-_081D4F24: .4byte gSaveBlock2Ptr
-_081D4F28: .4byte gBattleOutcome
-	thumb_func_end TrainerHillStartChallenge
-
 	thumb_func_start GetOwnerState
 GetOwnerState:
 	push {lr}
@@ -913,7 +381,7 @@ _081D5224:
 	movs r0, #1
 _081D5228:
 	strh r0, [r1]
-	bl FreeTrainerHillBattleStruct
+	bl FreeDataStruct
 	pop {r0}
 	bx r0
 	.align 2, 0
@@ -999,7 +467,7 @@ _081D52DC:
 	movs r0, #0
 	strh r0, [r1]
 _081D52E2:
-	bl FreeTrainerHillBattleStruct
+	bl FreeDataStruct
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1476,7 +944,7 @@ _081D56C2:
 	movs r0, #0
 	movs r1, #3
 	bl CopyWindowToVram
-	bl FreeTrainerHillBattleStruct
+	bl FreeDataStruct
 	add sp, #0x20
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -1637,7 +1105,7 @@ _081D575C:
 	lsrs r7, r6, #0x18
 	cmp r7, #1
 	bls _081D575C
-	bl FreeTrainerHillBattleStruct
+	bl FreeDataStruct
 _081D5806:
 	add sp, #8
 	pop {r3, r4, r5}
@@ -1699,7 +1167,7 @@ _081D5874:
 	bl ClearAllEventObjects
 	movs r5, #0
 _081D588E:
-	bl FreeTrainerHillBattleStruct
+	bl FreeDataStruct
 	adds r0, r5, #0
 	add sp, #4
 	pop {r4, r5}
@@ -1801,7 +1269,7 @@ _081D592A:
 	bne _081D5974
 _081D5958:
 	bl RunOnLoadMapScript
-	bl FreeTrainerHillBattleStruct
+	bl FreeDataStruct
 	b _081D59FC
 	.align 2, 0
 _081D5964: .4byte gSaveBlock1Ptr
@@ -1813,7 +1281,7 @@ _081D5974:
 	cmp r0, #5
 	bne _081D5984
 	bl InitMapFromSavedGame
-	bl FreeTrainerHillBattleStruct
+	bl FreeDataStruct
 	b _081D59FC
 _081D5984:
 	bl GetFloorId
@@ -1875,7 +1343,7 @@ _081D59D6:
 	cmp r6, #0xf
 	ble _081D59CA
 	bl RunOnLoadMapScript
-	bl FreeTrainerHillBattleStruct
+	bl FreeDataStruct
 _081D59FC:
 	pop {r3, r4}
 	mov r8, r3
@@ -2294,7 +1762,7 @@ _081D5CB2:
 	cmp r5, r0
 	blt _081D5CB2
 _081D5D02:
-	bl FreeTrainerHillBattleStruct
+	bl FreeDataStruct
 _081D5D06:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -2374,7 +1842,7 @@ GetTrainerEncounterMusicIdInTrainerHill:
 	adds r1, r1, r0
 	adds r3, r3, r1
 	ldrb r4, [r3, #0x18]
-	bl FreeTrainerHillBattleStruct
+	bl FreeDataStruct
 	movs r2, #0
 	ldr r0, _081D5DB4
 	adds r4, r4, r0
@@ -2458,7 +1926,7 @@ GetNumFloorsInTrainerHillChallenge:
 	ldr r0, _081D5E48
 	ldr r0, [r0]
 	ldrb r4, [r0, #6]
-	bl FreeTrainerHillBattleStruct
+	bl FreeDataStruct
 	adds r0, r4, #0
 	pop {r4}
 	pop {r1}

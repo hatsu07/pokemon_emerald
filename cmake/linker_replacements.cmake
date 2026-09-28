@@ -1566,3 +1566,10 @@ replace_linker_text_placement(
     "Batch3681 e-Reader helpers full C")
 # END MATCHING AGBCC EREADER HELPERS BATCH3681
 
+# BEGIN MATCHING TRAINER HILL LINK SPLIT BATCH3703
+string(REPLACE
+    "${ASM_BUILD_DIR}/trainer_hill.o(.text);"
+    "${CMAKE_BINARY_DIR}/c/trainer_hill_prefix.o(.text);\n        ${ASM_BUILD_DIR}/trainer_hill.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END MATCHING TRAINER HILL LINK SPLIT BATCH3703

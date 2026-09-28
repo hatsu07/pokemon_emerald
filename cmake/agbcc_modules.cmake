@@ -4443,3 +4443,9 @@ add_agbcc_module(
         "EReaderHelper_RestoreRegsState=68"
         "EReaderHelper_ClearSendRecvMgr=32")
 # END MATCHING AGBCC EREADER HELPERS BATCH3681
+
+# BEGIN MATCHING AGBCC TRAINER HILL PREFIX BATCH3701
+add_agbcc_module(TRAINER_HILL_PREFIX trainer_hill_prefix
+    SOURCE trainer_hill)
+# END MATCHING AGBCC TRAINER HILL PREFIX BATCH3701
+
