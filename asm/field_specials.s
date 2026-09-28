@@ -3,6 +3,12 @@
 .text
 .syntax unified
 
+.ifndef FIELD_SPECIALS_PART
+	.set FIELD_SPECIALS_PART, 0
+.endif
+
+.if FIELD_SPECIALS_PART != 2
+
 	thumb_func_start Special_ShowDiploma
 Special_ShowDiploma:
 	push {lr}
@@ -1943,17 +1949,9 @@ _08138C32:
 	bx r0
 	thumb_func_end CableCarWarp
 
-	thumb_func_start SetFlagInVar
-SetFlagInVar:
-	push {lr}
-	ldr r0, _08138C48
-	ldrh r0, [r0]
-	bl FlagSet
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08138C48: .4byte gSpecialVar_0x8004
-	thumb_func_end SetFlagInVar
+.endif
+
+.if FIELD_SPECIALS_PART != 1
 
 	thumb_func_start GetWeekCount
 GetWeekCount:
@@ -8663,3 +8661,4 @@ Script_TryGainNewFanFromCounter:
 _0813BFB4: .4byte gSpecialVar_0x8004
 	thumb_func_end Script_TryGainNewFanFromCounter
 
+.endif

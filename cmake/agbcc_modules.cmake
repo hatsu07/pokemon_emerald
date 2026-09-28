@@ -192,6 +192,10 @@ add_custom_target(reset_rtc_screen_candidate DEPENDS "${RESET_RTC_SCREEN_CANDIDA
 add_agbcc_module(REGION_MAP_CANDIDATE region_map NO_APPEND)
 add_custom_target(region_map_candidate DEPENDS "${REGION_MAP_CANDIDATE_C_OBJECT}")
 
+# SetFlagInVar is materialized from the canonical field-specials owner.
+add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
+    SOURCE field_specials)
+
 set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
@@ -243,6 +247,21 @@ list(REMOVE_AT LINK_ASM_OBJECTS ${REGION_MAP_OBJECT_INDEX})
 list(INSERT LINK_ASM_OBJECTS
     ${REGION_MAP_OBJECT_INDEX}
     "${REGION_MAP_CANDIDATE_C_OBJECT}")
+list(FIND LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/field_specials.o"
+    FIELD_SPECIALS_OBJECT_INDEX)
+if(FIELD_SPECIALS_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_specials.o anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_ITEM LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/field_specials_before_set_flag_in_var.o"
+    "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o")
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_SPECIALS_OBJECT_INDEX})
+list(INSERT LINK_ASM_OBJECTS
+    ${FIELD_SPECIALS_OBJECT_INDEX}
+    "${ASM_BUILD_DIR}/field_specials_before_set_flag_in_var.o"
+    "${FIELD_SPECIALS_SET_FLAG_IN_VAR_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o")
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})
 # END MATCHING AGBCC ITEM QUANTITY BATCH285

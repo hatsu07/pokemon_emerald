@@ -16,4 +16,6 @@ struct PlayerAvatar {
     u8 pad7;
 };
 
+u8 TestPlayerAvatarFlags(u8 flags);
+
 #endif
