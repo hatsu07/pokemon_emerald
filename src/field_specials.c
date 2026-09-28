@@ -11,6 +11,7 @@ void CB2_FieldShowRegionMap(void);
 void Task_PCTurnOnEffect(u8 taskId);
 void PCTurnOnEffect_0(struct Task *task);
 void PCTurnOnEffect_1(s16 isScreenOn, s8 dx, s8 dy);
+void PCTurnOffEffect(void);
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
@@ -157,5 +158,12 @@ void PCTurnOnEffect_1(s16 isScreenOn, s8 dx, s8 dy)
     MapGridSetMetatileIdAt(gSaveBlock1Ptr->pos.x + dx + 7,
                            gSaveBlock1Ptr->pos.y + dy + 7,
                            metatileId | 0xc00);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_DO_PC_TURN_OFF_EFFECT)
+void DoPCTurnOffEffect(void)
+{
+    PCTurnOffEffect();
 }
 #endif

@@ -1953,15 +1953,6 @@ _08138C32:
 
 .if FIELD_SPECIALS_PART != 1
 
-	thumb_func_start DoPCTurnOffEffect
-DoPCTurnOffEffect:
-	push {lr}
-	bl PCTurnOffEffect
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end DoPCTurnOffEffect
-
 	thumb_func_start PCTurnOffEffect
 PCTurnOffEffect:
 	push {r4, r5, r6, lr}
