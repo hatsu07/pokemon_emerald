@@ -4110,6 +4110,13 @@ add_agbcc_module(
     SOURCE pokenav_match_call_gfx
     DEFINES POKENAV_MATCH_CALL_SELECTION_WINDOW_HELPERS_CORE)
 
+# Pokenav Match Call message box and text helpers core
+add_agbcc_module(
+    POKENAV_MATCH_CALL_MESSAGE_BOX_TEXT_HELPERS_CORE
+    pokenav_match_call_gfx_message_box_text_helpers_core
+    SOURCE pokenav_match_call_gfx
+    DEFINES POKENAV_MATCH_CALL_MESSAGE_BOX_TEXT_HELPERS_CORE)
+
 # pokenav_list creation / initial rendering core
 add_agbcc_module(POKENAV_LIST_CREATE_LIST pokenav_list_create_list
     SOURCE pokenav_list

@@ -1183,3 +1183,144 @@ void LoadCallWindowAndFade(struct Pokenav_MatchCallGfx *gfx)
     FadeToBlackExceptPrimary();
 }
 #endif
+
+#if defined(POKENAV_MATCH_CALL_MESSAGE_BOX_TEXT_HELPERS_CORE)
+struct MatchCallMainInputCompat
+{
+    u8 filler00[0x2C];
+    u16 heldKeys;
+};
+
+struct MatchCallSpritePosCompat
+{
+    u8 filler00[0x20];
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
+};
+
+struct MatchCallTextFlagsCompat
+{
+    u8 canABSpeedUpPrint : 1;
+    u8 rest : 7;
+};
+
+extern struct MatchCallMainInputCompat gMatchCallMain asm("gMain");
+extern struct MatchCallTextFlagsCompat gMatchCallTextFlags asm("gTextFlags");
+extern const u8 sText_CallingDots[];
+extern const u8 gText_TrainerCloseBy[];
+
+extern void MatchCall_LoadWindowTilesAndPalette(
+    u16 windowId, u16 tileStart, u8 paletteNum);
+extern void MatchCall_DrawTextBoxBorder(
+    u16 windowId, u16 tileStart, u8 paletteNum);
+extern void LoadUserWindowBorderGfx(
+    u8 windowId, u16 tileStart, u8 paletteNum);
+extern void DrawTextBorderOuter(
+    u8 windowId, u16 tileNum, u8 palNum);
+extern void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
+extern void PutWindowTilemap(u8 windowId);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
+extern struct MatchCallSpritePosCompat *PauseSpinningPokenavSprite(void);
+extern void ResumeSpinningPokenavSprite(void);
+extern void RunTextPrinters(void);
+extern u16 IsTextPrinterActive(u8 windowId);
+extern void AddTextPrinterParameterized(
+    u8 windowId, u8 fontId, const u8 *str,
+    u8 x, u8 y, u8 speed, void *callback);
+extern const u8 *GetMatchCallMessageText(
+    s32 index, u8 *newRematchRequest);
+extern u8 GetPlayerTextSpeedDelay(void);
+
+void DrawMsgBoxForMatchCallMsg(struct Pokenav_MatchCallGfx *gfx)
+{
+    struct MatchCallSpritePosCompat *sprite;
+
+    MatchCall_LoadWindowTilesAndPalette(gfx->msgBoxWindowId, 1, 4);
+    MatchCall_DrawTextBoxBorder(gfx->msgBoxWindowId, 1, 4);
+    FillWindowPixelBuffer(gfx->msgBoxWindowId, 0x11);
+    PutWindowTilemap(gfx->msgBoxWindowId);
+    CopyWindowToVram(gfx->msgBoxWindowId, 3);
+
+    sprite = PauseSpinningPokenavSprite();
+    sprite->x = 24;
+    sprite->y = 112;
+    sprite->y2 = 0;
+}
+
+void DrawMsgBoxForCloseByMsg(struct Pokenav_MatchCallGfx *gfx)
+{
+    LoadUserWindowBorderGfx(gfx->msgBoxWindowId, 1, 0x40);
+    DrawTextBorderOuter(gfx->msgBoxWindowId, 1, 4);
+    FillWindowPixelBuffer(gfx->msgBoxWindowId, 0x11);
+    PutWindowTilemap(gfx->msgBoxWindowId);
+    CopyWindowToVram(gfx->msgBoxWindowId, 3);
+}
+
+u32 IsDma3ManagerBusyWithBgCopy2(struct Pokenav_MatchCallGfx *gfx)
+{
+    return IsDma3ManagerBusyWithBgCopy();
+}
+
+void PrintCallingDots(struct Pokenav_MatchCallGfx *gfx)
+{
+    AddTextPrinterParameterized(
+        gfx->msgBoxWindowId, 1, sText_CallingDots,
+        32, 2, 1, 0);
+}
+
+u32 WaitForCallingDotsText(struct Pokenav_MatchCallGfx *gfx)
+{
+    RunTextPrinters();
+    return IsTextPrinterActive(gfx->msgBoxWindowId);
+}
+
+void PrintTrainerIsCloseBy(struct Pokenav_MatchCallGfx *gfx)
+{
+    AddTextPrinterParameterized(
+        gfx->msgBoxWindowId, 1, gText_TrainerCloseBy,
+        32, 2, 1, 0);
+}
+
+u32 WaitForTrainerIsCloseByText(struct Pokenav_MatchCallGfx *gfx)
+{
+    RunTextPrinters();
+    return IsTextPrinterActive(gfx->msgBoxWindowId);
+}
+
+void PrintMatchCallMessage(struct Pokenav_MatchCallGfx *gfx)
+{
+    const u8 *str =
+        GetMatchCallMessageText(
+            GetSelectedMatchCall(), &gfx->newRematchRequest);
+    u8 speed = GetPlayerTextSpeedDelay();
+
+    AddTextPrinterParameterized(
+        gfx->msgBoxWindowId, 1, str,
+        32, 2, speed, 0);
+}
+
+u32 WaitForMatchCallMessageText(struct Pokenav_MatchCallGfx *gfx)
+{
+    if (gMatchCallMain.heldKeys & 1)
+        gMatchCallTextFlags.canABSpeedUpPrint = TRUE;
+    else
+        gMatchCallTextFlags.canABSpeedUpPrint = FALSE;
+
+    RunTextPrinters();
+    return IsTextPrinterActive(gfx->msgBoxWindowId);
+}
+
+void EraseCallMessageBox(struct Pokenav_MatchCallGfx *gfx)
+{
+    ResumeSpinningPokenavSprite();
+    FillBgTilemapBufferRect_Palette0(1, 0, 0, 0, 32, 20);
+    CopyBgTilemapBufferToVram(1);
+}
+
+u32 WaitForCallMessageBoxErase(struct Pokenav_MatchCallGfx *gfx)
+{
+    return IsDma3ManagerBusyWithBgCopy();
+}
+#endif
