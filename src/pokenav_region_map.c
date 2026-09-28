@@ -1,4 +1,5 @@
 #include "core/global.h"
+#include "hardware/gba.h"
 #include "pokenav.h"
 
 #define POKENAV_SUBSTRUCT_REGION_MAP_STATE 3
@@ -29,13 +30,20 @@ struct PokenavRegionMapGfx
 {
     u32 (*isTaskActiveCB)(void);
     u32 loopTaskId;
-    u8 infoWindowId;
-    u8 filler09[0x193F];
+    u16 infoWindowId;
+    u8 filler0A[2];
+    void *cityZoomTextSprites[3];
+    u8 tilemapBuffer[0x800];
+    u8 filler818[0x1130];
 };
 
 struct PokenavRegionMap
 {
-    u8 data[0x884];
+    u16 mapSecId;
+    u8 mapSecType;
+    u8 posWithinMapSec;
+    u8 mapSecName[20];
+    u8 filler18[0x86C];
 };
 
 struct PokenavRegionMapHeader
@@ -518,4 +526,208 @@ u32 LoopedTask_ExitRegionMap(s32 taskState)
     }
 
     return REGION_MAP_LT_FINISH;
+}
+
+/* Pokenav Region Map gfx and info-window core. */
+#define REGION_MAP_CITY_ZOOM_GFX_TAG 6
+#define REGION_MAP_CITY_ZOOM_PAL_TAG 11
+
+#define REGION_MAP_MAPSECTYPE_NONE 0
+#define REGION_MAP_MAPSECTYPE_ROUTE 1
+#define REGION_MAP_MAPSECTYPE_CITY_CANFLY 2
+#define REGION_MAP_MAPSECTYPE_CITY_CANTFLY 3
+#define REGION_MAP_MAPSECTYPE_BATTLE_FRONTIER 4
+
+struct PokenavRegionMapCompressedSpriteSheet
+{
+    const void *data;
+    u16 size;
+    u16 tag;
+};
+
+struct PokenavRegionMapWindowTemplate
+{
+    u8 bg;
+    u8 tilemapLeft;
+    u8 tilemapTop;
+    u8 width;
+    u8 height;
+    u8 paletteNum;
+    u16 baseBlock;
+};
+
+extern const struct PokenavRegionMapCompressedSpriteSheet
+    sCityZoomTextSpriteSheet[];
+extern const u8 sCityZoomTilesSpritePalette[];
+extern const struct PokenavRegionMapWindowTemplate
+    sMapSecInfoWindowTemplate;
+extern const u8 sMapSecInfoWindow_Pal[];
+extern const u8 sRegionMapCityZoomTiles_Gfx[];
+extern const u8 gRegionMapCityZoomTiles_Pal[];
+
+extern u16 LoadCompressedSpriteSheet(
+    const struct PokenavRegionMapCompressedSpriteSheet *sheet);
+extern void FreeSpriteTilesByTag(u16 tag);
+extern void FreeSpritePaletteByTag(u16 tag);
+extern void DestroySprite(void *sprite);
+extern void CreateCityZoomTextSprites(void);
+
+extern void BgDmaFill(u8 bg, u8 value, u32 offset, u16 size);
+extern void CpuSet(const void *src, void *dest, u32 control);
+extern void SetBgTilemapBuffer(u8 bg, void *tilemap);
+extern u16 AddWindow(
+    const struct PokenavRegionMapWindowTemplate *template);
+extern void LoadUserWindowBorderGfx_(
+    u8 windowId, u16 tileStart, u8 palette);
+extern void DrawTextBorderOuter(
+    u8 windowId, u16 tileNum, u8 palNum);
+extern void decompress_and_copy_tile_data_to_vram(
+    u8 bg, const void *src, u32 size, u16 offset, u8 mode);
+extern void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
+extern void PutWindowTilemap(u8 windowId);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
+extern void CopyPaletteIntoBufferUnfaded(
+    const void *src, u16 offset, u16 size);
+extern s32 ChangeBgY(u8 bg, s32 value, u8 op);
+extern s32 ChangeBgX(u8 bg, s32 value, u8 op);
+extern u8 free_temp_tile_data_buffers_if_possible(void);
+
+extern void PutWindowRectTilemap(
+    u8 windowId, u8 x, u8 y, u8 width, u8 height);
+extern void AddTextPrinterParameterized(
+    u8 windowId, u8 fontId, const u8 *str,
+    u8 x, u8 y, u8 speed, void *callback);
+extern void DrawCityMap(
+    struct PokenavRegionMapGfx *state,
+    u16 mapSecId, s32 pos);
+extern void FillBgTilemapBufferRect(
+    u8 bg, u16 tileNum, u8 x, u8 y,
+    u8 width, u8 height, u8 palette);
+extern void CopyBgTilemapBufferToVram(u8 bg);
+extern void PrintLandmarkNames(
+    struct PokenavRegionMapGfx *state,
+    u16 mapSecId, s32 pos);
+extern void SetCityZoomTextInvisibility(u32 invisible);
+extern u8 IsDma3ManagerBusyWithBgCopy(void);
+
+void LoadCityZoomViewGfx(void)
+{
+    u32 i;
+
+    for (i = 0; i < 1; i++)
+        LoadCompressedSpriteSheet(&sCityZoomTextSpriteSheet[i]);
+
+    Pokenav_AllocAndLoadPalettes(
+        (const struct SpritePalette *)sCityZoomTilesSpritePalette);
+    CreateCityZoomTextSprites();
+}
+
+void FreeCityZoomViewGfx(void)
+{
+    s32 i;
+    struct PokenavRegionMapGfx *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP_GFX);
+
+    FreeSpriteTilesByTag(REGION_MAP_CITY_ZOOM_GFX_TAG);
+    FreeSpritePaletteByTag(REGION_MAP_CITY_ZOOM_PAL_TAG);
+
+    for (i = 0; i < 3; i++)
+        DestroySprite(state->cityZoomTextSprites[i]);
+}
+
+void LoadPokenavRegionMapGfx(struct PokenavRegionMapGfx *state)
+{
+    BgDmaFill(1, 0, 0x40, 1);
+    BgDmaFill(1, 0x11, 0x41, 1);
+
+    CpuFill16(0x1040, state->tilemapBuffer, 0x800);
+    SetBgTilemapBuffer(1, state->tilemapBuffer);
+
+    state->infoWindowId =
+        AddWindow(&sMapSecInfoWindowTemplate);
+
+    LoadUserWindowBorderGfx_(state->infoWindowId, 0x42, 0x40);
+    DrawTextBorderOuter(state->infoWindowId, 0x42, 4);
+    decompress_and_copy_tile_data_to_vram(
+        1, sRegionMapCityZoomTiles_Gfx, 0, 0, 0);
+    FillWindowPixelBuffer(state->infoWindowId, 0x11);
+    PutWindowTilemap(state->infoWindowId);
+    CopyWindowToVram(state->infoWindowId, 3);
+    CopyPaletteIntoBufferUnfaded(
+        sMapSecInfoWindow_Pal, 0x10, 0x20);
+    CopyPaletteIntoBufferUnfaded(
+        gRegionMapCityZoomTiles_Pal, 0x30, 0x20);
+
+    if (!IsRegionMapZoomed())
+        ChangeBgY(1, -0x6000, 0);
+    else
+        ChangeBgY(1, 0, 0);
+
+    ChangeBgX(1, 0, 0);
+}
+
+u32 TryFreeRegionMapTempTileDataBuffers(void)
+{
+    return free_temp_tile_data_buffers_if_possible();
+}
+
+void UpdateMapSecInfoWindow(struct PokenavRegionMapGfx *state)
+{
+    struct PokenavRegionMap *regionMap =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP);
+
+    switch (regionMap->mapSecType)
+    {
+    case REGION_MAP_MAPSECTYPE_CITY_CANFLY:
+        PutWindowRectTilemap(
+            state->infoWindowId, 0, 0, 12, 2);
+        AddTextPrinterParameterized(
+            state->infoWindowId, 1, regionMap->mapSecName,
+            0, 2, 0xFF, 0);
+        DrawCityMap(
+            state, regionMap->mapSecId,
+            regionMap->posWithinMapSec);
+        CopyWindowToVram(state->infoWindowId, 3);
+        SetCityZoomTextInvisibility(FALSE);
+        break;
+
+    case REGION_MAP_MAPSECTYPE_CITY_CANTFLY:
+        PutWindowRectTilemap(
+            state->infoWindowId, 0, 0, 12, 2);
+        AddTextPrinterParameterized(
+            state->infoWindowId, 1, regionMap->mapSecName,
+            0, 2, 0xFF, 0);
+        FillBgTilemapBufferRect(
+            1, 0x1041, 17, 6, 12, 11, 17);
+        CopyWindowToVram(state->infoWindowId, 3);
+        SetCityZoomTextInvisibility(TRUE);
+        break;
+
+    case REGION_MAP_MAPSECTYPE_ROUTE:
+    case REGION_MAP_MAPSECTYPE_BATTLE_FRONTIER:
+        FillWindowPixelBuffer(state->infoWindowId, 0x11);
+        PutWindowTilemap(state->infoWindowId);
+        AddTextPrinterParameterized(
+            state->infoWindowId, 1, regionMap->mapSecName,
+            0, 2, 0xFF, 0);
+        PrintLandmarkNames(
+            state, regionMap->mapSecId,
+            regionMap->posWithinMapSec);
+        CopyWindowToVram(state->infoWindowId, 3);
+        SetCityZoomTextInvisibility(TRUE);
+        break;
+
+    case REGION_MAP_MAPSECTYPE_NONE:
+        FillBgTilemapBufferRect(
+            1, 0x1041, 17, 4, 12, 13, 17);
+        CopyBgTilemapBufferToVram(1);
+        SetCityZoomTextInvisibility(TRUE);
+        break;
+    }
+}
+
+u32 IsDma3ManagerBusyWithRegionMapBgCopy(
+    struct PokenavRegionMapGfx *state)
+{
+    return IsDma3ManagerBusyWithBgCopy();
 }
