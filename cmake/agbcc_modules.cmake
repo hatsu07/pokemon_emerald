@@ -4054,6 +4054,47 @@ add_agbcc_module(POKENAV_LIST_LOOPED_TASK_RESHOW_CHECK_PAGE pokenav_list_looped_
     SOURCE pokenav_list
     DEFINES POKENAV_LIST_LOOPED_TASK_RESHOW_CHECK_PAGE)
 
+# pokenav_list creation / initial rendering core
+add_agbcc_module(POKENAV_LIST_CREATE_LIST pokenav_list_create_list
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_CREATE_LIST)
+
+add_agbcc_module(POKENAV_LIST_IS_CREATE_TASK_ACTIVE pokenav_list_is_create_task_active
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_IS_CREATE_TASK_ACTIVE)
+
+add_agbcc_module(POKENAV_LIST_DESTROY_LIST pokenav_list_destroy_list
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_DESTROY_LIST)
+
+add_agbcc_module(POKENAV_LIST_LOOPED_TASK_CREATE pokenav_list_looped_task_create
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_LOOPED_TASK_CREATE)
+
+add_agbcc_module(POKENAV_LIST_INIT_BG pokenav_list_init_bg
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_INIT_BG)
+
+add_agbcc_module(POKENAV_LIST_INIT_WINDOW pokenav_list_init_window
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_INIT_WINDOW)
+
+add_agbcc_module(POKENAV_LIST_INIT_ITEMS pokenav_list_init_items
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_INIT_ITEMS)
+
+add_agbcc_module(POKENAV_LIST_PRINT_ITEMS pokenav_list_print_items
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_PRINT_ITEMS)
+
+add_agbcc_module(POKENAV_LIST_IS_PRINT_ITEMS_TASK_ACTIVE pokenav_list_is_print_items_task_active
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_IS_PRINT_ITEMS_TASK_ACTIVE)
+
+add_agbcc_module(POKENAV_LIST_LOOPED_TASK_PRINT_ITEMS pokenav_list_looped_task_print_items
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_LOOPED_TASK_PRINT_ITEMS)
+
 # pokenav_list navigation / scrolling core
 add_agbcc_module(POKENAV_LIST_SHOULD_SHOW_UP_ARROW pokenav_list_should_show_up_arrow
     SOURCE pokenav_list

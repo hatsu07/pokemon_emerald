@@ -209,6 +209,39 @@ extern u32 LoopedTask_PrintCheckPageInfo(s32 state);
 extern u32 LoopedTask_ReshowListFromCheckPage(s32 state);
 
 extern bool8 IsDma3ManagerBusyWithBgCopy(void);
+
+extern void InitPokenavListWindowState(
+    struct PokenavListWindowState *dst,
+    const struct PokenavListTemplate *template);
+extern u32 CopyPokenavListMenuTemplate(
+    struct PokenavList *dest,
+    const struct PokenavBgTemplateCompat *bgTemplate,
+    const struct PokenavListTemplate *template,
+    u32 tileOffset);
+extern void DestroyListArrows(struct PokenavList *list);
+extern void LoadListArrowGfx(void);
+extern void CreateListArrowSprites(
+    const struct PokenavListWindowState *windowState,
+    struct PokenavList *list);
+
+extern void RemoveWindow(u8 windowId);
+extern void BgDmaFill(u8 bg, u8 value, u32 offset, u16 size);
+extern void SetBgTilemapBuffer(u8 bg, void *tilemap);
+extern void FillBgTilemapBufferRect_Palette0(
+    u8 bg, u16 tileNum, u8 x, u8 y, u8 width, u8 height);
+extern s32 ChangeBgX(u8 bg, s32 value, u8 op);
+extern void CopyBgTilemapBufferToVram(u8 bg);
+extern void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
+extern void PutWindowTilemap(u8 windowId);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
+
+u32 LoopedTask_CreatePokenavList(s32 state);
+void InitPokenavListBg(struct PokenavList *list);
+void InitPokenavListWindow(struct PokenavListMenuWindow *listWindow);
+void InitListItems(
+    const struct PokenavListWindowState *windowState,
+    struct PokenavList *list);
+u32 LoopedTask_PrintListItems(s32 state);
 extern void ToggleMatchCallArrows(struct PokenavList *list, u32 invisible);
 extern void EraseListEntry(struct PokenavListMenuWindow *listWindow, s32 offset, s32 entries);
 extern void PrintCheckPageTrainerName(
@@ -1252,5 +1285,260 @@ u32 GetMatchCallListTopIndex(void)
 {
     struct PokenavListWindowState *windowState = GetMatchCallWindowStruct();
     return windowState->windowTopIndex;
+}
+#endif
+
+#if defined(POKENAV_LIST_CREATE_LIST)
+u32 CreatePokenavList(
+    const struct PokenavBgTemplateCompat *bgTemplate,
+    struct PokenavListTemplate *listTemplate,
+    u32 tileOffset)
+{
+    struct PokenavList *list =
+        AllocSubstruct(POKENAV_SUBSTRUCT_LIST, sizeof(struct PokenavList));
+
+    if (list == NULL)
+        return 0;
+
+    InitPokenavListWindowState(&list->windowState, listTemplate);
+
+    if (!CopyPokenavListMenuTemplate(
+            list,
+            bgTemplate,
+            listTemplate,
+            tileOffset))
+    {
+        return 0;
+    }
+
+    CreateLoopedTask(LoopedTask_CreatePokenavList, 6);
+    return 1;
+}
+#endif
+
+#if defined(POKENAV_LIST_IS_CREATE_TASK_ACTIVE)
+u32 IsCreatePokenavListTaskActive(void)
+{
+    return FuncIsActiveLoopedTask(LoopedTask_CreatePokenavList);
+}
+#endif
+
+#if defined(POKENAV_LIST_DESTROY_LIST)
+void DestroyPokenavList(void)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+
+    DestroyListArrows(list);
+    RemoveWindow(list->listWindow.windowId);
+    FreePokenavSubstruct(POKENAV_SUBSTRUCT_LIST);
+}
+#endif
+
+#if defined(POKENAV_LIST_LOOPED_TASK_CREATE)
+u32 LoopedTask_CreatePokenavList(s32 state)
+{
+    struct PokenavList *list;
+
+    if (IsDma3ManagerBusyWithBgCopy())
+        return POKENAV_LT_PAUSE;
+
+    list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+
+    switch (state)
+    {
+    case 0:
+        InitPokenavListBg(list);
+        return POKENAV_LT_INC_AND_PAUSE;
+    case 1:
+        InitPokenavListWindow(&list->listWindow);
+        return POKENAV_LT_INC_AND_PAUSE;
+    case 2:
+        InitListItems(&list->windowState, list);
+        return POKENAV_LT_INC_AND_PAUSE;
+    case 3:
+        if (IsPrintListItemsTaskActive())
+            return POKENAV_LT_PAUSE;
+
+        LoadListArrowGfx();
+        return POKENAV_LT_INC_AND_CONTINUE;
+    case 4:
+        CreateListArrowSprites(&list->windowState, list);
+        return POKENAV_LT_FINISH;
+    default:
+        return POKENAV_LT_FINISH;
+    }
+}
+#endif
+
+#if defined(POKENAV_LIST_INIT_BG)
+void InitPokenavListBg(struct PokenavList *list)
+{
+    u16 tileNum =
+        (list->listWindow.fillValue << 12)
+        | list->listWindow.tileOffset;
+
+    BgDmaFill(
+        list->listWindow.bg,
+        POKENAV_PIXEL_FILL(1),
+        list->listWindow.tileOffset,
+        1);
+    BgDmaFill(
+        list->listWindow.bg,
+        POKENAV_PIXEL_FILL(4),
+        list->listWindow.tileOffset + 1,
+        1);
+
+    SetBgTilemapBuffer(list->listWindow.bg, list->tilemapBuffer);
+
+    FillBgTilemapBufferRect_Palette0(
+        list->listWindow.bg,
+        tileNum,
+        0,
+        0,
+        32,
+        32);
+
+    ChangeBgY(list->listWindow.bg, 0, 0);
+    ChangeBgX(list->listWindow.bg, 0, 0);
+    ChangeBgY(
+        list->listWindow.bg,
+        list->listWindow.y << 11,
+        2);
+
+    CopyBgTilemapBufferToVram(list->listWindow.bg);
+}
+#endif
+
+#if defined(POKENAV_LIST_INIT_WINDOW)
+void InitPokenavListWindow(struct PokenavListMenuWindow *listWindow)
+{
+    FillWindowPixelBuffer(
+        listWindow->windowId,
+        POKENAV_PIXEL_FILL(1));
+    PutWindowTilemap(listWindow->windowId);
+    CopyWindowToVram(listWindow->windowId, POKENAV_COPYWIN_MAP);
+}
+#endif
+
+#if defined(POKENAV_LIST_INIT_ITEMS)
+void InitListItems(
+    const struct PokenavListWindowState *windowState,
+    struct PokenavList *list)
+{
+    s32 numToPrint =
+        windowState->listLength - windowState->windowTopIndex;
+
+    if (numToPrint > windowState->entriesOnscreen)
+        numToPrint = windowState->entriesOnscreen;
+
+    PrintListItems(
+        windowState->listPtr,
+        windowState->windowTopIndex,
+        numToPrint,
+        windowState->listItemSize,
+        0,
+        list);
+}
+#endif
+
+#if defined(POKENAV_LIST_PRINT_ITEMS)
+void PrintListItems(
+    void *listPtr,
+    u32 topIndex,
+    u32 numItems,
+    u32 itemSize,
+    u32 printStart,
+    struct PokenavList *list)
+{
+    if (numItems == 0)
+        return;
+
+    list->listPtr = listPtr + topIndex * itemSize;
+    list->itemSize = itemSize;
+    list->listWindow.numPrinted = 0;
+    list->listWindow.numToPrint = numItems;
+    list->printIndex = topIndex;
+    list->printStart = printStart;
+
+    CreateLoopedTask(LoopedTask_PrintListItems, 5);
+}
+#endif
+
+#if defined(POKENAV_LIST_IS_PRINT_ITEMS_TASK_ACTIVE)
+u32 IsPrintListItemsTaskActive(void)
+{
+    return FuncIsActiveLoopedTask(LoopedTask_PrintListItems);
+}
+#endif
+
+#if defined(POKENAV_LIST_LOOPED_TASK_PRINT_ITEMS)
+u32 LoopedTask_PrintListItems(s32 state)
+{
+    u32 row;
+    struct PokenavList *list =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+
+    switch (state)
+    {
+    case 0:
+        row =
+            (list->listWindow.unkA
+                + list->listWindow.numPrinted
+                + list->printStart)
+            & 0xF;
+
+        list->bufferItemFunc(list->listPtr, list->itemTextBuffer);
+
+        if (list->iconDrawFunc != NULL)
+        {
+            list->iconDrawFunc(
+                list->listWindow.windowId,
+                list->printIndex,
+                row);
+        }
+
+        /*
+         * JP baseline: fixed font 1, x=0, y=row*16+2.
+         */
+        AddTextPrinterParameterized(
+            list->listWindow.windowId,
+            POKENAV_FONT_NARROW,
+            list->itemTextBuffer,
+            0,
+            (row << 4) + 2,
+            POKENAV_TEXT_SKIP_DRAW,
+            NULL);
+
+        if (++list->listWindow.numPrinted
+            >= list->listWindow.numToPrint)
+        {
+            if (list->iconDrawFunc != NULL)
+            {
+                CopyWindowToVram(
+                    list->listWindow.windowId,
+                    POKENAV_COPYWIN_FULL);
+            }
+            else
+            {
+                CopyWindowToVram(
+                    list->listWindow.windowId,
+                    POKENAV_COPYWIN_GFX);
+            }
+
+            return POKENAV_LT_INC_AND_PAUSE;
+        }
+
+        list->listPtr += list->itemSize;
+        list->printIndex++;
+        return 3;
+
+    case 1:
+        if (IsDma3ManagerBusyWithBgCopy())
+            return POKENAV_LT_PAUSE;
+
+        return POKENAV_LT_FINISH;
+    }
+
+    return POKENAV_LT_FINISH;
 }
 #endif
