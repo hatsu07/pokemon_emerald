@@ -75,7 +75,7 @@ struct TrainerHillSaveCompat
     u8 receivedPrize : 1;
     u8 checkedFinalTime : 1;
     u8 spokeToOwner : 1;
-    u8 unusedBit3 : 1;
+    u8 hasLost : 1;
     u8 maybeECardScanDuringChallenge : 1;
     u8 eReaderOrDefaultMode : 1;
     u8 unusedBit6 : 1;
@@ -84,7 +84,9 @@ struct TrainerHillSaveCompat
 
 struct SaveBlock1TrainerHillCompat
 {
-    u8 pad0000[0x3D64];
+    u16 posX;
+    u16 posY;
+    u8 pad0004[0x3D60];
     struct TrainerHillSaveCompat trainerHill;
 };
 
@@ -310,4 +312,240 @@ void TrainerHillStartChallenge(void)
     gSaveBlock2Ptr->trainerFlags = 0;
     gBattleOutcome = 0;
     gSaveBlock1Ptr->trainerHill.receivedPrize = 0;
+}
+
+#define HILL_MAX_TIME 215999
+#define VAR_TRAINER_HILL_IS_ACTIVE 0x40D6
+#define TRAINER_HILL_ENTRANCE_LAYOUT 0x019E
+struct MapHeaderLayout16Compat { u8 pad00[0x12]; u16 layoutId16; };
+#define TRAINER_HILL_MAP_LAYOUT_ID16 (((struct MapHeaderLayout16Compat *)&gMapHeader)->layoutId16)
+
+#define STR_CONV_MODE_LEFT_ALIGN 0
+#define STR_CONV_MODE_RIGHT_ALIGN 1
+#define STR_CONV_MODE_LEADING_ZEROS 2
+
+extern u16 gSpecialVar_Result;
+extern u8 gStringVar1[];
+extern u8 gStringVar2[];
+extern u8 gStringVar3[];
+
+void ClearTrainerHillVBlankCounter(void);
+u8 AddBagItem(u16 itemId, u16 count);
+void CopyItemName(u16 itemId, u8 *dst);
+u8 *ConvertIntToDecimalStringN(u8 *dst, s32 value, u8 mode, u8 n);
+u16 VarGet(u16 id);
+u8 GetCurrentTrainerHillMapId(void);
+u16 TrainerHill_GetPrizeItemId(void);
+
+u32 GetTimerValue(u32 *src);
+void SetTimerValue(u32 *dst, u32 value);
+
+void GetOwnerState(void)
+{
+    ClearTrainerHillVBlankCounter();
+    gSpecialVar_Result = 0;
+
+    if (gSaveBlock1Ptr->trainerHill.spokeToOwner)
+        gSpecialVar_Result++;
+
+    if (gSaveBlock1Ptr->trainerHill.receivedPrize
+     && gSaveBlock1Ptr->trainerHill.checkedFinalTime)
+        gSpecialVar_Result++;
+
+    gSaveBlock1Ptr->trainerHill.spokeToOwner = 1;
+}
+
+void GiveChallengePrize(void)
+{
+    u16 itemId = TrainerHill_GetPrizeItemId();
+
+    if (sTrainerHillDataStruct->challenge.bytes[2] != TRAINER_HILL_FLOORS
+     || gSaveBlock1Ptr->trainerHill.receivedPrize)
+    {
+        gSpecialVar_Result = 2;
+    }
+    else if (AddBagItem(itemId, 1) == 1)
+    {
+        CopyItemName(itemId, gStringVar2);
+        gSaveBlock1Ptr->trainerHill.receivedPrize = 1;
+        gSaveBlock2Ptr->unk_EF9 = 0;
+        gSpecialVar_Result = 0;
+    }
+    else
+    {
+        gSpecialVar_Result = 1;
+    }
+}
+
+void CheckFinalTime(void)
+{
+    if (gSaveBlock1Ptr->trainerHill.checkedFinalTime)
+    {
+        gSpecialVar_Result = 2;
+    }
+    else if (GetTimerValue(&gSaveBlock1Ptr->trainerHill.bestTime)
+             > gSaveBlock1Ptr->trainerHill.timer)
+    {
+        SetTimerValue(
+            &gSaveBlock1Ptr->trainerHill.bestTime,
+            gSaveBlock1Ptr->trainerHill.timer);
+        gSpecialVar_Result = 0;
+    }
+    else
+    {
+        gSpecialVar_Result = 1;
+    }
+
+    gSaveBlock1Ptr->trainerHill.checkedFinalTime = 1;
+}
+
+void TrainerHillResumeTimer(void)
+{
+    if (!gSaveBlock1Ptr->trainerHill.spokeToOwner)
+    {
+        if (gSaveBlock1Ptr->trainerHill.timer >= HILL_MAX_TIME)
+            gSaveBlock1Ptr->trainerHill.timer = HILL_MAX_TIME;
+        else
+            SetTrainerHillVBlankCounter(&gSaveBlock1Ptr->trainerHill.timer);
+    }
+}
+
+void TrainerHillSetPlayerLost(void)
+{
+    gSaveBlock1Ptr->trainerHill.hasLost = 1;
+}
+
+void TrainerHillGetChallengeStatus(void)
+{
+    if (gSaveBlock1Ptr->trainerHill.hasLost)
+    {
+        gSaveBlock1Ptr->trainerHill.hasLost = 0;
+        gSpecialVar_Result = 0;
+    }
+    else if (gSaveBlock1Ptr->trainerHill.maybeECardScanDuringChallenge)
+    {
+        gSaveBlock1Ptr->trainerHill.maybeECardScanDuringChallenge = 0;
+        gSpecialVar_Result = 1;
+    }
+    else
+    {
+        gSpecialVar_Result = 2;
+    }
+}
+
+void BufferChallengeTime(void)
+{
+    s32 total;
+    s32 minutes;
+    s32 secondsWhole;
+    s32 secondsFraction;
+
+    total = gSaveBlock1Ptr->trainerHill.timer;
+    if (total >= HILL_MAX_TIME)
+        total = HILL_MAX_TIME;
+
+    minutes = total / (60 * 60);
+    total %= (60 * 60);
+    secondsWhole = total / 60;
+    total %= 60;
+    secondsFraction = (total * 168) / 100;
+
+    ConvertIntToDecimalStringN(
+        gStringVar1, minutes, STR_CONV_MODE_RIGHT_ALIGN, 2);
+    ConvertIntToDecimalStringN(
+        gStringVar2, secondsWhole, STR_CONV_MODE_RIGHT_ALIGN, 2);
+    ConvertIntToDecimalStringN(
+        gStringVar3, secondsFraction, STR_CONV_MODE_LEADING_ZEROS, 2);
+}
+
+void GetAllFloorsUsed(void)
+{
+    SetUpDataStruct();
+
+    if (sTrainerHillDataStruct->challenge.bytes[2] != TRAINER_HILL_FLOORS)
+    {
+        ConvertIntToDecimalStringN(
+            gStringVar1,
+            sTrainerHillDataStruct->challenge.bytes[2],
+            STR_CONV_MODE_LEFT_ALIGN,
+            1);
+        gSpecialVar_Result = 0;
+    }
+    else
+    {
+        gSpecialVar_Result = 1;
+    }
+
+    FreeDataStruct();
+}
+
+void GetInEReaderMode(void)
+{
+    SetUpDataStruct();
+
+    if (TRAINER_HILL_MAP_LAYOUT_ID16 == TRAINER_HILL_ENTRANCE_LAYOUT
+     && VarGet(VAR_TRAINER_HILL_IS_ACTIVE) == 0)
+    {
+        gSpecialVar_Result = 0;
+    }
+    else
+    {
+        if (gSaveBlock1Ptr->trainerHill.unk_3D6D
+                != sTrainerHillDataStruct->challenge.bytes[1]
+         || (!gSaveBlock1Ptr->trainerHill.eReaderOrDefaultMode
+             && ReadTrainerHillAndValidate() == 0))
+        {
+            gSaveBlock1Ptr->trainerHill.maybeECardScanDuringChallenge = 1;
+            gSpecialVar_Result = 1;
+
+            if (TRAINER_HILL_MAP_LAYOUT_ID16 == TRAINER_HILL_ENTRANCE_LAYOUT)
+            {
+                gSaveBlock1Ptr->posX = 9;
+                gSaveBlock1Ptr->posY = 6;
+            }
+        }
+        else
+        {
+            gSpecialVar_Result = 0;
+        }
+    }
+
+    FreeDataStruct();
+}
+
+u8 InTrainerHillChallenge(void)
+{
+    if (VarGet(VAR_TRAINER_HILL_IS_ACTIVE) == 0)
+        return 0;
+    else if (gSaveBlock1Ptr->trainerHill.spokeToOwner)
+        return 0;
+    else if (GetCurrentTrainerHillMapId() != 0)
+        return 1;
+    else
+        return 0;
+}
+
+void IsTrainerHillChallengeActive(void)
+{
+    if (!InTrainerHillChallenge())
+        gSpecialVar_Result = 0;
+    else
+        gSpecialVar_Result = 1;
+}
+
+void nullsub_129(void)
+{
+}
+
+void TrainerHill_ResetRunStateIfCourseChanged(void)
+{
+    if (gSaveBlock1Ptr->trainerHill.unk_3D6D
+        != sTrainerHillDataStruct->challenge.bytes[1])
+    {
+        gSaveBlock1Ptr->trainerHill.unk_3D6D =
+            sTrainerHillDataStruct->challenge.bytes[1];
+        SetTimerValue(&gSaveBlock1Ptr->trainerHill.bestTime, HILL_MAX_TIME);
+        gSaveBlock1Ptr->trainerHill.receivedPrize = 0;
+        gSaveBlock2Ptr->unk_EF9 = 0;
+    }
 }

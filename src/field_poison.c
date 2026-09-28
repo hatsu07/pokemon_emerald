@@ -52,12 +52,12 @@ extern u8 pokemon_ailments_get_primary(u32 status);
 extern u8 IsFieldMessageBoxHidden(void);
 extern u8 InBattlePyramid(void);
 extern u8 InBattlePike(void);
-extern u8 InTrainerHillChallenge(void);
 extern void ShowFieldMessage(const u8 *str);
 #include "script.h"
 extern void DestroyTask(u8 taskId);
 extern u8 CreateTask(void (*func)(u8), u8 priority);
 #include "script.h"
+#include "trainer_hill.h"
 extern void FldEffPoison_Start(void);
 
 bool32 IsMonValidSpecies(struct PokemonCompat *pokemon);

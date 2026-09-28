@@ -11,5 +11,6 @@ void InitTrainerHillBattleStruct(void);
 void FreeTrainerHillBattleStruct(void);
 void CopyTrainerHillTrainerText(unsigned char which, unsigned short localId);
 void TrainerHillStartChallenge(void);
+unsigned char InTrainerHillChallenge(void);
 
 #endif // GUARD_TRAINER_HILL_H
