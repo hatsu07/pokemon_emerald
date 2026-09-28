@@ -224,3 +224,514 @@ void MailboxMenu_Free(void)
 {
     Free(sMailboxList);
 }
+
+#define CONDITION_COUNT 5
+#define CONDITION_GRAPH_UPDATE_STEPS 10
+#define CONDITION_GRAPH_LOAD_MAX 4
+#define CONDITION_GRAPH_CENTER_X 0x9B
+#define CONDITION_GRAPH_CENTER_Y 0x5B
+#define CONDITION_GRAPH_TOP_Y 0x38
+#define CONDITION_GRAPH_BOTTOM_Y 0x79
+#define CONDITION_GRAPH_HEIGHT (CONDITION_GRAPH_BOTTOM_Y - CONDITION_GRAPH_TOP_Y + 1)
+
+#define GRAPH_COOL 0
+#define GRAPH_BEAUTY 1
+#define GRAPH_CUTE 2
+#define GRAPH_SMART 3
+#define GRAPH_TOUGH 4
+
+#define NUM_BACKGROUNDS 4
+#define REG_OFFSET_WIN0H 0x40
+#define REG_OFFSET_WIN1H 0x42
+#define REG_OFFSET_WIN0V 0x44
+#define REG_OFFSET_WIN1V 0x46
+#define REG_OFFSET_WININ 0x48
+#define REG_OFFSET_WINOUT 0x4A
+#define CONDITION_GRAPH_WININ 0x3F3F
+#define CONDITION_GRAPH_WINOUT_ALL 0x1F
+
+#define SHIFT_RIGHT_ADJUSTED(n, s) (((n) >> (s)) + (((n) >> ((s) - 1)) & 1))
+
+struct ConditionGraphPositionCompat
+{
+    u16 x;
+    u16 y;
+};
+
+struct ConditionGraphCompat
+{
+    u8 conditions[CONDITION_GRAPH_LOAD_MAX][CONDITION_COUNT];
+    struct ConditionGraphPositionCompat
+        savedPositions[CONDITION_GRAPH_LOAD_MAX][CONDITION_COUNT];
+    struct ConditionGraphPositionCompat
+        newPositions[CONDITION_GRAPH_UPDATE_STEPS][CONDITION_COUNT];
+    struct ConditionGraphPositionCompat
+        curPositions[CONDITION_COUNT];
+    u16 scanlineRight[CONDITION_GRAPH_HEIGHT][2];
+    u16 scanlineLeft[CONDITION_GRAPH_HEIGHT][2];
+    u16 bottom;
+    u16 updateCounter;
+    u8 needsDraw;
+    u8 scanlineResetState;
+    u8 pad356[2];
+};
+
+struct ScanlineEffectParamsCompat
+{
+    u32 word0;
+    u32 word1;
+    u32 word2;
+};
+
+typedef char ConditionGraphPositionCompatSize[
+    sizeof(struct ConditionGraphPositionCompat) == 4 ? 1 : -1];
+typedef char ConditionGraphCompatSize[
+    sizeof(struct ConditionGraphCompat) == 0x358 ? 1 : -1];
+typedef char ScanlineEffectParamsCompatSize[
+    sizeof(struct ScanlineEffectParamsCompat) == 12 ? 1 : -1];
+
+extern const struct ScanlineEffectParamsCompat sConditionGraphScanline;
+extern const u8 sConditionToLineLength[];
+extern const s16 gSineTable[256];
+extern u16 gScanlineEffectRegBuffers[2][0x3C0];
+
+extern void ScanlineEffect_Clear(void);
+extern void ScanlineEffect_SetParams(
+    struct ScanlineEffectParamsCompat params);
+extern void SetGpuReg(u8 regOffset, u16 value);
+
+static void ConditionGraph_CalcLine(
+    struct ConditionGraphCompat *graph,
+    u16 *scanline,
+    struct ConditionGraphPositionCompat *pos1,
+    struct ConditionGraphPositionCompat *pos2,
+    bool8 dir,
+    u16 *overflowScanline);
+static void ConditionGraph_CalcRightHalf(
+    struct ConditionGraphCompat *graph);
+static void ConditionGraph_CalcLeftHalf(
+    struct ConditionGraphCompat *graph);
+
+void ConditionGraph_Init(
+    struct ConditionGraphCompat *graph)
+{
+    u8 i, j;
+
+    for (j = 0; j < CONDITION_COUNT; j++)
+    {
+        for (i = 0; i < CONDITION_GRAPH_UPDATE_STEPS; i++)
+        {
+            graph->newPositions[i][j].x = 0;
+            graph->newPositions[i][j].y = 0;
+        }
+
+        for (i = 0; i < CONDITION_GRAPH_LOAD_MAX; i++)
+        {
+            graph->conditions[i][j] = 0;
+            graph->savedPositions[i][j].x = CONDITION_GRAPH_CENTER_X;
+            graph->savedPositions[i][j].y = CONDITION_GRAPH_CENTER_Y;
+        }
+
+        graph->curPositions[j].x = 0;
+        graph->curPositions[j].y = 0;
+    }
+
+    graph->needsDraw = 0;
+    graph->updateCounter = 0;
+}
+
+void ConditionGraph_SetNewPositions(
+    struct ConditionGraphCompat *graph,
+    struct ConditionGraphPositionCompat *old,
+    struct ConditionGraphPositionCompat *new)
+{
+    u16 i, j;
+    s32 coord, increment;
+
+    for (i = 0; i < CONDITION_COUNT; i++)
+    {
+        coord = old[i].x << 8;
+        increment = ((new[i].x - old[i].x) << 8) / CONDITION_GRAPH_UPDATE_STEPS;
+        for (j = 0; j < CONDITION_GRAPH_UPDATE_STEPS - 1; j++)
+        {
+            graph->newPositions[j][i].x = SHIFT_RIGHT_ADJUSTED(coord, 8);
+            coord += increment;
+        }
+        graph->newPositions[j][i].x = new[i].x;
+
+        coord = old[i].y << 8;
+        increment = ((new[i].y - old[i].y) << 8) / CONDITION_GRAPH_UPDATE_STEPS;
+        for (j = 0; j < CONDITION_GRAPH_UPDATE_STEPS - 1; j++)
+        {
+            graph->newPositions[j][i].y = SHIFT_RIGHT_ADJUSTED(coord, 8);
+            coord += increment;
+        }
+        graph->newPositions[j][i].y = new[i].y;
+    }
+
+    graph->updateCounter = 0;
+}
+
+bool8 ConditionGraph_TryUpdate(
+    struct ConditionGraphCompat *graph)
+{
+    if (graph->updateCounter < CONDITION_GRAPH_UPDATE_STEPS)
+    {
+        ConditionGraph_Update(graph);
+        return (++graph->updateCounter != CONDITION_GRAPH_UPDATE_STEPS);
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+void ConditionGraph_InitResetScanline(
+    struct ConditionGraphCompat *graph)
+{
+    graph->scanlineResetState = 0;
+}
+
+bool8 ConditionGraph_ResetScanline(
+    struct ConditionGraphCompat *graph)
+{
+    struct ScanlineEffectParamsCompat params;
+
+    switch (graph->scanlineResetState)
+    {
+    case 0:
+        ScanlineEffect_Clear();
+        graph->scanlineResetState++;
+        return 1;
+    case 1:
+        params = sConditionGraphScanline;
+        ScanlineEffect_SetParams(params);
+        graph->scanlineResetState++;
+        return 0;
+    default:
+        return 0;
+    }
+}
+
+void ConditionGraph_Draw(
+    struct ConditionGraphCompat *graph)
+{
+    u16 i;
+
+    if (!graph->needsDraw)
+        return;
+
+    ConditionGraph_CalcRightHalf(graph);
+    ConditionGraph_CalcLeftHalf(graph);
+
+    for (i = 0; i < CONDITION_GRAPH_HEIGHT; i++)
+    {
+        gScanlineEffectRegBuffers[1][(i + CONDITION_GRAPH_TOP_Y - 1) * 2] =
+        gScanlineEffectRegBuffers[0][(i + CONDITION_GRAPH_TOP_Y - 1) * 2] =
+            (graph->scanlineRight[i][0] << 8) | graph->scanlineRight[i][1];
+
+        gScanlineEffectRegBuffers[1][(i + CONDITION_GRAPH_TOP_Y - 1) * 2 + 1] =
+        gScanlineEffectRegBuffers[0][(i + CONDITION_GRAPH_TOP_Y - 1) * 2 + 1] =
+            (graph->scanlineLeft[i][0] << 8) | graph->scanlineLeft[i][1];
+    }
+
+    graph->needsDraw = 0;
+}
+
+void ConditionGraph_InitWindow(u8 bg)
+{
+    u32 flags;
+
+    if (bg >= NUM_BACKGROUNDS)
+        bg = 0;
+
+    flags = CONDITION_GRAPH_WINOUT_ALL & ~(1 << bg);
+
+    SetGpuReg(REG_OFFSET_WIN0H, 0x00F0);
+    SetGpuReg(REG_OFFSET_WIN1H, CONDITION_GRAPH_CENTER_X);
+    SetGpuReg(REG_OFFSET_WIN0V, 0x3879);
+    SetGpuReg(REG_OFFSET_WIN1V, 0x3879);
+    SetGpuReg(REG_OFFSET_WININ, CONDITION_GRAPH_WININ);
+    SetGpuReg(REG_OFFSET_WINOUT, flags);
+}
+
+void ConditionGraph_Update(
+    struct ConditionGraphCompat *graph)
+{
+    u16 i;
+
+    for (i = 0; i < CONDITION_COUNT; i++)
+        graph->curPositions[i] = graph->newPositions[graph->updateCounter][i];
+
+    graph->needsDraw = 1;
+}
+
+static void ConditionGraph_CalcLine(
+    struct ConditionGraphCompat *graph,
+    u16 *scanline,
+    struct ConditionGraphPositionCompat *pos1,
+    struct ConditionGraphPositionCompat *pos2,
+    bool8 dir,
+    u16 *overflowScanline)
+{
+    u16 i, height, top, bottom, x2;
+    u16 *ptr;
+    s32 x, xIncrement = 0;
+
+    if (pos1->y < pos2->y)
+    {
+        top = pos1->y;
+        bottom = pos2->y;
+        x = pos1->x << 10;
+        x2 = pos2->x;
+        height = bottom - top;
+        if (height != 0)
+            xIncrement = ((x2 - pos1->x) << 10) / height;
+    }
+    else
+    {
+        bottom = pos1->y;
+        top = pos2->y;
+        x = pos2->x << 10;
+        x2 = pos1->x;
+        height = bottom - top;
+        if (height != 0)
+            xIncrement = ((x2 - pos2->x) << 10) / height;
+    }
+
+    height++;
+    if (overflowScanline == 0)
+    {
+        scanline += (top - CONDITION_GRAPH_TOP_Y) * 2;
+        for (i = 0; i < height; i++)
+        {
+            scanline[dir] = SHIFT_RIGHT_ADJUSTED(x, 10) + dir;
+            x += xIncrement;
+            scanline += 2;
+        }
+
+        ptr = scanline - 2;
+    }
+    else if (xIncrement > 0)
+    {
+        overflowScanline += (top - CONDITION_GRAPH_TOP_Y) * 2;
+
+        for (i = 0;
+             i < height;
+             overflowScanline[dir] = SHIFT_RIGHT_ADJUSTED(x, 10) + dir,
+             x += xIncrement,
+             overflowScanline += 2,
+             i++)
+        {
+            if (x >= (CONDITION_GRAPH_CENTER_X << 10))
+                break;
+        }
+
+        graph->bottom = top + i;
+        scanline += (graph->bottom - CONDITION_GRAPH_TOP_Y) * 2;
+        for (; i < height; i++)
+        {
+            scanline[dir] = SHIFT_RIGHT_ADJUSTED(x, 10) + dir;
+            x += xIncrement;
+            scanline += 2;
+        }
+
+        ptr = scanline - 2;
+    }
+    else if (xIncrement < 0)
+    {
+        scanline += (top - CONDITION_GRAPH_TOP_Y) * 2;
+        for (i = 0; i < height; i++)
+        {
+            scanline[dir] = SHIFT_RIGHT_ADJUSTED(x, 10) + dir;
+            if (x < (CONDITION_GRAPH_CENTER_X << 10))
+            {
+                scanline[dir] = CONDITION_GRAPH_CENTER_X;
+                break;
+            }
+            x += xIncrement;
+            scanline += 2;
+        }
+
+        graph->bottom = top + i;
+        overflowScanline += (graph->bottom - CONDITION_GRAPH_TOP_Y) * 2;
+        for (; i < height; i++)
+        {
+            overflowScanline[dir] = SHIFT_RIGHT_ADJUSTED(x, 10) + dir;
+            x += xIncrement;
+            overflowScanline += 2;
+        }
+
+        ptr = overflowScanline - 2;
+    }
+    else
+    {
+        graph->bottom = top;
+        scanline += (top - CONDITION_GRAPH_TOP_Y) * 2;
+        overflowScanline += (top - CONDITION_GRAPH_TOP_Y) * 2;
+        scanline[1] = pos1->x + 1;
+        overflowScanline[0] = pos2->x;
+        overflowScanline[1] = CONDITION_GRAPH_CENTER_X;
+        return;
+    }
+
+    ptr[dir] = dir + x2;
+}
+
+static void ConditionGraph_CalcRightHalf(
+    struct ConditionGraphCompat *graph)
+{
+    u16 i, y, bottom;
+
+    if (graph->curPositions[GRAPH_COOL].y < graph->curPositions[GRAPH_BEAUTY].y)
+    {
+        y = graph->curPositions[GRAPH_COOL].y;
+        ConditionGraph_CalcLine(
+            graph,
+            graph->scanlineRight[0],
+            &graph->curPositions[GRAPH_COOL],
+            &graph->curPositions[GRAPH_BEAUTY],
+            1,
+            0);
+    }
+    else
+    {
+        y = graph->curPositions[GRAPH_BEAUTY].y;
+        ConditionGraph_CalcLine(
+            graph,
+            graph->scanlineRight[0],
+            &graph->curPositions[GRAPH_BEAUTY],
+            &graph->curPositions[GRAPH_COOL],
+            0,
+            0);
+    }
+
+    ConditionGraph_CalcLine(
+        graph,
+        graph->scanlineRight[0],
+        &graph->curPositions[GRAPH_BEAUTY],
+        &graph->curPositions[GRAPH_CUTE],
+        1,
+        0);
+
+    i = (graph->curPositions[GRAPH_CUTE].y <= graph->curPositions[GRAPH_SMART].y);
+    ConditionGraph_CalcLine(
+        graph,
+        graph->scanlineRight[0],
+        &graph->curPositions[GRAPH_CUTE],
+        &graph->curPositions[GRAPH_SMART],
+        i,
+        graph->scanlineLeft[0]);
+
+    for (i = CONDITION_GRAPH_TOP_Y; i < y; i++)
+    {
+        graph->scanlineRight[i - CONDITION_GRAPH_TOP_Y][0] = 0;
+        graph->scanlineRight[i - CONDITION_GRAPH_TOP_Y][1] = 0;
+    }
+
+    for (i = graph->curPositions[GRAPH_COOL].y; i <= graph->bottom; i++)
+        graph->scanlineRight[i - CONDITION_GRAPH_TOP_Y][0] = CONDITION_GRAPH_CENTER_X;
+
+    bottom =
+        graph->curPositions[GRAPH_CUTE].y > graph->bottom
+        ? graph->curPositions[GRAPH_CUTE].y
+        : graph->bottom;
+    for (i = bottom + 1; i <= CONDITION_GRAPH_BOTTOM_Y; i++)
+    {
+        graph->scanlineRight[i - CONDITION_GRAPH_TOP_Y][0] = 0;
+        graph->scanlineRight[i - CONDITION_GRAPH_TOP_Y][1] = 0;
+    }
+}
+
+static void ConditionGraph_CalcLeftHalf(
+    struct ConditionGraphCompat *graph)
+{
+    u16 i, y, bottom;
+
+    if (graph->curPositions[GRAPH_COOL].y < graph->curPositions[GRAPH_TOUGH].y)
+    {
+        y = graph->curPositions[GRAPH_COOL].y;
+        ConditionGraph_CalcLine(
+            graph,
+            graph->scanlineLeft[0],
+            &graph->curPositions[GRAPH_COOL],
+            &graph->curPositions[GRAPH_TOUGH],
+            0,
+            0);
+    }
+    else
+    {
+        y = graph->curPositions[GRAPH_TOUGH].y;
+        ConditionGraph_CalcLine(
+            graph,
+            graph->scanlineLeft[0],
+            &graph->curPositions[GRAPH_TOUGH],
+            &graph->curPositions[GRAPH_COOL],
+            1,
+            0);
+    }
+
+    ConditionGraph_CalcLine(
+        graph,
+        graph->scanlineLeft[0],
+        &graph->curPositions[GRAPH_TOUGH],
+        &graph->curPositions[GRAPH_SMART],
+        0,
+        0);
+
+    for (i = CONDITION_GRAPH_TOP_Y; i < y; i++)
+    {
+        graph->scanlineLeft[i - CONDITION_GRAPH_TOP_Y][0] = 0;
+        graph->scanlineLeft[i - CONDITION_GRAPH_TOP_Y][1] = 0;
+    }
+
+    for (i = graph->curPositions[GRAPH_COOL].y; i <= graph->bottom; i++)
+        graph->scanlineLeft[i - CONDITION_GRAPH_TOP_Y][1] = CONDITION_GRAPH_CENTER_X;
+
+    bottom =
+        graph->curPositions[GRAPH_SMART].y + 1 > graph->bottom
+        ? graph->curPositions[GRAPH_SMART].y + 1
+        : graph->bottom;
+    for (i = bottom; i <= CONDITION_GRAPH_BOTTOM_Y; i++)
+    {
+        graph->scanlineLeft[i - CONDITION_GRAPH_TOP_Y][0] = 0;
+        graph->scanlineLeft[i - CONDITION_GRAPH_TOP_Y][1] = 0;
+    }
+}
+
+void ConditionGraph_CalcPositions(
+    u8 *conditions,
+    struct ConditionGraphPositionCompat *positions)
+{
+    u8 lineLength, sinIdx;
+    s8 posIdx;
+    u16 i;
+
+    lineLength = sConditionToLineLength[*(conditions++)];
+    positions[GRAPH_COOL].x = CONDITION_GRAPH_CENTER_X;
+    positions[GRAPH_COOL].y = CONDITION_GRAPH_CENTER_Y - lineLength;
+
+    sinIdx = 64;
+    posIdx = GRAPH_COOL;
+    for (i = 1; i < CONDITION_COUNT; i++)
+    {
+        sinIdx += 51;
+        if (--posIdx < 0)
+            posIdx = CONDITION_COUNT - 1;
+
+        if (posIdx == GRAPH_CUTE)
+            sinIdx++;
+
+        lineLength = sConditionToLineLength[*(conditions++)];
+        positions[posIdx].x =
+            CONDITION_GRAPH_CENTER_X
+            + ((lineLength * gSineTable[64 + sinIdx]) >> 8);
+        positions[posIdx].y =
+            CONDITION_GRAPH_CENTER_Y
+            - ((lineLength * gSineTable[sinIdx]) >> 8);
+
+        if (posIdx <= GRAPH_CUTE
+            && (lineLength != 32 || posIdx != GRAPH_CUTE))
+            positions[posIdx].x++;
+    }
+}

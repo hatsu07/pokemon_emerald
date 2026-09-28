@@ -116,14 +116,14 @@ sWindowTemplates_MailboxMenu: @ 0x085F7AF4
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x0100, 0x0801, 0x0F02, 0x0008, 0x1500, 0x0801, 0x0F12, 0x0018
 	.2byte 0x0100, 0x0B01, 0x0F08, 0x0018
-	@ pret/pokeemerald-jp direct xref for 0x085F7B0C: menu_specialized.s: ConditionGraph_ResetScanline
+	@ direct xref for 0x085F7B0C: src/menu_specialized.c: ConditionGraph_ResetScanline
 	.globl sConditionGraphScanline
 sConditionGraphScanline: @ 0x085F7B0C
 	@ analyzed canonical ROM range 0x085F7B0C-0x085F7B17
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0040, 0x0400, 0x0001, 0xA660, 0x0001, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x085F7B18: menu_specialized.s: ConditionGraph_CalcPositions
+	@ direct xref for 0x085F7B18: src/menu_specialized.c: ConditionGraph_CalcPositions
 	.globl sConditionToLineLength
 sConditionToLineLength: @ 0x085F7B18
 	@ analyzed canonical ROM range 0x085F7B18-0x085F7C17

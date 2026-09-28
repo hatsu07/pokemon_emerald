@@ -14,4 +14,29 @@ void MailboxMenu_MoveCursorFunc(s32 itemIndex, bool8 onInit, void *list);
 void MailboxMenu_AddScrollArrows(struct MailboxPageCompat *page);
 void MailboxMenu_Free(void);
 
+
+struct ConditionGraphCompat;
+struct ConditionGraphPositionCompat;
+
+void ConditionGraph_Init(
+    struct ConditionGraphCompat *graph);
+void ConditionGraph_SetNewPositions(
+    struct ConditionGraphCompat *graph,
+    struct ConditionGraphPositionCompat *old,
+    struct ConditionGraphPositionCompat *new);
+bool8 ConditionGraph_TryUpdate(
+    struct ConditionGraphCompat *graph);
+void ConditionGraph_InitResetScanline(
+    struct ConditionGraphCompat *graph);
+bool8 ConditionGraph_ResetScanline(
+    struct ConditionGraphCompat *graph);
+void ConditionGraph_Draw(
+    struct ConditionGraphCompat *graph);
+void ConditionGraph_InitWindow(u8 bg);
+void ConditionGraph_Update(
+    struct ConditionGraphCompat *graph);
+void ConditionGraph_CalcPositions(
+    u8 *conditions,
+    struct ConditionGraphPositionCompat *positions);
+
 #endif
