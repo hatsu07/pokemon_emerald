@@ -1037,3 +1037,407 @@ void MoveRelearnerCreateYesNoMenu(void)
         &sMoveRelearnerYesNoMenuTemplate,
         FONT_NORMAL, 1, 0x0E);
 }
+
+#define CONDITION_MENU_PARTY_BOX_ID 14
+#define CONDITION_MENU_NAME_MIN_WIDTH 5
+#define CONDITION_MENU_NAME_BUFFER_COUNT 12
+#define CONDITION_MENU_BOX_NAME_LENGTH 8
+
+#define MON_DATA_PERSONALITY_COMPAT 0
+#define MON_DATA_OT_ID_COMPAT 1
+#define MON_DATA_NICKNAME_COMPAT 2
+#define MON_DATA_OT_NAME_COMPAT 7
+#define MON_DATA_SPECIES_COMPAT 0x0B
+#define MON_DATA_COOL_COMPAT 0x16
+#define MON_DATA_BEAUTY_COMPAT 0x17
+#define MON_DATA_CUTE_COMPAT 0x18
+#define MON_DATA_SMART_COMPAT 0x21
+#define MON_DATA_IS_EGG_COMPAT 0x2D
+#define MON_DATA_TOUGH_COMPAT 0x2F
+#define MON_DATA_SHEEN_COMPAT 0x30
+#define MON_DATA_LEVEL_COMPAT 0x38
+#define MON_DATA_SPECIES_OR_EGG_COMPAT 0x41
+
+#define SPECIES_NIDORAN_F_COMPAT 0x1D
+#define SPECIES_NIDORAN_M_COMPAT 0x20
+
+#define MON_MALE_COMPAT 0
+#define MON_FEMALE_COMPAT 0xFE
+#define MON_GENDERLESS_COMPAT 0xFF
+
+#define GET_NUM_CONDITION_SPARKLES_COMPAT(sheen) \
+    ((sheen) != 0xFF ? (sheen) / 29 : 9)
+
+#define TEXT_EOS_COMPAT 0xFF
+#define TEXT_SPACE_COMPAT 0x00
+#define TEXT_EXT_CTRL_COMPAT 0xFC
+#define TEXT_CTRL_COLOR_COMPAT 1
+#define TEXT_CTRL_SHADOW_COMPAT 3
+#define TEXT_CTRL_COLOR_HIGHLIGHT_SHADOW_COMPAT 4
+#define TEXT_COLOR_RED_COMPAT 4
+#define TEXT_COLOR_LIGHT_RED_COMPAT 5
+#define TEXT_COLOR_GREEN_COMPAT 6
+#define TEXT_COLOR_LIGHT_GREEN_COMPAT 7
+#define TEXT_COLOR_BLUE_COMPAT 8
+#define TEXT_COLOR_TRANSPARENT_COMPAT 0
+#define TEXT_COLOR_LIGHT_BLUE_COMPAT 9
+#define TEXT_CHAR_MALE_COMPAT 0xB5
+#define TEXT_CHAR_FEMALE_COMPAT 0xB6
+#define TEXT_CHAR_SLASH_COMPAT 0xBA
+#define TEXT_CHAR_EXTRA_SYMBOL_COMPAT 0xF9
+#define TEXT_CHAR_LV2_COMPAT 5
+
+struct PokemonCompat
+{
+    u8 raw[0x64];
+};
+
+struct CompressedSpriteSheetCompat
+{
+    const void *data;
+    u16 size;
+    u16 tag;
+};
+
+typedef char PokemonCompatSize[
+    sizeof(struct PokemonCompat) == 0x64 ? 1 : -1];
+typedef char CompressedSpriteSheetCompatSize[
+    sizeof(struct CompressedSpriteSheetCompat) == 8 ? 1 : -1];
+
+extern struct PokemonCompat gPlayerParty[];
+extern const u8 gEasyChatWord_Egg_Copy1[];
+extern const u8 gSpeciesNames[][6];
+extern const u8 gText_InParty[];
+extern const struct CompressedSpriteSheetCompat gMonFrontPicTable[];
+
+extern u32 GetMonData(
+    struct PokemonCompat *mon, s32 field, ...);
+extern u32 GetAndCopyBoxMonDataAt(
+    u8 boxId, u8 monId, s32 field, u8 *dst);
+extern u32 GetBoxMonDataAt(
+    u8 boxId, u8 monId, s32 field);
+extern void *GetBoxedMonPtr(u8 boxId, u8 monId);
+extern u8 GetMonGender(struct PokemonCompat *mon);
+extern u8 GetBoxMonGender(void *boxMon);
+extern u8 GetLevelFromBoxMonExp(void *boxMon);
+extern u8 *StringCopyPadded(
+    u8 *dst, const u8 *src, u8 pad, u16 length);
+extern void StringGetEnd10(u8 *str);
+extern s32 StringCompare(const u8 *str1, const u8 *str2);
+extern u8 *GetBoxNamePtr(u8 boxId);
+extern void LoadSpecialPokePic(
+    const struct CompressedSpriteSheetCompat *src,
+    void *dest, u16 species, u32 personality,
+    bool8 isFrontPic);
+extern const void *GetMonSpritePalFromSpeciesAndPersonality(
+    u16 species, u32 trainerId, u32 personality);
+extern void LZ77UnCompWram(const void *src, void *dest);
+
+u32 GetBoxOrPartyMonData(
+    u16 boxId, u16 monId, s32 field, u8 *dst)
+{
+    u32 ret;
+
+    if (boxId == CONDITION_MENU_PARTY_BOX_ID)
+    {
+        if (field == MON_DATA_NICKNAME_COMPAT
+            || field == MON_DATA_OT_NAME_COMPAT)
+        {
+            ret = GetMonData(
+                &gPlayerParty[monId], field, dst);
+        }
+        else
+        {
+            ret = GetMonData(
+                &gPlayerParty[monId], field);
+        }
+    }
+    else
+    {
+        if (field == MON_DATA_NICKNAME_COMPAT
+            || field == MON_DATA_OT_NAME_COMPAT)
+        {
+            ret = GetAndCopyBoxMonDataAt(
+                boxId, monId, field, dst);
+        }
+        else
+        {
+            ret = GetBoxMonDataAt(
+                boxId, monId, field);
+        }
+    }
+
+    return ret;
+}
+
+static u8 *GetConditionMenuMonString(
+    u8 *dst, u16 boxId, u16 monId)
+{
+    u16 box, mon, species, level, gender, i;
+    void *boxMon;
+    u8 *str;
+
+    box = boxId;
+    mon = monId;
+
+    *(dst++) = TEXT_EXT_CTRL_COMPAT;
+    *(dst++) = TEXT_CTRL_COLOR_HIGHLIGHT_SHADOW_COMPAT;
+    *(dst++) = TEXT_COLOR_BLUE_COMPAT;
+    *(dst++) = TEXT_COLOR_TRANSPARENT_COMPAT;
+    *(dst++) = TEXT_COLOR_LIGHT_BLUE_COMPAT;
+
+    if (GetBoxOrPartyMonData(
+            box, mon, MON_DATA_IS_EGG_COMPAT, 0))
+    {
+        return StringCopyPadded(
+            dst, gEasyChatWord_Egg_Copy1,
+            TEXT_SPACE_COMPAT, CONDITION_MENU_NAME_BUFFER_COUNT);
+    }
+
+    GetBoxOrPartyMonData(
+        box, mon, MON_DATA_NICKNAME_COMPAT, dst);
+    StringGetEnd10(dst);
+    species = GetBoxOrPartyMonData(
+        box, mon, MON_DATA_SPECIES_COMPAT, 0);
+
+    if (box == CONDITION_MENU_PARTY_BOX_ID)
+    {
+        level = GetMonData(
+            &gPlayerParty[mon],
+            MON_DATA_LEVEL_COMPAT);
+        gender = GetMonGender(
+            &gPlayerParty[mon]);
+    }
+    else
+    {
+        boxMon = GetBoxedMonPtr(box, mon);
+        gender = GetBoxMonGender(boxMon);
+        level = GetLevelFromBoxMonExp(boxMon);
+    }
+
+    if ((species == SPECIES_NIDORAN_F_COMPAT
+         || species == SPECIES_NIDORAN_M_COMPAT)
+        && !StringCompare(dst, gSpeciesNames[species]))
+    {
+        gender = MON_GENDERLESS_COMPAT;
+    }
+
+    str = dst;
+    i = 0;
+    while (*str != TEXT_EOS_COMPAT)
+    {
+        str++;
+        i++;
+    }
+
+    while (i++ < CONDITION_MENU_NAME_MIN_WIDTH)
+        *(str++) = TEXT_SPACE_COMPAT;
+
+    *(str++) = TEXT_SPACE_COMPAT;
+
+    switch (gender)
+    {
+    default:
+        *(str++) = TEXT_SPACE_COMPAT;
+        break;
+    case MON_MALE_COMPAT:
+        *(str++) = TEXT_EXT_CTRL_COMPAT;
+        *(str++) = TEXT_CTRL_COLOR_COMPAT;
+        *(str++) = TEXT_COLOR_RED_COMPAT;
+        *(str++) = TEXT_EXT_CTRL_COMPAT;
+        *(str++) = TEXT_CTRL_SHADOW_COMPAT;
+        *(str++) = TEXT_COLOR_LIGHT_RED_COMPAT;
+        *(str++) = TEXT_CHAR_MALE_COMPAT;
+        break;
+    case MON_FEMALE_COMPAT:
+        *(str++) = TEXT_EXT_CTRL_COMPAT;
+        *(str++) = TEXT_CTRL_COLOR_COMPAT;
+        *(str++) = TEXT_COLOR_GREEN_COMPAT;
+        *(str++) = TEXT_EXT_CTRL_COMPAT;
+        *(str++) = TEXT_CTRL_SHADOW_COMPAT;
+        *(str++) = TEXT_COLOR_LIGHT_GREEN_COMPAT;
+        *(str++) = TEXT_CHAR_FEMALE_COMPAT;
+        break;
+    }
+
+    *(str++) = TEXT_EXT_CTRL_COMPAT;
+    *(str++) = TEXT_CTRL_COLOR_HIGHLIGHT_SHADOW_COMPAT;
+    *(str++) = TEXT_COLOR_BLUE_COMPAT;
+    *(str++) = TEXT_COLOR_TRANSPARENT_COMPAT;
+    *(str++) = TEXT_COLOR_LIGHT_BLUE_COMPAT;
+    *(str++) = TEXT_CHAR_SLASH_COMPAT;
+    *(str++) = TEXT_CHAR_EXTRA_SYMBOL_COMPAT;
+    *(str++) = TEXT_CHAR_LV2_COMPAT;
+
+    str = ConvertIntToDecimalStringN(
+        str, level, 0, 3);
+    *(str++) = TEXT_SPACE_COMPAT;
+    *str = TEXT_EOS_COMPAT;
+
+    return str;
+}
+
+static u8 *BufferConditionMenuSpacedStringN(
+    u8 *dst, const u8 *src, s16 n)
+{
+    while (*src != TEXT_EOS_COMPAT)
+    {
+        *(dst++) = *(src++);
+        n--;
+    }
+
+    while (n-- > 0)
+        *(dst++) = TEXT_SPACE_COMPAT;
+
+    *dst = TEXT_EOS_COMPAT;
+    return dst;
+}
+
+void GetConditionMenuMonNameAndLocString(
+    u8 *locationDst, u8 *nameDst,
+    u16 boxId, u16 monId, u16 partyId,
+    u16 numMons, bool8 excludesCancel)
+{
+    u16 i;
+    u16 box = boxId;
+    u16 mon = monId;
+
+    if (!excludesCancel)
+        numMons--;
+
+    if (partyId != numMons)
+    {
+        GetConditionMenuMonString(
+            nameDst, box, mon);
+
+        locationDst[0] = TEXT_EXT_CTRL_COMPAT;
+        locationDst[1] =
+            TEXT_CTRL_COLOR_HIGHLIGHT_SHADOW_COMPAT;
+        locationDst[2] = TEXT_COLOR_BLUE_COMPAT;
+        locationDst[3] = TEXT_COLOR_TRANSPARENT_COMPAT;
+        locationDst[4] = TEXT_COLOR_LIGHT_BLUE_COMPAT;
+
+        if (box == CONDITION_MENU_PARTY_BOX_ID)
+        {
+            BufferConditionMenuSpacedStringN(
+                &locationDst[5],
+                gText_InParty,
+                CONDITION_MENU_BOX_NAME_LENGTH);
+        }
+        else
+        {
+            BufferConditionMenuSpacedStringN(
+                &locationDst[5],
+                GetBoxNamePtr(box),
+                CONDITION_MENU_BOX_NAME_LENGTH);
+        }
+    }
+    else
+    {
+        for (i = 0;
+             i < CONDITION_MENU_NAME_BUFFER_COUNT;
+             i++)
+        {
+            nameDst[i] = TEXT_SPACE_COMPAT;
+        }
+        nameDst[i] = TEXT_EOS_COMPAT;
+
+        for (i = 0;
+             i < CONDITION_MENU_BOX_NAME_LENGTH;
+             i++)
+        {
+            locationDst[i] = TEXT_SPACE_COMPAT;
+        }
+        locationDst[i] = TEXT_EOS_COMPAT;
+    }
+}
+
+void GetConditionMenuMonConditions(
+    struct ConditionGraphCompat *graph,
+    u8 *numSparkles,
+    u16 boxId, u16 monId, u16 partyId,
+    u16 id, u16 numMons, bool8 excludesCancel)
+{
+    u16 i;
+
+    if (!excludesCancel)
+        numMons--;
+
+    if (partyId != numMons)
+    {
+        graph->conditions[id][0] =
+            GetBoxOrPartyMonData(
+                boxId, monId,
+                MON_DATA_COOL_COMPAT, 0);
+        graph->conditions[id][1] =
+            GetBoxOrPartyMonData(
+                boxId, monId,
+                MON_DATA_TOUGH_COMPAT, 0);
+        graph->conditions[id][2] =
+            GetBoxOrPartyMonData(
+                boxId, monId,
+                MON_DATA_SMART_COMPAT, 0);
+        graph->conditions[id][3] =
+            GetBoxOrPartyMonData(
+                boxId, monId,
+                MON_DATA_CUTE_COMPAT, 0);
+        graph->conditions[id][4] =
+            GetBoxOrPartyMonData(
+                boxId, monId,
+                MON_DATA_BEAUTY_COMPAT, 0);
+
+        numSparkles[id] =
+            GET_NUM_CONDITION_SPARKLES_COMPAT(
+                GetBoxOrPartyMonData(
+                    boxId, monId,
+                    MON_DATA_SHEEN_COMPAT, 0));
+
+        ConditionGraph_CalcPositions(
+            graph->conditions[id],
+            graph->savedPositions[id]);
+    }
+    else
+    {
+        for (i = 0; i < CONDITION_COUNT; i++)
+        {
+            graph->conditions[id][i] = 0;
+            graph->savedPositions[id][i].x =
+                CONDITION_GRAPH_CENTER_X;
+            graph->savedPositions[id][i].y =
+                CONDITION_GRAPH_CENTER_Y;
+        }
+    }
+}
+
+void GetConditionMenuMonGfx(
+    void *tilesDst, void *palDst,
+    u16 boxId, u16 monId, u16 partyId,
+    u16 numMons, bool8 excludesCancel)
+{
+    if (!excludesCancel)
+        numMons--;
+
+    if (partyId != numMons)
+    {
+        u16 species =
+            GetBoxOrPartyMonData(
+                boxId, monId,
+                MON_DATA_SPECIES_OR_EGG_COMPAT, 0);
+        u32 trainerId =
+            GetBoxOrPartyMonData(
+                boxId, monId,
+                MON_DATA_OT_ID_COMPAT, 0);
+        u32 personality =
+            GetBoxOrPartyMonData(
+                boxId, monId,
+                MON_DATA_PERSONALITY_COMPAT, 0);
+
+        LoadSpecialPokePic(
+            &gMonFrontPicTable[species],
+            tilesDst, species, personality, 1);
+        LZ77UnCompWram(
+            GetMonSpritePalFromSpeciesAndPersonality(
+                species, trainerId, personality),
+            palDst);
+    }
+}
