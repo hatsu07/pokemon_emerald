@@ -66,6 +66,13 @@ extern void ShowLeftHeaderGfx(u32 index, bool8 arg1, bool8 arg2);
 extern void PokenavFadeScreen(u32 fadeType);
 extern void PlaySE(u16 songNum);
 extern bool8 IsDma3ManagerBusyWithBgCopy(void);
+extern u32 IsDma3ManagerBusyWithBgCopy1(struct Pokenav_MatchCallGfx *gfx);
+extern void UpdateWindowsReturnToTrainerList(struct Pokenav_MatchCallGfx *gfx);
+extern void UpdateCursorGfxPos(struct Pokenav_MatchCallGfx *gfx, s32 top);
+extern u16 GetMatchCallOptionCursorPos(void);
+extern u32 ShowOptionsCursor(struct Pokenav_MatchCallGfx *gfx);
+extern void PrintMatchCallSelectionOptions(struct Pokenav_MatchCallGfx *gfx);
+extern void PrintHelpBarText(u32 index);
 extern u32 IsDma3ManagerBusyWithBgCopy_(void);
 extern u32 AreLeftHeaderSpritesMoving(void);
 
@@ -403,6 +410,64 @@ u32 MatchCallListPageUp(s32 state)
     }
 
 finish4:
+    return 4;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_OPTION_SELECTION_CORE)
+u32 SelectMatchCallEntry(s32 state)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        PlaySE(5);
+        PrintMatchCallSelectionOptions(gfx);
+        PrintHelpBarText(7);
+        return 0;
+
+    case 1:
+        if (ShowOptionsCursor(gfx))
+            return 2;
+        break;
+    }
+
+    return 4;
+}
+
+u32 MoveMatchCallOptionsCursor(s32 state)
+{
+    struct Pokenav_MatchCallGfx *gfx;
+    u16 cursorPos;
+
+    PlaySE(5);
+    gfx = GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+    cursorPos = GetMatchCallOptionCursorPos();
+    UpdateCursorGfxPos(gfx, cursorPos);
+    return 4;
+}
+
+u32 CancelMatchCallSelection(s32 state)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        PlaySE(5);
+        UpdateWindowsReturnToTrainerList(gfx);
+        PrintHelpBarText(6);
+        return 0;
+
+    case 1:
+        if (IsDma3ManagerBusyWithBgCopy1(gfx))
+            return 2;
+        break;
+    }
+
     return 4;
 }
 #endif

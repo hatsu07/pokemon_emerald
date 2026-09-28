@@ -4068,6 +4068,13 @@ add_agbcc_module(
     SOURCE pokenav_match_call_gfx
     DEFINES POKENAV_MATCH_CALL_LIST_MOVEMENT_CORE)
 
+# Pokenav Match Call option selection core
+add_agbcc_module(
+    POKENAV_MATCH_CALL_OPTION_SELECTION_CORE
+    pokenav_match_call_gfx_option_selection_core
+    SOURCE pokenav_match_call_gfx
+    DEFINES POKENAV_MATCH_CALL_OPTION_SELECTION_CORE)
+
 # pokenav_list creation / initial rendering core
 add_agbcc_module(POKENAV_LIST_CREATE_LIST pokenav_list_create_list
     SOURCE pokenav_list
