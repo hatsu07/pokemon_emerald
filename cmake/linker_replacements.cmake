@@ -1557,3 +1557,12 @@ replace_linker_text_placement(
     "Batch3669 faraway island full C")
 # END MATCHING AGBCC FARAWAY ISLAND BATCH3669
 
+# BEGIN MATCHING AGBCC EREADER HELPERS BATCH3681
+string(CONCAT EREADER_HELPERS_BATCH3681_TEXT_PLACEMENT
+    "${C_BUILD_DIR}/ereader_helpers_core.o(.text);")
+replace_linker_text_placement(
+    ereader_helpers
+    "${EREADER_HELPERS_BATCH3681_TEXT_PLACEMENT}"
+    "Batch3681 e-Reader helpers full C")
+# END MATCHING AGBCC EREADER HELPERS BATCH3681
+

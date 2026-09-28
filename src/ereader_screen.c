@@ -12,7 +12,7 @@ struct EReaderData {
 
 // 外部関数宣言
 extern void EReaderHelper_SaveRegsState(void);
-extern void EReaderHelper_ClearsSendRecvMgr(void);
+extern void EReaderHelper_ClearSendRecvMgr(void);
 extern void EReaderHelper_SerialCallback(void);
 extern void EReaderHelper_Timer3Callback(void);
 
@@ -37,7 +37,7 @@ void EReader_Load(struct EReaderData *eReader, int size, u32 *data) {
   timer3Cb = EReaderHelper_Timer3Callback;
   intrTable[2] = (u32)timer3Cb;
   EReaderHelper_SaveRegsState();
-  EReaderHelper_ClearsSendRecvMgr();
+  EReaderHelper_ClearSendRecvMgr();
   *(volatile u16 *)REG_IE_ADDR |= INTR_FLAG_VCOUNT_VALUE;
   *(volatile u16 *)REG_IME_ADDR = backupIME;
   eReader->status = 0;
@@ -59,7 +59,7 @@ void EReader_Reset(struct EReaderData *data) {
 
   saved = *(volatile u16 *)REG_IME_ADDR;
   *(volatile u16 *)REG_IME_ADDR = 0;
-  EReaderHelper_ClearsSendRecvMgr();
+  EReaderHelper_ClearSendRecvMgr();
   EReaderHelper_RestoreRegsState();
   RestoreSerialTimer3IntrHandlers();
   *(volatile u16 *)REG_IME_ADDR = saved;
@@ -365,7 +365,7 @@ u32 UpdateTimer(u16 *timer, u16 max) {
 #define F_TRANSFER EReader_Transfer
 #define F_RESET EReader_Reset
 #define F_TRY_RECV TryReceiveCard
-#define F_VALIDATE_DATA EReader_IsReceivedDataValid
+#define F_VALIDATE_DATA ValidateTrainerHillData
 #define F_CLOSE_CB SetCloseLinkCallbackAndType
 
 // 外部関数宣言

@@ -108,7 +108,7 @@
 	.string "ジュペッタ{EOS}{0xFF}{0xFF}{0xFF}{0xFF}{0xFF}"
 	.space 0x1, 0xFF
 .elseif .L__merged_file_select_dd1e35c73864 == 2
-	@ pret/pokeemerald-jp direct xref for 0x085FAEF4: ereader_helpers.s: TryWriteTrainerHill_r
+	@ pret/pokeemerald-jp direct xref for 0x085FAEF4: ereader_helpers.c: TryWriteTrainerHill_Internal
 	.globl sAssertFile_CereaderTool
 sAssertFile_CereaderTool: @ 0x085FAEF4
 	@ original AGB_ASSERT_EX source-file literal used by TryWriteTrainerHill
@@ -116,7 +116,7 @@ sAssertFile_CereaderTool: @ 0x085FAEF4
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x10 bytes=16
 	.byte 0x63, 0x65, 0x72, 0x65, 0x61, 0x64, 0x65, 0x72, 0x5F, 0x74, 0x6F, 0x6F, 0x6C, 0x2E, 0x63, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085FAF04: ereader_helpers.s: TryWriteTrainerHill_r
+	@ pret/pokeemerald-jp direct xref for 0x085FAF04: ereader_helpers.c: TryWriteTrainerHill_Internal
 	.globl sAssertExpr_TrainerHillSetDummyZero
 sAssertExpr_TrainerHillSetDummyZero: @ 0x085FAF04
 	@ original AGB_ASSERT_EX expression literal for hillSet->dummy == 0
@@ -125,7 +125,7 @@ sAssertExpr_TrainerHillSetDummyZero: @ 0x085FAF04
 	@ ANALYSIS: U8_DATA size=0x14 bytes=20
 	.byte 0x74, 0x74, 0x64, 0x61, 0x74, 0x61, 0x2D, 0x3E, 0x64, 0x75, 0x6D, 0x6D, 0x79, 0x20, 0x3D, 0x3D
 	.byte 0x20, 0x30, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085FAF18: ereader_helpers.s: TryWriteTrainerHill_r
+	@ pret/pokeemerald-jp direct xref for 0x085FAF18: ereader_helpers.c: TryWriteTrainerHill_Internal
 	.globl sAssertExpr_TrainerHillSetIdZero
 sAssertExpr_TrainerHillSetIdZero: @ 0x085FAF18
 	@ original AGB_ASSERT_EX expression literal for hillSet->id == 0

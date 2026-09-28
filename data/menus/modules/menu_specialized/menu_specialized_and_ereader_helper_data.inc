@@ -20,7 +20,7 @@ sLvlUpStatStrings: @ 0x085FA9CC
 	.4byte gText_LevelUpStatName_SpAttack
 	.4byte gText_LevelUpStatName_SpDefense
 	.4byte gText_LevelUpStatName_Speed
-	@ pret/pokeemerald-jp direct xref for 0x085FA9E4: ereader_helpers.s: TryWriteTrainerHill_r
+	@ pret/pokeemerald-jp direct xref for 0x085FA9E4: ereader_helpers.c: TryWriteTrainerHill_Internal
 	.globl sTrainerHillTrainerTemplates_JP
 sTrainerHillTrainerTemplates_JP: @ 0x085FA9E4
 	@ upstream JP-only Trainer Hill trainer templates

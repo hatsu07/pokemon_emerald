@@ -4409,3 +4409,37 @@ add_agbcc_module(FARAWAY_ISLAND_ALL faraway_island
         "GetRandomMewDirectionCandidate=44")
 # END MATCHING AGBCC FARAWAY ISLAND BATCH3669
 
+
+# BEGIN MATCHING AGBCC EREADER HELPERS BATCH3681
+add_agbcc_module(
+    EREADER_HELPERS_CORE
+    ereader_helpers_core
+    SOURCE ereader_helpers
+    SYMBOL_SIZES
+        "GetTrainerHillUnkVal=40"
+        "ValidateTrainerChecksum=36"
+        "ValidateTrainerHillData=80"
+        "ValidateTrainerHillChecksum=44"
+        "TryWriteTrainerHill_Internal=360"
+        "TryWriteTrainerHill=40"
+        "TryReadTrainerHill_Internal=52"
+        "TryReadTrainerHill=40"
+        "ReadTrainerHillAndValidate=32"
+        "EReader_Send=148"
+        "EReader_Recv=148"
+        "CloseSerial=64"
+        "OpenSerialMulti=120"
+        "OpenSerial32=60"
+        "EReaderHandleTransfer=376"
+        "DetermineSendRecvState=52"
+        "SetUpTransferManager=76"
+        "StartTm3=52"
+        "EReaderHelper_Timer3Callback=16"
+        "EReaderHelper_SerialCallback=400"
+        "EnableSio=16"
+        "DisableTm3=36"
+        "GetKeyInput=48"
+        "EReaderHelper_SaveRegsState=84"
+        "EReaderHelper_RestoreRegsState=68"
+        "EReaderHelper_ClearSendRecvMgr=32")
+# END MATCHING AGBCC EREADER HELPERS BATCH3681
