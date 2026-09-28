@@ -194,7 +194,13 @@ add_custom_target(region_map_candidate DEPENDS "${REGION_MAP_CANDIDATE_C_OBJECT}
 
 # SetFlagInVar is materialized from the canonical field-specials owner.
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
-    SOURCE field_specials)
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_FLAG_IN_VAR)
+add_agbcc_module(FIELD_SPECIALS_GET_WEEK_COUNT field_specials_get_week_count NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_GET_WEEK_COUNT)
+add_custom_target(field_specials_get_week_count_candidate
+    DEPENDS "${FIELD_SPECIALS_GET_WEEK_COUNT_C_OBJECT}")
 
 set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
@@ -261,6 +267,7 @@ list(INSERT LINK_ASM_OBJECTS
     ${FIELD_SPECIALS_OBJECT_INDEX}
     "${ASM_BUILD_DIR}/field_specials_before_set_flag_in_var.o"
     "${FIELD_SPECIALS_SET_FLAG_IN_VAR_C_OBJECT}"
+    "${FIELD_SPECIALS_GET_WEEK_COUNT_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o")
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})

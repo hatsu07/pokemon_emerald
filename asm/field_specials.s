@@ -1953,28 +1953,6 @@ _08138C32:
 
 .if FIELD_SPECIALS_PART != 1
 
-	thumb_func_start GetWeekCount
-GetWeekCount:
-	push {lr}
-	ldr r0, _08138C6C
-	movs r1, #0
-	ldrsh r0, [r0, r1]
-	movs r1, #7
-	bl __divsi3
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r1, _08138C70
-	cmp r0, r1
-	bls _08138C66
-	adds r0, r1, #0
-_08138C66:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08138C6C: .4byte gLocalTime
-_08138C70: .4byte 0x0000270F
-	thumb_func_end GetWeekCount
-
 	thumb_func_start GetLeadMonFriendshipScore
 GetLeadMonFriendshipScore:
 	push {r4, lr}

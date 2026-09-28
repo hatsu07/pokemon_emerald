@@ -12,4 +12,6 @@ struct Time {
     s8 seconds;
 };
 
+extern struct Time gLocalTime;
+
 #endif
