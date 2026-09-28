@@ -1,6 +1,7 @@
 #include "core/global.h"
 #include "field/callbacks_compat.h"
 #include "field/event_data_compat.h"
+#include "field/map_grid_compat.h"
 #include "pokemon/pokemon_api_compat.h"
 #include "system/local_time.h"
 #include "ui/region_map_compat.h"
@@ -9,6 +10,7 @@ u8 GetLeadMonIndex(void);
 void CB2_FieldShowRegionMap(void);
 void Task_PCTurnOnEffect(u8 taskId);
 void PCTurnOnEffect_0(struct Task *task);
+void PCTurnOnEffect_1(s16 isScreenOn, s8 dx, s8 dy);
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
@@ -88,5 +90,43 @@ void Task_PCTurnOnEffect(u8 taskId)
 
     if (!task->data[0])
         PCTurnOnEffect_0(task);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_PC_TURN_ON_EFFECT_0)
+void PCTurnOnEffect_0(struct Task *task)
+{
+    u8 playerDirection;
+    s8 dx = 0;
+    s8 dy = 0;
+
+    if (task->data[3] == 6)
+    {
+        task->data[3] = 0;
+        playerDirection = GetPlayerFacingDirection();
+        switch (playerDirection)
+        {
+        case DIR_NORTH:
+            dx = 0;
+            dy = -1;
+            break;
+        case DIR_WEST:
+            dx = -1;
+            dy = -1;
+            break;
+        case DIR_EAST:
+            dx = 1;
+            dy = -1;
+            break;
+        default:
+            break;
+        }
+        PCTurnOnEffect_1(task->data[4], dx, dy);
+        DrawWholeMapView();
+        task->data[4] ^= 1;
+        if (++task->data[2] == 5)
+            DestroyTask(task->data[1]);
+    }
+    task->data[3]++;
 }
 #endif
