@@ -1,4 +1,4 @@
-	@ asm/pokenav_match_call_gfx.s:6801 UnusedPrintNumberString
+	@ src/pokenav_conditions_gfx.c: UnusedPrintNumberString
 	.globl gText_Number2
 gText_Number2: @ 0x085CB7CE
 	.string "ばんめ{EOS}"

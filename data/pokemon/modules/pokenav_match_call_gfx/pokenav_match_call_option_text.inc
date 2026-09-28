@@ -8,7 +8,7 @@ gText_Unknown: @ 0x085CB808
 	.if (. - gText_Unknown) < 0x4
 	.space 0x4 - (. - gText_Unknown)
 	.endif
-	@ asm/pokenav_match_call_gfx.s:1653 PrintMatchCallSelectionOptions (+1 aliases)
+	@ src/pokenav_match_call_gfx.c: PrintMatchCallSelectionOptions (+1 aliases)
 	.globl gText_Call
 gText_Call: @ 0x085CB80C
 	.string "よびだし{EOS}"
@@ -19,7 +19,7 @@ gText_Call: @ 0x085CB80C
 	.space 0x5 - (. - gText_Call)
 	.endif
 
-	@ asm/pokenav_match_call_gfx.s:1653 PrintMatchCallSelectionOptions (+1 aliases)
+	@ src/pokenav_match_call_gfx.c: PrintMatchCallSelectionOptions (+1 aliases)
 	.globl gText_Check
 gText_Check: @ 0x085CB811
 	.string "しょうさい{EOS}"
@@ -30,7 +30,7 @@ gText_Check: @ 0x085CB811
 	.space 0x6 - (. - gText_Check)
 	.endif
 
-	@ asm/pokenav_match_call_gfx.s:1653 PrintMatchCallSelectionOptions (+6 aliases)
+	@ src/pokenav_match_call_gfx.c: PrintMatchCallSelectionOptions (+6 aliases)
 	.globl gText_Cancel6
 gText_Cancel6: @ 0x085CB817
 	.string "もどる{EOS}"
