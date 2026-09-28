@@ -3,6 +3,7 @@
 
 #include "core/global.h"
 
+struct PokemonCompat;
 struct Sprite;
 struct SpriteSheet;
 struct SpritePalette;
@@ -102,5 +103,23 @@ void DestroyConditionSparkleSprites(
     struct Sprite **sprites);
 void FreeConditionSparkles(
     struct Sprite **sprites);
+
+
+void DrawLevelUpWindowPg1(
+    u16 windowId,
+    u16 *statsBefore,
+    u16 *statsAfter,
+    u8 bgClr,
+    u8 fgClr,
+    u8 shadowClr);
+void DrawLevelUpWindowPg2(
+    u16 windowId,
+    u16 *currStats,
+    u8 bgClr,
+    u8 fgClr,
+    u8 shadowClr);
+void GetMonLevelUpWindowStats(
+    struct PokemonCompat *mon,
+    u16 *currStats);
 
 #endif

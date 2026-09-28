@@ -10,6 +10,7 @@ struct SpriteFrameImage;
 #include "graphics/sprite_full_compat.h"
 #include "graphics/sprite_sheet.h"
 #include "graphics/sprite_palette_u16.h"
+#include "pokemon/pokemon_compat.h"
 
 #define MAILBOX_WINDOW_COUNT 3
 #define MAILBOXWIN_LIST 1
@@ -1097,11 +1098,6 @@ void MoveRelearnerCreateYesNoMenu(void)
 #define TEXT_CHAR_EXTRA_SYMBOL_COMPAT 0xF9
 #define TEXT_CHAR_LV2_COMPAT 5
 
-struct PokemonCompat
-{
-    u8 raw[0x64];
-};
-
 struct CompressedSpriteSheetCompat
 {
     const void *data;
@@ -1877,3 +1873,194 @@ static void ShowAllConditionSparkles(
             gSprites[id].sNextSparkleSpriteId;
     }
 }
+
+
+extern void AddTextPrinterParameterized3(
+    u8 windowId, u8 fontId, u8 x, u8 y,
+    const u8 *colors, s8 speed, const u8 *str);
+extern const u8 *const sLvlUpStatStrings[];
+extern const u8 gText_Dash[];
+extern const u8 gText_Plus[];
+
+#define MON_DATA_MAX_HP 0x3A
+#define MON_DATA_ATK 0x3B
+#define MON_DATA_DEF 0x3C
+#define MON_DATA_SPEED 0x3D
+#define MON_DATA_SPATK 0x3E
+#define MON_DATA_SPDEF 0x3F
+
+#define LEVEL_UP_NUM_STATS_COMPAT 6
+#define LEVEL_UP_ABS_COMPAT(value) ((value) < 0 ? -(value) : (value))
+
+void DrawLevelUpWindowPg1(
+    u16 windowId,
+    u16 *statsBefore,
+    u16 *statsAfter,
+    u8 bgClr,
+    u8 fgClr,
+    u8 shadowClr)
+{
+    u16 i, x;
+    s16 statsDiff[LEVEL_UP_NUM_STATS_COMPAT];
+    u8 text[12];
+    u8 color[3];
+
+    FillWindowPixelBuffer(
+        windowId,
+        (bgClr << 4) | bgClr);
+
+    statsDiff[0] =
+        statsAfter[0] - statsBefore[0]; // HP
+    statsDiff[1] =
+        statsAfter[1] - statsBefore[1]; // Attack
+    statsDiff[2] =
+        statsAfter[2] - statsBefore[2]; // Defense
+    statsDiff[3] =
+        statsAfter[4] - statsBefore[4]; // Sp. Attack
+    statsDiff[4] =
+        statsAfter[5] - statsBefore[5]; // Sp. Defense
+    statsDiff[5] =
+        statsAfter[3] - statsBefore[3]; // Speed
+
+    color[0] = bgClr;
+    color[1] = fgClr;
+    color[2] = shadowClr;
+
+    for (i = 0; i < LEVEL_UP_NUM_STATS_COMPAT; i++)
+    {
+        AddTextPrinterParameterized3(
+            windowId,
+            FONT_NORMAL,
+            0,
+            15 * i,
+            color,
+            TEXT_SKIP_DRAW,
+            sLvlUpStatStrings[i]);
+
+        StringCopy(
+            text,
+            (statsDiff[i] >= 0)
+                ? gText_Plus
+                : gText_Dash);
+
+        AddTextPrinterParameterized3(
+            windowId,
+            FONT_NORMAL,
+            54,
+            15 * i,
+            color,
+            TEXT_SKIP_DRAW,
+            text);
+
+        if (LEVEL_UP_ABS_COMPAT(statsDiff[i]) <= 9)
+            x = 16;
+        else
+            x = 8;
+
+        ConvertIntToDecimalStringN(
+            text,
+            LEVEL_UP_ABS_COMPAT(statsDiff[i]),
+            0,
+            2);
+
+        AddTextPrinterParameterized3(
+            windowId,
+            FONT_NORMAL,
+            54 + x,
+            15 * i,
+            color,
+            TEXT_SKIP_DRAW,
+            text);
+    }
+}
+
+void DrawLevelUpWindowPg2(
+    u16 windowId,
+    u16 *currStats,
+    u8 bgClr,
+    u8 fgClr,
+    u8 shadowClr)
+{
+    u16 i, numDigits, x;
+    s16 stats[LEVEL_UP_NUM_STATS_COMPAT];
+    u8 text[12];
+    u8 color[3];
+
+    FillWindowPixelBuffer(
+        windowId,
+        (bgClr << 4) | bgClr);
+
+    stats[0] = currStats[0]; // HP
+    stats[1] = currStats[1]; // Attack
+    stats[2] = currStats[2]; // Defense
+    stats[3] = currStats[4]; // Sp. Attack
+    stats[4] = currStats[5]; // Sp. Defense
+    stats[5] = currStats[3]; // Speed
+
+    color[0] = bgClr;
+    color[1] = fgClr;
+    color[2] = shadowClr;
+
+    for (i = 0; i < LEVEL_UP_NUM_STATS_COMPAT; i++)
+    {
+        if (stats[i] > 99)
+            numDigits = 3;
+        else if (stats[i] > 9)
+            numDigits = 2;
+        else
+            numDigits = 1;
+
+        ConvertIntToDecimalStringN(
+            text,
+            stats[i],
+            0,
+            numDigits);
+
+        x = 8 * (3 - numDigits);
+
+        AddTextPrinterParameterized3(
+            windowId,
+            FONT_NORMAL,
+            0,
+            15 * i,
+            color,
+            TEXT_SKIP_DRAW,
+            sLvlUpStatStrings[i]);
+
+        AddTextPrinterParameterized3(
+            windowId,
+            FONT_NORMAL,
+            54 + x,
+            15 * i,
+            color,
+            TEXT_SKIP_DRAW,
+            text);
+    }
+}
+
+void GetMonLevelUpWindowStats(
+    struct PokemonCompat *mon,
+    u16 *currStats)
+{
+    currStats[0] =
+        GetMonData(mon, MON_DATA_MAX_HP);
+    currStats[1] =
+        GetMonData(mon, MON_DATA_ATK);
+    currStats[2] =
+        GetMonData(mon, MON_DATA_DEF);
+    currStats[3] =
+        GetMonData(mon, MON_DATA_SPEED);
+    currStats[4] =
+        GetMonData(mon, MON_DATA_SPATK);
+    currStats[5] =
+        GetMonData(mon, MON_DATA_SPDEF);
+}
+
+#undef LEVEL_UP_ABS_COMPAT
+#undef LEVEL_UP_NUM_STATS_COMPAT
+#undef MON_DATA_SPDEF
+#undef MON_DATA_SPATK
+#undef MON_DATA_SPEED
+#undef MON_DATA_DEF
+#undef MON_DATA_ATK
+#undef MON_DATA_MAX_HP

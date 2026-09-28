@@ -1541,8 +1541,8 @@ replace_linker_text_placement(
     "${POKENAV_RIBBONS_SUMMARY_TEXT_PLACEMENT}"
     "pokenav_ribbons_summary C replacements")
 
-# menu_specialized incremental decompilation through canonical owner
-set(MENU_SPECIALIZED_TEXT_PLACEMENT "${C_BUILD_DIR}/menu_specialized_core.o(.text);\n        ${ASM_BUILD_DIR}/menu_specialized.o(.text);")
+# menu_specialized canonical C owner
+set(MENU_SPECIALIZED_TEXT_PLACEMENT "${C_BUILD_DIR}/menu_specialized_core.o(.text);")
 replace_linker_text_placement(
     menu_specialized
     "${MENU_SPECIALIZED_TEXT_PLACEMENT}"

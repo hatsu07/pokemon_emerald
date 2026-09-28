@@ -4384,4 +4384,6 @@ add_agbcc_module(
     MENU_SPECIALIZED_CORE
     menu_specialized_core
     SOURCE menu_specialized
-    DEFINES MENU_SPECIALIZED_CORE)
+    DEFINES MENU_SPECIALIZED_CORE
+    SYMBOL_SIZES
+        "GetMonLevelUpWindowStats=72")

@@ -1,11 +1,11 @@
-	@ pret/pokeemerald-jp direct xref for 0x085FA9C4: menu_specialized.s: DrawLevelUpWindowPg1
+	@ pret/pokeemerald-jp direct xref for 0x085FA9C4: menu_specialized.c: DrawLevelUpWindowPg1
 	.globl gText_Plus
 gText_Plus: @ 0x085FA9C4
 	@ analyzed canonical ROM range 0x085FA9C4-0x085FA9C6
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0xF9, 0x04, 0xFF
-	@ pret/pokeemerald-jp direct xref for 0x085FA9C7: menu_specialized.s: DrawLevelUpWindowPg1
+	@ pret/pokeemerald-jp direct xref for 0x085FA9C7: menu_specialized.c: DrawLevelUpWindowPg1
 	.globl gText_Dash
 gText_Dash: @ 0x085FA9C7
 	@ analyzed canonical ROM range 0x085FA9C7-0x085FA9CB
