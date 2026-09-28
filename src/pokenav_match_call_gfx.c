@@ -822,3 +822,150 @@ u32 ExitMatchCall(s32 state)
     return 4;
 }
 #endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_AND_REMATCH_ICONS_CORE)
+struct PokenavMatchCallEntryCompat;
+
+struct PokenavTaskCompat
+{
+    void (*func)(u8 taskId);
+    u8 isActive;
+    u8 prev;
+    u8 next;
+    u8 priority;
+    s16 data[16];
+};
+
+struct PokenavTaskWork1Compat
+{
+    s16 data[16];
+    u8 filler20[8];
+};
+
+extern struct PokenavMatchCallEntryCompat *GetMatchCallList(void);
+extern s32 GetNumberRegistered(void);
+extern void BufferMatchCallNameAndDesc(
+    struct PokenavMatchCallEntryCompat *entry, u8 *str);
+extern u8 CreateTask(void (*func)(u8), u8 priority);
+extern void DestroyTask(u8 taskId);
+extern u8 FindTaskIdByFunc(void (*func)(u8));
+extern struct PokenavTaskCompat gTasks[];
+extern struct PokenavTaskWork1Compat sTaskWork1[];
+extern const s16 gSineTable[];
+extern u16 gPlttBufferUnfaded[];
+extern u16 gPlttBufferFaded[];
+extern u8 gPaletteFade[];
+extern void PokenavCopyPalette(
+    const u16 *src, const u16 *dest, int size, int a3, int a4, u16 *palette);
+extern void CpuSet(const void *src, void *dest, u32 control);
+extern u32 GetWindowAttribute(u8 windowId, u8 attributeId);
+extern void *GetBgTilemapBuffer(u8 bg);
+extern u32 ShouldDrawRematchPokeballIcon(s32 index);
+
+void Task_FlashPokeballIcons(u8 taskId);
+void TryDrawRematchPokeballIcon(u16 windowId, u32 rematchId, u32 tileOffset);
+
+void CreateMatchCallList(void)
+{
+    struct PokenavListTemplate template;
+
+    template.list = (struct PokenavListItem *)GetMatchCallList();
+    template.count = GetNumberRegistered();
+    template.itemSize = 4;
+    template.startIndex = 0;
+    template.item_X = 14;
+    template.windowWidth = 15;
+    template.listTop = 1;
+    template.maxShowed = 8;
+    template.fillValue = 3;
+    /*
+     * JP does not initialize template.fontId here. CopyPokenavListMenuTemplate
+     * also does not copy it, so preserve the original stack layout/codegen.
+     */
+    template.bufferItemFunc =
+        (PokenavListBufferItemFunc)BufferMatchCallNameAndDesc;
+    template.iconDrawFunc = TryDrawRematchPokeballIcon;
+
+    CreatePokenavList(
+        (const struct PokenavBgTemplateCompat *)(sMatchCallBgTemplates + 8),
+        &template,
+        2);
+    CreateTask(Task_FlashPokeballIcons, 7);
+}
+
+void DestroyMatchCallList(void)
+{
+    DestroyPokenavList();
+    DestroyTask(FindTaskIdByFunc(Task_FlashPokeballIcons));
+}
+
+void SetPokeballIconsFlashing(u32 active)
+{
+    u8 taskId = FindTaskIdByFunc(Task_FlashPokeballIcons);
+
+    if (taskId != 0xFF)
+        gTasks[taskId].data[15] = active;
+}
+
+void Task_FlashPokeballIcons(u8 taskId)
+{
+    s16 *data = sTaskWork1[taskId].data;
+
+    if (data[15])
+    {
+        data[0] += 4;
+        data[0] &= 0x7F;
+        data[1] = gSineTable[data[0]] >> 4;
+        PokenavCopyPalette(
+            sMatchCallPokeball_Pal,
+            &sMatchCallPokeball_Pal[0x10],
+            0x10,
+            0x10,
+            data[1],
+            &gPlttBufferUnfaded[0x50]);
+
+        if (!(gPaletteFade[7] & 0x80))
+        {
+            CpuSet(
+                &gPlttBufferUnfaded[0x50],
+                &gPlttBufferFaded[0x50],
+                0x04000008);
+        }
+    }
+}
+
+enum
+{
+    MATCH_CALL_POKEBALL_ICON_TOP = 0x5000,
+    MATCH_CALL_POKEBALL_ICON_BOTTOM,
+    MATCH_CALL_POKEBALL_ICON_EMPTY,
+};
+
+void TryDrawRematchPokeballIcon(u16 windowId, u32 rematchId, u32 tileOffset)
+{
+    u8 bg = GetWindowAttribute(windowId, 0);
+    u16 *tilemap = GetBgTilemapBuffer(bg);
+
+    tilemap += tileOffset * 64 + 0x1D;
+    if (ShouldDrawRematchPokeballIcon(rematchId))
+    {
+        tilemap[0] = MATCH_CALL_POKEBALL_ICON_TOP;
+        tilemap[0x20] = MATCH_CALL_POKEBALL_ICON_BOTTOM;
+    }
+    else
+    {
+        tilemap[0] = MATCH_CALL_POKEBALL_ICON_EMPTY;
+        tilemap[0x20] = MATCH_CALL_POKEBALL_ICON_EMPTY;
+    }
+}
+
+void ClearRematchPokeballIcon(u16 windowId, u32 tileOffset)
+{
+    u8 bg = GetWindowAttribute(windowId, 0);
+    u16 *tilemap = GetBgTilemapBuffer(bg);
+
+    tilemap += tileOffset * 64 + 0x1D;
+    tilemap[0] = MATCH_CALL_POKEBALL_ICON_EMPTY;
+    tilemap[0x20] = MATCH_CALL_POKEBALL_ICON_EMPTY;
+}
+#endif
