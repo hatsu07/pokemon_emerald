@@ -13,6 +13,7 @@ void PCTurnOnEffect_0(struct Task *task);
 void PCTurnOnEffect_1(s16 isScreenOn, s8 dx, s8 dy);
 void PCTurnOffEffect(void);
 void Task_LotteryCornerComputerEffect(u8 taskId);
+void LotteryCornerComputerEffect(struct Task *task);
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
@@ -223,5 +224,15 @@ void DoPCTurnOnEffect(void)
         gTasks[taskId].data[3] = 0;
         gTasks[taskId].data[4] = FALSE;
     }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_LOTTERY_CORNER_COMPUTER_EFFECT)
+void Task_LotteryCornerComputerEffect(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    if (!task->data[0])
+        LotteryCornerComputerEffect(task);
 }
 #endif
