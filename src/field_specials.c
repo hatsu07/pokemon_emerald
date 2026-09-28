@@ -12,6 +12,7 @@ void Task_PCTurnOnEffect(u8 taskId);
 void PCTurnOnEffect_0(struct Task *task);
 void PCTurnOnEffect_1(s16 isScreenOn, s8 dx, s8 dy);
 void PCTurnOffEffect(void);
+void Task_LotteryCornerComputerEffect(u8 taskId);
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
@@ -205,5 +206,22 @@ void PCTurnOffEffect(void)
                            gSaveBlock1Ptr->pos.y + dy + 7,
                            metatileId | 0xc00);
     DrawWholeMapView();
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_DO_PC_TURN_ON_EFFECT)
+void DoPCTurnOnEffect(void)
+{
+    u8 taskId;
+
+    if (FuncIsActiveTask(Task_LotteryCornerComputerEffect) != TRUE)
+    {
+        taskId = CreateTask(Task_LotteryCornerComputerEffect, 8);
+        gTasks[taskId].data[0] = FALSE;
+        gTasks[taskId].data[1] = taskId;
+        gTasks[taskId].data[2] = 0;
+        gTasks[taskId].data[3] = 0;
+        gTasks[taskId].data[4] = FALSE;
+    }
 }
 #endif

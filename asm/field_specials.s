@@ -1953,41 +1953,6 @@ _08138C32:
 
 .if FIELD_SPECIALS_PART != 1
 
-	thumb_func_start DoPCTurnOnEffect
-DoPCTurnOnEffect:
-	push {r4, lr}
-	ldr r4, _08138F6C
-	adds r0, r4, #0
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _08138F64
-	adds r0, r4, #0
-	movs r1, #8
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _08138F70
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	movs r2, #0
-	strh r2, [r1, #8]
-	strh r0, [r1, #0xa]
-	strh r2, [r1, #0xc]
-	strh r2, [r1, #0xe]
-	strh r2, [r1, #0x10]
-_08138F64:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08138F6C: .4byte Task_LotteryCornerComputerEffect
-_08138F70: .4byte gTasks
-	thumb_func_end DoPCTurnOnEffect
-
 	thumb_func_start Task_LotteryCornerComputerEffect
 Task_LotteryCornerComputerEffect:
 	push {lr}
