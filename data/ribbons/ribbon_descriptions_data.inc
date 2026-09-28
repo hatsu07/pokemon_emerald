@@ -190,7 +190,7 @@ gRibbonDescriptionPart2_Effort: @ 0x085F5F4D
 	.error "gRibbonDescriptionPart2_Effort must retain its original byte length"
 	.endif
 	.space 0x3, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F5F60: pokenav_ribbons_summary.s: PrintRibbonNameAndDescription
+	@ pret/pokeemerald-jp direct xref for 0x085F5F60: src/pokenav_ribbons_summary.c: PrintRibbonNameAndDescription
 	.globl gRibbonDescriptionPointers
 gRibbonDescriptionPointers: @ 0x085F5F60
 	@ confirmed contiguous ROM pointer table: 50 entries from this address

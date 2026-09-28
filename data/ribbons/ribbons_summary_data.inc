@@ -419,7 +419,7 @@ gGiftRibbonDescriptionPart2_LoveForPokemon: @ 0x085F6280
 	.if (. - gGiftRibbonDescriptionPart2_LoveForPokemon) != 0xc
 	.error "gGiftRibbonDescriptionPart2_LoveForPokemon must retain its original byte length"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F628C: pokenav_ribbons_summary.s: PrintRibbonNameAndDescription
+	@ pret/pokeemerald-jp direct xref for 0x085F628C: src/pokenav_ribbons_summary.c: PrintRibbonNameAndDescription
 	.globl gGiftRibbonDescriptionPointers
 gGiftRibbonDescriptionPointers: @ 0x085F628C
 	@ confirmed contiguous ROM pointer table: 128 entries from this address
@@ -553,7 +553,7 @@ gGiftRibbonDescriptionPointers: @ 0x085F628C
 	.4byte gGiftRibbonDescriptionPart2_LovedPokemon @ +0x1F4
 	.4byte gGiftRibbonDescriptionPart1_LoveForPokemon @ +0x1F8
 	.4byte gGiftRibbonDescriptionPart2_LoveForPokemon @ +0x1FC
-	@ pret/pokeemerald-jp direct xref for 0x085F648C: pokenav_ribbons_summary.s: LoopedTask_OpenRibbonsSummaryMenu
+	@ pret/pokeemerald-jp direct xref for 0x085F648C: src/pokenav_ribbons_summary.c: LoopedTask_OpenRibbonsSummaryMenu
 	.globl gPokenavRibbonsSummaryBg_Pal
 gPokenavRibbonsSummaryBg_Pal: @ 0x085F648C
 	@ analyzed canonical ROM range 0x085F648C-0x085F64AB
@@ -575,7 +575,7 @@ gPokenavRibbonsSummaryBg_Tilemap:
 	.if (. - gPokenavRibbonsSummaryBg_Tilemap) != 0xCC
 	.error "gPokenavRibbonsSummaryBg_Tilemap compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085F6674: pokenav_ribbons_summary.s: LoopedTask_OpenRibbonsSummaryMenu
+	@ pret/pokeemerald-jp direct xref for 0x085F6674: src/pokenav_ribbons_summary.c: LoopedTask_OpenRibbonsSummaryMenu
 	.globl sRibbonIcons1_Pal
 sRibbonIcons1_Pal: @ 0x085F6674
 	.globl sRibbonIcons2_Pal
@@ -599,7 +599,7 @@ sRibbonIcons1_Pal: @ 0x085F6674
 	.byte 0x4D, 0x2B, 0xD6, 0x3B, 0x73, 0x56, 0x7B, 0x67, 0x00, 0x00, 0x31, 0x6A, 0xB2, 0x29, 0xB9, 0x32
 	.byte 0x18, 0x7B, 0x29, 0x29, 0x31, 0x4E, 0x7B, 0x73, 0xFF, 0x7F, 0xDE, 0x33, 0x18, 0x33, 0x73, 0x12
 	.byte 0x98, 0x22, 0x7F, 0x23, 0xF7, 0x1E, 0xBD, 0x23, 0x00, 0x00, 0x7D, 0x21, 0x2B, 0x72, 0xAB, 0x7E
-	@ pret/pokeemerald-jp direct xref for 0x085F6714: pokenav_ribbons_summary.s: LoopedTask_OpenRibbonsSummaryMenu
+	@ pret/pokeemerald-jp direct xref for 0x085F6714: src/pokenav_ribbons_summary.c: LoopedTask_OpenRibbonsSummaryMenu
 	.globl sRibbonsSummaryMonInfo_Pal
 sRibbonsSummaryMonInfo_Pal: @ 0x085F6714
 	@ analyzed canonical ROM range 0x085F6714-0x085F6733
@@ -607,7 +607,7 @@ sRibbonsSummaryMonInfo_Pal: @ 0x085F6714
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x00, 0x03, 0x3F, 0x6F, 0x00, 0x00, 0x39, 0x67, 0x00, 0x00, 0x65, 0x7F, 0x60, 0x55, 0x9F, 0x66
 	.byte 0x72, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F6734: pokenav_ribbons_summary.s: LoopedTask_OpenRibbonsSummaryMenu
+	@ pret/pokeemerald-jp direct xref for 0x085F6734: src/pokenav_ribbons_summary.c: LoopedTask_OpenRibbonsSummaryMenu
 .globl sRibbonIconsSmall_Gfx
 sRibbonIconsSmall_Gfx: @ 0x085F6734
 	@ confirmed GBA LZ77 stream: compressed=0x1C5, decompressed=0x300
@@ -620,7 +620,7 @@ sRibbonIconsSmall_Gfx: @ 0x085F6734
 sRibbonIconsBig_Gfx: @ 0x085F68FC
 	.incbin "build/graphics/pokenav/ribbons/icons_big_rom_exact.4bpp.lz"
 	.byte 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F7214: pokenav_ribbons_summary.s: LoopedTask_OpenRibbonsSummaryMenu
+	@ pret/pokeemerald-jp direct xref for 0x085F7214: src/pokenav_ribbons_summary.c: LoopedTask_OpenRibbonsSummaryMenu
 	.globl sRibbonsSummaryBgTemplates
 sRibbonsSummaryBgTemplates: @ 0x085F7214
 	@ analyzed canonical ROM range 0x085F7214-0x085F721B
@@ -635,35 +635,35 @@ sRibbonsSummaryMenuLoopTaskFuncs: @ 0x085F721C
 	.4byte LoopedTask_MoveRibbonsCursorExpanded
 	.4byte LoopedTask_ShrinkExpandedRibbon
 	.4byte LoopedTask_ExitRibbonsSummaryMenu
-	@ pret/pokeemerald-jp direct xref for 0x085F7234: pokenav_ribbons_summary.s: AddRibbonCountWindow
+	@ pret/pokeemerald-jp direct xref for 0x085F7234: src/pokenav_ribbons_summary.c: AddRibbonCountWindow
 	.globl sRibbonCountWindowTemplate
 sRibbonCountWindowTemplate: @ 0x085F7234
 	@ analyzed canonical ROM range 0x085F7234-0x085F723B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0C02, 0x100D, 0x0104, 0x0014
-	@ pret/pokeemerald-jp direct xref for 0x085F723C: pokenav_ribbons_summary.s: PrintCurrentMonRibbonCount, PrintRibbonNameAndDescription
+	@ pret/pokeemerald-jp direct xref for 0x085F723C: src/pokenav_ribbons_summary.c: PrintCurrentMonRibbonCount, PrintRibbonNameAndDescription
 	.globl sRibbonSummaryTextColors
 sRibbonSummaryTextColors: @ 0x085F723C
 	@ analyzed canonical ROM range 0x085F723C-0x085F723F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x04, 0x02, 0x03, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F7240: pokenav_ribbons_summary.s: AddRibbonSummaryMonNameWindow
+	@ pret/pokeemerald-jp direct xref for 0x085F7240: src/pokenav_ribbons_summary.c: AddRibbonSummaryMonNameWindow
 	.globl sRibbonSummaryMonNameWindowTemplate
 sRibbonSummaryMonNameWindowTemplate: @ 0x085F7240
 	@ analyzed canonical ROM range 0x085F7240-0x085F7247
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0E02, 0x0C01, 0x0A02, 0x0054
-	@ pret/pokeemerald-jp direct xref for 0x085F7248: pokenav_ribbons_summary.s: AddRibbonListIndexWindow
+	@ pret/pokeemerald-jp direct xref for 0x085F7248: src/pokenav_ribbons_summary.c: AddRibbonListIndexWindow
 	.globl sRibbonMonListIndexWindowTemplate
 sRibbonMonListIndexWindowTemplate: @ 0x085F7248
 	@ analyzed canonical ROM range 0x085F7248-0x085F7257
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0102, 0x0305, 0x0102, 0x006C, 0x0402, 0x0405, 0x0102, 0x0072
-	@ pret/pokeemerald-jp direct xref for 0x085F7258: pokenav_ribbons_summary.s: BufferSmallRibbonGfxData, UpdateAndZoomInSelectedRibbon
+	@ pret/pokeemerald-jp direct xref for 0x085F7258: src/pokenav_ribbons_summary.c: BufferSmallRibbonGfxData, UpdateAndZoomInSelectedRibbon
 	.globl sRibbonGfxData
 sRibbonGfxData: @ 0x085F7258
 	@ analyzed canonical ROM range 0x085F7258-0x085F72D7
@@ -677,14 +677,14 @@ sRibbonGfxData: @ 0x085F7258
 	.2byte 0x0004, 0x0004, 0x0005, 0x0000, 0x0006, 0x0000, 0x0007, 0x0001
 	.2byte 0x0008, 0x0002, 0x0009, 0x0001, 0x0009, 0x0003, 0x0009, 0x0004
 	.2byte 0x000A, 0x0003, 0x000A, 0x0004, 0x000B, 0x0000, 0x000B, 0x0001
-	@ pret/pokeemerald-jp direct xref for 0x085F72D8: pokenav_ribbons_summary.s: CreateBigRibbonSprite
+	@ pret/pokeemerald-jp direct xref for 0x085F72D8: src/pokenav_ribbons_summary.c: CreateBigRibbonSprite
 	.globl sSpriteSheet_RibbonIconsBig
 sSpriteSheet_RibbonIconsBig: @ 0x085F72D8
 	@ analyzed canonical ROM range 0x085F72D8-0x085F72DF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0xFC, 0x68, 0x5F, 0x08, 0x00, 0x18, 0x09, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x085F72E0: pokenav_ribbons_summary.s: CreateBigRibbonSprite
+	@ pret/pokeemerald-jp direct xref for 0x085F72E0: src/pokenav_ribbons_summary.c: CreateBigRibbonSprite
 	.globl sSpritePalettes_RibbonIcons
 sSpritePalettes_RibbonIcons: @ 0x085F72E0
 	.globl sOamData_RibbonIconBig
@@ -709,7 +709,7 @@ sSpritePalettes_RibbonIcons: @ 0x085F72E0
 	.2byte 0x0100, 0x0100, 0x0000, 0x0000, 0xFFE0, 0xFFE0, 0x0400, 0x0000
 	.2byte 0x7FFF, 0x0000, 0x0000, 0x0000, 0x7318, 0x085F, 0x7328, 0x085F
 	.2byte 0x7340, 0x085F
-	@ pret/pokeemerald-jp direct xref for 0x085F7364: pokenav_ribbons_summary.s: CreateBigRibbonSprite
+	@ pret/pokeemerald-jp direct xref for 0x085F7364: src/pokenav_ribbons_summary.c: CreateBigRibbonSprite
 	.globl sSpriteTemplate_RibbonIconBig
 sSpriteTemplate_RibbonIconBig: @ 0x085F7364
 	@ analyzed canonical ROM range 0x085F7364-0x085F737B
