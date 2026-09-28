@@ -9,4 +9,6 @@ struct PokemonCompat {
   u8 raw[100];
 };
 
+extern struct PokemonCompat gPlayerParty[];
+
 #endif

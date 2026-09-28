@@ -325,6 +325,11 @@ foreach(ASM_SOURCE IN LISTS ASM_SOURCES)
         set(ACTUAL_ASM_SOURCE "${GENERATED_CRT0}")
         list(APPEND EXTRA_DEPENDENCIES "${NINTENDO_LOGO_BIN}")
     endif()
+    if(ASM_NAME STREQUAL "field_specials_before_set_flag_in_var"
+       OR ASM_NAME STREQUAL "field_specials_after_set_flag_in_var")
+        list(APPEND EXTRA_DEPENDENCIES
+            "${CMAKE_SOURCE_DIR}/asm/field_specials.s")
+    endif()
 
     add_custom_command(
         OUTPUT "${ASM_OBJECT}"

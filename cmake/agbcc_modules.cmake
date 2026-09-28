@@ -201,6 +201,11 @@ add_agbcc_module(FIELD_SPECIALS_GET_WEEK_COUNT field_specials_get_week_count NO_
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_GET_WEEK_COUNT)
 add_custom_target(field_specials_get_week_count_candidate
     DEPENDS "${FIELD_SPECIALS_GET_WEEK_COUNT_C_OBJECT}")
+add_agbcc_module(FIELD_SPECIALS_GET_LEAD_MON_FRIENDSHIP_SCORE field_specials_get_lead_mon_friendship_score NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_GET_LEAD_MON_FRIENDSHIP_SCORE)
+add_custom_target(field_specials_get_lead_mon_friendship_score_candidate
+    DEPENDS "${FIELD_SPECIALS_GET_LEAD_MON_FRIENDSHIP_SCORE_C_OBJECT}")
 
 set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
@@ -268,6 +273,7 @@ list(INSERT LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_specials_before_set_flag_in_var.o"
     "${FIELD_SPECIALS_SET_FLAG_IN_VAR_C_OBJECT}"
     "${FIELD_SPECIALS_GET_WEEK_COUNT_C_OBJECT}"
+    "${FIELD_SPECIALS_GET_LEAD_MON_FRIENDSHIP_SCORE_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o")
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})

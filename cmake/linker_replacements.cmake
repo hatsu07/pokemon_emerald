@@ -1485,7 +1485,7 @@ replace_linker_text_module(
 
 # BEGIN FIELD_SPECIALS_SET_FLAG_IN_VAR_C
 set(FIELD_SPECIALS_SET_FLAG_IN_VAR_TEXT_PLACEMENT
-    "${ASM_BUILD_DIR}/field_specials_before_set_flag_in_var.o(.text);\n        ${FIELD_SPECIALS_SET_FLAG_IN_VAR_C_OBJECT}(.text);\n        ${FIELD_SPECIALS_GET_WEEK_COUNT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o(.text);")
+    "${ASM_BUILD_DIR}/field_specials_before_set_flag_in_var.o(.text);\n        ${FIELD_SPECIALS_SET_FLAG_IN_VAR_C_OBJECT}(.text);\n        ${FIELD_SPECIALS_GET_WEEK_COUNT_C_OBJECT}(.text);\n        ${FIELD_SPECIALS_GET_LEAD_MON_FRIENDSHIP_SCORE_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o(.text);")
 replace_linker_text_placement(
     field_specials
     "${FIELD_SPECIALS_SET_FLAG_IN_VAR_TEXT_PLACEMENT}"
