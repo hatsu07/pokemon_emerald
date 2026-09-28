@@ -4131,6 +4131,12 @@ add_agbcc_module(
     SOURCE pokenav_region_map
     DEFINES POKENAV_REGION_MAP_LIFECYCLE_AND_INPUT_CORE)
 
+add_agbcc_module(
+    POKENAV_CONDITIONS_CORE
+    pokenav_conditions_core
+    SOURCE pokenav_conditions
+    DEFINES POKENAV_CONDITIONS_CORE)
+
 # pokenav_list creation / initial rendering core
 add_agbcc_module(POKENAV_LIST_CREATE_LIST pokenav_list_create_list
     SOURCE pokenav_list
