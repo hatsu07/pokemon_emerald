@@ -73,6 +73,19 @@ extern u16 GetMatchCallOptionCursorPos(void);
 extern u32 ShowOptionsCursor(struct Pokenav_MatchCallGfx *gfx);
 extern void PrintMatchCallSelectionOptions(struct Pokenav_MatchCallGfx *gfx);
 extern void PrintHelpBarText(u32 index);
+extern void PokenavList_DrawCurrentItemIcon(void);
+extern u32 WaitForHelpBar(void);
+extern u32 WaitForCallMessageBoxErase(struct Pokenav_MatchCallGfx *gfx);
+extern void EraseCallMessageBox(struct Pokenav_MatchCallGfx *gfx);
+extern u32 WaitForTrainerIsCloseByText(struct Pokenav_MatchCallGfx *gfx);
+extern void PrintTrainerIsCloseBy(struct Pokenav_MatchCallGfx *gfx);
+extern void DrawMsgBoxForCloseByMsg(struct Pokenav_MatchCallGfx *gfx);
+extern u32 WaitForMatchCallMessageText(struct Pokenav_MatchCallGfx *gfx);
+extern void PrintMatchCallMessage(struct Pokenav_MatchCallGfx *gfx);
+extern u32 WaitForCallingDotsText(struct Pokenav_MatchCallGfx *gfx);
+extern void PrintCallingDots(struct Pokenav_MatchCallGfx *gfx);
+extern u32 IsDma3ManagerBusyWithBgCopy2(struct Pokenav_MatchCallGfx *gfx);
+extern void DrawMsgBoxForMatchCallMsg(struct Pokenav_MatchCallGfx *gfx);
 extern u32 IsDma3ManagerBusyWithBgCopy_(void);
 extern u32 AreLeftHeaderSpritesMoving(void);
 
@@ -469,5 +482,142 @@ u32 CancelMatchCallSelection(s32 state)
     }
 
     return 4;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_MESSAGE_LIFECYCLE_CORE)
+u32 DoMatchCallMessage(s32 state)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        ToggleMatchCallVerticalArrows(TRUE);
+        DrawMsgBoxForMatchCallMsg(gfx);
+        return 0;
+
+    case 1:
+        if (IsDma3ManagerBusyWithBgCopy2(gfx))
+            return 2;
+
+        PrintCallingDots(gfx);
+        PlaySE(0x107);
+        gfx->skipHangUpSE = FALSE;
+        return 0;
+
+    case 2:
+        if (WaitForCallingDotsText(gfx))
+            return 2;
+
+        PrintMatchCallMessage(gfx);
+        return 0;
+
+    case 3:
+        if (WaitForMatchCallMessageText(gfx))
+            return 2;
+        break;
+    }
+
+    return 4;
+}
+
+u32 DoTrainerCloseByMessage(s32 state)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        PlaySE(5);
+        DrawMsgBoxForCloseByMsg(gfx);
+        ToggleMatchCallVerticalArrows(TRUE);
+        gfx->skipHangUpSE = TRUE;
+        return 0;
+
+    case 1:
+        if (IsDma3ManagerBusyWithBgCopy2(gfx))
+            return 2;
+
+        PrintTrainerIsCloseBy(gfx);
+        return 0;
+
+    case 2:
+        if (WaitForTrainerIsCloseByText(gfx))
+            return 2;
+        break;
+    }
+
+    return 4;
+}
+
+u32 CloseMatchCallMessage(s32 state)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+    u32 result = 0;
+
+    switch (state)
+    {
+    case 0:
+        if (!gfx->skipHangUpSE)
+            PlaySE(0x108);
+
+        PlaySE(5);
+        break;
+
+    case 1:
+        EraseCallMessageBox(gfx);
+        break;
+
+    case 2:
+        if (WaitForCallMessageBoxErase(gfx))
+            result = 2;
+        break;
+
+    case 3:
+        UpdateWindowsReturnToTrainerList(gfx);
+        break;
+
+    case 4:
+        if (IsDma3ManagerBusyWithBgCopy1(gfx))
+            result = 2;
+
+        PrintHelpBarText(6);
+        break;
+
+    case 5:
+        if (WaitForHelpBar())
+        {
+            result = 2;
+        }
+        else if (gfx->newRematchRequest)
+        {
+            PokenavList_DrawCurrentItemIcon();
+            result = 1;
+        }
+        else
+        {
+            ToggleMatchCallVerticalArrows(FALSE);
+            result = 4;
+        }
+        break;
+
+    case 6:
+        if (IsDma3ManagerBusyWithBgCopy())
+        {
+            result = 2;
+        }
+        else
+        {
+            ToggleMatchCallVerticalArrows(FALSE);
+            result = 4;
+        }
+        break;
+    }
+
+    return result;
 }
 #endif
