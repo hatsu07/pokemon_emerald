@@ -4124,6 +4124,13 @@ add_agbcc_module(
     SOURCE pokenav_match_call_gfx
     DEFINES POKENAV_MATCH_CALL_SPRITE_AND_TRAINER_PIC_CORE)
 
+# Pokenav Region Map lifecycle and input core
+add_agbcc_module(
+    POKENAV_REGION_MAP_LIFECYCLE_AND_INPUT_CORE
+    pokenav_region_map_lifecycle_and_input_core
+    SOURCE pokenav_region_map
+    DEFINES POKENAV_REGION_MAP_LIFECYCLE_AND_INPUT_CORE)
+
 # pokenav_list creation / initial rendering core
 add_agbcc_module(POKENAV_LIST_CREATE_LIST pokenav_list_create_list
     SOURCE pokenav_list
