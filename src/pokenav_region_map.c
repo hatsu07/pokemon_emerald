@@ -1,4 +1,5 @@
 #include "core/global.h"
+#include "core/task.h"
 #include "hardware/gba.h"
 #include "pokenav.h"
 
@@ -26,15 +27,17 @@ struct PokenavRegionMapMenu
     u32 (*callback)(struct PokenavRegionMapMenu *state);
 };
 
+struct PokenavRegionMapSprite;
+
 struct PokenavRegionMapGfx
 {
     u32 (*isTaskActiveCB)(void);
     u32 loopTaskId;
     u16 infoWindowId;
     u8 filler0A[2];
-    void *cityZoomTextSprites[3];
+    struct PokenavRegionMapSprite *cityZoomTextSprites[3];
     u8 tilemapBuffer[0x800];
-    u8 filler818[0x1130];
+    u8 cityZoomPics[22][0xC8];
 };
 
 struct PokenavRegionMap
@@ -599,7 +602,7 @@ extern void AddTextPrinterParameterized(
     u8 x, u8 y, u8 speed, void *callback);
 extern void DrawCityMap(
     struct PokenavRegionMapGfx *state,
-    u16 mapSecId, s32 pos);
+    s32 mapSecId, s32 pos);
 extern void FillBgTilemapBufferRect(
     u8 bg, u16 tileNum, u8 x, u8 y,
     u8 width, u8 height, u8 palette);
@@ -730,4 +733,283 @@ u32 IsDma3ManagerBusyWithRegionMapBgCopy(
     struct PokenavRegionMapGfx *state)
 {
     return IsDma3ManagerBusyWithBgCopy();
+}
+
+/* Pokenav Region Map city-zoom core. */
+#define REGION_MAP_CITY_MAP_COUNT 22
+#define REGION_MAP_CITY_ZOOM_PIC_SIZE 0xC8
+
+#define REGION_MAP_BG_COORD_SET 0
+#define REGION_MAP_BG_COORD_ADD 1
+#define REGION_MAP_BG_COORD_SUB 2
+
+struct PokenavCityMapEntry
+{
+    u16 mapSecId;
+    u16 index;
+    const void *tilemap;
+};
+
+struct PokenavRegionMapOamData
+{
+    u16 attr0;
+    u16 attr1;
+    u16 tileNum : 10;
+    u16 priority : 2;
+    u16 paletteNum : 4;
+    u16 affineParam;
+};
+
+struct PokenavRegionMapSprite
+{
+    struct PokenavRegionMapOamData oam;
+    u8 filler08[0x18];
+    s16 x;
+    s16 y;
+    u8 filler24[0xA];
+    s16 data[8];
+    u8 filler3E_0 : 2;
+    u8 invisible : 1;
+    u8 filler3E_3 : 5;
+    u8 filler3F[5];
+};
+
+typedef char PokenavCityMapEntry_SizeCheck[
+    sizeof(struct PokenavCityMapEntry) == 8 ? 1 : -1];
+typedef char PokenavRegionMapSprite_SizeCheck[
+    sizeof(struct PokenavRegionMapSprite) == 0x44 ? 1 : -1];
+
+extern const struct PokenavCityMapEntry sPokenavCityMaps[];
+extern const u8 sCityZoomTextSpriteTemplate[];
+
+extern struct PokenavRegionMapSprite
+    gPokenavRegionMapSprites[] asm("gSprites");
+extern u8 gStringVar1[];
+
+extern u8 FuncIsActiveTask(void (*func)(u8));
+extern void LZ77UnCompWram(const void *src, void *dest);
+
+extern void FillBgTilemapBufferRect_Palette0(
+    u8 bg, u16 tileNum, u8 x, u8 y, u8 width, u8 height);
+extern void CopyToBgTilemapBufferRect(
+    u8 bg, const void *src, u8 x, u8 y, u8 width, u8 height);
+extern const u8 *GetLandmarkName(u8 mapSecId, u8 pos, u8 index);
+extern u8 *StringCopyPadded(
+    u8 *dest, const u8 *src, u8 padChar, u16 length);
+extern u8 CreateSprite(
+    const void *template, s16 x, s16 y, u8 subpriority);
+extern s32 GetBgY(u8 bg);
+
+void Task_ChangeBgYForZoom(u8 taskId);
+u32 LoopedTask_DecompressCityMaps(s32 taskState);
+void SpriteCB_CityZoomText(struct PokenavRegionMapSprite *sprite);
+void UpdateCityZoomTextPosition(void);
+
+void ChangeBgYForZoom(u32 zoomed)
+{
+    u8 taskId = CreateTask(Task_ChangeBgYForZoom, 3);
+    gTasks[taskId].data[0] = zoomed;
+}
+
+u32 IsChangeBgYForZoomActive(void)
+{
+    return FuncIsActiveTask(Task_ChangeBgYForZoom);
+}
+
+void Task_ChangeBgYForZoom(u8 taskId)
+{
+    if (gTasks[taskId].data[0])
+    {
+        if (ChangeBgY(
+                1, 0x480, REGION_MAP_BG_COORD_ADD) >= 0)
+        {
+            ChangeBgY(1, 0, REGION_MAP_BG_COORD_SET);
+            DestroyTask(taskId);
+        }
+
+        UpdateCityZoomTextPosition();
+    }
+    else
+    {
+        if (ChangeBgY(
+                1, 0x480, REGION_MAP_BG_COORD_SUB) <= -0x6000)
+        {
+            ChangeBgY(1, -0x6000, REGION_MAP_BG_COORD_SET);
+            DestroyTask(taskId);
+        }
+
+        UpdateCityZoomTextPosition();
+    }
+}
+
+void DecompressCityMaps(void)
+{
+    CreateLoopedTask(LoopedTask_DecompressCityMaps, 1);
+}
+
+u32 IsDecompressCityMapsActive(void)
+{
+    return FuncIsActiveLoopedTask(LoopedTask_DecompressCityMaps);
+}
+
+u32 LoopedTask_DecompressCityMaps(s32 taskState)
+{
+    struct PokenavRegionMapGfx *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP_GFX);
+
+    if (taskState < REGION_MAP_CITY_MAP_COUNT)
+    {
+        LZ77UnCompWram(
+            sPokenavCityMaps[taskState].tilemap,
+            state->cityZoomPics[taskState]);
+        return REGION_MAP_LT_INC_AND_CONTINUE;
+    }
+
+    return REGION_MAP_LT_FINISH;
+}
+
+void DrawCityMap(
+    struct PokenavRegionMapGfx *state,
+    s32 mapSecId,
+    s32 pos)
+{
+    s32 i;
+
+    for (i = 0;
+         i < REGION_MAP_CITY_MAP_COUNT
+             && (sPokenavCityMaps[i].mapSecId != mapSecId
+                 || sPokenavCityMaps[i].index != pos);
+         i++)
+    {
+    }
+
+    if (i == REGION_MAP_CITY_MAP_COUNT)
+        return;
+
+    FillBgTilemapBufferRect_Palette0(
+        1, 0x1041, 17, 6, 12, 11);
+    CopyToBgTilemapBufferRect(
+        1, state->cityZoomPics[i], 18, 6, 10, 10);
+}
+
+void PrintLandmarkNames(
+    struct PokenavRegionMapGfx *state,
+    u16 mapSecId,
+    s32 pos)
+{
+    s32 i = 0;
+    const u8 *landmarkName;
+
+    while (1)
+    {
+        landmarkName =
+            GetLandmarkName(mapSecId, pos, i);
+        if (landmarkName == 0)
+            break;
+
+        StringCopyPadded(
+            gStringVar1, landmarkName, 0, 12);
+        AddTextPrinterParameterized(
+            state->infoWindowId,
+            1,
+            gStringVar1,
+            0,
+            i * 16 + 18,
+            0xFF,
+            0);
+        i++;
+    }
+}
+
+void CreateCityZoomTextSprites(void)
+{
+    s32 i;
+    s32 y;
+    u8 spriteId;
+    struct PokenavRegionMapSprite *sprite;
+    struct PokenavRegionMapGfx *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP_GFX);
+
+    if (!IsRegionMapZoomed())
+        y = 228;
+    else
+        y = 132;
+
+    for (i = 0; i < 3; i++)
+    {
+        spriteId = CreateSprite(
+            sCityZoomTextSpriteTemplate,
+            152 + i * 32,
+            y,
+            8);
+        sprite = &gPokenavRegionMapSprites[spriteId];
+
+        sprite->data[0] = 0;
+        sprite->data[1] = i * 4;
+        sprite->data[2] = sprite->oam.tileNum;
+        sprite->data[3] = 150;
+        sprite->data[4] = i * 4;
+        sprite->oam.tileNum += i * 4;
+
+        state->cityZoomTextSprites[i] = sprite;
+    }
+}
+
+void SpriteCB_CityZoomText(struct PokenavRegionMapSprite *sprite)
+{
+    if (sprite->data[3])
+    {
+        sprite->data[3]--;
+        return;
+    }
+
+    if (++sprite->data[0] > 11)
+        sprite->data[0] = 0;
+
+    if (++sprite->data[1] > 60)
+        sprite->data[1] = 0;
+
+    sprite->oam.tileNum =
+        sprite->data[2] + sprite->data[1];
+
+    if (sprite->data[5] < 4)
+    {
+        if (sprite->data[0] == 0)
+        {
+            sprite->data[5]++;
+            sprite->data[3] = 120;
+        }
+    }
+    else
+    {
+        if (sprite->data[1] == sprite->data[4])
+        {
+            sprite->data[5] = 0;
+            sprite->data[0] = 0;
+            sprite->data[3] = 120;
+        }
+    }
+}
+
+void UpdateCityZoomTextPosition(void)
+{
+    s32 i;
+    s32 y;
+    struct PokenavRegionMapGfx *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP_GFX);
+
+    y = 132 - (GetBgY(1) >> 8);
+
+    for (i = 0; i < 3; i++)
+        state->cityZoomTextSprites[i]->y = y;
+}
+
+void SetCityZoomTextInvisibility(u32 invisible)
+{
+    s32 i;
+    struct PokenavRegionMapGfx *state =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP_GFX);
+
+    for (i = 0; i < 3; i++)
+        state->cityZoomTextSprites[i]->invisible = invisible;
 }
