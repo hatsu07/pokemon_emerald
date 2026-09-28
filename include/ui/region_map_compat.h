@@ -165,6 +165,7 @@ void InitRegionMapData(struct RegionMap *regionMap, const struct BgTemplate *tem
 bool8 LoadRegionMapGfx(void);
 void UpdateRegionMapVideoRegs(void);
 void InitRegionMap(struct RegionMap *regionMap, bool8 zoomed);
+void FieldInitRegionMap(MainCallback callback);
 u8 DoRegionMapInputCallback(void);
 bool8 UpdateRegionMapZoom(void);
 void FreeRegionMapIconResources(void);

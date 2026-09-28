@@ -1,7 +1,9 @@
 #include "core/global.h"
+#include "field/callbacks_compat.h"
 #include "field/event_data_compat.h"
 #include "pokemon/pokemon_api_compat.h"
 #include "system/local_time.h"
+#include "ui/region_map_compat.h"
 
 u8 GetLeadMonIndex(void);
 
@@ -42,5 +44,12 @@ u8 GetLeadMonFriendshipScore(void)
         return 1;
     else
         return 0;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CB2_FIELD_SHOW_REGION_MAP)
+void CB2_FieldShowRegionMap(void)
+{
+    FieldInitRegionMap(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 #endif

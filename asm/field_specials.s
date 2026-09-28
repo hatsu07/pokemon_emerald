@@ -1953,17 +1953,6 @@ _08138C32:
 
 .if FIELD_SPECIALS_PART != 1
 
-	thumb_func_start CB2_FieldShowRegionMap
-CB2_FieldShowRegionMap:
-	push {lr}
-	ldr r0, _08138D00
-	bl FieldInitRegionMap
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08138D00: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
-	thumb_func_end CB2_FieldShowRegionMap
-
 	thumb_func_start FieldShowRegionMap
 FieldShowRegionMap:
 	push {lr}
