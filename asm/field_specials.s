@@ -1953,68 +1953,6 @@ _08138C32:
 
 .if FIELD_SPECIALS_PART != 1
 
-	thumb_func_start LotteryCornerComputerEffect
-LotteryCornerComputerEffect:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r1, #0xe
-	ldrsh r0, [r4, r1]
-	cmp r0, #6
-	bne _0813900A
-	movs r0, #0
-	strh r0, [r4, #0xe]
-	movs r1, #0x10
-	ldrsh r0, [r4, r1]
-	cmp r0, #0
-	beq _08138FD4
-	ldr r2, _08138FCC
-	movs r0, #0x12
-	movs r1, #8
-	bl MapGridSetMetatileIdAt
-	ldr r2, _08138FD0
-	movs r0, #0x12
-	movs r1, #9
-	bl MapGridSetMetatileIdAt
-	b _08138FEA
-	.align 2, 0
-_08138FCC: .4byte 0x00000E9D
-_08138FD0: .4byte 0x00000EA5
-_08138FD4:
-	ldr r2, _08139018
-	movs r0, #0x12
-	movs r1, #8
-	bl MapGridSetMetatileIdAt
-	movs r2, #0xe6
-	lsls r2, r2, #4
-	movs r0, #0x12
-	movs r1, #9
-	bl MapGridSetMetatileIdAt
-_08138FEA:
-	bl DrawWholeMapView
-	ldrh r0, [r4, #0x10]
-	movs r1, #1
-	eors r0, r1
-	strh r0, [r4, #0x10]
-	ldrh r0, [r4, #0xc]
-	adds r0, #1
-	strh r0, [r4, #0xc]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #5
-	bne _0813900A
-	ldrb r0, [r4, #0xa]
-	bl DestroyTask
-_0813900A:
-	ldrh r0, [r4, #0xe]
-	adds r0, #1
-	strh r0, [r4, #0xe]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08139018: .4byte 0x00000E58
-	thumb_func_end LotteryCornerComputerEffect
-
 	thumb_func_start EndLotteryCornerComputerEffect
 EndLotteryCornerComputerEffect:
 	push {lr}

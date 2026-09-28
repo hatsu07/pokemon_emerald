@@ -236,3 +236,28 @@ void Task_LotteryCornerComputerEffect(u8 taskId)
         LotteryCornerComputerEffect(task);
 }
 #endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_LOTTERY_CORNER_COMPUTER_EFFECT)
+void LotteryCornerComputerEffect(struct Task *task)
+{
+    if (task->data[3] == 6)
+    {
+        task->data[3] = 0;
+        if (task->data[4])
+        {
+            MapGridSetMetatileIdAt(18, 8, 0xe9d);
+            MapGridSetMetatileIdAt(18, 9, 0xea5);
+        }
+        else
+        {
+            MapGridSetMetatileIdAt(18, 8, 0xe58);
+            MapGridSetMetatileIdAt(18, 9, 0xe60);
+        }
+        DrawWholeMapView();
+        task->data[4] ^= 1;
+        if (++task->data[2] == 5)
+            DestroyTask(task->data[1]);
+    }
+    task->data[3]++;
+}
+#endif
