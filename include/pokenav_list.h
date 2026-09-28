@@ -21,4 +21,12 @@ struct PokenavListTemplate
 
 void ToggleMatchCallVerticalArrows(u32 invisible);
 
+u32 PokenavList_IsMoveWindowTaskActive(void);
+s32 MatchCall_MoveCursorUp(void);
+s32 MatchCall_MoveCursorDown(void);
+s32 MatchCall_PageUp(void);
+s32 MatchCall_PageDown(void);
+u32 GetSelectedMatchCall(void);
+u32 GetMatchCallListTopIndex(void);
+
 #endif

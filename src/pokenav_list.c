@@ -30,6 +30,10 @@
 #define POKENAV_LT_FINISH 4
 #define POKENAV_LT_SET_STATE(state) ((state) + 5)
 
+#define POKENAV_BG_COORD_SET 0
+#define POKENAV_BG_COORD_ADD 1
+#define POKENAV_BG_COORD_SUB 2
+
 #define POKENAV_CHECK_PAGE_STRATEGY 0
 #define POKENAV_CHECK_PAGE_POKEMON 1
 #define POKENAV_CHECK_PAGE_INTRO_1 2
@@ -207,8 +211,6 @@ extern u32 LoopedTask_ReshowListFromCheckPage(s32 state);
 extern bool8 IsDma3ManagerBusyWithBgCopy(void);
 extern void ToggleMatchCallArrows(struct PokenavList *list, u32 invisible);
 extern void EraseListEntry(struct PokenavListMenuWindow *listWindow, s32 offset, s32 entries);
-extern void MatchCall_MoveWindow(s32 delta, u32 printItems);
-extern u32 PokenavList_IsMoveWindowTaskActive(void);
 extern void PrintCheckPageTrainerName(
     struct PokenavListWindowState *state,
     struct PokenavList *list);
@@ -229,14 +231,24 @@ extern void PrintListItems(
     struct PokenavList *list);
 extern u32 IsPrintListItemsTaskActive(void);
 
+extern s32 GetBgY(u8 bg);
+extern s32 ChangeBgY(u8 bg, s32 value, u8 op);
+extern u32 sMoveWindowDownIndex;
+
+u32 ShouldShowUpArrow(void);
+u32 ShouldShowDownArrow(void);
+void MatchCall_MoveWindow(s32 delta, u32 printItems);
+void CreateMoveListWindowTask(s32 delta, struct PokenavList *list);
+u32 LoopedTask_MoveListWindow(s32 state);
+u32 PokenavList_IsMoveWindowTaskActive(void);
+struct PokenavListWindowState *GetMatchCallWindowStruct(void);
+
 extern u16 AddWindow(const struct PokenavWindowTemplateCompat *template);
 
 extern void DestroySprite(struct Sprite *sprite);
 extern void FreeSpriteTilesByTag(u16 tag);
 extern void FreeSpritePaletteByTag(u16 tag);
 extern void gPriorityABattleAnimSpriteCallbackDummy(struct Sprite *sprite);
-extern u32 ShouldShowDownArrow(void);
-extern u32 ShouldShowUpArrow(void);
 
 void SpriteCB_MatchCallRightArrow(struct Sprite *sprite);
 void SpriteCB_MatchCallDownArrow(struct Sprite *sprite);
@@ -1004,5 +1016,241 @@ void PokenavList_DrawCurrentItemIcon(void)
         windowState->windowTopIndex + windowState->selectedIndexOffset,
         (list->listWindow.unkA + windowState->selectedIndexOffset) & 0xF);
     CopyWindowToVram(list->listWindow.windowId, POKENAV_COPYWIN_MAP);
+}
+#endif
+
+#if defined(POKENAV_LIST_SHOULD_SHOW_UP_ARROW)
+u32 ShouldShowUpArrow(void)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+    return list->windowState.windowTopIndex != 0;
+}
+#endif
+
+#if defined(POKENAV_LIST_SHOULD_SHOW_DOWN_ARROW)
+u32 ShouldShowDownArrow(void)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+    struct PokenavListWindowState *windowState = &list->windowState;
+    return windowState->windowTopIndex + windowState->entriesOnscreen
+        < windowState->listLength;
+}
+#endif
+
+#if defined(POKENAV_LIST_MOVE_WINDOW)
+void MatchCall_MoveWindow(s32 delta, u32 printItems)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+    struct PokenavListWindowState *windowState = &list->windowState;
+
+    if (delta < 0)
+    {
+        if (windowState->windowTopIndex + delta < 0)
+            delta = -1 * windowState->windowTopIndex;
+        if (printItems)
+            PrintListItems(windowState->listPtr, windowState->windowTopIndex + delta,
+                delta * -1, windowState->listItemSize, delta, list);
+    }
+    else if (printItems)
+    {
+        s32 index = sMoveWindowDownIndex =
+            windowState->windowTopIndex + windowState->entriesOnscreen;
+        if (index + delta >= windowState->listLength)
+            delta = windowState->listLength - index;
+        PrintListItems(windowState->listPtr, index, delta,
+            windowState->listItemSize, windowState->entriesOnscreen, list);
+    }
+
+    CreateMoveListWindowTask(delta, list);
+    windowState->windowTopIndex += delta;
+}
+#endif
+
+#if defined(POKENAV_LIST_CREATE_MOVE_WINDOW_TASK)
+void CreateMoveListWindowTask(s32 delta, struct PokenavList *list)
+{
+    list->startBgY = GetBgY(list->listWindow.bg);
+    list->endBgY = list->startBgY + (delta << 12);
+    if (delta > 0)
+        list->bgMoveType = POKENAV_BG_COORD_ADD;
+    else
+        list->bgMoveType = POKENAV_BG_COORD_SUB;
+    list->moveDelta = delta;
+    list->moveListWindowLoopedTaskId = CreateLoopedTask(LoopedTask_MoveListWindow, 6);
+}
+#endif
+
+#if defined(POKENAV_LIST_LOOPED_TASK_MOVE_WINDOW)
+u32 LoopedTask_MoveListWindow(s32 state)
+{
+    s32 oldY, newY;
+    u32 finished;
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+
+    switch (state)
+    {
+    case 0:
+        if (!IsPrintListItemsTaskActive())
+            return POKENAV_LT_INC_AND_CONTINUE;
+        return POKENAV_LT_PAUSE;
+    case 1:
+        finished = 0;
+        oldY = GetBgY(list->listWindow.bg);
+        newY = ChangeBgY(list->listWindow.bg, 0x800, (u8)list->bgMoveType);
+        if (list->bgMoveType == POKENAV_BG_COORD_SUB)
+        {
+            if ((oldY > list->endBgY || oldY <= list->startBgY)
+                && newY <= list->endBgY)
+                finished = 1;
+        }
+        else
+        {
+            if ((oldY < list->endBgY || oldY >= list->startBgY)
+                && newY >= list->endBgY)
+                finished = 1;
+        }
+        if (finished)
+        {
+            list->listWindow.unkA =
+                (list->listWindow.unkA + list->moveDelta) & 0xF;
+            ChangeBgY(list->listWindow.bg, list->endBgY, POKENAV_BG_COORD_SET);
+            return POKENAV_LT_FINISH;
+        }
+        return POKENAV_LT_PAUSE;
+    }
+    return POKENAV_LT_FINISH;
+}
+#endif
+
+#if defined(POKENAV_LIST_IS_MOVE_WINDOW_TASK_ACTIVE)
+u32 PokenavList_IsMoveWindowTaskActive(void)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+    return IsLoopedTaskActive(list->moveListWindowLoopedTaskId);
+}
+#endif
+
+#if defined(POKENAV_LIST_GET_WINDOW_STATE)
+struct PokenavListWindowState *GetMatchCallWindowStruct(void)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+    return &list->windowState;
+}
+#endif
+
+#if defined(POKENAV_LIST_MOVE_CURSOR_UP)
+s32 MatchCall_MoveCursorUp(void)
+{
+    struct PokenavListWindowState *windowState = GetMatchCallWindowStruct();
+    if (windowState->selectedIndexOffset != 0)
+    {
+        windowState->selectedIndexOffset--;
+        return 1;
+    }
+    if (ShouldShowUpArrow())
+    {
+        MatchCall_MoveWindow(-1, 1);
+        return 2;
+    }
+    return 0;
+}
+#endif
+
+#if defined(POKENAV_LIST_MOVE_CURSOR_DOWN)
+s32 MatchCall_MoveCursorDown(void)
+{
+    struct PokenavListWindowState *windowState = GetMatchCallWindowStruct();
+    if (windowState->windowTopIndex + windowState->selectedIndexOffset
+        >= windowState->listLength - 1)
+        return 0;
+    if (windowState->selectedIndexOffset < windowState->entriesOnscreen - 1)
+    {
+        windowState->selectedIndexOffset++;
+        return 1;
+    }
+    if (ShouldShowDownArrow())
+    {
+        MatchCall_MoveWindow(1, 1);
+        return 2;
+    }
+    return 0;
+}
+#endif
+
+#if defined(POKENAV_LIST_PAGE_UP)
+s32 MatchCall_PageUp(void)
+{
+    s32 scroll;
+    struct PokenavListWindowState *windowState = GetMatchCallWindowStruct();
+
+    if (ShouldShowUpArrow())
+    {
+        if (windowState->windowTopIndex >= windowState->entriesOnscreen)
+            scroll = windowState->entriesOnscreen;
+        else
+            scroll = windowState->windowTopIndex;
+        MatchCall_MoveWindow(scroll * -1, 1);
+        return 2;
+    }
+    else if (windowState->selectedIndexOffset != 0)
+    {
+        windowState->selectedIndexOffset = 0;
+        return 1;
+    }
+    return 0;
+}
+#endif
+
+#if defined(POKENAV_LIST_PAGE_DOWN)
+s32 MatchCall_PageDown(void)
+{
+    struct PokenavListWindowState *windowState = GetMatchCallWindowStruct();
+
+    if (ShouldShowDownArrow())
+    {
+        s32 windowBottomIndex =
+            windowState->windowTopIndex + windowState->entriesOnscreen;
+        s32 scroll =
+            windowState->entriesOffscreen - windowState->windowTopIndex;
+        if (windowBottomIndex <= windowState->entriesOffscreen)
+            scroll = windowState->entriesOnscreen;
+        MatchCall_MoveWindow(scroll, 1);
+        return 2;
+    }
+    else
+    {
+        s32 cursor, lastVisibleIndex;
+        if (windowState->listLength >= windowState->entriesOnscreen)
+        {
+            cursor = windowState->selectedIndexOffset;
+            lastVisibleIndex = windowState->entriesOnscreen;
+        }
+        else
+        {
+            cursor = windowState->selectedIndexOffset;
+            lastVisibleIndex = windowState->listLength;
+        }
+        lastVisibleIndex -= 1;
+        if (cursor >= lastVisibleIndex)
+            return 0;
+        windowState->selectedIndexOffset = lastVisibleIndex;
+        return 1;
+    }
+}
+#endif
+
+#if defined(POKENAV_LIST_GET_SELECTED_MATCH_CALL)
+u32 GetSelectedMatchCall(void)
+{
+    struct PokenavListWindowState *windowState = GetMatchCallWindowStruct();
+    return windowState->windowTopIndex + windowState->selectedIndexOffset;
+}
+#endif
+
+#if defined(POKENAV_LIST_GET_TOP_INDEX)
+u32 GetMatchCallListTopIndex(void)
+{
+    struct PokenavListWindowState *windowState = GetMatchCallWindowStruct();
+    return windowState->windowTopIndex;
 }
 #endif

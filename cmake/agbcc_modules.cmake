@@ -4054,6 +4054,59 @@ add_agbcc_module(POKENAV_LIST_LOOPED_TASK_RESHOW_CHECK_PAGE pokenav_list_looped_
     SOURCE pokenav_list
     DEFINES POKENAV_LIST_LOOPED_TASK_RESHOW_CHECK_PAGE)
 
+# pokenav_list navigation / scrolling core
+add_agbcc_module(POKENAV_LIST_SHOULD_SHOW_UP_ARROW pokenav_list_should_show_up_arrow
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_SHOULD_SHOW_UP_ARROW)
+
+add_agbcc_module(POKENAV_LIST_SHOULD_SHOW_DOWN_ARROW pokenav_list_should_show_down_arrow
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_SHOULD_SHOW_DOWN_ARROW)
+
+add_agbcc_module(POKENAV_LIST_MOVE_WINDOW pokenav_list_move_window
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_MOVE_WINDOW)
+
+add_agbcc_module(POKENAV_LIST_CREATE_MOVE_WINDOW_TASK pokenav_list_create_move_window_task
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_CREATE_MOVE_WINDOW_TASK)
+
+add_agbcc_module(POKENAV_LIST_LOOPED_TASK_MOVE_WINDOW pokenav_list_looped_task_move_window
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_LOOPED_TASK_MOVE_WINDOW)
+
+add_agbcc_module(POKENAV_LIST_IS_MOVE_WINDOW_TASK_ACTIVE pokenav_list_is_move_window_task_active
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_IS_MOVE_WINDOW_TASK_ACTIVE)
+
+add_agbcc_module(POKENAV_LIST_GET_WINDOW_STATE pokenav_list_get_window_state
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_GET_WINDOW_STATE)
+
+add_agbcc_module(POKENAV_LIST_MOVE_CURSOR_UP pokenav_list_move_cursor_up
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_MOVE_CURSOR_UP)
+
+add_agbcc_module(POKENAV_LIST_MOVE_CURSOR_DOWN pokenav_list_move_cursor_down
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_MOVE_CURSOR_DOWN)
+
+add_agbcc_module(POKENAV_LIST_PAGE_UP pokenav_list_page_up
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_PAGE_UP)
+
+add_agbcc_module(POKENAV_LIST_PAGE_DOWN pokenav_list_page_down
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_PAGE_DOWN)
+
+add_agbcc_module(POKENAV_LIST_GET_SELECTED_MATCH_CALL pokenav_list_get_selected_match_call
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_GET_SELECTED_MATCH_CALL)
+
+add_agbcc_module(POKENAV_LIST_GET_TOP_INDEX pokenav_list_get_top_index
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_GET_TOP_INDEX)
+
 # pokenav_list check-page wrappers and current item icon refresh
 add_agbcc_module(POKENAV_LIST_ERASE_CHECK_PAGE_WRAPPER pokenav_list_erase_check_page_wrapper
     SOURCE pokenav_list
