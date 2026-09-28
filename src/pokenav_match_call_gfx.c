@@ -86,6 +86,19 @@ extern u32 WaitForCallingDotsText(struct Pokenav_MatchCallGfx *gfx);
 extern void PrintCallingDots(struct Pokenav_MatchCallGfx *gfx);
 extern u32 IsDma3ManagerBusyWithBgCopy2(struct Pokenav_MatchCallGfx *gfx);
 extern void DrawMsgBoxForMatchCallMsg(struct Pokenav_MatchCallGfx *gfx);
+extern void SetLeftHeaderSpritesInvisibility(void);
+extern u32 MainMenuLoopedTaskIsBusy(void);
+extern void StartMenuHeaderScrollUp(void);
+extern void TrainerPicSlideOffscreen(struct Pokenav_MatchCallGfx *gfx);
+extern u32 WaitForTrainerPic(struct Pokenav_MatchCallGfx *gfx);
+extern void LoadCheckPageTrainerPic(struct Pokenav_MatchCallGfx *gfx);
+extern void UpdateWindowsToShowCheckPage(struct Pokenav_MatchCallGfx *gfx);
+extern s32 GetIndexDeltaOfNextCheckPageUp(s32 index);
+extern s32 GetIndexDeltaOfNextCheckPageDown(s32 index);
+extern void PokenavList_ReshowListFromCheckPage(void);
+extern void PrintCheckPageInfo(s16 delta);
+extern u32 PokenavList_IsTaskActive(void);
+extern void PokenavList_EraseListForCheckPage(void);
 extern u32 IsDma3ManagerBusyWithBgCopy_(void);
 extern u32 AreLeftHeaderSpritesMoving(void);
 
@@ -619,5 +632,193 @@ u32 CloseMatchCallMessage(s32 state)
     }
 
     return result;
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_CHECK_PAGE_NAVIGATION_CORE)
+u32 ShowCheckPage(s32 state)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        PlaySE(5);
+        PokenavList_EraseListForCheckPage();
+        UpdateWindowsToShowCheckPage(gfx);
+        return 0;
+
+    case 1:
+        if (PokenavList_IsTaskActive()
+            || IsDma3ManagerBusyWithBgCopy1(gfx))
+        {
+            return 2;
+        }
+
+        PrintHelpBarText(8);
+        return 0;
+
+    case 2:
+        PrintCheckPageInfo(0);
+        LoadCheckPageTrainerPic(gfx);
+        return 0;
+
+    case 3:
+        if (PokenavList_IsTaskActive()
+            || WaitForTrainerPic(gfx)
+            || WaitForHelpBar())
+        {
+            return 2;
+        }
+        break;
+    }
+
+    return 4;
+}
+
+u32 ShowCheckPageDown(s32 state)
+{
+    s32 topIndex;
+    s32 delta;
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        topIndex = GetMatchCallListTopIndex();
+        delta = GetIndexDeltaOfNextCheckPageDown(topIndex);
+        if (delta != 0)
+        {
+            PlaySE(5);
+            gfx->pageDelta = delta;
+            TrainerPicSlideOffscreen(gfx);
+            return 0;
+        }
+        break;
+
+    case 1:
+        if (WaitForTrainerPic(gfx))
+            return 2;
+
+        PrintMatchCallLocation(gfx, gfx->pageDelta);
+        return 0;
+
+    case 2:
+        PrintCheckPageInfo(gfx->pageDelta);
+        return 0;
+
+    case 3:
+        LoadCheckPageTrainerPic(gfx);
+        return 0;
+
+    case 4:
+        if (PokenavList_IsTaskActive() || WaitForTrainerPic(gfx))
+            return 2;
+        break;
+    }
+
+    return 4;
+}
+
+u32 ExitCheckPage(s32 state)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        PlaySE(5);
+        TrainerPicSlideOffscreen(gfx);
+        PokenavList_ReshowListFromCheckPage();
+        return 0;
+
+    case 1:
+        if (PokenavList_IsTaskActive() || WaitForTrainerPic(gfx))
+            return 2;
+
+        PrintHelpBarText(6);
+        UpdateMatchCallInfoBox(gfx);
+        return 0;
+
+    case 2:
+        if (IsDma3ManagerBusyWithBgCopy())
+            return 2;
+        break;
+    }
+
+    return 4;
+}
+
+u32 ShowCheckPageUp(s32 state)
+{
+    s32 topIndex;
+    s32 delta;
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        topIndex = GetMatchCallListTopIndex();
+        delta = GetIndexDeltaOfNextCheckPageUp(topIndex);
+        if (delta != 0)
+        {
+            PlaySE(5);
+            gfx->pageDelta = delta;
+            TrainerPicSlideOffscreen(gfx);
+            return 0;
+        }
+        break;
+
+    case 1:
+        if (WaitForTrainerPic(gfx))
+            return 2;
+
+        PrintMatchCallLocation(gfx, gfx->pageDelta);
+        return 0;
+
+    case 2:
+        PrintCheckPageInfo(gfx->pageDelta);
+        return 0;
+
+    case 3:
+        LoadCheckPageTrainerPic(gfx);
+        return 0;
+
+    case 4:
+        if (PokenavList_IsTaskActive() || WaitForTrainerPic(gfx))
+            return 2;
+        break;
+    }
+
+    return 4;
+}
+
+u32 ExitMatchCall(s32 state)
+{
+    switch (state)
+    {
+    case 0:
+        PlaySE(5);
+        SetPokeballIconsFlashing(FALSE);
+        PokenavFadeScreen(0);
+        StartMenuHeaderScrollUp();
+        return 0;
+
+    case 1:
+        if (IsDma3ManagerBusyWithBgCopy_()
+            || MainMenuLoopedTaskIsBusy())
+        {
+            return 2;
+        }
+
+        SetLeftHeaderSpritesInvisibility();
+        break;
+    }
+
+    return 4;
 }
 #endif
