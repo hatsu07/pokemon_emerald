@@ -549,3 +549,148 @@ void TrainerHill_ResetRunStateIfCourseChanged(void)
         gSaveBlock2Ptr->unk_EF9 = 0;
     }
 }
+
+extern u8 gStringVar4[];
+extern const u8 sRecordWinColors[];
+extern const u8 sText_DexNav_NoInfo[];
+extern const u8 gText_TimeBoard[];
+extern const u8 gText_TimeCleared[];
+extern const u8 TrainerHill_Entrance_Text_ChallengeTime_Copy_Battle[];
+extern const u8 *const sFloorStrings[];
+extern const u8 gTrainerClassNames[][11];
+
+void FillWindowPixelRect(u8 windowId, u8 fillValue, u16 x, u16 y, u16 width, u16 height);
+void AddTextPrinterParameterized3(u8 windowId, u8 fontId, u8 x, u8 y,
+                                  const u8 *colors, s32 speed, const u8 *str);
+u8 *StringExpandPlaceholders(u8 *dest, const u8 *src);
+void PutWindowTilemap(u8 windowId);
+void CopyWindowToVram(u8 windowId, u8 mode);
+
+#define TRAINER_HILL_RECORD_FONT 1
+#define TRAINER_HILL_RECORD_COPYWIN_FULL 3
+#define TRAINER_HILL_RECORD_NO_TEXT_LEN 10
+
+void PrintOnTrainerHillRecordsWindow(void)
+{
+    u8 trainerClass;
+    u8 noRecord[TRAINER_HILL_RECORD_NO_TEXT_LEN];
+    s32 i;
+    s32 j;
+    u16 y;
+    s32 minutes;
+    s32 numFloors;
+    s32 secondsWhole;
+    s32 secondsFraction;
+    s32 total;
+
+    memcpy(noRecord, sText_DexNav_NoInfo - 1, sizeof(noRecord));
+    SetUpDataStruct();
+    FillWindowPixelRect(0, 0, 0, 0, 0xD8, 0x90);
+    TrainerHill_ResetRunStateIfCourseChanged();
+    {
+        const u8 *recordColors;
+        recordColors = sRecordWinColors;
+
+        AddTextPrinterParameterized3(
+            0, TRAINER_HILL_RECORD_FONT, 0x44, 0,
+            recordColors, 0, gText_TimeBoard);
+        asm volatile ("" : : "r"(recordColors) : "r6", "r8", "r9", "r10");
+        AddTextPrinterParameterized3(
+            0, TRAINER_HILL_RECORD_FONT, 0, 0x78,
+            recordColors, 0, gText_TimeCleared);
+
+        numFloors = sTrainerHillDataStruct->challenge.bytes[2];
+
+        total = GetTimerValue(&gSaveBlock1Ptr->trainerHill.bestTime);
+        minutes = total / 3600;
+        total %= 3600;
+        secondsWhole = total / 60;
+        total %= 60;
+        secondsFraction = (total * 168) / 100;
+
+        ConvertIntToDecimalStringN(gStringVar1, minutes, STR_CONV_MODE_RIGHT_ALIGN, 2);
+        ConvertIntToDecimalStringN(gStringVar2, secondsWhole, STR_CONV_MODE_RIGHT_ALIGN, 2);
+        ConvertIntToDecimalStringN(gStringVar3, secondsFraction, STR_CONV_MODE_LEADING_ZEROS, 2);
+        StringExpandPlaceholders(
+            gStringVar4, TrainerHill_Entrance_Text_ChallengeTime_Copy_Battle);
+        AddTextPrinterParameterized3(
+            0, TRAINER_HILL_RECORD_FONT, 0x30, 0x84,
+            recordColors, 0, gStringVar4);
+    }
+
+    if (gSaveBlock2Ptr->savedGame)
+    {
+        for (i = 0; i < numFloors; i++)
+        {
+            y = i * 26 + 14;
+            AddTextPrinterParameterized3(
+                0, TRAINER_HILL_RECORD_FONT, 0x0C, y,
+                sRecordWinColors, 0, sFloorStrings[i]);
+
+            if (GetTimerValue(&gSaveBlock1Ptr->trainerHill.bestTime) == HILL_MAX_TIME)
+            {
+                for (j = 0; j < TRAINERS_PER_FLOOR; j++)
+                {
+                    y = (i * TRAINERS_PER_FLOOR + j) * 13 + 14;
+                    AddTextPrinterParameterized3(
+                        0, TRAINER_HILL_RECORD_FONT, 0x24, y,
+                        sRecordWinColors, 0, noRecord);
+                    AddTextPrinterParameterized3(
+                        0, TRAINER_HILL_RECORD_FONT, 0x90, y,
+                        sRecordWinColors, 0, noRecord + 4);
+                }
+            }
+            else
+            {
+                for (j = 0; j < TRAINERS_PER_FLOOR; j++)
+                {
+                    trainerClass = gFacilityClassToTrainerClass[
+                        sTrainerHillDataStruct->floors[i].trainers[j].facilityClass];
+                    y = (i * TRAINERS_PER_FLOOR + j) * 13 + 14;
+                    AddTextPrinterParameterized3(
+                        0, TRAINER_HILL_RECORD_FONT, 0x24, y,
+                        sRecordWinColors, 0, gTrainerClassNames[trainerClass]);
+                    AddTextPrinterParameterized3(
+                        0, TRAINER_HILL_RECORD_FONT, 0x90, y,
+                        sRecordWinColors, 0,
+                        sTrainerHillDataStruct->floors[i].trainers[j].name);
+                }
+            }
+        }
+    }
+    else
+    {
+        for (i = 0; i < TRAINERS_PER_FLOOR; i++)
+        {
+            y = i * 26 + 14;
+            AddTextPrinterParameterized3(
+                0, TRAINER_HILL_RECORD_FONT, 0x0C, y,
+                sRecordWinColors, 0, sFloorStrings[i]);
+
+            for (j = 0; j < TRAINERS_PER_FLOOR; j++)
+            {
+                y = (i * TRAINERS_PER_FLOOR + j) * 13 + 14;
+                AddTextPrinterParameterized3(
+                    0, TRAINER_HILL_RECORD_FONT, 0x24, y,
+                    sRecordWinColors, 0, noRecord);
+                AddTextPrinterParameterized3(
+                    0, TRAINER_HILL_RECORD_FONT, 0x90, y,
+                    sRecordWinColors, 0, noRecord + 4);
+            }
+        }
+    }
+
+    PutWindowTilemap(0);
+    CopyWindowToVram(0, TRAINER_HILL_RECORD_COPYWIN_FULL);
+    FreeDataStruct();
+}
+
+u32 GetTimerValue(u32 *src)
+{
+    return *src;
+}
+
+void SetTimerValue(u32 *dst, u32 value)
+{
+    *dst = value;
+}
