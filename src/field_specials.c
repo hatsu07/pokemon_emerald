@@ -8,6 +8,7 @@
 u8 GetLeadMonIndex(void);
 void CB2_FieldShowRegionMap(void);
 void Task_PCTurnOnEffect(u8 taskId);
+void PCTurnOnEffect_0(struct Task *task);
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
@@ -77,5 +78,15 @@ void DoLotteryCornerComputerEffect(void)
         gTasks[taskId].data[3] = 0;
         gTasks[taskId].data[4] = FALSE;
     }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_PC_TURN_ON_EFFECT)
+void Task_PCTurnOnEffect(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    if (!task->data[0])
+        PCTurnOnEffect_0(task);
 }
 #endif

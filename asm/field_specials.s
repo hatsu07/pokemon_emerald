@@ -1953,29 +1953,6 @@ _08138C32:
 
 .if FIELD_SPECIALS_PART != 1
 
-	thumb_func_start Task_PCTurnOnEffect
-Task_PCTurnOnEffect:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	ldr r0, _08138D7C
-	adds r1, r1, r0
-	movs r2, #8
-	ldrsh r0, [r1, r2]
-	cmp r0, #0
-	bne _08138D76
-	adds r0, r1, #0
-	bl PCTurnOnEffect_0
-_08138D76:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08138D7C: .4byte gTasks
-	thumb_func_end Task_PCTurnOnEffect
-
 	thumb_func_start PCTurnOnEffect_0
 PCTurnOnEffect_0:
 	push {r4, r5, r6, lr}
