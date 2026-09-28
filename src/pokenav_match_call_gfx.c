@@ -1,5 +1,6 @@
 #include "core/global.h"
 #include "pokenav.h"
+#include "pokenav_list.h"
 
 #define POKENAV_SUBSTRUCT_MATCH_CALL_OPEN 6
 
@@ -63,6 +64,8 @@ extern void ShowBg(u8 bg);
 extern void LoadLeftHeaderGfxForIndex(u32 index);
 extern void ShowLeftHeaderGfx(u32 index, bool8 arg1, bool8 arg2);
 extern void PokenavFadeScreen(u32 fadeType);
+extern void PlaySE(u16 songNum);
+extern bool8 IsDma3ManagerBusyWithBgCopy(void);
 extern u32 IsDma3ManagerBusyWithBgCopy_(void);
 extern u32 AreLeftHeaderSpritesMoving(void);
 
@@ -231,5 +234,175 @@ u32 LoopedTask_OpenMatchCall(s32 state)
     default:
         return 4;
     }
+}
+#endif
+
+#if defined(POKENAV_MATCH_CALL_LIST_MOVEMENT_CORE)
+u32 MatchCallListCursorDown(s32 state)
+{
+    s32 result;
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        PlaySE(5);
+        result = MatchCall_MoveCursorDown();
+        if (result == 1)
+            goto return7;
+        if (result > 1)
+            goto return0;
+        if (result != 0)
+            goto return0;
+        goto finish4;
+
+    return7:
+        return 7;
+
+    case 1:
+        if (PokenavList_IsMoveWindowTaskActive())
+            return 2;
+        // fall through
+    case 2:
+        PrintMatchCallLocation(gfx, 0);
+
+    return0:
+        return 0;
+
+    case 3:
+        if (IsDma3ManagerBusyWithBgCopy())
+            return 2;
+        break;
+    }
+
+finish4:
+    return 4;
+}
+
+u32 MatchCallListCursorUp(s32 state)
+{
+    s32 result;
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        PlaySE(5);
+        result = MatchCall_MoveCursorUp();
+        if (result == 1)
+            goto return7;
+        if (result > 1)
+            goto return0;
+        if (result != 0)
+            goto return0;
+        goto finish4;
+
+    return7:
+        return 7;
+
+    case 1:
+        if (PokenavList_IsMoveWindowTaskActive())
+            return 2;
+        // fall through
+    case 2:
+        PrintMatchCallLocation(gfx, 0);
+
+    return0:
+        return 0;
+
+    case 3:
+        if (IsDma3ManagerBusyWithBgCopy())
+            return 2;
+        break;
+    }
+
+finish4:
+    return 4;
+}
+
+u32 MatchCallListPageDown(s32 state)
+{
+    s32 result;
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        PlaySE(5);
+        result = MatchCall_PageDown();
+        if (result == 1)
+            goto return7;
+        if (result > 1)
+            goto return0;
+        if (result != 0)
+            goto return0;
+        goto finish4;
+
+    return7:
+        return 7;
+
+    case 1:
+        if (PokenavList_IsMoveWindowTaskActive())
+            return 2;
+        // fall through
+    case 2:
+        PrintMatchCallLocation(gfx, 0);
+
+    return0:
+        return 0;
+
+    case 3:
+        if (IsDma3ManagerBusyWithBgCopy())
+            return 2;
+        break;
+    }
+
+finish4:
+    return 4;
+}
+
+u32 MatchCallListPageUp(s32 state)
+{
+    s32 result;
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        PlaySE(5);
+        result = MatchCall_PageUp();
+        if (result == 1)
+            goto return7;
+        if (result > 1)
+            goto return0;
+        if (result != 0)
+            goto return0;
+        goto finish4;
+
+    return7:
+        return 7;
+
+    case 1:
+        if (PokenavList_IsMoveWindowTaskActive())
+            return 2;
+        // fall through
+    case 2:
+        PrintMatchCallLocation(gfx, 0);
+
+    return0:
+        return 0;
+
+    case 3:
+        if (IsDma3ManagerBusyWithBgCopy())
+            return 2;
+        break;
+    }
+
+finish4:
+    return 4;
 }
 #endif
