@@ -261,3 +261,12 @@ void LotteryCornerComputerEffect(struct Task *task)
     task->data[3]++;
 }
 #endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_END_LOTTERY_CORNER_COMPUTER_EFFECT)
+void EndLotteryCornerComputerEffect(void)
+{
+    MapGridSetMetatileIdAt(18, 8, 0xe9d);
+    MapGridSetMetatileIdAt(18, 9, 0xea5);
+    DrawWholeMapView();
+}
+#endif

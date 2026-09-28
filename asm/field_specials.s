@@ -1953,25 +1953,6 @@ _08138C32:
 
 .if FIELD_SPECIALS_PART != 1
 
-	thumb_func_start EndLotteryCornerComputerEffect
-EndLotteryCornerComputerEffect:
-	push {lr}
-	ldr r2, _0813903C
-	movs r0, #0x12
-	movs r1, #8
-	bl MapGridSetMetatileIdAt
-	ldr r2, _08139040
-	movs r0, #0x12
-	movs r1, #9
-	bl MapGridSetMetatileIdAt
-	bl DrawWholeMapView
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0813903C: .4byte 0x00000E9D
-_08139040: .4byte 0x00000EA5
-	thumb_func_end EndLotteryCornerComputerEffect
-
 	thumb_func_start ResetTrickHouseEndRoomFlag
 ResetTrickHouseEndRoomFlag:
 	push {lr}
