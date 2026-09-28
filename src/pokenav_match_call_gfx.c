@@ -1324,3 +1324,272 @@ u32 WaitForCallMessageBoxErase(struct Pokenav_MatchCallGfx *gfx)
     return IsDma3ManagerBusyWithBgCopy();
 }
 #endif
+
+#if defined(POKENAV_MATCH_CALL_SPRITE_AND_TRAINER_PIC_CORE)
+struct MatchCallCompressedSpriteSheetCompat
+{
+    const void *data;
+    u16 size;
+    u16 tag;
+};
+
+struct MatchCallCompressedSpritePaletteCompat
+{
+    const void *data;
+    u16 tag;
+    u16 pad;
+};
+
+struct MatchCallSpriteCompat
+{
+    u8 filler00[0x1C];
+    void (*callback)(struct MatchCallSpriteCompat *sprite);
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
+    u8 filler28[6];
+    s16 data[8];
+    u8 filler3E_0:2;
+    u8 invisible:1;
+    u8 filler3E_3:5;
+    u8 filler3F[5];
+};
+
+typedef char MatchCallSpriteCompat_SizeCheck[
+    sizeof(struct MatchCallSpriteCompat) == 0x44 ? 1 : -1];
+
+enum
+{
+    MATCH_CALL_GFXTAG_CURSOR = 7,
+    MATCH_CALL_GFXTAG_TRAINER_PIC = 8,
+    MATCH_CALL_PALTAG_CURSOR = 12,
+    MATCH_CALL_PALTAG_TRAINER_PIC = 13,
+};
+
+#define MATCH_CALL_OBJ_VRAM0 ((u8 *)0x06010000)
+
+extern const struct MatchCallCompressedSpriteSheetCompat
+    sOptionsCursorSpriteSheets[];
+extern const u8 sOptionsCursorSpritePalettes[];
+extern const u8 sOptionsCursorSpriteTemplate[];
+extern const u8 sTrainerPicSpriteTemplate[];
+extern struct MatchCallSpriteCompat gMatchCallSprites[] asm("gSprites");
+extern const struct MatchCallCompressedSpriteSheetCompat
+    gTrainerFrontPicTable[];
+extern const struct MatchCallCompressedSpritePaletteCompat
+    gTrainerFrontPicPaletteTable[];
+
+extern u16 LoadCompressedSpriteSheet(
+    const struct MatchCallCompressedSpriteSheetCompat *sheet);
+extern u16 LoadSpriteSheet(
+    const struct MatchCallCompressedSpriteSheetCompat *sheet);
+extern u8 AllocSpritePalette(u16 tag);
+extern u8 CreateSprite(
+    const void *template, s16 x, s16 y, u8 subpriority);
+extern void DestroySprite(struct Sprite *sprite);
+extern void FreeSpriteTilesByTag(u16 tag);
+extern void FreeSpritePaletteByTag(u16 tag);
+extern s32 GetMatchCallTrainerPic(s32 index);
+extern void DecompressPicFromTable(
+    const struct MatchCallCompressedSpriteSheetCompat *src,
+    void *dest,
+    u32 species);
+extern void LZ77UnCompWram(const void *src, void *dest);
+extern s16 RequestDma3Copy(
+    const void *src, void *dest, u16 size, u8 mode);
+extern void LoadPalette(const void *src, u16 offset, u16 size);
+extern s16 CheckForSpaceForDma3Request(s16 index);
+extern void gPriorityABattleAnimSpriteCallbackDummy(
+    struct MatchCallSpriteCompat *sprite);
+
+void UpdateCursorGfxPos(struct Pokenav_MatchCallGfx *gfx, s32 top);
+void SpriteCB_OptionsCursor(struct MatchCallSpriteCompat *sprite);
+struct Sprite *CreateMatchCallTrainerPicSprite(void);
+void SpriteCB_TrainerPicSlideOnscreen(
+    struct MatchCallSpriteCompat *sprite);
+void SpriteCB_MatchCallTrainerPicSlideOffscreen(
+    struct MatchCallSpriteCompat *sprite);
+
+void AllocMatchCallSprites(void)
+{
+    u32 i;
+    u8 paletteNum;
+    struct MatchCallCompressedSpriteSheetCompat spriteSheet;
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    for (i = 0; i < 1; i++)
+        LoadCompressedSpriteSheet(&sOptionsCursorSpriteSheets[i]);
+
+    Pokenav_AllocAndLoadPalettes(
+        (const struct SpritePalette *)sOptionsCursorSpritePalettes);
+    gfx->optionsCursorSprite = 0;
+
+    spriteSheet.data = gfx->trainerPicGfx;
+    spriteSheet.size = sizeof(gfx->trainerPicGfx);
+    spriteSheet.tag = MATCH_CALL_GFXTAG_TRAINER_PIC;
+    gfx->trainerPicGfxPtr =
+        MATCH_CALL_OBJ_VRAM0 + LoadSpriteSheet(&spriteSheet) * 0x20;
+
+    paletteNum = AllocSpritePalette(MATCH_CALL_PALTAG_TRAINER_PIC);
+    gfx->trainerPicPalOffset = 0x100 + paletteNum * 16;
+    gfx->trainerPicSprite = CreateMatchCallTrainerPicSprite();
+    ((struct MatchCallSpriteCompat *)gfx->trainerPicSprite)->invisible =
+        TRUE;
+}
+
+void FreeMatchCallSprites(void)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    if (gfx->optionsCursorSprite)
+        DestroySprite(gfx->optionsCursorSprite);
+    if (gfx->trainerPicSprite)
+        DestroySprite(gfx->trainerPicSprite);
+
+    FreeSpriteTilesByTag(MATCH_CALL_GFXTAG_TRAINER_PIC);
+    FreeSpriteTilesByTag(MATCH_CALL_GFXTAG_CURSOR);
+    FreeSpritePaletteByTag(MATCH_CALL_PALTAG_CURSOR);
+    FreeSpritePaletteByTag(MATCH_CALL_PALTAG_TRAINER_PIC);
+}
+
+void CreateOptionsCursorSprite(
+    struct Pokenav_MatchCallGfx *gfx, s32 top)
+{
+    if (!gfx->optionsCursorSprite)
+    {
+        u8 spriteId =
+            CreateSprite(sOptionsCursorSpriteTemplate, 8, 80, 5);
+
+        gfx->optionsCursorSprite =
+            (struct Sprite *)&gMatchCallSprites[spriteId];
+        UpdateCursorGfxPos(gfx, top);
+    }
+}
+
+void CloseMatchCallSelectOptionsWindow(
+    struct Pokenav_MatchCallGfx *gfx)
+{
+    DestroySprite(gfx->optionsCursorSprite);
+    gfx->optionsCursorSprite = 0;
+}
+
+void UpdateCursorGfxPos(
+    struct Pokenav_MatchCallGfx *gfx, s32 top)
+{
+    struct MatchCallSpriteCompat *sprite =
+        (struct MatchCallSpriteCompat *)gfx->optionsCursorSprite;
+
+    sprite->y2 = top * 16;
+}
+
+void SpriteCB_OptionsCursor(struct MatchCallSpriteCompat *sprite)
+{
+    if (++sprite->data[0] > 3)
+    {
+        sprite->data[0] = 0;
+        sprite->x2 = (sprite->x2 + 1) & 7;
+    }
+}
+
+struct Sprite *CreateMatchCallTrainerPicSprite(void)
+{
+    u8 spriteId =
+        CreateSprite(sTrainerPicSpriteTemplate, 44, 104, 6);
+
+    return (struct Sprite *)&gMatchCallSprites[spriteId];
+}
+
+void LoadCheckPageTrainerPic(struct Pokenav_MatchCallGfx *gfx)
+{
+    u16 cursor;
+    s32 trainerPic =
+        GetMatchCallTrainerPic(GetSelectedMatchCall());
+
+    if (trainerPic >= 0)
+    {
+        DecompressPicFromTable(
+            &gTrainerFrontPicTable[trainerPic],
+            gfx->trainerPicGfx,
+            0);
+        LZ77UnCompWram(
+            gTrainerFrontPicPaletteTable[trainerPic].data,
+            gfx->trainerPicPal);
+
+        cursor = RequestDma3Copy(
+            gfx->trainerPicGfx,
+            gfx->trainerPicGfxPtr,
+            sizeof(gfx->trainerPicGfx),
+            1);
+        LoadPalette(
+            gfx->trainerPicPal,
+            gfx->trainerPicPalOffset,
+            sizeof(gfx->trainerPicPal));
+
+        ((struct MatchCallSpriteCompat *)gfx->trainerPicSprite)->data[0] = 0;
+        ((struct MatchCallSpriteCompat *)gfx->trainerPicSprite)->data[7] =
+            cursor;
+        ((struct MatchCallSpriteCompat *)gfx->trainerPicSprite)->callback =
+            SpriteCB_TrainerPicSlideOnscreen;
+    }
+}
+
+void TrainerPicSlideOffscreen(
+    struct Pokenav_MatchCallGfx *gfx)
+{
+    struct MatchCallSpriteCompat *sprite =
+        (struct MatchCallSpriteCompat *)gfx->trainerPicSprite;
+
+    sprite->callback =
+        SpriteCB_MatchCallTrainerPicSlideOffscreen;
+}
+
+u32 WaitForTrainerPic(struct Pokenav_MatchCallGfx *gfx)
+{
+    struct MatchCallSpriteCompat *sprite =
+        (struct MatchCallSpriteCompat *)gfx->trainerPicSprite;
+
+    return sprite->callback
+        != gPriorityABattleAnimSpriteCallbackDummy;
+}
+
+void SpriteCB_TrainerPicSlideOnscreen(
+    struct MatchCallSpriteCompat *sprite)
+{
+    switch (sprite->data[0])
+    {
+    case 0:
+        if (CheckForSpaceForDma3Request(sprite->data[7]) != -1)
+        {
+            sprite->x2 = -80;
+            sprite->invisible = FALSE;
+            sprite->data[0]++;
+        }
+        break;
+
+    case 1:
+        sprite->x2 += 8;
+        if (sprite->x2 >= 0)
+        {
+            sprite->x2 = 0;
+            sprite->callback =
+                gPriorityABattleAnimSpriteCallbackDummy;
+        }
+        break;
+    }
+}
+
+void SpriteCB_MatchCallTrainerPicSlideOffscreen(
+    struct MatchCallSpriteCompat *sprite)
+{
+    sprite->x2 -= 8;
+    if (sprite->x2 <= -80)
+    {
+        sprite->invisible = TRUE;
+        sprite->callback =
+            gPriorityABattleAnimSpriteCallbackDummy;
+    }
+}
+#endif
