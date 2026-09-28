@@ -200,6 +200,10 @@ struct PokenavList
     u32 loopedTaskId;
 };
 
+extern u32 LoopedTask_EraseListForCheckPage(s32 state);
+extern u32 LoopedTask_PrintCheckPageInfo(s32 state);
+extern u32 LoopedTask_ReshowListFromCheckPage(s32 state);
+
 extern bool8 IsDma3ManagerBusyWithBgCopy(void);
 extern void ToggleMatchCallArrows(struct PokenavList *list, u32 invisible);
 extern void EraseListEntry(struct PokenavListMenuWindow *listWindow, s32 offset, s32 entries);
@@ -943,5 +947,62 @@ u32 LoopedTask_ReshowListFromCheckPage(s32 state)
     }
 
     return POKENAV_LT_FINISH;
+}
+#endif
+
+#if defined(POKENAV_LIST_ERASE_CHECK_PAGE_WRAPPER)
+void PokenavList_EraseListForCheckPage(void)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+
+    list->eraseIndex = 0;
+    list->loopedTaskId =
+        CreateLoopedTask(LoopedTask_EraseListForCheckPage, 6);
+}
+#endif
+
+#if defined(POKENAV_LIST_PRINT_CHECK_PAGE_WRAPPER)
+void PrintCheckPageInfo(s16 delta)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+
+    list->windowState.windowTopIndex += delta;
+    list->eraseIndex = 0;
+    list->loopedTaskId =
+        CreateLoopedTask(LoopedTask_PrintCheckPageInfo, 6);
+}
+#endif
+
+#if defined(POKENAV_LIST_RESHOW_CHECK_PAGE_WRAPPER)
+void PokenavList_ReshowListFromCheckPage(void)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+
+    list->eraseIndex = 0;
+    list->loopedTaskId =
+        CreateLoopedTask(LoopedTask_ReshowListFromCheckPage, 6);
+}
+#endif
+
+#if defined(POKENAV_LIST_IS_CHECK_PAGE_TASK_ACTIVE)
+u32 PokenavList_IsTaskActive(void)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+
+    return IsLoopedTaskActive(list->loopedTaskId);
+}
+#endif
+
+#if defined(POKENAV_LIST_DRAW_CURRENT_ITEM_ICON)
+void PokenavList_DrawCurrentItemIcon(void)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+    struct PokenavListWindowState *windowState = &list->windowState;
+
+    list->iconDrawFunc(
+        list->listWindow.windowId,
+        windowState->windowTopIndex + windowState->selectedIndexOffset,
+        (list->listWindow.unkA + windowState->selectedIndexOffset) & 0xF);
+    CopyWindowToVram(list->listWindow.windowId, POKENAV_COPYWIN_MAP);
 }
 #endif

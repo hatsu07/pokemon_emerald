@@ -4053,3 +4053,24 @@ add_agbcc_module(POKENAV_LIST_LOOPED_TASK_PRINT_CHECK_PAGE pokenav_list_looped_t
 add_agbcc_module(POKENAV_LIST_LOOPED_TASK_RESHOW_CHECK_PAGE pokenav_list_looped_task_reshow_check_page
     SOURCE pokenav_list
     DEFINES POKENAV_LIST_LOOPED_TASK_RESHOW_CHECK_PAGE)
+
+# pokenav_list check-page wrappers and current item icon refresh
+add_agbcc_module(POKENAV_LIST_ERASE_CHECK_PAGE_WRAPPER pokenav_list_erase_check_page_wrapper
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_ERASE_CHECK_PAGE_WRAPPER)
+
+add_agbcc_module(POKENAV_LIST_PRINT_CHECK_PAGE_WRAPPER pokenav_list_print_check_page_wrapper
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_PRINT_CHECK_PAGE_WRAPPER)
+
+add_agbcc_module(POKENAV_LIST_RESHOW_CHECK_PAGE_WRAPPER pokenav_list_reshow_check_page_wrapper
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_RESHOW_CHECK_PAGE_WRAPPER)
+
+add_agbcc_module(POKENAV_LIST_IS_CHECK_PAGE_TASK_ACTIVE pokenav_list_is_check_page_task_active
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_IS_CHECK_PAGE_TASK_ACTIVE)
+
+add_agbcc_module(POKENAV_LIST_DRAW_CURRENT_ITEM_ICON pokenav_list_draw_current_item_icon
+    SOURCE pokenav_list
+    DEFINES POKENAV_LIST_DRAW_CURRENT_ITEM_ICON)
