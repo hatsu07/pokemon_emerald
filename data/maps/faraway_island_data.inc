@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x084E4E1C: faraway_island.s: SetMewAboveGrass
+	@ pret/pokeemerald-jp direct xref for 0x084E4E1C: faraway_island.c: SetMewAboveGrass
 	.globl gSpritePalette_GeneralFieldEffect1
 gSpritePalette_GeneralFieldEffect1:
 	@ upstream general field-effect SpritePalette used by SetMewAboveGrass

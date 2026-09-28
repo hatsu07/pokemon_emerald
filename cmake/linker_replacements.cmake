@@ -1547,3 +1547,13 @@ replace_linker_text_placement(
     menu_specialized
     "${MENU_SPECIALIZED_TEXT_PLACEMENT}"
     "menu_specialized C replacements")
+
+# BEGIN MATCHING AGBCC FARAWAY ISLAND BATCH3669
+string(CONCAT FARAWAY_ISLAND_BATCH3669_PLACEMENT
+    "${C_BUILD_DIR}/faraway_island.o(.text);")
+replace_linker_text_placement(
+    faraway_island
+    "${FARAWAY_ISLAND_BATCH3669_PLACEMENT}"
+    "Batch3669 faraway island full C")
+# END MATCHING AGBCC FARAWAY ISLAND BATCH3669
+

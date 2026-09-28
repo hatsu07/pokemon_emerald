@@ -4387,3 +4387,25 @@ add_agbcc_module(
     DEFINES MENU_SPECIALIZED_CORE
     SYMBOL_SIZES
         "GetMonLevelUpWindowStats=72")
+
+# BEGIN MATCHING AGBCC FARAWAY ISLAND BATCH3669
+add_agbcc_module(FARAWAY_ISLAND_ALL faraway_island
+    SOURCE faraway_island
+    SYMBOL_SIZES
+        "GetMewEventObjectId=36"
+        "GetMewMoveDirection=1464"
+        "CanMewWalkToCoords=92"
+        "GetValidMewMoveDirection=264"
+        "UpdateFarawayIslandStepCounter=80"
+        "EventObjectIsFarawayIslandMew=44"
+        "IsMewPlayingHideAndSeek=68"
+        "ShouldMewShakeGrass=56"
+        "SetMewAboveGrass=348"
+        "DestroyMewEmergingGrassSprite=40"
+        "ShouldMewMoveNorth=68"
+        "ShouldMewMoveEast=68"
+        "ShouldMewMoveSouth=68"
+        "ShouldMewMoveWest=68"
+        "GetRandomMewDirectionCandidate=44")
+# END MATCHING AGBCC FARAWAY ISLAND BATCH3669
+
