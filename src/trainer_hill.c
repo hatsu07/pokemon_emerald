@@ -43,7 +43,10 @@ struct TrainerHillFloorCompat
     u8 trainerNum2;
     u8 pad02[2];
     struct TrainerHillTrainerCompat trainers[TRAINERS_PER_FLOOR];
-    u8 rest[TRAINER_HILL_FLOOR_SIZE - 4 - TRAINERS_PER_FLOOR * TRAINER_RECORD_SIZE];
+    u8 pad28C[0x3AC - 4 - TRAINERS_PER_FLOOR * TRAINER_RECORD_SIZE];
+    u8 trainerCoords[TRAINERS_PER_FLOOR];
+    u8 trainerDirections;
+    u8 trainerRanges;
 };
 
 struct TrainerHillChallengeCompat
@@ -82,17 +85,36 @@ struct TrainerHillSaveCompat
     u8 unusedBit7 : 1;
 };
 
+struct TrainerHillObjectEventTemplateCompat
+{
+    u8 localId;
+    u8 graphicsId;
+    u8 pad02[2];
+    u16 x;
+    u16 y;
+    u8 pad08;
+    u8 movementType;
+    u8 pad0A[4];
+    u16 trainerRange_berryTreeId;
+    const u8 *script;
+    u8 pad14[4];
+};
+
 struct SaveBlock1TrainerHillCompat
 {
     u16 posX;
     u16 posY;
-    u8 pad0004[0x3D60];
+    u8 pad0004[0xC6C];
+    struct TrainerHillObjectEventTemplateCompat objectEventTemplates[64];
+    u8 pad1270[0x3D64 - 0x1270];
     struct TrainerHillSaveCompat trainerHill;
 };
 
 struct SaveBlock2TrainerHillCompat
 {
-    u8 pad0000[0xEE0];
+    u8 pad0000[0xCB4];
+    u16 trainerIds[TRAINERS_PER_FLOOR];
+    u8 pad0CB8[0xEE0 - 0xCB8];
     u8 trainerFlags;
     u8 pad0EE1[0x18];
     u8 unk_EF9 : 7;
@@ -693,4 +715,69 @@ u32 GetTimerValue(u32 *src)
 void SetTimerValue(u32 *dst, u32 value)
 {
     *dst = value;
+}
+
+extern const struct TrainerHillObjectEventTemplateCompat gTrainerHillTrainerObjectEventTemplate;
+extern const u8 TrainerHill_EventScript_TrainerBattle[];
+
+bool32 LoadTrainerHillFloorObjectEventScripts(void);
+u8 FacilityClassToGraphicsId(u8 facilityClass);
+
+#define TRAINER_HILL_OBJECT_TEMPLATE_CPUSET_FILL 0x05000180
+#define TRAINER_HILL_FLOOR_HEIGHT_MARGIN_COMPAT 5
+#define TRAINER_HILL_MOVEMENT_FACE_UP_COMPAT 7
+
+typedef char AssertTrainerHillObjectEventTemplateCompatSize[
+    sizeof(struct TrainerHillObjectEventTemplateCompat) == 0x18 ? 1 : -1];
+
+void LoadTrainerHillObjectEventTemplates(void)
+{
+    u8 i;
+    u8 floorId;
+    u8 bits;
+    struct TrainerHillObjectEventTemplateCompat *eventTemplates;
+    u32 zero;
+
+    eventTemplates = &gSaveBlock1Ptr->objectEventTemplates[0];
+
+    if (!LoadTrainerHillFloorObjectEventScripts())
+        return;
+
+    SetUpDataStruct();
+
+    for (i = 0; i < TRAINERS_PER_FLOOR; i++)
+        gSaveBlock2Ptr->trainerIds[i] = 0xFFFF;
+
+    zero = (u32)0;
+    CpuSet(&zero,
+           gSaveBlock1Ptr->objectEventTemplates,
+           TRAINER_HILL_OBJECT_TEMPLATE_CPUSET_FILL);
+
+    floorId = GetFloorId();
+
+    for (i = 0; i < TRAINERS_PER_FLOOR; i++)
+    {
+        u8 loopBits;
+        eventTemplates[i] = gTrainerHillTrainerObjectEventTemplate;
+        eventTemplates[i].localId = i + 1;
+        eventTemplates[i].graphicsId =
+            FacilityClassToGraphicsId(
+                sTrainerHillDataStruct->floors[floorId].trainers[i].facilityClass);
+        eventTemplates[i].x =
+            sTrainerHillDataStruct->floors[floorId].trainerCoords[i] & 0xF;
+        eventTemplates[i].y =
+            ((sTrainerHillDataStruct->floors[floorId].trainerCoords[i] >> 4) & 0xF)
+            + TRAINER_HILL_FLOOR_HEIGHT_MARGIN_COMPAT;
+        bits = i << 2;
+        loopBits = bits;
+        eventTemplates[i].movementType =
+            ((sTrainerHillDataStruct->floors[floorId].trainerDirections >> loopBits) & 0xF)
+            + TRAINER_HILL_MOVEMENT_FACE_UP_COMPAT;
+        eventTemplates[i].trainerRange_berryTreeId =
+            (sTrainerHillDataStruct->floors[floorId].trainerRanges >> loopBits) & 0xF;
+        eventTemplates[i].script = TrainerHill_EventScript_TrainerBattle;
+        gSaveBlock2Ptr->trainerIds[i] = i + 1;
+    }
+
+    FreeDataStruct();
 }
