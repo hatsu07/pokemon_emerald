@@ -4259,6 +4259,12 @@ add_agbcc_module(
     SOURCE pokenav_ribbons_list
     DEFINES POKENAV_RIBBONS_LIST_CORE)
 
+add_agbcc_module(
+    POKENAV_RIBBONS_SUMMARY_CORE
+    pokenav_ribbons_summary_core
+    SOURCE pokenav_ribbons_summary
+    DEFINES POKENAV_RIBBONS_SUMMARY_CORE)
+
 # pokenav_list creation / initial rendering core
 add_agbcc_module(POKENAV_LIST_CREATE_LIST pokenav_list_create_list
     SOURCE pokenav_list

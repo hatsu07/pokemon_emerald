@@ -1533,3 +1533,10 @@ replace_linker_text_placement(
     pokenav_match_call_ui
     "${POKENAV_MATCH_CALL_UI_TEXT_PLACEMENT}"
     "pokenav_list C replacements")
+
+# pokenav_ribbons_summary incremental decompilation through canonical owner
+set(POKENAV_RIBBONS_SUMMARY_TEXT_PLACEMENT "${C_BUILD_DIR}/pokenav_ribbons_summary_core.o(.text);\n        ${ASM_BUILD_DIR}/pokenav_ribbons_summary.o(.text);")
+replace_linker_text_placement(
+    pokenav_ribbons_summary
+    "${POKENAV_RIBBONS_SUMMARY_TEXT_PLACEMENT}"
+    "pokenav_ribbons_summary C replacements")
