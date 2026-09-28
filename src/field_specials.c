@@ -130,3 +130,32 @@ void PCTurnOnEffect_0(struct Task *task)
     task->data[3]++;
 }
 #endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_PC_TURN_ON_EFFECT_1)
+void PCTurnOnEffect_1(s16 isScreenOn, s8 dx, s8 dy)
+{
+    u16 metatileId = 0;
+
+    if (isScreenOn)
+    {
+        if (gSpecialVar_0x8004 == 0)
+            metatileId = 4;
+        else if (gSpecialVar_0x8004 == 1)
+            metatileId = 0x25a;
+        else if (gSpecialVar_0x8004 == 2)
+            metatileId = 0x259;
+    }
+    else
+    {
+        if (gSpecialVar_0x8004 == 0)
+            metatileId = 5;
+        else if (gSpecialVar_0x8004 == 1)
+            metatileId = 0x27f;
+        else if (gSpecialVar_0x8004 == 2)
+            metatileId = 0x27e;
+    }
+    MapGridSetMetatileIdAt(gSaveBlock1Ptr->pos.x + dx + 7,
+                           gSaveBlock1Ptr->pos.y + dy + 7,
+                           metatileId | 0xc00);
+}
+#endif

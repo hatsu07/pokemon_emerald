@@ -14,5 +14,6 @@ enum
 
 u8 GetPlayerFacingDirection(void);
 void DrawWholeMapView(void);
+void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatileId);
 
 #endif
