@@ -1,3 +1,5 @@
+#include "ereader_helpers.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -158,11 +160,6 @@ void EnableSio(void);
 void DisableTm3(void);
 void SetUpTransferManager(size_t size, const void *data, void *recvBuffer);
 void StartTm3(void);
-
-void EReaderHelper_SaveRegsState(void);
-void EReaderHelper_RestoreRegsState(void);
-s32 EReaderHandleTransfer(u8 mode, size_t size, const void *data, void *recvBuffer);
-
 u8 GetTrainerHillUnkVal(void)
 {
     return (gSaveBlock1Ptr[0x3D6D] + 1) % 256;

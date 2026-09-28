@@ -1,3 +1,5 @@
+#include "ereader_helpers.h"
+
 // 基本型定義
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -11,11 +13,6 @@ struct EReaderData {
 };
 
 // 外部関数宣言
-extern void EReaderHelper_SaveRegsState(void);
-extern void EReaderHelper_ClearSendRecvMgr(void);
-extern void EReaderHelper_SerialCallback(void);
-extern void EReaderHelper_Timer3Callback(void);
-
 // レジスタアドレス定義
 #define REG_BASE (0x4 << 24)
 #define REG_IE_ADDR (REG_BASE + 0x200)
@@ -47,7 +44,6 @@ void EReader_Load(struct EReaderData *eReader, int size, u32 *data) {
 // 基本型定義
 
 // 外部関数宣言
-extern void EReaderHelper_RestoreRegsState(void);
 extern void RestoreSerialTimer3IntrHandlers(void);
 
 #define REG_BASE (0x4 << 24)
@@ -79,15 +75,13 @@ struct EReaderTransferData {
 #define EREADER_TRANSFER_STATE (*(volatile u8 *)0x030031E4)
 
 // 外部関数宣言
-extern u32 EReaderHandleTransfer(u32, u32, u32, u32);
-
 // eリーダー転送を行う
 u32 EReader_Transfer(struct EReaderData *ptr) {
   u32 *words = (u32 *)ptr;
   u32 result;
   u32 status = 0;
 
-  result = EReaderHandleTransfer(1, words[1], words[2], 0);
+  result = EReaderHandleTransfer(1, words[1], (const void *)words[2], 0);
   *(u16 *)ptr = result;
 
   if ((result & 0x13) == 0x10)
@@ -383,9 +377,7 @@ extern void F_RESET(struct EReaderData *data);
 extern u32 F_TRY_RECV(u8 *state, u16 *timer);
 extern u8 GetBlockReceivedStatus(void);
 extern void ResetBlockReceivedFlags(void);
-extern u8 F_VALIDATE_DATA(void *data);
 extern void F_CLOSE_CB(u32 value);
-extern u32 TryWriteTrainerHill(void *data);
 extern void PlayFanfare(u16 songNum);
 extern u8 IsFanfareTaskInactive(void);
 extern void Free(void *ptr);
