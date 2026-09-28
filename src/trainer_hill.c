@@ -43,7 +43,8 @@ struct TrainerHillFloorCompat
     u8 trainerNum2;
     u8 pad02[2];
     struct TrainerHillTrainerCompat trainers[TRAINERS_PER_FLOOR];
-    u8 pad28C[0x3AC - 4 - TRAINERS_PER_FLOOR * TRAINER_RECORD_SIZE];
+    u8 metatileData[256];
+    u16 collisionData[16];
     u8 trainerCoords[TRAINERS_PER_FLOOR];
     u8 trainerDirections;
     u8 trainerRanges;
@@ -121,10 +122,26 @@ struct SaveBlock2TrainerHillCompat
     u8 savedGame : 1;
 };
 
+struct TrainerHillMapLayoutCompat
+{
+    u32 width;
+    u32 height;
+    const u16 *border;
+    const u16 *map;
+};
+
 struct MapHeaderTrainerHillCompat
 {
-    u8 pad00[0x12];
+    struct TrainerHillMapLayoutCompat *mapLayout;
+    u8 pad04[0x0E];
     u8 mapLayoutId;
+};
+
+struct TrainerHillRuntimeMapLayoutCompat
+{
+    u32 width;
+    u32 height;
+    u16 *map;
 };
 
 extern struct SaveBlock1TrainerHillCompat *gSaveBlock1Ptr;
@@ -779,5 +796,131 @@ void LoadTrainerHillObjectEventTemplates(void)
         gSaveBlock2Ptr->trainerIds[i] = i + 1;
     }
 
+    FreeDataStruct();
+}
+
+void ClearAllEventObjects(void);
+void RunOnLoadMapScript(void);
+void InitMapFromSavedGame(void);
+extern struct TrainerHillRuntimeMapLayoutCompat sRuntimeWork19;
+
+#define TRAINER_HILL_OBJECT_TEMPLATE_CPUSET_FILL 0x05000180
+#define TRAINER_HILL_MAP_ENTRANCE_COMPAT 6
+#define TRAINER_HILL_MAP_ROOF_COMPAT 5
+#define TRAINER_HILL_FLOOR_WIDTH_COMPAT 16
+#define TRAINER_HILL_FLOOR_HEIGHT_MARGIN_COMPAT 5
+#define TRAINER_HILL_FLOOR_HEIGHT_MAIN_COMPAT 16
+#define TRAINER_HILL_BACKUP_WIDTH_COMPAT 31
+#define TRAINER_HILL_BACKUP_HEIGHT_COMPAT 35
+#define TRAINER_HILL_BACKUP_MAP_OFFSET_COMPAT 224
+#define TRAINER_HILL_PRIMARY_METATILE_COUNT_COMPAT 0x200
+#define TRAINER_HILL_COLLISION_SHIFT_COMPAT 10
+#define TRAINER_HILL_DEFAULT_ELEVATION_BITS_COMPAT 0x3000
+
+typedef char AssertTrainerHillFloorCompatSize2[
+    sizeof(struct TrainerHillFloorCompat) == TRAINER_HILL_FLOOR_SIZE ? 1 : -1];
+typedef char AssertTrainerHillMapLayoutCompatSize[
+    sizeof(struct TrainerHillMapLayoutCompat) == 16 ? 1 : -1];
+
+typedef u8 TrainerHillBool8Compat;
+#define TRAINER_HILL_PACK_COMPAT(data, shift, mask) (((data) << (shift)) & (mask))
+#define TRAINER_HILL_PACK_METATILE_COMPAT(v) TRAINER_HILL_PACK_COMPAT((v), 0, 0x03FF)
+#define TRAINER_HILL_PACK_COLLISION_COMPAT(v) TRAINER_HILL_PACK_COMPAT((v), 10, 0x0C00)
+#define TRAINER_HILL_PACK_ELEVATION_COMPAT(v) TRAINER_HILL_PACK_COMPAT((v), 12, 0xF000)
+
+bool32 LoadTrainerHillFloorObjectEventScripts(void)
+{
+    bool32 ret = TRUE;
+    u32 zero;
+
+    SetUpDataStruct();
+    if (gSaveBlock1Ptr->trainerHill.unk_3D6D
+            != sTrainerHillDataStruct->challenge.bytes[1]
+     || (!gSaveBlock1Ptr->trainerHill.eReaderOrDefaultMode
+         && !ReadTrainerHillAndValidate()))
+    {
+        zero = 0;
+        CpuSet(&zero,
+               gSaveBlock1Ptr->objectEventTemplates,
+               TRAINER_HILL_OBJECT_TEMPLATE_CPUSET_FILL);
+        ClearAllEventObjects();
+        ret = FALSE;
+    }
+
+    FreeDataStruct();
+    return ret;
+}
+
+u16 GetMapDataForFloor(u8 floorId, u32 x, u32 y, u32 floorWidth)
+{
+    TrainerHillBool8Compat impassable;
+    u16 metatileId;
+    u16 elevation;
+
+    impassable = (sTrainerHillDataStruct->floors[floorId].collisionData[y] >> (15 - x) & 1);
+    metatileId = sTrainerHillDataStruct->floors[floorId].metatileData[floorWidth * y + x]
+               + TRAINER_HILL_PRIMARY_METATILE_COUNT_COMPAT;
+    elevation = TRAINER_HILL_PACK_ELEVATION_COMPAT(3);
+
+    return TRAINER_HILL_PACK_COLLISION_COMPAT(impassable)
+         | elevation
+         | TRAINER_HILL_PACK_METATILE_COMPAT(metatileId);
+}
+
+void GenerateTrainerHillFloorLayout(u16 *mapArg)
+{
+    s32 y;
+    s32 x;
+    const u16 *src;
+    u16 *dst;
+    u8 mapId = GetCurrentTrainerHillMapId();
+
+    if (mapId == TRAINER_HILL_MAP_ENTRANCE_COMPAT)
+    {
+        InitMapFromSavedGame();
+        return;
+    }
+
+    SetUpDataStruct();
+    if (gSaveBlock1Ptr->trainerHill.unk_3D6D
+            != sTrainerHillDataStruct->challenge.bytes[1]
+     || (!gSaveBlock1Ptr->trainerHill.eReaderOrDefaultMode
+         && !ReadTrainerHillAndValidate()))
+    {
+        RunOnLoadMapScript();
+        FreeDataStruct();
+        return;
+    }
+
+    if (mapId == TRAINER_HILL_MAP_ROOF_COMPAT)
+    {
+        InitMapFromSavedGame();
+        FreeDataStruct();
+        return;
+    }
+
+    mapId = GetFloorId();
+    src = gMapHeader.mapLayout->map;
+    sRuntimeWork19.map = mapArg;
+    sRuntimeWork19.width = TRAINER_HILL_BACKUP_WIDTH_COMPAT;
+    sRuntimeWork19.height = TRAINER_HILL_BACKUP_HEIGHT_COMPAT;
+    dst = mapArg + TRAINER_HILL_BACKUP_MAP_OFFSET_COMPAT;
+
+    for (y = 0; y < TRAINER_HILL_FLOOR_HEIGHT_MARGIN_COMPAT; y++)
+    {
+        for (x = 0; x < TRAINER_HILL_FLOOR_WIDTH_COMPAT; x++)
+            dst[x] = src[x];
+        dst += TRAINER_HILL_BACKUP_WIDTH_COMPAT;
+        src += TRAINER_HILL_FLOOR_WIDTH_COMPAT;
+    }
+
+    for (y = 0; y < TRAINER_HILL_FLOOR_HEIGHT_MAIN_COMPAT; y++)
+    {
+        for (x = 0; x < TRAINER_HILL_FLOOR_WIDTH_COMPAT; x++)
+            dst[x] = GetMapDataForFloor(mapId, x, y, TRAINER_HILL_FLOOR_WIDTH_COMPAT);
+        dst += TRAINER_HILL_BACKUP_WIDTH_COMPAT;
+    }
+
+    RunOnLoadMapScript();
     FreeDataStruct();
 }
