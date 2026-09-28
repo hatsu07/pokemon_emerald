@@ -25,4 +25,9 @@ u32 PokenavHasAnyRibbonMon(void);
 struct SpritePalette;
 void Pokenav_AllocAndLoadPalettes(const struct SpritePalette *palettes);
 
+u32 OpenMatchCall(void);
+void CreateMatchCallLoopedTask(s32 index);
+u32 IsMatchCallLoopedTaskActive(void);
+void FreeMatchCallSubstruct2(void);
+
 #endif

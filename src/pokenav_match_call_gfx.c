@@ -1,0 +1,235 @@
+#include "core/global.h"
+#include "pokenav.h"
+
+#define POKENAV_SUBSTRUCT_MATCH_CALL_OPEN 6
+
+struct Sprite;
+
+struct Pokenav_MatchCallGfx
+{
+    u32 (*isTaskActiveCB)(void);
+    u32 loopTaskId;
+    u8 filler8[6];
+    bool8 skipHangUpSE;
+    bool8 newRematchRequest;
+    u16 locWindowId;
+    u16 infoBoxWindowId;
+    u16 msgBoxWindowId;
+    s16 pageDelta;
+    u8 unused18;
+    u8 unused19;
+    u16 trainerPicPalOffset;
+    struct Sprite *optionsCursorSprite;
+    struct Sprite *trainerPicSprite;
+    u8 bgTilemapBuffer1[0x800];
+    u8 unusedTilemapBuffer[0x800];
+    u8 bgTilemapBuffer2[0x800];
+    u8 *trainerPicGfxPtr;
+    u8 trainerPicGfx[0x800];
+    u8 trainerPicPal[0x20];
+};
+
+typedef char PokenavMatchCallGfx_SizeCheck[
+    sizeof(struct Pokenav_MatchCallGfx) == 0x2048 ? 1 : -1];
+
+extern u32 (*const sMatchCallLoopTaskFuncs[])(s32);
+extern const u8 sMatchCallBgTemplates[];
+extern const u8 sMatchCallUI_Gfx[];
+extern const u8 sMatchCallUI_Tilemap[];
+extern const u16 sMatchCallUI_Pal[];
+extern const u16 sCallWindow_Pal[];
+extern const u8 sMatchCallPokeball_Gfx[];
+extern const u16 sListWindow_Pal[];
+extern const u16 sMatchCallPokeball_Pal[];
+
+extern void InitBgTemplates(const void *templates, u32 count);
+extern s32 ChangeBgX(u8 bg, s32 value, u8 op);
+extern s32 ChangeBgY(u8 bg, s32 value, u8 op);
+extern void decompress_and_copy_tile_data_to_vram(
+    u8 bg, const void *src, u32 size, u16 offset, u8 mode);
+extern void SetBgTilemapBuffer(u8 bg, void *tilemap);
+extern void CopyToBgTilemapBuffer(
+    u8 bg, const void *src, u8 x, u8 y);
+extern void CopyBgTilemapBufferToVram(u8 bg);
+extern void CopyPaletteIntoBufferUnfaded(
+    const void *src, u16 offset, u16 size);
+extern bool8 free_temp_tile_data_buffers_if_possible(void);
+extern void BgDmaFill(u8 bg, u8 value, u32 offset, u16 size);
+extern void FillBgTilemapBufferRect_Palette0(
+    u8 bg, u16 tileNum, u8 x, u8 y, u8 width, u8 height);
+extern u32 IsMatchCallListInitFinished(void);
+extern u32 IsCreatePokenavListTaskActive(void);
+extern void ShowBg(u8 bg);
+extern void LoadLeftHeaderGfxForIndex(u32 index);
+extern void ShowLeftHeaderGfx(u32 index, bool8 arg1, bool8 arg2);
+extern void PokenavFadeScreen(u32 fadeType);
+extern u32 IsDma3ManagerBusyWithBgCopy_(void);
+extern u32 AreLeftHeaderSpritesMoving(void);
+
+extern void RemoveWindow(u8 windowId);
+extern void CreateMatchCallList(void);
+extern void FreeMatchCallSprites(void);
+extern void DestroyMatchCallList(void);
+extern void LoadCallWindowAndFade(struct Pokenav_MatchCallGfx *gfx);
+extern void DrawMatchCallLeftColumnWindows(struct Pokenav_MatchCallGfx *gfx);
+extern void UpdateMatchCallInfoBox(struct Pokenav_MatchCallGfx *gfx);
+extern void PrintMatchCallLocation(
+    struct Pokenav_MatchCallGfx *gfx, s32 arg1);
+extern void AllocMatchCallSprites(void);
+extern void SetPokeballIconsFlashing(u32 enable);
+
+u32 GetCurrentLoopedTaskActive(void);
+u32 LoopedTask_OpenMatchCall(s32 state);
+
+#if defined(POKENAV_MATCH_CALL_LIFECYCLE_CORE)
+u32 OpenMatchCall(void)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        AllocSubstruct(
+            POKENAV_SUBSTRUCT_MATCH_CALL_OPEN,
+            sizeof(struct Pokenav_MatchCallGfx));
+
+    if (!gfx)
+        return FALSE;
+
+    gfx->unused19 = 0;
+    gfx->loopTaskId = CreateLoopedTask(LoopedTask_OpenMatchCall, 1);
+    gfx->isTaskActiveCB = GetCurrentLoopedTaskActive;
+    return TRUE;
+}
+
+void CreateMatchCallLoopedTask(s32 index)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    gfx->loopTaskId =
+        CreateLoopedTask(sMatchCallLoopTaskFuncs[index], 1);
+    gfx->isTaskActiveCB = GetCurrentLoopedTaskActive;
+}
+
+u32 IsMatchCallLoopedTaskActive(void)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    return gfx->isTaskActiveCB();
+}
+
+void FreeMatchCallSubstruct2(void)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    FreeMatchCallSprites();
+    DestroyMatchCallList();
+    RemoveWindow(gfx->infoBoxWindowId);
+    RemoveWindow(gfx->locWindowId);
+    RemoveWindow(gfx->msgBoxWindowId);
+    FreePokenavSubstruct(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+}
+
+u32 GetCurrentLoopedTaskActive(void)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    return IsLoopedTaskActive(gfx->loopTaskId);
+}
+
+u32 LoopedTask_OpenMatchCall(s32 state)
+{
+    struct Pokenav_MatchCallGfx *gfx =
+        GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+
+    switch (state)
+    {
+    case 0:
+        InitBgTemplates(sMatchCallBgTemplates, 3);
+        ChangeBgX(2, 0, 0);
+        ChangeBgY(2, 0, 0);
+        decompress_and_copy_tile_data_to_vram(
+            2, sMatchCallUI_Gfx, 0, 0, 0);
+        SetBgTilemapBuffer(2, gfx->bgTilemapBuffer2);
+        CopyToBgTilemapBuffer(2, sMatchCallUI_Tilemap, 0, 0);
+        CopyBgTilemapBufferToVram(2);
+        CopyPaletteIntoBufferUnfaded(
+            sMatchCallUI_Pal, 0x20, 0x20);
+        CopyBgTilemapBufferToVram(2);
+        return 0;
+
+    case 1:
+        if (free_temp_tile_data_buffers_if_possible())
+            return 2;
+
+        BgDmaFill(1, 0, 0, 1);
+        SetBgTilemapBuffer(1, gfx->bgTilemapBuffer1);
+        FillBgTilemapBufferRect_Palette0(
+            1, 0x1000, 0, 0, 32, 20);
+        CopyPaletteIntoBufferUnfaded(
+            sCallWindow_Pal, 0x10, 0x20);
+        CopyBgTilemapBufferToVram(1);
+        return 0;
+
+    case 2:
+        if (free_temp_tile_data_buffers_if_possible())
+            return 2;
+
+        LoadCallWindowAndFade(gfx);
+        decompress_and_copy_tile_data_to_vram(
+            3, sMatchCallPokeball_Gfx, 0, 0, 0);
+        CopyPaletteIntoBufferUnfaded(
+            sListWindow_Pal, 0x30, 0x20);
+        CopyPaletteIntoBufferUnfaded(
+            sMatchCallPokeball_Pal, 0x50, 0x20);
+        return 0;
+
+    case 3:
+        if (free_temp_tile_data_buffers_if_possible()
+            || !IsMatchCallListInitFinished())
+        {
+            return 2;
+        }
+
+        CreateMatchCallList();
+        return 0;
+
+    case 4:
+        if (IsCreatePokenavListTaskActive())
+            return 2;
+
+        DrawMatchCallLeftColumnWindows(gfx);
+        return 0;
+
+    case 5:
+        UpdateMatchCallInfoBox(gfx);
+        PrintMatchCallLocation(gfx, 0);
+        return 0;
+
+    case 6:
+        ChangeBgX(1, 0, 0);
+        ChangeBgY(1, 0, 0);
+        ShowBg(2);
+        ShowBg(3);
+        ShowBg(1);
+        AllocMatchCallSprites();
+        LoadLeftHeaderGfxForIndex(3);
+        ShowLeftHeaderGfx(3, TRUE, FALSE);
+        PokenavFadeScreen(1);
+        return 0;
+
+    case 7:
+        if (IsDma3ManagerBusyWithBgCopy_()
+            || AreLeftHeaderSpritesMoving())
+        {
+            return 2;
+        }
+
+        SetPokeballIconsFlashing(TRUE);
+        return 4;
+
+    default:
+        return 4;
+    }
+}
+#endif

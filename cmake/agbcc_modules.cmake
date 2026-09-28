@@ -4054,6 +4054,13 @@ add_agbcc_module(POKENAV_LIST_LOOPED_TASK_RESHOW_CHECK_PAGE pokenav_list_looped_
     SOURCE pokenav_list
     DEFINES POKENAV_LIST_LOOPED_TASK_RESHOW_CHECK_PAGE)
 
+# Pokenav Match Call lifecycle / initial screen core
+add_agbcc_module(
+    POKENAV_MATCH_CALL_LIFECYCLE_CORE
+    pokenav_match_call_gfx_lifecycle_core
+    SOURCE pokenav_match_call_gfx
+    DEFINES POKENAV_MATCH_CALL_LIFECYCLE_CORE)
+
 # pokenav_list creation / initial rendering core
 add_agbcc_module(POKENAV_LIST_CREATE_LIST pokenav_list_create_list
     SOURCE pokenav_list
