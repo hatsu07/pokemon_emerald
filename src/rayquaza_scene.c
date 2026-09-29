@@ -1057,3 +1057,267 @@ void SpriteCB_TakesFlight_Smoke(struct Sprite *sprite)
     sprite->data[1]++;
     sprite->data[1] &= 0xF;
 }
+void SetHBlankCallback(void (*callback)(void));
+
+#ifndef REG_BLDALPHA
+#define REG_BLDALPHA (*(volatile u16 *)0x04000052)
+#endif
+
+extern const struct BgTemplate gRayquazaSceneBgTemplates_Descends[];
+extern const u32 gRaySceneDescends_Light_Gfx[];
+extern const u32 gRaySceneDescends_Bg_Gfx[];
+extern const u32 gRaySceneDescends_Light_Tilemap[];
+extern const u32 gRaySceneDescends_Bg_Tilemap[];
+extern const u32 gRaySceneDescends_Bg_Pal[];
+extern const struct CompressedSpriteSheet gRayquazaSceneSpriteSheet_Descends_Rayquaza;
+extern const struct CompressedSpriteSheet gRayquazaSceneSpriteSheet_Descends_RayquazaTail;
+extern const struct CompressedSpritePalette gRayquazaSceneSpritePal_Descends_Rayquaza;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_Descends_Rayquaza;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_Descends_RayquazaTail;
+
+u16 GetGpuReg(u8 regOffset);
+
+void HBlankCB_RayDescends(void);
+void Task_HandleRayDescends(u8 taskId);
+void Task_RayDescendsEnd(u8 taskId);
+u8 CreateDescendsRayquazaSprite(void);
+void SpriteCB_Descends_Rayquaza(struct Sprite *sprite);
+
+void InitDescendsSceneBgs(void)
+{
+    ResetVramOamAndBgCntRegs();
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, gRayquazaSceneBgTemplates_Descends, 4);
+    SetBgTilemapBuffer(0, sRayquazaScenePtr->tilemapBuffers[0]);
+    SetBgTilemapBuffer(1, sRayquazaScenePtr->tilemapBuffers[1]);
+    SetBgTilemapBuffer(2, sRayquazaScenePtr->tilemapBuffers[2]);
+    SetBgTilemapBuffer(3, sRayquazaScenePtr->tilemapBuffers[3]);
+    ResetAllBgsCoordinates();
+    ScheduleBgCopyTilemapToVram(0);
+    ScheduleBgCopyTilemapToVram(1);
+    ScheduleBgCopyTilemapToVram(2);
+    ScheduleBgCopyTilemapToVram(3);
+    SetGpuReg(0, 0x1040);
+    ShowBg(0);
+    ShowBg(1);
+    ShowBg(2);
+    ShowBg(3);
+    SetGpuReg(0x50, 0);
+}
+
+void LoadDescendsSceneGfx(void)
+{
+    reset_temp_tile_data_buffers();
+    decompress_and_copy_tile_data_to_vram(0, gRaySceneDescends_Light_Gfx, 0, 0, 0);
+    decompress_and_copy_tile_data_to_vram(1, gRaySceneDescends_Bg_Gfx, 0, 0, 0);
+    while (free_temp_tile_data_buffers_if_possible())
+        ;
+    LZDecompressVram(gRaySceneDescends_Light_Tilemap, sRayquazaScenePtr->tilemapBuffers[0]);
+    LZDecompressVram(gRaySceneDescends_Bg_Tilemap, sRayquazaScenePtr->tilemapBuffers[3]);
+    {
+        u32 zero1;
+        u32 zero2;
+
+        zero1 = 0;
+        CpuFastSet(&zero1, sRayquazaScenePtr->tilemapBuffers[2], 0x01000200);
+        CpuFastSet(sRayquazaScenePtr->tilemapBuffers[3], sRayquazaScenePtr->tilemapBuffers[1], 0x200);
+        zero2 = 0;
+        CpuFastSet(&zero2, &sRayquazaScenePtr->tilemapBuffers[1][0x100], 0x010000D0);
+    }
+
+    LoadCompressedPalette(gRaySceneDescends_Bg_Pal, 0, 0x40);
+    gPlttBufferUnfaded[0] = 0x7FFF;
+    gPlttBufferFaded[0] = 0x7FFF;
+    LoadCompressedSpriteSheet(&gRayquazaSceneSpriteSheet_Descends_Rayquaza);
+    LoadCompressedSpriteSheet(&gRayquazaSceneSpriteSheet_Descends_RayquazaTail);
+    LoadCompressedSpritePalette(&gRayquazaSceneSpritePal_Descends_Rayquaza);
+}
+
+void HBlankCB_RayDescends(void)
+{
+    u16 vcount = GetGpuReg(6);
+
+    if (vcount >= 24
+        && vcount <= 135
+        && vcount - 24 <= sRayquazaScenePtr->revealedLightLine)
+        REG_BLDALPHA = 0x0D08;
+    else
+        REG_BLDALPHA = 0x1000;
+
+    if (vcount == 0)
+    {
+        if (sRayquazaScenePtr->revealedLightLine <= 0x1FFF)
+        {
+            if (sRayquazaScenePtr->revealedLightLine <= 39)
+                sRayquazaScenePtr->revealedLightLine += 4;
+            else if (sRayquazaScenePtr->revealedLightLine <= 79)
+                sRayquazaScenePtr->revealedLightLine += 2;
+            else
+                sRayquazaScenePtr->revealedLightLine++;
+        }
+
+        sRayquazaScenePtr->revealedLightTimer++;
+    }
+}
+
+void Task_RayDescendsAnim(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    InitDescendsSceneBgs();
+    LoadDescendsSceneGfx();
+    SetGpuRegBits(0x50, 0x1E41);
+    SetGpuReg(0x52, 0x1000);
+    BlendPalettes((u32)-1, 16, 0);
+    SetVBlankCallback(VBlankCB_RayquazaScene);
+    sRayquazaScenePtr->revealedLightLine = 0;
+    sRayquazaScenePtr->revealedLightTimer = 0;
+    data[0] = 0;
+    data[1] = 0;
+    data[2] = 0;
+    data[3] = 0;
+    data[4] = 0x1000;
+    gTasks[taskId].func = Task_HandleRayDescends;
+}
+
+void Task_HandleRayDescends(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    switch (data[0])
+    {
+    case 0:
+        if (data[1] == 8)
+        {
+            BeginNormalPaletteFade((u32)-1, 0, 16, 0, 0);
+            data[1] = 0;
+            data[0]++;
+        }
+        else
+        {
+            data[1]++;
+        }
+        break;
+    case 1:
+        if (!gPaletteFade.active)
+        {
+            if (data[1] == 10)
+            {
+                data[1] = 0;
+                data[0]++;
+                SetHBlankCallback(HBlankCB_RayDescends);
+                EnableInterrupts(3);
+            }
+            else
+            {
+                data[1]++;
+            }
+        }
+        break;
+    case 2:
+        if (data[1] == 80)
+        {
+            data[1] = 0;
+            data[0]++;
+            CreateDescendsRayquazaSprite();
+        }
+        else
+        {
+            data[1]++;
+        }
+        break;
+    case 3:
+        if (++data[1] == 368)
+        {
+            data[1] = 0;
+            data[0]++;
+        }
+        break;
+    case 4:
+        BeginNormalPaletteFade((u32)-1, 0, 0, 16, 0);
+        gTasks[taskId].func = Task_RayDescendsEnd;
+        break;
+    }
+}
+
+void Task_RayDescendsEnd(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        SetVBlankCallback(0);
+        SetHBlankCallback(0);
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        gTasks[taskId].func = Task_SetNextAnim;
+    }
+}
+
+u8 CreateDescendsRayquazaSprite(void)
+{
+    u8 spriteId = CreateSprite(
+        &gRayquazaSceneSpriteTemplate_Descends_Rayquaza, 160, 0, 0);
+    s16 *data = gSprites[spriteId].data;
+
+    data[0] = CreateSprite(
+        &gRayquazaSceneSpriteTemplate_Descends_RayquazaTail, 184, -48, 0);
+    gSprites[spriteId].callback = SpriteCB_Descends_Rayquaza;
+    gSprites[spriteId].oam.priority = 3;
+    gSprites[data[0]].oam.priority = 3;
+    return spriteId;
+}
+
+void SpriteCB_Descends_Rayquaza(struct Sprite *sprite)
+{
+    s16 *data = sprite->data;
+    s16 frame = data[2];
+
+    if (frame == 0)
+    {
+        data[3] = 12;
+        data[4] = 8;
+    }
+    else if (frame == 256)
+    {
+        data[3] = 9;
+        data[4] = 7;
+    }
+    else if (frame == 268)
+    {
+        data[3] = 8;
+        data[4] = 6;
+    }
+    else if (frame == 280)
+    {
+        data[3] = 7;
+        data[4] = 5;
+    }
+    else if (frame == 292)
+    {
+        data[3] = 6;
+        data[4] = 4;
+    }
+    else if (frame == 304)
+    {
+        data[3] = 5;
+        data[4] = 3;
+    }
+    else if (frame == 320)
+    {
+        data[3] = 4;
+        data[4] = 2;
+    }
+
+    if (data[2] % data[3] == 0)
+    {
+        sprite->x2--;
+        gSprites[data[0]].x2--;
+    }
+
+    if (data[2] % data[4] == 0)
+    {
+        sprite->y2++;
+        gSprites[data[0]].y2++;
+    }
+
+    data[2]++;
+}
