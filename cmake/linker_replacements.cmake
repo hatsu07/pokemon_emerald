@@ -1588,3 +1588,10 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END RAYQUAZA SCENE CORE LINKER SPLIT
+
+# BEGIN BATTLE_TRANSITION_FRONTIER_C_OWNER
+replace_linker_text_module(
+    battle_transition_frontier
+    battle_transition_frontier
+    "Battle transition Frontier whole-TU C owner")
+# END BATTLE_TRANSITION_FRONTIER_C_OWNER

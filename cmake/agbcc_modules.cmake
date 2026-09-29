@@ -4466,3 +4466,17 @@ add_agbcc_module(RAYQUAZA_SCENE_CORE rayquaza_scene_core
         "Task_RayChasesAwayEnd=116")
 list(APPEND ALL_OBJECTS "${RAYQUAZA_SCENE_CORE_C_OBJECT}")
 # END RAYQUAZA SCENE CORE MATCHING C
+
+# BEGIN BATTLE_TRANSITION_FRONTIER_C_OWNER
+add_agbcc_module(BATTLE_TRANSITION_FRONTIER battle_transition_frontier
+    SYMBOL_SIZES
+        "SpriteCB_LogoCircleSlide=116"
+        "FadeInCenterLogoCircle=112"
+        "WaitForLogoCirclesAnim=32"
+        "CirclesAsymmetricSpiral_CreateSprites=128"
+        "CirclesSymmetricSpiral_CreateSprites=132"
+        "CirclesMeetInSeq_CreateSprites=140"
+        "CirclesCrossInSeq_CreateSprites=140"
+        "CirclesAsymmetricSpiralInSeq_CreateSprites=148"
+        "CirclesSymmetricSpiralInSeq_CreateSprites=152")
+# END BATTLE_TRANSITION_FRONTIER_C_OWNER
