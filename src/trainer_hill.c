@@ -1043,3 +1043,61 @@ u16 LocalIdToHillTrainerId(u8 localId)
 {
     return gSaveBlock2Ptr->trainerIds[localId - 1];
 }
+
+struct TrainerHillObjectEventFlagCompat
+{
+    u8 pad00[8];
+    u8 localId;
+    u8 pad09[27];
+};
+
+typedef char AssertTrainerHillObjectEventFlagCompatSize[
+    sizeof(struct TrainerHillObjectEventFlagCompat) == 36 ? 1 : -1];
+
+extern struct TrainerHillObjectEventFlagCompat gObjectEvents[];
+extern const u32 gBitTable[];
+extern u16 gTrainerBattleOpponent_A;
+extern u16 gTrainerBattleOpponent_B;
+extern u32 gBattleTypeFlags;
+
+#define TRAINER_HILL_BATTLE_TYPE_TWO_OPPONENTS_COMPAT 0x00008000
+
+u8 GetHillTrainerFlag(u8 objectEventId)
+{
+    u32 trainerIndexStart = GetFloorId() * TRAINERS_PER_FLOOR;
+    u8 bitId = gObjectEvents[objectEventId].localId - 1 + trainerIndexStart;
+
+    return gSaveBlock2Ptr->trainerFlags & gBitTable[bitId];
+}
+
+void SetHillTrainerFlag(void)
+{
+    u8 i;
+    u8 trainerIndexStart = GetFloorId() * TRAINERS_PER_FLOOR;
+
+    for (i = 0; i < TRAINERS_PER_FLOOR; i++)
+    {
+        if (gSaveBlock2Ptr->trainerIds[i] == gTrainerBattleOpponent_A)
+        {
+            gSaveBlock2Ptr->trainerFlags |= gBitTable[trainerIndexStart + i];
+            break;
+        }
+    }
+
+    if (gBattleTypeFlags & TRAINER_HILL_BATTLE_TYPE_TWO_OPPONENTS_COMPAT)
+    {
+        for (i = 0; i < TRAINERS_PER_FLOOR; i++)
+        {
+            if (gSaveBlock2Ptr->trainerIds[i] == gTrainerBattleOpponent_B)
+            {
+                gSaveBlock2Ptr->trainerFlags |= gBitTable[trainerIndexStart + i];
+                break;
+            }
+        }
+    }
+}
+
+const u8 *GetTrainerHillTrainerScript(void)
+{
+    return TrainerHill_EventScript_TrainerBattle;
+}
