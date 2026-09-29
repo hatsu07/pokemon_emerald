@@ -1602,3 +1602,10 @@ replace_linker_text_module(
     bg
     "Background engine whole-TU C owner")
 # END BG_C_OWNER
+
+# BEGIN WINDOW_C_OWNER
+replace_linker_text_module(
+    window
+    window
+    "Window system whole-TU C owner")
+# END WINDOW_C_OWNER

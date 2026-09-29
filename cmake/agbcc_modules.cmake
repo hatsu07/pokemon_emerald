@@ -4495,3 +4495,15 @@ add_agbcc_module(BG bg
         "GetTileMapIndexFromCoords=56"
         "IsTileMapOutsideWram=44")
 # END BG_C_OWNER
+
+# BEGIN WINDOW_C_OWNER
+add_agbcc_module(WINDOW window
+    SYMBOL_SIZES
+        "nullsub_9=4"
+        "CopyWindowToVram=128"
+        "CopyWindowRectToVram=180"
+        "ScrollWindow=964"
+        "GetWindowAttribute=228"
+        "DummyWindowBgTilemap8Bit=4"
+        "CopyWindowToVram8Bit=120")
+# END WINDOW_C_OWNER
