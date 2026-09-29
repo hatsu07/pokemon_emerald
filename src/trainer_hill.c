@@ -130,10 +130,22 @@ struct TrainerHillMapLayoutCompat
     const u16 *map;
 };
 
+struct TrainerHillWarpEventCompat
+{
+    u8 bytes[8];
+};
+
+struct TrainerHillMapEventsWarpCompat
+{
+    u8 pad00[8];
+    const struct TrainerHillWarpEventCompat *warps;
+};
+
 struct MapHeaderTrainerHillCompat
 {
     struct TrainerHillMapLayoutCompat *mapLayout;
-    u8 pad04[0x0E];
+    const struct TrainerHillMapEventsWarpCompat *events;
+    u8 pad08[0x0A];
     u8 mapLayoutId;
 };
 
@@ -990,4 +1002,44 @@ bool32 OnTrainerHillRoof(void)
         onRoof = FALSE;
 
     return onRoof;
+}
+
+#define TRAINER_HILL_MAP_GROUP_4F_COMPAT 26
+#define TRAINER_HILL_MAP_NUM_4F_COMPAT 64
+#define TRAINER_HILL_MAX_FLOORS_COMPAT 4
+
+extern struct MapHeaderTrainerHillCompat *
+Overworld_GetMapHeaderByGroupAndId(u16 mapGroup, u16 mapNum);
+u8 GetNumFloorsInTrainerHillChallenge(void);
+extern const u32 gTrainerHillNextFloorMapNums[TRAINER_HILL_MAX_FLOORS_COMPAT];
+
+const struct TrainerHillWarpEventCompat *SetWarpDestinationTrainerHill4F(void)
+{
+    return &Overworld_GetMapHeaderByGroupAndId(
+        TRAINER_HILL_MAP_GROUP_4F_COMPAT,
+        TRAINER_HILL_MAP_NUM_4F_COMPAT)->events->warps[1];
+}
+
+const struct TrainerHillWarpEventCompat *
+SetWarpDestinationTrainerHillFinalFloor(u8 warpEventId)
+{
+    u8 numFloors;
+    const struct MapHeaderTrainerHillCompat *header;
+
+    if (warpEventId == 1)
+        return &gMapHeader.events->warps[1];
+
+    numFloors = GetNumFloorsInTrainerHillChallenge();
+    if ((u8)(numFloors - 1) > 3)
+        numFloors = TRAINER_HILL_MAX_FLOORS_COMPAT;
+
+    header = Overworld_GetMapHeaderByGroupAndId(
+        TRAINER_HILL_MAP_GROUP_4F_COMPAT,
+        gTrainerHillNextFloorMapNums[numFloors - 1]);
+    return &header->events->warps[0];
+}
+
+u16 LocalIdToHillTrainerId(u8 localId)
+{
+    return gSaveBlock2Ptr->trainerIds[localId - 1];
 }
