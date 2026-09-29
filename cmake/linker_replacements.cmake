@@ -1573,3 +1573,18 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END MATCHING TRAINER HILL LINK SPLIT BATCH3703
+
+# BEGIN RAYQUAZA SCENE CORE LINKER SPLIT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/rayquaza_scene.o(.text);"
+    _RAYQUAZA_SCENE_CORE_POS)
+if(_RAYQUAZA_SCENE_CORE_POS EQUAL -1)
+    message(FATAL_ERROR "expected rayquaza_scene ASM selector missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/rayquaza_scene.o(.text);"
+    "${RAYQUAZA_SCENE_CORE_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/rayquaza_scene.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END RAYQUAZA SCENE CORE LINKER SPLIT

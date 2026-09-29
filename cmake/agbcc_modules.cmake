@@ -4449,3 +4449,13 @@ add_agbcc_module(TRAINER_HILL_PREFIX trainer_hill_prefix
     SOURCE trainer_hill
     SYMBOL_SIZES "TrainerHillResumeTimer=68;InTrainerHillChallenge=68;nullsub_129=4;GetCurrentTrainerHillMapId=100;OnTrainerHillEReaderChallengeFloor=52")# END MATCHING AGBCC TRAINER HILL PREFIX BATCH3701
 
+# BEGIN RAYQUAZA SCENE CORE MATCHING C
+add_agbcc_module(RAYQUAZA_SCENE_CORE rayquaza_scene_core
+    SOURCE rayquaza_scene
+    NO_APPEND
+    SYMBOL_SIZES
+        "CB2_RayquazaScene=28"
+        "VBlankCB_RayquazaScene=20"
+        "ResetWindowDimensions=24")
+list(APPEND ALL_OBJECTS "${RAYQUAZA_SCENE_CORE_C_OBJECT}")
+# END RAYQUAZA SCENE CORE MATCHING C
