@@ -25,6 +25,14 @@ typedef int bool32;
 #define TRAINER_HILL_PAYLOAD_SIZE 0xEC8
 #define TRAINER_HILL_CPUSET_COPY 0x040003B2
 
+#define TRAINER_HILL_MONS_PER_TRAINER_COMPAT 6
+#define TRAINER_HILL_MON_SIZE_COMPAT 0x2C
+
+struct TrainerHillMonCompat
+{
+    u8 bytes[TRAINER_HILL_MON_SIZE_COMPAT];
+};
+
 struct TrainerHillTrainerCompat
 {
     u8 name[TRAINER_NAME_BYTES];
@@ -34,7 +42,7 @@ struct TrainerHillTrainerCompat
     u16 speechWin[6];
     u16 speechLose[6];
     u16 speechAfter[6];
-    u8 rest[TRAINER_RECORD_SIZE - 0x3C];
+    struct TrainerHillMonCompat mons[TRAINER_HILL_MONS_PER_TRAINER_COMPAT];
 };
 
 struct TrainerHillFloorCompat
@@ -1100,4 +1108,86 @@ void SetHillTrainerFlag(void)
 const u8 *GetTrainerHillTrainerScript(void)
 {
     return TrainerHill_EventScript_TrainerBattle;
+}
+
+#define TRAINER_HILL_PARTY_SIZE_COMPAT 6
+#define TRAINER_HILL_POST_BATTLE_TEXT_COMPAT 5
+#define TRAINER_HILL_AI_FLAGS_COMPAT 7
+
+struct TrainerHillPokemonCompat
+{
+    u8 bytes[0x64];
+};
+
+typedef char AssertTrainerHillPokemonCompatSize[
+    sizeof(struct TrainerHillPokemonCompat) == 0x64 ? 1 : -1];
+typedef char AssertTrainerHillMonCompatSize[
+    sizeof(struct TrainerHillMonCompat) == 0x2C ? 1 : -1];
+
+extern u16 gSpecialVar_LastTalked;
+extern struct TrainerHillPokemonCompat gEnemyParty[];
+extern const u8 gTrainerHillTrainerPartySlots[TRAINERS_PER_FLOOR][TRAINER_HILL_PARTY_SIZE_COMPAT / 2];
+
+void ShowFieldMessageFromBuffer(void);
+u8 GetHighestLevelInPlayerParty(void);
+void CreateBattleTowerMon(struct TrainerHillPokemonCompat *mon,
+                          const struct TrainerHillMonCompat *src);
+void ZeroEnemyPartyMons(void);
+void SetTrainerHillMonLevel(struct TrainerHillPokemonCompat *mon, u8 level);
+
+void ShowTrainerHillPostBattleText(void)
+{
+    CopyTrainerHillTrainerText(
+        TRAINER_HILL_POST_BATTLE_TEXT_COMPAT,
+        gSpecialVar_LastTalked);
+    ShowFieldMessageFromBuffer();
+}
+
+void CreateNPCTrainerHillParty(u16 trainerId, u8 firstMonId)
+{
+    u8 trId, level;
+    s32 i, floorId, partySlot;
+
+    if (trainerId == 0 || trainerId > TRAINERS_PER_FLOOR)
+        return;
+
+    trId = trainerId - 1;
+    SetUpDataStruct();
+    level = GetHighestLevelInPlayerParty();
+    floorId = GetFloorId();
+
+    for (i = firstMonId, partySlot = 0;
+         i < firstMonId + TRAINER_HILL_PARTY_SIZE_COMPAT / 2;
+         i++, partySlot++)
+    {
+        u8 id = gTrainerHillTrainerPartySlots[trId][partySlot];
+        struct TrainerHillPokemonCompat *mon = &gEnemyParty[i];
+
+        CreateBattleTowerMon(
+            mon,
+            &sTrainerHillDataStruct->floors[floorId].trainers[trId].mons[id]);
+        SetTrainerHillMonLevel(mon, level);
+    }
+
+    FreeDataStruct();
+}
+
+void FillHillTrainerParty(void)
+{
+    ZeroEnemyPartyMons();
+    CreateNPCTrainerHillParty(gTrainerBattleOpponent_A, 0);
+}
+
+void FillHillTrainersParties(void)
+{
+    ZeroEnemyPartyMons();
+    CreateNPCTrainerHillParty(gTrainerBattleOpponent_A, 0);
+    CreateNPCTrainerHillParty(
+        gTrainerBattleOpponent_B,
+        TRAINER_HILL_PARTY_SIZE_COMPAT / 2);
+}
+
+u32 GetTrainerHillAIFlags(void)
+{
+    return TRAINER_HILL_AI_FLAGS_COMPAT;
 }
