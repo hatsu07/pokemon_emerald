@@ -441,3 +441,412 @@ void LoadDuoFightSceneGfx(void)
     LoadCompressedSpritePalette(&gRayquazaSceneSpritePal_DuoFight_Groudon);
     LoadCompressedSpritePalette(&gRayquazaSceneSpritePal_DuoFight_Kyogre);
 }
+extern const struct ScanlineEffectParams gRayquazaSceneScanlineParams_DuoFight_Clouds;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_DuoFight_Groudon;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_DuoFight_GroudonShoulder;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_DuoFight_GroudonClaw;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_DuoFight_Kyogre;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_DuoFight_KyogrePectoralFin;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_DuoFight_KyogreDorsalFin;
+
+void CpuFastSet(const void *src, void *dest, u32 control);
+void StopMapMusic(void);
+void BlendPalettesGradually(u32 mask, u8 delay, u8 startY, u8 targetY, u16 color, u8 unused, u8 reverse);
+u32 GetBgY(u8 bg);
+
+void Task_DuoFight_AnimateClouds(u8 taskId);
+void Task_HandleDuoFight(u8 taskId);
+void DuoFight_PanOffScene(u8 taskId);
+void Task_DuoFightEnd(u8 taskId);
+u8 DuoFight_CreateGroudonSprites(void);
+void SpriteCB_DuoFight_Groudon(struct Sprite *sprite);
+void DuoFight_SlideGroudonDown(struct Sprite *sprite);
+u8 DuoFight_CreateKyogreSprites(void);
+void SpriteCB_DuoFight_Kyogre(struct Sprite *sprite);
+void DuoFight_SlideKyogreDown(struct Sprite *sprite);
+
+void Task_DuoFightAnim(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 zero;
+
+    ScanlineEffect_Clear();
+    InitDuoFightSceneBgs();
+    LoadDuoFightSceneGfx();
+    zero = 0;
+    CpuFastSet(&zero, gScanlineEffectRegBuffers, 0x010003C0);
+    ScanlineEffect_SetParams(gRayquazaSceneScanlineParams_DuoFight_Clouds);
+    data[0] = 0;
+    data[1] = CreateTask(Task_DuoFight_AnimateClouds, 0);
+
+    if (sRayquazaScenePtr->animId == 0)
+    {
+        data[2] = DuoFightPre_CreateGroudonSprites();
+        data[3] = DuoFightPre_CreateKyogreSprites();
+        gTasks[taskId].func = Task_HandleDuoFightPre;
+    }
+    else
+    {
+        data[2] = DuoFight_CreateGroudonSprites();
+        data[3] = DuoFight_CreateKyogreSprites();
+        gTasks[taskId].func = Task_HandleDuoFight;
+        StopMapMusic();
+    }
+
+    BlendPalettes((u32)-1, 16, 0);
+    BeginNormalPaletteFade((u32)-1, 0, 16, 0, 0);
+    SetVBlankCallback(VBlankCB_DuoFight);
+    PlaySE(0x53);
+}
+
+void Task_DuoFight_AnimateClouds(u8 taskId)
+{
+    s16 i;
+    u16 *data = (u16 *)gTasks[taskId].data;
+
+    for (i = 24; i < 92; i++)
+    {
+        if (i <= 47)
+        {
+            gScanlineEffectRegBuffers[0][i] = data[0] >> 8;
+            gScanlineEffectRegBuffers[1][i] = data[0] >> 8;
+        }
+        else if (i <= 63)
+        {
+            gScanlineEffectRegBuffers[0][i] = data[1] >> 8;
+            gScanlineEffectRegBuffers[1][i] = data[1] >> 8;
+        }
+        else if (i <= 75)
+        {
+            gScanlineEffectRegBuffers[0][i] = data[2] >> 8;
+            gScanlineEffectRegBuffers[1][i] = data[2] >> 8;
+        }
+        else if (i <= 83)
+        {
+            gScanlineEffectRegBuffers[0][i] = data[3] >> 8;
+            gScanlineEffectRegBuffers[1][i] = data[3] >> 8;
+        }
+        else if (i <= 87)
+        {
+            gScanlineEffectRegBuffers[0][i] = data[4] >> 8;
+            gScanlineEffectRegBuffers[1][i] = data[4] >> 8;
+        }
+        else
+        {
+            gScanlineEffectRegBuffers[0][i] = data[5] >> 8;
+            gScanlineEffectRegBuffers[1][i] = data[5] >> 8;
+        }
+    }
+
+    if (sRayquazaScenePtr->animId == 0)
+    {
+        data[0] += 448;
+        data[1] += 384;
+        data[2] += 320;
+        data[3] += 256;
+        data[4] += 192;
+        data[5] += 128;
+    }
+    else
+    {
+        data[0] += 768;
+        data[1] += 640;
+        data[2] += 512;
+        data[3] += 384;
+        data[4] += 256;
+        data[5] += 128;
+    }
+}
+
+void Task_HandleDuoFight(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    DuoFight_AnimateRain();
+    if (!gPaletteFade.active)
+    {
+        s16 frame = data[0];
+
+        if (frame == 32 || frame == 112)
+        {
+            DuoFight_Lightning1();
+        }
+        else if (frame == 216)
+        {
+            DuoFight_Lightning2();
+        }
+        else if (frame == 220)
+        {
+            DuoFight_LightningLong();
+        }
+        else
+        {
+            switch (frame)
+            {
+            case 412:
+                DuoFightEnd(taskId, 2);
+                return;
+            case 380:
+                SetGpuReg(0x50, 0x244);
+                gTasks[data[1]].func = DuoFight_PanOffScene;
+                gTasks[data[1]].data[0] = 0;
+                gTasks[data[1]].data[2] = data[2];
+                gTasks[data[1]].data[3] = data[3];
+                ScanlineEffect_Stop();
+                break;
+            }
+        }
+
+        data[0]++;
+    }
+}
+
+void DuoFight_Lightning1(void)
+{
+    PlaySE(0x57);
+    BlendPalettesGradually(0x00007FFF, 0, 16, 0, 0xFFFF, 0, 0);
+    BlendPalettesGradually(0xFFFF0000, 0, 16, 0, 0, 0, 1);
+}
+
+void DuoFight_Lightning2(void)
+{
+    PlaySE(0x57);
+    BlendPalettesGradually(0x00007FFF, 0, 16, 16, 0xFFFF, 0, 0);
+    BlendPalettesGradually(0xFFFF0000, 0, 16, 16, 0, 0, 1);
+}
+
+void DuoFight_LightningLong(void)
+{
+    BlendPalettesGradually(0x00007FFF, 4, 16, 0, 0xFFFF, 0, 0);
+    BlendPalettesGradually(0xFFFF0000, 4, 16, 0, 0, 0, 1);
+}
+
+void DuoFight_AnimateRain(void)
+{
+    ChangeBgX(2, 0x400, 1);
+    ChangeBgY(2, 0x800, 2);
+}
+
+void DuoFight_PanOffScene(u8 taskId)
+{
+    u16 bgY;
+    s16 *data = gTasks[taskId].data;
+
+    DuoFight_SlideGroudonDown(&gSprites[data[2]]);
+    DuoFight_SlideKyogreDown(&gSprites[data[3]]);
+
+    bgY = GetBgY(1);
+    if (GetBgY(1) == 0 || bgY > 0x8000)
+        ChangeBgY(1, 0x400, 2);
+
+    if (data[0] != 16)
+    {
+        data[0]++;
+        SetGpuReg(0x52, ((u16)data[0] << 8) | (16 - data[0]));
+    }
+}
+
+void DuoFightEnd(u8 taskId, s8 palDelay)
+{
+    PlaySE(0x54);
+    BeginNormalPaletteFade((u32)-1, palDelay, 0, 16, 0);
+    gTasks[taskId].func = Task_DuoFightEnd;
+}
+
+void Task_DuoFightEnd(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    DuoFight_AnimateRain();
+    if (!gPaletteFade.active)
+    {
+        DestroyTask(data[1]);
+        ChangeBgY(1, 0, 0);
+        SetVBlankCallback(0);
+        ScanlineEffect_Stop();
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        data[0] = 0;
+        gTasks[taskId].func = Task_SetNextAnim;
+    }
+}
+
+u8 DuoFight_CreateGroudonSprites(void)
+{
+    u8 spriteId;
+    s16 *data;
+
+    spriteId = CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_Groudon, 98, 72, 3);
+    gSprites[spriteId].callback = SpriteCB_DuoFight_Groudon;
+    data = gSprites[spriteId].data;
+    data[0] = CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_Groudon, 66, 104, 3);
+    data[1] = CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_GroudonShoulder, 85, 101, 0);
+    data[2] = CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_GroudonClaw, 119, 114, 1);
+    StartSpriteAnim(&gSprites[data[0]], 1);
+    return spriteId;
+}
+
+void SpriteCB_DuoFight_Groudon(struct Sprite *sprite)
+{
+    s16 *data = sprite->data;
+
+    data[5]++;
+    data[5] &= 0xF;
+    if (!(data[5] & 7) && sprite->x != 72)
+    {
+        sprite->x--;
+        gSprites[data[0]].x--;
+        gSprites[data[1]].x--;
+        gSprites[data[2]].x--;
+    }
+
+    switch (sprite->animCmdIndex)
+    {
+    case 0:
+        gSprites[data[1]].x2 = 0;
+        gSprites[data[1]].y2 = 0;
+        gSprites[data[2]].x2 = 0;
+        gSprites[data[2]].y2 = 0;
+        break;
+    case 1:
+    case 3:
+        gSprites[data[1]].x2 = -1;
+        gSprites[data[1]].y2 = 0;
+        gSprites[data[2]].x2 = -1;
+        gSprites[data[2]].y2 = 0;
+        break;
+    case 2:
+        gSprites[data[1]].x2 = -1;
+        gSprites[data[1]].y2 = 1;
+        gSprites[data[2]].x2 = -2;
+        gSprites[data[2]].y2 = 1;
+        break;
+    }
+}
+
+void DuoFight_SlideGroudonDown(struct Sprite *sprite)
+{
+    s16 *data = sprite->data;
+
+    if (sprite->y <= 160)
+    {
+        sprite->y += 8;
+        gSprites[data[0]].y += 8;
+        gSprites[data[1]].y += 8;
+        gSprites[data[2]].y += 8;
+    }
+}
+
+u8 DuoFight_CreateKyogreSprites(void)
+{
+    u8 spriteId;
+    s16 *data;
+
+    spriteId = CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_Kyogre, 126, 96, 1);
+    gSprites[spriteId].callback = SpriteCB_DuoFight_Kyogre;
+    data = gSprites[spriteId].data;
+
+    data[0]  = CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_Kyogre, 158,  96, 1) << 8;
+    data[0] |= CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_Kyogre, 126, 112, 1);
+    data[1]  = CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_Kyogre, 158, 112, 1) << 8;
+    data[1] |= CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_Kyogre, 126, 128, 1);
+    data[2]  = CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_Kyogre, 158, 128, 1) << 8;
+    data[2] |= CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_Kyogre,  94, 128, 2);
+    data[3]  = CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_Kyogre, 126, 128, 2) << 8;
+    data[3] |= CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_Kyogre, 174, 128, 0);
+    data[4]  = CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_KyogrePectoralFin, 198, 132, 0) << 8;
+    data[4] |= CreateSprite(&gRayquazaSceneSpriteTemplate_DuoFight_KyogreDorsalFin, 190, 120, 1);
+
+    StartSpriteAnim(&gSprites[data[0] >> 8], 1);
+    StartSpriteAnim(&gSprites[data[0] & 0xFF], 2);
+    StartSpriteAnim(&gSprites[data[1] >> 8], 3);
+    StartSpriteAnim(&gSprites[data[1] & 0xFF], 4);
+    StartSpriteAnim(&gSprites[data[2] >> 8], 5);
+    StartSpriteAnim(&gSprites[data[2] & 0xFF], 6);
+    StartSpriteAnim(&gSprites[data[3] >> 8], 7);
+    StartSpriteAnim(&gSprites[data[3] & 0xFF], 8);
+
+    return spriteId;
+}
+
+void SpriteCB_DuoFight_Kyogre(struct Sprite *sprite)
+{
+    s16 *data = sprite->data;
+
+    data[5]++;
+    data[5] &= 0xF;
+    if (!(data[5] & 7) && sprite->x != 152)
+    {
+        sprite->x++;
+        gSprites[sprite->data[0] >> 8].x++;
+        gSprites[sprite->data[0] & 0xFF].x++;
+        gSprites[data[1] >> 8].x++;
+        gSprites[data[1] & 0xFF].x++;
+        gSprites[data[2] >> 8].x++;
+        gSprites[data[2] & 0xFF].x++;
+        gSprites[data[3] >> 8].x++;
+        gSprites[data[3] & 0xFF].x++;
+        gSprites[data[4] >> 8].x++;
+        gSprites[data[4] & 0xFF].x++;
+    }
+
+    switch (gSprites[data[2] & 0xFF].animCmdIndex)
+    {
+    case 0:
+        sprite->y2 = 0;
+        gSprites[data[0] >> 8].y2 = 0;
+        gSprites[data[0] & 0xFF].y2 = 0;
+        gSprites[data[1] >> 8].y2 = 0;
+        gSprites[data[1] & 0xFF].y2 = 0;
+        gSprites[data[2] >> 8].y2 = 0;
+        gSprites[data[2] & 0xFF].y2 = 0;
+        gSprites[data[3] >> 8].y2 = 0;
+        gSprites[data[3] & 0xFF].y2 = 0;
+        gSprites[data[4] >> 8].y2 = 0;
+        gSprites[data[4] & 0xFF].y2 = 0;
+        break;
+    case 1:
+    case 3:
+        sprite->y2 = 1;
+        gSprites[data[0] >> 8].y2 = 1;
+        gSprites[data[0] & 0xFF].y2 = 1;
+        gSprites[data[1] >> 8].y2 = 1;
+        gSprites[data[1] & 0xFF].y2 = 1;
+        gSprites[data[2] >> 8].y2 = 1;
+        gSprites[data[2] & 0xFF].y2 = 1;
+        gSprites[data[3] >> 8].y2 = 1;
+        gSprites[data[3] & 0xFF].y2 = 1;
+        gSprites[data[4] >> 8].y2 = 1;
+        gSprites[data[4] & 0xFF].y2 = 1;
+        break;
+    case 2:
+        sprite->y2 = 2;
+        gSprites[data[0] >> 8].y2 = 2;
+        gSprites[data[0] & 0xFF].y2 = 2;
+        gSprites[data[1] >> 8].y2 = 2;
+        gSprites[data[1] & 0xFF].y2 = 2;
+        gSprites[data[2] >> 8].y2 = 2;
+        gSprites[data[4] & 0xFF].y2 = 2;
+        break;
+    }
+}
+
+void DuoFight_SlideKyogreDown(struct Sprite *sprite)
+{
+    s16 *data = sprite->data;
+
+    if (sprite->y <= 160)
+    {
+        sprite->y += 8;
+        gSprites[sprite->data[0] >> 8].y += 8;
+        gSprites[sprite->data[0] & 0xFF].y += 8;
+        gSprites[data[1] >> 8].y += 8;
+        gSprites[data[1] & 0xFF].y += 8;
+        gSprites[data[2] >> 8].y += 8;
+        gSprites[data[2] & 0xFF].y += 8;
+        gSprites[data[3] >> 8].y += 8;
+        gSprites[data[3] & 0xFF].y += 8;
+        gSprites[data[4] >> 8].y += 8;
+        gSprites[data[4] & 0xFF].y += 8;
+    }
+}
