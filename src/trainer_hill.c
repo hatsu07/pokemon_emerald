@@ -1333,3 +1333,84 @@ void GetChallengeWon(void)
     else
         gSpecialVar_Result = TRUE;
 }
+
+#define TRAINER_HILL_PRIZE_LIST_COUNT_COMPAT 10
+#define TRAINER_HILL_PRIZE_LIST_NON_TM_COUNT_COMPAT 5
+#define TRAINER_HILL_NUM_TRAINERS_COMPAT 8
+#define TRAINER_HILL_GAME_CLEAR_FLAG_COMPAT 0x0864
+#define TRAINER_HILL_FRAMES_PER_MINUTE_COMPAT 3600
+
+extern const u16 *const *const sPrizeListSets[];
+u8 FlagGet(u16 flag);
+
+u8 GetPrizeListId(u8 allowTMs)
+{
+    u8 prizeListId;
+    u8 i;
+    u8 modBy;
+
+    prizeListId = 0;
+    for (i = 0; i < TRAINER_HILL_FLOORS; i++)
+    {
+        prizeListId ^=
+            sTrainerHillDataStruct->floors[i].trainerNum1 & 0x1F;
+        prizeListId ^=
+            sTrainerHillDataStruct->floors[i].trainerNum2 & 0x1F;
+    }
+
+    if (allowTMs)
+        modBy = TRAINER_HILL_PRIZE_LIST_COUNT_COMPAT;
+    else
+        modBy = TRAINER_HILL_PRIZE_LIST_NON_TM_COUNT_COMPAT;
+
+    prizeListId %= modBy;
+    return prizeListId;
+}
+
+u16 TrainerHill_GetPrizeItemId(void)
+{
+    u8 i;
+    const u16 *prizeList;
+    s32 trainerNumSum;
+    s32 prizeListSetId;
+    s32 minutes;
+    s32 id;
+
+    trainerNumSum = 0;
+    for (i = 0; i < TRAINER_HILL_FLOORS; i++)
+    {
+        trainerNumSum += sTrainerHillDataStruct->floors[i].trainerNum1;
+        trainerNumSum += sTrainerHillDataStruct->floors[i].trainerNum2;
+    }
+
+    prizeListSetId = trainerNumSum / 256;
+    prizeListSetId %= 2;
+
+    if (FlagGet(TRAINER_HILL_GAME_CLEAR_FLAG_COMPAT)
+        && sTrainerHillDataStruct->challenge.bytes[0]
+            == TRAINER_HILL_NUM_TRAINERS_COMPAT)
+        i = GetPrizeListId(TRUE);
+    else
+        i = GetPrizeListId(FALSE);
+
+    prizeList = sPrizeListSets[prizeListSetId][i];
+
+    minutes =
+        (s32)gSaveBlock1Ptr->trainerHill.timer
+        / TRAINER_HILL_FRAMES_PER_MINUTE_COMPAT;
+
+    if (minutes < 12)
+        id = 0;
+    else if (minutes < 13)
+        id = 1;
+    else if (minutes < 14)
+        id = 2;
+    else if (minutes < 16)
+        id = 3;
+    else if (minutes < 18)
+        id = 4;
+    else
+        id = 5;
+
+    return prizeList[id];
+}
