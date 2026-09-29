@@ -1191,3 +1191,145 @@ u32 GetTrainerHillAIFlags(void)
 {
     return TRAINER_HILL_AI_FLAGS_COMPAT;
 }
+
+#define TRAINER_HILL_ENCOUNTER_MUSIC_COUNT_COMPAT 54
+#define TRAINER_HILL_EXP_LEVEL_COUNT_COMPAT 101
+#define TRAINER_HILL_MON_DATA_SPECIES_COMPAT 0x0B
+#define TRAINER_HILL_MON_DATA_EXP_COMPAT 0x19
+#define TRAINER_HILL_MON_DATA_LEVEL_COMPAT 0x38
+#define TRAINER_HILL_ENTRANCE_MAP_ID_COMPAT 6
+#define TRAINER_HILL_EREADER_PAL_OFFSET_COMPAT 0x70
+#define TRAINER_HILL_EREADER_PAL_SIZE_COMPAT 0x20
+
+struct TrainerHillClassMusicCompat
+{
+    u8 trainerClass;
+    u8 musicId;
+    u16 pad02;
+};
+
+struct TrainerHillSpeciesInfoCompat
+{
+    u8 pad00[0x13];
+    u8 growthRate;
+    u8 pad14[0x08];
+};
+
+typedef char AssertTrainerHillClassMusicCompatSize[
+    sizeof(struct TrainerHillClassMusicCompat) == 4 ? 1 : -1];
+typedef char AssertTrainerHillSpeciesInfoCompatSize[
+    sizeof(struct TrainerHillSpeciesInfoCompat) == 0x1C ? 1 : -1];
+
+extern const struct TrainerHillClassMusicCompat
+    sTrainerClassesAndMusic[TRAINER_HILL_ENCOUNTER_MUSIC_COUNT_COMPAT];
+extern const u32
+    gExperienceTables[][TRAINER_HILL_EXP_LEVEL_COUNT_COMPAT];
+extern const struct TrainerHillSpeciesInfoCompat gSpeciesInfo[];
+extern const u16 sEReader_Pal[];
+
+u32 GetMonData(struct TrainerHillPokemonCompat *mon, s32 field, u8 *data);
+void SetMonData(struct TrainerHillPokemonCompat *mon, s32 field, const void *data);
+void CalculateMonStats(struct TrainerHillPokemonCompat *mon);
+void LoadPalette(const void *src, u16 offset, u16 size);
+bool32 OnTrainerHillEReaderChallengeFloor(void);
+
+u8 GetTrainerEncounterMusicIdInTrainerHill(u16 trainerId)
+{
+    u32 i;
+    u8 trId, facilityClass;
+
+    SetUpDataStruct();
+    trId = trainerId - 1;
+    facilityClass =
+        sTrainerHillDataStruct
+            ->floors[sTrainerHillDataStruct->floorId]
+            .trainers[trId]
+            .facilityClass;
+    FreeDataStruct();
+
+    for (i = 0; i < TRAINER_HILL_ENCOUNTER_MUSIC_COUNT_COMPAT; i++)
+    {
+        if (sTrainerClassesAndMusic[i].trainerClass
+            == gFacilityClassToTrainerClass[facilityClass])
+            return sTrainerClassesAndMusic[i].musicId;
+    }
+
+    return 0;
+}
+
+void SetTrainerHillMonLevel(struct TrainerHillPokemonCompat *mon, u8 level)
+{
+    u16 species = GetMonData(
+        mon,
+        TRAINER_HILL_MON_DATA_SPECIES_COMPAT,
+        0);
+    u32 exp =
+        gExperienceTables[gSpeciesInfo[species].growthRate][level];
+
+    SetMonData(mon, TRAINER_HILL_MON_DATA_EXP_COMPAT, &exp);
+    SetMonData(mon, TRAINER_HILL_MON_DATA_LEVEL_COMPAT, &level);
+    CalculateMonStats(mon);
+}
+
+u8 GetNumFloorsInTrainerHillChallenge(void)
+{
+    u8 floors;
+
+    SetUpDataStruct();
+    floors = sTrainerHillDataStruct->challenge.bytes[2];
+    FreeDataStruct();
+
+    return floors;
+}
+
+void SetAllTrainerFlags(void)
+{
+    gSaveBlock2Ptr->trainerFlags = 0xFF;
+}
+
+void TryLoadTrainerHillEReaderPalette(void)
+{
+    if (OnTrainerHillEReaderChallengeFloor() == TRUE)
+    {
+        LoadPalette(
+            sEReader_Pal,
+            TRAINER_HILL_EREADER_PAL_OFFSET_COMPAT,
+            TRAINER_HILL_EREADER_PAL_SIZE_COMPAT);
+    }
+}
+
+void GetGameSaved(void)
+{
+    gSpecialVar_Result = gSaveBlock2Ptr->savedGame;
+}
+
+void SetGameSaved(void)
+{
+    gSaveBlock2Ptr->savedGame = TRUE;
+}
+
+void ClearGameSaved(void)
+{
+    gSaveBlock2Ptr->savedGame = FALSE;
+}
+
+bool32 OnTrainerHillEReaderChallengeFloor(void)
+{
+    if (!InTrainerHillChallenge()
+        || GetCurrentTrainerHillMapId() == TRAINER_HILL_ENTRANCE_MAP_ID_COMPAT)
+        return FALSE;
+
+    GetInEReaderMode();
+    if (gSpecialVar_Result == FALSE)
+        return FALSE;
+    else
+        return TRUE;
+}
+
+void GetChallengeWon(void)
+{
+    if (gSaveBlock1Ptr->trainerHill.hasLost)
+        gSpecialVar_Result = FALSE;
+    else
+        gSpecialVar_Result = TRUE;
+}
