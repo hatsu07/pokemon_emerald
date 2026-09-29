@@ -1500,3 +1500,609 @@ void Task_RayChargesEnd(u8 taskId)
         gTasks[taskId].func = Task_SetNextAnim;
     }
 }
+
+extern const struct BgTemplate gRayquazaSceneBgTemplates_ChasesAway[];
+extern const u32 gRaySceneChasesAway_Ring_Gfx[];
+extern const u32 gRaySceneChasesAway_Light_Gfx[];
+extern const u32 gRaySceneChasesAway_Bg_Tilemap[];
+extern const u32 gRaySceneChasesAway_Light_Tilemap[];
+extern const u32 gRaySceneChasesAway_Ring_Tilemap[];
+extern const u32 gRaySceneChasesAway_Bg_Pal[];
+
+extern const struct CompressedSpriteSheet gRayquazaSceneSpriteSheet_ChasesAway_Groudon;
+extern const struct CompressedSpriteSheet gRayquazaSceneSpriteSheet_ChasesAway_GroudonTail;
+extern const struct CompressedSpriteSheet gRayquazaSceneSpriteSheet_ChasesAway_Kyogre;
+extern const struct CompressedSpriteSheet gRayquazaSceneSpriteSheet_ChasesAway_Rayquaza;
+extern const struct CompressedSpriteSheet gRayquazaSceneSpriteSheet_ChasesAway_RayquazaTail;
+extern const struct CompressedSpriteSheet gRayquazaSceneSpriteSheet_ChasesAway_KyogreSplash;
+
+extern const struct CompressedSpritePalette gRayquazaSceneSpritePal_ChasesAway_Groudon;
+extern const struct CompressedSpritePalette gRayquazaSceneSpritePal_ChasesAway_Kyogre;
+extern const struct CompressedSpritePalette gRayquazaSceneSpritePal_ChasesAway_Rayquaza;
+extern const struct CompressedSpritePalette gRayquazaSceneSpritePal_ChasesAway_KyogreSplash;
+
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_ChasesAway_Groudon;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_ChasesAway_GroudonTail;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_ChasesAway_Kyogre;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_ChasesAway_Rayquaza;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_ChasesAway_RayquazaTail;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_ChasesAway_KyogreSplash;
+
+extern void gPriorityABattleAnimSpriteCallbackDummy(struct Sprite *sprite);
+
+void ClearGpuRegBits(u16 regOffset, u16 mask);
+void PlayCry1(u16 species, s8 pan);
+u8 FindTaskIdByFunc(void (*func)(u8));
+
+void InitChasesAwaySceneBgs(void);
+void LoadChasesAwaySceneGfx(void);
+void Task_RayChasesAwayAnim(u8 taskId);
+void Task_HandleRayChasesAway(u8 taskId);
+void Task_ChasesAway_AnimateBg(u8 taskId);
+void Task_RayChasesAwayEnd(u8 taskId);
+void ChasesAway_CreateTrioSprites(u8 taskId);
+void ChasesAway_PushDuoBack(u8 taskId);
+void SpriteCB_ChasesAway_DuoRingPush(struct Sprite *sprite);
+void ChasesAway_GroudonStartLeave(u8 taskId);
+void SpriteCB_ChasesAway_GroudonLeave(struct Sprite *sprite);
+void ChasesAway_KyogreStartLeave(u8 taskId);
+void SpriteCB_ChasesAway_KyogreLeave(struct Sprite *sprite);
+void SpriteCB_ChasesAway_Rayquaza(struct Sprite *sprite);
+void SpriteCB_ChasesAway_RayquazaFloat(struct Sprite *sprite);
+void ChasesAway_SetRayquazaAnim(struct Sprite *body, u8 animNum, s16 x, s16 y);
+void Task_ChasesAway_AnimateRing(u8 taskId);
+
+void InitChasesAwaySceneBgs(void)
+{
+    ResetVramOamAndBgCntRegs();
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(1, gRayquazaSceneBgTemplates_ChasesAway, 3);
+    SetBgTilemapBuffer(0, sRayquazaScenePtr->tilemapBuffers[0]);
+    SetBgTilemapBuffer(1, sRayquazaScenePtr->tilemapBuffers[1]);
+    SetBgTilemapBuffer(2, sRayquazaScenePtr->tilemapBuffers[2]);
+    ResetAllBgsCoordinates();
+    ScheduleBgCopyTilemapToVram(0);
+    ScheduleBgCopyTilemapToVram(1);
+    ScheduleBgCopyTilemapToVram(2);
+    SetGpuReg(0, 0x3040);
+    ShowBg(0);
+    ShowBg(1);
+    ShowBg(2);
+    SetGpuReg(0x50, 0);
+}
+
+void LoadChasesAwaySceneGfx(void)
+{
+    reset_temp_tile_data_buffers();
+    decompress_and_copy_tile_data_to_vram(2, gRaySceneChasesAway_Ring_Gfx, 0, 0, 0);
+    decompress_and_copy_tile_data_to_vram(0, gRaySceneChasesAway_Light_Gfx, 0, 0, 0);
+    while (free_temp_tile_data_buffers_if_possible())
+        ;
+    LZDecompressVram(gRaySceneChasesAway_Bg_Tilemap, sRayquazaScenePtr->tilemapBuffers[1]);
+    LZDecompressVram(gRaySceneChasesAway_Light_Tilemap, sRayquazaScenePtr->tilemapBuffers[0]);
+    LZDecompressVram(gRaySceneChasesAway_Ring_Tilemap, sRayquazaScenePtr->tilemapBuffers[2]);
+    LoadCompressedPalette(gRaySceneChasesAway_Bg_Pal, 0, 0x60);
+    LoadCompressedSpriteSheet(&gRayquazaSceneSpriteSheet_ChasesAway_Groudon);
+    LoadCompressedSpriteSheet(&gRayquazaSceneSpriteSheet_ChasesAway_GroudonTail);
+    LoadCompressedSpriteSheet(&gRayquazaSceneSpriteSheet_ChasesAway_Kyogre);
+    LoadCompressedSpriteSheet(&gRayquazaSceneSpriteSheet_ChasesAway_Rayquaza);
+    LoadCompressedSpriteSheet(&gRayquazaSceneSpriteSheet_ChasesAway_RayquazaTail);
+    LoadCompressedSpriteSheet(&gRayquazaSceneSpriteSheet_ChasesAway_KyogreSplash);
+    LoadCompressedSpritePalette(&gRayquazaSceneSpritePal_ChasesAway_Groudon);
+    LoadCompressedSpritePalette(&gRayquazaSceneSpritePal_ChasesAway_Kyogre);
+    LoadCompressedSpritePalette(&gRayquazaSceneSpritePal_ChasesAway_Rayquaza);
+    LoadCompressedSpritePalette(&gRayquazaSceneSpritePal_ChasesAway_KyogreSplash);
+}
+
+#define tState    data[0]
+#define tTimer    data[1]
+#define tBgTaskId data[2]
+
+void Task_RayChasesAwayAnim(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    InitChasesAwaySceneBgs();
+    LoadChasesAwaySceneGfx();
+    SetWindowsHideVertBorders();
+    ClearGpuRegBits(0, 0x400);
+    SetGpuReg(0x50, 0x241);
+    SetGpuReg(0x52, 0xE09);
+    BlendPalettes(-1, 0x10, 0);
+    SetVBlankCallback(VBlankCB_RayquazaScene);
+    tState = 0;
+    tTimer = 0;
+    gTasks[taskId].func = Task_HandleRayChasesAway;
+    tBgTaskId = CreateTask(Task_ChasesAway_AnimateBg, 0);
+    gTasks[tBgTaskId].data[0] = 0;
+    gTasks[tBgTaskId].data[1] = 0;
+    gTasks[tBgTaskId].data[2] = 0;
+    gTasks[tBgTaskId].data[3] = 1;
+    gTasks[tBgTaskId].data[4] = 1;
+}
+
+void Task_HandleRayChasesAway(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    switch (tState)
+    {
+    case 0:
+        if (tTimer == 8)
+        {
+            ChasesAway_CreateTrioSprites(taskId);
+            BeginNormalPaletteFade(-1, 0, 0x10, 0, 0);
+            tTimer = 0;
+            tState++;
+        }
+        else
+        {
+            tTimer++;
+        }
+        break;
+    case 1:
+        if (gSprites[data[5]].callback == SpriteCB_ChasesAway_RayquazaFloat)
+        {
+            if (tTimer == 64)
+            {
+                ChasesAway_KyogreStartLeave(taskId);
+                ChasesAway_GroudonStartLeave(taskId);
+                tTimer = 0;
+                tState++;
+            }
+            else
+            {
+                tTimer++;
+            }
+        }
+        break;
+    case 2:
+        if (tTimer == 448)
+        {
+            tTimer = 0;
+            tState++;
+        }
+        else
+        {
+            tTimer++;
+            if (tTimer % 144 == 0)
+            {
+                BlendPalettesGradually(0xFFFE, 0, 16, 0, 0xFFFF, 0, 0);
+                BlendPalettesGradually(0xFFFF0000, 0, 16, 0, 0, 0, 1);
+            }
+        }
+        break;
+    case 3:
+        BeginNormalPaletteFade(-1, 4, 0, 0x10, 0);
+        gTasks[taskId].func = Task_RayChasesAwayEnd;
+        break;
+    }
+}
+
+#undef tState
+#undef tTimer
+
+#define tTimer      data[0]
+#define tBlendHi    data[1]
+#define tBlendLo    data[2]
+#define tBlendHiDir data[3]
+#define tBlendLoDir data[4]
+
+void Task_ChasesAway_AnimateBg(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if ((tTimer & 0xF) == 0)
+    {
+        SetGpuReg(0x52, ((tBlendHi + 14) << 8 & 0x1F00) | ((tBlendLo + 9) & 0xF));
+        tBlendHi -= tBlendHiDir;
+        tBlendLo += tBlendLoDir;
+        if (tBlendHi == -3 || tBlendHi == 0)
+            tBlendHiDir *= -1;
+        if (tBlendLo == 3 || tBlendLo == 0)
+            tBlendLoDir *= -1;
+    }
+
+    tTimer++;
+}
+
+#undef tTimer
+#undef tBlendHi
+#undef tBlendLo
+#undef tBlendHiDir
+#undef tBlendLoDir
+
+#define tTimer data[1]
+
+void Task_RayChasesAwayEnd(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if (!gPaletteFade.active)
+    {
+        StopMapMusic();
+        if (tTimer == 0)
+        {
+            SetVBlankCallback(NULL);
+            ResetWindowDimensions();
+            ResetSpriteData();
+            FreeAllSpritePalettes();
+            DestroyTask(tBgTaskId);
+        }
+
+        if (tTimer == 32)
+        {
+            tTimer = 0;
+            gTasks[taskId].func = Task_SetNextAnim;
+        }
+        else
+        {
+            tTimer++;
+        }
+    }
+}
+
+#undef tTimer
+#undef tBgTaskId
+
+#define tGroudonSpriteId  taskData[3]
+#define tKyogreSpriteId   taskData[4]
+#define tRayquazaSpriteId taskData[5]
+
+void ChasesAway_CreateTrioSprites(u8 taskId)
+{
+    s16 *taskData;
+    s16 *spriteData;
+
+    taskData = gTasks[taskId].data;
+
+    tGroudonSpriteId = CreateSprite(&gRayquazaSceneSpriteTemplate_ChasesAway_Groudon, 64, 120, 0);
+    spriteData = gSprites[tGroudonSpriteId].data;
+    spriteData[0] = CreateSprite(&gRayquazaSceneSpriteTemplate_ChasesAway_GroudonTail, 16, 130, 0);
+    gSprites[tGroudonSpriteId].oam.priority = 1;
+    gSprites[spriteData[0]].oam.priority = 1;
+
+    tKyogreSpriteId = CreateSprite(&gRayquazaSceneSpriteTemplate_ChasesAway_Kyogre, 160, 128, 1);
+    spriteData = gSprites[tKyogreSpriteId].data;
+    spriteData[0] = CreateSprite(&gRayquazaSceneSpriteTemplate_ChasesAway_Kyogre, 192, 128, 1);
+    spriteData[1] = CreateSprite(&gRayquazaSceneSpriteTemplate_ChasesAway_Kyogre, 224, 128, 1);
+    gSprites[tKyogreSpriteId].oam.priority = 1;
+    gSprites[spriteData[0]].oam.priority = 1;
+    gSprites[spriteData[1]].oam.priority = 1;
+    StartSpriteAnim(&gSprites[spriteData[0]], 1);
+    StartSpriteAnim(&gSprites[spriteData[1]], 2);
+
+    tRayquazaSpriteId = CreateSprite(&gRayquazaSceneSpriteTemplate_ChasesAway_Rayquaza, 120, -65, 0);
+    spriteData = gSprites[tRayquazaSpriteId].data;
+    spriteData[0] = CreateSprite(&gRayquazaSceneSpriteTemplate_ChasesAway_RayquazaTail, 120, -113, 0);
+    gSprites[tRayquazaSpriteId].oam.priority = 1;
+    gSprites[spriteData[0]].oam.priority = 1;
+}
+
+#define sBodyPartSpriteId1 data[0]
+#define sBodyPartSpriteId2 data[1]
+#define sTimer             data[4]
+#define sDecel             data[5]
+#define sSpeed             data[6]
+#define sIsKyogre          data[7]
+
+void ChasesAway_PushDuoBack(u8 taskId)
+{
+    s16 *taskData = gTasks[taskId].data;
+
+    gSprites[tGroudonSpriteId].callback = SpriteCB_ChasesAway_DuoRingPush;
+    gSprites[tGroudonSpriteId].sTimer = 0;
+    gSprites[tGroudonSpriteId].sDecel = 0;
+    gSprites[tGroudonSpriteId].sSpeed = 4;
+    gSprites[tGroudonSpriteId].sIsKyogre = 0;
+
+    gSprites[tKyogreSpriteId].callback = SpriteCB_ChasesAway_DuoRingPush;
+    gSprites[tKyogreSpriteId].sTimer = 0;
+    gSprites[tKyogreSpriteId].sDecel = 0;
+    gSprites[tKyogreSpriteId].sSpeed = 4;
+    gSprites[tKyogreSpriteId].sIsKyogre = 1;
+}
+
+void SpriteCB_ChasesAway_DuoRingPush(struct Sprite *sprite)
+{
+    if ((sprite->sTimer & 7) == 0)
+    {
+        if (!sprite->sIsKyogre)
+        {
+            sprite->x -= sprite->sSpeed;
+            gSprites[sprite->sBodyPartSpriteId1].x -= sprite->sSpeed;
+        }
+        else
+        {
+            sprite->x += sprite->sSpeed;
+            gSprites[sprite->sBodyPartSpriteId1].x += sprite->sSpeed;
+            gSprites[sprite->sBodyPartSpriteId2].x += sprite->sSpeed;
+        }
+
+        sprite->sDecel++;
+        sprite->sSpeed -= sprite->sDecel;
+        if (sprite->sDecel == 3)
+        {
+            sprite->sTimer = 0;
+            sprite->sDecel = 0;
+            sprite->sSpeed = 0;
+            sprite->callback = gPriorityABattleAnimSpriteCallbackDummy;
+            return;
+        }
+    }
+
+    sprite->sTimer++;
+}
+
+#undef sBodyPartSpriteId1
+#undef sBodyPartSpriteId2
+#undef sTimer
+#undef sDecel
+#undef sSpeed
+#undef sIsKyogre
+
+void ChasesAway_GroudonStartLeave(u8 taskId)
+{
+    s16 *taskData = gTasks[taskId].data;
+
+    gSprites[tGroudonSpriteId].callback = SpriteCB_ChasesAway_GroudonLeave;
+    StartSpriteAnim(&gSprites[tGroudonSpriteId], 1);
+}
+
+void SpriteCB_ChasesAway_GroudonLeave(struct Sprite *sprite)
+{
+    switch (sprite->animCmdIndex)
+    {
+    case 0:
+    case 2:
+        if (sprite->animDelayCounter % 12 == 0)
+        {
+            sprite->x -= 2;
+            gSprites[sprite->data[0]].x -= 2;
+        }
+        gSprites[sprite->data[0]].y2 = 0;
+        break;
+    case 1:
+    case 3:
+        gSprites[sprite->data[0]].y2 = -2;
+        if ((sprite->animDelayCounter & 15) == 0)
+        {
+            sprite->y++;
+            gSprites[sprite->data[0]].y++;
+        }
+        break;
+    }
+}
+
+void ChasesAway_KyogreStartLeave(u8 taskId)
+{
+    s16 *taskData;
+    s16 *spriteData;
+
+    taskData = gTasks[taskId].data;
+    spriteData = gSprites[tKyogreSpriteId].data;
+
+    gSprites[tKyogreSpriteId].callback = SpriteCB_ChasesAway_KyogreLeave;
+    gSprites[spriteData[0]].callback = SpriteCB_ChasesAway_KyogreLeave;
+    gSprites[spriteData[1]].callback = SpriteCB_ChasesAway_KyogreLeave;
+}
+
+void SpriteCB_ChasesAway_KyogreLeave(struct Sprite *sprite)
+{
+    if ((sprite->data[4] & 3) == 0)
+    {
+        if (sprite->x2 == 1)
+            sprite->x2 = -1;
+        else
+            sprite->x2 = 1;
+    }
+
+    if (sprite->data[5] == 128)
+    {
+        sprite->data[7] = CreateSprite(&gRayquazaSceneSpriteTemplate_ChasesAway_KyogreSplash, 152, 132, 0);
+        gSprites[sprite->data[7]].oam.priority = 1;
+        sprite->data[7] = CreateSprite(&gRayquazaSceneSpriteTemplate_ChasesAway_KyogreSplash, 224, 132, 0);
+        gSprites[sprite->data[7]].oam.priority = 1;
+        gSprites[sprite->data[7]].hFlip = 1;
+        sprite->data[5]++;
+    }
+
+    if (sprite->data[5] > 127)
+    {
+        if (sprite->y2 != 32)
+        {
+            sprite->data[6]++;
+            sprite->y2 = sprite->data[6] >> 4;
+        }
+    }
+    else
+    {
+        sprite->data[5]++;
+    }
+
+    if (sprite->data[4] % 64 == 0)
+        PlaySE(0xA5);
+
+    sprite->data[4]++;
+}
+
+#define sTailSpriteId data[0]
+#define sYOffset      data[4]
+#define sYOffsetDir   data[5]
+#define sFloatTimer   data[6]
+#define sTimer        data[7]
+
+#define sTailFloatDelay data[4]
+#define sTailFloatPeak  data[5]
+
+void SpriteCB_ChasesAway_Rayquaza(struct Sprite *sprite)
+{
+    s16 frame = sprite->sTimer;
+
+    if (frame <= 64)
+    {
+        sprite->y2 += 2;
+        gSprites[sprite->sTailSpriteId].y2 += 2;
+        if (sprite->sTimer == 64)
+        {
+            ChasesAway_SetRayquazaAnim(sprite, 1, 0, -48);
+            sprite->sYOffset = 5;
+            sprite->sYOffsetDir = -1;
+            gSprites[sprite->sTailSpriteId].sTailFloatDelay = 3;
+            gSprites[sprite->sTailSpriteId].sTailFloatPeak = 5;
+        }
+    }
+    else if (frame <= 111)
+    {
+        SpriteCB_ChasesAway_RayquazaFloat(sprite);
+        if (sprite->sYOffset == 0)
+            PlaySE(0x68);
+        if (sprite->sYOffset == -3)
+            ChasesAway_SetRayquazaAnim(sprite, 2, 48, 16);
+    }
+    else if (frame == 112)
+    {
+        gSprites[sprite->sTailSpriteId].sTailFloatDelay = 7;
+        gSprites[sprite->sTailSpriteId].sTailFloatPeak = 3;
+        SpriteCB_ChasesAway_RayquazaFloat(sprite);
+    }
+    else if (frame <= 327)
+    {
+        SpriteCB_ChasesAway_RayquazaFloat(sprite);
+    }
+    else if (frame == 328)
+    {
+        SpriteCB_ChasesAway_RayquazaFloat(sprite);
+        ChasesAway_SetRayquazaAnim(sprite, 3, 48, 16);
+        sprite->x2 = 1;
+        gSprites[sprite->sTailSpriteId].x2 = 1;
+        PlayCry1(406, 0);
+        CreateTask(Task_ChasesAway_AnimateRing, 0);
+    }
+    else
+    {
+        switch (frame)
+        {
+        case 376:
+            sprite->x2 = 0;
+            gSprites[sprite->sTailSpriteId].x2 = 0;
+            SpriteCB_ChasesAway_RayquazaFloat(sprite);
+            ChasesAway_SetRayquazaAnim(sprite, 2, 48, 16);
+            sprite->callback = SpriteCB_ChasesAway_RayquazaFloat;
+            return;
+        case 352:
+            ChasesAway_PushDuoBack(FindTaskIdByFunc(Task_HandleRayChasesAway));
+            break;
+        }
+    }
+
+    if (sprite->sTimer > 328 && (sprite->sTimer & 1) == 0)
+    {
+        sprite->x2 *= -1;
+        gSprites[sprite->sTailSpriteId].x2 = sprite->x2;
+    }
+
+    sprite->sTimer++;
+}
+
+void SpriteCB_ChasesAway_RayquazaFloat(struct Sprite *body)
+{
+    struct Sprite *tail = &gSprites[body->sTailSpriteId];
+
+    if (!(body->sFloatTimer & tail->sTailFloatDelay))
+    {
+        body->y2 += body->sYOffset;
+        gSprites[body->sTailSpriteId].y2 += body->sYOffset;
+        body->sYOffset += body->sYOffsetDir;
+        if (body->sYOffset >= tail->sTailFloatPeak || body->sYOffset <= -tail->sTailFloatPeak)
+        {
+            if (body->sYOffset > tail->sTailFloatPeak)
+                body->sYOffset = tail->sTailFloatPeak;
+            else if (body->sYOffset < -tail->sTailFloatPeak)
+                body->sYOffset = -tail->sTailFloatPeak;
+
+            body->sYOffsetDir *= -1;
+        }
+    }
+
+    body->sFloatTimer++;
+}
+
+void ChasesAway_SetRayquazaAnim(struct Sprite *body, u8 animNum, s16 x, s16 y)
+{
+    struct Sprite *tail = &gSprites[body->sTailSpriteId];
+
+    tail->x = body->x + x;
+    tail->y = body->y + y;
+    tail->x2 = body->x2;
+    tail->y2 = body->y2;
+
+    StartSpriteAnim(body, animNum);
+    StartSpriteAnim(tail, animNum);
+}
+
+#undef sTailSpriteId
+#undef sYOffset
+#undef sYOffsetDir
+#undef sFloatTimer
+#undef sTimer
+#undef sTailFloatDelay
+#undef sTailFloatPeak
+
+#define tState      data[0]
+#define tScale      data[1]
+#define tNumRings   data[2]
+#define tScaleTimer data[3]
+#define tScaleSpeed data[4]
+#define tSoundTimer data[5]
+
+void Task_ChasesAway_AnimateRing(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    switch (tState)
+    {
+    case 0:
+        SetBgAffine(2, 0x4000, 0x4000, 120, 64, 256, 256, 0);
+        SetGpuRegBits(0, 0x400);
+        tScaleSpeed = 16;
+        tState++;
+        break;
+    case 1:
+        if (tSoundTimer == 8)
+            PlaySE(0x12);
+        if (tNumRings == 2)
+        {
+            tState++;
+        }
+        else
+        {
+            tScale += tScaleSpeed;
+            tSoundTimer++;
+            if (tScaleTimer % 3 == 0 && tScaleSpeed != 4)
+                tScaleSpeed -= 2;
+
+            tScaleTimer++;
+            SetBgAffine(2, 0x4000, 0x4000, 120, 64, 256 - tScale, 256 - tScale, 0);
+            if (tScale > 255)
+            {
+                tScale = 0;
+                tScaleTimer = 0;
+                tSoundTimer = 0;
+                tScaleSpeed = 16;
+                tNumRings++;
+            }
+        }
+        break;
+    case 2:
+        ClearGpuRegBits(0, 0x400);
+        DestroyTask(taskId);
+        break;
+    }
+}
+
+#undef tState
+#undef tScale
+#undef tNumRings
+#undef tScaleTimer
+#undef tScaleSpeed
+#undef tSoundTimer

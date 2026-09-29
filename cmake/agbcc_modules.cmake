@@ -4462,6 +4462,7 @@ add_agbcc_module(RAYQUAZA_SCENE_CORE rayquaza_scene_core
         "DuoFight_AnimateRain=32"
         "SpriteCB_DuoFight_Kyogre=692"
         "Task_HandleRayTakesFlight=420"
-        "Task_RayCharges_FlyOffscreen=136")
+        "Task_RayCharges_FlyOffscreen=136"
+        "Task_RayChasesAwayEnd=116")
 list(APPEND ALL_OBJECTS "${RAYQUAZA_SCENE_CORE_C_OBJECT}")
 # END RAYQUAZA SCENE CORE MATCHING C
