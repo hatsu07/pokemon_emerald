@@ -4456,6 +4456,8 @@ add_agbcc_module(RAYQUAZA_SCENE_CORE rayquaza_scene_core
     SYMBOL_SIZES
         "CB2_RayquazaScene=28"
         "VBlankCB_RayquazaScene=20"
-        "ResetWindowDimensions=24")
+        "ResetWindowDimensions=24"
+        "SpriteCB_DuoFightPre_Kyogre=688"
+        "VBlankCB_DuoFight=16")
 list(APPEND ALL_OBJECTS "${RAYQUAZA_SCENE_CORE_C_OBJECT}")
 # END RAYQUAZA SCENE CORE MATCHING C
