@@ -850,3 +850,210 @@ void DuoFight_SlideKyogreDown(struct Sprite *sprite)
         gSprites[data[4] & 0xFF].y += 8;
     }
 }
+extern const struct BgTemplate gRayquazaSceneBgTemplates_TakesFlight[];
+extern const u32 gRaySceneTakesFlight_Bg_Gfx[];
+extern const u32 gRaySceneTakesFlight_Rayquaza_Gfx[];
+extern const u32 gRaySceneTakesFlight_Bg_Tilemap[];
+extern const u32 gRaySceneTakesFlight_Rayquaza_Tilemap[];
+extern const u32 gRaySceneTakesFlight_Rayquaza_Pal[];
+extern const struct CompressedSpriteSheet gRayquazaSceneSpriteSheet_TakesFlight_Smoke;
+extern const struct CompressedSpritePalette gRayquazaSceneSpritePal_TakesFlight_Smoke;
+extern const struct SpriteTemplate gRayquazaSceneSpriteTemplate_TakesFlight_Smoke;
+extern const s8 gRayquazaSceneTakesFlight_SmokeCoords[][2];
+
+void ResetVramOamAndBgCntRegs(void);
+void ResetAllBgsCoordinates(void);
+void reset_temp_tile_data_buffers(void);
+void LZDecompressVram(const void *src, void *dest);
+void LoadCompressedSpritePalette(const struct CompressedSpritePalette *palette);
+void PlayNewMapMusic(u16 songNum);
+void SetBgAffine(u8 bg, s32 srcCenterX, s32 srcCenterY, s16 dispCenterX,
+                 s16 dispCenterY, s16 scaleX, s16 scaleY, u16 rotationAngle);
+void InitSpriteAffineAnim(struct Sprite *sprite);
+
+void Task_HandleRayTakesFlight(u8 taskId);
+void Task_RayTakesFlightEnd(u8 taskId);
+void Task_TakesFlight_CreateSmoke(u8 taskId);
+void SpriteCB_TakesFlight_Smoke(struct Sprite *sprite);
+
+void InitTakesFlightSceneBgs(void)
+{
+    ResetVramOamAndBgCntRegs();
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(1, gRayquazaSceneBgTemplates_TakesFlight, 3);
+    SetBgTilemapBuffer(0, sRayquazaScenePtr->tilemapBuffers[0]);
+    SetBgTilemapBuffer(1, sRayquazaScenePtr->tilemapBuffers[1]);
+    SetBgTilemapBuffer(2, sRayquazaScenePtr->tilemapBuffers[2]);
+    ResetAllBgsCoordinates();
+    ScheduleBgCopyTilemapToVram(0);
+    ScheduleBgCopyTilemapToVram(1);
+    ScheduleBgCopyTilemapToVram(2);
+    SetGpuReg(0, 0x1040);
+    ShowBg(0);
+    ShowBg(1);
+    ShowBg(2);
+    SetGpuReg(0x50, 0);
+}
+
+void LoadTakesFlightSceneGfx(void)
+{
+    reset_temp_tile_data_buffers();
+    decompress_and_copy_tile_data_to_vram(0, gRaySceneDuoFight_Clouds_Gfx, 0, 0, 0);
+    decompress_and_copy_tile_data_to_vram(1, gRaySceneTakesFlight_Bg_Gfx, 0, 0, 0);
+    decompress_and_copy_tile_data_to_vram(2, gRaySceneTakesFlight_Rayquaza_Gfx, 0, 0, 0);
+    while (free_temp_tile_data_buffers_if_possible())
+        ;
+    LZDecompressVram(gRaySceneDuoFight_Clouds2_Tilemap, sRayquazaScenePtr->tilemapBuffers[0]);
+    LZDecompressVram(gRaySceneTakesFlight_Bg_Tilemap, sRayquazaScenePtr->tilemapBuffers[1]);
+    LZDecompressVram(gRaySceneTakesFlight_Rayquaza_Tilemap, sRayquazaScenePtr->tilemapBuffers[2]);
+    LoadCompressedPalette(gRaySceneTakesFlight_Rayquaza_Pal, 0, 0x40);
+    LoadCompressedSpriteSheet(&gRayquazaSceneSpriteSheet_TakesFlight_Smoke);
+    LoadCompressedSpritePalette(&gRayquazaSceneSpritePal_TakesFlight_Smoke);
+}
+
+void Task_RayTakesFlightAnim(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    PlayNewMapMusic(0x1D0);
+    InitTakesFlightSceneBgs();
+    LoadTakesFlightSceneGfx();
+    SetGpuReg(0x50, 0x250);
+    SetGpuReg(0x52, 0x808);
+    BlendPalettes((u32)-1, 16, 0);
+    SetVBlankCallback(VBlankCB_RayquazaScene);
+    CreateTask(Task_TakesFlight_CreateSmoke, 0);
+    data[0] = 0;
+    data[1] = 0;
+    gTasks[taskId].func = Task_HandleRayTakesFlight;
+}
+
+void Task_HandleRayTakesFlight(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    switch (data[0])
+    {
+    case 0:
+        if (data[1] == 8)
+        {
+            BeginNormalPaletteFade((u32)-1, 0, 16, 0, 0);
+            data[2] = 0;
+            data[3] = 30;
+            data[4] = 0;
+            data[5] = 7;
+            data[1] = 0;
+            data[0]++;
+        }
+        else
+        {
+            data[1]++;
+        }
+        break;
+    case 1:
+        data[2] += data[3];
+        data[4] += data[5];
+
+        if (data[3] > 3)
+            data[3] -= 3;
+
+        if (data[5] != 0)
+            data[5]--;
+
+        if (data[2] > 255)
+        {
+            data[2] = 256;
+            data[3] = 0;
+            data[6] = 12;
+            data[7] = -1;
+            data[1] = 0;
+            data[0]++;
+        }
+
+        SetBgAffine(2, 0x7800, 0x1800, 120, data[4] + 32,
+                    data[2], data[2], 0);
+        break;
+    case 2:
+        data[1]++;
+        SetBgAffine(2, 0x7800, 0x1800, 120,
+                    data[4] + 32 + (data[6] >> 2),
+                    data[2], data[2], 0);
+        data[6] += data[7];
+        if (data[6] == 12 || data[6] == -12)
+        {
+            data[7] *= -1;
+            if (data[1] > 295)
+            {
+                data[0]++;
+                BeginNormalPaletteFade((u32)-1, 6, 0, 16, 0);
+            }
+        }
+        break;
+    case 3:
+        data[2] += 16;
+        SetBgAffine(2, 0x7800, 0x1800, 120, data[4] + 32,
+                    data[2], data[2], 0);
+        Task_RayTakesFlightEnd(taskId);
+        break;
+    }
+}
+
+void Task_RayTakesFlightEnd(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        SetVBlankCallback(0);
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        gTasks[taskId].func = Task_SetNextAnim;
+    }
+}
+
+void Task_TakesFlight_CreateSmoke(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if ((data[1] & 3) == 0)
+    {
+        u8 spriteId = CreateSprite(
+            &gRayquazaSceneSpriteTemplate_TakesFlight_Smoke,
+            (gRayquazaSceneTakesFlight_SmokeCoords[data[0]][0] * 4) + 120,
+            (gRayquazaSceneTakesFlight_SmokeCoords[data[0]][1] * 4) + 80,
+            0);
+
+        gSprites[spriteId].data[0] = (s8)data[0];
+        gSprites[spriteId].oam.objMode = 1;
+        gSprites[spriteId].oam.affineMode = 3;
+        gSprites[spriteId].oam.priority = 2;
+        InitSpriteAffineAnim(&gSprites[spriteId]);
+
+        if (data[0] == 9)
+        {
+            DestroyTask(taskId);
+            return;
+        }
+        else
+        {
+            data[0]++;
+        }
+    }
+
+    data[1]++;
+}
+
+void SpriteCB_TakesFlight_Smoke(struct Sprite *sprite)
+{
+    if (sprite->data[1] == 0)
+    {
+        sprite->x2 = 0;
+        sprite->y2 = 0;
+    }
+    else
+    {
+        sprite->x2 += gRayquazaSceneTakesFlight_SmokeCoords[sprite->data[0]][0];
+        sprite->y2 += gRayquazaSceneTakesFlight_SmokeCoords[sprite->data[0]][1];
+    }
+
+    sprite->data[1]++;
+    sprite->data[1] &= 0xF;
+}
