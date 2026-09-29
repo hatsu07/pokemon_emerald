@@ -4447,6 +4447,6 @@ add_agbcc_module(
 # BEGIN MATCHING AGBCC TRAINER HILL PREFIX BATCH3701
 add_agbcc_module(TRAINER_HILL_PREFIX trainer_hill_prefix
     SOURCE trainer_hill
-    SYMBOL_SIZES "TrainerHillResumeTimer=68;InTrainerHillChallenge=68;nullsub_129=4")
+    SYMBOL_SIZES "TrainerHillResumeTimer=68;InTrainerHillChallenge=68;nullsub_129=4;GetCurrentTrainerHillMapId=100")
 # END MATCHING AGBCC TRAINER HILL PREFIX BATCH3701
 

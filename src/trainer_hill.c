@@ -924,3 +924,70 @@ void GenerateTrainerHillFloorLayout(u16 *mapArg)
     RunOnLoadMapScript();
     FreeDataStruct();
 }
+
+#define TRAINER_HILL_LAYOUT_ENTRANCE_COMPAT 0x019E
+#define TRAINER_HILL_LAYOUT_1F_COMPAT       0x019F
+#define TRAINER_HILL_LAYOUT_2F_COMPAT       0x01A0
+#define TRAINER_HILL_LAYOUT_3F_COMPAT       0x01A1
+#define TRAINER_HILL_LAYOUT_4F_COMPAT       0x01A2
+#define TRAINER_HILL_LAYOUT_ROOF_COMPAT     0x01A3
+
+#define TRAINER_HILL_MAP_ID_1F_COMPAT       1
+#define TRAINER_HILL_MAP_ID_2F_COMPAT       2
+#define TRAINER_HILL_MAP_ID_3F_COMPAT       3
+#define TRAINER_HILL_MAP_ID_4F_COMPAT       4
+#define TRAINER_HILL_MAP_ID_ROOF_COMPAT     5
+#define TRAINER_HILL_MAP_ID_ENTRANCE_COMPAT 6
+
+struct TrainerHillMapHeaderHalfwordCompat
+{
+    u8 pad00[0x12];
+    u16 mapLayoutId;
+};
+#define TRAINER_HILL_LAYOUT_ID16_COMPAT (((struct TrainerHillMapHeaderHalfwordCompat *)&gMapHeader)->mapLayoutId)
+
+bool32 InTrainerHill(void)
+{
+    bool32 ret;
+
+    if ((u16)(TRAINER_HILL_LAYOUT_ID16_COMPAT - TRAINER_HILL_LAYOUT_1F_COMPAT) <= 3)
+        ret = TRUE;
+    else
+        ret = FALSE;
+
+    return ret;
+}
+
+u8 GetCurrentTrainerHillMapId(void)
+{
+    u8 mapId;
+
+    if (TRAINER_HILL_LAYOUT_ID16_COMPAT == TRAINER_HILL_LAYOUT_1F_COMPAT)
+        mapId = TRAINER_HILL_MAP_ID_1F_COMPAT;
+    else if (TRAINER_HILL_LAYOUT_ID16_COMPAT == TRAINER_HILL_LAYOUT_2F_COMPAT)
+        mapId = TRAINER_HILL_MAP_ID_2F_COMPAT;
+    else if (TRAINER_HILL_LAYOUT_ID16_COMPAT == TRAINER_HILL_LAYOUT_3F_COMPAT)
+        mapId = TRAINER_HILL_MAP_ID_3F_COMPAT;
+    else if (TRAINER_HILL_LAYOUT_ID16_COMPAT == TRAINER_HILL_LAYOUT_4F_COMPAT)
+        mapId = TRAINER_HILL_MAP_ID_4F_COMPAT;
+    else if (TRAINER_HILL_LAYOUT_ID16_COMPAT == TRAINER_HILL_LAYOUT_ROOF_COMPAT)
+        mapId = TRAINER_HILL_MAP_ID_ROOF_COMPAT;
+    else if (TRAINER_HILL_LAYOUT_ID16_COMPAT == TRAINER_HILL_LAYOUT_ENTRANCE_COMPAT)
+        mapId = TRAINER_HILL_MAP_ID_ENTRANCE_COMPAT;
+    else
+        mapId = 0;
+
+    return mapId;
+}
+
+bool32 OnTrainerHillRoof(void)
+{
+    bool32 onRoof;
+
+    if (TRAINER_HILL_LAYOUT_ID16_COMPAT == TRAINER_HILL_LAYOUT_ROOF_COMPAT)
+        onRoof = TRUE;
+    else
+        onRoof = FALSE;
+
+    return onRoof;
+}
