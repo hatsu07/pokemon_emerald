@@ -1321,3 +1321,182 @@ void SpriteCB_Descends_Rayquaza(struct Sprite *sprite)
 
     data[2]++;
 }
+u16 Random(void);
+
+extern const struct BgTemplate gRayquazaSceneBgTemplates_Charges[];
+extern const u32 gRaySceneCharges_Rayquaza_Gfx[];
+extern const u32 gRaySceneCharges_Streaks_Gfx[];
+extern const u32 gRaySceneCharges_Bg_Gfx[];
+extern const u32 gRaySceneCharges_Orbs_Tilemap[];
+extern const u32 gRaySceneCharges_Rayquaza_Tilemap[];
+extern const u32 gRaySceneCharges_Streaks_Tilemap[];
+extern const u32 gRaySceneCharges_Bg_Tilemap[];
+extern const u32 gRaySceneCharges_Bg_Pal[];
+
+void Task_HandleRayCharges(u8 taskId);
+void Task_RayCharges_ShakeRayquaza(u8 taskId);
+void Task_RayCharges_FlyOffscreen(u8 taskId);
+void RayCharges_AnimateBg(void);
+void Task_RayChargesEnd(u8 taskId);
+
+void InitChargesSceneBgs(void)
+{
+    ResetVramOamAndBgCntRegs();
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, gRayquazaSceneBgTemplates_Charges, 4);
+    SetBgTilemapBuffer(0, sRayquazaScenePtr->tilemapBuffers[0]);
+    SetBgTilemapBuffer(1, sRayquazaScenePtr->tilemapBuffers[1]);
+    SetBgTilemapBuffer(2, sRayquazaScenePtr->tilemapBuffers[2]);
+    SetBgTilemapBuffer(3, sRayquazaScenePtr->tilemapBuffers[3]);
+    ResetAllBgsCoordinates();
+    ScheduleBgCopyTilemapToVram(0);
+    ScheduleBgCopyTilemapToVram(1);
+    ScheduleBgCopyTilemapToVram(2);
+    ScheduleBgCopyTilemapToVram(3);
+    SetGpuReg(0, 0x3040);
+    ShowBg(0);
+    ShowBg(1);
+    ShowBg(2);
+    ShowBg(3);
+    SetGpuReg(0x50, 0);
+}
+
+void LoadChargesSceneGfx(void)
+{
+    reset_temp_tile_data_buffers();
+    decompress_and_copy_tile_data_to_vram(1, gRaySceneCharges_Rayquaza_Gfx, 0, 0, 0);
+    decompress_and_copy_tile_data_to_vram(2, gRaySceneCharges_Streaks_Gfx, 0, 0, 0);
+    decompress_and_copy_tile_data_to_vram(3, gRaySceneCharges_Bg_Gfx, 0, 0, 0);
+    while (free_temp_tile_data_buffers_if_possible())
+        ;
+    LZDecompressVram(gRaySceneCharges_Orbs_Tilemap, sRayquazaScenePtr->tilemapBuffers[0]);
+    LZDecompressVram(gRaySceneCharges_Rayquaza_Tilemap, sRayquazaScenePtr->tilemapBuffers[1]);
+    LZDecompressVram(gRaySceneCharges_Streaks_Tilemap, sRayquazaScenePtr->tilemapBuffers[2]);
+    LZDecompressVram(gRaySceneCharges_Bg_Tilemap, sRayquazaScenePtr->tilemapBuffers[3]);
+    LoadCompressedPalette(gRaySceneCharges_Bg_Pal, 0, 0x80);
+}
+
+void Task_RayChargesAnim(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    InitChargesSceneBgs();
+    LoadChargesSceneGfx();
+    SetWindowsHideVertBorders();
+    BlendPalettes(-1, 0x10, 0);
+    SetVBlankCallback(VBlankCB_RayquazaScene);
+    data[0] = 0;
+    data[1] = 0;
+    data[2] = CreateTask(Task_RayCharges_ShakeRayquaza, 0);
+    gTasks[taskId].func = Task_HandleRayCharges;
+}
+
+void Task_HandleRayCharges(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    RayCharges_AnimateBg();
+    if ((data[3] & 7) == 0 && data[0] <= 1 && data[1] <= 89)
+        PlaySE(0x67);
+
+    data[3]++;
+    switch (data[0])
+    {
+    case 0:
+        if (data[1] == 8)
+        {
+            BeginNormalPaletteFade(-1, 0, 0x10, 0, 0);
+            data[1] = 0;
+            data[0]++;
+        }
+        else
+        {
+            data[1]++;
+        }
+        break;
+    case 1:
+        if (data[1] == 127)
+        {
+            data[1] = 0;
+            data[0]++;
+            gTasks[data[2]].func = Task_RayCharges_FlyOffscreen;
+        }
+        else
+        {
+            data[1]++;
+        }
+        break;
+    case 2:
+        if (data[1] == 12)
+        {
+            data[1] = 0;
+            data[0]++;
+        }
+        else
+        {
+            data[1]++;
+        }
+        break;
+    case 3:
+        BeginNormalPaletteFade(-1, 0, 0, 0x10, 0);
+        gTasks[taskId].func = Task_RayChargesEnd;
+        break;
+    }
+}
+
+void Task_RayCharges_ShakeRayquaza(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if ((data[15] & 3) == 0)
+    {
+        ChangeBgX(1, ((Random() & 7) - 4) << 8, 0);
+        ChangeBgY(1, ((Random() & 7) - 4) << 8, 0);
+    }
+
+    data[15]++;
+}
+
+void Task_RayCharges_FlyOffscreen(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if (data[0] == 0)
+    {
+        ChangeBgX(1, 0, 0);
+        ChangeBgY(1, 0, 0);
+        data[0]++;
+        data[1] = 10;
+        data[2] = -1;
+    }
+    else if (data[0] == 1)
+    {
+        ChangeBgX(1, data[1] << 8, 2);
+        ChangeBgY(1, data[1] << 8, 1);
+        data[1] += data[2];
+        if (data[1] == -10)
+            data[2] *= -1;
+    }
+}
+
+void RayCharges_AnimateBg(void)
+{
+    ChangeBgX(2, 0x400, 2);
+    ChangeBgY(2, 0x400, 1);
+    ChangeBgX(0, 0x800, 2);
+    ChangeBgY(0, 0x800, 1);
+}
+
+void Task_RayChargesEnd(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    RayCharges_AnimateBg();
+    if (!gPaletteFade.active)
+    {
+        SetVBlankCallback(0);
+        ResetWindowDimensions();
+        DestroyTask(data[2]);
+        gTasks[taskId].func = Task_SetNextAnim;
+    }
+}
