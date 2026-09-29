@@ -1595,3 +1595,10 @@ replace_linker_text_module(
     battle_transition_frontier
     "Battle transition Frontier whole-TU C owner")
 # END BATTLE_TRANSITION_FRONTIER_C_OWNER
+
+# BEGIN BG_C_OWNER
+replace_linker_text_module(
+    bg
+    bg
+    "Background engine whole-TU C owner")
+# END BG_C_OWNER

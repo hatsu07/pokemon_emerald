@@ -4480,3 +4480,18 @@ add_agbcc_module(BATTLE_TRANSITION_FRONTIER battle_transition_frontier
         "CirclesAsymmetricSpiralInSeq_CreateSprites=148"
         "CirclesSymmetricSpiralInSeq_CreateSprites=152")
 # END BATTLE_TRANSITION_FRONTIER_C_OWNER
+
+# BEGIN BG_C_OWNER
+add_agbcc_module(BG bg
+    SYMBOL_SIZES
+        "SetBgAffineInternal=204"
+        "SetBgMode=16"
+        "ShowBg=20"
+        "HideBg=20"
+        "SetBgAttribute=196"
+        "GetBgX=60"
+        "GetBgY=60"
+        "GetBgMetricTextMode=112"
+        "GetTileMapIndexFromCoords=56"
+        "IsTileMapOutsideWram=44")
+# END BG_C_OWNER
