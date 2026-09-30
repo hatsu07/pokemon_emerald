@@ -325,12 +325,6 @@ foreach(ASM_SOURCE IN LISTS ASM_SOURCES)
         set(ACTUAL_ASM_SOURCE "${GENERATED_CRT0}")
         list(APPEND EXTRA_DEPENDENCIES "${NINTENDO_LOGO_BIN}")
     endif()
-    if(ASM_NAME STREQUAL "field_specials_before_set_flag_in_var"
-       OR ASM_NAME STREQUAL "field_specials_after_set_flag_in_var"
-       OR ASM_NAME STREQUAL "field_specials_cool_before_beauty")
-        list(APPEND EXTRA_DEPENDENCIES
-            "${CMAKE_SOURCE_DIR}/asm/field_specials.s")
-    endif()
 
     add_custom_command(
         OUTPUT "${ASM_OBJECT}"
@@ -412,6 +406,35 @@ add_text_split_asm_object(text_after_wait_group
     TEXT_CLEAR_ARROW_PART=3
     TEXT_WAIT_PART=3)
 # END TEXT_SPLIT_DIRECT_ASSEMBLY
+
+# BEGIN FIELD_SPECIALS_SPLIT_DIRECT_ASSEMBLY
+# These objects previously came from selector-only wrapper .s files. Assemble
+# asm/field_specials.s directly with the selector values proven in batch4083.
+macro(add_field_specials_split_asm_object OBJECT_NAME PART)
+    set(FIELD_SPECIALS_SPLIT_OBJECT "${ASM_BUILD_DIR}/${OBJECT_NAME}.o")
+
+    add_custom_command(
+        OUTPUT "${FIELD_SPECIALS_SPLIT_OBJECT}"
+        COMMAND "${AS}" ${ASFLAGS}
+            --defsym "FIELD_SPECIALS_PART=${PART}"
+            -o "${FIELD_SPECIALS_SPLIT_OBJECT}"
+            "${CMAKE_SOURCE_DIR}/asm/field_specials.s"
+        DEPENDS
+            "${CMAKE_SOURCE_DIR}/asm/field_specials.s"
+            ${COMMON_ASM_DEPENDENCIES}
+        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+        VERBATIM)
+
+    list(APPEND ASM_OBJECTS "${FIELD_SPECIALS_SPLIT_OBJECT}")
+endmacro()
+
+add_field_specials_split_asm_object(
+    field_specials_before_set_flag_in_var 1)
+add_field_specials_split_asm_object(
+    field_specials_cool_before_beauty 3)
+add_field_specials_split_asm_object(
+    field_specials_after_set_flag_in_var 4)
+# END FIELD_SPECIALS_SPLIT_DIRECT_ASSEMBLY
 
 set(DATA_OBJECTS)
 
