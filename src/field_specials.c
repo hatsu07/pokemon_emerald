@@ -394,3 +394,12 @@ u8 GetPokeblockNameByMonNature(void)
     return CopyMonFavoritePokeblockName(GetNature(&gPlayerParty[GetLeadMonIndex()]), gStringVar1);
 }
 #endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_SECRET_BASE_NEARBY_MAP_NAME)
+void GetSecretBaseNearbyMapName(void)
+{
+    u8 *dest = gStringVar1;
+
+    GetMapName(dest, VarGet(0x4026), 0);
+}
+#endif

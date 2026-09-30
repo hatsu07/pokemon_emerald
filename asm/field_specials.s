@@ -1983,26 +1983,6 @@ _0813909A:
 
 .if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
-	thumb_func_start GetSecretBaseNearbyMapName
-GetSecretBaseNearbyMapName:
-	push {r4, lr}
-	ldr r4, _08139290
-	ldr r0, _08139294
-	bl VarGet
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	movs r2, #0
-	bl GetMapName
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08139290: .4byte gStringVar1
-_08139294: .4byte 0x4026
-	thumb_func_end GetSecretBaseNearbyMapName
-
 	thumb_func_start GetBestBattleTowerStreak
 GetBestBattleTowerStreak:
 	push {lr}
