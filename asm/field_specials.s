@@ -1983,17 +1983,6 @@ _0813909A:
 
 .if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
-	thumb_func_start BufferEReaderTrainerName
-BufferEReaderTrainerName:
-	push {lr}
-	ldr r0, _081392B4
-	bl GetEreaderTrainerName
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081392B4: .4byte gStringVar1
-	thumb_func_end BufferEReaderTrainerName
-
 	thumb_func_start GetSlotMachineId
 GetSlotMachineId:
 	push {r4, r5, lr}

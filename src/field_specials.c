@@ -34,6 +34,7 @@ u8 GetNature(struct PokemonCompat *pokemon);
 u8 CopyMonFavoritePokeblockName(u8 nature, u8 *dest);
 extern u8 gStringVar1[];
 u32 GetGameStat(u8 statId);
+void GetEreaderTrainerName(u8 *dest);
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
@@ -409,5 +410,12 @@ void GetSecretBaseNearbyMapName(void)
 u16 GetBestBattleTowerStreak(void)
 {
     return GetGameStat(0x20);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_BUFFER_EREADER_TRAINER_NAME)
+void BufferEReaderTrainerName(void)
+{
+    GetEreaderTrainerName(gStringVar1);
 }
 #endif
