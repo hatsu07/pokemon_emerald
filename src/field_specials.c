@@ -1776,6 +1776,290 @@ void OffsetCameraForBattle(void)
 }
 #endif
 
+
+struct WindowTemplate;
+
+extern u16 sLilycoveDeptStore_NeverRead;
+extern u16 sLilycoveDeptStore_DefaultFloorChoice;
+extern u8 sTutorMoveAndElevatorWindowId;
+extern const struct WindowTemplate sWindowTemplate_ElevatorFloor;
+extern const u8 *const sDeptStoreFloorNames[];
+extern const u16 sElevatorWindowTiles_Ascending[][3];
+extern const u16 sElevatorWindowTiles_Descending[][3];
+extern const u8 sElevatorTripLength[];
+extern const u8 sElevatorLightCycles[];
+extern const u8 gText_ElevatorNowOn[];
+
+void SetStandardWindowBorderStyle(u8 windowId, bool8 copyToVram);
+void Task_MoveElevator(u8 taskId);
+void FieldSpecial_MoveElevatorWindowLights(u16 floorDelta, u8 descending);
+void MoveElevatorWindowLights(u8 taskId);
+
+struct FieldSpecialsElevatorSave1Compat
+{
+    u8 filler[0x14];
+    s8 dynamicWarpMapGroup;
+    s8 dynamicWarpMapNum;
+};
+
+#define FIELD_SPECIALS_ELEVATOR_SAVE1 \
+    ((struct FieldSpecialsElevatorSave1Compat *)gSaveBlock1Ptr)
+
+#define VAR_DEPT_STORE_FLOOR_JP 0x4043
+#define MAP_GROUP_LILYCOVE_DEPT_STORE_JP 0x0D
+#define MAP_NUM_LILYCOVE_DEPT_STORE_1F_JP 0x10
+#define MAP_NUM_LILYCOVE_DEPT_STORE_2F_JP 0x11
+#define MAP_NUM_LILYCOVE_DEPT_STORE_3F_JP 0x12
+#define MAP_NUM_LILYCOVE_DEPT_STORE_4F_JP 0x13
+#define MAP_NUM_LILYCOVE_DEPT_STORE_5F_JP 0x14
+#define MAP_NUM_LILYCOVE_DEPT_STORE_ROOFTOP_JP 0x15
+#define DEPT_STORE_FLOORNUM_1F_JP 4
+#define DEPT_STORE_FLOORNUM_2F_JP 5
+#define DEPT_STORE_FLOORNUM_3F_JP 6
+#define DEPT_STORE_FLOORNUM_4F_JP 7
+#define DEPT_STORE_FLOORNUM_5F_JP 8
+#define DEPT_STORE_FLOORNUM_ROOFTOP_JP 15
+#define MAX_ELEVATOR_TRIP_JP 9
+#define SE_ELEVATOR_JP 0x59
+#define SE_DING_DONG_JP 0x49
+#define ELEVATOR_WINDOW_HEIGHT_JP 3
+#define ELEVATOR_WINDOW_WIDTH_JP 3
+#define ELEVATOR_LIGHT_STAGES_JP 3
+#define ELEVATOR_MAP_X_JP 8
+#define ELEVATOR_MAP_Y_JP 7
+#define MAPGRID_IMPASSABLE_JP 0x0C00
+#define ELEVATOR_FONT_JP 1
+#define ELEVATOR_TEXT_SPEED_JP 0xFF
+#define COPYWIN_FULL_JP 3
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_DEPARTMENT_STORE_FLOOR_VAR)
+void SetDepartmentStoreFloorVar(void)
+{
+    u8 deptStoreFloor;
+
+    switch (FIELD_SPECIALS_ELEVATOR_SAVE1->dynamicWarpMapNum)
+    {
+    case MAP_NUM_LILYCOVE_DEPT_STORE_1F_JP:
+        deptStoreFloor = DEPT_STORE_FLOORNUM_1F_JP;
+        break;
+    case MAP_NUM_LILYCOVE_DEPT_STORE_2F_JP:
+        deptStoreFloor = DEPT_STORE_FLOORNUM_2F_JP;
+        break;
+    case MAP_NUM_LILYCOVE_DEPT_STORE_3F_JP:
+        deptStoreFloor = DEPT_STORE_FLOORNUM_3F_JP;
+        break;
+    case MAP_NUM_LILYCOVE_DEPT_STORE_4F_JP:
+        deptStoreFloor = DEPT_STORE_FLOORNUM_4F_JP;
+        break;
+    case MAP_NUM_LILYCOVE_DEPT_STORE_5F_JP:
+        deptStoreFloor = DEPT_STORE_FLOORNUM_5F_JP;
+        break;
+    case MAP_NUM_LILYCOVE_DEPT_STORE_ROOFTOP_JP:
+        deptStoreFloor = DEPT_STORE_FLOORNUM_ROOFTOP_JP;
+        break;
+    default:
+        deptStoreFloor = DEPT_STORE_FLOORNUM_1F_JP;
+        break;
+    }
+
+    VarSet(VAR_DEPT_STORE_FLOOR_JP, deptStoreFloor);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_DEPT_STORE_DEFAULT_FLOOR_CHOICE)
+u16 GetDeptStoreDefaultFloorChoice(void)
+{
+    sLilycoveDeptStore_NeverRead = 0;
+    sLilycoveDeptStore_DefaultFloorChoice = 0;
+
+    if (FIELD_SPECIALS_ELEVATOR_SAVE1->dynamicWarpMapGroup == MAP_GROUP_LILYCOVE_DEPT_STORE_JP)
+    {
+        switch (FIELD_SPECIALS_ELEVATOR_SAVE1->dynamicWarpMapNum)
+        {
+        case MAP_NUM_LILYCOVE_DEPT_STORE_5F_JP:
+            sLilycoveDeptStore_NeverRead = 0;
+            sLilycoveDeptStore_DefaultFloorChoice = 0;
+            break;
+        case MAP_NUM_LILYCOVE_DEPT_STORE_4F_JP:
+            sLilycoveDeptStore_NeverRead = 0;
+            sLilycoveDeptStore_DefaultFloorChoice = 1;
+            break;
+        case MAP_NUM_LILYCOVE_DEPT_STORE_3F_JP:
+            sLilycoveDeptStore_NeverRead = 0;
+            sLilycoveDeptStore_DefaultFloorChoice = 2;
+            break;
+        case MAP_NUM_LILYCOVE_DEPT_STORE_2F_JP:
+            sLilycoveDeptStore_NeverRead = 0;
+            sLilycoveDeptStore_DefaultFloorChoice = 3;
+            break;
+        case MAP_NUM_LILYCOVE_DEPT_STORE_1F_JP:
+            sLilycoveDeptStore_NeverRead = 0;
+            sLilycoveDeptStore_DefaultFloorChoice = 4;
+            break;
+        }
+    }
+
+    return sLilycoveDeptStore_DefaultFloorChoice;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHAKE_SCREEN_IN_ELEVATOR)
+void ShakeScreenInElevator(void)
+{
+    s16 *data = sTaskWork1[CreateTask(Task_MoveElevator, 9)];
+    u16 floorDelta;
+
+    data[1] = 0;
+    data[2] = 0;
+    data[4] = 1;
+
+    if (gSpecialVar_0x8005 > gSpecialVar_0x8006)
+    {
+        floorDelta = gSpecialVar_0x8005 - gSpecialVar_0x8006;
+        data[6] = TRUE;
+    }
+    else
+    {
+        floorDelta = gSpecialVar_0x8006 - gSpecialVar_0x8005;
+        data[6] = FALSE;
+    }
+
+    if (floorDelta > MAX_ELEVATOR_TRIP_JP - 1)
+        floorDelta = MAX_ELEVATOR_TRIP_JP - 1;
+
+    data[5] = sElevatorTripLength[floorDelta];
+
+    SetCameraPanningCallback(0);
+    FieldSpecial_MoveElevatorWindowLights(floorDelta, data[6]);
+    PlaySE(SE_ELEVATOR_JP);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_MOVE_ELEVATOR)
+void Task_MoveElevator(u8 taskId)
+{
+    s16 *data = sTaskWork1[taskId];
+
+    data[1]++;
+    if (data[1] % 3 == 0)
+    {
+        data[1] = 0;
+        data[2]++;
+        data[4] = -data[4];
+        SetCameraPanning(0, data[4]);
+
+        if (data[2] == data[5])
+        {
+            PlaySE(SE_DING_DONG_JP);
+            DestroyTask(taskId);
+            EnableBothScriptContexts();
+            InstallCameraPanAheadCallback();
+        }
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_DEPT_STORE_ELEVATOR_FLOOR_SELECT)
+void ShowDeptStoreElevatorFloorSelect(void)
+{
+    sTutorMoveAndElevatorWindowId = AddWindow(&sWindowTemplate_ElevatorFloor);
+    SetStandardWindowBorderStyle(sTutorMoveAndElevatorWindowId, FALSE);
+
+    AddTextPrinterParameterized(
+        sTutorMoveAndElevatorWindowId,
+        ELEVATOR_FONT_JP,
+        gText_ElevatorNowOn,
+        0,
+        2,
+        ELEVATOR_TEXT_SPEED_JP,
+        0);
+
+    AddTextPrinterParameterized(
+        sTutorMoveAndElevatorWindowId,
+        ELEVATOR_FONT_JP,
+        sDeptStoreFloorNames[gSpecialVar_0x8005],
+        19,
+        16,
+        ELEVATOR_TEXT_SPEED_JP,
+        0);
+
+    PutWindowTilemap(sTutorMoveAndElevatorWindowId);
+    CopyWindowToVram(sTutorMoveAndElevatorWindowId, COPYWIN_FULL_JP);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CLOSE_DEPT_STORE_ELEVATOR_WINDOW)
+void CloseDeptStoreElevatorWindow(void)
+{
+    ClearStdWindowAndFrameToTransparent(sTutorMoveAndElevatorWindowId, TRUE);
+    RemoveWindow(sTutorMoveAndElevatorWindowId);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_SPECIAL)
+void FieldSpecial_MoveElevatorWindowLights(u16 floorDelta, u8 descending)
+{
+    if (FuncIsActiveTask(MoveElevatorWindowLights) != TRUE)
+    {
+        u8 taskId = CreateTask(MoveElevatorWindowLights, 8);
+        gTasks[taskId].data[0] = 0;
+        gTasks[taskId].data[1] = 0;
+        gTasks[taskId].data[2] = descending;
+        gTasks[taskId].data[3] = sElevatorLightCycles[floorDelta];
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_TASK)
+void MoveElevatorWindowLights(u8 taskId)
+{
+    u8 x;
+    u8 y;
+    s16 *data = sTaskWork1[taskId];
+
+    if (data[1] == 6)
+    {
+        data[0]++;
+
+        if (!data[2])
+        {
+            for (y = 0; y < ELEVATOR_WINDOW_HEIGHT_JP; y++)
+            {
+                for (x = 0; x < ELEVATOR_WINDOW_WIDTH_JP; x++)
+                {
+                    MapGridSetMetatileIdAt(
+                        x + ELEVATOR_MAP_X_JP,
+                        y + ELEVATOR_MAP_Y_JP,
+                        sElevatorWindowTiles_Ascending[y][data[0] % ELEVATOR_LIGHT_STAGES_JP]
+                            | MAPGRID_IMPASSABLE_JP);
+                }
+            }
+        }
+        else
+        {
+            for (y = 0; y < ELEVATOR_WINDOW_HEIGHT_JP; y++)
+            {
+                for (x = 0; x < ELEVATOR_WINDOW_WIDTH_JP; x++)
+                {
+                    MapGridSetMetatileIdAt(
+                        x + ELEVATOR_MAP_X_JP,
+                        y + ELEVATOR_MAP_Y_JP,
+                        sElevatorWindowTiles_Descending[y][data[0] % ELEVATOR_LIGHT_STAGES_JP]
+                            | MAPGRID_IMPASSABLE_JP);
+                }
+            }
+        }
+
+        DrawWholeMapView();
+        data[1] = 0;
+        if (data[0] == data[3])
+            DestroyTask(taskId);
+    }
+
+    data[1]++;
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {

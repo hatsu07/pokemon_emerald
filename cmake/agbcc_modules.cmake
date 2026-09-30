@@ -750,6 +750,70 @@ add_custom_target(field_specials_offset_camera_for_battle_candidate
     DEPENDS "${FIELD_SPECIALS_OFFSET_CAMERA_FOR_BATTLE_C_OBJECT}"
 )
 
+add_agbcc_module(FIELD_SPECIALS_SET_DEPARTMENT_STORE_FLOOR_VAR field_specials_set_department_store_floor_var NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_DEPARTMENT_STORE_FLOOR_VAR
+    SYMBOL_SIZES SetDepartmentStoreFloorVar=96)
+add_custom_target(field_specials_set_department_store_floor_var_candidate
+    DEPENDS "${FIELD_SPECIALS_SET_DEPARTMENT_STORE_FLOOR_VAR_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_GET_DEPT_STORE_DEFAULT_FLOOR_CHOICE field_specials_get_dept_store_default_floor_choice NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_GET_DEPT_STORE_DEFAULT_FLOOR_CHOICE
+    SYMBOL_SIZES GetDeptStoreDefaultFloorChoice=132)
+add_custom_target(field_specials_get_dept_store_default_floor_choice_candidate
+    DEPENDS "${FIELD_SPECIALS_GET_DEPT_STORE_DEFAULT_FLOOR_CHOICE_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_SHAKE_SCREEN_IN_ELEVATOR field_specials_shake_screen_in_elevator NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SHAKE_SCREEN_IN_ELEVATOR
+    SYMBOL_SIZES ShakeScreenInElevator=124)
+add_custom_target(field_specials_shake_screen_in_elevator_candidate
+    DEPENDS "${FIELD_SPECIALS_SHAKE_SCREEN_IN_ELEVATOR_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_TASK_MOVE_ELEVATOR field_specials_task_move_elevator NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_TASK_MOVE_ELEVATOR
+    SYMBOL_SIZES Task_MoveElevator=108)
+add_custom_target(field_specials_task_move_elevator_candidate
+    DEPENDS "${FIELD_SPECIALS_TASK_MOVE_ELEVATOR_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_SHOW_DEPT_STORE_ELEVATOR_FLOOR_SELECT field_specials_show_dept_store_elevator_floor_select NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SHOW_DEPT_STORE_ELEVATOR_FLOOR_SELECT
+    SYMBOL_SIZES ShowDeptStoreElevatorFloorSelect=120)
+add_custom_target(field_specials_show_dept_store_elevator_floor_select_candidate
+    DEPENDS "${FIELD_SPECIALS_SHOW_DEPT_STORE_ELEVATOR_FLOOR_SELECT_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_CLOSE_DEPT_STORE_ELEVATOR_WINDOW field_specials_close_dept_store_elevator_window NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CLOSE_DEPT_STORE_ELEVATOR_WINDOW
+    SYMBOL_SIZES CloseDeptStoreElevatorWindow=28)
+add_custom_target(field_specials_close_dept_store_elevator_window_candidate
+    DEPENDS "${FIELD_SPECIALS_CLOSE_DEPT_STORE_ELEVATOR_WINDOW_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_SPECIAL field_specials_move_elevator_window_lights_special NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_SPECIAL
+    SYMBOL_SIZES FieldSpecial_MoveElevatorWindowLights=84)
+add_custom_target(field_specials_move_elevator_window_lights_special_candidate
+    DEPENDS "${FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_SPECIAL_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_TASK field_specials_move_elevator_window_lights_task NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_TASK
+    SYMBOL_SIZES MoveElevatorWindowLights=280)
+add_custom_target(field_specials_move_elevator_window_lights_task_candidate
+    DEPENDS "${FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_TASK_C_OBJECT}"
+)
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -939,6 +1003,14 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_IS_BAD_EGG_IN_PARTY_C_OBJECT}"
     "${FIELD_SPECIALS_IN_MULTI_BATTLE_ROOM_C_OBJECT}"
     "${FIELD_SPECIALS_OFFSET_CAMERA_FOR_BATTLE_C_OBJECT}"
+    "${FIELD_SPECIALS_SET_DEPARTMENT_STORE_FLOOR_VAR_C_OBJECT}"
+    "${FIELD_SPECIALS_GET_DEPT_STORE_DEFAULT_FLOOR_CHOICE_C_OBJECT}"
+    "${FIELD_SPECIALS_SHAKE_SCREEN_IN_ELEVATOR_C_OBJECT}"
+    "${FIELD_SPECIALS_TASK_MOVE_ELEVATOR_C_OBJECT}"
+    "${FIELD_SPECIALS_SHOW_DEPT_STORE_ELEVATOR_FLOOR_SELECT_C_OBJECT}"
+    "${FIELD_SPECIALS_CLOSE_DEPT_STORE_ELEVATOR_WINDOW_C_OBJECT}"
+    "${FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_SPECIAL_C_OBJECT}"
+    "${FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_TASK_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o"
     "${FIELD_SPECIALS_SET_PC_BOX_TO_SEND_MON_C_OBJECT}"
     "${FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON_C_OBJECT}"
