@@ -333,6 +333,15 @@ void SetTrickHouseEndRoomFlag(void)
 }
 #endif
 
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
+u8 CheckLeadMonCool(void)
+{
+    if (GetMonData(&gPlayerParty[GetLeadMonIndex()], 0x16) <= 199)
+        return FALSE;
+    return TRUE;
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_BEAUTY)
 u8 CheckLeadMonBeauty(void)
 {

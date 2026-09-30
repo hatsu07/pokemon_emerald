@@ -431,8 +431,6 @@ endmacro()
 add_field_specials_split_asm_object(
     field_specials_before_set_flag_in_var 1)
 add_field_specials_split_asm_object(
-    field_specials_cool_before_beauty 3)
-add_field_specials_split_asm_object(
     field_specials_after_set_flag_in_var 4)
 # END FIELD_SPECIALS_SPLIT_DIRECT_ASSEMBLY
 
