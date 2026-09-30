@@ -347,6 +347,72 @@ foreach(ASM_SOURCE IN LISTS ASM_SOURCES)
     list(APPEND ASM_OBJECTS "${ASM_OBJECT}")
 endforeach()
 
+# BEGIN TEXT_SPLIT_DIRECT_ASSEMBLY
+# These objects previously came from selector-only wrapper .s files.  Assemble
+# asm/text.s directly with the selector values proven equivalent in batch4079.
+macro(add_text_split_asm_object OBJECT_NAME)
+    set(TEXT_SPLIT_OBJECT "${ASM_BUILD_DIR}/${OBJECT_NAME}.o")
+    set(TEXT_SPLIT_DEFS)
+    foreach(TEXT_SPLIT_DEF ${ARGN})
+        list(APPEND TEXT_SPLIT_DEFS --defsym "${TEXT_SPLIT_DEF}")
+    endforeach()
+
+    add_custom_command(
+        OUTPUT "${TEXT_SPLIT_OBJECT}"
+        COMMAND "${AS}" ${ASFLAGS}
+            -mthumb-interwork
+            -I .
+            ${TEXT_SPLIT_DEFS}
+            -o "${TEXT_SPLIT_OBJECT}"
+            "${CMAKE_SOURCE_DIR}/asm/text.s"
+        DEPENDS
+            "${CMAKE_SOURCE_DIR}/asm/text.s"
+            ${COMMON_ASM_DEPENDENCIES}
+        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+        VERBATIM)
+
+    list(APPEND ASM_OBJECTS "${TEXT_SPLIT_OBJECT}")
+endmacro()
+
+add_text_split_asm_object(text_before_copy_glyph_to_window
+    TEXT_PART=1)
+add_text_split_asm_object(text_after_copy_glyph_to_window
+    TEXT_PART=3
+    TEXT_FONT_PART=1)
+add_text_split_asm_object(text_after_font_funcs
+    TEXT_PART=3
+    TEXT_FONT_PART=3
+    TEXT_INIT_ARROW_PART=1)
+add_text_split_asm_object(text_after_init_down_arrow
+    TEXT_PART=3
+    TEXT_FONT_PART=3
+    TEXT_INIT_ARROW_PART=3
+    TEXT_DRAW_ARROW_PART=1
+    TEXT_CLEAR_ARROW_PART=1
+    TEXT_WAIT_PART=1)
+add_text_split_asm_object(text_after_draw_down_arrow
+    TEXT_PART=3
+    TEXT_FONT_PART=3
+    TEXT_INIT_ARROW_PART=3
+    TEXT_DRAW_ARROW_PART=3
+    TEXT_CLEAR_ARROW_PART=1
+    TEXT_WAIT_PART=1)
+add_text_split_asm_object(text_after_clear_down_arrow
+    TEXT_PART=3
+    TEXT_FONT_PART=3
+    TEXT_INIT_ARROW_PART=3
+    TEXT_DRAW_ARROW_PART=3
+    TEXT_CLEAR_ARROW_PART=3
+    TEXT_WAIT_PART=1)
+add_text_split_asm_object(text_after_wait_group
+    TEXT_PART=3
+    TEXT_FONT_PART=3
+    TEXT_INIT_ARROW_PART=3
+    TEXT_DRAW_ARROW_PART=3
+    TEXT_CLEAR_ARROW_PART=3
+    TEXT_WAIT_PART=3)
+# END TEXT_SPLIT_DIRECT_ASSEMBLY
+
 set(DATA_OBJECTS)
 
 foreach(DATA_SOURCE IN LISTS DATA_SOURCES)
