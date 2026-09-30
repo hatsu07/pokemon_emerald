@@ -3859,6 +3859,258 @@ void UpdateCyclingRoadState(void)
 #endif
 
 
+
+struct FieldSpecialsMapHeaderCallCompat
+{
+    u8 filler0000[0x17];
+    u8 mapType;
+};
+
+struct FieldSpecialsLinkPlayerNameCompat
+{
+    u8 name[8];
+    u8 filler0008[20];
+};
+
+extern struct FieldSpecialsMapHeaderCallCompat FieldSpecialsMapHeaderCall
+    __asm__("gMapHeader");
+extern u8 *FieldSpecialsTVStringVarPtrs[]
+    __asm__("gTVStringVarPtrs");
+extern struct FieldSpecialsLinkPlayerNameCompat FieldSpecialsLinkPlayerNames[]
+    __asm__("gLinkPlayers_Player0Name");
+
+extern void FieldSpecialsFlagSet(u16 flag)
+    __asm__("FlagSet");
+extern void FieldSpecialsFlagClear(u16 flag)
+    __asm__("FlagClear");
+extern u8 FieldSpecialsFlagGet(u16 flag)
+    __asm__("FlagGet");
+extern u16 *FieldSpecialsGetVarPointer(u16 varId)
+    __asm__("GetVarPointer");
+extern u8 FieldSpecialsGetMultiplayerId(void)
+    __asm__("GetMultiplayerId");
+extern u8 FieldSpecialsGetLinkPlayerCount(void)
+    __asm__("GetLinkPlayerCount");
+extern u8 *FieldSpecialsStringCopy(u8 *dst, const u8 *src)
+    __asm__("StringCopy");
+
+#define FS_FLAG_SYS_CRUISE_MODE 0x088D
+#define FS_VAR_CRUISE_STEP_COUNT 0x404A
+#define FS_VAR_SS_TIDAL_STATE 0x40B4
+#define FS_SS_TIDAL_MAX_STEPS 205
+
+#define FS_SS_TIDAL_LOCATION_CURRENTS 0
+#define FS_SS_TIDAL_LOCATION_SLATEPORT 1
+#define FS_SS_TIDAL_LOCATION_LILYCOVE 2
+#define FS_SS_TIDAL_LOCATION_ROUTE124 3
+#define FS_SS_TIDAL_LOCATION_ROUTE131 4
+
+#define FS_SS_TIDAL_BOARD_SLATEPORT 1
+#define FS_SS_TIDAL_DEPART_SLATEPORT 2
+#define FS_SS_TIDAL_HALFWAY_LILYCOVE 3
+#define FS_SS_TIDAL_LAND_LILYCOVE 4
+#define FS_SS_TIDAL_BOARD_LILYCOVE 5
+#define FS_SS_TIDAL_DEPART_LILYCOVE 6
+#define FS_SS_TIDAL_HALFWAY_SLATEPORT 7
+#define FS_SS_TIDAL_LAND_SLATEPORT 8
+#define FS_SS_TIDAL_EXIT_CURRENTS_RIGHT 9
+#define FS_SS_TIDAL_EXIT_CURRENTS_LEFT 10
+
+#define FS_MAP_GROUP_ROUTE132 0
+#define FS_MAP_NUM_ROUTE132 47
+#define FS_MAP_NUM_ROUTE133 48
+#define FS_MAP_NUM_ROUTE134 49
+
+#define FS_MAP_TYPE_TOWN 1
+#define FS_MAP_TYPE_CITY 2
+#define FS_MAP_TYPE_ROUTE 3
+#define FS_MAP_TYPE_OCEAN_ROUTE 6
+
+#define FS_FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL 0x0088
+#define FS_FLAG_SCOTT_CALL_FORTREE_GYM 0x008A
+#define FS_FLAG_SCOTT_CALL_BATTLE_FRONTIER 0x0072
+#define FS_FLAG_ENABLE_ROXANNE_FIRST_CALL 0x0080
+#define FS_FLAG_DEFEATED_MAGMA_SPACE_CENTER 0x0075
+
+#define FS_VAR_WALLY_CALL_STEP_COUNTER 0x40F2
+#define FS_VAR_SCOTT_FORTREE_CALL_STEP_COUNTER 0x40F3
+#define FS_VAR_ROXANNE_CALL_STEP_COUNTER 0x40F4
+#define FS_VAR_SCOTT_BF_CALL_STEP_COUNTER 0x40F5
+#define FS_VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER 0x40F6
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_SS_TIDAL_FLAG)
+void SetSSTidalFlag(void)
+{
+    FieldSpecialsFlagSet(FS_FLAG_SYS_CRUISE_MODE);
+    *FieldSpecialsGetVarPointer(FS_VAR_CRUISE_STEP_COUNT) = 0;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_RESET_SS_TIDAL_FLAG)
+void ResetSSTidalFlag(void)
+{
+    FieldSpecialsFlagClear(FS_FLAG_SYS_CRUISE_MODE);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_COUNT_SS_TIDAL_STEP)
+u32 CountSSTidalStep(u16 delta)
+{
+    if (!FieldSpecialsFlagGet(FS_FLAG_SYS_CRUISE_MODE)
+        || (*FieldSpecialsGetVarPointer(FS_VAR_CRUISE_STEP_COUNT) += delta)
+            < FS_SS_TIDAL_MAX_STEPS)
+        return 0;
+    return 1;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_SS_TIDAL_LOCATION)
+u8 GetSSTidalLocation(u8 *mapGroup, u8 *mapNum, s16 *x, s16 *y)
+{
+    u16 *varCruiseStepCount =
+        FieldSpecialsGetVarPointer(FS_VAR_CRUISE_STEP_COUNT);
+
+    switch (*FieldSpecialsGetVarPointer(FS_VAR_SS_TIDAL_STATE))
+    {
+    case FS_SS_TIDAL_BOARD_SLATEPORT:
+    case FS_SS_TIDAL_LAND_SLATEPORT:
+        return FS_SS_TIDAL_LOCATION_SLATEPORT;
+    case FS_SS_TIDAL_HALFWAY_LILYCOVE:
+    case FS_SS_TIDAL_EXIT_CURRENTS_RIGHT:
+        return FS_SS_TIDAL_LOCATION_ROUTE131;
+    case FS_SS_TIDAL_LAND_LILYCOVE:
+    case FS_SS_TIDAL_BOARD_LILYCOVE:
+        return FS_SS_TIDAL_LOCATION_LILYCOVE;
+    case FS_SS_TIDAL_DEPART_LILYCOVE:
+    case FS_SS_TIDAL_EXIT_CURRENTS_LEFT:
+        return FS_SS_TIDAL_LOCATION_ROUTE124;
+    case FS_SS_TIDAL_DEPART_SLATEPORT:
+        if (*varCruiseStepCount < 60)
+        {
+            *mapNum = FS_MAP_NUM_ROUTE134;
+            *x = *varCruiseStepCount + 19;
+        }
+        else if (*varCruiseStepCount < 140)
+        {
+            *mapNum = FS_MAP_NUM_ROUTE133;
+            *x = *varCruiseStepCount - 60;
+        }
+        else
+        {
+            *mapNum = FS_MAP_NUM_ROUTE132;
+            *x = *varCruiseStepCount - 140;
+        }
+        break;
+    case FS_SS_TIDAL_HALFWAY_SLATEPORT:
+        if (*varCruiseStepCount < 66)
+        {
+            *mapNum = FS_MAP_NUM_ROUTE132;
+            *x = 65 - *varCruiseStepCount;
+        }
+        else if (*varCruiseStepCount < 146)
+        {
+            *mapNum = FS_MAP_NUM_ROUTE133;
+            *x = 145 - *varCruiseStepCount;
+        }
+        else
+        {
+            *mapNum = FS_MAP_NUM_ROUTE134;
+            *x = 224 - *varCruiseStepCount;
+        }
+        break;
+    }
+
+    *mapGroup = FS_MAP_GROUP_ROUTE132;
+    *y = 20;
+    return FS_SS_TIDAL_LOCATION_CURRENTS;
+}
+#endif
+
+#define FS_SHOULD_DO_CALL_BODY(flag_, var_, limit_) \
+    do \
+    { \
+        if (FieldSpecialsFlagGet(flag_)) \
+        { \
+            switch (FieldSpecialsMapHeaderCall.mapType) \
+            { \
+            case FS_MAP_TYPE_TOWN: \
+            case FS_MAP_TYPE_CITY: \
+            case FS_MAP_TYPE_ROUTE: \
+            case FS_MAP_TYPE_OCEAN_ROUTE: \
+                if (++(*FieldSpecialsGetVarPointer(var_)) < (limit_)) \
+                    return 0; \
+                break; \
+            default: \
+                return 0; \
+            } \
+        } \
+        else \
+        { \
+            return 0; \
+        } \
+        return 1; \
+    } while (0)
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOULD_DO_WALLY_CALL)
+u32 ShouldDoWallyCall(void)
+{
+    FS_SHOULD_DO_CALL_BODY(FS_FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL,FS_VAR_WALLY_CALL_STEP_COUNTER,250);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOULD_DO_WINONA_CALL)
+u32 ShouldDoWinonaCall(void)
+{
+    FS_SHOULD_DO_CALL_BODY(FS_FLAG_SCOTT_CALL_FORTREE_GYM,FS_VAR_SCOTT_FORTREE_CALL_STEP_COUNTER,10);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOULD_DO_SCOTT_CALL)
+u32 ShouldDoScottCall(void)
+{
+    FS_SHOULD_DO_CALL_BODY(FS_FLAG_SCOTT_CALL_BATTLE_FRONTIER,FS_VAR_SCOTT_BF_CALL_STEP_COUNTER,10);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOULD_DO_ROXANNE_CALL)
+u32 ShouldDoRoxanneCall(void)
+{
+    FS_SHOULD_DO_CALL_BODY(FS_FLAG_ENABLE_ROXANNE_FIRST_CALL,FS_VAR_ROXANNE_CALL_STEP_COUNTER,250);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOULD_DO_RIVAL_RAYQUAZA_CALL)
+u32 ShouldDoRivalRayquazaCall(void)
+{
+    FS_SHOULD_DO_CALL_BODY(FS_FLAG_DEFEATED_MAGMA_SPACE_CENTER,FS_VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER,250);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_LINK_PARTNER_NAMES)
+u8 GetLinkPartnerNames(void)
+{
+    u8 i;
+    u8 j = 0;
+    u8 myLinkPlayerNumber = FieldSpecialsGetMultiplayerId();
+    u8 nLinkPlayers = FieldSpecialsGetLinkPlayerCount();
+
+    for (i = 0; i < nLinkPlayers; i++)
+    {
+        if (myLinkPlayerNumber != i)
+        {
+            FieldSpecialsStringCopy(
+                FieldSpecialsTVStringVarPtrs[j],
+                FieldSpecialsLinkPlayerNames[i].name);
+            j++;
+        }
+    }
+    return nLinkPlayers;
+}
+#endif
+
+#undef FS_SHOULD_DO_CALL_BODY
+
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
