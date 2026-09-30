@@ -23,6 +23,21 @@ struct FieldSpecialsSpeciesInfo
     u8 pad08[20];
 };
 
+struct FieldSpecialsDewfordTrend
+{
+    u16 trendiness : 7;
+    u16 maxTrendiness : 7;
+    u16 gainingTrendiness : 1;
+    u16 padding : 1;
+    u16 rand;
+};
+
+struct FieldSpecialsDewfordSaveBlock1
+{
+    u8 padding[0x2e68];
+    struct FieldSpecialsDewfordTrend dewfordTrends[5];
+};
+
 extern const struct FieldSpecialsSpeciesInfo gSpeciesInfo[];
 
 extern struct ObjectEvent gObjectEvents[];
@@ -35,6 +50,10 @@ u8 CopyMonFavoritePokeblockName(u8 nature, u8 *dest);
 extern u8 gStringVar1[];
 u32 GetGameStat(u8 statId);
 void GetEreaderTrainerName(u8 *dest);
+u8 GetPriceReduction(u8 shopType);
+extern const u8 sSlotMachineRandomSeeds[];
+extern const u8 sSlotMachineIds[];
+extern const u8 sSlotMachineServiceDayIds[];
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
@@ -417,5 +436,17 @@ u16 GetBestBattleTowerStreak(void)
 void BufferEReaderTrainerName(void)
 {
     GetEreaderTrainerName(gStringVar1);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_SLOT_MACHINE_ID)
+u16 GetSlotMachineId(void)
+{
+    struct FieldSpecialsDewfordSaveBlock1 *save = (struct FieldSpecialsDewfordSaveBlock1 *)gSaveBlock1Ptr;
+    u32 rnd = save->dewfordTrends[0].trendiness + save->dewfordTrends[0].rand + sSlotMachineRandomSeeds[gSpecialVar_0x8004];
+
+    if (GetPriceReduction(2))
+        return sSlotMachineServiceDayIds[rnd % 12];
+    return sSlotMachineIds[rnd % 12];
 }
 #endif

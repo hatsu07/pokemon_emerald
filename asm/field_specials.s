@@ -1983,55 +1983,6 @@ _0813909A:
 
 .if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
-	thumb_func_start GetSlotMachineId
-GetSlotMachineId:
-	push {r4, r5, lr}
-	ldr r0, _081392EC
-	ldr r2, [r0]
-	ldr r1, _081392F0
-	adds r0, r2, r1
-	ldrb r1, [r0]
-	lsls r1, r1, #0x19
-	ldr r0, _081392F4
-	adds r2, r2, r0
-	lsrs r1, r1, #0x19
-	ldrh r2, [r2]
-	adds r1, r1, r2
-	ldr r2, _081392F8
-	ldr r0, _081392FC
-	ldrh r0, [r0]
-	adds r0, r0, r2
-	ldrb r0, [r0]
-	adds r5, r1, r0
-	movs r0, #2
-	bl GetPriceReduction
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _08139304
-	ldr r4, _08139300
-	b _08139306
-	.align 2, 0
-_081392EC: .4byte gSaveBlock1Ptr
-_081392F0: .4byte 0x00002E68
-_081392F4: .4byte 0x00002E6A
-_081392F8: .4byte sSlotMachineRandomSeeds
-_081392FC: .4byte gSpecialVar_0x8004
-_08139300: .4byte sSlotMachineIds
-_08139304:
-	ldr r4, _08139318
-_08139306:
-	adds r0, r5, #0
-	movs r1, #0xc
-	bl __umodsi3
-	adds r0, r0, r4
-	ldrb r0, [r0]
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08139318: .4byte sSlotMachineServiceDayIds
-	thumb_func_end GetSlotMachineId
-
 	thumb_func_start FoundAbandonedShipRoom1Key
 FoundAbandonedShipRoom1Key:
 	push {lr}
