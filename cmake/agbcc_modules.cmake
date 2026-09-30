@@ -4645,3 +4645,11 @@ add_agbcc_module(
     NO_APPEND)
 list(APPEND ALL_OBJECTS
     "${TEXT_FONT_FUNCS_C_OBJECT}")
+
+# TextPrinterInitDownArrowCounters matching-C replacement.
+add_agbcc_module(
+    TEXT_PRINTER_INIT_DOWN_ARROW
+    text_printer_init_down_arrow
+    NO_APPEND)
+list(APPEND ALL_OBJECTS
+    "${TEXT_PRINTER_INIT_DOWN_ARROW_C_OBJECT}")

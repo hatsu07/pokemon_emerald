@@ -5,6 +5,9 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
+	.ifndef TEXT_INIT_ARROW_PART
+	.set TEXT_INIT_ARROW_PART, 0
+	.endif
 	.ifndef TEXT_FONT_PART
 	.set TEXT_FONT_PART, 0
 	.endif
@@ -2257,7 +2260,10 @@ _08005494:
 	thumb_func_end Font5Func
 	.endif
 	.if TEXT_FONT_PART != 1
+	.if TEXT_INIT_ARROW_PART != 3
 
+	.endif
+	.if TEXT_INIT_ARROW_PART == 0
 	thumb_func_start TextPrinterInitDownArrowCounters
 TextPrinterInitDownArrowCounters:
 	push {lr}
@@ -2287,6 +2293,8 @@ _080054D0:
 	pop {r0}
 	bx r0
 	thumb_func_end TextPrinterInitDownArrowCounters
+	.endif
+	.if TEXT_INIT_ARROW_PART != 1
 
 	thumb_func_start TextPrinterDrawDownArrow
 TextPrinterDrawDownArrow:
@@ -4579,5 +4587,6 @@ _08006684: .4byte sFontBoldJapaneseGlyphs
 _08006688: .4byte sTextWork7
 	thumb_func_end DecompressGlyph_Bold
 
+	.endif
 	.endif
 	.endif
