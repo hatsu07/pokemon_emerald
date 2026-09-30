@@ -1629,6 +1629,8 @@ string(REPLACE
         ${ASM_BUILD_DIR}/text_after_font_funcs.o(.text);
         ${TEXT_PRINTER_INIT_DOWN_ARROW_C_OBJECT}(.text);
         ${ASM_BUILD_DIR}/text_after_init_down_arrow.o(.text);
+        ${TEXT_PRINTER_DRAW_DOWN_ARROW_C_OBJECT}(.text);
+        ${ASM_BUILD_DIR}/text_after_draw_down_arrow.o(.text);
         ${TEXT_PRINTER_CLEAR_DOWN_ARROW_C_OBJECT}(.text);
         ${ASM_BUILD_DIR}/text_after_clear_down_arrow.o(.text);
         ${TEXT_PRINTER_WAIT_C_OBJECT}(.text);
