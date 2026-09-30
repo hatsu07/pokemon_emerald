@@ -1,7 +1,11 @@
+	.ifndef TEXT_PART
+	.set TEXT_PART, 0
+	.endif
 .include "asm/macros.inc"
 .include "constants/constants.inc"
 .text
 .syntax unified
+	.if TEXT_PART != 3
 
 	thumb_func_start SetFontsPointer
 SetFontsPointer:
@@ -548,6 +552,8 @@ _0800484A:
 	.align 2, 0
 	thumb_func_end GetLastTextColor
 
+	.endif
+	.if TEXT_PART == 0
 	thumb_func_start CopyGlyphToWindow
 CopyGlyphToWindow:
 	push {r4, r5, r6, r7, lr}
@@ -1359,6 +1365,8 @@ _08004E38:
 _08004E48: .4byte gWindows
 _08004E4C: .4byte sTextWork10
 	thumb_func_end CopyGlyphToWindow
+	.endif
+	.if TEXT_PART != 1
 
 	thumb_func_start ClearTextSpan
 ClearTextSpan:
@@ -4563,3 +4571,4 @@ _08006684: .4byte sFontBoldJapaneseGlyphs
 _08006688: .4byte sTextWork7
 	thumb_func_end DecompressGlyph_Bold
 
+	.endif

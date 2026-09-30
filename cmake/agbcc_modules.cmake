@@ -78,7 +78,7 @@ set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
 macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
     cmake_parse_arguments(AGBCC_MODULE
         "NO_APPEND;NO_O2;AGBCC_ARM;O1"
-        "SOURCE"
+        "SOURCE;ASM_POSTPROCESS"
         "SYMBOL_SIZES;DEFINES"
         ${ARGN})
 
@@ -125,6 +125,12 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
         list(APPEND AGBCC_MODULE_OPT_ARGS --agbcc-arm-profile)
     endif()
 
+    set(AGBCC_MODULE_ASM_POSTPROCESS_ARGS)
+    if(AGBCC_MODULE_ASM_POSTPROCESS)
+        list(APPEND AGBCC_MODULE_ASM_POSTPROCESS_ARGS
+            --asm-postprocess "${AGBCC_MODULE_ASM_POSTPROCESS}")
+    endif()
+
     add_custom_command(
         OUTPUT "${${VAR_PREFIX}_C_OBJECT}"
         BYPRODUCTS "${${VAR_PREFIX}_C_ASM}"
@@ -138,6 +144,7 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
             --source "${${VAR_PREFIX}_C_SOURCE}"
             --asm-output "${${VAR_PREFIX}_C_ASM}"
             --object-output "${${VAR_PREFIX}_C_OBJECT}"
+            ${AGBCC_MODULE_ASM_POSTPROCESS_ARGS}
             ${AGBCC_MODULE_OPT_ARGS}
             ${AGBCC_MODULE_DEFINE_ARGS}
             ${AGBCC_MODULE_SYMBOL_SIZE_ARGS}
@@ -145,6 +152,7 @@ macro(add_agbcc_module VAR_PREFIX MODULE_NAME)
             "${${VAR_PREFIX}_C_SOURCE}"
             ${AGBCC_PROJECT_HEADERS}
             "${AGBCC_COMPILE_DRIVER}"
+            ${AGBCC_MODULE_ASM_POSTPROCESS}
             "${AGBCC_MODULE_COMPILER}"
         WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
         VERBATIM)
@@ -4617,3 +4625,15 @@ add_agbcc_module(WINDOW window
         "DummyWindowBgTilemap8Bit=4"
         "CopyWindowToVram8Bit=120")
 # END WINDOW_C_OWNER
+
+# CopyGlyphToWindow matching C replacement.
+add_agbcc_module(
+    TEXT_COPY_GLYPH_TO_WINDOW
+    text_copy_glyph_to_window
+    NO_APPEND
+    ASM_POSTPROCESS
+        "${CMAKE_SOURCE_DIR}/tools/build_deps/postprocess_copy_glyph_to_window.py")
+list(REMOVE_ITEM ALL_OBJECTS
+    "${ASM_BUILD_DIR}/text.o")
+list(APPEND ALL_OBJECTS
+    "${TEXT_COPY_GLYPH_TO_WINDOW_C_OBJECT}")

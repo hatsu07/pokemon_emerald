@@ -1609,3 +1609,21 @@ replace_linker_text_module(
     window
     "Window system whole-TU C owner")
 # END WINDOW_C_OWNER
+
+# Preserve the original text.o placement while replacing only CopyGlyphToWindow.
+set(COPY_GLYPH_TEXT_PLACEMENT
+    "${ASM_BUILD_DIR}/text.o(.text);")
+string(FIND "${LINKER_SCRIPT_CONTENT}"
+    "${COPY_GLYPH_TEXT_PLACEMENT}"
+    COPY_GLYPH_TEXT_PLACEMENT_INDEX)
+if(COPY_GLYPH_TEXT_PLACEMENT_INDEX EQUAL -1)
+    message(FATAL_ERROR
+        "text.o(.text) anchor missing for CopyGlyphToWindow replacement")
+endif()
+string(REPLACE
+    "${COPY_GLYPH_TEXT_PLACEMENT}"
+    "${ASM_BUILD_DIR}/text_before_copy_glyph_to_window.o(.text);
+        ${TEXT_COPY_GLYPH_TO_WINDOW_C_OBJECT}(.text);
+        ${ASM_BUILD_DIR}/text_after_copy_glyph_to_window.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")

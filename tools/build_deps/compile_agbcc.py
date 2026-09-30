@@ -46,6 +46,10 @@ def main():
     parser.add_argument("--asm-output", required=True)
     parser.add_argument("--object-output", required=True)
     parser.add_argument(
+        "--asm-postprocess",
+        help="Python script to postprocess generated assembly in place before assembling",
+    )
+    parser.add_argument(
         "--include-dir",
         action="append",
         default=[],
@@ -151,6 +155,13 @@ def main():
         assembly += (".size %s, %d\n" % (name, size)).encode("ascii")
 
     asm_output.write_bytes(assembly)
+
+    if args.asm_postprocess:
+        run_capture([
+            sys.executable,
+            args.asm_postprocess,
+            str(asm_output),
+        ])
 
     proc = subprocess.run([
         args.assembler,
