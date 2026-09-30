@@ -2856,6 +2856,183 @@ void ShowGlassWorkshopMenu(void)
 #undef FS_T_LIST_TASK_ID
 #undef FS_T_TASK_ID
 
+
+struct FieldSpecialsLinkPlayerCompat
+{
+    u8 filler00[19];
+    u8 gender;
+    u8 filler14[8];
+};
+
+extern struct FieldSpecialsLinkPlayerCompat
+    FieldSpecialsLinkPlayers[] __asm__("gLinkPlayers");
+extern const u8 *const sNatureGirlMessages[];
+extern const u8 *const gBattleFrontierLounge3TextPointerTable[];
+extern const u8 *const FieldSpecialsFrontierGamblerGoMessages[]
+    __asm__("gBattleFrontierLounge3TextPointerTable+0x30");
+extern const u16 sFrontierChallenges[];
+extern u8 sBattlePointsWindowId;
+extern const struct WindowTemplate sBattlePoints_WindowTemplate;
+extern const u8 gText_BP[];
+extern u8 gStringVar1[];
+
+extern void ShowFieldMessage(const u8 *message);
+extern u16 *GetVarPointer(u16 varId);
+
+struct FieldSpecialsBattlePointsSave2Compat
+{
+    u8 filler0000[0xEB8];
+    u16 battlePoints;
+};
+
+#define FIELD_SPECIALS_BP_SAVE2 ((struct FieldSpecialsBattlePointsSave2Compat *)gSaveBlock2Ptr)
+
+#define VAR_OBJ_GFX_ID_F_JP 0x401F
+#define OBJ_EVENT_GFX_BRENDAN_NORMAL_JP 0x00
+#define OBJ_EVENT_GFX_RIVAL_MAY_NORMAL_JP 0x69
+#define LINK_PLAYER_GENDER_MALE_JP 0
+#define PARTY_SIZE_JP 6
+#define VAR_FRONTIER_GAMBLER_CHALLENGE_JP 0x4030
+#define VAR_FRONTIER_GAMBLER_SET_CHALLENGE_JP 0x4031
+#define VAR_FRONTIER_GAMBLER_STATE_JP 0x4033
+#define VAR_FRONTIER_BATTLE_MODE_GAMBLER_JP 0x40CE
+#define VAR_FRONTIER_FACILITY_GAMBLER_JP 0x40CF
+#define FRONTIER_GAMBLER_CHALLENGE_COUNT_JP 12
+#define FRONTIER_GAMBLER_PLACED_BET_JP 1
+#define FRONTIER_GAMBLER_WON_JP 2
+#define FRONTIER_GAMBLER_LOST_JP 3
+#define MAX_BATTLE_FRONTIER_POINTS_JP 9999
+#define STR_CONV_MODE_RIGHT_ALIGN_JP 2
+#define FONT_NORMAL_JP 1
+#define COPYWIN_GFX_JP 2
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_BATTLE_TOWER_LINK_PLAYER_GFX)
+void SetBattleTowerLinkPlayerGfx(void)
+{
+    u8 i;
+    for (i = 0; i < 2; i++)
+    {
+        if (FieldSpecialsLinkPlayers[i].gender == LINK_PLAYER_GENDER_MALE_JP)
+            VarSet(VAR_OBJ_GFX_ID_F_JP - i, OBJ_EVENT_GFX_BRENDAN_NORMAL_JP);
+        else
+            VarSet(VAR_OBJ_GFX_ID_F_JP - i, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL_JP);
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_NATURE_GIRL_MESSAGE)
+void ShowNatureGirlMessage(void)
+{
+    u8 nature;
+    if (gSpecialVar_0x8004 >= PARTY_SIZE_JP)
+        gSpecialVar_0x8004 = 0;
+    nature = GetNature(&gPlayerParty[gSpecialVar_0x8004]);
+    ShowFieldMessage(sNatureGirlMessages[nature]);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_UPDATE_FRONTIER_GAMBLER)
+void UpdateFrontierGambler(u16 daysSince)
+{
+    u16 *var = GetVarPointer(VAR_FRONTIER_GAMBLER_CHALLENGE_JP);
+    *var += daysSince;
+    *var %= FRONTIER_GAMBLER_CHALLENGE_COUNT_JP;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_FRONTIER_GAMBLER_LOOKING_MESSAGE)
+void ShowFrontierGamblerLookingMessage(void)
+{
+    u16 challenge = VarGet(VAR_FRONTIER_GAMBLER_CHALLENGE_JP);
+    ShowFieldMessage(gBattleFrontierLounge3TextPointerTable[challenge]);
+    VarSet(VAR_FRONTIER_GAMBLER_SET_CHALLENGE_JP, challenge);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_FRONTIER_GAMBLER_GO_MESSAGE)
+void ShowFrontierGamblerGoMessage(void)
+{
+    ShowFieldMessage(
+        FieldSpecialsFrontierGamblerGoMessages[
+            VarGet(VAR_FRONTIER_GAMBLER_SET_CHALLENGE_JP)]);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_FRONTIER_GAMBLER_SET_WON_OR_LOST)
+void FrontierGamblerSetWonOrLost(bool8 won)
+{
+    u16 battleMode = VarGet(VAR_FRONTIER_BATTLE_MODE_GAMBLER_JP);
+    u16 challenge = VarGet(VAR_FRONTIER_GAMBLER_SET_CHALLENGE_JP);
+    u16 frontierFacilityId = VarGet(VAR_FRONTIER_FACILITY_GAMBLER_JP);
+
+    if (VarGet(VAR_FRONTIER_GAMBLER_STATE_JP) == FRONTIER_GAMBLER_PLACED_BET_JP)
+    {
+        if (sFrontierChallenges[challenge] == (frontierFacilityId << 8) + battleMode)
+        {
+            if (won)
+                VarSet(VAR_FRONTIER_GAMBLER_STATE_JP, FRONTIER_GAMBLER_WON_JP);
+            else
+                VarSet(VAR_FRONTIER_GAMBLER_STATE_JP, FRONTIER_GAMBLER_LOST_JP);
+        }
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_BATTLE_POINTS_WINDOW)
+void ShowBattlePointsWindow(void)
+{
+    sBattlePointsWindowId = AddWindow(&sBattlePoints_WindowTemplate);
+    SetStandardWindowBorderStyle(sBattlePointsWindowId, FALSE);
+    AddTextPrinterParameterized(sBattlePointsWindowId, FONT_NORMAL_JP, gText_BP, 56, 0, 0xFF, NULL);
+    ConvertIntToDecimalStringN(gStringVar1, FIELD_SPECIALS_BP_SAVE2->battlePoints, STR_CONV_MODE_RIGHT_ALIGN_JP, 4);
+    AddTextPrinterParameterized(sBattlePointsWindowId, FONT_NORMAL_JP, gStringVar1, 24, 0, 0xFF, NULL);
+    CopyWindowToVram(sBattlePointsWindowId, COPYWIN_GFX_JP);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_UPDATE_BATTLE_POINTS_WINDOW)
+void UpdateBattlePointsWindow(void)
+{
+    ConvertIntToDecimalStringN(gStringVar1, FIELD_SPECIALS_BP_SAVE2->battlePoints, STR_CONV_MODE_RIGHT_ALIGN_JP, 4);
+    AddTextPrinterParameterized(sBattlePointsWindowId, FONT_NORMAL_JP, gStringVar1, 24, 0, 0, NULL);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CLOSE_BATTLE_POINTS_WINDOW)
+void CloseBattlePointsWindow(void)
+{
+    ClearStdWindowAndFrameToTransparent(sBattlePointsWindowId, TRUE);
+    RemoveWindow(sBattlePointsWindowId);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TAKE_FRONTIER_BATTLE_POINTS)
+void TakeFrontierBattlePoints(void)
+{
+    if (FIELD_SPECIALS_BP_SAVE2->battlePoints < gSpecialVar_0x8004)
+        FIELD_SPECIALS_BP_SAVE2->battlePoints = 0;
+    else
+        FIELD_SPECIALS_BP_SAVE2->battlePoints -= gSpecialVar_0x8004;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GIVE_FRONTIER_BATTLE_POINTS)
+void GiveFrontierBattlePoints(void)
+{
+    if (FIELD_SPECIALS_BP_SAVE2->battlePoints + gSpecialVar_0x8004 > MAX_BATTLE_FRONTIER_POINTS_JP)
+        FIELD_SPECIALS_BP_SAVE2->battlePoints = MAX_BATTLE_FRONTIER_POINTS_JP;
+    else
+        FIELD_SPECIALS_BP_SAVE2->battlePoints = FIELD_SPECIALS_BP_SAVE2->battlePoints + gSpecialVar_0x8004;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_FRONTIER_BATTLE_POINTS)
+u16 GetFrontierBattlePoints(void)
+{
+    return FIELD_SPECIALS_BP_SAVE2->battlePoints;
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
