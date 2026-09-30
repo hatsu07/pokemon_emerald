@@ -396,15 +396,9 @@ list(REMOVE_AT LINK_ASM_OBJECTS ${METATILE_BEHAVIOR_OBJECT_INDEX})
 list(INSERT LINK_ASM_OBJECTS
     ${METATILE_BEHAVIOR_OBJECT_INDEX}
     "${METATILE_BEHAVIOR_CANDIDATE_C_OBJECT}")
-list(FIND LINK_ASM_OBJECTS
-    "${ASM_BUILD_DIR}/reset_rtc_screen.o"
-    RESET_RTC_SCREEN_OBJECT_INDEX)
-if(RESET_RTC_SCREEN_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "reset_rtc_screen.o anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${RESET_RTC_SCREEN_OBJECT_INDEX})
-list(INSERT LINK_ASM_OBJECTS
-    ${RESET_RTC_SCREEN_OBJECT_INDEX}
+# reset_rtc_screen is a proven whole-owner C replacement. The C object is
+# linked directly; no ASM anchor object is required.
+list(APPEND LINK_ASM_OBJECTS
     "${RESET_RTC_SCREEN_CANDIDATE_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/region_map.o"
