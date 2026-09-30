@@ -662,6 +662,94 @@ add_agbcc_module(FIELD_SPECIALS_GET_LEAD_MON_INDEX field_specials_get_lead_mon_i
 add_custom_target(field_specials_get_lead_mon_index_candidate
     DEPENDS "${FIELD_SPECIALS_GET_LEAD_MON_INDEX_C_OBJECT}")
 
+add_agbcc_module(FIELD_SPECIALS_SCRIPT_GET_PARTY_MON_SPECIES field_specials_script_get_party_mon_species NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SCRIPT_GET_PARTY_MON_SPECIES
+    SYMBOL_SIZES ScriptGetPartyMonSpecies=40)
+add_custom_target(field_specials_script_get_party_mon_species_candidate
+    DEPENDS "${FIELD_SPECIALS_SCRIPT_GET_PARTY_MON_SPECIES_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_TRY_INIT_BATTLE_TOWER_AWARD_MAN_OBJECT_EVENT field_specials_try_init_battle_tower_award_man_object_event NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_TRY_INIT_BATTLE_TOWER_AWARD_MAN_OBJECT_EVENT
+    SYMBOL_SIZES TryInitBattleTowerAwardManObjectEvent=4)
+add_custom_target(field_specials_try_init_battle_tower_award_man_object_event_candidate
+    DEPENDS "${FIELD_SPECIALS_TRY_INIT_BATTLE_TOWER_AWARD_MAN_OBJECT_EVENT_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_GET_DAYS_UNTIL_PACIFIDLOG_TM_AVAILABLE field_specials_get_days_until_pacifidlog_tm_available NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_GET_DAYS_UNTIL_PACIFIDLOG_TM_AVAILABLE
+    SYMBOL_SIZES GetDaysUntilPacifidlogTMAvailable=72)
+add_custom_target(field_specials_get_days_until_pacifidlog_tm_available_candidate
+    DEPENDS "${FIELD_SPECIALS_GET_DAYS_UNTIL_PACIFIDLOG_TM_AVAILABLE_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_SET_PACIFIDLOG_TM_RECEIVED_DAY field_specials_set_pacifidlog_tm_received_day NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_PACIFIDLOG_TM_RECEIVED_DAY
+    SYMBOL_SIZES SetPacifidlogTMReceivedDay=28)
+add_custom_target(field_specials_set_pacifidlog_tm_received_day_candidate
+    DEPENDS "${FIELD_SPECIALS_SET_PACIFIDLOG_TM_RECEIVED_DAY_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_MON_OT_NAME_MATCHES_PLAYER field_specials_mon_ot_name_matches_player NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_MON_OT_NAME_MATCHES_PLAYER
+    SYMBOL_SIZES MonOTNameMatchesPlayer=68)
+add_custom_target(field_specials_mon_ot_name_matches_player_candidate
+    DEPENDS "${FIELD_SPECIALS_MON_OT_NAME_MATCHES_PLAYER_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_BUFFER_LOTTO_TICKET_NUMBER field_specials_buffer_lotto_ticket_number NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_BUFFER_LOTTO_TICKET_NUMBER
+    SYMBOL_SIZES BufferLottoTicketNumber=168)
+add_custom_target(field_specials_buffer_lotto_ticket_number_candidate
+    DEPENDS "${FIELD_SPECIALS_BUFFER_LOTTO_TICKET_NUMBER_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_GET_MYSTERY_GIFT_CARD_STAT field_specials_get_mystery_gift_card_stat NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_GET_MYSTERY_GIFT_CARD_STAT
+    SYMBOL_SIZES GetMysteryGiftCardStat=108)
+add_custom_target(field_specials_get_mystery_gift_card_stat_candidate
+    DEPENDS "${FIELD_SPECIALS_GET_MYSTERY_GIFT_CARD_STAT_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_BUFFER_TMHM_MOVE_NAME field_specials_buffer_tmhm_move_name NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_BUFFER_TMHM_MOVE_NAME
+    SYMBOL_SIZES BufferTMHMMoveName=72)
+add_custom_target(field_specials_buffer_tmhm_move_name_candidate
+    DEPENDS "${FIELD_SPECIALS_BUFFER_TMHM_MOVE_NAME_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_IS_BAD_EGG_IN_PARTY field_specials_is_bad_egg_in_party NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_IS_BAD_EGG_IN_PARTY
+    SYMBOL_SIZES IsBadEggInParty=64)
+add_custom_target(field_specials_is_bad_egg_in_party_candidate
+    DEPENDS "${FIELD_SPECIALS_IS_BAD_EGG_IN_PARTY_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_IN_MULTI_BATTLE_ROOM field_specials_in_multi_battle_room NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_IN_MULTI_BATTLE_ROOM
+    SYMBOL_SIZES InMultiBattleRoom=52)
+add_custom_target(field_specials_in_multi_battle_room_candidate
+    DEPENDS "${FIELD_SPECIALS_IN_MULTI_BATTLE_ROOM_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_OFFSET_CAMERA_FOR_BATTLE field_specials_offset_camera_for_battle NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_OFFSET_CAMERA_FOR_BATTLE
+    SYMBOL_SIZES OffsetCameraForBattle=20)
+add_custom_target(field_specials_offset_camera_for_battle_candidate
+    DEPENDS "${FIELD_SPECIALS_OFFSET_CAMERA_FOR_BATTLE_C_OBJECT}"
+)
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -840,6 +928,17 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_SET_ROUTE119_WEATHER_C_OBJECT}"
     "${FIELD_SPECIALS_SET_ROUTE123_WEATHER_C_OBJECT}"
     "${FIELD_SPECIALS_GET_LEAD_MON_INDEX_C_OBJECT}"
+    "${FIELD_SPECIALS_SCRIPT_GET_PARTY_MON_SPECIES_C_OBJECT}"
+    "${FIELD_SPECIALS_TRY_INIT_BATTLE_TOWER_AWARD_MAN_OBJECT_EVENT_C_OBJECT}"
+    "${FIELD_SPECIALS_GET_DAYS_UNTIL_PACIFIDLOG_TM_AVAILABLE_C_OBJECT}"
+    "${FIELD_SPECIALS_SET_PACIFIDLOG_TM_RECEIVED_DAY_C_OBJECT}"
+    "${FIELD_SPECIALS_MON_OT_NAME_MATCHES_PLAYER_C_OBJECT}"
+    "${FIELD_SPECIALS_BUFFER_LOTTO_TICKET_NUMBER_C_OBJECT}"
+    "${FIELD_SPECIALS_GET_MYSTERY_GIFT_CARD_STAT_C_OBJECT}"
+    "${FIELD_SPECIALS_BUFFER_TMHM_MOVE_NAME_C_OBJECT}"
+    "${FIELD_SPECIALS_IS_BAD_EGG_IN_PARTY_C_OBJECT}"
+    "${FIELD_SPECIALS_IN_MULTI_BATTLE_ROOM_C_OBJECT}"
+    "${FIELD_SPECIALS_OFFSET_CAMERA_FOR_BATTLE_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o"
     "${FIELD_SPECIALS_SET_PC_BOX_TO_SEND_MON_C_OBJECT}"
     "${FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON_C_OBJECT}"

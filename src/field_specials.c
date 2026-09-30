@@ -1576,6 +1576,206 @@ u8 GetLeadMonIndex(void)
 }
 #endif
 
+
+extern u8 gStringVar2[];
+extern const u8 gMoveNames[][8];
+u8 CountDigits(u32 number);
+s32 StringCompare(const u8 *str1, const u8 *str2);
+void TV_PrintIntToStringVar(u8 stringVar);
+u16 ItemIdToBattleMoveId(u16 itemId);
+u16 mevent_081445C0(u8 stat);
+void AGBAssert(const u8 *file, s32 line, const u8 *expr, s32 stop);
+extern const u8 sAssertFileName_ScrTool[];
+extern const u8 sAssertExpression_Zero[];
+
+#define VAR_PACIFIDLOG_TM_RECEIVED_DAY_JP 0x40C2
+#define MON_DATA_OT_NAME_JP 7
+#define CHAR_ZERO_JP 0xA1
+#define STR_CONV_MODE_LEFT_ALIGN_JP 0
+#define ITEM_TM01_JP 0x0121
+#define ITEM_HM08_JP 0x015A
+#define MON_DATA_SANITY_IS_BAD_EGG_JP 4
+#define MAP_BATTLE_TOWER_MULTI_ROOM_PACKED_JP 0x0F1A
+#define VAR_FRONTIER_BATTLE_MODE_JP 0x40CE
+#define FRONTIER_MODE_MULTIS_JP 2
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SCRIPT_GET_PARTY_MON_SPECIES)
+u16 ScriptGetPartyMonSpecies(void)
+{
+    return GetMonDataWithExtraArg(
+        &gPlayerParty[gSpecialVar_0x8004],
+        MON_DATA_SPECIES_OR_EGG_JP,
+        0);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TRY_INIT_BATTLE_TOWER_AWARD_MAN_OBJECT_EVENT)
+void TryInitBattleTowerAwardManObjectEvent(void)
+{
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_DAYS_UNTIL_PACIFIDLOG_TM_AVAILABLE)
+u16 GetDaysUntilPacifidlogTMAvailable(void)
+{
+    u16 receivedDay = VarGet(VAR_PACIFIDLOG_TM_RECEIVED_DAY_JP);
+
+    if (gLocalTime.days - receivedDay >= 7)
+        return 0;
+    if (gLocalTime.days < 0)
+        return 8;
+    return 7 - (gLocalTime.days - receivedDay);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_PACIFIDLOG_TM_RECEIVED_DAY)
+u16 SetPacifidlogTMReceivedDay(void)
+{
+    VarSet(VAR_PACIFIDLOG_TM_RECEIVED_DAY_JP, gLocalTime.days);
+    return gLocalTime.days;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_MON_OT_NAME_MATCHES_PLAYER)
+u8 MonOTNameMatchesPlayer(void)
+{
+    GetMonDataWithExtraArg(
+        &gPlayerParty[gSpecialVar_0x8004],
+        MON_DATA_OT_NAME_JP,
+        gStringVar1);
+
+    if (!StringCompare((u8 *)gSaveBlock2Ptr, gStringVar1))
+        return FALSE;
+
+    return TRUE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_BUFFER_LOTTO_TICKET_NUMBER)
+void BufferLottoTicketNumber(void)
+{
+    if (gSpecialVar_Result >= 10000)
+    {
+        TV_PrintIntToStringVar(0);
+    }
+    else if (gSpecialVar_Result >= 1000)
+    {
+        gStringVar1[0] = CHAR_ZERO_JP;
+        ConvertIntToDecimalStringN(
+            gStringVar1 + 1,
+            gSpecialVar_Result,
+            STR_CONV_MODE_LEFT_ALIGN_JP,
+            CountDigits(gSpecialVar_Result));
+    }
+    else if (gSpecialVar_Result >= 100)
+    {
+        gStringVar1[0] = CHAR_ZERO_JP;
+        gStringVar1[1] = CHAR_ZERO_JP;
+        ConvertIntToDecimalStringN(
+            gStringVar1 + 2,
+            gSpecialVar_Result,
+            STR_CONV_MODE_LEFT_ALIGN_JP,
+            CountDigits(gSpecialVar_Result));
+    }
+    else if (gSpecialVar_Result >= 10)
+    {
+        gStringVar1[0] = CHAR_ZERO_JP;
+        gStringVar1[1] = CHAR_ZERO_JP;
+        gStringVar1[2] = CHAR_ZERO_JP;
+        ConvertIntToDecimalStringN(
+            gStringVar1 + 3,
+            gSpecialVar_Result,
+            STR_CONV_MODE_LEFT_ALIGN_JP,
+            CountDigits(gSpecialVar_Result));
+    }
+    else
+    {
+        gStringVar1[0] = CHAR_ZERO_JP;
+        gStringVar1[1] = CHAR_ZERO_JP;
+        gStringVar1[2] = CHAR_ZERO_JP;
+        gStringVar1[3] = CHAR_ZERO_JP;
+        ConvertIntToDecimalStringN(
+            gStringVar1 + 4,
+            gSpecialVar_Result,
+            STR_CONV_MODE_LEFT_ALIGN_JP,
+            CountDigits(gSpecialVar_Result));
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_MYSTERY_GIFT_CARD_STAT)
+u16 GetMysteryGiftCardStat(void)
+{
+    switch (gSpecialVar_Result)
+    {
+    case 0:
+        return mevent_081445C0(3);
+    case 1:
+        return mevent_081445C0(4);
+    case 2:
+        return mevent_081445C0(0);
+    case 3:
+        return mevent_081445C0(1);
+    case 4:
+        return mevent_081445C0(2);
+    default:
+        AGBAssert(sAssertFileName_ScrTool, 0xB14, sAssertExpression_Zero, 1);
+        return 0;
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_BUFFER_TMHM_MOVE_NAME)
+u8 BufferTMHMMoveName(void)
+{
+    if ((u16)(gSpecialVar_0x8004 - ITEM_TM01_JP)
+        <= (ITEM_HM08_JP - ITEM_TM01_JP))
+    {
+        StringCopy(
+            gStringVar2,
+            gMoveNames[ItemIdToBattleMoveId(gSpecialVar_0x8004)]);
+        return TRUE;
+    }
+
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_IS_BAD_EGG_IN_PARTY)
+u8 IsBadEggInParty(void)
+{
+    u8 partyCount = CalculatePlayerPartyCount();
+    u8 i;
+
+    for (i = 0; i < partyCount; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SANITY_IS_BAD_EGG_JP) == TRUE)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_IN_MULTI_BATTLE_ROOM)
+u8 InMultiBattleRoom(void)
+{
+    if (FIELD_SPECIALS_CURRENT_MAP_SAVE1->currentMap == MAP_BATTLE_TOWER_MULTI_ROOM_PACKED_JP
+        && VarGet(VAR_FRONTIER_BATTLE_MODE_JP) == FRONTIER_MODE_MULTIS_JP)
+        return TRUE;
+
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_OFFSET_CAMERA_FOR_BATTLE)
+void OffsetCameraForBattle(void)
+{
+    SetCameraPanningCallback(0);
+    SetCameraPanning(8, 0);
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
