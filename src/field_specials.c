@@ -301,3 +301,12 @@ u8 CheckLeadMonBeauty(void)
     return TRUE;
 }
 #endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_CUTE)
+u8 CheckLeadMonCute(void)
+{
+    if (GetMonData(&gPlayerParty[GetLeadMonIndex()], 0x18) <= 199)
+        return FALSE;
+    return TRUE;
+}
+#endif

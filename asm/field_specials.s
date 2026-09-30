@@ -1983,32 +1983,6 @@ _0813909A:
 
 .if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
-	thumb_func_start CheckLeadMonCute
-CheckLeadMonCute:
-	push {lr}
-	bl GetLeadMonIndex
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0x64
-	muls r0, r1, r0
-	ldr r1, _081390EC
-	adds r0, r0, r1
-	movs r1, #0x18
-	bl GetMonData
-	cmp r0, #0xc7
-	bls _081390F0
-	movs r0, #1
-	b _081390F2
-	.align 2, 0
-_081390EC: .4byte gPlayerParty
-_081390F0:
-	movs r0, #0
-_081390F2:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end CheckLeadMonCute
-
 	thumb_func_start CheckLeadMonSmart
 CheckLeadMonSmart:
 	push {lr}

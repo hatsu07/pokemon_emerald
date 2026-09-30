@@ -281,6 +281,11 @@ add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_BEAUTY field_specials_check_lead_
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_BEAUTY)
 add_custom_target(field_specials_check_lead_mon_beauty_candidate
     DEPENDS "${FIELD_SPECIALS_CHECK_LEAD_MON_BEAUTY_C_OBJECT}")
+add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_CUTE field_specials_check_lead_mon_cute NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_CUTE)
+add_custom_target(field_specials_check_lead_mon_cute_candidate
+    DEPENDS "${FIELD_SPECIALS_CHECK_LEAD_MON_CUTE_C_OBJECT}")
 
 set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
@@ -366,6 +371,7 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_SET_TRICK_HOUSE_END_ROOM_FLAG_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_cool_before_beauty.o"
     "${FIELD_SPECIALS_CHECK_LEAD_MON_BEAUTY_C_OBJECT}"
+    "${FIELD_SPECIALS_CHECK_LEAD_MON_CUTE_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o")
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})
