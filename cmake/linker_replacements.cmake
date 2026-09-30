@@ -1628,6 +1628,8 @@ string(REPLACE
         ${TEXT_FONT_FUNCS_C_OBJECT}(.text);
         ${ASM_BUILD_DIR}/text_after_font_funcs.o(.text);
         ${TEXT_PRINTER_INIT_DOWN_ARROW_C_OBJECT}(.text);
-        ${ASM_BUILD_DIR}/text_after_init_down_arrow.o(.text);"
+        ${ASM_BUILD_DIR}/text_after_init_down_arrow.o(.text);
+        ${TEXT_PRINTER_WAIT_C_OBJECT}(.text);
+        ${ASM_BUILD_DIR}/text_after_wait_group.o(.text);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")

@@ -5,6 +5,9 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
+	.ifndef TEXT_WAIT_PART
+	.set TEXT_WAIT_PART, 0
+	.endif
 	.ifndef TEXT_INIT_ARROW_PART
 	.set TEXT_INIT_ARROW_PART, 0
 	.endif
@@ -2295,6 +2298,7 @@ _080054D0:
 	thumb_func_end TextPrinterInitDownArrowCounters
 	.endif
 	.if TEXT_INIT_ARROW_PART != 1
+	.if TEXT_WAIT_PART != 3
 
 	thumb_func_start TextPrinterDrawDownArrow
 TextPrinterDrawDownArrow:
@@ -2435,6 +2439,8 @@ TextPrinterClearDownArrow:
 	.align 2, 0
 	thumb_func_end TextPrinterClearDownArrow
 
+	.endif
+	.if TEXT_WAIT_PART == 0
 	thumb_func_start TextPrinterWaitAutoMode
 TextPrinterWaitAutoMode:
 	push {lr}
@@ -2530,6 +2536,8 @@ _08005680:
 	.align 2, 0
 _08005688: .4byte gMain
 	thumb_func_end TextPrinterWait
+	.endif
+	.if TEXT_WAIT_PART != 1
 
 	thumb_func_start DrawDownArrow
 DrawDownArrow:
@@ -4587,6 +4595,7 @@ _08006684: .4byte sFontBoldJapaneseGlyphs
 _08006688: .4byte sTextWork7
 	thumb_func_end DecompressGlyph_Bold
 
+	.endif
 	.endif
 	.endif
 	.endif

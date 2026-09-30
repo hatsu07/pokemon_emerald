@@ -4653,3 +4653,11 @@ add_agbcc_module(
     NO_APPEND)
 list(APPEND ALL_OBJECTS
     "${TEXT_PRINTER_INIT_DOWN_ARROW_C_OBJECT}")
+
+# Text printer wait helper matching-C replacement.
+add_agbcc_module(
+    TEXT_PRINTER_WAIT
+    text_printer_wait
+    NO_APPEND)
+list(APPEND ALL_OBJECTS
+    "${TEXT_PRINTER_WAIT_C_OBJECT}")

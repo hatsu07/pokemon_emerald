@@ -1,0 +1,5 @@
+	.set TEXT_PART, 3
+	.set TEXT_FONT_PART, 3
+	.set TEXT_INIT_ARROW_PART, 3
+	.set TEXT_WAIT_PART, 3
+	.include "asm/text.s"
