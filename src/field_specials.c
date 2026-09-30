@@ -564,6 +564,57 @@ void Unused_SetWeatherSunny(void)
 }
 #endif
 
+extern const u8 sPokeMarts[][3];
+extern s32 GetRematchIdxByTrainerIdx(s32 trainerIdx);
+extern u16 gSpecialVar_0x8004;
+
+#define POKE_MART_COUNT 12
+#define TRAINER_REGISTERED_FLAGS_START 0x015C
+#define VAR_DISTRIBUTE_EON_TICKET 0x403F
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_MART_EMPLOYEE_OBJECT_EVENT_ID)
+u32 GetMartEmployeeObjectEventId(void)
+{
+    u8 i;
+
+    for (i = 0; i < POKE_MART_COUNT; i++)
+    {
+        if (ABNORMAL_WEATHER_SAVE1->mapGroup == sPokeMarts[i][0])
+        {
+            if (ABNORMAL_WEATHER_SAVE1->mapNum == sPokeMarts[i][1])
+                return sPokeMarts[i][2];
+        }
+    }
+
+    return 1;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_IS_TRAINER_REGISTERED)
+u32 IsTrainerRegistered(void)
+{
+    s32 index = GetRematchIdxByTrainerIdx(gSpecialVar_0x8004);
+
+    if (index >= 0)
+    {
+        if (FlagGet(TRAINER_REGISTERED_FLAGS_START + index) == TRUE)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOULD_DISTRIBUTE_EON_TICKET)
+u32 ShouldDistributeEonTicket(void)
+{
+    if (!VarGet(VAR_DISTRIBUTE_EON_TICKET))
+        return FALSE;
+
+    return TRUE;
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {

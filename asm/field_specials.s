@@ -5921,103 +5921,10 @@ _0813B238: .4byte sDeoxysRockPalettes
 
 
 
+
+
+
 .if FIELD_SPECIALS_PC_BOX_SIDE == 1
-	thumb_func_start GetMartEmployeeObjectEventId
-GetMartEmployeeObjectEventId:
-	push {r4, r5, r6, r7, lr}
-	movs r3, #0
-	ldr r0, _0813B4FC
-	ldr r4, [r0]
-	movs r6, #4
-	ldrsb r6, [r4, r6]
-	ldr r5, _0813B500
-	adds r0, r5, #2
-	mov ip, r0
-	adds r7, r5, #1
-_0813B4DC:
-	lsls r0, r3, #1
-	adds r2, r0, r3
-	adds r0, r2, r5
-	ldrb r0, [r0]
-	cmp r6, r0
-	bne _0813B504
-	movs r1, #5
-	ldrsb r1, [r4, r1]
-	adds r0, r2, r7
-	ldrb r0, [r0]
-	cmp r1, r0
-	bne _0813B504
-	mov r1, ip
-	adds r0, r2, r1
-	ldrb r0, [r0]
-	b _0813B510
-	.align 2, 0
-_0813B4FC: .4byte gSaveBlock1Ptr
-_0813B500: .4byte sPokeMarts
-_0813B504:
-	adds r0, r3, #1
-	lsls r0, r0, #0x18
-	lsrs r3, r0, #0x18
-	cmp r3, #0xb
-	bls _0813B4DC
-	movs r0, #1
-_0813B510:
-	pop {r4, r5, r6, r7}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetMartEmployeeObjectEventId
-
-	thumb_func_start IsTrainerRegistered
-IsTrainerRegistered:
-	push {lr}
-	ldr r0, _0813B540
-	ldrh r0, [r0]
-	bl GetRematchIdxByTrainerIdx
-	cmp r0, #0
-	blt _0813B544
-	movs r1, #0xae
-	lsls r1, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl FlagGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _0813B544
-	movs r0, #1
-	b _0813B546
-	.align 2, 0
-_0813B540: .4byte gSpecialVar_0x8004
-_0813B544:
-	movs r0, #0
-_0813B546:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsTrainerRegistered
-
-	thumb_func_start ShouldDistributeEonTicket
-ShouldDistributeEonTicket:
-	push {lr}
-	ldr r0, _0813B560
-	bl VarGet
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	beq _0813B564
-	movs r0, #1
-	b _0813B566
-	.align 2, 0
-_0813B560: .4byte 0x0000403F
-_0813B564:
-	movs r0, #0
-_0813B566:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ShouldDistributeEonTicket
-
 	thumb_func_start BattleTowerReconnectLink
 BattleTowerReconnectLink:
 	push {lr}
