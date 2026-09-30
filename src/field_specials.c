@@ -933,6 +933,382 @@ u8 InPokemonCenter(void)
 }
 #endif
 
+
+extern const u8 sCounterIncrements[];
+extern const u8 sFanClubMemberIds_Gain[];
+extern const u8 sFanClubMemberIds_Lose[];
+extern u8 gBattleOutcome;
+extern const u8 gText_Wallace[];
+extern const u8 gText_Steven[];
+extern const u8 gText_Brawly[];
+extern const u8 gText_Winona[];
+extern const u8 gText_Phoebe[];
+extern const u8 gText_Glacia[];
+
+extern u8 *StringCopyN(u8 *dest, const u8 *src, u8 n);
+
+struct FieldSpecialsFanClubLinkRecordCompat;
+
+extern void TryLoseFansFromPlayTimeAfterLinkBattle(void);
+extern void UpdateTrainerFanClubGameClear(void);
+extern u8 TryGainNewFanFromCounter(u8 counter);
+extern u16 PlayerGainRandomTrainerFan(void);
+extern u16 PlayerLoseRandomTrainerFan(void);
+extern u16 GetNumMovedLilycoveFanClubMembers(void);
+extern void UpdateMovedLilycoveFanClubMembers(void);
+extern bool8 ShouldMoveLilycoveFanClubMember(void);
+extern void SetInitialFansOfPlayer(void);
+extern void BufferFanClubTrainerName_(struct FieldSpecialsFanClubLinkRecordCompat *records, u8 recordId, u8 trainerId);
+extern bool8 DidPlayerGetFirstFans(void);
+extern void SetPlayerGotFirstFans(void);
+
+struct FieldSpecialsFanClubSave1Compat
+{
+    u8 filler[0x141E];
+    u16 state;
+    u16 loseFanTimer;
+};
+
+struct FieldSpecialsFanClubSave2Compat
+{
+    u8 filler[0x0E];
+    u16 playTimeHours;
+};
+
+struct FieldSpecialsFanClubLinkRecordCompat
+{
+    u8 name[16];
+};
+
+#define FAN_CLUB_SAVE1 \
+    ((struct FieldSpecialsFanClubSave1Compat *)gSaveBlock1Ptr)
+#define FAN_CLUB_SAVE2 \
+    ((struct FieldSpecialsFanClubSave2Compat *)gSaveBlock2Ptr)
+#define FAN_CLUB_LINK_RECORDS \
+    ((struct FieldSpecialsFanClubLinkRecordCompat *)((u8 *)gSaveBlock1Ptr + 0x3150))
+
+#define VAR_LILYCOVE_FAN_CLUB_STATE_JP 0x4095
+
+#define FLAG_HIDE_FANCLUB_OLD_LADY_JP 0x0315
+#define FLAG_HIDE_FANCLUB_BOY_JP 0x0316
+#define FLAG_HIDE_FANCLUB_LITTLE_BOY_JP 0x0317
+#define FLAG_HIDE_FANCLUB_LADY_JP 0x0318
+#define FLAG_HIDE_LILYCOVE_FAN_CLUB_INTERVIEWER_JP 0x02DA
+
+#define FAN_CLUB_FIRST_FANS_FLAG 0x0080
+#define FAN_CLUB_COUNTER_MASK 0x007F
+#define FAN_CLUB_MEMBER_MASK 0xFF80
+#define FAN_CLUB_COUNTER_MAX 19
+#define FAN_CLUB_COUNTER_RESET 20
+#define FAN_CLUB_MEMBER_COUNT 8
+#define FAN_CLUB_MIN_REMAINING_MEMBERS 1
+#define FAN_CLUB_GAIN_THRESHOLD 3
+#define FAN_CLUB_STABLE_MEMBER_THRESHOLD 5
+#define FAN_CLUB_PLAY_TIME_MAX 999
+#define FAN_CLUB_LOSE_INTERVAL_HOURS 12
+#define FAN_CLUB_LINK_RECORD_NAME_LENGTH 7
+#define EOS_JP 0xFF
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_RESET_FAN_CLUB)
+void ResetFanClub(void)
+{
+    FAN_CLUB_SAVE1->state = 0;
+    FAN_CLUB_SAVE1->loseFanTimer = 0;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TRY_LOSE_FANS_FROM_PLAY_TIME_AFTER_LINK_BATTLE)
+void TryLoseFansFromPlayTimeAfterLinkBattle(void)
+{
+    if (DidPlayerGetFirstFans() != 0)
+    {
+        UpdateMovedLilycoveFanClubMembers();
+        FAN_CLUB_SAVE1->loseFanTimer = FAN_CLUB_SAVE2->playTimeHours;
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_UPDATE_TRAINER_FAN_CLUB_GAME_CLEAR)
+void UpdateTrainerFanClubGameClear(void)
+{
+    if (!((FAN_CLUB_SAVE1->state >> 7) & 1))
+    {
+        SetPlayerGotFirstFans();
+        SetInitialFansOfPlayer();
+        FAN_CLUB_SAVE1->loseFanTimer = FAN_CLUB_SAVE2->playTimeHours;
+        FlagClear(FLAG_HIDE_FANCLUB_OLD_LADY_JP);
+        FlagClear(FLAG_HIDE_FANCLUB_BOY_JP);
+        FlagClear(FLAG_HIDE_FANCLUB_LITTLE_BOY_JP);
+        FlagClear(FLAG_HIDE_FANCLUB_LADY_JP);
+        FlagClear(FLAG_HIDE_LILYCOVE_FAN_CLUB_INTERVIEWER_JP);
+        VarSet(VAR_LILYCOVE_FAN_CLUB_STATE_JP, 1);
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TRY_GAIN_NEW_FAN_FROM_COUNTER)
+u8 TryGainNewFanFromCounter(u8 counter)
+{
+    if (VarGet(VAR_LILYCOVE_FAN_CLUB_STATE_JP) == 2)
+    {
+        if ((FAN_CLUB_SAVE1->state & FAN_CLUB_COUNTER_MASK) + sCounterIncrements[counter] > FAN_CLUB_COUNTER_MAX)
+        {
+            if (GetNumMovedLilycoveFanClubMembers() < FAN_CLUB_GAIN_THRESHOLD)
+            {
+                PlayerGainRandomTrainerFan();
+                FAN_CLUB_SAVE1->state &= FAN_CLUB_MEMBER_MASK;
+            }
+            else
+            {
+                FAN_CLUB_SAVE1->state =
+                    (FAN_CLUB_SAVE1->state & FAN_CLUB_MEMBER_MASK)
+                    | FAN_CLUB_COUNTER_RESET;
+            }
+        }
+        else
+        {
+            FAN_CLUB_SAVE1->state += sCounterIncrements[counter];
+        }
+    }
+
+    return FAN_CLUB_SAVE1->state & FAN_CLUB_COUNTER_MASK;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_PLAYER_GAIN_RANDOM_TRAINER_FAN)
+u16 PlayerGainRandomTrainerFan(void)
+{
+    u8 i;
+    u8 retVal = 0;
+
+    for (i = 0; i < FAN_CLUB_MEMBER_COUNT; i++)
+    {
+        if (!((FAN_CLUB_SAVE1->state >> sFanClubMemberIds_Gain[i]) & 1))
+        {
+            retVal = i;
+            if ((Random() & 1) != 0)
+            {
+                FAN_CLUB_SAVE1->state |= 1 << sFanClubMemberIds_Gain[retVal];
+                return retVal;
+            }
+        }
+    }
+
+    FAN_CLUB_SAVE1->state |= 1 << sFanClubMemberIds_Gain[retVal];
+    return retVal;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_PLAYER_LOSE_RANDOM_TRAINER_FAN)
+u16 PlayerLoseRandomTrainerFan(void)
+{
+    u8 i;
+    u8 retVal = 0;
+
+    if (GetNumMovedLilycoveFanClubMembers() == FAN_CLUB_MIN_REMAINING_MEMBERS)
+        return 0;
+
+    for (i = 0; i < FAN_CLUB_MEMBER_COUNT; i++)
+    {
+        if (((FAN_CLUB_SAVE1->state >> sFanClubMemberIds_Lose[i]) & 1) != 0)
+        {
+            retVal = i;
+            if ((Random() & 1) != 0)
+            {
+                FAN_CLUB_SAVE1->state ^= 1 << sFanClubMemberIds_Lose[retVal];
+                return retVal;
+            }
+        }
+    }
+
+    if (((FAN_CLUB_SAVE1->state >> sFanClubMemberIds_Lose[retVal]) & 1))
+        FAN_CLUB_SAVE1->state ^= 1 << sFanClubMemberIds_Lose[retVal];
+
+    return retVal;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_NUM_MOVED_LILYCOVE_FAN_CLUB_MEMBERS)
+u16 GetNumMovedLilycoveFanClubMembers(void)
+{
+    u8 i;
+    u8 retVal = 0;
+
+    for (i = 0; i < FAN_CLUB_MEMBER_COUNT; i++)
+    {
+        if (((FAN_CLUB_SAVE1->state >> (i + 8)) & 1) != 0)
+            retVal++;
+    }
+
+    return retVal;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_UPDATE_MOVED_LILYCOVE_FAN_CLUB_MEMBERS)
+void UpdateMovedLilycoveFanClubMembers(void)
+{
+    u8 i = 0;
+
+    if (FAN_CLUB_SAVE2->playTimeHours < FAN_CLUB_PLAY_TIME_MAX)
+    {
+        while (TRUE)
+        {
+            if (GetNumMovedLilycoveFanClubMembers() < FAN_CLUB_STABLE_MEMBER_THRESHOLD)
+            {
+                FAN_CLUB_SAVE1->loseFanTimer = FAN_CLUB_SAVE2->playTimeHours;
+                break;
+            }
+            else if (i == FAN_CLUB_MEMBER_COUNT)
+            {
+                break;
+            }
+            else if (FAN_CLUB_SAVE2->playTimeHours - FAN_CLUB_SAVE1->loseFanTimer < FAN_CLUB_LOSE_INTERVAL_HOURS)
+            {
+                return;
+            }
+
+            PlayerLoseRandomTrainerFan();
+            FAN_CLUB_SAVE1->loseFanTimer += FAN_CLUB_LOSE_INTERVAL_HOURS;
+            i++;
+        }
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOULD_MOVE_LILYCOVE_FAN_CLUB_MEMBER)
+bool8 ShouldMoveLilycoveFanClubMember(void)
+{
+    return (FAN_CLUB_SAVE1->state >> gSpecialVar_0x8004) & 1;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_INITIAL_FANS_OF_PLAYER)
+void SetInitialFansOfPlayer(void)
+{
+    FAN_CLUB_SAVE1->state |= 0x2000;
+    FAN_CLUB_SAVE1->state |= 0x0100;
+    FAN_CLUB_SAVE1->state |= 0x0400;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_BUFFER_STREAK_TRAINER_TEXT)
+void BufferStreakTrainerText(void)
+{
+    u8 recordId = 0;
+    u8 trainerId = 0;
+
+    switch (gSpecialVar_0x8004)
+    {
+    case 8:
+        break;
+    case 9:
+        break;
+    case 10:
+        recordId = 0;
+        trainerId = 3;
+        break;
+    case 11:
+        recordId = 0;
+        trainerId = 1;
+        break;
+    case 12:
+        recordId = 1;
+        trainerId = 0;
+        break;
+    case 13:
+        recordId = 0;
+        trainerId = 4;
+        break;
+    case 14:
+        recordId = 1;
+        trainerId = 5;
+        break;
+    case 15:
+        break;
+    }
+
+    BufferFanClubTrainerName_(FAN_CLUB_LINK_RECORDS, recordId, trainerId);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_BUFFER_FAN_CLUB_TRAINER_NAME)
+void BufferFanClubTrainerName_(
+    struct FieldSpecialsFanClubLinkRecordCompat *records,
+    u8 recordId,
+    u8 trainerId)
+{
+    u8 *name = records[recordId].name;
+
+    if (name[0] == EOS_JP)
+    {
+        switch (trainerId)
+        {
+        case 0:
+            StringCopy(gStringVar1, gText_Wallace);
+            break;
+        case 1:
+            StringCopy(gStringVar1, gText_Steven);
+            break;
+        case 2:
+            StringCopy(gStringVar1, gText_Brawly);
+            break;
+        case 3:
+            StringCopy(gStringVar1, gText_Winona);
+            break;
+        case 4:
+            StringCopy(gStringVar1, gText_Phoebe);
+            break;
+        case 5:
+            StringCopy(gStringVar1, gText_Glacia);
+            break;
+        default:
+            StringCopy(gStringVar1, gText_Wallace);
+            break;
+        }
+    }
+    else
+    {
+        StringCopyN(gStringVar1, name, FAN_CLUB_LINK_RECORD_NAME_LENGTH);
+        gStringVar1[FAN_CLUB_LINK_RECORD_NAME_LENGTH] = EOS_JP;
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_UPDATE_TRAINER_FANS_AFTER_LINK_BATTLE)
+void UpdateTrainerFansAfterLinkBattle(void)
+{
+    if (VarGet(VAR_LILYCOVE_FAN_CLUB_STATE_JP) == 2)
+    {
+        TryLoseFansFromPlayTimeAfterLinkBattle();
+        if (gBattleOutcome == 1)
+            PlayerGainRandomTrainerFan();
+        else
+            PlayerLoseRandomTrainerFan();
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_DID_PLAYER_GET_FIRST_FANS)
+bool8 DidPlayerGetFirstFans(void)
+{
+    return (FAN_CLUB_SAVE1->state >> 7) & 1;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_PLAYER_GOT_FIRST_FANS)
+void SetPlayerGotFirstFans(void)
+{
+    FAN_CLUB_SAVE1->state |= FAN_CLUB_FIRST_FANS_FLAG;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SCRIPT_TRY_GAIN_NEW_FAN_FROM_COUNTER)
+u8 Script_TryGainNewFanFromCounter(void)
+{
+    return TryGainNewFanFromCounter(gSpecialVar_0x8004);
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {

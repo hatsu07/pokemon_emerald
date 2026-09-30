@@ -451,8 +451,6 @@ add_field_specials_split_asm_object(
     field_specials_before_set_flag_in_var 1)
 add_field_specials_pc_box_split_asm_object(
     field_specials_after_set_flag_in_var 0)
-add_field_specials_pc_box_split_asm_object(
-    field_specials_after_pc_box_helpers 1)
 # END FIELD_SPECIALS_SPLIT_DIRECT_ASSEMBLY
 
 set(DATA_OBJECTS)

@@ -438,6 +438,118 @@ add_agbcc_module(FIELD_SPECIALS_IN_POKEMON_CENTER field_specials_in_pokemon_cent
 add_custom_target(field_specials_in_pokemon_center_candidate
     DEPENDS "${FIELD_SPECIALS_IN_POKEMON_CENTER_C_OBJECT}")
 
+add_agbcc_module(FIELD_SPECIALS_RESET_FAN_CLUB field_specials_reset_fan_club NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_RESET_FAN_CLUB
+    SYMBOL_SIZES ResetFanClub=32)
+add_custom_target(field_specials_reset_fan_club_candidate
+    DEPENDS "${FIELD_SPECIALS_RESET_FAN_CLUB_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_TRY_LOSE_FANS_FROM_PLAY_TIME_AFTER_LINK_BATTLE field_specials_try_lose_fans_from_play_time_after_link_battle NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_TRY_LOSE_FANS_FROM_PLAY_TIME_AFTER_LINK_BATTLE
+    SYMBOL_SIZES TryLoseFansFromPlayTimeAfterLinkBattle=48)
+add_custom_target(field_specials_try_lose_fans_from_play_time_after_link_battle_candidate
+    DEPENDS "${FIELD_SPECIALS_TRY_LOSE_FANS_FROM_PLAY_TIME_AFTER_LINK_BATTLE_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_UPDATE_TRAINER_FAN_CLUB_GAME_CLEAR field_specials_update_trainer_fan_club_game_clear NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_UPDATE_TRAINER_FAN_CLUB_GAME_CLEAR
+    SYMBOL_SIZES UpdateTrainerFanClubGameClear=124)
+add_custom_target(field_specials_update_trainer_fan_club_game_clear_candidate
+    DEPENDS "${FIELD_SPECIALS_UPDATE_TRAINER_FAN_CLUB_GAME_CLEAR_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_TRY_GAIN_NEW_FAN_FROM_COUNTER field_specials_try_gain_new_fan_from_counter NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_TRY_GAIN_NEW_FAN_FROM_COUNTER
+    SYMBOL_SIZES TryGainNewFanFromCounter=152)
+add_custom_target(field_specials_try_gain_new_fan_from_counter_candidate
+    DEPENDS "${FIELD_SPECIALS_TRY_GAIN_NEW_FAN_FROM_COUNTER_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_PLAYER_GAIN_RANDOM_TRAINER_FAN field_specials_player_gain_random_trainer_fan NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_PLAYER_GAIN_RANDOM_TRAINER_FAN
+    SYMBOL_SIZES PlayerGainRandomTrainerFan=140)
+add_custom_target(field_specials_player_gain_random_trainer_fan_candidate
+    DEPENDS "${FIELD_SPECIALS_PLAYER_GAIN_RANDOM_TRAINER_FAN_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_PLAYER_LOSE_RANDOM_TRAINER_FAN field_specials_player_lose_random_trainer_fan NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_PLAYER_LOSE_RANDOM_TRAINER_FAN
+    SYMBOL_SIZES PlayerLoseRandomTrainerFan=168)
+add_custom_target(field_specials_player_lose_random_trainer_fan_candidate
+    DEPENDS "${FIELD_SPECIALS_PLAYER_LOSE_RANDOM_TRAINER_FAN_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_GET_NUM_MOVED_LILYCOVE_FAN_CLUB_MEMBERS field_specials_get_num_moved_lilycove_fan_club_members NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_GET_NUM_MOVED_LILYCOVE_FAN_CLUB_MEMBERS
+    SYMBOL_SIZES GetNumMovedLilycoveFanClubMembers=64)
+add_custom_target(field_specials_get_num_moved_lilycove_fan_club_members_candidate
+    DEPENDS "${FIELD_SPECIALS_GET_NUM_MOVED_LILYCOVE_FAN_CLUB_MEMBERS_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_UPDATE_MOVED_LILYCOVE_FAN_CLUB_MEMBERS field_specials_update_moved_lilycove_fan_club_members NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_UPDATE_MOVED_LILYCOVE_FAN_CLUB_MEMBERS
+    SYMBOL_SIZES UpdateMovedLilycoveFanClubMembers=120)
+add_custom_target(field_specials_update_moved_lilycove_fan_club_members_candidate
+    DEPENDS "${FIELD_SPECIALS_UPDATE_MOVED_LILYCOVE_FAN_CLUB_MEMBERS_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_SHOULD_MOVE_LILYCOVE_FAN_CLUB_MEMBER field_specials_should_move_lilycove_fan_club_member NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SHOULD_MOVE_LILYCOVE_FAN_CLUB_MEMBER
+    SYMBOL_SIZES ShouldMoveLilycoveFanClubMember=36)
+add_custom_target(field_specials_should_move_lilycove_fan_club_member_candidate
+    DEPENDS "${FIELD_SPECIALS_SHOULD_MOVE_LILYCOVE_FAN_CLUB_MEMBER_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_SET_INITIAL_FANS_OF_PLAYER field_specials_set_initial_fans_of_player NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_INITIAL_FANS_OF_PLAYER
+    SYMBOL_SIZES SetInitialFansOfPlayer=48)
+add_custom_target(field_specials_set_initial_fans_of_player_candidate
+    DEPENDS "${FIELD_SPECIALS_SET_INITIAL_FANS_OF_PLAYER_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_BUFFER_STREAK_TRAINER_TEXT field_specials_buffer_streak_trainer_text NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_BUFFER_STREAK_TRAINER_TEXT
+    SYMBOL_SIZES BufferStreakTrainerText=124)
+add_custom_target(field_specials_buffer_streak_trainer_text_candidate
+    DEPENDS "${FIELD_SPECIALS_BUFFER_STREAK_TRAINER_TEXT_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_BUFFER_FAN_CLUB_TRAINER_NAME field_specials_buffer_fan_club_trainer_name NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_BUFFER_FAN_CLUB_TRAINER_NAME
+    SYMBOL_SIZES BufferFanClubTrainerName_=204)
+add_custom_target(field_specials_buffer_fan_club_trainer_name_candidate
+    DEPENDS "${FIELD_SPECIALS_BUFFER_FAN_CLUB_TRAINER_NAME_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_UPDATE_TRAINER_FANS_AFTER_LINK_BATTLE field_specials_update_trainer_fans_after_link_battle NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_UPDATE_TRAINER_FANS_AFTER_LINK_BATTLE
+    SYMBOL_SIZES UpdateTrainerFansAfterLinkBattle=52)
+add_custom_target(field_specials_update_trainer_fans_after_link_battle_candidate
+    DEPENDS "${FIELD_SPECIALS_UPDATE_TRAINER_FANS_AFTER_LINK_BATTLE_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_DID_PLAYER_GET_FIRST_FANS field_specials_did_player_get_first_fans NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_DID_PLAYER_GET_FIRST_FANS
+    SYMBOL_SIZES DidPlayerGetFirstFans=28)
+add_custom_target(field_specials_did_player_get_first_fans_candidate
+    DEPENDS "${FIELD_SPECIALS_DID_PLAYER_GET_FIRST_FANS_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_SET_PLAYER_GOT_FIRST_FANS field_specials_set_player_got_first_fans NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_PLAYER_GOT_FIRST_FANS
+    SYMBOL_SIZES SetPlayerGotFirstFans=28)
+add_custom_target(field_specials_set_player_got_first_fans_candidate
+    DEPENDS "${FIELD_SPECIALS_SET_PLAYER_GOT_FIRST_FANS_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_SCRIPT_TRY_GAIN_NEW_FAN_FROM_COUNTER field_specials_script_try_gain_new_fan_from_counter NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SCRIPT_TRY_GAIN_NEW_FAN_FROM_COUNTER
+    SYMBOL_SIZES Script_TryGainNewFanFromCounter=24)
+add_custom_target(field_specials_script_try_gain_new_fan_from_counter_candidate
+    DEPENDS "${FIELD_SPECIALS_SCRIPT_TRY_GAIN_NEW_FAN_FROM_COUNTER_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -561,7 +673,7 @@ endif()
 list(REMOVE_ITEM LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_specials_before_set_flag_in_var.o"
     "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o"
-    "${ASM_BUILD_DIR}/field_specials_after_pc_box_helpers.o")
+    )
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_SPECIALS_OBJECT_INDEX})
 list(INSERT LINK_ASM_OBJECTS
     ${FIELD_SPECIALS_OBJECT_INDEX}
@@ -623,7 +735,23 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_GET_BATTLE_PYRAMID_HINT_C_OBJECT}"
     "${FIELD_SPECIALS_RESET_HEAL_LOCATION_FROM_DEWFORD_C_OBJECT}"
     "${FIELD_SPECIALS_IN_POKEMON_CENTER_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_specials_after_pc_box_helpers.o")
+    "${FIELD_SPECIALS_RESET_FAN_CLUB_C_OBJECT}"
+    "${FIELD_SPECIALS_TRY_LOSE_FANS_FROM_PLAY_TIME_AFTER_LINK_BATTLE_C_OBJECT}"
+    "${FIELD_SPECIALS_UPDATE_TRAINER_FAN_CLUB_GAME_CLEAR_C_OBJECT}"
+    "${FIELD_SPECIALS_TRY_GAIN_NEW_FAN_FROM_COUNTER_C_OBJECT}"
+    "${FIELD_SPECIALS_PLAYER_GAIN_RANDOM_TRAINER_FAN_C_OBJECT}"
+    "${FIELD_SPECIALS_PLAYER_LOSE_RANDOM_TRAINER_FAN_C_OBJECT}"
+    "${FIELD_SPECIALS_GET_NUM_MOVED_LILYCOVE_FAN_CLUB_MEMBERS_C_OBJECT}"
+    "${FIELD_SPECIALS_UPDATE_MOVED_LILYCOVE_FAN_CLUB_MEMBERS_C_OBJECT}"
+    "${FIELD_SPECIALS_SHOULD_MOVE_LILYCOVE_FAN_CLUB_MEMBER_C_OBJECT}"
+    "${FIELD_SPECIALS_SET_INITIAL_FANS_OF_PLAYER_C_OBJECT}"
+    "${FIELD_SPECIALS_BUFFER_STREAK_TRAINER_TEXT_C_OBJECT}"
+    "${FIELD_SPECIALS_BUFFER_FAN_CLUB_TRAINER_NAME_C_OBJECT}"
+    "${FIELD_SPECIALS_UPDATE_TRAINER_FANS_AFTER_LINK_BATTLE_C_OBJECT}"
+    "${FIELD_SPECIALS_DID_PLAYER_GET_FIRST_FANS_C_OBJECT}"
+    "${FIELD_SPECIALS_SET_PLAYER_GOT_FIRST_FANS_C_OBJECT}"
+    "${FIELD_SPECIALS_SCRIPT_TRY_GAIN_NEW_FAN_FROM_COUNTER_C_OBJECT}"
+    )
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})
 # END MATCHING AGBCC ITEM QUANTITY BATCH285
