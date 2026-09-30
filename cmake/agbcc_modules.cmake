@@ -862,6 +862,102 @@ add_custom_target(field_specials_buffer_battle_tower_elevator_floors_candidate
     DEPENDS "${FIELD_SPECIALS_BUFFER_BATTLE_TOWER_ELEVATOR_FLOORS_C_OBJECT}"
 )
 
+add_agbcc_module(FIELD_SPECIALS_SHOW_SCROLLABLE_MULTICHOICE field_specials_show_scrollable_multichoice NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SHOW_SCROLLABLE_MULTICHOICE
+    SYMBOL_SIZES ShowScrollableMultichoice=436)
+add_custom_target(field_specials_show_scrollable_multichoice_candidate
+    DEPENDS "${FIELD_SPECIALS_SHOW_SCROLLABLE_MULTICHOICE_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_TASK_SHOW_SCROLLABLE_MULTICHOICE field_specials_task_show_scrollable_multichoice NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_TASK_SHOW_SCROLLABLE_MULTICHOICE
+    SYMBOL_SIZES Task_ShowScrollableMultichoice=284)
+add_custom_target(field_specials_task_show_scrollable_multichoice_candidate
+    DEPENDS "${FIELD_SPECIALS_TASK_SHOW_SCROLLABLE_MULTICHOICE_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_INIT_SCROLLABLE_MULTICHOICE field_specials_init_scrollable_multichoice NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_INIT_SCROLLABLE_MULTICHOICE
+    SYMBOL_SIZES InitScrollableMultichoice=64)
+add_custom_target(field_specials_init_scrollable_multichoice_candidate
+    DEPENDS "${FIELD_SPECIALS_INIT_SCROLLABLE_MULTICHOICE_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_MOVE_CURSOR field_specials_scrollable_multichoice_move_cursor NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_MOVE_CURSOR
+    SYMBOL_SIZES ScrollableMultichoice_MoveCursor=128)
+add_custom_target(field_specials_scrollable_multichoice_move_cursor_candidate
+    DEPENDS "${FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_MOVE_CURSOR_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_PROCESS_INPUT field_specials_scrollable_multichoice_process_input NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_PROCESS_INPUT
+    SYMBOL_SIZES ScrollableMultichoice_ProcessInput=132)
+add_custom_target(field_specials_scrollable_multichoice_process_input_candidate
+    DEPENDS "${FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_PROCESS_INPUT_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_CLOSE_SCROLLABLE_MULTICHOICE field_specials_close_scrollable_multichoice NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CLOSE_SCROLLABLE_MULTICHOICE
+    SYMBOL_SIZES CloseScrollableMultichoice=144)
+add_custom_target(field_specials_close_scrollable_multichoice_candidate
+    DEPENDS "${FIELD_SPECIALS_CLOSE_SCROLLABLE_MULTICHOICE_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_TASK_SCROLLABLE_MULTICHOICE_WAIT_RETURN_TO_LIST field_specials_task_scrollable_multichoice_wait_return_to_list NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_TASK_SCROLLABLE_MULTICHOICE_WAIT_RETURN_TO_LIST
+    SYMBOL_SIZES Task_ScrollableMultichoice_WaitReturnToList=48)
+add_custom_target(field_specials_task_scrollable_multichoice_wait_return_to_list_candidate
+    DEPENDS "${FIELD_SPECIALS_TASK_SCROLLABLE_MULTICHOICE_WAIT_RETURN_TO_LIST_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_TRY_RETURN_TO_LIST field_specials_scrollable_multichoice_try_return_to_list NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_TRY_RETURN_TO_LIST
+    SYMBOL_SIZES ScrollableMultichoice_TryReturnToList=52)
+add_custom_target(field_specials_scrollable_multichoice_try_return_to_list_candidate
+    DEPENDS "${FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_TRY_RETURN_TO_LIST_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_TASK_SCROLLABLE_MULTICHOICE_RETURN_TO_LIST field_specials_task_scrollable_multichoice_return_to_list NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_TASK_SCROLLABLE_MULTICHOICE_RETURN_TO_LIST
+    SYMBOL_SIZES Task_ScrollableMultichoice_ReturnToList=48)
+add_custom_target(field_specials_task_scrollable_multichoice_return_to_list_candidate
+    DEPENDS "${FIELD_SPECIALS_TASK_SCROLLABLE_MULTICHOICE_RETURN_TO_LIST_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_UPDATE_SCROLL_ARROWS field_specials_scrollable_multichoice_update_scroll_arrows NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_UPDATE_SCROLL_ARROWS
+    SYMBOL_SIZES ScrollableMultichoice_UpdateScrollArrows=164)
+add_custom_target(field_specials_scrollable_multichoice_update_scroll_arrows_candidate
+    DEPENDS "${FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_UPDATE_SCROLL_ARROWS_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_REMOVE_SCROLL_ARROWS field_specials_scrollable_multichoice_remove_scroll_arrows NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_REMOVE_SCROLL_ARROWS
+    SYMBOL_SIZES ScrollableMultichoice_RemoveScrollArrows=48)
+add_custom_target(field_specials_scrollable_multichoice_remove_scroll_arrows_candidate
+    DEPENDS "${FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_REMOVE_SCROLL_ARROWS_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_SHOW_GLASS_WORKSHOP_MENU field_specials_show_glass_workshop_menu NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SHOW_GLASS_WORKSHOP_MENU
+    SYMBOL_SIZES ShowGlassWorkshopMenu=4)
+add_custom_target(field_specials_show_glass_workshop_menu_candidate
+    DEPENDS "${FIELD_SPECIALS_SHOW_GLASS_WORKSHOP_MENU_C_OBJECT}"
+)
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -1065,6 +1161,18 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_UPDATE_FRONTIER_MANIAC_C_OBJECT}"
     "${FIELD_SPECIALS_SHOW_FRONTIER_MANIAC_MESSAGE_C_OBJECT}"
     "${FIELD_SPECIALS_BUFFER_BATTLE_TOWER_ELEVATOR_FLOORS_C_OBJECT}"
+    "${FIELD_SPECIALS_SHOW_SCROLLABLE_MULTICHOICE_C_OBJECT}"
+    "${FIELD_SPECIALS_TASK_SHOW_SCROLLABLE_MULTICHOICE_C_OBJECT}"
+    "${FIELD_SPECIALS_INIT_SCROLLABLE_MULTICHOICE_C_OBJECT}"
+    "${FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_MOVE_CURSOR_C_OBJECT}"
+    "${FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_PROCESS_INPUT_C_OBJECT}"
+    "${FIELD_SPECIALS_CLOSE_SCROLLABLE_MULTICHOICE_C_OBJECT}"
+    "${FIELD_SPECIALS_TASK_SCROLLABLE_MULTICHOICE_WAIT_RETURN_TO_LIST_C_OBJECT}"
+    "${FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_TRY_RETURN_TO_LIST_C_OBJECT}"
+    "${FIELD_SPECIALS_TASK_SCROLLABLE_MULTICHOICE_RETURN_TO_LIST_C_OBJECT}"
+    "${FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_UPDATE_SCROLL_ARROWS_C_OBJECT}"
+    "${FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_REMOVE_SCROLL_ARROWS_C_OBJECT}"
+    "${FIELD_SPECIALS_SHOW_GLASS_WORKSHOP_MENU_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o"
     "${FIELD_SPECIALS_SET_PC_BOX_TO_SEND_MON_C_OBJECT}"
     "${FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON_C_OBJECT}"

@@ -2332,6 +2332,530 @@ void BufferBattleTowerElevatorFloors(void)
     gSpecialVar_0x8006 = 12;
 }
 #endif
+
+struct ListMenu;
+struct ListMenuItem
+{
+    const u8 *name;
+    s32 id;
+};
+
+struct ListMenuTemplate
+{
+    const struct ListMenuItem *items;
+    void (*moveCursorFunc)(s32 itemIndex, bool8 onInit, struct ListMenu *list);
+    void (*itemPrintFunc)(u8 windowId, u32 itemId, u8 y);
+    u16 totalItems;
+    u16 maxShowed;
+    u8 windowId;
+    u8 header_X;
+    u8 item_X;
+    u8 cursor_X;
+    u8 upText_Y : 4;
+    u8 cursorPal : 4;
+    u8 fillValue : 4;
+    u8 cursorShadowPal : 4;
+    u8 lettersSpacing : 3;
+    u8 itemVerticalPadding : 3;
+    u8 scrollMultiple : 2;
+    u8 fontId : 6;
+    u8 cursorKind : 2;
+};
+
+struct ScrollArrowsTemplate
+{
+    u8 firstArrowType;
+    u8 firstX;
+    u8 firstY;
+    u8 secondArrowType;
+    u8 secondX;
+    u8 secondY;
+    u16 fullyUpThreshold;
+    u16 fullyDownThreshold;
+    u16 tileTag;
+    u16 palTag;
+    u8 palNum;
+};
+
+extern u8 ListMenuInit(struct ListMenuTemplate *listMenuTemplate, u16 scrollOffset, u16 selectedRow);
+extern s32 ListMenu_ProcessInput(u8 listTaskId);
+extern void DestroyListMenuTask(u8 listTaskId, u16 *scrollOffset, u16 *selectedRow);
+extern void ListMenuGetCurrentItemArrayId(u8 listTaskId, u16 *arrayId);
+extern void ListMenuGetScrollAndRow(u8 listTaskId, u16 *scrollOffset, u16 *selectedRow);
+extern u8 AddScrollIndicatorArrowPair(const struct ScrollArrowsTemplate *arrowInfo, u16 *scrollOffset);
+extern void RemoveScrollIndicatorArrowPair(u8 taskId);
+
+extern struct WindowTemplate CreateWindowTemplate(
+    u8 bg, u8 left, u8 top, u8 width, u8 height, u8 paletteNum, u16 baseBlock);
+extern void *AllocZeroed(u32 size);
+extern void Free(void *pointer);
+extern u8 FindTaskIdByFunc(TaskFunc func);
+
+extern void ScriptContext2_Enable(void);
+extern void EnableBothScriptContexts(void);
+extern void ScheduleBgCopyTilemapToVram(u8 bg);
+extern void SetStandardWindowBorderStyle(u8 windowId, bool8 copyToVram);
+extern void ClearStdWindowAndFrameToTransparent(u8 windowId, bool8 copyToVram);
+
+extern void FillFrontierExchangeCornerWindowAndItemIcon(u16 menu, u16 selection);
+extern void HideFrontierExchangeCornerItemIcon(u16 menu, u16 selection);
+extern void ShowBattleFrontierTutorWindow(u8 menu, u16 selection);
+extern void ShowBattleFrontierTutorMoveDescription(u8 menu, u16 selection);
+
+void Task_ShowScrollableMultichoice(u8 taskId);
+void InitScrollableMultichoice(void);
+void ScrollableMultichoice_MoveCursor(s32 itemIndex, bool8 onInit, struct ListMenu *list);
+void ScrollableMultichoice_ProcessInput(u8 taskId);
+void CloseScrollableMultichoice(u8 taskId);
+void Task_ScrollableMultichoice_WaitReturnToList(u8 taskId);
+void Task_ScrollableMultichoice_ReturnToList(u8 taskId);
+void ScrollableMultichoice_UpdateScrollArrows(u8 taskId);
+void ScrollableMultichoice_RemoveScrollArrows(u8 taskId);
+
+extern struct ListMenuItem *sScrollableMultichoice_ListMenuItem;
+extern u16 sScrollableMultichoice_ScrollOffset;
+extern u16 sFrontierExchangeCorner_NeverRead;
+extern u8 sScrollableMultichoice_ItemSpriteId;
+extern const u8 *const sScrollableMultichoiceOptions[][16];
+extern const struct ScrollArrowsTemplate sScrollableMultichoice_ScrollArrowsTemplate;
+
+extern struct ListMenuTemplate FieldSpecialsScrollableListMenuTemplate
+    __asm__("sSaveAndFrontendWork1");
+
+#define FS_T_MAX_ITEMS_ON_SCREEN data[0]
+#define FS_T_NUM_ITEMS data[1]
+#define FS_T_LEFT data[2]
+#define FS_T_TOP data[3]
+#define FS_T_WIDTH data[4]
+#define FS_T_HEIGHT data[5]
+#define FS_T_KEEP_OPEN_AFTER_SELECT data[6]
+#define FS_T_SCROLL_OFFSET data[7]
+#define FS_T_SELECTED_ROW data[8]
+#define FS_T_SCROLL_MULTI_ID data[11]
+#define FS_T_SCROLL_ARROW_ID data[12]
+#define FS_T_WINDOW_ID data[13]
+#define FS_T_LIST_TASK_ID data[14]
+#define FS_T_TASK_ID data[15]
+
+#define FS_SCROLL_MULTI_MAX_ON_SCREEN 6
+#define FS_MULTI_B_PRESSED 0x7F
+#define FS_MAX_SPRITES 64
+#define FS_LIST_NOTHING_CHOSEN (-1)
+#define FS_LIST_CANCEL (-2)
+#define FS_SE_SELECT 5
+#define FS_COPYWIN_GFX 2
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_SCROLLABLE_MULTICHOICE)
+void ShowScrollableMultichoice(void)
+{
+    u8 taskId = CreateTask(Task_ShowScrollableMultichoice, 8);
+    struct Task *task = &gTasks[taskId];
+
+    task->FS_T_SCROLL_MULTI_ID = gSpecialVar_0x8004;
+
+    switch (gSpecialVar_0x8004)
+    {
+    case 0:
+        task->FS_T_MAX_ITEMS_ON_SCREEN = 1;
+        task->FS_T_NUM_ITEMS = 1;
+        task->FS_T_LEFT = 1;
+        task->FS_T_TOP = 1;
+        task->FS_T_WIDTH = 1;
+        task->FS_T_HEIGHT = 1;
+        task->FS_T_KEEP_OPEN_AFTER_SELECT = FALSE;
+        task->FS_T_TASK_ID = taskId;
+        break;
+    case 1:
+        task->FS_T_MAX_ITEMS_ON_SCREEN = FS_SCROLL_MULTI_MAX_ON_SCREEN - 1;
+        task->FS_T_NUM_ITEMS = 8;
+        task->FS_T_LEFT = 1;
+        task->FS_T_TOP = 1;
+        task->FS_T_WIDTH = 9;
+        task->FS_T_HEIGHT = 10;
+        task->FS_T_KEEP_OPEN_AFTER_SELECT = FALSE;
+        task->FS_T_TASK_ID = taskId;
+        break;
+    case 2:
+        task->FS_T_MAX_ITEMS_ON_SCREEN = FS_SCROLL_MULTI_MAX_ON_SCREEN;
+        task->FS_T_NUM_ITEMS = 12;
+        task->FS_T_LEFT = 1;
+        task->FS_T_TOP = 1;
+        task->FS_T_WIDTH = 7;
+        task->FS_T_HEIGHT = 12;
+        task->FS_T_KEEP_OPEN_AFTER_SELECT = FALSE;
+        task->FS_T_TASK_ID = taskId;
+        break;
+    case 3:
+        task->FS_T_MAX_ITEMS_ON_SCREEN = FS_SCROLL_MULTI_MAX_ON_SCREEN;
+        task->FS_T_NUM_ITEMS = 11;
+        task->FS_T_LEFT = 14;
+        task->FS_T_TOP = 1;
+        task->FS_T_WIDTH = 15;
+        task->FS_T_HEIGHT = 12;
+        task->FS_T_KEEP_OPEN_AFTER_SELECT = FALSE;
+        task->FS_T_TASK_ID = taskId;
+        break;
+    case 4:
+        task->FS_T_MAX_ITEMS_ON_SCREEN = FS_SCROLL_MULTI_MAX_ON_SCREEN;
+        task->FS_T_NUM_ITEMS = 6;
+        task->FS_T_LEFT = 14;
+        task->FS_T_TOP = 1;
+        task->FS_T_WIDTH = 15;
+        task->FS_T_HEIGHT = 12;
+        task->FS_T_KEEP_OPEN_AFTER_SELECT = FALSE;
+        task->FS_T_TASK_ID = taskId;
+        break;
+    case 5:
+        task->FS_T_MAX_ITEMS_ON_SCREEN = FS_SCROLL_MULTI_MAX_ON_SCREEN;
+        task->FS_T_NUM_ITEMS = 7;
+        task->FS_T_LEFT = 14;
+        task->FS_T_TOP = 1;
+        task->FS_T_WIDTH = 15;
+        task->FS_T_HEIGHT = 12;
+        task->FS_T_KEEP_OPEN_AFTER_SELECT = FALSE;
+        task->FS_T_TASK_ID = taskId;
+        break;
+    case 6:
+        task->FS_T_MAX_ITEMS_ON_SCREEN = FS_SCROLL_MULTI_MAX_ON_SCREEN;
+        task->FS_T_NUM_ITEMS = 10;
+        task->FS_T_LEFT = 14;
+        task->FS_T_TOP = 1;
+        task->FS_T_WIDTH = 15;
+        task->FS_T_HEIGHT = 12;
+        task->FS_T_KEEP_OPEN_AFTER_SELECT = FALSE;
+        task->FS_T_TASK_ID = taskId;
+        break;
+    case 7:
+        task->FS_T_MAX_ITEMS_ON_SCREEN = FS_SCROLL_MULTI_MAX_ON_SCREEN;
+        task->FS_T_NUM_ITEMS = 12;
+        task->FS_T_LEFT = 15;
+        task->FS_T_TOP = 1;
+        task->FS_T_WIDTH = 14;
+        task->FS_T_HEIGHT = 12;
+        task->FS_T_KEEP_OPEN_AFTER_SELECT = FALSE;
+        task->FS_T_TASK_ID = taskId;
+        break;
+    case 8:
+        task->FS_T_MAX_ITEMS_ON_SCREEN = FS_SCROLL_MULTI_MAX_ON_SCREEN;
+        task->FS_T_NUM_ITEMS = 10;
+        task->FS_T_LEFT = 17;
+        task->FS_T_TOP = 1;
+        task->FS_T_WIDTH = 11;
+        task->FS_T_HEIGHT = 12;
+        task->FS_T_KEEP_OPEN_AFTER_SELECT = FALSE;
+        task->FS_T_TASK_ID = taskId;
+        break;
+    case 9:
+    case 10:
+        task->FS_T_MAX_ITEMS_ON_SCREEN = FS_SCROLL_MULTI_MAX_ON_SCREEN;
+        task->FS_T_NUM_ITEMS = 11;
+        task->FS_T_LEFT = 15;
+        task->FS_T_TOP = 1;
+        task->FS_T_WIDTH = 14;
+        task->FS_T_HEIGHT = 12;
+        task->FS_T_KEEP_OPEN_AFTER_SELECT = FALSE;
+        task->FS_T_TASK_ID = taskId;
+        break;
+    case 11:
+        task->FS_T_MAX_ITEMS_ON_SCREEN = FS_SCROLL_MULTI_MAX_ON_SCREEN;
+        task->FS_T_NUM_ITEMS = 7;
+        task->FS_T_LEFT = 19;
+        task->FS_T_TOP = 1;
+        task->FS_T_WIDTH = 10;
+        task->FS_T_HEIGHT = 12;
+        task->FS_T_KEEP_OPEN_AFTER_SELECT = FALSE;
+        task->FS_T_TASK_ID = taskId;
+        break;
+    case 12:
+        task->FS_T_MAX_ITEMS_ON_SCREEN = FS_SCROLL_MULTI_MAX_ON_SCREEN;
+        task->FS_T_NUM_ITEMS = 7;
+        task->FS_T_LEFT = 17;
+        task->FS_T_TOP = 1;
+        task->FS_T_WIDTH = 12;
+        task->FS_T_HEIGHT = 12;
+        task->FS_T_KEEP_OPEN_AFTER_SELECT = FALSE;
+        task->FS_T_TASK_ID = taskId;
+        break;
+    default:
+        gSpecialVar_Result = FS_MULTI_B_PRESSED;
+        DestroyTask(taskId);
+        break;
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_SHOW_SCROLLABLE_MULTICHOICE)
+void Task_ShowScrollableMultichoice(u8 taskId)
+{
+    u8 i;
+    u32 word0;
+    u32 word1;
+    struct WindowTemplate returnedTemplate;
+    struct WindowTemplate template;
+    struct Task *task = &gTasks[taskId];
+
+    ScriptContext2_Enable();
+    sScrollableMultichoice_ScrollOffset = 0;
+    sScrollableMultichoice_ItemSpriteId = FS_MAX_SPRITES;
+    FillFrontierExchangeCornerWindowAndItemIcon(task->FS_T_SCROLL_MULTI_ID, 0);
+    ShowBattleFrontierTutorWindow(task->FS_T_SCROLL_MULTI_ID, 0);
+
+    returnedTemplate = CreateWindowTemplate(
+        0,
+        task->FS_T_LEFT,
+        task->FS_T_TOP,
+        task->FS_T_WIDTH,
+        task->FS_T_HEIGHT,
+        0xF,
+        0x5C);
+    word0 = ((u32 *)&returnedTemplate)[0];
+    word1 = ((u32 *)&returnedTemplate)[1];
+    ((u32 *)&template)[0] = word0;
+    ((u32 *)&template)[1] = word1;
+    task->FS_T_WINDOW_ID = AddWindow(&template);
+    SetStandardWindowBorderStyle(task->FS_T_WINDOW_ID, FALSE);
+
+    sScrollableMultichoice_ListMenuItem =
+        AllocZeroed(task->FS_T_NUM_ITEMS * sizeof(struct ListMenuItem));
+    sFrontierExchangeCorner_NeverRead = 0;
+    InitScrollableMultichoice();
+
+    for (i = 0; i < task->FS_T_NUM_ITEMS; i++)
+    {
+        sScrollableMultichoice_ListMenuItem[i].name =
+            sScrollableMultichoiceOptions[gSpecialVar_0x8004][i];
+        sScrollableMultichoice_ListMenuItem[i].id = i;
+    }
+
+    FieldSpecialsScrollableListMenuTemplate.totalItems = task->FS_T_NUM_ITEMS;
+    FieldSpecialsScrollableListMenuTemplate.maxShowed = task->FS_T_MAX_ITEMS_ON_SCREEN;
+    FieldSpecialsScrollableListMenuTemplate.windowId = task->FS_T_WINDOW_ID;
+
+    ScrollableMultichoice_UpdateScrollArrows(taskId);
+    task->FS_T_LIST_TASK_ID = ListMenuInit(
+        &FieldSpecialsScrollableListMenuTemplate,
+        task->FS_T_SCROLL_OFFSET,
+        task->FS_T_SELECTED_ROW);
+    ScheduleBgCopyTilemapToVram(0);
+    gTasks[taskId].func = ScrollableMultichoice_ProcessInput;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_INIT_SCROLLABLE_MULTICHOICE)
+void InitScrollableMultichoice(void)
+{
+    FieldSpecialsScrollableListMenuTemplate.items =
+        sScrollableMultichoice_ListMenuItem;
+    FieldSpecialsScrollableListMenuTemplate.moveCursorFunc =
+        ScrollableMultichoice_MoveCursor;
+    FieldSpecialsScrollableListMenuTemplate.itemPrintFunc = NULL;
+    FieldSpecialsScrollableListMenuTemplate.totalItems = 1;
+    FieldSpecialsScrollableListMenuTemplate.maxShowed = 1;
+    FieldSpecialsScrollableListMenuTemplate.windowId = 0;
+    FieldSpecialsScrollableListMenuTemplate.header_X = 0;
+    FieldSpecialsScrollableListMenuTemplate.item_X = 8;
+    FieldSpecialsScrollableListMenuTemplate.cursor_X = 0;
+    FieldSpecialsScrollableListMenuTemplate.upText_Y = 0;
+    FieldSpecialsScrollableListMenuTemplate.cursorPal = 2;
+    FieldSpecialsScrollableListMenuTemplate.fillValue = 1;
+    FieldSpecialsScrollableListMenuTemplate.cursorShadowPal = 3;
+    FieldSpecialsScrollableListMenuTemplate.lettersSpacing = 0;
+    FieldSpecialsScrollableListMenuTemplate.itemVerticalPadding = 0;
+    FieldSpecialsScrollableListMenuTemplate.scrollMultiple = 0;
+    FieldSpecialsScrollableListMenuTemplate.fontId = 1;
+    FieldSpecialsScrollableListMenuTemplate.cursorKind = 0;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_MOVE_CURSOR)
+void ScrollableMultichoice_MoveCursor(
+    s32 itemIndex, bool8 onInit, struct ListMenu *list)
+{
+    u8 taskId;
+    u16 selection;
+
+    PlaySE(FS_SE_SELECT);
+    taskId = FindTaskIdByFunc(ScrollableMultichoice_ProcessInput);
+    if (taskId != TASK_NONE)
+    {
+        struct Task *task = &gTasks[taskId];
+
+        ListMenuGetScrollAndRow(
+            task->FS_T_LIST_TASK_ID, &selection, NULL);
+        sScrollableMultichoice_ScrollOffset = selection;
+        ListMenuGetCurrentItemArrayId(
+            task->FS_T_LIST_TASK_ID, &selection);
+        HideFrontierExchangeCornerItemIcon(
+            task->FS_T_SCROLL_MULTI_ID,
+            sFrontierExchangeCorner_NeverRead);
+        FillFrontierExchangeCornerWindowAndItemIcon(
+            task->FS_T_SCROLL_MULTI_ID, selection);
+        ShowBattleFrontierTutorMoveDescription(
+            task->FS_T_SCROLL_MULTI_ID, selection);
+        sFrontierExchangeCorner_NeverRead = selection;
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_PROCESS_INPUT)
+void ScrollableMultichoice_ProcessInput(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    s32 input = ListMenu_ProcessInput(task->FS_T_LIST_TASK_ID);
+
+    switch (input)
+    {
+    case FS_LIST_NOTHING_CHOSEN:
+        break;
+    case FS_LIST_CANCEL:
+        gSpecialVar_Result = FS_MULTI_B_PRESSED;
+        PlaySE(FS_SE_SELECT);
+        CloseScrollableMultichoice(taskId);
+        break;
+    default:
+        gSpecialVar_Result = input;
+        PlaySE(FS_SE_SELECT);
+        if (!task->FS_T_KEEP_OPEN_AFTER_SELECT)
+        {
+            CloseScrollableMultichoice(taskId);
+        }
+        else if (input == task->FS_T_NUM_ITEMS - 1)
+        {
+            CloseScrollableMultichoice(taskId);
+        }
+        else
+        {
+            ScrollableMultichoice_RemoveScrollArrows(taskId);
+            task->func = Task_ScrollableMultichoice_WaitReturnToList;
+            EnableBothScriptContexts();
+        }
+        break;
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CLOSE_SCROLLABLE_MULTICHOICE)
+void CloseScrollableMultichoice(u8 taskId)
+{
+    u16 selection;
+    struct Task *task = &gTasks[taskId];
+
+    ListMenuGetCurrentItemArrayId(
+        task->FS_T_LIST_TASK_ID, &selection);
+    HideFrontierExchangeCornerItemIcon(
+        task->FS_T_SCROLL_MULTI_ID, selection);
+    ScrollableMultichoice_RemoveScrollArrows(taskId);
+    DestroyListMenuTask(task->FS_T_LIST_TASK_ID, NULL, NULL);
+    Free(sScrollableMultichoice_ListMenuItem);
+    ClearStdWindowAndFrameToTransparent(
+        task->FS_T_WINDOW_ID, TRUE);
+    FillWindowPixelBuffer(task->FS_T_WINDOW_ID, 0);
+    CopyWindowToVram(task->FS_T_WINDOW_ID, FS_COPYWIN_GFX);
+    RemoveWindow(task->FS_T_WINDOW_ID);
+    DestroyTask(taskId);
+    EnableBothScriptContexts();
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_SCROLLABLE_MULTICHOICE_WAIT_RETURN_TO_LIST)
+void Task_ScrollableMultichoice_WaitReturnToList(u8 taskId)
+{
+    switch (gTasks[taskId].FS_T_KEEP_OPEN_AFTER_SELECT)
+    {
+    case 1:
+    default:
+        break;
+    case 2:
+        gTasks[taskId].FS_T_KEEP_OPEN_AFTER_SELECT = 1;
+        gTasks[taskId].func = Task_ScrollableMultichoice_ReturnToList;
+        break;
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_TRY_RETURN_TO_LIST)
+void ScrollableMultichoice_TryReturnToList(void)
+{
+    u8 taskId =
+        FindTaskIdByFunc(Task_ScrollableMultichoice_WaitReturnToList);
+
+    if (taskId == TASK_NONE)
+        EnableBothScriptContexts();
+    else
+        gTasks[taskId].FS_T_KEEP_OPEN_AFTER_SELECT++;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_SCROLLABLE_MULTICHOICE_RETURN_TO_LIST)
+void Task_ScrollableMultichoice_ReturnToList(u8 taskId)
+{
+    ScriptContext2_Enable();
+    ScrollableMultichoice_UpdateScrollArrows(taskId);
+    gTasks[taskId].func = ScrollableMultichoice_ProcessInput;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_UPDATE_SCROLL_ARROWS)
+void ScrollableMultichoice_UpdateScrollArrows(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    struct ScrollArrowsTemplate template =
+        sScrollableMultichoice_ScrollArrowsTemplate;
+
+    if (task->FS_T_MAX_ITEMS_ON_SCREEN != task->FS_T_NUM_ITEMS)
+    {
+        template.firstX =
+            (task->FS_T_WIDTH / 2) * 8
+            + 12
+            + (task->FS_T_LEFT - 1) * 8;
+        template.firstY = 8;
+        template.secondX =
+            (task->FS_T_WIDTH / 2) * 8
+            + 12
+            + (task->FS_T_LEFT - 1) * 8;
+        template.secondY = task->FS_T_HEIGHT * 8 + 10;
+        template.fullyUpThreshold = 0;
+        template.fullyDownThreshold =
+            task->FS_T_NUM_ITEMS - task->FS_T_MAX_ITEMS_ON_SCREEN;
+        task->FS_T_SCROLL_ARROW_ID =
+            AddScrollIndicatorArrowPair(
+                &template,
+                &sScrollableMultichoice_ScrollOffset);
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_REMOVE_SCROLL_ARROWS)
+void ScrollableMultichoice_RemoveScrollArrows(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    if (task->FS_T_MAX_ITEMS_ON_SCREEN != task->FS_T_NUM_ITEMS)
+        RemoveScrollIndicatorArrowPair(task->FS_T_SCROLL_ARROW_ID);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_GLASS_WORKSHOP_MENU)
+void ShowGlassWorkshopMenu(void)
+{
+}
+#endif
+
+#undef FS_T_MAX_ITEMS_ON_SCREEN
+#undef FS_T_NUM_ITEMS
+#undef FS_T_LEFT
+#undef FS_T_TOP
+#undef FS_T_WIDTH
+#undef FS_T_HEIGHT
+#undef FS_T_KEEP_OPEN_AFTER_SELECT
+#undef FS_T_SCROLL_OFFSET
+#undef FS_T_SELECTED_ROW
+#undef FS_T_SCROLL_MULTI_ID
+#undef FS_T_SCROLL_ARROW_ID
+#undef FS_T_WINDOW_ID
+#undef FS_T_LIST_TASK_ID
+#undef FS_T_TASK_ID
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
