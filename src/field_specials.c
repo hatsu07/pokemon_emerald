@@ -1359,6 +1359,223 @@ u8 Special_AreLeadMonEVsMaxedOut(void)
 }
 #endif
 
+
+void CreateMon(struct PokemonCompat *mon, u16 species, u8 level, u8 fixedIV,
+               u8 hasFixedPersonality, u32 fixedPersonality,
+               u8 otIdType, u32 fixedOtId);
+u16 GetStarterPokemon(u16 starterId);
+u8 CalculatePlayerPartyCount(void);
+u8 CheckFreePokemonStorageSpace(void);
+u8 CheckPartyPokerus(struct PokemonCompat *party, u8 selection);
+void SetCameraPanningCallback(void (*callback)(void));
+void SetCameraPanning(s16 x, s16 y);
+void InstallCameraPanAheadCallback(void);
+u8 GetLastUsedWarpMapType(void);
+u8 IsMapTypeOutdoors(u8 mapType);
+void SetSav1Weather(u8 weather);
+void Task_ShakeCamera(u8 taskId);
+void StopCameraShake(u8 taskId);
+extern u16 gSpecialVar_0x8006;
+extern u16 gSpecialVar_0x8007;
+
+struct FieldSpecialsCurrentMapCompat
+{
+    u8 filler[4];
+    u16 currentMap;
+};
+
+#define FIELD_SPECIALS_CURRENT_MAP_SAVE1 \
+    ((struct FieldSpecialsCurrentMapCompat *)gSaveBlock1Ptr)
+
+#define FLAG_RUSTURF_TUNNEL_OPENED_JP 0x00C7
+#define FLAG_HIDE_RUSTURF_TUNNEL_ROCK_1_JP 0x03A3
+#define FLAG_HIDE_RUSTURF_TUNNEL_ROCK_2_JP 0x03A4
+#define VAR_RUSTURF_TUNNEL_STATE_JP 0x409A
+#define MAP_RUSTURF_TUNNEL_PACKED_JP 0x0418
+#define FLAG_SYS_SHOAL_ITEM_JP 0x08BF
+#define SPECIES_ZIGZAGOON_JP 0x0120
+#define USE_RANDOM_IVS_JP 0x20
+#define MON_DATA_ABILITY_NUM_JP 0x2E
+#define MON_DATA_MOVE1_JP 0x0D
+#define MON_DATA_MOVE2_JP 0x0E
+#define MON_DATA_MOVE3_JP 0x0F
+#define MON_DATA_MOVE4_JP 0x10
+#define MOVE_TACKLE_JP 0x21
+#define VAR_STARTER_MON_JP 0x4023
+#define MON_DATA_SPECIES_OR_EGG_JP 0x41
+#define SPECIES_EGG_JP 0x019C
+#define POKERUS_PARTY_MASK_JP 0x3F
+#define SE_M_STRENGTH_JP 0xD6
+#define FLAG_HIDDEN_ITEM_ROUTE_116_BLACK_GLASSES_JP 0x0254
+#define WEATHER_ROUTE119_CYCLE_JP 0x14
+#define WEATHER_ROUTE123_CYCLE_JP 0x15
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TRY_UPDATE_RUSTURF_TUNNEL_STATE)
+u8 TryUpdateRusturfTunnelState(void)
+{
+    if (!FlagGet(FLAG_RUSTURF_TUNNEL_OPENED_JP)
+        && FIELD_SPECIALS_CURRENT_MAP_SAVE1->currentMap == MAP_RUSTURF_TUNNEL_PACKED_JP)
+    {
+        if (FlagGet(FLAG_HIDE_RUSTURF_TUNNEL_ROCK_1_JP))
+        {
+            VarSet(VAR_RUSTURF_TUNNEL_STATE_JP, 4);
+            return TRUE;
+        }
+        else if (FlagGet(FLAG_HIDE_RUSTURF_TUNNEL_ROCK_2_JP))
+        {
+            VarSet(VAR_RUSTURF_TUNNEL_STATE_JP, 5);
+            return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_SHOAL_ITEM_FLAG)
+void SetShoalItemFlag(u16 unused)
+{
+    FlagSet(FLAG_SYS_SHOAL_ITEM_JP);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_PUT_ZIGZAGOON_IN_PLAYER_PARTY)
+void PutZigzagoonInPlayerParty(void)
+{
+    u16 monData;
+
+    CreateMon(&gPlayerParty[0], SPECIES_ZIGZAGOON_JP, 7, USE_RANDOM_IVS_JP,
+              FALSE, 0, 0, 0);
+    monData = TRUE;
+    SetMonData(&gPlayerParty[0], MON_DATA_ABILITY_NUM_JP, &monData);
+    monData = MOVE_TACKLE_JP;
+    SetMonData(&gPlayerParty[0], MON_DATA_MOVE1_JP, &monData);
+    monData = 0;
+    SetMonData(&gPlayerParty[0], MON_DATA_MOVE2_JP, &monData);
+    SetMonData(&gPlayerParty[0], MON_DATA_MOVE3_JP, &monData);
+    SetMonData(&gPlayerParty[0], MON_DATA_MOVE4_JP, &monData);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_IS_STARTER_IN_PARTY)
+u8 IsStarterInParty(void)
+{
+    u8 i;
+    u16 starter = GetStarterPokemon(VarGet(VAR_STARTER_MON_JP));
+    u8 partyCount = CalculatePlayerPartyCount();
+
+    for (i = 0; i < partyCount; i++)
+    {
+        if (GetMonDataWithExtraArg(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG_JP, 0) == starter)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SCRIPT_CHECK_FREE_POKEMON_STORAGE_SPACE)
+u8 ScriptCheckFreePokemonStorageSpace(void)
+{
+    return CheckFreePokemonStorageSpace();
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_IS_POKERUS_IN_PARTY)
+u8 IsPokerusInParty(void)
+{
+    if (!CheckPartyPokerus(gPlayerParty, POKERUS_PARTY_MASK_JP))
+        return FALSE;
+
+    return TRUE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHAKE_CAMERA)
+void ShakeCamera(void)
+{
+    u8 taskId = CreateTask(Task_ShakeCamera, 9);
+
+    gTasks[taskId].data[0] = gSpecialVar_0x8005;
+    gTasks[taskId].data[1] = 0;
+    gTasks[taskId].data[2] = gSpecialVar_0x8006;
+    gTasks[taskId].data[3] = gSpecialVar_0x8007;
+    gTasks[taskId].data[4] = gSpecialVar_0x8004;
+    SetCameraPanningCallback(0);
+    PlaySE(SE_M_STRENGTH_JP);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_SHAKE_CAMERA)
+void Task_ShakeCamera(u8 taskId)
+{
+    s16 *data = sTaskWork1[taskId];
+
+    data[1]++;
+    if (data[1] % data[3] == 0)
+    {
+        data[1] = 0;
+        data[2]--;
+        data[0] = -data[0];
+        data[4] = -data[4];
+        SetCameraPanning(data[0], data[4]);
+        if (data[2] == 0)
+        {
+            StopCameraShake(taskId);
+            InstallCameraPanAheadCallback();
+        }
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_STOP_CAMERA_SHAKE)
+void StopCameraShake(u8 taskId)
+{
+    DestroyTask(taskId);
+    EnableBothScriptContexts();
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_FOUND_BLACK_GLASSES)
+u8 FoundBlackGlasses(void)
+{
+    return FlagGet(FLAG_HIDDEN_ITEM_ROUTE_116_BLACK_GLASSES_JP);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_ROUTE119_WEATHER)
+void SetRoute119Weather(void)
+{
+    if (IsMapTypeOutdoors(GetLastUsedWarpMapType()) != TRUE)
+        SetSav1Weather(WEATHER_ROUTE119_CYCLE_JP);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_ROUTE123_WEATHER)
+void SetRoute123Weather(void)
+{
+    if (IsMapTypeOutdoors(GetLastUsedWarpMapType()) != TRUE)
+        SetSav1Weather(WEATHER_ROUTE123_CYCLE_JP);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_LEAD_MON_INDEX)
+u8 GetLeadMonIndex(void)
+{
+    u8 i;
+    u8 partyCount = CalculatePlayerPartyCount();
+
+    for (i = 0; i < partyCount; i++)
+    {
+        if (GetMonDataWithExtraArg(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG_JP, 0) != SPECIES_EGG_JP
+         && GetMonDataWithExtraArg(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG_JP, 0) != 0)
+            return i;
+    }
+
+    return 0;
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {

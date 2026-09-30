@@ -571,6 +571,97 @@ add_agbcc_module(FIELD_SPECIALS_ARE_LEAD_MON_EVS_MAXED_OUT field_specials_are_le
 add_custom_target(field_specials_are_lead_mon_evs_maxed_out_candidate
     DEPENDS "${FIELD_SPECIALS_ARE_LEAD_MON_EVS_MAXED_OUT_C_OBJECT}")
 
+add_agbcc_module(FIELD_SPECIALS_TRY_UPDATE_RUSTURF_TUNNEL_STATE field_specials_try_update_rusturf_tunnel_state NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_TRY_UPDATE_RUSTURF_TUNNEL_STATE
+    SYMBOL_SIZES TryUpdateRusturfTunnelState=96)
+add_custom_target(field_specials_try_update_rusturf_tunnel_state_candidate
+    DEPENDS "${FIELD_SPECIALS_TRY_UPDATE_RUSTURF_TUNNEL_STATE_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_SET_SHOAL_ITEM_FLAG field_specials_set_shoal_item_flag NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_SHOAL_ITEM_FLAG
+    SYMBOL_SIZES SetShoalItemFlag=16)
+add_custom_target(field_specials_set_shoal_item_flag_candidate
+    DEPENDS "${FIELD_SPECIALS_SET_SHOAL_ITEM_FLAG_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_PUT_ZIGZAGOON_IN_PLAYER_PARTY field_specials_put_zigzagoon_in_player_party NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_PUT_ZIGZAGOON_IN_PLAYER_PARTY
+    SYMBOL_SIZES PutZigzagoonInPlayerParty=108)
+add_custom_target(field_specials_put_zigzagoon_in_player_party_candidate
+    DEPENDS "${FIELD_SPECIALS_PUT_ZIGZAGOON_IN_PLAYER_PARTY_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_IS_STARTER_IN_PARTY field_specials_is_starter_in_party NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_IS_STARTER_IN_PARTY
+    SYMBOL_SIZES IsStarterInParty=88)
+add_custom_target(field_specials_is_starter_in_party_candidate
+    DEPENDS "${FIELD_SPECIALS_IS_STARTER_IN_PARTY_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_SCRIPT_CHECK_FREE_POKEMON_STORAGE_SPACE field_specials_script_check_free_pokemon_storage_space NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SCRIPT_CHECK_FREE_POKEMON_STORAGE_SPACE
+    SYMBOL_SIZES ScriptCheckFreePokemonStorageSpace=16)
+add_custom_target(field_specials_script_check_free_pokemon_storage_space_candidate
+    DEPENDS "${FIELD_SPECIALS_SCRIPT_CHECK_FREE_POKEMON_STORAGE_SPACE_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_IS_POKERUS_IN_PARTY field_specials_is_pokerus_in_party NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_IS_POKERUS_IN_PARTY
+    SYMBOL_SIZES IsPokerusInParty=32)
+add_custom_target(field_specials_is_pokerus_in_party_candidate
+    DEPENDS "${FIELD_SPECIALS_IS_POKERUS_IN_PARTY_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_SHAKE_CAMERA field_specials_shake_camera NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SHAKE_CAMERA
+    SYMBOL_SIZES ShakeCamera=92)
+add_custom_target(field_specials_shake_camera_candidate
+    DEPENDS "${FIELD_SPECIALS_SHAKE_CAMERA_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_TASK_SHAKE_CAMERA field_specials_task_shake_camera NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_TASK_SHAKE_CAMERA
+    SYMBOL_SIZES Task_ShakeCamera=100)
+add_custom_target(field_specials_task_shake_camera_candidate
+    DEPENDS "${FIELD_SPECIALS_TASK_SHAKE_CAMERA_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_STOP_CAMERA_SHAKE field_specials_stop_camera_shake NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_STOP_CAMERA_SHAKE
+    SYMBOL_SIZES StopCameraShake=20)
+add_custom_target(field_specials_stop_camera_shake_candidate
+    DEPENDS "${FIELD_SPECIALS_STOP_CAMERA_SHAKE_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_FOUND_BLACK_GLASSES field_specials_found_black_glasses NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_FOUND_BLACK_GLASSES
+    SYMBOL_SIZES FoundBlackGlasses=20)
+add_custom_target(field_specials_found_black_glasses_candidate
+    DEPENDS "${FIELD_SPECIALS_FOUND_BLACK_GLASSES_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_SET_ROUTE119_WEATHER field_specials_set_route119_weather NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_ROUTE119_WEATHER
+    SYMBOL_SIZES SetRoute119Weather=32)
+add_custom_target(field_specials_set_route119_weather_candidate
+    DEPENDS "${FIELD_SPECIALS_SET_ROUTE119_WEATHER_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_SET_ROUTE123_WEATHER field_specials_set_route123_weather NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_ROUTE123_WEATHER
+    SYMBOL_SIZES SetRoute123Weather=32)
+add_custom_target(field_specials_set_route123_weather_candidate
+    DEPENDS "${FIELD_SPECIALS_SET_ROUTE123_WEATHER_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_GET_LEAD_MON_INDEX field_specials_get_lead_mon_index NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_GET_LEAD_MON_INDEX
+    SYMBOL_SIZES GetLeadMonIndex=88)
+add_custom_target(field_specials_get_lead_mon_index_candidate
+    DEPENDS "${FIELD_SPECIALS_GET_LEAD_MON_INDEX_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -736,6 +827,19 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_LEAD_MON_HAS_EFFORT_RIBBON_C_OBJECT}"
     "${FIELD_SPECIALS_GIVE_LEAD_MON_EFFORT_RIBBON_C_OBJECT}"
     "${FIELD_SPECIALS_ARE_LEAD_MON_EVS_MAXED_OUT_C_OBJECT}"
+    "${FIELD_SPECIALS_TRY_UPDATE_RUSTURF_TUNNEL_STATE_C_OBJECT}"
+    "${FIELD_SPECIALS_SET_SHOAL_ITEM_FLAG_C_OBJECT}"
+    "${FIELD_SPECIALS_PUT_ZIGZAGOON_IN_PLAYER_PARTY_C_OBJECT}"
+    "${FIELD_SPECIALS_IS_STARTER_IN_PARTY_C_OBJECT}"
+    "${FIELD_SPECIALS_SCRIPT_CHECK_FREE_POKEMON_STORAGE_SPACE_C_OBJECT}"
+    "${FIELD_SPECIALS_IS_POKERUS_IN_PARTY_C_OBJECT}"
+    "${FIELD_SPECIALS_SHAKE_CAMERA_C_OBJECT}"
+    "${FIELD_SPECIALS_TASK_SHAKE_CAMERA_C_OBJECT}"
+    "${FIELD_SPECIALS_STOP_CAMERA_SHAKE_C_OBJECT}"
+    "${FIELD_SPECIALS_FOUND_BLACK_GLASSES_C_OBJECT}"
+    "${FIELD_SPECIALS_SET_ROUTE119_WEATHER_C_OBJECT}"
+    "${FIELD_SPECIALS_SET_ROUTE123_WEATHER_C_OBJECT}"
+    "${FIELD_SPECIALS_GET_LEAD_MON_INDEX_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o"
     "${FIELD_SPECIALS_SET_PC_BOX_TO_SEND_MON_C_OBJECT}"
     "${FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON_C_OBJECT}"
