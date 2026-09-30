@@ -4111,6 +4111,503 @@ u8 GetLinkPartnerNames(void)
 #undef FS_SHOULD_DO_CALL_BODY
 
 
+struct FieldSpecialsLinkSaveBlock1Compat
+{
+    s16 posX;
+    s16 posY;
+    u8 mapGroup;
+    u8 mapNum;
+};
+
+struct FieldSpecialsLinkPlayerSpawnCompat
+{
+    u8 version;
+    u8 filler0001[18];
+    u8 gender;
+    u8 filler0014[8];
+};
+
+extern struct FieldSpecialsLinkPlayerSpawnCompat FieldSpecialsLinkPlayersSpawn[]
+    __asm__("gLinkPlayers");
+
+struct FieldSpecialsObjectEventCompat
+{
+    u8 filler0000[4];
+    u8 spriteId;
+    u8 filler0005[31];
+};
+
+struct FieldSpecialsSpriteCompat
+{
+    u8 filler0000[5];
+    u8 oamByte5;
+    u8 filler0006[62];
+};
+
+struct FieldSpecialsMauvilleSwitchCoordCompat
+{
+    u8 x;
+    u8 y;
+    u16 filler;
+};
+
+extern const u8 FieldSpecialsLinkPartnerMovementTypes[4]
+    __asm__("sLinkPartnerMovementTypes");
+extern const s8 FieldSpecialsLinkPartnerCoordOffsets[4][2]
+    __asm__("sLinkPartnerCoordOffsets");
+extern struct FieldSpecialsLinkSaveBlock1Compat *FieldSpecialsLinkSaveBlock1Ptr
+    __asm__("gSaveBlock1Ptr");
+extern u16 FieldSpecialsSpecialVar8004
+    __asm__("gSpecialVar_0x8004");
+extern struct FieldSpecialsObjectEventCompat FieldSpecialsObjectEvents[]
+    __asm__("gObjectEvents");
+extern struct FieldSpecialsSpriteCompat FieldSpecialsSprites[]
+    __asm__("gSprites");
+extern const u16 FieldSpecialsObjectEventPalRubySapphireMay[]
+    __asm__("gObjectEventPal_RubySapphireMay");
+extern const u16 FieldSpecialsObjectEventPalMay[]
+    __asm__("gObjectEventPal_May");
+extern const u16 FieldSpecialsObjectEventPalRubySapphireBrendan[]
+    __asm__("gObjectEventPal_RubySapphireBrendan");
+extern const u16 FieldSpecialsObjectEventPalBrendan[]
+    __asm__("gObjectEventPal_Brendan");
+extern const struct FieldSpecialsMauvilleSwitchCoordCompat FieldSpecialsMauvilleGymSwitchCoords[4]
+    __asm__("sMauvilleGymSwitchCoords");
+
+extern void *FieldSpecialsMemcpy(void *dst, const void *src, u32 size)
+    __asm__("memcpy");
+extern u8 FieldSpecialsGetMultiplayerId(void)
+    __asm__("GetMultiplayerId");
+extern u8 FieldSpecialsGetPlayerFacingDirection(void)
+    __asm__("GetPlayerFacingDirection");
+extern u8 FieldSpecialsSpawnSpecialEventObjectParameterized(
+    u8 graphicsId, u8 movementType, u8 localId,
+    s16 x, s16 y, u8 elevation)
+    __asm__("SpawnSpecialEventObjectParameterized");
+extern u8 FieldSpecialsGetEventObjectIdByLocalIdAndMap(
+    u8 localId, u8 mapNum, u8 mapGroup)
+    __asm__("GetEventObjectIdByLocalIdAndMap");
+extern void FieldSpecialsLoadPalette(
+    const void *src, u16 offset, u16 size)
+    __asm__("LoadPalette");
+extern u32 FieldSpecialsMapGridGetMetatileIdAt(s32 x, s32 y)
+    __asm__("MapGridGetMetatileIdAt");
+extern void FieldSpecialsMapGridSetMetatileIdAt(
+    s32 x, s32 y, u16 metatileId)
+    __asm__("MapGridSetMetatileIdAt");
+
+void LoadLinkPartnerEventObjectSpritePalette(
+    u8 graphicsId, u8 localEventId, u8 paletteNum);
+
+#define FS_DIR_SOUTH 1
+#define FS_DIR_NORTH 2
+#define FS_DIR_WEST 3
+#define FS_DIR_EAST 4
+
+#define FS_VERSION_RUBY 1
+#define FS_VERSION_SAPPHIRE 2
+#define FS_VERSION_EMERALD 3
+
+#define FS_OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL 100
+#define FS_OBJ_EVENT_GFX_RIVAL_MAY_NORMAL 105
+#define FS_OBJ_EVENT_GFX_LINK_RS_BRENDAN 235
+#define FS_OBJ_EVENT_GFX_LINK_RS_MAY 236
+
+#define FS_LOCALID_BERRY_BLENDER_PLAYER_END 240
+#define FS_MAX_LINK_PLAYERS 4
+#define FS_MAP_OFFSET 7
+#define FS_OBJECT_EVENTS_COUNT 16
+
+#define FS_OBJ_PLTT_ID(n) ((n) << 4)
+#define FS_OBJ_PLTT_OFFSET 0x100
+#define FS_PLTT_SIZE_4BPP 0x20
+
+#define FS_MAPGRID_IMPASSABLE 0x0C00
+
+#define FS_MT_MAUVILLE_FLOOR_TILE       0x021A
+#define FS_MT_MAUVILLE_GREEN_H1_OFF     0x0230
+#define FS_MT_MAUVILLE_GREEN_H1_ON      0x0220
+#define FS_MT_MAUVILLE_GREEN_H2_OFF     0x0231
+#define FS_MT_MAUVILLE_GREEN_H2_ON      0x0221
+#define FS_MT_MAUVILLE_GREEN_H3_OFF     0x0238
+#define FS_MT_MAUVILLE_GREEN_H3_ON      0x0228
+#define FS_MT_MAUVILLE_GREEN_H4_OFF     0x0239
+#define FS_MT_MAUVILLE_GREEN_H4_ON      0x0229
+#define FS_MT_MAUVILLE_GREEN_V1_ON      0x0240
+#define FS_MT_MAUVILLE_GREEN_V2_ON      0x0248
+#define FS_MT_MAUVILLE_POLE_BOTTOM_OFF  0x0243
+#define FS_MT_MAUVILLE_POLE_BOTTOM_ON   0x0242
+#define FS_MT_MAUVILLE_POLE_TOP_OFF     0x0251
+#define FS_MT_MAUVILLE_POLE_TOP_ON      0x0250
+#define FS_MT_MAUVILLE_PRESSED_SWITCH   0x0206
+#define FS_MT_MAUVILLE_RAISED_SWITCH    0x0205
+#define FS_MT_MAUVILLE_RED_H1_OFF       0x0232
+#define FS_MT_MAUVILLE_RED_H1_ON        0x0222
+#define FS_MT_MAUVILLE_RED_H2_OFF       0x0233
+#define FS_MT_MAUVILLE_RED_H2_ON        0x0223
+#define FS_MT_MAUVILLE_RED_H3_OFF       0x023A
+#define FS_MT_MAUVILLE_RED_H3_ON        0x022A
+#define FS_MT_MAUVILLE_RED_H4_OFF       0x023B
+#define FS_MT_MAUVILLE_RED_H4_ON        0x022B
+#define FS_MT_MAUVILLE_RED_V1_ON        0x0241
+#define FS_MT_MAUVILLE_RED_V2_ON        0x0249
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SPAWN_LINK_PARTNER_EVENT_OBJECT)
+void SpawnLinkPartnerEventObject(void)
+{
+    u8 j = 0;
+    s16 x = 0;
+    s16 y = 0;
+    u8 movementTypes[4];
+    s8 coordOffsets[4][2];
+    u8 myLinkPlayerNumber;
+    u8 playerFacingDirection;
+    u8 linkSpriteId;
+    u8 i;
+
+    FieldSpecialsMemcpy(
+        movementTypes,
+        FieldSpecialsLinkPartnerMovementTypes,
+        sizeof(movementTypes));
+    FieldSpecialsMemcpy(
+        coordOffsets,
+        FieldSpecialsLinkPartnerCoordOffsets,
+        sizeof(coordOffsets));
+
+    myLinkPlayerNumber = FieldSpecialsGetMultiplayerId();
+    playerFacingDirection = FieldSpecialsGetPlayerFacingDirection();
+
+    switch (playerFacingDirection)
+    {
+    case FS_DIR_WEST:
+        j = 2;
+        x = FieldSpecialsLinkSaveBlock1Ptr->posX - 1;
+        y = FieldSpecialsLinkSaveBlock1Ptr->posY;
+        break;
+    case FS_DIR_NORTH:
+        j = 1;
+        x = FieldSpecialsLinkSaveBlock1Ptr->posX;
+        y = FieldSpecialsLinkSaveBlock1Ptr->posY - 1;
+        break;
+    case FS_DIR_EAST:
+        x = FieldSpecialsLinkSaveBlock1Ptr->posX + 1;
+        y = FieldSpecialsLinkSaveBlock1Ptr->posY;
+        break;
+    case FS_DIR_SOUTH:
+        j = 3;
+        x = FieldSpecialsLinkSaveBlock1Ptr->posX;
+        y = FieldSpecialsLinkSaveBlock1Ptr->posY + 1;
+    }
+
+    for (i = 0; i < FieldSpecialsSpecialVar8004; i++)
+    {
+        if (myLinkPlayerNumber != i)
+        {
+            switch (FieldSpecialsLinkPlayersSpawn[i].version)
+            {
+            case FS_VERSION_RUBY:
+            case FS_VERSION_SAPPHIRE:
+                if (FieldSpecialsLinkPlayersSpawn[i].gender == 0)
+                    linkSpriteId = FS_OBJ_EVENT_GFX_LINK_RS_BRENDAN;
+                else
+                    linkSpriteId = FS_OBJ_EVENT_GFX_LINK_RS_MAY;
+                break;
+            case FS_VERSION_EMERALD:
+                if (FieldSpecialsLinkPlayersSpawn[i].gender == 0)
+                    linkSpriteId = FS_OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL;
+                else
+                    linkSpriteId = FS_OBJ_EVENT_GFX_RIVAL_MAY_NORMAL;
+                break;
+            default:
+                if (FieldSpecialsLinkPlayersSpawn[i].gender == 0)
+                    linkSpriteId = FS_OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL;
+                else
+                    linkSpriteId = FS_OBJ_EVENT_GFX_RIVAL_MAY_NORMAL;
+                break;
+            }
+
+            FieldSpecialsSpawnSpecialEventObjectParameterized(
+                linkSpriteId,
+                movementTypes[j],
+                FS_LOCALID_BERRY_BLENDER_PLAYER_END - i,
+                coordOffsets[j][0] + x + FS_MAP_OFFSET,
+                coordOffsets[j][1] + y + FS_MAP_OFFSET,
+                0);
+            LoadLinkPartnerEventObjectSpritePalette(
+                linkSpriteId,
+                FS_LOCALID_BERRY_BLENDER_PLAYER_END - i,
+                i);
+
+            j++;
+            if (j == FS_MAX_LINK_PLAYERS)
+                j = 0;
+        }
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_LOAD_LINK_PARTNER_EVENT_OBJECT_SPRITE_PALETTE)
+void LoadLinkPartnerEventObjectSpritePalette(
+    u8 graphicsId, u8 localEventId, u8 paletteNum)
+
+{
+    u8 adjustedPaletteNum;
+    u8 obj;
+    u8 spriteId;
+    struct FieldSpecialsSpriteCompat *sprite;
+
+    adjustedPaletteNum = paletteNum + 6;
+
+    if (graphicsId == FS_OBJ_EVENT_GFX_LINK_RS_BRENDAN
+        || graphicsId == FS_OBJ_EVENT_GFX_LINK_RS_MAY
+        || graphicsId == FS_OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
+        || graphicsId == FS_OBJ_EVENT_GFX_RIVAL_MAY_NORMAL)
+    {
+        obj = FieldSpecialsGetEventObjectIdByLocalIdAndMap(
+            localEventId,
+            FieldSpecialsLinkSaveBlock1Ptr->mapNum,
+            FieldSpecialsLinkSaveBlock1Ptr->mapGroup);
+
+        if (obj != FS_OBJECT_EVENTS_COUNT)
+        {
+            spriteId = FieldSpecialsObjectEvents[obj].spriteId;
+            sprite = &FieldSpecialsSprites[spriteId];
+            sprite->oamByte5 =
+                (adjustedPaletteNum << 4) | (sprite->oamByte5 & 0x0F);
+
+            switch (graphicsId)
+            {
+            case FS_OBJ_EVENT_GFX_LINK_RS_BRENDAN:
+                FieldSpecialsLoadPalette(
+                    FieldSpecialsObjectEventPalRubySapphireMay,
+                    FS_OBJ_PLTT_OFFSET + FS_OBJ_PLTT_ID(adjustedPaletteNum),
+                    FS_PLTT_SIZE_4BPP);
+                break;
+            case FS_OBJ_EVENT_GFX_LINK_RS_MAY:
+                FieldSpecialsLoadPalette(
+                    FieldSpecialsObjectEventPalMay,
+                    FS_OBJ_PLTT_OFFSET + FS_OBJ_PLTT_ID(adjustedPaletteNum),
+                    FS_PLTT_SIZE_4BPP);
+                break;
+            case FS_OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL:
+                FieldSpecialsLoadPalette(
+                    FieldSpecialsObjectEventPalRubySapphireBrendan,
+                    FS_OBJ_PLTT_OFFSET + FS_OBJ_PLTT_ID(adjustedPaletteNum),
+                    FS_PLTT_SIZE_4BPP);
+                break;
+            case FS_OBJ_EVENT_GFX_RIVAL_MAY_NORMAL:
+                FieldSpecialsLoadPalette(
+                    FieldSpecialsObjectEventPalBrendan,
+                    FS_OBJ_PLTT_OFFSET + FS_OBJ_PLTT_ID(adjustedPaletteNum),
+                    FS_PLTT_SIZE_4BPP);
+                break;
+            }
+        }
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_MAUVILLE_GYM_SPECIAL_1)
+void MauvilleGymSpecial1(void)
+{
+    u8 i;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (i == FieldSpecialsSpecialVar8004)
+            FieldSpecialsMapGridSetMetatileIdAt(
+                FieldSpecialsMauvilleGymSwitchCoords[i].x,
+                FieldSpecialsMauvilleGymSwitchCoords[i].y,
+                FS_MT_MAUVILLE_PRESSED_SWITCH);
+        else
+            FieldSpecialsMapGridSetMetatileIdAt(
+                FieldSpecialsMauvilleGymSwitchCoords[i].x,
+                FieldSpecialsMauvilleGymSwitchCoords[i].y,
+                FS_MT_MAUVILLE_RAISED_SWITCH);
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_MAUVILLE_GYM_SPECIAL_2)
+void MauvilleGymSpecial2(void)
+{
+    s32 x;
+    s32 y;
+
+    for (y = 5 + FS_MAP_OFFSET; y < 17 + FS_MAP_OFFSET; y++)
+    {
+        for (x = 0 + FS_MAP_OFFSET; x < 9 + FS_MAP_OFFSET; x++)
+        {
+            switch (FieldSpecialsMapGridGetMetatileIdAt(x, y))
+            {
+            case FS_MT_MAUVILLE_GREEN_H1_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H1_OFF);
+                break;
+            case FS_MT_MAUVILLE_GREEN_H2_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H2_OFF);
+                break;
+            case FS_MT_MAUVILLE_GREEN_H3_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H3_OFF);
+                break;
+            case FS_MT_MAUVILLE_GREEN_H4_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H4_OFF);
+                break;
+            case FS_MT_MAUVILLE_GREEN_H1_OFF:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H1_ON);
+                break;
+            case FS_MT_MAUVILLE_GREEN_H2_OFF:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H2_ON);
+                break;
+            case FS_MT_MAUVILLE_GREEN_H3_OFF:
+                FieldSpecialsMapGridSetMetatileIdAt(
+                    x, y, FS_MT_MAUVILLE_GREEN_H3_ON | FS_MAPGRID_IMPASSABLE);
+                break;
+            case FS_MT_MAUVILLE_GREEN_H4_OFF:
+                FieldSpecialsMapGridSetMetatileIdAt(
+                    x, y, FS_MT_MAUVILLE_GREEN_H4_ON | FS_MAPGRID_IMPASSABLE);
+                break;
+            case FS_MT_MAUVILLE_RED_H1_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H1_OFF);
+                break;
+            case FS_MT_MAUVILLE_RED_H2_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H2_OFF);
+                break;
+            case FS_MT_MAUVILLE_RED_H3_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H3_OFF);
+                break;
+            case FS_MT_MAUVILLE_RED_H4_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H4_OFF);
+                break;
+            case FS_MT_MAUVILLE_RED_H1_OFF:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H1_ON);
+                break;
+            case FS_MT_MAUVILLE_RED_H2_OFF:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H2_ON);
+                break;
+            case FS_MT_MAUVILLE_RED_H3_OFF:
+                FieldSpecialsMapGridSetMetatileIdAt(
+                    x, y, FS_MT_MAUVILLE_RED_H3_ON | FS_MAPGRID_IMPASSABLE);
+                break;
+            case FS_MT_MAUVILLE_RED_H4_OFF:
+                FieldSpecialsMapGridSetMetatileIdAt(
+                    x, y, FS_MT_MAUVILLE_RED_H4_ON | FS_MAPGRID_IMPASSABLE);
+                break;
+            case FS_MT_MAUVILLE_GREEN_V1_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(
+                    x, y, FS_MT_MAUVILLE_POLE_BOTTOM_ON | FS_MAPGRID_IMPASSABLE);
+                break;
+            case FS_MT_MAUVILLE_GREEN_V2_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_FLOOR_TILE);
+                break;
+            case FS_MT_MAUVILLE_RED_V1_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(
+                    x, y, FS_MT_MAUVILLE_POLE_BOTTOM_OFF | FS_MAPGRID_IMPASSABLE);
+                break;
+            case FS_MT_MAUVILLE_RED_V2_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_FLOOR_TILE);
+                break;
+            case FS_MT_MAUVILLE_POLE_BOTTOM_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(
+                    x, y, FS_MT_MAUVILLE_GREEN_V1_ON | FS_MAPGRID_IMPASSABLE);
+                break;
+            case FS_MT_MAUVILLE_FLOOR_TILE:
+                if (FieldSpecialsMapGridGetMetatileIdAt(x, y - 1)
+                    == FS_MT_MAUVILLE_GREEN_V1_ON)
+                    FieldSpecialsMapGridSetMetatileIdAt(
+                        x, y, FS_MT_MAUVILLE_GREEN_V2_ON | FS_MAPGRID_IMPASSABLE);
+                else
+                    FieldSpecialsMapGridSetMetatileIdAt(
+                        x, y, FS_MT_MAUVILLE_RED_V2_ON | FS_MAPGRID_IMPASSABLE);
+                break;
+            case FS_MT_MAUVILLE_POLE_BOTTOM_OFF:
+                FieldSpecialsMapGridSetMetatileIdAt(
+                    x, y, FS_MT_MAUVILLE_RED_V1_ON | FS_MAPGRID_IMPASSABLE);
+                break;
+            case FS_MT_MAUVILLE_POLE_TOP_OFF:
+                FieldSpecialsMapGridSetMetatileIdAt(
+                    x, y, FS_MT_MAUVILLE_POLE_TOP_ON | FS_MAPGRID_IMPASSABLE);
+                break;
+            case FS_MT_MAUVILLE_POLE_TOP_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_POLE_TOP_OFF);
+                break;
+            }
+        }
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_MAUVILLE_GYM_SPECIAL_3)
+void MauvilleGymSpecial3(void)
+{
+    s32 i;
+    s32 x;
+    s32 y;
+    const struct FieldSpecialsMauvilleSwitchCoordCompat *switchCoords =
+        FieldSpecialsMauvilleGymSwitchCoords;
+
+    for (i = 3; i >= 0; i--)
+    {
+        FieldSpecialsMapGridSetMetatileIdAt(
+            switchCoords->x,
+            switchCoords->y,
+            FS_MT_MAUVILLE_PRESSED_SWITCH);
+        switchCoords++;
+    }
+
+    for (y = 5 + FS_MAP_OFFSET; y < 17 + FS_MAP_OFFSET; y++)
+    {
+        for (x = 0 + FS_MAP_OFFSET; x < 9 + FS_MAP_OFFSET; x++)
+        {
+            switch (FieldSpecialsMapGridGetMetatileIdAt(x, y))
+            {
+            case FS_MT_MAUVILLE_GREEN_H1_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H1_OFF);
+                break;
+            case FS_MT_MAUVILLE_GREEN_H2_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H2_OFF);
+                break;
+            case FS_MT_MAUVILLE_GREEN_H3_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H3_OFF);
+                break;
+            case FS_MT_MAUVILLE_GREEN_H4_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H4_OFF);
+                break;
+            case FS_MT_MAUVILLE_RED_H1_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H1_OFF);
+                break;
+            case FS_MT_MAUVILLE_RED_H2_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H2_OFF);
+                break;
+            case FS_MT_MAUVILLE_RED_H3_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H3_OFF);
+                break;
+            case FS_MT_MAUVILLE_RED_H4_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H4_OFF);
+                break;
+            case FS_MT_MAUVILLE_GREEN_V1_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(
+                    x, y, FS_MT_MAUVILLE_POLE_BOTTOM_ON | FS_MAPGRID_IMPASSABLE);
+                break;
+            case FS_MT_MAUVILLE_RED_V1_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(
+                    x, y, FS_MT_MAUVILLE_POLE_BOTTOM_OFF | FS_MAPGRID_IMPASSABLE);
+                break;
+            case FS_MT_MAUVILLE_GREEN_V2_ON:
+            case FS_MT_MAUVILLE_RED_V2_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_FLOOR_TILE);
+                break;
+            case FS_MT_MAUVILLE_POLE_TOP_ON:
+                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_POLE_TOP_OFF);
+                break;
+            }
+        }
+    }
+}
+#endif
+
+
+
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
