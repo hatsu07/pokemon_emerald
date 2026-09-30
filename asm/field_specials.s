@@ -1983,32 +1983,6 @@ _0813909A:
 
 .if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
-	thumb_func_start CheckLeadMonTough
-CheckLeadMonTough:
-	push {lr}
-	bl GetLeadMonIndex
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0x64
-	muls r0, r1, r0
-	ldr r1, _08139144
-	adds r0, r0, r1
-	movs r1, #0x2f
-	bl GetMonData
-	cmp r0, #0xc7
-	bls _08139148
-	movs r0, #1
-	b _0813914A
-	.align 2, 0
-_08139144: .4byte gPlayerParty
-_08139148:
-	movs r0, #0
-_0813914A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end CheckLeadMonTough
-
 	thumb_func_start IsGrassTypeInParty
 IsGrassTypeInParty:
 	push {r4, r5, r6, lr}
