@@ -5932,100 +5932,10 @@ _0813B238: .4byte sDeoxysRockPalettes
 
 
 
+
+
+
 .if FIELD_SPECIALS_PC_BOX_SIDE == 1
-	thumb_func_start GetBattlePyramidHint
-GetBattlePyramidHint:
-	push {r4, r5, lr}
-	ldr r5, _0813B9D0
-	ldr r0, _0813B9D4
-	ldrh r0, [r0]
-	movs r1, #7
-	bl __udivsi3
-	strh r0, [r5]
-	ldrh r4, [r5]
-	adds r0, r4, #0
-	movs r1, #0x14
-	bl __udivsi3
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	subs r4, r4, r1
-	strh r4, [r5]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0813B9D0: .4byte gSpecialVar_Result
-_0813B9D4: .4byte gSpecialVar_0x8004
-	thumb_func_end GetBattlePyramidHint
-
-	thumb_func_start ResetHealLocationFromDewford
-ResetHealLocationFromDewford:
-	push {lr}
-	ldr r0, _0813B9F4
-	ldr r0, [r0]
-	ldrh r1, [r0, #0x1c]
-	movs r0, #0xb0
-	lsls r0, r0, #4
-	cmp r1, r0
-	bne _0813B9EE
-	movs r0, #3
-	bl SetLastHealLocationWarp
-_0813B9EE:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0813B9F4: .4byte gSaveBlock1Ptr
-	thumb_func_end ResetHealLocationFromDewford
-
-	thumb_func_start InPokemonCenter
-InPokemonCenter:
-	push {r4, lr}
-	ldr r0, _0813BA28
-	ldr r0, [r0]
-	movs r1, #4
-	ldrsb r1, [r0, r1]
-	lsls r1, r1, #8
-	ldrb r0, [r0, #5]
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	adds r0, r0, r1
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	ldr r2, _0813BA2C
-	ldrh r0, [r2]
-	ldr r1, _0813BA30
-	cmp r0, r1
-	beq _0813BA3E
-	adds r4, r1, #0
-	adds r1, r2, #0
-_0813BA1E:
-	ldrh r0, [r2]
-	cmp r0, r3
-	bne _0813BA34
-	movs r0, #1
-	b _0813BA40
-	.align 2, 0
-_0813BA28: .4byte gSaveBlock1Ptr
-_0813BA2C: .4byte sPokemonCenters_CurrentLocation
-_0813BA30: .4byte 0x0000FFFF
-_0813BA34:
-	adds r1, #2
-	adds r2, #2
-	ldrh r0, [r1]
-	cmp r0, r4
-	bne _0813BA1E
-_0813BA3E:
-	movs r0, #0
-_0813BA40:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end InPokemonCenter
-
 	thumb_func_start ResetFanClub
 ResetFanClub:
 	ldr r0, _0813BA60

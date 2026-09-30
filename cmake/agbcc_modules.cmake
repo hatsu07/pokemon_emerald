@@ -417,6 +417,27 @@ add_agbcc_module(FIELD_SPECIALS_TASK_CLOSE_BATTLE_PIKE_CURTAIN field_specials_ta
 add_custom_target(field_specials_task_close_battle_pike_curtain_candidate
     DEPENDS "${FIELD_SPECIALS_TASK_CLOSE_BATTLE_PIKE_CURTAIN_C_OBJECT}")
 
+add_agbcc_module(FIELD_SPECIALS_GET_BATTLE_PYRAMID_HINT field_specials_get_battle_pyramid_hint NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_GET_BATTLE_PYRAMID_HINT
+    SYMBOL_SIZES GetBattlePyramidHint=56)
+add_custom_target(field_specials_get_battle_pyramid_hint_candidate
+    DEPENDS "${FIELD_SPECIALS_GET_BATTLE_PYRAMID_HINT_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_RESET_HEAL_LOCATION_FROM_DEWFORD field_specials_reset_heal_location_from_dewford NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_RESET_HEAL_LOCATION_FROM_DEWFORD
+    SYMBOL_SIZES ResetHealLocationFromDewford=32)
+add_custom_target(field_specials_reset_heal_location_from_dewford_candidate
+    DEPENDS "${FIELD_SPECIALS_RESET_HEAL_LOCATION_FROM_DEWFORD_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_IN_POKEMON_CENTER field_specials_in_pokemon_center NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_IN_POKEMON_CENTER
+    SYMBOL_SIZES InPokemonCenter=80)
+add_custom_target(field_specials_in_pokemon_center_candidate
+    DEPENDS "${FIELD_SPECIALS_IN_POKEMON_CENTER_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -599,6 +620,9 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_TASK_LOOP_WING_FLAP_SE_C_OBJECT}"
     "${FIELD_SPECIALS_CLOSE_BATTLE_PIKE_CURTAIN_C_OBJECT}"
     "${FIELD_SPECIALS_TASK_CLOSE_BATTLE_PIKE_CURTAIN_C_OBJECT}"
+    "${FIELD_SPECIALS_GET_BATTLE_PYRAMID_HINT_C_OBJECT}"
+    "${FIELD_SPECIALS_RESET_HEAL_LOCATION_FROM_DEWFORD_C_OBJECT}"
+    "${FIELD_SPECIALS_IN_POKEMON_CENTER_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_pc_box_helpers.o")
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})

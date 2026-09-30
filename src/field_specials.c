@@ -881,6 +881,58 @@ void Task_CloseBattlePikeCurtain(u8 taskId)
 }
 #endif
 
+
+extern void SetLastHealLocationWarp(u8 healLocationId);
+extern const u16 sPokemonCenters_CurrentLocation[];
+
+struct FieldSpecialsHealLocationCompat
+{
+    u8 filler[0x1C];
+    u16 lastHealLocation;
+};
+
+#define FIELD_SPECIALS_HEAL_SAVE1 \
+    ((struct FieldSpecialsHealLocationCompat *)gSaveBlock1Ptr)
+
+#define FRONTIER_STAGES_PER_CHALLENGE_JP 7
+#define TOTAL_PYRAMID_ROUNDS_JP 20
+#define DEWFORD_LAST_HEAL_LOCATION_JP 0x0B00
+#define HEAL_LOCATION_PETALBURG_CITY_JP 3
+#define MAP_UNDEFINED_JP 0xFFFF
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_BATTLE_PYRAMID_HINT)
+void GetBattlePyramidHint(void)
+{
+    gSpecialVar_Result = gSpecialVar_0x8004 / FRONTIER_STAGES_PER_CHALLENGE_JP;
+    gSpecialVar_Result -=
+        (gSpecialVar_Result / TOTAL_PYRAMID_ROUNDS_JP) * TOTAL_PYRAMID_ROUNDS_JP;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_RESET_HEAL_LOCATION_FROM_DEWFORD)
+void ResetHealLocationFromDewford(void)
+{
+    if (FIELD_SPECIALS_HEAL_SAVE1->lastHealLocation == DEWFORD_LAST_HEAL_LOCATION_JP)
+        SetLastHealLocationWarp(HEAL_LOCATION_PETALBURG_CITY_JP);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_IN_POKEMON_CENTER)
+u8 InPokemonCenter(void)
+{
+    s32 i;
+    u16 map =
+        (ABNORMAL_WEATHER_SAVE1->mapGroup << 8) + ABNORMAL_WEATHER_SAVE1->mapNum;
+
+    for (i = 0; sPokemonCenters_CurrentLocation[i] != MAP_UNDEFINED_JP; i++)
+    {
+        if (sPokemonCenters_CurrentLocation[i] == map)
+            return TRUE;
+    }
+    return FALSE;
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
