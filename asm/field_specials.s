@@ -1983,29 +1983,6 @@ _0813909A:
 
 .if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
-	thumb_func_start FoundAbandonedShipRoom2Key
-FoundAbandonedShipRoom2Key:
-	push {lr}
-	ldr r1, _0813935C
-	movs r0, #0x85
-	lsls r0, r0, #2
-	strh r0, [r1]
-	bl FlagGet
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _08139360
-	movs r0, #1
-	b _08139362
-	.align 2, 0
-_0813935C: .4byte gSpecialVar_0x8004
-_08139360:
-	movs r0, #0
-_08139362:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end FoundAbandonedShipRoom2Key
-
 	thumb_func_start FoundAbandonedShipRoom4Key
 FoundAbandonedShipRoom4Key:
 	push {lr}

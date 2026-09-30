@@ -463,3 +463,16 @@ bool8 FoundAbandonedShipRoom1Key(void)
     return TRUE;
 }
 #endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_FOUND_ABANDONED_SHIP_ROOM_2_KEY)
+bool8 FoundAbandonedShipRoom2Key(void)
+{
+    u16 *specialVar = &gSpecialVar_0x8004;
+    u16 flag = 0x214;
+
+    *specialVar = flag;
+    if (!FlagGet(flag))
+        return FALSE;
+    return TRUE;
+}
+#endif
