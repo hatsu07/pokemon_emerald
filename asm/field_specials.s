@@ -1983,67 +1983,6 @@ _0813909A:
 
 .if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
-	thumb_func_start IsGrassTypeInParty
-IsGrassTypeInParty:
-	push {r4, r5, r6, lr}
-	movs r5, #0
-	ldr r6, _081391A0
-_08139156:
-	movs r0, #0x64
-	adds r1, r5, #0
-	muls r1, r0, r1
-	ldr r0, _081391A4
-	adds r4, r1, r0
-	adds r0, r4, #0
-	movs r1, #5
-	bl GetMonData
-	cmp r0, #0
-	beq _081391AC
-	adds r0, r4, #0
-	movs r1, #0x2d
-	bl GetMonData
-	cmp r0, #0
-	bne _081391AC
-	adds r0, r4, #0
-	movs r1, #0xb
-	bl GetMonData
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	lsls r1, r0, #3
-	subs r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r6
-	ldrb r0, [r1, #6]
-	cmp r0, #0xc
-	beq _08139198
-	ldrb r0, [r1, #7]
-	cmp r0, #0xc
-	bne _081391AC
-_08139198:
-	ldr r1, _081391A8
-	movs r0, #1
-	b _081391BA
-	.align 2, 0
-_081391A0: .4byte gSpeciesInfo
-_081391A4: .4byte gPlayerParty
-_081391A8: .4byte gSpecialVar_Result
-_081391AC:
-	adds r0, r5, #1
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	cmp r5, #5
-	bls _08139156
-	ldr r1, _081391C4
-	movs r0, #0
-_081391BA:
-	strh r0, [r1]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081391C4: .4byte gSpecialVar_Result
-	thumb_func_end IsGrassTypeInParty
-
 	thumb_func_start SpawnCameraObject
 SpawnCameraObject:
 	push {lr}

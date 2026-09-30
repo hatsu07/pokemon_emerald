@@ -15,6 +15,15 @@ void PCTurnOffEffect(void);
 void Task_LotteryCornerComputerEffect(u8 taskId);
 void LotteryCornerComputerEffect(struct Task *task);
 
+struct FieldSpecialsSpeciesInfo
+{
+    u8 pad00[6];
+    u8 types[2];
+    u8 pad08[20];
+};
+
+extern const struct FieldSpecialsSpeciesInfo gSpeciesInfo[];
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
 {
@@ -326,5 +335,27 @@ u8 CheckLeadMonTough(void)
     if (GetMonData(&gPlayerParty[GetLeadMonIndex()], 0x2f) <= 199)
         return FALSE;
     return TRUE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_IS_GRASS_TYPE_IN_PARTY)
+void IsGrassTypeInParty(void)
+{
+    u8 i;
+
+    for (i = 0; i < 6; i++)
+    {
+        struct PokemonCompat *mon = &gPlayerParty[i];
+        if (GetMonData(mon, 5) != 0 && GetMonData(mon, 0x2d) == 0)
+        {
+            u16 species = GetMonData(mon, 0xb);
+            if (gSpeciesInfo[species].types[0] == 12 || gSpeciesInfo[species].types[1] == 12)
+            {
+                gSpecialVar_Result = TRUE;
+                return;
+            }
+        }
+    }
+    gSpecialVar_Result = FALSE;
 }
 #endif
