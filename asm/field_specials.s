@@ -1983,25 +1983,6 @@ _0813909A:
 
 .if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
-	thumb_func_start RemoveCameraObject
-RemoveCameraObject:
-	push {lr}
-	bl GetPlayerAvatarObjectId
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl CameraObjectSetFollowedObjectId
-	ldr r0, _0813923C
-	ldr r0, [r0]
-	ldrb r1, [r0, #5]
-	ldrb r2, [r0, #4]
-	movs r0, #0x7f
-	bl RemoveEventObjectByLocalIdAndMap
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0813923C: .4byte gSaveBlock1Ptr
-	thumb_func_end RemoveCameraObject
-
 	thumb_func_start GetPokeblockNameByMonNature
 GetPokeblockNameByMonNature:
 	push {lr}

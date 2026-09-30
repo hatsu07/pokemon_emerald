@@ -28,6 +28,8 @@ extern const struct FieldSpecialsSpeciesInfo gSpeciesInfo[];
 extern struct ObjectEvent gObjectEvents[];
 u8 SpawnSpecialEventObjectParameterized(u8 graphicsId, u8 movementType, u8 localId, s16 x, s16 y, u8 elevation);
 void CameraObjectSetFollowedObjectId(u8 spriteId);
+u8 GetPlayerAvatarObjectId(void);
+void RemoveEventObjectByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup);
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
@@ -372,5 +374,13 @@ void SpawnCameraObject(void)
 
     gObjectEvents[objectEventId].invisible = TRUE;
     CameraObjectSetFollowedObjectId(gObjectEvents[objectEventId].spriteId);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_REMOVE_CAMERA_OBJECT)
+void RemoveCameraObject(void)
+{
+    CameraObjectSetFollowedObjectId(GetPlayerAvatarObjectId());
+    RemoveEventObjectByLocalIdAndMap(0x7f, gSaveBlock1Ptr->mapNum, gSaveBlock1Ptr->mapGroup);
 }
 #endif
