@@ -1599,19 +1599,17 @@ list(APPEND LINK_ASM_OBJECTS
 # linked directly; no ASM anchor object is required.
 list(APPEND LINK_ASM_OBJECTS
     "${REGION_MAP_CANDIDATE_C_OBJECT}")
+# field_specials is now fully replaced by C objects. Insert the replacement
+# block immediately before text.o, which followed field_specials.o in the
+# original ASM object order.
 list(FIND LINK_ASM_OBJECTS
-    "${ASM_BUILD_DIR}/field_specials.o"
-    FIELD_SPECIALS_OBJECT_INDEX)
-if(FIELD_SPECIALS_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_specials.o anchor missing from ASM_OBJECTS")
+    "${ASM_BUILD_DIR}/text.o"
+    FIELD_SPECIALS_INSERT_INDEX)
+if(FIELD_SPECIALS_INSERT_INDEX EQUAL -1)
+    message(FATAL_ERROR "text.o anchor missing from ASM_OBJECTS")
 endif()
-list(REMOVE_ITEM LINK_ASM_OBJECTS
-    "${ASM_BUILD_DIR}/field_specials_before_set_flag_in_var.o"
-    "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o"
-    )
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_SPECIALS_OBJECT_INDEX})
 list(INSERT LINK_ASM_OBJECTS
-    ${FIELD_SPECIALS_OBJECT_INDEX}
+    ${FIELD_SPECIALS_INSERT_INDEX}
     "${FIELD_SPECIALS_SPECIAL_SHOW_DIPLOMA_C_OBJECT}"
     "${FIELD_SPECIALS_SPECIAL_VIEW_WALL_CLOCK_C_OBJECT}"
     "${FIELD_SPECIALS_RESET_CYCLING_ROAD_CHALLENGE_DATA_C_OBJECT}"
