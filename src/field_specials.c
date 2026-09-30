@@ -1309,6 +1309,56 @@ u8 Script_TryGainNewFanFromCounter(void)
 }
 #endif
 
+
+u8 GetRibbonCount(struct PokemonCompat *mon);
+void IncrementGameStat(u8 statId);
+void TryPutSpotTheCutiesOnAir(struct PokemonCompat *mon, u8 ribbonField);
+void SetMonData(struct PokemonCompat *mon, s32 field, const void *data);
+u16 GetMonEVCount(struct PokemonCompat *mon);
+extern u32 GetMonDataWithExtraArg() __asm__("GetMonData");
+
+#define MON_DATA_EFFORT_RIBBON_JP 0x47
+#define GAME_STAT_RECEIVED_RIBBONS_JP 0x2A
+#define FLAG_SYS_RIBBON_GET_JP 0x089B
+#define NUM_CUTIES_RIBBONS_JP 4
+#define MAX_TOTAL_EVS_JP 510
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_LEAD_MON_HAS_EFFORT_RIBBON)
+u8 LeadMonHasEffortRibbon(void)
+{
+    return GetMonDataWithExtraArg(
+        &gPlayerParty[GetLeadMonIndex()],
+        MON_DATA_EFFORT_RIBBON_JP,
+        0);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GIVE_LEAD_MON_EFFORT_RIBBON)
+void GiveLeadMonEffortRibbon(void)
+{
+    u8 ribbonSet;
+    struct PokemonCompat *leadMon;
+
+    IncrementGameStat(GAME_STAT_RECEIVED_RIBBONS_JP);
+    FlagSet(FLAG_SYS_RIBBON_GET_JP);
+    ribbonSet = TRUE;
+    leadMon = &gPlayerParty[GetLeadMonIndex()];
+    SetMonData(leadMon, MON_DATA_EFFORT_RIBBON_JP, &ribbonSet);
+    if (GetRibbonCount(leadMon) > NUM_CUTIES_RIBBONS_JP)
+        TryPutSpotTheCutiesOnAir(leadMon, MON_DATA_EFFORT_RIBBON_JP);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_ARE_LEAD_MON_EVS_MAXED_OUT)
+u8 Special_AreLeadMonEVsMaxedOut(void)
+{
+    if (GetMonEVCount(&gPlayerParty[GetLeadMonIndex()]) >= MAX_TOTAL_EVS_JP)
+        return TRUE;
+
+    return FALSE;
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {

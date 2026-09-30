@@ -550,6 +550,27 @@ add_agbcc_module(FIELD_SPECIALS_SCRIPT_TRY_GAIN_NEW_FAN_FROM_COUNTER field_speci
 add_custom_target(field_specials_script_try_gain_new_fan_from_counter_candidate
     DEPENDS "${FIELD_SPECIALS_SCRIPT_TRY_GAIN_NEW_FAN_FROM_COUNTER_C_OBJECT}")
 
+add_agbcc_module(FIELD_SPECIALS_LEAD_MON_HAS_EFFORT_RIBBON field_specials_lead_mon_has_effort_ribbon NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_LEAD_MON_HAS_EFFORT_RIBBON
+    SYMBOL_SIZES LeadMonHasEffortRibbon=40)
+add_custom_target(field_specials_lead_mon_has_effort_ribbon_candidate
+    DEPENDS "${FIELD_SPECIALS_LEAD_MON_HAS_EFFORT_RIBBON_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_GIVE_LEAD_MON_EFFORT_RIBBON field_specials_give_lead_mon_effort_ribbon NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_GIVE_LEAD_MON_EFFORT_RIBBON
+    SYMBOL_SIZES GiveLeadMonEffortRibbon=88)
+add_custom_target(field_specials_give_lead_mon_effort_ribbon_candidate
+    DEPENDS "${FIELD_SPECIALS_GIVE_LEAD_MON_EFFORT_RIBBON_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_ARE_LEAD_MON_EVS_MAXED_OUT field_specials_are_lead_mon_evs_maxed_out NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_ARE_LEAD_MON_EVS_MAXED_OUT
+    SYMBOL_SIZES Special_AreLeadMonEVsMaxedOut=52)
+add_custom_target(field_specials_are_lead_mon_evs_maxed_out_candidate
+    DEPENDS "${FIELD_SPECIALS_ARE_LEAD_MON_EVS_MAXED_OUT_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -712,6 +733,9 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_FOUND_ABANDONED_SHIP_ROOM_2_KEY_C_OBJECT}"
     "${FIELD_SPECIALS_FOUND_ABANDONED_SHIP_ROOM_4_KEY_C_OBJECT}"
     "${FIELD_SPECIALS_FOUND_ABANDONED_SHIP_ROOM_6_KEY_C_OBJECT}"
+    "${FIELD_SPECIALS_LEAD_MON_HAS_EFFORT_RIBBON_C_OBJECT}"
+    "${FIELD_SPECIALS_GIVE_LEAD_MON_EFFORT_RIBBON_C_OBJECT}"
+    "${FIELD_SPECIALS_ARE_LEAD_MON_EVS_MAXED_OUT_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o"
     "${FIELD_SPECIALS_SET_PC_BOX_TO_SEND_MON_C_OBJECT}"
     "${FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON_C_OBJECT}"
