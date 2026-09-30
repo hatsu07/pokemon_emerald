@@ -382,6 +382,41 @@ add_agbcc_module(FIELD_SPECIALS_TASK_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNE
 add_custom_target(field_specials_task_link_retire_status_with_battle_tower_partner_candidate
     DEPENDS "${FIELD_SPECIALS_TASK_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER_C_OBJECT}")
 
+add_agbcc_module(FIELD_SPECIALS_SCRIPT_DO_RAYQUAZA_SCENE field_specials_script_do_rayquaza_scene NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SCRIPT_DO_RAYQUAZA_SCENE
+    SYMBOL_SIZES Script_DoRayquazaScene=52)
+add_custom_target(field_specials_script_do_rayquaza_scene_candidate
+    DEPENDS "${FIELD_SPECIALS_SCRIPT_DO_RAYQUAZA_SCENE_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_LOOP_WING_FLAP_SE field_specials_loop_wing_flap_se NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_LOOP_WING_FLAP_SE
+    SYMBOL_SIZES LoopWingFlapSE=24)
+add_custom_target(field_specials_loop_wing_flap_se_candidate
+    DEPENDS "${FIELD_SPECIALS_LOOP_WING_FLAP_SE_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_TASK_LOOP_WING_FLAP_SE field_specials_task_loop_wing_flap_se NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_TASK_LOOP_WING_FLAP_SE
+    SYMBOL_SIZES Task_LoopWingFlapSE=92)
+add_custom_target(field_specials_task_loop_wing_flap_se_candidate
+    DEPENDS "${FIELD_SPECIALS_TASK_LOOP_WING_FLAP_SE_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_CLOSE_BATTLE_PIKE_CURTAIN field_specials_close_battle_pike_curtain NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CLOSE_BATTLE_PIKE_CURTAIN
+    SYMBOL_SIZES CloseBattlePikeCurtain=48)
+add_custom_target(field_specials_close_battle_pike_curtain_candidate
+    DEPENDS "${FIELD_SPECIALS_CLOSE_BATTLE_PIKE_CURTAIN_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_TASK_CLOSE_BATTLE_PIKE_CURTAIN field_specials_task_close_battle_pike_curtain NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_TASK_CLOSE_BATTLE_PIKE_CURTAIN
+    SYMBOL_SIZES Task_CloseBattlePikeCurtain=184)
+add_custom_target(field_specials_task_close_battle_pike_curtain_candidate
+    DEPENDS "${FIELD_SPECIALS_TASK_CLOSE_BATTLE_PIKE_CURTAIN_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -559,6 +594,11 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_BATTLE_TOWER_RECONNECT_LINK_C_OBJECT}"
     "${FIELD_SPECIALS_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER_C_OBJECT}"
     "${FIELD_SPECIALS_TASK_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER_C_OBJECT}"
+    "${FIELD_SPECIALS_SCRIPT_DO_RAYQUAZA_SCENE_C_OBJECT}"
+    "${FIELD_SPECIALS_LOOP_WING_FLAP_SE_C_OBJECT}"
+    "${FIELD_SPECIALS_TASK_LOOP_WING_FLAP_SE_C_OBJECT}"
+    "${FIELD_SPECIALS_CLOSE_BATTLE_PIKE_CURTAIN_C_OBJECT}"
+    "${FIELD_SPECIALS_TASK_CLOSE_BATTLE_PIKE_CURTAIN_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_pc_box_helpers.o")
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})

@@ -782,6 +782,105 @@ void Task_LinkRetireStatusWithBattleTowerPartner(u8 taskId)
 }
 #endif
 
+
+/* sTaskWork1 is the linker-owned alias at gTasks[0].data[0].
+ * Consecutive task data blocks are 40 bytes apart, so expose the alias
+ * directly as a 20-s16 stride view rather than as struct Task[]. */
+extern s16 sTaskWork1[][20];
+extern void Task_LoopWingFlapSE(u8 taskId);
+extern void Task_CloseBattlePikeCurtain(u8 taskId);
+extern void DoRayquazaScene(u8 animId, bool8 endEarly, void (*exitCallback)(void));
+extern void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
+extern void PlaySE(u16 songNum);
+
+#define SE_M_WING_ATTACK_JP 0x009D
+#define BATTLE_PIKE_CURTAIN_HEIGHT 4
+#define BATTLE_PIKE_CURTAIN_WIDTH 3
+#define BATTLE_PIKE_CURTAIN_METATILE_START 0x0201
+#define FIELD_MAP_OFFSET 7
+#define FIELD_METATILE_ROW_WIDTH 8
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SCRIPT_DO_RAYQUAZA_SCENE)
+void Script_DoRayquazaScene(void)
+{
+    if (!gSpecialVar_0x8004)
+        DoRayquazaScene(0, TRUE, CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    else
+        DoRayquazaScene(1, FALSE, CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_LOOP_WING_FLAP_SE)
+void LoopWingFlapSE(void)
+{
+    CreateTask(Task_LoopWingFlapSE, 8);
+    PlaySE(SE_M_WING_ATTACK_JP);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_LOOP_WING_FLAP_SE)
+void Task_LoopWingFlapSE(u8 taskId)
+{
+    s16 *data = sTaskWork1[taskId];
+
+    data[1]++;
+    if (data[1] == gSpecialVar_0x8005)
+    {
+        data[0]++;
+        data[1] = 0;
+        PlaySE(SE_M_WING_ATTACK_JP);
+    }
+
+    if (data[0] == gSpecialVar_0x8004 - 1)
+        DestroyTask(taskId);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CLOSE_BATTLE_PIKE_CURTAIN)
+void CloseBattlePikeCurtain(void)
+{
+    u8 taskId = CreateTask(Task_CloseBattlePikeCurtain, 8);
+
+    gTasks[taskId].data[0] = 4;
+    gTasks[taskId].data[1] = 4;
+    gTasks[taskId].data[2] = 4;
+    gTasks[taskId].data[3] = 0;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_CLOSE_BATTLE_PIKE_CURTAIN)
+void Task_CloseBattlePikeCurtain(u8 taskId)
+{
+    u8 x, y;
+    s16 *data = sTaskWork1[taskId];
+
+    data[data[3]]--;
+    if (data[data[3]] == 0)
+    {
+        for (y = 0; y < BATTLE_PIKE_CURTAIN_HEIGHT; y++)
+        {
+            for (x = 0; x < BATTLE_PIKE_CURTAIN_WIDTH; x++)
+            {
+                MapGridSetMetatileIdAt(
+                    gSaveBlock1Ptr->pos.x + x + FIELD_MAP_OFFSET - 1,
+                    gSaveBlock1Ptr->pos.y + y + FIELD_MAP_OFFSET - 3,
+                    (x + BATTLE_PIKE_CURTAIN_METATILE_START)
+                        + (y * FIELD_METATILE_ROW_WIDTH)
+                        + (data[3] * BATTLE_PIKE_CURTAIN_HEIGHT * FIELD_METATILE_ROW_WIDTH));
+            }
+        }
+
+        DrawWholeMapView();
+        data[3]++;
+        if (data[3] == 3)
+        {
+            DestroyTask(taskId);
+            EnableBothScriptContexts();
+        }
+    }
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
