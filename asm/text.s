@@ -5,6 +5,9 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
+	.ifndef TEXT_FONT_PART
+	.set TEXT_FONT_PART, 0
+	.endif
 	.if TEXT_PART != 3
 
 	thumb_func_start SetFontsPointer
@@ -1367,6 +1370,7 @@ _08004E4C: .4byte sTextWork10
 	thumb_func_end CopyGlyphToWindow
 	.endif
 	.if TEXT_PART != 1
+	.if TEXT_FONT_PART != 3
 
 	thumb_func_start ClearTextSpan
 ClearTextSpan:
@@ -2060,6 +2064,8 @@ _08005350: .4byte sTextWork9
 _08005354: .4byte sTextWork10
 	thumb_func_end ClearTextSpan
 
+	.endif
+	.if TEXT_FONT_PART == 0
 	thumb_func_start Font0Func
 Font0Func:
 	push {lr}
@@ -2249,6 +2255,8 @@ _08005494:
 	bx r1
 	.align 2, 0
 	thumb_func_end Font5Func
+	.endif
+	.if TEXT_FONT_PART != 1
 
 	thumb_func_start TextPrinterInitDownArrowCounters
 TextPrinterInitDownArrowCounters:
@@ -4571,4 +4579,5 @@ _08006684: .4byte sFontBoldJapaneseGlyphs
 _08006688: .4byte sTextWork7
 	thumb_func_end DecompressGlyph_Bold
 
+	.endif
 	.endif

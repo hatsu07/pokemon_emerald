@@ -1624,6 +1624,8 @@ string(REPLACE
     "${COPY_GLYPH_TEXT_PLACEMENT}"
     "${ASM_BUILD_DIR}/text_before_copy_glyph_to_window.o(.text);
         ${TEXT_COPY_GLYPH_TO_WINDOW_C_OBJECT}(.text);
-        ${ASM_BUILD_DIR}/text_after_copy_glyph_to_window.o(.text);"
+        ${ASM_BUILD_DIR}/text_after_copy_glyph_to_window.o(.text);
+        ${TEXT_FONT_FUNCS_C_OBJECT}(.text);
+        ${ASM_BUILD_DIR}/text_after_font_funcs.o(.text);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")

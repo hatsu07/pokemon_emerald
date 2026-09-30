@@ -4637,3 +4637,11 @@ list(REMOVE_ITEM ALL_OBJECTS
     "${ASM_BUILD_DIR}/text.o")
 list(APPEND ALL_OBJECTS
     "${TEXT_COPY_GLYPH_TO_WINDOW_C_OBJECT}")
+
+# Font0Func through Font5Func matching-C replacement.
+add_agbcc_module(
+    TEXT_FONT_FUNCS
+    text_font_funcs
+    NO_APPEND)
+list(APPEND ALL_OBJECTS
+    "${TEXT_FONT_FUNCS_C_OBJECT}")
