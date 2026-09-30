@@ -30,6 +30,9 @@ u8 SpawnSpecialEventObjectParameterized(u8 graphicsId, u8 movementType, u8 local
 void CameraObjectSetFollowedObjectId(u8 spriteId);
 u8 GetPlayerAvatarObjectId(void);
 void RemoveEventObjectByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup);
+u8 GetNature(struct PokemonCompat *pokemon);
+u8 CopyMonFavoritePokeblockName(u8 nature, u8 *dest);
+extern u8 gStringVar1[];
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
@@ -382,5 +385,12 @@ void RemoveCameraObject(void)
 {
     CameraObjectSetFollowedObjectId(GetPlayerAvatarObjectId());
     RemoveEventObjectByLocalIdAndMap(0x7f, gSaveBlock1Ptr->mapNum, gSaveBlock1Ptr->mapGroup);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_POKEBLOCK_NAME_BY_MON_NATURE)
+u8 GetPokeblockNameByMonNature(void)
+{
+    return CopyMonFavoritePokeblockName(GetNature(&gPlayerParty[GetLeadMonIndex()]), gStringVar1);
 }
 #endif

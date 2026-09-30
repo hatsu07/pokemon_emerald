@@ -1983,30 +1983,6 @@ _0813909A:
 
 .if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
-	thumb_func_start GetPokeblockNameByMonNature
-GetPokeblockNameByMonNature:
-	push {lr}
-	bl GetLeadMonIndex
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0x64
-	muls r0, r1, r0
-	ldr r1, _08139268
-	adds r0, r0, r1
-	bl GetNature
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0813926C
-	bl CopyMonFavoritePokeblockName
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08139268: .4byte gPlayerParty
-_0813926C: .4byte gStringVar1
-	thumb_func_end GetPokeblockNameByMonNature
-
 	thumb_func_start GetSecretBaseNearbyMapName
 GetSecretBaseNearbyMapName:
 	push {r4, lr}
