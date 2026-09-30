@@ -814,6 +814,54 @@ add_custom_target(field_specials_move_elevator_window_lights_task_candidate
     DEPENDS "${FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_TASK_C_OBJECT}"
 )
 
+add_agbcc_module(FIELD_SPECIALS_BUFFER_VARS_FOR_IV_RATER field_specials_buffer_vars_for_iv_rater NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_BUFFER_VARS_FOR_IV_RATER
+    SYMBOL_SIZES BufferVarsForIVRater=232)
+add_custom_target(field_specials_buffer_vars_for_iv_rater_candidate
+    DEPENDS "${FIELD_SPECIALS_BUFFER_VARS_FOR_IV_RATER_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_WARP0_IN_POKECENTER field_specials_warp0_in_pokecenter NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_WARP0_IN_POKECENTER
+    SYMBOL_SIZES warp0_in_pokecenter=80)
+add_custom_target(field_specials_warp0_in_pokecenter_candidate
+    DEPENDS "${FIELD_SPECIALS_WARP0_IN_POKECENTER_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_PLAYER_NOT_AT_TRAINER_HILL_ENTRANCE field_specials_player_not_at_trainer_hill_entrance NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_PLAYER_NOT_AT_TRAINER_HILL_ENTRANCE
+    SYMBOL_SIZES PlayerNotAtTrainerHillEntrance=36)
+add_custom_target(field_specials_player_not_at_trainer_hill_entrance_candidate
+    DEPENDS "${FIELD_SPECIALS_PLAYER_NOT_AT_TRAINER_HILL_ENTRANCE_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_UPDATE_FRONTIER_MANIAC field_specials_update_frontier_maniac NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_UPDATE_FRONTIER_MANIAC
+    SYMBOL_SIZES UpdateFrontierManiac=44)
+add_custom_target(field_specials_update_frontier_maniac_candidate
+    DEPENDS "${FIELD_SPECIALS_UPDATE_FRONTIER_MANIAC_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_SHOW_FRONTIER_MANIAC_MESSAGE field_specials_show_frontier_maniac_message NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SHOW_FRONTIER_MANIAC_MESSAGE
+    SYMBOL_SIZES ShowFrontierManiacMessage=352)
+add_custom_target(field_specials_show_frontier_maniac_message_candidate
+    DEPENDS "${FIELD_SPECIALS_SHOW_FRONTIER_MANIAC_MESSAGE_C_OBJECT}"
+)
+
+add_agbcc_module(FIELD_SPECIALS_BUFFER_BATTLE_TOWER_ELEVATOR_FLOORS field_specials_buffer_battle_tower_elevator_floors NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_BUFFER_BATTLE_TOWER_ELEVATOR_FLOORS
+    SYMBOL_SIZES BufferBattleTowerElevatorFloors=168)
+add_custom_target(field_specials_buffer_battle_tower_elevator_floors_candidate
+    DEPENDS "${FIELD_SPECIALS_BUFFER_BATTLE_TOWER_ELEVATOR_FLOORS_C_OBJECT}"
+)
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -1011,6 +1059,12 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_CLOSE_DEPT_STORE_ELEVATOR_WINDOW_C_OBJECT}"
     "${FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_SPECIAL_C_OBJECT}"
     "${FIELD_SPECIALS_MOVE_ELEVATOR_WINDOW_LIGHTS_TASK_C_OBJECT}"
+    "${FIELD_SPECIALS_BUFFER_VARS_FOR_IV_RATER_C_OBJECT}"
+    "${FIELD_SPECIALS_WARP0_IN_POKECENTER_C_OBJECT}"
+    "${FIELD_SPECIALS_PLAYER_NOT_AT_TRAINER_HILL_ENTRANCE_C_OBJECT}"
+    "${FIELD_SPECIALS_UPDATE_FRONTIER_MANIAC_C_OBJECT}"
+    "${FIELD_SPECIALS_SHOW_FRONTIER_MANIAC_MESSAGE_C_OBJECT}"
+    "${FIELD_SPECIALS_BUFFER_BATTLE_TOWER_ELEVATOR_FLOORS_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o"
     "${FIELD_SPECIALS_SET_PC_BOX_TO_SEND_MON_C_OBJECT}"
     "${FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON_C_OBJECT}"

@@ -2060,6 +2060,278 @@ void MoveElevatorWindowLights(u8 taskId)
 }
 #endif
 
+extern u16 *GetVarPointer(u16 varId);
+extern void ShowFieldMessage(const u8 *message);
+
+struct FieldSpecialsLastUsedWarpCompat
+{
+    s8 mapGroup;
+    s8 mapNum;
+};
+
+extern struct FieldSpecialsLastUsedWarpCompat
+    FieldSpecialsLastUsedWarp __asm__("gLastUsedWarp");
+
+extern const u16 sPokemonCenters_UsedWarp[];
+extern const u8 gFrontierManiacStreakThresholds[][2];
+extern const u8 *const gFrontierManiacMessages[][3];
+extern const u16 sBattleTowerStreakThresholds[];
+
+struct FieldSpecialsTrainerHillSave1Compat
+{
+    u8 filler[4];
+    s8 mapGroup;
+    s8 mapNum;
+};
+
+#define FIELD_SPECIALS_TRAINER_HILL_SAVE1 \
+    ((struct FieldSpecialsTrainerHillSave1Compat *)gSaveBlock1Ptr)
+
+struct FieldSpecialsFrontierSave2Compat
+{
+    u8 filler0000[0xCA9];
+    u8 lvlMode : 2;
+    u8 fillerLvlMode : 6;
+    u8 filler0CAA[0x36];
+    u16 towerWinStreaks[4][2];
+    u8 filler0CF0[0x1C];
+    u16 domeWinStreaks[2];
+    u8 filler0D10[0xB8];
+    u16 palaceWinStreaks[2];
+    u8 filler0DCC[0x0E];
+    u16 arenaWinStreaks[2];
+    u8 filler0DDE[0x04];
+    u16 factoryWinStreaks[2];
+    u8 filler0DE6[0x1E];
+    u16 pikeWinStreaks[2];
+    u8 filler0E08[0x12];
+    u16 pyramidWinStreaks[2];
+};
+
+#define FIELD_SPECIALS_FRONTIER_SAVE2 \
+    ((struct FieldSpecialsFrontierSave2Compat *)gSaveBlock2Ptr)
+
+#define MON_DATA_HP_IV_JP 0x27
+#define MON_DATA_ATK_IV_JP 0x28
+#define MON_DATA_DEF_IV_JP 0x29
+#define MON_DATA_SPEED_IV_JP 0x2A
+#define MON_DATA_SPATK_IV_JP 0x2B
+#define MON_DATA_SPDEF_IV_JP 0x2C
+#define NUM_STATS_JP 6
+
+#define MAP_UNDEFINED_JP 0xFFFF
+#define MAP_GROUP_TRAINER_HILL_ENTRANCE_JP 0x1A
+#define MAP_NUM_TRAINER_HILL_ENTRANCE_JP 0x3C
+
+#define VAR_FRONTIER_MANIAC_FACILITY_JP 0x402F
+#define FRONTIER_MANIAC_FACILITY_COUNT_JP 10
+#define FRONTIER_MANIAC_MESSAGE_COUNT_JP 3
+#define FRONTIER_MANIAC_TOWER_SINGLES_JP 0
+#define FRONTIER_MANIAC_TOWER_DOUBLES_JP 1
+#define FRONTIER_MANIAC_TOWER_MULTIS_JP 2
+#define FRONTIER_MANIAC_TOWER_LINK_JP 3
+#define FRONTIER_MANIAC_DOME_JP 4
+#define FRONTIER_MANIAC_FACTORY_JP 5
+#define FRONTIER_MANIAC_PALACE_JP 6
+#define FRONTIER_MANIAC_ARENA_JP 7
+#define FRONTIER_MANIAC_PIKE_JP 8
+#define FRONTIER_MANIAC_PYRAMID_JP 9
+#define FRONTIER_LVL_50_JP 0
+#define FRONTIER_LVL_OPEN_JP 1
+
+#define VAR_FRONTIER_BATTLE_MODE_ELEVATOR_JP 0x40CE
+#define FRONTIER_MODE_MULTIS_ELEVATOR_JP 2
+#define FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER_JP 0x0152
+#define BATTLE_TOWER_STREAK_THRESHOLD_COUNT_JP 10
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_BUFFER_VARS_FOR_IV_RATER)
+void BufferVarsForIVRater(void)
+{
+    u8 i;
+    u32 ivStorage[NUM_STATS_JP];
+
+    ivStorage[0] = GetMonData(
+        &gPlayerParty[gSpecialVar_0x8004], MON_DATA_HP_IV_JP);
+    ivStorage[1] = GetMonData(
+        &gPlayerParty[gSpecialVar_0x8004], MON_DATA_ATK_IV_JP);
+    ivStorage[2] = GetMonData(
+        &gPlayerParty[gSpecialVar_0x8004], MON_DATA_DEF_IV_JP);
+    ivStorage[3] = GetMonData(
+        &gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPEED_IV_JP);
+    ivStorage[4] = GetMonData(
+        &gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPATK_IV_JP);
+    ivStorage[5] = GetMonData(
+        &gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPDEF_IV_JP);
+
+    gSpecialVar_0x8005 = 0;
+
+    for (i = 0; i < NUM_STATS_JP; i++)
+        gSpecialVar_0x8005 += ivStorage[i];
+
+    gSpecialVar_0x8006 = 0;
+    gSpecialVar_0x8007 = ivStorage[0];
+
+    for (i = 1; i < NUM_STATS_JP; i++)
+    {
+        if (ivStorage[gSpecialVar_0x8006] < ivStorage[i])
+        {
+            gSpecialVar_0x8006 = i;
+            gSpecialVar_0x8007 = ivStorage[i];
+        }
+        else if (ivStorage[gSpecialVar_0x8006] == ivStorage[i])
+        {
+            u16 randomNumber = Random();
+            if (randomNumber & 1)
+            {
+                gSpecialVar_0x8006 = i;
+                gSpecialVar_0x8007 = ivStorage[i];
+            }
+        }
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_WARP0_IN_POKECENTER)
+bool8 warp0_in_pokecenter(void)
+{
+    int i;
+    u16 map = (FieldSpecialsLastUsedWarp.mapGroup << 8)
+            + FieldSpecialsLastUsedWarp.mapNum;
+
+    for (i = 0; sPokemonCenters_UsedWarp[i] != MAP_UNDEFINED_JP; i++)
+    {
+        if (sPokemonCenters_UsedWarp[i] == map)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_PLAYER_NOT_AT_TRAINER_HILL_ENTRANCE)
+u32 PlayerNotAtTrainerHillEntrance(void)
+{
+    if (FIELD_SPECIALS_TRAINER_HILL_SAVE1->mapGroup
+            == MAP_GROUP_TRAINER_HILL_ENTRANCE_JP
+     && FIELD_SPECIALS_TRAINER_HILL_SAVE1->mapNum
+            == MAP_NUM_TRAINER_HILL_ENTRANCE_JP)
+        return FALSE;
+
+    return TRUE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_UPDATE_FRONTIER_MANIAC)
+void UpdateFrontierManiac(u16 daysSince)
+{
+    u16 *var = GetVarPointer(VAR_FRONTIER_MANIAC_FACILITY_JP);
+    *var += daysSince;
+    *var %= FRONTIER_MANIAC_FACILITY_COUNT_JP;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_FRONTIER_MANIAC_MESSAGE)
+void ShowFrontierManiacMessage(void)
+{
+    u8 i;
+    u16 winStreak = 0;
+    u16 facility = VarGet(VAR_FRONTIER_MANIAC_FACILITY_JP);
+
+    switch (facility)
+    {
+    case FRONTIER_MANIAC_TOWER_SINGLES_JP:
+    case FRONTIER_MANIAC_TOWER_DOUBLES_JP:
+    case FRONTIER_MANIAC_TOWER_MULTIS_JP:
+    case FRONTIER_MANIAC_TOWER_LINK_JP:
+        if (FIELD_SPECIALS_FRONTIER_SAVE2->towerWinStreaks[facility][FRONTIER_LVL_50_JP]
+            >= FIELD_SPECIALS_FRONTIER_SAVE2->towerWinStreaks[facility][FRONTIER_LVL_OPEN_JP])
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->towerWinStreaks[facility][FRONTIER_LVL_50_JP];
+        else
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->towerWinStreaks[facility][FRONTIER_LVL_OPEN_JP];
+        break;
+    case FRONTIER_MANIAC_DOME_JP:
+        if (FIELD_SPECIALS_FRONTIER_SAVE2->domeWinStreaks[FRONTIER_LVL_50_JP]
+            >= FIELD_SPECIALS_FRONTIER_SAVE2->domeWinStreaks[FRONTIER_LVL_OPEN_JP])
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->domeWinStreaks[FRONTIER_LVL_50_JP];
+        else
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->domeWinStreaks[FRONTIER_LVL_OPEN_JP];
+        break;
+    case FRONTIER_MANIAC_FACTORY_JP:
+        if (FIELD_SPECIALS_FRONTIER_SAVE2->factoryWinStreaks[FRONTIER_LVL_50_JP]
+            >= FIELD_SPECIALS_FRONTIER_SAVE2->factoryWinStreaks[FRONTIER_LVL_OPEN_JP])
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->factoryWinStreaks[FRONTIER_LVL_50_JP];
+        else
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->factoryWinStreaks[FRONTIER_LVL_OPEN_JP];
+        break;
+    case FRONTIER_MANIAC_PALACE_JP:
+        if (FIELD_SPECIALS_FRONTIER_SAVE2->palaceWinStreaks[FRONTIER_LVL_50_JP]
+            >= FIELD_SPECIALS_FRONTIER_SAVE2->palaceWinStreaks[FRONTIER_LVL_OPEN_JP])
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->palaceWinStreaks[FRONTIER_LVL_50_JP];
+        else
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->palaceWinStreaks[FRONTIER_LVL_OPEN_JP];
+        break;
+    case FRONTIER_MANIAC_ARENA_JP:
+        if (FIELD_SPECIALS_FRONTIER_SAVE2->arenaWinStreaks[FRONTIER_LVL_50_JP]
+            >= FIELD_SPECIALS_FRONTIER_SAVE2->arenaWinStreaks[FRONTIER_LVL_OPEN_JP])
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->arenaWinStreaks[FRONTIER_LVL_50_JP];
+        else
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->arenaWinStreaks[FRONTIER_LVL_OPEN_JP];
+        break;
+    case FRONTIER_MANIAC_PIKE_JP:
+        if (FIELD_SPECIALS_FRONTIER_SAVE2->pikeWinStreaks[FRONTIER_LVL_50_JP]
+            >= FIELD_SPECIALS_FRONTIER_SAVE2->pikeWinStreaks[FRONTIER_LVL_OPEN_JP])
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->pikeWinStreaks[FRONTIER_LVL_50_JP];
+        else
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->pikeWinStreaks[FRONTIER_LVL_OPEN_JP];
+        break;
+    case FRONTIER_MANIAC_PYRAMID_JP:
+        if (FIELD_SPECIALS_FRONTIER_SAVE2->pyramidWinStreaks[FRONTIER_LVL_50_JP]
+            >= FIELD_SPECIALS_FRONTIER_SAVE2->pyramidWinStreaks[FRONTIER_LVL_OPEN_JP])
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->pyramidWinStreaks[FRONTIER_LVL_50_JP];
+        else
+            winStreak = FIELD_SPECIALS_FRONTIER_SAVE2->pyramidWinStreaks[FRONTIER_LVL_OPEN_JP];
+        break;
+    }
+
+    for (i = 0;
+         i < FRONTIER_MANIAC_MESSAGE_COUNT_JP - 1
+         && gFrontierManiacStreakThresholds[facility][i] < winStreak;
+         i++);
+
+    ShowFieldMessage(gFrontierManiacMessages[facility][i]);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_BUFFER_BATTLE_TOWER_ELEVATOR_FLOORS)
+void BufferBattleTowerElevatorFloors(void)
+{
+    u8 i;
+    u16 battleMode = VarGet(VAR_FRONTIER_BATTLE_MODE_ELEVATOR_JP);
+    u8 lvlMode = FIELD_SPECIALS_FRONTIER_SAVE2->lvlMode;
+
+    if (battleMode == FRONTIER_MODE_MULTIS_ELEVATOR_JP
+     && !FlagGet(FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER_JP))
+    {
+        gSpecialVar_0x8005 = 5;
+        gSpecialVar_0x8006 = 4;
+        return;
+    }
+
+    for (i = 0; i < BATTLE_TOWER_STREAK_THRESHOLD_COUNT_JP - 1; i++)
+    {
+        if (sBattleTowerStreakThresholds[i]
+            > FIELD_SPECIALS_FRONTIER_SAVE2->towerWinStreaks[battleMode][lvlMode])
+        {
+            gSpecialVar_0x8005 = 4;
+            gSpecialVar_0x8006 = i + 5;
+            return;
+        }
+    }
+
+    gSpecialVar_0x8005 = 4;
+    gSpecialVar_0x8006 = 12;
+}
+#endif
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
