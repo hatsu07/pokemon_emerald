@@ -376,39 +376,21 @@ endif()
 list(INSERT LINK_ASM_OBJECTS
     ${ITEM_SUFFIX_OBJECT_INDEX}
     "${ITEM_QUANTITY_C_OBJECT}")
-list(FIND LINK_ASM_OBJECTS
-    "${ASM_BUILD_DIR}/wallclock.o"
-    WALLCLOCK_OBJECT_INDEX)
-if(WALLCLOCK_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "wallclock.o anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${WALLCLOCK_OBJECT_INDEX})
-list(INSERT LINK_ASM_OBJECTS
-    ${WALLCLOCK_OBJECT_INDEX}
+# wallclock is a proven whole-owner C replacement. The C object is
+# linked directly; no ASM anchor object is required.
+list(APPEND LINK_ASM_OBJECTS
     "${WALLCLOCK_CANDIDATE_C_OBJECT}")
-list(FIND LINK_ASM_OBJECTS
-    "${ASM_BUILD_DIR}/metatile_behavior.o"
-    METATILE_BEHAVIOR_OBJECT_INDEX)
-if(METATILE_BEHAVIOR_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "metatile_behavior.o anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${METATILE_BEHAVIOR_OBJECT_INDEX})
-list(INSERT LINK_ASM_OBJECTS
-    ${METATILE_BEHAVIOR_OBJECT_INDEX}
+# metatile_behavior is a proven whole-owner C replacement. The C object is
+# linked directly; no ASM anchor object is required.
+list(APPEND LINK_ASM_OBJECTS
     "${METATILE_BEHAVIOR_CANDIDATE_C_OBJECT}")
 # reset_rtc_screen is a proven whole-owner C replacement. The C object is
 # linked directly; no ASM anchor object is required.
 list(APPEND LINK_ASM_OBJECTS
     "${RESET_RTC_SCREEN_CANDIDATE_C_OBJECT}")
-list(FIND LINK_ASM_OBJECTS
-    "${ASM_BUILD_DIR}/region_map.o"
-    REGION_MAP_OBJECT_INDEX)
-if(REGION_MAP_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "region_map.o anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${REGION_MAP_OBJECT_INDEX})
-list(INSERT LINK_ASM_OBJECTS
-    ${REGION_MAP_OBJECT_INDEX}
+# region_map is a proven whole-owner C replacement. The C object is
+# linked directly; no ASM anchor object is required.
+list(APPEND LINK_ASM_OBJECTS
     "${REGION_MAP_CANDIDATE_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_specials.o"
