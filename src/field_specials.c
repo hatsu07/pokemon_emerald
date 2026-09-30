@@ -2,6 +2,7 @@
 #include "field/callbacks_compat.h"
 #include "field/event_data_compat.h"
 #include "field/map_grid_compat.h"
+#include "field/object_event_full_compat.h"
 #include "pokemon/pokemon_api_compat.h"
 #include "system/local_time.h"
 #include "ui/region_map_compat.h"
@@ -23,6 +24,10 @@ struct FieldSpecialsSpeciesInfo
 };
 
 extern const struct FieldSpecialsSpeciesInfo gSpeciesInfo[];
+
+extern struct ObjectEvent gObjectEvents[];
+u8 SpawnSpecialEventObjectParameterized(u8 graphicsId, u8 movementType, u8 localId, s16 x, s16 y, u8 elevation);
+void CameraObjectSetFollowedObjectId(u8 spriteId);
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
@@ -357,5 +362,15 @@ void IsGrassTypeInParty(void)
         }
     }
     gSpecialVar_Result = FALSE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SPAWN_CAMERA_OBJECT)
+void SpawnCameraObject(void)
+{
+    u8 objectEventId = SpawnSpecialEventObjectParameterized(7, 8, 0x7f, gSaveBlock1Ptr->pos.x + 7, gSaveBlock1Ptr->pos.y + 7, 3);
+
+    gObjectEvents[objectEventId].invisible = TRUE;
+    CameraObjectSetFollowedObjectId(gObjectEvents[objectEventId].spriteId);
 }
 #endif

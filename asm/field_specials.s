@@ -1983,48 +1983,6 @@ _0813909A:
 
 .if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
-	thumb_func_start SpawnCameraObject
-SpawnCameraObject:
-	push {lr}
-	sub sp, #8
-	ldr r0, _08139214
-	ldr r0, [r0]
-	ldrh r3, [r0]
-	adds r3, #7
-	lsls r3, r3, #0x10
-	asrs r3, r3, #0x10
-	ldrh r0, [r0, #2]
-	adds r0, #7
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	str r0, [sp]
-	movs r0, #3
-	str r0, [sp, #4]
-	movs r0, #7
-	movs r1, #8
-	movs r2, #0x7f
-	bl SpawnSpecialEventObjectParameterized
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _08139218
-	lsls r1, r0, #3
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldrb r0, [r1, #1]
-	movs r2, #0x20
-	orrs r0, r2
-	strb r0, [r1, #1]
-	ldrb r0, [r1, #4]
-	bl CameraObjectSetFollowedObjectId
-	add sp, #8
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08139214: .4byte gSaveBlock1Ptr
-_08139218: .4byte gObjectEvents
-	thumb_func_end SpawnCameraObject
-
 	thumb_func_start RemoveCameraObject
 RemoveCameraObject:
 	push {lr}
