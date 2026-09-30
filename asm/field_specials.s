@@ -7,7 +7,7 @@
 	.set FIELD_SPECIALS_PART, 0
 .endif
 
-.if FIELD_SPECIALS_PART != 2
+.if FIELD_SPECIALS_PART != 2 && FIELD_SPECIALS_PART != 3 && FIELD_SPECIALS_PART != 4
 
 	thumb_func_start Special_ShowDiploma
 Special_ShowDiploma:
@@ -1951,7 +1951,7 @@ _08138C32:
 
 .endif
 
-.if FIELD_SPECIALS_PART != 1
+.if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 4
 
 	thumb_func_start CheckLeadMonCool
 CheckLeadMonCool:
@@ -1979,31 +1979,9 @@ _0813909A:
 	.align 2, 0
 	thumb_func_end CheckLeadMonCool
 
-	thumb_func_start CheckLeadMonBeauty
-CheckLeadMonBeauty:
-	push {lr}
-	bl GetLeadMonIndex
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0x64
-	muls r0, r1, r0
-	ldr r1, _081390C0
-	adds r0, r0, r1
-	movs r1, #0x17
-	bl GetMonData
-	cmp r0, #0xc7
-	bls _081390C4
-	movs r0, #1
-	b _081390C6
-	.align 2, 0
-_081390C0: .4byte gPlayerParty
-_081390C4:
-	movs r0, #0
-_081390C6:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end CheckLeadMonBeauty
+.endif
+
+.if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
 	thumb_func_start CheckLeadMonCute
 CheckLeadMonCute:

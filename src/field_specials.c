@@ -292,3 +292,12 @@ void SetTrickHouseEndRoomFlag(void)
     FlagClear(flag);
 }
 #endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_BEAUTY)
+u8 CheckLeadMonBeauty(void)
+{
+    if (GetMonData(&gPlayerParty[GetLeadMonIndex()], 0x17) <= 199)
+        return FALSE;
+    return TRUE;
+}
+#endif
