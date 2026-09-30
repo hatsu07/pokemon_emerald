@@ -305,6 +305,13 @@ add_agbcc_module(FIELD_SPECIALS_SHOULD_SHOW_BOX_WAS_FULL_MESSAGE field_specials_
 add_custom_target(field_specials_should_show_box_was_full_message_candidate
     DEPENDS "${FIELD_SPECIALS_SHOULD_SHOW_BOX_WAS_FULL_MESSAGE_C_OBJECT}")
 
+add_agbcc_module(FIELD_SPECIALS_IS_DESTINATION_BOX_FULL field_specials_is_destination_box_full NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_IS_DESTINATION_BOX_FULL
+    SYMBOL_SIZES IsDestinationBoxFull=132)
+add_custom_target(field_specials_is_destination_box_full_candidate
+    DEPENDS "${FIELD_SPECIALS_IS_DESTINATION_BOX_FULL_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -471,6 +478,7 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_SET_PC_BOX_TO_SEND_MON_C_OBJECT}"
     "${FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON_C_OBJECT}"
     "${FIELD_SPECIALS_SHOULD_SHOW_BOX_WAS_FULL_MESSAGE_C_OBJECT}"
+    "${FIELD_SPECIALS_IS_DESTINATION_BOX_FULL_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_pc_box_helpers.o")
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})

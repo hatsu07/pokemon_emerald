@@ -369,6 +369,55 @@ bool8 ShouldShowBoxWasFullMessage(void)
 }
 #endif
 
+struct BoxPokemon;
+extern struct BoxPokemon *GetBoxedMonPtr(u8 boxId, u8 monPosition);
+extern u32 GetBoxMonData(struct BoxPokemon *boxMon, s32 field, u8 *data);
+extern void FlagClear(u16 flag);
+extern void VarSet(u16 varId, u16 value);
+extern void SetPCBoxToSendMon(u8 boxId);
+extern u16 GetPCBoxToSendMon(void);
+extern bool8 ShouldShowBoxWasFullMessage(void);
+
+#ifndef IN_BOX_COUNT
+#define IN_BOX_COUNT 30
+#endif
+#ifndef TOTAL_BOXES_COUNT
+#define TOTAL_BOXES_COUNT 14
+#endif
+#ifndef MON_DATA_SPECIES
+#define MON_DATA_SPECIES 11
+#endif
+#ifndef SPECIES_NONE
+#define SPECIES_NONE 0
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_IS_DESTINATION_BOX_FULL)
+bool8 IsDestinationBoxFull(void)
+{
+    int box;
+    int i;
+    SetPCBoxToSendMon(VarGet(VAR_PC_BOX_TO_SEND_MON));
+    box = StorageGetCurrentBox();
+    do
+    {
+        for (i = 0; i < IN_BOX_COUNT; i++)
+        {
+            if (GetBoxMonData(GetBoxedMonPtr(box, i), MON_DATA_SPECIES, 0) == SPECIES_NONE)
+            {
+                if (GetPCBoxToSendMon() != box)
+                    FlagClear(FLAG_SHOWN_BOX_WAS_FULL_MESSAGE);
+                VarSet(VAR_PC_BOX_TO_SEND_MON, box);
+                return ShouldShowBoxWasFullMessage();
+            }
+        }
+
+        if (++box == TOTAL_BOXES_COUNT)
+            box = 0;
+    } while (box != StorageGetCurrentBox());
+    return FALSE;
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {

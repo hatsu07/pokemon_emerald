@@ -5916,72 +5916,8 @@ _0813B238: .4byte sDeoxysRockPalettes
 
 .endif
 
-.if FIELD_SPECIALS_PC_BOX_SIDE == 1
-	thumb_func_start IsDestinationBoxFull
-IsDestinationBoxFull:
-	push {r4, r5, r6, r7, lr}
-	ldr r0, _0813B2F0
-	bl VarGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl SetPCBoxToSendMon
-	bl StorageGetCurrentBox
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-_0813B2B0:
-	movs r5, #0
-	lsls r6, r4, #0x18
-	lsls r7, r4, #0x10
-_0813B2B6:
-	lsls r1, r5, #0x18
-	lsrs r1, r1, #0x18
-	lsrs r0, r6, #0x18
-	bl GetBoxedMonPtr
-	movs r1, #0xb
-	movs r2, #0
-	bl GetBoxMonData
-	cmp r0, #0
-	bne _0813B2F8
-	bl GetPCBoxToSendMon
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, r4
-	beq _0813B2DE
-	ldr r0, _0813B2F4
-	bl FlagClear
-_0813B2DE:
-	ldr r0, _0813B2F0
-	lsrs r1, r7, #0x10
-	bl VarSet
-	bl ShouldShowBoxWasFullMessage
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0813B314
-	.align 2, 0
-_0813B2F0: .4byte 0x4036
-_0813B2F4: .4byte 0x000008D7
-_0813B2F8:
-	adds r5, #1
-	cmp r5, #0x1d
-	ble _0813B2B6
-	adds r4, #1
-	cmp r4, #0xe
-	bne _0813B306
-	movs r4, #0
-_0813B306:
-	bl StorageGetCurrentBox
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r4, r0
-	bne _0813B2B0
-	movs r0, #0
-_0813B314:
-	pop {r4, r5, r6, r7}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsDestinationBoxFull
 
+.if FIELD_SPECIALS_PC_BOX_SIDE == 1
 	thumb_func_start CreateUnusualWeatherEvent
 CreateUnusualWeatherEvent:
 	push {r4, lr}
