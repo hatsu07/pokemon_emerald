@@ -418,6 +418,152 @@ bool8 IsDestinationBoxFull(void)
 }
 #endif
 
+extern u16 Random(void);
+extern void SetCurrentAndNextWeather(u8 weather);
+extern u8 gStringVar1[];
+extern const u8 sAbnormalWeatherMapNumbers_GetName[];
+extern const u8 sAbnormalWeatherMapNumbers_HasExpired[];
+
+#define VAR_ABNORMAL_WEATHER_LOCATION 0x4037
+#define VAR_ABNORMAL_WEATHER_STEP_COUNTER 0x4038
+#define VAR_SHOULD_END_ABNORMAL_WEATHER 0x4039
+#define FLAG_DEFEATED_KYOGRE 0x01BE
+#define FLAG_DEFEATED_GROUDON 0x01BF
+#define ABNORMAL_WEATHER_NONE 0
+#define TERRA_CAVE_LOCATIONS 8
+#define TERRA_CAVE_LOCATIONS_START 1
+#define MARINE_CAVE_LOCATIONS 8
+#define MARINE_CAVE_LOCATIONS_START 9
+#define WEATHER_SUNNY 2
+
+struct AbnormalWeatherSaveLocationCompat
+{
+    u8 filler[4];
+    s8 mapGroup;
+    s8 mapNum;
+};
+
+#define ABNORMAL_WEATHER_SAVE1 \
+    ((struct AbnormalWeatherSaveLocationCompat *)gSaveBlock1Ptr)
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CREATE_UNUSUAL_WEATHER_EVENT)
+void CreateUnusualWeatherEvent(void)
+{
+    u16 randomValue = Random();
+    VarSet(VAR_ABNORMAL_WEATHER_STEP_COUNTER, 0);
+
+    if (FlagGet(FLAG_DEFEATED_KYOGRE) == TRUE)
+    {
+        VarSet(VAR_ABNORMAL_WEATHER_LOCATION,
+               (randomValue % TERRA_CAVE_LOCATIONS) + TERRA_CAVE_LOCATIONS_START);
+    }
+    else if (FlagGet(FLAG_DEFEATED_GROUDON) == TRUE)
+    {
+        VarSet(VAR_ABNORMAL_WEATHER_LOCATION,
+               (randomValue % MARINE_CAVE_LOCATIONS) + MARINE_CAVE_LOCATIONS_START);
+    }
+    else if ((randomValue & 1) == 0)
+    {
+        randomValue = Random();
+        VarSet(VAR_ABNORMAL_WEATHER_LOCATION,
+               (randomValue % TERRA_CAVE_LOCATIONS) + TERRA_CAVE_LOCATIONS_START);
+    }
+    else
+    {
+        randomValue = Random();
+        VarSet(VAR_ABNORMAL_WEATHER_LOCATION,
+               (randomValue % MARINE_CAVE_LOCATIONS) + MARINE_CAVE_LOCATIONS_START);
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_UNUSUAL_WEATHER_MAP_NAME_AND_TYPE)
+u32 GetUnusualWeatherMapNameAndType(void)
+{
+    u16 abnormalWeather = VarGet(VAR_ABNORMAL_WEATHER_LOCATION);
+
+    GetMapName(
+        gStringVar1,
+        sAbnormalWeatherMapNumbers_GetName[abnormalWeather - 1],
+        0);
+
+    if (abnormalWeather < MARINE_CAVE_LOCATIONS_START)
+        return FALSE;
+    else
+        return TRUE;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_UNUSUAL_WEATHER_HAS_EXPIRED)
+bool8 UnusualWeatherHasExpired(void)
+{
+    u16 steps = VarGet(VAR_ABNORMAL_WEATHER_STEP_COUNTER);
+    u16 abnormalWeather = VarGet(VAR_ABNORMAL_WEATHER_LOCATION);
+
+    if (abnormalWeather == ABNORMAL_WEATHER_NONE)
+        return FALSE;
+
+    if (++steps > 999)
+    {
+        VarSet(VAR_ABNORMAL_WEATHER_STEP_COUNTER, 0);
+        if (ABNORMAL_WEATHER_SAVE1->mapGroup == 24)
+        {
+            switch (ABNORMAL_WEATHER_SAVE1->mapNum)
+            {
+            case 101:
+            case 102:
+            case 103:
+            case 104:
+            case 105:
+                VarSet(VAR_SHOULD_END_ABNORMAL_WEATHER, 1);
+                return FALSE;
+            default:
+                break;
+            }
+        }
+
+        if (ABNORMAL_WEATHER_SAVE1->mapGroup == 0)
+        {
+            switch (ABNORMAL_WEATHER_SAVE1->mapNum)
+            {
+            case 52:
+            case 54:
+            case 55:
+            case 56:
+                VarSet(VAR_SHOULD_END_ABNORMAL_WEATHER, 1);
+                return FALSE;
+            default:
+                break;
+            }
+        }
+
+        if (ABNORMAL_WEATHER_SAVE1->mapNum
+                == sAbnormalWeatherMapNumbers_HasExpired[abnormalWeather - 1]
+            && ABNORMAL_WEATHER_SAVE1->mapGroup == 0)
+        {
+            return TRUE;
+        }
+        else
+        {
+            VarSet(VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_NONE);
+            return FALSE;
+        }
+    }
+    else
+    {
+        VarSet(VAR_ABNORMAL_WEATHER_STEP_COUNTER, steps);
+        return FALSE;
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_UNUSED_SET_WEATHER_SUNNY)
+void Unused_SetWeatherSunny(void)
+{
+    SetCurrentAndNextWeather(WEATHER_SUNNY);
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {

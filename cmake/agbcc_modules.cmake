@@ -312,6 +312,34 @@ add_agbcc_module(FIELD_SPECIALS_IS_DESTINATION_BOX_FULL field_specials_is_destin
 add_custom_target(field_specials_is_destination_box_full_candidate
     DEPENDS "${FIELD_SPECIALS_IS_DESTINATION_BOX_FULL_C_OBJECT}")
 
+add_agbcc_module(FIELD_SPECIALS_CREATE_UNUSUAL_WEATHER_EVENT field_specials_create_unusual_weather_event NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CREATE_UNUSUAL_WEATHER_EVENT
+    SYMBOL_SIZES CreateUnusualWeatherEvent=144)
+add_custom_target(field_specials_create_unusual_weather_event_candidate
+    DEPENDS "${FIELD_SPECIALS_CREATE_UNUSUAL_WEATHER_EVENT_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_GET_UNUSUAL_WEATHER_MAP_NAME_AND_TYPE field_specials_get_unusual_weather_map_name_and_type NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_GET_UNUSUAL_WEATHER_MAP_NAME_AND_TYPE
+    SYMBOL_SIZES GetUnusualWeatherMapNameAndType=60)
+add_custom_target(field_specials_get_unusual_weather_map_name_and_type_candidate
+    DEPENDS "${FIELD_SPECIALS_GET_UNUSUAL_WEATHER_MAP_NAME_AND_TYPE_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_UNUSUAL_WEATHER_HAS_EXPIRED field_specials_unusual_weather_has_expired NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_UNUSUAL_WEATHER_HAS_EXPIRED
+    SYMBOL_SIZES UnusualWeatherHasExpired=212)
+add_custom_target(field_specials_unusual_weather_has_expired_candidate
+    DEPENDS "${FIELD_SPECIALS_UNUSUAL_WEATHER_HAS_EXPIRED_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_UNUSED_SET_WEATHER_SUNNY field_specials_unused_set_weather_sunny NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_UNUSED_SET_WEATHER_SUNNY
+    SYMBOL_SIZES Unused_SetWeatherSunny=12)
+add_custom_target(field_specials_unused_set_weather_sunny_candidate
+    DEPENDS "${FIELD_SPECIALS_UNUSED_SET_WEATHER_SUNNY_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -479,6 +507,10 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON_C_OBJECT}"
     "${FIELD_SPECIALS_SHOULD_SHOW_BOX_WAS_FULL_MESSAGE_C_OBJECT}"
     "${FIELD_SPECIALS_IS_DESTINATION_BOX_FULL_C_OBJECT}"
+    "${FIELD_SPECIALS_CREATE_UNUSUAL_WEATHER_EVENT_C_OBJECT}"
+    "${FIELD_SPECIALS_GET_UNUSUAL_WEATHER_MAP_NAME_AND_TYPE_C_OBJECT}"
+    "${FIELD_SPECIALS_UNUSUAL_WEATHER_HAS_EXPIRED_C_OBJECT}"
+    "${FIELD_SPECIALS_UNUSED_SET_WEATHER_SUNNY_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_pc_box_helpers.o")
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})
