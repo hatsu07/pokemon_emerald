@@ -3386,6 +3386,199 @@ void ScrollableMultichoice_ClosePersistentMenu(void)
 #endif
 
 
+
+struct FieldSpecialsDeoxysSaveBlock1Compat
+{
+    u8 filler0000[4];
+    u8 mapGroup;
+    u8 mapNum;
+};
+
+extern struct FieldSpecialsDeoxysSaveBlock1Compat *FieldSpecialsDeoxysSaveBlock1Ptr
+    __asm__("gSaveBlock1Ptr");
+extern const u16 FieldSpecialsDeoxysRockPalettes[][16]
+    __asm__("sDeoxysRockPalettes");
+extern const u8 FieldSpecialsDeoxysRockCoords[][2]
+    __asm__("sDeoxysRockCoords");
+extern const u8 FieldSpecialsStoneMaxStepCounts[]
+    __asm__("sStoneMaxStepCounts");
+extern u32 FieldSpecialsFieldEffectArguments[]
+    __asm__("gFieldEffectArguments");
+extern u16 FieldSpecialsSpecialVarResult
+    __asm__("gSpecialVar_Result");
+
+extern void FieldSpecialsEnableBothScriptContexts(void)
+    __asm__("EnableBothScriptContexts");
+extern u8 FieldSpecialsTryGetEventObjectIdByLocalIdAndMap(
+    u8 localId, u8 mapNum, u8 mapGroup, u8 *objectEventId)
+    __asm__("TryGetEventObjectIdByLocalIdAndMap");
+extern void FieldSpecialsOverworldSetEventObjTemplateCoords(
+    u8 localId, u8 x, u8 y)
+    __asm__("Overworld_SetEventObjTemplateCoords");
+
+extern u32 FieldEffectStart(u8 id);
+extern bool8 FieldEffectActiveListContains(u8 id);
+
+#define FS_FLAG_DEOXYS_ROCK_COMPLETE 0x08D4
+#define FS_VAR_DEOXYS_ROCK_STEP_COUNT 0x4034
+#define FS_VAR_DEOXYS_ROCK_LEVEL 0x4035
+
+#define FS_DEOXYS_ROCK_LEVELS 11
+#define FS_DEOXYS_ROCK_COMPLETE 3
+#define FS_DEOXYS_ROCK_FAILED 0
+#define FS_DEOXYS_ROCK_SOLVED 2
+#define FS_DEOXYS_ROCK_PROGRESSED 1
+
+#define FS_BIRTH_ISLAND_ROCK_LOCAL_ID 1
+#define FS_BIRTH_ISLAND_MAP_NUM 58
+#define FS_BIRTH_ISLAND_MAP_GROUP 26
+#define FS_BIRTH_ISLAND_PACKED_LOCATION 0x3A1A
+
+#define FS_DEOXYS_ROCK_PAL_DEST 0x01A0
+#define FS_DEOXYS_ROCK_PAL_SIZE 8
+#define FS_DEOXYS_ROCK_BLEND_MASK 0x04000000
+
+#define FS_SE_DEOXYS_ROCK_FAIL 0x00C4
+#define FS_SE_DEOXYS_ROCK_MOVE 0x0104
+#define FS_FLDEFF_MOVE_DEOXYS_ROCK 0x42
+
+void Task_DeoxysRockInteraction(u8 taskId);
+void ChangeDeoxysRockLevel(u8 rockLevel);
+void WaitForDeoxysRockMovement(u8 taskId);
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_DO_DEOXYS_ROCK_INTERACTION)
+void DoDeoxysRockInteraction(void)
+{
+    CreateTask(Task_DeoxysRockInteraction, 8);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_DEOXYS_ROCK_INTERACTION)
+void Task_DeoxysRockInteraction(u8 taskId)
+{
+    if (FlagGet(FS_FLAG_DEOXYS_ROCK_COMPLETE) == TRUE)
+    {
+        FieldSpecialsSpecialVarResult = FS_DEOXYS_ROCK_COMPLETE;
+        FieldSpecialsEnableBothScriptContexts();
+        DestroyTask(taskId);
+    }
+    else
+    {
+        u16 rockLevel = VarGet(FS_VAR_DEOXYS_ROCK_LEVEL);
+        u16 stepCount = VarGet(FS_VAR_DEOXYS_ROCK_STEP_COUNT);
+
+        VarSet(FS_VAR_DEOXYS_ROCK_STEP_COUNT, 0);
+        if (rockLevel != 0
+            && FieldSpecialsStoneMaxStepCounts[rockLevel - 1] < stepCount)
+        {
+            ChangeDeoxysRockLevel(0);
+            VarSet(FS_VAR_DEOXYS_ROCK_LEVEL, 0);
+            FieldSpecialsSpecialVarResult = FS_DEOXYS_ROCK_FAILED;
+            DestroyTask(taskId);
+        }
+        else if (rockLevel == FS_DEOXYS_ROCK_LEVELS - 1)
+        {
+            FlagSet(FS_FLAG_DEOXYS_ROCK_COMPLETE);
+            FieldSpecialsSpecialVarResult = FS_DEOXYS_ROCK_SOLVED;
+            FieldSpecialsEnableBothScriptContexts();
+            DestroyTask(taskId);
+        }
+        else
+        {
+            rockLevel++;
+            ChangeDeoxysRockLevel(rockLevel);
+            VarSet(FS_VAR_DEOXYS_ROCK_LEVEL, rockLevel);
+            FieldSpecialsSpecialVarResult = FS_DEOXYS_ROCK_PROGRESSED;
+            DestroyTask(taskId);
+        }
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHANGE_DEOXYS_ROCK_LEVEL)
+void ChangeDeoxysRockLevel(u8 rockLevel)
+{
+    u8 objectEventId;
+
+    LoadPalette(
+        &FieldSpecialsDeoxysRockPalettes[rockLevel],
+        FS_DEOXYS_ROCK_PAL_DEST,
+        FS_DEOXYS_ROCK_PAL_SIZE);
+
+    FieldSpecialsTryGetEventObjectIdByLocalIdAndMap(
+        FS_BIRTH_ISLAND_ROCK_LOCAL_ID,
+        FieldSpecialsDeoxysSaveBlock1Ptr->mapNum,
+        FieldSpecialsDeoxysSaveBlock1Ptr->mapGroup,
+        &objectEventId);
+
+    if (rockLevel == 0)
+        PlaySE(FS_SE_DEOXYS_ROCK_FAIL);
+    else
+        PlaySE(FS_SE_DEOXYS_ROCK_MOVE);
+
+    CreateTask(WaitForDeoxysRockMovement, 8);
+
+    FieldSpecialsFieldEffectArguments[0] = FS_BIRTH_ISLAND_ROCK_LOCAL_ID;
+    FieldSpecialsFieldEffectArguments[1] = FS_BIRTH_ISLAND_MAP_NUM;
+    FieldSpecialsFieldEffectArguments[2] = FS_BIRTH_ISLAND_MAP_GROUP;
+    FieldSpecialsFieldEffectArguments[3] =
+        FieldSpecialsDeoxysRockCoords[rockLevel][0];
+    FieldSpecialsFieldEffectArguments[4] =
+        FieldSpecialsDeoxysRockCoords[rockLevel][1];
+
+    if (rockLevel == 0)
+        FieldSpecialsFieldEffectArguments[5] = 60;
+    else
+        FieldSpecialsFieldEffectArguments[5] = 5;
+
+    FieldEffectStart(FS_FLDEFF_MOVE_DEOXYS_ROCK);
+    FieldSpecialsOverworldSetEventObjTemplateCoords(
+        FS_BIRTH_ISLAND_ROCK_LOCAL_ID,
+        FieldSpecialsDeoxysRockCoords[rockLevel][0],
+        FieldSpecialsDeoxysRockCoords[rockLevel][1]);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_WAIT_FOR_DEOXYS_ROCK_MOVEMENT)
+void WaitForDeoxysRockMovement(u8 taskId)
+{
+    if (FieldEffectActiveListContains(FS_FLDEFF_MOVE_DEOXYS_ROCK) == FALSE)
+    {
+        FieldSpecialsEnableBothScriptContexts();
+        DestroyTask(taskId);
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_INCREMENT_BIRTH_ISLAND_ROCK_STEP_COUNT)
+void IncrementBirthIslandRockStepCount(void)
+{
+    u16 stepCount = VarGet(FS_VAR_DEOXYS_ROCK_STEP_COUNT);
+
+    if (*(u16 *)&FieldSpecialsDeoxysSaveBlock1Ptr->mapGroup
+        == FS_BIRTH_ISLAND_PACKED_LOCATION)
+    {
+        if (++stepCount > 99)
+            VarSet(FS_VAR_DEOXYS_ROCK_STEP_COUNT, 0);
+        else
+            VarSet(FS_VAR_DEOXYS_ROCK_STEP_COUNT, stepCount);
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_DEOXYS_ROCK_PALETTE)
+void SetDeoxysRockPalette(void)
+{
+    LoadPalette(
+        &FieldSpecialsDeoxysRockPalettes[
+            (u8)VarGet(FS_VAR_DEOXYS_ROCK_LEVEL)],
+        FS_DEOXYS_ROCK_PAL_DEST,
+        FS_DEOXYS_ROCK_PAL_SIZE);
+    BlendPalettes(FS_DEOXYS_ROCK_BLEND_MASK, 16, 0);
+}
+#endif
+
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
