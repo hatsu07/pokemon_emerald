@@ -4740,6 +4740,96 @@ void PetalburgGymSpecial2(void)
 }
 #endif
 
+struct FieldSpecialsFinalSaveBlock2Compat
+{
+    u8 filler0000[8];
+    u8 gender;
+    u8 filler0009;
+    u8 trainerId[4];
+};
+
+extern struct FieldSpecialsFinalSaveBlock2Compat *FieldSpecialsFinalSaveBlock2Ptr
+    __asm__("gSaveBlock2Ptr");
+extern u16 FieldSpecialsFinalSpecialVar8005
+    __asm__("gSpecialVar_0x8005");
+extern u8 FieldSpecialsFinalStringVar1[]
+    __asm__("gStringVar1");
+extern u8 FieldSpecialsFinalStringVar4[]
+    __asm__("gStringVar4");
+extern const u8 FieldSpecialsTextBigGuy[]
+    __asm__("sText_BigGuy");
+extern const u8 FieldSpecialsTextBigGirl[]
+    __asm__("sText_BigGirl");
+extern const u8 FieldSpecialsTextDaughter[]
+    __asm__("sText_Daughter");
+extern const u8 FieldSpecialsTextSon[]
+    __asm__("sText_Son");
+extern u8 FieldSpecialsFinalBattleOutcome
+    __asm__("gBattleOutcome");
+extern void FieldSpecialsFinalSetWarpDestination(
+    u8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y)
+    __asm__("SetWarpDestination");
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_FIELD_MESSAGE_STRING_VAR4)
+void ShowFieldMessageStringVar4(void)
+{
+    ShowFieldMessage(FieldSpecialsFinalStringVar4);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_STORE_PLAYER_COORDS_IN_VARS)
+void StorePlayerCoordsInVars(void)
+{
+    FieldSpecialsSpecialVar8004 = FieldSpecialsLinkSaveBlock1Ptr->posX;
+    FieldSpecialsFinalSpecialVar8005 = FieldSpecialsLinkSaveBlock1Ptr->posY;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_PLAYER_TRAINER_ID_ONES_DIGIT)
+u8 GetPlayerTrainerIdOnesDigit(void)
+{
+    return (u16)((FieldSpecialsFinalSaveBlock2Ptr->trainerId[1] << 8)
+        | FieldSpecialsFinalSaveBlock2Ptr->trainerId[0]) % 10;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_PLAYER_BIG_GUY_GIRL_STRING)
+void GetPlayerBigGuyGirlString(void)
+{
+    if (FieldSpecialsFinalSaveBlock2Ptr->gender == 0)
+        StringCopy(FieldSpecialsFinalStringVar1, FieldSpecialsTextBigGuy);
+    else
+        StringCopy(FieldSpecialsFinalStringVar1, FieldSpecialsTextBigGirl);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_RIVAL_SON_DAUGHTER_STRING)
+void GetRivalSonDaughterString(void)
+{
+    if (FieldSpecialsFinalSaveBlock2Ptr->gender == 0)
+        StringCopy(FieldSpecialsFinalStringVar1, FieldSpecialsTextDaughter);
+    else
+        StringCopy(FieldSpecialsFinalStringVar1, FieldSpecialsTextSon);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_BATTLE_OUTCOME)
+u8 GetBattleOutcome(void)
+{
+    return FieldSpecialsFinalBattleOutcome;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CABLE_CAR_WARP)
+void CableCarWarp(void)
+{
+    if (FieldSpecialsSpecialVar8004 != 0)
+        FieldSpecialsFinalSetWarpDestination(0x13, 0, -1, 6, 4);
+    else
+        FieldSpecialsFinalSetWarpDestination(0x13, 1, -1, 6, 4);
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
