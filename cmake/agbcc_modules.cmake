@@ -361,6 +361,27 @@ add_agbcc_module(FIELD_SPECIALS_SHOULD_DISTRIBUTE_EON_TICKET field_specials_shou
 add_custom_target(field_specials_should_distribute_eon_ticket_candidate
     DEPENDS "${FIELD_SPECIALS_SHOULD_DISTRIBUTE_EON_TICKET_C_OBJECT}")
 
+add_agbcc_module(FIELD_SPECIALS_BATTLE_TOWER_RECONNECT_LINK field_specials_battle_tower_reconnect_link NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_BATTLE_TOWER_RECONNECT_LINK
+    SYMBOL_SIZES BattleTowerReconnectLink=52)
+add_custom_target(field_specials_battle_tower_reconnect_link_candidate
+    DEPENDS "${FIELD_SPECIALS_BATTLE_TOWER_RECONNECT_LINK_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER field_specials_link_retire_status_with_battle_tower_partner NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER
+    SYMBOL_SIZES LinkRetireStatusWithBattleTowerPartner=20)
+add_custom_target(field_specials_link_retire_status_with_battle_tower_partner_candidate
+    DEPENDS "${FIELD_SPECIALS_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_TASK_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER field_specials_task_link_retire_status_with_battle_tower_partner NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_TASK_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER
+    SYMBOL_SIZES Task_LinkRetireStatusWithBattleTowerPartner=604)
+add_custom_target(field_specials_task_link_retire_status_with_battle_tower_partner_candidate
+    DEPENDS "${FIELD_SPECIALS_TASK_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -535,6 +556,9 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_GET_MART_EMPLOYEE_OBJECT_EVENT_ID_C_OBJECT}"
     "${FIELD_SPECIALS_IS_TRAINER_REGISTERED_C_OBJECT}"
     "${FIELD_SPECIALS_SHOULD_DISTRIBUTE_EON_TICKET_C_OBJECT}"
+    "${FIELD_SPECIALS_BATTLE_TOWER_RECONNECT_LINK_C_OBJECT}"
+    "${FIELD_SPECIALS_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER_C_OBJECT}"
+    "${FIELD_SPECIALS_TASK_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_specials_after_pc_box_helpers.o")
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})

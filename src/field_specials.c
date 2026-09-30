@@ -615,6 +615,173 @@ u32 ShouldDistributeEonTicket(void)
 }
 #endif
 
+extern u32 sBattleTowerMultiBattleTypeFlags;
+extern u32 gBattleTypeFlags;
+extern u8 sLinkWork37;
+extern void Task_ReconnectWithLinkPlayers(u8 taskId);
+extern void Task_LinkRetireStatusWithBattleTowerPartner(u8 taskId);
+extern u8 bitmask_all_link_players_but_self(void);
+extern bool8 SendBlock(u8 unused, const void *src, u16 size);
+extern u8 GetBlockReceivedStatus(void);
+extern u8 GetMultiplayerId(void);
+extern void ResetBlockReceivedFlag(u8 playerId);
+extern bool8 IsLinkTaskFinished(void);
+extern bool8 ShowFieldAutoScrollMessage(const u8 *str);
+extern u16 IsTextPrinterActive(u8 windowId);
+extern void SetLinkStandbyCallback(void);
+extern void SetCloseLinkCallback(void);
+extern void EnableBothScriptContexts(void);
+extern u16 gBlockRecvBuffer[4][0x80];
+extern u16 gSpecialVar_0x8005;
+extern u8 gWirelessCommType;
+extern const u8 gText_BattleDome_PartnerRetiredChallengeCanceled[];
+
+#define BATTLE_TOWER_LINK_CONTINUE 0
+#define BATTLE_TOWER_LINK_RETIRE 1
+#define BATTLE_TOWER_LINKSTAT_CONTINUE 0
+#define BATTLE_TOWER_LINKSTAT_BOTH_RETIRE 1
+#define BATTLE_TOWER_LINKSTAT_MEMBER_RETIRE 2
+#define BATTLE_TOWER_LINKSTAT_LEADER_RETIRE 3
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_BATTLE_TOWER_RECONNECT_LINK)
+void BattleTowerReconnectLink(void)
+{
+    sBattleTowerMultiBattleTypeFlags = gBattleTypeFlags;
+    gBattleTypeFlags = 0;
+
+    if (!sLinkWork37)
+        CreateTask(Task_ReconnectWithLinkPlayers, 5);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER)
+void LinkRetireStatusWithBattleTowerPartner(void)
+{
+    CreateTask(Task_LinkRetireStatusWithBattleTowerPartner, 5);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_LINK_RETIRE_STATUS_WITH_BATTLE_TOWER_PARTNER)
+void Task_LinkRetireStatusWithBattleTowerPartner(u8 taskId)
+{
+    switch (gTasks[taskId].data[0])
+    {
+    case 0:
+        if (!FuncIsActiveTask(Task_ReconnectWithLinkPlayers))
+            gTasks[taskId].data[0]++;
+        break;
+    case 1:
+        if (IsLinkTaskFinished() == TRUE)
+        {
+            if (GetMultiplayerId() == 0)
+            {
+                gTasks[taskId].data[0]++;
+            }
+            else
+            {
+                SendBlock(
+                    bitmask_all_link_players_but_self(),
+                    &gSpecialVar_0x8004,
+                    sizeof(gSpecialVar_0x8004));
+                gTasks[taskId].data[0]++;
+            }
+        }
+        break;
+    case 2:
+        if (GetBlockReceivedStatus() & 2)
+        {
+            if (GetMultiplayerId() == 0)
+            {
+                gSpecialVar_0x8005 = gBlockRecvBuffer[1][0];
+                ResetBlockReceivedFlag(1);
+
+                if (gSpecialVar_0x8004 == BATTLE_TOWER_LINK_RETIRE
+                 && gSpecialVar_0x8005 == BATTLE_TOWER_LINK_RETIRE)
+                    gSpecialVar_Result = BATTLE_TOWER_LINKSTAT_BOTH_RETIRE;
+                else if (gSpecialVar_0x8004 == BATTLE_TOWER_LINK_CONTINUE
+                      && gSpecialVar_0x8005 == BATTLE_TOWER_LINK_RETIRE)
+                    gSpecialVar_Result = BATTLE_TOWER_LINKSTAT_MEMBER_RETIRE;
+                else if (gSpecialVar_0x8004 == BATTLE_TOWER_LINK_RETIRE
+                      && gSpecialVar_0x8005 == BATTLE_TOWER_LINK_CONTINUE)
+                    gSpecialVar_Result = BATTLE_TOWER_LINKSTAT_LEADER_RETIRE;
+                else
+                    gSpecialVar_Result = BATTLE_TOWER_LINKSTAT_CONTINUE;
+            }
+            gTasks[taskId].data[0]++;
+        }
+        break;
+    case 3:
+        if (IsLinkTaskFinished() == TRUE)
+        {
+            if (GetMultiplayerId() != 0)
+            {
+                gTasks[taskId].data[0]++;
+            }
+            else
+            {
+                SendBlock(
+                    bitmask_all_link_players_but_self(),
+                    &gSpecialVar_Result,
+                    sizeof(gSpecialVar_Result));
+                gTasks[taskId].data[0]++;
+            }
+        }
+        break;
+    case 4:
+        if (GetBlockReceivedStatus() & 1)
+        {
+            if (GetMultiplayerId() != 0)
+            {
+                gSpecialVar_Result = gBlockRecvBuffer[0][0];
+                ResetBlockReceivedFlag(0);
+                gTasks[taskId].data[0]++;
+            }
+            else
+            {
+                gTasks[taskId].data[0]++;
+            }
+        }
+        break;
+    case 5:
+        if (GetMultiplayerId() == 0)
+        {
+            if (gSpecialVar_Result == BATTLE_TOWER_LINKSTAT_MEMBER_RETIRE)
+                ShowFieldAutoScrollMessage(gText_BattleDome_PartnerRetiredChallengeCanceled);
+        }
+        else
+        {
+            if (gSpecialVar_Result == BATTLE_TOWER_LINKSTAT_LEADER_RETIRE)
+                ShowFieldAutoScrollMessage(gText_BattleDome_PartnerRetiredChallengeCanceled);
+        }
+        gTasks[taskId].data[0]++;
+        break;
+    case 6:
+        if (!IsTextPrinterActive(0))
+            gTasks[taskId].data[0]++;
+        break;
+    case 7:
+        if (IsLinkTaskFinished() == TRUE)
+        {
+            SetLinkStandbyCallback();
+            gTasks[taskId].data[0]++;
+        }
+        break;
+    case 8:
+        if (IsLinkTaskFinished() == TRUE)
+            gTasks[taskId].data[0]++;
+        break;
+    case 9:
+        if (gWirelessCommType == 0)
+            SetCloseLinkCallback();
+
+        gBattleTypeFlags = sBattleTowerMultiBattleTypeFlags;
+        EnableBothScriptContexts();
+        DestroyTask(taskId);
+        break;
+    }
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
