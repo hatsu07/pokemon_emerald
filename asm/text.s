@@ -5,6 +5,9 @@
 .include "constants/constants.inc"
 .text
 .syntax unified
+	.ifndef TEXT_CLEAR_ARROW_PART
+	.set TEXT_CLEAR_ARROW_PART, 0
+	.endif
 	.ifndef TEXT_WAIT_PART
 	.set TEXT_WAIT_PART, 0
 	.endif
@@ -2298,6 +2301,7 @@ _080054D0:
 	thumb_func_end TextPrinterInitDownArrowCounters
 	.endif
 	.if TEXT_INIT_ARROW_PART != 1
+	.if TEXT_CLEAR_ARROW_PART != 3
 	.if TEXT_WAIT_PART != 3
 
 	thumb_func_start TextPrinterDrawDownArrow
@@ -2411,6 +2415,8 @@ _080055A4: .4byte sDarkDownArrowTiles
 _080055A8: .4byte sDownArrowYCoords
 	thumb_func_end TextPrinterDrawDownArrow
 
+	.endif
+	.if TEXT_CLEAR_ARROW_PART == 0
 	thumb_func_start TextPrinterClearDownArrow
 TextPrinterClearDownArrow:
 	push {r4, r5, lr}
@@ -2438,6 +2444,8 @@ TextPrinterClearDownArrow:
 	bx r0
 	.align 2, 0
 	thumb_func_end TextPrinterClearDownArrow
+	.endif
+	.if TEXT_CLEAR_ARROW_PART != 1
 
 	.endif
 	.if TEXT_WAIT_PART == 0
@@ -4595,6 +4603,7 @@ _08006684: .4byte sFontBoldJapaneseGlyphs
 _08006688: .4byte sTextWork7
 	thumb_func_end DecompressGlyph_Bold
 
+	.endif
 	.endif
 	.endif
 	.endif

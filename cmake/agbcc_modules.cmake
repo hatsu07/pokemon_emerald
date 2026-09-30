@@ -4661,3 +4661,11 @@ add_agbcc_module(
     NO_APPEND)
 list(APPEND ALL_OBJECTS
     "${TEXT_PRINTER_WAIT_C_OBJECT}")
+
+# TextPrinterClearDownArrow matching-C replacement.
+add_agbcc_module(
+    TEXT_PRINTER_CLEAR_DOWN_ARROW
+    text_printer_clear_down_arrow
+    NO_APPEND)
+list(APPEND ALL_OBJECTS
+    "${TEXT_PRINTER_CLEAR_DOWN_ARROW_C_OBJECT}")
