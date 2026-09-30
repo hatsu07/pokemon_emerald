@@ -4608,6 +4608,138 @@ void MauvilleGymSpecial3(void)
 
 
 
+extern u8 FieldSpecialsSlidingDoorNextFrameCounter
+    __asm__("sSlidingDoorNextFrameCounter");
+extern u8 FieldSpecialsSlidingDoorFrame
+    __asm__("sSlidingDoorFrame");
+extern const u8 FieldSpecialsSlidingDoorNextFrameDelay[]
+    __asm__("sSlidingDoorNextFrameDelay");
+extern const u16 FieldSpecialsPetalburgGymSlidingDoorMetatiles[]
+    __asm__("sPetalburgGymSlidingDoorMetatiles");
+extern void FieldSpecialsDrawWholeMapView(void)
+    __asm__("DrawWholeMapView");
+
+void Task_PetalburgGym(u8 taskId);
+void PetalburgGymFunc(u8 roomNumber, u16 metatileId);
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_PETALBURG_GYM_SPECIAL_1)
+void PetalburgGymSpecial1(void)
+{
+    FieldSpecialsSlidingDoorNextFrameCounter = 0;
+    FieldSpecialsSlidingDoorFrame = 0;
+    PlaySE(0x2C);
+    CreateTask(Task_PetalburgGym, 8);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_PETALBURG_GYM)
+void Task_PetalburgGym(u8 taskId)
+{
+    if (FieldSpecialsSlidingDoorNextFrameDelay[FieldSpecialsSlidingDoorFrame]
+        == FieldSpecialsSlidingDoorNextFrameCounter)
+    {
+        PetalburgGymFunc(
+            FieldSpecialsSpecialVar8004,
+            FieldSpecialsPetalburgGymSlidingDoorMetatiles[FieldSpecialsSlidingDoorFrame]);
+        FieldSpecialsSlidingDoorNextFrameCounter = 0;
+        if ((++FieldSpecialsSlidingDoorFrame) == 5)
+        {
+            DestroyTask(taskId);
+            FieldSpecialsEnableBothScriptContexts();
+        }
+    }
+    else
+    {
+        FieldSpecialsSlidingDoorNextFrameCounter++;
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_PETALBURG_GYM_FUNC)
+void PetalburgGymFunc(u8 roomNumber, u16 metatileId)
+{
+    u16 doorCoordsX[4];
+    u16 doorCoordsY[4];
+    u8 i;
+    u8 nDoors = 0;
+
+    switch (roomNumber)
+    {
+    case 1:
+        nDoors = 2;
+        doorCoordsX[0] = 1;
+        doorCoordsX[1] = 7;
+        doorCoordsY[0] = 104;
+        doorCoordsY[1] = 104;
+        break;
+    case 2:
+        nDoors = 2;
+        doorCoordsX[0] = 1;
+        doorCoordsX[1] = 7;
+        doorCoordsY[0] = 78;
+        doorCoordsY[1] = 78;
+        break;
+    case 3:
+        nDoors = 2;
+        doorCoordsX[0] = 1;
+        doorCoordsX[1] = 7;
+        doorCoordsY[0] = 91;
+        doorCoordsY[1] = 91;
+        break;
+    case 4:
+        nDoors = 1;
+        doorCoordsX[0] = 7;
+        doorCoordsY[0] = 39;
+        break;
+    case 5:
+        nDoors = 2;
+        doorCoordsX[0] = 1;
+        doorCoordsX[1] = 7;
+        doorCoordsY[0] = 52;
+        doorCoordsY[1] = 52;
+        break;
+    case 6:
+        nDoors = 1;
+        doorCoordsX[0] = 1;
+        doorCoordsY[0] = 65;
+        break;
+    case 7:
+        nDoors = 1;
+        doorCoordsX[0] = 7;
+        doorCoordsY[0] = 13;
+        break;
+    case 8:
+        nDoors = 1;
+        doorCoordsX[0] = 1;
+        doorCoordsY[0] = 26;
+        break;
+    }
+
+    for (i = 0; i < nDoors; i++)
+    {
+        FieldSpecialsMapGridSetMetatileIdAt(
+            doorCoordsX[i] + 7,
+            doorCoordsY[i] + 7,
+            metatileId | 0xC00);
+        FieldSpecialsMapGridSetMetatileIdAt(
+            doorCoordsX[i] + 7,
+            doorCoordsY[i] + 8,
+            (metatileId + 8) | 0xC00);
+    }
+
+    FieldSpecialsDrawWholeMapView();
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_PETALBURG_GYM_SPECIAL_2)
+void PetalburgGymSpecial2(void)
+{
+    PetalburgGymFunc(
+        FieldSpecialsSpecialVar8004,
+        FieldSpecialsPetalburgGymSlidingDoorMetatiles[4]);
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
