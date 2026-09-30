@@ -3033,6 +3033,359 @@ u16 GetFrontierBattlePoints(void)
 }
 #endif
 
+
+struct TextPrinterTemplate;
+
+extern void FillWindowPixelRect(
+    u8 windowId, u8 fillValue, u16 x, u16 y, u16 width, u16 height);
+extern const u8 gText_SelectorArrow[];
+
+extern u8 FieldSpecialsExchangeItemIconWindowId
+    __asm__("sFrontierExchangeCorner_ItemIconWindowId");
+extern const struct WindowTemplate FieldSpecialsExchangeItemIconWindowTemplate
+    __asm__("sFrontierExchangeCorner_ItemIconWindowTemplate");
+
+extern const u8 *const FieldSpecialsExchangeDecorationTextTable[]
+    __asm__("gBattleFrontierExchangeServiceDecorationTextTable");
+extern const u8 *const FieldSpecialsExchangeLargeDollTextTable[]
+    __asm__("gBattleFrontierExchangeServiceLargeDollTextTable");
+extern const u8 *const FieldSpecialsExchangeVitaminTextTable[]
+    __asm__("gBattleFrontierExchangeServiceVitaminTextTable");
+extern const u8 *const FieldSpecialsExchangeHeldItemTextTable[]
+    __asm__("gBattleFrontierExchangeServiceHeldItemTextTable");
+
+extern const u16 FieldSpecialsExchangeDecor1[]
+    __asm__("sFrontierExchangeCorner_Decor1");
+extern const u16 FieldSpecialsExchangeDecor2[]
+    __asm__("sFrontierExchangeCorner_Decor2");
+extern const u16 FieldSpecialsExchangeVitamins[]
+    __asm__("sFrontierExchangeCorner_Vitamins");
+extern const u16 FieldSpecialsExchangeHoldItems[]
+    __asm__("sFrontierExchangeCorner_HoldItems");
+
+extern u8 FieldSpecialsScrollableItemSpriteId
+    __asm__("sScrollableMultichoice_ItemSpriteId");
+extern void *FieldSpecialsScrollableListMenuItem
+    __asm__("sScrollableMultichoice_ListMenuItem");
+extern const u8 *const FieldSpecialsScrollableOptions[][16]
+    __asm__("sScrollableMultichoiceOptions");
+
+extern const u16 FieldSpecialsTutorMoves1[]
+    __asm__("sBattleFrontier_TutorMoves1");
+extern const u16 FieldSpecialsTutorMoves2[]
+    __asm__("sBattleFrontier_TutorMoves2");
+extern const u16 FieldSpecialsAllTutorMoves[]
+    __asm__("gTutorMoves");
+extern const u8 FieldSpecialsMoveNames[][8]
+    __asm__("gMoveNames");
+
+extern u8 FieldSpecialsTutorWindowId
+    __asm__("sTutorMoveAndElevatorWindowId");
+extern const struct WindowTemplate FieldSpecialsTutorWindowTemplate
+    __asm__("sBattleFrontierTutor_WindowTemplate");
+extern const u8 *const FieldSpecialsTutorMoveDescriptions1[]
+    __asm__("sBattleFrontier_TutorMoveDescriptions1");
+extern const u8 *const FieldSpecialsTutorMoveDescriptions2[]
+    __asm__("sBattleFrontier_TutorMoveDescriptions2");
+
+extern void FieldSpecialsTaskWaitReturnToList(u8 taskId)
+    __asm__("Task_ScrollableMultichoice_WaitReturnToList");
+
+extern u16 FieldSpecialsAddTextPrinterParameterized2(
+    u8 windowId, u8 fontId, const u8 *str, u8 speed,
+    void (*callback)(struct TextPrinterTemplate *, u16),
+    u8 fgColor, u8 bgColor, u8 shadowColor)
+    __asm__("AddTextPrinterParameterized2");
+extern void FieldSpecialsAddTextPrinterParameterized5(
+    u8 windowId, u8 fontId, const u8 *str, u8 x, u8 y, u8 speed,
+    void (*callback)(struct TextPrinterTemplate *, u16),
+    u8 letterSpacing, u8 lineSpacing)
+    __asm__("AddTextPrinterParameterized5");
+extern u8 FieldSpecialsAddDecorationIconObject(
+    u8 decor, s16 x, s16 y, u8 priority, u16 tilesTag, u16 paletteTag)
+    __asm__("AddDecorationIconObject");
+extern u8 FieldSpecialsAddItemIconSprite(
+    u16 tilesTag, u16 paletteTag, u16 itemId)
+    __asm__("AddItemIconSprite");
+extern void FieldSpecialsDestroySpriteAndFreeResources(struct Sprite *sprite)
+    __asm__("DestroySpriteAndFreeResources");
+extern void FieldSpecialsListMenuGetScrollAndRow(
+    u8 listTaskId, u16 *scrollOffset, u16 *selectedRow)
+    __asm__("ListMenuGetScrollAndRow");
+extern void FieldSpecialsDestroyListMenuTask(
+    u8 listTaskId, u16 *scrollOffset, u16 *selectedRow)
+    __asm__("DestroyListMenuTask");
+extern void FieldSpecialsFree(void *ptr)
+    __asm__("Free");
+
+#define FS_EXCHANGE_MENU_DECOR_1 3
+#define FS_EXCHANGE_MENU_DECOR_2 4
+#define FS_EXCHANGE_MENU_VITAMINS 5
+#define FS_EXCHANGE_MENU_HOLD_ITEMS 6
+#define FS_TUTOR_MENU_1 9
+#define FS_TUTOR_MENU_2 10
+#define FS_TAG_ITEM_ICON 0x157C
+#define FS_MAX_SPRITES 64
+#define FS_ITEM_LIST_END 0xFFFF
+#define FS_FONT_NORMAL 1
+#define FS_TEXT_COLOR_DARK_GRAY 2
+#define FS_TEXT_COLOR_WHITE 1
+#define FS_TEXT_COLOR_LIGHT_GRAY 3
+#define FS_COPYWIN_GFX 2
+#define FS_COPYWIN_FULL 3
+#define FS_TEXT_SKIP_DRAW 0xFF
+#define FS_MAX_SCROLL_MULTI_ON_SCREEN 6
+#define FS_TUTOR_MOVE_COUNT 30
+#define FS_VAR_TEMP_FRONTIER_TUTOR_ID 0x400E
+#define FS_VAR_TEMP_FRONTIER_TUTOR_SELECTION 0x400D
+#define FS_TASK_NONE 0xFF
+
+void ShowFrontierExchangeCornerItemIcon(u16 item);
+void ShowBattleFrontierTutorMoveDescription(u8 menu, u16 selection);
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_FRONTIER_EXCHANGE_CORNER_ITEM_ICON_WINDOW)
+void ShowFrontierExchangeCornerItemIconWindow(void)
+{
+    FieldSpecialsExchangeItemIconWindowId =
+        AddWindow(&FieldSpecialsExchangeItemIconWindowTemplate);
+    SetStandardWindowBorderStyle(FieldSpecialsExchangeItemIconWindowId, FALSE);
+    CopyWindowToVram(FieldSpecialsExchangeItemIconWindowId, FS_COPYWIN_GFX);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CLOSE_FRONTIER_EXCHANGE_CORNER_ITEM_ICON_WINDOW)
+void CloseFrontierExchangeCornerItemIconWindow(void)
+{
+    ClearStdWindowAndFrameToTransparent(FieldSpecialsExchangeItemIconWindowId, TRUE);
+    RemoveWindow(FieldSpecialsExchangeItemIconWindowId);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_FILL_FRONTIER_EXCHANGE_CORNER_WINDOW_AND_ITEM_ICON)
+void FillFrontierExchangeCornerWindowAndItemIcon(u16 menu, u16 selection)
+{
+    if (menu >= FS_EXCHANGE_MENU_DECOR_1 && menu <= FS_EXCHANGE_MENU_HOLD_ITEMS)
+    {
+        FillWindowPixelRect(0, 0x11, 0, 0, 176, 32);
+        switch (menu)
+        {
+        case FS_EXCHANGE_MENU_DECOR_1:
+            FieldSpecialsAddTextPrinterParameterized2(
+                0, FS_FONT_NORMAL, FieldSpecialsExchangeDecorationTextTable[selection],
+                0, NULL, FS_TEXT_COLOR_DARK_GRAY, FS_TEXT_COLOR_WHITE, FS_TEXT_COLOR_LIGHT_GRAY);
+            if (FieldSpecialsExchangeDecor1[selection] == FS_ITEM_LIST_END)
+                ShowFrontierExchangeCornerItemIcon(FieldSpecialsExchangeDecor1[selection]);
+            else
+            {
+                FreeSpriteTilesByTag(FS_TAG_ITEM_ICON);
+                FreeSpritePaletteByTag(FS_TAG_ITEM_ICON);
+                FieldSpecialsScrollableItemSpriteId =
+                    FieldSpecialsAddDecorationIconObject(
+                        FieldSpecialsExchangeDecor1[selection], 33, 88, 0,
+                        FS_TAG_ITEM_ICON, FS_TAG_ITEM_ICON);
+            }
+            break;
+        case FS_EXCHANGE_MENU_DECOR_2:
+            FieldSpecialsAddTextPrinterParameterized2(
+                0, FS_FONT_NORMAL, FieldSpecialsExchangeLargeDollTextTable[selection],
+                0, NULL, FS_TEXT_COLOR_DARK_GRAY, FS_TEXT_COLOR_WHITE, FS_TEXT_COLOR_LIGHT_GRAY);
+            if (FieldSpecialsExchangeDecor2[selection] == FS_ITEM_LIST_END)
+                ShowFrontierExchangeCornerItemIcon(FieldSpecialsExchangeDecor2[selection]);
+            else
+            {
+                FreeSpriteTilesByTag(FS_TAG_ITEM_ICON);
+                FreeSpritePaletteByTag(FS_TAG_ITEM_ICON);
+                FieldSpecialsScrollableItemSpriteId =
+                    FieldSpecialsAddDecorationIconObject(
+                        FieldSpecialsExchangeDecor2[selection], 33, 88, 0,
+                        FS_TAG_ITEM_ICON, FS_TAG_ITEM_ICON);
+            }
+            break;
+        case FS_EXCHANGE_MENU_VITAMINS:
+            FieldSpecialsAddTextPrinterParameterized2(
+                0, FS_FONT_NORMAL, FieldSpecialsExchangeVitaminTextTable[selection],
+                0, NULL, FS_TEXT_COLOR_DARK_GRAY, FS_TEXT_COLOR_WHITE, FS_TEXT_COLOR_LIGHT_GRAY);
+            ShowFrontierExchangeCornerItemIcon(FieldSpecialsExchangeVitamins[selection]);
+            break;
+        case FS_EXCHANGE_MENU_HOLD_ITEMS:
+            FieldSpecialsAddTextPrinterParameterized2(
+                0, FS_FONT_NORMAL, FieldSpecialsExchangeHeldItemTextTable[selection],
+                0, NULL, FS_TEXT_COLOR_DARK_GRAY, FS_TEXT_COLOR_WHITE, FS_TEXT_COLOR_LIGHT_GRAY);
+            ShowFrontierExchangeCornerItemIcon(FieldSpecialsExchangeHoldItems[selection]);
+            break;
+        }
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_FRONTIER_EXCHANGE_CORNER_ITEM_ICON)
+void ShowFrontierExchangeCornerItemIcon(u16 item)
+{
+    FreeSpriteTilesByTag(FS_TAG_ITEM_ICON);
+    FreeSpritePaletteByTag(FS_TAG_ITEM_ICON);
+    FieldSpecialsScrollableItemSpriteId =
+        FieldSpecialsAddItemIconSprite(FS_TAG_ITEM_ICON, FS_TAG_ITEM_ICON, item);
+    if (FieldSpecialsScrollableItemSpriteId != FS_MAX_SPRITES)
+    {
+        gSprites[FieldSpecialsScrollableItemSpriteId].oam.priority = 0;
+        gSprites[FieldSpecialsScrollableItemSpriteId].x = 36;
+        gSprites[FieldSpecialsScrollableItemSpriteId].y = 92;
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_HIDE_FRONTIER_EXCHANGE_CORNER_ITEM_ICON)
+void HideFrontierExchangeCornerItemIcon(u16 menu, u16 unused)
+{
+    if (FieldSpecialsScrollableItemSpriteId != FS_MAX_SPRITES)
+    {
+        switch (menu)
+        {
+        case FS_EXCHANGE_MENU_DECOR_1:
+        case FS_EXCHANGE_MENU_DECOR_2:
+        case FS_EXCHANGE_MENU_VITAMINS:
+        case FS_EXCHANGE_MENU_HOLD_ITEMS:
+            FieldSpecialsDestroySpriteAndFreeResources(
+                &gSprites[FieldSpecialsScrollableItemSpriteId]);
+            break;
+        }
+        FieldSpecialsScrollableItemSpriteId = FS_MAX_SPRITES;
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_BUFFER_BATTLE_FRONTIER_TUTOR_MOVE_NAME)
+void BufferBattleFrontierTutorMoveName(void)
+{
+    if (gSpecialVar_0x8005 != 0)
+        StringCopy(gStringVar1, FieldSpecialsMoveNames[FieldSpecialsTutorMoves2[gSpecialVar_0x8004]]);
+    else
+        StringCopy(gStringVar1, FieldSpecialsMoveNames[FieldSpecialsTutorMoves1[gSpecialVar_0x8004]]);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_BATTLE_FRONTIER_TUTOR_WINDOW)
+void ShowBattleFrontierTutorWindow(u8 menu, u16 selection)
+{
+    if (menu == FS_TUTOR_MENU_1 || menu == FS_TUTOR_MENU_2)
+    {
+        FieldSpecialsTutorWindowId = AddWindow(&FieldSpecialsTutorWindowTemplate);
+        SetStandardWindowBorderStyle(FieldSpecialsTutorWindowId, FALSE);
+        ShowBattleFrontierTutorMoveDescription(menu, selection);
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_BATTLE_FRONTIER_TUTOR_MOVE_DESCRIPTION)
+void ShowBattleFrontierTutorMoveDescription(u8 menu, u16 selection)
+{
+    if (menu == FS_TUTOR_MENU_1 || menu == FS_TUTOR_MENU_2)
+    {
+        FillWindowPixelRect(FieldSpecialsTutorWindowId, 0x11, 0, 0, 80, 48);
+        if (menu == FS_TUTOR_MENU_2)
+            AddTextPrinterParameterized(
+                FieldSpecialsTutorWindowId, FS_FONT_NORMAL,
+                FieldSpecialsTutorMoveDescriptions2[selection], 0, 2, 0, NULL);
+        else
+            AddTextPrinterParameterized(
+                FieldSpecialsTutorWindowId, FS_FONT_NORMAL,
+                FieldSpecialsTutorMoveDescriptions1[selection], 0, 2, 0, NULL);
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CLOSE_BATTLE_FRONTIER_TUTOR_WINDOW)
+void CloseBattleFrontierTutorWindow(void)
+{
+    ClearStdWindowAndFrameToTransparent(FieldSpecialsTutorWindowId, TRUE);
+    RemoveWindow(FieldSpecialsTutorWindowId);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_REDRAW_PERSISTENT_MENU)
+void ScrollableMultichoice_RedrawPersistentMenu(void)
+{
+    u16 scrollOffset;
+    u16 selectedRow;
+    u8 i;
+    u8 taskId = FindTaskIdByFunc(FieldSpecialsTaskWaitReturnToList);
+    if (taskId != FS_TASK_NONE)
+    {
+        struct Task *task = &gTasks[taskId];
+        FieldSpecialsListMenuGetScrollAndRow(task->data[14], &scrollOffset, &selectedRow);
+        SetStandardWindowBorderStyle(task->data[13], FALSE);
+        for (i = 0; i < FS_MAX_SCROLL_MULTI_ON_SCREEN; i++)
+            FieldSpecialsAddTextPrinterParameterized5(
+                task->data[13], FS_FONT_NORMAL,
+                FieldSpecialsScrollableOptions[gSpecialVar_0x8004][scrollOffset + i],
+                10, i * 16, FS_TEXT_SKIP_DRAW, NULL, 0, 0);
+        AddTextPrinterParameterized(
+            task->data[13], FS_FONT_NORMAL, gText_SelectorArrow,
+            0, selectedRow * 16, FS_TEXT_SKIP_DRAW, NULL);
+        PutWindowTilemap(task->data[13]);
+        CopyWindowToVram(task->data[13], FS_COPYWIN_FULL);
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_BATTLE_FRONTIER_TUTOR_MOVE_INDEX)
+void GetBattleFrontierTutorMoveIndex(void)
+{
+    u8 i;
+    u16 moveTutor = 0;
+    u16 moveIndex = 0;
+    gSpecialVar_0x8005 = 0;
+    moveTutor = VarGet(FS_VAR_TEMP_FRONTIER_TUTOR_ID);
+    moveIndex = VarGet(FS_VAR_TEMP_FRONTIER_TUTOR_SELECTION);
+    if (moveTutor != 0)
+    {
+        i = 0;
+        do
+        {
+            if (FieldSpecialsAllTutorMoves[i] == FieldSpecialsTutorMoves2[moveIndex])
+            {
+                gSpecialVar_0x8005 = i;
+                break;
+            }
+            i++;
+        } while (i < FS_TUTOR_MOVE_COUNT);
+    }
+    else
+    {
+        i = 0;
+        do
+        {
+            if (FieldSpecialsAllTutorMoves[i] == FieldSpecialsTutorMoves1[moveIndex])
+            {
+                gSpecialVar_0x8005 = i;
+                break;
+            }
+            i++;
+        } while (i < FS_TUTOR_MOVE_COUNT);
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_CLOSE_PERSISTENT_MENU)
+void ScrollableMultichoice_ClosePersistentMenu(void)
+{
+    u8 taskId = FindTaskIdByFunc(FieldSpecialsTaskWaitReturnToList);
+    if (taskId != FS_TASK_NONE)
+    {
+        struct Task *task = &gTasks[taskId];
+        FieldSpecialsDestroyListMenuTask(task->data[14], NULL, NULL);
+        FieldSpecialsFree(FieldSpecialsScrollableListMenuItem);
+        ClearStdWindowAndFrameToTransparent(task->data[13], TRUE);
+        FillWindowPixelBuffer(task->data[13], 0);
+        ClearWindowTilemap(task->data[13]);
+        CopyWindowToVram(task->data[13], FS_COPYWIN_GFX);
+        RemoveWindow(task->data[13]);
+        DestroyTask(taskId);
+    }
+}
+#endif
+
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
