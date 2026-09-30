@@ -1983,17 +1983,6 @@ _0813909A:
 
 .if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
-	thumb_func_start GetBestBattleTowerStreak
-GetBestBattleTowerStreak:
-	push {lr}
-	movs r0, #0x20
-	bl GetGameStat
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	pop {r1}
-	bx r1
-	thumb_func_end GetBestBattleTowerStreak
-
 	thumb_func_start BufferEReaderTrainerName
 BufferEReaderTrainerName:
 	push {lr}

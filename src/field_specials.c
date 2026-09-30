@@ -33,6 +33,7 @@ void RemoveEventObjectByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup);
 u8 GetNature(struct PokemonCompat *pokemon);
 u8 CopyMonFavoritePokeblockName(u8 nature, u8 *dest);
 extern u8 gStringVar1[];
+u32 GetGameStat(u8 statId);
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_FLAG_IN_VAR)
 void SetFlagInVar(void)
@@ -401,5 +402,12 @@ void GetSecretBaseNearbyMapName(void)
     u8 *dest = gStringVar1;
 
     GetMapName(dest, VarGet(0x4026), 0);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_BEST_BATTLE_TOWER_STREAK)
+u16 GetBestBattleTowerStreak(void)
+{
+    return GetGameStat(0x20);
 }
 #endif
