@@ -270,3 +270,14 @@ void EndLotteryCornerComputerEffect(void)
     DrawWholeMapView();
 }
 #endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_RESET_TRICK_HOUSE_END_ROOM_FLAG)
+void ResetTrickHouseEndRoomFlag(void)
+{
+    u16 *specialVar = &gSpecialVar_0x8004;
+    u16 flag = 0x1f5;
+
+    *specialVar = flag;
+    FlagSet(flag);
+}
+#endif

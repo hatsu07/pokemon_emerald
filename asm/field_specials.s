@@ -1953,20 +1953,6 @@ _08138C32:
 
 .if FIELD_SPECIALS_PART != 1
 
-	thumb_func_start ResetTrickHouseEndRoomFlag
-ResetTrickHouseEndRoomFlag:
-	push {lr}
-	ldr r1, _08139054
-	ldr r0, _08139058
-	strh r0, [r1]
-	bl FlagSet
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08139054: .4byte gSpecialVar_0x8004
-_08139058: .4byte 0x000001F5
-	thumb_func_end ResetTrickHouseEndRoomFlag
-
 	thumb_func_start SetTrickHouseEndRoomFlag
 SetTrickHouseEndRoomFlag:
 	push {lr}
