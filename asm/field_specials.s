@@ -1953,20 +1953,6 @@ _08138C32:
 
 .if FIELD_SPECIALS_PART != 1
 
-	thumb_func_start SetTrickHouseEndRoomFlag
-SetTrickHouseEndRoomFlag:
-	push {lr}
-	ldr r1, _0813906C
-	ldr r0, _08139070
-	strh r0, [r1]
-	bl FlagClear
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0813906C: .4byte gSpecialVar_0x8004
-_08139070: .4byte 0x000001F5
-	thumb_func_end SetTrickHouseEndRoomFlag
-
 	thumb_func_start CheckLeadMonCool
 CheckLeadMonCool:
 	push {lr}

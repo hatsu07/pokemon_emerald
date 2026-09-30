@@ -6,5 +6,6 @@
 extern u16 gSpecialVar_0x8004;
 
 void FlagSet(u16 flagId);
+void FlagClear(u16 flagId);
 
 #endif
