@@ -749,7 +749,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x1E1, StartMirageTowerShake
 	script_special_handler 0x1E2, StartMirageTowerFossilFallAndSink
 	script_special_handler 0x1E3, ChangeBoxPokemonNickname
-	script_special_handler 0x1E4, get_unknown_box_id
+	script_special_handler 0x1E4, GetPCBoxToSendMon
 	script_special_handler 0x1E5, ShouldShowBoxWasFullMessage
 	script_special_handler 0x1E6, SetMatchCallRegisteredFlag
 	script_special_handler 0x1E7, DoDomeConfetti

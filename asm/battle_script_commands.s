@@ -32982,7 +32982,7 @@ _08056344:
 	movs r1, #2
 	bl GetMonData
 	ldr r4, _08056440
-	bl get_unknown_box_id
+	bl GetPCBoxToSendMon
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl GetBoxNamePtr

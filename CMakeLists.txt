@@ -427,11 +427,32 @@ macro(add_field_specials_split_asm_object OBJECT_NAME PART)
 
     list(APPEND ASM_OBJECTS "${FIELD_SPECIALS_SPLIT_OBJECT}")
 endmacro()
+macro(add_field_specials_pc_box_split_asm_object OBJECT_NAME SIDE)
+    set(FIELD_SPECIALS_PC_BOX_SPLIT_OBJECT "${ASM_BUILD_DIR}/${OBJECT_NAME}.o")
+
+    add_custom_command(
+        OUTPUT "${FIELD_SPECIALS_PC_BOX_SPLIT_OBJECT}"
+        COMMAND "${AS}" ${ASFLAGS}
+            --defsym "FIELD_SPECIALS_PART=4"
+            --defsym "FIELD_SPECIALS_PC_BOX_SIDE=${SIDE}"
+            -o "${FIELD_SPECIALS_PC_BOX_SPLIT_OBJECT}"
+            "${CMAKE_SOURCE_DIR}/asm/field_specials.s"
+        DEPENDS
+            "${CMAKE_SOURCE_DIR}/asm/field_specials.s"
+            ${COMMON_ASM_DEPENDENCIES}
+        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+        VERBATIM)
+
+    list(APPEND ASM_OBJECTS "${FIELD_SPECIALS_PC_BOX_SPLIT_OBJECT}")
+endmacro()
+
 
 add_field_specials_split_asm_object(
     field_specials_before_set_flag_in_var 1)
-add_field_specials_split_asm_object(
-    field_specials_after_set_flag_in_var 4)
+add_field_specials_pc_box_split_asm_object(
+    field_specials_after_set_flag_in_var 0)
+add_field_specials_pc_box_split_asm_object(
+    field_specials_after_pc_box_helpers 1)
 # END FIELD_SPECIALS_SPLIT_DIRECT_ASSEMBLY
 
 set(DATA_OBJECTS)

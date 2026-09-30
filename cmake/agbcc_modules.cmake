@@ -284,6 +284,27 @@ add_agbcc_module(FIELD_SPECIALS_SET_TRICK_HOUSE_END_ROOM_FLAG field_specials_set
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_TRICK_HOUSE_END_ROOM_FLAG)
 add_custom_target(field_specials_set_trick_house_end_room_flag_candidate
     DEPENDS "${FIELD_SPECIALS_SET_TRICK_HOUSE_END_ROOM_FLAG_C_OBJECT}")
+add_agbcc_module(FIELD_SPECIALS_SET_PC_BOX_TO_SEND_MON field_specials_set_pc_box_to_send_mon NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_PC_BOX_TO_SEND_MON
+    SYMBOL_SIZES SetPCBoxToSendMon=12)
+add_custom_target(field_specials_set_pc_box_to_send_mon_candidate
+    DEPENDS "${FIELD_SPECIALS_SET_PC_BOX_TO_SEND_MON_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON field_specials_get_pc_box_to_send_mon NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON
+    SYMBOL_SIZES GetPCBoxToSendMon=12)
+add_custom_target(field_specials_get_pc_box_to_send_mon_candidate
+    DEPENDS "${FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON_C_OBJECT}")
+
+add_agbcc_module(FIELD_SPECIALS_SHOULD_SHOW_BOX_WAS_FULL_MESSAGE field_specials_should_show_box_was_full_message NO_APPEND
+    SOURCE field_specials
+    DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SHOULD_SHOW_BOX_WAS_FULL_MESSAGE
+    SYMBOL_SIZES ShouldShowBoxWasFullMessage=68)
+add_custom_target(field_specials_should_show_box_was_full_message_candidate
+    DEPENDS "${FIELD_SPECIALS_SHOULD_SHOW_BOX_WAS_FULL_MESSAGE_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_CHECK_LEAD_MON_COOL field_specials_check_lead_mon_cool NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_CHECK_LEAD_MON_COOL
@@ -406,7 +427,8 @@ if(FIELD_SPECIALS_OBJECT_INDEX EQUAL -1)
 endif()
 list(REMOVE_ITEM LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_specials_before_set_flag_in_var.o"
-    "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o")
+    "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o"
+    "${ASM_BUILD_DIR}/field_specials_after_pc_box_helpers.o")
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_SPECIALS_OBJECT_INDEX})
 list(INSERT LINK_ASM_OBJECTS
     ${FIELD_SPECIALS_OBJECT_INDEX}
@@ -445,7 +467,11 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_SPECIALS_FOUND_ABANDONED_SHIP_ROOM_2_KEY_C_OBJECT}"
     "${FIELD_SPECIALS_FOUND_ABANDONED_SHIP_ROOM_4_KEY_C_OBJECT}"
     "${FIELD_SPECIALS_FOUND_ABANDONED_SHIP_ROOM_6_KEY_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o")
+    "${ASM_BUILD_DIR}/field_specials_after_set_flag_in_var.o"
+    "${FIELD_SPECIALS_SET_PC_BOX_TO_SEND_MON_C_OBJECT}"
+    "${FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON_C_OBJECT}"
+    "${FIELD_SPECIALS_SHOULD_SHOW_BOX_WAS_FULL_MESSAGE_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_specials_after_pc_box_helpers.o")
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})
 # END MATCHING AGBCC ITEM QUANTITY BATCH285

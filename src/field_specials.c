@@ -333,6 +333,42 @@ void SetTrickHouseEndRoomFlag(void)
 }
 #endif
 
+extern u8 sPCBoxToSendMon;
+extern u8 StorageGetCurrentBox(void);
+
+// Named JP ROM constants used by the PC box full-message helpers.
+#define FLAG_SHOWN_BOX_WAS_FULL_MESSAGE 0x08D7
+#define VAR_PC_BOX_TO_SEND_MON 0x4036
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_PC_BOX_TO_SEND_MON)
+void SetPCBoxToSendMon(u8 boxId)
+{
+    sPCBoxToSendMon = boxId;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_PC_BOX_TO_SEND_MON)
+u16 GetPCBoxToSendMon(void)
+{
+    return sPCBoxToSendMon;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOULD_SHOW_BOX_WAS_FULL_MESSAGE)
+bool8 ShouldShowBoxWasFullMessage(void)
+{
+    if (!FlagGet(FLAG_SHOWN_BOX_WAS_FULL_MESSAGE))
+    {
+        if (StorageGetCurrentBox() != VarGet(VAR_PC_BOX_TO_SEND_MON))
+        {
+            FlagSet(FLAG_SHOWN_BOX_WAS_FULL_MESSAGE);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+#endif
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {

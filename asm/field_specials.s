@@ -1983,6 +1983,8 @@ _0813909A:
 
 .if FIELD_SPECIALS_PART != 1 && FIELD_SPECIALS_PART != 3
 
+.if FIELD_SPECIALS_PART == 4
+.if FIELD_SPECIALS_PC_BOX_SIDE == 0
 	thumb_func_start LeadMonHasEffortRibbon
 LeadMonHasEffortRibbon:
 	push {lr}
@@ -5912,58 +5914,9 @@ _0813B234: .4byte 0x4035
 _0813B238: .4byte sDeoxysRockPalettes
 	thumb_func_end SetDeoxysRockPalette
 
-	thumb_func_start set_unknown_box_id
-set_unknown_box_id:
-	ldr r1, _0813B244
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0813B244: .4byte sPCBoxToSendMon
-	thumb_func_end set_unknown_box_id
+.endif
 
-	thumb_func_start get_unknown_box_id
-get_unknown_box_id:
-	ldr r0, _0813B250
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0813B250: .4byte sPCBoxToSendMon
-	thumb_func_end get_unknown_box_id
-
-	thumb_func_start ShouldShowBoxWasFullMessage
-ShouldShowBoxWasFullMessage:
-	push {r4, r5, lr}
-	ldr r5, _0813B288
-	adds r0, r5, #0
-	bl FlagGet
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0813B290
-	bl StorageGetCurrentBox
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _0813B28C
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r4, r0
-	beq _0813B290
-	adds r0, r5, #0
-	bl FlagSet
-	movs r0, #1
-	b _0813B292
-	.align 2, 0
-_0813B288: .4byte 0x000008D7
-_0813B28C: .4byte 0x4036
-_0813B290:
-	movs r0, #0
-_0813B292:
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ShouldShowBoxWasFullMessage
-
+.if FIELD_SPECIALS_PC_BOX_SIDE == 1
 	thumb_func_start IsDestinationBoxFull
 IsDestinationBoxFull:
 	push {r4, r5, r6, r7, lr}
@@ -5971,7 +5924,7 @@ IsDestinationBoxFull:
 	bl VarGet
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl set_unknown_box_id
+	bl SetPCBoxToSendMon
 	bl StorageGetCurrentBox
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -5989,7 +5942,7 @@ _0813B2B6:
 	bl GetBoxMonData
 	cmp r0, #0
 	bne _0813B2F8
-	bl get_unknown_box_id
+	bl GetPCBoxToSendMon
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	cmp r0, r4
@@ -7656,5 +7609,7 @@ Script_TryGainNewFanFromCounter:
 	.align 2, 0
 _0813BFB4: .4byte gSpecialVar_0x8004
 	thumb_func_end Script_TryGainNewFanFromCounter
+.endif
+.endif
 
 .endif

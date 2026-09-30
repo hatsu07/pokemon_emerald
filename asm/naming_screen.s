@@ -1030,7 +1030,7 @@ _080E2AC8:
 	ldr r1, [r1]
 	bl StringCopy
 	ldr r4, _080E2B84
-	bl get_unknown_box_id
+	bl GetPCBoxToSendMon
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	bl GetBoxNamePtr

@@ -7301,7 +7301,7 @@ SendMonToPC:
 	bl VarGet
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl set_unknown_box_id
+	bl SetPCBoxToSendMon
 	bl StorageGetCurrentBox
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -7329,7 +7329,7 @@ _0806AF7A:
 	strh r5, [r0]
 	ldr r0, _0806AFD4
 	strh r6, [r0]
-	bl get_unknown_box_id
+	bl GetPCBoxToSendMon
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	cmp r0, r5
