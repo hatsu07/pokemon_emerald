@@ -3579,6 +3579,286 @@ void SetDeoxysRockPalette(void)
 #endif
 
 
+
+struct FieldSpecialsMainCyclingCompat
+{
+    u8 filler0000[8];
+    void (*savedCallback)(void);
+    u8 filler000C[0x14];
+    u32 vblankCounter1;
+};
+
+extern struct FieldSpecialsMainCyclingCompat FieldSpecialsMainCycling
+    __asm__("gMain");
+
+extern u8 FieldSpecialsBikeCyclingChallenge
+    __asm__("gBikeCyclingChallenge");
+extern u8 FieldSpecialsBikeCollisions
+    __asm__("gBikeCollisions");
+extern u32 FieldSpecialsBikeCyclingTimer
+    __asm__("sBikeCyclingTimer");
+
+extern u8 FieldSpecialsStringVar1[]
+    __asm__("gStringVar1");
+extern u8 FieldSpecialsStringVar2[]
+    __asm__("gStringVar2");
+extern u16 FieldSpecialsSpecialVarResult
+    __asm__("gSpecialVar_Result");
+
+extern const u8 FieldSpecialsTextSpaceTimes[]
+    __asm__("gText_SpaceTimes");
+extern const u8 FieldSpecialsText99TimesPlus[]
+    __asm__("sText_99TimesPlus");
+extern const u8 FieldSpecialsTextSecCopyBerryBlender[]
+    __asm__("sText_Sec_Copy_BerryBlender");
+extern const u8 FieldSpecialsText1MinutePlus[]
+    __asm__("sText_1MinutePlus");
+
+extern u16 FieldSpecialsLastUsedWarpPacked
+    __asm__("gLastUsedWarp");
+
+extern void FieldSpecialsCB2ShowDiploma(void)
+    __asm__("CB2_ShowDiploma");
+extern void FieldSpecialsCB2ReturnToField(void)
+    __asm__("CB2_ReturnToField");
+extern void FieldSpecialsCB2ViewWallClock(void)
+    __asm__("CB2_ViewWallClock");
+
+extern void FieldSpecialsSetMainCallback2(void (*callback)(void))
+    __asm__("SetMainCallback2");
+extern void FieldSpecialsScriptContext2Enable(void)
+    __asm__("ScriptContext2_Enable");
+extern u8 FieldSpecialsTestPlayerAvatarFlags(u8 flags)
+    __asm__("TestPlayerAvatarFlags");
+extern u8 *FieldSpecialsConvertIntToDecimalStringN(
+    u8 *str, s32 value, u8 mode, u8 n)
+    __asm__("ConvertIntToDecimalStringN");
+extern u8 *FieldSpecialsStringAppend(u8 *dst, const u8 *src)
+    __asm__("StringAppend");
+extern u8 *FieldSpecialsStringCopy(u8 *dst, const u8 *src)
+    __asm__("StringCopy");
+extern u16 FieldSpecialsVarGet(u16 varId)
+    __asm__("VarGet");
+extern void FieldSpecialsVarSet(u16 varId, u16 value)
+    __asm__("VarSet");
+extern void FieldSpecialsOverworldSetSavedMusic(u16 song)
+    __asm__("Overworld_SetSavedMusic");
+
+#define FS_PLAYER_AVATAR_FLAG_MACH_BIKE 2
+#define FS_PLAYER_AVATAR_FLAG_ACRO_BIKE 4
+
+#define FS_STR_CONV_MODE_LEFT_ALIGN 0
+#define FS_STR_CONV_MODE_RIGHT_ALIGN 1
+#define FS_STR_CONV_MODE_LEADING_ZEROS 2
+#define FS_CHAR_DEC_SEPARATOR 0xB8
+
+#define FS_VAR_CYCLING_ROAD_RECORD_COLLISIONS 0x4027
+#define FS_VAR_CYCLING_ROAD_RECORD_TIME_L 0x4028
+#define FS_VAR_CYCLING_ROAD_RECORD_TIME_H 0x4029
+#define FS_VAR_CYCLING_CHALLENGE_STATE 0x40A9
+
+#define FS_CYCLING_NORTH_ENTRANCE_PACKED_WARP 0x0C1D
+#define FS_MUS_DUMMY 0
+
+void DetermineCyclingRoadResults(u32 numFrames, u8 numBikeCollisions);
+void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions);
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SPECIAL_SHOW_DIPLOMA)
+void Special_ShowDiploma(void)
+{
+    FieldSpecialsSetMainCallback2(FieldSpecialsCB2ShowDiploma);
+    FieldSpecialsScriptContext2Enable();
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SPECIAL_VIEW_WALL_CLOCK)
+void Special_ViewWallClock(void)
+{
+    FieldSpecialsMainCycling.savedCallback = FieldSpecialsCB2ReturnToField;
+    FieldSpecialsSetMainCallback2(FieldSpecialsCB2ViewWallClock);
+    FieldSpecialsScriptContext2Enable();
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_RESET_CYCLING_ROAD_CHALLENGE_DATA)
+void ResetCyclingRoadChallengeData(void)
+{
+    FieldSpecialsBikeCyclingChallenge = 0;
+    FieldSpecialsBikeCollisions = 0;
+    FieldSpecialsBikeCyclingTimer = 0;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SPECIAL_BEGIN_CYCLING_ROAD_CHALLENGE)
+void Special_BeginCyclingRoadChallenge(void)
+{
+    FieldSpecialsBikeCyclingChallenge = 1;
+    FieldSpecialsBikeCollisions = 0;
+    FieldSpecialsBikeCyclingTimer = FieldSpecialsMainCycling.vblankCounter1;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_PLAYER_AVATAR_BIKE)
+u16 GetPlayerAvatarBike(void)
+{
+    if (FieldSpecialsTestPlayerAvatarFlags(FS_PLAYER_AVATAR_FLAG_ACRO_BIKE))
+        return 1;
+    if (FieldSpecialsTestPlayerAvatarFlags(FS_PLAYER_AVATAR_FLAG_MACH_BIKE))
+        return 2;
+    return 0;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_DETERMINE_CYCLING_ROAD_RESULTS)
+void DetermineCyclingRoadResults(u32 numFrames, u8 numBikeCollisions)
+{
+    u8 result;
+
+    if (numBikeCollisions < 100)
+    {
+        FieldSpecialsConvertIntToDecimalStringN(
+            FieldSpecialsStringVar1,
+            numBikeCollisions,
+            FS_STR_CONV_MODE_LEFT_ALIGN,
+            2);
+        FieldSpecialsStringAppend(
+            FieldSpecialsStringVar1,
+            FieldSpecialsTextSpaceTimes);
+    }
+    else
+    {
+        FieldSpecialsStringCopy(
+            FieldSpecialsStringVar1,
+            FieldSpecialsText99TimesPlus);
+    }
+
+    if (numFrames < 3600)
+    {
+        FieldSpecialsConvertIntToDecimalStringN(
+            FieldSpecialsStringVar2,
+            numFrames / 60,
+            FS_STR_CONV_MODE_RIGHT_ALIGN,
+            2);
+        FieldSpecialsStringVar2[2] = FS_CHAR_DEC_SEPARATOR;
+        FieldSpecialsConvertIntToDecimalStringN(
+            &FieldSpecialsStringVar2[3],
+            ((numFrames % 60) * 100) / 60,
+            FS_STR_CONV_MODE_LEADING_ZEROS,
+            2);
+        FieldSpecialsStringAppend(
+            FieldSpecialsStringVar2,
+            FieldSpecialsTextSecCopyBerryBlender);
+    }
+    else
+    {
+        FieldSpecialsStringCopy(
+            FieldSpecialsStringVar2,
+            FieldSpecialsText1MinutePlus);
+    }
+
+    result = 0;
+    if (numBikeCollisions == 0)
+        result = 5;
+    else if (numBikeCollisions < 4)
+        result = 4;
+    else if (numBikeCollisions < 10)
+        result = 3;
+    else if (numBikeCollisions < 20)
+        result = 2;
+    else if (numBikeCollisions < 100)
+        result = 1;
+
+    if (numFrames / 60 <= 10)
+        result += 5;
+    else if (numFrames / 60 <= 15)
+        result += 4;
+    else if (numFrames / 60 <= 20)
+        result += 3;
+    else if (numFrames / 60 <= 40)
+        result += 2;
+    else if (numFrames / 60 < 60)
+        result += 1;
+
+    FieldSpecialsSpecialVarResult = result;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_FINISH_CYCLING_ROAD_CHALLENGE)
+void FinishCyclingRoadChallenge(void)
+{
+    const u32 numFrames =
+        FieldSpecialsMainCycling.vblankCounter1
+        - FieldSpecialsBikeCyclingTimer;
+
+    DetermineCyclingRoadResults(
+        numFrames,
+        FieldSpecialsBikeCollisions);
+    RecordCyclingRoadResults(
+        numFrames,
+        FieldSpecialsBikeCollisions);
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_RECORD_CYCLING_ROAD_RESULTS)
+void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions)
+{
+    u16 low =
+        FieldSpecialsVarGet(FS_VAR_CYCLING_ROAD_RECORD_TIME_L);
+    u16 high =
+        FieldSpecialsVarGet(FS_VAR_CYCLING_ROAD_RECORD_TIME_H);
+    u32 framesRecord = low + (high << 16);
+
+    if (framesRecord > numFrames || framesRecord == 0)
+    {
+        FieldSpecialsVarSet(
+            FS_VAR_CYCLING_ROAD_RECORD_TIME_L,
+            numFrames);
+        FieldSpecialsVarSet(
+            FS_VAR_CYCLING_ROAD_RECORD_TIME_H,
+            numFrames >> 16);
+        FieldSpecialsVarSet(
+            FS_VAR_CYCLING_ROAD_RECORD_COLLISIONS,
+            numBikeCollisions);
+    }
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_RECORDED_CYCLING_ROAD_RESULTS)
+u16 GetRecordedCyclingRoadResults(void)
+{
+    u16 low =
+        FieldSpecialsVarGet(FS_VAR_CYCLING_ROAD_RECORD_TIME_L);
+    u16 high =
+        FieldSpecialsVarGet(FS_VAR_CYCLING_ROAD_RECORD_TIME_H);
+    u32 framesRecord = low + (high << 16);
+
+    if (framesRecord == 0)
+        return 0;
+
+    DetermineCyclingRoadResults(
+        framesRecord,
+        FieldSpecialsVarGet(FS_VAR_CYCLING_ROAD_RECORD_COLLISIONS));
+    return 1;
+}
+#endif
+
+#if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_UPDATE_CYCLING_ROAD_STATE)
+void UpdateCyclingRoadState(void)
+{
+    if (FieldSpecialsLastUsedWarpPacked
+        == FS_CYCLING_NORTH_ENTRANCE_PACKED_WARP)
+        return;
+
+    if (FieldSpecialsVarGet(FS_VAR_CYCLING_CHALLENGE_STATE) == 2
+        || FieldSpecialsVarGet(FS_VAR_CYCLING_CHALLENGE_STATE) == 3)
+    {
+        FieldSpecialsVarSet(FS_VAR_CYCLING_CHALLENGE_STATE, 0);
+        FieldSpecialsOverworldSetSavedMusic(FS_MUS_DUMMY);
+    }
+}
+#endif
+
+
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CHECK_LEAD_MON_COOL)
 u8 CheckLeadMonCool(void)
 {
