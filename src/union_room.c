@@ -199,6 +199,95 @@ u8 CreateTask_ListenForWonderDistributor(
     return taskId;
 }
 
+#elif defined(UNION_ROOM_COMMON_UI_HELPERS)
+
+#include "pokemon/pokemon_api_compat.h"
+#include "bg.h"
+
+#define FALSE 0
+#define TRUE 1
+
+extern u8 gStringVar4[];
+extern u8 *StringExpandPlaceholders(u8 *dest, const u8 *src);
+extern void LoadMessageBoxAndBorderGfx(void);
+extern void ClearDialogWindowAndFrame(u8 windowId, bool8 copyToVram);
+extern void AddTextPrinterWithCustomSpeedForMessage(bool8 allowSkippingDelayWithButtonPress,
+                                                     u8 speed);
+extern u16 RunTextPrintersAndIsPrinter0Active(void);
+extern void AddTextPrinterForMessage_2(bool8 allowSkippingDelayWithButtonPress);
+extern void DisplayYesNoMenuDefaultYes(void);
+extern void EraseYesNoWindow(void);
+extern s8 Menu_ProcessInputNoWrapClearOnChoose(void);
+
+bool32 UR_PrintFieldMessage(const u8 *src)
+{
+    LoadMessageBoxAndBorderGfx();
+    ClearDialogWindowAndFrame(0, TRUE);
+    StringExpandPlaceholders(gStringVar4, src);
+    AddTextPrinterWithCustomSpeedForMessage(FALSE, 1);
+    return FALSE;
+}
+
+bool32 UR_RunTextPrinters(void)
+{
+    if (!RunTextPrintersAndIsPrinter0Active())
+        return TRUE;
+    else
+        return FALSE;
+}
+
+bool8 PrintOnTextbox(u8 *textState, const u8 *str)
+{
+    switch (*textState)
+    {
+    case 0:
+        LoadMessageBoxAndBorderGfx();
+        ClearDialogWindowAndFrame(0, TRUE);
+        StringExpandPlaceholders(gStringVar4, str);
+        AddTextPrinterForMessage_2(TRUE);
+        (*textState)++;
+        break;
+    case 1:
+        if (!RunTextPrintersAndIsPrinter0Active())
+        {
+            *textState = 0;
+            return TRUE;
+        }
+        break;
+    }
+    return FALSE;
+}
+
+s8 UnionRoomHandleYesNo(u8 *state, bool32 noDraw)
+{
+    s8 input;
+
+    switch (*state)
+    {
+    case 0:
+        if (noDraw)
+            return -3;
+        DisplayYesNoMenuDefaultYes();
+        (*state)++;
+        break;
+    case 1:
+        if (noDraw)
+        {
+            EraseYesNoWindow();
+            *state = 0;
+            return -3;
+        }
+        input = Menu_ProcessInputNoWrapClearOnChoose();
+        if (input == -1 || input == 0 || input == 1)
+        {
+            *state = 0;
+            return input;
+        }
+        break;
+    }
+    return -2;
+}
+
 #else /* UNION_ROOM_RFU_LISTENERS */
 
 #include "pokemon/pokemon_api_compat.h"

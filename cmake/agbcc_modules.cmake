@@ -4204,6 +4204,17 @@ add_agbcc_module(UNION_ROOM_RFU_LISTENERS union_room_rfu_listeners
         "Task_ListenForWonderDistributor=124"
         "CreateTask_ListenForCompatiblePartners=48"
         "CreateTask_ListenForWonderDistributor=48")
+
+# BEGIN MATCHING AGBCC UNION ROOM COMMON UI HELPERS BATCH4419
+add_agbcc_module(UNION_ROOM_COMMON_UI_HELPERS union_room_common_ui_helpers
+    SOURCE union_room
+    DEFINES UNION_ROOM_COMMON_UI_HELPERS
+    SYMBOL_SIZES
+        "UR_PrintFieldMessage=44"
+        "UR_RunTextPrinters=24"
+        "PrintOnTextbox=84"
+        "UnionRoomHandleYesNo=96")
+# END MATCHING AGBCC UNION ROOM COMMON UI HELPERS BATCH4419
 # END MATCHING AGBCC UNION ROOM RFU LISTENER HELPERS BATCH4413
 
 
