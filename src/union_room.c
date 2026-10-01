@@ -288,6 +288,193 @@ s8 UnionRoomHandleYesNo(u8 *state, bool32 noDraw)
     return -2;
 }
 
+#elif defined(UNION_ROOM_TRADE_BOARD_UI_HELPERS)
+
+#include "pokemon/pokemon_api_compat.h"
+
+#define FALSE 0
+#define TRUE 1
+#define NULL ((void *)0)
+
+#define A_BUTTON 1
+#define B_BUTTON 2
+#define COPYWIN_MAP 1
+#define COPYWIN_GFX 2
+#define FONT_NORMAL 1
+#define UR_COLOR_TRADE_BOARD_OTHER 6
+#define LIST_NOTHING_CHOSEN (-1)
+#define LIST_CANCEL (-2)
+#define SE_WALL_HIT 7
+
+struct WindowTemplate;
+
+struct ListMenuTemplateCompat
+{
+    u32 word00;
+    u32 word04;
+    u32 word08;
+    u32 word0C;
+    u8 windowId;
+    u8 filler11[7];
+};
+
+struct MainCompat
+{
+    u8 filler00[0x2E];
+    u16 newKeys;
+};
+
+struct RfuPlayerListCompat
+{
+    u8 players[1];
+};
+
+typedef char AssertListMenuTemplateCompatSize[
+    sizeof(struct ListMenuTemplateCompat) == 24 ? 1 : -1];
+
+extern struct MainCompat gMain;
+extern struct ListMenuTemplateCompat sSaveAndFrontendWork24;
+extern const struct WindowTemplate sWindowTemplate_TradingBoardHeader;
+extern const u8 sText_NameWantedOfferLv[];
+
+extern u16 AddWindow(const struct WindowTemplate *template);
+extern void RemoveWindow(u8 windowId);
+extern void ClearStdWindowAndFrame(u8 windowId, bool8 copyToVram);
+extern void DrawStdWindowFrame(u8 windowId, bool8 copyToVram);
+extern void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
+extern void PutWindowTilemap(u8 windowId);
+extern u8 ListMenuInit(const struct ListMenuTemplateCompat *template,
+                       u16 scrollOffset, u16 selectedRow);
+extern s32 ListMenu_ProcessInput(u8 listTaskId);
+extern void DestroyListMenuTask(u8 listTaskId, u16 *scrollOffset,
+                                u16 *selectedRow);
+extern void PlaySE(u16 songNum);
+extern void PrintUnionRoomText(u8 windowId, u8 fontId, const u8 *str,
+                               u8 x, u8 y, u8 colorIdx);
+extern s32 GetIndexOfNthTradeBoardOffer(void *players, s32 n);
+
+#define JOY_NEW(buttons) (gMain.newKeys & (buttons))
+
+u8 CreateTradeBoardWindow(const struct WindowTemplate *template)
+{
+    u8 windowId = AddWindow(template);
+
+    ClearStdWindowAndFrame(windowId, FALSE);
+    FillWindowPixelBuffer(windowId, 0xFF);
+    PrintUnionRoomText(windowId, FONT_NORMAL, sText_NameWantedOfferLv,
+                       8, 1, UR_COLOR_TRADE_BOARD_OTHER);
+    CopyWindowToVram(windowId, COPYWIN_GFX);
+    PutWindowTilemap(windowId);
+    return windowId;
+}
+
+void DeleteTradeBoardWindow(u8 windowId)
+{
+    RemoveWindow(windowId);
+}
+
+s32 HandleUnionRoomListMenu(u8 *state, u8 *windowId, u8 *listMenuId,
+                            const struct WindowTemplate *winTemplate,
+                            const struct ListMenuTemplateCompat *menuTemplate)
+{
+    s32 input;
+
+    switch (*state)
+    {
+    case 0:
+        *windowId = AddWindow(winTemplate);
+        ClearStdWindowAndFrame(*windowId, FALSE);
+        sSaveAndFrontendWork24 = *menuTemplate;
+        sSaveAndFrontendWork24.windowId = *windowId;
+        *listMenuId = ListMenuInit(&sSaveAndFrontendWork24, 0, 0);
+        CopyWindowToVram(*windowId, COPYWIN_MAP);
+        (*state)++;
+        break;
+    case 1:
+        input = ListMenu_ProcessInput(*listMenuId);
+        if (JOY_NEW(A_BUTTON))
+        {
+            DestroyListMenuTask(*listMenuId, NULL, NULL);
+            DrawStdWindowFrame(*windowId, TRUE);
+            RemoveWindow(*windowId);
+            *state = 0;
+            return input;
+        }
+        else if (JOY_NEW(B_BUTTON))
+        {
+            DestroyListMenuTask(*listMenuId, NULL, NULL);
+            DrawStdWindowFrame(*windowId, TRUE);
+            RemoveWindow(*windowId);
+            *state = 0;
+            return LIST_CANCEL;
+        }
+        break;
+    }
+
+    return LIST_NOTHING_CHOSEN;
+}
+
+s32 TradeBoardMenuHandler(u8 *state, u8 *mainWindowId, u8 *listMenuId,
+                          u8 *headerWindowId,
+                          const struct WindowTemplate *winTemplate,
+                          const struct ListMenuTemplateCompat *menuTemplate,
+                          struct RfuPlayerListCompat *list)
+{
+    s32 input;
+    s32 idx;
+
+    switch (*state)
+    {
+    case 0:
+        *headerWindowId = CreateTradeBoardWindow(&sWindowTemplate_TradingBoardHeader);
+        *mainWindowId = AddWindow(winTemplate);
+        ClearStdWindowAndFrame(*mainWindowId, FALSE);
+        sSaveAndFrontendWork24 = *menuTemplate;
+        sSaveAndFrontendWork24.windowId = *mainWindowId;
+        *listMenuId = ListMenuInit(&sSaveAndFrontendWork24, 0, 1);
+        (*state)++;
+        break;
+    case 1:
+        CopyWindowToVram(*mainWindowId, COPYWIN_MAP);
+        (*state)++;
+        break;
+    case 2:
+        input = ListMenu_ProcessInput(*listMenuId);
+        if (JOY_NEW(A_BUTTON | B_BUTTON))
+        {
+            if (input == 8 || JOY_NEW(B_BUTTON))
+            {
+                DestroyListMenuTask(*listMenuId, NULL, NULL);
+                RemoveWindow(*mainWindowId);
+                DeleteTradeBoardWindow(*headerWindowId);
+                *state = 0;
+                return LIST_CANCEL;
+            }
+            else
+            {
+                idx = GetIndexOfNthTradeBoardOffer(list->players, input);
+                if (idx >= 0)
+                {
+                    DestroyListMenuTask(*listMenuId, NULL, NULL);
+                    DrawStdWindowFrame(*mainWindowId, TRUE);
+                    RemoveWindow(*mainWindowId);
+                    DeleteTradeBoardWindow(*headerWindowId);
+                    *state = 0;
+                    return idx;
+                }
+                else
+                {
+                    PlaySE(SE_WALL_HIT);
+                }
+            }
+        }
+        break;
+    }
+
+    return LIST_NOTHING_CHOSEN;
+}
+
 #else /* UNION_ROOM_RFU_LISTENERS */
 
 #include "pokemon/pokemon_api_compat.h"

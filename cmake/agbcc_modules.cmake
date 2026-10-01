@@ -4214,6 +4214,17 @@ add_agbcc_module(UNION_ROOM_COMMON_UI_HELPERS union_room_common_ui_helpers
         "UR_RunTextPrinters=24"
         "PrintOnTextbox=84"
         "UnionRoomHandleYesNo=96")
+
+# BEGIN MATCHING AGBCC UNION ROOM TRADE BOARD UI HELPERS BATCH4423
+add_agbcc_module(UNION_ROOM_TRADE_BOARD_UI_HELPERS union_room_trade_board_ui_helpers
+    SOURCE union_room
+    DEFINES UNION_ROOM_TRADE_BOARD_UI_HELPERS
+    SYMBOL_SIZES
+        "CreateTradeBoardWindow=80"
+        "DeleteTradeBoardWindow=16"
+        "HandleUnionRoomListMenu=212"
+        "TradeBoardMenuHandler=280")
+# END MATCHING AGBCC UNION ROOM TRADE BOARD UI HELPERS BATCH4423
 # END MATCHING AGBCC UNION ROOM COMMON UI HELPERS BATCH4419
 # END MATCHING AGBCC UNION ROOM RFU LISTENER HELPERS BATCH4413
 
