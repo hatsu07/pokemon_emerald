@@ -768,7 +768,7 @@ _0809F330:
 	bl InUnionRoom
 	cmp r0, #1
 	bne _0809F33C
-	bl var_800D_set_xB
+	bl SetUsingUnionRoomStartMenu
 _0809F33C:
 	ldr r1, _0809F34C
 	ldr r0, _0809F350

@@ -199,6 +199,82 @@ u8 CreateTask_ListenForWonderDistributor(
     return taskId;
 }
 
+#elif defined(UNION_ROOM_CONTACT_PACKET_TAIL)
+
+#include "pokemon/pokemon_api_compat.h"
+typedef u32 bool32;
+#define TRUE 1
+#define FALSE 0
+#define UNION_ROOM_START_MENU_RESULT 11
+#define RFUCMD_MASK_COMPAT 0xFF00
+#define RFUCMD_SEND_PACKET_COMPAT 0x2F00
+#define UNION_ROOM_TRADE_ACTIVITY_COMPAT 0x44
+#define UR_STATE_RECV_ACTIVITY_REQUEST_COMPAT 0x23
+#define UR_STATE_CANCEL_REQUEST_PRINT_MSG_COMPAT 0x24
+struct UnionRoomContactStateCompat
+{
+    u8 pad00[0x14];
+    u8 state;
+    u8 pad15[0x82 - 0x15];
+    u16 recvActivityRequest[3];
+};
+typedef char AssertUnionRoomContactStateCompatSize[sizeof(struct UnionRoomContactStateCompat) == 0x88 ? 1 : -1];
+struct LinkPlayerGenderCompat
+{
+    u8 pad00[0x13];
+    u8 gender;
+    u8 pad14[0x1C - 0x14];
+};
+typedef char AssertLinkPlayerGenderCompatSize[sizeof(struct LinkPlayerGenderCompat) == 0x1C ? 1 : -1];
+extern u16 gSpecialVar_Result;
+extern u8 gStringVar4[];
+extern struct LinkPlayerGenderCompat gLinkPlayers[];
+extern u8 sUnionRoomMainState;
+extern u16 sLinkWork23[][8];
+extern bool32 InUnionRoom(void);
+extern s32 GetChatLeaderActionRequestMessage(u8 *dst, u32 gender, u16 *activityRequest, struct UnionRoomContactStateCompat *data);
+extern void SetCloseLinkCallback(void);
+void SetUsingUnionRoomStartMenu(void)
+{
+    if (InUnionRoom() == TRUE)
+        gSpecialVar_Result = UNION_ROOM_START_MENU_RESULT;
+}
+void ReceiveUnionRoomActivityPacket(struct UnionRoomContactStateCompat *data)
+{
+    if (sLinkWork23[1][1] != 0
+     && (sLinkWork23[1][0] & RFUCMD_MASK_COMPAT) == RFUCMD_SEND_PACKET_COMPAT)
+    {
+        data->recvActivityRequest[0] = sLinkWork23[1][1];
+        if (sLinkWork23[1][1] == UNION_ROOM_TRADE_ACTIVITY_COMPAT)
+        {
+            data->recvActivityRequest[1] = sLinkWork23[1][2];
+            data->recvActivityRequest[2] = sLinkWork23[1][3];
+        }
+    }
+}
+bool32 HandleContactFromOtherPlayer(struct UnionRoomContactStateCompat *data)
+{
+    if (data->recvActivityRequest[0] != 0)
+    {
+        s32 id = GetChatLeaderActionRequestMessage(gStringVar4, gLinkPlayers[1].gender, &data->recvActivityRequest[0], data);
+        if (id == 0)
+            return TRUE;
+        else if (id == 1)
+        {
+            data->state = UR_STATE_RECV_ACTIVITY_REQUEST_COMPAT;
+            sUnionRoomMainState = data->recvActivityRequest[0];
+            return FALSE;
+        }
+        else if (id == 2)
+        {
+            data->state = UR_STATE_CANCEL_REQUEST_PRINT_MSG_COMPAT;
+            SetCloseLinkCallback();
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
 #elif defined(UNION_ROOM_INIT_HELPERS)
 
 

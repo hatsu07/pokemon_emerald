@@ -627,6 +627,7 @@ string(REPLACE
 # BEGIN MATCHING AGBCC UNION ROOM RFU LISTENER HELPERS BATCH4413
 string(CONCAT UNION_ROOM_PARTNER_TRAINER_CARD_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/union_room.o(.text);\n"
+    "        ${C_BUILD_DIR}/union_room_contact_packet_tail.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_init_helpers.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_player_search_helpers.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_rfu_listeners.o(.text);\n"
