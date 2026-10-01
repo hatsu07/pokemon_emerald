@@ -3250,7 +3250,14 @@ add_agbcc_module(FIELD_EFFECT_HELPERS_C_OWNER field_effect_helpers
         "UpdateRayquazaSpotlightEffect=532"
         "UpdateJumpImpactEffect=60"
         "WaitFieldEffectSpriteAnim=44"
-        "UpdateGrassFieldEffectSubpriority=200")
+        "UpdateGrassFieldEffectSubpriority=200"
+        "LoadObjectReflectionPalette=112"
+        "LoadObjectRegularReflectionPalette=92"
+        "FindTallGrassFieldEffectSpriteId=144"
+        "FadeFootprintsTireTracks_Step0=36"
+        "FadeFootprintsTireTracks_Step1=76"
+        "UpdateAshFieldEffect_Step0=48"
+        "UpdateAshFieldEffect_Step2=40")
 
 # END MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
 

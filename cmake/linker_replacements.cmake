@@ -517,7 +517,6 @@ replace_linker_text_placement(
 # END MATCHING AGBCC FIELD_EFFECT POKEBALL_GLOW_EFFECT5 BATCH408
 # BEGIN MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
 string(CONCAT FIELD_EFFECT_HELPERS_GET_SURF_BLOB_BOB_STATE_NEW_PLACEMENT
-    "${ASM_BUILD_DIR}/field_effect_helpers_before_get_surf_blob_bob_state.o(.text);\\n"
     "        ${C_BUILD_DIR}/field_effect_helpers.o(.text);\\n"
     "        \n        \n        ")
 replace_linker_text_placement(
