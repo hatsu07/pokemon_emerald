@@ -199,6 +199,272 @@ u8 CreateTask_ListenForWonderDistributor(
     return taskId;
 }
 
+#elif defined(UNION_ROOM_PLAYER_SEARCH_HELPERS)
+
+
+#include "pokemon/pokemon_api_compat.h"
+#include "bg.h"
+#include "core/task.h"
+
+#define FALSE 0
+#define TRUE 1
+
+#define RFU_CHILD_MAX 4
+#define PLAYER_NAME_BUFFER_SIZE 8
+
+#define LINK_GROUP_WONDER_CARD 7
+#define LINK_GROUP_WONDER_NEWS 8
+
+/*
+ * Japanese Union Room RFU player layout.
+ * These fields mirror the canonical union_room owner layout below.
+ */
+struct RfuGameDataCompat
+{
+    u16 compatibility;
+    u8 playerTrainerId[2];
+    u8 partnerInfo[RFU_CHILD_MAX];
+    u16 tradeSpecies : 10;
+    u16 tradeType : 6;
+    u8 activity : 7;
+    u8 startedActivity : 1;
+    u8 playerGender : 1;
+    u8 tradeLevel : 7;
+    u8 filler;
+} __attribute__((packed, aligned(2)));
+
+struct RfuPlayerDataCompat
+{
+    struct RfuGameDataCompat data;
+    u8 pad0E[2];
+    u8 name[PLAYER_NAME_BUFFER_SIZE];
+} __attribute__((aligned(4)));
+
+struct RfuIncomingPlayerCompat
+{
+    struct RfuPlayerDataCompat rfu;
+    bool8 active : 1;
+};
+
+struct RfuIncomingPlayerListCompat
+{
+    struct RfuIncomingPlayerCompat players[RFU_CHILD_MAX];
+};
+
+typedef char AssertRfuGameDataCompatSize[
+    sizeof(struct RfuGameDataCompat) == 0x0E ? 1 : -1];
+typedef char AssertRfuPlayerDataCompatSize[
+    sizeof(struct RfuPlayerDataCompat) == 0x18 ? 1 : -1];
+typedef char AssertRfuIncomingPlayerCompatSize[
+    sizeof(struct RfuIncomingPlayerCompat) == 0x1C ? 1 : -1];
+
+/* sTaskWork1 aliases gTasks[0].data[0]; each row is one 40-byte task stride. */
+extern s16 sTaskWork1[][20];
+
+extern void Task_SearchForChildOrParent(u8 taskId);
+extern bool8 Rfu_GetCompatiblePlayerData(struct RfuGameDataCompat *data,
+                                         u8 *name, u8 childId);
+extern bool8 Rfu_GetWonderDistributorPlayerData(
+    struct RfuGameDataCompat *data, u8 *name, u8 childId);
+extern bool32 IsPartnerActivityAcceptable(u32 activity, u32 linkGroup);
+extern bool8 ArePlayersDifferent(struct RfuPlayerDataCompat *player1,
+                                 const struct RfuPlayerDataCompat *player2);
+extern const struct RfuPlayerDataCompat sUnionRoomPlayer_DummyRfu;
+
+
+struct RfuPlayerSearchCompat
+{
+    struct RfuPlayerDataCompat rfu;
+    u16 timeoutCounter;
+    u8 groupScheduledAnim:2;
+    u8 useRedText:1;
+    u8 flagsRest:5;
+    u8 newPlayerCountdown;
+    u8 unused;
+} __attribute__((aligned(4)));
+
+typedef char AssertRfuPlayerSearchCompatSize[
+    sizeof(struct RfuPlayerSearchCompat) == 32 ? 1 : -1];
+
+struct RfuPlayerListSearchCompat
+{
+    struct RfuPlayerSearchCompat players[8];
+};
+
+struct WirelessLinkURoomSearchCompat
+{
+    struct RfuPlayerListSearchCompat *playerList;
+    struct RfuIncomingPlayerListCompat *incomingChildList;
+    struct RfuPlayerListSearchCompat *spawnPlayer;
+    struct RfuIncomingPlayerListCompat *incomingParentList;
+};
+
+struct RfuGameCompatibilityBitsCompat
+{
+    u16 language:4;
+    u16 hasNews:1;
+    u16 hasCard:1;
+    u16 unknown:1;
+    u16 canLinkNationally:1;
+    u16 hasNationalDex:1;
+    u16 gameClear:1;
+    u16 version:4;
+    u16 unused:2;
+};
+
+extern u8 sUnionRoomTradeState[];
+extern struct WirelessLinkURoomSearchCompat *sUnionRoomActivityState;
+extern u8 gStringVar1[];
+extern u8 *StringCopy(u8 *dest, const u8 *src);
+extern bool32 ArePlayerDataDifferent(struct RfuPlayerDataCompat *player1,
+                                     struct RfuPlayerDataCompat *player2);
+extern u32 GetNewIncomingPlayerId(struct RfuPlayerSearchCompat *player,
+                                  struct RfuIncomingPlayerCompat *incomingPlayer);
+extern u8 TryAddIncomingPlayerToList(struct RfuPlayerSearchCompat *players,
+                                     struct RfuIncomingPlayerCompat *incomingPlayer,
+                                     u8 capacity);
+extern void ClearRfuPlayerList(struct RfuPlayerSearchCompat *players, u8 count);
+
+u16 BufferUnionRoomPlayerName(void)
+{
+    if (sUnionRoomTradeState[0] != 0xFF)
+    {
+        StringCopy(gStringVar1, sUnionRoomTradeState);
+        sUnionRoomTradeState[0] = 0xFF;
+        return TRUE;
+    }
+    else
+    {
+        return FALSE;
+    }
+}
+
+u8 HandlePlayerListUpdate(void)
+{
+    s32 i;
+    u8 j;
+    struct WirelessLinkURoomSearchCompat *data = sUnionRoomActivityState;
+    s32 retVal = 0;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (ArePlayersDifferent(&data->incomingParentList->players[i].rfu,
+                                &sUnionRoomPlayer_DummyRfu) == 1)
+        {
+            data->spawnPlayer->players[0].rfu =
+                data->incomingParentList->players[i].rfu;
+            data->spawnPlayer->players[0].timeoutCounter = 0;
+            data->spawnPlayer->players[0].groupScheduledAnim = 1;
+            data->spawnPlayer->players[0].newPlayerCountdown = 1;
+            return 4;
+        }
+    }
+
+    for (j = 0; j < 8; j++)
+    {
+        if (data->playerList->players[j].groupScheduledAnim != 0)
+        {
+            i = GetNewIncomingPlayerId(&data->playerList->players[j],
+                                       &data->incomingChildList->players[0]);
+            if (i != 0xFF)
+            {
+                if (data->playerList->players[j].groupScheduledAnim == 1)
+                {
+                    if (ArePlayerDataDifferent(
+                            &data->playerList->players[j].rfu,
+                            &data->incomingChildList->players[i].rfu))
+                    {
+                        data->playerList->players[j].rfu =
+                            data->incomingChildList->players[i].rfu;
+                        data->playerList->players[j].newPlayerCountdown = 64;
+                        retVal = 1;
+                    }
+                    else if (data->playerList->players[j].newPlayerCountdown != 0)
+                    {
+                        data->playerList->players[j].newPlayerCountdown--;
+                        if (data->playerList->players[j].newPlayerCountdown == 0)
+                            retVal = 2;
+                    }
+                }
+                else
+                {
+                    data->playerList->players[j].groupScheduledAnim = 1;
+                    data->playerList->players[j].newPlayerCountdown = 0;
+                    retVal = 2;
+                }
+                data->playerList->players[j].timeoutCounter = 0;
+            }
+            else if (data->playerList->players[j].groupScheduledAnim != 2)
+            {
+                data->playerList->players[j].timeoutCounter++;
+                if (data->playerList->players[j].timeoutCounter >= 600)
+                {
+                    data->playerList->players[j].groupScheduledAnim = 2;
+                    retVal = 2;
+                }
+            }
+            else if (data->playerList->players[j].groupScheduledAnim == 2)
+            {
+                data->playerList->players[j].timeoutCounter++;
+                if (data->playerList->players[j].timeoutCounter >= 900)
+                    ClearRfuPlayerList(&data->playerList->players[j], 1);
+            }
+        }
+    }
+
+    for (i = 0; i < 4; i++)
+    {
+        if (TryAddIncomingPlayerToList(
+                &data->playerList->players[0],
+                &data->incomingChildList->players[i],
+                8) != 0xFF)
+            retVal = 1;
+    }
+
+    return retVal;
+}
+
+void Task_SearchForChildOrParent(u8 taskId)
+{
+    s32 i, j;
+    struct RfuPlayerDataCompat rfu;
+    struct RfuIncomingPlayerListCompat **list = (void *)gTasks[taskId].data;
+    bool8 isParent;
+
+    for (i = 0; i < 4; i++)
+    {
+        isParent = Rfu_GetCompatiblePlayerData(&rfu.data, rfu.name, i);
+
+        if (!IsPartnerActivityAcceptable(rfu.data.activity,
+                                         gTasks[taskId].data[4]))
+            rfu = sUnionRoomPlayer_DummyRfu;
+
+        // JP: only Japanese-language RFU entries are accepted here.
+        if (((struct RfuGameCompatibilityBitsCompat *)&rfu.data.compatibility)->language != 1)
+            rfu = sUnionRoomPlayer_DummyRfu;
+
+        if (!isParent)
+        {
+            for (j = 0; j < i; j++)
+            {
+                if (!ArePlayersDifferent(&list[1]->players[j].rfu, &rfu))
+                    rfu = sUnionRoomPlayer_DummyRfu;
+            }
+            list[1]->players[i].rfu = rfu;
+            list[1]->players[i].active =
+                ArePlayersDifferent(&list[1]->players[i].rfu,
+                                    &sUnionRoomPlayer_DummyRfu);
+        }
+        else
+        {
+            list[0]->players[i].rfu = rfu;
+            list[0]->players[i].active =
+                ArePlayersDifferent(&list[0]->players[i].rfu,
+                                    &sUnionRoomPlayer_DummyRfu);
+        }
+    }
+}
+
 #elif defined(UNION_ROOM_COMMON_UI_HELPERS)
 
 #include "pokemon/pokemon_api_compat.h"

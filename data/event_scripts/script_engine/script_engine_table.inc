@@ -683,7 +683,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x19F, UnionRoomSpecial
 	script_special_handler 0x1A0, ShowWirelessCommunicationScreen
 	script_special_handler 0x1A1, InitUnionRoom
-	script_special_handler 0x1A2, sp182_move_string
+	script_special_handler 0x1A2, BufferUnionRoomPlayerName
 	script_special_handler 0x1A3, WonderNews_GetRewardInfo
 	script_special_handler 0x1A4, ChooseMonForWirelessMinigame
 	script_special_handler 0x1A5, Script_ResetUnionRoomTrade

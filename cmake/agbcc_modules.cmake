@@ -4194,6 +4194,16 @@ add_agbcc_module(UNION_ROOM_ALL union_room_start_script_interaction
  "ArePlayersDifferent=72" "TryAddIncomingPlayerToList=132" "IsPlayerFacingTradingBoard=68" "GetResponseIdx_InviteToURoomActivity=40" "nullsub_89=4" "GetIndexOfNthTradeBoardOffer=72" "PollPartnerYesNoResponse=44")
 
 # BEGIN MATCHING AGBCC UNION ROOM RFU LISTENER HELPERS BATCH4413
+# BEGIN MATCHING AGBCC UNION ROOM PLAYER SEARCH HELPERS BATCH4438
+add_agbcc_module(UNION_ROOM_PLAYER_SEARCH_HELPERS union_room_player_search_helpers
+    SOURCE union_room
+    DEFINES UNION_ROOM_PLAYER_SEARCH_HELPERS
+    SYMBOL_SIZES
+        "BufferUnionRoomPlayerName=44"
+        "HandlePlayerListUpdate=416"
+        "Task_SearchForChildOrParent=336")
+# END MATCHING AGBCC UNION ROOM PLAYER SEARCH HELPERS BATCH4438
+
 add_agbcc_module(UNION_ROOM_RFU_LISTENERS union_room_rfu_listeners
     SOURCE union_room
     DEFINES UNION_ROOM_RFU_LISTENERS
