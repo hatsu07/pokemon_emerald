@@ -8463,35 +8463,3 @@ _080168EC:
 	.align 2, 0
 _080168FC: .4byte sUnionRoomPlayer_DummyRfu
 	thumb_func_end Task_SearchForChildOrParent
-
-	.section .text.union_room_after_trade_board_ui_helpers, "ax", %progbits
-	.align 2, 0
-
-	thumb_func_start UR_ClearBg0
-UR_ClearBg0:
-	push {lr}
-	sub sp, #0xc
-	movs r0, #0x20
-	str r0, [sp]
-	str r0, [sp, #4]
-	movs r0, #0
-	str r0, [sp, #8]
-	movs r1, #0
-	movs r2, #0
-	movs r3, #0
-	bl FillBgTilemapBufferRect
-	movs r0, #0
-	bl CopyBgTilemapBufferToVram
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	thumb_func_end UR_ClearBg0
-
-	thumb_func_start JoinGroup_EnableScriptContexts
-JoinGroup_EnableScriptContexts:
-	push {lr}
-	bl EnableBothScriptContexts
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end JoinGroup_EnableScriptContexts

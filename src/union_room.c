@@ -475,6 +475,26 @@ s32 TradeBoardMenuHandler(u8 *state, u8 *mainWindowId, u8 *listMenuId,
     return LIST_NOTHING_CHOSEN;
 }
 
+#elif defined(UNION_ROOM_REMAINING_COMMON_HELPERS)
+
+#include "pokemon/pokemon_api_compat.h"
+
+extern void FillBgTilemapBufferRect(u8 bg, u16 tileNum, u8 x, u8 y,
+                                    u8 width, u8 height, u8 palette);
+extern void CopyBgTilemapBufferToVram(u8 bg);
+extern void EnableBothScriptContexts(void);
+
+void UR_ClearBg0(void)
+{
+    FillBgTilemapBufferRect(0, 0, 0, 0, 32, 32, 0);
+    CopyBgTilemapBufferToVram(0);
+}
+
+void JoinGroup_EnableScriptContexts(void)
+{
+    EnableBothScriptContexts();
+}
+
 #else /* UNION_ROOM_RFU_LISTENERS */
 
 #include "pokemon/pokemon_api_compat.h"

@@ -630,7 +630,7 @@ string(CONCAT UNION_ROOM_PARTNER_TRAINER_CARD_NEW_PLACEMENT
     "        ${C_BUILD_DIR}/union_room_rfu_listeners.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_common_ui_helpers.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_trade_board_ui_helpers.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/union_room.o(.text.union_room_after_trade_board_ui_helpers);\n"
+    "        ${C_BUILD_DIR}/union_room_remaining_common_helpers.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_start_script_interaction.o(.text);")
 replace_linker_text_placement(
     union_room
