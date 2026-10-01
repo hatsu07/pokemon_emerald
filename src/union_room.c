@@ -199,6 +199,274 @@ u8 CreateTask_ListenForWonderDistributor(
     return taskId;
 }
 
+#elif defined(UNION_ROOM_INIT_HELPERS)
+
+
+#include "pokemon/pokemon_api_compat.h"
+#include "bg.h"
+#include "core/task.h"
+
+#define FALSE 0
+#define TRUE 1
+
+#define RFU_CHILD_MAX 4
+#define PLAYER_NAME_BUFFER_SIZE 8
+
+#define LINK_GROUP_WONDER_CARD 7
+#define LINK_GROUP_WONDER_NEWS 8
+
+/*
+ * Japanese Union Room RFU player layout.
+ * These fields mirror the canonical union_room owner layout below.
+ */
+struct RfuGameDataCompat
+{
+    u16 compatibility;
+    u8 playerTrainerId[2];
+    u8 partnerInfo[RFU_CHILD_MAX];
+    u16 tradeSpecies : 10;
+    u16 tradeType : 6;
+    u8 activity : 7;
+    u8 startedActivity : 1;
+    u8 playerGender : 1;
+    u8 tradeLevel : 7;
+    u8 filler;
+} __attribute__((packed, aligned(2)));
+
+struct RfuPlayerDataCompat
+{
+    struct RfuGameDataCompat data;
+    u8 pad0E[2];
+    u8 name[PLAYER_NAME_BUFFER_SIZE];
+} __attribute__((aligned(4)));
+
+struct RfuIncomingPlayerCompat
+{
+    struct RfuPlayerDataCompat rfu;
+    bool8 active : 1;
+};
+
+struct RfuIncomingPlayerListCompat
+{
+    struct RfuIncomingPlayerCompat players[RFU_CHILD_MAX];
+};
+
+typedef char AssertRfuGameDataCompatSize[
+    sizeof(struct RfuGameDataCompat) == 0x0E ? 1 : -1];
+typedef char AssertRfuPlayerDataCompatSize[
+    sizeof(struct RfuPlayerDataCompat) == 0x18 ? 1 : -1];
+typedef char AssertRfuIncomingPlayerCompatSize[
+    sizeof(struct RfuIncomingPlayerCompat) == 0x1C ? 1 : -1];
+
+/* sTaskWork1 aliases gTasks[0].data[0]; each row is one 40-byte task stride. */
+extern s16 sTaskWork1[][20];
+
+extern void Task_SearchForChildOrParent(u8 taskId);
+extern bool8 Rfu_GetCompatiblePlayerData(struct RfuGameDataCompat *data,
+                                         u8 *name, u8 childId);
+extern bool8 Rfu_GetWonderDistributorPlayerData(
+    struct RfuGameDataCompat *data, u8 *name, u8 childId);
+extern bool32 IsPartnerActivityAcceptable(u32 activity, u32 linkGroup);
+extern bool8 ArePlayersDifferent(struct RfuPlayerDataCompat *player1,
+                                 const struct RfuPlayerDataCompat *player2);
+extern const struct RfuPlayerDataCompat sUnionRoomPlayer_DummyRfu;
+
+
+struct RfuPlayerSearchCompat
+{
+    struct RfuPlayerDataCompat rfu;
+    u16 timeoutCounter;
+    u8 groupScheduledAnim:2;
+    u8 useRedText:1;
+    u8 flagsRest:5;
+    u8 newPlayerCountdown;
+    u8 unused;
+} __attribute__((aligned(4)));
+
+typedef char AssertRfuPlayerSearchCompatSize[
+    sizeof(struct RfuPlayerSearchCompat) == 32 ? 1 : -1];
+
+struct RfuPlayerListSearchCompat
+{
+    struct RfuPlayerSearchCompat players[8];
+};
+
+struct WirelessLinkURoomSearchCompat
+{
+    struct RfuPlayerListSearchCompat *playerList;
+    struct RfuIncomingPlayerListCompat *incomingChildList;
+    struct RfuPlayerListSearchCompat *spawnPlayer;
+    struct RfuIncomingPlayerListCompat *incomingParentList;
+};
+
+struct RfuGameCompatibilityBitsCompat
+{
+    u16 language:4;
+    u16 hasNews:1;
+    u16 hasCard:1;
+    u16 unknown:1;
+    u16 canLinkNationally:1;
+    u16 hasNationalDex:1;
+    u16 gameClear:1;
+    u16 version:4;
+    u16 unused:2;
+};
+
+extern u8 sUnionRoomTradeState[];
+extern struct WirelessLinkURoomSearchCompat *sUnionRoomActivityState;
+extern u8 gStringVar1[];
+extern u8 *StringCopy(u8 *dest, const u8 *src);
+extern bool32 ArePlayerDataDifferent(struct RfuPlayerDataCompat *player1,
+                                     struct RfuPlayerDataCompat *player2);
+extern u32 GetNewIncomingPlayerId(struct RfuPlayerSearchCompat *player,
+                                  struct RfuIncomingPlayerCompat *incomingPlayer);
+extern u8 TryAddIncomingPlayerToList(struct RfuPlayerSearchCompat *players,
+                                     struct RfuIncomingPlayerCompat *incomingPlayer,
+                                     u8 capacity);
+extern void ClearRfuPlayerList(struct RfuPlayerSearchCompat *players, u8 count);
+
+
+enum
+{
+    PLIST_NONE,
+    PLIST_NEW_PLAYER,
+    PLIST_RECENT_UPDATE,
+    PLIST_UNUSED,
+    PLIST_CONTACTED,
+};
+
+struct UnionRoomInitStateCompat
+{
+    struct RfuPlayerListSearchCompat *playerList;
+    struct RfuIncomingPlayerListCompat *incomingChildList;
+    struct RfuPlayerListSearchCompat *spawnPlayer;
+    struct RfuIncomingPlayerListCompat *incomingParentList;
+    u16 field10;
+    u16 field12;
+    u8 state;
+    u8 pad15;
+    u8 field16;
+    u8 pad17[9];
+    u8 searchTaskId;
+    u8 pad21[0x224 - 0x21];
+};
+
+typedef char AssertUnionRoomInitStateCompatSize[
+    sizeof(struct UnionRoomInitStateCompat) == 0x224 ? 1 : -1];
+
+extern void *sUnionRoomWork3;
+
+extern u8 CreateTask(void (*func)(u8), u8 priority);
+extern void DestroyTask(u8 taskId);
+extern void *AllocZeroed(u32 size);
+extern void Free(void *ptr);
+extern void SetHostRfuGameData(u32 activity, u32 partnerInfo, bool32 param2);
+extern void SetWirelessCommType1(void);
+extern void OpenLink(void);
+extern void InitializeRfuLinkManager_EnterUnionRoom(void);
+extern void RfuSetIgnoreError(bool32 enable);
+extern void ClearIncomingPlayerList(struct RfuIncomingPlayerListCompat *list, u8 count);
+extern u8 CreateTask_SearchForChildOrParent(
+    struct RfuIncomingPlayerListCompat *incomingParentList,
+    struct RfuIncomingPlayerListCompat *incomingChildList,
+    u8 linkGroup);
+extern u8 HandlePlayerListUpdate(void);
+extern bool32 PlayerHasMetTrainerBefore(u16 trainerId, const u8 *name);
+extern u16 ReadAsU16(const void *ptr);
+extern void LinkRfu_Shutdown(void);
+
+void Task_InitUnionRoom(u8 taskId);
+
+void InitUnionRoom(void)
+{
+    struct UnionRoomInitStateCompat *data;
+
+    sUnionRoomTradeState[0] = 0xFF;
+    CreateTask(Task_InitUnionRoom, 0);
+    sUnionRoomActivityState = sUnionRoomActivityState; // Needed to match old agbcc register allocation.
+    sUnionRoomActivityState = (void *)(data = AllocZeroed(sizeof(*data)));
+    sUnionRoomWork3 = data;
+    data->state = 0;
+    data->field16 = 0;
+    data->field10 = 0;
+    data->field12 = 0;
+    sUnionRoomTradeState[0] = 0xFF;
+}
+
+void Task_InitUnionRoom(u8 taskId)
+{
+    s32 i;
+    struct UnionRoomInitStateCompat *data =
+        (struct UnionRoomInitStateCompat *)sUnionRoomActivityState;
+
+    switch (data->state)
+    {
+    case 0:
+        data->state = 1;
+        break;
+    case 1:
+        SetHostRfuGameData(12, 0, FALSE);
+        SetWirelessCommType1();
+        OpenLink();
+        InitializeRfuLinkManager_EnterUnionRoom();
+        RfuSetIgnoreError(TRUE);
+        data->state = 2;
+        break;
+    case 2:
+        data->incomingChildList =
+            AllocZeroed(4 * sizeof(struct RfuIncomingPlayerCompat));
+        ClearIncomingPlayerList(data->incomingChildList, 4);
+        data->incomingParentList =
+            AllocZeroed(4 * sizeof(struct RfuIncomingPlayerCompat));
+        ClearIncomingPlayerList(data->incomingParentList, 4);
+        data->playerList = AllocZeroed(sizeof(*data->playerList));
+        ClearRfuPlayerList(&data->playerList->players[0], 8);
+        data->spawnPlayer = AllocZeroed(sizeof(struct RfuPlayerSearchCompat));
+        ClearRfuPlayerList(&data->spawnPlayer->players[0], 1);
+        data->searchTaskId = CreateTask_SearchForChildOrParent(
+            data->incomingParentList, data->incomingChildList, 10);
+        data->state = 3;
+        break;
+    case 3:
+        switch (HandlePlayerListUpdate())
+        {
+        case PLIST_NEW_PLAYER:
+        case PLIST_RECENT_UPDATE:
+            if (sUnionRoomTradeState[0] == 0xFF)
+            {
+                for (i = 0; i < 8; i++)
+                {
+                    if (data->playerList->players[i].groupScheduledAnim == 1)
+                    {
+                        if (PlayerHasMetTrainerBefore(
+                                ReadAsU16(data->playerList->players[i].rfu.data.playerTrainerId),
+                                data->playerList->players[i].rfu.name))
+                        {
+                            StringCopy(sUnionRoomTradeState,
+                                       data->playerList->players[i].rfu.name);
+                            break;
+                        }
+                    }
+                }
+            }
+            break;
+        case PLIST_UNUSED:
+            break;
+        }
+        break;
+    case 4:
+        Free(data->spawnPlayer);
+        Free(data->playerList);
+        Free(data->incomingParentList);
+        Free(data->incomingChildList);
+        DestroyTask(data->searchTaskId);
+        Free(sUnionRoomActivityState);
+        LinkRfu_Shutdown();
+        DestroyTask(taskId);
+        break;
+    }
+}
+
 #elif defined(UNION_ROOM_PLAYER_SEARCH_HELPERS)
 
 
