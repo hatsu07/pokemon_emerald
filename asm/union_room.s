@@ -5750,35 +5750,9 @@ _080151B0: .4byte sUnionRoomActivityState
 _080151B4: .4byte gStringVar4
 	thumb_func_end ScheduleFieldMessageAndExit
 
-	thumb_func_start CopyPlayerListToBuffer
-CopyPlayerListToBuffer:
-	push {lr}
-	ldr r3, _080151CC
-	ldr r1, [r0]
-	movs r2, #0x80
-	lsls r2, r2, #1
-	adds r0, r3, #0
-	bl memcpy
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080151CC: .4byte sUnionRoomPlayerNameBuffer
-	thumb_func_end CopyPlayerListToBuffer
 
-	thumb_func_start CopyPlayerListFromBuffer
-CopyPlayerListFromBuffer:
-	push {lr}
-	ldr r0, [r0]
-	ldr r1, _080151E4
-	movs r2, #0x80
-	lsls r2, r2, #1
-	bl memcpy
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080151E4: .4byte sUnionRoomPlayerNameBuffer
-	thumb_func_end CopyPlayerListFromBuffer
-
+.section .text.union_room_task, "ax", %progbits
+.align 2, 0
 	thumb_func_start Task_RunUnionRoom
 Task_RunUnionRoom:
 	push {r4, r5, r6, r7, lr}

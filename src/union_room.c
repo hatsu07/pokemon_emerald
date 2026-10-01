@@ -199,6 +199,34 @@ u8 CreateTask_ListenForWonderDistributor(
     return taskId;
 }
 
+#elif defined(UNION_ROOM_PLAYER_LIST_BUFFER_COPY)
+
+#include "pokemon/pokemon_api_compat.h"
+
+#define UNION_ROOM_PLAYER_LIST_BUFFER_SIZE 0x100
+
+struct UnionRoomPlayerListBufferStateCompat
+{
+    void *playerList;
+};
+
+extern u8 sUnionRoomPlayerNameBuffer[];
+extern void *memcpy(void *dst, const void *src, unsigned long size);
+
+void CopyPlayerListToBuffer(struct UnionRoomPlayerListBufferStateCompat *data)
+{
+    memcpy(sUnionRoomPlayerNameBuffer,
+           data->playerList,
+           UNION_ROOM_PLAYER_LIST_BUFFER_SIZE);
+}
+
+void CopyPlayerListFromBuffer(struct UnionRoomPlayerListBufferStateCompat *data)
+{
+    memcpy(data->playerList,
+           sUnionRoomPlayerNameBuffer,
+           UNION_ROOM_PLAYER_LIST_BUFFER_SIZE);
+}
+
 #elif defined(UNION_ROOM_CONTACT_PACKET_TAIL)
 
 #include "pokemon/pokemon_api_compat.h"
