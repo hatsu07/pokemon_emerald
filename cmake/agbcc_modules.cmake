@@ -4912,6 +4912,14 @@ add_agbcc_module(FIELD_WEATHER_C_OWNER field_weather
 # BEGIN BATTLE_GFX_SFX_UTIL_C_OWNER
 add_agbcc_module(BATTLE_GFX_SFX_UTIL_C_OWNER battle_gfx_sfx_util
     SYMBOL_SIZES
+        "ShouldAnimBeDoneRegardlessOfSubsitute=36"
+        "BattleGfxSfxDummy1=4"
+        "BattleGfxSfxDummy2=4"
+        "BattleGfxSfxDummy3=4"
+        "BattleLoadAllHealthBoxesGfx=300"
+        "BattleInitAllSprites=376"
+        "LoadBattleMonGfxAndAnimate=88"
+        "GetMonHPBarLevel=52"
         "SpriteCB_SetInvisible=12"
         "SetBattlerShadowSpriteCallback=140"
         "HideBattlerShadowSprite=52"

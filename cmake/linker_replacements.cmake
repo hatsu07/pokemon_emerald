@@ -548,15 +548,14 @@ replace_linker_text_placement(
     "${SCRIPT_CORE_NEW_PLACEMENT}"
     "script core consolidated unit")
 # END MATCHING AGBCC SCRIPT CORE UNIT
-# BEGIN MATCHING AGBCC BATTLE_GFX_SFX_UTIL SPRITE_SET_INVISIBLE BATCH416
-string(CONCAT BATTLE_GFX_SFX_UTIL_SPRITE_SET_INVISIBLE_NEW_PLACEMENT
-    "${ASM_BUILD_DIR}/battle_gfx_sfx_util_before_sprite_set_invisible.o(.text);\\n"
-    "        ${C_BUILD_DIR}/battle_gfx_sfx_util.o(.text);")
+# BEGIN MATCHING AGBCC BATTLE_GFX_SFX_UTIL FULL C OWNER
+string(CONCAT BATTLE_GFX_SFX_UTIL_FULL_C_OWNER_NEW_PLACEMENT
+    "${C_BUILD_DIR}/battle_gfx_sfx_util.o(.text);")
 replace_linker_text_placement(
     battle_gfx_sfx_util
-    "${BATTLE_GFX_SFX_UTIL_SPRITE_SET_INVISIBLE_NEW_PLACEMENT}"
-    "Batch416 SpriteCB_SetInvisible")
-# END MATCHING AGBCC BATTLE_GFX_SFX_UTIL SPRITE_SET_INVISIBLE BATCH416
+    "${BATTLE_GFX_SFX_UTIL_FULL_C_OWNER_NEW_PLACEMENT}"
+    "battle_gfx_sfx_util full C owner")
+# END MATCHING AGBCC BATTLE_GFX_SFX_UTIL FULL C OWNER
 # BEGIN MATCHING AGBCC CONTEST GET_STAR_TILE_OFFSET BATCH425
 string(CONCAT CONTEST_GET_STAR_TILE_OFFSET_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/contest_before_get_star_tile_offset.o(.text);\\n"
