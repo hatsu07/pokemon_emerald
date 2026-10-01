@@ -624,15 +624,17 @@ string(REPLACE
 # Batch405 before ASM refined into before / grouped C / after; downstream C/ASM placements stay intact.
 # END MATCHING AGBCC EVENT_OBJECT DIRECTION_ACTIONS BATCH439
 
-# BEGIN MATCHING AGBCC UNION ROOM PARTNER TRAINER CARD SUB705
+# BEGIN MATCHING AGBCC UNION ROOM RFU LISTENER HELPERS BATCH4413
 string(CONCAT UNION_ROOM_PARTNER_TRAINER_CARD_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/union_room.o(.text);\n"
+    "        ${C_BUILD_DIR}/union_room_rfu_listeners.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/union_room.o(.text.union_room_after_rfu_listeners);\n"
     "        ${C_BUILD_DIR}/union_room_start_script_interaction.o(.text);")
 replace_linker_text_placement(
     union_room
     "${UNION_ROOM_PARTNER_TRAINER_CARD_NEW_PLACEMENT}"
-    "Sub705 Union Room partner trainer card")
-# END MATCHING AGBCC UNION ROOM PARTNER TRAINER CARD SUB705
+    "Batch4413 Union Room RFU listener helpers and existing C suffix")
+# END MATCHING AGBCC UNION ROOM RFU LISTENER HELPERS BATCH4413
 # SUB706 inserts StartScriptInteraction C and the remaining union_room suffix before SUB705 C.
 
 # BEGIN MATCHING AGBCC SCANLINE EFFECT CORE BATCH771

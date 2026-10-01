@@ -1,3 +1,206 @@
+#ifdef UNION_ROOM_RFU_LISTENERS
+
+#include "pokemon/pokemon_api_compat.h"
+#include "bg.h"
+#include "core/task.h"
+
+#define FALSE 0
+#define TRUE 1
+
+#define RFU_CHILD_MAX 4
+#define PLAYER_NAME_BUFFER_SIZE 8
+
+#define LINK_GROUP_WONDER_CARD 7
+#define LINK_GROUP_WONDER_NEWS 8
+
+/*
+ * Japanese Union Room RFU player layout.
+ * These fields mirror the canonical union_room owner layout below.
+ */
+struct RfuGameDataCompat
+{
+    u16 compatibility;
+    u8 playerTrainerId[2];
+    u8 partnerInfo[RFU_CHILD_MAX];
+    u16 tradeSpecies : 10;
+    u16 tradeType : 6;
+    u8 activity : 7;
+    u8 startedActivity : 1;
+    u8 playerGender : 1;
+    u8 tradeLevel : 7;
+    u8 filler;
+} __attribute__((packed, aligned(2)));
+
+struct RfuPlayerDataCompat
+{
+    struct RfuGameDataCompat data;
+    u8 pad0E[2];
+    u8 name[PLAYER_NAME_BUFFER_SIZE];
+} __attribute__((aligned(4)));
+
+struct RfuIncomingPlayerCompat
+{
+    struct RfuPlayerDataCompat rfu;
+    bool8 active : 1;
+};
+
+struct RfuIncomingPlayerListCompat
+{
+    struct RfuIncomingPlayerCompat players[RFU_CHILD_MAX];
+};
+
+typedef char AssertRfuGameDataCompatSize[
+    sizeof(struct RfuGameDataCompat) == 0x0E ? 1 : -1];
+typedef char AssertRfuPlayerDataCompatSize[
+    sizeof(struct RfuPlayerDataCompat) == 0x18 ? 1 : -1];
+typedef char AssertRfuIncomingPlayerCompatSize[
+    sizeof(struct RfuIncomingPlayerCompat) == 0x1C ? 1 : -1];
+
+/* sTaskWork1 aliases gTasks[0].data[0]; each row is one 40-byte task stride. */
+extern s16 sTaskWork1[][20];
+
+extern void Task_SearchForChildOrParent(u8 taskId);
+extern bool8 Rfu_GetCompatiblePlayerData(struct RfuGameDataCompat *data,
+                                         u8 *name, u8 childId);
+extern bool8 Rfu_GetWonderDistributorPlayerData(
+    struct RfuGameDataCompat *data, u8 *name, u8 childId);
+extern bool32 IsPartnerActivityAcceptable(u32 activity, u32 linkGroup);
+extern bool8 ArePlayersDifferent(struct RfuPlayerDataCompat *player1,
+                                 const struct RfuPlayerDataCompat *player2);
+extern const struct RfuPlayerDataCompat sUnionRoomPlayer_DummyRfu;
+
+u8 CreateTask_SearchForChildOrParent(
+    struct RfuIncomingPlayerListCompat *parentList,
+    struct RfuIncomingPlayerListCompat *childList,
+    u32 linkGroup)
+{
+    u8 taskId = CreateTask(Task_SearchForChildOrParent, 0);
+    struct RfuIncomingPlayerListCompat **data = (void *)gTasks[taskId].data;
+
+    data[0] = parentList;
+    data[1] = childList;
+    gTasks[taskId].data[4] = linkGroup;
+    return taskId;
+}
+
+void Task_ListenForCompatiblePartners(u8 taskId)
+{
+    s32 i;
+    s32 j;
+    struct RfuIncomingPlayerListCompat **list = (void *)sTaskWork1[taskId];
+
+    for (i = 0; i < RFU_CHILD_MAX; i++)
+    {
+        Rfu_GetCompatiblePlayerData(&list[0]->players[i].rfu.data,
+                                    list[0]->players[i].rfu.name, i);
+
+        if (!IsPartnerActivityAcceptable(
+                list[0]->players[i].rfu.data.activity,
+                gTasks[taskId].data[2]))
+        {
+            list[0]->players[i].rfu = sUnionRoomPlayer_DummyRfu;
+        }
+
+        for (j = 0; j < i; j++)
+        {
+            if (!ArePlayersDifferent(&list[0]->players[j].rfu,
+                                     &list[0]->players[i].rfu))
+            {
+                list[0]->players[i].rfu = sUnionRoomPlayer_DummyRfu;
+            }
+        }
+
+        list[0]->players[i].active =
+            ArePlayersDifferent(&list[0]->players[i].rfu,
+                                &sUnionRoomPlayer_DummyRfu);
+    }
+}
+
+bool32 HasWonderCardOrNewsByLinkGroup(struct RfuGameDataCompat *data,
+                                      s16 linkGroup)
+{
+    if (linkGroup == LINK_GROUP_WONDER_CARD)
+    {
+        if (!(((u8 *)data)[0] & 0x20))
+            return FALSE;
+        else
+            return TRUE;
+    }
+    else if (linkGroup == LINK_GROUP_WONDER_NEWS)
+    {
+        if (!(((u8 *)data)[0] & 0x10))
+            return FALSE;
+        else
+            return TRUE;
+    }
+    else
+    {
+        return FALSE;
+    }
+}
+
+void Task_ListenForWonderDistributor(u8 taskId)
+{
+    s32 i;
+    s32 playerOffset;
+    u32 taskOffset;
+    struct RfuIncomingPlayerListCompat **list;
+    u8 *taskBase;
+    struct Task *task;
+
+    taskOffset = taskId * 40;
+    list = (void *)((u8 *)sTaskWork1 + taskOffset);
+    i = 0;
+    taskBase = (u8 *)sTaskWork1 - 8;
+    playerOffset = 0;
+    task = (void *)(taskBase + taskOffset);
+
+    for (; i < RFU_CHILD_MAX; i++)
+    {
+        if (Rfu_GetWonderDistributorPlayerData(
+                &((struct RfuIncomingPlayerCompat *)((u8 *)list[0] + playerOffset))->rfu.data,
+                ((struct RfuIncomingPlayerCompat *)((u8 *)list[0] + playerOffset))->rfu.name,
+                i))
+        {
+            HasWonderCardOrNewsByLinkGroup(
+                &((struct RfuIncomingPlayerCompat *)((u8 *)list[0] + playerOffset))->rfu.data,
+                task->data[2]);
+        }
+
+        ((struct RfuIncomingPlayerCompat *)((u8 *)list[0] + playerOffset))->active =
+            ArePlayersDifferent(
+                &((struct RfuIncomingPlayerCompat *)((u8 *)list[0] + playerOffset))->rfu,
+                &sUnionRoomPlayer_DummyRfu);
+        playerOffset += sizeof(struct RfuIncomingPlayerCompat);
+    }
+}
+
+u8 CreateTask_ListenForCompatiblePartners(
+    struct RfuIncomingPlayerListCompat *list,
+    u32 linkGroup)
+{
+    u8 taskId = CreateTask(Task_ListenForCompatiblePartners, 0);
+    struct RfuIncomingPlayerListCompat **oldList = (void *)gTasks[taskId].data;
+
+    oldList[0] = list;
+    gTasks[taskId].data[2] = linkGroup;
+    return taskId;
+}
+
+u8 CreateTask_ListenForWonderDistributor(
+    struct RfuIncomingPlayerListCompat *list,
+    u32 linkGroup)
+{
+    u8 taskId = CreateTask(Task_ListenForWonderDistributor, 0);
+    struct RfuIncomingPlayerListCompat **oldList = (void *)gTasks[taskId].data;
+
+    oldList[0] = list;
+    gTasks[taskId].data[2] = linkGroup;
+    return taskId;
+}
+
+#else /* UNION_ROOM_RFU_LISTENERS */
+
 #include "pokemon/pokemon_api_compat.h"
 #include "bg.h"
 #include "field/player_avatar_compat.h"
@@ -1207,3 +1410,5 @@ void ViewURoomPartnerTrainerCard(u8 *unused, struct WirelessLink_URoomJP *data,
     StringAppend(gStringVar4, data->trainerCardMsgStrBuffer);
   }
 }
+
+#endif /* UNION_ROOM_RFU_LISTENERS */

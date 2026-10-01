@@ -4193,6 +4193,19 @@ add_agbcc_module(UNION_ROOM_ALL union_room_start_script_interaction
         "GetActivePartnersInfo=68"
  "ArePlayersDifferent=72" "TryAddIncomingPlayerToList=132" "IsPlayerFacingTradingBoard=68" "GetResponseIdx_InviteToURoomActivity=40" "nullsub_89=4" "GetIndexOfNthTradeBoardOffer=72" "PollPartnerYesNoResponse=44")
 
+# BEGIN MATCHING AGBCC UNION ROOM RFU LISTENER HELPERS BATCH4413
+add_agbcc_module(UNION_ROOM_RFU_LISTENERS union_room_rfu_listeners
+    SOURCE union_room
+    DEFINES UNION_ROOM_RFU_LISTENERS
+    SYMBOL_SIZES
+        "CreateTask_SearchForChildOrParent=52"
+        "Task_ListenForCompatiblePartners=248"
+        "HasWonderCardOrNewsByLinkGroup=40"
+        "Task_ListenForWonderDistributor=124"
+        "CreateTask_ListenForCompatiblePartners=48"
+        "CreateTask_ListenForWonderDistributor=48")
+# END MATCHING AGBCC UNION ROOM RFU LISTENER HELPERS BATCH4413
+
 
 # BEGIN MATCHING AGBCC UNION ROOM START SCRIPT INTERACTION SUB706
 
