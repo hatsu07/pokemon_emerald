@@ -1,3 +1,165 @@
+#include "pokemon/pokemon_api_compat.h"
+
+#define MON_DATA_PERSONALITY 0x00
+#define MON_DATA_LEVEL 0x38
+#define MON_DATA_SPECIES_OR_EGG 0x41
+#define SPECIES_EGG_JP 0x019C
+#define UNION_ROOM_MAX_LEVEL 30
+#define UNION_ROOM_MAP_ID_JP 0x3C19
+#define UNION_ROOM_ACTIVITY_NONE 0x40
+
+
+/*
+ * Union Room compatibility layouts below are derived from the Japanese owner.
+ * Keep these field offsets aligned with the matching game data.
+ */
+struct UnionRoomSaveBlock1MapCompat
+{
+    unsigned char pad00[4];
+    unsigned short mapId;
+};
+
+struct UnionRoomTrade
+{
+    unsigned short state;              /* +0x00 */
+    unsigned short type;               /* +0x02 */
+    unsigned int playerPersonality;    /* +0x04 */
+    unsigned char offerPlayerId;       /* +0x08 */
+    unsigned char pad09;               /* +0x09 */
+    unsigned short playerSpecies;      /* +0x0A */
+    unsigned short playerLevel;        /* +0x0C */
+    unsigned short species;            /* +0x0E */
+    unsigned short level;              /* +0x10 */
+    unsigned short pad12;              /* +0x12 */
+    unsigned int personality;          /* +0x14 */
+};
+
+extern struct UnionRoomSaveBlock1MapCompat *gSaveBlock1Ptr;
+extern unsigned char gPlayerPartyCount;
+extern struct UnionRoomTrade sUnionRoomPlayerList;
+extern unsigned char sUnionRoomMainState;
+
+extern void UR_ClearBg0(void);
+extern void ScriptContext2_Disable(void);
+extern void ReleaseSelectedObjectAndPlayer(void);
+extern void SetTradeBoardRegisteredMonInfo(unsigned short type,
+                                           unsigned short species,
+                                           unsigned short level);
+extern void UpdateGameData_SetActivity(unsigned int activity,
+                                       unsigned int partnerInfo,
+                                       unsigned int startedActivity);
+
+unsigned int InUnionRoom(void)
+{
+    return gSaveBlock1Ptr->mapId == UNION_ROOM_MAP_ID_JP ? 1 : 0;
+}
+
+unsigned int HasAtLeastTwoMonsOfLevel30OrLower(void)
+{
+    int i;
+    int count = 0;
+
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_LEVEL) <= UNION_ROOM_MAX_LEVEL
+         && GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG_JP)
+            count++;
+    }
+
+    if (count > 1)
+        return 1;
+    else
+        return 0;
+}
+
+void ResetUnionRoomTrade(struct UnionRoomTrade *trade)
+{
+    trade->state = 0;
+    trade->type = 0;
+    trade->playerPersonality = 0;
+    trade->playerSpecies = 0;
+    trade->playerLevel = 0;
+    trade->species = 0;
+    trade->level = 0;
+    trade->personality = 0;
+}
+
+void Script_ResetUnionRoomTrade(void)
+{
+    ResetUnionRoomTrade(&sUnionRoomPlayerList);
+}
+
+unsigned int RegisterTradeMonAndGetIsEgg(unsigned int monId,
+                                         struct UnionRoomTrade *trade)
+{
+    trade->playerSpecies = GetMonData(&gPlayerParty[monId], MON_DATA_SPECIES_OR_EGG);
+    trade->playerLevel = GetMonData(&gPlayerParty[monId], MON_DATA_LEVEL);
+    trade->playerPersonality = GetMonData(&gPlayerParty[monId], MON_DATA_PERSONALITY);
+    if (trade->playerSpecies == SPECIES_EGG_JP)
+        return 1;
+    else
+        return 0;
+}
+
+void RegisterTradeMon(unsigned int monId, struct UnionRoomTrade *trade)
+{
+    trade->species = GetMonData(&gPlayerParty[monId], MON_DATA_SPECIES_OR_EGG);
+    trade->level = GetMonData(&gPlayerParty[monId], MON_DATA_LEVEL);
+    trade->personality = GetMonData(&gPlayerParty[monId], MON_DATA_PERSONALITY);
+}
+
+unsigned int GetPartyPositionOfRegisteredMon(struct UnionRoomTrade *trade,
+                                             unsigned char multiplayerId)
+{
+    unsigned short response = 0;
+    unsigned short species;
+    unsigned int personality;
+    unsigned int curPersonality;
+    unsigned short curSpecies;
+    int i;
+
+    if (multiplayerId == 0)
+    {
+        species = trade->playerSpecies;
+        personality = trade->playerPersonality;
+    }
+    else
+    {
+        species = trade->species;
+        personality = trade->personality;
+    }
+
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        curPersonality = GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY);
+        if (curPersonality != personality)
+            continue;
+        curSpecies = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+        if (curSpecies != species)
+            continue;
+        response = i;
+        break;
+    }
+
+    return response;
+}
+
+void HandleCancelActivity(unsigned int setData)
+{
+    UR_ClearBg0();
+    ScriptContext2_Disable();
+    ReleaseSelectedObjectAndPlayer();
+    sUnionRoomMainState = 0;
+    if (setData)
+    {
+        SetTradeBoardRegisteredMonInfo(sUnionRoomPlayerList.type,
+                                       sUnionRoomPlayerList.playerSpecies,
+                                       sUnionRoomPlayerList.playerLevel);
+        UpdateGameData_SetActivity(UNION_ROOM_ACTIVITY_NONE, 0, 0);
+    }
+}
+
+
 #include "script.h"
 extern void ScriptFreezeEventObjects(void);
 
@@ -49,11 +211,6 @@ unsigned char GetActivePartnersInfo(struct ActivePartnersURoom *data) {
 
   return retVal;
 }
-typedef signed int s32;
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef unsigned char bool8;
 
 #define TRUE 1
 #define FALSE 0
