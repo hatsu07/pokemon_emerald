@@ -4890,19 +4890,17 @@ add_agbcc_module(FIELD_WEATHER_C_OWNER field_weather
         "SetWeatherPalStateIdle=20"
         "PreservePaletteInWeather=48"
         "ResetPreservedPalettesInWeather=16"
+        "SetWeatherScreenFadeOut=4"
+        "UpdateWeatherGammaShift=140"
+        "FadeInScreen_Fog1=60"
+        "DoNothing=4"
+        "LightenSpritePaletteInFog=72"
+        "ApplyFogBlend=284"
+        "IsFirstFrameOfWeatherFadeIn=32"
+        "LoadCustomWeatherSpritePalette=48"
 )
 # END FIELD_WEATHER_C_OWNER
 
-# BEGIN FIELD_WEATHER_CUSTOM_PALETTE_C_OWNER
-add_agbcc_module(FIELD_WEATHER_FIRST_FADE_FRAME field_weather_first_fade_frame
-    SYMBOL_SIZES
-        "IsFirstFrameOfWeatherFadeIn=32"
-)
-add_agbcc_module(FIELD_WEATHER_CUSTOM_PALETTE_C_OWNER field_weather_custom_palette
-    SYMBOL_SIZES
-        "LoadCustomWeatherSpritePalette=48"
-)
-# END FIELD_WEATHER_CUSTOM_PALETTE_C_OWNER
 
 # BEGIN BATTLE_GFX_SFX_UTIL_C_OWNER
 add_agbcc_module(BATTLE_GFX_SFX_UTIL_C_OWNER battle_gfx_sfx_util

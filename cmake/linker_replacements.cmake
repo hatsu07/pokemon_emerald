@@ -525,17 +525,14 @@ replace_linker_text_placement(
     "${FIELD_EFFECT_HELPERS_GET_SURF_BLOB_BOB_STATE_NEW_PLACEMENT}"
     "Batch409 GetSurfBlob_BobState")
 # END MATCHING AGBCC FIELD_EFFECT_HELPERS GET_SURF_BLOB_BOB_STATE BATCH409
-# BEGIN MATCHING AGBCC FIELD_WEATHER LOAD_DROUGHT_WEATHER_PALETTE BATCH411
-string(CONCAT FIELD_WEATHER_LOAD_DROUGHT_WEATHER_PALETTE_NEW_PLACEMENT
-    "${ASM_BUILD_DIR}/field_weather_before_load_drought_palette.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_first_fade_frame.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather_custom_palette.o(.text);\\n"
-    "        ${C_BUILD_DIR}/field_weather.o(.text);")
+# BEGIN MATCHING AGBCC FIELD_WEATHER CORE CONSOLIDATED
+string(CONCAT FIELD_WEATHER_CORE_NEW_PLACEMENT
+    "${C_BUILD_DIR}/field_weather.o(.text);")
 replace_linker_text_placement(
     field_weather
-    "${FIELD_WEATHER_LOAD_DROUGHT_WEATHER_PALETTE_NEW_PLACEMENT}"
-    "Batch411 LoadDroughtWeatherPalette")
-# END MATCHING AGBCC FIELD_WEATHER LOAD_DROUGHT_WEATHER_PALETTE BATCH411
+    "${FIELD_WEATHER_CORE_NEW_PLACEMENT}"
+    "field_weather core consolidated C owner")
+# END MATCHING AGBCC FIELD_WEATHER CORE CONSOLIDATED
 # BEGIN MATCHING AGBCC RECORD_MIXING STORE_PTR_IN_TASK_DATA BATCH413
 string(CONCAT RECORD_MIXING_STORE_PTR_IN_TASK_DATA_NEW_PLACEMENT
     "        ${C_BUILD_DIR}/record_mixing.o(.text);\n        ${C_BUILD_DIR}/record_mixing_gift_item.o(.text);\n        ${C_BUILD_DIR}/record_mixing_player_hall_records.o(.text);\n        ${C_BUILD_DIR}/record_mixing_apprentice_saved.o(.text);\n        ${C_BUILD_DIR}/record_mixing_apprentice_hall.o(.text);\n        ${C_BUILD_DIR}/record_mixing_hall_records_fill.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_menu_input.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_post_input.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_driver.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_driver_param.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_driver_text.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_signed_number.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_pan.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_pan_input.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_task_init.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_pan_text.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_gpu.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_core_helpers.o(.text);\n        ${C_BUILD_DIR}/record_mixing_sound_check_window_helpers.o(.text);")
