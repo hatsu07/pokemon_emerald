@@ -1,4 +1,6 @@
 #include "pokemon/pokemon_api_compat.h"
+#include "bg.h"
+#include "field/player_avatar_compat.h"
 
 #define MON_DATA_PERSONALITY 0x00
 #define MON_DATA_LEVEL 0x38
@@ -48,6 +50,867 @@ extern void SetTradeBoardRegisteredMonInfo(unsigned short type,
 extern void UpdateGameData_SetActivity(unsigned int activity,
                                        unsigned int partnerInfo,
                                        unsigned int startedActivity);
+
+#define TRUE 1
+#define FALSE 0
+
+#define STR_CONV_MODE_LEFT_ALIGN 0
+#define STR_CONV_MODE_LEADING_ZEROS 2
+
+#define NULL ((void *)0)
+
+#define FONT_NORMAL 1
+#define FONT_SMALL 2
+
+#define RFU_CHILD_MAX 4
+#define PLAYER_NAME_BUFFER_SIZE 8
+#define MAX_UNION_ROOM_LEADERS 8
+
+#define UR_COLOR_DEFAULT 0
+#define UR_COLOR_RED 1
+#define UR_COLOR_GREEN 2
+#define UR_COLOR_WHITE 3
+#define UR_COLOR_CANCEL 4
+#define UR_COLOR_TRADE_BOARD_SELF 5
+#define UR_COLOR_TRADE_BOARD_OTHER 6
+
+#define TEXT_COLOR_WHITE 1
+#define TEXT_COLOR_DARK_GRAY 2
+#define TEXT_COLOR_LIGHT_GRAY 3
+#define TEXT_COLOR_RED 4
+#define TEXT_COLOR_LIGHT_RED 5
+#define TEXT_COLOR_GREEN 6
+#define TEXT_COLOR_LIGHT_GREEN 7
+#define TEXT_COLOR_LIGHT_BLUE 9
+#define TEXT_DYNAMIC_COLOR_5 14
+#define TEXT_DYNAMIC_COLOR_6 15
+#define TEXT_SKIP_DRAW 0xFF
+
+#define UNION_ROOM_SPAWN_NONE 0
+#define UNION_ROOM_SPAWN_IN 1
+
+#define MAP_OFFSET 7
+#define T_NOT_MOVING 0
+#define T_TILE_CENTER 2
+
+#define ACTIVITY_BATTLE_MULTI 3
+#define ACTIVITY_TRADE 4
+#define ACTIVITY_CHAT 5
+#define ACTIVITY_CARD 8
+#define IN_UNION_ROOM 0x40
+
+#define LIST_HEADER (-3)
+#define TRADE_BOARD_HEADER_Y 1
+#define SPECIES_NONE 0
+
+#define UR_TRADE_MATCH 0
+#define UR_TRADE_NOTYPE 1
+#define UR_TRADE_NOEGG 2
+
+#define RFU_SERIAL_GAME 2
+
+#define ACTIVITY_NONE_UR      0x40
+#define ACTIVITY_BATTLE_UR    0x41
+#define ACTIVITY_TRADE_UR     0x44
+#define ACTIVITY_CHAT_UR      0x45
+#define ACTIVITY_CARD_UR      0x48
+#define ACTIVITY_ACCEPT_UR    0x51
+#define ACTIVITY_DECLINE_UR   0x52
+
+struct TextPrinterTemplate
+{
+    const u8 *currentChar;
+    u8 windowId;
+    u8 fontId;
+    u8 x;
+    u8 y;
+    u8 currentX;
+    u8 currentY;
+    u8 letterSpacing;
+    u8 lineSpacing;
+    u8 unk : 4;
+    u8 fgColor : 4;
+    u8 bgColor : 4;
+    u8 shadowColor : 4;
+};
+
+struct TextFlagsCompat
+{
+    bool8 canABSpeedUpPrint : 1;
+    bool8 useAlternateDownArrow : 1;
+    bool8 autoScroll : 1;
+    bool8 forceMidTextSpeed : 1;
+    u8 rest : 4;
+};
+
+struct RfuGameDataCompat
+{
+    u16 compatibility;
+    u8 playerTrainerId[2];
+    u8 partnerInfo[RFU_CHILD_MAX];
+    u16 tradeSpecies : 10;
+    u16 tradeType : 6;
+    u8 activity : 7;
+    u8 startedActivity : 1;
+    u8 playerGender : 1;
+    u8 tradeLevel : 7;
+    u8 filler;
+} __attribute__((packed, aligned(2)));
+
+struct RfuPlayerDataCompat
+{
+    struct RfuGameDataCompat data;
+    u8 pad0E[2];
+    u8 name[PLAYER_NAME_BUFFER_SIZE];
+} __attribute__((aligned(4)));
+
+struct RfuPlayerCompat
+{
+    struct RfuPlayerDataCompat rfu;
+    u16 timeoutCounter;
+    u8 groupScheduledAnim : 2;
+    bool8 useRedText : 1;
+    u8 flagsRest : 5;
+    u8 newPlayerCountdown;
+    u8 unused;
+};
+
+struct RfuIncomingPlayerCompat
+{
+    struct RfuPlayerDataCompat rfu;
+    bool8 active : 1;
+};
+
+struct RfuPlayerListCompat
+{
+    struct RfuPlayerCompat players[MAX_UNION_ROOM_LEADERS];
+};
+
+struct TradeBoardActivityStateCompat
+{
+    struct RfuPlayerListCompat *playerList;
+};
+
+struct SaveBlock2TradeBoardCompat
+{
+    u8 playerName[PLAYER_NAME_BUFFER_SIZE];
+};
+
+struct UnionRoomSpeciesInfoCompat
+{
+    u8 pad00[6];
+    u8 types[2];
+    u8 pad08[20];
+};
+
+struct LinkPlayerUnionRoomCompat
+{
+    u8 filler00[0x13];
+    u8 gender;
+    u8 filler14[0x08];
+};
+
+struct RfuPartnerStatusCompat
+{
+    u8 filler00[0x18];
+    u16 serialNo;
+    u8 filler1A[0x06];
+};
+
+struct RfuManagerStatusCompat
+{
+    struct RfuPartnerStatusCompat *partner;
+};
+
+struct WirelessLinkURoomMessageCompat
+{
+    u8 filler00[0x58];
+    u8 activityRequestStrbufs[RFU_CHILD_MAX][10];
+    u16 partnerYesNoResponse;
+};
+
+extern struct TextFlagsCompat gTextFlags;
+extern const struct RfuPlayerDataCompat sUnionRoomPlayer_DummyRfu;
+
+extern struct PlayerAvatar gPlayerAvatar;
+
+extern u8 gStringVar1[];
+extern u8 gStringVar4[];
+
+extern const u8 gText_UnionRoomGroupMemberColon[];
+extern const u8 sText_ID[];
+
+extern const u8 *const sJoinChatTexts[2][2];
+extern const u8 *const sCommunicatingWaitTexts[3];
+extern const u8 *const sBattleReactionTexts[2][4];
+extern const u8 *const sTradeReactionTexts[2][4];
+extern const u8 *const sChatReactionTexts[2][4];
+extern const u8 *const sTrainerCardReactionTexts[2][2];
+extern const u8 sText_TrainerAppearsBusy[];
+
+extern struct TradeBoardActivityStateCompat *sUnionRoomActivityState;
+extern struct SaveBlock2TradeBoardCompat *gSaveBlock2Ptr;
+extern const struct UnionRoomSpeciesInfoCompat gSpeciesInfo[];
+extern const u8 gSpeciesNames[][6];
+extern const u8 sText_EggTrade[];
+
+extern struct LinkPlayerUnionRoomCompat gLinkPlayers[];
+extern struct RfuManagerStatusCompat sRfuManagerStatus;
+extern u16 sLinkWork23[];
+
+extern const u8 *const sBattleDeclinedTexts[];
+extern const u8 *const sChatDeclinedTexts[];
+extern const u8 sText_TradeOfferRejected[];
+extern const u8 *const sShowTrainerCardDeclinedTexts[];
+extern const u8 *const sStartActivityTexts[2][2][3];
+extern const u8 sText_BattleChallenge[];
+extern const u8 sText_ChatInvitation[];
+extern const u8 sText_OfferToTradeEgg[];
+extern const u8 sText_OfferToTradeMon[];
+extern const u8 sText_ShowTrainerCard[];
+extern const u8 sText_ChatDropped[];
+
+extern void AddTextPrinter(struct TextPrinterTemplate *template, u8 speed,
+                           void *callback);
+extern u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, u8 mode, u8 n);
+extern u8 *StringCopy(u8 *dest, const u8 *src);
+extern u8 *StringAppend(u8 *dest, const u8 *src);
+extern u8 *StringCopyN_Multibyte(u8 *dest, u8 *src, u32 n);
+extern u8 *StringExpandPlaceholders(u8 *dest, const u8 *src);
+extern u16 ReadAsU16(const u8 *ptr);
+extern u16 GetStringWidth(u8 fontId, const u8 *str, s16 letterSpacing);
+extern void blit_move_info_icon(u8 windowId, u8 iconId, u16 x, u16 y);
+extern struct RfuGameDataCompat *GetHostRfuGameData(void);
+extern void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
+extern bool32 PlayerHasMetTrainerBefore(u16 trainerId, const u8 *name);
+extern bool32 UR_PrintFieldMessage(const u8 *str);
+extern u16 Random(void);
+extern u8 GetMultiplayerId(void);
+extern void DynamicPlaceholderTextUtil_SetPlaceholderPtr(u8 idx,
+                                                          const u8 *ptr);
+extern void DynamicPlaceholderTextUtil_ExpandPlaceholders(u8 *dest,
+                                                           const u8 *src);
+
+void PrintUnionRoomText(u8 windowId, u8 fontId, const u8 *str,
+                        u8 x, u8 y, u8 colorIdx)
+{
+    struct TextPrinterTemplate printerTemplate;
+
+    printerTemplate.currentChar = str;
+    printerTemplate.windowId = windowId;
+    printerTemplate.fontId = fontId;
+    printerTemplate.x = x;
+    printerTemplate.y = y;
+    printerTemplate.currentX = x;
+    printerTemplate.currentY = y;
+    printerTemplate.unk = 0;
+
+    gTextFlags.useAlternateDownArrow = FALSE;
+
+    switch (colorIdx)
+    {
+    case UR_COLOR_DEFAULT:
+        printerTemplate.letterSpacing = 0;
+        printerTemplate.lineSpacing = 0;
+        printerTemplate.fgColor = TEXT_COLOR_DARK_GRAY;
+        printerTemplate.bgColor = TEXT_COLOR_WHITE;
+        printerTemplate.shadowColor = TEXT_COLOR_LIGHT_GRAY;
+        break;
+    case UR_COLOR_RED:
+        printerTemplate.letterSpacing = 0;
+        printerTemplate.lineSpacing = 0;
+        printerTemplate.fgColor = TEXT_COLOR_RED;
+        printerTemplate.bgColor = TEXT_COLOR_WHITE;
+        printerTemplate.shadowColor = TEXT_COLOR_LIGHT_RED;
+        break;
+    case UR_COLOR_GREEN:
+        printerTemplate.letterSpacing = 0;
+        printerTemplate.lineSpacing = 0;
+        printerTemplate.fgColor = TEXT_COLOR_GREEN;
+        printerTemplate.bgColor = TEXT_COLOR_WHITE;
+        printerTemplate.shadowColor = TEXT_COLOR_LIGHT_GREEN;
+        break;
+    case UR_COLOR_WHITE:
+        printerTemplate.letterSpacing = 0;
+        printerTemplate.lineSpacing = 0;
+        printerTemplate.fgColor = TEXT_COLOR_WHITE;
+        printerTemplate.bgColor = TEXT_COLOR_WHITE;
+        printerTemplate.shadowColor = TEXT_COLOR_LIGHT_GRAY;
+        break;
+    case UR_COLOR_CANCEL:
+        printerTemplate.letterSpacing = 0;
+        printerTemplate.lineSpacing = 0;
+        printerTemplate.fgColor = TEXT_COLOR_WHITE;
+        printerTemplate.bgColor = TEXT_COLOR_DARK_GRAY;
+        printerTemplate.shadowColor = TEXT_COLOR_LIGHT_GRAY;
+        break;
+    case UR_COLOR_TRADE_BOARD_SELF:
+        printerTemplate.letterSpacing = 0;
+        printerTemplate.lineSpacing = 0;
+        printerTemplate.fgColor = TEXT_COLOR_LIGHT_GREEN;
+        printerTemplate.bgColor = TEXT_DYNAMIC_COLOR_6;
+        printerTemplate.shadowColor = TEXT_COLOR_LIGHT_BLUE;
+        break;
+    case UR_COLOR_TRADE_BOARD_OTHER:
+        printerTemplate.letterSpacing = 0;
+        printerTemplate.lineSpacing = 0;
+        printerTemplate.fgColor = TEXT_DYNAMIC_COLOR_5;
+        printerTemplate.bgColor = TEXT_DYNAMIC_COLOR_6;
+        printerTemplate.shadowColor = TEXT_COLOR_LIGHT_BLUE;
+        break;
+    }
+
+    AddTextPrinter(&printerTemplate, TEXT_SKIP_DRAW, NULL);
+}
+
+void ClearRfuPlayerList(struct RfuPlayerCompat *players, u8 count)
+{
+    s32 i;
+
+    for (i = 0; i < count; i++)
+    {
+        players[i].rfu = sUnionRoomPlayer_DummyRfu;
+        players[i].timeoutCounter = 255;
+        players[i].groupScheduledAnim = UNION_ROOM_SPAWN_NONE;
+        players[i].useRedText = FALSE;
+        players[i].newPlayerCountdown = 0;
+    }
+}
+
+void ClearIncomingPlayerList(struct RfuIncomingPlayerCompat *list, u8 count)
+{
+    s32 i;
+
+    for (i = 0; i < RFU_CHILD_MAX; i++)
+    {
+        list[i].rfu = sUnionRoomPlayer_DummyRfu;
+        list[i].active = FALSE;
+    }
+}
+
+bool8 ArePlayersDifferent(struct RfuPlayerDataCompat *player1,
+                          const struct RfuPlayerDataCompat *player2)
+{
+    s32 i;
+
+    for (i = 0; i < 2; i++)
+    {
+        if (player1->data.playerTrainerId[i] != player2->data.playerTrainerId[i])
+            return TRUE;
+    }
+
+    for (i = 0; i < PLAYER_NAME_BUFFER_SIZE; i++)
+    {
+        if (player1->name[i] != player2->name[i])
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+bool32 ArePlayerDataDifferent(struct RfuPlayerDataCompat *player1,
+                              struct RfuPlayerDataCompat *player2)
+{
+    s32 i;
+
+    if (player1->data.activity != player2->data.activity)
+        return TRUE;
+
+    if (player1->data.startedActivity != player2->data.startedActivity)
+        return TRUE;
+
+    for (i = 0; i < RFU_CHILD_MAX; i++)
+    {
+        if (player1->data.partnerInfo[i] != player2->data.partnerInfo[i])
+            return TRUE;
+    }
+
+    if (player1->data.tradeSpecies != player2->data.tradeSpecies)
+        return TRUE;
+
+    if (player1->data.tradeType != player2->data.tradeType)
+        return TRUE;
+
+    return FALSE;
+}
+
+u32 GetNewIncomingPlayerId(struct RfuPlayerCompat *player,
+                           struct RfuIncomingPlayerCompat *incomingPlayer)
+{
+    u8 result = 0xFF;
+    s32 i;
+
+    for (i = 0; i < RFU_CHILD_MAX; i++)
+    {
+        if (incomingPlayer[i].active
+         && !ArePlayersDifferent(&player->rfu, &incomingPlayer[i].rfu))
+        {
+            result = i;
+            incomingPlayer[i].active = FALSE;
+        }
+    }
+
+    return result;
+}
+
+u8 TryAddIncomingPlayerToList(struct RfuPlayerCompat *players,
+                              struct RfuIncomingPlayerCompat *incomingPlayer,
+                              u8 max)
+{
+    s32 i;
+
+    if (incomingPlayer->active)
+    {
+        for (i = 0; i < max; i++)
+        {
+            if (players[i].groupScheduledAnim == UNION_ROOM_SPAWN_NONE)
+            {
+                players[i].rfu = incomingPlayer->rfu;
+                players[i].timeoutCounter = 0;
+                players[i].groupScheduledAnim = UNION_ROOM_SPAWN_IN;
+                players[i].newPlayerCountdown = 64;
+                incomingPlayer->active = FALSE;
+                return i;
+            }
+        }
+    }
+
+    return 0xFF;
+}
+
+void PrintGroupMemberOnWindow(u8 windowId, u8 x, u8 y,
+                              struct RfuPlayerCompat *player,
+                              u8 colorIdx, u8 id)
+{
+    u8 activity;
+    u8 trainerId[6];
+
+    ConvertIntToDecimalStringN(gStringVar4, id + 1,
+                               STR_CONV_MODE_LEADING_ZEROS, 2);
+    StringAppend(gStringVar4, gText_UnionRoomGroupMemberColon);
+    PrintUnionRoomText(windowId, FONT_NORMAL, gStringVar4,
+                       x, y, UR_COLOR_DEFAULT);
+    x += 24;
+    activity = player->rfu.data.activity;
+    if (player->groupScheduledAnim == UNION_ROOM_SPAWN_IN
+     && !(activity & IN_UNION_ROOM))
+    {
+        StringCopyN_Multibyte(gStringVar4, player->rfu.name, 5);
+        PrintUnionRoomText(windowId, FONT_SMALL, gStringVar4,
+                           x, y, colorIdx);
+        ConvertIntToDecimalStringN(
+            trainerId,
+            player->rfu.data.playerTrainerId[0]
+                | (player->rfu.data.playerTrainerId[1] << 8),
+            STR_CONV_MODE_LEADING_ZEROS,
+            5);
+        StringCopy(gStringVar4, sText_ID);
+        StringAppend(gStringVar4, trainerId);
+        PrintUnionRoomText(windowId, FONT_NORMAL, gStringVar4,
+                           x + 0x38, y, colorIdx);
+    }
+}
+
+void PrintGroupCandidateOnWindow(u8 windowId, u8 x, u8 y,
+                                 struct RfuPlayerCompat *player,
+                                 u8 colorIdx, u8 id)
+{
+    u8 trainerId[6];
+
+    if (player->groupScheduledAnim == UNION_ROOM_SPAWN_IN)
+    {
+        StringCopyN_Multibyte(gStringVar4, player->rfu.name, 5);
+        PrintUnionRoomText(windowId, FONT_SMALL, gStringVar4,
+                           x, y, colorIdx);
+        ConvertIntToDecimalStringN(
+            trainerId,
+            player->rfu.data.playerTrainerId[0]
+                | (player->rfu.data.playerTrainerId[1] << 8),
+            STR_CONV_MODE_LEADING_ZEROS,
+            5);
+        StringCopy(gStringVar4, sText_ID);
+        StringAppend(gStringVar4, trainerId);
+        PrintUnionRoomText(windowId, FONT_NORMAL, gStringVar4,
+                           x + 0x38, y, colorIdx);
+    }
+}
+
+bool32 IsPlayerFacingTradingBoard(void)
+{
+    s16 x;
+    s16 y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+
+    if (x != 2 + MAP_OFFSET)
+        return FALSE;
+
+    if (y != 1 + MAP_OFFSET)
+        return FALSE;
+
+    if (gPlayerAvatar.tileTransitionState == T_TILE_CENTER
+     || gPlayerAvatar.tileTransitionState == T_NOT_MOVING)
+        return TRUE;
+
+    return FALSE;
+}
+
+u32 GetResponseIdx_InviteToURoomActivity(s32 activity)
+{
+    switch (activity)
+    {
+    case ACTIVITY_CHAT:
+        return 1;
+    case ACTIVITY_TRADE:
+        return 2;
+    case ACTIVITY_CARD:
+        return 3;
+    case ACTIVITY_BATTLE_MULTI:
+    default:
+        return 0;
+    }
+}
+
+u32 HasMetUnionRoomPlayerTrainer(struct RfuPlayerCompat *player)
+{
+    return PlayerHasMetTrainerBefore(
+        ReadAsU16(player->rfu.data.playerTrainerId),
+        player->rfu.name);
+}
+
+s32 UnionRoomGetPlayerInteractionResponse(struct RfuPlayerListCompat *list,
+                                          bool8 overrideGender,
+                                          u8 playerIdx,
+                                          u32 playerGender)
+{
+    bool32 metBefore;
+    struct RfuPlayerCompat *player = &list->players[playerIdx];
+
+    if (!player->rfu.data.startedActivity && !overrideGender)
+    {
+        StringCopy(gStringVar1, player->rfu.name);
+        metBefore = PlayerHasMetTrainerBefore(
+            ReadAsU16(player->rfu.data.playerTrainerId),
+            gStringVar1);
+        if (player->rfu.data.activity == (ACTIVITY_CHAT | IN_UNION_ROOM))
+        {
+            StringExpandPlaceholders(
+                gStringVar4,
+                sJoinChatTexts[metBefore][playerGender]);
+            return 2;
+        }
+        else
+        {
+            UR_PrintFieldMessage(sCommunicatingWaitTexts[metBefore]);
+            return 1;
+        }
+    }
+    else
+    {
+        StringCopy(gStringVar1, player->rfu.name);
+        if (overrideGender)
+        {
+            playerGender =
+                (player->rfu.data.playerTrainerId[overrideGender + 1] >> 3) & 1;
+        }
+
+        switch (player->rfu.data.activity & 0x3F)
+        {
+        case 1:
+            StringExpandPlaceholders(
+                gStringVar4,
+                sBattleReactionTexts[playerGender][Random() % 4]);
+            break;
+        case ACTIVITY_TRADE:
+            StringExpandPlaceholders(
+                gStringVar4,
+                sTradeReactionTexts[playerGender][Random() % 2]);
+            break;
+        case ACTIVITY_CHAT:
+            StringExpandPlaceholders(
+                gStringVar4,
+                sChatReactionTexts[playerGender][Random() % 4]);
+            break;
+        case ACTIVITY_CARD:
+            StringExpandPlaceholders(
+                gStringVar4,
+                sTrainerCardReactionTexts[playerGender][Random() % 2]);
+            break;
+        default:
+            StringExpandPlaceholders(gStringVar4,
+                                     sText_TrainerAppearsBusy);
+            break;
+        }
+        return 0;
+    }
+}
+
+void nullsub_89(void)
+{
+}
+
+void TradeBoardPrintItemInfo(u8 windowId, u8 y,
+                             struct RfuGameDataCompat *data,
+                             const u8 *playerName, u8 colorIdx)
+{
+    u8 levelStr[4];
+    u16 species = data->tradeSpecies;
+    u8 type = data->tradeType;
+    u8 level = data->tradeLevel;
+    u16 textWidth;
+
+    PrintUnionRoomText(windowId, FONT_NORMAL, playerName,
+                       10, y, colorIdx);
+    if (species == SPECIES_EGG_JP)
+    {
+        PrintUnionRoomText(windowId, FONT_NORMAL, sText_EggTrade,
+                           70, y, colorIdx);
+    }
+    else
+    {
+        blit_move_info_icon(windowId, type + 1, 70, y);
+        PrintUnionRoomText(windowId, FONT_NORMAL, gSpeciesNames[species],
+                           120, y, colorIdx);
+        ConvertIntToDecimalStringN(levelStr, level,
+                                   STR_CONV_MODE_LEFT_ALIGN, 3);
+        textWidth = GetStringWidth(FONT_NORMAL, levelStr, 0);
+        PrintUnionRoomText(windowId, FONT_NORMAL, levelStr,
+                           220 - textWidth, y, colorIdx);
+    }
+}
+
+void TradeBoardListMenuItemPrintFunc(u8 windowId, u32 itemId, u8 y)
+{
+    struct TradeBoardActivityStateCompat *state = sUnionRoomActivityState;
+    struct RfuGameDataCompat *gameData;
+    s32 i;
+    s32 j;
+    u8 playerName[PLAYER_NAME_BUFFER_SIZE];
+
+    if (itemId == LIST_HEADER && y == TRADE_BOARD_HEADER_Y)
+    {
+        gameData = GetHostRfuGameData();
+        if (gameData->tradeSpecies != SPECIES_NONE)
+        {
+            TradeBoardPrintItemInfo(windowId, y, gameData,
+                                    gSaveBlock2Ptr->playerName,
+                                    UR_COLOR_TRADE_BOARD_SELF);
+        }
+    }
+    else
+    {
+        j = 0;
+        for (i = 0; i < MAX_UNION_ROOM_LEADERS; i++)
+        {
+            if (state->playerList->players[i].groupScheduledAnim
+                    == UNION_ROOM_SPAWN_IN
+             && state->playerList->players[i].rfu.data.tradeSpecies
+                    != SPECIES_NONE)
+            {
+                j++;
+            }
+
+            if (j == itemId + 1)
+            {
+                StringCopy(playerName,
+                           state->playerList->players[i].rfu.name);
+                TradeBoardPrintItemInfo(
+                    windowId,
+                    y,
+                    &state->playerList->players[i].rfu.data,
+                    playerName,
+                    UR_COLOR_TRADE_BOARD_OTHER);
+                break;
+            }
+        }
+    }
+}
+
+s32 GetIndexOfNthTradeBoardOffer(struct RfuPlayerCompat *players, s32 n)
+{
+    s32 i;
+    s32 j = 0;
+
+    for (i = 0; i < MAX_UNION_ROOM_LEADERS; i++)
+    {
+        if (players[i].groupScheduledAnim == UNION_ROOM_SPAWN_IN
+         && players[i].rfu.data.tradeSpecies != SPECIES_NONE)
+        {
+            j++;
+        }
+
+        if (j == n + 1)
+            return i;
+    }
+
+    return -1;
+}
+
+s32 GetUnionRoomPlayerGender(s32 playerIdx, struct RfuPlayerListCompat *list)
+{
+    return list->players[playerIdx].rfu.data.playerGender;
+}
+
+s32 IsRequestedTradeInPlayerParty(u32 type, u32 species)
+{
+    s32 i;
+
+    if (species == SPECIES_EGG_JP)
+    {
+        for (i = 0; i < gPlayerPartyCount; i++)
+        {
+            species = GetMonData(&gPlayerParty[i],
+                                 MON_DATA_SPECIES_OR_EGG);
+            if (species == SPECIES_EGG_JP)
+                return UR_TRADE_MATCH;
+        }
+        return UR_TRADE_NOEGG;
+    }
+    else
+    {
+        for (i = 0; i < gPlayerPartyCount; i++)
+        {
+            species = GetMonData(&gPlayerParty[i],
+                                 MON_DATA_SPECIES_OR_EGG);
+            if (gSpeciesInfo[species].types[0] == type
+             || gSpeciesInfo[species].types[1] == type)
+            {
+                return UR_TRADE_MATCH;
+            }
+        }
+        return UR_TRADE_NOTYPE;
+    }
+}
+
+void GetURoomActivityRejectMsg(u8 *dst, s32 activity, u32 playerGender)
+{
+    switch (activity)
+    {
+    case ACTIVITY_BATTLE_UR:
+        StringExpandPlaceholders(dst, sBattleDeclinedTexts[playerGender]);
+        break;
+    case ACTIVITY_CHAT_UR:
+        StringExpandPlaceholders(dst, sChatDeclinedTexts[playerGender]);
+        break;
+    case ACTIVITY_TRADE_UR:
+        StringExpandPlaceholders(dst, sText_TradeOfferRejected);
+        break;
+    case ACTIVITY_CARD_UR:
+        StringExpandPlaceholders(dst, sShowTrainerCardDeclinedTexts[playerGender]);
+        break;
+    }
+}
+
+void GetURoomActivityStartMsg(u8 *dst, u8 activity)
+{
+    u8 mpId = GetMultiplayerId();
+    u8 gender = gLinkPlayers[mpId ^ 1].gender;
+
+    switch (activity)
+    {
+    case ACTIVITY_BATTLE_UR:
+        StringCopy(dst, sStartActivityTexts[mpId][gender][0]);
+        break;
+    case ACTIVITY_TRADE_UR:
+        StringCopy(dst, sStartActivityTexts[mpId][gender][2]);
+        break;
+    case ACTIVITY_CHAT_UR:
+        StringCopy(dst, sStartActivityTexts[mpId][gender][1]);
+        break;
+    }
+}
+
+s32 GetChatLeaderActionRequestMessage(
+    u8 *dst,
+    u32 gender,
+    u16 *activityData,
+    struct WirelessLinkURoomMessageCompat *uroom)
+{
+    s32 result = 0;
+    u16 species = SPECIES_NONE;
+    s32 i;
+
+    switch (activityData[0])
+    {
+    case ACTIVITY_BATTLE_UR:
+        StringExpandPlaceholders(dst, sText_BattleChallenge);
+        result = 1;
+        break;
+    case ACTIVITY_CHAT_UR:
+        StringExpandPlaceholders(dst, sText_ChatInvitation);
+        result = 1;
+        break;
+    case ACTIVITY_TRADE_UR:
+        ConvertIntToDecimalStringN(
+            uroom->activityRequestStrbufs[0],
+            sUnionRoomPlayerList.playerLevel,
+            STR_CONV_MODE_LEFT_ALIGN,
+            3);
+        StringCopy(
+            uroom->activityRequestStrbufs[1],
+            gSpeciesNames[sUnionRoomPlayerList.playerSpecies]);
+
+        for (i = 0; i < RFU_CHILD_MAX; i++)
+        {
+            if (sRfuManagerStatus.partner[i].serialNo == RFU_SERIAL_GAME)
+            {
+                ConvertIntToDecimalStringN(
+                    uroom->activityRequestStrbufs[2],
+                    activityData[2],
+                    STR_CONV_MODE_LEFT_ALIGN,
+                    3);
+                StringCopy(
+                    uroom->activityRequestStrbufs[3],
+                    gSpeciesNames[activityData[1]]);
+                species = activityData[1];
+                break;
+            }
+        }
+
+        if (species == SPECIES_EGG_JP)
+        {
+            StringCopy(dst, sText_OfferToTradeEgg);
+        }
+        else
+        {
+            for (i = 0; i < RFU_CHILD_MAX; i++)
+                DynamicPlaceholderTextUtil_SetPlaceholderPtr(
+                    i, uroom->activityRequestStrbufs[i]);
+            DynamicPlaceholderTextUtil_ExpandPlaceholders(
+                dst, sText_OfferToTradeMon);
+        }
+        result = 1;
+        break;
+    case ACTIVITY_CARD_UR:
+        StringExpandPlaceholders(dst, sText_ShowTrainerCard);
+        result = 1;
+        break;
+    case ACTIVITY_NONE_UR:
+        StringExpandPlaceholders(dst, sText_ChatDropped);
+        result = 2;
+        break;
+    }
+
+    return result;
+}
+
+bool32 PollPartnerYesNoResponse(struct WirelessLinkURoomMessageCompat *data)
+{
+    if (sLinkWork23[1] != 0)
+    {
+        if (sLinkWork23[1] == ACTIVITY_ACCEPT_UR)
+        {
+            data->partnerYesNoResponse = ACTIVITY_ACCEPT_UR;
+            return TRUE;
+        }
+        else if (sLinkWork23[1] == ACTIVITY_DECLINE_UR)
+        {
+            data->partnerYesNoResponse = ACTIVITY_DECLINE_UR;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
 
 unsigned int InUnionRoom(void)
 {
@@ -212,10 +1075,6 @@ unsigned char GetActivePartnersInfo(struct ActivePartnersURoom *data) {
   return retVal;
 }
 
-#define TRUE 1
-#define FALSE 0
-#define STR_CONV_MODE_LEFT_ALIGN 0
-#define STR_CONV_MODE_LEADING_ZEROS 2
 #define TRAINER_CARD_PROFILE_LENGTH 4
 
 struct TrainerCardJP {

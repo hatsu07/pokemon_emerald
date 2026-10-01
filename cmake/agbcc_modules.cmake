@@ -4191,7 +4191,7 @@ add_agbcc_module(UNION_ROOM_ALL union_room_start_script_interaction
     SYMBOL_SIZES
         "StartScriptInteraction=16"
         "GetActivePartnersInfo=68"
-)
+ "ArePlayersDifferent=72" "TryAddIncomingPlayerToList=132" "IsPlayerFacingTradingBoard=68" "GetResponseIdx_InviteToURoomActivity=40" "nullsub_89=4" "GetIndexOfNthTradeBoardOffer=72" "PollPartnerYesNoResponse=44")
 
 
 # BEGIN MATCHING AGBCC UNION ROOM START SCRIPT INTERACTION SUB706
