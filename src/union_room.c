@@ -199,6 +199,113 @@ u8 CreateTask_ListenForWonderDistributor(
     return taskId;
 }
 
+#elif defined(UNION_ROOM_COMMON_PRELUDE)
+#include "pokemon/pokemon_api_compat.h"
+
+extern void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
+extern void PrintUnionRoomText(u8 windowId, u8 fontId, const u8 *str, u8 x, u8 y, u8 color);
+extern u8 *StringCopyN_Multibyte(u8 *dst, const u8 *src, u32 n);
+extern u8 *StringCopy(u8 *dst, const u8 *src);
+extern u8 *StringAppend(u8 *dst, const u8 *src);
+extern u8 *ConvertIntToDecimalStringN(u8 *dst, s32 value, u8 mode, u8 n);
+extern u8 *StringExpandPlaceholders(u8 *dst, const u8 *src);
+extern u16 ReadAsU16(const u8 *src);
+
+extern u8 *gSaveBlock2Ptr;
+extern u8 gStringVar4[];
+extern const u8 * const sPlayersNeededOrModeTexts[5][5];
+extern const u8 sText_ID[];
+extern const u8 gText_UnionRoomAwaitingFriendCommunication[];
+
+void nullsub_14(void)
+{
+}
+
+void PrintNumPlayersWaitingForMsg(u8 windowId, u8 capacityCode, u8 stringId)
+{
+    FillWindowPixelBuffer(windowId, 0x11);
+    switch (capacityCode << 8)
+    {
+    case 0x0200:
+        PrintUnionRoomText(windowId, 1, sPlayersNeededOrModeTexts[0][stringId - 1], 2, 3, 0);
+        break;
+    case 0x0400:
+        PrintUnionRoomText(windowId, 1, sPlayersNeededOrModeTexts[1][stringId - 1], 2, 3, 0);
+        break;
+    case 0x2500:
+        PrintUnionRoomText(windowId, 1, sPlayersNeededOrModeTexts[2][stringId - 1], 2, 3, 0);
+        break;
+    case 0x3500:
+        PrintUnionRoomText(windowId, 1, sPlayersNeededOrModeTexts[3][stringId - 1], 2, 3, 0);
+        break;
+    case 0x2400:
+        PrintUnionRoomText(windowId, 1, sPlayersNeededOrModeTexts[4][stringId - 1], 2, 3, 0);
+        break;
+    }
+    CopyWindowToVram(windowId, 2);
+}
+
+void PrintLinkPartnerNameAndLevel(u8 windowId)
+{
+    u8 name[8];
+    u8 digits[12];
+    u8 text[12];
+    StringCopyN_Multibyte(name, gSaveBlock2Ptr, 5);
+    PrintUnionRoomText(windowId, 1, name, 2, 3, 0);
+    StringCopy(text, sText_ID);
+    ConvertIntToDecimalStringN(digits, ReadAsU16(gSaveBlock2Ptr + 0xA), 2, 5);
+    StringAppend(text, digits);
+    PrintUnionRoomText(windowId, 1, text, 2, 16, 0);
+}
+
+void GetAwaitingCommunicationText(u8 *dst, u8 activity)
+{
+    switch (activity)
+    {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 6:
+    case 7:
+    case 9:
+    case 10:
+    case 11:
+    case 14:
+    case 15:
+    case 16:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+    case 28:
+        StringExpandPlaceholders(gStringVar4, gText_UnionRoomAwaitingFriendCommunication);
+        break;
+    }
+}
+
+u32 IsActivityWithVariableGroupSize(u32 activity)
+{
+    switch (activity)
+    {
+    case 9:
+    case 10:
+    case 11:
+    case 15:
+    case 16:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+        return 1;
+    default:
+        return 0;
+    }
+}
+
 #elif defined(UNION_ROOM_PLAYER_LIST_BUFFER_COPY)
 
 #include "pokemon/pokemon_api_compat.h"

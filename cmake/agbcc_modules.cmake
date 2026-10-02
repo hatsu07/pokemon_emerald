@@ -4198,6 +4198,18 @@ add_agbcc_module(UNION_ROOM_ALL union_room_start_script_interaction
 # BEGIN MATCHING AGBCC UNION ROOM INIT HELPERS BATCH4449
 # BEGIN MATCHING AGBCC UNION ROOM CONTACT PACKET TAIL BATCH4453
 # BEGIN MATCHING AGBCC UNION ROOM PLAYER LIST BUFFER COPY BATCH4459
+# BEGIN MATCHING AGBCC UNION ROOM COMMON PRELUDE BATCH4486
+add_agbcc_module(UNION_ROOM_COMMON_PRELUDE union_room_common_prelude
+    SOURCE union_room
+    DEFINES UNION_ROOM_COMMON_PRELUDE
+    SYMBOL_SIZES
+        "nullsub_14=4"
+        "PrintNumPlayersWaitingForMsg=208"
+        "PrintLinkPartnerNameAndLevel=140"
+        "GetAwaitingCommunicationText=160"
+        "IsActivityWithVariableGroupSize=112")
+# END MATCHING AGBCC UNION ROOM COMMON PRELUDE BATCH4486
+
 add_agbcc_module(UNION_ROOM_PLAYER_LIST_BUFFER_COPY union_room_player_list_buffer_copy
     SOURCE union_room
     DEFINES UNION_ROOM_PLAYER_LIST_BUFFER_COPY
