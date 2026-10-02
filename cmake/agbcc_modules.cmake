@@ -4245,6 +4245,27 @@ add_agbcc_module(UNION_ROOM_JOIN_GROUP union_room_join_group
         "GetNewLeaderCandidate=284")
 # END MATCHING AGBCC UNION ROOM JOIN GROUP BATCH4507
 
+# BEGIN MATCHING AGBCC UNION ROOM ACTIVITY TRADE BATCH4514
+add_agbcc_module(UNION_ROOM_ACTIVITY_TRADE union_room_activity_trade
+    SOURCE union_room
+    DEFINES UNION_ROOM_ACTIVITY_TRADE
+    SYMBOL_SIZES
+        "Task_CreateTradeMenu=24"
+        "CreateTask_CreateTradeMenu=24"
+        "Task_StartUnionRoomTrade=336"
+        "Task_ExchangeCards=196"
+        "CB2_ShowCard=108"
+        "StartUnionRoomBattle=128"
+        "WarpForWirelessMinigame=116"
+        "WarpForCableClubActivity=128"
+        "CB2_TransitionToCableClub=96"
+        "CreateTrainerCardInBuffer=40"
+        "Task_StartActivity=900"
+        "Task_RunScriptAndFadeToActivity=564"
+        "CreateTask_RunScriptAndFadeToActivity=20"
+        "CreateTask_StartActivity=40")
+# END MATCHING AGBCC UNION ROOM ACTIVITY TRADE BATCH4514
+
 add_agbcc_module(UNION_ROOM_PLAYER_LIST_BUFFER_COPY union_room_player_list_buffer_copy
     SOURCE union_room
     DEFINES UNION_ROOM_PLAYER_LIST_BUFFER_COPY

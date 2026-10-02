@@ -1,3 +1,676 @@
+#if defined(UNION_ROOM_ACTIVITY_TRADE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef unsigned char bool8;
+typedef u32 bool32;
+typedef void (*TaskFuncCompat)(u8);
+typedef void (*MainCallbackCompat)(void);
+
+#define FALSE 0
+#define TRUE 1
+#define NULL ((void *)0)
+
+#define PARTY_SIZE 6
+#define TRADE_PLAYER 0
+#define TRADE_PARTNER 1
+
+#define ACTIVITY_NONE               0
+#define ACTIVITY_BATTLE_SINGLE      1
+#define ACTIVITY_BATTLE_DOUBLE      2
+#define ACTIVITY_BATTLE_MULTI       3
+#define ACTIVITY_TRADE              4
+#define ACTIVITY_CHAT               5
+#define ACTIVITY_CARD               8
+#define ACTIVITY_POKEMON_JUMP       9
+#define ACTIVITY_BERRY_CRUSH       10
+#define ACTIVITY_BERRY_PICK        11
+#define ACTIVITY_SPIN_TRADE        13
+#define ACTIVITY_BATTLE_TOWER_OPEN 14
+#define ACTIVITY_RECORD_CORNER     15
+#define ACTIVITY_BERRY_BLENDER     16
+#define ACTIVITY_ACCEPT            17
+#define ACTIVITY_CONTEST_COOL      23
+#define ACTIVITY_CONTEST_BEAUTY    24
+#define ACTIVITY_CONTEST_CUTE      25
+#define ACTIVITY_CONTEST_SMART     26
+#define ACTIVITY_CONTEST_TOUGH     27
+#define ACTIVITY_BATTLE_TOWER      28
+#define ACTIVITY_29                29
+#define IN_UNION_ROOM              0x40
+
+#define LINKTYPE_BATTLE 0x2211
+#define LINKUP_SUCCESS 1
+#define LINKUP_FAILED_BATTLE_TOWER 11
+
+#define BLOCK_REQ_SIZE_100 2
+#define GAME_STAT_NUM_UNION_ROOM_BATTLES 50
+#define MON_DATA_SPECIES 11
+
+#define VAR_CABLE_CLUB_STATE 0x4087
+#define WARP_ID_NONE (-1)
+
+#define USING_SINGLE_BATTLE 1
+#define USING_DOUBLE_BATTLE 2
+#define USING_TRADE_CENTER 3
+#define USING_RECORD_CORNER 4
+#define USING_MULTI_BATTLE 5
+#define USING_BERRY_CRUSH 7
+#define USING_MINIGAME 8
+
+#define MAP_GROUP_BATTLE_COLOSSEUM_2P 25
+#define MAP_NUM_BATTLE_COLOSSEUM_2P 24
+#define MAP_GROUP_TRADE_CENTER 25
+#define MAP_NUM_TRADE_CENTER 25
+#define MAP_GROUP_RECORD_CORNER 25
+#define MAP_NUM_RECORD_CORNER 26
+#define MAP_GROUP_BATTLE_COLOSSEUM_4P 25
+#define MAP_NUM_BATTLE_COLOSSEUM_4P 27
+
+#define FADE_TO_BLACK 1
+
+struct PokemonCompat
+{
+    u8 raw[100];
+};
+
+struct MailCompat
+{
+    u8 raw[36];
+};
+
+struct TrainerCardCompat
+{
+    u8 filler00[0x60];
+    u16 hasAllFrontierSymbols;
+    u8 filler62[100 - 0x62];
+};
+
+struct UnionRoomTradeCompat
+{
+    u16 state;
+    u16 type;
+    u32 playerPersonality;
+    u8 offerPlayerId;
+    u8 pad09;
+    u16 playerSpecies;
+    u16 playerLevel;
+    u16 species;
+    u16 level;
+    u16 pad12;
+    u32 personality;
+};
+
+struct LinkPlayerCompat
+{
+    u16 version;
+    u16 field2;
+    u32 trainerId;
+    u8 name[8];
+    u8 progressFlags;
+    u8 neverRead;
+    u8 progressFlagsCopy;
+    u8 gender;
+    u32 linkType;
+    u16 id;
+    u16 language;
+};
+
+struct TaskCompat
+{
+    TaskFuncCompat func;
+    u8 isActive;
+    u8 prev;
+    u8 next;
+    u8 priority;
+    s16 data[16];
+};
+
+struct TaskDataStrideCompat
+{
+    s16 data[16];
+    u8 nextTaskHeader[8];
+};
+
+struct MainActivityCompat
+{
+    u8 filler00[8];
+    MainCallbackCompat savedCallback;
+    u8 filler0C[0x438 - 0x0C];
+    u8 state;
+};
+
+struct PaletteFadeCompat
+{
+    u8 filler00[7];
+    u8 fillerBits:7;
+    u8 active:1;
+};
+
+struct SaveBlock1ActivityCompat
+{
+    u8 filler00[4];
+    s8 mapGroup;
+    s8 mapNum;
+    u8 filler06[0x2BE0 - 6];
+    struct MailCompat mail[PARTY_SIZE];
+};
+
+typedef char AssertPokemonSize[sizeof(struct PokemonCompat) == 100 ? 1 : -1];
+typedef char AssertMailSize[sizeof(struct MailCompat) == 36 ? 1 : -1];
+typedef char AssertTrainerCardSize[sizeof(struct TrainerCardCompat) == 100 ? 1 : -1];
+typedef char AssertUnionRoomTradeSize[sizeof(struct UnionRoomTradeCompat) == 0x18 ? 1 : -1];
+typedef char AssertLinkPlayerSize[sizeof(struct LinkPlayerCompat) == 0x1C ? 1 : -1];
+typedef char AssertTaskSize[sizeof(struct TaskCompat) == 40 ? 1 : -1];
+typedef char AssertTaskDataStrideSize[sizeof(struct TaskDataStrideCompat) == 40 ? 1 : -1];
+
+extern struct UnionRoomTradeCompat sUnionRoomPlayerList;
+extern struct TaskCompat gTasks[];
+extern struct TaskDataStrideCompat sTaskWork1[];
+extern struct PokemonCompat gPlayerParty[];
+extern struct PokemonCompat gEnemyParty[];
+extern u8 gBlockRecvBuffer[][0x100];
+extern u8 gBlockSendBuffer[];
+extern struct MailCompat gTradeMail[];
+extern u8 gSelectedTradeMonPositions[];
+extern struct TrainerCardCompat gTrainerCards[];
+extern struct LinkPlayerCompat gLinkPlayers[];
+extern struct SaveBlock1ActivityCompat *gSaveBlock1Ptr;
+extern struct MainActivityCompat gMain;
+extern struct PaletteFadeCompat gPaletteFade;
+extern u32 gBattleTypeFlags;
+extern u16 gSpecialVar_0x8004;
+extern u16 gSpecialVar_Result;
+extern u8 sUnionRoomMainState;
+extern u8 sLinkWork37;
+extern u8 sRuntimeWork18;
+extern u8 sRuntimeWork17;
+extern u8 gSelectedOrderFromParty[];
+
+extern void *memcpy(void *dst, const void *src, unsigned long size);
+
+extern void CB2_StartCreateTradeMenu(void);
+extern u8 CreateTask(TaskFuncCompat func, u8 priority);
+extern void DestroyTask(u8 taskId);
+extern u8 GetMultiplayerId(void);
+extern u32 GetPartyPositionOfRegisteredMon(struct UnionRoomTradeCompat *trade, u8 multiplayerId);
+extern bool8 SendBlock(u8 unused, const void *src, u16 size);
+extern u8 GetBlockReceivedStatus(void);
+extern void IncrementGameStat(u8 statId);
+extern void ResetBlockReceivedFlags(void);
+extern void SetMainCallback2(MainCallbackCompat callback);
+extern void ResetUnionRoomTrade(struct UnionRoomTradeCompat *trade);
+extern void CB2_ReturnToField(void);
+extern void CB2_LinkTrade(void);
+
+extern void SendBlockRequest(u8 type);
+extern u8 GetLinkPlayerCountAsBitFlags(void);
+extern u8 GetLinkPlayerCount(void);
+extern void CopyTrainerCardData(struct TrainerCardCompat *dst, struct TrainerCardCompat *src, u8 version);
+extern void MysteryGift_TryEnableStatsByFlagId(u16 flagId);
+extern void MysteryGift_DisableStats(void);
+
+extern bool8 FuncIsActiveTask(TaskFuncCompat func);
+extern void ShowTrainerCardInLink(u8 multiplayerId, MainCallbackCompat callback);
+extern void RunTasks(void);
+extern void RunTextPrinters(void);
+extern void AnimateSprites(void);
+extern void BuildOamBuffer(void);
+
+extern void HealPlayerParty(void);
+extern void SavePlayerParty(void);
+extern void LoadPlayerBag(void);
+extern void CB2_ReturnFromCableClubBattle(void);
+extern void PlayBattleBGM(void);
+
+extern void VarSet(u16 varId, u16 value);
+extern void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
+extern void SetDynamicWarpWithCoords(u8 dynamicWarpId, s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
+extern void WarpIntoMap(void);
+
+extern void SetCableClubWarp(void);
+extern void CB2_ReturnToFieldCableClub(void);
+
+extern void TrainerCard_GenerateCardForPlayer(struct TrainerCardCompat *card);
+extern u16 GetWonderCardFlagID(void);
+
+extern void RecordMixTrainerNames(void);
+extern void CleanupOverworldWindowsAndTilemaps(void);
+extern void CB2_UnionRoomBattle(void);
+extern void InitChooseHalfPartyForBattle(u8 arg);
+extern void LinkRfu_CreateConnectionAsParent(void);
+extern void LinkRfu_StopManagerBeforeEnteringChat(void);
+extern void SetHostRfuGameData(u8 activity, u32 partnerInfo, bool32 startedActivity);
+extern void EnterUnionRoomChat(void);
+extern void CB2_LoadMap(void);
+extern u8 GetCursorSelectionMonId(void);
+extern void StartPokemonJump(u8 monId, MainCallbackCompat callback);
+extern void StartBerryCrush(MainCallbackCompat callback);
+extern void StartDodrioBerryPicking(u8 monId, MainCallbackCompat callback);
+extern void ScriptContext2_Disable(void);
+
+extern u32 GetMonData(void *mon, s32 field, ...);
+extern void EnableBothScriptContexts(void);
+extern bool8 ScriptContext1_IsScriptSetUp(void);
+extern void FadeScreen(u8 mode, s8 delay);
+extern void SetLinkStandbyCallback(void);
+extern bool8 IsLinkTaskFinished(void);
+extern bool32 AreBattleTowerLinkSpeciesSame(const void *a, const void *b);
+extern void SetCloseLinkCallback(void);
+extern void DestroyWirelessStatusIndicatorSprite(void);
+
+void Task_CreateTradeMenu(u8 taskId);
+u8 CreateTask_CreateTradeMenu(void);
+void Task_StartUnionRoomTrade(u8 taskId);
+void Task_ExchangeCards(u8 taskId);
+void CB2_ShowCard(void);
+void StartUnionRoomBattle(u16 battleFlags);
+void WarpForWirelessMinigame(u16 linkService, u16 x, u16 y);
+void WarpForCableClubActivity(s8 mapGroup, s8 mapNum, s32 x, s32 y, u16 linkService);
+void CB2_TransitionToCableClub(void);
+void CreateTrainerCardInBuffer(void *dest, bool32 setWonderCard);
+void Task_StartActivity(u8 taskId);
+void Task_RunScriptAndFadeToActivity(u8 taskId);
+void CreateTask_RunScriptAndFadeToActivity(void);
+void CreateTask_StartActivity(void);
+
+void Task_CreateTradeMenu(u8 taskId)
+{
+    CB2_StartCreateTradeMenu();
+    DestroyTask(taskId);
+}
+
+u8 CreateTask_CreateTradeMenu(void)
+{
+    return CreateTask(Task_CreateTradeMenu, 0);
+}
+
+void Task_StartUnionRoomTrade(u8 taskId)
+{
+    u32 monId = GetPartyPositionOfRegisteredMon(&sUnionRoomPlayerList, GetMultiplayerId());
+
+    switch (gTasks[taskId].data[0])
+    {
+    case 0:
+        gTasks[taskId].data[0]++;
+        SendBlock(0, &gPlayerParty[monId], sizeof(struct PokemonCompat));
+        break;
+    case 1:
+        if (GetBlockReceivedStatus() == 3)
+        {
+            gEnemyParty[0] = *(struct PokemonCompat *)(gBlockRecvBuffer[GetMultiplayerId() ^ 1]);
+            IncrementGameStat(GAME_STAT_NUM_UNION_ROOM_BATTLES);
+            ResetBlockReceivedFlags();
+            gTasks[taskId].data[0]++;
+        }
+        break;
+    case 2:
+        memcpy(gBlockSendBuffer, gSaveBlock1Ptr->mail, sizeof(struct MailCompat) * PARTY_SIZE + 4);
+        if (SendBlock(0, gBlockSendBuffer, sizeof(struct MailCompat) * PARTY_SIZE + 4))
+            gTasks[taskId].data[0]++;
+        break;
+    case 3:
+        if (GetBlockReceivedStatus() == 3)
+        {
+            memcpy(gTradeMail, gBlockRecvBuffer[GetMultiplayerId() ^ 1], sizeof(struct MailCompat) * PARTY_SIZE);
+            ResetBlockReceivedFlags();
+            gSelectedTradeMonPositions[TRADE_PLAYER] = monId;
+            gSelectedTradeMonPositions[TRADE_PARTNER] = PARTY_SIZE;
+            gMain.savedCallback = CB2_ReturnToField;
+            SetMainCallback2(CB2_LinkTrade);
+            ResetUnionRoomTrade(&sUnionRoomPlayerList);
+            DestroyTask(taskId);
+        }
+        break;
+    }
+}
+
+void Task_ExchangeCards(u8 taskId)
+{
+    switch (gTasks[taskId].data[0])
+    {
+    case 0:
+        if (GetMultiplayerId() == 0)
+            SendBlockRequest(BLOCK_REQ_SIZE_100);
+        gTasks[taskId].data[0]++;
+        break;
+    case 1:
+        if (GetBlockReceivedStatus() == GetLinkPlayerCountAsBitFlags())
+        {
+            s32 i;
+            u16 *recvBuff;
+
+            for (i = 0; i < GetLinkPlayerCount(); i++)
+            {
+                recvBuff = (u16 *)gBlockRecvBuffer[i];
+                CopyTrainerCardData(&gTrainerCards[i], (struct TrainerCardCompat *)recvBuff, gLinkPlayers[i].version);
+            }
+
+            if (GetLinkPlayerCount() == 2)
+            {
+                recvBuff = (u16 *)gBlockRecvBuffer[GetMultiplayerId() ^ 1];
+                MysteryGift_TryEnableStatsByFlagId(((struct TrainerCardCompat *)recvBuff)->hasAllFrontierSymbols);
+            }
+            else
+            {
+                MysteryGift_DisableStats();
+            }
+
+            ResetBlockReceivedFlags();
+            DestroyTask(taskId);
+        }
+        break;
+    }
+}
+
+void CB2_ShowCard(void)
+{
+    switch (gMain.state)
+    {
+    case 0:
+        CreateTask(Task_ExchangeCards, 5);
+        gMain.state++;
+        break;
+    case 1:
+        if (!FuncIsActiveTask(Task_ExchangeCards))
+            ShowTrainerCardInLink(GetMultiplayerId() ^ 1, CB2_ReturnToField);
+        break;
+    }
+
+    RunTasks();
+    RunTextPrinters();
+    AnimateSprites();
+    BuildOamBuffer();
+}
+
+void StartUnionRoomBattle(u16 battleFlags)
+{
+    HealPlayerParty();
+    SavePlayerParty();
+    LoadPlayerBag();
+    gLinkPlayers[0].linkType = LINKTYPE_BATTLE;
+    gLinkPlayers[GetMultiplayerId()].id = GetMultiplayerId();
+    gLinkPlayers[GetMultiplayerId() ^ 1].id = GetMultiplayerId() ^ 1;
+    gMain.savedCallback = CB2_ReturnFromCableClubBattle;
+    gBattleTypeFlags = battleFlags;
+    PlayBattleBGM();
+}
+
+void WarpForWirelessMinigame(u16 linkService, u16 x, u16 y)
+{
+    VarSet(VAR_CABLE_CLUB_STATE, linkService);
+    SetWarpDestination(gSaveBlock1Ptr->mapGroup, gSaveBlock1Ptr->mapNum, WARP_ID_NONE, x, y);
+    SetDynamicWarpWithCoords(0, gSaveBlock1Ptr->mapGroup, gSaveBlock1Ptr->mapNum, WARP_ID_NONE, x, y);
+    WarpIntoMap();
+}
+
+void WarpForCableClubActivity(s8 mapGroup, s8 mapNum, s32 x, s32 y, u16 linkService)
+{
+    gSpecialVar_0x8004 = linkService;
+    VarSet(VAR_CABLE_CLUB_STATE, linkService);
+    sRuntimeWork18 = GetLinkPlayerCount();
+    sRuntimeWork17 = GetMultiplayerId();
+    SetCableClubWarp();
+    SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, x, y);
+    WarpIntoMap();
+}
+
+void CB2_TransitionToCableClub(void)
+{
+    switch (gMain.state)
+    {
+    case 0:
+        CreateTask(Task_ExchangeCards, 5);
+        gMain.state++;
+        break;
+    case 1:
+        if (!FuncIsActiveTask(Task_ExchangeCards))
+            SetMainCallback2(CB2_ReturnToFieldCableClub);
+        break;
+    }
+
+    RunTasks();
+    RunTextPrinters();
+    AnimateSprites();
+    BuildOamBuffer();
+}
+
+void CreateTrainerCardInBuffer(void *dest, bool32 setWonderCard)
+{
+    struct TrainerCardCompat *card = (struct TrainerCardCompat *)dest;
+    TrainerCard_GenerateCardForPlayer(card);
+
+    if (setWonderCard)
+        card->hasAllFrontierSymbols = GetWonderCardFlagID();
+    else
+        card->hasAllFrontierSymbols = 0;
+}
+
+void Task_StartActivity(u8 taskId)
+{
+    MysteryGift_DisableStats();
+    switch (sUnionRoomMainState)
+    {
+    case ACTIVITY_BATTLE_SINGLE:
+    case ACTIVITY_BATTLE_DOUBLE:
+    case ACTIVITY_BATTLE_MULTI:
+    case ACTIVITY_TRADE:
+    case ACTIVITY_POKEMON_JUMP:
+    case ACTIVITY_BERRY_CRUSH:
+    case ACTIVITY_BERRY_PICK:
+    case ACTIVITY_SPIN_TRADE:
+    case ACTIVITY_RECORD_CORNER:
+        RecordMixTrainerNames();
+        break;
+    }
+
+    switch (sUnionRoomMainState)
+    {
+    case ACTIVITY_BATTLE_SINGLE | IN_UNION_ROOM:
+    case ACTIVITY_ACCEPT | IN_UNION_ROOM:
+        CleanupOverworldWindowsAndTilemaps();
+        gMain.savedCallback = CB2_UnionRoomBattle;
+        InitChooseHalfPartyForBattle(3);
+        break;
+    case ACTIVITY_BATTLE_SINGLE:
+        CleanupOverworldWindowsAndTilemaps();
+        CreateTrainerCardInBuffer(gBlockSendBuffer, TRUE);
+        HealPlayerParty();
+        SavePlayerParty();
+        LoadPlayerBag();
+        WarpForCableClubActivity(MAP_GROUP_BATTLE_COLOSSEUM_2P, MAP_NUM_BATTLE_COLOSSEUM_2P, 6, 8, USING_SINGLE_BATTLE);
+        SetMainCallback2(CB2_TransitionToCableClub);
+        break;
+    case ACTIVITY_BATTLE_DOUBLE:
+        CleanupOverworldWindowsAndTilemaps();
+        HealPlayerParty();
+        SavePlayerParty();
+        LoadPlayerBag();
+        CreateTrainerCardInBuffer(gBlockSendBuffer, TRUE);
+        WarpForCableClubActivity(MAP_GROUP_BATTLE_COLOSSEUM_2P, MAP_NUM_BATTLE_COLOSSEUM_2P, 6, 8, USING_DOUBLE_BATTLE);
+        SetMainCallback2(CB2_TransitionToCableClub);
+        break;
+    case ACTIVITY_BATTLE_MULTI:
+        CleanupOverworldWindowsAndTilemaps();
+        HealPlayerParty();
+        SavePlayerParty();
+        LoadPlayerBag();
+        CreateTrainerCardInBuffer(gBlockSendBuffer, TRUE);
+        WarpForCableClubActivity(MAP_GROUP_BATTLE_COLOSSEUM_4P, MAP_NUM_BATTLE_COLOSSEUM_4P, 5, 8, USING_MULTI_BATTLE);
+        SetMainCallback2(CB2_TransitionToCableClub);
+        break;
+    case ACTIVITY_TRADE:
+        CreateTrainerCardInBuffer(gBlockSendBuffer, TRUE);
+        CleanupOverworldWindowsAndTilemaps();
+        WarpForCableClubActivity(MAP_GROUP_TRADE_CENTER, MAP_NUM_TRADE_CENTER, 5, 8, USING_TRADE_CENTER);
+        SetMainCallback2(CB2_TransitionToCableClub);
+        break;
+    case ACTIVITY_RECORD_CORNER:
+        CreateTrainerCardInBuffer(gBlockSendBuffer, TRUE);
+        CleanupOverworldWindowsAndTilemaps();
+        WarpForCableClubActivity(MAP_GROUP_RECORD_CORNER, MAP_NUM_RECORD_CORNER, 8, 9, USING_RECORD_CORNER);
+        SetMainCallback2(CB2_TransitionToCableClub);
+        break;
+    case ACTIVITY_TRADE | IN_UNION_ROOM:
+        CleanupOverworldWindowsAndTilemaps();
+        CreateTask(Task_StartUnionRoomTrade, 0);
+        break;
+    case ACTIVITY_CHAT:
+    case ACTIVITY_CHAT | IN_UNION_ROOM:
+        if (GetMultiplayerId() == 0)
+        {
+            LinkRfu_CreateConnectionAsParent();
+        }
+        else
+        {
+            LinkRfu_StopManagerBeforeEnteringChat();
+            SetHostRfuGameData(ACTIVITY_CHAT | IN_UNION_ROOM, 0, TRUE);
+        }
+        EnterUnionRoomChat();
+        break;
+    case ACTIVITY_CARD:
+    case ACTIVITY_CARD | IN_UNION_ROOM:
+        CreateTrainerCardInBuffer(gBlockSendBuffer, FALSE);
+        SetMainCallback2(CB2_ShowCard);
+        break;
+    case ACTIVITY_POKEMON_JUMP:
+        WarpForWirelessMinigame(USING_MINIGAME, 5, 1);
+        StartPokemonJump(GetCursorSelectionMonId(), CB2_LoadMap);
+        break;
+    case ACTIVITY_BERRY_CRUSH:
+        WarpForWirelessMinigame(USING_BERRY_CRUSH, 9, 1);
+        StartBerryCrush(CB2_LoadMap);
+        break;
+    case ACTIVITY_BERRY_PICK:
+        WarpForWirelessMinigame(USING_MINIGAME, 5, 1);
+        StartDodrioBerryPicking(GetCursorSelectionMonId(), CB2_LoadMap);
+        break;
+    }
+
+    DestroyTask(taskId);
+    gSpecialVar_Result = LINKUP_SUCCESS;
+    if (sUnionRoomMainState != (ACTIVITY_TRADE | IN_UNION_ROOM))
+        ScriptContext2_Disable();
+}
+
+void Task_RunScriptAndFadeToActivity(u8 taskId)
+{
+    s16 *data = sTaskWork1[taskId].data;
+    u16 *sendBuff = (u16 *)gBlockSendBuffer;
+
+    switch (data[0])
+    {
+    case 0:
+        gSpecialVar_Result = LINKUP_SUCCESS;
+        switch (sUnionRoomMainState)
+        {
+        case ACTIVITY_BATTLE_TOWER:
+        case ACTIVITY_BATTLE_TOWER_OPEN:
+            gLinkPlayers[0].linkType = LINKTYPE_BATTLE;
+            gLinkPlayers[0].id = 0;
+            gLinkPlayers[1].id = 2;
+            sendBuff[0] = GetMonData(&gPlayerParty[gSelectedOrderFromParty[0] - 1], MON_DATA_SPECIES);
+            sendBuff[1] = GetMonData(&gPlayerParty[gSelectedOrderFromParty[1] - 1], MON_DATA_SPECIES, NULL);
+            gMain.savedCallback = NULL;
+            data[0] = 4;
+            RecordMixTrainerNames();
+            ResetBlockReceivedFlags();
+            break;
+        case ACTIVITY_BERRY_BLENDER:
+        case ACTIVITY_CONTEST_COOL:
+        case ACTIVITY_CONTEST_BEAUTY:
+        case ACTIVITY_CONTEST_CUTE:
+        case ACTIVITY_CONTEST_SMART:
+        case ACTIVITY_CONTEST_TOUGH:
+            RecordMixTrainerNames();
+            DestroyTask(taskId);
+        default:
+            EnableBothScriptContexts();
+            data[0] = 1;
+            break;
+        }
+        break;
+    case 1:
+        if (!ScriptContext1_IsScriptSetUp())
+        {
+            FadeScreen(FADE_TO_BLACK, 0);
+            data[0] = 2;
+        }
+        break;
+    case 2:
+        if (!gPaletteFade.active)
+        {
+            if (sUnionRoomMainState == ACTIVITY_29)
+            {
+                DestroyTask(taskId);
+                SetMainCallback2(CB2_StartCreateTradeMenu);
+            }
+            else
+            {
+                SetLinkStandbyCallback();
+                data[0] = 3;
+            }
+        }
+        break;
+    case 3:
+        if (IsLinkTaskFinished())
+        {
+            DestroyTask(taskId);
+            CreateTask_StartActivity();
+        }
+        break;
+    case 4:
+        if (SendBlock(0, gBlockSendBuffer, 0xE))
+            data[0] = 5;
+        break;
+    case 5:
+        if (GetBlockReceivedStatus() == 3)
+        {
+            ResetBlockReceivedFlags();
+            if (AreBattleTowerLinkSpeciesSame(gBlockRecvBuffer[0], gBlockRecvBuffer[1]))
+            {
+                gSpecialVar_Result = LINKUP_FAILED_BATTLE_TOWER;
+                data[0] = 7;
+            }
+            else
+            {
+                data[0] = 6;
+            }
+        }
+        break;
+    case 6:
+        EnableBothScriptContexts();
+        DestroyTask(taskId);
+        break;
+    case 7:
+        SetCloseLinkCallback();
+        data[0] = 8;
+        break;
+    case 8:
+        if (sLinkWork37 == 0)
+        {
+            DestroyWirelessStatusIndicatorSprite();
+            EnableBothScriptContexts();
+            DestroyTask(taskId);
+        }
+        break;
+    }
+}
+
+void CreateTask_RunScriptAndFadeToActivity(void)
+{
+    CreateTask(Task_RunScriptAndFadeToActivity, 0);
+}
+
+void CreateTask_StartActivity(void)
+{
+    u8 taskId = CreateTask(Task_StartActivity, 0);
+    gTasks[taskId].data[0] = 0;
+}
+#else
 #if defined(UNION_ROOM_JOIN_GROUP)
 #include "pokemon/pokemon_api_compat.h"
 
@@ -5413,3 +6086,4 @@ void ViewURoomPartnerTrainerCard(u8 *unused, struct WirelessLink_URoomJP *data,
 #endif /* UNION_ROOM_RFU_LISTENERS */
 #endif // UNION_ROOM_LINK_LEADER
 #endif // UNION_ROOM_JOIN_GROUP
+#endif // UNION_ROOM_ACTIVITY_TRADE
