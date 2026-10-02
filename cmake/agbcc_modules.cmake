@@ -6202,3 +6202,13 @@ add_agbcc_module(
     NO_APPEND)
 list(APPEND ALL_OBJECTS
     "${TEXT_PRINTER_DRAW_DOWN_ARROW_C_OBJECT}")
+
+# BEGIN MATCHING AGBCC UNION ROOM BATTLE CORE AND CLEAR MYSTERY GIFT BATCH4556
+add_agbcc_module(UNION_ROOM_BATTLE_CORE union_room_battle_core
+    SOURCE union_room_battle
+    SYMBOL_SIZES
+        "VBlankCB_UnionRoomBattle=20")
+
+add_agbcc_module(MYSTERY_GIFT_CLEAR mystery_gift_clear
+    SOURCE mystery_gift)
+# END MATCHING AGBCC UNION ROOM BATTLE CORE AND CLEAR MYSTERY GIFT BATCH4556

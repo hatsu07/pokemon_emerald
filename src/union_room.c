@@ -1347,7 +1347,7 @@ extern u16 GetWonderCardFlagID(void);
 
 extern void RecordMixTrainerNames(void);
 extern void CleanupOverworldWindowsAndTilemaps(void);
-extern void CB2_UnionRoomBattle(void);
+#include "union_room_battle.h"
 extern void InitChooseHalfPartyForBattle(u8 arg);
 extern void LinkRfu_CreateConnectionAsParent(void);
 extern void LinkRfu_StopManagerBeforeEnteringChat(void);

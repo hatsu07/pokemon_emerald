@@ -210,7 +210,7 @@ extern void SetLilycoveLady(void);
 extern void ResetAllApprenticeData(void);
 extern void ClearRankingHallRecords(void);
 extern void InitMatchCallCounters(void);
-extern void ClearMysteryGift(void);
+#include "mystery_gift.h"
 extern void WipeTrainerNameRecords(void);
 extern void ResetTrainerHillResults(void);
 extern void ResetContestLinkResults(void);

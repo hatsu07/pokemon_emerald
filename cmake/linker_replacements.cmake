@@ -1760,3 +1760,14 @@ string(REPLACE
         ${ASM_BUILD_DIR}/text_after_wait_group.o(.text);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
+
+# BEGIN MATCHING AGBCC UNION ROOM BATTLE CORE AND CLEAR MYSTERY GIFT BATCH4556
+string(CONCAT UNION_ROOM_BATTLE_AND_CLEAR_NEW_PLACEMENT
+    "${ASM_BUILD_DIR}/union_room_battle.o(.text);\n"
+    "        ${C_BUILD_DIR}/union_room_battle_core.o(.text);\n"
+    "        ${C_BUILD_DIR}/mystery_gift_clear.o(.text);")
+replace_linker_text_placement(
+    union_room_battle
+    "${UNION_ROOM_BATTLE_AND_CLEAR_NEW_PLACEMENT}"
+    "Batch4556 Union Room battle core and ClearMysteryGift")
+# END MATCHING AGBCC UNION ROOM BATTLE CORE AND CLEAR MYSTERY GIFT BATCH4556
