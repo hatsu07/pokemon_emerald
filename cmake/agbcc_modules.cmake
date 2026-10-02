@@ -4210,6 +4210,24 @@ add_agbcc_module(UNION_ROOM_COMMON_PRELUDE union_room_common_prelude
         "IsActivityWithVariableGroupSize=112")
 # END MATCHING AGBCC UNION ROOM COMMON PRELUDE BATCH4486
 
+# BEGIN MATCHING AGBCC UNION ROOM LINK LEADER BATCH4503
+add_agbcc_module(UNION_ROOM_LINK_LEADER union_room_link_leader
+    SOURCE union_room
+    DEFINES UNION_ROOM_LINK_LEADER
+    SYMBOL_SIZES
+        "BerryBlenderLinkBecomeLeader=68"
+        "Task_TryBecomeLinkLeader=2012"
+        "Leader_DestroyResources=96"
+        "Leader_GetAcceptNewMemberPrompt=180"
+        "GetYouDeclinedTheOfferMessage=60"
+        "GetYouAskedToJoinGroupPleaseWaitMessage=172"
+        "GetGroupLeaderSentAnOKMessage=172"
+        "Leader_SetStateIfMemberListChanged=112"
+        "ItemPrintFunc_PossibleGroupMembers=92"
+        "LeaderUpdateGroupMembership=196"
+        "LeaderPrunePlayerList=268")
+# END MATCHING AGBCC UNION ROOM LINK LEADER BATCH4503
+
 add_agbcc_module(UNION_ROOM_PLAYER_LIST_BUFFER_COPY union_room_player_list_buffer_copy
     SOURCE union_room
     DEFINES UNION_ROOM_PLAYER_LIST_BUFFER_COPY

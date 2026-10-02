@@ -1,3 +1,916 @@
+#if defined(UNION_ROOM_LINK_LEADER)
+#include "pokemon/pokemon_api_compat.h"
+
+typedef u32 bool32;
+typedef void (*TaskFuncCompat)(u8);
+
+#define FALSE 0
+#define TRUE 1
+#define NULL ((void *)0)
+
+#define RFU_CHILD_MAX 4
+#define MAX_RFU_PLAYERS 5
+
+#define UNION_ROOM_SPAWN_NONE 0
+#define UNION_ROOM_SPAWN_IN   1
+#define UNION_ROOM_SPAWN_OUT  2
+
+#define ACTIVITY_BATTLE_SINGLE      1
+#define ACTIVITY_BATTLE_DOUBLE      2
+#define ACTIVITY_BATTLE_MULTI       3
+#define ACTIVITY_TRADE              4
+#define ACTIVITY_WONDER_CARD        6
+#define ACTIVITY_WONDER_NEWS        7
+#define ACTIVITY_POKEMON_JUMP       9
+#define ACTIVITY_BERRY_CRUSH        10
+#define ACTIVITY_BERRY_PICK         11
+#define ACTIVITY_BATTLE_TOWER_OPEN  14
+#define ACTIVITY_RECORD_CORNER      15
+#define ACTIVITY_BERRY_BLENDER      16
+#define ACTIVITY_CONTEST_COOL       23
+#define ACTIVITY_CONTEST_BEAUTY     24
+#define ACTIVITY_CONTEST_CUTE       25
+#define ACTIVITY_CONTEST_SMART      26
+#define ACTIVITY_CONTEST_TOUGH      27
+#define ACTIVITY_BATTLE_TOWER       28
+#define ACTIVITY_CHAT               5
+#define ACTIVITY_CARD               8
+#define IN_UNION_ROOM               0x40
+
+#define LINK_GROUP_BATTLE_TOWER 20
+#define FRONTIER_LVL_OPEN 1
+
+#define RFU_STATUS_OK             0
+#define RFU_STATUS_JOIN_GROUP_OK  5
+#define RFU_STATUS_JOIN_GROUP_NO  6
+
+#define LINKUP_ONGOING           0
+#define LINKUP_FAILED            5
+#define LINKUP_RETRY_ROLE_ASSIGN 8
+
+#define MENU_B_PRESSED (-1)
+
+#define B_BUTTON     0x2
+#define START_BUTTON 0x8
+
+#define FONT_SMALL 1
+#define COPYWIN_GFX 2
+#define UR_COLOR_DEFAULT 0
+#define UR_COLOR_RED     1
+#define UR_COLOR_GREEN   2
+#define UR_COLOR_CANCEL  4
+
+#define SE_PC_LOGIN 2
+
+#define GROUP_MAX(capacity) ((capacity) & 0x0F)
+#define GROUP_MIN(capacity) ((capacity) >> 4)
+#define GROUP_MIN2(capacity) ((capacity) & 0xF0)
+#define PIXEL_FILL(n) ((n) | ((n) << 4))
+
+enum
+{
+    LL_STATE_INIT,
+    LL_STATE_INIT2 = 3,
+    LL_STATE_GET_AWAITING_PLAYERS_TEXT,
+    LL_STATE_PRINT_AWAITING_PLAYERS,
+    LL_STATE_AWAIT_PLAYERS,
+    LL_STATE_ACCEPT_NEW_MEMBER_PROMPT,
+    LL_STATE_WAIT_DISCONNECT_CHILD = 9,
+    LL_STATE_MEMBER_LEFT,
+    LL_STATE_ACCEPT_NEW_MEMBER_PROMPT_HANDLE_INPUT,
+    LL_STATE_UPDATE_AFTER_JOIN_REQUEST,
+    LL_STATE_ACCEPTED_FINAL_MEMBER,
+    LL_STATE_WAIT_AND_CONFIRM_MEMBERS,
+    LL_STATE_MEMBERS_OK_PROMPT,
+    LL_STATE_MEMBERS_OK_PROMPT_HANDLE_INPUT,
+    LL_STATE_CONFIRMED_MEMBERS,
+    LL_STATE_FINAL_MEMBER_CHECK,
+    LL_STATE_CANCEL_PROMPT,
+    LL_STATE_CANCEL_PROMPT_HANDLE_INPUT,
+    LL_STATE_SHUTDOWN_AND_RETRY,
+    LL_STATE_RETRY,
+    LL_STATE_SHUTDOWN_AND_FAIL,
+    LL_STATE_FAILED,
+    LL_STATE_TRY_START_ACTIVITY = 26,
+    LL_STATE_MEMBER_DISCONNECTED = 29,
+    LL_STATE_CANCEL_WITH_MSG,
+};
+
+struct RfuGameCompatibilityDataCompat
+{
+    u16 language:4;
+    u16 hasNews:1;
+    u16 hasCard:1;
+    u16 unknown:1;
+    u16 canLinkNationally:1;
+    u16 hasNationalDex:1;
+    u16 gameClear:1;
+    u16 version:4;
+    u16 unused:2;
+    u8 playerTrainerId[2];
+};
+
+struct __attribute__((packed, aligned(2))) RfuGameDataCompat
+{
+    struct RfuGameCompatibilityDataCompat compatibility;
+    u8 partnerInfo[RFU_CHILD_MAX];
+    u16 tradeSpecies:10;
+    u16 tradeType:6;
+    u8 activity:7;
+    u8 startedActivity:1;
+    u8 playerGender:1;
+    u8 tradeLevel:7;
+    u8 filler;
+};
+
+struct RfuPlayerDataCompat
+{
+    struct RfuGameDataCompat data;
+    u8 name[8] __attribute__((aligned(4)));
+};
+
+struct RfuPlayerCompat
+{
+    struct RfuPlayerDataCompat rfu;
+    u16 timeoutCounter;
+    u8 groupScheduledAnim:2;
+    bool8 useRedText:1;
+    u8 newPlayerCountdown;
+    u8 unused;
+};
+
+struct RfuPlayerListCompat
+{
+    struct RfuPlayerCompat players[MAX_RFU_PLAYERS];
+};
+
+struct RfuIncomingPlayerCompat
+{
+    struct RfuPlayerDataCompat rfu;
+    bool8 active:1;
+};
+
+struct RfuIncomingPlayerListCompat
+{
+    struct RfuIncomingPlayerCompat players[RFU_CHILD_MAX];
+};
+
+struct WirelessLinkLeaderCompat
+{
+    struct RfuPlayerListCompat *playerList;
+    struct RfuIncomingPlayerListCompat *incomingPlayerList;
+    struct RfuPlayerListCompat *playerListBackup;
+    u8 state;
+    u8 textState;
+    u8 delayTimerAfterOk;
+    u8 listWindowId;
+    u8 bButtonCancelWindowId;
+    u8 nPlayerModeWindowId;
+    u8 listTaskId;
+    u8 playerCount;
+    u16 yesNoWindowId;
+    u8 unused;
+    u8 listenTaskId;
+    u8 activity;
+    u8 joinRequestAnswer;
+    u16 memberConfirmTimeout;
+};
+
+struct TaskDataStrideCompat
+{
+    s16 data[16];
+    u8 nextTaskHeader[8];
+};
+
+struct SaveBlock2LeaderCompat
+{
+    u8 filler[0xCA9];
+    u8 lvlMode:2;
+    u8 lvlModePadding:6;
+};
+
+struct MainCompat
+{
+    u8 filler[0x2E];
+    u16 newKeys;
+};
+
+struct ListMenuTemplateCompat
+{
+    u32 words[4];
+    u8 windowId;
+    u8 tail[7];
+};
+
+typedef char AssertRfuGameCompatibilitySize[sizeof(struct RfuGameCompatibilityDataCompat) == 4 ? 1 : -1];
+typedef char AssertRfuGameDataSize[sizeof(struct RfuGameDataCompat) == 14 ? 1 : -1];
+typedef char AssertRfuPlayerDataSize[sizeof(struct RfuPlayerDataCompat) == 24 ? 1 : -1];
+typedef char AssertRfuPlayerSize[sizeof(struct RfuPlayerCompat) == 32 ? 1 : -1];
+typedef char AssertRfuIncomingSize[sizeof(struct RfuIncomingPlayerCompat) == 28 ? 1 : -1];
+typedef char AssertLeaderSize[sizeof(struct WirelessLinkLeaderCompat) == 28 ? 1 : -1];
+typedef char AssertTaskDataStride[sizeof(struct TaskDataStrideCompat) == 40 ? 1 : -1];
+typedef char AssertListMenuTemplateSize[sizeof(struct ListMenuTemplateCompat) == 24 ? 1 : -1];
+
+extern struct TaskDataStrideCompat sTaskWork1[];
+extern struct WirelessLinkLeaderCompat *sUnionRoomActivityState;
+extern struct WirelessLinkLeaderCompat *sUnionRoomWork1;
+extern u8 sUnionRoomMainState;
+extern u8 sUnionRoomMainStatePadding;
+extern u8 sLinkWork37;
+
+extern u16 gSpecialVar_0x8004;
+extern u16 gSpecialVar_Result;
+extern struct SaveBlock2LeaderCompat *gSaveBlock2Ptr;
+extern struct MainCompat gMain;
+
+extern struct ListMenuTemplateCompat sSaveAndFrontendWork24;
+
+extern u8 gStringVar1[];
+extern u8 gStringVar2[];
+extern u8 gStringVar4[];
+
+extern const u32 sLinkGroupToActivityAndCapacity[];
+extern const u8 *const sLinkGroupActivityNameTexts[];
+extern const u8 *const sPlayerUnavailableTexts[];
+
+extern const u8 sWindowTemplate_BButtonCancel[];
+extern const u8 sWindowTemplate_PlayerList[];
+extern const u8 sWindowTemplate_5PlayerList[];
+extern const u8 sWindowTemplate_NumPlayerMode[];
+extern const struct ListMenuTemplateCompat sListMenuTemplate_PossibleGroupMembers;
+
+extern const u8 sText_BButtonCancel[];
+extern const u8 gText_UnionRoomWaitForPlayersStartMessage[];
+extern const u8 gText_UnionRoomAwaitingFriendCommunication[];
+extern const u8 sText_AnOKWasSentToPlayer[];
+extern const u8 sText_AreTheseMembersOK[];
+extern const u8 sText_CancelModeWithTheseMembers[];
+extern const u8 sText_ModeWithTheseMembersWillBeCanceled[];
+extern const u8 sText_PlayerContactedYouForXAccept[];
+extern const u8 sText_PlayerContactedYouShareX[];
+extern const u8 sText_PlayerContactedYouAddToMembers[];
+extern const u8 sText_OfferDeclined1[];
+extern const u8 sText_OfferDeclined2[];
+extern const u8 sText_AwaitingPlayersResponse[];
+extern const u8 sText_PlayerHasBeenAskedToRegisterYouPleaseWait[];
+extern const u8 sText_PlayerSentBackOK[];
+extern const u8 sText_PlayerOKdRegistration[];
+
+extern const struct RfuPlayerDataCompat sUnionRoomPlayer_DummyRfu;
+
+extern u8 CreateTask(TaskFuncCompat func, u8 priority);
+extern void DestroyTask(u8 taskId);
+extern void *AllocZeroed(u32 size);
+extern void Free(void *ptr);
+
+extern void SetHostRfuGameData(u8 activity, u32 partnerInfo, bool32 startedActivity);
+extern void SetWirelessCommType1(void);
+extern void OpenLink(void);
+extern void InitializeRfuLinkManager_LinkLeader(u32 groupMax);
+extern bool32 IsRfuCommunicatingWithAllChildren(void);
+extern void LinkRfu_StopManagerAndFinalizeSlots(void);
+extern bool32 RfuTryDisconnectLeavingChildren(void);
+extern bool32 HasTrainerLeftPartnersList(u16 trainerId, const u8 *name);
+extern void SendRfuStatusToPartner(u8 status, u16 trainerId, const u8 *name);
+extern u32 WaitSendRfuStatusToPartner(u16 trainerId, const u8 *name);
+extern void RequestDisconnectSlotByTrainerNameAndId(const u8 *name, u16 id);
+extern bool8 LmanAcceptSlotFlagIsNotZero(void);
+extern bool32 WaitRfuState(bool32 force);
+extern void GetOtherPlayersInfoFlags(void);
+extern void LinkRfu_Shutdown(void);
+extern void RfuSetStatus(u8 status, u16 param);
+extern u32 RfuHasErrored(void);
+
+extern void ClearIncomingPlayerList(struct RfuIncomingPlayerListCompat *list, u8 count);
+extern void ClearRfuPlayerList(struct RfuPlayerCompat *players, u8 count);
+extern void CopyHostRfuGameDataAndUsername(struct RfuGameDataCompat *gameData, u8 *username);
+extern u8 CreateTask_ListenForCompatiblePartners(struct RfuIncomingPlayerListCompat *list, u32 serialNo);
+extern u32 GetNewIncomingPlayerId(struct RfuPlayerCompat *player, struct RfuIncomingPlayerCompat *incoming);
+extern u8 TryAddIncomingPlayerToList(struct RfuPlayerCompat *players, struct RfuIncomingPlayerCompat *incoming, u8 count);
+
+extern u8 AddWindow(const void *template);
+extern void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
+extern void PrintUnionRoomText(u8 windowId, u8 fontId, const u8 *str, u8 x, u8 y, u8 color);
+extern void PutWindowTilemap(u8 windowId);
+extern void CopyWindowToVram(u8 windowId, u8 mode);
+extern void DrawStdWindowFrame(u8 windowId, bool8 copyToVram);
+extern void ClearStdWindowAndFrame(u8 windowId, bool8 copyToVram);
+extern void ClearWindowTilemap(u8 windowId);
+extern void RemoveWindow(u8 windowId);
+extern u8 ListMenuInit(struct ListMenuTemplateCompat *template, u16 scrollOffset, u16 selectedRow);
+extern void DestroyListMenuTask(u8 listTaskId, u16 *scrollOffset, u16 *selectedRow);
+extern void RedrawListMenu(u8 listTaskId);
+extern void CopyBgTilemapBufferToVram(u8 bg);
+
+extern u8 *StringCopy(u8 *dst, const u8 *src);
+extern u8 *StringCopy7(u8 *dst, const u8 *src);
+extern u8 *StringExpandPlaceholders(u8 *dst, const u8 *src);
+
+extern u16 ReadAsU16(const u8 *ptr);
+extern bool8 PrintOnTextbox(u8 *state, const u8 *text);
+extern s8 UnionRoomHandleYesNo(u8 *state, bool32 noDraw);
+extern void GetAwaitingCommunicationText(u8 *dst, u8 activity);
+extern u32 IsActivityWithVariableGroupSize(u32 activity);
+extern void PrintNumPlayersWaitingForMsg(u8 windowId, u8 capacityCode, u8 stringId);
+extern void PrintGroupCandidateOnWindow(u8 windowId, u8 x, u8 y, struct RfuPlayerCompat *player, u8 colorIdx, u8 id);
+
+extern void LoadWirelessStatusIndicatorSpriteGfx(void);
+extern void CreateWirelessStatusIndicatorSprite(u8 x, u8 y);
+extern void DestroyWirelessStatusIndicatorSprite(void);
+extern void PlaySE(u16 songNum);
+extern void UpdateGameData_GroupLockedIn(bool32 locked);
+extern void CreateTask_RunScriptAndFadeToActivity(void);
+extern void EnableBothScriptContexts(void);
+
+#define JOY_NEW(button) (gMain.newKeys & (button))
+
+void Task_TryBecomeLinkLeader(u8 taskId);
+void Leader_DestroyResources(struct WirelessLinkLeaderCompat *data);
+void Leader_GetAcceptNewMemberPrompt(u8 *dst, u8 activity);
+void GetYouDeclinedTheOfferMessage(u8 *dst, u8 activity);
+void GetYouAskedToJoinGroupPleaseWaitMessage(u8 *dst, u8 activity);
+void GetGroupLeaderSentAnOKMessage(u8 *dst, u8 activity);
+bool8 Leader_SetStateIfMemberListChanged(struct WirelessLinkLeaderCompat *data, u32 joinedState, u32 droppedState);
+void ItemPrintFunc_PossibleGroupMembers(u8 windowId, u32 id, u8 y);
+u8 LeaderUpdateGroupMembership(struct RfuPlayerListCompat *list);
+u8 LeaderPrunePlayerList(struct RfuPlayerListCompat *list);
+
+void BerryBlenderLinkBecomeLeader(void)
+{
+    u8 taskId;
+    struct WirelessLinkLeaderCompat *data;
+
+    taskId = CreateTask(Task_TryBecomeLinkLeader, 0);
+    sUnionRoomActivityState = data = (void *)sTaskWork1[taskId].data;
+    sUnionRoomWork1 = data;
+
+    data->state = LL_STATE_INIT;
+    data->textState = 0;
+    gSpecialVar_Result = LINKUP_ONGOING;
+}
+
+void Task_TryBecomeLinkLeader(u8 taskId)
+{
+    u32 id, val;
+    struct WirelessLinkLeaderCompat *data = sUnionRoomActivityState;
+
+    switch (data->state)
+    {
+    case LL_STATE_INIT:
+        if (gSpecialVar_0x8004 == LINK_GROUP_BATTLE_TOWER && gSaveBlock2Ptr->lvlMode == FRONTIER_LVL_OPEN)
+            gSpecialVar_0x8004++;
+        sUnionRoomMainState = sLinkGroupToActivityAndCapacity[gSpecialVar_0x8004];
+        sUnionRoomMainStatePadding = sLinkGroupToActivityAndCapacity[gSpecialVar_0x8004] >> 8;
+        SetHostRfuGameData(sUnionRoomMainState, 0, FALSE);
+        SetWirelessCommType1();
+        OpenLink();
+        InitializeRfuLinkManager_LinkLeader(GROUP_MAX(sUnionRoomMainStatePadding));
+        data->state = LL_STATE_INIT2;
+        break;
+    case LL_STATE_INIT2:
+        data->incomingPlayerList = AllocZeroed(RFU_CHILD_MAX * sizeof(struct RfuIncomingPlayerCompat));
+        data->playerList = AllocZeroed(MAX_RFU_PLAYERS * sizeof(struct RfuPlayerCompat));
+        data->playerListBackup = AllocZeroed(MAX_RFU_PLAYERS * sizeof(struct RfuPlayerCompat));
+        ClearIncomingPlayerList(data->incomingPlayerList, RFU_CHILD_MAX);
+        ClearRfuPlayerList(data->playerList->players, MAX_RFU_PLAYERS);
+        CopyHostRfuGameDataAndUsername(&data->playerList->players[0].rfu.data, data->playerList->players[0].rfu.name);
+        data->playerList->players[0].timeoutCounter = 0;
+        data->playerList->players[0].groupScheduledAnim = UNION_ROOM_SPAWN_IN;
+        data->playerList->players[0].useRedText = FALSE;
+        data->playerList->players[0].newPlayerCountdown = 0;
+        data->listenTaskId = CreateTask_ListenForCompatiblePartners(data->incomingPlayerList, 0xFF);
+        data->bButtonCancelWindowId = AddWindow(sWindowTemplate_BButtonCancel);
+        switch (GROUP_MAX(sUnionRoomMainStatePadding))
+        {
+        case 2:
+        case 3:
+        case 4:
+            data->listWindowId = AddWindow(sWindowTemplate_PlayerList);
+            break;
+        case 5:
+            data->listWindowId = AddWindow(sWindowTemplate_5PlayerList);
+            break;
+        }
+        data->nPlayerModeWindowId = AddWindow(sWindowTemplate_NumPlayerMode);
+
+        FillWindowPixelBuffer(data->bButtonCancelWindowId, PIXEL_FILL(2));
+        PrintUnionRoomText(data->bButtonCancelWindowId, FONT_SMALL, sText_BButtonCancel, 8, 2, UR_COLOR_CANCEL);
+        PutWindowTilemap(data->bButtonCancelWindowId);
+        CopyWindowToVram(data->bButtonCancelWindowId, COPYWIN_GFX);
+
+        ClearStdWindowAndFrame(data->listWindowId, FALSE);
+        sSaveAndFrontendWork24 = sListMenuTemplate_PossibleGroupMembers;
+        sSaveAndFrontendWork24.windowId = data->listWindowId;
+        data->listTaskId = ListMenuInit(&sSaveAndFrontendWork24, 0, 0);
+
+        ClearStdWindowAndFrame(data->nPlayerModeWindowId, FALSE);
+        PutWindowTilemap(data->nPlayerModeWindowId);
+        CopyWindowToVram(data->nPlayerModeWindowId, COPYWIN_GFX);
+
+        CopyBgTilemapBufferToVram(0);
+        data->playerCount = 1;
+        data->state = LL_STATE_GET_AWAITING_PLAYERS_TEXT;
+        break;
+    case LL_STATE_GET_AWAITING_PLAYERS_TEXT:
+        StringCopy(gStringVar1, sLinkGroupActivityNameTexts[sUnionRoomMainState]);
+        if (GROUP_MIN(sUnionRoomMainStatePadding) != 0)
+        {
+            if (data->playerCount > GROUP_MIN(sUnionRoomMainStatePadding) - 1 && GROUP_MAX(sUnionRoomMainStatePadding) != 0)
+                StringExpandPlaceholders(gStringVar4, gText_UnionRoomWaitForPlayersStartMessage);
+            else
+                StringExpandPlaceholders(gStringVar4, gText_UnionRoomAwaitingFriendCommunication);
+        }
+        else
+        {
+            GetAwaitingCommunicationText(gStringVar4, sUnionRoomMainState);
+        }
+
+        PrintNumPlayersWaitingForMsg(data->nPlayerModeWindowId, sUnionRoomMainStatePadding, data->playerCount);
+        data->state = LL_STATE_PRINT_AWAITING_PLAYERS;
+        break;
+    case LL_STATE_PRINT_AWAITING_PLAYERS:
+        if (PrintOnTextbox(&data->textState, gStringVar4))
+            data->state = LL_STATE_AWAIT_PLAYERS;
+        break;
+    case LL_STATE_AWAIT_PLAYERS:
+        Leader_SetStateIfMemberListChanged(data, LL_STATE_ACCEPT_NEW_MEMBER_PROMPT, LL_STATE_MEMBER_LEFT);
+        if (JOY_NEW(B_BUTTON))
+        {
+            if (data->playerCount == 1)
+                data->state = LL_STATE_SHUTDOWN_AND_FAIL;
+            else if (GROUP_MIN2(sUnionRoomMainStatePadding) != 0)
+                data->state = LL_STATE_CANCEL_WITH_MSG;
+            else
+                data->state = LL_STATE_CANCEL_PROMPT;
+        }
+        if (GROUP_MIN(sUnionRoomMainStatePadding) != 0
+            && data->playerCount > GROUP_MIN(sUnionRoomMainStatePadding) - 1
+            && GROUP_MAX(sUnionRoomMainStatePadding) != 0
+            && IsRfuCommunicatingWithAllChildren()
+            && JOY_NEW(START_BUTTON))
+        {
+            data->state = LL_STATE_MEMBERS_OK_PROMPT;
+            LinkRfu_StopManagerAndFinalizeSlots();
+        }
+        if (data->state == LL_STATE_AWAIT_PLAYERS && RfuTryDisconnectLeavingChildren())
+            data->state = LL_STATE_WAIT_DISCONNECT_CHILD;
+        break;
+    case LL_STATE_WAIT_DISCONNECT_CHILD:
+        if (!RfuTryDisconnectLeavingChildren())
+        {
+            data->state = LL_STATE_AWAIT_PLAYERS;
+            data->playerCount = LeaderPrunePlayerList(data->playerList);
+        }
+        break;
+    case LL_STATE_MEMBER_LEFT:
+        id = (GROUP_MAX(sUnionRoomMainState) == 2) ? 1 : 0;
+        if (PrintOnTextbox(&data->textState, sPlayerUnavailableTexts[id]))
+        {
+            data->playerCount = LeaderPrunePlayerList(data->playerList);
+            RedrawListMenu(data->listTaskId);
+            data->state = LL_STATE_GET_AWAITING_PLAYERS_TEXT;
+        }
+        break;
+    case LL_STATE_MEMBER_DISCONNECTED:
+        id = (GROUP_MAX(sUnionRoomMainStatePadding) == 2) ? 0 : 1;
+        if (PrintOnTextbox(&data->textState, sPlayerUnavailableTexts[id]))
+            data->state = LL_STATE_SHUTDOWN_AND_RETRY;
+        break;
+    case LL_STATE_ACCEPT_NEW_MEMBER_PROMPT:
+        if (PrintOnTextbox(&data->textState, gStringVar4))
+            data->state = LL_STATE_ACCEPT_NEW_MEMBER_PROMPT_HANDLE_INPUT;
+        break;
+    case LL_STATE_ACCEPT_NEW_MEMBER_PROMPT_HANDLE_INPUT:
+        switch (UnionRoomHandleYesNo(&data->textState, HasTrainerLeftPartnersList(ReadAsU16(data->playerList->players[data->playerCount].rfu.data.compatibility.playerTrainerId), data->playerList->players[data->playerCount].rfu.name)))
+        {
+        case 0:
+            LoadWirelessStatusIndicatorSpriteGfx();
+            CreateWirelessStatusIndicatorSprite(0, 0);
+            data->joinRequestAnswer = RFU_STATUS_JOIN_GROUP_OK;
+            SendRfuStatusToPartner(data->joinRequestAnswer, ReadAsU16(data->playerList->players[data->playerCount].rfu.data.compatibility.playerTrainerId), data->playerList->players[data->playerCount].rfu.name);
+            data->state = LL_STATE_UPDATE_AFTER_JOIN_REQUEST;
+            break;
+        case 1:
+        case MENU_B_PRESSED:
+            data->joinRequestAnswer = RFU_STATUS_JOIN_GROUP_NO;
+            SendRfuStatusToPartner(data->joinRequestAnswer, ReadAsU16(data->playerList->players[data->playerCount].rfu.data.compatibility.playerTrainerId), data->playerList->players[data->playerCount].rfu.name);
+            data->state = LL_STATE_UPDATE_AFTER_JOIN_REQUEST;
+            break;
+        case -3:
+            data->state = LL_STATE_WAIT_DISCONNECT_CHILD;
+            break;
+        }
+        break;
+    case LL_STATE_UPDATE_AFTER_JOIN_REQUEST:
+        val = WaitSendRfuStatusToPartner(ReadAsU16(data->playerList->players[data->playerCount].rfu.data.compatibility.playerTrainerId), data->playerList->players[data->playerCount].rfu.name);
+        if (val == 1)
+        {
+            if (data->joinRequestAnswer == RFU_STATUS_JOIN_GROUP_OK)
+            {
+                data->playerList->players[data->playerCount].newPlayerCountdown = 0;
+                RedrawListMenu(data->listTaskId);
+                data->playerCount++;
+                if (data->playerCount == GROUP_MAX(sUnionRoomMainStatePadding))
+                {
+                    if (GROUP_MIN2(sUnionRoomMainStatePadding) != 0 || data->playerCount == RFU_CHILD_MAX)
+                    {
+                        data->state = LL_STATE_MEMBERS_OK_PROMPT;
+                    }
+                    else
+                    {
+                        StringCopy7(gStringVar1, data->playerList->players[data->playerCount - 1].rfu.name);
+                        StringExpandPlaceholders(gStringVar4, sText_AnOKWasSentToPlayer);
+                        data->state = LL_STATE_ACCEPTED_FINAL_MEMBER;
+                    }
+
+                    LinkRfu_StopManagerAndFinalizeSlots();
+                    PrintNumPlayersWaitingForMsg(data->nPlayerModeWindowId, sUnionRoomMainStatePadding, data->playerCount);
+                }
+                else
+                {
+                    data->state = LL_STATE_GET_AWAITING_PLAYERS_TEXT;
+                }
+            }
+            else
+            {
+                RequestDisconnectSlotByTrainerNameAndId(data->playerList->players[data->playerCount].rfu.name, ReadAsU16(data->playerList->players[data->playerCount].rfu.data.compatibility.playerTrainerId));
+                data->playerList->players[data->playerCount].groupScheduledAnim = UNION_ROOM_SPAWN_NONE;
+                LeaderPrunePlayerList(data->playerList);
+                RedrawListMenu(data->listTaskId);
+                data->state = LL_STATE_GET_AWAITING_PLAYERS_TEXT;
+            }
+
+            data->joinRequestAnswer = 0;
+        }
+        else if (val == 2)
+        {
+            RfuSetStatus(RFU_STATUS_OK, 0);
+            data->state = LL_STATE_GET_AWAITING_PLAYERS_TEXT;
+        }
+        break;
+    case LL_STATE_ACCEPTED_FINAL_MEMBER:
+        if (PrintOnTextbox(&data->textState, gStringVar4))
+            data->state = LL_STATE_WAIT_AND_CONFIRM_MEMBERS;
+        break;
+    case LL_STATE_WAIT_AND_CONFIRM_MEMBERS:
+        if (++data->delayTimerAfterOk > 120)
+            data->state = LL_STATE_CONFIRMED_MEMBERS;
+        break;
+    case LL_STATE_MEMBERS_OK_PROMPT:
+        if (PrintOnTextbox(&data->textState, sText_AreTheseMembersOK))
+            data->state = LL_STATE_MEMBERS_OK_PROMPT_HANDLE_INPUT;
+        break;
+    case LL_STATE_MEMBERS_OK_PROMPT_HANDLE_INPUT:
+        switch (UnionRoomHandleYesNo(&data->textState, FALSE))
+        {
+        case 0:
+            data->state = LL_STATE_CONFIRMED_MEMBERS;
+            break;
+        case 1:
+        case MENU_B_PRESSED:
+            if (GROUP_MIN2(sUnionRoomMainStatePadding) != 0)
+                data->state = LL_STATE_CANCEL_WITH_MSG;
+            else
+                data->state = LL_STATE_CANCEL_PROMPT;
+            break;
+        }
+        break;
+    case LL_STATE_CANCEL_PROMPT:
+        if (PrintOnTextbox(&data->textState, sText_CancelModeWithTheseMembers))
+            data->state = LL_STATE_CANCEL_PROMPT_HANDLE_INPUT;
+        break;
+    case LL_STATE_CANCEL_PROMPT_HANDLE_INPUT:
+        switch (UnionRoomHandleYesNo(&data->textState, FALSE))
+        {
+        case 0:
+            data->state = LL_STATE_SHUTDOWN_AND_FAIL;
+            break;
+        case 1:
+        case MENU_B_PRESSED:
+            if (GROUP_MIN2(sUnionRoomMainStatePadding) != 0)
+                data->state = LL_STATE_MEMBERS_OK_PROMPT;
+            else if (data->playerCount == GROUP_MAX(sUnionRoomMainStatePadding))
+                data->state = LL_STATE_MEMBERS_OK_PROMPT;
+            else
+                data->state = LL_STATE_GET_AWAITING_PLAYERS_TEXT;
+            break;
+        }
+        break;
+    case LL_STATE_CONFIRMED_MEMBERS:
+        if (!Leader_SetStateIfMemberListChanged(data, LL_STATE_ACCEPT_NEW_MEMBER_PROMPT, LL_STATE_MEMBER_DISCONNECTED))
+            data->state = LL_STATE_FINAL_MEMBER_CHECK;
+        break;
+    case LL_STATE_FINAL_MEMBER_CHECK:
+        if (LmanAcceptSlotFlagIsNotZero())
+        {
+            if (WaitRfuState(FALSE))
+            {
+                data->state = LL_STATE_TRY_START_ACTIVITY;
+            }
+            else
+            {
+                if (++data->memberConfirmTimeout > 300)
+                {
+                    data->state = LL_STATE_MEMBER_DISCONNECTED;
+                    data->textState = 0;
+                }
+            }
+        }
+        else
+        {
+            data->state = LL_STATE_MEMBER_DISCONNECTED;
+            data->textState = 0;
+        }
+        break;
+    case LL_STATE_CANCEL_WITH_MSG:
+        if (PrintOnTextbox(&data->textState, sText_ModeWithTheseMembersWillBeCanceled))
+            data->state = LL_STATE_SHUTDOWN_AND_FAIL;
+        break;
+    case LL_STATE_SHUTDOWN_AND_RETRY:
+    case LL_STATE_SHUTDOWN_AND_FAIL:
+        DestroyWirelessStatusIndicatorSprite();
+        LinkRfu_Shutdown();
+        Leader_DestroyResources(data);
+        data->state++;
+        break;
+    case LL_STATE_FAILED:
+        EnableBothScriptContexts();
+        DestroyTask(taskId);
+        gSpecialVar_Result = LINKUP_FAILED;
+        break;
+    case LL_STATE_RETRY:
+        EnableBothScriptContexts();
+        DestroyTask(taskId);
+        gSpecialVar_Result = LINKUP_RETRY_ROLE_ASSIGN;
+        break;
+    case LL_STATE_TRY_START_ACTIVITY:
+        if (RfuHasErrored())
+        {
+            data->state = LL_STATE_MEMBER_DISCONNECTED;
+        }
+        else
+        {
+            if (sLinkWork37)
+            {
+                if (IsActivityWithVariableGroupSize(sUnionRoomMainState))
+                    GetOtherPlayersInfoFlags();
+                UpdateGameData_GroupLockedIn(TRUE);
+                CreateTask_RunScriptAndFadeToActivity();
+                Leader_DestroyResources(data);
+                DestroyTask(taskId);
+            }
+        }
+        break;
+    }
+}
+
+void Leader_DestroyResources(struct WirelessLinkLeaderCompat *data)
+{
+    ClearWindowTilemap(data->nPlayerModeWindowId);
+    DrawStdWindowFrame(data->nPlayerModeWindowId, FALSE);
+    DestroyListMenuTask(data->listTaskId, 0, 0);
+    ClearWindowTilemap(data->bButtonCancelWindowId);
+    DrawStdWindowFrame(data->listWindowId, FALSE);
+    CopyBgTilemapBufferToVram(0);
+    RemoveWindow(data->nPlayerModeWindowId);
+    RemoveWindow(data->listWindowId);
+    RemoveWindow(data->bButtonCancelWindowId);
+    DestroyTask(data->listenTaskId);
+
+    Free(data->playerListBackup);
+    Free(data->playerList);
+    Free(data->incomingPlayerList);
+}
+
+void Leader_GetAcceptNewMemberPrompt(u8 *dst, u8 activity)
+{
+    switch (activity)
+    {
+    case ACTIVITY_BATTLE_SINGLE:
+    case ACTIVITY_BATTLE_DOUBLE:
+    case ACTIVITY_TRADE:
+    case ACTIVITY_BATTLE_TOWER_OPEN:
+    case ACTIVITY_BATTLE_TOWER:
+        StringExpandPlaceholders(dst, sText_PlayerContactedYouForXAccept);
+        break;
+    case ACTIVITY_WONDER_CARD:
+    case ACTIVITY_WONDER_NEWS:
+        StringExpandPlaceholders(dst, sText_PlayerContactedYouShareX);
+        break;
+    case ACTIVITY_BATTLE_MULTI:
+    case ACTIVITY_POKEMON_JUMP:
+    case ACTIVITY_BERRY_CRUSH:
+    case ACTIVITY_BERRY_PICK:
+    case ACTIVITY_RECORD_CORNER:
+    case ACTIVITY_BERRY_BLENDER:
+    case ACTIVITY_CONTEST_COOL:
+    case ACTIVITY_CONTEST_BEAUTY:
+    case ACTIVITY_CONTEST_CUTE:
+    case ACTIVITY_CONTEST_SMART:
+    case ACTIVITY_CONTEST_TOUGH:
+        StringExpandPlaceholders(dst, sText_PlayerContactedYouAddToMembers);
+        break;
+    }
+}
+
+void GetYouDeclinedTheOfferMessage(u8 *dst, u8 activity)
+{
+    switch (activity)
+    {
+    case ACTIVITY_BATTLE_SINGLE | IN_UNION_ROOM:
+    case ACTIVITY_TRADE | IN_UNION_ROOM:
+        StringExpandPlaceholders(dst, sText_OfferDeclined1);
+        break;
+    case ACTIVITY_CHAT | IN_UNION_ROOM:
+    case ACTIVITY_CARD | IN_UNION_ROOM:
+        StringExpandPlaceholders(dst, sText_OfferDeclined2);
+        break;
+    }
+}
+
+void GetYouAskedToJoinGroupPleaseWaitMessage(u8 *dst, u8 activity)
+{
+    switch (activity)
+    {
+    case ACTIVITY_BATTLE_SINGLE:
+    case ACTIVITY_BATTLE_DOUBLE:
+    case ACTIVITY_TRADE:
+    case ACTIVITY_BATTLE_TOWER:
+    case ACTIVITY_BATTLE_TOWER_OPEN:
+    case ACTIVITY_WONDER_CARD:
+    case ACTIVITY_WONDER_NEWS:
+        StringExpandPlaceholders(dst, sText_AwaitingPlayersResponse);
+        break;
+    case ACTIVITY_BATTLE_MULTI:
+    case ACTIVITY_POKEMON_JUMP:
+    case ACTIVITY_BERRY_CRUSH:
+    case ACTIVITY_BERRY_PICK:
+    case ACTIVITY_RECORD_CORNER:
+    case ACTIVITY_BERRY_BLENDER:
+    case ACTIVITY_CONTEST_COOL:
+    case ACTIVITY_CONTEST_BEAUTY:
+    case ACTIVITY_CONTEST_CUTE:
+    case ACTIVITY_CONTEST_SMART:
+    case ACTIVITY_CONTEST_TOUGH:
+        StringExpandPlaceholders(dst, sText_PlayerHasBeenAskedToRegisterYouPleaseWait);
+        break;
+    }
+}
+
+void GetGroupLeaderSentAnOKMessage(u8 *dst, u8 activity)
+{
+    switch (activity)
+    {
+    case ACTIVITY_BATTLE_SINGLE:
+    case ACTIVITY_BATTLE_DOUBLE:
+    case ACTIVITY_TRADE:
+    case ACTIVITY_BATTLE_TOWER:
+    case ACTIVITY_BATTLE_TOWER_OPEN:
+    case ACTIVITY_WONDER_CARD:
+    case ACTIVITY_WONDER_NEWS:
+        StringExpandPlaceholders(dst, sText_PlayerSentBackOK);
+        break;
+    case ACTIVITY_BATTLE_MULTI:
+    case ACTIVITY_POKEMON_JUMP:
+    case ACTIVITY_BERRY_CRUSH:
+    case ACTIVITY_BERRY_PICK:
+    case ACTIVITY_RECORD_CORNER:
+    case ACTIVITY_BERRY_BLENDER:
+    case ACTIVITY_CONTEST_COOL:
+    case ACTIVITY_CONTEST_BEAUTY:
+    case ACTIVITY_CONTEST_CUTE:
+    case ACTIVITY_CONTEST_SMART:
+    case ACTIVITY_CONTEST_TOUGH:
+        StringExpandPlaceholders(dst, sText_PlayerOKdRegistration);
+        break;
+    }
+}
+
+bool8 Leader_SetStateIfMemberListChanged(struct WirelessLinkLeaderCompat *data, u32 joinedState, u32 droppedState)
+{
+    switch (LeaderUpdateGroupMembership(data->playerList))
+    {
+    case UNION_ROOM_SPAWN_IN:
+        PlaySE(SE_PC_LOGIN);
+        RedrawListMenu(data->listTaskId);
+        StringCopy7(gStringVar2, data->playerList->players[data->playerCount].rfu.name);
+        Leader_GetAcceptNewMemberPrompt(gStringVar4, sUnionRoomMainState);
+        data->state = joinedState;
+        break;
+    case UNION_ROOM_SPAWN_OUT:
+        RfuSetStatus(RFU_STATUS_OK, 0);
+        RedrawListMenu(data->listTaskId);
+        data->state = droppedState;
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+void ItemPrintFunc_PossibleGroupMembers(u8 windowId, u32 id, u8 y)
+{
+    struct WirelessLinkLeaderCompat *data = sUnionRoomActivityState;
+    u8 colorIdx = UR_COLOR_DEFAULT;
+
+    switch (data->playerList->players[id].groupScheduledAnim)
+    {
+    case UNION_ROOM_SPAWN_IN:
+        if (data->playerList->players[id].newPlayerCountdown != 0)
+            colorIdx = UR_COLOR_GREEN;
+        break;
+    case UNION_ROOM_SPAWN_OUT:
+        colorIdx = UR_COLOR_RED;
+        break;
+    }
+
+    PrintGroupCandidateOnWindow(windowId, 1, y, &data->playerList->players[id], colorIdx, id);
+}
+
+u8 LeaderUpdateGroupMembership(struct RfuPlayerListCompat *list)
+{
+    struct WirelessLinkLeaderCompat *data = sUnionRoomActivityState;
+    u8 ret = UNION_ROOM_SPAWN_NONE;
+    u8 i;
+    s32 id;
+
+    for (i = 1; i < MAX_RFU_PLAYERS; i++)
+    {
+        u16 var = data->playerList->players[i].groupScheduledAnim;
+        if (var == UNION_ROOM_SPAWN_IN)
+        {
+            id = GetNewIncomingPlayerId(&data->playerList->players[i], data->incomingPlayerList->players);
+            if (id != 0xFF)
+            {
+                data->playerList->players[i].rfu = data->incomingPlayerList->players[id].rfu;
+                data->playerList->players[i].timeoutCounter = 1;
+            }
+            else
+            {
+                data->playerList->players[i].groupScheduledAnim = UNION_ROOM_SPAWN_OUT;
+                ret = UNION_ROOM_SPAWN_OUT;
+            }
+        }
+    }
+
+    for (id = 0; id < RFU_CHILD_MAX; id++)
+        TryAddIncomingPlayerToList(data->playerList->players, &data->incomingPlayerList->players[id], MAX_RFU_PLAYERS);
+
+    if (ret != UNION_ROOM_SPAWN_OUT)
+    {
+        for (id = 0; id < MAX_RFU_PLAYERS; id++)
+        {
+            if (data->playerList->players[id].newPlayerCountdown != 0)
+                ret = UNION_ROOM_SPAWN_IN;
+        }
+    }
+
+    return ret;
+}
+
+u8 LeaderPrunePlayerList(struct RfuPlayerListCompat *list)
+{
+    struct WirelessLinkLeaderCompat *data = sUnionRoomActivityState;
+    u8 copiedCount;
+    s32 i;
+    u8 playerCount;
+
+    for (i = 0; i < MAX_RFU_PLAYERS; i++)
+        data->playerListBackup->players[i] = data->playerList->players[i];
+
+    copiedCount = 0;
+    for (i = 0; i < MAX_RFU_PLAYERS; i++)
+    {
+        if (data->playerListBackup->players[i].groupScheduledAnim == UNION_ROOM_SPAWN_IN)
+        {
+            data->playerList->players[copiedCount] = data->playerListBackup->players[i];
+            copiedCount++;
+        }
+    }
+
+    playerCount = copiedCount;
+    for (; copiedCount < MAX_RFU_PLAYERS; copiedCount++)
+    {
+        data->playerList->players[copiedCount].rfu = sUnionRoomPlayer_DummyRfu;
+        data->playerList->players[copiedCount].timeoutCounter = 0;
+        data->playerList->players[copiedCount].groupScheduledAnim = UNION_ROOM_SPAWN_NONE;
+        data->playerList->players[copiedCount].useRedText = FALSE;
+        data->playerList->players[copiedCount].newPlayerCountdown = 0;
+    }
+
+    for (i = 0; i < MAX_RFU_PLAYERS; i++)
+    {
+        if (data->playerList->players[i].groupScheduledAnim != UNION_ROOM_SPAWN_IN)
+            continue;
+        if (data->playerList->players[i].newPlayerCountdown != 64)
+            continue;
+
+        playerCount = i;
+        break;
+    }
+
+    return playerCount;
+}
+#else
 #ifdef UNION_ROOM_RFU_LISTENERS
 
 #include "pokemon/pokemon_api_compat.h"
@@ -3667,3 +4580,4 @@ void ViewURoomPartnerTrainerCard(u8 *unused, struct WirelessLink_URoomJP *data,
 }
 
 #endif /* UNION_ROOM_RFU_LISTENERS */
+#endif // UNION_ROOM_LINK_LEADER
