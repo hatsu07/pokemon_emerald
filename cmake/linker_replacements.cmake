@@ -1764,6 +1764,7 @@ string(REPLACE
 # BEGIN MATCHING AGBCC UNION ROOM BATTLE CORE AND CLEAR MYSTERY GIFT BATCH4556
 string(CONCAT UNION_ROOM_BATTLE_AND_CLEAR_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/union_room_battle.o(.text);\n"
+    "        ${C_BUILD_DIR}/wireless_communication_status_screen.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_battle_core.o(.text);\n"
     "        ${C_BUILD_DIR}/mystery_gift_clear.o(.text);")
 replace_linker_text_placement(

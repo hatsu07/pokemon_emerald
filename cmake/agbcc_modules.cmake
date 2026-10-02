@@ -6212,3 +6212,12 @@ add_agbcc_module(UNION_ROOM_BATTLE_CORE union_room_battle_core
 add_agbcc_module(MYSTERY_GIFT_CLEAR mystery_gift_clear
     SOURCE mystery_gift)
 # END MATCHING AGBCC UNION ROOM BATTLE CORE AND CLEAR MYSTERY GIFT BATCH4556
+
+# BEGIN MATCHING AGBCC WIRELESS COMMUNICATION STATUS SCREEN BATCH4563
+add_agbcc_module(WIRELESS_COMMUNICATION_STATUS_SCREEN wireless_communication_status_screen
+    SOURCE wireless_communication_status_screen
+    SYMBOL_SIZES
+        "VBlankCB_WirelessCommunicationScreen=20"
+        "CountPlayersInGroupAndGetActivity=168"
+        "HaveCountsChanged=40")
+# END MATCHING AGBCC WIRELESS COMMUNICATION STATUS SCREEN BATCH4563
