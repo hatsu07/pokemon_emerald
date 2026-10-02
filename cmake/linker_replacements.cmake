@@ -1771,3 +1771,12 @@ replace_linker_text_placement(
     "${UNION_ROOM_BATTLE_AND_CLEAR_NEW_PLACEMENT}"
     "Batch4556 Union Room battle core and ClearMysteryGift")
 # END MATCHING AGBCC UNION ROOM BATTLE CORE AND CLEAR MYSTERY GIFT BATCH4556
+
+# BEGIN MATCHING AGBCC STRING UTIL BATCH4576
+string(CONCAT STRING_UTIL_NEW_PLACEMENT
+    "${C_BUILD_DIR}/string_util.o(.text);")
+replace_linker_text_placement(
+    string_util
+    "${STRING_UTIL_NEW_PLACEMENT}"
+    "Batch4576 string util C owner")
+# END MATCHING AGBCC STRING UTIL BATCH4576

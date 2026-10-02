@@ -6226,3 +6226,19 @@ add_agbcc_module(WIRELESS_COMMUNICATION_STATUS_SCREEN wireless_communication_sta
         "CountPlayersInGroupAndGetActivity=168"
         "HaveCountsChanged=40")
 # END MATCHING AGBCC WIRELESS COMMUNICATION STATUS SCREEN BATCH4563
+
+# BEGIN MATCHING AGBCC STRING UTIL BATCH4576
+add_agbcc_module(STRING_UTIL string_util
+    SYMBOL_SIZES
+        "StringCopy10=52"
+        "StringGetEnd10=44"
+        "StringCopy7=48"
+        "StringCopy=32"
+        "StringCopyN=48"
+        "IsStringLengthAtLeast=44"
+        "ConvertIntToHexStringN=180"
+        "StringBraille=96"
+        "StringFill=44"
+        "StringCopyN_Multibyte=64"
+        "WriteColorChangeControlCode=60")
+# END MATCHING AGBCC STRING UTIL BATCH4576
