@@ -1789,3 +1789,12 @@ replace_linker_text_placement(
     "${MENU_HELPERS_NEW_PLACEMENT}"
     "Batch4582 menu helpers C owner")
 # END MATCHING AGBCC MENU HELPERS BATCH4582
+
+# BEGIN MATCHING AGBCC BERRY BATCH4592
+string(CONCAT BERRY_NEW_PLACEMENT
+    "${C_BUILD_DIR}/berry.o(.text);")
+replace_linker_text_placement(
+    berry
+    "${BERRY_NEW_PLACEMENT}"
+    "Batch4589 berry C owner")
+# END MATCHING AGBCC BERRY BATCH4592

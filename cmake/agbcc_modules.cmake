@@ -6272,3 +6272,41 @@ add_agbcc_module(MENU_HELPERS menu_helpers
         "SetSwapLineSpritesInvisibility=76"
         "UpdateSwapLineSpritesPos=140")
 # END MATCHING AGBCC MENU HELPERS BATCH4582
+
+# BEGIN MATCHING AGBCC BERRY BATCH4592
+add_agbcc_module(BERRY berry
+    SYMBOL_SIZES
+        "ClearEnigmaBerries=44"
+        "SetEnigmaBerry=44"
+        "GetEnigmaBerryChecksum=28"
+        "IsEnigmaBerryValid=80"
+        "GetBerryInfo=68"
+        "GetBerryTreeInfo=28"
+        "EventObjectInteractionWaterBerryTree=92"
+        "IsPlayerFacingEmptyBerryTreePatch=56"
+        "TryToWaterBerryTree=36"
+        "ClearBerryTrees=52"
+        "BerryTreeGrow=168"
+        "BerryTreeTimeUpdate=172"
+        "PlantBerryTree=104"
+        "RemoveBerryTree=40"
+        "GetBerryTypeByBerryTreeId=28"
+        "GetStageByBerryTreeId=32"
+        "ItemIdToBerryType=40"
+        "BerryTypeToItemId=40"
+        "GetBerryNameByBerryType=32"
+        "ResetBerryTreeSparkleFlag=24"
+        "BerryTreeGetNumStagesWatered=60"
+        "GetNumStagesWateredByBerryTreeId=24"
+        "CalcBerryYieldInternal=84"
+        "CalcBerryYield=44"
+        "GetBerryCountByBerryTreeId=24"
+        "GetStageDurationByBerryType=24"
+        "EventObjectInteractionGetBerryTreeData=148"
+        "Bag_ChooseBerry=16"
+        "EventObjectInteractionPlantBerryTree=56"
+        "EventObjectInteractionPickBerryTree=76"
+        "EventObjectInteractionRemoveBerryTree=52"
+        "PlayerHasBerries=16"
+        "ResetBerryTreeSparkleFlags=156")
+# END MATCHING AGBCC BERRY BATCH4592
