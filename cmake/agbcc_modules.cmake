@@ -6335,3 +6335,31 @@ add_agbcc_module(INTRO_CREDITS_GRAPHICS intro_credits_graphics
         "intro_create_flygon_sprite=124"
         "CreateIntroFlygonSprite=124")
 # END MATCHING AGBCC INTRO_CREDITS_GRAPHICS BATCH4597
+
+# BEGIN MATCHING AGBCC TRAINER_POKEMON_SPRITES BATCH4605
+add_agbcc_module(TRAINER_POKEMON_SPRITES trainer_pokemon_sprites
+    SYMBOL_SIZES
+        "DummyPicSpriteCallback=4"
+        "ResetAllPicSprites=40"
+        "DecompressPic=168"
+        "DecompressPic_HandleDeoxys=40"
+        "LoadPicPaletteByTagOrSlot=188"
+        "LoadPicPaletteBySlot=64"
+        "AssignSpriteAnimsTable=44"
+        "CreatePicSprite=408"
+        "CreatePicSprite_HandleDeoxys=96"
+        "CreatePicSprite2=460"
+        "FreeAndDestroyPicSpriteInternal=172"
+        "LoadPicSpriteInWindow=112"
+        "CreateTrainerCardSprite=172"
+        "CreateMonPicSprite=96"
+        "CreateMonPicSprite_HandleDeoxys=72"
+        "FreeAndDestroyMonPicSprite=20"
+        "LoadMonPicInWindow=48"
+        "CreateTrainerCardMonIconSprite=72"
+        "CreateTrainerPicSprite=68"
+        "FreeAndDestroyTrainerPicSprite=20"
+        "LoadTrainerPicInWindow=52"
+        "CreateTrainerCardTrainerPicSprite=68"
+        "PlayerGenderToFrontTrainerPicId_Debug=48")
+# END MATCHING AGBCC TRAINER_POKEMON_SPRITES BATCH4605

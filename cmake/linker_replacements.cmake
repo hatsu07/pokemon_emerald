@@ -1807,3 +1807,12 @@ replace_linker_text_placement(
     "${INTRO_CREDITS_GRAPHICS_NEW_PLACEMENT}"
     "Batch4596 intro credits graphics C owner")
 # END MATCHING AGBCC INTRO_CREDITS_GRAPHICS BATCH4597
+
+# BEGIN MATCHING AGBCC TRAINER_POKEMON_SPRITES BATCH4605
+string(CONCAT TRAINER_POKEMON_SPRITES_NEW_PLACEMENT
+    "${C_BUILD_DIR}/trainer_pokemon_sprites.o(.text);")
+replace_linker_text_placement(
+    trainer_pokemon_sprites
+    "${TRAINER_POKEMON_SPRITES_NEW_PLACEMENT}"
+    "Batch4604 trainer Pokemon sprites C owner")
+# END MATCHING AGBCC TRAINER_POKEMON_SPRITES BATCH4605
