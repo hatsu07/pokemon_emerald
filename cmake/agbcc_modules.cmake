@@ -4243,6 +4243,17 @@ add_agbcc_module(UNION_ROOM_JOIN_GROUP union_room_join_group
         "GetGroupListTextColor=56"
         "ListMenuItemPrintFunc_UnionRoomGroups=80"
         "GetNewLeaderCandidate=284")
+
+add_agbcc_module(UNION_ROOM_MYSTERY_GIFT union_room_mystery_gift
+    SOURCE union_room
+    DEFINES UNION_ROOM_MYSTERY_GIFT
+    SYMBOL_SIZES
+        "MEvent_CreateTask_Leader=64"
+        "Task_SendMysteryGift=1212"
+        "MEvent_CreateTask_CardOrNewsWithFriend=76"
+        "Task_CardOrNewsWithFriend=864"
+        "MEvent_CreateTask_CardOrNewsOverWireless=76"
+        "Task_CardOrNewsOverWireless=792")
 # END MATCHING AGBCC UNION ROOM JOIN GROUP BATCH4507
 
 # BEGIN MATCHING AGBCC UNION ROOM ACTIVITY TRADE BATCH4514
