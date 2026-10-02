@@ -5129,9 +5129,9 @@ extern void *memset(void *dst, int value, unsigned long size);
 
 extern void ClearRfuPlayerList(struct RfuPlayerCompat *players, u8 count);
 extern u8 CreateTask_SearchForChildOrParent(struct RfuIncomingPlayerListCompat *parentList, struct RfuIncomingPlayerListCompat *childList, u32 linkGroup);
-extern void InitUnionRoomPlayerAnimationStates(struct UnionRoomObjectCompat *objects);
-extern void SetTilesAroundUnionRoomPlayersPassable(void);
-extern void CreateUnionRoomPlayerSprites(u8 *spriteIds, s32 leaderId);
+#include "union_room_player_avatar.h"
+
+
 extern void SetHostRfuGameData(u32 activity, u32 partnerInfo, bool32 param2);
 extern void SetTradeBoardRegisteredMonInfo(u16 type, u16 species, u16 level);
 extern void SetWirelessCommType1(void);
@@ -5150,7 +5150,7 @@ extern void RegisterTradeMon(u32 monId, struct UnionRoomTradeCompat *trade);
 extern void PlaySE(u16 songNum);
 extern u8 *StringCopy(u8 *dst, const u8 *src);
 extern bool8 ScriptContext2_IsEnabled(void);
-extern bool32 TryInteractWithUnionRoomMember(struct RfuPlayerListCompat *list, s16 *arg1, s16 *arg2, u8 *spriteIds);
+
 extern void StartScriptInteraction(void);
 extern bool32 IsPlayerFacingTradingBoard(void);
 extern u8 HandlePlayerListUpdate(void);
@@ -5195,10 +5195,10 @@ extern u8 GetLinkPlayerInfoFlags(s32 playerId);
 extern void GetYouDeclinedTheOfferMessage(u8 *dst, u32 activity);
 extern void GetURoomActivityStartMsg(u8 *dst, u8 activity);
 extern void DestroyTask(u8 taskId);
-extern void DestroyUnionRoomPlayerSprites(u8 *spriteIds);
+
 extern void BeginNormalPaletteFade(u32 palettes, s8 delay, u8 startY, u8 targetY, u16 color);
 extern bool8 UpdatePaletteFade(void);
-extern void DestroyUnionRoomPlayerObjects(void);
+
 extern void CreateTask_StartActivity(void);
 extern struct RfuGameDataCompat *GetHostRfuGameData(void);
 extern u8 *ConvertIntToDecimalStringN(u8 *dst, s32 value, u8 mode, u8 n);
@@ -5210,7 +5210,7 @@ extern s32 TradeBoardMenuHandler(u8 *state, u8 *mainWindowId, u8 *listMenuId, u8
 extern s32 IsRequestedTradeInPlayerParty(u32 type, u32 species);
 extern void CopyPlayerListToBuffer(struct WirelessLinkURoomTaskCompat *data);
 extern bool32 UR_PrintFieldMessage(const u8 *text);
-extern void TurnUnionRoomMemberByData(s16 arg0, s16 arg1, struct RfuPlayerListCompat *list);
+
 
 #define JOY_NEW(button) (gMain.newKeys & (button))
 #define PALETTE_FADE_ACTIVE ((gPaletteFade[7] & 0x80) != 0)

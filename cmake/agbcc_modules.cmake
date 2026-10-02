@@ -2004,7 +2004,12 @@ add_agbcc_module(POISON poison
 add_agbcc_module(SMOKESCREEN smokescreen)
 add_agbcc_module(UNION_ROOM_PLAYER_AVATAR union_room_player_avatar
     SYMBOL_SIZES
-        "IsPlayerStandingStill=32")
+        "IsPlayerStandingStill=32"
+        "WaitUnionRoomPlayerEnterExitMovement=108"
+        "AnimateUnionRoomPlayerDespawn=92"
+        "SetTilesAroundUnionRoomPlayersPassable=56"
+        "DespawnGroupLeaderAndMembers=32"
+        "UpdateUnionRoomGroupSprites=64")
 add_agbcc_module(MEVENT_NEWS mevent_news
     SYMBOL_SIZES
         "WonderNews_SetReward=88"
