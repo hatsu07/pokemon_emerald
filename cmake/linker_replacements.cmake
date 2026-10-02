@@ -1798,3 +1798,12 @@ replace_linker_text_placement(
     "${BERRY_NEW_PLACEMENT}"
     "Batch4589 berry C owner")
 # END MATCHING AGBCC BERRY BATCH4592
+
+# BEGIN MATCHING AGBCC INTRO_CREDITS_GRAPHICS BATCH4597
+string(CONCAT INTRO_CREDITS_GRAPHICS_NEW_PLACEMENT
+    "${C_BUILD_DIR}/intro_credits_graphics.o(.text);")
+replace_linker_text_placement(
+    intro_credits_graphics
+    "${INTRO_CREDITS_GRAPHICS_NEW_PLACEMENT}"
+    "Batch4596 intro credits graphics C owner")
+# END MATCHING AGBCC INTRO_CREDITS_GRAPHICS BATCH4597

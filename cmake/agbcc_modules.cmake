@@ -6310,3 +6310,28 @@ add_agbcc_module(BERRY berry
         "PlayerHasBerries=16"
         "ResetBerryTreeSparkleFlags=156")
 # END MATCHING AGBCC BERRY BATCH4592
+
+# BEGIN MATCHING AGBCC INTRO_CREDITS_GRAPHICS BATCH4597
+add_agbcc_module(INTRO_CREDITS_GRAPHICS intro_credits_graphics
+    SYMBOL_SIZES
+        "load_intro_part2_graphics=236"
+        "SetIntroPart2BgCnt=120"
+        "LoadCreditsSceneGraphics=480"
+        "SetCreditsSceneBgCnt=52"
+        "CreateBicycleAnimationTask=124"
+        "Task_BicycleBgAnimation=232"
+        "CycleSceneryPalette=236"
+        "SpriteCB_MovingScenery=108"
+        "CreateMovingScenerySprites=212"
+        "CreateIntroCreditsCloudSprites=28"
+        "CreateTreeSprites=28"
+        "CreateHouseSprites=28"
+        "nullsub_65=4"
+        "SpriteCB_Bicycle=112"
+        "intro_create_brendan_sprite=88"
+        "intro_create_may_sprite=88"
+        "nullsub_66=4"
+        "SpriteCB_FlygonRightHalf=96"
+        "intro_create_flygon_sprite=124"
+        "CreateIntroFlygonSprite=124")
+# END MATCHING AGBCC INTRO_CREDITS_GRAPHICS BATCH4597
