@@ -6363,3 +6363,39 @@ add_agbcc_module(TRAINER_POKEMON_SPRITES trainer_pokemon_sprites
         "CreateTrainerCardTrainerPicSprite=68"
         "PlayerGenderToFrontTrainerPicId_Debug=48")
 # END MATCHING AGBCC TRAINER_POKEMON_SPRITES BATCH4605
+
+# BEGIN MATCHING AGBCC BATTLE_RECORDS BATCH4612
+add_agbcc_module(BATTLE_RECORDS battle_records
+    SYMBOL_SIZES
+        "ClearLinkBattleRecord=48"
+        "ClearLinkBattleRecords=52"
+        "GetLinkBattleRecordTotalBattles=16"
+        "FindLinkBattleRecord=52"
+        "SortLinkBattleRecords=124"
+        "UpdateLinkBattleRecord=100"
+        "UpdateLinkBattleGameStats=60"
+        "UpdateLinkBattleRecords=136"
+        "ClearPlayerLinkBattleRecords=28"
+        "IncTrainerCardWins=40"
+        "IncTrainerCardLosses=40"
+        "UpdateTrainerCardWinsLosses=60"
+        "UpdatePlayerLinkBattleRecords=84"
+        "PrintLinkBattleWinsLossesDraws=132"
+        "PrintLinkBattleRecord=300"
+        "ShowLinkBattleRecords=204"
+        "RemoveRecordsWindow=28"
+        "Task_TrainerHillWaitForPaletteFade=48"
+        "Task_CloseTrainerHillRecordsOnButton=64"
+        "Task_BeginPaletteFade=56"
+        "Task_ExitTrainerHillRecords=68"
+        "RemoveTrainerHillRecordsWindow=44"
+        "ClearVramOamPlttRegs=312"
+        "ClearTasksAndGraphicalStructs=28"
+        "ResetBgCoordinates=88"
+        "SetDispcntReg=16"
+        "LoadTrainerHillRecordsWindowGfx=72"
+        "VblankCB_TrainerHillRecords=20"
+        "MainCB2_TrainerHillRecords=24"
+        "ShowTrainerHillRecords=24"
+        "CB2_ShowTrainerHillRecords=312")
+# END MATCHING AGBCC BATTLE_RECORDS BATCH4612
