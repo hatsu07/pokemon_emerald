@@ -6242,3 +6242,33 @@ add_agbcc_module(STRING_UTIL string_util
         "StringCopyN_Multibyte=64"
         "WriteColorChangeControlCode=60")
 # END MATCHING AGBCC STRING UTIL BATCH4576
+
+# BEGIN MATCHING AGBCC MENU HELPERS BATCH4582
+add_agbcc_module(MENU_HELPERS menu_helpers
+    SYMBOL_SIZES
+        "ResetVramOamAndBgCntRegs=112"
+        "ResetAllBgsCoordinates=88"
+        "SetVBlankHBlankCallbacksToNull=20"
+        "DisplayMessageAndContinueTask=164"
+        "RunTextPrintersRetIsActive=28"
+        "Task_ContinueTaskAfterMessagePrints=44"
+        "DoYesNoFuncWithChoice=44"
+        "CreateYesNoMenuWithCallbacks=100"
+        "Task_CallYesOrNoCallback=88"
+        "AdjustQuantityAccordingToDPadInput=156"
+        "GetLRKeysState=60"
+        "GetLRKeysPressedAndHeld=60"
+        "IsHoldingItemAllowed=52"
+        "itemid_80BF6D8_mail_related=48"
+        "MenuHelpers_IsLinkActive=36"
+        "IsActiveOverworldLinkBusy=28"
+        "MenuHelpers_ShouldWaitForLinkRecv=32"
+        "SetItemListPerPageCount=80"
+        "SetCursorWithinListBounds=60"
+        "SetCursorScrollWithinListBounds=144"
+        "LoadListMenuArrowsGfx=28"
+        "CreateSwapLineSprites=108"
+        "DestroySwapLineSprites=76"
+        "SetSwapLineSpritesInvisibility=76"
+        "UpdateSwapLineSpritesPos=140")
+# END MATCHING AGBCC MENU HELPERS BATCH4582

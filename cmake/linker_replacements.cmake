@@ -1780,3 +1780,12 @@ replace_linker_text_placement(
     "${STRING_UTIL_NEW_PLACEMENT}"
     "Batch4576 string util C owner")
 # END MATCHING AGBCC STRING UTIL BATCH4576
+
+# BEGIN MATCHING AGBCC MENU HELPERS BATCH4582
+string(CONCAT MENU_HELPERS_NEW_PLACEMENT
+    "${C_BUILD_DIR}/menu_helpers.o(.text);")
+replace_linker_text_placement(
+    menu_helpers
+    "${MENU_HELPERS_NEW_PLACEMENT}"
+    "Batch4582 menu helpers C owner")
+# END MATCHING AGBCC MENU HELPERS BATCH4582
