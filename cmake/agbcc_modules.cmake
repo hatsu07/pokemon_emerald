@@ -4254,6 +4254,12 @@ add_agbcc_module(UNION_ROOM_MYSTERY_GIFT union_room_mystery_gift
         "Task_CardOrNewsWithFriend=864"
         "MEvent_CreateTask_CardOrNewsOverWireless=76"
         "Task_CardOrNewsOverWireless=792")
+
+add_agbcc_module(UNION_ROOM_COMMON_RUNTIME union_room_common_runtime
+    SOURCE union_room
+    DEFINES UNION_ROOM_COMMON_RUNTIME
+    SYMBOL_SIZES
+        "ReadAsU16=12")
 # END MATCHING AGBCC UNION ROOM JOIN GROUP BATCH4507
 
 # BEGIN MATCHING AGBCC UNION ROOM ACTIVITY TRADE BATCH4514

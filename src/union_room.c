@@ -1,3 +1,88 @@
+#if defined(UNION_ROOM_COMMON_RUNTIME)
+/*
+ * Common Union Room entry/message helpers.
+ *
+ * This split-build section remains in the canonical union_room.c owner.
+ * The self-assignment in UnionRoomSpecial is required for the original
+ * agbcc register allocation and has been proven byte/relocation exact.
+ */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+struct WirelessLinkURoomCommonRuntime
+{
+    u8 filler00[0x10];
+    u16 unknown;
+    u16 unreadPlayerId;
+    u8 state;
+    u8 stateAfterPrint;
+    u8 textState;
+    u8 filler17[0x224 - 0x17];
+};
+
+typedef char AssertWirelessLinkURoomCommonRuntimeSize[
+    sizeof(struct WirelessLinkURoomCommonRuntime) == 0x224 ? 1 : -1];
+
+extern struct WirelessLinkURoomCommonRuntime *sUnionRoomActivityState;
+extern struct WirelessLinkURoomCommonRuntime *sUnionRoomWork3;
+extern u16 gSpecialVar_Result;
+extern u8 gStringVar4[];
+
+extern void ResetHostRfuGameData(void);
+extern u8 CreateTask(void (*func)(u8), u8 priority);
+extern void *AllocZeroed(u32 size);
+extern void ListMenuLoadStdPalAt(u16 palOffset, u8 palId);
+extern void StringExpandPlaceholders(u8 *dest, const u8 *src);
+extern void Task_RunUnionRoom(u8 taskId);
+
+void UnionRoomSpecial(void)
+{
+    struct WirelessLinkURoomCommonRuntime *uroom;
+
+    ResetHostRfuGameData();
+    CreateTask(Task_RunUnionRoom, 10);
+
+    sUnionRoomActivityState = sUnionRoomActivityState;
+
+    uroom = AllocZeroed(sizeof(*uroom));
+    sUnionRoomActivityState = uroom;
+    sUnionRoomWork3 = uroom;
+
+    uroom->state = 0;
+    uroom->textState = 0;
+    uroom->unknown = 0;
+    uroom->unreadPlayerId = 0;
+
+    gSpecialVar_Result = 0;
+    ListMenuLoadStdPalAt(0xD0, 1);
+}
+
+u16 ReadAsU16(const u8 *ptr)
+{
+    return (ptr[1] << 8) | ptr[0];
+}
+
+void ScheduleFieldMessageWithFollowupState(u32 nextState, const u8 *src)
+{
+    struct WirelessLinkURoomCommonRuntime *uroom = sUnionRoomActivityState;
+
+    uroom->state = 8;
+    uroom->stateAfterPrint = nextState;
+    if (src != gStringVar4)
+        StringExpandPlaceholders(gStringVar4, src);
+}
+
+void ScheduleFieldMessageAndExit(const u8 *src)
+{
+    struct WirelessLinkURoomCommonRuntime *uroom = sUnionRoomActivityState;
+
+    uroom->state = 26;
+    if (src != gStringVar4)
+        StringExpandPlaceholders(gStringVar4, src);
+}
+
+#else /* UNION_ROOM_COMMON_RUNTIME */
 #if defined(UNION_ROOM_MYSTERY_GIFT)
 /*
  * Wireless Mystery Gift flow.  The declarations below mirror the existing
@@ -7112,3 +7197,5 @@ void ViewURoomPartnerTrainerCard(u8 *unused, struct WirelessLink_URoomJP *data,
 #endif // UNION_ROOM_ACTIVITY_TRADE
 
 #endif /* UNION_ROOM_MYSTERY_GIFT */
+
+#endif /* UNION_ROOM_COMMON_RUNTIME */
