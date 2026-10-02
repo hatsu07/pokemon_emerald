@@ -4206,6 +4206,14 @@ add_agbcc_module(UNION_ROOM_PLAYER_LIST_BUFFER_COPY union_room_player_list_buffe
         "CopyPlayerListFromBuffer=24")
 # END MATCHING AGBCC UNION ROOM PLAYER LIST BUFFER COPY BATCH4459
 
+# BEGIN MATCHING AGBCC UNION ROOM TASK RUN BATCH4479
+add_agbcc_module(UNION_ROOM_TASK_RUN union_room_task_run
+    SOURCE union_room
+    DEFINES UNION_ROOM_TASK_RUN
+    SYMBOL_SIZES
+        "Task_RunUnionRoom=4528")
+# END MATCHING AGBCC UNION ROOM TASK RUN BATCH4479
+
 add_agbcc_module(UNION_ROOM_CONTACT_PACKET_TAIL union_room_contact_packet_tail
     SOURCE union_room
     DEFINES UNION_ROOM_CONTACT_PACKET_TAIL

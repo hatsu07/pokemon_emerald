@@ -628,7 +628,7 @@ string(REPLACE
 string(CONCAT UNION_ROOM_PARTNER_TRAINER_CARD_NEW_PLACEMENT
     "${ASM_BUILD_DIR}/union_room.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_player_list_buffer_copy.o(.text);\n"
-    "        ${ASM_BUILD_DIR}/union_room.o(.text.union_room_task);\n"
+    "        ${C_BUILD_DIR}/union_room_task_run.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_contact_packet_tail.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_init_helpers.o(.text);\n"
     "        ${C_BUILD_DIR}/union_room_player_search_helpers.o(.text);\n"

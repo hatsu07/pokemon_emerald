@@ -1133,6 +1133,1220 @@ void JoinGroup_EnableScriptContexts(void)
     EnableBothScriptContexts();
 }
 
+#elif defined(UNION_ROOM_TASK_RUN)
+#include "pokemon/pokemon_api_compat.h"
+
+typedef u32 bool32;
+typedef void (*TaskFuncCompat)(u8);
+
+#define FALSE 0
+#define TRUE 1
+#define NULL ((void *)0)
+
+#define MALE 0
+#define RFU_CHILD_MAX 4
+#define MAX_UNION_ROOM_LEADERS 8
+#define PARTY_SIZE 6
+#define LINK_GROUP_UNION_ROOM_RESUME 9
+
+#define PARTY_MENU_TYPE_UNION_ROOM_REGISTER 8
+#define PARTY_MENU_TYPE_UNION_ROOM_TRADE 9
+
+#define ACTIVITY_NONE 0
+#define ACTIVITY_BATTLE_SINGLE 1
+#define ACTIVITY_TRADE 4
+#define ACTIVITY_CHAT 5
+#define ACTIVITY_CARD 8
+#define ACTIVITY_ACCEPT 17
+#define ACTIVITY_DECLINE 18
+#define ACTIVITY_NPCTALK 19
+#define ACTIVITY_PLYRTALK 20
+#define IN_UNION_ROOM 0x40
+
+#define UR_INTERACT_ATTENDANT 9
+#define UR_INTERACT_START_MENU 11
+
+#define RFU_STATUS_FATAL_ERROR 1
+#define RFU_STATUS_CONNECTION_ERROR 2
+#define RFU_STATUS_CHILD_SEND_COMPLETE 3
+#define RFU_STATUS_NEW_CHILD_DETECTED 4
+
+#define LIST_NOTHING_CHOSEN (-1)
+#define LIST_CANCEL (-2)
+#define MENU_B_PRESSED (-1)
+
+#define TYPE_NORMAL 0
+#define NUMBER_OF_MON_TYPES 18
+#define SPECIES_NONE 0
+#define SPECIES_EGG 412
+#define STR_CONV_MODE_LEFT_ALIGN 0
+
+#define UR_TRADE_MATCH 0
+#define UR_TRADE_NOTYPE 1
+#define UR_TRADE_NOEGG 2
+
+#define SE_PC_LOGIN 2
+#define SE_SELECT 5
+#define SE_DING_DONG 73
+
+#define A_BUTTON 1
+#define B_BUTTON 2
+#define PALETTES_ALL 0xFFFFFFFF
+#define RGB_BLACK 0
+
+#define PLIST_NONE 0
+#define PLIST_NEW_PLAYER 1
+#define PLIST_RECENT_UPDATE 2
+#define PLIST_UNUSED 3
+#define PLIST_CONTACTED 4
+
+#define URTRADE_STATE_NONE 0
+#define URTRADE_STATE_REGISTERING 1
+#define URTRADE_STATE_OFFERING 2
+
+enum
+{
+    UR_STATE_INIT,
+    UR_STATE_INIT_OBJECTS,
+    UR_STATE_INIT_LINK,
+    UR_STATE_CHECK_SELECTING_MON,
+    UR_STATE_MAIN,
+    UR_STATE_DO_SOMETHING_PROMPT,
+    UR_STATE_HANDLE_DO_SOMETHING_PROMPT_INPUT,
+    UR_STATE_DO_SOMETHING_PROMPT_2,
+    UR_STATE_PRINT_MSG,
+    UR_STATE_HANDLE_ACTIVITY_REQUEST,
+    UR_STATE_DECLINE_ACTIVITY_REQUEST,
+    UR_STATE_PLAYER_CONTACTED_YOU,
+    UR_STATE_RECV_CONTACT_DATA,
+    UR_STATE_PRINT_START_ACTIVITY_MSG,
+    UR_STATE_START_ACTIVITY_LINK,
+    UR_STATE_START_ACTIVITY_WAIT_FOR_LINK,
+    UR_STATE_START_ACTIVITY_FREE_UROOM,
+    UR_STATE_START_ACTIVITY_FADE,
+    UR_STATE_START_ACTIVITY,
+    UR_STATE_RECV_JOIN_CHAT_REQUEST,
+    UR_STATE_TRY_ACCEPT_CHAT_REQUEST_DELAY,
+    UR_STATE_TRY_ACCEPT_CHAT_REQUEST,
+    UR_STATE_ACCEPT_CHAT_REQUEST,
+    UR_STATE_WAIT_FOR_START_MENU,
+    UR_STATE_INTERACT_WITH_PLAYER,
+    UR_STATE_TRY_COMMUNICATING,
+    UR_STATE_PRINT_AND_EXIT,
+    UR_STATE_SEND_ACTIVITY_REQUEST,
+    UR_STATE_TRAINER_APPEARS_BUSY,
+    UR_STATE_WAIT_FOR_RESPONSE_TO_REQUEST,
+    UR_STATE_CANCEL_ACTIVITY_LINK_ERROR,
+    UR_STATE_SEND_TRADE_REQUST,
+    UR_STATE_REQUEST_DECLINED,
+    UR_STATE_PRINT_CONTACT_MSG,
+    UR_STATE_HANDLE_CONTACT_DATA,
+    UR_STATE_RECV_ACTIVITY_REQUEST,
+    UR_STATE_CANCEL_REQUEST_PRINT_MSG,
+    UR_STATE_CANCEL_REQUEST_RESTART_LINK,
+    UR_STATE_COMMUNICATING_WAIT_FOR_DATA,
+    UR_STATE_WAIT_FOR_CONTACT_DATA,
+    UR_STATE_PRINT_CARD_INFO,
+    UR_STATE_WAIT_FINISH_READING_CARD,
+    UR_STATE_INTERACT_WITH_ATTENDANT,
+    UR_STATE_REGISTER_PROMPT,
+    UR_STATE_CANCEL_REGISTRATION_PROMPT,
+    UR_STATE_CHECK_TRADING_BOARD,
+    UR_STATE_TRADING_BOARD_LOAD,
+    UR_STATE_REGISTER_PROMPT_HANDLE_INPUT,
+    UR_STATE_TRADING_BOARD_HANDLE_INPUT,
+    UR_STATE_TRADE_PROMPT,
+    UR_STATE_TRADE_SELECT_MON,
+    UR_STATE_TRADE_OFFER_MON,
+    UR_STATE_REGISTER_REQUEST_TYPE,
+    UR_STATE_REGISTER_SELECT_MON_FADE,
+    UR_STATE_REGISTER_SELECT_MON,
+    UR_STATE_REGISTER_COMPLETE,
+    UR_STATE_CANCEL_REGISTRATION,
+};
+
+struct RfuGameCompatibilityDataCompat
+{
+    u16 flags;
+    u8 playerTrainerId[2];
+};
+
+struct __attribute__((packed, aligned(2))) RfuGameDataCompat
+{
+    struct RfuGameCompatibilityDataCompat compatibility;
+    u8 partnerInfo[4];
+    u16 tradeSpecies:10;
+    u16 tradeType:6;
+    u8 activity:7;
+    u8 startedActivity:1;
+    u8 playerGender:1;
+    u8 tradeLevel:7;
+    u8 filler;
+};
+
+struct RfuPlayerDataCompat
+{
+    struct RfuGameDataCompat data;
+    u8 pad0E[2];
+    u8 name[8];
+};
+
+struct RfuPlayerCompat
+{
+    struct RfuPlayerDataCompat rfu;
+    u16 timeoutCounter;
+    u8 flags;
+    u8 newPlayerCountdown;
+    u8 unused;
+    u8 pad1D[3];
+};
+
+struct RfuPlayerListCompat
+{
+    struct RfuPlayerCompat players[8];
+};
+
+struct RfuIncomingPlayerCompat
+{
+    struct RfuPlayerDataCompat rfu;
+    u8 active;
+    u8 pad19[3];
+};
+
+struct RfuIncomingPlayerListCompat
+{
+    struct RfuIncomingPlayerCompat players[4];
+};
+
+struct UnionRoomObjectCompat
+{
+    u8 state;
+    u8 gfxId;
+    s8 animState;
+    u8 schedAnim;
+};
+
+struct WirelessLinkURoomTaskCompat
+{
+    struct RfuPlayerListCompat *playerList;
+    struct RfuIncomingPlayerListCompat *incomingChildList;
+    struct RfuPlayerListCompat *spawnPlayer;
+    struct RfuIncomingPlayerListCompat *incomingParentList;
+    u16 unknown;
+    u16 unreadPlayerId;
+    u8 state;
+    u8 stateAfterPrint;
+    u8 textState;
+    u8 filler17[4];
+    u8 topListMenuWindowId;
+    u8 topListMenuId;
+    u8 tradeBoardMainWindowId;
+    u8 tradeBoardHeaderWindowId;
+    u8 unused1;
+    u8 searchTaskId;
+    u8 spriteIds[40];
+    u8 unused2;
+    u8 tradeBoardListMenuId;
+    u8 pad4B;
+    u16 playerSendBuffer[6];
+    u8 pad58[0x28];
+    u16 partnerYesNoResponse;
+    u16 recvActivityRequest[3];
+    struct UnionRoomObjectCompat objects[8];
+};
+
+struct UnionRoomTradeCompat
+{
+    u16 state;
+    u16 type;
+    u32 playerPersonality;
+    u8 offerPlayerId;
+    u8 pad09;
+    u16 playerSpecies;
+    u16 playerLevel;
+    u16 species;
+    u16 level;
+    u16 pad12;
+    u32 personality;
+};
+
+struct TaskCompat
+{
+    TaskFuncCompat func;
+    u8 isActive;
+    u8 prev;
+    u8 next;
+    u8 priority;
+    s16 data[16];
+};
+
+struct TaskDataStrideCompat
+{
+    s16 data[16];
+    u8 nextTaskHeader[8];
+};
+
+struct SaveBlock2NameCompat
+{
+    u8 playerName[8];
+};
+
+struct LinkPlayerCompat
+{
+    u16 version;
+    u16 field2;
+    u32 trainerId;
+    u8 name[8];
+    u8 progressFlags;
+    u8 neverRead;
+    u8 progressFlagsCopy;
+    u8 gender;
+    u32 linkType;
+    u16 id;
+    u16 language;
+};
+
+struct LinkPlayerDataAnchorCompat
+{
+    u8 filler[0x20];
+    u16 player1TrainerId;
+};
+
+typedef char AssertRfuGameDataCompatSize[sizeof(struct RfuGameDataCompat) == 14 ? 1 : -1];
+typedef char AssertRfuPlayerDataCompatSize[sizeof(struct RfuPlayerDataCompat) == 24 ? 1 : -1];
+typedef char AssertRfuPlayerCompatSize[sizeof(struct RfuPlayerCompat) == 32 ? 1 : -1];
+typedef char AssertTaskCompatSize[sizeof(struct TaskCompat) == 40 ? 1 : -1];
+typedef char AssertTaskDataStrideCompatSize[sizeof(struct TaskDataStrideCompat) == 40 ? 1 : -1];
+typedef char AssertLinkPlayerCompatSize[sizeof(struct LinkPlayerCompat) == 0x1C ? 1 : -1];
+typedef char AssertWirelessStatePrefixSize[sizeof(struct WirelessLinkURoomTaskCompat) == 0xA8 ? 1 : -1];
+
+extern struct TaskDataStrideCompat sTaskWork1[];
+extern struct WirelessLinkURoomTaskCompat *sUnionRoomActivityState;
+extern struct UnionRoomTradeCompat sUnionRoomPlayerList;
+extern u8 sUnionRoomMainState;
+extern u8 sUnionRoomMainStatePadding;
+
+extern u16 gSpecialVar_Result;
+extern struct SaveBlock2NameCompat *gSaveBlock2Ptr;
+struct MainCompat
+{
+    u8 filler[0x2E];
+    u16 newKeys;
+};
+
+extern struct MainCompat gMain;
+extern u8 gPaletteFade[];
+extern u8 sLinkWork37;
+extern u8 gBlockSendBuffer[];
+extern struct LinkPlayerCompat gLinkPlayers[];
+extern u8 gLinkPlayers_Player0Name[];
+extern u8 gLinkPlayers_LinkPlayerData[];
+extern struct RfuGameCompatibilityDataCompat gRfuPartnerCompatibilityData;
+extern u16 gUnionRoomOfferedSpecies;
+extern u8 gUnionRoomRequestedMonType;
+extern void (*gFieldCallback)(void);
+
+extern u8 gStringVar1[];
+extern u8 gStringVar2[];
+extern u8 gStringVar4[];
+extern const u8 gSpeciesNames[][6];
+extern const u8 gTypeNames[18][5];
+
+extern const u8 sText_RegistrationCanceled[];
+extern const u8 sText_ChooseRequestedMonType[];
+extern const u8 sText_TradeCanceled[];
+extern const u8 sText_TrainerAppearsBusy[];
+extern const u8 *const sHiDoSomethingTexts[][2];
+extern const u8 *const sIfYouWantToDoSomethingTexts[2];
+extern const u8 sText_NeedTwoMonsOfLevel30OrLower1[];
+extern const u8 sText_TrainerBattleBusy[];
+extern const u8 *const sText_WaitOrShowCardTexts[2][4];
+extern const u8 sLinkDroppedTexts[];
+extern const u8 *const sAwaitingResponseTexts[2];
+extern const u8 *const sDeclineChatTexts[2];
+extern const u8 *const sChatDeclinedTexts[2];
+extern const u8 *const sPlayerContactedYouTexts[2];
+extern const u8 sText_ChatEnded[];
+extern const u8 sText_NeedTwoMonsOfLevel30OrLower2[];
+extern const u8 sText_CancelRegistrationOfEgg[];
+extern const u8 sText_CancelRegistrationOfMon[];
+extern const u8 sText_RegisterMonAtTradingBoard[];
+extern const u8 sText_WhichMonWillYouOffer[];
+extern const u8 sText_TradingBoardInfo[];
+extern const u8 sText_RegistrationCompleted[];
+extern const u8 sText_RegistrationCanceled2[];
+extern const u8 sText_XCheckedTradingBoard[];
+extern const u8 sText_AskTrainerToMakeTrade[];
+extern const u8 sText_DontHaveTypeTrainerWants[];
+extern const u8 sText_DontHaveEggTrainerWants[];
+extern const u8 *const sCommunicatingWaitTexts[3];
+
+extern const u8 sWindowTemplate_InviteToActivity[];
+extern const u8 sListMenuTemplate_InviteToActivity[];
+extern const u8 sWindowTemplate_RegisterForTrade[];
+extern const u8 sListMenuTemplate_RegisterForTrade[];
+extern const u8 sWindowTemplate_TradingBoardRequestType[];
+extern const u8 sMenuTemplate_TradingBoardRequestType[];
+extern const u8 sWindowTemplate_TradingBoardMain[];
+extern const u8 sTradeBoardListMenuTemplate[];
+
+extern void *AllocZeroed(u32 size);
+extern void Free(void *ptr);
+extern void *memcpy(void *dst, const void *src, unsigned long size);
+extern void *memset(void *dst, int value, unsigned long size);
+
+extern void ClearRfuPlayerList(struct RfuPlayerCompat *players, u8 count);
+extern u8 CreateTask_SearchForChildOrParent(struct RfuIncomingPlayerListCompat *parentList, struct RfuIncomingPlayerListCompat *childList, u32 linkGroup);
+extern void InitUnionRoomPlayerAnimationStates(struct UnionRoomObjectCompat *objects);
+extern void SetTilesAroundUnionRoomPlayersPassable(void);
+extern void CreateUnionRoomPlayerSprites(u8 *spriteIds, s32 leaderId);
+extern void SetHostRfuGameData(u32 activity, u32 partnerInfo, bool32 param2);
+extern void SetTradeBoardRegisteredMonInfo(u16 type, u16 species, u16 level);
+extern void SetWirelessCommType1(void);
+extern void OpenLink(void);
+extern void InitializeRfuLinkManager_EnterUnionRoom(void);
+extern void ClearIncomingPlayerList(struct RfuIncomingPlayerListCompat *list, u8 count);
+extern u8 GetPartyMenuType(void);
+extern u8 GetCursorSelectionMonId(void);
+extern void UpdateGameData_SetActivity(u32 activity, u32 partnerInfo, u32 startedActivity);
+extern void ResetUnionRoomTrade(struct UnionRoomTradeCompat *trade);
+extern void ScheduleFieldMessageAndExit(const u8 *text);
+extern u32 RegisterTradeMonAndGetIsEgg(u32 monId, struct UnionRoomTradeCompat *trade);
+extern void ScheduleFieldMessageWithFollowupState(u8 state, const u8 *text);
+extern void CopyPlayerListFromBuffer(struct WirelessLinkURoomTaskCompat *data);
+extern void RegisterTradeMon(u32 monId, struct UnionRoomTradeCompat *trade);
+extern void PlaySE(u16 songNum);
+extern u8 *StringCopy(u8 *dst, const u8 *src);
+extern bool8 ScriptContext2_IsEnabled(void);
+extern bool32 TryInteractWithUnionRoomMember(struct RfuPlayerListCompat *list, s16 *arg1, s16 *arg2, u8 *spriteIds);
+extern void StartScriptInteraction(void);
+extern bool32 IsPlayerFacingTradingBoard(void);
+extern u8 HandlePlayerListUpdate(void);
+extern void ForceUnionRoomGroupUpdate(struct WirelessLinkURoomTaskCompat *data);
+extern u8 GetActivePartnersInfo(struct WirelessLinkURoomTaskCompat *data);
+extern void UpdateUnionRoomGroupSpritesAfterDelay(struct WirelessLinkURoomTaskCompat *data);
+extern bool8 FuncIsActiveTask(TaskFuncCompat func);
+extern void Task_ShowStartMenu(u8 taskId);
+extern bool32 UR_RunTextPrinters(void);
+extern s32 GetUnionRoomPlayerGender(s32 playerIdx, struct RfuPlayerListCompat *list);
+extern s32 UnionRoomGetPlayerInteractionResponse(struct RfuPlayerListCompat *list, bool8 overrideGender, u8 playerIdx, u32 playerGender);
+extern void TryConnectToUnionRoomParent(const u8 *name, struct RfuGameDataCompat *data, u8 activity);
+extern u8 RfuGetStatus(void);
+extern void HandleCancelActivity(u32 setData);
+extern bool32 IsUnionRoomListenTaskActive(void);
+extern void CreateTrainerCardInBuffer(void *buffer, bool32 isWireless);
+extern u8 CreateTask(TaskFuncCompat func, u8 priority);
+extern void Task_ExchangeCards(u8 taskId);
+extern u32 HasMetUnionRoomPlayerTrainer(struct RfuPlayerCompat *player);
+extern s32 HandleUnionRoomListMenu(u8 *state, u8 *windowId, u8 *listMenuId, const void *windowTemplate, const void *listMenuTemplate);
+extern void Rfu_SendPacket(u16 *buffer);
+extern u32 HasAtLeastTwoMonsOfLevel30OrLower(void);
+extern bool32 PollPartnerYesNoResponse(struct WirelessLinkURoomTaskCompat *data);
+extern u32 GetResponseIdx_InviteToURoomActivity(s32 activity);
+extern bool8 PrintOnTextbox(u8 *state, const u8 *text);
+extern void SetCloseLinkCallback(void);
+extern void ViewURoomPartnerTrainerCard(u8 *dst, void *data, bool8 isParent);
+extern void GetURoomActivityRejectMsg(u8 *dst, s32 activity, u32 gender);
+extern void SetLinkStandbyCallback(void);
+extern bool8 IsLinkTaskFinished(void);
+extern u8 GetMultiplayerId(void);
+extern bool32 PlayerHasMetTrainerBefore(u16 trainerId, const u8 *name);
+extern u8 *StringExpandPlaceholders(u8 *dst, const u8 *src);
+extern s8 UnionRoomHandleYesNo(u8 *state, bool32 noDraw);
+extern void CopyBgTilemapBufferToVram(u8 bg);
+extern u32 RfuHasErrored(void);
+extern void StopUnionRoomLinkManager(void);
+extern void ReceiveUnionRoomActivityPacket(void *data);
+extern bool32 HandleContactFromOtherPlayer(void *data);
+extern void Rfu_DisconnectPlayerById(u32 playerId);
+extern u8 GetLinkPlayerInfoFlags(s32 playerId);
+extern void GetYouDeclinedTheOfferMessage(u8 *dst, u32 activity);
+extern void GetURoomActivityStartMsg(u8 *dst, u8 activity);
+extern void DestroyTask(u8 taskId);
+extern void DestroyUnionRoomPlayerSprites(u8 *spriteIds);
+extern void BeginNormalPaletteFade(u32 palettes, s8 delay, u8 startY, u8 targetY, u16 color);
+extern bool8 UpdatePaletteFade(void);
+extern void DestroyUnionRoomPlayerObjects(void);
+extern void CreateTask_StartActivity(void);
+extern struct RfuGameDataCompat *GetHostRfuGameData(void);
+extern u8 *ConvertIntToDecimalStringN(u8 *dst, s32 value, u8 mode, u8 n);
+extern void FieldCB_ContinueScriptUnionRoom(void);
+extern void CB2_ReturnToField(void);
+extern void ChooseMonForTradingBoard(u8 partyMenuType, void (*callback)(void));
+extern void UR_ClearBg0(void);
+extern s32 TradeBoardMenuHandler(u8 *state, u8 *mainWindowId, u8 *listMenuId, u8 *headerWindowId, const void *windowTemplate, const void *listMenuTemplate, struct RfuPlayerListCompat *list);
+extern s32 IsRequestedTradeInPlayerParty(u32 type, u32 species);
+extern void CopyPlayerListToBuffer(struct WirelessLinkURoomTaskCompat *data);
+extern bool32 UR_PrintFieldMessage(const u8 *text);
+extern void TurnUnionRoomMemberByData(s16 arg0, s16 arg1, struct RfuPlayerListCompat *list);
+
+#define JOY_NEW(button) (gMain.newKeys & (button))
+#define PALETTE_FADE_ACTIVE ((gPaletteFade[7] & 0x80) != 0)
+void Task_RunUnionRoom(u8 taskId)
+{
+    u32 id = 0;
+    s32 input = 0;
+    s32 playerGender = MALE;
+    struct WirelessLinkURoomTaskCompat *uroom = sUnionRoomActivityState;
+    s16 *taskData = sTaskWork1[taskId].data;
+
+    switch (uroom->state)
+    {
+    case UR_STATE_INIT:
+        uroom->incomingChildList = AllocZeroed(RFU_CHILD_MAX * sizeof(struct RfuIncomingPlayerCompat));
+        uroom->incomingParentList = AllocZeroed(RFU_CHILD_MAX * sizeof(struct RfuIncomingPlayerCompat));
+        uroom->playerList = AllocZeroed(MAX_UNION_ROOM_LEADERS * sizeof(struct RfuPlayerCompat));
+        uroom->spawnPlayer = AllocZeroed(sizeof(struct RfuPlayerCompat));
+        ClearRfuPlayerList(uroom->playerList->players, MAX_UNION_ROOM_LEADERS);
+        sUnionRoomMainState = IN_UNION_ROOM;
+        uroom->searchTaskId = CreateTask_SearchForChildOrParent(uroom->incomingParentList, uroom->incomingChildList, LINK_GROUP_UNION_ROOM_RESUME);
+        InitUnionRoomPlayerAnimationStates(uroom->objects);
+        SetTilesAroundUnionRoomPlayersPassable();
+        uroom->state = UR_STATE_INIT_OBJECTS;
+        break;
+    case UR_STATE_INIT_OBJECTS:
+        CreateUnionRoomPlayerSprites(uroom->spriteIds, taskData[0]);
+        if (++taskData[0] == MAX_UNION_ROOM_LEADERS)
+            uroom->state = UR_STATE_INIT_LINK;
+        break;
+    case UR_STATE_INIT_LINK:
+        SetHostRfuGameData(IN_UNION_ROOM, 0, FALSE);
+        SetTradeBoardRegisteredMonInfo(sUnionRoomPlayerList.type, sUnionRoomPlayerList.playerSpecies, sUnionRoomPlayerList.playerLevel);
+        SetWirelessCommType1();
+        OpenLink();
+        InitializeRfuLinkManager_EnterUnionRoom();
+        ClearRfuPlayerList(&uroom->spawnPlayer->players[0], 1);
+        ClearIncomingPlayerList(uroom->incomingChildList, RFU_CHILD_MAX);
+        ClearIncomingPlayerList(uroom->incomingParentList, RFU_CHILD_MAX);
+        gSpecialVar_Result = 0;
+        uroom->state = UR_STATE_CHECK_SELECTING_MON;
+        break;
+    case UR_STATE_CHECK_SELECTING_MON:
+        if ((GetPartyMenuType() == PARTY_MENU_TYPE_UNION_ROOM_REGISTER
+          || GetPartyMenuType() == PARTY_MENU_TYPE_UNION_ROOM_TRADE)
+           && sUnionRoomPlayerList.state != URTRADE_STATE_NONE)
+        {
+            id = GetCursorSelectionMonId();
+            switch (sUnionRoomPlayerList.state)
+            {
+            case URTRADE_STATE_REGISTERING:
+                UpdateGameData_SetActivity(ACTIVITY_PLYRTALK | IN_UNION_ROOM, 0, TRUE);
+                if (id >= PARTY_SIZE)
+                {
+                    ResetUnionRoomTrade(&sUnionRoomPlayerList);
+                    SetTradeBoardRegisteredMonInfo(TYPE_NORMAL, SPECIES_NONE, 0);
+                    ScheduleFieldMessageAndExit(sText_RegistrationCanceled);
+                }
+                else if (!RegisterTradeMonAndGetIsEgg(GetCursorSelectionMonId(), &sUnionRoomPlayerList))
+                {
+                    ScheduleFieldMessageWithFollowupState(UR_STATE_REGISTER_REQUEST_TYPE, sText_ChooseRequestedMonType);
+                }
+                else
+                {
+                    uroom->state = UR_STATE_REGISTER_COMPLETE;
+                }
+                break;
+            case URTRADE_STATE_OFFERING:
+                CopyPlayerListFromBuffer(uroom);
+                taskData[1] = sUnionRoomPlayerList.offerPlayerId;
+                if (id >= PARTY_SIZE)
+                {
+                    ScheduleFieldMessageAndExit(sText_TradeCanceled);
+                }
+                else
+                {
+                    UpdateGameData_SetActivity(ACTIVITY_PLYRTALK | IN_UNION_ROOM, 0, TRUE);
+                    sUnionRoomMainState = ACTIVITY_TRADE | IN_UNION_ROOM;
+                    RegisterTradeMon(GetCursorSelectionMonId(), &sUnionRoomPlayerList);
+                    uroom->state = UR_STATE_TRADE_OFFER_MON;
+                }
+                break;
+            }
+            sUnionRoomPlayerList.state = URTRADE_STATE_NONE;
+        }
+        else
+        {
+            uroom->state = UR_STATE_MAIN;
+        }
+        break;
+    case UR_STATE_MAIN:
+        if (gSpecialVar_Result != 0)
+        {
+            if (gSpecialVar_Result == UR_INTERACT_ATTENDANT)
+            {
+                UpdateGameData_SetActivity(ACTIVITY_PLYRTALK | IN_UNION_ROOM, 0, TRUE);
+                PlaySE(SE_PC_LOGIN);
+                StringCopy(gStringVar1, gSaveBlock2Ptr->playerName);
+                uroom->state = UR_STATE_INTERACT_WITH_ATTENDANT;
+                gSpecialVar_Result = 0;
+            }
+            else if (gSpecialVar_Result == UR_INTERACT_START_MENU)
+            {
+                UpdateGameData_SetActivity(ACTIVITY_PLYRTALK | IN_UNION_ROOM, 0, TRUE);
+                uroom->state = UR_STATE_WAIT_FOR_START_MENU;
+                gSpecialVar_Result = 0;
+            }
+            else
+            {
+                taskData[0] = 0;
+                taskData[1] = gSpecialVar_Result - 1;
+                uroom->state = UR_STATE_INTERACT_WITH_PLAYER;
+                gSpecialVar_Result = 0;
+            }
+        }
+        else if (ScriptContext2_IsEnabled() != TRUE)
+        {
+            if (JOY_NEW(A_BUTTON))
+            {
+                if (TryInteractWithUnionRoomMember(uroom->playerList, &taskData[0], &taskData[1], uroom->spriteIds))
+                {
+                    PlaySE(SE_SELECT);
+                    StartScriptInteraction();
+                    uroom->state = UR_STATE_INTERACT_WITH_PLAYER;
+                    break;
+                }
+                else if (IsPlayerFacingTradingBoard())
+                {
+                    UpdateGameData_SetActivity(ACTIVITY_PLYRTALK | IN_UNION_ROOM, 0, TRUE);
+                    PlaySE(SE_PC_LOGIN);
+                    StartScriptInteraction();
+                    StringCopy(gStringVar1, gSaveBlock2Ptr->playerName);
+                    uroom->state = UR_STATE_CHECK_TRADING_BOARD;
+                    break;
+                }
+            }
+
+            switch (HandlePlayerListUpdate())
+            {
+            case PLIST_NEW_PLAYER:
+                PlaySE(SE_PC_LOGIN);
+            case PLIST_RECENT_UPDATE:
+                ForceUnionRoomGroupUpdate(uroom);
+                break;
+            case PLIST_CONTACTED:
+                uroom->state = UR_STATE_PLAYER_CONTACTED_YOU;
+                StartScriptInteraction();
+                SetTradeBoardRegisteredMonInfo(TYPE_NORMAL, SPECIES_NONE, 0);
+                UpdateGameData_SetActivity(ACTIVITY_NPCTALK | IN_UNION_ROOM, GetActivePartnersInfo(uroom), FALSE);
+                break;
+            }
+            UpdateUnionRoomGroupSpritesAfterDelay(uroom);
+        }
+        break;
+    case UR_STATE_WAIT_FOR_START_MENU:
+        if (!FuncIsActiveTask(Task_ShowStartMenu))
+        {
+            UpdateGameData_SetActivity(ACTIVITY_NONE | IN_UNION_ROOM, 0, FALSE);
+            uroom->state = UR_STATE_MAIN;
+        }
+        break;
+    case UR_STATE_INTERACT_WITH_PLAYER:
+        UR_RunTextPrinters();
+        playerGender = GetUnionRoomPlayerGender(taskData[1], uroom->playerList);
+        UpdateGameData_SetActivity(ACTIVITY_PLYRTALK | IN_UNION_ROOM, 0, TRUE);
+        switch (UnionRoomGetPlayerInteractionResponse(uroom->playerList, taskData[0], taskData[1], playerGender))
+        {
+        case 0:
+            uroom->state = UR_STATE_PRINT_AND_EXIT;
+            break;
+        case 1:
+            TryConnectToUnionRoomParent(uroom->playerList->players[taskData[1]].rfu.name, &uroom->playerList->players[taskData[1]].rfu.data, sUnionRoomMainState);
+            uroom->unreadPlayerId = id;
+            uroom->state = UR_STATE_TRY_COMMUNICATING;
+            break;
+        case 2:
+            ScheduleFieldMessageWithFollowupState(UR_STATE_RECV_JOIN_CHAT_REQUEST, gStringVar4);
+            break;
+        }
+        break;
+    case UR_STATE_TRY_COMMUNICATING:
+        UR_RunTextPrinters();
+        switch (RfuGetStatus())
+        {
+        case RFU_STATUS_NEW_CHILD_DETECTED:
+            HandleCancelActivity(TRUE);
+            uroom->state = UR_STATE_MAIN;
+            break;
+        case RFU_STATUS_FATAL_ERROR:
+        case RFU_STATUS_CONNECTION_ERROR:
+            if (IsUnionRoomListenTaskActive() == TRUE)
+                ScheduleFieldMessageAndExit(sText_TrainerAppearsBusy);
+            else
+                ScheduleFieldMessageWithFollowupState(UR_STATE_CANCEL_ACTIVITY_LINK_ERROR, sText_TrainerAppearsBusy);
+
+            sUnionRoomMainState = IN_UNION_ROOM;
+            break;
+        }
+
+        if (sLinkWork37)
+        {
+            CreateTrainerCardInBuffer(gBlockSendBuffer, TRUE);
+            CreateTask(Task_ExchangeCards, 5);
+            uroom->state = UR_STATE_COMMUNICATING_WAIT_FOR_DATA;
+        }
+        break;
+    case UR_STATE_COMMUNICATING_WAIT_FOR_DATA:
+        if (!FuncIsActiveTask(Task_ExchangeCards))
+        {
+            if (sUnionRoomMainState == (ACTIVITY_TRADE | IN_UNION_ROOM))
+                ScheduleFieldMessageWithFollowupState(UR_STATE_SEND_TRADE_REQUST, (sLinkDroppedTexts + 0x64));
+            else
+                uroom->state = UR_STATE_DO_SOMETHING_PROMPT;
+        }
+        break;
+    case UR_STATE_CANCEL_ACTIVITY_LINK_ERROR:
+        if (!sLinkWork37)
+        {
+            HandleCancelActivity(FALSE);
+            TurnUnionRoomMemberByData(taskData[0], taskData[1], uroom->playerList);
+            uroom->state = UR_STATE_INIT_LINK;
+        }
+        break;
+    case UR_STATE_DO_SOMETHING_PROMPT:
+        id = HasMetUnionRoomPlayerTrainer(&uroom->playerList->players[taskData[1]]);
+        playerGender = GetUnionRoomPlayerGender(taskData[1], uroom->playerList);
+        ScheduleFieldMessageWithFollowupState(UR_STATE_HANDLE_DO_SOMETHING_PROMPT_INPUT, sHiDoSomethingTexts[id][playerGender]);
+        break;
+    case UR_STATE_HANDLE_DO_SOMETHING_PROMPT_INPUT:
+        input = HandleUnionRoomListMenu(&uroom->textState,
+                                                  &uroom->topListMenuWindowId,
+                                                  &uroom->topListMenuId,
+                                                  &sWindowTemplate_InviteToActivity,
+                                                  &sListMenuTemplate_InviteToActivity);
+        if (input != LIST_NOTHING_CHOSEN)
+        {
+            if (!sLinkWork37)
+            {
+                uroom->state = UR_STATE_TRAINER_APPEARS_BUSY;
+            }
+            else
+            {
+                uroom->partnerYesNoResponse = 0;
+                playerGender = GetUnionRoomPlayerGender(taskData[1], uroom->playerList);
+                if (input == LIST_CANCEL || input == IN_UNION_ROOM)
+                {
+                    uroom->playerSendBuffer[0] = IN_UNION_ROOM;
+                    Rfu_SendPacket(uroom->playerSendBuffer);
+                    StringCopy(gStringVar4, sIfYouWantToDoSomethingTexts[gLinkPlayers[0].gender]);
+                    uroom->state = UR_STATE_REQUEST_DECLINED;
+                }
+                else
+                {
+                    sUnionRoomMainState = input;
+                    sUnionRoomMainStatePadding = (u32)input >> 8;
+                    if (sUnionRoomMainState == (ACTIVITY_BATTLE_SINGLE | IN_UNION_ROOM) && !HasAtLeastTwoMonsOfLevel30OrLower())
+                    {
+                        ScheduleFieldMessageWithFollowupState(UR_STATE_DO_SOMETHING_PROMPT, sText_NeedTwoMonsOfLevel30OrLower1);
+                    }
+                    else
+                    {
+                        uroom->playerSendBuffer[0] = sUnionRoomMainState | IN_UNION_ROOM;
+                        Rfu_SendPacket(uroom->playerSendBuffer);
+                        uroom->state = UR_STATE_SEND_ACTIVITY_REQUEST;
+                    }
+                }
+            }
+        }
+        break;
+    case UR_STATE_TRAINER_APPEARS_BUSY:
+        StringCopy(gStringVar4, sText_TrainerBattleBusy);
+        uroom->state = UR_STATE_CANCEL_REQUEST_PRINT_MSG;
+        break;
+    case UR_STATE_SEND_ACTIVITY_REQUEST:
+        PollPartnerYesNoResponse(uroom);
+        playerGender = GetUnionRoomPlayerGender(taskData[1], uroom->playerList);
+        id = GetResponseIdx_InviteToURoomActivity(uroom->playerSendBuffer[0] & 0x3F);
+        if (PrintOnTextbox(&uroom->textState, sText_WaitOrShowCardTexts[playerGender][id]))
+        {
+            taskData[3] = 0;
+            uroom->state = UR_STATE_WAIT_FOR_RESPONSE_TO_REQUEST;
+        }
+        break;
+    case UR_STATE_REQUEST_DECLINED:
+        SetCloseLinkCallback();
+        uroom->state = UR_STATE_CANCEL_REQUEST_PRINT_MSG;
+        break;
+    case UR_STATE_SEND_TRADE_REQUST:
+        uroom->playerSendBuffer[0] = ACTIVITY_TRADE | IN_UNION_ROOM;
+        uroom->playerSendBuffer[1] = sUnionRoomPlayerList.species;
+        uroom->playerSendBuffer[2] = sUnionRoomPlayerList.level;
+        Rfu_SendPacket(uroom->playerSendBuffer);
+        uroom->state = UR_STATE_WAIT_FOR_RESPONSE_TO_REQUEST;
+        break;
+    case UR_STATE_WAIT_FOR_RESPONSE_TO_REQUEST:
+        if (!sLinkWork37)
+        {
+            StringCopy(gStringVar4, sText_TrainerBattleBusy);
+            uroom->state = UR_STATE_TRAINER_APPEARS_BUSY;
+        }
+        else
+        {
+            PollPartnerYesNoResponse(uroom);
+            if (uroom->partnerYesNoResponse == (ACTIVITY_ACCEPT | IN_UNION_ROOM))
+            {
+                if (sUnionRoomMainState == ACTIVITY_CARD)
+                {
+                    ViewURoomPartnerTrainerCard(gStringVar4, uroom, FALSE);
+                    uroom->state = UR_STATE_PRINT_CARD_INFO;
+                }
+                else
+                {
+                    uroom->state = UR_STATE_PRINT_START_ACTIVITY_MSG;
+                }
+            }
+            else if (uroom->partnerYesNoResponse == (ACTIVITY_DECLINE | IN_UNION_ROOM))
+            {
+                uroom->state = UR_STATE_REQUEST_DECLINED;
+                GetURoomActivityRejectMsg(gStringVar4, sUnionRoomMainState | IN_UNION_ROOM, gLinkPlayers[0].gender);
+                sUnionRoomMainState = ACTIVITY_NONE;
+            }
+        }
+        break;
+    case UR_STATE_DO_SOMETHING_PROMPT_2:
+        id = HasMetUnionRoomPlayerTrainer(&uroom->playerList->players[taskData[1]]);
+        playerGender = GetUnionRoomPlayerGender(taskData[1], uroom->playerList);
+        ScheduleFieldMessageWithFollowupState(UR_STATE_HANDLE_DO_SOMETHING_PROMPT_INPUT, sHiDoSomethingTexts[id][playerGender]);
+        break;
+    case UR_STATE_PRINT_CARD_INFO:
+        if (PrintOnTextbox(&uroom->textState, gStringVar4))
+        {
+            uroom->state = UR_STATE_WAIT_FINISH_READING_CARD;
+            SetLinkStandbyCallback();
+            uroom->partnerYesNoResponse = 0;
+            uroom->recvActivityRequest[0] = 0;
+        }
+        break;
+    case UR_STATE_WAIT_FINISH_READING_CARD:
+        if (IsLinkTaskFinished())
+        {
+            if (GetMultiplayerId() == 0)
+            {
+                StringCopy(gStringVar1, gLinkPlayers_Player0Name + (GetMultiplayerId() ^ 1) * sizeof(struct LinkPlayerCompat));
+                id = PlayerHasMetTrainerBefore(*(u16 *)(gLinkPlayers_Player0Name + 0x18), gLinkPlayers_Player0Name + 0x1C);
+                StringExpandPlaceholders(gStringVar4, sAwaitingResponseTexts[id]);
+                uroom->state = UR_STATE_PRINT_CONTACT_MSG;
+            }
+            else
+            {
+                uroom->state = UR_STATE_DO_SOMETHING_PROMPT_2;
+            }
+        }
+        break;
+    case UR_STATE_RECV_JOIN_CHAT_REQUEST:
+        switch (UnionRoomHandleYesNo(&uroom->textState, FALSE))
+        {
+        case 0:
+            CopyBgTilemapBufferToVram(0);
+            sUnionRoomMainState = ACTIVITY_CHAT | IN_UNION_ROOM;
+            UpdateGameData_SetActivity(ACTIVITY_CHAT | IN_UNION_ROOM, 0, TRUE);
+            TryConnectToUnionRoomParent(uroom->playerList->players[taskData[1]].rfu.name, &uroom->playerList->players[taskData[1]].rfu.data, sUnionRoomMainState);
+            uroom->unreadPlayerId = taskData[1];
+            uroom->state = UR_STATE_TRY_ACCEPT_CHAT_REQUEST_DELAY;
+            taskData[3] = 0;
+            break;
+        case 1:
+        case MENU_B_PRESSED:
+            playerGender = GetUnionRoomPlayerGender(taskData[1], uroom->playerList);
+            ScheduleFieldMessageAndExit(sDeclineChatTexts[playerGender]);
+            break;
+        }
+        break;
+    case UR_STATE_TRY_ACCEPT_CHAT_REQUEST_DELAY:
+        if (++taskData[2] > 60)
+        {
+            uroom->state = UR_STATE_TRY_ACCEPT_CHAT_REQUEST;
+            taskData[2] = 0;
+        }
+        break;
+    case UR_STATE_TRY_ACCEPT_CHAT_REQUEST:
+        switch (RfuGetStatus())
+        {
+        case RFU_STATUS_NEW_CHILD_DETECTED:
+            HandleCancelActivity(TRUE);
+            uroom->state = UR_STATE_MAIN;
+            break;
+        case RFU_STATUS_FATAL_ERROR:
+        case RFU_STATUS_CONNECTION_ERROR:
+            playerGender = GetUnionRoomPlayerGender(taskData[1], uroom->playerList);
+            UpdateGameData_SetActivity(ACTIVITY_PLYRTALK | IN_UNION_ROOM, 0, TRUE);
+            if (IsUnionRoomListenTaskActive() == TRUE)
+                ScheduleFieldMessageAndExit(sChatDeclinedTexts[playerGender]);
+            else
+                ScheduleFieldMessageWithFollowupState(UR_STATE_CANCEL_ACTIVITY_LINK_ERROR, sChatDeclinedTexts[playerGender]);
+            break;
+        case RFU_STATUS_CHILD_SEND_COMPLETE:
+            uroom->state = UR_STATE_ACCEPT_CHAT_REQUEST;
+            break;
+        }
+        taskData[3]++;
+        break;
+    case UR_STATE_ACCEPT_CHAT_REQUEST:
+        if (RfuHasErrored())
+        {
+            playerGender = GetUnionRoomPlayerGender(taskData[1], uroom->playerList);
+            UpdateGameData_SetActivity(ACTIVITY_PLYRTALK | IN_UNION_ROOM, 0, TRUE);
+            if (IsUnionRoomListenTaskActive() == TRUE)
+                ScheduleFieldMessageAndExit(sChatDeclinedTexts[playerGender]);
+            else
+                ScheduleFieldMessageWithFollowupState(UR_STATE_CANCEL_ACTIVITY_LINK_ERROR, sChatDeclinedTexts[playerGender]);
+        }
+        if (sLinkWork37)
+            uroom->state = UR_STATE_START_ACTIVITY_FREE_UROOM;
+        break;
+    case UR_STATE_PLAYER_CONTACTED_YOU:
+        PlaySE(SE_DING_DONG);
+        StopUnionRoomLinkManager();
+        uroom->state = UR_STATE_RECV_CONTACT_DATA;
+        uroom->recvActivityRequest[0] = 0;
+        break;
+    case UR_STATE_RECV_CONTACT_DATA:
+        if (RfuHasErrored())
+        {
+            HandleCancelActivity(FALSE);
+            uroom->state = UR_STATE_INIT_LINK;
+        }
+        else if (sLinkWork37)
+        {
+            CreateTrainerCardInBuffer(gBlockSendBuffer, TRUE);
+            CreateTask(Task_ExchangeCards, 5);
+            uroom->state = UR_STATE_WAIT_FOR_CONTACT_DATA;
+        }
+        break;
+    case UR_STATE_WAIT_FOR_CONTACT_DATA:
+        ReceiveUnionRoomActivityPacket(uroom);
+        if (!FuncIsActiveTask(Task_ExchangeCards))
+        {
+            uroom->state = UR_STATE_PRINT_CONTACT_MSG;
+            StringCopy(gStringVar1, gLinkPlayers_LinkPlayerData);
+            id = PlayerHasMetTrainerBefore(((struct LinkPlayerDataAnchorCompat *)(gLinkPlayers_LinkPlayerData - 0x24))->player1TrainerId, gLinkPlayers_LinkPlayerData);
+            StringExpandPlaceholders(gStringVar4, sPlayerContactedYouTexts[id]);
+        }
+        break;
+    case UR_STATE_PRINT_CONTACT_MSG:
+        ReceiveUnionRoomActivityPacket(uroom);
+        if (PrintOnTextbox(&uroom->textState, gStringVar4))
+            uroom->state = UR_STATE_HANDLE_CONTACT_DATA;
+        break;
+    case UR_STATE_HANDLE_CONTACT_DATA:
+        ReceiveUnionRoomActivityPacket(uroom);
+        if (HandleContactFromOtherPlayer(uroom) && JOY_NEW(B_BUTTON))
+        {
+            Rfu_DisconnectPlayerById(1);
+            StringCopy(gStringVar4, sText_ChatEnded);
+            uroom->state = UR_STATE_CANCEL_REQUEST_PRINT_MSG;
+        }
+        break;
+    case UR_STATE_RECV_ACTIVITY_REQUEST:
+        ScheduleFieldMessageWithFollowupState(UR_STATE_HANDLE_ACTIVITY_REQUEST, gStringVar4);
+        break;
+    case UR_STATE_HANDLE_ACTIVITY_REQUEST:
+        switch (UnionRoomHandleYesNo(&uroom->textState, FALSE))
+        {
+        case 0:
+            uroom->playerSendBuffer[0] = ACTIVITY_ACCEPT | IN_UNION_ROOM;
+            if (sUnionRoomMainState == (ACTIVITY_CHAT | IN_UNION_ROOM))
+                UpdateGameData_SetActivity(sUnionRoomMainState | IN_UNION_ROOM, GetLinkPlayerInfoFlags(1), FALSE);
+            else
+                UpdateGameData_SetActivity(sUnionRoomMainState | IN_UNION_ROOM, GetLinkPlayerInfoFlags(1), TRUE);
+
+            uroom->spawnPlayer->players[0].newPlayerCountdown = 0;
+            taskData[3] = 0;
+            if (sUnionRoomMainState == (ACTIVITY_BATTLE_SINGLE | IN_UNION_ROOM))
+            {
+                if (!HasAtLeastTwoMonsOfLevel30OrLower())
+                {
+                    uroom->playerSendBuffer[0] = ACTIVITY_DECLINE | IN_UNION_ROOM;
+                    Rfu_SendPacket(uroom->playerSendBuffer);
+                    uroom->state = UR_STATE_DECLINE_ACTIVITY_REQUEST;
+                    StringCopy(gStringVar4, sText_NeedTwoMonsOfLevel30OrLower2);
+                }
+                else
+                {
+                    Rfu_SendPacket(uroom->playerSendBuffer);
+                    uroom->state = UR_STATE_PRINT_START_ACTIVITY_MSG;
+                }
+            }
+            else if (sUnionRoomMainState == (ACTIVITY_CARD | IN_UNION_ROOM))
+            {
+                Rfu_SendPacket(uroom->playerSendBuffer);
+                ViewURoomPartnerTrainerCard(gStringVar4, uroom, TRUE);
+                uroom->state = UR_STATE_PRINT_CARD_INFO;
+            }
+            else
+            {
+                Rfu_SendPacket(uroom->playerSendBuffer);
+                uroom->state = UR_STATE_PRINT_START_ACTIVITY_MSG;
+            }
+            break;
+        case 1:
+        case MENU_B_PRESSED:
+            uroom->playerSendBuffer[0] = ACTIVITY_DECLINE | IN_UNION_ROOM;
+            Rfu_SendPacket(uroom->playerSendBuffer);
+            uroom->state = UR_STATE_DECLINE_ACTIVITY_REQUEST;
+            GetYouDeclinedTheOfferMessage(gStringVar4, sUnionRoomMainState);
+            break;
+        }
+        break;
+    case UR_STATE_DECLINE_ACTIVITY_REQUEST:
+        SetCloseLinkCallback();
+        uroom->state = UR_STATE_CANCEL_REQUEST_PRINT_MSG;
+        break;
+    case UR_STATE_CANCEL_REQUEST_PRINT_MSG:
+        if (!sLinkWork37)
+        {
+            sUnionRoomMainState = IN_UNION_ROOM;
+            ScheduleFieldMessageWithFollowupState(UR_STATE_CANCEL_REQUEST_RESTART_LINK, gStringVar4);
+            memset(uroom->playerSendBuffer, 0, sizeof(uroom->playerSendBuffer));
+            uroom->recvActivityRequest[0] = 0;
+            uroom->partnerYesNoResponse = 0;
+        }
+        break;
+    case UR_STATE_CANCEL_REQUEST_RESTART_LINK:
+        uroom->state = UR_STATE_INIT_LINK;
+        HandleCancelActivity(FALSE);
+        break;
+    case UR_STATE_PRINT_START_ACTIVITY_MSG:
+        GetURoomActivityStartMsg(gStringVar4, sUnionRoomMainState | IN_UNION_ROOM);
+        ScheduleFieldMessageWithFollowupState(UR_STATE_START_ACTIVITY_LINK, gStringVar4);
+        break;
+    case UR_STATE_START_ACTIVITY_LINK:
+        SetLinkStandbyCallback();
+        uroom->state = UR_STATE_START_ACTIVITY_WAIT_FOR_LINK;
+        break;
+    case UR_STATE_START_ACTIVITY_WAIT_FOR_LINK:
+        if (IsLinkTaskFinished())
+            uroom->state = UR_STATE_START_ACTIVITY_FREE_UROOM;
+        break;
+    case UR_STATE_START_ACTIVITY_FREE_UROOM:
+        Free(uroom->spawnPlayer);
+        Free(uroom->playerList);
+        Free(uroom->incomingParentList);
+        Free(uroom->incomingChildList);
+        DestroyTask(uroom->searchTaskId);
+        DestroyUnionRoomPlayerSprites(uroom->spriteIds);
+        uroom->state = UR_STATE_START_ACTIVITY_FADE;
+        break;
+    case UR_STATE_START_ACTIVITY_FADE:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        uroom->state = UR_STATE_START_ACTIVITY;
+        break;
+    case UR_STATE_START_ACTIVITY:
+        if (!UpdatePaletteFade())
+        {
+            DestroyUnionRoomPlayerObjects();
+            DestroyTask(taskId);
+            Free(sUnionRoomActivityState);
+            CreateTask_StartActivity();
+        }
+        break;
+    case UR_STATE_INTERACT_WITH_ATTENDANT:
+        if (GetHostRfuGameData()->tradeSpecies == SPECIES_NONE)
+        {
+            uroom->state = UR_STATE_REGISTER_PROMPT;
+        }
+        else
+        {
+            if (GetHostRfuGameData()->tradeSpecies == SPECIES_EGG)
+            {
+                StringCopy(gStringVar4, sText_CancelRegistrationOfEgg);
+            }
+            else
+            {
+                StringCopy(gStringVar1, gSpeciesNames[GetHostRfuGameData()->tradeSpecies]);
+                ConvertIntToDecimalStringN(gStringVar2, GetHostRfuGameData()->tradeLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
+                StringExpandPlaceholders(gStringVar4, sText_CancelRegistrationOfMon);
+            }
+            ScheduleFieldMessageWithFollowupState(UR_STATE_CANCEL_REGISTRATION_PROMPT, gStringVar4);
+        }
+        break;
+    case UR_STATE_REGISTER_PROMPT:
+        if (PrintOnTextbox(&uroom->textState, sText_RegisterMonAtTradingBoard))
+            uroom->state = UR_STATE_REGISTER_PROMPT_HANDLE_INPUT;
+        break;
+    case UR_STATE_REGISTER_PROMPT_HANDLE_INPUT:
+        input = HandleUnionRoomListMenu(&uroom->textState,
+                                                  &uroom->tradeBoardMainWindowId,
+                                                  &uroom->tradeBoardHeaderWindowId,
+                                                  &sWindowTemplate_RegisterForTrade,
+                                                  &sListMenuTemplate_RegisterForTrade);
+        if (input != LIST_NOTHING_CHOSEN)
+        {
+            if (input == LIST_CANCEL || input == 3)
+            {
+                uroom->state = UR_STATE_MAIN;
+                HandleCancelActivity(TRUE);
+            }
+            else
+            {
+                switch (input)
+                {
+                case 1:
+                    ScheduleFieldMessageWithFollowupState(UR_STATE_REGISTER_SELECT_MON_FADE, sText_WhichMonWillYouOffer);
+                    break;
+                case 2:
+                    ScheduleFieldMessageWithFollowupState(UR_STATE_REGISTER_PROMPT_HANDLE_INPUT, sText_TradingBoardInfo);
+                    break;
+                }
+            }
+        }
+        break;
+    case UR_STATE_REGISTER_SELECT_MON_FADE:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        uroom->state = UR_STATE_REGISTER_SELECT_MON;
+        break;
+    case UR_STATE_REGISTER_SELECT_MON:
+        if (!PALETTE_FADE_ACTIVE)
+        {
+            sUnionRoomPlayerList.state = URTRADE_STATE_REGISTERING;
+            gFieldCallback = FieldCB_ContinueScriptUnionRoom;
+            ChooseMonForTradingBoard(PARTY_MENU_TYPE_UNION_ROOM_REGISTER, CB2_ReturnToField);
+        }
+        break;
+    case UR_STATE_REGISTER_REQUEST_TYPE:
+        input = HandleUnionRoomListMenu(&uroom->textState,
+                                                  &uroom->tradeBoardMainWindowId,
+                                                  &uroom->tradeBoardHeaderWindowId,
+                                                  &sWindowTemplate_TradingBoardRequestType,
+                                                  &sMenuTemplate_TradingBoardRequestType);
+        if (input != LIST_NOTHING_CHOSEN)
+        {
+            switch (input)
+            {
+            case LIST_CANCEL:
+            case NUMBER_OF_MON_TYPES:
+                ResetUnionRoomTrade(&sUnionRoomPlayerList);
+                SetTradeBoardRegisteredMonInfo(TYPE_NORMAL, SPECIES_NONE, 0);
+                ScheduleFieldMessageAndExit(sText_RegistrationCanceled);
+                break;
+            default:
+                sUnionRoomPlayerList.type = input;
+                uroom->state = UR_STATE_REGISTER_COMPLETE;
+                break;
+            }
+        }
+        break;
+    case UR_STATE_REGISTER_COMPLETE:
+        SetTradeBoardRegisteredMonInfo(sUnionRoomPlayerList.type, sUnionRoomPlayerList.playerSpecies, sUnionRoomPlayerList.playerLevel);
+        ScheduleFieldMessageAndExit(sText_RegistrationCompleted);
+        break;
+    case UR_STATE_CANCEL_REGISTRATION_PROMPT:
+        switch (UnionRoomHandleYesNo(&uroom->textState, FALSE))
+        {
+        case 0:
+            uroom->state = UR_STATE_CANCEL_REGISTRATION;
+            break;
+        case 1:
+        case MENU_B_PRESSED:
+            HandleCancelActivity(TRUE);
+            uroom->state = UR_STATE_MAIN;
+            break;
+        }
+        break;
+    case UR_STATE_CANCEL_REGISTRATION:
+        if (PrintOnTextbox(&uroom->textState, sText_RegistrationCanceled2))
+        {
+            SetTradeBoardRegisteredMonInfo(TYPE_NORMAL, SPECIES_NONE, 0);
+            ResetUnionRoomTrade(&sUnionRoomPlayerList);
+            HandleCancelActivity(TRUE);
+            uroom->state = UR_STATE_MAIN;
+        }
+        break;
+    case UR_STATE_CHECK_TRADING_BOARD:
+        if (PrintOnTextbox(&uroom->textState, sText_XCheckedTradingBoard))
+            uroom->state = UR_STATE_TRADING_BOARD_LOAD;
+        break;
+    case UR_STATE_TRADING_BOARD_LOAD:
+        UR_ClearBg0();
+        uroom->state = UR_STATE_TRADING_BOARD_HANDLE_INPUT;
+        break;
+    case UR_STATE_TRADING_BOARD_HANDLE_INPUT:
+        input = TradeBoardMenuHandler(&uroom->textState,
+                                      &uroom->tradeBoardMainWindowId,
+                                      &uroom->tradeBoardListMenuId,
+                                      &uroom->tradeBoardHeaderWindowId,
+                                      &sWindowTemplate_TradingBoardMain,
+                                      &sTradeBoardListMenuTemplate,
+                                      uroom->playerList);
+        if (input != LIST_NOTHING_CHOSEN)
+        {
+            switch (input)
+            {
+            case LIST_CANCEL:
+            case 8:
+                HandleCancelActivity(TRUE);
+                uroom->state = UR_STATE_MAIN;
+                break;
+            default:
+                UR_ClearBg0();
+                switch (IsRequestedTradeInPlayerParty(uroom->playerList->players[input].rfu.data.tradeType, uroom->playerList->players[input].rfu.data.tradeSpecies))
+                {
+                case UR_TRADE_MATCH:
+                    StringCopy(gStringVar1, uroom->playerList->players[input].rfu.name);
+                    ScheduleFieldMessageWithFollowupState(UR_STATE_TRADE_PROMPT, sText_AskTrainerToMakeTrade);
+                    taskData[1] = input;
+                    break;
+                case UR_TRADE_NOTYPE:
+                    StringCopy(gStringVar1, uroom->playerList->players[input].rfu.name);
+                    StringCopy(gStringVar2, gTypeNames[uroom->playerList->players[input].rfu.data.tradeType]);
+                    ScheduleFieldMessageWithFollowupState(UR_STATE_TRADING_BOARD_LOAD, sText_DontHaveTypeTrainerWants);
+                    break;
+                case UR_TRADE_NOEGG:
+                    StringCopy(gStringVar1, uroom->playerList->players[input].rfu.name);
+                    StringCopy(gStringVar2, gTypeNames[uroom->playerList->players[input].rfu.data.tradeType]);
+                    ScheduleFieldMessageWithFollowupState(UR_STATE_TRADING_BOARD_LOAD, sText_DontHaveEggTrainerWants);
+                    break;
+                }
+                break;
+            }
+        }
+        break;
+    case UR_STATE_TRADE_PROMPT:
+        switch (UnionRoomHandleYesNo(&uroom->textState, FALSE))
+        {
+        case 0:
+            uroom->state = UR_STATE_TRADE_SELECT_MON;
+            break;
+        case MENU_B_PRESSED:
+        case 1:
+            HandleCancelActivity(TRUE);
+            uroom->state = UR_STATE_MAIN;
+            break;
+        }
+        break;
+    case UR_STATE_TRADE_SELECT_MON:
+        if (PrintOnTextbox(&uroom->textState, sText_WhichMonWillYouOffer))
+        {
+            sUnionRoomPlayerList.state = URTRADE_STATE_OFFERING;
+            memcpy(&gRfuPartnerCompatibilityData, &uroom->playerList->players[taskData[1]].rfu.data.compatibility, sizeof(gRfuPartnerCompatibilityData));
+            gUnionRoomRequestedMonType = uroom->playerList->players[taskData[1]].rfu.data.tradeType;
+            gUnionRoomOfferedSpecies = uroom->playerList->players[taskData[1]].rfu.data.tradeSpecies;
+            gFieldCallback = FieldCB_ContinueScriptUnionRoom;
+            ChooseMonForTradingBoard(PARTY_MENU_TYPE_UNION_ROOM_TRADE, CB2_ReturnToField);
+            CopyPlayerListToBuffer(uroom);
+            sUnionRoomPlayerList.offerPlayerId = taskData[1];
+        }
+        break;
+    case UR_STATE_TRADE_OFFER_MON:
+        sUnionRoomMainState = ACTIVITY_TRADE | IN_UNION_ROOM;
+        TryConnectToUnionRoomParent(uroom->playerList->players[taskData[1]].rfu.name, &uroom->playerList->players[taskData[1]].rfu.data, sUnionRoomMainState);
+        StringCopy(gStringVar1, uroom->playerList->players[taskData[1]].rfu.name);
+        UR_PrintFieldMessage(sCommunicatingWaitTexts[2]);
+        uroom->state = UR_STATE_TRY_COMMUNICATING;
+        break;
+    case UR_STATE_PRINT_AND_EXIT:
+        if (PrintOnTextbox(&uroom->textState, gStringVar4))
+        {
+            HandleCancelActivity(TRUE);
+            TurnUnionRoomMemberByData(taskData[0], taskData[1], uroom->playerList);
+            uroom->state = UR_STATE_MAIN;
+        }
+        break;
+    case UR_STATE_PRINT_MSG:
+        if (PrintOnTextbox(&uroom->textState, gStringVar4))
+            uroom->state = uroom->stateAfterPrint;
+        break;
+    }
+}
 #else /* UNION_ROOM_RFU_LISTENERS */
 
 #include "pokemon/pokemon_api_compat.h"
