@@ -1615,7 +1615,7 @@ replace_linker_text_placement(
     "Field specials SetFlagInVar C replacement")
 
 set(FIELD_TASKS_TEXT_PLACEMENT
-    "${FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_RUN_TIME_BASED_EVENTS_C_OBJECT}(.text);\n        ${FIELD_TASKS_TASK_RUN_TIME_BASED_EVENTS_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_UP_C_OBJECT}(.text);\n        ${FIELD_TASKS_ACTIVATE_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_RESET_ARGS_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_reset_args.o(.text);")
+    "${FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_RUN_TIME_BASED_EVENTS_C_OBJECT}(.text);\n        ${FIELD_TASKS_TASK_RUN_TIME_BASED_EVENTS_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_UP_C_OBJECT}(.text);\n        ${FIELD_TASKS_ACTIVATE_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_RESET_ARGS_C_OBJECT}(.text);\n        ${FIELD_TASKS_DUMMY_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_dummy_per_step_callback.o(.text);")
 replace_linker_text_placement(
     field_tasks
     "${FIELD_TASKS_TEXT_PLACEMENT}"

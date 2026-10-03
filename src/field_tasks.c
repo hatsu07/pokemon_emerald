@@ -106,6 +106,12 @@ void ResetFieldTasksArgs(void)
 }
 #endif
 
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_DUMMY_PER_STEP_CALLBACK)
+void DummyPerStepCallback(u8 taskId)
+{
+}
+#endif
+
 #if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_TASK_RUN_TIME_BASED_EVENTS)
 void Task_RunTimeBasedEvents(u8 taskId)
 {
