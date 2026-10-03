@@ -434,6 +434,7 @@ _0809D450: .4byte sFloatingBridgeMetatileOffsets
 	thumb_func_end UpdateFloatingBridgeMetatiles
 .endif
 
+.ifndef FIELD_TASKS_SKIP_STANDING_ON_NEW
 	thumb_func_start StandingOnNewPacifidlogBridge
 StandingOnNewPacifidlogBridge:
 	push {r4, r5, r6, r7, lr}
@@ -516,6 +517,7 @@ _0809D4E0:
 	bx r1
 	.align 2, 0
 	thumb_func_end StandingOnNewPacifidlogBridge
+.endif
 
 	thumb_func_start StandingOnSamePacifidlogBridge
 StandingOnSamePacifidlogBridge:

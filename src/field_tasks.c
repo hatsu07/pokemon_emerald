@@ -26,6 +26,7 @@ u8 MetatileBehavior_IsPacifilogVerticalLog1(u8 behavior);
 u8 MetatileBehavior_IsPacifilogVerticalLog2(u8 behavior);
 u8 MetatileBehavior_IsPacifilogHorizontalLog1(u8 behavior);
 u8 MetatileBehavior_IsPacifilogHorizontalLog2(u8 behavior);
+u16 MapGridGetMetatileBehaviorAt(s16 x, s16 y);
 extern const struct PacifidlogMetatileOffsets sHalfSubmergedBridgeMetatileOffsets[];
 extern const struct PacifidlogMetatileOffsets sFullySubmergedBridgeMetatileOffsets[];
 extern const struct PacifidlogMetatileOffsets sFloatingBridgeMetatileOffsets[];
@@ -161,6 +162,35 @@ void UpdateFullySubmergedBridgeMetatiles(s16 x, s16 y, u32 redrawMap)
 void UpdateFloatingBridgeMetatiles(s16 x, s16 y, u32 redrawMap)
 {
     SetPacifidlogBridgeMetatiles(sFloatingBridgeMetatileOffsets, x, y, redrawMap);
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_STANDING_ON_NEW_PACIFIDLOG)
+u32 StandingOnNewPacifidlogBridge(s16 newX, s16 newY, s16 oldX, s16 oldY)
+{
+    u16 oldBehavior = MapGridGetMetatileBehaviorAt(oldX, oldY);
+
+    if (MetatileBehavior_IsPacifilogVerticalLog1(oldBehavior))
+    {
+        if (newY > oldY)
+            return 0;
+    }
+    else if (MetatileBehavior_IsPacifilogVerticalLog2(oldBehavior))
+    {
+        if (newY < oldY)
+            return 0;
+    }
+    else if (MetatileBehavior_IsPacifilogHorizontalLog1(oldBehavior))
+    {
+        if (newX > oldX)
+            return 0;
+    }
+    else if (MetatileBehavior_IsPacifilogHorizontalLog2(oldBehavior))
+    {
+        if (newX < oldX)
+            return 0;
+    }
+    return 1;
 }
 #endif
 
