@@ -221,6 +221,11 @@ add_agbcc_module(FIELD_TASKS_SET_UP field_tasks_set_up NO_APPEND
     DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_SET_UP)
 add_custom_target(field_tasks_set_up_candidate
     DEPENDS "${FIELD_TASKS_SET_UP_C_OBJECT}")
+add_agbcc_module(FIELD_TASKS_ACTIVATE_PER_STEP_CALLBACK field_tasks_activate_per_step_callback NO_APPEND
+    SOURCE field_tasks
+    DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_ACTIVATE_PER_STEP_CALLBACK)
+add_custom_target(field_tasks_activate_per_step_callback_candidate
+    DEPENDS "${FIELD_TASKS_ACTIVATE_PER_STEP_CALLBACK_C_OBJECT}")
 
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
@@ -1623,6 +1628,13 @@ if(FIELD_TASKS_SET_UP_SUFFIX_OBJECT_INDEX EQUAL -1)
 endif()
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_SET_UP_SUFFIX_OBJECT_INDEX})
 list(FIND LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/field_tasks_after_activate_per_step_callback.o"
+    FIELD_TASKS_ACTIVATE_PER_STEP_SUFFIX_OBJECT_INDEX)
+if(FIELD_TASKS_ACTIVATE_PER_STEP_SUFFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_tasks activate per-step suffix anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_ACTIVATE_PER_STEP_SUFFIX_OBJECT_INDEX})
+list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks.o"
     FIELD_TASKS_OBJECT_INDEX)
 if(FIELD_TASKS_OBJECT_INDEX EQUAL -1)
@@ -1635,7 +1647,8 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_TASKS_RUN_TIME_BASED_EVENTS_C_OBJECT}"
     "${FIELD_TASKS_TASK_RUN_TIME_BASED_EVENTS_C_OBJECT}"
     "${FIELD_TASKS_SET_UP_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_set_up.o")
+    "${FIELD_TASKS_ACTIVATE_PER_STEP_CALLBACK_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_tasks_after_activate_per_step_callback.o")
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/item_suffix.o"

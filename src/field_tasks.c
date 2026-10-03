@@ -14,6 +14,7 @@ void RunTimeBasedEvents(s16 *data);
 void Task_RunPerStepCallback(u8 taskId);
 void Task_RunTimeBasedEvents(u8 taskId);
 void Task_MuddySlope(u8 taskId);
+u8 FindTaskIdByFunc(TaskFunc func);
 extern s16 sTaskWork1[][20];
 u8 ScriptContext2_IsEnabled(void);
 void UpdateAmbientCry(s16 *state, u16 *delay);
@@ -61,6 +62,28 @@ void SetUpFieldTasks(void)
         CreateTask(Task_MuddySlope, 0x50);
     if (!FuncIsActiveTask(Task_RunTimeBasedEvents))
         CreateTask(Task_RunTimeBasedEvents, 0x50);
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_ACTIVATE_PER_STEP_CALLBACK)
+void ActivatePerStepCallback(u8 callbackId)
+{
+    u8 taskId = FindTaskIdByFunc(Task_RunPerStepCallback);
+
+    if (taskId != TASK_NONE)
+    {
+        s16 *data = sTaskWork1[taskId];
+        s16 zero = 0;
+        s16 *slot = data + 15;
+
+        do
+            *slot-- = zero;
+        while ((s32)slot >= (s32)data);
+        if (callbackId > 7)
+            data[0] = 0;
+        else
+            data[0] = callbackId;
+    }
 }
 #endif
 
