@@ -2115,3 +2115,35 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH4698 POKEMON STORAGE GENERAL UTILITY LINKER
+
+# BEGIN BATCH4702 POKEMON STORAGE POINTER WALLPAPER INDEX LINKER
+string(CONCAT POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_OLD_PLACEMENT
+    "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_general_utility.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_walda.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_setup.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_tail.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_transfer_tail.o(.text);")
+string(CONCAT POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_NEW_PLACEMENT
+    "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_pointer_wallpaper_index.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_general_utility.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_walda.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_setup.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_tail.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_transfer_tail.o(.text);")
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_OLD_PLACEMENT}"
+    POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_POS)
+if(POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_POS EQUAL -1)
+    message(FATAL_ERROR "Batch4702 Pokemon storage pointer/wallpaper/index placement missing")
+endif()
+string(REPLACE
+    "${POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_OLD_PLACEMENT}"
+    "${POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_NEW_PLACEMENT}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH4702 POKEMON STORAGE POINTER WALLPAPER INDEX LINKER

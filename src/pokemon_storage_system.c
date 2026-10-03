@@ -70,7 +70,7 @@ void CpuSet(const void *src, void *dest, u32 control);
 #define Dma3FillLarge16_(value, dest, size)                                    \
   Dma3FillLarge_(value, dest, size, 16)
 
-#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE) && !defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE)
+#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE) && !defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE) && !defined(POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_MODE)
 struct StoragePcTask {
   void (*func)(u8);
   u8 isActive;
@@ -1790,6 +1790,101 @@ void Cb_DepositMenu(u8 taskId) {
 
 #undef STORAGE_MAIN_INPUT_PSS
 #undef STORAGE_CHOOSE_BOX_MENU_PTR
+#elif defined(POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_MODE)
+
+#define PSS_POINTER_TOTAL_BOXES_COUNT 14
+#define PSS_POINTER_IN_BOX_COUNT 30
+#define PSS_POINTER_BOX_NAME_LENGTH 8
+#define PSS_POINTER_WALLPAPER_COUNT 17
+
+#define PSS_POINTER_MON_DATA_SPECIES 11
+#define PSS_POINTER_MON_DATA_IS_EGG 45
+#define PSS_POINTER_NULL ((void *)0)
+
+struct PokemonStoragePointerBoxMonCompat
+{
+    u8 data[0x50];
+};
+
+struct PokemonStoragePointerWallpaperIndexCompat
+{
+    u8 currentBox;
+    u8 filler[3];
+    struct PokemonStoragePointerBoxMonCompat boxes[PSS_POINTER_TOTAL_BOXES_COUNT][PSS_POINTER_IN_BOX_COUNT];
+    u8 boxNames[PSS_POINTER_TOTAL_BOXES_COUNT][PSS_POINTER_BOX_NAME_LENGTH + 1];
+    u8 boxWallpapers[PSS_POINTER_TOTAL_BOXES_COUNT];
+};
+
+extern struct PokemonStoragePointerWallpaperIndexCompat *gPokemonStoragePtr;
+u32 GetBoxMonData(void *boxMon, s32 field);
+
+struct PokemonStoragePointerBoxMonCompat *GetBoxedMonPtr(u8 boxId, u8 boxPosition)
+{
+    if (boxId < PSS_POINTER_TOTAL_BOXES_COUNT && boxPosition < PSS_POINTER_IN_BOX_COUNT)
+        return &gPokemonStoragePtr->boxes[boxId][boxPosition];
+    else
+        return PSS_POINTER_NULL;
+}
+
+u8 *GetBoxNamePtr(u8 boxId)
+{
+    if (boxId < PSS_POINTER_TOTAL_BOXES_COUNT)
+        return gPokemonStoragePtr->boxNames[boxId];
+    else
+        return PSS_POINTER_NULL;
+}
+
+u8 GetBoxWallpaper(u8 boxId)
+{
+    if (boxId < PSS_POINTER_TOTAL_BOXES_COUNT)
+        return gPokemonStoragePtr->boxWallpapers[boxId];
+    else
+        return 0;
+}
+
+void SetBoxWallpaper(u8 boxId, u8 wallpaperId)
+{
+    if (boxId < PSS_POINTER_TOTAL_BOXES_COUNT && wallpaperId < PSS_POINTER_WALLPAPER_COUNT)
+        gPokemonStoragePtr->boxWallpapers[boxId] = wallpaperId;
+}
+
+s16 AdvanceStorageMonIndex(struct PokemonStoragePointerBoxMonCompat *boxMons, u8 currIndex, u8 maxIndex, u8 mode)
+{
+    s16 i;
+    s16 direction = -1;
+
+    if (mode == 0 || mode == 1)
+        direction = 1;
+
+    if (mode == 1 || mode == 3)
+    {
+        for (i = (s8)currIndex + direction; i >= 0 && i <= maxIndex; i += direction)
+        {
+            if (GetBoxMonData(&boxMons[i], PSS_POINTER_MON_DATA_SPECIES) != 0)
+                return i;
+        }
+    }
+    else
+    {
+        for (i = (s8)currIndex + direction; i >= 0 && i <= maxIndex; i += direction)
+        {
+            if (GetBoxMonData(&boxMons[i], PSS_POINTER_MON_DATA_SPECIES) != 0
+                && !GetBoxMonData(&boxMons[i], PSS_POINTER_MON_DATA_IS_EGG))
+                return i;
+        }
+    }
+
+    return -1;
+}
+
+#undef PSS_POINTER_NULL
+#undef PSS_POINTER_MON_DATA_IS_EGG
+#undef PSS_POINTER_MON_DATA_SPECIES
+#undef PSS_POINTER_WALLPAPER_COUNT
+#undef PSS_POINTER_BOX_NAME_LENGTH
+#undef PSS_POINTER_IN_BOX_COUNT
+#undef PSS_POINTER_TOTAL_BOXES_COUNT
+
 #elif defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE)
 
 typedef unsigned int bool32;
