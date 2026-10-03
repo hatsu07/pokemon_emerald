@@ -26,6 +26,8 @@ u8 MetatileBehavior_IsPacifilogVerticalLog1(u8 behavior);
 u8 MetatileBehavior_IsPacifilogVerticalLog2(u8 behavior);
 u8 MetatileBehavior_IsPacifilogHorizontalLog1(u8 behavior);
 u8 MetatileBehavior_IsPacifilogHorizontalLog2(u8 behavior);
+extern const struct PacifidlogMetatileOffsets sHalfSubmergedBridgeMetatileOffsets[];
+void SetPacifidlogBridgeMetatiles(const struct PacifidlogMetatileOffsets *offsets, s16 x, s16 y, u32 redrawMap);
 extern s16 sTaskWork1[][20];
 u8 ScriptContext2_IsEnabled(void);
 void UpdateAmbientCry(s16 *state, u16 *delay);
@@ -136,6 +138,13 @@ const struct PacifidlogMetatileOffsets *GetPacifidlogBridgeMetatileOffsets(const
         return &offsets[3 * 2];
     else
         return NULL;
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_UPDATE_HALF_SUBMERGED)
+void UpdateHalfSubmergedBridgeMetatiles(s16 x, s16 y, u32 redrawMap)
+{
+    SetPacifidlogBridgeMetatiles(sHalfSubmergedBridgeMetatileOffsets, x, y, redrawMap);
 }
 #endif
 

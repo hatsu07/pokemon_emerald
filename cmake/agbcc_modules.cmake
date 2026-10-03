@@ -241,6 +241,11 @@ add_agbcc_module(FIELD_TASKS_GET_PACIFIDLOG_OFFSETS field_tasks_get_pacifidlog_o
     DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_GET_PACIFIDLOG_OFFSETS)
 add_custom_target(field_tasks_get_pacifidlog_offsets_candidate
     DEPENDS "${FIELD_TASKS_GET_PACIFIDLOG_OFFSETS_C_OBJECT}")
+add_agbcc_module(FIELD_TASKS_UPDATE_HALF_SUBMERGED field_tasks_update_half_submerged NO_APPEND
+    SOURCE field_tasks
+    DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_UPDATE_HALF_SUBMERGED)
+add_custom_target(field_tasks_update_half_submerged_candidate
+    DEPENDS "${FIELD_TASKS_UPDATE_HALF_SUBMERGED_C_OBJECT}")
 
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
@@ -1666,6 +1671,11 @@ if(FIELD_TASKS_PACIFIDLOG_OFFSETS_SUFFIX_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_tasks Pacifidlog offsets suffix anchor missing from ASM_OBJECTS")
 endif()
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_PACIFIDLOG_OFFSETS_SUFFIX_OBJECT_INDEX})
+list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o" FIELD_TASKS_HALF_SUBMERGED_SUFFIX_OBJECT_INDEX)
+if(FIELD_TASKS_HALF_SUBMERGED_SUFFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_tasks half-submerged suffix anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_HALF_SUBMERGED_SUFFIX_OBJECT_INDEX})
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks.o"
     FIELD_TASKS_OBJECT_INDEX)
@@ -1683,7 +1693,9 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_TASKS_RESET_ARGS_C_OBJECT}"
     "${FIELD_TASKS_DUMMY_PER_STEP_CALLBACK_C_OBJECT}"
     "${FIELD_TASKS_GET_PACIFIDLOG_OFFSETS_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_get_pacifidlog_offsets.o")
+    "${ASM_BUILD_DIR}/field_tasks_after_get_pacifidlog_offsets.o"
+    "${FIELD_TASKS_UPDATE_HALF_SUBMERGED_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o")
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/item_suffix.o"

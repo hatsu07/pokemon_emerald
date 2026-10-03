@@ -293,6 +293,7 @@ _0809D358:
 	thumb_func_end GetPacifidlogBridgeMetatileOffsets
 .endif
 
+.ifndef FIELD_TASKS_SKIP_SET
 	thumb_func_start SetPacifidlogBridgeMetatiles
 SetPacifidlogBridgeMetatiles:
 	push {r4, r5, r6, r7, lr}
@@ -360,7 +361,11 @@ _0809D3DE:
 	pop {r0}
 	bx r0
 	thumb_func_end SetPacifidlogBridgeMetatiles
+.endif
 
+
+.ifndef FIELD_TASKS_STOP_AFTER_SET
+.ifndef FIELD_TASKS_SKIP_UPDATE_HALF
 	thumb_func_start UpdateHalfSubmergedBridgeMetatiles
 UpdateHalfSubmergedBridgeMetatiles:
 	push {r4, r5, lr}
@@ -381,6 +386,7 @@ UpdateHalfSubmergedBridgeMetatiles:
 	.align 2, 0
 _0809D408: .4byte sHalfSubmergedBridgeMetatileOffsets
 	thumb_func_end UpdateHalfSubmergedBridgeMetatiles
+.endif
 
 	thumb_func_start UpdateFullySubmergedBridgeMetatiles
 UpdateFullySubmergedBridgeMetatiles:
@@ -1990,3 +1996,4 @@ _0809E03A:
 	pop {r0}
 	bx r0
 	thumb_func_end Task_MuddySlope
+.endif
