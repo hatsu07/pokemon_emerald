@@ -3,6 +3,7 @@
 .text
 .syntax unified
 
+.ifndef FIELD_CONTROL_AVATAR_SKIP_CLEAR_PLAYER_INPUT
 	thumb_func_start FieldClearPlayerInput
 FieldClearPlayerInput:
 	push {r4, r5, lr}
@@ -28,7 +29,9 @@ FieldClearPlayerInput:
 	pop {r0}
 	bx r0
 	thumb_func_end FieldClearPlayerInput
+.endif
 
+.ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_CLEAR_PLAYER_INPUT
 	thumb_func_start FieldGetPlayerInput
 FieldGetPlayerInput:
 	push {r4, r5, r6, r7, lr}
@@ -2620,4 +2623,4 @@ SetCableClubWarp:
 	.align 2, 0
 _0809CBD4: .4byte gMapHeader
 	thumb_func_end SetCableClubWarp
-
+.endif

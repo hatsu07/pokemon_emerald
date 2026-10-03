@@ -1871,3 +1871,10 @@ replace_linker_text_placement(
     "${MYSTERY_GIFT_OWNER_NEW_PLACEMENT}"
     "Batch4627 mystery gift C owner")
 # END MATCHING AGBCC MYSTERY_GIFT OWNER BATCH4627
+
+set(FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
+    "${FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o(.text);")
+replace_linker_text_placement(
+    field_control_avatar
+    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}"
+    "Field control avatar FieldClearPlayerInput C replacement")

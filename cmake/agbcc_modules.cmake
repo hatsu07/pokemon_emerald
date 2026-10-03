@@ -334,6 +334,12 @@ add_agbcc_module(FIELD_TASKS_TASK_MUDDY_SLOPE field_tasks_task_muddy_slope NO_AP
 add_custom_target(field_tasks_task_muddy_slope_candidate
     DEPENDS "${FIELD_TASKS_TASK_MUDDY_SLOPE_C_OBJECT}")
 
+add_agbcc_module(FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT field_control_avatar_clear_player_input NO_APPEND
+    SOURCE field_control_avatar
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT)
+add_custom_target(field_control_avatar_clear_player_input_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_FLAG_IN_VAR)
@@ -1808,6 +1814,19 @@ if(FIELD_TASKS_MUDDY_SLOPE_SUFFIX_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_tasks muddy-slope suffix anchor missing from ASM_OBJECTS")
 endif()
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_MUDDY_SLOPE_SUFFIX_OBJECT_INDEX})
+list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o" FIELD_CONTROL_AVATAR_SUFFIX_OBJECT_INDEX)
+if(FIELD_CONTROL_AVATAR_SUFFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_control_avatar suffix anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_SUFFIX_OBJECT_INDEX})
+list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar.o" FIELD_CONTROL_AVATAR_OBJECT_INDEX)
+if(FIELD_CONTROL_AVATAR_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_control_avatar.o anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_OBJECT_INDEX})
+list(INSERT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_OBJECT_INDEX}
+    "${FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks.o"
     FIELD_TASKS_OBJECT_INDEX)
