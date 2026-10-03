@@ -514,6 +514,70 @@ add_agbcc_module(FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_POSITION field_control_a
 add_custom_target(field_control_avatar_get_warp_event_at_position_candidate
     DEPENDS "${FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_POSITION_C_OBJECT}")
 
+add_agbcc_module(FIELD_CONTROL_AVATAR_TRY_RUN_COORD_EVENT_SCRIPT field_control_avatar_try_run_coord_event_script NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "TryRunCoordEventScript=64"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_TRY_RUN_COORD_EVENT_SCRIPT)
+add_custom_target(field_control_avatar_try_run_coord_event_script_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_TRY_RUN_COORD_EVENT_SCRIPT_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_POSITION field_control_avatar_get_coord_event_script_at_position NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "GetCoordEventScriptAtPosition=104"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_POSITION)
+add_custom_target(field_control_avatar_get_coord_event_script_at_position_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_POSITION_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_MAP_POSITION field_control_avatar_get_coord_event_script_at_map_position NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "GetCoordEventScriptAtMapPosition=40"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_MAP_POSITION)
+add_custom_target(field_control_avatar_get_coord_event_script_at_map_position_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_MAP_POSITION_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_GET_BACKGROUND_EVENT_AT_POSITION field_control_avatar_get_background_event_at_position NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "GetBackgroundEventAtPosition=80"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_BACKGROUND_EVENT_AT_POSITION)
+add_custom_target(field_control_avatar_get_background_event_at_position_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_GET_BACKGROUND_EVENT_AT_POSITION_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_DIVE_WARP field_control_avatar_dive_warp NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "dive_warp=124"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_DIVE_WARP)
+add_custom_target(field_control_avatar_dive_warp_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_DIVE_WARP_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_TRY_SET_DIVE_WARP field_control_avatar_try_set_dive_warp NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "TrySetDiveWarp=152"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_TRY_SET_DIVE_WARP)
+add_custom_target(field_control_avatar_try_set_dive_warp_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_TRY_SET_DIVE_WARP_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_GET_EVENT_OBJECT_SCRIPT_POINTER_PLAYER_FACING field_control_avatar_get_event_object_script_pointer_player_facing NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "GetEventObjectScriptPointerPlayerFacing=60"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_EVENT_OBJECT_SCRIPT_POINTER_PLAYER_FACING)
+add_custom_target(field_control_avatar_get_event_object_script_pointer_player_facing_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_GET_EVENT_OBJECT_SCRIPT_POINTER_PLAYER_FACING_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_SET_CABLE_CLUB_WARP field_control_avatar_set_cable_club_warp NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "SetCableClubWarp=68"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_SET_CABLE_CLUB_WARP)
+add_custom_target(field_control_avatar_set_cable_club_warp_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_SET_CABLE_CLUB_WARP_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_FLAG_IN_VAR)
@@ -2028,11 +2092,6 @@ if(FIELD_CONTROL_AVATAR_COORD_EVENT_SUFFIX_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar coord-event suffix anchor missing from ASM_OBJECTS")
 endif()
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_COORD_EVENT_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_get_warp_event_at_position.o" FIELD_CONTROL_AVATAR_WARP_SUFFIX_OBJECT_INDEX)
-if(FIELD_CONTROL_AVATAR_WARP_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_control_avatar warp suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_WARP_SUFFIX_OBJECT_INDEX})
 list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar.o" FIELD_CONTROL_AVATAR_OBJECT_INDEX)
 if(FIELD_CONTROL_AVATAR_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar.o anchor missing from ASM_OBJECTS")
@@ -2072,7 +2131,14 @@ list(INSERT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_OBJECT_INDEX}
     "${FIELD_CONTROL_AVATAR_SETUP_WARP_C_OBJECT}"
     "${FIELD_CONTROL_AVATAR_TRY_DOOR_WARP_C_OBJECT}"
     "${FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_POSITION_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_warp_event_at_position.o")
+    "${FIELD_CONTROL_AVATAR_TRY_RUN_COORD_EVENT_SCRIPT_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_POSITION_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_MAP_POSITION_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_BACKGROUND_EVENT_AT_POSITION_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_DIVE_WARP_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_TRY_SET_DIVE_WARP_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_EVENT_OBJECT_SCRIPT_POINTER_PLAYER_FACING_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_SET_CABLE_CLUB_WARP_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks.o"
     FIELD_TASKS_OBJECT_INDEX)

@@ -686,3 +686,240 @@ s8 GetWarpEventAtPosition(struct FieldControlMapHeaderWarpCompat *mapHeader, u16
 }
 #endif
 /* END BATCH4653 FIELD CONTROL AVATAR WARP CLUSTER */
+
+/* BEGIN BATCH4658 FIELD CONTROL AVATAR TAIL CLUSTER */
+struct FieldControlCoordEventCompat
+{
+    s16 x;
+    s16 y;
+    u8 elevation;
+    u8 padding5;
+    u16 trigger;
+    u16 index;
+    u16 padding10;
+    const u8 *script;
+};
+
+struct FieldControlBgEventCompat
+{
+    u16 x;
+    u16 y;
+    u8 elevation;
+    u8 kind;
+    u16 padding6;
+    u32 data;
+};
+
+struct FieldControlMapEventsTailCompat
+{
+    u8 objectEventCount;
+    u8 warpCount;
+    u8 coordEventCount;
+    u8 bgEventCount;
+    const void *objectEvents;
+    const void *warps;
+    const struct FieldControlCoordEventCompat *coordEvents;
+    const struct FieldControlBgEventCompat *bgEvents;
+};
+
+struct FieldControlMapHeaderTailCompat
+{
+    const void *mapLayout;
+    const struct FieldControlMapEventsTailCompat *events;
+    u8 padding08[0xF];
+    u8 mapType;
+};
+
+void DoCoordEventWeather(u8 trigger);
+void ScriptContext2_RunNewScript(const u8 *script);
+u16 VarGet(u16 varId);
+
+u8 MetatileBehavior_IsUnableToEmerge(u8 metatileBehavior);
+u8 MetatileBehavior_IsDiveable(u8 metatileBehavior);
+u8 SetDiveWarpEmerge(u16 x, u16 y);
+u8 SetDiveWarpDive(u16 x, u16 y);
+void DoDiveWarp(void);
+void PlaySE(u16 songNum);
+void PlayerGetDestCoords(s16 *x, s16 *y);
+u8 GetPlayerMovementDirection(void);
+void GetInFrontOfPlayerPosition(struct MapPosition *position);
+void GetPlayerPosition(struct MapPosition *position);
+const u8 *GetInteractedEventObjectScript(struct MapPosition *position, u8 metatileBehavior, u8 direction);
+
+const u8 *TryRunCoordEventScript(const struct FieldControlCoordEventCompat *coordEvent);
+const u8 *GetCoordEventScriptAtPosition(
+    struct FieldControlMapHeaderCompat *mapHeader,
+    u16 x,
+    u16 y,
+    u8 elevation);
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_RUN_COORD_EVENT_SCRIPT)
+const u8 *TryRunCoordEventScript(const struct FieldControlCoordEventCompat *coordEvent)
+{
+    if (coordEvent != NULL)
+    {
+        if (coordEvent->script == NULL)
+        {
+            DoCoordEventWeather(coordEvent->trigger);
+            return NULL;
+        }
+        if (coordEvent->trigger == 0)
+        {
+            ScriptContext2_RunNewScript(coordEvent->script);
+            return NULL;
+        }
+        if (VarGet(coordEvent->trigger) == (u8)coordEvent->index)
+            return coordEvent->script;
+    }
+    return NULL;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_POSITION)
+const u8 *GetCoordEventScriptAtPosition(
+    struct FieldControlMapHeaderCompat *mapHeader,
+    u16 x,
+    u16 y,
+    u8 elevation)
+{
+    s32 i;
+    const struct FieldControlMapEventsTailCompat *events =
+        ((struct FieldControlMapHeaderTailCompat *)mapHeader)->events;
+    const struct FieldControlCoordEventCompat *coordEvents = events->coordEvents;
+    u8 coordEventCount = events->coordEventCount;
+
+    for (i = 0; i < coordEventCount; i++)
+    {
+        if ((u16)coordEvents[i].x == x && (u16)coordEvents[i].y == y)
+        {
+            if (coordEvents[i].elevation == elevation || coordEvents[i].elevation == 0)
+            {
+                const u8 *script = TryRunCoordEventScript(&coordEvents[i]);
+                if (script != NULL)
+                    return script;
+            }
+        }
+    }
+    return NULL;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_MAP_POSITION)
+const u8 *GetCoordEventScriptAtMapPosition(struct MapPosition *position)
+{
+    return GetCoordEventScriptAtPosition(
+        &gMapHeader,
+        position->x - 7,
+        position->y - 7,
+        position->height);
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_GET_BACKGROUND_EVENT_AT_POSITION)
+const struct FieldControlBgEventCompat *GetBackgroundEventAtPosition(
+    struct FieldControlMapHeaderCompat *mapHeader,
+    u16 x,
+    u16 y,
+    u8 elevation)
+{
+    u8 i;
+    const struct FieldControlMapEventsTailCompat *events =
+        ((struct FieldControlMapHeaderTailCompat *)mapHeader)->events;
+    const struct FieldControlBgEventCompat *bgEvents = events->bgEvents;
+    u8 bgEventCount = events->bgEventCount;
+
+    for (i = 0; i < bgEventCount; i++)
+    {
+        if ((u16)bgEvents[i].x == x && (u16)bgEvents[i].y == y)
+        {
+            if (bgEvents[i].elevation == elevation || bgEvents[i].elevation == 0)
+                return &bgEvents[i];
+        }
+    }
+    return NULL;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_DIVE_WARP)
+u8 dive_warp(struct MapPosition *position, u16 metatileBehavior)
+{
+    if (gMapHeader.mapType == 5
+     && !MetatileBehavior_IsUnableToEmerge(metatileBehavior))
+    {
+        if (SetDiveWarpEmerge(position->x - 7, position->y - 7))
+        {
+            StoreInitialPlayerAvatarState();
+            DoDiveWarp();
+            PlaySE(0xE9);
+            return TRUE;
+        }
+    }
+    else if (MetatileBehavior_IsDiveable(metatileBehavior) == TRUE)
+    {
+        if (SetDiveWarpDive(position->x - 7, position->y - 7))
+        {
+            StoreInitialPlayerAvatarState();
+            DoDiveWarp();
+            PlaySE(0xE9);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_SET_DIVE_WARP)
+u8 TrySetDiveWarp(void)
+{
+    s16 x;
+    s16 y;
+    u8 metatileBehavior;
+
+    PlayerGetDestCoords(&x, &y);
+    metatileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+    if (gMapHeader.mapType == 5
+     && !MetatileBehavior_IsUnableToEmerge(metatileBehavior))
+    {
+        if (SetDiveWarpEmerge(x - 7, y - 7) == TRUE)
+            return 1;
+    }
+    else if (MetatileBehavior_IsDiveable(metatileBehavior) == TRUE)
+    {
+        if (SetDiveWarpDive(x - 7, y - 7) == TRUE)
+            return 2;
+    }
+    return 0;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_GET_EVENT_OBJECT_SCRIPT_POINTER_PLAYER_FACING)
+const u8 *GetEventObjectScriptPointerPlayerFacing(void)
+{
+    u8 direction;
+    struct MapPosition position;
+
+    direction = GetPlayerMovementDirection();
+    GetInFrontOfPlayerPosition(&position);
+    return GetInteractedEventObjectScript(
+        &position,
+        MapGridGetMetatileBehaviorAt(position.x, position.y),
+        direction);
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_SET_CABLE_CLUB_WARP)
+s32 SetCableClubWarp(void)
+{
+    struct MapPosition position;
+
+    GetPlayerMovementDirection();
+    GetPlayerPosition(&position);
+    MapGridGetMetatileBehaviorAt(position.x, position.y);
+    SetupWarp(
+        &gMapHeaderWarp,
+        GetWarpEventAtMapPosition(&gMapHeaderWarp, &position),
+        &position);
+    return 0;
+}
+#endif
+/* END BATCH4658 FIELD CONTROL AVATAR TAIL CLUSTER */
