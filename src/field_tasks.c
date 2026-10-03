@@ -27,6 +27,14 @@ u8 MetatileBehavior_IsPacifilogVerticalLog2(u8 behavior);
 u8 MetatileBehavior_IsPacifilogHorizontalLog1(u8 behavior);
 u8 MetatileBehavior_IsPacifilogHorizontalLog2(u8 behavior);
 u16 MapGridGetMetatileBehaviorAt(s16 x, s16 y);
+u8 MetatileBehavior_IsPacifidlogLog(u8 behavior);
+void PlayerGetDestCoords(s16 *x, s16 *y);
+void UpdateHalfSubmergedBridgeMetatiles(s16 x, s16 y, u32 redrawMap);
+void UpdateFullySubmergedBridgeMetatiles(s16 x, s16 y, u32 redrawMap);
+void UpdateFloatingBridgeMetatiles(s16 x, s16 y, u32 redrawMap);
+u32 StandingOnNewPacifidlogBridge(s16 newX, s16 newY, s16 oldX, s16 oldY);
+u32 StandingOnSamePacifidlogBridge(s16 newX, s16 newY, s16 oldX, s16 oldY);
+void PlaySE(u16 songNum);
 extern const struct PacifidlogMetatileOffsets sHalfSubmergedBridgeMetatileOffsets[];
 extern const struct PacifidlogMetatileOffsets sFullySubmergedBridgeMetatileOffsets[];
 extern const struct PacifidlogMetatileOffsets sFloatingBridgeMetatileOffsets[];
@@ -220,6 +228,63 @@ u32 StandingOnSamePacifidlogBridge(s16 newX, s16 newY, s16 oldX, s16 oldY)
             return 0;
     }
     return 1;
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_PACIFIDLOG_PER_STEP)
+void PacifidlogBridgePerStepCallback(u8 taskId)
+{
+    s16 *data = sTaskWork1[taskId];
+    s16 x;
+    s16 y;
+
+    PlayerGetDestCoords(&x, &y);
+    switch (data[1])
+    {
+    case 0:
+        data[2] = x;
+        data[3] = y;
+        UpdateFullySubmergedBridgeMetatiles(x, y, 1);
+        data[1] = 1;
+        break;
+    case 1:
+        if (x == data[2] && y == data[3])
+            return;
+        if (StandingOnNewPacifidlogBridge(x, y, data[2], data[3]))
+        {
+            UpdateHalfSubmergedBridgeMetatiles(data[2], data[3], 1);
+            UpdateFloatingBridgeMetatiles(data[2], data[3], 0);
+            data[4] = data[2];
+            data[5] = data[3];
+            data[1] = 2;
+            data[6] = 8;
+        }
+        else
+        {
+            data[4] = -1;
+            data[5] = -1;
+        }
+        if (StandingOnSamePacifidlogBridge(x, y, data[2], data[3]))
+        {
+            UpdateHalfSubmergedBridgeMetatiles(x, y, 1);
+            data[1] = 2;
+            data[6] = 8;
+        }
+        data[2] = x;
+        data[3] = y;
+        if (MetatileBehavior_IsPacifidlogLog(MapGridGetMetatileBehaviorAt(x, y)))
+            PlaySE(0x46);
+        break;
+    case 2:
+        if (--data[6] == 0)
+        {
+            UpdateFullySubmergedBridgeMetatiles(x, y, 1);
+            if (data[4] != -1 && data[5] != -1)
+                UpdateFloatingBridgeMetatiles(data[4], data[5], 1);
+            data[1] = 1;
+        }
+        break;
+    }
 }
 #endif
 

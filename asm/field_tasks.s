@@ -604,6 +604,8 @@ _0809D57C:
 	thumb_func_end StandingOnSamePacifidlogBridge
 .endif
 
+
+.ifndef FIELD_TASKS_SKIP_PACIFIDLOG_PER_STEP
 	thumb_func_start PacifidlogBridgePerStepCallback
 PacifidlogBridgePerStepCallback:
 	push {r4, r5, r6, r7, lr}
@@ -790,6 +792,7 @@ _0809D6F6:
 	bx r0
 	.align 2, 0
 	thumb_func_end PacifidlogBridgePerStepCallback
+.endif
 
 	thumb_func_start SetLoweredForetreeBridgeMetatile
 SetLoweredForetreeBridgeMetatile:

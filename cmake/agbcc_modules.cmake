@@ -266,6 +266,11 @@ add_agbcc_module(FIELD_TASKS_STANDING_ON_SAME_PACIFIDLOG field_tasks_standing_on
     DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_STANDING_ON_SAME_PACIFIDLOG)
 add_custom_target(field_tasks_standing_on_same_pacifidlog_candidate
     DEPENDS "${FIELD_TASKS_STANDING_ON_SAME_PACIFIDLOG_C_OBJECT}")
+add_agbcc_module(FIELD_TASKS_PACIFIDLOG_PER_STEP field_tasks_pacifidlog_per_step NO_APPEND
+    SOURCE field_tasks
+    DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_PACIFIDLOG_PER_STEP)
+add_custom_target(field_tasks_pacifidlog_per_step_candidate
+    DEPENDS "${FIELD_TASKS_PACIFIDLOG_PER_STEP_C_OBJECT}")
 
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
@@ -1719,6 +1724,7 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_TASKS_UPDATE_FLOATING_C_OBJECT}"
     "${FIELD_TASKS_STANDING_ON_NEW_PACIFIDLOG_C_OBJECT}"
     "${FIELD_TASKS_STANDING_ON_SAME_PACIFIDLOG_C_OBJECT}"
+    "${FIELD_TASKS_PACIFIDLOG_PER_STEP_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o")
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
