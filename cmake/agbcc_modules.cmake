@@ -251,6 +251,11 @@ add_agbcc_module(FIELD_TASKS_UPDATE_FULLY_SUBMERGED field_tasks_update_fully_sub
     DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_UPDATE_FULLY_SUBMERGED)
 add_custom_target(field_tasks_update_fully_submerged_candidate
     DEPENDS "${FIELD_TASKS_UPDATE_FULLY_SUBMERGED_C_OBJECT}")
+add_agbcc_module(FIELD_TASKS_UPDATE_FLOATING field_tasks_update_floating NO_APPEND
+    SOURCE field_tasks
+    DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_UPDATE_FLOATING)
+add_custom_target(field_tasks_update_floating_candidate
+    DEPENDS "${FIELD_TASKS_UPDATE_FLOATING_C_OBJECT}")
 
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
@@ -1701,6 +1706,7 @@ list(INSERT LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks_after_get_pacifidlog_offsets.o"
     "${FIELD_TASKS_UPDATE_HALF_SUBMERGED_C_OBJECT}"
     "${FIELD_TASKS_UPDATE_FULLY_SUBMERGED_C_OBJECT}"
+    "${FIELD_TASKS_UPDATE_FLOATING_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o")
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS

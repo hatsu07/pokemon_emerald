@@ -411,6 +411,7 @@ _0809D42C: .4byte sFullySubmergedBridgeMetatileOffsets
 	thumb_func_end UpdateFullySubmergedBridgeMetatiles
 .endif
 
+.ifndef FIELD_TASKS_SKIP_UPDATE_FLOATING
 	thumb_func_start UpdateFloatingBridgeMetatiles
 UpdateFloatingBridgeMetatiles:
 	push {r4, r5, lr}
@@ -431,6 +432,7 @@ UpdateFloatingBridgeMetatiles:
 	.align 2, 0
 _0809D450: .4byte sFloatingBridgeMetatileOffsets
 	thumb_func_end UpdateFloatingBridgeMetatiles
+.endif
 
 	thumb_func_start StandingOnNewPacifidlogBridge
 StandingOnNewPacifidlogBridge:
