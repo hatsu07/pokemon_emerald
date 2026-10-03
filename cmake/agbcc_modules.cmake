@@ -7158,3 +7158,16 @@ add_agbcc_module(POKEMON_STORAGE_TRANSFER_TAIL pokemon_storage_system_transfer_t
         "PokemonStorageTransferUtil_DmaFillRows=168")
 list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_TRANSFER_TAIL_C_OBJECT}")
 # END BATCH4679 POKEMON STORAGE TRANSFER TAIL
+
+# BEGIN BATCH4684 POKEMON STORAGE TILEMAPUTIL TAIL
+add_agbcc_module(POKEMON_STORAGE_TILEMAPUTIL_TAIL pokemon_storage_system_tilemaputil_tail NO_APPEND
+    SOURCE pokemon_storage_system
+    DEFINES POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE
+    SYMBOL_SIZES
+        "TilemapUtil_SetRect=72"
+        "TilemapUtil_Move=292"
+        "TilemapUtil_Update=72"
+        "TilemapUtil_DrawPrev=152"
+        "TilemapUtil_Draw=152")
+list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_TILEMAPUTIL_TAIL_C_OBJECT}")
+# END BATCH4684 POKEMON STORAGE TILEMAPUTIL TAIL

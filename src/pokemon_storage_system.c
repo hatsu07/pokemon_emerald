@@ -70,7 +70,7 @@ void CpuSet(const void *src, void *dest, u32 control);
 #define Dma3FillLarge16_(value, dest, size)                                    \
   Dma3FillLarge_(value, dest, size, 16)
 
-#ifndef POKEMON_STORAGE_TRANSFER_TAIL_MODE
+#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE)
 struct StoragePcTask {
   void (*func)(u8);
   u8 isActive;
@@ -1790,6 +1790,150 @@ void Cb_DepositMenu(u8 taskId) {
 
 #undef STORAGE_MAIN_INPUT_PSS
 #undef STORAGE_CHOOSE_BOX_MENU_PTR
+#elif defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE)
+
+struct TilemapUtil_RectData
+{
+    s16 x;
+    s16 y;
+    u16 width;
+    u16 height;
+    s16 destX;
+    s16 destY;
+};
+
+struct TilemapUtil
+{
+    struct TilemapUtil_RectData prev;
+    struct TilemapUtil_RectData cur;
+    const void *savedTilemap;
+    const void *tilemap;
+    u16 altWidth;
+    u16 altHeight;
+    u16 width;
+    u16 height;
+    u16 rowSize;
+    u8 tileSize;
+    u8 bg;
+    bool8 active;
+};
+
+extern struct TilemapUtil *sTilemapUtil;
+extern u16 sNumTilemapUtilIds;
+
+void CopyToBgTilemapBufferRect(
+    u8 bg,
+    const void *src,
+    u8 destX,
+    u8 destY,
+    u8 width,
+    u8 height);
+
+void TilemapUtil_DrawPrev(u8 id);
+void TilemapUtil_Draw(u8 id);
+
+void TilemapUtil_SetRect(u8 id, u16 x, u16 y, u16 width, u16 height)
+{
+    if (id >= sNumTilemapUtilIds)
+        return;
+
+    sTilemapUtil[id].cur.x = x;
+    sTilemapUtil[id].cur.y = y;
+    sTilemapUtil[id].cur.width = width;
+    sTilemapUtil[id].cur.height = height;
+    sTilemapUtil[id].active = TRUE;
+}
+
+void TilemapUtil_Move(u8 id, u8 mode, s8 val)
+{
+    if (id >= sNumTilemapUtilIds)
+        return;
+
+    switch (mode)
+    {
+    case 0:
+        sTilemapUtil[id].cur.destX += val;
+        sTilemapUtil[id].cur.width -= val;
+        break;
+    case 1:
+        sTilemapUtil[id].cur.x += val;
+        sTilemapUtil[id].cur.width += val;
+        break;
+    case 2:
+        sTilemapUtil[id].cur.destY += val;
+        sTilemapUtil[id].cur.height -= val;
+        break;
+    case 3:
+        sTilemapUtil[id].cur.y -= val;
+        sTilemapUtil[id].cur.height += val;
+        break;
+    case 4:
+        sTilemapUtil[id].cur.destX += val;
+        break;
+    case 5:
+        sTilemapUtil[id].cur.destY += val;
+        break;
+    }
+
+    sTilemapUtil[id].active = TRUE;
+}
+
+void TilemapUtil_Update(u8 id)
+{
+    if (id >= sNumTilemapUtilIds)
+        return;
+
+    if (sTilemapUtil[id].savedTilemap != NULL)
+        TilemapUtil_DrawPrev(id);
+
+    TilemapUtil_Draw(id);
+    sTilemapUtil[id].prev = sTilemapUtil[id].cur;
+}
+
+void TilemapUtil_DrawPrev(u8 id)
+{
+    s32 i;
+    u32 adder = sTilemapUtil[id].tileSize * sTilemapUtil[id].altWidth;
+    const void *tiles =
+        (sTilemapUtil[id].savedTilemap
+         + (adder * sTilemapUtil[id].prev.destY))
+        + (sTilemapUtil[id].tileSize * sTilemapUtil[id].prev.destX);
+
+    for (i = 0; i < sTilemapUtil[id].prev.height; i++)
+    {
+        CopyToBgTilemapBufferRect(
+            sTilemapUtil[id].bg,
+            tiles,
+            sTilemapUtil[id].prev.destX,
+            sTilemapUtil[id].prev.destY + i,
+            sTilemapUtil[id].prev.width,
+            1);
+        tiles += adder;
+    }
+}
+
+void TilemapUtil_Draw(u8 id)
+{
+    s32 i;
+    u32 adder = sTilemapUtil[id].tileSize * sTilemapUtil[id].width;
+    const void *tiles =
+        (sTilemapUtil[id].tilemap
+         + (adder * sTilemapUtil[id].cur.y))
+        + (sTilemapUtil[id].tileSize * sTilemapUtil[id].cur.x);
+
+    for (i = 0; i < sTilemapUtil[id].cur.height; i++)
+    {
+        CopyToBgTilemapBufferRect(
+            sTilemapUtil[id].bg,
+            tiles,
+            sTilemapUtil[id].cur.destX,
+            sTilemapUtil[id].cur.destY + i,
+            sTilemapUtil[id].cur.width,
+            1);
+        tiles += adder;
+    }
+}
+
 #else /* POKEMON_STORAGE_TRANSFER_TAIL_MODE */
 
 #define PSS_CPU_SET_16BIT 0
