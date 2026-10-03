@@ -7279,3 +7279,20 @@ add_agbcc_module(POKEMON_STORAGE_ITEM_ICON_CALLBACKS pokemon_storage_system_item
         "RestorePokemonStorage=4")
 list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_ITEM_ICON_CALLBACKS_C_OBJECT}")
 # END BATCH4716 POKEMON STORAGE ITEM ICON CALLBACKS
+
+# BEGIN BATCH4721 POKEMON STORAGE ITEM INFO HELPERS
+add_agbcc_module(POKEMON_STORAGE_ITEM_INFO_HELPERS pokemon_storage_system_item_info_helpers NO_APPEND
+    SOURCE pokemon_storage_system
+    DEFINES POKEMON_STORAGE_ITEM_INFO_HELPERS_MODE
+    SYMBOL_SIZES
+        "SetItemIconCallback=316"
+        "SetItemIconActive=84"
+        "GetItemIconPic=16"
+        "GetItemIconPalette=16"
+        "Cb_HandleMovingMonFromParty=100"
+        "InitItemInfoWindow=52"
+        "UpdateItemInfoWindowSlideIn=152"
+        "UpdateItemInfoWindowSlideOut=208"
+        "DrawItemInfoWindow=148")
+list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_ITEM_INFO_HELPERS_C_OBJECT}")
+# END BATCH4721 POKEMON STORAGE ITEM INFO HELPERS

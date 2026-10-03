@@ -70,7 +70,7 @@ void CpuSet(const void *src, void *dest, u32 control);
 #define Dma3FillLarge16_(value, dest, size)                                    \
   Dma3FillLarge_(value, dest, size, 16)
 
-#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE) && !defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE) && !defined(POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_MODE) && !defined(POKEMON_STORAGE_BOXMON_MUTATION_MODE) && !defined(POKEMON_STORAGE_DATA_ACCESSORS_MODE) && !defined(POKEMON_STORAGE_ITEM_ICON_CALLBACKS_MODE)
+#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE) && !defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE) && !defined(POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_MODE) && !defined(POKEMON_STORAGE_BOXMON_MUTATION_MODE) && !defined(POKEMON_STORAGE_DATA_ACCESSORS_MODE) && !defined(POKEMON_STORAGE_ITEM_ICON_CALLBACKS_MODE) && !defined(POKEMON_STORAGE_ITEM_INFO_HELPERS_MODE)
 struct StoragePcTask {
   void (*func)(u8);
   u8 isActive;
@@ -1790,6 +1790,282 @@ void Cb_DepositMenu(u8 taskId) {
 
 #undef STORAGE_MAIN_INPUT_PSS
 #undef STORAGE_CHOOSE_BOX_MENU_PTR
+#elif defined(POKEMON_STORAGE_ITEM_INFO_HELPERS_MODE)
+
+#define PSS_INFO_FALSE 0
+#define PSS_MAX_ITEM_ICONS 3
+
+struct PokemonStorageItemInfoSpriteCompat;
+typedef void (*PokemonStorageItemInfoSpriteCallback)(struct PokemonStorageItemInfoSpriteCompat *);
+
+struct PokemonStorageItemInfoOamCompat
+{
+    u32 y:8;
+    u32 affineMode:2;
+    u32 objMode:2;
+    u32 mosaic:1;
+    u32 bpp:1;
+    u32 shape:2;
+
+    u32 x:9;
+    u32 matrixNum:5;
+    u32 size:2;
+
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+struct PokemonStorageItemInfoSpriteCompat
+{
+    struct PokemonStorageItemInfoOamCompat oam;
+    u8 filler08[0x14];
+    PokemonStorageItemInfoSpriteCallback callback;
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
+    u8 filler28[6];
+    s16 data[8];
+    u8 filler3E_bits0_1:2;
+    u8 invisible:1;
+    u8 filler3E_bits3_7:5;
+    u8 flags3F;
+};
+
+struct PokemonStorageItemInfoIconCompat
+{
+    struct PokemonStorageItemInfoSpriteCompat *sprite;
+    u8 filler04[8];
+    bool8 active;
+    u8 filler0D[3];
+};
+
+struct PokemonStorageItemInfoHelpersCompat
+{
+    u8 filler0000[0xCE6];
+    u16 displayMonItemId;
+    u8 filler0CE8[0x151C];
+    struct PokemonStorageItemInfoIconCompat itemIcons[PSS_MAX_ITEM_ICONS];
+    u16 movingItemId;
+    u16 itemInfoWindowOffset;
+};
+
+extern struct PokemonStorageItemInfoHelpersCompat *sPSSData;
+extern const u8 sPokemonStorageItemInfoFrame_Gfx[];
+
+const u32 *GetItemIconPicOrPalette(u16 itemId, u8 which);
+u8 IsActiveItemMoving(void);
+const u8 *ItemId_GetDescription(u16 itemId);
+void FillWindowPixelBuffer(u8 windowId, u8 fillValue);
+void AddTextPrinterParameterized5(
+    u8 windowId,
+    u8 fontId,
+    const u8 *str,
+    s8 x,
+    s8 y,
+    s8 speed,
+    const void *callback,
+    u8 letterSpacing,
+    u8 lineSpacing);
+void LoadBgTiles(u8 bg, const void *src, u16 size, u16 destOffset);
+u16 GetBgAttribute(u8 bg, u8 attributeId);
+void WriteSequenceToBgTilemapBuffer(
+    u8 bg,
+    u16 firstTileNum,
+    u8 x,
+    u8 y,
+    u8 width,
+    u8 height,
+    u8 palette,
+    u16 numTiles);
+void FillBgTilemapBufferRect(
+    u8 bg,
+    u16 tileNum,
+    u8 x,
+    u8 y,
+    u8 width,
+    u8 height,
+    u8 palette);
+void ScheduleBgCopyTilemapToVram(u8 bg);
+
+void SpriteCB_ItemIcon_WaitAnim(struct PokemonStorageItemInfoSpriteCompat *sprite);
+void SpriteCB_ItemIcon_ToHand(struct PokemonStorageItemInfoSpriteCompat *sprite);
+void SpriteCB_ItemIcon_ToMon(struct PokemonStorageItemInfoSpriteCompat *sprite);
+void SpriteCB_ItemIcon_SwapToHand(struct PokemonStorageItemInfoSpriteCompat *sprite);
+void SpriteCB_ItemIcon_SwapToMon(struct PokemonStorageItemInfoSpriteCompat *sprite);
+void SpriteCB_ItemIcon_HideParty(struct PokemonStorageItemInfoSpriteCompat *sprite);
+
+#define sItemIconId data[0]
+#define sState      data[0]
+#define sCursorArea data[6]
+#define sCursorPos  data[7]
+
+void DrawItemInfoWindow(u32 x);
+
+void SetItemIconCallback(u8 id, u8 callbackId, u8 cursorArea, u8 cursorPos)
+{
+    if (id >= PSS_MAX_ITEM_ICONS)
+        return;
+
+    switch (callbackId)
+    {
+    case 0:
+        sPSSData->itemIcons[id].sprite->sItemIconId = id;
+        sPSSData->itemIcons[id].sprite->callback = SpriteCB_ItemIcon_WaitAnim;
+        break;
+    case 1:
+        sPSSData->itemIcons[id].sprite->sState = 0;
+        sPSSData->itemIcons[id].sprite->callback = SpriteCB_ItemIcon_ToHand;
+        break;
+    case 2:
+        sPSSData->itemIcons[id].sprite->sState = 0;
+        sPSSData->itemIcons[id].sprite->sCursorArea = cursorArea;
+        sPSSData->itemIcons[id].sprite->sCursorPos = cursorPos;
+        sPSSData->itemIcons[id].sprite->callback = SpriteCB_ItemIcon_ToMon;
+        break;
+    case 3:
+        sPSSData->itemIcons[id].sprite->sState = 0;
+        sPSSData->itemIcons[id].sprite->callback = SpriteCB_ItemIcon_SwapToHand;
+        sPSSData->itemIcons[id].sprite->sCursorArea = cursorArea;
+        sPSSData->itemIcons[id].sprite->sCursorPos = cursorPos;
+        break;
+    case 4:
+        sPSSData->itemIcons[id].sprite->sState = 0;
+        sPSSData->itemIcons[id].sprite->sCursorArea = cursorArea;
+        sPSSData->itemIcons[id].sprite->sCursorPos = cursorPos;
+        sPSSData->itemIcons[id].sprite->callback = SpriteCB_ItemIcon_SwapToMon;
+        break;
+    case 7:
+        sPSSData->itemIcons[id].sprite->callback = SpriteCB_ItemIcon_HideParty;
+        break;
+    }
+}
+
+void SetItemIconActive(u8 id, bool8 active)
+{
+    if (id >= PSS_MAX_ITEM_ICONS)
+        return;
+
+    sPSSData->itemIcons[id].active = active;
+    sPSSData->itemIcons[id].sprite->invisible = (active == PSS_INFO_FALSE);
+}
+
+const u32 *GetItemIconPic(u16 itemId)
+{
+    return GetItemIconPicOrPalette(itemId, 0);
+}
+
+const u32 *GetItemIconPalette(u16 itemId)
+{
+    return GetItemIconPicOrPalette(itemId, 1);
+}
+
+/*
+ * Upstream Pokemon Storage owner names this PrintItemDescription.
+ * This Japanese decomp keeps the existing Cb_HandleMovingMonFromParty link name
+ * because another global PrintItemDescription already exists elsewhere.
+ */
+void Cb_HandleMovingMonFromParty(void)
+{
+    const u8 *description;
+
+    if (IsActiveItemMoving())
+        description = ItemId_GetDescription(sPSSData->movingItemId);
+    else
+        description = ItemId_GetDescription(sPSSData->displayMonItemId);
+
+    FillWindowPixelBuffer(2, 0x11);
+    AddTextPrinterParameterized5(2, 1, description, 4, 0, 0, 0, 0, 1);
+}
+
+void InitItemInfoWindow(void)
+{
+    sPSSData->itemInfoWindowOffset = 21;
+    LoadBgTiles(0, sPokemonStorageItemInfoFrame_Gfx, 0x80, 0x13A);
+    DrawItemInfoWindow(0);
+}
+
+bool8 UpdateItemInfoWindowSlideIn(void)
+{
+    s32 i;
+    s32 pos;
+
+    if (sPSSData->itemInfoWindowOffset == 0)
+        return PSS_INFO_FALSE;
+
+    sPSSData->itemInfoWindowOffset--;
+    pos = 21 - sPSSData->itemInfoWindowOffset;
+    for (i = 0; i < pos; i++)
+        WriteSequenceToBgTilemapBuffer(
+            0,
+            GetBgAttribute(0, 10) + 0x14 + sPSSData->itemInfoWindowOffset + i,
+            i,
+            13,
+            1,
+            7,
+            15,
+            21);
+
+    DrawItemInfoWindow(pos);
+    return (sPSSData->itemInfoWindowOffset != 0);
+}
+
+bool8 UpdateItemInfoWindowSlideOut(void)
+{
+    s32 i;
+    s32 pos;
+
+    if (sPSSData->itemInfoWindowOffset == 22)
+        return PSS_INFO_FALSE;
+
+    if (sPSSData->itemInfoWindowOffset == 0)
+        FillBgTilemapBufferRect(0, 0, 21, 12, 1, 9, 17);
+
+    sPSSData->itemInfoWindowOffset++;
+    pos = 21 - sPSSData->itemInfoWindowOffset;
+    for (i = 0; i < pos; i++)
+    {
+        WriteSequenceToBgTilemapBuffer(
+            0,
+            GetBgAttribute(0, 10) + 0x14 + sPSSData->itemInfoWindowOffset + i,
+            i,
+            13,
+            1,
+            7,
+            15,
+            21);
+    }
+
+    if (pos >= 0)
+        DrawItemInfoWindow(pos);
+
+    FillBgTilemapBufferRect(0, 0, pos + 1, 12, 1, 9, 17);
+    ScheduleBgCopyTilemapToVram(0);
+    return 1;
+}
+
+void DrawItemInfoWindow(u32 x)
+{
+    if (x != 0)
+    {
+        FillBgTilemapBufferRect(0, 0x13A, 0, 12, x, 1, 15);
+        FillBgTilemapBufferRect(0, 0x93A, 0, 20, x, 1, 15);
+    }
+    FillBgTilemapBufferRect(0, 0x13B, x, 13, 1, 7, 15);
+    FillBgTilemapBufferRect(0, 0x13C, x, 12, 1, 1, 15);
+    FillBgTilemapBufferRect(0, 0x13D, x, 20, 1, 1, 15);
+    ScheduleBgCopyTilemapToVram(0);
+}
+
+#undef sCursorPos
+#undef sCursorArea
+#undef sState
+#undef sItemIconId
+#undef PSS_MAX_ITEM_ICONS
+#undef PSS_INFO_FALSE
+
 #elif defined(POKEMON_STORAGE_ITEM_ICON_CALLBACKS_MODE)
 
 #define PSS_ITEM_FALSE 0
