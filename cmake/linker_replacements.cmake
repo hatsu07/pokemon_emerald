@@ -2057,3 +2057,31 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH4687 POKEMON STORAGE TILEMAPUTIL SETUP LINKER
+
+# BEGIN BATCH4693 POKEMON STORAGE WALDA LINKER
+string(CONCAT POKEMON_STORAGE_WALDA_OLD_PLACEMENT
+    "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_setup.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_tail.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_transfer_tail.o(.text);")
+string(CONCAT POKEMON_STORAGE_WALDA_NEW_PLACEMENT
+    "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_walda.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_setup.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_tail.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_transfer_tail.o(.text);")
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${POKEMON_STORAGE_WALDA_OLD_PLACEMENT}"
+    POKEMON_STORAGE_WALDA_POS)
+if(POKEMON_STORAGE_WALDA_POS EQUAL -1)
+    message(FATAL_ERROR "Batch4693 Pokemon storage C/ASM/Walda/Tilemap/transfer placement missing")
+endif()
+string(REPLACE
+    "${POKEMON_STORAGE_WALDA_OLD_PLACEMENT}"
+    "${POKEMON_STORAGE_WALDA_NEW_PLACEMENT}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH4693 POKEMON STORAGE WALDA LINKER

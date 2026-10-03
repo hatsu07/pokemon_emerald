@@ -7185,3 +7185,23 @@ add_agbcc_module(POKEMON_STORAGE_TILEMAPUTIL_SETUP pokemon_storage_system_tilema
         "TilemapUtil_SetPos=60")
 list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_TILEMAPUTIL_SETUP_C_OBJECT}")
 # END BATCH4687 POKEMON STORAGE TILEMAPUTIL SETUP
+
+# BEGIN BATCH4693 POKEMON STORAGE WALDA
+add_agbcc_module(POKEMON_STORAGE_WALDA pokemon_storage_system_walda NO_APPEND
+    SOURCE pokemon_storage_system
+    DEFINES POKEMON_STORAGE_WALDA_MODE
+    SYMBOL_SIZES
+        "ResetWaldaWallpaper=84"
+        "SetWaldaWallpaperLockedOrUnlocked=20"
+        "IsWaldaWallpaperUnlocked=20"
+        "GetWaldaWallpaperPatternId=20"
+        "SetWaldaWallpaperPatternId=32"
+        "GetWaldaWallpaperIconId=20"
+        "SetWaldaWallpaperIconId=32"
+        "GetWaldaWallpaperColorsPtr=20"
+        "SetWaldaWallpaperColors=36"
+        "GetWaldaPhrasePtr=20"
+        "SetWaldaPhrase=28"
+        "IsWaldaPhraseEmpty=36")
+list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_WALDA_C_OBJECT}")
+# END BATCH4693 POKEMON STORAGE WALDA

@@ -70,7 +70,7 @@ void CpuSet(const void *src, void *dest, u32 control);
 #define Dma3FillLarge16_(value, dest, size)                                    \
   Dma3FillLarge_(value, dest, size, 16)
 
-#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE)
+#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE)
 struct StoragePcTask {
   void (*func)(u8);
   u8 isActive;
@@ -1790,6 +1790,103 @@ void Cb_DepositMenu(u8 taskId) {
 
 #undef STORAGE_MAIN_INPUT_PSS
 #undef STORAGE_CHOOSE_BOX_MENU_PTR
+#elif defined(POKEMON_STORAGE_WALDA_MODE)
+
+typedef unsigned int bool32;
+
+#define PSS_WALDA_EOS 0xFF
+#define PSS_WALDA_PATTERN_COUNT 16
+#define PSS_WALDA_ICON_COUNT 30
+
+struct PokemonStorageWaldaPhraseCompat
+{
+    u16 colors[2];
+    u8 text[16];
+    u8 iconId;
+    u8 patternId;
+    bool8 patternUnlocked;
+};
+
+struct PokemonStorageSaveBlock1WaldaCompat
+{
+    u8 filler[0x3D70];
+    struct PokemonStorageWaldaPhraseCompat waldaPhrase;
+};
+
+extern struct PokemonStorageSaveBlock1WaldaCompat *gSaveBlock1Ptr;
+
+void ResetWaldaWallpaper(void)
+{
+    gSaveBlock1Ptr->waldaPhrase.iconId = 0;
+    gSaveBlock1Ptr->waldaPhrase.patternId = 0;
+    gSaveBlock1Ptr->waldaPhrase.patternUnlocked = FALSE;
+    gSaveBlock1Ptr->waldaPhrase.colors[0] = 0x7B35;
+    gSaveBlock1Ptr->waldaPhrase.colors[1] = 0x6186;
+    gSaveBlock1Ptr->waldaPhrase.text[0] = PSS_WALDA_EOS;
+}
+
+void SetWaldaWallpaperLockedOrUnlocked(bool32 unlocked)
+{
+    gSaveBlock1Ptr->waldaPhrase.patternUnlocked = unlocked;
+}
+
+bool32 IsWaldaWallpaperUnlocked(void)
+{
+    return gSaveBlock1Ptr->waldaPhrase.patternUnlocked;
+}
+
+u32 GetWaldaWallpaperPatternId(void)
+{
+    return gSaveBlock1Ptr->waldaPhrase.patternId;
+}
+
+void SetWaldaWallpaperPatternId(u8 id)
+{
+    if (id < PSS_WALDA_PATTERN_COUNT)
+        gSaveBlock1Ptr->waldaPhrase.patternId = id;
+}
+
+u32 GetWaldaWallpaperIconId(void)
+{
+    return gSaveBlock1Ptr->waldaPhrase.iconId;
+}
+
+void SetWaldaWallpaperIconId(u8 id)
+{
+    if (id < PSS_WALDA_ICON_COUNT)
+        gSaveBlock1Ptr->waldaPhrase.iconId = id;
+}
+
+u16 *GetWaldaWallpaperColorsPtr(void)
+{
+    return gSaveBlock1Ptr->waldaPhrase.colors;
+}
+
+void SetWaldaWallpaperColors(u16 color1, u16 color2)
+{
+    gSaveBlock1Ptr->waldaPhrase.colors[0] = color1;
+    gSaveBlock1Ptr->waldaPhrase.colors[1] = color2;
+}
+
+u8 *GetWaldaPhrasePtr(void)
+{
+    return gSaveBlock1Ptr->waldaPhrase.text;
+}
+
+void SetWaldaPhrase(const u8 *src)
+{
+    StringCopy(gSaveBlock1Ptr->waldaPhrase.text, src);
+}
+
+bool32 IsWaldaPhraseEmpty(void)
+{
+    return (gSaveBlock1Ptr->waldaPhrase.text[0] == PSS_WALDA_EOS);
+}
+
+#undef PSS_WALDA_ICON_COUNT
+#undef PSS_WALDA_PATTERN_COUNT
+#undef PSS_WALDA_EOS
+
 #elif defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE)
 
 #define PSS_BG_TYPE_NORMAL 0
