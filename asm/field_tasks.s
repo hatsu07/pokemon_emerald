@@ -388,6 +388,7 @@ _0809D408: .4byte sHalfSubmergedBridgeMetatileOffsets
 	thumb_func_end UpdateHalfSubmergedBridgeMetatiles
 .endif
 
+.ifndef FIELD_TASKS_SKIP_UPDATE_FULLY
 	thumb_func_start UpdateFullySubmergedBridgeMetatiles
 UpdateFullySubmergedBridgeMetatiles:
 	push {r4, r5, lr}
@@ -408,6 +409,7 @@ UpdateFullySubmergedBridgeMetatiles:
 	.align 2, 0
 _0809D42C: .4byte sFullySubmergedBridgeMetatileOffsets
 	thumb_func_end UpdateFullySubmergedBridgeMetatiles
+.endif
 
 	thumb_func_start UpdateFloatingBridgeMetatiles
 UpdateFloatingBridgeMetatiles:
