@@ -1539,6 +1539,7 @@ _0809DC88: .4byte 0x206
 .endif
 
 .ifndef FIELD_TASKS_STOP_AFTER_SOOTOPOLIS_ICE_PER_STEP
+.ifndef FIELD_TASKS_SKIP_ASH_GRASS_PER_STEP
 	thumb_func_start AshGrassPerStepCallback
 AshGrassPerStepCallback:
 	push {r4, r5, lr}
@@ -1643,7 +1644,9 @@ _0809DD5C: .4byte 0x206
 _0809DD60: .4byte 0x4048
 _0809DD64: .4byte 0x0000270E
 	thumb_func_end AshGrassPerStepCallback
+.endif
 
+.ifndef FIELD_TASKS_STOP_AFTER_ASH_GRASS_PER_STEP
 	thumb_func_start SetCrackedFloorHoleMetatile
 SetCrackedFloorHoleMetatile:
 	push {r4, r5, lr}
@@ -2028,6 +2031,7 @@ _0809E03A:
 	pop {r0}
 	bx r0
 	thumb_func_end Task_MuddySlope
+.endif
 .endif
 .endif
 .endif

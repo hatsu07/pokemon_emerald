@@ -64,6 +64,9 @@ u8 MetatileBehavior_IsThinIce(u8 behavior);
 u8 MetatileBehavior_IsCrackedIce(u8 behavior);
 void CurrentMapDrawMetatileAt(s16 x, s16 y);
 void MarkIcePuzzleCoordVisited(s16 x, s16 y);
+u8 MetatileBehavior_IsAshGrass(u8 behavior);
+void StartAshFieldEffect(s16 x, s16 y, u16 metatileId, u8 duration);
+u8 CheckBagHasItem(u16 itemId, u16 count);
 u8 ScriptContext2_IsEnabled(void);
 void UpdateAmbientCry(s16 *state, u16 *delay);
 
@@ -73,6 +76,34 @@ void Task_RunPerStepCallback(u8 taskId)
     int callbackId = gTasks[taskId].data[0];
 
     sPerStepCallbacks[callbackId](taskId);
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_ASH_GRASS_PER_STEP)
+void AshGrassPerStepCallback(u8 taskId)
+{
+    s16 x, y;
+    u16 *ashGatherCount;
+    s16 *data = sTaskWork1[taskId];
+
+    PlayerGetDestCoords(&x, &y);
+    if (x == data[1] && y == data[2])
+        return;
+    data[1] = x;
+    data[2] = y;
+    if (MetatileBehavior_IsAshGrass(MapGridGetMetatileBehaviorAt(x, y)))
+    {
+        if (MapGridGetMetatileIdAt(x, y) == 0x20a)
+            StartAshFieldEffect(x, y, 0x212, 4);
+        else
+            StartAshFieldEffect(x, y, 0x206, 4);
+        if (CheckBagHasItem(0x10e, 1))
+        {
+            ashGatherCount = GetVarPointer(0x4048);
+            if (*ashGatherCount < 9999)
+                (*ashGatherCount)++;
+        }
+    }
 }
 #endif
 
