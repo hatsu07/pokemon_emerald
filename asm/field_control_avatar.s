@@ -1756,6 +1756,7 @@ _0809C508:
 	thumb_func_end CheckStandardWildEncounter
 .endif
 
+.ifndef FIELD_CONTROL_AVATAR_START_AFTER_GET_WARP_EVENT_AT_POSITION
 	thumb_func_start TryArrowWarp
 TryArrowWarp:
 	push {r4, r5, r6, r7, lr}
@@ -2285,6 +2286,7 @@ _0809C91E:
 	pop {r1}
 	bx r1
 	thumb_func_end GetWarpEventAtPosition
+.endif
 
 	thumb_func_start TryRunCoordEventScript
 TryRunCoordEventScript:

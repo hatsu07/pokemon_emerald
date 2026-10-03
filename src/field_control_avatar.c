@@ -375,3 +375,314 @@ u8 CheckStandardWildEncounter(u16 metatileBehavior)
 }
 #endif
 /* END BATCH4646 FIELD CONTROL AVATAR STEP-STATE CLUSTER */
+
+/* BEGIN BATCH4653 FIELD CONTROL AVATAR WARP CLUSTER */
+struct FieldControlWarpEventCompat
+{
+    s16 x;
+    s16 y;
+    u8 elevation;
+    u8 warpId;
+    u8 mapNum;
+    u8 mapGroup;
+};
+
+struct FieldControlMapEventsWarpCompat
+{
+    u8 objectEventCount;
+    u8 warpCount;
+    u8 coordEventCount;
+    u8 bgEventCount;
+    const void *objectEvents;
+    const struct FieldControlWarpEventCompat *warps;
+};
+
+struct FieldControlMapHeaderWarpCompat
+{
+    const void *mapLayout;
+    const struct FieldControlMapEventsWarpCompat *events;
+};
+
+struct FieldControlWarpDataCompat
+{
+    s8 mapGroup;
+    s8 mapNum;
+    s8 warpId;
+    u8 padding;
+    s16 x;
+    s16 y;
+};
+
+struct FieldControlSaveBlock1WarpCompat
+{
+    s16 posX;
+    s16 posY;
+    struct FieldControlWarpDataCompat location;
+};
+
+extern struct FieldControlMapHeaderWarpCompat gMapHeaderWarp __asm__("gMapHeader");
+extern struct FieldControlSaveBlock1WarpCompat *gSaveBlock1PtrWarp __asm__("gSaveBlock1Ptr");
+
+void StoreInitialPlayerAvatarState(void);
+void DoWarp(void);
+void DoDoorWarp(void);
+void DoEscalatorWarp(u8 metatileBehavior);
+void DoLavaridgeGymB1FWarp(void);
+void DoLavaridgeGym1FWarp(void);
+void DoTeleportTileWarp(void);
+void DoSpinExitWarp(void);
+void DoMossdeepGymWarp(void);
+void WarpIntoSecretBase(struct MapPosition *position, const struct FieldControlMapEventsWarpCompat *events);
+
+u8 MetatileBehavior_IsOpenSecretBaseDoor(u8 metatileBehavior);
+u8 MetatileBehavior_IsWarpDoor(u8 metatileBehavior);
+u8 MetatileBehavior_IsLadder(u8 metatileBehavior);
+u8 MetatileBehavior_IsEscalator(u8 metatileBehavior);
+u8 MetatileBehavior_IsNonAnimDoor(u8 metatileBehavior);
+u8 MetatileBehavior_IsLavaridgeB1FWarp(u8 metatileBehavior);
+u8 MetatileBehavior_IsLavaridge1FWarp(u8 metatileBehavior);
+u8 MetatileBehavior_IsAquaHideoutWarp(u8 metatileBehavior);
+u8 MetatileBehavior_IsMtPyreHole(u8 metatileBehavior);
+u8 MetatileBehavior_IsMossdeepGymWarp(u8 metatileBehavior);
+u8 MetatileBehavior_IsWarpOrBridge(u8 metatileBehavior);
+u8 MetatileBehavior_IsNorthArrowWarp(u8 metatileBehavior);
+u8 MetatileBehavior_IsSouthArrowWarp(u8 metatileBehavior);
+u8 MetatileBehavior_IsWestArrowWarp(u8 metatileBehavior);
+u8 MetatileBehavior_IsEastArrowWarp(u8 metatileBehavior);
+
+u8 GetCurrentTrainerHillMapId(void);
+u8 GetNumFloorsInTrainerHillChallenge(void);
+const struct FieldControlWarpEventCompat *SetWarpDestinationTrainerHill4F(void);
+const struct FieldControlWarpEventCompat *SetWarpDestinationTrainerHillFinalFloor(u8 warpEventId);
+void SetWarpDestinationToDynamicWarp(u8 warpId);
+void SetWarpDestinationToMapWarp(s8 mapGroup, s8 mapNum, s8 warpId);
+void UpdateEscapeWarp(s16 x, s16 y);
+const struct FieldControlMapHeaderWarpCompat *Overworld_GetMapHeaderByGroupAndId(u16 mapGroup, u16 mapNum);
+void SetDynamicWarp(s32 unused, s8 mapGroup, s8 mapNum, s8 warpId);
+
+s8 GetWarpEventAtPosition(struct FieldControlMapHeaderWarpCompat *mapHeader, u16 x, u16 y, u8 elevation);
+s8 GetWarpEventAtMapPosition(struct FieldControlMapHeaderWarpCompat *mapHeader, struct MapPosition *position);
+#if defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) && !defined(FIELD_CONTROL_AVATAR_IS_WARP_METATILE_BEHAVIOR)
+u8 IsWarpMetatileBehavior(u16 metatileBehavior);
+#else
+u8 IsWarpMetatileBehavior(u8 metatileBehavior);
+#endif
+u8 IsArrowWarpMetatileBehavior(u16 metatileBehavior, u8 direction);
+void SetupWarp(struct FieldControlMapHeaderWarpCompat *mapHeader, s8 warpEventId, struct MapPosition *position);
+
+extern const u8 LilycoveCity_PokemonCenter_1F_EventScript_FavorLadyWarpOut[];
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_ARROW_WARP)
+u8 TryArrowWarp(struct MapPosition *position, u16 metatileBehavior, u8 direction)
+{
+    s8 warpEventId = GetWarpEventAtMapPosition(&gMapHeaderWarp, position);
+
+    if (IsArrowWarpMetatileBehavior(metatileBehavior, direction) == TRUE && warpEventId != -1)
+    {
+        StoreInitialPlayerAvatarState();
+        SetupWarp(&gMapHeaderWarp, warpEventId, position);
+        DoWarp();
+        return TRUE;
+    }
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_START_WARP_EVENT_SCRIPT)
+u8 TryStartWarpEventScript(struct MapPosition *position, u16 metatileBehavior)
+{
+    s8 warpEventId = GetWarpEventAtMapPosition(&gMapHeaderWarp, position);
+
+    if (warpEventId != -1 && IsWarpMetatileBehavior(metatileBehavior) == TRUE)
+    {
+        StoreInitialPlayerAvatarState();
+        SetupWarp(&gMapHeaderWarp, warpEventId, position);
+        if (MetatileBehavior_IsEscalator(metatileBehavior) == TRUE)
+        {
+            DoEscalatorWarp(metatileBehavior);
+            return TRUE;
+        }
+        if (MetatileBehavior_IsLavaridgeB1FWarp(metatileBehavior) == TRUE)
+        {
+            DoLavaridgeGymB1FWarp();
+            return TRUE;
+        }
+        if (MetatileBehavior_IsLavaridge1FWarp(metatileBehavior) == TRUE)
+        {
+            DoLavaridgeGym1FWarp();
+            return TRUE;
+        }
+        if (MetatileBehavior_IsAquaHideoutWarp(metatileBehavior) == TRUE)
+        {
+            DoTeleportTileWarp();
+            return TRUE;
+        }
+        if (MetatileBehavior_IsWarpOrBridge(metatileBehavior) == TRUE)
+        {
+            DoSpinExitWarp();
+            return TRUE;
+        }
+        if (MetatileBehavior_IsMtPyreHole(metatileBehavior) == TRUE)
+        {
+            ScriptContext1_SetupScript(LilycoveCity_PokemonCenter_1F_EventScript_FavorLadyWarpOut);
+            return TRUE;
+        }
+        if (MetatileBehavior_IsMossdeepGymWarp(metatileBehavior) == TRUE)
+        {
+            DoMossdeepGymWarp();
+            return TRUE;
+        }
+        DoWarp();
+        return TRUE;
+    }
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_IS_WARP_METATILE_BEHAVIOR)
+u8 IsWarpMetatileBehavior(u8 metatileBehavior)
+{
+    if (MetatileBehavior_IsWarpDoor(metatileBehavior) != TRUE
+     && MetatileBehavior_IsLadder(metatileBehavior) != TRUE
+     && MetatileBehavior_IsEscalator(metatileBehavior) != TRUE
+     && MetatileBehavior_IsNonAnimDoor(metatileBehavior) != TRUE
+     && MetatileBehavior_IsLavaridgeB1FWarp(metatileBehavior) != TRUE
+     && MetatileBehavior_IsLavaridge1FWarp(metatileBehavior) != TRUE
+     && MetatileBehavior_IsAquaHideoutWarp(metatileBehavior) != TRUE
+     && MetatileBehavior_IsMtPyreHole(metatileBehavior) != TRUE
+     && MetatileBehavior_IsMossdeepGymWarp(metatileBehavior) != TRUE
+     && MetatileBehavior_IsWarpOrBridge(metatileBehavior) != TRUE)
+        return FALSE;
+    return TRUE;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_IS_ARROW_WARP_METATILE_BEHAVIOR)
+u8 IsArrowWarpMetatileBehavior(u16 metatileBehavior, u8 direction)
+{
+    switch (direction)
+    {
+    case 2:
+        return MetatileBehavior_IsNorthArrowWarp(metatileBehavior);
+    case 1:
+        return MetatileBehavior_IsSouthArrowWarp(metatileBehavior);
+    case 3:
+        return MetatileBehavior_IsWestArrowWarp(metatileBehavior);
+    case 4:
+        return MetatileBehavior_IsEastArrowWarp(metatileBehavior);
+    }
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_MAP_POSITION)
+s8 GetWarpEventAtMapPosition(struct FieldControlMapHeaderWarpCompat *mapHeader, struct MapPosition *position)
+{
+    return GetWarpEventAtPosition(
+        mapHeader,
+        position->x - 7,
+        position->y - 7,
+        position->height);
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_SETUP_WARP)
+void SetupWarp(struct FieldControlMapHeaderWarpCompat *unused, s8 warpEventId, struct MapPosition *position)
+{
+    const struct FieldControlWarpEventCompat *warpEvent;
+    u8 trainerHillMapId = GetCurrentTrainerHillMapId();
+
+    if (trainerHillMapId)
+    {
+        if (trainerHillMapId == GetNumFloorsInTrainerHillChallenge())
+        {
+            if (warpEventId == 0)
+                warpEvent = &gMapHeaderWarp.events->warps[0];
+            else
+                warpEvent = SetWarpDestinationTrainerHill4F();
+        }
+        else if (trainerHillMapId == 5)
+        {
+            warpEvent = SetWarpDestinationTrainerHillFinalFloor(warpEventId);
+        }
+        else
+        {
+            warpEvent = &gMapHeaderWarp.events->warps[warpEventId];
+        }
+    }
+    else
+    {
+        warpEvent = &gMapHeaderWarp.events->warps[warpEventId];
+    }
+
+    if (warpEvent->mapNum == 0x7F)
+    {
+        SetWarpDestinationToDynamicWarp(warpEvent->warpId);
+    }
+    else
+    {
+        const struct FieldControlMapHeaderWarpCompat *mapHeader;
+
+        SetWarpDestinationToMapWarp(warpEvent->mapGroup, warpEvent->mapNum, warpEvent->warpId);
+        UpdateEscapeWarp(position->x, position->y);
+        mapHeader = Overworld_GetMapHeaderByGroupAndId(warpEvent->mapGroup, warpEvent->mapNum);
+        if (mapHeader->events->warps[warpEvent->warpId].mapNum == 0x7F)
+        {
+            SetDynamicWarp(
+                mapHeader->events->warps[warpEventId].warpId,
+                gSaveBlock1PtrWarp->location.mapGroup,
+                gSaveBlock1PtrWarp->location.mapNum,
+                warpEventId);
+        }
+    }
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_DOOR_WARP)
+u8 TryDoorWarp(struct MapPosition *position, u16 metatileBehavior, u8 direction)
+{
+    s8 warpEventId;
+
+    if (direction == 2)
+    {
+        if (MetatileBehavior_IsOpenSecretBaseDoor(metatileBehavior) == TRUE)
+        {
+            WarpIntoSecretBase(position, gMapHeaderWarp.events);
+            return TRUE;
+        }
+
+        if (MetatileBehavior_IsWarpDoor(metatileBehavior) == TRUE)
+        {
+            warpEventId = GetWarpEventAtMapPosition(&gMapHeaderWarp, position);
+            if (warpEventId != -1 && IsWarpMetatileBehavior(metatileBehavior) == TRUE)
+            {
+                StoreInitialPlayerAvatarState();
+                SetupWarp(&gMapHeaderWarp, warpEventId, position);
+                DoDoorWarp();
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_POSITION)
+s8 GetWarpEventAtPosition(struct FieldControlMapHeaderWarpCompat *mapHeader, u16 x, u16 y, u8 elevation)
+{
+    s32 i;
+    const struct FieldControlWarpEventCompat *warpEvent = mapHeader->events->warps;
+    u8 warpCount = mapHeader->events->warpCount;
+
+    for (i = 0; i < warpCount; i++, warpEvent++)
+    {
+        if ((u16)warpEvent->x == x && (u16)warpEvent->y == y)
+        {
+            if (warpEvent->elevation == elevation || warpEvent->elevation == 0)
+                return i;
+        }
+    }
+    return -1;
+}
+#endif
+/* END BATCH4653 FIELD CONTROL AVATAR WARP CLUSTER */

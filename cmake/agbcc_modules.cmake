@@ -450,6 +450,70 @@ add_agbcc_module(FIELD_CONTROL_AVATAR_CHECK_STANDARD_WILD_ENCOUNTER field_contro
 add_custom_target(field_control_avatar_check_standard_wild_encounter_candidate
     DEPENDS "${FIELD_CONTROL_AVATAR_CHECK_STANDARD_WILD_ENCOUNTER_C_OBJECT}")
 
+add_agbcc_module(FIELD_CONTROL_AVATAR_TRY_ARROW_WARP field_control_avatar_try_arrow_warp NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "TryArrowWarp=100"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_TRY_ARROW_WARP)
+add_custom_target(field_control_avatar_try_arrow_warp_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_TRY_ARROW_WARP_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_TRY_START_WARP_EVENT_SCRIPT field_control_avatar_try_start_warp_event_script NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "TryStartWarpEventScript=248"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_TRY_START_WARP_EVENT_SCRIPT)
+add_custom_target(field_control_avatar_try_start_warp_event_script_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_TRY_START_WARP_EVENT_SCRIPT_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_IS_WARP_METATILE_BEHAVIOR field_control_avatar_is_warp_metatile_behavior NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "IsWarpMetatileBehavior=160"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_IS_WARP_METATILE_BEHAVIOR)
+add_custom_target(field_control_avatar_is_warp_metatile_behavior_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_IS_WARP_METATILE_BEHAVIOR_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_IS_ARROW_WARP_METATILE_BEHAVIOR field_control_avatar_is_arrow_warp_metatile_behavior NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "IsArrowWarpMetatileBehavior=88"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_IS_ARROW_WARP_METATILE_BEHAVIOR)
+add_custom_target(field_control_avatar_is_arrow_warp_metatile_behavior_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_IS_ARROW_WARP_METATILE_BEHAVIOR_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_MAP_POSITION field_control_avatar_get_warp_event_at_map_position NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "GetWarpEventAtMapPosition=36"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_MAP_POSITION)
+add_custom_target(field_control_avatar_get_warp_event_at_map_position_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_MAP_POSITION_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_SETUP_WARP field_control_avatar_setup_warp NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "SetupWarp=200"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_SETUP_WARP)
+add_custom_target(field_control_avatar_setup_warp_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_SETUP_WARP_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_TRY_DOOR_WARP field_control_avatar_try_door_warp NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "TryDoorWarp=140"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_TRY_DOOR_WARP)
+add_custom_target(field_control_avatar_try_door_warp_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_TRY_DOOR_WARP_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_POSITION field_control_avatar_get_warp_event_at_position NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "GetWarpEventAtPosition=72"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_POSITION)
+add_custom_target(field_control_avatar_get_warp_event_at_position_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_POSITION_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_FLAG_IN_VAR)
@@ -1964,11 +2028,11 @@ if(FIELD_CONTROL_AVATAR_COORD_EVENT_SUFFIX_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar coord-event suffix anchor missing from ASM_OBJECTS")
 endif()
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_COORD_EVENT_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_check_standard_wild_encounter.o" FIELD_CONTROL_AVATAR_ENCOUNTER_SUFFIX_OBJECT_INDEX)
-if(FIELD_CONTROL_AVATAR_ENCOUNTER_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_control_avatar encounter suffix anchor missing from ASM_OBJECTS")
+list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_get_warp_event_at_position.o" FIELD_CONTROL_AVATAR_WARP_SUFFIX_OBJECT_INDEX)
+if(FIELD_CONTROL_AVATAR_WARP_SUFFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_control_avatar warp suffix anchor missing from ASM_OBJECTS")
 endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_ENCOUNTER_SUFFIX_OBJECT_INDEX})
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_WARP_SUFFIX_OBJECT_INDEX})
 list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar.o" FIELD_CONTROL_AVATAR_OBJECT_INDEX)
 if(FIELD_CONTROL_AVATAR_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar.o anchor missing from ASM_OBJECTS")
@@ -2000,7 +2064,15 @@ list(INSERT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_OBJECT_INDEX}
     "${FIELD_CONTROL_AVATAR_UPDATE_POISON_STEP_COUNTER_C_OBJECT}"
     "${FIELD_CONTROL_AVATAR_RESTART_WILD_ENCOUNTER_IMMUNITY_STEPS_C_OBJECT}"
     "${FIELD_CONTROL_AVATAR_CHECK_STANDARD_WILD_ENCOUNTER_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_check_standard_wild_encounter.o")
+    "${FIELD_CONTROL_AVATAR_TRY_ARROW_WARP_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_TRY_START_WARP_EVENT_SCRIPT_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_IS_WARP_METATILE_BEHAVIOR_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_IS_ARROW_WARP_METATILE_BEHAVIOR_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_MAP_POSITION_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_SETUP_WARP_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_TRY_DOOR_WARP_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_POSITION_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_warp_event_at_position.o")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks.o"
     FIELD_TASKS_OBJECT_INDEX)

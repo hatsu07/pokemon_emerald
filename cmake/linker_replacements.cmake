@@ -1914,6 +1914,11 @@ string(REPLACE
     "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_coord_event_script.o(.text);\n        ${FIELD_CONTROL_AVATAR_CLEAR_HAPPINESS_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_UPDATE_HAPPINESS_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_CLEAR_POISON_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_UPDATE_POISON_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_RESTART_WILD_ENCOUNTER_IMMUNITY_STEPS_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_CHECK_STANDARD_WILD_ENCOUNTER_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_check_standard_wild_encounter.o(.text);"
     FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
     "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
+string(REPLACE
+    "${ASM_BUILD_DIR}/field_control_avatar_after_check_standard_wild_encounter.o(.text);"
+    "${FIELD_CONTROL_AVATAR_TRY_ARROW_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_WARP_EVENT_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_IS_WARP_METATILE_BEHAVIOR_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_IS_ARROW_WARP_METATILE_BEHAVIOR_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_MAP_POSITION_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_SETUP_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_DOOR_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_POSITION_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_get_warp_event_at_position.o(.text);"
+    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
+    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
 replace_linker_text_placement(
     field_control_avatar
     "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}"
