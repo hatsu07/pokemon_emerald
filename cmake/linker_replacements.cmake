@@ -1641,6 +1641,11 @@ string(REPLACE
     "${ASM_BUILD_DIR}/field_tasks_after_cracked_floor_per_step.o(.text);\n        ${FIELD_TASKS_SET_MUDDY_SLOPE_METATILE_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_set_muddy_slope_metatile.o(.text);"
     FIELD_TASKS_TEXT_PLACEMENT
     "${FIELD_TASKS_TEXT_PLACEMENT}")
+string(REPLACE
+    "${ASM_BUILD_DIR}/field_tasks_after_set_muddy_slope_metatile.o(.text);"
+    "${FIELD_TASKS_TASK_MUDDY_SLOPE_C_OBJECT}(.text);"
+    FIELD_TASKS_TEXT_PLACEMENT
+    "${FIELD_TASKS_TEXT_PLACEMENT}")
 replace_linker_text_placement(
     field_tasks
     "${FIELD_TASKS_TEXT_PLACEMENT}"

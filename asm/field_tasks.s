@@ -1872,6 +1872,7 @@ _0809DF0C: .4byte sMuddySlopeMetatiles
 .endif
 
 .ifndef FIELD_TASKS_STOP_AFTER_SET_MUDDY_SLOPE_METATILE
+.ifndef FIELD_TASKS_SKIP_TASK_MUDDY_SLOPE
 	thumb_func_start Task_MuddySlope
 Task_MuddySlope:
 	push {r4, r5, r6, r7, lr}
@@ -2040,6 +2041,7 @@ _0809E03A:
 	pop {r0}
 	bx r0
 	thumb_func_end Task_MuddySlope
+.endif
 .endif
 .endif
 .endif

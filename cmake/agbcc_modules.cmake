@@ -328,6 +328,12 @@ add_agbcc_module(FIELD_TASKS_SET_MUDDY_SLOPE_METATILE field_tasks_set_muddy_slop
 add_custom_target(field_tasks_set_muddy_slope_metatile_candidate
     DEPENDS "${FIELD_TASKS_SET_MUDDY_SLOPE_METATILE_C_OBJECT}")
 
+add_agbcc_module(FIELD_TASKS_TASK_MUDDY_SLOPE field_tasks_task_muddy_slope NO_APPEND
+    SOURCE field_tasks
+    DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_TASK_MUDDY_SLOPE)
+add_custom_target(field_tasks_task_muddy_slope_candidate
+    DEPENDS "${FIELD_TASKS_TASK_MUDDY_SLOPE_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_FLAG_IN_VAR)
@@ -1846,7 +1852,7 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_TASKS_CRACKED_FLOOR_PER_STEP_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_tasks_after_cracked_floor_per_step.o"
     "${FIELD_TASKS_SET_MUDDY_SLOPE_METATILE_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_set_muddy_slope_metatile.o")
+    "${FIELD_TASKS_TASK_MUDDY_SLOPE_C_OBJECT}")
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/item_suffix.o"

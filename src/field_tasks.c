@@ -26,8 +26,26 @@ struct FieldTasksMapHeader
     const struct FieldTasksMapLayout *mapLayout;
 };
 
+struct FieldTasksSaveBlock1
+{
+    u8 padding[4];
+    s8 mapGroup;
+    s8 mapNum;
+};
+
+struct FieldTasksCamera
+{
+    u8 active : 1;
+    u8 padding1[3];
+    s16 x;
+    u8 padding2[2];
+    s16 y;
+};
+
 extern struct FieldTasksMain gMain;
 extern struct FieldTasksMapHeader gMapHeader;
+extern struct FieldTasksSaveBlock1 *gSaveBlock1Ptr;
+extern struct FieldTasksCamera gCamera;
 void DoTimeBasedEvents(void);
 void RunTimeBasedEvents(s16 *data);
 void Task_RunPerStepCallback(u8 taskId);
@@ -70,9 +88,11 @@ void StartAshFieldEffect(s16 x, s16 y, u16 metatileId, u8 duration);
 u8 CheckBagHasItem(u16 itemId, u16 count);
 u8 MetatileBehavior_IsCrackedFloorHole(u8 behavior);
 u8 MetatileBehavior_IsCrackedFloor(u8 behavior);
+u8 MetatileBehavior_IsMuddySlope(u8 behavior);
 void VarSet(u16 id, u16 value);
 s16 GetPlayerSpeed(void);
 void SetCrackedFloorHoleMetatile(s16 x, s16 y);
+void SetMuddySlopeMetatile(s16 *data, s16 x, s16 y);
 u8 ScriptContext2_IsEnabled(void);
 void UpdateAmbientCry(s16 *state, u16 *delay);
 
@@ -82,6 +102,71 @@ void Task_RunPerStepCallback(u8 taskId)
     int callbackId = gTasks[taskId].data[0];
 
     sPerStepCallbacks[callbackId](taskId);
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_TASK_MUDDY_SLOPE)
+void Task_MuddySlope(u8 taskId)
+{
+    s16 x, y, cameraOffsetX, cameraOffsetY;
+    s16 *data = sTaskWork1[taskId];
+    int i;
+    u16 mapId;
+
+    PlayerGetDestCoords(&x, &y);
+    mapId = (gSaveBlock1Ptr->mapGroup << 8) | gSaveBlock1Ptr->mapNum;
+    switch (data[1])
+    {
+    case 0:
+        data[0] = mapId;
+        data[2] = x;
+        data[3] = y;
+        data[1] = 1;
+        data[4] = 0;
+        data[7] = 0;
+        data[10] = 0;
+        data[13] = 0;
+        break;
+    case 1:
+        if (data[2] == x && data[3] == y)
+            break;
+        data[2] = x;
+        data[3] = y;
+        if (MetatileBehavior_IsMuddySlope(MapGridGetMetatileBehaviorAt(x, y)))
+        {
+            for (i = 4; i <= 13; i += 3)
+            {
+                if (data[i] == 0)
+                {
+                    data[i] = 32;
+                    data[i + 1] = x;
+                    data[i + 2] = y;
+                    break;
+                }
+            }
+        }
+        break;
+    }
+    if (gCamera.active && mapId != data[0])
+    {
+        data[0] = mapId;
+        cameraOffsetX = gCamera.x;
+        cameraOffsetY = gCamera.y;
+    }
+    else
+    {
+        cameraOffsetX = 0;
+        cameraOffsetY = 0;
+    }
+    for (i = 4; i <= 13; i += 3)
+    {
+        if (data[i])
+        {
+            data[i + 1] -= cameraOffsetX;
+            data[i + 2] -= cameraOffsetY;
+            SetMuddySlopeMetatile(&data[i], data[i + 1], data[i + 2]);
+        }
+    }
 }
 #endif
 
