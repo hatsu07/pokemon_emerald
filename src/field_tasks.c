@@ -87,6 +87,25 @@ void ActivatePerStepCallback(u8 callbackId)
 }
 #endif
 
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_RESET_ARGS)
+void ResetFieldTasksArgs(void)
+{
+    u8 taskId = FindTaskIdByFunc(Task_RunPerStepCallback);
+    s16 *data;
+
+    if (taskId != TASK_NONE)
+        data = sTaskWork1[taskId];
+    taskId = FindTaskIdByFunc(Task_RunTimeBasedEvents);
+    if (taskId != TASK_NONE)
+    {
+        data = sTaskWork1[taskId];
+
+        data[1] = 0;
+        data[2] = 0;
+    }
+}
+#endif
+
 #if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_TASK_RUN_TIME_BASED_EVENTS)
 void Task_RunTimeBasedEvents(u8 taskId)
 {
