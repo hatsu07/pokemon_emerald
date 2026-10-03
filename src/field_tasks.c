@@ -8,6 +8,13 @@ struct FieldTasksMain
     u32 vblankCounter1;
 };
 
+struct PacifidlogMetatileOffsets
+{
+    s8 x;
+    s8 y;
+    u16 metatileId;
+};
+
 extern struct FieldTasksMain gMain;
 void DoTimeBasedEvents(void);
 void RunTimeBasedEvents(s16 *data);
@@ -15,6 +22,10 @@ void Task_RunPerStepCallback(u8 taskId);
 void Task_RunTimeBasedEvents(u8 taskId);
 void Task_MuddySlope(u8 taskId);
 u8 FindTaskIdByFunc(TaskFunc func);
+u8 MetatileBehavior_IsPacifilogVerticalLog1(u8 behavior);
+u8 MetatileBehavior_IsPacifilogVerticalLog2(u8 behavior);
+u8 MetatileBehavior_IsPacifilogHorizontalLog1(u8 behavior);
+u8 MetatileBehavior_IsPacifilogHorizontalLog2(u8 behavior);
 extern s16 sTaskWork1[][20];
 u8 ScriptContext2_IsEnabled(void);
 void UpdateAmbientCry(s16 *state, u16 *delay);
@@ -109,6 +120,22 @@ void ResetFieldTasksArgs(void)
 #if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_DUMMY_PER_STEP_CALLBACK)
 void DummyPerStepCallback(u8 taskId)
 {
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_GET_PACIFIDLOG_OFFSETS)
+const struct PacifidlogMetatileOffsets *GetPacifidlogBridgeMetatileOffsets(const struct PacifidlogMetatileOffsets *offsets, u16 metatileBehavior)
+{
+    if (MetatileBehavior_IsPacifilogVerticalLog1(metatileBehavior))
+        return &offsets[0 * 2];
+    else if (MetatileBehavior_IsPacifilogVerticalLog2(metatileBehavior))
+        return &offsets[1 * 2];
+    else if (MetatileBehavior_IsPacifilogHorizontalLog1(metatileBehavior))
+        return &offsets[2 * 2];
+    else if (MetatileBehavior_IsPacifilogHorizontalLog2(metatileBehavior))
+        return &offsets[3 * 2];
+    else
+        return NULL;
 }
 #endif
 
