@@ -46,6 +46,7 @@ void SetPacifidlogBridgeMetatiles(const struct PacifidlogMetatileOffsets *offset
 extern s16 sTaskWork1[][20];
 u16 *GetVarPointer(u16 id);
 u32 CoordInIcePuzzleRegion(s16 x, s16 y);
+u16 VarGet(u16 id);
 u8 ScriptContext2_IsEnabled(void);
 void UpdateAmbientCry(s16 *state, u16 *delay);
 
@@ -55,6 +56,21 @@ void Task_RunPerStepCallback(u8 taskId)
     int callbackId = gTasks[taskId].data[0];
 
     sPerStepCallbacks[callbackId](taskId);
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_IS_ICE_PUZZLE_COORD_VISITED)
+u32 IsIcePuzzleCoordVisited(s16 x, s16 y)
+{
+    u16 var;
+
+    if (!CoordInIcePuzzleRegion(x, y))
+        return FALSE;
+    var = VarGet(sSootopolisGymIceRowVars[y]);
+    if (var &= (1 << (x - 3)))
+        return TRUE;
+    else
+        return FALSE;
 }
 #endif
 

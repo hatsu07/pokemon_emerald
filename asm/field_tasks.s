@@ -1238,6 +1238,7 @@ _0809DA58: .4byte sSootopolisGymIceRowVars
 .endif
 
 .ifndef FIELD_TASKS_STOP_AFTER_MARK_ICE_PUZZLE_COORD
+.ifndef FIELD_TASKS_SKIP_IS_ICE_PUZZLE_COORD_VISITED
 	thumb_func_start IsIcePuzzleCoordVisited
 IsIcePuzzleCoordVisited:
 	push {r4, r5, lr}
@@ -1275,7 +1276,9 @@ _0809DA9A:
 	pop {r1}
 	bx r1
 	thumb_func_end IsIcePuzzleCoordVisited
+.endif
 
+.ifndef FIELD_TASKS_STOP_AFTER_IS_ICE_PUZZLE_COORD_VISITED
 	thumb_func_start SetSootopolisGymCrackedIceMetatiles
 SetSootopolisGymCrackedIceMetatiles:
 	push {r4, r5, r6, r7, lr}
@@ -2019,6 +2022,7 @@ _0809E03A:
 	pop {r0}
 	bx r0
 	thumb_func_end Task_MuddySlope
+.endif
 .endif
 .endif
 .endif
