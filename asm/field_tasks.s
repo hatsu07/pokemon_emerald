@@ -519,6 +519,7 @@ _0809D4E0:
 	thumb_func_end StandingOnNewPacifidlogBridge
 .endif
 
+.ifndef FIELD_TASKS_SKIP_STANDING_ON_SAME
 	thumb_func_start StandingOnSamePacifidlogBridge
 StandingOnSamePacifidlogBridge:
 	push {r4, r5, r6, r7, lr}
@@ -601,6 +602,7 @@ _0809D57C:
 	bx r1
 	.align 2, 0
 	thumb_func_end StandingOnSamePacifidlogBridge
+.endif
 
 	thumb_func_start PacifidlogBridgePerStepCallback
 PacifidlogBridgePerStepCallback:

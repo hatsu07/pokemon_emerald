@@ -194,6 +194,35 @@ u32 StandingOnNewPacifidlogBridge(s16 newX, s16 newY, s16 oldX, s16 oldY)
 }
 #endif
 
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_STANDING_ON_SAME_PACIFIDLOG)
+u32 StandingOnSamePacifidlogBridge(s16 newX, s16 newY, s16 oldX, s16 oldY)
+{
+    u16 newBehavior = MapGridGetMetatileBehaviorAt(newX, newY);
+
+    if (MetatileBehavior_IsPacifilogVerticalLog1(newBehavior))
+    {
+        if (newY < oldY)
+            return 0;
+    }
+    else if (MetatileBehavior_IsPacifilogVerticalLog2(newBehavior))
+    {
+        if (newY > oldY)
+            return 0;
+    }
+    else if (MetatileBehavior_IsPacifilogHorizontalLog1(newBehavior))
+    {
+        if (newX < oldX)
+            return 0;
+    }
+    else if (MetatileBehavior_IsPacifilogHorizontalLog2(newBehavior))
+    {
+        if (newX > oldX)
+            return 0;
+    }
+    return 1;
+}
+#endif
+
 #if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_TASK_RUN_TIME_BASED_EVENTS)
 void Task_RunTimeBasedEvents(u8 taskId)
 {
