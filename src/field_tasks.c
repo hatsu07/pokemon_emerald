@@ -55,6 +55,29 @@ void Task_RunPerStepCallback(u8 taskId)
 }
 #endif
 
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_SET_NORMAL_FORTREE)
+void SetNormalFortreeBridgeMetatile(u16 x, u16 y)
+{
+    u8 z = PlayerGetZCoord();
+
+    if (!(z & 1))
+    {
+        s16 signedX = x;
+        s16 signedY = y;
+
+        switch (MapGridGetMetatileIdAt(signedX, signedY))
+        {
+        case 0x24f:
+            MapGridSetMetatileIdAt(signedX, signedY, 0x24e);
+            break;
+        case 0x257:
+            MapGridSetMetatileIdAt(signedX, signedY, 0x256);
+            break;
+        }
+    }
+}
+#endif
+
 #if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_SET_LOWERED_FORTREE)
 void SetLoweredForetreeBridgeMetatile(u16 x, u16 y)
 {

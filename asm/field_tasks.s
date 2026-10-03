@@ -848,6 +848,7 @@ _0809D760: .4byte 0x257
 	thumb_func_end SetLoweredForetreeBridgeMetatile
 .endif
 
+.ifndef FIELD_TASKS_SKIP_SET_NORMAL_FORTREE
 	thumb_func_start SetNormalFortreeBridgeMetatile
 SetNormalFortreeBridgeMetatile:
 	push {r4, r5, lr}
@@ -899,6 +900,7 @@ _0809D7BE:
 	.align 2, 0
 _0809D7C4: .4byte 0x256
 	thumb_func_end SetNormalFortreeBridgeMetatile
+.endif
 
 	thumb_func_start FortreeBridgePerStepCallback
 FortreeBridgePerStepCallback:

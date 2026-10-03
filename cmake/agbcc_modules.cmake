@@ -276,6 +276,11 @@ add_agbcc_module(FIELD_TASKS_SET_LOWERED_FORTREE field_tasks_set_lowered_fortree
     DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_SET_LOWERED_FORTREE)
 add_custom_target(field_tasks_set_lowered_fortree_candidate
     DEPENDS "${FIELD_TASKS_SET_LOWERED_FORTREE_C_OBJECT}")
+add_agbcc_module(FIELD_TASKS_SET_NORMAL_FORTREE field_tasks_set_normal_fortree NO_APPEND
+    SOURCE field_tasks
+    DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_SET_NORMAL_FORTREE)
+add_custom_target(field_tasks_set_normal_fortree_candidate
+    DEPENDS "${FIELD_TASKS_SET_NORMAL_FORTREE_C_OBJECT}")
 
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
@@ -1731,6 +1736,7 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_TASKS_STANDING_ON_SAME_PACIFIDLOG_C_OBJECT}"
     "${FIELD_TASKS_PACIFIDLOG_PER_STEP_C_OBJECT}"
     "${FIELD_TASKS_SET_LOWERED_FORTREE_C_OBJECT}"
+    "${FIELD_TASKS_SET_NORMAL_FORTREE_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o")
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
