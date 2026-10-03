@@ -67,6 +67,11 @@ void MarkIcePuzzleCoordVisited(s16 x, s16 y);
 u8 MetatileBehavior_IsAshGrass(u8 behavior);
 void StartAshFieldEffect(s16 x, s16 y, u16 metatileId, u8 duration);
 u8 CheckBagHasItem(u16 itemId, u16 count);
+u8 MetatileBehavior_IsCrackedFloorHole(u8 behavior);
+u8 MetatileBehavior_IsCrackedFloor(u8 behavior);
+void VarSet(u16 id, u16 value);
+s16 GetPlayerSpeed(void);
+void SetCrackedFloorHoleMetatile(s16 x, s16 y);
 u8 ScriptContext2_IsEnabled(void);
 void UpdateAmbientCry(s16 *state, u16 *delay);
 
@@ -76,6 +81,45 @@ void Task_RunPerStepCallback(u8 taskId)
     int callbackId = gTasks[taskId].data[0];
 
     sPerStepCallbacks[callbackId](taskId);
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_CRACKED_FLOOR_PER_STEP)
+void CrackedFloorPerStepCallback(u8 taskId)
+{
+    s16 x, y;
+    u16 behavior;
+    s16 *data = sTaskWork1[taskId];
+
+    PlayerGetDestCoords(&x, &y);
+    behavior = MapGridGetMetatileBehaviorAt(x, y);
+    if (data[4] != 0 && (--data[4]) == 0)
+        SetCrackedFloorHoleMetatile(data[5], data[6]);
+    if (data[7] != 0 && (--data[7]) == 0)
+        SetCrackedFloorHoleMetatile(data[8], data[9]);
+    if (MetatileBehavior_IsCrackedFloorHole(behavior))
+        VarSet(0x4022, 0);
+    if (x == data[2] && y == data[3])
+        return;
+    data[2] = x;
+    data[3] = y;
+    if (MetatileBehavior_IsCrackedFloor(behavior))
+    {
+        if (GetPlayerSpeed() != 4)
+            VarSet(0x4022, 0);
+        if (data[4] == 0)
+        {
+            data[4] = 3;
+            data[5] = x;
+            data[6] = y;
+        }
+        else if (data[7] == 0)
+        {
+            data[7] = 3;
+            data[8] = x;
+            data[9] = y;
+        }
+    }
 }
 #endif
 
