@@ -11,6 +11,9 @@ struct FieldTasksMain
 extern struct FieldTasksMain gMain;
 void DoTimeBasedEvents(void);
 void RunTimeBasedEvents(s16 *data);
+void Task_RunPerStepCallback(u8 taskId);
+void Task_RunTimeBasedEvents(u8 taskId);
+void Task_MuddySlope(u8 taskId);
 extern s16 sTaskWork1[][20];
 u8 ScriptContext2_IsEnabled(void);
 void UpdateAmbientCry(s16 *state, u16 *delay);
@@ -41,6 +44,23 @@ void RunTimeBasedEvents(s16 *data)
             data[0]--;
         break;
     }
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_SET_UP)
+void SetUpFieldTasks(void)
+{
+    u8 taskId;
+
+    if (!FuncIsActiveTask(Task_RunPerStepCallback))
+    {
+        taskId = CreateTask(Task_RunPerStepCallback, 0x50);
+        gTasks[taskId].data[0] = 0;
+    }
+    if (!FuncIsActiveTask(Task_MuddySlope))
+        CreateTask(Task_MuddySlope, 0x50);
+    if (!FuncIsActiveTask(Task_RunTimeBasedEvents))
+        CreateTask(Task_RunTimeBasedEvents, 0x50);
 }
 #endif
 
