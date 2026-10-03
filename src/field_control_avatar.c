@@ -923,3 +923,182 @@ s32 SetCableClubWarp(void)
 }
 #endif
 /* END BATCH4658 FIELD CONTROL AVATAR TAIL CLUSTER */
+
+/* BEGIN BATCH4660 FIELD CONTROL AVATAR WALKING/STEP SCRIPTS */
+struct FieldControlPlayerAvatarStepCompat
+{
+    u8 flags;
+};
+
+extern struct FieldControlPlayerAvatarStepCompat sFieldControlPlayerAvatarStep
+    __asm__("gPlayerAvatar");
+
+u8 FC_MetatileBehavior_IsCrackedFloorHole(u8 behavior)
+    __asm__("MetatileBehavior_IsCrackedFloorHole");
+u8 FC_MetatileBehavior_IsBattlePyramidWarp(u8 behavior)
+    __asm__("MetatileBehavior_IsBattlePyramidWarp");
+u8 FC_MetatileBehavior_IsSecretBaseGlitterMat(u8 behavior)
+    __asm__("MetatileBehavior_IsSecretBaseGlitterMat");
+u8 FC_MetatileBehavior_IsSecretBaseSoundMat(u8 behavior)
+    __asm__("MetatileBehavior_IsSecretBaseSoundMat");
+void FC_ScriptContext1_SetupScript(const u8 *script)
+    __asm__("ScriptContext1_SetupScript");
+void FC_DoSecretBaseGlitterMatSparkle(void)
+    __asm__("DoSecretBaseGlitterMatSparkle");
+void FC_PlayerGetDestCoords(s16 *x, s16 *y)
+    __asm__("PlayerGetDestCoords");
+s32 FC_MapGridGetMetatileIdAt(s32 x, s32 y)
+    __asm__("MapGridGetMetatileIdAt");
+void FC_PlaySecretBaseMusicNoteMatSound(s16 metatileId)
+    __asm__("PlaySecretBaseMusicNoteMatSound");
+
+u32 FC_InUnionRoom(void) __asm__("InUnionRoom");
+void FC_IncrementRematchStepCounter(void) __asm__("IncrementRematchStepCounter");
+void FC_UpdateHappinessStepCounter(void) __asm__("UpdateHappinessStepCounter");
+void FC_UpdateFarawayIslandStepCounter(void) __asm__("UpdateFarawayIslandStepCounter");
+u8 FC_MetatileBehavior_IsForcedMovementTile(u8 behavior)
+    __asm__("MetatileBehavior_IsForcedMovementTile");
+u8 FC_UpdatePoisonStepCounter(void) __asm__("UpdatePoisonStepCounter");
+u8 FC_ShouldEggHatch(void) __asm__("ShouldEggHatch");
+void FC_IncrementGameStat(u8 statId) __asm__("IncrementGameStat");
+u8 FC_UnusualWeatherHasExpired(void) __asm__("UnusualWeatherHasExpired");
+u8 FC_ShouldDoBrailleRegicePuzzle(void) __asm__("ShouldDoBrailleRegicePuzzle");
+u32 FC_ShouldDoWallyCall(void) __asm__("ShouldDoWallyCall");
+u32 FC_ShouldDoWinonaCall(void) __asm__("ShouldDoWinonaCall");
+u32 FC_ShouldDoScottCall(void) __asm__("ShouldDoScottCall");
+u32 FC_ShouldDoRoxanneCall(void) __asm__("ShouldDoRoxanneCall");
+u32 FC_ShouldDoRivalRayquazaCall(void) __asm__("ShouldDoRivalRayquazaCall");
+u8 FC_SafariZoneTakeStep(void) __asm__("SafariZoneTakeStep");
+u32 FC_CountSSTidalStep(u16 delta) __asm__("CountSSTidalStep");
+u32 FC_TryStartMatchCall(void) __asm__("TryStartMatchCall");
+
+extern const u8 FC_FallDownHole[]
+    __asm__("LilycoveCity_PokemonCenter_1F_EventScript_WarpOutByFavorLady");
+extern const u8 FC_BattlePyramidWarpToNextFloor[]
+    __asm__("BattlePyramid_WarpToNextFloor");
+extern const u8 FC_WhiteOut[]
+    __asm__("Common_EventScript_WhiteOut");
+extern const u8 FC_EggHatch[]
+    __asm__("EventScript_EggHatch");
+extern const u8 FC_EndAbnormalWeather[]
+    __asm__("Common_EventScript_EndAbnormalWeather");
+extern const u8 FC_OpenRegiEntrance[]
+    __asm__("IslandCave_EventScript_OpenRegiEntrance");
+extern const u8 FC_RegisterWallyCall[]
+    __asm__("MauvilleCity_EventScript_RegisterWallyCall");
+extern const u8 FC_ScottWonAtFortreeGymCall[]
+    __asm__("Route119_EventScript_ScottWonAtFortreeGymCall");
+extern const u8 FC_ScottAboardSSTidalCall[]
+    __asm__("LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall");
+extern const u8 FC_RegisterRoxanne[]
+    __asm__("RustboroCity_Gym_EventScript_RegisterRoxanne");
+extern const u8 FC_RivalRayquazaCall[]
+    __asm__("MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall");
+extern const u8 FC_SSTidalCheckArrivalAnnouncement[]
+    __asm__("SSTidal_EventScript_CheckArrivalAnnouncement");
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_START_MISC_WALKING_SCRIPTS)
+u8 TryStartMiscWalkingScripts(u16 metatileBehavior)
+{
+    s16 x;
+    s16 y;
+
+    if (FC_MetatileBehavior_IsCrackedFloorHole(metatileBehavior))
+    {
+        FC_ScriptContext1_SetupScript(FC_FallDownHole);
+        return TRUE;
+    }
+    else if (FC_MetatileBehavior_IsBattlePyramidWarp(metatileBehavior))
+    {
+        FC_ScriptContext1_SetupScript(FC_BattlePyramidWarpToNextFloor);
+        return TRUE;
+    }
+    else if (FC_MetatileBehavior_IsSecretBaseGlitterMat(metatileBehavior) == TRUE)
+    {
+        FC_DoSecretBaseGlitterMatSparkle();
+        return FALSE;
+    }
+    else if (FC_MetatileBehavior_IsSecretBaseSoundMat(metatileBehavior) == TRUE)
+    {
+        FC_PlayerGetDestCoords(&x, &y);
+        FC_PlaySecretBaseMusicNoteMatSound(FC_MapGridGetMetatileIdAt(x, y));
+        return FALSE;
+    }
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_START_STEP_COUNT_SCRIPT)
+u8 TryStartStepCountScript(u16 metatileBehavior)
+{
+    if (FC_InUnionRoom() == TRUE)
+        return FALSE;
+
+    FC_IncrementRematchStepCounter();
+    FC_UpdateHappinessStepCounter();
+    FC_UpdateFarawayIslandStepCounter();
+
+    if (!(sFieldControlPlayerAvatarStep.flags & 0x40)
+     && !FC_MetatileBehavior_IsForcedMovementTile(metatileBehavior))
+    {
+        if (FC_UpdatePoisonStepCounter() == TRUE)
+        {
+            FC_ScriptContext1_SetupScript(FC_WhiteOut);
+            return TRUE;
+        }
+        if (FC_ShouldEggHatch())
+        {
+            FC_IncrementGameStat(0xD);
+            FC_ScriptContext1_SetupScript(FC_EggHatch);
+            return TRUE;
+        }
+        if (FC_UnusualWeatherHasExpired() == TRUE)
+        {
+            FC_ScriptContext1_SetupScript(FC_EndAbnormalWeather);
+            return TRUE;
+        }
+        if (FC_ShouldDoBrailleRegicePuzzle() == TRUE)
+        {
+            FC_ScriptContext1_SetupScript(FC_OpenRegiEntrance);
+            return TRUE;
+        }
+        if (FC_ShouldDoWallyCall() == TRUE)
+        {
+            FC_ScriptContext1_SetupScript(FC_RegisterWallyCall);
+            return TRUE;
+        }
+        if (FC_ShouldDoWinonaCall() == TRUE)
+        {
+            FC_ScriptContext1_SetupScript(FC_ScottWonAtFortreeGymCall);
+            return TRUE;
+        }
+        if (FC_ShouldDoScottCall() == TRUE)
+        {
+            FC_ScriptContext1_SetupScript(FC_ScottAboardSSTidalCall);
+            return TRUE;
+        }
+        if (FC_ShouldDoRoxanneCall() == TRUE)
+        {
+            FC_ScriptContext1_SetupScript(FC_RegisterRoxanne);
+            return TRUE;
+        }
+        if (FC_ShouldDoRivalRayquazaCall() == TRUE)
+        {
+            FC_ScriptContext1_SetupScript(FC_RivalRayquazaCall);
+            return TRUE;
+        }
+    }
+
+    if (FC_SafariZoneTakeStep() == TRUE)
+        return TRUE;
+    if (FC_CountSSTidalStep(1) == TRUE)
+    {
+        FC_ScriptContext1_SetupScript(FC_SSTidalCheckArrivalAnnouncement);
+        return TRUE;
+    }
+    if (FC_TryStartMatchCall())
+        return TRUE;
+    return FALSE;
+}
+#endif
+/* END BATCH4660 FIELD CONTROL AVATAR WALKING/STEP SCRIPTS */
