@@ -1909,6 +1909,11 @@ string(REPLACE
     "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_DOWN_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_EMERGE_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_STEP_BASED_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_COORD_EVENT_SCRIPT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_try_start_coord_event_script.o(.text);"
     FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
     "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
+string(REPLACE
+    "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_coord_event_script.o(.text);"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_coord_event_script.o(.text);\n        ${FIELD_CONTROL_AVATAR_CLEAR_HAPPINESS_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_UPDATE_HAPPINESS_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_CLEAR_POISON_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_UPDATE_POISON_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_RESTART_WILD_ENCOUNTER_IMMUNITY_STEPS_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_CHECK_STANDARD_WILD_ENCOUNTER_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_check_standard_wild_encounter.o(.text);"
+    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
+    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
 replace_linker_text_placement(
     field_control_avatar
     "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}"

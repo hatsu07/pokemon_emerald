@@ -268,3 +268,110 @@ u8 TryStartCoordEventScript(struct MapPosition *position)
 }
 #endif
 /* END BATCH4642 FIELD CONTROL AVATAR DIVE/STEP CLUSTER */
+
+/* BEGIN BATCH4646 FIELD CONTROL AVATAR STEP-STATE CLUSTER */
+struct FieldControlPokemonCompat
+{
+    u8 data[0x64];
+};
+
+void VarSet(u16 varId, u16 value);
+u16 *GetVarPointer(u16 varId);
+extern struct FieldControlPokemonCompat gPlayerParty[];
+void AdjustFriendship(struct FieldControlPokemonCompat *mon, u8 event);
+s32 DoPoisonFieldEffect(void);
+extern u8 sWildEncounterImmunitySteps;
+extern u16 sPrevMetatileBehavior;
+u8 StandardWildEncounter(u16 metatileBehavior, u16 prevMetatileBehavior);
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_CLEAR_HAPPINESS_STEP_COUNTER)
+void Unref_ClearHappinessStepCounter(void)
+{
+    VarSet(0x402A, 0);
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_UPDATE_HAPPINESS_STEP_COUNTER)
+void UpdateHappinessStepCounter(void)
+{
+    u16 *ptr = GetVarPointer(0x402A);
+    struct FieldControlPokemonCompat *mon;
+    s32 i;
+
+    (*ptr)++;
+    (*ptr) %= 128;
+    if (*ptr == 0)
+    {
+        mon = gPlayerParty;
+        for (i = 0; i < 6; i++)
+        {
+            AdjustFriendship(mon, 5);
+            mon++;
+        }
+    }
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_CLEAR_POISON_STEP_COUNTER)
+void ClearPoisonStepCounter(void)
+{
+    VarSet(0x402B, 0);
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_UPDATE_POISON_STEP_COUNTER)
+u8 UpdatePoisonStepCounter(void)
+{
+    u16 *ptr;
+
+    if (gMapHeader.mapType != 9)
+    {
+        ptr = GetVarPointer(0x402B);
+        (*ptr)++;
+        (*ptr) %= 4;
+        if (*ptr == 0)
+        {
+            switch (DoPoisonFieldEffect())
+            {
+            case 0:
+                return FALSE;
+            case 1:
+                return FALSE;
+            case 2:
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_RESTART_WILD_ENCOUNTER_IMMUNITY_STEPS)
+void RestartWildEncounterImmunitySteps(void)
+{
+    sWildEncounterImmunitySteps = 0;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_CHECK_STANDARD_WILD_ENCOUNTER)
+u8 CheckStandardWildEncounter(u16 metatileBehavior)
+{
+    if (sWildEncounterImmunitySteps < 4)
+    {
+        sWildEncounterImmunitySteps++;
+        sPrevMetatileBehavior = metatileBehavior;
+        return FALSE;
+    }
+
+    if (StandardWildEncounter(metatileBehavior, sPrevMetatileBehavior) == TRUE)
+    {
+        sWildEncounterImmunitySteps = 0;
+        sPrevMetatileBehavior = metatileBehavior;
+        return TRUE;
+    }
+
+    sPrevMetatileBehavior = metatileBehavior;
+    return FALSE;
+}
+#endif
+/* END BATCH4646 FIELD CONTROL AVATAR STEP-STATE CLUSTER */

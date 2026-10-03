@@ -1388,6 +1388,7 @@ _0809C23E:
 .endif
 
 .ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_INTERACTED_WATER_SCRIPT
+.ifndef FIELD_CONTROL_AVATAR_START_AFTER_CHECK_STANDARD_WILD_ENCOUNTER
 	thumb_func_start TryStartMiscWalkingScripts
 TryStartMiscWalkingScripts:
 	push {r4, lr}
@@ -1600,7 +1601,10 @@ _0809C402:
 	pop {r1}
 	bx r1
 	thumb_func_end TryStartStepCountScript
+.endif
 
+.ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_TRY_START_STEP_COUNT_SCRIPT
+.ifndef FIELD_CONTROL_AVATAR_START_AFTER_CHECK_STANDARD_WILD_ENCOUNTER
 	thumb_func_start Unref_ClearHappinessStepCounter
 Unref_ClearHappinessStepCounter:
 	push {lr}
@@ -1750,6 +1754,7 @@ _0809C508:
 	bx r1
 	.align 2, 0
 	thumb_func_end CheckStandardWildEncounter
+.endif
 
 	thumb_func_start TryArrowWarp
 TryArrowWarp:
@@ -2651,6 +2656,7 @@ SetCableClubWarp:
 	.align 2, 0
 _0809CBD4: .4byte gMapHeader
 	thumb_func_end SetCableClubWarp
+.endif
 .endif
 .endif
 .endif

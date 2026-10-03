@@ -402,6 +402,54 @@ add_agbcc_module(FIELD_CONTROL_AVATAR_TRY_START_COORD_EVENT_SCRIPT field_control
 add_custom_target(field_control_avatar_try_start_coord_event_script_candidate
     DEPENDS "${FIELD_CONTROL_AVATAR_TRY_START_COORD_EVENT_SCRIPT_C_OBJECT}")
 
+add_agbcc_module(FIELD_CONTROL_AVATAR_CLEAR_HAPPINESS_STEP_COUNTER field_control_avatar_clear_happiness_step_counter NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "Unref_ClearHappinessStepCounter=20"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_CLEAR_HAPPINESS_STEP_COUNTER)
+add_custom_target(field_control_avatar_clear_happiness_step_counter_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_CLEAR_HAPPINESS_STEP_COUNTER_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_UPDATE_HAPPINESS_STEP_COUNTER field_control_avatar_update_happiness_step_counter NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "UpdateHappinessStepCounter=60"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_UPDATE_HAPPINESS_STEP_COUNTER)
+add_custom_target(field_control_avatar_update_happiness_step_counter_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_UPDATE_HAPPINESS_STEP_COUNTER_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_CLEAR_POISON_STEP_COUNTER field_control_avatar_clear_poison_step_counter NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "ClearPoisonStepCounter=20"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_CLEAR_POISON_STEP_COUNTER)
+add_custom_target(field_control_avatar_clear_poison_step_counter_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_CLEAR_POISON_STEP_COUNTER_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_UPDATE_POISON_STEP_COUNTER field_control_avatar_update_poison_step_counter NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "UpdatePoisonStepCounter=72"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_UPDATE_POISON_STEP_COUNTER)
+add_custom_target(field_control_avatar_update_poison_step_counter_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_UPDATE_POISON_STEP_COUNTER_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_RESTART_WILD_ENCOUNTER_IMMUNITY_STEPS field_control_avatar_restart_wild_encounter_immunity_steps NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "RestartWildEncounterImmunitySteps=12"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_RESTART_WILD_ENCOUNTER_IMMUNITY_STEPS)
+add_custom_target(field_control_avatar_restart_wild_encounter_immunity_steps_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_RESTART_WILD_ENCOUNTER_IMMUNITY_STEPS_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_CHECK_STANDARD_WILD_ENCOUNTER field_control_avatar_check_standard_wild_encounter NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "CheckStandardWildEncounter=80"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_CHECK_STANDARD_WILD_ENCOUNTER)
+add_custom_target(field_control_avatar_check_standard_wild_encounter_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_CHECK_STANDARD_WILD_ENCOUNTER_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_FLAG_IN_VAR)
@@ -1916,6 +1964,11 @@ if(FIELD_CONTROL_AVATAR_COORD_EVENT_SUFFIX_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar coord-event suffix anchor missing from ASM_OBJECTS")
 endif()
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_COORD_EVENT_SUFFIX_OBJECT_INDEX})
+list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_check_standard_wild_encounter.o" FIELD_CONTROL_AVATAR_ENCOUNTER_SUFFIX_OBJECT_INDEX)
+if(FIELD_CONTROL_AVATAR_ENCOUNTER_SUFFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_control_avatar encounter suffix anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_ENCOUNTER_SUFFIX_OBJECT_INDEX})
 list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar.o" FIELD_CONTROL_AVATAR_OBJECT_INDEX)
 if(FIELD_CONTROL_AVATAR_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar.o anchor missing from ASM_OBJECTS")
@@ -1940,7 +1993,14 @@ list(INSERT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_OBJECT_INDEX}
     "${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_EMERGE_SCRIPT_C_OBJECT}"
     "${FIELD_CONTROL_AVATAR_TRY_START_STEP_BASED_SCRIPT_C_OBJECT}"
     "${FIELD_CONTROL_AVATAR_TRY_START_COORD_EVENT_SCRIPT_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_coord_event_script.o")
+    "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_coord_event_script.o"
+    "${FIELD_CONTROL_AVATAR_CLEAR_HAPPINESS_STEP_COUNTER_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_UPDATE_HAPPINESS_STEP_COUNTER_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_CLEAR_POISON_STEP_COUNTER_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_UPDATE_POISON_STEP_COUNTER_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_RESTART_WILD_ENCOUNTER_IMMUNITY_STEPS_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_CHECK_STANDARD_WILD_ENCOUNTER_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_check_standard_wild_encounter.o")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks.o"
     FIELD_TASKS_OBJECT_INDEX)
