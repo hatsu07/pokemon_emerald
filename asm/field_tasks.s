@@ -1819,6 +1819,7 @@ _0809DEAA:
 .endif
 
 .ifndef FIELD_TASKS_STOP_AFTER_CRACKED_FLOOR_PER_STEP
+.ifndef FIELD_TASKS_SKIP_SET_MUDDY_SLOPE_METATILE
 	thumb_func_start SetMuddySlopeMetatile
 SetMuddySlopeMetatile:
 	push {r4, r5, lr}
@@ -1868,7 +1869,9 @@ _0809DEE4:
 	.align 2, 0
 _0809DF0C: .4byte sMuddySlopeMetatiles
 	thumb_func_end SetMuddySlopeMetatile
+.endif
 
+.ifndef FIELD_TASKS_STOP_AFTER_SET_MUDDY_SLOPE_METATILE
 	thumb_func_start Task_MuddySlope
 Task_MuddySlope:
 	push {r4, r5, r6, r7, lr}
@@ -2037,6 +2040,7 @@ _0809E03A:
 	pop {r0}
 	bx r0
 	thumb_func_end Task_MuddySlope
+.endif
 .endif
 .endif
 .endif

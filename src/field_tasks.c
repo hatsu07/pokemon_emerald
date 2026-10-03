@@ -54,6 +54,7 @@ extern const struct PacifidlogMetatileOffsets sHalfSubmergedBridgeMetatileOffset
 extern const struct PacifidlogMetatileOffsets sFullySubmergedBridgeMetatileOffsets[];
 extern const struct PacifidlogMetatileOffsets sFloatingBridgeMetatileOffsets[];
 extern const u16 sSootopolisGymIceRowVars[];
+extern const u16 sMuddySlopeMetatiles[];
 void SetPacifidlogBridgeMetatiles(const struct PacifidlogMetatileOffsets *offsets, s16 x, s16 y, u32 redrawMap);
 extern s16 sTaskWork1[][20];
 u16 *GetVarPointer(u16 id);
@@ -81,6 +82,21 @@ void Task_RunPerStepCallback(u8 taskId)
     int callbackId = gTasks[taskId].data[0];
 
     sPerStepCallbacks[callbackId](taskId);
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_SET_MUDDY_SLOPE_METATILE)
+void SetMuddySlopeMetatile(s16 *data, s16 x, s16 y)
+{
+    u16 metatileId;
+
+    if (--data[0] == 0)
+        metatileId = 0xE8;
+    else
+        metatileId = sMuddySlopeMetatiles[data[0] / 8];
+    MapGridSetMetatileIdAt(x, y, metatileId);
+    CurrentMapDrawMetatileAt(x, y);
+    MapGridSetMetatileIdAt(x, y, 0xE8);
 }
 #endif
 
