@@ -1616,6 +1616,11 @@ replace_linker_text_placement(
 
 set(FIELD_TASKS_TEXT_PLACEMENT
     "${FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_RUN_TIME_BASED_EVENTS_C_OBJECT}(.text);\n        ${FIELD_TASKS_TASK_RUN_TIME_BASED_EVENTS_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_UP_C_OBJECT}(.text);\n        ${FIELD_TASKS_ACTIVATE_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_RESET_ARGS_C_OBJECT}(.text);\n        ${FIELD_TASKS_DUMMY_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_GET_PACIFIDLOG_OFFSETS_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_get_pacifidlog_offsets.o(.text);\n        ${FIELD_TASKS_UPDATE_HALF_SUBMERGED_C_OBJECT}(.text);\n        ${FIELD_TASKS_UPDATE_FULLY_SUBMERGED_C_OBJECT}(.text);\n        ${FIELD_TASKS_UPDATE_FLOATING_C_OBJECT}(.text);\n        ${FIELD_TASKS_STANDING_ON_NEW_PACIFIDLOG_C_OBJECT}(.text);\n        ${FIELD_TASKS_STANDING_ON_SAME_PACIFIDLOG_C_OBJECT}(.text);\n        ${FIELD_TASKS_PACIFIDLOG_PER_STEP_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_LOWERED_FORTREE_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_NORMAL_FORTREE_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o(.text);\n        ${FIELD_TASKS_COORD_IN_ICE_PUZZLE_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_coord_in_ice_puzzle.o(.text);\n        ${FIELD_TASKS_MARK_ICE_PUZZLE_COORD_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_mark_ice_puzzle_coord.o(.text);\n        ${FIELD_TASKS_IS_ICE_PUZZLE_COORD_VISITED_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_is_ice_puzzle_coord_visited.o(.text);\n        ${FIELD_TASKS_SET_SOOTOPOLIS_CRACKED_ICE_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_set_sootopolis_cracked_ice.o(.text);")
+string(REPLACE
+    "${ASM_BUILD_DIR}/field_tasks_after_set_sootopolis_cracked_ice.o(.text);"
+    "${ASM_BUILD_DIR}/field_tasks_after_set_sootopolis_cracked_ice.o(.text);\n        ${FIELD_TASKS_SOOTOPOLIS_ICE_PER_STEP_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_sootopolis_ice_per_step.o(.text);"
+    FIELD_TASKS_TEXT_PLACEMENT
+    "${FIELD_TASKS_TEXT_PLACEMENT}")
 replace_linker_text_placement(
     field_tasks
     "${FIELD_TASKS_TEXT_PLACEMENT}"

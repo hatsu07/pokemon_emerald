@@ -60,6 +60,10 @@ u16 *GetVarPointer(u16 id);
 u32 CoordInIcePuzzleRegion(s16 x, s16 y);
 u32 IsIcePuzzleCoordVisited(s16 x, s16 y);
 u16 VarGet(u16 id);
+u8 MetatileBehavior_IsThinIce(u8 behavior);
+u8 MetatileBehavior_IsCrackedIce(u8 behavior);
+void CurrentMapDrawMetatileAt(s16 x, s16 y);
+void MarkIcePuzzleCoordVisited(s16 x, s16 y);
 u8 ScriptContext2_IsEnabled(void);
 void UpdateAmbientCry(s16 *state, u16 *delay);
 
@@ -69,6 +73,78 @@ void Task_RunPerStepCallback(u8 taskId)
     int callbackId = gTasks[taskId].data[0];
 
     sPerStepCallbacks[callbackId](taskId);
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_SOOTOPOLIS_ICE_PER_STEP)
+void SootopolisGymIcePerStepCallback(u8 taskId)
+{
+    s16 x, y;
+    u16 tileBehavior;
+    u16 *iceStepCount;
+    s16 *data = sTaskWork1[taskId];
+
+    switch (data[1])
+    {
+    case 0:
+        PlayerGetDestCoords(&x, &y);
+        data[2] = x;
+        data[3] = y;
+        data[1] = 1;
+        break;
+    case 1:
+        PlayerGetDestCoords(&x, &y);
+        if (x == data[2] && y == data[3])
+            return;
+        data[2] = x;
+        data[3] = y;
+        tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+        iceStepCount = GetVarPointer(0x4022);
+        if (MetatileBehavior_IsThinIce(tileBehavior) == TRUE)
+        {
+            (*iceStepCount)++;
+            data[6] = 4;
+            data[1] = 2;
+            data[4] = x;
+            data[5] = y;
+        }
+        else if (MetatileBehavior_IsCrackedIce(tileBehavior) == TRUE)
+        {
+            *iceStepCount = 0;
+            data[6] = 4;
+            data[1] = 3;
+            data[4] = x;
+            data[5] = y;
+        }
+        break;
+    case 2:
+        if (data[6] != 0)
+            data[6]--;
+        else
+        {
+            x = data[4];
+            y = data[5];
+            PlaySE(0x2a);
+            MapGridSetMetatileIdAt(x, y, 0x20e);
+            CurrentMapDrawMetatileAt(x, y);
+            MarkIcePuzzleCoordVisited(x - 7, y - 7);
+            data[1] = 1;
+        }
+        break;
+    case 3:
+        if (data[6] != 0)
+            data[6]--;
+        else
+        {
+            x = data[4];
+            y = data[5];
+            PlaySE(0x29);
+            MapGridSetMetatileIdAt(x, y, 0x206);
+            CurrentMapDrawMetatileAt(x, y);
+            data[1] = 1;
+        }
+        break;
+    }
 }
 #endif
 

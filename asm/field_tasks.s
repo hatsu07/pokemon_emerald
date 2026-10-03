@@ -1334,6 +1334,7 @@ _0809DAF8: .4byte 0x0000020E
 .endif
 
 .ifndef FIELD_TASKS_STOP_AFTER_SET_SOOTOPOLIS_CRACKED_ICE
+.ifndef FIELD_TASKS_SKIP_SOOTOPOLIS_ICE_PER_STEP
 	thumb_func_start SootopolisGymIcePerStepCallback
 SootopolisGymIcePerStepCallback:
 	push {r4, r5, r6, r7, lr}
@@ -1535,7 +1536,9 @@ _0809DC7E:
 	.align 2, 0
 _0809DC88: .4byte 0x206
 	thumb_func_end SootopolisGymIcePerStepCallback
+.endif
 
+.ifndef FIELD_TASKS_STOP_AFTER_SOOTOPOLIS_ICE_PER_STEP
 	thumb_func_start AshGrassPerStepCallback
 AshGrassPerStepCallback:
 	push {r4, r5, lr}
@@ -2025,6 +2028,7 @@ _0809E03A:
 	pop {r0}
 	bx r0
 	thumb_func_end Task_MuddySlope
+.endif
 .endif
 .endif
 .endif
