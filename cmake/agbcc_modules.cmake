@@ -281,6 +281,11 @@ add_agbcc_module(FIELD_TASKS_SET_NORMAL_FORTREE field_tasks_set_normal_fortree N
     DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_SET_NORMAL_FORTREE)
 add_custom_target(field_tasks_set_normal_fortree_candidate
     DEPENDS "${FIELD_TASKS_SET_NORMAL_FORTREE_C_OBJECT}")
+add_agbcc_module(FIELD_TASKS_COORD_IN_ICE_PUZZLE field_tasks_coord_in_ice_puzzle NO_APPEND
+    SOURCE field_tasks
+    DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_COORD_IN_ICE_PUZZLE)
+add_custom_target(field_tasks_coord_in_ice_puzzle_candidate
+    DEPENDS "${FIELD_TASKS_COORD_IN_ICE_PUZZLE_C_OBJECT}")
 
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
@@ -1711,6 +1716,11 @@ if(FIELD_TASKS_HALF_SUBMERGED_SUFFIX_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_tasks half-submerged suffix anchor missing from ASM_OBJECTS")
 endif()
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_HALF_SUBMERGED_SUFFIX_OBJECT_INDEX})
+list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_coord_in_ice_puzzle.o" FIELD_TASKS_COORD_IN_ICE_SUFFIX_OBJECT_INDEX)
+if(FIELD_TASKS_COORD_IN_ICE_SUFFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_tasks CoordInIcePuzzleRegion suffix anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_COORD_IN_ICE_SUFFIX_OBJECT_INDEX})
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks.o"
     FIELD_TASKS_OBJECT_INDEX)
@@ -1737,7 +1747,9 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_TASKS_PACIFIDLOG_PER_STEP_C_OBJECT}"
     "${FIELD_TASKS_SET_LOWERED_FORTREE_C_OBJECT}"
     "${FIELD_TASKS_SET_NORMAL_FORTREE_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o")
+    "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o"
+    "${FIELD_TASKS_COORD_IN_ICE_PUZZLE_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_tasks_after_coord_in_ice_puzzle.o")
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/item_suffix.o"

@@ -41,6 +41,7 @@ void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatileId);
 extern const struct PacifidlogMetatileOffsets sHalfSubmergedBridgeMetatileOffsets[];
 extern const struct PacifidlogMetatileOffsets sFullySubmergedBridgeMetatileOffsets[];
 extern const struct PacifidlogMetatileOffsets sFloatingBridgeMetatileOffsets[];
+extern const u16 sSootopolisGymIceRowVars[];
 void SetPacifidlogBridgeMetatiles(const struct PacifidlogMetatileOffsets *offsets, s16 x, s16 y, u32 redrawMap);
 extern s16 sTaskWork1[][20];
 u8 ScriptContext2_IsEnabled(void);
@@ -52,6 +53,18 @@ void Task_RunPerStepCallback(u8 taskId)
     int callbackId = gTasks[taskId].data[0];
 
     sPerStepCallbacks[callbackId](taskId);
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_COORD_IN_ICE_PUZZLE)
+u32 CoordInIcePuzzleRegion(s16 x, s16 y)
+{
+    if ((u16)(x - 3) < 11
+     && (u16)(y - 6) < 14
+     && sSootopolisGymIceRowVars[y])
+        return TRUE;
+    else
+        return FALSE;
 }
 #endif
 

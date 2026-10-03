@@ -902,6 +902,7 @@ _0809D7C4: .4byte 0x256
 	thumb_func_end SetNormalFortreeBridgeMetatile
 .endif
 
+.ifndef FIELD_TASKS_SKIP_FORTREE_PER_STEP
 	thumb_func_start FortreeBridgePerStepCallback
 FortreeBridgePerStepCallback:
 	push {r4, r5, r6, r7, lr}
@@ -1160,7 +1161,10 @@ _0809D9CE:
 	bx r0
 	.align 2, 0
 	thumb_func_end FortreeBridgePerStepCallback
+.endif
 
+.ifndef FIELD_TASKS_STOP_AFTER_FORTREE
+.ifndef FIELD_TASKS_SKIP_COORD_IN_ICE_PUZZLE
 	thumb_func_start CoordInIcePuzzleRegion
 CoordInIcePuzzleRegion:
 	push {lr}
@@ -1198,6 +1202,7 @@ _0809DA1E:
 	bx r1
 	.align 2, 0
 	thumb_func_end CoordInIcePuzzleRegion
+.endif
 
 	thumb_func_start MarkIcePuzzleCoordVisited
 MarkIcePuzzleCoordVisited:
@@ -2011,4 +2016,5 @@ _0809E03A:
 	pop {r0}
 	bx r0
 	thumb_func_end Task_MuddySlope
+.endif
 .endif
