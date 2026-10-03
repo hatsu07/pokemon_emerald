@@ -681,3 +681,169 @@ void Task_RunTimeBasedEvents(u8 taskId)
     }
 }
 #endif
+
+/* BEGIN BATCH4674 FIELD TASKS REMAINING BRIDGES */
+#if defined(FIELD_TASKS_FUNCTION_MODE) && defined(FIELD_TASKS_SET_PACIFIDLOG_BRIDGE_METATILES)
+/*
+ * The original caller passed draw coordinates as full signed ints.  Keep this
+ * owner-local alias so the pre-existing canonical s16 declaration is not
+ * changed for unrelated callers.
+ */
+void FieldTasksDrawMetatileCompat(s32 x, s32 y)
+    __asm__("CurrentMapDrawMetatileAt");
+const struct PacifidlogMetatileOffsets *
+FieldTasksGetPacifidlogBridgeMetatileOffsetsCompat(
+    const struct PacifidlogMetatileOffsets *offsets,
+    u16 metatileBehavior)
+    __asm__("GetPacifidlogBridgeMetatileOffsets");
+
+void FieldTasksSetPacifidlogBridgeMetatilesCompat(
+    const struct PacifidlogMetatileOffsets *offsets,
+    s16 x,
+    s16 y,
+    u32 redrawMap)
+    __asm__("SetPacifidlogBridgeMetatiles");
+
+void FieldTasksSetPacifidlogBridgeMetatilesCompat(
+    const struct PacifidlogMetatileOffsets *offsets,
+    s16 x,
+    s16 y,
+    u32 redrawMap)
+{
+    offsets = FieldTasksGetPacifidlogBridgeMetatileOffsetsCompat(
+        offsets,
+        MapGridGetMetatileBehaviorAt(x, y));
+
+    if (offsets != NULL)
+    {
+        MapGridSetMetatileIdAt(
+            x + offsets[0].x,
+            y + offsets[0].y,
+            offsets[0].metatileId);
+        if (redrawMap)
+            FieldTasksDrawMetatileCompat(x + offsets[0].x, y + offsets[0].y);
+
+        MapGridSetMetatileIdAt(
+            x + offsets[1].x,
+            y + offsets[1].y,
+            offsets[1].metatileId);
+        if (redrawMap)
+            FieldTasksDrawMetatileCompat(x + offsets[1].x, y + offsets[1].y);
+    }
+}
+#endif
+
+#if defined(FIELD_TASKS_FUNCTION_MODE) && defined(FIELD_TASKS_FORTREE_BRIDGE_PER_STEP_CALLBACK)
+/*
+ * The ROM caller sign-extends bridge coordinates before these calls even
+ * though the already-materialized helper definitions use u16.  Alias only
+ * this matching module to preserve the original caller ABI/codegen.
+ */
+void FieldTasksLowerFortreeBridgeCompat(s16 x, s16 y)
+    __asm__("SetLoweredForetreeBridgeMetatile");
+void FieldTasksNormalFortreeBridgeCompat(s16 x, s16 y)
+    __asm__("SetNormalFortreeBridgeMetatile");
+u8 FieldTasksIsFortreeBridgeCompat(u8 metatileBehavior)
+    __asm__("MetatileBehavior_IsFortreeBridge");
+
+void FieldTasksFortreeBridgePerStepCallbackCompat(u8 taskId)
+    __asm__("FortreeBridgePerStepCallback");
+
+void FieldTasksFortreeBridgePerStepCallbackCompat(u8 taskId)
+{
+    bool8 isFortreeBridgeCur;
+    bool8 isFortreeBridgePrev;
+    u8 elevation;
+    u8 onBridgeElevation;
+    s16 x, y, prevX, prevY;
+    s16 *data = sTaskWork1[taskId];
+
+    PlayerGetDestCoords(&x, &y);
+    switch (data[1])
+    {
+    default:
+        break;
+    case 0:
+        data[2] = x;
+        data[3] = y;
+
+        if (FieldTasksIsFortreeBridgeCompat(
+                MapGridGetMetatileBehaviorAt(x, y)))
+        {
+            FieldTasksLowerFortreeBridgeCompat(x, y);
+            CurrentMapDrawMetatileAt(x, y);
+        }
+        data[1] = 1;
+        break;
+
+    case 1:
+        prevX = data[2];
+        prevY = data[3];
+
+        if (x == prevX && y == prevY)
+            break;
+
+        isFortreeBridgeCur = FieldTasksIsFortreeBridgeCompat(
+            MapGridGetMetatileBehaviorAt(x, y));
+        isFortreeBridgePrev = FieldTasksIsFortreeBridgeCompat(
+            MapGridGetMetatileBehaviorAt(prevX, prevY));
+
+        elevation = PlayerGetZCoord();
+        onBridgeElevation = FALSE;
+        if ((u8)(elevation & 1) == 0)
+            onBridgeElevation = TRUE;
+
+        if (onBridgeElevation
+         && (isFortreeBridgeCur == TRUE || isFortreeBridgePrev == TRUE))
+            PlaySE(0x47);
+
+        if (isFortreeBridgePrev)
+        {
+            FieldTasksNormalFortreeBridgeCompat(prevX, prevY);
+            CurrentMapDrawMetatileAt(prevX, prevY);
+
+            FieldTasksLowerFortreeBridgeCompat(x, y);
+            CurrentMapDrawMetatileAt(x, y);
+        }
+
+        data[4] = prevX;
+        data[5] = prevY;
+        data[2] = x;
+        data[3] = y;
+
+        if (!isFortreeBridgePrev)
+            break;
+
+        data[6] = 16;
+        data[1] = 2;
+        /* fallthrough */
+    case 2:
+        data[6]--;
+        prevX = data[4];
+        prevY = data[5];
+
+        switch (data[6] % 7)
+        {
+        case 0:
+            CurrentMapDrawMetatileAt(prevX, prevY);
+        case 1:
+        case 2:
+        case 3:
+            break;
+        case 4:
+            FieldTasksLowerFortreeBridgeCompat(prevX, prevY);
+            CurrentMapDrawMetatileAt(prevX, prevY);
+            FieldTasksNormalFortreeBridgeCompat(prevX, prevY);
+        case 5:
+        case 6:
+        case 7:
+            break;
+        }
+
+        if (data[6] == 0)
+            data[1] = 1;
+        break;
+    }
+}
+#endif
+/* END BATCH4674 FIELD TASKS REMAINING BRIDGES */

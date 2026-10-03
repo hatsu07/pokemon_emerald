@@ -7121,3 +7121,26 @@ list(APPEND ALL_OBJECTS
     "${FIELD_CONTROL_AVATAR_GET_INTERACTED_METATILE_SCRIPT_C_OBJECT}"
     "${FIELD_CONTROL_AVATAR_GET_INTERACTED_WATER_SCRIPT_C_OBJECT}")
 # END BATCH4666 FIELD CONTROL AVATAR REMAINING FRONT
+
+# BEGIN BATCH4674 FIELD TASKS REMAINING BRIDGES
+add_agbcc_module(FIELD_TASKS_SET_PACIFIDLOG_BRIDGE_METATILES field_tasks_set_pacifidlog_bridge_metatiles NO_APPEND
+    SOURCE field_tasks
+    DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_SET_PACIFIDLOG_BRIDGE_METATILES
+    SYMBOL_SIZES "SetPacifidlogBridgeMetatiles=136")
+
+add_agbcc_module(FIELD_TASKS_FORTREE_BRIDGE_PER_STEP_CALLBACK field_tasks_fortree_bridge_per_step_callback NO_APPEND
+    SOURCE field_tasks
+    DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_FORTREE_BRIDGE_PER_STEP_CALLBACK
+    SYMBOL_SIZES "FortreeBridgePerStepCallback=536")
+
+# Preserve historical progressive-split blocks above.  Their old ASM paths may
+# still act as list(FIND) anchors during configure; only final linker ownership
+# is changed here.
+list(REMOVE_ITEM ALL_OBJECTS
+    "${ASM_BUILD_DIR}/field_tasks_after_get_pacifidlog_offsets.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o")
+
+list(APPEND ALL_OBJECTS
+    "${FIELD_TASKS_SET_PACIFIDLOG_BRIDGE_METATILES_C_OBJECT}"
+    "${FIELD_TASKS_FORTREE_BRIDGE_PER_STEP_CALLBACK_C_OBJECT}")
+# END BATCH4674 FIELD TASKS REMAINING BRIDGES
