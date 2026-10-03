@@ -70,6 +70,7 @@ void CpuSet(const void *src, void *dest, u32 control);
 #define Dma3FillLarge16_(value, dest, size)                                    \
   Dma3FillLarge_(value, dest, size, 16)
 
+#ifndef POKEMON_STORAGE_TRANSFER_TAIL_MODE
 struct StoragePcTask {
   void (*func)(u8);
   u8 isActive;
@@ -1789,3 +1790,135 @@ void Cb_DepositMenu(u8 taskId) {
 
 #undef STORAGE_MAIN_INPUT_PSS
 #undef STORAGE_CHOOSE_BOX_MENU_PTR
+#else /* POKEMON_STORAGE_TRANSFER_TAIL_MODE */
+
+#define PSS_CPU_SET_16BIT 0
+#define PSS_CPU_COPY16(src, dest, size) \
+    CpuSet((src), (dest), PSS_CPU_SET_16BIT | (((size) / 2) & 0x1FFFFF))
+
+struct PokemonStorageTransferData
+{
+    const u8 *src;
+    u8 *dest;
+    u16 size;
+    u16 rowStride;
+    u16 height;
+    void (*func)(struct PokemonStorageTransferData *data);
+};
+
+struct PokemonStorageTransferUtil
+{
+    struct PokemonStorageTransferData *data;
+    u8 numActive;
+    u8 max;
+};
+
+extern struct PokemonStorageTransferUtil *sPokemonStorageTransferUtil;
+
+void PokemonStorageTransferUtil_RunCpuCopy(struct PokemonStorageTransferData *data);
+void PokemonStorageTransferUtil_DmaFillRows(struct PokemonStorageTransferData *data);
+
+void PokemonStorageTransferUtil_Init(
+    struct PokemonStorageTransferUtil *util,
+    struct PokemonStorageTransferData *data,
+    u32 max)
+{
+    sPokemonStorageTransferUtil = util;
+    util->data = data;
+    util->max = max;
+    util->numActive = 0;
+}
+
+void PokemonStorageTransferUtil_Run(void)
+{
+    u16 i;
+
+    if (sPokemonStorageTransferUtil->numActive)
+    {
+        for (i = 0; i < sPokemonStorageTransferUtil->numActive; i++)
+        {
+            struct PokemonStorageTransferData *data =
+                &sPokemonStorageTransferUtil->data[i];
+            data->func(data);
+        }
+        sPokemonStorageTransferUtil->numActive = 0;
+    }
+}
+
+bool8 PokemonStorageTransferUtil_AddCpuCopy(
+    u8 *dest,
+    u16 dLeft,
+    u16 dTop,
+    const u8 *src,
+    u16 sLeft,
+    u16 sTop,
+    u16 width,
+    u16 height,
+    u16 rowStride)
+{
+    struct PokemonStorageTransferData *data;
+
+    if (sPokemonStorageTransferUtil->numActive >= sPokemonStorageTransferUtil->max)
+        return FALSE;
+
+    data = &sPokemonStorageTransferUtil
+                ->data[sPokemonStorageTransferUtil->numActive++];
+
+    data->size = width * 2;
+    data->dest = dest + 2 * (dTop * 32 + dLeft);
+    data->src = src + 2 * (sTop * rowStride + sLeft);
+    data->height = height;
+    data->rowStride = rowStride;
+    data->func = PokemonStorageTransferUtil_RunCpuCopy;
+    return TRUE;
+}
+
+void PokemonStorageTransferUtil_RunCpuCopy(struct PokemonStorageTransferData *data)
+{
+    u16 i;
+
+    for (i = 0; i < data->height; i++)
+    {
+        PSS_CPU_COPY16(data->src, data->dest, data->size);
+        data->dest += 64;
+        data->src += data->rowStride * 2;
+    }
+}
+
+bool8 PokemonStorageTransferUtil_AddDmaFillRows(
+    void *dest,
+    u16 dLeft,
+    u16 dTop,
+    u16 width,
+    u16 height)
+{
+    struct PokemonStorageTransferData *data;
+
+    if (sPokemonStorageTransferUtil->numActive >= sPokemonStorageTransferUtil->max)
+        return FALSE;
+
+    data = &sPokemonStorageTransferUtil
+                ->data[sPokemonStorageTransferUtil->numActive++];
+
+    data->size = width * 2;
+    data->dest = dest + (dTop * 32 + dLeft) * 2;
+    data->height = height;
+    data->func = PokemonStorageTransferUtil_DmaFillRows;
+    return TRUE;
+}
+
+void PokemonStorageTransferUtil_DmaFillRows(struct PokemonStorageTransferData *data)
+{
+    u16 i;
+
+    for (i = 0; i < data->height; i++)
+    {
+        Dma3FillLarge16_(0, data->dest, data->size);
+        data->dest += 64;
+    }
+}
+
+#undef PSS_CPU_COPY16
+#undef PSS_CPU_SET_16BIT
+
+#endif /* POKEMON_STORAGE_TRANSFER_TAIL_MODE */

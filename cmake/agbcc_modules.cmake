@@ -7144,3 +7144,17 @@ list(APPEND ALL_OBJECTS
     "${FIELD_TASKS_SET_PACIFIDLOG_BRIDGE_METATILES_C_OBJECT}"
     "${FIELD_TASKS_FORTREE_BRIDGE_PER_STEP_CALLBACK_C_OBJECT}")
 # END BATCH4674 FIELD TASKS REMAINING BRIDGES
+
+# BEGIN BATCH4679 POKEMON STORAGE TRANSFER TAIL
+add_agbcc_module(POKEMON_STORAGE_TRANSFER_TAIL pokemon_storage_system_transfer_tail NO_APPEND
+    SOURCE pokemon_storage_system
+    DEFINES POKEMON_STORAGE_TRANSFER_TAIL_MODE
+    SYMBOL_SIZES
+        "PokemonStorageTransferUtil_Init=20"
+        "PokemonStorageTransferUtil_Run=72"
+        "PokemonStorageTransferUtil_AddCpuCopy=156"
+        "PokemonStorageTransferUtil_RunCpuCopy=56"
+        "PokemonStorageTransferUtil_AddDmaFillRows=92"
+        "PokemonStorageTransferUtil_DmaFillRows=168")
+list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_TRANSFER_TAIL_C_OBJECT}")
+# END BATCH4679 POKEMON STORAGE TRANSFER TAIL
