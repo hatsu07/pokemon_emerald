@@ -7205,3 +7205,16 @@ add_agbcc_module(POKEMON_STORAGE_WALDA pokemon_storage_system_walda NO_APPEND
         "IsWaldaPhraseEmpty=36")
 list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_WALDA_C_OBJECT}")
 # END BATCH4693 POKEMON STORAGE WALDA
+
+# BEGIN BATCH4698 POKEMON STORAGE GENERAL UTILITY
+add_agbcc_module(POKEMON_STORAGE_GENERAL_UTILITY pokemon_storage_system_general_utility NO_APPEND
+    SOURCE pokemon_storage_system
+    DEFINES POKEMON_STORAGE_GENERAL_UTILITY_MODE
+    SYMBOL_SIZES
+        "CheckFreePokemonStorageSpace=88"
+        "CheckBoxMonSanityAt=96"
+        "CountStorageNonEggMons=108"
+        "CountAllStorageMons=108"
+        "AnyStorageMonWithMove=132")
+list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_GENERAL_UTILITY_C_OBJECT}")
+# END BATCH4698 POKEMON STORAGE GENERAL UTILITY

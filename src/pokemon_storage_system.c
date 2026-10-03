@@ -70,7 +70,7 @@ void CpuSet(const void *src, void *dest, u32 control);
 #define Dma3FillLarge16_(value, dest, size)                                    \
   Dma3FillLarge_(value, dest, size, 16)
 
-#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE)
+#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE) && !defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE)
 struct StoragePcTask {
   void (*func)(u8);
   u8 isActive;
@@ -1790,6 +1790,125 @@ void Cb_DepositMenu(u8 taskId) {
 
 #undef STORAGE_MAIN_INPUT_PSS
 #undef STORAGE_CHOOSE_BOX_MENU_PTR
+#elif defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE)
+
+typedef unsigned int bool32;
+
+#define PSS_TOTAL_BOXES_COUNT 14
+#define PSS_IN_BOX_COUNT 30
+#define PSS_MOVES_COUNT 0x163
+
+#define PSS_MON_DATA_SANITY_IS_BAD_EGG 4
+#define PSS_MON_DATA_SANITY_HAS_SPECIES 5
+#define PSS_MON_DATA_SANITY_IS_EGG 6
+#define PSS_MON_DATA_KNOWN_MOVES 0x51
+
+struct PokemonStorageGeneralUtilityBoxMonCompat
+{
+    u8 data[0x50];
+};
+
+struct PokemonStorageGeneralUtilityCompat
+{
+    u32 currentBox;
+    struct PokemonStorageGeneralUtilityBoxMonCompat boxes[PSS_TOTAL_BOXES_COUNT][PSS_IN_BOX_COUNT];
+};
+
+extern struct PokemonStorageGeneralUtilityCompat *gPokemonStoragePtr;
+u32 GetBoxMonData(void *boxMon, s32 field);
+u32 GetBoxMonDataWithBuffer(void *boxMon, s32 field, u8 *data) __asm__("GetBoxMonData");
+
+bool8 CheckFreePokemonStorageSpace(void)
+{
+    s32 i, j;
+
+    for (i = 0; i < PSS_TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < PSS_IN_BOX_COUNT; j++)
+        {
+            if (!GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], PSS_MON_DATA_SANITY_HAS_SPECIES))
+                return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
+bool32 CheckBoxMonSanityAt(u32 boxId, u32 boxPosition)
+{
+    if (boxId < PSS_TOTAL_BOXES_COUNT
+        && boxPosition < PSS_IN_BOX_COUNT
+        && GetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], PSS_MON_DATA_SANITY_HAS_SPECIES)
+        && !GetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], PSS_MON_DATA_SANITY_IS_EGG)
+        && !GetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], PSS_MON_DATA_SANITY_IS_BAD_EGG))
+        return TRUE;
+    else
+        return FALSE;
+}
+
+u32 CountStorageNonEggMons(void)
+{
+    s32 i, j;
+    u32 count = 0;
+
+    for (i = 0; i < PSS_TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < PSS_IN_BOX_COUNT; j++)
+        {
+            if (GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], PSS_MON_DATA_SANITY_HAS_SPECIES)
+                && !GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], PSS_MON_DATA_SANITY_IS_EGG))
+                count++;
+        }
+    }
+
+    return count;
+}
+
+u32 CountAllStorageMons(void)
+{
+    s32 i, j;
+    u32 count = 0;
+
+    for (i = 0; i < PSS_TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < PSS_IN_BOX_COUNT; j++)
+        {
+            if (GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], PSS_MON_DATA_SANITY_HAS_SPECIES)
+                || GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], PSS_MON_DATA_SANITY_IS_EGG))
+                count++;
+        }
+    }
+
+    return count;
+}
+
+bool32 AnyStorageMonWithMove(u16 move)
+{
+    u16 moves[] = {move, PSS_MOVES_COUNT};
+    s32 i, j;
+
+    for (i = 0; i < PSS_TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < PSS_IN_BOX_COUNT; j++)
+        {
+            if (GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], PSS_MON_DATA_SANITY_HAS_SPECIES)
+                && !GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], PSS_MON_DATA_SANITY_IS_EGG)
+                && GetBoxMonDataWithBuffer(&gPokemonStoragePtr->boxes[i][j], PSS_MON_DATA_KNOWN_MOVES, (u8 *)moves))
+                return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
+#undef PSS_MON_DATA_KNOWN_MOVES
+#undef PSS_MON_DATA_SANITY_IS_EGG
+#undef PSS_MON_DATA_SANITY_HAS_SPECIES
+#undef PSS_MON_DATA_SANITY_IS_BAD_EGG
+#undef PSS_MOVES_COUNT
+#undef PSS_IN_BOX_COUNT
+#undef PSS_TOTAL_BOXES_COUNT
+
 #elif defined(POKEMON_STORAGE_WALDA_MODE)
 
 typedef unsigned int bool32;
