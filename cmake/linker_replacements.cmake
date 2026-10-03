@@ -2181,3 +2181,39 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH4704 POKEMON STORAGE BOXMON MUTATION LINKER
+
+# BEGIN BATCH4707 POKEMON STORAGE DATA ACCESSORS LINKER
+string(CONCAT POKEMON_STORAGE_DATA_ACCESSORS_OLD_PLACEMENT
+    "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_boxmon_mutation.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_pointer_wallpaper_index.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_general_utility.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_walda.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_setup.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_tail.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_transfer_tail.o(.text);")
+string(CONCAT POKEMON_STORAGE_DATA_ACCESSORS_NEW_PLACEMENT
+    "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_data_accessors.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_boxmon_mutation.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_pointer_wallpaper_index.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_general_utility.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_walda.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_setup.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_tail.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_transfer_tail.o(.text);")
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${POKEMON_STORAGE_DATA_ACCESSORS_OLD_PLACEMENT}"
+    POKEMON_STORAGE_DATA_ACCESSORS_POS)
+if(POKEMON_STORAGE_DATA_ACCESSORS_POS EQUAL -1)
+    message(FATAL_ERROR "Batch4707 Pokemon storage data accessor placement missing")
+endif()
+string(REPLACE
+    "${POKEMON_STORAGE_DATA_ACCESSORS_OLD_PLACEMENT}"
+    "${POKEMON_STORAGE_DATA_ACCESSORS_NEW_PLACEMENT}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH4707 POKEMON STORAGE DATA ACCESSORS LINKER

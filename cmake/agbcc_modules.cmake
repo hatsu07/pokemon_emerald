@@ -7244,3 +7244,21 @@ add_agbcc_module(POKEMON_STORAGE_BOXMON_MUTATION pokemon_storage_system_boxmon_m
         "BoxMonAtToMon=64")
 list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_BOXMON_MUTATION_C_OBJECT}")
 # END BATCH4704 POKEMON STORAGE BOXMON MUTATION
+
+# BEGIN BATCH4707 POKEMON STORAGE DATA ACCESSORS
+add_agbcc_module(POKEMON_STORAGE_DATA_ACCESSORS pokemon_storage_system_data_accessors NO_APPEND
+    SOURCE pokemon_storage_system
+    DEFINES POKEMON_STORAGE_DATA_ACCESSORS_MODE
+    SYMBOL_SIZES
+        "StorageGetCurrentBox=12"
+        "SetCurrentBox=24"
+        "GetBoxMonDataAt=68"
+        "SetBoxMonDataAt=68"
+        "GetCurrentBoxMonData=32"
+        "SetCurrentBoxMonData=36"
+        "GetBoxMonNickAt=72"
+        "GetBoxMonLevelAt=76"
+        "SetBoxMonNickAt=64"
+        "GetAndCopyBoxMonDataAt=72")
+list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_DATA_ACCESSORS_C_OBJECT}")
+# END BATCH4707 POKEMON STORAGE DATA ACCESSORS

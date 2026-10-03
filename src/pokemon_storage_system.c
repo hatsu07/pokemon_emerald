@@ -70,7 +70,7 @@ void CpuSet(const void *src, void *dest, u32 control);
 #define Dma3FillLarge16_(value, dest, size)                                    \
   Dma3FillLarge_(value, dest, size, 16)
 
-#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE) && !defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE) && !defined(POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_MODE) && !defined(POKEMON_STORAGE_BOXMON_MUTATION_MODE)
+#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE) && !defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE) && !defined(POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_MODE) && !defined(POKEMON_STORAGE_BOXMON_MUTATION_MODE) && !defined(POKEMON_STORAGE_DATA_ACCESSORS_MODE)
 struct StoragePcTask {
   void (*func)(u8);
   u8 isActive;
@@ -1790,6 +1790,109 @@ void Cb_DepositMenu(u8 taskId) {
 
 #undef STORAGE_MAIN_INPUT_PSS
 #undef STORAGE_CHOOSE_BOX_MENU_PTR
+#elif defined(POKEMON_STORAGE_DATA_ACCESSORS_MODE)
+
+#define PSS_DATA_TOTAL_BOXES_COUNT 14
+#define PSS_DATA_IN_BOX_COUNT 30
+#define PSS_DATA_MON_DATA_NICKNAME 2
+#define PSS_DATA_MON_DATA_SANITY_HAS_SPECIES 5
+#define PSS_DATA_EOS 0xFF
+
+struct PokemonStorageDataAccessorsBoxMonCompat
+{
+    u8 data[0x50];
+};
+
+struct PokemonStorageDataAccessorsCompat
+{
+    u8 currentBox;
+    u8 filler[3];
+    struct PokemonStorageDataAccessorsBoxMonCompat boxes[PSS_DATA_TOTAL_BOXES_COUNT][PSS_DATA_IN_BOX_COUNT];
+};
+
+extern struct PokemonStorageDataAccessorsCompat *gPokemonStoragePtr;
+
+u32 GetBoxMonData(void *boxMon, s32 field);
+u32 GetBoxMonDataWithBuffer(void *boxMon, s32 field, void *dst) __asm__("GetBoxMonData");
+void SetBoxMonData(void *boxMon, s32 field, const void *value);
+u8 GetLevelFromBoxMonExp(struct PokemonStorageDataAccessorsBoxMonCompat *boxMon);
+
+u8 StorageGetCurrentBox(void)
+{
+    return gPokemonStoragePtr->currentBox;
+}
+
+void SetCurrentBox(u8 boxId)
+{
+    if (boxId < PSS_DATA_TOTAL_BOXES_COUNT)
+        gPokemonStoragePtr->currentBox = boxId;
+}
+
+u32 GetBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request)
+{
+    if (boxId < PSS_DATA_TOTAL_BOXES_COUNT && boxPosition < PSS_DATA_IN_BOX_COUNT)
+        return GetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], request);
+    else
+        return 0;
+}
+
+void SetBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request, const void *value)
+{
+    if (boxId < PSS_DATA_TOTAL_BOXES_COUNT && boxPosition < PSS_DATA_IN_BOX_COUNT)
+        SetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], request, value);
+}
+
+u32 GetCurrentBoxMonData(u8 boxPosition, s32 request)
+{
+    return GetBoxMonDataAt(gPokemonStoragePtr->currentBox, boxPosition, request);
+}
+
+void SetCurrentBoxMonData(u8 boxPosition, s32 request, const void *value)
+{
+    SetBoxMonDataAt(gPokemonStoragePtr->currentBox, boxPosition, request, value);
+}
+
+void GetBoxMonNickAt(u8 boxId, u8 boxPosition, u8 *dst)
+{
+    if (boxId < PSS_DATA_TOTAL_BOXES_COUNT && boxPosition < PSS_DATA_IN_BOX_COUNT)
+        GetBoxMonDataWithBuffer(&gPokemonStoragePtr->boxes[boxId][boxPosition], PSS_DATA_MON_DATA_NICKNAME, dst);
+    else
+        *dst = PSS_DATA_EOS;
+}
+
+u32 GetBoxMonLevelAt(u8 boxId, u8 boxPosition)
+{
+    u32 lvl;
+
+    if (boxId < PSS_DATA_TOTAL_BOXES_COUNT
+        && boxPosition < PSS_DATA_IN_BOX_COUNT
+        && GetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], PSS_DATA_MON_DATA_SANITY_HAS_SPECIES))
+        lvl = GetLevelFromBoxMonExp(&gPokemonStoragePtr->boxes[boxId][boxPosition]);
+    lvl = 0;
+
+    return lvl;
+}
+
+void SetBoxMonNickAt(u8 boxId, u8 boxPosition, const u8 *nick)
+{
+    if (boxId < PSS_DATA_TOTAL_BOXES_COUNT && boxPosition < PSS_DATA_IN_BOX_COUNT)
+        SetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], PSS_DATA_MON_DATA_NICKNAME, nick);
+}
+
+u32 GetAndCopyBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request, void *dst)
+{
+    if (boxId < PSS_DATA_TOTAL_BOXES_COUNT && boxPosition < PSS_DATA_IN_BOX_COUNT)
+        return GetBoxMonDataWithBuffer(&gPokemonStoragePtr->boxes[boxId][boxPosition], request, dst);
+    else
+        return 0;
+}
+
+#undef PSS_DATA_EOS
+#undef PSS_DATA_MON_DATA_SANITY_HAS_SPECIES
+#undef PSS_DATA_MON_DATA_NICKNAME
+#undef PSS_DATA_IN_BOX_COUNT
+#undef PSS_DATA_TOTAL_BOXES_COUNT
+
 #elif defined(POKEMON_STORAGE_BOXMON_MUTATION_MODE)
 
 #define PSS_BOXMON_TOTAL_BOXES_COUNT 14
