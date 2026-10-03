@@ -3,6 +3,7 @@
 .text
 .syntax unified
 
+.if FIELD_TASKS_PART != 1
 	thumb_func_start Task_RunPerStepCallback
 Task_RunPerStepCallback:
 	push {lr}
@@ -26,6 +27,7 @@ Task_RunPerStepCallback:
 _0809D188: .4byte gTasks
 _0809D18C: .4byte sPerStepCallbacks
 	thumb_func_end Task_RunPerStepCallback
+.endif
 
 	thumb_func_start RunTimeBasedEvents
 RunTimeBasedEvents:
@@ -1973,4 +1975,3 @@ _0809E03A:
 	pop {r0}
 	bx r0
 	thumb_func_end Task_MuddySlope
-

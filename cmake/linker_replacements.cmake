@@ -1613,6 +1613,13 @@ replace_linker_text_placement(
     field_specials
     "${FIELD_SPECIALS_SET_FLAG_IN_VAR_TEXT_PLACEMENT}"
     "Field specials SetFlagInVar C replacement")
+
+set(FIELD_TASKS_TEXT_PLACEMENT
+    "${FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_task_run_per_step_callback.o(.text);")
+replace_linker_text_placement(
+    field_tasks
+    "${FIELD_TASKS_TEXT_PLACEMENT}"
+    "Field tasks Task_RunPerStepCallback C replacement")
 # END FIELD_SPECIALS_SET_FLAG_IN_VAR_C
 
 # main.c incremental decompilation

@@ -201,6 +201,12 @@ add_agbcc_module(REGION_MAP_CANDIDATE region_map NO_APPEND)
 add_custom_target(region_map_candidate DEPENDS "${REGION_MAP_CANDIDATE_C_OBJECT}")
 
 # SetFlagInVar is materialized from the canonical field-specials owner.
+add_agbcc_module(FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK field_tasks_task_run_per_step_callback NO_APPEND
+    SOURCE field_tasks
+    DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK)
+add_custom_target(field_tasks_task_run_per_step_callback_candidate
+    DEPENDS "${FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_FLAG_IN_VAR)
@@ -1573,6 +1579,24 @@ add_custom_target(field_specials_found_abandoned_ship_room_6_key_candidate
     DEPENDS "${FIELD_SPECIALS_FOUND_ABANDONED_SHIP_ROOM_6_KEY_C_OBJECT}")
 
 set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
+list(FIND LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/field_tasks_after_task_run_per_step_callback.o"
+    FIELD_TASKS_SUFFIX_OBJECT_INDEX)
+if(FIELD_TASKS_SUFFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_tasks suffix anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_SUFFIX_OBJECT_INDEX})
+list(FIND LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/field_tasks.o"
+    FIELD_TASKS_OBJECT_INDEX)
+if(FIELD_TASKS_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_tasks.o anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_OBJECT_INDEX})
+list(INSERT LINK_ASM_OBJECTS
+    ${FIELD_TASKS_OBJECT_INDEX}
+    "${FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_tasks_after_task_run_per_step_callback.o")
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/item_suffix.o"
