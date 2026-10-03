@@ -437,6 +437,7 @@ GetPlayerCurMetatileBehavior:
 .endif
 
 .ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_CURRENT_METATILE_BEHAVIOR
+.ifndef FIELD_CONTROL_AVATAR_SKIP_TRY_START_INTERACTION_SCRIPT
 	thumb_func_start TryStartInteractionScript
 TryStartInteractionScript:
 	push {r4, lr}
@@ -491,7 +492,9 @@ _0809BB3C: .4byte SecretBase_EventScript_SetBattleWonResult
 _0809BB40: .4byte SecretBase_EventScript_SetBattleLostResult
 _0809BB44: .4byte Common_EventScript_PlayerPCAndSigns
 	thumb_func_end TryStartInteractionScript
+.endif
 
+.ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_TRY_START_INTERACTION_SCRIPT
 	thumb_func_start GetInteractionScript
 GetInteractionScript:
 	push {r4, r5, r6, r7, lr}
@@ -2637,6 +2640,7 @@ SetCableClubWarp:
 	.align 2, 0
 _0809CBD4: .4byte gMapHeader
 	thumb_func_end SetCableClubWarp
+.endif
 .endif
 .endif
 .endif

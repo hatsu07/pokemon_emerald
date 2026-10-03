@@ -29,6 +29,16 @@ u8 PlayerGetZCoord(void);
 void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
 u8 MapGridGetZCoordAt(s32 x, s32 y);
 u16 MapGridGetMetatileBehaviorAt(s16 x, s16 y);
+const u8 *GetInteractionScript(struct MapPosition *position, u8 metatileBehavior, u8 direction);
+void PlaySE(u16 songNum);
+void ScriptContext1_SetupScript(const u8 *script);
+extern const u8 LittlerootTown_BrendansHouse_2F_EventScript_PC[];
+extern const u8 LittlerootTown_MaysHouse_2F_EventScript_PC[];
+extern const u8 SecretBase_EventScript_BootUpPC[];
+extern const u8 SecretBase_EventScript_BootUpRecordMixingPC[];
+extern const u8 SecretBase_EventScript_SetBattleWonResult[];
+extern const u8 SecretBase_EventScript_SetBattleLostResult[];
+extern const u8 Common_EventScript_PlayerPCAndSigns[];
 
 #if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT)
 void FieldClearPlayerInput(struct FieldInput *input)
@@ -46,6 +56,26 @@ void FieldClearPlayerInput(struct FieldInput *input)
     input->input_field_1_2 = FALSE;
     input->input_field_1_3 = FALSE;
     input->dpadDirection = 0;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_START_INTERACTION_SCRIPT)
+u8 TryStartInteractionScript(struct MapPosition *position, u16 metatileBehavior, u8 direction)
+{
+    const u8 *script = GetInteractionScript(position, metatileBehavior, direction);
+
+    if (script == NULL)
+        return FALSE;
+    if (script != LittlerootTown_BrendansHouse_2F_EventScript_PC
+     && script != LittlerootTown_MaysHouse_2F_EventScript_PC
+     && script != SecretBase_EventScript_BootUpPC
+     && script != SecretBase_EventScript_BootUpRecordMixingPC
+     && script != SecretBase_EventScript_SetBattleWonResult
+     && script != SecretBase_EventScript_SetBattleLostResult
+     && script != Common_EventScript_PlayerPCAndSigns)
+        PlaySE(5);
+    ScriptContext1_SetupScript(script);
+    return TRUE;
 }
 #endif
 
