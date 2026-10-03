@@ -1,3 +1,2 @@
-.set FIELD_CONTROL_AVATAR_SKIP_CLEAR_PLAYER_INPUT, 1
-.set FIELD_CONTROL_AVATAR_STOP_AFTER_PROCESS_PLAYER_FIELD_INPUT, 1
-.include "asm/field_control_avatar.s"
+@ Compatibility anchor for historical CMake split ordering only.
+@ FieldGetPlayerInput and ProcessPlayerFieldInput are implemented in src/field_control_avatar.c.

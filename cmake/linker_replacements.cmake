@@ -1933,3 +1933,25 @@ replace_linker_text_placement(
     field_control_avatar
     "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}"
     "Field control avatar FieldClearPlayerInput and GetPlayerPosition C replacements")
+
+# BEGIN BATCH4666 FIELD CONTROL AVATAR REMAINING FRONT
+set(BATCH4666_FIELD_INPUT_ASM "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o(.text);")
+set(BATCH4666_FIELD_INPUT_C
+    "${C_BUILD_DIR}/field_control_avatar_field_get_player_input.o(.text);\n${C_BUILD_DIR}/field_control_avatar_process_player_field_input.o(.text);")
+string(FIND "${LINKER_SCRIPT_CONTENT}" "${BATCH4666_FIELD_INPUT_ASM}" BATCH4666_FIELD_INPUT_POS)
+if(BATCH4666_FIELD_INPUT_POS EQUAL -1)
+    message(FATAL_ERROR "Batch4666 field input ASM placement missing")
+endif()
+string(REPLACE "${BATCH4666_FIELD_INPUT_ASM}" "${BATCH4666_FIELD_INPUT_C}"
+    LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
+
+set(BATCH4666_INTERACTION_ASM "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o(.text);")
+set(BATCH4666_INTERACTION_C
+    "${C_BUILD_DIR}/field_control_avatar_get_interacted_event_object_script.o(.text);\n${C_BUILD_DIR}/field_control_avatar_get_interacted_background_event_script.o(.text);\n${C_BUILD_DIR}/field_control_avatar_get_interacted_metatile_script.o(.text);\n${C_BUILD_DIR}/field_control_avatar_get_interacted_water_script.o(.text);")
+string(FIND "${LINKER_SCRIPT_CONTENT}" "${BATCH4666_INTERACTION_ASM}" BATCH4666_INTERACTION_POS)
+if(BATCH4666_INTERACTION_POS EQUAL -1)
+    message(FATAL_ERROR "Batch4666 interaction ASM placement missing")
+endif()
+string(REPLACE "${BATCH4666_INTERACTION_ASM}" "${BATCH4666_INTERACTION_C}"
+    LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
+# END BATCH4666 FIELD CONTROL AVATAR REMAINING FRONT

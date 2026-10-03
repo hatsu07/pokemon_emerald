@@ -7074,3 +7074,50 @@ add_agbcc_module(BATTLE_RECORDS battle_records
         "ShowTrainerHillRecords=24"
         "CB2_ShowTrainerHillRecords=312")
 # END MATCHING AGBCC BATTLE_RECORDS BATCH4612
+
+# BEGIN BATCH4666 FIELD CONTROL AVATAR REMAINING FRONT
+add_agbcc_module(FIELD_CONTROL_AVATAR_FIELD_GET_PLAYER_INPUT field_control_avatar_field_get_player_input NO_APPEND
+    SOURCE field_control_avatar
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_FIELD_GET_PLAYER_INPUT
+    SYMBOL_SIZES "FieldGetPlayerInput=268")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_PROCESS_PLAYER_FIELD_INPUT field_control_avatar_process_player_field_input NO_APPEND
+    SOURCE field_control_avatar
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_PROCESS_PLAYER_FIELD_INPUT
+    SYMBOL_SIZES "ProcessPlayerFieldInput=360")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_GET_INTERACTED_EVENT_OBJECT_SCRIPT field_control_avatar_get_interacted_event_object_script NO_APPEND
+    SOURCE field_control_avatar
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_INTERACTED_EVENT_OBJECT_SCRIPT
+    SYMBOL_SIZES "GetInteractedEventObjectScript=212")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_GET_INTERACTED_BACKGROUND_EVENT_SCRIPT field_control_avatar_get_interacted_background_event_script NO_APPEND
+    SOURCE field_control_avatar
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_INTERACTED_BACKGROUND_EVENT_SCRIPT
+    SYMBOL_SIZES "GetInteractedBackgroundEventScript=224")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_GET_INTERACTED_METATILE_SCRIPT field_control_avatar_get_interacted_metatile_script NO_APPEND
+    SOURCE field_control_avatar
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_INTERACTED_METATILE_SCRIPT
+    SYMBOL_SIZES "GetInteractedMetatileScript=692")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_GET_INTERACTED_WATER_SCRIPT field_control_avatar_get_interacted_water_script NO_APPEND
+    SOURCE field_control_avatar
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_INTERACTED_WATER_SCRIPT
+    SYMBOL_SIZES "GetInteractedWaterScript=124")
+
+# Preserve all prior progressive-split blocks above. They may still use the
+# exhausted wrapper paths as list(FIND) anchors. Only the final ALL_OBJECTS
+# state is changed here.
+list(REMOVE_ITEM ALL_OBJECTS
+    "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o")
+
+list(APPEND ALL_OBJECTS
+    "${FIELD_CONTROL_AVATAR_FIELD_GET_PLAYER_INPUT_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_PROCESS_PLAYER_FIELD_INPUT_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_INTERACTED_EVENT_OBJECT_SCRIPT_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_INTERACTED_BACKGROUND_EVENT_SCRIPT_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_INTERACTED_METATILE_SCRIPT_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_INTERACTED_WATER_SCRIPT_C_OBJECT}")
+# END BATCH4666 FIELD CONTROL AVATAR REMAINING FRONT
