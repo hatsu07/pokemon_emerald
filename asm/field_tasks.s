@@ -794,6 +794,7 @@ _0809D6F6:
 	thumb_func_end PacifidlogBridgePerStepCallback
 .endif
 
+.ifndef FIELD_TASKS_SKIP_SET_LOWERED_FORTREE
 	thumb_func_start SetLoweredForetreeBridgeMetatile
 SetLoweredForetreeBridgeMetatile:
 	push {r4, r5, lr}
@@ -845,6 +846,7 @@ _0809D75A:
 	.align 2, 0
 _0809D760: .4byte 0x257
 	thumb_func_end SetLoweredForetreeBridgeMetatile
+.endif
 
 	thumb_func_start SetNormalFortreeBridgeMetatile
 SetNormalFortreeBridgeMetatile:

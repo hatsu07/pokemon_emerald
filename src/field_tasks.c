@@ -35,6 +35,9 @@ void UpdateFloatingBridgeMetatiles(s16 x, s16 y, u32 redrawMap);
 u32 StandingOnNewPacifidlogBridge(s16 newX, s16 newY, s16 oldX, s16 oldY);
 u32 StandingOnSamePacifidlogBridge(s16 newX, s16 newY, s16 oldX, s16 oldY);
 void PlaySE(u16 songNum);
+u32 PlayerGetZCoord(void);
+s32 MapGridGetMetatileIdAt(s32 x, s32 y);
+void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatileId);
 extern const struct PacifidlogMetatileOffsets sHalfSubmergedBridgeMetatileOffsets[];
 extern const struct PacifidlogMetatileOffsets sFullySubmergedBridgeMetatileOffsets[];
 extern const struct PacifidlogMetatileOffsets sFloatingBridgeMetatileOffsets[];
@@ -49,6 +52,29 @@ void Task_RunPerStepCallback(u8 taskId)
     int callbackId = gTasks[taskId].data[0];
 
     sPerStepCallbacks[callbackId](taskId);
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_SET_LOWERED_FORTREE)
+void SetLoweredForetreeBridgeMetatile(u16 x, u16 y)
+{
+    u8 z = PlayerGetZCoord();
+
+    if (!(z & 1))
+    {
+        s16 signedX = x;
+        s16 signedY = y;
+
+        switch (MapGridGetMetatileIdAt(signedX, signedY))
+        {
+        case 0x24e:
+            MapGridSetMetatileIdAt(signedX, signedY, 0x24f);
+            break;
+        case 0x256:
+            MapGridSetMetatileIdAt(signedX, signedY, 0x257);
+            break;
+        }
+    }
 }
 #endif
 
