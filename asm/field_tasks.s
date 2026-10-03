@@ -1204,6 +1204,7 @@ _0809DA1E:
 	thumb_func_end CoordInIcePuzzleRegion
 .endif
 
+.ifndef FIELD_TASKS_SKIP_MARK_ICE_PUZZLE_COORD
 	thumb_func_start MarkIcePuzzleCoordVisited
 MarkIcePuzzleCoordVisited:
 	push {r4, r5, lr}
@@ -1234,7 +1235,9 @@ _0809DA52:
 	.align 2, 0
 _0809DA58: .4byte sSootopolisGymIceRowVars
 	thumb_func_end MarkIcePuzzleCoordVisited
+.endif
 
+.ifndef FIELD_TASKS_STOP_AFTER_MARK_ICE_PUZZLE_COORD
 	thumb_func_start IsIcePuzzleCoordVisited
 IsIcePuzzleCoordVisited:
 	push {r4, r5, lr}
@@ -2016,5 +2019,6 @@ _0809E03A:
 	pop {r0}
 	bx r0
 	thumb_func_end Task_MuddySlope
+.endif
 .endif
 .endif
