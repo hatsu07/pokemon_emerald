@@ -3,7 +3,7 @@
 .text
 .syntax unified
 
-.if FIELD_TASKS_PART != 1 && FIELD_TASKS_PART != 2
+.if FIELD_TASKS_PART != 1 && FIELD_TASKS_PART != 2 && FIELD_TASKS_PART != 3
 	thumb_func_start Task_RunPerStepCallback
 Task_RunPerStepCallback:
 	push {lr}
@@ -30,7 +30,7 @@ _0809D18C: .4byte sPerStepCallbacks
 .endif
 
 
-.if FIELD_TASKS_PART != 2
+.if FIELD_TASKS_PART != 2 && FIELD_TASKS_PART != 3
 	thumb_func_start RunTimeBasedEvents
 RunTimeBasedEvents:
 	push {r4, lr}
@@ -77,6 +77,7 @@ _0809D1DC: .4byte gMain
 	thumb_func_end RunTimeBasedEvents
 .endif
 
+.if FIELD_TASKS_PART != 3
 	thumb_func_start Task_RunTimeBasedEvents
 Task_RunTimeBasedEvents:
 	push {r4, lr}
@@ -103,6 +104,7 @@ _0809D208:
 	.align 2, 0
 _0809D210: .4byte sTaskWork1
 	thumb_func_end Task_RunTimeBasedEvents
+.endif
 
 	thumb_func_start SetUpFieldTasks
 SetUpFieldTasks:

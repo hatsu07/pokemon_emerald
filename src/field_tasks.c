@@ -10,6 +10,10 @@ struct FieldTasksMain
 
 extern struct FieldTasksMain gMain;
 void DoTimeBasedEvents(void);
+void RunTimeBasedEvents(s16 *data);
+extern s16 sTaskWork1[][20];
+u8 ScriptContext2_IsEnabled(void);
+void UpdateAmbientCry(s16 *state, u16 *delay);
 
 #if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK)
 void Task_RunPerStepCallback(u8 taskId)
@@ -36,6 +40,19 @@ void RunTimeBasedEvents(s16 *data)
         if (!(gMain.vblankCounter1 & 0x1000))
             data[0]--;
         break;
+    }
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_TASK_RUN_TIME_BASED_EVENTS)
+void Task_RunTimeBasedEvents(u8 taskId)
+{
+    s16 *data = sTaskWork1[taskId];
+
+    if (!ScriptContext2_IsEnabled())
+    {
+        RunTimeBasedEvents(data);
+        UpdateAmbientCry(&data[1], (u16 *)&data[2]);
     }
 }
 #endif
