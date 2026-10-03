@@ -1615,7 +1615,7 @@ replace_linker_text_placement(
     "Field specials SetFlagInVar C replacement")
 
 set(FIELD_TASKS_TEXT_PLACEMENT
-    "${FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_task_run_per_step_callback.o(.text);")
+    "${FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_RUN_TIME_BASED_EVENTS_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_run_time_based_events.o(.text);")
 replace_linker_text_placement(
     field_tasks
     "${FIELD_TASKS_TEXT_PLACEMENT}"
