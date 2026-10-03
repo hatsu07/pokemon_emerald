@@ -1647,6 +1647,7 @@ _0809DD64: .4byte 0x0000270E
 .endif
 
 .ifndef FIELD_TASKS_STOP_AFTER_ASH_GRASS_PER_STEP
+.ifndef FIELD_TASKS_SKIP_SET_CRACKED_FLOOR_HOLE
 	thumb_func_start SetCrackedFloorHoleMetatile
 SetCrackedFloorHoleMetatile:
 	push {r4, r5, lr}
@@ -1676,7 +1677,9 @@ _0809DD84:
 _0809DD9C: .4byte 0x0000022F
 _0809DDA0: .4byte 0x237
 	thumb_func_end SetCrackedFloorHoleMetatile
+.endif
 
+.ifndef FIELD_TASKS_STOP_AFTER_SET_CRACKED_FLOOR_HOLE
 	thumb_func_start CrackedFloorPerStepCallback
 CrackedFloorPerStepCallback:
 	push {r4, r5, r6, r7, lr}
@@ -2031,6 +2034,7 @@ _0809E03A:
 	pop {r0}
 	bx r0
 	thumb_func_end Task_MuddySlope
+.endif
 .endif
 .endif
 .endif

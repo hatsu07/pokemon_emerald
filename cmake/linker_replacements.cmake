@@ -1626,6 +1626,11 @@ string(REPLACE
     "${ASM_BUILD_DIR}/field_tasks_after_sootopolis_ice_per_step.o(.text);\n        ${FIELD_TASKS_ASH_GRASS_PER_STEP_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_ash_grass_per_step.o(.text);"
     FIELD_TASKS_TEXT_PLACEMENT
     "${FIELD_TASKS_TEXT_PLACEMENT}")
+string(REPLACE
+    "${ASM_BUILD_DIR}/field_tasks_after_ash_grass_per_step.o(.text);"
+    "${ASM_BUILD_DIR}/field_tasks_after_ash_grass_per_step.o(.text);\n        ${FIELD_TASKS_SET_CRACKED_FLOOR_HOLE_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_set_cracked_floor_hole.o(.text);"
+    FIELD_TASKS_TEXT_PLACEMENT
+    "${FIELD_TASKS_TEXT_PLACEMENT}")
 replace_linker_text_placement(
     field_tasks
     "${FIELD_TASKS_TEXT_PLACEMENT}"

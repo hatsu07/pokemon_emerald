@@ -79,6 +79,16 @@ void Task_RunPerStepCallback(u8 taskId)
 }
 #endif
 
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_SET_CRACKED_FLOOR_HOLE)
+void SetCrackedFloorHoleMetatile(s16 x, s16 y)
+{
+    u16 metatileId = MapGridGetMetatileIdAt(x, y) == 0x22f ? 0x206 : 0x237;
+
+    MapGridSetMetatileIdAt(x, y, metatileId);
+    CurrentMapDrawMetatileAt(x, y);
+}
+#endif
+
 #if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_ASH_GRASS_PER_STEP)
 void AshGrassPerStepCallback(u8 taskId)
 {
