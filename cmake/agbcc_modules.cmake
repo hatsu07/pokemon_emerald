@@ -364,6 +364,11 @@ add_agbcc_module(FIELD_CONTROL_AVATAR_GET_INTERACTION_SCRIPT field_control_avata
     DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_INTERACTION_SCRIPT)
 add_custom_target(field_control_avatar_get_interaction_script_candidate
     DEPENDS "${FIELD_CONTROL_AVATAR_GET_INTERACTION_SCRIPT_C_OBJECT}")
+add_agbcc_module(FIELD_CONTROL_AVATAR_GET_INTERACTED_LINK_PLAYER_SCRIPT field_control_avatar_get_interacted_link_player_script NO_APPEND
+    SOURCE field_control_avatar
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_INTERACTED_LINK_PLAYER_SCRIPT)
+add_custom_target(field_control_avatar_get_interacted_link_player_script_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_GET_INTERACTED_LINK_PLAYER_SCRIPT_C_OBJECT}")
 
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
@@ -1869,6 +1874,11 @@ if(FIELD_CONTROL_AVATAR_GET_INTERACTION_SUFFIX_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar get-interaction suffix anchor missing from ASM_OBJECTS")
 endif()
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_GET_INTERACTION_SUFFIX_OBJECT_INDEX})
+list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o" FIELD_CONTROL_AVATAR_LINK_PLAYER_SUFFIX_OBJECT_INDEX)
+if(FIELD_CONTROL_AVATAR_LINK_PLAYER_SUFFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_control_avatar link-player suffix anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_LINK_PLAYER_SUFFIX_OBJECT_INDEX})
 list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar.o" FIELD_CONTROL_AVATAR_OBJECT_INDEX)
 if(FIELD_CONTROL_AVATAR_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar.o anchor missing from ASM_OBJECTS")
@@ -1886,7 +1896,9 @@ list(INSERT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_OBJECT_INDEX}
     "${FIELD_CONTROL_AVATAR_TRY_START_INTERACTION_SCRIPT_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_interaction_script.o"
     "${FIELD_CONTROL_AVATAR_GET_INTERACTION_SCRIPT_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interaction_script.o")
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interaction_script.o"
+    "${FIELD_CONTROL_AVATAR_GET_INTERACTED_LINK_PLAYER_SCRIPT_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks.o"
     FIELD_TASKS_OBJECT_INDEX)

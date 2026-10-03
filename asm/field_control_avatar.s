@@ -543,6 +543,7 @@ _0809BB94:
 .endif
 
 .ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_INTERACTION_SCRIPT
+.ifndef FIELD_CONTROL_AVATAR_SKIP_GET_INTERACTED_LINK_PLAYER_SCRIPT
 	thumb_func_start GetInteractedLinkPlayerScript
 GetInteractedLinkPlayerScript:
 	push {r4, r5, r6, lr}
@@ -638,7 +639,9 @@ _0809BC50: .4byte sRuntimeWork21
 _0809BC54: .4byte gSpecialVar_LastTalked
 _0809BC58: .4byte gSpecialVar_Facing
 	thumb_func_end GetInteractedLinkPlayerScript
+.endif
 
+.ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_INTERACTED_LINK_PLAYER_SCRIPT
 	thumb_func_start GetInteractedEventObjectScript
 GetInteractedEventObjectScript:
 	push {r4, r5, r6, r7, lr}
@@ -2643,6 +2646,7 @@ SetCableClubWarp:
 	.align 2, 0
 _0809CBD4: .4byte gMapHeader
 	thumb_func_end SetCableClubWarp
+.endif
 .endif
 .endif
 .endif

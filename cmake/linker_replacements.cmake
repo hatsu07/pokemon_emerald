@@ -1899,6 +1899,11 @@ string(REPLACE
     "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_interaction_script.o(.text);\n        ${FIELD_CONTROL_AVATAR_GET_INTERACTION_SCRIPT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_get_interaction_script.o(.text);"
     FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
     "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
+string(REPLACE
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interaction_script.o(.text);"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interaction_script.o(.text);\n        ${FIELD_CONTROL_AVATAR_GET_INTERACTED_LINK_PLAYER_SCRIPT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o(.text);"
+    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
+    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
 replace_linker_text_placement(
     field_control_avatar
     "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}"

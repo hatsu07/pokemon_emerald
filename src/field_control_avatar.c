@@ -24,6 +24,27 @@ struct MapPosition
     u8 height;
 };
 
+struct FieldControlDirectionVector
+{
+    s32 x;
+    s32 y;
+};
+
+struct FieldControlObjectEvent
+{
+    u8 padding[8];
+    u8 localId;
+    u8 padding2[27];
+};
+
+struct FieldControlLinkPlayerObjectEvent
+{
+    u8 active;
+    u8 padding;
+    u8 objEventId;
+    u8 padding2;
+};
+
 void PlayerGetDestCoords(s16 *x, s16 *y);
 u8 PlayerGetZCoord(void);
 void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
@@ -34,6 +55,15 @@ const u8 *GetInteractedEventObjectScript(struct MapPosition *position, u8 metati
 const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position, u8 metatileBehavior, u8 direction);
 const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 metatileBehavior, u8 direction);
 const u8 *GetInteractedWaterScript(struct MapPosition *position, u8 metatileBehavior, u8 direction);
+u8 MetatileBehavior_IsCounter(u8 behavior);
+u8 GetEventObjectIdByXYZ(u16 x, u16 y, u8 height);
+const u8 *GetEventObjectScriptPointerByEventObjectId(u8 objectEventId);
+extern const struct FieldControlDirectionVector gDirectionToVectors[];
+extern struct FieldControlObjectEvent gObjectEvents[];
+extern struct FieldControlLinkPlayerObjectEvent gLinkPlayerObjectEvents[];
+extern u8 sRuntimeWork21;
+extern u16 gSpecialVar_LastTalked;
+extern u16 gSpecialVar_Facing;
 void PlaySE(u16 songNum);
 void ScriptContext1_SetupScript(const u8 *script);
 extern const u8 LittlerootTown_BrendansHouse_2F_EventScript_PC[];
@@ -60,6 +90,30 @@ void FieldClearPlayerInput(struct FieldInput *input)
     input->input_field_1_2 = FALSE;
     input->input_field_1_3 = FALSE;
     input->dpadDirection = 0;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_GET_INTERACTED_LINK_PLAYER_SCRIPT)
+const u8 *GetInteractedLinkPlayerScript(struct MapPosition *position, u8 metatileBehavior, u8 direction)
+{
+    u8 objectEventId;
+    s32 i;
+
+    if (!MetatileBehavior_IsCounter(MapGridGetMetatileBehaviorAt(position->x, position->y)))
+        objectEventId = GetEventObjectIdByXYZ(position->x, position->y, position->height);
+    else
+        objectEventId = GetEventObjectIdByXYZ(position->x + gDirectionToVectors[direction].x, position->y + gDirectionToVectors[direction].y, position->height);
+    if (objectEventId == 16 || gObjectEvents[objectEventId].localId == 0xFF)
+        return NULL;
+    for (i = 0; i < 4; i++)
+    {
+        if (gLinkPlayerObjectEvents[i].active == TRUE && gLinkPlayerObjectEvents[i].objEventId == objectEventId)
+            return NULL;
+    }
+    sRuntimeWork21 = objectEventId;
+    gSpecialVar_LastTalked = gObjectEvents[objectEventId].localId;
+    gSpecialVar_Facing = direction;
+    return GetEventObjectScriptPointerByEventObjectId(objectEventId);
 }
 #endif
 
