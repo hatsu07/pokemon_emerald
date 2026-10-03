@@ -1825,3 +1825,12 @@ replace_linker_text_placement(
     "${BATTLE_RECORDS_NEW_PLACEMENT}"
     "Batch4611 battle records C owner")
 # END MATCHING AGBCC BATTLE_RECORDS BATCH4612
+
+# BEGIN MATCHING AGBCC MYSTERY_GIFT OWNER BATCH4627
+string(CONCAT MYSTERY_GIFT_OWNER_NEW_PLACEMENT
+    "${C_BUILD_DIR}/mystery_gift_owner.o(.text);")
+replace_linker_text_placement(
+    mystery_gift
+    "${MYSTERY_GIFT_OWNER_NEW_PLACEMENT}"
+    "Batch4627 mystery gift C owner")
+# END MATCHING AGBCC MYSTERY_GIFT OWNER BATCH4627

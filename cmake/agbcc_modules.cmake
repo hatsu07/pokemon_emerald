@@ -6215,7 +6215,59 @@ add_agbcc_module(UNION_ROOM_BATTLE_CORE union_room_battle_core
         "VBlankCB_UnionRoomBattle=20")
 
 add_agbcc_module(MYSTERY_GIFT_CLEAR mystery_gift_clear
-    SOURCE mystery_gift)
+    SOURCE mystery_gift
+    DEFINES MYSTERY_GIFT_CLEAR)
+
+# BEGIN MATCHING AGBCC MYSTERY_GIFT OWNER BATCH4627
+add_agbcc_module(MYSTERY_GIFT_OWNER mystery_gift_owner
+    SOURCE mystery_gift
+    DEFINES MYSTERY_GIFT_OWNER
+    SYMBOL_SIZES
+        "GetSavedWonderNews=20"
+        "GetSavedWonderCard=20"
+        "sav1_get_mevent_buffer_2=20"
+        "GetSavedWonderNewsMetadata=20"
+        "GetQuestionnaireWordsPtr=20"
+        "DestroyWonderNews=12"
+        "SaveWonderNews=80"
+        "ValidateReceivedWonderNews=68"
+        "ValidateWonderNews=20"
+        "WonderNews_Test_Unk_02=36"
+        "s_DestroyWonderNews=52"
+        "ClearSavedWonderNewsMetadata=36"
+        "IsWonderNewsSameAsSaved=60"
+        "DestroyWonderCard=52"
+        "SaveWonderCard=92"
+        "ValidateReceivedWonderCard=76"
+        "ValidateWonderCard=60"
+        "WonderCard_Test_Unk_08_6=40"
+        "ClearSavedWonderCard=56"
+        "ClearSavedWonderCardMetadata=52"
+        "GetWonderCardFlagID=36"
+        "WonderCard_ResetInternalReceivedFlag=24"
+        "IsWonderCardFlagIDInValidRange=32"
+        "CheckReceivedGiftFromWonderCard=64"
+        "GetNumStampsInMetadata=40"
+        "IsStampInMetadata=68"
+        "ValidateStamp=40"
+        "GetNumStampsInSavedCard=60"
+        "MysteryGift_TrySaveStamp=120"
+        "MysteryGift_LoadLinkGameData=288"
+        "MysteryGift_ValidateLinkGameData=76"
+        "MysteryGift_CompareCardFlags=28"
+        "MysteryGift_CheckStamps=64"
+        "MysteryGift_DoesQuestionnaireMatch=40"
+        "GetNumStampsInLinkData=20"
+        "MysteryGift_GetCardStatFromLinkData=108"
+        "IncrementCardStat=164"
+        "mevent_081445C0=260"
+        "MysteryGift_DisableStats=12"
+        "MysteryGift_TryEnableStatsByFlagId=68"
+        "MysteryGift_TryIncrementStat=124"
+        "ClearSavedTrainerIds=44"
+        "RecordTrainerId=104"
+        "IncrementCardStatForNewTrainer=32")
+# END MATCHING AGBCC MYSTERY_GIFT OWNER BATCH4627
 # END MATCHING AGBCC UNION ROOM BATTLE CORE AND CLEAR MYSTERY GIFT BATCH4556
 
 # BEGIN MATCHING AGBCC WIRELESS COMMUNICATION STATUS SCREEN BATCH4563
