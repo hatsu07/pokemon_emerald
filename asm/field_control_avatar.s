@@ -32,6 +32,7 @@ FieldClearPlayerInput:
 .endif
 
 .ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_CLEAR_PLAYER_INPUT
+.ifndef FIELD_CONTROL_AVATAR_SKIP_GET_PLAYER_INPUT
 	thumb_func_start FieldGetPlayerInput
 FieldGetPlayerInput:
 	push {r4, r5, r6, r7, lr}
@@ -179,7 +180,9 @@ _0809B8DE:
 	bx r0
 	.align 2, 0
 	thumb_func_end FieldGetPlayerInput
+.endif
 
+.ifndef FIELD_CONTROL_AVATAR_SKIP_PROCESS_PLAYER_FIELD_INPUT
 	thumb_func_start ProcessPlayerFieldInput
 ProcessPlayerFieldInput:
 	push {r4, r5, r6, lr}
@@ -353,7 +356,10 @@ _0809BA4A:
 	bx r1
 	.align 2, 0
 	thumb_func_end ProcessPlayerFieldInput
+.endif
 
+.ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_PROCESS_PLAYER_FIELD_INPUT
+.ifndef FIELD_CONTROL_AVATAR_SKIP_GET_PLAYER_POSITION
 	thumb_func_start GetPlayerPosition
 GetPlayerPosition:
 	push {r4, lr}
@@ -367,7 +373,9 @@ GetPlayerPosition:
 	bx r0
 	.align 2, 0
 	thumb_func_end GetPlayerPosition
+.endif
 
+.ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_PLAYER_POSITION
 	thumb_func_start GetInFrontOfPlayerPosition
 GetInFrontOfPlayerPosition:
 	push {r4, r5, lr}
@@ -2623,4 +2631,6 @@ SetCableClubWarp:
 	.align 2, 0
 _0809CBD4: .4byte gMapHeader
 	thumb_func_end SetCableClubWarp
+.endif
+.endif
 .endif

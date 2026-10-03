@@ -1874,7 +1874,12 @@ replace_linker_text_placement(
 
 set(FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
     "${FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o(.text);")
+string(REPLACE
+    "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o(.text);"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o(.text);\n        ${FIELD_CONTROL_AVATAR_GET_PLAYER_POSITION_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_get_player_position.o(.text);"
+    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
+    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
 replace_linker_text_placement(
     field_control_avatar
     "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}"
-    "Field control avatar FieldClearPlayerInput C replacement")
+    "Field control avatar FieldClearPlayerInput and GetPlayerPosition C replacements")
