@@ -2217,3 +2217,41 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH4707 POKEMON STORAGE DATA ACCESSORS LINKER
+
+# BEGIN BATCH4716 POKEMON STORAGE ITEM ICON CALLBACKS LINKER
+string(CONCAT POKEMON_STORAGE_ITEM_ICON_CALLBACKS_OLD_PLACEMENT
+    "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_data_accessors.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_boxmon_mutation.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_pointer_wallpaper_index.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_general_utility.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_walda.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_setup.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_tail.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_transfer_tail.o(.text);")
+string(CONCAT POKEMON_STORAGE_ITEM_ICON_CALLBACKS_NEW_PLACEMENT
+    "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_item_icon_callbacks.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_data_accessors.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_boxmon_mutation.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_pointer_wallpaper_index.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_general_utility.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_walda.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_setup.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_tail.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_transfer_tail.o(.text);")
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${POKEMON_STORAGE_ITEM_ICON_CALLBACKS_OLD_PLACEMENT}"
+    POKEMON_STORAGE_ITEM_ICON_CALLBACKS_POS)
+if(POKEMON_STORAGE_ITEM_ICON_CALLBACKS_POS EQUAL -1)
+    message(FATAL_ERROR "Batch4716 Pokemon storage item icon callback placement missing")
+endif()
+string(REPLACE
+    "${POKEMON_STORAGE_ITEM_ICON_CALLBACKS_OLD_PLACEMENT}"
+    "${POKEMON_STORAGE_ITEM_ICON_CALLBACKS_NEW_PLACEMENT}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH4716 POKEMON STORAGE ITEM ICON CALLBACKS LINKER

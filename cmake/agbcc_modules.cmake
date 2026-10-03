@@ -7262,3 +7262,20 @@ add_agbcc_module(POKEMON_STORAGE_DATA_ACCESSORS pokemon_storage_system_data_acce
         "GetAndCopyBoxMonDataAt=72")
 list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_DATA_ACCESSORS_C_OBJECT}")
 # END BATCH4707 POKEMON STORAGE DATA ACCESSORS
+
+# BEGIN BATCH4716 POKEMON STORAGE ITEM ICON CALLBACKS
+add_agbcc_module(POKEMON_STORAGE_ITEM_ICON_CALLBACKS pokemon_storage_system_item_icon_callbacks NO_APPEND
+    SOURCE pokemon_storage_system
+    DEFINES POKEMON_STORAGE_ITEM_ICON_CALLBACKS_MODE
+    SYMBOL_SIZES
+        "SpriteCB_ItemIcon_WaitAnim=44"
+        "SpriteCB_ItemIcon_ToHand=100"
+        "SpriteCB_ItemIcon_SetPosToCursor=60"
+        "SpriteCB_ItemIcon_ToMon=128"
+        "SpriteCB_ItemIcon_SwapToHand=156"
+        "SpriteCB_ItemIcon_SwapToMon=156"
+        "SpriteCB_ItemIcon_HideParty=56"
+        "BackupPokemonStorage=4"
+        "RestorePokemonStorage=4")
+list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_ITEM_ICON_CALLBACKS_C_OBJECT}")
+# END BATCH4716 POKEMON STORAGE ITEM ICON CALLBACKS

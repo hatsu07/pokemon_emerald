@@ -70,7 +70,7 @@ void CpuSet(const void *src, void *dest, u32 control);
 #define Dma3FillLarge16_(value, dest, size)                                    \
   Dma3FillLarge_(value, dest, size, 16)
 
-#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE) && !defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE) && !defined(POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_MODE) && !defined(POKEMON_STORAGE_BOXMON_MUTATION_MODE) && !defined(POKEMON_STORAGE_DATA_ACCESSORS_MODE)
+#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE) && !defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE) && !defined(POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_MODE) && !defined(POKEMON_STORAGE_BOXMON_MUTATION_MODE) && !defined(POKEMON_STORAGE_DATA_ACCESSORS_MODE) && !defined(POKEMON_STORAGE_ITEM_ICON_CALLBACKS_MODE)
 struct StoragePcTask {
   void (*func)(u8);
   u8 isActive;
@@ -1790,6 +1790,219 @@ void Cb_DepositMenu(u8 taskId) {
 
 #undef STORAGE_MAIN_INPUT_PSS
 #undef STORAGE_CHOOSE_BOX_MENU_PTR
+#elif defined(POKEMON_STORAGE_ITEM_ICON_CALLBACKS_MODE)
+
+#define PSS_ITEM_FALSE 0
+
+struct PokemonStorageItemIconSpriteCompat;
+typedef void (*PokemonStorageItemIconSpriteCallback)(struct PokemonStorageItemIconSpriteCompat *);
+
+struct PokemonStorageItemIconOamCompat
+{
+    u32 y:8;
+    u32 affineMode:2;
+    u32 objMode:2;
+    u32 mosaic:1;
+    u32 bpp:1;
+    u32 shape:2;
+
+    u32 x:9;
+    u32 matrixNum:5;
+    u32 size:2;
+
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+struct PokemonStorageItemIconSpriteCompat
+{
+    struct PokemonStorageItemIconOamCompat oam;
+    u8 filler08[0x14];
+    PokemonStorageItemIconSpriteCallback callback;
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
+    u8 filler28[6];
+    s16 data[8];
+    u8 filler3E;
+    u8 flags3F;
+};
+
+struct PokemonStorageItemIconCallbacksCompat
+{
+    u8 filler0000[0xCB4];
+    struct PokemonStorageItemIconSpriteCompat *cursorSprite;
+};
+
+extern struct PokemonStorageItemIconCallbacksCompat *sPSSData;
+extern const s16 gSineTable[];
+
+void SetItemIconActive(u8 id, bool8 active);
+u8 GetItemIconIdxBySprite(struct PokemonStorageItemIconSpriteCompat *sprite);
+void SetItemIconPosition(u8 id, u8 cursorArea, u8 cursorPos);
+void PokemonStorageItemIconSpriteCallbackDummy(struct PokemonStorageItemIconSpriteCompat *sprite)
+    __asm__("gPriorityABattleAnimSpriteCallbackDummy");
+
+#define sItemIconId data[0]
+#define sState      data[0]
+#define sCursorArea data[6]
+#define sCursorPos  data[7]
+
+void SpriteCB_ItemIcon_SetPosToCursor(struct PokemonStorageItemIconSpriteCompat *sprite);
+
+void SpriteCB_ItemIcon_WaitAnim(struct PokemonStorageItemIconSpriteCompat *sprite)
+{
+    if (sprite->flags3F & 0x20)
+    {
+        SetItemIconActive((u8)sprite->sItemIconId, PSS_ITEM_FALSE);
+        sprite->callback = PokemonStorageItemIconSpriteCallbackDummy;
+    }
+}
+
+void SpriteCB_ItemIcon_ToHand(struct PokemonStorageItemIconSpriteCompat *sprite)
+{
+    switch (sprite->sState)
+    {
+    case 0:
+        sprite->data[1] = sprite->x << 4;
+        sprite->data[2] = sprite->y << 4;
+        sprite->data[3] = 10;
+        sprite->data[4] = 21;
+        sprite->data[5] = 0;
+        sprite->sState++;
+    case 1:
+        sprite->data[1] -= sprite->data[3];
+        sprite->data[2] -= sprite->data[4];
+        sprite->x = sprite->data[1] >> 4;
+        sprite->y = sprite->data[2] >> 4;
+        if (++sprite->data[5] > 11)
+            sprite->callback = SpriteCB_ItemIcon_SetPosToCursor;
+        break;
+    }
+}
+
+void SpriteCB_ItemIcon_SetPosToCursor(struct PokemonStorageItemIconSpriteCompat *sprite)
+{
+    sprite->x = sPSSData->cursorSprite->x + 4;
+    sprite->y = sPSSData->cursorSprite->y + sPSSData->cursorSprite->y2 + 8;
+    sprite->oam.priority = sPSSData->cursorSprite->oam.priority;
+}
+
+void SpriteCB_ItemIcon_ToMon(struct PokemonStorageItemIconSpriteCompat *sprite)
+{
+    switch (sprite->sState)
+    {
+    case 0:
+        sprite->data[1] = sprite->x << 4;
+        sprite->data[2] = sprite->y << 4;
+        sprite->data[3] = 10;
+        sprite->data[4] = 21;
+        sprite->data[5] = 0;
+        sprite->sState++;
+    case 1:
+        sprite->data[1] += sprite->data[3];
+        sprite->data[2] += sprite->data[4];
+        sprite->x = sprite->data[1] >> 4;
+        sprite->y = sprite->data[2] >> 4;
+        if (++sprite->data[5] > 11)
+        {
+            SetItemIconPosition(
+                GetItemIconIdxBySprite(sprite),
+                (u8)sprite->sCursorArea,
+                (u8)sprite->sCursorPos);
+            sprite->callback = PokemonStorageItemIconSpriteCallbackDummy;
+        }
+        break;
+    }
+}
+
+void SpriteCB_ItemIcon_SwapToHand(struct PokemonStorageItemIconSpriteCompat *sprite)
+{
+    switch (sprite->sState)
+    {
+    case 0:
+        sprite->data[1] = sprite->x << 4;
+        sprite->data[2] = sprite->y << 4;
+        sprite->data[3] = 10;
+        sprite->data[4] = 21;
+        sprite->data[5] = 0;
+        sprite->sState++;
+    case 1:
+        sprite->data[1] -= sprite->data[3];
+        sprite->data[2] -= sprite->data[4];
+        sprite->x = sprite->data[1] >> 4;
+        sprite->y = sprite->data[2] >> 4;
+        sprite->x2 = gSineTable[sprite->data[5] * 8] >> 4;
+        if (++sprite->data[5] > 11)
+        {
+            SetItemIconPosition(
+                GetItemIconIdxBySprite(sprite),
+                (u8)sprite->sCursorArea,
+                (u8)sprite->sCursorPos);
+            sprite->x2 = 0;
+            sprite->callback = SpriteCB_ItemIcon_SetPosToCursor;
+        }
+        break;
+    }
+}
+
+void SpriteCB_ItemIcon_SwapToMon(struct PokemonStorageItemIconSpriteCompat *sprite)
+{
+    switch (sprite->sState)
+    {
+    case 0:
+        sprite->data[1] = sprite->x << 4;
+        sprite->data[2] = sprite->y << 4;
+        sprite->data[3] = 10;
+        sprite->data[4] = 21;
+        sprite->data[5] = 0;
+        sprite->sState++;
+    case 1:
+        sprite->data[1] += sprite->data[3];
+        sprite->data[2] += sprite->data[4];
+        sprite->x = sprite->data[1] >> 4;
+        sprite->y = sprite->data[2] >> 4;
+        sprite->x2 = -(gSineTable[sprite->data[5] * 8] >> 4);
+        if (++sprite->data[5] > 11)
+        {
+            SetItemIconPosition(
+                GetItemIconIdxBySprite(sprite),
+                (u8)sprite->sCursorArea,
+                (u8)sprite->sCursorPos);
+            sprite->callback = PokemonStorageItemIconSpriteCallbackDummy;
+            sprite->x2 = 0;
+        }
+        break;
+    }
+}
+
+void SpriteCB_ItemIcon_HideParty(struct PokemonStorageItemIconSpriteCompat *sprite)
+{
+    sprite->y -= 8;
+    if (sprite->y + sprite->y2 < -16)
+    {
+        sprite->callback = PokemonStorageItemIconSpriteCallbackDummy;
+        SetItemIconActive(GetItemIconIdxBySprite(sprite), PSS_ITEM_FALSE);
+    }
+}
+
+void BackupPokemonStorage(void)
+{
+}
+
+void RestorePokemonStorage(void)
+{
+}
+
+#undef sCursorPos
+#undef sCursorArea
+#undef sState
+#undef sItemIconId
+#undef PSS_ITEM_FALSE
+
 #elif defined(POKEMON_STORAGE_DATA_ACCESSORS_MODE)
 
 #define PSS_DATA_TOTAL_BOXES_COUNT 14
