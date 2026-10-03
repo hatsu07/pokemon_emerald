@@ -7171,3 +7171,17 @@ add_agbcc_module(POKEMON_STORAGE_TILEMAPUTIL_TAIL pokemon_storage_system_tilemap
         "TilemapUtil_Draw=152")
 list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_TILEMAPUTIL_TAIL_C_OBJECT}")
 # END BATCH4684 POKEMON STORAGE TILEMAPUTIL TAIL
+
+# BEGIN BATCH4687 POKEMON STORAGE TILEMAPUTIL SETUP
+add_agbcc_module(POKEMON_STORAGE_TILEMAPUTIL_SETUP pokemon_storage_system_tilemaputil_setup NO_APPEND
+    SOURCE pokemon_storage_system
+    DEFINES POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE
+    SYMBOL_SIZES
+        "TilemapUtil_Init=84"
+        "TilemapUtil_Free=20"
+        "TilemapUtil_UpdateAll=64"
+        "TilemapUtil_SetMap=252"
+        "TilemapUtil_SetSavedMap=48"
+        "TilemapUtil_SetPos=60")
+list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_TILEMAPUTIL_SETUP_C_OBJECT}")
+# END BATCH4687 POKEMON STORAGE TILEMAPUTIL SETUP

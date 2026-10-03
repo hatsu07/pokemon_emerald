@@ -2031,3 +2031,29 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH4684 POKEMON STORAGE TILEMAPUTIL TAIL LINKER
+
+# BEGIN BATCH4687 POKEMON STORAGE TILEMAPUTIL SETUP LINKER
+string(CONCAT POKEMON_STORAGE_TILEMAPUTIL_SETUP_OLD_PLACEMENT
+    "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_tail.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_transfer_tail.o(.text);")
+string(CONCAT POKEMON_STORAGE_TILEMAPUTIL_SETUP_NEW_PLACEMENT
+    "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_setup.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_tail.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_transfer_tail.o(.text);")
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${POKEMON_STORAGE_TILEMAPUTIL_SETUP_OLD_PLACEMENT}"
+    POKEMON_STORAGE_TILEMAPUTIL_SETUP_POS)
+if(POKEMON_STORAGE_TILEMAPUTIL_SETUP_POS EQUAL -1)
+    message(FATAL_ERROR "Batch4687 Pokemon storage C/ASM/Tilemap/transfer placement missing")
+endif()
+string(REPLACE
+    "${POKEMON_STORAGE_TILEMAPUTIL_SETUP_OLD_PLACEMENT}"
+    "${POKEMON_STORAGE_TILEMAPUTIL_SETUP_NEW_PLACEMENT}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH4687 POKEMON STORAGE TILEMAPUTIL SETUP LINKER
