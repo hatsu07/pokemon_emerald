@@ -376,6 +376,7 @@ GetPlayerPosition:
 .endif
 
 .ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_PLAYER_POSITION
+.ifndef FIELD_CONTROL_AVATAR_SKIP_GET_IN_FRONT_POSITION
 	thumb_func_start GetInFrontOfPlayerPosition
 GetInFrontOfPlayerPosition:
 	push {r4, r5, lr}
@@ -406,7 +407,9 @@ _0809BA9E:
 	pop {r0}
 	bx r0
 	thumb_func_end GetInFrontOfPlayerPosition
+.endif
 
+.ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_IN_FRONT_POSITION
 	thumb_func_start GetPlayerCurMetatileBehavior
 GetPlayerCurMetatileBehavior:
 	push {r4, lr}
@@ -2631,6 +2634,7 @@ SetCableClubWarp:
 	.align 2, 0
 _0809CBD4: .4byte gMapHeader
 	thumb_func_end SetCableClubWarp
+.endif
 .endif
 .endif
 .endif

@@ -26,6 +26,8 @@ struct MapPosition
 
 void PlayerGetDestCoords(s16 *x, s16 *y);
 u8 PlayerGetZCoord(void);
+void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
+u8 MapGridGetZCoordAt(s32 x, s32 y);
 
 #if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT)
 void FieldClearPlayerInput(struct FieldInput *input)
@@ -43,6 +45,20 @@ void FieldClearPlayerInput(struct FieldInput *input)
     input->input_field_1_2 = FALSE;
     input->input_field_1_3 = FALSE;
     input->dpadDirection = 0;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_GET_IN_FRONT_POSITION)
+void GetInFrontOfPlayerPosition(struct MapPosition *position)
+{
+    s16 x, y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&position->x, &position->y);
+    PlayerGetDestCoords(&x, &y);
+    if (MapGridGetZCoordAt(x, y) != 0)
+        position->height = PlayerGetZCoord();
+    else
+        position->height = 0;
 }
 #endif
 
