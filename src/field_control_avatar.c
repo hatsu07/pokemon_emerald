@@ -30,6 +30,10 @@ void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
 u8 MapGridGetZCoordAt(s32 x, s32 y);
 u16 MapGridGetMetatileBehaviorAt(s16 x, s16 y);
 const u8 *GetInteractionScript(struct MapPosition *position, u8 metatileBehavior, u8 direction);
+const u8 *GetInteractedEventObjectScript(struct MapPosition *position, u8 metatileBehavior, u8 direction);
+const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position, u8 metatileBehavior, u8 direction);
+const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 metatileBehavior, u8 direction);
+const u8 *GetInteractedWaterScript(struct MapPosition *position, u8 metatileBehavior, u8 direction);
 void PlaySE(u16 songNum);
 void ScriptContext1_SetupScript(const u8 *script);
 extern const u8 LittlerootTown_BrendansHouse_2F_EventScript_PC[];
@@ -56,6 +60,26 @@ void FieldClearPlayerInput(struct FieldInput *input)
     input->input_field_1_2 = FALSE;
     input->input_field_1_3 = FALSE;
     input->dpadDirection = 0;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_GET_INTERACTION_SCRIPT)
+const u8 *GetInteractionScript(struct MapPosition *position, u8 metatileBehavior, u8 direction)
+{
+    const u8 *script = GetInteractedEventObjectScript(position, metatileBehavior, direction);
+
+    if (script != NULL)
+        return script;
+    script = GetInteractedBackgroundEventScript(position, metatileBehavior, direction);
+    if (script != NULL)
+        return script;
+    script = GetInteractedMetatileScript(position, metatileBehavior, direction);
+    if (script != NULL)
+        return script;
+    script = GetInteractedWaterScript(position, metatileBehavior, direction);
+    if (script != NULL)
+        return script;
+    return NULL;
 }
 #endif
 

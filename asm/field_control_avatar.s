@@ -495,6 +495,7 @@ _0809BB44: .4byte Common_EventScript_PlayerPCAndSigns
 .endif
 
 .ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_TRY_START_INTERACTION_SCRIPT
+.ifndef FIELD_CONTROL_AVATAR_SKIP_GET_INTERACTION_SCRIPT
 	thumb_func_start GetInteractionScript
 GetInteractionScript:
 	push {r4, r5, r6, r7, lr}
@@ -539,7 +540,9 @@ _0809BB94:
 	bx r1
 	.align 2, 0
 	thumb_func_end GetInteractionScript
+.endif
 
+.ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_INTERACTION_SCRIPT
 	thumb_func_start GetInteractedLinkPlayerScript
 GetInteractedLinkPlayerScript:
 	push {r4, r5, r6, lr}
@@ -2640,6 +2643,7 @@ SetCableClubWarp:
 	.align 2, 0
 _0809CBD4: .4byte gMapHeader
 	thumb_func_end SetCableClubWarp
+.endif
 .endif
 .endif
 .endif
