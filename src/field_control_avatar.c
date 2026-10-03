@@ -188,3 +188,83 @@ void GetPlayerPosition(struct MapPosition *position)
     position->height = PlayerGetZCoord();
 }
 #endif
+
+
+/* BEGIN BATCH4642 FIELD CONTROL AVATAR DIVE/STEP CLUSTER */
+struct FieldControlMapHeaderCompat
+{
+    u8 padding[0x17];
+    u8 mapType;
+};
+
+u8 FlagGet(u16 flagId);
+u8 TrySetDiveWarp(void);
+extern const u8 EventScript_UseDive[];
+extern const u8 EventScript_UseDiveUnderwater[];
+extern struct FieldControlMapHeaderCompat gMapHeader;
+u8 TryStartWarpEventScript(struct MapPosition *position, u16 metatileBehavior);
+u8 TryStartMiscWalkingScripts(u16 metatileBehavior);
+u8 TryStartStepCountScript(u16 metatileBehavior);
+u8 TryStartCoordEventScript(struct MapPosition *position);
+u8 UpdateRepelCounter(void);
+const u8 *GetCoordEventScriptAtPosition(struct FieldControlMapHeaderCompat *mapHeader, u16 x, u16 y, u8 height);
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_DOWN_SCRIPT)
+u32 TrySetupDiveDownScript(void)
+{
+    if (FlagGet(0x86D /* FLAG_BADGE07_GET */) && TrySetDiveWarp() == 2)
+    {
+        ScriptContext1_SetupScript(EventScript_UseDive);
+        return TRUE;
+    }
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_EMERGE_SCRIPT)
+u32 TrySetupDiveEmergeScript(void)
+{
+    if (FlagGet(0x86D /* FLAG_BADGE07_GET */)
+     && gMapHeader.mapType == 5 /* MAP_TYPE_UNDERWATER */
+     && TrySetDiveWarp() == 1)
+    {
+        ScriptContext1_SetupScript(EventScript_UseDiveUnderwater);
+        return TRUE;
+    }
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_START_STEP_BASED_SCRIPT)
+u8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior, u16 direction)
+{
+    if (TryStartCoordEventScript(position) == TRUE)
+        return TRUE;
+    if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)
+        return TRUE;
+    if (TryStartMiscWalkingScripts(metatileBehavior) == TRUE)
+        return TRUE;
+    if (TryStartStepCountScript(metatileBehavior) == TRUE)
+        return TRUE;
+    if (UpdateRepelCounter() == TRUE)
+        return TRUE;
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_START_COORD_EVENT_SCRIPT)
+u8 TryStartCoordEventScript(struct MapPosition *position)
+{
+    const u8 *script = GetCoordEventScriptAtPosition(
+        &gMapHeader,
+        position->x - 7,
+        position->y - 7,
+        position->height);
+
+    if (script == NULL)
+        return FALSE;
+    ScriptContext1_SetupScript(script);
+    return TRUE;
+}
+#endif
+/* END BATCH4642 FIELD CONTROL AVATAR DIVE/STEP CLUSTER */

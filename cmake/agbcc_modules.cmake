@@ -370,6 +370,38 @@ add_agbcc_module(FIELD_CONTROL_AVATAR_GET_INTERACTED_LINK_PLAYER_SCRIPT field_co
 add_custom_target(field_control_avatar_get_interacted_link_player_script_candidate
     DEPENDS "${FIELD_CONTROL_AVATAR_GET_INTERACTED_LINK_PLAYER_SCRIPT_C_OBJECT}")
 
+add_agbcc_module(FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_DOWN_SCRIPT field_control_avatar_try_setup_dive_down_script NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "TrySetupDiveDownScript=52"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_DOWN_SCRIPT)
+add_custom_target(field_control_avatar_try_setup_dive_down_script_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_DOWN_SCRIPT_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_EMERGE_SCRIPT field_control_avatar_try_setup_dive_emerge_script NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "TrySetupDiveEmergeScript=64"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_EMERGE_SCRIPT)
+add_custom_target(field_control_avatar_try_setup_dive_emerge_script_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_EMERGE_SCRIPT_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_TRY_START_STEP_BASED_SCRIPT field_control_avatar_try_start_step_based_script NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "TryStartStepBasedScript=92"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_TRY_START_STEP_BASED_SCRIPT)
+add_custom_target(field_control_avatar_try_start_step_based_script_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_TRY_START_STEP_BASED_SCRIPT_C_OBJECT}")
+
+add_agbcc_module(FIELD_CONTROL_AVATAR_TRY_START_COORD_EVENT_SCRIPT field_control_avatar_try_start_coord_event_script NO_APPEND
+    SOURCE field_control_avatar
+    SYMBOL_SIZES
+        "TryStartCoordEventScript=52"
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_TRY_START_COORD_EVENT_SCRIPT)
+add_custom_target(field_control_avatar_try_start_coord_event_script_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_TRY_START_COORD_EVENT_SCRIPT_C_OBJECT}")
+
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
     DEFINES FIELD_SPECIALS_FUNCTION_MODE FIELD_SPECIALS_SET_FLAG_IN_VAR)
@@ -1879,6 +1911,11 @@ if(FIELD_CONTROL_AVATAR_LINK_PLAYER_SUFFIX_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar link-player suffix anchor missing from ASM_OBJECTS")
 endif()
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_LINK_PLAYER_SUFFIX_OBJECT_INDEX})
+list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_coord_event_script.o" FIELD_CONTROL_AVATAR_COORD_EVENT_SUFFIX_OBJECT_INDEX)
+if(FIELD_CONTROL_AVATAR_COORD_EVENT_SUFFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_control_avatar coord-event suffix anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_COORD_EVENT_SUFFIX_OBJECT_INDEX})
 list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar.o" FIELD_CONTROL_AVATAR_OBJECT_INDEX)
 if(FIELD_CONTROL_AVATAR_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar.o anchor missing from ASM_OBJECTS")
@@ -1898,7 +1935,12 @@ list(INSERT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_OBJECT_INDEX}
     "${FIELD_CONTROL_AVATAR_GET_INTERACTION_SCRIPT_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_control_avatar_after_get_interaction_script.o"
     "${FIELD_CONTROL_AVATAR_GET_INTERACTED_LINK_PLAYER_SCRIPT_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o")
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o"
+    "${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_DOWN_SCRIPT_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_EMERGE_SCRIPT_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_TRY_START_STEP_BASED_SCRIPT_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_TRY_START_COORD_EVENT_SCRIPT_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_coord_event_script.o")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks.o"
     FIELD_TASKS_OBJECT_INDEX)

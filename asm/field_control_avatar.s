@@ -642,6 +642,7 @@ _0809BC58: .4byte gSpecialVar_Facing
 .endif
 
 .ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_INTERACTED_LINK_PLAYER_SCRIPT
+.ifndef FIELD_CONTROL_AVATAR_START_AFTER_TRY_START_COORD_EVENT_SCRIPT
 	thumb_func_start GetInteractedEventObjectScript
 GetInteractedEventObjectScript:
 	push {r4, r5, r6, r7, lr}
@@ -1245,6 +1246,7 @@ _0809C13A:
 	bx r1
 	thumb_func_end GetInteractedWaterScript
 
+.ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_INTERACTED_WATER_SCRIPT
 	thumb_func_start TrySetupDiveDownScript
 TrySetupDiveDownScript:
 	push {lr}
@@ -1382,7 +1384,10 @@ _0809C23E:
 	pop {r1}
 	bx r1
 	thumb_func_end TryStartCoordEventScript
+.endif
+.endif
 
+.ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_INTERACTED_WATER_SCRIPT
 	thumb_func_start TryStartMiscWalkingScripts
 TryStartMiscWalkingScripts:
 	push {r4, lr}
@@ -2646,6 +2651,7 @@ SetCableClubWarp:
 	.align 2, 0
 _0809CBD4: .4byte gMapHeader
 	thumb_func_end SetCableClubWarp
+.endif
 .endif
 .endif
 .endif
