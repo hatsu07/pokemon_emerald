@@ -15,7 +15,19 @@ struct PacifidlogMetatileOffsets
     u16 metatileId;
 };
 
+struct FieldTasksMapLayout
+{
+    s32 width;
+    s32 height;
+};
+
+struct FieldTasksMapHeader
+{
+    const struct FieldTasksMapLayout *mapLayout;
+};
+
 extern struct FieldTasksMain gMain;
+extern struct FieldTasksMapHeader gMapHeader;
 void DoTimeBasedEvents(void);
 void RunTimeBasedEvents(s16 *data);
 void Task_RunPerStepCallback(u8 taskId);
@@ -46,6 +58,7 @@ void SetPacifidlogBridgeMetatiles(const struct PacifidlogMetatileOffsets *offset
 extern s16 sTaskWork1[][20];
 u16 *GetVarPointer(u16 id);
 u32 CoordInIcePuzzleRegion(s16 x, s16 y);
+u32 IsIcePuzzleCoordVisited(s16 x, s16 y);
 u16 VarGet(u16 id);
 u8 ScriptContext2_IsEnabled(void);
 void UpdateAmbientCry(s16 *state, u16 *delay);
@@ -56,6 +69,24 @@ void Task_RunPerStepCallback(u8 taskId)
     int callbackId = gTasks[taskId].data[0];
 
     sPerStepCallbacks[callbackId](taskId);
+}
+#endif
+
+#if !defined(FIELD_TASKS_FUNCTION_MODE) || defined(FIELD_TASKS_SET_SOOTOPOLIS_CRACKED_ICE)
+void SetSootopolisGymCrackedIceMetatiles(void)
+{
+    s32 x, y;
+    s32 width = gMapHeader.mapLayout->width;
+    s32 height = gMapHeader.mapLayout->height;
+
+    for (x = 0; x < width; x++)
+    {
+        for (y = 0; y < height; y++)
+        {
+            if (IsIcePuzzleCoordVisited(x, y) == TRUE)
+                MapGridSetMetatileIdAt(x + 7, y + 7, 0x20e);
+        }
+    }
 }
 #endif
 

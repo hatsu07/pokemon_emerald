@@ -296,6 +296,11 @@ add_agbcc_module(FIELD_TASKS_IS_ICE_PUZZLE_COORD_VISITED field_tasks_is_ice_puzz
     DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_IS_ICE_PUZZLE_COORD_VISITED)
 add_custom_target(field_tasks_is_ice_puzzle_coord_visited_candidate
     DEPENDS "${FIELD_TASKS_IS_ICE_PUZZLE_COORD_VISITED_C_OBJECT}")
+add_agbcc_module(FIELD_TASKS_SET_SOOTOPOLIS_CRACKED_ICE field_tasks_set_sootopolis_cracked_ice NO_APPEND
+    SOURCE field_tasks
+    DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_SET_SOOTOPOLIS_CRACKED_ICE)
+add_custom_target(field_tasks_set_sootopolis_cracked_ice_candidate
+    DEPENDS "${FIELD_TASKS_SET_SOOTOPOLIS_CRACKED_ICE_C_OBJECT}")
 
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
@@ -1741,6 +1746,11 @@ if(FIELD_TASKS_IS_ICE_SUFFIX_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_tasks IsIcePuzzleCoordVisited suffix anchor missing from ASM_OBJECTS")
 endif()
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_IS_ICE_SUFFIX_OBJECT_INDEX})
+list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_set_sootopolis_cracked_ice.o" FIELD_TASKS_SOOTOPOLIS_ICE_SUFFIX_OBJECT_INDEX)
+if(FIELD_TASKS_SOOTOPOLIS_ICE_SUFFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_tasks Sootopolis cracked-ice suffix anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_SOOTOPOLIS_ICE_SUFFIX_OBJECT_INDEX})
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks.o"
     FIELD_TASKS_OBJECT_INDEX)
@@ -1773,7 +1783,9 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_TASKS_MARK_ICE_PUZZLE_COORD_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_tasks_after_mark_ice_puzzle_coord.o"
     "${FIELD_TASKS_IS_ICE_PUZZLE_COORD_VISITED_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_is_ice_puzzle_coord_visited.o")
+    "${ASM_BUILD_DIR}/field_tasks_after_is_ice_puzzle_coord_visited.o"
+    "${FIELD_TASKS_SET_SOOTOPOLIS_CRACKED_ICE_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_tasks_after_set_sootopolis_cracked_ice.o")
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/item_suffix.o"
