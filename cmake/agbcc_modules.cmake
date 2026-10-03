@@ -349,6 +349,11 @@ add_agbcc_module(FIELD_CONTROL_AVATAR_GET_IN_FRONT_POSITION field_control_avatar
     DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_IN_FRONT_POSITION)
 add_custom_target(field_control_avatar_get_in_front_position_candidate
     DEPENDS "${FIELD_CONTROL_AVATAR_GET_IN_FRONT_POSITION_C_OBJECT}")
+add_agbcc_module(FIELD_CONTROL_AVATAR_GET_CURRENT_METATILE_BEHAVIOR field_control_avatar_get_current_metatile_behavior NO_APPEND
+    SOURCE field_control_avatar
+    DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_CURRENT_METATILE_BEHAVIOR)
+add_custom_target(field_control_avatar_get_current_metatile_behavior_candidate
+    DEPENDS "${FIELD_CONTROL_AVATAR_GET_CURRENT_METATILE_BEHAVIOR_C_OBJECT}")
 
 add_agbcc_module(FIELD_SPECIALS_SET_FLAG_IN_VAR field_specials_set_flag_in_var NO_APPEND
     SOURCE field_specials
@@ -1839,6 +1844,11 @@ if(FIELD_CONTROL_AVATAR_IN_FRONT_SUFFIX_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar in-front suffix anchor missing from ASM_OBJECTS")
 endif()
 list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_IN_FRONT_SUFFIX_OBJECT_INDEX})
+list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_get_current_metatile_behavior.o" FIELD_CONTROL_AVATAR_CURRENT_METATILE_SUFFIX_OBJECT_INDEX)
+if(FIELD_CONTROL_AVATAR_CURRENT_METATILE_SUFFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "field_control_avatar current-metatile suffix anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_CURRENT_METATILE_SUFFIX_OBJECT_INDEX})
 list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar.o" FIELD_CONTROL_AVATAR_OBJECT_INDEX)
 if(FIELD_CONTROL_AVATAR_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar.o anchor missing from ASM_OBJECTS")
@@ -1850,7 +1860,9 @@ list(INSERT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_OBJECT_INDEX}
     "${FIELD_CONTROL_AVATAR_GET_PLAYER_POSITION_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_control_avatar_after_get_player_position.o"
     "${FIELD_CONTROL_AVATAR_GET_IN_FRONT_POSITION_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_in_front_position.o")
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_in_front_position.o"
+    "${FIELD_CONTROL_AVATAR_GET_CURRENT_METATILE_BEHAVIOR_C_OBJECT}"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_current_metatile_behavior.o")
 list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks.o"
     FIELD_TASKS_OBJECT_INDEX)

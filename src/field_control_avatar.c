@@ -28,6 +28,7 @@ void PlayerGetDestCoords(s16 *x, s16 *y);
 u8 PlayerGetZCoord(void);
 void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
 u8 MapGridGetZCoordAt(s32 x, s32 y);
+u16 MapGridGetMetatileBehaviorAt(s16 x, s16 y);
 
 #if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT)
 void FieldClearPlayerInput(struct FieldInput *input)
@@ -45,6 +46,16 @@ void FieldClearPlayerInput(struct FieldInput *input)
     input->input_field_1_2 = FALSE;
     input->input_field_1_3 = FALSE;
     input->dpadDirection = 0;
+}
+#endif
+
+#if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_GET_CURRENT_METATILE_BEHAVIOR)
+u16 GetPlayerCurMetatileBehavior(int runningState)
+{
+    s16 x, y;
+
+    PlayerGetDestCoords(&x, &y);
+    return MapGridGetMetatileBehaviorAt(x, y);
 }
 #endif
 

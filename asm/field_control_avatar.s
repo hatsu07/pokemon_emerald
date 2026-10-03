@@ -410,6 +410,7 @@ _0809BA9E:
 .endif
 
 .ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_IN_FRONT_POSITION
+.ifndef FIELD_CONTROL_AVATAR_SKIP_GET_CURRENT_METATILE_BEHAVIOR
 	thumb_func_start GetPlayerCurMetatileBehavior
 GetPlayerCurMetatileBehavior:
 	push {r4, lr}
@@ -433,7 +434,9 @@ GetPlayerCurMetatileBehavior:
 	bx r1
 	.align 2, 0
 	thumb_func_end GetPlayerCurMetatileBehavior
+.endif
 
+.ifndef FIELD_CONTROL_AVATAR_STOP_AFTER_GET_CURRENT_METATILE_BEHAVIOR
 	thumb_func_start TryStartInteractionScript
 TryStartInteractionScript:
 	push {r4, lr}
@@ -2634,6 +2637,7 @@ SetCableClubWarp:
 	.align 2, 0
 _0809CBD4: .4byte gMapHeader
 	thumb_func_end SetCableClubWarp
+.endif
 .endif
 .endif
 .endif

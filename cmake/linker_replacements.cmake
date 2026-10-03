@@ -1884,6 +1884,11 @@ string(REPLACE
     "${ASM_BUILD_DIR}/field_control_avatar_after_get_player_position.o(.text);\n        ${FIELD_CONTROL_AVATAR_GET_IN_FRONT_POSITION_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_get_in_front_position.o(.text);"
     FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
     "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
+string(REPLACE
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_in_front_position.o(.text);"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_in_front_position.o(.text);\n        ${FIELD_CONTROL_AVATAR_GET_CURRENT_METATILE_BEHAVIOR_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_get_current_metatile_behavior.o(.text);"
+    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
+    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
 replace_linker_text_placement(
     field_control_avatar
     "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}"
