@@ -2147,3 +2147,37 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH4702 POKEMON STORAGE POINTER WALLPAPER INDEX LINKER
+
+# BEGIN BATCH4704 POKEMON STORAGE BOXMON MUTATION LINKER
+string(CONCAT POKEMON_STORAGE_BOXMON_MUTATION_OLD_PLACEMENT
+    "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_pointer_wallpaper_index.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_general_utility.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_walda.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_setup.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_tail.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_transfer_tail.o(.text);")
+string(CONCAT POKEMON_STORAGE_BOXMON_MUTATION_NEW_PLACEMENT
+    "${C_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_boxmon_mutation.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_pointer_wallpaper_index.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_general_utility.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_walda.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_setup.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_tilemaputil_tail.o(.text);\n"
+    "        ${C_BUILD_DIR}/pokemon_storage_system_transfer_tail.o(.text);")
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${POKEMON_STORAGE_BOXMON_MUTATION_OLD_PLACEMENT}"
+    POKEMON_STORAGE_BOXMON_MUTATION_POS)
+if(POKEMON_STORAGE_BOXMON_MUTATION_POS EQUAL -1)
+    message(FATAL_ERROR "Batch4704 Pokemon storage BoxMon mutation placement missing")
+endif()
+string(REPLACE
+    "${POKEMON_STORAGE_BOXMON_MUTATION_OLD_PLACEMENT}"
+    "${POKEMON_STORAGE_BOXMON_MUTATION_NEW_PLACEMENT}"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH4704 POKEMON STORAGE BOXMON MUTATION LINKER

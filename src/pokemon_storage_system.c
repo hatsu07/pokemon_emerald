@@ -70,7 +70,7 @@ void CpuSet(const void *src, void *dest, u32 control);
 #define Dma3FillLarge16_(value, dest, size)                                    \
   Dma3FillLarge_(value, dest, size, 16)
 
-#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE) && !defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE) && !defined(POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_MODE)
+#if !defined(POKEMON_STORAGE_TRANSFER_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_TAIL_MODE) && !defined(POKEMON_STORAGE_TILEMAPUTIL_SETUP_MODE) && !defined(POKEMON_STORAGE_WALDA_MODE) && !defined(POKEMON_STORAGE_GENERAL_UTILITY_MODE) && !defined(POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_MODE) && !defined(POKEMON_STORAGE_BOXMON_MUTATION_MODE)
 struct StoragePcTask {
   void (*func)(u8);
   u8 isActive;
@@ -1790,6 +1790,95 @@ void Cb_DepositMenu(u8 taskId) {
 
 #undef STORAGE_MAIN_INPUT_PSS
 #undef STORAGE_CHOOSE_BOX_MENU_PTR
+#elif defined(POKEMON_STORAGE_BOXMON_MUTATION_MODE)
+
+#define PSS_BOXMON_TOTAL_BOXES_COUNT 14
+#define PSS_BOXMON_IN_BOX_COUNT 30
+
+struct PokemonStorageBoxMonMutationBoxMonCompat
+{
+    u8 data[0x50];
+};
+
+struct PokemonStorageBoxMonMutationPokemonCompat;
+
+struct PokemonStorageBoxMonMutationCompat
+{
+    u32 currentBox;
+    struct PokemonStorageBoxMonMutationBoxMonCompat boxes[PSS_BOXMON_TOTAL_BOXES_COUNT][PSS_BOXMON_IN_BOX_COUNT];
+};
+
+extern struct PokemonStorageBoxMonMutationCompat *gPokemonStoragePtr;
+
+void CreateBoxMon(
+    struct PokemonStorageBoxMonMutationBoxMonCompat *boxMon,
+    u16 species,
+    u8 level,
+    u8 fixedIV,
+    u8 hasFixedPersonality,
+    u32 fixedPersonality,
+    u8 otIdType,
+    u32 fixedOtId);
+void ZeroBoxMonData(struct PokemonStorageBoxMonMutationBoxMonCompat *boxMon);
+void BoxMonToMon(
+    const struct PokemonStorageBoxMonMutationBoxMonCompat *src,
+    struct PokemonStorageBoxMonMutationPokemonCompat *dest);
+
+void SetBoxMonAt(u8 boxId, u8 boxPosition, struct PokemonStorageBoxMonMutationBoxMonCompat *src)
+{
+    if (boxId < PSS_BOXMON_TOTAL_BOXES_COUNT && boxPosition < PSS_BOXMON_IN_BOX_COUNT)
+        gPokemonStoragePtr->boxes[boxId][boxPosition] = *src;
+}
+
+void CopyBoxMonAt(u8 boxId, u8 boxPosition, struct PokemonStorageBoxMonMutationBoxMonCompat *dst)
+{
+    if (boxId < PSS_BOXMON_TOTAL_BOXES_COUNT && boxPosition < PSS_BOXMON_IN_BOX_COUNT)
+        *dst = gPokemonStoragePtr->boxes[boxId][boxPosition];
+}
+
+void CreateBoxMonAt(
+    u8 boxId,
+    u8 boxPosition,
+    u16 species,
+    u8 level,
+    u8 fixedIV,
+    u8 hasFixedPersonality,
+    u32 personality,
+    u8 otIDType,
+    u32 otID)
+{
+    if (boxId < PSS_BOXMON_TOTAL_BOXES_COUNT && boxPosition < PSS_BOXMON_IN_BOX_COUNT)
+    {
+        CreateBoxMon(
+            &gPokemonStoragePtr->boxes[boxId][boxPosition],
+            species,
+            level,
+            fixedIV,
+            hasFixedPersonality,
+            personality,
+            otIDType,
+            otID);
+    }
+}
+
+void ZeroBoxMonAt(u8 boxId, u8 boxPosition)
+{
+    if (boxId < PSS_BOXMON_TOTAL_BOXES_COUNT && boxPosition < PSS_BOXMON_IN_BOX_COUNT)
+        ZeroBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition]);
+}
+
+void BoxMonAtToMon(
+    u8 boxId,
+    u8 boxPosition,
+    struct PokemonStorageBoxMonMutationPokemonCompat *dst)
+{
+    if (boxId < PSS_BOXMON_TOTAL_BOXES_COUNT && boxPosition < PSS_BOXMON_IN_BOX_COUNT)
+        BoxMonToMon(&gPokemonStoragePtr->boxes[boxId][boxPosition], dst);
+}
+
+#undef PSS_BOXMON_IN_BOX_COUNT
+#undef PSS_BOXMON_TOTAL_BOXES_COUNT
+
 #elif defined(POKEMON_STORAGE_POINTER_WALLPAPER_INDEX_MODE)
 
 #define PSS_POINTER_TOTAL_BOXES_COUNT 14
