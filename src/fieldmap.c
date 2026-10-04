@@ -85,6 +85,7 @@ extern struct FieldmapDirectionVector gFieldmapDirectionToVectors[] __asm__("gDi
 extern struct FieldmapSaveBlock1 *gFieldmapSaveBlock1 __asm__("gSaveBlock1Ptr");
 extern struct FieldmapCamera gFieldmapCamera __asm__("gCamera");
 extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
+bool8 IsLargeBreakableDecoration(u16 metatileId, u8 yMode);
 
 #define FIELDMAP_METATILE_ID_UNDEFINED 0x3FF
 #define FIELDMAP_METATILE_COLLISION_MASK 0xC00
@@ -410,6 +411,37 @@ void GetCameraCoords(u16 *x, u16 *y)
 {
     *x = gFieldmapSaveBlock1->x;
     *y = gFieldmapSaveBlock1->y;
+}
+#endif
+
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MAP_GRID_SET_METATILE_IMPASSABILITY_AT)
+void MapGridSetMetatileImpassabilityAt(s32 x, s32 y, int impassable)
+{
+    if (FieldmapCoordsWithinMapGridBounds(x, y))
+    {
+        if (impassable)
+            gFieldmapBackupMapLayout.map[x + gFieldmapBackupMapLayout.width * y] |= FIELDMAP_METATILE_COLLISION_MASK;
+        else
+            gFieldmapBackupMapLayout.map[x + gFieldmapBackupMapLayout.width * y] &= ~FIELDMAP_METATILE_COLLISION_MASK;
+    }
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_SKIP_COPYING_METATILE_FROM_SAVED_MAP)
+bool8 SkipCopyingMetatileFromSavedMap(u16 *mapBlock, u16 mapWidth, u8 yMode)
+{
+    if (yMode == 0xFF)
+        return FALSE;
+
+    if (yMode == 0)
+        mapBlock -= mapWidth;
+    else
+        mapBlock += mapWidth;
+
+    if (IsLargeBreakableDecoration(*mapBlock & FIELDMAP_METATILE_ID_UNDEFINED, yMode) == TRUE)
+        return TRUE;
+    return FALSE;
 }
 #endif
 

@@ -7512,3 +7512,19 @@ add_agbcc_module(FIELDMAP_GET_CAMERA_COORDS fieldmap_get_camera_coords NO_APPEND
 add_custom_target(fieldmap_get_camera_coords_candidate
     DEPENDS "${FIELDMAP_GET_CAMERA_COORDS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_GET_CAMERA_COORDS_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_MAP_GRID_SET_METATILE_IMPASSABILITY_AT fieldmap_map_grid_set_metatile_impassability_at NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_MAP_GRID_SET_METATILE_IMPASSABILITY_AT
+    SYMBOL_SIZES "MapGridSetMetatileImpassabilityAt=92")
+add_custom_target(fieldmap_map_grid_set_metatile_impassability_at_candidate
+    DEPENDS "${FIELDMAP_MAP_GRID_SET_METATILE_IMPASSABILITY_AT_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_MAP_GRID_SET_METATILE_IMPASSABILITY_AT_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_SKIP_COPYING_METATILE_FROM_SAVED_MAP fieldmap_skip_copying_metatile_from_saved_map NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_SKIP_COPYING_METATILE_FROM_SAVED_MAP
+    SYMBOL_SIZES "SkipCopyingMetatileFromSavedMap=68")
+add_custom_target(fieldmap_skip_copying_metatile_from_saved_map_candidate
+    DEPENDS "${FIELDMAP_SKIP_COPYING_METATILE_FROM_SAVED_MAP_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_SKIP_COPYING_METATILE_FROM_SAVED_MAP_C_OBJECT}")

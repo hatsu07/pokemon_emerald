@@ -2103,6 +2103,7 @@ _080884F4: .4byte gSaveBlock1Ptr
 
 .ifndef FIELDMAP_STOP_AFTER_GET_CAMERA_COORDS
 
+.ifndef FIELDMAP_SKIP_MAP_GRID_SET_METATILE_IMPASSABILITY_AT
 	thumb_func_start MapGridSetMetatileImpassabilityAt
 MapGridSetMetatileImpassabilityAt:
 	push {r4, r5, lr}
@@ -2154,7 +2155,9 @@ _0808854A:
 	.align 2, 0
 _08088550: .4byte 0x0000F3FF
 	thumb_func_end MapGridSetMetatileImpassabilityAt
+.endif
 
+.ifndef FIELDMAP_SKIP_SKIP_COPYING_METATILE_FROM_SAVED_MAP
 	thumb_func_start SkipCopyingMetatileFromSavedMap
 SkipCopyingMetatileFromSavedMap:
 	push {lr}
@@ -2196,6 +2199,9 @@ _08088592:
 	bx r1
 	.align 2, 0
 	thumb_func_end SkipCopyingMetatileFromSavedMap
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_SKIP_COPYING_METATILE_FROM_SAVED_MAP
 
 	thumb_func_start copy_tileset_patterns_to_vram
 copy_tileset_patterns_to_vram:
@@ -2453,6 +2459,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif
