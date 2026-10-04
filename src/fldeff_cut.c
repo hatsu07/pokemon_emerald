@@ -34,6 +34,20 @@ bool8 FldEff_UseCutOnGrass(void)
 }
 #endif
 
+#if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_FLDEFF_USE_CUT_ON_TREE)
+void StartCutTreeFieldEffect(void);
+
+bool8 FldEff_UseCutOnTree(void)
+{
+    u8 taskId = oei_task_add();
+
+    gTasks[taskId].data[8] = (u32)StartCutTreeFieldEffect >> 16;
+    gTasks[taskId].data[9] = (u32)StartCutTreeFieldEffect;
+    IncrementGameStat(0x12);
+    return FALSE;
+}
+#endif
+
 #if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_FIELD_CALLBACK_CUT_TREE)
 extern const u8 EventScript_UseCut[];
 
