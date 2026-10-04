@@ -7480,3 +7480,35 @@ add_agbcc_module(FIELDMAP_GET_MAP_CONNECTION_AT_POS fieldmap_get_map_connection_
 add_custom_target(fieldmap_get_map_connection_at_pos_candidate
     DEPENDS "${FIELDMAP_GET_MAP_CONNECTION_AT_POS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_GET_MAP_CONNECTION_AT_POS_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_SET_CAMERA_FOCUS_COORDS fieldmap_set_camera_focus_coords NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_SET_CAMERA_FOCUS_COORDS
+    SYMBOL_SIZES "SetCameraFocusCoords=28")
+add_custom_target(fieldmap_set_camera_focus_coords_candidate
+    DEPENDS "${FIELDMAP_SET_CAMERA_FOCUS_COORDS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_SET_CAMERA_FOCUS_COORDS_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_GET_CAMERA_FOCUS_COORDS fieldmap_get_camera_focus_coords NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_GET_CAMERA_FOCUS_COORDS
+    SYMBOL_SIZES "GetCameraFocusCoords=24")
+add_custom_target(fieldmap_get_camera_focus_coords_candidate
+    DEPENDS "${FIELDMAP_GET_CAMERA_FOCUS_COORDS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_GET_CAMERA_FOCUS_COORDS_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_SET_PLAYER_COORDS fieldmap_set_player_coords NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_SET_PLAYER_COORDS
+    SYMBOL_SIZES "SetPlayerCoords=16")
+add_custom_target(fieldmap_set_player_coords_candidate
+    DEPENDS "${FIELDMAP_SET_PLAYER_COORDS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_SET_PLAYER_COORDS_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_GET_CAMERA_COORDS fieldmap_get_camera_coords NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_GET_CAMERA_COORDS
+    SYMBOL_SIZES "GetCameraCoords=20")
+add_custom_target(fieldmap_get_camera_coords_candidate
+    DEPENDS "${FIELDMAP_GET_CAMERA_COORDS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_GET_CAMERA_COORDS_C_OBJECT}")

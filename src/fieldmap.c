@@ -380,6 +380,39 @@ const struct FieldmapMapConnection *GetMapConnectionAtPos(s16 x, s16 y)
 }
 #endif
 
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_SET_CAMERA_FOCUS_COORDS)
+void SetCameraFocusCoords(u16 x, u16 y)
+{
+    gFieldmapSaveBlock1->x = x - FIELDMAP_MAP_OFFSET;
+    gFieldmapSaveBlock1->y = y - FIELDMAP_MAP_OFFSET;
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_GET_CAMERA_FOCUS_COORDS)
+void GetCameraFocusCoords(u16 *x, u16 *y)
+{
+    *x = gFieldmapSaveBlock1->x + FIELDMAP_MAP_OFFSET;
+    *y = gFieldmapSaveBlock1->y + FIELDMAP_MAP_OFFSET;
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_SET_PLAYER_COORDS)
+void SetPlayerCoords(u16 x, u16 y)
+{
+    gFieldmapSaveBlock1->x = x;
+    gFieldmapSaveBlock1->y = y;
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_GET_CAMERA_COORDS)
+void GetCameraCoords(u16 *x, u16 *y)
+{
+    *x = gFieldmapSaveBlock1->x;
+    *y = gFieldmapSaveBlock1->y;
+}
+#endif
+
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_GET_POST_CAMERA_MOVE_MAP_BORDER_ID)
 int GetMapBorderIdAt(int x, int y);
 

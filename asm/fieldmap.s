@@ -2037,6 +2037,7 @@ _08088490:
 
 .ifndef FIELDMAP_STOP_AFTER_GET_MAP_CONNECTION_AT_POS
 
+.ifndef FIELDMAP_SKIP_SET_CAMERA_FOCUS_COORDS
 	thumb_func_start SetCameraFocusCoords
 SetCameraFocusCoords:
 	lsls r0, r0, #0x10
@@ -2053,7 +2054,9 @@ SetCameraFocusCoords:
 	.align 2, 0
 _080884B8: .4byte gSaveBlock1Ptr
 	thumb_func_end SetCameraFocusCoords
+.endif
 
+.ifndef FIELDMAP_SKIP_GET_CAMERA_FOCUS_COORDS
 	thumb_func_start GetCameraFocusCoords
 GetCameraFocusCoords:
 	ldr r2, _080884D0
@@ -2068,7 +2071,9 @@ GetCameraFocusCoords:
 	.align 2, 0
 _080884D0: .4byte gSaveBlock1Ptr
 	thumb_func_end GetCameraFocusCoords
+.endif
 
+.ifndef FIELDMAP_SKIP_SET_PLAYER_COORDS
 	thumb_func_start SetPlayerCoords
 SetPlayerCoords:
 	ldr r2, _080884E0
@@ -2079,7 +2084,9 @@ SetPlayerCoords:
 	.align 2, 0
 _080884E0: .4byte gSaveBlock1Ptr
 	thumb_func_end SetPlayerCoords
+.endif
 
+.ifndef FIELDMAP_SKIP_GET_CAMERA_COORDS
 	thumb_func_start GetCameraCoords
 GetCameraCoords:
 	ldr r2, _080884F4
@@ -2092,6 +2099,9 @@ GetCameraCoords:
 	.align 2, 0
 _080884F4: .4byte gSaveBlock1Ptr
 	thumb_func_end GetCameraCoords
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_GET_CAMERA_COORDS
 
 	thumb_func_start MapGridSetMetatileImpassabilityAt
 MapGridSetMetatileImpassabilityAt:
@@ -2443,6 +2453,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif
