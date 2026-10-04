@@ -21,6 +21,21 @@ extern s16 sFieldMovePosition[];
 extern struct FldeffMiscMapHeader gMapHeader;
 void SetCurSecretBaseIdFromPosition(s16 *position, const void *mapLayout);
 void TrySetCurSecretBaseIndex(void);
+void SetCurrentSecretBase(void);
+extern u16 gSpecialVar_Result;
+extern void (*gFieldCallback2)(void);
+extern void (*gPostMenuFieldCallback)(void);
+void CheckPlayerHasSecretBase(void);
+u8 GetPlayerFacingDirection(void);
+void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
+u8 MapGridGetMetatileBehaviorAt(s16 x, s16 y);
+bool8 MetatileBehavior_IsSecretBaseCave(u8 behavior);
+bool8 MetatileBehavior_IsSecretBaseTree(u8 behavior);
+bool8 MetatileBehavior_IsSecretBaseShrub(u8 behavior);
+void FieldCallback_PrepareFadeInFromMenu(void);
+void FieldCallback_SecretBaseCave(void);
+void FieldCallback_SecretBaseTree(void);
+void FieldCallback_SecretBaseShrub(void);
 
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_COMPUTER_SCREEN_OPEN_EFFECT)
 void ComputerScreenOpenEffect(u16 increment, u16 unused, u8 priority)
@@ -102,6 +117,43 @@ void Task_ComputerScreenOpenEffect(u8 taskId)
         return;
     }
     task->data[0]++;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_SET_UP_FIELD_MOVE_SECRET_POWER)
+bool8 SetUpFieldMove_SecretPower(void)
+{
+    u8 behavior;
+
+    CheckPlayerHasSecretBase();
+    if (gSpecialVar_Result == 1 || GetPlayerFacingDirection() != 2)
+        return FALSE;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&sFieldMovePosition[0], &sFieldMovePosition[1]);
+    behavior = MapGridGetMetatileBehaviorAt(sFieldMovePosition[0], sFieldMovePosition[1]);
+    if (MetatileBehavior_IsSecretBaseCave(behavior) == TRUE)
+    {
+        SetCurrentSecretBase();
+        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+        gPostMenuFieldCallback = FieldCallback_SecretBaseCave;
+    }
+    else if (MetatileBehavior_IsSecretBaseTree(behavior) == TRUE)
+    {
+        SetCurrentSecretBase();
+        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+        gPostMenuFieldCallback = FieldCallback_SecretBaseShrub;
+    }
+    else if (MetatileBehavior_IsSecretBaseShrub(behavior) == TRUE)
+    {
+        SetCurrentSecretBase();
+        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+        gPostMenuFieldCallback = FieldCallback_SecretBaseTree;
+    }
+    else
+    {
+        return FALSE;
+    }
+    return TRUE;
 }
 #endif
 
