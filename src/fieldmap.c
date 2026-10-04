@@ -67,6 +67,20 @@ u8 MapGridIsImpassableAt(s32 x, s32 y)
 }
 #endif
 
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MAP_GRID_SET_METATILE_ID_AT)
+void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatile)
+{
+    s32 i;
+
+    if (FieldmapCoordsWithinMapGridBounds(x, y))
+    {
+        i = x + y * gFieldmapBackupMapLayout.width;
+        gFieldmapBackupMapLayout.map[i] =
+            (gFieldmapBackupMapLayout.map[i] & 0xF000) | (metatile & 0x0FFF);
+    }
+}
+#endif
+
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MAP_GRID_GET_METATILE_LAYER_TYPE_AT)
 u32 MapGridGetMetatileIdAt(s32 x, s32 y);
 u32 GetBehaviorByMetatileId(u16 metatile);
