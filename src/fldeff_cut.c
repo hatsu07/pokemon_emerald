@@ -1,4 +1,5 @@
 #include "core/global.h"
+#include "core/task.h"
 #include "field/fldeff_cut.h"
 #include "graphics/sprite_compat.h"
 #include "script.h"
@@ -6,6 +7,8 @@
 
 u32 FieldEffectStart(u8 id);
 u8 GetCursorSelectionMonId(void);
+u8 oei_task_add(void);
+void IncrementGameStat(u8 statId);
 
 extern u32 gFieldEffectArguments[];
 
@@ -14,6 +17,20 @@ void FieldCallback_CutGrass(void)
 {
     FieldEffectStart(1);
     gFieldEffectArguments[0] = GetCursorSelectionMonId();
+}
+#endif
+
+#if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_FLDEFF_USE_CUT_ON_GRASS)
+void StartCutGrassFieldEffect(void);
+
+bool8 FldEff_UseCutOnGrass(void)
+{
+    u8 taskId = oei_task_add();
+
+    gTasks[taskId].data[8] = (u32)StartCutGrassFieldEffect >> 16;
+    gTasks[taskId].data[9] = (u32)StartCutGrassFieldEffect;
+    IncrementGameStat(0x12);
+    return FALSE;
 }
 #endif
 

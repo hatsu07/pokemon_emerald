@@ -407,30 +407,7 @@ _080D32EC: .4byte FieldCallback_CutGrass
 
 	.section .text.fldeff_cut_after_field_callback_cut_grass, "ax", %progbits
 
-	thumb_func_start FldEff_UseCutOnGrass
-FldEff_UseCutOnGrass:
-	push {lr}
-	bl oei_task_add
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080D3334
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	ldr r2, _080D3338
-	lsrs r0, r2, #0x10
-	strh r0, [r1, #0x18]
-	strh r2, [r1, #0x1a]
-	movs r0, #0x12
-	bl IncrementGameStat
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080D3334: .4byte gTasks
-_080D3338: .4byte StartCutGrassFieldEffect
-	thumb_func_end FldEff_UseCutOnGrass
+	.section .text.fldeff_cut_after_fldeff_use_cut_on_grass, "ax", %progbits
 
 	thumb_func_start FieldCallback_CutTree
 FieldCallback_CutTree:
