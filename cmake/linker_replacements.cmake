@@ -2302,3 +2302,19 @@ replace_linker_text_placement(
     fieldmap
     "${FIELDMAP_MAP_GRID_GET_Z_COORD_AT_TEXT_PLACEMENT}"
     "MapGridGetZCoordAt C replacement")
+
+# BATCH4792_FLDEFF_CUT_LONG_GRASS_REPLACEMENT
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/fldeff_cut.o(.text);"
+    _BATCH4792_FLDEFF_CUT_POS)
+if(_BATCH4792_FLDEFF_CUT_POS EQUAL -1)
+    message(FATAL_ERROR
+        "batch4792 expected linker selector missing: ${ASM_BUILD_DIR}/fldeff_cut.o(.text);")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/fldeff_cut.o(.text);"
+    "${ASM_BUILD_DIR}/fldeff_cut.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_long_grass.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_cut.o(.text.fldeff_cut_suffix);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+# END BATCH4792_FLDEFF_CUT_LONG_GRASS_REPLACEMENT
