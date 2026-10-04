@@ -28,8 +28,18 @@ struct FieldmapMapHeader
     struct FieldmapMapLayout *mapLayout;
 };
 
+struct FieldmapSaveBlock1
+{
+    s16 x;
+    s16 y;
+    u8 padding[0x30];
+    u16 mapView[0x100];
+};
+
 extern struct FieldmapBackupMapLayout gFieldmapBackupMapLayout __asm__("sRuntimeWork19");
 extern struct FieldmapMapHeader gFieldmapMapHeader __asm__("gMapHeader");
+extern struct FieldmapSaveBlock1 *gFieldmapSaveBlock1 __asm__("gSaveBlock1Ptr");
+extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
 
 #define FIELDMAP_METATILE_ID_UNDEFINED 0x3FF
 #define FIELDMAP_METATILE_COLLISION_MASK 0xC00
@@ -51,6 +61,30 @@ extern struct FieldmapMapHeader gFieldmapMapHeader __asm__("gMapHeader");
     (FieldmapCoordsWithinMapGridBounds(x, y) \
      ? gFieldmapBackupMapLayout.map[(x) + gFieldmapBackupMapLayout.width * (y)] \
      : FieldmapMapGridGetBorderTileAt(x, y))
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_SAVE_MAP_VIEW)
+void SaveMapView(void) __asm__("save_serialize_map");
+
+void SaveMapView(void)
+{
+    s32 i;
+    s32 j;
+    s32 x;
+    s32 y;
+    u16 *mapView;
+    s32 width;
+
+    mapView = gFieldmapSaveBlock1->mapView;
+    width = gFieldmapBackupMapLayout.width;
+    x = gFieldmapSaveBlock1->x;
+    y = gFieldmapSaveBlock1->y;
+    for (i = y; i < y + 14; i++)
+    {
+        for (j = x; j < x + 15; j++)
+            *mapView++ = gFieldmapBackupMapData[width * i + j];
+    }
+}
+#endif
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_GET_BEHAVIOR_BY_METATILE_ID)
 u16 GetBehaviorByMetatileId(u16 metatile)

@@ -938,6 +938,7 @@ _08087D24: .4byte 0xFFFFFC00
 
 .ifndef FIELDMAP_STOP_AFTER_GET_BEHAVIOR_BY_METATILE_ID
 
+.ifndef FIELDMAP_SKIP_SAVE_SERIALIZE_MAP
 	thumb_func_start save_serialize_map
 save_serialize_map:
 	push {r4, r5, r6, r7, lr}
@@ -1001,6 +1002,9 @@ _08087D90: .4byte gSaveBlock1Ptr
 _08087D94: .4byte sRuntimeWork19
 _08087D98: .4byte sBackupMapData
 	thumb_func_end save_serialize_map
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_SAVE_SERIALIZE_MAP
 
 	thumb_func_start SavedMapViewIsEmpty
 SavedMapViewIsEmpty:
@@ -2389,6 +2393,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif

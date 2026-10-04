@@ -7360,3 +7360,11 @@ add_agbcc_module(FIELDMAP_GET_BEHAVIOR_BY_METATILE_ID fieldmap_get_behavior_by_m
 add_custom_target(fieldmap_get_behavior_by_metatile_id_candidate
     DEPENDS "${FIELDMAP_GET_BEHAVIOR_BY_METATILE_ID_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_GET_BEHAVIOR_BY_METATILE_ID_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_SAVE_MAP_VIEW fieldmap_save_map_view NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_SAVE_MAP_VIEW
+    SYMBOL_SIZES "save_serialize_map=116")
+add_custom_target(fieldmap_save_map_view_candidate
+    DEPENDS "${FIELDMAP_SAVE_MAP_VIEW_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_SAVE_MAP_VIEW_C_OBJECT}")
