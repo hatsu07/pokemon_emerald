@@ -7328,3 +7328,11 @@ add_agbcc_module(FIELDMAP_MAP_GRID_GET_METATILE_BEHAVIOR_AT fieldmap_map_grid_ge
 add_custom_target(fieldmap_map_grid_get_metatile_behavior_at_candidate
     DEPENDS "${FIELDMAP_MAP_GRID_GET_METATILE_BEHAVIOR_AT_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_MAP_GRID_GET_METATILE_BEHAVIOR_AT_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_MAP_GRID_GET_METATILE_LAYER_TYPE_AT fieldmap_map_grid_get_metatile_layer_type_at NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_MAP_GRID_GET_METATILE_LAYER_TYPE_AT
+    SYMBOL_SIZES "MapGridGetMetatileLayerTypeAt=28")
+add_custom_target(fieldmap_map_grid_get_metatile_layer_type_at_candidate
+    DEPENDS "${FIELDMAP_MAP_GRID_GET_METATILE_LAYER_TYPE_AT_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_MAP_GRID_GET_METATILE_LAYER_TYPE_AT_C_OBJECT}")
