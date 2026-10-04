@@ -94,6 +94,66 @@ void Task_ComputerScreenOpenEffect(u8 taskId)
 }
 #endif
 
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_TASK_COMPUTER_SCREEN_CLOSE_EFFECT)
+void Task_ComputerScreenCloseEffect(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    switch (task->data[0])
+    {
+    case 0:
+        gPlttBufferFaded[0] = 0;
+        break;
+    case 1:
+        task->data[3] = 0;
+        task->data[4] = 240;
+        task->data[5] = 0;
+        task->data[6] = 160;
+        SetGpuRegBits(0, 0x2000);
+        SetGpuReg(0x40, (task->data[3] << 8) | task->data[4]);
+        SetGpuReg(0x44, (task->data[5] << 8) | task->data[6]);
+        SetGpuReg(0x48, 0x3F);
+        SetGpuReg(0x4A, 0);
+        break;
+    case 2:
+        task->data[5] += task->data[2];
+        task->data[6] -= task->data[2];
+        if (task->data[5] > 79 || task->data[6] <= 81)
+        {
+            task->data[5] = 80;
+            task->data[6] = 81;
+            SetGpuReg(0x50, 0xBF);
+            SetGpuReg(0x54, 16);
+        }
+        SetGpuReg(0x44, (task->data[5] << 8) | task->data[6]);
+        if (task->data[5] != 80)
+            return;
+        break;
+    case 3:
+        task->data[3] += task->data[1];
+        task->data[4] -= task->data[1];
+        if (task->data[3] > 119 || task->data[4] <= 120)
+        {
+            task->data[3] = 120;
+            task->data[4] = 120;
+            BlendPalettes(0xFFFFFFFF, 16, 0);
+            gPlttBufferFaded[0] = 0;
+        }
+        SetGpuReg(0x40, (task->data[3] << 8) | task->data[4]);
+        if (task->data[3] != 120)
+            return;
+        break;
+    default:
+        ClearGpuRegBits(0, 0x2000);
+        SetGpuReg(0x54, 0);
+        SetGpuReg(0x50, 0);
+        DestroyTask(taskId);
+        return;
+    }
+    task->data[0]++;
+}
+#endif
+
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_CREATE_COMPUTER_SCREEN_EFFECT_TASK)
 void CreateComputerScreenEffectTask(TaskFunc taskFunc, u16 increment, u16 unused, u8 priority)
 {
