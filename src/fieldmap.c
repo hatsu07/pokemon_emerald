@@ -37,6 +37,12 @@ struct FieldmapMapConnectionFlags
     u8 east:1;
 };
 
+struct FieldmapDirectionVector
+{
+    s32 x;
+    s32 y;
+};
+
 struct FieldmapSaveBlock1
 {
     s16 x;
@@ -48,6 +54,7 @@ struct FieldmapSaveBlock1
 extern struct FieldmapBackupMapLayout gFieldmapBackupMapLayout __asm__("sRuntimeWork19");
 extern struct FieldmapMapHeader gFieldmapMapHeader __asm__("gMapHeader");
 extern struct FieldmapMapConnectionFlags gFieldmapMapConnectionFlags __asm__("sMapConnectionFlags");
+extern struct FieldmapDirectionVector gFieldmapDirectionToVectors[] __asm__("gDirectionToVectors");
 extern struct FieldmapSaveBlock1 *gFieldmapSaveBlock1 __asm__("gSaveBlock1Ptr");
 extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
 
@@ -110,6 +117,23 @@ int GetMapBorderIdAt(int x, int y)
     {
         return 0;
     }
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_CAN_CAMERA_MOVE_IN_DIRECTION)
+int GetMapBorderIdAt(int x, int y);
+
+u32 CanCameraMoveInDirection(int direction)
+{
+    int x, y;
+
+    x = gFieldmapSaveBlock1->x + 7 + gFieldmapDirectionToVectors[direction].x;
+    y = gFieldmapSaveBlock1->y + 7 + gFieldmapDirectionToVectors[direction].y;
+
+    if (GetMapBorderIdAt(x, y) == -1)
+        return FALSE;
+
+    return TRUE;
 }
 #endif
 

@@ -7408,3 +7408,11 @@ add_agbcc_module(FIELDMAP_GET_POST_CAMERA_MOVE_MAP_BORDER_ID fieldmap_get_post_c
 add_custom_target(fieldmap_get_post_camera_move_map_border_id_candidate
     DEPENDS "${FIELDMAP_GET_POST_CAMERA_MOVE_MAP_BORDER_ID_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_GET_POST_CAMERA_MOVE_MAP_BORDER_ID_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_CAN_CAMERA_MOVE_IN_DIRECTION fieldmap_can_camera_move_in_direction NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_CAN_CAMERA_MOVE_IN_DIRECTION
+    SYMBOL_SIZES "CanCameraMoveInDirection=72")
+add_custom_target(fieldmap_can_camera_move_in_direction_candidate
+    DEPENDS "${FIELDMAP_CAN_CAMERA_MOVE_IN_DIRECTION_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_CAN_CAMERA_MOVE_IN_DIRECTION_C_OBJECT}")
