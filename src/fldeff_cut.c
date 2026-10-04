@@ -143,6 +143,18 @@ bool8 FldEff_CutGrass(void)
 }
 #endif
 
+#if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_START_CUT_TREE_FIELD_EFFECT)
+void PlaySE(u16 songNum);
+void EnableBothScriptContexts(void);
+
+void StartCutTreeFieldEffect(void)
+{
+    PlaySE(0x80);
+    FieldEffectActiveListRemove(2);
+    EnableBothScriptContexts();
+}
+#endif
+
 #if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_LONG_GRASS)
 s32 MapGridGetMetatileIdAt(s32 x, s32 y);
 u8 MapGridGetMetatileBehaviorAt(s32 x, s32 y);

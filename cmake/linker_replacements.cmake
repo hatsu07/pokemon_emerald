@@ -2314,7 +2314,7 @@ if(_BATCH4792_FLDEFF_CUT_POS EQUAL -1)
 endif()
 string(REPLACE
     "${ASM_BUILD_DIR}/fldeff_cut.o(.text);"
-    "${ASM_BUILD_DIR}/fldeff_cut.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_field_callback_cut_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_fldeff_use_cut_on_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_field_callback_cut_tree.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_fldeff_use_cut_on_tree.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_start_cut_grass_field_effect.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_fldeff_cut_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_long_grass.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_cut.o(.text.fldeff_cut_suffix);"
+    "${ASM_BUILD_DIR}/fldeff_cut.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_field_callback_cut_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_fldeff_use_cut_on_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_field_callback_cut_tree.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_fldeff_use_cut_on_tree.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_start_cut_grass_field_effect.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_fldeff_cut_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_long_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_start_cut_tree_field_effect.o(.text);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH4792_FLDEFF_CUT_LONG_GRASS_REPLACEMENT

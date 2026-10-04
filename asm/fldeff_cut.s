@@ -416,16 +416,3 @@ _080D32EC: .4byte FieldCallback_CutGrass
 	.section .text.fldeff_cut_after_start_cut_grass_field_effect, "ax", %progbits
 
 	.section .text.fldeff_cut_suffix, "ax", %progbits
-
-	thumb_func_start StartCutTreeFieldEffect
-StartCutTreeFieldEffect:
-	push {lr}
-	movs r0, #0x80
-	bl PlaySE
-	movs r0, #2
-	bl FieldEffectActiveListRemove
-	bl EnableBothScriptContexts
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end StartCutTreeFieldEffect
