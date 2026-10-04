@@ -70,6 +70,28 @@ struct FieldmapCamera
     s32 y;
 };
 
+struct FieldmapTilesetGraphics
+{
+    u8 isCompressed;
+    u8 isSecondary;
+    u8 padding[2];
+    const u32 *tiles;
+    const u16 (*palettes)[16];
+    const u16 *metatiles;
+    const u16 *metatileAttributes;
+    void (*callback)(void);
+};
+
+struct FieldmapTilesetGraphicsGraphicsMapLayout
+{
+    s32 width;
+    s32 height;
+    const u16 *border;
+    const u16 *map;
+    const struct FieldmapTilesetGraphics *primaryTileset;
+    const struct FieldmapTilesetGraphics *secondaryTileset;
+};
+
 struct FieldmapSaveBlock1
 {
     s16 x;
@@ -86,6 +108,22 @@ extern struct FieldmapSaveBlock1 *gFieldmapSaveBlock1 __asm__("gSaveBlock1Ptr");
 extern struct FieldmapCamera gFieldmapCamera __asm__("gCamera");
 extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
 bool8 IsLargeBreakableDecoration(u16 metatileId, u8 yMode);
+u16 LoadBgTiles(u8 bg, const void *src, u16 size, u16 destOffset);
+void *decompress_and_copy_tile_data_to_vram(u8 bg, const void *src, u32 size, u16 offset, u8 mode);
+void DecompressAndLoadBgGfxUsingHeap(u8 bg, const void *src, u32 size, u16 offset, u8 mode);
+void LoadPalette(const void *src, u16 offset, u16 size);
+void LoadCompressedPalette(const void *src, u16 offset, u16 size);
+
+void copy_tileset_patterns_to_vram(const struct FieldmapTilesetGraphics *tileset, u16 numTiles, u16 offset);
+void copy_tileset_patterns_to_vram2(const struct FieldmapTilesetGraphics *tileset, u16 numTiles, u16 offset);
+void ApplyGlobalTintToPaletteEntries(u16 offset, u16 size);
+void ApplyGlobalTintToPaletteSlot(u8 slot, u8 count);
+void apply_map_tileset_palette(const struct FieldmapTilesetGraphics *tileset, u16 destOffset, u16 size);
+void copy_map_tileset1_to_vram(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout);
+void copy_map_tileset2_to_vram(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout);
+void copy_map_tileset2_to_vram_2(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout);
+void apply_map_tileset1_palette(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout);
+void apply_map_tileset2_palette(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout);
 
 #define FIELDMAP_METATILE_ID_UNDEFINED 0x3FF
 #define FIELDMAP_METATILE_COLLISION_MASK 0xC00
@@ -442,6 +480,129 @@ bool8 SkipCopyingMetatileFromSavedMap(u16 *mapBlock, u16 mapWidth, u8 yMode)
     if (IsLargeBreakableDecoration(*mapBlock & FIELDMAP_METATILE_ID_UNDEFINED, yMode) == TRUE)
         return TRUE;
     return FALSE;
+}
+#endif
+
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_COPY_TILESET_PATTERNS_TO_VRAM)
+void copy_tileset_patterns_to_vram(const struct FieldmapTilesetGraphics *tileset, u16 numTiles, u16 offset)
+{
+    if (tileset)
+    {
+        if (!tileset->isCompressed)
+            LoadBgTiles(2, tileset->tiles, numTiles * 32, offset);
+        else
+            decompress_and_copy_tile_data_to_vram(2, tileset->tiles, numTiles * 32, offset, 0);
+    }
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_COPY_TILESET_PATTERNS_TO_VRAM2)
+void copy_tileset_patterns_to_vram2(const struct FieldmapTilesetGraphics *tileset, u16 numTiles, u16 offset)
+{
+    if (tileset)
+    {
+        if (!tileset->isCompressed)
+            LoadBgTiles(2, tileset->tiles, numTiles * 32, offset);
+        else
+            DecompressAndLoadBgGfxUsingHeap(2, tileset->tiles, numTiles * 32, offset, 0);
+    }
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_APPLY_GLOBAL_TINT_TO_PALETTE_ENTRIES)
+void ApplyGlobalTintToPaletteEntries(u16 offset, u16 size)
+{
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_APPLY_GLOBAL_TINT_TO_PALETTE_SLOT)
+void ApplyGlobalTintToPaletteSlot(u8 slot, u8 count)
+{
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_APPLY_MAP_TILESET_PALETTE)
+void apply_map_tileset_palette(const struct FieldmapTilesetGraphics *tileset, u16 destOffset, u16 size)
+{
+    u16 black = 0;
+
+    if (tileset)
+    {
+        if (tileset->isSecondary == FALSE)
+        {
+            LoadPalette(&black, destOffset, 2);
+            LoadPalette(tileset->palettes[0] + 1, destOffset + 1, size - 2);
+            ApplyGlobalTintToPaletteEntries(destOffset + 1, (size - 2) >> 1);
+        }
+        else if (tileset->isSecondary == TRUE)
+        {
+            LoadPalette(tileset->palettes[6], destOffset, size);
+            ApplyGlobalTintToPaletteEntries(destOffset, size >> 1);
+        }
+        else
+        {
+            LoadCompressedPalette((const u32 *)tileset->palettes, destOffset, size);
+            ApplyGlobalTintToPaletteEntries(destOffset, size >> 1);
+        }
+    }
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_COPY_MAP_TILESET1_TO_VRAM)
+void copy_map_tileset1_to_vram(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+{
+    copy_tileset_patterns_to_vram(mapLayout->primaryTileset, 0x200, 0);
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_COPY_MAP_TILESET2_TO_VRAM)
+void copy_map_tileset2_to_vram(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+{
+    copy_tileset_patterns_to_vram(mapLayout->secondaryTileset, 0x200, 0x200);
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_COPY_MAP_TILESET2_TO_VRAM_2)
+void copy_map_tileset2_to_vram_2(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+{
+    copy_tileset_patterns_to_vram2(mapLayout->secondaryTileset, 0x200, 0x200);
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_APPLY_MAP_TILESET1_PALETTE)
+void apply_map_tileset1_palette(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+{
+    apply_map_tileset_palette(mapLayout->primaryTileset, 0, 0xC0);
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_APPLY_MAP_TILESET2_PALETTE)
+void apply_map_tileset2_palette(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+{
+    apply_map_tileset_palette(mapLayout->secondaryTileset, 0x60, 0xE0);
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_COPY_MAP_TILESET1_TILESET2_TO_VRAM)
+void copy_map_tileset1_tileset2_to_vram(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+{
+    if (mapLayout)
+    {
+        copy_tileset_patterns_to_vram2(mapLayout->primaryTileset, 0x200, 0);
+        copy_tileset_patterns_to_vram2(mapLayout->secondaryTileset, 0x200, 0x200);
+    }
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_APPLY_MAP_TILESET1_TILESET2_PALETTE)
+void apply_map_tileset1_tileset2_palette(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+{
+    if (mapLayout)
+    {
+        apply_map_tileset1_palette(mapLayout);
+        apply_map_tileset2_palette(mapLayout);
+    }
 }
 #endif
 

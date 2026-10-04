@@ -2203,6 +2203,7 @@ _08088592:
 
 .ifndef FIELDMAP_STOP_AFTER_SKIP_COPYING_METATILE_FROM_SAVED_MAP
 
+.ifndef FIELDMAP_SKIP_COPY_TILESET_PATTERNS_TO_VRAM
 	thumb_func_start copy_tileset_patterns_to_vram
 copy_tileset_patterns_to_vram:
 	push {r4, r5, r6, r7, lr}
@@ -2240,7 +2241,9 @@ _080885D4:
 	pop {r0}
 	bx r0
 	thumb_func_end copy_tileset_patterns_to_vram
+.endif
 
+.ifndef FIELDMAP_SKIP_COPY_TILESET_PATTERNS_TO_VRAM2
 	thumb_func_start copy_tileset_patterns_to_vram2
 copy_tileset_patterns_to_vram2:
 	push {r4, r5, r6, r7, lr}
@@ -2278,19 +2281,25 @@ _08088618:
 	pop {r0}
 	bx r0
 	thumb_func_end copy_tileset_patterns_to_vram2
+.endif
 
+.ifndef FIELDMAP_SKIP_APPLY_GLOBAL_TINT_TO_PALETTE_ENTRIES
 	thumb_func_start ApplyGlobalTintToPaletteEntries
 ApplyGlobalTintToPaletteEntries:
 	bx lr
 	.align 2, 0
 	thumb_func_end ApplyGlobalTintToPaletteEntries
+.endif
 
+.ifndef FIELDMAP_SKIP_APPLY_GLOBAL_TINT_TO_PALETTE_SLOT
 	thumb_func_start ApplyGlobalTintToPaletteSlot
 ApplyGlobalTintToPaletteSlot:
 	bx lr
 	.align 2, 0
 	thumb_func_end ApplyGlobalTintToPaletteSlot
+.endif
 
+.ifndef FIELDMAP_SKIP_APPLY_MAP_TILESET_PALETTE
 	thumb_func_start apply_map_tileset_palette
 apply_map_tileset_palette:
 	push {r4, r5, r6, r7, lr}
@@ -2360,7 +2369,9 @@ _080886A6:
 	bx r0
 	.align 2, 0
 	thumb_func_end apply_map_tileset_palette
+.endif
 
+.ifndef FIELDMAP_SKIP_COPY_MAP_TILESET1_TO_VRAM
 	thumb_func_start copy_map_tileset1_to_vram
 copy_map_tileset1_to_vram:
 	push {lr}
@@ -2373,7 +2384,9 @@ copy_map_tileset1_to_vram:
 	bx r0
 	.align 2, 0
 	thumb_func_end copy_map_tileset1_to_vram
+.endif
 
+.ifndef FIELDMAP_SKIP_COPY_MAP_TILESET2_TO_VRAM
 	thumb_func_start copy_map_tileset2_to_vram
 copy_map_tileset2_to_vram:
 	push {lr}
@@ -2386,7 +2399,9 @@ copy_map_tileset2_to_vram:
 	bx r0
 	.align 2, 0
 	thumb_func_end copy_map_tileset2_to_vram
+.endif
 
+.ifndef FIELDMAP_SKIP_COPY_MAP_TILESET2_TO_VRAM_2
 	thumb_func_start copy_map_tileset2_to_vram_2
 copy_map_tileset2_to_vram_2:
 	push {lr}
@@ -2399,7 +2414,9 @@ copy_map_tileset2_to_vram_2:
 	bx r0
 	.align 2, 0
 	thumb_func_end copy_map_tileset2_to_vram_2
+.endif
 
+.ifndef FIELDMAP_SKIP_APPLY_MAP_TILESET1_PALETTE
 	thumb_func_start apply_map_tileset1_palette
 apply_map_tileset1_palette:
 	push {lr}
@@ -2410,7 +2427,9 @@ apply_map_tileset1_palette:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_palette
+.endif
 
+.ifndef FIELDMAP_SKIP_APPLY_MAP_TILESET2_PALETTE
 	thumb_func_start apply_map_tileset2_palette
 apply_map_tileset2_palette:
 	push {lr}
@@ -2421,7 +2440,9 @@ apply_map_tileset2_palette:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset2_palette
+.endif
 
+.ifndef FIELDMAP_SKIP_COPY_MAP_TILESET1_TILESET2_TO_VRAM
 	thumb_func_start copy_map_tileset1_tileset2_to_vram
 copy_map_tileset1_tileset2_to_vram:
 	push {r4, r5, lr}
@@ -2444,7 +2465,9 @@ _08088730:
 	bx r0
 	.align 2, 0
 	thumb_func_end copy_map_tileset1_tileset2_to_vram
+.endif
 
+.ifndef FIELDMAP_SKIP_APPLY_MAP_TILESET1_TILESET2_PALETTE
 	thumb_func_start apply_map_tileset1_tileset2_palette
 apply_map_tileset1_tileset2_palette:
 	push {r4, lr}
@@ -2459,6 +2482,10 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_APPLY_MAP_TILESET1_TILESET2_PALETTE
+.endif
 .endif
 .endif
 .endif

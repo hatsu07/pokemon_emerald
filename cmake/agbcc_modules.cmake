@@ -7528,3 +7528,99 @@ add_agbcc_module(FIELDMAP_SKIP_COPYING_METATILE_FROM_SAVED_MAP fieldmap_skip_cop
 add_custom_target(fieldmap_skip_copying_metatile_from_saved_map_candidate
     DEPENDS "${FIELDMAP_SKIP_COPYING_METATILE_FROM_SAVED_MAP_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_SKIP_COPYING_METATILE_FROM_SAVED_MAP_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_COPY_TILESET_PATTERNS_TO_VRAM fieldmap_copy_tileset_patterns_to_vram NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_COPY_TILESET_PATTERNS_TO_VRAM
+    SYMBOL_SIZES "copy_tileset_patterns_to_vram=68")
+add_custom_target(fieldmap_copy_tileset_patterns_to_vram_candidate
+    DEPENDS "${FIELDMAP_COPY_TILESET_PATTERNS_TO_VRAM_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_COPY_TILESET_PATTERNS_TO_VRAM_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_COPY_TILESET_PATTERNS_TO_VRAM2 fieldmap_copy_tileset_patterns_to_vram2 NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_COPY_TILESET_PATTERNS_TO_VRAM2
+    SYMBOL_SIZES "copy_tileset_patterns_to_vram2=68")
+add_custom_target(fieldmap_copy_tileset_patterns_to_vram2_candidate
+    DEPENDS "${FIELDMAP_COPY_TILESET_PATTERNS_TO_VRAM2_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_COPY_TILESET_PATTERNS_TO_VRAM2_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_APPLY_GLOBAL_TINT_TO_PALETTE_ENTRIES fieldmap_apply_global_tint_to_palette_entries NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_APPLY_GLOBAL_TINT_TO_PALETTE_ENTRIES
+    SYMBOL_SIZES "ApplyGlobalTintToPaletteEntries=4")
+add_custom_target(fieldmap_apply_global_tint_to_palette_entries_candidate
+    DEPENDS "${FIELDMAP_APPLY_GLOBAL_TINT_TO_PALETTE_ENTRIES_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_APPLY_GLOBAL_TINT_TO_PALETTE_ENTRIES_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_APPLY_GLOBAL_TINT_TO_PALETTE_SLOT fieldmap_apply_global_tint_to_palette_slot NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_APPLY_GLOBAL_TINT_TO_PALETTE_SLOT
+    SYMBOL_SIZES "ApplyGlobalTintToPaletteSlot=4")
+add_custom_target(fieldmap_apply_global_tint_to_palette_slot_candidate
+    DEPENDS "${FIELDMAP_APPLY_GLOBAL_TINT_TO_PALETTE_SLOT_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_APPLY_GLOBAL_TINT_TO_PALETTE_SLOT_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_APPLY_MAP_TILESET_PALETTE fieldmap_apply_map_tileset_palette NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_APPLY_MAP_TILESET_PALETTE
+    SYMBOL_SIZES "apply_map_tileset_palette=140")
+add_custom_target(fieldmap_apply_map_tileset_palette_candidate
+    DEPENDS "${FIELDMAP_APPLY_MAP_TILESET_PALETTE_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_APPLY_MAP_TILESET_PALETTE_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_COPY_MAP_TILESET1_TO_VRAM fieldmap_copy_map_tileset1_to_vram NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_COPY_MAP_TILESET1_TO_VRAM
+    SYMBOL_SIZES "copy_map_tileset1_to_vram=20")
+add_custom_target(fieldmap_copy_map_tileset1_to_vram_candidate
+    DEPENDS "${FIELDMAP_COPY_MAP_TILESET1_TO_VRAM_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_COPY_MAP_TILESET1_TO_VRAM_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_COPY_MAP_TILESET2_TO_VRAM fieldmap_copy_map_tileset2_to_vram NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_COPY_MAP_TILESET2_TO_VRAM
+    SYMBOL_SIZES "copy_map_tileset2_to_vram=20")
+add_custom_target(fieldmap_copy_map_tileset2_to_vram_candidate
+    DEPENDS "${FIELDMAP_COPY_MAP_TILESET2_TO_VRAM_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_COPY_MAP_TILESET2_TO_VRAM_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_COPY_MAP_TILESET2_TO_VRAM_2 fieldmap_copy_map_tileset2_to_vram_2 NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_COPY_MAP_TILESET2_TO_VRAM_2
+    SYMBOL_SIZES "copy_map_tileset2_to_vram_2=20")
+add_custom_target(fieldmap_copy_map_tileset2_to_vram_2_candidate
+    DEPENDS "${FIELDMAP_COPY_MAP_TILESET2_TO_VRAM_2_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_COPY_MAP_TILESET2_TO_VRAM_2_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_APPLY_MAP_TILESET1_PALETTE fieldmap_apply_map_tileset1_palette NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_APPLY_MAP_TILESET1_PALETTE
+    SYMBOL_SIZES "apply_map_tileset1_palette=16")
+add_custom_target(fieldmap_apply_map_tileset1_palette_candidate
+    DEPENDS "${FIELDMAP_APPLY_MAP_TILESET1_PALETTE_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_APPLY_MAP_TILESET1_PALETTE_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_APPLY_MAP_TILESET2_PALETTE fieldmap_apply_map_tileset2_palette NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_APPLY_MAP_TILESET2_PALETTE
+    SYMBOL_SIZES "apply_map_tileset2_palette=16")
+add_custom_target(fieldmap_apply_map_tileset2_palette_candidate
+    DEPENDS "${FIELDMAP_APPLY_MAP_TILESET2_PALETTE_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_APPLY_MAP_TILESET2_PALETTE_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_COPY_MAP_TILESET1_TILESET2_TO_VRAM fieldmap_copy_map_tileset1_tileset2_to_vram NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_COPY_MAP_TILESET1_TILESET2_TO_VRAM
+    SYMBOL_SIZES "copy_map_tileset1_tileset2_to_vram=40")
+add_custom_target(fieldmap_copy_map_tileset1_tileset2_to_vram_candidate
+    DEPENDS "${FIELDMAP_COPY_MAP_TILESET1_TILESET2_TO_VRAM_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_COPY_MAP_TILESET1_TILESET2_TO_VRAM_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_APPLY_MAP_TILESET1_TILESET2_PALETTE fieldmap_apply_map_tileset1_tileset2_palette NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_APPLY_MAP_TILESET1_TILESET2_PALETTE
+    SYMBOL_SIZES "apply_map_tileset1_tileset2_palette=24")
+add_custom_target(fieldmap_apply_map_tileset1_tileset2_palette_candidate
+    DEPENDS "${FIELDMAP_APPLY_MAP_TILESET1_TILESET2_PALETTE_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_APPLY_MAP_TILESET1_TILESET2_PALETTE_C_OBJECT}")
