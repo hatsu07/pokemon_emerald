@@ -7304,6 +7304,46 @@ add_agbcc_module(POKEMON_STORAGE_ITEM_INFO_HELPERS pokemon_storage_system_item_i
 list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_ITEM_INFO_HELPERS_C_OBJECT}")
 # END BATCH4721 POKEMON STORAGE ITEM INFO HELPERS
 
+add_agbcc_module(FIELDMAP_MAPCONNECTION_GET_MAPHEADER fieldmap_mapconnection_get_mapheader NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_MAPCONNECTION_GET_MAPHEADER
+    SYMBOL_SIZES "mapconnection_get_mapheader=16")
+add_custom_target(fieldmap_mapconnection_get_mapheader_candidate
+    DEPENDS "${FIELDMAP_MAPCONNECTION_GET_MAPHEADER_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_MAPCONNECTION_GET_MAPHEADER_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_INIT_MAP fieldmap_init_map NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_INIT_MAP
+    SYMBOL_SIZES "InitMap=32")
+add_custom_target(fieldmap_init_map_candidate
+    DEPENDS "${FIELDMAP_INIT_MAP_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_INIT_MAP_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_INIT_MAP_FROM_SAVED_GAME fieldmap_init_map_from_saved_game NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_INIT_MAP_FROM_SAVED_GAME
+    SYMBOL_SIZES "InitMapFromSavedGame=56")
+add_custom_target(fieldmap_init_map_from_saved_game_candidate
+    DEPENDS "${FIELDMAP_INIT_MAP_FROM_SAVED_GAME_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_INIT_MAP_FROM_SAVED_GAME_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_INIT_BATTLE_PYRAMID_MAP fieldmap_init_battle_pyramid_map NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_INIT_BATTLE_PYRAMID_MAP
+    SYMBOL_SIZES "InitBattlePyramidMap=56")
+add_custom_target(fieldmap_init_battle_pyramid_map_candidate
+    DEPENDS "${FIELDMAP_INIT_BATTLE_PYRAMID_MAP_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_INIT_BATTLE_PYRAMID_MAP_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_INIT_TRAINER_HILL_MAP fieldmap_init_trainer_hill_map NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_INIT_TRAINER_HILL_MAP
+    SYMBOL_SIZES "InitTrainerHillMap=48")
+add_custom_target(fieldmap_init_trainer_hill_map_candidate
+    DEPENDS "${FIELDMAP_INIT_TRAINER_HILL_MAP_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_INIT_TRAINER_HILL_MAP_C_OBJECT}")
+
 add_agbcc_module(FIELDMAP_INIT_MAP_LAYOUT_DATA fieldmap_init_map_layout_data NO_APPEND
     SOURCE fieldmap
     DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_INIT_MAP_LAYOUT_DATA

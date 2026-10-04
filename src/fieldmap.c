@@ -108,6 +108,29 @@ struct FieldmapFillBackupMapLayout
     u16 *map;
 };
 
+struct FieldmapPrefixMapLayout
+{
+    s32 width;
+    s32 height;
+    const u16 *border;
+    const u16 *map;
+};
+
+struct FieldmapPrefixMapHeader
+{
+    const struct FieldmapPrefixMapLayout *mapLayout;
+    const void *events;
+    const void *scripts;
+    const void *connections;
+};
+
+struct FieldmapPrefixBackupMapLayout
+{
+    s32 width;
+    s32 height;
+    u16 *map;
+};
+
 struct FieldmapTilesetGraphics
 {
     u8 isCompressed;
@@ -178,6 +201,23 @@ void FillEastConnection(const struct FieldmapFillMapHeader *mapHeader,
 #define FIELDMAP_FILL_UNDEFINED_WORD 0x03FF03FF
 #define FIELDMAP_FILL_CPU_FAST_CONTROL 0x01001400
 #define FIELDMAP_FILL_CPUSET_COUNT_MASK 0x001FFFFF
+
+extern struct FieldmapPrefixMapHeader gFieldmapPrefixMapHeader __asm__("gMapHeader");
+extern struct FieldmapPrefixBackupMapLayout gFieldmapPrefixBackupMapLayout __asm__("sRuntimeWork19");
+extern u16 gFieldmapPrefixBackupMapData[0x2800] __asm__("sBackupMapData");
+
+const struct FieldmapMapHeader *Overworld_GetMapHeaderByGroupAndId(u8 mapGroup, u8 mapNum);
+void InitMapLayoutData(const struct FieldmapFillMapHeader *mapHeader);
+void SetOccupiedSecretBaseEntranceMetatiles(const void *events);
+void RunOnLoadMapScript(void);
+void InitSecretBaseAppearance(u8 flag);
+void LoadSavedMapView(void);
+void UpdateTVScreensOnMap(s32 width, s32 height);
+void GenerateBattlePyramidFloorLayout(u16 *map, u8 setPlayerPosition);
+void GenerateTrainerHillFloorLayout(u16 *map);
+
+#define FIELDMAP_PREFIX_UNDEFINED_WORD 0x03FF03FF
+#define FIELDMAP_PREFIX_CPU_FAST_CONTROL 0x01001400
 u16 LoadBgTiles(u8 bg, const void *src, u16 size, u16 destOffset);
 void *decompress_and_copy_tile_data_to_vram(u8 bg, const void *src, u32 size, u16 offset, u8 mode);
 void DecompressAndLoadBgGfxUsingHeap(u8 bg, const void *src, u32 size, u16 offset, u8 mode);
@@ -815,6 +855,55 @@ u16 GetBehaviorByMetatileId(u16 metatile)
 }
 #endif
 
+
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MAPCONNECTION_GET_MAPHEADER)
+const struct FieldmapMapHeader *mapconnection_get_mapheader(const struct FieldmapMapConnection *connection)
+{
+    return Overworld_GetMapHeaderByGroupAndId(connection->mapGroup, connection->mapNum);
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_INIT_MAP)
+void InitMap(void)
+{
+    InitMapLayoutData((const struct FieldmapFillMapHeader *)&gFieldmapPrefixMapHeader);
+    SetOccupiedSecretBaseEntranceMetatiles(gFieldmapPrefixMapHeader.events);
+    RunOnLoadMapScript();
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_INIT_MAP_FROM_SAVED_GAME)
+void InitMapFromSavedGame(void)
+{
+    InitMapLayoutData((const struct FieldmapFillMapHeader *)&gFieldmapPrefixMapHeader);
+    InitSecretBaseAppearance(FALSE);
+    SetOccupiedSecretBaseEntranceMetatiles(gFieldmapPrefixMapHeader.events);
+    LoadSavedMapView();
+    RunOnLoadMapScript();
+    UpdateTVScreensOnMap(gFieldmapPrefixBackupMapLayout.width, gFieldmapPrefixBackupMapLayout.height);
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_INIT_BATTLE_PYRAMID_MAP)
+void InitBattlePyramidMap(u8 setPlayerPosition)
+{
+    u32 fillValue = FIELDMAP_PREFIX_UNDEFINED_WORD;
+
+    CpuFastSet(&fillValue, gFieldmapPrefixBackupMapData, FIELDMAP_PREFIX_CPU_FAST_CONTROL);
+    GenerateBattlePyramidFloorLayout(gFieldmapPrefixBackupMapData, setPlayerPosition);
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_INIT_TRAINER_HILL_MAP)
+void InitTrainerHillMap(void)
+{
+    u32 fillValue = FIELDMAP_PREFIX_UNDEFINED_WORD;
+
+    CpuFastSet(&fillValue, gFieldmapPrefixBackupMapData, FIELDMAP_PREFIX_CPU_FAST_CONTROL);
+    GenerateTrainerHillFloorLayout(gFieldmapPrefixBackupMapData);
+}
+#endif
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_INIT_MAP_LAYOUT_DATA)
 void InitMapLayoutData(const struct FieldmapFillMapHeader *mapHeader)
