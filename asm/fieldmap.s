@@ -686,6 +686,7 @@ _08087B82:
 
 .ifndef FIELDMAP_STOP_AFTER_MAP_GRID_IS_IMPASSABLE_AT
 
+.ifndef FIELDMAP_SKIP_MAP_GRID_GET_METATILE_ID_AT
 	thumb_func_start MapGridGetMetatileIdAt
 MapGridGetMetatileIdAt:
 	push {r4, r5, r6, lr}
@@ -767,6 +768,9 @@ _08087C14:
 	.align 2, 0
 _08087C1C: .4byte gMapHeader
 	thumb_func_end MapGridGetMetatileIdAt
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_MAP_GRID_GET_METATILE_ID_AT
 
 	thumb_func_start MapGridGetMetatileBehaviorAt
 MapGridGetMetatileBehaviorAt:
@@ -2365,6 +2369,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif

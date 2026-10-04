@@ -66,3 +66,15 @@ u8 MapGridIsImpassableAt(s32 x, s32 y)
     return (block & FIELDMAP_METATILE_COLLISION_MASK) >> 10;
 }
 #endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MAP_GRID_GET_METATILE_ID_AT)
+u32 MapGridGetMetatileIdAt(s32 x, s32 y)
+{
+    u16 block = FieldmapMapGridGetTileAt(x, y);
+
+    if (block == FIELDMAP_METATILE_ID_UNDEFINED)
+        return FieldmapMapGridGetBorderTileAt(x, y) & FIELDMAP_METATILE_ID_UNDEFINED;
+
+    return block & FIELDMAP_METATILE_ID_UNDEFINED;
+}
+#endif
