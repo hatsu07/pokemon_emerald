@@ -409,22 +409,7 @@ _080D32EC: .4byte FieldCallback_CutGrass
 
 	.section .text.fldeff_cut_after_fldeff_use_cut_on_grass, "ax", %progbits
 
-	thumb_func_start FieldCallback_CutTree
-FieldCallback_CutTree:
-	push {lr}
-	bl GetCursorSelectionMonId
-	ldr r1, _080D3354
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	str r0, [r1]
-	ldr r0, _080D3358
-	bl ScriptContext1_SetupScript
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080D3354: .4byte gFieldEffectArguments
-_080D3358: .4byte EventScript_UseCut
-	thumb_func_end FieldCallback_CutTree
+	.section .text.fldeff_cut_after_field_callback_cut_tree, "ax", %progbits
 
 	thumb_func_start FldEff_UseCutOnTree
 FldEff_UseCutOnTree:

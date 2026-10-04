@@ -34,6 +34,16 @@ bool8 FldEff_UseCutOnGrass(void)
 }
 #endif
 
+#if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_FIELD_CALLBACK_CUT_TREE)
+extern const u8 EventScript_UseCut[];
+
+void FieldCallback_CutTree(void)
+{
+    gFieldEffectArguments[0] = GetCursorSelectionMonId();
+    ScriptContext1_SetupScript(EventScript_UseCut);
+}
+#endif
+
 #if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_LONG_GRASS)
 s32 MapGridGetMetatileIdAt(s32 x, s32 y);
 u8 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
