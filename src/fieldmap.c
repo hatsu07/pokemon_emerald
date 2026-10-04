@@ -24,9 +24,13 @@ struct FieldmapTileset
     u16 *metatileAttributes;
 };
 
+struct FieldmapMapConnections;
+
 struct FieldmapMapHeader
 {
     struct FieldmapMapLayout *mapLayout;
+    u8 padding[8];
+    struct FieldmapMapConnections *connections;
 };
 
 struct FieldmapMapConnectionFlags
@@ -50,6 +54,12 @@ struct FieldmapMapConnection
     s32 offset;
     u8 mapGroup;
     u8 mapNum;
+};
+
+struct FieldmapMapConnections
+{
+    s32 count;
+    const struct FieldmapMapConnection *connections;
 };
 
 struct FieldmapCamera
@@ -84,6 +94,9 @@ extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
 #define FIELDMAP_CONNECTION_NORTH 2
 #define FIELDMAP_CONNECTION_WEST  3
 #define FIELDMAP_CONNECTION_EAST  4
+#define FIELDMAP_CONNECTION_DIVE 5
+#define FIELDMAP_CONNECTION_EMERGE 6
+#define FIELDMAP_MAP_OFFSET 7
 
 #define FieldmapCoordsWithinMapGridBounds(x, y) \
     ((x) >= 0 && (x) < gFieldmapBackupMapLayout.width \
@@ -232,6 +245,138 @@ bool8 CameraMove(s32 x, s32 y)
     }
 
     return gFieldmapCamera.active;
+}
+#endif
+
+
+const struct FieldmapMapHeader *mapconnection_get_mapheader(const struct FieldmapMapConnection *connection);
+bool8 IsPosInIncomingConnectingMap(u8 direction, s32 x, s32 y, const struct FieldmapMapConnection *connection);
+bool8 IsCoordInIncomingConnectingMap(s32 coord, s32 srcMax, s32 destMax, s32 offset);
+s32 IsCoordInConnectingMap(s32 coord, s32 max);
+s32 IsPosInConnectingMap(const struct FieldmapMapConnection *connection, s32 x, s32 y);
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_GET_INCOMING_CONNECTION)
+const struct FieldmapMapConnection *GetIncomingConnection(u8 direction, s32 x, s32 y)
+{
+    s32 count;
+    s32 i;
+    const struct FieldmapMapConnection *connection;
+    const struct FieldmapMapConnections *connections = gFieldmapMapHeader.connections;
+
+    count = connections->count;
+    connection = connections->connections;
+    for (i = 0; i < count; i++, connection++)
+    {
+        if (connection->direction == direction && IsPosInIncomingConnectingMap(direction, x, y, connection) == TRUE)
+            return connection;
+    }
+    return NULL;
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_IS_POS_IN_INCOMING_CONNECTING_MAP)
+bool8 IsPosInIncomingConnectingMap(u8 direction, s32 x, s32 y, const struct FieldmapMapConnection *connection)
+{
+    const struct FieldmapMapHeader *mapHeader;
+
+    mapHeader = mapconnection_get_mapheader(connection);
+    switch (direction)
+    {
+    case FIELDMAP_CONNECTION_SOUTH:
+    case FIELDMAP_CONNECTION_NORTH:
+        return IsCoordInIncomingConnectingMap(x, gFieldmapMapHeader.mapLayout->width, mapHeader->mapLayout->width, connection->offset);
+    case FIELDMAP_CONNECTION_WEST:
+    case FIELDMAP_CONNECTION_EAST:
+        return IsCoordInIncomingConnectingMap(y, gFieldmapMapHeader.mapLayout->height, mapHeader->mapLayout->height, connection->offset);
+    }
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_IS_COORD_IN_INCOMING_CONNECTING_MAP)
+bool8 IsCoordInIncomingConnectingMap(s32 coord, s32 srcMax, s32 destMax, s32 offset)
+{
+    s32 min, max;
+
+    if (offset < 0)
+        min = 0;
+    else
+        min = offset;
+
+    if (destMax + offset < srcMax)
+        max = destMax + offset;
+    else
+        max = srcMax;
+
+    if (min <= coord && coord <= max)
+        return TRUE;
+
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_IS_COORD_IN_CONNECTING_MAP)
+s32 IsCoordInConnectingMap(s32 coord, s32 max)
+{
+    if (coord >= 0 && coord < max)
+        return TRUE;
+
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_IS_POS_IN_CONNECTING_MAP)
+s32 IsPosInConnectingMap(const struct FieldmapMapConnection *connection, s32 x, s32 y)
+{
+    const struct FieldmapMapHeader *mapHeader;
+
+    mapHeader = mapconnection_get_mapheader(connection);
+    switch (connection->direction)
+    {
+    case FIELDMAP_CONNECTION_SOUTH:
+    case FIELDMAP_CONNECTION_NORTH:
+        return IsCoordInConnectingMap(x - connection->offset, mapHeader->mapLayout->width);
+    case FIELDMAP_CONNECTION_WEST:
+    case FIELDMAP_CONNECTION_EAST:
+        return IsCoordInConnectingMap(y - connection->offset, mapHeader->mapLayout->height);
+    }
+    return FALSE;
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_GET_MAP_CONNECTION_AT_POS)
+const struct FieldmapMapConnection *GetMapConnectionAtPos(s16 x, s16 y)
+{
+    s32 count;
+    const struct FieldmapMapConnection *connection;
+    s32 i;
+    u8 direction;
+
+    if (!gFieldmapMapHeader.connections)
+        return NULL;
+
+    count = gFieldmapMapHeader.connections->count;
+    connection = gFieldmapMapHeader.connections->connections;
+    for (i = 0; i < count; i++, connection++)
+    {
+        direction = connection->direction;
+        if (direction == FIELDMAP_CONNECTION_DIVE || direction == FIELDMAP_CONNECTION_EMERGE)
+            continue;
+        else if (direction == FIELDMAP_CONNECTION_NORTH && y > FIELDMAP_MAP_OFFSET - 1)
+            continue;
+        else if (direction == FIELDMAP_CONNECTION_SOUTH
+                 && y < (s32)gFieldmapMapHeader.mapLayout->height + FIELDMAP_MAP_OFFSET)
+            continue;
+        else if (direction == FIELDMAP_CONNECTION_WEST && x > FIELDMAP_MAP_OFFSET - 1)
+            continue;
+        else if (direction == FIELDMAP_CONNECTION_EAST
+                 && x < (s32)gFieldmapMapHeader.mapLayout->width + FIELDMAP_MAP_OFFSET)
+            continue;
+
+        if (IsPosInConnectingMap(connection, x - FIELDMAP_MAP_OFFSET, y - FIELDMAP_MAP_OFFSET) == TRUE)
+            return connection;
+    }
+    return NULL;
 }
 #endif
 

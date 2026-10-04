@@ -7432,3 +7432,51 @@ add_agbcc_module(FIELDMAP_CAMERA_MOVE fieldmap_camera_move NO_APPEND
 add_custom_target(fieldmap_camera_move_candidate
     DEPENDS "${FIELDMAP_CAMERA_MOVE_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_CAMERA_MOVE_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_GET_INCOMING_CONNECTION fieldmap_get_incoming_connection NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_GET_INCOMING_CONNECTION
+    SYMBOL_SIZES "GetIncomingConnection=88")
+add_custom_target(fieldmap_get_incoming_connection_candidate
+    DEPENDS "${FIELDMAP_GET_INCOMING_CONNECTION_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_GET_INCOMING_CONNECTION_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_IS_POS_IN_INCOMING_CONNECTING_MAP fieldmap_is_pos_in_incoming_connecting_map NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_IS_POS_IN_INCOMING_CONNECTING_MAP
+    SYMBOL_SIZES "IsPosInIncomingConnectingMap=100")
+add_custom_target(fieldmap_is_pos_in_incoming_connecting_map_candidate
+    DEPENDS "${FIELDMAP_IS_POS_IN_INCOMING_CONNECTING_MAP_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_IS_POS_IN_INCOMING_CONNECTING_MAP_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_IS_COORD_IN_INCOMING_CONNECTING_MAP fieldmap_is_coord_in_incoming_connecting_map NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_IS_COORD_IN_INCOMING_CONNECTING_MAP
+    SYMBOL_SIZES "IsCoordInIncomingConnectingMap=44")
+add_custom_target(fieldmap_is_coord_in_incoming_connecting_map_candidate
+    DEPENDS "${FIELDMAP_IS_COORD_IN_INCOMING_CONNECTING_MAP_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_IS_COORD_IN_INCOMING_CONNECTING_MAP_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_IS_COORD_IN_CONNECTING_MAP fieldmap_is_coord_in_connecting_map NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_IS_COORD_IN_CONNECTING_MAP
+    SYMBOL_SIZES "IsCoordInConnectingMap=20")
+add_custom_target(fieldmap_is_coord_in_connecting_map_candidate
+    DEPENDS "${FIELDMAP_IS_COORD_IN_CONNECTING_MAP_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_IS_COORD_IN_CONNECTING_MAP_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_IS_POS_IN_CONNECTING_MAP fieldmap_is_pos_in_connecting_map NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_IS_POS_IN_CONNECTING_MAP
+    SYMBOL_SIZES "IsPosInConnectingMap=64")
+add_custom_target(fieldmap_is_pos_in_connecting_map_candidate
+    DEPENDS "${FIELDMAP_IS_POS_IN_CONNECTING_MAP_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_IS_POS_IN_CONNECTING_MAP_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_GET_MAP_CONNECTION_AT_POS fieldmap_get_map_connection_at_pos NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_GET_MAP_CONNECTION_AT_POS
+    SYMBOL_SIZES "GetMapConnectionAtPos=176")
+add_custom_target(fieldmap_get_map_connection_at_pos_candidate
+    DEPENDS "${FIELDMAP_GET_MAP_CONNECTION_AT_POS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_GET_MAP_CONNECTION_AT_POS_C_OBJECT}")

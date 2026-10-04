@@ -1735,6 +1735,7 @@ _080882B0: .4byte gCamera
 
 .ifndef FIELDMAP_STOP_AFTER_CAMERA_MOVE
 
+.ifndef FIELDMAP_SKIP_GET_INCOMING_CONNECTION
 	thumb_func_start GetIncomingConnection
 GetIncomingConnection:
 	push {r4, r5, r6, r7, lr}
@@ -1785,7 +1786,9 @@ _080882FE:
 	bx r1
 	.align 2, 0
 	thumb_func_end GetIncomingConnection
+.endif
 
+.ifndef FIELDMAP_SKIP_IS_POS_IN_INCOMING_CONNECTING_MAP
 	thumb_func_start IsPosInIncomingConnectingMap
 IsPosInIncomingConnectingMap:
 	push {r4, r5, r6, r7, lr}
@@ -1840,7 +1843,9 @@ _08088366:
 	pop {r1}
 	bx r1
 	thumb_func_end IsPosInIncomingConnectingMap
+.endif
 
+.ifndef FIELDMAP_SKIP_IS_COORD_IN_INCOMING_CONNECTING_MAP
 	thumb_func_start IsCoordInIncomingConnectingMap
 IsCoordInIncomingConnectingMap:
 	push {r4, lr}
@@ -1870,7 +1875,9 @@ _08088394:
 	bx r1
 	.align 2, 0
 	thumb_func_end IsCoordInIncomingConnectingMap
+.endif
 
+.ifndef FIELDMAP_SKIP_IS_COORD_IN_CONNECTING_MAP
 	thumb_func_start IsCoordInConnectingMap
 IsCoordInConnectingMap:
 	push {lr}
@@ -1886,7 +1893,9 @@ _080883AC:
 	pop {r1}
 	bx r1
 	thumb_func_end IsCoordInConnectingMap
+.endif
 
+.ifndef FIELDMAP_SKIP_IS_POS_IN_CONNECTING_MAP
 	thumb_func_start IsPosInConnectingMap
 IsPosInConnectingMap:
 	push {r4, r5, r6, lr}
@@ -1922,7 +1931,9 @@ _080883EA:
 	pop {r1}
 	bx r1
 	thumb_func_end IsPosInConnectingMap
+.endif
 
+.ifndef FIELDMAP_SKIP_GET_MAP_CONNECTION_AT_POS
 	thumb_func_start GetMapConnectionAtPos
 GetMapConnectionAtPos:
 	push {r4, r5, r6, r7, lr}
@@ -2022,6 +2033,9 @@ _08088490:
 	bx r1
 	.align 2, 0
 	thumb_func_end GetMapConnectionAtPos
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_GET_MAP_CONNECTION_AT_POS
 
 	thumb_func_start SetCameraFocusCoords
 SetCameraFocusCoords:
@@ -2429,6 +2443,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif
