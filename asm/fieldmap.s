@@ -889,6 +889,7 @@ _08087CD0: .4byte sRuntimeWork19
 
 .ifndef FIELDMAP_STOP_AFTER_MAP_GRID_SET_METATILE_ENTRY_AT
 
+.ifndef FIELDMAP_SKIP_GET_BEHAVIOR_BY_METATILE_ID
 	thumb_func_start GetBehaviorByMetatileId
 GetBehaviorByMetatileId:
 	push {lr}
@@ -933,6 +934,9 @@ _08087D1A:
 _08087D20: .4byte gMapHeader
 _08087D24: .4byte 0xFFFFFC00
 	thumb_func_end GetBehaviorByMetatileId
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_GET_BEHAVIOR_BY_METATILE_ID
 
 	thumb_func_start save_serialize_map
 save_serialize_map:
@@ -2385,6 +2389,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif

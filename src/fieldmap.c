@@ -12,6 +12,15 @@ struct FieldmapMapLayout
     u32 width;
     u32 height;
     u16 *border;
+    u16 *map;
+    struct FieldmapTileset *primaryTileset;
+    struct FieldmapTileset *secondaryTileset;
+};
+
+struct FieldmapTileset
+{
+    u8 padding[0x10];
+    u16 *metatileAttributes;
 };
 
 struct FieldmapMapHeader
@@ -42,6 +51,28 @@ extern struct FieldmapMapHeader gFieldmapMapHeader __asm__("gMapHeader");
     (FieldmapCoordsWithinMapGridBounds(x, y) \
      ? gFieldmapBackupMapLayout.map[(x) + gFieldmapBackupMapLayout.width * (y)] \
      : FieldmapMapGridGetBorderTileAt(x, y))
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_GET_BEHAVIOR_BY_METATILE_ID)
+u16 GetBehaviorByMetatileId(u16 metatile)
+{
+    u16 *attributes;
+
+    if (metatile < 0x200)
+    {
+        attributes = gFieldmapMapHeader.mapLayout->primaryTileset->metatileAttributes;
+        return attributes[metatile];
+    }
+    else if (metatile < 0x400)
+    {
+        attributes = gFieldmapMapHeader.mapLayout->secondaryTileset->metatileAttributes;
+        return attributes[metatile - 0x200];
+    }
+    else
+    {
+        return 0xFF;
+    }
+}
+#endif
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MAP_GRID_GET_Z_COORD_AT)
 u8 MapGridGetZCoordAt(s32 x, s32 y)

@@ -7352,3 +7352,11 @@ add_agbcc_module(FIELDMAP_MAP_GRID_SET_METATILE_ENTRY_AT fieldmap_map_grid_set_m
 add_custom_target(fieldmap_map_grid_set_metatile_entry_at_candidate
     DEPENDS "${FIELDMAP_MAP_GRID_SET_METATILE_ENTRY_AT_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_MAP_GRID_SET_METATILE_ENTRY_AT_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_GET_BEHAVIOR_BY_METATILE_ID fieldmap_get_behavior_by_metatile_id NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_GET_BEHAVIOR_BY_METATILE_ID
+    SYMBOL_SIZES "GetBehaviorByMetatileId=84")
+add_custom_target(fieldmap_get_behavior_by_metatile_id_candidate
+    DEPENDS "${FIELDMAP_GET_BEHAVIOR_BY_METATILE_ID_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_GET_BEHAVIOR_BY_METATILE_ID_C_OBJECT}")
