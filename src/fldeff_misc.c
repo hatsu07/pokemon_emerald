@@ -2,9 +2,19 @@
 #include "core/task.h"
 
 void Task_ComputerScreenOpenEffect(u8 taskId);
+void Task_ComputerScreenCloseEffect(u8 taskId);
 void CreateComputerScreenEffectTask(TaskFunc taskFunc, u16 increment, u16 unused, u8 priority);
 
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_COMPUTER_SCREEN_OPEN_EFFECT)
 void ComputerScreenOpenEffect(u16 increment, u16 unused, u8 priority)
 {
     CreateComputerScreenEffectTask(Task_ComputerScreenOpenEffect, increment, unused, priority);
 }
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_COMPUTER_SCREEN_CLOSE_EFFECT)
+void ComputerScreenCloseEffect(u16 increment, u16 unused, u8 priority)
+{
+    CreateComputerScreenEffectTask(Task_ComputerScreenCloseEffect, increment, unused, priority);
+}
+#endif

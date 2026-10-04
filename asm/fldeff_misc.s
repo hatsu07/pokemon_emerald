@@ -5,28 +5,7 @@
 
 	.section .text.fldeff_misc_after_computer_screen_open_effect, "ax", %progbits
 
-	thumb_func_start ComputerScreenCloseEffect
-ComputerScreenCloseEffect:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	adds r3, r2, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	ldr r0, _080FA488
-	adds r1, r4, #0
-	adds r2, r5, #0
-	bl CreateComputerScreenEffectTask
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080FA488: .4byte Task_ComputerScreenCloseEffect
-	thumb_func_end ComputerScreenCloseEffect
+	.section .text.fldeff_misc_after_computer_screen_close_effect, "ax", %progbits
 
 	thumb_func_start IsComputerScreenOpenEffectActive
 IsComputerScreenOpenEffectActive:
