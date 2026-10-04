@@ -1,7 +1,9 @@
 #include "core/global.h"
 #include "core/task.h"
 #include "field/fldeff_cut.h"
+#include "field/player_avatar_compat.h"
 #include "graphics/sprite_compat.h"
+#include "graphics/sprite_template_opaque.h"
 #include "script.h"
 #include "faraway_island.h"
 
@@ -64,6 +66,80 @@ void FieldCallback_CutTree(void)
 {
     gFieldEffectArguments[0] = GetCursorSelectionMonId();
     ScriptContext1_SetupScript(EventScript_UseCut);
+}
+#endif
+
+#if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_FLDEFF_CUT_GRASS)
+struct CutGrassSprite
+{
+    u16 oamY : 8;
+    u16 pad1 : 8;
+    u16 oamX : 9;
+    u16 pad3 : 7;
+    u8 pad4[0x2A];
+    s16 data[8];
+    u8 pad3E[6];
+};
+
+struct FieldMovePosition
+{
+    s16 x;
+    s16 y;
+};
+
+extern struct FieldMovePosition sFieldMovePosition;
+extern bool8 sFldeffCutWork4[25];
+extern u8 sFldeffCutWork2;
+extern u8 sFldeffCutWork3;
+extern u8 *sCutGrassSpriteArrayPtr;
+extern struct PlayerAvatar gPlayerAvatar;
+extern struct Sprite gSprites[];
+extern const struct SpriteTemplate sSpriteTemplate_CutGrass;
+
+void PlaySE(u16 songNum);
+void PlayerGetDestCoords(s16 *x, s16 *y);
+void SetCutGrassMetatile(s16 x, s16 y);
+void AllowObjectAtPosTriggerGroundEffects(s16 x, s16 y);
+void SetCutGrassMetatiles(s16 x, s16 y);
+void DrawWholeMapView(void);
+void *AllocZeroed(u32 size);
+u8 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 subpriority);
+
+bool8 FldEff_CutGrass(void)
+{
+    s16 x, y;
+    u8 i = 0;
+
+    PlaySE(0x80);
+    PlayerGetDestCoords(&sFieldMovePosition.x, &sFieldMovePosition.y);
+    for (i = 0; i < 25; i++)
+    {
+        if (sFldeffCutWork4[i] == TRUE)
+        {
+            s8 xAdd = (i % 5) - 2;
+            s8 yAdd = (i / 5) - 2;
+
+            x = xAdd + sFieldMovePosition.x;
+            y = yAdd + sFieldMovePosition.y;
+            SetCutGrassMetatile(x, y);
+            AllowObjectAtPosTriggerGroundEffects(x, y);
+        }
+    }
+
+    SetCutGrassMetatiles(sFieldMovePosition.x - sFldeffCutWork2,
+                         sFieldMovePosition.y - (1 + sFldeffCutWork3));
+    DrawWholeMapView();
+    sCutGrassSpriteArrayPtr = AllocZeroed(8);
+
+    for (i = 0; i < 8; i++)
+    {
+        sCutGrassSpriteArrayPtr[i] = CreateSprite(&sSpriteTemplate_CutGrass,
+            ((struct CutGrassSprite *)gSprites)[gPlayerAvatar.spriteId].oamX + 8,
+            ((struct CutGrassSprite *)gSprites)[gPlayerAvatar.spriteId].oamY + 20, 0);
+        ((struct CutGrassSprite *)gSprites)[sCutGrassSpriteArrayPtr[i]].data[2] = 32 * i;
+    }
+
+    return FALSE;
 }
 #endif
 
