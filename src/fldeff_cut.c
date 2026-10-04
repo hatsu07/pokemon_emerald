@@ -4,6 +4,20 @@
 #include "script.h"
 #include "faraway_island.h"
 
+u32 FieldEffectStart(u8 id);
+u8 GetCursorSelectionMonId(void);
+
+extern u32 gFieldEffectArguments[];
+
+#if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_FIELD_CALLBACK_CUT_GRASS)
+void FieldCallback_CutGrass(void)
+{
+    FieldEffectStart(1);
+    gFieldEffectArguments[0] = GetCursorSelectionMonId();
+}
+#endif
+
+#if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_LONG_GRASS)
 s32 MapGridGetMetatileIdAt(s32 x, s32 y);
 u8 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
 void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatileId);
@@ -342,3 +356,4 @@ void FixLongGrassMetatilesWindowBottom(s16 x, s16 y)
         }
     }
 }
+#endif

@@ -405,21 +405,7 @@ _080D32E8: .4byte gPostMenuFieldCallback
 _080D32EC: .4byte FieldCallback_CutGrass
 	thumb_func_end SetUpFieldMove_Cut
 
-	thumb_func_start FieldCallback_CutGrass
-FieldCallback_CutGrass:
-	push {lr}
-	movs r0, #1
-	bl FieldEffectStart
-	bl GetCursorSelectionMonId
-	ldr r1, _080D3308
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	str r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080D3308: .4byte gFieldEffectArguments
-	thumb_func_end FieldCallback_CutGrass
+	.section .text.fldeff_cut_after_field_callback_cut_grass, "ax", %progbits
 
 	thumb_func_start FldEff_UseCutOnGrass
 FldEff_UseCutOnGrass:
@@ -641,4 +627,3 @@ StartCutTreeFieldEffect:
 	bx r0
 	.align 2, 0
 	thumb_func_end StartCutTreeFieldEffect
-
