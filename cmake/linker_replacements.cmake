@@ -2297,7 +2297,7 @@ string(REPLACE
 # END BATCH4721 POKEMON STORAGE ITEM INFO HELPERS LINKER
 
 set(FIELDMAP_MAP_GRID_GET_Z_COORD_AT_TEXT_PLACEMENT
-    "${ASM_BUILD_DIR}/fieldmap.o(.text);\n        ${FIELDMAP_MAP_GRID_GET_Z_COORD_AT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/fieldmap_after_map_grid_get_z_coord_at.o(.text);")
+    "${ASM_BUILD_DIR}/fieldmap.o(.text);\n        ${FIELDMAP_MAP_GRID_GET_Z_COORD_AT_C_OBJECT}(.text);\n        ${FIELDMAP_MAP_GRID_IS_IMPASSABLE_AT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/fieldmap_after_map_grid_is_impassable_at.o(.text);")
 replace_linker_text_placement(
     fieldmap
     "${FIELDMAP_MAP_GRID_GET_Z_COORD_AT_TEXT_PLACEMENT}"

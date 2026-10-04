@@ -43,6 +43,7 @@ extern struct FieldmapMapHeader gFieldmapMapHeader __asm__("gMapHeader");
      ? gFieldmapBackupMapLayout.map[(x) + gFieldmapBackupMapLayout.width * (y)] \
      : FieldmapMapGridGetBorderTileAt(x, y))
 
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MAP_GRID_GET_Z_COORD_AT)
 u8 MapGridGetZCoordAt(s32 x, s32 y)
 {
     u16 block = FieldmapMapGridGetTileAt(x, y);
@@ -52,3 +53,16 @@ u8 MapGridGetZCoordAt(s32 x, s32 y)
 
     return block >> 12;
 }
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MAP_GRID_IS_IMPASSABLE_AT)
+u8 MapGridIsImpassableAt(s32 x, s32 y)
+{
+    u16 block = FieldmapMapGridGetTileAt(x, y);
+
+    if (block == FIELDMAP_METATILE_ID_UNDEFINED)
+        return TRUE;
+
+    return (block & FIELDMAP_METATILE_COLLISION_MASK) >> 10;
+}
+#endif

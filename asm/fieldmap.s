@@ -618,6 +618,7 @@ _08087B0E:
 
 .ifndef FIELDMAP_STOP_AFTER_MAP_GRID_GET_Z_COORD_AT
 
+.ifndef FIELDMAP_SKIP_MAP_GRID_IS_IMPASSABLE_AT
 	thumb_func_start MapGridIsImpassableAt
 MapGridIsImpassableAt:
 	push {r4, lr}
@@ -681,6 +682,9 @@ _08087B82:
 	pop {r1}
 	bx r1
 	thumb_func_end MapGridIsImpassableAt
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_MAP_GRID_IS_IMPASSABLE_AT
 
 	thumb_func_start MapGridGetMetatileIdAt
 MapGridGetMetatileIdAt:
@@ -2361,5 +2365,6 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
