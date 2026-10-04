@@ -11,6 +11,17 @@ u16 GetGpuReg(u8 regOffset);
 void BlendPalettes(u32 mask, u8 coeff, u16 color);
 extern u16 gPlttBufferFaded[];
 
+struct FldeffMiscMapHeader
+{
+    u8 filler[4];
+    const void *mapLayout;
+};
+
+extern s16 sFieldMovePosition[];
+extern struct FldeffMiscMapHeader gMapHeader;
+void SetCurSecretBaseIdFromPosition(s16 *position, const void *mapLayout);
+void TrySetCurSecretBaseIndex(void);
+
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_COMPUTER_SCREEN_OPEN_EFFECT)
 void ComputerScreenOpenEffect(u16 increment, u16 unused, u8 priority)
 {
@@ -91,6 +102,14 @@ void Task_ComputerScreenOpenEffect(u8 taskId)
         return;
     }
     task->data[0]++;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_SET_CURRENT_SECRET_BASE)
+void SetCurrentSecretBase(void)
+{
+    SetCurSecretBaseIdFromPosition(sFieldMovePosition, gMapHeader.mapLayout);
+    TrySetCurSecretBaseIndex();
 }
 #endif
 

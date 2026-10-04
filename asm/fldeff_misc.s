@@ -11,22 +11,7 @@
 
 	.section .text.fldeff_misc_after_is_computer_screen_close_effect_active, "ax", %progbits
 
-	.section .text.fldeff_misc_after_task_computer_screen_close_effect, "ax", %progbits
-
-	thumb_func_start SetCurrentSecretBase
-SetCurrentSecretBase:
-	push {lr}
-	ldr r0, _080FA7E0
-	ldr r1, _080FA7E4
-	ldr r1, [r1, #4]
-	bl SetCurSecretBaseIdFromPosition
-	bl TrySetCurSecretBaseIndex
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080FA7E0: .4byte sFieldMovePosition
-_080FA7E4: .4byte gMapHeader
-	thumb_func_end SetCurrentSecretBase
+	.section .text.fldeff_misc_after_set_current_secret_base, "ax", %progbits
 
 	thumb_func_start AdjustSecretPowerSpritePixelOffsets
 AdjustSecretPowerSpritePixelOffsets:
