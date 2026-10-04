@@ -7424,3 +7424,11 @@ add_agbcc_module(FIELDMAP_SET_POSITION_FROM_CONNECTION fieldmap_set_position_fro
 add_custom_target(fieldmap_set_position_from_connection_candidate
     DEPENDS "${FIELDMAP_SET_POSITION_FROM_CONNECTION_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_SET_POSITION_FROM_CONNECTION_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_CAMERA_MOVE fieldmap_camera_move NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_CAMERA_MOVE
+    SYMBOL_SIZES "CameraMove=212")
+add_custom_target(fieldmap_camera_move_candidate
+    DEPENDS "${FIELDMAP_CAMERA_MOVE_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_CAMERA_MOVE_C_OBJECT}")

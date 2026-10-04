@@ -1629,6 +1629,7 @@ _080881DC: .4byte gSaveBlock1Ptr
 
 .ifndef FIELDMAP_STOP_AFTER_SET_POSITION_FROM_CONNECTION
 
+.ifndef FIELDMAP_SKIP_CAMERA_MOVE
 	thumb_func_start CameraMove
 CameraMove:
 	push {r4, r5, r6, r7, lr}
@@ -1730,6 +1731,9 @@ _08088296:
 _080882AC: .4byte gSaveBlock1Ptr
 _080882B0: .4byte gCamera
 	thumb_func_end CameraMove
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_CAMERA_MOVE
 
 	thumb_func_start GetIncomingConnection
 GetIncomingConnection:
@@ -2425,6 +2429,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif

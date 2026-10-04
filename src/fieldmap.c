@@ -52,6 +52,14 @@ struct FieldmapMapConnection
     u8 mapNum;
 };
 
+struct FieldmapCamera
+{
+    u8 active:1;
+    u8 padding[3];
+    s32 x;
+    s32 y;
+};
+
 struct FieldmapSaveBlock1
 {
     s16 x;
@@ -65,10 +73,13 @@ extern struct FieldmapMapHeader gFieldmapMapHeader __asm__("gMapHeader");
 extern struct FieldmapMapConnectionFlags gFieldmapMapConnectionFlags __asm__("sMapConnectionFlags");
 extern struct FieldmapDirectionVector gFieldmapDirectionToVectors[] __asm__("gDirectionToVectors");
 extern struct FieldmapSaveBlock1 *gFieldmapSaveBlock1 __asm__("gSaveBlock1Ptr");
+extern struct FieldmapCamera gFieldmapCamera __asm__("gCamera");
 extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
 
 #define FIELDMAP_METATILE_ID_UNDEFINED 0x3FF
 #define FIELDMAP_METATILE_COLLISION_MASK 0xC00
+#define FIELDMAP_CONNECTION_NONE 0
+#define FIELDMAP_CONNECTION_INVALID -1
 #define FIELDMAP_CONNECTION_SOUTH 1
 #define FIELDMAP_CONNECTION_NORTH 2
 #define FIELDMAP_CONNECTION_WEST  3
@@ -177,6 +188,50 @@ void SetPositionFromConnection(const struct FieldmapMapConnection *connection, i
         gFieldmapSaveBlock1->y = mapHeader->mapLayout->height;
         break;
     }
+}
+#endif
+
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_CAMERA_MOVE)
+s32 GetPostCameraMoveMapBorderId(s32 x, s32 y);
+void save_serialize_map(void);
+void ClearMirageTowerPulseBlendEffect(void);
+const struct FieldmapMapConnection *GetIncomingConnection(u8 direction, s32 x, s32 y);
+void SetPositionFromConnection(const struct FieldmapMapConnection *connection, int direction, s32 x, s32 y);
+void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum);
+void MoveMapViewToBackup(u8 direction);
+
+bool8 CameraMove(s32 x, s32 y)
+{
+    s32 direction;
+    const struct FieldmapMapConnection *connection;
+    s32 old_x, old_y;
+
+    gFieldmapCamera.active = FALSE;
+    direction = GetPostCameraMoveMapBorderId(x, y);
+    if (direction == FIELDMAP_CONNECTION_NONE || direction == FIELDMAP_CONNECTION_INVALID)
+    {
+        gFieldmapSaveBlock1->x += x;
+        gFieldmapSaveBlock1->y += y;
+    }
+    else
+    {
+        save_serialize_map();
+        ClearMirageTowerPulseBlendEffect();
+        old_x = gFieldmapSaveBlock1->x;
+        old_y = gFieldmapSaveBlock1->y;
+        connection = GetIncomingConnection(direction, gFieldmapSaveBlock1->x, gFieldmapSaveBlock1->y);
+        SetPositionFromConnection(connection, direction, x, y);
+        LoadMapFromCameraTransition(connection->mapGroup, connection->mapNum);
+        gFieldmapCamera.active = TRUE;
+        gFieldmapCamera.x = old_x - gFieldmapSaveBlock1->x;
+        gFieldmapCamera.y = old_y - gFieldmapSaveBlock1->y;
+        gFieldmapSaveBlock1->x += x;
+        gFieldmapSaveBlock1->y += y;
+        MoveMapViewToBackup(direction);
+    }
+
+    return gFieldmapCamera.active;
 }
 #endif
 
