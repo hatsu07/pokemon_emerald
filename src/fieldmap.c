@@ -79,6 +79,67 @@ u32 SavedMapViewIsEmpty(void)
 }
 #endif
 
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MOVE_MAP_VIEW_TO_BACKUP)
+void ClearSavedMapView(void);
+
+void MoveMapViewToBackup(u8 direction)
+{
+    int width;
+    u16 *mapView;
+    int x0, y0;
+    int x2, y2;
+    u16 *src, *dest;
+    int srci, desti;
+    int r9, r8;
+    int x, y;
+    int i, j;
+
+    mapView = gFieldmapSaveBlock1->mapView;
+    width = gFieldmapBackupMapLayout.width;
+    r9 = 0;
+    r8 = 0;
+    x0 = gFieldmapSaveBlock1->x;
+    y0 = gFieldmapSaveBlock1->y;
+    x2 = 15;
+    y2 = 14;
+    switch (direction)
+    {
+    case 2:
+        y0 += 1;
+        y2 = 13;
+        break;
+    case 1:
+        r8 = 1;
+        y2 = 13;
+        break;
+    case 3:
+        x0 += 1;
+        x2 = 14;
+        break;
+    case 4:
+        r9 = 1;
+        x2 = 14;
+        break;
+    }
+    for (y = 0; y < y2; y++)
+    {
+        i = 0;
+        j = 0;
+        for (x = 0; x < x2; x++)
+        {
+            desti = width * (y + y0);
+            srci = (y + r8) * 15 + r9;
+            src = &mapView[srci + i];
+            dest = &gFieldmapBackupMapData[x0 + desti + j];
+            *dest = *src;
+            i++;
+            j++;
+        }
+    }
+    ClearSavedMapView();
+}
+#endif
+
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_CLEAR_SAVED_MAP_VIEW)
 void ClearSavedMapView(void)
 {

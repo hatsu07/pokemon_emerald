@@ -7384,3 +7384,11 @@ add_agbcc_module(FIELDMAP_CLEAR_SAVED_MAP_VIEW fieldmap_clear_saved_map_view NO_
 add_custom_target(fieldmap_clear_saved_map_view_candidate
     DEPENDS "${FIELDMAP_CLEAR_SAVED_MAP_VIEW_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_CLEAR_SAVED_MAP_VIEW_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_MOVE_MAP_VIEW_TO_BACKUP fieldmap_move_map_view_to_backup NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_MOVE_MAP_VIEW_TO_BACKUP
+    SYMBOL_SIZES "MoveMapViewToBackup=216")
+add_custom_target(fieldmap_move_map_view_to_backup_candidate
+    DEPENDS "${FIELDMAP_MOVE_MAP_VIEW_TO_BACKUP_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_MOVE_MAP_VIEW_TO_BACKUP_C_OBJECT}")

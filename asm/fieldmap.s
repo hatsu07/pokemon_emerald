@@ -1070,6 +1070,7 @@ _08087DFC: .4byte 0x1000100
 
 .ifndef FIELDMAP_STOP_AFTER_CLEAR_SAVED_MAP_VIEW
 
+.ifndef FIELDMAP_SKIP_LOAD_SAVED_MAP_VIEW
 	thumb_func_start LoadSavedMapView
 LoadSavedMapView:
 	push {r4, r5, r6, r7, lr}
@@ -1226,7 +1227,11 @@ _08087F10:
 _08087F20: .4byte gMapHeader
 _08087F24: .4byte sBackupMapData
 	thumb_func_end LoadSavedMapView
+.endif
 
+.ifndef FIELDMAP_STOP_AFTER_LOAD_SAVED_MAP_VIEW
+
+.ifndef FIELDMAP_SKIP_MOVE_MAP_VIEW_TO_BACKUP
 	thumb_func_start MoveMapViewToBackup
 MoveMapViewToBackup:
 	push {r4, r5, r6, r7, lr}
@@ -1345,6 +1350,9 @@ _08087FE6:
 	.align 2, 0
 _08087FFC: .4byte sBackupMapData
 	thumb_func_end MoveMapViewToBackup
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_MOVE_MAP_VIEW_TO_BACKUP
 
 	thumb_func_start GetMapBorderIdAt
 GetMapBorderIdAt:
@@ -2401,6 +2409,8 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
+.endif
 .endif
 .endif
 .endif
