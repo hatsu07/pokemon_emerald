@@ -413,17 +413,7 @@ _080D32EC: .4byte FieldCallback_CutGrass
 
 	.section .text.fldeff_cut_after_fldeff_use_cut_on_tree, "ax", %progbits
 
-	thumb_func_start StartCutGrassFieldEffect
-StartCutGrassFieldEffect:
-	push {lr}
-	movs r0, #1
-	bl FieldEffectActiveListRemove
-	movs r0, #0x3a
-	bl FieldEffectStart
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end StartCutGrassFieldEffect
+	.section .text.fldeff_cut_after_start_cut_grass_field_effect, "ax", %progbits
 
 	thumb_func_start FldEff_CutGrass
 FldEff_CutGrass:

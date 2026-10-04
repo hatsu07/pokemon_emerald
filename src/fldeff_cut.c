@@ -9,6 +9,7 @@ u32 FieldEffectStart(u8 id);
 u8 GetCursorSelectionMonId(void);
 u8 oei_task_add(void);
 void IncrementGameStat(u8 statId);
+void FieldEffectActiveListRemove(u8 id);
 
 extern u32 gFieldEffectArguments[];
 
@@ -31,6 +32,14 @@ bool8 FldEff_UseCutOnGrass(void)
     gTasks[taskId].data[9] = (u32)StartCutGrassFieldEffect;
     IncrementGameStat(0x12);
     return FALSE;
+}
+#endif
+
+#if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_START_CUT_GRASS_FIELD_EFFECT)
+void StartCutGrassFieldEffect(void)
+{
+    FieldEffectActiveListRemove(1);
+    FieldEffectStart(0x3A);
 }
 #endif
 
