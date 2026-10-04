@@ -2295,3 +2295,10 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH4721 POKEMON STORAGE ITEM INFO HELPERS LINKER
+
+set(FIELDMAP_MAP_GRID_GET_Z_COORD_AT_TEXT_PLACEMENT
+    "${ASM_BUILD_DIR}/fieldmap.o(.text);\n        ${FIELDMAP_MAP_GRID_GET_Z_COORD_AT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/fieldmap_after_map_grid_get_z_coord_at.o(.text);")
+replace_linker_text_placement(
+    fieldmap
+    "${FIELDMAP_MAP_GRID_GET_Z_COORD_AT_TEXT_PLACEMENT}"
+    "MapGridGetZCoordAt C replacement")

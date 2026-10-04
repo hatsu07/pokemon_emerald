@@ -3,6 +3,7 @@
 .text
 .syntax unified
 
+.ifndef FIELDMAP_START_AT_MAP_GRID_GET_Z_COORD_AT
 	thumb_func_start mapconnection_get_mapheader
 mapconnection_get_mapheader:
 	push {lr}
@@ -549,6 +550,10 @@ _08087A9C:
 _08087AA4: .4byte sRuntimeWork19
 	thumb_func_end FillEastConnection
 
+.endif
+
+.ifdef FIELDMAP_START_AT_MAP_GRID_GET_Z_COORD_AT
+.ifndef FIELDMAP_SKIP_MAP_GRID_GET_Z_COORD_AT
 	thumb_func_start MapGridGetZCoordAt
 MapGridGetZCoordAt:
 	push {r4, lr}
@@ -609,6 +614,9 @@ _08087B0E:
 	pop {r1}
 	bx r1
 	thumb_func_end MapGridGetZCoordAt
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_MAP_GRID_GET_Z_COORD_AT
 
 	thumb_func_start MapGridIsImpassableAt
 MapGridIsImpassableAt:
@@ -2353,3 +2361,5 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
+.endif

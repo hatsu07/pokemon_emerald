@@ -7296,3 +7296,10 @@ add_agbcc_module(POKEMON_STORAGE_ITEM_INFO_HELPERS pokemon_storage_system_item_i
         "DrawItemInfoWindow=148")
 list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_ITEM_INFO_HELPERS_C_OBJECT}")
 # END BATCH4721 POKEMON STORAGE ITEM INFO HELPERS
+
+add_agbcc_module(FIELDMAP_MAP_GRID_GET_Z_COORD_AT fieldmap_map_grid_get_z_coord_at NO_APPEND
+    SOURCE fieldmap
+    SYMBOL_SIZES "MapGridGetZCoordAt=108")
+add_custom_target(fieldmap_map_grid_get_z_coord_at_candidate
+    DEPENDS "${FIELDMAP_MAP_GRID_GET_Z_COORD_AT_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_MAP_GRID_GET_Z_COORD_AT_C_OBJECT}")

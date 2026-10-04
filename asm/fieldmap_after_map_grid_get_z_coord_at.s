@@ -1,0 +1,3 @@
+.set FIELDMAP_START_AT_MAP_GRID_GET_Z_COORD_AT, 1
+.set FIELDMAP_SKIP_MAP_GRID_GET_Z_COORD_AT, 1
+.include "asm/fieldmap.s"

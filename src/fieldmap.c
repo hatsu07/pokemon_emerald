@@ -1,0 +1,54 @@
+#include "core/global.h"
+
+struct FieldmapBackupMapLayout
+{
+    s32 width;
+    s32 height;
+    u16 *map;
+};
+
+struct FieldmapMapLayout
+{
+    u32 width;
+    u32 height;
+    u16 *border;
+};
+
+struct FieldmapMapHeader
+{
+    struct FieldmapMapLayout *mapLayout;
+};
+
+extern struct FieldmapBackupMapLayout gFieldmapBackupMapLayout __asm__("sRuntimeWork19");
+extern struct FieldmapMapHeader gFieldmapMapHeader __asm__("gMapHeader");
+
+#define FIELDMAP_METATILE_ID_UNDEFINED 0x3FF
+#define FIELDMAP_METATILE_COLLISION_MASK 0xC00
+
+#define FieldmapCoordsWithinMapGridBounds(x, y) \
+    ((x) >= 0 && (x) < gFieldmapBackupMapLayout.width \
+     && (y) >= 0 && (y) < gFieldmapBackupMapLayout.height)
+
+#define FieldmapMapGridGetBorderTileAt(x, y) ({ \
+    u16 block; \
+    int i; \
+    u16 *border = gFieldmapMapHeader.mapLayout->border; \
+    i = ((x) + 1) & 1; \
+    i += (((y) + 1) & 1) * 2; \
+    block = gFieldmapMapHeader.mapLayout->border[i] | FIELDMAP_METATILE_COLLISION_MASK; \
+})
+
+#define FieldmapMapGridGetTileAt(x, y) \
+    (FieldmapCoordsWithinMapGridBounds(x, y) \
+     ? gFieldmapBackupMapLayout.map[(x) + gFieldmapBackupMapLayout.width * (y)] \
+     : FieldmapMapGridGetBorderTileAt(x, y))
+
+u8 MapGridGetZCoordAt(s32 x, s32 y)
+{
+    u16 block = FieldmapMapGridGetTileAt(x, y);
+
+    if (block == FIELDMAP_METATILE_ID_UNDEFINED)
+        return 0;
+
+    return block >> 12;
+}
