@@ -81,6 +81,19 @@ void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatile)
 }
 #endif
 
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MAP_GRID_SET_METATILE_ENTRY_AT)
+void MapGridSetMetatileEntryAt(s32 x, s32 y, u16 metatile)
+{
+    s32 i;
+
+    if (FieldmapCoordsWithinMapGridBounds(x, y))
+    {
+        i = x + gFieldmapBackupMapLayout.width * y;
+        gFieldmapBackupMapLayout.map[i] = metatile;
+    }
+}
+#endif
+
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MAP_GRID_GET_METATILE_LAYER_TYPE_AT)
 u32 MapGridGetMetatileIdAt(s32 x, s32 y);
 u32 GetBehaviorByMetatileId(u16 metatile);

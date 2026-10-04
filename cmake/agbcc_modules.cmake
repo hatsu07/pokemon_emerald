@@ -7344,3 +7344,11 @@ add_agbcc_module(FIELDMAP_MAP_GRID_SET_METATILE_ID_AT fieldmap_map_grid_set_meta
 add_custom_target(fieldmap_map_grid_set_metatile_id_at_candidate
     DEPENDS "${FIELDMAP_MAP_GRID_SET_METATILE_ID_AT_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_MAP_GRID_SET_METATILE_ID_AT_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_MAP_GRID_SET_METATILE_ENTRY_AT fieldmap_map_grid_set_metatile_entry_at NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_MAP_GRID_SET_METATILE_ENTRY_AT
+    SYMBOL_SIZES "MapGridSetMetatileEntryAt=56")
+add_custom_target(fieldmap_map_grid_set_metatile_entry_at_candidate
+    DEPENDS "${FIELDMAP_MAP_GRID_SET_METATILE_ENTRY_AT_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_MAP_GRID_SET_METATILE_ENTRY_AT_C_OBJECT}")
