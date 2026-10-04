@@ -1482,6 +1482,7 @@ _080880E6:
 
 .ifndef FIELDMAP_STOP_AFTER_GET_MAP_BORDER_ID_AT
 
+.ifndef FIELDMAP_SKIP_GET_POST_CAMERA_MOVE_MAP_BORDER_ID
 	thumb_func_start GetPostCameraMoveMapBorderId
 GetPostCameraMoveMapBorderId:
 	push {r4, lr}
@@ -1504,6 +1505,9 @@ GetPostCameraMoveMapBorderId:
 	.align 2, 0
 _08088110: .4byte gSaveBlock1Ptr
 	thumb_func_end GetPostCameraMoveMapBorderId
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_GET_POST_CAMERA_MOVE_MAP_BORDER_ID
 
 	thumb_func_start CanCameraMoveInDirection
 CanCameraMoveInDirection:
@@ -2413,6 +2417,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif

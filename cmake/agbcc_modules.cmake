@@ -7400,3 +7400,11 @@ add_agbcc_module(FIELDMAP_GET_MAP_BORDER_ID_AT fieldmap_get_map_border_id_at NO_
 add_custom_target(fieldmap_get_map_border_id_at_candidate
     DEPENDS "${FIELDMAP_GET_MAP_BORDER_ID_AT_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_GET_MAP_BORDER_ID_AT_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_GET_POST_CAMERA_MOVE_MAP_BORDER_ID fieldmap_get_post_camera_move_map_border_id NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_GET_POST_CAMERA_MOVE_MAP_BORDER_ID
+    SYMBOL_SIZES "GetPostCameraMoveMapBorderId=40")
+add_custom_target(fieldmap_get_post_camera_move_map_border_id_candidate
+    DEPENDS "${FIELDMAP_GET_POST_CAMERA_MOVE_MAP_BORDER_ID_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_GET_POST_CAMERA_MOVE_MAP_BORDER_ID_C_OBJECT}")

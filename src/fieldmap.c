@@ -113,6 +113,15 @@ int GetMapBorderIdAt(int x, int y)
 }
 #endif
 
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_GET_POST_CAMERA_MOVE_MAP_BORDER_ID)
+int GetMapBorderIdAt(int x, int y);
+
+int GetPostCameraMoveMapBorderId(int x, int y)
+{
+    return GetMapBorderIdAt(gFieldmapSaveBlock1->x + 7 + x, gFieldmapSaveBlock1->y + 7 + y);
+}
+#endif
+
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_SAVED_MAP_VIEW_IS_EMPTY)
 u32 SavedMapViewIsEmpty(void)
 {
