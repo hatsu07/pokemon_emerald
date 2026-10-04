@@ -12,6 +12,13 @@ void ComputerScreenOpenEffect(u16 increment, u16 unused, u8 priority)
 }
 #endif
 
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_IS_COMPUTER_SCREEN_OPEN_EFFECT_ACTIVE)
+bool8 IsComputerScreenOpenEffectActive(void)
+{
+    return FuncIsActiveTask(Task_ComputerScreenOpenEffect);
+}
+#endif
+
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_COMPUTER_SCREEN_CLOSE_EFFECT)
 void ComputerScreenCloseEffect(u16 increment, u16 unused, u8 priority)
 {
