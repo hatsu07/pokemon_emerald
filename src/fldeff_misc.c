@@ -4,6 +4,12 @@
 void Task_ComputerScreenOpenEffect(u8 taskId);
 void Task_ComputerScreenCloseEffect(u8 taskId);
 void CreateComputerScreenEffectTask(TaskFunc taskFunc, u16 increment, u16 unused, u8 priority);
+void SetGpuRegBits(u8 regOffset, u16 mask);
+void ClearGpuRegBits(u8 regOffset, u16 mask);
+void SetGpuReg(u8 regOffset, u16 value);
+u16 GetGpuReg(u8 regOffset);
+void BlendPalettes(u32 mask, u8 coeff, u16 color);
+extern u16 gPlttBufferFaded[];
 
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_COMPUTER_SCREEN_OPEN_EFFECT)
 void ComputerScreenOpenEffect(u16 increment, u16 unused, u8 priority)
@@ -23,6 +29,68 @@ bool8 IsComputerScreenOpenEffectActive(void)
 bool8 IsComputerScreenCloseEffectActive(void)
 {
     return FuncIsActiveTask(Task_ComputerScreenCloseEffect);
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_TASK_COMPUTER_SCREEN_OPEN_EFFECT)
+void Task_ComputerScreenOpenEffect(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    switch (task->data[0])
+    {
+    case 0:
+        task->data[3] = 120;
+        task->data[4] = 120;
+        task->data[5] = 80;
+        task->data[6] = 81;
+        SetGpuRegBits(0, 0x2000);
+        SetGpuReg(0x40, (task->data[3] << 8) | task->data[4]);
+        SetGpuReg(0x44, (task->data[5] << 8) | task->data[6]);
+        SetGpuReg(0x48, 0x3F);
+        SetGpuReg(0x4A, 0);
+        break;
+    case 1:
+        task->data[7] = GetGpuReg(0x50);
+        task->data[8] = GetGpuReg(0x54);
+        SetGpuReg(0x50, 0xBF);
+        SetGpuReg(0x54, 16);
+        break;
+    case 2:
+        task->data[3] -= task->data[1];
+        task->data[4] += task->data[1];
+        if (task->data[3] < 1 || task->data[4] > 239)
+        {
+            task->data[3] = 0;
+            task->data[4] = 240;
+            SetGpuReg(0x54, 0);
+            SetGpuReg(0x50, task->data[7]);
+            BlendPalettes(0xFFFFFFFF, 0, 0);
+            gPlttBufferFaded[0] = 0;
+        }
+        SetGpuReg(0x40, (task->data[3] << 8) | task->data[4]);
+        if (task->data[3] != 0)
+            return;
+        break;
+    case 3:
+        task->data[5] -= task->data[2];
+        task->data[6] += task->data[2];
+        if (task->data[5] < 1 || task->data[6] > 159)
+        {
+            task->data[5] = 0;
+            task->data[6] = 160;
+            ClearGpuRegBits(0, 0x2000);
+        }
+        SetGpuReg(0x44, (task->data[5] << 8) | task->data[6]);
+        if (task->data[5] != 0)
+            return;
+        break;
+    default:
+        SetGpuReg(0x50, task->data[7]);
+        DestroyTask(taskId);
+        return;
+    }
+    task->data[0]++;
 }
 #endif
 
