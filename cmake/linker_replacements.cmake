@@ -2318,3 +2318,16 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 # END BATCH4792_FLDEFF_CUT_LONG_GRASS_REPLACEMENT
+
+string(FIND
+    "${LINKER_SCRIPT_CONTENT}"
+    "${ASM_BUILD_DIR}/fldeff_misc.o(.text);"
+    FLDEFF_MISC_COMPUTER_SCREEN_OPEN_EFFECT_POS)
+if(FLDEFF_MISC_COMPUTER_SCREEN_OPEN_EFFECT_POS EQUAL -1)
+    message(FATAL_ERROR "fldeff_misc ComputerScreenOpenEffect placement missing")
+endif()
+string(REPLACE
+    "${ASM_BUILD_DIR}/fldeff_misc.o(.text);"
+    "${C_BUILD_DIR}/fldeff_misc_computer_screen_open_effect.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_computer_screen_open_effect);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
