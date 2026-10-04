@@ -82,7 +82,7 @@ struct FieldmapTilesetGraphics
     void (*callback)(void);
 };
 
-struct FieldmapTilesetGraphicsGraphicsMapLayout
+struct FieldmapTilesetGraphicsMapLayout
 {
     s32 width;
     s32 height;
@@ -119,11 +119,11 @@ void copy_tileset_patterns_to_vram2(const struct FieldmapTilesetGraphics *tilese
 void ApplyGlobalTintToPaletteEntries(u16 offset, u16 size);
 void ApplyGlobalTintToPaletteSlot(u8 slot, u8 count);
 void apply_map_tileset_palette(const struct FieldmapTilesetGraphics *tileset, u16 destOffset, u16 size);
-void copy_map_tileset1_to_vram(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout);
-void copy_map_tileset2_to_vram(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout);
-void copy_map_tileset2_to_vram_2(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout);
-void apply_map_tileset1_palette(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout);
-void apply_map_tileset2_palette(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout);
+void copy_map_tileset1_to_vram(const struct FieldmapTilesetGraphicsMapLayout *mapLayout);
+void copy_map_tileset2_to_vram(const struct FieldmapTilesetGraphicsMapLayout *mapLayout);
+void copy_map_tileset2_to_vram_2(const struct FieldmapTilesetGraphicsMapLayout *mapLayout);
+void apply_map_tileset1_palette(const struct FieldmapTilesetGraphicsMapLayout *mapLayout);
+void apply_map_tileset2_palette(const struct FieldmapTilesetGraphicsMapLayout *mapLayout);
 
 #define FIELDMAP_METATILE_ID_UNDEFINED 0x3FF
 #define FIELDMAP_METATILE_COLLISION_MASK 0xC00
@@ -550,42 +550,42 @@ void apply_map_tileset_palette(const struct FieldmapTilesetGraphics *tileset, u1
 #endif
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_COPY_MAP_TILESET1_TO_VRAM)
-void copy_map_tileset1_to_vram(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+void copy_map_tileset1_to_vram(const struct FieldmapTilesetGraphicsMapLayout *mapLayout)
 {
     copy_tileset_patterns_to_vram(mapLayout->primaryTileset, 0x200, 0);
 }
 #endif
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_COPY_MAP_TILESET2_TO_VRAM)
-void copy_map_tileset2_to_vram(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+void copy_map_tileset2_to_vram(const struct FieldmapTilesetGraphicsMapLayout *mapLayout)
 {
     copy_tileset_patterns_to_vram(mapLayout->secondaryTileset, 0x200, 0x200);
 }
 #endif
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_COPY_MAP_TILESET2_TO_VRAM_2)
-void copy_map_tileset2_to_vram_2(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+void copy_map_tileset2_to_vram_2(const struct FieldmapTilesetGraphicsMapLayout *mapLayout)
 {
     copy_tileset_patterns_to_vram2(mapLayout->secondaryTileset, 0x200, 0x200);
 }
 #endif
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_APPLY_MAP_TILESET1_PALETTE)
-void apply_map_tileset1_palette(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+void apply_map_tileset1_palette(const struct FieldmapTilesetGraphicsMapLayout *mapLayout)
 {
     apply_map_tileset_palette(mapLayout->primaryTileset, 0, 0xC0);
 }
 #endif
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_APPLY_MAP_TILESET2_PALETTE)
-void apply_map_tileset2_palette(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+void apply_map_tileset2_palette(const struct FieldmapTilesetGraphicsMapLayout *mapLayout)
 {
     apply_map_tileset_palette(mapLayout->secondaryTileset, 0x60, 0xE0);
 }
 #endif
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_COPY_MAP_TILESET1_TILESET2_TO_VRAM)
-void copy_map_tileset1_tileset2_to_vram(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+void copy_map_tileset1_tileset2_to_vram(const struct FieldmapTilesetGraphicsMapLayout *mapLayout)
 {
     if (mapLayout)
     {
@@ -596,7 +596,7 @@ void copy_map_tileset1_tileset2_to_vram(const struct FieldmapTilesetGraphicsGrap
 #endif
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_APPLY_MAP_TILESET1_TILESET2_PALETTE)
-void apply_map_tileset1_tileset2_palette(const struct FieldmapTilesetGraphicsGraphicsMapLayout *mapLayout)
+void apply_map_tileset1_tileset2_palette(const struct FieldmapTilesetGraphicsMapLayout *mapLayout)
 {
     if (mapLayout)
     {
