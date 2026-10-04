@@ -221,7 +221,7 @@ def render_doc() -> str:
         "# メタタイル値リファレンス",
         "",
         "この文書はマップ編集HTMLで扱う値の意味をまとめたものです。根拠は",
-        "`asm/fieldmap.s`、`asm/metatile_behavior.s`、",
+        "`src/fieldmap.c`、`asm/metatile_behavior.s`、",
         "`data/maps/maps_data.inc` の現在のローカルGitです。",
         "",
         "再生成:",

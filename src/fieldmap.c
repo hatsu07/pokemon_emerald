@@ -1,5 +1,7 @@
 #include "core/global.h"
 #include "hardware/gba.h"
+#include "field/fldeff_cut.h"
+#include "field/fieldmap.h"
 
 struct FieldmapBackupMapLayout
 {
@@ -211,7 +213,6 @@ void InitMapLayoutData(const struct FieldmapFillMapHeader *mapHeader);
 void SetOccupiedSecretBaseEntranceMetatiles(const void *events);
 void RunOnLoadMapScript(void);
 void InitSecretBaseAppearance(u8 flag);
-void LoadSavedMapView(void);
 void UpdateTVScreensOnMap(s32 width, s32 height);
 void GenerateBattlePyramidFloorLayout(u16 *map, u8 setPlayerPosition);
 void GenerateTrainerHillFloorLayout(u16 *map);
@@ -738,6 +739,58 @@ u32 SavedMapViewIsEmpty(void)
         return TRUE;
     else
         return FALSE;
+}
+#endif
+
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_LOAD_SAVED_MAP_VIEW)
+void LoadSavedMapView(void)
+{
+    u8 yMode;
+    s32 i, j;
+    s32 x, y;
+    u16 *mapView;
+    s32 width;
+
+    mapView = gFieldmapSaveBlock1->mapView;
+    if (SavedMapViewIsEmpty())
+        return;
+
+    width = gFieldmapBackupMapLayout.width;
+    x = gFieldmapSaveBlock1->x;
+    y = gFieldmapSaveBlock1->y;
+    for (i = y; i < y + FIELDMAP_FILL_MAP_OFFSET_H; i++)
+    {
+        if (i == y && i != 0)
+            yMode = 0;
+        else if (i == y + FIELDMAP_FILL_MAP_OFFSET_H - 1
+              && i != gFieldmapPrefixMapHeader.mapLayout->height - 1)
+            yMode = 1;
+        else
+            yMode = 0xFF;
+
+        for (j = x; j < x + FIELDMAP_FILL_MAP_OFFSET_W; j++)
+        {
+            if (!SkipCopyingMetatileFromSavedMap(
+                    &gFieldmapBackupMapData[j + width * i],
+                    width,
+                    yMode))
+                gFieldmapBackupMapData[j + width * i] = *mapView;
+            mapView++;
+        }
+    }
+
+    for (j = x; j < x + FIELDMAP_FILL_MAP_OFFSET_W; j++)
+    {
+        if (y != 0)
+            FixLongGrassMetatilesWindowTop(j, y - 1);
+        if (i < gFieldmapPrefixMapHeader.mapLayout->height - 1)
+            FixLongGrassMetatilesWindowBottom(
+                j,
+                y + FIELDMAP_FILL_MAP_OFFSET_H - 1);
+    }
+
+    ClearSavedMapView();
 }
 #endif
 

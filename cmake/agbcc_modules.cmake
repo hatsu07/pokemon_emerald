@@ -1967,13 +1967,6 @@ add_custom_target(field_specials_found_abandoned_ship_room_6_key_candidate
 
 set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
 list(FIND LINK_ASM_OBJECTS
-    "${ASM_BUILD_DIR}/fieldmap.o"
-    FIELDMAP_PREFIX_OBJECT_INDEX)
-if(FIELDMAP_PREFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "fieldmap.o anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELDMAP_PREFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks_after_task_run_per_step_callback.o"
     FIELD_TASKS_SUFFIX_OBJECT_INDEX)
 if(FIELD_TASKS_SUFFIX_OBJECT_INDEX EQUAL -1)
@@ -7495,6 +7488,14 @@ add_agbcc_module(FIELDMAP_CLEAR_SAVED_MAP_VIEW fieldmap_clear_saved_map_view NO_
 add_custom_target(fieldmap_clear_saved_map_view_candidate
     DEPENDS "${FIELDMAP_CLEAR_SAVED_MAP_VIEW_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_CLEAR_SAVED_MAP_VIEW_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_LOAD_SAVED_MAP_VIEW fieldmap_load_saved_map_view NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_LOAD_SAVED_MAP_VIEW
+    SYMBOL_SIZES "LoadSavedMapView=296")
+add_custom_target(fieldmap_load_saved_map_view_candidate
+    DEPENDS "${FIELDMAP_LOAD_SAVED_MAP_VIEW_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_LOAD_SAVED_MAP_VIEW_C_OBJECT}")
 
 add_agbcc_module(FIELDMAP_MOVE_MAP_VIEW_TO_BACKUP fieldmap_move_map_view_to_backup NO_APPEND
     SOURCE fieldmap
