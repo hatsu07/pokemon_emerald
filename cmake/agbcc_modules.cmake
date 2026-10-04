@@ -7376,3 +7376,11 @@ add_agbcc_module(FIELDMAP_SAVED_MAP_VIEW_IS_EMPTY fieldmap_saved_map_view_is_emp
 add_custom_target(fieldmap_saved_map_view_is_empty_candidate
     DEPENDS "${FIELDMAP_SAVED_MAP_VIEW_IS_EMPTY_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_SAVED_MAP_VIEW_IS_EMPTY_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_CLEAR_SAVED_MAP_VIEW fieldmap_clear_saved_map_view NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_CLEAR_SAVED_MAP_VIEW
+    SYMBOL_SIZES "ClearSavedMapView=40")
+add_custom_target(fieldmap_clear_saved_map_view_candidate
+    DEPENDS "${FIELDMAP_CLEAR_SAVED_MAP_VIEW_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_CLEAR_SAVED_MAP_VIEW_C_OBJECT}")

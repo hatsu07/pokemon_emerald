@@ -1,4 +1,5 @@
 #include "core/global.h"
+#include "hardware/gba.h"
 
 struct FieldmapBackupMapLayout
 {
@@ -75,6 +76,13 @@ u32 SavedMapViewIsEmpty(void)
         return TRUE;
     else
         return FALSE;
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_CLEAR_SAVED_MAP_VIEW)
+void ClearSavedMapView(void)
+{
+    CpuFill16(0, gFieldmapSaveBlock1->mapView, sizeof(gFieldmapSaveBlock1->mapView));
 }
 #endif
 

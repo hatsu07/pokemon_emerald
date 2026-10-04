@@ -1045,6 +1045,7 @@ _08087DD2:
 
 .ifndef FIELDMAP_STOP_AFTER_SAVED_MAP_VIEW_IS_EMPTY
 
+.ifndef FIELDMAP_SKIP_CLEAR_SAVED_MAP_VIEW
 	thumb_func_start ClearSavedMapView
 ClearSavedMapView:
 	push {lr}
@@ -1065,6 +1066,9 @@ ClearSavedMapView:
 _08087DF8: .4byte gSaveBlock1Ptr
 _08087DFC: .4byte 0x1000100
 	thumb_func_end ClearSavedMapView
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_CLEAR_SAVED_MAP_VIEW
 
 	thumb_func_start LoadSavedMapView
 LoadSavedMapView:
@@ -2397,6 +2401,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif
