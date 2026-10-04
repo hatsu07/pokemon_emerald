@@ -1,5 +1,8 @@
 #include "core/global.h"
 #include "field/fldeff_cut.h"
+#include "graphics/sprite_compat.h"
+#include "script.h"
+#include "faraway_island.h"
 
 s32 MapGridGetMetatileIdAt(s32 x, s32 y);
 u8 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
@@ -8,7 +11,18 @@ void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatileId);
 bool8 MetatileBehavior_IsLongGrass(u8 metatileBehavior);
 bool8 MetatileBehavior_IsLongGrassSouthEdge(u8 metatileBehavior);
 
-u8 GetLongGrassCaseAt(s16 x, s16 y);
+s16 Sin(s16 angle, s16 amplitude);
+s16 Cos(s16 angle, s16 amplitude);
+void DestroySprite(struct Sprite *sprite);
+void FieldEffectStop(struct Sprite *sprite, u8 id);
+void Free(void *ptr);
+void ScriptUnfreezeEventObjects(void);
+
+extern u8 sFldeffCutWork1;
+extern bool8 sFldeffCutWork4[25];
+extern u8 *sCutGrassSpriteArrayPtr;
+extern struct Sprite gSprites[];
+extern const u8 FarawayIsland_Interior_EventScript_HideMewAfterGrassCut[];
 
 enum
 {
@@ -21,16 +35,263 @@ enum
 
 /*
  * 共有メタタイル定数がまだ無いため、日本版ROMで使われている
- * 長い草むら関連のメタタイルIDをローカル名付きで保持する。
+ * 草むら関連のメタタイルIDをローカル名付きで保持する。
  */
-#define METATILE_GENERAL_GRASS                  0x001
-#define METATILE_LONG_GRASS_ROOT                0x208
-#define METATILE_SECRET_BASE_LONG_GRASS_TOP_L   0x279
-#define METATILE_SECRET_BASE_LONG_GRASS_TOP_M   0x27A
-#define METATILE_SECRET_BASE_LONG_GRASS_TOP_R   0x27B
-#define METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_L 0x281
-#define METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_M 0x282
-#define METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_R 0x283
+#define METATILE_GENERAL_GRASS                    0x001
+#define METATILE_GENERAL_TALL_GRASS               0x00D
+#define METATILE_GENERAL_GRASS_TREE_UP             0x00E
+#define METATILE_GENERAL_LONG_GRASS               0x015
+#define METATILE_GENERAL_TALL_GRASS_TREE_UP        0x025
+#define METATILE_GENERAL_TALL_GRASS_TREE_LEFT      0x1C6
+#define METATILE_GENERAL_TALL_GRASS_TREE_RIGHT     0x1C7
+#define METATILE_GENERAL_GRASS_TREE_LEFT           0x1CE
+#define METATILE_GENERAL_GRASS_TREE_RIGHT          0x1CF
+#define METATILE_LAVARIDGE_NORMAL_GRASS            0x206
+#define METATILE_LAVARIDGE_ASH_GRASS               0x207
+#define METATILE_LONG_GRASS_ROOT                   0x208
+#define METATILE_FALLARBOR_NORMAL_GRASS            0x20A
+#define METATILE_FALLARBOR_ASH_GRASS               0x212
+#define METATILE_FALLARBOR_ASH_FIELD               0x218
+#define METATILE_LAVARIDGE_LAVA_FIELD              0x271
+#define METATILE_SECRET_BASE_LONG_GRASS_TOP_L       0x279
+#define METATILE_SECRET_BASE_LONG_GRASS_TOP_M       0x27A
+#define METATILE_SECRET_BASE_LONG_GRASS_TOP_R       0x27B
+#define METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_L    0x281
+#define METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_M    0x282
+#define METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_R    0x283
+
+void SetCutGrassMetatile(s16 x, s16 y)
+{
+    switch (MapGridGetMetatileIdAt(x, y))
+    {
+    case METATILE_LONG_GRASS_ROOT:
+    case METATILE_GENERAL_LONG_GRASS:
+    case METATILE_GENERAL_TALL_GRASS:
+        MapGridSetMetatileIdAt(x, y, METATILE_GENERAL_GRASS);
+        break;
+    case METATILE_GENERAL_TALL_GRASS_TREE_LEFT:
+        MapGridSetMetatileIdAt(x, y, METATILE_GENERAL_GRASS_TREE_LEFT);
+        break;
+    case METATILE_GENERAL_TALL_GRASS_TREE_RIGHT:
+        MapGridSetMetatileIdAt(x, y, METATILE_GENERAL_GRASS_TREE_RIGHT);
+        break;
+    case METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_L:
+        MapGridSetMetatileIdAt(x, y, METATILE_SECRET_BASE_LONG_GRASS_TOP_L);
+        break;
+    case METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_M:
+        MapGridSetMetatileIdAt(x, y, METATILE_SECRET_BASE_LONG_GRASS_TOP_M);
+        break;
+    case METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_R:
+        MapGridSetMetatileIdAt(x, y, METATILE_SECRET_BASE_LONG_GRASS_TOP_R);
+        break;
+    case METATILE_LAVARIDGE_NORMAL_GRASS:
+    case METATILE_LAVARIDGE_ASH_GRASS:
+        MapGridSetMetatileIdAt(x, y, METATILE_LAVARIDGE_LAVA_FIELD);
+        break;
+    case METATILE_FALLARBOR_NORMAL_GRASS:
+    case METATILE_FALLARBOR_ASH_GRASS:
+        MapGridSetMetatileIdAt(x, y, METATILE_FALLARBOR_ASH_FIELD);
+        break;
+    case METATILE_GENERAL_TALL_GRASS_TREE_UP:
+        MapGridSetMetatileIdAt(x, y, METATILE_GENERAL_GRASS_TREE_UP);
+        break;
+    }
+}
+
+u8 GetLongGrassCaseAt(s16 x, s16 y)
+{
+    u16 metatileId = MapGridGetMetatileIdAt(x, y);
+
+    if (metatileId == METATILE_GENERAL_GRASS)
+        return LONG_GRASS_FIELD;
+    else if (metatileId == METATILE_SECRET_BASE_LONG_GRASS_TOP_L)
+        return LONG_GRASS_BASE_LEFT;
+    else if (metatileId == METATILE_SECRET_BASE_LONG_GRASS_TOP_M)
+        return LONG_GRASS_BASE_CENTER;
+    else if (metatileId == METATILE_SECRET_BASE_LONG_GRASS_TOP_R)
+        return LONG_GRASS_BASE_RIGHT;
+    else
+        return LONG_GRASS_NONE;
+}
+
+void HandleLongGrassOnHyper(u8 caseId, s16 x, s16 y);
+
+void SetCutGrassMetatiles(s16 x, s16 y)
+{
+    s16 i;
+    s16 lowerY = y + sFldeffCutWork1;
+
+    for (i = 0; i < sFldeffCutWork1; i++)
+    {
+        s16 currentX = x + i;
+        if (MapGridGetMetatileIdAt(currentX, y) == METATILE_GENERAL_LONG_GRASS)
+        {
+            switch (GetLongGrassCaseAt(currentX, y + 1))
+            {
+            case LONG_GRASS_FIELD:
+                MapGridSetMetatileIdAt(currentX, y + 1, METATILE_LONG_GRASS_ROOT);
+                break;
+            case LONG_GRASS_BASE_LEFT:
+                MapGridSetMetatileIdAt(currentX, y + 1, METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_L);
+                break;
+            case LONG_GRASS_BASE_CENTER:
+                MapGridSetMetatileIdAt(currentX, y + 1, METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_M);
+                break;
+            case LONG_GRASS_BASE_RIGHT:
+                MapGridSetMetatileIdAt(currentX, y + 1, METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_R);
+                break;
+            }
+        }
+        if (MapGridGetMetatileIdAt(currentX, lowerY) == METATILE_GENERAL_GRASS)
+        {
+            if (MapGridGetMetatileIdAt(currentX, lowerY + 1) == METATILE_LONG_GRASS_ROOT)
+                MapGridSetMetatileIdAt(currentX, lowerY + 1, METATILE_GENERAL_GRASS);
+            if (MapGridGetMetatileIdAt(currentX, lowerY + 1) == METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_L)
+                MapGridSetMetatileIdAt(currentX, lowerY + 1, METATILE_SECRET_BASE_LONG_GRASS_TOP_L);
+            if (MapGridGetMetatileIdAt(currentX, lowerY + 1) == METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_M)
+                MapGridSetMetatileIdAt(currentX, lowerY + 1, METATILE_SECRET_BASE_LONG_GRASS_TOP_M);
+            if (MapGridGetMetatileIdAt(currentX, lowerY + 1) == METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_R)
+                MapGridSetMetatileIdAt(currentX, lowerY + 1, METATILE_SECRET_BASE_LONG_GRASS_TOP_R);
+        }
+    }
+
+    if (sFldeffCutWork1 == 5)
+    {
+        HandleLongGrassOnHyper(0, x, y);
+        HandleLongGrassOnHyper(1, x, y);
+    }
+}
+
+void HandleLongGrassOnHyper(u8 caseId, s16 x, s16 y)
+{
+    s16 newX;
+    bool8 arr[3];
+
+    if (caseId == 0)
+    {
+        arr[0] = sFldeffCutWork4[5];
+        arr[1] = sFldeffCutWork4[10];
+        arr[2] = sFldeffCutWork4[15];
+        newX = x;
+    }
+    else if (caseId == 1)
+    {
+        arr[0] = sFldeffCutWork4[9];
+        arr[1] = sFldeffCutWork4[14];
+        arr[2] = sFldeffCutWork4[19];
+        newX = x + 4;
+    }
+    else
+    {
+        return;
+    }
+
+    if (arr[0] == TRUE)
+    {
+        if (MapGridGetMetatileIdAt(newX, y + 3) == METATILE_LONG_GRASS_ROOT)
+            MapGridSetMetatileIdAt(newX, y + 3, METATILE_GENERAL_GRASS);
+        if (MapGridGetMetatileIdAt(newX, y + 3) == METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_L)
+            MapGridSetMetatileIdAt(newX, y + 3, METATILE_SECRET_BASE_LONG_GRASS_TOP_L);
+        if (MapGridGetMetatileIdAt(newX, y + 3) == METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_M)
+            MapGridSetMetatileIdAt(newX, y + 3, METATILE_SECRET_BASE_LONG_GRASS_TOP_M);
+        if (MapGridGetMetatileIdAt(newX, y + 3) == METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_R)
+            MapGridSetMetatileIdAt(newX, y + 3, METATILE_SECRET_BASE_LONG_GRASS_TOP_R);
+    }
+    if (arr[1] == TRUE)
+    {
+        if (MapGridGetMetatileIdAt(newX, y + 2) == METATILE_GENERAL_LONG_GRASS)
+        {
+            switch (GetLongGrassCaseAt(newX, y + 3))
+            {
+            case LONG_GRASS_FIELD:
+                MapGridSetMetatileIdAt(newX, y + 3, METATILE_LONG_GRASS_ROOT);
+                break;
+            case LONG_GRASS_BASE_LEFT:
+                MapGridSetMetatileIdAt(newX, y + 3, METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_L);
+                break;
+            case LONG_GRASS_BASE_CENTER:
+                MapGridSetMetatileIdAt(newX, y + 3, METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_M);
+                break;
+            case LONG_GRASS_BASE_RIGHT:
+                MapGridSetMetatileIdAt(newX, y + 3, METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_R);
+                break;
+            }
+        }
+
+        if (MapGridGetMetatileIdAt(newX, y + 4) == METATILE_LONG_GRASS_ROOT)
+            MapGridSetMetatileIdAt(newX, y + 4, METATILE_GENERAL_GRASS);
+        if (MapGridGetMetatileIdAt(newX, y + 4) == METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_L)
+            MapGridSetMetatileIdAt(newX, y + 4, METATILE_SECRET_BASE_LONG_GRASS_TOP_L);
+        if (MapGridGetMetatileIdAt(newX, y + 4) == METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_M)
+            MapGridSetMetatileIdAt(newX, y + 4, METATILE_SECRET_BASE_LONG_GRASS_TOP_M);
+        if (MapGridGetMetatileIdAt(newX, y + 4) == METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_R)
+            MapGridSetMetatileIdAt(newX, y + 4, METATILE_SECRET_BASE_LONG_GRASS_TOP_R);
+    }
+    if (arr[2] == TRUE)
+    {
+        if (MapGridGetMetatileIdAt(newX, y + 3) == METATILE_GENERAL_LONG_GRASS)
+        {
+            switch (GetLongGrassCaseAt(newX, y + 4))
+            {
+            case LONG_GRASS_FIELD:
+                MapGridSetMetatileIdAt(newX, y + 4, METATILE_LONG_GRASS_ROOT);
+                break;
+            case LONG_GRASS_BASE_LEFT:
+                MapGridSetMetatileIdAt(newX, y + 4, METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_L);
+                break;
+            case LONG_GRASS_BASE_CENTER:
+                MapGridSetMetatileIdAt(newX, y + 4, METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_M);
+                break;
+            case LONG_GRASS_BASE_RIGHT:
+                MapGridSetMetatileIdAt(newX, y + 4, METATILE_SECRET_BASE_LONG_GRASS_BOTTOM_R);
+                break;
+            }
+        }
+    }
+}
+
+static void CutGrassSpriteCallback2(struct Sprite *sprite);
+static void CutGrassSpriteCallbackEnd(struct Sprite *sprite);
+
+void CutGrassSpriteCallback1(struct Sprite *sprite)
+{
+    sprite->data[0] = 8;
+    sprite->data[1] = 0;
+    sprite->data[3] = 0;
+    sprite->callback = CutGrassSpriteCallback2;
+}
+
+static void CutGrassSpriteCallback2(struct Sprite *sprite)
+{
+    sprite->x2 = Sin(sprite->data[2], sprite->data[0]);
+    sprite->y2 = Cos(sprite->data[2], sprite->data[0]);
+
+    sprite->data[2] = (sprite->data[2] + 8) & 0xFF;
+    sprite->data[0] += 1 + (sprite->data[3] >> 2);
+    sprite->data[3]++;
+
+    if (sprite->data[1] != 28)
+        sprite->data[1]++;
+    else
+        sprite->callback = CutGrassSpriteCallbackEnd;
+}
+
+static void CutGrassSpriteCallbackEnd(struct Sprite *sprite)
+{
+    u8 i;
+
+    for (i = 1; i < 8; i++)
+        DestroySprite(&gSprites[sCutGrassSpriteArrayPtr[i]]);
+
+    FieldEffectStop(&gSprites[sCutGrassSpriteArrayPtr[0]], 0x3A);
+    Free(sCutGrassSpriteArrayPtr);
+    sCutGrassSpriteArrayPtr = 0;
+    ScriptUnfreezeEventObjects();
+    ScriptContext2_Disable();
+
+    if (IsMewPlayingHideAndSeek() == TRUE)
+        ScriptContext1_SetupScript(FarawayIsland_Interior_EventScript_HideMewAfterGrassCut);
+}
 
 void FixLongGrassMetatilesWindowTop(s16 x, s16 y)
 {

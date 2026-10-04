@@ -2428,13 +2428,20 @@ list(INSERT LINK_ASM_OBJECTS
 
 set(ALL_OBJECTS ${LINK_ASM_OBJECTS} ${DATA_OBJECTS})
 
-# BEGIN BATCH4792 FLDEFF CUT LONG GRASS
+# BEGIN FLDEFF CUT GRASS CORE
 add_agbcc_module(FLDEFF_CUT_LONG_GRASS fldeff_cut_long_grass
     SOURCE fldeff_cut
     SYMBOL_SIZES
+        "SetCutGrassMetatile=248"
+        "GetLongGrassCaseAt=84"
+        "SetCutGrassMetatiles=408"
+        "HandleLongGrassOnHyper=620"
+        "CutGrassSpriteCallback1=20"
+        "CutGrassSpriteCallback2=92"
+        "CutGrassSpriteCallbackEnd=108"
         "FixLongGrassMetatilesWindowTop=124"
         "FixLongGrassMetatilesWindowBottom=156")
-# END BATCH4792 FLDEFF CUT LONG GRASS
+# END FLDEFF CUT GRASS CORE
 
 # END MATCHING AGBCC ITEM QUANTITY BATCH285
 
