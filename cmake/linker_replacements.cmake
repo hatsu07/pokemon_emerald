@@ -2328,6 +2328,6 @@ if(FLDEFF_MISC_COMPUTER_SCREEN_OPEN_EFFECT_POS EQUAL -1)
 endif()
 string(REPLACE
     "${ASM_BUILD_DIR}/fldeff_misc.o(.text);"
-    "${C_BUILD_DIR}/fldeff_misc_computer_screen_open_effect.o(.text);\n        ${C_BUILD_DIR}/fldeff_misc_computer_screen_close_effect.o(.text);\n        ${C_BUILD_DIR}/fldeff_misc_is_computer_screen_open_effect_active.o(.text);\n        ${C_BUILD_DIR}/fldeff_misc_is_computer_screen_close_effect_active.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_is_computer_screen_close_effect_active);"
+    "${C_BUILD_DIR}/fldeff_misc_computer_screen_open_effect.o(.text);\n        ${C_BUILD_DIR}/fldeff_misc_computer_screen_close_effect.o(.text);\n        ${C_BUILD_DIR}/fldeff_misc_is_computer_screen_open_effect_active.o(.text);\n        ${C_BUILD_DIR}/fldeff_misc_is_computer_screen_close_effect_active.o(.text);\n        ${C_BUILD_DIR}/fldeff_misc_create_computer_screen_effect_task.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_create_computer_screen_effect_task);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")

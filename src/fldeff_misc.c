@@ -26,6 +26,21 @@ bool8 IsComputerScreenCloseEffectActive(void)
 }
 #endif
 
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_CREATE_COMPUTER_SCREEN_EFFECT_TASK)
+void CreateComputerScreenEffectTask(TaskFunc taskFunc, u16 increment, u16 unused, u8 priority)
+{
+    u8 taskId = CreateTask(taskFunc, priority);
+    struct Task *task = gTasks;
+
+    task += taskId;
+
+    task->data[0] = 0;
+    task->data[1] = increment == 0 ? 16 : increment;
+    task->data[2] = increment == 0 ? 20 : increment;
+    task->func(taskId);
+}
+#endif
+
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_COMPUTER_SCREEN_CLOSE_EFFECT)
 void ComputerScreenCloseEffect(u16 increment, u16 unused, u8 priority)
 {

@@ -11,47 +11,7 @@
 
 	.section .text.fldeff_misc_after_is_computer_screen_close_effect_active, "ax", %progbits
 
-	thumb_func_start CreateComputerScreenEffectTask
-CreateComputerScreenEffectTask:
-	push {r4, r5, lr}
-	lsls r1, r1, #0x10
-	lsrs r4, r1, #0x10
-	adds r5, r4, #0
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	adds r1, r3, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	adds r2, r0, #0
-	ldr r1, _080FA4FC
-	lsls r0, r2, #2
-	adds r0, r0, r2
-	lsls r0, r0, #3
-	adds r1, r0, r1
-	movs r0, #0
-	strh r0, [r1, #8]
-	movs r0, #0x10
-	cmp r4, #0
-	beq _080FA4E2
-	adds r0, r4, #0
-_080FA4E2:
-	strh r0, [r1, #0xa]
-	movs r0, #0x14
-	cmp r5, #0
-	beq _080FA4EC
-	adds r0, r5, #0
-_080FA4EC:
-	strh r0, [r1, #0xc]
-	ldr r1, [r1]
-	adds r0, r2, #0
-	bl _call_via_r1
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080FA4FC: .4byte gTasks
-	thumb_func_end CreateComputerScreenEffectTask
+	.section .text.fldeff_misc_after_create_computer_screen_effect_task, "ax", %progbits
 
 	thumb_func_start Task_ComputerScreenOpenEffect
 Task_ComputerScreenOpenEffect:
