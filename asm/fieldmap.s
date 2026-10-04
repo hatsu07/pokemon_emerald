@@ -105,6 +105,7 @@ _08087770: .4byte sBackupMapData
 _08087774: .4byte 0x1001400
 	thumb_func_end InitTrainerHillMap
 
+.ifndef FIELDMAP_STOP_AFTER_INIT_TRAINER_HILL_MAP
 	thumb_func_start InitMapLayoutData
 InitMapLayoutData:
 	push {r4, r5, r6, lr}
@@ -549,6 +550,7 @@ _08087A9C:
 	.align 2, 0
 _08087AA4: .4byte sRuntimeWork19
 	thumb_func_end FillEastConnection
+.endif
 
 .endif
 

@@ -70,6 +70,44 @@ struct FieldmapCamera
     s32 y;
 };
 
+struct FieldmapFillMapLayout
+{
+    s32 width;
+    s32 height;
+    const u16 *border;
+    const u16 *map;
+};
+
+struct FieldmapFillMapConnection
+{
+    u8 direction;
+    u8 padding[3];
+    s32 offset;
+    u8 mapGroup;
+    u8 mapNum;
+};
+
+struct FieldmapFillMapConnections
+{
+    s32 count;
+    const struct FieldmapFillMapConnection *connections;
+};
+
+struct FieldmapFillMapHeader
+{
+    const struct FieldmapFillMapLayout *mapLayout;
+    const void *events;
+    const void *scripts;
+    const struct FieldmapFillMapConnections *connections;
+};
+
+struct FieldmapFillBackupMapLayout
+{
+    s32 width;
+    s32 height;
+    u16 *map;
+};
+
 struct FieldmapTilesetGraphics
 {
     u8 isCompressed;
@@ -108,6 +146,38 @@ extern struct FieldmapSaveBlock1 *gFieldmapSaveBlock1 __asm__("gSaveBlock1Ptr");
 extern struct FieldmapCamera gFieldmapCamera __asm__("gCamera");
 extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
 bool8 IsLargeBreakableDecoration(u16 metatileId, u8 yMode);
+
+extern u16 gFieldmapFillBackupMapData[0x2800] __asm__("sBackupMapData");
+extern struct FieldmapFillBackupMapLayout gFieldmapFillBackupMapLayout __asm__("sRuntimeWork19");
+extern u8 gFieldmapFillMapConnectionFlags __asm__("sMapConnectionFlags");
+
+// The JP ROM uses the zero word at +8 of this connection table as dummy connection flags.
+extern const u8 gFieldmapFillDummyConnectionFlagsBacking[] __asm__("gMapConnections_BattleFrontier_OutsideEast");
+
+const struct FieldmapFillMapHeader *fieldmap_fill_get_mapheader(const struct FieldmapFillMapConnection *connection) __asm__("mapconnection_get_mapheader");
+void CpuFastSet(const void *src, void *dest, u32 mode);
+void CpuSet(const void *src, void *dest, u32 mode);
+
+void InitBackupMapLayoutData(const u16 *map, u16 width, u16 height);
+void InitBackupMapLayoutConnections(const struct FieldmapFillMapHeader *mapHeader);
+void FillConnection(s32 x, s32 y, const struct FieldmapFillMapHeader *connectedMapHeader,
+                    s32 x2, s32 y2, s32 width, s32 height);
+void FillSouthConnection(const struct FieldmapFillMapHeader *mapHeader,
+                         const struct FieldmapFillMapHeader *connectedMapHeader, s32 offset);
+void FillNorthConnection(const struct FieldmapFillMapHeader *mapHeader,
+                         const struct FieldmapFillMapHeader *connectedMapHeader, s32 offset);
+void FillWestConnection(const struct FieldmapFillMapHeader *mapHeader,
+                        const struct FieldmapFillMapHeader *connectedMapHeader, s32 offset);
+void FillEastConnection(const struct FieldmapFillMapHeader *mapHeader,
+                        const struct FieldmapFillMapHeader *connectedMapHeader, s32 offset);
+
+#define FIELDMAP_FILL_MAP_OFFSET 7
+#define FIELDMAP_FILL_MAP_OFFSET_W 15
+#define FIELDMAP_FILL_MAP_OFFSET_H 14
+#define FIELDMAP_FILL_MAX_MAP_DATA_SIZE 0x2800
+#define FIELDMAP_FILL_UNDEFINED_WORD 0x03FF03FF
+#define FIELDMAP_FILL_CPU_FAST_CONTROL 0x01001400
+#define FIELDMAP_FILL_CPUSET_COUNT_MASK 0x001FFFFF
 u16 LoadBgTiles(u8 bg, const void *src, u16 size, u16 destOffset);
 void *decompress_and_copy_tile_data_to_vram(u8 bg, const void *src, u32 size, u16 offset, u8 mode);
 void DecompressAndLoadBgGfxUsingHeap(u8 bg, const void *src, u32 size, u16 offset, u8 mode);
@@ -742,6 +812,269 @@ u16 GetBehaviorByMetatileId(u16 metatile)
     {
         return 0xFF;
     }
+}
+#endif
+
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_INIT_MAP_LAYOUT_DATA)
+void InitMapLayoutData(const struct FieldmapFillMapHeader *mapHeader)
+{
+    const struct FieldmapFillMapLayout *mapLayout = mapHeader->mapLayout;
+    u32 fillValue = FIELDMAP_FILL_UNDEFINED_WORD;
+
+    CpuFastSet(&fillValue, gFieldmapFillBackupMapData, FIELDMAP_FILL_CPU_FAST_CONTROL);
+
+    gFieldmapFillBackupMapLayout.map = gFieldmapFillBackupMapData;
+    gFieldmapFillBackupMapLayout.width = mapLayout->width + FIELDMAP_FILL_MAP_OFFSET_W;
+    gFieldmapFillBackupMapLayout.height = mapLayout->height + FIELDMAP_FILL_MAP_OFFSET_H;
+
+    if (gFieldmapFillBackupMapLayout.width * gFieldmapFillBackupMapLayout.height > FIELDMAP_FILL_MAX_MAP_DATA_SIZE)
+        return;
+
+    InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
+    InitBackupMapLayoutConnections(mapHeader);
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_INIT_BACKUP_MAP_LAYOUT_DATA)
+void InitBackupMapLayoutData(const u16 *map, u16 width, u16 height)
+{
+    u16 *dest;
+    s32 y;
+
+    dest = gFieldmapFillBackupMapLayout.map;
+    dest += gFieldmapFillBackupMapLayout.width * FIELDMAP_FILL_MAP_OFFSET + FIELDMAP_FILL_MAP_OFFSET;
+
+    for (y = 0; y < height; y++)
+    {
+        CpuSet(map, dest, width);
+        dest += width + FIELDMAP_FILL_MAP_OFFSET_W;
+        map += width;
+    }
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_INIT_BACKUP_MAP_LAYOUT_CONNECTIONS)
+void InitBackupMapLayoutConnections(const struct FieldmapFillMapHeader *mapHeader)
+{
+    s32 count;
+    s32 i;
+    s32 offset;
+    const struct FieldmapFillMapConnection *connection;
+    const struct FieldmapFillMapHeader *connectedMapHeader;
+
+    if (!mapHeader->connections)
+        return;
+
+    count = mapHeader->connections->count;
+    connection = mapHeader->connections->connections;
+
+    *(u32 *)&gFieldmapFillMapConnectionFlags =
+        *(const u32 *)(gFieldmapFillDummyConnectionFlagsBacking + 8);
+
+    for (i = 0; i < count; i++, connection++)
+    {
+        connectedMapHeader = fieldmap_fill_get_mapheader(connection);
+        offset = connection->offset;
+
+        switch (connection->direction)
+        {
+        case FIELDMAP_CONNECTION_SOUTH:
+            FillSouthConnection(mapHeader, connectedMapHeader, offset);
+            gFieldmapFillMapConnectionFlags |= 1;
+            break;
+        case FIELDMAP_CONNECTION_NORTH:
+            FillNorthConnection(mapHeader, connectedMapHeader, offset);
+            gFieldmapFillMapConnectionFlags |= 2;
+            break;
+        case FIELDMAP_CONNECTION_WEST:
+            FillWestConnection(mapHeader, connectedMapHeader, offset);
+            gFieldmapFillMapConnectionFlags |= 4;
+            break;
+        case FIELDMAP_CONNECTION_EAST:
+            FillEastConnection(mapHeader, connectedMapHeader, offset);
+            gFieldmapFillMapConnectionFlags |= 8;
+            break;
+        }
+    }
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_FILL_CONNECTION)
+void FillConnection(s32 x, s32 y, const struct FieldmapFillMapHeader *connectedMapHeader,
+                    s32 x2, s32 y2, s32 width, s32 height)
+{
+    s32 i;
+    const u16 *src;
+    u16 *dest;
+    s32 mapWidth;
+
+    mapWidth = connectedMapHeader->mapLayout->width;
+    src = &connectedMapHeader->mapLayout->map[mapWidth * y2 + x2];
+    dest = &gFieldmapFillBackupMapLayout.map[gFieldmapFillBackupMapLayout.width * y + x];
+
+    for (i = 0; i < height; i++)
+    {
+        CpuSet(src, dest, width & FIELDMAP_FILL_CPUSET_COUNT_MASK);
+        dest += gFieldmapFillBackupMapLayout.width;
+        src += mapWidth;
+    }
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_FILL_SOUTH_CONNECTION)
+void FillSouthConnection(const struct FieldmapFillMapHeader *mapHeader,
+                         const struct FieldmapFillMapHeader *connectedMapHeader, s32 offset)
+{
+    s32 x, y;
+    s32 x2;
+    s32 width;
+    s32 connectedWidth;
+
+    if (!connectedMapHeader)
+        return;
+
+    connectedWidth = connectedMapHeader->mapLayout->width;
+    x = offset + FIELDMAP_FILL_MAP_OFFSET;
+    y = mapHeader->mapLayout->height + FIELDMAP_FILL_MAP_OFFSET;
+
+    if (x < 0)
+    {
+        x2 = -x;
+        x += connectedWidth;
+        if (x < gFieldmapFillBackupMapLayout.width)
+            width = x;
+        else
+            width = gFieldmapFillBackupMapLayout.width;
+        x = 0;
+    }
+    else
+    {
+        x2 = 0;
+        if (x + connectedWidth < gFieldmapFillBackupMapLayout.width)
+            width = connectedWidth;
+        else
+            width = gFieldmapFillBackupMapLayout.width - x;
+    }
+
+    FillConnection(x, y, connectedMapHeader, x2, 0, width, FIELDMAP_FILL_MAP_OFFSET);
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_FILL_NORTH_CONNECTION)
+void FillNorthConnection(const struct FieldmapFillMapHeader *mapHeader,
+                         const struct FieldmapFillMapHeader *connectedMapHeader, s32 offset)
+{
+    s32 x;
+    s32 x2, y2;
+    s32 width;
+    s32 connectedWidth, connectedHeight;
+
+    if (!connectedMapHeader)
+        return;
+
+    connectedWidth = connectedMapHeader->mapLayout->width;
+    connectedHeight = connectedMapHeader->mapLayout->height;
+    x = offset + FIELDMAP_FILL_MAP_OFFSET;
+    y2 = connectedHeight - FIELDMAP_FILL_MAP_OFFSET;
+
+    if (x < 0)
+    {
+        x2 = -x;
+        x += connectedWidth;
+        if (x < gFieldmapFillBackupMapLayout.width)
+            width = x;
+        else
+            width = gFieldmapFillBackupMapLayout.width;
+        x = 0;
+    }
+    else
+    {
+        x2 = 0;
+        if (x + connectedWidth < gFieldmapFillBackupMapLayout.width)
+            width = connectedWidth;
+        else
+            width = gFieldmapFillBackupMapLayout.width - x;
+    }
+
+    FillConnection(x, 0, connectedMapHeader, x2, y2, width, FIELDMAP_FILL_MAP_OFFSET);
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_FILL_WEST_CONNECTION)
+void FillWestConnection(const struct FieldmapFillMapHeader *mapHeader,
+                        const struct FieldmapFillMapHeader *connectedMapHeader, s32 offset)
+{
+    s32 y;
+    s32 x2, y2;
+    s32 height;
+    s32 connectedWidth, connectedHeight;
+
+    if (!connectedMapHeader)
+        return;
+
+    connectedWidth = connectedMapHeader->mapLayout->width;
+    connectedHeight = connectedMapHeader->mapLayout->height;
+    y = offset + FIELDMAP_FILL_MAP_OFFSET;
+    x2 = connectedWidth - FIELDMAP_FILL_MAP_OFFSET;
+
+    if (y < 0)
+    {
+        y2 = -y;
+        if (y + connectedHeight < gFieldmapFillBackupMapLayout.height)
+            height = y + connectedHeight;
+        else
+            height = gFieldmapFillBackupMapLayout.height;
+        y = 0;
+    }
+    else
+    {
+        y2 = 0;
+        if (y + connectedHeight < gFieldmapFillBackupMapLayout.height)
+            height = connectedHeight;
+        else
+            height = gFieldmapFillBackupMapLayout.height - y;
+    }
+
+    FillConnection(0, y, connectedMapHeader, x2, y2, FIELDMAP_FILL_MAP_OFFSET, height);
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_FILL_EAST_CONNECTION)
+void FillEastConnection(const struct FieldmapFillMapHeader *mapHeader,
+                        const struct FieldmapFillMapHeader *connectedMapHeader, s32 offset)
+{
+    s32 x, y;
+    s32 y2;
+    s32 height;
+    s32 connectedHeight;
+
+    if (!connectedMapHeader)
+        return;
+
+    connectedHeight = connectedMapHeader->mapLayout->height;
+    x = mapHeader->mapLayout->width + FIELDMAP_FILL_MAP_OFFSET;
+    y = offset + FIELDMAP_FILL_MAP_OFFSET;
+
+    if (y < 0)
+    {
+        y2 = -y;
+        if (y + connectedHeight < gFieldmapFillBackupMapLayout.height)
+            height = y + connectedHeight;
+        else
+            height = gFieldmapFillBackupMapLayout.height;
+        y = 0;
+    }
+    else
+    {
+        y2 = 0;
+        if (y + connectedHeight < gFieldmapFillBackupMapLayout.height)
+            height = connectedHeight;
+        else
+            height = gFieldmapFillBackupMapLayout.height - y;
+    }
+
+    FillConnection(x, y, connectedMapHeader, 0, y2, FIELDMAP_FILL_MAP_OFFSET + 1, height);
 }
 #endif
 

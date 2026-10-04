@@ -1967,6 +1967,13 @@ add_custom_target(field_specials_found_abandoned_ship_room_6_key_candidate
 
 set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
 list(FIND LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/fieldmap.o"
+    FIELDMAP_PREFIX_OBJECT_INDEX)
+if(FIELDMAP_PREFIX_OBJECT_INDEX EQUAL -1)
+    message(FATAL_ERROR "fieldmap.o anchor missing from ASM_OBJECTS")
+endif()
+list(REMOVE_AT LINK_ASM_OBJECTS ${FIELDMAP_PREFIX_OBJECT_INDEX})
+list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks_after_task_run_per_step_callback.o"
     FIELD_TASKS_SUFFIX_OBJECT_INDEX)
 if(FIELD_TASKS_SUFFIX_OBJECT_INDEX EQUAL -1)
@@ -7296,6 +7303,70 @@ add_agbcc_module(POKEMON_STORAGE_ITEM_INFO_HELPERS pokemon_storage_system_item_i
         "DrawItemInfoWindow=148")
 list(APPEND ALL_OBJECTS "${POKEMON_STORAGE_ITEM_INFO_HELPERS_C_OBJECT}")
 # END BATCH4721 POKEMON STORAGE ITEM INFO HELPERS
+
+add_agbcc_module(FIELDMAP_INIT_MAP_LAYOUT_DATA fieldmap_init_map_layout_data NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_INIT_MAP_LAYOUT_DATA
+    SYMBOL_SIZES "InitMapLayoutData=92")
+add_custom_target(fieldmap_init_map_layout_data_candidate
+    DEPENDS "${FIELDMAP_INIT_MAP_LAYOUT_DATA_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_INIT_MAP_LAYOUT_DATA_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_INIT_BACKUP_MAP_LAYOUT_DATA fieldmap_init_backup_map_layout_data NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_INIT_BACKUP_MAP_LAYOUT_DATA
+    SYMBOL_SIZES "InitBackupMapLayoutData=88")
+add_custom_target(fieldmap_init_backup_map_layout_data_candidate
+    DEPENDS "${FIELDMAP_INIT_BACKUP_MAP_LAYOUT_DATA_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_INIT_BACKUP_MAP_LAYOUT_DATA_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_INIT_BACKUP_MAP_LAYOUT_CONNECTIONS fieldmap_init_backup_map_layout_connections NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_INIT_BACKUP_MAP_LAYOUT_CONNECTIONS
+    SYMBOL_SIZES "InitBackupMapLayoutConnections=140")
+add_custom_target(fieldmap_init_backup_map_layout_connections_candidate
+    DEPENDS "${FIELDMAP_INIT_BACKUP_MAP_LAYOUT_CONNECTIONS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_INIT_BACKUP_MAP_LAYOUT_CONNECTIONS_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_FILL_CONNECTION fieldmap_fill_connection NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_FILL_CONNECTION
+    SYMBOL_SIZES "FillConnection=100")
+add_custom_target(fieldmap_fill_connection_candidate
+    DEPENDS "${FIELDMAP_FILL_CONNECTION_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_FILL_CONNECTION_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_FILL_SOUTH_CONNECTION fieldmap_fill_south_connection NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_FILL_SOUTH_CONNECTION
+    SYMBOL_SIZES "FillSouthConnection=104")
+add_custom_target(fieldmap_fill_south_connection_candidate
+    DEPENDS "${FIELDMAP_FILL_SOUTH_CONNECTION_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_FILL_SOUTH_CONNECTION_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_FILL_NORTH_CONNECTION fieldmap_fill_north_connection NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_FILL_NORTH_CONNECTION
+    SYMBOL_SIZES "FillNorthConnection=96")
+add_custom_target(fieldmap_fill_north_connection_candidate
+    DEPENDS "${FIELDMAP_FILL_NORTH_CONNECTION_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_FILL_NORTH_CONNECTION_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_FILL_WEST_CONNECTION fieldmap_fill_west_connection NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_FILL_WEST_CONNECTION
+    SYMBOL_SIZES "FillWestConnection=96")
+add_custom_target(fieldmap_fill_west_connection_candidate
+    DEPENDS "${FIELDMAP_FILL_WEST_CONNECTION_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_FILL_WEST_CONNECTION_C_OBJECT}")
+
+add_agbcc_module(FIELDMAP_FILL_EAST_CONNECTION fieldmap_fill_east_connection NO_APPEND
+    SOURCE fieldmap
+    DEFINES FIELDMAP_FUNCTION_MODE FIELDMAP_FILL_EAST_CONNECTION
+    SYMBOL_SIZES "FillEastConnection=100")
+add_custom_target(fieldmap_fill_east_connection_candidate
+    DEPENDS "${FIELDMAP_FILL_EAST_CONNECTION_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${FIELDMAP_FILL_EAST_CONNECTION_C_OBJECT}")
 
 add_agbcc_module(FIELDMAP_MAP_GRID_GET_Z_COORD_AT fieldmap_map_grid_get_z_coord_at NO_APPEND
     SOURCE fieldmap
