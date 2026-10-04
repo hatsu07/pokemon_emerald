@@ -772,6 +772,7 @@ _08087C1C: .4byte gMapHeader
 
 .ifndef FIELDMAP_STOP_AFTER_MAP_GRID_GET_METATILE_ID_AT
 
+.ifndef FIELDMAP_SKIP_MAP_GRID_GET_METATILE_BEHAVIOR_AT
 	thumb_func_start MapGridGetMetatileBehaviorAt
 MapGridGetMetatileBehaviorAt:
 	push {lr}
@@ -785,6 +786,9 @@ MapGridGetMetatileBehaviorAt:
 	pop {r1}
 	bx r1
 	thumb_func_end MapGridGetMetatileBehaviorAt
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_MAP_GRID_GET_METATILE_BEHAVIOR_AT
 
 	thumb_func_start MapGridGetMetatileLayerTypeAt
 MapGridGetMetatileLayerTypeAt:
@@ -2369,6 +2373,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif

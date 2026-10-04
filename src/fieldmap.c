@@ -67,6 +67,18 @@ u8 MapGridIsImpassableAt(s32 x, s32 y)
 }
 #endif
 
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MAP_GRID_GET_METATILE_BEHAVIOR_AT)
+u32 MapGridGetMetatileIdAt(s32 x, s32 y);
+u32 GetBehaviorByMetatileId(u16 metatile);
+
+u32 MapGridGetMetatileBehaviorAt(s32 x, s32 y)
+{
+    u16 metatile = MapGridGetMetatileIdAt(x, y);
+
+    return GetBehaviorByMetatileId(metatile) & 0xFF;
+}
+#endif
+
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_MAP_GRID_GET_METATILE_ID_AT)
 u32 MapGridGetMetatileIdAt(s32 x, s32 y)
 {
