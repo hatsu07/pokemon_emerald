@@ -1354,6 +1354,7 @@ _08087FFC: .4byte sBackupMapData
 
 .ifndef FIELDMAP_STOP_AFTER_MOVE_MAP_VIEW_TO_BACKUP
 
+.ifndef FIELDMAP_SKIP_GET_MAP_BORDER_ID_AT
 	thumb_func_start GetMapBorderIdAt
 GetMapBorderIdAt:
 	push {r4, r5, lr}
@@ -1477,6 +1478,9 @@ _080880E6:
 	pop {r1}
 	bx r1
 	thumb_func_end GetMapBorderIdAt
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_GET_MAP_BORDER_ID_AT
 
 	thumb_func_start GetPostCameraMoveMapBorderId
 GetPostCameraMoveMapBorderId:
@@ -2409,6 +2413,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif

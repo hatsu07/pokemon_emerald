@@ -29,6 +29,14 @@ struct FieldmapMapHeader
     struct FieldmapMapLayout *mapLayout;
 };
 
+struct FieldmapMapConnectionFlags
+{
+    u8 south:1;
+    u8 north:1;
+    u8 west:1;
+    u8 east:1;
+};
+
 struct FieldmapSaveBlock1
 {
     s16 x;
@@ -39,6 +47,7 @@ struct FieldmapSaveBlock1
 
 extern struct FieldmapBackupMapLayout gFieldmapBackupMapLayout __asm__("sRuntimeWork19");
 extern struct FieldmapMapHeader gFieldmapMapHeader __asm__("gMapHeader");
+extern struct FieldmapMapConnectionFlags gFieldmapMapConnectionFlags __asm__("sMapConnectionFlags");
 extern struct FieldmapSaveBlock1 *gFieldmapSaveBlock1 __asm__("gSaveBlock1Ptr");
 extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
 
@@ -62,6 +71,47 @@ extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
     (FieldmapCoordsWithinMapGridBounds(x, y) \
      ? gFieldmapBackupMapLayout.map[(x) + gFieldmapBackupMapLayout.width * (y)] \
      : FieldmapMapGridGetBorderTileAt(x, y))
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_GET_MAP_BORDER_ID_AT)
+int GetMapBorderIdAt(int x, int y)
+{
+    if (FieldmapMapGridGetTileAt(x, y) == FIELDMAP_METATILE_ID_UNDEFINED)
+        return -1;
+
+    if (x >= (gFieldmapBackupMapLayout.width - 8))
+    {
+        if (!gFieldmapMapConnectionFlags.east)
+            return -1;
+
+        return 4;
+    }
+    else if (x < 7)
+    {
+        if (!gFieldmapMapConnectionFlags.west)
+            return -1;
+
+        return 3;
+    }
+    else if (y >= (gFieldmapBackupMapLayout.height - 7))
+    {
+        if (!gFieldmapMapConnectionFlags.south)
+            return -1;
+
+        return 1;
+    }
+    else if (y < 7)
+    {
+        if (!gFieldmapMapConnectionFlags.north)
+            return -1;
+
+        return 2;
+    }
+    else
+    {
+        return 0;
+    }
+}
+#endif
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_SAVED_MAP_VIEW_IS_EMPTY)
 u32 SavedMapViewIsEmpty(void)
