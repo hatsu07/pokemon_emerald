@@ -43,6 +43,15 @@ struct FieldmapDirectionVector
     s32 y;
 };
 
+struct FieldmapMapConnection
+{
+    u8 direction;
+    u8 padding[3];
+    s32 offset;
+    u8 mapGroup;
+    u8 mapNum;
+};
+
 struct FieldmapSaveBlock1
 {
     s16 x;
@@ -60,6 +69,10 @@ extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
 
 #define FIELDMAP_METATILE_ID_UNDEFINED 0x3FF
 #define FIELDMAP_METATILE_COLLISION_MASK 0xC00
+#define FIELDMAP_CONNECTION_SOUTH 1
+#define FIELDMAP_CONNECTION_NORTH 2
+#define FIELDMAP_CONNECTION_WEST  3
+#define FIELDMAP_CONNECTION_EAST  4
 
 #define FieldmapCoordsWithinMapGridBounds(x, y) \
     ((x) >= 0 && (x) < gFieldmapBackupMapLayout.width \
@@ -134,6 +147,36 @@ u32 CanCameraMoveInDirection(int direction)
         return FALSE;
 
     return TRUE;
+}
+#endif
+
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_SET_POSITION_FROM_CONNECTION)
+const struct FieldmapMapHeader *mapconnection_get_mapheader(const struct FieldmapMapConnection *connection);
+
+void SetPositionFromConnection(const struct FieldmapMapConnection *connection, int direction, s32 x, s32 y)
+{
+    const struct FieldmapMapHeader *mapHeader;
+
+    mapHeader = mapconnection_get_mapheader(connection);
+    switch (direction)
+    {
+    case FIELDMAP_CONNECTION_EAST:
+        gFieldmapSaveBlock1->x = -x;
+        gFieldmapSaveBlock1->y -= connection->offset;
+        break;
+    case FIELDMAP_CONNECTION_WEST:
+        gFieldmapSaveBlock1->x = mapHeader->mapLayout->width;
+        gFieldmapSaveBlock1->y -= connection->offset;
+        break;
+    case FIELDMAP_CONNECTION_SOUTH:
+        gFieldmapSaveBlock1->x -= connection->offset;
+        gFieldmapSaveBlock1->y = -y;
+        break;
+    case FIELDMAP_CONNECTION_NORTH:
+        gFieldmapSaveBlock1->x -= connection->offset;
+        gFieldmapSaveBlock1->y = mapHeader->mapLayout->height;
+        break;
+    }
 }
 #endif
 

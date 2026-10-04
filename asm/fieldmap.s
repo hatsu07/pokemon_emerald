@@ -1552,6 +1552,7 @@ _08088156:
 
 .ifndef FIELDMAP_STOP_AFTER_CAN_CAMERA_MOVE_IN_DIRECTION
 
+.ifndef FIELDMAP_SKIP_SET_POSITION_FROM_CONNECTION
 	thumb_func_start SetPositionFromConnection
 SetPositionFromConnection:
 	push {r4, r5, r6, r7, lr}
@@ -1624,6 +1625,9 @@ _080881D6:
 	.align 2, 0
 _080881DC: .4byte gSaveBlock1Ptr
 	thumb_func_end SetPositionFromConnection
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_SET_POSITION_FROM_CONNECTION
 
 	thumb_func_start CameraMove
 CameraMove:
@@ -2421,6 +2425,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif
