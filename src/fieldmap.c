@@ -62,6 +62,22 @@ extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
      ? gFieldmapBackupMapLayout.map[(x) + gFieldmapBackupMapLayout.width * (y)] \
      : FieldmapMapGridGetBorderTileAt(x, y))
 
+#if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_SAVED_MAP_VIEW_IS_EMPTY)
+u32 SavedMapViewIsEmpty(void)
+{
+    u16 i;
+    u32 marker = 0;
+
+    for (i = 0; i < 0x200; i++)
+        marker |= gFieldmapSaveBlock1->mapView[i];
+
+    if (marker == 0)
+        return TRUE;
+    else
+        return FALSE;
+}
+#endif
+
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_SAVE_MAP_VIEW)
 void SaveMapView(void) __asm__("save_serialize_map");
 

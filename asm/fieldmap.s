@@ -1006,6 +1006,7 @@ _08087D98: .4byte sBackupMapData
 
 .ifndef FIELDMAP_STOP_AFTER_SAVE_SERIALIZE_MAP
 
+.ifndef FIELDMAP_SKIP_SAVED_MAP_VIEW_IS_EMPTY
 	thumb_func_start SavedMapViewIsEmpty
 SavedMapViewIsEmpty:
 	push {r4, lr}
@@ -1040,6 +1041,9 @@ _08087DD2:
 	pop {r1}
 	bx r1
 	thumb_func_end SavedMapViewIsEmpty
+.endif
+
+.ifndef FIELDMAP_STOP_AFTER_SAVED_MAP_VIEW_IS_EMPTY
 
 	thumb_func_start ClearSavedMapView
 ClearSavedMapView:
@@ -2393,6 +2397,7 @@ _0808874A:
 	pop {r0}
 	bx r0
 	thumb_func_end apply_map_tileset1_tileset2_palette
+.endif
 .endif
 .endif
 .endif
