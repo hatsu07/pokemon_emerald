@@ -99,24 +99,7 @@ _080FA86E:
 	.align 2, 0
 	thumb_func_end AdjustSecretPowerSpritePixelOffsets
 
-	.section .text.fldeff_misc_after_set_up_field_move_secret_power, "ax", %progbits
-
-	thumb_func_start FieldCallback_SecretBaseCave
-FieldCallback_SecretBaseCave:
-	push {lr}
-	bl GetCursorSelectionMonId
-	ldr r1, _080FA964
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	str r0, [r1]
-	ldr r0, _080FA968
-	bl ScriptContext1_SetupScript
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080FA964: .4byte gFieldEffectArguments
-_080FA968: .4byte SecretBase_EventScript_OpenIndentEntranceAfterMove
-	thumb_func_end FieldCallback_SecretBaseCave
+	.section .text.fldeff_misc_after_field_callback_secret_base_cave, "ax", %progbits
 
 	thumb_func_start FldEff_UseSecretPowerCave
 FldEff_UseSecretPowerCave:

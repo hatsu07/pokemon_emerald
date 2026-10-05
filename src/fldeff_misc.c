@@ -36,6 +36,10 @@ void FieldCallback_PrepareFadeInFromMenu(void);
 void FieldCallback_SecretBaseCave(void);
 void FieldCallback_SecretBaseTree(void);
 void FieldCallback_SecretBaseShrub(void);
+extern u32 gFieldEffectArguments[];
+extern const u8 SecretBase_EventScript_OpenIndentEntranceAfterMove[];
+u8 GetCursorSelectionMonId(void);
+void ScriptContext1_SetupScript(const u8 *script);
 
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_COMPUTER_SCREEN_OPEN_EFFECT)
 void ComputerScreenOpenEffect(u16 increment, u16 unused, u8 priority)
@@ -117,6 +121,14 @@ void Task_ComputerScreenOpenEffect(u8 taskId)
         return;
     }
     task->data[0]++;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FIELD_CALLBACK_SECRET_BASE_CAVE)
+void FieldCallback_SecretBaseCave(void)
+{
+    gFieldEffectArguments[0] = GetCursorSelectionMonId();
+    ScriptContext1_SetupScript(SecretBase_EventScript_OpenIndentEntranceAfterMove);
 }
 #endif
 
