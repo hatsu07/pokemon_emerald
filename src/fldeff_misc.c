@@ -45,6 +45,7 @@ void ScriptContext1_SetupScript(const u8 *script);
 u8 oei_task_add(void);
 void StartSecretBaseCaveFieldEffect(void);
 void StartSecretBaseTreeFieldEffect(void);
+void StartSecretBaseShrubFieldEffect(void);
 void FieldEffectActiveListRemove(u8 id);
 u32 FieldEffectStart(u8 id);
 
@@ -254,6 +255,17 @@ void FieldCallback_SecretBaseTree(void)
 {
     gFieldEffectArguments[0] = GetCursorSelectionMonId();
     ScriptContext1_SetupScript(SecretBase_EventScript_OpenClumpEntranceAfterMove);
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FLDEFF_USE_SECRET_POWER_TREE)
+bool8 FldEff_UseSecretPowerTree(void)
+{
+    u8 taskId = oei_task_add();
+
+    gTasks[taskId].data[8] = (u32)StartSecretBaseShrubFieldEffect >> 16;
+    gTasks[taskId].data[9] = (u32)StartSecretBaseShrubFieldEffect;
+    return FALSE;
 }
 #endif
 

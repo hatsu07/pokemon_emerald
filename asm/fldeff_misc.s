@@ -219,28 +219,7 @@ _080FAB44: .4byte gPlayerAvatar
 
 	.section .text.fldeff_misc_after_field_callback_secret_base_tree, "ax", %progbits
 
-	thumb_func_start FldEff_UseSecretPowerTree
-FldEff_UseSecretPowerTree:
-	push {lr}
-	bl oei_task_add
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080FAC00
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	ldr r2, _080FAC04
-	lsrs r0, r2, #0x10
-	strh r0, [r1, #0x18]
-	strh r2, [r1, #0x1a]
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080FAC00: .4byte gTasks
-_080FAC04: .4byte StartSecretBaseShrubFieldEffect
-	thumb_func_end FldEff_UseSecretPowerTree
+	.section .text.fldeff_misc_after_fldeff_use_secret_power_tree, "ax", %progbits
 
 	thumb_func_start StartSecretBaseShrubFieldEffect
 StartSecretBaseShrubFieldEffect:
