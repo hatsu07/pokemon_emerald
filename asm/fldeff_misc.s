@@ -139,19 +139,7 @@ _080FA9F4: .4byte gPlayerAvatar
 _080FA9F8: .4byte gFieldEffectArguments
 	thumb_func_end FldEff_SecretPowerCave
 
-	.section .text.fldeff_misc_after_fldeff_use_secret_power_shrub, "ax", %progbits
-
-	thumb_func_start StartSecretBaseTreeFieldEffect
-StartSecretBaseTreeFieldEffect:
-	push {lr}
-	movs r0, #0x1a
-	bl FieldEffectActiveListRemove
-	movs r0, #0x38
-	bl FieldEffectStart
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end StartSecretBaseTreeFieldEffect
+	.section .text.fldeff_misc_after_start_secret_base_tree_field_effect, "ax", %progbits
 
 	thumb_func_start FldEff_SecretPowerTree
 FldEff_SecretPowerTree:

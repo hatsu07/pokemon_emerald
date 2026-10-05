@@ -206,6 +206,14 @@ void StartSecretBaseCaveFieldEffect(void)
 }
 #endif
 
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_START_SECRET_BASE_TREE_FIELD_EFFECT)
+void StartSecretBaseTreeFieldEffect(void)
+{
+    FieldEffectActiveListRemove(0x1A);
+    FieldEffectStart(0x38);
+}
+#endif
+
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FLDEFF_USE_SECRET_POWER_CAVE)
 bool8 FldEff_UseSecretPowerCave(void)
 {
