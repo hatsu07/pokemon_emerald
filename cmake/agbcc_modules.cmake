@@ -7986,3 +7986,14 @@ list(APPEND ALL_OBJECTS "${FLDEFF_MISC_WATERING_BERRY_TREE_C_OBJECT}")
 add_agbcc_module(ITEM_SUFFIX_ACCESSOR_TAIL item_suffix_accessor_tail NO_APPEND
     SOURCE item_suffix_accessor_tail)
 list(APPEND ALL_OBJECTS "${ITEM_SUFFIX_ACCESSOR_TAIL_C_OBJECT}")
+# item.c Battle Pyramid tail matching-C replacement.
+add_agbcc_module(ITEM_PYRAMID_TAIL item NO_APPEND
+    SOURCE item
+    DEFINES ITEM_FUNCTION_MODE=1
+    SYMBOL_SIZES
+        "CountTotalItemQuantityInBag=80"
+        "CheckPyramidBagHasItem=120"
+        "CheckPyramidBagHasSpace=128"
+        "AddPyramidBagItem=304"
+        "RemovePyramidBagItem=296")
+list(APPEND ALL_OBJECTS "${ITEM_PYRAMID_TAIL_C_OBJECT}")
