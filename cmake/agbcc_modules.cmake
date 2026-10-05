@@ -1988,61 +1988,31 @@ list(REMOVE_ITEM LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks_after_set_cracked_floor_hole.o"
     "${ASM_BUILD_DIR}/field_tasks_after_cracked_floor_per_step.o"
     "${ASM_BUILD_DIR}/field_tasks_after_set_muddy_slope_metatile.o")
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o" FIELD_CONTROL_AVATAR_SUFFIX_OBJECT_INDEX)
-if(FIELD_CONTROL_AVATAR_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_control_avatar suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_get_player_position.o" FIELD_CONTROL_AVATAR_POSITION_SUFFIX_OBJECT_INDEX)
-if(FIELD_CONTROL_AVATAR_POSITION_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_control_avatar position suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_POSITION_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_get_in_front_position.o" FIELD_CONTROL_AVATAR_IN_FRONT_SUFFIX_OBJECT_INDEX)
-if(FIELD_CONTROL_AVATAR_IN_FRONT_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_control_avatar in-front suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_IN_FRONT_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_get_current_metatile_behavior.o" FIELD_CONTROL_AVATAR_CURRENT_METATILE_SUFFIX_OBJECT_INDEX)
-if(FIELD_CONTROL_AVATAR_CURRENT_METATILE_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_control_avatar current-metatile suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_CURRENT_METATILE_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_interaction_script.o" FIELD_CONTROL_AVATAR_INTERACTION_SUFFIX_OBJECT_INDEX)
-if(FIELD_CONTROL_AVATAR_INTERACTION_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_control_avatar interaction suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_INTERACTION_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_get_interaction_script.o" FIELD_CONTROL_AVATAR_GET_INTERACTION_SUFFIX_OBJECT_INDEX)
-if(FIELD_CONTROL_AVATAR_GET_INTERACTION_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_control_avatar get-interaction suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_GET_INTERACTION_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o" FIELD_CONTROL_AVATAR_LINK_PLAYER_SUFFIX_OBJECT_INDEX)
-if(FIELD_CONTROL_AVATAR_LINK_PLAYER_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_control_avatar link-player suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_LINK_PLAYER_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar.o" FIELD_CONTROL_AVATAR_OBJECT_INDEX)
-if(FIELD_CONTROL_AVATAR_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_control_avatar.o anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_OBJECT_INDEX})
-list(INSERT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_OBJECT_INDEX}
-    "${FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT_C_OBJECT}"
+# field_control_avatar is fully C-owned. Historical wrapper paths can
+# disappear with the legacy ASM owner, so they are no longer mandatory
+# configure-time anchors. Link order itself is fixed by
+# FIELD_CONTROL_AVATAR_TEXT_PLACEMENT.
+list(REMOVE_ITEM LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/field_control_avatar.o"
     "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o"
-    "${FIELD_CONTROL_AVATAR_GET_PLAYER_POSITION_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_control_avatar_after_get_player_position.o"
-    "${FIELD_CONTROL_AVATAR_GET_IN_FRONT_POSITION_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_control_avatar_after_get_in_front_position.o"
-    "${FIELD_CONTROL_AVATAR_GET_CURRENT_METATILE_BEHAVIOR_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_control_avatar_after_get_current_metatile_behavior.o"
-    "${FIELD_CONTROL_AVATAR_TRY_START_INTERACTION_SCRIPT_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_interaction_script.o"
-    "${FIELD_CONTROL_AVATAR_GET_INTERACTION_SCRIPT_C_OBJECT}"
     "${ASM_BUILD_DIR}/field_control_avatar_after_get_interaction_script.o"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o")
+
+# These 35 modules are defined before LINK_ASM_OBJECTS is finalized.
+# The remaining six front/interaction modules are defined later and appended
+# to ALL_OBJECTS in the Batch4666 dependency block.
+list(APPEND LINK_ASM_OBJECTS
+    "${FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_PLAYER_POSITION_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_IN_FRONT_POSITION_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_CURRENT_METATILE_BEHAVIOR_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_TRY_START_INTERACTION_SCRIPT_C_OBJECT}"
+    "${FIELD_CONTROL_AVATAR_GET_INTERACTION_SCRIPT_C_OBJECT}"
     "${FIELD_CONTROL_AVATAR_GET_INTERACTED_LINK_PLAYER_SCRIPT_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o"
     "${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_DOWN_SCRIPT_C_OBJECT}"
     "${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_EMERGE_SCRIPT_C_OBJECT}"
     "${FIELD_CONTROL_AVATAR_TRY_START_STEP_BASED_SCRIPT_C_OBJECT}"
@@ -7260,11 +7230,17 @@ add_agbcc_module(FIELD_CONTROL_AVATAR_GET_INTERACTED_WATER_SCRIPT field_control_
     DEFINES FIELD_CONTROL_AVATAR_FUNCTION_MODE FIELD_CONTROL_AVATAR_GET_INTERACTED_WATER_SCRIPT
     SYMBOL_SIZES "GetInteractedWaterScript=124")
 
-# Preserve all prior progressive-split blocks above. They may still use the
-# exhausted wrapper paths as list(FIND) anchors. Only the final ALL_OBJECTS
-# state is changed here.
+# field_control_avatar is fully C-owned. The six modules below are defined
+# after the main LINK_ASM_OBJECTS assembly, so keep them in the final dependency
+# set here while removing every retired ASM owner/wrapper path.
 list(REMOVE_ITEM ALL_OBJECTS
+    "${ASM_BUILD_DIR}/field_control_avatar.o"
     "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_player_position.o"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_in_front_position.o"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_current_metatile_behavior.o"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_interaction_script.o"
+    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interaction_script.o"
     "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o")
 
 list(APPEND ALL_OBJECTS

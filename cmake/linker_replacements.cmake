@@ -1843,89 +1843,11 @@ replace_linker_text_placement(
 # END MATCHING AGBCC MYSTERY_GIFT OWNER BATCH4627
 
 set(FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
-    "${FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o(.text);")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o(.text);"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o(.text);\n        ${FIELD_CONTROL_AVATAR_GET_PLAYER_POSITION_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_get_player_position.o(.text);"
-    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
-    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_player_position.o(.text);"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_player_position.o(.text);\n        ${FIELD_CONTROL_AVATAR_GET_IN_FRONT_POSITION_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_get_in_front_position.o(.text);"
-    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
-    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_in_front_position.o(.text);"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_in_front_position.o(.text);\n        ${FIELD_CONTROL_AVATAR_GET_CURRENT_METATILE_BEHAVIOR_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_get_current_metatile_behavior.o(.text);"
-    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
-    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_current_metatile_behavior.o(.text);"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_current_metatile_behavior.o(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_INTERACTION_SCRIPT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_try_start_interaction_script.o(.text);"
-    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
-    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_interaction_script.o(.text);"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_interaction_script.o(.text);\n        ${FIELD_CONTROL_AVATAR_GET_INTERACTION_SCRIPT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_get_interaction_script.o(.text);"
-    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
-    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interaction_script.o(.text);"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interaction_script.o(.text);\n        ${FIELD_CONTROL_AVATAR_GET_INTERACTED_LINK_PLAYER_SCRIPT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o(.text);"
-    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
-    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o(.text);"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_DOWN_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_EMERGE_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_STEP_BASED_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_COORD_EVENT_SCRIPT_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_try_start_coord_event_script.o(.text);"
-    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
-    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_coord_event_script.o(.text);"
-    "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_coord_event_script.o(.text);\n        ${FIELD_CONTROL_AVATAR_CLEAR_HAPPINESS_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_UPDATE_HAPPINESS_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_CLEAR_POISON_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_UPDATE_POISON_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_RESTART_WILD_ENCOUNTER_IMMUNITY_STEPS_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_CHECK_STANDARD_WILD_ENCOUNTER_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_check_standard_wild_encounter.o(.text);"
-    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
-    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_control_avatar_after_check_standard_wild_encounter.o(.text);"
-    "${FIELD_CONTROL_AVATAR_TRY_ARROW_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_WARP_EVENT_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_IS_WARP_METATILE_BEHAVIOR_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_IS_ARROW_WARP_METATILE_BEHAVIOR_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_MAP_POSITION_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_SETUP_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_DOOR_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_POSITION_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_control_avatar_after_get_warp_event_at_position.o(.text);"
-    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
-    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_control_avatar_after_get_warp_event_at_position.o(.text);"
-    "${FIELD_CONTROL_AVATAR_TRY_RUN_COORD_EVENT_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_POSITION_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_MAP_POSITION_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_BACKGROUND_EVENT_AT_POSITION_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_DIVE_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_SET_DIVE_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_EVENT_OBJECT_SCRIPT_POINTER_PLAYER_FACING_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_SET_CABLE_CLUB_WARP_C_OBJECT}(.text);"
-    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
-    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_control_avatar_after_try_start_coord_event_script.o(.text);"
-    "${FIELD_CONTROL_AVATAR_TRY_START_MISC_WALKING_SCRIPTS_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_STEP_COUNT_SCRIPT_C_OBJECT}(.text);"
-    FIELD_CONTROL_AVATAR_TEXT_PLACEMENT
-    "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}")
+    "${FIELD_CONTROL_AVATAR_CLEAR_PLAYER_INPUT_C_OBJECT}(.text);\n        ${C_BUILD_DIR}/field_control_avatar_field_get_player_input.o(.text);\n        ${C_BUILD_DIR}/field_control_avatar_process_player_field_input.o(.text);\n        ${FIELD_CONTROL_AVATAR_GET_PLAYER_POSITION_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_IN_FRONT_POSITION_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_CURRENT_METATILE_BEHAVIOR_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_INTERACTION_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_INTERACTION_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_INTERACTED_LINK_PLAYER_SCRIPT_C_OBJECT}(.text);\n        ${C_BUILD_DIR}/field_control_avatar_get_interacted_event_object_script.o(.text);\n        ${C_BUILD_DIR}/field_control_avatar_get_interacted_background_event_script.o(.text);\n        ${C_BUILD_DIR}/field_control_avatar_get_interacted_metatile_script.o(.text);\n        ${C_BUILD_DIR}/field_control_avatar_get_interacted_water_script.o(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_DOWN_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_SETUP_DIVE_EMERGE_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_STEP_BASED_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_COORD_EVENT_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_MISC_WALKING_SCRIPTS_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_STEP_COUNT_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_CLEAR_HAPPINESS_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_UPDATE_HAPPINESS_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_CLEAR_POISON_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_UPDATE_POISON_STEP_COUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_RESTART_WILD_ENCOUNTER_IMMUNITY_STEPS_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_CHECK_STANDARD_WILD_ENCOUNTER_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_ARROW_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_START_WARP_EVENT_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_IS_WARP_METATILE_BEHAVIOR_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_IS_ARROW_WARP_METATILE_BEHAVIOR_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_MAP_POSITION_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_SETUP_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_DOOR_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_WARP_EVENT_AT_POSITION_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_RUN_COORD_EVENT_SCRIPT_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_POSITION_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_COORD_EVENT_SCRIPT_AT_MAP_POSITION_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_BACKGROUND_EVENT_AT_POSITION_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_DIVE_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_TRY_SET_DIVE_WARP_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_GET_EVENT_OBJECT_SCRIPT_POINTER_PLAYER_FACING_C_OBJECT}(.text);\n        ${FIELD_CONTROL_AVATAR_SET_CABLE_CLUB_WARP_C_OBJECT}(.text);")
 replace_linker_text_placement(
     field_control_avatar
     "${FIELD_CONTROL_AVATAR_TEXT_PLACEMENT}"
-    "Field control avatar FieldClearPlayerInput and GetPlayerPosition C replacements")
-
-# BEGIN BATCH4666 FIELD CONTROL AVATAR REMAINING FRONT
-set(BATCH4666_FIELD_INPUT_ASM "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o(.text);")
-set(BATCH4666_FIELD_INPUT_C
-    "${C_BUILD_DIR}/field_control_avatar_field_get_player_input.o(.text);\n${C_BUILD_DIR}/field_control_avatar_process_player_field_input.o(.text);")
-string(FIND "${LINKER_SCRIPT_CONTENT}" "${BATCH4666_FIELD_INPUT_ASM}" BATCH4666_FIELD_INPUT_POS)
-if(BATCH4666_FIELD_INPUT_POS EQUAL -1)
-    message(FATAL_ERROR "Batch4666 field input ASM placement missing")
-endif()
-string(REPLACE "${BATCH4666_FIELD_INPUT_ASM}" "${BATCH4666_FIELD_INPUT_C}"
-    LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
-
-set(BATCH4666_INTERACTION_ASM "${ASM_BUILD_DIR}/field_control_avatar_after_get_interacted_link_player_script.o(.text);")
-set(BATCH4666_INTERACTION_C
-    "${C_BUILD_DIR}/field_control_avatar_get_interacted_event_object_script.o(.text);\n${C_BUILD_DIR}/field_control_avatar_get_interacted_background_event_script.o(.text);\n${C_BUILD_DIR}/field_control_avatar_get_interacted_metatile_script.o(.text);\n${C_BUILD_DIR}/field_control_avatar_get_interacted_water_script.o(.text);")
-string(FIND "${LINKER_SCRIPT_CONTENT}" "${BATCH4666_INTERACTION_ASM}" BATCH4666_INTERACTION_POS)
-if(BATCH4666_INTERACTION_POS EQUAL -1)
-    message(FATAL_ERROR "Batch4666 interaction ASM placement missing")
-endif()
-string(REPLACE "${BATCH4666_INTERACTION_ASM}" "${BATCH4666_INTERACTION_C}"
-    LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
-# END BATCH4666 FIELD CONTROL AVATAR REMAINING FRONT
-
+    "Field control avatar complete C replacement")
 
 # BEGIN BATCH4679 POKEMON STORAGE TRANSFER TAIL LINKER
 string(CONCAT POKEMON_STORAGE_TRANSFER_TAIL_OLD_PLACEMENT

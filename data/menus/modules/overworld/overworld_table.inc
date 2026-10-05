@@ -26,7 +26,7 @@ sDummyWarpData: @ 0x0830FC88
 	.2byte 0xFFFF, 0x00FF, 0xFFFF, 0xFFFF, 0x04B0, 0x0000, 0x0E10, 0x0000
 	.2byte 0x04B0, 0x0000, 0x0960, 0x0000, 0x0032, 0x0000, 0x0050, 0x0000
 	.2byte 0xFFD4, 0xFFFF, 0x002C, 0x0000
-	@ pret/pokeemerald-jp direct xref for 0x0830FCB0: field_control_avatar.s: GetInteractedEventObjectScript, GetInteractedLinkPlayerScript; fieldmap.s: CanCameraMoveInDirection; overworld.s: TryInteractWithPlayer
+	@ pret/pokeemerald-jp direct xref for 0x0830FCB0: field_control_avatar.c: GetInteractedEventObjectScript, GetInteractedLinkPlayerScript; fieldmap.s: CanCameraMoveInDirection; overworld.s: TryInteractWithPlayer
 	.globl gDirectionToVectors
 gDirectionToVectors: @ 0x0830FCB0
 	@ struct UCoords32 { s32 x; s32 y; }, indexed by direction.
