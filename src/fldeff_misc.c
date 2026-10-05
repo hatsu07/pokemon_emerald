@@ -39,6 +39,7 @@ void FieldCallback_SecretBaseShrub(void);
 extern u32 gFieldEffectArguments[];
 extern const u8 SecretBase_EventScript_OpenIndentEntranceAfterMove[];
 extern const u8 SecretBase_EventScript_OpenTreeEntranceAfterMove[];
+extern const u8 SecretBase_EventScript_OpenClumpEntranceAfterMove[];
 u8 GetCursorSelectionMonId(void);
 void ScriptContext1_SetupScript(const u8 *script);
 u8 oei_task_add(void);
@@ -245,6 +246,14 @@ void TreeEntranceSpriteCallbackEnd(struct FldeffMiscCallbackSprite *sprite)
 {
     FieldEffectStop(sprite, 0x38);
     EnableBothScriptContexts();
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FIELD_CALLBACK_SECRET_BASE_TREE)
+void FieldCallback_SecretBaseTree(void)
+{
+    gFieldEffectArguments[0] = GetCursorSelectionMonId();
+    ScriptContext1_SetupScript(SecretBase_EventScript_OpenClumpEntranceAfterMove);
 }
 #endif
 

@@ -217,22 +217,7 @@ _080FAB44: .4byte gPlayerAvatar
 
 	.section .text.fldeff_misc_after_tree_entrance_sprite_callback_end, "ax", %progbits
 
-	thumb_func_start FieldCallback_SecretBaseTree
-FieldCallback_SecretBaseTree:
-	push {lr}
-	bl GetCursorSelectionMonId
-	ldr r1, _080FABD4
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	str r0, [r1]
-	ldr r0, _080FABD8
-	bl ScriptContext1_SetupScript
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080FABD4: .4byte gFieldEffectArguments
-_080FABD8: .4byte SecretBase_EventScript_OpenClumpEntranceAfterMove
-	thumb_func_end FieldCallback_SecretBaseTree
+	.section .text.fldeff_misc_after_field_callback_secret_base_tree, "ax", %progbits
 
 	thumb_func_start FldEff_UseSecretPowerTree
 FldEff_UseSecretPowerTree:
