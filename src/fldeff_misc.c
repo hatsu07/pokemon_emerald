@@ -76,6 +76,7 @@ struct FldeffMiscCallbackSprite
 void PlaySE(u16 songNum);
 void TreeEntranceSpriteCallback2(struct FldeffMiscCallbackSprite *sprite);
 void TreeEntranceSpriteCallbackEnd(struct FldeffMiscCallbackSprite *sprite);
+void CaveEntranceSpriteCallback2(struct FldeffMiscCallbackSprite *sprite);
 void ShrubEntranceSpriteCallback2(struct FldeffMiscCallbackSprite *sprite);
 void CaveEntranceSpriteCallbackEnd(struct FldeffMiscCallbackSprite *sprite);
 void ToggleSecretBaseEntranceMetatile(void);
@@ -301,6 +302,15 @@ bool8 FldEff_SecretPowerShrub(void)
                  gSprites[gPlayerAvatar.spriteId].x + gFieldEffectArguments[5],
                  gSprites[gPlayerAvatar.spriteId].y + gFieldEffectArguments[6], 0x94);
     return FALSE;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_SHRUB_ENTRANCE_SPRITE_CALLBACK_1)
+void ShrubEntranceSpriteCallback1(struct FldeffMiscCallbackSprite *sprite)
+{
+    PlaySE(0xA9);
+    sprite->data0 = 0;
+    sprite->callback = CaveEntranceSpriteCallback2;
 }
 #endif
 

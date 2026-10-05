@@ -225,22 +225,7 @@ _080FAB44: .4byte gPlayerAvatar
 
 	.section .text.fldeff_misc_after_fldeff_secret_power_shrub, "ax", %progbits
 
-	thumb_func_start ShrubEntranceSpriteCallback1
-ShrubEntranceSpriteCallback1:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #0xa9
-	bl PlaySE
-	movs r0, #0
-	strh r0, [r4, #0x2e]
-	ldr r0, _080FAC84
-	str r0, [r4, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080FAC84: .4byte CaveEntranceSpriteCallback2
-	thumb_func_end ShrubEntranceSpriteCallback1
+	.section .text.fldeff_misc_after_shrub_entrance_sprite_callback_1, "ax", %progbits
 
 	thumb_func_start CaveEntranceSpriteCallback2
 CaveEntranceSpriteCallback2:
