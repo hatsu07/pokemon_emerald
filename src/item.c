@@ -55,6 +55,28 @@ extern struct PyramidBagMenuStateCompat gPyramidBagMenuState;
 void *Alloc(u32 size);
 void Free(void *ptr);
 
+#define LOCAL_PC_ITEMS_COUNT 50
+#define LOCAL_MAX_PC_ITEM_CAPACITY 999
+#define LOCAL_ITEM_MACH_BIKE 0x103
+#define LOCAL_ITEM_ACRO_BIKE 0x110
+
+struct SaveBlock1ItemsCompat
+{
+    u8 filler000[0x496];
+    u16 registeredItem;
+    struct ItemSlotCompat pcItems[LOCAL_PC_ITEMS_COUNT];
+};
+
+typedef char AssertSaveBlock1RegisteredItemOffset[
+    (((u32)&((struct SaveBlock1ItemsCompat *)0)->registeredItem) == 0x496) ? 1 : -1];
+typedef char AssertSaveBlock1PcItemsOffset[
+    (((u32)&((struct SaveBlock1ItemsCompat *)0)->pcItems) == 0x498) ? 1 : -1];
+typedef char AssertSaveBlock1PcItemsSize[
+    (sizeof(((struct SaveBlock1ItemsCompat *)0)->pcItems) == 0xC8) ? 1 : -1];
+
+extern struct SaveBlock1ItemsCompat *gSaveBlock1Ptr;
+void *AllocZeroed(u32 size);
+
 #if defined(ITEM_FUNCTION_MODE) && ITEM_FUNCTION_MODE == 1
 
 u16 CountTotalItemQuantityInBag(u16 itemId)
@@ -344,6 +366,156 @@ void ClearBag(void)
 
     for (i = 0; i < LOCAL_POCKETS_COUNT; i++)
         ClearItemSlots(gBagPockets[i].itemSlots, gBagPockets[i].capacity);
+}
+
+#endif
+
+#if defined(ITEM_FUNCTION_MODE) && ITEM_FUNCTION_MODE == 3
+
+void ClearItemSlots(struct ItemSlotCompat *itemSlots, u8 itemCount)
+{
+    u16 i;
+
+    for (i = 0; i < itemCount; i++)
+    {
+        itemSlots[i].itemId = ITEM_NONE;
+        SetBagItemQuantity(&itemSlots[i].quantity, 0);
+    }
+}
+
+s32 FindFreePCItemSlot(void)
+{
+    s8 i;
+
+    for (i = 0; i < LOCAL_PC_ITEMS_COUNT; i++)
+    {
+        if (gSaveBlock1Ptr->pcItems[i].itemId == ITEM_NONE)
+            return i;
+    }
+
+    return -1;
+}
+
+u8 CountUsedPCItemSlots(void)
+{
+    u8 usedSlots = 0;
+    u8 i;
+
+    for (i = 0; i < LOCAL_PC_ITEMS_COUNT; i++)
+    {
+        if (gSaveBlock1Ptr->pcItems[i].itemId != ITEM_NONE)
+            usedSlots++;
+    }
+
+    return usedSlots;
+}
+
+bool8 CheckPCHasItem(u16 itemId, u16 count)
+{
+    u8 i;
+
+    for (i = 0; i < LOCAL_PC_ITEMS_COUNT; i++)
+    {
+        if (gSaveBlock1Ptr->pcItems[i].itemId == itemId
+         && GetPCItemQuantity(&gSaveBlock1Ptr->pcItems[i].quantity) >= count)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+bool8 AddPCItem(u16 itemId, u16 count)
+{
+    u8 i;
+    s8 freeSlot;
+    u16 ownedCount;
+    struct ItemSlotCompat *newItems;
+
+    newItems = AllocZeroed(sizeof(gSaveBlock1Ptr->pcItems));
+    memcpy(newItems, gSaveBlock1Ptr->pcItems, sizeof(gSaveBlock1Ptr->pcItems));
+
+    for (i = 0; i < LOCAL_PC_ITEMS_COUNT; i++)
+    {
+        if (newItems[i].itemId == itemId)
+        {
+            ownedCount = GetPCItemQuantity(&newItems[i].quantity);
+            if (ownedCount + count <= LOCAL_MAX_PC_ITEM_CAPACITY)
+            {
+                SetPCItemQuantity(&newItems[i].quantity, ownedCount + count);
+                memcpy(gSaveBlock1Ptr->pcItems, newItems, sizeof(gSaveBlock1Ptr->pcItems));
+                Free(newItems);
+                return TRUE;
+            }
+
+            count += ownedCount - LOCAL_MAX_PC_ITEM_CAPACITY;
+            SetPCItemQuantity(&newItems[i].quantity, LOCAL_MAX_PC_ITEM_CAPACITY);
+            if (count == 0)
+            {
+                memcpy(gSaveBlock1Ptr->pcItems, newItems, sizeof(gSaveBlock1Ptr->pcItems));
+                Free(newItems);
+                return TRUE;
+            }
+        }
+    }
+
+    if (count > 0)
+    {
+        freeSlot = FindFreePCItemSlot();
+        if (freeSlot == -1)
+        {
+            Free(newItems);
+            return FALSE;
+        }
+
+        newItems[freeSlot].itemId = itemId;
+        SetPCItemQuantity(&newItems[freeSlot].quantity, count);
+    }
+
+    memcpy(gSaveBlock1Ptr->pcItems, newItems, sizeof(gSaveBlock1Ptr->pcItems));
+    Free(newItems);
+    return TRUE;
+}
+
+void RemovePCItem(u8 index, u16 count)
+{
+    gSaveBlock1Ptr->pcItems[index].quantity -= count;
+    if (gSaveBlock1Ptr->pcItems[index].quantity == 0)
+    {
+        gSaveBlock1Ptr->pcItems[index].itemId = ITEM_NONE;
+        CompactPCItems();
+    }
+}
+
+void CompactPCItems(void)
+{
+    u16 i;
+    u16 j;
+
+    for (i = 0; i < LOCAL_PC_ITEMS_COUNT - 1; i++)
+    {
+        for (j = i + 1; j < LOCAL_PC_ITEMS_COUNT; j++)
+        {
+            if (gSaveBlock1Ptr->pcItems[i].itemId == ITEM_NONE)
+            {
+                struct ItemSlotCompat temp = gSaveBlock1Ptr->pcItems[i];
+                gSaveBlock1Ptr->pcItems[i] = gSaveBlock1Ptr->pcItems[j];
+                gSaveBlock1Ptr->pcItems[j] = temp;
+            }
+        }
+    }
+}
+
+void SwapRegisteredBike(void)
+{
+    switch (gSaveBlock1Ptr->registeredItem)
+    {
+    case LOCAL_ITEM_MACH_BIKE:
+        gSaveBlock1Ptr->registeredItem = LOCAL_ITEM_ACRO_BIKE;
+        break;
+    case LOCAL_ITEM_ACRO_BIKE:
+        gSaveBlock1Ptr->registeredItem = LOCAL_ITEM_MACH_BIKE;
+        break;
+    }
 }
 
 #endif

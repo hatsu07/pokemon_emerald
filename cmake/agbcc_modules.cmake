@@ -8010,3 +8010,17 @@ add_agbcc_module(ITEM_BAG_POCKET_TAIL item_bag_pocket_tail NO_APPEND
         "MoveItemSlotInList=104"
         "ClearBag=40")
 list(APPEND ALL_OBJECTS "${ITEM_BAG_POCKET_TAIL_C_OBJECT}")
+# item.c PC item and registered-bike matching-C replacement.
+add_agbcc_module(ITEM_PC_BIKE_TAIL item_pc_bike_tail NO_APPEND
+    SOURCE item
+    DEFINES ITEM_FUNCTION_MODE=3
+    SYMBOL_SIZES
+        "ClearItemSlots=48"
+        "FindFreePCItemSlot=56"
+        "CountUsedPCItemSlots=56"
+        "CheckPCHasItem=84"
+        "AddPCItem=216"
+        "RemovePCItem=60"
+        "CompactPCItems=88"
+        "SwapRegisteredBike=56")
+list(APPEND ALL_OBJECTS "${ITEM_PC_BIKE_TAIL_C_OBJECT}")
