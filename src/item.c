@@ -519,3 +519,343 @@ void SwapRegisteredBike(void)
 }
 
 #endif
+
+#if defined(ITEM_FUNCTION_MODE) && ITEM_FUNCTION_MODE == 4
+
+#define LOCAL_FLAG_STORING_ITEMS_IN_PYRAMID_BAG 0x4004
+#define LOCAL_FIRST_BERRY_ITEM 0x85
+#define LOCAL_ITEM_AFTER_LAST_BERRY 0xB3
+#define LOCAL_TMHM_POCKET_INDEX 2
+#define LOCAL_BERRIES_POCKET_INDEX 3
+#define LOCAL_MAX_BAG_ITEM_CAPACITY 99
+#define LOCAL_MAX_BERRY_CAPACITY 999
+#define LOCAL_VAR_SECRET_BASE_LOW_TV_FLAGS 0x40EE
+#define LOCAL_VAR_SECRET_BASE_LAST_ITEM_USED 0x40ED
+#define LOCAL_SECRET_BASE_USED_BAG 0x200
+
+extern u16 gSpecialVar_Result;
+
+bool8 InBattlePyramid(void);
+bool8 FlagGet(u16 flag);
+bool8 CurMapIsSecretBase(void);
+u16 VarGet(u16 varId);
+void VarSet(u16 varId, u16 value);
+u8 GetItemListPosition(u8 pocket);
+bool8 CheckPyramidBagHasItem(u16 itemId, u16 count);
+bool8 CheckPyramidBagHasSpace(u16 itemId, u16 count);
+
+bool8 IsBagPocketNonEmpty(u8 pocket)
+{
+    u8 i;
+
+    for (i = 0; i < gBagPockets[pocket - 1].capacity; i++)
+    {
+        if (gBagPockets[pocket - 1].itemSlots[i].itemId != ITEM_NONE)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+bool8 CheckBagHasItem(u16 itemId, u16 count)
+{
+    u8 i;
+    u8 pocket;
+
+    if (ItemId_GetPocket(itemId) == 0)
+        return FALSE;
+
+    if (InBattlePyramid() || FlagGet(LOCAL_FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
+        return CheckPyramidBagHasItem(itemId, count);
+
+    pocket = ItemId_GetPocket(itemId) - 1;
+
+    for (i = 0; i < gBagPockets[pocket].capacity; i++)
+    {
+        if (gBagPockets[pocket].itemSlots[i].itemId == itemId)
+        {
+            u16 quantity = GetBagItemQuantity(&gBagPockets[pocket].itemSlots[i].quantity);
+
+            if (quantity >= count)
+                return TRUE;
+
+            count -= quantity;
+            if (count == 0)
+                return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
+bool8 HasAtLeastOneBerry(void)
+{
+    u16 i;
+
+    for (i = LOCAL_FIRST_BERRY_ITEM; i < LOCAL_ITEM_AFTER_LAST_BERRY; i++)
+    {
+        if (CheckBagHasItem(i, 1) == TRUE)
+        {
+            gSpecialVar_Result = TRUE;
+            return TRUE;
+        }
+    }
+
+    gSpecialVar_Result = FALSE;
+    return FALSE;
+}
+
+bool8 CheckBagHasSpace(u16 itemId, u16 count)
+{
+    u8 i;
+    u8 pocket;
+    u16 slotCapacity;
+    u16 ownedCount;
+
+    if (ItemId_GetPocket(itemId) == 0)
+        return FALSE;
+
+    if (InBattlePyramid() || FlagGet(LOCAL_FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
+        return CheckPyramidBagHasSpace(itemId, count);
+
+    pocket = ItemId_GetPocket(itemId) - 1;
+    if (pocket != LOCAL_BERRIES_POCKET_INDEX)
+        slotCapacity = LOCAL_MAX_BAG_ITEM_CAPACITY;
+    else
+        slotCapacity = LOCAL_MAX_BERRY_CAPACITY;
+
+    for (i = 0; i < gBagPockets[pocket].capacity; i++)
+    {
+        if (gBagPockets[pocket].itemSlots[i].itemId == itemId)
+        {
+            ownedCount = GetBagItemQuantity(&gBagPockets[pocket].itemSlots[i].quantity);
+            if (ownedCount + count <= slotCapacity)
+                return TRUE;
+
+            if (pocket == LOCAL_TMHM_POCKET_INDEX || pocket == LOCAL_BERRIES_POCKET_INDEX)
+                return FALSE;
+
+            count -= slotCapacity - ownedCount;
+            if (count == 0)
+                break;
+        }
+    }
+
+    if (count > 0)
+    {
+        for (i = 0; i < gBagPockets[pocket].capacity; i++)
+        {
+            if (gBagPockets[pocket].itemSlots[i].itemId == ITEM_NONE)
+            {
+                if (count > slotCapacity)
+                {
+                    if (pocket == LOCAL_TMHM_POCKET_INDEX || pocket == LOCAL_BERRIES_POCKET_INDEX)
+                        return FALSE;
+
+                    count -= slotCapacity;
+                }
+                else
+                {
+                    count = 0;
+                    break;
+                }
+            }
+        }
+
+        if (count > 0)
+            return FALSE;
+    }
+
+    return TRUE;
+}
+
+bool8 AddBagItem(u16 itemId, u16 count)
+{
+    u8 i;
+
+    if (ItemId_GetPocket(itemId) == 0)
+        return FALSE;
+
+    if (InBattlePyramid() || FlagGet(LOCAL_FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
+        return AddPyramidBagItem(itemId, count);
+    else
+    {
+        struct BagPocketCompat *itemPocket;
+        struct ItemSlotCompat *newItems;
+        u16 slotCapacity;
+        u16 ownedCount;
+        u8 pocket = ItemId_GetPocket(itemId) - 1;
+
+        itemPocket = &gBagPockets[pocket];
+        newItems = AllocZeroed(itemPocket->capacity * sizeof(struct ItemSlotCompat));
+        memcpy(newItems, itemPocket->itemSlots, itemPocket->capacity * sizeof(struct ItemSlotCompat));
+
+        if (pocket != LOCAL_BERRIES_POCKET_INDEX)
+            slotCapacity = LOCAL_MAX_BAG_ITEM_CAPACITY;
+        else
+            slotCapacity = LOCAL_MAX_BERRY_CAPACITY;
+
+        for (i = 0; i < itemPocket->capacity; i++)
+        {
+            if (newItems[i].itemId == itemId)
+            {
+                ownedCount = GetBagItemQuantity(&newItems[i].quantity);
+                if (ownedCount + count <= slotCapacity)
+                {
+                    SetBagItemQuantity(&newItems[i].quantity, ownedCount + count);
+                    memcpy(itemPocket->itemSlots, newItems, itemPocket->capacity * sizeof(struct ItemSlotCompat));
+                    Free(newItems);
+                    return TRUE;
+                }
+                else
+                {
+                    if (pocket == LOCAL_TMHM_POCKET_INDEX || pocket == LOCAL_BERRIES_POCKET_INDEX)
+                    {
+                        Free(newItems);
+                        return FALSE;
+                    }
+                    else
+                    {
+                        count -= slotCapacity - ownedCount;
+                        SetBagItemQuantity(&newItems[i].quantity, slotCapacity);
+                        if (count == 0)
+                            break;
+                    }
+                }
+            }
+        }
+
+        if (count > 0)
+        {
+            for (i = 0; i < itemPocket->capacity; i++)
+            {
+                if (newItems[i].itemId == ITEM_NONE)
+                {
+                    newItems[i].itemId = itemId;
+                    if (count > slotCapacity)
+                    {
+                        if (pocket == LOCAL_TMHM_POCKET_INDEX || pocket == LOCAL_BERRIES_POCKET_INDEX)
+                        {
+                            Free(newItems);
+                            return FALSE;
+                        }
+
+                        count -= slotCapacity;
+                        SetBagItemQuantity(&newItems[i].quantity, slotCapacity);
+                    }
+                    else
+                    {
+                        SetBagItemQuantity(&newItems[i].quantity, count);
+                        count = 0;
+                        break;
+                    }
+                }
+            }
+
+            if (count > 0)
+            {
+                Free(newItems);
+                return FALSE;
+            }
+        }
+
+        memcpy(itemPocket->itemSlots, newItems, itemPocket->capacity * sizeof(struct ItemSlotCompat));
+        Free(newItems);
+        return TRUE;
+    }
+}
+
+bool8 RemoveBagItem(u16 itemId, u16 count)
+{
+    u8 i;
+    u16 totalQuantity = 0;
+
+    if (ItemId_GetPocket(itemId) == 0 || itemId == ITEM_NONE)
+        return FALSE;
+
+    if (InBattlePyramid() || FlagGet(LOCAL_FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
+        return RemovePyramidBagItem(itemId, count);
+    else
+    {
+        u8 pocket;
+        u8 var;
+        u16 ownedCount;
+        struct BagPocketCompat *itemPocket;
+
+        pocket = ItemId_GetPocket(itemId) - 1;
+        itemPocket = &gBagPockets[pocket];
+
+        for (i = 0; i < itemPocket->capacity; i++)
+        {
+            if (itemPocket->itemSlots[i].itemId == itemId)
+                totalQuantity += GetBagItemQuantity(&itemPocket->itemSlots[i].quantity);
+        }
+
+        if (totalQuantity < count)
+            return FALSE;
+
+        if (CurMapIsSecretBase() == TRUE)
+        {
+            VarSet(
+                LOCAL_VAR_SECRET_BASE_LOW_TV_FLAGS,
+                VarGet(LOCAL_VAR_SECRET_BASE_LOW_TV_FLAGS) | LOCAL_SECRET_BASE_USED_BAG);
+            VarSet(LOCAL_VAR_SECRET_BASE_LAST_ITEM_USED, itemId);
+        }
+
+        var = GetItemListPosition(pocket);
+        if (itemPocket->capacity > var
+         && itemPocket->itemSlots[var].itemId == itemId)
+        {
+            ownedCount = GetBagItemQuantity(&itemPocket->itemSlots[var].quantity);
+            if (ownedCount >= count)
+            {
+                SetBagItemQuantity(&itemPocket->itemSlots[var].quantity, ownedCount - count);
+                count = 0;
+            }
+            else
+            {
+                count -= ownedCount;
+                SetBagItemQuantity(&itemPocket->itemSlots[var].quantity, 0);
+            }
+
+            if (GetBagItemQuantity(&itemPocket->itemSlots[var].quantity) == 0)
+                itemPocket->itemSlots[var].itemId = ITEM_NONE;
+
+            if (count == 0)
+                return TRUE;
+        }
+
+        for (i = 0; i < itemPocket->capacity; i++)
+        {
+            if (itemPocket->itemSlots[i].itemId == itemId)
+            {
+                ownedCount = GetBagItemQuantity(&itemPocket->itemSlots[i].quantity);
+                if (ownedCount >= count)
+                {
+                    SetBagItemQuantity(&itemPocket->itemSlots[i].quantity, ownedCount - count);
+                    count = 0;
+                }
+                else
+                {
+                    count -= ownedCount;
+                    SetBagItemQuantity(&itemPocket->itemSlots[i].quantity, 0);
+                }
+
+                if (GetBagItemQuantity(&itemPocket->itemSlots[i].quantity) == 0)
+                    itemPocket->itemSlots[i].itemId = ITEM_NONE;
+
+                if (count == 0)
+                    return TRUE;
+            }
+        }
+
+        return TRUE;
+    }
+}
+
+u8 GetPocketByItemId(u16 itemId)
+{
+    return ItemId_GetPocket(itemId);
+}
+
+#endif

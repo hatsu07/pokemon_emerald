@@ -8024,3 +8024,16 @@ add_agbcc_module(ITEM_PC_BIKE_TAIL item_pc_bike_tail NO_APPEND
         "CompactPCItems=88"
         "SwapRegisteredBike=56")
 list(APPEND ALL_OBJECTS "${ITEM_PC_BIKE_TAIL_C_OBJECT}")
+# item.c normal bag matching-C replacement.
+add_agbcc_module(ITEM_NORMAL_BAG_TAIL item_bag_core_tail NO_APPEND
+    SOURCE item
+    DEFINES ITEM_FUNCTION_MODE=4
+    SYMBOL_SIZES
+        "IsBagPocketNonEmpty=56"
+        "CheckBagHasItem=160"
+        "HasAtLeastOneBerry=60"
+        "CheckBagHasSpace=296"
+        "AddBagItem=380"
+        "RemoveBagItem=452"
+        "GetPocketByItemId=20")
+list(APPEND ALL_OBJECTS "${ITEM_NORMAL_BAG_TAIL_C_OBJECT}")
