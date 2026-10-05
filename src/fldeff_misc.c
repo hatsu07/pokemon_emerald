@@ -43,6 +43,7 @@ u8 GetCursorSelectionMonId(void);
 void ScriptContext1_SetupScript(const u8 *script);
 u8 oei_task_add(void);
 void StartSecretBaseCaveFieldEffect(void);
+void StartSecretBaseTreeFieldEffect(void);
 void FieldEffectActiveListRemove(u8 id);
 u32 FieldEffectStart(u8 id);
 
@@ -141,6 +142,17 @@ void Task_ComputerScreenOpenEffect(u8 taskId)
         return;
     }
     task->data[0]++;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FLDEFF_USE_SECRET_POWER_SHRUB)
+bool8 FldEff_UseSecretPowerShrub(void)
+{
+    u8 taskId = oei_task_add();
+
+    gTasks[taskId].data[8] = (u32)StartSecretBaseTreeFieldEffect >> 16;
+    gTasks[taskId].data[9] = (u32)StartSecretBaseTreeFieldEffect;
+    return FALSE;
 }
 #endif
 
