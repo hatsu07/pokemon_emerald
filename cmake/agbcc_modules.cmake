@@ -2520,6 +2520,14 @@ add_agbcc_module(FLDEFF_MISC_RECORD_MIXING_SPRITE fldeff_misc_record_mixing_spri
         "DestroyRecordMixingSprite=60")
 list(APPEND ALL_OBJECTS "${FLDEFF_MISC_RECORD_MIXING_SPRITE_C_OBJECT}")
 
+add_agbcc_module(FLDEFF_MISC_GLITTER_MAT_SPARKLE fldeff_misc_glitter_mat_sparkle NO_APPEND
+    SOURCE fldeff_misc
+    DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_GLITTER_MAT_SPARKLE
+    SYMBOL_SIZES
+        "SpriteCB_GlitterMatSparkle=44"
+        "DoSecretBaseGlitterMatSparkle=172")
+list(APPEND ALL_OBJECTS "${FLDEFF_MISC_GLITTER_MAT_SPARKLE_C_OBJECT}")
+
 add_agbcc_module(FLDEFF_MISC_CAVE_ENTRANCE_SPRITE_CALLBACK_1 fldeff_misc_cave_entrance_sprite_callback_1 NO_APPEND
     SOURCE fldeff_misc
     DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_CAVE_ENTRANCE_SPRITE_CALLBACK_1

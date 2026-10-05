@@ -1,6 +1,7 @@
 #include "core/global.h"
 #include "core/task.h"
 #include "field/player_avatar_compat.h"
+#include "field/object_event_full_compat.h"
 #include "graphics/sprite.h"
 #include "graphics/sprite_palette_void.h"
 
@@ -22,6 +23,8 @@ void BlendPalettes(u32 mask, u8 coeff, u16 color);
 #define FLDEFF_MISC_REG_OFFSET_MOSAIC_JP 0x4C
 #define FLDEFF_MISC_SE_FIELD_POISON_JP 0x4F
 #define FLDEFF_MISC_MAX_SPRITES 64
+#define FLDEFF_MISC_FLDEFFOBJ_SPARKLE_JP 22
+#define FLDEFF_MISC_SE_M_HEAL_BELL_JP 195
 
 extern u16 gPlttBufferFaded[];
 
@@ -82,6 +85,8 @@ struct FldeffMiscSprite
 extern struct FldeffMiscSprite gSprites[];
 extern struct Sprite gRecordMixingSprites[] __asm__("gSprites");
 extern struct PlayerAvatar gPlayerAvatar;
+extern struct ObjectEvent gObjectEvents[];
+extern const struct SpriteTemplate *const gFieldEffectObjectTemplatePointers[];
 extern const struct SpritePalette sSpritePalette_RecordMixLights;
 extern const struct SpriteTemplate sSpriteTemplate_RecordMixLights;
 u8 CreateSprite(const void *template, s16 x, s16 y, u8 subpriority);
@@ -89,6 +94,8 @@ void LoadSpritePalette(const struct SpritePalette *palette);
 void GetMapCoordsFromSpritePos(s16 x, s16 y, s16 *destX, s16 *destY);
 void FreeSpritePalette(struct Sprite *sprite);
 void DestroySprite(struct Sprite *sprite);
+void SetSpritePosToOffsetMapCoords(s16 *x, s16 *y, s16 offsetX, s16 offsetY);
+u8 CreateSpriteAtEnd(const struct SpriteTemplate *template, s16 x, s16 y, u8 subpriority);
 
 struct FldeffMiscCallbackSprite
 {
@@ -640,6 +647,40 @@ void DestroyRecordMixingSprite(void)
             FreeSpritePalette(&gRecordMixingSprites[i]);
             DestroySprite(&gRecordMixingSprites[i]);
         }
+    }
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_GLITTER_MAT_SPARKLE)
+void SpriteCB_GlitterMatSparkle(struct Sprite *sprite)
+{
+    sprite->data[0]++;
+
+    if (sprite->data[0] == 8)
+        PlaySE(FLDEFF_MISC_SE_M_HEAL_BELL_JP);
+
+    if (sprite->data[0] >= 32)
+        DestroySprite(sprite);
+}
+
+void DoSecretBaseGlitterMatSparkle(void)
+{
+    s16 x = gObjectEvents[gPlayerAvatar.objectEventId].currentX;
+    s16 y = gObjectEvents[gPlayerAvatar.objectEventId].currentY;
+    u8 spriteId;
+
+    SetSpritePosToOffsetMapCoords(&x, &y, 8, 4);
+
+    spriteId = CreateSpriteAtEnd(
+        gFieldEffectObjectTemplatePointers[FLDEFF_MISC_FLDEFFOBJ_SPARKLE_JP],
+        x, y, 0);
+    if (spriteId != FLDEFF_MISC_MAX_SPRITES)
+    {
+        gRecordMixingSprites[spriteId].coordOffsetEnabled = TRUE;
+        gRecordMixingSprites[spriteId].oam.priority = 1;
+        gRecordMixingSprites[spriteId].oam.paletteNum = 5;
+        gRecordMixingSprites[spriteId].callback = SpriteCB_GlitterMatSparkle;
+        gRecordMixingSprites[spriteId].data[0] = 0;
     }
 }
 #endif
