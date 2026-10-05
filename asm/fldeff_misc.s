@@ -139,24 +139,7 @@ _080FA9F4: .4byte gPlayerAvatar
 _080FA9F8: .4byte gFieldEffectArguments
 	thumb_func_end FldEff_SecretPowerCave
 
-	.section .text.fldeff_misc_after_cave_entrance_sprite_callback_end, "ax", %progbits
-
-	thumb_func_start FieldCallback_SecretBaseShrub
-FieldCallback_SecretBaseShrub:
-	push {lr}
-	bl GetCursorSelectionMonId
-	ldr r1, _080FAA70
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	str r0, [r1]
-	ldr r0, _080FAA74
-	bl ScriptContext1_SetupScript
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080FAA70: .4byte gFieldEffectArguments
-_080FAA74: .4byte SecretBase_EventScript_OpenTreeEntranceAfterMove
-	thumb_func_end FieldCallback_SecretBaseShrub
+	.section .text.fldeff_misc_after_field_callback_secret_base_shrub, "ax", %progbits
 
 	thumb_func_start FldEff_UseSecretPowerShrub
 FldEff_UseSecretPowerShrub:

@@ -38,6 +38,7 @@ void FieldCallback_SecretBaseTree(void);
 void FieldCallback_SecretBaseShrub(void);
 extern u32 gFieldEffectArguments[];
 extern const u8 SecretBase_EventScript_OpenIndentEntranceAfterMove[];
+extern const u8 SecretBase_EventScript_OpenTreeEntranceAfterMove[];
 u8 GetCursorSelectionMonId(void);
 void ScriptContext1_SetupScript(const u8 *script);
 u8 oei_task_add(void);
@@ -140,6 +141,14 @@ void Task_ComputerScreenOpenEffect(u8 taskId)
         return;
     }
     task->data[0]++;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FIELD_CALLBACK_SECRET_BASE_SHRUB)
+void FieldCallback_SecretBaseShrub(void)
+{
+    gFieldEffectArguments[0] = GetCursorSelectionMonId();
+    ScriptContext1_SetupScript(SecretBase_EventScript_OpenTreeEntranceAfterMove);
 }
 #endif
 
