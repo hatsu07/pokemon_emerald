@@ -42,6 +42,8 @@ u8 GetCursorSelectionMonId(void);
 void ScriptContext1_SetupScript(const u8 *script);
 u8 oei_task_add(void);
 void StartSecretBaseCaveFieldEffect(void);
+void FieldEffectActiveListRemove(u8 id);
+u32 FieldEffectStart(u8 id);
 
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_COMPUTER_SCREEN_OPEN_EFFECT)
 void ComputerScreenOpenEffect(u16 increment, u16 unused, u8 priority)
@@ -123,6 +125,14 @@ void Task_ComputerScreenOpenEffect(u8 taskId)
         return;
     }
     task->data[0]++;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_START_SECRET_BASE_CAVE_FIELD_EFFECT)
+void StartSecretBaseCaveFieldEffect(void)
+{
+    FieldEffectActiveListRemove(0xB);
+    FieldEffectStart(0x37);
 }
 #endif
 

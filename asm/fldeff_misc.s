@@ -99,19 +99,7 @@ _080FA86E:
 	.align 2, 0
 	thumb_func_end AdjustSecretPowerSpritePixelOffsets
 
-	.section .text.fldeff_misc_after_fldeff_use_secret_power_cave, "ax", %progbits
-
-	thumb_func_start StartSecretBaseCaveFieldEffect
-StartSecretBaseCaveFieldEffect:
-	push {lr}
-	movs r0, #0xb
-	bl FieldEffectActiveListRemove
-	movs r0, #0x37
-	bl FieldEffectStart
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end StartSecretBaseCaveFieldEffect
+	.section .text.fldeff_misc_after_start_secret_base_cave_field_effect, "ax", %progbits
 
 	thumb_func_start FldEff_SecretPowerCave
 FldEff_SecretPowerCave:
