@@ -35,6 +35,9 @@ void BlendPalettes(u32 mask, u8 coeff, u16 color);
 #define FLDEFF_MISC_DIR_EAST_JP 4
 #define FLDEFF_MISC_PLAYER_AVATAR_FLAG_MACH_BIKE_JP 2
 #define FLDEFF_MISC_PLAYER_AVATAR_FLAG_ACRO_BIKE_JP 4
+#define FLDEFF_MISC_SECRET_BASE_TREE_BEHAVIOR_LEFT_JP 0x96
+#define FLDEFF_MISC_SECRET_BASE_TREE_BEHAVIOR_RIGHT_JP 0x9C
+#define FLDEFF_MISC_METATILE_BEHAVIOR_MASK_JP 0xFFF
 #define FLDEFF_MISC_METATILE_SECRET_BASE_RED_BALLOON_JP 0x338
 #define FLDEFF_MISC_METATILE_SECRET_BASE_BLUE_BALLOON_JP 0x33C
 #define FLDEFF_MISC_METATILE_SECRET_BASE_YELLOW_BALLOON_JP 0x340
@@ -89,6 +92,8 @@ u8 GetPlayerAvatarFlags(void);
 void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
 u16 VarGet(u16 varId);
 u8 MapGridGetMetatileBehaviorAt(s16 x, s16 y);
+u32 FldeffMiscMapGridGetMetatileBehaviorAt(s16 x, s16 y)
+    __asm__("MapGridGetMetatileBehaviorAt");
 bool8 MetatileBehavior_IsSecretBaseCave(u8 behavior);
 bool8 MetatileBehavior_IsSecretBaseTree(u8 behavior);
 bool8 MetatileBehavior_IsSecretBaseShrub(u8 behavior);
@@ -98,6 +103,7 @@ void FieldCallback_SecretBaseTree(void);
 void FieldCallback_SecretBaseShrub(void);
 extern u32 gFieldEffectArguments[];
 extern const u8 sSpriteTemplate_SecretPowerCave[];
+extern const u8 sSpriteTemplate_SecretPowerTree[];
 extern const u8 sSpriteTemplate_SecretPowerShrub[];
 extern const u8 SecretBase_EventScript_OpenIndentEntranceAfterMove[];
 extern const u8 SecretBase_EventScript_OpenTreeEntranceAfterMove[];
@@ -322,6 +328,30 @@ void StartSecretBaseTreeFieldEffect(void)
 {
     FieldEffectActiveListRemove(0x1A);
     FieldEffectStart(0x38);
+}
+#endif
+
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FLDEFF_SECRET_POWER_TREE_EFFECT)
+bool8 FldEff_SecretPowerTree(void)
+{
+    s16 mb = FldeffMiscMapGridGetMetatileBehaviorAt(sFieldMovePosition[0], sFieldMovePosition[1])
+        & FLDEFF_MISC_METATILE_BEHAVIOR_MASK_JP;
+
+    if (mb == FLDEFF_MISC_SECRET_BASE_TREE_BEHAVIOR_LEFT_JP)
+        gFieldEffectArguments[7] = 0;
+    if (mb == FLDEFF_MISC_SECRET_BASE_TREE_BEHAVIOR_RIGHT_JP)
+        gFieldEffectArguments[7] = 2;
+
+    AdjustSecretPowerSpritePixelOffsets();
+    CreateSprite(sSpriteTemplate_SecretPowerTree,
+                 gSprites[gPlayerAvatar.spriteId].x + gFieldEffectArguments[5],
+                 gSprites[gPlayerAvatar.spriteId].y + gFieldEffectArguments[6], 0x94);
+
+    if (gFieldEffectArguments[7] == 1 || gFieldEffectArguments[7] == 3)
+        ToggleSecretBaseEntranceMetatile();
+
+    return FALSE;
 }
 #endif
 
