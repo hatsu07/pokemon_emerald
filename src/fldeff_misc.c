@@ -269,6 +269,14 @@ bool8 FldEff_UseSecretPowerTree(void)
 }
 #endif
 
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_START_SECRET_BASE_SHRUB_FIELD_EFFECT)
+void StartSecretBaseShrubFieldEffect(void)
+{
+    FieldEffectActiveListRemove(0x1B);
+    FieldEffectStart(0x39);
+}
+#endif
+
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FLDEFF_USE_SECRET_POWER_CAVE)
 bool8 FldEff_UseSecretPowerCave(void)
 {

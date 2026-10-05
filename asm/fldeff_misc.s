@@ -221,17 +221,7 @@ _080FAB44: .4byte gPlayerAvatar
 
 	.section .text.fldeff_misc_after_fldeff_use_secret_power_tree, "ax", %progbits
 
-	thumb_func_start StartSecretBaseShrubFieldEffect
-StartSecretBaseShrubFieldEffect:
-	push {lr}
-	movs r0, #0x1b
-	bl FieldEffectActiveListRemove
-	movs r0, #0x39
-	bl FieldEffectStart
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end StartSecretBaseShrubFieldEffect
+	.section .text.fldeff_misc_after_start_secret_base_shrub_field_effect, "ax", %progbits
 
 	thumb_func_start FldEff_SecretPowerShrub
 FldEff_SecretPowerShrub:
