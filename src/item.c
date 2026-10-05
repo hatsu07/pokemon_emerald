@@ -250,3 +250,100 @@ bool8 RemovePyramidBagItem(u16 itemId, u16 count)
 }
 
 #endif
+
+#if defined(ITEM_FUNCTION_MODE) && ITEM_FUNCTION_MODE == 2
+
+#define LOCAL_POCKETS_COUNT 5
+
+void ClearItemSlots(struct ItemSlotCompat *itemSlots, u8 itemCount);
+
+u16 BagGetItemIdByPocketPosition(u8 pocketId, u16 pocketPos)
+{
+    return gBagPockets[pocketId - 1].itemSlots[pocketPos].itemId;
+}
+
+u16 BagGetQuantityByPocketPosition(u8 pocketId, u16 pocketPos)
+{
+    return GetBagItemQuantity(&gBagPockets[pocketId - 1].itemSlots[pocketPos].quantity);
+}
+
+void SwapItemSlots(struct ItemSlotCompat *a, struct ItemSlotCompat *b)
+{
+    struct ItemSlotCompat temp;
+
+    temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+void CompactItemsInBagPocket(struct BagPocketCompat *bagPocket)
+{
+    u16 i;
+    u16 j;
+
+    for (i = 0; i < bagPocket->capacity - 1; i++)
+    {
+        for (j = i + 1; j < bagPocket->capacity; j++)
+        {
+            if (GetBagItemQuantity(&bagPocket->itemSlots[i].quantity) == 0)
+                SwapItemSlots(&bagPocket->itemSlots[i], &bagPocket->itemSlots[j]);
+        }
+    }
+}
+
+void SortBerriesOrTMHMs(struct BagPocketCompat *bagPocket)
+{
+    u16 i;
+    u16 j;
+
+    for (i = 0; i < bagPocket->capacity - 1; i++)
+    {
+        for (j = i + 1; j < bagPocket->capacity; j++)
+        {
+            if (GetBagItemQuantity(&bagPocket->itemSlots[i].quantity) != 0)
+            {
+                if (GetBagItemQuantity(&bagPocket->itemSlots[j].quantity) == 0)
+                    continue;
+                if (bagPocket->itemSlots[i].itemId <= bagPocket->itemSlots[j].itemId)
+                    continue;
+            }
+
+            SwapItemSlots(&bagPocket->itemSlots[i], &bagPocket->itemSlots[j]);
+        }
+    }
+}
+
+void MoveItemSlotInList(struct ItemSlotCompat *itemSlots, u32 from, u32 to)
+{
+    struct ItemSlotCompat firstSlot;
+    s16 i;
+
+    if (from == to)
+        return;
+
+    firstSlot = itemSlots[from];
+
+    if (to > from)
+    {
+        to--;
+        for (i = (s16)from; i < (s16)to; i++)
+            itemSlots[i] = itemSlots[i + 1];
+    }
+    else
+    {
+        for (i = (s16)from; i > (s16)to; i--)
+            itemSlots[i] = itemSlots[i - 1];
+    }
+
+    itemSlots[to] = firstSlot;
+}
+
+void ClearBag(void)
+{
+    u16 i;
+
+    for (i = 0; i < LOCAL_POCKETS_COUNT; i++)
+        ClearItemSlots(gBagPockets[i].itemSlots, gBagPockets[i].capacity);
+}
+
+#endif

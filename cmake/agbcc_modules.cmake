@@ -7997,3 +7997,16 @@ add_agbcc_module(ITEM_PYRAMID_TAIL item NO_APPEND
         "AddPyramidBagItem=304"
         "RemovePyramidBagItem=296")
 list(APPEND ALL_OBJECTS "${ITEM_PYRAMID_TAIL_C_OBJECT}")
+# item.c bag pocket utility matching-C replacement.
+add_agbcc_module(ITEM_BAG_POCKET_TAIL item_bag_pocket_tail NO_APPEND
+    SOURCE item
+    DEFINES ITEM_FUNCTION_MODE=2
+    SYMBOL_SIZES
+        "BagGetItemIdByPocketPosition=28"
+        "BagGetQuantityByPocketPosition=40"
+        "SwapItemSlots=12"
+        "CompactItemsInBagPocket=80"
+        "SortBerriesOrTMHMs=120"
+        "MoveItemSlotInList=104"
+        "ClearBag=40")
+list(APPEND ALL_OBJECTS "${ITEM_BAG_POCKET_TAIL_C_OBJECT}")
