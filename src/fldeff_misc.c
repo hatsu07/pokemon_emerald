@@ -14,6 +14,8 @@ void BlendPalettes(u32 mask, u8 coeff, u16 color);
 #define FLDEFF_MISC_VAR_CURRENT_SECRET_BASE_JP 0x4054
 #define FLDEFF_MISC_METATILE_SECRET_BASE_PC_IMPASSABLE_JP 0xE20
 #define FLDEFF_MISC_METATILE_SECRET_BASE_REGISTER_PC_IMPASSABLE_JP 0xE21
+#define FLDEFF_MISC_REG_OFFSET_MOSAIC_JP 0x4C
+#define FLDEFF_MISC_SE_FIELD_POISON_JP 0x4F
 
 extern u16 gPlttBufferFaded[];
 
@@ -555,5 +557,42 @@ void CreateComputerScreenEffectTask(TaskFunc taskFunc, u16 increment, u16 unused
 void ComputerScreenCloseEffect(u16 increment, u16 unused, u8 priority)
 {
     CreateComputerScreenEffectTask(Task_ComputerScreenCloseEffect, increment, unused, priority);
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FIELD_POISON_EFFECT)
+void Task_FieldPoisonEffect(u8 taskId)
+{
+    s16 *data = sTaskWork1[taskId];
+
+    switch (data[0])
+    {
+    case 0:
+        data[1] += 2;
+        if (data[1] > 8)
+            data[0]++;
+        break;
+    case 1:
+        data[1] -= 2;
+        if (data[1] == 0)
+            data[0]++;
+        break;
+    case 2:
+        DestroyTask(taskId);
+        return;
+    }
+
+    SetGpuReg(FLDEFF_MISC_REG_OFFSET_MOSAIC_JP, (data[1] << 4) | data[1]);
+}
+
+void FldEffPoison_Start(void)
+{
+    PlaySE(FLDEFF_MISC_SE_FIELD_POISON_JP);
+    CreateTask(Task_FieldPoisonEffect, 80);
+}
+
+bool8 FldEffPoison_IsActive(void)
+{
+    return FuncIsActiveTask(Task_FieldPoisonEffect);
 }
 #endif

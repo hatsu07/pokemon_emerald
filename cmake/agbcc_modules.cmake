@@ -2503,6 +2503,15 @@ add_agbcc_module(FLDEFF_MISC_DO_SECRET_BASE_PC_TURN_OFF_EFFECT fldeff_misc_do_se
     SYMBOL_SIZES "DoSecretBasePCTurnOffEffect=104")
 list(APPEND ALL_OBJECTS "${FLDEFF_MISC_DO_SECRET_BASE_PC_TURN_OFF_EFFECT_C_OBJECT}")
 
+add_agbcc_module(FLDEFF_MISC_FIELD_POISON_EFFECT fldeff_misc_field_poison_effect NO_APPEND
+    SOURCE fldeff_misc
+    DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_FIELD_POISON_EFFECT
+    SYMBOL_SIZES
+        "Task_FieldPoisonEffect=112"
+        "FldEffPoison_Start=24"
+        "FldEffPoison_IsActive=20")
+list(APPEND ALL_OBJECTS "${FLDEFF_MISC_FIELD_POISON_EFFECT_C_OBJECT}")
+
 add_agbcc_module(FLDEFF_MISC_CAVE_ENTRANCE_SPRITE_CALLBACK_1 fldeff_misc_cave_entrance_sprite_callback_1 NO_APPEND
     SOURCE fldeff_misc
     DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_CAVE_ENTRANCE_SPRITE_CALLBACK_1
