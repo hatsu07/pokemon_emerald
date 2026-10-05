@@ -25,6 +25,11 @@ void BlendPalettes(u32 mask, u8 coeff, u16 color);
 #define FLDEFF_MISC_MAX_SPRITES 64
 #define FLDEFF_MISC_FLDEFFOBJ_SPARKLE_JP 22
 #define FLDEFF_MISC_SE_M_HEAL_BELL_JP 195
+#define FLDEFF_MISC_SE_BREAKABLE_DOOR_JP 77
+#define FLDEFF_MISC_METATILE_BREAKABLE_DOOR_BOTTOM_OPEN_JP 0x276
+#define FLDEFF_MISC_METATILE_BREAKABLE_DOOR_TOP_OPEN_JP 0x26E
+#define FLDEFF_MISC_DIR_SOUTH_JP 1
+#define FLDEFF_MISC_DIR_NORTH_JP 2
 
 extern u16 gPlttBufferFaded[];
 
@@ -69,6 +74,8 @@ void Task_SecretBasePCTurnOn(u8 taskId);
 extern s16 sTaskWork1[][20];
 void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatileId);
 void CurrentMapDrawMetatileAt(s16 x, s16 y);
+void FldeffMiscBreakableDoorCurrentMapDrawMetatileAt(s32 x, s32 y)
+    __asm__("CurrentMapDrawMetatileAt");
 void FieldEffectActiveListRemove(u8 id);
 u32 FieldEffectStart(u8 id);
 void AdjustSecretPowerSpritePixelOffsets(void);
@@ -681,6 +688,51 @@ void DoSecretBaseGlitterMatSparkle(void)
         gRecordMixingSprites[spriteId].oam.paletteNum = 5;
         gRecordMixingSprites[spriteId].callback = SpriteCB_GlitterMatSparkle;
         gRecordMixingSprites[spriteId].data[0] = 0;
+    }
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_BREAKABLE_DOOR)
+void DoSecretBaseBreakableDoorEffect(s16 x, s16 y)
+{
+    PlaySE(FLDEFF_MISC_SE_BREAKABLE_DOOR_JP);
+    MapGridSetMetatileIdAt(
+        x, y, FLDEFF_MISC_METATILE_BREAKABLE_DOOR_BOTTOM_OPEN_JP);
+    MapGridSetMetatileIdAt(
+        x, y - 1, FLDEFF_MISC_METATILE_BREAKABLE_DOOR_TOP_OPEN_JP);
+    FldeffMiscBreakableDoorCurrentMapDrawMetatileAt(x, y);
+    FldeffMiscBreakableDoorCurrentMapDrawMetatileAt(x, y - 1);
+}
+
+void Task_ShatterSecretBaseBreakableDoor(u8 taskId)
+{
+    if (gTasks[taskId].data[0] == 7)
+    {
+        DoSecretBaseBreakableDoorEffect(
+            gTasks[taskId].data[1],
+            gTasks[taskId].data[2]);
+        DestroyTask(taskId);
+    }
+    else
+    {
+        gTasks[taskId].data[0]++;
+    }
+}
+
+void ShatterSecretBaseBreakableDoor(s16 x, s16 y)
+{
+    u8 dir = GetPlayerFacingDirection();
+
+    if (dir == FLDEFF_MISC_DIR_SOUTH_JP)
+    {
+        DoSecretBaseBreakableDoorEffect(x, y);
+    }
+    else if (dir == FLDEFF_MISC_DIR_NORTH_JP)
+    {
+        u8 taskId = CreateTask(Task_ShatterSecretBaseBreakableDoor, 5);
+        gTasks[taskId].data[0] = 0;
+        gTasks[taskId].data[1] = x;
+        gTasks[taskId].data[2] = y;
     }
 }
 #endif
