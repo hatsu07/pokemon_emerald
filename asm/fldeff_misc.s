@@ -213,38 +213,7 @@ _080FAB44: .4byte gPlayerAvatar
 
 	.section .text.fldeff_misc_after_tree_entrance_sprite_callback_1, "ax", %progbits
 
-	thumb_func_start TreeEntranceSpriteCallback2
-TreeEntranceSpriteCallback2:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrh r0, [r4, #0x2e]
-	adds r0, #1
-	strh r0, [r4, #0x2e]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0x27
-	ble _080FAB9E
-	ldr r0, _080FABA4
-	ldr r0, [r0, #0x1c]
-	cmp r0, #0
-	beq _080FAB92
-	cmp r0, #2
-	bne _080FAB96
-_080FAB92:
-	bl ToggleSecretBaseEntranceMetatile
-_080FAB96:
-	movs r0, #0
-	strh r0, [r4, #0x2e]
-	ldr r0, _080FABA8
-	str r0, [r4, #0x1c]
-_080FAB9E:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080FABA4: .4byte gFieldEffectArguments
-_080FABA8: .4byte TreeEntranceSpriteCallbackEnd
-	thumb_func_end TreeEntranceSpriteCallback2
+	.section .text.fldeff_misc_after_tree_entrance_sprite_callback_2, "ax", %progbits
 
 	thumb_func_start TreeEntranceSpriteCallbackEnd
 TreeEntranceSpriteCallbackEnd:
