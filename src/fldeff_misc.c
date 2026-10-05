@@ -38,6 +38,27 @@ void BlendPalettes(u32 mask, u8 coeff, u16 color);
 #define FLDEFF_MISC_SECRET_BASE_TREE_BEHAVIOR_LEFT_JP 0x96
 #define FLDEFF_MISC_SECRET_BASE_TREE_BEHAVIOR_RIGHT_JP 0x9C
 #define FLDEFF_MISC_METATILE_BEHAVIOR_MASK_JP 0xFFF
+#define FLDEFF_MISC_FLDEFF_SAND_PILLAR_JP 0x34
+#define FLDEFF_MISC_SE_M_ROCK_THROW_JP 0x83
+#define FLDEFF_MISC_METATILE_SAND_ORNAMENT_TOP_WALL_JP 0x286
+#define FLDEFF_MISC_METATILE_SECRET_BASE_WALL_TOP_MID_JP 0x202
+#define FLDEFF_MISC_METATILE_SAND_ORNAMENT_BROKEN_TOP_JP 0x284
+#define FLDEFF_MISC_METATILE_SECRET_BASE_GROUND_JP 0x20A
+#define FLDEFF_MISC_METATILE_SAND_ORNAMENT_BROKEN_BASE_JP 0x28C
+#define FLDEFF_MISC_METATILE_SAND_ORNAMENT_TOP_JP 0x285
+#define FLDEFF_MISC_METATILE_BREAKABLE_DOOR_TOP_CLOSED_JP 0x237
+#define FLDEFF_MISC_METATILE_SAND_ORNAMENT_BASE1_JP 0x28D
+#define FLDEFF_MISC_METATILE_BREAKABLE_DOOR_BOTTOM_CLOSED_JP 0x23F
+#define FLDEFF_MISC_METATILE_SILVER_SHIELD_BASE1_JP 0x2DE
+#define FLDEFF_MISC_METATILE_TV_JP 0x2F4
+#define FLDEFF_MISC_METATILE_ROUND_TV_JP 0x2F5
+#define FLDEFF_MISC_METATILE_CUTE_TV_JP 0x2F6
+#define FLDEFF_MISC_METATILE_GOLD_SHIELD_BASE1_JP 0x336
+#define FLDEFF_MISC_MAPGRID_IMPASSABLE_JP 0x0C00
+#define FLDEFF_MISC_VAR_SECRET_BASE_LOW_TV_FLAGS_JP 0x40EE
+#define FLDEFF_MISC_SECRET_BASE_USED_GOLD_SHIELD_JP 0x10
+#define FLDEFF_MISC_SECRET_BASE_USED_SILVER_SHIELD_JP 0x20
+#define FLDEFF_MISC_SECRET_BASE_USED_TV_JP 0x80
 #define FLDEFF_MISC_METATILE_SECRET_BASE_RED_BALLOON_JP 0x338
 #define FLDEFF_MISC_METATILE_SECRET_BASE_BLUE_BALLOON_JP 0x33C
 #define FLDEFF_MISC_METATILE_SECRET_BASE_YELLOW_BALLOON_JP 0x340
@@ -105,6 +126,27 @@ extern u32 gFieldEffectArguments[];
 extern const u8 sSpriteTemplate_SecretPowerCave[];
 extern const u8 sSpriteTemplate_SecretPowerTree[];
 extern const u8 sSpriteTemplate_SecretPowerShrub[];
+
+extern const u8 sSpriteTemplate_SandPillar[];
+extern u8 gStringVar1[];
+extern u8 gStringVar2[];
+extern const u8 gText_Gold[];
+extern const u8 gText_Silver[];
+
+void ScriptContext2_Enable(void);
+u32 FldeffMiscMapGridGetMetatileIdAt(s32 x, s32 y)
+    __asm__("MapGridGetMetatileIdAt");
+void FldeffMiscCurrentMapDrawMetatileAt(s32 x, s32 y)
+    __asm__("CurrentMapDrawMetatileAt");
+u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, u8 mode, u8 n);
+u8 *StringCopy(u8 *dest, const u8 *src);
+bool8 VarSet(u16 varId, u16 value);
+bool8 CurMapIsSecretBase(void);
+
+struct FldeffMiscCallbackSprite;
+void SpriteCB_SandPillar_BreakTop(struct FldeffMiscCallbackSprite *sprite);
+void SpriteCB_SandPillar_BreakBase(struct FldeffMiscCallbackSprite *sprite);
+void SpriteCB_SandPillar_End(struct FldeffMiscCallbackSprite *sprite);
 extern const u8 SecretBase_EventScript_OpenIndentEntranceAfterMove[];
 extern const u8 SecretBase_EventScript_OpenTreeEntranceAfterMove[];
 extern const u8 SecretBase_EventScript_OpenClumpEntranceAfterMove[];
@@ -986,6 +1028,193 @@ bool8 FldEff_NopA700(void)
 
 bool8 FldEff_NopA6FC(void)
 {
+    return FALSE;
+}
+#endif
+
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_SAND_PILLAR_DECORATION_CLUSTER)
+bool8 FldEff_SandPillar(void)
+{
+    s16 x, y;
+
+    ScriptContext2_Enable();
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+
+    gFieldEffectArguments[5] = x;
+    gFieldEffectArguments[6] = y;
+
+    switch (GetPlayerFacingDirection())
+    {
+    case FLDEFF_MISC_DIR_SOUTH_JP:
+        CreateSprite(sSpriteTemplate_SandPillar,
+                     gSprites[gPlayerAvatar.spriteId].x + 8,
+                     gSprites[gPlayerAvatar.spriteId].y + 32, 0);
+        break;
+    case FLDEFF_MISC_DIR_NORTH_JP:
+        CreateSprite(sSpriteTemplate_SandPillar,
+                     gSprites[gPlayerAvatar.spriteId].x + 8,
+                     gSprites[gPlayerAvatar.spriteId].y, 0x94);
+        break;
+    case FLDEFF_MISC_DIR_WEST_JP:
+        CreateSprite(sSpriteTemplate_SandPillar,
+                     gSprites[gPlayerAvatar.spriteId].x - 8,
+                     gSprites[gPlayerAvatar.spriteId].y + 16, 0x94);
+        break;
+    case FLDEFF_MISC_DIR_EAST_JP:
+        CreateSprite(sSpriteTemplate_SandPillar,
+                     gSprites[gPlayerAvatar.spriteId].x + 24,
+                     gSprites[gPlayerAvatar.spriteId].y + 16, 0x94);
+        break;
+    }
+
+    return FALSE;
+}
+
+void SpriteCB_SandPillar_BreakTop(struct FldeffMiscCallbackSprite *sprite)
+{
+    PlaySE(FLDEFF_MISC_SE_M_ROCK_THROW_JP);
+
+    if (FldeffMiscMapGridGetMetatileIdAt(
+            gFieldEffectArguments[5], gFieldEffectArguments[6] - 1)
+        == FLDEFF_MISC_METATILE_SAND_ORNAMENT_TOP_WALL_JP)
+    {
+        MapGridSetMetatileIdAt(
+            gFieldEffectArguments[5],
+            gFieldEffectArguments[6] - 1,
+            FLDEFF_MISC_METATILE_SECRET_BASE_WALL_TOP_MID_JP
+                | FLDEFF_MISC_MAPGRID_IMPASSABLE_JP);
+    }
+    else
+    {
+        MapGridSetMetatileIdAt(
+            gFieldEffectArguments[5],
+            gFieldEffectArguments[6] - 1,
+            FLDEFF_MISC_METATILE_SAND_ORNAMENT_BROKEN_TOP_JP);
+    }
+
+    MapGridSetMetatileIdAt(
+        gFieldEffectArguments[5],
+        gFieldEffectArguments[6],
+        FLDEFF_MISC_METATILE_SECRET_BASE_GROUND_JP);
+    FldeffMiscCurrentMapDrawMetatileAt(
+        gFieldEffectArguments[5], gFieldEffectArguments[6] - 1);
+    FldeffMiscCurrentMapDrawMetatileAt(
+        gFieldEffectArguments[5], gFieldEffectArguments[6]);
+
+    sprite->data0 = 0;
+    sprite->callback = SpriteCB_SandPillar_BreakBase;
+}
+
+void SpriteCB_SandPillar_BreakBase(struct FldeffMiscCallbackSprite *sprite)
+{
+    if (sprite->data0 < 18)
+    {
+        sprite->data0++;
+    }
+    else
+    {
+        MapGridSetMetatileIdAt(
+            gFieldEffectArguments[5],
+            gFieldEffectArguments[6],
+            FLDEFF_MISC_METATILE_SAND_ORNAMENT_BROKEN_BASE_JP
+                | FLDEFF_MISC_MAPGRID_IMPASSABLE_JP);
+        FldeffMiscCurrentMapDrawMetatileAt(
+            gFieldEffectArguments[5], gFieldEffectArguments[6]);
+        sprite->data0 = 0;
+        sprite->callback = SpriteCB_SandPillar_End;
+    }
+}
+
+void SpriteCB_SandPillar_End(struct FldeffMiscCallbackSprite *sprite)
+{
+    FieldEffectStop(sprite, FLDEFF_MISC_FLDEFF_SAND_PILLAR_JP);
+    EnableBothScriptContexts();
+}
+
+void InteractWithShieldOrTVDecoration(void)
+{
+    s16 x, y;
+    s32 metatileId;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    metatileId = FldeffMiscMapGridGetMetatileIdAt(x, y);
+
+    switch (metatileId)
+    {
+    case FLDEFF_MISC_METATILE_GOLD_SHIELD_BASE1_JP:
+        ConvertIntToDecimalStringN(gStringVar1, 100, 0, 3);
+        StringCopy(gStringVar2, gText_Gold);
+        gSpecialVar_Result = 0;
+        if (!VarGet(FLDEFF_MISC_VAR_CURRENT_SECRET_BASE_JP))
+            return;
+        VarSet(
+            FLDEFF_MISC_VAR_SECRET_BASE_LOW_TV_FLAGS_JP,
+            VarGet(FLDEFF_MISC_VAR_SECRET_BASE_LOW_TV_FLAGS_JP)
+                | FLDEFF_MISC_SECRET_BASE_USED_GOLD_SHIELD_JP);
+        break;
+    case FLDEFF_MISC_METATILE_SILVER_SHIELD_BASE1_JP:
+        ConvertIntToDecimalStringN(gStringVar1, 50, 0, 2);
+        StringCopy(gStringVar2, gText_Silver);
+        gSpecialVar_Result = 0;
+        if (!VarGet(FLDEFF_MISC_VAR_CURRENT_SECRET_BASE_JP))
+            return;
+        VarSet(
+            FLDEFF_MISC_VAR_SECRET_BASE_LOW_TV_FLAGS_JP,
+            VarGet(FLDEFF_MISC_VAR_SECRET_BASE_LOW_TV_FLAGS_JP)
+                | FLDEFF_MISC_SECRET_BASE_USED_SILVER_SHIELD_JP);
+        break;
+    case FLDEFF_MISC_METATILE_TV_JP:
+        gSpecialVar_Result = 1;
+        if (!VarGet(FLDEFF_MISC_VAR_CURRENT_SECRET_BASE_JP))
+            return;
+        VarSet(
+            FLDEFF_MISC_VAR_SECRET_BASE_LOW_TV_FLAGS_JP,
+            VarGet(FLDEFF_MISC_VAR_SECRET_BASE_LOW_TV_FLAGS_JP)
+                | FLDEFF_MISC_SECRET_BASE_USED_TV_JP);
+        break;
+    case FLDEFF_MISC_METATILE_ROUND_TV_JP:
+        gSpecialVar_Result = 2;
+        if (!VarGet(FLDEFF_MISC_VAR_CURRENT_SECRET_BASE_JP))
+            return;
+        VarSet(
+            FLDEFF_MISC_VAR_SECRET_BASE_LOW_TV_FLAGS_JP,
+            VarGet(FLDEFF_MISC_VAR_SECRET_BASE_LOW_TV_FLAGS_JP)
+                | FLDEFF_MISC_SECRET_BASE_USED_TV_JP);
+        break;
+    case FLDEFF_MISC_METATILE_CUTE_TV_JP:
+        gSpecialVar_Result = 3;
+        if (!VarGet(FLDEFF_MISC_VAR_CURRENT_SECRET_BASE_JP))
+            return;
+        VarSet(
+            FLDEFF_MISC_VAR_SECRET_BASE_LOW_TV_FLAGS_JP,
+            VarGet(FLDEFF_MISC_VAR_SECRET_BASE_LOW_TV_FLAGS_JP)
+                | FLDEFF_MISC_SECRET_BASE_USED_TV_JP);
+        break;
+    }
+}
+
+bool8 IsLargeBreakableDecoration(u16 metatileId, bool8 checkBase)
+{
+    if (!CurMapIsSecretBase())
+        return FALSE;
+
+    if (!checkBase)
+    {
+        if (metatileId == FLDEFF_MISC_METATILE_SAND_ORNAMENT_TOP_JP
+            || metatileId == FLDEFF_MISC_METATILE_SAND_ORNAMENT_TOP_WALL_JP)
+            return TRUE;
+        if (metatileId == FLDEFF_MISC_METATILE_BREAKABLE_DOOR_TOP_CLOSED_JP)
+            return TRUE;
+    }
+    else
+    {
+        if (metatileId == FLDEFF_MISC_METATILE_SAND_ORNAMENT_BASE1_JP)
+            return TRUE;
+        if (metatileId == FLDEFF_MISC_METATILE_BREAKABLE_DOOR_BOTTOM_CLOSED_JP)
+            return TRUE;
+    }
+
     return FALSE;
 }
 #endif

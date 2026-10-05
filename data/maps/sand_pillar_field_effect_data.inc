@@ -21,7 +21,7 @@ sPicTable_SandPillar: @ 0x0856A258
 
 	.globl sSpriteTemplate_SandPillar
 sSpriteTemplate_SandPillar: @ 0x0856A270
-	semantic_sprite_template 0xFFFF, 0x100E, sOam_SandPillar, sAnimTable_SandPillar, sPicTable_SandPillar, gDummySpriteAffineAnimTable, SpriteCB_SandPillar_0
+	semantic_sprite_template 0xFFFF, 0x100E, sOam_SandPillar, sAnimTable_SandPillar, sPicTable_SandPillar, gDummySpriteAffineAnimTable, SpriteCB_SandPillar_BreakTop
 	.globl gSpritePalette_SandPillar
 gSpritePalette_SandPillar: @ 0x0856A288
 	.4byte gTilesetPalettes_SecretBase + 0xA0 @ gTilesetPalettes_SecretBase[5]

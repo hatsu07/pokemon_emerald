@@ -2546,6 +2546,18 @@ add_agbcc_module(FLDEFF_MISC_GLITTER_MAT_SPARKLE fldeff_misc_glitter_mat_sparkle
         "DoSecretBaseGlitterMatSparkle=172")
 list(APPEND ALL_OBJECTS "${FLDEFF_MISC_GLITTER_MAT_SPARKLE_C_OBJECT}")
 
+add_agbcc_module(FLDEFF_MISC_SAND_PILLAR_DECORATION_CLUSTER fldeff_misc_sand_pillar_decoration_cluster NO_APPEND
+    SOURCE fldeff_misc
+    DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_SAND_PILLAR_DECORATION_CLUSTER
+    SYMBOL_SIZES
+        "FldEff_SandPillar=296"
+        "SpriteCB_SandPillar_BreakTop=128"
+        "SpriteCB_SandPillar_BreakBase=68"
+        "SpriteCB_SandPillar_End=16"
+        "InteractWithShieldOrTVDecoration=364"
+        "IsLargeBreakableDecoration=84")
+list(APPEND ALL_OBJECTS "${FLDEFF_MISC_SAND_PILLAR_DECORATION_CLUSTER_C_OBJECT}")
+
 add_agbcc_module(FLDEFF_MISC_BREAKABLE_DOOR fldeff_misc_breakable_door NO_APPEND
     SOURCE fldeff_misc
     DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_BREAKABLE_DOOR

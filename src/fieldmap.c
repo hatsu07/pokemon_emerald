@@ -1,4 +1,5 @@
 #include "core/global.h"
+#include "fldeff_misc.h"
 #include "hardware/gba.h"
 #include "field/fldeff_cut.h"
 #include "field/fieldmap.h"
@@ -170,7 +171,6 @@ extern struct FieldmapDirectionVector gFieldmapDirectionToVectors[] __asm__("gDi
 extern struct FieldmapSaveBlock1 *gFieldmapSaveBlock1 __asm__("gSaveBlock1Ptr");
 extern struct FieldmapCamera gFieldmapCamera __asm__("gCamera");
 extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
-bool8 IsLargeBreakableDecoration(u16 metatileId, u8 yMode);
 
 extern u16 gFieldmapFillBackupMapData[0x2800] __asm__("sBackupMapData");
 extern struct FieldmapFillBackupMapLayout gFieldmapFillBackupMapLayout __asm__("sRuntimeWork19");

@@ -571,7 +571,7 @@ gSpecials: @ 0x081DAF8C
 	script_special_handler 0x12F, ScriptCheckFreePokemonStorageSpace
 	script_special_handler 0x130, DoSealedChamberShakingEffect1
 	script_special_handler 0x131, ShowDeptStoreElevatorFloorSelect
-	script_special_handler 0x132, GetShieldToyTVDecorationInfo
+	script_special_handler 0x132, InteractWithShieldOrTVDecoration
 	script_special_handler 0x133, IsPokerusInParty
 	script_special_handler 0x134, SetSootopolisGymCrackedIceMetatiles
 	script_special_handler 0x135, ShakeCamera

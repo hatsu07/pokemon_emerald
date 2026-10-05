@@ -175,7 +175,7 @@ SecretBase_EventScript_TurnOnPCFieldEffect: @ 0x0821D573
 	.globl SecretBase_EventScript_ShowDecorationDescription
 SecretBase_EventScript_ShowDecorationDescription: @ 0x0821D57B
 	@ Decoded event bytecode: exact ROM size 0x54
-	special GetShieldToyTVDecorationInfo
+	special InteractWithShieldOrTVDecoration
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, SecretBase_EventScript_ShowBattleTowerShieldDescription
 	compare_var_to_value 0x800D, 0x0001

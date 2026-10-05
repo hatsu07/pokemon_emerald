@@ -379,7 +379,7 @@
 .set SPECIAL_Special_ClearSelectedObjectHeldMovement, 0x0127
 .set SPECIAL_InitRoamer, 0x0128
 .set SPECIAL_DeleteRegistry_Yes, 0x012E
-.set SPECIAL_GetShieldToyTVDecorationInfo, 0x0132
+.set SPECIAL_InteractWithShieldOrTVDecoration, 0x0132
 .set SPECIAL_SetSootopolisGymCrackedIceMetatiles, 0x0134
 .set SPECIAL_SetEReaderTrainerGfxId, 0x0141
 .set SPECIAL_BattleSetup_StartLatiBattle, 0x0142

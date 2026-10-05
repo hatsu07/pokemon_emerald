@@ -569,7 +569,7 @@ gText_Color161Shadow161: @ 0x085CA6C6
 	.endif
 .elseif .L__inc_fragment_select_b2cc841df96b == 7
 
-	@ asm/fldeff_misc.s:2181 GetShieldToyTVDecorationInfo
+	@ asm/fldeff_misc.s:2181 InteractWithShieldOrTVDecoration
 	.globl gText_Gold
 gText_Gold: @ 0x085CA73F
 	.string "きん{EOS}"
