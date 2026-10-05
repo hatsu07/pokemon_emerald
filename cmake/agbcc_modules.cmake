@@ -7982,3 +7982,7 @@ add_agbcc_module(FLDEFF_MISC_WATERING_BERRY_TREE fldeff_misc_watering_berry_tree
         "Task_WateringBerryTreeAnim_3=36"
         "DoWateringBerryTreeAnim=20")
 list(APPEND ALL_OBJECTS "${FLDEFF_MISC_WATERING_BERRY_TREE_C_OBJECT}")
+# item_suffix accessor tail matching-C replacement.
+add_agbcc_module(ITEM_SUFFIX_ACCESSOR_TAIL item_suffix_accessor_tail NO_APPEND
+    SOURCE item_suffix_accessor_tail)
+list(APPEND ALL_OBJECTS "${ITEM_SUFFIX_ACCESSOR_TAIL_C_OBJECT}")
