@@ -31,6 +31,10 @@ void BlendPalettes(u32 mask, u8 coeff, u16 color);
 #define FLDEFF_MISC_METATILE_BREAKABLE_DOOR_TOP_OPEN_JP 0x26E
 #define FLDEFF_MISC_DIR_SOUTH_JP 1
 #define FLDEFF_MISC_DIR_NORTH_JP 2
+#define FLDEFF_MISC_DIR_WEST_JP 3
+#define FLDEFF_MISC_DIR_EAST_JP 4
+#define FLDEFF_MISC_PLAYER_AVATAR_FLAG_MACH_BIKE_JP 2
+#define FLDEFF_MISC_PLAYER_AVATAR_FLAG_ACRO_BIKE_JP 4
 #define FLDEFF_MISC_METATILE_SECRET_BASE_RED_BALLOON_JP 0x338
 #define FLDEFF_MISC_METATILE_SECRET_BASE_BLUE_BALLOON_JP 0x33C
 #define FLDEFF_MISC_METATILE_SECRET_BASE_YELLOW_BALLOON_JP 0x340
@@ -93,6 +97,7 @@ void FieldCallback_SecretBaseCave(void);
 void FieldCallback_SecretBaseTree(void);
 void FieldCallback_SecretBaseShrub(void);
 extern u32 gFieldEffectArguments[];
+extern const u8 sSpriteTemplate_SecretPowerCave[];
 extern const u8 sSpriteTemplate_SecretPowerShrub[];
 extern const u8 SecretBase_EventScript_OpenIndentEntranceAfterMove[];
 extern const u8 SecretBase_EventScript_OpenTreeEntranceAfterMove[];
@@ -300,6 +305,18 @@ void StartSecretBaseCaveFieldEffect(void)
 }
 #endif
 
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FLDEFF_SECRET_POWER_CAVE)
+bool8 FldEff_SecretPowerCave(void)
+{
+    AdjustSecretPowerSpritePixelOffsets();
+    CreateSprite(sSpriteTemplate_SecretPowerCave,
+                 gSprites[gPlayerAvatar.spriteId].x + gFieldEffectArguments[5],
+                 gSprites[gPlayerAvatar.spriteId].y + gFieldEffectArguments[6], 0x94);
+    return FALSE;
+}
+#endif
+
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_START_SECRET_BASE_TREE_FIELD_EFFECT)
 void StartSecretBaseTreeFieldEffect(void)
 {
@@ -490,6 +507,59 @@ void FieldCallback_SecretBaseCave(void)
 {
     gFieldEffectArguments[0] = GetCursorSelectionMonId();
     ScriptContext1_SetupScript(SecretBase_EventScript_OpenIndentEntranceAfterMove);
+}
+#endif
+
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_ADJUST_SECRET_POWER_SPRITE_PIXEL_OFFSETS)
+void AdjustSecretPowerSpritePixelOffsets(void)
+{
+    if (gPlayerAvatar.flags
+        & (FLDEFF_MISC_PLAYER_AVATAR_FLAG_MACH_BIKE_JP
+           | FLDEFF_MISC_PLAYER_AVATAR_FLAG_ACRO_BIKE_JP))
+    {
+        switch ((s32)gFieldEffectArguments[1])
+        {
+        case FLDEFF_MISC_DIR_SOUTH_JP:
+            gFieldEffectArguments[5] = 16;
+            gFieldEffectArguments[6] = 40;
+            break;
+        case FLDEFF_MISC_DIR_NORTH_JP:
+            gFieldEffectArguments[5] = 16;
+            gFieldEffectArguments[6] = 8;
+            break;
+        case FLDEFF_MISC_DIR_WEST_JP:
+            gFieldEffectArguments[5] = -8;
+            gFieldEffectArguments[6] = 24;
+            break;
+        case FLDEFF_MISC_DIR_EAST_JP:
+            gFieldEffectArguments[5] = 24;
+            gFieldEffectArguments[6] = 24;
+            break;
+        }
+    }
+    else
+    {
+        switch ((s32)gFieldEffectArguments[1])
+        {
+        case FLDEFF_MISC_DIR_SOUTH_JP:
+            gFieldEffectArguments[5] = 8;
+            gFieldEffectArguments[6] = 40;
+            break;
+        case FLDEFF_MISC_DIR_NORTH_JP:
+            gFieldEffectArguments[5] = 8;
+            gFieldEffectArguments[6] = 8;
+            break;
+        case FLDEFF_MISC_DIR_WEST_JP:
+            gFieldEffectArguments[5] = -8;
+            gFieldEffectArguments[6] = 24;
+            break;
+        case FLDEFF_MISC_DIR_EAST_JP:
+            gFieldEffectArguments[5] = 24;
+            gFieldEffectArguments[6] = 24;
+            break;
+        }
+    }
 }
 #endif
 
