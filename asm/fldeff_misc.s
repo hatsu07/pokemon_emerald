@@ -139,36 +139,7 @@ _080FA9F4: .4byte gPlayerAvatar
 _080FA9F8: .4byte gFieldEffectArguments
 	thumb_func_end FldEff_SecretPowerCave
 
-	.section .text.fldeff_misc_after_cave_entrance_sprite_callback_1, "ax", %progbits
-
-	thumb_func_start ShrubEntranceSpriteCallback2
-ShrubEntranceSpriteCallback2:
-	push {lr}
-	adds r1, r0, #0
-	ldrh r2, [r1, #0x2e]
-	movs r3, #0x2e
-	ldrsh r0, [r1, r3]
-	cmp r0, #0x27
-	bgt _080FAA38
-	adds r0, r2, #1
-	strh r0, [r1, #0x2e]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0x14
-	bne _080FAA40
-	bl ToggleSecretBaseEntranceMetatile
-	b _080FAA40
-_080FAA38:
-	movs r0, #0
-	strh r0, [r1, #0x2e]
-	ldr r0, _080FAA44
-	str r0, [r1, #0x1c]
-_080FAA40:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080FAA44: .4byte CaveEntranceSpriteCallbackEnd
-	thumb_func_end ShrubEntranceSpriteCallback2
+	.section .text.fldeff_misc_after_shrub_entrance_sprite_callback_2, "ax", %progbits
 
 	thumb_func_start CaveEntranceSpriteCallbackEnd
 CaveEntranceSpriteCallbackEnd:
