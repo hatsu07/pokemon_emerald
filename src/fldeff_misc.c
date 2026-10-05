@@ -48,6 +48,7 @@ u8 oei_task_add(void);
 void StartSecretBaseCaveFieldEffect(void);
 void StartSecretBaseTreeFieldEffect(void);
 void StartSecretBaseShrubFieldEffect(void);
+void Task_SecretBasePCTurnOn(u8 taskId);
 void FieldEffectActiveListRemove(u8 id);
 u32 FieldEffectStart(u8 id);
 void AdjustSecretPowerSpritePixelOffsets(void);
@@ -337,6 +338,22 @@ void ShrubEntranceSpriteCallbackEnd(struct FldeffMiscCallbackSprite *sprite)
 {
     FieldEffectStop(sprite, 0x39);
     EnableBothScriptContexts();
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FLDEFF_SECRET_BASE_PC_TURN_ON)
+bool8 FldEff_SecretBasePCTurnOn(void)
+{
+    s16 x;
+    s16 y;
+    u8 taskId;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    taskId = CreateTask(Task_SecretBasePCTurnOn, 0);
+    gTasks[taskId].data[0] = x;
+    gTasks[taskId].data[1] = y;
+    gTasks[taskId].data[2] = 0;
+    return FALSE;
 }
 #endif
 

@@ -231,41 +231,7 @@ _080FAB44: .4byte gPlayerAvatar
 
 	.section .text.fldeff_misc_after_shrub_entrance_sprite_callback_end, "ax", %progbits
 
-	thumb_func_start FldEff_SecretBasePCTurnOn
-FldEff_SecretBasePCTurnOn:
-	push {r4, lr}
-	sub sp, #4
-	mov r4, sp
-	adds r4, #2
-	mov r0, sp
-	adds r1, r4, #0
-	bl GetXYCoordsOneStepInFrontOfPlayer
-	ldr r0, _080FAD08
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080FAD0C
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	mov r0, sp
-	ldrh r0, [r0]
-	movs r2, #0
-	strh r0, [r1, #8]
-	ldrh r0, [r4]
-	strh r0, [r1, #0xa]
-	strh r2, [r1, #0xc]
-	movs r0, #0
-	add sp, #4
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080FAD08: .4byte Task_SecretBasePCTurnOn
-_080FAD0C: .4byte gTasks
-	thumb_func_end FldEff_SecretBasePCTurnOn
+	.section .text.fldeff_misc_after_fldeff_secret_base_pc_turn_on, "ax", %progbits
 
 	thumb_func_start Task_SecretBasePCTurnOn
 Task_SecretBasePCTurnOn:
