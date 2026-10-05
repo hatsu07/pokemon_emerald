@@ -30,6 +30,14 @@ void BlendPalettes(u32 mask, u8 coeff, u16 color);
 #define FLDEFF_MISC_METATILE_BREAKABLE_DOOR_TOP_OPEN_JP 0x26E
 #define FLDEFF_MISC_DIR_SOUTH_JP 1
 #define FLDEFF_MISC_DIR_NORTH_JP 2
+#define FLDEFF_MISC_METATILE_SECRET_BASE_RED_BALLOON_JP 0x338
+#define FLDEFF_MISC_METATILE_SECRET_BASE_BLUE_BALLOON_JP 0x33C
+#define FLDEFF_MISC_METATILE_SECRET_BASE_YELLOW_BALLOON_JP 0x340
+#define FLDEFF_MISC_METATILE_SECRET_BASE_MUD_BALL_JP 0x228
+#define FLDEFF_MISC_SE_BALLOON_RED_JP 74
+#define FLDEFF_MISC_SE_BALLOON_BLUE_JP 75
+#define FLDEFF_MISC_SE_BALLOON_YELLOW_JP 76
+#define FLDEFF_MISC_SE_MUD_BALL_JP 78
 
 extern u16 gPlttBufferFaded[];
 
@@ -734,5 +742,74 @@ void ShatterSecretBaseBreakableDoor(s16 x, s16 y)
         gTasks[taskId].data[1] = x;
         gTasks[taskId].data[2] = y;
     }
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_SECRET_BASE_BALLOON)
+void Task_PopSecretBaseBalloon(u8 taskId);
+void DoBalloonSoundEffect(s16 metatileId);
+
+void PopSecretBaseBalloon(s16 metatileId, s16 x, s16 y)
+{
+    u8 taskId = CreateTask(Task_PopSecretBaseBalloon, 0);
+
+    gTasks[taskId].data[0] = metatileId;
+    gTasks[taskId].data[1] = x;
+    gTasks[taskId].data[2] = y;
+    gTasks[taskId].data[3] = 0;
+    gTasks[taskId].data[4] = 1;
+}
+
+void Task_PopSecretBaseBalloon(u8 taskId)
+{
+    s16 *data = sTaskWork1[taskId];
+
+    if (data[3] == 6)
+        data[3] = 0;
+    else
+        data[3]++;
+
+    if (data[3] == 0)
+    {
+        if (data[4] == 2)
+            DoBalloonSoundEffect(data[0]);
+
+        MapGridSetMetatileIdAt(data[1], data[2], data[0] + data[4]);
+        CurrentMapDrawMetatileAt(data[1], data[2]);
+
+        if (data[4] == 3)
+            DestroyTask(taskId);
+        else
+            data[4]++;
+    }
+}
+
+void DoBalloonSoundEffect(s16 metatileId)
+{
+    switch (metatileId)
+    {
+    case FLDEFF_MISC_METATILE_SECRET_BASE_RED_BALLOON_JP:
+        PlaySE(FLDEFF_MISC_SE_BALLOON_RED_JP);
+        break;
+    case FLDEFF_MISC_METATILE_SECRET_BASE_BLUE_BALLOON_JP:
+        PlaySE(FLDEFF_MISC_SE_BALLOON_BLUE_JP);
+        break;
+    case FLDEFF_MISC_METATILE_SECRET_BASE_YELLOW_BALLOON_JP:
+        PlaySE(FLDEFF_MISC_SE_BALLOON_YELLOW_JP);
+        break;
+    case FLDEFF_MISC_METATILE_SECRET_BASE_MUD_BALL_JP:
+        PlaySE(FLDEFF_MISC_SE_MUD_BALL_JP);
+        break;
+    }
+}
+
+bool8 FldEff_NopA700(void)
+{
+    return FALSE;
+}
+
+bool8 FldEff_NopA6FC(void)
+{
+    return FALSE;
 }
 #endif

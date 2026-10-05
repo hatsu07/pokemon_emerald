@@ -2537,6 +2537,17 @@ add_agbcc_module(FLDEFF_MISC_BREAKABLE_DOOR fldeff_misc_breakable_door NO_APPEND
         "ShatterSecretBaseBreakableDoor=88")
 list(APPEND ALL_OBJECTS "${FLDEFF_MISC_BREAKABLE_DOOR_C_OBJECT}")
 
+add_agbcc_module(FLDEFF_MISC_SECRET_BASE_BALLOON fldeff_misc_secret_base_balloon NO_APPEND
+    SOURCE fldeff_misc
+    DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_SECRET_BASE_BALLOON
+    SYMBOL_SIZES
+        "PopSecretBaseBalloon=72"
+        "Task_PopSecretBaseBalloon=128"
+        "DoBalloonSoundEffect=80"
+        "FldEff_NopA700=4"
+        "FldEff_NopA6FC=4")
+list(APPEND ALL_OBJECTS "${FLDEFF_MISC_SECRET_BASE_BALLOON_C_OBJECT}")
+
 add_agbcc_module(FLDEFF_MISC_CAVE_ENTRANCE_SPRITE_CALLBACK_1 fldeff_misc_cave_entrance_sprite_callback_1 NO_APPEND
     SOURCE fldeff_misc
     DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_CAVE_ENTRANCE_SPRITE_CALLBACK_1
