@@ -49,6 +49,9 @@ void StartSecretBaseCaveFieldEffect(void);
 void StartSecretBaseTreeFieldEffect(void);
 void StartSecretBaseShrubFieldEffect(void);
 void Task_SecretBasePCTurnOn(u8 taskId);
+extern s16 sTaskWork1[][20];
+void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatileId);
+void CurrentMapDrawMetatileAt(s16 x, s16 y);
 void FieldEffectActiveListRemove(u8 id);
 u32 FieldEffectStart(u8 id);
 void AdjustSecretPowerSpritePixelOffsets(void);
@@ -354,6 +357,35 @@ bool8 FldEff_SecretBasePCTurnOn(void)
     gTasks[taskId].data[1] = y;
     gTasks[taskId].data[2] = 0;
     return FALSE;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_TASK_SECRET_BASE_PC_TURN_ON)
+void Task_SecretBasePCTurnOn(u8 taskId)
+{
+    s16 *data = sTaskWork1[taskId];
+
+    switch ((s16)((u16)data[2] - 4))
+    {
+    case 0:
+    case 8:
+        MapGridSetMetatileIdAt(data[0], data[1], 0x224);
+        CurrentMapDrawMetatileAt(data[0], data[1]);
+        break;
+    case 4:
+    case 12:
+        MapGridSetMetatileIdAt(data[0], data[1], 0x220);
+        CurrentMapDrawMetatileAt(data[0], data[1]);
+        break;
+    case 16:
+        MapGridSetMetatileIdAt(data[0], data[1], 0x224);
+        CurrentMapDrawMetatileAt(data[0], data[1]);
+        FieldEffectActiveListRemove(0x3D);
+        EnableBothScriptContexts();
+        DestroyTask(taskId);
+        return;
+    }
+    data[2]++;
 }
 #endif
 
