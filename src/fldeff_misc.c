@@ -240,6 +240,14 @@ void TreeEntranceSpriteCallback2(struct FldeffMiscCallbackSprite *sprite)
 }
 #endif
 
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_TREE_ENTRANCE_SPRITE_CALLBACK_END)
+void TreeEntranceSpriteCallbackEnd(struct FldeffMiscCallbackSprite *sprite)
+{
+    FieldEffectStop(sprite, 0x38);
+    EnableBothScriptContexts();
+}
+#endif
+
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FLDEFF_USE_SECRET_POWER_CAVE)
 bool8 FldEff_UseSecretPowerCave(void)
 {

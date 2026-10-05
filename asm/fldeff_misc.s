@@ -215,15 +215,7 @@ _080FAB44: .4byte gPlayerAvatar
 
 	.section .text.fldeff_misc_after_tree_entrance_sprite_callback_2, "ax", %progbits
 
-	thumb_func_start TreeEntranceSpriteCallbackEnd
-TreeEntranceSpriteCallbackEnd:
-	push {lr}
-	movs r1, #0x38
-	bl FieldEffectStop
-	bl EnableBothScriptContexts
-	pop {r0}
-	bx r0
-	thumb_func_end TreeEntranceSpriteCallbackEnd
+	.section .text.fldeff_misc_after_tree_entrance_sprite_callback_end, "ax", %progbits
 
 	thumb_func_start FieldCallback_SecretBaseTree
 FieldCallback_SecretBaseTree:
