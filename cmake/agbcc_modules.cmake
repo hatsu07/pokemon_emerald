@@ -1966,108 +1966,28 @@ add_custom_target(field_specials_found_abandoned_ship_room_6_key_candidate
     DEPENDS "${FIELD_SPECIALS_FOUND_ABANDONED_SHIP_ROOM_6_KEY_C_OBJECT}")
 
 set(LINK_ASM_OBJECTS ${ASM_OBJECTS})
-list(FIND LINK_ASM_OBJECTS
+# field_tasks is fully C-owned.  Historical suffix paths can disappear with
+# the legacy ASM owner, so they must not be mandatory configure-time anchors.
+list(REMOVE_ITEM LINK_ASM_OBJECTS
+    "${ASM_BUILD_DIR}/field_tasks.o"
     "${ASM_BUILD_DIR}/field_tasks_after_task_run_per_step_callback.o"
-    FIELD_TASKS_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks_after_run_time_based_events.o"
-    FIELD_TASKS_TIME_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_TIME_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks time suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_TIME_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks_after_task_run_time_based_events.o"
-    FIELD_TASKS_TASK_TIME_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_TASK_TIME_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks task time suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_TASK_TIME_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks_after_set_up.o"
-    FIELD_TASKS_SET_UP_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_SET_UP_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks set-up suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_SET_UP_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks_after_activate_per_step_callback.o"
-    FIELD_TASKS_ACTIVATE_PER_STEP_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_ACTIVATE_PER_STEP_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks activate per-step suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_ACTIVATE_PER_STEP_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS
     "${ASM_BUILD_DIR}/field_tasks_after_reset_args.o"
-    FIELD_TASKS_RESET_ARGS_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_RESET_ARGS_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks reset-args suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_RESET_ARGS_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_dummy_per_step_callback.o" FIELD_TASKS_DUMMY_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_DUMMY_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks dummy suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_DUMMY_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_get_pacifidlog_offsets.o" FIELD_TASKS_PACIFIDLOG_OFFSETS_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_PACIFIDLOG_OFFSETS_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks Pacifidlog offsets suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_PACIFIDLOG_OFFSETS_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o" FIELD_TASKS_HALF_SUBMERGED_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_HALF_SUBMERGED_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks half-submerged suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_HALF_SUBMERGED_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_coord_in_ice_puzzle.o" FIELD_TASKS_COORD_IN_ICE_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_COORD_IN_ICE_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks CoordInIcePuzzleRegion suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_COORD_IN_ICE_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_mark_ice_puzzle_coord.o" FIELD_TASKS_MARK_ICE_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_MARK_ICE_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks MarkIcePuzzleCoordVisited suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_MARK_ICE_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_is_ice_puzzle_coord_visited.o" FIELD_TASKS_IS_ICE_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_IS_ICE_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks IsIcePuzzleCoordVisited suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_IS_ICE_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_set_sootopolis_cracked_ice.o" FIELD_TASKS_SOOTOPOLIS_ICE_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_SOOTOPOLIS_ICE_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks Sootopolis cracked-ice suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_SOOTOPOLIS_ICE_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_sootopolis_ice_per_step.o" FIELD_TASKS_SOOTOPOLIS_ICE_CALLBACK_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_SOOTOPOLIS_ICE_CALLBACK_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks Sootopolis ice callback suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_SOOTOPOLIS_ICE_CALLBACK_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_ash_grass_per_step.o" FIELD_TASKS_ASH_GRASS_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_ASH_GRASS_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks Ash Grass suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_ASH_GRASS_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_set_cracked_floor_hole.o" FIELD_TASKS_CRACKED_FLOOR_HOLE_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_CRACKED_FLOOR_HOLE_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks cracked-floor hole suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_CRACKED_FLOOR_HOLE_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_cracked_floor_per_step.o" FIELD_TASKS_CRACKED_FLOOR_CALLBACK_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_CRACKED_FLOOR_CALLBACK_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks cracked-floor callback suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_CRACKED_FLOOR_CALLBACK_SUFFIX_OBJECT_INDEX})
-list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_tasks_after_set_muddy_slope_metatile.o" FIELD_TASKS_MUDDY_SLOPE_SUFFIX_OBJECT_INDEX)
-if(FIELD_TASKS_MUDDY_SLOPE_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks muddy-slope suffix anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_MUDDY_SLOPE_SUFFIX_OBJECT_INDEX})
+    "${ASM_BUILD_DIR}/field_tasks_after_dummy_per_step_callback.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_get_pacifidlog_offsets.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_coord_in_ice_puzzle.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_mark_ice_puzzle_coord.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_is_ice_puzzle_coord_visited.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_set_sootopolis_cracked_ice.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_sootopolis_ice_per_step.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_ash_grass_per_step.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_set_cracked_floor_hole.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_cracked_floor_per_step.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_set_muddy_slope_metatile.o")
 list(FIND LINK_ASM_OBJECTS "${ASM_BUILD_DIR}/field_control_avatar_after_clear_player_input.o" FIELD_CONTROL_AVATAR_SUFFIX_OBJECT_INDEX)
 if(FIELD_CONTROL_AVATAR_SUFFIX_OBJECT_INDEX EQUAL -1)
     message(FATAL_ERROR "field_control_avatar suffix anchor missing from ASM_OBJECTS")
@@ -2151,15 +2071,9 @@ list(INSERT LINK_ASM_OBJECTS ${FIELD_CONTROL_AVATAR_OBJECT_INDEX}
     "${FIELD_CONTROL_AVATAR_TRY_SET_DIVE_WARP_C_OBJECT}"
     "${FIELD_CONTROL_AVATAR_GET_EVENT_OBJECT_SCRIPT_POINTER_PLAYER_FACING_C_OBJECT}"
     "${FIELD_CONTROL_AVATAR_SET_CABLE_CLUB_WARP_C_OBJECT}")
-list(FIND LINK_ASM_OBJECTS
-    "${ASM_BUILD_DIR}/field_tasks.o"
-    FIELD_TASKS_OBJECT_INDEX)
-if(FIELD_TASKS_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "field_tasks.o anchor missing from ASM_OBJECTS")
-endif()
-list(REMOVE_AT LINK_ASM_OBJECTS ${FIELD_TASKS_OBJECT_INDEX})
-list(INSERT LINK_ASM_OBJECTS
-    ${FIELD_TASKS_OBJECT_INDEX}
+# field_tasks link order is controlled by FIELD_TASKS_TEXT_PLACEMENT.
+# This list only supplies the C object build dependencies.
+list(APPEND LINK_ASM_OBJECTS
     "${FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK_C_OBJECT}"
     "${FIELD_TASKS_RUN_TIME_BASED_EVENTS_C_OBJECT}"
     "${FIELD_TASKS_TASK_RUN_TIME_BASED_EVENTS_C_OBJECT}"
@@ -2168,7 +2082,7 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_TASKS_RESET_ARGS_C_OBJECT}"
     "${FIELD_TASKS_DUMMY_PER_STEP_CALLBACK_C_OBJECT}"
     "${FIELD_TASKS_GET_PACIFIDLOG_OFFSETS_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_get_pacifidlog_offsets.o"
+    "${FIELD_TASKS_SET_PACIFIDLOG_BRIDGE_METATILES_C_OBJECT}"
     "${FIELD_TASKS_UPDATE_HALF_SUBMERGED_C_OBJECT}"
     "${FIELD_TASKS_UPDATE_FULLY_SUBMERGED_C_OBJECT}"
     "${FIELD_TASKS_UPDATE_FLOATING_C_OBJECT}"
@@ -2177,23 +2091,15 @@ list(INSERT LINK_ASM_OBJECTS
     "${FIELD_TASKS_PACIFIDLOG_PER_STEP_C_OBJECT}"
     "${FIELD_TASKS_SET_LOWERED_FORTREE_C_OBJECT}"
     "${FIELD_TASKS_SET_NORMAL_FORTREE_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o"
+    "${FIELD_TASKS_FORTREE_BRIDGE_PER_STEP_CALLBACK_C_OBJECT}"
     "${FIELD_TASKS_COORD_IN_ICE_PUZZLE_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_coord_in_ice_puzzle.o"
     "${FIELD_TASKS_MARK_ICE_PUZZLE_COORD_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_mark_ice_puzzle_coord.o"
     "${FIELD_TASKS_IS_ICE_PUZZLE_COORD_VISITED_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_is_ice_puzzle_coord_visited.o"
     "${FIELD_TASKS_SET_SOOTOPOLIS_CRACKED_ICE_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_set_sootopolis_cracked_ice.o"
     "${FIELD_TASKS_SOOTOPOLIS_ICE_PER_STEP_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_sootopolis_ice_per_step.o"
     "${FIELD_TASKS_ASH_GRASS_PER_STEP_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_ash_grass_per_step.o"
     "${FIELD_TASKS_SET_CRACKED_FLOOR_HOLE_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_set_cracked_floor_hole.o"
     "${FIELD_TASKS_CRACKED_FLOOR_PER_STEP_C_OBJECT}"
-    "${ASM_BUILD_DIR}/field_tasks_after_cracked_floor_per_step.o"
     "${FIELD_TASKS_SET_MUDDY_SLOPE_METATILE_C_OBJECT}"
     "${FIELD_TASKS_TASK_MUDDY_SLOPE_C_OBJECT}")
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
@@ -7381,12 +7287,28 @@ add_agbcc_module(FIELD_TASKS_FORTREE_BRIDGE_PER_STEP_CALLBACK field_tasks_fortre
     DEFINES FIELD_TASKS_FUNCTION_MODE FIELD_TASKS_FORTREE_BRIDGE_PER_STEP_CALLBACK
     SYMBOL_SIZES "FortreeBridgePerStepCallback=536")
 
-# Preserve historical progressive-split blocks above.  Their old ASM paths may
-# still act as list(FIND) anchors during configure; only final linker ownership
-# is changed here.
+# field_tasks text is fully C-owned.  Keep the final dependency set free of
+# the retired original owner and every historical suffix object.
 list(REMOVE_ITEM ALL_OBJECTS
+    "${ASM_BUILD_DIR}/field_tasks.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_task_run_per_step_callback.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_run_time_based_events.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_task_run_time_based_events.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_set_up.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_activate_per_step_callback.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_reset_args.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_dummy_per_step_callback.o"
     "${ASM_BUILD_DIR}/field_tasks_after_get_pacifidlog_offsets.o"
-    "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o")
+    "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_coord_in_ice_puzzle.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_mark_ice_puzzle_coord.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_is_ice_puzzle_coord_visited.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_set_sootopolis_cracked_ice.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_sootopolis_ice_per_step.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_ash_grass_per_step.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_set_cracked_floor_hole.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_cracked_floor_per_step.o"
+    "${ASM_BUILD_DIR}/field_tasks_after_set_muddy_slope_metatile.o")
 
 list(APPEND ALL_OBJECTS
     "${FIELD_TASKS_SET_PACIFIDLOG_BRIDGE_METATILES_C_OBJECT}"

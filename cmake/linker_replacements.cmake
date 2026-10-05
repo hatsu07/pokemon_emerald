@@ -1615,41 +1615,11 @@ replace_linker_text_placement(
     "Field specials SetFlagInVar C replacement")
 
 set(FIELD_TASKS_TEXT_PLACEMENT
-    "${FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_RUN_TIME_BASED_EVENTS_C_OBJECT}(.text);\n        ${FIELD_TASKS_TASK_RUN_TIME_BASED_EVENTS_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_UP_C_OBJECT}(.text);\n        ${FIELD_TASKS_ACTIVATE_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_RESET_ARGS_C_OBJECT}(.text);\n        ${FIELD_TASKS_DUMMY_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_GET_PACIFIDLOG_OFFSETS_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_get_pacifidlog_offsets.o(.text);\n        ${FIELD_TASKS_UPDATE_HALF_SUBMERGED_C_OBJECT}(.text);\n        ${FIELD_TASKS_UPDATE_FULLY_SUBMERGED_C_OBJECT}(.text);\n        ${FIELD_TASKS_UPDATE_FLOATING_C_OBJECT}(.text);\n        ${FIELD_TASKS_STANDING_ON_NEW_PACIFIDLOG_C_OBJECT}(.text);\n        ${FIELD_TASKS_STANDING_ON_SAME_PACIFIDLOG_C_OBJECT}(.text);\n        ${FIELD_TASKS_PACIFIDLOG_PER_STEP_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_LOWERED_FORTREE_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_NORMAL_FORTREE_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o(.text);\n        ${FIELD_TASKS_COORD_IN_ICE_PUZZLE_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_coord_in_ice_puzzle.o(.text);\n        ${FIELD_TASKS_MARK_ICE_PUZZLE_COORD_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_mark_ice_puzzle_coord.o(.text);\n        ${FIELD_TASKS_IS_ICE_PUZZLE_COORD_VISITED_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_is_ice_puzzle_coord_visited.o(.text);\n        ${FIELD_TASKS_SET_SOOTOPOLIS_CRACKED_ICE_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_set_sootopolis_cracked_ice.o(.text);")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_tasks_after_set_sootopolis_cracked_ice.o(.text);"
-    "${ASM_BUILD_DIR}/field_tasks_after_set_sootopolis_cracked_ice.o(.text);\n        ${FIELD_TASKS_SOOTOPOLIS_ICE_PER_STEP_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_sootopolis_ice_per_step.o(.text);"
-    FIELD_TASKS_TEXT_PLACEMENT
-    "${FIELD_TASKS_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_tasks_after_sootopolis_ice_per_step.o(.text);"
-    "${ASM_BUILD_DIR}/field_tasks_after_sootopolis_ice_per_step.o(.text);\n        ${FIELD_TASKS_ASH_GRASS_PER_STEP_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_ash_grass_per_step.o(.text);"
-    FIELD_TASKS_TEXT_PLACEMENT
-    "${FIELD_TASKS_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_tasks_after_ash_grass_per_step.o(.text);"
-    "${ASM_BUILD_DIR}/field_tasks_after_ash_grass_per_step.o(.text);\n        ${FIELD_TASKS_SET_CRACKED_FLOOR_HOLE_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_set_cracked_floor_hole.o(.text);"
-    FIELD_TASKS_TEXT_PLACEMENT
-    "${FIELD_TASKS_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_tasks_after_set_cracked_floor_hole.o(.text);"
-    "${ASM_BUILD_DIR}/field_tasks_after_set_cracked_floor_hole.o(.text);\n        ${FIELD_TASKS_CRACKED_FLOOR_PER_STEP_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_cracked_floor_per_step.o(.text);"
-    FIELD_TASKS_TEXT_PLACEMENT
-    "${FIELD_TASKS_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_tasks_after_cracked_floor_per_step.o(.text);"
-    "${ASM_BUILD_DIR}/field_tasks_after_cracked_floor_per_step.o(.text);\n        ${FIELD_TASKS_SET_MUDDY_SLOPE_METATILE_C_OBJECT}(.text);\n        ${ASM_BUILD_DIR}/field_tasks_after_set_muddy_slope_metatile.o(.text);"
-    FIELD_TASKS_TEXT_PLACEMENT
-    "${FIELD_TASKS_TEXT_PLACEMENT}")
-string(REPLACE
-    "${ASM_BUILD_DIR}/field_tasks_after_set_muddy_slope_metatile.o(.text);"
-    "${FIELD_TASKS_TASK_MUDDY_SLOPE_C_OBJECT}(.text);"
-    FIELD_TASKS_TEXT_PLACEMENT
-    "${FIELD_TASKS_TEXT_PLACEMENT}")
+    "${FIELD_TASKS_TASK_RUN_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_RUN_TIME_BASED_EVENTS_C_OBJECT}(.text);\n        ${FIELD_TASKS_TASK_RUN_TIME_BASED_EVENTS_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_UP_C_OBJECT}(.text);\n        ${FIELD_TASKS_ACTIVATE_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_RESET_ARGS_C_OBJECT}(.text);\n        ${FIELD_TASKS_DUMMY_PER_STEP_CALLBACK_C_OBJECT}(.text);\n        ${FIELD_TASKS_GET_PACIFIDLOG_OFFSETS_C_OBJECT}(.text);\n        ${C_BUILD_DIR}/field_tasks_set_pacifidlog_bridge_metatiles.o(.text);\n        ${FIELD_TASKS_UPDATE_HALF_SUBMERGED_C_OBJECT}(.text);\n        ${FIELD_TASKS_UPDATE_FULLY_SUBMERGED_C_OBJECT}(.text);\n        ${FIELD_TASKS_UPDATE_FLOATING_C_OBJECT}(.text);\n        ${FIELD_TASKS_STANDING_ON_NEW_PACIFIDLOG_C_OBJECT}(.text);\n        ${FIELD_TASKS_STANDING_ON_SAME_PACIFIDLOG_C_OBJECT}(.text);\n        ${FIELD_TASKS_PACIFIDLOG_PER_STEP_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_LOWERED_FORTREE_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_NORMAL_FORTREE_C_OBJECT}(.text);\n        ${C_BUILD_DIR}/field_tasks_fortree_bridge_per_step_callback.o(.text);\n        ${FIELD_TASKS_COORD_IN_ICE_PUZZLE_C_OBJECT}(.text);\n        ${FIELD_TASKS_MARK_ICE_PUZZLE_COORD_C_OBJECT}(.text);\n        ${FIELD_TASKS_IS_ICE_PUZZLE_COORD_VISITED_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_SOOTOPOLIS_CRACKED_ICE_C_OBJECT}(.text);\n        ${FIELD_TASKS_SOOTOPOLIS_ICE_PER_STEP_C_OBJECT}(.text);\n        ${FIELD_TASKS_ASH_GRASS_PER_STEP_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_CRACKED_FLOOR_HOLE_C_OBJECT}(.text);\n        ${FIELD_TASKS_CRACKED_FLOOR_PER_STEP_C_OBJECT}(.text);\n        ${FIELD_TASKS_SET_MUDDY_SLOPE_METATILE_C_OBJECT}(.text);\n        ${FIELD_TASKS_TASK_MUDDY_SLOPE_C_OBJECT}(.text);")
 replace_linker_text_placement(
     field_tasks
     "${FIELD_TASKS_TEXT_PLACEMENT}"
-    "Field tasks Task_RunPerStepCallback C replacement")
+    "Field tasks complete C replacement")
 # END FIELD_SPECIALS_SET_FLAG_IN_VAR_C
 
 # main.c incremental decompilation
@@ -1956,35 +1926,6 @@ string(REPLACE "${BATCH4666_INTERACTION_ASM}" "${BATCH4666_INTERACTION_C}"
     LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
 # END BATCH4666 FIELD CONTROL AVATAR REMAINING FRONT
 
-# BEGIN BATCH4674 FIELD TASKS REMAINING BRIDGES
-set(BATCH4674_FIELD_TASKS_PACIFIDLOG_ASM
-    "${ASM_BUILD_DIR}/field_tasks_after_get_pacifidlog_offsets.o(.text);")
-set(BATCH4674_FIELD_TASKS_PACIFIDLOG_C
-    "${C_BUILD_DIR}/field_tasks_set_pacifidlog_bridge_metatiles.o(.text);")
-string(FIND "${LINKER_SCRIPT_CONTENT}" "${BATCH4674_FIELD_TASKS_PACIFIDLOG_ASM}"
-    BATCH4674_FIELD_TASKS_PACIFIDLOG_POS)
-if(BATCH4674_FIELD_TASKS_PACIFIDLOG_POS EQUAL -1)
-    message(FATAL_ERROR "Batch4674 Pacifidlog bridge ASM placement missing")
-endif()
-string(REPLACE
-    "${BATCH4674_FIELD_TASKS_PACIFIDLOG_ASM}"
-    "${BATCH4674_FIELD_TASKS_PACIFIDLOG_C}"
-    LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
-
-set(BATCH4674_FIELD_TASKS_FORTREE_ASM
-    "${ASM_BUILD_DIR}/field_tasks_after_update_half_submerged.o(.text);")
-set(BATCH4674_FIELD_TASKS_FORTREE_C
-    "${C_BUILD_DIR}/field_tasks_fortree_bridge_per_step_callback.o(.text);")
-string(FIND "${LINKER_SCRIPT_CONTENT}" "${BATCH4674_FIELD_TASKS_FORTREE_ASM}"
-    BATCH4674_FIELD_TASKS_FORTREE_POS)
-if(BATCH4674_FIELD_TASKS_FORTREE_POS EQUAL -1)
-    message(FATAL_ERROR "Batch4674 Fortree bridge ASM placement missing")
-endif()
-string(REPLACE
-    "${BATCH4674_FIELD_TASKS_FORTREE_ASM}"
-    "${BATCH4674_FIELD_TASKS_FORTREE_C}"
-    LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
-# END BATCH4674 FIELD TASKS REMAINING BRIDGES
 
 # BEGIN BATCH4679 POKEMON STORAGE TRANSFER TAIL LINKER
 string(CONCAT POKEMON_STORAGE_TRANSFER_TAIL_OLD_PLACEMENT

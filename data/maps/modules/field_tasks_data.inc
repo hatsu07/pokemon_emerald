@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x084E89AC: field_tasks.s: UpdateHalfSubmergedBridgeMetatiles
+	@ pret/pokeemerald-jp direct xref for 0x084E89AC: field_tasks.c: UpdateHalfSubmergedBridgeMetatiles
 	.globl sHalfSubmergedBridgeMetatileOffsets
 sHalfSubmergedBridgeMetatileOffsets: @ 0x084E89AC
 	@ upstream Pacifidlog half-submerged log metatile offset records
@@ -19,7 +19,7 @@ sHalfSubmergedBridgeMetatileOffsets: @ 0x084E89AC
 	.2byte 0x0252
 	.byte 0, 0
 	.2byte 0x0253
-	@ pret/pokeemerald-jp direct xref for 0x084E89CC: field_tasks.s: UpdateFullySubmergedBridgeMetatiles
+	@ pret/pokeemerald-jp direct xref for 0x084E89CC: field_tasks.c: UpdateFullySubmergedBridgeMetatiles
 	.globl sFullySubmergedBridgeMetatileOffsets
 sFullySubmergedBridgeMetatileOffsets: @ 0x084E89CC
 	@ upstream Pacifidlog fully submerged log metatile offset records
@@ -39,7 +39,7 @@ sFullySubmergedBridgeMetatileOffsets: @ 0x084E89CC
 	.2byte 0x0254
 	.byte 0, 0
 	.2byte 0x0255
-	@ pret/pokeemerald-jp direct xref for 0x084E89EC: field_tasks.s: UpdateFloatingBridgeMetatiles
+	@ pret/pokeemerald-jp direct xref for 0x084E89EC: field_tasks.c: UpdateFloatingBridgeMetatiles
 	.globl sFloatingBridgeMetatileOffsets
 sFloatingBridgeMetatileOffsets: @ 0x084E89EC
 	@ upstream Pacifidlog floating log metatile offset records
@@ -59,7 +59,7 @@ sFloatingBridgeMetatileOffsets: @ 0x084E89EC
 	.2byte 0x0250
 	.byte 0, 0
 	.2byte 0x0251
-	@ pret/pokeemerald-jp direct xref for 0x084E8A0C: field_tasks.s: CoordInIcePuzzleRegion, IsIcePuzzleCoordVisited, MarkIcePuzzleCoordVisited
+	@ pret/pokeemerald-jp direct xref for 0x084E8A0C: field_tasks.c: CoordInIcePuzzleRegion, IsIcePuzzleCoordVisited, MarkIcePuzzleCoordVisited
 	.globl sSootopolisGymIceRowVars
 sSootopolisGymIceRowVars: @ 0x084E8A0C
 	@ upstream Sootopolis Gym row-to-temp-var table
@@ -71,7 +71,7 @@ sSootopolisGymIceRowVars: @ 0x084E8A0C
 	.2byte 0, 0
 	.2byte 0x4008, 0x4009, 0x400A
 	.2byte 0, 0, 0, 0, 0, 0
-	@ pret/pokeemerald-jp direct xref for 0x084E8A40: field_tasks.s: SetMuddySlopeMetatile
+	@ pret/pokeemerald-jp direct xref for 0x084E8A40: field_tasks.c: SetMuddySlopeMetatile
 	.globl sMuddySlopeMetatiles
 sMuddySlopeMetatiles: @ 0x084E8A40
 	@ upstream muddy-slope animation frames 0, 3, 2, 1
