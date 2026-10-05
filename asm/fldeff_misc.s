@@ -229,15 +229,7 @@ _080FAB44: .4byte gPlayerAvatar
 
 	.section .text.fldeff_misc_after_cave_entrance_sprite_callback_2, "ax", %progbits
 
-	thumb_func_start ShrubEntranceSpriteCallbackEnd
-ShrubEntranceSpriteCallbackEnd:
-	push {lr}
-	movs r1, #0x39
-	bl FieldEffectStop
-	bl EnableBothScriptContexts
-	pop {r0}
-	bx r0
-	thumb_func_end ShrubEntranceSpriteCallbackEnd
+	.section .text.fldeff_misc_after_shrub_entrance_sprite_callback_end, "ax", %progbits
 
 	thumb_func_start FldEff_SecretBasePCTurnOn
 FldEff_SecretBasePCTurnOn:
