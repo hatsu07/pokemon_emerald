@@ -1,5 +1,6 @@
 #include "core/global.h"
 #include "core/task.h"
+#include "field/player_avatar_compat.h"
 
 void Task_ComputerScreenOpenEffect(u8 taskId);
 void Task_ComputerScreenCloseEffect(u8 taskId);
@@ -37,6 +38,7 @@ void FieldCallback_SecretBaseCave(void);
 void FieldCallback_SecretBaseTree(void);
 void FieldCallback_SecretBaseShrub(void);
 extern u32 gFieldEffectArguments[];
+extern const u8 sSpriteTemplate_SecretPowerShrub[];
 extern const u8 SecretBase_EventScript_OpenIndentEntranceAfterMove[];
 extern const u8 SecretBase_EventScript_OpenTreeEntranceAfterMove[];
 extern const u8 SecretBase_EventScript_OpenClumpEntranceAfterMove[];
@@ -48,6 +50,20 @@ void StartSecretBaseTreeFieldEffect(void);
 void StartSecretBaseShrubFieldEffect(void);
 void FieldEffectActiveListRemove(u8 id);
 u32 FieldEffectStart(u8 id);
+void AdjustSecretPowerSpritePixelOffsets(void);
+
+struct FldeffMiscSprite
+{
+    u8 y;
+    u8 filler01;
+    u16 x : 9;
+    u16 filler02 : 7;
+    u8 filler04[64];
+};
+
+extern struct FldeffMiscSprite gSprites[];
+extern struct PlayerAvatar gPlayerAvatar;
+u8 CreateSprite(const void *template, s16 x, s16 y, u8 subpriority);
 
 struct FldeffMiscCallbackSprite
 {
@@ -274,6 +290,17 @@ void StartSecretBaseShrubFieldEffect(void)
 {
     FieldEffectActiveListRemove(0x1B);
     FieldEffectStart(0x39);
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FLDEFF_SECRET_POWER_SHRUB)
+bool8 FldEff_SecretPowerShrub(void)
+{
+    AdjustSecretPowerSpritePixelOffsets();
+    CreateSprite(sSpriteTemplate_SecretPowerShrub,
+                 gSprites[gPlayerAvatar.spriteId].x + gFieldEffectArguments[5],
+                 gSprites[gPlayerAvatar.spriteId].y + gFieldEffectArguments[6], 0x94);
+    return FALSE;
 }
 #endif
 

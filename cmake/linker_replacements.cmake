@@ -2337,3 +2337,9 @@ string(REPLACE
     "${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_fldeff_use_secret_power_tree);\n        ${C_BUILD_DIR}/fldeff_misc_start_secret_base_shrub_field_effect.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_start_secret_base_shrub_field_effect);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
+
+string(REPLACE
+    "${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_start_secret_base_shrub_field_effect);"
+    "${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_start_secret_base_shrub_field_effect);\n        ${C_BUILD_DIR}/fldeff_misc_fldeff_secret_power_shrub.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_fldeff_secret_power_shrub);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")

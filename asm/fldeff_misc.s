@@ -223,43 +223,7 @@ _080FAB44: .4byte gPlayerAvatar
 
 	.section .text.fldeff_misc_after_start_secret_base_shrub_field_effect, "ax", %progbits
 
-	thumb_func_start FldEff_SecretPowerShrub
-FldEff_SecretPowerShrub:
-	push {r4, lr}
-	bl AdjustSecretPowerSpritePixelOffsets
-	ldr r0, _080FAC5C
-	ldr r3, _080FAC60
-	ldr r1, _080FAC64
-	ldrb r1, [r1, #4]
-	lsls r2, r1, #4
-	adds r2, r2, r1
-	lsls r2, r2, #2
-	adds r2, r2, r3
-	ldrh r1, [r2, #2]
-	lsls r1, r1, #0x17
-	lsrs r1, r1, #0x17
-	ldr r4, _080FAC68
-	ldr r3, [r4, #0x14]
-	adds r1, r1, r3
-	lsls r1, r1, #0x10
-	asrs r1, r1, #0x10
-	ldrb r2, [r2]
-	ldr r3, [r4, #0x18]
-	adds r2, r2, r3
-	lsls r2, r2, #0x10
-	asrs r2, r2, #0x10
-	movs r3, #0x94
-	bl CreateSprite
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080FAC5C: .4byte sSpriteTemplate_SecretPowerShrub
-_080FAC60: .4byte gSprites
-_080FAC64: .4byte gPlayerAvatar
-_080FAC68: .4byte gFieldEffectArguments
-	thumb_func_end FldEff_SecretPowerShrub
+	.section .text.fldeff_misc_after_fldeff_secret_power_shrub, "ax", %progbits
 
 	thumb_func_start ShrubEntranceSpriteCallback1
 ShrubEntranceSpriteCallback1:
