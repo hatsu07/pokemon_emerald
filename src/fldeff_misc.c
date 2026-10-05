@@ -40,6 +40,8 @@ extern u32 gFieldEffectArguments[];
 extern const u8 SecretBase_EventScript_OpenIndentEntranceAfterMove[];
 u8 GetCursorSelectionMonId(void);
 void ScriptContext1_SetupScript(const u8 *script);
+u8 oei_task_add(void);
+void StartSecretBaseCaveFieldEffect(void);
 
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_COMPUTER_SCREEN_OPEN_EFFECT)
 void ComputerScreenOpenEffect(u16 increment, u16 unused, u8 priority)
@@ -121,6 +123,17 @@ void Task_ComputerScreenOpenEffect(u8 taskId)
         return;
     }
     task->data[0]++;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_FLDEFF_USE_SECRET_POWER_CAVE)
+bool8 FldEff_UseSecretPowerCave(void)
+{
+    u8 taskId = oei_task_add();
+
+    gTasks[taskId].data[8] = (u32)StartSecretBaseCaveFieldEffect >> 16;
+    gTasks[taskId].data[9] = (u32)StartSecretBaseCaveFieldEffect;
+    return FALSE;
 }
 #endif
 
