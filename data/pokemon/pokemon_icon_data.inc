@@ -58,4 +58,8 @@ sSpriteImageSizes: @ 0x0855714C
 	.2byte 0x0020, 0x0080, 0x0200, 0x0800, 0x0040, 0x0080, 0x0100, 0x0400
 	.2byte 0x0040, 0x0080, 0x0100, 0x0400
 
+	.globl sHyperCutPositions
+sHyperCutPositions: @ 0x08557164
+	@ Hyper Cutter の16個の周辺タイル情報はここから始まる。
+	@ 最初の x/y = (-2, -2) の後、残りは fldeff_cut_data.inc へ連続する。
 	.space 0x2, 0xFE

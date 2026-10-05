@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x08557166: fldeff_cut.s: SetUpFieldMove_Cut
+	@ sHyperCutPositions の先頭エントリ dependency[0] から続く Hyper Cutter 周辺タイル情報。
 	.globl sHyperCutStruct
 sHyperCutStruct: @ 0x08557166
 	@ 16 Hyper Cutter perimeter entries (4 bytes each).

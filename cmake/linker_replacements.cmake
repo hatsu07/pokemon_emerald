@@ -2303,21 +2303,21 @@ replace_linker_text_placement(
     "${FIELDMAP_MAP_GRID_GET_Z_COORD_AT_TEXT_PLACEMENT}"
     "MapGridGetZCoordAt C replacement")
 
-# BATCH4792_FLDEFF_CUT_LONG_GRASS_REPLACEMENT
+# FLDEFF_CUT_C_REPLACEMENT
 string(FIND
     "${LINKER_SCRIPT_CONTENT}"
     "${ASM_BUILD_DIR}/fldeff_cut.o(.text);"
-    _BATCH4792_FLDEFF_CUT_POS)
-if(_BATCH4792_FLDEFF_CUT_POS EQUAL -1)
+    _FLDEFF_CUT_POS)
+if(_FLDEFF_CUT_POS EQUAL -1)
     message(FATAL_ERROR
-        "batch4792 expected linker selector missing: ${ASM_BUILD_DIR}/fldeff_cut.o(.text);")
+        "fldeff_cut.o linker selector missing: ${ASM_BUILD_DIR}/fldeff_cut.o(.text);")
 endif()
 string(REPLACE
     "${ASM_BUILD_DIR}/fldeff_cut.o(.text);"
-    "${ASM_BUILD_DIR}/fldeff_cut.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_field_callback_cut_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_fldeff_use_cut_on_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_field_callback_cut_tree.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_fldeff_use_cut_on_tree.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_start_cut_grass_field_effect.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_fldeff_cut_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_long_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_start_cut_tree_field_effect.o(.text);"
+    "${C_BUILD_DIR}/fldeff_cut_set_up_field_move_cut.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_field_callback_cut_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_fldeff_use_cut_on_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_field_callback_cut_tree.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_fldeff_use_cut_on_tree.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_start_cut_grass_field_effect.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_fldeff_cut_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_long_grass.o(.text);\n        ${C_BUILD_DIR}/fldeff_cut_start_cut_tree_field_effect.o(.text);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
-# END BATCH4792_FLDEFF_CUT_LONG_GRASS_REPLACEMENT
+# END FLDEFF_CUT_C_REPLACEMENT
 
 string(FIND
     "${LINKER_SCRIPT_CONTENT}"

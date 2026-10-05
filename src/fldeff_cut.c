@@ -15,6 +15,204 @@ void FieldEffectActiveListRemove(u8 id);
 
 extern u32 gFieldEffectArguments[];
 
+/*
+ * SetUpFieldMove_Cut と既存の草刈り処理で共有する座標。
+ * elevation は日本版 SetUpFieldMove_Cut が offset 4 で参照する。
+ */
+struct FieldMovePosition
+{
+    s16 x;
+    s16 y;
+    s8 elevation;
+};
+
+struct HyperCutterPosition
+{
+    s8 x;
+    s8 y;
+    u8 dependency[2];
+};
+
+/* gPlayerParty の1要素は日本版で 100 bytes。 */
+struct CutSetupPokemon
+{
+    u8 data[100];
+};
+
+extern struct CutSetupPokemon gPlayerParty[];
+extern struct FieldMovePosition sFieldMovePosition;
+extern u8 sFldeffCutWork1;
+extern u8 sFldeffCutWork2;
+extern u8 sFldeffCutWork3;
+extern bool8 sFldeffCutWork4[25];
+extern const struct HyperCutterPosition sHyperCutPositions[16];
+
+extern void (*gFieldCallback2)(void);
+extern void (*gPostMenuFieldCallback)(void);
+
+bool8 CheckObjectGraphicsInFrontOfPlayer(u8 graphicsId);
+void FieldCallback_PrepareFadeInFromMenu(void);
+void FieldCallback_CutTree(void);
+void FieldCallback_CutGrass(void);
+void PlayerGetDestCoords(s16 *x, s16 *y);
+u8 GetMonAbility(struct CutSetupPokemon *mon);
+u8 MapGridGetZCoordAt(s32 x, s32 y);
+u8 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
+u8 MapGridIsImpassableAt(s32 x, s32 y);
+bool8 MetatileBehavior_IsPokeGrass(u8 behavior);
+bool8 MetatileBehavior_IsAshGrass(u8 behavior);
+bool8 MetatileBehavior_IsCuttableGrass(u8 behavior);
+
+/*
+ * 共有定数ヘッダにまだ同名定義が無いため、日本版で使われる値を
+ * fldeff_cut のローカル定数として保持する。
+ */
+#define OBJ_EVENT_GFX_CUTTABLE_TREE 0x52
+#define ABILITY_HYPER_CUTTER        0x34
+#define CUT_NORMAL_SIDE             3
+#define CUT_NORMAL_AREA             (CUT_NORMAL_SIDE * CUT_NORMAL_SIDE)
+#define CUT_HYPER_SIDE              5
+#define CUT_HYPER_AREA              (CUT_HYPER_SIDE * CUT_HYPER_SIDE)
+
+#if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_SET_UP_FIELD_MOVE_CUT)
+bool8 SetUpFieldMove_Cut(void)
+{
+    s16 x, y;
+    u8 i, j;
+    u8 tileBehavior;
+    u8 userAbility;
+    bool8 cutTiles[CUT_NORMAL_AREA];
+    bool8 ret;
+
+    if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_CUTTABLE_TREE) == TRUE)
+    {
+        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+        gPostMenuFieldCallback = FieldCallback_CutTree;
+        return TRUE;
+    }
+    else
+    {
+        PlayerGetDestCoords(&sFieldMovePosition.x, &sFieldMovePosition.y);
+        userAbility = GetMonAbility(&gPlayerParty[GetCursorSelectionMonId()]);
+        if (userAbility == ABILITY_HYPER_CUTTER)
+        {
+            sFldeffCutWork1 = CUT_HYPER_SIDE;
+            sFldeffCutWork2 = 2;
+            sFldeffCutWork3 = 2;
+        }
+        else
+        {
+            sFldeffCutWork1 = CUT_NORMAL_SIDE;
+            sFldeffCutWork2 = 1;
+            sFldeffCutWork3 = 1;
+        }
+
+        for (i = 0; i < CUT_NORMAL_AREA; i++)
+            cutTiles[i] = FALSE;
+        for (i = 0; i < CUT_HYPER_AREA; i++)
+            sFldeffCutWork4[i] = FALSE;
+
+        ret = FALSE;
+
+        for (i = 0; i < CUT_NORMAL_SIDE; i++)
+        {
+            y = i - 1 + sFieldMovePosition.y;
+            for (j = 0; j < CUT_NORMAL_SIDE; j++)
+            {
+                x = j - 1 + sFieldMovePosition.x;
+                if (MapGridGetZCoordAt(x, y) == sFieldMovePosition.elevation)
+                {
+                    tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+                    if (MetatileBehavior_IsPokeGrass(tileBehavior) == TRUE
+                     || MetatileBehavior_IsAshGrass(tileBehavior) == TRUE)
+                    {
+                        sFldeffCutWork4[6 + (i * 5) + j] = TRUE;
+                        ret = TRUE;
+                    }
+
+                    if (MapGridIsImpassableAt(x, y) == TRUE)
+                    {
+                        cutTiles[i * 3 + j] = FALSE;
+                    }
+                    else
+                    {
+                        cutTiles[i * 3 + j] = TRUE;
+                        if (MetatileBehavior_IsCuttableGrass(tileBehavior) == TRUE)
+                            sFldeffCutWork4[6 + (i * 5) + j] = TRUE;
+                    }
+                }
+                else
+                {
+                    cutTiles[i * 3 + j] = FALSE;
+                }
+            }
+        }
+
+        if (userAbility != ABILITY_HYPER_CUTTER)
+        {
+            if (ret == TRUE)
+            {
+                gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+                gPostMenuFieldCallback = FieldCallback_CutGrass;
+            }
+        }
+        else
+        {
+            bool8 tileCuttable;
+
+            for (i = 0; i < 16; i++)
+            {
+                x = sFieldMovePosition.x + sHyperCutPositions[i].x;
+                y = sFieldMovePosition.y + sHyperCutPositions[i].y;
+                tileCuttable = TRUE;
+
+                j = 0;
+                while (j < 2 && sHyperCutPositions[i].dependency[j] != 0)
+                {
+                    if (cutTiles[(u8)(sHyperCutPositions[i].dependency[j] - 1)] == FALSE)
+                    {
+                        tileCuttable = FALSE;
+                        break;
+                    }
+                    ++j;
+                }
+
+                if (tileCuttable == TRUE)
+                {
+                    if (MapGridGetZCoordAt(x, y) == sFieldMovePosition.elevation)
+                    {
+                        u8 tileArrayId = ((sHyperCutPositions[i].y * 5) + 12)
+                                       + sHyperCutPositions[i].x;
+                        tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+                        if (MetatileBehavior_IsPokeGrass(tileBehavior) == TRUE
+                         || MetatileBehavior_IsAshGrass(tileBehavior) == TRUE)
+                        {
+                            gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+                            gPostMenuFieldCallback = FieldCallback_CutGrass;
+                            sFldeffCutWork4[tileArrayId] = TRUE;
+                            ret = TRUE;
+                        }
+                        else
+                        {
+                            if (MetatileBehavior_IsCuttableGrass(tileBehavior) == TRUE)
+                                sFldeffCutWork4[tileArrayId] = TRUE;
+                        }
+                    }
+                }
+            }
+
+            if (ret == TRUE)
+            {
+                gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+                gPostMenuFieldCallback = FieldCallback_CutGrass;
+            }
+        }
+
+        return ret;
+    }
+}
+#endif
+
 #if !defined(FLDEFF_CUT_FUNCTION_MODE) || defined(FLDEFF_CUT_FIELD_CALLBACK_CUT_GRASS)
 void FieldCallback_CutGrass(void)
 {
@@ -81,13 +279,6 @@ struct CutGrassSprite
     u8 pad3E[6];
 };
 
-struct FieldMovePosition
-{
-    s16 x;
-    s16 y;
-};
-
-extern struct FieldMovePosition sFieldMovePosition;
 extern bool8 sFldeffCutWork4[25];
 extern u8 sFldeffCutWork2;
 extern u8 sFldeffCutWork3;
