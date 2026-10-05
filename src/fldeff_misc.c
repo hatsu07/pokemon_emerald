@@ -1,6 +1,11 @@
 #include "core/global.h"
 #include "core/task.h"
 #include "field/player_avatar_compat.h"
+#include "graphics/sprite.h"
+#include "graphics/sprite_palette_void.h"
+
+typedef void (*SpriteCallback)(struct Sprite *);
+#include "graphics/sprite_full_compat.h"
 
 void Task_ComputerScreenOpenEffect(u8 taskId);
 void Task_ComputerScreenCloseEffect(u8 taskId);
@@ -16,6 +21,7 @@ void BlendPalettes(u32 mask, u8 coeff, u16 color);
 #define FLDEFF_MISC_METATILE_SECRET_BASE_REGISTER_PC_IMPASSABLE_JP 0xE21
 #define FLDEFF_MISC_REG_OFFSET_MOSAIC_JP 0x4C
 #define FLDEFF_MISC_SE_FIELD_POISON_JP 0x4F
+#define FLDEFF_MISC_MAX_SPRITES 64
 
 extern u16 gPlttBufferFaded[];
 
@@ -74,8 +80,15 @@ struct FldeffMiscSprite
 };
 
 extern struct FldeffMiscSprite gSprites[];
+extern struct Sprite gRecordMixingSprites[] __asm__("gSprites");
 extern struct PlayerAvatar gPlayerAvatar;
+extern const struct SpritePalette sSpritePalette_RecordMixLights;
+extern const struct SpriteTemplate sSpriteTemplate_RecordMixLights;
 u8 CreateSprite(const void *template, s16 x, s16 y, u8 subpriority);
+void LoadSpritePalette(const struct SpritePalette *palette);
+void GetMapCoordsFromSpritePos(s16 x, s16 y, s16 *destX, s16 *destY);
+void FreeSpritePalette(struct Sprite *sprite);
+void DestroySprite(struct Sprite *sprite);
 
 struct FldeffMiscCallbackSprite
 {
@@ -594,5 +607,39 @@ void FldEffPoison_Start(void)
 bool8 FldEffPoison_IsActive(void)
 {
     return FuncIsActiveTask(Task_FieldPoisonEffect);
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_RECORD_MIXING_SPRITE)
+u8 CreateRecordMixingSprite(void)
+{
+    u8 spriteId;
+    struct Sprite *sprite;
+
+    LoadSpritePalette(&sSpritePalette_RecordMixLights);
+    spriteId = CreateSprite(&sSpriteTemplate_RecordMixLights, 0, 0, 82);
+    if (spriteId == FLDEFF_MISC_MAX_SPRITES)
+        return FLDEFF_MISC_MAX_SPRITES;
+
+    sprite = &gRecordMixingSprites[spriteId];
+    GetMapCoordsFromSpritePos(16, 13, &sprite->x, &sprite->y);
+    sprite->coordOffsetEnabled = TRUE;
+    sprite->x += 16;
+    sprite->y += 2;
+    return spriteId;
+}
+
+void DestroyRecordMixingSprite(void)
+{
+    int i;
+
+    for (i = 0; i < FLDEFF_MISC_MAX_SPRITES; i++)
+    {
+        if (gRecordMixingSprites[i].template == &sSpriteTemplate_RecordMixLights)
+        {
+            FreeSpritePalette(&gRecordMixingSprites[i]);
+            DestroySprite(&gRecordMixingSprites[i]);
+        }
+    }
 }
 #endif

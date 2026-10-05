@@ -2248,3 +2248,9 @@ string(REPLACE
     "${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_do_secret_base_pc_turn_off_effect);\n        ${C_BUILD_DIR}/fldeff_misc_field_poison_effect.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_field_poison_effect);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
+
+string(REPLACE
+    "${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_field_poison_effect);"
+    "${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_field_poison_effect);\n        ${C_BUILD_DIR}/fldeff_misc_record_mixing_sprite.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")

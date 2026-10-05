@@ -2512,6 +2512,14 @@ add_agbcc_module(FLDEFF_MISC_FIELD_POISON_EFFECT fldeff_misc_field_poison_effect
         "FldEffPoison_IsActive=20")
 list(APPEND ALL_OBJECTS "${FLDEFF_MISC_FIELD_POISON_EFFECT_C_OBJECT}")
 
+add_agbcc_module(FLDEFF_MISC_RECORD_MIXING_SPRITE fldeff_misc_record_mixing_sprite NO_APPEND
+    SOURCE fldeff_misc
+    DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_RECORD_MIXING_SPRITE
+    SYMBOL_SIZES
+        "CreateRecordMixingSprite=104"
+        "DestroyRecordMixingSprite=60")
+list(APPEND ALL_OBJECTS "${FLDEFF_MISC_RECORD_MIXING_SPRITE_C_OBJECT}")
+
 add_agbcc_module(FLDEFF_MISC_CAVE_ENTRANCE_SPRITE_CALLBACK_1 fldeff_misc_cave_entrance_sprite_callback_1 NO_APPEND
     SOURCE fldeff_misc
     DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_CAVE_ENTRANCE_SPRITE_CALLBACK_1
