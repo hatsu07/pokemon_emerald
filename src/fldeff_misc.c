@@ -56,6 +56,7 @@ struct FldeffMiscCallbackSprite
 };
 
 void PlaySE(u16 songNum);
+void TreeEntranceSpriteCallback2(struct FldeffMiscCallbackSprite *sprite);
 void ShrubEntranceSpriteCallback2(struct FldeffMiscCallbackSprite *sprite);
 void CaveEntranceSpriteCallbackEnd(struct FldeffMiscCallbackSprite *sprite);
 void ToggleSecretBaseEntranceMetatile(void);
@@ -211,6 +212,16 @@ void StartSecretBaseTreeFieldEffect(void)
 {
     FieldEffectActiveListRemove(0x1A);
     FieldEffectStart(0x38);
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_TREE_ENTRANCE_SPRITE_CALLBACK_1)
+void TreeEntranceSpriteCallback1(struct FldeffMiscCallbackSprite *sprite)
+{
+    PlaySE(0x9B);
+    sprite->filler20[10] = gFieldEffectArguments[7];
+    sprite->data0 = 0;
+    sprite->callback = TreeEntranceSpriteCallback2;
 }
 #endif
 

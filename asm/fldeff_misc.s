@@ -211,28 +211,7 @@ _080FAB40: .4byte gSprites
 _080FAB44: .4byte gPlayerAvatar
 	thumb_func_end FldEff_SecretPowerTree
 
-	thumb_func_start TreeEntranceSpriteCallback1
-TreeEntranceSpriteCallback1:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #0x9b
-	bl PlaySE
-	ldr r0, _080FAB6C
-	ldr r1, [r0, #0x1c]
-	adds r2, r4, #0
-	adds r2, #0x2a
-	movs r0, #0
-	strb r1, [r2]
-	strh r0, [r4, #0x2e]
-	ldr r0, _080FAB70
-	str r0, [r4, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080FAB6C: .4byte gFieldEffectArguments
-_080FAB70: .4byte TreeEntranceSpriteCallback2
-	thumb_func_end TreeEntranceSpriteCallback1
+	.section .text.fldeff_misc_after_tree_entrance_sprite_callback_1, "ax", %progbits
 
 	thumb_func_start TreeEntranceSpriteCallback2
 TreeEntranceSpriteCallback2:
