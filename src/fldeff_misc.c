@@ -45,6 +45,17 @@ void StartSecretBaseCaveFieldEffect(void);
 void FieldEffectActiveListRemove(u8 id);
 u32 FieldEffectStart(u8 id);
 
+struct FldeffMiscCallbackSprite
+{
+    u8 filler00[0x1C];
+    void (*callback)(struct FldeffMiscCallbackSprite *sprite);
+    u8 filler20[0xE];
+    s16 data0;
+};
+
+void PlaySE(u16 songNum);
+void ShrubEntranceSpriteCallback2(struct FldeffMiscCallbackSprite *sprite);
+
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_COMPUTER_SCREEN_OPEN_EFFECT)
 void ComputerScreenOpenEffect(u16 increment, u16 unused, u8 priority)
 {
@@ -125,6 +136,15 @@ void Task_ComputerScreenOpenEffect(u8 taskId)
         return;
     }
     task->data[0]++;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_CAVE_ENTRANCE_SPRITE_CALLBACK_1)
+void CaveEntranceSpriteCallback1(struct FldeffMiscCallbackSprite *sprite)
+{
+    PlaySE(0x83);
+    sprite->data0 = 0;
+    sprite->callback = ShrubEntranceSpriteCallback2;
 }
 #endif
 
