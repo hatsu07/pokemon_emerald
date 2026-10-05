@@ -10,6 +10,11 @@ void ClearGpuRegBits(u8 regOffset, u16 mask);
 void SetGpuReg(u8 regOffset, u16 value);
 u16 GetGpuReg(u8 regOffset);
 void BlendPalettes(u32 mask, u8 coeff, u16 color);
+#define FLDEFF_MISC_SE_PC_OFF_JP 3
+#define FLDEFF_MISC_VAR_CURRENT_SECRET_BASE_JP 0x4054
+#define FLDEFF_MISC_METATILE_SECRET_BASE_PC_IMPASSABLE_JP 0xE20
+#define FLDEFF_MISC_METATILE_SECRET_BASE_REGISTER_PC_IMPASSABLE_JP 0xE21
+
 extern u16 gPlttBufferFaded[];
 
 struct FldeffMiscMapHeader
@@ -29,6 +34,7 @@ extern void (*gPostMenuFieldCallback)(void);
 void CheckPlayerHasSecretBase(void);
 u8 GetPlayerFacingDirection(void);
 void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
+u16 VarGet(u16 varId);
 u8 MapGridGetMetatileBehaviorAt(s16 x, s16 y);
 bool8 MetatileBehavior_IsSecretBaseCave(u8 behavior);
 bool8 MetatileBehavior_IsSecretBaseTree(u8 behavior);
@@ -386,6 +392,23 @@ void Task_SecretBasePCTurnOn(u8 taskId)
         return;
     }
     data[2]++;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_DO_SECRET_BASE_PC_TURN_OFF_EFFECT)
+void DoSecretBasePCTurnOffEffect(void)
+{
+    s16 x, y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    PlaySE(FLDEFF_MISC_SE_PC_OFF_JP);
+
+    if (!VarGet(FLDEFF_MISC_VAR_CURRENT_SECRET_BASE_JP))
+        MapGridSetMetatileIdAt(x, y, FLDEFF_MISC_METATILE_SECRET_BASE_PC_IMPASSABLE_JP);
+    else
+        MapGridSetMetatileIdAt(x, y, FLDEFF_MISC_METATILE_SECRET_BASE_REGISTER_PC_IMPASSABLE_JP);
+
+    CurrentMapDrawMetatileAt(x, y);
 }
 #endif
 

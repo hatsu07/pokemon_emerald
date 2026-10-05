@@ -232,58 +232,7 @@ _080FAB44: .4byte gPlayerAvatar
 	.section .text.fldeff_misc_after_shrub_entrance_sprite_callback_end, "ax", %progbits
 
 	.section .text.fldeff_misc_after_fldeff_secret_base_pc_turn_on, "ax", %progbits
-
-	.section .text.fldeff_misc_after_task_secret_base_pc_turn_on, "ax", %progbits
-
-	thumb_func_start DoSecretBasePCTurnOffEffect
-DoSecretBasePCTurnOffEffect:
-	push {r4, lr}
-	sub sp, #4
-	mov r4, sp
-	adds r4, #2
-	mov r0, sp
-	adds r1, r4, #0
-	bl GetXYCoordsOneStepInFrontOfPlayer
-	movs r0, #3
-	bl PlaySE
-	ldr r0, _080FAE24
-	bl VarGet
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _080FAE28
-	mov r0, sp
-	movs r1, #0
-	ldrsh r0, [r0, r1]
-	movs r2, #0
-	ldrsh r1, [r4, r2]
-	movs r2, #0xe2
-	lsls r2, r2, #4
-	bl MapGridSetMetatileIdAt
-	b _080FAE38
-	.align 2, 0
-_080FAE24: .4byte 0x4054
-_080FAE28:
-	mov r0, sp
-	movs r1, #0
-	ldrsh r0, [r0, r1]
-	movs r2, #0
-	ldrsh r1, [r4, r2]
-	ldr r2, _080FAE50
-	bl MapGridSetMetatileIdAt
-_080FAE38:
-	mov r0, sp
-	movs r1, #0
-	ldrsh r0, [r0, r1]
-	movs r2, #0
-	ldrsh r1, [r4, r2]
-	bl CurrentMapDrawMetatileAt
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080FAE50: .4byte 0x00000E21
-	thumb_func_end DoSecretBasePCTurnOffEffect
+	.section .text.fldeff_misc_after_do_secret_base_pc_turn_off_effect, "ax", %progbits
 
 	thumb_func_start PopSecretBaseBalloon
 PopSecretBaseBalloon:
