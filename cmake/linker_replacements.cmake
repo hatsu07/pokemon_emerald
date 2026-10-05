@@ -2254,3 +2254,9 @@ string(REPLACE
     "${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_field_poison_effect);\n        ${C_BUILD_DIR}/fldeff_misc_record_mixing_sprite.o(.text);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
+
+string(REPLACE
+    "${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_field_poison_effect);"
+    "${C_BUILD_DIR}/fldeff_misc_watering_berry_tree.o(.text);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")

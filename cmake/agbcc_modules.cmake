@@ -7933,3 +7933,14 @@ add_agbcc_module(FIELDMAP_APPLY_MAP_TILESET1_TILESET2_PALETTE fieldmap_apply_map
 add_custom_target(fieldmap_apply_map_tileset1_tileset2_palette_candidate
     DEPENDS "${FIELDMAP_APPLY_MAP_TILESET1_TILESET2_PALETTE_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${FIELDMAP_APPLY_MAP_TILESET1_TILESET2_PALETTE_C_OBJECT}")
+
+add_agbcc_module(FLDEFF_MISC_WATERING_BERRY_TREE fldeff_misc_watering_berry_tree NO_APPEND
+    SOURCE fldeff_misc
+    DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_WATERING_BERRY_TREE
+    SYMBOL_SIZES
+        "Task_WateringBerryTreeAnim_0=28"
+        "Task_WateringBerryTreeAnim_1=116"
+        "Task_WateringBerryTreeAnim_2=112"
+        "Task_WateringBerryTreeAnim_3=36"
+        "DoWateringBerryTreeAnim=20")
+list(APPEND ALL_OBJECTS "${FLDEFF_MISC_WATERING_BERRY_TREE_C_OBJECT}")

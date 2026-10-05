@@ -57,6 +57,14 @@ extern void (*gFieldCallback2)(void);
 extern void (*gPostMenuFieldCallback)(void);
 void CheckPlayerHasSecretBase(void);
 u8 GetPlayerFacingDirection(void);
+bool8 EventObjectIsMovementOverridden(struct ObjectEvent *objectEvent);
+u8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *objectEvent);
+bool8 EventObjectSetHeldMovement(
+    struct ObjectEvent *objectEvent, u8 movementActionId);
+u8 GetWalkInPlaceNormalMovementAction(u8 direction);
+void SetPlayerAvatarWatering(u8 direction);
+void SetPlayerAvatarTransitionFlags(u16 transitionFlags);
+u8 GetPlayerAvatarFlags(void);
 void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
 u16 VarGet(u16 varId);
 u8 MapGridGetMetatileBehaviorAt(s16 x, s16 y);
@@ -811,5 +819,62 @@ bool8 FldEff_NopA700(void)
 bool8 FldEff_NopA6FC(void)
 {
     return FALSE;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_WATERING_BERRY_TREE)
+void Task_WateringBerryTreeAnim_1(u8 taskId);
+void Task_WateringBerryTreeAnim_2(u8 taskId);
+void Task_WateringBerryTreeAnim_3(u8 taskId);
+
+void Task_WateringBerryTreeAnim_0(u8 taskId)
+{
+    gTasks[taskId].func = Task_WateringBerryTreeAnim_1;
+}
+
+void Task_WateringBerryTreeAnim_1(u8 taskId)
+{
+    struct ObjectEvent *playerObjEvent =
+        &gObjectEvents[gPlayerAvatar.objectEventId];
+
+    if (!EventObjectIsMovementOverridden(playerObjEvent)
+        || ObjectEventClearHeldMovementIfFinished(playerObjEvent))
+    {
+        SetPlayerAvatarWatering(GetPlayerFacingDirection());
+        EventObjectSetHeldMovement(
+            playerObjEvent,
+            GetWalkInPlaceNormalMovementAction(GetPlayerFacingDirection()));
+        gTasks[taskId].func = Task_WateringBerryTreeAnim_2;
+    }
+}
+
+void Task_WateringBerryTreeAnim_2(u8 taskId)
+{
+    struct ObjectEvent *playerObjEvent =
+        &gObjectEvents[gPlayerAvatar.objectEventId];
+
+    if (ObjectEventClearHeldMovementIfFinished(playerObjEvent))
+    {
+        s16 value = gTasks[taskId].data[1]++;
+
+        if (value < 10)
+            EventObjectSetHeldMovement(
+                playerObjEvent,
+                GetWalkInPlaceNormalMovementAction(GetPlayerFacingDirection()));
+        else
+            gTasks[taskId].func = Task_WateringBerryTreeAnim_3;
+    }
+}
+
+void Task_WateringBerryTreeAnim_3(u8 taskId)
+{
+    SetPlayerAvatarTransitionFlags(GetPlayerAvatarFlags());
+    DestroyTask(taskId);
+    EnableBothScriptContexts();
+}
+
+void DoWateringBerryTreeAnim(void)
+{
+    CreateTask(Task_WateringBerryTreeAnim_0, 80);
 }
 #endif
