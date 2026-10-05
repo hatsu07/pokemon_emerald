@@ -78,6 +78,7 @@ void TreeEntranceSpriteCallback2(struct FldeffMiscCallbackSprite *sprite);
 void TreeEntranceSpriteCallbackEnd(struct FldeffMiscCallbackSprite *sprite);
 void CaveEntranceSpriteCallback2(struct FldeffMiscCallbackSprite *sprite);
 void ShrubEntranceSpriteCallback2(struct FldeffMiscCallbackSprite *sprite);
+void ShrubEntranceSpriteCallbackEnd(struct FldeffMiscCallbackSprite *sprite);
 void CaveEntranceSpriteCallbackEnd(struct FldeffMiscCallbackSprite *sprite);
 void ToggleSecretBaseEntranceMetatile(void);
 void FieldEffectStop(struct FldeffMiscCallbackSprite *sprite, u8 id);
@@ -311,6 +312,23 @@ void ShrubEntranceSpriteCallback1(struct FldeffMiscCallbackSprite *sprite)
     PlaySE(0xA9);
     sprite->data0 = 0;
     sprite->callback = CaveEntranceSpriteCallback2;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_CAVE_ENTRANCE_SPRITE_CALLBACK_2)
+void CaveEntranceSpriteCallback2(struct FldeffMiscCallbackSprite *sprite)
+{
+    if (sprite->data0 <= 39)
+    {
+        sprite->data0++;
+        if (sprite->data0 == 20)
+            ToggleSecretBaseEntranceMetatile();
+    }
+    else
+    {
+        sprite->data0 = 0;
+        sprite->callback = ShrubEntranceSpriteCallbackEnd;
+    }
 }
 #endif
 

@@ -2349,3 +2349,9 @@ string(REPLACE
     "${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_fldeff_secret_power_shrub);\n        ${C_BUILD_DIR}/fldeff_misc_shrub_entrance_sprite_callback_1.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_shrub_entrance_sprite_callback_1);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
+
+string(REPLACE
+    "${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_shrub_entrance_sprite_callback_1);"
+    "${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_shrub_entrance_sprite_callback_1);\n        ${C_BUILD_DIR}/fldeff_misc_cave_entrance_sprite_callback_2.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_cave_entrance_sprite_callback_2);"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
