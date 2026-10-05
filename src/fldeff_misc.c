@@ -1,4 +1,5 @@
 #include "core/global.h"
+#include "fldeff_misc.h"
 #include "core/task.h"
 #include "field/player_avatar_compat.h"
 #include "field/object_event_full_compat.h"
@@ -38,6 +39,22 @@ void BlendPalettes(u32 mask, u8 coeff, u16 color);
 #define FLDEFF_MISC_SE_BALLOON_BLUE_JP 75
 #define FLDEFF_MISC_SE_BALLOON_YELLOW_JP 76
 #define FLDEFF_MISC_SE_MUD_BALL_JP 78
+#define FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_C_LOW_JP 0x278
+#define FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_D_JP 0x279
+#define FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_E_JP 0x27A
+#define FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_F_JP 0x27B
+#define FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_G_JP 0x27C
+#define FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_A_JP 0x27D
+#define FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_B_JP 0x27E
+#define FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_C_HIGH_JP 0x2B3
+#define FLDEFF_MISC_SE_NOTE_C_JP 0x3E
+#define FLDEFF_MISC_SE_NOTE_D_JP 0x3F
+#define FLDEFF_MISC_SE_NOTE_E_JP 0x40
+#define FLDEFF_MISC_SE_NOTE_F_JP 0x41
+#define FLDEFF_MISC_SE_NOTE_G_JP 0x42
+#define FLDEFF_MISC_SE_NOTE_A_JP 0x43
+#define FLDEFF_MISC_SE_NOTE_B_JP 0x44
+#define FLDEFF_MISC_SE_NOTE_C_HIGH_JP 0x45
 
 extern u16 gPlttBufferFaded[];
 
@@ -750,6 +767,57 @@ void ShatterSecretBaseBreakableDoor(s16 x, s16 y)
         gTasks[taskId].data[1] = x;
         gTasks[taskId].data[2] = y;
     }
+}
+#endif
+
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_SECRET_BASE_MUSIC_NOTE_MAT)
+void Task_SecretBaseMusicNoteMatSound(u8 taskId)
+{
+    if (gTasks[taskId].data[1] == 7)
+    {
+        switch (gTasks[taskId].data[0])
+        {
+        case FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_C_LOW_JP:
+            PlaySE(FLDEFF_MISC_SE_NOTE_C_JP);
+            break;
+        case FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_D_JP:
+            PlaySE(FLDEFF_MISC_SE_NOTE_D_JP);
+            break;
+        case FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_E_JP:
+            PlaySE(FLDEFF_MISC_SE_NOTE_E_JP);
+            break;
+        case FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_F_JP:
+            PlaySE(FLDEFF_MISC_SE_NOTE_F_JP);
+            break;
+        case FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_G_JP:
+            PlaySE(FLDEFF_MISC_SE_NOTE_G_JP);
+            break;
+        case FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_A_JP:
+            PlaySE(FLDEFF_MISC_SE_NOTE_A_JP);
+            break;
+        case FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_B_JP:
+            PlaySE(FLDEFF_MISC_SE_NOTE_B_JP);
+            break;
+        case FLDEFF_MISC_METATILE_SECRET_BASE_NOTE_MAT_C_HIGH_JP:
+            PlaySE(FLDEFF_MISC_SE_NOTE_C_HIGH_JP);
+            break;
+        }
+
+        DestroyTask(taskId);
+    }
+    else
+    {
+        gTasks[taskId].data[1]++;
+    }
+}
+
+void PlaySecretBaseMusicNoteMatSound(s16 metatileId)
+{
+    u8 taskId = CreateTask(Task_SecretBaseMusicNoteMatSound, 5);
+
+    gTasks[taskId].data[0] = metatileId;
+    gTasks[taskId].data[1] = 0;
 }
 #endif
 

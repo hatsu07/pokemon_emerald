@@ -2537,6 +2537,14 @@ add_agbcc_module(FLDEFF_MISC_BREAKABLE_DOOR fldeff_misc_breakable_door NO_APPEND
         "ShatterSecretBaseBreakableDoor=88")
 list(APPEND ALL_OBJECTS "${FLDEFF_MISC_BREAKABLE_DOOR_C_OBJECT}")
 
+add_agbcc_module(FLDEFF_MISC_SECRET_BASE_MUSIC_NOTE_MAT fldeff_misc_secret_base_music_note_mat NO_APPEND
+    SOURCE fldeff_misc
+    DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_SECRET_BASE_MUSIC_NOTE_MAT
+    SYMBOL_SIZES
+        "Task_SecretBaseMusicNoteMatSound=388"
+        "PlaySecretBaseMusicNoteMatSound=52")
+list(APPEND ALL_OBJECTS "${FLDEFF_MISC_SECRET_BASE_MUSIC_NOTE_MAT_C_OBJECT}")
+
 add_agbcc_module(FLDEFF_MISC_SECRET_BASE_BALLOON fldeff_misc_secret_base_balloon NO_APPEND
     SOURCE fldeff_misc
     DEFINES FLDEFF_MISC_FUNCTION_MODE FLDEFF_MISC_SECRET_BASE_BALLOON

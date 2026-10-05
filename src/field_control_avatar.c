@@ -1,4 +1,5 @@
 #include "core/global.h"
+#include "fldeff_misc.h"
 
 struct FieldInput
 {
@@ -949,8 +950,6 @@ void FC_PlayerGetDestCoords(s16 *x, s16 *y)
     __asm__("PlayerGetDestCoords");
 s32 FC_MapGridGetMetatileIdAt(s32 x, s32 y)
     __asm__("MapGridGetMetatileIdAt");
-void FC_PlaySecretBaseMusicNoteMatSound(s16 metatileId)
-    __asm__("PlaySecretBaseMusicNoteMatSound");
 
 u32 FC_InUnionRoom(void) __asm__("InUnionRoom");
 void FC_IncrementRematchStepCounter(void) __asm__("IncrementRematchStepCounter");
@@ -1021,7 +1020,7 @@ u8 TryStartMiscWalkingScripts(u16 metatileBehavior)
     else if (FC_MetatileBehavior_IsSecretBaseSoundMat(metatileBehavior) == TRUE)
     {
         FC_PlayerGetDestCoords(&x, &y);
-        FC_PlaySecretBaseMusicNoteMatSound(FC_MapGridGetMetatileIdAt(x, y));
+        PlaySecretBaseMusicNoteMatSound(FC_MapGridGetMetatileIdAt(x, y));
         return FALSE;
     }
     return FALSE;

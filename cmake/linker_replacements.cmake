@@ -2245,7 +2245,7 @@ string(REPLACE
 
 string(REPLACE
     "${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_do_secret_base_pc_turn_off_effect);"
-    "${C_BUILD_DIR}/fldeff_misc_secret_base_balloon.o(.text);\n        ${C_BUILD_DIR}/fldeff_misc_breakable_door.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_breakable_door);\n        ${C_BUILD_DIR}/fldeff_misc_glitter_mat_sparkle.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_glitter_mat_sparkle);\n        ${C_BUILD_DIR}/fldeff_misc_field_poison_effect.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_field_poison_effect);"
+    "${C_BUILD_DIR}/fldeff_misc_secret_base_balloon.o(.text);\n        ${C_BUILD_DIR}/fldeff_misc_breakable_door.o(.text);\n        ${C_BUILD_DIR}/fldeff_misc_secret_base_music_note_mat.o(.text);\n        ${C_BUILD_DIR}/fldeff_misc_glitter_mat_sparkle.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_glitter_mat_sparkle);\n        ${C_BUILD_DIR}/fldeff_misc_field_poison_effect.o(.text);\n        ${ASM_BUILD_DIR}/fldeff_misc.o(.text.fldeff_misc_after_field_poison_effect);"
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 
