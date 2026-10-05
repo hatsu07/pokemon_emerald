@@ -57,6 +57,8 @@ void PlaySE(u16 songNum);
 void ShrubEntranceSpriteCallback2(struct FldeffMiscCallbackSprite *sprite);
 void CaveEntranceSpriteCallbackEnd(struct FldeffMiscCallbackSprite *sprite);
 void ToggleSecretBaseEntranceMetatile(void);
+void FieldEffectStop(struct FldeffMiscCallbackSprite *sprite, u8 id);
+void EnableBothScriptContexts(void);
 
 #if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_COMPUTER_SCREEN_OPEN_EFFECT)
 void ComputerScreenOpenEffect(u16 increment, u16 unused, u8 priority)
@@ -138,6 +140,14 @@ void Task_ComputerScreenOpenEffect(u8 taskId)
         return;
     }
     task->data[0]++;
+}
+#endif
+
+#if !defined(FLDEFF_MISC_FUNCTION_MODE) || defined(FLDEFF_MISC_CAVE_ENTRANCE_SPRITE_CALLBACK_END)
+void CaveEntranceSpriteCallbackEnd(struct FldeffMiscCallbackSprite *sprite)
+{
+    FieldEffectStop(sprite, 0x37);
+    EnableBothScriptContexts();
 }
 #endif
 
