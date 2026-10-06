@@ -8049,6 +8049,10 @@ add_agbcc_module(SAFARI_CONTROLLER_SUFFIX battle_controller_safari_suffix NO_APP
         "SafariHandleLinkStandbyMsg=12"
         "SafariHandleResetActionMoveSelection=12"
         "SafariHandleEndLinkBattle=92"
-        "SafariCmdEnd=4")
+        "SafariCmdEnd=4"        "SafariHandleDrawPartyStatusSummary=12"
+        "SafariHandleHidePartyStatusSummary=12"
+        "SafariHandleEndBounceEffect=12"
+        "SafariHandleSpriteInvisibility=12"
+)
 list(APPEND ALL_OBJECTS "${SAFARI_CONTROLLER_SUFFIX_C_OBJECT}")
 # END MATCHING AGBCC BATTLE CONTROLLER SAFARI SUFFIX
