@@ -7,6 +7,7 @@
 #define LOCAL_BATTLE_TYPE_IS_MASTER (1 << 2)
 #define LOCAL_MON_DATA_SPECIES 11
 #define LOCAL_HEALTHBOX_SAFARI_ALL_TEXT 10
+#define LOCAL_HEALTHBOX_SAFARI_BALLS_TEXT 11
 
 typedef void (*SafariControllerFunc)(void);
 
@@ -19,6 +20,7 @@ extern u8 sRuntimeWork7[];
 extern u16 gBattlerPartyIndexes[];
 extern struct PokemonCompat gPlayerParty[];
 extern u16 gIntroSlideFlags;
+extern u8 gBattlerInMenuId;
 
 bool8 TryHandleLaunchBattleTableAnimation(
     u8 activeBattler,
@@ -42,6 +44,44 @@ void PlaySE12WithPanning(u16 songNum, s8 pan);
 void BattleStopLowHpSound(void);
 void PlayBGM(u16 songNum);
 void PlayFanfare(u16 songNum);
+void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targetY, u16 blendColor);
+void SafariOpenPokeblockCase(void);
+
+void SafariHandleChooseItem(void)
+{
+    BeginNormalPaletteFade((u32)-1, 0, 0, 16, 0);
+    sRuntimeWork6[gActiveBattler] = SafariOpenPokeblockCase;
+    gBattlerInMenuId = gActiveBattler;
+}
+
+void SafariHandleChoosePokemon(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleCmd23(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleHealthBarUpdate(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleExpUpdate(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleStatusIconUpdate(void)
+{
+    UpdateHealthboxAttribute(
+        sRuntimeWork7[gActiveBattler],
+        &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]],
+        LOCAL_HEALTHBOX_SAFARI_BALLS_TEXT);
+    SafariBufferExecCompleted();
+}
 
 void SafariHandleStatusAnimation(void)
 {
