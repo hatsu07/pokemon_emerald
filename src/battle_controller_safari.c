@@ -37,6 +37,126 @@ void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct PokemonCompat *mon, u
 void StartHealthboxSlideIn(u8 battler);
 void SetHealthboxSpriteVisible(u8 spriteId);
 void CompleteWhenChosePokeblock(void);
+u8 GetBattlerSide(u8 battler);
+void PlaySE12WithPanning(u16 songNum, s8 pan);
+void BattleStopLowHpSound(void);
+void PlayBGM(u16 songNum);
+void PlayFanfare(u16 songNum);
+
+void SafariHandleStatusAnimation(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleStatusXor(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleDataTransfer(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleDMA3Transfer(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandlePlayBGM(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleCmd32(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleTwoReturnValues(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleChosenMonReturnValue(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleOneReturnValue(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleOneReturnValue_Duplicate(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleClearUnusedControllerStateValue(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleSetUnusedControllerStateValue(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleClearUnusedControllerStateFlag(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleToggleUnusedControllerStateFlag(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleHitAnimation(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleCmd42(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandlePlaySE(void)
+{
+    s8 pan;
+
+    if (GetBattlerSide(gActiveBattler) == 0)
+        pan = -64;
+    else
+        pan = 63;
+
+    PlaySE12WithPanning(
+        gBattleBufferA[gActiveBattler][1]
+            | (gBattleBufferA[gActiveBattler][2] << 8),
+        pan);
+    SafariBufferExecCompleted();
+}
+
+void SafariHandlePlayFanfareOrBGM(void)
+{
+    if (gBattleBufferA[gActiveBattler][3])
+    {
+        BattleStopLowHpSound();
+        PlayBGM(
+            gBattleBufferA[gActiveBattler][1]
+                | (gBattleBufferA[gActiveBattler][2] << 8));
+    }
+    else
+    {
+        PlayFanfare(
+            gBattleBufferA[gActiveBattler][1]
+                | (gBattleBufferA[gActiveBattler][2] << 8));
+    }
+
+    SafariBufferExecCompleted();
+}
 
 void SafariHandleFaintingCry(void)
 {
