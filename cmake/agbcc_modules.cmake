@@ -8073,6 +8073,13 @@ add_agbcc_module(WALLY_CONTROLLER_SUFFIX battle_controller_wally_suffix NO_APPEN
         "WallyHandleOneReturnValue_Duplicate=12"
         "WallyHandleClearUnusedControllerStateValue=12"
         "WallyHandleSetUnusedControllerStateValue=12"
+        "WallyHandleSetRawMonData=12"
+        "WallyHandleLoadMonSprite=12"
+        "WallyHandleSwitchInAnim=12"
+        "WallyHandleTrainerSlideBack=12"
+        "WallyHandleFaintAnimation=12"
+        "WallyHandlePaletteFade=12"
+        "WallyHandlePause=12"
 )
 list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_SUFFIX_C_OBJECT}")
 # END MATCHING AGBCC BATTLE CONTROLLER WALLY SUFFIX

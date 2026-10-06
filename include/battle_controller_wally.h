@@ -1,6 +1,24 @@
 #ifndef GUARD_BATTLE_CONTROLLER_WALLY_H
 #define GUARD_BATTLE_CONTROLLER_WALLY_H
 
+void WallyHandleSetRawMonData(void);
+void WallyHandleLoadMonSprite(void);
+void WallyHandleSwitchInAnim(void);
+void WallyHandleReturnMonToBall(void);
+void WallyHandleDrawTrainerPic(void);
+void WallyHandleTrainerSlide(void);
+void WallyHandleTrainerSlideBack(void);
+void WallyHandleFaintAnimation(void);
+void WallyHandlePaletteFade(void);
+void WallyHandleSuccessBallThrowAnim(void);
+void WallyHandleBallThrowAnim(void);
+void WallyHandlePause(void);
+void WallyHandleMoveAnimation(void);
+void WallyDoMoveAnimation(void);
+void WallyHandlePrintString(void);
+void WallyHandlePrintSelectionString(void);
+void HandleChooseActionAfterDma3(void);
+void WallyHandleChooseAction(void);
 void WallyHandleYesNoBox(void);
 void WallyHandleChooseMove(void);
 void WallyHandleChooseItem(void);
