@@ -2073,15 +2073,8 @@ list(APPEND LINK_ASM_OBJECTS
     "${FIELD_TASKS_SET_MUDDY_SLOPE_METATILE_C_OBJECT}"
     "${FIELD_TASKS_TASK_MUDDY_SLOPE_C_OBJECT}")
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
-list(FIND LINK_ASM_OBJECTS
-    "${ASM_BUILD_DIR}/item_suffix.o"
-    ITEM_SUFFIX_OBJECT_INDEX)
-if(ITEM_SUFFIX_OBJECT_INDEX EQUAL -1)
-    message(FATAL_ERROR "item_suffix.o anchor missing from ASM_OBJECTS")
-endif()
-list(INSERT LINK_ASM_OBJECTS
-    ${ITEM_SUFFIX_OBJECT_INDEX}
-    "${ITEM_QUANTITY_C_OBJECT}")
+# item_quantity is linked directly by the JP C-only linker layout.
+list(APPEND ALL_OBJECTS "${ITEM_QUANTITY_C_OBJECT}")
 # wallclock is a proven whole-owner C replacement. The C object is
 # linked directly; no ASM anchor object is required.
 list(APPEND LINK_ASM_OBJECTS

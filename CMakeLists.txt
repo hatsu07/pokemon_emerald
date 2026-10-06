@@ -487,6 +487,11 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 string(REPLACE
+    "c/"
+    "${CMAKE_BINARY_DIR}/c/"
+    LINKER_SCRIPT_CONTENT
+    "${LINKER_SCRIPT_CONTENT}")
+string(REPLACE
     "data/event_scripts.o"
     "${DATA_BUILD_DIR}/event_scripts.o"
     LINKER_SCRIPT_CONTENT
