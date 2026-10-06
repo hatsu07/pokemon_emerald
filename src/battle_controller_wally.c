@@ -277,6 +277,13 @@ void WallyDoMoveAnimation(void);
 void WallyHandlePrintString(void);
 void HandleChooseActionAfterDma3(void);
 
+#if !defined(WALLY_CONTROLLER_FUNCTION_MODE) || defined(WALLY_CONTROLLER_WALLY_CMD_END)
+void WallyCmdEnd(void)
+{
+}
+#endif
+
+#if !defined(WALLY_CONTROLLER_FUNCTION_MODE) || defined(WALLY_CONTROLLER_SUFFIX)
 void WallyHandleSetRawMonData(void)
 {
     WallyBufferExecCompleted();
@@ -965,3 +972,4 @@ void WallyHandleCmd55(void)
 void SpriteCB_Null7(void)
 {
 }
+#endif

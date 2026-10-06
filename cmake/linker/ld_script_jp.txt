@@ -260,7 +260,8 @@ SECTIONS {
         asm/roamer.o(.text);
         asm/battle_tower.o(.text);
         asm/use_pokeblock.o(.text);
-        asm/battle_controller_wally.o(.text);
+        c/battle_controller_wally_cmd_end.o(.text);
+        asm/battle_controller_wally.o(.text.wally_after_cmd_end);
         c/battle_controller_wally_suffix.o(.text);
         asm/player_pc.o(.text);
         asm/intro.o(.text);

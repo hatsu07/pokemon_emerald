@@ -1,14 +1,8 @@
 .include "asm/macros.inc"
 .include "constants/constants.inc"
-.text
+
 .syntax unified
-
-	thumb_func_start WallyCmdEnd
-WallyCmdEnd:
-	bx lr
-	.align 2, 0
-	thumb_func_end WallyCmdEnd
-
+	.section .text.wally_after_cmd_end, "ax", %progbits
 	thumb_func_start SetControllerToWally
 SetControllerToWally:
 	ldr r1, _081681EC

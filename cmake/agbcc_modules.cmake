@@ -8042,6 +8042,15 @@ add_agbcc_module(ITEM_SUFFIX_PREFIX item_suffix_prefix NO_APPEND
 list(APPEND ALL_OBJECTS "${ITEM_SUFFIX_PREFIX_C_OBJECT}")
 
 # BEGIN MATCHING AGBCC BATTLE CONTROLLER WALLY SUFFIX
+add_agbcc_module(WALLY_CONTROLLER_WALLY_CMD_END battle_controller_wally_cmd_end NO_APPEND
+    SOURCE battle_controller_wally
+    SYMBOL_SIZES
+        "WallyCmdEnd=4"
+    DEFINES WALLY_CONTROLLER_FUNCTION_MODE WALLY_CONTROLLER_WALLY_CMD_END)
+add_custom_target(battle_controller_wally_cmd_end_candidate
+    DEPENDS "${WALLY_CONTROLLER_WALLY_CMD_END_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_WALLY_CMD_END_C_OBJECT}")
+
 add_agbcc_module(WALLY_CONTROLLER_SUFFIX battle_controller_wally_suffix NO_APPEND
     SOURCE battle_controller_wally
     SYMBOL_SIZES
@@ -8080,6 +8089,7 @@ add_agbcc_module(WALLY_CONTROLLER_SUFFIX battle_controller_wally_suffix NO_APPEN
         "WallyHandleFaintAnimation=12"
         "WallyHandlePaletteFade=12"
         "WallyHandlePause=12"
+    DEFINES WALLY_CONTROLLER_FUNCTION_MODE WALLY_CONTROLLER_SUFFIX
 )
 list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_SUFFIX_C_OBJECT}")
 # END MATCHING AGBCC BATTLE CONTROLLER WALLY SUFFIX
