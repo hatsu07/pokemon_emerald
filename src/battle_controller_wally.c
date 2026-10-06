@@ -118,6 +118,7 @@ extern struct PokemonCompat gPlayerParty[];
 extern struct SpriteTemplate gMultiuseSpriteTemplate;
 extern const struct WallyCompressedSpritePaletteCompat gTrainerBackPicPaletteTable[];
 extern struct WallyBattleSpriteDataCompat *gBattleSpritesDataPtr;
+extern u16 gIntroSlideFlags;
 
 void WallyBufferExecCompleted(void);
 void WallyCompleteOnFinishedBattleAnimation(void);
@@ -154,6 +155,57 @@ void WallyIntro_TryShinyAnimShowHealthbox(void);
 void WallyTask_StartSendOutAnim(u8 taskId);
 u8 GetBattlerSide(u8 battler);
 u8 CreatePartyStatusSummarySprites(u8 battler, const void *partyInfo, u8 arg2, u8 arg3);
+void PlaySE(u16 songNum);
+void BattleStopLowHpSound(void);
+void PlayBGM(u16 songNum);
+void PlayFanfare(u16 songNum);
+void PlayCry1(u16 species, u8 mode);
+void HandleIntroSlide(u8 terrain);
+
+void WallyHandlePlaySE(void)
+{
+    u16 songNum = gBattleBufferA[gActiveBattler][1]
+                | (gBattleBufferA[gActiveBattler][2] << 8);
+
+    PlaySE(songNum);
+    WallyBufferExecCompleted();
+}
+
+void WallyHandlePlayFanfareOrBGM(void)
+{
+    if (gBattleBufferA[gActiveBattler][3])
+    {
+        BattleStopLowHpSound();
+        PlayBGM(
+            gBattleBufferA[gActiveBattler][1]
+          | (gBattleBufferA[gActiveBattler][2] << 8));
+    }
+    else
+    {
+        PlayFanfare(
+            gBattleBufferA[gActiveBattler][1]
+          | (gBattleBufferA[gActiveBattler][2] << 8));
+    }
+
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleFaintingCry(void)
+{
+    u16 species = GetMonData(
+        &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]],
+        LOCAL_MON_DATA_SPECIES);
+
+    PlayCry1(species, 25);
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleIntroSlide(void)
+{
+    HandleIntroSlide(gBattleBufferA[gActiveBattler][1]);
+    gIntroSlideFlags |= 1;
+    WallyBufferExecCompleted();
+}
 
 void WallyHandleIntroTrainerBallThrow(void)
 {

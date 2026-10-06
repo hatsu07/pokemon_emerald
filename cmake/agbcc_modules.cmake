@@ -8051,6 +8051,7 @@ add_agbcc_module(WALLY_CONTROLLER_SUFFIX battle_controller_wally_suffix NO_APPEN
         "WallyHandleLinkStandbyMsg=12"
         "WallyHandleResetActionMoveSelection=12"
         "SpriteCB_Null7=4"
+        "WallyHandlePlayFanfareOrBGM=92"
 )
 list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_SUFFIX_C_OBJECT}")
 # END MATCHING AGBCC BATTLE CONTROLLER WALLY SUFFIX

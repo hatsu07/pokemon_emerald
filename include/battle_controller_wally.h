@@ -1,6 +1,10 @@
 #ifndef GUARD_BATTLE_CONTROLLER_WALLY_H
 #define GUARD_BATTLE_CONTROLLER_WALLY_H
 
+void WallyHandlePlaySE(void);
+void WallyHandlePlayFanfareOrBGM(void);
+void WallyHandleFaintingCry(void);
+void WallyHandleIntroSlide(void);
 void WallyHandleIntroTrainerBallThrow(void);
 void WallyStartSendOutAnim(u8 battler);
 void WallyTask_StartSendOutAnim(u8 taskId);
