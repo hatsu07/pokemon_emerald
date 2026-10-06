@@ -8125,6 +8125,7 @@ add_agbcc_module(WALLY_CONTROLLER_SUFFIX battle_controller_wally_suffix NO_APPEN
         "WallyHandleFaintAnimation=12"
         "WallyHandlePaletteFade=12"
         "WallyHandlePause=12"
+        "BattleControllerWally_WallyHandleGetRawMonData=12"
     DEFINES WALLY_CONTROLLER_FUNCTION_MODE WALLY_CONTROLLER_SUFFIX
 )
 list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_SUFFIX_C_OBJECT}")

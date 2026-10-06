@@ -1,6 +1,12 @@
 #ifndef GUARD_BATTLE_CONTROLLER_WALLY_H
 #define GUARD_BATTLE_CONTROLLER_WALLY_H
 
+#include "core/global.h"
+
+u32 CopyWallyMonData(u8 monId, u8 *dst);
+void BattleControllerWally_WallyHandleGetRawMonData(void);
+void WallyHandleSetMonData(void);
+void SetWallyMonData(u8 monId);
 void WallyHandleSetRawMonData(void);
 void WallyHandleLoadMonSprite(void);
 void WallyHandleSwitchInAnim(void);

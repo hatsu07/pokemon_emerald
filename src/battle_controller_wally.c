@@ -34,6 +34,117 @@
 #define LOCAL_B_WIN_ACTION_PROMPT 1
 #define LOCAL_B_WIN_ACTION_MENU 2
 
+#define LOCAL_PARTY_SIZE 6
+#define LOCAL_MAX_MON_MOVES 4
+#define LOCAL_BATTLE_MON_NICKNAME_SIZE 11
+#define LOCAL_NICKNAME_TEMP_BUFFER_SIZE 20
+
+#define LOCAL_MON_DATA_PERSONALITY 0x00
+#define LOCAL_MON_DATA_OT_ID 0x01
+#define LOCAL_MON_DATA_NICKNAME 0x02
+#define LOCAL_MON_DATA_OT_NAME 0x07
+#define LOCAL_MON_DATA_CHECKSUM 0x09
+#define LOCAL_MON_DATA_HELD_ITEM 0x0C
+#define LOCAL_MON_DATA_MOVE1 0x0D
+#define LOCAL_MON_DATA_PP1 0x11
+#define LOCAL_MON_DATA_PP_BONUSES 0x15
+#define LOCAL_MON_DATA_COOL 0x16
+#define LOCAL_MON_DATA_BEAUTY 0x17
+#define LOCAL_MON_DATA_CUTE 0x18
+#define LOCAL_MON_DATA_EXP 0x19
+#define LOCAL_MON_DATA_HP_EV 0x1A
+#define LOCAL_MON_DATA_ATK_EV 0x1B
+#define LOCAL_MON_DATA_DEF_EV 0x1C
+#define LOCAL_MON_DATA_SPEED_EV 0x1D
+#define LOCAL_MON_DATA_SPATK_EV 0x1E
+#define LOCAL_MON_DATA_SPDEF_EV 0x1F
+#define LOCAL_MON_DATA_FRIENDSHIP 0x20
+#define LOCAL_MON_DATA_SMART 0x21
+#define LOCAL_MON_DATA_POKERUS 0x22
+#define LOCAL_MON_DATA_MET_LOCATION 0x23
+#define LOCAL_MON_DATA_MET_LEVEL 0x24
+#define LOCAL_MON_DATA_MET_GAME 0x25
+#define LOCAL_MON_DATA_POKEBALL 0x26
+#define LOCAL_MON_DATA_HP_IV 0x27
+#define LOCAL_MON_DATA_ATK_IV 0x28
+#define LOCAL_MON_DATA_DEF_IV 0x29
+#define LOCAL_MON_DATA_SPEED_IV 0x2A
+#define LOCAL_MON_DATA_SPATK_IV 0x2B
+#define LOCAL_MON_DATA_SPDEF_IV 0x2C
+#define LOCAL_MON_DATA_IS_EGG 0x2D
+#define LOCAL_MON_DATA_ABILITY_NUM 0x2E
+#define LOCAL_MON_DATA_TOUGH 0x2F
+#define LOCAL_MON_DATA_SHEEN 0x30
+#define LOCAL_MON_DATA_COOL_RIBBON 0x32
+#define LOCAL_MON_DATA_BEAUTY_RIBBON 0x33
+#define LOCAL_MON_DATA_CUTE_RIBBON 0x34
+#define LOCAL_MON_DATA_SMART_RIBBON 0x35
+#define LOCAL_MON_DATA_TOUGH_RIBBON 0x36
+#define LOCAL_MON_DATA_STATUS 0x37
+#define LOCAL_MON_DATA_LEVEL 0x38
+#define LOCAL_MON_DATA_ATK 0x3B
+#define LOCAL_MON_DATA_DEF 0x3C
+#define LOCAL_MON_DATA_SPEED 0x3D
+#define LOCAL_MON_DATA_SPATK 0x3E
+#define LOCAL_MON_DATA_SPDEF 0x3F
+
+#define LOCAL_REQUEST_ALL_BATTLE 0
+#define LOCAL_REQUEST_SPECIES_BATTLE 1
+#define LOCAL_REQUEST_HELDITEM_BATTLE 2
+#define LOCAL_REQUEST_MOVES_PP_BATTLE 3
+#define LOCAL_REQUEST_MOVE1_BATTLE 4
+#define LOCAL_REQUEST_MOVE2_BATTLE 5
+#define LOCAL_REQUEST_MOVE3_BATTLE 6
+#define LOCAL_REQUEST_MOVE4_BATTLE 7
+#define LOCAL_REQUEST_PP_DATA_BATTLE 8
+#define LOCAL_REQUEST_PPMOVE1_BATTLE 9
+#define LOCAL_REQUEST_PPMOVE2_BATTLE 10
+#define LOCAL_REQUEST_PPMOVE3_BATTLE 11
+#define LOCAL_REQUEST_PPMOVE4_BATTLE 12
+#define LOCAL_REQUEST_OTID_BATTLE 17
+#define LOCAL_REQUEST_EXP_BATTLE 18
+#define LOCAL_REQUEST_HP_EV_BATTLE 19
+#define LOCAL_REQUEST_ATK_EV_BATTLE 20
+#define LOCAL_REQUEST_DEF_EV_BATTLE 21
+#define LOCAL_REQUEST_SPEED_EV_BATTLE 22
+#define LOCAL_REQUEST_SPATK_EV_BATTLE 23
+#define LOCAL_REQUEST_SPDEF_EV_BATTLE 24
+#define LOCAL_REQUEST_FRIENDSHIP_BATTLE 25
+#define LOCAL_REQUEST_POKERUS_BATTLE 26
+#define LOCAL_REQUEST_MET_LOCATION_BATTLE 27
+#define LOCAL_REQUEST_MET_LEVEL_BATTLE 28
+#define LOCAL_REQUEST_MET_GAME_BATTLE 29
+#define LOCAL_REQUEST_POKEBALL_BATTLE 30
+#define LOCAL_REQUEST_ALL_IVS_BATTLE 31
+#define LOCAL_REQUEST_HP_IV_BATTLE 32
+#define LOCAL_REQUEST_ATK_IV_BATTLE 33
+#define LOCAL_REQUEST_DEF_IV_BATTLE 34
+#define LOCAL_REQUEST_SPEED_IV_BATTLE 35
+#define LOCAL_REQUEST_SPATK_IV_BATTLE 36
+#define LOCAL_REQUEST_SPDEF_IV_BATTLE 37
+#define LOCAL_REQUEST_PERSONALITY_BATTLE 38
+#define LOCAL_REQUEST_CHECKSUM_BATTLE 39
+#define LOCAL_REQUEST_STATUS_BATTLE 40
+#define LOCAL_REQUEST_LEVEL_BATTLE 41
+#define LOCAL_REQUEST_HP_BATTLE 42
+#define LOCAL_REQUEST_MAX_HP_BATTLE 43
+#define LOCAL_REQUEST_ATK_BATTLE 44
+#define LOCAL_REQUEST_DEF_BATTLE 45
+#define LOCAL_REQUEST_SPEED_BATTLE 46
+#define LOCAL_REQUEST_SPATK_BATTLE 47
+#define LOCAL_REQUEST_SPDEF_BATTLE 48
+#define LOCAL_REQUEST_COOL_BATTLE 49
+#define LOCAL_REQUEST_BEAUTY_BATTLE 50
+#define LOCAL_REQUEST_CUTE_BATTLE 51
+#define LOCAL_REQUEST_SMART_BATTLE 52
+#define LOCAL_REQUEST_TOUGH_BATTLE 53
+#define LOCAL_REQUEST_SHEEN_BATTLE 54
+#define LOCAL_REQUEST_COOL_RIBBON_BATTLE 55
+#define LOCAL_REQUEST_BEAUTY_RIBBON_BATTLE 56
+#define LOCAL_REQUEST_CUTE_RIBBON_BATTLE 57
+#define LOCAL_REQUEST_SMART_RIBBON_BATTLE 58
+#define LOCAL_REQUEST_TOUGH_RIBBON_BATTLE 59
+
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
 union AnimCmd;
@@ -127,6 +238,51 @@ struct WallyDisableStructCompat
     u32 transformedMonPersonality;
 };
 
+struct WallyBattlePokemonCompat
+{
+    u16 species;
+    u16 attack;
+    u16 defense;
+    u16 speed;
+    u16 spAttack;
+    u16 spDefense;
+    u16 moves[LOCAL_MAX_MON_MOVES];
+    u32 hpIV:5;
+    u32 attackIV:5;
+    u32 defenseIV:5;
+    u32 speedIV:5;
+    u32 spAttackIV:5;
+    u32 spDefenseIV:5;
+    u32 isEgg:1;
+    u32 abilityNum:1;
+    s8 statStages[8];
+    u8 ability;
+    u8 types[2];
+    u8 unknown;
+    u8 pp[LOCAL_MAX_MON_MOVES];
+    u16 hp;
+    u8 level;
+    u8 friendship;
+    u16 maxHP;
+    u16 item;
+    u8 nickname[LOCAL_BATTLE_MON_NICKNAME_SIZE];
+    u8 ppBonuses;
+    u8 otName[8];
+    u32 experience;
+    u32 personality;
+    u32 status1;
+    u32 status2;
+    u32 otId;
+};
+
+struct WallyMovePPInfoCompat
+{
+    u16 moves[LOCAL_MAX_MON_MOVES];
+    u8 pp[LOCAL_MAX_MON_MOVES];
+    u8 ppBonuses;
+    u8 padding[3];
+};
+
 
 typedef char WallySpriteSizeMustBe0x44[
     (sizeof(struct Sprite) == 0x44) ? 1 : -1];
@@ -158,6 +314,29 @@ typedef char WallyBattleStructMovesStateOffsetMustBe0x95[
     ((u32)&((struct WallyBattleStructCompat *)0)->wallyMovesState == 0x95) ? 1 : -1];
 typedef char WallyBattleStructMoveFramesOffsetMustBe0x97[
     ((u32)&((struct WallyBattleStructCompat *)0)->wallyMoveFrames == 0x97) ? 1 : -1];
+
+typedef char WallyBattlePokemonSizeMustBe0x58[
+    (sizeof(struct WallyBattlePokemonCompat) == 0x58) ? 1 : -1];
+typedef char WallyBattlePokemonNicknameOffsetMustBe0x30[
+    ((u32)&((struct WallyBattlePokemonCompat *)0)->nickname == 0x30) ? 1 : -1];
+typedef char WallyBattlePokemonPpBonusesOffsetMustBe0x3B[
+    ((u32)&((struct WallyBattlePokemonCompat *)0)->ppBonuses == 0x3B) ? 1 : -1];
+typedef char WallyBattlePokemonOtNameOffsetMustBe0x3C[
+    ((u32)&((struct WallyBattlePokemonCompat *)0)->otName == 0x3C) ? 1 : -1];
+typedef char WallyBattlePokemonExperienceOffsetMustBe0x44[
+    ((u32)&((struct WallyBattlePokemonCompat *)0)->experience == 0x44) ? 1 : -1];
+typedef char WallyBattlePokemonPersonalityOffsetMustBe0x48[
+    ((u32)&((struct WallyBattlePokemonCompat *)0)->personality == 0x48) ? 1 : -1];
+typedef char WallyBattlePokemonStatusOffsetMustBe0x4C[
+    ((u32)&((struct WallyBattlePokemonCompat *)0)->status1 == 0x4C) ? 1 : -1];
+typedef char WallyBattlePokemonOtIdOffsetMustBe0x54[
+    ((u32)&((struct WallyBattlePokemonCompat *)0)->otId == 0x54) ? 1 : -1];
+typedef char WallyMovePPInfoSizeMustBe0x10[
+    (sizeof(struct WallyMovePPInfoCompat) == 0x10) ? 1 : -1];
+typedef char WallyMovePPInfoPpOffsetMustBe8[
+    ((u32)&((struct WallyMovePPInfoCompat *)0)->pp == 8) ? 1 : -1];
+typedef char WallyMovePPInfoPpBonusesOffsetMustBe0xC[
+    ((u32)&((struct WallyMovePPInfoCompat *)0)->ppBonuses == 0xC) ? 1 : -1];
 
 typedef void (*WallyControllerFunc)(void);
 
@@ -213,6 +392,18 @@ u8 TryHandleLaunchBattleTableAnimation(
 void FadeOutMapMusic(u8 speed);
 void BeginFastPaletteFade(u8 submode);
 u32 GetMonData(struct PokemonCompat *mon, s32 field);
+
+extern u32 WallyGetMonDataWithDest(
+    struct PokemonCompat *mon,
+    s32 field,
+    void *dst)
+__asm__("GetMonData");
+void SetMonData(struct PokemonCompat *mon, s32 field, const void *data);
+u8 *StringCopy10(u8 *dst, const u8 *src);
+void PlayerHandleGetRawMonData(void);
+void SetWallyMonData(u8 monId);
+void BtlController_EmitDataTransfer(u8 bufferId, u16 size, const void *data);
+void HandleLowHpMusicChange(struct PokemonCompat *mon, u8 battler);
 void SetSpritePrimaryCoordsFromSecondaryCoords(struct Sprite *sprite);
 void StoreSpriteCallbackInData6(struct Sprite *sprite, SpriteCallback callback);
 void InitAndRunAnimFastLinearTranslation(struct Sprite *sprite);
@@ -331,6 +522,577 @@ void WallyHandleChosenMonReturnValue(void)
 #endif
 
 #if !defined(WALLY_CONTROLLER_FUNCTION_MODE) || defined(WALLY_CONTROLLER_SUFFIX)
+u32 CopyWallyMonData(u8 monId, u8 *dst)
+{
+    struct WallyBattlePokemonCompat battleMon;
+    struct WallyMovePPInfoCompat moveData;
+    u8 nickname[LOCAL_NICKNAME_TEMP_BUFFER_SIZE];
+    u8 *src;
+    s16 data16;
+    u32 data32;
+    s32 size = 0;
+
+    switch (gBattleBufferA[gActiveBattler][1])
+    {
+    case LOCAL_REQUEST_ALL_BATTLE:
+        battleMon.species = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPECIES);
+        battleMon.item = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HELD_ITEM);
+        for (size = 0; size < LOCAL_MAX_MON_MOVES; size++)
+        {
+            battleMon.moves[size] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MOVE1 + size);
+            battleMon.pp[size] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP1 + size);
+        }
+        battleMon.ppBonuses = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP_BONUSES);
+        battleMon.friendship = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_FRIENDSHIP);
+        battleMon.experience = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_EXP);
+        battleMon.hpIV = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HP_IV);
+        battleMon.attackIV = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ATK_IV);
+        battleMon.defenseIV = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_DEF_IV);
+        battleMon.speedIV = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPEED_IV);
+        battleMon.spAttackIV = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPATK_IV);
+        battleMon.spDefenseIV = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPDEF_IV);
+        battleMon.personality = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PERSONALITY);
+        battleMon.status1 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_STATUS);
+        battleMon.level = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_LEVEL);
+        battleMon.hp = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HP);
+        battleMon.maxHP = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MAX_HP);
+        battleMon.attack = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ATK);
+        battleMon.defense = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_DEF);
+        battleMon.speed = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPEED);
+        battleMon.spAttack = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPATK);
+        battleMon.spDefense = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPDEF);
+        battleMon.isEgg = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_IS_EGG);
+        battleMon.abilityNum = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ABILITY_NUM);
+        battleMon.otId = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_OT_ID);
+        WallyGetMonDataWithDest(&gPlayerParty[monId], LOCAL_MON_DATA_NICKNAME, nickname);
+        StringCopy10(battleMon.nickname, nickname);
+        WallyGetMonDataWithDest(&gPlayerParty[monId], LOCAL_MON_DATA_OT_NAME, battleMon.otName);
+        src = (u8 *)&battleMon;
+        for (size = 0; size < sizeof(battleMon); size++)
+            dst[size] = src[size];
+        break;
+    case LOCAL_REQUEST_SPECIES_BATTLE:
+        data16 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPECIES);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
+        break;
+    case LOCAL_REQUEST_HELDITEM_BATTLE:
+        data16 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HELD_ITEM);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
+        break;
+    case LOCAL_REQUEST_MOVES_PP_BATTLE:
+        for (size = 0; size < LOCAL_MAX_MON_MOVES; size++)
+        {
+            moveData.moves[size] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MOVE1 + size);
+            moveData.pp[size] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP1 + size);
+        }
+        moveData.ppBonuses = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP_BONUSES);
+        src = (u8 *)&moveData;
+        for (size = 0; size < sizeof(moveData); size++)
+            dst[size] = src[size];
+        break;
+    case LOCAL_REQUEST_MOVE1_BATTLE:
+    case LOCAL_REQUEST_MOVE2_BATTLE:
+    case LOCAL_REQUEST_MOVE3_BATTLE:
+    case LOCAL_REQUEST_MOVE4_BATTLE:
+        data16 = GetMonData(&gPlayerParty[monId],
+                            LOCAL_MON_DATA_MOVE1
+                          + gBattleBufferA[gActiveBattler][1]
+                          - LOCAL_REQUEST_MOVE1_BATTLE);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
+        break;
+    case LOCAL_REQUEST_PP_DATA_BATTLE:
+        for (size = 0; size < LOCAL_MAX_MON_MOVES; size++)
+            dst[size] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP1 + size);
+        dst[size] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP_BONUSES);
+        size++;
+        break;
+    case LOCAL_REQUEST_PPMOVE1_BATTLE:
+    case LOCAL_REQUEST_PPMOVE2_BATTLE:
+    case LOCAL_REQUEST_PPMOVE3_BATTLE:
+    case LOCAL_REQUEST_PPMOVE4_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId],
+                            LOCAL_MON_DATA_PP1
+                          + gBattleBufferA[gActiveBattler][1]
+                          - LOCAL_REQUEST_PPMOVE1_BATTLE);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_OTID_BATTLE:
+        data32 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_OT_ID);
+        dst[0] = data32;
+        dst[1] = (data32 & 0xFF00) >> 8;
+        dst[2] = (data32 & 0xFF0000) >> 16;
+        size = 3;
+        break;
+    case LOCAL_REQUEST_EXP_BATTLE:
+        data32 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_EXP);
+        dst[0] = data32;
+        dst[1] = (data32 & 0xFF00) >> 8;
+        dst[2] = (data32 & 0xFF0000) >> 16;
+        size = 3;
+        break;
+    case LOCAL_REQUEST_HP_EV_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HP_EV);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_ATK_EV_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ATK_EV);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_DEF_EV_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_DEF_EV);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_SPEED_EV_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPEED_EV);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_SPATK_EV_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPATK_EV);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_SPDEF_EV_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPDEF_EV);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_FRIENDSHIP_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_FRIENDSHIP);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_POKERUS_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_POKERUS);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_MET_LOCATION_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MET_LOCATION);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_MET_LEVEL_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MET_LEVEL);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_MET_GAME_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MET_GAME);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_POKEBALL_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_POKEBALL);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_ALL_IVS_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HP_IV);
+        dst[1] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ATK_IV);
+        dst[2] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_DEF_IV);
+        dst[3] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPEED_IV);
+        dst[4] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPATK_IV);
+        dst[5] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPDEF_IV);
+        size = 6;
+        break;
+    case LOCAL_REQUEST_HP_IV_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HP_IV);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_ATK_IV_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ATK_IV);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_DEF_IV_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_DEF_IV);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_SPEED_IV_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPEED_IV);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_SPATK_IV_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPATK_IV);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_SPDEF_IV_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPDEF_IV);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_PERSONALITY_BATTLE:
+        data32 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PERSONALITY);
+        dst[0] = data32;
+        dst[1] = (data32 & 0xFF00) >> 8;
+        dst[2] = (data32 & 0xFF0000) >> 16;
+        dst[3] = data32 >> 24;
+        size = 4;
+        break;
+    case LOCAL_REQUEST_CHECKSUM_BATTLE:
+        data16 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_CHECKSUM);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
+        break;
+    case LOCAL_REQUEST_STATUS_BATTLE:
+        data32 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_STATUS);
+        dst[0] = data32;
+        dst[1] = (data32 & 0xFF00) >> 8;
+        dst[2] = (data32 & 0xFF0000) >> 16;
+        dst[3] = data32 >> 24;
+        size = 4;
+        break;
+    case LOCAL_REQUEST_LEVEL_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_LEVEL);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_HP_BATTLE:
+        data16 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HP);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
+        break;
+    case LOCAL_REQUEST_MAX_HP_BATTLE:
+        data16 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MAX_HP);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
+        break;
+    case LOCAL_REQUEST_ATK_BATTLE:
+        data16 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ATK);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
+        break;
+    case LOCAL_REQUEST_DEF_BATTLE:
+        data16 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_DEF);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
+        break;
+    case LOCAL_REQUEST_SPEED_BATTLE:
+        data16 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPEED);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
+        break;
+    case LOCAL_REQUEST_SPATK_BATTLE:
+        data16 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPATK);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
+        break;
+    case LOCAL_REQUEST_SPDEF_BATTLE:
+        data16 = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPDEF);
+        dst[0] = data16;
+        dst[1] = data16 >> 8;
+        size = 2;
+        break;
+    case LOCAL_REQUEST_COOL_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_COOL);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_BEAUTY_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_BEAUTY);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_CUTE_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_CUTE);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_SMART_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SMART);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_TOUGH_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_TOUGH);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_SHEEN_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SHEEN);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_COOL_RIBBON_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_COOL_RIBBON);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_BEAUTY_RIBBON_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_BEAUTY_RIBBON);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_CUTE_RIBBON_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_CUTE_RIBBON);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_SMART_RIBBON_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SMART_RIBBON);
+        size = 1;
+        break;
+    case LOCAL_REQUEST_TOUGH_RIBBON_BATTLE:
+        dst[0] = GetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_TOUGH_RIBBON);
+        size = 1;
+        break;
+    }
+
+    return size;
+}
+
+void BattleControllerWally_WallyHandleGetRawMonData(void)
+{
+    PlayerHandleGetRawMonData();
+}
+
+void WallyHandleSetMonData(void)
+{
+    u8 monToCheck;
+    u8 i;
+
+    if (gBattleBufferA[gActiveBattler][2] == 0)
+    {
+        SetWallyMonData(gBattlerPartyIndexes[gActiveBattler]);
+    }
+    else
+    {
+        monToCheck = gBattleBufferA[gActiveBattler][2];
+        for (i = 0; i < LOCAL_PARTY_SIZE; i++)
+        {
+            if (monToCheck & 1)
+                SetWallyMonData(i);
+            monToCheck >>= 1;
+        }
+    }
+    WallyBufferExecCompleted();
+}
+
+void SetWallyMonData(u8 monId)
+{
+    struct WallyBattlePokemonCompat *battlePokemon =
+        (struct WallyBattlePokemonCompat *)&gBattleBufferA[gActiveBattler][3];
+    struct WallyMovePPInfoCompat *moveData =
+        (struct WallyMovePPInfoCompat *)&gBattleBufferA[gActiveBattler][3];
+    s32 i;
+
+    switch (gBattleBufferA[gActiveBattler][1])
+    {
+    case LOCAL_REQUEST_ALL_BATTLE:
+        {
+            u8 iv;
+
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPECIES, &battlePokemon->species);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HELD_ITEM, &battlePokemon->item);
+            for (i = 0; i < LOCAL_MAX_MON_MOVES; i++)
+            {
+                SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MOVE1 + i, &battlePokemon->moves[i]);
+                SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP1 + i, &battlePokemon->pp[i]);
+            }
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP_BONUSES, &battlePokemon->ppBonuses);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_FRIENDSHIP, &battlePokemon->friendship);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_EXP, &battlePokemon->experience);
+
+            iv = battlePokemon->hpIV;
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HP_IV, &iv);
+            iv = battlePokemon->attackIV;
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ATK_IV, &iv);
+            iv = battlePokemon->defenseIV;
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_DEF_IV, &iv);
+            iv = battlePokemon->speedIV;
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPEED_IV, &iv);
+            iv = battlePokemon->spAttackIV;
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPATK_IV, &iv);
+            iv = battlePokemon->spDefenseIV;
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPDEF_IV, &iv);
+
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PERSONALITY, &battlePokemon->personality);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_STATUS, &battlePokemon->status1);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_LEVEL, &battlePokemon->level);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HP, &battlePokemon->hp);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MAX_HP, &battlePokemon->maxHP);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ATK, &battlePokemon->attack);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_DEF, &battlePokemon->defense);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPEED, &battlePokemon->speed);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPATK, &battlePokemon->spAttack);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPDEF, &battlePokemon->spDefense);
+        }
+        break;
+    case LOCAL_REQUEST_SPECIES_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPECIES, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_HELDITEM_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HELD_ITEM, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_MOVES_PP_BATTLE:
+        for (i = 0; i < LOCAL_MAX_MON_MOVES; i++)
+        {
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MOVE1 + i, &moveData->moves[i]);
+            SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP1 + i, &moveData->pp[i]);
+        }
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP_BONUSES, &moveData->ppBonuses);
+        break;
+    case LOCAL_REQUEST_MOVE1_BATTLE:
+    case LOCAL_REQUEST_MOVE2_BATTLE:
+    case LOCAL_REQUEST_MOVE3_BATTLE:
+    case LOCAL_REQUEST_MOVE4_BATTLE:
+        SetMonData(&gPlayerParty[monId],
+                   LOCAL_MON_DATA_MOVE1
+                 + gBattleBufferA[gActiveBattler][1]
+                 - LOCAL_REQUEST_MOVE1_BATTLE,
+                   &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_PP_DATA_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP1 + 0, &gBattleBufferA[gActiveBattler][3]);
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP1 + 1, &gBattleBufferA[gActiveBattler][4]);
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP1 + 2, &gBattleBufferA[gActiveBattler][5]);
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP1 + 3, &gBattleBufferA[gActiveBattler][6]);
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PP_BONUSES, &gBattleBufferA[gActiveBattler][7]);
+        break;
+    case LOCAL_REQUEST_PPMOVE1_BATTLE:
+    case LOCAL_REQUEST_PPMOVE2_BATTLE:
+    case LOCAL_REQUEST_PPMOVE3_BATTLE:
+    case LOCAL_REQUEST_PPMOVE4_BATTLE:
+        SetMonData(&gPlayerParty[monId],
+                   LOCAL_MON_DATA_PP1
+                 + gBattleBufferA[gActiveBattler][1]
+                 - LOCAL_REQUEST_PPMOVE1_BATTLE,
+                   &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_OTID_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_OT_ID, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_EXP_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_EXP, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_HP_EV_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HP_EV, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_ATK_EV_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ATK_EV, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_DEF_EV_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_DEF_EV, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_SPEED_EV_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPEED_EV, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_SPATK_EV_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPATK_EV, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_SPDEF_EV_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPDEF_EV, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_FRIENDSHIP_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_FRIENDSHIP, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_POKERUS_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_POKERUS, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_MET_LOCATION_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MET_LOCATION, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_MET_LEVEL_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MET_LEVEL, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_MET_GAME_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MET_GAME, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_POKEBALL_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_POKEBALL, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_ALL_IVS_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HP_IV, &gBattleBufferA[gActiveBattler][3]);
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ATK_IV, &gBattleBufferA[gActiveBattler][4]);
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_DEF_IV, &gBattleBufferA[gActiveBattler][5]);
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPEED_IV, &gBattleBufferA[gActiveBattler][6]);
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPATK_IV, &gBattleBufferA[gActiveBattler][7]);
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPDEF_IV, &gBattleBufferA[gActiveBattler][8]);
+        break;
+    case LOCAL_REQUEST_HP_IV_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HP_IV, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_ATK_IV_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ATK_IV, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_DEF_IV_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_DEF_IV, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_SPEED_IV_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPEED_IV, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_SPATK_IV_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPATK_IV, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_SPDEF_IV_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPDEF_IV, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_PERSONALITY_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_PERSONALITY, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_CHECKSUM_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_CHECKSUM, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_STATUS_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_STATUS, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_LEVEL_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_LEVEL, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_HP_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_HP, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_MAX_HP_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_MAX_HP, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_ATK_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_ATK, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_DEF_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_DEF, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_SPEED_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPEED, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_SPATK_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPATK, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_SPDEF_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SPDEF, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_COOL_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_COOL, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_BEAUTY_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_BEAUTY, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_CUTE_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_CUTE, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_SMART_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SMART, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_TOUGH_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_TOUGH, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_SHEEN_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SHEEN, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_COOL_RIBBON_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_COOL_RIBBON, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_BEAUTY_RIBBON_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_BEAUTY_RIBBON, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_CUTE_RIBBON_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_CUTE_RIBBON, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_SMART_RIBBON_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_SMART_RIBBON, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    case LOCAL_REQUEST_TOUGH_RIBBON_BATTLE:
+        SetMonData(&gPlayerParty[monId], LOCAL_MON_DATA_TOUGH_RIBBON, &gBattleBufferA[gActiveBattler][3]);
+        break;
+    }
+
+    HandleLowHpMusicChange(
+        &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]],
+        gActiveBattler);
+}
+
 void WallyHandleSetRawMonData(void)
 {
     WallyBufferExecCompleted();
