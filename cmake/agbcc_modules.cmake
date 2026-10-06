@@ -8078,6 +8078,15 @@ add_custom_target(battle_controller_wally_complete_on_chosen_item_candidate
     DEPENDS "${WALLY_CONTROLLER_COMPLETE_ON_CHOSEN_ITEM_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_COMPLETE_ON_CHOSEN_ITEM_C_OBJECT}")
 
+add_agbcc_module(WALLY_CONTROLLER_WALLY_HANDLE_CHOSEN_MON_RETURN_VALUE battle_controller_wally_handle_chosen_mon_return_value NO_APPEND
+    SOURCE battle_controller_wally
+    SYMBOL_SIZES
+        "WallyHandleChosenMonReturnValue=24"
+    DEFINES WALLY_CONTROLLER_FUNCTION_MODE WALLY_CONTROLLER_WALLY_HANDLE_CHOSEN_MON_RETURN_VALUE)
+add_custom_target(battle_controller_wally_handle_chosen_mon_return_value_candidate
+    DEPENDS "${WALLY_CONTROLLER_WALLY_HANDLE_CHOSEN_MON_RETURN_VALUE_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_WALLY_HANDLE_CHOSEN_MON_RETURN_VALUE_C_OBJECT}")
+
 add_agbcc_module(WALLY_CONTROLLER_SUFFIX battle_controller_wally_suffix NO_APPEND
     SOURCE battle_controller_wally
     SYMBOL_SIZES

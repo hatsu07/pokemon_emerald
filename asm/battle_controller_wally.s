@@ -148,22 +148,7 @@ _0816836C:
 	.align 2, 0
 	thumb_func_end WallyHandleActions
 
-	.section .text.wally_after_complete_on_chosen_item, "ax", %progbits
-	thumb_func_start WallyHandleChosenMonReturnValue
-WallyHandleChosenMonReturnValue:
-	push {lr}
-	movs r0, #0
-	bl IsTextPrinterActive
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _081683BE
-	bl WallyBufferExecCompleted
-_081683BE:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end WallyHandleChosenMonReturnValue
-
+	.section .text.wally_after_chosen_mon_return_value, "ax", %progbits
 	thumb_func_start CompleteOnFinishedAnimation
 CompleteOnFinishedAnimation:
 	push {lr}

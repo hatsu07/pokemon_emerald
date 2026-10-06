@@ -276,6 +276,7 @@ void WallyHandleChosenMonReturnValue(void);
 void ActionSelectionDestroyCursorAt(u8 cursorPosition);
 void SetCB2ToReshowScreenAfterMenu(u8 cursor, u8 unused);
 void TryGetStatusString(const u8 *src);
+u16 IsTextPrinterActive(u8 windowId);
 void WallyHandleActions(void);
 void WallyDoMoveAnimation(void);
 void WallyHandlePrintString(void);
@@ -317,6 +318,14 @@ void CompleteOnChosenItem(void)
 {
     if (gSprites[gBattlerSpriteIds[gActiveBattler]].callback
      == gPriorityABattleAnimSpriteCallbackDummy)
+        WallyBufferExecCompleted();
+}
+#endif
+
+#if !defined(WALLY_CONTROLLER_FUNCTION_MODE) || defined(WALLY_CONTROLLER_WALLY_HANDLE_CHOSEN_MON_RETURN_VALUE)
+void WallyHandleChosenMonReturnValue(void)
+{
+    if (!IsTextPrinterActive(0))
         WallyBufferExecCompleted();
 }
 #endif
