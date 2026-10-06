@@ -76,12 +76,54 @@ struct SafariBattleAnimationInfoCompat
     u8 ballThrowCaseId;
 };
 
+struct SafariHealthboxDataCompat
+{
+    u8 flags;
+    u8 filler1[11];
+};
+
 struct SafariBattleSpriteDataCompat
 {
     void *battlerData;
-    void *healthBoxesData;
+    struct SafariHealthboxDataCompat *healthBoxesData;
     struct SafariBattleAnimationInfoCompat *animationData;
 };
+
+struct SafariMainCompat
+{
+    SafariControllerFunc callback1;
+    SafariControllerFunc callback2;
+    SafariControllerFunc savedCallback;
+    u8 filler0C[0x2E - 0x0C];
+    u16 newKeys;
+    u8 filler30[0x438 - 0x30];
+    u8 state;
+    u8 oamLoadDisabled:1;
+    u8 inBattle:1;
+    u8 unknown439_2:6;
+    u8 afterFlags439Proof;
+};
+
+struct SafariPaletteFadeCompat
+{
+    u8 filler0[7];
+    u8 flags;
+};
+
+typedef char SafariMainCallback2OffsetMustBe4[
+    ((u32)&((struct SafariMainCompat *)0)->callback2 == 4) ? 1 : -1];
+typedef char SafariMainSavedCallbackOffsetMustBe8[
+    ((u32)&((struct SafariMainCompat *)0)->savedCallback == 8) ? 1 : -1];
+typedef char SafariMainNewKeysOffsetMustBe0x2E[
+    ((u32)&((struct SafariMainCompat *)0)->newKeys == 0x2E) ? 1 : -1];
+typedef char SafariMainStateOffsetMustBe0x438[
+    ((u32)&((struct SafariMainCompat *)0)->state == 0x438) ? 1 : -1];
+typedef char SafariMainAfterFlags439OffsetMustBe0x43A[
+    ((u32)&((struct SafariMainCompat *)0)->afterFlags439Proof == 0x43A) ? 1 : -1];
+typedef char SafariPaletteFlagsOffsetMustBe7[
+    ((u32)&((struct SafariPaletteFadeCompat *)0)->flags == 7) ? 1 : -1];
+typedef char SafariHealthboxDataSizeMustBe12[
+    (sizeof(struct SafariHealthboxDataCompat) == 12) ? 1 : -1];
 
 typedef char SafariOamDataCompatSizeMustBe8[(sizeof(struct SafariOamDataCompat) == 8) ? 1 : -1];
 typedef char SafariSpriteCompatSizeMustBe0x44[(sizeof(struct SafariSpriteCompat) == 0x44) ? 1 : -1];
@@ -118,6 +160,13 @@ extern u16 gBattle_BG0_X;
 extern u16 gBattle_BG0_Y;
 extern u8 gDisplayedStringBattle[];
 extern u8 gActionSelectionCursor[];
+extern struct SafariMainCompat gSafariMain asm("gMain");
+extern struct SafariPaletteFadeCompat gSafariPaletteFade asm("gPaletteFade");
+extern u32 gBattleControllerExecFlags;
+extern const u32 gBitTable[];
+extern SafariControllerFunc sSafariBufferCommands[];
+extern SafariControllerFunc sRuntimeWork1;
+extern u16 gSpecialVar_ItemId;
 extern const u8 gText_SafariZoneMenu[];
 extern const u8 gText_WhatWillPkmnDo2[];
 
@@ -162,6 +211,218 @@ void CompleteOnHealthboxSpriteCallbackDummy(void);
 u8 GetBattlerAtPosition(u8 position);
 void InitAndLaunchSpecialAnimation(u8 activeBattler, u8 atkBattler, u8 defBattler, u8 tableId);
 void CompleteOnSpecialAnimDone(void);
+void SafariBufferRunCommand(void);
+void SafariCompleteWhenChosePokeblock(void);
+void PlaySE(u16 songNum);
+void BtlController_EmitTwoReturnValues(u8 bufferId, u8 arg1, u16 arg2);
+u16 IsTextPrinterActive(u8 textPrinterId);
+void gPriorityABattleAnimSpriteCallbackDummy(struct SafariSpriteCompat *sprite);
+void SetMainCallback2(SafariControllerFunc callback);
+void FreeAllWindowBuffers(void);
+void OpenPokeblockCaseInBattle(void);
+void BattleMainCB2(void);
+void BtlController_EmitOneReturnValue(u8 bufferId, u16 arg1);
+u8 GetMultiplayerId(void);
+void PrepareBufferDataTransferLink(u8 bufferId, u16 size, void *data);
+
+void SpriteCB_Null4(struct SafariSpriteCompat *sprite)
+{
+}
+
+void SetControllerToSafari(void)
+{
+    sRuntimeWork6[gActiveBattler] = SafariBufferRunCommand;
+}
+
+void SafariBufferRunCommand(void)
+{
+    if (gBattleControllerExecFlags & gBitTable[gActiveBattler])
+    {
+        if (gBattleBufferA[gActiveBattler][0] <= 0x38)
+            sSafariBufferCommands[gBattleBufferA[gActiveBattler][0]]();
+        else
+            SafariBufferExecCompleted();
+    }
+}
+
+void HandleInputChooseAction(void)
+{
+    if (gSafariMain.newKeys & 1)
+    {
+        PlaySE(5);
+
+        switch (gActionSelectionCursor[gActiveBattler])
+        {
+        case 0:
+            BtlController_EmitTwoReturnValues(1, 5, 0);
+            break;
+        case 1:
+            BtlController_EmitTwoReturnValues(1, 6, 0);
+            break;
+        case 2:
+            BtlController_EmitTwoReturnValues(1, 7, 0);
+            break;
+        case 3:
+            BtlController_EmitTwoReturnValues(1, 8, 0);
+            break;
+        }
+
+        SafariBufferExecCompleted();
+    }
+    else if (gSafariMain.newKeys & 0x20)
+    {
+        if (gActionSelectionCursor[gActiveBattler] & 1)
+        {
+            PlaySE(5);
+            ActionSelectionDestroyCursorAt(gActionSelectionCursor[gActiveBattler]);
+            gActionSelectionCursor[gActiveBattler] ^= 1;
+            SetCB2ToReshowScreenAfterMenu(gActionSelectionCursor[gActiveBattler], 0);
+        }
+    }
+    else if (gSafariMain.newKeys & 0x10)
+    {
+        if (!(gActionSelectionCursor[gActiveBattler] & 1))
+        {
+            PlaySE(5);
+            ActionSelectionDestroyCursorAt(gActionSelectionCursor[gActiveBattler]);
+            gActionSelectionCursor[gActiveBattler] ^= 1;
+            SetCB2ToReshowScreenAfterMenu(gActionSelectionCursor[gActiveBattler], 0);
+        }
+    }
+    else if (gSafariMain.newKeys & 0x40)
+    {
+        if (gActionSelectionCursor[gActiveBattler] & 2)
+        {
+            PlaySE(5);
+            ActionSelectionDestroyCursorAt(gActionSelectionCursor[gActiveBattler]);
+            gActionSelectionCursor[gActiveBattler] ^= 2;
+            SetCB2ToReshowScreenAfterMenu(gActionSelectionCursor[gActiveBattler], 0);
+        }
+    }
+    else if (gSafariMain.newKeys & 0x80)
+    {
+        if (!(gActionSelectionCursor[gActiveBattler] & 2))
+        {
+            PlaySE(5);
+            ActionSelectionDestroyCursorAt(gActionSelectionCursor[gActiveBattler]);
+            gActionSelectionCursor[gActiveBattler] ^= 2;
+            SetCB2ToReshowScreenAfterMenu(gActionSelectionCursor[gActiveBattler], 0);
+        }
+    }
+}
+
+void CompleteOnHealthboxSpriteCallbackDummy(void)
+{
+    if (gSafariSprites[gSafariBattlerSpriteIds[gActiveBattler]].callback
+        == gPriorityABattleAnimSpriteCallbackDummy)
+    {
+        SafariBufferExecCompleted();
+    }
+}
+
+void SafariCompleteOnInactiveTextPrinter(void)
+{
+    if (!IsTextPrinterActive(0))
+        SafariBufferExecCompleted();
+}
+
+void CompleteWhenChosePokeblock(void)
+{
+    if (gSafariSprites[sRuntimeWork7[gActiveBattler]].callback
+        == gPriorityABattleAnimSpriteCallbackDummy)
+    {
+        SafariBufferExecCompleted();
+    }
+}
+
+void SafariSetBattleEndCallbacks(void)
+{
+    if (!(gSafariPaletteFade.flags & 0x80))
+    {
+        gSafariMain.inBattle = 0;
+        gSafariMain.callback1 = sRuntimeWork1;
+        SetMainCallback2(gSafariMain.savedCallback);
+    }
+}
+
+void CompleteOnSpecialAnimDone(void)
+{
+    if (!gSafariDoingBattleAnim
+     || !(gSafariBattleSpritesDataPtr->healthBoxesData[gActiveBattler].flags & 0x40))
+    {
+        SafariBufferExecCompleted();
+    }
+}
+
+void SafariOpenPokeblockCase(void)
+{
+    if (!(gSafariPaletteFade.flags & 0x80))
+    {
+        sRuntimeWork6[gActiveBattler] = SafariCompleteWhenChosePokeblock;
+        FreeAllWindowBuffers();
+        OpenPokeblockCaseInBattle();
+    }
+}
+
+void SafariCompleteWhenChosePokeblock(void)
+{
+    if (gSafariMain.callback2 == BattleMainCB2
+     && !(gSafariPaletteFade.flags & 0x80))
+    {
+        BtlController_EmitOneReturnValue(1, gSpecialVar_ItemId);
+        SafariBufferExecCompleted();
+    }
+}
+
+void SafariHandleSuccessBallThrowAnim(void)
+{
+    if (!(gSafariBattleSpritesDataPtr->healthBoxesData[gActiveBattler].flags & 0x20))
+        SafariBufferExecCompleted();
+}
+
+void SafariBufferExecCompleted(void)
+{
+    u8 multiplayerId;
+
+    sRuntimeWork6[gActiveBattler] = SafariBufferRunCommand;
+
+    if (gBattleTypeFlags & LOCAL_BATTLE_TYPE_LINK)
+    {
+        multiplayerId = GetMultiplayerId();
+        PrepareBufferDataTransferLink(2, 4, &multiplayerId);
+        gBattleBufferA[gActiveBattler][0] = 0x38;
+    }
+    else
+    {
+        gBattleControllerExecFlags &= ~gBitTable[gActiveBattler];
+    }
+}
+
+void SafariHandleBallThrowAnim(void)
+{
+    if (!(gSafariBattleSpritesDataPtr->healthBoxesData[gActiveBattler].flags & 0x10))
+        SafariBufferExecCompleted();
+}
+
+void SafariHandleGetMonData(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleGetRawMonData(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleSetMonData(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleSetRawMonData(void)
+{
+    SafariBufferExecCompleted();
+}
 
 void SafariHandleLoadMonSprite(void)
 {

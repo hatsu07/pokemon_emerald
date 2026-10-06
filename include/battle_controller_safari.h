@@ -1,6 +1,12 @@
 #ifndef GUARD_BATTLE_CONTROLLER_SAFARI_H
 #define GUARD_BATTLE_CONTROLLER_SAFARI_H
 
+void SetControllerToSafari(void);
+void SafariHandleGetMonData(void);
+void SafariHandleGetRawMonData(void);
+void SafariHandleSetMonData(void);
+void SafariHandleSetRawMonData(void);
+
 void SafariHandleLoadMonSprite(void);
 void SafariHandleSwitchInAnim(void);
 void SafariHandleReturnMonToBall(void);

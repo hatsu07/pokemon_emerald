@@ -251,7 +251,6 @@ SECTIONS {
         asm/field_effect_helpers.o(.text);
         asm/contest_ai.o(.text);
         asm/battle_anim_sound_tasks.o(.text);
-        asm/battle_controller_safari.o(.text);
         c/battle_controller_safari_suffix.o(.text);
         asm/fldeff_sweetscent.o(.text);
         asm/battle_anim_effects_3.o(.text);

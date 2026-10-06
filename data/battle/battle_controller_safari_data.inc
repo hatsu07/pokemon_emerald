@@ -1,4 +1,4 @@
-	@ pret/pokeemerald-jp direct xref for 0x085ACD28: battle_controller_safari.s: SafariBufferRunCommand
+	@ pret/pokeemerald-jp direct xref for 0x085ACD28: src/battle_controller_safari.c: SafariBufferRunCommand
 	.globl sSafariBufferCommands
 	@ confirmed contiguous ROM pointer table: 57 entries from this address
 	@ analyzed canonical ROM range 0x085ACD28-0x085AD0A7
