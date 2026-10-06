@@ -1,6 +1,14 @@
 #ifndef GUARD_BATTLE_CONTROLLER_SAFARI_H
 #define GUARD_BATTLE_CONTROLLER_SAFARI_H
 
+void SafariHandlePause(void);
+void SafariHandleMoveAnimation(void);
+void SafariHandlePrintString(void);
+void SafariHandlePrintSelectionString(void);
+void SafariHandleChooseActionAfterDma3(void);
+void SafariHandleChooseAction(void);
+void SafariHandleYesNoBox(void);
+void SafariHandleChooseMove(void);
 void SafariHandleChooseItem(void);
 void SafariHandleChoosePokemon(void);
 void SafariHandleCmd23(void);

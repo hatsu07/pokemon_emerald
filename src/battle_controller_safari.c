@@ -21,6 +21,12 @@ extern u16 gBattlerPartyIndexes[];
 extern struct PokemonCompat gPlayerParty[];
 extern u16 gIntroSlideFlags;
 extern u8 gBattlerInMenuId;
+extern u16 gBattle_BG0_X;
+extern u16 gBattle_BG0_Y;
+extern u8 gDisplayedStringBattle[];
+extern u8 gActionSelectionCursor[];
+extern const u8 gText_SafariZoneMenu[];
+extern const u8 gText_WhatWillPkmnDo2[];
 
 bool8 TryHandleLaunchBattleTableAnimation(
     u8 activeBattler,
@@ -46,6 +52,79 @@ void PlayBGM(u16 songNum);
 void PlayFanfare(u16 songNum);
 void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targetY, u16 blendColor);
 void SafariOpenPokeblockCase(void);
+void BufferStringBattle(u16 stringId);
+void BattleMessage_BattlePutTextOnWindow(const u8 *text, u8 windowId);
+void SafariCompleteOnInactiveTextPrinter(void);
+bool8 IsDma3ManagerBusyWithBgCopy(void);
+void HandleInputChooseAction(void);
+void ActionSelectionDestroyCursorAt(u8 cursorPosition);
+void SetCB2ToReshowScreenAfterMenu(u8 cursor, u8 unused);
+void TryGetStatusString(const u8 *src);
+
+void SafariHandlePause(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleMoveAnimation(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandlePrintString(void)
+{
+    u16 *stringId;
+
+    gBattle_BG0_X = 0;
+    gBattle_BG0_Y = 0;
+    stringId = (u16 *)&gBattleBufferA[gActiveBattler][2];
+    BufferStringBattle(*stringId);
+    BattleMessage_BattlePutTextOnWindow(gDisplayedStringBattle, 0);
+    sRuntimeWork6[gActiveBattler] = SafariCompleteOnInactiveTextPrinter;
+}
+
+void SafariHandlePrintSelectionString(void)
+{
+    if (GetBattlerSide(gActiveBattler) == 0)
+        SafariHandlePrintString();
+    else
+        SafariBufferExecCompleted();
+}
+
+void SafariHandleChooseActionAfterDma3(void)
+{
+    if (!IsDma3ManagerBusyWithBgCopy())
+    {
+        gBattle_BG0_X = 0;
+        gBattle_BG0_Y = 160;
+        sRuntimeWork6[gActiveBattler] = HandleInputChooseAction;
+    }
+}
+
+void SafariHandleChooseAction(void)
+{
+    s32 i;
+
+    sRuntimeWork6[gActiveBattler] = SafariHandleChooseActionAfterDma3;
+    BattleMessage_BattlePutTextOnWindow(gText_SafariZoneMenu, 2);
+
+    for (i = 0; i < 4; i++)
+        ActionSelectionDestroyCursorAt(i);
+
+    SetCB2ToReshowScreenAfterMenu(gActionSelectionCursor[gActiveBattler], 0);
+    TryGetStatusString(gText_WhatWillPkmnDo2);
+    BattleMessage_BattlePutTextOnWindow(gDisplayedStringBattle, 1);
+}
+
+void SafariHandleYesNoBox(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleChooseMove(void)
+{
+    SafariBufferExecCompleted();
+}
 
 void SafariHandleChooseItem(void)
 {
