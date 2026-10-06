@@ -8041,6 +8041,20 @@ add_agbcc_module(ITEM_SUFFIX_PREFIX item_suffix_prefix NO_APPEND
         "CopyItemName=60")
 list(APPEND ALL_OBJECTS "${ITEM_SUFFIX_PREFIX_C_OBJECT}")
 
+# BEGIN MATCHING AGBCC BATTLE CONTROLLER WALLY SUFFIX
+add_agbcc_module(WALLY_CONTROLLER_SUFFIX battle_controller_wally_suffix NO_APPEND
+    SOURCE battle_controller_wally
+    SYMBOL_SIZES
+        "WallyHandleHidePartyStatusSummary=12"
+        "WallyHandleEndBounceEffect=12"
+        "WallyHandleSpriteInvisibility=12"
+        "WallyHandleLinkStandbyMsg=12"
+        "WallyHandleResetActionMoveSelection=12"
+        "SpriteCB_Null7=4"
+)
+list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_SUFFIX_C_OBJECT}")
+# END MATCHING AGBCC BATTLE CONTROLLER WALLY SUFFIX
+
 # BEGIN MATCHING AGBCC BATTLE CONTROLLER SAFARI SUFFIX
 add_agbcc_module(SAFARI_CONTROLLER_SUFFIX battle_controller_safari_suffix NO_APPEND
     SOURCE battle_controller_safari

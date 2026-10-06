@@ -261,6 +261,7 @@ SECTIONS {
         asm/battle_tower.o(.text);
         asm/use_pokeblock.o(.text);
         asm/battle_controller_wally.o(.text);
+        c/battle_controller_wally_suffix.o(.text);
         asm/player_pc.o(.text);
         asm/intro.o(.text);
         asm/reset_save_heap.o(.text);
