@@ -8051,6 +8051,15 @@ add_custom_target(battle_controller_wally_cmd_end_candidate
     DEPENDS "${WALLY_CONTROLLER_WALLY_CMD_END_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_WALLY_CMD_END_C_OBJECT}")
 
+add_agbcc_module(WALLY_CONTROLLER_SET_CONTROLLER_TO_WALLY battle_controller_wally_set_controller_to_wally NO_APPEND
+    SOURCE battle_controller_wally
+    SYMBOL_SIZES
+        "SetControllerToWally=60"
+    DEFINES WALLY_CONTROLLER_FUNCTION_MODE WALLY_CONTROLLER_SET_CONTROLLER_TO_WALLY)
+add_custom_target(battle_controller_wally_set_controller_to_wally_candidate
+    DEPENDS "${WALLY_CONTROLLER_SET_CONTROLLER_TO_WALLY_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_SET_CONTROLLER_TO_WALLY_C_OBJECT}")
+
 add_agbcc_module(WALLY_CONTROLLER_SUFFIX battle_controller_wally_suffix NO_APPEND
     SOURCE battle_controller_wally
     SYMBOL_SIZES

@@ -115,7 +115,8 @@ struct WallyBattleSpriteDataCompat
 
 struct WallyBattleStructCompat
 {
-    u8 filler0[0x95];
+    u8 filler0[0x94];
+    u8 wallyActionsState;
     u8 wallyMovesState;
     u8 filler96;
     u8 wallyMoveFrames;
@@ -276,10 +277,22 @@ void WallyHandleActions(void);
 void WallyDoMoveAnimation(void);
 void WallyHandlePrintString(void);
 void HandleChooseActionAfterDma3(void);
+void WallyBufferRunCommand(void);
 
 #if !defined(WALLY_CONTROLLER_FUNCTION_MODE) || defined(WALLY_CONTROLLER_WALLY_CMD_END)
 void WallyCmdEnd(void)
 {
+}
+#endif
+
+#if !defined(WALLY_CONTROLLER_FUNCTION_MODE) || defined(WALLY_CONTROLLER_SET_CONTROLLER_TO_WALLY)
+void SetControllerToWally(void)
+{
+    sRuntimeWork6[gActiveBattler] = WallyBufferRunCommand;
+    gBattleStruct->wallyActionsState = 0;
+    gBattleStruct->wallyMovesState = 0;
+    gBattleStruct->filler96 = 0;
+    gBattleStruct->wallyMoveFrames = 0;
 }
 #endif
 

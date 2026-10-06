@@ -2,38 +2,7 @@
 .include "constants/constants.inc"
 
 .syntax unified
-	.section .text.wally_after_cmd_end, "ax", %progbits
-	thumb_func_start SetControllerToWally
-SetControllerToWally:
-	ldr r1, _081681EC
-	ldr r0, _081681F0
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r1, _081681F4
-	str r1, [r0]
-	ldr r2, _081681F8
-	ldr r0, [r2]
-	adds r0, #0x94
-	movs r1, #0
-	strb r1, [r0]
-	ldr r0, [r2]
-	adds r0, #0x95
-	strb r1, [r0]
-	ldr r0, [r2]
-	adds r0, #0x96
-	strb r1, [r0]
-	ldr r0, [r2]
-	adds r0, #0x97
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_081681EC: .4byte sRuntimeWork6
-_081681F0: .4byte gActiveBattler
-_081681F4: .4byte WallyBufferRunCommand
-_081681F8: .4byte gBattleStruct
-	thumb_func_end SetControllerToWally
-
+	.section .text.wally_after_set_controller, "ax", %progbits
 	thumb_func_start WallyBufferRunCommand
 WallyBufferRunCommand:
 	push {lr}
