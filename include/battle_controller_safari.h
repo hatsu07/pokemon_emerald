@@ -1,6 +1,16 @@
 #ifndef GUARD_BATTLE_CONTROLLER_SAFARI_H
 #define GUARD_BATTLE_CONTROLLER_SAFARI_H
 
+void SafariHandleLoadMonSprite(void);
+void SafariHandleSwitchInAnim(void);
+void SafariHandleReturnMonToBall(void);
+void SafariHandleDrawTrainerPic(void);
+void SafariHandleTrainerSlide(void);
+void SafariHandleTrainerSlideBack(void);
+void SafariHandleFaintAnimation(void);
+void SafariHandlePaletteFade(void);
+void BattleControllerSafari_SafariHandleSuccessBallThrowAnim(void);
+void BattleControllerSafari_SafariHandleBallThrowAnim(void);
 void SafariHandlePause(void);
 void SafariHandleMoveAnimation(void);
 void SafariHandlePrintString(void);

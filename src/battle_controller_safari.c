@@ -11,11 +11,104 @@
 
 typedef void (*SafariControllerFunc)(void);
 
+struct SafariSaveBlock2Compat
+{
+    u8 filler0[8];
+    u8 playerGender;
+};
+
+struct SafariTrainerBackPicCoordsCompat
+{
+    u8 size;
+    u8 yOffset;
+    u8 filler2[2];
+};
+
+struct SafariOamDataCompat
+{
+    u32 y:8;
+    u32 affineMode:2;
+    u32 objMode:2;
+    u32 mosaic:1;
+    u32 bpp:1;
+    u32 shape:2;
+    u32 x:9;
+    u32 matrixNum:5;
+    u32 size:2;
+    u16 tileNum:10;
+    u16 priority:2;
+    u16 paletteNum:4;
+    u16 affineParam;
+};
+
+struct SafariSpriteCompat;
+typedef void (*SafariSpriteCallbackCompat)(struct SafariSpriteCompat *);
+
+struct SafariSpriteCompat
+{
+    struct SafariOamDataCompat oam;
+    const void *anims;
+    const void *images;
+    const void *affineAnims;
+    const void *template;
+    const void *subspriteTables;
+    SafariSpriteCallbackCompat callback;
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
+    s8 centerToCornerVecX;
+    s8 centerToCornerVecY;
+    u8 animNum;
+    u8 animCmdIndex;
+    u8 animFlags;
+    u8 animLoopCounter;
+    s16 data[8];
+    u8 spriteFlags[2];
+    u16 sheetTileStart;
+    u8 subspriteTableNum;
+    u8 subpriority;
+};
+
+struct SafariBattleAnimationInfoCompat
+{
+    u8 filler0[8];
+    u8 ballThrowCaseId;
+};
+
+struct SafariBattleSpriteDataCompat
+{
+    void *battlerData;
+    void *healthBoxesData;
+    struct SafariBattleAnimationInfoCompat *animationData;
+};
+
+typedef char SafariOamDataCompatSizeMustBe8[(sizeof(struct SafariOamDataCompat) == 8) ? 1 : -1];
+typedef char SafariSpriteCompatSizeMustBe0x44[(sizeof(struct SafariSpriteCompat) == 0x44) ? 1 : -1];
+typedef char SafariSpriteCallbackOffsetMustBe0x1C[
+    ((u32)&((struct SafariSpriteCompat *)0)->callback == 0x1C) ? 1 : -1];
+typedef char SafariSpriteX2OffsetMustBe0x24[
+    ((u32)&((struct SafariSpriteCompat *)0)->x2 == 0x24) ? 1 : -1];
+typedef char SafariSpriteDataOffsetMustBe0x2E[
+    ((u32)&((struct SafariSpriteCompat *)0)->data == 0x2E) ? 1 : -1];
+typedef char SafariBattleAnimationPointerOffsetMustBe8[
+    ((u32)&((struct SafariBattleSpriteDataCompat *)0)->animationData == 8) ? 1 : -1];
+typedef char SafariBallThrowCaseOffsetMustBe8[
+    ((u32)&((struct SafariBattleAnimationInfoCompat *)0)->ballThrowCaseId == 8) ? 1 : -1];
+
+
 extern u8 gBattleBufferA[][LOCAL_BATTLE_BUFFER_STRIDE];
 extern u8 gActiveBattler;
 extern u8 gBattleOutcome;
 extern u32 gBattleTypeFlags;
 extern SafariControllerFunc sRuntimeWork6[];
+extern struct SafariSaveBlock2Compat *gSafariSaveBlock2Ptr asm("gSaveBlock2Ptr");
+extern u8 gSafariMultiuseSpriteTemplate[] asm("gMultiuseSpriteTemplate");
+extern struct SafariTrainerBackPicCoordsCompat gSafariTrainerBackPicCoords[] asm("gTrainerBackPicCoords");
+extern u8 gSafariBattlerSpriteIds[] asm("gBattlerSpriteIds");
+extern struct SafariSpriteCompat gSafariSprites[] asm("gSprites");
+extern struct SafariBattleSpriteDataCompat *gSafariBattleSpritesDataPtr asm("gBattleSpritesDataPtr");
+extern u8 gSafariDoingBattleAnim asm("gDoingBattleAnim");
 extern u8 sRuntimeWork7[];
 extern u16 gBattlerPartyIndexes[];
 extern struct PokemonCompat gPlayerParty[];
@@ -60,6 +153,100 @@ void HandleInputChooseAction(void);
 void ActionSelectionDestroyCursorAt(u8 cursorPosition);
 void SetCB2ToReshowScreenAfterMenu(u8 cursor, u8 unused);
 void TryGetStatusString(const u8 *src);
+void DecompressTrainerBackPic(u16 backPicId, u8 battler);
+u8 GetBattlerPosition(u8 battler);
+void SetMultiuseSpriteTemplateToTrainerBack(u16 trainerBackPic, u8 battlerPosition);
+u8 CreateSprite(const void *template, s16 x, s16 y, u8 subpriority);
+void SpriteCB_TrainerSlideIn(struct SafariSpriteCompat *sprite);
+void CompleteOnHealthboxSpriteCallbackDummy(void);
+u8 GetBattlerAtPosition(u8 position);
+void InitAndLaunchSpecialAnimation(u8 activeBattler, u8 atkBattler, u8 defBattler, u8 tableId);
+void CompleteOnSpecialAnimDone(void);
+
+void SafariHandleLoadMonSprite(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleSwitchInAnim(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleReturnMonToBall(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleDrawTrainerPic(void)
+{
+    u8 spriteId;
+
+    DecompressTrainerBackPic(gSafariSaveBlock2Ptr->playerGender, gActiveBattler);
+    SetMultiuseSpriteTemplateToTrainerBack(
+        gSafariSaveBlock2Ptr->playerGender,
+        GetBattlerPosition(gActiveBattler));
+
+    spriteId = CreateSprite(
+        gSafariMultiuseSpriteTemplate,
+        80,
+        (8 - gSafariTrainerBackPicCoords[gSafariSaveBlock2Ptr->playerGender].size) * 4 + 80,
+        30);
+    gSafariBattlerSpriteIds[gActiveBattler] = spriteId;
+
+    gSafariSprites[gSafariBattlerSpriteIds[gActiveBattler]].oam.paletteNum =
+        gActiveBattler;
+    gSafariSprites[gSafariBattlerSpriteIds[gActiveBattler]].x2 = 240;
+    gSafariSprites[gSafariBattlerSpriteIds[gActiveBattler]].data[0] = -2;
+    gSafariSprites[gSafariBattlerSpriteIds[gActiveBattler]].callback = SpriteCB_TrainerSlideIn;
+    sRuntimeWork6[gActiveBattler] = CompleteOnHealthboxSpriteCallbackDummy;
+}
+
+void SafariHandleTrainerSlide(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleTrainerSlideBack(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandleFaintAnimation(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void SafariHandlePaletteFade(void)
+{
+    SafariBufferExecCompleted();
+}
+
+void BattleControllerSafari_SafariHandleSuccessBallThrowAnim(void)
+{
+    gSafariBattleSpritesDataPtr->animationData->ballThrowCaseId = 4;
+    gSafariDoingBattleAnim = 1;
+    InitAndLaunchSpecialAnimation(
+        gActiveBattler,
+        gActiveBattler,
+        GetBattlerAtPosition(1),
+        4);
+    sRuntimeWork6[gActiveBattler] = CompleteOnSpecialAnimDone;
+}
+
+void BattleControllerSafari_SafariHandleBallThrowAnim(void)
+{
+    u8 ballThrowCaseId = gBattleBufferA[gActiveBattler][1];
+
+    gSafariBattleSpritesDataPtr->animationData->ballThrowCaseId = ballThrowCaseId;
+    gSafariDoingBattleAnim = 1;
+    InitAndLaunchSpecialAnimation(
+        gActiveBattler,
+        gActiveBattler,
+        GetBattlerAtPosition(1),
+        4);
+    sRuntimeWork6[gActiveBattler] = CompleteOnSpecialAnimDone;
+}
 
 void SafariHandlePause(void)
 {
