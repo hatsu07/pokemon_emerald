@@ -264,6 +264,8 @@ SECTIONS {
         c/battle_controller_wally_set_controller_to_wally.o(.text);
         c/battle_controller_wally_buffer_run_command.o(.text);
         asm/battle_controller_wally.o(.text.wally_after_buffer_run_command);
+        c/battle_controller_wally_complete_on_chosen_item.o(.text);
+        asm/battle_controller_wally.o(.text.wally_after_complete_on_chosen_item);
         c/battle_controller_wally_suffix.o(.text);
         asm/player_pc.o(.text);
         asm/intro.o(.text);

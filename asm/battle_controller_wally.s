@@ -148,35 +148,7 @@ _0816836C:
 	.align 2, 0
 	thumb_func_end WallyHandleActions
 
-	thumb_func_start CompleteOnChosenItem
-CompleteOnChosenItem:
-	push {lr}
-	ldr r2, _0816839C
-	ldr r1, _081683A0
-	ldr r0, _081683A4
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r2, #0x1c
-	adds r0, r0, r2
-	ldr r1, [r0]
-	ldr r0, _081683A8
-	cmp r1, r0
-	bne _08168398
-	bl WallyBufferExecCompleted
-_08168398:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0816839C: .4byte gSprites
-_081683A0: .4byte gBattlerSpriteIds
-_081683A4: .4byte gActiveBattler
-_081683A8: .4byte gPriorityABattleAnimSpriteCallbackDummy
-	thumb_func_end CompleteOnChosenItem
-
+	.section .text.wally_after_complete_on_chosen_item, "ax", %progbits
 	thumb_func_start WallyHandleChosenMonReturnValue
 WallyHandleChosenMonReturnValue:
 	push {lr}

@@ -312,6 +312,15 @@ void WallyBufferRunCommand(void)
 }
 #endif
 
+#if !defined(WALLY_CONTROLLER_FUNCTION_MODE) || defined(WALLY_CONTROLLER_COMPLETE_ON_CHOSEN_ITEM)
+void CompleteOnChosenItem(void)
+{
+    if (gSprites[gBattlerSpriteIds[gActiveBattler]].callback
+     == gPriorityABattleAnimSpriteCallbackDummy)
+        WallyBufferExecCompleted();
+}
+#endif
+
 #if !defined(WALLY_CONTROLLER_FUNCTION_MODE) || defined(WALLY_CONTROLLER_SUFFIX)
 void WallyHandleSetRawMonData(void)
 {

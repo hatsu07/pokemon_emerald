@@ -8069,6 +8069,15 @@ add_custom_target(battle_controller_wally_buffer_run_command_candidate
     DEPENDS "${WALLY_CONTROLLER_WALLY_BUFFER_RUN_COMMAND_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_WALLY_BUFFER_RUN_COMMAND_C_OBJECT}")
 
+add_agbcc_module(WALLY_CONTROLLER_COMPLETE_ON_CHOSEN_ITEM battle_controller_wally_complete_on_chosen_item NO_APPEND
+    SOURCE battle_controller_wally
+    SYMBOL_SIZES
+        "CompleteOnChosenItem=56"
+    DEFINES WALLY_CONTROLLER_FUNCTION_MODE WALLY_CONTROLLER_COMPLETE_ON_CHOSEN_ITEM)
+add_custom_target(battle_controller_wally_complete_on_chosen_item_candidate
+    DEPENDS "${WALLY_CONTROLLER_COMPLETE_ON_CHOSEN_ITEM_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_COMPLETE_ON_CHOSEN_ITEM_C_OBJECT}")
+
 add_agbcc_module(WALLY_CONTROLLER_SUFFIX battle_controller_wally_suffix NO_APPEND
     SOURCE battle_controller_wally
     SYMBOL_SIZES
