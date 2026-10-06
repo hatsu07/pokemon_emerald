@@ -8037,3 +8037,13 @@ add_agbcc_module(ITEM_NORMAL_BAG_TAIL item_bag_core_tail NO_APPEND
         "RemoveBagItem=452"
         "GetPocketByItemId=20")
 list(APPEND ALL_OBJECTS "${ITEM_NORMAL_BAG_TAIL_C_OBJECT}")
+# item.c final item_suffix prefix matching-C replacement.
+add_agbcc_module(ITEM_SUFFIX_PREFIX item_suffix_prefix NO_APPEND
+    SOURCE item
+    DEFINES ITEM_FUNCTION_MODE=5
+    SYMBOL_SIZES
+        "ApplyNewEncryptionKeyToBagItems=88"
+        "ApplyNewEncryptionKeyToBagItems_=12"
+        "SetBagItemsPointers=84"
+        "CopyItemName=60")
+list(APPEND ALL_OBJECTS "${ITEM_SUFFIX_PREFIX_C_OBJECT}")

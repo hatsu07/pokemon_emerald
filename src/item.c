@@ -859,3 +859,89 @@ u8 GetPocketByItemId(u16 itemId)
 }
 
 #endif
+
+#if defined(ITEM_FUNCTION_MODE) && ITEM_FUNCTION_MODE == 5
+
+#define LOCAL_ITEMS_POCKET_INDEX 0
+#define LOCAL_KEYITEMS_POCKET_INDEX 1
+#define LOCAL_POKEBALLS_POCKET_INDEX 2
+#define LOCAL_TMHM_POCKET_INDEX_FINAL 3
+#define LOCAL_BERRIES_POCKET_INDEX_FINAL 4
+
+#define LOCAL_SAVE1_BAG_ITEMS_OFFSET 0x560
+#define LOCAL_SAVE1_BAG_BERRIES_OFFSET 0x5D8
+#define LOCAL_SAVE1_BAG_KEYITEMS_OFFSET 0x650
+#define LOCAL_SAVE1_BAG_POKEBALLS_OFFSET 0x690
+#define LOCAL_SAVE1_BAG_TMHM_OFFSET 0x790
+
+#define LOCAL_BAG_ITEMS_COUNT 30
+#define LOCAL_BAG_BERRIES_COUNT 30
+#define LOCAL_BAG_KEYITEMS_COUNT 16
+#define LOCAL_BAG_POKEBALLS_COUNT 64
+#define LOCAL_BAG_TMHM_COUNT 46
+
+#define LOCAL_SPECIAL_ITEM_NAME_ID 0xAF
+#define LOCAL_SPECIAL_BERRY_INFO_ID 0x2B
+
+extern const u8 gText_ItemBerryNameSuffix[];
+
+void ApplyNewEncryptionKeyToHword(u16 *hword, u32 newKey);
+const u8 *GetBerryInfo(u8 berryId);
+u8 *StringCopy(u8 *dst, const u8 *src);
+u8 *StringAppend(u8 *dst, const u8 *src);
+const u8 *ItemId_GetName(u16 itemId);
+
+void ApplyNewEncryptionKeyToBagItems(u32 newKey)
+{
+    u32 pocket;
+    u32 item;
+
+    for (pocket = 0; pocket < 5; pocket++)
+    {
+        for (item = 0; item < gBagPockets[pocket].capacity; item++)
+            ApplyNewEncryptionKeyToHword(&gBagPockets[pocket].itemSlots[item].quantity, newKey);
+    }
+}
+
+void ApplyNewEncryptionKeyToBagItems_(u32 newKey)
+{
+    ApplyNewEncryptionKeyToBagItems(newKey);
+}
+
+void SetBagItemsPointers(void)
+{
+    gBagPockets[LOCAL_ITEMS_POCKET_INDEX].itemSlots =
+        (struct ItemSlotCompat *)((u8 *)gSaveBlock1Ptr + LOCAL_SAVE1_BAG_ITEMS_OFFSET);
+    gBagPockets[LOCAL_ITEMS_POCKET_INDEX].capacity = LOCAL_BAG_ITEMS_COUNT;
+
+    gBagPockets[LOCAL_BERRIES_POCKET_INDEX_FINAL].itemSlots =
+        (struct ItemSlotCompat *)((u8 *)gSaveBlock1Ptr + LOCAL_SAVE1_BAG_BERRIES_OFFSET);
+    gBagPockets[LOCAL_BERRIES_POCKET_INDEX_FINAL].capacity = LOCAL_BAG_BERRIES_COUNT;
+
+    gBagPockets[LOCAL_KEYITEMS_POCKET_INDEX].itemSlots =
+        (struct ItemSlotCompat *)((u8 *)gSaveBlock1Ptr + LOCAL_SAVE1_BAG_KEYITEMS_OFFSET);
+    gBagPockets[LOCAL_KEYITEMS_POCKET_INDEX].capacity = LOCAL_BAG_KEYITEMS_COUNT;
+
+    gBagPockets[LOCAL_POKEBALLS_POCKET_INDEX].itemSlots =
+        (struct ItemSlotCompat *)((u8 *)gSaveBlock1Ptr + LOCAL_SAVE1_BAG_POKEBALLS_OFFSET);
+    gBagPockets[LOCAL_POKEBALLS_POCKET_INDEX].capacity = LOCAL_BAG_POKEBALLS_COUNT;
+
+    gBagPockets[LOCAL_TMHM_POCKET_INDEX_FINAL].itemSlots =
+        (struct ItemSlotCompat *)((u8 *)gSaveBlock1Ptr + LOCAL_SAVE1_BAG_TMHM_OFFSET);
+    gBagPockets[LOCAL_TMHM_POCKET_INDEX_FINAL].capacity = LOCAL_BAG_TMHM_COUNT;
+}
+
+void CopyItemName(u16 itemId, u8 *dst)
+{
+    if (itemId == LOCAL_SPECIAL_ITEM_NAME_ID)
+    {
+        StringCopy(dst, GetBerryInfo(LOCAL_SPECIAL_BERRY_INFO_ID));
+        StringAppend(dst, gText_ItemBerryNameSuffix);
+    }
+    else
+    {
+        StringCopy(dst, ItemId_GetName(itemId));
+    }
+}
+
+#endif
