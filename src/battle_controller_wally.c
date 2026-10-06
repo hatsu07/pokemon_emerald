@@ -164,8 +164,11 @@ typedef void (*WallyControllerFunc)(void);
 extern u8 gBattleBufferA[][LOCAL_BATTLE_BUFFER_STRIDE];
 extern u8 gActiveBattler;
 extern u8 gBattleOutcome;
+extern u32 gBattleControllerExecFlags;
+extern const u32 gBitTable[];
 extern u32 gBattleTypeFlags;
 extern WallyControllerFunc sRuntimeWork6[];
+extern const WallyControllerFunc sWallyBufferCommands[];
 extern u8 sRuntimeWork10[];
 extern u8 gBattlerSpriteIds[];
 extern u16 gBattlerPartyIndexes[];
@@ -293,6 +296,19 @@ void SetControllerToWally(void)
     gBattleStruct->wallyMovesState = 0;
     gBattleStruct->filler96 = 0;
     gBattleStruct->wallyMoveFrames = 0;
+}
+#endif
+
+#if !defined(WALLY_CONTROLLER_FUNCTION_MODE) || defined(WALLY_CONTROLLER_WALLY_BUFFER_RUN_COMMAND)
+void WallyBufferRunCommand(void)
+{
+    if (gBattleControllerExecFlags & gBitTable[gActiveBattler])
+    {
+        if (gBattleBufferA[gActiveBattler][0] <= 0x38)
+            sWallyBufferCommands[gBattleBufferA[gActiveBattler][0]]();
+        else
+            WallyBufferExecCompleted();
+    }
 }
 #endif
 

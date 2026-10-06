@@ -2,47 +2,7 @@
 .include "constants/constants.inc"
 
 .syntax unified
-	.section .text.wally_after_set_controller, "ax", %progbits
-	thumb_func_start WallyBufferRunCommand
-WallyBufferRunCommand:
-	push {lr}
-	ldr r2, _08168230
-	ldr r1, _08168234
-	ldr r0, _08168238
-	ldrb r3, [r0]
-	lsls r0, r3, #2
-	adds r0, r0, r1
-	ldr r1, [r2]
-	ldr r0, [r0]
-	ands r1, r0
-	cmp r1, #0
-	beq _08168248
-	ldr r0, _0816823C
-	lsls r1, r3, #9
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	cmp r0, #0x38
-	bhi _08168244
-	ldr r0, _08168240
-	ldrb r1, [r1]
-	lsls r1, r1, #2
-	adds r1, r1, r0
-	ldr r0, [r1]
-	bl _call_via_r0
-	b _08168248
-	.align 2, 0
-_08168230: .4byte gBattleControllerExecFlags
-_08168234: .4byte gBitTable
-_08168238: .4byte gActiveBattler
-_0816823C: .4byte gBattleBufferA
-_08168240: .4byte sWallyBufferCommands
-_08168244:
-	bl WallyBufferExecCompleted
-_08168248:
-	pop {r0}
-	bx r0
-	thumb_func_end WallyBufferRunCommand
-
+	.section .text.wally_after_buffer_run_command, "ax", %progbits
 	thumb_func_start WallyHandleActions
 WallyHandleActions:
 	push {r4, r5, lr}

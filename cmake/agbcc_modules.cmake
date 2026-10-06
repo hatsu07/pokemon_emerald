@@ -8060,6 +8060,15 @@ add_custom_target(battle_controller_wally_set_controller_to_wally_candidate
     DEPENDS "${WALLY_CONTROLLER_SET_CONTROLLER_TO_WALLY_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_SET_CONTROLLER_TO_WALLY_C_OBJECT}")
 
+add_agbcc_module(WALLY_CONTROLLER_WALLY_BUFFER_RUN_COMMAND battle_controller_wally_buffer_run_command NO_APPEND
+    SOURCE battle_controller_wally
+    SYMBOL_SIZES
+        "WallyBufferRunCommand=80"
+    DEFINES WALLY_CONTROLLER_FUNCTION_MODE WALLY_CONTROLLER_WALLY_BUFFER_RUN_COMMAND)
+add_custom_target(battle_controller_wally_buffer_run_command_candidate
+    DEPENDS "${WALLY_CONTROLLER_WALLY_BUFFER_RUN_COMMAND_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_WALLY_BUFFER_RUN_COMMAND_C_OBJECT}")
+
 add_agbcc_module(WALLY_CONTROLLER_SUFFIX battle_controller_wally_suffix NO_APPEND
     SOURCE battle_controller_wally
     SYMBOL_SIZES
