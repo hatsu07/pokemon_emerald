@@ -1,6 +1,26 @@
 #ifndef GUARD_BATTLE_CONTROLLER_WALLY_H
 #define GUARD_BATTLE_CONTROLLER_WALLY_H
 
+void WallyHandleYesNoBox(void);
+void WallyHandleChooseMove(void);
+void WallyHandleChooseItem(void);
+void WallyHandleChoosePokemon(void);
+void WallyHandleCmd23(void);
+void WallyHandleHealthBarUpdate(void);
+void WallyHandleExpUpdate(void);
+void WallyHandleStatusIconUpdate(void);
+void WallyHandleStatusAnimation(void);
+void WallyHandleStatusXor(void);
+void WallyHandleDataTransfer(void);
+void WallyHandleDMA3Transfer(void);
+void WallyHandlePlayBGM(void);
+void WallyHandleCmd32(void);
+void WallyHandleTwoReturnValues(void);
+void BattleControllerWally_WallyHandleChosenMonReturnValue(void);
+void WallyHandleOneReturnValue(void);
+void WallyHandleOneReturnValue_Duplicate(void);
+void WallyHandleClearUnusedControllerStateValue(void);
+void WallyHandleSetUnusedControllerStateValue(void);
 void WallyHandleClearUnusedControllerStateFlag(void);
 void WallyHandleToggleUnusedControllerStateFlag(void);
 void WallyHandleHitAnimation(void);

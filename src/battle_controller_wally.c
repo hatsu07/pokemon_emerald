@@ -12,6 +12,13 @@
 #define LOCAL_OBJ_PLTT_BASE 0x100
 #define LOCAL_PLTT_SIZE_4BPP 0x20
 #define LOCAL_POKEBALL_PLAYER_SENDOUT 0xFF
+#define LOCAL_MON_DATA_HP 0x39
+#define LOCAL_MON_DATA_MAX_HP 0x3A
+#define LOCAL_INSTANT_HP_BAR_DROP 0x7FFF
+#define LOCAL_SE_SELECT 5
+#define LOCAL_B_COMM_TO_ENGINE 1
+#define LOCAL_B_ACTION_EXEC_SCRIPT 10
+#define LOCAL_DISPLAY_HEIGHT_X2 320
 
 struct Sprite;
 typedef void (*SpriteCallback)(struct Sprite *);
@@ -80,6 +87,15 @@ struct WallyBattleSpriteDataCompat
     void *battleBars;
 };
 
+struct WallyBattleStructCompat
+{
+    u8 filler0[0x95];
+    u8 wallyMovesState;
+    u8 filler96;
+    u8 wallyMoveFrames;
+};
+
+
 typedef char WallySpriteSizeMustBe0x44[
     (sizeof(struct Sprite) == 0x44) ? 1 : -1];
 typedef char WallySpriteCallbackOffsetMustBe0x1C[
@@ -100,6 +116,10 @@ typedef char WallyBattleAnimationIntroFlagsByteProof[
     ((u32)&((struct WallyBattleAnimationInfoCompat *)0)->afterIntroFlagsProof == 10) ? 1 : -1];
 typedef char WallyCompressedSpritePaletteSizeMustBe8[
     (sizeof(struct WallyCompressedSpritePaletteCompat) == 8) ? 1 : -1];
+typedef char WallyBattleStructMovesStateOffsetMustBe0x95[
+    ((u32)&((struct WallyBattleStructCompat *)0)->wallyMovesState == 0x95) ? 1 : -1];
+typedef char WallyBattleStructMoveFramesOffsetMustBe0x97[
+    ((u32)&((struct WallyBattleStructCompat *)0)->wallyMoveFrames == 0x97) ? 1 : -1];
 
 typedef void (*WallyControllerFunc)(void);
 
@@ -120,6 +140,11 @@ extern const struct WallyCompressedSpritePaletteCompat gTrainerBackPicPaletteTab
 extern struct WallyBattleSpriteDataCompat *gBattleSpritesDataPtr;
 extern u16 gIntroSlideFlags;
 extern bool8 gDoingBattleAnim;
+extern struct WallyBattleStructCompat *gBattleStruct;
+extern u16 gBattle_BG0_X;
+extern u16 gBattle_BG0_Y;
+extern u8 gBattlerInMenuId;
+extern u8 sRuntimeWork7[];
 
 void WallyBufferExecCompleted(void);
 void WallyCompleteOnFinishedBattleAnimation(void);
@@ -164,6 +189,183 @@ void PlayCry1(u16 species, u8 mode);
 void HandleIntroSlide(u8 terrain);
 void DoHitAnimHealthboxEffect(u8 battler);
 void WallyHandleGetRawMonData(void);
+void InitMoveSelectionsVarsAndStrings(void);
+bool8 IsDma3ManagerBusyWithBgCopy(void);
+void BtlController_EmitTwoReturnValues(u8 bufferId, u8 arg1, u16 arg2);
+void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targetY, u16 color);
+void OpenBagAfterPaletteFade(void);
+void LoadBattleBarGfx(u8 unused);
+void SetBattleBarStruct(u8 battler, u8 healthboxSpriteId, s32 maxVal, s32 oldVal, s32 receivedValue);
+void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent);
+void WallyCompleteOnHealthbarDone(void);
+
+void WallyHandleYesNoBox(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleChooseMove(void)
+{
+    switch (gBattleStruct->wallyMovesState)
+    {
+    case 0:
+        InitMoveSelectionsVarsAndStrings();
+        gBattleStruct->wallyMovesState++;
+        gBattleStruct->wallyMoveFrames = 80;
+        break;
+    case 1:
+        if (!IsDma3ManagerBusyWithBgCopy())
+        {
+            gBattle_BG0_X = 0;
+            gBattle_BG0_Y = LOCAL_DISPLAY_HEIGHT_X2;
+            gBattleStruct->wallyMovesState++;
+        }
+        break;
+    case 2:
+        if (--gBattleStruct->wallyMoveFrames == 0)
+        {
+            PlaySE(LOCAL_SE_SELECT);
+            BtlController_EmitTwoReturnValues(
+                LOCAL_B_COMM_TO_ENGINE,
+                LOCAL_B_ACTION_EXEC_SCRIPT,
+                0x100);
+            WallyBufferExecCompleted();
+        }
+        break;
+    }
+}
+
+void WallyHandleChooseItem(void)
+{
+    BeginNormalPaletteFade((u32)-1, 0, 0, 16, 0);
+    sRuntimeWork6[gActiveBattler] = OpenBagAfterPaletteFade;
+    gBattlerInMenuId = gActiveBattler;
+}
+
+void WallyHandleChoosePokemon(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleCmd23(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleHealthBarUpdate(void)
+{
+    s16 hpVal;
+
+    LoadBattleBarGfx(0);
+    hpVal = gBattleBufferA[gActiveBattler][2]
+          | (gBattleBufferA[gActiveBattler][3] << 8);
+
+    if (hpVal != LOCAL_INSTANT_HP_BAR_DROP)
+    {
+        u32 maxHP = GetMonData(
+            &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]],
+            LOCAL_MON_DATA_MAX_HP);
+        u32 curHP = GetMonData(
+            &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]],
+            LOCAL_MON_DATA_HP);
+
+        SetBattleBarStruct(
+            gActiveBattler,
+            sRuntimeWork7[gActiveBattler],
+            maxHP,
+            curHP,
+            hpVal);
+    }
+    else
+    {
+        u32 maxHP = GetMonData(
+            &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]],
+            LOCAL_MON_DATA_MAX_HP);
+
+        SetBattleBarStruct(
+            gActiveBattler,
+            sRuntimeWork7[gActiveBattler],
+            maxHP,
+            0,
+            hpVal);
+        UpdateHpTextInHealthbox(
+            sRuntimeWork7[gActiveBattler],
+            0,
+            0);
+    }
+
+    sRuntimeWork6[gActiveBattler] = WallyCompleteOnHealthbarDone;
+}
+
+void WallyHandleExpUpdate(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleStatusIconUpdate(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleStatusAnimation(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleStatusXor(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleDataTransfer(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleDMA3Transfer(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandlePlayBGM(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleCmd32(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleTwoReturnValues(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void BattleControllerWally_WallyHandleChosenMonReturnValue(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleOneReturnValue(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleOneReturnValue_Duplicate(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleClearUnusedControllerStateValue(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleSetUnusedControllerStateValue(void)
+{
+    WallyBufferExecCompleted();
+}
 
 void WallyHandleClearUnusedControllerStateFlag(void)
 {
