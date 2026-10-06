@@ -8040,3 +8040,15 @@ add_agbcc_module(ITEM_SUFFIX_PREFIX item_suffix_prefix NO_APPEND
         "SetBagItemsPointers=84"
         "CopyItemName=60")
 list(APPEND ALL_OBJECTS "${ITEM_SUFFIX_PREFIX_C_OBJECT}")
+
+# BEGIN MATCHING AGBCC BATTLE CONTROLLER SAFARI SUFFIX
+add_agbcc_module(SAFARI_CONTROLLER_SUFFIX battle_controller_safari_suffix NO_APPEND
+    SOURCE battle_controller_safari
+    SYMBOL_SIZES
+        "SafariHandleBattleAnimation=92"
+        "SafariHandleLinkStandbyMsg=12"
+        "SafariHandleResetActionMoveSelection=12"
+        "SafariHandleEndLinkBattle=92"
+        "SafariCmdEnd=4")
+list(APPEND ALL_OBJECTS "${SAFARI_CONTROLLER_SUFFIX_C_OBJECT}")
+# END MATCHING AGBCC BATTLE CONTROLLER SAFARI SUFFIX
