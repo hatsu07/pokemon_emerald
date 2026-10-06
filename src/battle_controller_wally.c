@@ -119,6 +119,7 @@ extern struct SpriteTemplate gMultiuseSpriteTemplate;
 extern const struct WallyCompressedSpritePaletteCompat gTrainerBackPicPaletteTable[];
 extern struct WallyBattleSpriteDataCompat *gBattleSpritesDataPtr;
 extern u16 gIntroSlideFlags;
+extern bool8 gDoingBattleAnim;
 
 void WallyBufferExecCompleted(void);
 void WallyCompleteOnFinishedBattleAnimation(void);
@@ -161,6 +162,38 @@ void PlayBGM(u16 songNum);
 void PlayFanfare(u16 songNum);
 void PlayCry1(u16 species, u8 mode);
 void HandleIntroSlide(u8 terrain);
+void DoHitAnimHealthboxEffect(u8 battler);
+void WallyHandleGetRawMonData(void);
+
+void WallyHandleClearUnusedControllerStateFlag(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleToggleUnusedControllerStateFlag(void)
+{
+    WallyBufferExecCompleted();
+}
+
+void WallyHandleHitAnimation(void)
+{
+    if (gSprites[gBattlerSpriteIds[gActiveBattler]].invisible == 1)
+    {
+        WallyBufferExecCompleted();
+    }
+    else
+    {
+        gDoingBattleAnim = 1;
+        gSprites[gBattlerSpriteIds[gActiveBattler]].data[1] = 0;
+        DoHitAnimHealthboxEffect(gActiveBattler);
+        sRuntimeWork6[gActiveBattler] = WallyHandleGetRawMonData;
+    }
+}
+
+void WallyHandleCmd42(void)
+{
+    WallyBufferExecCompleted();
+}
 
 void WallyHandlePlaySE(void)
 {

@@ -1,6 +1,10 @@
 #ifndef GUARD_BATTLE_CONTROLLER_WALLY_H
 #define GUARD_BATTLE_CONTROLLER_WALLY_H
 
+void WallyHandleClearUnusedControllerStateFlag(void);
+void WallyHandleToggleUnusedControllerStateFlag(void);
+void WallyHandleHitAnimation(void);
+void WallyHandleCmd42(void);
 void WallyHandlePlaySE(void);
 void WallyHandlePlayFanfareOrBGM(void);
 void WallyHandleFaintingCry(void);
