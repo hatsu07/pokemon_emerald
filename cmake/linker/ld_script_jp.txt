@@ -203,7 +203,7 @@ SECTIONS {
         asm/ghost.o(.text);
         asm/dragon.o(.text);
         asm/dark.o(.text);
-        asm/ground.o(.text);
+        c/ground.o(.text);
         asm/normal.o(.text);
         asm/battle_anim_utility_funcs.o(.text);
         asm/battle_intro.o(.text);

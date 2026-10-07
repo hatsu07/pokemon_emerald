@@ -8235,3 +8235,12 @@ add_agbcc_module(FIGHT fight
         AnimDizzyPunchDuck=144
         AnimArmThrustHit_Step=36
 )
+
+# Ground battle animation matching-C owner.
+add_agbcc_module(GROUND ground
+    SYMBOL_SIZES
+        AnimFissureDirtPlumeParticleStep=28
+        AnimMudSportDirtRising=60
+        AnimMudSportDirtFalling=112
+        AnimBonemerangProjectileEnd=28
+)
