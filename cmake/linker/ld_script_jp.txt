@@ -302,7 +302,7 @@ SECTIONS {
         asm/battle_factory_screen.o(.text);
         asm/apprentice.o(.text);
         asm/frontier_util.o(.text);
-        asm/battle_arena.o(.text);
+        c/battle_arena.o(.text);
         asm/battle_factory.o(.text);
         asm/battle_pike.o(.text);
         asm/mossdeep_gym.o(.text);

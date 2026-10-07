@@ -8220,3 +8220,10 @@ add_agbcc_module(ROCK rock
         AnimTask_Rollout_Step=368
         AnimRockTomb_Step=80
 )
+
+# Battle Arena matching-C owner.
+add_agbcc_module(BATTLE_ARENA battle_arena
+    SYMBOL_SIZES
+        BattleArena_DeductMindPoints=136
+        RemoveArenaRefereeTextBox=308
+)
