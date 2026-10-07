@@ -2913,6 +2913,12 @@ add_agbcc_module(DIPLOMA_INIT_CLEAR_SAVE_DATA_SCREEN_WINDOWS diploma_init_clear_
 # END MATCHING AGBCC DIPLOMA REMAINING TWO C BATCH2198
 
 # Mystery Gift server prefix matching-C owner.
+# Mystery Gift card/news view matching-C owner.
+add_agbcc_module(MYSTERY_GIFT_VIEW mystery_gift_view
+    SYMBOL_SIZES
+        BufferCardText=692
+)
+
 add_agbcc_module(MYSTERY_GIFT_SERVER_ALL mystery_gift_server_prefix
     SOURCE mystery_gift_server
     SYMBOL_SIZES
