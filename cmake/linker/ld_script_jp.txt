@@ -48,7 +48,7 @@ SECTIONS {
         asm/battle_controllers.o(.text);
         asm/decompress.o(.text);
         asm/digit_obj_util.o(.text);
-        asm/battle_bg.o(.text);
+        c/battle_bg.o(.text);
         asm/battle_main.o(.text);
         asm/battle_util.o(.text);
         asm/battle_script_commands.o(.text);
