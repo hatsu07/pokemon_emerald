@@ -219,7 +219,7 @@ SECTIONS {
         asm/contest_painting_effects.o(.text);
         asm/decoration.o(.text);
         asm/slot_machine.o(.text);
-        asm/contest_painting.o(.text);
+        c/contest_painting.o(.text);
         asm/battle_ai_script_commands.o(.text);
         asm/trader.o(.text);
         asm/starter_choose.o(.text);

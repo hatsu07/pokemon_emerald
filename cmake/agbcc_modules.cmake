@@ -8210,3 +8210,6 @@ list(APPEND ALL_OBJECTS "${SAFARI_CONTROLLER_SUFFIX_C_OBJECT}")
 
 # Battle background matching-C owner.
 add_agbcc_module(BATTLE_BG battle_bg)
+
+# Contest painting matching-C owner.
+add_agbcc_module(CONTEST_PAINTING contest_painting)
