@@ -8087,6 +8087,22 @@ add_custom_target(battle_controller_wally_handle_chosen_mon_return_value_candida
     DEPENDS "${WALLY_CONTROLLER_WALLY_HANDLE_CHOSEN_MON_RETURN_VALUE_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_WALLY_HANDLE_CHOSEN_MON_RETURN_VALUE_C_OBJECT}")
 
+add_agbcc_module(WALLY_CONTROLLER_REMAINING_ACTIONS battle_controller_wally_remaining_actions NO_APPEND
+    SOURCE battle_controller_wally
+    SYMBOL_SIZES
+        "WallyHandleActions=296"
+
+    DEFINES WALLY_CONTROLLER_FUNCTION_MODE WALLY_CONTROLLER_REMAINING_ACTIONS)
+list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_REMAINING_ACTIONS_C_OBJECT}")
+
+add_agbcc_module(WALLY_CONTROLLER_REMAINING_CORE battle_controller_wally_remaining_core NO_APPEND
+    SOURCE battle_controller_wally
+    SYMBOL_SIZES
+        "WallyHandleGetMonData=116"
+
+    DEFINES WALLY_CONTROLLER_FUNCTION_MODE WALLY_CONTROLLER_REMAINING_CORE)
+list(APPEND ALL_OBJECTS "${WALLY_CONTROLLER_REMAINING_CORE_C_OBJECT}")
+
 add_agbcc_module(WALLY_CONTROLLER_SUFFIX battle_controller_wally_suffix NO_APPEND
     SOURCE battle_controller_wally
     SYMBOL_SIZES

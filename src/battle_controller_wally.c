@@ -1782,3 +1782,341 @@ void SpriteCB_Null7(void)
 {
 }
 #endif
+
+/* BEGIN BATCH4931 REMAINING WALLY CONTROLLER */
+#ifndef WALLY_CONTROLLER_REMAINING_ACTIONS
+#define WALLY_CONTROLLER_REMAINING_ACTIONS 1001
+#endif
+#ifndef WALLY_CONTROLLER_REMAINING_CORE
+#define WALLY_CONTROLLER_REMAINING_CORE 1002
+#endif
+
+struct WallyMainCallbacksCompat
+{
+    void (*callback1)(void);
+    void (*callback2)(void);
+};
+
+/*
+ * Matching-only view of BattleHealthboxInfo.
+ * Keep this separate from the existing WallyBattleHealthboxInfoCompat so
+ * previously converted Wally code keeps using its established compat fields.
+ */
+struct WallyShinyHealthboxInfoCompat
+{
+    u8 partyStatusSummaryShown:1;
+    u8 healthboxIsBouncing:1;
+    u8 battlerIsBouncing:1;
+    u8 ballAnimActive:1;
+    u8 statusAnimActive:1;
+    u8 animFromTableActive:1;
+    u8 specialAnimActive:1;
+    u8 triedShinyMonAnim:1;
+    u8 finishedShinyMonAnim:1;
+    u8 opponentDrawPartyStatusSummaryDelay:4;
+    u8 bgmRestored:1;
+    u8 waitForCry:1;
+    u8 healthboxSlideInStarted:1;
+    u8 healthboxBounceSpriteId;
+    u8 battlerBounceSpriteId;
+    u8 animationState;
+    u8 partyStatusDelayTimer;
+    u8 matrixNum;
+    u8 shadowSpriteId;
+    u8 soundTimer;
+    u8 introEndDelay;
+    u8 field_A;
+    u8 field_B;
+};
+
+typedef char WallyShinyHealthboxInfoCompatSizeMustBe12[
+    sizeof(struct WallyShinyHealthboxInfoCompat) == 12 ? 1 : -1];
+
+#define WALLY_SHINY_HEALTHBOX_INFO \
+    ((struct WallyShinyHealthboxInfoCompat *)gBattleSpritesDataPtr->healthBoxesData)
+
+extern struct WallyMainCallbacksCompat sWallyMainCallbacks asm("gMain");
+extern u8 sWallyPaletteFadeRaw[] asm("gPaletteFade");
+extern u16 gSpecialVar_ItemId;
+
+void BattleMainCB2(void);
+void nullsub_35(void);
+void FreeAllWindowBuffers(void);
+void DoWallyTutorialBagMenu(void);
+void SetCB2ToReshowScreenAfterMenu(u8 arg0, u8 arg1);
+void TryShinyAnimation(u8 battler, struct PokemonCompat *mon);
+void FreeSpriteTilesByTag(u16 tag);
+void FreeSpritePaletteByTag(u16 tag);
+void Task_PlayerController_RestoreBgmAfterCry(u8 taskId);
+s16 MoveBattleBar(u8 battler, u8 healthboxSpriteId, u8 whichBar, u8 arg3);
+u8 GetMultiplayerId(void);
+void PrepareBufferDataTransferLink(u8 bufferId, u16 size, const void *data);
+
+/* Cross-mode declarations required because the remaining Wally code is built
+ * as independent matching objects from this same translation unit. */
+void WallyHandleCmd39(void);
+void WallyIntro_WaitForShinyAnimAndHealthbox(void);
+void BtlController_EmitOneReturnValue(u8 bufferId, u16 ret);
+bool8 IsDoubleBattle(void);
+void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct PokemonCompat *mon, u8 elementId);
+void StartHealthboxSlideIn(u8 battler);
+void SetHealthboxSpriteVisible(u8 healthboxSpriteId);
+u32 CopyWallyMonData(u8 monId, u8 *dst);
+
+#if WALLY_CONTROLLER_FUNCTION_MODE == WALLY_CONTROLLER_REMAINING_ACTIONS
+void WallyHandleActions(void)
+{
+    switch (gBattleStruct->wallyActionsState)
+    {
+    case 0:
+        gBattleStruct->filler96 = 0x40;
+        gBattleStruct->wallyActionsState++;
+    case 1:
+        if (--gBattleStruct->filler96 == 0)
+        {
+            PlaySE(5);
+            BtlController_EmitTwoReturnValues(1, 0, 0);
+            WallyBufferExecCompleted();
+            gBattleStruct->wallyActionsState++;
+            gBattleStruct->wallyMovesState = 0;
+            gBattleStruct->filler96 = 0x40;
+        }
+        break;
+    case 2:
+        if (--gBattleStruct->filler96 == 0)
+        {
+            PlaySE(5);
+            BtlController_EmitTwoReturnValues(1, 0, 0);
+            WallyBufferExecCompleted();
+            gBattleStruct->wallyActionsState++;
+            gBattleStruct->wallyMovesState = 0;
+            gBattleStruct->filler96 = 0x40;
+        }
+        break;
+    case 3:
+        if (--gBattleStruct->filler96 == 0)
+        {
+            BtlController_EmitTwoReturnValues(1, 9, 0);
+            WallyBufferExecCompleted();
+            gBattleStruct->wallyActionsState++;
+            gBattleStruct->wallyMovesState = 0;
+            gBattleStruct->filler96 = 0x40;
+        }
+        break;
+    case 4:
+        if (--gBattleStruct->filler96 == 0)
+        {
+            PlaySE(5);
+            ActionSelectionDestroyCursorAt(0);
+            SetCB2ToReshowScreenAfterMenu(1, 0);
+            gBattleStruct->filler96 = 0x40;
+            gBattleStruct->wallyActionsState++;
+        }
+        break;
+    case 5:
+        if (--gBattleStruct->filler96 == 0)
+        {
+            PlaySE(5);
+            BtlController_EmitTwoReturnValues(1, 1, 0);
+            WallyBufferExecCompleted();
+        }
+        break;
+    }
+}
+#endif
+
+#if WALLY_CONTROLLER_FUNCTION_MODE == WALLY_CONTROLLER_REMAINING_CORE
+void CompleteOnFinishedAnimation(void)
+{
+    if (!gDoingBattleAnim)
+        WallyBufferExecCompleted();
+}
+
+void OpenBagAfterPaletteFade(void)
+{
+    if (!(sWallyPaletteFadeRaw[7] & 0x80))
+    {
+        sRuntimeWork6[gActiveBattler] = WallyHandleCmd39;
+        nullsub_35();
+        FreeAllWindowBuffers();
+        DoWallyTutorialBagMenu();
+    }
+}
+
+void WallyHandleCmd39(void)
+{
+    if (sWallyMainCallbacks.callback2 == BattleMainCB2
+     && !(sWallyPaletteFadeRaw[7] & 0x80))
+    {
+        BtlController_EmitOneReturnValue(1, gSpecialVar_ItemId);
+        WallyBufferExecCompleted();
+    }
+}
+
+void WallyIntro_TryShinyAnimShowHealthbox(void)
+{
+    if (!(((u8 *)&gBattleSpritesDataPtr->healthBoxesData[gActiveBattler])[0] & 0x88))
+        TryShinyAnimation(
+            gActiveBattler,
+            &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]]);
+
+    if (!(((u8 *)&gBattleSpritesDataPtr->healthBoxesData[gActiveBattler ^ 2])[0] & 0x88))
+        TryShinyAnimation(
+            gActiveBattler ^ 2,
+            &gPlayerParty[gBattlerPartyIndexes[gActiveBattler ^ 2]]);
+
+    if (!(((u8 *)&gBattleSpritesDataPtr->healthBoxesData[gActiveBattler])[0] & 8)
+     && !(((u8 *)&gBattleSpritesDataPtr->healthBoxesData[gActiveBattler ^ 2])[0] & 8)
+     && gSprites[sRuntimeWork10[gActiveBattler]].callback == gPriorityABattleAnimSpriteCallbackDummy
+     && gSprites[gBattlerSpriteIds[gActiveBattler]].callback == gPriorityABattleAnimSpriteCallbackDummy)
+    {
+        if (IsDoubleBattle() && !(gBattleTypeFlags & 0x40))
+        {
+            DestroySprite(&gSprites[sRuntimeWork10[gActiveBattler ^ 2]]);
+            UpdateHealthboxAttribute(
+                sRuntimeWork7[gActiveBattler ^ 2],
+                &gPlayerParty[gBattlerPartyIndexes[gActiveBattler ^ 2]],
+                0);
+            StartHealthboxSlideIn(gActiveBattler ^ 2);
+            SetHealthboxSpriteVisible(sRuntimeWork7[gActiveBattler ^ 2]);
+        }
+
+        DestroySprite(&gSprites[sRuntimeWork10[gActiveBattler]]);
+        UpdateHealthboxAttribute(
+            sRuntimeWork7[gActiveBattler],
+            &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]],
+            0);
+        StartHealthboxSlideIn(gActiveBattler);
+        SetHealthboxSpriteVisible(sRuntimeWork7[gActiveBattler]);
+
+        gBattleSpritesDataPtr->animationData->introAnimActive = 0;
+        sRuntimeWork6[gActiveBattler] = WallyIntro_WaitForShinyAnimAndHealthbox;
+    }
+}
+
+void WallyIntro_WaitForShinyAnimAndHealthbox(void)
+{
+    u32 healthboxAnimDone = FALSE;
+
+    if (gSprites[sRuntimeWork7[gActiveBattler]].callback == gPriorityABattleAnimSpriteCallbackDummy)
+        healthboxAnimDone = TRUE;
+
+    if (healthboxAnimDone
+     && WALLY_SHINY_HEALTHBOX_INFO[gActiveBattler].finishedShinyMonAnim
+     && WALLY_SHINY_HEALTHBOX_INFO[gActiveBattler ^ 2].finishedShinyMonAnim)
+    {
+        WALLY_SHINY_HEALTHBOX_INFO[gActiveBattler].triedShinyMonAnim = FALSE;
+        WALLY_SHINY_HEALTHBOX_INFO[gActiveBattler].finishedShinyMonAnim = FALSE;
+
+        WALLY_SHINY_HEALTHBOX_INFO[gActiveBattler ^ 2].triedShinyMonAnim = FALSE;
+        WALLY_SHINY_HEALTHBOX_INFO[gActiveBattler ^ 2].finishedShinyMonAnim = FALSE;
+
+        FreeSpriteTilesByTag(0x27F9);
+        FreeSpritePaletteByTag(0x27F9);
+        CreateTask(Task_PlayerController_RestoreBgmAfterCry, 10);
+        HandleLowHpMusicChange(
+            &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]],
+            gActiveBattler);
+        WallyBufferExecCompleted();
+    }
+}
+
+void WallyCompleteOnHealthbarDone(void)
+{
+    s16 hpValue = MoveBattleBar(gActiveBattler, sRuntimeWork7[gActiveBattler], 0, 0);
+    SetHealthboxSpriteVisible(sRuntimeWork7[gActiveBattler]);
+    if (hpValue != -1)
+        UpdateHpTextInHealthbox(sRuntimeWork7[gActiveBattler], hpValue, 0);
+    else
+    {
+        HandleLowHpMusicChange(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], gActiveBattler);
+        WallyBufferExecCompleted();
+    }
+}
+
+void WallyHandleGetRawMonData(void)
+{
+    u8 spriteId = gBattlerSpriteIds[gActiveBattler];
+
+    if (gSprites[spriteId].data[1] == 32)
+    {
+        gSprites[spriteId].data[1] = 0;
+        gSprites[spriteId].invisible = FALSE;
+        gDoingBattleAnim = FALSE;
+        WallyBufferExecCompleted();
+    }
+    else
+    {
+        if ((gSprites[spriteId].data[1] % 4) == 0)
+            gSprites[spriteId].invisible ^= 1;
+        gSprites[spriteId].data[1]++;
+    }
+}
+
+void WallyFreeMonSpriteAfterSwitchOutAnim(void)
+{
+    if (!gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].specialAnimActive)
+    {
+        FreeSpriteOamMatrix(&gSprites[gBattlerSpriteIds[gActiveBattler]]);
+        DestroySprite(&gSprites[gBattlerSpriteIds[gActiveBattler]]);
+        SetHealthboxSpriteInvisible(sRuntimeWork7[gActiveBattler]);
+        WallyBufferExecCompleted();
+    }
+}
+
+void WallyCompleteOnBattlerSpriteCallbackDummy(void)
+{
+    if (gSprites[gBattlerSpriteIds[gActiveBattler]].callback == gPriorityABattleAnimSpriteCallbackDummy)
+        WallyBufferExecCompleted();
+}
+
+void WallyCompleteOnFinishedBattleAnimation(void)
+{
+    if (!WALLY_SHINY_HEALTHBOX_INFO[gActiveBattler].animFromTableActive)
+        WallyBufferExecCompleted();
+}
+
+void WallyBufferExecCompleted(void)
+{
+    u8 multiplayerId;
+    sRuntimeWork6[gActiveBattler] = WallyBufferRunCommand;
+    if (gBattleTypeFlags & 2)
+    {
+        multiplayerId = GetMultiplayerId();
+        PrepareBufferDataTransferLink(2, 4, &multiplayerId);
+        gBattleBufferA[gActiveBattler][0] = 0x38;
+    }
+    else
+        gBattleControllerExecFlags &= ~gBitTable[gActiveBattler];
+}
+
+void WallyCompleteOnFinishedStatusAnimation(void)
+{
+    if (!WALLY_SHINY_HEALTHBOX_INFO[gActiveBattler].statusAnimActive)
+        WallyBufferExecCompleted();
+}
+
+void WallyHandleGetMonData(void)
+{
+    u8 monData[0x100];
+    u32 size = 0;
+    u8 monToCheck;
+    s32 i;
+
+    if (gBattleBufferA[gActiveBattler][2] == 0)
+        size += CopyWallyMonData(gBattlerPartyIndexes[gActiveBattler], monData);
+    else
+    {
+        monToCheck = gBattleBufferA[gActiveBattler][2];
+        for (i = 0; i < 6; i++)
+        {
+            if (monToCheck & 1)
+                size += CopyWallyMonData(i, monData + size);
+            monToCheck >>= 1;
+        }
+    }
+    BtlController_EmitDataTransfer(1, size, monData);
+    WallyBufferExecCompleted();
+}
+#endif
+/* END BATCH4931 REMAINING WALLY CONTROLLER */
