@@ -5970,6 +5970,20 @@ add_agbcc_module(STARTER_CHOOSE_C_OWNER starter_choose
 )
 # END STARTER_CHOOSE_C_OWNER
 
+# BEGIN MATCHING AGBCC CONTEST SCRIPT POKEMON UTIL BATCH5067
+add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "BufferContestTrainerAndMonNames=20"
+        "GiveMonArtistRibbon=168"
+        "Task_ShowContestEntryMonPic=184"
+        "Task_LinkContestWaitForConnection=84"
+        "IsContestWithRSPlayer=32"
+        "IsWirelessContest=32"
+        "ScriptGiveMon=132"
+        "CheckPartyMonHasHeldItem=80")
+# END MATCHING AGBCC CONTEST SCRIPT POKEMON UTIL BATCH5067
+
 # BEGIN CONTEST_LINK_C_OWNER
 add_agbcc_module(CONTEST_LINK_C_OWNER contest_link)
 # END CONTEST_LINK_C_OWNER

@@ -139,7 +139,7 @@ SECTIONS {
         asm/secret_base.o(.text);
         asm/tv.o(.text);
         asm/contest_util.o(.text);
-        asm/contest_script_pokemon_util.o(.text);
+        c/contest_script_pokemon_util.o(.text);
         asm/field_poison.o(.text);
         c/fldeff_misc_computer_screen_open_effect.o(.text);
         c/fldeff_misc_computer_screen_close_effect.o(.text);

@@ -1,0 +1,934 @@
+#include "core/global.h"
+#include "contest_util.h"
+#include "graphics/sprite.h"
+
+typedef void (*SpriteCallback)(struct Sprite *);
+#include "graphics/sprite_full_compat.h"
+#include "pokemon/pokemon_compat.h"
+
+#define CpuFill32(value, dest, size) \
+{ \
+    vu32 tmp = (vu32)(value); \
+    CpuSet((void *)&tmp, dest, 0x05000000 | ((size) / 4 & 0x1FFFFF)); \
+}
+
+#define CONTESTANT_COUNT 4
+#define PARTY_SIZE 6
+#define MAX_FRONTIER_PARTY_SIZE 4
+#define TASK_NONE 0xFF
+
+#define LINK_CONTEST_FLAG_IS_LINK       1
+#define LINK_CONTEST_FLAG_IS_WIRELESS   2
+#define LINK_CONTEST_FLAG_HAS_RS_PLAYER 4
+
+#define CONTEST_RANK_MASTER 3
+#define CONTEST_SAVE_FOR_MUSEUM ((u8)0xFF)
+#define NUM_CUTIES_RIBBONS 4
+
+#define VERSION_RUBY 1
+#define VERSION_SAPPHIRE 2
+#define MALE 0
+
+#define OBJ_EVENT_GFX_LINK_RS_BRENDAN 235
+#define OBJ_EVENT_GFX_LINK_RS_MAY 236
+
+#define VAR_OBJ_GFX_ID_0 0x4010
+#define VAR_FRONTIER_FACILITY 0x40CF
+#define FACILITY_MULTI_OR_EREADER 9
+
+#define ITEM_ENIGMA_BERRY 0xAF
+#define SPECIES_NONE 0
+#define SPECIES_EGG 412
+
+#define USE_RANDOM_IVS 32
+#define OT_ID_PLAYER_ID 0
+
+#define MON_GIVEN_TO_PARTY 0
+#define MON_GIVEN_TO_PC 1
+
+#define PLAYER_HAS_TWO_USABLE_MONS 0
+#define PLAYER_HAS_ONE_MON 1
+#define PLAYER_HAS_ONE_USABLE_MON 2
+
+#define FLAG_SET_SEEN 2
+#define FLAG_SET_CAUGHT 3
+
+#define MON_DATA_SPECIES 11
+#define MON_DATA_HELD_ITEM 12
+#define MON_DATA_MOVE1 13
+#define MON_DATA_PP1 17
+#define MON_DATA_PP_BONUSES 21
+#define MON_DATA_IS_EGG 45
+#define MON_DATA_STATUS 55
+#define MON_DATA_HP 57
+#define MON_DATA_MAX_HP 58
+#define MON_DATA_SPECIES_OR_EGG 65
+#define MON_DATA_ARTIST_RIBBON 70
+
+#define B_POSITION_OPPONENT_LEFT 1
+
+struct ContestPokemonCompat
+{
+    u16 species;
+    u8 nickname[11];
+    u8 trainerName[8];
+    u8 trainerGfxId;
+    u8 filler16[0x16];
+    u8 highestRank;
+    u8 gameCleared;
+    u8 filler2E[10];
+    u32 personality;
+    u32 otId;
+};
+
+struct ContestWinnerCompat
+{
+    u32 personality;
+    u32 trainerId;
+    u16 species;
+    u8 filler0A[0x16];
+};
+
+struct SaveBlock1ContestScriptCompat
+{
+    u8 filler00[4];
+    u8 locationMapGroup;
+    u8 locationMapNum;
+    u8 filler06[0x139C - 6];
+    u16 vars[0x100];
+    u8 filler159C[0x2E90 - 0x159C];
+    struct ContestWinnerCompat contestWinners[13];
+};
+
+typedef void (*TaskFuncCompat)(u8);
+
+struct TaskCompat
+{
+    TaskFuncCompat func;
+    u8 isActive;
+    u8 prev;
+    u8 next;
+    u8 priority;
+    s16 data[16];
+};
+
+struct ObjectEventCompat
+{
+    u8 filler00[4];
+    u8 spriteId;
+    u8 filler05[0x24 - 5];
+};
+
+struct LinkPlayerCompat
+{
+    u16 version;
+    u8 filler02[0x11];
+    u8 gender;
+    u8 filler14[8];
+};
+
+struct CompressedSpriteSheetCompat
+{
+    const u8 *data;
+    u16 size;
+    u16 tag;
+};
+
+struct CompressedSpritePaletteCompat
+{
+    const u8 *data;
+    u16 tag;
+    u16 padding;
+};
+
+struct MonSpritesGfxCompat
+{
+    u8 filler00[8];
+    union
+    {
+        void *ptr[4];
+    } sprites;
+};
+
+typedef char ContestPokemonCompatSizeCheck[(sizeof(struct ContestPokemonCompat) == 0x40) ? 1 : -1];
+typedef char ContestWinnerCompatSizeCheck[(sizeof(struct ContestWinnerCompat) == 0x20) ? 1 : -1];
+typedef char SaveVarsOffsetCheck[
+    (((u32)&((struct SaveBlock1ContestScriptCompat *)0)->vars) == 0x139C) ? 1 : -1];
+typedef char SaveContestWinnersOffsetCheck[
+    (((u32)&((struct SaveBlock1ContestScriptCompat *)0)->contestWinners) == 0x2E90) ? 1 : -1];
+typedef char TaskCompatSizeCheck[(sizeof(struct TaskCompat) == 0x28) ? 1 : -1];
+typedef char ObjectEventCompatSizeCheck[(sizeof(struct ObjectEventCompat) == 0x24) ? 1 : -1];
+typedef char LinkPlayerCompatSizeCheck[(sizeof(struct LinkPlayerCompat) == 0x1C) ? 1 : -1];
+
+extern struct SaveBlock1ContestScriptCompat *gSaveBlock1Ptr;
+extern struct ContestPokemonCompat gContestMons[];
+extern s16 gContestMonRound1Points[4];
+extern s16 gContestMonTotalPoints[4];
+extern u8 gContestFinalStandings[4];
+extern u8 gContestPlayerMonIndex;
+extern u8 gContestMonPartyIndex;
+extern u8 gNumLinkContestPlayers;
+extern u8 gLinkContestFlags;
+
+extern struct LinkPlayerCompat gLinkPlayers[];
+extern struct ObjectEventCompat gObjectEvents[];
+extern struct Sprite gSprites[];
+extern struct TaskCompat gTasks[];
+
+extern struct PokemonCompat gPlayerParty[];
+extern struct PokemonCompat gEnemyParty[];
+extern u8 gPlayerPartyCount;
+extern u8 gSelectedOrderFromParty[];
+
+extern u16 gSpecialVar_0x8004;
+extern u16 gSpecialVar_0x8005;
+extern u16 gSpecialVar_0x8006;
+extern u16 gSpecialVar_ContestCategory;
+extern u16 gSpecialVar_ContestRank;
+extern u16 gSpecialVar_Result;
+
+extern u8 gStringVar1[];
+extern u8 gStringVar2[];
+
+extern u32 sTaskWork8;
+extern u8 sLinkWork37;
+extern const u8 sContestantLocalIds[];
+
+extern u8 gReservedSpritePaletteCount;
+extern const u16 gObjectEventPal_RubySapphireMay[];
+extern const u16 gObjectEventPal_May[];
+extern const u16 gObjectEventPal_RubySapphireBrendan[];
+extern const u16 gObjectEventPal_Brendan[];
+
+extern const struct CompressedSpriteSheetCompat gMonFrontPicTable[];
+extern struct MonSpritesGfxCompat *gMonSpritesGfxPtr;
+extern struct SpriteTemplate gMultiuseSpriteTemplate;
+
+struct MainSavedCallbackCompat
+{
+    void (*callback1)(void);
+    void (*callback2)(void);
+    void (*savedCallback)(void);
+};
+extern struct MainSavedCallbackCompat gMain;
+
+void BufferContestantTrainerName(void);
+void BufferContestantMonNickname(void);
+void BufferContestantMonSpecies(void);
+void SaveContestWinner(u8 rank);
+void SetMainCallback2(void (*callback)(void));
+void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
+void CB2_ContestPainting(void);
+bool8 VarSet(u16 id, u16 value);
+u8 GetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup);
+void LoadPalette(const void *src, u16 offset, u16 size);
+
+u32 GetMonData(struct PokemonCompat *mon, s32 field);
+void SetMonData(struct PokemonCompat *mon, s32 field, const void *data);
+u8 GetRibbonCount(struct PokemonCompat *mon);
+void TryPutSpotTheCutiesOnAir(struct PokemonCompat *mon, u8 ribbonField);
+
+u8 FindTaskIdByFunc(TaskFuncCompat func);
+u8 CreateTask(TaskFuncCompat func, u8 priority);
+void DestroyTask(u8 taskId);
+void AllocateMonSpritesGfx(void);
+void FreeMonSpritesGfx(void);
+
+void HandleLoadSpecialPokePic_2(const struct CompressedSpriteSheetCompat *src, void *dest, u16 species, u32 personality);
+void HandleLoadSpecialPokePic_DontHandleDeoxys(const struct CompressedSpriteSheetCompat *src, void *dest, u16 species, u32 personality);
+const struct CompressedSpritePaletteCompat *GetMonSpritePalStructFromOtIdPersonality(u16 species, u32 otId, u32 personality);
+void LoadCompressedSpritePalette(const struct CompressedSpritePaletteCompat *palette);
+void SetMultiuseSpriteTemplateToPokemon(u16 species, u8 battlerPosition);
+u8 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 subpriority);
+void DoMonFrontSpriteAnimation(struct Sprite *sprite, u16 species, bool8 noCry, u8 arg);
+void gPriorityABattleAnimSpriteCallbackDummy(struct Sprite *sprite);
+
+u8 CreateWindowFromRect(u8 left, u8 top, u8 width, u8 height);
+void SetStandardWindowBorderStyle(u8 windowId, bool8 copyToVram);
+u16 GetSpritePaletteTagByPaletteNum(u8 paletteNum);
+void FreeSpritePaletteByTag(u16 tag);
+void FreeOamMatrix(u8 matrixNum);
+void DestroySprite(struct Sprite *sprite);
+void ClearToTransparentAndRemoveWindow(u8 windowId);
+
+u8 GetMultiplayerId(void);
+u16 Random(void);
+bool8 IsLinkTaskFinished(void);
+void SetLinkStandbyCallback(void);
+void EnableBothScriptContexts(void);
+void LoadWirelessStatusIndicatorSpriteGfx(void);
+void CreateWirelessStatusIndicatorSprite(u8 x, u8 y);
+void DestroyWirelessStatusIndicatorSprite(void);
+
+u8 CalculatePPWithBonus(u16 move, u8 ppBonuses, u8 moveIndex);
+void CreateMon(struct PokemonCompat *mon, u16 species, u8 level, u8 fixedIV, bool8 hasFixedPersonality, u32 personality, u8 otIdType, u32 fixedOtId);
+u8 GiveMonToPlayer(struct PokemonCompat *mon);
+u16 HoennToNationalOrder(u16 species);
+bool8 GetSetPokedexFlag(u16 nationalNum, u8 caseId);
+void CreateEgg(struct PokemonCompat *mon, u16 species, bool8 setHotSpringsLocation);
+u8 GetMonsStateToDoubles(void);
+u8 ItemIdToBerryType(u16 item);
+void GetBerryNameByBerryType(u8 berry, u8 *string);
+void ZeroEnemyPartyMons(void);
+void SetMonMoveSlot(struct PokemonCompat *mon, u16 move, u8 slot);
+void InitChooseHalfPartyForBattle(u8 arg);
+void CalculatePlayerPartyCount(void);
+
+void CpuSet(const void *src, void *dest, u32 control);
+u8 *StringCopy(u8 *dest, const u8 *src);
+
+
+void SetContestTrainerGfxIds(void)
+{
+    gSaveBlock1Ptr->vars[0x10] = gContestMons[0].trainerGfxId;
+    gSaveBlock1Ptr->vars[0x11] = gContestMons[1].trainerGfxId;
+    gSaveBlock1Ptr->vars[0x12] = gContestMons[2].trainerGfxId;
+}
+
+void GetNpcContestantLocalId(void)
+{
+    u16 localId;
+    u8 contestant = gSpecialVar_0x8005;
+
+    switch (contestant)
+    {
+    case 0:
+        localId = 3;
+        break;
+    case 1:
+        localId = 4;
+        break;
+    case 2:
+        localId = 5;
+        break;
+    default:
+        localId = 100;
+        break;
+    }
+
+    gSpecialVar_0x8004 = localId;
+}
+
+void BufferContestTrainerAndMonNames(void)
+{
+    BufferContestantTrainerName();
+    BufferContestantMonNickname();
+    BufferContestantMonSpecies();
+}
+
+void DoesContestCategoryHaveMuseumPainting(void)
+{
+    int contestWinner;
+    switch (gSpecialVar_ContestCategory)
+    {
+    case 0:
+        contestWinner = 8;
+        break;
+    case 1:
+        contestWinner = 9;
+        break;
+    case 2:
+        contestWinner = 10;
+        break;
+    case 3:
+        contestWinner = 11;
+        break;
+    case 4:
+    default:
+        contestWinner = 12;
+        break;
+    }
+
+    if (gSaveBlock1Ptr->contestWinners[contestWinner].species == SPECIES_NONE)
+        gSpecialVar_0x8004 = FALSE;
+    else
+        gSpecialVar_0x8004 = TRUE;
+}
+
+void SaveMuseumContestPainting(void)
+{
+    SaveContestWinner(CONTEST_SAVE_FOR_MUSEUM);
+}
+
+void ShouldReadyContestArtist(void)
+{
+    if (gContestFinalStandings[gContestPlayerMonIndex] == 0
+     && gSpecialVar_ContestRank == CONTEST_RANK_MASTER
+     && gContestMonTotalPoints[gContestPlayerMonIndex] >= 800)
+        gSpecialVar_0x8004 = TRUE;
+    else
+        gSpecialVar_0x8004 = FALSE;
+}
+
+u8 CountPlayerContestPaintings(void)
+{
+    int i;
+    u8 count = 0;
+
+    for (i = 0; i < 5; i++)
+    {
+        if (gSaveBlock1Ptr->contestWinners[8 + i].species)
+            count++;
+    }
+    return count;
+}
+
+void GetContestantNamesAtRank(void)
+{
+    s16 conditions[CONTESTANT_COUNT];
+    int i, j;
+    s16 condition;
+    s8 numAtCondition;
+    u8 contestantOffset;
+    u8 tieRank;
+    u8 rank;
+
+    for (i = 0; i < CONTESTANT_COUNT; i++)
+        conditions[i] = gContestMonRound1Points[i];
+
+    for (i = 0; i < CONTESTANT_COUNT - 1; i++)
+    {
+        for (j = CONTESTANT_COUNT - 1; j > i; j--)
+        {
+            if (conditions[j - 1] < conditions[j])
+            {
+                int temp;
+                temp = conditions[j];
+                conditions[j] = conditions[j - 1];
+                conditions[j - 1] = temp;
+            }
+        }
+    }
+
+    condition = conditions[gSpecialVar_0x8006];
+
+    numAtCondition = 0;
+    tieRank = 0;
+    for (i = 0; i < CONTESTANT_COUNT; i++)
+    {
+        if (conditions[i] == condition)
+        {
+            numAtCondition++;
+            if (i == gSpecialVar_0x8006)
+                tieRank = numAtCondition;
+        }
+    }
+
+    for (i = 0; i < CONTESTANT_COUNT; i++)
+    {
+        if (conditions[i] == condition)
+            break;
+    }
+    rank = i;
+
+    contestantOffset = tieRank;
+    for (i = 0; i < CONTESTANT_COUNT; i++)
+    {
+        if (condition == gContestMonRound1Points[i])
+        {
+            if (contestantOffset == 1)
+                break;
+            contestantOffset--;
+        }
+    }
+
+    StringCopy(gStringVar1, gContestMons[i].nickname);
+    StringCopy(gStringVar2, gContestMons[i].trainerName);
+
+    if (numAtCondition == 1)
+        gSpecialVar_0x8006 = rank;
+    else if (tieRank == numAtCondition)
+        gSpecialVar_0x8006 = rank;
+    else
+        gSpecialVar_0x8006 = rank + CONTESTANT_COUNT;
+}
+
+void ShowContestWinnerCleanup(void)
+{
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+void ShowContestWinner(void)
+{
+    SetMainCallback2(CB2_ContestPainting);
+    gMain.savedCallback = ShowContestWinnerCleanup;
+}
+
+void SetLinkContestPlayerGfx(void)
+{
+    int i;
+
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
+    {
+        for (i = 0; i < gNumLinkContestPlayers; i++)
+        {
+            int version = (u8)gLinkPlayers[i].version;
+            if (version == VERSION_RUBY || version == VERSION_SAPPHIRE)
+            {
+                if (gLinkPlayers[i].gender == MALE)
+                    gContestMons[i].trainerGfxId = OBJ_EVENT_GFX_LINK_RS_BRENDAN;
+                else
+                    gContestMons[i].trainerGfxId = OBJ_EVENT_GFX_LINK_RS_MAY;
+            }
+        }
+
+        VarSet(VAR_OBJ_GFX_ID_0 + 0, gContestMons[0].trainerGfxId);
+        VarSet(VAR_OBJ_GFX_ID_0 + 1, gContestMons[1].trainerGfxId);
+        VarSet(VAR_OBJ_GFX_ID_0 + 2, gContestMons[2].trainerGfxId);
+        VarSet(VAR_OBJ_GFX_ID_0 + 3, gContestMons[3].trainerGfxId);
+    }
+}
+
+void LoadLinkContestPlayerPalettes(void)
+{
+    int i;
+    u8 objectEventId;
+    int version;
+    struct Sprite *sprite;
+
+    gReservedSpritePaletteCount = 12;
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
+    {
+        for (i = 0; i < gNumLinkContestPlayers; i++)
+        {
+            objectEventId = GetEventObjectIdByLocalIdAndMap(
+                sContestantLocalIds[i],
+                gSaveBlock1Ptr->locationMapNum,
+                gSaveBlock1Ptr->locationMapGroup);
+            sprite = &gSprites[gObjectEvents[objectEventId].spriteId];
+            sprite->oam.paletteNum = 6 + i;
+            version = (u8)gLinkPlayers[i].version;
+            if (version == VERSION_RUBY || version == VERSION_SAPPHIRE)
+            {
+                if (gLinkPlayers[i].gender == MALE)
+                    LoadPalette(gObjectEventPal_RubySapphireMay, 0x100 + (6 + i) * 16, 32);
+                else
+                    LoadPalette(gObjectEventPal_May, 0x100 + (6 + i) * 16, 32);
+            }
+            else
+            {
+                if (gLinkPlayers[i].gender == MALE)
+                    LoadPalette(gObjectEventPal_RubySapphireBrendan, 0x100 + (6 + i) * 16, 32);
+                else
+                    LoadPalette(gObjectEventPal_Brendan, 0x100 + (6 + i) * 16, 32);
+            }
+        }
+    }
+}
+
+bool8 GiveMonArtistRibbon(void)
+{
+    u8 hasArtistRibbon;
+
+    hasArtistRibbon = GetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_ARTIST_RIBBON);
+    if (!hasArtistRibbon
+        && gContestFinalStandings[gContestPlayerMonIndex] == 0
+        && gSpecialVar_ContestRank == CONTEST_RANK_MASTER
+        && gContestMonTotalPoints[gContestPlayerMonIndex] >= 800)
+    {
+        hasArtistRibbon = 1;
+        SetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_ARTIST_RIBBON, &hasArtistRibbon);
+        if (GetRibbonCount(&gPlayerParty[gContestMonPartyIndex]) > NUM_CUTIES_RIBBONS)
+            TryPutSpotTheCutiesOnAir(&gPlayerParty[gContestMonPartyIndex], MON_DATA_ARTIST_RIBBON);
+        return TRUE;
+    }
+    else
+    {
+        return FALSE;
+    }
+}
+
+bool8 IsContestDebugActive(void)
+{
+    return FALSE;
+}
+
+void ShowContestEntryMonPic(void)
+{
+    const struct CompressedSpritePaletteCompat *palette;
+    u32 personality, otId;
+    u16 species;
+    u8 spriteId;
+    u8 taskId;
+    u8 left, top;
+
+    if (FindTaskIdByFunc(Task_ShowContestEntryMonPic) == TASK_NONE)
+    {
+        AllocateMonSpritesGfx();
+        left = 10;
+        top = 3;
+        species = gContestMons[gSpecialVar_0x8006].species;
+        personality = gContestMons[gSpecialVar_0x8006].personality;
+        otId = gContestMons[gSpecialVar_0x8006].otId;
+        taskId = CreateTask(Task_ShowContestEntryMonPic, 0x50);
+        gTasks[taskId].data[0] = 0;
+        gTasks[taskId].data[1] = species;
+        if (gSpecialVar_0x8006 == gContestPlayerMonIndex)
+            HandleLoadSpecialPokePic_2(&gMonFrontPicTable[species], gMonSpritesGfxPtr->sprites.ptr[0], species, personality);
+        else
+            HandleLoadSpecialPokePic_DontHandleDeoxys(&gMonFrontPicTable[species], gMonSpritesGfxPtr->sprites.ptr[0], species, personality);
+
+        palette = GetMonSpritePalStructFromOtIdPersonality(species, otId, personality);
+        LoadCompressedSpritePalette(palette);
+        SetMultiuseSpriteTemplateToPokemon(species, B_POSITION_OPPONENT_LEFT);
+        gMultiuseSpriteTemplate.paletteTag = palette->tag;
+        spriteId = CreateSprite(&gMultiuseSpriteTemplate, (left + 1) * 8 + 32, top * 8 + 40, 0);
+
+        if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
+        {
+            if (!(gLinkContestFlags & LINK_CONTEST_FLAG_HAS_RS_PLAYER))
+                DoMonFrontSpriteAnimation(&gSprites[spriteId], species, FALSE, 0);
+        }
+        else
+        {
+            DoMonFrontSpriteAnimation(&gSprites[spriteId], species, FALSE, 0);
+        }
+
+        gTasks[taskId].data[2] = spriteId;
+        gTasks[taskId].data[3] = left;
+        gTasks[taskId].data[4] = top;
+        gSprites[spriteId].callback = gPriorityABattleAnimSpriteCallbackDummy;
+        gSprites[spriteId].oam.priority = 0;
+    }
+}
+
+void HideContestEntryMonPic(void)
+{
+    u8 taskId = FindTaskIdByFunc(Task_ShowContestEntryMonPic);
+    if (taskId != TASK_NONE)
+    {
+        gTasks[taskId].data[0]++;
+        FreeMonSpritesGfx();
+    }
+}
+
+void Task_ShowContestEntryMonPic(u8 taskId)
+{
+    struct TaskCompat *task = &gTasks[taskId];
+    struct Sprite *sprite;
+
+    switch (task->data[0])
+    {
+    case 0:
+        task->data[0]++;
+        break;
+    case 1:
+        task->data[5] = CreateWindowFromRect(10, 3, 8, 8);
+        SetStandardWindowBorderStyle(task->data[5], TRUE);
+        task->data[0]++;
+        break;
+    case 2:
+        break;
+    case 3:
+        sprite = &gSprites[task->data[2]];
+        FreeSpritePaletteByTag(GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum));
+        if (sprite->oam.affineMode)
+            FreeOamMatrix(sprite->oam.matrixNum);
+        DestroySprite(sprite);
+        task->data[0]++;
+        break;
+    case 4:
+        ClearToTransparentAndRemoveWindow(gTasks[taskId].data[5]);
+        DestroyTask(taskId);
+        break;
+    }
+}
+
+void ScriptGetMultiplayerId(void)
+{
+    if ((gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
+        && gNumLinkContestPlayers == CONTESTANT_COUNT
+        && !(gLinkContestFlags & LINK_CONTEST_FLAG_IS_WIRELESS))
+        gSpecialVar_Result = GetMultiplayerId();
+    else
+        gSpecialVar_Result = 4;
+}
+
+void ScriptRandom(void)
+{
+    u16 random;
+    u16 *result;
+
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
+    {
+        sTaskWork8 = 1103515245 * sTaskWork8 + 24691;
+        random = sTaskWork8 >> 16;
+        result = &gSpecialVar_Result;
+    }
+    else
+    {
+        result = &gSpecialVar_Result;
+        random = Random();
+    }
+    *result = random % *result;
+}
+
+u16 GetContestRand(void)
+{
+    sTaskWork8 = 1103515245 * sTaskWork8 + 24691;
+    return sTaskWork8 >> 16;
+}
+
+bool8 LinkContestWaitForConnection(void)
+{
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_WIRELESS)
+    {
+        CreateTask(Task_LinkContestWaitForConnection, 5);
+        return TRUE;
+    }
+    else
+    {
+        return FALSE;
+    }
+}
+
+void Task_LinkContestWaitForConnection(u8 taskId)
+{
+    switch (gTasks[taskId].data[0])
+    {
+    case 0:
+        if (IsLinkTaskFinished())
+        {
+            SetLinkStandbyCallback();
+            gTasks[taskId].data[0]++;
+        }
+        break;
+    case 1:
+        gTasks[taskId].data[0]++;
+        break;
+    default:
+        if (IsLinkTaskFinished() == 1)
+        {
+            EnableBothScriptContexts();
+            DestroyTask(taskId);
+        }
+        break;
+    }
+}
+
+void LinkContestTryShowWirelessIndicator(void)
+{
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_WIRELESS)
+    {
+        if (sLinkWork37)
+        {
+            LoadWirelessStatusIndicatorSpriteGfx();
+            CreateWirelessStatusIndicatorSprite(8, 8);
+        }
+    }
+}
+
+void LinkContestTryHideWirelessIndicator(void)
+{
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_WIRELESS)
+    {
+        if (sLinkWork37)
+            DestroyWirelessStatusIndicatorSprite();
+    }
+}
+
+bool8 IsContestWithRSPlayer(void)
+{
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_HAS_RS_PLAYER)
+        return TRUE;
+    else
+        return FALSE;
+}
+
+void ClearLinkContestFlags(void)
+{
+    gLinkContestFlags = 0;
+}
+
+bool8 IsWirelessContest(void)
+{
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_WIRELESS)
+        return TRUE;
+    else
+        return FALSE;
+}
+
+void HealPlayerParty(void)
+{
+    u8 i, j;
+    u8 ppBonuses;
+    u8 arg[4];
+
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        u16 maxHP = GetMonData(&gPlayerParty[i], MON_DATA_MAX_HP);
+        arg[0] = maxHP;
+        arg[1] = maxHP >> 8;
+        SetMonData(&gPlayerParty[i], MON_DATA_HP, arg);
+        ppBonuses = GetMonData(&gPlayerParty[i], MON_DATA_PP_BONUSES);
+
+        for (j = 0; j < 4; j++)
+        {
+            arg[0] = CalculatePPWithBonus(GetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + j), ppBonuses, j);
+            SetMonData(&gPlayerParty[i], MON_DATA_PP1 + j, arg);
+        }
+
+        arg[0] = 0;
+        arg[1] = 0;
+        arg[2] = 0;
+        arg[3] = 0;
+        SetMonData(&gPlayerParty[i], MON_DATA_STATUS, arg);
+    }
+}
+
+u8 ScriptGiveMon(u16 species, u8 level, u16 item, u32 unused1, u32 unused2, u8 unused3)
+{
+    u16 nationalDexNum;
+    int sentToPc;
+    u8 heldItem[2];
+    struct PokemonCompat mon;
+
+    CreateMon(&mon, species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
+    heldItem[0] = item;
+    heldItem[1] = item >> 8;
+    SetMonData(&mon, MON_DATA_HELD_ITEM, heldItem);
+    sentToPc = GiveMonToPlayer(&mon);
+    nationalDexNum = HoennToNationalOrder(species);
+
+    switch (sentToPc)
+    {
+    case MON_GIVEN_TO_PARTY:
+    case MON_GIVEN_TO_PC:
+        GetSetPokedexFlag(nationalDexNum, FLAG_SET_SEEN);
+        GetSetPokedexFlag(nationalDexNum, FLAG_SET_CAUGHT);
+        break;
+    }
+    return sentToPc;
+}
+
+u8 ScriptGiveEgg(u16 species)
+{
+    struct PokemonCompat mon;
+    u8 isEgg;
+
+    CreateEgg(&mon, species, TRUE);
+    isEgg = TRUE;
+    SetMonData(&mon, MON_DATA_IS_EGG, &isEgg);
+    return GiveMonToPlayer(&mon);
+}
+
+void HasEnoughMonsForDoubleBattle(void)
+{
+    switch (GetMonsStateToDoubles())
+    {
+    case PLAYER_HAS_TWO_USABLE_MONS:
+        gSpecialVar_Result = PLAYER_HAS_TWO_USABLE_MONS;
+        break;
+    case PLAYER_HAS_ONE_MON:
+        gSpecialVar_Result = PLAYER_HAS_ONE_MON;
+        break;
+    case PLAYER_HAS_ONE_USABLE_MON:
+        gSpecialVar_Result = PLAYER_HAS_ONE_USABLE_MON;
+        break;
+    }
+}
+
+bool8 CheckPartyMonHasHeldItem(u16 item)
+{
+    int i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+        if (species != SPECIES_NONE && species != SPECIES_EGG
+            && GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM) == item)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+bool8 DoesPartyHaveEnigmaBerry(void)
+{
+    bool8 hasItem = CheckPartyMonHasHeldItem(ITEM_ENIGMA_BERRY);
+    if (hasItem == TRUE)
+        GetBerryNameByBerryType(ItemIdToBerryType(ITEM_ENIGMA_BERRY), gStringVar1);
+    return hasItem;
+}
+
+void CreateScriptedWildMon(u16 species, u8 level, u16 item)
+{
+    u8 heldItem[2];
+
+    ZeroEnemyPartyMons();
+    CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, 0, 0, OT_ID_PLAYER_ID, 0);
+    if (item)
+    {
+        heldItem[0] = item;
+        heldItem[1] = item >> 8;
+        SetMonData(&gEnemyParty[0], MON_DATA_HELD_ITEM, heldItem);
+    }
+}
+
+void ScriptSetMonMoveSlot(u8 monIndex, u16 move, u8 slot)
+{
+    if (monIndex > PARTY_SIZE)
+        monIndex = gPlayerPartyCount - 1;
+    SetMonMoveSlot(&gPlayerParty[monIndex], move, slot);
+}
+
+void ChooseHalfPartyForBattle(void)
+{
+    gMain.savedCallback = CB2_ReturnFromChooseHalfParty;
+    VarSet(VAR_FRONTIER_FACILITY, FACILITY_MULTI_OR_EREADER);
+    InitChooseHalfPartyForBattle(0);
+}
+
+void CB2_ReturnFromChooseHalfParty(void)
+{
+    switch (gSelectedOrderFromParty[0])
+    {
+    case 0:
+        gSpecialVar_Result = FALSE;
+        break;
+    default:
+        gSpecialVar_Result = TRUE;
+        break;
+    }
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+void ChoosePartyForBattleFrontier(void)
+{
+    gMain.savedCallback = CB2_ReturnFromChooseBattleFrontierParty;
+    InitChooseHalfPartyForBattle(gSpecialVar_0x8004 + 1);
+}
+
+void CB2_ReturnFromChooseBattleFrontierParty(void)
+{
+    switch (gSelectedOrderFromParty[0])
+    {
+    case 0:
+        gSpecialVar_Result = FALSE;
+        break;
+    default:
+        gSpecialVar_Result = TRUE;
+        break;
+    }
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+void ReducePlayerPartyToSelectedMons(void)
+{
+    struct PokemonCompat party[MAX_FRONTIER_PARTY_SIZE];
+    int i;
+
+    CpuFill32(0, party, sizeof(party));
+
+    for (i = 0; i < MAX_FRONTIER_PARTY_SIZE; i++)
+    {
+        if (gSelectedOrderFromParty[i])
+            party[i] = gPlayerParty[gSelectedOrderFromParty[i] - 1];
+    }
+
+    CpuFill32(0, gPlayerParty, sizeof(struct PokemonCompat) * PARTY_SIZE);
+
+    for (i = 0; i < MAX_FRONTIER_PARTY_SIZE; i++)
+        gPlayerParty[i] = party[i];
+
+    CalculatePlayerPartyCount();
+}
