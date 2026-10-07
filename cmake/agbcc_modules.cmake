@@ -8244,3 +8244,14 @@ add_agbcc_module(GROUND ground
         AnimMudSportDirtFalling=112
         AnimBonemerangProjectileEnd=28
 )
+
+# Evolution graphics matching-C owner.
+add_agbcc_module(EVOLUTION_GRAPHICS evolution_graphics
+    SYMBOL_SIZES
+        PokeEvoSprite_DummySpriteCB=4
+        SpriteCB_PreEvoSparkleSet1=188
+        SpriteCB_PreEvoSparkleSet2=116
+        EvoTask_DestroyPreSet2Task=16
+        EvoTask_DestroyPostSet1Task=16
+        EvoSparkle_DummySpriteCb=4
+)
