@@ -8213,3 +8213,10 @@ add_agbcc_module(BATTLE_BG battle_bg)
 
 # Contest painting matching-C owner.
 add_agbcc_module(CONTEST_PAINTING contest_painting)
+
+# Rock battle animation matching-C owner.
+add_agbcc_module(ROCK rock
+    SYMBOL_SIZES
+        AnimTask_Rollout_Step=368
+        AnimRockTomb_Step=80
+)
