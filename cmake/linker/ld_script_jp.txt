@@ -194,7 +194,7 @@ SECTIONS {
         asm/fire.o(.text);
         asm/electric.o(.text);
         asm/ice.o(.text);
-        asm/fight.o(.text);
+        c/fight.o(.text);
         asm/poison.o(.text);
         asm/flying.o(.text);
         asm/psychic.o(.text);

@@ -8227,3 +8227,11 @@ add_agbcc_module(BATTLE_ARENA battle_arena
         BattleArena_DeductMindPoints=136
         RemoveArenaRefereeTextBox=308
 )
+
+# Fight battle animation matching-C owner.
+add_agbcc_module(FIGHT fight
+    SYMBOL_SIZES
+        AnimFistOrFootRandomPos_Step=84
+        AnimDizzyPunchDuck=144
+        AnimArmThrustHit_Step=36
+)
