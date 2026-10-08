@@ -2644,3 +2644,33 @@ void VBlankCB_ShowContestResults(void)
     ScanlineEffect_InitHBlankDmaTransfer();
 }
 #endif
+
+/* コンテスト結果画面のポケモンアイコンをVRAMへ転送し、必要に応じてBGへ配置する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_LOAD_CONTEST_MON_ICON)
+extern const u8 *GetMonIconPtr(u16 species, u32 personality, bool8 isPlayer);
+extern void RequestDma3Copy(const void *src, void *dest, u16 size, u8 mode);
+void LoadContestMonIcon(u16 species, u8 monIndex, u8 frameId, bool8 writeTilemap, u32 personality)
+{
+    const u8 *image;
+    bool8 isPlayer;
+    u32 high;
+    u32 low;
+    if (monIndex == gContestPlayerMonIndex)
+        isPlayer = TRUE;
+    else
+        isPlayer = FALSE;
+    image = GetMonIconPtr(species, personality, isPlayer);
+    image += (frameId << 9) + 0x80;
+    if (writeTilemap)
+    {
+        RequestDma3Copy(image, (void *)(0x06004000 + (monIndex << 9)), 0x180, 1);
+        high = ((u32)(monIndex + 10) << 28);
+        low = (((u32)monIndex << 20) + ((u32)0x80 << 18));
+        WriteSequenceToBgTilemapBuffer(1, (u16)((low | high) >> 16), 3, (u8)(3 * monIndex + 4), 4, 3, 17, 1);
+    }
+    else
+    {
+        RequestDma3Copy(image, (void *)(0x06004000 + (monIndex << 9)), 0x180, 1);
+    }
+}
+#endif
