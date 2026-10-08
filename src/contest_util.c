@@ -272,6 +272,17 @@ extern const struct CompressedSpriteSheetCompat gMonFrontPicTable[];
 extern struct MonSpritesGfxCompat *gMonSpritesGfxPtr;
 extern struct SpriteTemplate gMultiuseSpriteTemplate;
 extern const struct SpriteTemplate sContestResultsConfettiSpriteTemplate;
+extern const u16 gContestResultsTitle_Link_Tilemap[];
+extern const u16 gContestResultsTitle_Normal_Tilemap[];
+extern const u16 gContestResultsTitle_Super_Tilemap[];
+extern const u16 gContestResultsTitle_Hyper_Tilemap[];
+extern const u16 gContestResultsTitle_Master_Tilemap[];
+extern const u16 gContestResultsTitle_Cool_Tilemap[];
+extern const u16 gContestResultsTitle_Beauty_Tilemap[];
+extern const u16 gContestResultsTitle_Cute_Tilemap[];
+extern const u16 gContestResultsTitle_Smart_Tilemap[];
+extern const u16 gContestResultsTitle_Tough_Tilemap[];
+extern const u16 gContestResultsTitle_Tilemap[];
 
 struct MainSavedCallbackCompat
 {
@@ -324,6 +335,7 @@ void gPriorityABattleAnimSpriteCallbackDummy(struct Sprite *sprite);
 void PlayCry1(u16 species, s8 pan);
 void BlendPalette(u16 start, u16 num, u8 coeff, u16 blendColor);
 void CopyToBgTilemapBufferRect_ChangePalette(u8 bg, const void *src, u8 destX, u8 destY, u8 rectWidth, u8 rectHeight, u8 palette);
+void CopyToBgTilemapBufferRect(u8 bg, const void *src, u8 destX, u8 destY, u8 width, u8 height);
 void WriteSequenceToBgTilemapBuffer(u8 bg, u16 firstTileNum, u8 x, u8 y, u8 width, u8 height, u8 paletteSlot, s16 tileNumDelta);
 
 u8 CreateWindowFromRect(u8 left, u8 top, u8 width, u8 height);
@@ -945,6 +957,71 @@ u8 GetNumPreliminaryPoints(u8 contestant, bool8 isAtResults)
         numStars = 10;
 
     return numStars;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_LOAD_CONTEST_RESULTS_TITLE_BAR_TILEMAPS)
+void LoadContestResultsTitleBarTilemaps(void)
+{
+    u8 palette;
+    int titleX;
+    int x, y, categoryX;
+
+    x = 0;
+    y = 1;
+    if (gLinkContestFlags & 1)
+    {
+        x = 1;
+        CopyToBgTilemapBufferRect(2, gContestResultsTitle_Link_Tilemap, 5, y, 8, 2);
+    }
+    else if (gSpecialVar_ContestRank == 0)
+    {
+        CopyToBgTilemapBufferRect(2, gContestResultsTitle_Normal_Tilemap, 5, y, 8, 2);
+    }
+    else if (gSpecialVar_ContestRank == 1)
+    {
+        CopyToBgTilemapBufferRect(2, gContestResultsTitle_Super_Tilemap, 5, y, 8, 2);
+    }
+    else if (gSpecialVar_ContestRank == 2)
+    {
+        CopyToBgTilemapBufferRect(2, gContestResultsTitle_Hyper_Tilemap, 5, y, 8, 2);
+    }
+    else
+    {
+        CopyToBgTilemapBufferRect(2, gContestResultsTitle_Master_Tilemap, 5, y, 8, 2);
+    }
+    categoryX = x + 13;
+    x = 0;
+    if (gSpecialVar_ContestCategory == 0)
+    {
+        palette = 0;
+        CopyToBgTilemapBufferRect(2, gContestResultsTitle_Cool_Tilemap, categoryX, y, 5, 2);
+    }
+    else if (gSpecialVar_ContestCategory == 1)
+    {
+        palette = 1;
+        CopyToBgTilemapBufferRect(2, gContestResultsTitle_Beauty_Tilemap, categoryX, y, 5, 2);
+    }
+    else if (gSpecialVar_ContestCategory == 2)
+    {
+        palette = 2;
+        x--;
+        CopyToBgTilemapBufferRect(2, gContestResultsTitle_Cute_Tilemap, categoryX, y, 5, 2);
+    }
+    else if (gSpecialVar_ContestCategory == 3)
+    {
+        palette = 3;
+        x--;
+        CopyToBgTilemapBufferRect(2, gContestResultsTitle_Smart_Tilemap, categoryX, y, 5, 2);
+    }
+    else
+    {
+        palette = 4;
+        CopyToBgTilemapBufferRect(2, gContestResultsTitle_Tough_Tilemap, categoryX, y, 5, 2);
+    }
+    titleX = x + 19;
+    CopyToBgTilemapBufferRect(2, gContestResultsTitle_Tilemap, titleX, y, 5, 2);
+    CopyToBgTilemapBufferRect_ChangePalette(2, sContestResults->tilemapBuffers[2], 0, 0, 32, 4, palette);
 }
 #endif
 

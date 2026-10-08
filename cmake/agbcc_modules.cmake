@@ -6187,6 +6187,15 @@ add_custom_target(contest_util_get_num_preliminary_points_candidate
     DEPENDS "${CONTEST_UTIL_GET_NUM_PRELIMINARY_POINTS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_GET_NUM_PRELIMINARY_POINTS_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_LOAD_CONTEST_RESULTS_TITLE_BAR_TILEMAPS contest_util_load_contest_results_title_bar_tilemaps NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "LoadContestResultsTitleBarTilemaps=356"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_LOAD_CONTEST_RESULTS_TITLE_BAR_TILEMAPS)
+add_custom_target(contest_util_load_contest_results_title_bar_tilemaps_candidate
+    DEPENDS "${CONTEST_UTIL_LOAD_CONTEST_RESULTS_TITLE_BAR_TILEMAPS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LOAD_CONTEST_RESULTS_TITLE_BAR_TILEMAPS_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES
