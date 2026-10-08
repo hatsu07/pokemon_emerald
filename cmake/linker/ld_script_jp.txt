@@ -155,7 +155,7 @@ SECTIONS {
         c/contest_util_task_try_disconnect_link_partners.o(.text);
         c/contest_util_task_wait_for_link_partners_disconnect.o(.text);
         c/contest_util_task_try_set_contest_interview_data.o(.text);
-        asm/contest_util.o(.text.contest_util_after_disconnected);
+        c/contest_util_task_end_show_contest_results.o(.text);
         c/contest_util_task_slide_contest_results_bg.o(.text);
         c/contest_util_task_flash_stars_and_hearts.o(.text);
         asm/contest_util.o(.text.contest_util_after_flash_stars);

@@ -2567,3 +2567,40 @@ void Task_FlashStarsAndHearts(u8 taskId)
         sContestResults->data->filler0A[0] = 1;
 }
 #endif
+
+/* コンテスト結果画面を終了し、フィールドへ戻る。元ASMとprelink完全一致。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_END_SHOW_CONTEST_RESULTS)
+extern void BlendPalettes(u32 mask, u8 coeff, u16 color);
+extern void DestroyTask(u8 taskId);
+extern void SetGpuReg(u16 reg, u16 value);
+extern void FreeAllWindowBuffers(void);
+extern void SetMainCallback2(void (*callback)(void));
+extern void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
+extern void FreeContestResults(void);
+void Task_EndShowContestResults(u8 taskId)
+{
+    if (!(gPaletteFade[7] & 0x80))
+    {
+        if (gTasks[taskId].data[1] == 0)
+        {
+            DestroyTask(sContestResults->data->highlightWinnerTaskId);
+            BlendPalettes(0xFFFF, 16, 0);
+            gTasks[taskId].data[1]++;
+        }
+        else if (gTasks[taskId].data[1] == 1)
+        {
+            BlendPalettes(0xFFFF0000, 16, 0);
+            gTasks[taskId].data[1]++;
+        }
+        else
+        {
+            SetGpuReg(0x50, 0);
+            SetGpuReg(0x54, 0);
+            DestroyTask(taskId);
+            FreeAllWindowBuffers();
+            SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+            FreeContestResults();
+        }
+    }
+}
+#endif

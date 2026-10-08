@@ -8906,3 +8906,12 @@ add_agbcc_module(CONTEST_UTIL_TASK_FLASH_STARS_AND_HEARTS contest_util_task_flas
 add_custom_target(contest_util_task_flash_stars_and_hearts_candidate
     DEPENDS "${CONTEST_UTIL_TASK_FLASH_STARS_AND_HEARTS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_FLASH_STARS_AND_HEARTS_C_OBJECT}")
+
+# Exact contest results exit task (batch5117 independent prelink proof).
+add_agbcc_module(CONTEST_UTIL_TASK_END_SHOW_CONTEST_RESULTS contest_util_task_end_show_contest_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_EndShowContestResults=148"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_END_SHOW_CONTEST_RESULTS)
+add_custom_target(contest_util_task_end_show_contest_results_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_END_SHOW_CONTEST_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_END_SHOW_CONTEST_RESULTS_C_OBJECT}")
