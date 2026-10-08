@@ -324,6 +324,7 @@ void *AllocZeroed(u32 size);
 void Free(void *ptr);
 void FillBgTilemapBufferRect_Palette0(u8 bg, u16 tileNum, u8 x, u8 y, u8 width, u8 height);
 void PlaySE(u16 songNum);
+void LoadContestMonIcon(u16 species, u8 monIndex, u8 srcOffset, bool8 useDmaNow, u32 personality);
 
 u8 GetMultiplayerId(void);
 u16 Random(void);
@@ -694,6 +695,20 @@ void Task_LinkContest_WaitDisconnect(u8 taskId)
         DestroyTask(taskId);
         ScriptContext2_Disable();
         EnableBothScriptContexts();
+    }
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_BOUNCE_MON_ICON_IN_BOX)
+void Task_BounceMonIconInBox(u8 taskId)
+{
+    u8 monIndex = gTasks[taskId].data[0];
+
+    if (gTasks[taskId].data[10]++ == gTasks[taskId].data[1])
+    {
+        gTasks[taskId].data[10] = 0;
+        LoadContestMonIcon(gTasks[taskId].data[2], monIndex, gTasks[taskId].data[11], FALSE, gContestMons[monIndex].personality);
+        gTasks[taskId].data[11] ^= 1;
     }
 }
 #endif

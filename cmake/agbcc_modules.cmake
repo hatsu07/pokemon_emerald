@@ -6088,6 +6088,15 @@ add_custom_target(contest_util_calculate_contestants_result_data_candidate
     DEPENDS "${CONTEST_UTIL_CALCULATE_CONTESTANTS_RESULT_DATA_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_CALCULATE_CONTESTANTS_RESULT_DATA_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_TASK_BOUNCE_MON_ICON_IN_BOX contest_util_task_bounce_mon_icon_in_box NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "Task_BounceMonIconInBox=92"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_BOUNCE_MON_ICON_IN_BOX)
+add_custom_target(contest_util_task_bounce_mon_icon_in_box_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_BOUNCE_MON_ICON_IN_BOX_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_BOUNCE_MON_ICON_IN_BOX_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES
