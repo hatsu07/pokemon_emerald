@@ -290,6 +290,7 @@ void DestroySprite(struct Sprite *sprite);
 void ClearToTransparentAndRemoveWindow(u8 windowId);
 void AddTextPrinter(struct ContestTextPrinterTemplateCompat *template, u8 speed, void *callback);
 void PutWindowTilemap(u8 windowId);
+void *AllocZeroed(u32 size);
 void Free(void *ptr);
 
 u8 GetMultiplayerId(void);
@@ -1089,6 +1090,22 @@ void FreeContestResults(void)
     Free(sContestResults);
     sContestResults = NULL;
     FreeMonSpritesGfx();
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_ALLOC_CONTEST_RESULTS)
+void AllocContestResults(void)
+{
+    sContestResults = AllocZeroed(0x20);
+    sContestResults->buffers[0] = AllocZeroed(0x18);
+    sContestResults->buffers[1] = AllocZeroed(0x50);
+    sContestResults->buffers[2] = AllocZeroed(0x800);
+    sContestResults->buffers[3] = AllocZeroed(0x800);
+    sContestResults->buffers[4] = AllocZeroed(0x800);
+    sContestResults->buffers[5] = AllocZeroed(0x800);
+    sContestResults->buffers[6] = AllocZeroed(0x800);
+    sContestResults->buffers[7] = AllocZeroed(0x1000);
+    AllocateMonSpritesGfx();
 }
 #endif
 
