@@ -169,6 +169,7 @@ extern u8 gContestPlayerMonIndex;
 extern u8 gContestMonPartyIndex;
 extern u8 gNumLinkContestPlayers;
 extern u8 gLinkContestFlags;
+extern u8 gContestLinkLeaderIndex;
 
 extern struct LinkPlayerCompat gLinkPlayers[];
 extern struct ObjectEventCompat gObjectEvents[];
@@ -297,6 +298,8 @@ void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId);
 void Task_StartCommunicateCategoryRS(u8 taskId);
 void Task_LinkContest_CommunicateCategoryRS(u8 taskId);
 void Task_LinkContest_SetUpContestRS(u8 taskId);
+void Task_LinkContest_CommunicateRound1Points(u8 taskId);
+void Task_LinkContest_CalculateTurnOrderRS(u8 taskId);
 void Task_LinkContest_CommunicateRngJP(u8 taskId);
 void Task_LinkContest_FinalizeConnection(u8 taskId);
 void Task_LinkContest_WaitDisconnect(u8 taskId);
@@ -308,6 +311,7 @@ void BufferContestWinnerTrainerName(void);
 void BufferContestWinnerMonName(void);
 void Task_LinkContest_StartCommunicationEm(u8 taskId);
 void SortContestants(bool8 arg);
+void CalculateRound1Points(u8 category);
 u8 LinkContest_GetLeaderIndex(u8 *leaderIds);
 void SetCloseLinkCallback(void);
 void ScriptContext2_Disable(void);
@@ -426,6 +430,37 @@ void Task_StartCommunicateCategoryRS(u8 taskId)
 {
     SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateCategoryRS,
                                 Task_LinkContest_SetUpContestRS);
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_LINK_CONTEST_SET_UP_CONTEST_RS)
+void Task_LinkContest_SetUpContestRS(u8 taskId)
+{
+    u8 i;
+    u8 categories[CONTESTANT_COUNT];
+    u8 leaderIds[CONTESTANT_COUNT];
+
+    *(u32 *)categories = 0;
+    *(u32 *)leaderIds = 0;
+
+    for (i = 0; i < gNumLinkContestPlayers; i++)
+        categories[i] = gTasks[taskId].data[i + 1];
+
+    for (i = 0; i < gNumLinkContestPlayers && categories[0] == categories[i]; i++)
+        ;
+
+    if (i == gNumLinkContestPlayers)
+        gSpecialVar_0x8004 = FALSE;
+    else
+        gSpecialVar_0x8004 = TRUE;
+
+    for (i = 0; i < gNumLinkContestPlayers; i++)
+        leaderIds[i] = gTasks[taskId].data[i + 5];
+
+    gContestLinkLeaderIndex = LinkContest_GetLeaderIndex(leaderIds);
+    CalculateRound1Points(gSpecialVar_ContestCategory);
+    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateRound1Points,
+                                Task_LinkContest_CalculateTurnOrderRS);
 }
 #endif
 

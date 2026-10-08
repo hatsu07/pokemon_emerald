@@ -158,7 +158,7 @@ SECTIONS {
         c/contest_util_task_start_communicate_rng_rs.o(.text);
         c/contest_util_task_start_communicate_leader_ids_rs.o(.text);
         c/contest_util_task_start_communicate_category_rs.o(.text);
-        asm/contest_util.o(.text.contest_util_after_task_start_communicate_category_rs);
+        c/contest_util_task_link_contest_set_up_contest_rs.o(.text);
         c/contest_util_task_link_contest_calculate_turn_order_rs.o(.text);
         c/contest_util_link_contest_get_leader_index.o(.text);
         c/contest_util_task_link_contest_finalize_connection.o(.text);
