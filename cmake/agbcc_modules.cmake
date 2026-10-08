@@ -6070,6 +6070,15 @@ add_custom_target(contest_util_task_update_contest_result_bar_candidate
     DEPENDS "${CONTEST_UTIL_TASK_UPDATE_CONTEST_RESULT_BAR_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_UPDATE_CONTEST_RESULT_BAR_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_UPDATE_CONTEST_RESULT_BARS contest_util_update_contest_result_bars NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "UpdateContestResultBars=552"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_UPDATE_CONTEST_RESULT_BARS)
+add_custom_target(contest_util_update_contest_result_bars_candidate
+    DEPENDS "${CONTEST_UTIL_UPDATE_CONTEST_RESULT_BARS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_UPDATE_CONTEST_RESULT_BARS_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES

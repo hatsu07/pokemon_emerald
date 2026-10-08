@@ -173,24 +173,31 @@ struct ContestTextPrinterTemplateCompat
     u8 shadowColor:4;
 };
 
-struct ContestResultsBarStateCompat;
-
-union ContestResultsStorageCompat
-{
-    struct ContestResultsBarStateCompat *data;
-    void *buffers[8];
-};
-
-struct ContestResultsCompat
-{
-    union ContestResultsStorageCompat storage;
-};
-
 struct ContestResultsBarStateCompat
 {
     u8 filler00[0xC];
     s16 barLength[4];
     u8 numBarsUpdating;
+};
+
+struct ContestMonResultsCompat
+{
+    s32 relativePreliminaryPoints;
+    s32 relativeRound2Points;
+    u32 barLengthPreliminary;
+    u32 barLengthRound2;
+    bool8 lostPoints;
+    u8 numStars;
+    u8 numHearts;
+};
+
+struct ContestResultsCompat
+{
+    struct ContestResultsBarStateCompat *data;
+    struct ContestMonResultsCompat (*monResults)[4];
+    void *unusedBg;
+    void *tilemapBuffers[4];
+    void *unused;
 };
 
 typedef char ContestPokemonCompatSizeCheck[(sizeof(struct ContestPokemonCompat) == 0x40) ? 1 : -1];
@@ -206,6 +213,7 @@ typedef char ContestTextPrinterTemplateCompatSizeCheck[(sizeof(struct ContestTex
 typedef char ContestResultsCompatSizeCheck[(sizeof(struct ContestResultsCompat) == 0x20) ? 1 : -1];
 typedef char ContestResultsBarValuesOffsetCheck[
     ((u32)&((struct ContestResultsBarStateCompat *)0)->barLength == 0xC) ? 1 : -1];
+typedef char ContestMonResultsCompatSizeCheck[(sizeof(struct ContestMonResultsCompat) == 0x14) ? 1 : -1];
 
 extern struct SaveBlock1ContestScriptCompat *gSaveBlock1Ptr;
 extern struct ContestPokemonCompat gContestMons[];
@@ -269,6 +277,7 @@ void BufferContestantMonSpecies(void);
 void GiveMonContestRibbon(void);
 bool8 HasMonWonThisContestBefore(void);
 void TryEnterContestMon(void);
+void Task_UpdateContestResultBar(u8 taskId);
 void SaveContestWinner(u8 rank);
 void SetMainCallback2(void (*callback)(void));
 void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
@@ -311,6 +320,7 @@ void PutWindowTilemap(u8 windowId);
 void *AllocZeroed(u32 size);
 void Free(void *ptr);
 void FillBgTilemapBufferRect_Palette0(u8 bg, u16 tileNum, u8 x, u8 y, u8 width, u8 height);
+void PlaySE(u16 songNum);
 
 u8 GetMultiplayerId(void);
 u16 Random(void);
@@ -1090,22 +1100,22 @@ void AddContestTextPrinter(u32 windowId, const u8 *str)
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_FREE_CONTEST_RESULTS)
 void FreeContestResults(void)
 {
-    Free(sContestResults->storage.buffers[0]);
-    sContestResults->storage.buffers[0] = NULL;
-    Free(sContestResults->storage.buffers[1]);
-    sContestResults->storage.buffers[1] = NULL;
-    Free(sContestResults->storage.buffers[2]);
-    sContestResults->storage.buffers[2] = NULL;
-    Free(sContestResults->storage.buffers[3]);
-    sContestResults->storage.buffers[3] = NULL;
-    Free(sContestResults->storage.buffers[4]);
-    sContestResults->storage.buffers[4] = NULL;
-    Free(sContestResults->storage.buffers[5]);
-    sContestResults->storage.buffers[5] = NULL;
-    Free(sContestResults->storage.buffers[6]);
-    sContestResults->storage.buffers[6] = NULL;
-    Free(sContestResults->storage.buffers[7]);
-    sContestResults->storage.buffers[7] = NULL;
+    Free(sContestResults->data);
+    sContestResults->data = NULL;
+    Free(sContestResults->monResults);
+    sContestResults->monResults = NULL;
+    Free(sContestResults->unusedBg);
+    sContestResults->unusedBg = NULL;
+    Free(sContestResults->tilemapBuffers[0]);
+    sContestResults->tilemapBuffers[0] = NULL;
+    Free(sContestResults->tilemapBuffers[1]);
+    sContestResults->tilemapBuffers[1] = NULL;
+    Free(sContestResults->tilemapBuffers[2]);
+    sContestResults->tilemapBuffers[2] = NULL;
+    Free(sContestResults->tilemapBuffers[3]);
+    sContestResults->tilemapBuffers[3] = NULL;
+    Free(sContestResults->unused);
+    sContestResults->unused = NULL;
     Free(sContestResults);
     sContestResults = NULL;
     FreeMonSpritesGfx();
@@ -1116,14 +1126,14 @@ void FreeContestResults(void)
 void AllocContestResults(void)
 {
     sContestResults = AllocZeroed(0x20);
-    sContestResults->storage.buffers[0] = AllocZeroed(0x18);
-    sContestResults->storage.buffers[1] = AllocZeroed(0x50);
-    sContestResults->storage.buffers[2] = AllocZeroed(0x800);
-    sContestResults->storage.buffers[3] = AllocZeroed(0x800);
-    sContestResults->storage.buffers[4] = AllocZeroed(0x800);
-    sContestResults->storage.buffers[5] = AllocZeroed(0x800);
-    sContestResults->storage.buffers[6] = AllocZeroed(0x800);
-    sContestResults->storage.buffers[7] = AllocZeroed(0x1000);
+    sContestResults->data = AllocZeroed(0x18);
+    sContestResults->monResults = AllocZeroed(0x50);
+    sContestResults->unusedBg = AllocZeroed(0x800);
+    sContestResults->tilemapBuffers[0] = AllocZeroed(0x800);
+    sContestResults->tilemapBuffers[1] = AllocZeroed(0x800);
+    sContestResults->tilemapBuffers[2] = AllocZeroed(0x800);
+    sContestResults->tilemapBuffers[3] = AllocZeroed(0x800);
+    sContestResults->unused = AllocZeroed(0x1000);
     AllocateMonSpritesGfx();
 }
 #endif
@@ -1140,31 +1150,31 @@ void Task_UpdateContestResultBar(u8 taskId)
 
     if (direction != 0)
     {
-        if (sContestResults->storage.data->barLength[monId] <= 0)
+        if (sContestResults->data->barLength[monId] <= 0)
             minMaxReached = TRUE;
     }
     else
     {
-        if (sContestResults->storage.data->barLength[monId] >= 0x58)
+        if (sContestResults->data->barLength[monId] >= 0x58)
             minMaxReached = TRUE;
     }
 
-    if (sContestResults->storage.data->barLength[monId] == target)
+    if (sContestResults->data->barLength[monId] == target)
         targetReached = TRUE;
 
     if (!targetReached)
     {
         if (minMaxReached)
         {
-            sContestResults->storage.data->barLength[monId] = target;
+            sContestResults->data->barLength[monId] = target;
         }
         else if (direction != 0)
         {
-            sContestResults->storage.data->barLength[monId]--;
+            sContestResults->data->barLength[monId]--;
         }
         else
         {
-            sContestResults->storage.data->barLength[monId]++;
+            sContestResults->data->barLength[monId]++;
         }
     }
 
@@ -1175,10 +1185,10 @@ void Task_UpdateContestResultBar(u8 taskId)
 
         for (i = 0; i < 11; i++)
         {
-            if (sContestResults->storage.data->barLength[monId] >= (i + 1) * 8)
+            if (sContestResults->data->barLength[monId] >= (i + 1) * 8)
                 tileOffset = 8;
-            else if (sContestResults->storage.data->barLength[monId] >= i * 8)
-                tileOffset = sContestResults->storage.data->barLength[monId] % 8;
+            else if (sContestResults->data->barLength[monId] >= i * 8)
+                tileOffset = sContestResults->data->barLength[monId] % 8;
             else
                 tileOffset = 0;
 
@@ -1192,9 +1202,74 @@ void Task_UpdateContestResultBar(u8 taskId)
 
     if (targetReached)
     {
-        sContestResults->storage.data->numBarsUpdating--;
+        sContestResults->data->numBarsUpdating--;
         DestroyTask(taskId);
     }
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_UPDATE_CONTEST_RESULT_BARS)
+void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
+{
+    int i, taskId;
+    u32 target;
+    u8 numIncreasing = 0, numDecreasing = 0;
+
+    if (!isRound2)
+    {
+        for (i = 0; i < 4; i++)
+        {
+            u8 numStars = (*sContestResults->monResults)[i].numStars;
+            if (numUpdates < numStars)
+            {
+                FillBgTilemapBufferRect_Palette0(1, 0x60B3, ((19 + numStars) - numUpdates) - 1, i * 3 + 5, 1, 1);
+                taskId = CreateTask(Task_UpdateContestResultBar, 10);
+                target = (((*sContestResults->monResults)[i].barLengthPreliminary << 16) / (*sContestResults->monResults)[i].numStars) * (numUpdates + 1);
+                if ((target & 0xFFFF) > 0x7FFF)
+                    target += 0x10000;
+                gTasks[taskId].data[0] = i;
+                gTasks[taskId].data[1] = target >> 16;
+                sContestResults->data->numBarsUpdating++;
+                numIncreasing++;
+            }
+        }
+    }
+    else
+    {
+        for (i = 0; i < 4; i++)
+        {
+            s8 numHearts = (*sContestResults->monResults)[i].numHearts;
+            u32 tile = (*sContestResults->monResults)[i].lostPoints ? 0x60A5 : 0x60A3;
+            if (numUpdates < numHearts)
+            {
+                FillBgTilemapBufferRect_Palette0(1, tile, ((19 + numHearts) - numUpdates) - 1, i * 3 + 6, 1, 1);
+                taskId = CreateTask(Task_UpdateContestResultBar, 10);
+                target = (((*sContestResults->monResults)[i].barLengthRound2 << 16) / (*sContestResults->monResults)[i].numHearts) * (numUpdates + 1);
+                if ((target & 0xFFFF) > 0x7FFF)
+                    target += 0x10000;
+                gTasks[taskId].data[0] = i;
+                if ((*sContestResults->monResults)[i].lostPoints)
+                {
+                    gTasks[taskId].data[2] = TRUE;
+                    numDecreasing++;
+                }
+                else
+                {
+                    numIncreasing++;
+                }
+                if ((*sContestResults->monResults)[i].lostPoints)
+                    gTasks[taskId].data[1] = -(target >> 16) + (*sContestResults->monResults)[i].barLengthPreliminary;
+                else
+                    gTasks[taskId].data[1] = (target >> 16) + (*sContestResults->monResults)[i].barLengthPreliminary;
+                sContestResults->data->numBarsUpdating++;
+            }
+        }
+    }
+
+    if (numDecreasing)
+        PlaySE(0x16);
+    if (numIncreasing)
+        PlaySE(0x15);
 }
 #endif
 
