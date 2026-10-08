@@ -141,7 +141,7 @@ SECTIONS {
         asm/contest_util.o(.text);
         c/contest_util_get_contest_winner_id.o(.text);
         c/contest_util_buffer_contest_winner_trainer_name.o(.text);
-        asm/contest_util.o(.text.contest_util_after_buffer_contest_winner_trainer_name);
+        c/contest_util_buffer_contest_winner_mon_name.o(.text);
         c/contest_util_cb2_set_start_contest_callback.o(.text);
         c/contest_util_task_start_contest.o(.text);
         c/contest_util_start_contest.o(.text);

@@ -303,6 +303,7 @@ void Task_LinkContest_WaitDisconnect(u8 taskId);
 void Task_LinkContest_Disconnect(u8 taskId);
 void GetContestWinnerId(void);
 void BufferContestWinnerTrainerName(void);
+void BufferContestWinnerMonName(void);
 void Task_LinkContest_StartCommunicationEm(u8 taskId);
 void SortContestants(bool8 arg);
 u8 LinkContest_GetLeaderIndex(u8 *leaderIds);
@@ -494,6 +495,24 @@ void BufferContestWinnerTrainerName(void)
         } while (gContestFinalStandings[i] != 0);
     }
     StringCopy(gStringVar3, gContestMons[i].trainerName);
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_BUFFER_CONTEST_WINNER_MON_NAME)
+void BufferContestWinnerMonName(void)
+{
+    u8 i = 0;
+
+    if (gContestFinalStandings[i] != 0)
+    {
+        do
+        {
+            i++;
+            if (i > 3)
+                break;
+        } while (gContestFinalStandings[i] != 0);
+    }
+    StringCopy(gStringVar1, gContestMons[i].nickname);
 }
 #endif
 
