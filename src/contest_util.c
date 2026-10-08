@@ -2070,7 +2070,7 @@ void ReducePlayerPartyToSelectedMons(void)
 /* Contest results: sliding text box, owned by contest_util.c. */
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_START_TEXT_BOX_SLIDE_IN)
 void SpriteCB_TextBoxSlideIn(struct Sprite *sprite);
-void StartTextBoxSlideIn(s16 x, s16 y, s16 duration, s16 speed)
+void StartTextBoxSlideIn(s16 x, s16 y, u16 duration, s16 speed)
 {
     struct Sprite *sprite = &gSprites[((u8 *)sContestResults->data)[0]];
     sprite->x = 272;
@@ -2783,4 +2783,41 @@ finish_state:
     }
 }
 
+#endif
+
+/* コンテスト予選結果の表示とテキストウィンドウのスライド処理。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_ANNOUNCE_PRELIMINARY_RESULTS)
+extern void DrawResultsTextWindow(const u8 *str, u8 spriteId);
+extern const u8 gText_AnnouncingResults[];
+extern const u8 gText_PreliminaryResults[];
+extern void Task_FlashStarsAndHearts(u8 taskId);
+extern void Task_ShowPreliminaryResults(u8 taskId);
+void Task_AnnouncePreliminaryResults(u8 taskId)
+{
+    if (gTasks[taskId].data[0] == 0)
+    {
+        CreateTask(Task_FlashStarsAndHearts, 20);
+        DrawResultsTextWindow(gText_AnnouncingResults, sContestResults->data->filler00[0]);
+        StartTextBoxSlideIn(GetResultsTextWindowX(gText_AnnouncingResults), 0x90, 0x78, 0x440);
+        gTasks[taskId].data[0]++;
+    }
+else if (gTasks[taskId].data[0] == 1)
+    {
+        if (sContestResults->data->filler00[4] == 0) { gTasks[taskId].data[1] = 0; gTasks[taskId].data[0]++; }
+    }
+else if (gTasks[taskId].data[0] == 2)
+    {
+        if (++gTasks[taskId].data[1] == 21) { gTasks[taskId].data[1] = 0; gTasks[taskId].data[0]++; }
+    }
+else if (gTasks[taskId].data[0] == 3)
+    {
+        DrawResultsTextWindow(gText_PreliminaryResults, sContestResults->data->filler00[0]);
+        StartTextBoxSlideIn(GetResultsTextWindowX(gText_PreliminaryResults), 0x90, 0xFFFF, 0x440);
+        gTasks[taskId].data[0]++;
+    }
+else if (gTasks[taskId].data[0] == 4)
+    {
+        if (sContestResults->data->filler00[4] == 2) { gTasks[taskId].data[0] = 0; gTasks[taskId].func = Task_ShowPreliminaryResults; }
+    }
+}
 #endif

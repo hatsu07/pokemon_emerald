@@ -8942,3 +8942,12 @@ add_agbcc_module(CONTEST_UTIL_TASK_SHOW_CONTEST_RESULTS contest_util_task_show_c
 add_custom_target(contest_util_task_show_contest_results_candidate
     DEPENDS "${CONTEST_UTIL_TASK_SHOW_CONTEST_RESULTS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_SHOW_CONTEST_RESULTS_C_OBJECT}")
+
+# Exact prelink-matched preliminary announcement; StartTextBoxSlideIn u16 duration.
+add_agbcc_module(CONTEST_UTIL_TASK_ANNOUNCE_PRELIMINARY_RESULTS contest_util_task_announce_preliminary_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_AnnouncePreliminaryResults=244"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_ANNOUNCE_PRELIMINARY_RESULTS)
+add_custom_target(contest_util_task_announce_preliminary_results_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_ANNOUNCE_PRELIMINARY_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_ANNOUNCE_PRELIMINARY_RESULTS_C_OBJECT}")

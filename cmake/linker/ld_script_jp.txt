@@ -147,7 +147,7 @@ SECTIONS {
         c/contest_util_task_wait_for_link_partners_before_results.o(.text);
         c/contest_util_task_communicate_mon_idxs_for_results.o(.text);
         c/contest_util_task_wait_for_link_partner_mon_idxs.o(.text);
-        asm/contest_util.o(.text.contest_util_after_link_monidxs);
+        c/contest_util_task_announce_preliminary_results.o(.text);
         c/contest_util_task_show_preliminary_results.o(.text);
         asm/contest_util.o(.text.contest_util_after_show_preliminary);
         c/contest_util_task_show_round2_results.o(.text);

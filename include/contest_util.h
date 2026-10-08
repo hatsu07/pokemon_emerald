@@ -45,7 +45,7 @@ void CB2_ReturnFromChooseBattleFrontierParty(void);
 void ReducePlayerPartyToSelectedMons(void);
 
 struct Sprite;
-void StartTextBoxSlideIn(s16 x, s16 y, s16 duration, s16 speed);
+void StartTextBoxSlideIn(s16 x, s16 y, u16 duration, s16 speed);
 void StartTextBoxSlideOut(u16 speed);
 void EndTextBoxSlideOut(struct Sprite *sprite);
 
