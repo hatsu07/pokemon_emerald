@@ -2798,24 +2798,6 @@ _080F76E0: .4byte gSprites
 _080F76E4: .4byte sContestResults
 	thumb_func_end CreateResultsTextWindowSprites
 
-	thumb_func_start GetResultsTextWindowX
-GetResultsTextWindowX:
-	push {lr}
-	bl StringLength
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x16
-	movs r0, #0x78
-	subs r0, r0, r1
-	lsls r0, r0, #0x10
-	ldr r1, _080F7704
-	adds r0, r0, r1
-	lsrs r0, r0, #0x10
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080F7704: .4byte 0xFFF80000
-	thumb_func_end GetResultsTextWindowX
 
 	.section .text.contest_util_tail, "ax", %progbits
 
@@ -2913,62 +2895,8 @@ _080F7878: .4byte sContestResults
 _080F787C: .4byte 0xFFFF0000
 	thumb_func_end SpriteCB_EndTextBoxSlideIn
 
-	thumb_func_start SpriteCB_TextBoxSlideOut
-SpriteCB_TextBoxSlideOut:
-	push {r4, r5, r6, r7, lr}
-	adds r3, r0, #0
-	ldrh r2, [r3, #0x3a]
-	ldrh r0, [r3, #0x3c]
-	adds r2, r2, r0
-	lsls r1, r2, #0x10
-	asrs r1, r1, #0x18
-	ldrh r0, [r3, #0x20]
-	subs r0, r0, r1
-	strh r0, [r3, #0x20]
-	movs r0, #0xff
-	ands r2, r0
-	strh r2, [r3, #0x3c]
-	movs r4, #0
-	ldr r6, _080F78E4
-	movs r5, #0x40
-	adds r2, r3, #0
-	adds r2, #0x2e
-_080F78A4:
-	movs r1, #0
-	ldrsh r0, [r2, r1]
-	lsls r1, r0, #4
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r6
-	ldrh r0, [r3, #0x24]
-	ldrh r7, [r3, #0x20]
-	adds r0, r0, r7
-	adds r0, r0, r5
-	strh r0, [r1, #0x20]
-	adds r5, #0x40
-	adds r2, #2
-	adds r4, #1
-	cmp r4, #2
-	ble _080F78A4
-	movs r1, #0x20
-	ldrsh r0, [r3, r1]
-	movs r2, #0x24
-	ldrsh r1, [r3, r2]
-	adds r0, r0, r1
-	movs r1, #0xe0
-	rsbs r1, r1, #0
-	cmp r0, r1
-	bge _080F78DC
-	adds r0, r3, #0
-	bl EndTextBoxSlideOut
-_080F78DC:
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F78E4: .4byte gSprites
-	thumb_func_end SpriteCB_TextBoxSlideOut
 
+	.section .text.contest_util_after_slideout, "ax", %progbits
 	thumb_func_start ShowLinkResultsTextBox
 ShowLinkResultsTextBox:
 	push {r4, r5, r6, r7, lr}

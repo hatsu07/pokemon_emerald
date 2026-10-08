@@ -8710,3 +8710,21 @@ add_agbcc_module(CONTEST_UTIL_END_TEXT_BOX_SLIDE_OUT contest_util_end_text_box_s
 add_custom_target(contest_util_end_text_box_slide_out_candidate
     DEPENDS "${CONTEST_UTIL_END_TEXT_BOX_SLIDE_OUT_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_END_TEXT_BOX_SLIDE_OUT_C_OBJECT}")
+
+
+# Contest result text box C migration (prelink matched batch5063).
+add_agbcc_module(CONTEST_UTIL_GET_RESULTS_TEXT_WINDOW_X contest_util_get_results_text_window_x NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "GetResultsTextWindowX=32"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_GET_RESULTS_TEXT_WINDOW_X)
+add_custom_target(contest_util_get_results_text_window_x_candidate
+    DEPENDS "${CONTEST_UTIL_GET_RESULTS_TEXT_WINDOW_X_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_GET_RESULTS_TEXT_WINDOW_X_C_OBJECT}")
+
+add_agbcc_module(CONTEST_UTIL_SPRITE_CB_TEXT_BOX_SLIDE_OUT contest_util_sprite_cb_text_box_slide_out NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "SpriteCB_TextBoxSlideOut=104"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_SPRITE_CB_TEXT_BOX_SLIDE_OUT)
+add_custom_target(contest_util_sprite_cb_text_box_slide_out_candidate
+    DEPENDS "${CONTEST_UTIL_SPRITE_CB_TEXT_BOX_SLIDE_OUT_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_SPRITE_CB_TEXT_BOX_SLIDE_OUT_C_OBJECT}")

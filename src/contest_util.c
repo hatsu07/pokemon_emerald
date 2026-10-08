@@ -2110,3 +2110,28 @@ void EndTextBoxSlideOut(struct Sprite *sprite)
     ((u8 *)sContestResults->data)[4] = 0;
 }
 #endif
+
+/* Contest result text box: byte-matched callbacks. */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_GET_RESULTS_TEXT_WINDOW_X)
+extern u32 StringLength(const u8 *string);
+u16 GetResultsTextWindowX(const u8 *str)
+{
+    u32 width = (120 - ((u8)StringLength(str) << 2)) << 16;
+    return (width + 0xFFF80000) >> 16;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SPRITE_CB_TEXT_BOX_SLIDE_OUT)
+void EndTextBoxSlideOut(struct Sprite *sprite);
+void SpriteCB_TextBoxSlideOut(struct Sprite *sprite)
+{
+    s32 i;
+    s32 step = (u16)sprite->data[6] + (u16)sprite->data[7];
+    sprite->x -= (s16)step >> 8;
+    sprite->data[7] = step & 0xFF;
+    for (i = 0; i < 3; ++i)
+        gSprites[sprite->data[i]].x = sprite->x + sprite->x2 + (i + 1) * 64;
+    if (sprite->x + sprite->x2 < -224)
+        EndTextBoxSlideOut(sprite);
+}
+#endif
