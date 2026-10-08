@@ -148,7 +148,8 @@ SECTIONS {
         c/contest_util_get_contest_player_id.o(.text);
         c/contest_util_contest_link_transfer.o(.text);
         c/contest_util_task_start_communication.o(.text);
-        asm/contest_util.o(.text.contest_util_after_task_start_communication);
+        c/contest_util_task_start_communicate_rng_rs.o(.text);
+        asm/contest_util.o(.text.contest_util_after_task_start_communicate_rng_rs);
         c/contest_script_pokemon_util.o(.text);
         asm/field_poison.o(.text);
         c/fldeff_misc_computer_screen_open_effect.o(.text);

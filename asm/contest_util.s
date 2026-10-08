@@ -5582,22 +5582,7 @@ _080F8C4C: .4byte gStringVar1
 _080F8C50: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestWinnerMonName
 
-	.section .text.contest_util_after_task_start_communication, "ax", %progbits
-	thumb_func_start Task_StartCommunicateRngRS
-Task_StartCommunicateRngRS:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _080F8E00
-	ldr r2, _080F8E04
-	bl SetTaskFuncWithFollowupFunc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F8E00: .4byte Task_LinkContest_CommunicateRngRS
-_080F8E04: .4byte Task_StartCommunicateLeaderIdsRS
-	thumb_func_end Task_StartCommunicateRngRS
-
+	.section .text.contest_util_after_task_start_communicate_rng_rs, "ax", %progbits
 	thumb_func_start Task_StartCommunicateLeaderIdsRS
 Task_StartCommunicateLeaderIdsRS:
 	push {lr}

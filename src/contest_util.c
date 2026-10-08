@@ -290,6 +290,8 @@ void Task_StartCommunication(u8 taskId);
 void CreateContestMonFromParty(u8 partyIndex);
 void Task_LinkContest_CommunicateMonsRS(u8 taskId);
 void Task_StartCommunicateRngRS(u8 taskId);
+void Task_LinkContest_CommunicateRngRS(u8 taskId);
+void Task_StartCommunicateLeaderIdsRS(u8 taskId);
 void Task_LinkContest_StartCommunicationEm(u8 taskId);
 
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
@@ -379,6 +381,14 @@ void Task_StartCommunication(u8 taskId)
         CreateContestMonFromParty(gContestMonPartyIndex);
         gTasks[taskId].func = Task_LinkContest_StartCommunicationEm;
     }
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_START_COMMUNICATE_RNG_RS)
+void Task_StartCommunicateRngRS(u8 taskId)
+{
+    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateRngRS,
+                                Task_StartCommunicateLeaderIdsRS);
 }
 #endif
 
