@@ -5486,34 +5486,7 @@ _080F8B9C: .4byte gContestMonRound1Points
 _080F8BA0: .4byte gSpecialVar_0x8006
 	thumb_func_end GetContestMonCondition
 
-	thumb_func_start GetContestWinnerId
-GetContestWinnerId:
-	push {lr}
-	movs r1, #0
-	ldr r2, _080F8BCC
-	ldrb r0, [r2]
-	ldr r3, _080F8BD0
-	cmp r0, #0
-	beq _080F8BC4
-_080F8BB2:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #3
-	bhi _080F8BC4
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080F8BB2
-_080F8BC4:
-	strh r1, [r3]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F8BCC: .4byte gContestFinalStandings
-_080F8BD0: .4byte gSpecialVar_0x8005
-	thumb_func_end GetContestWinnerId
-
+	.section .text.contest_util_after_get_contest_winner_id, "ax", %progbits
 	thumb_func_start BufferContestWinnerTrainerName
 BufferContestWinnerTrainerName:
 	push {r4, lr}

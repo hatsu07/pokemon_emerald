@@ -300,6 +300,7 @@ void Task_LinkContest_CommunicateRngJP(u8 taskId);
 void Task_LinkContest_FinalizeConnection(u8 taskId);
 void Task_LinkContest_WaitDisconnect(u8 taskId);
 void Task_LinkContest_Disconnect(u8 taskId);
+void GetContestWinnerId(void);
 void Task_LinkContest_StartCommunicationEm(u8 taskId);
 void SortContestants(bool8 arg);
 u8 LinkContest_GetLeaderIndex(u8 *leaderIds);
@@ -455,6 +456,24 @@ void Task_LinkContest_FinalizeConnection(u8 taskId)
         ScriptContext2_Disable();
         EnableBothScriptContexts();
     }
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_GET_CONTEST_WINNER_ID)
+void GetContestWinnerId(void)
+{
+    u8 i = 0;
+
+    if (gContestFinalStandings[i] != 0)
+    {
+        do
+        {
+            i++;
+            if (i > 3)
+                break;
+        } while (gContestFinalStandings[i] != 0);
+    }
+    gSpecialVar_0x8005 = i;
 }
 #endif
 

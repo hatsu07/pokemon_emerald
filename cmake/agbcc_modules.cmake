@@ -6124,6 +6124,15 @@ add_custom_target(contest_util_task_link_contest_finalize_connection_candidate
     DEPENDS "${CONTEST_UTIL_TASK_LINK_CONTEST_FINALIZE_CONNECTION_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_LINK_CONTEST_FINALIZE_CONNECTION_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_GET_CONTEST_WINNER_ID contest_util_get_contest_winner_id NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "GetContestWinnerId=48"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_GET_CONTEST_WINNER_ID)
+add_custom_target(contest_util_get_contest_winner_id_candidate
+    DEPENDS "${CONTEST_UTIL_GET_CONTEST_WINNER_ID_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_GET_CONTEST_WINNER_ID_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES
