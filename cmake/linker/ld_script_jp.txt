@@ -139,6 +139,7 @@ SECTIONS {
         asm/secret_base.o(.text);
         asm/tv.o(.text);
         asm/contest_util.o(.text);
+        c/contest_util_get_contest_mon_condition_ranking.o(.text);
         c/contest_util_get_contest_mon_condition.o(.text);
         c/contest_util_get_contest_winner_id.o(.text);
         c/contest_util_buffer_contest_winner_trainer_name.o(.text);

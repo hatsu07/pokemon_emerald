@@ -303,6 +303,7 @@ void Task_LinkContest_WaitDisconnect(u8 taskId);
 void Task_LinkContest_Disconnect(u8 taskId);
 void GetContestWinnerId(void);
 void GetContestMonCondition(void);
+void GetContestMonConditionRanking(void);
 void BufferContestWinnerTrainerName(void);
 void BufferContestWinnerMonName(void);
 void Task_LinkContest_StartCommunicationEm(u8 taskId);
@@ -485,6 +486,24 @@ void GetContestWinnerId(void)
 void GetContestMonCondition(void)
 {
     gSpecialVar_0x8004 = gContestMonRound1Points[gSpecialVar_0x8006];
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_GET_CONTEST_MON_CONDITION_RANKING)
+void GetContestMonConditionRanking(void)
+{
+    u8 i = 0;
+    u8 rank = 0;
+    u16 *result = &gSpecialVar_0x8004;
+    s16 *points = gContestMonRound1Points;
+    s16 condition = points[gSpecialVar_0x8006];
+
+    for (; i <= 3; i++)
+    {
+        if (condition < points[i])
+            rank++;
+    }
+    *result = rank;
 }
 #endif
 

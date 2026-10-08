@@ -5430,45 +5430,6 @@ _080F8B34: .4byte gSpecialVar_0x8006
 _080F8B38: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestantMonNickname
 
-	thumb_func_start GetContestMonConditionRanking
-GetContestMonConditionRanking:
-	push {r4, r5, r6, lr}
-	movs r1, #0
-	movs r2, #0
-	ldr r5, _080F8B78
-	ldr r4, _080F8B7C
-	ldr r0, _080F8B80
-	ldrh r0, [r0]
-	lsls r0, r0, #1
-	adds r0, r0, r4
-	movs r6, #0
-	ldrsh r3, [r0, r6]
-_080F8B52:
-	lsls r0, r1, #1
-	adds r0, r0, r4
-	movs r6, #0
-	ldrsh r0, [r0, r6]
-	cmp r3, r0
-	bge _080F8B64
-	adds r0, r2, #1
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-_080F8B64:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #3
-	bls _080F8B52
-	strh r2, [r5]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F8B78: .4byte gSpecialVar_0x8004
-_080F8B7C: .4byte gContestMonRound1Points
-_080F8B80: .4byte gSpecialVar_0x8006
-	thumb_func_end GetContestMonConditionRanking
-
 	.section .text.contest_util_after_task_start_communicate_category_rs, "ax", %progbits
 	thumb_func_start Task_LinkContest_SetUpContestRS
 Task_LinkContest_SetUpContestRS:
