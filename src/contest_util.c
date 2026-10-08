@@ -225,6 +225,7 @@ void BufferContestantMonNickname(void);
 void BufferContestantMonSpecies(void);
 void GiveMonContestRibbon(void);
 bool8 HasMonWonThisContestBefore(void);
+void TryEnterContestMon(void);
 void SaveContestWinner(u8 rank);
 void SetMainCallback2(void (*callback)(void));
 void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
@@ -237,6 +238,8 @@ u32 GetMonData(struct PokemonCompat *mon, s32 field);
 void SetMonData(struct PokemonCompat *mon, s32 field, const void *data);
 u8 GetRibbonCount(struct PokemonCompat *mon);
 void TryPutSpotTheCutiesOnAir(struct PokemonCompat *mon, u8 ribbonField);
+u8 GetContestEntryEligibility(struct PokemonCompat *mon);
+void SetContestants(u8 category, u8 rank);
 
 u8 FindTaskIdByFunc(TaskFuncCompat func);
 u8 CreateTask(TaskFuncCompat func, u8 priority);
@@ -996,6 +999,20 @@ bool8 HasMonWonThisContestBefore(void)
         break;
     }
     return hasWon;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TRY_ENTER_CONTEST_MON)
+void TryEnterContestMon(void)
+{
+    u8 result = GetContestEntryEligibility(&gPlayerParty[gContestMonPartyIndex]);
+
+    if (result != 0)
+    {
+        SetContestants(gSpecialVar_ContestCategory, gSpecialVar_ContestRank);
+        CalculateRound1Points(gSpecialVar_ContestCategory);
+    }
+    gSpecialVar_Result = result;
 }
 #endif
 

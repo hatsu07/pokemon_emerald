@@ -6025,6 +6025,15 @@ add_custom_target(contest_util_has_mon_won_this_contest_before_candidate
     DEPENDS "${CONTEST_UTIL_HAS_MON_WON_THIS_CONTEST_BEFORE_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_HAS_MON_WON_THIS_CONTEST_BEFORE_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_TRY_ENTER_CONTEST_MON contest_util_try_enter_contest_mon NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "TryEnterContestMon=76"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TRY_ENTER_CONTEST_MON)
+add_custom_target(contest_util_try_enter_contest_mon_candidate
+    DEPENDS "${CONTEST_UTIL_TRY_ENTER_CONTEST_MON_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TRY_ENTER_CONTEST_MON_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES

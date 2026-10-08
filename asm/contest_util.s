@@ -5004,39 +5004,3 @@ AddContestTextPrinter:
 	bx r0
 	.align 2, 0
 	thumb_func_end AddContestTextPrinter
-
-	thumb_func_start TryEnterContestMon
-TryEnterContestMon:
-	push {r4, r5, lr}
-	ldr r0, _080F87F8
-	ldrb r1, [r0]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _080F87FC
-	adds r0, r0, r1
-	bl GetContestEntryEligibility
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	adds r5, r0, #0
-	cmp r5, #0
-	beq _080F87EE
-	ldr r4, _080F8800
-	ldrb r0, [r4]
-	ldr r1, _080F8804
-	ldrb r1, [r1]
-	bl SetContestants
-	ldrb r0, [r4]
-	bl CalculateRound1Points
-_080F87EE:
-	ldr r0, _080F8808
-	strh r5, [r0]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F87F8: .4byte gContestMonPartyIndex
-_080F87FC: .4byte gPlayerParty
-_080F8800: .4byte gSpecialVar_ContestCategory
-_080F8804: .4byte gSpecialVar_ContestRank
-_080F8808: .4byte gSpecialVar_Result
-	thumb_func_end TryEnterContestMon

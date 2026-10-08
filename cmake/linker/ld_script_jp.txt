@@ -139,6 +139,7 @@ SECTIONS {
         asm/secret_base.o(.text);
         asm/tv.o(.text);
         asm/contest_util.o(.text);
+        c/contest_util_try_enter_contest_mon.o(.text);
         c/contest_util_has_mon_won_this_contest_before.o(.text);
         c/contest_util_give_mon_contest_ribbon.o(.text);
         c/contest_util_buffer_contestant_trainer_name.o(.text);
