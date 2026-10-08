@@ -928,6 +928,26 @@ s8 GetNumRound2Points(u8 contestant, bool8 isAtResults)
 }
 #endif
 
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_GET_NUM_PRELIMINARY_POINTS)
+u8 GetNumPreliminaryPoints(u8 contestant, bool8 isAtResults)
+{
+    u32 condition = gContestMonRound1Points[contestant] << 16;
+    u32 numStars = condition / 0x3F;
+
+    if (numStars & 0xFFFF)
+        numStars += 0x10000;
+
+    numStars >>= 16;
+    if (numStars == 0 && condition)
+        numStars = 1;
+
+    if (isAtResults && numStars > 10)
+        numStars = 10;
+
+    return numStars;
+}
+#endif
+
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SCRIPT_POKEMON_UTIL)
 void SetContestTrainerGfxIds(void)
 {

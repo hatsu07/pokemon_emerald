@@ -6178,6 +6178,15 @@ add_custom_target(contest_util_get_num_round2_points_candidate
     DEPENDS "${CONTEST_UTIL_GET_NUM_ROUND2_POINTS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_GET_NUM_ROUND2_POINTS_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_GET_NUM_PRELIMINARY_POINTS contest_util_get_num_preliminary_points NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "GetNumPreliminaryPoints=84"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_GET_NUM_PRELIMINARY_POINTS)
+add_custom_target(contest_util_get_num_preliminary_points_candidate
+    DEPENDS "${CONTEST_UTIL_GET_NUM_PRELIMINARY_POINTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_GET_NUM_PRELIMINARY_POINTS_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES
