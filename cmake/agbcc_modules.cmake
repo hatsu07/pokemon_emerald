@@ -6007,6 +6007,15 @@ add_custom_target(contest_util_buffer_contestant_mon_species_candidate
     DEPENDS "${CONTEST_UTIL_BUFFER_CONTESTANT_MON_SPECIES_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_BUFFER_CONTESTANT_MON_SPECIES_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_GIVE_MON_CONTEST_RIBBON contest_util_give_mon_contest_ribbon NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "GiveMonContestRibbon=616"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_GIVE_MON_CONTEST_RIBBON)
+add_custom_target(contest_util_give_mon_contest_ribbon_candidate
+    DEPENDS "${CONTEST_UTIL_GIVE_MON_CONTEST_RIBBON_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_GIVE_MON_CONTEST_RIBBON_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES

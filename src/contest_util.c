@@ -64,6 +64,11 @@ typedef void (*SpriteCallback)(struct Sprite *);
 #define MON_DATA_MAX_HP 58
 #define MON_DATA_SPECIES_OR_EGG 65
 #define MON_DATA_ARTIST_RIBBON 70
+#define MON_DATA_COOL_RIBBON 50
+#define MON_DATA_BEAUTY_RIBBON 51
+#define MON_DATA_CUTE_RIBBON 52
+#define MON_DATA_SMART_RIBBON 53
+#define MON_DATA_TOUGH_RIBBON 54
 
 #define B_POSITION_OPPONENT_LEFT 1
 
@@ -218,6 +223,7 @@ extern struct MainSavedCallbackCompat gMain;
 void BufferContestantTrainerName(void);
 void BufferContestantMonNickname(void);
 void BufferContestantMonSpecies(void);
+void GiveMonContestRibbon(void);
 void SaveContestWinner(u8 rank);
 void SetMainCallback2(void (*callback)(void));
 void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
@@ -893,6 +899,73 @@ bool8 IsContestDebugActive(void)
     return FALSE;
 }
 
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_GIVE_MON_CONTEST_RIBBON)
+void GiveMonContestRibbon(void)
+{
+    u8 ribbonRank;
+
+    if (gContestFinalStandings[gContestPlayerMonIndex] != 0)
+        return;
+
+    switch (gSpecialVar_ContestCategory)
+    {
+    case 0:
+        ribbonRank = GetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_COOL_RIBBON);
+        if (ribbonRank <= gSpecialVar_ContestRank && ribbonRank <= 3)
+        {
+            ribbonRank++;
+            SetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_COOL_RIBBON, &ribbonRank);
+            if (GetRibbonCount(&gPlayerParty[gContestMonPartyIndex]) > NUM_CUTIES_RIBBONS)
+                TryPutSpotTheCutiesOnAir(&gPlayerParty[gContestMonPartyIndex], MON_DATA_COOL_RIBBON);
+        }
+        break;
+    case 1:
+        ribbonRank = GetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_BEAUTY_RIBBON);
+        if (ribbonRank <= gSpecialVar_ContestRank && ribbonRank <= 3)
+        {
+            ribbonRank++;
+            SetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_BEAUTY_RIBBON, &ribbonRank);
+            if (GetRibbonCount(&gPlayerParty[gContestMonPartyIndex]) > NUM_CUTIES_RIBBONS)
+                TryPutSpotTheCutiesOnAir(&gPlayerParty[gContestMonPartyIndex], MON_DATA_BEAUTY_RIBBON);
+        }
+        break;
+    case 2:
+        ribbonRank = GetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_CUTE_RIBBON);
+        if (ribbonRank <= gSpecialVar_ContestRank && ribbonRank <= 3)
+        {
+            ribbonRank++;
+            SetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_CUTE_RIBBON, &ribbonRank);
+            if (GetRibbonCount(&gPlayerParty[gContestMonPartyIndex]) > NUM_CUTIES_RIBBONS)
+                TryPutSpotTheCutiesOnAir(&gPlayerParty[gContestMonPartyIndex], MON_DATA_CUTE_RIBBON);
+        }
+        break;
+    case 3:
+        ribbonRank = GetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_SMART_RIBBON);
+        if (ribbonRank <= gSpecialVar_ContestRank && ribbonRank <= 3)
+        {
+            ribbonRank++;
+            SetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_SMART_RIBBON, &ribbonRank);
+            if (GetRibbonCount(&gPlayerParty[gContestMonPartyIndex]) > NUM_CUTIES_RIBBONS)
+                TryPutSpotTheCutiesOnAir(&gPlayerParty[gContestMonPartyIndex], MON_DATA_SMART_RIBBON);
+        }
+        break;
+    case 4:
+        ribbonRank = GetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_TOUGH_RIBBON);
+        if (ribbonRank <= gSpecialVar_ContestRank && ribbonRank <= 3)
+        {
+            ribbonRank++;
+            SetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_TOUGH_RIBBON, &ribbonRank);
+            if (GetRibbonCount(&gPlayerParty[gContestMonPartyIndex]) > NUM_CUTIES_RIBBONS)
+                TryPutSpotTheCutiesOnAir(&gPlayerParty[gContestMonPartyIndex], MON_DATA_TOUGH_RIBBON);
+        }
+        break;
+    }
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SCRIPT_POKEMON_UTIL)
 void ShowContestEntryMonPic(void)
 {
     const struct CompressedSpritePaletteCompat *palette;
