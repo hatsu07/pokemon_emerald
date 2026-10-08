@@ -293,68 +293,6 @@ _080F61EE:
 _080F6268: .4byte 0x000060A2
 	thumb_func_end LoadContestResultsBgGfx
 
-	thumb_func_start LoadContestMonName
-LoadContestMonName:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x18
-	lsrs r6, r0, #0x18
-	ldr r0, _080F6288
-	ldrb r0, [r0]
-	cmp r6, r0
-	bne _080F6294
-	ldr r0, _080F628C
-	ldr r1, _080F6290
-	bl StringCopy
-	adds r5, r0, #0
-	b _080F6296
-	.align 2, 0
-_080F6288: .4byte gContestPlayerMonIndex
-_080F628C: .4byte gDisplayedStringBattle
-_080F6290: .4byte gText_ColorDarkGray
-_080F6294:
-	ldr r5, _080F62E0
-_080F6296:
-	lsls r4, r6, #6
-	ldr r1, _080F62E4
-	adds r1, r4, r1
-	adds r0, r5, #0
-	bl StringCopy
-	ldr r5, _080F62E0
-	adds r0, r6, #0
-	adds r1, r5, #0
-	bl AddContestTextPrinter
-	ldr r0, _080F62E8
-	ldrb r0, [r0]
-	cmp r6, r0
-	bne _080F62BE
-	ldr r1, _080F62EC
-	adds r0, r5, #0
-	bl StringCopy
-	adds r5, r0, #0
-_080F62BE:
-	ldr r1, _080F62F0
-	adds r0, r5, #0
-	bl StringCopy
-	ldr r1, _080F62F4
-	adds r1, r4, r1
-	adds r0, r5, #0
-	bl StringAppend
-	adds r0, r6, #4
-	ldr r1, _080F62E0
-	bl AddContestTextPrinter
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F62E0: .4byte gDisplayedStringBattle
-_080F62E4: .4byte gContestMons + 0x2
-_080F62E8: .4byte gContestPlayerMonIndex
-_080F62EC: .4byte gText_ColorDarkGray
-_080F62F0: .4byte gText_Slash
-_080F62F4: .4byte gContestMons + 0xD
-	thumb_func_end LoadContestMonName
-
-
     .section .text.contest_util_after_names, "ax", %progbits
 
 	thumb_func_start CB2_StartShowContestResults

@@ -8960,3 +8960,13 @@ add_agbcc_module(CONTEST_UTIL_TASK_ANNOUNCE_ROUND2_RESULTS contest_util_task_ann
 add_custom_target(contest_util_task_announce_round2_results_candidate
     DEPENDS "${CONTEST_UTIL_TASK_ANNOUNCE_ROUND2_RESULTS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_ANNOUNCE_ROUND2_RESULTS_C_OBJECT}")
+
+
+# Exact matching contest Pokemon/trainer name printer (batch5152 v4).
+add_agbcc_module(CONTEST_UTIL_LOAD_CONTEST_MON_NAME contest_util_load_contest_mon_name NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "LoadContestMonName=140"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_LOAD_CONTEST_MON_NAME)
+add_custom_target(contest_util_load_contest_mon_name_candidate
+    DEPENDS "${CONTEST_UTIL_LOAD_CONTEST_MON_NAME_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LOAD_CONTEST_MON_NAME_C_OBJECT}")

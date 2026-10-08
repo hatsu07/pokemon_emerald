@@ -2843,3 +2843,31 @@ void Task_AnnounceRound2Results(u8 taskId)
     end:;
 }
 #endif
+
+
+/* コンテストのポケモン名とトレーナー名を結果表示ウィンドウに描画する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_LOAD_CONTEST_MON_NAME)
+extern u8 gDisplayedStringBattle[];
+extern const u8 gText_ColorDarkGray[];
+extern const u8 gText_Slash[];
+u8 *StringAppend(u8 *dest, const u8 *src);
+void AddContestTextPrinter(u32 windowId, const u8 *str);
+void LoadContestMonName(u8 monIndex)
+{
+
+    u8 *ptr;
+    if (monIndex == gContestPlayerMonIndex)
+        ptr = StringCopy(gDisplayedStringBattle, gText_ColorDarkGray);
+    else
+        ptr = gDisplayedStringBattle;
+    StringCopy(ptr, gContestMons[monIndex].nickname);
+    AddContestTextPrinter(monIndex, gDisplayedStringBattle);
+    if (monIndex == gContestPlayerMonIndex)
+        ptr = StringCopy(gDisplayedStringBattle, gText_ColorDarkGray);
+    else
+        ptr = gDisplayedStringBattle;
+    StringCopy(ptr, gText_Slash);
+    StringAppend(ptr, gContestMons[monIndex].trainerName);
+    AddContestTextPrinter(monIndex + 4, gDisplayedStringBattle);
+}
+#endif
