@@ -2674,3 +2674,113 @@ void LoadContestMonIcon(u16 species, u8 monIndex, u8 frameId, bool8 writeTilemap
     }
 }
 #endif
+
+/* コンテスト結果の保存・表示を進めるタスク。フェード後は独立したスコープでタスクを再取得する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_SHOW_CONTEST_RESULTS)
+extern void SaveLinkContestResults(void);
+extern void IncrementGameStat(u8 stat);
+extern void InterviewBefore(void);
+extern void InterviewAfter(void);
+extern void TryGainNewFanFromCounter(u8 source);
+extern void SaveContestWinner(u8 index);
+extern u8 GetContestWinnerSaveIdx(u8 index, u8 which);
+extern u16 VarGet(u16 id);
+extern void SetContinueGameWarpStatusToDynamicWarp(void);
+extern u8 TrySavingData(u8 mode);
+extern void ClearContinueGameWarpStatus(void);
+extern bool8 IsLinkTaskFinished(void);
+extern void SetLinkStandbyCallback(void);
+extern void PlayBGM(u16 songId);
+extern const u8 gText_CommunicationStandby[];
+extern void ShowLinkResultsTextBox(const u8 *text);
+extern void Task_WaitForLinkPartnersBeforeResults(u8 taskId);
+extern void Task_AnnouncePreliminaryResults(u8 taskId);
+extern u8 gCurContestWinnerIsForArtist;
+extern u8 gCurContestWinnerSaveIdx;
+void Task_ShowContestResults(u8 taskId)
+{
+    struct TaskCompat *task;
+    struct TaskCompat *base;
+    u16 savedVar;
+    u8 fadeU8;
+    u16 fadeU16;
+    u32 fadeU32;
+    if (!(gLinkContestFlags & 1))
+        goto finish_state;
+    base = gTasks; task = &base[taskId];
+    switch (task->data[0])
+    {
+    case 0:
+            SaveLinkContestResults();
+            if (gContestFinalStandings[gContestPlayerMonIndex] == 0)
+            {
+                IncrementGameStat(0x23);
+                gSpecialVar_0x8005 = 8;
+                InterviewBefore();
+                if (gSpecialVar_Result != 1)
+                    InterviewAfter();
+            }
+            TryGainNewFanFromCounter(2);
+            SaveContestWinner(gSpecialVar_ContestRank);
+            SaveContestWinner(0xFE);
+            gCurContestWinnerIsForArtist = 1;
+            gCurContestWinnerSaveIdx = GetContestWinnerSaveIdx(0xFE, 0);
+            savedVar = VarGet(0x4086);
+            VarSet(0x4086, 0);
+            SetContinueGameWarpStatusToDynamicWarp();
+            TrySavingData(1);
+            ClearContinueGameWarpStatus();
+            VarSet(0x4086, savedVar);
+            gTasks[taskId].data[0]++;
+        break;
+    case 1:
+            task->data[0]++;
+            if (!(gLinkContestFlags & 2))
+                task->data[0] = 100;
+        break;
+    case 2:
+            if (IsLinkTaskFinished())
+            {
+                SetLinkStandbyCallback();
+                task->data[0]++;
+            }
+            return;
+        break;
+    case 3:
+            if ((u8)IsLinkTaskFinished() != 1)
+                return;
+            PlayBGM(0x1BE);
+            gPaletteFade[8] &= 0x7F;
+            task->data[0]++;
+        break;
+    }
+finish_state:
+    {
+        struct TaskCompat *task; struct TaskCompat *base; u8 fadeU8; u16 fadeU16; u32 fadeU32;
+    if (!(gPaletteFade[7] & 0x80))
+    {
+        base = gTasks;
+        task = &base[taskId];
+        task->data[0] = 0;
+        if (gLinkContestFlags & 1)
+        {
+            ShowLinkResultsTextBox(gText_CommunicationStandby);
+            task->func = Task_WaitForLinkPartnersBeforeResults;
+        }
+        else
+        {
+            IncrementGameStat(0x24);
+            if (gContestFinalStandings[gContestPlayerMonIndex] == 0)
+                IncrementGameStat(0x25);
+            SaveContestWinner(gSpecialVar_ContestRank);
+            SaveContestWinner(0xFE);
+            gCurContestWinnerIsForArtist = 1;
+            gCurContestWinnerSaveIdx = GetContestWinnerSaveIdx(0xFE, 0);
+            TryGainNewFanFromCounter(2);
+            task->func = Task_AnnouncePreliminaryResults;
+        }
+    }
+    }
+}
+
+#endif

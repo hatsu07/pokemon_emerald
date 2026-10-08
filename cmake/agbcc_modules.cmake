@@ -8933,3 +8933,12 @@ add_agbcc_module(CONTEST_UTIL_LOAD_CONTEST_MON_ICON contest_util_load_contest_mo
 add_custom_target(contest_util_load_contest_mon_icon_candidate
     DEPENDS "${CONTEST_UTIL_LOAD_CONTEST_MON_ICON_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LOAD_CONTEST_MON_ICON_C_OBJECT}")
+
+# Exact contest results presentation task (batch5134 independent prelink proof).
+add_agbcc_module(CONTEST_UTIL_TASK_SHOW_CONTEST_RESULTS contest_util_task_show_contest_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_ShowContestResults=500"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_SHOW_CONTEST_RESULTS)
+add_custom_target(contest_util_task_show_contest_results_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_SHOW_CONTEST_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_SHOW_CONTEST_RESULTS_C_OBJECT}")
