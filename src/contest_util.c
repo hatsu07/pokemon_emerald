@@ -279,6 +279,9 @@ void CpuSet(const void *src, void *dest, u32 control);
 u8 *StringCopy(u8 *dest, const u8 *src);
 void CB2_StartContest(void);
 void CB2_SetStartContestCallback(void);
+void Task_StartContest(u8 taskId);
+void ScriptContext2_Enable(void);
+void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targetY, u16 color);
 
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
 void CB2_SetStartContestCallback(void)
@@ -295,6 +298,15 @@ void Task_StartContest(u8 taskId)
         DestroyTask(taskId);
         SetMainCallback2(CB2_SetStartContestCallback);
     }
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_START_CONTEST)
+void StartContest(void)
+{
+    ScriptContext2_Enable();
+    CreateTask(Task_StartContest, 10);
+    BeginNormalPaletteFade((u32)-1, 0, 0, 16, 0);
 }
 #endif
 

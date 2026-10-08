@@ -5582,29 +5582,7 @@ _080F8C4C: .4byte gStringVar1
 _080F8C50: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestWinnerMonName
 
-	.section .text.contest_util_after_task_start_contest, "ax", %progbits
-	thumb_func_start StartContest
-StartContest:
-	push {lr}
-	sub sp, #4
-	bl ScriptContext2_Enable
-	ldr r0, _080F8CB8
-	movs r1, #0xa
-	bl CreateTask
-	movs r0, #1
-	rsbs r0, r0, #0
-	movs r1, #0
-	str r1, [sp]
-	movs r2, #0
-	movs r3, #0x10
-	bl BeginNormalPaletteFade
-	add sp, #4
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F8CB8: .4byte Task_StartContest
-	thumb_func_end StartContest
-
+	.section .text.contest_util_after_start_contest, "ax", %progbits
 	thumb_func_start BufferContestantMonSpecies
 BufferContestantMonSpecies:
 	ldr r2, _080F8CD0
