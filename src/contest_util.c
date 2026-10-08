@@ -278,8 +278,10 @@ void CalculatePlayerPartyCount(void);
 void CpuSet(const void *src, void *dest, u32 control);
 u8 *StringCopy(u8 *dest, const u8 *src);
 void CB2_StartContest(void);
+void CB2_StartShowContestResults(void);
 void CB2_SetStartContestCallback(void);
 void Task_StartContest(u8 taskId);
+void Task_StartShowContestResults(u8 taskId);
 void ScriptContext2_Enable(void);
 void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targetY, u16 color);
 
@@ -314,6 +316,17 @@ void StartContest(void)
 void BufferContestantMonSpecies(void)
 {
     gSpecialVar_0x8004 = gContestMons[gSpecialVar_0x8006].species;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS)
+void Task_StartShowContestResults(u8 taskId)
+{
+    if (!(gPaletteFade[7] & 0x80))
+    {
+        DestroyTask(taskId);
+        SetMainCallback2(CB2_StartShowContestResults);
+    }
 }
 #endif
 

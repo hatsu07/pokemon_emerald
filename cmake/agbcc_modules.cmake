@@ -6007,6 +6007,15 @@ add_custom_target(contest_util_buffer_contestant_mon_species_candidate
     DEPENDS "${CONTEST_UTIL_BUFFER_CONTESTANT_MON_SPECIES_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_BUFFER_CONTESTANT_MON_SPECIES_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "Task_StartShowContestResults=44"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS)
+add_custom_target(contest_util_task_start_show_contest_results_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES
