@@ -2821,3 +2821,25 @@ else if (gTasks[taskId].data[0] == 4)
     }
 }
 #endif
+
+/* コンテスト第2ラウンドの結果を告知する。スライド完了後に表示タスクへ遷移する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_ANNOUNCE_ROUND2_RESULTS)
+extern void DrawResultsTextWindow(const u8 *str, u8 spriteId);
+extern const u8 gText_Round2Results[];
+extern void Task_ShowRound2Results(u8 taskId);
+void Task_AnnounceRound2Results(u8 taskId)
+{
+    if (sContestResults->data->filler00[4] == 0)
+    {
+        if (++gTasks[taskId].data[1] == 21)
+        {
+            gTasks[taskId].data[1] = 0;
+            DrawResultsTextWindow(gText_Round2Results, sContestResults->data->filler00[0]);
+            StartTextBoxSlideIn(GetResultsTextWindowX(gText_Round2Results), 0x90, 0xFFFF, 0x440);
+        }
+    }
+    else if (sContestResults->data->filler00[4] == 2)
+        gTasks[taskId].func = Task_ShowRound2Results;
+    end:;
+}
+#endif

@@ -8951,3 +8951,12 @@ add_agbcc_module(CONTEST_UTIL_TASK_ANNOUNCE_PRELIMINARY_RESULTS contest_util_tas
 add_custom_target(contest_util_task_announce_preliminary_results_candidate
     DEPENDS "${CONTEST_UTIL_TASK_ANNOUNCE_PRELIMINARY_RESULTS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_ANNOUNCE_PRELIMINARY_RESULTS_C_OBJECT}")
+
+# Exact prelink-matched second-round result announcement (batch5150).
+add_agbcc_module(CONTEST_UTIL_TASK_ANNOUNCE_ROUND2_RESULTS contest_util_task_announce_round2_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_AnnounceRound2Results=132"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_ANNOUNCE_ROUND2_RESULTS)
+add_custom_target(contest_util_task_announce_round2_results_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_ANNOUNCE_ROUND2_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_ANNOUNCE_ROUND2_RESULTS_C_OBJECT}")
