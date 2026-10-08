@@ -175,7 +175,9 @@ struct ContestTextPrinterTemplateCompat
 
 struct ContestResultsBarStateCompat
 {
-    u8 filler00[6];
+    u8 filler00[3];
+    u8 highlightWinnerTaskId;
+    u8 filler04[2];
     u8 winnerMonSlidingState;
     u8 confettiCount;
     u8 filler08;
@@ -285,6 +287,7 @@ void GiveMonContestRibbon(void);
 bool8 HasMonWonThisContestBefore(void);
 void TryEnterContestMon(void);
 void Task_UpdateContestResultBar(u8 taskId);
+void Task_HighlightWinnersBox(u8 taskId);
 void Task_BounceMonIconInBox(u8 taskId);
 u8 GetNumPreliminaryPoints(u8 contestant, bool8 isAtResults);
 s8 GetNumRound2Points(u8 contestant, bool8 isAtResults);
@@ -319,6 +322,7 @@ void DoMonFrontSpriteAnimation(struct Sprite *sprite, u16 species, bool8 noCry, 
 void gPriorityABattleAnimSpriteCallbackDummy(struct Sprite *sprite);
 void PlayCry1(u16 species, s8 pan);
 void BlendPalette(u16 start, u16 num, u8 coeff, u16 blendColor);
+void CopyToBgTilemapBufferRect_ChangePalette(u8 bg, const void *src, u8 destX, u8 destY, u8 rectWidth, u8 rectHeight, u8 palette);
 
 u8 CreateWindowFromRect(u8 left, u8 top, u8 width, u8 height);
 void SetStandardWindowBorderStyle(u8 windowId, bool8 copyToVram);
@@ -844,6 +848,24 @@ void Task_HighlightWinnersBox(u8 taskId)
                 gTasks[taskId].data[13] = 0;
         }
     }
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_START_HIGHLIGHT_WINNERS_BOX)
+void Task_StartHighlightWinnersBox(u8 taskId)
+{
+    int i;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (gContestFinalStandings[i] == 0)
+            break;
+    }
+    CopyToBgTilemapBufferRect_ChangePalette(2, i * 0xC0 + 0x100 + sContestResults->tilemapBuffers[2], 0, i * 3 + 4, 32, 3, 9);
+    gTasks[taskId].data[10] = i;
+    gTasks[taskId].data[12] = 1;
+    gTasks[taskId].func = Task_HighlightWinnersBox;
+    sContestResults->data->highlightWinnerTaskId = taskId;
 }
 #endif
 

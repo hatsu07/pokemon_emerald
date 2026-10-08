@@ -6151,6 +6151,15 @@ add_custom_target(contest_util_task_highlight_winners_box_candidate
     DEPENDS "${CONTEST_UTIL_TASK_HIGHLIGHT_WINNERS_BOX_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_HIGHLIGHT_WINNERS_BOX_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_TASK_START_HIGHLIGHT_WINNERS_BOX contest_util_task_start_highlight_winners_box NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "Task_StartHighlightWinnersBox=128"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_START_HIGHLIGHT_WINNERS_BOX)
+add_custom_target(contest_util_task_start_highlight_winners_box_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_START_HIGHLIGHT_WINNERS_BOX_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_START_HIGHLIGHT_WINNERS_BOX_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES
