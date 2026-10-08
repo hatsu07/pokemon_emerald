@@ -155,6 +155,23 @@ struct MonSpritesGfxCompat
     } sprites;
 };
 
+struct ContestTextPrinterTemplateCompat
+{
+    const u8 *currentChar;
+    u8 windowId;
+    u8 fontId;
+    u8 x;
+    u8 y;
+    u8 currentX;
+    u8 currentY;
+    u8 letterSpacing;
+    u8 lineSpacing;
+    u8 unk:4;
+    u8 fgColor:4;
+    u8 bgColor:4;
+    u8 shadowColor:4;
+};
+
 typedef char ContestPokemonCompatSizeCheck[(sizeof(struct ContestPokemonCompat) == 0x40) ? 1 : -1];
 typedef char ContestWinnerCompatSizeCheck[(sizeof(struct ContestWinnerCompat) == 0x20) ? 1 : -1];
 typedef char SaveVarsOffsetCheck[
@@ -164,6 +181,7 @@ typedef char SaveContestWinnersOffsetCheck[
 typedef char TaskCompatSizeCheck[(sizeof(struct TaskCompat) == 0x28) ? 1 : -1];
 typedef char ObjectEventCompatSizeCheck[(sizeof(struct ObjectEventCompat) == 0x24) ? 1 : -1];
 typedef char LinkPlayerCompatSizeCheck[(sizeof(struct LinkPlayerCompat) == 0x1C) ? 1 : -1];
+typedef char ContestTextPrinterTemplateCompatSizeCheck[(sizeof(struct ContestTextPrinterTemplateCompat) == 0x10) ? 1 : -1];
 
 extern struct SaveBlock1ContestScriptCompat *gSaveBlock1Ptr;
 extern struct ContestPokemonCompat gContestMons[];
@@ -263,6 +281,8 @@ void FreeSpritePaletteByTag(u16 tag);
 void FreeOamMatrix(u8 matrixNum);
 void DestroySprite(struct Sprite *sprite);
 void ClearToTransparentAndRemoveWindow(u8 windowId);
+void AddTextPrinter(struct ContestTextPrinterTemplateCompat *template, u8 speed, void *callback);
+void PutWindowTilemap(u8 windowId);
 
 u8 GetMultiplayerId(void);
 u16 Random(void);
@@ -1013,6 +1033,29 @@ void TryEnterContestMon(void)
         CalculateRound1Points(gSpecialVar_ContestCategory);
     }
     gSpecialVar_Result = result;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_ADD_CONTEST_TEXT_PRINTER)
+void AddContestTextPrinter(u32 windowId, const u8 *str)
+{
+    struct ContestTextPrinterTemplateCompat template;
+
+    template.currentChar = str;
+    template.windowId = windowId;
+    template.fontId = 1;
+    template.x = 0;
+    template.y = 2;
+    template.currentX = 0;
+    template.currentY = 2;
+    template.letterSpacing = 0;
+    template.lineSpacing = 0;
+    template.unk = 0;
+    template.fgColor = 1;
+    template.bgColor = 0;
+    template.shadowColor = 8;
+    AddTextPrinter(&template, 0, NULL);
+    PutWindowTilemap(windowId);
 }
 #endif
 

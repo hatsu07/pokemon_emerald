@@ -6034,6 +6034,15 @@ add_custom_target(contest_util_try_enter_contest_mon_candidate
     DEPENDS "${CONTEST_UTIL_TRY_ENTER_CONTEST_MON_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TRY_ENTER_CONTEST_MON_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_ADD_CONTEST_TEXT_PRINTER contest_util_add_contest_text_printer NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "AddContestTextPrinter=96"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_ADD_CONTEST_TEXT_PRINTER)
+add_custom_target(contest_util_add_contest_text_printer_candidate
+    DEPENDS "${CONTEST_UTIL_ADD_CONTEST_TEXT_PRINTER_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_ADD_CONTEST_TEXT_PRINTER_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES
