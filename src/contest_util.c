@@ -330,6 +330,15 @@ void Task_StartShowContestResults(u8 taskId)
 }
 #endif
 
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SHOW_CONTEST_RESULTS)
+void ShowContestResults(void)
+{
+    ScriptContext2_Enable();
+    CreateTask(Task_StartShowContestResults, 10);
+    BeginNormalPaletteFade((u32)-1, 0, 0, 16, 0);
+}
+#endif
+
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SCRIPT_POKEMON_UTIL)
 void SetContestTrainerGfxIds(void)
 {
