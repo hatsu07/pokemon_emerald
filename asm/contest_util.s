@@ -5710,40 +5710,7 @@ _080F8F34: .4byte Task_LinkContest_CommunicateRound1Points
 _080F8F38: .4byte Task_LinkContest_CalculateTurnOrderRS
 	thumb_func_end Task_LinkContest_SetUpContestRS
 
-	.section .text.contest_util_after_task_link_contest_calculate_turn_order_rs, "ax", %progbits
-	thumb_func_start LinkContest_GetLeaderIndex
-LinkContest_GetLeaderIndex:
-	push {r4, r5, lr}
-	adds r3, r0, #0
-	movs r4, #0
-	movs r2, #1
-	ldr r0, _080F8F94
-	ldrb r0, [r0]
-	cmp r2, r0
-	bge _080F8F8C
-	adds r5, r0, #0
-_080F8F76:
-	adds r0, r3, r4
-	adds r1, r3, r2
-	ldrb r0, [r0]
-	ldrb r1, [r1]
-	cmp r0, r1
-	bhs _080F8F86
-	lsls r0, r2, #0x18
-	lsrs r4, r0, #0x18
-_080F8F86:
-	adds r2, #1
-	cmp r2, r5
-	blt _080F8F76
-_080F8F8C:
-	adds r0, r4, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080F8F94: .4byte gNumLinkContestPlayers
-	thumb_func_end LinkContest_GetLeaderIndex
-
+	.section .text.contest_util_after_link_contest_get_leader_index, "ax", %progbits
 	thumb_func_start Task_LinkContest_FinalizeConnection
 Task_LinkContest_FinalizeConnection:
 	push {r4, r5, r6, r7, lr}

@@ -6088,6 +6088,15 @@ add_custom_target(contest_util_task_link_contest_calculate_turn_order_rs_candida
     DEPENDS "${CONTEST_UTIL_TASK_LINK_CONTEST_CALCULATE_TURN_ORDER_RS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_LINK_CONTEST_CALCULATE_TURN_ORDER_RS_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_LINK_CONTEST_GET_LEADER_INDEX contest_util_link_contest_get_leader_index NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "LinkContest_GetLeaderIndex=52"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_LINK_CONTEST_GET_LEADER_INDEX)
+add_custom_target(contest_util_link_contest_get_leader_index_candidate
+    DEPENDS "${CONTEST_UTIL_LINK_CONTEST_GET_LEADER_INDEX_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LINK_CONTEST_GET_LEADER_INDEX_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES

@@ -300,6 +300,7 @@ void Task_LinkContest_CommunicateRngJP(u8 taskId);
 void Task_LinkContest_FinalizeConnection(u8 taskId);
 void Task_LinkContest_StartCommunicationEm(u8 taskId);
 void SortContestants(bool8 arg);
+u8 LinkContest_GetLeaderIndex(u8 *leaderIds);
 
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
 void CB2_SetStartContestCallback(void)
@@ -421,6 +422,21 @@ void Task_LinkContest_CalculateTurnOrderRS(u8 taskId)
     SortContestants(FALSE);
     SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateRngJP,
                                 Task_LinkContest_FinalizeConnection);
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_LINK_CONTEST_GET_LEADER_INDEX)
+u8 LinkContest_GetLeaderIndex(u8 *leaderIds)
+{
+    u8 leaderIndex = 0;
+    s32 i;
+
+    for (i = 1; i < gNumLinkContestPlayers; i++)
+    {
+        if (leaderIds[leaderIndex] < leaderIds[i])
+            leaderIndex = (u8)i;
+    }
+    return leaderIndex;
 }
 #endif
 
