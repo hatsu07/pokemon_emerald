@@ -2265,3 +2265,31 @@ void HideLinkResultsTextBox(void)
     SetGpuReg(0x48, 0x3F3F);
 }
 #endif
+
+
+/* 通信コンテスト結果画面で無線表示スプライトと背景窓を準備する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TRY_CREATE_WIRELESS_SPRITES)
+extern u8 sWirelessStatusIndicatorSpriteId;
+extern const struct SpriteSheet sContestResultsWirelessIndicatorWindowSpriteSheet;
+extern const struct SpriteTemplate sContestResultsWirelessIndicatorWindowSpriteTemplate;
+u16 LoadSpriteSheet(const struct SpriteSheet *spriteSheet);
+s16 RequestDma3Fill(s32 value, void *dest, u16 size, u8 mode);
+void TryCreateWirelessSprites(void)
+{
+    u8 spriteId;
+    u8 *spriteBase;
+    u16 sheetTag;
+
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_WIRELESS)
+    {
+        LoadWirelessStatusIndicatorSpriteGfx();
+        CreateWirelessStatusIndicatorSprite(8, 8);
+        spriteBase = (u8 *)gSprites;
+        spriteBase[(u32)sWirelessStatusIndicatorSpriteId * sizeof(struct Sprite) + 0x43] = 1;
+        sheetTag = LoadSpriteSheet(&sContestResultsWirelessIndicatorWindowSpriteSheet);
+        RequestDma3Fill(-1, (void *)(0x06010000 + (((u32)sheetTag & 0xFFFF) << 5)), 0x80, 1);
+        spriteId = CreateSprite(&sContestResultsWirelessIndicatorWindowSpriteTemplate, 8, 8, 0);
+        gSprites[spriteId].oam.objMode = 2;
+    }
+}
+#endif

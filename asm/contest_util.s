@@ -2210,71 +2210,8 @@ _080F7284: .4byte VRAM + 0x4000
     .section .text.contest_util_after_icons, "ax", %progbits
 
 
-	thumb_func_start TryCreateWirelessSprites
-TryCreateWirelessSprites:
-	push {r4, lr}
-	ldr r0, _080F7384
-	ldrb r1, [r0]
-	movs r0, #2
-	ands r0, r1
-	cmp r0, #0
-	beq _080F737C
-	bl LoadWirelessStatusIndicatorSpriteGfx
-	movs r0, #8
-	movs r1, #8
-	bl CreateWirelessStatusIndicatorSprite
-	ldr r4, _080F7388
-	ldr r0, _080F738C
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r4
-	adds r0, #0x43
-	movs r1, #1
-	strb r1, [r0]
-	ldr r0, _080F7390
-	bl LoadSpriteSheet
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	movs r0, #1
-	rsbs r0, r0, #0
-	lsrs r1, r1, #0xb
-	ldr r2, _080F7394
-	adds r1, r1, r2
-	movs r2, #0x80
-	movs r3, #1
-	bl RequestDma3Fill
-	ldr r0, _080F7398
-	movs r1, #8
-	movs r2, #8
-	movs r3, #0
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r0, #4
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r4
-	ldrb r2, [r1, #1]
-	movs r0, #0xd
-	rsbs r0, r0, #0
-	ands r0, r2
-	movs r2, #8
-	orrs r0, r2
-	strb r0, [r1, #1]
-_080F737C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F7384: .4byte gLinkContestFlags
-_080F7388: .4byte gSprites
-_080F738C: .4byte sWirelessStatusIndicatorSpriteId
-_080F7390: .4byte sContestResultsWirelessIndicatorWindowSpriteSheet
-_080F7394: .4byte OBJ_VRAM0
-_080F7398: .4byte sContestResultsWirelessIndicatorWindowSpriteTemplate
-	thumb_func_end TryCreateWirelessSprites
+    .section .text.contest_util_after_wireless, "ax", %progbits
+
 
 	thumb_func_start DrawResultsTextWindow
 DrawResultsTextWindow:

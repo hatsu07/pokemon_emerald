@@ -8794,3 +8794,12 @@ add_agbcc_module(CONTEST_UTIL_HIDE_LINK_RESULTS_TEXT_BOX contest_util_hide_link_
 add_custom_target(contest_util_hide_link_results_text_box_candidate
     DEPENDS "${CONTEST_UTIL_HIDE_LINK_RESULTS_TEXT_BOX_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_HIDE_LINK_RESULTS_TEXT_BOX_C_OBJECT}")
+
+# Wireless status and results-window sprites (matching C, batch5086).
+add_agbcc_module(CONTEST_UTIL_TRY_CREATE_WIRELESS_SPRITES contest_util_try_create_wireless_sprites NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "TryCreateWirelessSprites=144"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TRY_CREATE_WIRELESS_SPRITES)
+add_custom_target(contest_util_try_create_wireless_sprites_candidate
+    DEPENDS "${CONTEST_UTIL_TRY_CREATE_WIRELESS_SPRITES_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TRY_CREATE_WIRELESS_SPRITES_C_OBJECT}")
