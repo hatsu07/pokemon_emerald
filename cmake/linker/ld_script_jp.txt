@@ -154,7 +154,7 @@ SECTIONS {
         asm/contest_util.o(.text.contest_util_after_task_start_communicate_category_rs);
         c/contest_util_task_link_contest_calculate_turn_order_rs.o(.text);
         c/contest_util_link_contest_get_leader_index.o(.text);
-        asm/contest_util.o(.text.contest_util_after_link_contest_get_leader_index);
+        c/contest_util_task_link_contest_finalize_connection.o(.text);
         c/contest_util_task_link_contest_disconnect.o(.text);
         c/contest_util_task_link_contest_wait_disconnect.o(.text);
         c/contest_script_pokemon_util.o(.text);

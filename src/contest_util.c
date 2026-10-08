@@ -299,12 +299,15 @@ void Task_LinkContest_SetUpContestRS(u8 taskId);
 void Task_LinkContest_CommunicateRngJP(u8 taskId);
 void Task_LinkContest_FinalizeConnection(u8 taskId);
 void Task_LinkContest_WaitDisconnect(u8 taskId);
+void Task_LinkContest_Disconnect(u8 taskId);
 void Task_LinkContest_StartCommunicationEm(u8 taskId);
 void SortContestants(bool8 arg);
 u8 LinkContest_GetLeaderIndex(u8 *leaderIds);
 void SetCloseLinkCallback(void);
 void ScriptContext2_Disable(void);
 void EnableBothScriptContexts(void);
+u8 *StringGetEnd10(u8 *str);
+void SetDynamicWarp(u8 warpId, s8 mapGroup, s8 mapNum, s8 warpNum);
 
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
 void CB2_SetStartContestCallback(void)
@@ -426,6 +429,32 @@ void Task_LinkContest_CalculateTurnOrderRS(u8 taskId)
     SortContestants(FALSE);
     SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateRngJP,
                                 Task_LinkContest_FinalizeConnection);
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_LINK_CONTEST_FINALIZE_CONNECTION)
+void Task_LinkContest_FinalizeConnection(u8 taskId)
+{
+    s32 i;
+
+    if (gSpecialVar_0x8004 == 1)
+    {
+        if (IsLinkTaskFinished())
+            gTasks[taskId].func = Task_LinkContest_Disconnect;
+    }
+    else
+    {
+        for (i = 0; i < CONTESTANT_COUNT; i++)
+        {
+            gContestMons[i].trainerName[5] |= 0xFF;
+            StringGetEnd10(gContestMons[i].nickname);
+        }
+        DestroyTask(taskId);
+        SetDynamicWarp(0, gSaveBlock1Ptr->locationMapGroup,
+                       gSaveBlock1Ptr->locationMapNum, -1);
+        ScriptContext2_Disable();
+        EnableBothScriptContexts();
+    }
 }
 #endif
 
