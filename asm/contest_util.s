@@ -1728,101 +1728,10 @@ _080F6F38: .4byte gTasks
 _080F6F3C: .4byte Task_TryDisconnectLinkPartners
 	thumb_func_end Task_SetSeenWinnerMon
 
-	thumb_func_start Task_TryDisconnectLinkPartners
-Task_TryDisconnectLinkPartners:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	ldr r0, _080F6F74
-	ldrb r1, [r0]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _080F6F84
-	ldr r0, _080F6F78
-	lsls r1, r2, #2
-	adds r1, r1, r2
-	lsls r1, r1, #3
-	adds r4, r1, r0
-	movs r1, #0x1c
-	ldrsh r0, [r4, r1]
-	cmp r0, #0
-	bne _080F6F92
-	ldr r0, _080F6F7C
-	bl ShowLinkResultsTextBox
-	bl SetCloseLinkCallback
-	ldr r0, _080F6F80
-	str r0, [r4]
-	b _080F6F92
-	.align 2, 0
-_080F6F74: .4byte gLinkContestFlags
-_080F6F78: .4byte gTasks
-_080F6F7C: .4byte gText_CommunicationStandby
-_080F6F80: .4byte Task_WaitForLinkPartnersDisconnect
-_080F6F84:
-	ldr r0, _080F6F98
-	lsls r1, r2, #2
-	adds r1, r1, r2
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _080F6F9C
-	str r0, [r1]
-_080F6F92:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F6F98: .4byte gTasks
-_080F6F9C: .4byte Task_TrySetContestInterviewData
-	thumb_func_end Task_TryDisconnectLinkPartners
 
 
     .section .text.contest_util_after_disconnected, "ax", %progbits
 
-	thumb_func_start Task_TrySetContestInterviewData
-Task_TrySetContestInterviewData:
-	push {r4, lr}
-	sub sp, #4
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _080F7030
-	ldrb r1, [r0]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	bne _080F700A
-	ldr r1, _080F7034
-	ldr r0, _080F7038
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bl BravoTrainerPokemonProfile_BeforeInterview2
-_080F700A:
-	movs r0, #0
-	str r0, [sp]
-	movs r0, #0xff
-	movs r1, #0
-	movs r2, #0
-	movs r3, #0x10
-	bl BeginHardwarePaletteFade
-	ldr r1, _080F703C
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	ldr r1, _080F7040
-	str r1, [r0]
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F7030: .4byte gLinkContestFlags
-_080F7034: .4byte gContestFinalStandings
-_080F7038: .4byte gContestPlayerMonIndex
-_080F703C: .4byte gTasks
-_080F7040: .4byte Task_EndShowContestResults
-	thumb_func_end Task_TrySetContestInterviewData
 
 	thumb_func_start Task_EndShowContestResults
 Task_EndShowContestResults:

@@ -8854,3 +8854,21 @@ add_agbcc_module(CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_DISCONNECT contest_uti
 add_custom_target(contest_util_task_wait_for_link_partners_disconnect_candidate
     DEPENDS "${CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_DISCONNECT_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_DISCONNECT_C_OBJECT}")
+
+# Matching contest results finalization functions (batch5106 v2 exact prelink).
+
+add_agbcc_module(CONTEST_UTIL_TASK_TRY_DISCONNECT_LINK_PARTNERS contest_util_task_try_disconnect_link_partners NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_TryDisconnectLinkPartners=96"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_TRY_DISCONNECT_LINK_PARTNERS)
+add_custom_target(contest_util_task_try_disconnect_link_partners_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_TRY_DISCONNECT_LINK_PARTNERS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_TRY_DISCONNECT_LINK_PARTNERS_C_OBJECT}")
+
+add_agbcc_module(CONTEST_UTIL_TASK_TRY_SET_CONTEST_INTERVIEW_DATA contest_util_task_try_set_contest_interview_data NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_TrySetContestInterviewData=92"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_TRY_SET_CONTEST_INTERVIEW_DATA)
+add_custom_target(contest_util_task_try_set_contest_interview_data_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_TRY_SET_CONTEST_INTERVIEW_DATA_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_TRY_SET_CONTEST_INTERVIEW_DATA_C_OBJECT}")

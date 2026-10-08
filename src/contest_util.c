@@ -2415,3 +2415,42 @@ void Task_WaitForLinkPartnersDisconnect(u8 taskId)
     }
 }
 #endif
+
+/* 結果表示終了処理の一致済みC実装（batch5106 v2 prelink proof）。 */
+
+/* コンテスト結果通信の終了処理へ分岐する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_TRY_DISCONNECT_LINK_PARTNERS)
+extern void ShowLinkResultsTextBox(const u8 *text);
+extern void SetCloseLinkCallback(void);
+extern const u8 gText_CommunicationStandby[];
+extern void Task_WaitForLinkPartnersDisconnect(u8 taskId);
+extern void Task_TrySetContestInterviewData(u8 taskId);
+void Task_TryDisconnectLinkPartners(u8 taskId)
+{
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
+    {
+        if (gTasks[taskId].data[10] == 0)
+        {
+            ShowLinkResultsTextBox(gText_CommunicationStandby);
+            SetCloseLinkCallback();
+            gTasks[taskId].func = Task_WaitForLinkPartnersDisconnect;
+        }
+    }
+    else
+        gTasks[taskId].func = Task_TrySetContestInterviewData;
+}
+#endif
+
+/* インタビュー情報を更新し、結果画面の終了処理へ移る。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_TRY_SET_CONTEST_INTERVIEW_DATA)
+extern void BravoTrainerPokemonProfile_BeforeInterview2(u8 standing);
+extern void BeginHardwarePaletteFade(u8 blendCnt, u8 delay, u8 start, u8 target, u16 color);
+extern void Task_EndShowContestResults(u8 taskId);
+void Task_TrySetContestInterviewData(u8 taskId)
+{
+    if (!(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK))
+        BravoTrainerPokemonProfile_BeforeInterview2(gContestFinalStandings[gContestPlayerMonIndex]);
+    BeginHardwarePaletteFade(0xFF, 0, 0, 16, 0);
+    gTasks[taskId].func = Task_EndShowContestResults;
+}
+#endif
