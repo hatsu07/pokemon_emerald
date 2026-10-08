@@ -2478,3 +2478,66 @@ void Task_SetSeenWinnerMon(u8 taskId)
     }
 }
 #endif
+
+/* コンテスト結果の審査別進行タスク。元ASMとprelink完全一致。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_SHOW_PRELIMINARY_RESULTS)
+extern void UpdateContestResultBars(u8 roundId, u8 step);
+extern void StartTextBoxSlideOut(u16 speed);
+extern void Task_AnnounceRound2Results(u8 taskId);
+void Task_ShowPreliminaryResults(u8 taskId)
+{
+    switch (gTasks[taskId].data[0])
+    {
+    case 0:
+        if (sContestResults->data->filler00[10] == 0)
+        {
+            UpdateContestResultBars(0, (u8)gTasks[taskId].data[2]++);
+            if (sContestResults->data->filler00[20] == 0)
+                gTasks[taskId].data[0] = 2;
+            else
+                gTasks[taskId].data[0]++;
+        }
+        break;
+    case 1:
+        if (sContestResults->data->filler00[20] == 0)
+            gTasks[taskId].data[0] = 0;
+        break;
+    case 2:
+        StartTextBoxSlideOut(0x440);
+        gTasks[taskId].data[0] = 0;
+        gTasks[taskId].data[2] = 0;
+        gTasks[taskId].func = Task_AnnounceRound2Results;
+        break;
+    }
+}
+#endif
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_SHOW_ROUND2_RESULTS)
+extern void UpdateContestResultBars(u8 roundId, u8 step);
+extern void StartTextBoxSlideOut(u16 speed);
+extern void Task_AnnounceWinner(u8 taskId);
+void Task_ShowRound2Results(u8 taskId)
+{
+    switch (gTasks[taskId].data[0])
+    {
+    case 0:
+        if (sContestResults->data->filler00[10] == 0)
+        {
+            UpdateContestResultBars(1, (u8)gTasks[taskId].data[2]++);
+            if (sContestResults->data->filler00[20] == 0)
+                gTasks[taskId].data[0] = 2;
+            else
+                gTasks[taskId].data[0]++;
+        }
+        break;
+    case 1:
+        if (sContestResults->data->filler00[20] == 0)
+            gTasks[taskId].data[0] = 0;
+        break;
+    case 2:
+        StartTextBoxSlideOut(0x440);
+        gTasks[taskId].data[0] = 0;
+        gTasks[taskId].func = Task_AnnounceWinner;
+        break;
+    }
+}
+#endif

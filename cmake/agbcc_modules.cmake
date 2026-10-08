@@ -8881,3 +8881,19 @@ add_agbcc_module(CONTEST_UTIL_TASK_SET_SEEN_WINNER_MON contest_util_task_set_see
 add_custom_target(contest_util_task_set_seen_winner_mon_candidate
     DEPENDS "${CONTEST_UTIL_TASK_SET_SEEN_WINNER_MON_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_SET_SEEN_WINNER_MON_C_OBJECT}")
+
+# Exact prelink-matching contest results progression tasks (batch5112).
+add_agbcc_module(CONTEST_UTIL_TASK_SHOW_PRELIMINARY_RESULTS contest_util_task_show_preliminary_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_ShowPreliminaryResults=152"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_SHOW_PRELIMINARY_RESULTS)
+add_custom_target(contest_util_task_show_preliminary_results_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_SHOW_PRELIMINARY_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_SHOW_PRELIMINARY_RESULTS_C_OBJECT}")
+add_agbcc_module(CONTEST_UTIL_TASK_SHOW_ROUND2_RESULTS contest_util_task_show_round2_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_ShowRound2Results=152"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_SHOW_ROUND2_RESULTS)
+add_custom_target(contest_util_task_show_round2_results_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_SHOW_ROUND2_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_SHOW_ROUND2_RESULTS_C_OBJECT}")

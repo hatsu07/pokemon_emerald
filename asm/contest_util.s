@@ -877,87 +877,8 @@ _080F6878: .4byte sContestResults
 _080F687C: .4byte Task_ShowPreliminaryResults
 	thumb_func_end Task_AnnouncePreliminaryResults
 
-	thumb_func_start Task_ShowPreliminaryResults
-Task_ShowPreliminaryResults:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080F68A4
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r4, r1, r2
-	movs r1, #8
-	ldrsh r0, [r4, r1]
-	cmp r0, #1
-	beq _080F68E8
-	cmp r0, #1
-	bgt _080F68A8
-	cmp r0, #0
-	beq _080F68AE
-	b _080F690E
-	.align 2, 0
-_080F68A4: .4byte gTasks
-_080F68A8:
-	cmp r0, #2
-	beq _080F68FC
-	b _080F690E
-_080F68AE:
-	ldr r5, _080F68DC
-	ldr r0, [r5]
-	ldr r0, [r0]
-	ldrb r0, [r0, #0xa]
-	cmp r0, #0
-	bne _080F690E
-	ldrh r1, [r4, #0xc]
-	adds r0, r1, #1
-	strh r0, [r4, #0xc]
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r0, #0
-	bl UpdateContestResultBars
-	ldr r0, [r5]
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x14]
-	cmp r0, #0
-	bne _080F68E0
-	movs r0, #2
-	strh r0, [r4, #8]
-	b _080F690E
-	.align 2, 0
-_080F68DC: .4byte sContestResults
-_080F68E0:
-	ldrh r0, [r4, #8]
-	adds r0, #1
-	strh r0, [r4, #8]
-	b _080F690E
-_080F68E8:
-	ldr r0, _080F68F8
-	ldr r0, [r0]
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x14]
-	cmp r0, #0
-	bne _080F690E
-	strh r0, [r4, #8]
-	b _080F690E
-	.align 2, 0
-_080F68F8: .4byte sContestResults
-_080F68FC:
-	movs r0, #0x88
-	lsls r0, r0, #3
-	bl StartTextBoxSlideOut
-	movs r0, #0
-	strh r0, [r4, #8]
-	strh r0, [r4, #0xc]
-	ldr r0, _080F6914
-	str r0, [r4]
-_080F690E:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F6914: .4byte Task_AnnounceRound2Results
-	thumb_func_end Task_ShowPreliminaryResults
+
+    .section .text.contest_util_after_show_preliminary, "ax", %progbits
 
 	thumb_func_start Task_AnnounceRound2Results
 Task_AnnounceRound2Results:
@@ -1023,86 +944,8 @@ _080F6994: .4byte gTasks
 _080F6998: .4byte Task_ShowRound2Results
 	thumb_func_end Task_AnnounceRound2Results
 
-	thumb_func_start Task_ShowRound2Results
-Task_ShowRound2Results:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080F69C0
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r4, r1, r2
-	movs r1, #8
-	ldrsh r0, [r4, r1]
-	cmp r0, #1
-	beq _080F6A04
-	cmp r0, #1
-	bgt _080F69C4
-	cmp r0, #0
-	beq _080F69CA
-	b _080F6A28
-	.align 2, 0
-_080F69C0: .4byte gTasks
-_080F69C4:
-	cmp r0, #2
-	beq _080F6A18
-	b _080F6A28
-_080F69CA:
-	ldr r5, _080F69F8
-	ldr r0, [r5]
-	ldr r0, [r0]
-	ldrb r0, [r0, #0xa]
-	cmp r0, #0
-	bne _080F6A28
-	ldrh r1, [r4, #0xc]
-	adds r0, r1, #1
-	strh r0, [r4, #0xc]
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r0, #1
-	bl UpdateContestResultBars
-	ldr r0, [r5]
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x14]
-	cmp r0, #0
-	bne _080F69FC
-	movs r0, #2
-	strh r0, [r4, #8]
-	b _080F6A28
-	.align 2, 0
-_080F69F8: .4byte sContestResults
-_080F69FC:
-	ldrh r0, [r4, #8]
-	adds r0, #1
-	strh r0, [r4, #8]
-	b _080F6A28
-_080F6A04:
-	ldr r0, _080F6A14
-	ldr r0, [r0]
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x14]
-	cmp r0, #0
-	bne _080F6A28
-	strh r0, [r4, #8]
-	b _080F6A28
-	.align 2, 0
-_080F6A14: .4byte sContestResults
-_080F6A18:
-	movs r0, #0x88
-	lsls r0, r0, #3
-	bl StartTextBoxSlideOut
-	movs r0, #0
-	strh r0, [r4, #8]
-	ldr r0, _080F6A30
-	str r0, [r4]
-_080F6A28:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F6A30: .4byte Task_AnnounceWinner
-	thumb_func_end Task_ShowRound2Results
+
+    .section .text.contest_util_after_show_round2, "ax", %progbits
 
 	thumb_func_start Task_AnnounceWinner
 Task_AnnounceWinner:
