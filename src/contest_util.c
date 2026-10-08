@@ -279,6 +279,7 @@ void GiveMonContestRibbon(void);
 bool8 HasMonWonThisContestBefore(void);
 void TryEnterContestMon(void);
 void Task_UpdateContestResultBar(u8 taskId);
+void Task_BounceMonIconInBox(u8 taskId);
 u8 GetNumPreliminaryPoints(u8 contestant, bool8 isAtResults);
 s8 GetNumRound2Points(u8 contestant, bool8 isAtResults);
 void SaveContestWinner(u8 rank);
@@ -710,6 +711,17 @@ void Task_BounceMonIconInBox(u8 taskId)
         LoadContestMonIcon(gTasks[taskId].data[2], monIndex, gTasks[taskId].data[11], FALSE, gContestMons[monIndex].personality);
         gTasks[taskId].data[11] ^= 1;
     }
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_BOUNCE_MON_ICON_IN_BOX)
+void BounceMonIconInBox(u8 monIndex, u8 numFrames)
+{
+    u8 taskId = CreateTask(Task_BounceMonIconInBox, 8);
+
+    gTasks[taskId].data[0] = monIndex;
+    gTasks[taskId].data[1] = numFrames;
+    gTasks[taskId].data[2] = gContestMons[monIndex].species;
 }
 #endif
 

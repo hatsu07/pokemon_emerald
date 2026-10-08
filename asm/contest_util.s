@@ -4053,38 +4053,3 @@ _080F8066:
 	.align 2, 0
 _080F806C: .4byte sContestResults
 	thumb_func_end SpriteCB_Confetti
-
-	thumb_func_start BounceMonIconInBox
-BounceMonIconInBox:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	ldr r0, _080F80A8
-	movs r1, #8
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080F80AC
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	strh r4, [r1, #8]
-	strh r5, [r1, #0xa]
-	ldr r0, _080F80B0
-	lsls r4, r4, #6
-	adds r4, r4, r0
-	ldrh r0, [r4]
-	strh r0, [r1, #0xc]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F80A8: .4byte Task_BounceMonIconInBox
-_080F80AC: .4byte gTasks
-_080F80B0: .4byte gContestMons
-	thumb_func_end BounceMonIconInBox

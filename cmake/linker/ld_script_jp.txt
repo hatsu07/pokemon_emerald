@@ -139,6 +139,7 @@ SECTIONS {
         asm/secret_base.o(.text);
         asm/tv.o(.text);
         asm/contest_util.o(.text);
+        c/contest_util_bounce_mon_icon_in_box.o(.text);
         c/contest_util_task_bounce_mon_icon_in_box.o(.text);
         c/contest_util_calculate_contestants_result_data.o(.text);
         c/contest_util_update_contest_result_bars.o(.text);
