@@ -147,6 +147,7 @@ SECTIONS {
         c/contest_util_task_communicate_mon_idxs_for_results.o(.text);
         c/contest_util_task_wait_for_link_partner_mon_idxs.o(.text);
         asm/contest_util.o(.text.contest_util_after_link_monidxs);
+        c/contest_util_task_set_seen_winner_mon.o(.text);
         c/contest_util_task_try_disconnect_link_partners.o(.text);
         c/contest_util_task_wait_for_link_partners_disconnect.o(.text);
         c/contest_util_task_try_set_contest_interview_data.o(.text);

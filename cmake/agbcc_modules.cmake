@@ -8872,3 +8872,12 @@ add_agbcc_module(CONTEST_UTIL_TASK_TRY_SET_CONTEST_INTERVIEW_DATA contest_util_t
 add_custom_target(contest_util_task_try_set_contest_interview_data_candidate
     DEPENDS "${CONTEST_UTIL_TASK_TRY_SET_CONTEST_INTERVIEW_DATA_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_TRY_SET_CONTEST_INTERVIEW_DATA_C_OBJECT}")
+
+# Exact C owner for contest winner Pokedex seen-update task (batch5110 prelink).
+add_agbcc_module(CONTEST_UTIL_TASK_SET_SEEN_WINNER_MON contest_util_task_set_seen_winner_mon NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_SetSeenWinnerMon=104"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_SET_SEEN_WINNER_MON)
+add_custom_target(contest_util_task_set_seen_winner_mon_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_SET_SEEN_WINNER_MON_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_SET_SEEN_WINNER_MON_C_OBJECT}")

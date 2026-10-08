@@ -289,6 +289,9 @@ struct MainSavedCallbackCompat
     void (*callback1)(void);
     void (*callback2)(void);
     void (*savedCallback)(void);
+    /* main.h: input fields between savedCallback (+0x08) and newKeys (+0x2E). */
+    u8 filler0C[0x22];
+    u16 newKeys;
 };
 extern struct MainSavedCallbackCompat gMain;
 
@@ -2452,5 +2455,26 @@ void Task_TrySetContestInterviewData(u8 taskId)
         BravoTrainerPokemonProfile_BeforeInterview2(gContestFinalStandings[gContestPlayerMonIndex]);
     BeginHardwarePaletteFade(0xFF, 0, 0, 16, 0);
     gTasks[taskId].func = Task_EndShowContestResults;
+}
+#endif
+
+/* コンテスト優勝後、図鑑の「見た」を更新する。0x0001 はAボタン。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_SET_SEEN_WINNER_MON)
+extern u16 HoennToNationalOrder(u16 species);
+extern u8 GetSetPokedexFlag(u16 species, u8 caseId);
+extern void Task_TryDisconnectLinkPartners(u8 taskId);
+void Task_SetSeenWinnerMon(u8 taskId)
+{
+    if (gMain.newKeys & 1)
+    {
+        if (!(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK))
+        {
+            s32 i;
+            for (i = 0; i < 4; ++i)
+                GetSetPokedexFlag(HoennToNationalOrder(gContestMons[i].species), 2);
+        }
+        gTasks[taskId].data[10] = 0;
+        gTasks[taskId].func = Task_TryDisconnectLinkPartners;
+    }
 }
 #endif

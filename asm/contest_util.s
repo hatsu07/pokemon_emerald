@@ -1675,58 +1675,6 @@ _080F6ED0: .4byte sContestResults
 _080F6ED4: .4byte Task_SetSeenWinnerMon
 	thumb_func_end Task_ShowWinnerMonBanner
 
-	thumb_func_start Task_SetSeenWinnerMon
-Task_SetSeenWinnerMon:
-	push {r4, r5, r6, r7, lr}
-	lsls r0, r0, #0x18
-	lsrs r7, r0, #0x18
-	ldr r0, _080F6F2C
-	ldrh r1, [r0, #0x2e]
-	movs r2, #1
-	adds r0, r2, #0
-	ands r0, r1
-	cmp r0, #0
-	beq _080F6F26
-	ldr r0, _080F6F30
-	ldrb r1, [r0]
-	adds r0, r2, #0
-	ands r0, r1
-	lsls r6, r7, #2
-	cmp r0, #0
-	bne _080F6F16
-	ldr r5, _080F6F34
-	movs r4, #3
-_080F6EFE:
-	ldrh r0, [r5]
-	bl HoennToNationalOrder
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	movs r1, #2
-	bl GetSetPokedexFlag
-	adds r5, #0x40
-	subs r4, #1
-	cmp r4, #0
-	bge _080F6EFE
-_080F6F16:
-	ldr r1, _080F6F38
-	adds r0, r6, r7
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	movs r1, #0
-	strh r1, [r0, #0x1c]
-	ldr r1, _080F6F3C
-	str r1, [r0]
-_080F6F26:
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F6F2C: .4byte gMain
-_080F6F30: .4byte gLinkContestFlags
-_080F6F34: .4byte gContestMons
-_080F6F38: .4byte gTasks
-_080F6F3C: .4byte Task_TryDisconnectLinkPartners
-	thumb_func_end Task_SetSeenWinnerMon
 
 
 
