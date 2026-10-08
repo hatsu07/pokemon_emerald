@@ -5582,30 +5582,7 @@ _080F8C4C: .4byte gStringVar1
 _080F8C50: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestWinnerMonName
 
-	.section .text.contest_util_after_cb2_set_start_contest_callback, "ax", %progbits
-	thumb_func_start Task_StartContest
-Task_StartContest:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	ldr r0, _080F8C88
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _080F8C82
-	adds r0, r2, #0
-	bl DestroyTask
-	ldr r0, _080F8C8C
-	bl SetMainCallback2
-_080F8C82:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F8C88: .4byte gPaletteFade
-_080F8C8C: .4byte CB2_SetStartContestCallback
-	thumb_func_end Task_StartContest
-
+	.section .text.contest_util_after_task_start_contest, "ax", %progbits
 	thumb_func_start StartContest
 StartContest:
 	push {lr}

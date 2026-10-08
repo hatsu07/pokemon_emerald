@@ -174,6 +174,7 @@ extern struct LinkPlayerCompat gLinkPlayers[];
 extern struct ObjectEventCompat gObjectEvents[];
 extern struct Sprite gSprites[];
 extern struct TaskCompat gTasks[];
+extern u8 gPaletteFade[];
 
 extern struct PokemonCompat gPlayerParty[];
 extern struct PokemonCompat gEnemyParty[];
@@ -277,11 +278,23 @@ void CalculatePlayerPartyCount(void);
 void CpuSet(const void *src, void *dest, u32 control);
 u8 *StringCopy(u8 *dest, const u8 *src);
 void CB2_StartContest(void);
+void CB2_SetStartContestCallback(void);
 
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
 void CB2_SetStartContestCallback(void)
 {
     SetMainCallback2(CB2_StartContest);
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_START_CONTEST)
+void Task_StartContest(u8 taskId)
+{
+    if (!(gPaletteFade[7] & 0x80))
+    {
+        DestroyTask(taskId);
+        SetMainCallback2(CB2_SetStartContestCallback);
+    }
 }
 #endif
 

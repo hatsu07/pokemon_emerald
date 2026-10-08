@@ -5980,6 +5980,15 @@ add_custom_target(contest_util_cb2_set_start_contest_callback_candidate
     DEPENDS "${CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_TASK_START_CONTEST contest_util_task_start_contest NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "Task_StartContest=44"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_START_CONTEST)
+add_custom_target(contest_util_task_start_contest_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_START_CONTEST_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_START_CONTEST_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES
