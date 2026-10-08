@@ -302,6 +302,7 @@ void Task_LinkContest_FinalizeConnection(u8 taskId);
 void Task_LinkContest_WaitDisconnect(u8 taskId);
 void Task_LinkContest_Disconnect(u8 taskId);
 void GetContestWinnerId(void);
+void GetContestMonCondition(void);
 void BufferContestWinnerTrainerName(void);
 void BufferContestWinnerMonName(void);
 void Task_LinkContest_StartCommunicationEm(u8 taskId);
@@ -477,6 +478,13 @@ void GetContestWinnerId(void)
         } while (gContestFinalStandings[i] != 0);
     }
     gSpecialVar_0x8005 = i;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_GET_CONTEST_MON_CONDITION)
+void GetContestMonCondition(void)
+{
+    gSpecialVar_0x8004 = gContestMonRound1Points[gSpecialVar_0x8006];
 }
 #endif
 

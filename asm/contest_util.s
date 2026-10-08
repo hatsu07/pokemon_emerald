@@ -5469,23 +5469,6 @@ _080F8B7C: .4byte gContestMonRound1Points
 _080F8B80: .4byte gSpecialVar_0x8006
 	thumb_func_end GetContestMonConditionRanking
 
-	thumb_func_start GetContestMonCondition
-GetContestMonCondition:
-	ldr r2, _080F8B98
-	ldr r1, _080F8B9C
-	ldr r0, _080F8BA0
-	ldrh r0, [r0]
-	lsls r0, r0, #1
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	strh r0, [r2]
-	bx lr
-	.align 2, 0
-_080F8B98: .4byte gSpecialVar_0x8004
-_080F8B9C: .4byte gContestMonRound1Points
-_080F8BA0: .4byte gSpecialVar_0x8006
-	thumb_func_end GetContestMonCondition
-
 	.section .text.contest_util_after_task_start_communicate_category_rs, "ax", %progbits
 	thumb_func_start Task_LinkContest_SetUpContestRS
 Task_LinkContest_SetUpContestRS:

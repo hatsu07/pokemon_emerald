@@ -6151,6 +6151,15 @@ add_custom_target(contest_util_buffer_contest_winner_mon_name_candidate
     DEPENDS "${CONTEST_UTIL_BUFFER_CONTEST_WINNER_MON_NAME_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_BUFFER_CONTEST_WINNER_MON_NAME_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_GET_CONTEST_MON_CONDITION contest_util_get_contest_mon_condition NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "GetContestMonCondition=32"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_GET_CONTEST_MON_CONDITION)
+add_custom_target(contest_util_get_contest_mon_condition_candidate
+    DEPENDS "${CONTEST_UTIL_GET_CONTEST_MON_CONDITION_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_GET_CONTEST_MON_CONDITION_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES
