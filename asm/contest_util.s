@@ -5710,26 +5710,7 @@ _080F8F34: .4byte Task_LinkContest_CommunicateRound1Points
 _080F8F38: .4byte Task_LinkContest_CalculateTurnOrderRS
 	thumb_func_end Task_LinkContest_SetUpContestRS
 
-	thumb_func_start Task_LinkContest_CalculateTurnOrderRS
-Task_LinkContest_CalculateTurnOrderRS:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #0
-	bl SortContestants
-	ldr r1, _080F8F5C
-	ldr r2, _080F8F60
-	adds r0, r4, #0
-	bl SetTaskFuncWithFollowupFunc
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F8F5C: .4byte Task_LinkContest_CommunicateRngJP
-_080F8F60: .4byte Task_LinkContest_FinalizeConnection
-	thumb_func_end Task_LinkContest_CalculateTurnOrderRS
-
+	.section .text.contest_util_after_task_link_contest_calculate_turn_order_rs, "ax", %progbits
 	thumb_func_start LinkContest_GetLeaderIndex
 LinkContest_GetLeaderIndex:
 	push {r4, r5, lr}

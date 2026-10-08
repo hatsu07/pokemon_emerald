@@ -296,7 +296,10 @@ void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId);
 void Task_StartCommunicateCategoryRS(u8 taskId);
 void Task_LinkContest_CommunicateCategoryRS(u8 taskId);
 void Task_LinkContest_SetUpContestRS(u8 taskId);
+void Task_LinkContest_CommunicateRngJP(u8 taskId);
+void Task_LinkContest_FinalizeConnection(u8 taskId);
 void Task_LinkContest_StartCommunicationEm(u8 taskId);
+void SortContestants(bool8 arg);
 
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
 void CB2_SetStartContestCallback(void)
@@ -409,6 +412,15 @@ void Task_StartCommunicateCategoryRS(u8 taskId)
 {
     SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateCategoryRS,
                                 Task_LinkContest_SetUpContestRS);
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_LINK_CONTEST_CALCULATE_TURN_ORDER_RS)
+void Task_LinkContest_CalculateTurnOrderRS(u8 taskId)
+{
+    SortContestants(FALSE);
+    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateRngJP,
+                                Task_LinkContest_FinalizeConnection);
 }
 #endif
 

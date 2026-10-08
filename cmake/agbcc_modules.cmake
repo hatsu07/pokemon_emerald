@@ -6079,6 +6079,15 @@ add_custom_target(contest_util_task_start_communicate_category_rs_candidate
     DEPENDS "${CONTEST_UTIL_TASK_START_COMMUNICATE_CATEGORY_RS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_START_COMMUNICATE_CATEGORY_RS_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_TASK_LINK_CONTEST_CALCULATE_TURN_ORDER_RS contest_util_task_link_contest_calculate_turn_order_rs NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "Task_LinkContest_CalculateTurnOrderRS=40"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_LINK_CONTEST_CALCULATE_TURN_ORDER_RS)
+add_custom_target(contest_util_task_link_contest_calculate_turn_order_rs_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_LINK_CONTEST_CALCULATE_TURN_ORDER_RS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_LINK_CONTEST_CALCULATE_TURN_ORDER_RS_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES
