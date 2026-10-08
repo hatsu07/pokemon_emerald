@@ -8897,3 +8897,12 @@ add_agbcc_module(CONTEST_UTIL_TASK_SHOW_ROUND2_RESULTS contest_util_task_show_ro
 add_custom_target(contest_util_task_show_round2_results_candidate
     DEPENDS "${CONTEST_UTIL_TASK_SHOW_ROUND2_RESULTS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_SHOW_ROUND2_RESULTS_C_OBJECT}")
+
+# Exact matching star/heart flash task (batch5115 independent prelink proof).
+add_agbcc_module(CONTEST_UTIL_TASK_FLASH_STARS_AND_HEARTS contest_util_task_flash_stars_and_hearts NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_FlashStarsAndHearts=200"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_FLASH_STARS_AND_HEARTS)
+add_custom_target(contest_util_task_flash_stars_and_hearts_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_FLASH_STARS_AND_HEARTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_FLASH_STARS_AND_HEARTS_C_OBJECT}")

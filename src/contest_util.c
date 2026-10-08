@@ -2541,3 +2541,29 @@ void Task_ShowRound2Results(u8 taskId)
     }
 }
 #endif
+
+/* コンテスト結果表示の星・ハートの点滅。元ASMとprelink完全一致。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_FLASH_STARS_AND_HEARTS)
+void Task_FlashStarsAndHearts(u8 taskId)
+{
+    if (++gTasks[taskId].data[0] == 2)
+    {
+        gTasks[taskId].data[0] = 0;
+        if (gTasks[taskId].data[2] == 0)
+            gTasks[taskId].data[1]++;
+        else
+            gTasks[taskId].data[1]--;
+        if (gTasks[taskId].data[1] == 16)
+            gTasks[taskId].data[2] = 1;
+        else if (gTasks[taskId].data[1] == 0)
+            gTasks[taskId].data[2] = 0;
+        BlendPalette(0x6B, 1, (u8)gTasks[taskId].data[1], 0x2EDE);
+        BlendPalette(0x68, 1, (u8)gTasks[taskId].data[1], 0x7FFF);
+        BlendPalette(0x6E, 1, (u8)gTasks[taskId].data[1], 0x77BE);
+    }
+    if (gTasks[taskId].data[1] == 0)
+        sContestResults->data->filler0A[0] = 0;
+    else
+        sContestResults->data->filler0A[0] = 1;
+}
+#endif
