@@ -5582,40 +5582,7 @@ _080F8C4C: .4byte gStringVar1
 _080F8C50: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestWinnerMonName
 
-	.section .text.contest_util_after_get_contest_player_id, "ax", %progbits
-	thumb_func_start ContestLinkTransfer
-ContestLinkTransfer:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	bl ScriptContext2_Enable
-	ldr r6, _080F8D80
-	adds r0, r6, #0
-	movs r1, #0
-	bl CreateTask
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r2, _080F8D84
-	adds r0, r4, #0
-	adds r1, r6, #0
-	bl SetTaskFuncWithFollowupFunc
-	ldr r1, _080F8D88
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	strh r5, [r0, #0x1a]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F8D80: .4byte Task_LinkContest_Init
-_080F8D84: .4byte Task_StartCommunication
-_080F8D88: .4byte gTasks
-	thumb_func_end ContestLinkTransfer
-
+	.section .text.contest_util_after_contest_link_transfer, "ax", %progbits
 	thumb_func_start Task_StartCommunication
 Task_StartCommunication:
 	push {r4, lr}

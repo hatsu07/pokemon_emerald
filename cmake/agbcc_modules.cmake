@@ -6034,6 +6034,15 @@ add_custom_target(contest_util_get_contest_player_id_candidate
     DEPENDS "${CONTEST_UTIL_GET_CONTEST_PLAYER_ID_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_GET_CONTEST_PLAYER_ID_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_CONTEST_LINK_TRANSFER contest_util_contest_link_transfer NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "ContestLinkTransfer=68"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_CONTEST_LINK_TRANSFER)
+add_custom_target(contest_util_contest_link_transfer_candidate
+    DEPENDS "${CONTEST_UTIL_CONTEST_LINK_TRANSFER_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_CONTEST_LINK_TRANSFER_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES

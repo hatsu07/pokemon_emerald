@@ -284,6 +284,9 @@ void Task_StartContest(u8 taskId);
 void Task_StartShowContestResults(u8 taskId);
 void ScriptContext2_Enable(void);
 void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targetY, u16 color);
+void SetTaskFuncWithFollowupFunc(u8 taskId, TaskFuncCompat func, TaskFuncCompat followupFunc);
+void Task_LinkContest_Init(u8 taskId);
+void Task_StartCommunication(u8 taskId);
 
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
 void CB2_SetStartContestCallback(void)
@@ -343,6 +346,18 @@ void ShowContestResults(void)
 void GetContestPlayerId(void)
 {
     gSpecialVar_0x8004 = gContestPlayerMonIndex;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CONTEST_LINK_TRANSFER)
+void ContestLinkTransfer(u8 category)
+{
+    u8 taskId;
+
+    ScriptContext2_Enable();
+    taskId = CreateTask(Task_LinkContest_Init, 0);
+    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_Init, Task_StartCommunication);
+    gTasks[taskId].data[9] = category;
 }
 #endif
 
