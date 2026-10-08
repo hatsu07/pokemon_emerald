@@ -46,12 +46,14 @@ void ReducePlayerPartyToSelectedMons(void);
 
 struct Sprite;
 void StartTextBoxSlideIn(s16 x, s16 y, s16 duration, s16 speed);
-void StartTextBoxSlideOut(s16 speed);
+void StartTextBoxSlideOut(u16 speed);
 void EndTextBoxSlideOut(struct Sprite *sprite);
 
 u16 GetResultsTextWindowX(const u8 *str);
 void SpriteCB_TextBoxSlideOut(struct Sprite *sprite);
 
 void SpriteCB_TextBoxSlideIn(struct Sprite *sprite);
+
+void SpriteCB_EndTextBoxSlideIn(struct Sprite *sprite);
 
 #endif // GUARD_CONTEST_UTIL_H

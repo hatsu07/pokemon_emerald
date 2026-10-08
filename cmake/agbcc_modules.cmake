@@ -8738,3 +8738,13 @@ add_agbcc_module(CONTEST_UTIL_SPRITE_CB_TEXT_BOX_SLIDE_IN contest_util_sprite_cb
 add_custom_target(contest_util_sprite_cb_text_box_slide_in_candidate
     DEPENDS "${CONTEST_UTIL_SPRITE_CB_TEXT_BOX_SLIDE_IN_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_SPRITE_CB_TEXT_BOX_SLIDE_IN_C_OBJECT}")
+
+
+# Contest result text box slide-in completion (matching C, batch5069).
+add_agbcc_module(CONTEST_UTIL_SPRITE_CB_END_TEXT_BOX_SLIDE_IN contest_util_sprite_cb_end_text_box_slide_in NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "SpriteCB_EndTextBoxSlideIn=56"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_SPRITE_CB_END_TEXT_BOX_SLIDE_IN)
+add_custom_target(contest_util_sprite_cb_end_text_box_slide_in_candidate
+    DEPENDS "${CONTEST_UTIL_SPRITE_CB_END_TEXT_BOX_SLIDE_IN_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_SPRITE_CB_END_TEXT_BOX_SLIDE_IN_C_OBJECT}")

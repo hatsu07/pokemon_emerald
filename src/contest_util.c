@@ -2085,7 +2085,7 @@ void StartTextBoxSlideIn(s16 x, s16 y, s16 duration, s16 speed)
 
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_START_TEXT_BOX_SLIDE_OUT)
 void SpriteCB_TextBoxSlideOut(struct Sprite *sprite);
-void StartTextBoxSlideOut(s16 speed)
+void StartTextBoxSlideOut(u16 speed)
 {
     struct Sprite *sprite = &gSprites[((u8 *)sContestResults->data)[0]];
     sprite->x += sprite->x2;
@@ -2153,5 +2153,20 @@ void SpriteCB_TextBoxSlideIn(struct Sprite *sprite)
         gSprites[sprite->data[i]].x = sprite->x + sprite->x2 + (i + 1) * 64;
     if (sprite->x == sprite->data[4])
         sprite->callback = SpriteCB_EndTextBoxSlideIn;
+}
+#endif
+
+
+/* Contest result text box: transition to the slide-out callback. */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SPRITE_CB_END_TEXT_BOX_SLIDE_IN)
+void SpriteCB_EndTextBoxSlideIn(struct Sprite *sprite)
+{
+    ((u8 *)sContestResults->data)[4] = 2;
+    if ((u16)sprite->data[5] != 0xFFFF)
+    {
+        sprite->data[5]--;
+        if (sprite->data[5] == -1)
+            StartTextBoxSlideOut(sprite->data[6]);
+    }
 }
 #endif

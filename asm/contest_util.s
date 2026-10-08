@@ -2799,41 +2799,6 @@ _080F76E4: .4byte sContestResults
 	thumb_func_end CreateResultsTextWindowSprites
 
 
-	.section .text.contest_util_tail, "ax", %progbits
-
-
-	thumb_func_start SpriteCB_EndTextBoxSlideIn
-SpriteCB_EndTextBoxSlideIn:
-	push {lr}
-	adds r2, r0, #0
-	ldr r0, _080F7878
-	ldr r0, [r0]
-	ldr r1, [r0]
-	movs r0, #2
-	strb r0, [r1, #4]
-	ldrh r3, [r2, #0x38]
-	ldr r1, _080F787C
-	lsrs r0, r1, #0x10
-	cmp r3, r0
-	beq _080F7874
-	subs r0, r3, #1
-	strh r0, [r2, #0x38]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	asrs r1, r1, #0x10
-	cmp r0, r1
-	bne _080F7874
-	ldrh r0, [r2, #0x3a]
-	bl StartTextBoxSlideOut
-_080F7874:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F7878: .4byte sContestResults
-_080F787C: .4byte 0xFFFF0000
-	thumb_func_end SpriteCB_EndTextBoxSlideIn
-
-
 	.section .text.contest_util_after_slideout, "ax", %progbits
 	thumb_func_start ShowLinkResultsTextBox
 ShowLinkResultsTextBox:
