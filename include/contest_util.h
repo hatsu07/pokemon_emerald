@@ -52,4 +52,6 @@ void EndTextBoxSlideOut(struct Sprite *sprite);
 u16 GetResultsTextWindowX(const u8 *str);
 void SpriteCB_TextBoxSlideOut(struct Sprite *sprite);
 
+void SpriteCB_TextBoxSlideIn(struct Sprite *sprite);
+
 #endif // GUARD_CONTEST_UTIL_H

@@ -2135,3 +2135,23 @@ void SpriteCB_TextBoxSlideOut(struct Sprite *sprite)
         EndTextBoxSlideOut(sprite);
 }
 #endif
+
+/* Contest result text box slide-in callback (batch5066 prelink match). */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SPRITE_CB_TEXT_BOX_SLIDE_IN)
+void SpriteCB_EndTextBoxSlideIn(struct Sprite *sprite);
+void SpriteCB_TextBoxSlideIn(struct Sprite *sprite)
+{
+    s32 i;
+    s32 step;
+    s16 x;
+    step = (u16)sprite->data[6] + (u16)sprite->data[7];
+    x = (sprite->x -= (s16)step >> 8);
+    sprite->data[7] = step & 0xFF;
+    if (x < sprite->data[4])
+        sprite->x = sprite->data[4];
+    for (i = 0; i < 3; ++i)
+        gSprites[sprite->data[i]].x = sprite->x + sprite->x2 + (i + 1) * 64;
+    if (sprite->x == sprite->data[4])
+        sprite->callback = SpriteCB_EndTextBoxSlideIn;
+}
+#endif

@@ -143,6 +143,7 @@ SECTIONS {
         c/contest_util_start_text_box_slide_in.o(.text);
         c/contest_util_start_text_box_slide_out.o(.text);
         c/contest_util_end_text_box_slide_out.o(.text);
+        c/contest_util_sprite_cb_text_box_slide_in.o(.text);
         asm/contest_util.o(.text.contest_util_tail);
         c/contest_util_sprite_cb_text_box_slide_out.o(.text);
         asm/contest_util.o(.text.contest_util_after_slideout);

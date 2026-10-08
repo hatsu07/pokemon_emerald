@@ -2801,68 +2801,6 @@ _080F76E4: .4byte sContestResults
 
 	.section .text.contest_util_tail, "ax", %progbits
 
-	thumb_func_start SpriteCB_TextBoxSlideIn
-SpriteCB_TextBoxSlideIn:
-	push {r4, r5, r6, r7, lr}
-	adds r3, r0, #0
-	ldrh r2, [r3, #0x3a]
-	ldrh r0, [r3, #0x3c]
-	adds r2, r2, r0
-	lsls r1, r2, #0x10
-	asrs r1, r1, #0x18
-	ldrh r0, [r3, #0x20]
-	subs r0, r0, r1
-	strh r0, [r3, #0x20]
-	movs r1, #0xff
-	ands r2, r1
-	strh r2, [r3, #0x3c]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	ldrh r2, [r3, #0x36]
-	movs r4, #0x36
-	ldrsh r1, [r3, r4]
-	cmp r0, r1
-	bge _080F77FE
-	strh r2, [r3, #0x20]
-_080F77FE:
-	movs r4, #0
-	ldr r6, _080F7840
-	movs r5, #0x40
-	adds r2, r3, #0
-	adds r2, #0x2e
-_080F7808:
-	movs r7, #0
-	ldrsh r0, [r2, r7]
-	lsls r1, r0, #4
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r6
-	ldrh r0, [r3, #0x24]
-	ldrh r7, [r3, #0x20]
-	adds r0, r0, r7
-	adds r0, r0, r5
-	strh r0, [r1, #0x20]
-	adds r5, #0x40
-	adds r2, #2
-	adds r4, #1
-	cmp r4, #2
-	ble _080F7808
-	movs r0, #0x20
-	ldrsh r1, [r3, r0]
-	movs r2, #0x36
-	ldrsh r0, [r3, r2]
-	cmp r1, r0
-	bne _080F7838
-	ldr r0, _080F7844
-	str r0, [r3, #0x1c]
-_080F7838:
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F7840: .4byte gSprites
-_080F7844: .4byte SpriteCB_EndTextBoxSlideIn
-	thumb_func_end SpriteCB_TextBoxSlideIn
 
 	thumb_func_start SpriteCB_EndTextBoxSlideIn
 SpriteCB_EndTextBoxSlideIn:
