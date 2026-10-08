@@ -177,7 +177,8 @@ struct ContestResultsBarStateCompat
 {
     u8 filler00[3];
     u8 highlightWinnerTaskId;
-    u8 filler04[2];
+    u8 filler04;
+    u8 numStandingsPrinted;
     u8 winnerMonSlidingState;
     u8 confettiCount;
     u8 filler08;
@@ -323,6 +324,7 @@ void gPriorityABattleAnimSpriteCallbackDummy(struct Sprite *sprite);
 void PlayCry1(u16 species, s8 pan);
 void BlendPalette(u16 start, u16 num, u8 coeff, u16 blendColor);
 void CopyToBgTilemapBufferRect_ChangePalette(u8 bg, const void *src, u8 destX, u8 destY, u8 rectWidth, u8 rectHeight, u8 palette);
+void WriteSequenceToBgTilemapBuffer(u8 bg, u16 firstTileNum, u8 x, u8 y, u8 width, u8 height, u8 paletteSlot, s16 tileNumDelta);
 
 u8 CreateWindowFromRect(u8 left, u8 top, u8 width, u8 height);
 void SetStandardWindowBorderStyle(u8 windowId, bool8 copyToVram);
@@ -866,6 +868,31 @@ void Task_StartHighlightWinnersBox(u8 taskId)
     gTasks[taskId].data[12] = 1;
     gTasks[taskId].func = Task_HighlightWinnersBox;
     sContestResults->data->highlightWinnerTaskId = taskId;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_DRAW_FINAL_STANDING_NUMBER)
+void Task_DrawFinalStandingNumber(u8 taskId)
+{
+    u16 firstTileNum;
+
+    if (gTasks[taskId].data[10] == 0)
+    {
+        gTasks[taskId].data[11] = (3 - gTasks[taskId].data[0]) * 40;
+        gTasks[taskId].data[10]++;
+    }
+    else if (gTasks[taskId].data[10] == 1)
+    {
+        if (--gTasks[taskId].data[11] == -1)
+        {
+            firstTileNum = gTasks[taskId].data[0] * 2 + 0x5043;
+            WriteSequenceToBgTilemapBuffer(2, firstTileNum, 1, gTasks[taskId].data[1] * 3 + 5, 2, 1, 17, 1);
+            WriteSequenceToBgTilemapBuffer(2, firstTileNum + 0x10, 1, gTasks[taskId].data[1] * 3 + 6, 2, 1, 17, 1);
+            sContestResults->data->numStandingsPrinted++;
+            DestroyTask(taskId);
+            PlaySE(0x18);
+        }
+    }
 }
 #endif
 

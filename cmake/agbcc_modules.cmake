@@ -6160,6 +6160,15 @@ add_custom_target(contest_util_task_start_highlight_winners_box_candidate
     DEPENDS "${CONTEST_UTIL_TASK_START_HIGHLIGHT_WINNERS_BOX_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_START_HIGHLIGHT_WINNERS_BOX_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_TASK_DRAW_FINAL_STANDING_NUMBER contest_util_task_draw_final_standing_number NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "Task_DrawFinalStandingNumber=224"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_DRAW_FINAL_STANDING_NUMBER)
+add_custom_target(contest_util_task_draw_final_standing_number_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_DRAW_FINAL_STANDING_NUMBER_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_DRAW_FINAL_STANDING_NUMBER_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES
