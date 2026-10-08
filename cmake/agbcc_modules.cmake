@@ -6178,6 +6178,15 @@ add_custom_target(contest_util_buffer_contestant_mon_nickname_candidate
     DEPENDS "${CONTEST_UTIL_BUFFER_CONTESTANT_MON_NICKNAME_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_BUFFER_CONTESTANT_MON_NICKNAME_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_BUFFER_CONTESTANT_TRAINER_NAME contest_util_buffer_contestant_trainer_name NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "BufferContestantTrainerName=36"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_BUFFER_CONTESTANT_TRAINER_NAME)
+add_custom_target(contest_util_buffer_contestant_trainer_name_candidate
+    DEPENDS "${CONTEST_UTIL_BUFFER_CONTESTANT_TRAINER_NAME_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_BUFFER_CONTESTANT_TRAINER_NAME_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES

@@ -514,6 +514,13 @@ void BufferContestantMonNickname(void)
 }
 #endif
 
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_BUFFER_CONTESTANT_TRAINER_NAME)
+void BufferContestantTrainerName(void)
+{
+    StringCopy(gStringVar1, gContestMons[gSpecialVar_0x8006].trainerName);
+}
+#endif
+
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_BUFFER_CONTEST_WINNER_TRAINER_NAME)
 void BufferContestWinnerTrainerName(void)
 {

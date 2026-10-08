@@ -5394,24 +5394,6 @@ _080F8AEC: .4byte gPlayerParty
 _080F8AF0: .4byte gSpecialVar_ContestRank
 	thumb_func_end GiveMonContestRibbon
 
-	thumb_func_start BufferContestantTrainerName
-BufferContestantTrainerName:
-	push {lr}
-	ldr r0, _080F8B0C
-	ldr r1, _080F8B10
-	ldrh r1, [r1]
-	lsls r1, r1, #6
-	ldr r2, _080F8B14
-	adds r1, r1, r2
-	bl StringCopy
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F8B0C: .4byte gStringVar1
-_080F8B10: .4byte gSpecialVar_0x8006
-_080F8B14: .4byte gContestMons + 0xD
-	thumb_func_end BufferContestantTrainerName
-
 	.section .text.contest_util_after_task_start_communicate_category_rs, "ax", %progbits
 	thumb_func_start Task_LinkContest_SetUpContestRS
 Task_LinkContest_SetUpContestRS:
