@@ -6115,6 +6115,15 @@ add_custom_target(contest_util_sprite_cb_confetti_candidate
     DEPENDS "${CONTEST_UTIL_SPRITE_CB_CONFETTI_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_SPRITE_CB_CONFETTI_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_TASK_CREATE_CONFETTI contest_util_task_create_confetti NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "Task_CreateConfetti=248"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_CREATE_CONFETTI)
+add_custom_target(contest_util_task_create_confetti_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_CREATE_CONFETTI_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_CREATE_CONFETTI_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES

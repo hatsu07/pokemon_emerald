@@ -267,6 +267,7 @@ extern const u16 gObjectEventPal_Brendan[];
 extern const struct CompressedSpriteSheetCompat gMonFrontPicTable[];
 extern struct MonSpritesGfxCompat *gMonSpritesGfxPtr;
 extern struct SpriteTemplate gMultiuseSpriteTemplate;
+extern const struct SpriteTemplate sContestResultsConfettiSpriteTemplate;
 
 struct MainSavedCallbackCompat
 {
@@ -751,6 +752,27 @@ void SpriteCB_Confetti(struct Sprite *sprite)
         DestroySprite(sprite);
         sContestResults->data->confettiCount--;
     }
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_CREATE_CONFETTI)
+void Task_CreateConfetti(u8 taskId)
+{
+    if (++gTasks[taskId].data[0] == 5)
+    {
+        gTasks[taskId].data[0] = 0;
+        if (sContestResults->data->confettiCount < 40)
+        {
+            u8 spriteId = CreateSprite(&sContestResultsConfettiSpriteTemplate, (Random() % 240) - 20, 44, 5);
+            gSprites[spriteId].data[0] = Random() % 512;
+            gSprites[spriteId].data[1] = (Random() % 24) + 16;
+            gSprites[spriteId].data[2] = (Random() % 256) + 48;
+            gSprites[spriteId].oam.tileNum += Random() % 17;
+            sContestResults->data->confettiCount++;
+        }
+    }
+    if (sContestResults->data->destroyConfetti)
+        DestroyTask(taskId);
 }
 #endif
 
