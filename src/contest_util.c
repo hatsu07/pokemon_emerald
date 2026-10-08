@@ -175,7 +175,11 @@ struct ContestTextPrinterTemplateCompat
 
 struct ContestResultsBarStateCompat
 {
-    u8 filler00[0xC];
+    u8 filler00[7];
+    u8 confettiCount;
+    u8 filler08;
+    bool8 destroyConfetti;
+    u8 filler0A[2];
     s16 barLength[4];
     u8 numBarsUpdating;
 };
@@ -318,6 +322,8 @@ u16 GetSpritePaletteTagByPaletteNum(u8 paletteNum);
 void FreeSpritePaletteByTag(u16 tag);
 void FreeOamMatrix(u8 matrixNum);
 void DestroySprite(struct Sprite *sprite);
+void SpriteCB_Confetti(struct Sprite *sprite);
+s16 Sin(s16 angle, s16 amplitude);
 void ClearToTransparentAndRemoveWindow(u8 windowId);
 void AddTextPrinter(struct ContestTextPrinterTemplateCompat *template, u8 speed, void *callback);
 void PutWindowTilemap(u8 windowId);
@@ -722,6 +728,29 @@ void BounceMonIconInBox(u8 monIndex, u8 numFrames)
     gTasks[taskId].data[0] = monIndex;
     gTasks[taskId].data[1] = numFrames;
     gTasks[taskId].data[2] = gContestMons[monIndex].species;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SPRITE_CB_CONFETTI)
+void SpriteCB_Confetti(struct Sprite *sprite)
+{
+    s16 delta;
+
+    sprite->data[3] += sprite->data[0];
+    sprite->x2 = Sin(sprite->data[3] >> 8, sprite->data[1]);
+    delta = sprite->data[4] + sprite->data[2];
+    sprite->x += delta >> 8;
+    sprite->data[4] += sprite->data[2];
+    sprite->data[4] &= 0xff;
+
+    sprite->y++;
+    if (sContestResults->data->destroyConfetti)
+        sprite->invisible = TRUE;
+    if (sprite->x > 248 || sprite->y > 116)
+    {
+        DestroySprite(sprite);
+        sContestResults->data->confettiCount--;
+    }
 }
 #endif
 
