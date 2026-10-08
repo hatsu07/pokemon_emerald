@@ -896,6 +896,38 @@ void Task_DrawFinalStandingNumber(u8 taskId)
 }
 #endif
 
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_GET_NUM_ROUND2_POINTS)
+s8 GetNumRound2Points(u8 contestant, bool8 isAtResults)
+{
+    u32 r4, numHearts;
+    s16 results;
+    s8 points;
+
+    results = gContestMonRound2Points[contestant];
+    if (results < 0)
+        r4 = -results << 16;
+    else
+        r4 = results << 16;
+    numHearts = r4 / 80;
+    if (numHearts & 0xFFFF)
+        numHearts += 0x10000;
+
+    numHearts >>= 16;
+    if (numHearts == 0 && r4 != 0)
+        numHearts = 1;
+
+    if (isAtResults && numHearts > 10)
+        numHearts = 10;
+
+    if (gContestMonRound2Points[contestant] < 0)
+        points = -numHearts;
+    else
+        points = numHearts;
+
+    return points;
+}
+#endif
+
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SCRIPT_POKEMON_UTIL)
 void SetContestTrainerGfxIds(void)
 {
