@@ -5412,24 +5412,6 @@ _080F8B10: .4byte gSpecialVar_0x8006
 _080F8B14: .4byte gContestMons + 0xD
 	thumb_func_end BufferContestantTrainerName
 
-	thumb_func_start BufferContestantMonNickname
-BufferContestantMonNickname:
-	push {lr}
-	ldr r0, _080F8B30
-	ldr r1, _080F8B34
-	ldrh r1, [r1]
-	lsls r1, r1, #6
-	ldr r2, _080F8B38
-	adds r1, r1, r2
-	bl StringCopy
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F8B30: .4byte gStringVar3
-_080F8B34: .4byte gSpecialVar_0x8006
-_080F8B38: .4byte gContestMons + 0x2
-	thumb_func_end BufferContestantMonNickname
-
 	.section .text.contest_util_after_task_start_communicate_category_rs, "ax", %progbits
 	thumb_func_start Task_LinkContest_SetUpContestRS
 Task_LinkContest_SetUpContestRS:

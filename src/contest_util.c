@@ -507,6 +507,13 @@ void GetContestMonConditionRanking(void)
 }
 #endif
 
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_BUFFER_CONTESTANT_MON_NICKNAME)
+void BufferContestantMonNickname(void)
+{
+    StringCopy(gStringVar3, gContestMons[gSpecialVar_0x8006].nickname);
+}
+#endif
+
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_BUFFER_CONTEST_WINNER_TRAINER_NAME)
 void BufferContestWinnerTrainerName(void)
 {
