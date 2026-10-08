@@ -175,7 +175,8 @@ struct ContestTextPrinterTemplateCompat
 
 struct ContestResultsBarStateCompat
 {
-    u8 filler00[7];
+    u8 filler00[6];
+    u8 winnerMonSlidingState;
     u8 confettiCount;
     u8 filler08;
     bool8 destroyConfetti;
@@ -773,6 +774,23 @@ void Task_CreateConfetti(u8 taskId)
     }
     if (sContestResults->data->destroyConfetti)
         DestroyTask(taskId);
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SPRITE_CB_WINNER_MON_SLIDE_OUT)
+void SpriteCB_WinnerMonSlideOut(struct Sprite *sprite)
+{
+    s16 delta = sprite->data[1] + 0x600;
+
+    sprite->x -= delta >> 8;
+    sprite->data[1] += 0x600;
+    sprite->data[1] &= 0xFF;
+    if (sprite->x < -32)
+    {
+        sprite->callback = gPriorityABattleAnimSpriteCallbackDummy;
+        sprite->invisible = TRUE;
+        sContestResults->data->winnerMonSlidingState = 2;
+    }
 }
 #endif
 

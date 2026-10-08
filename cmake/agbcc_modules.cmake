@@ -6124,6 +6124,15 @@ add_custom_target(contest_util_task_create_confetti_candidate
     DEPENDS "${CONTEST_UTIL_TASK_CREATE_CONFETTI_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_CREATE_CONFETTI_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_SPRITE_CB_WINNER_MON_SLIDE_OUT contest_util_sprite_cb_winner_mon_slide_out NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "SpriteCB_WinnerMonSlideOut=80"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_SPRITE_CB_WINNER_MON_SLIDE_OUT)
+add_custom_target(contest_util_sprite_cb_winner_mon_slide_out_candidate
+    DEPENDS "${CONTEST_UTIL_SPRITE_CB_WINNER_MON_SLIDE_OUT_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_SPRITE_CB_WINNER_MON_SLIDE_OUT_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES
