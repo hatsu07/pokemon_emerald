@@ -224,6 +224,7 @@ void BufferContestantTrainerName(void);
 void BufferContestantMonNickname(void);
 void BufferContestantMonSpecies(void);
 void GiveMonContestRibbon(void);
+bool8 HasMonWonThisContestBefore(void);
 void SaveContestWinner(u8 rank);
 void SetMainCallback2(void (*callback)(void));
 void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
@@ -962,6 +963,39 @@ void GiveMonContestRibbon(void)
         }
         break;
     }
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_HAS_MON_WON_THIS_CONTEST_BEFORE)
+bool8 HasMonWonThisContestBefore(void)
+{
+    bool8 hasWon = FALSE;
+    struct PokemonCompat *mon = &gPlayerParty[gContestMonPartyIndex];
+
+    switch (gSpecialVar_ContestCategory)
+    {
+    case 0:
+        if (GetMonData(mon, MON_DATA_COOL_RIBBON) > gSpecialVar_ContestRank)
+            hasWon = TRUE;
+        break;
+    case 1:
+        if (GetMonData(mon, MON_DATA_BEAUTY_RIBBON) > gSpecialVar_ContestRank)
+            hasWon = TRUE;
+        break;
+    case 2:
+        if (GetMonData(mon, MON_DATA_CUTE_RIBBON) > gSpecialVar_ContestRank)
+            hasWon = TRUE;
+        break;
+    case 3:
+        if (GetMonData(mon, MON_DATA_SMART_RIBBON) > gSpecialVar_ContestRank)
+            hasWon = TRUE;
+        break;
+    case 4:
+        if (GetMonData(mon, MON_DATA_TOUGH_RIBBON) > gSpecialVar_ContestRank)
+            hasWon = TRUE;
+        break;
+    }
+    return hasWon;
 }
 #endif
 

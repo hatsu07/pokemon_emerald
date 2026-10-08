@@ -6016,6 +6016,15 @@ add_custom_target(contest_util_give_mon_contest_ribbon_candidate
     DEPENDS "${CONTEST_UTIL_GIVE_MON_CONTEST_RIBBON_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_GIVE_MON_CONTEST_RIBBON_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_HAS_MON_WON_THIS_CONTEST_BEFORE contest_util_has_mon_won_this_contest_before NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "HasMonWonThisContestBefore=128"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_HAS_MON_WON_THIS_CONTEST_BEFORE)
+add_custom_target(contest_util_has_mon_won_this_contest_before_candidate
+    DEPENDS "${CONTEST_UTIL_HAS_MON_WON_THIS_CONTEST_BEFORE_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_HAS_MON_WON_THIS_CONTEST_BEFORE_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES
