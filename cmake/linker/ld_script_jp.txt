@@ -141,6 +141,10 @@ SECTIONS {
         asm/contest_util.o(.text);
         c/contest_util_load_all_contest_mon_names.o(.text);
         asm/contest_util.o(.text.contest_util_after_names);
+        c/contest_util_task_slide_contest_results_bg.o(.text);
+        asm/contest_util.o(.text.contest_util_after_bg);
+        c/contest_util_load_all_contest_mon_icons.o(.text);
+        asm/contest_util.o(.text.contest_util_after_icons);
         c/contest_util_get_results_text_window_x.o(.text);
         c/contest_util_start_text_box_slide_in.o(.text);
         c/contest_util_start_text_box_slide_out.o(.text);

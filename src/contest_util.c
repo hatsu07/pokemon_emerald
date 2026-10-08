@@ -2185,3 +2185,37 @@ void LoadAllContestMonNames(void)
     CopyBgTilemapBufferToVram(1);
 }
 #endif
+
+
+/* Scroll the contest results BG3 in both axes. */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_SLIDE_CONTEST_RESULTS_BG)
+extern u16 gBattle_BG3_X;
+extern u16 gBattle_BG3_Y;
+void Task_SlideContestResultsBg(u8 taskId)
+{
+    u32 x, y;
+    u32 nextX, nextY;
+    x = gBattle_BG3_X;
+    nextX = x + 2;
+    gBattle_BG3_X = nextX;
+    y = gBattle_BG3_Y;
+    nextY = y + 1;
+    gBattle_BG3_Y = nextY;
+    if (gBattle_BG3_X > 255)
+        gBattle_BG3_X -= 255;
+    if (gBattle_BG3_Y > 255)
+        gBattle_BG3_Y -= 255;
+}
+#endif
+
+
+/* Load all four contest Pokemon icon frames. */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICONS)
+void LoadAllContestMonIcons(u8 srcOffset, u8 useDmaNow)
+{
+    s32 i = 0;
+    struct ContestPokemonCompat *mon = gContestMons;
+    for (; i <= 3; mon++, i++)
+        LoadContestMonIcon(mon->species, i, srcOffset, useDmaNow, mon->personality);
+}
+#endif

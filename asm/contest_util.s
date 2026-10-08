@@ -2011,40 +2011,8 @@ _080F70CC:
 _080F70D4: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end Task_EndShowContestResults
 
-	thumb_func_start Task_SlideContestResultsBg
-Task_SlideContestResultsBg:
-	push {r4, r5, lr}
-	ldr r2, _080F710C
-	ldrh r3, [r2]
-	adds r0, r3, #2
-	strh r0, [r2]
-	ldr r4, _080F7110
-	ldrh r5, [r4]
-	adds r1, r5, #1
-	strh r1, [r4]
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #0xff
-	bls _080F70F8
-	adds r0, r3, #0
-	subs r0, #0xfd
-	strh r0, [r2]
-_080F70F8:
-	lsls r0, r1, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #0xff
-	bls _080F7106
-	adds r0, r5, #0
-	subs r0, #0xfe
-	strh r0, [r4]
-_080F7106:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F710C: .4byte gBattle_BG3_X
-_080F7110: .4byte gBattle_BG3_Y
-	thumb_func_end Task_SlideContestResultsBg
+
+    .section .text.contest_util_after_bg, "ax", %progbits
 
 	thumb_func_start Task_FlashStarsAndHearts
 Task_FlashStarsAndHearts:
@@ -2238,36 +2206,8 @@ _080F7278:
 _080F7284: .4byte VRAM + 0x4000
 	thumb_func_end LoadContestMonIcon
 
-	thumb_func_start LoadAllContestMonIcons
-LoadAllContestMonIcons:
-	push {r4, r5, r6, r7, lr}
-	sub sp, #4
-	lsls r0, r0, #0x18
-	lsrs r7, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r6, r1, #0x18
-	movs r5, #0
-	ldr r4, _080F72BC
-_080F7298:
-	ldrh r0, [r4]
-	lsls r1, r5, #0x18
-	lsrs r1, r1, #0x18
-	ldr r2, [r4, #0x38]
-	str r2, [sp]
-	adds r2, r7, #0
-	adds r3, r6, #0
-	bl LoadContestMonIcon
-	adds r4, #0x40
-	adds r5, #1
-	cmp r5, #3
-	ble _080F7298
-	add sp, #4
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F72BC: .4byte gContestMons
-	thumb_func_end LoadAllContestMonIcons
+
+    .section .text.contest_util_after_icons, "ax", %progbits
 
 	thumb_func_start LoadAllContestMonIconPalettes
 LoadAllContestMonIconPalettes:

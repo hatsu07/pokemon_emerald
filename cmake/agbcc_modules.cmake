@@ -8758,3 +8758,21 @@ add_agbcc_module(CONTEST_UTIL_LOAD_ALL_CONTEST_MON_NAMES contest_util_load_all_c
 add_custom_target(contest_util_load_all_contest_mon_names_candidate
     DEPENDS "${CONTEST_UTIL_LOAD_ALL_CONTEST_MON_NAMES_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LOAD_ALL_CONTEST_MON_NAMES_C_OBJECT}")
+
+# Contest results BG3 background scroll task (matching C, batch5074).
+add_agbcc_module(CONTEST_UTIL_TASK_SLIDE_CONTEST_RESULTS_BG contest_util_task_slide_contest_results_bg NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_SlideContestResultsBg=60"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_SLIDE_CONTEST_RESULTS_BG)
+add_custom_target(contest_util_task_slide_contest_results_bg_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_SLIDE_CONTEST_RESULTS_BG_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_SLIDE_CONTEST_RESULTS_BG_C_OBJECT}")
+
+# Contest results icons (matching C, batch5074).
+add_agbcc_module(CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICONS contest_util_load_all_contest_mon_icons NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "LoadAllContestMonIcons=56"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICONS)
+add_custom_target(contest_util_load_all_contest_mon_icons_candidate
+    DEPENDS "${CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICONS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICONS_C_OBJECT}")
