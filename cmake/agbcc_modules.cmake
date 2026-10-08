@@ -8748,3 +8748,13 @@ add_agbcc_module(CONTEST_UTIL_SPRITE_CB_END_TEXT_BOX_SLIDE_IN contest_util_sprit
 add_custom_target(contest_util_sprite_cb_end_text_box_slide_in_candidate
     DEPENDS "${CONTEST_UTIL_SPRITE_CB_END_TEXT_BOX_SLIDE_IN_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_SPRITE_CB_END_TEXT_BOX_SLIDE_IN_C_OBJECT}")
+
+
+# Four-contestant result mon name redraw (matching C, batch5072).
+add_agbcc_module(CONTEST_UTIL_LOAD_ALL_CONTEST_MON_NAMES contest_util_load_all_contest_mon_names NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "LoadAllContestMonNames=32"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_LOAD_ALL_CONTEST_MON_NAMES)
+add_custom_target(contest_util_load_all_contest_mon_names_candidate
+    DEPENDS "${CONTEST_UTIL_LOAD_ALL_CONTEST_MON_NAMES_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LOAD_ALL_CONTEST_MON_NAMES_C_OBJECT}")

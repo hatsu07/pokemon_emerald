@@ -354,24 +354,8 @@ _080F62F0: .4byte gText_Slash
 _080F62F4: .4byte gContestMons + 0xD
 	thumb_func_end LoadContestMonName
 
-	thumb_func_start LoadAllContestMonNames
-LoadAllContestMonNames:
-	push {r4, lr}
-	movs r4, #0
-_080F62FC:
-	lsls r0, r4, #0x18
-	lsrs r0, r0, #0x18
-	bl LoadContestMonName
-	adds r4, #1
-	cmp r4, #3
-	ble _080F62FC
-	movs r0, #1
-	bl CopyBgTilemapBufferToVram
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LoadAllContestMonNames
+
+    .section .text.contest_util_after_names, "ax", %progbits
 
 	thumb_func_start CB2_StartShowContestResults
 CB2_StartShowContestResults:

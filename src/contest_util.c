@@ -2170,3 +2170,18 @@ void SpriteCB_EndTextBoxSlideIn(struct Sprite *sprite)
     }
 }
 #endif
+
+
+/* Print the four contest Pokemon names and upload the results tilemap. */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_LOAD_ALL_CONTEST_MON_NAMES)
+void LoadContestMonName(u8 contestMonIndex);
+void CopyBgTilemapBufferToVram(u8 bg);
+
+void LoadAllContestMonNames(void)
+{
+    s32 i;
+    for (i = 0; i < 4; i++)
+        LoadContestMonName(i);
+    CopyBgTilemapBufferToVram(1);
+}
+#endif
