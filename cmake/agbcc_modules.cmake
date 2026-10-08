@@ -6043,6 +6043,15 @@ add_custom_target(contest_util_add_contest_text_printer_candidate
     DEPENDS "${CONTEST_UTIL_ADD_CONTEST_TEXT_PRINTER_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_ADD_CONTEST_TEXT_PRINTER_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_FREE_CONTEST_RESULTS contest_util_free_contest_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "FreeContestResults=108"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_FREE_CONTEST_RESULTS)
+add_custom_target(contest_util_free_contest_results_candidate
+    DEPENDS "${CONTEST_UTIL_FREE_CONTEST_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_FREE_CONTEST_RESULTS_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES

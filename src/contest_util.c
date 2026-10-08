@@ -172,6 +172,11 @@ struct ContestTextPrinterTemplateCompat
     u8 shadowColor:4;
 };
 
+struct ContestResultsCompat
+{
+    void *buffers[8];
+};
+
 typedef char ContestPokemonCompatSizeCheck[(sizeof(struct ContestPokemonCompat) == 0x40) ? 1 : -1];
 typedef char ContestWinnerCompatSizeCheck[(sizeof(struct ContestWinnerCompat) == 0x20) ? 1 : -1];
 typedef char SaveVarsOffsetCheck[
@@ -182,6 +187,7 @@ typedef char TaskCompatSizeCheck[(sizeof(struct TaskCompat) == 0x28) ? 1 : -1];
 typedef char ObjectEventCompatSizeCheck[(sizeof(struct ObjectEventCompat) == 0x24) ? 1 : -1];
 typedef char LinkPlayerCompatSizeCheck[(sizeof(struct LinkPlayerCompat) == 0x1C) ? 1 : -1];
 typedef char ContestTextPrinterTemplateCompatSizeCheck[(sizeof(struct ContestTextPrinterTemplateCompat) == 0x10) ? 1 : -1];
+typedef char ContestResultsCompatSizeCheck[(sizeof(struct ContestResultsCompat) == 0x20) ? 1 : -1];
 
 extern struct SaveBlock1ContestScriptCompat *gSaveBlock1Ptr;
 extern struct ContestPokemonCompat gContestMons[];
@@ -204,6 +210,7 @@ extern struct PokemonCompat gPlayerParty[];
 extern struct PokemonCompat gEnemyParty[];
 extern u8 gPlayerPartyCount;
 extern u8 gSelectedOrderFromParty[];
+extern struct ContestResultsCompat *sContestResults;
 
 extern u16 gSpecialVar_0x8004;
 extern u16 gSpecialVar_0x8005;
@@ -283,6 +290,7 @@ void DestroySprite(struct Sprite *sprite);
 void ClearToTransparentAndRemoveWindow(u8 windowId);
 void AddTextPrinter(struct ContestTextPrinterTemplateCompat *template, u8 speed, void *callback);
 void PutWindowTilemap(u8 windowId);
+void Free(void *ptr);
 
 u8 GetMultiplayerId(void);
 u16 Random(void);
@@ -1056,6 +1064,31 @@ void AddContestTextPrinter(u32 windowId, const u8 *str)
     template.shadowColor = 8;
     AddTextPrinter(&template, 0, NULL);
     PutWindowTilemap(windowId);
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_FREE_CONTEST_RESULTS)
+void FreeContestResults(void)
+{
+    Free(sContestResults->buffers[0]);
+    sContestResults->buffers[0] = NULL;
+    Free(sContestResults->buffers[1]);
+    sContestResults->buffers[1] = NULL;
+    Free(sContestResults->buffers[2]);
+    sContestResults->buffers[2] = NULL;
+    Free(sContestResults->buffers[3]);
+    sContestResults->buffers[3] = NULL;
+    Free(sContestResults->buffers[4]);
+    sContestResults->buffers[4] = NULL;
+    Free(sContestResults->buffers[5]);
+    sContestResults->buffers[5] = NULL;
+    Free(sContestResults->buffers[6]);
+    sContestResults->buffers[6] = NULL;
+    Free(sContestResults->buffers[7]);
+    sContestResults->buffers[7] = NULL;
+    Free(sContestResults);
+    sContestResults = NULL;
+    FreeMonSpritesGfx();
 }
 #endif
 
