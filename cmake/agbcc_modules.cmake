@@ -5998,6 +5998,15 @@ add_custom_target(contest_util_start_contest_candidate
     DEPENDS "${CONTEST_UTIL_START_CONTEST_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_START_CONTEST_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_BUFFER_CONTESTANT_MON_SPECIES contest_util_buffer_contestant_mon_species NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "BufferContestantMonSpecies=32"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_BUFFER_CONTESTANT_MON_SPECIES)
+add_custom_target(contest_util_buffer_contestant_mon_species_candidate
+    DEPENDS "${CONTEST_UTIL_BUFFER_CONTESTANT_MON_SPECIES_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_BUFFER_CONTESTANT_MON_SPECIES_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES

@@ -5582,24 +5582,7 @@ _080F8C4C: .4byte gStringVar1
 _080F8C50: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestWinnerMonName
 
-	.section .text.contest_util_after_start_contest, "ax", %progbits
-	thumb_func_start BufferContestantMonSpecies
-BufferContestantMonSpecies:
-	ldr r2, _080F8CD0
-	ldr r1, _080F8CD4
-	ldr r0, _080F8CD8
-	ldrh r0, [r0]
-	lsls r0, r0, #6
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	strh r0, [r2]
-	bx lr
-	.align 2, 0
-_080F8CD0: .4byte gSpecialVar_0x8004
-_080F8CD4: .4byte gContestMons
-_080F8CD8: .4byte gSpecialVar_0x8006
-	thumb_func_end BufferContestantMonSpecies
-
+	.section .text.contest_util_after_buffer_contestant_mon_species, "ax", %progbits
 	thumb_func_start Task_StartShowContestResults
 Task_StartShowContestResults:
 	push {lr}
