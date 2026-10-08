@@ -5582,52 +5582,7 @@ _080F8C4C: .4byte gStringVar1
 _080F8C50: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestWinnerMonName
 
-	.section .text.contest_util_after_contest_link_transfer, "ax", %progbits
-	thumb_func_start Task_StartCommunication
-Task_StartCommunication:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _080F8DB4
-	ldrb r1, [r0]
-	movs r0, #4
-	ands r0, r1
-	cmp r0, #0
-	beq _080F8DC4
-	ldr r0, _080F8DB8
-	ldrb r0, [r0]
-	bl CreateContestMonFromParty
-	ldr r1, _080F8DBC
-	ldr r2, _080F8DC0
-	adds r0, r4, #0
-	bl SetTaskFuncWithFollowupFunc
-	b _080F8DDA
-	.align 2, 0
-_080F8DB4: .4byte gLinkContestFlags
-_080F8DB8: .4byte gContestMonPartyIndex
-_080F8DBC: .4byte Task_LinkContest_CommunicateMonsRS
-_080F8DC0: .4byte Task_StartCommunicateRngRS
-_080F8DC4:
-	ldr r0, _080F8DE0
-	ldrb r0, [r0]
-	bl CreateContestMonFromParty
-	ldr r1, _080F8DE4
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	ldr r1, _080F8DE8
-	str r1, [r0]
-_080F8DDA:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F8DE0: .4byte gContestMonPartyIndex
-_080F8DE4: .4byte gTasks
-_080F8DE8: .4byte Task_LinkContest_StartCommunicationEm
-	thumb_func_end Task_StartCommunication
-
+	.section .text.contest_util_after_task_start_communication, "ax", %progbits
 	thumb_func_start Task_StartCommunicateRngRS
 Task_StartCommunicateRngRS:
 	push {lr}

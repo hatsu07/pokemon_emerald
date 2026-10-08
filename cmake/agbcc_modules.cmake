@@ -6043,6 +6043,15 @@ add_custom_target(contest_util_contest_link_transfer_candidate
     DEPENDS "${CONTEST_UTIL_CONTEST_LINK_TRANSFER_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_CONTEST_LINK_TRANSFER_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_TASK_START_COMMUNICATION contest_util_task_start_communication NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "Task_StartCommunication=96"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_START_COMMUNICATION)
+add_custom_target(contest_util_task_start_communication_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_START_COMMUNICATION_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_START_COMMUNICATION_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES

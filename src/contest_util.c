@@ -287,6 +287,10 @@ void BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 target
 void SetTaskFuncWithFollowupFunc(u8 taskId, TaskFuncCompat func, TaskFuncCompat followupFunc);
 void Task_LinkContest_Init(u8 taskId);
 void Task_StartCommunication(u8 taskId);
+void CreateContestMonFromParty(u8 partyIndex);
+void Task_LinkContest_CommunicateMonsRS(u8 taskId);
+void Task_StartCommunicateRngRS(u8 taskId);
+void Task_LinkContest_StartCommunicationEm(u8 taskId);
 
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
 void CB2_SetStartContestCallback(void)
@@ -358,6 +362,23 @@ void ContestLinkTransfer(u8 category)
     taskId = CreateTask(Task_LinkContest_Init, 0);
     SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_Init, Task_StartCommunication);
     gTasks[taskId].data[9] = category;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_START_COMMUNICATION)
+void Task_StartCommunication(u8 taskId)
+{
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_HAS_RS_PLAYER)
+    {
+        CreateContestMonFromParty(gContestMonPartyIndex);
+        SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateMonsRS,
+                                    Task_StartCommunicateRngRS);
+    }
+    else
+    {
+        CreateContestMonFromParty(gContestMonPartyIndex);
+        gTasks[taskId].func = Task_LinkContest_StartCommunicationEm;
+    }
 }
 #endif
 
