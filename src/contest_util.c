@@ -276,8 +276,16 @@ void CalculatePlayerPartyCount(void);
 
 void CpuSet(const void *src, void *dest, u32 control);
 u8 *StringCopy(u8 *dest, const u8 *src);
+void CB2_StartContest(void);
 
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
+void CB2_SetStartContestCallback(void)
+{
+    SetMainCallback2(CB2_StartContest);
+}
+#endif
 
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SCRIPT_POKEMON_UTIL)
 void SetContestTrainerGfxIds(void)
 {
     gSaveBlock1Ptr->vars[0x10] = gContestMons[0].trainerGfxId;
@@ -932,3 +940,4 @@ void ReducePlayerPartyToSelectedMons(void)
 
     CalculatePlayerPartyCount();
 }
+#endif

@@ -5582,17 +5582,7 @@ _080F8C4C: .4byte gStringVar1
 _080F8C50: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestWinnerMonName
 
-	thumb_func_start CB2_SetStartContestCallback
-CB2_SetStartContestCallback:
-	push {lr}
-	ldr r0, _080F8C60
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F8C60: .4byte CB2_StartContest
-	thumb_func_end CB2_SetStartContestCallback
-
+	.section .text.contest_util_after_cb2_set_start_contest_callback, "ax", %progbits
 	thumb_func_start Task_StartContest
 Task_StartContest:
 	push {lr}
@@ -6119,4 +6109,3 @@ _080F9060:
 	.align 2, 0
 _080F9064: .4byte sLinkWork37
 	thumb_func_end Task_LinkContest_WaitDisconnect
-

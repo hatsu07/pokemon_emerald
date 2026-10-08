@@ -5971,6 +5971,15 @@ add_agbcc_module(STARTER_CHOOSE_C_OWNER starter_choose
 # END STARTER_CHOOSE_C_OWNER
 
 # BEGIN MATCHING AGBCC CONTEST SCRIPT POKEMON UTIL BATCH5067
+add_agbcc_module(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK contest_util_cb2_set_start_contest_callback NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "CB2_SetStartContestCallback=16"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
+add_custom_target(contest_util_cb2_set_start_contest_callback_candidate
+    DEPENDS "${CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES
@@ -5981,7 +5990,8 @@ add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
         "IsContestWithRSPlayer=32"
         "IsWirelessContest=32"
         "ScriptGiveMon=132"
-        "CheckPartyMonHasHeldItem=80")
+        "CheckPartyMonHasHeldItem=80"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_SCRIPT_POKEMON_UTIL)
 # END MATCHING AGBCC CONTEST SCRIPT POKEMON UTIL BATCH5067
 
 # BEGIN CONTEST_LINK_C_OWNER

@@ -139,6 +139,8 @@ SECTIONS {
         asm/secret_base.o(.text);
         asm/tv.o(.text);
         asm/contest_util.o(.text);
+        c/contest_util_cb2_set_start_contest_callback.o(.text);
+        asm/contest_util.o(.text.contest_util_after_cb2_set_start_contest_callback);
         c/contest_script_pokemon_util.o(.text);
         asm/field_poison.o(.text);
         c/fldeff_misc_computer_screen_open_effect.o(.text);
