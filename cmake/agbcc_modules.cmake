@@ -6025,6 +6025,15 @@ add_custom_target(contest_util_show_contest_results_candidate
     DEPENDS "${CONTEST_UTIL_SHOW_CONTEST_RESULTS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_SHOW_CONTEST_RESULTS_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_GET_CONTEST_PLAYER_ID contest_util_get_contest_player_id NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "GetContestPlayerId=20"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_GET_CONTEST_PLAYER_ID)
+add_custom_target(contest_util_get_contest_player_id_candidate
+    DEPENDS "${CONTEST_UTIL_GET_CONTEST_PLAYER_ID_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_GET_CONTEST_PLAYER_ID_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES

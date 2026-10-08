@@ -5582,19 +5582,7 @@ _080F8C4C: .4byte gStringVar1
 _080F8C50: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestWinnerMonName
 
-	.section .text.contest_util_after_show_contest_results, "ax", %progbits
-	thumb_func_start GetContestPlayerId
-GetContestPlayerId:
-	ldr r0, _080F8D40
-	ldr r1, _080F8D44
-	ldrb r1, [r1]
-	strh r1, [r0]
-	bx lr
-	.align 2, 0
-_080F8D40: .4byte gSpecialVar_0x8004
-_080F8D44: .4byte gContestPlayerMonIndex
-	thumb_func_end GetContestPlayerId
-
+	.section .text.contest_util_after_get_contest_player_id, "ax", %progbits
 	thumb_func_start ContestLinkTransfer
 ContestLinkTransfer:
 	push {r4, r5, r6, lr}

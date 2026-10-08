@@ -339,6 +339,13 @@ void ShowContestResults(void)
 }
 #endif
 
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_GET_CONTEST_PLAYER_ID)
+void GetContestPlayerId(void)
+{
+    gSpecialVar_0x8004 = gContestPlayerMonIndex;
+}
+#endif
+
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SCRIPT_POKEMON_UTIL)
 void SetContestTrainerGfxIds(void)
 {

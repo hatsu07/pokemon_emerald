@@ -145,7 +145,8 @@ SECTIONS {
         c/contest_util_buffer_contestant_mon_species.o(.text);
         c/contest_util_task_start_show_contest_results.o(.text);
         c/contest_util_show_contest_results.o(.text);
-        asm/contest_util.o(.text.contest_util_after_show_contest_results);
+        c/contest_util_get_contest_player_id.o(.text);
+        asm/contest_util.o(.text.contest_util_after_get_contest_player_id);
         c/contest_script_pokemon_util.o(.text);
         asm/field_poison.o(.text);
         c/fldeff_misc_computer_screen_open_effect.o(.text);
