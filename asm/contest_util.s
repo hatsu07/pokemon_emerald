@@ -5773,24 +5773,3 @@ _080F900C:
 _080F9014: .4byte gContestMons
 _080F9018: .4byte gSaveBlock1Ptr
 	thumb_func_end Task_LinkContest_FinalizeConnection
-
-	.section .text.contest_util_after_task_link_contest_disconnect, "ax", %progbits
-	thumb_func_start Task_LinkContest_WaitDisconnect
-Task_LinkContest_WaitDisconnect:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	ldr r0, _080F9064
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080F9060
-	adds r0, r1, #0
-	bl DestroyTask
-	bl ScriptContext2_Disable
-	bl EnableBothScriptContexts
-_080F9060:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F9064: .4byte sLinkWork37
-	thumb_func_end Task_LinkContest_WaitDisconnect

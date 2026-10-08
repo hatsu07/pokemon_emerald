@@ -303,6 +303,8 @@ void Task_LinkContest_StartCommunicationEm(u8 taskId);
 void SortContestants(bool8 arg);
 u8 LinkContest_GetLeaderIndex(u8 *leaderIds);
 void SetCloseLinkCallback(void);
+void ScriptContext2_Disable(void);
+void EnableBothScriptContexts(void);
 
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
 void CB2_SetStartContestCallback(void)
@@ -447,6 +449,18 @@ void Task_LinkContest_Disconnect(u8 taskId)
 {
     SetCloseLinkCallback();
     gTasks[taskId].func = Task_LinkContest_WaitDisconnect;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_LINK_CONTEST_WAIT_DISCONNECT)
+void Task_LinkContest_WaitDisconnect(u8 taskId)
+{
+    if (sLinkWork37 == 0)
+    {
+        DestroyTask(taskId);
+        ScriptContext2_Disable();
+        EnableBothScriptContexts();
+    }
 }
 #endif
 
