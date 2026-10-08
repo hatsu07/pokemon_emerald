@@ -317,6 +317,7 @@ void SetMultiuseSpriteTemplateToPokemon(u16 species, u8 battlerPosition);
 u8 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 subpriority);
 void DoMonFrontSpriteAnimation(struct Sprite *sprite, u16 species, bool8 noCry, u8 arg);
 void gPriorityABattleAnimSpriteCallbackDummy(struct Sprite *sprite);
+void PlayCry1(u16 species, s8 pan);
 
 u8 CreateWindowFromRect(u8 left, u8 top, u8 width, u8 height);
 void SetStandardWindowBorderStyle(u8 windowId, bool8 copyToVram);
@@ -790,6 +791,36 @@ void SpriteCB_WinnerMonSlideOut(struct Sprite *sprite)
         sprite->callback = gPriorityABattleAnimSpriteCallbackDummy;
         sprite->invisible = TRUE;
         sContestResults->data->winnerMonSlidingState = 2;
+    }
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SPRITE_CB_WINNER_MON_SLIDE_IN)
+void SpriteCB_WinnerMonSlideIn(struct Sprite *sprite)
+{
+    if (sprite->data[0] < 10)
+    {
+        if (++sprite->data[0] == 10)
+        {
+            PlayCry1(sprite->data[1], 0);
+            sprite->data[1] = 0;
+        }
+    }
+    else
+    {
+        s16 delta = sprite->data[1] + 0x600;
+
+        sprite->x -= delta >> 8;
+        sprite->data[1] += 0x600;
+        sprite->data[1] &= 0xFF;
+        if (sprite->x < 120)
+            sprite->x = 120;
+        if (sprite->x == 120)
+        {
+            sprite->callback = gPriorityABattleAnimSpriteCallbackDummy;
+            sprite->data[1] = 0;
+            sContestResults->data->winnerMonSlidingState = 1;
+        }
     }
 }
 #endif
