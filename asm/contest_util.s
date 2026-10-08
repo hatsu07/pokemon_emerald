@@ -459,21 +459,8 @@ _080F6404:
 _080F6414: .4byte VBlankCB_ShowContestResults
 	thumb_func_end CB2_StartShowContestResults
 
-	thumb_func_start CB2_ShowContestResults
-CB2_ShowContestResults:
-	push {lr}
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl RunTasks
-	bl UpdatePaletteFade
-	movs r0, #1
-	bl CopyBgTilemapBufferToVram
-	movs r0, #2
-	bl CopyBgTilemapBufferToVram
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_ShowContestResults
+
+    .section .text.contest_util_after_cb2_show, "ax", %progbits
 
 	thumb_func_start VBlankCB_ShowContestResults
 VBlankCB_ShowContestResults:
@@ -768,83 +755,10 @@ _080F66E8: .4byte gCurContestWinnerSaveIdx
 _080F66EC: .4byte Task_AnnouncePreliminaryResults
 	thumb_func_end Task_ShowContestResults
 
-	thumb_func_start Task_WaitForLinkPartnersBeforeResults
-Task_WaitForLinkPartnersBeforeResults:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _080F671C
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _080F6714
-	ldr r0, _080F6720
-	movs r1, #0
-	bl CreateTask
-	ldr r1, _080F6724
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	ldr r1, _080F6728
-	str r1, [r0]
-_080F6714:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F671C: .4byte sLinkWork37
-_080F6720: .4byte Task_CommunicateMonIdxsForResults
-_080F6724: .4byte gTasks
-_080F6728: .4byte TaskDummy
-	thumb_func_end Task_WaitForLinkPartnersBeforeResults
 
-	thumb_func_start Task_CommunicateMonIdxsForResults
-Task_CommunicateMonIdxsForResults:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _080F6740
-	ldr r2, _080F6744
-	bl SetTaskFuncWithFollowupFunc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F6740: .4byte Task_LinkContest_CommunicateMonIdxs
-_080F6744: .4byte Task_WaitForLinkPartnerMonIdxs
-	thumb_func_end Task_CommunicateMonIdxsForResults
 
-	thumb_func_start Task_WaitForLinkPartnerMonIdxs
-Task_WaitForLinkPartnerMonIdxs:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsLinkTaskFinished
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _080F6778
-	adds r0, r4, #0
-	bl DestroyTask
-	ldr r2, _080F6780
-	ldr r0, _080F6784
-	ldr r0, [r0]
-	ldr r0, [r0]
-	ldrb r1, [r0, #2]
-	lsls r0, r1, #2
-	adds r0, r0, r1
-	lsls r0, r0, #3
-	adds r0, r0, r2
-	ldr r1, _080F6788
-	str r1, [r0]
-	bl HideLinkResultsTextBox
-_080F6778:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F6780: .4byte gTasks
-_080F6784: .4byte sContestResults
-_080F6788: .4byte Task_AnnouncePreliminaryResults
-	thumb_func_end Task_WaitForLinkPartnerMonIdxs
+
+    .section .text.contest_util_after_link_monidxs, "ax", %progbits
 
 	thumb_func_start Task_AnnouncePreliminaryResults
 Task_AnnouncePreliminaryResults:
@@ -1862,41 +1776,8 @@ _080F6F98: .4byte gTasks
 _080F6F9C: .4byte Task_TrySetContestInterviewData
 	thumb_func_end Task_TryDisconnectLinkPartners
 
-	thumb_func_start Task_WaitForLinkPartnersDisconnect
-Task_WaitForLinkPartnersDisconnect:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _080F6FD8
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080F6FD0
-	ldr r0, _080F6FDC
-	ldrb r1, [r0]
-	movs r0, #2
-	ands r0, r1
-	cmp r0, #0
-	beq _080F6FBE
-	bl DestroyWirelessStatusIndicatorSprite
-_080F6FBE:
-	bl HideLinkResultsTextBox
-	ldr r0, _080F6FE0
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _080F6FE4
-	str r0, [r1]
-_080F6FD0:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F6FD8: .4byte sLinkWork37
-_080F6FDC: .4byte gLinkContestFlags
-_080F6FE0: .4byte gTasks
-_080F6FE4: .4byte Task_TrySetContestInterviewData
-	thumb_func_end Task_WaitForLinkPartnersDisconnect
+
+    .section .text.contest_util_after_disconnected, "ax", %progbits
 
 	thumb_func_start Task_TrySetContestInterviewData
 Task_TrySetContestInterviewData:

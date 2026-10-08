@@ -2335,3 +2335,83 @@ void CreateResultsTextWindowSprites(void)
     HideLinkResultsTextBox();
 }
 #endif
+
+/* コンテスト結果画面：リンク通信関連のタスクをC化したもの（batch5105）。 */
+
+/* コンテスト結果画面の毎フレーム処理。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SHOW_CONTEST_RESULTS)
+extern void AnimateSprites(void);
+extern void BuildOamBuffer(void);
+extern void RunTasks(void);
+extern void UpdatePaletteFade(void);
+extern void CopyBgTilemapBufferToVram(u8 bg);
+void CB2_ShowContestResults(void)
+{
+    AnimateSprites();
+    BuildOamBuffer();
+    RunTasks();
+    UpdatePaletteFade();
+    CopyBgTilemapBufferToVram(1);
+    CopyBgTilemapBufferToVram(2);
+}
+#endif
+
+/* リンク相手の準備を待ち、参加ポケモンの通信タスクへ引き継ぐ。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_BEFORE_RESULTS)
+extern u8 CreateTask(TaskFuncCompat func, u8 priority);
+extern void TaskDummy(u8 taskId);
+extern void Task_CommunicateMonIdxsForResults(u8 taskId);
+void Task_WaitForLinkPartnersBeforeResults(u8 taskId)
+{
+    if (sLinkWork37)
+    {
+        CreateTask(Task_CommunicateMonIdxsForResults, 0);
+        gTasks[taskId].func = TaskDummy;
+    }
+}
+#endif
+
+/* 結果表示用の参加ポケモン番号を通信するタスクを設定する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_COMMUNICATE_MON_IDXS_FOR_RESULTS)
+extern void Task_LinkContest_CommunicateMonIdxs(u8 taskId);
+extern void Task_WaitForLinkPartnerMonIdxs(u8 taskId);
+extern void SetTaskFuncWithFollowupFunc(u8 taskId, TaskFuncCompat function, TaskFuncCompat followup);
+void Task_CommunicateMonIdxsForResults(u8 taskId)
+{
+    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateMonIdxs, Task_WaitForLinkPartnerMonIdxs);
+}
+#endif
+
+/* 参加ポケモン番号の通信完了後に予選結果の発表へ移行する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNER_MON_IDXS)
+extern bool8 IsLinkTaskFinished(void);
+extern void DestroyTask(u8 taskId);
+extern void HideLinkResultsTextBox(void);
+extern void Task_AnnouncePreliminaryResults(u8 taskId);
+void Task_WaitForLinkPartnerMonIdxs(u8 taskId)
+{
+    if (IsLinkTaskFinished())
+    {
+        DestroyTask(taskId);
+        gTasks[sContestResults->data->filler00[2]].func = Task_AnnouncePreliminaryResults;
+        HideLinkResultsTextBox();
+    }
+}
+#endif
+
+/* リンク切断を待ち、インタビュー情報の更新へ移行する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_DISCONNECT)
+extern void DestroyWirelessStatusIndicatorSprite(void);
+extern void HideLinkResultsTextBox(void);
+extern void Task_TrySetContestInterviewData(u8 taskId);
+void Task_WaitForLinkPartnersDisconnect(u8 taskId)
+{
+    if (!sLinkWork37)
+    {
+        if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_WIRELESS)
+            DestroyWirelessStatusIndicatorSprite();
+        HideLinkResultsTextBox();
+        gTasks[taskId].func = Task_TrySetContestInterviewData;
+    }
+}
+#endif

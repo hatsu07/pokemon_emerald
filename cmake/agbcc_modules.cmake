@@ -8812,3 +8812,45 @@ add_agbcc_module(CONTEST_UTIL_CREATE_RESULTS_TEXT_WINDOW_SPRITES contest_util_cr
 add_custom_target(contest_util_create_results_text_window_sprites_candidate
     DEPENDS "${CONTEST_UTIL_CREATE_RESULTS_TEXT_WINDOW_SPRITES_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_CREATE_RESULTS_TEXT_WINDOW_SPRITES_C_OBJECT}")
+
+# Matching contest results tasks (batch5104 exact prelink matches, batch5105).
+
+add_agbcc_module(CONTEST_UTIL_CB2_SHOW_CONTEST_RESULTS contest_util_cb2_show_contest_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "CB2_ShowContestResults=36"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_CB2_SHOW_CONTEST_RESULTS)
+add_custom_target(contest_util_cb2_show_contest_results_candidate
+    DEPENDS "${CONTEST_UTIL_CB2_SHOW_CONTEST_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_CB2_SHOW_CONTEST_RESULTS_C_OBJECT}")
+
+add_agbcc_module(CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_BEFORE_RESULTS contest_util_task_wait_for_link_partners_before_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_WaitForLinkPartnersBeforeResults=60"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_BEFORE_RESULTS)
+add_custom_target(contest_util_task_wait_for_link_partners_before_results_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_BEFORE_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_BEFORE_RESULTS_C_OBJECT}")
+
+add_agbcc_module(CONTEST_UTIL_TASK_COMMUNICATE_MON_IDXS_FOR_RESULTS contest_util_task_communicate_mon_idxs_for_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_CommunicateMonIdxsForResults=28"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_COMMUNICATE_MON_IDXS_FOR_RESULTS)
+add_custom_target(contest_util_task_communicate_mon_idxs_for_results_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_COMMUNICATE_MON_IDXS_FOR_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_COMMUNICATE_MON_IDXS_FOR_RESULTS_C_OBJECT}")
+
+add_agbcc_module(CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNER_MON_IDXS contest_util_task_wait_for_link_partner_mon_idxs NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_WaitForLinkPartnerMonIdxs=68"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNER_MON_IDXS)
+add_custom_target(contest_util_task_wait_for_link_partner_mon_idxs_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNER_MON_IDXS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNER_MON_IDXS_C_OBJECT}")
+
+add_agbcc_module(CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_DISCONNECT contest_util_task_wait_for_link_partners_disconnect NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_WaitForLinkPartnersDisconnect=72"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_DISCONNECT)
+add_custom_target(contest_util_task_wait_for_link_partners_disconnect_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_DISCONNECT_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_WAIT_FOR_LINK_PARTNERS_DISCONNECT_C_OBJECT}")
