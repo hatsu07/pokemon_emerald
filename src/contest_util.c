@@ -2932,3 +2932,78 @@ void CB2_StartShowContestResults(void)
     SetVBlankCallback(VBlankCB_ShowContestResults);
 }
 #endif
+
+/* コンテスト結果画面の背景・ウィンドウ・表示レジスタを初期化する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_INIT_CONTEST_RESULTS_DISPLAY)
+/* Forward-declare file-scope structure tags before prototypes.  Without
+ * these, old GCC creates parameter-list-scoped tags, which triggers -Werror
+ * and makes sContestResultsBgTemplates incompatible with the function ABI.
+ * Keep the actual structures, not replacement layouts or fake definitions. */
+struct BgTemplate;
+struct WindowTemplate;
+/* These APIs are implemented outside this C compilation candidate. */
+extern void SetGpuReg(u16 regOffset, u16 value);
+extern void ResetBgsAndClearDma3BusyFlags(u8 bgMode);
+extern void InitBgsFromTemplates(u8 bgMode, const struct BgTemplate *templates, u8 count);
+extern void SetBgTilemapBuffer(u8 bg, void *tilemap);
+extern bool8 InitWindows(const struct WindowTemplate *templates);
+extern void DeactivateAllTextPrinters(void);
+extern void SetGpuRegBits(u16 regOffset, u16 mask);
+extern const struct BgTemplate sContestResultsBgTemplates[];
+extern const struct WindowTemplate sContestResultsWindowTemplates[];
+extern u16 gBattle_BG0_X;
+extern u16 gBattle_BG0_Y;
+extern u16 gBattle_BG1_X;
+extern u16 gBattle_BG1_Y;
+extern u16 gBattle_BG2_X;
+extern u16 gBattle_BG2_Y;
+extern u16 gBattle_BG3_X;
+extern u16 gBattle_BG3_Y;
+extern u16 gBattle_WIN0H;
+extern u16 gBattle_WIN0V;
+extern u16 gBattle_WIN1H;
+extern u16 gBattle_WIN1V;
+
+void InitContestResultsDisplay(void)
+{
+    s32 i;
+    SetGpuReg(0, 0x40);
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sContestResultsBgTemplates, 4);
+    for (i = 0; i < 4; i++)
+        SetBgTilemapBuffer(i, sContestResults->tilemapBuffers[i]);
+    InitWindows(sContestResultsWindowTemplates);
+    DeactivateAllTextPrinters();
+    SetGpuReg(0x4C, 0x0);
+    SetGpuReg(0x48, 0x3F3F);
+    SetGpuReg(0x4A, 0x3F2E);
+    SetGpuReg(0x40, 0x0);
+    SetGpuReg(0x44, 0x0);
+    SetGpuReg(0x42, 0x0);
+    SetGpuReg(0x46, 0x0);
+    SetGpuReg(0x50, 0x0);
+    SetGpuReg(0x52, 0x0);
+    SetGpuReg(0x54, 0x0);
+    SetGpuReg(0x10, 0x0);
+    SetGpuReg(0x12, 0x0);
+    SetGpuReg(0x14, 0x0);
+    SetGpuReg(0x16, 0x0);
+    SetGpuReg(0x18, 0x0);
+    SetGpuReg(0x1A, 0x0);
+    SetGpuReg(0x1C, 0x0);
+    SetGpuReg(0x1E, 0x0);
+    SetGpuRegBits(0, 0xFF00);
+    gBattle_BG0_X = 0;
+    gBattle_BG0_Y = 0;
+    gBattle_BG1_X = 0;
+    gBattle_BG1_Y = 0;
+    gBattle_BG2_X = 0;
+    gBattle_BG2_Y = 0;
+    gBattle_BG3_X = 0;
+    gBattle_BG3_Y = 0;
+    gBattle_WIN0H = 0;
+    gBattle_WIN0V = 0;
+    gBattle_WIN1H = 0;
+    gBattle_WIN1V = 0;
+}
+#endif

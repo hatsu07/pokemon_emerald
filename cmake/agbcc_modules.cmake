@@ -8979,3 +8979,12 @@ add_agbcc_module(CONTEST_UTIL_CB2_START_SHOW_CONTEST_RESULTS contest_util_cb2_st
 add_custom_target(contest_util_cb2_start_show_contest_results_candidate
     DEPENDS "${CONTEST_UTIL_CB2_START_SHOW_CONTEST_RESULTS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_CB2_START_SHOW_CONTEST_RESULTS_C_OBJECT}")
+
+# Exact contest results display setup (batch5158 v3 prelink proof).
+add_agbcc_module(CONTEST_UTIL_INIT_CONTEST_RESULTS_DISPLAY contest_util_init_contest_results_display NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "InitContestResultsDisplay=344"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_INIT_CONTEST_RESULTS_DISPLAY)
+add_custom_target(contest_util_init_contest_results_display_candidate
+    DEPENDS "${CONTEST_UTIL_INIT_CONTEST_RESULTS_DISPLAY_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_INIT_CONTEST_RESULTS_DISPLAY_C_OBJECT}")

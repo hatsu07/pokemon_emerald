@@ -138,6 +138,7 @@ SECTIONS {
         asm/record_mixing.o(.text);
         asm/secret_base.o(.text);
         asm/tv.o(.text);
+        c/contest_util_init_contest_results_display.o(.text);
         asm/contest_util.o(.text);
         c/contest_util_load_contest_mon_name.o(.text);
         c/contest_util_load_all_contest_mon_names.o(.text);
