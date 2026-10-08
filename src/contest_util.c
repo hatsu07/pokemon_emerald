@@ -2604,3 +2604,43 @@ void Task_EndShowContestResults(u8 taskId)
     }
 }
 #endif
+
+/* コンテスト結果画面のVBlank処理。GPU状態を反映して描画転送を行う。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_VBLANK_SHOW_CONTEST_RESULTS)
+extern u16 gBattle_BG0_X;
+extern u16 gBattle_BG0_Y;
+extern u16 gBattle_BG1_X;
+extern u16 gBattle_BG1_Y;
+extern u16 gBattle_BG2_X;
+extern u16 gBattle_BG2_Y;
+extern u16 gBattle_BG3_X;
+extern u16 gBattle_BG3_Y;
+extern u16 gBattle_WIN0H;
+extern u16 gBattle_WIN0V;
+extern u16 gBattle_WIN1H;
+extern u16 gBattle_WIN1V;
+void SetGpuReg(u16 regOffset, u16 value);
+extern void LoadOam(void);
+extern void ProcessSpriteCopyRequests(void);
+extern void TransferPlttBuffer(void);
+extern void ScanlineEffect_InitHBlankDmaTransfer(void);
+void VBlankCB_ShowContestResults(void)
+{
+    SetGpuReg(0x10, gBattle_BG0_X);
+    SetGpuReg(0x12, gBattle_BG0_Y);
+    SetGpuReg(0x14, gBattle_BG1_X);
+    SetGpuReg(0x16, gBattle_BG1_Y);
+    SetGpuReg(0x18, gBattle_BG2_X);
+    SetGpuReg(0x1A, gBattle_BG2_Y);
+    SetGpuReg(0x1C, gBattle_BG3_X);
+    SetGpuReg(0x1E, gBattle_BG3_Y);
+    SetGpuReg(0x40, gBattle_WIN0H);
+    SetGpuReg(0x44, gBattle_WIN0V);
+    SetGpuReg(0x42, gBattle_WIN1H);
+    SetGpuReg(0x46, gBattle_WIN1V);
+    LoadOam();
+    ProcessSpriteCopyRequests();
+    TransferPlttBuffer();
+    ScanlineEffect_InitHBlankDmaTransfer();
+}
+#endif

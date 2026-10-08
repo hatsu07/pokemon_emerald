@@ -8915,3 +8915,12 @@ add_agbcc_module(CONTEST_UTIL_TASK_END_SHOW_CONTEST_RESULTS contest_util_task_en
 add_custom_target(contest_util_task_end_show_contest_results_candidate
     DEPENDS "${CONTEST_UTIL_TASK_END_SHOW_CONTEST_RESULTS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_END_SHOW_CONTEST_RESULTS_C_OBJECT}")
+
+# Exact contest results VBlank callback (batch5121 independent prelink proof).
+add_agbcc_module(CONTEST_UTIL_VBLANK_SHOW_CONTEST_RESULTS contest_util_vblank_show_contest_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "VBlankCB_ShowContestResults=192"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_VBLANK_SHOW_CONTEST_RESULTS)
+add_custom_target(contest_util_vblank_show_contest_results_candidate
+    DEPENDS "${CONTEST_UTIL_VBLANK_SHOW_CONTEST_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_VBLANK_SHOW_CONTEST_RESULTS_C_OBJECT}")

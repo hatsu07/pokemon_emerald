@@ -142,6 +142,7 @@ SECTIONS {
         c/contest_util_load_all_contest_mon_names.o(.text);
         asm/contest_util.o(.text.contest_util_after_names);
         c/contest_util_cb2_show_contest_results.o(.text);
+        c/contest_util_vblank_show_contest_results.o(.text);
         asm/contest_util.o(.text.contest_util_after_cb2_show);
         c/contest_util_task_wait_for_link_partners_before_results.o(.text);
         c/contest_util_task_communicate_mon_idxs_for_results.o(.text);
