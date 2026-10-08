@@ -6097,6 +6097,15 @@ add_custom_target(contest_util_link_contest_get_leader_index_candidate
     DEPENDS "${CONTEST_UTIL_LINK_CONTEST_GET_LEADER_INDEX_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LINK_CONTEST_GET_LEADER_INDEX_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_TASK_LINK_CONTEST_DISCONNECT contest_util_task_link_contest_disconnect NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "Task_LinkContest_Disconnect=40"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_LINK_CONTEST_DISCONNECT)
+add_custom_target(contest_util_task_link_contest_disconnect_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_LINK_CONTEST_DISCONNECT_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_LINK_CONTEST_DISCONNECT_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES

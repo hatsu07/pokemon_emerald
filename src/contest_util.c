@@ -298,9 +298,11 @@ void Task_LinkContest_CommunicateCategoryRS(u8 taskId);
 void Task_LinkContest_SetUpContestRS(u8 taskId);
 void Task_LinkContest_CommunicateRngJP(u8 taskId);
 void Task_LinkContest_FinalizeConnection(u8 taskId);
+void Task_LinkContest_WaitDisconnect(u8 taskId);
 void Task_LinkContest_StartCommunicationEm(u8 taskId);
 void SortContestants(bool8 arg);
 u8 LinkContest_GetLeaderIndex(u8 *leaderIds);
+void SetCloseLinkCallback(void);
 
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
 void CB2_SetStartContestCallback(void)
@@ -437,6 +439,14 @@ u8 LinkContest_GetLeaderIndex(u8 *leaderIds)
             leaderIndex = (u8)i;
     }
     return leaderIndex;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_LINK_CONTEST_DISCONNECT)
+void Task_LinkContest_Disconnect(u8 taskId)
+{
+    SetCloseLinkCallback();
+    gTasks[taskId].func = Task_LinkContest_WaitDisconnect;
 }
 #endif
 
