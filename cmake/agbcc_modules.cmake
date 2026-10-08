@@ -6079,6 +6079,15 @@ add_custom_target(contest_util_update_contest_result_bars_candidate
     DEPENDS "${CONTEST_UTIL_UPDATE_CONTEST_RESULT_BARS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_UPDATE_CONTEST_RESULT_BARS_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_CALCULATE_CONTESTANTS_RESULT_DATA contest_util_calculate_contestants_result_data NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "CalculateContestantsResultData=512"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_CALCULATE_CONTESTANTS_RESULT_DATA)
+add_custom_target(contest_util_calculate_contestants_result_data_candidate
+    DEPENDS "${CONTEST_UTIL_CALCULATE_CONTESTANTS_RESULT_DATA_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_CALCULATE_CONTESTANTS_RESULT_DATA_C_OBJECT}")
+
 add_agbcc_module(CONTEST_UTIL_TASK_START_SHOW_CONTEST_RESULTS contest_util_task_start_show_contest_results NO_APPEND
     SOURCE contest_util
     SYMBOL_SIZES

@@ -219,6 +219,7 @@ extern struct SaveBlock1ContestScriptCompat *gSaveBlock1Ptr;
 extern struct ContestPokemonCompat gContestMons[];
 extern s16 gContestMonRound1Points[4];
 extern s16 gContestMonTotalPoints[4];
+extern s16 gContestMonRound2Points[4];
 extern u8 gContestFinalStandings[4];
 extern u8 gContestPlayerMonIndex;
 extern u8 gContestMonPartyIndex;
@@ -278,6 +279,8 @@ void GiveMonContestRibbon(void);
 bool8 HasMonWonThisContestBefore(void);
 void TryEnterContestMon(void);
 void Task_UpdateContestResultBar(u8 taskId);
+u8 GetNumPreliminaryPoints(u8 contestant, bool8 isAtResults);
+s8 GetNumRound2Points(u8 contestant, bool8 isAtResults);
 void SaveContestWinner(u8 rank);
 void SetMainCallback2(void (*callback)(void));
 void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
@@ -1270,6 +1273,74 @@ void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
         PlaySE(0x16);
     if (numIncreasing)
         PlaySE(0x15);
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CALCULATE_CONTESTANTS_RESULT_DATA)
+void CalculateContestantsResultData(void)
+{
+    int i, relativePoints;
+    u32 barLength;
+    s16 highestPoints;
+    s8 round2Points;
+
+    highestPoints = gContestMonTotalPoints[0];
+    for (i = 1; i < 4; i++)
+    {
+        if (highestPoints < gContestMonTotalPoints[i])
+            highestPoints = gContestMonTotalPoints[i];
+    }
+    if (highestPoints < 0)
+    {
+        highestPoints = gContestMonTotalPoints[0];
+        for (i = 1; i < 4; i++)
+        {
+            if (highestPoints > gContestMonTotalPoints[i])
+                highestPoints = gContestMonTotalPoints[i];
+        }
+    }
+    for (i = 0; i < 4; i++)
+    {
+        relativePoints = (gContestMonRound1Points[i] * 1000) / abs(highestPoints);
+        if (relativePoints % 10 > 4)
+            relativePoints += 10;
+        (*sContestResults->monResults)[i].relativePreliminaryPoints = relativePoints / 10;
+        relativePoints = (abs(gContestMonRound2Points[i]) * 1000) / abs(highestPoints);
+        if (relativePoints % 10 > 4)
+            relativePoints += 10;
+        (*sContestResults->monResults)[i].relativeRound2Points = relativePoints / 10;
+
+        if (gContestMonRound2Points[i] < 0)
+            (*sContestResults->monResults)[i].lostPoints = TRUE;
+        barLength = ((*sContestResults->monResults)[i].relativePreliminaryPoints * 0x5800) / 100;
+        if ((barLength & 0xFF) > 0x7F)
+            barLength += 0x100;
+        (*sContestResults->monResults)[i].barLengthPreliminary = barLength >> 8;
+
+        barLength = ((*sContestResults->monResults)[i].relativeRound2Points * 0x5800) / 100;
+        if ((barLength & 0xFF) > 0x7F)
+            barLength += 0x100;
+        (*sContestResults->monResults)[i].barLengthRound2 = barLength >> 8;
+        (*sContestResults->monResults)[i].numStars = GetNumPreliminaryPoints(i, TRUE);
+        round2Points = GetNumRound2Points(i, TRUE);
+        (*sContestResults->monResults)[i].numHearts = abs(round2Points);
+
+        if (gContestFinalStandings[i])
+        {
+            s16 barLengthPreliminary = (*sContestResults->monResults)[i].barLengthPreliminary;
+            s16 barLengthRound2 = (*sContestResults->monResults)[i].barLengthRound2;
+            if ((*sContestResults->monResults)[i].lostPoints)
+                barLengthRound2 *= -1;
+
+            if (barLengthPreliminary + barLengthRound2 == 0x58)
+            {
+                if (barLengthRound2 > 0)
+                    (*sContestResults->monResults)[i].barLengthRound2--;
+                else if (barLengthPreliminary > 0)
+                    (*sContestResults->monResults)[i].barLengthPreliminary--;
+            }
+        }
+    }
 }
 #endif
 
