@@ -8776,3 +8776,12 @@ add_agbcc_module(CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICONS contest_util_load_all_c
 add_custom_target(contest_util_load_all_contest_mon_icons_candidate
     DEPENDS "${CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICONS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICONS_C_OBJECT}")
+
+# Contest results Pokemon icon palettes (matching C, batch5077).
+add_agbcc_module(CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICON_PALETTES contest_util_load_all_contest_mon_icon_palettes NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "LoadAllContestMonIconPalettes=76"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICON_PALETTES)
+add_custom_target(contest_util_load_all_contest_mon_icon_palettes_candidate
+    DEPENDS "${CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICON_PALETTES_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICON_PALETTES_C_OBJECT}")

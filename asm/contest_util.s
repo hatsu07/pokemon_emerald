@@ -2209,44 +2209,6 @@ _080F7284: .4byte VRAM + 0x4000
 
     .section .text.contest_util_after_icons, "ax", %progbits
 
-	thumb_func_start LoadAllContestMonIconPalettes
-LoadAllContestMonIconPalettes:
-	push {r4, r5, r6, lr}
-	movs r4, #0
-	ldr r6, _080F7300
-	movs r5, #0xa0
-	lsls r5, r5, #0x10
-_080F72CA:
-	ldr r1, _080F7304
-	lsls r0, r4, #6
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	movs r1, #0
-	bl GetIconSpecies
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	adds r0, r0, r6
-	ldrb r0, [r0]
-	lsls r0, r0, #5
-	ldr r1, _080F7308
-	adds r0, r0, r1
-	lsrs r1, r5, #0x10
-	movs r2, #0x20
-	bl LoadPalette
-	movs r0, #0x80
-	lsls r0, r0, #0xd
-	adds r5, r5, r0
-	adds r4, #1
-	cmp r4, #3
-	ble _080F72CA
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F7300: .4byte gMonIconPaletteIndices
-_080F7304: .4byte gContestMons
-_080F7308: .4byte gMonIconPalette0
-	thumb_func_end LoadAllContestMonIconPalettes
 
 	thumb_func_start TryCreateWirelessSprites
 TryCreateWirelessSprites:

@@ -2219,3 +2219,26 @@ void LoadAllContestMonIcons(u8 srcOffset, u8 useDmaNow)
         LoadContestMonIcon(mon->species, i, srcOffset, useDmaNow, mon->personality);
 }
 #endif
+
+
+/* コンテスト参加ポケモン4匹のアイコンパレットをロードする。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICON_PALETTES)
+extern const u8 gMonIconPaletteIndices[];
+extern const u16 gMonIconPalette0[];
+u16 GetIconSpecies(u16 species, u32 personality);
+void LoadPalette(const void *src, u16 offset, u16 size);
+void LoadAllContestMonIconPalettes(void)
+{
+    s32 i = 0;
+    const u8 *indices = gMonIconPaletteIndices;
+    u32 pos = 0xA00000;
+    while (i <= 3)
+    {
+        u16 species = GetIconSpecies(gContestMons[i].species, 0);
+        /* オペランド順序を維持し、元ASMの adds r0, r0, r6 と一致させる。 */
+        LoadPalette(gMonIconPalette0 + ((*(const u8 *)((u32)species + (u32)indices)) << 4), pos >> 16, 0x20);
+        pos += 0x100000;
+        i++;
+    }
+}
+#endif
