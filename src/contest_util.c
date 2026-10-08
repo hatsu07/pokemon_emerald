@@ -2242,3 +2242,26 @@ void LoadAllContestMonIconPalettes(void)
     }
 }
 #endif
+
+
+/* 通信コンテスト結果のテキストボックスを非表示にしてWIN0をリセットする。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_HIDE_LINK_RESULTS_TEXT_BOX)
+extern u16 gBattle_WIN0H;
+extern u16 gBattle_WIN0V;
+void SetGpuReg(u16 regOffset, u16 value);
+void HideLinkResultsTextBox(void)
+{
+    struct Sprite *parentSprite = &gSprites[sContestResults->data->filler00[1]];
+    s32 i;
+    parentSprite->invisible = TRUE;
+    for (i = 0; i < 3; i++)
+    {
+        gSprites[parentSprite->data[i]].invisible = TRUE;
+    }
+    gBattle_WIN0H = 0;
+    gBattle_WIN0V = 0;
+    SetGpuReg(0x40, 0);
+    SetGpuReg(0x44, gBattle_WIN0V);
+    SetGpuReg(0x48, 0x3F3F);
+}
+#endif

@@ -8785,3 +8785,12 @@ add_agbcc_module(CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICON_PALETTES contest_util_lo
 add_custom_target(contest_util_load_all_contest_mon_icon_palettes_candidate
     DEPENDS "${CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICON_PALETTES_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LOAD_ALL_CONTEST_MON_ICON_PALETTES_C_OBJECT}")
+
+# Hide contest results link text box (matching C, batch5079).
+add_agbcc_module(CONTEST_UTIL_HIDE_LINK_RESULTS_TEXT_BOX contest_util_hide_link_results_text_box NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "HideLinkResultsTextBox=132"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_HIDE_LINK_RESULTS_TEXT_BOX)
+add_custom_target(contest_util_hide_link_results_text_box_candidate
+    DEPENDS "${CONTEST_UTIL_HIDE_LINK_RESULTS_TEXT_BOX_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_HIDE_LINK_RESULTS_TEXT_BOX_C_OBJECT}")
