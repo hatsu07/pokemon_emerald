@@ -2871,3 +2871,64 @@ void LoadContestMonName(u8 monIndex)
     AddContestTextPrinter(monIndex + 4, gDisplayedStringBattle);
 }
 #endif
+
+/* コンテスト結果画面の初期化。パレットベースアドレスを保持して元ROMと一致させる。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_START_SHOW_CONTEST_RESULTS)
+extern void AllocContestResults(void);
+extern void InitContestResultsDisplay(void);
+extern void LoadContestResultsBgGfx(void);
+extern void LoadAllContestMonIconPalettes(void);
+extern void LoadAllContestMonIcons(u8 srcOffset, u8 useDmaNow);
+extern void LoadAllContestMonNames(void);
+extern void CreateResultsTextWindowSprites(void);
+extern void TryCreateWirelessSprites(void);
+extern void CalculateContestantsResultData(void);
+extern void Task_ShowContestResults(u8 taskId);
+extern void Task_SlideContestResultsBg(u8 taskId);
+extern void CB2_ShowContestResults(void);
+extern void VBlankCB_ShowContestResults(void);
+extern void ScanlineEffect_Clear(void);
+extern void ResetPaletteFade(void);
+extern void ResetSpriteData(void);
+extern void ResetTasks(void);
+extern void FreeAllSpritePalettes(void);
+extern void SetVBlankCallback(void (*callback)(void));
+extern void SetMainCallback2(void (*callback)(void));
+extern void PlayBGM(u16 songId);
+extern u16 gBattle_WIN1H;
+extern u16 gBattle_WIN1V;
+void CB2_StartShowContestResults(void)
+{
+    u8 *paletteBase = gPaletteFade;
+    paletteBase[8] |= 0x80;
+    SetVBlankCallback(0);
+    AllocContestResults();
+    InitContestResultsDisplay();
+    ScanlineEffect_Clear();
+    ResetPaletteFade();
+    ResetSpriteData();
+    ResetTasks();
+    FreeAllSpritePalettes();
+    LoadContestResultsBgGfx();
+    LoadAllContestMonIconPalettes();
+    LoadAllContestMonIcons(0, 1);
+    LoadAllContestMonNames();
+    memset(sContestResults->data, 0, 0x18);
+    memset(sContestResults->monResults, 0, 0x50);
+    CreateResultsTextWindowSprites();
+    TryCreateWirelessSprites();
+    BeginNormalPaletteFade(-1, 0, 0x10, 0, 0);
+    paletteBase[8] &= 0x7F;
+    sContestResults->data->filler00[2] = CreateTask(Task_ShowContestResults, 5);
+    SetMainCallback2(CB2_ShowContestResults);
+    gBattle_WIN1H = 0xF0;
+    gBattle_WIN1V = 0x80A0;
+    CreateTask(Task_SlideContestResultsBg, 20);
+    CalculateContestantsResultData();
+    if (gLinkContestFlags & 2)
+        paletteBase[8] |= 0x80;
+    else
+        PlayBGM(0x1BE);
+    SetVBlankCallback(VBlankCB_ShowContestResults);
+}
+#endif

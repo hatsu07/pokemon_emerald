@@ -8970,3 +8970,12 @@ add_agbcc_module(CONTEST_UTIL_LOAD_CONTEST_MON_NAME contest_util_load_contest_mo
 add_custom_target(contest_util_load_contest_mon_name_candidate
     DEPENDS "${CONTEST_UTIL_LOAD_CONTEST_MON_NAME_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LOAD_CONTEST_MON_NAME_C_OBJECT}")
+
+# Exact contest results entry callback (batch5156 independent prelink proof).
+add_agbcc_module(CONTEST_UTIL_CB2_START_SHOW_CONTEST_RESULTS contest_util_cb2_start_show_contest_results NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "CB2_StartShowContestResults=256"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_CB2_START_SHOW_CONTEST_RESULTS)
+add_custom_target(contest_util_cb2_start_show_contest_results_candidate
+    DEPENDS "${CONTEST_UTIL_CB2_START_SHOW_CONTEST_RESULTS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_CB2_START_SHOW_CONTEST_RESULTS_C_OBJECT}")
