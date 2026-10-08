@@ -8684,3 +8684,29 @@ add_agbcc_module(EVOLUTION_GRAPHICS evolution_graphics
         EvoTask_DestroyPostSet1Task=16
         EvoSparkle_DummySpriteCb=4
 )
+
+
+# Contest results text box slide (three contiguous ASM replacements).
+add_agbcc_module(CONTEST_UTIL_START_TEXT_BOX_SLIDE_IN contest_util_start_text_box_slide_in NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "StartTextBoxSlideIn=88"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_START_TEXT_BOX_SLIDE_IN)
+add_custom_target(contest_util_start_text_box_slide_in_candidate
+    DEPENDS "${CONTEST_UTIL_START_TEXT_BOX_SLIDE_IN_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_START_TEXT_BOX_SLIDE_IN_C_OBJECT}")
+
+add_agbcc_module(CONTEST_UTIL_START_TEXT_BOX_SLIDE_OUT contest_util_start_text_box_slide_out NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "StartTextBoxSlideOut=76"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_START_TEXT_BOX_SLIDE_OUT)
+add_custom_target(contest_util_start_text_box_slide_out_candidate
+    DEPENDS "${CONTEST_UTIL_START_TEXT_BOX_SLIDE_OUT_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_START_TEXT_BOX_SLIDE_OUT_C_OBJECT}")
+
+add_agbcc_module(CONTEST_UTIL_END_TEXT_BOX_SLIDE_OUT contest_util_end_text_box_slide_out NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "EndTextBoxSlideOut=40"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_END_TEXT_BOX_SLIDE_OUT)
+add_custom_target(contest_util_end_text_box_slide_out_candidate
+    DEPENDS "${CONTEST_UTIL_END_TEXT_BOX_SLIDE_OUT_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_END_TEXT_BOX_SLIDE_OUT_C_OBJECT}")

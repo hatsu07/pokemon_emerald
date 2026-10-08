@@ -2062,3 +2062,51 @@ void ReducePlayerPartyToSelectedMons(void)
     CalculatePlayerPartyCount();
 }
 #endif
+
+
+/* Contest results: sliding text box, owned by contest_util.c. */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_START_TEXT_BOX_SLIDE_IN)
+void SpriteCB_TextBoxSlideIn(struct Sprite *sprite);
+void StartTextBoxSlideIn(s16 x, s16 y, s16 duration, s16 speed)
+{
+    struct Sprite *sprite = &gSprites[((u8 *)sContestResults->data)[0]];
+    sprite->x = 272;
+    sprite->y = y;
+    sprite->x2 = 0;
+    sprite->y2 = 0;
+    sprite->data[4] = x + 32;
+    sprite->data[5] = duration;
+    sprite->data[6] = speed;
+    sprite->data[7] = 0;
+    sprite->callback = SpriteCB_TextBoxSlideIn;
+    ((u8 *)sContestResults->data)[4] = 1;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_START_TEXT_BOX_SLIDE_OUT)
+void SpriteCB_TextBoxSlideOut(struct Sprite *sprite);
+void StartTextBoxSlideOut(s16 speed)
+{
+    struct Sprite *sprite = &gSprites[((u8 *)sContestResults->data)[0]];
+    sprite->x += sprite->x2;
+    sprite->y += sprite->y2;
+    sprite->y2 = 0;
+    sprite->x2 = 0;
+    sprite->data[6] = speed;
+    sprite->data[7] = 0;
+    sprite->callback = SpriteCB_TextBoxSlideOut;
+    ((u8 *)sContestResults->data)[4] = 3;
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_END_TEXT_BOX_SLIDE_OUT)
+void EndTextBoxSlideOut(struct Sprite *sprite)
+{
+    sprite->x = 272;
+    sprite->y = 144;
+    sprite->y2 = 0;
+    sprite->x2 = 0;
+    sprite->callback = gPriorityABattleAnimSpriteCallbackDummy;
+    ((u8 *)sContestResults->data)[4] = 0;
+}
+#endif

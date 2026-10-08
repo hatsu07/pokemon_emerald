@@ -44,4 +44,9 @@ void ChoosePartyForBattleFrontier(void);
 void CB2_ReturnFromChooseBattleFrontierParty(void);
 void ReducePlayerPartyToSelectedMons(void);
 
+struct Sprite;
+void StartTextBoxSlideIn(s16 x, s16 y, s16 duration, s16 speed);
+void StartTextBoxSlideOut(s16 speed);
+void EndTextBoxSlideOut(struct Sprite *sprite);
+
 #endif // GUARD_CONTEST_UTIL_H
