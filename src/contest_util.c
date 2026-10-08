@@ -318,6 +318,7 @@ u8 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 subprior
 void DoMonFrontSpriteAnimation(struct Sprite *sprite, u16 species, bool8 noCry, u8 arg);
 void gPriorityABattleAnimSpriteCallbackDummy(struct Sprite *sprite);
 void PlayCry1(u16 species, s8 pan);
+void BlendPalette(u16 start, u16 num, u8 coeff, u16 blendColor);
 
 u8 CreateWindowFromRect(u8 left, u8 top, u8 width, u8 height);
 void SetStandardWindowBorderStyle(u8 windowId, bool8 copyToVram);
@@ -820,6 +821,27 @@ void SpriteCB_WinnerMonSlideIn(struct Sprite *sprite)
             sprite->callback = gPriorityABattleAnimSpriteCallbackDummy;
             sprite->data[1] = 0;
             sContestResults->data->winnerMonSlidingState = 1;
+        }
+    }
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_HIGHLIGHT_WINNERS_BOX)
+void Task_HighlightWinnersBox(u8 taskId)
+{
+    if (++gTasks[taskId].data[11] == 1)
+    {
+        gTasks[taskId].data[11] = 0;
+        BlendPalette(0x91, 1, gTasks[taskId].data[12], 0x6F8D);
+        if (gTasks[taskId].data[13] == 0)
+        {
+            if (++gTasks[taskId].data[12] == 16)
+                gTasks[taskId].data[13] = 1;
+        }
+        else
+        {
+            if (--gTasks[taskId].data[12] == 0)
+                gTasks[taskId].data[13] = 0;
         }
     }
 }
