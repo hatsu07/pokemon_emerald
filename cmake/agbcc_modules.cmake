@@ -8803,3 +8803,12 @@ add_agbcc_module(CONTEST_UTIL_TRY_CREATE_WIRELESS_SPRITES contest_util_try_creat
 add_custom_target(contest_util_try_create_wireless_sprites_candidate
     DEPENDS "${CONTEST_UTIL_TRY_CREATE_WIRELESS_SPRITES_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TRY_CREATE_WIRELESS_SPRITES_C_OBJECT}")
+
+# Results text window sprite creation (matching C, batch5090).
+add_agbcc_module(CONTEST_UTIL_CREATE_RESULTS_TEXT_WINDOW_SPRITES contest_util_create_results_text_window_sprites NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "CreateResultsTextWindowSprites=220"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_CREATE_RESULTS_TEXT_WINDOW_SPRITES)
+add_custom_target(contest_util_create_results_text_window_sprites_candidate
+    DEPENDS "${CONTEST_UTIL_CREATE_RESULTS_TEXT_WINDOW_SPRITES_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_CREATE_RESULTS_TEXT_WINDOW_SPRITES_C_OBJECT}")

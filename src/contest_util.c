@@ -2293,3 +2293,45 @@ void TryCreateWirelessSprites(void)
     }
 }
 #endif
+
+
+/* コンテスト結果画面の文字ウィンドウ用スプライト8個を生成する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CREATE_RESULTS_TEXT_WINDOW_SPRITES)
+extern const struct SpriteTemplate sContestResultsTextWindowSpriteTemplate;
+extern const struct SpriteSheet sContestResultsTextWindowSpriteSheets[];
+extern const struct SpritePalette sContestResultsTextWindowSpritePalette;
+u16 LoadSpriteSheet(const struct SpriteSheet *sheet);
+u8 LoadSpritePalette(const struct SpritePalette *palette);
+void HideLinkResultsTextBox(void);
+void CreateResultsTextWindowSprites(void)
+{
+    struct SpriteTemplate template = sContestResultsTextWindowSpriteTemplate;
+    u8 ids[8];
+    const struct SpriteSheet *sheet;
+    s32 i;
+    u8 *idBase = ids;
+
+    sheet = sContestResultsTextWindowSpriteSheets;
+    for (i = 7; i >= 0; i--)
+    {
+        LoadSpriteSheet(sheet);
+        sheet++;
+    }
+    LoadSpritePalette(&sContestResultsTextWindowSpritePalette);
+    for (i = 0; i <= 7; i++)
+    {
+        idBase[i] = CreateSprite(&template, 0x110, 0x90, 10);
+        template.tileTag++;
+    }
+    gSprites[idBase[0]].data[0] = idBase[1];
+    gSprites[idBase[0]].data[1] = idBase[2];
+    gSprites[idBase[0]].data[2] = idBase[3];
+    gSprites[idBase[4]].data[0] = idBase[5];
+    gSprites[idBase[4]].data[1] = idBase[6];
+    gSprites[idBase[4]].data[2] = idBase[7];
+    sContestResults->data->filler00[0] = idBase[0];
+    sContestResults->data->filler00[4] = 0;
+    sContestResults->data->filler00[1] = idBase[4];
+    HideLinkResultsTextBox();
+}
+#endif

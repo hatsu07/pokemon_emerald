@@ -148,6 +148,7 @@ SECTIONS {
         asm/contest_util.o(.text.contest_util_after_icons);
         c/contest_util_try_create_wireless_sprites.o(.text);
         asm/contest_util.o(.text.contest_util_after_wireless);
+        c/contest_util_create_results_text_window_sprites.o(.text);
         c/contest_util_get_results_text_window_x.o(.text);
         c/contest_util_start_text_box_slide_in.o(.text);
         c/contest_util_start_text_box_slide_out.o(.text);
