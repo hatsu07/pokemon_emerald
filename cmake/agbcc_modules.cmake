@@ -8988,3 +8988,12 @@ add_agbcc_module(CONTEST_UTIL_INIT_CONTEST_RESULTS_DISPLAY contest_util_init_con
 add_custom_target(contest_util_init_contest_results_display_candidate
     DEPENDS "${CONTEST_UTIL_INIT_CONTEST_RESULTS_DISPLAY_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_INIT_CONTEST_RESULTS_DISPLAY_C_OBJECT}")
+
+# Exact contest results background graphics (batch5160 prelink proof).
+add_agbcc_module(CONTEST_UTIL_LOAD_CONTEST_RESULTS_BG_GFX contest_util_load_contest_results_bg_gfx NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "LoadContestResultsBgGfx=344"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_LOAD_CONTEST_RESULTS_BG_GFX)
+add_custom_target(contest_util_load_contest_results_bg_gfx_candidate
+    DEPENDS "${CONTEST_UTIL_LOAD_CONTEST_RESULTS_BG_GFX_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_LOAD_CONTEST_RESULTS_BG_GFX_C_OBJECT}")

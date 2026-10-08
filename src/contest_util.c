@@ -3007,3 +3007,65 @@ void InitContestResultsDisplay(void)
     gBattle_WIN1V = 0;
 }
 #endif
+
+/* コンテスト結果画面の背景と得点バーを転送し、BGを表示する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_LOAD_CONTEST_RESULTS_BG_GFX)
+/* Temporary translation unit-local declarations; match existing ABI. */
+extern void LZDecompressWram(const void *src, void *dst);
+extern void CopyToBgTilemapBuffer(u8 bg, const void *src, u16 mode, u8 palette);
+extern void LoadContestResultsTitleBarTilemaps(void);
+extern void LoadCompressedPalette(const void *src, u16 offset, u16 size);
+extern void LoadPalette(const void *src, u16 offset, u16 size);
+extern void FillBgTilemapBufferRect_Palette0(u8 bg, u16 tile, u8 x, u8 y, u8 width, u8 height);
+extern void CopyBgTilemapBufferToVram(u8 bg);
+extern void ShowBg(u8 bg);
+extern u8 GetNumPreliminaryPoints(u8 contestant, bool8 isAtResults);
+extern s8 GetNumRound2Points(u8 contestant, bool8 isAtResults);
+extern const u8 gContestResults_Gfx[];
+extern const u8 gContestResults_Bg_Tilemap[];
+extern const u8 gContestResults_Interface_Tilemap[];
+extern const u8 gContestResults_WinnerBanner_Tilemap[];
+extern const u16 gContestResults_Pal[];
+extern const u16 sContestResultsTextWindowPal[];
+
+void LoadContestResultsBgGfx(void)
+{
+    s32 i;
+    s32 j;
+    s8 prelim;
+    s8 round2;
+    s32 n;
+    u16 tile1;
+    u16 tile2;
+    LZDecompressWram(gContestResults_Gfx, (void *)0x6000000);
+    CopyToBgTilemapBuffer(3, gContestResults_Bg_Tilemap, 0, 0);
+    CopyToBgTilemapBuffer(2, gContestResults_Interface_Tilemap, 0, 0);
+    CopyToBgTilemapBuffer(0, gContestResults_WinnerBanner_Tilemap, 0, 0);
+    LoadContestResultsTitleBarTilemaps();
+    LoadCompressedPalette(gContestResults_Pal, 0, 0x200);
+    LoadPalette(sContestResultsTextWindowPal, 0xF0, 0x20);
+    for (i = 0; i < 4; i++)
+    {
+        prelim = (s8)GetNumPreliminaryPoints((u8)i, TRUE);
+        round2 = GetNumRound2Points((u8)i, TRUE);
+        for (j = 0; j < 10; j++)
+        {
+            tile1 = 0;
+            tile2 = 0;
+            tile1 = j < (s8)prelim ? 0x60B4 : 0x60B2;
+            n = (s8)round2 < 0 ? -(s8)round2 : (s8)round2;
+            tile2 = j >= n ? 0x60A2 : ((s8)round2 < 0 ? 0x60A6 : 0x60A4);
+            FillBgTilemapBufferRect_Palette0(1, tile1, (u8)(j + 19), (u8)(i * 3 + 5), 1, 1);
+            FillBgTilemapBufferRect_Palette0(1, tile2, (u8)(j + 19), (u8)(i * 3 + 6), 1, 1);
+        }
+    }
+    CopyBgTilemapBufferToVram(0);
+    CopyBgTilemapBufferToVram(1);
+    CopyBgTilemapBufferToVram(2);
+    CopyBgTilemapBufferToVram(3);
+    ShowBg(0);
+    ShowBg(1);
+    ShowBg(2);
+    ShowBg(3);
+}
+#endif

@@ -139,7 +139,7 @@ SECTIONS {
         asm/secret_base.o(.text);
         asm/tv.o(.text);
         c/contest_util_init_contest_results_display.o(.text);
-        asm/contest_util.o(.text);
+        c/contest_util_load_contest_results_bg_gfx.o(.text);
         c/contest_util_load_contest_mon_name.o(.text);
         c/contest_util_load_all_contest_mon_names.o(.text);
         c/contest_util_cb2_start_show_contest_results.o(.text);
