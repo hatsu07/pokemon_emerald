@@ -292,6 +292,8 @@ void Task_LinkContest_CommunicateMonsRS(u8 taskId);
 void Task_StartCommunicateRngRS(u8 taskId);
 void Task_LinkContest_CommunicateRngRS(u8 taskId);
 void Task_StartCommunicateLeaderIdsRS(u8 taskId);
+void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId);
+void Task_StartCommunicateCategoryRS(u8 taskId);
 void Task_LinkContest_StartCommunicationEm(u8 taskId);
 
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_CB2_SET_START_CONTEST_CALLBACK)
@@ -389,6 +391,14 @@ void Task_StartCommunicateRngRS(u8 taskId)
 {
     SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateRngRS,
                                 Task_StartCommunicateLeaderIdsRS);
+}
+#endif
+
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_START_COMMUNICATE_LEADER_IDS_RS)
+void Task_StartCommunicateLeaderIdsRS(u8 taskId)
+{
+    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateLeaderIdsRS,
+                                Task_StartCommunicateCategoryRS);
 }
 #endif
 

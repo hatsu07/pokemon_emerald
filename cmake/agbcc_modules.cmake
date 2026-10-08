@@ -6061,6 +6061,15 @@ add_custom_target(contest_util_task_start_communicate_rng_rs_candidate
     DEPENDS "${CONTEST_UTIL_TASK_START_COMMUNICATE_RNG_RS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_START_COMMUNICATE_RNG_RS_C_OBJECT}")
 
+add_agbcc_module(CONTEST_UTIL_TASK_START_COMMUNICATE_LEADER_IDS_RS contest_util_task_start_communicate_leader_ids_rs NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES
+        "Task_StartCommunicateLeaderIdsRS=28"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_START_COMMUNICATE_LEADER_IDS_RS)
+add_custom_target(contest_util_task_start_communicate_leader_ids_rs_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_START_COMMUNICATE_LEADER_IDS_RS_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_START_COMMUNICATE_LEADER_IDS_RS_C_OBJECT}")
+
 add_agbcc_module(CONTEST_SCRIPT_POKEMON_UTIL contest_script_pokemon_util
     SOURCE contest_util
     SYMBOL_SIZES
