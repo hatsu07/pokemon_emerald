@@ -8906,6 +8906,15 @@ add_custom_target(contest_util_task_show_round2_results_candidate
     DEPENDS "${CONTEST_UTIL_TASK_SHOW_ROUND2_RESULTS_C_OBJECT}")
 list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_SHOW_ROUND2_RESULTS_C_OBJECT}")
 
+# Contest winner announcement task candidate; linked only after static proof.
+add_agbcc_module(CONTEST_UTIL_TASK_ANNOUNCE_WINNER contest_util_task_announce_winner NO_APPEND
+    SOURCE contest_util
+    SYMBOL_SIZES "Task_AnnounceWinner=500"
+    DEFINES CONTEST_UTIL_FUNCTION_MODE CONTEST_UTIL_TASK_ANNOUNCE_WINNER)
+add_custom_target(contest_util_task_announce_winner_candidate
+    DEPENDS "${CONTEST_UTIL_TASK_ANNOUNCE_WINNER_C_OBJECT}")
+list(APPEND ALL_OBJECTS "${CONTEST_UTIL_TASK_ANNOUNCE_WINNER_C_OBJECT}")
+
 # Contest winner banner task candidate; linked only after static proof.
 add_agbcc_module(CONTEST_UTIL_TASK_SHOW_WINNER_MON_BANNER contest_util_task_show_winner_mon_banner NO_APPEND
     SOURCE contest_util

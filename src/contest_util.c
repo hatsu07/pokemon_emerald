@@ -2574,6 +2574,82 @@ void Task_ShowRound2Results(u8 taskId)
 }
 #endif
 
+/* コンテストの最終順位を表示し、優勝ポケモン演出へ進む。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_ANNOUNCE_WINNER)
+extern void Task_DrawFinalStandingNumber(u8 taskId);
+extern void Task_StartHighlightWinnersBox(u8 taskId);
+extern void Task_ShowWinnerMonBanner(u8 taskId);
+extern void BounceMonIconInBox(u8 monIndex, u8 numFrames);
+extern void DrawResultsTextWindow(const u8 *str, u8 spriteId);
+extern void StringExpandPlaceholders(u8 *dest, const u8 *src);
+extern const u8 gText_ContestantsMonWon[];
+void Task_AnnounceWinner(u8 taskId)
+{
+    s32 i;
+
+    switch (gTasks[taskId].data[0])
+    {
+    case 0:
+        if (sContestResults->data->filler04 == 0)
+            gTasks[taskId].data[0]++;
+        break;
+    case 1:
+        if (++gTasks[taskId].data[1] == 31)
+        {
+            gTasks[taskId].data[1] = 0;
+            gTasks[taskId].data[0]++;
+        }
+        break;
+    case 2:
+        for (i = 0; i < 4; i++)
+        {
+            u8 newTaskId = CreateTask(Task_DrawFinalStandingNumber, 10);
+
+            gTasks[newTaskId].data[0] = gContestFinalStandings[i];
+            gTasks[newTaskId].data[1] = i;
+        }
+        gTasks[taskId].data[0]++;
+        break;
+    case 3:
+        if (sContestResults->data->numStandingsPrinted == 4)
+        {
+            if (++gTasks[taskId].data[1] == 31)
+            {
+                gTasks[taskId].data[1] = 0;
+                CreateTask(Task_StartHighlightWinnersBox, 10);
+                gTasks[taskId].data[0]++;
+                for (i = 0; i < 4 && gContestFinalStandings[i] != 0; i++)
+                    ;
+                BounceMonIconInBox(i, 14);
+            }
+        }
+        break;
+    case 4:
+        if (++gTasks[taskId].data[1] == 21)
+        {
+            u8 winnerTextBuffer[100];
+            s16 x;
+
+            gTasks[taskId].data[1] = 0;
+            for (i = 0; i < 4 && gContestFinalStandings[i] != 0; i++)
+                ;
+            StringCopy(gStringVar1, gContestMons[i].trainerName);
+            StringCopy(gStringVar2, gContestMons[i].nickname);
+            StringExpandPlaceholders(winnerTextBuffer, gText_ContestantsMonWon);
+            DrawResultsTextWindow(winnerTextBuffer, sContestResults->data->filler00[0]);
+            x = GetResultsTextWindowX(winnerTextBuffer);
+            StartTextBoxSlideIn(x, 0x90, 0xFFFF, 0x440);
+            gTasks[taskId].data[0]++;
+        }
+        break;
+    case 5:
+        gTasks[taskId].data[0] = 0;
+        gTasks[taskId].func = Task_ShowWinnerMonBanner;
+        break;
+    }
+}
+#endif
+
 /* コンテスト優勝ポケモンのバナー表示を進行する。 */
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_SHOW_WINNER_MON_BANNER)
 extern u16 gBattle_WIN0H;
