@@ -154,6 +154,7 @@ SECTIONS {
         c/contest_util_task_announce_round2_results.o(.text);
         c/contest_util_task_show_round2_results.o(.text);
         asm/contest_util.o(.text.contest_util_after_show_round2);
+        c/contest_util_task_show_winner_mon_banner.o(.text);
         c/contest_util_task_set_seen_winner_mon.o(.text);
         c/contest_util_task_try_disconnect_link_partners.o(.text);
         c/contest_util_task_wait_for_link_partners_disconnect.o(.text);

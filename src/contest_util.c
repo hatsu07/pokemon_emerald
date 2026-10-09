@@ -2574,6 +2574,110 @@ void Task_ShowRound2Results(u8 taskId)
 }
 #endif
 
+/* コンテスト優勝ポケモンのバナー表示を進行する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_SHOW_WINNER_MON_BANNER)
+extern u16 gBattle_WIN0H;
+extern u16 gBattle_WIN0V;
+extern const struct CompressedSpriteSheetCompat sContestResultsConfettiSpriteSheet;
+extern const struct CompressedSpritePaletteCompat sContestResultsConfettiSpritePalette;
+extern void LoadCompressedSpriteSheet(const struct CompressedSpriteSheetCompat *sheet);
+extern void SpriteCB_WinnerMonSlideIn(struct Sprite *sprite);
+extern void SpriteCB_WinnerMonSlideOut(struct Sprite *sprite);
+extern void Task_CreateConfetti(u8 taskId);
+extern void Task_SetSeenWinnerMon(u8 taskId);
+void Task_ShowWinnerMonBanner(u8 taskId)
+{
+    s32 i;
+    u8 spriteId;
+    u16 species;
+    u32 otId;
+    u32 personality;
+    const struct CompressedSpritePaletteCompat *pokePal;
+
+    switch (gTasks[taskId].data[0])
+    {
+    case 0:
+        gBattle_WIN0H = 0xF0;
+        gBattle_WIN0V = 0x5050;
+        for (i = 0; i < 4 && gContestFinalStandings[i] != 0; i++)
+            ;
+        species = gContestMons[i].species;
+        personality = gContestMons[i].personality;
+        otId = gContestMons[i].otId;
+        if (i == gContestPlayerMonIndex)
+        {
+            HandleLoadSpecialPokePic_2(&gMonFrontPicTable[species], gMonSpritesGfxPtr->sprites.ptr[0], species, personality);
+        }
+        else
+        {
+            HandleLoadSpecialPokePic_DontHandleDeoxys(&gMonFrontPicTable[species], gMonSpritesGfxPtr->sprites.ptr[0], species, personality);
+        }
+        pokePal = GetMonSpritePalStructFromOtIdPersonality(species, otId, personality);
+        LoadCompressedSpritePalette(pokePal);
+        SetMultiuseSpriteTemplateToPokemon(species, 1);
+        gMultiuseSpriteTemplate.paletteTag = pokePal->tag;
+        spriteId = CreateSprite(&gMultiuseSpriteTemplate, 272, 80, 10);
+        gSprites[spriteId].data[1] = species;
+        gSprites[spriteId].oam.priority = 0;
+        gSprites[spriteId].callback = SpriteCB_WinnerMonSlideIn;
+        sContestResults->data->filler08 = spriteId;
+        LoadCompressedSpriteSheet(&sContestResultsConfettiSpriteSheet);
+        LoadCompressedSpritePalette(&sContestResultsConfettiSpritePalette);
+        CreateTask(Task_CreateConfetti, 10);
+        gTasks[taskId].data[0]++;
+        break;
+    case 1:
+        if (++gTasks[taskId].data[3] == 1)
+        {
+            u8 counter;
+
+            gTasks[taskId].data[3] = 0;
+            gTasks[taskId].data[2] += 2;
+            if (gTasks[taskId].data[2] > 32)
+                gTasks[taskId].data[2] = 32;
+            counter = gTasks[taskId].data[2];
+            gBattle_WIN0V = ((80 - counter) << 8) | (counter + 80);
+            if (counter == 32)
+                gTasks[taskId].data[0]++;
+        }
+        break;
+    case 2:
+        if (sContestResults->data->winnerMonSlidingState == 1)
+            gTasks[taskId].data[0]++;
+        break;
+    case 3:
+        if (++gTasks[taskId].data[1] == 121)
+        {
+            gTasks[taskId].data[1] = 0;
+            gSprites[sContestResults->data->filler08].callback = SpriteCB_WinnerMonSlideOut;
+            gTasks[taskId].data[0]++;
+        }
+        break;
+    case 4:
+        if (sContestResults->data->winnerMonSlidingState == 2)
+        {
+            u8 top = gBattle_WIN0V >> 8;
+
+            top += 2;
+            if (top > 80)
+                top = 80;
+            gBattle_WIN0V = (top << 8) | (160 - top);
+            if (top == 80)
+                gTasks[taskId].data[0]++;
+        }
+        break;
+    case 5:
+        if (sContestResults->data->winnerMonSlidingState == 2)
+        {
+            sContestResults->data->destroyConfetti = TRUE;
+            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].func = Task_SetSeenWinnerMon;
+        }
+        break;
+    }
+}
+#endif
+
 /* コンテスト結果表示の星・ハートの点滅。元ASMとprelink完全一致。 */
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_TASK_FLASH_STARS_AND_HEARTS)
 void Task_FlashStarsAndHearts(u8 taskId)
