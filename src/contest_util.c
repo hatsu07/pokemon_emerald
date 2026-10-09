@@ -2247,6 +2247,38 @@ void LoadAllContestMonIconPalettes(void)
 #endif
 
 
+/* 通信コンテスト結果のテキストボックスを表示してWIN0を設定する。 */
+#if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_SHOW_LINK_RESULTS_TEXT_BOX)
+extern u16 gBattle_WIN0H;
+extern u16 gBattle_WIN0V;
+void DrawResultsTextWindow(const u8 *str, u8 spriteId);
+u16 GetResultsTextWindowX(const u8 *str);
+void SetGpuReg(u16 regOffset, u16 value);
+void ShowLinkResultsTextBox(const u8 *str)
+{
+    s32 i;
+    u16 x;
+    struct Sprite *parentSprite;
+
+    DrawResultsTextWindow(str, sContestResults->data->filler00[1]);
+    x = GetResultsTextWindowX(str);
+    parentSprite = &gSprites[sContestResults->data->filler00[1]];
+    parentSprite->x = x + 32;
+    parentSprite->y = 80;
+    parentSprite->invisible = FALSE;
+    for (i = 0; i < 3; i++)
+    {
+        gSprites[parentSprite->data[i]].x = parentSprite->x + parentSprite->x2 + (i + 1) * 64;
+        gSprites[parentSprite->data[i]].y = parentSprite->y;
+        gSprites[parentSprite->data[i]].invisible = FALSE;
+    }
+    gBattle_WIN0H = 0xF0;
+    gBattle_WIN0V = ((parentSprite->y - 16) << 8) | (parentSprite->y + 16);
+    SetGpuReg(0x48, 0x3F3E);
+}
+#endif
+
+
 /* 通信コンテスト結果のテキストボックスを非表示にしてWIN0をリセットする。 */
 #if !defined(CONTEST_UTIL_FUNCTION_MODE) || defined(CONTEST_UTIL_HIDE_LINK_RESULTS_TEXT_BOX)
 extern u16 gBattle_WIN0H;
