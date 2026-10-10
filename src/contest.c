@@ -30,7 +30,7 @@ extern void ContestBG_FillBoxWithTile(u8 bg, u8 x, u8 y, u8 tile, u8 width, u8 h
 /* The contest resources link-state pointer is at offset zero. */
 typedef signed char s8;
 typedef signed short s16;
-struct ContestLinkStateLayout { u8 pad0[7]; u8 flags; };
+struct ContestLinkStateLayout { u8 pad0[7]; u8 flags; u8 currentTask; };
 struct ContestMonStatusLayout { u8 pad0[6]; u16 move; u8 pad8[20]; };
 struct ContestLinkResourcesLayout {
     struct ContestLinkStateLayout *linkState;
@@ -38,6 +38,17 @@ struct ContestLinkResourcesLayout {
     void *runtime;
 };
 extern struct ContestLinkResourcesLayout *gContestResources;
+extern u8 gContestantTurnOrder[];
+extern u8 gContestMons[];
+extern u16 gBattle_BG1_Y;
+extern void Task_PrintRoundResultText(u8);
+extern void Task_RaiseCurtainAtStart(u8);
+extern void Contest_PrintTextToBg0WindowStd(u8, u8 *);
+extern u8 *Contest_CopyStringWithColor(const u8 *, u8);
+extern void Task_TryCommunicateFinalStandings(u8);
+extern void Task_ContestReturnToField(u8);
+extern void BeginNormalPaletteFade(unsigned int, s8, u8, u8, u16);
+
 extern void Task_DisplayAppealNumberText(u8);
 extern u8 *StringCopy(u8 *, const u8 *);
 extern u8 gDisplayedStringBattle[];
@@ -46,7 +57,11 @@ extern const u8 gText_HighlightTransparentColorTemplate[];
 typedef unsigned int u32;
 struct ContestLinkStateProbe { u8 pad0[6]; u16 flags; u8 currentTask; };
 struct ContestPaletteFadeProbe { u8 pad0[7]; u8 flags; };
+#if defined(CONTEST_TASK_WAIT_TO_RAISE_CURTAIN_AT_START)
+extern u8 gPaletteFade[];
+#else
 extern struct ContestPaletteFadeProbe gPaletteFade;
+#endif
 extern void CpuSet(const void *, void *, u32);
 extern u8 SlidersDoneUpdating(void);
 extern void Task_RestorePlttBufferUnfaded(u8);
@@ -270,5 +285,39 @@ u8 *Contest_CopyStringWithColor(const u8 *source, u8 color)
     u8 *dest=StringCopy(gDisplayedStringBattle,gText_HighlightTransparentColorTemplate);
     *dest=color;
     return StringCopy(dest+1,source);
+}
+#elif defined(CONTEST_TASK_WAIT_PRINT_ROUND_RESULT)
+void Task_WaitPrintRoundResult(u8 taskId)
+{
+if((s16)(++gTasks[taskId].data[0])>2) {
+gTasks[taskId].data[0]=0; gTasks[taskId].data[1]--; if(gTasks[taskId].data[1]==0) gTasks[taskId].func=Task_PrintRoundResultText;
+}
+}
+#elif defined(CONTEST_TASK_WAIT_TO_RAISE_CURTAIN_AT_START)
+void Task_WaitToRaiseCurtainAtStart(u8 taskId)
+{
+gPaletteFade[8]&=0x7f;
+if(!(gPaletteFade[7]&0x80)){
+gTasks[taskId].data[0]=0; gTasks[taskId].data[1]=0; gTasks[taskId].func=Task_RaiseCurtainAtStart;}
+}
+#elif defined(CONTEST_PRINT_CONTESTANT_TRAINER_NAME_WITH_COLOR)
+void PrintContestantTrainerNameWithColor(u8 index,u8 color)
+{
+Contest_CopyStringWithColor(gContestMons+2+((u32)index<<6),color);
+Contest_PrintTextToBg0WindowStd(gContestantTurnOrder[index],gDisplayedStringBattle);
+}
+#elif defined(CONTEST_TASK_DROP_CURTAIN_AT_APPEALS_END)
+void Task_DropCurtainAtAppealsEnd(u8 taskId)
+{
+gBattle_BG1_Y-=7;
+if((s16)gBattle_BG1_Y<0) gBattle_BG1_Y=0;
+if(gBattle_BG1_Y==0){gTasks[taskId].func=Task_TryCommunicateFinalStandings;gTasks[taskId].data[0]=0;}
+}
+#elif defined(CONTEST_TASK_END_COMMUNICATE_FINAL_STANDINGS)
+void Task_EndCommunicateFinalStandings(u8 taskId)
+{
+DestroyTask(taskId);
+BeginNormalPaletteFade(0xffffffff,0,0,16,0);
+gTasks[gContestResources->linkState->currentTask].func=Task_ContestReturnToField;
 }
 #endif

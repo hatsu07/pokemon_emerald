@@ -22,7 +22,7 @@ struct ContestStatusLayout {
     u8 pad16[6];
 };
 struct ContestRuntimeLayout {
-    u8 pad0[4];
+    u8 turnOrder[4];
     u16 jamForPrev;
     u8 pad6[11];
     u8 currentContestant;
@@ -266,5 +266,13 @@ void ContestEffect_ImproveConditionPreventNervousness(void)
     } else {
         SetContestantEffectStringID(i,58);
     }
+}
+#elif defined(CONTEST_EFFECT_BETTER_WHEN_LATER)
+void ContestEffect_BetterWhenLater(void)
+{
+u8 idx=gContestResources->runtime->currentContestant;
+u8 rank=gContestResources->runtime->turnOrder[idx];
+if(rank==0) gContestResources->status[idx].jam=10; else gContestResources->status[idx].jam=rank*20;
+if(rank==0) SetContestantEffectStringID(gContestResources->runtime->currentContestant,21); else if(rank==1) SetContestantEffectStringID(gContestResources->runtime->currentContestant,22); else if(rank==2) SetContestantEffectStringID(gContestResources->runtime->currentContestant,23); else SetContestantEffectStringID(gContestResources->runtime->currentContestant,24);
 }
 #endif
