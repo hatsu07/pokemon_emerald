@@ -1,3 +1,46 @@
+#if defined(CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONE)
+#include "contest_matching_previous_appeal.h"
+
+void ContestEffect_AppealAsGoodAsPrevOne(void)
+{
+s16 prev=0;
+int i;
+int offset;
+if(gContestResources->runtime->turnOrder[gContestResources->runtime->currentContestant]!=0){
+for(i=0,offset=0;i<=3;offset+=28,i++){
+if((gContestResources->runtime->turnOrder[gContestResources->runtime->currentContestant]-1)==gContestResources->runtime->turnOrder[i]){
+prev=(u16)gContestResources->status[i].jam;
+}
+}
+}
+if(gContestResources->runtime->turnOrder[gContestResources->runtime->currentContestant]==0 || (s16)prev<=0){SetContestantEffectStringID(gContestResources->runtime->currentContestant,20);}else{gContestResources->status[gContestResources->runtime->currentContestant].jam=(s16)(gContestResources->status[gContestResources->runtime->currentContestant].jam+(s16)prev);
+SetContestantEffectStringID(gContestResources->runtime->currentContestant,19);}
+}
+
+#elif defined(CONTEST_EFFECT_AFFECTED_BY_PREV_APPEAL)
+#include "contest_matching_previous_appeal.h"
+
+void ContestEffect_AffectedByPrevAppeal(void)
+{
+int i;
+if (gContestResources->runtime->turnOrder[gContestResources->runtime->currentContestant] != 0) {
+int offset;
+for(i=0,offset=0;i<=3;offset+=28,i++) {
+if ((gContestResources->runtime->turnOrder[gContestResources->runtime->currentContestant] - 1) == gContestResources->runtime->turnOrder[i]) {
+if (gContestResources->status[gContestResources->runtime->currentContestant].jam > *(s16 *)((u8 *)((u32)offset + (u32)gContestResources->status) + 2)) {
+gContestResources->status[gContestResources->runtime->currentContestant].jam=(s16)(gContestResources->status[gContestResources->runtime->currentContestant].jam * 2);
+SetContestantEffectStringID(gContestResources->runtime->currentContestant,33);
+} else if (gContestResources->status[gContestResources->runtime->currentContestant].jam < *(s16 *)((u8 *)((u32)offset + (u32)gContestResources->status) + 2)) {
+gContestResources->status[gContestResources->runtime->currentContestant].jam=0;
+SetContestantEffectStringID(gContestResources->runtime->currentContestant,34);
+}
+}
+}
+}
+
+}
+
+#else
 #if defined(CONTEST_STARTLE_FRONT_MON)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -572,6 +615,7 @@ u8 n=(u8)(Random()%10);u16 amount;
 if(n<=2){amount=10;SetContestantEffectStringID(gContestResources->runtime->currentContestant,26);}else if(n<=5){amount=20;SetContestantEffectStringID(gContestResources->runtime->currentContestant,27);}else if(n<=7){amount=40;SetContestantEffectStringID(gContestResources->runtime->currentContestant,28);}else if(n<=8){amount=60;SetContestantEffectStringID(gContestResources->runtime->currentContestant,29);}else{amount=80;SetContestantEffectStringID(gContestResources->runtime->currentContestant,30);}
 gContestResources->status[gContestResources->runtime->currentContestant].jam=amount;
 }
+#endif
 #endif
 #endif
 #endif

@@ -1,3 +1,36 @@
+#if defined(CONTEST_CREATE_JUDGE_SPRITE)
+#include "contest_matching_judge_sprite.h"
+
+u8 CreateJudgeSprite(void)
+{
+register u8 *root __asm__("r4");
+register u8 *spr __asm__("r5");
+register u32 offset __asm__("r2");
+u8 id;
+register u32 byteValue __asm__("r3");
+register u32 result __asm__("r1");
+LoadCompressedSpriteSheet(sSpriteSheet_Judge);
+LoadCompressedPalette(gContest2Pal,272,32);
+id=CreateSprite(sSpriteTemplate_Judge,112,36,30);
+root=gSprites;
+offset=(u32)id << 4;
+offset+=(u32)id;
+offset<<=2;
+spr=(u8 *)(offset + (u32)root);
+byteValue=spr[5];
+result=15;
+result &= byteValue;
+byteValue=16;
+result |= byteValue;
+spr[5]=(u8)result;
+root+=28;
+offset+=(u32)root;
+*(void (**)(void *))(u8 *)offset=gPriorityABattleAnimSpriteCallbackDummy;
+
+return id;
+}
+
+#else
 #if defined(CONTEST_CREATE_JUDGE_SPEECH_BUBBLE_SPRITE)
 typedef unsigned char u8; typedef signed char s8;
 typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32;
@@ -1018,5 +1051,6 @@ ContestClearGeneralTextWindow();StringExpandPlaceholders(gStringVar4,gDisplayedS
 gTasks[taskId].data[0]++;
 }else if(!Contest_RunTextPrinters()){gTasks[taskId].data[0]=0;gTasks[taskId].func=Task_TryShowMoveSelectScreen;}
 }
+#endif
 #endif
 #endif

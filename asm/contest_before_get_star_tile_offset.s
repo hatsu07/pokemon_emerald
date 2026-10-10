@@ -5735,52 +5735,10 @@ _080DA620: .4byte gSpecialVar_ContestRank
 
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_57, "ax", %progbits
-
-	thumb_func_start CreateJudgeSprite
-CreateJudgeSprite:
-	push {r4, r5, lr}
-	ldr r0, _080DA870
-	bl LoadCompressedSpriteSheet
-	ldr r0, _080DA874
-	movs r1, #0x88
-	lsls r1, r1, #1
-	movs r2, #0x20
-	bl LoadCompressedPalette
-	ldr r0, _080DA878
-	movs r1, #0x70
-	movs r2, #0x24
-	movs r3, #0x1e
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r4, _080DA87C
-	lsls r2, r0, #4
-	adds r2, r2, r0
-	lsls r2, r2, #2
-	adds r5, r2, r4
-	ldrb r3, [r5, #5]
-	movs r1, #0xf
-	ands r1, r3
-	movs r3, #0x10
-	orrs r1, r3
-	strb r1, [r5, #5]
-	adds r4, #0x1c
-	adds r2, r2, r4
-	ldr r1, _080DA880
-	str r1, [r2]
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080DA870: .4byte sSpriteSheet_Judge
-_080DA874: .4byte gContest2Pal
-_080DA878: .4byte sSpriteTemplate_Judge
-_080DA87C: .4byte gSprites
-_080DA880: .4byte gPriorityABattleAnimSpriteCallbackDummy
-	thumb_func_end CreateJudgeSprite
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_58, "ax", %progbits
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_59, "ax", %progbits
 
 	thumb_func_start CreateContestantSprite
 CreateContestantSprite:
@@ -5946,26 +5904,26 @@ _080DAA08: .4byte gSprites
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_59, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_60, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_61, "ax", %progbits
 
 	thumb_func_start GetMoveEffectSymbolTileOffset_JP
 GetMoveEffectSymbolTileOffset_JP:
@@ -6211,26 +6169,26 @@ _080DAC40: .4byte gText_Slash
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_61, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_62, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_63, "ax", %progbits
