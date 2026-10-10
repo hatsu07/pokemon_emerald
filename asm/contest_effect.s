@@ -74,7 +74,9 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_1, "ax", %progbits
+
 
 
 
@@ -100,6 +102,7 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_3, "ax", %progbits
 
 
@@ -110,7 +113,9 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_4, "ax", %progbits
+
 
 
 
@@ -137,6 +142,7 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_6, "ax", %progbits
 
 
@@ -152,7 +158,9 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_7, "ax", %progbits
+
 
 
 
@@ -296,6 +304,7 @@ _080E4EA2:
 	.align 2, 0
 _080E4EB8: .4byte gContestResources
 	thumb_func_end ContestEffect_StartlePrevMons
+
 
 
 
@@ -601,6 +610,7 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_10, "ax", %progbits
 
 
@@ -612,7 +622,9 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_11, "ax", %progbits
+
 
 
 
@@ -641,7 +653,9 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_13, "ax", %progbits
+
 
 
 
@@ -669,7 +683,9 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_15, "ax", %progbits
+
 
 
 
@@ -1177,7 +1193,9 @@ _080E55DC: .4byte gContestResources
 	thumb_func_end ContestEffect_BadlyStartlesMonsInGoodCondition
 
 
+
 	.section .text.contest_c_contest_effect_17, "ax", %progbits
+
 
 
 	.section .text.contest_c_contest_effect_18, "ax", %progbits
@@ -1350,7 +1368,9 @@ _080E57BA:
 
 
 
+
 	.section .text.contest_c_contest_effect_19, "ax", %progbits
+
 
 
 
@@ -1643,7 +1663,9 @@ _080E5B0A:
 
 
 
+
 	.section .text.contest_c_contest_effect_21, "ax", %progbits
+
 
 
 
@@ -2008,6 +2030,7 @@ _080E5E34:
 
 
 
+
 	.section .text.contest_c_contest_effect_23, "ax", %progbits
 
 	thumb_func_start ContestEffect_ScrambleNextTurnOrder
@@ -2163,6 +2186,7 @@ _080E5F50: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_24, "ax", %progbits
 
 	thumb_func_start ContestEffect_BadlyStartleMonsWithGoodAppeals
@@ -2258,7 +2282,9 @@ _080E6040: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_25, "ax", %progbits
+
 
 
 
@@ -2349,63 +2375,8 @@ _080E6194:
 _080E61A0: .4byte gContestResources
 	thumb_func_end JamByMoveCategory
 
-	thumb_func_start CanUnnerveContestant
-CanUnnerveContestant:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r3, r0, #0x18
-	ldr r2, _080E61D4
-	ldr r0, [r2]
-	ldr r0, [r0, #8]
-	adds r0, #0xd
-	adds r0, r0, r3
-	movs r1, #1
-	strb r1, [r0]
-	ldr r0, [r2]
-	ldr r1, [r0, #4]
-	lsls r0, r3, #3
-	subs r0, r0, r3
-	lsls r0, r0, #2
-	adds r2, r0, r1
-	ldrb r1, [r2, #0x10]
-	movs r0, #2
-	ands r0, r1
-	cmp r0, #0
-	beq _080E61D8
-	adds r0, r3, #0
-	movs r1, #0x2d
-	b _080E61FE
-	.align 2, 0
-_080E61D4: .4byte gContestResources
-_080E61D8:
-	ldrb r0, [r2, #0x12]
-	cmp r0, #0
-	bne _080E61F6
-	ldrb r1, [r2, #0xb]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _080E6202
-	ldrb r1, [r2, #0xc]
-	movs r0, #6
-	ands r0, r1
-	cmp r0, #0
-	bne _080E6202
-	movs r0, #1
-	b _080E6204
-_080E61F6:
-	subs r0, #1
-	strb r0, [r2, #0x12]
-	adds r0, r3, #0
-	movs r1, #0x2c
-_080E61FE:
-	bl SetContestantEffectStringID
-_080E6202:
-	movs r0, #0
-_080E6204:
-	pop {r1}
-	bx r1
-	thumb_func_end CanUnnerveContestant
+
+	.section .text.contest_c_contest_effect_27, "ax", %progbits
 
 	thumb_func_start WasAtLeastOneOpponentJammed
 WasAtLeastOneOpponentJammed:
@@ -2563,13 +2534,6 @@ _080E630A:
 
 
 
-	.section .text.contest_c_contest_effect_27, "ax", %progbits
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_effect_28, "ax", %progbits
 
@@ -2580,7 +2544,17 @@ _080E630A:
 
 
 
-
-
 	.section .text.contest_c_contest_effect_29, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_effect_30, "ax", %progbits
 

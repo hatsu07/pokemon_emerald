@@ -1,3 +1,53 @@
+#if defined(CAN_UNNERVE_CONTESTANT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+struct ContestStatusProbe {
+    u8 pad0[2]; u16 jam; u8 pad4[2]; u16 move; u8 pad8[3];
+    u8 stateFlagB; u8 stateFlagC; s8 condition;
+    u8 jamReceived; u8 jamReduction; u8 stateFlag10;
+    u8 stateFlag11; u8 avoidStartleOnce; u8 pad13[9];
+};
+struct ContestRuntimeProbe {
+    u8 pad0[4]; u16 jamForPrev; u8 pad6[7]; u8 nervous[4];
+    u8 currentContestant;
+};
+struct ContestResourcesProbe {
+    void *unknown0;
+    struct ContestStatusProbe *status;
+    struct ContestRuntimeProbe *runtime;
+    void *unknownC;
+    void *audience;
+};
+struct ContestMoveProbe { u8 effect; u8 category; u8 comboStarter; u8 comboMoves[4]; u8 pad7; };
+struct ContestEffectProbe { u8 pad0; u8 appeal; u8 pad2[2]; };
+extern struct ContestResourcesProbe *gContestResources;
+extern struct ContestMoveProbe gContestMoves[];
+extern struct ContestEffectProbe gContestEffects[];
+extern u8 gContestantTurnOrder[];
+extern u8 gComboStarterLookupTable[];
+extern u16 Random(void);
+extern void ContestEffect_StartleFrontMon(void);
+extern void SetContestantEffectStringID(u8 contestant, u8 stringId);
+extern int __modsi3(int,int);
+
+u8 CanUnnerveContestant(u8 contestant)
+{
+u8 idx=contestant;
+struct ContestStatusProbe *st;struct ContestResourcesProbe *res;struct ContestStatusProbe *list;u8 *bytes;u32 ofs;u8 sid;u8 flag;
+gContestResources->runtime->nervous[idx]=1;
+list=gContestResources->status;
+ofs=idx*28;st=(struct ContestStatusProbe*)(ofs+(u32)list);
+if(st->stateFlag10 & 2){SetContestantEffectStringID(idx,45);return 0;}
+if(st->avoidStartleOnce){st->avoidStartleOnce--;SetContestantEffectStringID(idx,44);return 0;}
+if(st->stateFlagB & 128)return 0;
+if(st->stateFlagC & 6)return 0;
+return 1;
+}
+
+#else
 #if defined(CONTEST_EFFECT_BETTER_IF_FIRST) || defined(CONTEST_EFFECT_BETTER_IF_LAST)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -364,5 +414,6 @@ u8 n=(u8)(Random()%10);u16 amount;
 if(n<=2){amount=10;SetContestantEffectStringID(gContestResources->runtime->currentContestant,26);}else if(n<=5){amount=20;SetContestantEffectStringID(gContestResources->runtime->currentContestant,27);}else if(n<=7){amount=40;SetContestantEffectStringID(gContestResources->runtime->currentContestant,28);}else if(n<=8){amount=60;SetContestantEffectStringID(gContestResources->runtime->currentContestant,29);}else{amount=80;SetContestantEffectStringID(gContestResources->runtime->currentContestant,30);}
 gContestResources->status[gContestResources->runtime->currentContestant].jam=amount;
 }
+#endif
 #endif
 #endif
