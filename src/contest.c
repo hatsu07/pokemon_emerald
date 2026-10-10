@@ -54,7 +54,11 @@ extern u8 gContestMons[];
 extern u16 gBattle_BG1_Y;
 extern void Task_PrintRoundResultText(u8);
 extern void Task_RaiseCurtainAtStart(u8);
+#if defined(CONTEST_PRINT_CONTESTANT_MON_NAME_WITH_COLOR)
+extern void Contest_PrintTextToBg0WindowStd(int, u8 *);
+#else
 extern void Contest_PrintTextToBg0WindowStd(u8, u8 *);
+#endif
 extern u8 *Contest_CopyStringWithColor(const u8 *, u8);
 extern void Task_TryCommunicateFinalStandings(u8);
 extern void Task_ContestReturnToField(u8);
@@ -101,6 +105,28 @@ struct ContestSpriteLayout {
     u8 flags;
 };
 extern void gPriorityABattleAnimSpriteCallbackDummy(struct ContestSpriteLayout *);
+/* Japanese contest ASM: these signatures and aliases reproduce AGBCC codegen. */
+extern s8 gTextFlags;
+extern u8 sContestWindowTemplates[];
+extern void InitWindows(const void *);
+extern void DeactivateAllTextPrinters(void);
+extern int Contest_RunTextPrinters(void);
+extern u16 gBattle_BG1_X;
+extern void PlaySE12WithPanning(u16, s8);
+extern u8 sContestTextPal[];
+extern void LoadPalette(const void *,u16,u16);
+extern void FillPalette(u16,u16,u16);
+extern u8 gText_Slash[];
+extern u8 *StringAppend(u8 *,const u8 *);
+extern u8 GetMultiplayerId(void);
+extern u32 gRngValue;
+extern u32 sTaskWork8;
+extern void TryMoveApplauseMeterOffscreen(void);
+extern void AnimateSliderHearts(u8);
+extern void Task_WaitHideApplauseMeterForAppealStart(u8);
+extern void Task_WaitToRaiseCurtainAtStart(u8);
+extern void Task_DropCurtainAtAppealsEnd(u8);
+
 extern u8 sContestBgTemplates[];
 extern u8 sContestBgCopyFlags;
 extern void ResetBgsAndClearDma3BusyFlags(u8);
@@ -426,5 +452,61 @@ ContestPrintLinkStandby();SetBottomSliderHeartsInvisibility(0);
 void Task_ContestReturnToField(u8 taskId)
 {
 if(!(gPaletteFade[7]&0x80)){DestroyTask(taskId);gFieldCallback=FieldCB_ContestReturnToField;FreeAllWindowBuffers();FreeContestResources();FreeMonSpritesGfx();SetMainCallback2(CB2_ReturnToField);}
+}
+#elif defined(CONTEST_TASK_HIDE_APPLAUSE_METER_FOR_APPEAL_START)
+void Task_HideApplauseMeterForAppealStart(u8 taskId)
+{
+struct ContestTaskLayout *array=gTasks;
+struct ContestTaskLayout *t=&array[taskId];
+t->data[0]=t->data[0]+1;
+if((s16)t->data[0]>2){
+t->data[0]=0;
+t->data[1]=t->data[1]+1;
+if((s16)t->data[1]==2) {TryMoveApplauseMeterOffscreen();AnimateSliderHearts(1);t->func=Task_WaitHideApplauseMeterForAppealStart;}
+}
+}
+#elif defined(CONTEST_INIT_CONTEST_WINDOWS)
+void InitContestWindows(void)
+{
+InitWindows(sContestWindowTemplates);DeactivateAllTextPrinters();
+if(gLinkContestFlags&1){gTextFlags=(u8)(gTextFlags & -2);}else{gTextFlags|=1;}
+}
+#elif defined(CONTEST_TASK_WAIT_FOR_OUT_OF_TIME_MSG)
+void Task_WaitForOutOfTimeMsg(u8 taskId)
+{
+int result=Contest_RunTextPrinters();
+if(result==0){
+SetBgForCurtainDrop();gBattle_BG1_X=0;gBattle_BG1_Y=160;PlaySE12WithPanning(98,0);
+gTasks[taskId].data[0]=0;gTasks[taskId].func=Task_DropCurtainAtAppealsEnd;
+}
+}
+#elif defined(CONTEST_LOAD_CONTEST_PALETTES)
+void LoadContestPalettes(void)
+{
+int i;
+LoadPalette(sContestTextPal,240,32);FillPalette(0,0,2);
+for(i=10;i<=13;i++){
+LoadPalette(gPlttBufferUnfaded+241,(u16)(i+250-10),2);
+}
+FillPalette(0x7e3f,243,2);
+}
+#elif defined(CONTEST_PRINT_CONTESTANT_MON_NAME_WITH_COLOR)
+void PrintContestantMonNameWithColor(u8 contestant,u8 color)
+{
+u8 buffer[32];
+StringCopy(buffer,gText_Slash);
+StringAppend(buffer,gContestMons+13+((u32)contestant<<6));Contest_CopyStringWithColor(buffer,color);
+Contest_PrintTextToBg0WindowStd(gContestantTurnOrder[contestant]+4,gDisplayedStringBattle);
+}
+#elif defined(CONTEST_TASK_READY_START_LINK_CONTEST)
+void Task_ReadyStartLinkContest(u8 taskId)
+{
+struct ContestTaskLayout *tasks=gTasks;
+struct ContestTaskLayout *t=&tasks[taskId];
+u16 next=--t->data[0];
+if((s16)next<=0) {
+GetMultiplayerId();DestroyTask(taskId);
+tasks[gContestResources->linkState->currentTask].func=Task_WaitToRaiseCurtainAtStart;
+gRngValue=sTaskWork8;}
 }
 #endif
