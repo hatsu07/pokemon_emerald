@@ -2,11 +2,14 @@
 
 typedef unsigned char u8;
 typedef unsigned short u16;
+typedef signed short s16;
 /* Layout offsets were verified against the Japanese contest ASM. */
 struct ContestStatusLayout {
     u8 pad0[2];
     u16 jam;
-    u8 pad4[10];
+    u8 pad4[2];
+    u16 move;
+    u8 pad8[6];
     u8 jamReceived;
     u8 jamReduction;
     u8 stateFlag10;
@@ -26,6 +29,17 @@ struct ContestResourcesLayout {
 extern struct ContestResourcesLayout *gContestResources;
 extern void SetContestantEffectStringID(u8 contestant, u8 stringId);
 extern void JamByMoveCategory(u8 category);
+/* Japanese contest move table: eight bytes per entry; low three category bits. */
+struct ContestMoveLayout { u8 effect; u8 category; u8 pad2[6]; };
+struct ContestMoveCategoryBitsLayout {
+    u8 effect;
+    u8 category : 3;
+    u8 unused : 5;
+    u8 pad2[6];
+};
+extern struct ContestMoveLayout gContestMoves[];
+extern u16 gSpecialVar_ContestCategory;
+
 extern void ContestEffect_StartlePrevMons(void);
 #if defined(CONTEST_EFFECT_HIGHLY_APPEALING)
 /* No additional effect for the highly appealing contest move. */
@@ -133,5 +147,35 @@ void ContestEffect_JamsOthersButMissOneTurn(void)
     st[i].stateFlag11 = old | 4;
     ContestEffect_StartlePrevMons();
     SetContestantEffectStringID(gContestResources->runtime->currentContestant, 48);
+}
+#elif defined(CONTEST_EFFECT_STARTLE_MONS_SAME_TYPE_APPEAL)
+void ContestEffect_StartleMonsSameTypeAppeal(void)
+{
+    u8 i=gContestResources->runtime->currentContestant;
+    u16 m=gContestResources->status[i].move;
+    u8 category=gContestMoves[m].category;
+    JamByMoveCategory((u8)(category<<5)>>5);
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant,48);
+}
+#elif defined(CONTEST_EFFECT_EXCITE_AUDIENCE_IN_ANY_CONTEST)
+void ContestEffect_ExciteAudienceInAnyContest(void)
+{
+    struct ContestMoveCategoryBitsLayout *moves=(struct ContestMoveCategoryBitsLayout *)gContestMoves;
+    struct ContestResourcesLayout *r=gContestResources;
+    u8 i=r->runtime->currentContestant;
+    struct ContestStatusLayout *st=r->status;
+    u16 move=st[i].move;
+    if (moves[move].category != gSpecialVar_ContestCategory) {
+        u8 flag=st[i].stateFlag11;
+        st[i].stateFlag11=flag | 16;
+    }
+}
+#elif defined(CONTEST_EFFECT_ROUND_UP)
+s16 RoundUp(s16 value)
+{
+    u16 result=(u16)value;
+    s16 rem=(value<0 ? -value : value)%10;
+    if (rem!=0) result=(u16)(value+10-rem);
+    return (s16)result;
 }
 #endif

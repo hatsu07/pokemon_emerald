@@ -169,4 +169,15 @@ void Task_ReadyUpdateHeartSliders(u8 taskId)
     gTasks[taskId].data[1] = 0;
     gTasks[taskId].func = Task_UpdateHeartSliders;
 }
+#elif defined(CONTEST_SPRITECB_MON_SLIDE_OUT)
+void SpriteCB_MonSlideOut(struct ContestSpriteLayout *sprite)
+{
+    u8 *flags;
+    sprite->pos2x-=6;
+    if (sprite->x + sprite->pos2x < -32) {
+        sprite->callback=gPriorityABattleAnimSpriteCallbackDummy;
+        flags=(u8*)sprite+0x3e;
+        *flags|=4;
+    }
+}
 #endif

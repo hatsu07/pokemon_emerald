@@ -65,11 +65,14 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_1, "ax", %progbits
 
 
 
+
 	.section .text.contest_c_contest_effect_2, "ax", %progbits
+
 
 
 
@@ -125,7 +128,9 @@ _080E4D0C: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_4, "ax", %progbits
+
 
 
 	.section .text.contest_c_contest_effect_5, "ax", %progbits
@@ -134,7 +139,9 @@ _080E4D0C: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_6, "ax", %progbits
+
 
 
 	.section .text.contest_c_contest_effect_7, "ax", %progbits
@@ -586,46 +593,13 @@ _080E5110: .4byte gContestResources
 	thumb_func_end ContestEffect_StartleMonWithJudgesAttention
 
 
+
 	.section .text.contest_c_contest_effect_8, "ax", %progbits
-
-	thumb_func_start ContestEffect_StartleMonsSameTypeAppeal
-ContestEffect_StartleMonsSameTypeAppeal:
-	push {r4, lr}
-	ldr r4, _080E5184
-	ldr r1, [r4]
-	ldr r0, [r1, #8]
-	ldrb r2, [r0, #0x11]
-	ldr r1, [r1, #4]
-	lsls r0, r2, #3
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrh r0, [r0, #6]
-	ldr r1, _080E5188
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	ldrb r0, [r0, #1]
-	lsls r0, r0, #0x1d
-	lsrs r0, r0, #0x1d
-	bl JamByMoveCategory
-	ldr r0, [r4]
-	ldr r0, [r0, #8]
-	ldrb r0, [r0, #0x11]
-	movs r1, #0x30
-	bl SetContestantEffectStringID
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E5184: .4byte gContestResources
-_080E5188: .4byte gContestMoves
-	thumb_func_end ContestEffect_StartleMonsSameTypeAppeal
-
-
-
 
 
 	.section .text.contest_c_contest_effect_9, "ax", %progbits
+
+
 
 
 
@@ -635,7 +609,9 @@ _080E5188: .4byte gContestMoves
 
 
 
+
 	.section .text.contest_c_contest_effect_11, "ax", %progbits
+
 
 
 
@@ -645,7 +621,14 @@ _080E5188: .4byte gContestMoves
 
 
 
+
 	.section .text.contest_c_contest_effect_13, "ax", %progbits
+
+
+
+
+
+	.section .text.contest_c_contest_effect_14, "ax", %progbits
 
 	thumb_func_start ContestEffect_MakeFollowingMonNervous
 ContestEffect_MakeFollowingMonNervous:
@@ -2277,7 +2260,8 @@ _080E5E34:
 
 
 
-	.section .text.contest_c_contest_effect_14, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_15, "ax", %progbits
 
 	thumb_func_start ContestEffect_ScrambleNextTurnOrder
 ContestEffect_ScrambleNextTurnOrder:
@@ -2423,41 +2407,8 @@ _080E5F48:
 _080E5F50: .4byte gContestResources
 	thumb_func_end ContestEffect_ScrambleNextTurnOrder
 
-	thumb_func_start ContestEffect_ExciteAudienceInAnyContest
-ContestEffect_ExciteAudienceInAnyContest:
-	push {lr}
-	ldr r3, _080E5F8C
-	ldr r0, _080E5F90
-	ldr r1, [r0]
-	ldr r0, [r1, #8]
-	ldrb r2, [r0, #0x11]
-	ldr r1, [r1, #4]
-	lsls r0, r2, #3
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	adds r2, r0, r1
-	ldrh r0, [r2, #6]
-	lsls r0, r0, #3
-	adds r0, r0, r3
-	ldrb r0, [r0, #1]
-	lsls r0, r0, #0x1d
-	ldr r1, _080E5F94
-	lsrs r0, r0, #0x1d
-	ldrh r1, [r1]
-	cmp r0, r1
-	beq _080E5F86
-	ldrb r0, [r2, #0x11]
-	movs r1, #0x10
-	orrs r0, r1
-	strb r0, [r2, #0x11]
-_080E5F86:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E5F8C: .4byte gContestMoves
-_080E5F90: .4byte gContestResources
-_080E5F94: .4byte gSpecialVar_ContestCategory
-	thumb_func_end ContestEffect_ExciteAudienceInAnyContest
+
+	.section .text.contest_c_contest_effect_16, "ax", %progbits
 
 	thumb_func_start ContestEffect_BadlyStartleMonsWithGoodAppeals
 ContestEffect_BadlyStartleMonsWithGoodAppeals:
@@ -2944,7 +2895,8 @@ _080E630A:
 
 
 
-	.section .text.contest_c_contest_effect_15, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_17, "ax", %progbits
 
 	thumb_func_start RoundTowardsZero
 RoundTowardsZero:
@@ -2987,34 +2939,6 @@ _080E6384:
 	.align 2, 0
 	thumb_func_end RoundTowardsZero
 
-	thumb_func_start RoundUp
-RoundUp:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-	asrs r4, r0, #0x10
-	adds r0, r4, #0
-	cmp r4, #0
-	bge _080E63A0
-	rsbs r0, r4, #0
-_080E63A0:
-	movs r1, #0xa
-	bl __modsi3
-	lsls r0, r0, #0x10
-	asrs r1, r0, #0x10
-	cmp r1, #0
-	beq _080E63B8
-	adds r0, r4, #0
-	adds r0, #0xa
-	subs r0, r0, r1
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-_080E63B8:
-	lsls r0, r5, #0x10
-	asrs r0, r0, #0x10
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end RoundUp
+
+	.section .text.contest_c_contest_effect_18, "ax", %progbits
 
