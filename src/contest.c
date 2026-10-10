@@ -535,4 +535,17 @@ newTask=CreateTask(Task_LinkContest_CommunicateMoveSelections,0);SetTaskFuncWith
 gTasks[taskId].func=TaskDummy1;ContestPrintLinkStandby();SetBottomSliderHeartsInvisibility(0);
 }else{GetAllChosenMoves();gTasks[taskId].func=Task_HideMoveSelectScreen;}
 }
+
+#elif defined(CONTEST_TASK_UPDATE_HEART_SLIDERS)
+extern void Task_WaitForHeartSliders(u8);
+void Task_UpdateHeartSliders(u8 taskId)
+{
+struct ContestTaskLayout *base=gTasks;struct ContestTaskLayout *t=base+taskId;
+s16 current=(s16)t->data[0];
+switch(current){
+case 0:t->data[1]++;if((s16)t->data[1]>20){AnimateSliderHearts(2);t->data[1]=0;t->data[0]++;}break;
+case 1:if(!(((u8 *)gContestResources->linkState)[7]&2)){t->data[1]++;if((s16)t->data[1]>20){t->data[1]=0;t->data[0]++;}}break;
+case 2:UpdateHeartSliders();t->data[0]=0;t->data[1]=0;t->func=Task_WaitForHeartSliders;break;
+}
+}
 #endif
