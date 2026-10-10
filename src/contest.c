@@ -36,6 +36,8 @@ struct ContestLinkResourcesLayout {
     struct ContestLinkStateLayout *linkState;
     struct ContestMonStatusLayout *status;
     void *runtime;
+    u8 padC[0x18];
+    void *tilemaps[4];
 };
 extern struct ContestLinkResourcesLayout *gContestResources;
 extern void UpdateHeartSliders(void);
@@ -66,7 +68,7 @@ extern const u8 gText_HighlightTransparentColorTemplate[];
 typedef unsigned int u32;
 struct ContestLinkStateProbe { u8 pad0[6]; u16 flags; u8 currentTask; };
 struct ContestPaletteFadeProbe { u8 pad0[7]; u8 flags; };
-#if defined(CONTEST_TASK_WAIT_TO_RAISE_CURTAIN_AT_START)
+#if defined(CONTEST_TASK_WAIT_TO_RAISE_CURTAIN_AT_START) || defined(CONTEST_TASK_CONTEST_RETURN_TO_FIELD)
 extern u8 gPaletteFade[];
 #else
 extern struct ContestPaletteFadeProbe gPaletteFade;
@@ -99,6 +101,33 @@ struct ContestSpriteLayout {
     u8 flags;
 };
 extern void gPriorityABattleAnimSpriteCallbackDummy(struct ContestSpriteLayout *);
+extern u8 sContestBgTemplates[];
+extern u8 sContestBgCopyFlags;
+extern void ResetBgsAndClearDma3BusyFlags(u8);
+extern void InitBgsFromTemplates(u8, const void *, u8);
+extern void SetBgAttribute(u8, u8, u8);
+extern void SetBgTilemapBuffer(u8, void *);
+extern void AnimateSprites(void);
+extern void RunTasks(void);
+extern void BuildOamBuffer(void);
+extern void UpdatePaletteFade(void);
+extern void CopyBgTilemapBufferToVram(u8);
+extern u8 CreateTask(ContestTaskCallback, u8);
+extern void Task_LinkContest_CommunicateFinalStandings(u8);
+extern void Task_EndCommunicateFinalStandings(u8);
+extern void ContestPrintLinkStandby(void);
+extern void SetBottomSliderHeartsInvisibility(u8);
+extern void FreeAllWindowBuffers(void);
+extern void FreeContestResources(void);
+extern void FreeMonSpritesGfx(void);
+extern void SetMainCallback2(void (*)(void));
+extern void CB2_ReturnToField(void);
+extern void (*gFieldCallback)(void);
+extern void FieldCB_ContestReturnToField(void);
+#if !defined(CONTEST_TASK_DUMMY_1)
+extern void TaskDummy1(u8);
+#endif
+
 
 #if defined(CONTEST_RESET_LINK_CONTEST_BOOLEAN)
 /* The link-contest state is a single byte in the original ROM. */
@@ -366,5 +395,36 @@ j=(u8)i;
 PrintContestantMonName(j);
 PrintContestantTrainerName(j);
 }
+}
+#elif defined(CONTEST_INIT_CONTEST_INFO_BGS)
+void InitContestInfoBgs(void)
+{
+int i;
+ResetBgsAndClearDma3BusyFlags(0); InitBgsFromTemplates(0,sContestBgTemplates,4); SetBgAttribute(3,6,1);
+for(i=0;i<4;i++){
+SetBgTilemapBuffer((u8)i,gContestResources->tilemaps[i]);
+}
+}
+#elif defined(CONTEST_CB2_CONTEST_MAIN)
+void CB2_ContestMain(void)
+{
+int i;
+AnimateSprites();RunTasks();BuildOamBuffer();UpdatePaletteFade();
+for(i=0;i<4;i++) { if(((sContestBgCopyFlags>>i)&1)) CopyBgTilemapBufferToVram((u8)i);}
+sContestBgCopyFlags=0;
+}
+#elif defined(CONTEST_TASK_COMMUNICATE_FINAL_STANDINGS)
+void Task_CommunicateFinalStandings(u8 taskId)
+{
+u8 created;
+created=CreateTask(Task_LinkContest_CommunicateFinalStandings,0);
+SetTaskFuncWithFollowupFunc((u8)created,Task_LinkContest_CommunicateFinalStandings,Task_EndCommunicateFinalStandings);
+gTasks[taskId].func=TaskDummy1;
+ContestPrintLinkStandby();SetBottomSliderHeartsInvisibility(0);
+}
+#elif defined(CONTEST_TASK_CONTEST_RETURN_TO_FIELD)
+void Task_ContestReturnToField(u8 taskId)
+{
+if(!(gPaletteFade[7]&0x80)){DestroyTask(taskId);gFieldCallback=FieldCB_ContestReturnToField;FreeAllWindowBuffers();FreeContestResources();FreeMonSpritesGfx();SetMainCallback2(CB2_ReturnToField);}
 }
 #endif

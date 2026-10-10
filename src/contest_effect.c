@@ -28,7 +28,7 @@ struct ContestRuntimeLayout {
     u8 currentContestant;
 };
 struct ContestResourcesLayout {
-    void *unknown0;
+    struct ContestAudienceLevelLayout *audienceLevel;
     struct ContestStatusLayout *status;
     struct ContestRuntimeLayout *runtime;
     void *unknownC;
@@ -63,6 +63,7 @@ struct ContestStatusProbe {
 extern u16 Random(void);
 extern void ContestEffect_StartleFrontMon(void);
 extern void ContestEffect_StartlePrevMons(void);
+struct ContestAudienceLevelLayout {u8 pad[19]; s8 level;};
 #if defined(CONTEST_EFFECT_HIGHLY_APPEALING)
 /* No additional effect for the highly appealing contest move. */
 void ContestEffect_HighlyAppealing(void)
@@ -274,5 +275,16 @@ u8 idx=gContestResources->runtime->currentContestant;
 u8 rank=gContestResources->runtime->turnOrder[idx];
 if(rank==0) gContestResources->status[idx].jam=10; else gContestResources->status[idx].jam=rank*20;
 if(rank==0) SetContestantEffectStringID(gContestResources->runtime->currentContestant,21); else if(rank==1) SetContestantEffectStringID(gContestResources->runtime->currentContestant,22); else if(rank==2) SetContestantEffectStringID(gContestResources->runtime->currentContestant,23); else SetContestantEffectStringID(gContestResources->runtime->currentContestant,24);
+}
+#elif defined(CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED)
+void ContestEffect_BetterWhenAudienceExcited(void)
+{
+s8 level=gContestResources->audienceLevel->level; u16 amount;
+if(level==0) {amount=10;SetContestantEffectStringID(gContestResources->runtime->currentContestant,26);}
+else if(level==1){amount=20;SetContestantEffectStringID(gContestResources->runtime->currentContestant,27);}
+else if(level==2){amount=30;SetContestantEffectStringID(gContestResources->runtime->currentContestant,28);}
+else if(level==3){amount=50;SetContestantEffectStringID(gContestResources->runtime->currentContestant,29);}
+else{amount=60;SetContestantEffectStringID(gContestResources->runtime->currentContestant,30);}
+gContestResources->status[gContestResources->runtime->currentContestant].jam=amount;
 }
 #endif
