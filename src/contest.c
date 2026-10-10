@@ -24,7 +24,11 @@ extern void Task_EndCommunicateMonIdxs(u8 taskId);
 extern void SetTaskFuncWithFollowupFunc(u8 taskId, ContestTaskCallback first, ContestTaskCallback followup);
 extern u8 gLinkContestFlags;
 extern u8 gContestPlayerMonIndex;
+#if defined(CONTEST_DRAW_MOVE_EFFECT_SYMBOL)
+extern void ContestBG_FillBoxWithIncrementingTile(u8 bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette, u8 step);
+#else
 extern void ContestBG_FillBoxWithIncrementingTile(u8 bg, u8 x, u8 y, u8 tile, u8 width, u8 height, u8 palette, u8 step);
+#endif
 extern void ContestBG_FillBoxWithTile(u8 bg, u8 x, u8 y, u8 tile, u8 width, u8 height, u8 palette);
 
 /* The contest resources link-state pointer is at offset zero. */
@@ -587,5 +591,101 @@ extern void Task_SelectedMove(u8);
 void Task_TryShowMoveSelectScreen(u8 taskId)
 {
 int id=taskId;u8 copy=id;u16 key=gMain.key;if((key&1)||key==2){PlaySE(5);if(!Contest_IsMonsTurnDisabled(gContestPlayerMonIndex)){SetBottomSliderHeartsInvisibility(1);gTasks[id].func=Task_ShowMoveSelectScreen;}else{gTasks[copy].func=Task_SelectedMove;}}
+}
+
+#elif defined(CONTEST_SETUP_CONTEST_GPU_REGS)
+/* GBA contest GPU-register initialization in the original JP call order. */
+extern void SetGpuReg(u16,u16);
+extern void SetGpuRegBits(u16,u16);
+extern u16 gBattle_BG0_X, gBattle_BG0_Y, gBattle_BG2_X, gBattle_BG2_Y;
+extern u16 gBattle_BG3_X, gBattle_BG3_Y;
+extern u16 gBattle_WIN0H, gBattle_WIN0V, gBattle_WIN1H, gBattle_WIN1V;
+void SetupContestGpuRegs(void)
+{
+SetGpuReg(0,0x40);SetGpuReg(0x50,0);SetGpuReg(0x52,0);SetGpuReg(0x54,0);
+SetGpuReg(0x48,0x3f3f);SetGpuReg(0x4a,0x3f3f);
+SetGpuRegBits(0,0x7f00);
+gBattle_BG0_X=0;
+gBattle_BG0_Y=0;
+gBattle_BG1_X=0;
+gBattle_BG1_Y=0;
+gBattle_BG2_X=0;
+gBattle_BG2_Y=0;
+gBattle_BG3_X=0;
+gBattle_BG3_Y=0;
+gBattle_WIN0H=0;
+gBattle_WIN0V=0;
+gBattle_WIN1H=0;
+gBattle_WIN1V=0;
+}
+
+#elif defined(CONTEST_FREE_CONTEST_RESOURCES)
+/* Resource slots are pointers at successive 4-byte offsets in JP ASM. */
+struct ContestResourcePtrSlots { void *p[16]; };
+extern void Free(void *);
+extern void *gBattleAnimBgTileBuffer, *gBattleAnimBgTilemapBuffer;
+void FreeContestResources(void)
+{
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[0]);((struct ContestResourcePtrSlots *)gContestResources)->p[0]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[1]);((struct ContestResourcePtrSlots *)gContestResources)->p[1]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[2]);((struct ContestResourcePtrSlots *)gContestResources)->p[2]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[3]);((struct ContestResourcePtrSlots *)gContestResources)->p[3]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[4]);((struct ContestResourcePtrSlots *)gContestResources)->p[4]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[5]);((struct ContestResourcePtrSlots *)gContestResources)->p[5]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[6]);((struct ContestResourcePtrSlots *)gContestResources)->p[6]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[7]);((struct ContestResourcePtrSlots *)gContestResources)->p[7]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[8]);((struct ContestResourcePtrSlots *)gContestResources)->p[8]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[9]);((struct ContestResourcePtrSlots *)gContestResources)->p[9]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[10]);((struct ContestResourcePtrSlots *)gContestResources)->p[10]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[11]);((struct ContestResourcePtrSlots *)gContestResources)->p[11]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[12]);((struct ContestResourcePtrSlots *)gContestResources)->p[12]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[13]);((struct ContestResourcePtrSlots *)gContestResources)->p[13]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[14]);((struct ContestResourcePtrSlots *)gContestResources)->p[14]=0;
+Free(((struct ContestResourcePtrSlots *)gContestResources)->p[15]);((struct ContestResourcePtrSlots *)gContestResources)->p[15]=0;
+Free((void *)gContestResources);gContestResources=0;
+gBattleAnimBgTileBuffer=0;gBattleAnimBgTilemapBuffer=0;
+
+}
+
+#elif defined(CONTEST_VBLANK_CB_BATTLE)
+/* Transfer the contest window/BG registers in original VBlank order. */
+extern void SetGpuReg(u16,u16);
+extern u16 gBattle_BG0_X, gBattle_BG0_Y, gBattle_BG2_X, gBattle_BG2_Y;
+extern u16 gBattle_BG3_X, gBattle_BG3_Y;
+extern u16 gBattle_WIN0H, gBattle_WIN0V, gBattle_WIN1H, gBattle_WIN1V;
+extern void TransferPlttBuffer(void);
+extern void LoadOam(void);
+extern void ProcessSpriteCopyRequests(void);
+extern void ScanlineEffect_InitHBlankDmaTransfer(void);
+void vblank_cb_battle(void)
+{
+SetGpuReg(16,(u16)gBattle_BG0_X);
+SetGpuReg(18,(u16)gBattle_BG0_Y);
+SetGpuReg(20,(u16)gBattle_BG1_X);
+SetGpuReg(22,(u16)gBattle_BG1_Y);
+SetGpuReg(24,(u16)gBattle_BG2_X);
+SetGpuReg(26,(u16)gBattle_BG2_Y);
+SetGpuReg(28,(u16)gBattle_BG3_X);
+SetGpuReg(30,(u16)gBattle_BG3_Y);
+SetGpuReg(64,(u16)gBattle_WIN0H);
+SetGpuReg(68,(u16)gBattle_WIN0V);
+SetGpuReg(66,(u16)gBattle_WIN1H);
+SetGpuReg(70,(u16)gBattle_WIN1V);
+TransferPlttBuffer();LoadOam();ProcessSpriteCopyRequests();ScanlineEffect_InitHBlankDmaTransfer();
+}
+
+#elif defined(CONTEST_DRAW_MOVE_EFFECT_SYMBOL)
+/* The JP move tile index is 16-bit; all other fill arguments are 8-bit. */
+extern u16 GetMoveEffectSymbolTileOffset_JP(u16,u8);
+extern u8 Contest_IsMonsTurnDisabled(u8);
+void DrawMoveEffectSymbol(u16 move,u8 index)
+{
+u8 y=(u8)(gContestantTurnOrder[index]*5+2);
+if(!Contest_IsMonsTurnDisabled(index) && move!=0) {
+u16 val=GetMoveEffectSymbolTileOffset_JP(move,index);
+ContestBG_FillBoxWithIncrementingTile(0,(u16)val,20,(u8)y,2,1,17,1);
+ContestBG_FillBoxWithIncrementingTile(0,(u16)(val+16),20,(u8)(y+1),2,1,17,1);
+}else{ContestBG_FillBoxWithTile(0,0,20,(u8)y,2,2,17);}
+
 }
 #endif
