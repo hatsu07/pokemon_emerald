@@ -688,4 +688,33 @@ ContestBG_FillBoxWithIncrementingTile(0,(u16)(val+16),20,(u8)(y+1),2,1,17,1);
 }else{ContestBG_FillBoxWithTile(0,0,20,(u8)y,2,2,17);}
 
 }
+
+#elif defined(CONTEST_ALLOC_CONTEST_RESOURCES)
+/* Exact JP contest heap-slot allocation sizes: four 0x1000-byte blocks. */
+struct ContestAllocResourcePtrSlots { void *p[16]; };
+extern void *AllocZeroed(u32);
+extern void *gBattleAnimBgTileBuffer, *gBattleAnimBgTilemapBuffer;
+void AllocContestResources(void)
+{
+gContestResources=AllocZeroed(0x40);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[0]=AllocZeroed(92);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[1]=AllocZeroed(112);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[2]=AllocZeroed(20);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[3]=AllocZeroed(68);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[4]=AllocZeroed(16);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[5]=AllocZeroed(16);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[6]=AllocZeroed(20);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[7]=AllocZeroed(64);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[8]=AllocZeroed(12);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[9]=AllocZeroed(0x1000);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[10]=AllocZeroed(0x1000);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[11]=AllocZeroed(0x1000);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[12]=AllocZeroed(0x1000);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[13]=AllocZeroed(2048);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[14]=AllocZeroed(2048);
+((struct ContestAllocResourcePtrSlots *)gContestResources)->p[15]=AllocZeroed(8192);
+gBattleAnimBgTileBuffer=((struct ContestAllocResourcePtrSlots *)gContestResources)->p[15];
+gBattleAnimBgTilemapBuffer=((struct ContestAllocResourcePtrSlots *)gContestResources)->p[10];
+
+}
 #endif

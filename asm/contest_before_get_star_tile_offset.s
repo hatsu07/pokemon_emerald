@@ -20,7 +20,9 @@
 
 
 
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_1, "ax", %progbits
+
 
 
 
@@ -43,12 +45,15 @@
 	.section .text.contest_c_contest_before_get_star_tile_offset_2, "ax", %progbits
 
 
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_3, "ax", %progbits
 
 
 
 
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_4, "ax", %progbits
+
 
 
 
@@ -65,7 +70,9 @@
 
 
 
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_6, "ax", %progbits
+
 
 
 
@@ -208,98 +215,12 @@ _080D71AC: .4byte gLinkContestFlags
 _080D71B0: .4byte gContestantTurnOrder
 	thumb_func_end InitContestResources
 
-	thumb_func_start AllocContestResources
-AllocContestResources:
-	push {r4, r5, lr}
-	ldr r4, _080D727C
-	movs r0, #0x40
-	bl AllocZeroed
-	str r0, [r4]
-	movs r0, #0x5c
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1]
-	movs r0, #0x70
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #4]
-	movs r0, #0x14
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #8]
-	movs r0, #0x44
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #0xc]
-	movs r0, #0x10
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #0x10]
-	movs r0, #0x10
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #0x14]
-	movs r0, #0x14
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #0x18]
-	movs r0, #0x40
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #0x1c]
-	movs r0, #0xc
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #0x20]
-	movs r5, #0x80
-	lsls r5, r5, #5
-	adds r0, r5, #0
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #0x24]
-	adds r0, r5, #0
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #0x28]
-	adds r0, r5, #0
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #0x2c]
-	adds r0, r5, #0
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #0x30]
-	movs r5, #0x80
-	lsls r5, r5, #4
-	adds r0, r5, #0
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #0x34]
-	adds r0, r5, #0
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1, #0x38]
-	movs r0, #0x80
-	lsls r0, r0, #6
-	bl AllocZeroed
-	ldr r2, [r4]
-	str r0, [r2, #0x3c]
-	ldr r1, _080D7280
-	str r0, [r1]
-	ldr r1, _080D7284
-	ldr r0, [r2, #0x28]
-	str r0, [r1]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080D727C: .4byte gContestResources
-_080D7280: .4byte gBattleAnimBgTileBuffer
-_080D7284: .4byte gBattleAnimBgTilemapBuffer
-	thumb_func_end AllocContestResources
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_8, "ax", %progbits
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_9, "ax", %progbits
 
 	thumb_func_start CB2_StartContest
 CB2_StartContest:
@@ -458,7 +379,8 @@ _080D74A4: .4byte gLinkContestFlags
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_9, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_10, "ax", %progbits
 
 	thumb_func_start Task_TryStartLinkContest
 Task_TryStartLinkContest:
@@ -599,23 +521,6 @@ _080D75D4: .4byte Task_WaitToRaiseCurtainAtStart
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_10, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_11, "ax", %progbits
 
@@ -625,7 +530,27 @@ _080D75D4: .4byte Task_WaitToRaiseCurtainAtStart
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_12, "ax", %progbits
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_13, "ax", %progbits
 
 	thumb_func_start SetupContestGraphics
 SetupContestGraphics:
@@ -911,7 +836,8 @@ _080D78E4:
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_13, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_14, "ax", %progbits
 
 	thumb_func_start Task_RaiseCurtainAtStart
 Task_RaiseCurtainAtStart:
@@ -1069,10 +995,12 @@ _080D7A64: .4byte Task_DisplayAppealNumberText
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_14, "ax", %progbits
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_15, "ax", %progbits
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_16, "ax", %progbits
 
 	thumb_func_start Task_DisplayAppealNumberText
 Task_DisplayAppealNumberText:
@@ -1177,7 +1105,8 @@ _080D7C4C: .4byte Task_TryShowMoveSelectScreen
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_16, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_17, "ax", %progbits
 
 	thumb_func_start Task_ShowMoveSelectScreen
 Task_ShowMoveSelectScreen:
@@ -1610,25 +1539,20 @@ _080D8034: .4byte gContestPlayerMonIndex
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_17, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_18, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1643,12 +1567,21 @@ _080D8034: .4byte gContestPlayerMonIndex
 
 
 
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_20, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_21, "ax", %progbits
 
 	thumb_func_start Task_HideMoveSelectScreen
 Task_HideMoveSelectScreen:
@@ -1731,20 +1664,22 @@ _080D81FC: .4byte Task_HideApplauseMeterForAppealStart
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_21, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_22, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_23, "ax", %progbits
 
 	thumb_func_start Task_AppealSetup
 Task_AppealSetup:
@@ -4457,21 +4392,6 @@ _080D98E4:
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_23, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_24, "ax", %progbits
 
@@ -4488,7 +4408,25 @@ _080D98E4:
 
 
 
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_25, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_26, "ax", %progbits
 
 	thumb_func_start Task_FinishRoundOfAppeals
 Task_FinishRoundOfAppeals:
@@ -4600,11 +4538,6 @@ _080D9A48: .4byte Task_ReadyUpdateHeartSliders
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_26, "ax", %progbits
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_27, "ax", %progbits
 
@@ -4613,13 +4546,11 @@ _080D9A48: .4byte Task_ReadyUpdateHeartSliders
 
 
 
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_28, "ax", %progbits
+
+
+
+
 
 
 
@@ -4641,6 +4572,18 @@ _080D9A48: .4byte Task_ReadyUpdateHeartSliders
 
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_30, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_31, "ax", %progbits
 
 	thumb_func_start Task_PrintRoundResultText
 Task_PrintRoundResultText:
@@ -4719,18 +4662,6 @@ _080D9C50: .4byte Task_ReUpdateHeartSliders
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_31, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_32, "ax", %progbits
 
@@ -4760,7 +4691,23 @@ _080D9C50: .4byte Task_ReUpdateHeartSliders
 
 
 
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_34, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_35, "ax", %progbits
 
 	thumb_func_start Task_TryStartNextRoundOfAppeals
 Task_TryStartNextRoundOfAppeals:
@@ -4845,7 +4792,8 @@ _080D9DA0: .4byte Task_StartNewRoundOfAppeals
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_35, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_36, "ax", %progbits
 
 	thumb_func_start Task_EndAppeals
 Task_EndAppeals:
@@ -4942,18 +4890,13 @@ _080D9EA0: .4byte Task_WaitForOutOfTimeMsg
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_36, "ax", %progbits
-
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_37, "ax", %progbits
+
+
+
+
+
 
 
 
@@ -4968,9 +4911,7 @@ _080D9EA0: .4byte Task_WaitForOutOfTimeMsg
 
 
 
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_39, "ax", %progbits
-
 
 
 
@@ -4989,6 +4930,9 @@ _080D9EA0: .4byte Task_WaitForOutOfTimeMsg
 
 
 
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_41, "ax", %progbits
 
 
@@ -4999,17 +4943,10 @@ _080D9EA0: .4byte Task_WaitForOutOfTimeMsg
 
 
 
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_42, "ax", %progbits
+
+
+
 
 
 
@@ -5043,7 +4980,27 @@ _080D9EA0: .4byte Task_WaitForOutOfTimeMsg
 
 
 
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_44, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_45, "ax", %progbits
 
 	thumb_func_start CreateContestMonFromParty
 CreateContestMonFromParty:
@@ -5759,25 +5716,8 @@ _080DA620: .4byte gSpecialVar_ContestRank
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_45, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_46, "ax", %progbits
-
-
-
-
-
-
 
 
 
@@ -5798,17 +5738,19 @@ _080DA620: .4byte gSpecialVar_ContestRank
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_48, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -5828,7 +5770,28 @@ _080DA620: .4byte gSpecialVar_ContestRank
 
 
 
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_50, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_51, "ax", %progbits
 
 	thumb_func_start CalculateContestantRound1Points
 CalculateContestantRound1Points:
@@ -5946,7 +5909,8 @@ _080DA7FC: .4byte gContestMons
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_51, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_52, "ax", %progbits
 
 	thumb_func_start CreateJudgeSprite
 CreateJudgeSprite:
@@ -6189,20 +6153,22 @@ _080DAA08: .4byte gSprites
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_52, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_53, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_54, "ax", %progbits
 
 	thumb_func_start GetMoveEffectSymbolTileOffset_JP
 GetMoveEffectSymbolTileOffset_JP:
@@ -6442,20 +6408,22 @@ _080DAC40: .4byte gText_Slash
 	thumb_func_end GetMoveEffectSymbolTileOffset
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_54, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_55, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_56, "ax", %progbits
