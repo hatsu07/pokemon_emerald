@@ -548,4 +548,31 @@ case 1:if(!(((u8 *)gContestResources->linkState)[7]&2)){t->data[1]++;if((s16)t->
 case 2:UpdateHeartSliders();t->data[0]=0;t->data[1]=0;t->func=Task_WaitForHeartSliders;break;
 }
 }
+
+#elif defined(CONTEST_LOAD_CONTEST_BG_AFTER_MOVE_ANIM)
+/* Restore the contest background after move animation (original JP ordering). */
+extern void LZDecompressWram(const void *, void *);
+extern void CopyToBgTilemapBuffer(u8, const void *, u16, u16);
+extern void LoadCompressedPalette(const void *, u16, u16);
+extern void LoadContestPalettes(void);
+extern u8 gContestInterfaceGfx[];
+extern u8 gContestAudienceGfx[];
+extern u8 gContestAudienceTilemap[];
+extern u8 gContestInterfaceAudiencePalette[];
+extern u8 sContestAppealMoveScratch[];
+void LoadContestBgAfterMoveAnim(void)
+{
+int i; int src;
+LZDecompressWram(gContestInterfaceGfx,(void *)0x06000000);
+LZDecompressWram(gContestAudienceGfx,(void *)0x06002000);
+CopyToBgTilemapBuffer(3,gContestAudienceTilemap,0,0);
+CopyBgTilemapBufferToVram(3);
+LoadCompressedPalette(gContestInterfaceAudiencePalette,0,512);
+LoadContestPalettes();
+i=0;src=0xa0;
+while(i<4){
+LoadPalette(sContestAppealMoveScratch+src,(u16)((gContestantTurnOrder[i]+5)<<4),32);
+src+=32;i++;
+}
+}
 #endif

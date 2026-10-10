@@ -58,6 +58,8 @@ add_agbcc_module(CONTEST_TASK_DUMMY_1 contest_task_dummy_1 NO_APPEND
     SOURCE contest DEFINES CONTEST_TASK_DUMMY_1)
 add_agbcc_module(CONTEST_RESET_LINK_CONTEST_BOOLEAN contest_reset_link_contest_boolean NO_APPEND
     SOURCE contest DEFINES CONTEST_RESET_LINK_CONTEST_BOOLEAN)
+add_agbcc_module(CONTEST_LOAD_CONTEST_BG_AFTER_MOVE_ANIM contest_load_contest_bg_after_move_anim NO_APPEND
+    SOURCE contest DEFINES CONTEST_LOAD_CONTEST_BG_AFTER_MOVE_ANIM)
 add_agbcc_module(CONTEST_INIT_CONTEST_INFO_BGS contest_init_contest_info_bgs NO_APPEND
     SOURCE contest DEFINES CONTEST_INIT_CONTEST_INFO_BGS)
 add_agbcc_module(CONTEST_INIT_CONTEST_WINDOWS contest_init_contest_windows NO_APPEND
@@ -231,6 +233,7 @@ add_custom_command(
         --as "${AS}" --ld "${LD}"
         --c-slice "${CONTEST_TASK_DUMMY_1_C_OBJECT}"
         --c-slice "${CONTEST_RESET_LINK_CONTEST_BOOLEAN_C_OBJECT}"
+        --c-slice "${CONTEST_LOAD_CONTEST_BG_AFTER_MOVE_ANIM_C_OBJECT}"
         --c-slice "${CONTEST_INIT_CONTEST_INFO_BGS_C_OBJECT}"
         --c-slice "${CONTEST_INIT_CONTEST_WINDOWS_C_OBJECT}"
         --c-slice "${CONTEST_LOAD_CONTEST_PALETTES_C_OBJECT}"
@@ -283,6 +286,7 @@ add_custom_command(
         "${CONTEST_PARTIAL_LINK_DRIVER}"
         "${CONTEST_TASK_DUMMY_1_C_OBJECT}"
         "${CONTEST_RESET_LINK_CONTEST_BOOLEAN_C_OBJECT}"
+        "${CONTEST_LOAD_CONTEST_BG_AFTER_MOVE_ANIM_C_OBJECT}"
         "${CONTEST_INIT_CONTEST_INFO_BGS_C_OBJECT}"
         "${CONTEST_INIT_CONTEST_WINDOWS_C_OBJECT}"
         "${CONTEST_LOAD_CONTEST_PALETTES_C_OBJECT}"
