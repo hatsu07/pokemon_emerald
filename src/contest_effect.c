@@ -22,7 +22,9 @@ struct ContestStatusLayout {
     u8 pad16[6];
 };
 struct ContestRuntimeLayout {
-    u8 pad0[17];
+    u8 pad0[4];
+    u16 jamForPrev;
+    u8 pad6[11];
     u8 currentContestant;
 };
 struct ContestResourcesLayout {
@@ -50,6 +52,15 @@ struct ContestMoveCategoryBitsLayout {
 extern struct ContestMoveLayout gContestMoves[];
 extern u16 gSpecialVar_ContestCategory;
 
+typedef signed char s8;
+struct ContestStatusProbe {
+    u8 pad0[2]; u16 jam; u8 pad4[2]; u16 move; u8 pad8[3];
+    u8 stateFlagB; u8 stateFlagC; s8 condition;
+    u8 jamReceived; u8 jamReduction; u8 stateFlag10;
+    u8 stateFlag11; u8 avoidStartleOnce; u8 pad13[9];
+};
+extern u16 Random(void);
+extern void ContestEffect_StartleFrontMon(void);
 extern void ContestEffect_StartlePrevMons(void);
 #if defined(CONTEST_EFFECT_HIGHLY_APPEALING)
 /* No additional effect for the highly appealing contest move. */
@@ -209,5 +220,34 @@ void ContestEffect_DontExciteAudience(void)
         ((struct ContestAudienceBits *)gContestResources->audience)->entrant=gContestResources->runtime->currentContestant;
         SetContestantEffectStringID(gContestResources->runtime->currentContestant,61);
     }
+}
+#elif defined(CONTEST_EFFECT_STARTLE_PREV_MON_2)
+void ContestEffect_StartlePrevMon2(void)
+{
+    u8 chance=(u8)(Random()%10);
+    u16 amount=20;
+    if (chance>1) { amount=60; if (chance<=7) amount=40; }
+    gContestResources->runtime->jamForPrev=amount;
+    ContestEffect_StartleFrontMon();
+}
+#elif defined(CONTEST_EFFECT_BETTER_WITH_GOOD_CONDITION)
+void ContestEffect_BetterWithGoodCondition(void)
+{
+    u8 idx=gContestResources->runtime->currentContestant;
+    struct ContestStatusProbe *st=(struct ContestStatusProbe *)gContestResources->status;
+    u8 prior=st[idx].stateFlag11;
+    st[idx].stateFlag11=prior|32;
+    idx=gContestResources->runtime->currentContestant;
+    if (((struct ContestStatusProbe *)gContestResources->status)[idx].condition) SetContestantEffectStringID(idx,36);
+    else SetContestantEffectStringID(idx,59);
+}
+#elif defined(CONTEST_EFFECT_ROUND_TOWARDS_ZERO)
+s16 RoundTowardsZero(s16 value)
+{
+    u16 result=(u16)value;
+    s16 rem=(value<0 ? -value : value)%10;
+    if(value<0) { if(rem!=0) result=(u16)(value-10+rem); }
+    else result=(u16)(value-rem);
+    return (s16)result;
 }
 #endif

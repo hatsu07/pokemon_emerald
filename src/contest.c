@@ -38,6 +38,19 @@ struct ContestLinkResourcesLayout {
     void *runtime;
 };
 extern struct ContestLinkResourcesLayout *gContestResources;
+typedef unsigned int u32;
+struct ContestLinkStateProbe { u8 pad0[6]; u16 flags; u8 currentTask; };
+struct ContestPaletteFadeProbe { u8 pad0[7]; u8 flags; };
+extern struct ContestPaletteFadeProbe gPaletteFade;
+extern void CpuSet(const void *, void *, u32);
+extern u8 SlidersDoneUpdating(void);
+extern void Task_RestorePlttBufferUnfaded(u8);
+extern void Task_DropCurtainAtRoundEnd(u8);
+extern void Task_HideMoveSelectScreen(u8);
+extern void Task_StartContestWaitFade(u8);
+extern void Task_TryStartLinkContest(u8);
+extern void Task_AppealSetup(u8);
+
 extern void DestroyTask(u8 taskId);
 extern u8 gContestLinkLeaderIndex;
 extern u16 gContestMonRound1Points[4];
@@ -196,5 +209,48 @@ void Task_UpdateContestantBoxOrder(u8 taskId)
 {
     UpdateContestantBoxOrder();
     gTasks[taskId].func=Task_TryStartNextRoundOfAppeals;
+}
+#elif defined(CONTEST_SWAP_MOVE_DESC_AND_CONTEST_TILEMAPS)
+void SwapMoveDescAndContestTilemaps(void)
+{
+    u8 *a=*(u8 **)((u8 *)gContestResources+0x24);
+    CpuSet(a,a+0x500,320);
+    a=*(u8 **)((u8 *)gContestResources+0x2c);
+    CpuSet(a,a+0x500,320);
+}
+#elif defined(CONTEST_TASK_WAIT_FOR_HEART_SLIDERS)
+void Task_WaitForHeartSliders(u8 taskId)
+{
+    if (SlidersDoneUpdating()) {
+        gTasks[taskId].func=Task_RestorePlttBufferUnfaded;
+    }
+}
+#elif defined(CONTEST_TASK_WAIT_FOR_HEART_SLIDERS_AGAIN)
+void Task_WaitForHeartSlidersAgain(u8 taskId)
+{
+    if (SlidersDoneUpdating()) {
+        gTasks[taskId].data[0]=0;
+        gTasks[taskId].func=Task_DropCurtainAtRoundEnd;
+    }
+}
+#elif defined(CONTEST_TASK_END_COMMUNICATE_MOVE_SELECTIONS)
+void Task_EndCommunicateMoveSelections(u8 taskId)
+{
+    DestroyTask(taskId);
+    gTasks[((struct ContestLinkStateProbe *)gContestResources->linkState)->currentTask].func=Task_HideMoveSelectScreen;
+}
+#elif defined(CONTEST_TASK_START_CONTEST_WAIT_FADE)
+void Task_StartContestWaitFade(u8 taskId)
+{
+    if (!(gPaletteFade.flags & 0x80)) {
+        gTasks[taskId].data[0]=0;
+        gTasks[taskId].func=Task_TryStartLinkContest;
+    }
+}
+#elif defined(CONTEST_TASK_WAIT_HIDE_APPLAUSE_METER_FOR_APPEAL_START)
+void Task_WaitHideApplauseMeterForAppealStart(u8 taskId)
+{
+    if (!(((struct ContestLinkStateProbe *)gContestResources->linkState)->flags & 0x240))
+        gTasks[taskId].func=Task_AppealSetup;
 }
 #endif
