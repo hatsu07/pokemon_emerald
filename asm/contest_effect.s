@@ -66,7 +66,9 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_1, "ax", %progbits
+
 
 
 
@@ -76,60 +78,15 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_3, "ax", %progbits
-
-	thumb_func_start ContestEffect_RepetitionNotBoring
-ContestEffect_RepetitionNotBoring:
-	ldr r3, _080E4D0C
-	ldr r1, [r3]
-	ldr r0, [r1, #8]
-	ldrb r2, [r0, #0x11]
-	ldr r1, [r1, #4]
-	lsls r0, r2, #3
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrb r1, [r0, #0x10]
-	movs r2, #8
-	orrs r1, r2
-	strb r1, [r0, #0x10]
-	ldr r1, [r3]
-	ldr r0, [r1, #8]
-	ldrb r0, [r0, #0x11]
-	ldr r2, [r1, #4]
-	lsls r1, r0, #3
-	subs r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldrb r2, [r1, #0x15]
-	movs r0, #2
-	rsbs r0, r0, #0
-	ands r0, r2
-	strb r0, [r1, #0x15]
-	ldr r1, [r3]
-	ldr r0, [r1, #8]
-	ldrb r0, [r0, #0x11]
-	ldr r2, [r1, #4]
-	lsls r1, r0, #3
-	subs r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldrb r2, [r1, #0xb]
-	movs r0, #0x71
-	rsbs r0, r0, #0
-	ands r0, r2
-	strb r0, [r1, #0xb]
-	bx lr
-	.align 2, 0
-_080E4D0C: .4byte gContestResources
-	thumb_func_end ContestEffect_RepetitionNotBoring
-
-
-
-
 
 
 	.section .text.contest_c_contest_effect_4, "ax", %progbits
+
+
+
+
 
 
 
@@ -138,13 +95,20 @@ _080E4D0C: .4byte gContestResources
 
 
 
-
-
 	.section .text.contest_c_contest_effect_6, "ax", %progbits
 
 
 
+
+
+
+
 	.section .text.contest_c_contest_effect_7, "ax", %progbits
+
+
+
+
+	.section .text.contest_c_contest_effect_8, "ax", %progbits
 
 	thumb_func_start ContestEffect_StartleFrontMon
 ContestEffect_StartleFrontMon:
@@ -594,17 +558,14 @@ _080E5110: .4byte gContestResources
 
 
 
-	.section .text.contest_c_contest_effect_8, "ax", %progbits
-
 
 	.section .text.contest_c_contest_effect_9, "ax", %progbits
 
 
 
-
-
-
 	.section .text.contest_c_contest_effect_10, "ax", %progbits
+
+
 
 
 
@@ -616,7 +577,9 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_12, "ax", %progbits
+
 
 
 
@@ -628,7 +591,15 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_14, "ax", %progbits
+
+
+
+
+
+
+	.section .text.contest_c_contest_effect_15, "ax", %progbits
 
 	thumb_func_start ContestEffect_MakeFollowingMonNervous
 ContestEffect_MakeFollowingMonNervous:
@@ -2261,7 +2232,8 @@ _080E5E34:
 
 
 
-	.section .text.contest_c_contest_effect_15, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_16, "ax", %progbits
 
 	thumb_func_start ContestEffect_ScrambleNextTurnOrder
 ContestEffect_ScrambleNextTurnOrder:
@@ -2408,7 +2380,8 @@ _080E5F50: .4byte gContestResources
 	thumb_func_end ContestEffect_ScrambleNextTurnOrder
 
 
-	.section .text.contest_c_contest_effect_16, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_17, "ax", %progbits
 
 	thumb_func_start ContestEffect_BadlyStartleMonsWithGoodAppeals
 ContestEffect_BadlyStartleMonsWithGoodAppeals:
@@ -2896,7 +2869,8 @@ _080E630A:
 
 
 
-	.section .text.contest_c_contest_effect_17, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_18, "ax", %progbits
 
 	thumb_func_start RoundTowardsZero
 RoundTowardsZero:
@@ -2940,5 +2914,6 @@ _080E6384:
 	thumb_func_end RoundTowardsZero
 
 
-	.section .text.contest_c_contest_effect_18, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_19, "ax", %progbits
 

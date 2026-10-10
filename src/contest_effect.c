@@ -9,13 +9,17 @@ struct ContestStatusLayout {
     u16 jam;
     u8 pad4[2];
     u16 move;
-    u8 pad8[6];
+    u8 pad8[3];
+    u8 stateFlagB;
+    u8 padC[2];
     u8 jamReceived;
     u8 jamReduction;
     u8 stateFlag10;
     u8 stateFlag11;
     u8 avoidStartleOnce;
-    u8 pad13[9];
+    u8 pad13[2];
+    u8 stateFlag15;
+    u8 pad16[6];
 };
 struct ContestRuntimeLayout {
     u8 pad0[17];
@@ -26,6 +30,8 @@ struct ContestResourcesLayout {
     struct ContestStatusLayout *status;
     struct ContestRuntimeLayout *runtime;
 };
+struct RepeatFlag15Bits { u8 bit0:1; u8 upper:7; };
+struct RepeatFlagBBits { u8 lower:4; u8 bits456:3; u8 upper:1; };
 extern struct ContestResourcesLayout *gContestResources;
 extern void SetContestantEffectStringID(u8 contestant, u8 stringId);
 extern void JamByMoveCategory(u8 category);
@@ -177,5 +183,16 @@ s16 RoundUp(s16 value)
     s16 rem=(value<0 ? -value : value)%10;
     if (rem!=0) result=(u16)(value+10-rem);
     return (s16)result;
+}
+#elif defined(CONTEST_EFFECT_REPETITION_NOT_BORING)
+void ContestEffect_RepetitionNotBoring(void)
+{
+    u8 idx=gContestResources->runtime->currentContestant;
+    u8 first=gContestResources->status[idx].stateFlag10;
+    gContestResources->status[idx].stateFlag10=first|8;
+    idx=gContestResources->runtime->currentContestant;
+    ((struct RepeatFlag15Bits *)&gContestResources->status[idx].stateFlag15)->bit0=0;
+    idx=gContestResources->runtime->currentContestant;
+    ((struct RepeatFlagBBits *)&gContestResources->status[idx].stateFlagB)->bits456=0;
 }
 #endif
