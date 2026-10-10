@@ -5,7 +5,9 @@
 
 
 
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_1, "ax", %progbits
+
 
 
 
@@ -851,7 +853,9 @@ _080D75D4: .4byte Task_WaitToRaiseCurtainAtStart
 	thumb_func_end Task_TryStartLinkContest
 
 
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_3, "ax", %progbits
+
 
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_4, "ax", %progbits
@@ -2036,7 +2040,9 @@ _080D8034: .4byte gContestPlayerMonIndex
 	thumb_func_end Task_HandleMoveSelectInput
 
 
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_5, "ax", %progbits
+
 
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_6, "ax", %progbits
@@ -4976,25 +4982,8 @@ _080D98E4:
 	bx r0
 	thumb_func_end Task_DoAppeals
 
-	thumb_func_start Task_EndWaitForLink
-Task_EndWaitForLink:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _080D9920
-	ldr r1, [r1]
-	ldr r3, [r1]
-	ldrb r2, [r3, #7]
-	movs r1, #5
-	rsbs r1, r1, #0
-	ands r1, r2
-	strb r1, [r3, #7]
-	bl DestroyTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080D9920: .4byte gContestResources
-	thumb_func_end Task_EndWaitForLink
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_7, "ax", %progbits
 
 	thumb_func_start SpriteCB_MonSlideIn
 SpriteCB_MonSlideIn:
@@ -5938,10 +5927,12 @@ _080DA060: .4byte CB2_ReturnToField
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_7, "ax", %progbits
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_8, "ax", %progbits
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_9, "ax", %progbits
 
 	thumb_func_start IsPlayerLinkLeader
 IsPlayerLinkLeader:
@@ -6726,7 +6717,8 @@ _080DA688: .4byte gText_HighlightTransparentColorTemplate
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_9, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_10, "ax", %progbits
 
 	thumb_func_start PrintContestantMonNameWithColor
 PrintContestantMonNameWithColor:
@@ -6768,7 +6760,8 @@ _080DA6F4: .4byte gDisplayedStringBattle
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_10, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_11, "ax", %progbits
 
 	thumb_func_start PrintContestantTrainerNameWithColor
 PrintContestantTrainerNameWithColor:
@@ -7148,7 +7141,8 @@ _080DAA08: .4byte gSprites
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_11, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_12, "ax", %progbits
 
 	thumb_func_start SwapMoveDescAndContestTilemaps
 SwapMoveDescAndContestTilemaps:

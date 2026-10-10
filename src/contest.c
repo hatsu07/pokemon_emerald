@@ -21,6 +21,17 @@ extern u8 gLinkContestFlags;
 extern u8 gContestPlayerMonIndex;
 extern void ContestBG_FillBoxWithIncrementingTile(u8 bg, u8 x, u8 y, u8 tile, u8 width, u8 height, u8 palette, u8 step);
 extern void ContestBG_FillBoxWithTile(u8 bg, u8 x, u8 y, u8 tile, u8 width, u8 height, u8 palette);
+
+/* The contest resources link-state pointer is at offset zero. */
+typedef signed char s8;
+struct ContestLinkStateLayout { u8 pad0[7]; u8 flags; };
+struct ContestLinkResourcesLayout {
+    struct ContestLinkStateLayout *linkState;
+    void *status;
+    void *runtime;
+};
+extern struct ContestLinkResourcesLayout *gContestResources;
+extern void DestroyTask(u8 taskId);
 #if defined(CONTEST_RESET_LINK_CONTEST_BOOLEAN)
 /* The link-contest state is a single byte in the original ROM. */
 extern unsigned char gLinkContestFlags;
@@ -85,5 +96,12 @@ void TryPutPlayerLast(void)
 {
     if (!(gLinkContestFlags & 1))
         gContestPlayerMonIndex = 3;
+}
+#elif defined(CONTEST_TASK_END_WAIT_FOR_LINK)
+void Task_EndWaitForLink(u8 taskId)
+{
+    s8 *p = (s8 *)&gContestResources->linkState->flags;
+    *p &= -5;
+    DestroyTask(taskId);
 }
 #endif

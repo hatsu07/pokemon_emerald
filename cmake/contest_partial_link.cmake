@@ -2,6 +2,10 @@
 # NO_APPEND prevents linking the individual C slices twice.
 add_agbcc_module(CONTEST_EFFECT_HIGHLY_APPEALING contest_effect_highly_appealing NO_APPEND
     SOURCE contest_effect DEFINES CONTEST_EFFECT_HIGHLY_APPEALING)
+add_agbcc_module(CONTEST_EFFECT_USER_MORE_EASILY_STARTLED contest_effect_user_more_easily_startled NO_APPEND
+    SOURCE contest_effect DEFINES CONTEST_EFFECT_USER_MORE_EASILY_STARTLED)
+add_agbcc_module(CONTEST_EFFECT_GREAT_APPEAL_NO_MORE_MOVES contest_effect_great_appeal_no_more_moves NO_APPEND
+    SOURCE contest_effect DEFINES CONTEST_EFFECT_GREAT_APPEAL_NO_MORE_MOVES)
 add_agbcc_module(CONTEST_EFFECT_AVOID_STARTLE_ONCE contest_effect_avoid_startle_once NO_APPEND
     SOURCE contest_effect DEFINES CONTEST_EFFECT_AVOID_STARTLE_ONCE)
 add_agbcc_module(CONTEST_EFFECT_AVOID_STARTLE_SLIGHTLY contest_effect_avoid_startle_slightly NO_APPEND
@@ -32,6 +36,8 @@ add_agbcc_module(CONTEST_DRAW_MOVE_SELECT_ARROW contest_draw_move_select_arrow N
     SOURCE contest DEFINES CONTEST_DRAW_MOVE_SELECT_ARROW)
 add_agbcc_module(CONTEST_ERASE_MOVE_SELECT_ARROW contest_erase_move_select_arrow NO_APPEND
     SOURCE contest DEFINES CONTEST_ERASE_MOVE_SELECT_ARROW)
+add_agbcc_module(CONTEST_TASK_END_WAIT_FOR_LINK contest_task_end_wait_for_link NO_APPEND
+    SOURCE contest DEFINES CONTEST_TASK_END_WAIT_FOR_LINK)
 add_agbcc_module(CONTEST_FIELDCB_CONTEST_RETURN_TO_FIELD contest_fieldcb_contest_return_to_field NO_APPEND
     SOURCE contest DEFINES CONTEST_FIELDCB_CONTEST_RETURN_TO_FIELD)
 add_agbcc_module(CONTEST_TRY_PUT_PLAYER_LAST contest_try_put_player_last NO_APPEND
@@ -53,6 +59,8 @@ add_custom_command(
         --output "${ASM_BUILD_DIR}/contest_effect.o"
         --as "${AS}" --ld "${LD}"
         --c-slice "${CONTEST_EFFECT_HIGHLY_APPEALING_C_OBJECT}"
+        --c-slice "${CONTEST_EFFECT_USER_MORE_EASILY_STARTLED_C_OBJECT}"
+        --c-slice "${CONTEST_EFFECT_GREAT_APPEAL_NO_MORE_MOVES_C_OBJECT}"
         --c-slice "${CONTEST_EFFECT_AVOID_STARTLE_ONCE_C_OBJECT}"
         --c-slice "${CONTEST_EFFECT_AVOID_STARTLE_SLIGHTLY_C_OBJECT}"
         --c-slice "${CONTEST_EFFECT_STARTLE_MONS_COOL_APPEAL_C_OBJECT}"
@@ -66,6 +74,8 @@ add_custom_command(
         "${CMAKE_SOURCE_DIR}/asm/contest_effect.s"
         "${CONTEST_PARTIAL_LINK_DRIVER}"
         "${CONTEST_EFFECT_HIGHLY_APPEALING_C_OBJECT}"
+        "${CONTEST_EFFECT_USER_MORE_EASILY_STARTLED_C_OBJECT}"
+        "${CONTEST_EFFECT_GREAT_APPEAL_NO_MORE_MOVES_C_OBJECT}"
         "${CONTEST_EFFECT_AVOID_STARTLE_ONCE_C_OBJECT}"
         "${CONTEST_EFFECT_AVOID_STARTLE_SLIGHTLY_C_OBJECT}"
         "${CONTEST_EFFECT_STARTLE_MONS_COOL_APPEAL_C_OBJECT}"
@@ -91,6 +101,7 @@ add_custom_command(
         --c-slice "${CONTEST_TASK_END_COMMUNICATE_MON_IDXS_C_OBJECT}"
         --c-slice "${CONTEST_DRAW_MOVE_SELECT_ARROW_C_OBJECT}"
         --c-slice "${CONTEST_ERASE_MOVE_SELECT_ARROW_C_OBJECT}"
+        --c-slice "${CONTEST_TASK_END_WAIT_FOR_LINK_C_OBJECT}"
         --c-slice "${CONTEST_FIELDCB_CONTEST_RETURN_TO_FIELD_C_OBJECT}"
         --c-slice "${CONTEST_TRY_PUT_PLAYER_LAST_C_OBJECT}"
         --c-slice "${CONTEST_PRINT_CONTESTANT_MON_NAME_C_OBJECT}"
@@ -105,6 +116,7 @@ add_custom_command(
         "${CONTEST_TASK_END_COMMUNICATE_MON_IDXS_C_OBJECT}"
         "${CONTEST_DRAW_MOVE_SELECT_ARROW_C_OBJECT}"
         "${CONTEST_ERASE_MOVE_SELECT_ARROW_C_OBJECT}"
+        "${CONTEST_TASK_END_WAIT_FOR_LINK_C_OBJECT}"
         "${CONTEST_FIELDCB_CONTEST_RETURN_TO_FIELD_C_OBJECT}"
         "${CONTEST_TRY_PUT_PLAYER_LAST_C_OBJECT}"
         "${CONTEST_PRINT_CONTESTANT_MON_NAME_C_OBJECT}"

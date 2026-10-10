@@ -9,7 +9,8 @@ struct ContestStatusLayout {
     u8 pad4[10];
     u8 jamReceived;
     u8 jamReduction;
-    u8 pad10[2];
+    u8 stateFlag10;
+    u8 stateFlag11;
     u8 avoidStartleOnce;
     u8 pad13[9];
 };
@@ -85,5 +86,23 @@ void ContestEffect_StartleMonsToughAppeal(void)
 {
     JamByMoveCategory(4);
     SetContestantEffectStringID(gContestResources->runtime->currentContestant, 48);
+}
+#elif defined(CONTEST_EFFECT_USER_MORE_EASILY_STARTLED)
+void ContestEffect_UserMoreEasilyStartled(void)
+{
+    u8 i = gContestResources->runtime->currentContestant;
+    struct ContestStatusLayout *st = gContestResources->status;
+    u8 prior = st[i].stateFlag10;
+    st[i].stateFlag10 = prior | 4;
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 0);
+}
+#elif defined(CONTEST_EFFECT_GREAT_APPEAL_NO_MORE_MOVES)
+void ContestEffect_GreatAppealButNoMoreMoves(void)
+{
+    u8 i = gContestResources->runtime->currentContestant;
+    struct ContestStatusLayout *st = gContestResources->status;
+    u8 prior = st[i].stateFlag11;
+    st[i].stateFlag11 = prior | 8;
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 1);
 }
 #endif
