@@ -38,6 +38,7 @@ struct RepeatFlag15Bits { u8 bit0:1; u8 upper:7; };
 struct RepeatFlagBBits { u8 lower:4; u8 bits456:3; u8 upper:1; };
 struct ContestAudienceProbe { u8 pad0; u8 flags; };
 struct ContestAudienceBits { u8 pad0; u8 inhibit:1; u8 entrant:3; u8 flagsUpper:4; };
+struct Flag10Bits { unsigned int lo:4; unsigned int bits45:2; unsigned int hi:2; };
 extern struct ContestResourcesLayout *gContestResources;
 extern void SetContestantEffectStringID(u8 contestant, u8 stringId);
 extern void JamByMoveCategory(u8 category);
@@ -249,5 +250,21 @@ s16 RoundTowardsZero(s16 value)
     if(value<0) { if(rem!=0) result=(u16)(value-10+rem); }
     else result=(u16)(value-rem);
     return (s16)result;
+}
+#elif defined(CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS)
+void ContestEffect_ImproveConditionPreventNervousness(void)
+{
+    u8 i=gContestResources->runtime->currentContestant;
+    struct ContestStatusProbe *st=(struct ContestStatusProbe *)gContestResources->status;
+    u8 old=(u8)st[i].condition;
+    if(st[i].condition<=29) {
+        st[i].condition=(s8)(old+10);
+        i=gContestResources->runtime->currentContestant;
+        st=(struct ContestStatusProbe *)gContestResources->status;
+        ((struct Flag10Bits *)&st[i].stateFlag10)->bits45=1;
+        SetContestantEffectStringID(gContestResources->runtime->currentContestant,35);
+    } else {
+        SetContestantEffectStringID(i,58);
+    }
 }
 #endif

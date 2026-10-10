@@ -38,6 +38,11 @@ struct ContestLinkResourcesLayout {
     void *runtime;
 };
 extern struct ContestLinkResourcesLayout *gContestResources;
+extern void Task_DisplayAppealNumberText(u8);
+extern u8 *StringCopy(u8 *, const u8 *);
+extern u8 gDisplayedStringBattle[];
+extern const u8 gText_HighlightTransparentColorTemplate[];
+
 typedef unsigned int u32;
 struct ContestLinkStateProbe { u8 pad0[6]; u16 flags; u8 currentTask; };
 struct ContestPaletteFadeProbe { u8 pad0[7]; u8 flags; };
@@ -252,5 +257,18 @@ void Task_WaitHideApplauseMeterForAppealStart(u8 taskId)
 {
     if (!(((struct ContestLinkStateProbe *)gContestResources->linkState)->flags & 0x240))
         gTasks[taskId].func=Task_AppealSetup;
+}
+#elif defined(CONTEST_TASK_START_NEW_ROUND_OF_APPEALS)
+void Task_StartNewRoundOfAppeals(u8 taskId)
+{
+    if (!((((u8 *)gContestResources->linkState)[6]) & 0x40))
+        gTasks[taskId].func=Task_DisplayAppealNumberText;
+}
+#elif defined(CONTEST_COPY_STRING_WITH_COLOR)
+u8 *Contest_CopyStringWithColor(const u8 *source, u8 color)
+{
+    u8 *dest=StringCopy(gDisplayedStringBattle,gText_HighlightTransparentColorTemplate);
+    *dest=color;
+    return StringCopy(dest+1,source);
 }
 #endif
