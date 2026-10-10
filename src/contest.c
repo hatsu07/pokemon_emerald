@@ -30,12 +30,30 @@ extern void Task_EndWaitForLink(u8);
 extern void Task_ReadyUpdateHeartSliders(u8);
 #endif
 
+#if defined(CONTEST_TASK_DISPLAY_APPEAL_NUMBER_TEXT)
+extern u16 gBattle_BG0_Y, gBattle_BG2_Y;
+extern const u8 gText_Contest_AppealTurnPrompt[];
+extern const u8 gText_Contest_AppealTurnCannotParticipate[];
+extern void ContestDebugDoPrint(void);
+extern u8 Contest_IsMonsTurnDisabled(u8);
+extern u8 *ConvertIntToDecimalStringN(u8 *, int, u8, u8);
+extern void ContestClearGeneralTextWindow(void);
+extern void StringExpandPlaceholders(u8 *, const u8 *);
+extern void Contest_StartTextPrinter(const u8 *, u8);
+extern void Task_TryShowMoveSelectScreen(u8);
+extern u8 gStringVar4[];
+#endif
+
 /* Task data layout: 40 bytes, callback at 0 and data[0] at 8. */
 typedef void (*ContestTaskCallback)(u8);
 struct ContestTaskLayout {
     ContestTaskCallback func;
     u8 pad4[4];
+#if defined(CONTEST_TASK_DISPLAY_APPEAL_NUMBER_TEXT)
+    signed short data[16];
+#else
     u16 data[16];
+#endif
 };
 extern struct ContestTaskLayout gTasks[];
 /* Original callbacks take no explicit call arguments; r0 is preserved. */
@@ -844,5 +862,21 @@ if((gLinkContestFlags&1)==0){BravoTrainerPokemonProfile_BeforeInterview1(*(u16 *
 }
 sTaskWork8=gRngValue;StringExpandPlaceholders(gStringVar4,gText_Contest_AppealTimeEnded);Contest_StartTextPrinter(gStringVar4,1);
 gTasks[taskId].data[2]=0;gTasks[taskId].func=Task_WaitForOutOfTimeMsg;
+}
+
+#elif defined(CONTEST_TASK_DISPLAY_APPEAL_NUMBER_TEXT)
+/* Contest appeal-number text and original DMA3 operation order. */
+void Task_DisplayAppealNumberText(u8 taskId)
+{
+u8 *word; u32 src; u32 dst; volatile u32 *dma3; struct DmaRegisters {volatile u32 src,dst,ctrl;}; struct DmaRegisters *regs;
+if(gTasks[taskId].data[0]==0) {
+gBattle_BG0_Y=0;gBattle_BG2_Y=0;ContestDebugDoPrint();
+src=(u32)gPlttBufferUnfaded;dst=(u32)sContestTilemapBufferA;
+dma3=(volatile u32 *)0x040000D4;dma3[0]=src;dma3[1]=dst;dma3[2]=0x84000100u;(void)dma3[2];
+word=ConvertIntToDecimalStringN(gDisplayedStringBattle,(((u8 *)gContestResources->linkState)[1]+1),0,1);
+if(!Contest_IsMonsTurnDisabled(gContestPlayerMonIndex)){StringCopy(word,gText_Contest_AppealTurnPrompt);}else{StringCopy(word,gText_Contest_AppealTurnCannotParticipate);}
+ContestClearGeneralTextWindow();StringExpandPlaceholders(gStringVar4,gDisplayedStringBattle);Contest_StartTextPrinter(gStringVar4,1);
+gTasks[taskId].data[0]++;
+}else if(!Contest_RunTextPrinters()){gTasks[taskId].data[0]=0;gTasks[taskId].func=Task_TryShowMoveSelectScreen;}
 }
 #endif
