@@ -38,6 +38,15 @@ struct ContestLinkResourcesLayout {
     void *runtime;
 };
 extern struct ContestLinkResourcesLayout *gContestResources;
+extern void UpdateHeartSliders(void);
+extern void Task_WaitPrintRoundResult(u8);
+extern void Task_WaitForHeartSlidersAgain(u8);
+extern void FillWindowPixelBuffer(u8, u8);
+extern void PrintContestantMonName(u8);
+extern void PrintContestantTrainerName(u8);
+extern u8 sContestTilemapBufferA[];
+extern u16 gPlttBufferUnfaded[];
+
 extern u8 gContestantTurnOrder[];
 extern u8 gContestMons[];
 extern u16 gBattle_BG1_Y;
@@ -319,5 +328,43 @@ void Task_EndCommunicateFinalStandings(u8 taskId)
 DestroyTask(taskId);
 BeginNormalPaletteFade(0xffffffff,0,0,16,0);
 gTasks[gContestResources->linkState->currentTask].func=Task_ContestReturnToField;
+}
+#elif defined(CONTEST_TASK_RE_UPDATE_HEART_SLIDERS)
+void Task_ReUpdateHeartSliders(u8 taskId)
+{
+s16 old=(s16)(gTasks[taskId].data[0]++);
+if((s16)old>29) {
+gTasks[taskId].data[0]=0;
+UpdateHeartSliders();
+gTasks[taskId].func=Task_WaitForHeartSlidersAgain;
+}
+}
+#elif defined(CONTEST_TASK_RESTORE_PLTT_BUFFER_UNFADED)
+void Task_RestorePlttBufferUnfaded(u8 taskId)
+{
+u32 source=(u32)sContestTilemapBufferA;
+u32 destination=(u32)gPlttBufferUnfaded;
+volatile u32 *reg=((volatile u32 *)0x040000D4);
+reg[0]=source;
+reg[1]=destination;
+reg[2]=0x84000100;
+(void)*(volatile u32 *)&reg[2];
+gTasks[taskId].data[0]=0;
+gTasks[taskId].data[1]=2;
+gTasks[taskId].func=Task_WaitPrintRoundResult;
+}
+#elif defined(CONTEST_DRAW_CONTESTANT_WINDOW_TEXT)
+void DrawContestantWindowText(void)
+{
+int i;
+for(i=0;i<4;i++) {
+u8 *order=&gContestantTurnOrder[i];
+u8 j;
+FillWindowPixelBuffer(*order,0);
+FillWindowPixelBuffer((u8)(*order+4),0);
+j=(u8)i;
+PrintContestantMonName(j);
+PrintContestantTrainerName(j);
+}
 }
 #endif
