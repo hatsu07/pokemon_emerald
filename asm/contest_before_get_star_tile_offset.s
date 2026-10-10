@@ -4,7 +4,9 @@
 .syntax unified
 
 
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_1, "ax", %progbits
+
 
 
 
@@ -848,39 +850,11 @@ _080D75D0: .4byte gTasks
 _080D75D4: .4byte Task_WaitToRaiseCurtainAtStart
 	thumb_func_end Task_TryStartLinkContest
 
-	thumb_func_start Task_CommunicateMonIdxs
-Task_CommunicateMonIdxs:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _080D75EC
-	ldr r2, _080D75F0
-	bl SetTaskFuncWithFollowupFunc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080D75EC: .4byte Task_LinkContest_CommunicateMonIdxs
-_080D75F0: .4byte Task_EndCommunicateMonIdxs
-	thumb_func_end Task_CommunicateMonIdxs
 
-	thumb_func_start Task_EndCommunicateMonIdxs
-Task_EndCommunicateMonIdxs:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080D760C
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	movs r0, #1
-	strh r0, [r1, #8]
-	ldr r0, _080D7610
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_080D760C: .4byte gTasks
-_080D7610: .4byte Task_ReadyStartLinkContest
-	thumb_func_end Task_EndCommunicateMonIdxs
+	.section .text.contest_c_contest_before_get_star_tile_offset_3, "ax", %progbits
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_4, "ax", %progbits
 
 	thumb_func_start Task_ReadyStartLinkContest
 Task_ReadyStartLinkContest:
@@ -2061,55 +2035,11 @@ _080D8030: .4byte gContestMons
 _080D8034: .4byte gContestPlayerMonIndex
 	thumb_func_end Task_HandleMoveSelectInput
 
-	thumb_func_start DrawMoveSelectArrow
-DrawMoveSelectArrow:
-	push {lr}
-	sub sp, #0x10
-	adds r3, r0, #0
-	lsls r3, r3, #0x19
-	movs r0, #0xf8
-	lsls r0, r0, #0x15
-	adds r3, r3, r0
-	lsrs r3, r3, #0x18
-	movs r1, #1
-	str r1, [sp]
-	movs r0, #2
-	str r0, [sp, #4]
-	movs r0, #0x11
-	str r0, [sp, #8]
-	str r1, [sp, #0xc]
-	movs r0, #2
-	movs r2, #1
-	bl ContestBG_FillBoxWithIncrementingTile
-	add sp, #0x10
-	pop {r0}
-	bx r0
-	thumb_func_end DrawMoveSelectArrow
 
-	thumb_func_start EraseMoveSelectArrow
-EraseMoveSelectArrow:
-	push {lr}
-	sub sp, #0xc
-	adds r3, r0, #0
-	lsls r3, r3, #0x19
-	movs r0, #0xf8
-	lsls r0, r0, #0x15
-	adds r3, r3, r0
-	lsrs r3, r3, #0x18
-	movs r0, #1
-	str r0, [sp]
-	movs r0, #2
-	str r0, [sp, #4]
-	movs r0, #0x11
-	str r0, [sp, #8]
-	movs r0, #2
-	movs r1, #0xc
-	movs r2, #1
-	bl ContestBG_FillBoxWithTile
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	thumb_func_end EraseMoveSelectArrow
+	.section .text.contest_c_contest_before_get_star_tile_offset_5, "ax", %progbits
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_6, "ax", %progbits
 
 	thumb_func_start Task_SelectedMove
 Task_SelectedMove:
@@ -6007,27 +5937,11 @@ _080DA060: .4byte CB2_ReturnToField
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_3, "ax", %progbits
 
-	thumb_func_start TryPutPlayerLast
-TryPutPlayerLast:
-	push {lr}
-	ldr r0, _080DA08C
-	ldrb r1, [r0]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	bne _080DA088
-	ldr r1, _080DA090
-	movs r0, #3
-	strb r0, [r1]
-_080DA088:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080DA08C: .4byte gLinkContestFlags
-_080DA090: .4byte gContestPlayerMonIndex
-	thumb_func_end TryPutPlayerLast
+	.section .text.contest_c_contest_before_get_star_tile_offset_7, "ax", %progbits
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_8, "ax", %progbits
 
 	thumb_func_start IsPlayerLinkLeader
 IsPlayerLinkLeader:
@@ -6811,7 +6725,8 @@ _080DA688: .4byte gText_HighlightTransparentColorTemplate
 	thumb_func_end Contest_CopyStringWithColor
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_4, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_9, "ax", %progbits
 
 	thumb_func_start PrintContestantMonNameWithColor
 PrintContestantMonNameWithColor:
@@ -6852,7 +6767,8 @@ _080DA6F4: .4byte gDisplayedStringBattle
 	thumb_func_end PrintContestantMonNameWithColor
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_5, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_10, "ax", %progbits
 
 	thumb_func_start PrintContestantTrainerNameWithColor
 PrintContestantTrainerNameWithColor:
@@ -7231,7 +7147,8 @@ _080DAA08: .4byte gSprites
 	thumb_func_end CreateContestantSprite
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_6, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_11, "ax", %progbits
 
 	thumb_func_start SwapMoveDescAndContestTilemaps
 SwapMoveDescAndContestTilemaps:

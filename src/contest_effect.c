@@ -62,4 +62,28 @@ void ContestEffect_StartleMonsCoolAppeal(void)
     JamByMoveCategory(0);
     SetContestantEffectStringID(gContestResources->runtime->currentContestant, 48);
 }
+#elif defined(CONTEST_EFFECT_STARTLE_MONS_BEAUTY_APPEAL)
+void ContestEffect_StartleMonsBeautyAppeal(void)
+{
+    JamByMoveCategory(1);
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 48);
+}
+#elif defined(CONTEST_EFFECT_STARTLE_MONS_CUTE_APPEAL)
+void ContestEffect_StartleMonsCuteAppeal(void)
+{
+    JamByMoveCategory(2);
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 48);
+}
+#elif defined(CONTEST_EFFECT_STARTLE_MONS_SMART_APPEAL)
+void ContestEffect_StartleMonsSmartAppeal(void)
+{
+    JamByMoveCategory(3);
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 48);
+}
+#elif defined(CONTEST_EFFECT_STARTLE_MONS_TOUGH_APPEAL)
+void ContestEffect_StartleMonsToughAppeal(void)
+{
+    JamByMoveCategory(4);
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 48);
+}
 #endif
