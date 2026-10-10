@@ -575,4 +575,17 @@ LoadPalette(sContestAppealMoveScratch+src,(u16)((gContestantTurnOrder[i]+5)<<4),
 src+=32;i++;
 }
 }
+
+#elif defined(CONTEST_TASK_TRY_SHOW_MOVE_SELECT_SCREEN)
+/* Contest move-selection callback, keeping the JP AGBCC register lifetimes. */
+struct ContestMainKeys { u8 pad[46]; u16 key; };
+extern struct ContestMainKeys gMain;
+extern void PlaySE(u16);
+extern u8 Contest_IsMonsTurnDisabled(u8);
+extern void Task_ShowMoveSelectScreen(u8);
+extern void Task_SelectedMove(u8);
+void Task_TryShowMoveSelectScreen(u8 taskId)
+{
+int id=taskId;u8 copy=id;u16 key=gMain.key;if((key&1)||key==2){PlaySE(5);if(!Contest_IsMonsTurnDisabled(gContestPlayerMonIndex)){SetBottomSliderHeartsInvisibility(1);gTasks[id].func=Task_ShowMoveSelectScreen;}else{gTasks[copy].func=Task_SelectedMove;}}
+}
 #endif
