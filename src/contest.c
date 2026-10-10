@@ -140,6 +140,12 @@ extern void UpdatePaletteFade(void);
 extern void CopyBgTilemapBufferToVram(u8);
 extern u8 CreateTask(ContestTaskCallback, u8);
 extern void Task_LinkContest_CommunicateFinalStandings(u8);
+extern u16 GetChosenMove(u8);
+extern void GetAllChosenMoves(void);
+extern void Task_LinkContest_CommunicateMoveSelections(u8);
+extern void Task_EndCommunicateMoveSelections(u8);
+extern void Task_CommunicateFinalStandings(u8);
+
 extern void Task_EndCommunicateFinalStandings(u8);
 extern void ContestPrintLinkStandby(void);
 extern void SetBottomSliderHeartsInvisibility(u8);
@@ -508,5 +514,25 @@ if((s16)next<=0) {
 GetMultiplayerId();DestroyTask(taskId);
 tasks[gContestResources->linkState->currentTask].func=Task_WaitToRaiseCurtainAtStart;
 gRngValue=sTaskWork8;}
+}
+
+#elif defined(CONTEST_TASK_TRY_COMMUNICATE_FINAL_STANDINGS)
+void Task_TryCommunicateFinalStandings(u8 taskId)
+{
+struct ContestTaskLayout *t; s16 prev;
+struct ContestTaskLayout *array=gTasks;t=array+taskId;
+prev=(s16)(t->data[0]++);
+if(prev>49){t->data[0]=0;if(gLinkContestFlags&1)t->func=Task_CommunicateFinalStandings;else{BeginNormalPaletteFade(0xffffffff,0,0,16,0);t->func=Task_ContestReturnToField;}}
+}
+
+#elif defined(CONTEST_TASK_SELECTED_MOVE)
+void Task_SelectedMove(u8 taskId)
+{
+u8 newTask;
+if(gLinkContestFlags&1){
+u16 move=GetChosenMove(gContestPlayerMonIndex);((u16 *)((u8 *)gContestResources->status+((u32)gContestPlayerMonIndex*28)+6))[0]=move;
+newTask=CreateTask(Task_LinkContest_CommunicateMoveSelections,0);SetTaskFuncWithFollowupFunc(newTask,Task_LinkContest_CommunicateMoveSelections,Task_EndCommunicateMoveSelections);
+gTasks[taskId].func=TaskDummy1;ContestPrintLinkStandby();SetBottomSliderHeartsInvisibility(0);
+}else{GetAllChosenMoves();gTasks[taskId].func=Task_HideMoveSelectScreen;}
 }
 #endif

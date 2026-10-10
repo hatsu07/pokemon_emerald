@@ -287,4 +287,12 @@ else if(level==3){amount=50;SetContestantEffectStringID(gContestResources->runti
 else{amount=60;SetContestantEffectStringID(gContestResources->runtime->currentContestant,30);}
 gContestResources->status[gContestResources->runtime->currentContestant].jam=amount;
 }
+
+#elif defined(CONTEST_EFFECT_QUALITY_DEPENDS_ON_TIMING)
+void ContestEffect_QualityDependsOnTiming(void)
+{
+u8 n=(u8)(Random()%10);u16 amount;
+if(n<=2){amount=10;SetContestantEffectStringID(gContestResources->runtime->currentContestant,26);}else if(n<=5){amount=20;SetContestantEffectStringID(gContestResources->runtime->currentContestant,27);}else if(n<=7){amount=40;SetContestantEffectStringID(gContestResources->runtime->currentContestant,28);}else if(n<=8){amount=60;SetContestantEffectStringID(gContestResources->runtime->currentContestant,29);}else{amount=80;SetContestantEffectStringID(gContestResources->runtime->currentContestant,30);}
+gContestResources->status[gContestResources->runtime->currentContestant].jam=amount;
+}
 #endif
