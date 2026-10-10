@@ -5,6 +5,31 @@ typedef unsigned short u16;
 extern void PrintContestantMonNameWithColor(u8 index, u8 color);
 extern void PrintContestantTrainerNameWithColor(u8 index, u8 color);
 
+#if defined(CONTEST_TASK_END_APPEALS)
+extern u16 gBattle_BG0_Y;
+extern u16 gBattle_BG2_Y;
+extern u16 gContestMonAppealPointTotals[];
+extern const u8 gText_Contest_AppealTimeEnded[];
+extern u8 gStringVar4[];
+extern void CalculateFinalScores(void);
+extern void CalculateContestLiveUpdateData(void);
+extern void SetConestLiveUpdateTVData(void);
+extern void ContestDebugPrintBitStrings(void);
+extern void BravoTrainerPokemonProfile_BeforeInterview1(u16);
+extern void ContestClearGeneralTextWindow(void);
+extern void StringExpandPlaceholders(u8 *, const u8 *);
+extern void Contest_StartTextPrinter(const u8 *,u8);
+extern void Task_WaitForOutOfTimeMsg(u8);
+#endif
+#if defined(CONTEST_TASK_FINISH_ROUND_OF_APPEALS)
+extern u8 IsPlayerLinkLeader(void);
+extern void RankContestants(void);
+extern void SetAttentionLevels(void);
+extern void Task_LinkContest_CommunicateAppealsState(u8);
+extern void Task_EndWaitForLink(u8);
+extern void Task_ReadyUpdateHeartSliders(u8);
+#endif
+
 /* Task data layout: 40 bytes, callback at 0 and data[0] at 8. */
 typedef void (*ContestTaskCallback)(u8);
 struct ContestTaskLayout {
@@ -786,5 +811,38 @@ right=gContestMons[contestant].cool;
 break;
 }
 return (u16)(current+(s16)((left+right+gContestMons[contestant].sheen)/2));
+}
+
+#elif defined(CONTEST_TASK_FINISH_ROUND_OF_APPEALS)
+/* JP contest appeal task; ROM-exact AGBCC codegen. */
+void Task_FinishRoundOfAppeals(u8 taskId)
+{
+switch((s16)gTasks[taskId].data[0]){case 0:if((gLinkContestFlags&1)){((u8 *)gContestResources->linkState)[7]|=4;
+if(IsPlayerLinkLeader()){RankContestants();SetAttentionLevels();}
+SetTaskFuncWithFollowupFunc(CreateTask(Task_LinkContest_CommunicateAppealsState,0),Task_LinkContest_CommunicateAppealsState,Task_EndWaitForLink);
+ContestPrintLinkStandby();
+gTasks[taskId].data[0]=1;}else{RankContestants();SetAttentionLevels();
+gTasks[taskId].data[0]=2;}
+break;case 1:if(!(((u8 *)gContestResources->linkState)[7]&4)){gTasks[taskId].data[0]=2;}
+break;case 2:gTasks[taskId].data[0]=0;gTasks[taskId].func=Task_ReadyUpdateHeartSliders;
+break;default:break;}
+
+}
+
+#elif defined(CONTEST_TASK_END_APPEALS)
+/* JP contest appeal task; ROM-exact AGBCC codegen. */
+void Task_EndAppeals(u8 taskId)
+{
+int i;
+gBattle_BG0_Y=0;gBattle_BG2_Y=0;
+for(i=0;i<4;i++){
+gContestMonAppealPointTotals[i]=*(u16 *)(((u8 *)gContestResources->status+(u32)i*28)+4);
+}
+CalculateFinalScores();ContestClearGeneralTextWindow();
+if((gLinkContestFlags&1)==0){BravoTrainerPokemonProfile_BeforeInterview1(*(u16 *)((u8 *)gContestResources->status+(u32)gContestPlayerMonIndex*28+8));
+}else{CalculateContestLiveUpdateData();SetConestLiveUpdateTVData();ContestDebugPrintBitStrings();
+}
+sTaskWork8=gRngValue;StringExpandPlaceholders(gStringVar4,gText_Contest_AppealTimeEnded);Contest_StartTextPrinter(gStringVar4,1);
+gTasks[taskId].data[2]=0;gTasks[taskId].func=Task_WaitForOutOfTimeMsg;
 }
 #endif
