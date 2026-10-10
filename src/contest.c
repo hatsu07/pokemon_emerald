@@ -717,4 +717,29 @@ gBattleAnimBgTileBuffer=((struct ContestAllocResourcePtrSlots *)gContestResource
 gBattleAnimBgTilemapBuffer=((struct ContestAllocResourcePtrSlots *)gContestResources)->p[10];
 
 }
+
+#elif defined(CONTEST_TASK_HIDE_MOVE_SELECT_SCREEN)
+/* Hide move-selection windows and reproduce the original DMA3 ordering. */
+extern u16 gBattle_BG0_Y, gBattle_BG2_Y;
+extern void ContestClearGeneralTextWindow(void);
+extern void PutWindowTilemap(u8);
+extern void CopyWindowToVram(u8, u8);
+extern void Contest_SetBgCopyFlags(u8);
+extern u8 gPlttBufferFaded[];
+extern u8 sContestTilemapBufferB[];
+extern void Task_HideApplauseMeterForAppealStart(u8);
+void Task_HideMoveSelectScreen(u8 taskId)
+{
+int i; u32 pos; u32 length; u32 src; u32 dst; volatile u32 *dma3;
+struct DmaRegs {volatile u32 src,dst,cnt;}; struct DmaRegs *regs;
+ContestClearGeneralTextWindow();gBattle_BG0_Y=0;gBattle_BG2_Y=0;SetBottomSliderHeartsInvisibility(0);
+for(i=0;i<4;i++){u8 win=(u8)(i+9);FillWindowPixelBuffer(win,0);PutWindowTilemap(win);CopyWindowToVram(win,2);}
+Contest_SetBgCopyFlags(0);
+src=(u32)gPlttBufferFaded;dst=(u32)sContestTilemapBufferB;length=0x80u<<3;
+dma3=(volatile u32 *)0x040000D4;
+dma3[0]=src;dma3[1]=dst;dma3[2]=((u32)0x84<<24)|(length>>2);(void)dma3[2];
+LoadPalette((u8 *)sContestTilemapBufferB-0x400,0,0x400);
+gTasks[taskId].data[0]=0;gTasks[taskId].data[1]=0;gTasks[taskId].func=Task_HideApplauseMeterForAppealStart;
+
+}
 #endif
