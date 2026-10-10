@@ -1,5 +1,7 @@
 # Match each contest function with its original code position.
 # NO_APPEND prevents linking the individual C slices twice.
+add_agbcc_module(ARE_MOVES_CONTEST_COMBO are_moves_contest_combo NO_APPEND
+    SOURCE contest_effect DEFINES ARE_MOVES_CONTEST_COMBO)
 add_agbcc_module(CONTEST_EFFECT_HIGHLY_APPEALING contest_effect_highly_appealing NO_APPEND
     SOURCE contest_effect DEFINES CONTEST_EFFECT_HIGHLY_APPEALING)
 add_agbcc_module(CONTEST_EFFECT_USER_MORE_EASILY_STARTLED contest_effect_user_more_easily_startled NO_APPEND
@@ -192,6 +194,7 @@ add_custom_command(
         --source "${CMAKE_SOURCE_DIR}/asm/contest_effect.s"
         --output "${ASM_BUILD_DIR}/contest_effect.o"
         --as "${AS}" --ld "${LD}"
+        --c-slice "${ARE_MOVES_CONTEST_COMBO_C_OBJECT}"
         --c-slice "${CONTEST_EFFECT_HIGHLY_APPEALING_C_OBJECT}"
         --c-slice "${CONTEST_EFFECT_USER_MORE_EASILY_STARTLED_C_OBJECT}"
         --c-slice "${CONTEST_EFFECT_GREAT_APPEAL_NO_MORE_MOVES_C_OBJECT}"
@@ -225,6 +228,7 @@ add_custom_command(
     DEPENDS
         "${CMAKE_SOURCE_DIR}/asm/contest_effect.s"
         "${CONTEST_PARTIAL_LINK_DRIVER}"
+        "${ARE_MOVES_CONTEST_COMBO_C_OBJECT}"
         "${CONTEST_EFFECT_HIGHLY_APPEALING_C_OBJECT}"
         "${CONTEST_EFFECT_USER_MORE_EASILY_STARTLED_C_OBJECT}"
         "${CONTEST_EFFECT_GREAT_APPEAL_NO_MORE_MOVES_C_OBJECT}"

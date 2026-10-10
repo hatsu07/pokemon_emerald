@@ -1,3 +1,53 @@
+#if defined(ARE_MOVES_CONTEST_COMBO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+struct ContestStatusProbe {
+    u8 pad0[2]; u16 jam; u8 pad4[2]; u16 move; u8 pad8[3];
+    u8 stateFlagB; u8 stateFlagC; s8 condition;
+    u8 jamReceived; u8 jamReduction; u8 stateFlag10;
+    u8 stateFlag11; u8 avoidStartleOnce; u8 pad13[9];
+};
+struct ContestRuntimeProbe {
+    u8 pad0[4]; u16 jamForPrev; u8 pad6[7]; u8 nervous[4];
+    u8 currentContestant;
+};
+struct ContestResourcesProbe {
+    void *unknown0;
+    struct ContestStatusProbe *status;
+    struct ContestRuntimeProbe *runtime;
+    void *unknownC;
+    void *audience;
+};
+struct ContestMoveProbe { u8 effect; u8 category; u8 comboStarter; u8 comboMoves[4]; u8 pad7; };
+struct ContestEffectProbe { u8 pad0; u8 appeal; u8 pad2[2]; };
+extern struct ContestResourcesProbe *gContestResources;
+extern struct ContestMoveProbe gContestMoves[];
+extern struct ContestEffectProbe gContestEffects[];
+extern u8 gContestantTurnOrder[];
+extern u8 gComboStarterLookupTable[];
+extern u16 Random(void);
+extern void ContestEffect_StartleFrontMon(void);
+extern void SetContestantEffectStringID(u8 contestant, u8 stringId);
+extern int __modsi3(int,int);
+
+u8 AreMovesContestCombo(u16 move1, u16 move2)
+{
+u8 starter=gContestMoves[move1].comboStarter;u8 follow[4];
+u8 last;
+u8 *dst;
+follow[0]=gContestMoves[move2].comboMoves[0];
+follow[1]=gContestMoves[move2].comboMoves[1];
+follow[2]=gContestMoves[move2].comboMoves[2];
+dst=follow;
+__asm__ __volatile__("" : : "r"(dst));
+last=gContestMoves[move2].comboMoves[3];dst[3]=last;
+if(starter && (starter==follow[0] || starter==follow[1] || starter==follow[2] || starter==last))return gComboStarterLookupTable[starter];return 0;
+}
+
+#else
 #if defined(CAN_UNNERVE_CONTESTANT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -414,6 +464,7 @@ u8 n=(u8)(Random()%10);u16 amount;
 if(n<=2){amount=10;SetContestantEffectStringID(gContestResources->runtime->currentContestant,26);}else if(n<=5){amount=20;SetContestantEffectStringID(gContestResources->runtime->currentContestant,27);}else if(n<=7){amount=40;SetContestantEffectStringID(gContestResources->runtime->currentContestant,28);}else if(n<=8){amount=60;SetContestantEffectStringID(gContestResources->runtime->currentContestant,29);}else{amount=80;SetContestantEffectStringID(gContestResources->runtime->currentContestant,30);}
 gContestResources->status[gContestResources->runtime->currentContestant].jam=amount;
 }
+#endif
 #endif
 #endif
 #endif
