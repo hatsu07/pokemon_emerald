@@ -1,3 +1,72 @@
+#if defined(CONTEST_EFFECT_BETTER_IF_FIRST) || defined(CONTEST_EFFECT_BETTER_IF_LAST)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+struct ContestStatusProbe {
+    u8 pad0[2]; u16 jam; u8 pad4[2]; u16 move; u8 pad8[3];
+    u8 stateFlagB; u8 stateFlagC; s8 condition;
+    u8 jamReceived; u8 jamReduction; u8 stateFlag10;
+    u8 stateFlag11; u8 avoidStartleOnce; u8 pad13[9];
+};
+struct ContestRuntimeProbe {
+    u8 pad0[4]; u16 jamForPrev; u8 pad6[7]; u8 nervous[4];
+    u8 currentContestant;
+};
+struct ContestResourcesProbe {
+    void *unknown0;
+    struct ContestStatusProbe *status;
+    struct ContestRuntimeProbe *runtime;
+    void *unknownC;
+    void *audience;
+};
+struct ContestMoveProbe { u8 effect; u8 category; u8 comboStarter; u8 comboMoves[4]; u8 pad7; };
+struct ContestEffectProbe { u8 pad0; u8 appeal; u8 pad2[2]; };
+extern struct ContestResourcesProbe *gContestResources;
+extern struct ContestMoveProbe gContestMoves[];
+extern struct ContestEffectProbe gContestEffects[];
+extern u8 gContestantTurnOrder[];
+extern u8 gComboStarterLookupTable[];
+extern u16 Random(void);
+extern void ContestEffect_StartleFrontMon(void);
+extern void SetContestantEffectStringID(u8 contestant, u8 stringId);
+extern int __modsi3(int,int);
+
+#if defined(CONTEST_EFFECT_BETTER_IF_FIRST)
+void ContestEffect_BetterIfFirst(void)
+{
+u8 *order=gContestantTurnOrder;
+struct ContestResourcesProbe *r=gContestResources;
+u8 i=r->runtime->currentContestant;
+if(order[i]==0){
+struct ContestStatusProbe *st;u16 move;u8 effect;u32 offset;u8 *raw;
+raw=(u8*)r->status;
+offset=((u32)i<<3)-i;offset<<=2;
+st=(struct ContestStatusProbe*)(offset+(u32)raw);
+move=st->move;st->jam+=gContestEffects[gContestMoves[move].effect].appeal*2;
+SetContestantEffectStringID(r->runtime->currentContestant,15);
+}
+}
+
+#else
+void ContestEffect_BetterIfLast(void)
+{
+u8 *order=gContestantTurnOrder;
+struct ContestResourcesProbe *r=gContestResources;
+u8 i=r->runtime->currentContestant;
+if(order[i]==3){
+struct ContestStatusProbe *st;u16 move;u8 effect;u32 offset;u8 *raw;
+raw=(u8*)r->status;
+offset=((u32)i<<3)-i;offset<<=2;
+st=(struct ContestStatusProbe*)(offset+(u32)raw);
+move=st->move;st->jam+=gContestEffects[gContestMoves[move].effect].appeal*2;
+SetContestantEffectStringID(r->runtime->currentContestant,16);
+}
+}
+
+#endif
+#else
 /* Contest effect functions; built individually at their original ROM positions. */
 
 typedef unsigned char u8;
@@ -295,4 +364,5 @@ u8 n=(u8)(Random()%10);u16 amount;
 if(n<=2){amount=10;SetContestantEffectStringID(gContestResources->runtime->currentContestant,26);}else if(n<=5){amount=20;SetContestantEffectStringID(gContestResources->runtime->currentContestant,27);}else if(n<=7){amount=40;SetContestantEffectStringID(gContestResources->runtime->currentContestant,28);}else if(n<=8){amount=60;SetContestantEffectStringID(gContestResources->runtime->currentContestant,29);}else{amount=80;SetContestantEffectStringID(gContestResources->runtime->currentContestant,30);}
 gContestResources->status[gContestResources->runtime->currentContestant].jam=amount;
 }
+#endif
 #endif

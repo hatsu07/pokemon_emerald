@@ -73,7 +73,9 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_1, "ax", %progbits
+
 
 
 
@@ -97,6 +99,7 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_3, "ax", %progbits
 
 
@@ -106,7 +109,9 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_4, "ax", %progbits
+
 
 
 
@@ -131,6 +136,7 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_6, "ax", %progbits
 
 
@@ -145,7 +151,9 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_7, "ax", %progbits
+
 
 
 
@@ -288,6 +296,7 @@ _080E4EA2:
 	.align 2, 0
 _080E4EB8: .4byte gContestResources
 	thumb_func_end ContestEffect_StartlePrevMons
+
 
 
 
@@ -591,6 +600,7 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_10, "ax", %progbits
 
 
@@ -601,7 +611,9 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_11, "ax", %progbits
+
 
 
 
@@ -628,7 +640,9 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_13, "ax", %progbits
+
 
 
 
@@ -654,7 +668,9 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_15, "ax", %progbits
+
 
 
 
@@ -1160,95 +1176,11 @@ _080E55D4:
 _080E55DC: .4byte gContestResources
 	thumb_func_end ContestEffect_BadlyStartlesMonsInGoodCondition
 
-	thumb_func_start ContestEffect_BetterIfFirst
-ContestEffect_BetterIfFirst:
-	push {r4, lr}
-	ldr r1, _080E5628
-	ldr r0, _080E562C
-	ldr r4, [r0]
-	ldr r0, [r4, #8]
-	ldrb r2, [r0, #0x11]
-	adds r1, r2, r1
-	ldrb r0, [r1]
-	cmp r0, #0
-	bne _080E5622
-	ldr r0, [r4, #4]
-	lsls r1, r2, #3
-	subs r1, r1, r2
-	lsls r1, r1, #2
-	adds r1, r1, r0
-	ldrh r0, [r1, #6]
-	ldr r3, _080E5630
-	ldr r2, _080E5634
-	lsls r0, r0, #3
-	adds r0, r0, r2
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r3
-	ldrb r0, [r0, #1]
-	lsls r0, r0, #1
-	ldrh r2, [r1, #2]
-	adds r0, r0, r2
-	strh r0, [r1, #2]
-	ldr r0, [r4, #8]
-	ldrb r0, [r0, #0x11]
-	movs r1, #0xf
-	bl SetContestantEffectStringID
-_080E5622:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E5628: .4byte gContestantTurnOrder
-_080E562C: .4byte gContestResources
-_080E5630: .4byte gContestEffects
-_080E5634: .4byte gContestMoves
-	thumb_func_end ContestEffect_BetterIfFirst
 
-	thumb_func_start ContestEffect_BetterIfLast
-ContestEffect_BetterIfLast:
-	push {r4, lr}
-	ldr r1, _080E5680
-	ldr r0, _080E5684
-	ldr r4, [r0]
-	ldr r0, [r4, #8]
-	ldrb r2, [r0, #0x11]
-	adds r1, r2, r1
-	ldrb r0, [r1]
-	cmp r0, #3
-	bne _080E567A
-	ldr r0, [r4, #4]
-	lsls r1, r2, #3
-	subs r1, r1, r2
-	lsls r1, r1, #2
-	adds r1, r1, r0
-	ldrh r0, [r1, #6]
-	ldr r3, _080E5688
-	ldr r2, _080E568C
-	lsls r0, r0, #3
-	adds r0, r0, r2
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r3
-	ldrb r0, [r0, #1]
-	lsls r0, r0, #1
-	ldrh r2, [r1, #2]
-	adds r0, r0, r2
-	strh r0, [r1, #2]
-	ldr r0, [r4, #8]
-	ldrb r0, [r0, #0x11]
-	movs r1, #0x10
-	bl SetContestantEffectStringID
-_080E567A:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E5680: .4byte gContestantTurnOrder
-_080E5684: .4byte gContestResources
-_080E5688: .4byte gContestEffects
-_080E568C: .4byte gContestMoves
-	thumb_func_end ContestEffect_BetterIfLast
+	.section .text.contest_c_contest_effect_17, "ax", %progbits
+
+
+	.section .text.contest_c_contest_effect_18, "ax", %progbits
 
 	thumb_func_start ContestEffect_AppealAsGoodAsPrevOnes
 ContestEffect_AppealAsGoodAsPrevOnes:
@@ -1417,10 +1349,12 @@ _080E57BA:
 
 
 
-	.section .text.contest_c_contest_effect_17, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_19, "ax", %progbits
 
 
-	.section .text.contest_c_contest_effect_18, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_20, "ax", %progbits
 
 	thumb_func_start ContestEffect_BetterIfSameType
 ContestEffect_BetterIfSameType:
@@ -1708,14 +1642,16 @@ _080E5B0A:
 
 
 
-	.section .text.contest_c_contest_effect_19, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_21, "ax", %progbits
 
 
 
 
 
 
-	.section .text.contest_c_contest_effect_20, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_22, "ax", %progbits
 
 	thumb_func_start ContestEffect_NextAppealEarlier
 ContestEffect_NextAppealEarlier:
@@ -2071,7 +2007,8 @@ _080E5E34:
 
 
 
-	.section .text.contest_c_contest_effect_21, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_23, "ax", %progbits
 
 	thumb_func_start ContestEffect_ScrambleNextTurnOrder
 ContestEffect_ScrambleNextTurnOrder:
@@ -2225,7 +2162,8 @@ _080E5F50: .4byte gContestResources
 
 
 
-	.section .text.contest_c_contest_effect_22, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_24, "ax", %progbits
 
 	thumb_func_start ContestEffect_BadlyStartleMonsWithGoodAppeals
 ContestEffect_BadlyStartleMonsWithGoodAppeals:
@@ -2319,7 +2257,8 @@ _080E6040: .4byte gContestResources
 
 
 
-	.section .text.contest_c_contest_effect_23, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_25, "ax", %progbits
 
 
 
@@ -2327,7 +2266,8 @@ _080E6040: .4byte gContestResources
 
 
 
-	.section .text.contest_c_contest_effect_24, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_26, "ax", %progbits
 
 	thumb_func_start JamByMoveCategory
 JamByMoveCategory:
@@ -2622,22 +2562,25 @@ _080E630A:
 
 
 
-	.section .text.contest_c_contest_effect_25, "ax", %progbits
-
-
-
-
-
-
-	.section .text.contest_c_contest_effect_26, "ax", %progbits
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_effect_27, "ax", %progbits
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_effect_28, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_effect_29, "ax", %progbits
 
