@@ -3,14 +3,12 @@
 .text
 .syntax unified
 
-	thumb_func_start TaskDummy1
-TaskDummy1:
-	bx lr
-	.align 2, 0
-	thumb_func_end TaskDummy1
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_1, "ax", %progbits
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_2, "ax", %progbits
 
 	thumb_func_start SetupContestGpuRegs
 SetupContestGpuRegs:
@@ -6008,7 +6006,8 @@ _080DA060: .4byte CB2_ReturnToField
 	thumb_func_end Task_ContestReturnToField
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_2, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_3, "ax", %progbits
 
 	thumb_func_start TryPutPlayerLast
 TryPutPlayerLast:
@@ -6811,20 +6810,8 @@ _080DA684: .4byte gDisplayedStringBattle
 _080DA688: .4byte gText_HighlightTransparentColorTemplate
 	thumb_func_end Contest_CopyStringWithColor
 
-	thumb_func_start PrintContestantMonName
-PrintContestantMonName:
-	push {lr}
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r0, r1, #0x18
-	movs r2, #0xa0
-	lsls r2, r2, #0x14
-	adds r1, r1, r2
-	lsrs r1, r1, #0x18
-	bl PrintContestantMonNameWithColor
-	pop {r0}
-	bx r0
-	thumb_func_end PrintContestantMonName
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_4, "ax", %progbits
 
 	thumb_func_start PrintContestantMonNameWithColor
 PrintContestantMonNameWithColor:
@@ -6864,20 +6851,8 @@ _080DA6F0: .4byte gContestantTurnOrder
 _080DA6F4: .4byte gDisplayedStringBattle
 	thumb_func_end PrintContestantMonNameWithColor
 
-	thumb_func_start PrintContestantTrainerName
-PrintContestantTrainerName:
-	push {lr}
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r0, r1, #0x18
-	movs r2, #0xa0
-	lsls r2, r2, #0x14
-	adds r1, r1, r2
-	lsrs r1, r1, #0x18
-	bl PrintContestantTrainerNameWithColor
-	pop {r0}
-	bx r0
-	thumb_func_end PrintContestantTrainerName
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_5, "ax", %progbits
 
 	thumb_func_start PrintContestantTrainerNameWithColor
 PrintContestantTrainerNameWithColor:
@@ -7255,21 +7230,8 @@ _080DAA04: .4byte gAffineAnims_BattleSpriteOpponentSide
 _080DAA08: .4byte gSprites
 	thumb_func_end CreateContestantSprite
 
-	thumb_func_start IsSpeciesNotUnown
-IsSpeciesNotUnown:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #0xc9
-	beq _080DAA1A
-	movs r0, #1
-	b _080DAA1C
-_080DAA1A:
-	movs r0, #0
-_080DAA1C:
-	pop {r1}
-	bx r1
-	thumb_func_end IsSpeciesNotUnown
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_6, "ax", %progbits
 
 	thumb_func_start SwapMoveDescAndContestTilemaps
 SwapMoveDescAndContestTilemaps:

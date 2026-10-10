@@ -1,4 +1,30 @@
 /* Contest effect functions; built individually at their original ROM positions. */
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+/* Layout offsets were verified against the Japanese contest ASM. */
+struct ContestStatusLayout {
+    u8 pad0[2];
+    u16 jam;
+    u8 pad4[10];
+    u8 jamReceived;
+    u8 jamReduction;
+    u8 pad10[2];
+    u8 avoidStartleOnce;
+    u8 pad13[9];
+};
+struct ContestRuntimeLayout {
+    u8 pad0[17];
+    u8 currentContestant;
+};
+struct ContestResourcesLayout {
+    void *unknown0;
+    struct ContestStatusLayout *status;
+    struct ContestRuntimeLayout *runtime;
+};
+extern struct ContestResourcesLayout *gContestResources;
+extern void SetContestantEffectStringID(u8 contestant, u8 stringId);
+extern void JamByMoveCategory(u8 category);
 #if defined(CONTEST_EFFECT_HIGHLY_APPEALING)
 /* No additional effect for the highly appealing contest move. */
 void ContestEffect_HighlyAppealing(void)
@@ -8,5 +34,32 @@ void ContestEffect_HighlyAppealing(void)
 /* This contest effect intentionally performs no additional action. */
 void ContestEffect_MakeScramblingTurnOrderEasier(void)
 {
+}
+
+#elif defined(CONTEST_EFFECT_JAM_CONTESTANT)
+void JamContestant(u8 contestant, u8 amount)
+{
+    gContestResources->status[contestant].jam -= amount;
+    gContestResources->status[contestant].jamReceived += amount;
+}
+#elif defined(CONTEST_EFFECT_AVOID_STARTLE_ONCE)
+void ContestEffect_AvoidStartleOnce(void)
+{
+    u8 contestant = gContestResources->runtime->currentContestant;
+    gContestResources->status[contestant].avoidStartleOnce = 1;
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 2);
+}
+#elif defined(CONTEST_EFFECT_AVOID_STARTLE_SLIGHTLY)
+void ContestEffect_AvoidStartleSlightly(void)
+{
+    u8 contestant = gContestResources->runtime->currentContestant;
+    gContestResources->status[contestant].jamReduction = 20;
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 4);
+}
+#elif defined(CONTEST_EFFECT_STARTLE_MONS_COOL_APPEAL)
+void ContestEffect_StartleMonsCoolAppeal(void)
+{
+    JamByMoveCategory(0);
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 48);
 }
 #endif

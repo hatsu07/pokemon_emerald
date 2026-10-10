@@ -61,6 +61,7 @@ _080E4C4E:
 	thumb_func_end AreMovesContestCombo
 
 
+
 	.section .text.contest_c_contest_effect_1, "ax", %progbits
 
 	thumb_func_start ContestEffect_UserMoreEasilyStartled
@@ -163,30 +164,8 @@ ContestEffect_RepetitionNotBoring:
 _080E4D0C: .4byte gContestResources
 	thumb_func_end ContestEffect_RepetitionNotBoring
 
-	thumb_func_start ContestEffect_AvoidStartleOnce
-ContestEffect_AvoidStartleOnce:
-	push {lr}
-	ldr r3, _080E4D38
-	ldr r1, [r3]
-	ldr r0, [r1, #8]
-	ldrb r2, [r0, #0x11]
-	ldr r1, [r1, #4]
-	lsls r0, r2, #3
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	movs r1, #1
-	strb r1, [r0, #0x12]
-	ldr r0, [r3]
-	ldr r0, [r0, #8]
-	ldrb r0, [r0, #0x11]
-	movs r1, #2
-	bl SetContestantEffectStringID
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E4D38: .4byte gContestResources
-	thumb_func_end ContestEffect_AvoidStartleOnce
+
+	.section .text.contest_c_contest_effect_2, "ax", %progbits
 
 	thumb_func_start ContestEffect_AvoidStartle
 ContestEffect_AvoidStartle:
@@ -215,30 +194,8 @@ ContestEffect_AvoidStartle:
 _080E4D68: .4byte gContestResources
 	thumb_func_end ContestEffect_AvoidStartle
 
-	thumb_func_start ContestEffect_AvoidStartleSlightly
-ContestEffect_AvoidStartleSlightly:
-	push {lr}
-	ldr r3, _080E4D94
-	ldr r1, [r3]
-	ldr r0, [r1, #8]
-	ldrb r2, [r0, #0x11]
-	ldr r1, [r1, #4]
-	lsls r0, r2, #3
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	movs r1, #0x14
-	strb r1, [r0, #0xf]
-	ldr r0, [r3]
-	ldr r0, [r0, #8]
-	ldrb r0, [r0, #0x11]
-	movs r1, #4
-	bl SetContestantEffectStringID
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E4D94: .4byte gContestResources
-	thumb_func_end ContestEffect_AvoidStartleSlightly
+
+	.section .text.contest_c_contest_effect_3, "ax", %progbits
 
 	thumb_func_start ContestEffect_UserLessEasilyStartled
 ContestEffect_UserLessEasilyStartled:
@@ -775,22 +732,8 @@ _080E5184: .4byte gContestResources
 _080E5188: .4byte gContestMoves
 	thumb_func_end ContestEffect_StartleMonsSameTypeAppeal
 
-	thumb_func_start ContestEffect_StartleMonsCoolAppeal
-ContestEffect_StartleMonsCoolAppeal:
-	push {lr}
-	movs r0, #0
-	bl JamByMoveCategory
-	ldr r0, _080E51A8
-	ldr r0, [r0]
-	ldr r0, [r0, #8]
-	ldrb r0, [r0, #0x11]
-	movs r1, #0x30
-	bl SetContestantEffectStringID
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E51A8: .4byte gContestResources
-	thumb_func_end ContestEffect_StartleMonsCoolAppeal
+
+	.section .text.contest_c_contest_effect_4, "ax", %progbits
 
 	thumb_func_start ContestEffect_StartleMonsBeautyAppeal
 ContestEffect_StartleMonsBeautyAppeal:
@@ -2486,7 +2429,8 @@ _080E5E34:
 	thumb_func_end ContestEffect_NextAppealLater
 
 
-	.section .text.contest_c_contest_effect_2, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_5, "ax", %progbits
 
 	thumb_func_start ContestEffect_ScrambleNextTurnOrder
 ContestEffect_ScrambleNextTurnOrder:
@@ -3149,34 +3093,8 @@ _080E630A:
 	.align 2, 0
 	thumb_func_end WasAtLeastOneOpponentJammed
 
-	thumb_func_start JamContestant
-JamContestant:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r2, _080E6348
-	ldr r4, [r2]
-	ldr r3, [r4, #4]
-	lsls r2, r0, #3
-	subs r2, r2, r0
-	lsls r2, r2, #2
-	adds r3, r2, r3
-	ldrh r0, [r3, #2]
-	subs r0, r0, r1
-	strh r0, [r3, #2]
-	ldr r0, [r4, #4]
-	adds r2, r2, r0
-	ldrb r0, [r2, #0xe]
-	adds r1, r1, r0
-	strb r1, [r2, #0xe]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E6348: .4byte gContestResources
-	thumb_func_end JamContestant
+
+	.section .text.contest_c_contest_effect_6, "ax", %progbits
 
 	thumb_func_start RoundTowardsZero
 RoundTowardsZero:
