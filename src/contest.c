@@ -1,3 +1,142 @@
+#if defined(CONTEST_CREATE_JUDGE_SPEECH_BUBBLE_SPRITE)
+typedef unsigned char u8; typedef signed char s8;
+typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32;
+typedef void (*ContestTaskCallback)(u8);
+struct ContestTaskProbe { ContestTaskCallback func; u8 pad4[4]; u16 data[16]; };
+extern struct ContestTaskProbe gTasks[];
+struct ContestLinkStateProbe { u8 pad0[8]; u8 currentTask; };
+struct ContestResourcesProbe { struct ContestLinkStateProbe *linkState; void *status; void *runtime; u8 padC[0x18]; void *tilemaps[4]; };
+extern struct ContestResourcesProbe *gContestResources;
+extern u8 gContestantTurnOrder[]; extern u8 gContestMons[];
+extern u8 gDisplayedStringBattle[];
+extern u8 gPaletteFade[];
+extern u8 gLinkContestFlags; extern u8 gTextFlags;
+extern u16 gBattle_BG1_X; extern u16 gBattle_BG1_Y;
+extern u8 sContestBgTemplates[]; extern u8 sContestWindowTemplates[];
+extern u8 sContestBgCopyFlags;
+extern u8 sContestTextPal[]; extern u16 gPlttBufferUnfaded[];
+extern u8 sSpriteSheet_JudgeSymbols[];
+extern u8 sSpritePalette_JudgeSymbols[];
+extern u8 sSpriteTemplate_JudgeSpeechBubble[];
+extern u8 sSpriteSheet_Judge[]; extern u8 gContest2Pal[];
+extern u8 sSpriteTemplate_Judge[];
+extern void gPriorityABattleAnimSpriteCallbackDummy(void *);
+extern u8 gSprites[];
+extern u8 gText_Slash[];
+extern u32 gRngValue, sTaskWork8;
+extern void Task_WaitHideApplauseMeterForAppealStart(u8);
+extern void Task_DropCurtainAtAppealsEnd(u8);
+extern void Task_EndCommunicateFinalStandings(u8);
+extern void Task_WaitToRaiseCurtainAtStart(u8);
+extern void FieldCB_ContestReturnToField(void);
+extern void TaskDummy1(u8);
+extern void Task_LinkContest_CommunicateFinalStandings(u8);
+extern void TryMoveApplauseMeterOffscreen(void);
+extern void AnimateSliderHearts(u8);
+extern void ResetBgsAndClearDma3BusyFlags(u8);
+extern void InitBgsFromTemplates(u8, const void *, u8);
+extern void SetBgAttribute(u8,u8,u8);
+extern void SetBgTilemapBuffer(u8, void *);
+extern void AnimateSprites(void); extern void RunTasks(void);
+extern void BuildOamBuffer(void); extern void UpdatePaletteFade(void);
+extern void CopyBgTilemapBufferToVram(u8);
+extern void InitWindows(const void *); extern void DeactivateAllTextPrinters(void);
+extern u8 Contest_RunTextPrinters(void);
+extern void SetBgForCurtainDrop(void);
+extern void PlaySE12WithPanning(u16,s8);
+extern u8 CreateTask(ContestTaskCallback,u8);
+extern void SetTaskFuncWithFollowupFunc(u8,ContestTaskCallback,ContestTaskCallback);
+extern void ContestPrintLinkStandby(void);
+extern void SetBottomSliderHeartsInvisibility(u8);
+extern void LoadCompressedSpriteSheet(const void *);
+extern void LoadCompressedSpritePalette(const void *);
+extern void LoadCompressedPalette(const void *,u16,u16);
+extern u8 CreateSprite(const void *,s16,s16,u8);
+extern void LoadPalette(const void *,u16,u16);
+extern void FillPalette(u16,u16,u16);
+extern void DestroyTask(u8);
+extern void FreeAllWindowBuffers(void);
+extern void FreeContestResources(void);
+extern void FreeMonSpritesGfx(void);
+extern void SetMainCallback2(void (*)(void));
+extern void CB2_ReturnToField(void);
+extern void (*gFieldCallback)(void);
+extern u8 *StringCopy(u8 *,const u8 *);
+extern u8 *StringAppend(u8 *,const u8 *);
+extern u8 *Contest_CopyStringWithColor(const u8 *,u8);
+extern void Contest_PrintTextToBg0WindowStd(u8,u8 *);
+extern u8 GetMultiplayerId(void);
+extern u16 GetGpuReg(u16);
+extern void SetGpuReg(u16,u16);
+extern void PlaySE(u16);
+extern u8 Contest_IsMonsTurnDisabled(u8);
+extern void Task_ShowMoveSelectScreen(u8);
+extern void Task_SelectedMove(u8);
+extern void Task_EndAppeals(u8);
+extern void Task_StartNewRoundOfAppeals(u8);
+extern void StartMoveApplauseMeterOnscreen(void);
+extern void Task_CommunicateFinalStandings(u8);
+extern void Task_ContestReturnToField(u8);
+extern void BeginNormalPaletteFade(u32,s8,u8,u8,u16);
+extern void Task_WaitForHeartSliders(u8);
+extern void UpdateHeartSliders(void);
+extern void ContestClearGeneralTextWindow(void);
+extern u8 gContestPlayerMonIndex;
+extern u8 gStringVar1[];
+extern u8 gStringVar4[];
+extern const u8 *sRoundResultTexts[];
+extern void StringExpandPlaceholders(u8 *,const u8 *);
+extern void Contest_StartTextPrinter(const u8 *,u8);
+extern void ContestDebugDoPrint(void);
+extern void Task_ReUpdateHeartSliders(u8);
+extern u16 GetChosenMove(u8);
+extern void GetAllChosenMoves(void);
+extern void Task_LinkContest_CommunicateMoveSelections(u8);
+extern void Task_EndCommunicateMoveSelections(u8);
+extern void Task_HideMoveSelectScreen(u8);
+extern void LZDecompressWram(const void *,void *);
+extern void CopyToBgTilemapBuffer(u8,const void *,u16,u16);
+extern u8 gContestInterfaceGfx[];
+extern u8 gContestAudienceGfx[];
+extern u8 gContestAudienceTilemap[];
+extern u8 gContestInterfaceAudiencePalette[];
+extern u8 sContestAppealMoveScratch[];
+extern u8 gMain[];
+extern u16 gSpecialVar_ContestCategory;
+extern u16 gSpecialVar_ContestRank;
+extern u32 GetMonData(void *,u32);
+struct ContestEffectSymbolMove {u8 effect; u8 pad[7];};
+struct ContestEffectSymbolEffect {u8 category;u8 pad[3];};
+extern struct ContestEffectSymbolMove gContestMoves[];
+extern struct ContestEffectSymbolEffect gContestEffects[];
+
+
+
+struct ResourcePtrs { void *p[16]; };
+extern void *AllocZeroed(u32);
+extern void Free(void *);
+extern void *gBattleAnimBgTileBuffer,*gBattleAnimBgTilemapBuffer;
+
+void CreateJudgeSpeechBubbleSprite(void) __attribute__((naked));
+void CreateJudgeSpeechBubbleSprite(void)
+{
+u8 id;u8 *spr;u32 a;
+u8 *root;register u32 part __asm__("r2");
+register u8 *flag __asm__("r12");
+register u8 value __asm__("r1");
+register u32 mask __asm__("r3");
+register u32 attrbits __asm__("r1");
+__asm__ __volatile__("push {lr}" : : : "memory");
+LoadCompressedSpriteSheet(sSpriteSheet_JudgeSymbols);
+LoadCompressedSpritePalette(sSpritePalette_JudgeSymbols);
+id=CreateSprite(sSpriteTemplate_JudgeSpeechBubble,96,10,29);
+root=gSprites;part=(u32)id<<4;part+=(u32)id;part<<=2;spr=(u8 *)((u32)root+part);
+__asm__ __volatile__(".hword 0x213e\n\t.hword 0x1889\n\t.hword 0x468c\n\t.hword 0x7809\n\t.hword 0x2304\n\t.hword 0x4319\n\t.hword 0x4663\n\t.hword 0x7019" : : : "r1","r3","r12","memory","cc");
+attrbits=*(u16 *)(spr+4);attrbits<<=22;attrbits>>=22;*(u16 *)(spr+46)=(u16)attrbits;
+__asm__ __volatile__("pop {r1}\n\tbx r1" : : : "memory");
+
+}
+#else
 /* Contest field and link callbacks; built individually at original positions. */
 
 typedef unsigned char u8;
@@ -879,4 +1018,5 @@ ContestClearGeneralTextWindow();StringExpandPlaceholders(gStringVar4,gDisplayedS
 gTasks[taskId].data[0]++;
 }else if(!Contest_RunTextPrinters()){gTasks[taskId].data[0]=0;gTasks[taskId].func=Task_TryShowMoveSelectScreen;}
 }
+#endif
 #endif
