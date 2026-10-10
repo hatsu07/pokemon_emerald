@@ -60,11 +60,8 @@ _080E4C4E:
 	.align 2, 0
 	thumb_func_end AreMovesContestCombo
 
-	thumb_func_start ContestEffect_HighlyAppealing
-ContestEffect_HighlyAppealing:
-	bx lr
-	.align 2, 0
-	thumb_func_end ContestEffect_HighlyAppealing
+
+	.section .text.contest_c_contest_effect_1, "ax", %progbits
 
 	thumb_func_start ContestEffect_UserMoreEasilyStartled
 ContestEffect_UserMoreEasilyStartled:
@@ -2488,11 +2485,8 @@ _080E5E34:
 	bx r0
 	thumb_func_end ContestEffect_NextAppealLater
 
-	thumb_func_start ContestEffect_MakeScramblingTurnOrderEasier
-ContestEffect_MakeScramblingTurnOrderEasier:
-	bx lr
-	.align 2, 0
-	thumb_func_end ContestEffect_MakeScramblingTurnOrderEasier
+
+	.section .text.contest_c_contest_effect_2, "ax", %progbits
 
 	thumb_func_start ContestEffect_ScrambleNextTurnOrder
 ContestEffect_ScrambleNextTurnOrder:

@@ -326,6 +326,8 @@ foreach(ASM_SOURCE IN LISTS ASM_SOURCES)
         list(APPEND EXTRA_DEPENDENCIES "${NINTENDO_LOGO_BIN}")
     endif()
 
+    if(NOT ASM_NAME STREQUAL "contest_effect"
+       AND NOT ASM_NAME STREQUAL "contest_before_get_star_tile_offset")
     add_custom_command(
         OUTPUT "${ASM_OBJECT}"
         COMMAND "${CMAKE_COMMAND}" -E make_directory "${ASM_BUILD_DIR}"
@@ -337,6 +339,8 @@ foreach(ASM_SOURCE IN LISTS ASM_SOURCES)
             ${EXTRA_DEPENDENCIES}
         WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
         VERBATIM)
+
+    endif()
 
     list(APPEND ASM_OBJECTS "${ASM_OBJECT}")
 endforeach()
@@ -458,6 +462,7 @@ endforeach()
 # ---------------------------------------------------------------------------
 
 include("${CMAKE_SOURCE_DIR}/cmake/agbcc_modules.cmake")
+include("${CMAKE_SOURCE_DIR}/cmake/contest_partial_link.cmake")
 
 # ---------------------------------------------------------------------------
 # リンカスクリプト

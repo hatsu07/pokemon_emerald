@@ -9,15 +9,8 @@ TaskDummy1:
 	.align 2, 0
 	thumb_func_end TaskDummy1
 
-	thumb_func_start ResetLinkContestBoolean
-ResetLinkContestBoolean:
-	ldr r1, _080D6EA0
-	movs r0, #0
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_080D6EA0: .4byte gLinkContestFlags
-	thumb_func_end ResetLinkContestBoolean
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_1, "ax", %progbits
 
 	thumb_func_start SetupContestGpuRegs
 SetupContestGpuRegs:
@@ -6014,15 +6007,8 @@ _080DA05C: .4byte FieldCB_ContestReturnToField
 _080DA060: .4byte CB2_ReturnToField
 	thumb_func_end Task_ContestReturnToField
 
-	thumb_func_start FieldCB_ContestReturnToField
-FieldCB_ContestReturnToField:
-	push {lr}
-	bl ScriptContext2_Disable
-	bl EnableBothScriptContexts
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end FieldCB_ContestReturnToField
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_2, "ax", %progbits
 
 	thumb_func_start TryPutPlayerLast
 TryPutPlayerLast:
