@@ -7,25 +7,8 @@ import subprocess
 import sys
 import tempfile
 
-OWNER_SYMBOLS = {
-    'contest_effect': (
-        'ContestEffect_HighlyAppealing', 'ContestEffect_UserMoreEasilyStartled',
-        'ContestEffect_GreatAppealButNoMoreMoves', 'ContestEffect_AvoidStartleOnce',
-        'ContestEffect_AvoidStartleSlightly', 'ContestEffect_StartleMonsCoolAppeal',
-        'ContestEffect_StartleMonsBeautyAppeal', 'ContestEffect_StartleMonsCuteAppeal',
-        'ContestEffect_StartleMonsSmartAppeal', 'ContestEffect_StartleMonsToughAppeal',
-        'ContestEffect_MakeScramblingTurnOrderEasier', 'JamContestant'),
-    'contest_before_get_star_tile_offset': (
-        'TaskDummy1', 'ResetLinkContestBoolean',
-        'Task_CommunicateMonIdxs', 'Task_EndCommunicateMonIdxs',
-        'DrawMoveSelectArrow', 'EraseMoveSelectArrow', 'Task_EndWaitForLink',
-        'FieldCB_ContestReturnToField', 'TryPutPlayerLast',
-        'PrintContestantMonName', 'PrintContestantTrainerName', 'IsSpeciesNotUnown'),
-}
-EXPECTED_SIZES = {
-    'contest_effect': (4, 48, 48, 44, 44, 32, 32, 32, 32, 32, 4, 52),
-    'contest_before_get_star_tile_offset': (4, 12, 28, 32, 44, 44, 36, 16, 32, 24, 24, 20),
-}
+OWNER_SYMBOLS = {'contest_effect': ('ContestEffect_HighlyAppealing', 'ContestEffect_UserMoreEasilyStartled', 'ContestEffect_GreatAppealButNoMoreMoves', 'ContestEffect_AvoidStartleOnce', 'ContestEffect_AvoidStartle', 'ContestEffect_AvoidStartleSlightly', 'ContestEffect_UserLessEasilyStartled', 'ContestEffect_JamsOthersButMissOneTurn', 'ContestEffect_StartleMonsCoolAppeal', 'ContestEffect_StartleMonsBeautyAppeal', 'ContestEffect_StartleMonsCuteAppeal', 'ContestEffect_StartleMonsSmartAppeal', 'ContestEffect_StartleMonsToughAppeal', 'ContestEffect_MakeScramblingTurnOrderEasier', 'JamContestant'), 'contest_before_get_star_tile_offset': ('TaskDummy1', 'ResetLinkContestBoolean', 'Task_CommunicateMonIdxs', 'Task_EndCommunicateMonIdxs', 'DrawMoveSelectArrow', 'EraseMoveSelectArrow', 'Task_EndWaitForLink', 'SpriteCB_MonSlideIn', 'Task_ReadyUpdateHeartSliders', 'FieldCB_ContestReturnToField', 'TryPutPlayerLast', 'IsPlayerLinkLeader', 'PrintContestantMonName', 'PrintContestantTrainerName', 'CalculateRound1Points', 'IsSpeciesNotUnown', 'DrawMoveEffectSymbols')}
+EXPECTED_SIZES = {'contest_effect': (4, 48, 48, 44, 48, 44, 48, 56, 32, 32, 32, 32, 32, 4, 52), 'contest_before_get_star_tile_offset': (4, 12, 28, 32, 44, 44, 36, 48, 48, 16, 32, 36, 24, 24, 40, 20, 44)}
 EXPECTED_TEXT = {'contest_effect': 6100, 'contest_before_get_star_tile_offset': 16000}
 
 

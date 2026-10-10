@@ -26,6 +26,7 @@ struct ContestResourcesLayout {
 extern struct ContestResourcesLayout *gContestResources;
 extern void SetContestantEffectStringID(u8 contestant, u8 stringId);
 extern void JamByMoveCategory(u8 category);
+extern void ContestEffect_StartlePrevMons(void);
 #if defined(CONTEST_EFFECT_HIGHLY_APPEALING)
 /* No additional effect for the highly appealing contest move. */
 void ContestEffect_HighlyAppealing(void)
@@ -104,5 +105,33 @@ void ContestEffect_GreatAppealButNoMoreMoves(void)
     u8 prior = st[i].stateFlag11;
     st[i].stateFlag11 = prior | 8;
     SetContestantEffectStringID(gContestResources->runtime->currentContestant, 1);
+}
+#elif defined(CONTEST_EFFECT_AVOID_STARTLE)
+void ContestEffect_AvoidStartle(void)
+{
+    u8 i = gContestResources->runtime->currentContestant;
+    struct ContestStatusLayout *st = gContestResources->status;
+    u8 old = st[i].stateFlag10;
+    st[i].stateFlag10 = old | 2;
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 3);
+}
+#elif defined(CONTEST_EFFECT_USER_LESS_EASILY_STARTLED)
+void ContestEffect_UserLessEasilyStartled(void)
+{
+    u8 i = gContestResources->runtime->currentContestant;
+    struct ContestStatusLayout *st = gContestResources->status;
+    u8 old = st[i].stateFlag10;
+    st[i].stateFlag10 = old | 1;
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 5);
+}
+#elif defined(CONTEST_EFFECT_JAMS_OTHERS_BUT_MISS_ONE_TURN)
+void ContestEffect_JamsOthersButMissOneTurn(void)
+{
+    u8 i = gContestResources->runtime->currentContestant;
+    struct ContestStatusLayout *st = gContestResources->status;
+    u8 old = st[i].stateFlag11;
+    st[i].stateFlag11 = old | 4;
+    ContestEffect_StartlePrevMons();
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 48);
 }
 #endif

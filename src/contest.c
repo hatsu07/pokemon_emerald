@@ -24,14 +24,35 @@ extern void ContestBG_FillBoxWithTile(u8 bg, u8 x, u8 y, u8 tile, u8 width, u8 h
 
 /* The contest resources link-state pointer is at offset zero. */
 typedef signed char s8;
+typedef signed short s16;
 struct ContestLinkStateLayout { u8 pad0[7]; u8 flags; };
+struct ContestMonStatusLayout { u8 pad0[6]; u16 move; u8 pad8[20]; };
 struct ContestLinkResourcesLayout {
     struct ContestLinkStateLayout *linkState;
-    void *status;
+    struct ContestMonStatusLayout *status;
     void *runtime;
 };
 extern struct ContestLinkResourcesLayout *gContestResources;
 extern void DestroyTask(u8 taskId);
+extern u8 gContestLinkLeaderIndex;
+extern u16 gContestMonRound1Points[4];
+extern u16 CalculateContestantRound1Points(u8 contestant, u8 category);
+extern void DrawMoveEffectSymbol(u16 move, u8 index);
+extern void ShowHideNextTurnGfx(u8);
+extern void Task_UpdateHeartSliders(u8 taskId);
+struct ContestSpriteLayout {
+    u8 pad0[28];
+    void (*callback)(struct ContestSpriteLayout *);
+    s16 x;
+    s16 y;
+    s16 pos2x;
+    s16 pos2y;
+    u8 pad28[6];
+    s16 data[8];
+    u8 flags;
+};
+extern void gPriorityABattleAnimSpriteCallbackDummy(struct ContestSpriteLayout *);
+
 #if defined(CONTEST_RESET_LINK_CONTEST_BOOLEAN)
 /* The link-contest state is a single byte in the original ROM. */
 extern unsigned char gLinkContestFlags;
@@ -103,5 +124,49 @@ void Task_EndWaitForLink(u8 taskId)
     s8 *p = (s8 *)&gContestResources->linkState->flags;
     *p &= -5;
     DestroyTask(taskId);
+}
+#elif defined(CONTEST_SPRITECB_MON_SLIDE_IN)
+void SpriteCB_MonSlideIn(struct ContestSpriteLayout *sprite)
+{
+    if (sprite->pos2x)
+        sprite->pos2x -= 2;
+    else
+    {
+        sprite->data[0]++;
+        if (sprite->data[0] == 31)
+        {
+            sprite->data[0] = 0;
+            sprite->callback = gPriorityABattleAnimSpriteCallbackDummy;
+        }
+    }
+}
+#elif defined(CONTEST_CALCULATE_ROUND1_POINTS)
+void CalculateRound1Points(u8 category)
+{
+    int i;
+    for (i = 0; i < 4; i++)
+        gContestMonRound1Points[i] = CalculateContestantRound1Points((u8)i, category);
+}
+#elif defined(CONTEST_IS_PLAYER_LINK_LEADER)
+u8 IsPlayerLinkLeader(void)
+{
+    if (gContestPlayerMonIndex == gContestLinkLeaderIndex)
+        return 1;
+    return 0;
+}
+#elif defined(CONTEST_DRAW_MOVE_EFFECT_SYMBOLS)
+void DrawMoveEffectSymbols(void)
+{
+    int i;
+    for (i = 0; i < 4; i++)
+        DrawMoveEffectSymbol(gContestResources->status[i].move, (u8)i);
+}
+#elif defined(CONTEST_TASK_READY_UPDATE_HEART_SLIDERS)
+void Task_ReadyUpdateHeartSliders(u8 taskId)
+{
+    ShowHideNextTurnGfx(0);
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].data[1] = 0;
+    gTasks[taskId].func = Task_UpdateHeartSliders;
 }
 #endif

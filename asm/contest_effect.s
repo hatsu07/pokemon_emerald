@@ -64,10 +64,13 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_1, "ax", %progbits
 
 
+
 	.section .text.contest_c_contest_effect_2, "ax", %progbits
+
 
 
 	.section .text.contest_c_contest_effect_3, "ax", %progbits
@@ -121,66 +124,20 @@ _080E4D0C: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_4, "ax", %progbits
-
-	thumb_func_start ContestEffect_AvoidStartle
-ContestEffect_AvoidStartle:
-	push {lr}
-	ldr r3, _080E4D68
-	ldr r1, [r3]
-	ldr r0, [r1, #8]
-	ldrb r2, [r0, #0x11]
-	ldr r1, [r1, #4]
-	lsls r0, r2, #3
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrb r1, [r0, #0x10]
-	movs r2, #2
-	orrs r1, r2
-	strb r1, [r0, #0x10]
-	ldr r0, [r3]
-	ldr r0, [r0, #8]
-	ldrb r0, [r0, #0x11]
-	movs r1, #3
-	bl SetContestantEffectStringID
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E4D68: .4byte gContestResources
-	thumb_func_end ContestEffect_AvoidStartle
-
-
 
 
 	.section .text.contest_c_contest_effect_5, "ax", %progbits
 
-	thumb_func_start ContestEffect_UserLessEasilyStartled
-ContestEffect_UserLessEasilyStartled:
-	push {lr}
-	ldr r3, _080E4DC4
-	ldr r1, [r3]
-	ldr r0, [r1, #8]
-	ldrb r2, [r0, #0x11]
-	ldr r1, [r1, #4]
-	lsls r0, r2, #3
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrb r1, [r0, #0x10]
-	movs r2, #1
-	orrs r1, r2
-	strb r1, [r0, #0x10]
-	ldr r0, [r3]
-	ldr r0, [r0, #8]
-	ldrb r0, [r0, #0x11]
-	movs r1, #5
-	bl SetContestantEffectStringID
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E4DC4: .4byte gContestResources
-	thumb_func_end ContestEffect_UserLessEasilyStartled
+
+
+
+
+	.section .text.contest_c_contest_effect_6, "ax", %progbits
+
+
+	.section .text.contest_c_contest_effect_7, "ax", %progbits
 
 	thumb_func_start ContestEffect_StartleFrontMon
 ContestEffect_StartleFrontMon:
@@ -628,34 +585,8 @@ _080E5104:
 _080E5110: .4byte gContestResources
 	thumb_func_end ContestEffect_StartleMonWithJudgesAttention
 
-	thumb_func_start ContestEffect_JamsOthersButMissOneTurn
-ContestEffect_JamsOthersButMissOneTurn:
-	push {r4, lr}
-	ldr r4, _080E5148
-	ldr r1, [r4]
-	ldr r0, [r1, #8]
-	ldrb r2, [r0, #0x11]
-	ldr r1, [r1, #4]
-	lsls r0, r2, #3
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrb r1, [r0, #0x11]
-	movs r2, #4
-	orrs r1, r2
-	strb r1, [r0, #0x11]
-	bl ContestEffect_StartlePrevMons
-	ldr r0, [r4]
-	ldr r0, [r0, #8]
-	ldrb r0, [r0, #0x11]
-	movs r1, #0x30
-	bl SetContestantEffectStringID
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E5148: .4byte gContestResources
-	thumb_func_end ContestEffect_JamsOthersButMissOneTurn
+
+	.section .text.contest_c_contest_effect_8, "ax", %progbits
 
 	thumb_func_start ContestEffect_StartleMonsSameTypeAppeal
 ContestEffect_StartleMonsSameTypeAppeal:
@@ -693,23 +624,28 @@ _080E5188: .4byte gContestMoves
 
 
 
-	.section .text.contest_c_contest_effect_6, "ax", %progbits
-
-
-
-	.section .text.contest_c_contest_effect_7, "ax", %progbits
-
-
-
-	.section .text.contest_c_contest_effect_8, "ax", %progbits
-
-
 
 	.section .text.contest_c_contest_effect_9, "ax", %progbits
 
 
 
+
 	.section .text.contest_c_contest_effect_10, "ax", %progbits
+
+
+
+
+	.section .text.contest_c_contest_effect_11, "ax", %progbits
+
+
+
+
+	.section .text.contest_c_contest_effect_12, "ax", %progbits
+
+
+
+
+	.section .text.contest_c_contest_effect_13, "ax", %progbits
 
 	thumb_func_start ContestEffect_MakeFollowingMonNervous
 ContestEffect_MakeFollowingMonNervous:
@@ -2340,7 +2276,8 @@ _080E5E34:
 
 
 
-	.section .text.contest_c_contest_effect_11, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_14, "ax", %progbits
 
 	thumb_func_start ContestEffect_ScrambleNextTurnOrder
 ContestEffect_ScrambleNextTurnOrder:
@@ -3006,7 +2943,8 @@ _080E630A:
 
 
 
-	.section .text.contest_c_contest_effect_12, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_15, "ax", %progbits
 
 	thumb_func_start RoundTowardsZero
 RoundTowardsZero:
