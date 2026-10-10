@@ -67,7 +67,9 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_1, "ax", %progbits
+
 
 
 
@@ -79,10 +81,13 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_3, "ax", %progbits
 
 
+
 	.section .text.contest_c_contest_effect_4, "ax", %progbits
+
 
 
 
@@ -95,6 +100,7 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_6, "ax", %progbits
 
 
@@ -103,7 +109,9 @@ _080E4C4E:
 
 
 
+
 	.section .text.contest_c_contest_effect_7, "ax", %progbits
+
 
 
 
@@ -559,11 +567,14 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_9, "ax", %progbits
 
 
 
+
 	.section .text.contest_c_contest_effect_10, "ax", %progbits
+
 
 
 
@@ -578,7 +589,9 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_12, "ax", %progbits
+
 
 
 
@@ -592,7 +605,9 @@ _080E5110: .4byte gContestResources
 
 
 
+
 	.section .text.contest_c_contest_effect_14, "ax", %progbits
+
 
 
 
@@ -2233,6 +2248,7 @@ _080E5E34:
 
 
 
+
 	.section .text.contest_c_contest_effect_16, "ax", %progbits
 
 	thumb_func_start ContestEffect_ScrambleNextTurnOrder
@@ -2378,6 +2394,7 @@ _080E5F48:
 	.align 2, 0
 _080E5F50: .4byte gContestResources
 	thumb_func_end ContestEffect_ScrambleNextTurnOrder
+
 
 
 
@@ -2543,45 +2560,8 @@ _080E60AA:
 _080E60C4: .4byte gContestResources
 	thumb_func_end ContestEffect_BetterWhenAudienceExcited
 
-	thumb_func_start ContestEffect_DontExciteAudience
-ContestEffect_DontExciteAudience:
-	push {r4, lr}
-	ldr r4, _080E610C
-	ldr r0, [r4]
-	ldr r2, [r0, #0x10]
-	ldrb r1, [r2, #1]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	bne _080E6106
-	movs r0, #1
-	orrs r0, r1
-	strb r0, [r2, #1]
-	ldr r0, [r4]
-	ldr r3, [r0, #0x10]
-	ldr r0, [r0, #8]
-	ldrb r0, [r0, #0x11]
-	movs r1, #7
-	ands r1, r0
-	lsls r1, r1, #1
-	ldrb r2, [r3, #1]
-	movs r0, #0xf
-	rsbs r0, r0, #0
-	ands r0, r2
-	orrs r0, r1
-	strb r0, [r3, #1]
-	ldr r0, [r4]
-	ldr r0, [r0, #8]
-	ldrb r0, [r0, #0x11]
-	movs r1, #0x3d
-	bl SetContestantEffectStringID
-_080E6106:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E610C: .4byte gContestResources
-	thumb_func_end ContestEffect_DontExciteAudience
+
+	.section .text.contest_c_contest_effect_18, "ax", %progbits
 
 	thumb_func_start JamByMoveCategory
 JamByMoveCategory:
@@ -2870,7 +2850,8 @@ _080E630A:
 
 
 
-	.section .text.contest_c_contest_effect_18, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_19, "ax", %progbits
 
 	thumb_func_start RoundTowardsZero
 RoundTowardsZero:
@@ -2915,5 +2896,6 @@ _080E6384:
 
 
 
-	.section .text.contest_c_contest_effect_19, "ax", %progbits
+
+	.section .text.contest_c_contest_effect_20, "ax", %progbits
 

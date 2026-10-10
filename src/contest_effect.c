@@ -29,9 +29,13 @@ struct ContestResourcesLayout {
     void *unknown0;
     struct ContestStatusLayout *status;
     struct ContestRuntimeLayout *runtime;
+    void *unknownC;
+    struct ContestAudienceProbe *audience;
 };
 struct RepeatFlag15Bits { u8 bit0:1; u8 upper:7; };
 struct RepeatFlagBBits { u8 lower:4; u8 bits456:3; u8 upper:1; };
+struct ContestAudienceProbe { u8 pad0; u8 flags; };
+struct ContestAudienceBits { u8 pad0; u8 inhibit:1; u8 entrant:3; u8 flagsUpper:4; };
 extern struct ContestResourcesLayout *gContestResources;
 extern void SetContestantEffectStringID(u8 contestant, u8 stringId);
 extern void JamByMoveCategory(u8 category);
@@ -194,5 +198,16 @@ void ContestEffect_RepetitionNotBoring(void)
     ((struct RepeatFlag15Bits *)&gContestResources->status[idx].stateFlag15)->bit0=0;
     idx=gContestResources->runtime->currentContestant;
     ((struct RepeatFlagBBits *)&gContestResources->status[idx].stateFlagB)->bits456=0;
+}
+#elif defined(CONTEST_EFFECT_DONT_EXCITE_AUDIENCE)
+void ContestEffect_DontExciteAudience(void)
+{
+    struct ContestAudienceProbe *ptr;
+    ptr=gContestResources->audience;
+    if (!(ptr->flags & 1)) {
+        ptr->flags |= 1;
+        ((struct ContestAudienceBits *)gContestResources->audience)->entrant=gContestResources->runtime->currentContestant;
+        SetContestantEffectStringID(gContestResources->runtime->currentContestant,61);
+    }
 }
 #endif

@@ -13,6 +13,11 @@ struct ContestTaskLayout {
     u16 data[16];
 };
 extern struct ContestTaskLayout gTasks[];
+/* Original callbacks take no explicit call arguments; r0 is preserved. */
+extern void SetBgForCurtainDrop(void);
+extern void UpdateContestantBoxOrder(void);
+extern void Task_StartDropCurtainAtRoundEnd(u8);
+extern void Task_TryStartNextRoundOfAppeals(u8);
 extern void Task_ReadyStartLinkContest(u8 taskId);
 extern void Task_LinkContest_CommunicateMonIdxs(u8 taskId);
 extern void Task_EndCommunicateMonIdxs(u8 taskId);
@@ -179,5 +184,17 @@ void SpriteCB_MonSlideOut(struct ContestSpriteLayout *sprite)
         flags=(u8*)sprite+0x3e;
         *flags|=4;
     }
+}
+#elif defined(CONTEST_TASK_DROP_CURTAIN_AT_ROUND_END)
+void Task_DropCurtainAtRoundEnd(u8 taskId)
+{
+    SetBgForCurtainDrop();
+    gTasks[taskId].func=Task_StartDropCurtainAtRoundEnd;
+}
+#elif defined(CONTEST_TASK_UPDATE_CONTESTANT_BOX_ORDER)
+void Task_UpdateContestantBoxOrder(u8 taskId)
+{
+    UpdateContestantBoxOrder();
+    gTasks[taskId].func=Task_TryStartNextRoundOfAppeals;
 }
 #endif
