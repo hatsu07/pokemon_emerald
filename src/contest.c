@@ -54,7 +54,12 @@ extern u8 sContestTilemapBufferA[];
 extern u16 gPlttBufferUnfaded[];
 
 extern u8 gContestantTurnOrder[];
+#if defined(CONTEST_CALCULATE_CONTESTANT_ROUND1_POINTS)
+struct Round1ContestMonProbe {u8 pad[0x26];u8 cool,beauty,cute,smart,tough,sheen;u8 rest[0x14];};
+extern struct Round1ContestMonProbe gContestMons[];
+#else
 extern u8 gContestMons[];
+#endif
 extern u16 gBattle_BG1_Y;
 extern void Task_PrintRoundResultText(u8);
 extern void Task_RaiseCurtainAtStart(u8);
@@ -741,5 +746,45 @@ dma3[0]=src;dma3[1]=dst;dma3[2]=((u32)0x84<<24)|(length>>2);(void)dma3[2];
 LoadPalette((u8 *)sContestTilemapBufferB-0x400,0,0x400);
 gTasks[taskId].data[0]=0;gTasks[taskId].data[1]=0;gTasks[taskId].func=Task_HideApplauseMeterForAppealStart;
 
+}
+
+#elif defined(CONTEST_CALCULATE_CONTESTANT_ROUND1_POINTS)
+/* First-round contest category score; preserve the original JP switch table. */
+u16 CalculateContestantRound1Points(u8 contestant,u8 category)
+{
+u8 current,left,right;u8 *a;struct Round1ContestMonProbe *m;u32 ix;
+switch(category) {
+case 0:
+current=gContestMons[contestant].cool;
+left=gContestMons[contestant].tough;
+right=gContestMons[contestant].beauty;
+break;
+case 1:
+current=gContestMons[contestant].beauty;
+left=gContestMons[contestant].cool;
+right=gContestMons[contestant].cute;
+break;
+case 2:
+current=gContestMons[contestant].cute;
+left=gContestMons[contestant].beauty;
+right=gContestMons[contestant].smart;
+break;
+case 3:
+current=gContestMons[contestant].smart;
+left=gContestMons[contestant].cute;
+right=gContestMons[contestant].tough;
+break;
+case 4:
+current=gContestMons[contestant].tough;
+left=gContestMons[contestant].smart;
+right=gContestMons[contestant].cool;
+break;
+default:
+current=gContestMons[contestant].tough;
+left=gContestMons[contestant].smart;
+right=gContestMons[contestant].cool;
+break;
+}
+return (u16)(current+(s16)((left+right+gContestMons[contestant].sheen)/2));
 }
 #endif
