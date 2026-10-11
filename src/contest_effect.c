@@ -1,3 +1,30 @@
+#if defined(CONTEST_EFFECT_WORSEN_CONDITION_OF_PREV_MONS)
+#include "contest_matching_worsen_condition_of_prev_mons.h"
+
+void ContestEffect_WorsenConditionOfPrevMons(void)
+{
+    s8 affected = 0;
+    int i;
+    register s8 flagTmp __asm__("r1");
+    int step = 0;
+
+    for (i = 0; i <= 3; i++, step += 28) {
+        if ((gContestResources->runtime->turnOrder[gContestResources->runtime->currentContestant] > gContestResources->runtime->turnOrder[i]) && ((s8)((s8 *)((u8 *)gContestResources->status + i * 28))[13] > 0) && CanUnnerveContestant((u8)i)) {
+            ((s8 *)((u8 *)gContestResources->status + i * 28))[13] = 0;
+            flagTmp = ((u8 *)((u8 *)gContestResources->status + i * 28))[16];
+            flagTmp &= -49;
+            flagTmp |= 32;
+            ((u8 *)((u8 *)gContestResources->status + i * 28))[16] = (u8)flagTmp;
+            SetContestantEffectStringID((u8)i, 13);
+            affected = (u8)((u8)affected + 1);
+        }
+    }
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 12);
+    if (affected == 0)
+        SetContestantEffectStringID2(gContestResources->runtime->currentContestant, 57);
+}
+
+#else
 #if defined(CONTEST_EFFECT_WAS_AT_LEAST_ONE_OPPONENT_JAMMED)
 #include "contest_matching_was_at_least_one_opponent_jammed.h"
 
@@ -861,6 +888,8 @@ gContestResources->status[gContestResources->runtime->currentContestant].jam=amo
 #endif
 #endif
 #endif
+#endif
+
 #endif
 
 #endif
