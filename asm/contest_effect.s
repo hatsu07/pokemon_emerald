@@ -1387,175 +1387,23 @@ _080E5E34:
 
 	.section .text.contest_c_contest_effect_33, "ax", %progbits
 
-	thumb_func_start ContestEffect_ScrambleNextTurnOrder
-ContestEffect_ScrambleNextTurnOrder:
-	push {r4, r5, r6, r7, lr}
-	sub sp, #8
-	ldr r0, _080E5EC0
-	ldr r1, [r0]
-	ldr r0, [r1]
-	ldrb r0, [r0, #1]
-	cmp r0, #4
-	beq _080E5F48
-	movs r6, #0
-	add r5, sp, #4
-	adds r4, r1, #0
-	adds r7, r5, #0
-_080E5E5C:
-	lsls r1, r6, #0x18
-	asrs r1, r1, #0x18
-	mov r0, sp
-	adds r3, r0, r1
-	ldr r2, [r4, #4]
-	lsls r0, r1, #3
-	subs r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r0, [r0, #0x19]
-	strb r0, [r3]
-	adds r0, r7, r1
-	strb r6, [r0]
-	adds r1, #1
-	lsls r1, r1, #0x18
-	lsrs r6, r1, #0x18
-	asrs r1, r1, #0x18
-	cmp r1, #3
-	ble _080E5E5C
-	movs r6, #0
-	adds r7, r5, #0
-_080E5E86:
-	bl Random
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	lsls r2, r6, #0x18
-	asrs r2, r2, #0x18
-	movs r1, #4
-	subs r1, r1, r2
-	bl __modsi3
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	movs r1, #0
-_080E5EA0:
-	lsls r0, r1, #0x18
-	asrs r2, r0, #0x18
-	adds r3, r7, r2
-	ldrb r1, [r3]
-	adds r5, r0, #0
-	cmp r1, #0xff
-	beq _080E5ECA
-	cmp r4, #0
-	bne _080E5EC4
-	mov r1, sp
-	adds r0, r1, r2
-	strb r6, [r0]
-	movs r0, #0xff
-	strb r0, [r3]
-	b _080E5ED8
-	.align 2, 0
-_080E5EC0: .4byte gContestResources
-_080E5EC4:
-	subs r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-_080E5ECA:
-	movs r1, #0x80
-	lsls r1, r1, #0x11
-	adds r0, r5, r1
-	lsrs r1, r0, #0x18
-	asrs r0, r0, #0x18
-	cmp r0, #3
-	ble _080E5EA0
-_080E5ED8:
-	lsls r0, r6, #0x18
-	movs r6, #0x80
-	lsls r6, r6, #0x11
-	adds r0, r0, r6
-	lsrs r6, r0, #0x18
-	asrs r0, r0, #0x18
-	cmp r0, #3
-	ble _080E5E86
-	movs r6, #0
-	ldr r5, _080E5F50
-	adds r4, r5, #0
-_080E5EEE:
-	ldr r0, [r4]
-	lsls r3, r6, #0x18
-	asrs r3, r3, #0x18
-	ldr r1, [r0, #4]
-	lsls r2, r3, #3
-	subs r2, r2, r3
-	lsls r2, r2, #2
-	adds r1, r2, r1
-	mov r6, sp
-	adds r0, r6, r3
-	ldrb r0, [r0]
-	strb r0, [r1, #0x19]
-	ldr r0, [r4]
-	ldr r0, [r0, #4]
-	adds r2, r2, r0
-	ldrb r1, [r2, #0x10]
-	movs r0, #0x3f
-	ands r0, r1
-	movs r1, #0x80
-	orrs r0, r1
-	strb r0, [r2, #0x10]
-	adds r3, #1
-	lsls r3, r3, #0x18
-	lsrs r6, r3, #0x18
-	asrs r3, r3, #0x18
-	cmp r3, #3
-	ble _080E5EEE
-	ldr r1, [r5]
-	ldr r0, [r1, #8]
-	ldrb r2, [r0, #0x11]
-	ldr r1, [r1, #4]
-	lsls r0, r2, #3
-	subs r0, r0, r2
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrb r1, [r0, #0x11]
-	movs r2, #3
-	orrs r1, r2
-	strb r1, [r0, #0x11]
-	ldr r0, [r5]
-	ldr r0, [r0, #8]
-	ldrb r0, [r0, #0x11]
-	movs r1, #0x27
-	bl SetContestantEffectStringID
-_080E5F48:
-	add sp, #8
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E5F50: .4byte gContestResources
-	thumb_func_end ContestEffect_ScrambleNextTurnOrder
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_effect_34, "ax", %progbits
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_effect_35, "ax", %progbits
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_effect_36, "ax", %progbits
 
@@ -1567,20 +1415,30 @@ _080E5F50: .4byte gContestResources
 
 
 
-
-
-
-
 	.section .text.contest_c_contest_effect_37, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
 
 	.section .text.contest_c_contest_effect_38, "ax", %progbits
 
-
-
-
-
-
 	.section .text.contest_c_contest_effect_39, "ax", %progbits
+
+
+
+
+
+
+	.section .text.contest_c_contest_effect_40, "ax", %progbits
 
 	thumb_func_start WasAtLeastOneOpponentJammed
 WasAtLeastOneOpponentJammed:
@@ -1743,19 +1601,6 @@ _080E630A:
 
 
 
-	.section .text.contest_c_contest_effect_40, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_effect_41, "ax", %progbits
 
 
@@ -1769,8 +1614,21 @@ _080E630A:
 
 
 
-
-
-
 	.section .text.contest_c_contest_effect_42, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_effect_43, "ax", %progbits
 

@@ -1,3 +1,41 @@
+#if defined(CONTEST_EFFECT_SCRAMBLE_NEXT_TURN_ORDER)
+#include "contest_matching_scramble_next_turn_order.h"
+
+void ContestEffect_ScrambleNextTurnOrder(void)
+{
+    struct ContestResourcesProbe *late;
+    struct ContestResourcesProbe *res = gContestResources;
+    u8 order[4], available[4];
+    s8 i, j;
+    if (((u8 *)res->contest)[1] == 4)
+        return;
+    for (i = 0; i <= 3; i++) {
+        order[i] = gContestResources->status[i].nextTurnOrder;
+        available[i] = i;
+    }
+    for (i = 0; i <= 3; i++) {
+        u8 choice = Random() % (4 - i);
+        for (j = 0; j <= 3; j++) {
+            if (available[j] == 0xff)
+                continue;
+            if (choice == 0) {
+                order[j] = i;
+                available[j] = 0xff;
+                break;
+            }
+            choice--;
+        }
+    }
+
+    for (i = 0; i <= 3; i++) {
+        gContestResources->status[i].nextTurnOrder = order[i];
+        { u8 a = gContestResources->status[i].flags10 & 63; a |= 128; gContestResources->status[i].flags10 = a; }
+    }
+    { u8 prior = gContestResources->status[gContestResources->runtime->currentContestant].flags11; gContestResources->status[gContestResources->runtime->currentContestant].flags11 = prior | 3; }
+    SetContestantEffectStringID(gContestResources->runtime->currentContestant, 39);
+}
+
+#else
 #if defined(CONTEST_EFFECT_BADLY_STARTLE_MONS_WITH_GOOD_APPEALS)
 #include "contest_matching_badly_startle_mons_with_good_appeals.h"
 
@@ -773,4 +811,6 @@ gContestResources->status[gContestResources->runtime->currentContestant].jam=amo
 #endif
 #endif
 #endif
+#endif
+
 #endif
