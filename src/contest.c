@@ -1,3 +1,28 @@
+#if defined(CONTEST_TASK_APPEAL_SETUP)
+#include "contest_matching_task_appeal_setup.h"
+void Task_AppealSetup(u8 taskId)
+{
+    int i;
+    u16 move;
+    struct ContestAppealTask *task;
+    struct ContestAppealResources *resources;
+    struct ContestAppealLinkState *state;
+
+
+    if (++gTasks[taskId].data[0] > 19) {
+        gContestResources->linkState->flag10 = 0;
+        gContestResources->linkState->seed18 = gRngValue;
+        if ((gLinkContestFlags & 1) && IsPlayerLinkLeader()) {
+            for (i = 0; i + (int)gNumLinkContestPlayers <= 3; i++) {
+                (&gContestResources->status[(int)gNumLinkContestPlayers + i])->currMove = GetChosenMove((u8)((int)gNumLinkContestPlayers + i));
+            }
+        }
+        gTasks[taskId].data[0] = 0;
+        gTasks[taskId].func = Task_DoAppeals;
+    }
+}
+
+#else
 #if defined(CONTEST_GET_CONTEST_ENTRY_ELIGIBILITY)
 #include "contest_matching_entry_eligibility.h"
 
@@ -1130,4 +1155,6 @@ gTasks[taskId].data[0]++;
 #endif
 #endif
 #endif
+#endif
+
 #endif
