@@ -1,3 +1,26 @@
+#if defined(CONTEST_EFFECT_BETTER_IF_DIFF_TYPE)
+#include "contest_matching_better_if_diff_type.h"
+
+void ContestEffect_BetterIfDiffType(void)
+{
+u16 myMove;
+int i;
+if(gContestResources->runtime->turnOrder[gContestResources->runtime->currentContestant]!=0) {
+myMove=gContestResources->status[gContestResources->runtime->currentContestant].move;
+for(i=0;i<=3;i++) {
+
+if(gContestResources->runtime->turnOrder[gContestResources->runtime->currentContestant]-1==gContestResources->runtime->turnOrder[i]) {
+register struct ContestMoveProbe *entry __asm__("r4")=gContestMoves+myMove;
+if(((u32)((*entry).category)<<29)!=((u32)(gContestMoves[gContestResources->status[i].move].category)<<29)) {
+gContestResources->status[gContestResources->runtime->currentContestant].appeal+=((u16)gContestEffects[gContestMoves[myMove].effect].appeal)*2;
+SetContestantEffectStringID((u8)gContestResources->runtime->currentContestant,32);return;
+}
+}
+}
+}
+}
+
+#else
 #if defined(CONTEST_EFFECT_STARTLE_PREV_MONS2)
 #include "contest_matching_startle_prev_mons2.h"
 
@@ -668,6 +691,7 @@ u8 n=(u8)(Random()%10);u16 amount;
 if(n<=2){amount=10;SetContestantEffectStringID(gContestResources->runtime->currentContestant,26);}else if(n<=5){amount=20;SetContestantEffectStringID(gContestResources->runtime->currentContestant,27);}else if(n<=7){amount=40;SetContestantEffectStringID(gContestResources->runtime->currentContestant,28);}else if(n<=8){amount=60;SetContestantEffectStringID(gContestResources->runtime->currentContestant,29);}else{amount=80;SetContestantEffectStringID(gContestResources->runtime->currentContestant,30);}
 gContestResources->status[gContestResources->runtime->currentContestant].jam=amount;
 }
+#endif
 #endif
 #endif
 #endif
