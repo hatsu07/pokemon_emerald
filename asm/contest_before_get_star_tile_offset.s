@@ -5372,106 +5372,7 @@ _080DA584: .4byte gNumLinkContestPlayers
 _080DA588: .4byte gContestOpponents
 	thumb_func_end SetLinkAIContestants
 
-	thumb_func_start GetContestEntryEligibility
-GetContestEntryEligibility:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r1, #0x2d
-	bl GetMonData
-	cmp r0, #0
-	beq _080DA59E
-	movs r0, #3
-	b _080DA61A
-_080DA59E:
-	adds r0, r4, #0
-	movs r1, #0x39
-	bl GetMonData
-	cmp r0, #0
-	bne _080DA5AE
-	movs r0, #4
-	b _080DA61A
-_080DA5AE:
-	ldr r0, _080DA5C0
-	ldrh r0, [r0]
-	cmp r0, #4
-	bhi _080DA602
-	lsls r0, r0, #2
-	ldr r1, _080DA5C4
-	adds r0, r0, r1
-	ldr r0, [r0]
-	mov pc, r0
-	.align 2, 0
-_080DA5C0: .4byte gSpecialVar_ContestCategory
-_080DA5C4: .4byte .LGetContestEntryEligibility_JumpTable
-.LGetContestEntryEligibility_JumpTable: @ jump table
-	.4byte .LGetContestEntryEligibility_Case0 @ case 0
-	.4byte .LGetContestEntryEligibility_Case1 @ case 1
-	.4byte .LGetContestEntryEligibility_Case2 @ case 2
-	.4byte .LGetContestEntryEligibility_Case3 @ case 3
-	.4byte .LGetContestEntryEligibility_Case4 @ case 4
-.LGetContestEntryEligibility_Case0:
-	adds r0, r4, #0
-	movs r1, #0x32
-	b _080DA5F8
-.LGetContestEntryEligibility_Case1:
-	adds r0, r4, #0
-	movs r1, #0x33
-	b _080DA5F8
-.LGetContestEntryEligibility_Case2:
-	adds r0, r4, #0
-	movs r1, #0x34
-	b _080DA5F8
-.LGetContestEntryEligibility_Case3:
-	adds r0, r4, #0
-	movs r1, #0x35
-	b _080DA5F8
-.LGetContestEntryEligibility_Case4:
-	adds r0, r4, #0
-	movs r1, #0x36
-_080DA5F8:
-	bl GetMonData
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	b _080DA606
-_080DA602:
-	movs r0, #0
-	b _080DA61A
-_080DA606:
-	ldr r0, _080DA620
-	adds r2, r1, #0
-	ldrh r1, [r0]
-	movs r0, #2
-	cmp r2, r1
-	bhi _080DA61A
-	movs r0, #0
-	cmp r2, r1
-	blo _080DA61A
-	movs r0, #1
-_080DA61A:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080DA620: .4byte gSpecialVar_ContestRank
-	thumb_func_end GetContestEntryEligibility
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_52, "ax", %progbits
-
-
 
 
 
@@ -5505,13 +5406,6 @@ _080DA620: .4byte gSpecialVar_ContestRank
 
 
 
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_54, "ax", %progbits
 
 
@@ -5526,18 +5420,18 @@ _080DA620: .4byte gSpecialVar_ContestRank
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_55, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -5568,7 +5462,26 @@ _080DA620: .4byte gSpecialVar_ContestRank
 
 
 
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_57, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -5580,27 +5493,33 @@ _080DA620: .4byte gSpecialVar_ContestRank
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_59, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_60, "ax", %progbits
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_61, "ax", %progbits
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_62, "ax", %progbits
 
 	thumb_func_start CreateContestantSprite
 CreateContestantSprite:
@@ -5766,28 +5685,28 @@ _080DAA08: .4byte gSprites
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_62, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_63, "ax", %progbits
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_64, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_65, "ax", %progbits
 
 	thumb_func_start GetMoveEffectSymbolTileOffset
 GetMoveEffectSymbolTileOffset:
@@ -5970,26 +5889,26 @@ _080DAC40: .4byte gText_Slash
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_65, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_66, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_67, "ax", %progbits

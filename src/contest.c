@@ -1,3 +1,19 @@
+#if defined(CONTEST_GET_CONTEST_ENTRY_ELIGIBILITY)
+#include "contest_matching_entry_eligibility.h"
+
+u8 GetContestEntryEligibility(struct Pokemon *mon)
+{
+u8 value;u16 *rankp;int outcome;
+if(GetMonData(mon,45)!=0)return 3;
+if(GetMonData(mon,57)==0)return 4;
+switch(gSpecialVar_ContestCategory){case 0: value=GetMonData(mon,50); break;case 1: value=GetMonData(mon,51); break;case 2: value=GetMonData(mon,52); break;case 3: value=GetMonData(mon,53); break;case 4: value=GetMonData(mon,54); break;default:return 0;}
+evaluate:
+rankp=&gSpecialVar_ContestRank;
+
+if(value>*rankp){outcome=2;goto done;}outcome=0;if(value>=*rankp)outcome=1;done:return outcome;
+}
+
+#else
 #if defined(CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET_JP)
 #include "contest_matching_move_effect_symbol_tile_offset_jp.h"
 
@@ -1108,6 +1124,7 @@ ContestClearGeneralTextWindow();StringExpandPlaceholders(gStringVar4,gDisplayedS
 gTasks[taskId].data[0]++;
 }else if(!Contest_RunTextPrinters()){gTasks[taskId].data[0]=0;gTasks[taskId].func=Task_TryShowMoveSelectScreen;}
 }
+#endif
 #endif
 #endif
 #endif
