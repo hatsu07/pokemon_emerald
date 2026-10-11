@@ -1,3 +1,40 @@
+#if defined(CONTEST_TASK_TRY_START_LINK_CONTEST)
+#include "contest_matching_try_start_link_contest.h"
+void Task_TryStartLinkContest(u8 taskId)
+{
+    struct ContestLinkStartTask *task;
+    if (gLinkContestFlags & 1) {
+      if (gLinkContestFlags & 2) {
+        switch ((s16)gTasks[taskId].data[0]) {
+        case 0:
+            ContestPrintLinkStandby();
+            gTasks[taskId].data[0]++;
+        case 1:
+            if (IsLinkTaskFinished()) {
+                SetLinkStandbyCallback();
+                gTasks[taskId].data[0]++;
+            }
+            return;
+        case 2:
+            if (IsLinkTaskFinished() != 1)
+                return;
+            gTasks[taskId].data[0]++;
+            break;
+        }
+      }
+    if (gPaletteFade[7] & 0x80) return;
+    gPaletteFade[8] &= 0x7f;
+    if (!(gLinkContestFlags & 2)) ContestPrintLinkStandby();
+    CreateTask(Task_CommunicateMonIdxs, 0);
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].func = TaskDummy1;
+    return;
+    }
+    gTasks[taskId].func = Task_WaitToRaiseCurtainAtStart;
+
+}
+
+#else
 #if defined(CONTEST_TASK_APPEAL_SETUP)
 #include "contest_matching_task_appeal_setup.h"
 void Task_AppealSetup(u8 taskId)
@@ -1155,6 +1192,8 @@ gTasks[taskId].data[0]++;
 #endif
 #endif
 #endif
+#endif
+
 #endif
 
 #endif
