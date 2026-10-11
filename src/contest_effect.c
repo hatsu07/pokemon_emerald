@@ -1,3 +1,53 @@
+#if defined(CONTEST_EFFECT_WAS_AT_LEAST_ONE_OPPONENT_JAMMED)
+#include "contest_matching_was_at_least_one_opponent_jammed.h"
+
+u8 WasAtLeastOneOpponentJammed(void)
+{
+    register int flagMask __asm__("r4");
+    u8 flagByte;
+    s16 results[4];
+    int n;
+    u8 other;
+    struct ContestResourcesProbe *res;
+    memset(results, 0, sizeof(results));
+    n = 0;
+    res = gContestResources;
+    while (gContestResources->runtime->targetList[n] != 0xff) {
+        other = gContestResources->runtime->targetList[n];
+        if (CanUnnerveContestant(other)) {
+            gContestResources->runtime->jam = gContestResources->runtime->jamForPrev;
+            if (gContestResources->status[other].flags10 & 4)
+                gContestResources->runtime->jam = (s16)gContestResources->runtime->jam * 2;
+            flagByte = gContestResources->status[other].flags10;
+            flagMask = 1;
+            flagMask &= flagByte;
+            if (flagMask) {
+                gContestResources->runtime->jam = 10;
+                SetContestantEffectStringID(other, 47);
+            } else {
+                gContestResources->runtime->jam -= gContestResources->status[other].jamReduction;
+                if ((s16)gContestResources->runtime->jam <= 0) {
+                    gContestResources->runtime->jam = flagMask;
+                    SetContestantEffectStringID(other, 46);
+                } else {
+                    JamContestant(other, (u8)gContestResources->runtime->jam);
+                    SetStartledString(other, (u8)gContestResources->runtime->jam);
+                    results[other] = gContestResources->runtime->jam;
+                }
+            }
+        }
+        n++;
+    }
+    for (n = 0; n <= 3; n++) {
+        if (results[n] != 0) return 1;
+    }
+    return 0;
+}
+
+/* JP: ROM padding after the C function is a zero halfword, not a Thumb NOP. */
+__asm__(".hword 0");
+
+#else
 #if defined(CONTEST_EFFECT_SCRAMBLE_NEXT_TURN_ORDER)
 #include "contest_matching_scramble_next_turn_order.h"
 
@@ -811,6 +861,8 @@ gContestResources->status[gContestResources->runtime->currentContestant].jam=amo
 #endif
 #endif
 #endif
+#endif
+
 #endif
 
 #endif
