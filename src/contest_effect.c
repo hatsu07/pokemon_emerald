@@ -1,3 +1,22 @@
+#if defined(CONTEST_JAM_BY_MOVE_CATEGORY)
+#include "contest_matching_jam_move_category.h"
+
+void JamByMoveCategory(u8 category) {
+
+int hit=0;
+int i;
+int offset;for(i=0,offset=0;i<=3;offset+=28,i++) {
+if(gContestResources->runtime->turnOrder[gContestResources->runtime->currentContestant] > gContestResources->runtime->turnOrder[i]){
+if(category == (((u32)(gContestMoves[(u32)(gContestResources->status[i].move)].category)<<29)>>29)){gContestResources->runtime->jamForPrev=40;}else{gContestResources->runtime->jamForPrev=10;}
+gContestResources->runtime->targetList[0]=(u8)i;
+gContestResources->runtime->targetList[1]=255;
+if(WasAtLeastOneOpponentJammed())hit++;
+}
+}
+if(hit==0) SetContestantEffectStringID2(gContestResources->runtime->currentContestant,54);
+}
+
+#else
 #if defined(CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONE)
 #include "contest_matching_previous_appeal.h"
 
@@ -615,6 +634,7 @@ u8 n=(u8)(Random()%10);u16 amount;
 if(n<=2){amount=10;SetContestantEffectStringID(gContestResources->runtime->currentContestant,26);}else if(n<=5){amount=20;SetContestantEffectStringID(gContestResources->runtime->currentContestant,27);}else if(n<=7){amount=40;SetContestantEffectStringID(gContestResources->runtime->currentContestant,28);}else if(n<=8){amount=60;SetContestantEffectStringID(gContestResources->runtime->currentContestant,29);}else{amount=80;SetContestantEffectStringID(gContestResources->runtime->currentContestant,30);}
 gContestResources->status[gContestResources->runtime->currentContestant].jam=amount;
 }
+#endif
 #endif
 #endif
 #endif

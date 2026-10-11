@@ -1,3 +1,26 @@
+#if defined(CONTEST_TASK_PRINT_ROUND_RESULT_TEXT)
+#include "contest_matching_round_result_text.h"
+
+void Task_PrintRoundResultText(u8 taskId) {
+register u8 *root __asm__("r2")=(u8 *)gTasks;
+register u32 offset __asm__("r1")=((((u32)taskId<<2)+(u32)taskId)<<3);
+struct TaskProbe *task=(struct TaskProbe *)((u32)offset+(u32)root);
+u8 effect;
+if(task->data[0]==0) {
+effect=gContestResources->status[(u32)gContestPlayerMonIndex*28+26];
+ContestClearGeneralTextWindow();
+StringCopy(gStringVar1,(gContestMons+2+((u32)gContestPlayerMonIndex<<6)));
+StringExpandPlaceholders(gStringVar4,sRoundResultTexts[effect]);
+Contest_StartTextPrinter(gStringVar4,1);
+task->data[0]++;
+} else if(Contest_RunTextPrinters()==0) {
+task->data[0]=0;
+task->func=Task_ReUpdateHeartSliders;
+ContestDebugDoPrint();
+}
+}
+
+#else
 #if defined(CONTEST_CREATE_JUDGE_SPRITE)
 #include "contest_matching_judge_sprite.h"
 
@@ -1051,6 +1074,7 @@ ContestClearGeneralTextWindow();StringExpandPlaceholders(gStringVar4,gDisplayedS
 gTasks[taskId].data[0]++;
 }else if(!Contest_RunTextPrinters()){gTasks[taskId].data[0]=0;gTasks[taskId].func=Task_TryShowMoveSelectScreen;}
 }
+#endif
 #endif
 #endif
 #endif
