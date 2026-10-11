@@ -1,3 +1,23 @@
+#if defined(CONTEST_TASK_TRY_START_NEXT_ROUND_OF_APPEALS)
+#include "contest_matching_try_start_next_round.h"
+
+void Task_TryStartNextRoundOfAppeals(u8 taskId)
+{
+u16 bg0;u16 bg1;
+bg0=GetGpuReg(8);
+bg1=GetGpuReg(12);
+
+((struct PriorityBits *)&bg0)->priority= 0;
+((struct PriorityBits *)&bg1)->priority= 0;
+SetGpuReg(8,bg0);
+SetGpuReg(12,bg1);
+gContestResources->contest->round++;
+if(gContestResources->contest->round==5){gTasks[taskId].func=Task_EndAppeals;}
+else{StartMoveApplauseMeterOnscreen();gTasks[taskId].func=Task_StartNewRoundOfAppeals;}
+
+}
+
+#else
 #if defined(CONTEST_TASK_PRINT_ROUND_RESULT_TEXT)
 #include "contest_matching_round_result_text.h"
 
@@ -1074,6 +1094,7 @@ ContestClearGeneralTextWindow();StringExpandPlaceholders(gStringVar4,gDisplayedS
 gTasks[taskId].data[0]++;
 }else if(!Contest_RunTextPrinters()){gTasks[taskId].data[0]=0;gTasks[taskId].func=Task_TryShowMoveSelectScreen;}
 }
+#endif
 #endif
 #endif
 #endif
