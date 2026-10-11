@@ -1,3 +1,37 @@
+#if defined(CONTEST_EFFECT_STARTLE_PREV_MONS2)
+#include "contest_matching_startle_prev_mons2.h"
+
+void ContestEffect_StartlePrevMons2(void)
+{
+
+int i;
+u8 hit=0;
+register int current __asm__("r5");
+u8 chance;
+int strength;
+current=gContestResources->runtime->currentContestant;
+if(gContestResources->runtime->turnOrder[current]!=0){
+for(i=0;i<=3;i++) {
+if(gContestResources->runtime->turnOrder[current]>gContestResources->runtime->turnOrder[i]) {
+gContestResources->runtime->victim=(u8)i;
+gContestResources->runtime->victimBackup=255;
+chance=(u8)(Random()%10);
+if(chance==0)strength=0;
+else if(chance<=2)strength=10;
+else if(chance<=4)strength=20;
+else if(chance<=6)strength=30;
+else if(chance<=8)strength=40;
+else strength=60;
+gContestResources->runtime->jam=(u16)strength;
+if(WasAtLeastOneOpponentJammed())hit++;
+}
+}
+}
+SetContestantEffectStringID(gContestResources->runtime->currentContestant,48);
+if(hit==0)SetContestantEffectStringID2(gContestResources->runtime->currentContestant,54);
+}
+
+#else
 #if defined(CONTEST_JAM_BY_MOVE_CATEGORY)
 #include "contest_matching_jam_move_category.h"
 
@@ -634,6 +668,7 @@ u8 n=(u8)(Random()%10);u16 amount;
 if(n<=2){amount=10;SetContestantEffectStringID(gContestResources->runtime->currentContestant,26);}else if(n<=5){amount=20;SetContestantEffectStringID(gContestResources->runtime->currentContestant,27);}else if(n<=7){amount=40;SetContestantEffectStringID(gContestResources->runtime->currentContestant,28);}else if(n<=8){amount=60;SetContestantEffectStringID(gContestResources->runtime->currentContestant,29);}else{amount=80;SetContestantEffectStringID(gContestResources->runtime->currentContestant,30);}
 gContestResources->status[gContestResources->runtime->currentContestant].jam=amount;
 }
+#endif
 #endif
 #endif
 #endif
