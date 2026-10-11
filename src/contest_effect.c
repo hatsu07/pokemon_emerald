@@ -1,3 +1,22 @@
+#if defined(CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONES)
+#include "contest_matching_appeal_as_good_as_prev_ones.h"
+
+void ContestEffect_AppealAsGoodAsPrevOnes(void)
+{
+int i=0; int sum=0;
+struct ContestResourcesProbe *res=gContestResources;
+struct ContestRuntimeProbe *rt=res->runtime;
+u8 rank=rt->turnOrder[rt->currentContestant];
+for(;i<=3;i++) {
+if(rank>rt->turnOrder[i])sum+=res->status[i].appeal;
+}
+if(sum<0)sum=0;
+if(gContestResources->runtime->turnOrder[gContestResources->runtime->currentContestant]==0 || sum==0) { SetContestantEffectStringID((u8)gContestResources->runtime->currentContestant,18); } else { gContestResources->status[gContestResources->runtime->currentContestant].appeal += sum/2;
+SetContestantEffectStringID((u8)gContestResources->runtime->currentContestant,17); }
+gContestResources->status[gContestResources->runtime->currentContestant].appeal = RoundTowardsZero(gContestResources->status[gContestResources->runtime->currentContestant].appeal);
+}
+
+#else
 #if defined(CONTEST_EFFECT_BETTER_IF_DIFF_TYPE)
 #include "contest_matching_better_if_diff_type.h"
 
@@ -691,6 +710,7 @@ u8 n=(u8)(Random()%10);u16 amount;
 if(n<=2){amount=10;SetContestantEffectStringID(gContestResources->runtime->currentContestant,26);}else if(n<=5){amount=20;SetContestantEffectStringID(gContestResources->runtime->currentContestant,27);}else if(n<=7){amount=40;SetContestantEffectStringID(gContestResources->runtime->currentContestant,28);}else if(n<=8){amount=60;SetContestantEffectStringID(gContestResources->runtime->currentContestant,29);}else{amount=80;SetContestantEffectStringID(gContestResources->runtime->currentContestant,30);}
 gContestResources->status[gContestResources->runtime->currentContestant].jam=amount;
 }
+#endif
 #endif
 #endif
 #endif
