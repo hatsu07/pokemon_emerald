@@ -1,3 +1,28 @@
+#if defined(CONTEST_EFFECT_BADLY_STARTLE_MONS_WITH_GOOD_APPEALS)
+#include "contest_matching_badly_startle_mons_with_good_appeals.h"
+
+void ContestEffect_BadlyStartleMonsWithGoodAppeals(void)
+{
+u8 hit=0;
+int i=0;
+
+int off=0;
+for(;i<=3;off+=28,i++) {
+if(gContestResources->runtime->turnOrder[gContestResources->runtime->currentContestant]>gContestResources->runtime->turnOrder[i]) {
+if(gContestResources->status[i].appeal>0) {
+gContestResources->runtime->jam=(gContestResources->status[i].appeal+(int)((u32)gContestResources->status[i].appeal>>31))>>1;
+gContestResources->runtime->jam=RoundUp((s16)gContestResources->runtime->jam);
+} else {gContestResources->runtime->jam=10;}
+gContestResources->runtime->target=(u8)i;
+gContestResources->runtime->targetBackup=0xff;
+if(WasAtLeastOneOpponentJammed()) hit=(u8)(hit+1);
+}
+}
+if(hit==0)SetContestantEffectStringID2((u8)gContestResources->runtime->currentContestant,54);
+SetContestantEffectStringID((u8)gContestResources->runtime->currentContestant,48);
+}
+
+#else
 #if defined(CONTEST_EFFECT_STARTLE_MON_WITH_JUDGES_ATTENTION)
 #include "contest_matching_startle_mon_with_judges_attention.h"
 
@@ -735,6 +760,7 @@ u8 n=(u8)(Random()%10);u16 amount;
 if(n<=2){amount=10;SetContestantEffectStringID(gContestResources->runtime->currentContestant,26);}else if(n<=5){amount=20;SetContestantEffectStringID(gContestResources->runtime->currentContestant,27);}else if(n<=7){amount=40;SetContestantEffectStringID(gContestResources->runtime->currentContestant,28);}else if(n<=8){amount=60;SetContestantEffectStringID(gContestResources->runtime->currentContestant,29);}else{amount=80;SetContestantEffectStringID(gContestResources->runtime->currentContestant,30);}
 gContestResources->status[gContestResources->runtime->currentContestant].jam=amount;
 }
+#endif
 #endif
 #endif
 #endif
