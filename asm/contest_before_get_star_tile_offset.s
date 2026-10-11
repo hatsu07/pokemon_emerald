@@ -5787,68 +5787,7 @@ _080DAA08: .4byte gSprites
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_63, "ax", %progbits
 
-	thumb_func_start GetMoveEffectSymbolTileOffset_JP
-GetMoveEffectSymbolTileOffset_JP:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsls r1, r1, #0x18
-	lsrs r3, r1, #0x18
-	ldr r2, _080DAA78
-	ldr r1, _080DAA7C
-	lsrs r0, r0, #0xd
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r0, [r0]
-	cmp r0, #8
-	bhi _080DAAB8
-	lsls r0, r0, #2
-	ldr r1, _080DAA80
-	adds r0, r0, r1
-	ldr r0, [r0]
-	mov pc, r0
-	.align 2, 0
-_080DAA78: .4byte gContestEffects
-_080DAA7C: .4byte gContestMoves
-_080DAA80: .4byte .LGetMoveEffectSymbolTileOffset_JP_JumpTable
-.LGetMoveEffectSymbolTileOffset_JP_JumpTable: @ jump table
-	.4byte _080DAAA8 @ case 0
-	.4byte _080DAAA8 @ case 1
-	.4byte _080DAAB0 @ case 2
-	.4byte _080DAAB0 @ case 3
-	.4byte _080DAAB8 @ case 4
-	.4byte _080DAAB8 @ case 5
-	.4byte _080DAAB8 @ case 6
-	.4byte _080DAAB8 @ case 7
-	.4byte _080DAAA8 @ case 8
-_080DAAA8:
-	ldr r0, _080DAAAC
-	b _080DAABA
-	.align 2, 0
-_080DAAAC: .4byte 0x9082
-_080DAAB0:
-	ldr r0, _080DAAB4
-	b _080DAABA
-	.align 2, 0
-_080DAAB4: .4byte 0x9088
-_080DAAB8:
-	ldr r0, _080DAAD0
-_080DAABA:
-	lsls r1, r3, #0xc
-	movs r2, #0x90
-	lsls r2, r2, #8
-	adds r1, r1, r2
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	adds r0, r0, r1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080DAAD0: .4byte 0x9086
-	thumb_func_end GetMoveEffectSymbolTileOffset_JP
+	.section .text.contest_c_contest_before_get_star_tile_offset_64, "ax", %progbits
 
 	thumb_func_start GetMoveEffectSymbolTileOffset
 GetMoveEffectSymbolTileOffset:
@@ -6031,26 +5970,26 @@ _080DAC40: .4byte gText_Slash
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_64, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_65, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_66, "ax", %progbits

@@ -1,3 +1,17 @@
+#if defined(CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET_JP)
+#include "contest_matching_move_effect_symbol_tile_offset_jp.h"
+
+u16 GetMoveEffectSymbolTileOffset_JP(u16 move,u8 index)
+{
+s16 val;
+u8 type;
+
+type=gContestEffects[gContestMoves[move].effect].type;
+switch(type){case 0:case 1:case 8:val=0x9082;break;case 2:case 3:val=0x9088;break;default:val=0x9086;break;}
+{int io=((u32)index<<12)+0x9000;return (u16)((s16)val+io);}
+}
+
+#else
 #if defined(CONTEST_TASK_TRY_START_NEXT_ROUND_OF_APPEALS)
 #include "contest_matching_try_start_next_round.h"
 
@@ -1094,6 +1108,7 @@ ContestClearGeneralTextWindow();StringExpandPlaceholders(gStringVar4,gDisplayedS
 gTasks[taskId].data[0]++;
 }else if(!Contest_RunTextPrinters()){gTasks[taskId].data[0]=0;gTasks[taskId].func=Task_TryShowMoveSelectScreen;}
 }
+#endif
 #endif
 #endif
 #endif
