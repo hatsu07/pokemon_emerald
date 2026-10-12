@@ -1,3 +1,91 @@
+#if defined(CONTEST_CREATE_CONTEST_MON_FROM_PARTY)
+/* Matching C for the original contest ASM position (632 bytes). */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+extern u8 *StringCopy(u8 *, const u8 *);
+extern void StringGetEnd10(u8 *);
+extern u32 GetMonData();
+struct PokemonProbe { u8 bytes[100]; };
+struct ContestMonProbe {
+  u16 species;
+  u8 nickname[11];
+  u8 trainerName[8];
+  u8 trainerGfxId;
+  u8 pad16[2];
+  u32 unused18;
+  u8 pad1C[2];
+  u16 moves[4];
+  u8 cool, beauty, cute, smart, tough;
+  u8 pad2B;
+  u8 highestRank, gameCleared;
+  u8 pad2E[10];
+  u32 personality, otId;
+};
+typedef char ContestMonSizeCheck[(sizeof(struct ContestMonProbe) == 64) ? 1 : -1];
+extern struct PokemonProbe gPlayerParty[];
+extern struct ContestMonProbe gContestMons[];
+extern u8 gContestPlayerMonIndex;
+struct SaveBlock2Probe { u8 playerName[8]; u8 gender; };
+extern struct SaveBlock2Probe *gSaveBlock2Ptr;
+void CreateContestMonFromParty(u8 partyIndex)
+{
+    u8 buffer[20];
+    struct PokemonProbe *mon;
+    u16 item;
+    s16 cool, beauty, cute, smart, tough;
+    StringCopy(buffer, gSaveBlock2Ptr->playerName);
+    buffer[5] = 0xFF;
+    StringCopy(gContestMons[gContestPlayerMonIndex].trainerName, buffer);
+    if (gSaveBlock2Ptr->gender == 0)
+        gContestMons[gContestPlayerMonIndex].trainerGfxId = 0xD8;
+    else
+        gContestMons[gContestPlayerMonIndex].trainerGfxId = 0xD9;
+    gContestMons[gContestPlayerMonIndex].unused18 = 0;
+    gContestMons[gContestPlayerMonIndex].highestRank = 0;
+    mon = &gPlayerParty[partyIndex];
+    gContestMons[gContestPlayerMonIndex].species = GetMonData(mon, 11);
+    GetMonData(mon, 2, buffer);
+    StringGetEnd10(buffer);
+    StringCopy(gContestMons[gContestPlayerMonIndex].nickname, buffer);
+    gContestMons[gContestPlayerMonIndex].cool = GetMonData(mon, 22);
+    gContestMons[gContestPlayerMonIndex].beauty = GetMonData(mon, 23);
+    gContestMons[gContestPlayerMonIndex].cute = GetMonData(mon, 24);
+    gContestMons[gContestPlayerMonIndex].smart = GetMonData(mon, 33);
+    gContestMons[gContestPlayerMonIndex].tough = GetMonData(mon, 47);
+    gContestMons[gContestPlayerMonIndex].pad2B = GetMonData(mon, 48);
+    gContestMons[gContestPlayerMonIndex].moves[0] = GetMonData(mon, 13);
+    gContestMons[gContestPlayerMonIndex].moves[1] = GetMonData(mon, 14);
+    gContestMons[gContestPlayerMonIndex].moves[2] = GetMonData(mon, 15);
+    gContestMons[gContestPlayerMonIndex].moves[3] = GetMonData(mon, 16);
+    gContestMons[gContestPlayerMonIndex].personality = GetMonData(mon, 0);
+    gContestMons[gContestPlayerMonIndex].otId = GetMonData(mon, 1);
+    item = (u16)GetMonData(mon, 12);
+    cool = gContestMons[gContestPlayerMonIndex].cool;
+    beauty = gContestMons[gContestPlayerMonIndex].beauty;
+    cute = gContestMons[gContestPlayerMonIndex].cute;
+    smart = gContestMons[gContestPlayerMonIndex].smart;
+    tough = gContestMons[gContestPlayerMonIndex].tough;
+    if (item == 0xFE) cool += 20;
+    else if (item == 0xFF) beauty += 20;
+    else if (item == 0x100) cute += 20;
+    else if (item == 0x101) smart += 20;
+    else if (item == 0x102) tough += 20;
+    if (cool > 255) cool = 255;
+    if (beauty > 255) beauty = 255;
+    if (cute > 255) cute = 255;
+    if (smart > 255) smart = 255;
+    if (tough > 255) tough = 255;
+    gContestMons[gContestPlayerMonIndex].cool = cool;
+    gContestMons[gContestPlayerMonIndex].beauty = beauty;
+    gContestMons[gContestPlayerMonIndex].cute = cute;
+    gContestMons[gContestPlayerMonIndex].smart = smart;
+    gContestMons[gContestPlayerMonIndex].tough = tough;
+}
+#else
 #if defined(CONTEST_SET_CONTESTANTS)
 /* Matching C for the original contest ASM position (304 bytes). */
 typedef unsigned char u8;
@@ -899,3 +987,4 @@ void Task_LinkContest_CommunicateRngJP(u8 taskId)
 }
 #endif /* CONTEST_SET_LINK_AI_CONTESTANTS */
 #endif /* CONTEST_SET_CONTESTANTS */
+#endif /* CONTEST_CREATE_CONTEST_MON_FROM_PARTY */
