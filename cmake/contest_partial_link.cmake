@@ -4,6 +4,10 @@
 # Match SetContestants immediately before SetLinkAIContestants.
 # Match CreateContestMonFromParty before SetContestants.
 # Exact matched contest C slice: Task_ShowMoveSelectScreen
+# Exact matching C slice: Task_HandleMoveSelectInput
+add_agbcc_module(CONTEST_TASK_HANDLE_MOVE_SELECT_INPUT contest_task_handle_move_select_input NO_APPEND
+    SOURCE contest_link DEFINES CONTEST_TASK_HANDLE_MOVE_SELECT_INPUT)
+
 add_agbcc_module(CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN contest_task_show_move_select_screen NO_APPEND
     SOURCE contest_link DEFINES CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN)
 
@@ -381,6 +385,7 @@ add_custom_command(
         --c-slice "${CONTEST_TASK_DISPLAY_APPEAL_NUMBER_TEXT_C_OBJECT}"
         --c-slice "${CONTEST_TASK_TRY_SHOW_MOVE_SELECT_SCREEN_C_OBJECT}"
         --c-slice "${CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN_C_OBJECT}"
+        --c-slice "${CONTEST_TASK_HANDLE_MOVE_SELECT_INPUT_C_OBJECT}"
         --c-slice "${CONTEST_DRAW_MOVE_SELECT_ARROW_C_OBJECT}"
         --c-slice "${CONTEST_ERASE_MOVE_SELECT_ARROW_C_OBJECT}"
         --c-slice "${CONTEST_TASK_SELECTED_MOVE_C_OBJECT}"
@@ -458,6 +463,7 @@ add_custom_command(
         "${CONTEST_TASK_DISPLAY_APPEAL_NUMBER_TEXT_C_OBJECT}"
         "${CONTEST_TASK_TRY_SHOW_MOVE_SELECT_SCREEN_C_OBJECT}"
         "${CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN_C_OBJECT}"
+        "${CONTEST_TASK_HANDLE_MOVE_SELECT_INPUT_C_OBJECT}"
         "${CONTEST_DRAW_MOVE_SELECT_ARROW_C_OBJECT}"
         "${CONTEST_ERASE_MOVE_SELECT_ARROW_C_OBJECT}"
         "${CONTEST_TASK_SELECTED_MOVE_C_OBJECT}"

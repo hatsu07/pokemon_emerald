@@ -1,3 +1,106 @@
+#if defined(CONTEST_TASK_HANDLE_MOVE_SELECT_INPUT)
+/* Matching C: contest move-selection input (504 bytes). */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+struct ContestMonProbe { u8 before[30]; u16 moves[4]; u8 after[26]; };
+struct ContestMoveProbe { u8 effect; u8 second; u8 unused[6]; };
+struct ContestStatusProbe { u8 before[8]; u16 move; u8 after[11]; u8 flags; u8 tail[6]; };
+struct ContestVarsProbe { u8 moveSelection; u8 turnNumber; u8 unused[26]; };
+struct ContestResourceProbe { struct ContestVarsProbe *vars; struct ContestStatusProbe *statuses; };
+struct TaskProbe { void (*func)(u8); s16 data[16]; u8 trailing[4]; };
+struct MainProbe { u8 before[46]; u16 newKeys; u16 heldKeys; };
+extern struct ContestMonProbe gContestMons[];
+extern struct ContestMoveProbe gContestMoves[];
+extern struct ContestResourceProbe *gContestResources;
+extern struct TaskProbe gTasks[];
+extern struct MainProbe gMain;
+extern u8 gContestPlayerMonIndex;
+extern u16 gBattle_BG0_Y, gBattle_BG2_Y;
+extern const u8 gText_ColorLightShadowDarkGray[],gText_ColorBlue[];
+extern const u8 gMoveNames[][8];
+extern const u8 gText_Contest_AppealTurnPrompt[],gText_Contest_AppealTurnCannotParticipate[];
+extern u8 gStringVar4[],gDisplayedStringBattle[];
+extern u8 IsContestantAllowedToCombo(u8);
+extern u8 AreMovesContestCombo(u16,u16);
+extern u8 *StringCopy(u8 *,const u8 *);
+extern void FillWindowPixelBuffer(u8,u8);
+extern void Contest_PrintTextToBg0WindowStd(u8,const u8 *);
+extern void DrawMoveSelectArrow(s8);
+extern void EraseMoveSelectArrow(s8);
+extern void GetMoveEffectSymbolTileOffset(u16);
+extern void PlaySE(u16);
+extern void SetBottomSliderHeartsInvisibility(u8);
+extern u8 *ConvertIntToDecimalStringN(u8 *,s32,u8,u8);
+extern u8 Contest_IsMonsTurnDisabled(u8);
+extern void ContestClearGeneralTextWindow(void);
+extern u8 *StringExpandPlaceholders(u8 *,const u8 *);
+extern void Contest_StartTextPrinter(u8 *,u8);
+extern void Task_SelectedMove(u8);
+extern void Task_TryShowMoveSelectScreen(u8);
+extern void Task_HandleMoveSelectInput(u8);
+void Task_HandleMoveSelectInput(u8 taskId)
+{
+    u8 numMoves=0;
+    s32 i;
+    u8 *ptr;
+    for (i=0; i<4; i++) { if (gContestMons[gContestPlayerMonIndex].moves[i]) numMoves++; }
+    if ((gMain.newKeys & 1)) {
+
+        PlaySE(5);
+        gTasks[taskId].func=Task_SelectedMove;
+    } else {
+        switch (gMain.heldKeys) {
+        case 0x10: case 0x20: goto done;
+        case 2: goto do_cancel;
+        case 0x40: goto do_up;
+        case 0x80: goto do_down;
+        default: goto done;
+        }
+    do_cancel: {
+
+
+        PlaySE(5);
+        SetBottomSliderHeartsInvisibility(0);
+        ptr=ConvertIntToDecimalStringN(gDisplayedStringBattle,(gContestResources->vars->turnNumber+1),0,1);
+        if (!Contest_IsMonsTurnDisabled(gContestPlayerMonIndex))
+            StringCopy(ptr,gText_Contest_AppealTurnPrompt);
+        else StringCopy(ptr,gText_Contest_AppealTurnCannotParticipate);
+        ContestClearGeneralTextWindow();
+        StringExpandPlaceholders(gStringVar4,gDisplayedStringBattle);
+        Contest_StartTextPrinter(gStringVar4,0);
+        gBattle_BG0_Y=0;
+        gBattle_BG2_Y=0;
+        gTasks[taskId].func=Task_TryShowMoveSelectScreen;
+    }
+        goto done;
+    do_up: {
+
+        EraseMoveSelectArrow((s8)gContestResources->vars->moveSelection);
+        if (gContestResources->vars->moveSelection==0) gContestResources->vars->moveSelection=numMoves-1;
+        else gContestResources->vars->moveSelection=gContestResources->vars->moveSelection-1;
+        DrawMoveSelectArrow((s8)gContestResources->vars->moveSelection);
+        GetMoveEffectSymbolTileOffset(gContestMons[gContestPlayerMonIndex].moves[gContestResources->vars->moveSelection]);
+        if (numMoves>1) PlaySE(5);
+    }
+        goto done;
+    do_down: {
+
+        EraseMoveSelectArrow((s8)gContestResources->vars->moveSelection);
+        if (gContestResources->vars->moveSelection==numMoves-1) gContestResources->vars->moveSelection=0;
+        else gContestResources->vars->moveSelection=gContestResources->vars->moveSelection+1;
+        DrawMoveSelectArrow((s8)gContestResources->vars->moveSelection);
+        GetMoveEffectSymbolTileOffset(gContestMons[gContestPlayerMonIndex].moves[gContestResources->vars->moveSelection]);
+        if (numMoves>1) PlaySE(5);
+    }
+        goto done;
+    done: ;
+    }
+}
+#else
 #if defined(CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN)
 /* Matching C: contest move-selection screen (388 bytes). */
 typedef unsigned char u8;
@@ -1113,3 +1216,4 @@ void Task_LinkContest_CommunicateRngJP(u8 taskId)
 #endif /* CONTEST_SET_CONTESTANTS */
 #endif /* CONTEST_CREATE_CONTEST_MON_FROM_PARTY */
 #endif /* CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN / CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET */
+#endif /* CONTEST_TASK_HANDLE_MOVE_SELECT_INPUT */
