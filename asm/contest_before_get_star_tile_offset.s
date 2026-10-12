@@ -5007,184 +5007,10 @@ _080DA458: .4byte gContestMons
 _080DA45C: .4byte gContestMonPartyIndex
 	thumb_func_end SetContestants
 
-	thumb_func_start SetLinkAIContestants
-SetLinkAIContestants:
-	push {r4, r5, r6, r7, lr}
-	mov r7, r8
-	push {r7}
-	sub sp, #0x64
-	mov ip, r2
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r7, r1, #0x18
-	movs r6, #0
-	ldr r0, _080DA49C
-	ldrb r1, [r0]
-	mov r8, r0
-	cmp r1, #4
-	beq _080DA572
-	movs r5, #0
-	ldr r3, _080DA4A0
-	ldr r2, _080DA4A4
-_080DA484:
-	ldrb r0, [r3, #0x1c]
-	lsls r0, r0, #0x1e
-	lsrs r0, r0, #0x1e
-	cmp r7, r0
-	bne _080DA4F6
-	mov r0, ip
-	cmp r0, #1
-	bne _080DA4A8
-	ldrb r0, [r2]
-	cmp r0, #1
-	beq _080DA4F6
-	b _080DA4AE
-	.align 2, 0
-_080DA49C: .4byte gNumLinkContestPlayers
-_080DA4A0: .4byte gContestOpponents
-_080DA4A4: .4byte gPostgameContestOpponentFilter
-_080DA4A8:
-	ldrb r0, [r2]
-	cmp r0, #2
-	beq _080DA4F6
-_080DA4AE:
-	cmp r4, #0
-	bne _080DA4BA
-	ldrb r0, [r3, #0x1c]
-	lsls r0, r0, #0x1d
-	cmp r0, #0
-	blt _080DA4EA
-_080DA4BA:
-	cmp r4, #1
-	bne _080DA4C6
-	ldrb r0, [r3, #0x1c]
-	lsls r0, r0, #0x1c
-	cmp r0, #0
-	blt _080DA4EA
-_080DA4C6:
-	cmp r4, #2
-	bne _080DA4D2
-	ldrb r0, [r3, #0x1c]
-	lsls r0, r0, #0x1b
-	cmp r0, #0
-	blt _080DA4EA
-_080DA4D2:
-	cmp r4, #3
-	bne _080DA4DE
-	ldrb r0, [r3, #0x1c]
-	lsls r0, r0, #0x1a
-	cmp r0, #0
-	blt _080DA4EA
-_080DA4DE:
-	cmp r4, #4
-	bne _080DA4F6
-	ldrb r0, [r3, #0x1c]
-	lsls r0, r0, #0x19
-	cmp r0, #0
-	bge _080DA4F6
-_080DA4EA:
-	adds r0, r6, #0
-	adds r1, r0, #1
-	lsls r1, r1, #0x18
-	lsrs r6, r1, #0x18
-	add r0, sp
-	strb r5, [r0]
-_080DA4F6:
-	adds r3, #0x40
-	adds r2, #1
-	adds r5, #1
-	cmp r5, #0x5f
-	bls _080DA484
-	mov r3, sp
-	adds r1, r3, r6
-	movs r0, #0xff
-	strb r0, [r1]
-	movs r5, #0
-	mov r0, r8
-	ldrb r1, [r0]
-	movs r0, #4
-	subs r0, r0, r1
-	cmp r5, r0
-	bge _080DA572
-	ldr r7, _080DA580
-_080DA518:
-	bl GetContestRand
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	adds r1, r6, #0
-	bl __modsi3
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	ldr r0, _080DA584
-	ldrb r0, [r0]
-	adds r0, r0, r5
-	lsls r0, r0, #6
-	adds r0, r0, r7
-	ldr r2, _080DA588
-	mov r3, sp
-	adds r4, r3, r1
-	ldrb r1, [r4]
-	lsls r1, r1, #6
-	adds r1, r1, r2
-	movs r2, #0x40
-	bl memcpy
-	ldrb r0, [r4]
-	adds r3, r5, #1
-	subs r1, r6, #1
-	cmp r0, #0xff
-	beq _080DA560
-	adds r2, r4, #0
-_080DA554:
-	ldrb r0, [r2, #1]
-	strb r0, [r2]
-	adds r2, #1
-	ldrb r0, [r2]
-	cmp r0, #0xff
-	bne _080DA554
-_080DA560:
-	lsls r0, r1, #0x18
-	lsrs r6, r0, #0x18
-	adds r5, r3, #0
-	ldr r0, _080DA584
-	ldrb r1, [r0]
-	movs r0, #4
-	subs r0, r0, r1
-	cmp r5, r0
-	blt _080DA518
-_080DA572:
-	add sp, #0x64
-	pop {r3}
-	mov r8, r3
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080DA580: .4byte gContestMons
-_080DA584: .4byte gNumLinkContestPlayers
-_080DA588: .4byte gContestOpponents
-	thumb_func_end SetLinkAIContestants
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_54, "ax", %progbits
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_55, "ax", %progbits
-
-
 
 
 
@@ -5218,13 +5044,6 @@ _080DA588: .4byte gContestOpponents
 
 
 
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_57, "ax", %progbits
 
 
@@ -5239,18 +5058,18 @@ _080DA588: .4byte gContestOpponents
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_58, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -5281,7 +5100,26 @@ _080DA588: .4byte gContestOpponents
 
 
 
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_60, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -5293,27 +5131,33 @@ _080DA588: .4byte gContestOpponents
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_62, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_63, "ax", %progbits
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_64, "ax", %progbits
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_65, "ax", %progbits
 
 	thumb_func_start CreateContestantSprite
 CreateContestantSprite:
@@ -5479,28 +5323,28 @@ _080DAA08: .4byte gSprites
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_65, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_66, "ax", %progbits
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_67, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_68, "ax", %progbits
 
 	thumb_func_start GetMoveEffectSymbolTileOffset
 GetMoveEffectSymbolTileOffset:
@@ -5683,26 +5527,26 @@ _080DAC40: .4byte gText_Slash
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_68, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_69, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_70, "ax", %progbits

@@ -1,5 +1,9 @@
 # Match each contest function with its original code position.
 # NO_APPEND prevents linking the individual C slices twice.
+# Match SetLinkAIContestants at the original end of ASM section 53.
+add_agbcc_module(CONTEST_SET_LINK_AI_CONTESTANTS contest_set_link_ai_contestants NO_APPEND
+    SOURCE contest_link DEFINES CONTEST_SET_LINK_AI_CONTESTANTS)
+
 add_agbcc_module(ARE_MOVES_CONTEST_COMBO are_moves_contest_combo NO_APPEND
     SOURCE contest_effect DEFINES ARE_MOVES_CONTEST_COMBO)
 add_agbcc_module(CONTEST_EFFECT_HIGHLY_APPEALING contest_effect_highly_appealing NO_APPEND
@@ -394,6 +398,7 @@ add_custom_command(
         --c-slice "${CONTEST_FIELDCB_CONTEST_RETURN_TO_FIELD_C_OBJECT}"
         --c-slice "${CONTEST_TRY_PUT_PLAYER_LAST_C_OBJECT}"
         --c-slice "${CONTEST_IS_PLAYER_LINK_LEADER_C_OBJECT}"
+        --c-slice "${CONTEST_SET_LINK_AI_CONTESTANTS_C_OBJECT}"
         --c-slice "${CONTEST_GET_CONTEST_ENTRY_ELIGIBILITY_C_OBJECT}"
         --c-slice "${CONTEST_DRAW_CONTESTANT_WINDOW_TEXT_C_OBJECT}"
         --c-slice "${CONTEST_COPY_STRING_WITH_COLOR_C_OBJECT}"
@@ -466,6 +471,7 @@ add_custom_command(
         "${CONTEST_FIELDCB_CONTEST_RETURN_TO_FIELD_C_OBJECT}"
         "${CONTEST_TRY_PUT_PLAYER_LAST_C_OBJECT}"
         "${CONTEST_IS_PLAYER_LINK_LEADER_C_OBJECT}"
+        "${CONTEST_SET_LINK_AI_CONTESTANTS_C_OBJECT}"
         "${CONTEST_GET_CONTEST_ENTRY_ELIGIBILITY_C_OBJECT}"
         "${CONTEST_DRAW_CONTESTANT_WINDOW_TEXT_C_OBJECT}"
         "${CONTEST_COPY_STRING_WITH_COLOR_C_OBJECT}"
