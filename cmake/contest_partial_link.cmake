@@ -3,6 +3,14 @@
 # Match SetLinkAIContestants at the original end of ASM section 53.
 # Match SetContestants immediately before SetLinkAIContestants.
 # Match CreateContestMonFromParty before SetContestants.
+# Exact matched contest C slice: Task_ShowMoveSelectScreen
+add_agbcc_module(CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN contest_task_show_move_select_screen NO_APPEND
+    SOURCE contest_link DEFINES CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN)
+
+# Exact matched contest C slice: GetMoveEffectSymbolTileOffset
+add_agbcc_module(CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET contest_get_move_effect_symbol_tile_offset NO_APPEND
+    SOURCE contest_link DEFINES CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET)
+
 add_agbcc_module(CONTEST_CREATE_CONTEST_MON_FROM_PARTY contest_create_contest_mon_from_party NO_APPEND
     SOURCE contest_link DEFINES CONTEST_CREATE_CONTEST_MON_FROM_PARTY)
 
@@ -372,6 +380,7 @@ add_custom_command(
         --c-slice "${CONTEST_VBLANK_CB_BATTLE_C_OBJECT}"
         --c-slice "${CONTEST_TASK_DISPLAY_APPEAL_NUMBER_TEXT_C_OBJECT}"
         --c-slice "${CONTEST_TASK_TRY_SHOW_MOVE_SELECT_SCREEN_C_OBJECT}"
+        --c-slice "${CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN_C_OBJECT}"
         --c-slice "${CONTEST_DRAW_MOVE_SELECT_ARROW_C_OBJECT}"
         --c-slice "${CONTEST_ERASE_MOVE_SELECT_ARROW_C_OBJECT}"
         --c-slice "${CONTEST_TASK_SELECTED_MOVE_C_OBJECT}"
@@ -423,6 +432,7 @@ add_custom_command(
         --c-slice "${CONTEST_IS_SPECIES_NOT_UNOWN_C_OBJECT}"
         --c-slice "${CONTEST_SWAP_MOVE_DESC_AND_CONTEST_TILEMAPS_C_OBJECT}"
         --c-slice "${CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET_JP_C_OBJECT}"
+        --c-slice "${CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET_C_OBJECT}"
         --c-slice "${CONTEST_DRAW_MOVE_EFFECT_SYMBOL_C_OBJECT}"
         --c-slice "${CONTEST_DRAW_MOVE_EFFECT_SYMBOLS_C_OBJECT}"
     DEPENDS
@@ -447,6 +457,7 @@ add_custom_command(
         "${CONTEST_VBLANK_CB_BATTLE_C_OBJECT}"
         "${CONTEST_TASK_DISPLAY_APPEAL_NUMBER_TEXT_C_OBJECT}"
         "${CONTEST_TASK_TRY_SHOW_MOVE_SELECT_SCREEN_C_OBJECT}"
+        "${CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN_C_OBJECT}"
         "${CONTEST_DRAW_MOVE_SELECT_ARROW_C_OBJECT}"
         "${CONTEST_ERASE_MOVE_SELECT_ARROW_C_OBJECT}"
         "${CONTEST_TASK_SELECTED_MOVE_C_OBJECT}"
@@ -498,6 +509,7 @@ add_custom_command(
         "${CONTEST_IS_SPECIES_NOT_UNOWN_C_OBJECT}"
         "${CONTEST_SWAP_MOVE_DESC_AND_CONTEST_TILEMAPS_C_OBJECT}"
         "${CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET_JP_C_OBJECT}"
+        "${CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET_C_OBJECT}"
         "${CONTEST_DRAW_MOVE_EFFECT_SYMBOL_C_OBJECT}"
         "${CONTEST_DRAW_MOVE_EFFECT_SYMBOLS_C_OBJECT}"
         ${COMMON_ASM_DEPENDENCIES}

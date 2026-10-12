@@ -1,3 +1,127 @@
+#if defined(CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN)
+/* Matching C: contest move-selection screen (388 bytes). */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+struct ContestMonProbe { u8 before[30]; u16 moves[4]; u8 after[26]; };
+struct ContestMoveProbe { u8 effect; u8 second; u8 unused[6]; };
+struct ContestStatusProbe { u8 before[8]; u16 move; u8 after[11]; u8 flags; u8 tail[6]; };
+struct ContestVarsProbe { u8 moveSelection; u8 turnNumber; u8 unused[26]; };
+struct ContestResourceProbe { struct ContestVarsProbe *vars; struct ContestStatusProbe *statuses; };
+struct TaskProbe { void (*func)(u8); s16 data[16]; u8 trailing[4]; };
+struct MainProbe { u8 before[46]; u16 newKeys; u16 heldKeys; };
+extern struct ContestMonProbe gContestMons[];
+extern struct ContestMoveProbe gContestMoves[];
+extern struct ContestResourceProbe *gContestResources;
+extern struct TaskProbe gTasks[];
+extern struct MainProbe gMain;
+extern u8 gContestPlayerMonIndex;
+extern u16 gBattle_BG0_Y, gBattle_BG2_Y;
+extern const u8 gText_ColorLightShadowDarkGray[],gText_ColorBlue[];
+extern const u8 gMoveNames[][8];
+extern const u8 gText_Contest_AppealTurnPrompt[],gText_Contest_AppealTurnCannotParticipate[];
+extern u8 gStringVar4[],gDisplayedStringBattle[];
+extern u8 IsContestantAllowedToCombo(u8);
+extern u8 AreMovesContestCombo(u16,u16);
+extern u8 *StringCopy(u8 *,const u8 *);
+extern void FillWindowPixelBuffer(u8,u8);
+extern void Contest_PrintTextToBg0WindowStd(int,const u8 *);
+extern void DrawMoveSelectArrow(s8);
+extern void EraseMoveSelectArrow(s8);
+extern void GetMoveEffectSymbolTileOffset(u16);
+extern void PlaySE(u16);
+extern void SetBottomSliderHeartsInvisibility(u8);
+extern u8 *ConvertIntToDecimalStringN(u8 *,s32,u8,u8);
+extern u8 Contest_IsMonsTurnDisabled(u8);
+extern void ContestClearGeneralTextWindow(void);
+extern u8 *StringExpandPlaceholders(u8 *,const u8 *);
+extern void Contest_StartTextPrinter(u8 *,u8);
+extern void Task_SelectedMove(u8);
+extern void Task_TryShowMoveSelectScreen(u8);
+extern void Task_HandleMoveSelectInput(u8);
+void Task_ShowMoveSelectScreen(u8 taskId)
+{
+    int i;
+    u8 buffer[32];
+    u8 *p;
+    u16 move;
+    gBattle_BG0_Y = 160;
+    gBattle_BG2_Y = 160;
+    for (i=0;!((u32)i>3);i=(u8)(i+1)) {
+        move=gContestMons[gContestPlayerMonIndex].moves[i];
+        p=buffer;
+        if (gContestResources->statuses[gContestPlayerMonIndex].move != 0 && IsContestantAllowedToCombo(gContestPlayerMonIndex)
+            && AreMovesContestCombo(gContestResources->statuses[gContestPlayerMonIndex].move,move) && (gContestResources->statuses[gContestPlayerMonIndex].flags&16)) {
+            p=StringCopy(p,gText_ColorLightShadowDarkGray);
+        } else if (move != 0 && gContestResources->statuses[gContestPlayerMonIndex].move == move && gContestMoves[move].effect != 3) {
+            p=StringCopy(buffer,gText_ColorBlue);
+        }
+        p=StringCopy(p,gMoveNames[move]);
+        FillWindowPixelBuffer((u8)(i+9),0);
+        Contest_PrintTextToBg0WindowStd(i+9,buffer);
+    }
+    DrawMoveSelectArrow((s8)gContestResources->vars->moveSelection);
+    GetMoveEffectSymbolTileOffset(gContestMons[gContestPlayerMonIndex].moves[gContestResources->vars->moveSelection]);
+    gTasks[taskId].func = Task_HandleMoveSelectInput;
+}
+#elif defined(CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET)
+/* Matching C: move effect symbol tiles (368 bytes). */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+struct ContestMoveProbe { u8 effect; u8 category:3; u8 combo:5; u8 unused[6]; };
+struct ContestEffectProbe { u8 unused; u8 appeal; u8 jam; u8 more; };
+typedef char MoveStrideCheck[(sizeof(struct ContestMoveProbe)==8)?1:-1];
+typedef char EffectStrideCheck[(sizeof(struct ContestEffectProbe)==4)?1:-1];
+extern struct ContestMoveProbe gContestMoves[];
+extern struct ContestEffectProbe gContestEffects[];
+extern const u8 *gContestMoveEffectDescriptionTable[];
+extern const u8 gText_Slash[];
+extern void ContestBG_FillBoxWithIncrementingTile(u32,u32,u32,u32,u32,u32,u32,u32);
+extern void ContestBG_FillBoxWithTile(u32,u32,u32,u32,u32,u32,u32);
+extern void FillWindowPixelBuffer(u8,u8);
+extern void Contest_PrintTextToBg0WindowStd(u8,const u8 *);
+void GetMoveEffectSymbolTileOffset(u16 move)
+{
+    u8 category;
+    u8 appeal;
+    u8 jam;
+    u32 tile;
+    category = gContestMoves[move].category;
+    tile = 0x4040;
+    if (category != 0) {
+        tile += 5;
+        if (category != 1) {
+            tile += 5;
+            if (category != 2) {
+                tile += 0x40;
+                if (category == 3) tile -= 0x20;
+            }
+        }
+    }
+    ContestBG_FillBoxWithIncrementingTile(0,tile,11,31,5,1,17,1);
+    ContestBG_FillBoxWithIncrementingTile(0,tile+16,11,32,5,1,17,1);
+    if (gContestEffects[gContestMoves[move].effect].appeal == 0xFF) appeal = 0;
+    else appeal = gContestEffects[gContestMoves[move].effect].appeal / 10;
+    if (appeal > 8) appeal = 8;
+    ContestBG_FillBoxWithTile(0,0x5035,21,31,8,1,17);
+    ContestBG_FillBoxWithTile(0,0x5012,21,31,appeal,1,17);
+    if (gContestEffects[gContestMoves[move].effect].jam == 0xFF) jam = 0;
+    else jam = gContestEffects[gContestMoves[move].effect].jam / 10;
+    if (jam > 8) jam = 8;
+    ContestBG_FillBoxWithTile(0,0x5036,21,32,8,1,17);
+    ContestBG_FillBoxWithTile(0,0x5014,21,32,jam,1,17);
+    FillWindowPixelBuffer(14,0);
+    Contest_PrintTextToBg0WindowStd(14,gContestMoveEffectDescriptionTable[gContestMoves[move].effect]);
+    Contest_PrintTextToBg0WindowStd(13,gText_Slash);
+}
+#else
 #if defined(CONTEST_CREATE_CONTEST_MON_FROM_PARTY)
 /* Matching C for the original contest ASM position (632 bytes). */
 typedef unsigned char u8;
@@ -988,3 +1112,4 @@ void Task_LinkContest_CommunicateRngJP(u8 taskId)
 #endif /* CONTEST_SET_LINK_AI_CONTESTANTS */
 #endif /* CONTEST_SET_CONTESTANTS */
 #endif /* CONTEST_CREATE_CONTEST_MON_FROM_PARTY */
+#endif /* CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN / CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET */
