@@ -1,3 +1,169 @@
+#if defined(CONTEST_CB2_START_CONTEST)
+/* JP matching C: CB2_StartContest; standalone .text and relocations independently verified. */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+struct MainCBProbe {u8 pad[0x438];u8 state;};
+extern struct MainCBProbe gMain;
+struct MonSpritesGfxCBProbe {void *firstDecompressed; void *secondDecompressed;};
+extern struct MonSpritesGfxCBProbe *gMonSpritesGfxPtr;
+struct ContestInnerCBProbe {u8 pad[8];u8 mainTaskId;u8 other[0x50];u8 contestSetupState;};
+struct ContestOuterCBProbe {struct ContestInnerCBProbe *contest;};
+extern struct ContestOuterCBProbe *gContestResources;
+extern u8 sContestBgCopyFlags;
+struct PFProbe {u8 pad[8];u16 other:7;u16 bufferTransferDisabled:1;}; extern struct PFProbe gPaletteFade;
+extern u8 gReservedSpritePaletteCount;
+extern u8 gLinkContestFlags;
+extern u16 gBattle_BG1_X, gBattle_BG1_Y;
+extern void AllocContestResources(void);
+extern void AllocateMonSpritesGfx(void);
+extern void Free(void *);
+extern void *AllocZeroed(u32);
+extern void SetVBlankCallback(void (*)(void));
+extern void InitContestInfoBgs(void);
+extern void InitContestWindows(void);
+extern void SetupContestGpuRegs(void);
+extern void ScanlineEffect_Clear(void);
+extern void ResetPaletteFade(void);
+extern void ResetSpriteData(void);
+extern void ResetTasks(void);
+extern void FreeAllSpritePalettes(void);
+extern void ClearBattleMonForms(void);
+extern void InitContestResources(void);
+extern u8 SetupContestGraphics(u8 *);
+extern void SetBgForCurtainDrop(void);
+extern void BeginFastPaletteFade(u8);
+extern void vblank_cb_battle(void);
+extern u8 CreateTask(void (*)(u8),u8);
+extern void Task_StartContestWaitFade(u8);
+extern void SetMainCallback2(void (*)(void));
+extern void CB2_ContestMain(void);
+extern void LoadWirelessStatusIndicatorSpriteGfx(void);
+extern void CreateWirelessStatusIndicatorSprite(u8,u8);
+
+extern u8 EWRAM_START[];
+__asm__(".set EWRAM_START, 0x02000000");
+void CB2_StartContest(void)
+{
+    switch (gMain.state) {
+case 0:
+        sContestBgCopyFlags = 0;
+        AllocContestResources();
+        AllocateMonSpritesGfx();
+        Free(gMonSpritesGfxPtr->firstDecompressed);
+        gMonSpritesGfxPtr->firstDecompressed = 0;
+        gMonSpritesGfxPtr->firstDecompressed = AllocZeroed(0x4000);
+        SetVBlankCallback(0);
+        InitContestInfoBgs();
+        InitContestWindows();
+        SetupContestGpuRegs();
+        ScanlineEffect_Clear();
+        ResetPaletteFade();
+        gPaletteFade.bufferTransferDisabled = 1;
+        ResetSpriteData();
+        ResetTasks();
+        FreeAllSpritePalettes();
+        gReservedSpritePaletteCount = 4;
+        EWRAM_START[0x1a000] = 0;
+        ClearBattleMonForms();
+        InitContestResources();
+        gMain.state++;
+        break;
+case 1:
+        gMain.state = 2;
+        break;
+case 2:
+        if (SetupContestGraphics(&gContestResources->contest->contestSetupState)) {
+            gContestResources->contest->contestSetupState = 0;
+            gMain.state++;
+        }
+        break;
+case 3:
+        SetBgForCurtainDrop();
+        gBattle_BG1_X = 0;
+        gBattle_BG1_Y = 0;
+        BeginFastPaletteFade(2);
+        gPaletteFade.bufferTransferDisabled = 0;
+        SetVBlankCallback(vblank_cb_battle);
+        gContestResources->contest->mainTaskId = CreateTask(Task_StartContestWaitFade, 10);
+        SetMainCallback2(CB2_ContestMain);
+        if (gLinkContestFlags & 2) {
+            LoadWirelessStatusIndicatorSpriteGfx();
+            CreateWirelessStatusIndicatorSprite(8, 8);
+        }
+        break;
+    }
+}
+#elif defined(CONTEST_CREATE_CONTESTANT_SPRITE)
+/* JP matching C: CreateContestantSprite; standalone .text and relocations independently verified. */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+struct SpritePaletteProbe {u16 attr0;u16 attr1;u16 tileNum:10;u16 priority:2;u16 paletteNum:4;u16 affineParam;};
+struct SpriteProbe {
+    struct SpritePaletteProbe oam;
+    u8 pad0[8];
+    const void *affineAnims;
+    u8 pad1[8];
+    void (*callback)(void);
+    u8 pad2[14];
+    s16 data[8];
+    u8 pad3[5];
+    u8 subpriority;
+};
+struct MonPicProbe {void *data;u32 tag;};
+struct MonGfxSpriteProbe {void *first; u8 *spriteBack;};
+extern struct MonPicProbe gMonBackPicTable[];
+extern struct MonGfxSpriteProbe *gMonSpritesGfxPtr;
+extern u8 gContestPlayerMonIndex;
+extern u8 gMultiuseSpriteTemplate[];
+extern struct SpriteProbe gSprites[];
+extern const void *gAffineAnims_BattleSpriteContest[];
+extern const void *gAffineAnims_BattleSpriteOpponentSide[];
+extern void gPriorityABattleAnimSpriteCallbackDummy(void);
+extern u16 SanitizeSpecies(u16);
+extern void HandleLoadSpecialPokePic_2(const struct MonPicProbe *,u8 *,u16,u32);
+extern void HandleLoadSpecialPokePic_DontHandleDeoxys(const struct MonPicProbe *,u8 *,u16,u32);
+extern const void *GetMonSpritePalFromSpeciesAndPersonality(u16,u32,u32);
+extern void LoadCompressedPalette(const void *,u16,u16);
+extern void SetMultiuseSpriteTemplateToPokemon(u16,u8);
+extern u8 GetBattlerSpriteFinal_Y(u8,u16,u8);
+extern u8 CreateSprite(const void *,s16,s16,u8);
+extern u8 GetBattlerSpriteSubpriority(u8);
+extern u8 IsSpeciesNotUnown(u16);
+extern void StartSpriteAffineAnim(struct SpriteProbe *,u8);
+u8 CreateContestantSprite(u16 species, u32 otId, u32 personality, u32 index)
+{
+    u8 spriteId;
+    species = SanitizeSpecies(species);
+    if (index == gContestPlayerMonIndex) {
+        HandleLoadSpecialPokePic_2(&gMonBackPicTable[species], gMonSpritesGfxPtr->spriteBack, species, personality);
+    } else {
+        HandleLoadSpecialPokePic_DontHandleDeoxys(&gMonBackPicTable[species], gMonSpritesGfxPtr->spriteBack, species, personality);
+    }
+    LoadCompressedPalette(GetMonSpritePalFromSpeciesAndPersonality(species, otId, personality), 0x120, 0x20);
+    SetMultiuseSpriteTemplateToPokemon(species, 0);
+    spriteId = CreateSprite(gMultiuseSpriteTemplate, 0x70, GetBattlerSpriteFinal_Y(2, species, 0), 30);
+    gSprites[spriteId].oam.paletteNum = 2;
+    gSprites[spriteId].oam.priority = 2;
+    gSprites[spriteId].subpriority = GetBattlerSpriteSubpriority(2);
+    gSprites[spriteId].callback = gPriorityABattleAnimSpriteCallbackDummy;
+    gSprites[spriteId].data[0] = gSprites[spriteId].oam.paletteNum;
+    gSprites[spriteId].data[2] = species;
+    if (IsSpeciesNotUnown(species))
+        gSprites[spriteId].affineAnims = gAffineAnims_BattleSpriteContest;
+    else
+        gSprites[spriteId].affineAnims = gAffineAnims_BattleSpriteOpponentSide;
+    StartSpriteAffineAnim(&gSprites[spriteId], 0);
+    return spriteId;
+}
+#else
 #if defined(CONTEST_TASK_RAISE_CURTAIN_AT_START)
 /* JP matching C: curtain raising startup task; .text jump-table addends are rebased at partial link. */
 typedef unsigned char u8;
@@ -1296,3 +1462,4 @@ void Task_LinkContest_CommunicateRngJP(u8 taskId)
 #endif /* CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN / CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET */
 #endif /* CONTEST_TASK_HANDLE_MOVE_SELECT_INPUT */
 #endif /* CONTEST_TASK_RAISE_CURTAIN_AT_START */
+#endif /* CONTEST_CB2_START_CONTEST / CONTEST_CREATE_CONTESTANT_SPRITE */

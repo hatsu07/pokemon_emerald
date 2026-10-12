@@ -267,194 +267,27 @@ _080D71B0: .4byte gContestantTurnOrder
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_9, "ax", %progbits
 
-	thumb_func_start CB2_StartContest
-CB2_StartContest:
-	push {r4, r5, r6, lr}
-	ldr r0, _080D736C
-	movs r1, #0x87
-	lsls r1, r1, #3
-	adds r6, r0, r1
-	ldrb r5, [r6]
-	cmp r5, #1
-	beq _080D7400
-	cmp r5, #1
-	bgt _080D7370
-	cmp r5, #0
-	beq _080D737A
-	b _080D7482
-	.align 2, 0
-_080D736C: .4byte gMain
-_080D7370:
-	cmp r5, #2
-	beq _080D7406
-	cmp r5, #3
-	beq _080D7430
-	b _080D7482
-_080D737A:
-	ldr r0, _080D73EC
-	strb r5, [r0]
-	bl AllocContestResources
-	bl AllocateMonSpritesGfx
-	ldr r4, _080D73F0
-	ldr r0, [r4]
-	ldr r0, [r0]
-	bl Free
-	ldr r0, [r4]
-	str r5, [r0]
-	movs r0, #0x80
-	lsls r0, r0, #7
-	bl AllocZeroed
-	ldr r1, [r4]
-	str r0, [r1]
-	movs r0, #0
-	bl SetVBlankCallback
-	bl InitContestInfoBgs
-	bl InitContestWindows
-	bl SetupContestGpuRegs
-	bl ScanlineEffect_Clear
-	bl ResetPaletteFade
-	ldr r2, _080D73F4
-	ldrb r0, [r2, #8]
-	movs r1, #0x80
-	orrs r0, r1
-	strb r0, [r2, #8]
-	bl ResetSpriteData
-	bl ResetTasks
-	bl FreeAllSpritePalettes
-	ldr r1, _080D73F8
-	movs r0, #4
-	strb r0, [r1]
-	ldr r0, _080D73FC
-	movs r1, #0xd0
-	lsls r1, r1, #9
-	adds r0, r0, r1
-	strb r5, [r0]
-	bl ClearBattleMonForms
-	bl InitContestResources
-	b _080D7422
-	.align 2, 0
-_080D73EC: .4byte sContestBgCopyFlags
-_080D73F0: .4byte gMonSpritesGfxPtr
-_080D73F4: .4byte gPaletteFade
-_080D73F8: .4byte gReservedSpritePaletteCount
-_080D73FC: .4byte EWRAM_START
-_080D7400:
-	movs r0, #2
-	strb r0, [r6]
-	b _080D7482
-_080D7406:
-	ldr r4, _080D742C
-	ldr r0, [r4]
-	ldr r0, [r0]
-	adds r0, #0x59
-	bl SetupContestGraphics
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _080D7482
-	ldr r0, [r4]
-	ldr r0, [r0]
-	adds r0, #0x59
-	movs r1, #0
-	strb r1, [r0]
-_080D7422:
-	ldrb r0, [r6]
-	adds r0, #1
-	strb r0, [r6]
-	b _080D7482
-	.align 2, 0
-_080D742C: .4byte gContestResources
-_080D7430:
-	bl SetBgForCurtainDrop
-	ldr r0, _080D7488
-	movs r1, #0
-	strh r1, [r0]
-	ldr r0, _080D748C
-	strh r1, [r0]
-	movs r0, #2
-	bl BeginFastPaletteFade
-	ldr r2, _080D7490
-	ldrb r1, [r2, #8]
-	movs r0, #0x7f
-	ands r0, r1
-	strb r0, [r2, #8]
-	ldr r0, _080D7494
-	bl SetVBlankCallback
-	ldr r0, _080D7498
-	movs r1, #0xa
-	bl CreateTask
-	ldr r1, _080D749C
-	ldr r1, [r1]
-	ldr r1, [r1]
-	strb r0, [r1, #8]
-	ldr r0, _080D74A0
-	bl SetMainCallback2
-	ldr r0, _080D74A4
-	ldrb r1, [r0]
-	movs r0, #2
-	ands r0, r1
-	cmp r0, #0
-	beq _080D7482
-	bl LoadWirelessStatusIndicatorSpriteGfx
-	movs r0, #8
-	movs r1, #8
-	bl CreateWirelessStatusIndicatorSprite
-_080D7482:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080D7488: .4byte gBattle_BG1_X
-_080D748C: .4byte gBattle_BG1_Y
-_080D7490: .4byte gPaletteFade
-_080D7494: .4byte vblank_cb_battle
-_080D7498: .4byte Task_StartContestWaitFade
-_080D749C: .4byte gContestResources
-_080D74A0: .4byte CB2_ContestMain
-_080D74A4: .4byte gLinkContestFlags
-	thumb_func_end CB2_StartContest
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_10, "ax", %progbits
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_11, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_12, "ax", %progbits
 
@@ -494,7 +327,31 @@ _080D74A4: .4byte gLinkContestFlags
 
 
 
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_14, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_15, "ax", %progbits
 
 	thumb_func_start SetupContestGraphics
 SetupContestGraphics:
@@ -786,25 +643,16 @@ _080D78E4:
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_15, "ax", %progbits
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_16, "ax", %progbits
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_17, "ax", %progbits
+
+
+
+
+
+
+
 
 
 
@@ -817,47 +665,32 @@ _080D78E4:
 
 
 
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_19, "ax", %progbits
-
-
-
-
-
-
 
 
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_20, "ax", %progbits
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_21, "ax", %progbits
 
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_21, "ax", %progbits
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_22, "ax", %progbits
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_23, "ax", %progbits
+
 
 
 
@@ -894,13 +727,18 @@ _080D78E4:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_25, "ax", %progbits
-
-
-
-
-
-
 
 
 
@@ -920,14 +758,19 @@ _080D78E4:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_27, "ax", %progbits
-
-
-
-
-
-
-
 
 
 
@@ -948,14 +791,28 @@ _080D78E4:
 
 
 
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_29, "ax", %progbits
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_30, "ax", %progbits
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_31, "ax", %progbits
 
 	thumb_func_start Task_DoAppeals
 Task_DoAppeals:
@@ -3587,29 +3444,8 @@ _080D98E4:
 
 
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_31, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_32, "ax", %progbits
+
 
 
 
@@ -3635,29 +3471,38 @@ _080D98E4:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_34, "ax", %progbits
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_35, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -3681,14 +3526,10 @@ _080D98E4:
 
 
 
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_37, "ax", %progbits
+
+
+
 
 
 
@@ -3720,24 +3561,24 @@ _080D98E4:
 
 
 
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_39, "ax", %progbits
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_40, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_41, "ax", %progbits
 
@@ -3755,11 +3596,7 @@ _080D98E4:
 
 
 
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_42, "ax", %progbits
-
 
 
 
@@ -3800,25 +3637,40 @@ _080D98E4:
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_44, "ax", %progbits
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_45, "ax", %progbits
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_46, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -3828,19 +3680,7 @@ _080D98E4:
 
 
 
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_48, "ax", %progbits
-
-
-
 
 
 
@@ -3867,6 +3707,10 @@ _080D98E4:
 
 
 
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_50, "ax", %progbits
 
 
@@ -3880,11 +3724,7 @@ _080D98E4:
 
 
 
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_51, "ax", %progbits
-
-
 
 
 
@@ -3914,6 +3754,8 @@ _080D98E4:
 
 
 
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_53, "ax", %progbits
 
 
@@ -3929,18 +3771,9 @@ _080D98E4:
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_54, "ax", %progbits
+
+
 
 
 
@@ -3986,10 +3819,31 @@ _080D98E4:
 
 
 
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_56, "ax", %progbits
 
-	.section .text.contest_c_contest_before_get_star_tile_offset_57, "ax", %progbits
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_57, "ax", %progbits
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_58, "ax", %progbits
 
@@ -4000,22 +3854,7 @@ _080D98E4:
 	.section .text.contest_c_contest_before_get_star_tile_offset_60, "ax", %progbits
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_61, "ax", %progbits
-
-
 
 
 
@@ -4049,13 +3888,6 @@ _080D98E4:
 
 
 
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_63, "ax", %progbits
 
 
@@ -4070,18 +3902,18 @@ _080D98E4:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_64, "ax", %progbits
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -4112,7 +3944,26 @@ _080D98E4:
 
 
 
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_66, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -4124,245 +3975,113 @@ _080D98E4:
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_68, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_69, "ax", %progbits
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_70, "ax", %progbits
-
-	thumb_func_start CreateContestantSprite
-CreateContestantSprite:
-	push {r4, r5, r6, r7, lr}
-	mov r7, r8
-	push {r7}
-	adds r7, r1, #0
-	adds r6, r2, #0
-	adds r4, r3, #0
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-	adds r0, r5, #0
-	bl SanitizeSpecies
-	adds r5, r0, #0
-	ldr r0, _080DA910
-	ldrb r0, [r0]
-	cmp r4, r0
-	bne _080DA91C
-	lsls r0, r5, #3
-	ldr r1, _080DA914
-	adds r0, r0, r1
-	ldr r1, _080DA918
-	ldr r1, [r1]
-	ldr r1, [r1, #4]
-	adds r2, r5, #0
-	adds r3, r6, #0
-	bl HandleLoadSpecialPokePic_2
-	b _080DA930
-	.align 2, 0
-_080DA910: .4byte gContestPlayerMonIndex
-_080DA914: .4byte gMonBackPicTable
-_080DA918: .4byte gMonSpritesGfxPtr
-_080DA91C:
-	lsls r0, r5, #3
-	ldr r1, _080DA9C4
-	adds r0, r0, r1
-	ldr r1, _080DA9C8
-	ldr r1, [r1]
-	ldr r1, [r1, #4]
-	adds r2, r5, #0
-	adds r3, r6, #0
-	bl HandleLoadSpecialPokePic_DontHandleDeoxys
-_080DA930:
-	adds r0, r5, #0
-	adds r1, r7, #0
-	adds r2, r6, #0
-	bl GetMonSpritePalFromSpeciesAndPersonality
-	movs r1, #0x90
-	lsls r1, r1, #1
-	movs r2, #0x20
-	bl LoadCompressedPalette
-	adds r0, r5, #0
-	movs r1, #0
-	bl SetMultiuseSpriteTemplateToPokemon
-	ldr r4, _080DA9CC
-	movs r0, #2
-	adds r1, r5, #0
-	movs r2, #0
-	bl GetBattlerSpriteFinal_Y
-	adds r2, r0, #0
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	adds r0, r4, #0
-	movs r1, #0x70
-	movs r3, #0x1e
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r7, r0, #0x18
-	ldr r0, _080DA9D0
-	mov r8, r0
-	lsls r0, r7, #4
-	adds r0, r0, r7
-	lsls r6, r0, #2
-	mov r0, r8
-	adds r4, r6, r0
-	ldrb r1, [r4, #5]
-	movs r0, #0xf
-	ands r0, r1
-	movs r1, #0x20
-	orrs r0, r1
-	movs r1, #0xd
-	rsbs r1, r1, #0
-	ands r0, r1
-	movs r1, #8
-	orrs r0, r1
-	strb r0, [r4, #5]
-	movs r0, #2
-	bl GetBattlerSpriteSubpriority
-	adds r1, r4, #0
-	adds r1, #0x43
-	strb r0, [r1]
-	mov r0, r8
-	adds r0, #0x1c
-	adds r0, r6, r0
-	ldr r1, _080DA9D4
-	str r1, [r0]
-	ldrb r0, [r4, #5]
-	lsrs r0, r0, #4
-	strh r0, [r4, #0x2e]
-	strh r5, [r4, #0x32]
-	adds r0, r5, #0
-	bl IsSpeciesNotUnown
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _080DA9DC
-	mov r0, r8
-	adds r0, #0x10
-	adds r0, r6, r0
-	ldr r1, _080DA9D8
-	b _080DA9E4
-	.align 2, 0
-_080DA9C4: .4byte gMonBackPicTable
-_080DA9C8: .4byte gMonSpritesGfxPtr
-_080DA9CC: .4byte gMultiuseSpriteTemplate
-_080DA9D0: .4byte gSprites
-_080DA9D4: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080DA9D8: .4byte gAffineAnims_BattleSpriteContest
-_080DA9DC:
-	mov r0, r8
-	adds r0, #0x10
-	adds r0, r6, r0
-	ldr r1, _080DAA04
-_080DA9E4:
-	str r1, [r0]
-	lsls r0, r7, #4
-	adds r0, r0, r7
-	lsls r0, r0, #2
-	ldr r1, _080DAA08
-	adds r0, r0, r1
-	movs r1, #0
-	bl StartSpriteAffineAnim
-	adds r0, r7, #0
-	pop {r3}
-	mov r8, r3
-	pop {r4, r5, r6, r7}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080DAA04: .4byte gAffineAnims_BattleSpriteOpponentSide
-_080DAA08: .4byte gSprites
-	thumb_func_end CreateContestantSprite
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_71, "ax", %progbits
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_72, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_73, "ax", %progbits
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	.section .text.contest_c_contest_before_get_star_tile_offset_74, "ax", %progbits
-
-
-
-
-
-
-
-
 
 	.section .text.contest_c_contest_before_get_star_tile_offset_75, "ax", %progbits
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	.section .text.contest_c_contest_before_get_star_tile_offset_76, "ax", %progbits
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_77, "ax", %progbits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.section .text.contest_c_contest_before_get_star_tile_offset_78, "ax", %progbits

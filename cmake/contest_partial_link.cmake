@@ -6,6 +6,14 @@
 # Exact matched contest C slice: Task_ShowMoveSelectScreen
 # Exact matching C slice: Task_HandleMoveSelectInput
 # Matching C: Task_RaiseCurtainAtStart (308 bytes)
+# Exact matching C slice: CB2_StartContest (344 bytes)
+add_agbcc_module(CONTEST_CB2_START_CONTEST contest_cb2_start_contest NO_APPEND
+    SOURCE contest_link DEFINES CONTEST_CB2_START_CONTEST)
+
+# Exact matching C slice: CreateContestantSprite (308 bytes)
+add_agbcc_module(CONTEST_CREATE_CONTESTANT_SPRITE contest_create_contestant_sprite NO_APPEND
+    SOURCE contest_link DEFINES CONTEST_CREATE_CONTESTANT_SPRITE)
+
 add_agbcc_module(CONTEST_TASK_RAISE_CURTAIN_AT_START contest_task_raise_curtain_at_start NO_APPEND
     SOURCE contest_link DEFINES CONTEST_TASK_RAISE_CURTAIN_AT_START)
 
@@ -378,6 +386,7 @@ add_custom_command(
         --c-slice "${CONTEST_LOAD_CONTEST_PALETTES_C_OBJECT}"
         --c-slice "${CONTEST_ALLOC_CONTEST_RESOURCES_C_OBJECT}"
         --c-slice "${CONTEST_FREE_CONTEST_RESOURCES_C_OBJECT}"
+        --c-slice "${CONTEST_CB2_START_CONTEST_C_OBJECT}"
         --c-slice "${CONTEST_TASK_START_CONTEST_WAIT_FADE_C_OBJECT}"
         --c-slice "${CONTEST_TASK_TRY_START_LINK_CONTEST_C_OBJECT}"
         --c-slice "${CONTEST_TASK_COMMUNICATE_MON_IDXS_C_OBJECT}"
@@ -439,6 +448,7 @@ add_custom_command(
         --c-slice "${CONTEST_CALCULATE_ROUND1_POINTS_C_OBJECT}"
         --c-slice "${CONTEST_CREATE_JUDGE_SPRITE_C_OBJECT}"
         --c-slice "${CONTEST_CREATE_JUDGE_SPEECH_BUBBLE_SPRITE_C_OBJECT}"
+        --c-slice "${CONTEST_CREATE_CONTESTANT_SPRITE_C_OBJECT}"
         --c-slice "${CONTEST_IS_SPECIES_NOT_UNOWN_C_OBJECT}"
         --c-slice "${CONTEST_SWAP_MOVE_DESC_AND_CONTEST_TILEMAPS_C_OBJECT}"
         --c-slice "${CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET_JP_C_OBJECT}"
@@ -457,6 +467,7 @@ add_custom_command(
         "${CONTEST_LOAD_CONTEST_PALETTES_C_OBJECT}"
         "${CONTEST_ALLOC_CONTEST_RESOURCES_C_OBJECT}"
         "${CONTEST_FREE_CONTEST_RESOURCES_C_OBJECT}"
+        "${CONTEST_CB2_START_CONTEST_C_OBJECT}"
         "${CONTEST_TASK_START_CONTEST_WAIT_FADE_C_OBJECT}"
         "${CONTEST_TASK_TRY_START_LINK_CONTEST_C_OBJECT}"
         "${CONTEST_TASK_COMMUNICATE_MON_IDXS_C_OBJECT}"
@@ -518,6 +529,7 @@ add_custom_command(
         "${CONTEST_CALCULATE_ROUND1_POINTS_C_OBJECT}"
         "${CONTEST_CREATE_JUDGE_SPRITE_C_OBJECT}"
         "${CONTEST_CREATE_JUDGE_SPEECH_BUBBLE_SPRITE_C_OBJECT}"
+        "${CONTEST_CREATE_CONTESTANT_SPRITE_C_OBJECT}"
         "${CONTEST_IS_SPECIES_NOT_UNOWN_C_OBJECT}"
         "${CONTEST_SWAP_MOVE_DESC_AND_CONTEST_TILEMAPS_C_OBJECT}"
         "${CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET_JP_C_OBJECT}"
