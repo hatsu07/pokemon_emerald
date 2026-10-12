@@ -1,3 +1,91 @@
+#if defined(CONTEST_SET_CONTESTANTS)
+/* Matching C for the original contest ASM position (304 bytes). */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+extern void *memcpy(void *, const void *, unsigned long);
+extern u16 Random(void);
+extern u8 FlagGet(u16);
+extern void TryPutPlayerLast(void);
+extern void CreateContestMonFromParty(u8);
+extern u8 gLinkContestFlags;
+extern u8 gContestMonPartyIndex;
+extern u8 gPostgameContestOpponentFilter[];
+extern u8 gContestMons[];
+/* Compiled as an isolated slice.  0x40 stride and flags at +0x1c. */
+struct ContestOpponentProbe {
+    u8 pad[28];
+    union { u8 categoryFlags;
+        struct { u32 rank:2, cool:1, beauty:1, cute:1, smart:1, tough:1, unused:1; } bits;
+    } f;
+    u8 tail[32];
+};
+typedef char OpponentStrideCheck[(sizeof(struct ContestOpponentProbe)==64)?1:-1];
+extern struct ContestOpponentProbe gContestOpponents[];
+void SetContestants(u8 category, u8 rank)
+{
+    u8 available[100];
+    u8 count = 0;
+    u32 i;
+    u8 postgame = 0;
+    int chosen;
+    u8 flags;
+    struct ContestOpponentProbe *op;
+    u8 *fil;
+    int pick;
+    int nextPick;
+    u8 *destPtr;
+    u8 *monBase;
+    u8 *srcBytes;
+    u8 *selected;
+    u8 *q;
+    TryPutPlayerLast();
+    if (FlagGet(0x864) && !(gLinkContestFlags & 1)) postgame = 1;
+    i = 0;
+    op = gContestOpponents;
+    fil = gPostgameContestOpponentFilter;
+    do {
+        flags = op->f.categoryFlags;
+        if ((u32)rank != op->f.bits.rank) goto next;
+        if (postgame == 1) {
+            if (*fil == 1) goto next;
+        } else {
+            if (*fil == 2) goto next;
+        }
+        if (category == 0 && op->f.bits.cool) goto append;
+        if (category == 1 && op->f.bits.beauty) goto append;
+        if (category == 2 && op->f.bits.cute) goto append;
+        if (category == 3 && op->f.bits.smart) goto append;
+        if (category == 4 && op->f.bits.tough) goto append;
+        goto next;
+append:
+        available[count++] = (u8)i;
+next:
+        ;
+        op++;
+        fil++;
+        i++;
+    } while (i <= 95);
+    available[count] = 0xFF;
+    pick = 0;
+    while (pick < 3) {
+        chosen = (u16)((int)Random() % (int)count);
+        monBase = gContestMons;
+        destPtr = monBase + (pick * 64);
+        srcBytes = (u8 *)gContestOpponents;
+        memcpy(destPtr, srcBytes + ((u32)available[chosen] << 6), 64);
+        selected = available + chosen;
+        if (*selected != 0xFF) {
+            q = selected;
+            do { *q = q[1]; q++; } while (*q != 0xFF);
+        }
+        nextPick = pick + 1;
+        count -= 1;
+        pick = nextPick;
+    }
+    CreateContestMonFromParty(gContestMonPartyIndex);
+}
+#else
 #if defined(CONTEST_SET_LINK_AI_CONTESTANTS)
 /* Matching C for the original contest ASM position (300 bytes). */
 typedef unsigned char u8;
@@ -810,3 +898,4 @@ void Task_LinkContest_CommunicateRngJP(u8 taskId)
     }
 }
 #endif /* CONTEST_SET_LINK_AI_CONTESTANTS */
+#endif /* CONTEST_SET_CONTESTANTS */
