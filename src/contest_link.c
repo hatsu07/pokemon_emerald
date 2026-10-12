@@ -1,3 +1,81 @@
+#if defined(CONTEST_TASK_RAISE_CURTAIN_AT_START)
+/* JP matching C: curtain raising startup task; .text jump-table addends are rebased at partial link. */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+/* Real Task layout is a 4-byte function pointer, 4 one-byte fields,
+ * then 16 signed halfword slots.  On GBA: data[0] is at +8,
+ * and stride of gTasks[] is 40.  The old probe incorrectly started
+ * data at +4 and asserted a host-dependent size.  Do not assert
+ * sizeof here: GNU89 validation can run with a host pointer ABI.
+ */
+struct TaskProbe {
+    void (*func)(u8);
+    u8 isActive;
+    u8 prev;
+    u8 next;
+    u8 priority;
+    s16 data[16];
+};
+struct ContestVarsProbe { u8 before[6]; u8 applauseFlags; u8 rest[25]; };
+struct ContestResourcesProbe { struct ContestVarsProbe *vars; };
+extern struct TaskProbe gTasks[];
+extern struct ContestResourcesProbe *gContestResources;
+extern u16 gBattle_BG1_Y;
+extern void PlaySE12WithPanning(u16, s8);
+extern void UpdateContestantBoxOrder(void);
+extern u16 GetGpuReg(u16);
+extern void SetGpuReg(u16, u16);
+extern void StartMoveApplauseMeterOnscreen(void);
+extern void Task_DisplayAppealNumberText(u8);
+struct BgCntProbe { u16 priority:2; u16 charBase:2; u16 unused:12; };
+
+void Task_RaiseCurtainAtStart(u8 taskId)
+{
+    switch (gTasks[taskId].data[0]) {
+case 0:
+        if (gTasks[taskId].data[1]++ <= 60)
+            break;
+        gTasks[taskId].data[1] = 0;
+        PlaySE12WithPanning(0x61, 0);
+        gTasks[taskId].data[0]++;
+        break;
+case 1:
+        *(s16 *)&gBattle_BG1_Y += 7;
+        if ((s16)gBattle_BG1_Y <= 160)
+            break;
+        gTasks[taskId].data[0]++;
+        break;
+case 2:
+        UpdateContestantBoxOrder();
+        gTasks[taskId].data[0]++;
+        break;
+case 3:
+    {
+        u16 bg0Cnt = GetGpuReg(8);
+        u16 bg2Cnt = GetGpuReg(12);
+        ((struct BgCntProbe *)&bg0Cnt)->priority = (u16)0;
+        ((struct BgCntProbe *)&bg2Cnt)->priority = (u16)0;
+        SetGpuReg(8, bg0Cnt);
+        SetGpuReg(12, bg2Cnt);
+        StartMoveApplauseMeterOnscreen();
+        gTasks[taskId].data[0]++;
+        break;
+    }
+case 4:
+    default:
+        if (gContestResources->vars->applauseFlags & 0x40)
+            break;
+        gTasks[taskId].data[0] = 0;
+        gTasks[taskId].data[1] = 0;
+        gTasks[taskId].func = Task_DisplayAppealNumberText;
+        break;
+    }
+}
+#else
 #if defined(CONTEST_TASK_HANDLE_MOVE_SELECT_INPUT)
 /* Matching C: contest move-selection input (504 bytes). */
 typedef unsigned char u8;
@@ -1217,3 +1295,4 @@ void Task_LinkContest_CommunicateRngJP(u8 taskId)
 #endif /* CONTEST_CREATE_CONTEST_MON_FROM_PARTY */
 #endif /* CONTEST_TASK_SHOW_MOVE_SELECT_SCREEN / CONTEST_GET_MOVE_EFFECT_SYMBOL_TILE_OFFSET */
 #endif /* CONTEST_TASK_HANDLE_MOVE_SELECT_INPUT */
+#endif /* CONTEST_TASK_RAISE_CURTAIN_AT_START */

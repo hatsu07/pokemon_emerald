@@ -5,6 +5,10 @@
 # Match CreateContestMonFromParty before SetContestants.
 # Exact matched contest C slice: Task_ShowMoveSelectScreen
 # Exact matching C slice: Task_HandleMoveSelectInput
+# Matching C: Task_RaiseCurtainAtStart (308 bytes)
+add_agbcc_module(CONTEST_TASK_RAISE_CURTAIN_AT_START contest_task_raise_curtain_at_start NO_APPEND
+    SOURCE contest_link DEFINES CONTEST_TASK_RAISE_CURTAIN_AT_START)
+
 add_agbcc_module(CONTEST_TASK_HANDLE_MOVE_SELECT_INPUT contest_task_handle_move_select_input NO_APPEND
     SOURCE contest_link DEFINES CONTEST_TASK_HANDLE_MOVE_SELECT_INPUT)
 
@@ -380,6 +384,7 @@ add_custom_command(
         --c-slice "${CONTEST_TASK_END_COMMUNICATE_MON_IDXS_C_OBJECT}"
         --c-slice "${CONTEST_TASK_READY_START_LINK_CONTEST_C_OBJECT}"
         --c-slice "${CONTEST_TASK_WAIT_TO_RAISE_CURTAIN_AT_START_C_OBJECT}"
+        --c-slice "${CONTEST_TASK_RAISE_CURTAIN_AT_START_C_OBJECT}"
         --c-slice "${CONTEST_CB2_CONTEST_MAIN_C_OBJECT}"
         --c-slice "${CONTEST_VBLANK_CB_BATTLE_C_OBJECT}"
         --c-slice "${CONTEST_TASK_DISPLAY_APPEAL_NUMBER_TEXT_C_OBJECT}"
@@ -458,6 +463,7 @@ add_custom_command(
         "${CONTEST_TASK_END_COMMUNICATE_MON_IDXS_C_OBJECT}"
         "${CONTEST_TASK_READY_START_LINK_CONTEST_C_OBJECT}"
         "${CONTEST_TASK_WAIT_TO_RAISE_CURTAIN_AT_START_C_OBJECT}"
+        "${CONTEST_TASK_RAISE_CURTAIN_AT_START_C_OBJECT}"
         "${CONTEST_CB2_CONTEST_MAIN_C_OBJECT}"
         "${CONTEST_VBLANK_CB_BATTLE_C_OBJECT}"
         "${CONTEST_TASK_DISPLAY_APPEAL_NUMBER_TEXT_C_OBJECT}"
