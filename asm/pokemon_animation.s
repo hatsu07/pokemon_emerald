@@ -288,14 +288,8 @@ _0817F4B0: .4byte gBackAnimNatureModTable
 _0817F4B4: .4byte gBackAnimSetToAnimIds
 	thumb_func_end LaunchAnimationTaskForBackSprite
 
-	thumb_func_start SetSpriteCB_MonAnimDummy
-SetSpriteCB_MonAnimDummy:
-	ldr r1, _0817F4C0
-	str r1, [r0, #0x1c]
-	bx lr
-	.align 2, 0
-_0817F4C0: .4byte MonAnimDummySpriteCallback
-	thumb_func_end SetSpriteCB_MonAnimDummy
+
+	.section .text.pokemon_animation_after_setspritecb_monanimdummy, "ax", %progbits
 
 	thumb_func_start SetAffineData
 SetAffineData:

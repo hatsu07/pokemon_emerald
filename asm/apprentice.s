@@ -265,21 +265,8 @@ _0819FA80: .4byte gGameLanguage
 _0819FA84: .4byte 0x0000011B
 	thumb_func_end ResetAllApprenticeData
 
-	thumb_func_start IsPlayersApprenticeActive
-IsPlayersApprenticeActive:
-	ldr r0, _0819FA9C
-	ldr r0, [r0]
-	adds r0, #0xb1
-	ldrb r0, [r0]
-	movs r1, #3
-	ands r1, r0
-	rsbs r0, r1, #0
-	orrs r0, r1
-	lsrs r0, r0, #0x1f
-	bx lr
-	.align 2, 0
-_0819FA9C: .4byte gSaveBlock2Ptr
-	thumb_func_end IsPlayersApprenticeActive
+
+	.section .text.apprentice_after_isplayersapprenticeactive, "ax", %progbits
 
 	thumb_func_start SetApprenticeId
 SetApprenticeId:

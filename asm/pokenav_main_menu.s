@@ -618,15 +618,8 @@ _081C72EC:
 	bx r0
 	thumb_func_end PokenavFadeScreen
 
-	thumb_func_start IsDma3ManagerBusyWithBgCopy_
-IsDma3ManagerBusyWithBgCopy_:
-	ldr r0, _081C72FC
-	ldrb r0, [r0, #7]
-	lsrs r0, r0, #7
-	bx lr
-	.align 2, 0
-_081C72FC: .4byte gPaletteFade
-	thumb_func_end IsDma3ManagerBusyWithBgCopy_
+
+	.section .text.pokenav_main_menu_after_isdma3managerbusywithbgcopy_, "ax", %progbits
 
 	thumb_func_start FadeToBlackExceptPrimary
 FadeToBlackExceptPrimary:

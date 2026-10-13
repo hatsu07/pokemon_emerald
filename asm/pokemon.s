@@ -10820,16 +10820,8 @@ GetNature:
 	bx r1
 	thumb_func_end GetNature
 
-	thumb_func_start GetNatureFromPersonality
-GetNatureFromPersonality:
-	push {lr}
-	movs r1, #0x19
-	bl __umodsi3
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	thumb_func_end GetNatureFromPersonality
+
+	.section .text.pokemon_after_getnaturefrompersonality, "ax", %progbits
 
 	thumb_func_start GetEvolutionTargetSpecies
 GetEvolutionTargetSpecies:

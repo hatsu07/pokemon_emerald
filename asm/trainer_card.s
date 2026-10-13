@@ -1666,16 +1666,8 @@ _080C2A2C: .4byte sTrainerCardBgTemplates
 _080C2A30: .4byte sTrainerCardWindowTemplates
 	thumb_func_end InitBgsAndWindows
 
-	thumb_func_start SetTrainerCardCb2
-SetTrainerCardCb2:
-	push {lr}
-	ldr r0, _080C2A40
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080C2A40: .4byte CB2_TrainerCard
-	thumb_func_end SetTrainerCardCb2
+
+	.section .text.trainer_card_after_settrainercardcb2, "ax", %progbits
 
 	thumb_func_start SetUpTrainerCardTask
 SetUpTrainerCardTask:

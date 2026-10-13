@@ -5414,16 +5414,8 @@ SetSav1Weather:
 _080AE6A4: .4byte gSaveBlock1Ptr
 	thumb_func_end SetSav1Weather
 
-	thumb_func_start GetSav1Weather
-GetSav1Weather:
-	ldr r0, _080AE6B4
-	ldr r0, [r0]
-	adds r0, #0x2e
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_080AE6B4: .4byte gSaveBlock1Ptr
-	thumb_func_end GetSav1Weather
+
+	.section .text.field_weather_effect_after_getsav1weather, "ax", %progbits
 
 	thumb_func_start SetSav1WeatherFromCurrMapHeader
 SetSav1WeatherFromCurrMapHeader:
