@@ -1,5 +1,7 @@
-# Batch5745: matching Link accessors in one original-offset ASM composite.
+# Batch5751: matching Link accessors in one original-offset ASM composite.
 # Original ASM remains a composite build input only, not a final-link input.
+add_agbcc_module(LINK_GET_BERRY_KEY_SEND_ATTEMPTS link_getberryblenderkeysendattempts NO_APPEND
+    SOURCE link DEFINES LINK_GET_BERRY_KEY_SEND_ATTEMPTS)
 add_agbcc_module(LINK_GET_SAVED_PLAYER_COUNT link_getsavedplayercount NO_APPEND
     SOURCE link DEFINES LINK_GET_SAVED_PLAYER_COUNT)
 add_agbcc_module(LINK_GET_SAVED_MULTIPLAYER_ID link_getsavedmultiplayerid NO_APPEND
@@ -12,6 +14,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getberryblenderkeysendattempts)\n"
     "    \"${C_BUILD_DIR}/link_getsavedplayercount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getsavedplayercount)\n"
     "    \"${C_BUILD_DIR}/link_getsavedmultiplayerid.o\"(.text)\n"
@@ -26,10 +30,12 @@ add_custom_command(
     COMMAND "${LD}" -r -T "${LINK_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/link_matching.o"
         "${ASM_BUILD_DIR}/link.o"
+        "${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o"
         "${C_BUILD_DIR}/link_getsavedplayercount.o"
         "${C_BUILD_DIR}/link_getsavedmultiplayerid.o"
         "${C_BUILD_DIR}/link_getdummy2.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
+        "${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o"
         "${C_BUILD_DIR}/link_getsavedplayercount.o"
         "${C_BUILD_DIR}/link_getsavedmultiplayerid.o"
         "${C_BUILD_DIR}/link_getdummy2.o"

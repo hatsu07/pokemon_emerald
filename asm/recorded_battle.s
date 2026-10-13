@@ -367,14 +367,8 @@ _08184F26:
 	.align 2, 0
 	thumb_func_end RecordedBattle_GetBattlerAction
 
-	thumb_func_start GetRecordedBattleMode
-GetRecordedBattleMode:
-	ldr r0, _08184F38
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08184F38: .4byte sRecordedBattleRecordMode
-	thumb_func_end GetRecordedBattleMode
+
+	.section .text.recorded_battle_after_getrecordedbattlemode, "ax", %progbits
 
 	thumb_func_start RecordedBattle_BufferNewBattlerData
 RecordedBattle_BufferNewBattlerData:
@@ -1959,23 +1953,11 @@ CB2_RecordedBattle:
 	.align 2, 0
 	thumb_func_end CB2_RecordedBattle
 
-	thumb_func_start GetRecordedBattleFrontierFacility
-GetRecordedBattleFrontierFacility:
-	ldr r0, _08185C00
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08185C00: .4byte sRecordedBattleFrontierFacility
-	thumb_func_end GetRecordedBattleFrontierFacility
 
-	thumb_func_start GetRecordedBattleFronterBrainSymbol
-GetRecordedBattleFronterBrainSymbol:
-	ldr r0, _08185C0C
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08185C0C: .4byte sRecordedBattleFrontierBrainSymbol
-	thumb_func_end GetRecordedBattleFronterBrainSymbol
+	.section .text.recorded_battle_after_getrecordedbattlefrontierfacility, "ax", %progbits
+
+
+	.section .text.recorded_battle_after_getrecordedbattlefronterbrainsymbol, "ax", %progbits
 
 	thumb_func_start RecordedBattle_SaveParties
 RecordedBattle_SaveParties:
@@ -2114,14 +2096,8 @@ RecordedBattle_SetFrontierPassFlagFromHword:
 _08185D00: .4byte sRecordedBattleFrontierPassFlag
 	thumb_func_end RecordedBattle_SetFrontierPassFlagFromHword
 
-	thumb_func_start RecordedBattle_GetFrontierPassFlag
-RecordedBattle_GetFrontierPassFlag:
-	ldr r0, _08185D0C
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08185D0C: .4byte sRecordedBattleFrontierPassFlag
-	thumb_func_end RecordedBattle_GetFrontierPassFlag
+
+	.section .text.recorded_battle_after_recordedbattle_getfrontierpassflag, "ax", %progbits
 
 	thumb_func_start GetBattleSceneInRecordedBattle
 GetBattleSceneInRecordedBattle:

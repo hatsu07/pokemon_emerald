@@ -2179,14 +2179,8 @@ _0800A008: .4byte sLinkWork39
 _0800A00C: .4byte LinkCB_BerryBlenderSendHeldKeys
 	thumb_func_end SetBerryBlenderLinkCallback
 
-	thumb_func_start GetBerryBlenderKeySendAttempts
-GetBerryBlenderKeySendAttempts:
-	ldr r0, _0800A018
-	ldr r0, [r0]
-	bx lr
-	.align 2, 0
-_0800A018: .4byte sBerryBlenderKeySendAttempts
-	thumb_func_end GetBerryBlenderKeySendAttempts
+
+	.section .text.link_after_getberryblenderkeysendattempts, "ax", %progbits
 
 	thumb_func_start SendBerryBlenderNoSpaceForPokeblocks
 SendBerryBlenderNoSpaceForPokeblocks:

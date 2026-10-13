@@ -1,0 +1,44 @@
+# Batch5750: Recorded Battle C getters at original ASM function offsets.
+# The raw ASM owner is retained as partial-link input, not final-link input.
+add_agbcc_module(RECORDED_BATTLE_GET_MODE recorded_battle_getrecordedbattlemode NO_APPEND
+    SOURCE recorded_battle DEFINES RECORDED_BATTLE_GET_MODE)
+add_agbcc_module(RECORDED_BATTLE_GET_FACILITY recorded_battle_getrecordedbattlefrontierfacility NO_APPEND
+    SOURCE recorded_battle DEFINES RECORDED_BATTLE_GET_FACILITY)
+add_agbcc_module(RECORDED_BATTLE_GET_BRAIN_SYMBOL recorded_battle_getrecordedbattlefronterbrainsymbol NO_APPEND
+    SOURCE recorded_battle DEFINES RECORDED_BATTLE_GET_BRAIN_SYMBOL)
+add_agbcc_module(RECORDED_BATTLE_GET_PASS_FLAG recorded_battle_recordedbattle_getfrontierpassflag NO_APPEND
+    SOURCE recorded_battle DEFINES RECORDED_BATTLE_GET_PASS_FLAG)
+
+set(RECORDED_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/recorded_battle_matching_partial.ld")
+file(WRITE "${RECORDED_PARTIAL_SCRIPT}"
+    "SECTIONS {\n"
+    "  .text 0 : {\n"
+    "    \"${ASM_BUILD_DIR}/recorded_battle.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/recorded_battle_getrecordedbattlemode.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/recorded_battle.o\"(.text.recorded_battle_after_getrecordedbattlemode)\n"
+    "    \"${C_BUILD_DIR}/recorded_battle_getrecordedbattlefrontierfacility.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/recorded_battle.o\"(.text.recorded_battle_after_getrecordedbattlefrontierfacility)\n"
+    "    \"${C_BUILD_DIR}/recorded_battle_getrecordedbattlefronterbrainsymbol.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/recorded_battle.o\"(.text.recorded_battle_after_getrecordedbattlefronterbrainsymbol)\n"
+    "    \"${C_BUILD_DIR}/recorded_battle_recordedbattle_getfrontierpassflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/recorded_battle.o\"(.text.recorded_battle_after_recordedbattle_getfrontierpassflag)\n"
+    "  }\n"
+    "}\n")
+
+add_custom_command(
+    OUTPUT "${ASM_BUILD_DIR}/recorded_battle_matching.o"
+    COMMAND "${LD}" -r -T "${RECORDED_PARTIAL_SCRIPT}"
+        -o "${ASM_BUILD_DIR}/recorded_battle_matching.o"
+        "${ASM_BUILD_DIR}/recorded_battle.o"
+        "${C_BUILD_DIR}/recorded_battle_getrecordedbattlemode.o"
+        "${C_BUILD_DIR}/recorded_battle_getrecordedbattlefrontierfacility.o"
+        "${C_BUILD_DIR}/recorded_battle_getrecordedbattlefronterbrainsymbol.o"
+        "${C_BUILD_DIR}/recorded_battle_recordedbattle_getfrontierpassflag.o"
+    DEPENDS "${ASM_BUILD_DIR}/recorded_battle.o"
+        "${C_BUILD_DIR}/recorded_battle_getrecordedbattlemode.o"
+        "${C_BUILD_DIR}/recorded_battle_getrecordedbattlefrontierfacility.o"
+        "${C_BUILD_DIR}/recorded_battle_getrecordedbattlefronterbrainsymbol.o"
+        "${C_BUILD_DIR}/recorded_battle_recordedbattle_getfrontierpassflag.o"
+        "${RECORDED_PARTIAL_SCRIPT}"
+    VERBATIM)
+# Parent CMakeLists.txt inserts only the composite in ALL_OBJECTS.
