@@ -7,11 +7,19 @@ add_agbcc_module(B5771_DAYCARE_GETDAYCAREMONNICKNAMES daycare_getdaycaremonnickn
     SOURCE daycare DEFINES B5771_DAYCARE_GETDAYCAREMONNICKNAMES)
 add_agbcc_module(B5771_DAYCARE_GETDAYCARECOMPATIBILITYSCOREFROMSAVE daycare_getdaycarecompatibilityscorefromsave NO_APPEND
     SOURCE daycare DEFINES B5771_DAYCARE_GETDAYCARECOMPATIBILITYSCOREFROMSAVE)
+add_agbcc_module(B5781_DAYCARE_GETBOXMONNICK daycare_getboxmonnick NO_APPEND
+    SOURCE daycare DEFINES B5781_DAYCARE_GETBOXMONNICK)
+add_agbcc_module(B5781_DAYCARE_GETMONNICK daycare_getmonnick NO_APPEND
+    SOURCE daycare DEFINES B5781_DAYCARE_GETMONNICK)
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/daycare_getboxmonnick.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getboxmonnick)\n"
+    "    \"${C_BUILD_DIR}/daycare_getmonnick.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getmonnick)\n"
     "    \"${C_BUILD_DIR}/daycare_getdaycarecostformon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getdaycarecostformon)\n"
     "    \"${C_BUILD_DIR}/daycare_iseggpending.o\"(.text)\n"
@@ -27,11 +35,15 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5771_DAYCARE_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/daycare_matching.o"
         "${ASM_BUILD_DIR}/daycare.o"
+        "${C_BUILD_DIR}/daycare_getboxmonnick.o"
+        "${C_BUILD_DIR}/daycare_getmonnick.o"
         "${C_BUILD_DIR}/daycare_getdaycarecostformon.o"
         "${C_BUILD_DIR}/daycare_iseggpending.o"
         "${C_BUILD_DIR}/daycare_getdaycaremonnicknames.o"
         "${C_BUILD_DIR}/daycare_getdaycarecompatibilityscorefromsave.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
+        "${C_BUILD_DIR}/daycare_getboxmonnick.o"
+        "${C_BUILD_DIR}/daycare_getmonnick.o"
         "${C_BUILD_DIR}/daycare_getdaycarecostformon.o"
         "${C_BUILD_DIR}/daycare_iseggpending.o"
         "${C_BUILD_DIR}/daycare_getdaycaremonnicknames.o"

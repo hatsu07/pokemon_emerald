@@ -3,41 +3,11 @@
 .text
 .syntax unified
 
-	thumb_func_start GetBoxMonNick
-GetBoxMonNick:
-	push {r4, lr}
-	sub sp, #0x14
-	adds r4, r1, #0
-	movs r1, #2
-	mov r2, sp
-	bl GetMonData
-	adds r0, r4, #0
-	mov r1, sp
-	bl StringCopy10
-	add sp, #0x14
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetBoxMonNick
 
-	thumb_func_start GetMonNick
-GetMonNick:
-	push {r4, lr}
-	sub sp, #0x14
-	adds r4, r1, #0
-	movs r1, #2
-	mov r2, sp
-	bl GetBoxMonData
-	adds r0, r4, #0
-	mov r1, sp
-	bl StringCopy10
-	add sp, #0x14
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetMonNick
+	.section .text.daycare_after_getboxmonnick, "ax", %progbits
+
+
+	.section .text.daycare_after_getmonnick, "ax", %progbits
 
 	thumb_func_start CountPokemonInDaycare
 CountPokemonInDaycare:
