@@ -4120,14 +4120,8 @@ _081C14C0: .4byte 0x000040C6
 _081C14C4: .4byte HandleReplaceMoveInput
 	thumb_func_end HandleHMMovesCantBeForgottenInput
 
-	thumb_func_start GetMoveSlotToReplace
-GetMoveSlotToReplace:
-	ldr r0, _081C14D0
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_081C14D0: .4byte sMoveSlotToReplace
-	thumb_func_end GetMoveSlotToReplace
+
+	.section .text.pokemon_summary_screen_after_getmoveslottoreplace, "ax", %progbits
 
 	thumb_func_start DrawPagination
 DrawPagination:

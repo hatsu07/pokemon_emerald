@@ -3,14 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start GetBerryCrushGame
-GetBerryCrushGame:
-	ldr r0, _08020920
-	ldr r0, [r0]
-	bx lr
-	.align 2, 0
-_08020920: .4byte sGame
-	thumb_func_end GetBerryCrushGame
+
+	.section .text.berry_crush_after_getberrycrushgame, "ax", %progbits
 
 	thumb_func_start QuitBerryCrush
 QuitBerryCrush:

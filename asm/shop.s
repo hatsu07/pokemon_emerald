@@ -78,14 +78,8 @@ _080DF090: .4byte sMartInfo
 _080DF094: .4byte Task_ShopMenu
 	thumb_func_end CB2_BuyMenu
 
-	thumb_func_start SetShopMenuCallback
-SetShopMenuCallback:
-	ldr r1, _080DF0A0
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_080DF0A0: .4byte sMartInfo
-	thumb_func_end SetShopMenuCallback
+
+	.section .text.shop_after_setshopmenucallback, "ax", %progbits
 
 	thumb_func_start SetShopItemsForSale
 SetShopItemsForSale:
