@@ -1981,20 +1981,8 @@ _081A9B98: .4byte gSaveBlock2Ptr
 _081A9B9C: .4byte 0x00000E1A
 	thumb_func_end GenerateBattlePyramidWildMon
 
-	thumb_func_start GetPyramidRunMultiplier
-GetPyramidRunMultiplier:
-	push {lr}
-	bl GetPyramidFloorTemplateId
-	lsls r0, r0, #0x18
-	ldr r1, _081A9BB4
-	lsrs r0, r0, #0x14
-	adds r0, r0, r1
-	ldrb r0, [r0, #4]
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A9BB4: .4byte sPyramidFloorTemplates
-	thumb_func_end GetPyramidRunMultiplier
+
+	.section .text.battle_pyramid_after_getpyramidrunmultiplier, "ax", %progbits
 
 	thumb_func_start InBattlePyramid
 InBattlePyramid:

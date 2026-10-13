@@ -1,5 +1,5 @@
 /* Batch5760: matching C functions from original ASM owner battle_pyramid. */
-#if defined(B5771_BATTLE_PYRAMID_GETINBATTLEPYRAMID) || defined(B5771_BATTLE_PYRAMID_SETPYRAMIDFLOORPALETTE)
+#if defined(B5771_BATTLE_PYRAMID_GETINBATTLEPYRAMID) || defined(B5771_BATTLE_PYRAMID_SETPYRAMIDFLOORPALETTE) || defined(B5785_BATTLE_PYRAMID_GETPYRAMIDRUNMULTIPLIER)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
 #if defined(B5771_BATTLE_PYRAMID_GETINBATTLEPYRAMID)
 extern u8 InBattlePyramid(void);
@@ -9,5 +9,9 @@ void GetInBattlePyramid(void) { gSpecialVar_Result = InBattlePyramid(); }
 extern void Task_SetPyramidFloorPalette(void);
 extern u8 CreateTask(void (*)(void),u8);
 void SetPyramidFloorPalette(void) { CreateTask(Task_SetPyramidFloorPalette, 0); }
+#elif defined(B5785_BATTLE_PYRAMID_GETPYRAMIDRUNMULTIPLIER)
+extern u8 GetPyramidFloorTemplateId(void);
+extern u8 sPyramidFloorTemplates[];
+u8 GetPyramidRunMultiplier(void) { u8 idx=GetPyramidFloorTemplateId(); u8 *base=(u8 *)sPyramidFloorTemplates; return *(base+((u16)idx<<4)+4); }
 #endif
 #endif

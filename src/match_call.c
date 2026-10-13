@@ -1,5 +1,5 @@
 /* Batch5760: matching C functions from original ASM owner match_call. */
-#if defined(B5771_MATCH_CALL_ISMATCHCALLTASKACTIVE) || defined(B5783_MATCH_CALL_GETREMATCHTRAINERLOCATION)
+#if defined(B5771_MATCH_CALL_ISMATCHCALLTASKACTIVE) || defined(B5783_MATCH_CALL_GETREMATCHTRAINERLOCATION) || defined(B5785_MATCH_CALL_GETTRAINERMATCHCALLID)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
 #if defined(B5771_MATCH_CALL_ISMATCHCALLTASKACTIVE)
 extern void ExecuteMatchCall(void);
@@ -11,6 +11,11 @@ extern Rematch gRematchTable[];
 extern const u8 * Overworld_GetMapHeaderByGroupAndId(u16,u16);
 u8 GetRematchTrainerLocation(u32 id) { Rematch *p=gRematchTable; return Overworld_GetMapHeaderByGroupAndId(p[id].group,p[id].number)[20]; }
 __asm__("\n\t.text\n\t.align 2, 0\n\t.size GetRematchTrainerLocation, 28\n");
+
+#elif defined(B5785_MATCH_CALL_GETTRAINERMATCHCALLID)
+extern u8 gMatchCallTrainers[];
+u32 GetTrainerMatchCallId(u32 id) { u32 n=0; const u8 *p=gMatchCallTrainers; for (;;) { if (*(const u16 *)p == id) return n; p += 20; ++n; } }
+__asm__("\n\t.text\n\t.align 2, 0\n\t.size GetTrainerMatchCallId, 32\n");
 
 #endif
 #endif
