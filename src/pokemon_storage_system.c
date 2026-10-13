@@ -1,4 +1,4 @@
-#if !defined(PSS_GET_CURRENT_BOX_OPTION) && !defined(PSS_GET_SAVED_CURSOR_POS) && !defined(PSS_GET_BOX_CURSOR_POSITION) && !defined(PSS_GET_CURSOR_POSITION) && !defined(PSS_GET_MOVING_MON_ORIGINAL_BOX_ID) && !defined(PSS_IS_INIT_BOX_ACTIVE) && !defined(PSS_GET_BOX_TITLE_BASE_X)
+#if !defined(PSS_GET_CURRENT_BOX_OPTION) && !defined(PSS_GET_SAVED_CURSOR_POS) && !defined(PSS_GET_BOX_CURSOR_POSITION) && !defined(PSS_GET_CURSOR_POSITION) && !defined(PSS_GET_MOVING_MON_ORIGINAL_BOX_ID) && !defined(PSS_IS_INIT_BOX_ACTIVE) && !defined(PSS_GET_BOX_TITLE_BASE_X) && !defined(PSS_GET_NUM_PARTY_SPRITES_COMPACTING) && !defined(PSS_GET_MOVING_ITEM)
 #include "core/global.h"
 #include "pokemon/pokemon_compat.h"
 #include "graphics/palette_fade_byte7.h"
@@ -3226,4 +3226,20 @@ typedef unsigned short u16;
 typedef signed short s16;
 
 s16 GetBoxTitleBaseX(u16 x) { return (s16)(176 - ((u16)x << 2)); }
+#elif defined(PSS_GET_NUM_PARTY_SPRITES_COMPACTING)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+extern u32 * sPSSData;
+typedef struct {u8 bytes[0x40000];} PssData;
+u8 GetNumPartySpritesCompacting(void) { return ((PssData *)sPSSData)->bytes[3166]; }
+#elif defined(PSS_GET_MOVING_ITEM)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+extern u32 * sPSSData;
+typedef struct {u8 bytes[0x40000];} PssData;
+u16 GetMovingItem(void) { return ((u16 *)((u8 *)sPSSData+8756))[0]; }
 #endif /* Pokemon Storage matching getter selectors */

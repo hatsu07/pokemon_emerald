@@ -2769,20 +2769,8 @@ _080854D4: .4byte sIsAmbientCryWaterMon
 _080854D8: .4byte sAmbientCrySpecies
 	thumb_func_end ChooseAmbientCrySpecies
 
-	thumb_func_start GetMapTypeByGroupAndId
-GetMapTypeByGroupAndId:
-	push {lr}
-	lsls r0, r0, #0x18
-	asrs r0, r0, #8
-	lsrs r0, r0, #0x10
-	lsls r1, r1, #0x18
-	asrs r1, r1, #8
-	lsrs r1, r1, #0x10
-	bl Overworld_GetMapHeaderByGroupAndId
-	ldrb r0, [r0, #0x17]
-	pop {r1}
-	bx r1
-	thumb_func_end GetMapTypeByGroupAndId
+
+	.section .text.overworld_after_getmaptypebygroupandid, "ax", %progbits
 
 	thumb_func_start GetMapTypeByWarpData
 GetMapTypeByWarpData:
@@ -5628,14 +5616,8 @@ _08086BDC:
 	bx r1
 	thumb_func_end GetCableClubPartnersReady
 
-	thumb_func_start IsAnyPlayerExitingCableClub
-IsAnyPlayerExitingCableClub:
-	push {lr}
-	movs r0, #0x83
-	bl IsAnyPlayerInTradingState
-	pop {r1}
-	bx r1
-	thumb_func_end IsAnyPlayerExitingCableClub
+
+	.section .text.overworld_after_isanyplayerexitingcableclub, "ax", %progbits
 
 
 	.section .text.overworld_after_setincableclubseat, "ax", %progbits
@@ -5748,22 +5730,8 @@ _08086CCE:
 	.align 2, 0
 	thumb_func_end CanCableClubPlayerPressStart
 
-	thumb_func_start TryGetTileEventScript
-TryGetTileEventScript:
-	push {lr}
-	adds r1, r0, #0
-	ldrb r0, [r1, #2]
-	cmp r0, #2
-	bne _08086CE6
-	adds r0, r1, #4
-	bl GetCoordEventScriptAtMapPosition
-	b _08086CE8
-_08086CE6:
-	movs r0, #0
-_08086CE8:
-	pop {r1}
-	bx r1
-	thumb_func_end TryGetTileEventScript
+
+	.section .text.overworld_after_trygettileeventscript, "ax", %progbits
 
 	thumb_func_start PlayerIsAtSouthExit
 PlayerIsAtSouthExit:

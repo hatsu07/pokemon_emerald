@@ -33,6 +33,12 @@ add_agbcc_module(OVERWORLD_SET_LINK_WAITING_FOR_SCRIPT overworld_setlinkwaitingf
     SOURCE overworld DEFINES OVERWORLD_SET_LINK_WAITING_FOR_SCRIPT)
 add_agbcc_module(OVERWORLD_SET_STARTED_CABLE_CLUB_ACTIVITY overworld_setstartedcableclubactivity NO_APPEND
     SOURCE overworld DEFINES OVERWORLD_SET_STARTED_CABLE_CLUB_ACTIVITY)
+add_agbcc_module(OVERWORLD_GET_MAP_TYPE_BY_GROUP_AND_ID overworld_getmaptypebygroupandid NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_GET_MAP_TYPE_BY_GROUP_AND_ID)
+add_agbcc_module(OVERWORLD_IS_ANY_PLAYER_EXITING_CABLE_CLUB overworld_isanyplayerexitingcableclub NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_IS_ANY_PLAYER_EXITING_CABLE_CLUB)
+add_agbcc_module(OVERWORLD_TRY_GET_TILE_EVENT_SCRIPT overworld_trygettileeventscript NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_TRY_GET_TILE_EVENT_SCRIPT)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -52,6 +58,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setobjecteventloadflag)\n"
     "    \"${C_BUILD_DIR}/overworld_getobjecteventloadflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getobjecteventloadflag)\n"
+    "    \"${C_BUILD_DIR}/overworld_getmaptypebygroupandid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getmaptypebygroupandid)\n"
     "    \"${C_BUILD_DIR}/overworld_getcurrentmaptype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getcurrentmaptype)\n"
     "    \"${C_BUILD_DIR}/overworld_getlastusedwarpmaptype.o\"(.text)\n"
@@ -64,12 +72,16 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setfieldvblankcallback)\n"
     "    \"${C_BUILD_DIR}/overworld_setkeyinterceptcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setkeyinterceptcallback)\n"
+    "    \"${C_BUILD_DIR}/overworld_isanyplayerexitingcableclub.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_isanyplayerexitingcableclub)\n"
     "    \"${C_BUILD_DIR}/overworld_setincableclubseat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setincableclubseat)\n"
     "    \"${C_BUILD_DIR}/overworld_setlinkwaitingforscript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setlinkwaitingforscript)\n"
     "    \"${C_BUILD_DIR}/overworld_setstartedcableclubactivity.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setstartedcableclubactivity)\n"
+    "    \"${C_BUILD_DIR}/overworld_trygettileeventscript.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_trygettileeventscript)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -84,15 +96,18 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_setwarpdestinationtocontinuegamewarp.o"
         "${C_BUILD_DIR}/overworld_setobjecteventloadflag.o"
         "${C_BUILD_DIR}/overworld_getobjecteventloadflag.o"
+        "${C_BUILD_DIR}/overworld_getmaptypebygroupandid.o"
         "${C_BUILD_DIR}/overworld_getcurrentmaptype.o"
         "${C_BUILD_DIR}/overworld_getlastusedwarpmaptype.o"
         "${C_BUILD_DIR}/overworld_setmaincallback1.o"
         "${C_BUILD_DIR}/overworld_setunusedcallback.o"
         "${C_BUILD_DIR}/overworld_setfieldvblankcallback.o"
         "${C_BUILD_DIR}/overworld_setkeyinterceptcallback.o"
+        "${C_BUILD_DIR}/overworld_isanyplayerexitingcableclub.o"
         "${C_BUILD_DIR}/overworld_setincableclubseat.o"
         "${C_BUILD_DIR}/overworld_setlinkwaitingforscript.o"
         "${C_BUILD_DIR}/overworld_setstartedcableclubactivity.o"
+        "${C_BUILD_DIR}/overworld_trygettileeventscript.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -101,14 +116,17 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_setwarpdestinationtocontinuegamewarp.o"
         "${C_BUILD_DIR}/overworld_setobjecteventloadflag.o"
         "${C_BUILD_DIR}/overworld_getobjecteventloadflag.o"
+        "${C_BUILD_DIR}/overworld_getmaptypebygroupandid.o"
         "${C_BUILD_DIR}/overworld_getcurrentmaptype.o"
         "${C_BUILD_DIR}/overworld_getlastusedwarpmaptype.o"
         "${C_BUILD_DIR}/overworld_setmaincallback1.o"
         "${C_BUILD_DIR}/overworld_setunusedcallback.o"
         "${C_BUILD_DIR}/overworld_setfieldvblankcallback.o"
         "${C_BUILD_DIR}/overworld_setkeyinterceptcallback.o"
+        "${C_BUILD_DIR}/overworld_isanyplayerexitingcableclub.o"
         "${C_BUILD_DIR}/overworld_setincableclubseat.o"
         "${C_BUILD_DIR}/overworld_setlinkwaitingforscript.o"
         "${C_BUILD_DIR}/overworld_setstartedcableclubactivity.o"
+        "${C_BUILD_DIR}/overworld_trygettileeventscript.o"
         "${OVERWORLD_PARTIAL_SCRIPT}"
     VERBATIM)

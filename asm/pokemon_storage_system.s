@@ -5328,18 +5328,8 @@ _080CB228: .4byte sPSSData
 _080CB22C: .4byte 0x00000C5E
 	thumb_func_end CompactPartySprites
 
-	thumb_func_start GetNumPartySpritesCompacting
-GetNumPartySpritesCompacting:
-	ldr r0, _080CB23C
-	ldr r0, [r0]
-	ldr r1, _080CB240
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_080CB23C: .4byte sPSSData
-_080CB240: .4byte 0x00000C5E
-	thumb_func_end GetNumPartySpritesCompacting
+
+	.section .text.pss_after_getnumpartyspritescompacting, "ax", %progbits
 
 	thumb_func_start MovePartySpriteToNextSlot
 MovePartySpriteToNextSlot:
@@ -16814,18 +16804,8 @@ _080D0B6C: .4byte sPSSData
 _080D0B70: .4byte 0x2234
 	thumb_func_end GetMovingItemName
 
-	thumb_func_start GetMovingItem
-GetMovingItem:
-	ldr r0, _080D0B80
-	ldr r0, [r0]
-	ldr r1, _080D0B84
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	bx lr
-	.align 2, 0
-_080D0B80: .4byte sPSSData
-_080D0B84: .4byte 0x2234
-	thumb_func_end GetMovingItem
+
+	.section .text.pss_after_getmovingitem, "ax", %progbits
 
 	thumb_func_start GetNewItemIconIdx
 GetNewItemIconIdx:

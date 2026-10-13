@@ -1,6 +1,6 @@
 /* Matching C getters and accessors at their original ASM offsets. */
 /* Runtime labels keep the original JP linker addresses. */
-#if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS) || defined(AVATAR_GET_PLAYER_AVATAR_OBJECT_ID) || defined(AVATAR_GET_FRLG_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_GET_RS_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(AVATAR_GET_PLAYER_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_GET_RIVAL_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_SET_PLAYER_AVATAR_STATE_MASK) || defined(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE) || defined(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE)
+#if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS) || defined(AVATAR_GET_PLAYER_AVATAR_OBJECT_ID) || defined(AVATAR_GET_FRLG_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_GET_RS_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(AVATAR_GET_PLAYER_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_GET_RIVAL_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_SET_PLAYER_AVATAR_STATE_MASK) || defined(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE) || defined(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE) || defined(AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION)
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -39,5 +39,8 @@ u8 IsPlayerSpinEntranceTaskActive(void) { return (u8)FuncIsActiveTask(Task_DoPla
 extern u8 FuncIsActiveTask(void (*)(u8));
 extern void Task_DoPlayerSpinExit(u8);
 u8 IsPlayerSpinExitTaskActive(void) { return (u8)FuncIsActiveTask(Task_DoPlayerSpinExit); }
+#elif defined(AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION)
+extern u8 sSpinStartFacingDir;
+u8 GetPlayerSpinEntranceFacingDirection(void) { if (sSpinStartFacingDir == 0) return 1; return sSpinStartFacingDir; }
 #endif
 #endif

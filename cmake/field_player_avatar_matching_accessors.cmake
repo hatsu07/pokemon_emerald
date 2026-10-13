@@ -20,6 +20,8 @@ add_agbcc_module(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE field_player_avatar_
     SOURCE field_player_avatar DEFINES AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE)
 add_agbcc_module(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE field_player_avatar_isplayerspinexittaskactive NO_APPEND
     SOURCE field_player_avatar DEFINES AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE)
+add_agbcc_module(AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION field_player_avatar_getplayerspinentrancefacingdirection NO_APPEND
+    SOURCE field_player_avatar DEFINES AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION)
 set(AVATAR_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_player_avatar_matching_partial.ld")
 file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -41,6 +43,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_setplayeravatarstatemask)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayerspinentrancefacingdirection.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_setplayerspinentrancefacingdirection)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_getplayerspinentrancefacingdirection.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_getplayerspinentrancefacingdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_isplayerspinentrancetaskactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_isplayerspinentrancetaskactive)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_isplayerspinexittaskactive.o\"(.text)\n"
@@ -60,6 +64,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_getrsavatargraphicsidbygender.o"
         "${C_BUILD_DIR}/field_player_avatar_setplayeravatarstatemask.o"
         "${C_BUILD_DIR}/field_player_avatar_setplayerspinentrancefacingdirection.o"
+        "${C_BUILD_DIR}/field_player_avatar_getplayerspinentrancefacingdirection.o"
         "${C_BUILD_DIR}/field_player_avatar_isplayerspinentrancetaskactive.o"
         "${C_BUILD_DIR}/field_player_avatar_isplayerspinexittaskactive.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
@@ -71,6 +76,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_getrsavatargraphicsidbygender.o"
         "${C_BUILD_DIR}/field_player_avatar_setplayeravatarstatemask.o"
         "${C_BUILD_DIR}/field_player_avatar_setplayerspinentrancefacingdirection.o"
+        "${C_BUILD_DIR}/field_player_avatar_getplayerspinentrancefacingdirection.o"
         "${C_BUILD_DIR}/field_player_avatar_isplayerspinentrancetaskactive.o"
         "${C_BUILD_DIR}/field_player_avatar_isplayerspinexittaskactive.o"
         "${AVATAR_PARTIAL_SCRIPT}"

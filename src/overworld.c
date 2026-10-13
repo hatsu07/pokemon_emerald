@@ -1,6 +1,6 @@
 /* Overworld flags and callbacks: four byte-exact matching C functions. */
 /* RAM targets are existing linker symbols; do not create new storage. */
-#if defined(OVERWORLD_SET_OBJECT_EVENT_LOAD_FLAG) || defined(OVERWORLD_GET_OBJECT_EVENT_LOAD_FLAG) || defined(OVERWORLD_SET_MAIN_CALLBACK1) || defined(OVERWORLD_SET_UNUSED_CALLBACK) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_DYNAMIC_WARP) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_LAST_HEAL_LOCATION) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_ESCAPE_WARP) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_DIVE_WARP) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_CONTINUE_GAME_WARP) || defined(OVERWORLD_GET_CURRENT_MAP_TYPE) || defined(OVERWORLD_GET_LAST_USED_WARP_MAP_TYPE) || defined(OVERWORLD_SET_FIELD_VBLANK_CALLBACK) || defined(OVERWORLD_SET_KEY_INTERCEPT_CALLBACK) || defined(OVERWORLD_SET_IN_CABLE_CLUB_SEAT) || defined(OVERWORLD_SET_LINK_WAITING_FOR_SCRIPT) || defined(OVERWORLD_SET_STARTED_CABLE_CLUB_ACTIVITY)
+#if defined(OVERWORLD_SET_OBJECT_EVENT_LOAD_FLAG) || defined(OVERWORLD_GET_OBJECT_EVENT_LOAD_FLAG) || defined(OVERWORLD_SET_MAIN_CALLBACK1) || defined(OVERWORLD_SET_UNUSED_CALLBACK) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_DYNAMIC_WARP) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_LAST_HEAL_LOCATION) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_ESCAPE_WARP) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_DIVE_WARP) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_CONTINUE_GAME_WARP) || defined(OVERWORLD_GET_CURRENT_MAP_TYPE) || defined(OVERWORLD_GET_LAST_USED_WARP_MAP_TYPE) || defined(OVERWORLD_SET_FIELD_VBLANK_CALLBACK) || defined(OVERWORLD_SET_KEY_INTERCEPT_CALLBACK) || defined(OVERWORLD_SET_IN_CABLE_CLUB_SEAT) || defined(OVERWORLD_SET_LINK_WAITING_FOR_SCRIPT) || defined(OVERWORLD_SET_STARTED_CABLE_CLUB_ACTIVITY) || defined(OVERWORLD_GET_MAP_TYPE_BY_GROUP_AND_ID) || defined(OVERWORLD_IS_ANY_PLAYER_EXITING_CABLE_CLUB) || defined(OVERWORLD_TRY_GET_TILE_EVENT_SCRIPT)
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -67,5 +67,15 @@ u8 SetLinkWaitingForScript(void) { SetKeyInterceptCallback(KeyInterCB_DeferToEve
 extern void SetKeyInterceptCallback(void (*)(void));
 extern void KeyInterCB_SendNothing(void);
 u8 SetStartedCableClubActivity(void) { SetKeyInterceptCallback(KeyInterCB_SendNothing); return 0; }
+#elif defined(OVERWORLD_GET_MAP_TYPE_BY_GROUP_AND_ID)
+typedef struct {u8 padding[23]; u8 mapType;} MapHeader;
+extern const MapHeader *Overworld_GetMapHeaderByGroupAndId(u16,u16);
+u8 GetMapTypeByGroupAndId(s8 a, s8 b) { return Overworld_GetMapHeaderByGroupAndId((u16)(s8)a, (u16)(s8)b)->mapType; }
+#elif defined(OVERWORLD_IS_ANY_PLAYER_EXITING_CABLE_CLUB)
+extern u32 IsAnyPlayerInTradingState(u8);
+u32 IsAnyPlayerExitingCableClub(void) { return IsAnyPlayerInTradingState(0x83); }
+#elif defined(OVERWORLD_TRY_GET_TILE_EVENT_SCRIPT)
+extern u8 * GetCoordEventScriptAtMapPosition(u8 *);
+u8 * TryGetTileEventScript(u8 * p) { if (((u8 *)p)[2] != 2) return (u8 *)0; return (u8 *)GetCoordEventScriptAtMapPosition((u8 *)p+4); }
 #endif
 #endif

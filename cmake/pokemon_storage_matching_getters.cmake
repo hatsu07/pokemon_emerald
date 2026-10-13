@@ -14,6 +14,10 @@ add_agbcc_module(PSS_IS_INIT_BOX_ACTIVE pokemon_storage_isinitboxactive NO_APPEN
     SOURCE pokemon_storage_system DEFINES PSS_IS_INIT_BOX_ACTIVE)
 add_agbcc_module(PSS_GET_BOX_TITLE_BASE_X pokemon_storage_getboxtitlebasex NO_APPEND
     SOURCE pokemon_storage_system DEFINES PSS_GET_BOX_TITLE_BASE_X)
+add_agbcc_module(PSS_GET_NUM_PARTY_SPRITES_COMPACTING pokemon_storage_getnumpartyspritescompacting NO_APPEND
+    SOURCE pokemon_storage_system DEFINES PSS_GET_NUM_PARTY_SPRITES_COMPACTING)
+add_agbcc_module(PSS_GET_MOVING_ITEM pokemon_storage_getmovingitem NO_APPEND
+    SOURCE pokemon_storage_system DEFINES PSS_GET_MOVING_ITEM)
 set(PSS_GETTER_RELINK_LD "${CMAKE_BINARY_DIR}/pokemon_storage_matching_getter_partial.ld")
 file(WRITE "${PSS_GETTER_RELINK_LD}"
     "SECTIONS {\n"
@@ -21,6 +25,8 @@ file(WRITE "${PSS_GETTER_RELINK_LD}"
     "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/pokemon_storage_get_current_box_option.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_get_current_box_option)\n"
+    "    \"${C_BUILD_DIR}/pokemon_storage_getnumpartyspritescompacting.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_getnumpartyspritescompacting)\n"
     "    \"${C_BUILD_DIR}/pokemon_storage_isinitboxactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_isinitboxactive)\n"
     "    \"${C_BUILD_DIR}/pokemon_storage_getboxtitlebasex.o\"(.text)\n"
@@ -33,6 +39,8 @@ file(WRITE "${PSS_GETTER_RELINK_LD}"
     "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_get_cursor_position)\n"
     "    \"${C_BUILD_DIR}/pokemon_storage_get_moving_mon_original_box_id.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_get_moving_mon_original_box_id)\n"
+    "    \"${C_BUILD_DIR}/pokemon_storage_getmovingitem.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_getmovingitem)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -41,19 +49,23 @@ add_custom_command(
         -o "${ASM_BUILD_DIR}/pokemon_storage_system_matching.o"
         "${ASM_BUILD_DIR}/pokemon_storage_system.o"
         "${C_BUILD_DIR}/pokemon_storage_get_current_box_option.o"
+        "${C_BUILD_DIR}/pokemon_storage_getnumpartyspritescompacting.o"
         "${C_BUILD_DIR}/pokemon_storage_isinitboxactive.o"
         "${C_BUILD_DIR}/pokemon_storage_getboxtitlebasex.o"
         "${C_BUILD_DIR}/pokemon_storage_get_saved_cursor_pos.o"
         "${C_BUILD_DIR}/pokemon_storage_get_box_cursor_position.o"
         "${C_BUILD_DIR}/pokemon_storage_get_cursor_position.o"
         "${C_BUILD_DIR}/pokemon_storage_get_moving_mon_original_box_id.o"
+        "${C_BUILD_DIR}/pokemon_storage_getmovingitem.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_storage_system.o"
         "${C_BUILD_DIR}/pokemon_storage_get_current_box_option.o"
+        "${C_BUILD_DIR}/pokemon_storage_getnumpartyspritescompacting.o"
         "${C_BUILD_DIR}/pokemon_storage_isinitboxactive.o"
         "${C_BUILD_DIR}/pokemon_storage_getboxtitlebasex.o"
         "${C_BUILD_DIR}/pokemon_storage_get_saved_cursor_pos.o"
         "${C_BUILD_DIR}/pokemon_storage_get_box_cursor_position.o"
         "${C_BUILD_DIR}/pokemon_storage_get_cursor_position.o"
         "${C_BUILD_DIR}/pokemon_storage_get_moving_mon_original_box_id.o"
+        "${C_BUILD_DIR}/pokemon_storage_getmovingitem.o"
         "${PSS_GETTER_RELINK_LD}"
     VERBATIM)

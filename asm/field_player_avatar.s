@@ -5124,20 +5124,8 @@ _0808C9E0: .4byte gObjectEvents
 
 	.section .text.field_player_avatar_after_setplayerspinentrancefacingdirection, "ax", %progbits
 
-	thumb_func_start GetPlayerSpinEntranceFacingDirection
-GetPlayerSpinEntranceFacingDirection:
-	push {lr}
-	ldr r1, _0808CA00
-	ldrb r0, [r1]
-	cmp r0, #0
-	bne _0808C9FC
-	movs r0, #1
-_0808C9FC:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808CA00: .4byte sSpinStartFacingDir
-	thumb_func_end GetPlayerSpinEntranceFacingDirection
+
+	.section .text.field_player_avatar_after_getplayerspinentrancefacingdirection, "ax", %progbits
 
 	thumb_func_start Task_DoPlayerSpinExit
 Task_DoPlayerSpinExit:
