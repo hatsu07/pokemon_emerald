@@ -5033,16 +5033,8 @@ ActionSelectionDestroyCursorAt:
 _08059958: .4byte 0x1016
 	thumb_func_end ActionSelectionDestroyCursorAt
 
-	thumb_func_start SetCB2ToReshowScreenAfterMenu2
-SetCB2ToReshowScreenAfterMenu2:
-	push {lr}
-	ldr r0, _08059968
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08059968: .4byte ReshowBattleScreenAfterMenu
-	thumb_func_end SetCB2ToReshowScreenAfterMenu2
+
+	.section .text.battle_controller_player_after_setcb2toreshowscreenaftermenu2, "ax", %progbits
 
 	thumb_func_start CB2_SetUpReshowBattleScreenAfterMenu
 CB2_SetUpReshowBattleScreenAfterMenu:

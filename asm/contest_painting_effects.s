@@ -2751,22 +2751,8 @@ _081262F8: .4byte 0x00002FA6
 _081262FC: .4byte 0x000074CB
 	thumb_func_end SetPresetPalette_PrimaryColors
 
-	thumb_func_start SetPresetPalette_BlackAndWhite
-SetPresetPalette_BlackAndWhite:
-	ldr r2, _08126314
-	ldr r0, [r2]
-	movs r1, #0
-	strh r1, [r0]
-	ldr r2, [r2]
-	strh r1, [r2, #2]
-	ldr r1, _08126318
-	adds r0, r1, #0
-	strh r0, [r2, #4]
-	bx lr
-	.align 2, 0
-_08126314: .4byte sTaskWork22
-_08126318: .4byte 0x00007FFF
-	thumb_func_end SetPresetPalette_BlackAndWhite
+
+	.section .text.contest_painting_effects_after_setpresetpalette_blackandwhite, "ax", %progbits
 
 	thumb_func_start SetPresetPalette_GrayscaleSmall
 SetPresetPalette_GrayscaleSmall:

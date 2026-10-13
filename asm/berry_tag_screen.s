@@ -1637,23 +1637,8 @@ VBlankCB_BerryTagScreen:
 	.align 2, 0
 	thumb_func_end VBlankCB_BerryTagScreen
 
-	thumb_func_start CheckLanguageMatch
-CheckLanguageMatch:
-	push {lr}
-	movs r2, #0
-	ldr r1, _08178828
-	ldrh r0, [r1, #0x1a]
-	ldrh r1, [r1, #0x36]
-	cmp r0, r1
-	bne _08178820
-	movs r2, #1
-_08178820:
-	adds r0, r2, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08178828: .4byte gLinkPlayers
-	thumb_func_end CheckLanguageMatch
+
+	.section .text.berry_tag_screen_after_checklanguagematch, "ax", %progbits
 
 	thumb_func_start CB2_InitMysteryEventMenu
 CB2_InitMysteryEventMenu:

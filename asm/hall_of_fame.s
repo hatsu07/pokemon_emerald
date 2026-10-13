@@ -1518,16 +1518,8 @@ _08173F60: .4byte sHofGfxPtr
 _08173F64: .4byte sHofMonPtr
 	thumb_func_end Task_Hof_HandleExit
 
-	thumb_func_start SetCallback2AfterHallOfFameDisplay
-SetCallback2AfterHallOfFameDisplay:
-	push {lr}
-	ldr r0, _08173F74
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08173F74: .4byte CB2_StartCreditsSequence
-	thumb_func_end SetCallback2AfterHallOfFameDisplay
+
+	.section .text.hall_of_fame_after_setcallback2afterhalloffamedisplay, "ax", %progbits
 
 	thumb_func_start CB2_DoHallOfFamePC
 CB2_DoHallOfFamePC:

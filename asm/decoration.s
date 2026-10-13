@@ -5207,22 +5207,8 @@ _0812918A:
 	bx r0
 	thumb_func_end SetDecorSelectionBoxTiles
 
-	thumb_func_start GetMetatile
-GetMetatile:
-	lsls r0, r0, #0x10
-	ldr r1, _081291C0
-	ldr r1, [r1]
-	ldr r1, [r1, #0xc]
-	lsrs r0, r0, #0xf
-	adds r0, r0, r1
-	ldrh r1, [r0]
-	ldr r0, _081291C4
-	ands r0, r1
-	bx lr
-	.align 2, 0
-_081291C0: .4byte gTilesetPointer_SecretBaseRedCave
-_081291C4: .4byte 0x00000FFF
-	thumb_func_end GetMetatile
+
+	.section .text.decoration_after_getmetatile, "ax", %progbits
 
 	thumb_func_start SetDecorSelectionMetatiles
 SetDecorSelectionMetatiles:
