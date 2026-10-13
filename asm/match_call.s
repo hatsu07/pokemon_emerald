@@ -1178,22 +1178,8 @@ _08196324: .4byte gSaveBlock1Ptr
 _08196328: .4byte 0x000009CA
 	thumb_func_end TrainerIsEligibleForRematch
 
-	thumb_func_start GetRematchTrainerLocation
-GetRematchTrainerLocation:
-	push {lr}
-	ldr r1, _08196344
-	lsls r0, r0, #4
-	adds r0, r0, r1
-	ldrh r2, [r0, #0xa]
-	ldrh r1, [r0, #0xc]
-	adds r0, r2, #0
-	bl Overworld_GetMapHeaderByGroupAndId
-	ldrb r0, [r0, #0x14]
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08196344: .4byte gRematchTable
-	thumb_func_end GetRematchTrainerLocation
+
+	.section .text.match_call_after_getrematchtrainerlocation, "ax", %progbits
 
 	thumb_func_start GetNumRematchTrainersFought
 GetNumRematchTrainersFought:

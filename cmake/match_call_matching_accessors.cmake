@@ -1,6 +1,8 @@
 # Batch5771 original-position matching C composite for match_call
 add_agbcc_module(B5771_MATCH_CALL_ISMATCHCALLTASKACTIVE match_call_ismatchcalltaskactive NO_APPEND
     SOURCE match_call DEFINES B5771_MATCH_CALL_ISMATCHCALLTASKACTIVE)
+add_agbcc_module(B5783_MATCH_CALL_GETREMATCHTRAINERLOCATION match_call_getrematchtrainerlocation NO_APPEND
+    SOURCE match_call DEFINES B5783_MATCH_CALL_GETREMATCHTRAINERLOCATION)
 set(B5771_MATCH_CALL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/match_call_matching_partial.ld")
 file(WRITE "${B5771_MATCH_CALL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -8,6 +10,8 @@ file(WRITE "${B5771_MATCH_CALL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/match_call.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/match_call_ismatchcalltaskactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/match_call.o\"(.text.match_call_after_ismatchcalltaskactive)\n"
+    "    \"${C_BUILD_DIR}/match_call_getrematchtrainerlocation.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/match_call.o\"(.text.match_call_after_getrematchtrainerlocation)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -16,7 +20,9 @@ add_custom_command(
         -o "${ASM_BUILD_DIR}/match_call_matching.o"
         "${ASM_BUILD_DIR}/match_call.o"
         "${C_BUILD_DIR}/match_call_ismatchcalltaskactive.o"
+        "${C_BUILD_DIR}/match_call_getrematchtrainerlocation.o"
     DEPENDS "${ASM_BUILD_DIR}/match_call.o"
         "${C_BUILD_DIR}/match_call_ismatchcalltaskactive.o"
+        "${C_BUILD_DIR}/match_call_getrematchtrainerlocation.o"
         "${B5771_MATCH_CALL_PARTIAL_SCRIPT}"
     VERBATIM)
