@@ -5756,14 +5756,8 @@ ScrCmd_buffertrainername:
 _0809B71C: .4byte gScriptStringVarPointers
 	thumb_func_end ScrCmd_buffertrainername
 
-	thumb_func_start SetMovingNpcId
-SetMovingNpcId:
-	ldr r1, _0809B728
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-_0809B728: .4byte sMovingNpcId
-	thumb_func_end SetMovingNpcId
+
+	.section .text.scrcmd_after_setmovingnpcid, "ax", %progbits
 
 	thumb_func_start ScrCmd_warpE0
 ScrCmd_warpE0:

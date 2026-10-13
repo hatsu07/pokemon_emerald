@@ -3,18 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start GetLilycoveLadyId
-GetLilycoveLadyId:
-	ldr r0, _0818D6E4
-	ldr r0, [r0]
-	ldr r1, _0818D6E8
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0818D6E4: .4byte gSaveBlock1Ptr
-_0818D6E8: .4byte 0x00003B58
-	thumb_func_end GetLilycoveLadyId
+
+	.section .text.lilycove_lady_after_getlilycoveladyid, "ax", %progbits
 
 	thumb_func_start SetLilycoveLadyGfx
 SetLilycoveLadyGfx:
@@ -341,17 +331,8 @@ _0818D942:
 	.align 2, 0
 	thumb_func_end GetFavorLadyState
 
-	thumb_func_start GetFavorLadyRequest
-GetFavorLadyRequest:
-	lsls r0, r0, #0x18
-	ldr r1, _0818D954
-	lsrs r0, r0, #0x16
-	adds r0, r0, r1
-	ldr r0, [r0]
-	bx lr
-	.align 2, 0
-_0818D954: .4byte gFavorLadyRequestTextPointers
-	thumb_func_end GetFavorLadyRequest
+
+	.section .text.lilycove_lady_after_getfavorladyrequest, "ax", %progbits
 
 	thumb_func_start BufferFavorLadyRequest
 BufferFavorLadyRequest:

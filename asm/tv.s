@@ -3381,14 +3381,8 @@ _080EE554: .4byte gSaveBlock2Ptr
 _080EE558: .4byte gGameLanguage
 	thumb_func_end PutFishingAdviceShowOnTheAir
 
-	thumb_func_start SetPokemonAnglerSpecies
-SetPokemonAnglerSpecies:
-	ldr r1, _080EE564
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-_080EE564: .4byte sPokemonAnglerSpecies
-	thumb_func_end SetPokemonAnglerSpecies
+
+	.section .text.tv_after_setpokemonanglerspecies, "ax", %progbits
 
 	thumb_func_start ResolveWorldOfMastersShow
 ResolveWorldOfMastersShow:

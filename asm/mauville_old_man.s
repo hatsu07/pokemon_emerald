@@ -157,18 +157,8 @@ _081206E0:
 	bx r0
 	thumb_func_end SetMauvilleOldMan
 
-	thumb_func_start GetCurrentMauvilleOldMan
-GetCurrentMauvilleOldMan:
-	ldr r0, _081206F4
-	ldr r0, [r0]
-	ldr r1, _081206F8
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_081206F4: .4byte gSaveBlock1Ptr
-_081206F8: .4byte 0x00002E28
-	thumb_func_end GetCurrentMauvilleOldMan
+
+	.section .text.mauville_old_man_after_getcurrentmauvilleoldman, "ax", %progbits
 
 	thumb_func_start ScrSpecial_GetCurrentMauvilleMan
 ScrSpecial_GetCurrentMauvilleMan:

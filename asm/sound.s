@@ -142,14 +142,8 @@ _080A27C4: .4byte sSoundWork3
 _080A27C8: .4byte sSoundWork4
 	thumb_func_end ResetMapMusic
 
-	thumb_func_start GetCurrentMapMusic
-GetCurrentMapMusic:
-	ldr r0, _080A27D4
-	ldrh r0, [r0]
-	bx lr
-	.align 2, 0
-_080A27D4: .4byte sSoundWork1
-	thumb_func_end GetCurrentMapMusic
+
+	.section .text.sound_after_getcurrentmapmusic, "ax", %progbits
 
 	thumb_func_start PlayNewMapMusic
 PlayNewMapMusic:

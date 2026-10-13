@@ -4256,17 +4256,8 @@ _08008550:
 	bx r1
 	thumb_func_end IndexOfSpritePaletteTag
 
-	thumb_func_start GetSpritePaletteTagByPaletteNum
-GetSpritePaletteTagByPaletteNum:
-	lsls r0, r0, #0x18
-	ldr r1, _08008560
-	lsrs r0, r0, #0x17
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	bx lr
-	.align 2, 0
-_08008560: .4byte sSpriteWork4
-	thumb_func_end GetSpritePaletteTagByPaletteNum
+
+	.section .text.sprite_after_getspritepalettetagbypalettenum, "ax", %progbits
 
 	thumb_func_start FreeSpritePaletteByTag
 FreeSpritePaletteByTag:
