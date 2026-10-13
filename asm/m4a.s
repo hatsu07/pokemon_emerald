@@ -5227,14 +5227,8 @@ SetPokemonCryRelease:
 _0828FD44: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryRelease
 
-	thumb_func_start SetPokemonCryProgress
-SetPokemonCryProgress:
-	ldr r1, _0828FD50
-	str r0, [r1, #0x20]
-	bx lr
-	.align 2, 0
-_0828FD50: .4byte sM4aWork12
-	thumb_func_end SetPokemonCryProgress
+
+	.section .text.m4a_after_setpokemoncryprogress, "ax", %progbits
 
 	thumb_func_start IsPokemonCryPlaying
 IsPokemonCryPlaying:
@@ -5315,12 +5309,6 @@ _0828FDD0: .4byte REG_SOUNDCNT_H
 _0828FDD4: .4byte 0x3302
 	thumb_func_end SetPokemonCryStereo
 
-	thumb_func_start SetPokemonCryPriority
-SetPokemonCryPriority:
-	ldr r1, _0828FDE0
-	strb r0, [r1, #2]
-	bx lr
-	.align 2, 0
-_0828FDE0: .4byte sM4aWork12
-	thumb_func_end SetPokemonCryPriority
+
+	.section .text.m4a_after_setpokemoncrypriority, "ax", %progbits
 

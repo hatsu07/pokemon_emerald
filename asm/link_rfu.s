@@ -7482,13 +7482,8 @@ _0800F294: .4byte gLinkTransferringData
 _0800F298: .4byte sRfuLinkWork2
 	thumb_func_end SendKeysToRfu
 
-	thumb_func_start GetHostRfuGameData
-GetHostRfuGameData:
-	ldr r0, _0800F2A0
-	bx lr
-	.align 2, 0
-_0800F2A0: .4byte gHostRfuGameData
-	thumb_func_end GetHostRfuGameData
+
+	.section .text.link_rfu_after_gethostrfugamedata, "ax", %progbits
 
 	thumb_func_start IsSendingKeysToRfu
 IsSendingKeysToRfu:

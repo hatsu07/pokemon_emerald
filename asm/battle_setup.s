@@ -2131,14 +2131,8 @@ _080B0FF0: .4byte sRuntimeWork21
 _080B0FF4: .4byte gObjectEvents
 	thumb_func_end SetUpTrainerMovement
 
-	thumb_func_start GetTrainerBattleMode
-GetTrainerBattleMode:
-	ldr r0, _080B1000
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_080B1000: .4byte sTrainerBattleMode
-	thumb_func_end GetTrainerBattleMode
+
+	.section .text.battle_setup_after_gettrainerbattlemode, "ax", %progbits
 
 	thumb_func_start GetTrainerFlag
 GetTrainerFlag:

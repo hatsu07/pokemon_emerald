@@ -3306,15 +3306,8 @@ _0811C258: .4byte sEasyChatScreenTemplates
 _0811C25C: .4byte sEasyChatScreen
 	thumb_func_end FooterHasFourOptions
 
-	thumb_func_start GetEasyChatScreenType
-GetEasyChatScreenType:
-	ldr r0, _0811C268
-	ldr r0, [r0]
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0811C268: .4byte sEasyChatScreen
-	thumb_func_end GetEasyChatScreenType
+
+	.section .text.easy_chat_after_geteasychatscreentype, "ax", %progbits
 
 	thumb_func_start GetEasyChatScreenFrameId
 GetEasyChatScreenFrameId:

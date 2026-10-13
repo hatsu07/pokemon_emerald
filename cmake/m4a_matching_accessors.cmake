@@ -1,0 +1,28 @@
+# Batch5760 original-position matching C composite for m4a
+add_agbcc_module(B5760_M4A_SETPOKEMONCRYPROGRESS m4a_setpokemoncryprogress NO_APPEND
+    SOURCE m4a DEFINES B5760_M4A_SETPOKEMONCRYPROGRESS)
+add_agbcc_module(B5760_M4A_SETPOKEMONCRYPRIORITY m4a_setpokemoncrypriority NO_APPEND
+    SOURCE m4a DEFINES B5760_M4A_SETPOKEMONCRYPRIORITY)
+set(B5760_M4A_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/m4a_matching_partial.ld")
+file(WRITE "${B5760_M4A_PARTIAL_SCRIPT}"
+    "SECTIONS {\n"
+    "  .text 0 : {\n"
+    "    \"${ASM_BUILD_DIR}/m4a.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/m4a_setpokemoncryprogress.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/m4a.o\"(.text.m4a_after_setpokemoncryprogress)\n"
+    "    \"${C_BUILD_DIR}/m4a_setpokemoncrypriority.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/m4a.o\"(.text.m4a_after_setpokemoncrypriority)\n"
+    "  }\n"
+    "}\n")
+add_custom_command(
+    OUTPUT "${ASM_BUILD_DIR}/m4a_matching.o"
+    COMMAND ${LD} -r -T "${B5760_M4A_PARTIAL_SCRIPT}"
+        -o "${ASM_BUILD_DIR}/m4a_matching.o"
+        "${ASM_BUILD_DIR}/m4a.o"
+        "${C_BUILD_DIR}/m4a_setpokemoncryprogress.o"
+        "${C_BUILD_DIR}/m4a_setpokemoncrypriority.o"
+    DEPENDS "${ASM_BUILD_DIR}/m4a.o"
+        "${C_BUILD_DIR}/m4a_setpokemoncryprogress.o"
+        "${C_BUILD_DIR}/m4a_setpokemoncrypriority.o"
+        "${B5760_M4A_PARTIAL_SCRIPT}"
+    VERBATIM)

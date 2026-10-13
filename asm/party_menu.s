@@ -4559,17 +4559,8 @@ _081B2026:
 	bx r1
 	thumb_func_end CanMonLearnTMTutor
 
-	thumb_func_start GetTutorMove
-GetTutorMove:
-	lsls r0, r0, #0x18
-	ldr r1, _081B203C
-	lsrs r0, r0, #0x17
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	bx lr
-	.align 2, 0
-_081B203C: .4byte gTutorMoves
-	thumb_func_end GetTutorMove
+
+	.section .text.party_menu_after_gettutormove, "ax", %progbits
 
 	thumb_func_start CanLearnTutorMove
 CanLearnTutorMove:

@@ -475,15 +475,8 @@ _081A7178: .4byte gSpecialVar_Result
 _081A717C: .4byte sBattlePikeWork1
 	thumb_func_end GetRoomType
 
-	thumb_func_start SetInWildMonRoom
-SetInWildMonRoom:
-	ldr r1, _081A7188
-	movs r0, #1
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_081A7188: .4byte sBattlePikeWork3
-	thumb_func_end SetInWildMonRoom
+
+	.section .text.battle_pike_after_setinwildmonroom, "ax", %progbits
 
 	thumb_func_start ClearInWildMonRoom
 ClearInWildMonRoom:
@@ -1496,14 +1489,8 @@ _081A78FC: .4byte sBattlePikeWork5
 _081A7900: .4byte sNPCTable
 	thumb_func_end GetNPCRoomGraphicsId
 
-	thumb_func_start GetInWildMonRoom
-GetInWildMonRoom:
-	ldr r0, _081A790C
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_081A790C: .4byte sBattlePikeWork3
-	thumb_func_end GetInWildMonRoom
+
+	.section .text.battle_pike_after_getinwildmonroom, "ax", %progbits
 
 	thumb_func_start TryGenerateBattlePikeWildMon
 TryGenerateBattlePikeWildMon:

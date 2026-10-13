@@ -39,6 +39,8 @@ add_agbcc_module(OVERWORLD_IS_ANY_PLAYER_EXITING_CABLE_CLUB overworld_isanyplaye
     SOURCE overworld DEFINES OVERWORLD_IS_ANY_PLAYER_EXITING_CABLE_CLUB)
 add_agbcc_module(OVERWORLD_TRY_GET_TILE_EVENT_SCRIPT overworld_trygettileeventscript NO_APPEND
     SOURCE overworld DEFINES OVERWORLD_TRY_GET_TILE_EVENT_SCRIPT)
+add_agbcc_module(B5760_OVERWORLD_GETMAPTYPEBYWARPDATA overworld_getmaptypebywarpdata NO_APPEND
+    SOURCE overworld DEFINES B5760_OVERWORLD_GETMAPTYPEBYWARPDATA)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -60,6 +62,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getobjecteventloadflag)\n"
     "    \"${C_BUILD_DIR}/overworld_getmaptypebygroupandid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getmaptypebygroupandid)\n"
+    "    \"${C_BUILD_DIR}/overworld_getmaptypebywarpdata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getmaptypebywarpdata)\n"
     "    \"${C_BUILD_DIR}/overworld_getcurrentmaptype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getcurrentmaptype)\n"
     "    \"${C_BUILD_DIR}/overworld_getlastusedwarpmaptype.o\"(.text)\n"
@@ -97,6 +101,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_setobjecteventloadflag.o"
         "${C_BUILD_DIR}/overworld_getobjecteventloadflag.o"
         "${C_BUILD_DIR}/overworld_getmaptypebygroupandid.o"
+        "${C_BUILD_DIR}/overworld_getmaptypebywarpdata.o"
         "${C_BUILD_DIR}/overworld_getcurrentmaptype.o"
         "${C_BUILD_DIR}/overworld_getlastusedwarpmaptype.o"
         "${C_BUILD_DIR}/overworld_setmaincallback1.o"
@@ -117,6 +122,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_setobjecteventloadflag.o"
         "${C_BUILD_DIR}/overworld_getobjecteventloadflag.o"
         "${C_BUILD_DIR}/overworld_getmaptypebygroupandid.o"
+        "${C_BUILD_DIR}/overworld_getmaptypebywarpdata.o"
         "${C_BUILD_DIR}/overworld_getcurrentmaptype.o"
         "${C_BUILD_DIR}/overworld_getlastusedwarpmaptype.o"
         "${C_BUILD_DIR}/overworld_setmaincallback1.o"

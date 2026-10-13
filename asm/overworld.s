@@ -2772,20 +2772,8 @@ _080854D8: .4byte sAmbientCrySpecies
 
 	.section .text.overworld_after_getmaptypebygroupandid, "ax", %progbits
 
-	thumb_func_start GetMapTypeByWarpData
-GetMapTypeByWarpData:
-	push {lr}
-	movs r2, #0
-	ldrsb r2, [r0, r2]
-	movs r1, #1
-	ldrsb r1, [r0, r1]
-	adds r0, r2, #0
-	bl GetMapTypeByGroupAndId
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	thumb_func_end GetMapTypeByWarpData
+
+	.section .text.overworld_after_getmaptypebywarpdata, "ax", %progbits
 
 
 	.section .text.overworld_after_getcurrentmaptype, "ax", %progbits
