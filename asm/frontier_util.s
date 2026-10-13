@@ -451,16 +451,8 @@ DoSoftReset_:
 	.align 2, 0
 	thumb_func_end DoSoftReset_
 
-	thumb_func_start SetFrontierTrainers
-SetFrontierTrainers:
-	ldr r1, _081A19D8
-	ldr r0, _081A19DC
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_081A19D8: .4byte gFacilityTrainers
-_081A19DC: .4byte gBattleFrontierTrainers
-	thumb_func_end SetFrontierTrainers
+
+	.section .text.frontier_util_after_setfrontiertrainers, "ax", %progbits
 
 	thumb_func_start SaveSelectedParty
 SaveSelectedParty:
@@ -5413,19 +5405,8 @@ _081A4200: .4byte gPlayerParty
 _081A4204: .4byte gSaveBlock1Ptr
 	thumb_func_end ResetSketchedMoves
 
-	thumb_func_start GetFrontierBrainTrainerPicIndex
-GetFrontierBrainTrainerPicIndex:
-	push {lr}
-	ldr r0, _081A421C
-	bl VarGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl SetFrontierBrainEventObjGfx
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A421C: .4byte 0x000040CF
-	thumb_func_end GetFrontierBrainTrainerPicIndex
+
+	.section .text.frontier_util_after_getfrontierbraintrainerpicindex, "ax", %progbits
 
 	thumb_func_start Print1PRecord
 Print1PRecord:

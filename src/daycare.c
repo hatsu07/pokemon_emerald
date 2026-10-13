@@ -1,0 +1,19 @@
+/* Batch5760: matching C functions from original ASM owner daycare. */
+#if defined(B5771_DAYCARE_GETDAYCARECOSTFORMON) || defined(B5771_DAYCARE_ISEGGPENDING) || defined(B5771_DAYCARE_GETDAYCAREMONNICKNAMES) || defined(B5771_DAYCARE_GETDAYCARECOMPATIBILITYSCOREFROMSAVE)
+typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
+#if defined(B5771_DAYCARE_GETDAYCARECOSTFORMON)
+extern u16 GetDaycareCostForSelectedMon(void *);
+u16 GetDaycareCostForMon(u8 *p, u8 id) { return GetDaycareCostForSelectedMon(p+((u8)id)*140); }
+#elif defined(B5771_DAYCARE_ISEGGPENDING)
+
+u8 IsEggPending(u8 *p) { return *(u32 *)((u8 *)p+0x118) != 0; }
+#elif defined(B5771_DAYCARE_GETDAYCAREMONNICKNAMES)
+extern u8 * gSaveBlock1Ptr;
+extern void _GetDaycareMonNicknames(void *);
+void GetDaycareMonNicknames(void) { _GetDaycareMonNicknames((u8 *)gSaveBlock1Ptr+0x3030); }
+#elif defined(B5771_DAYCARE_GETDAYCARECOMPATIBILITYSCOREFROMSAVE)
+extern u8 * gSaveBlock1Ptr;
+extern u8 GetDaycareCompatibilityScore(void *);
+u8 GetDaycareCompatibilityScoreFromSave(void) { return GetDaycareCompatibilityScore((u8 *)gSaveBlock1Ptr+0x3030); }
+#endif
+#endif

@@ -2068,18 +2068,8 @@ _081CA040: .4byte Task_UpdateBgDotsPalette
 _081CA044: .4byte sPokenavBgDotsPal + 14
 	thumb_func_end CreateBgDotLightBluePalTask
 
-	thumb_func_start IsTaskActive_UpdateBgDotsPalette
-IsTaskActive_UpdateBgDotsPalette:
-	push {lr}
-	ldr r0, _081CA058
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081CA058: .4byte Task_UpdateBgDotsPalette
-	thumb_func_end IsTaskActive_UpdateBgDotsPalette
+
+	.section .text.pokenav_menu_handler_gfx_after_istaskactive_updatebgdotspalette, "ax", %progbits
 
 	thumb_func_start Task_UpdateBgDotsPalette
 Task_UpdateBgDotsPalette:

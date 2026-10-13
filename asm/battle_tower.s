@@ -1030,16 +1030,8 @@ _08162694:
 _0816269C: .4byte 0x0000401E
 	thumb_func_end SetBattleFacilityTrainerGfxId
 
-	thumb_func_start SetEReaderTrainerGfxId
-SetEReaderTrainerGfxId:
-	push {lr}
-	movs r0, #0xfa
-	lsls r0, r0, #1
-	movs r1, #0
-	bl SetBattleFacilityTrainerGfxId
-	pop {r0}
-	bx r0
-	thumb_func_end SetEReaderTrainerGfxId
+
+	.section .text.battle_tower_after_setereadertrainergfxid, "ax", %progbits
 
 	thumb_func_start GetBattleFacilityTrainerGfxId
 GetBattleFacilityTrainerGfxId:
@@ -5765,22 +5757,8 @@ _08164CBA:
 _08164CC0: .4byte gWirelessCommType
 	thumb_func_end TowerTryCloseLink
 
-	thumb_func_start SetMultiPartnerGfx
-SetMultiPartnerGfx:
-	push {lr}
-	ldr r0, _08164CDC
-	ldr r0, [r0]
-	ldr r1, _08164CE0
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	movs r1, #0xf
-	bl SetBattleFacilityTrainerGfxId
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08164CDC: .4byte gSaveBlock2Ptr
-_08164CE0: .4byte 0x00000CD6
-	thumb_func_end SetMultiPartnerGfx
+
+	.section .text.battle_tower_after_setmultipartnergfx, "ax", %progbits
 
 	thumb_func_start SetTowerInterviewData
 SetTowerInterviewData:
@@ -6283,39 +6261,11 @@ _081650B8: .4byte 0x00002BBC
 _081650BC: .4byte gPlayerParty
 	thumb_func_end FillEReaderTrainerWithPlayerData
 
-	thumb_func_start GetEreaderTrainerFrontSpriteId
-GetEreaderTrainerFrontSpriteId:
-	ldr r1, _081650D4
-	ldr r0, _081650D8
-	ldr r0, [r0]
-	ldr r2, _081650DC
-	adds r0, r0, r2
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_081650D4: .4byte gFacilityClassToPicIndex
-_081650D8: .4byte gSaveBlock2Ptr
-_081650DC: .4byte 0x00000BED
-	thumb_func_end GetEreaderTrainerFrontSpriteId
 
-	thumb_func_start GetEreaderTrainerClassId
-GetEreaderTrainerClassId:
-	ldr r1, _081650F4
-	ldr r0, _081650F8
-	ldr r0, [r0]
-	ldr r2, _081650FC
-	adds r0, r0, r2
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_081650F4: .4byte gFacilityClassToTrainerClass
-_081650F8: .4byte gSaveBlock2Ptr
-_081650FC: .4byte 0x00000BED
-	thumb_func_end GetEreaderTrainerClassId
+	.section .text.battle_tower_after_getereadertrainerfrontspriteid, "ax", %progbits
+
+
+	.section .text.battle_tower_after_getereadertrainerclassid, "ax", %progbits
 
 	thumb_func_start GetEreaderTrainerName
 GetEreaderTrainerName:

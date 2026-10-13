@@ -64,17 +64,8 @@ _080E97DC: .4byte gSaveBlock1Ptr
 _080E97E0: .4byte 0x00001A9C
 	thumb_func_end ClearSecretBases
 
-	thumb_func_start SetCurSecretBaseId
-SetCurSecretBaseId:
-	ldr r0, _080E97F0
-	ldr r1, _080E97F4
-	ldrh r1, [r1]
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_080E97F0: .4byte sCurSecretBaseId
-_080E97F4: .4byte gSpecialVar_0x8004
-	thumb_func_end SetCurSecretBaseId
+
+	.section .text.secret_base_after_setcursecretbaseid, "ax", %progbits
 
 	thumb_func_start TrySetCurSecretBaseIndex
 TrySetCurSecretBaseIndex:
@@ -240,20 +231,8 @@ _080E991A:
 	.align 2, 0
 	thumb_func_end GetSecretBaseTypeInFrontOfPlayer_
 
-	thumb_func_start GetSecretBaseTypeInFrontOfPlayer
-GetSecretBaseTypeInFrontOfPlayer:
-	push {r4, lr}
-	ldr r4, _080E9938
-	bl GetSecretBaseTypeInFrontOfPlayer_
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E9938: .4byte gSpecialVar_0x8007
-	thumb_func_end GetSecretBaseTypeInFrontOfPlayer
+
+	.section .text.secret_base_after_getsecretbasetypeinfrontofplayer, "ax", %progbits
 
 	thumb_func_start FindMetatileIdMapCoords
 FindMetatileIdMapCoords:

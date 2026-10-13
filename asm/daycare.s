@@ -578,20 +578,8 @@ _0806F910: .4byte gStringVar1
 _0806F914: .4byte gStringVar2
 	thumb_func_end GetDaycareCostForSelectedMon
 
-	thumb_func_start GetDaycareCostForMon
-GetDaycareCostForMon:
-	push {lr}
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r2, #0x8c
-	muls r1, r2, r1
-	adds r0, r0, r1
-	bl GetDaycareCostForSelectedMon
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	pop {r1}
-	bx r1
-	thumb_func_end GetDaycareCostForMon
+
+	.section .text.daycare_after_getdaycarecostformon, "ax", %progbits
 
 	thumb_func_start GetDaycareCost
 GetDaycareCost:
@@ -2290,20 +2278,8 @@ _08070610: .4byte gSaveBlock1Ptr
 _08070614: .4byte 0x3030
 	thumb_func_end ShouldEggHatch
 
-	thumb_func_start IsEggPending
-IsEggPending:
-	push {lr}
-	movs r1, #0x8c
-	lsls r1, r1, #1
-	adds r0, r0, r1
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _08070628
-	movs r0, #1
-_08070628:
-	pop {r1}
-	bx r1
-	thumb_func_end IsEggPending
+
+	.section .text.daycare_after_iseggpending, "ax", %progbits
 
 	thumb_func_start _GetDaycareMonNicknames
 _GetDaycareMonNicknames:
@@ -2374,20 +2350,8 @@ _080706B4: .4byte gPlayerParty
 _080706B8: .4byte gStringVar1
 	thumb_func_end GetSelectedMonNickAndSpecies
 
-	thumb_func_start GetDaycareMonNicknames
-GetDaycareMonNicknames:
-	push {lr}
-	ldr r0, _080706D0
-	ldr r0, [r0]
-	ldr r1, _080706D4
-	adds r0, r0, r1
-	bl _GetDaycareMonNicknames
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080706D0: .4byte gSaveBlock1Ptr
-_080706D4: .4byte 0x3030
-	thumb_func_end GetDaycareMonNicknames
+
+	.section .text.daycare_after_getdaycaremonnicknames, "ax", %progbits
 
 	thumb_func_start GetDaycareState
 GetDaycareState:
@@ -2633,22 +2597,8 @@ _08070884:
 	bx r1
 	thumb_func_end GetDaycareCompatibilityScore
 
-	thumb_func_start GetDaycareCompatibilityScoreFromSave
-GetDaycareCompatibilityScoreFromSave:
-	push {lr}
-	ldr r0, _080708AC
-	ldr r0, [r0]
-	ldr r1, _080708B0
-	adds r0, r0, r1
-	bl GetDaycareCompatibilityScore
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080708AC: .4byte gSaveBlock1Ptr
-_080708B0: .4byte 0x3030
-	thumb_func_end GetDaycareCompatibilityScoreFromSave
+
+	.section .text.daycare_after_getdaycarecompatibilityscorefromsave, "ax", %progbits
 
 	thumb_func_start SetDaycareCompatibilityString
 SetDaycareCompatibilityString:

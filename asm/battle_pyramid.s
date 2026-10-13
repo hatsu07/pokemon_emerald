@@ -1009,20 +1009,8 @@ _081A93DC: .4byte 0x000003E6
 _081A93E0: .4byte 0x00000E1E
 	thumb_func_end UpdatePyramidWinStreak
 
-	thumb_func_start GetInBattlePyramid
-GetInBattlePyramid:
-	push {r4, lr}
-	ldr r4, _081A93F8
-	bl InBattlePyramid
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A93F8: .4byte gSpecialVar_Result
-	thumb_func_end GetInBattlePyramid
+
+	.section .text.battle_pyramid_after_getinbattlepyramid, "ax", %progbits
 
 	thumb_func_start UpdatePyramidLightRadius
 UpdatePyramidLightRadius:
@@ -1191,17 +1179,8 @@ _081A9538: .4byte gSaveBlock2Ptr
 _081A953C: .4byte 0x00000CAA
 	thumb_func_end ClearPyramidPartyHeldItems
 
-	thumb_func_start SetPyramidFloorPalette
-SetPyramidFloorPalette:
-	push {lr}
-	ldr r0, _081A9550
-	movs r1, #0
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A9550: .4byte Task_SetPyramidFloorPalette
-	thumb_func_end SetPyramidFloorPalette
+
+	.section .text.battle_pyramid_after_setpyramidfloorpalette, "ax", %progbits
 
 	thumb_func_start Task_SetPyramidFloorPalette
 Task_SetPyramidFloorPalette:

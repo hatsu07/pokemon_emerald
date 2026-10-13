@@ -1352,25 +1352,8 @@ _080E1D64: .4byte sLilycoveSSTidalDestinations
 _080E1D68: .4byte sScriptMenuWork1
 	thumb_func_end CreateLilycoveSSTidalMultichoice
 
-	thumb_func_start GetLilycoveSSTidalSelection
-GetLilycoveSSTidalSelection:
-	push {lr}
-	ldr r2, _080E1D84
-	ldrh r0, [r2]
-	cmp r0, #0x7f
-	beq _080E1D80
-	ldr r0, _080E1D88
-	ldrh r1, [r2]
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	strh r0, [r2]
-_080E1D80:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E1D84: .4byte gSpecialVar_Result
-_080E1D88: .4byte sScriptMenuWork1
-	thumb_func_end GetLilycoveSSTidalSelection
+
+	.section .text.script_menu_after_getlilycovesstidalselection, "ax", %progbits
 
 	thumb_func_start Task_PokemonPicWindow
 Task_PokemonPicWindow:

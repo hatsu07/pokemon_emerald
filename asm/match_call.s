@@ -355,18 +355,8 @@ StartMatchCallFromScript:
 _08195C90: .4byte sMatchCallState
 	thumb_func_end StartMatchCallFromScript
 
-	thumb_func_start IsMatchCallTaskActive
-IsMatchCallTaskActive:
-	push {lr}
-	ldr r0, _08195CA4
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08195CA4: .4byte ExecuteMatchCall
-	thumb_func_end IsMatchCallTaskActive
+
+	.section .text.match_call_after_ismatchcalltaskactive, "ax", %progbits
 
 	thumb_func_start StartMatchCall
 StartMatchCall:

@@ -1,0 +1,22 @@
+# Batch5771 original-position matching C composite for match_call
+add_agbcc_module(B5771_MATCH_CALL_ISMATCHCALLTASKACTIVE match_call_ismatchcalltaskactive NO_APPEND
+    SOURCE match_call DEFINES B5771_MATCH_CALL_ISMATCHCALLTASKACTIVE)
+set(B5771_MATCH_CALL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/match_call_matching_partial.ld")
+file(WRITE "${B5771_MATCH_CALL_PARTIAL_SCRIPT}"
+    "SECTIONS {\n"
+    "  .text 0 : {\n"
+    "    \"${ASM_BUILD_DIR}/match_call.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/match_call_ismatchcalltaskactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/match_call.o\"(.text.match_call_after_ismatchcalltaskactive)\n"
+    "  }\n"
+    "}\n")
+add_custom_command(
+    OUTPUT "${ASM_BUILD_DIR}/match_call_matching.o"
+    COMMAND ${LD} -r -T "${B5771_MATCH_CALL_PARTIAL_SCRIPT}"
+        -o "${ASM_BUILD_DIR}/match_call_matching.o"
+        "${ASM_BUILD_DIR}/match_call.o"
+        "${C_BUILD_DIR}/match_call_ismatchcalltaskactive.o"
+    DEPENDS "${ASM_BUILD_DIR}/match_call.o"
+        "${C_BUILD_DIR}/match_call_ismatchcalltaskactive.o"
+        "${B5771_MATCH_CALL_PARTIAL_SCRIPT}"
+    VERBATIM)
