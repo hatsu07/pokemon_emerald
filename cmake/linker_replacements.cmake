@@ -2160,3 +2160,34 @@ string(REPLACE
     "${LINKER_SCRIPT_CONTENT}")
 # END FLDEFF_CUT_C_REPLACEMENT
 
+
+# Batch5735: keep ALL existing placement assertions (including Batch4679)
+# intact, then substitute only the assembled final storage selector.
+if(NOT DEFINED LINKER_SCRIPT_CONTENT)
+    message(FATAL_ERROR "Batch5733 assembled linker script content unavailable")
+endif()
+set(_B5733_OLD "${ASM_BUILD_DIR}/pokemon_storage_system.o(.text);")
+set(_B5733_NEW "${ASM_BUILD_DIR}/pokemon_storage_system_matching.o(.text);")
+string(REPLACE "${_B5733_OLD}" "" _B5733_STRIPPED "${LINKER_SCRIPT_CONTENT}")
+string(LENGTH "${LINKER_SCRIPT_CONTENT}" _B5733_OLD_LEN)
+string(LENGTH "${_B5733_STRIPPED}" _B5733_STRIPPED_LEN)
+string(LENGTH "${_B5733_OLD}" _B5733_TOKEN_LEN)
+math(EXPR _B5733_OCCURRENCES "(${_B5733_OLD_LEN} - ${_B5733_STRIPPED_LEN}) / ${_B5733_TOKEN_LEN}")
+if(NOT _B5733_OCCURRENCES EQUAL 1)
+    message(FATAL_ERROR "Batch5735 final storage selector count ${_B5733_OCCURRENCES} (expected 1)")
+endif()
+string(REPLACE "${_B5733_OLD}" "${_B5733_NEW}"
+       LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
+string(FIND "${LINKER_SCRIPT_CONTENT}" "${_B5733_NEW}" _B5733_FINAL_POS)
+if(_B5733_FINAL_POS EQUAL -1)
+    message(FATAL_ERROR "Batch5735 final composite selector missing")
+endif()
+unset(_B5733_OLD)
+unset(_B5733_NEW)
+unset(_B5733_STRIPPED)
+unset(_B5733_OLD_LEN)
+unset(_B5733_STRIPPED_LEN)
+unset(_B5733_TOKEN_LEN)
+unset(_B5733_OCCURRENCES)
+unset(_B5733_FINAL_POS)
+# END MATCHING AGBCC POKEMON STORAGE BATCH5735

@@ -463,6 +463,54 @@ endforeach()
 
 include("${CMAKE_SOURCE_DIR}/cmake/agbcc_modules.cmake")
 include("${CMAKE_SOURCE_DIR}/cmake/contest_partial_link.cmake")
+include("${CMAKE_SOURCE_DIR}/cmake/contest_ai_matching_commands.cmake")
+# Batch5737: the composite replaces the original ASM as a FINAL link input.
+set(_B5737_RAW_CONTEST_AI "${ASM_BUILD_DIR}/contest_ai.o")
+set(_B5737_COMPOSITE_CONTEST_AI "${ASM_BUILD_DIR}/contest_ai_matching.o")
+set(_B5737_OLD_COUNT 0)
+set(_B5737_NEW_COUNT 0)
+foreach(_B5737_OBJ IN LISTS ALL_OBJECTS)
+    if(_B5737_OBJ STREQUAL _B5737_RAW_CONTEST_AI)
+        math(EXPR _B5737_OLD_COUNT "${_B5737_OLD_COUNT}+1")
+    endif()
+    if(_B5737_OBJ STREQUAL _B5737_COMPOSITE_CONTEST_AI)
+        math(EXPR _B5737_NEW_COUNT "${_B5737_NEW_COUNT}+1")
+    endif()
+endforeach()
+if(NOT _B5737_OLD_COUNT EQUAL 1 OR NOT _B5737_NEW_COUNT EQUAL 0)
+    message(FATAL_ERROR "Batch5737 Contest AI link input count mismatch")
+endif()
+list(REMOVE_ITEM ALL_OBJECTS "${_B5737_RAW_CONTEST_AI}")
+list(APPEND ALL_OBJECTS "${_B5737_COMPOSITE_CONTEST_AI}")
+unset(_B5737_OBJ)
+unset(_B5737_OLD_COUNT)
+unset(_B5737_NEW_COUNT)
+unset(_B5737_RAW_CONTEST_AI)
+unset(_B5737_COMPOSITE_CONTEST_AI)
+include("${CMAKE_SOURCE_DIR}/cmake/pokemon_storage_matching_getters.cmake")
+# Batch5735: replace the final-link object, not the earlier ASM_OBJECTS list.
+set(_B5735_RAW_STORAGE "${ASM_BUILD_DIR}/pokemon_storage_system.o")
+set(_B5735_MATCHING_STORAGE "${ASM_BUILD_DIR}/pokemon_storage_system_matching.o")
+set(_B5735_STORAGE_OLD_COUNT 0)
+set(_B5735_STORAGE_NEW_COUNT 0)
+foreach(_B5735_OBJECT IN LISTS ALL_OBJECTS)
+    if(_B5735_OBJECT STREQUAL _B5735_RAW_STORAGE)
+        math(EXPR _B5735_STORAGE_OLD_COUNT "${_B5735_STORAGE_OLD_COUNT}+1")
+    endif()
+    if(_B5735_OBJECT STREQUAL _B5735_MATCHING_STORAGE)
+        math(EXPR _B5735_STORAGE_NEW_COUNT "${_B5735_STORAGE_NEW_COUNT}+1")
+    endif()
+endforeach()
+if(NOT _B5735_STORAGE_OLD_COUNT EQUAL 1 OR NOT _B5735_STORAGE_NEW_COUNT EQUAL 0)
+    message(FATAL_ERROR "Batch5735 final link list drift: raw=${_B5735_STORAGE_OLD_COUNT} matching=${_B5735_STORAGE_NEW_COUNT}")
+endif()
+list(REMOVE_ITEM ALL_OBJECTS "${_B5735_RAW_STORAGE}")
+list(APPEND ALL_OBJECTS "${_B5735_MATCHING_STORAGE}")
+unset(_B5735_RAW_STORAGE)
+unset(_B5735_MATCHING_STORAGE)
+unset(_B5735_STORAGE_OLD_COUNT)
+unset(_B5735_STORAGE_NEW_COUNT)
+unset(_B5735_OBJECT)
 
 # ---------------------------------------------------------------------------
 # リンカスクリプト
@@ -507,6 +555,26 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 include("${CMAKE_SOURCE_DIR}/cmake/linker_replacements.cmake")
+# Batch5737: after all legacy checks, replace only the Contest AI selector.
+set(_B5737_OLD_AI_SEL "${ASM_BUILD_DIR}/contest_ai.o(.text);")
+set(_B5737_NEW_AI_SEL "${ASM_BUILD_DIR}/contest_ai_matching.o(.text);")
+string(REPLACE "${_B5737_OLD_AI_SEL}" "" _B5737_STRIPPED "${LINKER_SCRIPT_CONTENT}")
+string(LENGTH "${LINKER_SCRIPT_CONTENT}" _B5737_BEFORE_LEN)
+string(LENGTH "${_B5737_STRIPPED}" _B5737_AFTER_LEN)
+string(LENGTH "${_B5737_OLD_AI_SEL}" _B5737_SEL_LEN)
+math(EXPR _B5737_SEL_COUNT "(${_B5737_BEFORE_LEN}-${_B5737_AFTER_LEN})/${_B5737_SEL_LEN}")
+if(NOT _B5737_SEL_COUNT EQUAL 1)
+    message(FATAL_ERROR "Batch5737 Contest AI original selector count mismatch")
+endif()
+string(REPLACE "${_B5737_OLD_AI_SEL}" "${_B5737_NEW_AI_SEL}"
+    LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
+unset(_B5737_OLD_AI_SEL)
+unset(_B5737_NEW_AI_SEL)
+unset(_B5737_STRIPPED)
+unset(_B5737_BEFORE_LEN)
+unset(_B5737_AFTER_LEN)
+unset(_B5737_SEL_LEN)
+unset(_B5737_SEL_COUNT)
 
 file(WRITE "${LINKER_SCRIPT}" "${LINKER_SCRIPT_CONTENT}")
 # ---------------------------------------------------------------------------
@@ -569,3 +637,11 @@ add_custom_target(distclean
         "${MAP_FILE}"
     COMMENT "Removing build outputs, including converted graphics and audio"
     VERBATIM)
+
+# Batch5735: build the interleaved NO_APPEND C object before compare links.
+if(NOT TARGET compare)
+  message(FATAL_ERROR "PSS getter requires an existing compare target")
+endif()
+add_custom_target(pss_get_current_box_option_compile
+  DEPENDS "${ASM_BUILD_DIR}/pokemon_storage_system_matching.o")
+add_dependencies(compare pss_get_current_box_option_compile)

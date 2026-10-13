@@ -3881,14 +3881,8 @@ _080CA70A:
 	bx r0
 	thumb_func_end AddWallpapersMenu
 
-	thumb_func_start GetCurrentBoxOption
-GetCurrentBoxOption:
-	ldr r0, _080CA71C
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_080CA71C: .4byte sCurrentBoxOption
-	thumb_func_end GetCurrentBoxOption
+
+	.section .text.pss_after_get_current_box_option, "ax", %progbits
 
 	thumb_func_start InitCursorItemIcon
 InitCursorItemIcon:
@@ -9786,14 +9780,8 @@ _080CD4A0: .4byte sSavedCursorPosition
 _080CD4A4: .4byte sCursorPosition
 	thumb_func_end SaveCursorPos
 
-	thumb_func_start GetSavedCursorPos
-GetSavedCursorPos:
-	ldr r0, _080CD4B0
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_080CD4B0: .4byte sSavedCursorPosition
-	thumb_func_end GetSavedCursorPos
+
+	.section .text.pss_after_get_saved_cursor_pos, "ax", %progbits
 
 	thumb_func_start InitMonPlaceChange
 InitMonPlaceChange:
@@ -11668,14 +11656,8 @@ _080CE346:
 	.align 2, 0
 	thumb_func_end CanShiftMon
 
-	thumb_func_start GetBoxCursorPosition
-GetBoxCursorPosition:
-	ldr r0, _080CE354
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_080CE354: .4byte sIsMonBeingMoved
-	thumb_func_end GetBoxCursorPosition
+
+	.section .text.pss_after_get_box_cursor_position, "ax", %progbits
 
 	thumb_func_start IsCursorOnBox
 IsCursorOnBox:
@@ -14102,14 +14084,8 @@ _080CF67C: .4byte 0x00000CB4
 _080CF680: .4byte 0x00000CD8
 	thumb_func_end ToggleCursorAutoAction
 
-	thumb_func_start GetCursorPosition
-GetCursorPosition:
-	ldr r0, _080CF68C
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_080CF68C: .4byte sCursorPosition
-	thumb_func_end GetCursorPosition
+
+	.section .text.pss_after_get_cursor_position, "ax", %progbits
 
 	thumb_func_start GetCursorBoxColumnAndRow
 GetCursorBoxColumnAndRow:

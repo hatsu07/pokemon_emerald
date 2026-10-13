@@ -342,23 +342,8 @@ _08156452:
 	.align 2, 0
 	thumb_func_end ContestAICmd_score
 
-	thumb_func_start ContestAICmd_get_turn
-ContestAICmd_get_turn:
-	ldr r0, _08156484
-	ldr r0, [r0]
-	ldr r1, [r0, #0xc]
-	ldr r0, [r0]
-	ldrb r0, [r0, #1]
-	strh r0, [r1, #0x18]
-	ldr r1, _08156488
-	ldr r0, [r1]
-	adds r0, #1
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_08156484: .4byte gContestResources
-_08156488: .4byte gAIScriptPtr
-	thumb_func_end ContestAICmd_get_turn
+
+	.section .text.contest_ai_after_get_turn, "ax", %progbits
 
 	thumb_func_start ContestAICmd_if_turn_less_than
 ContestAICmd_if_turn_less_than:
@@ -508,25 +493,8 @@ _08156598:
 	bx r0
 	thumb_func_end ContestAICmd_if_turn_not_eq
 
-	thumb_func_start ContestAICmd_get_excitement
-ContestAICmd_get_excitement:
-	ldr r0, _081565B8
-	ldr r0, [r0]
-	ldr r1, [r0, #0xc]
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x13]
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	strh r0, [r1, #0x18]
-	ldr r1, _081565BC
-	ldr r0, [r1]
-	adds r0, #1
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_081565B8: .4byte gContestResources
-_081565BC: .4byte gAIScriptPtr
-	thumb_func_end ContestAICmd_get_excitement
+
+	.section .text.contest_ai_after_get_excitement, "ax", %progbits
 
 	thumb_func_start ContestAICmd_if_excitement_less_than
 ContestAICmd_if_excitement_less_than:
@@ -1429,24 +1397,8 @@ _08156C28:
 	.align 2, 0
 	thumb_func_end ContestAICmd_if_points_not_eq
 
-	thumb_func_start ContestAICmd_get_contest_type
-ContestAICmd_get_contest_type:
-	ldr r0, _08156C48
-	ldr r0, [r0]
-	ldr r1, [r0, #0xc]
-	ldr r0, _08156C4C
-	ldrh r0, [r0]
-	strh r0, [r1, #0x18]
-	ldr r1, _08156C50
-	ldr r0, [r1]
-	adds r0, #1
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_08156C48: .4byte gContestResources
-_08156C4C: .4byte gSpecialVar_ContestCategory
-_08156C50: .4byte gAIScriptPtr
-	thumb_func_end ContestAICmd_get_contest_type
+
+	.section .text.contest_ai_after_get_contest_type, "ax", %progbits
 
 	thumb_func_start ContestAICmd_if_contest_type_eq
 ContestAICmd_if_contest_type_eq:
@@ -5240,25 +5192,8 @@ _081587A0:
 	.align 2, 0
 	thumb_func_end ContestAICmd_if_random_greater_than
 
-	thumb_func_start ContestAICmd_jump
-ContestAICmd_jump:
-	ldr r3, _081587C4
-	ldr r2, [r3]
-	ldrb r1, [r2, #1]
-	ldrb r0, [r2, #2]
-	lsls r0, r0, #8
-	orrs r1, r0
-	ldrb r0, [r2, #3]
-	lsls r0, r0, #0x10
-	orrs r1, r0
-	ldrb r0, [r2, #4]
-	lsls r0, r0, #0x18
-	orrs r1, r0
-	str r1, [r3]
-	bx lr
-	.align 2, 0
-_081587C4: .4byte gAIScriptPtr
-	thumb_func_end ContestAICmd_jump
+
+	.section .text.contest_ai_after_jump, "ax", %progbits
 
 	thumb_func_start ContestAICmd_call
 ContestAICmd_call:

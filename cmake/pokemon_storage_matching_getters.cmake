@@ -1,0 +1,41 @@
+# Matching C getter for canonical Pokemon Storage C owner.
+# NO_APPEND C slice plus exact partial link into the original .text layout.
+add_agbcc_module(PSS_GET_CURRENT_BOX_OPTION pokemon_storage_get_current_box_option NO_APPEND
+    SOURCE pokemon_storage_system DEFINES PSS_GET_CURRENT_BOX_OPTION)
+add_agbcc_module(PSS_GET_SAVED_CURSOR_POS pokemon_storage_get_saved_cursor_pos NO_APPEND
+    SOURCE pokemon_storage_system DEFINES PSS_GET_SAVED_CURSOR_POS)
+add_agbcc_module(PSS_GET_BOX_CURSOR_POSITION pokemon_storage_get_box_cursor_position NO_APPEND
+    SOURCE pokemon_storage_system DEFINES PSS_GET_BOX_CURSOR_POSITION)
+add_agbcc_module(PSS_GET_CURSOR_POSITION pokemon_storage_get_cursor_position NO_APPEND
+    SOURCE pokemon_storage_system DEFINES PSS_GET_CURSOR_POSITION)
+set(PSS_GETTER_RELINK_LD "${CMAKE_BINARY_DIR}/pokemon_storage_matching_getter_partial.ld")
+file(WRITE "${PSS_GETTER_RELINK_LD}"
+    "SECTIONS {\n"
+    "  .text 0 : {\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/pokemon_storage_get_current_box_option.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_get_current_box_option)\n"
+    "    \"${C_BUILD_DIR}/pokemon_storage_get_saved_cursor_pos.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_get_saved_cursor_pos)\n"
+    "    \"${C_BUILD_DIR}/pokemon_storage_get_box_cursor_position.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_get_box_cursor_position)\n"
+    "    \"${C_BUILD_DIR}/pokemon_storage_get_cursor_position.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_get_cursor_position)\n"
+    "  }\n"
+    "}\n")
+add_custom_command(
+    OUTPUT "${ASM_BUILD_DIR}/pokemon_storage_system_matching.o"
+    COMMAND arm-none-eabi-ld -r -T "${PSS_GETTER_RELINK_LD}"
+        -o "${ASM_BUILD_DIR}/pokemon_storage_system_matching.o"
+        "${ASM_BUILD_DIR}/pokemon_storage_system.o"
+        "${C_BUILD_DIR}/pokemon_storage_get_current_box_option.o"
+        "${C_BUILD_DIR}/pokemon_storage_get_saved_cursor_pos.o"
+        "${C_BUILD_DIR}/pokemon_storage_get_box_cursor_position.o"
+        "${C_BUILD_DIR}/pokemon_storage_get_cursor_position.o"
+    DEPENDS "${ASM_BUILD_DIR}/pokemon_storage_system.o"
+        "${C_BUILD_DIR}/pokemon_storage_get_current_box_option.o"
+        "${C_BUILD_DIR}/pokemon_storage_get_saved_cursor_pos.o"
+        "${C_BUILD_DIR}/pokemon_storage_get_box_cursor_position.o"
+        "${C_BUILD_DIR}/pokemon_storage_get_cursor_position.o"
+        "${PSS_GETTER_RELINK_LD}"
+    VERBATIM)

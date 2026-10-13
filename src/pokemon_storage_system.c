@@ -1,3 +1,4 @@
+#if !defined(PSS_GET_CURRENT_BOX_OPTION) && !defined(PSS_GET_SAVED_CURSOR_POS) && !defined(PSS_GET_BOX_CURSOR_POSITION) && !defined(PSS_GET_CURSOR_POSITION)
 #include "core/global.h"
 #include "pokemon/pokemon_compat.h"
 #include "graphics/palette_fade_byte7.h"
@@ -3192,3 +3193,20 @@ void PokemonStorageTransferUtil_DmaFillRows(struct PokemonStorageTransferData *d
 #undef PSS_CPU_SET_16BIT
 
 #endif /* POKEMON_STORAGE_TRANSFER_TAIL_MODE */
+#elif defined(PSS_GET_CURRENT_BOX_OPTION)
+typedef unsigned char u8;
+extern u8 sCurrentBoxOption;
+u8 GetCurrentBoxOption(void) { return sCurrentBoxOption; }
+#elif defined(PSS_GET_SAVED_CURSOR_POS)
+typedef unsigned char u8;
+extern u8 sSavedCursorPosition;
+u8 GetSavedCursorPos(void) { return sSavedCursorPosition; }
+#elif defined(PSS_GET_BOX_CURSOR_POSITION)
+typedef unsigned char u8;
+extern u8 sIsMonBeingMoved;
+u8 GetBoxCursorPosition(void) { return sIsMonBeingMoved; }
+#elif defined(PSS_GET_CURSOR_POSITION)
+typedef unsigned char u8;
+extern u8 sCursorPosition;
+u8 GetCursorPosition(void) { return sCursorPosition; }
+#endif /* Pokemon Storage matching getter selectors */
