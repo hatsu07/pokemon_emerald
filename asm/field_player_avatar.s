@@ -2616,14 +2616,8 @@ _0808B630: .4byte gPlayerAvatar
 
 	.section .text.field_player_avatar_after_getplayeravatarflags, "ax", %progbits
 
-	thumb_func_start GetPlayerAvatarObjectId
-GetPlayerAvatarObjectId:
-	ldr r0, _0808B648
-	ldrb r0, [r0, #4]
-	bx lr
-	.align 2, 0
-_0808B648: .4byte gPlayerAvatar
-	thumb_func_end GetPlayerAvatarObjectId
+
+	.section .text.field_player_avatar_after_getplayeravatarobjectid, "ax", %progbits
 
 	thumb_func_start CancelPlayerForcedMovement
 CancelPlayerForcedMovement:
