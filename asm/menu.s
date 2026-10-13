@@ -1320,14 +1320,8 @@ _081977FC:
 _08197808: .4byte sStartMenuWindowId
 	thumb_func_end AddStartMenuWindow
 
-	thumb_func_start GetStartMenuWindowId
-GetStartMenuWindowId:
-	ldr r0, _08197814
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08197814: .4byte sStartMenuWindowId
-	thumb_func_end GetStartMenuWindowId
+
+	.section .text.menu_after_getstartmenuwindowid, "ax", %progbits
 
 	thumb_func_start RemoveMapNamePopUpWindow
 RemoveMapNamePopUpWindow:
@@ -1394,14 +1388,8 @@ _0819786C:
 _08197878: .4byte sMapNamePopupWindowId
 	thumb_func_end AddMapNamePopUpWindow
 
-	thumb_func_start GetMapNamePopUpWindowId
-GetMapNamePopUpWindowId:
-	ldr r0, _08197884
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08197884: .4byte sMapNamePopupWindowId
-	thumb_func_end GetMapNamePopUpWindowId
+
+	.section .text.menu_after_getmapnamepopupwindowid, "ax", %progbits
 
 	thumb_func_start RemoveStartMenuWindow
 RemoveStartMenuWindow:

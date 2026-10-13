@@ -3013,23 +3013,11 @@ _0800A604: .4byte gLinkPlayers
 _0800A608: .4byte sSavedLinkPlayers
 	thumb_func_end SaveLinkPlayers
 
-	thumb_func_start GetSavedPlayerCount
-GetSavedPlayerCount:
-	ldr r0, _0800A614
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0800A614: .4byte sLinkWork34
-	thumb_func_end GetSavedPlayerCount
 
-	thumb_func_start GetSavedMultiplayerId
-GetSavedMultiplayerId:
-	ldr r0, _0800A620
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0800A620: .4byte sLinkWork36
-	thumb_func_end GetSavedMultiplayerId
+	.section .text.link_after_getsavedplayercount, "ax", %progbits
+
+
+	.section .text.link_after_getsavedmultiplayerid, "ax", %progbits
 
 	thumb_func_start DoesLinkPlayerCountMatchSaved
 DoesLinkPlayerCountMatchSaved:
@@ -3245,14 +3233,8 @@ _0800A7A8:
 	bx r1
 	thumb_func_end IsLinkMaster
 
-	thumb_func_start GetDummy2
-GetDummy2:
-	ldr r0, _0800A7B4
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0800A7B4: .4byte sLinkWork5
-	thumb_func_end GetDummy2
+
+	.section .text.link_after_getdummy2, "ax", %progbits
 
 	thumb_func_start SetCloseLinkCallbackAndType
 SetCloseLinkCallbackAndType:

@@ -2613,14 +2613,8 @@ TestPlayerAvatarFlags:
 _0808B630: .4byte gPlayerAvatar
 	thumb_func_end TestPlayerAvatarFlags
 
-	thumb_func_start GetPlayerAvatarFlags
-GetPlayerAvatarFlags:
-	ldr r0, _0808B63C
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0808B63C: .4byte gPlayerAvatar
-	thumb_func_end GetPlayerAvatarFlags
+
+	.section .text.field_player_avatar_after_getplayeravatarflags, "ax", %progbits
 
 	thumb_func_start GetPlayerAvatarObjectId
 GetPlayerAvatarObjectId:
@@ -5187,14 +5181,8 @@ _0808C9DC: .4byte 0x0000FFF8
 _0808C9E0: .4byte gObjectEvents
 	thumb_func_end AlignFishingAnimationFrames
 
-	thumb_func_start SetPlayerSpinEntranceFacingDirection
-SetPlayerSpinEntranceFacingDirection:
-	ldr r1, _0808C9EC
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0808C9EC: .4byte sSpinStartFacingDir
-	thumb_func_end SetPlayerSpinEntranceFacingDirection
+
+	.section .text.field_player_avatar_after_setplayerspinentrancefacingdirection, "ax", %progbits
 
 	thumb_func_start GetPlayerSpinEntranceFacingDirection
 GetPlayerSpinEntranceFacingDirection:
