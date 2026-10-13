@@ -417,15 +417,8 @@ BattleFactory_SwapRentalMons:
 	.align 2, 0
 	thumb_func_end BattleFactory_SwapRentalMons
 
-	thumb_func_start SetPerformedRentalSwap
-SetPerformedRentalSwap:
-	ldr r1, _081A5F44
-	movs r0, #1
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_081A5F44: .4byte sBattleFactoryWork1
-	thumb_func_end SetPerformedRentalSwap
+
+	.section .text.battle_factory_after_setperformedrentalswap, "ax", %progbits
 
 	thumb_func_start GenerateOpponentMons
 GenerateOpponentMons:
