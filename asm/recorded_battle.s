@@ -2099,23 +2099,11 @@ _08185D00: .4byte sRecordedBattleFrontierPassFlag
 
 	.section .text.recorded_battle_after_recordedbattle_getfrontierpassflag, "ax", %progbits
 
-	thumb_func_start GetBattleSceneInRecordedBattle
-GetBattleSceneInRecordedBattle:
-	ldr r0, _08185D18
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08185D18: .4byte sRecordedBattleBattleScene
-	thumb_func_end GetBattleSceneInRecordedBattle
 
-	thumb_func_start GetTextSpeedInRecordedBattle
-GetTextSpeedInRecordedBattle:
-	ldr r0, _08185D24
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08185D24: .4byte sRecordedBattleTextSpeed
-	thumb_func_end GetTextSpeedInRecordedBattle
+	.section .text.recorded_battle_after_getbattlesceneinrecordedbattle, "ax", %progbits
+
+
+	.section .text.recorded_battle_after_gettextspeedinrecordedbattle, "ax", %progbits
 
 	thumb_func_start RecordedBattle_CopyBattlerMoves
 RecordedBattle_CopyBattlerMoves:
@@ -2684,14 +2672,8 @@ _08186188: .4byte gBattleStruct
 _0818618C: .4byte gBattlersCount
 	thumb_func_end RecordedBattle_CheckMovesetChanges
 
-	thumb_func_start GetAiScriptsInRecordedBattle
-GetAiScriptsInRecordedBattle:
-	ldr r0, _08186198
-	ldr r0, [r0]
-	bx lr
-	.align 2, 0
-_08186198: .4byte sRecordedBattleAIScripts
-	thumb_func_end GetAiScriptsInRecordedBattle
+
+	.section .text.recorded_battle_after_getaiscriptsinrecordedbattle, "ax", %progbits
 
 	thumb_func_start RecordedBattle_SetPlaybackFinished
 RecordedBattle_SetPlaybackFinished:
@@ -2741,23 +2723,11 @@ _081861C8:
 _081861DC: .4byte sRecordedBattleRecordMixFriendName
 	thumb_func_end GetRecordedBattleRecordMixFriendName
 
-	thumb_func_start GetRecordedBattleRecordMixFriendClass
-GetRecordedBattleRecordMixFriendClass:
-	ldr r0, _081861E8
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_081861E8: .4byte sRecordedBattleRecordMixFriendClass
-	thumb_func_end GetRecordedBattleRecordMixFriendClass
 
-	thumb_func_start GetRecordedBattleApprenticeId
-GetRecordedBattleApprenticeId:
-	ldr r0, _081861F4
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_081861F4: .4byte sRecordedBattleApprenticeId
-	thumb_func_end GetRecordedBattleApprenticeId
+	.section .text.recorded_battle_after_getrecordedbattlerecordmixfriendclass, "ax", %progbits
+
+
+	.section .text.recorded_battle_after_getrecordedbattleapprenticeid, "ax", %progbits
 
 	thumb_func_start RecordedBattle_SaveBattleOutcome
 RecordedBattle_SaveBattleOutcome:
@@ -2771,13 +2741,8 @@ _08186204: .4byte sRecordedBattleBattleOutcome
 _08186208: .4byte gBattleOutcome
 	thumb_func_end RecordedBattle_SaveBattleOutcome
 
-	thumb_func_start GetRecordedBattleEasyChatSpeech
-GetRecordedBattleEasyChatSpeech:
-	ldr r0, _08186210
-	bx lr
-	.align 2, 0
-_08186210: .4byte sRecordedBattleEasyChatSpeech
-	thumb_func_end GetRecordedBattleEasyChatSpeech
+
+	.section .text.recorded_battle_after_getrecordedbattleeasychatspeech, "ax", %progbits
 
 	thumb_func_start RecordedOpponentDummy
 RecordedOpponentDummy:

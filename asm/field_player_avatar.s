@@ -2692,29 +2692,11 @@ GetRivalAvatarGraphicsIdByStateIdAndGender:
 _0808B6CC: .4byte gPlayerAvatarGraphicsIdsByStateAndSaveGender
 	thumb_func_end GetRivalAvatarGraphicsIdByStateIdAndGender
 
-	thumb_func_start GetFRLGAvatarGraphicsIdByGender
-GetFRLGAvatarGraphicsIdByGender:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0808B6DC
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0808B6DC: .4byte gFRLGPlayerAvatarGraphicsIdsByGender
-	thumb_func_end GetFRLGAvatarGraphicsIdByGender
 
-	thumb_func_start GetRSAvatarGraphicsIdByGender
-GetRSAvatarGraphicsIdByGender:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0808B6EC
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0808B6EC: .4byte gRSPlayerAvatarGraphicsIdsByGender
-	thumb_func_end GetRSAvatarGraphicsIdByGender
+	.section .text.field_player_avatar_after_getfrlgavatargraphicsidbygender, "ax", %progbits
+
+
+	.section .text.field_player_avatar_after_getrsavatargraphicsidbygender, "ax", %progbits
 
 	thumb_func_start GetPlayerAvatarGraphicsIdByStateId
 GetPlayerAvatarGraphicsIdByStateId:

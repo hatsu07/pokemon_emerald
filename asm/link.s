@@ -3996,14 +3996,8 @@ IsLinkConnectionEstablished:
 _0800AE08: .4byte sLinkWork26
 	thumb_func_end IsLinkConnectionEstablished
 
-	thumb_func_start SetSuppressLinkErrorMessage
-SetSuppressLinkErrorMessage:
-	ldr r1, _0800AE14
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0800AE14: .4byte sLinkWork32
-	thumb_func_end SetSuppressLinkErrorMessage
+
+	.section .text.link_after_setsuppresslinkerrormessage, "ax", %progbits
 
 	thumb_func_start HasLinkErrorOccurred
 HasLinkErrorOccurred:
@@ -4252,14 +4246,8 @@ _0800AFE8:
 	bx r1
 	thumb_func_end IsLinkRecvQueueAtOverworldMax
 
-	thumb_func_start GetWirelessCommType
-GetWirelessCommType:
-	ldr r0, _0800AFF4
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0800AFF4: .4byte gWirelessCommType
-	thumb_func_end GetWirelessCommType
+
+	.section .text.link_after_getwirelesscommtype, "ax", %progbits
 
 	thumb_func_start DisableSerial
 DisableSerial:

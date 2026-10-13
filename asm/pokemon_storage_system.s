@@ -14141,14 +14141,8 @@ _080CF6EC: .4byte sPSSData
 _080CF6F0: .4byte 0x00000CB4
 	thumb_func_end StartCursorAnim
 
-	thumb_func_start GetMovingMonOriginalBoxId
-GetMovingMonOriginalBoxId:
-	ldr r0, _080CF6FC
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_080CF6FC: .4byte sMovingMonOrigBoxId
-	thumb_func_end GetMovingMonOriginalBoxId
+
+	.section .text.pss_after_get_moving_mon_original_box_id, "ax", %progbits
 
 	thumb_func_start SetCursorPriorityTo1
 SetCursorPriorityTo1:

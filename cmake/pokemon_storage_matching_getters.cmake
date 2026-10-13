@@ -8,6 +8,8 @@ add_agbcc_module(PSS_GET_BOX_CURSOR_POSITION pokemon_storage_get_box_cursor_posi
     SOURCE pokemon_storage_system DEFINES PSS_GET_BOX_CURSOR_POSITION)
 add_agbcc_module(PSS_GET_CURSOR_POSITION pokemon_storage_get_cursor_position NO_APPEND
     SOURCE pokemon_storage_system DEFINES PSS_GET_CURSOR_POSITION)
+add_agbcc_module(PSS_GET_MOVING_MON_ORIGINAL_BOX_ID pokemon_storage_get_moving_mon_original_box_id NO_APPEND
+    SOURCE pokemon_storage_system DEFINES PSS_GET_MOVING_MON_ORIGINAL_BOX_ID)
 set(PSS_GETTER_RELINK_LD "${CMAKE_BINARY_DIR}/pokemon_storage_matching_getter_partial.ld")
 file(WRITE "${PSS_GETTER_RELINK_LD}"
     "SECTIONS {\n"
@@ -21,6 +23,8 @@ file(WRITE "${PSS_GETTER_RELINK_LD}"
     "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_get_box_cursor_position)\n"
     "    \"${C_BUILD_DIR}/pokemon_storage_get_cursor_position.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_get_cursor_position)\n"
+    "    \"${C_BUILD_DIR}/pokemon_storage_get_moving_mon_original_box_id.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_get_moving_mon_original_box_id)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -32,10 +36,12 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_storage_get_saved_cursor_pos.o"
         "${C_BUILD_DIR}/pokemon_storage_get_box_cursor_position.o"
         "${C_BUILD_DIR}/pokemon_storage_get_cursor_position.o"
+        "${C_BUILD_DIR}/pokemon_storage_get_moving_mon_original_box_id.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_storage_system.o"
         "${C_BUILD_DIR}/pokemon_storage_get_current_box_option.o"
         "${C_BUILD_DIR}/pokemon_storage_get_saved_cursor_pos.o"
         "${C_BUILD_DIR}/pokemon_storage_get_box_cursor_position.o"
         "${C_BUILD_DIR}/pokemon_storage_get_cursor_position.o"
+        "${C_BUILD_DIR}/pokemon_storage_get_moving_mon_original_box_id.o"
         "${PSS_GETTER_RELINK_LD}"
     VERBATIM)

@@ -1,4 +1,4 @@
-#if !defined(PSS_GET_CURRENT_BOX_OPTION) && !defined(PSS_GET_SAVED_CURSOR_POS) && !defined(PSS_GET_BOX_CURSOR_POSITION) && !defined(PSS_GET_CURSOR_POSITION)
+#if !defined(PSS_GET_CURRENT_BOX_OPTION) && !defined(PSS_GET_SAVED_CURSOR_POS) && !defined(PSS_GET_BOX_CURSOR_POSITION) && !defined(PSS_GET_CURSOR_POSITION) && !defined(PSS_GET_MOVING_MON_ORIGINAL_BOX_ID)
 #include "core/global.h"
 #include "pokemon/pokemon_compat.h"
 #include "graphics/palette_fade_byte7.h"
@@ -3209,4 +3209,8 @@ u8 GetBoxCursorPosition(void) { return sIsMonBeingMoved; }
 typedef unsigned char u8;
 extern u8 sCursorPosition;
 u8 GetCursorPosition(void) { return sCursorPosition; }
+#elif defined(PSS_GET_MOVING_MON_ORIGINAL_BOX_ID)
+typedef unsigned char u8;
+extern u8 sMovingMonOrigBoxId;
+u8 GetMovingMonOriginalBoxId(void) { return sMovingMonOrigBoxId; }
 #endif /* Pokemon Storage matching getter selectors */
