@@ -4498,43 +4498,17 @@ _080815BA:
 	.align 2, 0
 	thumb_func_end Blender_GetPokeblockColor
 
-	thumb_func_start Debug_SetMaxRPMStage
-Debug_SetMaxRPMStage:
-	ldr r1, _080815D4
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-_080815D4: .4byte sBerryBlenderWork3
-	thumb_func_end Debug_SetMaxRPMStage
 
-	thumb_func_start Debug_GetMaxRPMStage
-Debug_GetMaxRPMStage:
-	ldr r0, _080815E0
-	movs r1, #0
-	ldrsh r0, [r0, r1]
-	bx lr
-	.align 2, 0
-_080815E0: .4byte sBerryBlenderWork3
-	thumb_func_end Debug_GetMaxRPMStage
+	.section .text.berry_blender_after_debug_setmaxrpmstage, "ax", %progbits
 
-	thumb_func_start Debug_SetGameTimeStage
-Debug_SetGameTimeStage:
-	ldr r1, _080815EC
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-_080815EC: .4byte sBerryBlenderWork4
-	thumb_func_end Debug_SetGameTimeStage
 
-	thumb_func_start Debug_GetGameTimeStage
-Debug_GetGameTimeStage:
-	ldr r0, _080815F8
-	movs r1, #0
-	ldrsh r0, [r0, r1]
-	bx lr
-	.align 2, 0
-_080815F8: .4byte sBerryBlenderWork4
-	thumb_func_end Debug_GetGameTimeStage
+	.section .text.berry_blender_after_debug_getmaxrpmstage, "ax", %progbits
+
+
+	.section .text.berry_blender_after_debug_setgametimestage, "ax", %progbits
+
+
+	.section .text.berry_blender_after_debug_getgametimestage, "ax", %progbits
 
 	thumb_func_start Blender_CalculatePokeblock
 Blender_CalculatePokeblock:

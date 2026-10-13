@@ -2005,23 +2005,11 @@ _08084EA0: .4byte gSaveBlock1Ptr
 _08084EA4: .4byte gMapHeader
 	thumb_func_end SetCurrentMapLayout
 
-	thumb_func_start SetObjectEventLoadFlag
-SetObjectEventLoadFlag:
-	ldr r1, _08084EB0
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_08084EB0: .4byte sObjectEventLoadFlag
-	thumb_func_end SetObjectEventLoadFlag
 
-	thumb_func_start GetObjectEventLoadFlag
-GetObjectEventLoadFlag:
-	ldr r0, _08084EBC
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08084EBC: .4byte sObjectEventLoadFlag
-	thumb_func_end GetObjectEventLoadFlag
+	.section .text.overworld_after_setobjecteventloadflag, "ax", %progbits
+
+
+	.section .text.overworld_after_getobjecteventloadflag, "ax", %progbits
 
 	thumb_func_start ShouldLegendaryMusicPlayAtLocation
 ShouldLegendaryMusicPlayAtLocation:
@@ -3271,23 +3259,11 @@ _080857E4:
 _080857EC: .4byte gPaletteFade
 	thumb_func_end CB2_Overworld
 
-	thumb_func_start SetMainCallback1
-SetMainCallback1:
-	ldr r1, _080857F8
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_080857F8: .4byte gMain
-	thumb_func_end SetMainCallback1
 
-	thumb_func_start SetUnusedCallback
-SetUnusedCallback:
-	ldr r1, _08085804
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_08085804: .4byte sOverworldWork1
-	thumb_func_end SetUnusedCallback
+	.section .text.overworld_after_setmaincallback1, "ax", %progbits
+
+
+	.section .text.overworld_after_setunusedcallback, "ax", %progbits
 
 	thumb_func_start map_post_load_hook_exec
 map_post_load_hook_exec:
