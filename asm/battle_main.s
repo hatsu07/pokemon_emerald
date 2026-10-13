@@ -6137,14 +6137,8 @@ _0803982C: .4byte gIntroSlideFlags
 _08039830: .4byte SpriteCallbackDummy_3
 	thumb_func_end oac_poke_ally_
 
-	thumb_func_start SetIdleSpriteCallback
-SetIdleSpriteCallback:
-	ldr r1, _0803983C
-	str r1, [r0, #0x1c]
-	bx lr
-	.align 2, 0
-_0803983C: .4byte SpriteCallbackDummy_3
-	thumb_func_end SetIdleSpriteCallback
+
+	.section .text.battle_main_after_setidlespritecallback, "ax", %progbits
 
 	thumb_func_start SpriteCallbackDummy_3
 SpriteCallbackDummy_3:

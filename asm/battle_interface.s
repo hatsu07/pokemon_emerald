@@ -711,16 +711,8 @@ _080722AC: .4byte 0xFFFFFC00
 _080722B0: .4byte SpriteCB_HealthBoxOther
 	thumb_func_end CreateSafariPlayerHealthboxSprites
 
-	thumb_func_start GetHealthboxElementGfxPtr
-GetHealthboxElementGfxPtr:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x13
-	ldr r1, _080722C0
-	adds r0, r0, r1
-	bx lr
-	.align 2, 0
-_080722C0: .4byte BattleInterface_BallDisplayPal + 0x20
-	thumb_func_end GetHealthboxElementGfxPtr
+
+	.section .text.battle_interface_after_gethealthboxelementgfxptr, "ax", %progbits
 
 	thumb_func_start SpriteCB_HealthBar
 SpriteCB_HealthBar:
