@@ -4184,15 +4184,8 @@ GetNumPokeJumpPlayers:
 	.align 2, 0
 	thumb_func_end GetNumPokeJumpPlayers
 
-	thumb_func_start GetPokeJumpMultiplayerId
-GetPokeJumpMultiplayerId:
-	ldr r0, _0802C5B8
-	ldr r0, [r0]
-	ldrb r0, [r0, #6]
-	bx lr
-	.align 2, 0
-_0802C5B8: .4byte sPokemonJump
-	thumb_func_end GetPokeJumpMultiplayerId
+
+	.section .text.pokemon_jump_after_getpokejumpmultiplayerid, "ax", %progbits
 
 	thumb_func_start GetMonInfoByMultiplayerId
 GetMonInfoByMultiplayerId:

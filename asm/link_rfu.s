@@ -13405,17 +13405,8 @@ _08011FA4: .4byte sASCII_15Spaces
 _08011FA8: .4byte sASCII_8Spaces
 	thumb_func_end Debug_PrintStatus
 
-	thumb_func_start GetRfuSendQueueLength
-GetRfuSendQueueLength:
-	ldr r0, _08011FB8
-	ldr r1, _08011FBC
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08011FB8: .4byte sRfuLinkWork8
-_08011FBC: .4byte 0x000008D2
-	thumb_func_end GetRfuSendQueueLength
+
+	.section .text.link_rfu_after_getrfusendqueuelength, "ax", %progbits
 
 	thumb_func_start GetRfuRecvQueueLength
 GetRfuRecvQueueLength:

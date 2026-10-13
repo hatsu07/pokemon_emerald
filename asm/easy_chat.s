@@ -2141,15 +2141,8 @@ _0811BA70:
 	bx r1
 	thumb_func_end DoQuizButton
 
-	thumb_func_start GetEasyChatBackupState
-GetEasyChatBackupState:
-	ldr r0, _0811BA7C
-	ldr r0, [r0]
-	ldrb r0, [r0, #8]
-	bx lr
-	.align 2, 0
-_0811BA7C: .4byte sEasyChatScreen
-	thumb_func_end GetEasyChatBackupState
+
+	.section .text.easy_chat_after_geteasychatbackupstate, "ax", %progbits
 
 	thumb_func_start SelectKeyboardGroup
 SelectKeyboardGroup:

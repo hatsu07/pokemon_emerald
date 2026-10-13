@@ -3930,14 +3930,8 @@ _0800ADF8: .4byte REG_SIOCNT
 
 	.section .text.link_after_setsuppresslinkerrormessage, "ax", %progbits
 
-	thumb_func_start HasLinkErrorOccurred
-HasLinkErrorOccurred:
-	ldr r0, _0800AE20
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0800AE20: .4byte sLinkWork18
-	thumb_func_end HasLinkErrorOccurred
+
+	.section .text.link_after_haslinkerroroccurred, "ax", %progbits
 
 	thumb_func_start LocalLinkPlayerToBlock
 LocalLinkPlayerToBlock:

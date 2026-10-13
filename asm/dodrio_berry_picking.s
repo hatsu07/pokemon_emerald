@@ -5908,16 +5908,8 @@ DodrioGame_GetPrizeItemId:
 _0802740C: .4byte sDodrioGame
 	thumb_func_end DodrioGame_GetPrizeItemId
 
-	thumb_func_start GetNumPlayers
-GetNumPlayers:
-	ldr r0, _0802741C
-	ldr r0, [r0]
-	adds r0, #0x24
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0802741C: .4byte sDodrioGame
-	thumb_func_end GetNumPlayers
+
+	.section .text.dodrio_berry_picking_after_getnumplayers, "ax", %progbits
 
 	thumb_func_start GetPlayerName
 GetPlayerName:

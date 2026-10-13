@@ -1,6 +1,6 @@
 /* Matching C getters and accessors at their original ASM offsets. */
 /* Runtime labels keep the original JP linker addresses. */
-#if defined(LINK_GET_BERRY_KEY_SEND_ATTEMPTS) || defined(LINK_GET_SAVED_PLAYER_COUNT) || defined(LINK_GET_SAVED_MULTIPLAYER_ID) || defined(LINK_GET_DUMMY2) || defined(LINK_SET_SUPPRESS_LINK_ERROR_MESSAGE) || defined(LINK_GET_WIRELESS_COMM_TYPE) || defined(LINK_SET_LOCAL_LINK_PLAYER_ID) || defined(LINK_GET_LINK_PLAYER_TRAINER_ID) || defined(LINK_SET_LINK_DEBUG_VALUES) || defined(LINK_GET_LINK_PLAYER_COUNT_2) || defined(LINK_SET_LINK_ERROR_BUFFER) || defined(LINK_GET_SIO_MULTI_SI) || defined(LINK_IS_LINK_CONNECTION_ESTABLISHED) || defined(LINK_IS_LINK_RECV_QUEUE_AT_OVERWORLD_MAX)
+#if defined(LINK_GET_BERRY_KEY_SEND_ATTEMPTS) || defined(LINK_GET_SAVED_PLAYER_COUNT) || defined(LINK_GET_SAVED_MULTIPLAYER_ID) || defined(LINK_GET_DUMMY2) || defined(LINK_SET_SUPPRESS_LINK_ERROR_MESSAGE) || defined(LINK_GET_WIRELESS_COMM_TYPE) || defined(LINK_SET_LOCAL_LINK_PLAYER_ID) || defined(LINK_GET_LINK_PLAYER_TRAINER_ID) || defined(LINK_SET_LINK_DEBUG_VALUES) || defined(LINK_GET_LINK_PLAYER_COUNT_2) || defined(LINK_SET_LINK_ERROR_BUFFER) || defined(LINK_GET_SIO_MULTI_SI) || defined(LINK_IS_LINK_CONNECTION_ESTABLISHED) || defined(LINK_IS_LINK_RECV_QUEUE_AT_OVERWORLD_MAX) || defined(B5798_LINK_HASLINKERROROCCURRED)
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -52,5 +52,8 @@ u8 IsLinkConnectionEstablished(void) { return (sLinkWork26 >> 6) & 1; }
 #elif defined(LINK_IS_LINK_RECV_QUEUE_AT_OVERWORLD_MAX)
 extern u32 GetLinkRecvQueueLength(void);
 u8 IsLinkRecvQueueAtOverworldMax(void) { if (GetLinkRecvQueueLength() > 2) return 1; return 0; }
+#elif defined(B5798_LINK_HASLINKERROROCCURRED)
+extern u8 sLinkWork18;
+u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif
 #endif

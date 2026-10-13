@@ -28,6 +28,8 @@ add_agbcc_module(LINK_IS_LINK_CONNECTION_ESTABLISHED link_islinkconnectionestabl
     SOURCE link DEFINES LINK_IS_LINK_CONNECTION_ESTABLISHED)
 add_agbcc_module(LINK_IS_LINK_RECV_QUEUE_AT_OVERWORLD_MAX link_islinkrecvqueueatoverworldmax NO_APPEND
     SOURCE link DEFINES LINK_IS_LINK_RECV_QUEUE_AT_OVERWORLD_MAX)
+add_agbcc_module(B5798_LINK_HASLINKERROROCCURRED link_haslinkerroroccurred NO_APPEND
+    SOURCE link DEFINES B5798_LINK_HASLINKERROROCCURRED)
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -57,6 +59,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_islinkconnectionestablished)\n"
     "    \"${C_BUILD_DIR}/link_setsuppresslinkerrormessage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setsuppresslinkerrormessage)\n"
+    "    \"${C_BUILD_DIR}/link_haslinkerroroccurred.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_haslinkerroroccurred)\n"
     "    \"${C_BUILD_DIR}/link_islinkrecvqueueatoverworldmax.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_islinkrecvqueueatoverworldmax)\n"
     "    \"${C_BUILD_DIR}/link_getwirelesscommtype.o\"(.text)\n"
@@ -80,6 +84,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_getsiomultisi.o"
         "${C_BUILD_DIR}/link_islinkconnectionestablished.o"
         "${C_BUILD_DIR}/link_setsuppresslinkerrormessage.o"
+        "${C_BUILD_DIR}/link_haslinkerroroccurred.o"
         "${C_BUILD_DIR}/link_islinkrecvqueueatoverworldmax.o"
         "${C_BUILD_DIR}/link_getwirelesscommtype.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
@@ -95,6 +100,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_getsiomultisi.o"
         "${C_BUILD_DIR}/link_islinkconnectionestablished.o"
         "${C_BUILD_DIR}/link_setsuppresslinkerrormessage.o"
+        "${C_BUILD_DIR}/link_haslinkerroroccurred.o"
         "${C_BUILD_DIR}/link_islinkrecvqueueatoverworldmax.o"
         "${C_BUILD_DIR}/link_getwirelesscommtype.o"
         "${LINK_PARTIAL_SCRIPT}"

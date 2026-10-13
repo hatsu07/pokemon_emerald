@@ -2459,15 +2459,8 @@ _0801EEAA:
 	bx r1
 	thumb_func_end ProcessReceivedChatMessage
 
-	thumb_func_start GetCurrentKeyboardPage
-GetCurrentKeyboardPage:
-	ldr r0, _0801EEB8
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x10]
-	bx lr
-	.align 2, 0
-_0801EEB8: .4byte sWork
-	thumb_func_end GetCurrentKeyboardPage
+
+	.section .text.union_room_chat_after_getcurrentkeyboardpage, "ax", %progbits
 
 	thumb_func_start GetCurrentKeyboardColAndRow
 GetCurrentKeyboardColAndRow:

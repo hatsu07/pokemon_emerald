@@ -1,5 +1,5 @@
 /* Batch5760: matching C functions from original ASM owner link_rfu. */
-#if defined(B5760_LINK_RFU_GETHOSTRFUGAMEDATA) || defined(B5762_LINK_RFU_SETHOSTRFUUSERNAME) || defined(B5762_LINK_RFU_ISUNIONROOMLISTENTASKACTIVE)
+#if defined(B5760_LINK_RFU_GETHOSTRFUGAMEDATA) || defined(B5762_LINK_RFU_SETHOSTRFUUSERNAME) || defined(B5762_LINK_RFU_ISUNIONROOMLISTENTASKACTIVE) || defined(B5798_LINK_RFU_GETRFUSENDQUEUELENGTH)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
 #if defined(B5760_LINK_RFU_GETHOSTRFUGAMEDATA)
 extern u8 gHostRfuGameData;
@@ -13,5 +13,8 @@ void SetHostRfuUsername(void) { StringCopy((u8 *)gHostRfuUsername,(const u8 *)gS
 extern u8 FuncIsActiveTask(void (*)(u8));
 extern void Task_UnionRoomListen(u8);
 u8 IsUnionRoomListenTaskActive(void) { return FuncIsActiveTask(Task_UnionRoomListen); }
+#elif defined(B5798_LINK_RFU_GETRFUSENDQUEUELENGTH)
+extern u8 sRfuLinkWork8[];
+u8 GetRfuSendQueueLength(void) { return sRfuLinkWork8[2258]; }
 #endif
 #endif
