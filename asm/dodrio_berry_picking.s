@@ -12058,18 +12058,8 @@ _0802A448: .4byte 0x3014
 _0802A44C: .4byte 0x3028
 	thumb_func_end SetGfxFunc
 
-	thumb_func_start GetGfxFunc
-GetGfxFunc:
-	ldr r0, _0802A45C
-	ldr r0, [r0]
-	ldr r1, _0802A460
-	adds r0, r0, r1
-	ldr r0, [r0]
-	bx lr
-	.align 2, 0
-_0802A45C: .4byte sGfx
-_0802A460: .4byte 0x3028
-	thumb_func_end GetGfxFunc
+
+	.section .text.dodrio_berry_picking_after_getgfxfunc, "ax", %progbits
 
 	thumb_func_start IsGfxFuncActive
 IsGfxFuncActive:
@@ -12094,18 +12084,8 @@ _0802A482:
 	.align 2, 0
 	thumb_func_end IsGfxFuncActive
 
-	thumb_func_start GetPlayAgainState
-GetPlayAgainState:
-	ldr r0, _0802A494
-	ldr r0, [r0]
-	ldr r1, _0802A498
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0802A494: .4byte sGfx
-_0802A498: .4byte 0x3024
-	thumb_func_end GetPlayAgainState
+
+	.section .text.dodrio_berry_picking_after_getplayagainstate, "ax", %progbits
 
 	thumb_func_start InitBgs
 InitBgs:

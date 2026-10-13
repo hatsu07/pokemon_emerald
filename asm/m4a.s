@@ -5148,33 +5148,11 @@ _0828FCC4: .4byte sM4aWork11
 _0828FCC8: .4byte 0x68736D53
 	thumb_func_end SetPokemonCryTone
 
-	thumb_func_start SetPokemonCryVolume
-SetPokemonCryVolume:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0828FCDC
-	movs r1, #0x7f
-	ands r0, r1
-	strb r0, [r2, #0x1d]
-	bx lr
-	.align 2, 0
-_0828FCDC: .4byte sM4aWork12
-	thumb_func_end SetPokemonCryVolume
 
-	thumb_func_start SetPokemonCryPanpot
-SetPokemonCryPanpot:
-	ldr r2, _0828FCF4
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	adds r0, #0x40
-	movs r1, #0x7f
-	ands r0, r1
-	adds r2, #0x28
-	strb r0, [r2]
-	bx lr
-	.align 2, 0
-_0828FCF4: .4byte sM4aWork12
-	thumb_func_end SetPokemonCryPanpot
+	.section .text.m4a_after_setpokemoncryvolume, "ax", %progbits
+
+
+	.section .text.m4a_after_setpokemoncrypanpot, "ax", %progbits
 
 	thumb_func_start SetPokemonCryPitch
 SetPokemonCryPitch:

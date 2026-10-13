@@ -1709,18 +1709,8 @@ _081B0A9E:
 	bx r1
 	thumb_func_end RenderPartyMenuBoxes
 
-	thumb_func_start GetPartyMiscGraphicsTile
-GetPartyMiscGraphicsTile:
-	lsls r0, r0, #0x10
-	ldr r1, _081B0AB4
-	lsrs r0, r0, #0xb
-	ldr r1, [r1]
-	adds r1, r1, r0
-	adds r0, r1, #0
-	bx lr
-	.align 2, 0
-_081B0AB4: .4byte sPartyBgGfxTilemap
-	thumb_func_end GetPartyMiscGraphicsTile
+
+	.section .text.party_menu_after_getpartymiscgraphicstile, "ax", %progbits
 
 	thumb_func_start party_menu_add_per_mon_objects_internal
 party_menu_add_per_mon_objects_internal:
@@ -2429,25 +2419,11 @@ _081B101C:
 	.align 2, 0
 	thumb_func_end Task_ClosePartyMenuAndSetCB2
 
-	thumb_func_start GetCursorSelectionMonId
-GetCursorSelectionMonId:
-	ldr r0, _081B102C
-	ldrb r0, [r0, #9]
-	bx lr
-	.align 2, 0
-_081B102C: .4byte gPartyMenu
-	thumb_func_end GetCursorSelectionMonId
 
-	thumb_func_start GetPartyMenuType
-GetPartyMenuType:
-	ldr r0, _081B103C
-	ldrb r0, [r0, #8]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-	bx lr
-	.align 2, 0
-_081B103C: .4byte gPartyMenu
-	thumb_func_end GetPartyMenuType
+	.section .text.party_menu_after_getcursorselectionmonid, "ax", %progbits
+
+
+	.section .text.party_menu_after_getpartymenutype, "ax", %progbits
 
 	thumb_func_start Task_HandleChooseMonInput
 Task_HandleChooseMonInput:
@@ -4778,19 +4754,8 @@ _081B21F8: .4byte gPartyMenuFontColorTable
 _081B21FC: .4byte gText_Exit
 	thumb_func_end InitPartyMenuBoxes
 
-	thumb_func_start GetPartyMenuPaletteFromBuffer
-GetPartyMenuPaletteFromBuffer:
-	lsls r0, r0, #0x18
-	ldr r1, _081B2210
-	lsrs r0, r0, #0x17
-	adds r0, #0x18
-	ldr r1, [r1]
-	adds r1, r1, r0
-	adds r0, r1, #0
-	bx lr
-	.align 2, 0
-_081B2210: .4byte sPartyMenuInternal
-	thumb_func_end GetPartyMenuPaletteFromBuffer
+
+	.section .text.party_menu_after_getpartymenupalettefrombuffer, "ax", %progbits
 
 	thumb_func_start BlitBitmapToPartyWindow
 BlitBitmapToPartyWindow:

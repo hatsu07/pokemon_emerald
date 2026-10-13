@@ -463,17 +463,8 @@ _081A7160:
 _081A7168: .4byte gSpecialVar_Result
 	thumb_func_end GetInFinalRoom
 
-	thumb_func_start GetRoomType
-GetRoomType:
-	ldr r0, _081A7178
-	ldr r1, _081A717C
-	ldrb r1, [r1]
-	strh r1, [r0]
-	bx lr
-	.align 2, 0
-_081A7178: .4byte gSpecialVar_Result
-_081A717C: .4byte sBattlePikeWork1
-	thumb_func_end GetRoomType
+
+	.section .text.battle_pike_after_getroomtype, "ax", %progbits
 
 
 	.section .text.battle_pike_after_setinwildmonroom, "ax", %progbits

@@ -1567,35 +1567,11 @@ TrainerBattleLoadArg8:
 	bx lr
 	thumb_func_end TrainerBattleLoadArg8
 
-	thumb_func_start GetTrainerBFlag
-GetTrainerBFlag:
-	ldr r1, _080B0B78
-	movs r2, #0xa0
-	lsls r2, r2, #3
-	adds r0, r2, #0
-	ldrh r1, [r1]
-	adds r0, r0, r1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bx lr
-	.align 2, 0
-_080B0B78: .4byte gTrainerBattleOpponent_A
-	thumb_func_end GetTrainerBFlag
 
-	thumb_func_start GetTrainerAFlag
-GetTrainerAFlag:
-	ldr r1, _080B0B90
-	movs r2, #0xa0
-	lsls r2, r2, #3
-	adds r0, r2, #0
-	ldrh r1, [r1]
-	adds r0, r0, r1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bx lr
-	.align 2, 0
-_080B0B90: .4byte gTrainerBattleOpponent_B
-	thumb_func_end GetTrainerAFlag
+	.section .text.battle_setup_after_gettrainerbflag, "ax", %progbits
+
+
+	.section .text.battle_setup_after_gettraineraflag, "ax", %progbits
 
 	thumb_func_start IsPlayerDefeated
 IsPlayerDefeated:
@@ -2203,20 +2179,8 @@ SetBattledTrainerFlag:
 	.align 2, 0
 	thumb_func_end SetBattledTrainerFlag
 
-	thumb_func_start HasTrainerBeenFought
-HasTrainerBeenFought:
-	push {lr}
-	lsls r0, r0, #0x10
-	movs r1, #0xa0
-	lsls r1, r1, #0x13
-	adds r0, r0, r1
-	lsrs r0, r0, #0x10
-	bl FlagGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	thumb_func_end HasTrainerBeenFought
+
+	.section .text.battle_setup_after_hastrainerbeenfought, "ax", %progbits
 
 	thumb_func_start ClearTrainerFlag
 ClearTrainerFlag:
@@ -2231,18 +2195,8 @@ ClearTrainerFlag:
 	bx r0
 	thumb_func_end ClearTrainerFlag
 
-	thumb_func_start SetTrainerFlag
-SetTrainerFlag:
-	push {lr}
-	lsls r0, r0, #0x10
-	movs r1, #0xa0
-	lsls r1, r1, #0x13
-	adds r0, r0, r1
-	lsrs r0, r0, #0x10
-	bl FlagClear
-	pop {r0}
-	bx r0
-	thumb_func_end SetTrainerFlag
+
+	.section .text.battle_setup_after_settrainerflag, "ax", %progbits
 
 	thumb_func_start BattleSetup_StartTrainerBattle
 BattleSetup_StartTrainerBattle:
@@ -2880,29 +2834,11 @@ _080B15E8: .4byte gStringVar4
 _080B15EC: .4byte sTrainerBDefeatSpeech
 	thumb_func_end GetTrainerBLoseText
 
-	thumb_func_start GetTrainerWonSpeech
-GetTrainerWonSpeech:
-	push {lr}
-	ldr r0, _080B1600
-	ldr r0, [r0]
-	bl ReturnEmptyStringIfNull
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080B1600: .4byte sTrainerVictorySpeech
-	thumb_func_end GetTrainerWonSpeech
 
-	thumb_func_start GetTrainerCantBattleSpeech
-GetTrainerCantBattleSpeech:
-	push {lr}
-	ldr r0, _080B1614
-	ldr r0, [r0]
-	bl ReturnEmptyStringIfNull
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080B1614: .4byte sTrainerCannotBattleSpeech
-	thumb_func_end GetTrainerCantBattleSpeech
+	.section .text.battle_setup_after_gettrainerwonspeech, "ax", %progbits
+
+
+	.section .text.battle_setup_after_gettrainercantbattlespeech, "ax", %progbits
 
 	thumb_func_start FirstBattleTrainerIdToRematchTableId
 FirstBattleTrainerIdToRematchTableId:

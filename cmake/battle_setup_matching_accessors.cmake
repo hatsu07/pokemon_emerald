@@ -1,13 +1,37 @@
 # Batch5760 original-position matching C composite for battle_setup
 add_agbcc_module(B5760_BATTLE_SETUP_GETTRAINERBATTLEMODE battle_setup_gettrainerbattlemode NO_APPEND
     SOURCE battle_setup DEFINES B5760_BATTLE_SETUP_GETTRAINERBATTLEMODE)
+add_agbcc_module(B5762_BATTLE_SETUP_GETTRAINERBFLAG battle_setup_gettrainerbflag NO_APPEND
+    SOURCE battle_setup DEFINES B5762_BATTLE_SETUP_GETTRAINERBFLAG)
+add_agbcc_module(B5762_BATTLE_SETUP_GETTRAINERAFLAG battle_setup_gettraineraflag NO_APPEND
+    SOURCE battle_setup DEFINES B5762_BATTLE_SETUP_GETTRAINERAFLAG)
+add_agbcc_module(B5762_BATTLE_SETUP_HASTRAINERBEENFOUGHT battle_setup_hastrainerbeenfought NO_APPEND
+    SOURCE battle_setup DEFINES B5762_BATTLE_SETUP_HASTRAINERBEENFOUGHT)
+add_agbcc_module(B5762_BATTLE_SETUP_SETTRAINERFLAG battle_setup_settrainerflag NO_APPEND
+    SOURCE battle_setup DEFINES B5762_BATTLE_SETUP_SETTRAINERFLAG)
+add_agbcc_module(B5762_BATTLE_SETUP_GETTRAINERWONSPEECH battle_setup_gettrainerwonspeech NO_APPEND
+    SOURCE battle_setup DEFINES B5762_BATTLE_SETUP_GETTRAINERWONSPEECH)
+add_agbcc_module(B5762_BATTLE_SETUP_GETTRAINERCANTBATTLESPEECH battle_setup_gettrainercantbattlespeech NO_APPEND
+    SOURCE battle_setup DEFINES B5762_BATTLE_SETUP_GETTRAINERCANTBATTLESPEECH)
 set(B5760_BATTLE_SETUP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_setup_matching_partial.ld")
 file(WRITE "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_gettrainerbflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainerbflag)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_gettraineraflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettraineraflag)\n"
     "    \"${C_BUILD_DIR}/battle_setup_gettrainerbattlemode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainerbattlemode)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_hastrainerbeenfought.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_hastrainerbeenfought)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_settrainerflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_settrainerflag)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_gettrainerwonspeech.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainerwonspeech)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_gettrainercantbattlespeech.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainercantbattlespeech)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -15,8 +39,20 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/battle_setup_matching.o"
         "${ASM_BUILD_DIR}/battle_setup.o"
+        "${C_BUILD_DIR}/battle_setup_gettrainerbflag.o"
+        "${C_BUILD_DIR}/battle_setup_gettraineraflag.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerbattlemode.o"
+        "${C_BUILD_DIR}/battle_setup_hastrainerbeenfought.o"
+        "${C_BUILD_DIR}/battle_setup_settrainerflag.o"
+        "${C_BUILD_DIR}/battle_setup_gettrainerwonspeech.o"
+        "${C_BUILD_DIR}/battle_setup_gettrainercantbattlespeech.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_setup.o"
+        "${C_BUILD_DIR}/battle_setup_gettrainerbflag.o"
+        "${C_BUILD_DIR}/battle_setup_gettraineraflag.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerbattlemode.o"
+        "${C_BUILD_DIR}/battle_setup_hastrainerbeenfought.o"
+        "${C_BUILD_DIR}/battle_setup_settrainerflag.o"
+        "${C_BUILD_DIR}/battle_setup_gettrainerwonspeech.o"
+        "${C_BUILD_DIR}/battle_setup_gettrainercantbattlespeech.o"
         "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     VERBATIM)

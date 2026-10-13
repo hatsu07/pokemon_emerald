@@ -10613,19 +10613,8 @@ _08010A2C:
 _08010A34: .4byte sRfuLinkWork8
 	thumb_func_end RfuMain2
 
-	thumb_func_start SetHostRfuUsername
-SetHostRfuUsername:
-	push {lr}
-	ldr r0, _08010A48
-	ldr r1, _08010A4C
-	ldr r1, [r1]
-	bl StringCopy
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08010A48: .4byte gHostRfuUsername
-_08010A4C: .4byte gSaveBlock2Ptr
-	thumb_func_end SetHostRfuUsername
+
+	.section .text.link_rfu_after_sethostrfuusername, "ax", %progbits
 
 	thumb_func_start ResetHostRfuGameData
 ResetHostRfuGameData:
@@ -12249,18 +12238,8 @@ _08011674: .4byte gSaveBlock2Ptr
 _08011678: .4byte CB2_RfuIdle
 	thumb_func_end Debug_RfuIdle
 
-	thumb_func_start IsUnionRoomListenTaskActive
-IsUnionRoomListenTaskActive:
-	push {lr}
-	ldr r0, _0801168C
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0801168C: .4byte Task_UnionRoomListen
-	thumb_func_end IsUnionRoomListenTaskActive
+
+	.section .text.link_rfu_after_isunionroomlistentaskactive, "ax", %progbits
 
 	thumb_func_start CreateTask_RfuIdle
 CreateTask_RfuIdle:

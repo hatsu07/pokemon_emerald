@@ -3338,15 +3338,8 @@ GetTitleText:
 _0811C294: .4byte sEasyChatScreen
 	thumb_func_end GetTitleText
 
-	thumb_func_start GetEasyChatWordBuffer
-GetEasyChatWordBuffer:
-	ldr r0, _0811C2A0
-	ldr r0, [r0]
-	adds r0, #0x3c
-	bx lr
-	.align 2, 0
-_0811C2A0: .4byte sEasyChatScreen
-	thumb_func_end GetEasyChatWordBuffer
+
+	.section .text.easy_chat_after_geteasychatwordbuffer, "ax", %progbits
 
 	thumb_func_start GetNumRows
 GetNumRows:

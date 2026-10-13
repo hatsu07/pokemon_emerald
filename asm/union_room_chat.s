@@ -2482,15 +2482,8 @@ GetCurrentKeyboardColAndRow:
 _0801EECC: .4byte sWork
 	thumb_func_end GetCurrentKeyboardColAndRow
 
-	thumb_func_start GetMessageEntryBuffer
-GetMessageEntryBuffer:
-	ldr r0, _0801EED8
-	ldr r0, [r0]
-	adds r0, #0x1a
-	bx lr
-	.align 2, 0
-_0801EED8: .4byte sWork
-	thumb_func_end GetMessageEntryBuffer
+
+	.section .text.union_room_chat_after_getmessageentrybuffer, "ax", %progbits
 
 	thumb_func_start GetLengthOfMessageEntry
 GetLengthOfMessageEntry:
@@ -2594,15 +2587,8 @@ _0801EF74:
 _0801EF7C: .4byte sWork
 	thumb_func_end GetLimitedMessageStartPos
 
-	thumb_func_start GetLastReceivedMessage
-GetLastReceivedMessage:
-	ldr r0, _0801EF88
-	ldr r0, [r0]
-	adds r0, #0x39
-	bx lr
-	.align 2, 0
-_0801EF88: .4byte sWork
-	thumb_func_end GetLastReceivedMessage
+
+	.section .text.union_room_chat_after_getlastreceivedmessage, "ax", %progbits
 
 	thumb_func_start GetReceivedPlayerIndex
 GetReceivedPlayerIndex:
@@ -2661,15 +2647,8 @@ _0801EFDC:
 	bx r1
 	thumb_func_end GetLastCharKeyboardPage
 
-	thumb_func_start GetReceivedPlayerName
-GetReceivedPlayerName:
-	ldr r0, _0801EFE8
-	ldr r0, [r0]
-	adds r0, #0x79
-	bx lr
-	.align 2, 0
-_0801EFE8: .4byte sWork
-	thumb_func_end GetReceivedPlayerName
+
+	.section .text.union_room_chat_after_getreceivedplayername, "ax", %progbits
 
 	thumb_func_start copy_strings_to_sav1
 copy_strings_to_sav1:

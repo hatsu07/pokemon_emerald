@@ -1,13 +1,29 @@
 # Batch5760 original-position matching C composite for party_menu
 add_agbcc_module(B5760_PARTY_MENU_GETTUTORMOVE party_menu_gettutormove NO_APPEND
     SOURCE party_menu DEFINES B5760_PARTY_MENU_GETTUTORMOVE)
+add_agbcc_module(B5762_PARTY_MENU_GETPARTYMISCGRAPHICSTILE party_menu_getpartymiscgraphicstile NO_APPEND
+    SOURCE party_menu DEFINES B5762_PARTY_MENU_GETPARTYMISCGRAPHICSTILE)
+add_agbcc_module(B5762_PARTY_MENU_GETCURSORSELECTIONMONID party_menu_getcursorselectionmonid NO_APPEND
+    SOURCE party_menu DEFINES B5762_PARTY_MENU_GETCURSORSELECTIONMONID)
+add_agbcc_module(B5762_PARTY_MENU_GETPARTYMENUTYPE party_menu_getpartymenutype NO_APPEND
+    SOURCE party_menu DEFINES B5762_PARTY_MENU_GETPARTYMENUTYPE)
+add_agbcc_module(B5762_PARTY_MENU_GETPARTYMENUPALETTEFROMBUFFER party_menu_getpartymenupalettefrombuffer NO_APPEND
+    SOURCE party_menu DEFINES B5762_PARTY_MENU_GETPARTYMENUPALETTEFROMBUFFER)
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymiscgraphicstile)\n"
+    "    \"${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getcursorselectionmonid)\n"
+    "    \"${C_BUILD_DIR}/party_menu_getpartymenutype.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymenutype)\n"
     "    \"${C_BUILD_DIR}/party_menu_gettutormove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_gettutormove)\n"
+    "    \"${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymenupalettefrombuffer)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -15,8 +31,16 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/party_menu_matching.o"
         "${ASM_BUILD_DIR}/party_menu.o"
+        "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
+        "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
+        "${C_BUILD_DIR}/party_menu_getpartymenutype.o"
         "${C_BUILD_DIR}/party_menu_gettutormove.o"
+        "${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
+        "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
+        "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
+        "${C_BUILD_DIR}/party_menu_getpartymenutype.o"
         "${C_BUILD_DIR}/party_menu_gettutormove.o"
+        "${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o"
         "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     VERBATIM)

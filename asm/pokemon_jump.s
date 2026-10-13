@@ -4009,16 +4009,8 @@ ClearUnreadField:
 _0802C480: .4byte sPokemonJump
 	thumb_func_end ClearUnreadField
 
-	thumb_func_start GetScoreBonus
-GetScoreBonus:
-	ldr r1, _0802C490
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	bx lr
-	.align 2, 0
-_0802C490: .4byte sScoreBonuses
-	thumb_func_end GetScoreBonus
+
+	.section .text.pokemon_jump_after_getscorebonus, "ax", %progbits
 
 	thumb_func_start TryUpdateExcellentsRecord
 TryUpdateExcellentsRecord:
@@ -7715,17 +7707,8 @@ _0802E01A:
 	.align 2, 0
 	thumb_func_end RecvPacket_MemberStateToMember
 
-	thumb_func_start GetPokeJumpRecords
-GetPokeJumpRecords:
-	ldr r0, _0802E030
-	ldr r0, [r0]
-	movs r1, #0xfe
-	lsls r1, r1, #1
-	adds r0, r0, r1
-	bx lr
-	.align 2, 0
-_0802E030: .4byte gSaveBlock2Ptr
-	thumb_func_end GetPokeJumpRecords
+
+	.section .text.pokemon_jump_after_getpokejumprecords, "ax", %progbits
 
 	thumb_func_start ResetPokeJumpResults
 ResetPokeJumpResults:

@@ -3,11 +3,19 @@ add_agbcc_module(B5760_M4A_SETPOKEMONCRYPROGRESS m4a_setpokemoncryprogress NO_AP
     SOURCE m4a DEFINES B5760_M4A_SETPOKEMONCRYPROGRESS)
 add_agbcc_module(B5760_M4A_SETPOKEMONCRYPRIORITY m4a_setpokemoncrypriority NO_APPEND
     SOURCE m4a DEFINES B5760_M4A_SETPOKEMONCRYPRIORITY)
+add_agbcc_module(B5762_M4A_SETPOKEMONCRYVOLUME m4a_setpokemoncryvolume NO_APPEND
+    SOURCE m4a DEFINES B5762_M4A_SETPOKEMONCRYVOLUME)
+add_agbcc_module(B5762_M4A_SETPOKEMONCRYPANPOT m4a_setpokemoncrypanpot NO_APPEND
+    SOURCE m4a DEFINES B5762_M4A_SETPOKEMONCRYPANPOT)
 set(B5760_M4A_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/m4a_matching_partial.ld")
 file(WRITE "${B5760_M4A_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/m4a.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/m4a_setpokemoncryvolume.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/m4a.o\"(.text.m4a_after_setpokemoncryvolume)\n"
+    "    \"${C_BUILD_DIR}/m4a_setpokemoncrypanpot.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/m4a.o\"(.text.m4a_after_setpokemoncrypanpot)\n"
     "    \"${C_BUILD_DIR}/m4a_setpokemoncryprogress.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/m4a.o\"(.text.m4a_after_setpokemoncryprogress)\n"
     "    \"${C_BUILD_DIR}/m4a_setpokemoncrypriority.o\"(.text)\n"
@@ -19,9 +27,13 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5760_M4A_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/m4a_matching.o"
         "${ASM_BUILD_DIR}/m4a.o"
+        "${C_BUILD_DIR}/m4a_setpokemoncryvolume.o"
+        "${C_BUILD_DIR}/m4a_setpokemoncrypanpot.o"
         "${C_BUILD_DIR}/m4a_setpokemoncryprogress.o"
         "${C_BUILD_DIR}/m4a_setpokemoncrypriority.o"
     DEPENDS "${ASM_BUILD_DIR}/m4a.o"
+        "${C_BUILD_DIR}/m4a_setpokemoncryvolume.o"
+        "${C_BUILD_DIR}/m4a_setpokemoncrypanpot.o"
         "${C_BUILD_DIR}/m4a_setpokemoncryprogress.o"
         "${C_BUILD_DIR}/m4a_setpokemoncrypriority.o"
         "${B5760_M4A_PARTIAL_SCRIPT}"
