@@ -4012,21 +4012,8 @@ _080CA818: .4byte 0x00000A6C
 _080CA81C: .4byte 0x0000078C
 	thumb_func_end InitMonIconFields
 
-	thumb_func_start GetMonIconPriorityByCursorPos
-GetMonIconPriorityByCursorPos:
-	push {lr}
-	bl IsCursorInBox
-	lsls r0, r0, #0x18
-	movs r1, #1
-	cmp r0, #0
-	beq _080CA830
-	movs r1, #2
-_080CA830:
-	adds r0, r1, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetMonIconPriorityByCursorPos
+
+	.section .text.pss_after_getmoniconprioritybycursorpos, "ax", %progbits
 
 	thumb_func_start CreateMovingMonIcon
 CreateMovingMonIcon:
@@ -9716,18 +9703,8 @@ _080CD46C: .4byte 0x00000CB4
 _080CD470: .4byte 0x00000CD7
 	thumb_func_end SetCursorInParty
 
-	thumb_func_start SetCursorBoxPosition
-SetCursorBoxPosition:
-	push {lr}
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r0, #0
-	bl SetCursorPosition
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetCursorBoxPosition
+
+	.section .text.pss_after_setcursorboxposition, "ax", %progbits
 
 	thumb_func_start ClearSavedCursorPos
 ClearSavedCursorPos:

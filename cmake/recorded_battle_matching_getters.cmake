@@ -20,6 +20,8 @@ add_agbcc_module(RECORDED_BATTLE_GET_APPRENTICE_ID recorded_battle_getrecordedba
     SOURCE recorded_battle DEFINES RECORDED_BATTLE_GET_APPRENTICE_ID)
 add_agbcc_module(RECORDED_BATTLE_GET_EASY_CHAT_SPEECH recorded_battle_getrecordedbattleeasychatspeech NO_APPEND
     SOURCE recorded_battle DEFINES RECORDED_BATTLE_GET_EASY_CHAT_SPEECH)
+add_agbcc_module(B5774_RECORDED_BATTLE_GETNEXTRECORDEDDATABYTE recorded_battle_getnextrecordeddatabyte NO_APPEND
+    SOURCE recorded_battle DEFINES B5774_RECORDED_BATTLE_GETNEXTRECORDEDDATABYTE)
 set(RECORDED_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/recorded_battle_matching_partial.ld")
 file(WRITE "${RECORDED_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -27,6 +29,8 @@ file(WRITE "${RECORDED_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/recorded_battle.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/recorded_battle_getrecordedbattlemode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/recorded_battle.o\"(.text.recorded_battle_after_getrecordedbattlemode)\n"
+    "    \"${C_BUILD_DIR}/recorded_battle_getnextrecordeddatabyte.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/recorded_battle.o\"(.text.recorded_battle_after_getnextrecordeddatabyte)\n"
     "    \"${C_BUILD_DIR}/recorded_battle_getrecordedbattlefrontierfacility.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/recorded_battle.o\"(.text.recorded_battle_after_getrecordedbattlefrontierfacility)\n"
     "    \"${C_BUILD_DIR}/recorded_battle_getrecordedbattlefronterbrainsymbol.o\"(.text)\n"
@@ -53,6 +57,7 @@ add_custom_command(
         -o "${ASM_BUILD_DIR}/recorded_battle_matching.o"
         "${ASM_BUILD_DIR}/recorded_battle.o"
         "${C_BUILD_DIR}/recorded_battle_getrecordedbattlemode.o"
+        "${C_BUILD_DIR}/recorded_battle_getnextrecordeddatabyte.o"
         "${C_BUILD_DIR}/recorded_battle_getrecordedbattlefrontierfacility.o"
         "${C_BUILD_DIR}/recorded_battle_getrecordedbattlefronterbrainsymbol.o"
         "${C_BUILD_DIR}/recorded_battle_recordedbattle_getfrontierpassflag.o"
@@ -64,6 +69,7 @@ add_custom_command(
         "${C_BUILD_DIR}/recorded_battle_getrecordedbattleeasychatspeech.o"
     DEPENDS "${ASM_BUILD_DIR}/recorded_battle.o"
         "${C_BUILD_DIR}/recorded_battle_getrecordedbattlemode.o"
+        "${C_BUILD_DIR}/recorded_battle_getnextrecordeddatabyte.o"
         "${C_BUILD_DIR}/recorded_battle_getrecordedbattlefrontierfacility.o"
         "${C_BUILD_DIR}/recorded_battle_getrecordedbattlefronterbrainsymbol.o"
         "${C_BUILD_DIR}/recorded_battle_recordedbattle_getfrontierpassflag.o"

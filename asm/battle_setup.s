@@ -2167,17 +2167,8 @@ _080B1062:
 _080B1074: .4byte gTrainerBattleOpponent_B
 	thumb_func_end SetBattledTrainersFlags
 
-	thumb_func_start SetBattledTrainerFlag
-SetBattledTrainerFlag:
-	push {lr}
-	bl GetTrainerBFlag
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl FlagSet
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetBattledTrainerFlag
+
+	.section .text.battle_setup_after_setbattledtrainerflag, "ax", %progbits
 
 
 	.section .text.battle_setup_after_hastrainerbeenfought, "ax", %progbits

@@ -5680,24 +5680,8 @@ _08086C4E:
 _08086CA0: .4byte gLinkPlayerObjectEvents
 	thumb_func_end LoadTradeRoomPlayer
 
-	thumb_func_start IsCableClubPlayerUnfrozen
-IsCableClubPlayerUnfrozen:
-	push {lr}
-	ldrb r0, [r0, #2]
-	cmp r0, #2
-	beq _08086CB0
-	cmp r0, #0
-	bne _08086CB4
-_08086CB0:
-	movs r0, #1
-	b _08086CB6
-_08086CB4:
-	movs r0, #0
-_08086CB6:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsCableClubPlayerUnfrozen
+
+	.section .text.overworld_after_iscableclubplayerunfrozen, "ax", %progbits
 
 	thumb_func_start CanCableClubPlayerPressStart
 CanCableClubPlayerPressStart:

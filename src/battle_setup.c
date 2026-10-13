@@ -1,5 +1,5 @@
 /* Batch5760: matching C functions from original ASM owner battle_setup. */
-#if defined(B5760_BATTLE_SETUP_GETTRAINERBATTLEMODE) || defined(B5762_BATTLE_SETUP_GETTRAINERBFLAG) || defined(B5762_BATTLE_SETUP_GETTRAINERAFLAG) || defined(B5762_BATTLE_SETUP_HASTRAINERBEENFOUGHT) || defined(B5762_BATTLE_SETUP_SETTRAINERFLAG) || defined(B5762_BATTLE_SETUP_GETTRAINERWONSPEECH) || defined(B5762_BATTLE_SETUP_GETTRAINERCANTBATTLESPEECH)
+#if defined(B5760_BATTLE_SETUP_GETTRAINERBATTLEMODE) || defined(B5762_BATTLE_SETUP_GETTRAINERBFLAG) || defined(B5762_BATTLE_SETUP_GETTRAINERAFLAG) || defined(B5762_BATTLE_SETUP_HASTRAINERBEENFOUGHT) || defined(B5762_BATTLE_SETUP_SETTRAINERFLAG) || defined(B5762_BATTLE_SETUP_GETTRAINERWONSPEECH) || defined(B5762_BATTLE_SETUP_GETTRAINERCANTBATTLESPEECH) || defined(B5774_BATTLE_SETUP_SETBATTLEDTRAINERFLAG)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
 #if defined(B5760_BATTLE_SETUP_GETTRAINERBATTLEMODE)
 extern u8 sTrainerBattleMode;
@@ -24,5 +24,14 @@ u8 * GetTrainerWonSpeech(void) { return ReturnEmptyStringIfNull(sTrainerVictoryS
 extern u8 * sTrainerCannotBattleSpeech;
 extern u8 * ReturnEmptyStringIfNull(u8 *);
 u8 * GetTrainerCantBattleSpeech(void) { return ReturnEmptyStringIfNull(sTrainerCannotBattleSpeech); }
+#elif defined(B5774_BATTLE_SETUP_SETBATTLEDTRAINERFLAG)
+extern u16 GetTrainerBFlag(void);
+extern void FlagSet(u16);
+void SetBattledTrainerFlag(void) { FlagSet(GetTrainerBFlag()); }
+
+__asm__(".size SetBattledTrainerFlag, 20");
+
+__asm__(".text\n\t.align 2, 0");
+
 #endif
 #endif

@@ -1940,23 +1940,8 @@ _081AB868: .4byte gBagMenu
 _081AB86C: .4byte 0x0000082E
 	thumb_func_end SetInitialScrollAndCursorPositions
 
-	thumb_func_start SetPocketListPositions
-SetPocketListPositions:
-	push {r4, lr}
-	movs r4, #0
-_081AB874:
-	adds r0, r4, #0
-	bl SetInitialScrollAndCursorPositions
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #4
-	bls _081AB874
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetPocketListPositions
+
+	.section .text.item_menu_after_setpocketlistpositions, "ax", %progbits
 
 	thumb_func_start InitPocketScrollPositions
 InitPocketScrollPositions:

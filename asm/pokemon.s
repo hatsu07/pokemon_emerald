@@ -4613,16 +4613,8 @@ _08069AE6:
 	bx r1
 	thumb_func_end GetDefaultMoveTarget
 
-	thumb_func_start GetMonGender
-GetMonGender:
-	push {lr}
-	bl GetBoxMonGender
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetMonGender
+
+	.section .text.pokemon_after_getmongender, "ax", %progbits
 
 	thumb_func_start GetBoxMonGender
 GetBoxMonGender:

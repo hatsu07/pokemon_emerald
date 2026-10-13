@@ -584,21 +584,8 @@ _081850D0: .4byte sBattleRecords
 _081850D4: .4byte sBattlerSavedRecordSizes
 	thumb_func_end RecordedBattle_RecordAllBattlerData
 
-	thumb_func_start GetNextRecordedDataByte
-GetNextRecordedDataByte:
-	ldrb r3, [r2]
-	subs r3, #1
-	strb r3, [r2]
-	ldrb r2, [r1]
-	adds r3, r2, #1
-	strb r3, [r1]
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	adds r0, r0, r2
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-	thumb_func_end GetNextRecordedDataByte
+
+	.section .text.recorded_battle_after_getnextrecordeddatabyte, "ax", %progbits
 
 	thumb_func_start CanCopyRecordedBattleSaveData
 CanCopyRecordedBattleSaveData:

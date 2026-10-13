@@ -7,6 +7,10 @@ add_agbcc_module(MENU_GET_MAP_NAME_POPUP_WINDOW_ID menu_getmapnamepopupwindowid 
 
 add_agbcc_module(MENU_SET_STANDARD_WINDOW_BORDER_STYLE menu_setstandardwindowborderstyle NO_APPEND
     SOURCE menu DEFINES MENU_SET_STANDARD_WINDOW_BORDER_STYLE)
+add_agbcc_module(B5774_MENU_GETDIALOGFRAMEBASETILENUM menu_getdialogframebasetilenum NO_APPEND
+    SOURCE menu DEFINES B5774_MENU_GETDIALOGFRAMEBASETILENUM)
+add_agbcc_module(B5774_MENU_GETSTANDARDFRAMEBASETILENUM menu_getstandardframebasetilenum NO_APPEND
+    SOURCE menu DEFINES B5774_MENU_GETSTANDARDFRAMEBASETILENUM)
 set(MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/menu_matching_partial.ld")
 file(WRITE "${MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -16,6 +20,10 @@ file(WRITE "${MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_setstandardwindowborderstyle)\n"
     "    \"${C_BUILD_DIR}/menu_getstartmenuwindowid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_getstartmenuwindowid)\n"
+    "    \"${C_BUILD_DIR}/menu_getdialogframebasetilenum.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_getdialogframebasetilenum)\n"
+    "    \"${C_BUILD_DIR}/menu_getstandardframebasetilenum.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_getstandardframebasetilenum)\n"
     "    \"${C_BUILD_DIR}/menu_getmapnamepopupwindowid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_getmapnamepopupwindowid)\n"
     "  }\n"
@@ -27,10 +35,14 @@ add_custom_command(
         "${ASM_BUILD_DIR}/menu.o"
         "${C_BUILD_DIR}/menu_setstandardwindowborderstyle.o"
         "${C_BUILD_DIR}/menu_getstartmenuwindowid.o"
+        "${C_BUILD_DIR}/menu_getdialogframebasetilenum.o"
+        "${C_BUILD_DIR}/menu_getstandardframebasetilenum.o"
         "${C_BUILD_DIR}/menu_getmapnamepopupwindowid.o"
     DEPENDS "${ASM_BUILD_DIR}/menu.o"
         "${C_BUILD_DIR}/menu_setstandardwindowborderstyle.o"
         "${C_BUILD_DIR}/menu_getstartmenuwindowid.o"
+        "${C_BUILD_DIR}/menu_getdialogframebasetilenum.o"
+        "${C_BUILD_DIR}/menu_getstandardframebasetilenum.o"
         "${C_BUILD_DIR}/menu_getmapnamepopupwindowid.o"
         "${MENU_PARTIAL_SCRIPT}"
     VERBATIM)

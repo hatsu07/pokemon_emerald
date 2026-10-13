@@ -12512,14 +12512,8 @@ _08194AAC: .4byte 0x00000CAA
 _08194AB0: .4byte gPlayerParty
 	thumb_func_end RestoreDomePlayerPartyHeldItems
 
-	thumb_func_start GetDomeBrainTrainerPicId
-GetDomeBrainTrainerPicId:
-	push {lr}
-	bl ReducePlayerPartyToSelectedMons
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end GetDomeBrainTrainerPicId
+
+	.section .text.battle_dome_after_getdomebraintrainerpicid, "ax", %progbits
 
 	thumb_func_start GetPlayerSeededBeforeOpponent
 GetPlayerSeededBeforeOpponent:

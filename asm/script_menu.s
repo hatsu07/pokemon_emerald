@@ -469,24 +469,8 @@ _080E164A:
 	bx r1
 	thumb_func_end ScriptMenu_YesNo
 
-	thumb_func_start IsScriptActive
-IsScriptActive:
-	push {lr}
-	ldr r0, _080E1660
-	ldrh r0, [r0]
-	cmp r0, #0xff
-	beq _080E1664
-	movs r0, #1
-	b _080E1666
-	.align 2, 0
-_080E1660: .4byte gSpecialVar_Result
-_080E1664:
-	movs r0, #0
-_080E1666:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsScriptActive
+
+	.section .text.script_menu_after_isscriptactive, "ax", %progbits
 
 	thumb_func_start Task_HandleYesNoInput
 Task_HandleYesNoInput:
@@ -1536,26 +1520,8 @@ _080E1EEA:
 	.align 2, 0
 	thumb_func_end ScriptMenu_GetPicboxWaitFunc
 
-	thumb_func_start IsPicboxClosed
-IsPicboxClosed:
-	push {lr}
-	ldr r0, _080E1F04
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xff
-	beq _080E1F08
-	movs r0, #0
-	b _080E1F0A
-	.align 2, 0
-_080E1F04: .4byte Task_PokemonPicWindow
-_080E1F08:
-	movs r0, #1
-_080E1F0A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsPicboxClosed
+
+	.section .text.script_menu_after_ispicboxclosed, "ax", %progbits
 
 	thumb_func_start CreateWindowFromRect
 CreateWindowFromRect:

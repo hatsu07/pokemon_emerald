@@ -165,14 +165,8 @@ _08076C8A:
 	.align 2, 0
 	thumb_func_end IsWirelessTrade
 
-	thumb_func_start SetTradeLinkStandbyCallback
-SetTradeLinkStandbyCallback:
-	push {lr}
-	bl SetLinkStandbyCallback
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetTradeLinkStandbyCallback
+
+	.section .text.trade_after_settradelinkstandbycallback, "ax", %progbits
 
 	thumb_func_start _IsLinkTaskFinished
 _IsLinkTaskFinished:
@@ -8411,14 +8405,8 @@ _0807AEF0:
 _0807AEF8: .4byte gPlayerParty
 	thumb_func_end UpdatePokedexForReceivedMon
 
-	thumb_func_start TryEnableNationalDexFromLinkPartner
-TryEnableNationalDexFromLinkPartner:
-	push {lr}
-	bl GetMultiplayerId
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end TryEnableNationalDexFromLinkPartner
+
+	.section .text.trade_after_tryenablenationaldexfromlinkpartner, "ax", %progbits
 
 	thumb_func_start TradeMons
 TradeMons:

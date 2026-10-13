@@ -13,6 +13,8 @@ add_agbcc_module(B5762_BATTLE_SETUP_GETTRAINERWONSPEECH battle_setup_gettrainerw
     SOURCE battle_setup DEFINES B5762_BATTLE_SETUP_GETTRAINERWONSPEECH)
 add_agbcc_module(B5762_BATTLE_SETUP_GETTRAINERCANTBATTLESPEECH battle_setup_gettrainercantbattlespeech NO_APPEND
     SOURCE battle_setup DEFINES B5762_BATTLE_SETUP_GETTRAINERCANTBATTLESPEECH)
+add_agbcc_module(B5774_BATTLE_SETUP_SETBATTLEDTRAINERFLAG battle_setup_setbattledtrainerflag NO_APPEND
+    SOURCE battle_setup DEFINES B5774_BATTLE_SETUP_SETBATTLEDTRAINERFLAG)
 set(B5760_BATTLE_SETUP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_setup_matching_partial.ld")
 file(WRITE "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -24,6 +26,8 @@ file(WRITE "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettraineraflag)\n"
     "    \"${C_BUILD_DIR}/battle_setup_gettrainerbattlemode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainerbattlemode)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_setbattledtrainerflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_setbattledtrainerflag)\n"
     "    \"${C_BUILD_DIR}/battle_setup_hastrainerbeenfought.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_hastrainerbeenfought)\n"
     "    \"${C_BUILD_DIR}/battle_setup_settrainerflag.o\"(.text)\n"
@@ -42,6 +46,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_setup_gettrainerbflag.o"
         "${C_BUILD_DIR}/battle_setup_gettraineraflag.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerbattlemode.o"
+        "${C_BUILD_DIR}/battle_setup_setbattledtrainerflag.o"
         "${C_BUILD_DIR}/battle_setup_hastrainerbeenfought.o"
         "${C_BUILD_DIR}/battle_setup_settrainerflag.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerwonspeech.o"
@@ -50,6 +55,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_setup_gettrainerbflag.o"
         "${C_BUILD_DIR}/battle_setup_gettraineraflag.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerbattlemode.o"
+        "${C_BUILD_DIR}/battle_setup_setbattledtrainerflag.o"
         "${C_BUILD_DIR}/battle_setup_hastrainerbeenfought.o"
         "${C_BUILD_DIR}/battle_setup_settrainerflag.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerwonspeech.o"

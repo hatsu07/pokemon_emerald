@@ -1247,26 +1247,8 @@ _080E2CBC: .4byte sNamingScreenPageSwapAnimStateFuncs
 _080E2CC0: .4byte gTasks
 	thumb_func_end Task_HandlePageSwapAnim
 
-	thumb_func_start IsPageSwapAnimNotInProgress
-IsPageSwapAnimNotInProgress:
-	push {lr}
-	ldr r0, _080E2CD8
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xff
-	beq _080E2CDC
-	movs r0, #0
-	b _080E2CDE
-	.align 2, 0
-_080E2CD8: .4byte Task_HandlePageSwapAnim
-_080E2CDC:
-	movs r0, #1
-_080E2CDE:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsPageSwapAnimNotInProgress
+
+	.section .text.naming_screen_after_ispageswapanimnotinprogress, "ax", %progbits
 
 	thumb_func_start PageSwapAnimState_Init
 PageSwapAnimState_Init:
@@ -4884,21 +4866,8 @@ _080E4808: .4byte 0x00001E1C
 _080E480C: .4byte 0x00001E1E
 	thumb_func_end VBlankCB_NamingScreen
 
-	thumb_func_start SetCursorPos
-SetCursorPos:
-	push {lr}
-	movs r0, #0
-	bl ShowBg
-	movs r0, #1
-	bl ShowBg
-	movs r0, #2
-	bl ShowBg
-	movs r0, #3
-	bl ShowBg
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetCursorPos
+
+	.section .text.naming_screen_after_setcursorpos, "ax", %progbits
 
 	thumb_func_start IsWideLetter
 IsWideLetter:

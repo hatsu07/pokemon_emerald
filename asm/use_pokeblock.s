@@ -2079,18 +2079,8 @@ _08167118:
 _08167124: .4byte gPlayerParty
 	thumb_func_end GetSelectionIdFromPartyId
 
-	thumb_func_start GetPartyIdFromSelectionId_
-GetPartyIdFromSelectionId_:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetPartyIdFromSelectionId
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetPartyIdFromSelectionId_
+
+	.section .text.use_pokeblock_after_getpartyidfromselectionid_, "ax", %progbits
 
 	thumb_func_start LoadAndCreateUpDownSprites
 LoadAndCreateUpDownSprites:

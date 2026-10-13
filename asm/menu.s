@@ -1329,21 +1329,11 @@ _0819782A:
 _08197830: .4byte sStartMenuWindowId
 	thumb_func_end RemoveMapNamePopUpWindow
 
-	thumb_func_start GetDialogFrameBaseTileNum
-GetDialogFrameBaseTileNum:
-	movs r0, #0x80
-	lsls r0, r0, #2
-	bx lr
-	.align 2, 0
-	thumb_func_end GetDialogFrameBaseTileNum
 
-	thumb_func_start GetStandardFrameBaseTileNum
-GetStandardFrameBaseTileNum:
-	movs r0, #0x85
-	lsls r0, r0, #2
-	bx lr
-	.align 2, 0
-	thumb_func_end GetStandardFrameBaseTileNum
+	.section .text.menu_after_getdialogframebasetilenum, "ax", %progbits
+
+
+	.section .text.menu_after_getstandardframebasetilenum, "ax", %progbits
 
 	thumb_func_start AddMapNamePopUpWindow
 AddMapNamePopUpWindow:

@@ -41,6 +41,8 @@ add_agbcc_module(OVERWORLD_TRY_GET_TILE_EVENT_SCRIPT overworld_trygettileeventsc
     SOURCE overworld DEFINES OVERWORLD_TRY_GET_TILE_EVENT_SCRIPT)
 add_agbcc_module(B5760_OVERWORLD_GETMAPTYPEBYWARPDATA overworld_getmaptypebywarpdata NO_APPEND
     SOURCE overworld DEFINES B5760_OVERWORLD_GETMAPTYPEBYWARPDATA)
+add_agbcc_module(B5774_OVERWORLD_ISCABLECLUBPLAYERUNFROZEN overworld_iscableclubplayerunfrozen NO_APPEND
+    SOURCE overworld DEFINES B5774_OVERWORLD_ISCABLECLUBPLAYERUNFROZEN)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -84,6 +86,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setlinkwaitingforscript)\n"
     "    \"${C_BUILD_DIR}/overworld_setstartedcableclubactivity.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setstartedcableclubactivity)\n"
+    "    \"${C_BUILD_DIR}/overworld_iscableclubplayerunfrozen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_iscableclubplayerunfrozen)\n"
     "    \"${C_BUILD_DIR}/overworld_trygettileeventscript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_trygettileeventscript)\n"
     "  }\n"
@@ -112,6 +116,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_setincableclubseat.o"
         "${C_BUILD_DIR}/overworld_setlinkwaitingforscript.o"
         "${C_BUILD_DIR}/overworld_setstartedcableclubactivity.o"
+        "${C_BUILD_DIR}/overworld_iscableclubplayerunfrozen.o"
         "${C_BUILD_DIR}/overworld_trygettileeventscript.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
@@ -133,6 +138,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_setincableclubseat.o"
         "${C_BUILD_DIR}/overworld_setlinkwaitingforscript.o"
         "${C_BUILD_DIR}/overworld_setstartedcableclubactivity.o"
+        "${C_BUILD_DIR}/overworld_iscableclubplayerunfrozen.o"
         "${C_BUILD_DIR}/overworld_trygettileeventscript.o"
         "${OVERWORLD_PARTIAL_SCRIPT}"
     VERBATIM)

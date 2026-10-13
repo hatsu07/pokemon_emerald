@@ -1,4 +1,4 @@
-#if !defined(PSS_GET_CURRENT_BOX_OPTION) && !defined(PSS_GET_SAVED_CURSOR_POS) && !defined(PSS_GET_BOX_CURSOR_POSITION) && !defined(PSS_GET_CURSOR_POSITION) && !defined(PSS_GET_MOVING_MON_ORIGINAL_BOX_ID) && !defined(PSS_IS_INIT_BOX_ACTIVE) && !defined(PSS_GET_BOX_TITLE_BASE_X) && !defined(PSS_GET_NUM_PARTY_SPRITES_COMPACTING) && !defined(PSS_GET_MOVING_ITEM)
+#if !defined(PSS_GET_CURRENT_BOX_OPTION) && !defined(PSS_GET_SAVED_CURSOR_POS) && !defined(PSS_GET_BOX_CURSOR_POSITION) && !defined(PSS_GET_CURSOR_POSITION) && !defined(PSS_GET_MOVING_MON_ORIGINAL_BOX_ID) && !defined(PSS_IS_INIT_BOX_ACTIVE) && !defined(PSS_GET_BOX_TITLE_BASE_X) && !defined(PSS_GET_NUM_PARTY_SPRITES_COMPACTING) && !defined(PSS_GET_MOVING_ITEM) && !defined(B5774_POKEMON_STORAGE_SYSTEM_GETMONICONPRIORITYBYCURSORPOS) && !defined(B5774_POKEMON_STORAGE_SYSTEM_SETCURSORBOXPOSITION)
 #include "core/global.h"
 #include "pokemon/pokemon_compat.h"
 #include "graphics/palette_fade_byte7.h"
@@ -3242,4 +3242,32 @@ typedef unsigned int u32;
 extern u32 * sPSSData;
 typedef struct {u8 bytes[0x40000];} PssData;
 u16 GetMovingItem(void) { return ((u16 *)((u8 *)sPSSData+8756))[0]; }
+#elif defined(B5774_POKEMON_STORAGE_SYSTEM_GETMONICONPRIORITYBYCURSORPOS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+extern u8 IsCursorInBox(void);
+u8 GetMonIconPriorityByCursorPos(void) { return IsCursorInBox() ? 2 : 1; }
+
+__asm__(".size GetMonIconPriorityByCursorPos, 24");
+
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5774_POKEMON_STORAGE_SYSTEM_SETCURSORBOXPOSITION)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+extern void SetCursorPosition(u8,u8);
+void SetCursorBoxPosition(u8 x) { SetCursorPosition(0,(u8)x); }
+
+__asm__(".size SetCursorBoxPosition, 20");
+
+__asm__(".text\n\t.align 2, 0");
+
 #endif /* Pokemon Storage matching getter selectors */

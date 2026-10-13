@@ -1,0 +1,22 @@
+# Batch5774 original-position matching C composite for use_pokeblock
+add_agbcc_module(B5774_USE_POKEBLOCK_GETPARTYIDFROMSELECTIONID_ use_pokeblock_getpartyidfromselectionid_ NO_APPEND
+    SOURCE use_pokeblock DEFINES B5774_USE_POKEBLOCK_GETPARTYIDFROMSELECTIONID_)
+set(B5774_USE_POKEBLOCK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/use_pokeblock_matching_partial.ld")
+file(WRITE "${B5774_USE_POKEBLOCK_PARTIAL_SCRIPT}"
+    "SECTIONS {\n"
+    "  .text 0 : {\n"
+    "    \"${ASM_BUILD_DIR}/use_pokeblock.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/use_pokeblock_getpartyidfromselectionid_.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/use_pokeblock.o\"(.text.use_pokeblock_after_getpartyidfromselectionid_)\n"
+    "  }\n"
+    "}\n")
+add_custom_command(
+    OUTPUT "${ASM_BUILD_DIR}/use_pokeblock_matching.o"
+    COMMAND ${LD} -r -T "${B5774_USE_POKEBLOCK_PARTIAL_SCRIPT}"
+        -o "${ASM_BUILD_DIR}/use_pokeblock_matching.o"
+        "${ASM_BUILD_DIR}/use_pokeblock.o"
+        "${C_BUILD_DIR}/use_pokeblock_getpartyidfromselectionid_.o"
+    DEPENDS "${ASM_BUILD_DIR}/use_pokeblock.o"
+        "${C_BUILD_DIR}/use_pokeblock_getpartyidfromselectionid_.o"
+        "${B5774_USE_POKEBLOCK_PARTIAL_SCRIPT}"
+    VERBATIM)
