@@ -3671,21 +3671,8 @@ DrawTossNumberWindow:
 	.align 2, 0
 	thumb_func_end DrawTossNumberWindow
 
-	thumb_func_start GetMenuActionWindowId
-GetMenuActionWindowId:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _081C64DC
-	ldr r1, [r1]
-	ldr r2, _081C64E0
-	adds r1, r1, r2
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	bx lr
-	.align 2, 0
-_081C64DC: .4byte gPyramidBagMenu
-_081C64E0: .4byte 0x0000080F
-	thumb_func_end GetMenuActionWindowId
+
+	.section .text.battle_pyramid_bag_after_getmenuactionwindowid, "ax", %progbits
 
 	thumb_func_start OpenMenuActionWindowById
 OpenMenuActionWindowById:

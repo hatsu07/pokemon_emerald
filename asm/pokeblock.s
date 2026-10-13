@@ -2838,21 +2838,8 @@ _08136F3C:
 	.align 2, 0
 	thumb_func_end GetHighestPokeblocksFlavorLevel
 
-	thumb_func_start GetPokeblocksFeel
-GetPokeblocksFeel:
-	push {lr}
-	movs r1, #6
-	bl GetPokeblockData
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0x63
-	bls _08136F5E
-	movs r0, #0x63
-_08136F5E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetPokeblocksFeel
+
+	.section .text.pokeblock_after_getpokeblocksfeel, "ax", %progbits
 
 	thumb_func_start GetFirstFreePokeblockSlot
 GetFirstFreePokeblockSlot:

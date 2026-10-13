@@ -9,21 +9,8 @@ SpriteCB_Null2:
 	.align 2, 0
 	thumb_func_end SpriteCB_Null2
 
-	thumb_func_start SetControllerToLinkPartner
-SetControllerToLinkPartner:
-	ldr r1, _0814AF80
-	ldr r0, _0814AF84
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r1, _0814AF88
-	str r1, [r0]
-	bx lr
-	.align 2, 0
-_0814AF80: .4byte sRuntimeWork6
-_0814AF84: .4byte gActiveBattler
-_0814AF88: .4byte LinkPartnerBufferRunCommand
-	thumb_func_end SetControllerToLinkPartner
+
+	.section .text.battle_controller_link_partner_after_setcontrollertolinkpartner, "ax", %progbits
 
 	thumb_func_start LinkPartnerBufferRunCommand
 LinkPartnerBufferRunCommand:

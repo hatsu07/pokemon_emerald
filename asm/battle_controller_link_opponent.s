@@ -9,21 +9,8 @@ nullsub_28:
 	.align 2, 0
 	thumb_func_end nullsub_28
 
-	thumb_func_start SetControllerToLinkOpponent
-SetControllerToLinkOpponent:
-	ldr r1, _08063F88
-	ldr r0, _08063F8C
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r1, _08063F90
-	str r1, [r0]
-	bx lr
-	.align 2, 0
-_08063F88: .4byte sRuntimeWork6
-_08063F8C: .4byte gActiveBattler
-_08063F90: .4byte LinkOpponentBufferRunCommand
-	thumb_func_end SetControllerToLinkOpponent
+
+	.section .text.battle_controller_link_opponent_after_setcontrollertolinkopponent, "ax", %progbits
 
 	thumb_func_start LinkOpponentBufferRunCommand
 LinkOpponentBufferRunCommand:

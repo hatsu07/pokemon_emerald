@@ -784,16 +784,8 @@ _0814E78E:
 _0814E79C: .4byte gBattleStringsTable
 	thumb_func_end BufferStringBattle
 
-	thumb_func_start TryGetStatusString
-TryGetStatusString:
-	push {lr}
-	ldr r1, _0814E7AC
-	bl BattleStringExpandPlaceholdersToDisplayedString
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0814E7AC: .4byte gDisplayedStringBattle
-	thumb_func_end TryGetStatusString
+
+	.section .text.battle_message_after_trygetstatusstring, "ax", %progbits
 
 	thumb_func_start BattleStringExpandPlaceholdersToDisplayedString
 BattleStringExpandPlaceholdersToDisplayedString:

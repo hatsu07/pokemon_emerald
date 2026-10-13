@@ -136,21 +136,8 @@ _080AE9E8:
 	.align 2, 0
 	thumb_func_end WarpFadeScreen
 
-	thumb_func_start SetPlayerVisibility
-SetPlayerVisibility:
-	push {lr}
-	lsls r0, r0, #0x18
-	movs r1, #0
-	cmp r0, #0
-	bne _080AE9FC
-	movs r1, #1
-_080AE9FC:
-	adds r0, r1, #0
-	bl SetPlayerInvisibility
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetPlayerVisibility
+
+	.section .text.field_screen_effect_after_setplayervisibility, "ax", %progbits
 
 	thumb_func_start task0A_nop_for_a_while
 task0A_nop_for_a_while:
