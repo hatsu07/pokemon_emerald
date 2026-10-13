@@ -9,21 +9,8 @@ PlayerPartnerCmdEnd:
 	.align 2, 0
 	thumb_func_end PlayerPartnerCmdEnd
 
-	thumb_func_start SetControllerToPlayerPartner
-SetControllerToPlayerPartner:
-	ldr r1, _081BAAA0
-	ldr r0, _081BAAA4
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r1, _081BAAA8
-	str r1, [r0]
-	bx lr
-	.align 2, 0
-_081BAAA0: .4byte sRuntimeWork6
-_081BAAA4: .4byte gActiveBattler
-_081BAAA8: .4byte PlayerPartnerBufferRunCommand
-	thumb_func_end SetControllerToPlayerPartner
+
+	.section .text.battle_controller_player_partner_after_setcontrollertoplayerpartner, "ax", %progbits
 
 	thumb_func_start PlayerPartnerBufferRunCommand
 PlayerPartnerBufferRunCommand:

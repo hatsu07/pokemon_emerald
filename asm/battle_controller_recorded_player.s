@@ -9,21 +9,8 @@ nullsub_120:
 	.align 2, 0
 	thumb_func_end nullsub_120
 
-	thumb_func_start SetControllerToRecordedPlayer
-SetControllerToRecordedPlayer:
-	ldr r1, _08189688
-	ldr r0, _0818968C
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r1, _08189690
-	str r1, [r0]
-	bx lr
-	.align 2, 0
-_08189688: .4byte sRuntimeWork6
-_0818968C: .4byte gActiveBattler
-_08189690: .4byte RecordedPlayerBufferRunCommand
-	thumb_func_end SetControllerToRecordedPlayer
+
+	.section .text.battle_controller_recorded_player_after_setcontrollertorecordedplayer, "ax", %progbits
 
 	thumb_func_start RecordedPlayerBufferRunCommand
 RecordedPlayerBufferRunCommand:

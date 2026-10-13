@@ -9,21 +9,8 @@ OpponentDummy:
 	.align 2, 0
 	thumb_func_end OpponentDummy
 
-	thumb_func_start SetControllerToOpponent
-SetControllerToOpponent:
-	ldr r1, _0805ED90
-	ldr r0, _0805ED94
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r1, _0805ED98
-	str r1, [r0]
-	bx lr
-	.align 2, 0
-_0805ED90: .4byte sRuntimeWork6
-_0805ED94: .4byte gActiveBattler
-_0805ED98: .4byte OpponentBufferRunCommand
-	thumb_func_end SetControllerToOpponent
+
+	.section .text.battle_controller_opponent_after_setcontrollertoopponent, "ax", %progbits
 
 	thumb_func_start OpponentBufferRunCommand
 OpponentBufferRunCommand:
