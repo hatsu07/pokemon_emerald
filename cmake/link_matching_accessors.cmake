@@ -12,19 +12,47 @@ add_agbcc_module(LINK_SET_SUPPRESS_LINK_ERROR_MESSAGE link_setsuppresslinkerrorm
     SOURCE link DEFINES LINK_SET_SUPPRESS_LINK_ERROR_MESSAGE)
 add_agbcc_module(LINK_GET_WIRELESS_COMM_TYPE link_getwirelesscommtype NO_APPEND
     SOURCE link DEFINES LINK_GET_WIRELESS_COMM_TYPE)
+add_agbcc_module(LINK_SET_LOCAL_LINK_PLAYER_ID link_setlocallinkplayerid NO_APPEND
+    SOURCE link DEFINES LINK_SET_LOCAL_LINK_PLAYER_ID)
+add_agbcc_module(LINK_GET_LINK_PLAYER_TRAINER_ID link_getlinkplayertrainerid NO_APPEND
+    SOURCE link DEFINES LINK_GET_LINK_PLAYER_TRAINER_ID)
+add_agbcc_module(LINK_SET_LINK_DEBUG_VALUES link_setlinkdebugvalues NO_APPEND
+    SOURCE link DEFINES LINK_SET_LINK_DEBUG_VALUES)
+add_agbcc_module(LINK_GET_LINK_PLAYER_COUNT_2 link_getlinkplayercount_2 NO_APPEND
+    SOURCE link DEFINES LINK_GET_LINK_PLAYER_COUNT_2)
+add_agbcc_module(LINK_SET_LINK_ERROR_BUFFER link_setlinkerrorbuffer NO_APPEND
+    SOURCE link DEFINES LINK_SET_LINK_ERROR_BUFFER)
+add_agbcc_module(LINK_GET_SIO_MULTI_SI link_getsiomultisi NO_APPEND
+    SOURCE link DEFINES LINK_GET_SIO_MULTI_SI)
+add_agbcc_module(LINK_IS_LINK_CONNECTION_ESTABLISHED link_islinkconnectionestablished NO_APPEND
+    SOURCE link DEFINES LINK_IS_LINK_CONNECTION_ESTABLISHED)
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/link_setlocallinkplayerid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlocallinkplayerid)\n"
+    "    \"${C_BUILD_DIR}/link_getlinkplayertrainerid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getlinkplayertrainerid)\n"
     "    \"${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getberryblenderkeysendattempts)\n"
+    "    \"${C_BUILD_DIR}/link_setlinkdebugvalues.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlinkdebugvalues)\n"
     "    \"${C_BUILD_DIR}/link_getsavedplayercount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getsavedplayercount)\n"
     "    \"${C_BUILD_DIR}/link_getsavedmultiplayerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getsavedmultiplayerid)\n"
+    "    \"${C_BUILD_DIR}/link_getlinkplayercount_2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getlinkplayercount_2)\n"
     "    \"${C_BUILD_DIR}/link_getdummy2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getdummy2)\n"
+    "    \"${C_BUILD_DIR}/link_setlinkerrorbuffer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlinkerrorbuffer)\n"
+    "    \"${C_BUILD_DIR}/link_getsiomultisi.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getsiomultisi)\n"
+    "    \"${C_BUILD_DIR}/link_islinkconnectionestablished.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_islinkconnectionestablished)\n"
     "    \"${C_BUILD_DIR}/link_setsuppresslinkerrormessage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setsuppresslinkerrormessage)\n"
     "    \"${C_BUILD_DIR}/link_getwirelesscommtype.o\"(.text)\n"
@@ -36,17 +64,31 @@ add_custom_command(
     COMMAND ${LD} -r -T "${LINK_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/link_matching.o"
         "${ASM_BUILD_DIR}/link.o"
+        "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
+        "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
         "${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o"
+        "${C_BUILD_DIR}/link_setlinkdebugvalues.o"
         "${C_BUILD_DIR}/link_getsavedplayercount.o"
         "${C_BUILD_DIR}/link_getsavedmultiplayerid.o"
+        "${C_BUILD_DIR}/link_getlinkplayercount_2.o"
         "${C_BUILD_DIR}/link_getdummy2.o"
+        "${C_BUILD_DIR}/link_setlinkerrorbuffer.o"
+        "${C_BUILD_DIR}/link_getsiomultisi.o"
+        "${C_BUILD_DIR}/link_islinkconnectionestablished.o"
         "${C_BUILD_DIR}/link_setsuppresslinkerrormessage.o"
         "${C_BUILD_DIR}/link_getwirelesscommtype.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
+        "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
+        "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
         "${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o"
+        "${C_BUILD_DIR}/link_setlinkdebugvalues.o"
         "${C_BUILD_DIR}/link_getsavedplayercount.o"
         "${C_BUILD_DIR}/link_getsavedmultiplayerid.o"
+        "${C_BUILD_DIR}/link_getlinkplayercount_2.o"
         "${C_BUILD_DIR}/link_getdummy2.o"
+        "${C_BUILD_DIR}/link_setlinkerrorbuffer.o"
+        "${C_BUILD_DIR}/link_getsiomultisi.o"
+        "${C_BUILD_DIR}/link_islinkconnectionestablished.o"
         "${C_BUILD_DIR}/link_setsuppresslinkerrormessage.o"
         "${C_BUILD_DIR}/link_getwirelesscommtype.o"
         "${LINK_PARTIAL_SCRIPT}"

@@ -9,36 +9,106 @@ add_agbcc_module(OVERWORLD_SET_MAIN_CALLBACK1 overworld_setmaincallback1 NO_APPE
 add_agbcc_module(OVERWORLD_SET_UNUSED_CALLBACK overworld_setunusedcallback NO_APPEND
     SOURCE overworld DEFINES OVERWORLD_SET_UNUSED_CALLBACK)
 
+add_agbcc_module(OVERWORLD_SET_WARP_DESTINATION_TO_DYNAMIC_WARP overworld_setwarpdestinationtodynamicwarp NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_SET_WARP_DESTINATION_TO_DYNAMIC_WARP)
+add_agbcc_module(OVERWORLD_SET_WARP_DESTINATION_TO_LAST_HEAL_LOCATION overworld_setwarpdestinationtolastheallocation NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_SET_WARP_DESTINATION_TO_LAST_HEAL_LOCATION)
+add_agbcc_module(OVERWORLD_SET_WARP_DESTINATION_TO_ESCAPE_WARP overworld_setwarpdestinationtoescapewarp NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_SET_WARP_DESTINATION_TO_ESCAPE_WARP)
+add_agbcc_module(OVERWORLD_SET_WARP_DESTINATION_TO_DIVE_WARP overworld_setwarpdestinationtodivewarp NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_SET_WARP_DESTINATION_TO_DIVE_WARP)
+add_agbcc_module(OVERWORLD_SET_WARP_DESTINATION_TO_CONTINUE_GAME_WARP overworld_setwarpdestinationtocontinuegamewarp NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_SET_WARP_DESTINATION_TO_CONTINUE_GAME_WARP)
+add_agbcc_module(OVERWORLD_GET_CURRENT_MAP_TYPE overworld_getcurrentmaptype NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_GET_CURRENT_MAP_TYPE)
+add_agbcc_module(OVERWORLD_GET_LAST_USED_WARP_MAP_TYPE overworld_getlastusedwarpmaptype NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_GET_LAST_USED_WARP_MAP_TYPE)
+add_agbcc_module(OVERWORLD_SET_FIELD_VBLANK_CALLBACK overworld_setfieldvblankcallback NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_SET_FIELD_VBLANK_CALLBACK)
+add_agbcc_module(OVERWORLD_SET_KEY_INTERCEPT_CALLBACK overworld_setkeyinterceptcallback NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_SET_KEY_INTERCEPT_CALLBACK)
+add_agbcc_module(OVERWORLD_SET_IN_CABLE_CLUB_SEAT overworld_setincableclubseat NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_SET_IN_CABLE_CLUB_SEAT)
+add_agbcc_module(OVERWORLD_SET_LINK_WAITING_FOR_SCRIPT overworld_setlinkwaitingforscript NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_SET_LINK_WAITING_FOR_SCRIPT)
+add_agbcc_module(OVERWORLD_SET_STARTED_CABLE_CLUB_ACTIVITY overworld_setstartedcableclubactivity NO_APPEND
+    SOURCE overworld DEFINES OVERWORLD_SET_STARTED_CABLE_CLUB_ACTIVITY)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtodynamicwarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtolastheallocation)\n"
+    "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtoescapewarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtoescapewarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtodivewarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtodivewarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtocontinuegamewarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtocontinuegamewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setobjecteventloadflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setobjecteventloadflag)\n"
     "    \"${C_BUILD_DIR}/overworld_getobjecteventloadflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getobjecteventloadflag)\n"
+    "    \"${C_BUILD_DIR}/overworld_getcurrentmaptype.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getcurrentmaptype)\n"
+    "    \"${C_BUILD_DIR}/overworld_getlastusedwarpmaptype.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getlastusedwarpmaptype)\n"
     "    \"${C_BUILD_DIR}/overworld_setmaincallback1.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setmaincallback1)\n"
     "    \"${C_BUILD_DIR}/overworld_setunusedcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setunusedcallback)\n"
+    "    \"${C_BUILD_DIR}/overworld_setfieldvblankcallback.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setfieldvblankcallback)\n"
+    "    \"${C_BUILD_DIR}/overworld_setkeyinterceptcallback.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setkeyinterceptcallback)\n"
+    "    \"${C_BUILD_DIR}/overworld_setincableclubseat.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setincableclubseat)\n"
+    "    \"${C_BUILD_DIR}/overworld_setlinkwaitingforscript.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setlinkwaitingforscript)\n"
+    "    \"${C_BUILD_DIR}/overworld_setstartedcableclubactivity.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setstartedcableclubactivity)\n"
     "  }\n"
     "}\n")
-
 add_custom_command(
     OUTPUT "${ASM_BUILD_DIR}/overworld_matching.o"
-    COMMAND "${LD}" -r -T "${OVERWORLD_PARTIAL_SCRIPT}"
+    COMMAND ${LD} -r -T "${OVERWORLD_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/overworld_matching.o"
         "${ASM_BUILD_DIR}/overworld.o"
+        "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
+        "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
+        "${C_BUILD_DIR}/overworld_setwarpdestinationtoescapewarp.o"
+        "${C_BUILD_DIR}/overworld_setwarpdestinationtodivewarp.o"
+        "${C_BUILD_DIR}/overworld_setwarpdestinationtocontinuegamewarp.o"
         "${C_BUILD_DIR}/overworld_setobjecteventloadflag.o"
         "${C_BUILD_DIR}/overworld_getobjecteventloadflag.o"
+        "${C_BUILD_DIR}/overworld_getcurrentmaptype.o"
+        "${C_BUILD_DIR}/overworld_getlastusedwarpmaptype.o"
         "${C_BUILD_DIR}/overworld_setmaincallback1.o"
         "${C_BUILD_DIR}/overworld_setunusedcallback.o"
+        "${C_BUILD_DIR}/overworld_setfieldvblankcallback.o"
+        "${C_BUILD_DIR}/overworld_setkeyinterceptcallback.o"
+        "${C_BUILD_DIR}/overworld_setincableclubseat.o"
+        "${C_BUILD_DIR}/overworld_setlinkwaitingforscript.o"
+        "${C_BUILD_DIR}/overworld_setstartedcableclubactivity.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
+        "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
+        "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
+        "${C_BUILD_DIR}/overworld_setwarpdestinationtoescapewarp.o"
+        "${C_BUILD_DIR}/overworld_setwarpdestinationtodivewarp.o"
+        "${C_BUILD_DIR}/overworld_setwarpdestinationtocontinuegamewarp.o"
         "${C_BUILD_DIR}/overworld_setobjecteventloadflag.o"
         "${C_BUILD_DIR}/overworld_getobjecteventloadflag.o"
+        "${C_BUILD_DIR}/overworld_getcurrentmaptype.o"
+        "${C_BUILD_DIR}/overworld_getlastusedwarpmaptype.o"
         "${C_BUILD_DIR}/overworld_setmaincallback1.o"
         "${C_BUILD_DIR}/overworld_setunusedcallback.o"
+        "${C_BUILD_DIR}/overworld_setfieldvblankcallback.o"
+        "${C_BUILD_DIR}/overworld_setkeyinterceptcallback.o"
+        "${C_BUILD_DIR}/overworld_setincableclubseat.o"
+        "${C_BUILD_DIR}/overworld_setlinkwaitingforscript.o"
+        "${C_BUILD_DIR}/overworld_setstartedcableclubactivity.o"
         "${OVERWORLD_PARTIAL_SCRIPT}"
     VERBATIM)
-# Parent CMakeLists.txt registers this composite in ALL_OBJECTS.

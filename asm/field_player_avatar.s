@@ -2662,35 +2662,11 @@ _0808B698: .4byte gPlayerAvatar
 _0808B69C: .4byte gObjectEvents
 	thumb_func_end StopPlayerAvatar
 
-	thumb_func_start GetPlayerAvatarGraphicsIdByStateIdAndGender
-GetPlayerAvatarGraphicsIdByStateIdAndGender:
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r2, _0808B6B4
-	lsrs r0, r0, #0x17
-	adds r1, r1, r0
-	adds r1, r1, r2
-	ldrb r0, [r1]
-	bx lr
-	.align 2, 0
-_0808B6B4: .4byte gPlayerAvatarGraphicsIdsByStateAndGender
-	thumb_func_end GetPlayerAvatarGraphicsIdByStateIdAndGender
 
-	thumb_func_start GetRivalAvatarGraphicsIdByStateIdAndGender
-GetRivalAvatarGraphicsIdByStateIdAndGender:
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r2, _0808B6CC
-	lsrs r0, r0, #0x17
-	adds r1, r1, r0
-	adds r1, r1, r2
-	ldrb r0, [r1]
-	bx lr
-	.align 2, 0
-_0808B6CC: .4byte gPlayerAvatarGraphicsIdsByStateAndSaveGender
-	thumb_func_end GetRivalAvatarGraphicsIdByStateIdAndGender
+	.section .text.field_player_avatar_after_getplayeravatargraphicsidbystateidandgender, "ax", %progbits
+
+
+	.section .text.field_player_avatar_after_getrivalavatargraphicsidbystateidandgender, "ax", %progbits
 
 
 	.section .text.field_player_avatar_after_getfrlgavatargraphicsidbygender, "ax", %progbits
@@ -2925,20 +2901,8 @@ ClearPlayerAvatarInfo:
 _0808B874: .4byte gPlayerAvatar
 	thumb_func_end ClearPlayerAvatarInfo
 
-	thumb_func_start SetPlayerAvatarStateMask
-SetPlayerAvatarStateMask:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r3, _0808B88C
-	ldrb r2, [r3]
-	movs r1, #0xe0
-	ands r1, r2
-	orrs r0, r1
-	strb r0, [r3]
-	bx lr
-	.align 2, 0
-_0808B88C: .4byte gPlayerAvatar
-	thumb_func_end SetPlayerAvatarStateMask
+
+	.section .text.field_player_avatar_after_setplayeravatarstatemask, "ax", %progbits
 
 	thumb_func_start GetPlayerAvatarStateTransitionByGraphicsId
 GetPlayerAvatarStateTransitionByGraphicsId:
@@ -5320,18 +5284,8 @@ StartPlayerSpinEntranceTask:
 _0808CB20: .4byte Task_DoPlayerSpinEntrance
 	thumb_func_end StartPlayerSpinEntranceTask
 
-	thumb_func_start IsPlayerSpinEntranceTaskActive
-IsPlayerSpinEntranceTaskActive:
-	push {lr}
-	ldr r0, _0808CB34
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808CB34: .4byte Task_DoPlayerSpinEntrance
-	thumb_func_end IsPlayerSpinEntranceTaskActive
+
+	.section .text.field_player_avatar_after_isplayerspinentrancetaskactive, "ax", %progbits
 
 	thumb_func_start StartPlayerSpinExitTask
 StartPlayerSpinExitTask:
@@ -5350,18 +5304,8 @@ StartPlayerSpinExitTask:
 _0808CB54: .4byte Task_DoPlayerSpinExit
 	thumb_func_end StartPlayerSpinExitTask
 
-	thumb_func_start IsPlayerSpinExitTaskActive
-IsPlayerSpinExitTaskActive:
-	push {lr}
-	ldr r0, _0808CB68
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808CB68: .4byte Task_DoPlayerSpinExit
-	thumb_func_end IsPlayerSpinExitTaskActive
+
+	.section .text.field_player_avatar_after_isplayerspinexittaskactive, "ax", %progbits
 
 	thumb_func_start Task_DoPlayerSpinEntrance
 Task_DoPlayerSpinEntrance:

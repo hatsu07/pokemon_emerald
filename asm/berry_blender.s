@@ -6649,16 +6649,8 @@ DrawBlenderCenter:
 _08082730: .4byte sBerryBlender
 	thumb_func_end DrawBlenderCenter
 
-	thumb_func_start GetBlenderArrowPosition
-GetBlenderArrowPosition:
-	ldr r0, _08082740
-	ldr r0, [r0]
-	adds r0, #0x4a
-	ldrh r0, [r0]
-	bx lr
-	.align 2, 0
-_08082740: .4byte sBerryBlender
-	thumb_func_end GetBlenderArrowPosition
+
+	.section .text.berry_blender_after_getblenderarrowposition, "ax", %progbits
 
 	thumb_func_start UpdateBlenderCenter
 UpdateBlenderCenter:

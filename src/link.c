@@ -1,6 +1,10 @@
 /* Matching C getters and accessors at their original ASM offsets. */
 /* Runtime labels keep the original JP linker addresses. */
-#if defined(LINK_GET_BERRY_KEY_SEND_ATTEMPTS) || defined(LINK_GET_SAVED_PLAYER_COUNT) || defined(LINK_GET_SAVED_MULTIPLAYER_ID) || defined(LINK_GET_DUMMY2) || defined(LINK_SET_SUPPRESS_LINK_ERROR_MESSAGE) || defined(LINK_GET_WIRELESS_COMM_TYPE)
+#if defined(LINK_GET_BERRY_KEY_SEND_ATTEMPTS) || defined(LINK_GET_SAVED_PLAYER_COUNT) || defined(LINK_GET_SAVED_MULTIPLAYER_ID) || defined(LINK_GET_DUMMY2) || defined(LINK_SET_SUPPRESS_LINK_ERROR_MESSAGE) || defined(LINK_GET_WIRELESS_COMM_TYPE) || defined(LINK_SET_LOCAL_LINK_PLAYER_ID) || defined(LINK_GET_LINK_PLAYER_TRAINER_ID) || defined(LINK_SET_LINK_DEBUG_VALUES) || defined(LINK_GET_LINK_PLAYER_COUNT_2) || defined(LINK_SET_LINK_ERROR_BUFFER) || defined(LINK_GET_SIO_MULTI_SI) || defined(LINK_IS_LINK_CONNECTION_ESTABLISHED)
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 #if defined(LINK_GET_BERRY_KEY_SEND_ATTEMPTS)
@@ -21,5 +25,29 @@ void SetSuppressLinkErrorMessage(u8 value) { sLinkWork32 = value; }
 #elif defined(LINK_GET_WIRELESS_COMM_TYPE)
 extern u8 gWirelessCommType;
 u8 GetWirelessCommType(void) { return gWirelessCommType; }
+#elif defined(LINK_SET_LOCAL_LINK_PLAYER_ID)
+extern u16 gLocalLinkPlayer[];
+void SetLocalLinkPlayerId(u8 x) { gLocalLinkPlayer[12] = (u16)x; }
+#elif defined(LINK_GET_LINK_PLAYER_TRAINER_ID)
+typedef struct {u32 pad; u32 trainerId; u8 rest[20];} LinkPlayer;
+extern LinkPlayer gLinkPlayers[];
+u32 GetLinkPlayerTrainerId(u8 idx) { return gLinkPlayers[idx].trainerId; }
+#elif defined(LINK_SET_LINK_DEBUG_VALUES)
+extern u32 sLinkWork16;
+extern u32 sLinkWork19;
+void SetLinkDebugValues(u32 a, u32 b) { sLinkWork16=a; sLinkWork19=b; }
+#elif defined(LINK_GET_LINK_PLAYER_COUNT_2)
+extern u32 sLinkWork26;
+u8 GetLinkPlayerCount_2(void) { return (sLinkWork26 & 28) >> 2; }
+#elif defined(LINK_SET_LINK_ERROR_BUFFER)
+typedef struct {u32 value; u8 b4,b5,b6;} ErrorData;
+extern ErrorData sLinkErrorBuffer;
+void SetLinkErrorBuffer(u32 a, u8 b, u8 c, u8 d) { sLinkErrorBuffer.value = a; sLinkErrorBuffer.b5 = b; sLinkErrorBuffer.b4 = c; sLinkErrorBuffer.b6 = d; }
+#elif defined(LINK_GET_SIO_MULTI_SI)
+#define REG_SIOCNT (*(volatile u16 *)0x4000128)
+u8 GetSioMultiSI(void) { return (REG_SIOCNT >> 2) & 1; }
+#elif defined(LINK_IS_LINK_CONNECTION_ESTABLISHED)
+extern u32 sLinkWork26;
+u8 IsLinkConnectionEstablished(void) { return (sLinkWork26 >> 6) & 1; }
 #endif
 #endif

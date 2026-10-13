@@ -5,28 +5,32 @@ add_agbcc_module(MENU_GET_START_MENU_WINDOW_ID menu_getstartmenuwindowid NO_APPE
 add_agbcc_module(MENU_GET_MAP_NAME_POPUP_WINDOW_ID menu_getmapnamepopupwindowid NO_APPEND
     SOURCE menu DEFINES MENU_GET_MAP_NAME_POPUP_WINDOW_ID)
 
+add_agbcc_module(MENU_SET_STANDARD_WINDOW_BORDER_STYLE menu_setstandardwindowborderstyle NO_APPEND
+    SOURCE menu DEFINES MENU_SET_STANDARD_WINDOW_BORDER_STYLE)
 set(MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/menu_matching_partial.ld")
 file(WRITE "${MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/menu_setstandardwindowborderstyle.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_setstandardwindowborderstyle)\n"
     "    \"${C_BUILD_DIR}/menu_getstartmenuwindowid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_getstartmenuwindowid)\n"
     "    \"${C_BUILD_DIR}/menu_getmapnamepopupwindowid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_getmapnamepopupwindowid)\n"
     "  }\n"
     "}\n")
-
 add_custom_command(
     OUTPUT "${ASM_BUILD_DIR}/menu_matching.o"
-    COMMAND "${LD}" -r -T "${MENU_PARTIAL_SCRIPT}"
+    COMMAND ${LD} -r -T "${MENU_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/menu_matching.o"
         "${ASM_BUILD_DIR}/menu.o"
+        "${C_BUILD_DIR}/menu_setstandardwindowborderstyle.o"
         "${C_BUILD_DIR}/menu_getstartmenuwindowid.o"
         "${C_BUILD_DIR}/menu_getmapnamepopupwindowid.o"
     DEPENDS "${ASM_BUILD_DIR}/menu.o"
+        "${C_BUILD_DIR}/menu_setstandardwindowborderstyle.o"
         "${C_BUILD_DIR}/menu_getstartmenuwindowid.o"
         "${C_BUILD_DIR}/menu_getmapnamepopupwindowid.o"
         "${MENU_PARTIAL_SCRIPT}"
     VERBATIM)
-# Parent CMakeLists.txt selects this composite through ALL_OBJECTS.

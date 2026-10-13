@@ -1051,20 +1051,8 @@ WindowFunc_ClearDialogWindowAndFrame:
 	bx r0
 	thumb_func_end WindowFunc_ClearDialogWindowAndFrame
 
-	thumb_func_start SetStandardWindowBorderStyle
-SetStandardWindowBorderStyle:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r2, #0x85
-	lsls r2, r2, #2
-	movs r3, #0xe
-	bl DrawStdFrameWithCustomTileAndPalette
-	pop {r0}
-	bx r0
-	thumb_func_end SetStandardWindowBorderStyle
+
+	.section .text.menu_after_setstandardwindowborderstyle, "ax", %progbits
 
 	thumb_func_start LoadMessageBoxAndFrameGfx
 LoadMessageBoxAndFrameGfx:

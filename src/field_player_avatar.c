@@ -1,6 +1,10 @@
 /* Matching C getters and accessors at their original ASM offsets. */
 /* Runtime labels keep the original JP linker addresses. */
-#if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS) || defined(AVATAR_GET_PLAYER_AVATAR_OBJECT_ID) || defined(AVATAR_GET_FRLG_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_GET_RS_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION)
+#if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS) || defined(AVATAR_GET_PLAYER_AVATAR_OBJECT_ID) || defined(AVATAR_GET_FRLG_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_GET_RS_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(AVATAR_GET_PLAYER_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_GET_RIVAL_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_SET_PLAYER_AVATAR_STATE_MASK) || defined(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE) || defined(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE)
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 #if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS)
@@ -18,5 +22,22 @@ u8 GetRSAvatarGraphicsIdByGender(u8 index) { return gRSPlayerAvatarGraphicsIdsBy
 #elif defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION)
 extern u8 sSpinStartFacingDir;
 void SetPlayerSpinEntranceFacingDirection(u8 value) { sSpinStartFacingDir = value; }
+#elif defined(AVATAR_GET_PLAYER_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER)
+extern u8 gPlayerAvatarGraphicsIdsByStateAndGender[];
+u8 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, u8 gender) { return gPlayerAvatarGraphicsIdsByStateAndGender[(u8)gender + ((u8)state << 1)]; }
+#elif defined(AVATAR_GET_RIVAL_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER)
+extern u8 gPlayerAvatarGraphicsIdsByStateAndSaveGender[];
+u8 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, u8 gender) { return gPlayerAvatarGraphicsIdsByStateAndSaveGender[(u8)gender + ((u8)state << 1)]; }
+#elif defined(AVATAR_SET_PLAYER_AVATAR_STATE_MASK)
+extern u8 gPlayerAvatar[];
+void SetPlayerAvatarStateMask(u8 x) { gPlayerAvatar[0] = (gPlayerAvatar[0] & 0xe0) | (u8)x; }
+#elif defined(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE)
+extern u8 FuncIsActiveTask(void (*)(u8));
+extern void Task_DoPlayerSpinEntrance(u8);
+u8 IsPlayerSpinEntranceTaskActive(void) { return (u8)FuncIsActiveTask(Task_DoPlayerSpinEntrance); }
+#elif defined(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE)
+extern u8 FuncIsActiveTask(void (*)(u8));
+extern void Task_DoPlayerSpinExit(u8);
+u8 IsPlayerSpinExitTaskActive(void) { return (u8)FuncIsActiveTask(Task_DoPlayerSpinExit); }
 #endif
 #endif

@@ -1,4 +1,4 @@
-#if !defined(PSS_GET_CURRENT_BOX_OPTION) && !defined(PSS_GET_SAVED_CURSOR_POS) && !defined(PSS_GET_BOX_CURSOR_POSITION) && !defined(PSS_GET_CURSOR_POSITION) && !defined(PSS_GET_MOVING_MON_ORIGINAL_BOX_ID)
+#if !defined(PSS_GET_CURRENT_BOX_OPTION) && !defined(PSS_GET_SAVED_CURSOR_POS) && !defined(PSS_GET_BOX_CURSOR_POSITION) && !defined(PSS_GET_CURSOR_POSITION) && !defined(PSS_GET_MOVING_MON_ORIGINAL_BOX_ID) && !defined(PSS_IS_INIT_BOX_ACTIVE) && !defined(PSS_GET_BOX_TITLE_BASE_X)
 #include "core/global.h"
 #include "pokemon/pokemon_compat.h"
 #include "graphics/palette_fade_byte7.h"
@@ -3213,4 +3213,17 @@ u8 GetCursorPosition(void) { return sCursorPosition; }
 typedef unsigned char u8;
 extern u8 sMovingMonOrigBoxId;
 u8 GetMovingMonOriginalBoxId(void) { return sMovingMonOrigBoxId; }
+#elif defined(PSS_IS_INIT_BOX_ACTIVE)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+extern u8 FuncIsActiveTask(void (*)(u8));
+extern void Task_InitBox(u8);
+u8 IsInitBoxActive(void) { return (u8)FuncIsActiveTask(Task_InitBox); }
+#elif defined(PSS_GET_BOX_TITLE_BASE_X)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+s16 GetBoxTitleBaseX(u16 x) { return (s16)(176 - ((u16)x << 2)); }
 #endif /* Pokemon Storage matching getter selectors */

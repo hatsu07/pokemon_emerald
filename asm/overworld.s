@@ -861,20 +861,8 @@ SetDynamicWarpWithCoords:
 _08084618: .4byte gSaveBlock1Ptr
 	thumb_func_end SetDynamicWarpWithCoords
 
-	thumb_func_start SetWarpDestinationToDynamicWarp
-SetWarpDestinationToDynamicWarp:
-	ldr r2, _0808462C
-	ldr r0, _08084630
-	ldr r0, [r0]
-	ldr r1, [r0, #0x18]
-	ldr r0, [r0, #0x14]
-	str r0, [r2]
-	str r1, [r2, #4]
-	bx lr
-	.align 2, 0
-_0808462C: .4byte sWarpDestination
-_08084630: .4byte gSaveBlock1Ptr
-	thumb_func_end SetWarpDestinationToDynamicWarp
+
+	.section .text.overworld_after_setwarpdestinationtodynamicwarp, "ax", %progbits
 
 	thumb_func_start SetWarpDestinationToHealLocation
 SetWarpDestinationToHealLocation:
@@ -907,20 +895,8 @@ _08084662:
 	.align 2, 0
 	thumb_func_end SetWarpDestinationToHealLocation
 
-	thumb_func_start SetWarpDestinationToLastHealLocation
-SetWarpDestinationToLastHealLocation:
-	ldr r2, _0808467C
-	ldr r0, _08084680
-	ldr r0, [r0]
-	ldr r1, [r0, #0x20]
-	ldr r0, [r0, #0x1c]
-	str r0, [r2]
-	str r1, [r2, #4]
-	bx lr
-	.align 2, 0
-_0808467C: .4byte sWarpDestination
-_08084680: .4byte gSaveBlock1Ptr
-	thumb_func_end SetWarpDestinationToLastHealLocation
+
+	.section .text.overworld_after_setwarpdestinationtolastheallocation, "ax", %progbits
 
 	thumb_func_start SetLastHealLocationWarp
 SetLastHealLocationWarp:
@@ -1051,20 +1027,8 @@ SetEscapeWarp:
 _08084778: .4byte gSaveBlock1Ptr
 	thumb_func_end SetEscapeWarp
 
-	thumb_func_start SetWarpDestinationToEscapeWarp
-SetWarpDestinationToEscapeWarp:
-	ldr r2, _0808478C
-	ldr r0, _08084790
-	ldr r0, [r0]
-	ldr r1, [r0, #0x28]
-	ldr r0, [r0, #0x24]
-	str r0, [r2]
-	str r1, [r2, #4]
-	bx lr
-	.align 2, 0
-_0808478C: .4byte sWarpDestination
-_08084790: .4byte gSaveBlock1Ptr
-	thumb_func_end SetWarpDestinationToEscapeWarp
+
+	.section .text.overworld_after_setwarpdestinationtoescapewarp, "ax", %progbits
 
 	thumb_func_start SetFixedDiveWarp
 SetFixedDiveWarp:
@@ -1099,19 +1063,8 @@ SetFixedDiveWarp:
 _080847CC: .4byte sFixedDiveWarp
 	thumb_func_end SetFixedDiveWarp
 
-	thumb_func_start SetWarpDestinationToDiveWarp
-SetWarpDestinationToDiveWarp:
-	ldr r2, _080847E0
-	ldr r0, _080847E4
-	ldr r1, [r0, #4]
-	ldr r0, [r0]
-	str r0, [r2]
-	str r1, [r2, #4]
-	bx lr
-	.align 2, 0
-_080847E0: .4byte sWarpDestination
-_080847E4: .4byte sFixedDiveWarp
-	thumb_func_end SetWarpDestinationToDiveWarp
+
+	.section .text.overworld_after_setwarpdestinationtodivewarp, "ax", %progbits
 
 	thumb_func_start SetFixedHoleWarp
 SetFixedHoleWarp:
@@ -1191,20 +1144,8 @@ _08084872:
 	.align 2, 0
 	thumb_func_end SetWarpDestinationToFixedHoleWarp
 
-	thumb_func_start SetWarpDestinationToContinueGameWarp
-SetWarpDestinationToContinueGameWarp:
-	ldr r2, _0808488C
-	ldr r0, _08084890
-	ldr r0, [r0]
-	ldr r1, [r0, #0x10]
-	ldr r0, [r0, #0xc]
-	str r0, [r2]
-	str r1, [r2, #4]
-	bx lr
-	.align 2, 0
-_0808488C: .4byte sWarpDestination
-_08084890: .4byte gSaveBlock1Ptr
-	thumb_func_end SetWarpDestinationToContinueGameWarp
+
+	.section .text.overworld_after_setwarpdestinationtocontinuegamewarp, "ax", %progbits
 
 	thumb_func_start SetContinueGameWarp
 SetContinueGameWarp:
@@ -2858,33 +2799,11 @@ GetMapTypeByWarpData:
 	bx r1
 	thumb_func_end GetMapTypeByWarpData
 
-	thumb_func_start GetCurrentMapType
-GetCurrentMapType:
-	push {lr}
-	ldr r0, _08085520
-	ldr r0, [r0]
-	adds r0, #4
-	bl GetMapTypeByWarpData
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08085520: .4byte gSaveBlock1Ptr
-	thumb_func_end GetCurrentMapType
 
-	thumb_func_start GetLastUsedWarpMapType
-GetLastUsedWarpMapType:
-	push {lr}
-	ldr r0, _08085534
-	bl GetMapTypeByWarpData
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08085534: .4byte gLastUsedWarp
-	thumb_func_end GetLastUsedWarpMapType
+	.section .text.overworld_after_getcurrentmaptype, "ax", %progbits
+
+
+	.section .text.overworld_after_getlastusedwarpmaptype, "ax", %progbits
 
 	thumb_func_start IsMapTypeOutdoors
 IsMapTypeOutdoors:
@@ -3829,16 +3748,8 @@ _08085CDC: .4byte REG_IE
 _08085CE0: .4byte 0x0000FFFD
 	thumb_func_end FieldClearVBlankHBlankCallbacks
 
-	thumb_func_start SetFieldVBlankCallback
-SetFieldVBlankCallback:
-	push {lr}
-	ldr r0, _08085CF0
-	bl SetVBlankCallback
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08085CF0: .4byte VBlankCB_Field
-	thumb_func_end SetFieldVBlankCallback
+
+	.section .text.overworld_after_setfieldvblankcallback, "ax", %progbits
 
 	thumb_func_start VBlankCB_Field
 VBlankCB_Field:
@@ -4877,18 +4788,8 @@ ClearAllPlayerKeys:
 _080865B0: .4byte sSpriteWork7
 	thumb_func_end ClearAllPlayerKeys
 
-	thumb_func_start SetKeyInterceptCallback
-SetKeyInterceptCallback:
-	ldr r2, _080865C0
-	movs r1, #0
-	strb r1, [r2]
-	ldr r1, _080865C4
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_080865C0: .4byte sOverworldWork5
-_080865C4: .4byte sOverworldWork3
-	thumb_func_end SetKeyInterceptCallback
+
+	.section .text.overworld_after_setkeyinterceptcallback, "ax", %progbits
 
 	thumb_func_start CheckRfuKeepAliveTimer
 CheckRfuKeepAliveTimer:
@@ -5736,29 +5637,11 @@ IsAnyPlayerExitingCableClub:
 	bx r1
 	thumb_func_end IsAnyPlayerExitingCableClub
 
-	thumb_func_start SetInCableClubSeat
-SetInCableClubSeat:
-	push {lr}
-	ldr r0, _08086BFC
-	bl SetKeyInterceptCallback
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08086BFC: .4byte KeyInterCB_SetReady
-	thumb_func_end SetInCableClubSeat
 
-	thumb_func_start SetLinkWaitingForScript
-SetLinkWaitingForScript:
-	push {lr}
-	ldr r0, _08086C10
-	bl SetKeyInterceptCallback
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08086C10: .4byte KeyInterCB_DeferToEventScript
-	thumb_func_end SetLinkWaitingForScript
+	.section .text.overworld_after_setincableclubseat, "ax", %progbits
+
+
+	.section .text.overworld_after_setlinkwaitingforscript, "ax", %progbits
 
 	thumb_func_start QueueExitLinkRoomKey
 QueueExitLinkRoomKey:
@@ -5772,17 +5655,8 @@ QueueExitLinkRoomKey:
 _08086C24: .4byte KeyInterCB_SendExitRoomKey
 	thumb_func_end QueueExitLinkRoomKey
 
-	thumb_func_start SetStartedCableClubActivity
-SetStartedCableClubActivity:
-	push {lr}
-	ldr r0, _08086C38
-	bl SetKeyInterceptCallback
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08086C38: .4byte KeyInterCB_SendNothing
-	thumb_func_end SetStartedCableClubActivity
+
+	.section .text.overworld_after_setstartedcableclubactivity, "ax", %progbits
 
 	thumb_func_start LoadTradeRoomPlayer
 LoadTradeRoomPlayer:

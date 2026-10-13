@@ -1,6 +1,10 @@
 /* Overworld flags and callbacks: four byte-exact matching C functions. */
 /* RAM targets are existing linker symbols; do not create new storage. */
-#if defined(OVERWORLD_SET_OBJECT_EVENT_LOAD_FLAG) || defined(OVERWORLD_GET_OBJECT_EVENT_LOAD_FLAG) || defined(OVERWORLD_SET_MAIN_CALLBACK1) || defined(OVERWORLD_SET_UNUSED_CALLBACK)
+#if defined(OVERWORLD_SET_OBJECT_EVENT_LOAD_FLAG) || defined(OVERWORLD_GET_OBJECT_EVENT_LOAD_FLAG) || defined(OVERWORLD_SET_MAIN_CALLBACK1) || defined(OVERWORLD_SET_UNUSED_CALLBACK) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_DYNAMIC_WARP) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_LAST_HEAL_LOCATION) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_ESCAPE_WARP) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_DIVE_WARP) || defined(OVERWORLD_SET_WARP_DESTINATION_TO_CONTINUE_GAME_WARP) || defined(OVERWORLD_GET_CURRENT_MAP_TYPE) || defined(OVERWORLD_GET_LAST_USED_WARP_MAP_TYPE) || defined(OVERWORLD_SET_FIELD_VBLANK_CALLBACK) || defined(OVERWORLD_SET_KEY_INTERCEPT_CALLBACK) || defined(OVERWORLD_SET_IN_CABLE_CLUB_SEAT) || defined(OVERWORLD_SET_LINK_WAITING_FOR_SCRIPT) || defined(OVERWORLD_SET_STARTED_CABLE_CLUB_ACTIVITY)
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef signed int s32;
 typedef unsigned char u8; typedef unsigned int u32;
 
 #if defined(OVERWORLD_SET_OBJECT_EVENT_LOAD_FLAG)
@@ -15,5 +19,53 @@ void SetMainCallback1(u32 value) { gMain = value; }
 #elif defined(OVERWORLD_SET_UNUSED_CALLBACK)
 extern u32 sOverworldWork1;
 void SetUnusedCallback(u32 value) { sOverworldWork1 = value; }
+#elif defined(OVERWORLD_SET_WARP_DESTINATION_TO_DYNAMIC_WARP)
+extern u32 sWarpDestination[];
+extern u8 *gSaveBlock1Ptr;
+void SetWarpDestinationToDynamicWarp(void) { *(unsigned long long *)sWarpDestination = *(unsigned long long *)(gSaveBlock1Ptr + 20); }
+#elif defined(OVERWORLD_SET_WARP_DESTINATION_TO_LAST_HEAL_LOCATION)
+extern u32 sWarpDestination[];
+extern u8 *gSaveBlock1Ptr;
+void SetWarpDestinationToLastHealLocation(void) { *(unsigned long long *)sWarpDestination = *(unsigned long long *)(gSaveBlock1Ptr + 28); }
+#elif defined(OVERWORLD_SET_WARP_DESTINATION_TO_ESCAPE_WARP)
+extern u32 sWarpDestination[];
+extern u8 *gSaveBlock1Ptr;
+void SetWarpDestinationToEscapeWarp(void) { *(unsigned long long *)sWarpDestination = *(unsigned long long *)(gSaveBlock1Ptr + 36); }
+#elif defined(OVERWORLD_SET_WARP_DESTINATION_TO_DIVE_WARP)
+extern u32 sWarpDestination[];
+extern u8 sFixedDiveWarp[];
+void SetWarpDestinationToDiveWarp(void) { *(unsigned long long *)sWarpDestination = *(unsigned long long *)(sFixedDiveWarp + 0); }
+#elif defined(OVERWORLD_SET_WARP_DESTINATION_TO_CONTINUE_GAME_WARP)
+extern u32 sWarpDestination[];
+extern u8 *gSaveBlock1Ptr;
+void SetWarpDestinationToContinueGameWarp(void) { *(unsigned long long *)sWarpDestination = *(unsigned long long *)(gSaveBlock1Ptr + 12); }
+#elif defined(OVERWORLD_GET_CURRENT_MAP_TYPE)
+extern u8 *gSaveBlock1Ptr;
+extern u8 GetMapTypeByWarpData(const void *);
+u8 GetCurrentMapType(void) { return GetMapTypeByWarpData(gSaveBlock1Ptr + 4); }
+#elif defined(OVERWORLD_GET_LAST_USED_WARP_MAP_TYPE)
+extern u8 gLastUsedWarp[];
+extern u8 GetMapTypeByWarpData(const void *);
+u8 GetLastUsedWarpMapType(void) { return GetMapTypeByWarpData(&gLastUsedWarp[0]); }
+#elif defined(OVERWORLD_SET_FIELD_VBLANK_CALLBACK)
+extern void SetVBlankCallback(void (*)(void));
+extern void VBlankCB_Field(void);
+void SetFieldVBlankCallback(void) { SetVBlankCallback(VBlankCB_Field); }
+#elif defined(OVERWORLD_SET_KEY_INTERCEPT_CALLBACK)
+extern u8 sOverworldWork5;
+extern u32 sOverworldWork3;
+void SetKeyInterceptCallback(u32 cb) { sOverworldWork5=0; sOverworldWork3=(u32)cb; }
+#elif defined(OVERWORLD_SET_IN_CABLE_CLUB_SEAT)
+extern void SetKeyInterceptCallback(void (*)(void));
+extern void KeyInterCB_SetReady(void);
+u8 SetInCableClubSeat(void) { SetKeyInterceptCallback(KeyInterCB_SetReady); return 0; }
+#elif defined(OVERWORLD_SET_LINK_WAITING_FOR_SCRIPT)
+extern void SetKeyInterceptCallback(void (*)(void));
+extern void KeyInterCB_DeferToEventScript(void);
+u8 SetLinkWaitingForScript(void) { SetKeyInterceptCallback(KeyInterCB_DeferToEventScript); return 0; }
+#elif defined(OVERWORLD_SET_STARTED_CABLE_CLUB_ACTIVITY)
+extern void SetKeyInterceptCallback(void (*)(void));
+extern void KeyInterCB_SendNothing(void);
+u8 SetStartedCableClubActivity(void) { SetKeyInterceptCallback(KeyInterCB_SendNothing); return 0; }
 #endif
 #endif

@@ -280,16 +280,8 @@ _080091BC: .4byte Task_PrintTestData
 _080091C0: .4byte CB2_LinkTest
 	thumb_func_end LinkTestScreen
 
-	thumb_func_start SetLocalLinkPlayerId
-SetLocalLinkPlayerId:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _080091D0
-	strh r0, [r1, #0x18]
-	bx lr
-	.align 2, 0
-_080091D0: .4byte gLocalLinkPlayer
-	thumb_func_end SetLocalLinkPlayerId
+
+	.section .text.link_after_setlocallinkplayerid, "ax", %progbits
 
 	thumb_func_start InitLocalLinkPlayer
 InitLocalLinkPlayer:
@@ -1946,21 +1938,8 @@ _08009E5C:
 _08009E64: .4byte sLinkWork6
 	thumb_func_end IsLinkPlayerDataExchangeComplete
 
-	thumb_func_start GetLinkPlayerTrainerId
-GetLinkPlayerTrainerId:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _08009E7C
-	lsls r1, r0, #3
-	subs r1, r1, r0
-	lsls r1, r1, #2
-	adds r2, #4
-	adds r1, r1, r2
-	ldr r0, [r1]
-	bx lr
-	.align 2, 0
-_08009E7C: .4byte gLinkPlayers
-	thumb_func_end GetLinkPlayerTrainerId
+
+	.section .text.link_after_getlinkplayertrainerid, "ax", %progbits
 
 	thumb_func_start ResetLinkPlayers
 ResetLinkPlayers:
@@ -2904,17 +2883,8 @@ _0800A550: .4byte sLinkWork19
 _0800A554: .4byte sLinkWork41
 	thumb_func_end Task_PrintTestData
 
-	thumb_func_start SetLinkDebugValues
-SetLinkDebugValues:
-	ldr r2, _0800A564
-	str r0, [r2]
-	ldr r0, _0800A568
-	str r1, [r0]
-	bx lr
-	.align 2, 0
-_0800A564: .4byte sLinkWork16
-_0800A568: .4byte sLinkWork19
-	thumb_func_end SetLinkDebugValues
+
+	.section .text.link_after_setlinkdebugvalues, "ax", %progbits
 
 	thumb_func_start GetSavedLinkPlayerCountAsBitFlags
 GetSavedLinkPlayerCountAsBitFlags:
@@ -3190,17 +3160,8 @@ _0800A768: .4byte sLinkWork34
 _0800A76C: .4byte sLinkWork36
 	thumb_func_end ResetLinkPlayerCount
 
-	thumb_func_start GetLinkPlayerCount_2
-GetLinkPlayerCount_2:
-	ldr r0, _0800A77C
-	ldr r0, [r0]
-	movs r1, #0x1c
-	ands r0, r1
-	lsrs r0, r0, #2
-	bx lr
-	.align 2, 0
-_0800A77C: .4byte sLinkWork26
-	thumb_func_end GetLinkPlayerCount_2
+
+	.section .text.link_after_getlinkplayercount_2, "ax", %progbits
 
 	thumb_func_start IsLinkMaster
 IsLinkMaster:
@@ -3526,20 +3487,8 @@ _0800A9EC: .4byte CB2_LinkError
 _0800A9F0: .4byte sLinkWork18
 	thumb_func_end CheckErrorStatus
 
-	thumb_func_start SetLinkErrorBuffer
-SetLinkErrorBuffer:
-	push {r4, lr}
-	ldr r4, _0800AA08
-	str r0, [r4]
-	strb r1, [r4, #5]
-	strb r2, [r4, #4]
-	strb r3, [r4, #6]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800AA08: .4byte sLinkErrorBuffer
-	thumb_func_end SetLinkErrorBuffer
+
+	.section .text.link_after_setlinkerrorbuffer, "ax", %progbits
 
 	thumb_func_start CB2_LinkError
 CB2_LinkError:
@@ -3948,17 +3897,8 @@ _0800ADB8:
 _0800ADC0: .4byte gMain
 	thumb_func_end CB2_PrintErrorMessage
 
-	thumb_func_start GetSioMultiSI
-GetSioMultiSI:
-	ldr r0, _0800ADD0
-	ldrh r0, [r0]
-	lsrs r0, r0, #2
-	movs r1, #1
-	ands r0, r1
-	bx lr
-	.align 2, 0
-_0800ADD0: .4byte REG_SIOCNT
-	thumb_func_end GetSioMultiSI
+
+	.section .text.link_after_getsiomultisi, "ax", %progbits
 
 	thumb_func_start IsSioMultiMaster
 IsSioMultiMaster:
@@ -3984,17 +3924,8 @@ _0800ADF0:
 _0800ADF8: .4byte REG_SIOCNT
 	thumb_func_end IsSioMultiMaster
 
-	thumb_func_start IsLinkConnectionEstablished
-IsLinkConnectionEstablished:
-	ldr r0, _0800AE08
-	ldr r0, [r0]
-	lsrs r0, r0, #6
-	movs r1, #1
-	ands r0, r1
-	bx lr
-	.align 2, 0
-_0800AE08: .4byte sLinkWork26
-	thumb_func_end IsLinkConnectionEstablished
+
+	.section .text.link_after_islinkconnectionestablished, "ax", %progbits
 
 
 	.section .text.link_after_setsuppresslinkerrormessage, "ax", %progbits
