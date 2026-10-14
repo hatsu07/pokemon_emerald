@@ -15,6 +15,10 @@ add_agbcc_module(B5762_BATTLE_SETUP_GETTRAINERCANTBATTLESPEECH battle_setup_gett
     SOURCE battle_setup DEFINES B5762_BATTLE_SETUP_GETTRAINERCANTBATTLESPEECH)
 add_agbcc_module(B5774_BATTLE_SETUP_SETBATTLEDTRAINERFLAG battle_setup_setbattledtrainerflag NO_APPEND
     SOURCE battle_setup DEFINES B5774_BATTLE_SETUP_SETBATTLEDTRAINERFLAG)
+add_agbcc_module(B5800_BATTLE_SETUP_RESETTRAINEROPPONENTIDS battle_setup_resettraineropponentids NO_APPEND
+    SOURCE battle_setup DEFINES B5800_BATTLE_SETUP_RESETTRAINEROPPONENTIDS)
+add_agbcc_module(B5800_BATTLE_SETUP_CLEARTRAINERFLAG battle_setup_cleartrainerflag NO_APPEND
+    SOURCE battle_setup DEFINES B5800_BATTLE_SETUP_CLEARTRAINERFLAG)
 set(B5760_BATTLE_SETUP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_setup_matching_partial.ld")
 file(WRITE "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -24,12 +28,16 @@ file(WRITE "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainerbflag)\n"
     "    \"${C_BUILD_DIR}/battle_setup_gettraineraflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettraineraflag)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_resettraineropponentids.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_resettraineropponentids)\n"
     "    \"${C_BUILD_DIR}/battle_setup_gettrainerbattlemode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainerbattlemode)\n"
     "    \"${C_BUILD_DIR}/battle_setup_setbattledtrainerflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_setbattledtrainerflag)\n"
     "    \"${C_BUILD_DIR}/battle_setup_hastrainerbeenfought.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_hastrainerbeenfought)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_cleartrainerflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_cleartrainerflag)\n"
     "    \"${C_BUILD_DIR}/battle_setup_settrainerflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_settrainerflag)\n"
     "    \"${C_BUILD_DIR}/battle_setup_gettrainerwonspeech.o\"(.text)\n"
@@ -51,6 +59,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_setup_settrainerflag.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerwonspeech.o"
         "${C_BUILD_DIR}/battle_setup_gettrainercantbattlespeech.o"
+        "${C_BUILD_DIR}/battle_setup_resettraineropponentids.o"
+        "${C_BUILD_DIR}/battle_setup_cleartrainerflag.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_setup.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerbflag.o"
         "${C_BUILD_DIR}/battle_setup_gettraineraflag.o"
@@ -60,5 +70,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_setup_settrainerflag.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerwonspeech.o"
         "${C_BUILD_DIR}/battle_setup_gettrainercantbattlespeech.o"
+        "${C_BUILD_DIR}/battle_setup_resettraineropponentids.o"
+        "${C_BUILD_DIR}/battle_setup_cleartrainerflag.o"
         "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     VERBATIM)

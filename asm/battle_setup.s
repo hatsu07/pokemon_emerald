@@ -1605,18 +1605,7 @@ _080B0BCE:
 	.align 2, 0
 	thumb_func_end IsPlayerDefeated
 
-	thumb_func_start ResetTrainerOpponentIds
-ResetTrainerOpponentIds:
-	ldr r0, _080B0BE0
-	movs r1, #0
-	strh r1, [r0]
-	ldr r0, _080B0BE4
-	strh r1, [r0]
-	bx lr
-	.align 2, 0
-_080B0BE0: .4byte gTrainerBattleOpponent_A
-_080B0BE4: .4byte gTrainerBattleOpponent_B
-	thumb_func_end ResetTrainerOpponentIds
+    .section .text.battle_setup_after_resettraineropponentids, "ax", %progbits
 
 	thumb_func_start InitTrainerBattleVariables
 InitTrainerBattleVariables:
@@ -2173,18 +2162,7 @@ _080B1074: .4byte gTrainerBattleOpponent_B
 
 	.section .text.battle_setup_after_hastrainerbeenfought, "ax", %progbits
 
-	thumb_func_start ClearTrainerFlag
-ClearTrainerFlag:
-	push {lr}
-	lsls r0, r0, #0x10
-	movs r1, #0xa0
-	lsls r1, r1, #0x13
-	adds r0, r0, r1
-	lsrs r0, r0, #0x10
-	bl FlagSet
-	pop {r0}
-	bx r0
-	thumb_func_end ClearTrainerFlag
+    .section .text.battle_setup_after_cleartrainerflag, "ax", %progbits
 
 
 	.section .text.battle_setup_after_settrainerflag, "ax", %progbits

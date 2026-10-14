@@ -24,17 +24,7 @@ _081A6DEC: .4byte sBattlePikeFunctions
 _081A6DF0: .4byte gSpecialVar_0x8004
 	thumb_func_end nullsub_76
 
-	thumb_func_start SetRoomType
-SetRoomType:
-	push {lr}
-	bl GetNextRoomType
-	ldr r1, _081A6E04
-	strb r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A6E04: .4byte sBattlePikeWork1
-	thumb_func_end SetRoomType
+    .section .text.battle_pike_after_setroomtype, "ax", %progbits
 
 	thumb_func_start SetupRoomEventObjects
 SetupRoomEventObjects:
@@ -469,15 +459,7 @@ _081A7168: .4byte gSpecialVar_Result
 
 	.section .text.battle_pike_after_setinwildmonroom, "ax", %progbits
 
-	thumb_func_start ClearInWildMonRoom
-ClearInWildMonRoom:
-	ldr r1, _081A7194
-	movs r0, #0
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_081A7194: .4byte sBattlePikeWork3
-	thumb_func_end ClearInWildMonRoom
+    .section .text.battle_pike_after_clearinwildmonroom, "ax", %progbits
 
 	thumb_func_start SavePikeChallenge
 SavePikeChallenge:
@@ -583,17 +565,7 @@ _081A7242:
 _081A7248: .4byte gSpecialVar_Result
 	thumb_func_end GetRoomInflictedStatus
 
-	thumb_func_start GetRoomInflictedStatusMon
-GetRoomInflictedStatusMon:
-	ldr r0, _081A7258
-	ldr r1, _081A725C
-	ldrb r1, [r1]
-	strh r1, [r0]
-	bx lr
-	.align 2, 0
-_081A7258: .4byte gSpecialVar_Result
-_081A725C: .4byte sBattlePikeWork2
-	thumb_func_end GetRoomInflictedStatusMon
+    .section .text.battle_pike_after_getroominflictedstatusmon, "ax", %progbits
 
 	thumb_func_start HealOneOrTwoMons
 HealOneOrTwoMons:

@@ -6100,14 +6100,7 @@ _080397F0: .4byte gBattleTypeFlags
 _080397F4: .4byte sHeapHeaderFlags
 	thumb_func_end SpriteCB_OpponentMonFromBall
 
-	thumb_func_start SpriteCB_BattleSpriteStartSlideLeft
-SpriteCB_BattleSpriteStartSlideLeft:
-	ldr r1, _08039800
-	str r1, [r0, #0x1c]
-	bx lr
-	.align 2, 0
-_08039800: .4byte oac_poke_ally_
-	thumb_func_end SpriteCB_BattleSpriteStartSlideLeft
+    .section .text.battle_main_after_spritecb_battlespritestartslideleft, "ax", %progbits
 
 	thumb_func_start oac_poke_ally_
 oac_poke_ally_:

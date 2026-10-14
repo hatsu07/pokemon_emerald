@@ -681,18 +681,7 @@ _081A6148: .4byte gBattleFrontierHeldItems
 _081A614C: .4byte sSaveAndFrontendWork13
 	thumb_func_end GenerateOpponentMons
 
-	thumb_func_start SetOpponentGfxVar
-SetOpponentGfxVar:
-	push {lr}
-	ldr r0, _081A6160
-	ldrh r0, [r0]
-	movs r1, #0
-	bl SetBattleFacilityTrainerGfxId
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A6160: .4byte gTrainerBattleOpponent_A
-	thumb_func_end SetOpponentGfxVar
+    .section .text.battle_factory_after_setopponentgfxvar, "ax", %progbits
 
 	thumb_func_start SetRentalsToOpponentParty
 SetRentalsToOpponentParty:
