@@ -6124,50 +6124,15 @@ _08062050: .4byte OpponentHandleCmd37
 
     .section .text.battle_controller_opponent_after_opponenthandleplaybgm, "ax", %progbits
 
-	thumb_func_start OpponentHandleCmd32
-OpponentHandleCmd32:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleCmd32
+    .section .text.battle_controller_opponent_after_opponenthandlecmd32, "ax", %progbits
 
-	thumb_func_start OpponentHandleTwoReturnValues
-OpponentHandleTwoReturnValues:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleTwoReturnValues
+    .section .text.battle_controller_opponent_after_opponenthandletworeturnvalues, "ax", %progbits
 
-	thumb_func_start OpponentHandleChosenMonReturnValue
-OpponentHandleChosenMonReturnValue:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleChosenMonReturnValue
+    .section .text.battle_controller_opponent_after_opponenthandlechosenmonreturnvalue, "ax", %progbits
 
-	thumb_func_start OpponentHandleOneReturnValue
-OpponentHandleOneReturnValue:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleOneReturnValue
+    .section .text.battle_controller_opponent_after_opponenthandleonereturnvalue, "ax", %progbits
 
-	thumb_func_start OpponentHandleOneReturnValue_Duplicate
-OpponentHandleOneReturnValue_Duplicate:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleOneReturnValue_Duplicate
+    .section .text.battle_controller_opponent_after_opponenthandleonereturnvalue_duplicate, "ax", %progbits
 
 	thumb_func_start OpponentHandleClearUnusedControllerStateValue
 OpponentHandleClearUnusedControllerStateValue:
@@ -6305,14 +6270,7 @@ _080621BC: .4byte sRuntimeWork6
 _080621C0: .4byte OpponentDoHitAnimBlinkSpriteEffect
 	thumb_func_end OpponentHandleHitAnimation
 
-	thumb_func_start OpponentHandleCantSwitch
-OpponentHandleCantSwitch:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleCantSwitch
+    .section .text.battle_controller_opponent_after_opponenthandlecantswitch, "ax", %progbits
 
 	thumb_func_start OpponentHandlePlaySE
 OpponentHandlePlaySE:

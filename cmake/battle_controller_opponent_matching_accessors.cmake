@@ -25,6 +25,18 @@ add_agbcc_module(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEDMA3TRANSFER bat
     SOURCE battle_controller_opponent DEFINES B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEDMA3TRANSFER)
 add_agbcc_module(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEPLAYBGM battle_controller_opponent_opponenthandleplaybgm NO_APPEND
     SOURCE battle_controller_opponent DEFINES B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEPLAYBGM)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECMD32 battle_controller_opponent_opponenthandlecmd32 NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECMD32)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLETWORETURNVALUES battle_controller_opponent_opponenthandletworeturnvalues NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLETWORETURNVALUES)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECHOSENMONRETURNVALUE battle_controller_opponent_opponenthandlechosenmonreturnvalue NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECHOSENMONRETURNVALUE)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEONERETURNVALUE battle_controller_opponent_opponenthandleonereturnvalue NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEONERETURNVALUE)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEONERETURNVALUE_DUPLICATE battle_controller_opponent_opponenthandleonereturnvalue_duplicate NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEONERETURNVALUE_DUPLICATE)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECANTSWITCH battle_controller_opponent_opponenthandlecantswitch NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECANTSWITCH)
 set(B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_opponent_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -56,6 +68,18 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandledma3transfer)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleplaybgm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleplaybgm)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd32.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlecmd32)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandletworeturnvalues.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandletworeturnvalues)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlechosenmonreturnvalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlechosenmonreturnvalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleonereturnvalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleonereturnvalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleonereturnvalue_duplicate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleonereturnvalue_duplicate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecantswitch.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlecantswitch)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -76,6 +100,12 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandledatatransfer.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandledma3transfer.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleplaybgm.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd32.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandletworeturnvalues.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlechosenmonreturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleonereturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecantswitch.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_opponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o"
@@ -90,5 +120,11 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandledatatransfer.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandledma3transfer.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleplaybgm.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd32.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandletworeturnvalues.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlechosenmonreturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleonereturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecantswitch.o"
         "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

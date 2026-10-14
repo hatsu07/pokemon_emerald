@@ -5384,32 +5384,11 @@ _08066C2C: .4byte LinkOpponentCompleteOnInactiveTextPrinter
 
     .section .text.battle_controller_link_opponent_after_linkopponenthandlechoosemove, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleChooseItem
-LinkOpponentHandleChooseItem:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleChooseItem
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlechooseitem, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleChoosePokemon
-LinkOpponentHandleChoosePokemon:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleChoosePokemon
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlechoosepokemon, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleCmd23
-LinkOpponentHandleCmd23:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleCmd23
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlecmd23, "ax", %progbits
 
 	thumb_func_start LinkOpponentHandleHealthBarUpdate
 LinkOpponentHandleHealthBarUpdate:
@@ -5519,14 +5498,7 @@ _08066D6C: .4byte gActiveBattler
 _08066D70: .4byte LinkOpponentCompleteOnHealthbarDone
 	thumb_func_end LinkOpponentHandleHealthBarUpdate
 
-	thumb_func_start LinkOpponentHandleExpUpdate
-LinkOpponentHandleExpUpdate:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleExpUpdate
+    .section .text.battle_controller_link_opponent_after_linkopponenthandleexpupdate, "ax", %progbits
 
 	thumb_func_start LinkOpponentHandleStatusIconUpdate
 LinkOpponentHandleStatusIconUpdate:
@@ -5635,23 +5607,9 @@ _08066E58: .4byte sRuntimeWork6
 _08066E5C: .4byte LinkOpponentCompleteOnFinishedStatusAnimation
 	thumb_func_end LinkOpponentHandleStatusAnimation
 
-	thumb_func_start LinkOpponentHandleStatusXor
-LinkOpponentHandleStatusXor:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleStatusXor
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlestatusxor, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleDataTransfer
-LinkOpponentHandleDataTransfer:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleDataTransfer
+    .section .text.battle_controller_link_opponent_after_linkopponenthandledatatransfer, "ax", %progbits
 
 	thumb_func_start LinkOpponentHandleDMA3Transfer
 LinkOpponentHandleDMA3Transfer:

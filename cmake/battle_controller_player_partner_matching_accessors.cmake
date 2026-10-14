@@ -25,6 +25,18 @@ add_agbcc_module(B5808_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLESTATU
     SOURCE battle_controller_player_partner DEFINES B5808_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLESTATUSXOR)
 add_agbcc_module(B5808_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEDATATRANSFER battle_controller_player_partner_playerpartnerhandledatatransfer NO_APPEND
     SOURCE battle_controller_player_partner DEFINES B5808_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEDATATRANSFER)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEDMA3TRANSFER battle_controller_player_partner_playerpartnerhandledma3transfer NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEDMA3TRANSFER)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEPLAYBGM battle_controller_player_partner_playerpartnerhandleplaybgm NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEPLAYBGM)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECMD32 battle_controller_player_partner_playerpartnerhandlecmd32 NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECMD32)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLETWORETURNVALUES battle_controller_player_partner_playerpartnerhandletworeturnvalues NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLETWORETURNVALUES)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECHOSENMONRETURNVALUE battle_controller_player_partner_playerpartnerhandlechosenmonreturnvalue NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECHOSENMONRETURNVALUE)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEONERETURNVALUE battle_controller_player_partner_playerpartnerhandleonereturnvalue NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEONERETURNVALUE)
 set(B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_partner_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -56,6 +68,18 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandlestatusxor)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandledatatransfer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandledatatransfer)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandledma3transfer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandledma3transfer)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleplaybgm.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleplaybgm)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlecmd32.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandlecmd32)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandletworeturnvalues.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandletworeturnvalues)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlechosenmonreturnvalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandlechosenmonreturnvalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleonereturnvalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleonereturnvalue)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -76,6 +100,12 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlecmd23.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlestatusxor.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandledatatransfer.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandledma3transfer.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleplaybgm.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlecmd32.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandletworeturnvalues.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlechosenmonreturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleonereturnvalue.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player_partner.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_setcontrollertoplayerpartner.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlegetrawmondata.o"
@@ -90,5 +120,11 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlecmd23.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlestatusxor.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandledatatransfer.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandledma3transfer.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleplaybgm.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlecmd32.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandletworeturnvalues.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlechosenmonreturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleonereturnvalue.o"
         "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)

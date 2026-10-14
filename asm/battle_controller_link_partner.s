@@ -4703,14 +4703,7 @@ _0814D6A4: .4byte LinkPartnerHandlePlaySE
 
     .section .text.battle_controller_link_partner_after_linkpartnerhandlechoosepokemon, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleCmd23
-LinkPartnerHandleCmd23:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleCmd23
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlecmd23, "ax", %progbits
 
 	thumb_func_start LinkPartnerHandleHealthBarUpdate
 LinkPartnerHandleHealthBarUpdate:
@@ -4820,14 +4813,7 @@ _0814D7E4: .4byte gActiveBattler
 _0814D7E8: .4byte LinkPartnerCompleteOnHealthbarDone
 	thumb_func_end LinkPartnerHandleHealthBarUpdate
 
-	thumb_func_start LinkPartnerHandleExpUpdate
-LinkPartnerHandleExpUpdate:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleExpUpdate
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleexpupdate, "ax", %progbits
 
 	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandleStatusIconUpdate
 BattleControllerLinkPartner_LinkPartnerHandleStatusIconUpdate:
@@ -4936,41 +4922,13 @@ _0814D8D0: .4byte sRuntimeWork6
 _0814D8D4: .4byte LinkPartnerHandleStatusAnimation
 	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandleStatusAnimation
 
-	thumb_func_start LinkPartnerHandleStatusXor
-LinkPartnerHandleStatusXor:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleStatusXor
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlestatusxor, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleDataTransfer
-LinkPartnerHandleDataTransfer:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleDataTransfer
+    .section .text.battle_controller_link_partner_after_linkpartnerhandledatatransfer, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleDMA3Transfer
-LinkPartnerHandleDMA3Transfer:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleDMA3Transfer
+    .section .text.battle_controller_link_partner_after_linkpartnerhandledma3transfer, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandlePlayBGM
-LinkPartnerHandlePlayBGM:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandlePlayBGM
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleplaybgm, "ax", %progbits
 
 	thumb_func_start LinkPartnerHandleCmd32
 LinkPartnerHandleCmd32:

@@ -10053,14 +10053,7 @@ _0805C324: .4byte gPlayerParty
 _0805C328: .4byte gBattleBufferA
 	thumb_func_end PlayerHandleStatusXor
 
-	thumb_func_start PlayerHandleDataTransfer
-PlayerHandleDataTransfer:
-	push {lr}
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerHandleDataTransfer
+    .section .text.battle_controller_player_after_playerhandledatatransfer, "ax", %progbits
 
 	thumb_func_start PlayerHandleDMA3Transfer
 PlayerHandleDMA3Transfer:
@@ -10175,14 +10168,7 @@ _0805C414: .4byte gBattleBufferA
 _0805C418: .4byte gActiveBattler
 	thumb_func_end PlayerHandlePlayBGM
 
-	thumb_func_start PlayerHandleCmd32
-PlayerHandleCmd32:
-	push {lr}
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerHandleCmd32
+    .section .text.battle_controller_player_after_playerhandlecmd32, "ax", %progbits
 
 	thumb_func_start PlayerHandleTwoReturnValues
 PlayerHandleTwoReturnValues:
@@ -10368,14 +10354,7 @@ _0805C574: .4byte sRuntimeWork6
 _0805C578: .4byte PlayerDoHitAnimBlinkSpriteEffect
 	thumb_func_end PlayerHandleHitAnimation
 
-	thumb_func_start PlayerHandleCantSwitch
-PlayerHandleCantSwitch:
-	push {lr}
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerHandleCantSwitch
+    .section .text.battle_controller_player_after_playerhandlecantswitch, "ax", %progbits
 
 	thumb_func_start PlayerHandlePlaySE
 PlayerHandlePlaySE:

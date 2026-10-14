@@ -25,6 +25,18 @@ add_agbcc_module(B5808_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECHOOSEITE
     SOURCE battle_controller_link_partner DEFINES B5808_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECHOOSEITEM)
 add_agbcc_module(B5808_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECHOOSEPOKEMON battle_controller_link_partner_linkpartnerhandlechoosepokemon NO_APPEND
     SOURCE battle_controller_link_partner DEFINES B5808_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECHOOSEPOKEMON)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECMD23 battle_controller_link_partner_linkpartnerhandlecmd23 NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECMD23)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEEXPUPDATE battle_controller_link_partner_linkpartnerhandleexpupdate NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEEXPUPDATE)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLESTATUSXOR battle_controller_link_partner_linkpartnerhandlestatusxor NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLESTATUSXOR)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEDATATRANSFER battle_controller_link_partner_linkpartnerhandledatatransfer NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEDATATRANSFER)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEDMA3TRANSFER battle_controller_link_partner_linkpartnerhandledma3transfer NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEDMA3TRANSFER)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEPLAYBGM battle_controller_link_partner_linkpartnerhandleplaybgm NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEPLAYBGM)
 set(B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_partner_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -56,6 +68,18 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlechooseitem)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlechoosepokemon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlechoosepokemon)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlecmd23.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlecmd23)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleexpupdate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleexpupdate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlestatusxor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlestatusxor)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandledatatransfer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandledatatransfer)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandledma3transfer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandledma3transfer)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleplaybgm.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleplaybgm)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -76,6 +100,12 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlechoosemove.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlechooseitem.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlechoosepokemon.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlecmd23.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleexpupdate.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlestatusxor.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandledatatransfer.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandledma3transfer.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleplaybgm.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_partner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_setcontrollertolinkpartner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlegetrawmondata.o"
@@ -90,5 +120,11 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlechoosemove.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlechooseitem.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlechoosepokemon.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlecmd23.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleexpupdate.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlestatusxor.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandledatatransfer.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandledma3transfer.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleplaybgm.o"
         "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)

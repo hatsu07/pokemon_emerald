@@ -5806,59 +5806,17 @@ _081BDB14: .4byte CompleteOnFinishedStatusAnimation
 
     .section .text.battle_controller_player_partner_after_playerpartnerhandledatatransfer, "ax", %progbits
 
-	thumb_func_start PlayerPartnerHandleDMA3Transfer
-PlayerPartnerHandleDMA3Transfer:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleDMA3Transfer
+    .section .text.battle_controller_player_partner_after_playerpartnerhandledma3transfer, "ax", %progbits
 
-	thumb_func_start PlayerPartnerHandlePlayBGM
-PlayerPartnerHandlePlayBGM:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandlePlayBGM
+    .section .text.battle_controller_player_partner_after_playerpartnerhandleplaybgm, "ax", %progbits
 
-	thumb_func_start PlayerPartnerHandleCmd32
-PlayerPartnerHandleCmd32:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleCmd32
+    .section .text.battle_controller_player_partner_after_playerpartnerhandlecmd32, "ax", %progbits
 
-	thumb_func_start PlayerPartnerHandleTwoReturnValues
-PlayerPartnerHandleTwoReturnValues:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleTwoReturnValues
+    .section .text.battle_controller_player_partner_after_playerpartnerhandletworeturnvalues, "ax", %progbits
 
-	thumb_func_start PlayerPartnerHandleChosenMonReturnValue
-PlayerPartnerHandleChosenMonReturnValue:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleChosenMonReturnValue
+    .section .text.battle_controller_player_partner_after_playerpartnerhandlechosenmonreturnvalue, "ax", %progbits
 
-	thumb_func_start PlayerPartnerHandleOneReturnValue
-PlayerPartnerHandleOneReturnValue:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleOneReturnValue
+    .section .text.battle_controller_player_partner_after_playerpartnerhandleonereturnvalue, "ax", %progbits
 
 	thumb_func_start PlayerPartnerHandleOneReturnValue_Duplicate
 PlayerPartnerHandleOneReturnValue_Duplicate:

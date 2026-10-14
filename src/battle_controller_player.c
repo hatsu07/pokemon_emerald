@@ -1,9 +1,21 @@
 /* Batch5760: matching C functions from original ASM owner battle_controller_player. */
-#if defined(B5791_BATTLE_CONTROLLER_PLAYER_SETCB2TORESHOWSCREENAFTERMENU2)
+#if defined(B5791_BATTLE_CONTROLLER_PLAYER_SETCB2TORESHOWSCREENAFTERMENU2) || defined(B5809_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEDATATRANSFER) || defined(B5809_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECMD32) || defined(B5809_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECANTSWITCH)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
 #if defined(B5791_BATTLE_CONTROLLER_PLAYER_SETCB2TORESHOWSCREENAFTERMENU2)
 extern void SetMainCallback2(void (*callback)(void));
 extern void ReshowBattleScreenAfterMenu(void);
 void SetCB2ToReshowScreenAfterMenu2(void) { SetMainCallback2(ReshowBattleScreenAfterMenu); }
+#elif defined(B5809_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEDATATRANSFER)
+extern void PlayerBufferExecCompleted(void);
+void PlayerHandleDataTransfer(void) { PlayerBufferExecCompleted(); }
+
+#elif defined(B5809_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECMD32)
+extern void PlayerBufferExecCompleted(void);
+void PlayerHandleCmd32(void) { PlayerBufferExecCompleted(); }
+
+#elif defined(B5809_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECANTSWITCH)
+extern void PlayerBufferExecCompleted(void);
+void PlayerHandleCantSwitch(void) { PlayerBufferExecCompleted(); }
+
 #endif
 #endif

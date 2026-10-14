@@ -19,6 +19,18 @@ add_agbcc_module(B5804_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEYESNOBO
     SOURCE battle_controller_link_opponent DEFINES B5804_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEYESNOBOX)
 add_agbcc_module(B5804_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLECHOOSEMOVE battle_controller_link_opponent_linkopponenthandlechoosemove NO_APPEND
     SOURCE battle_controller_link_opponent DEFINES B5804_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLECHOOSEMOVE)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLECHOOSEITEM battle_controller_link_opponent_linkopponenthandlechooseitem NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5809_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLECHOOSEITEM)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLECHOOSEPOKEMON battle_controller_link_opponent_linkopponenthandlechoosepokemon NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5809_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLECHOOSEPOKEMON)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLECMD23 battle_controller_link_opponent_linkopponenthandlecmd23 NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5809_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLECMD23)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEEXPUPDATE battle_controller_link_opponent_linkopponenthandleexpupdate NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5809_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEEXPUPDATE)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLESTATUSXOR battle_controller_link_opponent_linkopponenthandlestatusxor NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5809_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLESTATUSXOR)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEDATATRANSFER battle_controller_link_opponent_linkopponenthandledatatransfer NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5809_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEDATATRANSFER)
 set(B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_opponent_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -44,6 +56,18 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleyesnobox)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechoosemove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandlechoosemove)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechooseitem.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandlechooseitem)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechoosepokemon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandlechoosepokemon)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlecmd23.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandlecmd23)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleexpupdate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleexpupdate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlestatusxor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandlestatusxor)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandledatatransfer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandledatatransfer)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -61,6 +85,12 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechooseaction.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleyesnobox.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechoosemove.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechooseitem.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechoosepokemon.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlecmd23.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleexpupdate.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlestatusxor.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandledatatransfer.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_opponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_setcontrollertolinkopponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlegetrawmondata.o"
@@ -72,5 +102,11 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechooseaction.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleyesnobox.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechoosemove.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechooseitem.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechoosepokemon.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlecmd23.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleexpupdate.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlestatusxor.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandledatatransfer.o"
         "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

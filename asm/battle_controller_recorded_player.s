@@ -5564,59 +5564,17 @@ _0818C4FC: .4byte RecordedPlayerCompleteOnFinishedStatusAnimation
 
     .section .text.battle_controller_recorded_player_after_recordedplayerhandlestatusxor, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandleDataTransfer
-RecordedPlayerHandleDataTransfer:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleDataTransfer
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandledatatransfer, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandleDMA3Transfer
-RecordedPlayerHandleDMA3Transfer:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleDMA3Transfer
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandledma3transfer, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandlePlayBGM
-RecordedPlayerHandlePlayBGM:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandlePlayBGM
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandleplaybgm, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandleCmd32
-RecordedPlayerHandleCmd32:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleCmd32
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlecmd32, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandleTwoReturnValues
-RecordedPlayerHandleTwoReturnValues:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleTwoReturnValues
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandletworeturnvalues, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandleChosenMonReturnValue
-RecordedPlayerHandleChosenMonReturnValue:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleChosenMonReturnValue
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlechosenmonreturnvalue, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleOneReturnValue
 RecordedPlayerHandleOneReturnValue:

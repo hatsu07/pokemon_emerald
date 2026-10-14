@@ -25,6 +25,18 @@ add_agbcc_module(B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEEXP
     SOURCE battle_controller_recorded_player DEFINES B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEEXPUPDATE)
 add_agbcc_module(B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLESTATUSXOR battle_controller_recorded_player_recordedplayerhandlestatusxor NO_APPEND
     SOURCE battle_controller_recorded_player DEFINES B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLESTATUSXOR)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEDATATRANSFER battle_controller_recorded_player_recordedplayerhandledatatransfer NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEDATATRANSFER)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEDMA3TRANSFER battle_controller_recorded_player_recordedplayerhandledma3transfer NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEDMA3TRANSFER)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEPLAYBGM battle_controller_recorded_player_recordedplayerhandleplaybgm NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEPLAYBGM)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECMD32 battle_controller_recorded_player_recordedplayerhandlecmd32 NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECMD32)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLETWORETURNVALUES battle_controller_recorded_player_recordedplayerhandletworeturnvalues NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLETWORETURNVALUES)
+add_agbcc_module(B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECHOSENMONRETURNVALUE battle_controller_recorded_player_recordedplayerhandlechosenmonreturnvalue NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECHOSENMONRETURNVALUE)
 set(B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_recorded_player_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -56,6 +68,18 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleexpupdate)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlestatusxor.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlestatusxor)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandledatatransfer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandledatatransfer)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandledma3transfer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandledma3transfer)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleplaybgm.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleplaybgm)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecmd32.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlecmd32)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletworeturnvalues.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandletworeturnvalues)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechosenmonreturnvalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlechosenmonreturnvalue)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -76,6 +100,12 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecmd23.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleexpupdate.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlestatusxor.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandledatatransfer.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandledma3transfer.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleplaybgm.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecmd32.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletworeturnvalues.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechosenmonreturnvalue.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_player.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_setcontrollertorecordedplayer.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o"
@@ -90,5 +120,11 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecmd23.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleexpupdate.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlestatusxor.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandledatatransfer.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandledma3transfer.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleplaybgm.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecmd32.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletworeturnvalues.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechosenmonreturnvalue.o"
         "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)
