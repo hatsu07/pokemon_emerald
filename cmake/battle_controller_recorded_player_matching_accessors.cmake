@@ -37,6 +37,18 @@ add_agbcc_module(B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLETWO
     SOURCE battle_controller_recorded_player DEFINES B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLETWORETURNVALUES)
 add_agbcc_module(B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECHOSENMONRETURNVALUE battle_controller_recorded_player_recordedplayerhandlechosenmonreturnvalue NO_APPEND
     SOURCE battle_controller_recorded_player DEFINES B5809_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECHOSENMONRETURNVALUE)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEONERETURNVALUE battle_controller_recorded_player_recordedplayerhandleonereturnvalue NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEONERETURNVALUE)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEONERETURNVALUE_DUPLICATE battle_controller_recorded_player_recordedplayerhandleonereturnvalue_duplicate NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEONERETURNVALUE_DUPLICATE)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECANTSWITCH battle_controller_recorded_player_recordedplayerhandlecantswitch NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECANTSWITCH)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEENDBOUNCEEFFECT battle_controller_recorded_player_recordedplayerhandleendbounceeffect NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEENDBOUNCEEFFECT)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLELINKSTANDBYMSG battle_controller_recorded_player_recordedplayerhandlelinkstandbymsg NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLELINKSTANDBYMSG)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLERESETACTIONMOVESELECTION battle_controller_recorded_player_recordedplayerhandleresetactionmoveselection NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLERESETACTIONMOVESELECTION)
 set(B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_recorded_player_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -80,6 +92,18 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandletworeturnvalues)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechosenmonreturnvalue.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlechosenmonreturnvalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleonereturnvalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleonereturnvalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleonereturnvalue_duplicate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleonereturnvalue_duplicate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecantswitch.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlecantswitch)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleendbounceeffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleendbounceeffect)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlelinkstandbymsg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlelinkstandbymsg)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleresetactionmoveselection.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleresetactionmoveselection)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -106,6 +130,12 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecmd32.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletworeturnvalues.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechosenmonreturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleonereturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecantswitch.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlelinkstandbymsg.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleresetactionmoveselection.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_player.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_setcontrollertorecordedplayer.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o"
@@ -126,5 +156,11 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecmd32.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletworeturnvalues.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechosenmonreturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleonereturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecantswitch.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlelinkstandbymsg.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleresetactionmoveselection.o"
         "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)

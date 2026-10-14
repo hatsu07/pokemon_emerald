@@ -5818,14 +5818,7 @@ _081BDB14: .4byte CompleteOnFinishedStatusAnimation
 
     .section .text.battle_controller_player_partner_after_playerpartnerhandleonereturnvalue, "ax", %progbits
 
-	thumb_func_start PlayerPartnerHandleOneReturnValue_Duplicate
-PlayerPartnerHandleOneReturnValue_Duplicate:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleOneReturnValue_Duplicate
+    .section .text.battle_controller_player_partner_after_playerpartnerhandleonereturnvalue_duplicate, "ax", %progbits
 
 	thumb_func_start PlayerPartnerHandleClearUnusedControllerStateValue
 PlayerPartnerHandleClearUnusedControllerStateValue:
@@ -5963,14 +5956,7 @@ _081BDC80: .4byte sRuntimeWork6
 _081BDC84: .4byte DoHitAnimBlinkSpriteEffect
 	thumb_func_end PlayerPartnerHandleHitAnimation
 
-	thumb_func_start PlayerPartnerHandleCmd42
-PlayerPartnerHandleCmd42:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleCmd42
+    .section .text.battle_controller_player_partner_after_playerpartnerhandlecmd42, "ax", %progbits
 
 	thumb_func_start PlayerPartnerHandlePlaySE
 PlayerPartnerHandlePlaySE:
@@ -6608,14 +6594,7 @@ _081BE1C4: .4byte gBattlerStatusSummaryTaskId
 _081BE1C8: .4byte Task_HidePartyStatusSummary
 	thumb_func_end PlayerPartnerHandleHidePartyStatusSummary
 
-	thumb_func_start PlayerPartnerHandleEndBounceEffect
-PlayerPartnerHandleEndBounceEffect:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleEndBounceEffect
+    .section .text.battle_controller_player_partner_after_playerpartnerhandleendbounceeffect, "ax", %progbits
 
 	thumb_func_start PlayerPartnerHandleSpriteInvisibility
 PlayerPartnerHandleSpriteInvisibility:
@@ -6717,23 +6696,9 @@ _081BE298: .4byte sRuntimeWork6
 _081BE29C: .4byte CompleteOnFinishedBattleAnimation
 	thumb_func_end PlayerPartnerHandleBattleAnimation
 
-	thumb_func_start PlayerPartnerHandleLinkStandbyMsg
-PlayerPartnerHandleLinkStandbyMsg:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleLinkStandbyMsg
+    .section .text.battle_controller_player_partner_after_playerpartnerhandlelinkstandbymsg, "ax", %progbits
 
-	thumb_func_start PlayerPartnerHandleResetActionMoveSelection
-PlayerPartnerHandleResetActionMoveSelection:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleResetActionMoveSelection
+    .section .text.battle_controller_player_partner_after_playerpartnerhandleresetactionmoveselection, "ax", %progbits
 
 	thumb_func_start PlayerPartnerHandleCmd55
 PlayerPartnerHandleCmd55:

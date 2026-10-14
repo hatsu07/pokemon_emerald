@@ -37,6 +37,12 @@ add_agbcc_module(B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEONERETURNVALUE_D
     SOURCE battle_controller_opponent DEFINES B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEONERETURNVALUE_DUPLICATE)
 add_agbcc_module(B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECANTSWITCH battle_controller_opponent_opponenthandlecantswitch NO_APPEND
     SOURCE battle_controller_opponent DEFINES B5809_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECANTSWITCH)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEENDBOUNCEEFFECT battle_controller_opponent_opponenthandleendbounceeffect NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5810_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEENDBOUNCEEFFECT)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLELINKSTANDBYMSG battle_controller_opponent_opponenthandlelinkstandbymsg NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5810_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLELINKSTANDBYMSG)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLERESETACTIONMOVESELECTION battle_controller_opponent_opponenthandleresetactionmoveselection NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5810_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLERESETACTIONMOVESELECTION)
 set(B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_opponent_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -80,6 +86,12 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleonereturnvalue_duplicate)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecantswitch.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlecantswitch)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleendbounceeffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleendbounceeffect)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlelinkstandbymsg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlelinkstandbymsg)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleresetactionmoveselection.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleresetactionmoveselection)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -106,6 +118,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleonereturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleonereturnvalue_duplicate.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecantswitch.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlelinkstandbymsg.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleresetactionmoveselection.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_opponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o"
@@ -126,5 +141,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleonereturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleonereturnvalue_duplicate.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecantswitch.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlelinkstandbymsg.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleresetactionmoveselection.o"
         "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

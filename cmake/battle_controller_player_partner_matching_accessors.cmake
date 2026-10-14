@@ -37,6 +37,16 @@ add_agbcc_module(B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECHOSE
     SOURCE battle_controller_player_partner DEFINES B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECHOSENMONRETURNVALUE)
 add_agbcc_module(B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEONERETURNVALUE battle_controller_player_partner_playerpartnerhandleonereturnvalue NO_APPEND
     SOURCE battle_controller_player_partner DEFINES B5809_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEONERETURNVALUE)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEONERETURNVALUE_DUPLICATE battle_controller_player_partner_playerpartnerhandleonereturnvalue_duplicate NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5810_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEONERETURNVALUE_DUPLICATE)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECMD42 battle_controller_player_partner_playerpartnerhandlecmd42 NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5810_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECMD42)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEENDBOUNCEEFFECT battle_controller_player_partner_playerpartnerhandleendbounceeffect NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5810_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEENDBOUNCEEFFECT)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLELINKSTANDBYMSG battle_controller_player_partner_playerpartnerhandlelinkstandbymsg NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5810_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLELINKSTANDBYMSG)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLERESETACTIONMOVESELECTION battle_controller_player_partner_playerpartnerhandleresetactionmoveselection NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5810_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLERESETACTIONMOVESELECTION)
 set(B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_partner_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -80,6 +90,16 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandlechosenmonreturnvalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleonereturnvalue.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleonereturnvalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleonereturnvalue_duplicate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleonereturnvalue_duplicate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlecmd42.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandlecmd42)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleendbounceeffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleendbounceeffect)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlelinkstandbymsg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandlelinkstandbymsg)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleresetactionmoveselection.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleresetactionmoveselection)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -106,6 +126,11 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandletworeturnvalues.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlechosenmonreturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleonereturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlecmd42.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlelinkstandbymsg.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleresetactionmoveselection.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player_partner.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_setcontrollertoplayerpartner.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlegetrawmondata.o"
@@ -126,5 +151,10 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandletworeturnvalues.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlechosenmonreturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleonereturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlecmd42.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlelinkstandbymsg.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleresetactionmoveselection.o"
         "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)

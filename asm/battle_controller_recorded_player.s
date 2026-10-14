@@ -5576,23 +5576,9 @@ _0818C4FC: .4byte RecordedPlayerCompleteOnFinishedStatusAnimation
 
     .section .text.battle_controller_recorded_player_after_recordedplayerhandlechosenmonreturnvalue, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandleOneReturnValue
-RecordedPlayerHandleOneReturnValue:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleOneReturnValue
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandleonereturnvalue, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandleOneReturnValue_Duplicate
-RecordedPlayerHandleOneReturnValue_Duplicate:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleOneReturnValue_Duplicate
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandleonereturnvalue_duplicate, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleClearUnusedControllerStateValue
 RecordedPlayerHandleClearUnusedControllerStateValue:
@@ -5730,14 +5716,7 @@ _0818C668: .4byte sRuntimeWork6
 _0818C66C: .4byte RecordedPlayerDoHitAnimBlinkSpriteEffect
 	thumb_func_end RecordedPlayerHandleHitAnimation
 
-	thumb_func_start RecordedPlayerHandleCantSwitch
-RecordedPlayerHandleCantSwitch:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleCantSwitch
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlecantswitch, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandlePlaySE
 RecordedPlayerHandlePlaySE:
@@ -6377,14 +6356,7 @@ _0818CBB0: .4byte gBattlerStatusSummaryTaskId
 _0818CBB4: .4byte Task_HidePartyStatusSummary
 	thumb_func_end RecordedPlayerHandleHidePartyStatusSummary
 
-	thumb_func_start RecordedPlayerHandleEndBounceEffect
-RecordedPlayerHandleEndBounceEffect:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleEndBounceEffect
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandleendbounceeffect, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleSpriteInvisibility
 RecordedPlayerHandleSpriteInvisibility:
@@ -6486,23 +6458,9 @@ _0818CC84: .4byte sRuntimeWork6
 _0818CC88: .4byte RecordedPlayerCompleteOnFinishedBattleAnimation
 	thumb_func_end RecordedPlayerHandleBattleAnimation
 
-	thumb_func_start RecordedPlayerHandleLinkStandbyMsg
-RecordedPlayerHandleLinkStandbyMsg:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleLinkStandbyMsg
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlelinkstandbymsg, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandleResetActionMoveSelection
-RecordedPlayerHandleResetActionMoveSelection:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleResetActionMoveSelection
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandleresetactionmoveselection, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleEndLinkBattle
 RecordedPlayerHandleEndLinkBattle:

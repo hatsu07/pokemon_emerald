@@ -37,6 +37,20 @@ add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEDMA3TRANS
     SOURCE battle_controller_link_partner DEFINES B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEDMA3TRANSFER)
 add_agbcc_module(B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEPLAYBGM battle_controller_link_partner_linkpartnerhandleplaybgm NO_APPEND
     SOURCE battle_controller_link_partner DEFINES B5809_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEPLAYBGM)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECMD32 battle_controller_link_partner_linkpartnerhandlecmd32 NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECMD32)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLETWORETURNVALUES battle_controller_link_partner_linkpartnerhandletworeturnvalues NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLETWORETURNVALUES)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECHOSENMONRETURNVALUE battle_controller_link_partner_linkpartnerhandlechosenmonreturnvalue NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECHOSENMONRETURNVALUE)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEONERETURNVALUE battle_controller_link_partner_linkpartnerhandleonereturnvalue NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEONERETURNVALUE)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEONERETURNVALUE_DUPLICATE battle_controller_link_partner_linkpartnerhandleonereturnvalue_duplicate NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEONERETURNVALUE_DUPLICATE)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECMD42 battle_controller_link_partner_linkpartnerhandlecmd42 NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECMD42)
+add_agbcc_module(B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEENDBOUNCEEFFECT battle_controller_link_partner_linkpartnerhandleendbounceeffect NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEENDBOUNCEEFFECT)
 set(B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_partner_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -80,6 +94,20 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandledma3transfer)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleplaybgm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleplaybgm)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlecmd32.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlecmd32)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandletworeturnvalues.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandletworeturnvalues)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlechosenmonreturnvalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlechosenmonreturnvalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleonereturnvalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleonereturnvalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleonereturnvalue_duplicate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleonereturnvalue_duplicate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlecmd42.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlecmd42)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleendbounceeffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleendbounceeffect)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -106,6 +134,13 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandledatatransfer.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandledma3transfer.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleplaybgm.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlecmd32.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandletworeturnvalues.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlechosenmonreturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleonereturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlecmd42.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleendbounceeffect.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_partner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_setcontrollertolinkpartner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlegetrawmondata.o"
@@ -126,5 +161,12 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandledatatransfer.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandledma3transfer.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleplaybgm.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlecmd32.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandletworeturnvalues.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlechosenmonreturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleonereturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlecmd42.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleendbounceeffect.o"
         "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)

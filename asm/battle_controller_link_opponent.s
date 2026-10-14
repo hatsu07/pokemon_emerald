@@ -5611,68 +5611,19 @@ _08066E5C: .4byte LinkOpponentCompleteOnFinishedStatusAnimation
 
     .section .text.battle_controller_link_opponent_after_linkopponenthandledatatransfer, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleDMA3Transfer
-LinkOpponentHandleDMA3Transfer:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleDMA3Transfer
+    .section .text.battle_controller_link_opponent_after_linkopponenthandledma3transfer, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandlePlayBGM
-LinkOpponentHandlePlayBGM:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandlePlayBGM
+    .section .text.battle_controller_link_opponent_after_linkopponenthandleplaybgm, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleCmd32
-LinkOpponentHandleCmd32:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleCmd32
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlecmd32, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleTwoReturnValues
-LinkOpponentHandleTwoReturnValues:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleTwoReturnValues
+    .section .text.battle_controller_link_opponent_after_linkopponenthandletworeturnvalues, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleChosenMonReturnValue
-LinkOpponentHandleChosenMonReturnValue:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleChosenMonReturnValue
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlechosenmonreturnvalue, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleOneReturnValue
-LinkOpponentHandleOneReturnValue:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleOneReturnValue
+    .section .text.battle_controller_link_opponent_after_linkopponenthandleonereturnvalue, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleOneReturnValue_Duplicate
-LinkOpponentHandleOneReturnValue_Duplicate:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleOneReturnValue_Duplicate
+    .section .text.battle_controller_link_opponent_after_linkopponenthandleonereturnvalue_duplicate, "ax", %progbits
 
 	thumb_func_start LinkOpponentHandleClearUnusedControllerStateValue
 LinkOpponentHandleClearUnusedControllerStateValue:

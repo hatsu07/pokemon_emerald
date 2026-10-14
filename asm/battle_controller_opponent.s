@@ -6874,14 +6874,7 @@ _080626A0: .4byte gBattlerStatusSummaryTaskId
 _080626A4: .4byte Task_HidePartyStatusSummary
 	thumb_func_end OpponentHandleHidePartyStatusSummary
 
-	thumb_func_start OpponentHandleEndBounceEffect
-OpponentHandleEndBounceEffect:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleEndBounceEffect
+    .section .text.battle_controller_opponent_after_opponenthandleendbounceeffect, "ax", %progbits
 
 	thumb_func_start OpponentHandleSpriteInvisibility
 OpponentHandleSpriteInvisibility:
@@ -6983,23 +6976,9 @@ _08062774: .4byte sRuntimeWork6
 _08062778: .4byte OpponentHandleCmd39
 	thumb_func_end OpponentHandleBattleAnimation
 
-	thumb_func_start OpponentHandleLinkStandbyMsg
-OpponentHandleLinkStandbyMsg:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleLinkStandbyMsg
+    .section .text.battle_controller_opponent_after_opponenthandlelinkstandbymsg, "ax", %progbits
 
-	thumb_func_start OpponentHandleResetActionMoveSelection
-OpponentHandleResetActionMoveSelection:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleResetActionMoveSelection
+    .section .text.battle_controller_opponent_after_opponenthandleresetactionmoveselection, "ax", %progbits
 
 	thumb_func_start OpponentHandleEndLinkBattle
 OpponentHandleEndLinkBattle:

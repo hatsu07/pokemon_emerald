@@ -4930,50 +4930,15 @@ _0814D8D4: .4byte LinkPartnerHandleStatusAnimation
 
     .section .text.battle_controller_link_partner_after_linkpartnerhandleplaybgm, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleCmd32
-LinkPartnerHandleCmd32:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleCmd32
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlecmd32, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleTwoReturnValues
-LinkPartnerHandleTwoReturnValues:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleTwoReturnValues
+    .section .text.battle_controller_link_partner_after_linkpartnerhandletworeturnvalues, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleChosenMonReturnValue
-LinkPartnerHandleChosenMonReturnValue:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleChosenMonReturnValue
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlechosenmonreturnvalue, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleOneReturnValue
-LinkPartnerHandleOneReturnValue:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleOneReturnValue
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleonereturnvalue, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleOneReturnValue_Duplicate
-LinkPartnerHandleOneReturnValue_Duplicate:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleOneReturnValue_Duplicate
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleonereturnvalue_duplicate, "ax", %progbits
 
 	thumb_func_start LinkPartnerHandleClearUnusedControllerStateValue
 LinkPartnerHandleClearUnusedControllerStateValue:
@@ -5111,14 +5076,7 @@ _0814DA40: .4byte sRuntimeWork6
 _0814DA44: .4byte LinkPartnerHandleHitAnimation
 	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandleHitAnimation
 
-	thumb_func_start LinkPartnerHandleCmd42
-LinkPartnerHandleCmd42:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleCmd42
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlecmd42, "ax", %progbits
 
 	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandlePlaySE
 BattleControllerLinkPartner_LinkPartnerHandlePlaySE:
@@ -5808,14 +5766,7 @@ _0814DFEC: .4byte gBattlerStatusSummaryTaskId
 _0814DFF0: .4byte Task_HidePartyStatusSummary
 	thumb_func_end LinkPartnerHandleHidePartyStatusSummary
 
-	thumb_func_start LinkPartnerHandleEndBounceEffect
-LinkPartnerHandleEndBounceEffect:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleEndBounceEffect
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleendbounceeffect, "ax", %progbits
 
 	thumb_func_start LinkPartnerHandleSpriteInvisibility
 LinkPartnerHandleSpriteInvisibility:
