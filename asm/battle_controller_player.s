@@ -10151,54 +10151,10 @@ _0805C418: .4byte gActiveBattler
 
     .section .text.battle_controller_player_after_playerhandlecmd32, "ax", %progbits
 
-	thumb_func_start PlayerHandleTwoReturnValues
-PlayerHandleTwoReturnValues:
-	push {lr}
-	movs r0, #1
-	movs r1, #0
-	movs r2, #0
-	bl BtlController_EmitTwoReturnValues
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerHandleTwoReturnValues
-
-	thumb_func_start PlayerHandleChosenMonReturnValue
-PlayerHandleChosenMonReturnValue:
-	push {lr}
-	movs r0, #1
-	movs r1, #0
-	movs r2, #0
-	bl BtlController_EmitChosenMonReturnValue
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerHandleChosenMonReturnValue
-
-	thumb_func_start PlayerHandleOneReturnValue
-PlayerHandleOneReturnValue:
-	push {lr}
-	movs r0, #1
-	movs r1, #0
-	bl BtlController_EmitOneReturnValue
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerHandleOneReturnValue
-
-	thumb_func_start PlayerHandleOneReturnValue_Duplicate
-PlayerHandleOneReturnValue_Duplicate:
-	push {lr}
-	movs r0, #1
-	movs r1, #0
-	bl BtlController_EmitOneReturnValue_Duplicate
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerHandleOneReturnValue_Duplicate
-
+    .section .text.battle_controller_player_after_playerhandletworeturnvalues, "ax", %progbits
+    .section .text.battle_controller_player_after_playerhandlechosenmonreturnvalue, "ax", %progbits
+    .section .text.battle_controller_player_after_playerhandleonereturnvalue, "ax", %progbits
+    .section .text.battle_controller_player_after_playerhandleonereturnvalue_duplicate, "ax", %progbits
 	thumb_func_start PlayerHandleClearUnusedControllerStateValue
 PlayerHandleClearUnusedControllerStateValue:
 	push {lr}
