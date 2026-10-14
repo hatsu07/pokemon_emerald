@@ -45,6 +45,12 @@ add_agbcc_module(B5810_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEONERETU
     SOURCE battle_controller_link_opponent DEFINES B5810_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEONERETURNVALUE)
 add_agbcc_module(B5810_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEONERETURNVALUE_DUPLICATE battle_controller_link_opponent_linkopponenthandleonereturnvalue_duplicate NO_APPEND
     SOURCE battle_controller_link_opponent DEFINES B5810_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEONERETURNVALUE_DUPLICATE)
+add_agbcc_module(B5811_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLECANTSWITCH battle_controller_link_opponent_linkopponenthandlecantswitch NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5811_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLECANTSWITCH)
+add_agbcc_module(B5811_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEENDBOUNCEEFFECT battle_controller_link_opponent_linkopponenthandleendbounceeffect NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5811_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEENDBOUNCEEFFECT)
+add_agbcc_module(B5811_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLERESETACTIONMOVESELECTION battle_controller_link_opponent_linkopponenthandleresetactionmoveselection NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5811_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLERESETACTIONMOVESELECTION)
 set(B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_opponent_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -96,6 +102,12 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleonereturnvalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleonereturnvalue_duplicate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleonereturnvalue_duplicate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlecantswitch.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandlecantswitch)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleendbounceeffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleendbounceeffect)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleresetactionmoveselection.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleresetactionmoveselection)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -126,6 +138,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechosenmonreturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleonereturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlecantswitch.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleresetactionmoveselection.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_opponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_setcontrollertolinkopponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlegetrawmondata.o"
@@ -150,5 +165,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlechosenmonreturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleonereturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlecantswitch.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleresetactionmoveselection.o"
         "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

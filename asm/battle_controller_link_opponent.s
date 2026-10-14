@@ -5761,14 +5761,7 @@ _08066FC8: .4byte sRuntimeWork6
 _08066FCC: .4byte LinkOpponentDoHitAnimBlinkSpriteEffect
 	thumb_func_end LinkOpponentHandleHitAnimation
 
-	thumb_func_start LinkOpponentHandleCantSwitch
-LinkOpponentHandleCantSwitch:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleCantSwitch
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlecantswitch, "ax", %progbits
 
 	thumb_func_start LinkOpponentHandlePlaySE
 LinkOpponentHandlePlaySE:
@@ -6367,14 +6360,7 @@ _080674A0: .4byte gBattlerStatusSummaryTaskId
 _080674A4: .4byte Task_HidePartyStatusSummary
 	thumb_func_end LinkOpponentHandleHidePartyStatusSummary
 
-	thumb_func_start LinkOpponentHandleEndBounceEffect
-LinkOpponentHandleEndBounceEffect:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleEndBounceEffect
+    .section .text.battle_controller_link_opponent_after_linkopponenthandleendbounceeffect, "ax", %progbits
 
 	thumb_func_start LinkOpponentHandleSpriteInvisibility
 LinkOpponentHandleSpriteInvisibility:
@@ -6497,14 +6483,7 @@ _080675A0: .4byte gActiveBattler
 _080675A4: .4byte gBattleBufferA + 2
 	thumb_func_end LinkOpponentHandleLinkStandbyMsg
 
-	thumb_func_start LinkOpponentHandleResetActionMoveSelection
-LinkOpponentHandleResetActionMoveSelection:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleResetActionMoveSelection
+    .section .text.battle_controller_link_opponent_after_linkopponenthandleresetactionmoveselection, "ax", %progbits
 
 	thumb_func_start LinkOpponentHandleEndLinkBattle
 LinkOpponentHandleEndLinkBattle:

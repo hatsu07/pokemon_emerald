@@ -51,6 +51,8 @@ add_agbcc_module(B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECMD42 bat
     SOURCE battle_controller_link_partner DEFINES B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECMD42)
 add_agbcc_module(B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEENDBOUNCEEFFECT battle_controller_link_partner_linkpartnerhandleendbounceeffect NO_APPEND
     SOURCE battle_controller_link_partner DEFINES B5810_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEENDBOUNCEEFFECT)
+add_agbcc_module(B5811_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLERESETACTIONMOVESELECTION battle_controller_link_partner_linkpartnerhandleresetactionmoveselection NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5811_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLERESETACTIONMOVESELECTION)
 set(B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_partner_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -108,6 +110,8 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlecmd42)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleendbounceeffect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleendbounceeffect)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleresetactionmoveselection.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleresetactionmoveselection)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -141,6 +145,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleonereturnvalue_duplicate.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlecmd42.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleresetactionmoveselection.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_partner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_setcontrollertolinkpartner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlegetrawmondata.o"
@@ -168,5 +173,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleonereturnvalue_duplicate.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlecmd42.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleresetactionmoveselection.o"
         "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)

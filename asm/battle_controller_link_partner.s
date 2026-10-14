@@ -5889,14 +5889,7 @@ _0814E0EC: .4byte gActiveBattler
 _0814E0F0: .4byte gBattleBufferA + 2
 	thumb_func_end LinkPartnerHandleLinkStandbyMsg
 
-	thumb_func_start LinkPartnerHandleResetActionMoveSelection
-LinkPartnerHandleResetActionMoveSelection:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleResetActionMoveSelection
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleresetactionmoveselection, "ax", %progbits
 
 	thumb_func_start LinkPartnerHandleCmd55
 LinkPartnerHandleCmd55:
