@@ -1052,15 +1052,7 @@ _08187752:
 _0818776C: .4byte gEnemyParty
 	thumb_func_end CopyRecordedOpponentMonData
 
-	thumb_func_start RecordedOpponentHandleGetRawMonData
-RecordedOpponentHandleGetRawMonData:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleGetRawMonData
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlegetrawmondata, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleSetMonData
 RecordedOpponentHandleSetMonData:
 	push {r4, r5, lr}
@@ -2922,15 +2914,7 @@ _08188764: .4byte sRuntimeWork6
 _08188768: .4byte RecordedOpponentCompleteOnBattlerSpriteCallbackDummy
 	thumb_func_end RecordedOpponentHandleDrawTrainerPic
 
-	thumb_func_start RecordedOpponentHandleTrainerSlide
-RecordedOpponentHandleTrainerSlide:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleTrainerSlide
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandletrainerslide, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleTrainerSlideBack
 RecordedOpponentHandleTrainerSlideBack:
 	push {r4, r5, r6, lr}
@@ -3096,42 +3080,10 @@ _081888C8: .4byte sRuntimeWork6
 _081888CC: .4byte RecordedOpponentHideHealthboxAfterMonFaint
 	thumb_func_end RecordedOpponentHandleFaintAnimation
 
-	thumb_func_start RecordedOpponentHandlePaletteFade
-RecordedOpponentHandlePaletteFade:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandlePaletteFade
-
-	thumb_func_start RecordedOpponentHandleSuccessBallThrowAnim
-RecordedOpponentHandleSuccessBallThrowAnim:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleSuccessBallThrowAnim
-
-	thumb_func_start RecordedOpponentHandleBallThrowAnim
-RecordedOpponentHandleBallThrowAnim:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleBallThrowAnim
-
-	thumb_func_start RecordedOpponentHandlePause
-RecordedOpponentHandlePause:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandlePause
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlepalettefade, "ax", %progbits
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlesuccessballthrowanim, "ax", %progbits
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleballthrowanim, "ax", %progbits
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlepause, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleMoveAnimation
 RecordedOpponentHandleMoveAnimation:
 	push {r4, r5, r6, lr}
@@ -3510,15 +3462,7 @@ _08188C08: .4byte sRuntimeWork6
 _08188C0C: .4byte RecordedOpponentCompleteOnInactiveTextPrinter
 	thumb_func_end RecordedOpponentHandlePrintString
 
-	thumb_func_start RecordedOpponentHandlePrintSelectionString
-RecordedOpponentHandlePrintSelectionString:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandlePrintSelectionString
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleprintselectionstring, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleChooseAction
 RecordedOpponentHandleChooseAction:
 	push {lr}
@@ -3538,15 +3482,7 @@ RecordedOpponentHandleChooseAction:
 _08188C3C: .4byte gActiveBattler
 	thumb_func_end RecordedOpponentHandleChooseAction
 
-	thumb_func_start RecordedOpponentHandleYesNoBox
-RecordedOpponentHandleYesNoBox:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleYesNoBox
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleyesnobox, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleChooseMove
 RecordedOpponentHandleChooseMove:
 	push {r4, r5, lr}
@@ -3592,15 +3528,7 @@ _08188C98:
 _08188CA4: .4byte gActiveBattler
 	thumb_func_end RecordedOpponentHandleChooseMove
 
-	thumb_func_start RecordedOpponentHandleChooseItem
-RecordedOpponentHandleChooseItem:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleChooseItem
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlechooseitem, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleChoosePokemon
 RecordedOpponentHandleChoosePokemon:
 	push {r4, lr}
@@ -3630,15 +3558,7 @@ _08188CE8: .4byte gActiveBattler
 _08188CEC: .4byte gBattleStruct
 	thumb_func_end RecordedOpponentHandleChoosePokemon
 
-	thumb_func_start RecordedOpponentHandleCmd23
-RecordedOpponentHandleCmd23:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleCmd23
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlecmd23, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleHealthBarUpdate
 RecordedOpponentHandleHealthBarUpdate:
 	push {r4, r5, r6, r7, lr}
@@ -3747,15 +3667,7 @@ _08188DE4: .4byte gActiveBattler
 _08188DE8: .4byte RecordedOpponentCompleteOnHealthbarDone
 	thumb_func_end RecordedOpponentHandleHealthBarUpdate
 
-	thumb_func_start RecordedOpponentHandleExpUpdate
-RecordedOpponentHandleExpUpdate:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleExpUpdate
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleexpupdate, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleStatusIconUpdate
 RecordedOpponentHandleStatusIconUpdate:
 	push {r4, lr}
@@ -3863,87 +3775,15 @@ _08188ED0: .4byte sRuntimeWork6
 _08188ED4: .4byte RecordedOpponentCompleteOnFinishedStatusAnimation
 	thumb_func_end RecordedOpponentHandleStatusAnimation
 
-	thumb_func_start RecordedOpponentHandleStatusXor
-RecordedOpponentHandleStatusXor:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleStatusXor
-
-	thumb_func_start RecordedOpponentHandleDataTransfer
-RecordedOpponentHandleDataTransfer:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleDataTransfer
-
-	thumb_func_start RecordedOpponentHandleDMA3Transfer
-RecordedOpponentHandleDMA3Transfer:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleDMA3Transfer
-
-	thumb_func_start RecordedOpponentHandlePlayBGM
-RecordedOpponentHandlePlayBGM:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandlePlayBGM
-
-	thumb_func_start RecordedOpponentHandleCmd32
-RecordedOpponentHandleCmd32:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleCmd32
-
-	thumb_func_start RecordedOpponentHandleTwoReturnValues
-RecordedOpponentHandleTwoReturnValues:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleTwoReturnValues
-
-	thumb_func_start RecordedOpponentHandleChosenMonReturnValue
-RecordedOpponentHandleChosenMonReturnValue:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleChosenMonReturnValue
-
-	thumb_func_start RecordedOpponentHandleOneReturnValue
-RecordedOpponentHandleOneReturnValue:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleOneReturnValue
-
-	thumb_func_start RecordedOpponentHandleOneReturnValue_Duplicate
-RecordedOpponentHandleOneReturnValue_Duplicate:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleOneReturnValue_Duplicate
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlestatusxor, "ax", %progbits
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandledatatransfer, "ax", %progbits
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandledma3transfer, "ax", %progbits
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleplaybgm, "ax", %progbits
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlecmd32, "ax", %progbits
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandletworeturnvalues, "ax", %progbits
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlechosenmonreturnvalue, "ax", %progbits
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleonereturnvalue, "ax", %progbits
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleonereturnvalue_duplicate, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleClearUnusedControllerStateValue
 RecordedOpponentHandleClearUnusedControllerStateValue:
 	push {lr}
@@ -4080,15 +3920,7 @@ _08189040: .4byte sRuntimeWork6
 _08189044: .4byte RecordedOpponentDoHitAnimBlinkSpriteEffect
 	thumb_func_end RecordedOpponentHandleHitAnimation
 
-	thumb_func_start RecordedOpponentHandleCmd42
-RecordedOpponentHandleCmd42:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleCmd42
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlecmd42, "ax", %progbits
 	thumb_func_start RecordedOpponentHandlePlaySE
 RecordedOpponentHandlePlaySE:
 	push {r4, lr}
@@ -4686,15 +4518,7 @@ _08189518: .4byte gBattlerStatusSummaryTaskId
 _0818951C: .4byte Task_HidePartyStatusSummary
 	thumb_func_end RecordedOpponentHandleHidePartyStatusSummary
 
-	thumb_func_start RecordedOpponentHandleEndBounceEffect
-RecordedOpponentHandleEndBounceEffect:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleEndBounceEffect
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleendbounceeffect, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleSpriteInvisibility
 RecordedOpponentHandleSpriteInvisibility:
 	push {r4, lr}
@@ -4795,24 +4619,8 @@ _081895EC: .4byte sRuntimeWork6
 _081895F0: .4byte RecordedOpponentCompleteOnFinishedBattleAnimation
 	thumb_func_end RecordedOpponentHandleBattleAnimation
 
-	thumb_func_start RecordedOpponentHandleLinkStandbyMsg
-RecordedOpponentHandleLinkStandbyMsg:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleLinkStandbyMsg
-
-	thumb_func_start RecordedOpponentHandleResetActionMoveSelection
-RecordedOpponentHandleResetActionMoveSelection:
-	push {lr}
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandleResetActionMoveSelection
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlelinkstandbymsg, "ax", %progbits
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleresetactionmoveselection, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleCmd55
 RecordedOpponentHandleCmd55:
 	push {lr}

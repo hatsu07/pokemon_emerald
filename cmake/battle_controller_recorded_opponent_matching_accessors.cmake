@@ -1,0 +1,158 @@
+# Batch5816 original-position matching C composite for battle_controller_recorded_opponent
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEGETRAWMONDATA battle_controller_recorded_opponent_recordedopponenthandlegetrawmondata NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEGETRAWMONDATA)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLETRAINERSLIDE battle_controller_recorded_opponent_recordedopponenthandletrainerslide NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLETRAINERSLIDE)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPALETTEFADE battle_controller_recorded_opponent_recordedopponenthandlepalettefade NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPALETTEFADE)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLESUCCESSBALLTHROWANIM battle_controller_recorded_opponent_recordedopponenthandlesuccessballthrowanim NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLESUCCESSBALLTHROWANIM)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEBALLTHROWANIM battle_controller_recorded_opponent_recordedopponenthandleballthrowanim NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEBALLTHROWANIM)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPAUSE battle_controller_recorded_opponent_recordedopponenthandlepause NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPAUSE)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPRINTSELECTIONSTRING battle_controller_recorded_opponent_recordedopponenthandleprintselectionstring NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPRINTSELECTIONSTRING)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEYESNOBOX battle_controller_recorded_opponent_recordedopponenthandleyesnobox NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEYESNOBOX)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECHOOSEITEM battle_controller_recorded_opponent_recordedopponenthandlechooseitem NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECHOOSEITEM)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECMD23 battle_controller_recorded_opponent_recordedopponenthandlecmd23 NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECMD23)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEEXPUPDATE battle_controller_recorded_opponent_recordedopponenthandleexpupdate NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEEXPUPDATE)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLESTATUSXOR battle_controller_recorded_opponent_recordedopponenthandlestatusxor NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLESTATUSXOR)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEDATATRANSFER battle_controller_recorded_opponent_recordedopponenthandledatatransfer NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEDATATRANSFER)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEDMA3TRANSFER battle_controller_recorded_opponent_recordedopponenthandledma3transfer NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEDMA3TRANSFER)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPLAYBGM battle_controller_recorded_opponent_recordedopponenthandleplaybgm NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPLAYBGM)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECMD32 battle_controller_recorded_opponent_recordedopponenthandlecmd32 NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECMD32)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLETWORETURNVALUES battle_controller_recorded_opponent_recordedopponenthandletworeturnvalues NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLETWORETURNVALUES)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECHOSENMONRETURNVALUE battle_controller_recorded_opponent_recordedopponenthandlechosenmonreturnvalue NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECHOSENMONRETURNVALUE)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEONERETURNVALUE battle_controller_recorded_opponent_recordedopponenthandleonereturnvalue NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEONERETURNVALUE)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEONERETURNVALUE_DUPLICATE battle_controller_recorded_opponent_recordedopponenthandleonereturnvalue_duplicate NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEONERETURNVALUE_DUPLICATE)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECMD42 battle_controller_recorded_opponent_recordedopponenthandlecmd42 NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECMD42)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEENDBOUNCEEFFECT battle_controller_recorded_opponent_recordedopponenthandleendbounceeffect NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEENDBOUNCEEFFECT)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLELINKSTANDBYMSG battle_controller_recorded_opponent_recordedopponenthandlelinkstandbymsg NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLELINKSTANDBYMSG)
+add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLERESETACTIONMOVESELECTION battle_controller_recorded_opponent_recordedopponenthandleresetactionmoveselection NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLERESETACTIONMOVESELECTION)
+set(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/b5816_recorded_opponent_matching_partial.ld")
+file(WRITE "${B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT}"
+    "SECTIONS {\n"
+    "  .text 0 : {\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlegetrawmondata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlegetrawmondata)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandletrainerslide.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandletrainerslide)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlepalettefade.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlepalettefade)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlesuccessballthrowanim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlesuccessballthrowanim)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleballthrowanim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandleballthrowanim)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlepause.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlepause)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleprintselectionstring.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandleprintselectionstring)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleyesnobox.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandleyesnobox)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlechooseitem.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlechooseitem)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlecmd23.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlecmd23)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleexpupdate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandleexpupdate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlestatusxor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlestatusxor)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandledatatransfer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandledatatransfer)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandledma3transfer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandledma3transfer)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleplaybgm.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandleplaybgm)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlecmd32.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlecmd32)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandletworeturnvalues.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandletworeturnvalues)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlechosenmonreturnvalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlechosenmonreturnvalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleonereturnvalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandleonereturnvalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleonereturnvalue_duplicate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandleonereturnvalue_duplicate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlecmd42.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlecmd42)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleendbounceeffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandleendbounceeffect)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlelinkstandbymsg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlelinkstandbymsg)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleresetactionmoveselection.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandleresetactionmoveselection)\n"
+    "  }\n"
+    "}\n")
+add_custom_command(OUTPUT "${ASM_BUILD_DIR}/battle_controller_recorded_opponent_matching.o"
+    COMMAND ${LD} -r -T "${B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT}" -o "${ASM_BUILD_DIR}/battle_controller_recorded_opponent_matching.o"
+        "${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlegetrawmondata.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandletrainerslide.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlepalettefade.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlesuccessballthrowanim.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleballthrowanim.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlepause.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleprintselectionstring.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleyesnobox.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlechooseitem.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlecmd23.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleexpupdate.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlestatusxor.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandledatatransfer.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandledma3transfer.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleplaybgm.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlecmd32.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandletworeturnvalues.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlechosenmonreturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleonereturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlecmd42.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlelinkstandbymsg.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleresetactionmoveselection.o"
+    DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlegetrawmondata.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandletrainerslide.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlepalettefade.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlesuccessballthrowanim.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleballthrowanim.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlepause.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleprintselectionstring.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleyesnobox.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlechooseitem.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlecmd23.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleexpupdate.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlestatusxor.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandledatatransfer.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandledma3transfer.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleplaybgm.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlecmd32.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandletworeturnvalues.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlechosenmonreturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleonereturnvalue.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlecmd42.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlelinkstandbymsg.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleresetactionmoveselection.o"
+        "${B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT}"
+    VERBATIM)

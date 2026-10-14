@@ -1,0 +1,101 @@
+/* Batch5816: matching C functions from original ASM owner battle_controller_recorded_opponent. */
+#if defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEGETRAWMONDATA) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLETRAINERSLIDE) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPALETTEFADE) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLESUCCESSBALLTHROWANIM) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEBALLTHROWANIM) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPAUSE) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPRINTSELECTIONSTRING) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEYESNOBOX) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECHOOSEITEM) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECMD23) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEEXPUPDATE) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLESTATUSXOR) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEDATATRANSFER) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEDMA3TRANSFER) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPLAYBGM) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECMD32) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLETWORETURNVALUES) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECHOSENMONRETURNVALUE) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEONERETURNVALUE) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEONERETURNVALUE_DUPLICATE) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECMD42) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEENDBOUNCEEFFECT) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLELINKSTANDBYMSG) || defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLERESETACTIONMOVESELECTION)
+typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
+#if defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEGETRAWMONDATA)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleGetRawMonData(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLETRAINERSLIDE)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleTrainerSlide(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPALETTEFADE)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandlePaletteFade(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLESUCCESSBALLTHROWANIM)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleSuccessBallThrowAnim(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEBALLTHROWANIM)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleBallThrowAnim(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPAUSE)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandlePause(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPRINTSELECTIONSTRING)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandlePrintSelectionString(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEYESNOBOX)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleYesNoBox(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECHOOSEITEM)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleChooseItem(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECMD23)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleCmd23(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEEXPUPDATE)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleExpUpdate(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLESTATUSXOR)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleStatusXor(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEDATATRANSFER)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleDataTransfer(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEDMA3TRANSFER)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleDMA3Transfer(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPLAYBGM)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandlePlayBGM(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECMD32)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleCmd32(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLETWORETURNVALUES)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleTwoReturnValues(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECHOSENMONRETURNVALUE)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleChosenMonReturnValue(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEONERETURNVALUE)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleOneReturnValue(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEONERETURNVALUE_DUPLICATE)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleOneReturnValue_Duplicate(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECMD42)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleCmd42(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEENDBOUNCEEFFECT)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleEndBounceEffect(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLELINKSTANDBYMSG)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleLinkStandbyMsg(void) { RecordedOpponentBufferExecCompleted(); }
+
+#elif defined(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLERESETACTIONMOVESELECTION)
+extern void RecordedOpponentBufferExecCompleted(void);
+void RecordedOpponentHandleResetActionMoveSelection(void) { RecordedOpponentBufferExecCompleted(); }
+
+#endif
+#endif
