@@ -3548,37 +3548,9 @@ IsRematchTrainerIn:
 _080B1B1C: .4byte gRematchTable
 	thumb_func_end IsRematchTrainerIn
 
-	thumb_func_start GetRematchTrainerId
-GetRematchTrainerId:
-	push {lr}
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	ldr r0, _080B1B38
-	bl GetRematchTrainerIdFromTable
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080B1B38: .4byte gRematchTable
-	thumb_func_end GetRematchTrainerId
+    .section .text.battle_setup_after_getrematchtrainerid, "ax", %progbits
 
-	thumb_func_start GetLastBeatenRematchTrainerId
-GetLastBeatenRematchTrainerId:
-	push {lr}
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	ldr r0, _080B1B54
-	bl GetLastBeatenRematchTrainerIdFromTable
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080B1B54: .4byte gRematchTable
-	thumb_func_end GetLastBeatenRematchTrainerId
+    .section .text.battle_setup_after_getlastbeatenrematchtrainerid, "ax", %progbits
 
 	thumb_func_start ShouldTryRematchBattle
 ShouldTryRematchBattle:

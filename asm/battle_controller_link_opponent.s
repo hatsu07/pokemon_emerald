@@ -2631,14 +2631,7 @@ _080654C6:
 _080654E0: .4byte gEnemyParty
 	thumb_func_end CopyLinkOpponentMonData
 
-	thumb_func_start LinkOpponentHandleGetRawMonData
-LinkOpponentHandleGetRawMonData:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleGetRawMonData
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlegetrawmondata, "ax", %progbits
 
 	thumb_func_start LinkOpponentHandleSetMonData
 LinkOpponentHandleSetMonData:
@@ -4983,41 +4976,13 @@ _080668C8: .4byte sRuntimeWork6
 _080668CC: .4byte HideHealthboxAfterMonFaint
 	thumb_func_end LinkOpponentHandleFaintAnimation
 
-	thumb_func_start LinkOpponentHandlePaletteFade
-LinkOpponentHandlePaletteFade:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandlePaletteFade
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlepalettefade, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleSuccessBallThrowAnim
-LinkOpponentHandleSuccessBallThrowAnim:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleSuccessBallThrowAnim
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlesuccessballthrowanim, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleBallThrowAnim
-LinkOpponentHandleBallThrowAnim:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleBallThrowAnim
+    .section .text.battle_controller_link_opponent_after_linkopponenthandleballthrowanim, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandlePause
-LinkOpponentHandlePause:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandlePause
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlepause, "ax", %progbits
 
 	thumb_func_start LinkOpponentHandleMoveAnimation
 LinkOpponentHandleMoveAnimation:
@@ -5411,41 +5376,13 @@ _08066C28: .4byte sRuntimeWork6
 _08066C2C: .4byte LinkOpponentCompleteOnInactiveTextPrinter
 	thumb_func_end LinkOpponentHandlePrintString
 
-	thumb_func_start LinkOpponentHandlePrintSelectionString
-LinkOpponentHandlePrintSelectionString:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandlePrintSelectionString
+    .section .text.battle_controller_link_opponent_after_linkopponenthandleprintselectionstring, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleChooseAction
-LinkOpponentHandleChooseAction:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleChooseAction
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlechooseaction, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleYesNoBox
-LinkOpponentHandleYesNoBox:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleYesNoBox
+    .section .text.battle_controller_link_opponent_after_linkopponenthandleyesnobox, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleChooseMove
-LinkOpponentHandleChooseMove:
-	push {lr}
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandleChooseMove
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlechoosemove, "ax", %progbits
 
 	thumb_func_start LinkOpponentHandleChooseItem
 LinkOpponentHandleChooseItem:

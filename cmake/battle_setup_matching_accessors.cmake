@@ -19,6 +19,10 @@ add_agbcc_module(B5800_BATTLE_SETUP_RESETTRAINEROPPONENTIDS battle_setup_resettr
     SOURCE battle_setup DEFINES B5800_BATTLE_SETUP_RESETTRAINEROPPONENTIDS)
 add_agbcc_module(B5800_BATTLE_SETUP_CLEARTRAINERFLAG battle_setup_cleartrainerflag NO_APPEND
     SOURCE battle_setup DEFINES B5800_BATTLE_SETUP_CLEARTRAINERFLAG)
+add_agbcc_module(B5804_BATTLE_SETUP_GETREMATCHTRAINERID battle_setup_getrematchtrainerid NO_APPEND
+    SOURCE battle_setup DEFINES B5804_BATTLE_SETUP_GETREMATCHTRAINERID)
+add_agbcc_module(B5804_BATTLE_SETUP_GETLASTBEATENREMATCHTRAINERID battle_setup_getlastbeatenrematchtrainerid NO_APPEND
+    SOURCE battle_setup DEFINES B5804_BATTLE_SETUP_GETLASTBEATENREMATCHTRAINERID)
 set(B5760_BATTLE_SETUP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_setup_matching_partial.ld")
 file(WRITE "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -44,6 +48,10 @@ file(WRITE "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainerwonspeech)\n"
     "    \"${C_BUILD_DIR}/battle_setup_gettrainercantbattlespeech.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainercantbattlespeech)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_getrematchtrainerid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_getrematchtrainerid)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_getlastbeatenrematchtrainerid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_getlastbeatenrematchtrainerid)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -61,6 +69,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_setup_gettrainercantbattlespeech.o"
         "${C_BUILD_DIR}/battle_setup_resettraineropponentids.o"
         "${C_BUILD_DIR}/battle_setup_cleartrainerflag.o"
+        "${C_BUILD_DIR}/battle_setup_getrematchtrainerid.o"
+        "${C_BUILD_DIR}/battle_setup_getlastbeatenrematchtrainerid.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_setup.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerbflag.o"
         "${C_BUILD_DIR}/battle_setup_gettraineraflag.o"
@@ -72,5 +82,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_setup_gettrainercantbattlespeech.o"
         "${C_BUILD_DIR}/battle_setup_resettraineropponentids.o"
         "${C_BUILD_DIR}/battle_setup_cleartrainerflag.o"
+        "${C_BUILD_DIR}/battle_setup_getrematchtrainerid.o"
+        "${C_BUILD_DIR}/battle_setup_getlastbeatenrematchtrainerid.o"
         "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     VERBATIM)

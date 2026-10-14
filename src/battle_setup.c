@@ -1,5 +1,5 @@
 /* Batch5760: matching C functions from original ASM owner battle_setup. */
-#if defined(B5760_BATTLE_SETUP_GETTRAINERBATTLEMODE) || defined(B5762_BATTLE_SETUP_GETTRAINERBFLAG) || defined(B5762_BATTLE_SETUP_GETTRAINERAFLAG) || defined(B5762_BATTLE_SETUP_HASTRAINERBEENFOUGHT) || defined(B5762_BATTLE_SETUP_SETTRAINERFLAG) || defined(B5762_BATTLE_SETUP_GETTRAINERWONSPEECH) || defined(B5762_BATTLE_SETUP_GETTRAINERCANTBATTLESPEECH) || defined(B5774_BATTLE_SETUP_SETBATTLEDTRAINERFLAG) || defined(B5800_BATTLE_SETUP_RESETTRAINEROPPONENTIDS) || defined(B5800_BATTLE_SETUP_CLEARTRAINERFLAG)
+#if defined(B5760_BATTLE_SETUP_GETTRAINERBATTLEMODE) || defined(B5762_BATTLE_SETUP_GETTRAINERBFLAG) || defined(B5762_BATTLE_SETUP_GETTRAINERAFLAG) || defined(B5762_BATTLE_SETUP_HASTRAINERBEENFOUGHT) || defined(B5762_BATTLE_SETUP_SETTRAINERFLAG) || defined(B5762_BATTLE_SETUP_GETTRAINERWONSPEECH) || defined(B5762_BATTLE_SETUP_GETTRAINERCANTBATTLESPEECH) || defined(B5774_BATTLE_SETUP_SETBATTLEDTRAINERFLAG) || defined(B5800_BATTLE_SETUP_RESETTRAINEROPPONENTIDS) || defined(B5800_BATTLE_SETUP_CLEARTRAINERFLAG) || defined(B5804_BATTLE_SETUP_GETREMATCHTRAINERID) || defined(B5804_BATTLE_SETUP_GETLASTBEATENREMATCHTRAINERID)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
 #if defined(B5760_BATTLE_SETUP_GETTRAINERBATTLEMODE)
 extern u8 sTrainerBattleMode;
@@ -42,6 +42,16 @@ void ResetTrainerOpponentIds(void) { gTrainerBattleOpponent_A = 0; gTrainerBattl
 extern void FlagSet(u16);
 /* The original JP routine invokes FlagSet despite the historical name. */
 void ClearTrainerFlag(u16 id) { FlagSet((u16)(id + 0x500)); }
+
+#elif defined(B5804_BATTLE_SETUP_GETREMATCHTRAINERID)
+extern const u8 gRematchTable[];
+extern u16 GetRematchTrainerIdFromTable(const void *, u16);
+u16 GetRematchTrainerId(u16 id) { return GetRematchTrainerIdFromTable(gRematchTable, id); }
+
+#elif defined(B5804_BATTLE_SETUP_GETLASTBEATENREMATCHTRAINERID)
+extern const u8 gRematchTable[];
+extern u16 GetLastBeatenRematchTrainerIdFromTable(const void *, u16);
+u16 GetLastBeatenRematchTrainerId(u16 id) { return GetLastBeatenRematchTrainerIdFromTable(gRematchTable, id); }
 
 #endif
 #endif
