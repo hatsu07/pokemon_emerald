@@ -5186,14 +5186,7 @@ _0818C1B4: .4byte sRuntimeWork6
 _0818C1B8: .4byte RecordedPlayerCompleteOnInactiveTextPrinter
 	thumb_func_end RecordedPlayerHandlePrintString
 
-	thumb_func_start RecordedPlayerHandlePrintSelectionString
-RecordedPlayerHandlePrintSelectionString:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandlePrintSelectionString
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandleprintselectionstring, "ax", %progbits
 
 	thumb_func_start ChooseActionInBattlePalace
 ChooseActionInBattlePalace:
@@ -5265,14 +5258,7 @@ _0818C24E:
 _0818C254: .4byte gActiveBattler
 	thumb_func_end RecordedPlayerHandleChooseAction
 
-	thumb_func_start RecordedPlayerHandleYesNoBox
-RecordedPlayerHandleYesNoBox:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleYesNoBox
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandleyesnobox, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleChooseMove
 RecordedPlayerHandleChooseMove:
@@ -5319,14 +5305,7 @@ _0818C2B0:
 _0818C2BC: .4byte gActiveBattler
 	thumb_func_end RecordedPlayerHandleChooseMove
 
-	thumb_func_start RecordedPlayerHandleChooseItem
-RecordedPlayerHandleChooseItem:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleChooseItem
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlechooseitem, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleChoosePokemon
 RecordedPlayerHandleChoosePokemon:
@@ -5357,14 +5336,7 @@ _0818C300: .4byte gActiveBattler
 _0818C304: .4byte gBattleStruct
 	thumb_func_end RecordedPlayerHandleChoosePokemon
 
-	thumb_func_start RecordedPlayerHandleCmd23
-RecordedPlayerHandleCmd23:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleCmd23
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlecmd23, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleHealthBarUpdate
 RecordedPlayerHandleHealthBarUpdate:
@@ -5481,14 +5453,7 @@ _0818C40C: .4byte gActiveBattler
 _0818C410: .4byte RecordedPlayerCompleteOnHealthbarDone
 	thumb_func_end RecordedPlayerHandleHealthBarUpdate
 
-	thumb_func_start RecordedPlayerHandleExpUpdate
-RecordedPlayerHandleExpUpdate:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleExpUpdate
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandleexpupdate, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleStatusIconUpdate
 RecordedPlayerHandleStatusIconUpdate:
@@ -5597,14 +5562,7 @@ _0818C4F8: .4byte sRuntimeWork6
 _0818C4FC: .4byte RecordedPlayerCompleteOnFinishedStatusAnimation
 	thumb_func_end RecordedPlayerHandleStatusAnimation
 
-	thumb_func_start RecordedPlayerHandleStatusXor
-RecordedPlayerHandleStatusXor:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleStatusXor
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlestatusxor, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleDataTransfer
 RecordedPlayerHandleDataTransfer:

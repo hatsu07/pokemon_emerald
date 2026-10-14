@@ -5352,14 +5352,7 @@ _081BD734: .4byte sRuntimeWork6
 _081BD738: .4byte CompleteOnInactiveTextPrinter2
 	thumb_func_end PlayerPartnerHandlePrintString
 
-	thumb_func_start PlayerPartnerHandlePrintSelectionString
-PlayerPartnerHandlePrintSelectionString:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandlePrintSelectionString
+    .section .text.battle_controller_player_partner_after_playerpartnerhandleprintselectionstring, "ax", %progbits
 
 	thumb_func_start PlayerPartnerHandleChooseAction
 PlayerPartnerHandleChooseAction:
@@ -5371,14 +5364,7 @@ PlayerPartnerHandleChooseAction:
 	.align 2, 0
 	thumb_func_end PlayerPartnerHandleChooseAction
 
-	thumb_func_start PlayerPartnerHandleYesNoBox
-PlayerPartnerHandleYesNoBox:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleYesNoBox
+    .section .text.battle_controller_player_partner_after_playerpartnerhandleyesnobox, "ax", %progbits
 
 	thumb_func_start PlayerPartnerHandleChooseMove
 PlayerPartnerHandleChooseMove:
@@ -5458,14 +5444,7 @@ _081BD804: .4byte gAbsentBattlerFlags
 _081BD808: .4byte gBitTable
 	thumb_func_end PlayerPartnerHandleChooseMove
 
-	thumb_func_start PlayerPartnerHandleChooseItem
-PlayerPartnerHandleChooseItem:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleChooseItem
+    .section .text.battle_controller_player_partner_after_playerpartnerhandlechooseitem, "ax", %progbits
 
 	thumb_func_start PlayerPartnerHandleChoosePokemon
 PlayerPartnerHandleChoosePokemon:
@@ -5533,14 +5512,7 @@ _081BD898: .4byte gActiveBattler
 _081BD89C: .4byte gBattleStruct
 	thumb_func_end PlayerPartnerHandleChoosePokemon
 
-	thumb_func_start PlayerPartnerHandleCmd23
-PlayerPartnerHandleCmd23:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleCmd23
+    .section .text.battle_controller_player_partner_after_playerpartnerhandlecmd23, "ax", %progbits
 
 	thumb_func_start PlayerPartnerHandleHealthBarUpdate
 PlayerPartnerHandleHealthBarUpdate:
@@ -5830,23 +5802,9 @@ _081BDB10: .4byte sRuntimeWork6
 _081BDB14: .4byte CompleteOnFinishedStatusAnimation
 	thumb_func_end PlayerPartnerHandleStatusAnimation
 
-	thumb_func_start PlayerPartnerHandleStatusXor
-PlayerPartnerHandleStatusXor:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleStatusXor
+    .section .text.battle_controller_player_partner_after_playerpartnerhandlestatusxor, "ax", %progbits
 
-	thumb_func_start PlayerPartnerHandleDataTransfer
-PlayerPartnerHandleDataTransfer:
-	push {lr}
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleDataTransfer
+    .section .text.battle_controller_player_partner_after_playerpartnerhandledatatransfer, "ax", %progbits
 
 	thumb_func_start PlayerPartnerHandleDMA3Transfer
 PlayerPartnerHandleDMA3Transfer:

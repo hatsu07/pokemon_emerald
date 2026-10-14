@@ -13,6 +13,18 @@ add_agbcc_module(B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEBAL
     SOURCE battle_controller_recorded_player DEFINES B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEBALLTHROWANIM)
 add_agbcc_module(B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEPAUSE battle_controller_recorded_player_recordedplayerhandlepause NO_APPEND
     SOURCE battle_controller_recorded_player DEFINES B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEPAUSE)
+add_agbcc_module(B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEPRINTSELECTIONSTRING battle_controller_recorded_player_recordedplayerhandleprintselectionstring NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEPRINTSELECTIONSTRING)
+add_agbcc_module(B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEYESNOBOX battle_controller_recorded_player_recordedplayerhandleyesnobox NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEYESNOBOX)
+add_agbcc_module(B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECHOOSEITEM battle_controller_recorded_player_recordedplayerhandlechooseitem NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECHOOSEITEM)
+add_agbcc_module(B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECMD23 battle_controller_recorded_player_recordedplayerhandlecmd23 NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECMD23)
+add_agbcc_module(B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEEXPUPDATE battle_controller_recorded_player_recordedplayerhandleexpupdate NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEEXPUPDATE)
+add_agbcc_module(B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLESTATUSXOR battle_controller_recorded_player_recordedplayerhandlestatusxor NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5808_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLESTATUSXOR)
 set(B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_recorded_player_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -32,6 +44,18 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleballthrowanim)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlepause.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlepause)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleprintselectionstring.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleprintselectionstring)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleyesnobox.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleyesnobox)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechooseitem.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlechooseitem)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecmd23.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlecmd23)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleexpupdate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleexpupdate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlestatusxor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlestatusxor)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -46,6 +70,12 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlesuccessballthrowanim.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleballthrowanim.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlepause.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleprintselectionstring.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleyesnobox.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechooseitem.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecmd23.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleexpupdate.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlestatusxor.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_player.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_setcontrollertorecordedplayer.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o"
@@ -54,5 +84,11 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlesuccessballthrowanim.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleballthrowanim.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlepause.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleprintselectionstring.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleyesnobox.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechooseitem.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecmd23.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleexpupdate.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlestatusxor.o"
         "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)

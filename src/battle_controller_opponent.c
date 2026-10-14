@@ -1,5 +1,5 @@
 /* Batch5760: matching C functions from original ASM owner battle_controller_opponent. */
-#if defined(B5795_BATTLE_CONTROLLER_OPPONENT_SETCONTROLLERTOOPPONENT) || defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEPALETTEFADE) || defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLESUCCESSBALLTHROWANIM) || defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEBALLTHROW) || defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEPAUSE) || defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEPRINTSELECTIONSTRING) || defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEYESNOBOX)
+#if defined(B5795_BATTLE_CONTROLLER_OPPONENT_SETCONTROLLERTOOPPONENT) || defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEPALETTEFADE) || defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLESUCCESSBALLTHROWANIM) || defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEBALLTHROW) || defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEPAUSE) || defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEPRINTSELECTIONSTRING) || defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEYESNOBOX) || defined(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECMD23) || defined(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEEXPUPDATE) || defined(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLESTATUSXOR) || defined(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEDATATRANSFER) || defined(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEDMA3TRANSFER) || defined(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEPLAYBGM)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
 #if defined(B5795_BATTLE_CONTROLLER_OPPONENT_SETCONTROLLERTOOPPONENT)
 extern void (*sRuntimeWork6[])(void);
@@ -29,6 +29,30 @@ void OpponentHandlePrintSelectionString(void) { OpponentBufferExecCompleted(); }
 #elif defined(B5807_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEYESNOBOX)
 extern void OpponentBufferExecCompleted(void);
 void OpponentHandleYesNoBox(void) { OpponentBufferExecCompleted(); }
+
+#elif defined(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECMD23)
+extern void OpponentBufferExecCompleted(void);
+void OpponentHandleCmd23(void) { OpponentBufferExecCompleted(); }
+
+#elif defined(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEEXPUPDATE)
+extern void OpponentBufferExecCompleted(void);
+void OpponentHandleExpUpdate(void) { OpponentBufferExecCompleted(); }
+
+#elif defined(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLESTATUSXOR)
+extern void OpponentBufferExecCompleted(void);
+void OpponentHandleStatusXor(void) { OpponentBufferExecCompleted(); }
+
+#elif defined(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEDATATRANSFER)
+extern void OpponentBufferExecCompleted(void);
+void OpponentHandleDataTransfer(void) { OpponentBufferExecCompleted(); }
+
+#elif defined(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEDMA3TRANSFER)
+extern void OpponentBufferExecCompleted(void);
+void OpponentHandleDMA3Transfer(void) { OpponentBufferExecCompleted(); }
+
+#elif defined(B5808_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEPLAYBGM)
+extern void OpponentBufferExecCompleted(void);
+void OpponentHandlePlayBGM(void) { OpponentBufferExecCompleted(); }
 
 #endif
 #endif

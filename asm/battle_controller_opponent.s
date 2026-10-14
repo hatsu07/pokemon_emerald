@@ -5897,14 +5897,7 @@ _08061E64: .4byte gActiveBattler
 _08061E68: .4byte gBattleStruct
 	thumb_func_end OpponentHandleChoosePokemon
 
-	thumb_func_start OpponentHandleCmd23
-OpponentHandleCmd23:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleCmd23
+    .section .text.battle_controller_opponent_after_opponenthandlecmd23, "ax", %progbits
 
 	thumb_func_start OpponentHandleHealthBarUpdate
 OpponentHandleHealthBarUpdate:
@@ -6014,14 +6007,7 @@ _08061F60: .4byte gActiveBattler
 _08061F64: .4byte OpponentCompleteOnHealthbarDone
 	thumb_func_end OpponentHandleHealthBarUpdate
 
-	thumb_func_start OpponentHandleExpUpdate
-OpponentHandleExpUpdate:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleExpUpdate
+    .section .text.battle_controller_opponent_after_opponenthandleexpupdate, "ax", %progbits
 
 	thumb_func_start OpponentHandleStatusIconUpdate
 OpponentHandleStatusIconUpdate:
@@ -6130,41 +6116,13 @@ _0806204C: .4byte sRuntimeWork6
 _08062050: .4byte OpponentHandleCmd37
 	thumb_func_end OpponentHandleStatusAnimation
 
-	thumb_func_start OpponentHandleStatusXor
-OpponentHandleStatusXor:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleStatusXor
+    .section .text.battle_controller_opponent_after_opponenthandlestatusxor, "ax", %progbits
 
-	thumb_func_start OpponentHandleDataTransfer
-OpponentHandleDataTransfer:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleDataTransfer
+    .section .text.battle_controller_opponent_after_opponenthandledatatransfer, "ax", %progbits
 
-	thumb_func_start OpponentHandleDMA3Transfer
-OpponentHandleDMA3Transfer:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleDMA3Transfer
+    .section .text.battle_controller_opponent_after_opponenthandledma3transfer, "ax", %progbits
 
-	thumb_func_start OpponentHandlePlayBGM
-OpponentHandlePlayBGM:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandlePlayBGM
+    .section .text.battle_controller_opponent_after_opponenthandleplaybgm, "ax", %progbits
 
 	thumb_func_start OpponentHandleCmd32
 OpponentHandleCmd32:

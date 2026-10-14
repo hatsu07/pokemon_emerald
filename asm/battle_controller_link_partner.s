@@ -4691,59 +4691,17 @@ _0814D6A0: .4byte sRuntimeWork6
 _0814D6A4: .4byte LinkPartnerHandlePlaySE
 	thumb_func_end LinkPartnerHandlePrintString
 
-	thumb_func_start LinkPartnerHandlePrintSelectionString
-LinkPartnerHandlePrintSelectionString:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandlePrintSelectionString
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleprintselectionstring, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleChooseAction
-LinkPartnerHandleChooseAction:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleChooseAction
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlechooseaction, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleYesNoBox
-LinkPartnerHandleYesNoBox:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleYesNoBox
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleyesnobox, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleChooseMove
-LinkPartnerHandleChooseMove:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleChooseMove
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlechoosemove, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleChooseItem
-LinkPartnerHandleChooseItem:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleChooseItem
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlechooseitem, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleChoosePokemon
-LinkPartnerHandleChoosePokemon:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleChoosePokemon
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlechoosepokemon, "ax", %progbits
 
 	thumb_func_start LinkPartnerHandleCmd23
 LinkPartnerHandleCmd23:
