@@ -3,13 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start nullsub_120
-nullsub_120:
-	bx lr
-	.align 2, 0
-	thumb_func_end nullsub_120
-
-
+    .section .text.battle_controller_recorded_player_after_nullsub_120, "ax", %progbits
 	.section .text.battle_controller_recorded_player_after_setcontrollertorecordedplayer, "ax", %progbits
 
 	thumb_func_start RecordedPlayerBufferRunCommand
@@ -6496,8 +6490,4 @@ _0818CCE8: .4byte sRuntimeWork6
 _0818CCEC: .4byte SetBattleEndCallbacks
 	thumb_func_end RecordedPlayerHandleEndLinkBattle
 
-	thumb_func_start RecordedPlayerCmdEnd
-RecordedPlayerCmdEnd:
-	bx lr
-	.align 2, 0
-	thumb_func_end RecordedPlayerCmdEnd
+    .section .text.battle_controller_recorded_player_after_recordedplayercmdend, "ax", %progbits

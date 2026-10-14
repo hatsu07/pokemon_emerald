@@ -3,13 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start SpriteCB_Null2
-SpriteCB_Null2:
-	bx lr
-	.align 2, 0
-	thumb_func_end SpriteCB_Null2
-
-
+    .section .text.battle_controller_link_partner_after_spritecb_null2, "ax", %progbits
 	.section .text.battle_controller_link_partner_after_setcontrollertolinkpartner, "ax", %progbits
 
 	thumb_func_start LinkPartnerBufferRunCommand
@@ -5949,9 +5943,4 @@ _0814E178: .4byte sRuntimeWork6
 _0814E17C: .4byte SetBattleEndCallbacks
 	thumb_func_end LinkPartnerHandleCmd55
 
-	thumb_func_start LinkPartnerCmdEnd
-LinkPartnerCmdEnd:
-	bx lr
-	.align 2, 0
-	thumb_func_end LinkPartnerCmdEnd
-
+    .section .text.battle_controller_link_partner_after_linkpartnercmdend, "ax", %progbits

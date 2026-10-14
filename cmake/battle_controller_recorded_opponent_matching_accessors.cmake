@@ -47,6 +47,8 @@ add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDL
     SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLELINKSTANDBYMSG)
 add_agbcc_module(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLERESETACTIONMOVESELECTION battle_controller_recorded_opponent_recordedopponenthandleresetactionmoveselection NO_APPEND
     SOURCE battle_controller_recorded_opponent DEFINES B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLERESETACTIONMOVESELECTION)
+add_agbcc_module(B5820_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTCMDEND battle_controller_recorded_opponent_recordedopponentcmdend NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5820_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTCMDEND)
 set(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/b5816_recorded_opponent_matching_partial.ld")
 file(WRITE "${B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -100,6 +102,8 @@ file(WRITE "${B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlelinkstandbymsg)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleresetactionmoveselection.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandleresetactionmoveselection)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponentcmdend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponentcmdend)\n"
     "  }\n"
     "}\n")
 add_custom_command(OUTPUT "${ASM_BUILD_DIR}/battle_controller_recorded_opponent_matching.o"
@@ -129,6 +133,7 @@ add_custom_command(OUTPUT "${ASM_BUILD_DIR}/battle_controller_recorded_opponent_
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleendbounceeffect.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleresetactionmoveselection.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponentcmdend.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlegetrawmondata.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandletrainerslide.o"
@@ -154,5 +159,6 @@ add_custom_command(OUTPUT "${ASM_BUILD_DIR}/battle_controller_recorded_opponent_
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleendbounceeffect.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleresetactionmoveselection.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponentcmdend.o"
         "${B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

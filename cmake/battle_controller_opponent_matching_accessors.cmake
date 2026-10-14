@@ -43,11 +43,17 @@ add_agbcc_module(B5810_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLELINKSTANDBYMSG b
     SOURCE battle_controller_opponent DEFINES B5810_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLELINKSTANDBYMSG)
 add_agbcc_module(B5810_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLERESETACTIONMOVESELECTION battle_controller_opponent_opponenthandleresetactionmoveselection NO_APPEND
     SOURCE battle_controller_opponent DEFINES B5810_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLERESETACTIONMOVESELECTION)
+add_agbcc_module(B5820_BATTLE_CONTROLLER_OPPONENT_OPPONENTDUMMY battle_controller_opponent_opponentdummy NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5820_BATTLE_CONTROLLER_OPPONENT_OPPONENTDUMMY)
+add_agbcc_module(B5820_BATTLE_CONTROLLER_OPPONENT_OPPONENTCMDEND battle_controller_opponent_opponentcmdend NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5820_BATTLE_CONTROLLER_OPPONENT_OPPONENTCMDEND)
 set(B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_opponent_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentdummy.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentdummy)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_setcontrollertoopponent)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o\"(.text)\n"
@@ -92,6 +98,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlelinkstandbymsg)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleresetactionmoveselection.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleresetactionmoveselection)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentcmdend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentcmdend)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -121,6 +129,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleendbounceeffect.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleresetactionmoveselection.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentdummy.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentcmdend.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_opponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o"
@@ -144,5 +154,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleendbounceeffect.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleresetactionmoveselection.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentdummy.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentcmdend.o"
         "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

@@ -4667,9 +4667,4 @@ _08189668: .4byte gActiveBattler
 _0818966C: .4byte SetBattleEndCallbacks
 	thumb_func_end RecordedOpponentHandleCmd55
 
-	thumb_func_start RecordedOpponentCmdEnd
-RecordedOpponentCmdEnd:
-	bx lr
-	.align 2, 0
-	thumb_func_end RecordedOpponentCmdEnd
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponentcmdend, "ax", %progbits

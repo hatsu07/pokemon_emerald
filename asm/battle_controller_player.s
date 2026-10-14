@@ -3,12 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start nullsub_21
-nullsub_21:
-	bx lr
-	.align 2, 0
-	thumb_func_end nullsub_21
-
+    .section .text.battle_controller_player_after_nullsub_21, "ax", %progbits
 	thumb_func_start SetControllerToPlayer
 SetControllerToPlayer:
 	ldr r1, _08057088
@@ -11300,9 +11295,4 @@ _0805CD28: .4byte sRuntimeWork6
 _0805CD2C: .4byte SetBattleEndCallbacks
 	thumb_func_end PlayerHandleEndLinkBattle
 
-	thumb_func_start PlayerCmdEnd
-PlayerCmdEnd:
-	bx lr
-	.align 2, 0
-	thumb_func_end PlayerCmdEnd
-
+    .section .text.battle_controller_player_after_playercmdend, "ax", %progbits

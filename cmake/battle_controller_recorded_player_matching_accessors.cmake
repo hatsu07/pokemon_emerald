@@ -49,11 +49,17 @@ add_agbcc_module(B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLELIN
     SOURCE battle_controller_recorded_player DEFINES B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLELINKSTANDBYMSG)
 add_agbcc_module(B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLERESETACTIONMOVESELECTION battle_controller_recorded_player_recordedplayerhandleresetactionmoveselection NO_APPEND
     SOURCE battle_controller_recorded_player DEFINES B5810_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLERESETACTIONMOVESELECTION)
+add_agbcc_module(B5820_BATTLE_CONTROLLER_RECORDED_PLAYER_NULLSUB_120 battle_controller_recorded_player_nullsub_120 NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5820_BATTLE_CONTROLLER_RECORDED_PLAYER_NULLSUB_120)
+add_agbcc_module(B5820_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERCMDEND battle_controller_recorded_player_recordedplayercmdend NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5820_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERCMDEND)
 set(B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_recorded_player_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_nullsub_120.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_nullsub_120)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_setcontrollertorecordedplayer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_setcontrollertorecordedplayer)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o\"(.text)\n"
@@ -104,6 +110,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlelinkstandbymsg)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleresetactionmoveselection.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleresetactionmoveselection)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercmdend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayercmdend)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -136,6 +144,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleendbounceeffect.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleresetactionmoveselection.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_nullsub_120.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercmdend.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_player.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_setcontrollertorecordedplayer.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o"
@@ -162,5 +172,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleendbounceeffect.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleresetactionmoveselection.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_nullsub_120.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercmdend.o"
         "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)

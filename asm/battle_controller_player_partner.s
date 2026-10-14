@@ -3,13 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start PlayerPartnerCmdEnd
-PlayerPartnerCmdEnd:
-	bx lr
-	.align 2, 0
-	thumb_func_end PlayerPartnerCmdEnd
-
-
+    .section .text.battle_controller_player_partner_after_playerpartnercmdend, "ax", %progbits
 	.section .text.battle_controller_player_partner_after_setcontrollertoplayerpartner, "ax", %progbits
 
 	thumb_func_start PlayerPartnerBufferRunCommand
@@ -6734,9 +6728,4 @@ _081BE2FC: .4byte sRuntimeWork6
 _081BE300: .4byte SetBattleEndCallbacks
 	thumb_func_end PlayerPartnerHandleCmd55
 
-	thumb_func_start nullsub_77
-nullsub_77:
-	bx lr
-	.align 2, 0
-	thumb_func_end nullsub_77
-
+    .section .text.battle_controller_player_partner_after_nullsub_77, "ax", %progbits

@@ -3,13 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start OpponentDummy
-OpponentDummy:
-	bx lr
-	.align 2, 0
-	thumb_func_end OpponentDummy
-
-
+    .section .text.battle_controller_opponent_after_opponentdummy, "ax", %progbits
 	.section .text.battle_controller_opponent_after_setcontrollertoopponent, "ax", %progbits
 
 	thumb_func_start OpponentBufferRunCommand
@@ -7013,9 +7007,4 @@ _080627D0: .4byte 0x439
 _080627D4: .4byte sRuntimeWork1
 	thumb_func_end OpponentHandleEndLinkBattle
 
-	thumb_func_start OpponentCmdEnd
-OpponentCmdEnd:
-	bx lr
-	.align 2, 0
-	thumb_func_end OpponentCmdEnd
-
+    .section .text.battle_controller_opponent_after_opponentcmdend, "ax", %progbits

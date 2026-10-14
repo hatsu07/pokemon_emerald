@@ -3,13 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start nullsub_28
-nullsub_28:
-	bx lr
-	.align 2, 0
-	thumb_func_end nullsub_28
-
-
+    .section .text.battle_controller_link_opponent_after_nullsub_28, "ax", %progbits
 	.section .text.battle_controller_link_opponent_after_setcontrollertolinkopponent, "ax", %progbits
 
 	thumb_func_start LinkOpponentBufferRunCommand
@@ -6558,9 +6552,4 @@ _0806764C: .4byte sRuntimeWork6
 _08067650: .4byte SetBattleEndCallbacks
 	thumb_func_end LinkOpponentHandleEndLinkBattle
 
-	thumb_func_start LinkOpponentCmdEnd
-LinkOpponentCmdEnd:
-	bx lr
-	.align 2, 0
-	thumb_func_end LinkOpponentCmdEnd
-
+    .section .text.battle_controller_link_opponent_after_linkopponentcmdend, "ax", %progbits
