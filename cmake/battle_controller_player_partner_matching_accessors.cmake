@@ -51,6 +51,12 @@ add_agbcc_module(B5820_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERCMDEND batt
     SOURCE battle_controller_player_partner DEFINES B5820_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERCMDEND)
 add_agbcc_module(B5820_BATTLE_CONTROLLER_PLAYER_PARTNER_NULLSUB_77 battle_controller_player_partner_nullsub_77 NO_APPEND
     SOURCE battle_controller_player_partner DEFINES B5820_BATTLE_CONTROLLER_PLAYER_PARTNER_NULLSUB_77)
+add_agbcc_module(B5822_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECHOOSEACTION battle_controller_player_partner_playerpartnerhandlechooseaction NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5822_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECHOOSEACTION)
+add_agbcc_module(B5822_BATTLE_CONTROLLER_PLAYER_PARTNER_COMPLETEONINACTIVETEXTPRINTER battle_controller_player_partner_completeoninactivetextprinter NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5822_BATTLE_CONTROLLER_PLAYER_PARTNER_COMPLETEONINACTIVETEXTPRINTER)
+add_agbcc_module(B5822_BATTLE_CONTROLLER_PLAYER_PARTNER_COMPLETEONINACTIVETEXTPRINTER2 battle_controller_player_partner_completeoninactivetextprinter2 NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5822_BATTLE_CONTROLLER_PLAYER_PARTNER_COMPLETEONINACTIVETEXTPRINTER2)
 set(B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_partner_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -60,6 +66,10 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnercmdend)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_setcontrollertoplayerpartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_setcontrollertoplayerpartner)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_completeoninactivetextprinter.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_completeoninactivetextprinter)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_completeoninactivetextprinter2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_completeoninactivetextprinter2)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlegetrawmondata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandlegetrawmondata)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandletrainerslide.o\"(.text)\n"
@@ -74,6 +84,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandlepause)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleprintselectionstring.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleprintselectionstring)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlechooseaction.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandlechooseaction)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleyesnobox.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleyesnobox)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlechooseitem.o\"(.text)\n"
@@ -141,6 +153,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleresetactionmoveselection.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnercmdend.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_nullsub_77.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlechooseaction.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_completeoninactivetextprinter.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_completeoninactivetextprinter2.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player_partner.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_setcontrollertoplayerpartner.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlegetrawmondata.o"
@@ -168,5 +183,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleresetactionmoveselection.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnercmdend.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_nullsub_77.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlechooseaction.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_completeoninactivetextprinter.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_completeoninactivetextprinter2.o"
         "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)

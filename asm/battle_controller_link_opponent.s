@@ -1131,21 +1131,7 @@ _080648A8: .4byte gSprites
 _080648AC: .4byte sRuntimeWork7
 	thumb_func_end LinkOpponentFreeMonSpriteAfterSwitchOutAnim
 
-	thumb_func_start LinkOpponentCompleteOnInactiveTextPrinter
-LinkOpponentCompleteOnInactiveTextPrinter:
-	push {lr}
-	movs r0, #0
-	bl IsTextPrinterActive
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _080648C2
-	bl LinkOpponentBufferExecCompleted
-_080648C2:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentCompleteOnInactiveTextPrinter
-
+    .section .text.battle_controller_link_opponent_after_linkopponentcompleteoninactivetextprinter, "ax", %progbits
 	thumb_func_start LinkOpponentDoHitAnimBlinkSpriteEffect
 LinkOpponentDoHitAnimBlinkSpriteEffect:
 	push {r4, lr}

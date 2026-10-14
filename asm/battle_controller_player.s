@@ -3582,21 +3582,7 @@ _08058DA8: .4byte gBattlerPartyIndexes
 _08058DAC: .4byte gPlayerParty
 	thumb_func_end MoveSelectionDisplayMoveType
 
-	thumb_func_start PlayerHandleCmd42
-PlayerHandleCmd42:
-	push {lr}
-	movs r0, #0
-	bl IsTextPrinterActive
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _08058DC2
-	bl PlayerBufferExecCompleted
-_08058DC2:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerHandleCmd42
-
+    .section .text.battle_controller_player_after_playerhandlecmd42, "ax", %progbits
 	thumb_func_start PlayerTask_GiveExpToMon
 PlayerTask_GiveExpToMon:
 	push {r4, r5, r6, r7, lr}

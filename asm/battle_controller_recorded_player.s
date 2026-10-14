@@ -1077,21 +1077,7 @@ _08189F44: .4byte gSprites
 _08189F48: .4byte sRuntimeWork7
 	thumb_func_end RecordedPlayerFreeMonSpriteAfterSwitchOutAnim
 
-	thumb_func_start RecordedPlayerCompleteOnInactiveTextPrinter
-RecordedPlayerCompleteOnInactiveTextPrinter:
-	push {lr}
-	movs r0, #0
-	bl IsTextPrinterActive
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _08189F5E
-	bl RecordedPlayerBufferExecCompleted
-_08189F5E:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerCompleteOnInactiveTextPrinter
-
+    .section .text.battle_controller_recorded_player_after_recordedplayercompleteoninactivetextprinter, "ax", %progbits
 	thumb_func_start RecordedPlayerDoHitAnimBlinkSpriteEffect
 RecordedPlayerDoHitAnimBlinkSpriteEffect:
 	push {r4, lr}

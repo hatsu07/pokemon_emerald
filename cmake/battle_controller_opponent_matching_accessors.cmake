@@ -47,6 +47,10 @@ add_agbcc_module(B5820_BATTLE_CONTROLLER_OPPONENT_OPPONENTDUMMY battle_controlle
     SOURCE battle_controller_opponent DEFINES B5820_BATTLE_CONTROLLER_OPPONENT_OPPONENTDUMMY)
 add_agbcc_module(B5820_BATTLE_CONTROLLER_OPPONENT_OPPONENTCMDEND battle_controller_opponent_opponentcmdend NO_APPEND
     SOURCE battle_controller_opponent DEFINES B5820_BATTLE_CONTROLLER_OPPONENT_OPPONENTCMDEND)
+add_agbcc_module(B5822_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECHOOSEACTION battle_controller_opponent_opponenthandlechooseaction NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5822_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECHOOSEACTION)
+add_agbcc_module(B5822_BATTLE_CONTROLLER_OPPONENT_OPPONENTCOMPLETEONINACTIVETEXTPRINTER battle_controller_opponent_opponentcompleteoninactivetextprinter NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5822_BATTLE_CONTROLLER_OPPONENT_OPPONENTCOMPLETEONINACTIVETEXTPRINTER)
 set(B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_opponent_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -56,6 +60,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentdummy)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_setcontrollertoopponent)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteoninactivetextprinter.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentcompleteoninactivetextprinter)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlepalettefade)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlesuccessballthrowanim.o\"(.text)\n"
@@ -66,6 +72,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlepause)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleprintselectionstring.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleprintselectionstring)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlechooseaction.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlechooseaction)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleyesnobox.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleyesnobox)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd23.o\"(.text)\n"
@@ -131,6 +139,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleresetactionmoveselection.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentdummy.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentcmdend.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlechooseaction.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteoninactivetextprinter.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_opponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o"
@@ -156,5 +166,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleresetactionmoveselection.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentdummy.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentcmdend.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlechooseaction.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteoninactivetextprinter.o"
         "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

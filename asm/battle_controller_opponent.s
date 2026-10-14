@@ -1213,21 +1213,7 @@ _0805F760: .4byte gSprites
 _0805F764: .4byte sRuntimeWork7
 	thumb_func_end OpponentFreeMonSpriteAfterSwitchOutAnim
 
-	thumb_func_start OpponentCompleteOnInactiveTextPrinter
-OpponentCompleteOnInactiveTextPrinter:
-	push {lr}
-	movs r0, #0
-	bl IsTextPrinterActive
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _0805F77A
-	bl OpponentBufferExecCompleted
-_0805F77A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentCompleteOnInactiveTextPrinter
-
+    .section .text.battle_controller_opponent_after_opponentcompleteoninactivetextprinter, "ax", %progbits
 	thumb_func_start OpponentDoHitAnimBlinkSpriteEffect
 OpponentDoHitAnimBlinkSpriteEffect:
 	push {r4, lr}
@@ -5523,16 +5509,7 @@ _08061B70: .4byte OpponentCompleteOnInactiveTextPrinter
 
     .section .text.battle_controller_opponent_after_opponenthandleprintselectionstring, "ax", %progbits
 
-	thumb_func_start OpponentHandleChooseAction
-OpponentHandleChooseAction:
-	push {lr}
-	bl AI_TrySwitchOrUseItem
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleChooseAction
-
+    .section .text.battle_controller_opponent_after_opponenthandlechooseaction, "ax", %progbits
     .section .text.battle_controller_opponent_after_opponenthandleyesnobox, "ax", %progbits
 
 	thumb_func_start OpponentHandleChooseMove

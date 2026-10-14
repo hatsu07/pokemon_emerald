@@ -55,6 +55,8 @@ add_agbcc_module(B5820_BATTLE_CONTROLLER_LINK_OPPONENT_NULLSUB_28 battle_control
     SOURCE battle_controller_link_opponent DEFINES B5820_BATTLE_CONTROLLER_LINK_OPPONENT_NULLSUB_28)
 add_agbcc_module(B5820_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTCMDEND battle_controller_link_opponent_linkopponentcmdend NO_APPEND
     SOURCE battle_controller_link_opponent DEFINES B5820_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTCMDEND)
+add_agbcc_module(B5822_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTCOMPLETEONINACTIVETEXTPRINTER battle_controller_link_opponent_linkopponentcompleteoninactivetextprinter NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5822_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTCOMPLETEONINACTIVETEXTPRINTER)
 set(B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_opponent_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -64,6 +66,8 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_nullsub_28)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_setcontrollertolinkopponent.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_setcontrollertolinkopponent)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteoninactivetextprinter.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponentcompleteoninactivetextprinter)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlegetrawmondata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandlegetrawmondata)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlepalettefade.o\"(.text)\n"
@@ -151,6 +155,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleresetactionmoveselection.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_nullsub_28.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcmdend.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteoninactivetextprinter.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_opponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_setcontrollertolinkopponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlegetrawmondata.o"
@@ -180,5 +185,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleresetactionmoveselection.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_nullsub_28.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcmdend.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteoninactivetextprinter.o"
         "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

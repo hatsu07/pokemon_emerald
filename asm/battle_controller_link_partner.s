@@ -683,21 +683,7 @@ _0814B504: .4byte gSprites
 _0814B508: .4byte sRuntimeWork7
 	thumb_func_end LinkPartnerFreeMonSpriteAfterSwitchOutAnim
 
-	thumb_func_start LinkPartnerHandlePlaySE
-LinkPartnerHandlePlaySE:
-	push {lr}
-	movs r0, #0
-	bl IsTextPrinterActive
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _0814B51E
-	bl LinkPartnerBufferExecCompleted
-_0814B51E:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandlePlaySE
-
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleplayse, "ax", %progbits
 	thumb_func_start LinkPartnerHandleHitAnimation
 LinkPartnerHandleHitAnimation:
 	push {r4, lr}

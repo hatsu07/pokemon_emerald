@@ -560,21 +560,7 @@ _081BAF18: .4byte gBattlerPartyIndexes
 _081BAF1C: .4byte gPlayerParty
 	thumb_func_end CompleteOnHealthbarDone
 
-	thumb_func_start CompleteOnInactiveTextPrinter
-CompleteOnInactiveTextPrinter:
-	push {lr}
-	movs r0, #0
-	bl IsTextPrinterActive
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _081BAF32
-	bl PlayerPartnerBufferExecCompleted
-_081BAF32:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CompleteOnInactiveTextPrinter
-
+    .section .text.battle_controller_player_partner_after_completeoninactivetextprinter, "ax", %progbits
 	thumb_func_start Task_GiveExpToMon
 Task_GiveExpToMon:
 	push {r4, r5, r6, r7, lr}
@@ -1301,21 +1287,7 @@ _081BB52C: .4byte gSprites
 _081BB530: .4byte sRuntimeWork7
 	thumb_func_end FreeMonSpriteAfterSwitchOutAnim
 
-	thumb_func_start CompleteOnInactiveTextPrinter2
-CompleteOnInactiveTextPrinter2:
-	push {lr}
-	movs r0, #0
-	bl IsTextPrinterActive
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _081BB546
-	bl PlayerPartnerBufferExecCompleted
-_081BB546:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CompleteOnInactiveTextPrinter2
-
+    .section .text.battle_controller_player_partner_after_completeoninactivetextprinter2, "ax", %progbits
 	thumb_func_start DoHitAnimBlinkSpriteEffect
 DoHitAnimBlinkSpriteEffect:
 	push {r4, lr}
@@ -5348,16 +5320,7 @@ _081BD738: .4byte CompleteOnInactiveTextPrinter2
 
     .section .text.battle_controller_player_partner_after_playerpartnerhandleprintselectionstring, "ax", %progbits
 
-	thumb_func_start PlayerPartnerHandleChooseAction
-PlayerPartnerHandleChooseAction:
-	push {lr}
-	bl AI_TrySwitchOrUseItem
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPartnerHandleChooseAction
-
+    .section .text.battle_controller_player_partner_after_playerpartnerhandlechooseaction, "ax", %progbits
     .section .text.battle_controller_player_partner_after_playerpartnerhandleyesnobox, "ax", %progbits
 
 	thumb_func_start PlayerPartnerHandleChooseMove
