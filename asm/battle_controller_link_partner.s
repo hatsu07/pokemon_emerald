@@ -2152,14 +2152,7 @@ _0814C0DA:
 _0814C0F4: .4byte gPlayerParty
 	thumb_func_end CopyLinkPartnerMonData
 
-	thumb_func_start LinkPartnerHandleGetRawMonData
-LinkPartnerHandleGetRawMonData:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleGetRawMonData
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlegetrawmondata, "ax", %progbits
 
 	thumb_func_start LinkPartnerHandleSetMonData
 LinkPartnerHandleSetMonData:
@@ -4101,14 +4094,7 @@ _0814D19C: .4byte sRuntimeWork6
 _0814D1A0: .4byte LinkPartnerCompleteOnBattlerSpriteCallbackDummy
 	thumb_func_end LinkPartnerHandleDrawTrainerPic
 
-	thumb_func_start LinkPartnerHandleTrainerSlide
-LinkPartnerHandleTrainerSlide:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleTrainerSlide
+    .section .text.battle_controller_link_partner_after_linkpartnerhandletrainerslide, "ax", %progbits
 
 	thumb_func_start LinkPartnerHandleTrainerSlideBack
 LinkPartnerHandleTrainerSlideBack:
@@ -4305,41 +4291,13 @@ _0814D340: .4byte sRuntimeWork6
 _0814D344: .4byte LinkPartnerFreeMonSpriteAfterFaintAnim
 	thumb_func_end LinkPartnerHandleFaintAnimation
 
-	thumb_func_start LinkPartnerHandlePaletteFade
-LinkPartnerHandlePaletteFade:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandlePaletteFade
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlepalettefade, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleSuccessBallThrowAnim
-LinkPartnerHandleSuccessBallThrowAnim:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleSuccessBallThrowAnim
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlesuccessballthrowanim, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleBallThrowAnim
-LinkPartnerHandleBallThrowAnim:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandleBallThrowAnim
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleballthrowanim, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandlePause
-LinkPartnerHandlePause:
-	push {lr}
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandlePause
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlepause, "ax", %progbits
 
 	thumb_func_start LinkPartnerHandleMoveAnimation
 LinkPartnerHandleMoveAnimation:

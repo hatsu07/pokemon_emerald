@@ -5138,41 +5138,13 @@ _08061824: .4byte sRuntimeWork6
 _08061828: .4byte OpponentHandleCmd38
 	thumb_func_end OpponentHandleFaintAnimation
 
-	thumb_func_start OpponentHandlePaletteFade
-OpponentHandlePaletteFade:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandlePaletteFade
+    .section .text.battle_controller_opponent_after_opponenthandlepalettefade, "ax", %progbits
 
-	thumb_func_start OpponentHandleSuccessBallThrowAnim
-OpponentHandleSuccessBallThrowAnim:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleSuccessBallThrowAnim
+    .section .text.battle_controller_opponent_after_opponenthandlesuccessballthrowanim, "ax", %progbits
 
-	thumb_func_start OpponentHandleBallThrow
-OpponentHandleBallThrow:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleBallThrow
+    .section .text.battle_controller_opponent_after_opponenthandleballthrow, "ax", %progbits
 
-	thumb_func_start OpponentHandlePause
-OpponentHandlePause:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandlePause
+    .section .text.battle_controller_opponent_after_opponenthandlepause, "ax", %progbits
 
 	thumb_func_start OpponentHandleMoveAnimation
 OpponentHandleMoveAnimation:
@@ -5555,14 +5527,7 @@ _08061B6C: .4byte sRuntimeWork6
 _08061B70: .4byte OpponentCompleteOnInactiveTextPrinter
 	thumb_func_end OpponentHandlePrintString
 
-	thumb_func_start OpponentHandlePrintSelectionString
-OpponentHandlePrintSelectionString:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandlePrintSelectionString
+    .section .text.battle_controller_opponent_after_opponenthandleprintselectionstring, "ax", %progbits
 
 	thumb_func_start OpponentHandleChooseAction
 OpponentHandleChooseAction:
@@ -5574,14 +5539,7 @@ OpponentHandleChooseAction:
 	.align 2, 0
 	thumb_func_end OpponentHandleChooseAction
 
-	thumb_func_start OpponentHandleYesNoBox
-OpponentHandleYesNoBox:
-	push {lr}
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OpponentHandleYesNoBox
+    .section .text.battle_controller_opponent_after_opponenthandleyesnobox, "ax", %progbits
 
 	thumb_func_start OpponentHandleChooseMove
 OpponentHandleChooseMove:

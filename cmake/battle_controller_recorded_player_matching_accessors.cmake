@@ -1,6 +1,18 @@
 # Batch5795 original-position matching C composite for battle_controller_recorded_player
 add_agbcc_module(B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_SETCONTROLLERTORECORDEDPLAYER battle_controller_recorded_player_setcontrollertorecordedplayer NO_APPEND
     SOURCE battle_controller_recorded_player DEFINES B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_SETCONTROLLERTORECORDEDPLAYER)
+add_agbcc_module(B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEGETRAWMONDATA battle_controller_recorded_player_recordedplayerhandlegetrawmondata NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEGETRAWMONDATA)
+add_agbcc_module(B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLETRAINERSLIDE battle_controller_recorded_player_recordedplayerhandletrainerslide NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLETRAINERSLIDE)
+add_agbcc_module(B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEPALETTEFADE battle_controller_recorded_player_recordedplayerhandlepalettefade NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEPALETTEFADE)
+add_agbcc_module(B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLESUCCESSBALLTHROWANIM battle_controller_recorded_player_recordedplayerhandlesuccessballthrowanim NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLESUCCESSBALLTHROWANIM)
+add_agbcc_module(B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEBALLTHROWANIM battle_controller_recorded_player_recordedplayerhandleballthrowanim NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEBALLTHROWANIM)
+add_agbcc_module(B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEPAUSE battle_controller_recorded_player_recordedplayerhandlepause NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5807_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEPAUSE)
 set(B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_recorded_player_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -8,6 +20,18 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_setcontrollertorecordedplayer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_setcontrollertorecordedplayer)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlegetrawmondata)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletrainerslide.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandletrainerslide)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlepalettefade.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlepalettefade)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlesuccessballthrowanim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlesuccessballthrowanim)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleballthrowanim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleballthrowanim)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlepause.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlepause)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -16,7 +40,19 @@ add_custom_command(
         -o "${ASM_BUILD_DIR}/battle_controller_recorded_player_matching.o"
         "${ASM_BUILD_DIR}/battle_controller_recorded_player.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_setcontrollertorecordedplayer.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletrainerslide.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlepalettefade.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlesuccessballthrowanim.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleballthrowanim.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlepause.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_player.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_setcontrollertorecordedplayer.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletrainerslide.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlepalettefade.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlesuccessballthrowanim.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleballthrowanim.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlepause.o"
         "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)

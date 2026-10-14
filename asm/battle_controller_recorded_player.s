@@ -2546,14 +2546,7 @@ _0818AB1A:
 _0818AB34: .4byte gPlayerParty
 	thumb_func_end CopyRecordedPlayerMonData
 
-	thumb_func_start RecordedPlayerHandleGetRawMonData
-RecordedPlayerHandleGetRawMonData:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleGetRawMonData
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlegetrawmondata, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleSetMonData
 RecordedPlayerHandleSetMonData:
@@ -4610,14 +4603,7 @@ _0818BCD0: .4byte sRuntimeWork6
 _0818BCD4: .4byte RecordedPlayerCompleteOnBattlerSpriteCallbackDummy
 	thumb_func_end RecordedPlayerHandleDrawTrainerPic
 
-	thumb_func_start RecordedPlayerHandleTrainerSlide
-RecordedPlayerHandleTrainerSlide:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleTrainerSlide
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandletrainerslide, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleTrainerSlideBack
 RecordedPlayerHandleTrainerSlideBack:
@@ -4814,41 +4800,13 @@ _0818BE74: .4byte sRuntimeWork6
 _0818BE78: .4byte RecordedPlayerFreeMonSpriteAfterFaintAnim
 	thumb_func_end RecordedPlayerHandleFaintAnimation
 
-	thumb_func_start RecordedPlayerHandlePaletteFade
-RecordedPlayerHandlePaletteFade:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandlePaletteFade
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlepalettefade, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandleSuccessBallThrowAnim
-RecordedPlayerHandleSuccessBallThrowAnim:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleSuccessBallThrowAnim
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlesuccessballthrowanim, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandleBallThrowAnim
-RecordedPlayerHandleBallThrowAnim:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandleBallThrowAnim
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandleballthrowanim, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandlePause
-RecordedPlayerHandlePause:
-	push {lr}
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedPlayerHandlePause
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlepause, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleMoveAnimation
 RecordedPlayerHandleMoveAnimation:
