@@ -3861,52 +3861,7 @@ _08189090: .4byte gActiveBattler
 _08189094: .4byte gBattleBufferA
 	thumb_func_end RecordedOpponentHandlePlaySE
 
-	thumb_func_start RecordedOpponentHandlePlayFanfareOrBGM
-RecordedOpponentHandlePlayFanfareOrBGM:
-	push {r4, r5, lr}
-	ldr r4, _081890CC
-	ldr r5, _081890D0
-	ldrb r0, [r5]
-	lsls r3, r0, #9
-	adds r0, r4, #3
-	adds r0, r3, r0
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _081890D4
-	bl BattleStopLowHpSound
-	ldrb r1, [r5]
-	lsls r1, r1, #9
-	adds r0, r4, #1
-	adds r0, r1, r0
-	ldrb r0, [r0]
-	adds r2, r4, #2
-	adds r1, r1, r2
-	ldrb r1, [r1]
-	lsls r1, r1, #8
-	orrs r0, r1
-	bl PlayBGM
-	b _081890E8
-	.align 2, 0
-_081890CC: .4byte gBattleBufferA
-_081890D0: .4byte gActiveBattler
-_081890D4:
-	adds r0, r4, #1
-	adds r0, r3, r0
-	ldrb r0, [r0]
-	adds r1, r4, #2
-	adds r1, r3, r1
-	ldrb r1, [r1]
-	lsls r1, r1, #8
-	orrs r0, r1
-	bl PlayFanfare
-_081890E8:
-	bl RecordedOpponentBufferExecCompleted
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RecordedOpponentHandlePlayFanfareOrBGM
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleplayfanfareorbgm, "ax", %progbits
     .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlefaintingcry, "ax", %progbits
     .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleintroslide, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleIntroTrainerBallThrow

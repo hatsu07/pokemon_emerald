@@ -5558,52 +5558,7 @@ _08067018: .4byte gActiveBattler
 _0806701C: .4byte gBattleBufferA
 	thumb_func_end LinkOpponentHandlePlaySE
 
-	thumb_func_start LinkOpponentHandlePlayFanfareOrBGM
-LinkOpponentHandlePlayFanfareOrBGM:
-	push {r4, r5, lr}
-	ldr r4, _08067054
-	ldr r5, _08067058
-	ldrb r0, [r5]
-	lsls r3, r0, #9
-	adds r0, r4, #3
-	adds r0, r3, r0
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _0806705C
-	bl BattleStopLowHpSound
-	ldrb r1, [r5]
-	lsls r1, r1, #9
-	adds r0, r4, #1
-	adds r0, r1, r0
-	ldrb r0, [r0]
-	adds r2, r4, #2
-	adds r1, r1, r2
-	ldrb r1, [r1]
-	lsls r1, r1, #8
-	orrs r0, r1
-	bl PlayBGM
-	b _08067070
-	.align 2, 0
-_08067054: .4byte gBattleBufferA
-_08067058: .4byte gActiveBattler
-_0806705C:
-	adds r0, r4, #1
-	adds r0, r3, r0
-	ldrb r0, [r0]
-	adds r1, r4, #2
-	adds r1, r3, r1
-	ldrb r1, [r1]
-	lsls r1, r1, #8
-	orrs r0, r1
-	bl PlayFanfare
-_08067070:
-	bl LinkOpponentBufferExecCompleted
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkOpponentHandlePlayFanfareOrBGM
-
+    .section .text.battle_controller_link_opponent_after_linkopponenthandleplayfanfareorbgm, "ax", %progbits
     .section .text.battle_controller_link_opponent_after_linkopponenthandlefaintingcry, "ax", %progbits
     .section .text.battle_controller_link_opponent_after_linkopponenthandleintroslide, "ax", %progbits
 	thumb_func_start LinkOpponentHandleIntroTrainerBallThrow

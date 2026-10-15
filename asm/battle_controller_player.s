@@ -4,29 +4,7 @@
 .syntax unified
 
     .section .text.battle_controller_player_after_nullsub_21, "ax", %progbits
-	thumb_func_start SetControllerToPlayer
-SetControllerToPlayer:
-	ldr r1, _08057088
-	ldr r0, _0805708C
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r1, _08057090
-	str r1, [r0]
-	ldr r0, _08057094
-	movs r1, #0
-	strb r1, [r0]
-	ldr r0, _08057098
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_08057088: .4byte sRuntimeWork6
-_0805708C: .4byte gActiveBattler
-_08057090: .4byte PlayerBufferRunCommand
-_08057094: .4byte gDoingBattleAnim
-_08057098: .4byte gPlayerDpadHoldFrames
-	thumb_func_end SetControllerToPlayer
-
+    .section .text.battle_controller_player_after_setcontrollertoplayer, "ax", %progbits
 	thumb_func_start PlayerBufferExecCompleted
 PlayerBufferExecCompleted:
 	push {r4, lr}
@@ -124,33 +102,7 @@ _08057160:
 	bx r0
 	thumb_func_end PlayerBufferRunCommand
 
-	thumb_func_start CompleteOnBankSpritePosX_0
-CompleteOnBankSpritePosX_0:
-	push {lr}
-	ldr r2, _0805718C
-	ldr r1, _08057190
-	ldr r0, _08057194
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	movs r1, #0x24
-	ldrsh r0, [r0, r1]
-	cmp r0, #0
-	bne _08057186
-	bl PlayerBufferExecCompleted
-_08057186:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805718C: .4byte gSprites
-_08057190: .4byte gBattlerSpriteIds
-_08057194: .4byte gActiveBattler
-	thumb_func_end CompleteOnBankSpritePosX_0
-
+    .section .text.battle_controller_player_after_completeonbankspriteposx_0, "ax", %progbits
 	thumb_func_start PlayerHandleInputChooseAction
 PlayerHandleInputChooseAction:
 	push {r4, r5, r6, r7, lr}

@@ -4860,52 +4860,7 @@ _0814DA90: .4byte gActiveBattler
 _0814DA94: .4byte gBattleBufferA
 	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandlePlaySE
 
-	thumb_func_start LinkPartnerHandlePlayFanfareOrBGM
-LinkPartnerHandlePlayFanfareOrBGM:
-	push {r4, r5, lr}
-	ldr r4, _0814DACC
-	ldr r5, _0814DAD0
-	ldrb r0, [r5]
-	lsls r3, r0, #9
-	adds r0, r4, #3
-	adds r0, r3, r0
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _0814DAD4
-	bl BattleStopLowHpSound
-	ldrb r1, [r5]
-	lsls r1, r1, #9
-	adds r0, r4, #1
-	adds r0, r1, r0
-	ldrb r0, [r0]
-	adds r2, r4, #2
-	adds r1, r1, r2
-	ldrb r1, [r1]
-	lsls r1, r1, #8
-	orrs r0, r1
-	bl PlayBGM
-	b _0814DAE8
-	.align 2, 0
-_0814DACC: .4byte gBattleBufferA
-_0814DAD0: .4byte gActiveBattler
-_0814DAD4:
-	adds r0, r4, #1
-	adds r0, r3, r0
-	ldrb r0, [r0]
-	adds r1, r4, #2
-	adds r1, r3, r1
-	ldrb r1, [r1]
-	lsls r1, r1, #8
-	orrs r0, r1
-	bl PlayFanfare
-_0814DAE8:
-	bl LinkPartnerBufferExecCompleted
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LinkPartnerHandlePlayFanfareOrBGM
-
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleplayfanfareorbgm, "ax", %progbits
     .section .text.battle_controller_link_partner_after_linkpartnerhandlefaintingcry, "ax", %progbits
     .section .text.battle_controller_link_partner_after_linkpartnerhandleintroslide, "ax", %progbits
 	thumb_func_start LinkPartnerHandleIntroTrainerBallThrow
