@@ -63,6 +63,8 @@ add_agbcc_module(B5927_OVERWORLD_CREATECONFIRMLEAVETRADEROOMPROMPT overworld_cre
     SOURCE overworld DEFINES B5927_OVERWORLD_CREATECONFIRMLEAVETRADEROOMPROMPT)
 add_agbcc_module(B5928_OVERWORLD_RUNTERMINATELINKSCRIPT overworld_runterminatelinkscript NO_APPEND
     SOURCE overworld DEFINES B5928_OVERWORLD_RUNTERMINATELINKSCRIPT)
+add_agbcc_module(B5929_OVERWORLD_OVERWORLDBASIC overworld_overworldbasic NO_APPEND
+    SOURCE overworld DEFINES B5929_OVERWORLD_OVERWORLDBASIC)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -96,6 +98,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getlastusedwarpmaptype)\n"
     "    \"${C_BUILD_DIR}/overworld_cb2_overworldbasic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_cb2_overworldbasic)\n"
+    "    \"${C_BUILD_DIR}/overworld_overworldbasic.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworldbasic)\n"
     "    \"${C_BUILD_DIR}/overworld_resetsafarizoneflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_resetsafarizoneflag)\n"
     "    \"${C_BUILD_DIR}/overworld_setmaincallback1.o\"(.text)\n"
@@ -168,6 +172,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_sub08086ecc.o"
         "${C_BUILD_DIR}/overworld_createconfirmleavetraderoomprompt.o"
         "${C_BUILD_DIR}/overworld_runterminatelinkscript.o"
+        "${C_BUILD_DIR}/overworld_overworldbasic.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -201,4 +206,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_sub08086ecc.o"
         "${C_BUILD_DIR}/overworld_createconfirmleavetraderoomprompt.o"
         "${C_BUILD_DIR}/overworld_runterminatelinkscript.o"
+        "${C_BUILD_DIR}/overworld_overworldbasic.o"
     VERBATIM)

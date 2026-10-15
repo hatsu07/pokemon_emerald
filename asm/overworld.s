@@ -3083,22 +3083,7 @@ _08085784: .4byte gMain
 _08085788: .4byte CB2_Overworld
 	thumb_func_end CB1_Overworld
 
-	thumb_func_start OverworldBasic
-OverworldBasic:
-	push {lr}
-	bl ScriptContext2_RunScript
-	bl RunTasks
-	bl AnimateSprites
-	bl CameraUpdate
-	bl UpdateCameraPanning
-	bl BuildOamBuffer
-	bl UpdatePaletteFade
-	bl UpdateTilesetAnimations
-	bl do_scheduled_bg_tilemap_copies_to_vram
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end OverworldBasic
+	.section .text.overworld_after_overworldbasic, "ax", %progbits
 
 	.section .text.overworld_after_resetsafarizoneflag, "ax", %progbits
 
