@@ -5880,20 +5880,7 @@ _08086E6E:
 
 	.section .text.overworld_after_initlinkroomstartmenuscript, "ax", %progbits
 
-	thumb_func_start InitMenuBasedScript
-InitMenuBasedScript:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #5
-	bl PlaySE
-	adds r0, r4, #0
-	bl ScriptContext1_SetupScript
-	bl ScriptContext2_Enable
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end InitMenuBasedScript
+	.section .text.overworld_after_initmenubasedscript, "ax", %progbits
 
 	thumb_func_start CreateConfirmLeaveTradeRoomPrompt
 CreateConfirmLeaveTradeRoomPrompt:
