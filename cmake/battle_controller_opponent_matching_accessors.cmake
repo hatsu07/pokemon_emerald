@@ -75,6 +75,8 @@ add_agbcc_module(B5851_BATTLE_CONTROLLER_OPPONENT_OPPONENTINTRO_DELAYANDEND batt
     SOURCE battle_controller_opponent DEFINES B5851_BATTLE_CONTROLLER_OPPONENT_OPPONENTINTRO_DELAYANDEND)
 add_agbcc_module(B5851_BATTLE_CONTROLLER_OPPONENT_OPPONENTENDDRAWPARTYSTATUSSUMMARY battle_controller_opponent_opponentenddrawpartystatussummary NO_APPEND
     SOURCE battle_controller_opponent DEFINES B5851_BATTLE_CONTROLLER_OPPONENT_OPPONENTENDDRAWPARTYSTATUSSUMMARY)
+add_agbcc_module(B5853_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEFAINTINGCRY battle_controller_opponent_opponenthandlefaintingcry NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5853_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEFAINTINGCRY)
 set(B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_opponent_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -142,6 +144,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandletoggleunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecantswitch.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlecantswitch)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlefaintingcry.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlefaintingcry)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleintroslide.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleintroslide)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentspritecb_freeopponentsprite.o\"(.text)\n"
@@ -201,6 +205,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd39.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentintro_delayandend.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentenddrawpartystatussummary.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlefaintingcry.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_opponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o"
@@ -240,5 +245,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd39.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentintro_delayandend.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentenddrawpartystatussummary.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlefaintingcry.o"
         "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

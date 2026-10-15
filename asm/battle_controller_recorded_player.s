@@ -5587,36 +5587,7 @@ _0818C710:
 	.align 2, 0
 	thumb_func_end RecordedPlayerHandlePlayFanfareOrBGM
 
-	thumb_func_start RecordedPlayerHandleFaintingCry
-RecordedPlayerHandleFaintingCry:
-	push {lr}
-	ldr r1, _0818C750
-	ldr r0, _0818C754
-	ldrb r0, [r0]
-	lsls r0, r0, #1
-	adds r0, r0, r1
-	ldrh r1, [r0]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _0818C758
-	adds r0, r0, r1
-	movs r1, #0xb
-	bl GetMonData
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	movs r1, #0x19
-	rsbs r1, r1, #0
-	movs r2, #5
-	bl PlayCry3
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818C750: .4byte gBattlerPartyIndexes
-_0818C754: .4byte gActiveBattler
-_0818C758: .4byte gPlayerParty
-	thumb_func_end RecordedPlayerHandleFaintingCry
-
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlefaintingcry, "ax", %progbits
     .section .text.battle_controller_recorded_player_after_recordedplayerhandleintroslide, "ax", %progbits
 	thumb_func_start RecordedPlayerHandleIntroTrainerBallThrow
 RecordedPlayerHandleIntroTrainerBallThrow:

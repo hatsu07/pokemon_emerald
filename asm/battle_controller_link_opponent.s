@@ -5604,35 +5604,7 @@ _08067070:
 	.align 2, 0
 	thumb_func_end LinkOpponentHandlePlayFanfareOrBGM
 
-	thumb_func_start LinkOpponentHandleFaintingCry
-LinkOpponentHandleFaintingCry:
-	push {lr}
-	ldr r1, _080670AC
-	ldr r0, _080670B0
-	ldrb r0, [r0]
-	lsls r0, r0, #1
-	adds r0, r0, r1
-	ldrh r1, [r0]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _080670B4
-	adds r0, r0, r1
-	movs r1, #0xb
-	bl GetMonData
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	movs r1, #0x19
-	movs r2, #5
-	bl PlayCry3
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080670AC: .4byte gBattlerPartyIndexes
-_080670B0: .4byte gActiveBattler
-_080670B4: .4byte gEnemyParty
-	thumb_func_end LinkOpponentHandleFaintingCry
-
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlefaintingcry, "ax", %progbits
     .section .text.battle_controller_link_opponent_after_linkopponenthandleintroslide, "ax", %progbits
 	thumb_func_start LinkOpponentHandleIntroTrainerBallThrow
 LinkOpponentHandleIntroTrainerBallThrow:

@@ -77,6 +77,8 @@ add_agbcc_module(B5851_BATTLE_CONTROLLER_PLAYER_PARTNER_INTRO_DELAYANDEND battle
     SOURCE battle_controller_player_partner DEFINES B5851_BATTLE_CONTROLLER_PLAYER_PARTNER_INTRO_DELAYANDEND)
 add_agbcc_module(B5851_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERENDDRAWPARTYSTATUSSUMMARY battle_controller_player_partner_playerpartnerenddrawpartystatussummary NO_APPEND
     SOURCE battle_controller_player_partner DEFINES B5851_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERENDDRAWPARTYSTATUSSUMMARY)
+add_agbcc_module(B5853_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEFAINTINGCRY battle_controller_player_partner_playerpartnerhandlefaintingcry NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5853_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEFAINTINGCRY)
 set(B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_partner_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -148,6 +150,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandletoggleunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlecmd42.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandlecmd42)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlefaintingcry.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandlefaintingcry)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleintroslide.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleintroslide)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerenddrawpartystatussummary.o\"(.text)\n"
@@ -206,6 +210,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_partner_completeonbattlerspritecallbackdummy.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_intro_delayandend.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerenddrawpartystatussummary.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlefaintingcry.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player_partner.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_setcontrollertoplayerpartner.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlegetrawmondata.o"
@@ -246,5 +251,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_partner_completeonbattlerspritecallbackdummy.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_intro_delayandend.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerenddrawpartystatussummary.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlefaintingcry.o"
         "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)
