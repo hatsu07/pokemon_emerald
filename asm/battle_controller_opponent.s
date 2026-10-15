@@ -6105,22 +6105,7 @@ _08062050: .4byte OpponentHandleCmd37
 
     .section .text.battle_controller_opponent_after_opponenthandleonereturnvalue_duplicate, "ax", %progbits
 
-	thumb_func_start OpponentHandleClearUnusedControllerStateValue
-OpponentHandleClearUnusedControllerStateValue:
-	push {lr}
-	ldr r2, _080620D8
-	ldrb r1, [r2]
-	movs r0, #0x80
-	rsbs r0, r0, #0
-	ands r0, r1
-	strb r0, [r2]
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080620D8: .4byte gUnusedControllerStruct
-	thumb_func_end OpponentHandleClearUnusedControllerStateValue
-
+    .section .text.battle_controller_opponent_after_opponenthandleclearunusedcontrollerstatevalue, "ax", %progbits
 	thumb_func_start OpponentHandleSetUnusedControllerStateValue
 OpponentHandleSetUnusedControllerStateValue:
 	push {lr}

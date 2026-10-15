@@ -5560,22 +5560,7 @@ _0818C4FC: .4byte RecordedPlayerCompleteOnFinishedStatusAnimation
 
     .section .text.battle_controller_recorded_player_after_recordedplayerhandleonereturnvalue_duplicate, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandleClearUnusedControllerStateValue
-RecordedPlayerHandleClearUnusedControllerStateValue:
-	push {lr}
-	ldr r2, _0818C584
-	ldrb r1, [r2]
-	movs r0, #0x80
-	rsbs r0, r0, #0
-	ands r0, r1
-	strb r0, [r2]
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818C584: .4byte gUnusedControllerStruct
-	thumb_func_end RecordedPlayerHandleClearUnusedControllerStateValue
-
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandleclearunusedcontrollerstatevalue, "ax", %progbits
 	thumb_func_start RecordedPlayerHandleSetUnusedControllerStateValue
 RecordedPlayerHandleSetUnusedControllerStateValue:
 	push {lr}

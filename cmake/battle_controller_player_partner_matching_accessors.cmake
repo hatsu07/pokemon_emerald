@@ -59,6 +59,8 @@ add_agbcc_module(B5822_BATTLE_CONTROLLER_PLAYER_PARTNER_COMPLETEONINACTIVETEXTPR
     SOURCE battle_controller_player_partner DEFINES B5822_BATTLE_CONTROLLER_PLAYER_PARTNER_COMPLETEONINACTIVETEXTPRINTER2)
 add_agbcc_module(B5826_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECLEARUNUSEDCONTROLLERSTATEFLAG battle_controller_player_partner_playerpartnerhandleclearunusedcontrollerstateflag NO_APPEND
     SOURCE battle_controller_player_partner DEFINES B5826_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECLEARUNUSEDCONTROLLERSTATEFLAG)
+add_agbcc_module(B5830_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECLEARUNUSEDCONTROLLERSTATEVALUE battle_controller_player_partner_playerpartnerhandleclearunusedcontrollerstatevalue NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5830_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECLEARUNUSEDCONTROLLERSTATEVALUE)
 set(B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_partner_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -112,6 +114,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleonereturnvalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleonereturnvalue_duplicate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleonereturnvalue_duplicate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleclearunusedcontrollerstatevalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleclearunusedcontrollerstatevalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleclearunusedcontrollerstateflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleclearunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlecmd42.o\"(.text)\n"
@@ -161,6 +165,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_partner_completeoninactivetextprinter.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_completeoninactivetextprinter2.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleclearunusedcontrollerstateflag.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleclearunusedcontrollerstatevalue.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player_partner.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_setcontrollertoplayerpartner.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlegetrawmondata.o"
@@ -192,5 +197,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_partner_completeoninactivetextprinter.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_completeoninactivetextprinter2.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleclearunusedcontrollerstateflag.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleclearunusedcontrollerstatevalue.o"
         "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)

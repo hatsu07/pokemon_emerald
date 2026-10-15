@@ -53,6 +53,8 @@ add_agbcc_module(B5822_BATTLE_CONTROLLER_OPPONENT_OPPONENTCOMPLETEONINACTIVETEXT
     SOURCE battle_controller_opponent DEFINES B5822_BATTLE_CONTROLLER_OPPONENT_OPPONENTCOMPLETEONINACTIVETEXTPRINTER)
 add_agbcc_module(B5826_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECLEARUNUSEDCONTROLLERSTATEFLAG battle_controller_opponent_opponenthandleclearunusedcontrollerstateflag NO_APPEND
     SOURCE battle_controller_opponent DEFINES B5826_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECLEARUNUSEDCONTROLLERSTATEFLAG)
+add_agbcc_module(B5830_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECLEARUNUSEDCONTROLLERSTATEVALUE battle_controller_opponent_opponenthandleclearunusedcontrollerstatevalue NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5830_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECLEARUNUSEDCONTROLLERSTATEVALUE)
 set(B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_opponent_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -100,6 +102,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleonereturnvalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleonereturnvalue_duplicate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleonereturnvalue_duplicate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleclearunusedcontrollerstatevalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleclearunusedcontrollerstatevalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleclearunusedcontrollerstateflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleclearunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecantswitch.o\"(.text)\n"
@@ -146,6 +150,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlechooseaction.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteoninactivetextprinter.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleclearunusedcontrollerstateflag.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleclearunusedcontrollerstatevalue.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_opponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o"
@@ -174,5 +179,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlechooseaction.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteoninactivetextprinter.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleclearunusedcontrollerstateflag.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleclearunusedcontrollerstatevalue.o"
         "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

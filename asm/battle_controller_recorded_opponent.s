@@ -3784,22 +3784,7 @@ _08188ED4: .4byte RecordedOpponentCompleteOnFinishedStatusAnimation
     .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlechosenmonreturnvalue, "ax", %progbits
     .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleonereturnvalue, "ax", %progbits
     .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleonereturnvalue_duplicate, "ax", %progbits
-	thumb_func_start RecordedOpponentHandleClearUnusedControllerStateValue
-RecordedOpponentHandleClearUnusedControllerStateValue:
-	push {lr}
-	ldr r2, _08188F5C
-	ldrb r1, [r2]
-	movs r0, #0x80
-	rsbs r0, r0, #0
-	ands r0, r1
-	strb r0, [r2]
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08188F5C: .4byte gUnusedControllerStruct
-	thumb_func_end RecordedOpponentHandleClearUnusedControllerStateValue
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleclearunusedcontrollerstatevalue, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleSetUnusedControllerStateValue
 RecordedOpponentHandleSetUnusedControllerStateValue:
 	push {lr}

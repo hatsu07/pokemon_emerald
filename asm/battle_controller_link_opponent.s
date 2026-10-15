@@ -5605,22 +5605,7 @@ _08066E5C: .4byte LinkOpponentCompleteOnFinishedStatusAnimation
 
     .section .text.battle_controller_link_opponent_after_linkopponenthandleonereturnvalue_duplicate, "ax", %progbits
 
-	thumb_func_start LinkOpponentHandleClearUnusedControllerStateValue
-LinkOpponentHandleClearUnusedControllerStateValue:
-	push {lr}
-	ldr r2, _08066EE4
-	ldrb r1, [r2]
-	movs r0, #0x80
-	rsbs r0, r0, #0
-	ands r0, r1
-	strb r0, [r2]
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08066EE4: .4byte gUnusedControllerStruct
-	thumb_func_end LinkOpponentHandleClearUnusedControllerStateValue
-
+    .section .text.battle_controller_link_opponent_after_linkopponenthandleclearunusedcontrollerstatevalue, "ax", %progbits
 	thumb_func_start LinkOpponentHandleSetUnusedControllerStateValue
 LinkOpponentHandleSetUnusedControllerStateValue:
 	push {lr}

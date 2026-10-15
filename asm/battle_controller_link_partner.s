@@ -4920,22 +4920,7 @@ _0814D8D4: .4byte LinkPartnerHandleStatusAnimation
 
     .section .text.battle_controller_link_partner_after_linkpartnerhandleonereturnvalue_duplicate, "ax", %progbits
 
-	thumb_func_start LinkPartnerHandleClearUnusedControllerStateValue
-LinkPartnerHandleClearUnusedControllerStateValue:
-	push {lr}
-	ldr r2, _0814D95C
-	ldrb r1, [r2]
-	movs r0, #0x80
-	rsbs r0, r0, #0
-	ands r0, r1
-	strb r0, [r2]
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0814D95C: .4byte gUnusedControllerStruct
-	thumb_func_end LinkPartnerHandleClearUnusedControllerStateValue
-
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleclearunusedcontrollerstatevalue, "ax", %progbits
 	thumb_func_start LinkPartnerHandleSetUnusedControllerStateValue
 LinkPartnerHandleSetUnusedControllerStateValue:
 	push {lr}
