@@ -5886,17 +5886,7 @@ _08086E6E:
 
 	.section .text.overworld_after_sub08086ecc, "ax", %progbits
 
-	thumb_func_start RunTerminateLinkScript
-RunTerminateLinkScript:
-	push {lr}
-	ldr r0, _08086EF8
-	bl ScriptContext1_SetupScript
-	bl ScriptContext2_Enable
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08086EF8: .4byte CableClub_EventScript_TerminateLink
-	thumb_func_end RunTerminateLinkScript
+	.section .text.overworld_after_runterminatelinkscript, "ax", %progbits
 
 	thumb_func_start Overworld_IsRecvQueueAtMax
 Overworld_IsRecvQueueAtMax:
