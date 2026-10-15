@@ -1,8 +1,18 @@
 /* Batch5760: matching C functions from original ASM owner field_weather_effect. */
-#if defined(B5768_FIELD_WEATHER_EFFECT_GETSAV1WEATHER)
+#if defined(B5768_FIELD_WEATHER_EFFECT_GETSAV1WEATHER) || defined(B5877_FIELD_WEATHER_EFFECT_SUNNY_INITALL) || defined(B5877_FIELD_WEATHER_EFFECT_SHADE_INITALL)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
 #if defined(B5768_FIELD_WEATHER_EFFECT_GETSAV1WEATHER)
 extern u8 * gSaveBlock1Ptr;
 u8 GetSav1Weather(void) { return gSaveBlock1Ptr[46]; }
+#elif defined(B5877_FIELD_WEATHER_EFFECT_SUNNY_INITALL)
+extern void Sunny_InitVars(void);
+
+void Sunny_InitAll(void) { Sunny_InitVars(); }
+
+#elif defined(B5877_FIELD_WEATHER_EFFECT_SHADE_INITALL)
+extern void Shade_InitVars(void);
+
+void Shade_InitAll(void) { Shade_InitVars(); }
+
 #endif
 #endif

@@ -179,15 +179,7 @@ _080ABE74: .4byte 0x000006C1
 _080ABE78: .4byte 0x000006C2
 	thumb_func_end Sunny_InitVars
 
-	thumb_func_start Sunny_InitAll
-Sunny_InitAll:
-	push {lr}
-	bl Sunny_InitVars
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Sunny_InitAll
-
+    .section .text.field_weather_effect_after_sunny_initall, "ax", %progbits
 	thumb_func_start Sunny_Main
 Sunny_Main:
 	bx lr
@@ -4930,15 +4922,7 @@ _080AE314: .4byte 0x000006C1
 _080AE318: .4byte 0x000006C2
 	thumb_func_end Shade_InitVars
 
-	thumb_func_start Shade_InitAll
-Shade_InitAll:
-	push {lr}
-	bl Shade_InitVars
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Shade_InitAll
-
+    .section .text.field_weather_effect_after_shade_initall, "ax", %progbits
 	thumb_func_start Shade_Main
 Shade_Main:
 	bx lr
