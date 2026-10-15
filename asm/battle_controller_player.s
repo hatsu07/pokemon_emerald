@@ -10047,30 +10047,7 @@ _0805C3E4: .4byte 0x80000800
 _0805C3E8: .4byte 0xFFFFF000
 	thumb_func_end PlayerHandleDMA3Transfer
 
-	thumb_func_start PlayerHandlePlayBGM
-PlayerHandlePlayBGM:
-	push {lr}
-	ldr r2, _0805C414
-	ldr r0, _0805C418
-	ldrb r1, [r0]
-	lsls r1, r1, #9
-	adds r0, r2, #1
-	adds r0, r1, r0
-	ldrb r0, [r0]
-	adds r2, #2
-	adds r1, r1, r2
-	ldrb r1, [r1]
-	lsls r1, r1, #8
-	orrs r0, r1
-	bl PlayBGM
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805C414: .4byte gBattleBufferA
-_0805C418: .4byte gActiveBattler
-	thumb_func_end PlayerHandlePlayBGM
-
+    .section .text.battle_controller_player_after_playerhandleplaybgm, "ax", %progbits
     .section .text.battle_controller_player_after_playerhandlecmd32, "ax", %progbits
 
     .section .text.battle_controller_player_after_playerhandletworeturnvalues, "ax", %progbits
@@ -10276,31 +10253,7 @@ _0805C660: .4byte gActiveBattler
 _0805C664: .4byte gPlayerParty
 	thumb_func_end PlayerHandleFaintingCry
 
-	thumb_func_start PlayerHandleIntroSlide
-PlayerHandleIntroSlide:
-	push {lr}
-	ldr r1, _0805C690
-	ldr r0, _0805C694
-	ldrb r0, [r0]
-	lsls r0, r0, #9
-	adds r1, #1
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bl HandleIntroSlide
-	ldr r2, _0805C698
-	ldrh r0, [r2]
-	movs r1, #1
-	orrs r0, r1
-	strh r0, [r2]
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805C690: .4byte gBattleBufferA
-_0805C694: .4byte gActiveBattler
-_0805C698: .4byte gIntroSlideFlags
-	thumb_func_end PlayerHandleIntroSlide
-
+    .section .text.battle_controller_player_after_playerhandleintroslide, "ax", %progbits
 	thumb_func_start PlayerHandleIntroTrainerBallThrow
 PlayerHandleIntroTrainerBallThrow:
 	push {r4, r5, r6, r7, lr}

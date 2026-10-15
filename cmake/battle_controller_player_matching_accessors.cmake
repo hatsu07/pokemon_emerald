@@ -39,6 +39,10 @@ add_agbcc_module(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEENDBOUNCEEFFECT batt
     SOURCE battle_controller_player DEFINES B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEENDBOUNCEEFFECT)
 add_agbcc_module(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPRINTSELECTIONSTRING battle_controller_player_playerhandleprintselectionstring NO_APPEND
     SOURCE battle_controller_player DEFINES B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPRINTSELECTIONSTRING)
+add_agbcc_module(B5840_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEINTROSLIDE battle_controller_player_playerhandleintroslide NO_APPEND
+    SOURCE battle_controller_player DEFINES B5840_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEINTROSLIDE)
+add_agbcc_module(B5840_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPLAYBGM battle_controller_player_playerhandleplaybgm NO_APPEND
+    SOURCE battle_controller_player DEFINES B5840_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPLAYBGM)
 set(B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_matching_partial.ld")
 file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -62,6 +66,8 @@ file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlecmd23)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandledatatransfer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandledatatransfer)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playerhandleplaybgm.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleplaybgm)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlecmd32.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlecmd32)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandletworeturnvalues.o\"(.text)\n"
@@ -80,6 +86,8 @@ file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandletoggleunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlecantswitch.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlecantswitch)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playerhandleintroslide.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleintroslide)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandleendbounceeffect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleendbounceeffect)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playercmdend.o\"(.text)\n"
@@ -111,6 +119,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playerhandlecmd23.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleendbounceeffect.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleprintselectionstring.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandleintroslide.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandleplaybgm.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player.o"
         "${C_BUILD_DIR}/battle_controller_player_setcb2toreshowscreenaftermenu2.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandledatatransfer.o"
@@ -132,5 +142,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playerhandlecmd23.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleendbounceeffect.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleprintselectionstring.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandleintroslide.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandleplaybgm.o"
         "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)
