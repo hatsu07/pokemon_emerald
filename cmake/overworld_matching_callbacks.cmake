@@ -47,6 +47,8 @@ add_agbcc_module(B5916_OVERWORLD_RESETMAPMUSIC overworld_resetmapmusic NO_APPEND
     SOURCE overworld DEFINES B5916_OVERWORLD_RESETMAPMUSIC)
 add_agbcc_module(B5917_OVERWORLD_CB2_OVERWORLDBASIC overworld_cb2_overworldbasic NO_APPEND
     SOURCE overworld DEFINES B5917_OVERWORLD_CB2_OVERWORLDBASIC)
+add_agbcc_module(B5918_OVERWORLD_RESETSAFARIZONEFLAG overworld_resetsafarizoneflag NO_APPEND
+    SOURCE overworld DEFINES B5918_OVERWORLD_RESETSAFARIZONEFLAG)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -78,6 +80,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getlastusedwarpmaptype)\n"
     "    \"${C_BUILD_DIR}/overworld_cb2_overworldbasic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_cb2_overworldbasic)\n"
+    "    \"${C_BUILD_DIR}/overworld_resetsafarizoneflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_resetsafarizoneflag)\n"
     "    \"${C_BUILD_DIR}/overworld_setmaincallback1.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setmaincallback1)\n"
     "    \"${C_BUILD_DIR}/overworld_setunusedcallback.o\"(.text)\n"
@@ -128,6 +132,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_trygettileeventscript.o"
         "${C_BUILD_DIR}/overworld_resetmapmusic.o"
         "${C_BUILD_DIR}/overworld_cb2_overworldbasic.o"
+        "${C_BUILD_DIR}/overworld_resetsafarizoneflag.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -153,4 +158,5 @@ add_custom_command(
         "${OVERWORLD_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/overworld_resetmapmusic.o"
         "${C_BUILD_DIR}/overworld_cb2_overworldbasic.o"
+        "${C_BUILD_DIR}/overworld_resetsafarizoneflag.o"
     VERBATIM)

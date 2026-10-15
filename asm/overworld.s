@@ -3107,14 +3107,7 @@ OverworldBasic:
 	.align 2, 0
 	thumb_func_end OverworldBasic
 
-	thumb_func_start ResetSafariZoneFlag_
-ResetSafariZoneFlag_:
-	push {lr}
-	bl OverworldBasic
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ResetSafariZoneFlag_
+	.section .text.overworld_after_resetsafarizoneflag, "ax", %progbits
 
 	thumb_func_start CB2_Overworld
 CB2_Overworld:
