@@ -3,6 +3,8 @@ add_agbcc_module(B5774_TRADE_SETTRADELINKSTANDBYCALLBACK trade_settradelinkstand
     SOURCE trade DEFINES B5774_TRADE_SETTRADELINKSTANDBYCALLBACK)
 add_agbcc_module(B5774_TRADE_TRYENABLENATIONALDEXFROMLINKPARTNER trade_tryenablenationaldexfromlinkpartner NO_APPEND
     SOURCE trade DEFINES B5774_TRADE_TRYENABLENATIONALDEXFROMLINKPARTNER)
+add_agbcc_module(B5901_TRADE_LOADTRADEANIMGFX trade_loadtradeanimgfx NO_APPEND
+    SOURCE trade DEFINES B5901_TRADE_LOADTRADEANIMGFX)
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -12,6 +14,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_settradelinkstandbycallback)\n"
     "    \"${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_tryenablenationaldexfromlinkpartner)\n"
+    "    \"${C_BUILD_DIR}/trade_loadtradeanimgfx.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_loadtradeanimgfx)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -21,8 +25,10 @@ add_custom_command(
         "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
+        "${C_BUILD_DIR}/trade_loadtradeanimgfx.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
+        "${C_BUILD_DIR}/trade_loadtradeanimgfx.o"
         "${B5774_TRADE_PARTIAL_SCRIPT}"
     VERBATIM)

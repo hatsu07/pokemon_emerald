@@ -15168,14 +15168,7 @@ _0807EBCC: .4byte gEnemyParty
 _0807EBD0: .4byte 0x0000089B
 	thumb_func_end CheckPartnersMonForRibbons
 
-	thumb_func_start LoadTradeAnimGfx
-LoadTradeAnimGfx:
-	push {lr}
-	bl TradeAnimInit_LoadGfx
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LoadTradeAnimGfx
+	.section .text.trade_after_loadtradeanimgfx, "ax", %progbits
 
 	thumb_func_start DrawTextOnTradeWindow
 DrawTextOnTradeWindow:
