@@ -12142,15 +12142,7 @@ Rfu_IsMaster:
 _080115A4: .4byte sRfuLinkWork8
 	thumb_func_end Rfu_IsMaster
 
-	thumb_func_start RfuVSync
-	.globl RfuVSync
-RfuVSync:
-	push {lr}
-	bl rfu_syncVBlank_
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RfuVSync
+	.section .text.link_rfu_after_rfuvsync, "ax", %progbits
 
 	thumb_func_start ClearRecvCommands
 ClearRecvCommands:
@@ -13419,4 +13411,3 @@ GetRfuRecvQueueLength:
 _08011FCC: .4byte sRfuLinkWork8
 _08011FD0: .4byte 0x0000069E
 	thumb_func_end GetRfuRecvQueueLength
-

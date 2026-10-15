@@ -7,6 +7,8 @@ add_agbcc_module(B5762_LINK_RFU_ISUNIONROOMLISTENTASKACTIVE link_rfu_isunionroom
     SOURCE link_rfu DEFINES B5762_LINK_RFU_ISUNIONROOMLISTENTASKACTIVE)
 add_agbcc_module(B5798_LINK_RFU_GETRFUSENDQUEUELENGTH link_rfu_getrfusendqueuelength NO_APPEND
     SOURCE link_rfu DEFINES B5798_LINK_RFU_GETRFUSENDQUEUELENGTH)
+add_agbcc_module(B5901_LINK_RFU_RFUVSYNC link_rfu_rfuvsync NO_APPEND
+    SOURCE link_rfu DEFINES B5901_LINK_RFU_RFUVSYNC)
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -16,6 +18,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_gethostrfugamedata)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_sethostrfuusername)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_rfuvsync.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_rfuvsync)\n"
     "    \"${C_BUILD_DIR}/link_rfu_isunionroomlistentaskactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_isunionroomlistentaskactive)\n"
     "    \"${C_BUILD_DIR}/link_rfu_getrfusendqueuelength.o\"(.text)\n"
@@ -31,10 +35,12 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_sethostrfuusername.o"
         "${C_BUILD_DIR}/link_rfu_isunionroomlistentaskactive.o"
         "${C_BUILD_DIR}/link_rfu_getrfusendqueuelength.o"
+        "${C_BUILD_DIR}/link_rfu_rfuvsync.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
         "${C_BUILD_DIR}/link_rfu_sethostrfuusername.o"
         "${C_BUILD_DIR}/link_rfu_isunionroomlistentaskactive.o"
         "${C_BUILD_DIR}/link_rfu_getrfusendqueuelength.o"
+        "${C_BUILD_DIR}/link_rfu_rfuvsync.o"
         "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     VERBATIM)
