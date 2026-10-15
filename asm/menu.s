@@ -21,15 +21,7 @@ _08196DE0: .4byte sStartMenuWindowId
 _08196DE4: .4byte sMapNamePopupWindowId
 	thumb_func_end InitStandardTextBoxWindows
 
-	thumb_func_start FreeAllOverworldWindowBuffers
-FreeAllOverworldWindowBuffers:
-	push {lr}
-	bl FreeAllWindowBuffers
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end FreeAllOverworldWindowBuffers
-
+    .section .text.menu_after_freealloverworldwindowbuffers, "ax", %progbits
 	thumb_func_start InitTextBoxGfxAndPrinters
 InitTextBoxGfxAndPrinters:
 	push {lr}

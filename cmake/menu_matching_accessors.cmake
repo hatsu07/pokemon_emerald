@@ -11,11 +11,15 @@ add_agbcc_module(B5774_MENU_GETDIALOGFRAMEBASETILENUM menu_getdialogframebasetil
     SOURCE menu DEFINES B5774_MENU_GETDIALOGFRAMEBASETILENUM)
 add_agbcc_module(B5774_MENU_GETSTANDARDFRAMEBASETILENUM menu_getstandardframebasetilenum NO_APPEND
     SOURCE menu DEFINES B5774_MENU_GETSTANDARDFRAMEBASETILENUM)
+add_agbcc_module(B5885_MENU_FREEALLOVERWORLDWINDOWBUFFERS menu_freealloverworldwindowbuffers NO_APPEND
+    SOURCE menu DEFINES B5885_MENU_FREEALLOVERWORLDWINDOWBUFFERS)
 set(MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/menu_matching_partial.ld")
 file(WRITE "${MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/menu_freealloverworldwindowbuffers.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_freealloverworldwindowbuffers)\n"
     "    \"${C_BUILD_DIR}/menu_setstandardwindowborderstyle.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_setstandardwindowborderstyle)\n"
     "    \"${C_BUILD_DIR}/menu_getstartmenuwindowid.o\"(.text)\n"
@@ -38,11 +42,13 @@ add_custom_command(
         "${C_BUILD_DIR}/menu_getdialogframebasetilenum.o"
         "${C_BUILD_DIR}/menu_getstandardframebasetilenum.o"
         "${C_BUILD_DIR}/menu_getmapnamepopupwindowid.o"
+        "${C_BUILD_DIR}/menu_freealloverworldwindowbuffers.o"
     DEPENDS "${ASM_BUILD_DIR}/menu.o"
         "${C_BUILD_DIR}/menu_setstandardwindowborderstyle.o"
         "${C_BUILD_DIR}/menu_getstartmenuwindowid.o"
         "${C_BUILD_DIR}/menu_getdialogframebasetilenum.o"
         "${C_BUILD_DIR}/menu_getstandardframebasetilenum.o"
         "${C_BUILD_DIR}/menu_getmapnamepopupwindowid.o"
+        "${C_BUILD_DIR}/menu_freealloverworldwindowbuffers.o"
         "${MENU_PARTIAL_SCRIPT}"
     VERBATIM)

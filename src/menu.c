@@ -1,6 +1,6 @@
 /* Menu window IDs: byte-exact matching C accessors. */
 /* Variables are EWRAM linker symbols retained by the JP layout. */
-#if defined(MENU_GET_START_MENU_WINDOW_ID) || defined(MENU_GET_MAP_NAME_POPUP_WINDOW_ID) || defined(MENU_SET_STANDARD_WINDOW_BORDER_STYLE) || defined(B5774_MENU_GETDIALOGFRAMEBASETILENUM) || defined(B5774_MENU_GETSTANDARDFRAMEBASETILENUM)
+#if defined(MENU_GET_START_MENU_WINDOW_ID) || defined(MENU_GET_MAP_NAME_POPUP_WINDOW_ID) || defined(MENU_SET_STANDARD_WINDOW_BORDER_STYLE) || defined(B5774_MENU_GETDIALOGFRAMEBASETILENUM) || defined(B5774_MENU_GETSTANDARDFRAMEBASETILENUM) || defined(B5885_MENU_FREEALLOVERWORLDWINDOWBUFFERS)
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -32,6 +32,11 @@ u16 GetStandardFrameBaseTileNum(void) { return (133 << 2); }
 __asm__(".size GetStandardFrameBaseTileNum, 8");
 
 __asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5885_MENU_FREEALLOVERWORLDWINDOWBUFFERS)
+extern void FreeAllWindowBuffers(void);
+
+void FreeAllOverworldWindowBuffers(void) { FreeAllWindowBuffers(); }
 
 #endif
 #endif
