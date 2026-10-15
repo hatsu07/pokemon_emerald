@@ -3,6 +3,8 @@ add_agbcc_module(B5768_POKEMON_GETNATUREFROMPERSONALITY pokemon_getnaturefromper
     SOURCE pokemon DEFINES B5768_POKEMON_GETNATUREFROMPERSONALITY)
 add_agbcc_module(B5774_POKEMON_GETMONGENDER pokemon_getmongender NO_APPEND
     SOURCE pokemon DEFINES B5774_POKEMON_GETMONGENDER)
+add_agbcc_module(B5905_POKEMON_COPYMON pokemon_copymon NO_APPEND
+    SOURCE pokemon DEFINES B5905_POKEMON_COPYMON)
 set(B5768_POKEMON_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_matching_partial.ld")
 file(WRITE "${B5768_POKEMON_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -10,6 +12,8 @@ file(WRITE "${B5768_POKEMON_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/pokemon_getmongender.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.pokemon_after_getmongender)\n"
+    "    \"${C_BUILD_DIR}/pokemon_copymon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.pokemon_after_copymon)\n"
     "    \"${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.pokemon_after_getnaturefrompersonality)\n"
     "  }\n"
@@ -21,8 +25,10 @@ add_custom_command(
         "${ASM_BUILD_DIR}/pokemon.o"
         "${C_BUILD_DIR}/pokemon_getmongender.o"
         "${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o"
+        "${C_BUILD_DIR}/pokemon_copymon.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon.o"
         "${C_BUILD_DIR}/pokemon_getmongender.o"
         "${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o"
         "${B5768_POKEMON_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/pokemon_copymon.o"
     VERBATIM)

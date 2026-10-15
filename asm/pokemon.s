@@ -7213,14 +7213,7 @@ _0806AEC8: .4byte 0xFFF07FFF
 _0806AECC: .4byte 0xFFFFFE0F
 	thumb_func_end SetBoxMonData
 
-	thumb_func_start CopyMon
-CopyMon:
-	push {lr}
-	bl memcpy
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CopyMon
+	.section .text.pokemon_after_copymon, "ax", %progbits
 
 	thumb_func_start GiveMonToPlayer
 GiveMonToPlayer:
@@ -15709,4 +15702,3 @@ _0806EFB4:
 	pop {r1}
 	bx r1
 	thumb_func_end MonSpritesGfxManager_GetSpritePtr
-
