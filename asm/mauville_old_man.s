@@ -695,15 +695,7 @@ _08120B34: .4byte 0x00002E28
 	thumb_func_end ResetHipsterFlag
 
     .section .text.mauville_old_man_after_setupstoryteller, "ax", %progbits
-	thumb_func_start SetupTrader
-SetupTrader:
-	push {lr}
-	bl Storyteller_ResetFlag
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetupTrader
-
+    .section .text.mauville_old_man_after_setuptrader, "ax", %progbits
 	thumb_func_start ResetMauvilleOldManFlag
 ResetMauvilleOldManFlag:
 	push {lr}
