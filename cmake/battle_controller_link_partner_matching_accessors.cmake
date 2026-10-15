@@ -69,6 +69,8 @@ add_agbcc_module(B5835_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLELINKSTAND
     SOURCE battle_controller_link_partner DEFINES B5835_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLELINKSTANDBYMSG)
 add_agbcc_module(B5842_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEINTROSLIDE battle_controller_link_partner_linkpartnerhandleintroslide NO_APPEND
     SOURCE battle_controller_link_partner DEFINES B5842_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEINTROSLIDE)
+add_agbcc_module(B5845_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLESETUNUSEDCONTROLLERSTATEVALUE battle_controller_link_partner_linkpartnerhandlesetunusedcontrollerstatevalue NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5845_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLESETUNUSEDCONTROLLERSTATEVALUE)
 set(B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_partner_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -128,6 +130,8 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleonereturnvalue_duplicate)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleclearunusedcontrollerstatevalue.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleclearunusedcontrollerstatevalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlesetunusedcontrollerstatevalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlesetunusedcontrollerstatevalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleclearunusedcontrollerstateflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleclearunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandletoggleunusedcontrollerstateflag.o\"(.text)\n"
@@ -186,6 +190,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandletoggleunusedcontrollerstateflag.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleintroslide.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlesetunusedcontrollerstatevalue.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_partner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_setcontrollertolinkpartner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlegetrawmondata.o"
@@ -222,5 +227,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandletoggleunusedcontrollerstateflag.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleintroslide.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlesetunusedcontrollerstatevalue.o"
         "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)

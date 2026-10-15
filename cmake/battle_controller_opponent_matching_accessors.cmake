@@ -61,6 +61,8 @@ add_agbcc_module(B5835_BATTLE_CONTROLLER_OPPONENT_OPPONENTSPRITECB_FREEOPPONENTS
     SOURCE battle_controller_opponent DEFINES B5835_BATTLE_CONTROLLER_OPPONENT_OPPONENTSPRITECB_FREEOPPONENTSPRITE)
 add_agbcc_module(B5842_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEINTROSLIDE battle_controller_opponent_opponenthandleintroslide NO_APPEND
     SOURCE battle_controller_opponent DEFINES B5842_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEINTROSLIDE)
+add_agbcc_module(B5845_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLESETUNUSEDCONTROLLERSTATEVALUE battle_controller_opponent_opponenthandlesetunusedcontrollerstatevalue NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5845_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLESETUNUSEDCONTROLLERSTATEVALUE)
 set(B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_opponent_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -110,6 +112,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleonereturnvalue_duplicate)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleclearunusedcontrollerstatevalue.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleclearunusedcontrollerstatevalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlesetunusedcontrollerstatevalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlesetunusedcontrollerstatevalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleclearunusedcontrollerstateflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleclearunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandletoggleunusedcontrollerstateflag.o\"(.text)\n"
@@ -166,6 +170,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandletoggleunusedcontrollerstateflag.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentspritecb_freeopponentsprite.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleintroslide.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlesetunusedcontrollerstatevalue.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_opponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o"
@@ -198,5 +203,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandletoggleunusedcontrollerstateflag.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentspritecb_freeopponentsprite.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleintroslide.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlesetunusedcontrollerstatevalue.o"
         "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

@@ -6106,34 +6106,7 @@ _08062050: .4byte OpponentHandleCmd37
     .section .text.battle_controller_opponent_after_opponenthandleonereturnvalue_duplicate, "ax", %progbits
 
     .section .text.battle_controller_opponent_after_opponenthandleclearunusedcontrollerstatevalue, "ax", %progbits
-	thumb_func_start OpponentHandleSetUnusedControllerStateValue
-OpponentHandleSetUnusedControllerStateValue:
-	push {lr}
-	ldr r3, _08062108
-	ldr r1, _0806210C
-	ldr r0, _08062110
-	ldrb r0, [r0]
-	lsls r0, r0, #9
-	adds r1, #1
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	movs r1, #0x7f
-	ands r1, r0
-	ldrb r2, [r3]
-	movs r0, #0x80
-	rsbs r0, r0, #0
-	ands r0, r2
-	orrs r0, r1
-	strb r0, [r3]
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08062108: .4byte gUnusedControllerStruct
-_0806210C: .4byte gBattleBufferA
-_08062110: .4byte gActiveBattler
-	thumb_func_end OpponentHandleSetUnusedControllerStateValue
-
+    .section .text.battle_controller_opponent_after_opponenthandlesetunusedcontrollerstatevalue, "ax", %progbits
     .section .text.battle_controller_opponent_after_opponenthandleclearunusedcontrollerstateflag, "ax", %progbits
     .section .text.battle_controller_opponent_after_opponenthandletoggleunusedcontrollerstateflag, "ax", %progbits
 	thumb_func_start OpponentHandleHitAnimation

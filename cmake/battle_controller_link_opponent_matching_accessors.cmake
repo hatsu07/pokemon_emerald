@@ -69,6 +69,8 @@ add_agbcc_module(B5835_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLELINKSTA
     SOURCE battle_controller_link_opponent DEFINES B5835_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLELINKSTANDBYMSG)
 add_agbcc_module(B5842_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEINTROSLIDE battle_controller_link_opponent_linkopponenthandleintroslide NO_APPEND
     SOURCE battle_controller_link_opponent DEFINES B5842_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEINTROSLIDE)
+add_agbcc_module(B5845_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLESETUNUSEDCONTROLLERSTATEVALUE battle_controller_link_opponent_linkopponenthandlesetunusedcontrollerstatevalue NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5845_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLESETUNUSEDCONTROLLERSTATEVALUE)
 set(B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_opponent_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -126,6 +128,8 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleonereturnvalue_duplicate)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleclearunusedcontrollerstatevalue.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleclearunusedcontrollerstatevalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlesetunusedcontrollerstatevalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandlesetunusedcontrollerstatevalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleclearunusedcontrollerstateflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleclearunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandletoggleunusedcontrollerstateflag.o\"(.text)\n"
@@ -186,6 +190,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_spritecb_freeopponentsprite.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleintroslide.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlesetunusedcontrollerstatevalue.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_opponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_setcontrollertolinkopponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlegetrawmondata.o"
@@ -222,5 +227,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_spritecb_freeopponentsprite.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleintroslide.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlesetunusedcontrollerstatevalue.o"
         "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

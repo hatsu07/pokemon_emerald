@@ -63,6 +63,8 @@ add_agbcc_module(B5833_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLETOG
     SOURCE battle_controller_recorded_player DEFINES B5833_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLETOGGLEUNUSEDCONTROLLERSTATEFLAG)
 add_agbcc_module(B5842_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEINTROSLIDE battle_controller_recorded_player_recordedplayerhandleintroslide NO_APPEND
     SOURCE battle_controller_recorded_player DEFINES B5842_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEINTROSLIDE)
+add_agbcc_module(B5845_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLESETUNUSEDCONTROLLERSTATEVALUE battle_controller_recorded_player_recordedplayerhandlesetunusedcontrollerstatevalue NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5845_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLESETUNUSEDCONTROLLERSTATEVALUE)
 set(B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_recorded_player_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -116,6 +118,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleonereturnvalue_duplicate)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleclearunusedcontrollerstatevalue.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleclearunusedcontrollerstatevalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlesetunusedcontrollerstatevalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlesetunusedcontrollerstatevalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleclearunusedcontrollerstateflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleclearunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletoggleunusedcontrollerstateflag.o\"(.text)\n"
@@ -171,6 +175,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleclearunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletoggleunusedcontrollerstateflag.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleintroslide.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlesetunusedcontrollerstatevalue.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_player.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_setcontrollertorecordedplayer.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o"
@@ -204,5 +209,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleclearunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletoggleunusedcontrollerstateflag.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleintroslide.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlesetunusedcontrollerstatevalue.o"
         "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)

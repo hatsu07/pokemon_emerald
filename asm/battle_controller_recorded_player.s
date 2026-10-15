@@ -5561,34 +5561,7 @@ _0818C4FC: .4byte RecordedPlayerCompleteOnFinishedStatusAnimation
     .section .text.battle_controller_recorded_player_after_recordedplayerhandleonereturnvalue_duplicate, "ax", %progbits
 
     .section .text.battle_controller_recorded_player_after_recordedplayerhandleclearunusedcontrollerstatevalue, "ax", %progbits
-	thumb_func_start RecordedPlayerHandleSetUnusedControllerStateValue
-RecordedPlayerHandleSetUnusedControllerStateValue:
-	push {lr}
-	ldr r3, _0818C5B4
-	ldr r1, _0818C5B8
-	ldr r0, _0818C5BC
-	ldrb r0, [r0]
-	lsls r0, r0, #9
-	adds r1, #1
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	movs r1, #0x7f
-	ands r1, r0
-	ldrb r2, [r3]
-	movs r0, #0x80
-	rsbs r0, r0, #0
-	ands r0, r2
-	orrs r0, r1
-	strb r0, [r3]
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818C5B4: .4byte gUnusedControllerStruct
-_0818C5B8: .4byte gBattleBufferA
-_0818C5BC: .4byte gActiveBattler
-	thumb_func_end RecordedPlayerHandleSetUnusedControllerStateValue
-
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlesetunusedcontrollerstatevalue, "ax", %progbits
     .section .text.battle_controller_recorded_player_after_recordedplayerhandleclearunusedcontrollerstateflag, "ax", %progbits
     .section .text.battle_controller_recorded_player_after_recordedplayerhandletoggleunusedcontrollerstateflag, "ax", %progbits
 	thumb_func_start RecordedPlayerHandleHitAnimation

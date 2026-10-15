@@ -43,6 +43,8 @@ add_agbcc_module(B5840_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEINTROSLIDE battle_co
     SOURCE battle_controller_player DEFINES B5840_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEINTROSLIDE)
 add_agbcc_module(B5840_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPLAYBGM battle_controller_player_playerhandleplaybgm NO_APPEND
     SOURCE battle_controller_player DEFINES B5840_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPLAYBGM)
+add_agbcc_module(B5845_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLESETUNUSEDCONTROLLERSTATEVALUE battle_controller_player_playerhandlesetunusedcontrollerstatevalue NO_APPEND
+    SOURCE battle_controller_player DEFINES B5845_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLESETUNUSEDCONTROLLERSTATEVALUE)
 set(B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_matching_partial.ld")
 file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -80,6 +82,8 @@ file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleonereturnvalue_duplicate)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandleclearunusedcontrollerstatevalue.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleclearunusedcontrollerstatevalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlesetunusedcontrollerstatevalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlesetunusedcontrollerstatevalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandleclearunusedcontrollerstateflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleclearunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandletoggleunusedcontrollerstateflag.o\"(.text)\n"
@@ -121,6 +125,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playerhandleprintselectionstring.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleintroslide.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleplaybgm.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandlesetunusedcontrollerstatevalue.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player.o"
         "${C_BUILD_DIR}/battle_controller_player_setcb2toreshowscreenaftermenu2.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandledatatransfer.o"
@@ -144,5 +149,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playerhandleprintselectionstring.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleintroslide.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleplaybgm.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandlesetunusedcontrollerstatevalue.o"
         "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)
