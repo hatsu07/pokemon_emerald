@@ -5635,28 +5635,7 @@ _08066F1C: .4byte gActiveBattler
 	thumb_func_end LinkOpponentHandleSetUnusedControllerStateValue
 
     .section .text.battle_controller_link_opponent_after_linkopponenthandleclearunusedcontrollerstateflag, "ax", %progbits
-	thumb_func_start LinkOpponentHandleToggleUnusedControllerStateFlag
-LinkOpponentHandleToggleUnusedControllerStateFlag:
-	push {lr}
-	ldr r3, _08066F5C
-	ldr r1, [r3]
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x1f
-	movs r0, #1
-	eors r1, r0
-	lsls r1, r1, #7
-	ldrb r2, [r3]
-	movs r0, #0x7f
-	ands r0, r2
-	orrs r0, r1
-	strb r0, [r3]
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08066F5C: .4byte gUnusedControllerStruct
-	thumb_func_end LinkOpponentHandleToggleUnusedControllerStateFlag
-
+    .section .text.battle_controller_link_opponent_after_linkopponenthandletoggleunusedcontrollerstateflag, "ax", %progbits
 	thumb_func_start LinkOpponentHandleHitAnimation
 LinkOpponentHandleHitAnimation:
 	push {r4, lr}
