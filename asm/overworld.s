@@ -5389,11 +5389,7 @@ KeyInterCB_SetReady:
 _08086B20: .4byte KeyInterCB_Ready
 	thumb_func_end KeyInterCB_SetReady
 
-	thumb_func_start KeyInterCB_SendNothing_2
-KeyInterCB_SendNothing_2:
-	movs r0, #0x11
-	bx lr
-	thumb_func_end KeyInterCB_SendNothing_2
+	.section .text.overworld_after_keyintercb_sendnothing2, "ax", %progbits
 
 	thumb_func_start KeyInterCB_WaitForPlayersToExit
 KeyInterCB_WaitForPlayersToExit:
