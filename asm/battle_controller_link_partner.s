@@ -46,35 +46,7 @@ _0814AFD8:
 	bx r0
 	thumb_func_end LinkPartnerBufferRunCommand
 
-	thumb_func_start LinkPartnerCompleteOnBattlerSpriteCallbackDummy
-LinkPartnerCompleteOnBattlerSpriteCallbackDummy:
-	push {lr}
-	ldr r2, _0814B004
-	ldr r1, _0814B008
-	ldr r0, _0814B00C
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r2, #0x1c
-	adds r0, r0, r2
-	ldr r1, [r0]
-	ldr r0, _0814B010
-	cmp r1, r0
-	bne _0814B000
-	bl LinkPartnerBufferExecCompleted
-_0814B000:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0814B004: .4byte gSprites
-_0814B008: .4byte gBattlerSpriteIds
-_0814B00C: .4byte gActiveBattler
-_0814B010: .4byte gPriorityABattleAnimSpriteCallbackDummy
-	thumb_func_end LinkPartnerCompleteOnBattlerSpriteCallbackDummy
-
+    .section .text.battle_controller_link_partner_after_linkpartnercompleteonbattlerspritecallbackdummy, "ax", %progbits
 	thumb_func_start LinkPartnerFreeTrainerSpriteAfterSlide
 LinkPartnerFreeTrainerSpriteAfterSlide:
 	push {r4, r5, r6, lr}

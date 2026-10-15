@@ -46,35 +46,7 @@ _081BAAF8:
 	bx r0
 	thumb_func_end PlayerPartnerBufferRunCommand
 
-	thumb_func_start CompleteOnBattlerSpriteCallbackDummy
-CompleteOnBattlerSpriteCallbackDummy:
-	push {lr}
-	ldr r2, _081BAB24
-	ldr r1, _081BAB28
-	ldr r0, _081BAB2C
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r2, #0x1c
-	adds r0, r0, r2
-	ldr r1, [r0]
-	ldr r0, _081BAB30
-	cmp r1, r0
-	bne _081BAB20
-	bl PlayerPartnerBufferExecCompleted
-_081BAB20:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081BAB24: .4byte gSprites
-_081BAB28: .4byte gBattlerSpriteIds
-_081BAB2C: .4byte gActiveBattler
-_081BAB30: .4byte gPriorityABattleAnimSpriteCallbackDummy
-	thumb_func_end CompleteOnBattlerSpriteCallbackDummy
-
+    .section .text.battle_controller_player_partner_after_completeonbattlerspritecallbackdummy, "ax", %progbits
 	thumb_func_start FreeTrainerSpriteAfterSlide
 FreeTrainerSpriteAfterSlide:
 	push {r4, r5, r6, lr}

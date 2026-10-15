@@ -49,6 +49,10 @@ add_agbcc_module(B5847_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONFINISHEDSTATUSAN
     SOURCE battle_controller_player DEFINES B5847_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONFINISHEDSTATUSANIMATION)
 add_agbcc_module(B5847_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONFINISHEDBATTLEANIMATION battle_controller_player_playercompleteonfinishedbattleanimation NO_APPEND
     SOURCE battle_controller_player DEFINES B5847_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONFINISHEDBATTLEANIMATION)
+add_agbcc_module(B5849_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONBATTLERSPRITECALLBACKDUMMY battle_controller_player_playercompleteonbattlerspritecallbackdummy NO_APPEND
+    SOURCE battle_controller_player DEFINES B5849_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONBATTLERSPRITECALLBACKDUMMY)
+add_agbcc_module(B5849_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONBANKSPRITECALLBACKDUMMY2 battle_controller_player_playercompleteonbankspritecallbackdummy2 NO_APPEND
+    SOURCE battle_controller_player DEFINES B5849_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONBANKSPRITECALLBACKDUMMY2)
 set(B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_matching_partial.ld")
 file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -56,6 +60,10 @@ file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_nullsub_21.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_nullsub_21)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playercompleteonbattlerspritecallbackdummy.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playercompleteonbattlerspritecallbackdummy)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playercompleteonbankspritecallbackdummy2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playercompleteonbankspritecallbackdummy2)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlecmd42.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlecmd42)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playercompleteoninactivetextprinter.o\"(.text)\n"
@@ -136,6 +144,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playerhandlesetunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_player_playercompleteonfinishedstatusanimation.o"
         "${C_BUILD_DIR}/battle_controller_player_playercompleteonfinishedbattleanimation.o"
+        "${C_BUILD_DIR}/battle_controller_player_playercompleteonbattlerspritecallbackdummy.o"
+        "${C_BUILD_DIR}/battle_controller_player_playercompleteonbankspritecallbackdummy2.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player.o"
         "${C_BUILD_DIR}/battle_controller_player_setcb2toreshowscreenaftermenu2.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandledatatransfer.o"
@@ -162,5 +172,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playerhandlesetunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_player_playercompleteonfinishedstatusanimation.o"
         "${C_BUILD_DIR}/battle_controller_player_playercompleteonfinishedbattleanimation.o"
+        "${C_BUILD_DIR}/battle_controller_player_playercompleteonbattlerspritecallbackdummy.o"
+        "${C_BUILD_DIR}/battle_controller_player_playercompleteonbankspritecallbackdummy2.o"
         "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)

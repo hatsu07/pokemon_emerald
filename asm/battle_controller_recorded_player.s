@@ -46,35 +46,7 @@ _081896E0:
 	bx r0
 	thumb_func_end RecordedPlayerBufferRunCommand
 
-	thumb_func_start RecordedPlayerCompleteOnBattlerSpriteCallbackDummy
-RecordedPlayerCompleteOnBattlerSpriteCallbackDummy:
-	push {lr}
-	ldr r2, _0818970C
-	ldr r1, _08189710
-	ldr r0, _08189714
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r2, #0x1c
-	adds r0, r0, r2
-	ldr r1, [r0]
-	ldr r0, _08189718
-	cmp r1, r0
-	bne _08189708
-	bl RecordedPlayerBufferExecCompleted
-_08189708:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818970C: .4byte gSprites
-_08189710: .4byte gBattlerSpriteIds
-_08189714: .4byte gActiveBattler
-_08189718: .4byte gPriorityABattleAnimSpriteCallbackDummy
-	thumb_func_end RecordedPlayerCompleteOnBattlerSpriteCallbackDummy
-
+    .section .text.battle_controller_recorded_player_after_recordedplayercompleteonbattlerspritecallbackdummy, "ax", %progbits
 	thumb_func_start RecordedPlayerFreeTrainerSpriteAfterSlide
 RecordedPlayerFreeTrainerSpriteAfterSlide:
 	push {r4, r5, r6, lr}

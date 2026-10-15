@@ -63,6 +63,10 @@ add_agbcc_module(B5842_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEINTROSLIDE battl
     SOURCE battle_controller_opponent DEFINES B5842_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEINTROSLIDE)
 add_agbcc_module(B5845_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLESETUNUSEDCONTROLLERSTATEVALUE battle_controller_opponent_opponenthandlesetunusedcontrollerstatevalue NO_APPEND
     SOURCE battle_controller_opponent DEFINES B5845_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLESETUNUSEDCONTROLLERSTATEVALUE)
+add_agbcc_module(B5849_BATTLE_CONTROLLER_OPPONENT_OPPONENTCOMPLETEONBATTLERSPRITECALLBACKDUMMY battle_controller_opponent_opponentcompleteonbattlerspritecallbackdummy NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5849_BATTLE_CONTROLLER_OPPONENT_OPPONENTCOMPLETEONBATTLERSPRITECALLBACKDUMMY)
+add_agbcc_module(B5849_BATTLE_CONTROLLER_OPPONENT_OPPONENTCOMPLETEONBANKSPRITECALLBACKDUMMY2 battle_controller_opponent_opponentcompleteonbankspritecallbackdummy2 NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5849_BATTLE_CONTROLLER_OPPONENT_OPPONENTCOMPLETEONBANKSPRITECALLBACKDUMMY2)
 set(B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_opponent_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -72,6 +76,10 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentdummy)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_setcontrollertoopponent)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteonbattlerspritecallbackdummy.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentcompleteonbattlerspritecallbackdummy)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteonbankspritecallbackdummy2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentcompleteonbankspritecallbackdummy2)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteoninactivetextprinter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentcompleteoninactivetextprinter)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o\"(.text)\n"
@@ -171,6 +179,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponentspritecb_freeopponentsprite.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleintroslide.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlesetunusedcontrollerstatevalue.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteonbattlerspritecallbackdummy.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteonbankspritecallbackdummy2.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_opponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o"
@@ -204,5 +214,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponentspritecb_freeopponentsprite.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleintroslide.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlesetunusedcontrollerstatevalue.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteonbattlerspritecallbackdummy.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteonbankspritecallbackdummy2.o"
         "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

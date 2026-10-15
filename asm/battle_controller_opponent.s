@@ -46,64 +46,8 @@ _0805EDE8:
 	bx r0
 	thumb_func_end OpponentBufferRunCommand
 
-	thumb_func_start OpponentCompleteOnBattlerSpriteCallbackDummy
-OpponentCompleteOnBattlerSpriteCallbackDummy:
-	push {lr}
-	ldr r2, _0805EE14
-	ldr r1, _0805EE18
-	ldr r0, _0805EE1C
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r2, #0x1c
-	adds r0, r0, r2
-	ldr r1, [r0]
-	ldr r0, _0805EE20
-	cmp r1, r0
-	bne _0805EE10
-	bl OpponentBufferExecCompleted
-_0805EE10:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805EE14: .4byte gSprites
-_0805EE18: .4byte gBattlerSpriteIds
-_0805EE1C: .4byte gActiveBattler
-_0805EE20: .4byte gPriorityABattleAnimSpriteCallbackDummy
-	thumb_func_end OpponentCompleteOnBattlerSpriteCallbackDummy
-
-	thumb_func_start OpponentCompleteOnBankSpriteCallbackDummy2
-OpponentCompleteOnBankSpriteCallbackDummy2:
-	push {lr}
-	ldr r2, _0805EE4C
-	ldr r1, _0805EE50
-	ldr r0, _0805EE54
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r2, #0x1c
-	adds r0, r0, r2
-	ldr r1, [r0]
-	ldr r0, _0805EE58
-	cmp r1, r0
-	bne _0805EE48
-	bl OpponentBufferExecCompleted
-_0805EE48:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805EE4C: .4byte gSprites
-_0805EE50: .4byte gBattlerSpriteIds
-_0805EE54: .4byte gActiveBattler
-_0805EE58: .4byte gPriorityABattleAnimSpriteCallbackDummy
-	thumb_func_end OpponentCompleteOnBankSpriteCallbackDummy2
-
+    .section .text.battle_controller_opponent_after_opponentcompleteonbattlerspritecallbackdummy, "ax", %progbits
+    .section .text.battle_controller_opponent_after_opponentcompleteonbankspritecallbackdummy2, "ax", %progbits
 	thumb_func_start OpponentFreeTrainerSpriteAfterSlide
 OpponentFreeTrainerSpriteAfterSlide:
 	push {r4, r5, r6, lr}

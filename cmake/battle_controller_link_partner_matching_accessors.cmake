@@ -71,6 +71,8 @@ add_agbcc_module(B5842_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEINTROSLID
     SOURCE battle_controller_link_partner DEFINES B5842_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEINTROSLIDE)
 add_agbcc_module(B5845_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLESETUNUSEDCONTROLLERSTATEVALUE battle_controller_link_partner_linkpartnerhandlesetunusedcontrollerstatevalue NO_APPEND
     SOURCE battle_controller_link_partner DEFINES B5845_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLESETUNUSEDCONTROLLERSTATEVALUE)
+add_agbcc_module(B5849_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERCOMPLETEONBATTLERSPRITECALLBACKDUMMY battle_controller_link_partner_linkpartnercompleteonbattlerspritecallbackdummy NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5849_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERCOMPLETEONBATTLERSPRITECALLBACKDUMMY)
 set(B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_partner_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -80,6 +82,8 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_spritecb_null2)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_setcontrollertolinkpartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_setcontrollertolinkpartner)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnercompleteonbattlerspritecallbackdummy.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnercompleteonbattlerspritecallbackdummy)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleplayse.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleplayse)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlegetrawmondata.o\"(.text)\n"
@@ -191,6 +195,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleintroslide.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlesetunusedcontrollerstatevalue.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnercompleteonbattlerspritecallbackdummy.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_partner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_setcontrollertolinkpartner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlegetrawmondata.o"
@@ -228,5 +233,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleintroslide.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlesetunusedcontrollerstatevalue.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnercompleteonbattlerspritecallbackdummy.o"
         "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)
