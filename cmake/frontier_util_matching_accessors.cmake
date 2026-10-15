@@ -3,11 +3,15 @@ add_agbcc_module(B5771_FRONTIER_UTIL_SETFRONTIERTRAINERS frontier_util_setfronti
     SOURCE frontier_util DEFINES B5771_FRONTIER_UTIL_SETFRONTIERTRAINERS)
 add_agbcc_module(B5771_FRONTIER_UTIL_GETFRONTIERBRAINTRAINERPICINDEX frontier_util_getfrontierbraintrainerpicindex NO_APPEND
     SOURCE frontier_util DEFINES B5771_FRONTIER_UTIL_GETFRONTIERBRAINTRAINERPICINDEX)
+add_agbcc_module(B5882_FRONTIER_UTIL_DOSOFTRESET_ frontier_util_dosoftreset_ NO_APPEND
+    SOURCE frontier_util DEFINES B5882_FRONTIER_UTIL_DOSOFTRESET_)
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_dosoftreset_.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_dosoftreset_)\n"
     "    \"${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_setfrontiertrainers)\n"
     "    \"${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o\"(.text)\n"
@@ -21,8 +25,10 @@ add_custom_command(
         "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
+        "${C_BUILD_DIR}/frontier_util_dosoftreset_.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
+        "${C_BUILD_DIR}/frontier_util_dosoftreset_.o"
         "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     VERBATIM)

@@ -408,16 +408,7 @@ SelectInitialRentalMons:
 	.align 2, 0
 	thumb_func_end SelectInitialRentalMons
 
-	thumb_func_start BattleFactory_SwapRentalMons
-BattleFactory_SwapRentalMons:
-	push {lr}
-	bl DoBattleFactorySwapScreen
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end BattleFactory_SwapRentalMons
-
-
+    .section .text.battle_factory_after_battlefactory_swaprentalmons, "ax", %progbits
 	.section .text.battle_factory_after_setperformedrentalswap, "ax", %progbits
 
 	thumb_func_start GenerateOpponentMons

@@ -9641,15 +9641,7 @@ _08028FF8: .4byte 0x3004
 _08028FFC: .4byte LoadGfx
 	thumb_func_end InitGameGfx
 
-	thumb_func_start FreeAllWindowBuffers_
-FreeAllWindowBuffers_:
-	push {lr}
-	bl FreeAllWindowBuffers
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end FreeAllWindowBuffers_
-
+    .section .text.dodrio_berry_picking_after_freeallwindowbuffers_, "ax", %progbits
 	thumb_func_start SetGfxFuncById
 SetGfxFuncById:
 	push {r4, r5, r6, r7, lr}

@@ -442,16 +442,7 @@ _081A19BC: .4byte gSaveBlock2Ptr
 _081A19C0: .4byte 0x00000CAA
 	thumb_func_end SetSelectedPartyOrder
 
-	thumb_func_start DoSoftReset_
-DoSoftReset_:
-	push {lr}
-	bl DoSoftReset
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end DoSoftReset_
-
-
+    .section .text.frontier_util_after_dosoftreset_, "ax", %progbits
 	.section .text.frontier_util_after_setfrontiertrainers, "ax", %progbits
 
 	thumb_func_start SaveSelectedParty

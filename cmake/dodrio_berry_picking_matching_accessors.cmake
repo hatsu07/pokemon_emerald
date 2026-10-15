@@ -5,6 +5,8 @@ add_agbcc_module(B5762_DODRIO_BERRY_PICKING_GETPLAYAGAINSTATE dodrio_berry_picki
     SOURCE dodrio_berry_picking DEFINES B5762_DODRIO_BERRY_PICKING_GETPLAYAGAINSTATE)
 add_agbcc_module(B5798_DODRIO_BERRY_PICKING_GETNUMPLAYERS dodrio_berry_picking_getnumplayers NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B5798_DODRIO_BERRY_PICKING_GETNUMPLAYERS)
+add_agbcc_module(B5882_DODRIO_BERRY_PICKING_FREEALLWINDOWBUFFERS_ dodrio_berry_picking_freeallwindowbuffers_ NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B5882_DODRIO_BERRY_PICKING_FREEALLWINDOWBUFFERS_)
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -12,6 +14,8 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getnumplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_getnumplayers)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_freeallwindowbuffers_.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_freeallwindowbuffers_)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getgfxfunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_getgfxfunc)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getplayagainstate.o\"(.text)\n"
@@ -26,9 +30,11 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_getnumplayers.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_getgfxfunc.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_getplayagainstate.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_freeallwindowbuffers_.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_getnumplayers.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_getgfxfunc.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_getplayagainstate.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_freeallwindowbuffers_.o"
         "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     VERBATIM)
