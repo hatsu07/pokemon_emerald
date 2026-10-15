@@ -5119,31 +5119,7 @@ _0814DB2C: .4byte gActiveBattler
 _0814DB30: .4byte gPlayerParty
 	thumb_func_end LinkPartnerHandleFaintingCry
 
-	thumb_func_start LinkPartnerHandleIntroSlide
-LinkPartnerHandleIntroSlide:
-	push {lr}
-	ldr r1, _0814DB5C
-	ldr r0, _0814DB60
-	ldrb r0, [r0]
-	lsls r0, r0, #9
-	adds r1, #1
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bl HandleIntroSlide
-	ldr r2, _0814DB64
-	ldrh r0, [r2]
-	movs r1, #1
-	orrs r0, r1
-	strh r0, [r2]
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0814DB5C: .4byte gBattleBufferA
-_0814DB60: .4byte gActiveBattler
-_0814DB64: .4byte gIntroSlideFlags
-	thumb_func_end LinkPartnerHandleIntroSlide
-
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleintroslide, "ax", %progbits
 	thumb_func_start LinkPartnerHandleIntroTrainerBallThrow
 LinkPartnerHandleIntroTrainerBallThrow:
 	push {r4, r5, r6, r7, lr}

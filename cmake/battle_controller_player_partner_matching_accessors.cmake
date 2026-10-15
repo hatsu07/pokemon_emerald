@@ -63,6 +63,8 @@ add_agbcc_module(B5830_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECLEAR
     SOURCE battle_controller_player_partner DEFINES B5830_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLECLEARUNUSEDCONTROLLERSTATEVALUE)
 add_agbcc_module(B5833_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLETOGGLEUNUSEDCONTROLLERSTATEFLAG battle_controller_player_partner_playerpartnerhandletoggleunusedcontrollerstateflag NO_APPEND
     SOURCE battle_controller_player_partner DEFINES B5833_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLETOGGLEUNUSEDCONTROLLERSTATEFLAG)
+add_agbcc_module(B5842_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEINTROSLIDE battle_controller_player_partner_playerpartnerhandleintroslide NO_APPEND
+    SOURCE battle_controller_player_partner DEFINES B5842_BATTLE_CONTROLLER_PLAYER_PARTNER_PLAYERPARTNERHANDLEINTROSLIDE)
 set(B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_partner_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -124,6 +126,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandletoggleunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlecmd42.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandlecmd42)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleintroslide.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleintroslide)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleendbounceeffect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player_partner.o\"(.text.battle_controller_player_partner_after_playerpartnerhandleendbounceeffect)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlelinkstandbymsg.o\"(.text)\n"
@@ -171,6 +175,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleclearunusedcontrollerstateflag.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleclearunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandletoggleunusedcontrollerstateflag.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleintroslide.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player_partner.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_setcontrollertoplayerpartner.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandlegetrawmondata.o"
@@ -204,5 +209,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleclearunusedcontrollerstateflag.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleclearunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandletoggleunusedcontrollerstateflag.o"
+        "${C_BUILD_DIR}/battle_controller_player_partner_playerpartnerhandleintroslide.o"
         "${B5795_BATTLE_CONTROLLER_PLAYER_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)

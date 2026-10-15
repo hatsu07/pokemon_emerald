@@ -5759,31 +5759,7 @@ _0818C754: .4byte gActiveBattler
 _0818C758: .4byte gPlayerParty
 	thumb_func_end RecordedPlayerHandleFaintingCry
 
-	thumb_func_start RecordedPlayerHandleIntroSlide
-RecordedPlayerHandleIntroSlide:
-	push {lr}
-	ldr r1, _0818C784
-	ldr r0, _0818C788
-	ldrb r0, [r0]
-	lsls r0, r0, #9
-	adds r1, #1
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bl HandleIntroSlide
-	ldr r2, _0818C78C
-	ldrh r0, [r2]
-	movs r1, #1
-	orrs r0, r1
-	strh r0, [r2]
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818C784: .4byte gBattleBufferA
-_0818C788: .4byte gActiveBattler
-_0818C78C: .4byte gIntroSlideFlags
-	thumb_func_end RecordedPlayerHandleIntroSlide
-
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandleintroslide, "ax", %progbits
 	thumb_func_start RecordedPlayerHandleIntroTrainerBallThrow
 RecordedPlayerHandleIntroTrainerBallThrow:
 	push {r4, r5, r6, lr}
