@@ -4155,15 +4155,7 @@ _08086118:
 	.align 2, 0
 	thumb_func_end do_load_map_stuff_loop
 
-	thumb_func_start ResetMirageTowerAndSaveBlockPtrs
-ResetMirageTowerAndSaveBlockPtrs:
-	push {lr}
-	bl ClearMirageTowerPulseBlend
-	bl MoveSaveBlocks_ResetHeap
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ResetMirageTowerAndSaveBlockPtrs
+	.section .text.overworld_after_sub0808612c, "ax", %progbits
 
 	thumb_func_start ResetScreenForMapLoad
 ResetScreenForMapLoad:
