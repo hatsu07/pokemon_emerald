@@ -1033,39 +1033,7 @@ _0805F6A8:
 	.align 2, 0
 	thumb_func_end OpponentCompleteOnHealthbarDone
 
-	thumb_func_start OpponentHandleCmd38
-OpponentHandleCmd38:
-	push {lr}
-	ldr r2, _0805F6E4
-	ldr r0, _0805F6E8
-	ldr r1, _0805F6EC
-	ldrb r3, [r1]
-	adds r0, r3, r0
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	adds r0, #0x3e
-	ldrb r0, [r0]
-	lsls r0, r0, #0x1f
-	cmp r0, #0
-	bne _0805F6DE
-	ldr r0, _0805F6F0
-	adds r0, r3, r0
-	ldrb r0, [r0]
-	bl SetHealthboxSpriteInvisible
-	bl OpponentBufferExecCompleted
-_0805F6DE:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805F6E4: .4byte gSprites
-_0805F6E8: .4byte gBattlerSpriteIds
-_0805F6EC: .4byte gActiveBattler
-_0805F6F0: .4byte sRuntimeWork7
-	thumb_func_end OpponentHandleCmd38
-
+    .section .text.battle_controller_opponent_after_opponenthandlecmd38, "ax", %progbits
 	thumb_func_start OpponentFreeMonSpriteAfterSwitchOutAnim
 OpponentFreeMonSpriteAfterSwitchOutAnim:
 	push {r4, r5, r6, lr}

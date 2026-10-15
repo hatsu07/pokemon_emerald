@@ -83,6 +83,8 @@ add_agbcc_module(B5861_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEPLAYFANFAREORBGM
     SOURCE battle_controller_opponent DEFINES B5861_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLEPLAYFANFAREORBGM)
 add_agbcc_module(B5863_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECHOOSEITEM battle_controller_opponent_opponenthandlechooseitem NO_APPEND
     SOURCE battle_controller_opponent DEFINES B5863_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECHOOSEITEM)
+add_agbcc_module(B5865_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECMD38 battle_controller_opponent_opponenthandlecmd38 NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5865_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECMD38)
 set(B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_opponent_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -98,6 +100,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentcompleteonbankspritecallbackdummy2)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentintro_delayandend.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentintro_delayandend)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd38.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlecmd38)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteoninactivetextprinter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentcompleteoninactivetextprinter)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd37.o\"(.text)\n"
@@ -221,6 +225,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlehidepartystatussummary.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleplayfanfareorbgm.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlechooseitem.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd38.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_opponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o"
@@ -264,5 +269,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlehidepartystatussummary.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandleplayfanfareorbgm.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlechooseitem.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd38.o"
         "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

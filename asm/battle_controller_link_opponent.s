@@ -951,39 +951,7 @@ _080647F0:
 	.align 2, 0
 	thumb_func_end LinkOpponentCompleteOnHealthbarDone
 
-	thumb_func_start HideHealthboxAfterMonFaint
-HideHealthboxAfterMonFaint:
-	push {lr}
-	ldr r2, _0806482C
-	ldr r0, _08064830
-	ldr r1, _08064834
-	ldrb r3, [r1]
-	adds r0, r3, r0
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	adds r0, #0x3e
-	ldrb r0, [r0]
-	lsls r0, r0, #0x1f
-	cmp r0, #0
-	bne _08064826
-	ldr r0, _08064838
-	adds r0, r3, r0
-	ldrb r0, [r0]
-	bl SetHealthboxSpriteInvisible
-	bl LinkOpponentBufferExecCompleted
-_08064826:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0806482C: .4byte gSprites
-_08064830: .4byte gBattlerSpriteIds
-_08064834: .4byte gActiveBattler
-_08064838: .4byte sRuntimeWork7
-	thumb_func_end HideHealthboxAfterMonFaint
-
+    .section .text.battle_controller_link_opponent_after_hidehealthboxaftermonfaint, "ax", %progbits
 	thumb_func_start LinkOpponentFreeMonSpriteAfterSwitchOutAnim
 LinkOpponentFreeMonSpriteAfterSwitchOutAnim:
 	push {r4, r5, r6, lr}
