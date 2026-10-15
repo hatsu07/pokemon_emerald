@@ -71,6 +71,10 @@ add_agbcc_module(B5842_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEINTROSL
     SOURCE battle_controller_link_opponent DEFINES B5842_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLEINTROSLIDE)
 add_agbcc_module(B5845_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLESETUNUSEDCONTROLLERSTATEVALUE battle_controller_link_opponent_linkopponenthandlesetunusedcontrollerstatevalue NO_APPEND
     SOURCE battle_controller_link_opponent DEFINES B5845_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLESETUNUSEDCONTROLLERSTATEVALUE)
+add_agbcc_module(B5847_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTCOMPLETEONFINISHEDSTATUSANIMATION battle_controller_link_opponent_linkopponentcompleteonfinishedstatusanimation NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5847_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTCOMPLETEONFINISHEDSTATUSANIMATION)
+add_agbcc_module(B5847_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTCOMPLETEONFINISHEDBATTLEANIMATION battle_controller_link_opponent_linkopponentcompleteonfinishedbattleanimation NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5847_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTCOMPLETEONFINISHEDBATTLEANIMATION)
 set(B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_opponent_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -82,6 +86,10 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_setcontrollertolinkopponent)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteoninactivetextprinter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponentcompleteoninactivetextprinter)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonfinishedstatusanimation.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponentcompleteonfinishedstatusanimation)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonfinishedbattleanimation.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponentcompleteonfinishedbattleanimation)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlegetrawmondata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandlegetrawmondata)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlepalettefade.o\"(.text)\n"
@@ -191,6 +199,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleintroslide.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlesetunusedcontrollerstatevalue.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonfinishedstatusanimation.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonfinishedbattleanimation.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_opponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_setcontrollertolinkopponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlegetrawmondata.o"
@@ -228,5 +238,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlelinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleintroslide.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlesetunusedcontrollerstatevalue.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonfinishedstatusanimation.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonfinishedbattleanimation.o"
         "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

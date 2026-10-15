@@ -1510,58 +1510,8 @@ _08064BE4: .4byte sRuntimeWork6
 _08064BE8: .4byte LinkOpponentSwitchIn_ShowHealthbox
 	thumb_func_end LinkOpponentSwitchIn_TryShinyAnim
 
-	thumb_func_start LinkOpponentCompleteOnFinishedStatusAnimation
-LinkOpponentCompleteOnFinishedStatusAnimation:
-	push {lr}
-	ldr r0, _08064C14
-	ldr r2, [r0]
-	ldr r0, _08064C18
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x10
-	ands r0, r1
-	cmp r0, #0
-	bne _08064C0E
-	bl LinkOpponentBufferExecCompleted
-_08064C0E:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08064C14: .4byte gBattleSpritesDataPtr
-_08064C18: .4byte gActiveBattler
-	thumb_func_end LinkOpponentCompleteOnFinishedStatusAnimation
-
-	thumb_func_start LinkOpponentCompleteOnFinishedBattleAnimation
-LinkOpponentCompleteOnFinishedBattleAnimation:
-	push {lr}
-	ldr r0, _08064C44
-	ldr r2, [r0]
-	ldr r0, _08064C48
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	bne _08064C3E
-	bl LinkOpponentBufferExecCompleted
-_08064C3E:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08064C44: .4byte gBattleSpritesDataPtr
-_08064C48: .4byte gActiveBattler
-	thumb_func_end LinkOpponentCompleteOnFinishedBattleAnimation
-
+    .section .text.battle_controller_link_opponent_after_linkopponentcompleteonfinishedstatusanimation, "ax", %progbits
+    .section .text.battle_controller_link_opponent_after_linkopponentcompleteonfinishedbattleanimation, "ax", %progbits
 	thumb_func_start LinkOpponentBufferExecCompleted
 LinkOpponentBufferExecCompleted:
 	push {r4, lr}

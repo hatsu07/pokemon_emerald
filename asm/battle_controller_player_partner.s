@@ -1692,58 +1692,8 @@ _081BB898: .4byte gBattleControllerExecFlags
 _081BB89C: .4byte gBitTable
 	thumb_func_end PlayerPartnerBufferExecCompleted
 
-	thumb_func_start CompleteOnFinishedStatusAnimation
-CompleteOnFinishedStatusAnimation:
-	push {lr}
-	ldr r0, _081BB8C8
-	ldr r2, [r0]
-	ldr r0, _081BB8CC
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x10
-	ands r0, r1
-	cmp r0, #0
-	bne _081BB8C2
-	bl PlayerPartnerBufferExecCompleted
-_081BB8C2:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081BB8C8: .4byte gBattleSpritesDataPtr
-_081BB8CC: .4byte gActiveBattler
-	thumb_func_end CompleteOnFinishedStatusAnimation
-
-	thumb_func_start CompleteOnFinishedBattleAnimation
-CompleteOnFinishedBattleAnimation:
-	push {lr}
-	ldr r0, _081BB8F8
-	ldr r2, [r0]
-	ldr r0, _081BB8FC
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	bne _081BB8F2
-	bl PlayerPartnerBufferExecCompleted
-_081BB8F2:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081BB8F8: .4byte gBattleSpritesDataPtr
-_081BB8FC: .4byte gActiveBattler
-	thumb_func_end CompleteOnFinishedBattleAnimation
-
+    .section .text.battle_controller_player_partner_after_completeonfinishedstatusanimation, "ax", %progbits
+    .section .text.battle_controller_player_partner_after_completeonfinishedbattleanimation, "ax", %progbits
 	thumb_func_start PlayerPartnerHandleGetMonData
 PlayerPartnerHandleGetMonData:
 	push {r4, r5, r6, lr}

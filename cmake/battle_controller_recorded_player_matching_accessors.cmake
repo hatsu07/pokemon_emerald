@@ -65,6 +65,10 @@ add_agbcc_module(B5842_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEINT
     SOURCE battle_controller_recorded_player DEFINES B5842_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEINTROSLIDE)
 add_agbcc_module(B5845_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLESETUNUSEDCONTROLLERSTATEVALUE battle_controller_recorded_player_recordedplayerhandlesetunusedcontrollerstatevalue NO_APPEND
     SOURCE battle_controller_recorded_player DEFINES B5845_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLESETUNUSEDCONTROLLERSTATEVALUE)
+add_agbcc_module(B5847_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERCOMPLETEONFINISHEDSTATUSANIMATION battle_controller_recorded_player_recordedplayercompleteonfinishedstatusanimation NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5847_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERCOMPLETEONFINISHEDSTATUSANIMATION)
+add_agbcc_module(B5847_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERCOMPLETEONFINISHEDBATTLEANIMATION battle_controller_recorded_player_recordedplayercompleteonfinishedbattleanimation NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5847_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERCOMPLETEONFINISHEDBATTLEANIMATION)
 set(B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_recorded_player_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -76,6 +80,10 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_setcontrollertorecordedplayer)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercompleteoninactivetextprinter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayercompleteoninactivetextprinter)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercompleteonfinishedstatusanimation.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayercompleteonfinishedstatusanimation)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercompleteonfinishedbattleanimation.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayercompleteonfinishedbattleanimation)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlegetrawmondata)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletrainerslide.o\"(.text)\n"
@@ -176,6 +184,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletoggleunusedcontrollerstateflag.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleintroslide.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlesetunusedcontrollerstatevalue.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercompleteonfinishedstatusanimation.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercompleteonfinishedbattleanimation.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_player.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_setcontrollertorecordedplayer.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o"
@@ -210,5 +220,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandletoggleunusedcontrollerstateflag.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleintroslide.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlesetunusedcontrollerstatevalue.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercompleteonfinishedstatusanimation.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercompleteonfinishedbattleanimation.o"
         "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)

@@ -1482,58 +1482,8 @@ _0818A2B0: .4byte gBattleControllerExecFlags
 _0818A2B4: .4byte gBitTable
 	thumb_func_end RecordedPlayerBufferExecCompleted
 
-	thumb_func_start RecordedPlayerCompleteOnFinishedStatusAnimation
-RecordedPlayerCompleteOnFinishedStatusAnimation:
-	push {lr}
-	ldr r0, _0818A2E0
-	ldr r2, [r0]
-	ldr r0, _0818A2E4
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x10
-	ands r0, r1
-	cmp r0, #0
-	bne _0818A2DA
-	bl RecordedPlayerBufferExecCompleted
-_0818A2DA:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818A2E0: .4byte gBattleSpritesDataPtr
-_0818A2E4: .4byte gActiveBattler
-	thumb_func_end RecordedPlayerCompleteOnFinishedStatusAnimation
-
-	thumb_func_start RecordedPlayerCompleteOnFinishedBattleAnimation
-RecordedPlayerCompleteOnFinishedBattleAnimation:
-	push {lr}
-	ldr r0, _0818A310
-	ldr r2, [r0]
-	ldr r0, _0818A314
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	bne _0818A30A
-	bl RecordedPlayerBufferExecCompleted
-_0818A30A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818A310: .4byte gBattleSpritesDataPtr
-_0818A314: .4byte gActiveBattler
-	thumb_func_end RecordedPlayerCompleteOnFinishedBattleAnimation
-
+    .section .text.battle_controller_recorded_player_after_recordedplayercompleteonfinishedstatusanimation, "ax", %progbits
+    .section .text.battle_controller_recorded_player_after_recordedplayercompleteonfinishedbattleanimation, "ax", %progbits
 	thumb_func_start RecordedPlayerHandleGetMonData
 RecordedPlayerHandleGetMonData:
 	push {r4, r5, r6, lr}

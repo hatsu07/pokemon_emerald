@@ -5004,58 +5004,8 @@ _08059958: .4byte 0x1016
 	.section .text.battle_controller_player_after_setcb2toreshowscreenaftermenu2, "ax", %progbits
 
     .section .text.battle_controller_player_after_cb2_setupreshowbattlescreenaftermenu, "ax", %progbits
-	thumb_func_start PlayerCompleteOnFinishedStatusAnimation
-PlayerCompleteOnFinishedStatusAnimation:
-	push {lr}
-	ldr r0, _080599A4
-	ldr r2, [r0]
-	ldr r0, _080599A8
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x10
-	ands r0, r1
-	cmp r0, #0
-	bne _0805999E
-	bl PlayerBufferExecCompleted
-_0805999E:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080599A4: .4byte gBattleSpritesDataPtr
-_080599A8: .4byte gActiveBattler
-	thumb_func_end PlayerCompleteOnFinishedStatusAnimation
-
-	thumb_func_start PlayerCompleteOnFinishedBattleAnimation
-PlayerCompleteOnFinishedBattleAnimation:
-	push {lr}
-	ldr r0, _080599D4
-	ldr r2, [r0]
-	ldr r0, _080599D8
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	bne _080599CE
-	bl PlayerBufferExecCompleted
-_080599CE:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080599D4: .4byte gBattleSpritesDataPtr
-_080599D8: .4byte gActiveBattler
-	thumb_func_end PlayerCompleteOnFinishedBattleAnimation
-
+    .section .text.battle_controller_player_after_playercompleteonfinishedstatusanimation, "ax", %progbits
+    .section .text.battle_controller_player_after_playercompleteonfinishedbattleanimation, "ax", %progbits
 	thumb_func_start PrintLinkStandbyMsg
 PrintLinkStandbyMsg:
 	push {lr}
