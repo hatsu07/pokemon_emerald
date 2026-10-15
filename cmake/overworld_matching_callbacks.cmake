@@ -77,6 +77,8 @@ add_agbcc_module(B5934_OVERWORLD_SUB080863CC overworld_sub080863cc NO_APPEND
     SOURCE overworld DEFINES B5934_OVERWORLD_SUB080863CC)
 add_agbcc_module(B5935_OVERWORLD_ZEROEVENTOBJECT overworld_zeroeventobject NO_APPEND
     SOURCE overworld DEFINES B5935_OVERWORLD_ZEROEVENTOBJECT)
+add_agbcc_module(B5936_OVERWORLD_KEYINTERCB_DONOTHINGANDKEEPALIVE overworld_keyintercb_donothingandkeepalive NO_APPEND
+    SOURCE overworld DEFINES B5936_OVERWORLD_KEYINTERCB_DONOTHINGANDKEEPALIVE)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -132,6 +134,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub080863cc)\n"
     "    \"${C_BUILD_DIR}/overworld_setkeyinterceptcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setkeyinterceptcallback)\n"
+    "    \"${C_BUILD_DIR}/overworld_keyintercb_donothingandkeepalive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_keyintercb_donothingandkeepalive)\n"
     "    \"${C_BUILD_DIR}/overworld_isanyplayerexitingcableclub.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_isanyplayerexitingcableclub)\n"
     "    \"${C_BUILD_DIR}/overworld_setincableclubseat.o\"(.text)\n"
@@ -203,6 +207,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_sub080861c4.o"
         "${C_BUILD_DIR}/overworld_sub080863cc.o"
         "${C_BUILD_DIR}/overworld_zeroeventobject.o"
+        "${C_BUILD_DIR}/overworld_keyintercb_donothingandkeepalive.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -243,4 +248,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_sub080861c4.o"
         "${C_BUILD_DIR}/overworld_sub080863cc.o"
         "${C_BUILD_DIR}/overworld_zeroeventobject.o"
+        "${C_BUILD_DIR}/overworld_keyintercb_donothingandkeepalive.o"
     VERBATIM)

@@ -5350,14 +5350,7 @@ _08086ABC:
 _08086AC4: .4byte KeyInterCB_Idle
 	thumb_func_end KeyInterCB_DeferToSendQueue
 
-	thumb_func_start KeyInterCB_DoNothingAndKeepAlive
-KeyInterCB_DoNothingAndKeepAlive:
-	push {lr}
-	bl CheckRfuKeepAliveTimer
-	movs r0, #0x11
-	pop {r1}
-	bx r1
-	thumb_func_end KeyInterCB_DoNothingAndKeepAlive
+	.section .text.overworld_after_keyintercb_donothingandkeepalive, "ax", %progbits
 
 	thumb_func_start KeyInterCB_Ready
 KeyInterCB_Ready:
