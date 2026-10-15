@@ -43,6 +43,8 @@ add_agbcc_module(B5760_OVERWORLD_GETMAPTYPEBYWARPDATA overworld_getmaptypebywarp
     SOURCE overworld DEFINES B5760_OVERWORLD_GETMAPTYPEBYWARPDATA)
 add_agbcc_module(B5774_OVERWORLD_ISCABLECLUBPLAYERUNFROZEN overworld_iscableclubplayerunfrozen NO_APPEND
     SOURCE overworld DEFINES B5774_OVERWORLD_ISCABLECLUBPLAYERUNFROZEN)
+add_agbcc_module(B5916_OVERWORLD_RESETMAPMUSIC overworld_resetmapmusic NO_APPEND
+    SOURCE overworld DEFINES B5916_OVERWORLD_RESETMAPMUSIC)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -62,6 +64,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setobjecteventloadflag)\n"
     "    \"${C_BUILD_DIR}/overworld_getobjecteventloadflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getobjecteventloadflag)\n"
+    "    \"${C_BUILD_DIR}/overworld_resetmapmusic.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworld_resetmapmusic)\n"
     "    \"${C_BUILD_DIR}/overworld_getmaptypebygroupandid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getmaptypebygroupandid)\n"
     "    \"${C_BUILD_DIR}/overworld_getmaptypebywarpdata.o\"(.text)\n"
@@ -118,6 +122,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_setstartedcableclubactivity.o"
         "${C_BUILD_DIR}/overworld_iscableclubplayerunfrozen.o"
         "${C_BUILD_DIR}/overworld_trygettileeventscript.o"
+        "${C_BUILD_DIR}/overworld_resetmapmusic.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -141,4 +146,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_iscableclubplayerunfrozen.o"
         "${C_BUILD_DIR}/overworld_trygettileeventscript.o"
         "${OVERWORLD_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/overworld_resetmapmusic.o"
     VERBATIM)

@@ -2252,14 +2252,7 @@ _080850DC:
 	bx r1
 	thumb_func_end GetWarpDestinationMusic
 
-	thumb_func_start Overworld_ResetMapMusic
-Overworld_ResetMapMusic:
-	push {lr}
-	bl ResetMapMusic
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Overworld_ResetMapMusic
+	.section .text.overworld_after_overworld_resetmapmusic, "ax", %progbits
 
 	thumb_func_start Overworld_PlaySpecialMapMusic
 Overworld_PlaySpecialMapMusic:
