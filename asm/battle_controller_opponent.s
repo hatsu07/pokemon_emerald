@@ -5577,28 +5577,7 @@ _08061D3A:
 	bx r0
 	thumb_func_end OpponentHandleChooseMove
 
-	thumb_func_start OpponentHandleChooseItem
-OpponentHandleChooseItem:
-	push {lr}
-	ldr r0, _08061D64
-	ldrb r0, [r0]
-	lsrs r0, r0, #1
-	ldr r1, _08061D68
-	ldr r1, [r1]
-	lsls r0, r0, #1
-	adds r0, r0, r1
-	adds r0, #0xc0
-	ldrb r1, [r0]
-	movs r0, #1
-	bl BtlController_EmitOneReturnValue
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08061D64: .4byte gActiveBattler
-_08061D68: .4byte gBattleStruct
-	thumb_func_end OpponentHandleChooseItem
-
+    .section .text.battle_controller_opponent_after_opponenthandlechooseitem, "ax", %progbits
 	thumb_func_start OpponentHandleChoosePokemon
 OpponentHandleChoosePokemon:
 	push {r4, r5, r6, r7, lr}

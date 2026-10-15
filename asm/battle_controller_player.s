@@ -4366,38 +4366,7 @@ _08059524: .4byte gPaletteFade
 _08059528: .4byte gSpecialVar_ItemId
 	thumb_func_end CompleteWhenChoseItem
 
-	thumb_func_start PlayerCompleteOnSpecialAnimDone
-PlayerCompleteOnSpecialAnimDone:
-	push {lr}
-	ldr r0, _0805955C
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _08059552
-	ldr r0, _08059560
-	ldr r2, [r0]
-	ldr r0, _08059564
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x40
-	ands r0, r1
-	cmp r0, #0
-	bne _08059556
-_08059552:
-	bl PlayerBufferExecCompleted
-_08059556:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805955C: .4byte gDoingBattleAnim
-_08059560: .4byte gBattleSpritesDataPtr
-_08059564: .4byte gActiveBattler
-	thumb_func_end PlayerCompleteOnSpecialAnimDone
-
+    .section .text.battle_controller_player_after_playercompleteonspecialanimdone, "ax", %progbits
 	thumb_func_start PlayerDoHitAnimBlinkSpriteEffect
 PlayerDoHitAnimBlinkSpriteEffect:
 	push {r4, lr}
@@ -4902,33 +4871,7 @@ _08059958: .4byte 0x1016
     .section .text.battle_controller_player_after_cb2_setupreshowbattlescreenaftermenu, "ax", %progbits
     .section .text.battle_controller_player_after_playercompleteonfinishedstatusanimation, "ax", %progbits
     .section .text.battle_controller_player_after_playercompleteonfinishedbattleanimation, "ax", %progbits
-	thumb_func_start PrintLinkStandbyMsg
-PrintLinkStandbyMsg:
-	push {lr}
-	ldr r0, _08059A00
-	ldr r0, [r0]
-	movs r1, #2
-	ands r0, r1
-	cmp r0, #0
-	beq _080599FC
-	ldr r0, _08059A04
-	movs r1, #0
-	strh r1, [r0]
-	ldr r0, _08059A08
-	strh r1, [r0]
-	ldr r0, _08059A0C
-	movs r1, #0
-	bl BattleMessage_BattlePutTextOnWindow
-_080599FC:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08059A00: .4byte gBattleTypeFlags
-_08059A04: .4byte gBattle_BG0_X
-_08059A08: .4byte gBattle_BG0_Y
-_08059A0C: .4byte gText_LinkStandby
-	thumb_func_end PrintLinkStandbyMsg
-
+    .section .text.battle_controller_player_after_printlinkstandbymsg, "ax", %progbits
 	thumb_func_start PlayerHandleGetMonData
 PlayerHandleGetMonData:
 	push {r4, r5, r6, lr}
@@ -8549,33 +8492,7 @@ _0805B88C: .4byte sRuntimeWork6
 _0805B890: .4byte PlayerCompleteOnSpecialAnimDone
 	thumb_func_end PlayerHandleBallThrowAnim
 
-	thumb_func_start PlayerHandlePause
-PlayerHandlePause:
-	push {lr}
-	ldr r1, _0805B8BC
-	ldr r0, _0805B8C0
-	ldrb r0, [r0]
-	lsls r0, r0, #9
-	adds r1, #1
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _0805B8B2
-_0805B8A8:
-	subs r0, #1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0
-	bne _0805B8A8
-_0805B8B2:
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805B8BC: .4byte gBattleBufferA
-_0805B8C0: .4byte gActiveBattler
-	thumb_func_end PlayerHandlePause
-
+    .section .text.battle_controller_player_after_playerhandlepause, "ax", %progbits
 	thumb_func_start PlayerHandleMoveAnimation
 PlayerHandleMoveAnimation:
 	push {r4, r5, r6, r7, lr}

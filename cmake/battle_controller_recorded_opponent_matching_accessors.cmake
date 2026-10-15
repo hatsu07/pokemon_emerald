@@ -71,6 +71,8 @@ add_agbcc_module(B5858_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDL
     SOURCE battle_controller_recorded_opponent DEFINES B5858_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEHIDEPARTYSTATUSSUMMARY)
 add_agbcc_module(B5861_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPLAYFANFAREORBGM battle_controller_recorded_opponent_recordedopponenthandleplayfanfareorbgm NO_APPEND
     SOURCE battle_controller_recorded_opponent DEFINES B5861_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEPLAYFANFAREORBGM)
+add_agbcc_module(B5863_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECHOOSEPOKEMON battle_controller_recorded_opponent_recordedopponenthandlechoosepokemon NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5863_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLECHOOSEPOKEMON)
 set(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/b5816_recorded_opponent_matching_partial.ld")
 file(WRITE "${B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -96,6 +98,8 @@ file(WRITE "${B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandleyesnobox)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlechooseitem.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlechooseitem)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlechoosepokemon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlechoosepokemon)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlecmd23.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlecmd23)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleexpupdate.o\"(.text)\n"
@@ -189,6 +193,7 @@ add_custom_command(OUTPUT "${ASM_BUILD_DIR}/battle_controller_recorded_opponent_
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlefaintingcry.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlehidepartystatussummary.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleplayfanfareorbgm.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlechoosepokemon.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlegetrawmondata.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandletrainerslide.o"
@@ -226,5 +231,6 @@ add_custom_command(OUTPUT "${ASM_BUILD_DIR}/battle_controller_recorded_opponent_
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlefaintingcry.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlehidepartystatussummary.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleplayfanfareorbgm.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlechoosepokemon.o"
         "${B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

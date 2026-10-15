@@ -3511,35 +3511,7 @@ _08188CA4: .4byte gActiveBattler
 	thumb_func_end RecordedOpponentHandleChooseMove
 
     .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlechooseitem, "ax", %progbits
-	thumb_func_start RecordedOpponentHandleChoosePokemon
-RecordedOpponentHandleChoosePokemon:
-	push {r4, lr}
-	ldr r4, _08188CE8
-	ldrb r0, [r4]
-	bl RecordedBattle_GetBattlerAction
-	ldrb r1, [r4]
-	ldr r3, _08188CEC
-	ldr r2, [r3]
-	adds r1, r1, r2
-	adds r1, #0x5c
-	strb r0, [r1]
-	ldrb r0, [r4]
-	ldr r1, [r3]
-	adds r0, r0, r1
-	adds r0, #0x5c
-	ldrb r1, [r0]
-	movs r0, #1
-	movs r2, #0
-	bl BtlController_EmitChosenMonReturnValue
-	bl RecordedOpponentBufferExecCompleted
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08188CE8: .4byte gActiveBattler
-_08188CEC: .4byte gBattleStruct
-	thumb_func_end RecordedOpponentHandleChoosePokemon
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlechoosepokemon, "ax", %progbits
     .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlecmd23, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleHealthBarUpdate
 RecordedOpponentHandleHealthBarUpdate:

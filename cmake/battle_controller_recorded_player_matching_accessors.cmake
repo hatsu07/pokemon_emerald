@@ -83,6 +83,8 @@ add_agbcc_module(B5858_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEHID
     SOURCE battle_controller_recorded_player DEFINES B5858_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEHIDEPARTYSTATUSSUMMARY)
 add_agbcc_module(B5861_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEPLAYFANFAREORBGM battle_controller_recorded_player_recordedplayerhandleplayfanfareorbgm NO_APPEND
     SOURCE battle_controller_recorded_player DEFINES B5861_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEPLAYFANFAREORBGM)
+add_agbcc_module(B5863_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECHOOSEPOKEMON battle_controller_recorded_player_recordedplayerhandlechoosepokemon NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5863_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLECHOOSEPOKEMON)
 set(B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_recorded_player_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -122,6 +124,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleyesnobox)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechooseitem.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlechooseitem)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechoosepokemon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlechoosepokemon)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlecmd23.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlecmd23)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleexpupdate.o\"(.text)\n"
@@ -221,6 +225,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerswitchin_waitandend.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlehidepartystatussummary.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleplayfanfareorbgm.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechoosepokemon.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_player.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_setcontrollertorecordedplayer.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o"
@@ -264,5 +269,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerswitchin_waitandend.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlehidepartystatussummary.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleplayfanfareorbgm.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlechoosepokemon.o"
         "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)

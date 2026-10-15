@@ -5131,35 +5131,7 @@ _0818C2BC: .4byte gActiveBattler
 
     .section .text.battle_controller_recorded_player_after_recordedplayerhandlechooseitem, "ax", %progbits
 
-	thumb_func_start RecordedPlayerHandleChoosePokemon
-RecordedPlayerHandleChoosePokemon:
-	push {r4, lr}
-	ldr r4, _0818C300
-	ldrb r0, [r4]
-	bl RecordedBattle_GetBattlerAction
-	ldrb r1, [r4]
-	ldr r3, _0818C304
-	ldr r2, [r3]
-	adds r1, r1, r2
-	adds r1, #0x5c
-	strb r0, [r1]
-	ldrb r0, [r4]
-	ldr r1, [r3]
-	adds r0, r0, r1
-	adds r0, #0x5c
-	ldrb r1, [r0]
-	movs r0, #1
-	movs r2, #0
-	bl BtlController_EmitChosenMonReturnValue
-	bl RecordedPlayerBufferExecCompleted
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818C300: .4byte gActiveBattler
-_0818C304: .4byte gBattleStruct
-	thumb_func_end RecordedPlayerHandleChoosePokemon
-
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlechoosepokemon, "ax", %progbits
     .section .text.battle_controller_recorded_player_after_recordedplayerhandlecmd23, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleHealthBarUpdate

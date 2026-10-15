@@ -59,6 +59,12 @@ add_agbcc_module(B5861_BATTLE_CONTROLLER_PLAYER_SETCONTROLLERTOPLAYER battle_con
     SOURCE battle_controller_player DEFINES B5861_BATTLE_CONTROLLER_PLAYER_SETCONTROLLERTOPLAYER)
 add_agbcc_module(B5861_BATTLE_CONTROLLER_PLAYER_COMPLETEONBANKSPRITEPOSX_0 battle_controller_player_completeonbankspriteposx_0 NO_APPEND
     SOURCE battle_controller_player DEFINES B5861_BATTLE_CONTROLLER_PLAYER_COMPLETEONBANKSPRITEPOSX_0)
+add_agbcc_module(B5863_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONSPECIALANIMDONE battle_controller_player_playercompleteonspecialanimdone NO_APPEND
+    SOURCE battle_controller_player DEFINES B5863_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONSPECIALANIMDONE)
+add_agbcc_module(B5863_BATTLE_CONTROLLER_PLAYER_PRINTLINKSTANDBYMSG battle_controller_player_printlinkstandbymsg NO_APPEND
+    SOURCE battle_controller_player DEFINES B5863_BATTLE_CONTROLLER_PLAYER_PRINTLINKSTANDBYMSG)
+add_agbcc_module(B5863_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPAUSE battle_controller_player_playerhandlepause NO_APPEND
+    SOURCE battle_controller_player DEFINES B5863_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPAUSE)
 set(B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_matching_partial.ld")
 file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -78,6 +84,8 @@ file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlecmd42)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playercompleteoninactivetextprinter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playercompleteoninactivetextprinter)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playercompleteonspecialanimdone.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playercompleteonspecialanimdone)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_setcb2toreshowscreenaftermenu2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_setcb2toreshowscreenaftermenu2)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_cb2_setupreshowbattlescreenaftermenu.o\"(.text)\n"
@@ -86,8 +94,12 @@ file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playercompleteonfinishedstatusanimation)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playercompleteonfinishedbattleanimation.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playercompleteonfinishedbattleanimation)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_printlinkstandbymsg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_printlinkstandbymsg)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlepalettefade.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlepalettefade)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlepause.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlepause)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandleprintselectionstring.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleprintselectionstring)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlecmd23.o\"(.text)\n"
@@ -161,6 +173,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playerhandlefaintingcry.o"
         "${C_BUILD_DIR}/battle_controller_player_setcontrollertoplayer.o"
         "${C_BUILD_DIR}/battle_controller_player_completeonbankspriteposx_0.o"
+        "${C_BUILD_DIR}/battle_controller_player_playercompleteonspecialanimdone.o"
+        "${C_BUILD_DIR}/battle_controller_player_printlinkstandbymsg.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandlepause.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player.o"
         "${C_BUILD_DIR}/battle_controller_player_setcb2toreshowscreenaftermenu2.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandledatatransfer.o"
@@ -192,5 +207,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playerhandlefaintingcry.o"
         "${C_BUILD_DIR}/battle_controller_player_setcontrollertoplayer.o"
         "${C_BUILD_DIR}/battle_controller_player_completeonbankspriteposx_0.o"
+        "${C_BUILD_DIR}/battle_controller_player_playercompleteonspecialanimdone.o"
+        "${C_BUILD_DIR}/battle_controller_player_printlinkstandbymsg.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandlepause.o"
         "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)
