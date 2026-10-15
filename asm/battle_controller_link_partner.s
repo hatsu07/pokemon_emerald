@@ -4964,21 +4964,7 @@ _0814D990: .4byte gBattleBufferA
 _0814D994: .4byte gActiveBattler
 	thumb_func_end LinkPartnerHandleSetUnusedControllerStateValue
 
-	thumb_func_start LinkPartnerHandleClearUnusedControllerStateFlag
-LinkPartnerHandleClearUnusedControllerStateFlag:
-	push {lr}
-	ldr r2, _0814D9AC
-	ldrb r1, [r2]
-	movs r0, #0x7f
-	ands r0, r1
-	strb r0, [r2]
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0814D9AC: .4byte gUnusedControllerStruct
-	thumb_func_end LinkPartnerHandleClearUnusedControllerStateFlag
-
+    .section .text.battle_controller_link_partner_after_linkpartnerhandleclearunusedcontrollerstateflag, "ax", %progbits
 	thumb_func_start LinkPartnerHandleToggleUnusedControllerStateFlag
 LinkPartnerHandleToggleUnusedControllerStateFlag:
 	push {lr}

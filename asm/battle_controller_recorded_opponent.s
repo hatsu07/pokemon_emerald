@@ -3828,21 +3828,7 @@ _08188F90: .4byte gBattleBufferA
 _08188F94: .4byte gActiveBattler
 	thumb_func_end RecordedOpponentHandleSetUnusedControllerStateValue
 
-	thumb_func_start RecordedOpponentHandleClearUnusedControllerStateFlag
-RecordedOpponentHandleClearUnusedControllerStateFlag:
-	push {lr}
-	ldr r2, _08188FAC
-	ldrb r1, [r2]
-	movs r0, #0x7f
-	ands r0, r1
-	strb r0, [r2]
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08188FAC: .4byte gUnusedControllerStruct
-	thumb_func_end RecordedOpponentHandleClearUnusedControllerStateFlag
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleclearunusedcontrollerstateflag, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleToggleUnusedControllerStateFlag
 RecordedOpponentHandleToggleUnusedControllerStateFlag:
 	push {lr}

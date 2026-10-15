@@ -5821,21 +5821,7 @@ _081BDBD0: .4byte gBattleBufferA
 _081BDBD4: .4byte gActiveBattler
 	thumb_func_end PlayerPartnerHandleSetUnusedControllerStateValue
 
-	thumb_func_start PlayerPartnerHandleClearUnusedControllerStateFlag
-PlayerPartnerHandleClearUnusedControllerStateFlag:
-	push {lr}
-	ldr r2, _081BDBEC
-	ldrb r1, [r2]
-	movs r0, #0x7f
-	ands r0, r1
-	strb r0, [r2]
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081BDBEC: .4byte gUnusedControllerStruct
-	thumb_func_end PlayerPartnerHandleClearUnusedControllerStateFlag
-
+    .section .text.battle_controller_player_partner_after_playerpartnerhandleclearunusedcontrollerstateflag, "ax", %progbits
 	thumb_func_start PlayerPartnerHandleToggleUnusedControllerStateFlag
 PlayerPartnerHandleToggleUnusedControllerStateFlag:
 	push {lr}

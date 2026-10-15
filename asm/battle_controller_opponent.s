@@ -6149,21 +6149,7 @@ _0806210C: .4byte gBattleBufferA
 _08062110: .4byte gActiveBattler
 	thumb_func_end OpponentHandleSetUnusedControllerStateValue
 
-	thumb_func_start OpponentHandleClearUnusedControllerStateFlag
-OpponentHandleClearUnusedControllerStateFlag:
-	push {lr}
-	ldr r2, _08062128
-	ldrb r1, [r2]
-	movs r0, #0x7f
-	ands r0, r1
-	strb r0, [r2]
-	bl OpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08062128: .4byte gUnusedControllerStruct
-	thumb_func_end OpponentHandleClearUnusedControllerStateFlag
-
+    .section .text.battle_controller_opponent_after_opponenthandleclearunusedcontrollerstateflag, "ax", %progbits
 	thumb_func_start OpponentHandleToggleUnusedControllerStateFlag
 OpponentHandleToggleUnusedControllerStateFlag:
 	push {lr}

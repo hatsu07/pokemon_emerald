@@ -59,6 +59,8 @@ add_agbcc_module(B5820_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERCMDEND battle_c
     SOURCE battle_controller_link_partner DEFINES B5820_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERCMDEND)
 add_agbcc_module(B5822_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEPLAYSE battle_controller_link_partner_linkpartnerhandleplayse NO_APPEND
     SOURCE battle_controller_link_partner DEFINES B5822_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEPLAYSE)
+add_agbcc_module(B5826_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECLEARUNUSEDCONTROLLERSTATEFLAG battle_controller_link_partner_linkpartnerhandleclearunusedcontrollerstateflag NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5826_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLECLEARUNUSEDCONTROLLERSTATEFLAG)
 set(B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_partner_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -116,6 +118,8 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleonereturnvalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleonereturnvalue_duplicate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleonereturnvalue_duplicate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleclearunusedcontrollerstateflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleclearunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlecmd42.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlecmd42)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleendbounceeffect.o\"(.text)\n"
@@ -161,6 +165,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_spritecb_null2.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnercmdend.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleplayse.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleclearunusedcontrollerstateflag.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_partner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_setcontrollertolinkpartner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlegetrawmondata.o"
@@ -192,5 +197,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_spritecb_null2.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnercmdend.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleplayse.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleclearunusedcontrollerstateflag.o"
         "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)
