@@ -3463,25 +3463,7 @@ _08188C0C: .4byte RecordedOpponentCompleteOnInactiveTextPrinter
 	thumb_func_end RecordedOpponentHandlePrintString
 
     .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleprintselectionstring, "ax", %progbits
-	thumb_func_start RecordedOpponentHandleChooseAction
-RecordedOpponentHandleChooseAction:
-	push {lr}
-	ldr r0, _08188C3C
-	ldrb r0, [r0]
-	bl RecordedBattle_GetBattlerAction
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r0, #1
-	movs r2, #0
-	bl BtlController_EmitTwoReturnValues
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08188C3C: .4byte gActiveBattler
-	thumb_func_end RecordedOpponentHandleChooseAction
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlechooseaction, "ax", %progbits
     .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleyesnobox, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleChooseMove
 RecordedOpponentHandleChooseMove:
@@ -4241,21 +4223,7 @@ _08189350: .4byte gActiveBattler
 _08189354: .4byte RecordedOpponentIntro_TryShinyAnimShowHealthbox
 	thumb_func_end RecordedOpponentTask_StartSendOutAnim
 
-	thumb_func_start RecordedOpponentSpriteCB_FreeOpponentSprite
-RecordedOpponentSpriteCB_FreeOpponentSprite:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrh r0, [r4, #6]
-	bl FreeTrainerFrontPicPalette
-	adds r0, r4, #0
-	bl FreeSpriteOamMatrix
-	adds r0, r4, #0
-	bl DestroySprite
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end RecordedOpponentSpriteCB_FreeOpponentSprite
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponentspritecb_freeopponentsprite, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleDrawPartyStatusSummary
 RecordedOpponentHandleDrawPartyStatusSummary:
 	push {r4, r5, r6, r7, lr}

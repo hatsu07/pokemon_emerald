@@ -6063,21 +6063,7 @@ _080672D8: .4byte gActiveBattler
 _080672DC: .4byte LinkOpponentIntro_TryShinyAnimShowHealthbox
 	thumb_func_end Task_StartSendOutAnim
 
-	thumb_func_start SpriteCB_FreeOpponentSprite
-SpriteCB_FreeOpponentSprite:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrh r0, [r4, #6]
-	bl FreeTrainerFrontPicPalette
-	adds r0, r4, #0
-	bl FreeSpriteOamMatrix
-	adds r0, r4, #0
-	bl DestroySprite
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end SpriteCB_FreeOpponentSprite
-
+    .section .text.battle_controller_link_opponent_after_spritecb_freeopponentsprite, "ax", %progbits
 	thumb_func_start LinkOpponentHandleDrawPartyStatusSummary
 LinkOpponentHandleDrawPartyStatusSummary:
 	push {r4, r5, r6, r7, lr}
@@ -6396,23 +6382,7 @@ _08067580: .4byte sRuntimeWork6
 _08067584: .4byte LinkOpponentCompleteOnFinishedBattleAnimation
 	thumb_func_end LinkOpponentHandleBattleAnimation
 
-	thumb_func_start LinkOpponentHandleLinkStandbyMsg
-LinkOpponentHandleLinkStandbyMsg:
-	push {lr}
-	ldr r0, _080675A0
-	ldrb r0, [r0]
-	lsls r0, r0, #9
-	ldr r1, _080675A4
-	adds r0, r0, r1
-	bl RecordedBattle_RecordAllBattlerData
-	bl LinkOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080675A0: .4byte gActiveBattler
-_080675A4: .4byte gBattleBufferA + 2
-	thumb_func_end LinkOpponentHandleLinkStandbyMsg
-
+    .section .text.battle_controller_link_opponent_after_linkopponenthandlelinkstandbymsg, "ax", %progbits
     .section .text.battle_controller_link_opponent_after_linkopponenthandleresetactionmoveselection, "ax", %progbits
 
 	thumb_func_start LinkOpponentHandleEndLinkBattle

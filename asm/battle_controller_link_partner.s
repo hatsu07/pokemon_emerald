@@ -5802,23 +5802,7 @@ _0814E0CC: .4byte sRuntimeWork6
 _0814E0D0: .4byte LinkPartnerHandleStatusIconUpdate
 	thumb_func_end LinkPartnerHandleBattleAnimation
 
-	thumb_func_start LinkPartnerHandleLinkStandbyMsg
-LinkPartnerHandleLinkStandbyMsg:
-	push {lr}
-	ldr r0, _0814E0EC
-	ldrb r0, [r0]
-	lsls r0, r0, #9
-	ldr r1, _0814E0F0
-	adds r0, r0, r1
-	bl RecordedBattle_RecordAllBattlerData
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0814E0EC: .4byte gActiveBattler
-_0814E0F0: .4byte gBattleBufferA + 2
-	thumb_func_end LinkPartnerHandleLinkStandbyMsg
-
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlelinkstandbymsg, "ax", %progbits
     .section .text.battle_controller_link_partner_after_linkpartnerhandleresetactionmoveselection, "ax", %progbits
 
 	thumb_func_start LinkPartnerHandleCmd55

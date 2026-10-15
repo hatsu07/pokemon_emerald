@@ -21,6 +21,8 @@ add_agbcc_module(B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEONERETURNVALUE battl
     SOURCE battle_controller_player DEFINES B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEONERETURNVALUE)
 add_agbcc_module(B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEONERETURNVALUE_DUPLICATE battle_controller_player_playerhandleonereturnvalue_duplicate NO_APPEND
     SOURCE battle_controller_player DEFINES B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEONERETURNVALUE_DUPLICATE)
+add_agbcc_module(B5835_BATTLE_CONTROLLER_PLAYER_CB2_SETUPRESHOWBATTLESCREENAFTERMENU battle_controller_player_cb2_setupreshowbattlescreenaftermenu NO_APPEND
+    SOURCE battle_controller_player DEFINES B5835_BATTLE_CONTROLLER_PLAYER_CB2_SETUPRESHOWBATTLESCREENAFTERMENU)
 set(B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_matching_partial.ld")
 file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -32,6 +34,8 @@ file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlecmd42)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_setcb2toreshowscreenaftermenu2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_setcb2toreshowscreenaftermenu2)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_cb2_setupreshowbattlescreenaftermenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_cb2_setupreshowbattlescreenaftermenu)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandledatatransfer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandledatatransfer)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlecmd32.o\"(.text)\n"
@@ -66,6 +70,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playerhandlechosenmonreturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleonereturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_player_cb2_setupreshowbattlescreenaftermenu.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player.o"
         "${C_BUILD_DIR}/battle_controller_player_setcb2toreshowscreenaftermenu2.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandledatatransfer.o"
@@ -78,5 +83,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playerhandlechosenmonreturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleonereturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleonereturnvalue_duplicate.o"
+        "${C_BUILD_DIR}/battle_controller_player_cb2_setupreshowbattlescreenaftermenu.o"
         "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)

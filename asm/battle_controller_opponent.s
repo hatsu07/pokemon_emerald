@@ -6455,21 +6455,7 @@ _080623E8: .4byte sRuntimeWork6
 _080623EC: .4byte OpponentDummy
 	thumb_func_end OpponentHandleIntroTrainerBallThrow
 
-	thumb_func_start OpponentSpriteCB_FreeOpponentSprite
-OpponentSpriteCB_FreeOpponentSprite:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrh r0, [r4, #6]
-	bl FreeTrainerFrontPicPalette
-	adds r0, r4, #0
-	bl FreeSpriteOamMatrix
-	adds r0, r4, #0
-	bl DestroySprite
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end OpponentSpriteCB_FreeOpponentSprite
-
+    .section .text.battle_controller_opponent_after_opponentspritecb_freeopponentsprite, "ax", %progbits
 	thumb_func_start OpponentTask_StartSendOutAnim
 OpponentTask_StartSendOutAnim:
 	push {r4, r5, r6, r7, lr}

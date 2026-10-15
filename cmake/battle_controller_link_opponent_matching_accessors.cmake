@@ -63,6 +63,10 @@ add_agbcc_module(B5830_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLECLEARUN
     SOURCE battle_controller_link_opponent DEFINES B5830_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLECLEARUNUSEDCONTROLLERSTATEVALUE)
 add_agbcc_module(B5833_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLETOGGLEUNUSEDCONTROLLERSTATEFLAG battle_controller_link_opponent_linkopponenthandletoggleunusedcontrollerstateflag NO_APPEND
     SOURCE battle_controller_link_opponent DEFINES B5833_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLETOGGLEUNUSEDCONTROLLERSTATEFLAG)
+add_agbcc_module(B5835_BATTLE_CONTROLLER_LINK_OPPONENT_SPRITECB_FREEOPPONENTSPRITE battle_controller_link_opponent_spritecb_freeopponentsprite NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5835_BATTLE_CONTROLLER_LINK_OPPONENT_SPRITECB_FREEOPPONENTSPRITE)
+add_agbcc_module(B5835_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLELINKSTANDBYMSG battle_controller_link_opponent_linkopponenthandlelinkstandbymsg NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5835_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTHANDLELINKSTANDBYMSG)
 set(B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_opponent_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -126,8 +130,12 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandletoggleunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlecantswitch.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandlecantswitch)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_spritecb_freeopponentsprite.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_spritecb_freeopponentsprite)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleendbounceeffect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleendbounceeffect)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlelinkstandbymsg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandlelinkstandbymsg)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleresetactionmoveselection.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleresetactionmoveselection)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcmdend.o\"(.text)\n"
@@ -171,6 +179,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleclearunusedcontrollerstateflag.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleclearunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandletoggleunusedcontrollerstateflag.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_spritecb_freeopponentsprite.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlelinkstandbymsg.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_opponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_setcontrollertolinkopponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlegetrawmondata.o"
@@ -204,5 +214,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleclearunusedcontrollerstateflag.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleclearunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandletoggleunusedcontrollerstateflag.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_spritecb_freeopponentsprite.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlelinkstandbymsg.o"
         "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

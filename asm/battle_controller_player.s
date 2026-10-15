@@ -5017,17 +5017,7 @@ _08059958: .4byte 0x1016
 
 	.section .text.battle_controller_player_after_setcb2toreshowscreenaftermenu2, "ax", %progbits
 
-	thumb_func_start CB2_SetUpReshowBattleScreenAfterMenu
-CB2_SetUpReshowBattleScreenAfterMenu:
-	push {lr}
-	ldr r0, _08059978
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08059978: .4byte ReshowBattleScreenAfterMenu
-	thumb_func_end CB2_SetUpReshowBattleScreenAfterMenu
-
+    .section .text.battle_controller_player_after_cb2_setupreshowbattlescreenaftermenu, "ax", %progbits
 	thumb_func_start PlayerCompleteOnFinishedStatusAnimation
 PlayerCompleteOnFinishedStatusAnimation:
 	push {lr}
