@@ -75,6 +75,8 @@ add_agbcc_module(B5933_OVERWORLD_SUB080861C4 overworld_sub080861c4 NO_APPEND
     SOURCE overworld DEFINES B5933_OVERWORLD_SUB080861C4)
 add_agbcc_module(B5934_OVERWORLD_SUB080863CC overworld_sub080863cc NO_APPEND
     SOURCE overworld DEFINES B5934_OVERWORLD_SUB080863CC)
+add_agbcc_module(B5935_OVERWORLD_ZEROEVENTOBJECT overworld_zeroeventobject NO_APPEND
+    SOURCE overworld DEFINES B5935_OVERWORLD_ZEROEVENTOBJECT)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -154,6 +156,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub08086ecc)\n"
     "    \"${C_BUILD_DIR}/overworld_runterminatelinkscript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_runterminatelinkscript)\n"
+    "    \"${C_BUILD_DIR}/overworld_zeroeventobject.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zeroeventobject)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -198,6 +202,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_sub0808612c.o"
         "${C_BUILD_DIR}/overworld_sub080861c4.o"
         "${C_BUILD_DIR}/overworld_sub080863cc.o"
+        "${C_BUILD_DIR}/overworld_zeroeventobject.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -237,4 +242,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_sub0808612c.o"
         "${C_BUILD_DIR}/overworld_sub080861c4.o"
         "${C_BUILD_DIR}/overworld_sub080863cc.o"
+        "${C_BUILD_DIR}/overworld_zeroeventobject.o"
     VERBATIM)

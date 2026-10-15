@@ -6012,16 +6012,7 @@ ClearLinkPlayerEventObjects:
 _08087040: .4byte gLinkPlayerObjectEvents
 	thumb_func_end ClearLinkPlayerEventObjects
 
-	thumb_func_start ZeroEventObject
-ZeroEventObject:
-	push {lr}
-	movs r1, #0
-	movs r2, #0x24
-	bl memset
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ZeroEventObject
+	.section .text.overworld_after_zeroeventobject, "ax", %progbits
 
 	thumb_func_start SpawnLinkPlayerEventObject
 SpawnLinkPlayerEventObject:
