@@ -739,16 +739,7 @@ _08084534:
 _0808453C: .4byte gMapHeader
 	thumb_func_end SetPlayerCoordsFromWarp
 
-	thumb_func_start WarpIntoMap
-WarpIntoMap:
-	push {lr}
-	bl ApplyCurrentWarp
-	bl LoadCurrentMapData
-	bl SetPlayerCoordsFromWarp
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end WarpIntoMap
+	.section .text.overworld_after_warpintomap, "ax", %progbits
 
 	thumb_func_start SetWarpDestination
 SetWarpDestination:
