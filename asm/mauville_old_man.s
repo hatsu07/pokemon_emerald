@@ -99,15 +99,7 @@ _0812066C: .4byte gGameLanguage
 _08120670: .4byte 0x00002E48
 	thumb_func_end SetupGiddy
 
-	thumb_func_start ResetTraderFlag
-ResetTraderFlag:
-	push {lr}
-	bl TraderSetup
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ResetTraderFlag
-
+    .section .text.mauville_old_man_after_resettraderflag, "ax", %progbits
 	thumb_func_start SetMauvilleOldMan
 SetMauvilleOldMan:
 	push {lr}
@@ -710,15 +702,7 @@ _08120B30: .4byte gSaveBlock1Ptr
 _08120B34: .4byte 0x00002E28
 	thumb_func_end ResetHipsterFlag
 
-	thumb_func_start SetupStoryteller
-SetupStoryteller:
-	push {lr}
-	bl Trader_ResetFlag
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetupStoryteller
-
+    .section .text.mauville_old_man_after_setupstoryteller, "ax", %progbits
 	thumb_func_start SetupTrader
 SetupTrader:
 	push {lr}
