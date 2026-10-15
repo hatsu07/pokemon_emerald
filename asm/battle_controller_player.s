@@ -399,31 +399,7 @@ _080573F8:
 	.align 2, 0
 	thumb_func_end PlayerHandleInputChooseAction
 
-	thumb_func_start UnusedEndBounceEffect
-UnusedEndBounceEffect:
-	push {r4, lr}
-	ldr r4, _08057428
-	ldrb r0, [r4]
-	movs r1, #1
-	bl EndBounceEffect
-	ldrb r0, [r4]
-	movs r1, #0
-	bl EndBounceEffect
-	ldr r1, _0805742C
-	ldrb r0, [r4]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r1, _08057430
-	str r1, [r0]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08057428: .4byte gActiveBattler
-_0805742C: .4byte sRuntimeWork6
-_08057430: .4byte HandleInputChooseTarget
-	thumb_func_end UnusedEndBounceEffect
-
+    .section .text.battle_controller_player_after_unusedendbounceeffect, "ax", %progbits
 	thumb_func_start HandleInputChooseTarget
 HandleInputChooseTarget:
 	push {r4, r5, lr}
@@ -3399,31 +3375,7 @@ _08058D08: .4byte sRuntimeWork6
 _08058D0C: .4byte SwitchIn_CleanShinyAnimShowSubstitute
 	thumb_func_end SwitchIn_TryShinyAnimShowHealthbox
 
-	thumb_func_start Task_PlayerController_RestoreBgmAfterCry
-Task_PlayerController_RestoreBgmAfterCry:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsCryPlayingOrClearCrySongs
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _08058D32
-	ldr r0, _08058D38
-	ldr r1, _08058D3C
-	movs r2, #0x80
-	lsls r2, r2, #1
-	bl m4aMPlayVolumeControl
-	adds r0, r4, #0
-	bl DestroyTask
-_08058D32:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08058D38: .4byte gMPlayInfo_BGM
-_08058D3C: .4byte 0x0000FFFF
-	thumb_func_end Task_PlayerController_RestoreBgmAfterCry
-
+    .section .text.battle_controller_player_after_task_playercontroller_restorebgmaftercry, "ax", %progbits
 	thumb_func_start MoveSelectionDisplayMoveType
 MoveSelectionDisplayMoveType:
 	push {r4, r5, r6, lr}
@@ -4308,64 +4260,8 @@ _080594AC: .4byte gBattleBufferA
 _080594B0: .4byte gActiveBattler
 	thumb_func_end WaitForMonSelection
 
-	thumb_func_start OpenBagAndChooseItem
-OpenBagAndChooseItem:
-	push {lr}
-	ldr r0, _080594E0
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _080594DC
-	ldr r1, _080594E4
-	ldr r0, _080594E8
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r1, _080594EC
-	str r1, [r0]
-	bl nullsub_35
-	bl FreeAllWindowBuffers
-	bl CB2_BagMenuFromBattle
-_080594DC:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080594E0: .4byte gPaletteFade
-_080594E4: .4byte sRuntimeWork6
-_080594E8: .4byte gActiveBattler
-_080594EC: .4byte CompleteWhenChoseItem
-	thumb_func_end OpenBagAndChooseItem
-
-	thumb_func_start CompleteWhenChoseItem
-CompleteWhenChoseItem:
-	push {lr}
-	ldr r0, _0805951C
-	ldr r1, [r0, #4]
-	ldr r0, _08059520
-	cmp r1, r0
-	bne _08059516
-	ldr r0, _08059524
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _08059516
-	ldr r0, _08059528
-	ldrh r1, [r0]
-	movs r0, #1
-	bl BtlController_EmitOneReturnValue
-	bl PlayerBufferExecCompleted
-_08059516:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805951C: .4byte gMain
-_08059520: .4byte BattleMainCB2
-_08059524: .4byte gPaletteFade
-_08059528: .4byte gSpecialVar_ItemId
-	thumb_func_end CompleteWhenChoseItem
-
+    .section .text.battle_controller_player_after_openbagandchooseitem, "ax", %progbits
+    .section .text.battle_controller_player_after_completewhenchoseitem, "ax", %progbits
     .section .text.battle_controller_player_after_playercompleteonspecialanimdone, "ax", %progbits
 	thumb_func_start PlayerDoHitAnimBlinkSpriteEffect
 PlayerDoHitAnimBlinkSpriteEffect:
@@ -8889,37 +8785,7 @@ _0805BBF8: .4byte PlayerCompleteOnInactiveTextPrinter
 	thumb_func_end PlayerHandlePrintString
 
     .section .text.battle_controller_player_after_playerhandleprintselectionstring, "ax", %progbits
-	thumb_func_start PlayerHandleChooseActionAfterDma3
-PlayerHandleChooseActionAfterDma3:
-	push {lr}
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0
-	bne _0805BC46
-	ldr r0, _0805BC4C
-	strh r1, [r0]
-	ldr r1, _0805BC50
-	movs r0, #0xa0
-	strh r0, [r1]
-	ldr r1, _0805BC54
-	ldr r0, _0805BC58
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r1, _0805BC5C
-	str r1, [r0]
-_0805BC46:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805BC4C: .4byte gBattle_BG0_X
-_0805BC50: .4byte gBattle_BG0_Y
-_0805BC54: .4byte sRuntimeWork6
-_0805BC58: .4byte gActiveBattler
-_0805BC5C: .4byte PlayerHandleInputChooseAction
-	thumb_func_end PlayerHandleChooseActionAfterDma3
-
+    .section .text.battle_controller_player_after_playerhandlechooseactionafterdma3, "ax", %progbits
 	thumb_func_start PlayerHandleChooseAction
 PlayerHandleChooseAction:
 	push {r4, lr}

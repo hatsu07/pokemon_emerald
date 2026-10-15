@@ -65,6 +65,16 @@ add_agbcc_module(B5863_BATTLE_CONTROLLER_PLAYER_PRINTLINKSTANDBYMSG battle_contr
     SOURCE battle_controller_player DEFINES B5863_BATTLE_CONTROLLER_PLAYER_PRINTLINKSTANDBYMSG)
 add_agbcc_module(B5863_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPAUSE battle_controller_player_playerhandlepause NO_APPEND
     SOURCE battle_controller_player DEFINES B5863_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPAUSE)
+add_agbcc_module(B5867_BATTLE_CONTROLLER_PLAYER_UNUSEDENDBOUNCEEFFECT battle_controller_player_unusedendbounceeffect NO_APPEND
+    SOURCE battle_controller_player DEFINES B5867_BATTLE_CONTROLLER_PLAYER_UNUSEDENDBOUNCEEFFECT)
+add_agbcc_module(B5867_BATTLE_CONTROLLER_PLAYER_TASK_PLAYERCONTROLLER_RESTOREBGMAFTERCRY battle_controller_player_task_playercontroller_restorebgmaftercry NO_APPEND
+    SOURCE battle_controller_player DEFINES B5867_BATTLE_CONTROLLER_PLAYER_TASK_PLAYERCONTROLLER_RESTOREBGMAFTERCRY)
+add_agbcc_module(B5867_BATTLE_CONTROLLER_PLAYER_OPENBAGANDCHOOSEITEM battle_controller_player_openbagandchooseitem NO_APPEND
+    SOURCE battle_controller_player DEFINES B5867_BATTLE_CONTROLLER_PLAYER_OPENBAGANDCHOOSEITEM)
+add_agbcc_module(B5867_BATTLE_CONTROLLER_PLAYER_COMPLETEWHENCHOSEITEM battle_controller_player_completewhenchoseitem NO_APPEND
+    SOURCE battle_controller_player DEFINES B5867_BATTLE_CONTROLLER_PLAYER_COMPLETEWHENCHOSEITEM)
+add_agbcc_module(B5867_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECHOOSEACTIONAFTERDMA3 battle_controller_player_playerhandlechooseactionafterdma3 NO_APPEND
+    SOURCE battle_controller_player DEFINES B5867_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECHOOSEACTIONAFTERDMA3)
 set(B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_matching_partial.ld")
 file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -76,14 +86,22 @@ file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_setcontrollertoplayer)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_completeonbankspriteposx_0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_completeonbankspriteposx_0)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_unusedendbounceeffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_unusedendbounceeffect)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playercompleteonbattlerspritecallbackdummy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playercompleteonbattlerspritecallbackdummy)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playercompleteonbankspritecallbackdummy2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playercompleteonbankspritecallbackdummy2)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_task_playercontroller_restorebgmaftercry.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_task_playercontroller_restorebgmaftercry)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlecmd42.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlecmd42)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playercompleteoninactivetextprinter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playercompleteoninactivetextprinter)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_openbagandchooseitem.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_openbagandchooseitem)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_completewhenchoseitem.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_completewhenchoseitem)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playercompleteonspecialanimdone.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playercompleteonspecialanimdone)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_setcb2toreshowscreenaftermenu2.o\"(.text)\n"
@@ -102,6 +120,8 @@ file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlepause)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandleprintselectionstring.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleprintselectionstring)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlechooseactionafterdma3.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlechooseactionafterdma3)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlecmd23.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlecmd23)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandledatatransfer.o\"(.text)\n"
@@ -176,6 +196,11 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playercompleteonspecialanimdone.o"
         "${C_BUILD_DIR}/battle_controller_player_printlinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandlepause.o"
+        "${C_BUILD_DIR}/battle_controller_player_unusedendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_player_task_playercontroller_restorebgmaftercry.o"
+        "${C_BUILD_DIR}/battle_controller_player_openbagandchooseitem.o"
+        "${C_BUILD_DIR}/battle_controller_player_completewhenchoseitem.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandlechooseactionafterdma3.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player.o"
         "${C_BUILD_DIR}/battle_controller_player_setcb2toreshowscreenaftermenu2.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandledatatransfer.o"
@@ -210,5 +235,10 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playercompleteonspecialanimdone.o"
         "${C_BUILD_DIR}/battle_controller_player_printlinkstandbymsg.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandlepause.o"
+        "${C_BUILD_DIR}/battle_controller_player_unusedendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_player_task_playercontroller_restorebgmaftercry.o"
+        "${C_BUILD_DIR}/battle_controller_player_openbagandchooseitem.o"
+        "${C_BUILD_DIR}/battle_controller_player_completewhenchoseitem.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandlechooseactionafterdma3.o"
         "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)

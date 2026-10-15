@@ -5012,76 +5012,8 @@ _0818C1B8: .4byte RecordedPlayerCompleteOnInactiveTextPrinter
 
     .section .text.battle_controller_recorded_player_after_recordedplayerhandleprintselectionstring, "ax", %progbits
 
-	thumb_func_start ChooseActionInBattlePalace
-ChooseActionInBattlePalace:
-	push {lr}
-	ldr r1, _0818C1F8
-	ldr r0, _0818C1FC
-	ldrb r0, [r0]
-	ldrb r1, [r1, #4]
-	lsrs r0, r0, #1
-	cmp r1, r0
-	blo _0818C1F2
-	ldr r0, _0818C200
-	ldrb r0, [r0]
-	bl RecordedBattle_GetBattlerAction
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r0, #1
-	movs r2, #0
-	bl BtlController_EmitTwoReturnValues
-	bl RecordedPlayerBufferExecCompleted
-_0818C1F2:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818C1F8: .4byte gBattleCommunication
-_0818C1FC: .4byte gBattlersCount
-_0818C200: .4byte gActiveBattler
-	thumb_func_end ChooseActionInBattlePalace
-
-	thumb_func_start RecordedPlayerHandleChooseAction
-RecordedPlayerHandleChooseAction:
-	push {lr}
-	ldr r0, _0818C224
-	ldr r0, [r0]
-	movs r1, #0x80
-	lsls r1, r1, #0xa
-	ands r0, r1
-	cmp r0, #0
-	beq _0818C234
-	ldr r1, _0818C228
-	ldr r0, _0818C22C
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r1, _0818C230
-	str r1, [r0]
-	b _0818C24E
-	.align 2, 0
-_0818C224: .4byte gBattleTypeFlags
-_0818C228: .4byte sRuntimeWork6
-_0818C22C: .4byte gActiveBattler
-_0818C230: .4byte ChooseActionInBattlePalace
-_0818C234:
-	ldr r0, _0818C254
-	ldrb r0, [r0]
-	bl RecordedBattle_GetBattlerAction
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r0, #1
-	movs r2, #0
-	bl BtlController_EmitTwoReturnValues
-	bl RecordedPlayerBufferExecCompleted
-_0818C24E:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818C254: .4byte gActiveBattler
-	thumb_func_end RecordedPlayerHandleChooseAction
-
+    .section .text.battle_controller_recorded_player_after_chooseactioninbattlepalace, "ax", %progbits
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlechooseaction, "ax", %progbits
     .section .text.battle_controller_recorded_player_after_recordedplayerhandleyesnobox, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleChooseMove
