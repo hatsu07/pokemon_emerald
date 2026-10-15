@@ -79,6 +79,8 @@ add_agbcc_module(B5935_OVERWORLD_ZEROEVENTOBJECT overworld_zeroeventobject NO_AP
     SOURCE overworld DEFINES B5935_OVERWORLD_ZEROEVENTOBJECT)
 add_agbcc_module(B5936_OVERWORLD_KEYINTERCB_DONOTHINGANDKEEPALIVE overworld_keyintercb_donothingandkeepalive NO_APPEND
     SOURCE overworld DEFINES B5936_OVERWORLD_KEYINTERCB_DONOTHINGANDKEEPALIVE)
+add_agbcc_module(B5937_OVERWORLD_SUB08086A50 overworld_sub08086a50 NO_APPEND
+    SOURCE overworld DEFINES B5937_OVERWORLD_SUB08086A50)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -134,6 +136,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub080863cc)\n"
     "    \"${C_BUILD_DIR}/overworld_setkeyinterceptcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setkeyinterceptcallback)\n"
+    "    \"${C_BUILD_DIR}/overworld_sub08086a50.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub08086a50)\n"
     "    \"${C_BUILD_DIR}/overworld_keyintercb_donothingandkeepalive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_keyintercb_donothingandkeepalive)\n"
     "    \"${C_BUILD_DIR}/overworld_isanyplayerexitingcableclub.o\"(.text)\n"
@@ -208,6 +212,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_sub080863cc.o"
         "${C_BUILD_DIR}/overworld_zeroeventobject.o"
         "${C_BUILD_DIR}/overworld_keyintercb_donothingandkeepalive.o"
+        "${C_BUILD_DIR}/overworld_sub08086a50.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -249,4 +254,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_sub080863cc.o"
         "${C_BUILD_DIR}/overworld_zeroeventobject.o"
         "${C_BUILD_DIR}/overworld_keyintercb_donothingandkeepalive.o"
+        "${C_BUILD_DIR}/overworld_sub08086a50.o"
     VERBATIM)

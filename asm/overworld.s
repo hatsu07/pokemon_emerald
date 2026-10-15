@@ -5280,14 +5280,7 @@ _08086A4A:
 	bx r1
 	thumb_func_end KeyInterCB_SelfIdle
 
-	thumb_func_start KeyInterCB_Idle
-KeyInterCB_Idle:
-	push {lr}
-	bl CheckRfuKeepAliveTimer
-	movs r0, #0x11
-	pop {r1}
-	bx r1
-	thumb_func_end KeyInterCB_Idle
+	.section .text.overworld_after_sub08086a50, "ax", %progbits
 
 	thumb_func_start KeyInterCB_DeferToEventScript
 KeyInterCB_DeferToEventScript:
