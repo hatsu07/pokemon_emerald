@@ -49,6 +49,8 @@ add_agbcc_module(B5917_OVERWORLD_CB2_OVERWORLDBASIC overworld_cb2_overworldbasic
     SOURCE overworld DEFINES B5917_OVERWORLD_CB2_OVERWORLDBASIC)
 add_agbcc_module(B5918_OVERWORLD_RESETSAFARIZONEFLAG overworld_resetsafarizoneflag NO_APPEND
     SOURCE overworld DEFINES B5918_OVERWORLD_RESETSAFARIZONEFLAG)
+add_agbcc_module(B5921_OVERWORLD_INITLINKPLAYERQUEUESCRIPT overworld_initlinkplayerqueuescript NO_APPEND
+    SOURCE overworld DEFINES B5921_OVERWORLD_INITLINKPLAYERQUEUESCRIPT)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -102,6 +104,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_iscableclubplayerunfrozen)\n"
     "    \"${C_BUILD_DIR}/overworld_trygettileeventscript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_trygettileeventscript)\n"
+    "    \"${C_BUILD_DIR}/overworld_initlinkplayerqueuescript.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_initlinkplayerqueuescript)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -133,6 +137,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_resetmapmusic.o"
         "${C_BUILD_DIR}/overworld_cb2_overworldbasic.o"
         "${C_BUILD_DIR}/overworld_resetsafarizoneflag.o"
+        "${C_BUILD_DIR}/overworld_initlinkplayerqueuescript.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -159,4 +164,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_resetmapmusic.o"
         "${C_BUILD_DIR}/overworld_cb2_overworldbasic.o"
         "${C_BUILD_DIR}/overworld_resetsafarizoneflag.o"
+        "${C_BUILD_DIR}/overworld_initlinkplayerqueuescript.o"
     VERBATIM)

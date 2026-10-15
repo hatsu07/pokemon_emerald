@@ -5883,14 +5883,7 @@ _08086E6E:
 	.align 2, 0
 	thumb_func_end GetDirectionForEventScript
 
-	thumb_func_start InitLinkPlayerQueueScript
-InitLinkPlayerQueueScript:
-	push {lr}
-	bl ScriptContext2_Enable
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end InitLinkPlayerQueueScript
+	.section .text.overworld_after_initlinkplayerqueuescript, "ax", %progbits
 
 	thumb_func_start InitLinkRoomStartMenuScript
 InitLinkRoomStartMenuScript:
