@@ -65,6 +65,8 @@ add_agbcc_module(B5928_OVERWORLD_RUNTERMINATELINKSCRIPT overworld_runterminateli
     SOURCE overworld DEFINES B5928_OVERWORLD_RUNTERMINATELINKSCRIPT)
 add_agbcc_module(B5929_OVERWORLD_OVERWORLDBASIC overworld_overworldbasic NO_APPEND
     SOURCE overworld DEFINES B5929_OVERWORLD_OVERWORLDBASIC)
+add_agbcc_module(B5930_OVERWORLD_VBLANKCB_FIELD overworld_vblankcb_field NO_APPEND
+    SOURCE overworld DEFINES B5930_OVERWORLD_VBLANKCB_FIELD)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -108,6 +110,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setunusedcallback)\n"
     "    \"${C_BUILD_DIR}/overworld_setfieldvblankcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setfieldvblankcallback)\n"
+    "    \"${C_BUILD_DIR}/overworld_vblankcb_field.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_vblankcb_field)\n"
     "    \"${C_BUILD_DIR}/overworld_setkeyinterceptcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setkeyinterceptcallback)\n"
     "    \"${C_BUILD_DIR}/overworld_isanyplayerexitingcableclub.o\"(.text)\n"
@@ -173,6 +177,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_createconfirmleavetraderoomprompt.o"
         "${C_BUILD_DIR}/overworld_runterminatelinkscript.o"
         "${C_BUILD_DIR}/overworld_overworldbasic.o"
+        "${C_BUILD_DIR}/overworld_vblankcb_field.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -207,4 +212,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_createconfirmleavetraderoomprompt.o"
         "${C_BUILD_DIR}/overworld_runterminatelinkscript.o"
         "${C_BUILD_DIR}/overworld_overworldbasic.o"
+        "${C_BUILD_DIR}/overworld_vblankcb_field.o"
     VERBATIM)

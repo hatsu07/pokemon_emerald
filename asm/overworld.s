@@ -3684,19 +3684,7 @@ _08085CE0: .4byte 0x0000FFFD
 
 	.section .text.overworld_after_setfieldvblankcallback, "ax", %progbits
 
-	thumb_func_start VBlankCB_Field
-VBlankCB_Field:
-	push {lr}
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	bl ScanlineEffect_InitHBlankDmaTransfer
-	bl FieldUpdateBgTilemapScroll
-	bl TransferPlttBuffer
-	bl TransferTilesetAnimsBuffer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end VBlankCB_Field
+	.section .text.overworld_after_vblankcb_field, "ax", %progbits
 
 	thumb_func_start InitCurrentFlashLevelScanlineEffect
 InitCurrentFlashLevelScanlineEffect:
