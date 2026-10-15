@@ -3006,14 +3006,7 @@ _080856E0: .4byte sRuntimeWork13
 _080856E4: .4byte sRuntimeWork14
 	thumb_func_end CleanupOverworldWindowsAndTilemaps
 
-	thumb_func_start CB2_OverworldBasic
-CB2_OverworldBasic:
-	push {lr}
-	bl SafariZoneRetirePrompt
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_OverworldBasic
+	.section .text.overworld_after_cb2_overworldbasic, "ax", %progbits
 
 	thumb_func_start IsUpdateLinkStateCBActive
 IsUpdateLinkStateCBActive:
