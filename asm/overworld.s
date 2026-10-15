@@ -2537,14 +2537,7 @@ BGMusicStopped:
 	.align 2, 0
 	thumb_func_end BGMusicStopped
 
-	thumb_func_start Overworld_FadeOutMapMusic
-Overworld_FadeOutMapMusic:
-	push {lr}
-	movs r0, #4
-	bl FadeOutMapMusic
-	pop {r0}
-	bx r0
-	thumb_func_end Overworld_FadeOutMapMusic
+	.section .text.overworld_after_overworld_fadeoutmapmusic, "ax", %progbits
 
 	thumb_func_start PlayAmbientCry
 PlayAmbientCry:

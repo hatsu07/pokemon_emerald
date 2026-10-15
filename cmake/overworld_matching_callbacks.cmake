@@ -51,6 +51,8 @@ add_agbcc_module(B5918_OVERWORLD_RESETSAFARIZONEFLAG overworld_resetsafarizonefl
     SOURCE overworld DEFINES B5918_OVERWORLD_RESETSAFARIZONEFLAG)
 add_agbcc_module(B5921_OVERWORLD_INITLINKPLAYERQUEUESCRIPT overworld_initlinkplayerqueuescript NO_APPEND
     SOURCE overworld DEFINES B5921_OVERWORLD_INITLINKPLAYERQUEUESCRIPT)
+add_agbcc_module(B5922_OVERWORLD_FADEOUTMAPMUSIC overworld_fadeoutmapmusic NO_APPEND
+    SOURCE overworld DEFINES B5922_OVERWORLD_FADEOUTMAPMUSIC)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -72,6 +74,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getobjecteventloadflag)\n"
     "    \"${C_BUILD_DIR}/overworld_resetmapmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworld_resetmapmusic)\n"
+    "    \"${C_BUILD_DIR}/overworld_fadeoutmapmusic.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworld_fadeoutmapmusic)\n"
     "    \"${C_BUILD_DIR}/overworld_getmaptypebygroupandid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getmaptypebygroupandid)\n"
     "    \"${C_BUILD_DIR}/overworld_getmaptypebywarpdata.o\"(.text)\n"
@@ -138,6 +142,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_cb2_overworldbasic.o"
         "${C_BUILD_DIR}/overworld_resetsafarizoneflag.o"
         "${C_BUILD_DIR}/overworld_initlinkplayerqueuescript.o"
+        "${C_BUILD_DIR}/overworld_fadeoutmapmusic.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -165,4 +170,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_cb2_overworldbasic.o"
         "${C_BUILD_DIR}/overworld_resetsafarizoneflag.o"
         "${C_BUILD_DIR}/overworld_initlinkplayerqueuescript.o"
+        "${C_BUILD_DIR}/overworld_fadeoutmapmusic.o"
     VERBATIM)
