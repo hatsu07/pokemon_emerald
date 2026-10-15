@@ -1112,6 +1112,20 @@ unset(_B5774_NAMING_SCREEN_RAW_COUNT)
 unset(_B5774_NAMING_SCREEN_COMPOSITE_COUNT)
 unset(_B5774_NAMING_SCREEN_RAW)
 unset(_B5774_NAMING_SCREEN_COMPOSITE)
+# Batch5913: canonical intro composite registration, after ALL_OBJECTS exists.
+include("${CMAKE_SOURCE_DIR}/cmake/intro_matching_accessors.cmake")
+set(_B5911_INTRO_RAW "${ASM_BUILD_DIR}/intro.o")
+set(_B5911_INTRO_COMPOSITE "${ASM_BUILD_DIR}/intro_matching.o")
+list(FIND ALL_OBJECTS "${_B5911_INTRO_RAW}" _B5911_INTRO_INDEX)
+if(_B5911_INTRO_INDEX EQUAL -1)
+    message(FATAL_ERROR "Batch5913: intro.o not present in ALL_OBJECTS")
+endif()
+list(REMOVE_ITEM ALL_OBJECTS "${_B5911_INTRO_RAW}")
+list(APPEND ALL_OBJECTS "${_B5911_INTRO_COMPOSITE}")
+unset(_B5911_INTRO_RAW)
+unset(_B5911_INTRO_COMPOSITE)
+unset(_B5911_INTRO_INDEX)
+
 # Batch5774: byte-exact matching C composite for trade.
 include("${CMAKE_SOURCE_DIR}/cmake/trade_matching_accessors.cmake")
 set(_B5774_TRADE_RAW "${ASM_BUILD_DIR}/trade.o")
@@ -1987,6 +2001,22 @@ set(LINKER_SCRIPT
     "${CMAKE_BINARY_DIR}/ld_script_jp.ld")
 
 file(READ "${LINKER_SCRIPT_SOURCE}" LINKER_SCRIPT_CONTENT)
+# Batch5913: count only the token BEFORE the trailing semicolon.
+# In CMake CMP0007 NEW, list(LENGTH) treats a single match ending in ';'
+# as TWO elements, the token and the trailing empty item. The original
+# MATCHALL included ';', which falsely rejected one legitimate placement.
+# Deliberately omit ';' from the capture and separately replace the full
+# exact text selector including its semicolon.
+string(REGEX MATCHALL "asm/intro[.]o[(][.]text[)]" _B5913_INTRO_MATCHES "${LINKER_SCRIPT_CONTENT}")
+list(LENGTH _B5913_INTRO_MATCHES _B5913_INTRO_MATCH_COUNT)
+if(NOT _B5913_INTRO_MATCH_COUNT EQUAL 1)
+    message(FATAL_ERROR "Batch5913: intro raw linker selector must occur exactly once (found ${_B5913_INTRO_MATCH_COUNT})")
+endif()
+string(REPLACE "asm/intro.o(.text);" "asm/intro_matching.o(.text);"
+    LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
+unset(_B5913_INTRO_MATCHES)
+unset(_B5913_INTRO_MATCH_COUNT)
+
 
 string(REPLACE
     "INCLUDE \"sym_ewram_jp.txt\""

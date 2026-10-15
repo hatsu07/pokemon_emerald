@@ -348,14 +348,7 @@ _0816CCE8: .4byte gSaveBlock2Ptr
 _0816CCEC: .4byte EWRAM_START
 	thumb_func_end CB2_InitCopyrightScreenAfterBootup
 
-	thumb_func_start CB2_InitCopyrightScreenAfterTitleScreen
-CB2_InitCopyrightScreenAfterTitleScreen:
-	push {lr}
-	bl SetUpCopyrightScreen
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_InitCopyrightScreenAfterTitleScreen
+	.section .text.intro_after_cb2_initcopyrightscreenaftertitlescreen, "ax", %progbits
 
 	thumb_func_start Task_IntroLoadPart1Graphics
 Task_IntroLoadPart1Graphics:
@@ -6616,4 +6609,3 @@ _0816FEB6:
 	.align 2, 0
 _0816FEEC: .4byte gSineTable
 	thumb_func_end SpriteCB_IntroRayquazaHyperbeam
-
