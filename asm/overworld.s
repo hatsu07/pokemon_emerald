@@ -5882,19 +5882,7 @@ _08086E6E:
 
 	.section .text.overworld_after_initmenubasedscript, "ax", %progbits
 
-	thumb_func_start CreateConfirmLeaveTradeRoomPrompt
-CreateConfirmLeaveTradeRoomPrompt:
-	push {lr}
-	movs r0, #6
-	bl PlaySE
-	ldr r0, _08086EC8
-	bl ScriptContext1_SetupScript
-	bl ScriptContext2_Enable
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08086EC8: .4byte CableClub_EventScript_TerminateLinkPrompt
-	thumb_func_end CreateConfirmLeaveTradeRoomPrompt
+	.section .text.overworld_after_createconfirmleavetraderoomprompt, "ax", %progbits
 
 	.section .text.overworld_after_sub08086ecc, "ax", %progbits
 

@@ -59,6 +59,8 @@ add_agbcc_module(B5924_OVERWORLD_INITMENUBASEDSCRIPT overworld_initmenubasedscri
     SOURCE overworld DEFINES B5924_OVERWORLD_INITMENUBASEDSCRIPT)
 add_agbcc_module(B5925_OVERWORLD_SUB08086ECC overworld_sub08086ecc NO_APPEND
     SOURCE overworld DEFINES B5925_OVERWORLD_SUB08086ECC)
+add_agbcc_module(B5927_OVERWORLD_CREATECONFIRMLEAVETRADEROOMPROMPT overworld_createconfirmleavetraderoomprompt NO_APPEND
+    SOURCE overworld DEFINES B5927_OVERWORLD_CREATECONFIRMLEAVETRADEROOMPROMPT)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -120,6 +122,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_initlinkroomstartmenuscript)\n"
     "    \"${C_BUILD_DIR}/overworld_initmenubasedscript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_initmenubasedscript)\n"
+    "    \"${C_BUILD_DIR}/overworld_createconfirmleavetraderoomprompt.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_createconfirmleavetraderoomprompt)\n"
     "    \"${C_BUILD_DIR}/overworld_sub08086ecc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub08086ecc)\n"
     "  }\n"
@@ -158,6 +162,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_initlinkroomstartmenuscript.o"
         "${C_BUILD_DIR}/overworld_initmenubasedscript.o"
         "${C_BUILD_DIR}/overworld_sub08086ecc.o"
+        "${C_BUILD_DIR}/overworld_createconfirmleavetraderoomprompt.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -189,4 +194,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_initlinkroomstartmenuscript.o"
         "${C_BUILD_DIR}/overworld_initmenubasedscript.o"
         "${C_BUILD_DIR}/overworld_sub08086ecc.o"
+        "${C_BUILD_DIR}/overworld_createconfirmleavetraderoomprompt.o"
     VERBATIM)
