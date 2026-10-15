@@ -5896,20 +5896,7 @@ CreateConfirmLeaveTradeRoomPrompt:
 _08086EC8: .4byte CableClub_EventScript_TerminateLinkPrompt
 	thumb_func_end CreateConfirmLeaveTradeRoomPrompt
 
-	thumb_func_start RunInteractLocalPlayerScript
-RunInteractLocalPlayerScript:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #5
-	bl PlaySE
-	adds r0, r4, #0
-	bl ScriptContext1_SetupScript
-	bl ScriptContext2_Enable
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RunInteractLocalPlayerScript
+	.section .text.overworld_after_sub08086ecc, "ax", %progbits
 
 	thumb_func_start RunTerminateLinkScript
 RunTerminateLinkScript:
