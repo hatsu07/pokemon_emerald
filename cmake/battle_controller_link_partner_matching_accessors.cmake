@@ -83,6 +83,10 @@ add_agbcc_module(B5851_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERENDDRAWPARTYSTA
     SOURCE battle_controller_link_partner DEFINES B5851_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERENDDRAWPARTYSTATUSSUMMARY)
 add_agbcc_module(B5853_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEFAINTINGCRY battle_controller_link_partner_linkpartnerhandlefaintingcry NO_APPEND
     SOURCE battle_controller_link_partner DEFINES B5853_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEFAINTINGCRY)
+add_agbcc_module(B5858_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERSWITCHIN_WAITANDEND battle_controller_link_partner_linkpartnerswitchin_waitandend NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5858_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERSWITCHIN_WAITANDEND)
+add_agbcc_module(B5858_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEHIDEPARTYSTATUSSUMMARY battle_controller_link_partner_linkpartnerhandlehidepartystatussummary NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5858_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLEHIDEPARTYSTATUSSUMMARY)
 set(B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_partner_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -98,6 +102,8 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerintro_delayandend)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleplayse.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleplayse)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerswitchin_waitandend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerswitchin_waitandend)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlestatusanimation.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlestatusanimation)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlestatusiconupdate.o\"(.text)\n"
@@ -164,6 +170,8 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleintroslide)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerenddrawpartystatussummary.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerenddrawpartystatussummary)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlehidepartystatussummary.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlehidepartystatussummary)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleendbounceeffect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleendbounceeffect)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlelinkstandbymsg.o\"(.text)\n"
@@ -221,6 +229,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerintro_delayandend.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerenddrawpartystatussummary.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlefaintingcry.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerswitchin_waitandend.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlehidepartystatussummary.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_partner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_setcontrollertolinkpartner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlegetrawmondata.o"
@@ -264,5 +274,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerintro_delayandend.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerenddrawpartystatussummary.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlefaintingcry.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerswitchin_waitandend.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlehidepartystatussummary.o"
         "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)

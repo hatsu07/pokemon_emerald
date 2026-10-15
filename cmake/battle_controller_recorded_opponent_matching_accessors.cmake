@@ -67,6 +67,8 @@ add_agbcc_module(B5851_BATTLE_CONTROLLER_RECORDED_OPPONENT_ENDDRAWPARTYSTATUSSUM
     SOURCE battle_controller_recorded_opponent DEFINES B5851_BATTLE_CONTROLLER_RECORDED_OPPONENT_ENDDRAWPARTYSTATUSSUMMARY)
 add_agbcc_module(B5853_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEFAINTINGCRY battle_controller_recorded_opponent_recordedopponenthandlefaintingcry NO_APPEND
     SOURCE battle_controller_recorded_opponent DEFINES B5853_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEFAINTINGCRY)
+add_agbcc_module(B5858_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEHIDEPARTYSTATUSSUMMARY battle_controller_recorded_opponent_recordedopponenthandlehidepartystatussummary NO_APPEND
+    SOURCE battle_controller_recorded_opponent DEFINES B5858_BATTLE_CONTROLLER_RECORDED_OPPONENT_RECORDEDOPPONENTHANDLEHIDEPARTYSTATUSSUMMARY)
 set(B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/b5816_recorded_opponent_matching_partial.ld")
 file(WRITE "${B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -132,6 +134,8 @@ file(WRITE "${B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponentspritecb_freeopponentsprite)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_enddrawpartystatussummary.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_enddrawpartystatussummary)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlehidepartystatussummary.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandlehidepartystatussummary)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandleendbounceeffect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o\"(.text.battle_controller_recorded_opponent_after_recordedopponenthandleendbounceeffect)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlelinkstandbymsg.o\"(.text)\n"
@@ -179,6 +183,7 @@ add_custom_command(OUTPUT "${ASM_BUILD_DIR}/battle_controller_recorded_opponent_
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlesetunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_enddrawpartystatussummary.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlefaintingcry.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlehidepartystatussummary.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlegetrawmondata.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandletrainerslide.o"
@@ -214,5 +219,6 @@ add_custom_command(OUTPUT "${ASM_BUILD_DIR}/battle_controller_recorded_opponent_
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlesetunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_enddrawpartystatussummary.o"
         "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlefaintingcry.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_opponent_recordedopponenthandlehidepartystatussummary.o"
         "${B5816_BATTLE_CONTROLLER_RECORDED_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

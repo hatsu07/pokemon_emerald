@@ -4281,45 +4281,7 @@ _08189484: .4byte EndDrawPartyStatusSummary
 	thumb_func_end RecordedOpponentHandleDrawPartyStatusSummary
 
     .section .text.battle_controller_recorded_opponent_after_enddrawpartystatussummary, "ax", %progbits
-	thumb_func_start RecordedOpponentHandleHidePartyStatusSummary
-RecordedOpponentHandleHidePartyStatusSummary:
-	push {lr}
-	ldr r0, _0818950C
-	ldr r1, [r0]
-	ldr r0, _08189510
-	ldrb r3, [r0]
-	ldr r1, [r1, #4]
-	lsls r0, r3, #1
-	adds r0, r0, r3
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _08189502
-	ldr r2, _08189514
-	ldr r0, _08189518
-	adds r0, r3, r0
-	ldrb r1, [r0]
-	lsls r0, r1, #2
-	adds r0, r0, r1
-	lsls r0, r0, #3
-	adds r0, r0, r2
-	ldr r1, _0818951C
-	str r1, [r0]
-_08189502:
-	bl RecordedOpponentBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818950C: .4byte gBattleSpritesDataPtr
-_08189510: .4byte gActiveBattler
-_08189514: .4byte gTasks
-_08189518: .4byte gBattlerStatusSummaryTaskId
-_0818951C: .4byte Task_HidePartyStatusSummary
-	thumb_func_end RecordedOpponentHandleHidePartyStatusSummary
-
+    .section .text.battle_controller_recorded_opponent_after_recordedopponenthandlehidepartystatussummary, "ax", %progbits
     .section .text.battle_controller_recorded_opponent_after_recordedopponenthandleendbounceeffect, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleSpriteInvisibility
 RecordedOpponentHandleSpriteInvisibility:

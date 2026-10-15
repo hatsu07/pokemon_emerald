@@ -77,6 +77,10 @@ add_agbcc_module(B5851_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERENDDRAWPA
     SOURCE battle_controller_recorded_player DEFINES B5851_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERENDDRAWPARTYSTATUSSUMMARY)
 add_agbcc_module(B5853_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEFAINTINGCRY battle_controller_recorded_player_recordedplayerhandlefaintingcry NO_APPEND
     SOURCE battle_controller_recorded_player DEFINES B5853_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEFAINTINGCRY)
+add_agbcc_module(B5858_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERSWITCHIN_WAITANDEND battle_controller_recorded_player_recordedplayerswitchin_waitandend NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5858_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERSWITCHIN_WAITANDEND)
+add_agbcc_module(B5858_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEHIDEPARTYSTATUSSUMMARY battle_controller_recorded_player_recordedplayerhandlehidepartystatussummary NO_APPEND
+    SOURCE battle_controller_recorded_player DEFINES B5858_BATTLE_CONTROLLER_RECORDED_PLAYER_RECORDEDPLAYERHANDLEHIDEPARTYSTATUSSUMMARY)
 set(B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_recorded_player_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -92,6 +96,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerintro_delayandend)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercompleteoninactivetextprinter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayercompleteoninactivetextprinter)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerswitchin_waitandend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerswitchin_waitandend)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercompleteonfinishedstatusanimation.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayercompleteonfinishedstatusanimation)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayercompleteonfinishedbattleanimation.o\"(.text)\n"
@@ -152,6 +158,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleintroslide)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerenddrawpartystatussummary.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerenddrawpartystatussummary)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlehidepartystatussummary.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandlehidepartystatussummary)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandleendbounceeffect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_recorded_player.o\"(.text.battle_controller_recorded_player_after_recordedplayerhandleendbounceeffect)\n"
     "    \"${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlelinkstandbymsg.o\"(.text)\n"
@@ -206,6 +214,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerintro_delayandend.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerenddrawpartystatussummary.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlefaintingcry.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerswitchin_waitandend.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlehidepartystatussummary.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_recorded_player.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_setcontrollertorecordedplayer.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlegetrawmondata.o"
@@ -246,5 +256,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerintro_delayandend.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerenddrawpartystatussummary.o"
         "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlefaintingcry.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerswitchin_waitandend.o"
+        "${C_BUILD_DIR}/battle_controller_recorded_player_recordedplayerhandlehidepartystatussummary.o"
         "${B5795_BATTLE_CONTROLLER_RECORDED_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)

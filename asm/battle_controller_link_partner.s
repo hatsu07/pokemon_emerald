@@ -739,48 +739,7 @@ _0814B60C: .4byte sRuntimeWork6
 _0814B610: .4byte LinkPartnerSwitchIn_WaitAndEnd
 	thumb_func_end LinkPartnerSwitchIn_ShowSubstitute
 
-	thumb_func_start LinkPartnerSwitchIn_WaitAndEnd
-LinkPartnerSwitchIn_WaitAndEnd:
-	push {lr}
-	ldr r0, _0814B654
-	ldr r1, [r0]
-	ldr r0, _0814B658
-	ldrb r3, [r0]
-	ldr r1, [r1, #4]
-	lsls r0, r3, #1
-	adds r0, r0, r3
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	movs r0, #0x40
-	ands r0, r1
-	cmp r0, #0
-	bne _0814B650
-	ldr r2, _0814B65C
-	ldr r0, _0814B660
-	adds r0, r3, r0
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r2, #0x1c
-	adds r0, r0, r2
-	ldr r1, [r0]
-	ldr r0, _0814B664
-	cmp r1, r0
-	bne _0814B650
-	bl LinkPartnerBufferExecCompleted
-_0814B650:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0814B654: .4byte gBattleSpritesDataPtr
-_0814B658: .4byte gActiveBattler
-_0814B65C: .4byte gSprites
-_0814B660: .4byte gBattlerSpriteIds
-_0814B664: .4byte gPriorityABattleAnimSpriteCallbackDummy
-	thumb_func_end LinkPartnerSwitchIn_WaitAndEnd
-
+    .section .text.battle_controller_link_partner_after_linkpartnerswitchin_waitandend, "ax", %progbits
 	thumb_func_start LinkPartnerSwitchIn_ShowHealthbox
 LinkPartnerSwitchIn_ShowHealthbox:
 	push {r4, r5, r6, r7, lr}
@@ -5425,45 +5384,7 @@ _0814DF58: .4byte LinkPartnerEndDrawPartyStatusSummary
 	thumb_func_end LinkPartnerHandleDrawPartyStatusSummary
 
     .section .text.battle_controller_link_partner_after_linkpartnerenddrawpartystatussummary, "ax", %progbits
-	thumb_func_start LinkPartnerHandleHidePartyStatusSummary
-LinkPartnerHandleHidePartyStatusSummary:
-	push {lr}
-	ldr r0, _0814DFE0
-	ldr r1, [r0]
-	ldr r0, _0814DFE4
-	ldrb r3, [r0]
-	ldr r1, [r1, #4]
-	lsls r0, r3, #1
-	adds r0, r0, r3
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _0814DFD6
-	ldr r2, _0814DFE8
-	ldr r0, _0814DFEC
-	adds r0, r3, r0
-	ldrb r1, [r0]
-	lsls r0, r1, #2
-	adds r0, r0, r1
-	lsls r0, r0, #3
-	adds r0, r0, r2
-	ldr r1, _0814DFF0
-	str r1, [r0]
-_0814DFD6:
-	bl LinkPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0814DFE0: .4byte gBattleSpritesDataPtr
-_0814DFE4: .4byte gActiveBattler
-_0814DFE8: .4byte gTasks
-_0814DFEC: .4byte gBattlerStatusSummaryTaskId
-_0814DFF0: .4byte Task_HidePartyStatusSummary
-	thumb_func_end LinkPartnerHandleHidePartyStatusSummary
-
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlehidepartystatussummary, "ax", %progbits
     .section .text.battle_controller_link_partner_after_linkpartnerhandleendbounceeffect, "ax", %progbits
 
 	thumb_func_start LinkPartnerHandleSpriteInvisibility

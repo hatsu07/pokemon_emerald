@@ -1343,48 +1343,7 @@ _081BB634: .4byte sRuntimeWork6
 _081BB638: .4byte SwitchIn_WaitAndEnd
 	thumb_func_end SwitchIn_ShowSubstitute
 
-	thumb_func_start SwitchIn_WaitAndEnd
-SwitchIn_WaitAndEnd:
-	push {lr}
-	ldr r0, _081BB67C
-	ldr r1, [r0]
-	ldr r0, _081BB680
-	ldrb r3, [r0]
-	ldr r1, [r1, #4]
-	lsls r0, r3, #1
-	adds r0, r0, r3
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	movs r0, #0x40
-	ands r0, r1
-	cmp r0, #0
-	bne _081BB678
-	ldr r2, _081BB684
-	ldr r0, _081BB688
-	adds r0, r3, r0
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r2, #0x1c
-	adds r0, r0, r2
-	ldr r1, [r0]
-	ldr r0, _081BB68C
-	cmp r1, r0
-	bne _081BB678
-	bl PlayerPartnerBufferExecCompleted
-_081BB678:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081BB67C: .4byte gBattleSpritesDataPtr
-_081BB680: .4byte gActiveBattler
-_081BB684: .4byte gSprites
-_081BB688: .4byte gBattlerSpriteIds
-_081BB68C: .4byte gPriorityABattleAnimSpriteCallbackDummy
-	thumb_func_end SwitchIn_WaitAndEnd
-
+    .section .text.battle_controller_player_partner_after_switchin_waitandend, "ax", %progbits
 	thumb_func_start SwitchIn_ShowHealthbox
 SwitchIn_ShowHealthbox:
 	push {r4, r5, r6, r7, lr}
@@ -6230,45 +6189,7 @@ _081BE130: .4byte PlayerPartnerEndDrawPartyStatusSummary
 	thumb_func_end PlayerPartnerHandleDrawPartyStatusSummary
 
     .section .text.battle_controller_player_partner_after_playerpartnerenddrawpartystatussummary, "ax", %progbits
-	thumb_func_start PlayerPartnerHandleHidePartyStatusSummary
-PlayerPartnerHandleHidePartyStatusSummary:
-	push {lr}
-	ldr r0, _081BE1B8
-	ldr r1, [r0]
-	ldr r0, _081BE1BC
-	ldrb r3, [r0]
-	ldr r1, [r1, #4]
-	lsls r0, r3, #1
-	adds r0, r0, r3
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _081BE1AE
-	ldr r2, _081BE1C0
-	ldr r0, _081BE1C4
-	adds r0, r3, r0
-	ldrb r1, [r0]
-	lsls r0, r1, #2
-	adds r0, r0, r1
-	lsls r0, r0, #3
-	adds r0, r0, r2
-	ldr r1, _081BE1C8
-	str r1, [r0]
-_081BE1AE:
-	bl PlayerPartnerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081BE1B8: .4byte gBattleSpritesDataPtr
-_081BE1BC: .4byte gActiveBattler
-_081BE1C0: .4byte gTasks
-_081BE1C4: .4byte gBattlerStatusSummaryTaskId
-_081BE1C8: .4byte Task_HidePartyStatusSummary
-	thumb_func_end PlayerPartnerHandleHidePartyStatusSummary
-
+    .section .text.battle_controller_player_partner_after_playerpartnerhandlehidepartystatussummary, "ax", %progbits
     .section .text.battle_controller_player_partner_after_playerpartnerhandleendbounceeffect, "ax", %progbits
 
 	thumb_func_start PlayerPartnerHandleSpriteInvisibility

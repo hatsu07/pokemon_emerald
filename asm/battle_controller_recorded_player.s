@@ -1133,48 +1133,7 @@ _0818A04C: .4byte sRuntimeWork6
 _0818A050: .4byte RecordedPlayerSwitchIn_WaitAndEnd
 	thumb_func_end RecordedPlayerSwitchIn_ShowSubstitute
 
-	thumb_func_start RecordedPlayerSwitchIn_WaitAndEnd
-RecordedPlayerSwitchIn_WaitAndEnd:
-	push {lr}
-	ldr r0, _0818A094
-	ldr r1, [r0]
-	ldr r0, _0818A098
-	ldrb r3, [r0]
-	ldr r1, [r1, #4]
-	lsls r0, r3, #1
-	adds r0, r0, r3
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	movs r0, #0x40
-	ands r0, r1
-	cmp r0, #0
-	bne _0818A090
-	ldr r2, _0818A09C
-	ldr r0, _0818A0A0
-	adds r0, r3, r0
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r2, #0x1c
-	adds r0, r0, r2
-	ldr r1, [r0]
-	ldr r0, _0818A0A4
-	cmp r1, r0
-	bne _0818A090
-	bl RecordedPlayerBufferExecCompleted
-_0818A090:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818A094: .4byte gBattleSpritesDataPtr
-_0818A098: .4byte gActiveBattler
-_0818A09C: .4byte gSprites
-_0818A0A0: .4byte gBattlerSpriteIds
-_0818A0A4: .4byte gPriorityABattleAnimSpriteCallbackDummy
-	thumb_func_end RecordedPlayerSwitchIn_WaitAndEnd
-
+    .section .text.battle_controller_recorded_player_after_recordedplayerswitchin_waitandend, "ax", %progbits
 	thumb_func_start RecordedPlayerSwitchIn_ShowHealthbox
 RecordedPlayerSwitchIn_ShowHealthbox:
 	push {r4, r5, r6, r7, lr}
@@ -6015,45 +5974,7 @@ _0818CB1C: .4byte RecordedPlayerEndDrawPartyStatusSummary
 	thumb_func_end RecordedPlayerHandleDrawPartyStatusSummary
 
     .section .text.battle_controller_recorded_player_after_recordedplayerenddrawpartystatussummary, "ax", %progbits
-	thumb_func_start RecordedPlayerHandleHidePartyStatusSummary
-RecordedPlayerHandleHidePartyStatusSummary:
-	push {lr}
-	ldr r0, _0818CBA4
-	ldr r1, [r0]
-	ldr r0, _0818CBA8
-	ldrb r3, [r0]
-	ldr r1, [r1, #4]
-	lsls r0, r3, #1
-	adds r0, r0, r3
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _0818CB9A
-	ldr r2, _0818CBAC
-	ldr r0, _0818CBB0
-	adds r0, r3, r0
-	ldrb r1, [r0]
-	lsls r0, r1, #2
-	adds r0, r0, r1
-	lsls r0, r0, #3
-	adds r0, r0, r2
-	ldr r1, _0818CBB4
-	str r1, [r0]
-_0818CB9A:
-	bl RecordedPlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818CBA4: .4byte gBattleSpritesDataPtr
-_0818CBA8: .4byte gActiveBattler
-_0818CBAC: .4byte gTasks
-_0818CBB0: .4byte gBattlerStatusSummaryTaskId
-_0818CBB4: .4byte Task_HidePartyStatusSummary
-	thumb_func_end RecordedPlayerHandleHidePartyStatusSummary
-
+    .section .text.battle_controller_recorded_player_after_recordedplayerhandlehidepartystatussummary, "ax", %progbits
     .section .text.battle_controller_recorded_player_after_recordedplayerhandleendbounceeffect, "ax", %progbits
 
 	thumb_func_start RecordedPlayerHandleSpriteInvisibility
