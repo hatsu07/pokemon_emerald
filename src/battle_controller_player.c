@@ -1,5 +1,5 @@
 /* Batch5760: matching C functions from original ASM owner battle_controller_player. */
-#if defined(B5791_BATTLE_CONTROLLER_PLAYER_SETCB2TORESHOWSCREENAFTERMENU2) || defined(B5809_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEDATATRANSFER) || defined(B5809_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECMD32) || defined(B5809_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECANTSWITCH) || defined(B5820_BATTLE_CONTROLLER_PLAYER_NULLSUB_21) || defined(B5820_BATTLE_CONTROLLER_PLAYER_PLAYERCMDEND) || defined(B5822_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECMD42) || defined(B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLETWORETURNVALUES) || defined(B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECHOSENMONRETURNVALUE) || defined(B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEONERETURNVALUE) || defined(B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEONERETURNVALUE_DUPLICATE) || defined(B5835_BATTLE_CONTROLLER_PLAYER_CB2_SETUPRESHOWBATTLESCREENAFTERMENU)
+#if defined(B5791_BATTLE_CONTROLLER_PLAYER_SETCB2TORESHOWSCREENAFTERMENU2) || defined(B5809_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEDATATRANSFER) || defined(B5809_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECMD32) || defined(B5809_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECANTSWITCH) || defined(B5820_BATTLE_CONTROLLER_PLAYER_NULLSUB_21) || defined(B5820_BATTLE_CONTROLLER_PLAYER_PLAYERCMDEND) || defined(B5822_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECMD42) || defined(B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLETWORETURNVALUES) || defined(B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECHOSENMONRETURNVALUE) || defined(B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEONERETURNVALUE) || defined(B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEONERETURNVALUE_DUPLICATE) || defined(B5835_BATTLE_CONTROLLER_PLAYER_CB2_SETUPRESHOWBATTLESCREENAFTERMENU) || defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECLEARUNUSEDCONTROLLERSTATEFLAG) || defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECLEARUNUSEDCONTROLLERSTATEVALUE) || defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLETOGGLEUNUSEDCONTROLLERSTATEFLAG) || defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONINACTIVETEXTPRINTER) || defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPALETTEFADE) || defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECMD23) || defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEENDBOUNCEEFFECT) || defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPRINTSELECTIONSTRING)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
 #if defined(B5791_BATTLE_CONTROLLER_PLAYER_SETCB2TORESHOWSCREENAFTERMENU2)
 extern void SetMainCallback2(void (*callback)(void));
@@ -54,6 +54,50 @@ void PlayerHandleOneReturnValue_Duplicate(void) { BtlController_EmitOneReturnVal
 extern void ReshowBattleScreenAfterMenu(void);
 extern void SetMainCallback2(void (*callback)(void));
 void CB2_SetUpReshowBattleScreenAfterMenu(void) { SetMainCallback2(ReshowBattleScreenAfterMenu); }
+
+#elif defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECLEARUNUSEDCONTROLLERSTATEFLAG)
+extern unsigned char gUnusedControllerStruct[];
+extern void PlayerBufferExecCompleted(void);
+void PlayerHandleClearUnusedControllerStateFlag(void) { gUnusedControllerStruct[0] &= 0x7f; PlayerBufferExecCompleted(); }
+
+#elif defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECLEARUNUSEDCONTROLLERSTATEVALUE)
+extern unsigned char gUnusedControllerStruct[];
+extern void PlayerBufferExecCompleted(void);
+void PlayerHandleClearUnusedControllerStateValue(void) { unsigned char value = gUnusedControllerStruct[0]; unsigned int mask = 0x80; __asm__ volatile ("" : "+r" (mask)); mask = -mask & value; gUnusedControllerStruct[0] = mask; PlayerBufferExecCompleted(); }
+
+#elif defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLETOGGLEUNUSEDCONTROLLERSTATEFLAG)
+extern unsigned char gUnusedControllerStruct[];
+extern void PlayerBufferExecCompleted(void);
+void PlayerHandleToggleUnusedControllerStateFlag(void) { struct B5837FlagBits { unsigned int low:7; unsigned int flag:1; }; ((struct B5837FlagBits *)gUnusedControllerStruct)->flag ^= 1; PlayerBufferExecCompleted(); }
+
+#elif defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONINACTIVETEXTPRINTER)
+extern unsigned short IsTextPrinterActive(unsigned char);
+extern void PlayerBufferExecCompleted(void);
+void PlayerCompleteOnInactiveTextPrinter(void) { if (!IsTextPrinterActive(0)) PlayerBufferExecCompleted(); }
+
+#elif defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPALETTEFADE)
+extern void BeginNormalPaletteFade(unsigned int, int, int, int, int);
+extern void PlayerBufferExecCompleted(void);
+void PlayerHandlePaletteFade(void) { BeginNormalPaletteFade(-1, 2, 0, 16, 0); PlayerBufferExecCompleted(); }
+
+#elif defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECMD23)
+extern void BattleStopLowHpSound(void);
+extern void BeginNormalPaletteFade(unsigned int, int, int, int, int);
+extern void PlayerBufferExecCompleted(void);
+void PlayerHandleCmd23(void) { BattleStopLowHpSound(); BeginNormalPaletteFade(-1, 2, 0, 16, 0); PlayerBufferExecCompleted(); }
+
+#elif defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEENDBOUNCEEFFECT)
+extern unsigned char gActiveBattler;
+extern void EndBounceEffect(unsigned char, unsigned char);
+extern void PlayerBufferExecCompleted(void);
+void PlayerHandleEndBounceEffect(void) { EndBounceEffect(gActiveBattler, 1); EndBounceEffect(gActiveBattler, 0); PlayerBufferExecCompleted(); }
+
+#elif defined(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPRINTSELECTIONSTRING)
+extern unsigned char gActiveBattler;
+extern unsigned char GetBattlerSide(unsigned char);
+extern void PlayerHandlePrintString(void);
+extern void PlayerBufferExecCompleted(void);
+void PlayerHandlePrintSelectionString(void) { if (GetBattlerSide(gActiveBattler) == 0) PlayerHandlePrintString(); else PlayerBufferExecCompleted(); }
 
 #endif
 #endif

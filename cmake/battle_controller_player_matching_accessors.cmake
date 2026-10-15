@@ -23,6 +23,22 @@ add_agbcc_module(B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEONERETURNVALUE_DUPLI
     SOURCE battle_controller_player DEFINES B5824_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEONERETURNVALUE_DUPLICATE)
 add_agbcc_module(B5835_BATTLE_CONTROLLER_PLAYER_CB2_SETUPRESHOWBATTLESCREENAFTERMENU battle_controller_player_cb2_setupreshowbattlescreenaftermenu NO_APPEND
     SOURCE battle_controller_player DEFINES B5835_BATTLE_CONTROLLER_PLAYER_CB2_SETUPRESHOWBATTLESCREENAFTERMENU)
+add_agbcc_module(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECLEARUNUSEDCONTROLLERSTATEFLAG battle_controller_player_playerhandleclearunusedcontrollerstateflag NO_APPEND
+    SOURCE battle_controller_player DEFINES B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECLEARUNUSEDCONTROLLERSTATEFLAG)
+add_agbcc_module(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECLEARUNUSEDCONTROLLERSTATEVALUE battle_controller_player_playerhandleclearunusedcontrollerstatevalue NO_APPEND
+    SOURCE battle_controller_player DEFINES B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECLEARUNUSEDCONTROLLERSTATEVALUE)
+add_agbcc_module(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLETOGGLEUNUSEDCONTROLLERSTATEFLAG battle_controller_player_playerhandletoggleunusedcontrollerstateflag NO_APPEND
+    SOURCE battle_controller_player DEFINES B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLETOGGLEUNUSEDCONTROLLERSTATEFLAG)
+add_agbcc_module(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONINACTIVETEXTPRINTER battle_controller_player_playercompleteoninactivetextprinter NO_APPEND
+    SOURCE battle_controller_player DEFINES B5838_BATTLE_CONTROLLER_PLAYER_PLAYERCOMPLETEONINACTIVETEXTPRINTER)
+add_agbcc_module(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPALETTEFADE battle_controller_player_playerhandlepalettefade NO_APPEND
+    SOURCE battle_controller_player DEFINES B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPALETTEFADE)
+add_agbcc_module(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECMD23 battle_controller_player_playerhandlecmd23 NO_APPEND
+    SOURCE battle_controller_player DEFINES B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLECMD23)
+add_agbcc_module(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEENDBOUNCEEFFECT battle_controller_player_playerhandleendbounceeffect NO_APPEND
+    SOURCE battle_controller_player DEFINES B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEENDBOUNCEEFFECT)
+add_agbcc_module(B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPRINTSELECTIONSTRING battle_controller_player_playerhandleprintselectionstring NO_APPEND
+    SOURCE battle_controller_player DEFINES B5838_BATTLE_CONTROLLER_PLAYER_PLAYERHANDLEPRINTSELECTIONSTRING)
 set(B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_player_matching_partial.ld")
 file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -32,10 +48,18 @@ file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_nullsub_21)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlecmd42.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlecmd42)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playercompleteoninactivetextprinter.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playercompleteoninactivetextprinter)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_setcb2toreshowscreenaftermenu2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_setcb2toreshowscreenaftermenu2)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_cb2_setupreshowbattlescreenaftermenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_cb2_setupreshowbattlescreenaftermenu)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlepalettefade.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlepalettefade)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playerhandleprintselectionstring.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleprintselectionstring)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlecmd23.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlecmd23)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandledatatransfer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandledatatransfer)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlecmd32.o\"(.text)\n"
@@ -48,8 +72,16 @@ file(WRITE "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleonereturnvalue)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandleonereturnvalue_duplicate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleonereturnvalue_duplicate)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playerhandleclearunusedcontrollerstatevalue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleclearunusedcontrollerstatevalue)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playerhandleclearunusedcontrollerstateflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleclearunusedcontrollerstateflag)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playerhandletoggleunusedcontrollerstateflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandletoggleunusedcontrollerstateflag)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playerhandlecantswitch.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandlecantswitch)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_player_playerhandleendbounceeffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playerhandleendbounceeffect)\n"
     "    \"${C_BUILD_DIR}/battle_controller_player_playercmdend.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_player.o\"(.text.battle_controller_player_after_playercmdend)\n"
     "  }\n"
@@ -71,6 +103,14 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playerhandleonereturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleonereturnvalue_duplicate.o"
         "${C_BUILD_DIR}/battle_controller_player_cb2_setupreshowbattlescreenaftermenu.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandleclearunusedcontrollerstateflag.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandleclearunusedcontrollerstatevalue.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandletoggleunusedcontrollerstateflag.o"
+        "${C_BUILD_DIR}/battle_controller_player_playercompleteoninactivetextprinter.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandlepalettefade.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandlecmd23.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandleprintselectionstring.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_player.o"
         "${C_BUILD_DIR}/battle_controller_player_setcb2toreshowscreenaftermenu2.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandledatatransfer.o"
@@ -84,5 +124,13 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_player_playerhandleonereturnvalue.o"
         "${C_BUILD_DIR}/battle_controller_player_playerhandleonereturnvalue_duplicate.o"
         "${C_BUILD_DIR}/battle_controller_player_cb2_setupreshowbattlescreenaftermenu.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandleclearunusedcontrollerstateflag.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandleclearunusedcontrollerstatevalue.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandletoggleunusedcontrollerstateflag.o"
+        "${C_BUILD_DIR}/battle_controller_player_playercompleteoninactivetextprinter.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandlepalettefade.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandlecmd23.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandleendbounceeffect.o"
+        "${C_BUILD_DIR}/battle_controller_player_playerhandleprintselectionstring.o"
         "${B5791_BATTLE_CONTROLLER_PLAYER_PARTIAL_SCRIPT}"
     VERBATIM)

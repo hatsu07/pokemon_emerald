@@ -4309,21 +4309,7 @@ _080593BC: .4byte gSprites
 _080593C0: .4byte sRuntimeWork7
 	thumb_func_end PlayerFreeMonSpriteAfterSwitchOutAnim
 
-	thumb_func_start PlayerCompleteOnInactiveTextPrinter
-PlayerCompleteOnInactiveTextPrinter:
-	push {lr}
-	movs r0, #0
-	bl IsTextPrinterActive
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _080593D6
-	bl PlayerBufferExecCompleted
-_080593D6:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerCompleteOnInactiveTextPrinter
-
+    .section .text.battle_controller_player_after_playercompleteoninactivetextprinter, "ax", %progbits
 	thumb_func_start OpenPartyMenuToChooseMon
 OpenPartyMenuToChooseMon:
 	push {r4, lr}
@@ -8632,24 +8618,7 @@ _0805B7B8: .4byte sRuntimeWork6
 _0805B7BC: .4byte PlayerFreeMonSpriteAfterFaintAnim
 	thumb_func_end PlayerHandleFaintAnimation
 
-	thumb_func_start PlayerHandlePaletteFade
-PlayerHandlePaletteFade:
-	push {lr}
-	sub sp, #4
-	movs r0, #1
-	rsbs r0, r0, #0
-	movs r1, #0
-	str r1, [sp]
-	movs r1, #2
-	movs r2, #0
-	movs r3, #0x10
-	bl BeginNormalPaletteFade
-	bl PlayerBufferExecCompleted
-	add sp, #4
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerHandlePaletteFade
-
+    .section .text.battle_controller_player_after_playerhandlepalettefade, "ax", %progbits
 	thumb_func_start PlayerHandleSuccessBallThrowAnim
 PlayerHandleSuccessBallThrowAnim:
 	push {r4, r5, lr}
@@ -9156,26 +9125,7 @@ _0805BBF4: .4byte sRuntimeWork6
 _0805BBF8: .4byte PlayerCompleteOnInactiveTextPrinter
 	thumb_func_end PlayerHandlePrintString
 
-	thumb_func_start PlayerHandlePrintSelectionString
-PlayerHandlePrintSelectionString:
-	push {lr}
-	ldr r0, _0805BC14
-	ldrb r0, [r0]
-	bl GetBattlerSide
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0805BC18
-	bl PlayerHandlePrintString
-	b _0805BC1C
-	.align 2, 0
-_0805BC14: .4byte gActiveBattler
-_0805BC18:
-	bl PlayerBufferExecCompleted
-_0805BC1C:
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerHandlePrintSelectionString
-
+    .section .text.battle_controller_player_after_playerhandleprintselectionstring, "ax", %progbits
 	thumb_func_start PlayerHandleChooseActionAfterDma3
 PlayerHandleChooseActionAfterDma3:
 	push {lr}
@@ -9647,25 +9597,7 @@ _0805C000: .4byte OpenPartyMenuToChooseMon
 _0805C004: .4byte gBattlerInMenuId
 	thumb_func_end PlayerHandleChoosePokemon
 
-	thumb_func_start PlayerHandleCmd23
-PlayerHandleCmd23:
-	push {lr}
-	sub sp, #4
-	bl BattleStopLowHpSound
-	movs r0, #1
-	rsbs r0, r0, #0
-	movs r1, #0
-	str r1, [sp]
-	movs r1, #2
-	movs r2, #0
-	movs r3, #0x10
-	bl BeginNormalPaletteFade
-	bl PlayerBufferExecCompleted
-	add sp, #4
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerHandleCmd23
-
+    .section .text.battle_controller_player_after_playerhandlecmd23, "ax", %progbits
 	thumb_func_start PlayerHandleHealthBarUpdate
 PlayerHandleHealthBarUpdate:
 	push {r4, r5, r6, r7, lr}
@@ -10145,22 +10077,7 @@ _0805C418: .4byte gActiveBattler
     .section .text.battle_controller_player_after_playerhandlechosenmonreturnvalue, "ax", %progbits
     .section .text.battle_controller_player_after_playerhandleonereturnvalue, "ax", %progbits
     .section .text.battle_controller_player_after_playerhandleonereturnvalue_duplicate, "ax", %progbits
-	thumb_func_start PlayerHandleClearUnusedControllerStateValue
-PlayerHandleClearUnusedControllerStateValue:
-	push {lr}
-	ldr r2, _0805C490
-	ldrb r1, [r2]
-	movs r0, #0x80
-	rsbs r0, r0, #0
-	ands r0, r1
-	strb r0, [r2]
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805C490: .4byte gUnusedControllerStruct
-	thumb_func_end PlayerHandleClearUnusedControllerStateValue
-
+    .section .text.battle_controller_player_after_playerhandleclearunusedcontrollerstatevalue, "ax", %progbits
 	thumb_func_start PlayerHandleSetUnusedControllerStateValue
 PlayerHandleSetUnusedControllerStateValue:
 	push {lr}
@@ -10189,43 +10106,8 @@ _0805C4C4: .4byte gBattleBufferA
 _0805C4C8: .4byte gActiveBattler
 	thumb_func_end PlayerHandleSetUnusedControllerStateValue
 
-	thumb_func_start PlayerHandleClearUnusedControllerStateFlag
-PlayerHandleClearUnusedControllerStateFlag:
-	push {lr}
-	ldr r2, _0805C4E0
-	ldrb r1, [r2]
-	movs r0, #0x7f
-	ands r0, r1
-	strb r0, [r2]
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805C4E0: .4byte gUnusedControllerStruct
-	thumb_func_end PlayerHandleClearUnusedControllerStateFlag
-
-	thumb_func_start PlayerHandleToggleUnusedControllerStateFlag
-PlayerHandleToggleUnusedControllerStateFlag:
-	push {lr}
-	ldr r3, _0805C508
-	ldr r1, [r3]
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x1f
-	movs r0, #1
-	eors r1, r0
-	lsls r1, r1, #7
-	ldrb r2, [r3]
-	movs r0, #0x7f
-	ands r0, r2
-	orrs r0, r1
-	strb r0, [r3]
-	bl PlayerBufferExecCompleted
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805C508: .4byte gUnusedControllerStruct
-	thumb_func_end PlayerHandleToggleUnusedControllerStateFlag
-
+    .section .text.battle_controller_player_after_playerhandleclearunusedcontrollerstateflag, "ax", %progbits
+    .section .text.battle_controller_player_after_playerhandletoggleunusedcontrollerstateflag, "ax", %progbits
 	thumb_func_start PlayerHandleHitAnimation
 PlayerHandleHitAnimation:
 	push {r4, lr}
@@ -10940,24 +10822,7 @@ _0805CAE4: .4byte gBattlerStatusSummaryTaskId
 _0805CAE8: .4byte Task_HidePartyStatusSummary
 	thumb_func_end PlayerHandleHidePartyStatusSummary
 
-	thumb_func_start PlayerHandleEndBounceEffect
-PlayerHandleEndBounceEffect:
-	push {r4, lr}
-	ldr r4, _0805CB0C
-	ldrb r0, [r4]
-	movs r1, #1
-	bl EndBounceEffect
-	ldrb r0, [r4]
-	movs r1, #0
-	bl EndBounceEffect
-	bl PlayerBufferExecCompleted
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805CB0C: .4byte gActiveBattler
-	thumb_func_end PlayerHandleEndBounceEffect
-
+    .section .text.battle_controller_player_after_playerhandleendbounceeffect, "ax", %progbits
 	thumb_func_start PlayerHandleSpriteInvisibility
 PlayerHandleSpriteInvisibility:
 	push {r4, lr}
