@@ -2619,15 +2619,7 @@ _0808B630: .4byte gPlayerAvatar
 
 	.section .text.field_player_avatar_after_getplayeravatarobjectid, "ax", %progbits
 
-	thumb_func_start CancelPlayerForcedMovement
-CancelPlayerForcedMovement:
-	push {lr}
-	bl ForcedMovement_None
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CancelPlayerForcedMovement
-
+    .section .text.field_player_avatar_after_cancelplayerforcedmovement, "ax", %progbits
 	thumb_func_start StopPlayerAvatar
 StopPlayerAvatar:
 	push {r4, lr}

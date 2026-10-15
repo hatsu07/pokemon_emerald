@@ -5,11 +5,15 @@ add_agbcc_module(B5876_MAUVILLE_OLD_MAN_RESETTRADERFLAG mauville_old_man_resettr
     SOURCE mauville_old_man DEFINES B5876_MAUVILLE_OLD_MAN_RESETTRADERFLAG)
 add_agbcc_module(B5876_MAUVILLE_OLD_MAN_SETUPSTORYTELLER mauville_old_man_setupstoryteller NO_APPEND
     SOURCE mauville_old_man DEFINES B5876_MAUVILLE_OLD_MAN_SETUPSTORYTELLER)
+add_agbcc_module(B5880_MAUVILLE_OLD_MAN_RESETSTORYTELLERFLAG mauville_old_man_resetstorytellerflag NO_APPEND
+    SOURCE mauville_old_man DEFINES B5880_MAUVILLE_OLD_MAN_RESETSTORYTELLERFLAG)
 set(B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/mauville_old_man_matching_partial.ld")
 file(WRITE "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/mauville_old_man_resetstorytellerflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.mauville_old_man_after_resetstorytellerflag)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_resettraderflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.mauville_old_man_after_resettraderflag)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_getcurrentmauvilleoldman.o\"(.text)\n"
@@ -26,9 +30,11 @@ add_custom_command(
         "${C_BUILD_DIR}/mauville_old_man_getcurrentmauvilleoldman.o"
         "${C_BUILD_DIR}/mauville_old_man_resettraderflag.o"
         "${C_BUILD_DIR}/mauville_old_man_setupstoryteller.o"
+        "${C_BUILD_DIR}/mauville_old_man_resetstorytellerflag.o"
     DEPENDS "${ASM_BUILD_DIR}/mauville_old_man.o"
         "${C_BUILD_DIR}/mauville_old_man_getcurrentmauvilleoldman.o"
         "${C_BUILD_DIR}/mauville_old_man_resettraderflag.o"
         "${C_BUILD_DIR}/mauville_old_man_setupstoryteller.o"
+        "${C_BUILD_DIR}/mauville_old_man_resetstorytellerflag.o"
         "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     VERBATIM)

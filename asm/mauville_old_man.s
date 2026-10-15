@@ -67,15 +67,7 @@ _08120634: .4byte 0x00002E28
 _08120638: .4byte gGameLanguage
 	thumb_func_end SetupHipster
 
-	thumb_func_start ResetStorytellerFlag
-ResetStorytellerFlag:
-	push {lr}
-	bl StorytellerSetup
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ResetStorytellerFlag
-
+    .section .text.mauville_old_man_after_resetstorytellerflag, "ax", %progbits
 	thumb_func_start SetupGiddy
 SetupGiddy:
 	ldr r0, _08120664

@@ -22,6 +22,8 @@ add_agbcc_module(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE field_player_avatar_ispl
     SOURCE field_player_avatar DEFINES AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE)
 add_agbcc_module(AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION field_player_avatar_getplayerspinentrancefacingdirection NO_APPEND
     SOURCE field_player_avatar DEFINES AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION)
+add_agbcc_module(B5880_FIELD_PLAYER_AVATAR_CANCELPLAYERFORCEDMOVEMENT field_player_avatar_cancelplayerforcedmovement NO_APPEND
+    SOURCE field_player_avatar DEFINES B5880_FIELD_PLAYER_AVATAR_CANCELPLAYERFORCEDMOVEMENT)
 set(AVATAR_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_player_avatar_matching_partial.ld")
 file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -31,6 +33,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_getplayeravatarflags)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_getplayeravatarobjectid)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_cancelplayerforcedmovement.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_cancelplayerforcedmovement)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbystateidandgender.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_getplayeravatargraphicsidbystateidandgender)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getrivalavatargraphicsidbystateidandgender.o\"(.text)\n"
@@ -67,6 +71,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_getplayerspinentrancefacingdirection.o"
         "${C_BUILD_DIR}/field_player_avatar_isplayerspinentrancetaskactive.o"
         "${C_BUILD_DIR}/field_player_avatar_isplayerspinexittaskactive.o"
+        "${C_BUILD_DIR}/field_player_avatar_cancelplayerforcedmovement.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -79,5 +84,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_getplayerspinentrancefacingdirection.o"
         "${C_BUILD_DIR}/field_player_avatar_isplayerspinentrancetaskactive.o"
         "${C_BUILD_DIR}/field_player_avatar_isplayerspinexittaskactive.o"
+        "${C_BUILD_DIR}/field_player_avatar_cancelplayerforcedmovement.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
