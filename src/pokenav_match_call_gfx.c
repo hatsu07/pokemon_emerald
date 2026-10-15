@@ -1213,8 +1213,7 @@ extern const u8 gText_TrainerCloseBy[];
 
 extern void MatchCall_LoadWindowTilesAndPalette(
     u16 windowId, u16 tileStart, u8 paletteNum);
-extern void MatchCall_DrawTextBoxBorder(
-    u16 windowId, u16 tileStart, u8 paletteNum);
+#include "match_call.h"
 extern void LoadUserWindowBorderGfx(
     u8 windowId, u16 tileStart, u8 paletteNum);
 extern void DrawTextBorderOuter(

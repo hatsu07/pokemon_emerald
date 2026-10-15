@@ -1,5 +1,5 @@
 /* Batch5760: matching C functions from original ASM owner match_call. */
-#if defined(B5771_MATCH_CALL_ISMATCHCALLTASKACTIVE) || defined(B5783_MATCH_CALL_GETREMATCHTRAINERLOCATION) || defined(B5785_MATCH_CALL_GETTRAINERMATCHCALLID)
+#if defined(B5771_MATCH_CALL_ISMATCHCALLTASKACTIVE) || defined(B5783_MATCH_CALL_GETREMATCHTRAINERLOCATION) || defined(B5785_MATCH_CALL_GETTRAINERMATCHCALLID) || defined(B5897_MATCH_CALL_DRAW_TEXTBOX_BORDER)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
 #if defined(B5771_MATCH_CALL_ISMATCHCALLTASKACTIVE)
 extern void ExecuteMatchCall(void);
@@ -16,6 +16,18 @@ __asm__("\n\t.text\n\t.align 2, 0\n\t.size GetRematchTrainerLocation, 28\n");
 extern u8 gMatchCallTrainers[];
 u32 GetTrainerMatchCallId(u32 id) { u32 n=0; const u8 *p=gMatchCallTrainers; for (;;) { if (*(const u16 *)p == id) return n; p += 20; ++n; } }
 __asm__("\n\t.text\n\t.align 2, 0\n\t.size GetTrainerMatchCallId, 32\n");
+
+#elif defined(B5897_MATCH_CALL_DRAW_TEXTBOX_BORDER)
+/* The original Thumb wrapper forwards r0/r1/r2 without narrowing.
+ * The known caller supplies a u16 window ID, u16 tile index and u8 palette.
+ * Use full register-width parameters here to preserve the original ABI. */
+#include "match_call.h"
+extern void DrawMatchCallTextBoxBorder(unsigned int, unsigned int, unsigned int);
+void MatchCall_DrawTextBoxBorder(unsigned int windowId, unsigned int tileStart, unsigned int paletteNum)
+{
+    DrawMatchCallTextBoxBorder(windowId, tileStart, paletteNum);
+}
+__asm__("\n\t.text\n\t.align 2, 0\n\t.size MatchCall_DrawTextBoxBorder, 12\n");
 
 #endif
 #endif

@@ -2589,12 +2589,3 @@ MatchCall_LoadWindowTilesAndPalette:
 _08196DB0: .4byte sMatchCallWindow_Gfx
 _08196DB4: .4byte sMatchCallWindow_Pal
 	thumb_func_end MatchCall_LoadWindowTilesAndPalette
-
-	thumb_func_start MatchCall_DrawTextBoxBorder
-MatchCall_DrawTextBoxBorder:
-	push {lr}
-	bl DrawMatchCallTextBoxBorder
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end MatchCall_DrawTextBoxBorder

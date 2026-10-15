@@ -5,6 +5,8 @@ add_agbcc_module(B5783_MATCH_CALL_GETREMATCHTRAINERLOCATION match_call_getrematc
     SOURCE match_call DEFINES B5783_MATCH_CALL_GETREMATCHTRAINERLOCATION)
 add_agbcc_module(B5785_MATCH_CALL_GETTRAINERMATCHCALLID match_call_gettrainermatchcallid NO_APPEND
     SOURCE match_call DEFINES B5785_MATCH_CALL_GETTRAINERMATCHCALLID)
+add_agbcc_module(B5897_MATCH_CALL_DRAW_TEXTBOX_BORDER match_call_drawtextboxborder NO_APPEND
+    SOURCE match_call DEFINES B5897_MATCH_CALL_DRAW_TEXTBOX_BORDER)
 set(B5771_MATCH_CALL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/match_call_matching_partial.ld")
 file(WRITE "${B5771_MATCH_CALL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -16,6 +18,7 @@ file(WRITE "${B5771_MATCH_CALL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/match_call.o\"(.text.match_call_after_getrematchtrainerlocation)\n"
     "    \"${C_BUILD_DIR}/match_call_gettrainermatchcallid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/match_call.o\"(.text.match_call_after_gettrainermatchcallid)\n"
+    "    \"${C_BUILD_DIR}/match_call_drawtextboxborder.o\"(.text)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -26,9 +29,11 @@ add_custom_command(
         "${C_BUILD_DIR}/match_call_ismatchcalltaskactive.o"
         "${C_BUILD_DIR}/match_call_getrematchtrainerlocation.o"
         "${C_BUILD_DIR}/match_call_gettrainermatchcallid.o"
+        "${C_BUILD_DIR}/match_call_drawtextboxborder.o"
     DEPENDS "${ASM_BUILD_DIR}/match_call.o"
         "${C_BUILD_DIR}/match_call_ismatchcalltaskactive.o"
         "${C_BUILD_DIR}/match_call_getrematchtrainerlocation.o"
         "${C_BUILD_DIR}/match_call_gettrainermatchcallid.o"
+        "${C_BUILD_DIR}/match_call_drawtextboxborder.o"
         "${B5771_MATCH_CALL_PARTIAL_SCRIPT}"
     VERBATIM)
