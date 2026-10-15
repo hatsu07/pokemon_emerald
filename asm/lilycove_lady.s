@@ -686,15 +686,7 @@ SetFavorLadyState_Complete:
 _0818DBFC: .4byte sFavorLadyPtr
 	thumb_func_end SetFavorLadyState_Complete
 
-	thumb_func_start FieldCallback_FavorLadyEnableScriptContexts
-FieldCallback_FavorLadyEnableScriptContexts:
-	push {lr}
-	bl EnableBothScriptContexts
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end FieldCallback_FavorLadyEnableScriptContexts
-
+    .section .text.lilycove_lady_after_fieldcallback_favorladyenablescriptcontexts, "ax", %progbits
 	thumb_func_start QuizLadyPickQuestion
 QuizLadyPickQuestion:
 	push {r4, r5, r6, r7, lr}
@@ -1460,15 +1452,7 @@ _0818E1B8: .4byte 0x00003B58
 _0818E1BC: .4byte gStringVar3
 	thumb_func_end BufferQuizCorrectAnswer
 
-	thumb_func_start FieldCallback_QuizLadyEnableScriptContexts
-FieldCallback_QuizLadyEnableScriptContexts:
-	push {lr}
-	bl EnableBothScriptContexts
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end FieldCallback_QuizLadyEnableScriptContexts
-
+    .section .text.lilycove_lady_after_fieldcallback_quizladyenablescriptcontexts, "ax", %progbits
 	thumb_func_start QuizLadyClearQuestionForRecordMix
 QuizLadyClearQuestionForRecordMix:
 	push {r4, r5, r6, r7, lr}

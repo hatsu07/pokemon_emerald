@@ -80,15 +80,7 @@ _0819F920: .4byte sApprenticeChallengeTexts
 _0819F924: .4byte gStringVar4
 	thumb_func_end CopyFriendsApprenticeChallengeText
 
-	thumb_func_start Apprentice_EnableBothScriptContexts
-Apprentice_EnableBothScriptContexts:
-	push {lr}
-	bl EnableBothScriptContexts
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Apprentice_EnableBothScriptContexts
-
+    .section .text.apprentice_after_apprentice_enablebothscriptcontexts, "ax", %progbits
 	thumb_func_start ResetApprenticeStruct
 ResetApprenticeStruct:
 	push {r4, r5, lr}
