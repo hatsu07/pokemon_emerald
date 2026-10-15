@@ -53,6 +53,8 @@ add_agbcc_module(B5921_OVERWORLD_INITLINKPLAYERQUEUESCRIPT overworld_initlinkpla
     SOURCE overworld DEFINES B5921_OVERWORLD_INITLINKPLAYERQUEUESCRIPT)
 add_agbcc_module(B5922_OVERWORLD_FADEOUTMAPMUSIC overworld_fadeoutmapmusic NO_APPEND
     SOURCE overworld DEFINES B5922_OVERWORLD_FADEOUTMAPMUSIC)
+add_agbcc_module(B5923_OVERWORLD_INITLINKROOMSTARTMENUSCRIPT overworld_initlinkroomstartmenuscript NO_APPEND
+    SOURCE overworld DEFINES B5923_OVERWORLD_INITLINKROOMSTARTMENUSCRIPT)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -110,6 +112,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_trygettileeventscript)\n"
     "    \"${C_BUILD_DIR}/overworld_initlinkplayerqueuescript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_initlinkplayerqueuescript)\n"
+    "    \"${C_BUILD_DIR}/overworld_initlinkroomstartmenuscript.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_initlinkroomstartmenuscript)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -143,6 +147,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_resetsafarizoneflag.o"
         "${C_BUILD_DIR}/overworld_initlinkplayerqueuescript.o"
         "${C_BUILD_DIR}/overworld_fadeoutmapmusic.o"
+        "${C_BUILD_DIR}/overworld_initlinkroomstartmenuscript.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -171,4 +176,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_resetsafarizoneflag.o"
         "${C_BUILD_DIR}/overworld_initlinkplayerqueuescript.o"
         "${C_BUILD_DIR}/overworld_fadeoutmapmusic.o"
+        "${C_BUILD_DIR}/overworld_initlinkroomstartmenuscript.o"
     VERBATIM)

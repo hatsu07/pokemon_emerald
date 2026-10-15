@@ -5878,16 +5878,7 @@ _08086E6E:
 
 	.section .text.overworld_after_initlinkplayerqueuescript, "ax", %progbits
 
-	thumb_func_start InitLinkRoomStartMenuScript
-InitLinkRoomStartMenuScript:
-	push {lr}
-	movs r0, #6
-	bl PlaySE
-	bl ShowStartMenu
-	bl ScriptContext2_Enable
-	pop {r0}
-	bx r0
-	thumb_func_end InitLinkRoomStartMenuScript
+	.section .text.overworld_after_initlinkroomstartmenuscript, "ax", %progbits
 
 	thumb_func_start InitMenuBasedScript
 InitMenuBasedScript:
