@@ -4223,17 +4223,7 @@ _080861BC: .4byte 0x810001FF
 _080861C0: .4byte 0x81000800
 	thumb_func_end ResetScreenForMapLoad
 
-	thumb_func_start InitViewGraphics
-InitViewGraphics:
-	push {lr}
-	bl InitCurrentFlashLevelScanlineEffect
-	bl InitOverworldGraphicsRegisters
-	bl InitTextBoxGfxAndPrinters
-	bl mapdata_load_assets_to_gpu_and_full_redraw
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end InitViewGraphics
+	.section .text.overworld_after_sub080861c4, "ax", %progbits
 
 	thumb_func_start InitOverworldGraphicsRegisters
 InitOverworldGraphicsRegisters:
