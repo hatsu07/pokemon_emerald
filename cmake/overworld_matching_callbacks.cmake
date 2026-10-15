@@ -73,6 +73,8 @@ add_agbcc_module(B5932_OVERWORLD_SUB0808612C overworld_sub0808612c NO_APPEND
     SOURCE overworld DEFINES B5932_OVERWORLD_SUB0808612C)
 add_agbcc_module(B5933_OVERWORLD_SUB080861C4 overworld_sub080861c4 NO_APPEND
     SOURCE overworld DEFINES B5933_OVERWORLD_SUB080861C4)
+add_agbcc_module(B5934_OVERWORLD_SUB080863CC overworld_sub080863cc NO_APPEND
+    SOURCE overworld DEFINES B5934_OVERWORLD_SUB080863CC)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -124,6 +126,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub0808612c)\n"
     "    \"${C_BUILD_DIR}/overworld_sub080861c4.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub080861c4)\n"
+    "    \"${C_BUILD_DIR}/overworld_sub080863cc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub080863cc)\n"
     "    \"${C_BUILD_DIR}/overworld_setkeyinterceptcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setkeyinterceptcallback)\n"
     "    \"${C_BUILD_DIR}/overworld_isanyplayerexitingcableclub.o\"(.text)\n"
@@ -193,6 +197,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_warpintomap.o"
         "${C_BUILD_DIR}/overworld_sub0808612c.o"
         "${C_BUILD_DIR}/overworld_sub080861c4.o"
+        "${C_BUILD_DIR}/overworld_sub080863cc.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -231,4 +236,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_warpintomap.o"
         "${C_BUILD_DIR}/overworld_sub0808612c.o"
         "${C_BUILD_DIR}/overworld_sub080861c4.o"
+        "${C_BUILD_DIR}/overworld_sub080863cc.o"
     VERBATIM)

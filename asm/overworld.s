@@ -4428,18 +4428,7 @@ _080863C4: .4byte gTotalCameraPixelOffsetY
 _080863C8: .4byte gSaveBlock2Ptr
 	thumb_func_end mli4_mapscripts_and_other
 
-	thumb_func_start InitObjectEventsReturnToField
-InitObjectEventsReturnToField:
-	push {lr}
-	movs r0, #0
-	movs r1, #0
-	bl SpawnObjectEventsOnReturnToField
-	bl RotatingGate_InitPuzzleAndGraphics
-	bl RunOnReturnToFieldMapScript
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end InitObjectEventsReturnToField
+	.section .text.overworld_after_sub080863cc, "ax", %progbits
 
 	thumb_func_start SetCameraToTrackPlayer
 SetCameraToTrackPlayer:
