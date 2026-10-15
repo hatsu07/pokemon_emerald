@@ -96,44 +96,7 @@ _081BAB94: .4byte gActiveBattler
 _081BAB98: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end FreeTrainerSpriteAfterSlide
 
-	thumb_func_start Intro_DelayAndEnd
-Intro_DelayAndEnd:
-	push {r4, lr}
-	ldr r4, _081BABDC
-	ldr r1, [r4]
-	ldr r3, _081BABE0
-	ldrb r0, [r3]
-	ldr r2, [r1, #4]
-	lsls r1, r0, #1
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldrb r0, [r1, #9]
-	subs r0, #1
-	strb r0, [r1, #9]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xff
-	bne _081BABD4
-	ldr r0, [r4]
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	movs r1, #0
-	strb r1, [r0, #9]
-	bl PlayerPartnerBufferExecCompleted
-_081BABD4:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081BABDC: .4byte gBattleSpritesDataPtr
-_081BABE0: .4byte gActiveBattler
-	thumb_func_end Intro_DelayAndEnd
-
+    .section .text.battle_controller_player_partner_after_intro_delayandend, "ax", %progbits
 	thumb_func_start Intro_WaitForHealthbox
 Intro_WaitForHealthbox:
 	push {r4, r5, r6, lr}
@@ -6295,44 +6258,7 @@ _081BE12C: .4byte sRuntimeWork6
 _081BE130: .4byte PlayerPartnerEndDrawPartyStatusSummary
 	thumb_func_end PlayerPartnerHandleDrawPartyStatusSummary
 
-	thumb_func_start PlayerPartnerEndDrawPartyStatusSummary
-PlayerPartnerEndDrawPartyStatusSummary:
-	push {r4, lr}
-	ldr r4, _081BE174
-	ldr r0, [r4]
-	ldr r3, _081BE178
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0, #5]
-	adds r2, r1, #1
-	strb r2, [r0, #5]
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	cmp r1, #0x5c
-	bls _081BE16C
-	ldr r0, [r4]
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	movs r1, #0
-	strb r1, [r0, #5]
-	bl PlayerPartnerBufferExecCompleted
-_081BE16C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081BE174: .4byte gBattleSpritesDataPtr
-_081BE178: .4byte gActiveBattler
-	thumb_func_end PlayerPartnerEndDrawPartyStatusSummary
-
+    .section .text.battle_controller_player_partner_after_playerpartnerenddrawpartystatussummary, "ax", %progbits
 	thumb_func_start PlayerPartnerHandleHidePartyStatusSummary
 PlayerPartnerHandleHidePartyStatusSummary:
 	push {lr}

@@ -98,44 +98,7 @@ _0805EEBC: .4byte gActiveBattler
 _0805EEC0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end OpponentFreeTrainerSpriteAfterSlide
 
-	thumb_func_start OpponentIntro_DelayAndEnd
-OpponentIntro_DelayAndEnd:
-	push {r4, lr}
-	ldr r4, _0805EF04
-	ldr r1, [r4]
-	ldr r3, _0805EF08
-	ldrb r0, [r3]
-	ldr r2, [r1, #4]
-	lsls r1, r0, #1
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldrb r0, [r1, #9]
-	subs r0, #1
-	strb r0, [r1, #9]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xff
-	bne _0805EEFC
-	ldr r0, [r4]
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	movs r1, #0
-	strb r1, [r0, #9]
-	bl OpponentBufferExecCompleted
-_0805EEFC:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805EF04: .4byte gBattleSpritesDataPtr
-_0805EF08: .4byte gActiveBattler
-	thumb_func_end OpponentIntro_DelayAndEnd
-
+    .section .text.battle_controller_opponent_after_opponentintro_delayandend, "ax", %progbits
 	thumb_func_start OpponentIntro_WaitForShinyAnimAndHealthbox
 OpponentIntro_WaitForShinyAnimAndHealthbox:
 	push {r4, r5, r6, r7, lr}
@@ -1536,58 +1499,8 @@ _0805FA9C: .4byte sRuntimeWork6
 _0805FAA0: .4byte OpponentSwitchIn_ShowHealthbox
 	thumb_func_end OpponentSwitchIn_TryShinyAnim
 
-	thumb_func_start OpponentHandleCmd37
-OpponentHandleCmd37:
-	push {lr}
-	ldr r0, _0805FACC
-	ldr r2, [r0]
-	ldr r0, _0805FAD0
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x10
-	ands r0, r1
-	cmp r0, #0
-	bne _0805FAC6
-	bl OpponentBufferExecCompleted
-_0805FAC6:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805FACC: .4byte gBattleSpritesDataPtr
-_0805FAD0: .4byte gActiveBattler
-	thumb_func_end OpponentHandleCmd37
-
-	thumb_func_start OpponentHandleCmd39
-OpponentHandleCmd39:
-	push {lr}
-	ldr r0, _0805FAFC
-	ldr r2, [r0]
-	ldr r0, _0805FB00
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	bne _0805FAF6
-	bl OpponentBufferExecCompleted
-_0805FAF6:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0805FAFC: .4byte gBattleSpritesDataPtr
-_0805FB00: .4byte gActiveBattler
-	thumb_func_end OpponentHandleCmd39
-
+    .section .text.battle_controller_opponent_after_opponenthandlecmd37, "ax", %progbits
+    .section .text.battle_controller_opponent_after_opponenthandlecmd39, "ax", %progbits
 	thumb_func_start OpponentBufferExecCompleted
 OpponentBufferExecCompleted:
 	push {r4, lr}
@@ -6597,44 +6510,7 @@ _08062608: .4byte sRuntimeWork6
 _0806260C: .4byte OpponentEndDrawPartyStatusSummary
 	thumb_func_end OpponentHandleDrawPartyStatusSummary
 
-	thumb_func_start OpponentEndDrawPartyStatusSummary
-OpponentEndDrawPartyStatusSummary:
-	push {r4, lr}
-	ldr r4, _08062650
-	ldr r0, [r4]
-	ldr r3, _08062654
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0, #5]
-	adds r2, r1, #1
-	strb r2, [r0, #5]
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	cmp r1, #0x5c
-	bls _08062648
-	ldr r0, [r4]
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	movs r1, #0
-	strb r1, [r0, #5]
-	bl OpponentBufferExecCompleted
-_08062648:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08062650: .4byte gBattleSpritesDataPtr
-_08062654: .4byte gActiveBattler
-	thumb_func_end OpponentEndDrawPartyStatusSummary
-
+    .section .text.battle_controller_opponent_after_opponentenddrawpartystatussummary, "ax", %progbits
 	thumb_func_start OpponentHandleHidePartyStatusSummary
 OpponentHandleHidePartyStatusSummary:
 	push {lr}

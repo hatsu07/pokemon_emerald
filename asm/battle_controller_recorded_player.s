@@ -96,44 +96,7 @@ _0818977C: .4byte gActiveBattler
 _08189780: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedPlayerFreeTrainerSpriteAfterSlide
 
-	thumb_func_start RecordedPlayerIntro_DelayAndEnd
-RecordedPlayerIntro_DelayAndEnd:
-	push {r4, lr}
-	ldr r4, _081897C4
-	ldr r1, [r4]
-	ldr r3, _081897C8
-	ldrb r0, [r3]
-	ldr r2, [r1, #4]
-	lsls r1, r0, #1
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldrb r0, [r1, #9]
-	subs r0, #1
-	strb r0, [r1, #9]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xff
-	bne _081897BC
-	ldr r0, [r4]
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	movs r1, #0
-	strb r1, [r0, #9]
-	bl RecordedPlayerBufferExecCompleted
-_081897BC:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081897C4: .4byte gBattleSpritesDataPtr
-_081897C8: .4byte gActiveBattler
-	thumb_func_end RecordedPlayerIntro_DelayAndEnd
-
+    .section .text.battle_controller_recorded_player_after_recordedplayerintro_delayandend, "ax", %progbits
 	thumb_func_start Intro_WaitForShinyAnimAndHealthbox
 Intro_WaitForShinyAnimAndHealthbox:
 	push {r4, r5, r6, r7, lr}
@@ -6080,44 +6043,7 @@ _0818CB18: .4byte sRuntimeWork6
 _0818CB1C: .4byte RecordedPlayerEndDrawPartyStatusSummary
 	thumb_func_end RecordedPlayerHandleDrawPartyStatusSummary
 
-	thumb_func_start RecordedPlayerEndDrawPartyStatusSummary
-RecordedPlayerEndDrawPartyStatusSummary:
-	push {r4, lr}
-	ldr r4, _0818CB60
-	ldr r0, [r4]
-	ldr r3, _0818CB64
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0, #5]
-	adds r2, r1, #1
-	strb r2, [r0, #5]
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	cmp r1, #0x5c
-	bls _0818CB58
-	ldr r0, [r4]
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	movs r1, #0
-	strb r1, [r0, #5]
-	bl RecordedPlayerBufferExecCompleted
-_0818CB58:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818CB60: .4byte gBattleSpritesDataPtr
-_0818CB64: .4byte gActiveBattler
-	thumb_func_end RecordedPlayerEndDrawPartyStatusSummary
-
+    .section .text.battle_controller_recorded_player_after_recordedplayerenddrawpartystatussummary, "ax", %progbits
 	thumb_func_start RecordedPlayerHandleHidePartyStatusSummary
 RecordedPlayerHandleHidePartyStatusSummary:
 	push {lr}

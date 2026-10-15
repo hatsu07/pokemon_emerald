@@ -4308,44 +4308,7 @@ _08189480: .4byte sRuntimeWork6
 _08189484: .4byte EndDrawPartyStatusSummary
 	thumb_func_end RecordedOpponentHandleDrawPartyStatusSummary
 
-	thumb_func_start EndDrawPartyStatusSummary
-EndDrawPartyStatusSummary:
-	push {r4, lr}
-	ldr r4, _081894C8
-	ldr r0, [r4]
-	ldr r3, _081894CC
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0, #5]
-	adds r2, r1, #1
-	strb r2, [r0, #5]
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	cmp r1, #0x5c
-	bls _081894C0
-	ldr r0, [r4]
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	movs r1, #0
-	strb r1, [r0, #5]
-	bl RecordedOpponentBufferExecCompleted
-_081894C0:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081894C8: .4byte gBattleSpritesDataPtr
-_081894CC: .4byte gActiveBattler
-	thumb_func_end EndDrawPartyStatusSummary
-
+    .section .text.battle_controller_recorded_opponent_after_enddrawpartystatussummary, "ax", %progbits
 	thumb_func_start RecordedOpponentHandleHidePartyStatusSummary
 RecordedOpponentHandleHidePartyStatusSummary:
 	push {lr}

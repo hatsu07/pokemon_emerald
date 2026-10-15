@@ -79,6 +79,10 @@ add_agbcc_module(B5849_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTCOMPLETEONBAT
     SOURCE battle_controller_link_opponent DEFINES B5849_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTCOMPLETEONBATTLERSPRITECALLBACKDUMMY)
 add_agbcc_module(B5849_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTCOMPLETEONBANKSPRITECALLBACKDUMMY2 battle_controller_link_opponent_linkopponentcompleteonbankspritecallbackdummy2 NO_APPEND
     SOURCE battle_controller_link_opponent DEFINES B5849_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTCOMPLETEONBANKSPRITECALLBACKDUMMY2)
+add_agbcc_module(B5851_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTINTRO_DELAYANDEND battle_controller_link_opponent_linkopponentintro_delayandend NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5851_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTINTRO_DELAYANDEND)
+add_agbcc_module(B5851_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTENDDRAWPARTYSTATUSSUMMARY battle_controller_link_opponent_linkopponentenddrawpartystatussummary NO_APPEND
+    SOURCE battle_controller_link_opponent DEFINES B5851_BATTLE_CONTROLLER_LINK_OPPONENT_LINKOPPONENTENDDRAWPARTYSTATUSSUMMARY)
 set(B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_opponent_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -92,6 +96,8 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponentcompleteonbattlerspritecallbackdummy)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonbankspritecallbackdummy2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponentcompleteonbankspritecallbackdummy2)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentintro_delayandend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponentintro_delayandend)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteoninactivetextprinter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponentcompleteoninactivetextprinter)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonfinishedstatusanimation.o\"(.text)\n"
@@ -156,6 +162,8 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleintroslide)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_spritecb_freeopponentsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_spritecb_freeopponentsprite)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentenddrawpartystatussummary.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponentenddrawpartystatussummary)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandleendbounceeffect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_opponent.o\"(.text.battle_controller_link_opponent_after_linkopponenthandleendbounceeffect)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlelinkstandbymsg.o\"(.text)\n"
@@ -211,6 +219,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonfinishedbattleanimation.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonbattlerspritecallbackdummy.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonbankspritecallbackdummy2.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentintro_delayandend.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentenddrawpartystatussummary.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_opponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_setcontrollertolinkopponent.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponenthandlegetrawmondata.o"
@@ -252,5 +262,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonfinishedbattleanimation.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonbattlerspritecallbackdummy.o"
         "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentcompleteonbankspritecallbackdummy2.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentintro_delayandend.o"
+        "${C_BUILD_DIR}/battle_controller_link_opponent_linkopponentenddrawpartystatussummary.o"
         "${B5793_BATTLE_CONTROLLER_LINK_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

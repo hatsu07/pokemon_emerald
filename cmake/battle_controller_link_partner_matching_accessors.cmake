@@ -73,6 +73,14 @@ add_agbcc_module(B5845_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLESETUNUSED
     SOURCE battle_controller_link_partner DEFINES B5845_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLESETUNUSEDCONTROLLERSTATEVALUE)
 add_agbcc_module(B5849_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERCOMPLETEONBATTLERSPRITECALLBACKDUMMY battle_controller_link_partner_linkpartnercompleteonbattlerspritecallbackdummy NO_APPEND
     SOURCE battle_controller_link_partner DEFINES B5849_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERCOMPLETEONBATTLERSPRITECALLBACKDUMMY)
+add_agbcc_module(B5851_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLESTATUSANIMATION battle_controller_link_partner_linkpartnerhandlestatusanimation NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5851_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLESTATUSANIMATION)
+add_agbcc_module(B5851_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLESTATUSICONUPDATE battle_controller_link_partner_linkpartnerhandlestatusiconupdate NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5851_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERHANDLESTATUSICONUPDATE)
+add_agbcc_module(B5851_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERINTRO_DELAYANDEND battle_controller_link_partner_linkpartnerintro_delayandend NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5851_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERINTRO_DELAYANDEND)
+add_agbcc_module(B5851_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERENDDRAWPARTYSTATUSSUMMARY battle_controller_link_partner_linkpartnerenddrawpartystatussummary NO_APPEND
+    SOURCE battle_controller_link_partner DEFINES B5851_BATTLE_CONTROLLER_LINK_PARTNER_LINKPARTNERENDDRAWPARTYSTATUSSUMMARY)
 set(B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_link_partner_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -84,8 +92,14 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_setcontrollertolinkpartner)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnercompleteonbattlerspritecallbackdummy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnercompleteonbattlerspritecallbackdummy)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerintro_delayandend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerintro_delayandend)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleplayse.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleplayse)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlestatusanimation.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlestatusanimation)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlestatusiconupdate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlestatusiconupdate)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlegetrawmondata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlegetrawmondata)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandletrainerslide.o\"(.text)\n"
@@ -144,6 +158,8 @@ file(WRITE "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandlecmd42)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleintroslide.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleintroslide)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerenddrawpartystatussummary.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerenddrawpartystatussummary)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleendbounceeffect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_link_partner.o\"(.text.battle_controller_link_partner_after_linkpartnerhandleendbounceeffect)\n"
     "    \"${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlelinkstandbymsg.o\"(.text)\n"
@@ -196,6 +212,10 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleintroslide.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlesetunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnercompleteonbattlerspritecallbackdummy.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlestatusanimation.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlestatusiconupdate.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerintro_delayandend.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerenddrawpartystatussummary.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_link_partner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_setcontrollertolinkpartner.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlegetrawmondata.o"
@@ -234,5 +254,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandleintroslide.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlesetunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnercompleteonbattlerspritecallbackdummy.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlestatusanimation.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerhandlestatusiconupdate.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerintro_delayandend.o"
+        "${C_BUILD_DIR}/battle_controller_link_partner_linkpartnerenddrawpartystatussummary.o"
         "${B5793_BATTLE_CONTROLLER_LINK_PARTNER_PARTIAL_SCRIPT}"
     VERBATIM)

@@ -98,44 +98,7 @@ _080640B4: .4byte gActiveBattler
 _080640B8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkOpponentFreeTrainerSpriteAfterSlide
 
-	thumb_func_start LinkOpponentIntro_DelayAndEnd
-LinkOpponentIntro_DelayAndEnd:
-	push {r4, lr}
-	ldr r4, _080640FC
-	ldr r1, [r4]
-	ldr r3, _08064100
-	ldrb r0, [r3]
-	ldr r2, [r1, #4]
-	lsls r1, r0, #1
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldrb r0, [r1, #9]
-	subs r0, #1
-	strb r0, [r1, #9]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xff
-	bne _080640F4
-	ldr r0, [r4]
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	movs r1, #0
-	strb r1, [r0, #9]
-	bl LinkOpponentBufferExecCompleted
-_080640F4:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080640FC: .4byte gBattleSpritesDataPtr
-_08064100: .4byte gActiveBattler
-	thumb_func_end LinkOpponentIntro_DelayAndEnd
-
+    .section .text.battle_controller_link_opponent_after_linkopponentintro_delayandend, "ax", %progbits
 	thumb_func_start LinkOpponentIntro_WaitForShinyAnimAndHealthbox
 LinkOpponentIntro_WaitForShinyAnimAndHealthbox:
 	push {r4, r5, r6, r7, lr}
@@ -6042,44 +6005,7 @@ _08067408: .4byte sRuntimeWork6
 _0806740C: .4byte LinkOpponentEndDrawPartyStatusSummary
 	thumb_func_end LinkOpponentHandleDrawPartyStatusSummary
 
-	thumb_func_start LinkOpponentEndDrawPartyStatusSummary
-LinkOpponentEndDrawPartyStatusSummary:
-	push {r4, lr}
-	ldr r4, _08067450
-	ldr r0, [r4]
-	ldr r3, _08067454
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0, #5]
-	adds r2, r1, #1
-	strb r2, [r0, #5]
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	cmp r1, #0x5c
-	bls _08067448
-	ldr r0, [r4]
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	movs r1, #0
-	strb r1, [r0, #5]
-	bl LinkOpponentBufferExecCompleted
-_08067448:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08067450: .4byte gBattleSpritesDataPtr
-_08067454: .4byte gActiveBattler
-	thumb_func_end LinkOpponentEndDrawPartyStatusSummary
-
+    .section .text.battle_controller_link_opponent_after_linkopponentenddrawpartystatussummary, "ax", %progbits
 	thumb_func_start LinkOpponentHandleHidePartyStatusSummary
 LinkOpponentHandleHidePartyStatusSummary:
 	push {lr}

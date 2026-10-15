@@ -67,6 +67,14 @@ add_agbcc_module(B5849_BATTLE_CONTROLLER_OPPONENT_OPPONENTCOMPLETEONBATTLERSPRIT
     SOURCE battle_controller_opponent DEFINES B5849_BATTLE_CONTROLLER_OPPONENT_OPPONENTCOMPLETEONBATTLERSPRITECALLBACKDUMMY)
 add_agbcc_module(B5849_BATTLE_CONTROLLER_OPPONENT_OPPONENTCOMPLETEONBANKSPRITECALLBACKDUMMY2 battle_controller_opponent_opponentcompleteonbankspritecallbackdummy2 NO_APPEND
     SOURCE battle_controller_opponent DEFINES B5849_BATTLE_CONTROLLER_OPPONENT_OPPONENTCOMPLETEONBANKSPRITECALLBACKDUMMY2)
+add_agbcc_module(B5851_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECMD37 battle_controller_opponent_opponenthandlecmd37 NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5851_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECMD37)
+add_agbcc_module(B5851_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECMD39 battle_controller_opponent_opponenthandlecmd39 NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5851_BATTLE_CONTROLLER_OPPONENT_OPPONENTHANDLECMD39)
+add_agbcc_module(B5851_BATTLE_CONTROLLER_OPPONENT_OPPONENTINTRO_DELAYANDEND battle_controller_opponent_opponentintro_delayandend NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5851_BATTLE_CONTROLLER_OPPONENT_OPPONENTINTRO_DELAYANDEND)
+add_agbcc_module(B5851_BATTLE_CONTROLLER_OPPONENT_OPPONENTENDDRAWPARTYSTATUSSUMMARY battle_controller_opponent_opponentenddrawpartystatussummary NO_APPEND
+    SOURCE battle_controller_opponent DEFINES B5851_BATTLE_CONTROLLER_OPPONENT_OPPONENTENDDRAWPARTYSTATUSSUMMARY)
 set(B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_controller_opponent_matching_partial.ld")
 file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -80,8 +88,14 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentcompleteonbattlerspritecallbackdummy)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteonbankspritecallbackdummy2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentcompleteonbankspritecallbackdummy2)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentintro_delayandend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentintro_delayandend)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteoninactivetextprinter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentcompleteoninactivetextprinter)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd37.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlecmd37)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd39.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlecmd39)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandlepalettefade)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlesuccessballthrowanim.o\"(.text)\n"
@@ -132,6 +146,8 @@ file(WRITE "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleintroslide)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentspritecb_freeopponentsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentspritecb_freeopponentsprite)\n"
+    "    \"${C_BUILD_DIR}/battle_controller_opponent_opponentenddrawpartystatussummary.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponentenddrawpartystatussummary)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandleendbounceeffect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_controller_opponent.o\"(.text.battle_controller_opponent_after_opponenthandleendbounceeffect)\n"
     "    \"${C_BUILD_DIR}/battle_controller_opponent_opponenthandlelinkstandbymsg.o\"(.text)\n"
@@ -181,6 +197,10 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlesetunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteonbattlerspritecallbackdummy.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteonbankspritecallbackdummy2.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd37.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd39.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentintro_delayandend.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentenddrawpartystatussummary.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_controller_opponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_setcontrollertoopponent.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlepalettefade.o"
@@ -216,5 +236,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlesetunusedcontrollerstatevalue.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteonbattlerspritecallbackdummy.o"
         "${C_BUILD_DIR}/battle_controller_opponent_opponentcompleteonbankspritecallbackdummy2.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd37.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponenthandlecmd39.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentintro_delayandend.o"
+        "${C_BUILD_DIR}/battle_controller_opponent_opponentenddrawpartystatussummary.o"
         "${B5795_BATTLE_CONTROLLER_OPPONENT_PARTIAL_SCRIPT}"
     VERBATIM)

@@ -96,44 +96,7 @@ _0814B074: .4byte gActiveBattler
 _0814B078: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkPartnerFreeTrainerSpriteAfterSlide
 
-	thumb_func_start LinkPartnerIntro_DelayAndEnd
-LinkPartnerIntro_DelayAndEnd:
-	push {r4, lr}
-	ldr r4, _0814B0BC
-	ldr r1, [r4]
-	ldr r3, _0814B0C0
-	ldrb r0, [r3]
-	ldr r2, [r1, #4]
-	lsls r1, r0, #1
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldrb r0, [r1, #9]
-	subs r0, #1
-	strb r0, [r1, #9]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xff
-	bne _0814B0B4
-	ldr r0, [r4]
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	movs r1, #0
-	strb r1, [r0, #9]
-	bl LinkPartnerBufferExecCompleted
-_0814B0B4:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0814B0BC: .4byte gBattleSpritesDataPtr
-_0814B0C0: .4byte gActiveBattler
-	thumb_func_end LinkPartnerIntro_DelayAndEnd
-
+    .section .text.battle_controller_link_partner_after_linkpartnerintro_delayandend, "ax", %progbits
 	thumb_func_start LinkPartnerIntro_WaitForHealthbox
 LinkPartnerIntro_WaitForHealthbox:
 	push {r4, r5, r6, lr}
@@ -1060,58 +1023,8 @@ _0814B870: .4byte gBattleControllerExecFlags
 _0814B874: .4byte gBitTable
 	thumb_func_end LinkPartnerBufferExecCompleted
 
-	thumb_func_start LinkPartnerHandleStatusAnimation
-LinkPartnerHandleStatusAnimation:
-	push {lr}
-	ldr r0, _0814B8A0
-	ldr r2, [r0]
-	ldr r0, _0814B8A4
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x10
-	ands r0, r1
-	cmp r0, #0
-	bne _0814B89A
-	bl LinkPartnerBufferExecCompleted
-_0814B89A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0814B8A0: .4byte gBattleSpritesDataPtr
-_0814B8A4: .4byte gActiveBattler
-	thumb_func_end LinkPartnerHandleStatusAnimation
-
-	thumb_func_start LinkPartnerHandleStatusIconUpdate
-LinkPartnerHandleStatusIconUpdate:
-	push {lr}
-	ldr r0, _0814B8D0
-	ldr r2, [r0]
-	ldr r0, _0814B8D4
-	ldrb r1, [r0]
-	ldr r2, [r2, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0]
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	bne _0814B8CA
-	bl LinkPartnerBufferExecCompleted
-_0814B8CA:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0814B8D0: .4byte gBattleSpritesDataPtr
-_0814B8D4: .4byte gActiveBattler
-	thumb_func_end LinkPartnerHandleStatusIconUpdate
-
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlestatusanimation, "ax", %progbits
+    .section .text.battle_controller_link_partner_after_linkpartnerhandlestatusiconupdate, "ax", %progbits
 	thumb_func_start LinkPartnerHandleGetMonData
 LinkPartnerHandleGetMonData:
 	push {r4, r5, r6, lr}
@@ -5540,44 +5453,7 @@ _0814DF54: .4byte sRuntimeWork6
 _0814DF58: .4byte LinkPartnerEndDrawPartyStatusSummary
 	thumb_func_end LinkPartnerHandleDrawPartyStatusSummary
 
-	thumb_func_start LinkPartnerEndDrawPartyStatusSummary
-LinkPartnerEndDrawPartyStatusSummary:
-	push {r4, lr}
-	ldr r4, _0814DF9C
-	ldr r0, [r4]
-	ldr r3, _0814DFA0
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0, #5]
-	adds r2, r1, #1
-	strb r2, [r0, #5]
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	cmp r1, #0x5c
-	bls _0814DF94
-	ldr r0, [r4]
-	ldrb r1, [r3]
-	ldr r2, [r0, #4]
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	movs r1, #0
-	strb r1, [r0, #5]
-	bl LinkPartnerBufferExecCompleted
-_0814DF94:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0814DF9C: .4byte gBattleSpritesDataPtr
-_0814DFA0: .4byte gActiveBattler
-	thumb_func_end LinkPartnerEndDrawPartyStatusSummary
-
+    .section .text.battle_controller_link_partner_after_linkpartnerenddrawpartystatussummary, "ax", %progbits
 	thumb_func_start LinkPartnerHandleHidePartyStatusSummary
 LinkPartnerHandleHidePartyStatusSummary:
 	push {lr}
