@@ -99,15 +99,7 @@ _080AFFA8:
 	bx r0
 	thumb_func_end BattleSetup_StartWildBattle
 
-	thumb_func_start BattleSetup_StartBattlePikeWildBattle
-BattleSetup_StartBattlePikeWildBattle:
-	push {lr}
-	bl DoBattlePikeWildBattle
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end BattleSetup_StartBattlePikeWildBattle
-
+    .section .text.battle_setup_after_battlesetup_startbattlepikewildbattle, "ax", %progbits
 	thumb_func_start DoStandardWildBattle
 DoStandardWildBattle:
 	push {r4, lr}
