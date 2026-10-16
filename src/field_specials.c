@@ -3383,8 +3383,7 @@ struct FieldSpecialsDeoxysSaveBlock1Compat
     u8 mapNum;
 };
 
-extern struct FieldSpecialsDeoxysSaveBlock1Compat *FieldSpecialsDeoxysSaveBlock1Ptr
-    __asm__("gSaveBlock1Ptr");
+#define FieldSpecialsDeoxysSaveBlock1Ptr (*(struct FieldSpecialsDeoxysSaveBlock1Compat * *)(void *)&gSaveBlock1Ptr)
 extern const u16 sDeoxysRockPalettes[][16]
     ;
 extern const u8 sDeoxysRockCoords[][2]
@@ -3575,8 +3574,7 @@ struct FieldSpecialsMainCyclingCompat
     u32 vblankCounter1;
 };
 
-extern struct FieldSpecialsMainCyclingCompat FieldSpecialsMainCycling
-    __asm__("gMain");
+#define FieldSpecialsMainCycling (*(struct FieldSpecialsMainCyclingCompat *)(void *)&gMain)
 
 extern u8 gBikeCyclingChallenge
     ;
@@ -3599,8 +3597,7 @@ extern const u8 sText_Sec_Copy_BerryBlender[]
 extern const u8 sText_1MinutePlus[]
     ;
 
-extern u16 FieldSpecialsLastUsedWarpPacked
-    __asm__("gLastUsedWarp");
+#define FieldSpecialsLastUsedWarpPacked (*(u16 *)(void *)&gLastUsedWarp)
 
 extern void CB2_ShowDiploma(void)
     ;
@@ -3852,8 +3849,7 @@ struct FieldSpecialsLinkPlayerNameCompat
     u8 filler0008[20];
 };
 
-extern struct FieldSpecialsMapHeaderCallCompat FieldSpecialsMapHeaderCall
-    __asm__("gMapHeader");
+#define FieldSpecialsMapHeaderCall (*(struct FieldSpecialsMapHeaderCallCompat *)(void *)&gMapHeader)
 extern u8 *gTVStringVarPtrs[]
     ;
 extern struct FieldSpecialsLinkPlayerNameCompat gLinkPlayers_Player0Name[]
@@ -4129,8 +4125,7 @@ extern const u8 sLinkPartnerMovementTypes[4]
     ;
 extern const s8 sLinkPartnerCoordOffsets[4][2]
     ;
-extern struct FieldSpecialsLinkSaveBlock1Compat *FieldSpecialsLinkSaveBlock1Ptr
-    __asm__("gSaveBlock1Ptr");
+#define FieldSpecialsLinkSaveBlock1Ptr (*(struct FieldSpecialsLinkSaveBlock1Compat * *)(void *)&gSaveBlock1Ptr)
 extern u16 gSpecialVar_0x8004;
 extern struct FieldSpecialsObjectEventCompat FieldSpecialsObjectEvents[]
     __asm__("gObjectEvents");

@@ -863,9 +863,9 @@ void ClearSavedMapView(void)
 #endif
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_SAVE_MAP_VIEW)
-void SaveMapView(void) __asm__("save_serialize_map");
+void save_serialize_map(void) ;
 
-void SaveMapView(void)
+void save_serialize_map(void)
 {
     s32 i;
     s32 j;

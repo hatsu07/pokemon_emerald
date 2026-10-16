@@ -954,7 +954,7 @@ void IncrementRematchStepCounter(void) ;
 void UpdateHappinessStepCounter(void);
 void UpdateFarawayIslandStepCounter(void) ;
 u8 MetatileBehavior_IsForcedMovementTile(u8 behavior)
-    __asm__("MetatileBehavior_IsForcedMovementTile");
+    ;
 u8 UpdatePoisonStepCounter(void);
 u8 ShouldEggHatch(void) ;
 void IncrementGameStat(u8 statId);
