@@ -6430,11 +6430,7 @@ MovementEventModeCB_Normal_2:
 _0808737C: .4byte sLinkPlayerFacingHandlers
 	thumb_func_end MovementEventModeCB_Normal_2
 
-	thumb_func_start FacingHandler_DoNothing
-FacingHandler_DoNothing:
-	movs r0, #0
-	bx lr
-	thumb_func_end FacingHandler_DoNothing
+	.section .text.overworld_after_facinghandler_donothing, "ax", %progbits
 
 	thumb_func_start FacingHandler_DpadMovement
 FacingHandler_DpadMovement:
