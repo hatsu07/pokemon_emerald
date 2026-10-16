@@ -101,6 +101,8 @@ add_agbcc_module(B5947_OVERWORLD_SETSAVEDMUSIC overworld_setsavedmusic NO_APPEND
     SOURCE overworld DEFINES B5947_OVERWORLD_SETSAVEDMUSIC)
 add_agbcc_module(B5947_OVERWORLD_CLEARSAVEDMUSIC overworld_clearsavedmusic NO_APPEND
     SOURCE overworld DEFINES B5947_OVERWORLD_CLEARSAVEDMUSIC)
+add_agbcc_module(B5948_OVERWORLD_QUEUEEXITLINKROOMKEY overworld_queueexitlinkroomkey NO_APPEND
+    SOURCE overworld DEFINES B5948_OVERWORLD_QUEUEEXITLINKROOMKEY)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -176,6 +178,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setincableclubseat)\n"
     "    \"${C_BUILD_DIR}/overworld_setlinkwaitingforscript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setlinkwaitingforscript)\n"
+    "    \"${C_BUILD_DIR}/overworld_queueexitlinkroomkey.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_queueexitlinkroomkey)\n"
     "    \"${C_BUILD_DIR}/overworld_setstartedcableclubactivity.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setstartedcableclubactivity)\n"
     "    \"${C_BUILD_DIR}/overworld_iscableclubplayerunfrozen.o\"(.text)\n"
@@ -263,6 +267,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_clearlinkplayereventobjects.o"
         "${C_BUILD_DIR}/overworld_setsavedmusic.o"
         "${C_BUILD_DIR}/overworld_clearsavedmusic.o"
+        "${C_BUILD_DIR}/overworld_queueexitlinkroomkey.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -315,4 +320,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_clearlinkplayereventobjects.o"
         "${C_BUILD_DIR}/overworld_setsavedmusic.o"
         "${C_BUILD_DIR}/overworld_clearsavedmusic.o"
+        "${C_BUILD_DIR}/overworld_queueexitlinkroomkey.o"
     VERBATIM)

@@ -5472,17 +5472,7 @@ _08086BDC:
 
 	.section .text.overworld_after_setlinkwaitingforscript, "ax", %progbits
 
-	thumb_func_start QueueExitLinkRoomKey
-QueueExitLinkRoomKey:
-	push {lr}
-	ldr r0, _08086C24
-	bl SetKeyInterceptCallback
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08086C24: .4byte KeyInterCB_SendExitRoomKey
-	thumb_func_end QueueExitLinkRoomKey
+	.section .text.overworld_after_queueexitlinkroomkey, "ax", %progbits
 
 
 	.section .text.overworld_after_setstartedcableclubactivity, "ax", %progbits
