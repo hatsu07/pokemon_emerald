@@ -733,7 +733,6 @@ u32 ScrCmd_cmdDB(u8 *ctx) { u32 raw=ScriptReadWord(ctx); u32 text=raw; if(text==
 #elif defined(B5979_SCRCMD_BULK_0809B68C)
 extern u8 sScrCmdWork1; extern void DrawStdWindowFrame(); extern void RemoveWindow();
 void ScrCmd_bufferitemnameplural(void) { u8 *win=&sScrCmdWork1; DrawStdWindowFrame(*win,1); RemoveWindow(*win); }
-__asm__(".size ScrCmd_bufferitemnameplural, 28");
 
 #elif defined(B5979_SCRCMD_BULK_0809B08C)
 extern u8 gSpecialVar_ContestCategory; extern void ContestLinkTransfer(); extern void ScriptContext1_Stop();
