@@ -83,6 +83,8 @@ add_agbcc_module(B5937_OVERWORLD_SUB08086A50 overworld_sub08086a50 NO_APPEND
     SOURCE overworld DEFINES B5937_OVERWORLD_SUB08086A50)
 add_agbcc_module(B5938_OVERWORLD_KEYINTERCB_SENDNOTHING2 overworld_keyintercb_sendnothing2 NO_APPEND
     SOURCE overworld DEFINES B5938_OVERWORLD_KEYINTERCB_SENDNOTHING2)
+add_agbcc_module(B5939_OVERWORLD_KEYINTERCB_SENDNOTHING overworld_keyintercb_sendnothing NO_APPEND
+    SOURCE overworld DEFINES B5939_OVERWORLD_KEYINTERCB_SENDNOTHING)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -144,6 +146,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_keyintercb_donothingandkeepalive)\n"
     "    \"${C_BUILD_DIR}/overworld_keyintercb_sendnothing2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_keyintercb_sendnothing2)\n"
+    "    \"${C_BUILD_DIR}/overworld_keyintercb_sendnothing.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_keyintercb_sendnothing)\n"
     "    \"${C_BUILD_DIR}/overworld_isanyplayerexitingcableclub.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_isanyplayerexitingcableclub)\n"
     "    \"${C_BUILD_DIR}/overworld_setincableclubseat.o\"(.text)\n"
@@ -218,6 +222,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_keyintercb_donothingandkeepalive.o"
         "${C_BUILD_DIR}/overworld_sub08086a50.o"
         "${C_BUILD_DIR}/overworld_keyintercb_sendnothing2.o"
+        "${C_BUILD_DIR}/overworld_keyintercb_sendnothing.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -261,4 +266,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_keyintercb_donothingandkeepalive.o"
         "${C_BUILD_DIR}/overworld_sub08086a50.o"
         "${C_BUILD_DIR}/overworld_keyintercb_sendnothing2.o"
+        "${C_BUILD_DIR}/overworld_keyintercb_sendnothing.o"
     VERBATIM)

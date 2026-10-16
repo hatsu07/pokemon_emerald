@@ -5431,11 +5431,7 @@ KeyInterCB_SendExitRoomKey:
 _08086B70: .4byte KeyInterCB_WaitForPlayersToExit
 	thumb_func_end KeyInterCB_SendExitRoomKey
 
-	thumb_func_start KeyInterCB_SendNothing
-KeyInterCB_SendNothing:
-	movs r0, #0x11
-	bx lr
-	thumb_func_end KeyInterCB_SendNothing
+	.section .text.overworld_after_keyintercb_sendnothing, "ax", %progbits
 
 	thumb_func_start GetCableClubPartnersReady
 GetCableClubPartnersReady:
