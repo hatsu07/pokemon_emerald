@@ -3088,8 +3088,7 @@ extern const u8 *const sBattleFrontier_TutorMoveDescriptions1[]
 extern const u8 *const sBattleFrontier_TutorMoveDescriptions2[]
     ;
 
-extern void FieldSpecialsTaskWaitReturnToList(u8 taskId)
-    __asm__("Task_ScrollableMultichoice_WaitReturnToList");
+extern void Task_ScrollableMultichoice_WaitReturnToList(u8 taskId);
 
 extern u16 FieldSpecialsAddTextPrinterParameterized2(
     u8 windowId, u8 fontId, const u8 *str, u8 speed,
@@ -3109,14 +3108,11 @@ extern u8 AddItemIconSprite(
     ;
 extern void DestroySpriteAndFreeResources(struct Sprite *sprite)
     ;
-extern void FieldSpecialsListMenuGetScrollAndRow(
-    u8 listTaskId, u16 *scrollOffset, u16 *selectedRow)
-    __asm__("ListMenuGetScrollAndRow");
-extern void FieldSpecialsDestroyListMenuTask(
-    u8 listTaskId, u16 *scrollOffset, u16 *selectedRow)
-    __asm__("DestroyListMenuTask");
-extern void FieldSpecialsFree(void *ptr)
-    __asm__("Free");
+extern void ListMenuGetScrollAndRow(
+    u8 listTaskId, u16 *scrollOffset, u16 *selectedRow);
+extern void DestroyListMenuTask(
+    u8 listTaskId, u16 *scrollOffset, u16 *selectedRow);
+extern void Free(void *ptr);
 
 #define FS_EXCHANGE_MENU_DECOR_1 3
 #define FS_EXCHANGE_MENU_DECOR_2 4
@@ -3308,11 +3304,11 @@ void ScrollableMultichoice_RedrawPersistentMenu(void)
     u16 scrollOffset;
     u16 selectedRow;
     u8 i;
-    u8 taskId = FindTaskIdByFunc(FieldSpecialsTaskWaitReturnToList);
+    u8 taskId = FindTaskIdByFunc(Task_ScrollableMultichoice_WaitReturnToList);
     if (taskId != FS_TASK_NONE)
     {
         struct Task *task = &gTasks[taskId];
-        FieldSpecialsListMenuGetScrollAndRow(task->data[14], &scrollOffset, &selectedRow);
+        ListMenuGetScrollAndRow(task->data[14], &scrollOffset, &selectedRow);
         SetStandardWindowBorderStyle(task->data[13], FALSE);
         for (i = 0; i < FS_MAX_SCROLL_MULTI_ON_SCREEN; i++)
             FieldSpecialsAddTextPrinterParameterized5(
@@ -3369,12 +3365,12 @@ void GetBattleFrontierTutorMoveIndex(void)
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SCROLLABLE_MULTICHOICE_CLOSE_PERSISTENT_MENU)
 void ScrollableMultichoice_ClosePersistentMenu(void)
 {
-    u8 taskId = FindTaskIdByFunc(FieldSpecialsTaskWaitReturnToList);
+    u8 taskId = FindTaskIdByFunc(Task_ScrollableMultichoice_WaitReturnToList);
     if (taskId != FS_TASK_NONE)
     {
         struct Task *task = &gTasks[taskId];
-        FieldSpecialsDestroyListMenuTask(task->data[14], NULL, NULL);
-        FieldSpecialsFree(FieldSpecialsScrollableListMenuItem);
+        DestroyListMenuTask(task->data[14], NULL, NULL);
+        Free(FieldSpecialsScrollableListMenuItem);
         ClearStdWindowAndFrameToTransparent(task->data[13], TRUE);
         FillWindowPixelBuffer(task->data[13], 0);
         ClearWindowTilemap(task->data[13]);
@@ -3407,8 +3403,7 @@ extern u32 gFieldEffectArguments[]
 extern u16 FieldSpecialsSpecialVarResult
     __asm__("gSpecialVar_Result");
 
-extern void FieldSpecialsEnableBothScriptContexts(void)
-    __asm__("EnableBothScriptContexts");
+extern void EnableBothScriptContexts(void);
 extern u8 TryGetEventObjectIdByLocalIdAndMap(
     u8 localId, u8 mapNum, u8 mapGroup, u8 *objectEventId)
     ;
@@ -3459,7 +3454,7 @@ void Task_DeoxysRockInteraction(u8 taskId)
     if (FlagGet(FS_FLAG_DEOXYS_ROCK_COMPLETE) == TRUE)
     {
         FieldSpecialsSpecialVarResult = FS_DEOXYS_ROCK_COMPLETE;
-        FieldSpecialsEnableBothScriptContexts();
+        EnableBothScriptContexts();
         DestroyTask(taskId);
     }
     else
@@ -3480,7 +3475,7 @@ void Task_DeoxysRockInteraction(u8 taskId)
         {
             FlagSet(FS_FLAG_DEOXYS_ROCK_COMPLETE);
             FieldSpecialsSpecialVarResult = FS_DEOXYS_ROCK_SOLVED;
-            FieldSpecialsEnableBothScriptContexts();
+            EnableBothScriptContexts();
             DestroyTask(taskId);
         }
         else
@@ -3544,7 +3539,7 @@ void WaitForDeoxysRockMovement(u8 taskId)
 {
     if (FieldEffectActiveListContains(FS_FLDEFF_MOVE_DEOXYS_ROCK) == FALSE)
     {
-        FieldSpecialsEnableBothScriptContexts();
+        EnableBothScriptContexts();
         DestroyTask(taskId);
     }
 }
@@ -3626,8 +3621,7 @@ extern void CB2_ViewWallClock(void)
 
 extern void FieldSpecialsSetMainCallback2(void (*callback)(void))
     __asm__("SetMainCallback2");
-extern void FieldSpecialsScriptContext2Enable(void)
-    __asm__("ScriptContext2_Enable");
+extern void ScriptContext2_Enable(void);
 extern u8 TestPlayerAvatarFlags(u8 flags)
     ;
 extern u8 *FieldSpecialsConvertIntToDecimalStringN(
@@ -3637,10 +3631,8 @@ extern u8 *StringAppend(u8 *dst, const u8 *src)
     ;
 extern u8 *FieldSpecialsStringCopy(u8 *dst, const u8 *src)
     __asm__("StringCopy");
-extern u16 FieldSpecialsVarGet(u16 varId)
-    __asm__("VarGet");
-extern void FieldSpecialsVarSet(u16 varId, u16 value)
-    __asm__("VarSet");
+extern u16 VarGet(u16 varId);
+extern void VarSet(u16 varId, u16 value);
 extern void Overworld_SetSavedMusic(u16 song)
     ;
 
@@ -3667,7 +3659,7 @@ void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions);
 void Special_ShowDiploma(void)
 {
     FieldSpecialsSetMainCallback2(CB2_ShowDiploma);
-    FieldSpecialsScriptContext2Enable();
+    ScriptContext2_Enable();
 }
 #endif
 
@@ -3676,7 +3668,7 @@ void Special_ViewWallClock(void)
 {
     FieldSpecialsMainCycling.savedCallback = CB2_ReturnToField;
     FieldSpecialsSetMainCallback2(CB2_ViewWallClock);
-    FieldSpecialsScriptContext2Enable();
+    ScriptContext2_Enable();
 }
 #endif
 
@@ -3803,20 +3795,20 @@ void FinishCyclingRoadChallenge(void)
 void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions)
 {
     u16 low =
-        FieldSpecialsVarGet(FS_VAR_CYCLING_ROAD_RECORD_TIME_L);
+        VarGet(FS_VAR_CYCLING_ROAD_RECORD_TIME_L);
     u16 high =
-        FieldSpecialsVarGet(FS_VAR_CYCLING_ROAD_RECORD_TIME_H);
+        VarGet(FS_VAR_CYCLING_ROAD_RECORD_TIME_H);
     u32 framesRecord = low + (high << 16);
 
     if (framesRecord > numFrames || framesRecord == 0)
     {
-        FieldSpecialsVarSet(
+        VarSet(
             FS_VAR_CYCLING_ROAD_RECORD_TIME_L,
             numFrames);
-        FieldSpecialsVarSet(
+        VarSet(
             FS_VAR_CYCLING_ROAD_RECORD_TIME_H,
             numFrames >> 16);
-        FieldSpecialsVarSet(
+        VarSet(
             FS_VAR_CYCLING_ROAD_RECORD_COLLISIONS,
             numBikeCollisions);
     }
@@ -3827,9 +3819,9 @@ void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions)
 u16 GetRecordedCyclingRoadResults(void)
 {
     u16 low =
-        FieldSpecialsVarGet(FS_VAR_CYCLING_ROAD_RECORD_TIME_L);
+        VarGet(FS_VAR_CYCLING_ROAD_RECORD_TIME_L);
     u16 high =
-        FieldSpecialsVarGet(FS_VAR_CYCLING_ROAD_RECORD_TIME_H);
+        VarGet(FS_VAR_CYCLING_ROAD_RECORD_TIME_H);
     u32 framesRecord = low + (high << 16);
 
     if (framesRecord == 0)
@@ -3837,7 +3829,7 @@ u16 GetRecordedCyclingRoadResults(void)
 
     DetermineCyclingRoadResults(
         framesRecord,
-        FieldSpecialsVarGet(FS_VAR_CYCLING_ROAD_RECORD_COLLISIONS));
+        VarGet(FS_VAR_CYCLING_ROAD_RECORD_COLLISIONS));
     return 1;
 }
 #endif
@@ -3849,10 +3841,10 @@ void UpdateCyclingRoadState(void)
         == FS_CYCLING_NORTH_ENTRANCE_PACKED_WARP)
         return;
 
-    if (FieldSpecialsVarGet(FS_VAR_CYCLING_CHALLENGE_STATE) == 2
-        || FieldSpecialsVarGet(FS_VAR_CYCLING_CHALLENGE_STATE) == 3)
+    if (VarGet(FS_VAR_CYCLING_CHALLENGE_STATE) == 2
+        || VarGet(FS_VAR_CYCLING_CHALLENGE_STATE) == 3)
     {
-        FieldSpecialsVarSet(FS_VAR_CYCLING_CHALLENGE_STATE, 0);
+        VarSet(FS_VAR_CYCLING_CHALLENGE_STATE, 0);
         Overworld_SetSavedMusic(FS_MUS_DUMMY);
     }
 }
@@ -3879,14 +3871,10 @@ extern u8 *gTVStringVarPtrs[]
 extern struct FieldSpecialsLinkPlayerNameCompat gLinkPlayers_Player0Name[]
     ;
 
-extern void FieldSpecialsFlagSet(u16 flag)
-    __asm__("FlagSet");
-extern void FieldSpecialsFlagClear(u16 flag)
-    __asm__("FlagClear");
-extern u8 FieldSpecialsFlagGet(u16 flag)
-    __asm__("FlagGet");
-extern u16 *FieldSpecialsGetVarPointer(u16 varId)
-    __asm__("GetVarPointer");
+extern void FlagSet(u16 flag);
+extern void FlagClear(u16 flag);
+extern u8 FlagGet(u16 flag);
+extern u16 *GetVarPointer(u16 varId);
 extern u8 FieldSpecialsGetMultiplayerId(void)
     __asm__("GetMultiplayerId");
 extern u8 GetLinkPlayerCount(void)
@@ -3941,23 +3929,23 @@ extern u8 *FieldSpecialsStringCopy(u8 *dst, const u8 *src)
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SET_SS_TIDAL_FLAG)
 void SetSSTidalFlag(void)
 {
-    FieldSpecialsFlagSet(FS_FLAG_SYS_CRUISE_MODE);
-    *FieldSpecialsGetVarPointer(FS_VAR_CRUISE_STEP_COUNT) = 0;
+    FlagSet(FS_FLAG_SYS_CRUISE_MODE);
+    *GetVarPointer(FS_VAR_CRUISE_STEP_COUNT) = 0;
 }
 #endif
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_RESET_SS_TIDAL_FLAG)
 void ResetSSTidalFlag(void)
 {
-    FieldSpecialsFlagClear(FS_FLAG_SYS_CRUISE_MODE);
+    FlagClear(FS_FLAG_SYS_CRUISE_MODE);
 }
 #endif
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_COUNT_SS_TIDAL_STEP)
 u32 CountSSTidalStep(u16 delta)
 {
-    if (!FieldSpecialsFlagGet(FS_FLAG_SYS_CRUISE_MODE)
-        || (*FieldSpecialsGetVarPointer(FS_VAR_CRUISE_STEP_COUNT) += delta)
+    if (!FlagGet(FS_FLAG_SYS_CRUISE_MODE)
+        || (*GetVarPointer(FS_VAR_CRUISE_STEP_COUNT) += delta)
             < FS_SS_TIDAL_MAX_STEPS)
         return 0;
     return 1;
@@ -3968,9 +3956,9 @@ u32 CountSSTidalStep(u16 delta)
 u8 GetSSTidalLocation(u8 *mapGroup, u8 *mapNum, s16 *x, s16 *y)
 {
     u16 *varCruiseStepCount =
-        FieldSpecialsGetVarPointer(FS_VAR_CRUISE_STEP_COUNT);
+        GetVarPointer(FS_VAR_CRUISE_STEP_COUNT);
 
-    switch (*FieldSpecialsGetVarPointer(FS_VAR_SS_TIDAL_STATE))
+    switch (*GetVarPointer(FS_VAR_SS_TIDAL_STATE))
     {
     case FS_SS_TIDAL_BOARD_SLATEPORT:
     case FS_SS_TIDAL_LAND_SLATEPORT:
@@ -4029,7 +4017,7 @@ u8 GetSSTidalLocation(u8 *mapGroup, u8 *mapNum, s16 *x, s16 *y)
 #define FS_SHOULD_DO_CALL_BODY(flag_, var_, limit_) \
     do \
     { \
-        if (FieldSpecialsFlagGet(flag_)) \
+        if (FlagGet(flag_)) \
         { \
             switch (FieldSpecialsMapHeaderCall.mapType) \
             { \
@@ -4037,7 +4025,7 @@ u8 GetSSTidalLocation(u8 *mapGroup, u8 *mapNum, s16 *x, s16 *y)
             case FS_MAP_TYPE_CITY: \
             case FS_MAP_TYPE_ROUTE: \
             case FS_MAP_TYPE_OCEAN_ROUTE: \
-                if (++(*FieldSpecialsGetVarPointer(var_)) < (limit_)) \
+                if (++(*GetVarPointer(var_)) < (limit_)) \
                     return 0; \
                 break; \
             default: \
@@ -4178,23 +4166,19 @@ extern void *FieldSpecialsMemcpy(void *dst, const void *src, u32 size)
     __asm__("memcpy");
 extern u8 FieldSpecialsGetMultiplayerId(void)
     __asm__("GetMultiplayerId");
-extern u8 FieldSpecialsGetPlayerFacingDirection(void)
-    __asm__("GetPlayerFacingDirection");
-extern u8 FieldSpecialsSpawnSpecialEventObjectParameterized(
+extern u8 GetPlayerFacingDirection(void);
+extern u8 SpawnSpecialEventObjectParameterized(
     u8 graphicsId, u8 movementType, u8 localId,
-    s16 x, s16 y, u8 elevation)
-    __asm__("SpawnSpecialEventObjectParameterized");
+    s16 x, s16 y, u8 elevation);
 extern u8 GetEventObjectIdByLocalIdAndMap(
     u8 localId, u8 mapNum, u8 mapGroup)
     ;
-extern void FieldSpecialsLoadPalette(
-    const void *src, u16 offset, u16 size)
-    __asm__("LoadPalette");
+extern void LoadPalette(
+    const void *src, u16 offset, u16 size);
 extern u32 MapGridGetMetatileIdAt(s32 x, s32 y)
     ;
-extern void FieldSpecialsMapGridSetMetatileIdAt(
-    s32 x, s32 y, u16 metatileId)
-    __asm__("MapGridSetMetatileIdAt");
+extern void MapGridSetMetatileIdAt(
+    s32 x, s32 y, u16 metatileId);
 
 void LoadLinkPartnerEventObjectSpritePalette(
     u8 graphicsId, u8 localEventId, u8 paletteNum);
@@ -4275,7 +4259,7 @@ void SpawnLinkPartnerEventObject(void)
         sizeof(coordOffsets));
 
     myLinkPlayerNumber = FieldSpecialsGetMultiplayerId();
-    playerFacingDirection = FieldSpecialsGetPlayerFacingDirection();
+    playerFacingDirection = GetPlayerFacingDirection();
 
     switch (playerFacingDirection)
     {
@@ -4326,7 +4310,7 @@ void SpawnLinkPartnerEventObject(void)
                 break;
             }
 
-            FieldSpecialsSpawnSpecialEventObjectParameterized(
+            SpawnSpecialEventObjectParameterized(
                 linkSpriteId,
                 movementTypes[j],
                 FS_LOCALID_BERRY_BLENDER_PLAYER_END - i,
@@ -4378,25 +4362,25 @@ void LoadLinkPartnerEventObjectSpritePalette(
             switch (graphicsId)
             {
             case FS_OBJ_EVENT_GFX_LINK_RS_BRENDAN:
-                FieldSpecialsLoadPalette(
+                LoadPalette(
                     gObjectEventPal_RubySapphireMay,
                     FS_OBJ_PLTT_OFFSET + FS_OBJ_PLTT_ID(adjustedPaletteNum),
                     FS_PLTT_SIZE_4BPP);
                 break;
             case FS_OBJ_EVENT_GFX_LINK_RS_MAY:
-                FieldSpecialsLoadPalette(
+                LoadPalette(
                     gObjectEventPal_May,
                     FS_OBJ_PLTT_OFFSET + FS_OBJ_PLTT_ID(adjustedPaletteNum),
                     FS_PLTT_SIZE_4BPP);
                 break;
             case FS_OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL:
-                FieldSpecialsLoadPalette(
+                LoadPalette(
                     gObjectEventPal_RubySapphireBrendan,
                     FS_OBJ_PLTT_OFFSET + FS_OBJ_PLTT_ID(adjustedPaletteNum),
                     FS_PLTT_SIZE_4BPP);
                 break;
             case FS_OBJ_EVENT_GFX_RIVAL_MAY_NORMAL:
-                FieldSpecialsLoadPalette(
+                LoadPalette(
                     gObjectEventPal_Brendan,
                     FS_OBJ_PLTT_OFFSET + FS_OBJ_PLTT_ID(adjustedPaletteNum),
                     FS_PLTT_SIZE_4BPP);
@@ -4415,12 +4399,12 @@ void MauvilleGymSpecial1(void)
     for (i = 0; i < 4; i++)
     {
         if (i == FieldSpecialsSpecialVar8004)
-            FieldSpecialsMapGridSetMetatileIdAt(
+            MapGridSetMetatileIdAt(
                 sMauvilleGymSwitchCoords[i].x,
                 sMauvilleGymSwitchCoords[i].y,
                 FS_MT_MAUVILLE_PRESSED_SWITCH);
         else
-            FieldSpecialsMapGridSetMetatileIdAt(
+            MapGridSetMetatileIdAt(
                 sMauvilleGymSwitchCoords[i].x,
                 sMauvilleGymSwitchCoords[i].y,
                 FS_MT_MAUVILLE_RAISED_SWITCH);
@@ -4441,94 +4425,94 @@ void MauvilleGymSpecial2(void)
             switch (MapGridGetMetatileIdAt(x, y))
             {
             case FS_MT_MAUVILLE_GREEN_H1_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H1_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H1_OFF);
                 break;
             case FS_MT_MAUVILLE_GREEN_H2_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H2_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H2_OFF);
                 break;
             case FS_MT_MAUVILLE_GREEN_H3_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H3_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H3_OFF);
                 break;
             case FS_MT_MAUVILLE_GREEN_H4_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H4_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H4_OFF);
                 break;
             case FS_MT_MAUVILLE_GREEN_H1_OFF:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H1_ON);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H1_ON);
                 break;
             case FS_MT_MAUVILLE_GREEN_H2_OFF:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H2_ON);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H2_ON);
                 break;
             case FS_MT_MAUVILLE_GREEN_H3_OFF:
-                FieldSpecialsMapGridSetMetatileIdAt(
+                MapGridSetMetatileIdAt(
                     x, y, FS_MT_MAUVILLE_GREEN_H3_ON | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_GREEN_H4_OFF:
-                FieldSpecialsMapGridSetMetatileIdAt(
+                MapGridSetMetatileIdAt(
                     x, y, FS_MT_MAUVILLE_GREEN_H4_ON | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_RED_H1_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H1_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H1_OFF);
                 break;
             case FS_MT_MAUVILLE_RED_H2_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H2_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H2_OFF);
                 break;
             case FS_MT_MAUVILLE_RED_H3_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H3_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H3_OFF);
                 break;
             case FS_MT_MAUVILLE_RED_H4_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H4_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H4_OFF);
                 break;
             case FS_MT_MAUVILLE_RED_H1_OFF:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H1_ON);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H1_ON);
                 break;
             case FS_MT_MAUVILLE_RED_H2_OFF:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H2_ON);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H2_ON);
                 break;
             case FS_MT_MAUVILLE_RED_H3_OFF:
-                FieldSpecialsMapGridSetMetatileIdAt(
+                MapGridSetMetatileIdAt(
                     x, y, FS_MT_MAUVILLE_RED_H3_ON | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_RED_H4_OFF:
-                FieldSpecialsMapGridSetMetatileIdAt(
+                MapGridSetMetatileIdAt(
                     x, y, FS_MT_MAUVILLE_RED_H4_ON | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_GREEN_V1_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(
+                MapGridSetMetatileIdAt(
                     x, y, FS_MT_MAUVILLE_POLE_BOTTOM_ON | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_GREEN_V2_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_FLOOR_TILE);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_FLOOR_TILE);
                 break;
             case FS_MT_MAUVILLE_RED_V1_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(
+                MapGridSetMetatileIdAt(
                     x, y, FS_MT_MAUVILLE_POLE_BOTTOM_OFF | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_RED_V2_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_FLOOR_TILE);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_FLOOR_TILE);
                 break;
             case FS_MT_MAUVILLE_POLE_BOTTOM_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(
+                MapGridSetMetatileIdAt(
                     x, y, FS_MT_MAUVILLE_GREEN_V1_ON | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_FLOOR_TILE:
                 if (MapGridGetMetatileIdAt(x, y - 1)
                     == FS_MT_MAUVILLE_GREEN_V1_ON)
-                    FieldSpecialsMapGridSetMetatileIdAt(
+                    MapGridSetMetatileIdAt(
                         x, y, FS_MT_MAUVILLE_GREEN_V2_ON | FS_MAPGRID_IMPASSABLE);
                 else
-                    FieldSpecialsMapGridSetMetatileIdAt(
+                    MapGridSetMetatileIdAt(
                         x, y, FS_MT_MAUVILLE_RED_V2_ON | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_POLE_BOTTOM_OFF:
-                FieldSpecialsMapGridSetMetatileIdAt(
+                MapGridSetMetatileIdAt(
                     x, y, FS_MT_MAUVILLE_RED_V1_ON | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_POLE_TOP_OFF:
-                FieldSpecialsMapGridSetMetatileIdAt(
+                MapGridSetMetatileIdAt(
                     x, y, FS_MT_MAUVILLE_POLE_TOP_ON | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_POLE_TOP_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_POLE_TOP_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_POLE_TOP_OFF);
                 break;
             }
         }
@@ -4547,7 +4531,7 @@ void MauvilleGymSpecial3(void)
 
     for (i = 3; i >= 0; i--)
     {
-        FieldSpecialsMapGridSetMetatileIdAt(
+        MapGridSetMetatileIdAt(
             switchCoords->x,
             switchCoords->y,
             FS_MT_MAUVILLE_PRESSED_SWITCH);
@@ -4561,43 +4545,43 @@ void MauvilleGymSpecial3(void)
             switch (MapGridGetMetatileIdAt(x, y))
             {
             case FS_MT_MAUVILLE_GREEN_H1_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H1_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H1_OFF);
                 break;
             case FS_MT_MAUVILLE_GREEN_H2_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H2_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H2_OFF);
                 break;
             case FS_MT_MAUVILLE_GREEN_H3_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H3_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H3_OFF);
                 break;
             case FS_MT_MAUVILLE_GREEN_H4_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H4_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H4_OFF);
                 break;
             case FS_MT_MAUVILLE_RED_H1_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H1_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H1_OFF);
                 break;
             case FS_MT_MAUVILLE_RED_H2_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H2_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H2_OFF);
                 break;
             case FS_MT_MAUVILLE_RED_H3_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H3_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H3_OFF);
                 break;
             case FS_MT_MAUVILLE_RED_H4_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H4_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_RED_H4_OFF);
                 break;
             case FS_MT_MAUVILLE_GREEN_V1_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(
+                MapGridSetMetatileIdAt(
                     x, y, FS_MT_MAUVILLE_POLE_BOTTOM_ON | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_RED_V1_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(
+                MapGridSetMetatileIdAt(
                     x, y, FS_MT_MAUVILLE_POLE_BOTTOM_OFF | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_GREEN_V2_ON:
             case FS_MT_MAUVILLE_RED_V2_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_FLOOR_TILE);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_FLOOR_TILE);
                 break;
             case FS_MT_MAUVILLE_POLE_TOP_ON:
-                FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_POLE_TOP_OFF);
+                MapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_POLE_TOP_OFF);
                 break;
             }
         }
@@ -4616,8 +4600,7 @@ extern const u8 sSlidingDoorNextFrameDelay[]
     ;
 extern const u16 sPetalburgGymSlidingDoorMetatiles[]
     ;
-extern void FieldSpecialsDrawWholeMapView(void)
-    __asm__("DrawWholeMapView");
+extern void DrawWholeMapView(void);
 
 void Task_PetalburgGym(u8 taskId);
 void PetalburgGymFunc(u8 roomNumber, u16 metatileId);
@@ -4645,7 +4628,7 @@ void Task_PetalburgGym(u8 taskId)
         if ((++sSlidingDoorFrame) == 5)
         {
             DestroyTask(taskId);
-            FieldSpecialsEnableBothScriptContexts();
+            EnableBothScriptContexts();
         }
     }
     else
@@ -4717,17 +4700,17 @@ void PetalburgGymFunc(u8 roomNumber, u16 metatileId)
 
     for (i = 0; i < nDoors; i++)
     {
-        FieldSpecialsMapGridSetMetatileIdAt(
+        MapGridSetMetatileIdAt(
             doorCoordsX[i] + 7,
             doorCoordsY[i] + 7,
             metatileId | 0xC00);
-        FieldSpecialsMapGridSetMetatileIdAt(
+        MapGridSetMetatileIdAt(
             doorCoordsX[i] + 7,
             doorCoordsY[i] + 8,
             (metatileId + 8) | 0xC00);
     }
 
-    FieldSpecialsDrawWholeMapView();
+    DrawWholeMapView();
 }
 #endif
 

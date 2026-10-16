@@ -942,12 +942,10 @@ u8 MetatileBehavior_IsSecretBaseGlitterMat(u8 behavior)
     ;
 u8 MetatileBehavior_IsSecretBaseSoundMat(u8 behavior)
     ;
-void FC_ScriptContext1_SetupScript(const u8 *script)
-    __asm__("ScriptContext1_SetupScript");
+void ScriptContext1_SetupScript(const u8 *script);
 void DoSecretBaseGlitterMatSparkle(void)
     ;
-void FC_PlayerGetDestCoords(s16 *x, s16 *y)
-    __asm__("PlayerGetDestCoords");
+void PlayerGetDestCoords(s16 *x, s16 *y);
 s32 MapGridGetMetatileIdAt(s32 x, s32 y)
     ;
 
@@ -1004,12 +1002,12 @@ u8 TryStartMiscWalkingScripts(u16 metatileBehavior)
 
     if (MetatileBehavior_IsCrackedFloorHole(metatileBehavior))
     {
-        FC_ScriptContext1_SetupScript(LilycoveCity_PokemonCenter_1F_EventScript_WarpOutByFavorLady);
+        ScriptContext1_SetupScript(LilycoveCity_PokemonCenter_1F_EventScript_WarpOutByFavorLady);
         return TRUE;
     }
     else if (MetatileBehavior_IsBattlePyramidWarp(metatileBehavior))
     {
-        FC_ScriptContext1_SetupScript(BattlePyramid_WarpToNextFloor);
+        ScriptContext1_SetupScript(BattlePyramid_WarpToNextFloor);
         return TRUE;
     }
     else if (MetatileBehavior_IsSecretBaseGlitterMat(metatileBehavior) == TRUE)
@@ -1019,7 +1017,7 @@ u8 TryStartMiscWalkingScripts(u16 metatileBehavior)
     }
     else if (MetatileBehavior_IsSecretBaseSoundMat(metatileBehavior) == TRUE)
     {
-        FC_PlayerGetDestCoords(&x, &y);
+        PlayerGetDestCoords(&x, &y);
         PlaySecretBaseMusicNoteMatSound(MapGridGetMetatileIdAt(x, y));
         return FALSE;
     }
@@ -1042,48 +1040,48 @@ u8 TryStartStepCountScript(u16 metatileBehavior)
     {
         if (UpdatePoisonStepCounter() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(Common_EventScript_WhiteOut);
+            ScriptContext1_SetupScript(Common_EventScript_WhiteOut);
             return TRUE;
         }
         if (ShouldEggHatch())
         {
             FC_IncrementGameStat(0xD);
-            FC_ScriptContext1_SetupScript(EventScript_EggHatch);
+            ScriptContext1_SetupScript(EventScript_EggHatch);
             return TRUE;
         }
         if (UnusualWeatherHasExpired() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(Common_EventScript_EndAbnormalWeather);
+            ScriptContext1_SetupScript(Common_EventScript_EndAbnormalWeather);
             return TRUE;
         }
         if (ShouldDoBrailleRegicePuzzle() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(IslandCave_EventScript_OpenRegiEntrance);
+            ScriptContext1_SetupScript(IslandCave_EventScript_OpenRegiEntrance);
             return TRUE;
         }
         if (ShouldDoWallyCall() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(MauvilleCity_EventScript_RegisterWallyCall);
+            ScriptContext1_SetupScript(MauvilleCity_EventScript_RegisterWallyCall);
             return TRUE;
         }
         if (ShouldDoWinonaCall() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(Route119_EventScript_ScottWonAtFortreeGymCall);
+            ScriptContext1_SetupScript(Route119_EventScript_ScottWonAtFortreeGymCall);
             return TRUE;
         }
         if (ShouldDoScottCall() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall);
+            ScriptContext1_SetupScript(LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall);
             return TRUE;
         }
         if (ShouldDoRoxanneCall() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(RustboroCity_Gym_EventScript_RegisterRoxanne);
+            ScriptContext1_SetupScript(RustboroCity_Gym_EventScript_RegisterRoxanne);
             return TRUE;
         }
         if (ShouldDoRivalRayquazaCall() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall);
+            ScriptContext1_SetupScript(MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall);
             return TRUE;
         }
     }
@@ -1092,7 +1090,7 @@ u8 TryStartStepCountScript(u16 metatileBehavior)
         return TRUE;
     if (CountSSTidalStep(1) == TRUE)
     {
-        FC_ScriptContext1_SetupScript(SSTidal_EventScript_CheckArrivalAnnouncement);
+        ScriptContext1_SetupScript(SSTidal_EventScript_CheckArrivalAnnouncement);
         return TRUE;
     }
     if (TryStartMatchCall())
