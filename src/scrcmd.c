@@ -1,8 +1,106 @@
 /* Batch5760: matching C functions from original ASM owner scrcmd. */
-#if defined(B5764_SCRCMD_SETMOVINGNPCID)
+#if defined(B5764_SCRCMD_SETMOVINGNPCID) || defined(B5961_SCRCMD_BULK_08098C54) || defined(B5961_SCRCMD_BULK_08098C58) || defined(B5961_SCRCMD_BULK_08098C5C) || defined(B5961_SCRCMD_BULK_08098CE4) || defined(B5961_SCRCMD_BULK_08098D08) || defined(B5961_SCRCMD_BULK_08099798) || defined(B5961_SCRCMD_BULK_080997F8) || defined(B5961_SCRCMD_BULK_08099804) || defined(B5961_SCRCMD_BULK_08099EF8) || defined(B5961_SCRCMD_BULK_0809A614) || defined(B5961_SCRCMD_BULK_0809A714) || defined(B5961_SCRCMD_BULK_0809A8E4) || defined(B5961_SCRCMD_BULK_0809AE14) || defined(B5961_SCRCMD_BULK_0809AEBC) || defined(B5961_SCRCMD_BULK_0809B3D4) || defined(B5961_SCRCMD_BULK_0809B48C) || defined(B5961_SCRCMD_BULK_0809B4B4)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
 #if defined(B5764_SCRCMD_SETMOVINGNPCID)
 extern u8 sMovingNpcId[];
 void SetMovingNpcId(u16 value) { *( u16 *)((u8 *)sMovingNpcId + 0) = (u16)value; }
+
+#elif defined(B5961_SCRCMD_BULK_08098C54)
+u32 ScrCmd_nop(void) { return 0; }
+__asm__(".size ScrCmd_nop, 4");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_08098C58)
+u32 ScrCmd_nop1(void) { return 0; }
+__asm__(".size ScrCmd_nop1, 4");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_08098C5C)
+extern void StopScript();
+u32 ScrCmd_end(void) { StopScript(); return 0; }
+__asm__(".size ScrCmd_end, 12");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_08098CE4)
+extern void ScriptContext1_Stop();
+u32 ScrCmd_waitstate(void) { ScriptContext1_Stop(); return 1; }
+__asm__(".size ScrCmd_waitstate, 12");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_08098D08)
+extern void ScriptReturn();
+u32 ScrCmd_return(void) { ScriptReturn(); return 0; }
+__asm__(".size ScrCmd_return, 12");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_08099798)
+extern void DoTimeBasedEvents();
+u32 ScrCmd_dotimebasedevents(void) { DoTimeBasedEvents(); return 0; }
+__asm__(".size ScrCmd_dotimebasedevents, 12");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_080997F8)
+extern void SetSav1WeatherFromCurrMapHeader();
+u32 ScrCmd_doweather(void) { SetSav1WeatherFromCurrMapHeader(); return 0; }
+__asm__(".size ScrCmd_doweather, 12");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_08099804)
+extern void DoCurrentWeather();
+u32 ScrCmd_resetweather(void) { DoCurrentWeather(); return 0; }
+__asm__(".size ScrCmd_resetweather, 12");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_08099EF8)
+extern void Overworld_ChangeMusicToDefault();
+u32 ScrCmd_fadedefaultbgm(void) { Overworld_ChangeMusicToDefault(); return 0; }
+__asm__(".size ScrCmd_fadedefaultbgm, 12");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_0809A614)
+extern void HideFieldMessageBox();
+u32 ScrCmd_closemessage(void) { HideFieldMessageBox(); return 0; }
+__asm__(".size ScrCmd_closemessage, 12");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_0809A714)
+u32 ScrCmd_erasebox(void) { return 0; }
+__asm__(".size ScrCmd_erasebox, 4");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_0809A8E4)
+extern void ScrCmd_bufferitemnameplural();
+u32 ScrCmd_mossdeepgym4(void) { ScrCmd_bufferitemnameplural(); return 0; }
+__asm__(".size ScrCmd_mossdeepgym4, 12");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_0809AE14)
+extern void HideMoneyBox();
+u32 ScrCmd_hidemoneybox(void) { HideMoneyBox(); return 0; }
+__asm__(".size ScrCmd_hidemoneybox, 12");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_0809AEBC)
+extern void BattleSetup_StartTrainerBattle();
+u32 ScrCmd_dotrainerbattle(void) { BattleSetup_StartTrainerBattle(); return 1; }
+__asm__(".size ScrCmd_dotrainerbattle, 12");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_0809B3D4)
+u32 ScrCmd_drawbox(void) { return 0; }
+__asm__(".size ScrCmd_drawbox, 4");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_0809B48C)
+extern void MossdeepGym_TurnEvents();
+u32 ScrCmd_turnrotatingtileobjects(void) { MossdeepGym_TurnEvents(); return 0; }
+__asm__(".size ScrCmd_turnrotatingtileobjects, 12");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5961_SCRCMD_BULK_0809B4B4)
+extern void FinishMossdeepGymTiles();
+u32 ScrCmd_buffercontesttype(void) { FinishMossdeepGymTiles(); return 0; }
+__asm__(".size ScrCmd_buffercontesttype, 12");
+__asm__(".text\n\t.align 2, 0");
 #endif
 #endif

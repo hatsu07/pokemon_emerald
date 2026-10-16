@@ -3,26 +3,11 @@
 .text
 .syntax unified
 
-	thumb_func_start ScrCmd_nop
-ScrCmd_nop:
-	movs r0, #0
-	bx lr
-	thumb_func_end ScrCmd_nop
+	.section .text.scrcmd_after_bulk_08098c54, "ax", %progbits
 
-	thumb_func_start ScrCmd_nop1
-ScrCmd_nop1:
-	movs r0, #0
-	bx lr
-	thumb_func_end ScrCmd_nop1
+	.section .text.scrcmd_after_bulk_08098c58, "ax", %progbits
 
-	thumb_func_start ScrCmd_end
-ScrCmd_end:
-	push {lr}
-	bl StopScript
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_end
+	.section .text.scrcmd_after_bulk_08098c5c, "ax", %progbits
 
 	thumb_func_start ScrCmd_gotonative
 ScrCmd_gotonative:
@@ -99,14 +84,7 @@ ScrCmd_callnative:
 	bx r1
 	thumb_func_end ScrCmd_callnative
 
-	thumb_func_start ScrCmd_waitstate
-ScrCmd_waitstate:
-	push {lr}
-	bl ScriptContext1_Stop
-	movs r0, #1
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_waitstate
+	.section .text.scrcmd_after_bulk_08098ce4, "ax", %progbits
 
 	thumb_func_start ScrCmd_goto
 ScrCmd_goto:
@@ -122,14 +100,7 @@ ScrCmd_goto:
 	bx r1
 	thumb_func_end ScrCmd_goto
 
-	thumb_func_start ScrCmd_return
-ScrCmd_return:
-	push {lr}
-	bl ScriptReturn
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_return
+	.section .text.scrcmd_after_bulk_08098d08, "ax", %progbits
 
 	thumb_func_start ScrCmd_call
 ScrCmd_call:
@@ -1563,14 +1534,7 @@ ScrCmd_initclock:
 	bx r1
 	thumb_func_end ScrCmd_initclock
 
-	thumb_func_start ScrCmd_dotimebasedevents
-ScrCmd_dotimebasedevents:
-	push {lr}
-	bl DoTimeBasedEvents
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_dotimebasedevents
+	.section .text.scrcmd_after_bulk_08099798, "ax", %progbits
 
 	thumb_func_start ScrCmd_gettime
 ScrCmd_gettime:
@@ -1614,23 +1578,9 @@ ScrCmd_setweather:
 	bx r1
 	thumb_func_end ScrCmd_setweather
 
-	thumb_func_start ScrCmd_doweather
-ScrCmd_doweather:
-	push {lr}
-	bl SetSav1WeatherFromCurrMapHeader
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_doweather
+	.section .text.scrcmd_after_bulk_080997f8, "ax", %progbits
 
-	thumb_func_start ScrCmd_resetweather
-ScrCmd_resetweather:
-	push {lr}
-	bl DoCurrentWeather
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_resetweather
+	.section .text.scrcmd_after_bulk_08099804, "ax", %progbits
 
 	thumb_func_start ScrCmd_setstepcallback
 ScrCmd_setstepcallback:
@@ -2522,14 +2472,7 @@ ScrCmd_savebgm:
 	bx r1
 	thumb_func_end ScrCmd_savebgm
 
-	thumb_func_start ScrCmd_fadedefaultbgm
-ScrCmd_fadedefaultbgm:
-	push {lr}
-	bl Overworld_ChangeMusicToDefault
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_fadedefaultbgm
+	.section .text.scrcmd_after_bulk_08099ef8, "ax", %progbits
 
 	thumb_func_start ScrCmd_fadenewbgm
 ScrCmd_fadenewbgm:
@@ -3457,14 +3400,7 @@ ScrCmd_waitmessage:
 _0809A610: .4byte IsFieldMessageBoxHidden
 	thumb_func_end ScrCmd_waitmessage
 
-	thumb_func_start ScrCmd_closemessage
-ScrCmd_closemessage:
-	push {lr}
-	bl HideFieldMessageBox
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_closemessage
+	.section .text.scrcmd_after_bulk_0809a614, "ax", %progbits
 
 	thumb_func_start WaitForAorBPress
 WaitForAorBPress:
@@ -3607,11 +3543,7 @@ _0809A708:
 	bx r1
 	thumb_func_end ScrCmd_multichoicedefault
 
-	thumb_func_start ScrCmd_erasebox
-ScrCmd_erasebox:
-	movs r0, #0
-	bx lr
-	thumb_func_end ScrCmd_erasebox
+	.section .text.scrcmd_after_bulk_0809a714, "ax", %progbits
 
 	thumb_func_start ScrCmd_multichoicegrid
 ScrCmd_multichoicegrid:
@@ -3855,14 +3787,7 @@ _0809A8DC: .4byte gStringVar4
 _0809A8E0: .4byte sScrCmdWork1
 	thumb_func_end ScrCmd_braillemessage
 
-	thumb_func_start ScrCmd_mossdeepgym4
-ScrCmd_mossdeepgym4:
-	push {lr}
-	bl ScrCmd_bufferitemnameplural
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_mossdeepgym4
+	.section .text.scrcmd_after_bulk_0809a8e4, "ax", %progbits
 
 	thumb_func_start ScrCmd_vmessage
 ScrCmd_vmessage:
@@ -4525,14 +4450,7 @@ _0809AE08:
 _0809AE10: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_showmoneybox
 
-	thumb_func_start ScrCmd_hidemoneybox
-ScrCmd_hidemoneybox:
-	push {lr}
-	bl HideMoneyBox
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_hidemoneybox
+	.section .text.scrcmd_after_bulk_0809ae14, "ax", %progbits
 
 	thumb_func_start ScrCmd_updatemoneybox
 ScrCmd_updatemoneybox:
@@ -4625,14 +4543,7 @@ ScrCmd_trainerbattle:
 	bx r1
 	thumb_func_end ScrCmd_trainerbattle
 
-	thumb_func_start ScrCmd_dotrainerbattle
-ScrCmd_dotrainerbattle:
-	push {lr}
-	bl BattleSetup_StartTrainerBattle
-	movs r0, #1
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_dotrainerbattle
+	.section .text.scrcmd_after_bulk_0809aebc, "ax", %progbits
 
 	thumb_func_start ScrCmd_gotobeatenscript
 ScrCmd_gotobeatenscript:
@@ -5312,11 +5223,7 @@ ScrCmd_addelevmenuitem:
 	bx r1
 	thumb_func_end ScrCmd_addelevmenuitem
 
-	thumb_func_start ScrCmd_drawbox
-ScrCmd_drawbox:
-	movs r0, #0
-	bx lr
-	thumb_func_end ScrCmd_drawbox
+	.section .text.scrcmd_after_bulk_0809b3d4, "ax", %progbits
 
 	thumb_func_start ScrCmd_checkcoins
 ScrCmd_checkcoins:
@@ -5416,14 +5323,7 @@ ScrCmd_mossdeepgym1:
 _0809B488: .4byte sMovingNpcId
 	thumb_func_end ScrCmd_mossdeepgym1
 
-	thumb_func_start ScrCmd_turnrotatingtileobjects
-ScrCmd_turnrotatingtileobjects:
-	push {lr}
-	bl MossdeepGym_TurnEvents
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_turnrotatingtileobjects
+	.section .text.scrcmd_after_bulk_0809b48c, "ax", %progbits
 
 	thumb_func_start ScrCmd_mossdeepgym3
 ScrCmd_mossdeepgym3:
@@ -5440,14 +5340,7 @@ ScrCmd_mossdeepgym3:
 	bx r1
 	thumb_func_end ScrCmd_mossdeepgym3
 
-	thumb_func_start ScrCmd_buffercontesttype
-ScrCmd_buffercontesttype:
-	push {lr}
-	bl FinishMossdeepGymTiles
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_buffercontesttype
+	.section .text.scrcmd_after_bulk_0809b4b4, "ax", %progbits
 
 	thumb_func_start ScrCmd_cmdD8
 ScrCmd_cmdD8:
