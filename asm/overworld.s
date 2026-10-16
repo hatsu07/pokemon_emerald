@@ -5512,24 +5512,7 @@ _08086CA0: .4byte gLinkPlayerObjectEvents
 
 	.section .text.overworld_after_iscableclubplayerunfrozen, "ax", %progbits
 
-	thumb_func_start CanCableClubPlayerPressStart
-CanCableClubPlayerPressStart:
-	push {lr}
-	ldrb r0, [r0, #2]
-	cmp r0, #2
-	beq _08086CC8
-	cmp r0, #0
-	bne _08086CCC
-_08086CC8:
-	movs r0, #1
-	b _08086CCE
-_08086CCC:
-	movs r0, #0
-_08086CCE:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end CanCableClubPlayerPressStart
+	.section .text.overworld_after_cableclub_state_cbc, "ax", %progbits
 
 
 	.section .text.overworld_after_trygettileeventscript, "ax", %progbits

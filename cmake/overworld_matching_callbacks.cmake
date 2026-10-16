@@ -107,6 +107,8 @@ add_agbcc_module(B5949_OVERWORLD_SETTER_B10 overworld_keyintercb_setter_b10 NO_A
     SOURCE overworld DEFINES B5949_OVERWORLD_SETTER_B10)
 add_agbcc_module(B5949_OVERWORLD_SEND_EXIT_ROOM_KEY overworld_keyintercb_sendexitroomkey NO_APPEND
     SOURCE overworld DEFINES B5949_OVERWORLD_SEND_EXIT_ROOM_KEY)
+add_agbcc_module(B5950_OVERWORLD_CABLECLUB_STATE_CBC overworld_cableclub_state_cbc NO_APPEND
+    SOURCE overworld DEFINES B5950_OVERWORLD_CABLECLUB_STATE_CBC)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -192,6 +194,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setstartedcableclubactivity)\n"
     "    \"${C_BUILD_DIR}/overworld_iscableclubplayerunfrozen.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_iscableclubplayerunfrozen)\n"
+    "    \"${C_BUILD_DIR}/overworld_cableclub_state_cbc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_cableclub_state_cbc)\n"
     "    \"${C_BUILD_DIR}/overworld_trygettileeventscript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_trygettileeventscript)\n"
     "    \"${C_BUILD_DIR}/overworld_initlinkplayerqueuescript.o\"(.text)\n"
@@ -278,6 +282,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_queueexitlinkroomkey.o"
         "${C_BUILD_DIR}/overworld_keyintercb_setter_b10.o"
         "${C_BUILD_DIR}/overworld_keyintercb_sendexitroomkey.o"
+        "${C_BUILD_DIR}/overworld_cableclub_state_cbc.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -333,4 +338,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_queueexitlinkroomkey.o"
         "${C_BUILD_DIR}/overworld_keyintercb_setter_b10.o"
         "${C_BUILD_DIR}/overworld_keyintercb_sendexitroomkey.o"
+        "${C_BUILD_DIR}/overworld_cableclub_state_cbc.o"
     VERBATIM)
