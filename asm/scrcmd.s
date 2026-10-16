@@ -717,118 +717,13 @@ ScrCmd_compare_var_to_var:
 	.section .text.scrcmd_after_bulk_0809936c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_080993b0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_080993f4, "ax", %progbits
-	thumb_func_start ScrCmd_checkitemtype
-ScrCmd_checkitemtype:
-	push {r4, lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r4, _08099460
-	bl GetPocketByItemId
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099460: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_checkitemtype
-
+	.section .text.scrcmd_after_bulk_08099438, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099464, "ax", %progbits
 	.section .text.scrcmd_after_bulk_080994a8, "ax", %progbits
-	thumb_func_start ScrCmd_givedecoration
-ScrCmd_givedecoration:
-	push {r4, lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r4, _08099514
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl DecorationAdd
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099514: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_givedecoration
-
-	thumb_func_start ScrCmd_takedecoration
-ScrCmd_takedecoration:
-	push {r4, lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r4, _08099540
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl DecorationRemove
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	strh r0, [r4]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099540: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_takedecoration
-
-	thumb_func_start ScrCmd_checkdecorspace
-ScrCmd_checkdecorspace:
-	push {r4, lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r4, _0809956C
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl DecorationCheckSpace
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809956C: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_checkdecorspace
-
-	thumb_func_start ScrCmd_checkdecor
-ScrCmd_checkdecor:
-	push {r4, lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r4, _08099598
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl CheckHasDecoration
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099598: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_checkdecor
-
+	.section .text.scrcmd_after_bulk_080994ec, "ax", %progbits
+	.section .text.scrcmd_after_bulk_08099518, "ax", %progbits
+	.section .text.scrcmd_after_bulk_08099544, "ax", %progbits
+	.section .text.scrcmd_after_bulk_08099570, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809959c, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_080995b0, "ax", %progbits
@@ -3154,28 +3049,7 @@ ScrCmd_givemon:
 _0809AC58: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_givemon
 
-	thumb_func_start ScrCmd_giveegg
-ScrCmd_giveegg:
-	push {r4, lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r4, _0809AC84
-	bl ScriptGiveEgg
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809AC84: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_giveegg
-
+	.section .text.scrcmd_after_bulk_0809ac5c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809ac88, "ax", %progbits
 	thumb_func_start ScrCmd_checkpartymove
 ScrCmd_checkpartymove:
@@ -3327,25 +3201,7 @@ _0809AE4C: .4byte gSaveBlock1Ptr
 
 	.section .text.scrcmd_after_bulk_0809afb8, "ax", %progbits
 
-	thumb_func_start ScrCmd_playslotmachine
-ScrCmd_playslotmachine:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0809AFF0
-	bl PlaySlotMachine
-	bl ScriptContext1_Stop
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809AFF0: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
-	thumb_func_end ScrCmd_playslotmachine
-
+	.section .text.scrcmd_after_bulk_0809afcc, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809aff4, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b030, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b05c, "ax", %progbits
