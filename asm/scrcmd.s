@@ -1621,38 +1621,7 @@ WaitForFanfareFinish:
 
 	.section .text.scrcmd_after_bulk_08099f18, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099f4c, "ax", %progbits
-	thumb_func_start ScrCmd_applymovement
-ScrCmd_applymovement:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ScriptReadWord
-	adds r3, r0, #0
-	lsls r0, r4, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _08099FAC
-	ldr r2, [r1]
-	ldrb r1, [r2, #5]
-	ldrb r2, [r2, #4]
-	bl ScriptMovement_StartObjectMovementScript
-	ldr r0, _08099FB0
-	strh r4, [r0]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099FAC: .4byte gSaveBlock1Ptr
-_08099FB0: .4byte sMovingNpcId
-	thumb_func_end ScrCmd_applymovement
-
+	.section .text.scrcmd_after_bulk_08099f70, "ax", %progbits
 	thumb_func_start ScrCmd_applymovement_at
 ScrCmd_applymovement_at:
 	push {r4, r5, lr}
@@ -1839,54 +1808,7 @@ ScrCmd_addobject_at:
 	.align 2, 0
 	thumb_func_end ScrCmd_addobject_at
 
-	thumb_func_start ScrCmd_setobjectxy
-ScrCmd_setobjectxy:
-	push {r4, r5, r6, lr}
-	sub sp, #4
-	adds r6, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r5, r0, #0
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	adds r0, r6, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r6, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	ldr r1, _0809A1DC
-	ldr r2, [r1]
-	ldrb r1, [r2, #5]
-	ldrb r2, [r2, #4]
-	lsls r4, r4, #0x10
-	asrs r4, r4, #0x10
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	str r0, [sp]
-	adds r0, r5, #0
-	adds r3, r4, #0
-	bl TryMoveEventObjectToMapCoords
-	movs r0, #0
-	add sp, #4
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A1DC: .4byte gSaveBlock1Ptr
-	thumb_func_end ScrCmd_setobjectxy
-
+	.section .text.scrcmd_after_bulk_0809a178, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a1e0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a238, "ax", %progbits
 	thumb_func_start ScrCmd_showobject_at
@@ -2477,31 +2399,7 @@ _0809A75C:
 
 	.section .text.scrcmd_after_bulk_0809a774, "ax", %progbits
 
-	thumb_func_start ScrCmd_showmonpic
-ScrCmd_showmonpic:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r3, [r4, #8]
-	ldrb r1, [r3]
-	adds r3, #1
-	str r3, [r4, #8]
-	ldrb r2, [r3]
-	adds r3, #1
-	str r3, [r4, #8]
-	bl ScriptMenu_ShowPokemonPic
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_showmonpic
-
+	.section .text.scrcmd_after_bulk_0809a780, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a7b0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a7d0, "ax", %progbits
 	thumb_func_start ScrCmd_braillemessage
