@@ -2089,37 +2089,7 @@ _0809A5A4:
 _0809A5C0: .4byte gTextFlags
 	thumb_func_end ScrCmd_messageautoscroll
 
-	thumb_func_start ScrCmd_cmdDB
-ScrCmd_cmdDB:
-	push {r4, r5, lr}
-	sub sp, #0xc
-	adds r5, r0, #0
-	bl ScriptReadWord
-	adds r4, r0, #0
-	cmp r4, #0
-	bne _0809A5D6
-	ldr r4, [r5, #0x64]
-_0809A5D6:
-	bl LoadMessageBoxAndBorderGfx
-	movs r0, #0
-	movs r1, #1
-	bl ClearDialogWindowAndFrame
-	movs r0, #2
-	str r0, [sp]
-	movs r0, #0
-	str r0, [sp, #4]
-	str r0, [sp, #8]
-	movs r1, #1
-	adds r2, r4, #0
-	movs r3, #0
-	bl AddTextPrinterParameterized
-	movs r0, #0
-	add sp, #0xc
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_cmdDB
-
+	.section .text.scrcmd_after_bulk_0809a5c4, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a600, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a614, "ax", %progbits
 
