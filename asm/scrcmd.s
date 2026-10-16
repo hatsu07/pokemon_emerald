@@ -1757,110 +1757,14 @@ _0809A0C4: .4byte WaitForMovementFinish
 	thumb_func_end ScrCmd_waitmovement_at
 
 	.section .text.scrcmd_after_bulk_0809a0c8, "ax", %progbits
-	thumb_func_start ScrCmd_removeobject_at
-ScrCmd_removeobject_at:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r3, [r4, #8]
-	ldrb r2, [r3]
-	adds r3, #1
-	str r3, [r4, #8]
-	ldrb r1, [r3]
-	adds r3, #1
-	str r3, [r4, #8]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl RemoveEventObjectByLocalIdAndMap
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_removeobject_at
-
+	.section .text.scrcmd_after_bulk_0809a0f0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a120, "ax", %progbits
-	thumb_func_start ScrCmd_addobject_at
-ScrCmd_addobject_at:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r3, [r4, #8]
-	ldrb r2, [r3]
-	adds r3, #1
-	str r3, [r4, #8]
-	ldrb r1, [r3]
-	adds r3, #1
-	str r3, [r4, #8]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl TrySpawnEventObject
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_addobject_at
-
+	.section .text.scrcmd_after_bulk_0809a148, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a178, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a1e0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a238, "ax", %progbits
-	thumb_func_start ScrCmd_showobject_at
-ScrCmd_showobject_at:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r3, [r4, #8]
-	ldrb r2, [r3]
-	adds r3, #1
-	str r3, [r4, #8]
-	ldrb r1, [r3]
-	adds r3, #1
-	str r3, [r4, #8]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r3, #0
-	bl npc_by_local_id_and_map_set_field_1_bit_x20
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_showobject_at
-
-	thumb_func_start ScrCmd_hideobject_at
-ScrCmd_hideobject_at:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r3, [r4, #8]
-	ldrb r2, [r3]
-	adds r3, #1
-	str r3, [r4, #8]
-	ldrb r1, [r3]
-	adds r3, #1
-	str r3, [r4, #8]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r3, #1
-	bl npc_by_local_id_and_map_set_field_1_bit_x20
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_hideobject_at
-
+	.section .text.scrcmd_after_bulk_0809a260, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809a290, "ax", %progbits
 	thumb_func_start ScrCmd_setobjectpriority
 ScrCmd_setobjectpriority:
 	push {r4, r5, lr}
@@ -3174,34 +3078,7 @@ _0809B2F6:
 	.section .text.scrcmd_after_bulk_0809b2fc, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b310, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b354, "ax", %progbits
-	thumb_func_start ScrCmd_addelevmenuitem
-ScrCmd_addelevmenuitem:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r0, [r4, #8]
-	adds r0, #1
-	str r0, [r4, #8]
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_addelevmenuitem
-
+	.section .text.scrcmd_after_bulk_0809b398, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b3d4, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809b3d8, "ax", %progbits
