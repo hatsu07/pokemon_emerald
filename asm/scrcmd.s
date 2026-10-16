@@ -9,19 +9,7 @@
 
 	.section .text.scrcmd_after_bulk_08098c5c, "ax", %progbits
 
-	thumb_func_start ScrCmd_gotonative
-ScrCmd_gotonative:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadWord
-	adds r1, r0, #0
-	adds r0, r4, #0
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_gotonative
+	.section .text.scrcmd_after_bulk_08098c68, "ax", %progbits
 
 	thumb_func_start ScrCmd_special
 ScrCmd_special:
@@ -74,47 +62,15 @@ ScrCmd_cmdDA:
 _08098CD0: .4byte gSpecials
 	thumb_func_end ScrCmd_cmdDA
 
-	thumb_func_start ScrCmd_callnative
-ScrCmd_callnative:
-	push {lr}
-	bl ScriptReadWord
-	bl _call_via_r0
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_callnative
+	.section .text.scrcmd_after_bulk_08098cd4, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_08098ce4, "ax", %progbits
 
-	thumb_func_start ScrCmd_goto
-ScrCmd_goto:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadWord
-	adds r1, r0, #0
-	adds r0, r4, #0
-	bl ScriptJump
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_goto
+	.section .text.scrcmd_after_bulk_08098cf0, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_08098d08, "ax", %progbits
 
-	thumb_func_start ScrCmd_call
-ScrCmd_call:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadWord
-	adds r1, r0, #0
-	adds r0, r4, #0
-	bl ScriptCall
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_call
+	.section .text.scrcmd_after_bulk_08098d14, "ax", %progbits
 
 	thumb_func_start ScrCmd_goto_if
 ScrCmd_goto_if:
@@ -3589,25 +3545,9 @@ _0809A75C:
 	bx r1
 	thumb_func_end ScrCmd_multichoicegrid
 
-	thumb_func_start ScrCmd_drawboxtext
-ScrCmd_drawboxtext:
-	ldr r1, [r0, #8]
-	adds r1, #4
-	str r1, [r0, #8]
-	movs r0, #0
-	bx lr
-	.align 2, 0
-	thumb_func_end ScrCmd_drawboxtext
+	.section .text.scrcmd_after_bulk_0809a768, "ax", %progbits
 
-	thumb_func_start ScrCmd_mossdeepgym2
-ScrCmd_mossdeepgym2:
-	ldr r1, [r0, #8]
-	adds r1, #4
-	str r1, [r0, #8]
-	movs r0, #0
-	bx lr
-	.align 2, 0
-	thumb_func_end ScrCmd_mossdeepgym2
+	.section .text.scrcmd_after_bulk_0809a774, "ax", %progbits
 
 	thumb_func_start ScrCmd_showmonpic
 ScrCmd_showmonpic:
@@ -4647,15 +4587,7 @@ ScrCmd_setwildbattle:
 	.align 2, 0
 	thumb_func_end ScrCmd_setwildbattle
 
-	thumb_func_start ScrCmd_dowildbattle
-ScrCmd_dowildbattle:
-	push {lr}
-	bl BattleSetup_StartScriptedWildBattle
-	bl ScriptContext1_Stop
-	movs r0, #1
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_dowildbattle
+	.section .text.scrcmd_after_bulk_0809af80, "ax", %progbits
 
 	thumb_func_start ScrCmd_pokemart
 ScrCmd_pokemart:
@@ -4765,35 +4697,11 @@ ScrCmd_getpricereduction:
 _0809B058: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_getpricereduction
 
-	thumb_func_start ScrCmd_showcontestresults
-ScrCmd_showcontestresults:
-	push {lr}
-	bl ChooseContestMon
-	bl ScriptContext1_Stop
-	movs r0, #1
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_showcontestresults
+	.section .text.scrcmd_after_bulk_0809b05c, "ax", %progbits
 
-	thumb_func_start ScrCmd_startcontest
-ScrCmd_startcontest:
-	push {lr}
-	bl StartContest
-	bl ScriptContext1_Stop
-	movs r0, #1
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_startcontest
+	.section .text.scrcmd_after_bulk_0809b06c, "ax", %progbits
 
-	thumb_func_start ScrCmd_choosecontestmon
-ScrCmd_choosecontestmon:
-	push {lr}
-	bl ShowContestResults
-	bl ScriptContext1_Stop
-	movs r0, #1
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_choosecontestmon
+	.section .text.scrcmd_after_bulk_0809b07c, "ax", %progbits
 
 	thumb_func_start ScrCmd_contestlinktransfer
 ScrCmd_contestlinktransfer:
