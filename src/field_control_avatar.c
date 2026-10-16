@@ -1128,10 +1128,6 @@ struct FC_BgEventFrontCompat
 };
 
 extern struct FC_PlayerAvatarInputCompat FC_PlayerAvatar __asm__("gPlayerAvatar");
-extern u16 FC_SpecialVarLastTalked __asm__("gSpecialVar_LastTalked");
-extern u16 FC_SpecialVarFacing __asm__("gSpecialVar_Facing");
-extern u8 FC_SelectedObjectEvent __asm__("sRuntimeWork21");
-extern struct FC_ObjectEventFrontCompat FC_ObjectEvents[] __asm__("gObjectEvents");
 extern u8 FC_MapHeaderBytes[] __asm__("gMapHeader");
 extern u16 gSpecialVar_0x8004 ;
 extern u16 gSpecialVar_0x8005 ;
@@ -1215,7 +1211,6 @@ extern const u8 FrontierUtil_Text_UnusedMysteryLines[] ;
 extern const u8 Common_EventScript_FindItem[] ;
 extern const u8 SecretBase_EventScript_TryUseSecretPower[] ;
 extern const u8 PlayersHouse_1F_EventScript_WatchTV[] ;
-extern const u8 FC_EventScript_PC[] __asm__("Common_EventScript_PlayerPCAndSigns");
 extern const u8 EventScript_ClosedSootopolisDoor[] ;
 extern const u8 SkyPillar_Outside_EventScript_DoorIsClosed[] ;
 extern const u8 EventScript_PokeBlockFeeder[] ;
@@ -1233,8 +1228,6 @@ extern const u8 CableClub_EventScript_CheckWirelessClub[] ;
 extern const u8 CableClub_EventScript_OpenWirelessCommunicationScreen[] ;
 extern const u8 Questionnaire_EventScript_TryEnableMysteryWordFeature[] ;
 extern const u8 EventScript_TrainerHillTimer[] ;
-extern const u8 FC_SecretBase_EventScript_PC[] __asm__("SecretBase_EventScript_BootUpPC");
-extern const u8 FC_SecretBase_EventScript_RecordMixingPC[] __asm__("SecretBase_EventScript_BootUpRecordMixingPC");
 extern const u8 SecretBase_EventScript_TurnOnPCFieldEffect[] ;
 extern const u8 SecretBase_EventScript_ShowDecorationDescription[] ;
 extern const u8 Common_EventScript_TryUseSurf[] ;
@@ -1296,8 +1289,8 @@ s32 ProcessPlayerFieldInput(struct FieldInput *input)
     u8 playerDirection;
     u16 metatileBehavior;
 
-    FC_SpecialVarLastTalked = 0;
-    FC_SelectedObjectEvent = 0;
+    gSpecialVar_LastTalked = 0;
+    sRuntimeWork21 = 0;
 
     playerDirection = GetPlayerFacingDirection();
     FC_GetPlayerPosition(&position);
@@ -1359,7 +1352,7 @@ const u8 *GetInteractedEventObjectScript(struct MapPosition *position, u8 metati
     const u8 *script;
 
     objectEventId = FC_GetEventObjectIdByXYZ(position->x, position->y, position->height);
-    if (objectEventId == 16 || FC_ObjectEvents[objectEventId].localId == 0xFF)
+    if (objectEventId == 16 || gObjectEvents[objectEventId].localId == 0xFF)
     {
         if (FC_MetatileBehavior_IsCounter(metatileBehavior) != TRUE)
             return NULL;
@@ -1368,20 +1361,20 @@ const u8 *GetInteractedEventObjectScript(struct MapPosition *position, u8 metati
             position->x + gDirectionToVectors[direction].x,
             position->y + gDirectionToVectors[direction].y,
             position->height);
-        if (objectEventId == 16 || FC_ObjectEvents[objectEventId].localId == 0xFF)
+        if (objectEventId == 16 || gObjectEvents[objectEventId].localId == 0xFF)
             return NULL;
     }
 
-    FC_SelectedObjectEvent = objectEventId;
-    FC_SpecialVarLastTalked = FC_ObjectEvents[objectEventId].localId;
-    FC_SpecialVarFacing = direction;
+    sRuntimeWork21 = objectEventId;
+    gSpecialVar_LastTalked = gObjectEvents[objectEventId].localId;
+    gSpecialVar_Facing = direction;
 
     if (InTrainerHill() == TRUE)
         script = GetTrainerHillTrainerScript();
     else
         script = FC_GetEventObjectScriptPointerByEventObjectId(objectEventId);
 
-    script = GetRamScript(FC_SpecialVarLastTalked, script);
+    script = GetRamScript(gSpecialVar_LastTalked, script);
     return script;
 }
 #endif
@@ -1454,7 +1447,7 @@ const u8 *GetInteractedMetatileScript(
     if (MetatileBehavior_IsPlayerFacingTVScreen(metatileBehavior, direction) == TRUE)
         return PlayersHouse_1F_EventScript_WatchTV;
     if (MetatileBehavior_IsPC(metatileBehavior) == TRUE)
-        return FC_EventScript_PC;
+        return Common_EventScript_PlayerPCAndSigns;
     if (MetatileBehavior_IsClosedSootopolisDoor(metatileBehavior) == TRUE)
         return EventScript_ClosedSootopolisDoor;
     if (MetatileBehavior_IsClosedSkyPillarDoor(metatileBehavior) == TRUE)
@@ -1496,9 +1489,9 @@ const u8 *GetInteractedMetatileScript(
     if (elevation == FC_MapGridGetZCoordAt(position->x, position->y))
     {
         if (MetatileBehavior_IsSecretBasePC(metatileBehavior) == TRUE)
-            return FC_SecretBase_EventScript_PC;
+            return SecretBase_EventScript_BootUpPC;
         if (MetatileBehavior_IsRecordMixingSecretBasePC(metatileBehavior) == TRUE)
-            return FC_SecretBase_EventScript_RecordMixingPC;
+            return SecretBase_EventScript_BootUpRecordMixingPC;
         if (MetatileBehavior_IsSecretBaseSandOrnament(metatileBehavior) == TRUE)
             return SecretBase_EventScript_TurnOnPCFieldEffect;
         if (MetatileBehavior_IsSecretBaseShieldOrToyTV(metatileBehavior) == TRUE)
