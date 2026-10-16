@@ -953,11 +953,11 @@ s32 MapGridGetMetatileIdAt(s32 x, s32 y)
 
 u32 InUnionRoom(void) ;
 void IncrementRematchStepCounter(void) ;
-void FC_UpdateHappinessStepCounter(void) __asm__("UpdateHappinessStepCounter");
+void UpdateHappinessStepCounter(void);
 void UpdateFarawayIslandStepCounter(void) ;
-u8 FC_MetatileBehavior_IsForcedMovementTile(u8 behavior)
+u8 MetatileBehavior_IsForcedMovementTile(u8 behavior)
     __asm__("MetatileBehavior_IsForcedMovementTile");
-u8 FC_UpdatePoisonStepCounter(void) __asm__("UpdatePoisonStepCounter");
+u8 UpdatePoisonStepCounter(void);
 u8 ShouldEggHatch(void) ;
 void FC_IncrementGameStat(u8 statId) __asm__("IncrementGameStat");
 u8 UnusualWeatherHasExpired(void) ;
@@ -1034,13 +1034,13 @@ u8 TryStartStepCountScript(u16 metatileBehavior)
         return FALSE;
 
     IncrementRematchStepCounter();
-    FC_UpdateHappinessStepCounter();
+    UpdateHappinessStepCounter();
     UpdateFarawayIslandStepCounter();
 
     if (!(gPlayerAvatar.flags & 0x40)
-     && !FC_MetatileBehavior_IsForcedMovementTile(metatileBehavior))
+     && !MetatileBehavior_IsForcedMovementTile(metatileBehavior))
     {
-        if (FC_UpdatePoisonStepCounter() == TRUE)
+        if (UpdatePoisonStepCounter() == TRUE)
         {
             FC_ScriptContext1_SetupScript(Common_EventScript_WhiteOut);
             return TRUE;
@@ -1133,35 +1133,35 @@ extern u16 gSpecialVar_0x8004 ;
 extern u16 gSpecialVar_0x8005 ;
 /* Reuse the canonical gDirectionToVectors declaration already present above. */
 
-u16 FC_GetPlayerCurMetatileBehavior(s32 runningState) __asm__("GetPlayerCurMetatileBehavior");
-u8 FC_MetatileBehavior_IsForcedMovementTile(u8 behavior) __asm__("MetatileBehavior_IsForcedMovementTile");
+u16 GetPlayerCurMetatileBehavior(s32 runningState);
+u8 MetatileBehavior_IsForcedMovementTile(u8 behavior);
 s16 GetPlayerSpeed(void) ;
 u8 GetPlayerFacingDirection(void) ;
 u8 CheckForTrainersWantingBattle(void) ;
 u8 TryRunOnFrameMapScript(void) ;
-u32 FC_TrySetupDiveEmergeScript(void) __asm__("TrySetupDiveEmergeScript");
+u32 TrySetupDiveEmergeScript(void);
 void FC_IncrementGameStat(u8 statId) __asm__("IncrementGameStat");
 void IncrementBirthIslandRockStepCount(void) ;
-u8 FC_TryStartStepBasedScript(struct MapPosition *position, u16 behavior, u16 direction) __asm__("TryStartStepBasedScript");
-u8 FC_CheckStandardWildEncounter(u16 behavior) __asm__("CheckStandardWildEncounter");
-u8 FC_TryArrowWarp(struct MapPosition *position, u16 behavior, u8 direction) __asm__("TryArrowWarp");
-u8 FC_TryStartInteractionScript(struct MapPosition *position, u16 behavior, u8 direction) __asm__("TryStartInteractionScript");
-u8 FC_TryDoorWarp(struct MapPosition *position, u16 behavior, u8 direction) __asm__("TryDoorWarp");
-u32 FC_TrySetupDiveDownScript(void) __asm__("TrySetupDiveDownScript");
-void FC_PlaySE(u16 songNum) __asm__("PlaySE");
+u8 TryStartStepBasedScript(struct MapPosition *position, u16 behavior, u16 direction);
+u8 CheckStandardWildEncounter(u16 behavior);
+u8 TryArrowWarp(struct MapPosition *position, u16 behavior, u8 direction);
+u8 TryStartInteractionScript(struct MapPosition *position, u16 behavior, u8 direction);
+u8 TryDoorWarp(struct MapPosition *position, u16 behavior, u8 direction);
+u32 TrySetupDiveDownScript(void);
+void PlaySE(u16 songNum);
 void ShowStartMenu(void) ;
 u8 UseRegisteredKeyItemOnField(void) ;
 
-u8 FC_GetEventObjectIdByXYZ(u16 x, u16 y, u8 elevation) __asm__("GetEventObjectIdByXYZ");
-u8 FC_MetatileBehavior_IsCounter(u8 behavior) __asm__("MetatileBehavior_IsCounter");
+u8 GetEventObjectIdByXYZ(u16 x, u16 y, u8 elevation);
+u8 MetatileBehavior_IsCounter(u8 behavior);
 u32 InTrainerHill(void) ;
 const u8 *GetTrainerHillTrainerScript(void) ;
-const u8 *FC_GetEventObjectScriptPointerByEventObjectId(u8 objectEventId) __asm__("GetEventObjectScriptPointerByEventObjectId");
+const u8 *GetEventObjectScriptPointerByEventObjectId(u8 objectEventId);
 const u8 *GetRamScript(u8 localId, const u8 *script) ;
 
 const struct FC_BgEventFrontCompat *FC_GetBackgroundEventAtPosition(
     void *mapHeader, u16 x, u16 y, u8 elevation) __asm__("GetBackgroundEventAtPosition");
-u8 FC_FlagGet(u16 flagId) __asm__("FlagGet");
+u8 FlagGet(u16 flagId);
 u8 TrySetCurSecretBase(void) ;
 
 u8 MetatileBehavior_IsPlayerFacingTVScreen(u8 behavior, u8 direction) ;
@@ -1184,7 +1184,7 @@ u8 MetatileBehavior_IsPlayerFacingWirelessBoxResults(u8 behavior, u8 direction) 
 u8 MetatileBehavior_IsCableBoxResults2(u8 behavior, u8 direction) ;
 u8 MetatileBehavior_IsQuestionnaire(u8 behavior) ;
 u8 MetatileBehavior_IsTrainerHillTimer(u8 behavior) ;
-u8 FC_MapGridGetZCoordAt(s32 x, s32 y) __asm__("MapGridGetZCoordAt");
+u8 MapGridGetZCoordAt(s32 x, s32 y);
 u8 MetatileBehavior_IsSecretBasePC(u8 behavior) ;
 u8 MetatileBehavior_IsRecordMixingSecretBasePC(u8 behavior) ;
 u8 MetatileBehavior_IsSecretBaseSandOrnament(u8 behavior) ;
@@ -1236,8 +1236,8 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
 {
     u8 tileTransitionState = FC_PlayerAvatar.tileTransitionState;
     u8 runningState = FC_PlayerAvatar.runningState;
-    u8 forcedMove = FC_MetatileBehavior_IsForcedMovementTile(
-        FC_GetPlayerCurMetatileBehavior(runningState));
+    u8 forcedMove = MetatileBehavior_IsForcedMovementTile(
+        GetPlayerCurMetatileBehavior(runningState));
 
     if ((tileTransitionState == 2 && forcedMove == FALSE) || tileTransitionState == 0)
     {
@@ -1298,40 +1298,40 @@ s32 ProcessPlayerFieldInput(struct FieldInput *input)
     if (TryRunOnFrameMapScript() == TRUE)
         return TRUE;
 
-    if (input->pressedBButton && FC_TrySetupDiveEmergeScript() == TRUE)
+    if (input->pressedBButton && TrySetupDiveEmergeScript() == TRUE)
         return TRUE;
     if (input->tookStep)
     {
         FC_IncrementGameStat(5);
         IncrementBirthIslandRockStepCount();
-        if (FC_TryStartStepBasedScript(&position, metatileBehavior, playerDirection) == TRUE)
+        if (TryStartStepBasedScript(&position, metatileBehavior, playerDirection) == TRUE)
             return TRUE;
     }
     if (input->checkStandardWildEncounter
-     && FC_CheckStandardWildEncounter(metatileBehavior) == TRUE)
+     && CheckStandardWildEncounter(metatileBehavior) == TRUE)
         return TRUE;
     if (input->heldDirection && input->dpadDirection == playerDirection)
     {
-        if (FC_TryArrowWarp(&position, metatileBehavior, playerDirection) == TRUE)
+        if (TryArrowWarp(&position, metatileBehavior, playerDirection) == TRUE)
             return TRUE;
     }
 
     GetInFrontOfPlayerPosition(&position);
     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
     if (input->pressedAButton
-     && FC_TryStartInteractionScript(&position, metatileBehavior, playerDirection) == TRUE)
+     && TryStartInteractionScript(&position, metatileBehavior, playerDirection) == TRUE)
         return TRUE;
 
     if (input->heldDirection2 && input->dpadDirection == playerDirection)
     {
-        if (FC_TryDoorWarp(&position, metatileBehavior, playerDirection) == TRUE)
+        if (TryDoorWarp(&position, metatileBehavior, playerDirection) == TRUE)
             return TRUE;
     }
-    if (input->pressedAButton && FC_TrySetupDiveDownScript() == TRUE)
+    if (input->pressedAButton && TrySetupDiveDownScript() == TRUE)
         return TRUE;
     if (input->pressedStartButton)
     {
-        FC_PlaySE(6);
+        PlaySE(6);
         ShowStartMenu();
         return TRUE;
     }
@@ -1348,13 +1348,13 @@ const u8 *GetInteractedEventObjectScript(struct MapPosition *position, u8 metati
     u8 objectEventId;
     const u8 *script;
 
-    objectEventId = FC_GetEventObjectIdByXYZ(position->x, position->y, position->height);
+    objectEventId = GetEventObjectIdByXYZ(position->x, position->y, position->height);
     if (objectEventId == 16 || gObjectEvents[objectEventId].localId == 0xFF)
     {
-        if (FC_MetatileBehavior_IsCounter(metatileBehavior) != TRUE)
+        if (MetatileBehavior_IsCounter(metatileBehavior) != TRUE)
             return NULL;
 
-        objectEventId = FC_GetEventObjectIdByXYZ(
+        objectEventId = GetEventObjectIdByXYZ(
             position->x + gDirectionToVectors[direction].x,
             position->y + gDirectionToVectors[direction].y,
             position->height);
@@ -1369,7 +1369,7 @@ const u8 *GetInteractedEventObjectScript(struct MapPosition *position, u8 metati
     if (InTrainerHill() == TRUE)
         script = GetTrainerHillTrainerScript();
     else
-        script = FC_GetEventObjectScriptPointerByEventObjectId(objectEventId);
+        script = GetEventObjectScriptPointerByEventObjectId(objectEventId);
 
     script = GetRamScript(gSpecialVar_LastTalked, script);
     return script;
@@ -1418,7 +1418,7 @@ const u8 *GetInteractedBackgroundEventScript(
     case 7:
         gSpecialVar_0x8004 = (bgEvent->data >> 16) + 0x1F4;
         gSpecialVar_0x8005 = bgEvent->data;
-        if (FC_FlagGet(gSpecialVar_0x8004) == TRUE)
+        if (FlagGet(gSpecialVar_0x8004) == TRUE)
             return NULL;
         return Common_EventScript_FindItem;
     case 8:
@@ -1483,7 +1483,7 @@ const u8 *GetInteractedMetatileScript(
         return EventScript_TrainerHillTimer;
 
     elevation = position->height;
-    if (elevation == FC_MapGridGetZCoordAt(position->x, position->y))
+    if (elevation == MapGridGetZCoordAt(position->x, position->y))
     {
         if (MetatileBehavior_IsSecretBasePC(metatileBehavior) == TRUE)
             return SecretBase_EventScript_BootUpPC;
@@ -1523,14 +1523,14 @@ const u8 *GetInteractedMetatileScript(
 const u8 *GetInteractedWaterScript(
     struct MapPosition *unused1, u8 metatileBehavior, u8 direction)
 {
-    if (FC_FlagGet(0x086B) == TRUE
+    if (FlagGet(0x086B) == TRUE
      && PartyHasMonWithSurf() == TRUE
      && IsPlayerFacingSurfableFishableWater() == TRUE)
         return Common_EventScript_TryUseSurf;
 
     if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE)
     {
-        if (FC_FlagGet(0x086E) == TRUE && IsPlayerSurfingNorth() == TRUE)
+        if (FlagGet(0x086E) == TRUE && IsPlayerSurfingNorth() == TRUE)
             return EventScript_UseWaterfall;
         else
             return EventScript_CannotUseWaterfall;
