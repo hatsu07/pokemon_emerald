@@ -420,20 +420,7 @@ ScrCmd_killscript:
 	.align 2, 0
 	thumb_func_end ScrCmd_killscript
 
-	thumb_func_start ScrCmd_setmysteryeventstatus
-ScrCmd_setmysteryeventstatus:
-	push {lr}
-	ldr r1, [r0, #8]
-	ldrb r2, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	adds r0, r2, #0
-	bl SetMysteryEventScriptStatus
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_setmysteryeventstatus
+	.section .text.scrcmd_after_bulk_08098fb4, "ax", %progbits
 
 	thumb_func_start ScrCmd_loadword
 ScrCmd_loadword:
@@ -1215,29 +1202,9 @@ ScrCmd_checkdecor:
 _08099598: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_checkdecor
 
-	thumb_func_start ScrCmd_setflag
-ScrCmd_setflag:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl FlagSet
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_setflag
+	.section .text.scrcmd_after_bulk_0809959c, "ax", %progbits
 
-	thumb_func_start ScrCmd_clearflag
-ScrCmd_clearflag:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl FlagClear
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_clearflag
+	.section .text.scrcmd_after_bulk_080995b0, "ax", %progbits
 
 	thumb_func_start ScrCmd_checkflag
 ScrCmd_checkflag:
@@ -1255,51 +1222,11 @@ ScrCmd_checkflag:
 	.align 2, 0
 	thumb_func_end ScrCmd_checkflag
 
-	thumb_func_start ScrCmd_incrementgamestat
-ScrCmd_incrementgamestat:
-	push {lr}
-	ldr r1, [r0, #8]
-	ldrb r2, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	adds r0, r2, #0
-	bl IncrementGameStat
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_incrementgamestat
+	.section .text.scrcmd_after_bulk_080995e0, "ax", %progbits
 
-	thumb_func_start ScrCmd_animateflash
-ScrCmd_animateflash:
-	push {lr}
-	ldr r1, [r0, #8]
-	ldrb r2, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	adds r0, r2, #0
-	bl AnimateFlash
-	bl ScriptContext1_Stop
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_animateflash
+	.section .text.scrcmd_after_bulk_080995f8, "ax", %progbits
 
-	thumb_func_start ScrCmd_setflashradius
-ScrCmd_setflashradius:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl Overworld_SetFlashLevel
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_setflashradius
+	.section .text.scrcmd_after_bulk_08099614, "ax", %progbits
 
 	thumb_func_start IsPaletteNotActive
 IsPaletteNotActive:
@@ -1519,54 +1446,15 @@ _080997D4: .4byte gSpecialVar_0x8001
 _080997D8: .4byte gSpecialVar_0x8002
 	thumb_func_end ScrCmd_gettime
 
-	thumb_func_start ScrCmd_setweather
-ScrCmd_setweather:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl SetSav1Weather
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_setweather
+	.section .text.scrcmd_after_bulk_080997dc, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_080997f8, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_08099804, "ax", %progbits
 
-	thumb_func_start ScrCmd_setstepcallback
-ScrCmd_setstepcallback:
-	push {lr}
-	ldr r1, [r0, #8]
-	ldrb r2, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	adds r0, r2, #0
-	bl ActivatePerStepCallback
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_setstepcallback
+	.section .text.scrcmd_after_bulk_08099810, "ax", %progbits
 
-	thumb_func_start ScrCmd_setmaplayoutindex
-ScrCmd_setmaplayoutindex:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl SetCurrentMapLayout
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_setmaplayoutindex
+	.section .text.scrcmd_after_bulk_08099828, "ax", %progbits
 
 	thumb_func_start ScrCmd_warp
 ScrCmd_warp:
@@ -2314,17 +2202,7 @@ ScrCmd_getpartysize:
 _08099E38: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_getpartysize
 
-	thumb_func_start ScrCmd_playse
-ScrCmd_playse:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl PlaySE
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_playse
+	.section .text.scrcmd_after_bulk_08099e3c, "ax", %progbits
 
 	thumb_func_start WaitForSoundEffectFinish
 WaitForSoundEffectFinish:
@@ -2355,17 +2233,7 @@ ScrCmd_waitse:
 _08099E78: .4byte WaitForSoundEffectFinish
 	thumb_func_end ScrCmd_waitse
 
-	thumb_func_start ScrCmd_playfanfare
-ScrCmd_playfanfare:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl PlayFanfare
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_playfanfare
+	.section .text.scrcmd_after_bulk_08099e7c, "ax", %progbits
 
 	thumb_func_start WaitForFanfareFinish
 WaitForFanfareFinish:
@@ -2416,31 +2284,11 @@ _08099ED4:
 	.align 2, 0
 	thumb_func_end ScrCmd_playbgm
 
-	thumb_func_start ScrCmd_savebgm
-ScrCmd_savebgm:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl Overworld_SetSavedMusic
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_savebgm
+	.section .text.scrcmd_after_bulk_08099ee4, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_08099ef8, "ax", %progbits
 
-	thumb_func_start ScrCmd_fadenewbgm
-ScrCmd_fadenewbgm:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl Overworld_ChangeMusicTo
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_fadenewbgm
+	.section .text.scrcmd_after_bulk_08099f04, "ax", %progbits
 
 	thumb_func_start ScrCmd_fadeoutbgm
 ScrCmd_fadeoutbgm:
@@ -4530,35 +4378,9 @@ ScrCmd_checktrainerflag:
 	.align 2, 0
 	thumb_func_end ScrCmd_checktrainerflag
 
-	thumb_func_start ScrCmd_settrainerflag
-ScrCmd_settrainerflag:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl ClearTrainerFlag
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_settrainerflag
+	.section .text.scrcmd_after_bulk_0809af14, "ax", %progbits
 
-	thumb_func_start ScrCmd_cleartrainerflag
-ScrCmd_cleartrainerflag:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl SetTrainerFlag
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_cleartrainerflag
+	.section .text.scrcmd_after_bulk_0809af30, "ax", %progbits
 
 	thumb_func_start ScrCmd_setwildbattle
 ScrCmd_setwildbattle:
@@ -4589,38 +4411,11 @@ ScrCmd_setwildbattle:
 
 	.section .text.scrcmd_after_bulk_0809af80, "ax", %progbits
 
-	thumb_func_start ScrCmd_pokemart
-ScrCmd_pokemart:
-	push {lr}
-	bl ScriptReadWord
-	bl CreatePokemartMenu
-	bl ScriptContext1_Stop
-	movs r0, #1
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_pokemart
+	.section .text.scrcmd_after_bulk_0809af90, "ax", %progbits
 
-	thumb_func_start ScrCmd_pokemartdecoration
-ScrCmd_pokemartdecoration:
-	push {lr}
-	bl ScriptReadWord
-	bl CreateDecorationShop1Menu
-	bl ScriptContext1_Stop
-	movs r0, #1
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_pokemartdecoration
+	.section .text.scrcmd_after_bulk_0809afa4, "ax", %progbits
 
-	thumb_func_start ScrCmd_pokemartdecoration2
-ScrCmd_pokemartdecoration2:
-	push {lr}
-	bl ScriptReadWord
-	bl CreateDecorationShop2Menu
-	bl ScriptContext1_Stop
-	movs r0, #1
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_pokemartdecoration2
+	.section .text.scrcmd_after_bulk_0809afb8, "ax", %progbits
 
 	thumb_func_start ScrCmd_playslotmachine
 ScrCmd_playslotmachine:
@@ -4806,20 +4601,7 @@ _0809B140: .4byte sFieldEffectScriptId
 _0809B144: .4byte WaitForFieldEffectFinish
 	thumb_func_end ScrCmd_waitfieldeffect
 
-	thumb_func_start ScrCmd_setrespawn
-ScrCmd_setrespawn:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl SetLastHealLocationWarp
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_setrespawn
+	.section .text.scrcmd_after_bulk_0809b148, "ax", %progbits
 
 	thumb_func_start ScrCmd_checkplayergender
 ScrCmd_checkplayergender:
@@ -5233,20 +5015,7 @@ _0809B488: .4byte sMovingNpcId
 
 	.section .text.scrcmd_after_bulk_0809b48c, "ax", %progbits
 
-	thumb_func_start ScrCmd_mossdeepgym3
-ScrCmd_mossdeepgym3:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl InitMossdeepGymTiles
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_mossdeepgym3
+	.section .text.scrcmd_after_bulk_0809b498, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809b4b4, "ax", %progbits
 
