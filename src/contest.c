@@ -140,10 +140,10 @@ u8 CreateJudgeSprite(void)
 {
 register u8 *root ;
 register u8 *r5 ;
-register u32 offset __asm__("r2");
+register u32 offset ;
 u8 id;
 register u32 byteValue __asm__("r3");
-register u32 result __asm__("r1");
+register u32 result ;
 LoadCompressedSpriteSheet(sSpriteSheet_Judge);
 LoadCompressedPalette(gContest2Pal,272,32);
 id=CreateSprite(sSpriteTemplate_Judge,112,36,30);
@@ -289,10 +289,10 @@ void CreateJudgeSpeechBubbleSprite(void) __attribute__((naked));
 void CreateJudgeSpeechBubbleSprite(void)
 {
 u8 id;u8 *r5;u32 a;
-u8 *root;register u32 part __asm__("r2");
+u8 *root;register u32 part ;
 register u8 *r12 ;
-register u8 value __asm__("r1");
-register u32 mask __asm__("r3");
+register u8 value ;
+register u32 mask ;
 register u32 attrbits __asm__("r1");
 __asm__ __volatile__("push {lr}" : : : "memory");
 LoadCompressedSpriteSheet(sSpriteSheet_JudgeSymbols);

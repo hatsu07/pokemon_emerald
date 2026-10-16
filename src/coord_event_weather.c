@@ -60,7 +60,7 @@ void DoCoordEventWeather(u8 coordEventWeather) {
   register u32 i  = 0;
   register const u8 *table  = (const u8 *)gCoordEventWeatherFuncs;
   register u32 offset ;
-  register const u8 *entry asm("r0");
+  register const u8 *entry ;
 
   do {
     offset = i << 3;
@@ -73,7 +73,7 @@ void DoCoordEventWeather(u8 coordEventWeather) {
       (*(void (**)(void))callbackBase)();
       return;
     } else {
-      register u32 next asm("r0");
+      register u32 next ;
 
       next = i + 1;
       i = (u8)next;

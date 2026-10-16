@@ -143,7 +143,7 @@ void UpdatePerMinute(struct TimeJP *localTime) {
   if (minutes != 0) {
     if (minutes >= 0) {
       register u32 word0 ;
-      register u32 word1 asm("r1");
+      register u32 word1 ;
       register volatile u32 *lastUpdate asm("r2");
 
       // きのみの木の時間を更新
