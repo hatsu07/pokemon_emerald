@@ -84,7 +84,6 @@ u8 GetMapTypeByWarpData(const u8 *p) { s8 a=(s8)p[0], b=(s8)p[1]; return (u8)Get
 
 u8 IsCableClubPlayerUnfrozen(const u8 *p) { u8 state=p[2]; if (state == 2) return 1; if (state != 0) return 0; return 1; }
 
-__asm__(".size IsCableClubPlayerUnfrozen, 24");
 
 
 
@@ -92,31 +91,26 @@ __asm__(".size IsCableClubPlayerUnfrozen, 24");
 /* ABI: no register arguments; forward the void callback unchanged. */
 extern void ResetMapMusic(void);
 void Overworld_ResetMapMusic(void) { ResetMapMusic(); }
-__asm__(".size Overworld_ResetMapMusic, 12");
 
 #elif defined(B5917_OVERWORLD_CB2_OVERWORLDBASIC)
 /* ABI: no register arguments; forward the void callback unchanged. */
 extern void SafariZoneRetirePrompt(void);
 void CB2_OverworldBasic(void) { SafariZoneRetirePrompt(); }
-__asm__(".size CB2_OverworldBasic, 12");
 
 #elif defined(B5918_OVERWORLD_RESETSAFARIZONEFLAG)
 /* ABI: no register arguments; forward the void callback unchanged. */
 extern void OverworldBasic(void);
 void ResetSafariZoneFlag_(void) { OverworldBasic(); }
-__asm__(".size ResetSafariZoneFlag_, 12");
 
 #elif defined(B5921_OVERWORLD_INITLINKPLAYERQUEUESCRIPT)
 /* ABI: no register arguments; forward the void callback unchanged. */
 extern void ScriptContext2_Enable(void);
 void InitLinkPlayerQueueScript(void) { ScriptContext2_Enable(); }
-__asm__(".size InitLinkPlayerQueueScript, 12");
 
 #elif defined(B5922_OVERWORLD_FADEOUTMAPMUSIC)
 /* 固定フェード速度 4 を渡す短い委譲関数。 */
 extern void FadeOutMapMusic(u8 speed);
 void Overworld_FadeOutMapMusic(void) { FadeOutMapMusic(4); }
-__asm__(".size Overworld_FadeOutMapMusic, 12");
 
 #elif defined(B5923_OVERWORLD_INITLINKROOMSTARTMENUSCRIPT)
 /* リンクルームのスタートメニュー初期化：SE 6、メニュー、スクリプト。 */
@@ -124,7 +118,6 @@ extern void PlaySE(u16 songNum);
 extern void ShowStartMenu(void);
 extern void ScriptContext2_Enable(void);
 void InitLinkRoomStartMenuScript(void) { PlaySE(6); ShowStartMenu(); ScriptContext2_Enable(); }
-__asm__(".size InitLinkRoomStartMenuScript, 20");
 
 #elif defined(B5924_OVERWORLD_INITMENUBASEDSCRIPT)
 /* メニュー型スクリプト開始: SE 5 再生後、渡されたスクリプトを起動。 */
@@ -132,7 +125,6 @@ extern void PlaySE(u16 songNum);
 extern void ScriptContext1_SetupScript(const u8 *script);
 extern void ScriptContext2_Enable(void);
 void InitMenuBasedScript(const u8 *script) { PlaySE(5); ScriptContext1_SetupScript(script); ScriptContext2_Enable(); }
-__asm__(".size InitMenuBasedScript, 28");
 
 #elif defined(B5925_OVERWORLD_SUB08086ECC)
 /* メニュー型スクリプト開始: SE 5 再生後、渡されたスクリプトを起動。 */
@@ -140,7 +132,6 @@ extern void PlaySE(u16 songNum);
 extern void ScriptContext1_SetupScript(const u8 *script);
 extern void ScriptContext2_Enable(void);
 void RunInteractLocalPlayerScript(const u8 *script) { PlaySE(5); ScriptContext1_SetupScript(script); ScriptContext2_Enable(); }
-__asm__(".size RunInteractLocalPlayerScript, 28");
 
 #elif defined(B5927_OVERWORLD_CREATECONFIRMLEAVETRADEROOMPROMPT)
 /* 通信クラブ退出確認: 効果音の後にラベル付きイベントスクリプトを起動。 */
@@ -149,7 +140,6 @@ extern void ScriptContext1_SetupScript(const u8 *script);
 extern void ScriptContext2_Enable(void);
 extern const u8 CableClub_EventScript_TerminateLinkPrompt[];
 void CreateConfirmLeaveTradeRoomPrompt(void) { PlaySE(6); ScriptContext1_SetupScript(CableClub_EventScript_TerminateLinkPrompt); ScriptContext2_Enable(); }
-__asm__(".size CreateConfirmLeaveTradeRoomPrompt, 28");
 
 #elif defined(B5928_OVERWORLD_RUNTERMINATELINKSCRIPT)
 /* 通信クラブから退出: ラベル付き終了スクリプトを起動する。 */
@@ -157,7 +147,6 @@ extern void ScriptContext1_SetupScript(const u8 *script);
 extern void ScriptContext2_Enable(void);
 extern const u8 CableClub_EventScript_TerminateLink[];
 void RunTerminateLinkScript(void) { ScriptContext1_SetupScript(CableClub_EventScript_TerminateLink); ScriptContext2_Enable(); }
-__asm__(".size RunTerminateLinkScript, 20");
 
 #elif defined(B5929_OVERWORLD_OVERWORLDBASIC)
 /* フィールドメインループ: スクリプト・タスク・描画を順番に更新する。 */
@@ -181,7 +170,6 @@ void OverworldBasic(void) {
     UpdateTilesetAnimations();
     do_scheduled_bg_tilemap_copies_to_vram();
 }
-__asm__(".size OverworldBasic, 44");
 
 #elif defined(B5930_OVERWORLD_VBLANKCB_FIELD)
 /* フィールド VBlank: OAM・BG・パレット・タイルアニメーションを転送する。 */
@@ -199,7 +187,6 @@ void VBlankCB_Field(void) {
     TransferPlttBuffer();
     TransferTilesetAnimsBuffer();
 }
-__asm__(".size VBlankCB_Field, 32");
 
 #elif defined(B5931_OVERWORLD_WARPINTOMAP)
 /* 現在のワープを適用してマップとプレイヤーの座標を更新する。 */
@@ -211,7 +198,6 @@ void WarpIntoMap(void) {
     LoadCurrentMapData();
     SetPlayerCoordsFromWarp();
 }
-__asm__(".size WarpIntoMap, 20");
 
 #elif defined(B5932_OVERWORLD_SUB0808612C)
 /* ミラージュタワーのブレンド効果とセーブブロック用ヒープを初期化する。 */
@@ -221,7 +207,6 @@ void ResetMirageTowerAndSaveBlockPtrs(void) {
     ClearMirageTowerPulseBlend();
     MoveSaveBlocks_ResetHeap();
 }
-__asm__(".size ResetMirageTowerAndSaveBlockPtrs, 16");
 
 #elif defined(B5933_OVERWORLD_SUB080861C4)
 /* フィールド描画用のフラッシュ・レジスタ・タイル処理を初期化する。 */
@@ -235,7 +220,6 @@ void InitViewGraphics(void) {
     InitTextBoxGfxAndPrinters();
     mapdata_load_assets_to_gpu_and_full_redraw();
 }
-__asm__(".size InitViewGraphics, 24");
 
 #elif defined(B5934_OVERWORLD_SUB080863CC)
 /* マップ復帰時の背景処理を初期化し、回転ゲートとフィールドスクリプトを処理する。 */
@@ -247,7 +231,6 @@ void InitObjectEventsReturnToField(void) {
     RotatingGate_InitPuzzleAndGraphics();
     RunOnReturnToFieldMapScript();
 }
-__asm__(".size InitObjectEventsReturnToField, 24");
 
 #elif defined(B5935_OVERWORLD_ZEROEVENTOBJECT)
 /* イベントオブジェクト領域（36バイト）をゼロ初期化する。 */
@@ -256,7 +239,6 @@ extern void *Overworld_Memset36(void *dest, int value, u32 count) __asm__("memse
 void ZeroEventObject(void *object) {
     Overworld_Memset36(object, 0, 0x24);
 }
-__asm__(".size ZeroEventObject, 16");
 
 #elif defined(B5936_OVERWORLD_KEYINTERCB_DONOTHINGANDKEEPALIVE)
 /* リンク通信待機中にRFUの監視を続け、入力処理を保留する。 */
@@ -265,7 +247,6 @@ u8 KeyInterCB_DoNothingAndKeepAlive(void) {
     CheckRfuKeepAliveTimer();
     return 0x11;
 }
-__asm__(".size KeyInterCB_DoNothingAndKeepAlive, 12");
 
 #elif defined(B5937_OVERWORLD_SUB08086A50)
 /* RFUキープアライブ監視を行い、キー処理の結果0x11を返す。 */
@@ -274,49 +255,42 @@ u8 KeyInterCB_Idle(void) {
     CheckRfuKeepAliveTimer();
     return 0x11;
 }
-__asm__(".size KeyInterCB_Idle, 12");
 
 #elif defined(B5938_OVERWORLD_KEYINTERCB_SENDNOTHING2)
 /* キー入力を送信しない場合の固定コード 0x11 を返す。 */
 u8 KeyInterCB_SendNothing_2(void) {
     return 0x11;
 }
-__asm__(".size KeyInterCB_SendNothing_2, 4");
 
 #elif defined(B5939_OVERWORLD_KEYINTERCB_SENDNOTHING)
 /* キー入力を送信しない場合の固定コード 0x11 を返す。 */
 u8 KeyInterCB_SendNothing(void) {
     return 0x11;
 }
-__asm__(".size KeyInterCB_SendNothing, 4");
 
 #elif defined(B5940_OVERWORLD_MOVEMENTEVENTMODECB_IGNORED)
 /* 移動イベントモードの無視コールバック。常に 1 を返す。 */
 u8 MovementEventModeCB_Ignored(void) {
     return 1;
 }
-__asm__(".size MovementEventModeCB_Ignored, 4");
 
 #elif defined(B5941_OVERWORLD_FACINGHANDLER_DONOTHING)
 /* 向き変更を行わないコールバック。常に 0 を返す。 */
 u8 FacingHandler_DoNothing(void) {
     return 0;
 }
-__asm__(".size FacingHandler_DoNothing, 4");
 
 #elif defined(B5942_OVERWORLD_ZEROLINKPLAYEREVENTOBJECT)
 /* リンクプレイヤーのイベントオブジェクトの先頭32ビットをゼロクリアする。 */
 void ZeroLinkPlayerEventObject(u32 *object) {
     *object = 0;
 }
-__asm__(".size ZeroLinkPlayerEventObject, 8");
 
 #elif defined(B5943_OVERWORLD_MOVEMENTSTATUSHANDLER_ENTERFREEMODE)
 /* 移動状態のフリーモードへ移行し、オフセット3の状態フラグをクリアする。 */
 void MovementStatusHandler_EnterFreeMode(u8 *status) {
     status[3] = 0;
 }
-__asm__(".size MovementStatusHandler_EnterFreeMode, 8");
 
 #elif defined(B5945_OVERWORLD_BGMUSICSTOPPED)
 /* BGM 再生完了確認の結果を 8 ビットに丸めて返す。 */
@@ -324,7 +298,6 @@ extern u32 IsNotWaitingForBGMStop(void);
 u8 BGMusicStopped(void) {
     return IsNotWaitingForBGMStop();
 }
-__asm__(".size BGMusicStopped, 16");
 
 #elif defined(B5946_OVERWORLD_CLEARLINKPLAYEREVENTOBJECTS)
 /* リンクプレイヤー用イベント領域16バイトをゼロクリアする。 */
@@ -334,7 +307,6 @@ extern void *Overworld_MemsetLinkObjects(void *, int, u32) __asm__("memset");
 void ClearLinkPlayerEventObjects(void) {
     Overworld_MemsetLinkObjects(gLinkPlayerObjectEvents, 0, 16);
 }
-__asm__(".size ClearLinkPlayerEventObjects, 20");
 
 #elif defined(B5947_OVERWORLD_SETSAVEDMUSIC)
 /* 保存済みマップ音楽の曲番号を保存ブロックのオフセット0x2cで管理する。 */
@@ -342,7 +314,6 @@ extern u8 *gSaveBlock1Ptr;
 void Overworld_SetSavedMusic(u16 music) {
     *(u16 *)(gSaveBlock1Ptr + 0x2c) = music;
 }
-__asm__(".size Overworld_SetSavedMusic, 12");
 
 #elif defined(B5947_OVERWORLD_CLEARSAVEDMUSIC)
 /* 保存済みマップ音楽の曲番号を保存ブロックのオフセット0x2cで管理する。 */
@@ -350,7 +321,6 @@ extern u8 *gSaveBlock1Ptr;
 void Overworld_ClearSavedMusic(void) {
     *(u16 *)(gSaveBlock1Ptr + 0x2c) = 0;
 }
-__asm__(".size Overworld_ClearSavedMusic, 16");
 
 #elif defined(B5948_OVERWORLD_QUEUEEXITLINKROOMKEY)
 /* リンクルーム退出キー用のコールバックへ切り替える。 */
@@ -360,7 +330,6 @@ u8 QueueExitLinkRoomKey(void) {
     SetKeyInterceptCallback(KeyInterCB_SendExitRoomKey);
     return 0;
 }
-__asm__(".size QueueExitLinkRoomKey, 20");
 
 #elif defined(B5949_OVERWORLD_SETTER_B10)
 /* キー入力のリンク処理用コールバックへ切り替える。 */
@@ -370,7 +339,6 @@ u8 KeyInterCB_SetReady(void) {
     SetKeyInterceptCallback(KeyInterCB_Ready);
     return 0x16;
 }
-__asm__(".size KeyInterCB_SetReady, 20");
 
 #elif defined(B5949_OVERWORLD_SEND_EXIT_ROOM_KEY)
 /* キー入力のリンク処理用コールバックへ切り替える。 */
@@ -380,7 +348,6 @@ u8 KeyInterCB_SendExitRoomKey(void) {
     SetKeyInterceptCallback(KeyInterCB_WaitForPlayersToExit);
     return 0x17;
 }
-__asm__(".size KeyInterCB_SendExitRoomKey, 20");
 
 #elif defined(B5950_OVERWORLD_CABLECLUB_STATE_CBC)
 /* リンクルームのプレイヤー状態を判定する (0 または 2 で真)。 */
@@ -390,7 +357,6 @@ u8 CanCableClubPlayerPressStart(const u8 *player) {
         return 1;
     return 0;
 }
-__asm__(".size CanCableClubPlayerPressStart, 24");
 
 #elif defined(B5951_OVERWORLD_RESET_ALL_MULTIPLAYER_STATE)
 /* リンク通信の状態を初期化し、待機用のキー入力コールバックを設定する。 */
@@ -401,7 +367,6 @@ void ResetAllMultiplayerState(void) {
     ResetAllTradingStates();
     SetKeyInterceptCallback(KeyInterCB_SelfIdle);
 }
-__asm__(".size ResetAllMultiplayerState, 20");
 
 #elif defined(B5952_OVERWORLD_CLEAR_ALL_PLAYER_KEYS)
 /* リンクプレイヤーのキー入力状態4人分（各2バイト）を初期化する。 */
@@ -410,7 +375,6 @@ extern void ResetPlayerHeldKeys(u16 *keys);
 void ClearAllPlayerKeys(void) {
     ResetPlayerHeldKeys(sSpriteWork7);
 }
-__asm__(".size ClearAllPlayerKeys, 16");
 
 #elif defined(B5953_OVERWORLD_SET_CAMERA_TO_TRACK_GUEST)
 /* 通信相手のスプライトをカメラの追跡対象に設定する。 */
@@ -420,7 +384,6 @@ extern void InitCameraUpdateCallback(u8 spriteId);
 void SetCameraToTrackGuestPlayer(void) {
     InitCameraUpdateCallback((u8)GetSpriteForLinkedPlayer(sRuntimeWork17));
 }
-__asm__(".size SetCameraToTrackGuestPlayer, 28");
 
 #elif defined(B5953_OVERWORLD_SET_CAMERA_TO_TRACK_GUEST_2)
 /* 通信相手のスプライトをカメラの追跡対象に設定する。 */
@@ -430,7 +393,6 @@ extern void InitCameraUpdateCallback(u8 spriteId);
 void SetCameraToTrackGuestPlayer_2(void) {
     InitCameraUpdateCallback((u8)GetSpriteForLinkedPlayer(sRuntimeWork17));
 }
-__asm__(".size SetCameraToTrackGuestPlayer_2, 28");
 
 #elif defined(B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT)
 /* フィールド復帰時の後処理を設定し、復帰処理を実行する。 */
@@ -443,7 +405,6 @@ void CB2_ReturnToFieldContinueScript(void) {
     gFieldCallback = FieldCB_ContinueScript;
     CB2_ReturnToField();
 }
-__asm__(".size CB2_ReturnToFieldContinueScript, 28");
 
 #elif defined(B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT_MUSIC)
 /* フィールド復帰時の後処理を設定し、復帰処理を実行する。 */
@@ -456,7 +417,6 @@ void CB2_ReturnToFieldContinueScriptPlayMapMusic(void) {
     gFieldCallback = FieldCallback_ReturnToEventScript2;
     CB2_ReturnToField();
 }
-__asm__(".size CB2_ReturnToFieldContinueScriptPlayMapMusic, 28");
 
 #elif defined(B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT_B50)
 /* フィールド復帰時の後処理を設定し、復帰処理を実行する。 */
@@ -469,7 +429,6 @@ void CB2_ReturnToFieldFadeFromBlack(void) {
     gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     CB2_ReturnToField();
 }
-__asm__(".size CB2_ReturnToFieldFadeFromBlack, 28");
 
 #elif defined(B5955_OVERWORLD_BULK_08085AFC)
 /* ASM から完全一致確認済みの小規模関数。 */
@@ -482,13 +441,11 @@ void CB2_ReturnToFieldWithOpenMenu(void) {
     gFieldCallback2 = FieldCB_ReturnToFieldOpenStartMenu;
     CB2_ReturnToField();
 }
-__asm__(".size CB2_ReturnToFieldWithOpenMenu, 28");
 
 #elif defined(B5957_OVERWORLD_BULK_08084BD0)
 /* ASM から完全一致確認済みの小規模関数。 */
 extern u8 sInitialPlayerAvatarState[];
 void ResetInitialPlayerAvatarState(void) { sInitialPlayerAvatarState[1] = 1; sInitialPlayerAvatarState[0] = 1; }
-__asm__(".size ResetInitialPlayerAvatarState, 16");
 
 #elif defined(B5958_OVERWORLD_BULK_08084110)
 /* ASM から完全一致確認済みの小規模関数。 */
@@ -504,14 +461,12 @@ void UpdateMiscOverworldStates(void) {
     UpdateLocationHistoryForRoamer();
     RoamerMoveToOtherLocationSet();
 }
-__asm__(".size UpdateMiscOverworldStates, 32");
 
 #elif defined(B5959_OVERWORLD_BULK_08083FE8)
 /* ASM から完全一致確認済みの小規模関数。 */
 extern void ResetInitialPlayerAvatarState(void);
 extern void FlagClear(u16);
 void Overworld_ResetStateAfterDigEscRope(void) { ResetInitialPlayerAvatarState(); FlagClear(2187); FlagClear(2189); FlagClear(2188); FlagClear(2185); FlagClear(2184); }
-__asm__(".size Overworld_ResetStateAfterDigEscRope, 60");
 
 #elif defined(B5959_OVERWORLD_BULK_08084024)
 /* ASM から完全一致確認済みの小規模関数。 */
@@ -520,14 +475,12 @@ extern void FlagClear(u16);
 extern const u8 EventScript_ResetMrBriney[];
 extern void ScriptContext2_RunNewScript(const u8 *);
 void Overworld_ResetStateAfterTeleport(void) { ResetInitialPlayerAvatarState(); FlagClear(2187); FlagClear(2189); FlagClear(2188); FlagClear(2185); FlagClear(2184); ScriptContext2_RunNewScript(EventScript_ResetMrBriney); }
-__asm__(".size Overworld_ResetStateAfterTeleport, 72");
 
 #elif defined(B5959_OVERWORLD_BULK_0808406C)
 /* ASM から完全一致確認済みの小規模関数。 */
 extern void ResetInitialPlayerAvatarState(void);
 extern void FlagClear(u16);
 void Overworld_ResetStateAfterFly(void) { ResetInitialPlayerAvatarState(); FlagClear(2187); FlagClear(2189); FlagClear(2188); FlagClear(2185); FlagClear(2184); }
-__asm__(".size Overworld_ResetStateAfterFly, 60");
 
 #elif defined(B5960_OVERWORLD_BULK_080840A8)
 /* ASM から完全一致確認済みの小規模関数。 */
@@ -547,7 +500,6 @@ void Overworld_ResetStateAfterWhiteOut(void) {
     VarSet(16439, 0);
   }
 }
-__asm__(".size Overworld_ResetStateAfterWhiteOut, 104");
 
 #elif defined(B5960_OVERWORLD_BULK_08084308)
 /* ASM から完全一致確認済みの小規模関数。 */
@@ -564,18 +516,15 @@ void mapdata_load_assets_to_gpu_and_full_redraw(void) {
   DrawWholeMapView();
   InitTilesetAnimations();
 }
-__asm__(".size mapdata_load_assets_to_gpu_and_full_redraw, 40");
 
 #elif defined(B5960_OVERWORLD_BULK_080849C0)
 /* ASM から完全一致確認済みの小規模関数。 */
 extern u8 SetDiveWarp(u8, u16, u16);
 u8 SetDiveWarpEmerge(u16 x, u16 y) { return (u8)SetDiveWarp(6, x, y); }
-__asm__(".size SetDiveWarpEmerge, 32");
 
 #elif defined(B5960_OVERWORLD_BULK_080849E0)
 /* ASM から完全一致確認済みの小規模関数。 */
 extern u8 SetDiveWarp(u8, u16, u16);
 u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
-__asm__(".size SetDiveWarpDive, 32");
 #endif
 #endif
