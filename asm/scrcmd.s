@@ -712,31 +712,7 @@ ScrCmd_compare_var_to_var:
 
 	.section .text.scrcmd_after_bulk_0809929c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_080992c4, "ax", %progbits
-	thumb_func_start ScrCmd_random
-ScrCmd_random:
-	push {r4, r5, lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	ldr r5, _08099324
-	bl Random
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	adds r1, r4, #0
-	bl __umodsi3
-	strh r0, [r5]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099324: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_random
-
+	.section .text.scrcmd_after_bulk_080992f4, "ax", %progbits
 	thumb_func_start ScrCmd_giveitem
 ScrCmd_giveitem:
 	push {r4, r5, lr}
@@ -1198,33 +1174,7 @@ _08099758: .4byte sPauseCounter
 _0809975C: .4byte RunPauseTimer
 	thumb_func_end ScrCmd_delay
 
-	thumb_func_start ScrCmd_initclock
-ScrCmd_initclock:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl RtcInitLocalTimeOffset
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_initclock
-
+	.section .text.scrcmd_after_bulk_08099760, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099798, "ax", %progbits
 
 	thumb_func_start ScrCmd_gettime
@@ -2065,28 +2015,7 @@ _08099F38:
 _08099F48: .4byte IsBGMPausedOrStopped
 	thumb_func_end ScrCmd_fadeoutbgm
 
-	thumb_func_start ScrCmd_fadeinbgm
-ScrCmd_fadeinbgm:
-	push {lr}
-	ldr r1, [r0, #8]
-	ldrb r2, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	cmp r2, #0
-	beq _08099F64
-	lsls r0, r2, #0x1a
-	lsrs r0, r0, #0x18
-	bl FadeOutBGM
-	b _08099F6A
-_08099F64:
-	movs r0, #4
-	bl FadeOutBGM
-_08099F6A:
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_fadeinbgm
-
+	.section .text.scrcmd_after_bulk_08099f4c, "ax", %progbits
 	thumb_func_start ScrCmd_applymovement
 ScrCmd_applymovement:
 	push {r4, r5, lr}
@@ -2353,47 +2282,7 @@ ScrCmd_setobjectxy:
 _0809A1DC: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_setobjectxy
 
-	thumb_func_start ScrCmd_setobjectxyperm
-ScrCmd_setobjectxyperm:
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r5, r0, #0
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	adds r0, r6, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r6, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r2, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r4, r4, #0x10
-	asrs r4, r4, #0x10
-	lsls r2, r2, #0x10
-	asrs r2, r2, #0x10
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl Overworld_SetEventObjTemplateCoords
-	movs r0, #0
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_setobjectxyperm
-
+	.section .text.scrcmd_after_bulk_0809a1e0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a238, "ax", %progbits
 	thumb_func_start ScrCmd_showobject_at
 ScrCmd_showobject_at:
@@ -4600,29 +4489,7 @@ _0809B584: .4byte gSpecialVar_Result
 _0809B588: .4byte gPlayerParty
 	thumb_func_end ScrCmd_checkmonobedience
 
-	thumb_func_start ScrCmd_gotoram
-ScrCmd_gotoram:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl GetSavedRamScriptIfValid
-	adds r2, r0, #0
-	cmp r2, #0
-	beq _0809B5A8
-	ldr r1, _0809B5B0
-	ldr r0, [r4, #8]
-	str r0, [r1]
-	adds r0, r4, #0
-	adds r1, r2, #0
-	bl ScriptJump
-_0809B5A8:
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B5B0: .4byte gRamScriptRetAddr
-	thumb_func_end ScrCmd_gotoram
-
+	.section .text.scrcmd_after_bulk_0809b58c, "ax", %progbits
 	thumb_func_start ScrCmd_warpD1
 ScrCmd_warpD1:
 	push {r4, r5, r6, lr}
