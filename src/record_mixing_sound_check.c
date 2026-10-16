@@ -190,7 +190,7 @@ void Task_HandleDrawingSoundCheckMenuText(u8 taskId) {
   FillWindowPixelRect(2, 0x11, 0, 14, fillWidth, 12);
   PrintSoundNumber(task->data[2], 2);
   {
-    register const u8 **bgmNames asm("r1") = gBGMNames;
+    register const u8 **bgmNames  = gBGMNames;
     PrintPaddedString(bgmNames[task->data[2]], 2);
   }
   task->func = Task_ProcessSoundCheckMenuInputAndRedraw;

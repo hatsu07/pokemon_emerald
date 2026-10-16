@@ -77,7 +77,7 @@ void ReturnFromStartWallClock(void);
 // 時間ベースのイベントを初期化
 void InitTimeBasedEvents(void) {
   register u32 word0 ;
-  register u32 word1 asm("r1");
+  register u32 word1 ;
   register volatile u32 *lastUpdate asm("r2");
   register const volatile u32 *localTimeWords asm("r3");
 
@@ -142,7 +142,7 @@ void UpdatePerMinute(struct TimeJP *localTime) {
             differencePtr->minutes;
   if (minutes != 0) {
     if (minutes >= 0) {
-      register u32 word0 asm("r0");
+      register u32 word0 ;
       register u32 word1 asm("r1");
       register volatile u32 *lastUpdate asm("r2");
 

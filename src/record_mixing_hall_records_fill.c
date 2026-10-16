@@ -115,7 +115,7 @@ void GetRecordMixingDaycareMail(void *dst) {
   memcpy(sRecordMixMail, gSaveBlock1Ptr + 0x3080, 0x38);
   {
     register u8 *src  = gSaveBlock1Ptr + 0x310C;
-    register u8 *dest asm("r0") = sRecordMixMail + 0x38;
+    register u8 *dest  = sRecordMixMail + 0x38;
 
     memcpy(dest, src, 0x38);
   }
@@ -144,7 +144,7 @@ void SanitizeEmeraldBattleTowerRecord(struct EmeraldBattleTowerRecordView *recor
 }
 
 void SanitizeRubyBattleTowerRecord(struct RubyBattleTowerRecordView *recordParam) {
-  register struct RubyBattleTowerRecordView *record asm("r6") = recordParam;
+  register struct RubyBattleTowerRecordView *record  = recordParam;
   register s32 i asm("r4");
   u32 shouldClear;
   u32 stringResult;
@@ -159,7 +159,7 @@ NextRubyTowerPokemon:
       i++;
 CheckRubyTowerPokemon:
       if (i <= 2) {
-        register u32 offset asm("r0") = 0x2C;
+        register u32 offset  = 0x2C;
 
         offset *= i;
         offset += (u32)record;

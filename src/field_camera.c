@@ -521,8 +521,8 @@ void InstallCameraPanAheadCallback(void)
     {
         register u8 *work4  = sFieldCameraWork4;
         register u8 value asm("r0");
-        register s16 *work2 asm("r1");
-        register s16 *work3 asm("r1");
+        register s16 *work2 ;
+        register s16 *work3 ;
 
         value = 0;
         *work4 = value;

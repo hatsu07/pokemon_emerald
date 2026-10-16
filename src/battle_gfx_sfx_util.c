@@ -1609,9 +1609,9 @@ void BattleLoadSubstituteOrMonSpriteGfx(u8 battler, bool8 loadMonSprite)
         }
 
         {
-            register u32 palOffset asm("r1");
+            register u32 palOffset ;
             {
-                register u32 palBase asm("r0") = 0x100;
+                register u32 palBase  = 0x100;
                 palOffset = var + palBase;
                 asm volatile("" : : "r"(palOffset));
             }

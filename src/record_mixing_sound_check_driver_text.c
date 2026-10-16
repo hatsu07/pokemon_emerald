@@ -8,7 +8,7 @@ extern u8 sDriverTestPanning;
 
 
 void PrintDriverTestMenuText(void) {
-  register u32 *items asm("r4") = sDriverTestMenuItems;
+  register u32 *items  = sDriverTestMenuItems;
 
   PrintSignedNumber(items[0] + 1, 80, 0, 5);
   PrintSignedNumber(items[1], 80, 16, 5);

@@ -57,9 +57,9 @@ void CoordEventWeather_Route123Cycle(void) { SetWeather(0x15); }
 // 座標イベント天候を実行する
 void DoCoordEventWeather(u8 coordEventWeather) {
   register u8 target  = coordEventWeather;
-  register u32 i asm("r2") = 0;
-  register const u8 *table asm("r3") = (const u8 *)gCoordEventWeatherFuncs;
-  register u32 offset asm("r1");
+  register u32 i  = 0;
+  register const u8 *table  = (const u8 *)gCoordEventWeatherFuncs;
+  register u32 offset ;
   register const u8 *entry asm("r0");
 
   do {

@@ -4678,9 +4678,9 @@ u8 MovementAction_CutTree_Step1(struct BreakObstacleObject *object,
 // きりもみ伐採ステップ2
 u8 MovementAction_CutTree_Step2(struct BreakObstacleObject *object,
                                 struct BreakObstacleSprite *sprite) {
-  register u32 mask asm("r0");
-  register u32 invisible asm("r1");
-  register u32 flags asm("r2");
+  register u32 mask ;
+  register u32 invisible ;
+  register u32 flags ;
 
   flags = object->flags1;
   invisible = flags;

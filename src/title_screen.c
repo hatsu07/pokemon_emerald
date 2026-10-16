@@ -549,7 +549,7 @@ static void Task_TitleScreenPhase2(u8 taskId) {
   }
 
   {
-    register s32 coord asm("r1");
+    register s32 coord ;
     register u32 pos asm("r5");
     coord = gTasks[taskId].tBg2Y;
     pos = coord << 8;
