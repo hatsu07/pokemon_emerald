@@ -421,7 +421,7 @@ struct FieldControlSaveBlock1WarpCompat
     struct FieldControlWarpDataCompat location;
 };
 
-extern struct FieldControlMapHeaderWarpCompat gMapHeaderWarp __asm__("gMapHeader");
+#define gMapHeaderWarp (*(struct FieldControlMapHeaderWarpCompat *)(void *)&gMapHeader)
 extern struct FieldControlSaveBlock1WarpCompat *gSaveBlock1Ptr ;
 
 void StoreInitialPlayerAvatarState(void);
@@ -1125,8 +1125,8 @@ struct FC_BgEventFrontCompat
     u32 data;
 };
 
-extern struct FC_PlayerAvatarInputCompat FC_PlayerAvatar __asm__("gPlayerAvatar");
-extern u8 FC_MapHeaderBytes[] __asm__("gMapHeader");
+#define FC_PlayerAvatar (*(struct FC_PlayerAvatarInputCompat *)(void *)&gPlayerAvatar)
+#define FC_MapHeaderBytes ((u8 *)(void *)&gMapHeader)
 extern u16 gSpecialVar_0x8004 ;
 extern u16 gSpecialVar_0x8005 ;
 /* Reuse the canonical gDirectionToVectors declaration already present above. */

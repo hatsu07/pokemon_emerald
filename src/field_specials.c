@@ -3064,8 +3064,7 @@ extern const u16 sFrontierExchangeCorner_HoldItems[]
     ;
 
 extern u8 sScrollableMultichoice_ItemSpriteId;
-extern void *FieldSpecialsScrollableListMenuItem
-    __asm__("sScrollableMultichoice_ListMenuItem");
+#define FieldSpecialsScrollableListMenuItem (*(void * *)(void *)&sScrollableMultichoice_ListMenuItem)
 extern const u8 *const sScrollableMultichoiceOptions[][16];
 
 extern const u16 sBattleFrontier_TutorMoves1[]
@@ -4135,8 +4134,7 @@ extern struct FieldSpecialsLinkSaveBlock1Compat *FieldSpecialsLinkSaveBlock1Ptr
 extern u16 gSpecialVar_0x8004;
 extern struct FieldSpecialsObjectEventCompat FieldSpecialsObjectEvents[]
     __asm__("gObjectEvents");
-extern struct FieldSpecialsSpriteCompat FieldSpecialsSprites[]
-    __asm__("gSprites");
+#define FieldSpecialsSprites ((struct FieldSpecialsSpriteCompat *)(void *)&gSprites)
 extern const u16 gObjectEventPal_RubySapphireMay[]
     ;
 extern const u16 gObjectEventPal_May[]
@@ -4716,8 +4714,7 @@ struct FieldSpecialsFinalSaveBlock2Compat
     u8 trainerId[4];
 };
 
-extern struct FieldSpecialsFinalSaveBlock2Compat *FieldSpecialsFinalSaveBlock2Ptr
-    __asm__("gSaveBlock2Ptr");
+#define FieldSpecialsFinalSaveBlock2Ptr (*(struct FieldSpecialsFinalSaveBlock2Compat * *)(void *)&gSaveBlock2Ptr)
 extern u16 gSpecialVar_0x8005;
 extern u8 gStringVar1[]
     ;

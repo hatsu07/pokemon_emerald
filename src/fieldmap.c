@@ -173,8 +173,8 @@ extern struct FieldmapCamera gCamera ;
 extern u16 sBackupMapData[];
 
 extern u16 sBackupMapData[0x2800];
-extern struct FieldmapFillBackupMapLayout gFieldmapFillBackupMapLayout __asm__("sRuntimeWork19");
-extern u8 gFieldmapFillMapConnectionFlags __asm__("sMapConnectionFlags");
+#define gFieldmapFillBackupMapLayout (*(struct FieldmapFillBackupMapLayout *)(void *)&sRuntimeWork19)
+#define gFieldmapFillMapConnectionFlags (*(u8 *)(void *)&sMapConnectionFlags)
 
 // The JP ROM uses the zero word at +8 of this connection table as dummy connection flags.
 extern const u8 gMapConnections_BattleFrontier_OutsideEast[] ;
@@ -205,8 +205,8 @@ void FillEastConnection(const struct FieldmapFillMapHeader *mapHeader,
 #define FIELDMAP_FILL_CPUSET_COUNT_MASK 0x001FFFFF
 
 extern struct FieldmapPrefixMapHeader gFieldmapPrefixMapHeader __asm__("gMapHeader");
-extern struct FieldmapPrefixBackupMapLayout gFieldmapPrefixBackupMapLayout __asm__("sRuntimeWork19");
-extern u16 gFieldmapPrefixBackupMapData[0x2800] __asm__("sBackupMapData");
+#define gFieldmapPrefixBackupMapLayout (*(struct FieldmapPrefixBackupMapLayout *)(void *)&sRuntimeWork19)
+#define gFieldmapPrefixBackupMapData ((u16 *)(void *)&sBackupMapData)
 
 const struct FieldmapMapHeader *Overworld_GetMapHeaderByGroupAndId(u8 mapGroup, u8 mapNum);
 void InitMapLayoutData(const struct FieldmapFillMapHeader *mapHeader);
