@@ -37,46 +37,7 @@ _08083FE4: .4byte gSaveBlock1Ptr
 
 	.section .text.overworld_after_bulk_0808406c, "ax", %progbits
 
-	thumb_func_start Overworld_ResetStateAfterWhiteOut
-Overworld_ResetStateAfterWhiteOut:
-	push {r4, lr}
-	bl ResetInitialPlayerAvatarState
-	ldr r0, _080840F4
-	bl FlagClear
-	ldr r0, _080840F8
-	bl FlagClear
-	ldr r0, _080840FC
-	bl FlagClear
-	ldr r0, _08084100
-	bl FlagClear
-	ldr r0, _08084104
-	bl FlagClear
-	ldr r4, _08084108
-	adds r0, r4, #0
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #1
-	bne _080840EC
-	adds r0, r4, #0
-	movs r1, #0
-	bl VarSet
-	ldr r0, _0808410C
-	movs r1, #0
-	bl VarSet
-_080840EC:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080840F4: .4byte 0x0000088B
-_080840F8: .4byte 0x0000088D
-_080840FC: .4byte 0x0000088C
-_08084100: .4byte 0x889
-_08084104: .4byte 0x888
-_08084108: .4byte 0x4039
-_0808410C: .4byte 0x4037
-	thumb_func_end Overworld_ResetStateAfterWhiteOut
+	.section .text.overworld_after_bulk_080840a8, "ax", %progbits
 
 	.section .text.overworld_after_bulk_08084110, "ax", %progbits
 
@@ -349,23 +310,7 @@ _08084300:
 	.align 2, 0
 	thumb_func_end Overworld_SetEventObjTemplateMovementType
 
-	thumb_func_start mapdata_load_assets_to_gpu_and_full_redraw
-mapdata_load_assets_to_gpu_and_full_redraw:
-	push {r4, lr}
-	bl move_tilemap_camera_to_upper_left_corner
-	ldr r4, _0808432C
-	ldr r0, [r4]
-	bl copy_map_tileset1_tileset2_to_vram
-	ldr r0, [r4]
-	bl apply_map_tileset1_tileset2_palette
-	bl DrawWholeMapView
-	bl InitTilesetAnimations
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808432C: .4byte gMapHeader
-	thumb_func_end mapdata_load_assets_to_gpu_and_full_redraw
+	.section .text.overworld_after_bulk_08084308, "ax", %progbits
 
 	thumb_func_start GetMapLayout
 GetMapLayout:
@@ -1226,43 +1171,9 @@ _080849B6:
 	.align 2, 0
 	thumb_func_end SetDiveWarp
 
-	thumb_func_start SetDiveWarpEmerge
-SetDiveWarpEmerge:
-	push {lr}
-	adds r3, r0, #0
-	adds r2, r1, #0
-	lsls r3, r3, #0x10
-	lsrs r3, r3, #0x10
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	movs r0, #6
-	adds r1, r3, #0
-	bl SetDiveWarp
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end SetDiveWarpEmerge
+	.section .text.overworld_after_bulk_080849c0, "ax", %progbits
 
-	thumb_func_start SetDiveWarpDive
-SetDiveWarpDive:
-	push {lr}
-	adds r3, r0, #0
-	adds r2, r1, #0
-	lsls r3, r3, #0x10
-	lsrs r3, r3, #0x10
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	movs r0, #5
-	adds r1, r3, #0
-	bl SetDiveWarp
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end SetDiveWarpDive
+	.section .text.overworld_after_bulk_080849e0, "ax", %progbits
 
 	thumb_func_start LoadMapFromCameraTransition
 LoadMapFromCameraTransition:

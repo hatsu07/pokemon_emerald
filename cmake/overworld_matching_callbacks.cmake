@@ -135,6 +135,14 @@ add_agbcc_module(B5959_OVERWORLD_BULK_08084024 overworld_bulk_08084024 NO_APPEND
     SOURCE overworld DEFINES B5959_OVERWORLD_BULK_08084024)
 add_agbcc_module(B5959_OVERWORLD_BULK_0808406C overworld_bulk_0808406c NO_APPEND
     SOURCE overworld DEFINES B5959_OVERWORLD_BULK_0808406C)
+add_agbcc_module(B5960_OVERWORLD_BULK_080840A8 overworld_bulk_080840a8 NO_APPEND
+    SOURCE overworld DEFINES B5960_OVERWORLD_BULK_080840A8)
+add_agbcc_module(B5960_OVERWORLD_BULK_08084308 overworld_bulk_08084308 NO_APPEND
+    SOURCE overworld DEFINES B5960_OVERWORLD_BULK_08084308)
+add_agbcc_module(B5960_OVERWORLD_BULK_080849C0 overworld_bulk_080849c0 NO_APPEND
+    SOURCE overworld DEFINES B5960_OVERWORLD_BULK_080849C0)
+add_agbcc_module(B5960_OVERWORLD_BULK_080849E0 overworld_bulk_080849e0 NO_APPEND
+    SOURCE overworld DEFINES B5960_OVERWORLD_BULK_080849E0)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -146,8 +154,12 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084024)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_0808406c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_0808406c)\n"
+    "    \"${C_BUILD_DIR}/overworld_bulk_080840a8.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_080840a8)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08084110.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084110)\n"
+    "    \"${C_BUILD_DIR}/overworld_bulk_08084308.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084308)\n"
     "    \"${C_BUILD_DIR}/overworld_warpintomap.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_warpintomap)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o\"(.text)\n"
@@ -160,6 +172,10 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtodivewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtocontinuegamewarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtocontinuegamewarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_bulk_080849c0.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_080849c0)\n"
+    "    \"${C_BUILD_DIR}/overworld_bulk_080849e0.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_080849e0)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08084bd0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084bd0)\n"
     "    \"${C_BUILD_DIR}/overworld_setobjecteventloadflag.o\"(.text)\n"
@@ -348,6 +364,10 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_bulk_08083fe8.o"
         "${C_BUILD_DIR}/overworld_bulk_08084024.o"
         "${C_BUILD_DIR}/overworld_bulk_0808406c.o"
+        "${C_BUILD_DIR}/overworld_bulk_080840a8.o"
+        "${C_BUILD_DIR}/overworld_bulk_08084308.o"
+        "${C_BUILD_DIR}/overworld_bulk_080849c0.o"
+        "${C_BUILD_DIR}/overworld_bulk_080849e0.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -417,4 +437,8 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_bulk_08083fe8.o"
         "${C_BUILD_DIR}/overworld_bulk_08084024.o"
         "${C_BUILD_DIR}/overworld_bulk_0808406c.o"
+        "${C_BUILD_DIR}/overworld_bulk_080840a8.o"
+        "${C_BUILD_DIR}/overworld_bulk_08084308.o"
+        "${C_BUILD_DIR}/overworld_bulk_080849c0.o"
+        "${C_BUILD_DIR}/overworld_bulk_080849e0.o"
     VERBATIM)
