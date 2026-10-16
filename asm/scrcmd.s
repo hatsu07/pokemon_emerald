@@ -2366,21 +2366,7 @@ _0809A8E0: .4byte sScrCmdWork1
 
 	.section .text.scrcmd_after_bulk_0809a8e4, "ax", %progbits
 
-	thumb_func_start ScrCmd_vmessage
-ScrCmd_vmessage:
-	push {lr}
-	bl ScriptReadWord
-	ldr r1, _0809A908
-	ldr r1, [r1]
-	subs r0, r0, r1
-	bl ShowFieldMessage
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A908: .4byte sAddressOffset
-	thumb_func_end ScrCmd_vmessage
-
+	.section .text.scrcmd_after_bulk_0809a8f0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a90c, "ax", %progbits
 	thumb_func_start ScrCmd_bufferleadmonspeciesname
 ScrCmd_bufferleadmonspeciesname:
@@ -2457,36 +2443,7 @@ _0809A9E4: .4byte gScriptStringVarPointers
 
 	.section .text.scrcmd_after_bulk_0809a9e8, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809aa1c, "ax", %progbits
-	thumb_func_start ScrCmd_bufferdecorationname
-ScrCmd_bufferdecorationname:
-	push {r4, lr}
-	ldr r1, [r0, #8]
-	ldrb r4, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	ldr r0, _0809AA94
-	lsls r4, r4, #2
-	adds r4, r4, r0
-	ldr r0, [r4]
-	lsrs r1, r1, #0xd
-	ldr r2, _0809AA98
-	adds r1, r1, r2
-	bl StringCopy
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809AA94: .4byte gScriptStringVarPointers
-_0809AA98: .4byte gMoveNames
-	thumb_func_end ScrCmd_bufferdecorationname
-
+	.section .text.scrcmd_after_bulk_0809aa60, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809aa9c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809aae0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809ab20, "ax", %progbits
