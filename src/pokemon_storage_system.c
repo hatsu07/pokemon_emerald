@@ -2120,8 +2120,7 @@ extern const s16 gSineTable[];
 void SetItemIconActive(u8 id, bool8 active);
 u8 GetItemIconIdxBySprite(struct PokemonStorageItemIconSpriteCompat *sprite);
 void SetItemIconPosition(u8 id, u8 cursorArea, u8 cursorPos);
-void PokemonStorageItemIconSpriteCallbackDummy(struct PokemonStorageItemIconSpriteCompat *sprite)
-    __asm__("gPriorityABattleAnimSpriteCallbackDummy");
+void gPriorityABattleAnimSpriteCallbackDummy(struct PokemonStorageItemIconSpriteCompat *sprite);
 
 #define sItemIconId data[0]
 #define sState      data[0]
@@ -2135,7 +2134,7 @@ void SpriteCB_ItemIcon_WaitAnim(struct PokemonStorageItemIconSpriteCompat *sprit
     if (sprite->flags3F & 0x20)
     {
         SetItemIconActive((u8)sprite->sItemIconId, PSS_ITEM_FALSE);
-        sprite->callback = PokemonStorageItemIconSpriteCallbackDummy;
+        sprite->callback = gPriorityABattleAnimSpriteCallbackDummy;
     }
 }
 
@@ -2190,7 +2189,7 @@ void SpriteCB_ItemIcon_ToMon(struct PokemonStorageItemIconSpriteCompat *sprite)
                 GetItemIconIdxBySprite(sprite),
                 (u8)sprite->sCursorArea,
                 (u8)sprite->sCursorPos);
-            sprite->callback = PokemonStorageItemIconSpriteCallbackDummy;
+            sprite->callback = gPriorityABattleAnimSpriteCallbackDummy;
         }
         break;
     }
@@ -2249,7 +2248,7 @@ void SpriteCB_ItemIcon_SwapToMon(struct PokemonStorageItemIconSpriteCompat *spri
                 GetItemIconIdxBySprite(sprite),
                 (u8)sprite->sCursorArea,
                 (u8)sprite->sCursorPos);
-            sprite->callback = PokemonStorageItemIconSpriteCallbackDummy;
+            sprite->callback = gPriorityABattleAnimSpriteCallbackDummy;
             sprite->x2 = 0;
         }
         break;
@@ -2261,7 +2260,7 @@ void SpriteCB_ItemIcon_HideParty(struct PokemonStorageItemIconSpriteCompat *spri
     sprite->y -= 8;
     if (sprite->y + sprite->y2 < -16)
     {
-        sprite->callback = PokemonStorageItemIconSpriteCallbackDummy;
+        sprite->callback = gPriorityABattleAnimSpriteCallbackDummy;
         SetItemIconActive(GetItemIconIdxBySprite(sprite), PSS_ITEM_FALSE);
     }
 }

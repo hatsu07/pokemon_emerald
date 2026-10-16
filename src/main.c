@@ -44,7 +44,7 @@ struct MainSoundInfoCompat
     u8 pcmDmaCounter;
 };
 
-extern u16 sUnusedVarCompat __asm__("sUnusedVar");
+extern u16 sUnusedVar;
 extern u8 gHeap[];
 extern u8 gSoftResetDisabled;
 extern u32 gFlashMemoryPresent;
@@ -69,19 +69,19 @@ extern void ClearSpriteCopyRequests(void);
 extern void PlayTimeCounter_Update(void);
 extern void MapMusicMain(void);
 
-extern u16 sTrainerIdCompat __asm__("sTrainerId");
+extern u16 sTrainerId;
 extern void SeedRng(u16 seed);
 extern u8 HandleLinkConnection(void);
 extern void CB2_InitCopyrightScreenAfterBootup(void);
 extern u8 gSaveblock2[];
 extern u8 gPokemonStorage[];
-extern u8 *gPokemonStoragePtrCompat __asm__("gPokemonStoragePtr");
+extern u8 *gPokemonStoragePtr;
 
 extern u16 gKeyRepeatContinueDelay;
 extern u16 gKeyRepeatStartDelay;
-extern u8 *gSaveBlock2PtrCompat __asm__("gSaveBlock2Ptr");
-extern IntrFunc gIntrTableTemplateCompat[] __asm__("gIntrTableTemplate");
-extern u32 IntrMain_BufferCompat[0x200] __asm__("IntrMain_Buffer");
+extern u8 *gSaveBlock2Ptr;
+extern IntrFunc gIntrTableTemplate[];
+extern u32 IntrMain_Buffer[0x200];
 extern void IntrMain(void);
 
 extern u16 GetGpuReg(u16 regOffset);
@@ -138,7 +138,7 @@ void AgbMain(void)
         SetMainCallback2(0);
 
     gLinkTransferringData = 0;
-    sUnusedVarCompat = MAIN_UNUSED_VAR_INITIAL_VALUE;
+    sUnusedVar = MAIN_UNUSED_VAR_INITIAL_VALUE;
 
     for (;;)
     {
@@ -197,8 +197,8 @@ void InitMainCallbacks(void)
     gMain.vblankCounter2 = 0;
     gMain.callback1 = 0;
     SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);
-    gSaveBlock2PtrCompat = gSaveblock2;
-    gPokemonStoragePtrCompat = gPokemonStorage;
+    gSaveBlock2Ptr = gSaveblock2;
+    gPokemonStoragePtr = gPokemonStorage;
 }
 #endif
 
@@ -235,14 +235,14 @@ void SeedRngAndSetTrainerId(void)
 
     SeedRng(val);
     MAIN_REG_TM1CNT_H = 0;
-    sTrainerIdCompat = val;
+    sTrainerId = val;
 }
 #endif
 
 #if defined(MAIN_GET_GENERATED_TRAINER_ID_LOWER)
 u16 GetGeneratedTrainerIdLower(void)
 {
-    return sTrainerIdCompat;
+    return sTrainerId;
 }
 #endif
 
@@ -300,7 +300,7 @@ void ReadKeys(void)
     gMain.heldKeysRaw = keyInput;
     gMain.heldKeys = gMain.heldKeysRaw;
 
-    if (gSaveBlock2PtrCompat[MAIN_SAVE_BLOCK2_BUTTON_MODE_OFFSET]
+    if (gSaveBlock2Ptr[MAIN_SAVE_BLOCK2_BUTTON_MODE_OFFSET]
         == MAIN_BUTTON_MODE_L_EQUALS_A)
     {
         if (gMain.newKeys & MAIN_KEY_L)
@@ -322,15 +322,15 @@ void InitIntrHandlers(void)
     vu32 *dmaRegs;
 
     for (i = 0; i < MAIN_INTR_TABLE_COUNT; i++)
-        gIntrTable[i] = gIntrTableTemplateCompat[i];
+        gIntrTable[i] = gIntrTableTemplate[i];
 
     dmaRegs = (vu32 *)REG_ADDR_DMA3;
     dmaRegs[0] = (vu32)IntrMain;
-    dmaRegs[1] = (vu32)IntrMain_BufferCompat;
+    dmaRegs[1] = (vu32)IntrMain_Buffer;
     dmaRegs[2] = (vu32)MAIN_INTR_DMA_CONTROL;
     dmaRegs[2];
 
-    MAIN_INTR_VECTOR = (IntrFunc)IntrMain_BufferCompat;
+    MAIN_INTR_VECTOR = (IntrFunc)IntrMain_Buffer;
 
     SetVBlankCallback(0);
     SetHBlankCallback(0);

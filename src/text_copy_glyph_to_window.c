@@ -49,10 +49,10 @@ struct TextPrinter
     u8 japanese;
 };
 
-extern u8 sCopyGlyph0[] __asm__("sTextWork7");
-extern u8 sCopyGlyph1[] __asm__("sTextWork8");
-extern u8 sCopyGlyph2[] __asm__("sTextWork9");
-extern u8 sCopyGlyph3[] __asm__("sTextWork10");
+extern u8 sTextWork7[];
+extern u8 sTextWork8[];
+extern u8 sTextWork9[];
+extern u8 sTextWork10[];
 
 #define JP_GLYPH_COPY(widthOffset, heightOffset, width, height, srcPixels, tilesDest, left, top, sizeX) \
 {                                                                                                       \
@@ -133,15 +133,15 @@ void CopyGlyphToWindow(struct TextPrinter *textPrinter)
     int glyphWidth, glyphHeight;
     u8 sizeType;
 
-    if (gWindows[textPrinter->printerTemplate.windowId].window.width * 8 - textPrinter->printerTemplate.currentX < sCopyGlyph0[0x80])
+    if (gWindows[textPrinter->printerTemplate.windowId].window.width * 8 - textPrinter->printerTemplate.currentX < sTextWork7[0x80])
         glyphWidth = gWindows[textPrinter->printerTemplate.windowId].window.width * 8 - textPrinter->printerTemplate.currentX;
     else
-        glyphWidth = sCopyGlyph0[0x80];
+        glyphWidth = sTextWork7[0x80];
 
-    if (gWindows[textPrinter->printerTemplate.windowId].window.height * 8 - textPrinter->printerTemplate.currentY < sCopyGlyph0[0x81])
+    if (gWindows[textPrinter->printerTemplate.windowId].window.height * 8 - textPrinter->printerTemplate.currentY < sTextWork7[0x81])
         glyphHeight = gWindows[textPrinter->printerTemplate.windowId].window.height * 8 - textPrinter->printerTemplate.currentY;
     else
-        glyphHeight = sCopyGlyph0[0x81];
+        glyphHeight = sTextWork7[0x81];
 
     sizeType = 0;
     if (glyphWidth > 8)
@@ -152,53 +152,53 @@ void CopyGlyphToWindow(struct TextPrinter *textPrinter)
     switch (sizeType)
     {
     case 0:
-        JP_GLYPH_COPY(0, 0, glyphWidth, glyphHeight, sCopyGlyph0,
+        JP_GLYPH_COPY(0, 0, glyphWidth, glyphHeight, sTextWork7,
              gWindows[textPrinter->printerTemplate.windowId].tileData,
              textPrinter->printerTemplate.currentX, textPrinter->printerTemplate.currentY,
              ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8
                + ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8) & 7)) >> 3));
         return;
     case 1:
-        JP_GLYPH_COPY(0, 0, 8, glyphHeight, sCopyGlyph0,
+        JP_GLYPH_COPY(0, 0, 8, glyphHeight, sTextWork7,
              gWindows[textPrinter->printerTemplate.windowId].tileData,
              textPrinter->printerTemplate.currentX, textPrinter->printerTemplate.currentY,
              ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8
                + ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8) & 7)) >> 3));
-        JP_GLYPH_COPY(8, 0, glyphWidth - 8, glyphHeight, sCopyGlyph1,
+        JP_GLYPH_COPY(8, 0, glyphWidth - 8, glyphHeight, sTextWork8,
              gWindows[textPrinter->printerTemplate.windowId].tileData,
              textPrinter->printerTemplate.currentX, textPrinter->printerTemplate.currentY,
              ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8
                + ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8) & 7)) >> 3));
         return;
     case 2:
-        JP_GLYPH_COPY_ALT4(0, 0, glyphWidth, 8, sCopyGlyph0,
+        JP_GLYPH_COPY_ALT4(0, 0, glyphWidth, 8, sTextWork7,
              gWindows[textPrinter->printerTemplate.windowId].tileData,
              textPrinter->printerTemplate.currentX, textPrinter->printerTemplate.currentY,
              ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8
                + ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8) & 7)) >> 3));
-        JP_GLYPH_COPY(0, 8, glyphWidth, glyphHeight - 8, sCopyGlyph2,
+        JP_GLYPH_COPY(0, 8, glyphWidth, glyphHeight - 8, sTextWork9,
              gWindows[textPrinter->printerTemplate.windowId].tileData,
              textPrinter->printerTemplate.currentX, textPrinter->printerTemplate.currentY,
              ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8
                + ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8) & 7)) >> 3));
         return;
     case 3:
-        JP_GLYPH_COPY_ALT6(0, 0, 8, 8, sCopyGlyph0,
+        JP_GLYPH_COPY_ALT6(0, 0, 8, 8, sTextWork7,
              gWindows[textPrinter->printerTemplate.windowId].tileData,
              textPrinter->printerTemplate.currentX, textPrinter->printerTemplate.currentY,
              ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8
                + ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8) & 7)) >> 3));
-        JP_GLYPH_COPY(8, 0, glyphWidth - 8, 8, sCopyGlyph1,
+        JP_GLYPH_COPY(8, 0, glyphWidth - 8, 8, sTextWork8,
              gWindows[textPrinter->printerTemplate.windowId].tileData,
              textPrinter->printerTemplate.currentX, textPrinter->printerTemplate.currentY,
              ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8
                + ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8) & 7)) >> 3));
-        JP_GLYPH_COPY(0, 8, 8, glyphHeight - 8, sCopyGlyph2,
+        JP_GLYPH_COPY(0, 8, 8, glyphHeight - 8, sTextWork9,
              gWindows[textPrinter->printerTemplate.windowId].tileData,
              textPrinter->printerTemplate.currentX, textPrinter->printerTemplate.currentY,
              ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8
                + ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8) & 7)) >> 3));
-        JP_GLYPH_COPY(8, 8, glyphWidth - 8, glyphHeight - 8, sCopyGlyph3,
+        JP_GLYPH_COPY(8, 8, glyphWidth - 8, glyphHeight - 8, sTextWork10,
              gWindows[textPrinter->printerTemplate.windowId].tileData,
              textPrinter->printerTemplate.currentX, textPrinter->printerTemplate.currentY,
              ((gWindows[textPrinter->printerTemplate.windowId].window.width * 8

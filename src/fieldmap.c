@@ -164,15 +164,15 @@ struct FieldmapSaveBlock1
     u16 mapView[0x100];
 };
 
-extern struct FieldmapBackupMapLayout gFieldmapBackupMapLayout __asm__("sRuntimeWork19");
+extern struct FieldmapBackupMapLayout sRuntimeWork19;
 extern struct FieldmapMapHeader gFieldmapMapHeader __asm__("gMapHeader");
-extern struct FieldmapMapConnectionFlags gFieldmapMapConnectionFlags __asm__("sMapConnectionFlags");
+extern struct FieldmapMapConnectionFlags sMapConnectionFlags;
 extern struct FieldmapDirectionVector gDirectionToVectors[] ;
 extern struct FieldmapSaveBlock1 *gFieldmapSaveBlock1 __asm__("gSaveBlock1Ptr");
 extern struct FieldmapCamera gCamera ;
-extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
+extern u16 sBackupMapData[];
 
-extern u16 gFieldmapFillBackupMapData[0x2800] __asm__("sBackupMapData");
+extern u16 sBackupMapData[0x2800];
 extern struct FieldmapFillBackupMapLayout gFieldmapFillBackupMapLayout __asm__("sRuntimeWork19");
 extern u8 gFieldmapFillMapConnectionFlags __asm__("sMapConnectionFlags");
 
@@ -249,8 +249,8 @@ void apply_map_tileset2_palette(const struct FieldmapTilesetGraphicsMapLayout *m
 #define FIELDMAP_MAP_OFFSET 7
 
 #define FieldmapCoordsWithinMapGridBounds(x, y) \
-    ((x) >= 0 && (x) < gFieldmapBackupMapLayout.width \
-     && (y) >= 0 && (y) < gFieldmapBackupMapLayout.height)
+    ((x) >= 0 && (x) < sRuntimeWork19.width \
+     && (y) >= 0 && (y) < sRuntimeWork19.height)
 
 #define FieldmapMapGridGetBorderTileAt(x, y) ({ \
     u16 block; \
@@ -263,7 +263,7 @@ void apply_map_tileset2_palette(const struct FieldmapTilesetGraphicsMapLayout *m
 
 #define FieldmapMapGridGetTileAt(x, y) \
     (FieldmapCoordsWithinMapGridBounds(x, y) \
-     ? gFieldmapBackupMapLayout.map[(x) + gFieldmapBackupMapLayout.width * (y)] \
+     ? sRuntimeWork19.map[(x) + sRuntimeWork19.width * (y)] \
      : FieldmapMapGridGetBorderTileAt(x, y))
 
 #if !defined(FIELDMAP_FUNCTION_MODE) || defined(FIELDMAP_GET_MAP_BORDER_ID_AT)
@@ -272,30 +272,30 @@ int GetMapBorderIdAt(int x, int y)
     if (FieldmapMapGridGetTileAt(x, y) == FIELDMAP_METATILE_ID_UNDEFINED)
         return -1;
 
-    if (x >= (gFieldmapBackupMapLayout.width - 8))
+    if (x >= (sRuntimeWork19.width - 8))
     {
-        if (!gFieldmapMapConnectionFlags.east)
+        if (!sMapConnectionFlags.east)
             return -1;
 
         return 4;
     }
     else if (x < 7)
     {
-        if (!gFieldmapMapConnectionFlags.west)
+        if (!sMapConnectionFlags.west)
             return -1;
 
         return 3;
     }
-    else if (y >= (gFieldmapBackupMapLayout.height - 7))
+    else if (y >= (sRuntimeWork19.height - 7))
     {
-        if (!gFieldmapMapConnectionFlags.south)
+        if (!sMapConnectionFlags.south)
             return -1;
 
         return 1;
     }
     else if (y < 7)
     {
-        if (!gFieldmapMapConnectionFlags.north)
+        if (!sMapConnectionFlags.north)
             return -1;
 
         return 2;
@@ -570,9 +570,9 @@ void MapGridSetMetatileImpassabilityAt(s32 x, s32 y, int impassable)
     if (FieldmapCoordsWithinMapGridBounds(x, y))
     {
         if (impassable)
-            gFieldmapBackupMapLayout.map[x + gFieldmapBackupMapLayout.width * y] |= FIELDMAP_METATILE_COLLISION_MASK;
+            sRuntimeWork19.map[x + sRuntimeWork19.width * y] |= FIELDMAP_METATILE_COLLISION_MASK;
         else
-            gFieldmapBackupMapLayout.map[x + gFieldmapBackupMapLayout.width * y] &= ~FIELDMAP_METATILE_COLLISION_MASK;
+            sRuntimeWork19.map[x + sRuntimeWork19.width * y] &= ~FIELDMAP_METATILE_COLLISION_MASK;
     }
 }
 #endif
@@ -756,7 +756,7 @@ void LoadSavedMapView(void)
     if (SavedMapViewIsEmpty())
         return;
 
-    width = gFieldmapBackupMapLayout.width;
+    width = sRuntimeWork19.width;
     x = gFieldmapSaveBlock1->x;
     y = gFieldmapSaveBlock1->y;
     for (i = y; i < y + FIELDMAP_FILL_MAP_OFFSET_H; i++)
@@ -772,10 +772,10 @@ void LoadSavedMapView(void)
         for (j = x; j < x + FIELDMAP_FILL_MAP_OFFSET_W; j++)
         {
             if (!SkipCopyingMetatileFromSavedMap(
-                    &gFieldmapBackupMapData[j + width * i],
+                    &sBackupMapData[j + width * i],
                     width,
                     yMode))
-                gFieldmapBackupMapData[j + width * i] = *mapView;
+                sBackupMapData[j + width * i] = *mapView;
             mapView++;
         }
     }
@@ -810,7 +810,7 @@ void MoveMapViewToBackup(u8 direction)
     int i, j;
 
     mapView = gFieldmapSaveBlock1->mapView;
-    width = gFieldmapBackupMapLayout.width;
+    width = sRuntimeWork19.width;
     r9 = 0;
     r8 = 0;
     x0 = gFieldmapSaveBlock1->x;
@@ -845,7 +845,7 @@ void MoveMapViewToBackup(u8 direction)
             desti = width * (y + y0);
             srci = (y + r8) * 15 + r9;
             src = &mapView[srci + i];
-            dest = &gFieldmapBackupMapData[x0 + desti + j];
+            dest = &sBackupMapData[x0 + desti + j];
             *dest = *src;
             i++;
             j++;
@@ -875,13 +875,13 @@ void SaveMapView(void)
     s32 width;
 
     mapView = gFieldmapSaveBlock1->mapView;
-    width = gFieldmapBackupMapLayout.width;
+    width = sRuntimeWork19.width;
     x = gFieldmapSaveBlock1->x;
     y = gFieldmapSaveBlock1->y;
     for (i = y; i < y + 14; i++)
     {
         for (j = x; j < x + 15; j++)
-            *mapView++ = gFieldmapBackupMapData[width * i + j];
+            *mapView++ = sBackupMapData[width * i + j];
     }
 }
 #endif
@@ -964,9 +964,9 @@ void InitMapLayoutData(const struct FieldmapFillMapHeader *mapHeader)
     const struct FieldmapFillMapLayout *mapLayout = mapHeader->mapLayout;
     u32 fillValue = FIELDMAP_FILL_UNDEFINED_WORD;
 
-    CpuFastSet(&fillValue, gFieldmapFillBackupMapData, FIELDMAP_FILL_CPU_FAST_CONTROL);
+    CpuFastSet(&fillValue, sBackupMapData, FIELDMAP_FILL_CPU_FAST_CONTROL);
 
-    gFieldmapFillBackupMapLayout.map = gFieldmapFillBackupMapData;
+    gFieldmapFillBackupMapLayout.map = sBackupMapData;
     gFieldmapFillBackupMapLayout.width = mapLayout->width + FIELDMAP_FILL_MAP_OFFSET_W;
     gFieldmapFillBackupMapLayout.height = mapLayout->height + FIELDMAP_FILL_MAP_OFFSET_H;
 
@@ -1251,9 +1251,9 @@ void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatile)
 
     if (FieldmapCoordsWithinMapGridBounds(x, y))
     {
-        i = x + y * gFieldmapBackupMapLayout.width;
-        gFieldmapBackupMapLayout.map[i] =
-            (gFieldmapBackupMapLayout.map[i] & 0xF000) | (metatile & 0x0FFF);
+        i = x + y * sRuntimeWork19.width;
+        sRuntimeWork19.map[i] =
+            (sRuntimeWork19.map[i] & 0xF000) | (metatile & 0x0FFF);
     }
 }
 #endif
@@ -1265,8 +1265,8 @@ void MapGridSetMetatileEntryAt(s32 x, s32 y, u16 metatile)
 
     if (FieldmapCoordsWithinMapGridBounds(x, y))
     {
-        i = x + gFieldmapBackupMapLayout.width * y;
-        gFieldmapBackupMapLayout.map[i] = metatile;
+        i = x + sRuntimeWork19.width * y;
+        sRuntimeWork19.map[i] = metatile;
     }
 }
 #endif

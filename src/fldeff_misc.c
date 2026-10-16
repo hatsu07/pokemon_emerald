@@ -134,8 +134,7 @@ extern const u8 gText_Gold[];
 extern const u8 gText_Silver[];
 
 void ScriptContext2_Enable(void);
-u32 FldeffMiscMapGridGetMetatileIdAt(s32 x, s32 y)
-    __asm__("MapGridGetMetatileIdAt");
+u32 MapGridGetMetatileIdAt(s32 x, s32 y);
 void FldeffMiscCurrentMapDrawMetatileAt(s32 x, s32 y)
     __asm__("CurrentMapDrawMetatileAt");
 u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, u8 mode, u8 n);
@@ -1075,7 +1074,7 @@ void SpriteCB_SandPillar_BreakTop(struct FldeffMiscCallbackSprite *sprite)
 {
     PlaySE(FLDEFF_MISC_SE_M_ROCK_THROW_JP);
 
-    if (FldeffMiscMapGridGetMetatileIdAt(
+    if (MapGridGetMetatileIdAt(
             gFieldEffectArguments[5], gFieldEffectArguments[6] - 1)
         == FLDEFF_MISC_METATILE_SAND_ORNAMENT_TOP_WALL_JP)
     {
@@ -1138,7 +1137,7 @@ void InteractWithShieldOrTVDecoration(void)
     s32 metatileId;
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-    metatileId = FldeffMiscMapGridGetMetatileIdAt(x, y);
+    metatileId = MapGridGetMetatileIdAt(x, y);
 
     switch (metatileId)
     {

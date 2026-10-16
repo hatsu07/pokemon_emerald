@@ -692,25 +692,23 @@ void Task_RunTimeBasedEvents(u8 taskId)
 void FieldTasksDrawMetatileCompat(s32 x, s32 y)
     __asm__("CurrentMapDrawMetatileAt");
 const struct PacifidlogMetatileOffsets *
-FieldTasksGetPacifidlogBridgeMetatileOffsetsCompat(
+GetPacifidlogBridgeMetatileOffsets(
     const struct PacifidlogMetatileOffsets *offsets,
-    u16 metatileBehavior)
-    __asm__("GetPacifidlogBridgeMetatileOffsets");
+    u16 metatileBehavior);
 
-void FieldTasksSetPacifidlogBridgeMetatilesCompat(
+void SetPacifidlogBridgeMetatiles(
     const struct PacifidlogMetatileOffsets *offsets,
     s16 x,
     s16 y,
-    u32 redrawMap)
-    __asm__("SetPacifidlogBridgeMetatiles");
+    u32 redrawMap);
 
-void FieldTasksSetPacifidlogBridgeMetatilesCompat(
+void SetPacifidlogBridgeMetatiles(
     const struct PacifidlogMetatileOffsets *offsets,
     s16 x,
     s16 y,
     u32 redrawMap)
 {
-    offsets = FieldTasksGetPacifidlogBridgeMetatileOffsetsCompat(
+    offsets = GetPacifidlogBridgeMetatileOffsets(
         offsets,
         MapGridGetMetatileBehaviorAt(x, y));
 
@@ -739,10 +737,8 @@ void FieldTasksSetPacifidlogBridgeMetatilesCompat(
  * though the already-materialized helper definitions use u16.  Alias only
  * this matching module to preserve the original caller ABI/codegen.
  */
-void FieldTasksLowerFortreeBridgeCompat(s16 x, s16 y)
-    __asm__("SetLoweredForetreeBridgeMetatile");
-void FieldTasksNormalFortreeBridgeCompat(s16 x, s16 y)
-    __asm__("SetNormalFortreeBridgeMetatile");
+void SetLoweredForetreeBridgeMetatile(s16 x, s16 y);
+void SetNormalFortreeBridgeMetatile(s16 x, s16 y);
 u8 MetatileBehavior_IsFortreeBridge(u8 metatileBehavior)
     ;
 
@@ -770,7 +766,7 @@ void FortreeBridgePerStepCallback(u8 taskId)
         if (MetatileBehavior_IsFortreeBridge(
                 MapGridGetMetatileBehaviorAt(x, y)))
         {
-            FieldTasksLowerFortreeBridgeCompat(x, y);
+            SetLoweredForetreeBridgeMetatile(x, y);
             CurrentMapDrawMetatileAt(x, y);
         }
         data[1] = 1;
@@ -799,10 +795,10 @@ void FortreeBridgePerStepCallback(u8 taskId)
 
         if (isFortreeBridgePrev)
         {
-            FieldTasksNormalFortreeBridgeCompat(prevX, prevY);
+            SetNormalFortreeBridgeMetatile(prevX, prevY);
             CurrentMapDrawMetatileAt(prevX, prevY);
 
-            FieldTasksLowerFortreeBridgeCompat(x, y);
+            SetLoweredForetreeBridgeMetatile(x, y);
             CurrentMapDrawMetatileAt(x, y);
         }
 
@@ -831,9 +827,9 @@ void FortreeBridgePerStepCallback(u8 taskId)
         case 3:
             break;
         case 4:
-            FieldTasksLowerFortreeBridgeCompat(prevX, prevY);
+            SetLoweredForetreeBridgeMetatile(prevX, prevY);
             CurrentMapDrawMetatileAt(prevX, prevY);
-            FieldTasksNormalFortreeBridgeCompat(prevX, prevY);
+            SetNormalFortreeBridgeMetatile(prevX, prevY);
         case 5:
         case 6:
         case 7:
