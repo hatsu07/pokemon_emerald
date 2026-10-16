@@ -1054,31 +1054,7 @@ _0809964A:
 	thumb_func_end IsPaletteNotActive
 
 	.section .text.scrcmd_after_bulk_08099650, "ax", %progbits
-	thumb_func_start ScrCmd_fadescreenspeed
-ScrCmd_fadescreenspeed:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r2, [r4, #8]
-	ldrb r0, [r2]
-	adds r2, #1
-	str r2, [r4, #8]
-	ldrb r1, [r2]
-	adds r2, #1
-	str r2, [r4, #8]
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	bl FadeScreen
-	ldr r1, _080996A4
-	adds r0, r4, #0
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080996A4: .4byte IsPaletteNotActive
-	thumb_func_end ScrCmd_fadescreenspeed
-
+	.section .text.scrcmd_after_bulk_08099678, "ax", %progbits
 	thumb_func_start ScrCmd_fadescreenswapbuffers
 ScrCmd_fadescreenswapbuffers:
 	push {r4, r5, lr}
@@ -3674,28 +3650,7 @@ _0809AE46:
 _0809AE4C: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_updatemoneybox
 
-	thumb_func_start ScrCmd_showcoinsbox
-ScrCmd_showcoinsbox:
-	push {r4, r5, lr}
-	ldr r1, [r0, #8]
-	ldrb r5, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	ldrb r4, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	bl GetCoins
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	adds r1, r5, #0
-	adds r2, r4, #0
-	bl ShowCoinsWindow
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_showcoinsbox
-
+	.section .text.scrcmd_after_bulk_0809ae50, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809ae78, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809ae8c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809aea8, "ax", %progbits
@@ -3736,40 +3691,7 @@ ScrCmd_playslotmachine:
 _0809AFF0: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end ScrCmd_playslotmachine
 
-	thumb_func_start ScrCmd_setberrytree
-ScrCmd_setberrytree:
-	push {r4, r5, lr}
-	ldr r1, [r0, #8]
-	ldrb r5, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	ldrb r3, [r1]
-	adds r2, r1, #1
-	str r2, [r0, #8]
-	ldrb r4, [r1, #1]
-	adds r2, #1
-	str r2, [r0, #8]
-	cmp r3, #0
-	bne _0809B01C
-	adds r0, r5, #0
-	movs r1, #0
-	adds r2, r4, #0
-	movs r3, #0
-	bl PlantBerryTree
-	b _0809B028
-_0809B01C:
-	adds r0, r5, #0
-	adds r1, r3, #0
-	adds r2, r4, #0
-	movs r3, #0
-	bl PlantBerryTree
-_0809B028:
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_setberrytree
-
+	.section .text.scrcmd_after_bulk_0809aff4, "ax", %progbits
 	thumb_func_start ScrCmd_getpricereduction
 ScrCmd_getpricereduction:
 	push {r4, lr}
@@ -3942,80 +3864,8 @@ _0809B23E:
 	.align 2, 0
 	thumb_func_end ScrCmd_setmetatile
 
-	thumb_func_start ScrCmd_opendoor
-ScrCmd_opendoor:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r5, r0, #0
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	adds r5, #7
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	movs r0, #0xe0
-	lsls r0, r0, #0xb
-	adds r4, r4, r0
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl GetDoorSoundEffect
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl PlaySE
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl FieldAnimateDoorOpen
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_opendoor
-
-	thumb_func_start ScrCmd_closedoor
-ScrCmd_closedoor:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	adds r4, #7
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	movs r0, #0xe0
-	lsls r0, r0, #0xb
-	adds r1, r1, r0
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	bl FieldAnimateDoorClose
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_closedoor
-
+	.section .text.scrcmd_after_bulk_0809b248, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809b2a0, "ax", %progbits
 	thumb_func_start IsDoorAnimationStopped
 IsDoorAnimationStopped:
 	push {lr}
@@ -4067,68 +3917,8 @@ ScrCmd_addelevmenuitem:
 	.section .text.scrcmd_after_bulk_0809b3d4, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809b3d8, "ax", %progbits
-	thumb_func_start ScrCmd_givecoins
-ScrCmd_givecoins:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GiveCoins
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _0809B420
-	ldr r1, _0809B41C
-	movs r0, #0
-	b _0809B424
-	.align 2, 0
-_0809B41C: .4byte gSpecialVar_Result
-_0809B420:
-	ldr r1, _0809B42C
-	movs r0, #1
-_0809B424:
-	strh r0, [r1]
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B42C: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_givecoins
-
-	thumb_func_start ScrCmd_takecoins
-ScrCmd_takecoins:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl TakeCoins
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _0809B458
-	ldr r1, _0809B454
-	movs r0, #0
-	b _0809B45C
-	.align 2, 0
-_0809B454: .4byte gSpecialVar_Result
-_0809B458:
-	ldr r1, _0809B464
-	movs r0, #1
-_0809B45C:
-	strh r0, [r1]
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B464: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_takecoins
-
+	.section .text.scrcmd_after_bulk_0809b3f8, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809b430, "ax", %progbits
 	thumb_func_start ScrCmd_mossdeepgym1
 ScrCmd_mossdeepgym1:
 	push {lr}
@@ -4276,42 +4066,7 @@ ScrCmd_warpD1:
 	.align 2, 0
 	thumb_func_end ScrCmd_warpD1
 
-	thumb_func_start ScrCmd_setmonmetlocation
-ScrCmd_setmonmetlocation:
-	push {r4, lr}
-	sub sp, #4
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	ldr r0, [r4, #8]
-	ldrb r2, [r0]
-	mov r1, sp
-	strb r2, [r1]
-	adds r0, #1
-	str r0, [r4, #8]
-	cmp r3, #5
-	bhi _0809B67E
-	movs r0, #0x64
-	muls r0, r3, r0
-	ldr r1, _0809B688
-	adds r0, r0, r1
-	movs r1, #0x23
-	mov r2, sp
-	bl SetMonData
-_0809B67E:
-	movs r0, #0
-	add sp, #4
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B688: .4byte gPlayerParty
-	thumb_func_end ScrCmd_setmonmetlocation
-
+	.section .text.scrcmd_after_bulk_0809b648, "ax", %progbits
 	thumb_func_start ScrCmd_bufferitemnameplural
 ScrCmd_bufferitemnameplural:
 	push {r4, lr}
