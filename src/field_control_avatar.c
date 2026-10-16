@@ -957,7 +957,7 @@ u8 MetatileBehavior_IsForcedMovementTile(u8 behavior)
     __asm__("MetatileBehavior_IsForcedMovementTile");
 u8 UpdatePoisonStepCounter(void);
 u8 ShouldEggHatch(void) ;
-void FC_IncrementGameStat(u8 statId) __asm__("IncrementGameStat");
+void IncrementGameStat(u8 statId);
 u8 UnusualWeatherHasExpired(void) ;
 u8 ShouldDoBrailleRegicePuzzle(void) ;
 u32 ShouldDoWallyCall(void) ;
@@ -1045,7 +1045,7 @@ u8 TryStartStepCountScript(u16 metatileBehavior)
         }
         if (ShouldEggHatch())
         {
-            FC_IncrementGameStat(0xD);
+            IncrementGameStat(0xD);
             ScriptContext1_SetupScript(EventScript_EggHatch);
             return TRUE;
         }
@@ -1138,7 +1138,7 @@ u8 GetPlayerFacingDirection(void) ;
 u8 CheckForTrainersWantingBattle(void) ;
 u8 TryRunOnFrameMapScript(void) ;
 u32 TrySetupDiveEmergeScript(void);
-void FC_IncrementGameStat(u8 statId) __asm__("IncrementGameStat");
+void IncrementGameStat(u8 statId);
 void IncrementBirthIslandRockStepCount(void) ;
 u8 TryStartStepBasedScript(struct MapPosition *position, u16 behavior, u16 direction);
 u8 CheckStandardWildEncounter(u16 behavior);
@@ -1300,7 +1300,7 @@ s32 ProcessPlayerFieldInput(struct FieldInput *input)
         return TRUE;
     if (input->tookStep)
     {
-        FC_IncrementGameStat(5);
+        IncrementGameStat(5);
         IncrementBirthIslandRockStepCount();
         if (TryStartStepBasedScript(&position, metatileBehavior, playerDirection) == TRUE)
             return TRUE;
