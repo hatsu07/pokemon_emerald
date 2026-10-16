@@ -1137,8 +1137,6 @@ u16 FC_GetPlayerCurMetatileBehavior(s32 runningState) __asm__("GetPlayerCurMetat
 u8 FC_MetatileBehavior_IsForcedMovementTile(u8 behavior) __asm__("MetatileBehavior_IsForcedMovementTile");
 s16 GetPlayerSpeed(void) ;
 u8 GetPlayerFacingDirection(void) ;
-void FC_GetPlayerPosition(struct MapPosition *position) __asm__("GetPlayerPosition");
-u16 FC_MapGridGetMetatileBehaviorAt(s16 x, s16 y) __asm__("MapGridGetMetatileBehaviorAt");
 u8 CheckForTrainersWantingBattle(void) ;
 u8 TryRunOnFrameMapScript(void) ;
 u32 FC_TrySetupDiveEmergeScript(void) __asm__("TrySetupDiveEmergeScript");
@@ -1147,7 +1145,6 @@ void IncrementBirthIslandRockStepCount(void) ;
 u8 FC_TryStartStepBasedScript(struct MapPosition *position, u16 behavior, u16 direction) __asm__("TryStartStepBasedScript");
 u8 FC_CheckStandardWildEncounter(u16 behavior) __asm__("CheckStandardWildEncounter");
 u8 FC_TryArrowWarp(struct MapPosition *position, u16 behavior, u8 direction) __asm__("TryArrowWarp");
-void FC_GetInFrontOfPlayerPosition(struct MapPosition *position) __asm__("GetInFrontOfPlayerPosition");
 u8 FC_TryStartInteractionScript(struct MapPosition *position, u16 behavior, u8 direction) __asm__("TryStartInteractionScript");
 u8 FC_TryDoorWarp(struct MapPosition *position, u16 behavior, u8 direction) __asm__("TryDoorWarp");
 u32 FC_TrySetupDiveDownScript(void) __asm__("TrySetupDiveDownScript");
@@ -1293,8 +1290,8 @@ s32 ProcessPlayerFieldInput(struct FieldInput *input)
     sRuntimeWork21 = 0;
 
     playerDirection = GetPlayerFacingDirection();
-    FC_GetPlayerPosition(&position);
-    metatileBehavior = FC_MapGridGetMetatileBehaviorAt(position.x, position.y);
+    GetPlayerPosition(&position);
+    metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
 
     if (CheckForTrainersWantingBattle() == TRUE)
         return TRUE;
@@ -1319,8 +1316,8 @@ s32 ProcessPlayerFieldInput(struct FieldInput *input)
             return TRUE;
     }
 
-    FC_GetInFrontOfPlayerPosition(&position);
-    metatileBehavior = FC_MapGridGetMetatileBehaviorAt(position.x, position.y);
+    GetInFrontOfPlayerPosition(&position);
+    metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
     if (input->pressedAButton
      && FC_TryStartInteractionScript(&position, metatileBehavior, playerDirection) == TRUE)
         return TRUE;
