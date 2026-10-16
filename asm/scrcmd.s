@@ -393,19 +393,7 @@ _08098F80: .4byte gStdScripts
 _08098F84: .4byte PetalburgCity_MapScripts
 	thumb_func_end ScrCmd_callstd_if
 
-	thumb_func_start ScrCmd_returnram
-ScrCmd_returnram:
-	push {lr}
-	ldr r1, _08098F98
-	ldr r1, [r1]
-	bl ScriptJump
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08098F98: .4byte gRamScriptRetAddr
-	thumb_func_end ScrCmd_returnram
-
+	.section .text.scrcmd_after_bulk_08098f88, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08098f9c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08098fb4, "ax", %progbits
 
@@ -513,50 +501,8 @@ ScrCmd_copylocal:
 
 	.section .text.scrcmd_after_bulk_0809908c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_080990a8, "ax", %progbits
-	thumb_func_start ScrCmd_copyvar
-ScrCmd_copyvar:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GetVarPointer
-	adds r5, r0, #0
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GetVarPointer
-	ldrh r0, [r0]
-	strh r0, [r5]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_copyvar
-
-	thumb_func_start ScrCmd_setorcopyvar
-ScrCmd_setorcopyvar:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GetVarPointer
-	adds r5, r0, #0
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	strh r0, [r5]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_setorcopyvar
-
+	.section .text.scrcmd_after_bulk_080990cc, "ax", %progbits
+	.section .text.scrcmd_after_bulk_080990f8, "ax", %progbits
 	thumb_func_start compare_012
 compare_012:
 	push {lr}
@@ -765,30 +711,7 @@ ScrCmd_compare_var_to_var:
 	thumb_func_end ScrCmd_compare_var_to_var
 
 	.section .text.scrcmd_after_bulk_0809929c, "ax", %progbits
-	thumb_func_start ScrCmd_subvar
-ScrCmd_subvar:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GetVarPointer
-	adds r5, r0, #0
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldrh r1, [r5]
-	subs r1, r1, r0
-	strh r1, [r5]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_subvar
-
+	.section .text.scrcmd_after_bulk_080992c4, "ax", %progbits
 	thumb_func_start ScrCmd_random
 ScrCmd_random:
 	push {r4, r5, lr}
@@ -1154,27 +1077,7 @@ _0809964A:
 	.align 2, 0
 	thumb_func_end IsPaletteNotActive
 
-	thumb_func_start ScrCmd_fadescreen
-ScrCmd_fadescreen:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r1, [r4, #8]
-	ldrb r0, [r1]
-	adds r1, #1
-	str r1, [r4, #8]
-	movs r1, #0
-	bl FadeScreen
-	ldr r1, _08099674
-	adds r0, r4, #0
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099674: .4byte IsPaletteNotActive
-	thumb_func_end ScrCmd_fadescreen
-
+	.section .text.scrcmd_after_bulk_08099650, "ax", %progbits
 	thumb_func_start ScrCmd_fadescreenspeed
 ScrCmd_fadescreenspeed:
 	push {r4, lr}
@@ -2126,32 +2029,7 @@ WaitForFanfareFinish:
 	thumb_func_end WaitForFanfareFinish
 
 	.section .text.scrcmd_after_bulk_08099ea0, "ax", %progbits
-	thumb_func_start ScrCmd_playbgm
-ScrCmd_playbgm:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	adds r5, r2, #0
-	ldr r0, [r4, #8]
-	ldrb r1, [r0]
-	adds r0, #1
-	str r0, [r4, #8]
-	cmp r1, #1
-	bne _08099ED4
-	adds r0, r2, #0
-	bl Overworld_SetSavedMusic
-_08099ED4:
-	adds r0, r5, #0
-	bl PlayNewMapMusic
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_playbgm
-
+	.section .text.scrcmd_after_bulk_08099eb4, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099ee4, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_08099ef8, "ax", %progbits
@@ -2375,27 +2253,7 @@ _0809A0C0: .4byte sMovingNpcMapNum
 _0809A0C4: .4byte WaitForMovementFinish
 	thumb_func_end ScrCmd_waitmovement_at
 
-	thumb_func_start ScrCmd_removeobject
-ScrCmd_removeobject:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0809A0EC
-	ldr r2, [r1]
-	ldrb r1, [r2, #5]
-	ldrb r2, [r2, #4]
-	bl RemoveEventObjectByLocalIdAndMap
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A0EC: .4byte gSaveBlock1Ptr
-	thumb_func_end ScrCmd_removeobject
-
+	.section .text.scrcmd_after_bulk_0809a0c8, "ax", %progbits
 	thumb_func_start ScrCmd_removeobject_at
 ScrCmd_removeobject_at:
 	push {r4, lr}
@@ -2421,27 +2279,7 @@ ScrCmd_removeobject_at:
 	.align 2, 0
 	thumb_func_end ScrCmd_removeobject_at
 
-	thumb_func_start ScrCmd_addobject
-ScrCmd_addobject:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0809A144
-	ldr r2, [r1]
-	ldrb r1, [r2, #5]
-	ldrb r2, [r2, #4]
-	bl TrySpawnEventObject
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A144: .4byte gSaveBlock1Ptr
-	thumb_func_end ScrCmd_addobject
-
+	.section .text.scrcmd_after_bulk_0809a120, "ax", %progbits
 	thumb_func_start ScrCmd_addobject_at
 ScrCmd_addobject_at:
 	push {r4, lr}
@@ -2556,27 +2394,7 @@ ScrCmd_setobjectxyperm:
 	.align 2, 0
 	thumb_func_end ScrCmd_setobjectxyperm
 
-	thumb_func_start ScrCmd_moveobjectoffscreen
-ScrCmd_moveobjectoffscreen:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0809A25C
-	ldr r2, [r1]
-	ldrb r1, [r2, #5]
-	ldrb r2, [r2, #4]
-	bl TryOverrideEventObjectTemplateCoords
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A25C: .4byte gSaveBlock1Ptr
-	thumb_func_end ScrCmd_moveobjectoffscreen
-
+	.section .text.scrcmd_after_bulk_0809a238, "ax", %progbits
 	thumb_func_start ScrCmd_showobject_at
 ScrCmd_showobject_at:
 	push {r4, lr}
@@ -2968,40 +2786,8 @@ _0809A554: .4byte gObjectEvents
 _0809A558: .4byte sRuntimeWork21
 	thumb_func_end ScrCmd_release
 
-	thumb_func_start ScrCmd_message
-ScrCmd_message:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadWord
-	cmp r0, #0
-	bne _0809A56A
-	ldr r0, [r4, #0x64]
-_0809A56A:
-	bl ShowFieldMessage
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_message
-
-	thumb_func_start ScrCmd_pokenavcall
-ScrCmd_pokenavcall:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadWord
-	cmp r0, #0
-	bne _0809A586
-	ldr r0, [r4, #0x64]
-_0809A586:
-	bl ShowPokenavFieldMessage
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_pokenavcall
-
+	.section .text.scrcmd_after_bulk_0809a55c, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809a578, "ax", %progbits
 	thumb_func_start ScrCmd_messageautoscroll
 ScrCmd_messageautoscroll:
 	push {r4, lr}
