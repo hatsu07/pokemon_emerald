@@ -931,8 +931,8 @@ struct FieldControlPlayerAvatarStepCompat
     u8 flags;
 };
 
-extern struct FieldControlPlayerAvatarStepCompat sFieldControlPlayerAvatarStep
-    __asm__("gPlayerAvatar");
+extern struct FieldControlPlayerAvatarStepCompat gPlayerAvatar
+    ;
 
 u8 MetatileBehavior_IsCrackedFloorHole(u8 behavior)
     ;
@@ -1037,7 +1037,7 @@ u8 TryStartStepCountScript(u16 metatileBehavior)
     FC_UpdateHappinessStepCounter();
     UpdateFarawayIslandStepCounter();
 
-    if (!(sFieldControlPlayerAvatarStep.flags & 0x40)
+    if (!(gPlayerAvatar.flags & 0x40)
      && !FC_MetatileBehavior_IsForcedMovementTile(metatileBehavior))
     {
         if (FC_UpdatePoisonStepCounter() == TRUE)

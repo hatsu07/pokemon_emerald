@@ -2070,7 +2070,7 @@ struct FieldSpecialsLastUsedWarpCompat
 };
 
 extern struct FieldSpecialsLastUsedWarpCompat
-    FieldSpecialsLastUsedWarp __asm__("gLastUsedWarp");
+    gLastUsedWarp ;
 
 extern const u16 sPokemonCenters_UsedWarp[];
 extern const u8 gFrontierManiacStreakThresholds[][2];
@@ -2195,8 +2195,8 @@ void BufferVarsForIVRater(void)
 bool8 warp0_in_pokecenter(void)
 {
     int i;
-    u16 map = (FieldSpecialsLastUsedWarp.mapGroup << 8)
-            + FieldSpecialsLastUsedWarp.mapNum;
+    u16 map = (gLastUsedWarp.mapGroup << 8)
+            + gLastUsedWarp.mapNum;
 
     for (i = 0; sPokemonCenters_UsedWarp[i] != MAP_UNDEFINED_JP; i++)
     {
@@ -2865,7 +2865,7 @@ struct FieldSpecialsLinkPlayerCompat
 };
 
 extern struct FieldSpecialsLinkPlayerCompat
-    FieldSpecialsLinkPlayers[] __asm__("gLinkPlayers");
+    gLinkPlayers[] ;
 extern const u8 *const sNatureGirlMessages[];
 extern const u8 *const gBattleFrontierLounge3TextPointerTable[];
 extern const u8 *const FieldSpecialsFrontierGamblerGoMessages[]
@@ -2912,7 +2912,7 @@ void SetBattleTowerLinkPlayerGfx(void)
     u8 i;
     for (i = 0; i < 2; i++)
     {
-        if (FieldSpecialsLinkPlayers[i].gender == LINK_PLAYER_GENDER_MALE_JP)
+        if (gLinkPlayers[i].gender == LINK_PLAYER_GENDER_MALE_JP)
             VarSet(VAR_OBJ_GFX_ID_F_JP - i, OBJ_EVENT_GFX_BRENDAN_NORMAL_JP);
         else
             VarSet(VAR_OBJ_GFX_ID_F_JP - i, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL_JP);
@@ -3598,8 +3598,8 @@ extern u8 gBikeCollisions
 extern u32 sBikeCyclingTimer
     ;
 
-extern u8 FieldSpecialsStringVar1[]
-    __asm__("gStringVar1");
+extern u8 gStringVar1[]
+    ;
 extern u8 FieldSpecialsStringVar2[]
     __asm__("gStringVar2");
 extern u16 FieldSpecialsSpecialVarResult
@@ -3717,18 +3717,18 @@ void DetermineCyclingRoadResults(u32 numFrames, u8 numBikeCollisions)
     if (numBikeCollisions < 100)
     {
         FieldSpecialsConvertIntToDecimalStringN(
-            FieldSpecialsStringVar1,
+            gStringVar1,
             numBikeCollisions,
             FS_STR_CONV_MODE_LEFT_ALIGN,
             2);
         StringAppend(
-            FieldSpecialsStringVar1,
+            gStringVar1,
             gText_SpaceTimes);
     }
     else
     {
         FieldSpecialsStringCopy(
-            FieldSpecialsStringVar1,
+            gStringVar1,
             sText_99TimesPlus);
     }
 
@@ -4752,8 +4752,8 @@ extern struct FieldSpecialsFinalSaveBlock2Compat *FieldSpecialsFinalSaveBlock2Pt
     __asm__("gSaveBlock2Ptr");
 extern u16 FieldSpecialsFinalSpecialVar8005
     __asm__("gSpecialVar_0x8005");
-extern u8 FieldSpecialsFinalStringVar1[]
-    __asm__("gStringVar1");
+extern u8 gStringVar1[]
+    ;
 extern u8 gStringVar4[]
     ;
 extern const u8 sText_BigGuy[]
@@ -4797,9 +4797,9 @@ u8 GetPlayerTrainerIdOnesDigit(void)
 void GetPlayerBigGuyGirlString(void)
 {
     if (FieldSpecialsFinalSaveBlock2Ptr->gender == 0)
-        StringCopy(FieldSpecialsFinalStringVar1, sText_BigGuy);
+        StringCopy(gStringVar1, sText_BigGuy);
     else
-        StringCopy(FieldSpecialsFinalStringVar1, sText_BigGirl);
+        StringCopy(gStringVar1, sText_BigGirl);
 }
 #endif
 
@@ -4807,9 +4807,9 @@ void GetPlayerBigGuyGirlString(void)
 void GetRivalSonDaughterString(void)
 {
     if (FieldSpecialsFinalSaveBlock2Ptr->gender == 0)
-        StringCopy(FieldSpecialsFinalStringVar1, sText_Daughter);
+        StringCopy(gStringVar1, sText_Daughter);
     else
-        StringCopy(FieldSpecialsFinalStringVar1, sText_Son);
+        StringCopy(gStringVar1, sText_Son);
 }
 #endif
 
