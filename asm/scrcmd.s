@@ -939,25 +939,7 @@ _08099736:
 	.align 2, 0
 	thumb_func_end RunPauseTimer
 
-	thumb_func_start ScrCmd_delay
-ScrCmd_delay:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	ldr r1, _08099758
-	strh r0, [r1]
-	ldr r1, _0809975C
-	adds r0, r4, #0
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099758: .4byte sPauseCounter
-_0809975C: .4byte RunPauseTimer
-	thumb_func_end ScrCmd_delay
-
+	.section .text.scrcmd_after_bulk_0809973c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099760, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099798, "ax", %progbits
 
@@ -1742,35 +1724,7 @@ WaitForFanfareFinish:
 
 	.section .text.scrcmd_after_bulk_08099f04, "ax", %progbits
 
-	thumb_func_start ScrCmd_fadeoutbgm
-ScrCmd_fadeoutbgm:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r0, [r4, #8]
-	ldrb r1, [r0]
-	adds r0, #1
-	str r0, [r4, #8]
-	cmp r1, #0
-	beq _08099F32
-	lsls r0, r1, #0x1a
-	lsrs r0, r0, #0x18
-	bl FadeInBGM
-	b _08099F38
-_08099F32:
-	movs r0, #4
-	bl FadeInBGM
-_08099F38:
-	ldr r1, _08099F48
-	adds r0, r4, #0
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099F48: .4byte IsBGMPausedOrStopped
-	thumb_func_end ScrCmd_fadeoutbgm
-
+	.section .text.scrcmd_after_bulk_08099f18, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099f4c, "ax", %progbits
 	thumb_func_start ScrCmd_applymovement
 ScrCmd_applymovement:
@@ -2176,54 +2130,8 @@ _0809A35C: .4byte gObjectEvents
 _0809A360: .4byte sRuntimeWork21
 	thumb_func_end ScrCmd_faceplayer
 
-	thumb_func_start ScrCmd_turnobject
-ScrCmd_turnobject:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r1, [r4, #8]
-	ldrb r3, [r1]
-	adds r1, #1
-	str r1, [r4, #8]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0809A394
-	ldr r2, [r1]
-	ldrb r1, [r2, #5]
-	ldrb r2, [r2, #4]
-	bl EventObjectTurnByLocalIdAndMap
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A394: .4byte gSaveBlock1Ptr
-	thumb_func_end ScrCmd_turnobject
-
-	thumb_func_start ScrCmd_setobjectmovementtype
-ScrCmd_setobjectmovementtype:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r2, [r4, #8]
-	ldrb r1, [r2]
-	adds r2, #1
-	str r2, [r4, #8]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl Overworld_SetEventObjTemplateMovementType
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_setobjectmovementtype
-
+	.section .text.scrcmd_after_bulk_0809a364, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809a398, "ax", %progbits
 	thumb_func_start ScrCmd_createvobject
 ScrCmd_createvobject:
 	push {r4, r5, r6, lr}
@@ -2699,26 +2607,7 @@ ScrCmd_showmonpic:
 	.align 2, 0
 	thumb_func_end ScrCmd_showmonpic
 
-	thumb_func_start ScrCmd_hidemonpic
-ScrCmd_hidemonpic:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptMenu_GetPicboxWaitFunc
-	adds r1, r0, #0
-	cmp r1, #0
-	beq _0809A7C8
-	adds r0, r4, #0
-	bl SetupNativeScript
-	movs r0, #1
-	b _0809A7CA
-_0809A7C8:
-	movs r0, #0
-_0809A7CA:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_hidemonpic
-
+	.section .text.scrcmd_after_bulk_0809a7b0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a7d0, "ax", %progbits
 	thumb_func_start ScrCmd_braillemessage
 ScrCmd_braillemessage:
@@ -3458,28 +3347,7 @@ _0809AFF0: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end ScrCmd_playslotmachine
 
 	.section .text.scrcmd_after_bulk_0809aff4, "ax", %progbits
-	thumb_func_start ScrCmd_getpricereduction
-ScrCmd_getpricereduction:
-	push {r4, lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r4, _0809B058
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetPriceReduction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B058: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_getpricereduction
-
+	.section .text.scrcmd_after_bulk_0809b030, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b05c, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809b06c, "ax", %progbits
@@ -3500,27 +3368,7 @@ ScrCmd_contestlinktransfer:
 _0809B0A0: .4byte gSpecialVar_ContestCategory
 	thumb_func_end ScrCmd_contestlinktransfer
 
-	thumb_func_start ScrCmd_dofieldeffect
-ScrCmd_dofieldeffect:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r1, _0809B0C8
-	strh r0, [r1]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl FieldEffectStart
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B0C8: .4byte sFieldEffectScriptId
-	thumb_func_end ScrCmd_dofieldeffect
-
+	.section .text.scrcmd_after_bulk_0809b0a4, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b0cc, "ax", %progbits
 	thumb_func_start WaitForFieldEffectFinish
 WaitForFieldEffectFinish:
@@ -3543,28 +3391,7 @@ _0809B116:
 	.align 2, 0
 	thumb_func_end WaitForFieldEffectFinish
 
-	thumb_func_start ScrCmd_waitfieldeffect
-ScrCmd_waitfieldeffect:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r1, _0809B140
-	strh r0, [r1]
-	ldr r1, _0809B144
-	adds r0, r4, #0
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B140: .4byte sFieldEffectScriptId
-_0809B144: .4byte WaitForFieldEffectFinish
-	thumb_func_end ScrCmd_waitfieldeffect
-
+	.section .text.scrcmd_after_bulk_0809b11c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b148, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809b164, "ax", %progbits
@@ -3626,25 +3453,7 @@ ScrCmd_addelevmenuitem:
 	.section .text.scrcmd_after_bulk_0809b3d8, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b3f8, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b430, "ax", %progbits
-	thumb_func_start ScrCmd_mossdeepgym1
-ScrCmd_mossdeepgym1:
-	push {lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl MossdeepGym_MoveEvents
-	ldr r1, _0809B488
-	strh r0, [r1]
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B488: .4byte sMovingNpcId
-	thumb_func_end ScrCmd_mossdeepgym1
-
+	.section .text.scrcmd_after_bulk_0809b468, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b48c, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809b498, "ax", %progbits
