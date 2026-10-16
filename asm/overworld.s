@@ -2301,26 +2301,9 @@ _08085150:
 _08085158: .4byte 0x0000016D
 	thumb_func_end Overworld_PlaySpecialMapMusic
 
-	thumb_func_start Overworld_SetSavedMusic
-Overworld_SetSavedMusic:
-	ldr r1, _08085164
-	ldr r1, [r1]
-	strh r0, [r1, #0x2c]
-	bx lr
-	.align 2, 0
-_08085164: .4byte gSaveBlock1Ptr
-	thumb_func_end Overworld_SetSavedMusic
+	.section .text.overworld_after_overworld_setsavedmusic, "ax", %progbits
 
-	thumb_func_start Overworld_ClearSavedMusic
-Overworld_ClearSavedMusic:
-	ldr r0, _08085174
-	ldr r1, [r0]
-	movs r0, #0
-	strh r0, [r1, #0x2c]
-	bx lr
-	.align 2, 0
-_08085174: .4byte gSaveBlock1Ptr
-	thumb_func_end Overworld_ClearSavedMusic
+	.section .text.overworld_after_overworld_clearsavedmusic, "ax", %progbits
 
 	thumb_func_start TransitionMapMusic
 TransitionMapMusic:
