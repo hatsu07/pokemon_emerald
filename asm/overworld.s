@@ -5969,13 +5969,7 @@ _08087020: .4byte sRfuLinkWork8
 _08087024: .4byte 0x000008D2
 	thumb_func_end GetLinkSendQueueLength
 
-	thumb_func_start ZeroLinkPlayerEventObject
-ZeroLinkPlayerEventObject:
-	movs r1, #0
-	str r1, [r0]
-	bx lr
-	.align 2, 0
-	thumb_func_end ZeroLinkPlayerEventObject
+	.section .text.overworld_after_zerolinkplayereventobject, "ax", %progbits
 
 	thumb_func_start ClearLinkPlayerEventObjects
 ClearLinkPlayerEventObjects:

@@ -89,6 +89,8 @@ add_agbcc_module(B5940_OVERWORLD_MOVEMENTEVENTMODECB_IGNORED overworld_movemente
     SOURCE overworld DEFINES B5940_OVERWORLD_MOVEMENTEVENTMODECB_IGNORED)
 add_agbcc_module(B5941_OVERWORLD_FACINGHANDLER_DONOTHING overworld_facinghandler_donothing NO_APPEND
     SOURCE overworld DEFINES B5941_OVERWORLD_FACINGHANDLER_DONOTHING)
+add_agbcc_module(B5942_OVERWORLD_ZEROLINKPLAYEREVENTOBJECT overworld_zerolinkplayereventobject NO_APPEND
+    SOURCE overworld DEFINES B5942_OVERWORLD_ZEROLINKPLAYEREVENTOBJECT)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -176,6 +178,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub08086ecc)\n"
     "    \"${C_BUILD_DIR}/overworld_runterminatelinkscript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_runterminatelinkscript)\n"
+    "    \"${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zerolinkplayereventobject)\n"
     "    \"${C_BUILD_DIR}/overworld_zeroeventobject.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zeroeventobject)\n"
     "    \"${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o\"(.text)\n"
@@ -233,6 +237,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_keyintercb_sendnothing.o"
         "${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o"
         "${C_BUILD_DIR}/overworld_facinghandler_donothing.o"
+        "${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -279,4 +284,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_keyintercb_sendnothing.o"
         "${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o"
         "${C_BUILD_DIR}/overworld_facinghandler_donothing.o"
+        "${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o"
     VERBATIM)
