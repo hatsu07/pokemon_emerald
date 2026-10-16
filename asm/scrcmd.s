@@ -713,138 +713,10 @@ ScrCmd_compare_var_to_var:
 	.section .text.scrcmd_after_bulk_0809929c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_080992c4, "ax", %progbits
 	.section .text.scrcmd_after_bulk_080992f4, "ax", %progbits
-	thumb_func_start ScrCmd_giveitem
-ScrCmd_giveitem:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r1, r0, #0
-	ldr r5, _08099368
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl AddBagItem
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r5]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099368: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_giveitem
-
-	thumb_func_start ScrCmd_takeitem
-ScrCmd_takeitem:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r1, r0, #0
-	ldr r5, _080993AC
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl RemoveBagItem
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r5]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080993AC: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_takeitem
-
-	thumb_func_start ScrCmd_checkitemspace
-ScrCmd_checkitemspace:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r1, r0, #0
-	ldr r5, _080993F0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl CheckBagHasSpace
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r5]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080993F0: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_checkitemspace
-
-	thumb_func_start ScrCmd_checkitem
-ScrCmd_checkitem:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r1, r0, #0
-	ldr r5, _08099434
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl CheckBagHasItem
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r5]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099434: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_checkitem
-
+	.section .text.scrcmd_after_bulk_08099328, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809936c, "ax", %progbits
+	.section .text.scrcmd_after_bulk_080993b0, "ax", %progbits
+	.section .text.scrcmd_after_bulk_080993f4, "ax", %progbits
 	thumb_func_start ScrCmd_checkitemtype
 ScrCmd_checkitemtype:
 	push {r4, lr}
@@ -867,72 +739,8 @@ ScrCmd_checkitemtype:
 _08099460: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_checkitemtype
 
-	thumb_func_start ScrCmd_givepcitem
-ScrCmd_givepcitem:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	ldr r5, _080994A4
-	adds r0, r4, #0
-	bl AddPCItem
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r5]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080994A4: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_givepcitem
-
-	thumb_func_start ScrCmd_checkpcitem
-ScrCmd_checkpcitem:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	ldr r5, _080994E8
-	adds r0, r4, #0
-	bl CheckPCHasItem
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r5]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080994E8: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_checkpcitem
-
+	.section .text.scrcmd_after_bulk_08099464, "ax", %progbits
+	.section .text.scrcmd_after_bulk_080994a8, "ax", %progbits
 	thumb_func_start ScrCmd_givedecoration
 ScrCmd_givedecoration:
 	push {r4, lr}
@@ -2911,26 +2719,7 @@ _0809A7CA:
 	bx r1
 	thumb_func_end ScrCmd_hidemonpic
 
-	thumb_func_start ScrCmd_showcontestwinner
-ScrCmd_showcontestwinner:
-	push {lr}
-	ldr r1, [r0, #8]
-	ldrb r2, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	cmp r2, #0
-	beq _0809A7E4
-	adds r0, r2, #0
-	bl SetContestWinnerForPainting
-_0809A7E4:
-	bl ShowContestWinner
-	bl ScriptContext1_Stop
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_showcontestwinner
-
+	.section .text.scrcmd_after_bulk_0809a7d0, "ax", %progbits
 	thumb_func_start ScrCmd_braillemessage
 ScrCmd_braillemessage:
 	push {r4, r5, r6, r7, lr}
@@ -3498,30 +3287,7 @@ ScrCmd_giveegg:
 _0809AC84: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_giveegg
 
-	thumb_func_start ScrCmd_setmonmove
-ScrCmd_setmonmove:
-	push {r4, r5, lr}
-	ldr r1, [r0, #8]
-	ldrb r5, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	ldrb r4, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	bl ScriptReadHalfword
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	adds r0, r5, #0
-	adds r2, r4, #0
-	bl ScriptSetMonMoveSlot
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_setmonmove
-
+	.section .text.scrcmd_after_bulk_0809ac88, "ax", %progbits
 	thumb_func_start ScrCmd_checkpartymove
 ScrCmd_checkpartymove:
 	push {r4, r5, r6, r7, lr}
@@ -3804,66 +3570,7 @@ _0809B144: .4byte WaitForFieldEffectFinish
 	.section .text.scrcmd_after_bulk_0809b164, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b17c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b1b4, "ax", %progbits
-	thumb_func_start ScrCmd_setmetatile
-ScrCmd_setmetatile:
-	push {r4, r5, r6, r7, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r6, r0, #0x10
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r7, r0, #0x10
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	adds r1, r6, #7
-	lsls r1, r1, #0x10
-	lsrs r6, r1, #0x10
-	adds r1, r5, #7
-	lsls r1, r1, #0x10
-	lsrs r5, r1, #0x10
-	cmp r0, #0
-	bne _0809B22C
-	adds r0, r6, #0
-	adds r1, r5, #0
-	adds r2, r7, #0
-	bl MapGridSetMetatileIdAt
-	b _0809B23E
-_0809B22C:
-	movs r1, #0xc0
-	lsls r1, r1, #4
-	adds r0, r1, #0
-	adds r2, r7, #0
-	orrs r2, r0
-	adds r0, r6, #0
-	adds r1, r5, #0
-	bl MapGridSetMetatileIdAt
-_0809B23E:
-	movs r0, #0
-	pop {r4, r5, r6, r7}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_setmetatile
-
+	.section .text.scrcmd_after_bulk_0809b1c8, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b248, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b2a0, "ax", %progbits
 	thumb_func_start IsDoorAnimationStopped
