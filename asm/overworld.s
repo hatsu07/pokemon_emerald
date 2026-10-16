@@ -4622,17 +4622,7 @@ _08086588: .4byte sSpriteWork7
 _0808658C: .4byte sOverworldWork3
 	thumb_func_end CB1_UpdateLinkState
 
-	thumb_func_start ResetAllMultiplayerState
-ResetAllMultiplayerState:
-	push {lr}
-	bl ResetAllTradingStates
-	ldr r0, _080865A0
-	bl SetKeyInterceptCallback
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080865A0: .4byte KeyInterCB_SelfIdle
-	thumb_func_end ResetAllMultiplayerState
+	.section .text.overworld_after_resetallmultiplayerstate, "ax", %progbits
 
 	thumb_func_start ClearAllPlayerKeys
 ClearAllPlayerKeys:
