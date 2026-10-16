@@ -3591,12 +3591,12 @@ struct FieldSpecialsMainCyclingCompat
 extern struct FieldSpecialsMainCyclingCompat FieldSpecialsMainCycling
     __asm__("gMain");
 
-extern u8 FieldSpecialsBikeCyclingChallenge
-    __asm__("gBikeCyclingChallenge");
-extern u8 FieldSpecialsBikeCollisions
-    __asm__("gBikeCollisions");
-extern u32 FieldSpecialsBikeCyclingTimer
-    __asm__("sBikeCyclingTimer");
+extern u8 gBikeCyclingChallenge
+    ;
+extern u8 gBikeCollisions
+    ;
+extern u32 sBikeCyclingTimer
+    ;
 
 extern u8 FieldSpecialsStringVar1[]
     __asm__("gStringVar1");
@@ -3605,44 +3605,44 @@ extern u8 FieldSpecialsStringVar2[]
 extern u16 FieldSpecialsSpecialVarResult
     __asm__("gSpecialVar_Result");
 
-extern const u8 FieldSpecialsTextSpaceTimes[]
-    __asm__("gText_SpaceTimes");
-extern const u8 FieldSpecialsText99TimesPlus[]
-    __asm__("sText_99TimesPlus");
-extern const u8 FieldSpecialsTextSecCopyBerryBlender[]
-    __asm__("sText_Sec_Copy_BerryBlender");
-extern const u8 FieldSpecialsText1MinutePlus[]
-    __asm__("sText_1MinutePlus");
+extern const u8 gText_SpaceTimes[]
+    ;
+extern const u8 sText_99TimesPlus[]
+    ;
+extern const u8 sText_Sec_Copy_BerryBlender[]
+    ;
+extern const u8 sText_1MinutePlus[]
+    ;
 
 extern u16 FieldSpecialsLastUsedWarpPacked
     __asm__("gLastUsedWarp");
 
-extern void FieldSpecialsCB2ShowDiploma(void)
-    __asm__("CB2_ShowDiploma");
-extern void FieldSpecialsCB2ReturnToField(void)
-    __asm__("CB2_ReturnToField");
-extern void FieldSpecialsCB2ViewWallClock(void)
-    __asm__("CB2_ViewWallClock");
+extern void CB2_ShowDiploma(void)
+    ;
+extern void CB2_ReturnToField(void)
+    ;
+extern void CB2_ViewWallClock(void)
+    ;
 
 extern void FieldSpecialsSetMainCallback2(void (*callback)(void))
     __asm__("SetMainCallback2");
 extern void FieldSpecialsScriptContext2Enable(void)
     __asm__("ScriptContext2_Enable");
-extern u8 FieldSpecialsTestPlayerAvatarFlags(u8 flags)
-    __asm__("TestPlayerAvatarFlags");
+extern u8 TestPlayerAvatarFlags(u8 flags)
+    ;
 extern u8 *FieldSpecialsConvertIntToDecimalStringN(
     u8 *str, s32 value, u8 mode, u8 n)
     __asm__("ConvertIntToDecimalStringN");
-extern u8 *FieldSpecialsStringAppend(u8 *dst, const u8 *src)
-    __asm__("StringAppend");
+extern u8 *StringAppend(u8 *dst, const u8 *src)
+    ;
 extern u8 *FieldSpecialsStringCopy(u8 *dst, const u8 *src)
     __asm__("StringCopy");
 extern u16 FieldSpecialsVarGet(u16 varId)
     __asm__("VarGet");
 extern void FieldSpecialsVarSet(u16 varId, u16 value)
     __asm__("VarSet");
-extern void FieldSpecialsOverworldSetSavedMusic(u16 song)
-    __asm__("Overworld_SetSavedMusic");
+extern void Overworld_SetSavedMusic(u16 song)
+    ;
 
 #define FS_PLAYER_AVATAR_FLAG_MACH_BIKE 2
 #define FS_PLAYER_AVATAR_FLAG_ACRO_BIKE 4
@@ -3666,7 +3666,7 @@ void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions);
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SPECIAL_SHOW_DIPLOMA)
 void Special_ShowDiploma(void)
 {
-    FieldSpecialsSetMainCallback2(FieldSpecialsCB2ShowDiploma);
+    FieldSpecialsSetMainCallback2(CB2_ShowDiploma);
     FieldSpecialsScriptContext2Enable();
 }
 #endif
@@ -3674,8 +3674,8 @@ void Special_ShowDiploma(void)
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SPECIAL_VIEW_WALL_CLOCK)
 void Special_ViewWallClock(void)
 {
-    FieldSpecialsMainCycling.savedCallback = FieldSpecialsCB2ReturnToField;
-    FieldSpecialsSetMainCallback2(FieldSpecialsCB2ViewWallClock);
+    FieldSpecialsMainCycling.savedCallback = CB2_ReturnToField;
+    FieldSpecialsSetMainCallback2(CB2_ViewWallClock);
     FieldSpecialsScriptContext2Enable();
 }
 #endif
@@ -3683,27 +3683,27 @@ void Special_ViewWallClock(void)
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_RESET_CYCLING_ROAD_CHALLENGE_DATA)
 void ResetCyclingRoadChallengeData(void)
 {
-    FieldSpecialsBikeCyclingChallenge = 0;
-    FieldSpecialsBikeCollisions = 0;
-    FieldSpecialsBikeCyclingTimer = 0;
+    gBikeCyclingChallenge = 0;
+    gBikeCollisions = 0;
+    sBikeCyclingTimer = 0;
 }
 #endif
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SPECIAL_BEGIN_CYCLING_ROAD_CHALLENGE)
 void Special_BeginCyclingRoadChallenge(void)
 {
-    FieldSpecialsBikeCyclingChallenge = 1;
-    FieldSpecialsBikeCollisions = 0;
-    FieldSpecialsBikeCyclingTimer = FieldSpecialsMainCycling.vblankCounter1;
+    gBikeCyclingChallenge = 1;
+    gBikeCollisions = 0;
+    sBikeCyclingTimer = FieldSpecialsMainCycling.vblankCounter1;
 }
 #endif
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_GET_PLAYER_AVATAR_BIKE)
 u16 GetPlayerAvatarBike(void)
 {
-    if (FieldSpecialsTestPlayerAvatarFlags(FS_PLAYER_AVATAR_FLAG_ACRO_BIKE))
+    if (TestPlayerAvatarFlags(FS_PLAYER_AVATAR_FLAG_ACRO_BIKE))
         return 1;
-    if (FieldSpecialsTestPlayerAvatarFlags(FS_PLAYER_AVATAR_FLAG_MACH_BIKE))
+    if (TestPlayerAvatarFlags(FS_PLAYER_AVATAR_FLAG_MACH_BIKE))
         return 2;
     return 0;
 }
@@ -3721,15 +3721,15 @@ void DetermineCyclingRoadResults(u32 numFrames, u8 numBikeCollisions)
             numBikeCollisions,
             FS_STR_CONV_MODE_LEFT_ALIGN,
             2);
-        FieldSpecialsStringAppend(
+        StringAppend(
             FieldSpecialsStringVar1,
-            FieldSpecialsTextSpaceTimes);
+            gText_SpaceTimes);
     }
     else
     {
         FieldSpecialsStringCopy(
             FieldSpecialsStringVar1,
-            FieldSpecialsText99TimesPlus);
+            sText_99TimesPlus);
     }
 
     if (numFrames < 3600)
@@ -3745,15 +3745,15 @@ void DetermineCyclingRoadResults(u32 numFrames, u8 numBikeCollisions)
             ((numFrames % 60) * 100) / 60,
             FS_STR_CONV_MODE_LEADING_ZEROS,
             2);
-        FieldSpecialsStringAppend(
+        StringAppend(
             FieldSpecialsStringVar2,
-            FieldSpecialsTextSecCopyBerryBlender);
+            sText_Sec_Copy_BerryBlender);
     }
     else
     {
         FieldSpecialsStringCopy(
             FieldSpecialsStringVar2,
-            FieldSpecialsText1MinutePlus);
+            sText_1MinutePlus);
     }
 
     result = 0;
@@ -3788,14 +3788,14 @@ void FinishCyclingRoadChallenge(void)
 {
     const u32 numFrames =
         FieldSpecialsMainCycling.vblankCounter1
-        - FieldSpecialsBikeCyclingTimer;
+        - sBikeCyclingTimer;
 
     DetermineCyclingRoadResults(
         numFrames,
-        FieldSpecialsBikeCollisions);
+        gBikeCollisions);
     RecordCyclingRoadResults(
         numFrames,
-        FieldSpecialsBikeCollisions);
+        gBikeCollisions);
 }
 #endif
 
@@ -3853,7 +3853,7 @@ void UpdateCyclingRoadState(void)
         || FieldSpecialsVarGet(FS_VAR_CYCLING_CHALLENGE_STATE) == 3)
     {
         FieldSpecialsVarSet(FS_VAR_CYCLING_CHALLENGE_STATE, 0);
-        FieldSpecialsOverworldSetSavedMusic(FS_MUS_DUMMY);
+        Overworld_SetSavedMusic(FS_MUS_DUMMY);
     }
 }
 #endif
@@ -3874,10 +3874,10 @@ struct FieldSpecialsLinkPlayerNameCompat
 
 extern struct FieldSpecialsMapHeaderCallCompat FieldSpecialsMapHeaderCall
     __asm__("gMapHeader");
-extern u8 *FieldSpecialsTVStringVarPtrs[]
-    __asm__("gTVStringVarPtrs");
-extern struct FieldSpecialsLinkPlayerNameCompat FieldSpecialsLinkPlayerNames[]
-    __asm__("gLinkPlayers_Player0Name");
+extern u8 *gTVStringVarPtrs[]
+    ;
+extern struct FieldSpecialsLinkPlayerNameCompat gLinkPlayers_Player0Name[]
+    ;
 
 extern void FieldSpecialsFlagSet(u16 flag)
     __asm__("FlagSet");
@@ -3889,8 +3889,8 @@ extern u16 *FieldSpecialsGetVarPointer(u16 varId)
     __asm__("GetVarPointer");
 extern u8 FieldSpecialsGetMultiplayerId(void)
     __asm__("GetMultiplayerId");
-extern u8 FieldSpecialsGetLinkPlayerCount(void)
-    __asm__("GetLinkPlayerCount");
+extern u8 GetLinkPlayerCount(void)
+    ;
 extern u8 *FieldSpecialsStringCopy(u8 *dst, const u8 *src)
     __asm__("StringCopy");
 
@@ -4092,15 +4092,15 @@ u8 GetLinkPartnerNames(void)
     u8 i;
     u8 j = 0;
     u8 myLinkPlayerNumber = FieldSpecialsGetMultiplayerId();
-    u8 nLinkPlayers = FieldSpecialsGetLinkPlayerCount();
+    u8 nLinkPlayers = GetLinkPlayerCount();
 
     for (i = 0; i < nLinkPlayers; i++)
     {
         if (myLinkPlayerNumber != i)
         {
             FieldSpecialsStringCopy(
-                FieldSpecialsTVStringVarPtrs[j],
-                FieldSpecialsLinkPlayerNames[i].name);
+                gTVStringVarPtrs[j],
+                gLinkPlayers_Player0Name[i].name);
             j++;
         }
     }
@@ -4151,10 +4151,10 @@ struct FieldSpecialsMauvilleSwitchCoordCompat
     u16 filler;
 };
 
-extern const u8 FieldSpecialsLinkPartnerMovementTypes[4]
-    __asm__("sLinkPartnerMovementTypes");
-extern const s8 FieldSpecialsLinkPartnerCoordOffsets[4][2]
-    __asm__("sLinkPartnerCoordOffsets");
+extern const u8 sLinkPartnerMovementTypes[4]
+    ;
+extern const s8 sLinkPartnerCoordOffsets[4][2]
+    ;
 extern struct FieldSpecialsLinkSaveBlock1Compat *FieldSpecialsLinkSaveBlock1Ptr
     __asm__("gSaveBlock1Ptr");
 extern u16 FieldSpecialsSpecialVar8004
@@ -4163,16 +4163,16 @@ extern struct FieldSpecialsObjectEventCompat FieldSpecialsObjectEvents[]
     __asm__("gObjectEvents");
 extern struct FieldSpecialsSpriteCompat FieldSpecialsSprites[]
     __asm__("gSprites");
-extern const u16 FieldSpecialsObjectEventPalRubySapphireMay[]
-    __asm__("gObjectEventPal_RubySapphireMay");
-extern const u16 FieldSpecialsObjectEventPalMay[]
-    __asm__("gObjectEventPal_May");
-extern const u16 FieldSpecialsObjectEventPalRubySapphireBrendan[]
-    __asm__("gObjectEventPal_RubySapphireBrendan");
-extern const u16 FieldSpecialsObjectEventPalBrendan[]
-    __asm__("gObjectEventPal_Brendan");
-extern const struct FieldSpecialsMauvilleSwitchCoordCompat FieldSpecialsMauvilleGymSwitchCoords[4]
-    __asm__("sMauvilleGymSwitchCoords");
+extern const u16 gObjectEventPal_RubySapphireMay[]
+    ;
+extern const u16 gObjectEventPal_May[]
+    ;
+extern const u16 gObjectEventPal_RubySapphireBrendan[]
+    ;
+extern const u16 gObjectEventPal_Brendan[]
+    ;
+extern const struct FieldSpecialsMauvilleSwitchCoordCompat sMauvilleGymSwitchCoords[4]
+    ;
 
 extern void *FieldSpecialsMemcpy(void *dst, const void *src, u32 size)
     __asm__("memcpy");
@@ -4184,14 +4184,14 @@ extern u8 FieldSpecialsSpawnSpecialEventObjectParameterized(
     u8 graphicsId, u8 movementType, u8 localId,
     s16 x, s16 y, u8 elevation)
     __asm__("SpawnSpecialEventObjectParameterized");
-extern u8 FieldSpecialsGetEventObjectIdByLocalIdAndMap(
+extern u8 GetEventObjectIdByLocalIdAndMap(
     u8 localId, u8 mapNum, u8 mapGroup)
-    __asm__("GetEventObjectIdByLocalIdAndMap");
+    ;
 extern void FieldSpecialsLoadPalette(
     const void *src, u16 offset, u16 size)
     __asm__("LoadPalette");
-extern u32 FieldSpecialsMapGridGetMetatileIdAt(s32 x, s32 y)
-    __asm__("MapGridGetMetatileIdAt");
+extern u32 MapGridGetMetatileIdAt(s32 x, s32 y)
+    ;
 extern void FieldSpecialsMapGridSetMetatileIdAt(
     s32 x, s32 y, u16 metatileId)
     __asm__("MapGridSetMetatileIdAt");
@@ -4267,11 +4267,11 @@ void SpawnLinkPartnerEventObject(void)
 
     FieldSpecialsMemcpy(
         movementTypes,
-        FieldSpecialsLinkPartnerMovementTypes,
+        sLinkPartnerMovementTypes,
         sizeof(movementTypes));
     FieldSpecialsMemcpy(
         coordOffsets,
-        FieldSpecialsLinkPartnerCoordOffsets,
+        sLinkPartnerCoordOffsets,
         sizeof(coordOffsets));
 
     myLinkPlayerNumber = FieldSpecialsGetMultiplayerId();
@@ -4363,7 +4363,7 @@ void LoadLinkPartnerEventObjectSpritePalette(
         || graphicsId == FS_OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
         || graphicsId == FS_OBJ_EVENT_GFX_RIVAL_MAY_NORMAL)
     {
-        obj = FieldSpecialsGetEventObjectIdByLocalIdAndMap(
+        obj = GetEventObjectIdByLocalIdAndMap(
             localEventId,
             FieldSpecialsLinkSaveBlock1Ptr->mapNum,
             FieldSpecialsLinkSaveBlock1Ptr->mapGroup);
@@ -4379,25 +4379,25 @@ void LoadLinkPartnerEventObjectSpritePalette(
             {
             case FS_OBJ_EVENT_GFX_LINK_RS_BRENDAN:
                 FieldSpecialsLoadPalette(
-                    FieldSpecialsObjectEventPalRubySapphireMay,
+                    gObjectEventPal_RubySapphireMay,
                     FS_OBJ_PLTT_OFFSET + FS_OBJ_PLTT_ID(adjustedPaletteNum),
                     FS_PLTT_SIZE_4BPP);
                 break;
             case FS_OBJ_EVENT_GFX_LINK_RS_MAY:
                 FieldSpecialsLoadPalette(
-                    FieldSpecialsObjectEventPalMay,
+                    gObjectEventPal_May,
                     FS_OBJ_PLTT_OFFSET + FS_OBJ_PLTT_ID(adjustedPaletteNum),
                     FS_PLTT_SIZE_4BPP);
                 break;
             case FS_OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL:
                 FieldSpecialsLoadPalette(
-                    FieldSpecialsObjectEventPalRubySapphireBrendan,
+                    gObjectEventPal_RubySapphireBrendan,
                     FS_OBJ_PLTT_OFFSET + FS_OBJ_PLTT_ID(adjustedPaletteNum),
                     FS_PLTT_SIZE_4BPP);
                 break;
             case FS_OBJ_EVENT_GFX_RIVAL_MAY_NORMAL:
                 FieldSpecialsLoadPalette(
-                    FieldSpecialsObjectEventPalBrendan,
+                    gObjectEventPal_Brendan,
                     FS_OBJ_PLTT_OFFSET + FS_OBJ_PLTT_ID(adjustedPaletteNum),
                     FS_PLTT_SIZE_4BPP);
                 break;
@@ -4416,13 +4416,13 @@ void MauvilleGymSpecial1(void)
     {
         if (i == FieldSpecialsSpecialVar8004)
             FieldSpecialsMapGridSetMetatileIdAt(
-                FieldSpecialsMauvilleGymSwitchCoords[i].x,
-                FieldSpecialsMauvilleGymSwitchCoords[i].y,
+                sMauvilleGymSwitchCoords[i].x,
+                sMauvilleGymSwitchCoords[i].y,
                 FS_MT_MAUVILLE_PRESSED_SWITCH);
         else
             FieldSpecialsMapGridSetMetatileIdAt(
-                FieldSpecialsMauvilleGymSwitchCoords[i].x,
-                FieldSpecialsMauvilleGymSwitchCoords[i].y,
+                sMauvilleGymSwitchCoords[i].x,
+                sMauvilleGymSwitchCoords[i].y,
                 FS_MT_MAUVILLE_RAISED_SWITCH);
     }
 }
@@ -4438,7 +4438,7 @@ void MauvilleGymSpecial2(void)
     {
         for (x = 0 + FS_MAP_OFFSET; x < 9 + FS_MAP_OFFSET; x++)
         {
-            switch (FieldSpecialsMapGridGetMetatileIdAt(x, y))
+            switch (MapGridGetMetatileIdAt(x, y))
             {
             case FS_MT_MAUVILLE_GREEN_H1_ON:
                 FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H1_OFF);
@@ -4511,7 +4511,7 @@ void MauvilleGymSpecial2(void)
                     x, y, FS_MT_MAUVILLE_GREEN_V1_ON | FS_MAPGRID_IMPASSABLE);
                 break;
             case FS_MT_MAUVILLE_FLOOR_TILE:
-                if (FieldSpecialsMapGridGetMetatileIdAt(x, y - 1)
+                if (MapGridGetMetatileIdAt(x, y - 1)
                     == FS_MT_MAUVILLE_GREEN_V1_ON)
                     FieldSpecialsMapGridSetMetatileIdAt(
                         x, y, FS_MT_MAUVILLE_GREEN_V2_ON | FS_MAPGRID_IMPASSABLE);
@@ -4543,7 +4543,7 @@ void MauvilleGymSpecial3(void)
     s32 x;
     s32 y;
     const struct FieldSpecialsMauvilleSwitchCoordCompat *switchCoords =
-        FieldSpecialsMauvilleGymSwitchCoords;
+        sMauvilleGymSwitchCoords;
 
     for (i = 3; i >= 0; i--)
     {
@@ -4558,7 +4558,7 @@ void MauvilleGymSpecial3(void)
     {
         for (x = 0 + FS_MAP_OFFSET; x < 9 + FS_MAP_OFFSET; x++)
         {
-            switch (FieldSpecialsMapGridGetMetatileIdAt(x, y))
+            switch (MapGridGetMetatileIdAt(x, y))
             {
             case FS_MT_MAUVILLE_GREEN_H1_ON:
                 FieldSpecialsMapGridSetMetatileIdAt(x, y, FS_MT_MAUVILLE_GREEN_H1_OFF);
@@ -4608,14 +4608,14 @@ void MauvilleGymSpecial3(void)
 
 
 
-extern u8 FieldSpecialsSlidingDoorNextFrameCounter
-    __asm__("sSlidingDoorNextFrameCounter");
-extern u8 FieldSpecialsSlidingDoorFrame
-    __asm__("sSlidingDoorFrame");
-extern const u8 FieldSpecialsSlidingDoorNextFrameDelay[]
-    __asm__("sSlidingDoorNextFrameDelay");
-extern const u16 FieldSpecialsPetalburgGymSlidingDoorMetatiles[]
-    __asm__("sPetalburgGymSlidingDoorMetatiles");
+extern u8 sSlidingDoorNextFrameCounter
+    ;
+extern u8 sSlidingDoorFrame
+    ;
+extern const u8 sSlidingDoorNextFrameDelay[]
+    ;
+extern const u16 sPetalburgGymSlidingDoorMetatiles[]
+    ;
 extern void FieldSpecialsDrawWholeMapView(void)
     __asm__("DrawWholeMapView");
 
@@ -4625,8 +4625,8 @@ void PetalburgGymFunc(u8 roomNumber, u16 metatileId);
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_PETALBURG_GYM_SPECIAL_1)
 void PetalburgGymSpecial1(void)
 {
-    FieldSpecialsSlidingDoorNextFrameCounter = 0;
-    FieldSpecialsSlidingDoorFrame = 0;
+    sSlidingDoorNextFrameCounter = 0;
+    sSlidingDoorFrame = 0;
     PlaySE(0x2C);
     CreateTask(Task_PetalburgGym, 8);
 }
@@ -4635,14 +4635,14 @@ void PetalburgGymSpecial1(void)
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_TASK_PETALBURG_GYM)
 void Task_PetalburgGym(u8 taskId)
 {
-    if (FieldSpecialsSlidingDoorNextFrameDelay[FieldSpecialsSlidingDoorFrame]
-        == FieldSpecialsSlidingDoorNextFrameCounter)
+    if (sSlidingDoorNextFrameDelay[sSlidingDoorFrame]
+        == sSlidingDoorNextFrameCounter)
     {
         PetalburgGymFunc(
             FieldSpecialsSpecialVar8004,
-            FieldSpecialsPetalburgGymSlidingDoorMetatiles[FieldSpecialsSlidingDoorFrame]);
-        FieldSpecialsSlidingDoorNextFrameCounter = 0;
-        if ((++FieldSpecialsSlidingDoorFrame) == 5)
+            sPetalburgGymSlidingDoorMetatiles[sSlidingDoorFrame]);
+        sSlidingDoorNextFrameCounter = 0;
+        if ((++sSlidingDoorFrame) == 5)
         {
             DestroyTask(taskId);
             FieldSpecialsEnableBothScriptContexts();
@@ -4650,7 +4650,7 @@ void Task_PetalburgGym(u8 taskId)
     }
     else
     {
-        FieldSpecialsSlidingDoorNextFrameCounter++;
+        sSlidingDoorNextFrameCounter++;
     }
 }
 #endif
@@ -4736,7 +4736,7 @@ void PetalburgGymSpecial2(void)
 {
     PetalburgGymFunc(
         FieldSpecialsSpecialVar8004,
-        FieldSpecialsPetalburgGymSlidingDoorMetatiles[4]);
+        sPetalburgGymSlidingDoorMetatiles[4]);
 }
 #endif
 
@@ -4754,26 +4754,26 @@ extern u16 FieldSpecialsFinalSpecialVar8005
     __asm__("gSpecialVar_0x8005");
 extern u8 FieldSpecialsFinalStringVar1[]
     __asm__("gStringVar1");
-extern u8 FieldSpecialsFinalStringVar4[]
-    __asm__("gStringVar4");
-extern const u8 FieldSpecialsTextBigGuy[]
-    __asm__("sText_BigGuy");
-extern const u8 FieldSpecialsTextBigGirl[]
-    __asm__("sText_BigGirl");
-extern const u8 FieldSpecialsTextDaughter[]
-    __asm__("sText_Daughter");
-extern const u8 FieldSpecialsTextSon[]
-    __asm__("sText_Son");
+extern u8 gStringVar4[]
+    ;
+extern const u8 sText_BigGuy[]
+    ;
+extern const u8 sText_BigGirl[]
+    ;
+extern const u8 sText_Daughter[]
+    ;
+extern const u8 sText_Son[]
+    ;
 extern u8 FieldSpecialsFinalBattleOutcome
     __asm__("gBattleOutcome");
-extern void FieldSpecialsFinalSetWarpDestination(
+extern void SetWarpDestination(
     u8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y)
-    __asm__("SetWarpDestination");
+    ;
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_FIELD_MESSAGE_STRING_VAR4)
 void ShowFieldMessageStringVar4(void)
 {
-    ShowFieldMessage(FieldSpecialsFinalStringVar4);
+    ShowFieldMessage(gStringVar4);
 }
 #endif
 
@@ -4797,9 +4797,9 @@ u8 GetPlayerTrainerIdOnesDigit(void)
 void GetPlayerBigGuyGirlString(void)
 {
     if (FieldSpecialsFinalSaveBlock2Ptr->gender == 0)
-        StringCopy(FieldSpecialsFinalStringVar1, FieldSpecialsTextBigGuy);
+        StringCopy(FieldSpecialsFinalStringVar1, sText_BigGuy);
     else
-        StringCopy(FieldSpecialsFinalStringVar1, FieldSpecialsTextBigGirl);
+        StringCopy(FieldSpecialsFinalStringVar1, sText_BigGirl);
 }
 #endif
 
@@ -4807,9 +4807,9 @@ void GetPlayerBigGuyGirlString(void)
 void GetRivalSonDaughterString(void)
 {
     if (FieldSpecialsFinalSaveBlock2Ptr->gender == 0)
-        StringCopy(FieldSpecialsFinalStringVar1, FieldSpecialsTextDaughter);
+        StringCopy(FieldSpecialsFinalStringVar1, sText_Daughter);
     else
-        StringCopy(FieldSpecialsFinalStringVar1, FieldSpecialsTextSon);
+        StringCopy(FieldSpecialsFinalStringVar1, sText_Son);
 }
 #endif
 
@@ -4824,9 +4824,9 @@ u8 GetBattleOutcome(void)
 void CableCarWarp(void)
 {
     if (FieldSpecialsSpecialVar8004 != 0)
-        FieldSpecialsFinalSetWarpDestination(0x13, 0, -1, 6, 4);
+        SetWarpDestination(0x13, 0, -1, 6, 4);
     else
-        FieldSpecialsFinalSetWarpDestination(0x13, 1, -1, 6, 4);
+        SetWarpDestination(0x13, 1, -1, 6, 4);
 }
 #endif
 
