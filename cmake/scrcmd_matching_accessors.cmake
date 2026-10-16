@@ -95,6 +95,34 @@ add_agbcc_module(B5963_SCRCMD_BULK_0809B148 scrcmd_bulk_0809b148 NO_APPEND
     SOURCE scrcmd DEFINES B5963_SCRCMD_BULK_0809B148)
 add_agbcc_module(B5963_SCRCMD_BULK_0809B498 scrcmd_bulk_0809b498 NO_APPEND
     SOURCE scrcmd DEFINES B5963_SCRCMD_BULK_0809B498)
+add_agbcc_module(B5965_SCRCMD_BULK_0809AEA8 scrcmd_bulk_0809aea8 NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_0809AEA8)
+add_agbcc_module(B5965_SCRCMD_BULK_0809AEC8 scrcmd_bulk_0809aec8 NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_0809AEC8)
+add_agbcc_module(B5965_SCRCMD_BULK_0809AEDC scrcmd_bulk_0809aedc NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_0809AEDC)
+add_agbcc_module(B5965_SCRCMD_BULK_080995C4 scrcmd_bulk_080995c4 NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_080995C4)
+add_agbcc_module(B5965_SCRCMD_BULK_0809AEF0 scrcmd_bulk_0809aef0 NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_0809AEF0)
+add_agbcc_module(B5965_SCRCMD_BULK_080990A8 scrcmd_bulk_080990a8 NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_080990A8)
+add_agbcc_module(B5965_SCRCMD_BULK_0809908C scrcmd_bulk_0809908c NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_0809908C)
+add_agbcc_module(B5965_SCRCMD_BULK_0809B3D8 scrcmd_bulk_0809b3d8 NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_0809B3D8)
+add_agbcc_module(B5965_SCRCMD_BULK_08099E68 scrcmd_bulk_08099e68 NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_08099E68)
+add_agbcc_module(B5965_SCRCMD_BULK_08099EA0 scrcmd_bulk_08099ea0 NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_08099EA0)
+add_agbcc_module(B5965_SCRCMD_BULK_0809A600 scrcmd_bulk_0809a600 NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_0809A600)
+add_agbcc_module(B5965_SCRCMD_BULK_0809A648 scrcmd_bulk_0809a648 NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_0809A648)
+add_agbcc_module(B5965_SCRCMD_BULK_0809B1B4 scrcmd_bulk_0809b1b4 NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_0809B1B4)
+add_agbcc_module(B5965_SCRCMD_BULK_0809B2FC scrcmd_bulk_0809b2fc NO_APPEND
+    SOURCE scrcmd DEFINES B5965_SCRCMD_BULK_0809B2FC)
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -120,10 +148,16 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08098d14)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08098fb4.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08098fb4)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_0809908c.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809908c)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_080990a8.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_080990a8)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809959c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809959c)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_080995b0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_080995b0)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_080995c4.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_080995c4)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_080995e0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_080995e0)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_080995f8.o\"(.text)\n"
@@ -144,16 +178,24 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099828)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099e3c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099e3c)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_08099e68.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099e68)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099e7c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099e7c)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_08099ea0.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099ea0)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099ee4.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099ee4)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099ef8.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099ef8)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099f04.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099f04)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a600.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a600)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a614.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a614)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a648.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a648)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a714.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a714)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a768.o\"(.text)\n"
@@ -164,8 +206,16 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a8e4)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809ae14.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809ae14)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_0809aea8.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809aea8)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809aebc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809aebc)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_0809aec8.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809aec8)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_0809aedc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809aedc)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_0809aef0.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809aef0)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809af14.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809af14)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809af30.o\"(.text)\n"
@@ -186,8 +236,14 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b07c)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b148.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b148)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b1b4.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b1b4)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b2fc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b2fc)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b3d4.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b3d4)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b3d8.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b3d8)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b48c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b48c)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b498.o\"(.text)\n"
@@ -251,6 +307,20 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_bulk_0809afb8.o"
         "${C_BUILD_DIR}/scrcmd_bulk_0809b148.o"
         "${C_BUILD_DIR}/scrcmd_bulk_0809b498.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809aea8.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809aec8.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809aedc.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_080995c4.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809aef0.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_080990a8.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809908c.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809b3d8.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_08099e68.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_08099ea0.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809a600.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809a648.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809b1b4.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809b2fc.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -301,4 +371,18 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_bulk_0809afb8.o"
         "${C_BUILD_DIR}/scrcmd_bulk_0809b148.o"
         "${C_BUILD_DIR}/scrcmd_bulk_0809b498.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809aea8.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809aec8.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809aedc.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_080995c4.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809aef0.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_080990a8.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809908c.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809b3d8.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_08099e68.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_08099ea0.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809a600.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809a648.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809b1b4.o"
+        "${C_BUILD_DIR}/scrcmd_bulk_0809b2fc.o"
     VERBATIM)

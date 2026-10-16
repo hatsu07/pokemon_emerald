@@ -538,41 +538,8 @@ ScrCmd_copylocal:
 	bx lr
 	thumb_func_end ScrCmd_copylocal
 
-	thumb_func_start ScrCmd_copybyte
-ScrCmd_copybyte:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	bl ScriptReadWord
-	adds r5, r0, #0
-	adds r0, r4, #0
-	bl ScriptReadWord
-	ldrb r0, [r0]
-	strb r0, [r5]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_copybyte
-
-	thumb_func_start ScrCmd_setvar
-ScrCmd_setvar:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GetVarPointer
-	adds r4, r0, #0
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	strh r0, [r4]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_setvar
-
+	.section .text.scrcmd_after_bulk_0809908c, "ax", %progbits
+	.section .text.scrcmd_after_bulk_080990a8, "ax", %progbits
 	thumb_func_start ScrCmd_copyvar
 ScrCmd_copyvar:
 	push {r4, r5, lr}
@@ -1206,22 +1173,7 @@ _08099598: .4byte gSpecialVar_Result
 
 	.section .text.scrcmd_after_bulk_080995b0, "ax", %progbits
 
-	thumb_func_start ScrCmd_checkflag
-ScrCmd_checkflag:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl FlagGet
-	strb r0, [r4, #2]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_checkflag
-
+	.section .text.scrcmd_after_bulk_080995c4, "ax", %progbits
 	.section .text.scrcmd_after_bulk_080995e0, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_080995f8, "ax", %progbits
@@ -2221,18 +2173,7 @@ _08099E62:
 	.align 2, 0
 	thumb_func_end WaitForSoundEffectFinish
 
-	thumb_func_start ScrCmd_waitse
-ScrCmd_waitse:
-	push {lr}
-	ldr r1, _08099E78
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099E78: .4byte WaitForSoundEffectFinish
-	thumb_func_end ScrCmd_waitse
-
+	.section .text.scrcmd_after_bulk_08099e68, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099e7c, "ax", %progbits
 
 	thumb_func_start WaitForFanfareFinish
@@ -2246,18 +2187,7 @@ WaitForFanfareFinish:
 	.align 2, 0
 	thumb_func_end WaitForFanfareFinish
 
-	thumb_func_start ScrCmd_waitfanfare
-ScrCmd_waitfanfare:
-	push {lr}
-	ldr r1, _08099EB0
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099EB0: .4byte WaitForFanfareFinish
-	thumb_func_end ScrCmd_waitfanfare
-
+	.section .text.scrcmd_after_bulk_08099ea0, "ax", %progbits
 	thumb_func_start ScrCmd_playbgm
 ScrCmd_playbgm:
 	push {r4, r5, lr}
@@ -3192,18 +3122,7 @@ _0809A5D6:
 	bx r1
 	thumb_func_end ScrCmd_cmdDB
 
-	thumb_func_start ScrCmd_waitmessage
-ScrCmd_waitmessage:
-	push {lr}
-	ldr r1, _0809A610
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A610: .4byte IsFieldMessageBoxHidden
-	thumb_func_end ScrCmd_waitmessage
-
+	.section .text.scrcmd_after_bulk_0809a600, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a614, "ax", %progbits
 
 	thumb_func_start WaitForAorBPress
@@ -3231,18 +3150,7 @@ _0809A642:
 	.align 2, 0
 	thumb_func_end WaitForAorBPress
 
-	thumb_func_start ScrCmd_waitbuttonpress
-ScrCmd_waitbuttonpress:
-	push {lr}
-	ldr r1, _0809A658
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A658: .4byte WaitForAorBPress
-	thumb_func_end ScrCmd_waitbuttonpress
-
+	.section .text.scrcmd_after_bulk_0809a648, "ax", %progbits
 	thumb_func_start ScrCmd_yesnobox
 ScrCmd_yesnobox:
 	push {lr}
@@ -4318,66 +4226,12 @@ ScrCmd_updatecoinsbox:
 	.align 2, 0
 	thumb_func_end ScrCmd_updatecoinsbox
 
-	thumb_func_start ScrCmd_trainerbattle
-ScrCmd_trainerbattle:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r0, [r4, #8]
-	bl BattleSetup_ConfigureTrainerBattle
-	str r0, [r4, #8]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_trainerbattle
-
+	.section .text.scrcmd_after_bulk_0809aea8, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809aebc, "ax", %progbits
 
-	thumb_func_start ScrCmd_gotobeatenscript
-ScrCmd_gotobeatenscript:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl BattleSetup_GetScriptAddrAfterBattle
-	str r0, [r4, #8]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_gotobeatenscript
-
-	thumb_func_start ScrCmd_gotopostbattlescript
-ScrCmd_gotopostbattlescript:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl BattleSetup_GetTrainerPostBattleScript
-	str r0, [r4, #8]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_gotopostbattlescript
-
-	thumb_func_start ScrCmd_checktrainerflag
-ScrCmd_checktrainerflag:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl HasTrainerBeenFought
-	strb r0, [r4, #2]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_checktrainerflag
-
+	.section .text.scrcmd_after_bulk_0809aec8, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809aedc, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809aef0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809af14, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809af30, "ax", %progbits
@@ -4644,18 +4498,7 @@ ScrCmd_playmoncry:
 	bx r1
 	thumb_func_end ScrCmd_playmoncry
 
-	thumb_func_start ScrCmd_waitdooranim
-ScrCmd_waitdooranim:
-	push {lr}
-	ldr r1, _0809B1C4
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B1C4: .4byte IsCryFinished
-	thumb_func_end ScrCmd_waitdooranim
-
+	.section .text.scrcmd_after_bulk_0809b1b4, "ax", %progbits
 	thumb_func_start ScrCmd_setmetatile
 ScrCmd_setmetatile:
 	push {r4, r5, r6, r7, lr}
@@ -4807,18 +4650,7 @@ _0809B2F6:
 	.align 2, 0
 	thumb_func_end IsDoorAnimationStopped
 
-	thumb_func_start ScrCmd_waitmoncry
-ScrCmd_waitmoncry:
-	push {lr}
-	ldr r1, _0809B30C
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B30C: .4byte IsDoorAnimationStopped
-	thumb_func_end ScrCmd_waitmoncry
-
+	.section .text.scrcmd_after_bulk_0809b2fc, "ax", %progbits
 	thumb_func_start ScrCmd_setdooropen
 ScrCmd_setdooropen:
 	push {r4, r5, lr}
@@ -4915,23 +4747,7 @@ ScrCmd_addelevmenuitem:
 
 	.section .text.scrcmd_after_bulk_0809b3d4, "ax", %progbits
 
-	thumb_func_start ScrCmd_checkcoins
-ScrCmd_checkcoins:
-	push {r4, lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GetVarPointer
-	adds r4, r0, #0
-	bl GetCoins
-	strh r0, [r4]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_checkcoins
-
+	.section .text.scrcmd_after_bulk_0809b3d8, "ax", %progbits
 	thumb_func_start ScrCmd_givecoins
 ScrCmd_givecoins:
 	push {lr}
