@@ -139,7 +139,7 @@ ContestDebugDoPrint();
 u8 CreateJudgeSprite(void)
 {
 register u8 *root __asm__("r4");
-register u8 *spr __asm__("r5");
+register u8 *r5 ;
 register u32 offset __asm__("r2");
 u8 id;
 register u32 byteValue __asm__("r3");
@@ -151,13 +151,13 @@ root=gSprites;
 offset=(u32)id << 4;
 offset+=(u32)id;
 offset<<=2;
-spr=(u8 *)(offset + (u32)root);
-byteValue=spr[5];
+r5=(u8 *)(offset + (u32)root);
+byteValue=r5[5];
 result=15;
 result &= byteValue;
 byteValue=16;
 result |= byteValue;
-spr[5]=(u8)result;
+r5[5]=(u8)result;
 root+=28;
 offset+=(u32)root;
 *(void (**)(void *))(u8 *)offset=gPriorityABattleAnimSpriteCallbackDummy;
@@ -288,9 +288,9 @@ extern void *gBattleAnimBgTileBuffer,*gBattleAnimBgTilemapBuffer;
 void CreateJudgeSpeechBubbleSprite(void) __attribute__((naked));
 void CreateJudgeSpeechBubbleSprite(void)
 {
-u8 id;u8 *spr;u32 a;
+u8 id;u8 *r5;u32 a;
 u8 *root;register u32 part __asm__("r2");
-register u8 *flag __asm__("r12");
+register u8 *r12 ;
 register u8 value __asm__("r1");
 register u32 mask __asm__("r3");
 register u32 attrbits __asm__("r1");
@@ -298,9 +298,9 @@ __asm__ __volatile__("push {lr}" : : : "memory");
 LoadCompressedSpriteSheet(sSpriteSheet_JudgeSymbols);
 LoadCompressedSpritePalette(sSpritePalette_JudgeSymbols);
 id=CreateSprite(sSpriteTemplate_JudgeSpeechBubble,96,10,29);
-root=gSprites;part=(u32)id<<4;part+=(u32)id;part<<=2;spr=(u8 *)((u32)root+part);
+root=gSprites;part=(u32)id<<4;part+=(u32)id;part<<=2;r5=(u8 *)((u32)root+part);
 __asm__ __volatile__(".hword 0x213e\n\t.hword 0x1889\n\t.hword 0x468c\n\t.hword 0x7809\n\t.hword 0x2304\n\t.hword 0x4319\n\t.hword 0x4663\n\t.hword 0x7019" : : : "r1","r3","r12","memory","cc");
-attrbits=*(u16 *)(spr+4);attrbits<<=22;attrbits>>=22;*(u16 *)(spr+46)=(u16)attrbits;
+attrbits=*(u16 *)(r5+4);attrbits<<=22;attrbits>>=22;*(u16 *)(r5+46)=(u16)attrbits;
 __asm__ __volatile__("pop {r1}\n\tbx r1" : : : "memory");
 
 }

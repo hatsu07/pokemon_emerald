@@ -167,9 +167,9 @@ struct FieldmapSaveBlock1
 extern struct FieldmapBackupMapLayout gFieldmapBackupMapLayout __asm__("sRuntimeWork19");
 extern struct FieldmapMapHeader gFieldmapMapHeader __asm__("gMapHeader");
 extern struct FieldmapMapConnectionFlags gFieldmapMapConnectionFlags __asm__("sMapConnectionFlags");
-extern struct FieldmapDirectionVector gFieldmapDirectionToVectors[] __asm__("gDirectionToVectors");
+extern struct FieldmapDirectionVector gDirectionToVectors[] ;
 extern struct FieldmapSaveBlock1 *gFieldmapSaveBlock1 __asm__("gSaveBlock1Ptr");
-extern struct FieldmapCamera gFieldmapCamera __asm__("gCamera");
+extern struct FieldmapCamera gCamera ;
 extern u16 gFieldmapBackupMapData[] __asm__("sBackupMapData");
 
 extern u16 gFieldmapFillBackupMapData[0x2800] __asm__("sBackupMapData");
@@ -177,7 +177,7 @@ extern struct FieldmapFillBackupMapLayout gFieldmapFillBackupMapLayout __asm__("
 extern u8 gFieldmapFillMapConnectionFlags __asm__("sMapConnectionFlags");
 
 // The JP ROM uses the zero word at +8 of this connection table as dummy connection flags.
-extern const u8 gFieldmapFillDummyConnectionFlagsBacking[] __asm__("gMapConnections_BattleFrontier_OutsideEast");
+extern const u8 gMapConnections_BattleFrontier_OutsideEast[] ;
 
 const struct FieldmapFillMapHeader *fieldmap_fill_get_mapheader(const struct FieldmapFillMapConnection *connection) __asm__("mapconnection_get_mapheader");
 void CpuFastSet(const void *src, void *dest, u32 mode);
@@ -314,8 +314,8 @@ u32 CanCameraMoveInDirection(int direction)
 {
     int x, y;
 
-    x = gFieldmapSaveBlock1->x + 7 + gFieldmapDirectionToVectors[direction].x;
-    y = gFieldmapSaveBlock1->y + 7 + gFieldmapDirectionToVectors[direction].y;
+    x = gFieldmapSaveBlock1->x + 7 + gDirectionToVectors[direction].x;
+    y = gFieldmapSaveBlock1->y + 7 + gDirectionToVectors[direction].y;
 
     if (GetMapBorderIdAt(x, y) == -1)
         return FALSE;
@@ -370,7 +370,7 @@ bool8 CameraMove(s32 x, s32 y)
     const struct FieldmapMapConnection *connection;
     s32 old_x, old_y;
 
-    gFieldmapCamera.active = FALSE;
+    gCamera.active = FALSE;
     direction = GetPostCameraMoveMapBorderId(x, y);
     if (direction == FIELDMAP_CONNECTION_NONE || direction == FIELDMAP_CONNECTION_INVALID)
     {
@@ -386,15 +386,15 @@ bool8 CameraMove(s32 x, s32 y)
         connection = GetIncomingConnection(direction, gFieldmapSaveBlock1->x, gFieldmapSaveBlock1->y);
         SetPositionFromConnection(connection, direction, x, y);
         LoadMapFromCameraTransition(connection->mapGroup, connection->mapNum);
-        gFieldmapCamera.active = TRUE;
-        gFieldmapCamera.x = old_x - gFieldmapSaveBlock1->x;
-        gFieldmapCamera.y = old_y - gFieldmapSaveBlock1->y;
+        gCamera.active = TRUE;
+        gCamera.x = old_x - gFieldmapSaveBlock1->x;
+        gCamera.y = old_y - gFieldmapSaveBlock1->y;
         gFieldmapSaveBlock1->x += x;
         gFieldmapSaveBlock1->y += y;
         MoveMapViewToBackup(direction);
     }
 
-    return gFieldmapCamera.active;
+    return gCamera.active;
 }
 #endif
 
@@ -1012,7 +1012,7 @@ void InitBackupMapLayoutConnections(const struct FieldmapFillMapHeader *mapHeade
     connection = mapHeader->connections->connections;
 
     *(u32 *)&gFieldmapFillMapConnectionFlags =
-        *(const u32 *)(gFieldmapFillDummyConnectionFlagsBacking + 8);
+        *(const u32 *)(gMapConnections_BattleFrontier_OutsideEast + 8);
 
     for (i = 0; i < count; i++, connection++)
     {

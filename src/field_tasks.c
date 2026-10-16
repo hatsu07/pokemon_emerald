@@ -743,13 +743,13 @@ void FieldTasksLowerFortreeBridgeCompat(s16 x, s16 y)
     __asm__("SetLoweredForetreeBridgeMetatile");
 void FieldTasksNormalFortreeBridgeCompat(s16 x, s16 y)
     __asm__("SetNormalFortreeBridgeMetatile");
-u8 FieldTasksIsFortreeBridgeCompat(u8 metatileBehavior)
-    __asm__("MetatileBehavior_IsFortreeBridge");
+u8 MetatileBehavior_IsFortreeBridge(u8 metatileBehavior)
+    ;
 
-void FieldTasksFortreeBridgePerStepCallbackCompat(u8 taskId)
-    __asm__("FortreeBridgePerStepCallback");
+void FortreeBridgePerStepCallback(u8 taskId)
+    ;
 
-void FieldTasksFortreeBridgePerStepCallbackCompat(u8 taskId)
+void FortreeBridgePerStepCallback(u8 taskId)
 {
     bool8 isFortreeBridgeCur;
     bool8 isFortreeBridgePrev;
@@ -767,7 +767,7 @@ void FieldTasksFortreeBridgePerStepCallbackCompat(u8 taskId)
         data[2] = x;
         data[3] = y;
 
-        if (FieldTasksIsFortreeBridgeCompat(
+        if (MetatileBehavior_IsFortreeBridge(
                 MapGridGetMetatileBehaviorAt(x, y)))
         {
             FieldTasksLowerFortreeBridgeCompat(x, y);
@@ -783,9 +783,9 @@ void FieldTasksFortreeBridgePerStepCallbackCompat(u8 taskId)
         if (x == prevX && y == prevY)
             break;
 
-        isFortreeBridgeCur = FieldTasksIsFortreeBridgeCompat(
+        isFortreeBridgeCur = MetatileBehavior_IsFortreeBridge(
             MapGridGetMetatileBehaviorAt(x, y));
-        isFortreeBridgePrev = FieldTasksIsFortreeBridgeCompat(
+        isFortreeBridgePrev = MetatileBehavior_IsFortreeBridge(
             MapGridGetMetatileBehaviorAt(prevX, prevY));
 
         elevation = PlayerGetZCoord();
