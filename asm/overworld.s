@@ -31,80 +31,11 @@ _08083FE0: .4byte Std_ResetWhiteOutEventState
 _08083FE4: .4byte gSaveBlock1Ptr
 	thumb_func_end DoWhiteOut
 
-	thumb_func_start Overworld_ResetStateAfterDigEscRope
-Overworld_ResetStateAfterDigEscRope:
-	push {lr}
-	bl ResetInitialPlayerAvatarState
-	ldr r0, _08084010
-	bl FlagClear
-	ldr r0, _08084014
-	bl FlagClear
-	ldr r0, _08084018
-	bl FlagClear
-	ldr r0, _0808401C
-	bl FlagClear
-	ldr r0, _08084020
-	bl FlagClear
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08084010: .4byte 0x0000088B
-_08084014: .4byte 0x0000088D
-_08084018: .4byte 0x0000088C
-_0808401C: .4byte 0x889
-_08084020: .4byte 0x888
-	thumb_func_end Overworld_ResetStateAfterDigEscRope
+	.section .text.overworld_after_bulk_08083fe8, "ax", %progbits
 
-	thumb_func_start Overworld_ResetStateAfterTeleport
-Overworld_ResetStateAfterTeleport:
-	push {lr}
-	bl ResetInitialPlayerAvatarState
-	ldr r0, _08084054
-	bl FlagClear
-	ldr r0, _08084058
-	bl FlagClear
-	ldr r0, _0808405C
-	bl FlagClear
-	ldr r0, _08084060
-	bl FlagClear
-	ldr r0, _08084064
-	bl FlagClear
-	ldr r0, _08084068
-	bl ScriptContext2_RunNewScript
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08084054: .4byte 0x0000088B
-_08084058: .4byte 0x0000088D
-_0808405C: .4byte 0x0000088C
-_08084060: .4byte 0x889
-_08084064: .4byte 0x888
-_08084068: .4byte EventScript_ResetMrBriney
-	thumb_func_end Overworld_ResetStateAfterTeleport
+	.section .text.overworld_after_bulk_08084024, "ax", %progbits
 
-	thumb_func_start Overworld_ResetStateAfterFly
-Overworld_ResetStateAfterFly:
-	push {lr}
-	bl ResetInitialPlayerAvatarState
-	ldr r0, _08084094
-	bl FlagClear
-	ldr r0, _08084098
-	bl FlagClear
-	ldr r0, _0808409C
-	bl FlagClear
-	ldr r0, _080840A0
-	bl FlagClear
-	ldr r0, _080840A4
-	bl FlagClear
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08084094: .4byte 0x0000088B
-_08084098: .4byte 0x0000088D
-_0808409C: .4byte 0x0000088C
-_080840A0: .4byte 0x889
-_080840A4: .4byte 0x888
-	thumb_func_end Overworld_ResetStateAfterFly
+	.section .text.overworld_after_bulk_0808406c, "ax", %progbits
 
 	thumb_func_start Overworld_ResetStateAfterWhiteOut
 Overworld_ResetStateAfterWhiteOut:

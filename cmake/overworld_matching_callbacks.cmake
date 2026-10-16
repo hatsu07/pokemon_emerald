@@ -129,11 +129,23 @@ add_agbcc_module(B5957_OVERWORLD_BULK_08084BD0 overworld_bulk_08084bd0 NO_APPEND
     SOURCE overworld DEFINES B5957_OVERWORLD_BULK_08084BD0)
 add_agbcc_module(B5958_OVERWORLD_BULK_08084110 overworld_bulk_08084110 NO_APPEND
     SOURCE overworld DEFINES B5958_OVERWORLD_BULK_08084110)
+add_agbcc_module(B5959_OVERWORLD_BULK_08083FE8 overworld_bulk_08083fe8 NO_APPEND
+    SOURCE overworld DEFINES B5959_OVERWORLD_BULK_08083FE8)
+add_agbcc_module(B5959_OVERWORLD_BULK_08084024 overworld_bulk_08084024 NO_APPEND
+    SOURCE overworld DEFINES B5959_OVERWORLD_BULK_08084024)
+add_agbcc_module(B5959_OVERWORLD_BULK_0808406C overworld_bulk_0808406c NO_APPEND
+    SOURCE overworld DEFINES B5959_OVERWORLD_BULK_0808406C)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/overworld_bulk_08083fe8.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08083fe8)\n"
+    "    \"${C_BUILD_DIR}/overworld_bulk_08084024.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084024)\n"
+    "    \"${C_BUILD_DIR}/overworld_bulk_0808406c.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_0808406c)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08084110.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084110)\n"
     "    \"${C_BUILD_DIR}/overworld_warpintomap.o\"(.text)\n"
@@ -333,6 +345,9 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_bulk_08085afc.o"
         "${C_BUILD_DIR}/overworld_bulk_08084bd0.o"
         "${C_BUILD_DIR}/overworld_bulk_08084110.o"
+        "${C_BUILD_DIR}/overworld_bulk_08083fe8.o"
+        "${C_BUILD_DIR}/overworld_bulk_08084024.o"
+        "${C_BUILD_DIR}/overworld_bulk_0808406c.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -399,4 +414,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_bulk_08085afc.o"
         "${C_BUILD_DIR}/overworld_bulk_08084bd0.o"
         "${C_BUILD_DIR}/overworld_bulk_08084110.o"
+        "${C_BUILD_DIR}/overworld_bulk_08083fe8.o"
+        "${C_BUILD_DIR}/overworld_bulk_08084024.o"
+        "${C_BUILD_DIR}/overworld_bulk_0808406c.o"
     VERBATIM)
