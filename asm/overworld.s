@@ -147,20 +147,7 @@ _08084108: .4byte 0x4039
 _0808410C: .4byte 0x4037
 	thumb_func_end Overworld_ResetStateAfterWhiteOut
 
-	thumb_func_start UpdateMiscOverworldStates
-UpdateMiscOverworldStates:
-	push {lr}
-	ldr r0, _0808412C
-	bl FlagClear
-	bl ChooseAmbientCrySpecies
-	bl ResetCyclingRoadChallengeData
-	bl UpdateLocationHistoryForRoamer
-	bl RoamerMoveToOtherLocationSet
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808412C: .4byte 0x0000088C
-	thumb_func_end UpdateMiscOverworldStates
+	.section .text.overworld_after_bulk_08084110, "ax", %progbits
 
 	thumb_func_start ResetGameStats
 ResetGameStats:

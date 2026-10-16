@@ -127,11 +127,15 @@ add_agbcc_module(B5955_OVERWORLD_BULK_08085AFC overworld_bulk_08085afc NO_APPEND
     SOURCE overworld DEFINES B5955_OVERWORLD_BULK_08085AFC)
 add_agbcc_module(B5957_OVERWORLD_BULK_08084BD0 overworld_bulk_08084bd0 NO_APPEND
     SOURCE overworld DEFINES B5957_OVERWORLD_BULK_08084BD0)
+add_agbcc_module(B5958_OVERWORLD_BULK_08084110 overworld_bulk_08084110 NO_APPEND
+    SOURCE overworld DEFINES B5958_OVERWORLD_BULK_08084110)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/overworld_bulk_08084110.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084110)\n"
     "    \"${C_BUILD_DIR}/overworld_warpintomap.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_warpintomap)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o\"(.text)\n"
@@ -328,6 +332,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_cb2_returntofieldscript_b50.o"
         "${C_BUILD_DIR}/overworld_bulk_08085afc.o"
         "${C_BUILD_DIR}/overworld_bulk_08084bd0.o"
+        "${C_BUILD_DIR}/overworld_bulk_08084110.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -393,4 +398,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_cb2_returntofieldscript_b50.o"
         "${C_BUILD_DIR}/overworld_bulk_08085afc.o"
         "${C_BUILD_DIR}/overworld_bulk_08084bd0.o"
+        "${C_BUILD_DIR}/overworld_bulk_08084110.o"
     VERBATIM)
