@@ -4427,35 +4427,9 @@ _08086408: .4byte gObjectEvents
 _0808640C: .4byte gPlayerAvatar
 	thumb_func_end SetCameraToTrackPlayer
 
-	thumb_func_start SetCameraToTrackGuestPlayer
-SetCameraToTrackGuestPlayer:
-	push {lr}
-	ldr r0, _08086428
-	ldrb r0, [r0]
-	bl GetSpriteForLinkedPlayer
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl InitCameraUpdateCallback
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08086428: .4byte sRuntimeWork17
-	thumb_func_end SetCameraToTrackGuestPlayer
+	.section .text.overworld_after_setcameratotrackguestplayer, "ax", %progbits
 
-	thumb_func_start SetCameraToTrackGuestPlayer_2
-SetCameraToTrackGuestPlayer_2:
-	push {lr}
-	ldr r0, _08086444
-	ldrb r0, [r0]
-	bl GetSpriteForLinkedPlayer
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl InitCameraUpdateCallback
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08086444: .4byte sRuntimeWork17
-	thumb_func_end SetCameraToTrackGuestPlayer_2
+	.section .text.overworld_after_setcameratotrackguestplayer_2, "ax", %progbits
 
 	thumb_func_start OffsetCameraFocusByLinkPlayerId
 OffsetCameraFocusByLinkPlayerId:

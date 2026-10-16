@@ -113,6 +113,10 @@ add_agbcc_module(B5951_OVERWORLD_RESET_ALL_MULTIPLAYER_STATE overworld_resetallm
     SOURCE overworld DEFINES B5951_OVERWORLD_RESET_ALL_MULTIPLAYER_STATE)
 add_agbcc_module(B5952_OVERWORLD_CLEAR_ALL_PLAYER_KEYS overworld_clearallplayerkeys NO_APPEND
     SOURCE overworld DEFINES B5952_OVERWORLD_CLEAR_ALL_PLAYER_KEYS)
+add_agbcc_module(B5953_OVERWORLD_SET_CAMERA_TO_TRACK_GUEST overworld_setcameratotrackguestplayer NO_APPEND
+    SOURCE overworld DEFINES B5953_OVERWORLD_SET_CAMERA_TO_TRACK_GUEST)
+add_agbcc_module(B5953_OVERWORLD_SET_CAMERA_TO_TRACK_GUEST_2 overworld_setcameratotrackguestplayer_2 NO_APPEND
+    SOURCE overworld DEFINES B5953_OVERWORLD_SET_CAMERA_TO_TRACK_GUEST_2)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -172,6 +176,10 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub080861c4)\n"
     "    \"${C_BUILD_DIR}/overworld_sub080863cc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub080863cc)\n"
+    "    \"${C_BUILD_DIR}/overworld_setcameratotrackguestplayer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setcameratotrackguestplayer)\n"
+    "    \"${C_BUILD_DIR}/overworld_setcameratotrackguestplayer_2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setcameratotrackguestplayer_2)\n"
     "    \"${C_BUILD_DIR}/overworld_resetallmultiplayerstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_resetallmultiplayerstate)\n"
     "    \"${C_BUILD_DIR}/overworld_clearallplayerkeys.o\"(.text)\n"
@@ -293,6 +301,8 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_cableclub_state_cbc.o"
         "${C_BUILD_DIR}/overworld_resetallmultiplayerstate.o"
         "${C_BUILD_DIR}/overworld_clearallplayerkeys.o"
+        "${C_BUILD_DIR}/overworld_setcameratotrackguestplayer.o"
+        "${C_BUILD_DIR}/overworld_setcameratotrackguestplayer_2.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -351,4 +361,6 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_cableclub_state_cbc.o"
         "${C_BUILD_DIR}/overworld_resetallmultiplayerstate.o"
         "${C_BUILD_DIR}/overworld_clearallplayerkeys.o"
+        "${C_BUILD_DIR}/overworld_setcameratotrackguestplayer.o"
+        "${C_BUILD_DIR}/overworld_setcameratotrackguestplayer_2.o"
     VERBATIM)
