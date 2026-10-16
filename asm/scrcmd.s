@@ -2982,20 +2982,7 @@ _0809AE4C: .4byte gSaveBlock1Ptr
 
 	.section .text.scrcmd_after_bulk_0809b07c, "ax", %progbits
 
-	thumb_func_start ScrCmd_contestlinktransfer
-ScrCmd_contestlinktransfer:
-	push {lr}
-	ldr r0, _0809B0A0
-	ldrb r0, [r0]
-	bl ContestLinkTransfer
-	bl ScriptContext1_Stop
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B0A0: .4byte gSpecialVar_ContestCategory
-	thumb_func_end ScrCmd_contestlinktransfer
-
+	.section .text.scrcmd_after_bulk_0809b08c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b0a4, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b0cc, "ax", %progbits
 	thumb_func_start WaitForFieldEffectFinish
@@ -3184,22 +3171,7 @@ ScrCmd_warpD1:
 	thumb_func_end ScrCmd_warpD1
 
 	.section .text.scrcmd_after_bulk_0809b648, "ax", %progbits
-	thumb_func_start ScrCmd_bufferitemnameplural
-ScrCmd_bufferitemnameplural:
-	push {r4, lr}
-	ldr r4, _0809B6A4
-	ldrb r0, [r4]
-	movs r1, #1
-	bl DrawStdWindowFrame
-	ldrb r0, [r4]
-	bl RemoveWindow
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0809B6A4: .4byte sScrCmdWork1
-	thumb_func_end ScrCmd_bufferitemnameplural
-
+	.section .text.scrcmd_after_bulk_0809b68c, "ax", %progbits
 	thumb_func_start ScrCmd_buffertrainerclassname
 ScrCmd_buffertrainerclassname:
 	push {r4, lr}
