@@ -125,6 +125,8 @@ add_agbcc_module(B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT_B50 overworld_cb2_re
     SOURCE overworld DEFINES B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT_B50)
 add_agbcc_module(B5955_OVERWORLD_BULK_08085AFC overworld_bulk_08085afc NO_APPEND
     SOURCE overworld DEFINES B5955_OVERWORLD_BULK_08085AFC)
+add_agbcc_module(B5957_OVERWORLD_BULK_08084BD0 overworld_bulk_08084bd0 NO_APPEND
+    SOURCE overworld DEFINES B5957_OVERWORLD_BULK_08084BD0)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -142,6 +144,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtodivewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtocontinuegamewarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtocontinuegamewarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_bulk_08084bd0.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084bd0)\n"
     "    \"${C_BUILD_DIR}/overworld_setobjecteventloadflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setobjecteventloadflag)\n"
     "    \"${C_BUILD_DIR}/overworld_getobjecteventloadflag.o\"(.text)\n"
@@ -323,6 +327,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescriptplaymapmusic.o"
         "${C_BUILD_DIR}/overworld_cb2_returntofieldscript_b50.o"
         "${C_BUILD_DIR}/overworld_bulk_08085afc.o"
+        "${C_BUILD_DIR}/overworld_bulk_08084bd0.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -387,4 +392,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescriptplaymapmusic.o"
         "${C_BUILD_DIR}/overworld_cb2_returntofieldscript_b50.o"
         "${C_BUILD_DIR}/overworld_bulk_08085afc.o"
+        "${C_BUILD_DIR}/overworld_bulk_08084bd0.o"
     VERBATIM)

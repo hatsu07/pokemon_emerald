@@ -1538,16 +1538,7 @@ _08084BC6:
 _08084BCC: .4byte sRuntimeWork19
 	thumb_func_end mli0_load_map
 
-	thumb_func_start ResetInitialPlayerAvatarState
-ResetInitialPlayerAvatarState:
-	ldr r1, _08084BDC
-	movs r0, #1
-	strb r0, [r1, #1]
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_08084BDC: .4byte sInitialPlayerAvatarState
-	thumb_func_end ResetInitialPlayerAvatarState
+	.section .text.overworld_after_bulk_08084bd0, "ax", %progbits
 
 	thumb_func_start StoreInitialPlayerAvatarState
 StoreInitialPlayerAvatarState:
