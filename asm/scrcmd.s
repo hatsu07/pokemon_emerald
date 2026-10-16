@@ -1915,35 +1915,7 @@ ScrCmd_setescapewarp:
 	.align 2, 0
 	thumb_func_end ScrCmd_setescapewarp
 
-	thumb_func_start ScrCmd_getplayerxy
-ScrCmd_getplayerxy:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GetVarPointer
-	adds r5, r0, #0
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GetVarPointer
-	ldr r2, _08099E1C
-	ldr r1, [r2]
-	ldrh r1, [r1]
-	strh r1, [r5]
-	ldr r1, [r2]
-	ldrh r1, [r1, #2]
-	strh r1, [r0]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099E1C: .4byte gSaveBlock1Ptr
-	thumb_func_end ScrCmd_getplayerxy
-
+	.section .text.scrcmd_after_bulk_08099de4, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099e20, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099e3c, "ax", %progbits
 
@@ -3637,95 +3609,9 @@ _0809AD22:
 _0809AD2C: .4byte gPlayerParty
 	thumb_func_end ScrCmd_checkpartymove
 
-	thumb_func_start ScrCmd_givemoney
-ScrCmd_givemoney:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadWord
-	adds r2, r0, #0
-	ldr r0, [r4, #8]
-	ldrb r1, [r0]
-	adds r0, #1
-	str r0, [r4, #8]
-	cmp r1, #0
-	bne _0809AD56
-	ldr r0, _0809AD60
-	ldr r0, [r0]
-	movs r1, #0x92
-	lsls r1, r1, #3
-	adds r0, r0, r1
-	adds r1, r2, #0
-	bl AddMoney
-_0809AD56:
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809AD60: .4byte gSaveBlock1Ptr
-	thumb_func_end ScrCmd_givemoney
-
-	thumb_func_start ScrCmd_takemoney
-ScrCmd_takemoney:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadWord
-	adds r2, r0, #0
-	ldr r0, [r4, #8]
-	ldrb r1, [r0]
-	adds r0, #1
-	str r0, [r4, #8]
-	cmp r1, #0
-	bne _0809AD8A
-	ldr r0, _0809AD94
-	ldr r0, [r0]
-	movs r1, #0x92
-	lsls r1, r1, #3
-	adds r0, r0, r1
-	adds r1, r2, #0
-	bl RemoveMoney
-_0809AD8A:
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809AD94: .4byte gSaveBlock1Ptr
-	thumb_func_end ScrCmd_takemoney
-
-	thumb_func_start ScrCmd_checkmoney
-ScrCmd_checkmoney:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadWord
-	adds r2, r0, #0
-	ldr r0, [r4, #8]
-	ldrb r1, [r0]
-	adds r0, #1
-	str r0, [r4, #8]
-	cmp r1, #0
-	bne _0809ADC6
-	ldr r4, _0809ADD0
-	ldr r0, _0809ADD4
-	ldr r0, [r0]
-	movs r1, #0x92
-	lsls r1, r1, #3
-	adds r0, r0, r1
-	adds r1, r2, #0
-	bl IsEnoughMoney
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-_0809ADC6:
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809ADD0: .4byte gSpecialVar_Result
-_0809ADD4: .4byte gSaveBlock1Ptr
-	thumb_func_end ScrCmd_checkmoney
-
+	.section .text.scrcmd_after_bulk_0809ad30, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809ad64, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809ad98, "ax", %progbits
 	thumb_func_start ScrCmd_showmoneybox
 ScrCmd_showmoneybox:
 	push {r4, r5, lr}
@@ -3822,33 +3708,7 @@ ScrCmd_showcoinsbox:
 
 	.section .text.scrcmd_after_bulk_0809af30, "ax", %progbits
 
-	thumb_func_start ScrCmd_setwildbattle
-ScrCmd_setwildbattle:
-	push {r4, r5, r6, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	adds r5, r0, #0
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	ldr r0, [r4, #8]
-	ldrb r6, [r0]
-	adds r0, #1
-	str r0, [r4, #8]
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	adds r2, r0, #0
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	adds r0, r5, #0
-	adds r1, r6, #0
-	bl CreateScriptedWildMon
-	movs r0, #0
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_setwildbattle
-
+	.section .text.scrcmd_after_bulk_0809af4c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809af80, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809af90, "ax", %progbits
@@ -4020,33 +3880,7 @@ _0809B144: .4byte WaitForFieldEffectFinish
 	.section .text.scrcmd_after_bulk_0809b148, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809b164, "ax", %progbits
-	thumb_func_start ScrCmd_playmoncry
-ScrCmd_playmoncry:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl PlayCry5
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_playmoncry
-
+	.section .text.scrcmd_after_bulk_0809b17c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b1b4, "ax", %progbits
 	thumb_func_start ScrCmd_setmetatile
 ScrCmd_setmetatile:
@@ -4200,72 +4034,8 @@ _0809B2F6:
 	thumb_func_end IsDoorAnimationStopped
 
 	.section .text.scrcmd_after_bulk_0809b2fc, "ax", %progbits
-	thumb_func_start ScrCmd_setdooropen
-ScrCmd_setdooropen:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	adds r4, #7
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	movs r0, #0xe0
-	lsls r0, r0, #0xb
-	adds r1, r1, r0
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	bl FieldSetDoorOpened
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_setdooropen
-
-	thumb_func_start ScrCmd_setdoorclosed
-ScrCmd_setdoorclosed:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	adds r4, #7
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	movs r0, #0xe0
-	lsls r0, r0, #0xb
-	adds r1, r1, r0
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	bl FieldSetDoorClosed
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_setdoorclosed
-
+	.section .text.scrcmd_after_bulk_0809b310, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809b354, "ax", %progbits
 	thumb_func_start ScrCmd_addelevmenuitem
 ScrCmd_addelevmenuitem:
 	push {r4, lr}
@@ -4434,61 +4204,8 @@ _0809B514: .4byte sRuntimeWork21
 _0809B518: .4byte IsFreezeForApproachingTrainersFinished + 1
 	thumb_func_end ScrCmd_cmdD9
 
-	thumb_func_start ScrCmd_setmonobedient
-ScrCmd_setmonobedient:
-	push {lr}
-	sub sp, #4
-	movs r2, #1
-	mov r1, sp
-	strb r2, [r1]
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	movs r1, #0x64
-	muls r0, r1, r0
-	ldr r1, _0809B550
-	adds r0, r0, r1
-	movs r1, #0x50
-	mov r2, sp
-	bl SetMonData
-	movs r0, #0
-	add sp, #4
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B550: .4byte gPlayerParty
-	thumb_func_end ScrCmd_setmonobedient
-
-	thumb_func_start ScrCmd_checkmonobedience
-ScrCmd_checkmonobedience:
-	push {r4, lr}
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r4, _0809B584
-	movs r1, #0x64
-	muls r0, r1, r0
-	ldr r1, _0809B588
-	adds r0, r0, r1
-	movs r1, #0x50
-	movs r2, #0
-	bl GetMonData
-	strh r0, [r4]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B584: .4byte gSpecialVar_Result
-_0809B588: .4byte gPlayerParty
-	thumb_func_end ScrCmd_checkmonobedience
-
+	.section .text.scrcmd_after_bulk_0809b51c, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809b554, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b58c, "ax", %progbits
 	thumb_func_start ScrCmd_warpD1
 ScrCmd_warpD1:
