@@ -91,6 +91,8 @@ add_agbcc_module(B5941_OVERWORLD_FACINGHANDLER_DONOTHING overworld_facinghandler
     SOURCE overworld DEFINES B5941_OVERWORLD_FACINGHANDLER_DONOTHING)
 add_agbcc_module(B5942_OVERWORLD_ZEROLINKPLAYEREVENTOBJECT overworld_zerolinkplayereventobject NO_APPEND
     SOURCE overworld DEFINES B5942_OVERWORLD_ZEROLINKPLAYEREVENTOBJECT)
+add_agbcc_module(B5943_OVERWORLD_MOVEMENTSTATUSHANDLER_ENTERFREEMODE overworld_movementstatushandler_enterfreemode NO_APPEND
+    SOURCE overworld DEFINES B5943_OVERWORLD_MOVEMENTSTATUSHANDLER_ENTERFREEMODE)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -186,6 +188,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_movementeventmodecb_ignored)\n"
     "    \"${C_BUILD_DIR}/overworld_facinghandler_donothing.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_facinghandler_donothing)\n"
+    "    \"${C_BUILD_DIR}/overworld_movementstatushandler_enterfreemode.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_movementstatushandler_enterfreemode)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -238,6 +242,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o"
         "${C_BUILD_DIR}/overworld_facinghandler_donothing.o"
         "${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o"
+        "${C_BUILD_DIR}/overworld_movementstatushandler_enterfreemode.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -285,4 +290,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o"
         "${C_BUILD_DIR}/overworld_facinghandler_donothing.o"
         "${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o"
+        "${C_BUILD_DIR}/overworld_movementstatushandler_enterfreemode.o"
     VERBATIM)

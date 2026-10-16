@@ -6494,13 +6494,7 @@ FacingHandler_ForcedFacingChange:
 	bx r1
 	thumb_func_end FacingHandler_ForcedFacingChange
 
-	thumb_func_start MovementStatusHandler_EnterFreeMode
-MovementStatusHandler_EnterFreeMode:
-	movs r1, #0
-	strb r1, [r0, #3]
-	bx lr
-	.align 2, 0
-	thumb_func_end MovementStatusHandler_EnterFreeMode
+	.section .text.overworld_after_movementstatushandler_enterfreemode, "ax", %progbits
 
 	thumb_func_start MovementStatusHandler_TryAdvanceScript
 MovementStatusHandler_TryAdvanceScript:
