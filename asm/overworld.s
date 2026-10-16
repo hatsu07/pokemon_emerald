@@ -5351,17 +5351,7 @@ _08086B0A:
 	.align 2, 0
 	thumb_func_end KeyInterCB_Ready
 
-	thumb_func_start KeyInterCB_SetReady
-KeyInterCB_SetReady:
-	push {lr}
-	ldr r0, _08086B20
-	bl SetKeyInterceptCallback
-	movs r0, #0x16
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08086B20: .4byte KeyInterCB_Ready
-	thumb_func_end KeyInterCB_SetReady
+	.section .text.overworld_after_keyintercb_setter_b10, "ax", %progbits
 
 	.section .text.overworld_after_keyintercb_sendnothing2, "ax", %progbits
 
@@ -5393,17 +5383,7 @@ _08086B58: .4byte CableClub_EventScript_InitWirelessLink
 _08086B5C: .4byte KeyInterCB_SendNothing_2
 	thumb_func_end KeyInterCB_WaitForPlayersToExit
 
-	thumb_func_start KeyInterCB_SendExitRoomKey
-KeyInterCB_SendExitRoomKey:
-	push {lr}
-	ldr r0, _08086B70
-	bl SetKeyInterceptCallback
-	movs r0, #0x17
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08086B70: .4byte KeyInterCB_WaitForPlayersToExit
-	thumb_func_end KeyInterCB_SendExitRoomKey
+	.section .text.overworld_after_keyintercb_sendexitroomkey, "ax", %progbits
 
 	.section .text.overworld_after_keyintercb_sendnothing, "ax", %progbits
 
