@@ -92,12 +92,10 @@ u32 ScrCmd_call(void *ctx) { u32 word = ScriptReadWord(ctx); ScriptCall(ctx, wor
 #elif defined(B5962_SCRCMD_BULK_0809A768)
 typedef struct { char reserved[8]; u8 *script; } B5962ScriptContext;
 u32 ScrCmd_drawboxtext(B5962ScriptContext *ctx) { ctx->script += 4; return 0; }
-__asm__(".size ScrCmd_drawboxtext, 12");
 
 #elif defined(B5962_SCRCMD_BULK_0809A774)
 typedef struct { char reserved[8]; u8 *script; } B5962ScriptContext;
 u32 ScrCmd_mossdeepgym2(B5962ScriptContext *ctx) { ctx->script += 4; return 0; }
-__asm__(".size ScrCmd_mossdeepgym2, 12");
 
 #elif defined(B5962_SCRCMD_BULK_0809AF80)
 extern void BattleSetup_StartScriptedWildBattle();
@@ -123,7 +121,6 @@ u32 ScrCmd_choosecontestmon(void) { ShowContestResults(); ScriptContext1_Stop();
 typedef struct { char reserved[8]; u8 *script; } B5963ScriptContext;
 extern void SetMysteryEventScriptStatus();
 u32 ScrCmd_setmysteryeventstatus(B5963ScriptContext *ctx) { u8 value = *ctx->script; ctx->script++; SetMysteryEventScriptStatus(value); return 0; }
-__asm__(".size ScrCmd_setmysteryeventstatus, 24");
 
 #elif defined(B5963_SCRCMD_BULK_0809959C)
 extern u16 ScriptReadHalfword();
@@ -139,14 +136,12 @@ u32 ScrCmd_clearflag(void *ctx) { FlagClear((u16)ScriptReadHalfword(ctx)); retur
 typedef struct { char reserved[8]; u8 *script; } B5963ScriptContext;
 extern void IncrementGameStat();
 u32 ScrCmd_incrementgamestat(B5963ScriptContext *ctx) { u8 value = *ctx->script; ctx->script++; IncrementGameStat(value); return 0; }
-__asm__(".size ScrCmd_incrementgamestat, 24");
 
 #elif defined(B5963_SCRCMD_BULK_080995F8)
 typedef struct { char reserved[8]; u8 *script; } B5963ScriptContext;
 extern void AnimateFlash();
 extern void ScriptContext1_Stop();
 u32 ScrCmd_animateflash(B5963ScriptContext *ctx) { u8 value = *ctx->script; ctx->script++; AnimateFlash(value); ScriptContext1_Stop(); return 1; }
-__asm__(".size ScrCmd_animateflash, 28");
 
 #elif defined(B5963_SCRCMD_BULK_08099614)
 extern u16 ScriptReadHalfword();
@@ -164,7 +159,6 @@ u32 ScrCmd_setweather(void *ctx) { SetSav1Weather((u16)VarGet((u16)ScriptReadHal
 typedef struct { char reserved[8]; u8 *script; } B5963ScriptContext;
 extern void ActivatePerStepCallback();
 u32 ScrCmd_setstepcallback(B5963ScriptContext *ctx) { u8 value = *ctx->script; ctx->script++; ActivatePerStepCallback(value); return 0; }
-__asm__(".size ScrCmd_setstepcallback, 24");
 
 #elif defined(B5963_SCRCMD_BULK_08099828)
 extern u16 ScriptReadHalfword();
@@ -240,31 +234,26 @@ u32 ScrCmd_trainerbattle(u8 *ctx) { *(u32 *)(ctx + 8) = BattleSetup_ConfigureTra
 #elif defined(B5965_SCRCMD_BULK_0809AEC8)
 extern u32 BattleSetup_GetScriptAddrAfterBattle();
 u32 ScrCmd_gotobeatenscript(u8 *ctx) { *(u32 *)(ctx + 8) = BattleSetup_GetScriptAddrAfterBattle(); return 0; }
-__asm__(".size ScrCmd_gotobeatenscript, 20");
 
 #elif defined(B5965_SCRCMD_BULK_0809AEDC)
 extern u32 BattleSetup_GetTrainerPostBattleScript();
 u32 ScrCmd_gotopostbattlescript(u8 *ctx) { *(u32 *)(ctx + 8) = BattleSetup_GetTrainerPostBattleScript(); return 0; }
-__asm__(".size ScrCmd_gotopostbattlescript, 20");
 
 #elif defined(B5965_SCRCMD_BULK_080995C4)
 extern u16 ScriptReadHalfword();
 extern u8 FlagGet();
 u32 ScrCmd_checkflag(u8 *ctx) { ctx[2] = FlagGet((u16)ScriptReadHalfword(ctx)); return 0; }
-__asm__(".size ScrCmd_checkflag, 28");
 
 #elif defined(B5965_SCRCMD_BULK_0809AEF0)
 extern u16 ScriptReadHalfword();
 extern u16 VarGet();
 extern u8 HasTrainerBeenFought();
 u32 ScrCmd_checktrainerflag(u8 *ctx) { ctx[2] = HasTrainerBeenFought((u16)VarGet((u16)ScriptReadHalfword(ctx))); return 0; }
-__asm__(".size ScrCmd_checktrainerflag, 36");
 
 #elif defined(B5965_SCRCMD_BULK_080990A8)
 extern u16 ScriptReadHalfword();
 extern u16 *GetVarPointer();
 u32 ScrCmd_setvar(u8 *ctx) { u16 *ptr = GetVarPointer((u16)ScriptReadHalfword(ctx)); *ptr = ScriptReadHalfword(ctx); return 0; }
-__asm__(".size ScrCmd_setvar, 36");
 
 #elif defined(B5965_SCRCMD_BULK_0809908C)
 extern u32 ScriptReadWord();
@@ -275,7 +264,6 @@ extern u16 ScriptReadHalfword();
 extern u16 *GetVarPointer();
 extern u16 GetCoins();
 u32 ScrCmd_checkcoins(u8 *ctx) { u16 *ptr = GetVarPointer((u16)ScriptReadHalfword(ctx)); *ptr = GetCoins(); return 0; }
-__asm__(".size ScrCmd_checkcoins, 32");
 
 #elif defined(B5965_SCRCMD_BULK_08099E68)
 extern u8 WaitForSoundEffectFinish(void);
@@ -315,18 +303,15 @@ u32 ScrCmd_writebytetoaddr(u8 *ctx) { u8 value = **(u8 **)(ctx+8); ++*(u8 **)(ct
 extern void ClearRamScript();
 extern void StopScript();
 u32 ScrCmd_killscript(void *ctx) { ClearRamScript(); StopScript(ctx); return 1; }
-__asm__(".size ScrCmd_killscript, 24");
 
 #elif defined(B5967_SCRCMD_BULK_0809AE78)
 extern void HideCoinsWindow();
 u32 ScrCmd_hidecoinsbox(u8 *ctx) { *(u8 **)(ctx+8) += 2; HideCoinsWindow(); return 0; }
-__asm__(".size ScrCmd_hidecoinsbox, 20");
 
 #elif defined(B5967_SCRCMD_BULK_0809AE8C)
 extern u16 GetCoins();
 extern void PrintCoinsString();
 u32 ScrCmd_updatecoinsbox(u8 *ctx) { *(u8 **)(ctx+8) += 2; PrintCoinsString((u16)GetCoins()); return 0; }
-__asm__(".size ScrCmd_updatecoinsbox, 28");
 
 #elif defined(B5967_SCRCMD_BULK_08099E20)
 extern u16 gSpecialVar_Result;
@@ -348,7 +333,6 @@ u32 ScrCmd_checkplayergender(void) { gSpecialVar_Result = *(u8 *)(gSaveBlock2Ptr
 extern u16 ScriptReadHalfword();
 extern u16 *GetVarPointer();
 u32 ScrCmd_addvar(u8 *ctx) { u16 *ptr = GetVarPointer((u16)ScriptReadHalfword(ctx)); *ptr += ScriptReadHalfword(ctx); return 0; }
-__asm__(".size ScrCmd_addvar, 40");
 
 #elif defined(B5968_SCRCMD_BULK_080990CC)
 extern u16 ScriptReadHalfword();
@@ -360,33 +344,28 @@ extern u16 ScriptReadHalfword();
 extern u16 *GetVarPointer();
 extern u16 VarGet();
 u32 ScrCmd_setorcopyvar(void *ctx) { u16 *dst = GetVarPointer((u16)ScriptReadHalfword(ctx)); *dst = VarGet((u16)ScriptReadHalfword(ctx)); return 0; }
-__asm__(".size ScrCmd_setorcopyvar, 44");
 
 #elif defined(B5968_SCRCMD_BULK_080992C4)
 extern u16 ScriptReadHalfword();
 extern u16 *GetVarPointer();
 extern u16 VarGet();
 u32 ScrCmd_subvar(void *ctx) { u16 *dst = GetVarPointer((u16)ScriptReadHalfword(ctx)); *dst -= VarGet((u16)ScriptReadHalfword(ctx)); return 0; }
-__asm__(".size ScrCmd_subvar, 48");
 
 #elif defined(B5968_SCRCMD_BULK_0809A55C)
 extern u32 ScriptReadWord();
 extern void ShowFieldMessage();
 u32 ScrCmd_message(u8 *ctx) { u32 addr = ScriptReadWord(ctx); if (addr == 0) addr = *(u32 *)(ctx+0x64); ShowFieldMessage(addr); return 0; }
-__asm__(".size ScrCmd_message, 28");
 
 #elif defined(B5968_SCRCMD_BULK_0809A578)
 extern u32 ScriptReadWord();
 extern void ShowPokenavFieldMessage();
 u32 ScrCmd_pokenavcall(u8 *ctx) { u32 addr = ScriptReadWord(ctx); if (addr == 0) addr = *(u32 *)(ctx+0x64); ShowPokenavFieldMessage(addr); return 0; }
-__asm__(".size ScrCmd_pokenavcall, 28");
 
 #elif defined(B5968_SCRCMD_BULK_08099EB4)
 extern u16 ScriptReadHalfword();
 extern void Overworld_SetSavedMusic();
 extern void PlayNewMapMusic();
 u32 ScrCmd_playbgm(u8 *ctx) { u16 song = ScriptReadHalfword(ctx); u8 mode = **(u8 **)(ctx+8); ++*(u8 **)(ctx+8); if (mode == 1) Overworld_SetSavedMusic(song); PlayNewMapMusic(song); return 0; }
-__asm__(".size ScrCmd_playbgm, 48");
 
 #elif defined(B5968_SCRCMD_BULK_0809A0C8)
 extern u8 *gSaveBlock1Ptr;
@@ -448,13 +427,11 @@ extern u16 ScriptReadHalfword();
 extern u16 VarGet();
 extern void Overworld_SetEventObjTemplateCoords();
 u32 ScrCmd_setobjectxyperm(void *ctx) { u16 id=(u16)VarGet((u16)ScriptReadHalfword(ctx)); u16 x=(u16)VarGet((u16)ScriptReadHalfword(ctx)); u16 y=(u16)VarGet((u16)ScriptReadHalfword(ctx)); Overworld_SetEventObjTemplateCoords((u8)id,(s16)x,(s16)y); return 0; }
-__asm__(".size ScrCmd_setobjectxyperm, 88");
 
 #elif defined(B5971_SCRCMD_BULK_0809AF4C)
 extern u16 ScriptReadHalfword();
 extern void CreateScriptedWildMon();
 u32 ScrCmd_setwildbattle(u8 *ctx) { u16 species = (u16)ScriptReadHalfword(ctx); u8 *pc=*(u8 **)(ctx+8); u8 level=*pc; *(u8 **)(ctx+8)=pc+1; CreateScriptedWildMon(species, level, (u16)ScriptReadHalfword(ctx)); return 0; }
-__asm__(".size ScrCmd_setwildbattle, 52");
 
 #elif defined(B5971_SCRCMD_BULK_0809B17C)
 extern u16 ScriptReadHalfword();
@@ -526,7 +503,6 @@ extern u16 GetDoorSoundEffect();
 extern void PlaySE();
 extern void FieldAnimateDoorOpen();
 u32 ScrCmd_opendoor(void *ctx) { u16 x=(u16)VarGet((u16)ScriptReadHalfword(ctx)); u16 y=(u16)VarGet((u16)ScriptReadHalfword(ctx)); x=(u16)(x+7); y=(u16)(y+7); PlaySE((u16)GetDoorSoundEffect(x,y)); FieldAnimateDoorOpen(x,y); return 0; }
-__asm__(".size ScrCmd_opendoor, 88");
 
 #elif defined(B5972_SCRCMD_BULK_0809B2A0)
 extern u16 ScriptReadHalfword();
@@ -611,21 +587,18 @@ u32 ScrCmd_checkpcitem(void *ctx) { u16 item=(u16)VarGet((u16)ScriptReadHalfword
 extern u16 ScriptReadHalfword();
 extern void ScriptSetMonMoveSlot();
 u32 ScrCmd_setmonmove(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 mon,slot; mon=*pc; *(u8 **)(ctx+8)=pc+1; pc=*(u8 **)(ctx+8); slot=*pc; *(u8 **)(ctx+8)=pc+1; ScriptSetMonMoveSlot(mon,(u16)ScriptReadHalfword(ctx),slot); return 0; }
-__asm__(".size ScrCmd_setmonmove, 44");
 
 #elif defined(B5973_SCRCMD_BULK_0809A7D0)
 extern void SetContestWinnerForPainting();
 extern void ShowContestWinner();
 extern void ScriptContext1_Stop();
 u32 ScrCmd_showcontestwinner(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 choice=*pc; *(u8 **)(ctx+8)=pc+1; if (choice!=0) SetContestWinnerForPainting(choice); ShowContestWinner(); ScriptContext1_Stop(); return 1; }
-__asm__(".size ScrCmd_showcontestwinner, 36");
 
 #elif defined(B5973_SCRCMD_BULK_0809B1C8)
 extern u16 ScriptReadHalfword();
 extern u16 VarGet();
 extern void MapGridSetMetatileIdAt();
 u32 ScrCmd_setmetatile(void *ctx) { u16 x=(u16)VarGet((u16)ScriptReadHalfword(ctx)); u16 y=(u16)VarGet((u16)ScriptReadHalfword(ctx)); u16 metatile=(u16)VarGet((u16)ScriptReadHalfword(ctx)); u16 impassable=(u16)VarGet((u16)ScriptReadHalfword(ctx)); x=(u16)(x+7); y=(u16)(y+7); if (impassable==0) MapGridSetMetatileIdAt(x,y,metatile); else MapGridSetMetatileIdAt(x,y,metatile|0xC00); return 0; }
-__asm__(".size ScrCmd_setmetatile, 128");
 
 #elif defined(B5974_SCRCMD_BULK_0809A364)
 extern u16 ScriptReadHalfword(); extern u16 VarGet(); extern u8 *gSaveBlock1Ptr; extern void EventObjectTurnByLocalIdAndMap();
@@ -702,17 +675,14 @@ u32 ScrCmd_applymovement(void *ctx) { u16 id=(u16)VarGet((u16)ScriptReadHalfword
 #elif defined(B5976_SCRCMD_BULK_0809A780)
 extern u16 ScriptReadHalfword(); extern u16 VarGet(); extern void ScriptMenu_ShowPokemonPic();
 u32 ScrCmd_showmonpic(u8 *ctx) { u16 species; u8 x,y; u8 *pc; species=(u16)VarGet((u16)ScriptReadHalfword(ctx)); pc=*(u8 **)(ctx+8); x=*pc++; *(u8 **)(ctx+8)=pc; y=*pc++; *(u8 **)(ctx+8)=pc; ScriptMenu_ShowPokemonPic(species,x,y); return 0; }
-__asm__(".size ScrCmd_showmonpic, 48");
 
 #elif defined(B5977_SCRCMD_BULK_0809A0F0)
 extern u16 ScriptReadHalfword(); extern u16 VarGet(); extern void RemoveEventObjectByLocalIdAndMap();
 u32 ScrCmd_removeobject_at(u8 *ctx) { u16 id; u8 group,num; u8 *pc; id=(u16)VarGet((u16)ScriptReadHalfword(ctx)); pc=*(u8 **)(ctx+8); group=*pc++; *(u8 **)(ctx+8)=pc; num=*pc++; *(u8 **)(ctx+8)=pc; RemoveEventObjectByLocalIdAndMap((u8)id,num,group); return 0; }
-__asm__(".size ScrCmd_removeobject_at, 48");
 
 #elif defined(B5977_SCRCMD_BULK_0809A148)
 extern u16 ScriptReadHalfword(); extern u16 VarGet(); extern void TrySpawnEventObject();
 u32 ScrCmd_addobject_at(u8 *ctx) { u16 id; u8 group,num; u8 *pc; id=(u16)VarGet((u16)ScriptReadHalfword(ctx)); pc=*(u8 **)(ctx+8); group=*pc++; *(u8 **)(ctx+8)=pc; num=*pc++; *(u8 **)(ctx+8)=pc; TrySpawnEventObject((u8)id,num,group); return 0; }
-__asm__(".size ScrCmd_addobject_at, 48");
 
 #elif defined(B5977_SCRCMD_BULK_0809A260)
 extern u16 ScriptReadHalfword(); extern u16 VarGet(); extern void npc_by_local_id_and_map_set_field_1_bit_x20();
