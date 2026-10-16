@@ -1,5 +1,5 @@
 /* Batch5760: matching C functions from original ASM owner scrcmd. */
-#if defined(B5764_SCRCMD_SETMOVINGNPCID) || defined(B5961_SCRCMD_BULK_08098C54) || defined(B5961_SCRCMD_BULK_08098C58) || defined(B5961_SCRCMD_BULK_08098C5C) || defined(B5961_SCRCMD_BULK_08098CE4) || defined(B5961_SCRCMD_BULK_08098D08) || defined(B5961_SCRCMD_BULK_08099798) || defined(B5961_SCRCMD_BULK_080997F8) || defined(B5961_SCRCMD_BULK_08099804) || defined(B5961_SCRCMD_BULK_08099EF8) || defined(B5961_SCRCMD_BULK_0809A614) || defined(B5961_SCRCMD_BULK_0809A714) || defined(B5961_SCRCMD_BULK_0809A8E4) || defined(B5961_SCRCMD_BULK_0809AE14) || defined(B5961_SCRCMD_BULK_0809AEBC) || defined(B5961_SCRCMD_BULK_0809B3D4) || defined(B5961_SCRCMD_BULK_0809B48C) || defined(B5961_SCRCMD_BULK_0809B4B4) || defined(B5962_SCRCMD_BULK_08098C68) || defined(B5962_SCRCMD_BULK_08098CD4) || defined(B5962_SCRCMD_BULK_08098CF0) || defined(B5962_SCRCMD_BULK_08098D14) || defined(B5962_SCRCMD_BULK_0809A768) || defined(B5962_SCRCMD_BULK_0809A774) || defined(B5962_SCRCMD_BULK_0809AF80) || defined(B5962_SCRCMD_BULK_0809B05C) || defined(B5962_SCRCMD_BULK_0809B06C) || defined(B5962_SCRCMD_BULK_0809B07C) || defined(B5963_SCRCMD_BULK_08098FB4) || defined(B5963_SCRCMD_BULK_0809959C) || defined(B5963_SCRCMD_BULK_080995B0) || defined(B5963_SCRCMD_BULK_080995E0) || defined(B5963_SCRCMD_BULK_080995F8) || defined(B5963_SCRCMD_BULK_08099614) || defined(B5963_SCRCMD_BULK_080997DC) || defined(B5963_SCRCMD_BULK_08099810) || defined(B5963_SCRCMD_BULK_08099828) || defined(B5963_SCRCMD_BULK_08099E3C) || defined(B5963_SCRCMD_BULK_08099E7C) || defined(B5963_SCRCMD_BULK_08099EE4) || defined(B5963_SCRCMD_BULK_08099F04) || defined(B5963_SCRCMD_BULK_0809AF14) || defined(B5963_SCRCMD_BULK_0809AF30) || defined(B5963_SCRCMD_BULK_0809AF90) || defined(B5963_SCRCMD_BULK_0809AFA4) || defined(B5963_SCRCMD_BULK_0809AFB8) || defined(B5963_SCRCMD_BULK_0809B148) || defined(B5963_SCRCMD_BULK_0809B498) || defined(B5965_SCRCMD_BULK_0809AEA8) || defined(B5965_SCRCMD_BULK_0809AEC8) || defined(B5965_SCRCMD_BULK_0809AEDC) || defined(B5965_SCRCMD_BULK_080995C4) || defined(B5965_SCRCMD_BULK_0809AEF0) || defined(B5965_SCRCMD_BULK_080990A8) || defined(B5965_SCRCMD_BULK_0809908C) || defined(B5965_SCRCMD_BULK_0809B3D8) || defined(B5965_SCRCMD_BULK_08099E68) || defined(B5965_SCRCMD_BULK_08099EA0) || defined(B5965_SCRCMD_BULK_0809A600) || defined(B5965_SCRCMD_BULK_0809A648) || defined(B5965_SCRCMD_BULK_0809B1B4) || defined(B5965_SCRCMD_BULK_0809B2FC)
+#if defined(B5764_SCRCMD_SETMOVINGNPCID) || defined(B5961_SCRCMD_BULK_08098C54) || defined(B5961_SCRCMD_BULK_08098C58) || defined(B5961_SCRCMD_BULK_08098C5C) || defined(B5961_SCRCMD_BULK_08098CE4) || defined(B5961_SCRCMD_BULK_08098D08) || defined(B5961_SCRCMD_BULK_08099798) || defined(B5961_SCRCMD_BULK_080997F8) || defined(B5961_SCRCMD_BULK_08099804) || defined(B5961_SCRCMD_BULK_08099EF8) || defined(B5961_SCRCMD_BULK_0809A614) || defined(B5961_SCRCMD_BULK_0809A714) || defined(B5961_SCRCMD_BULK_0809A8E4) || defined(B5961_SCRCMD_BULK_0809AE14) || defined(B5961_SCRCMD_BULK_0809AEBC) || defined(B5961_SCRCMD_BULK_0809B3D4) || defined(B5961_SCRCMD_BULK_0809B48C) || defined(B5961_SCRCMD_BULK_0809B4B4) || defined(B5962_SCRCMD_BULK_08098C68) || defined(B5962_SCRCMD_BULK_08098CD4) || defined(B5962_SCRCMD_BULK_08098CF0) || defined(B5962_SCRCMD_BULK_08098D14) || defined(B5962_SCRCMD_BULK_0809A768) || defined(B5962_SCRCMD_BULK_0809A774) || defined(B5962_SCRCMD_BULK_0809AF80) || defined(B5962_SCRCMD_BULK_0809B05C) || defined(B5962_SCRCMD_BULK_0809B06C) || defined(B5962_SCRCMD_BULK_0809B07C) || defined(B5963_SCRCMD_BULK_08098FB4) || defined(B5963_SCRCMD_BULK_0809959C) || defined(B5963_SCRCMD_BULK_080995B0) || defined(B5963_SCRCMD_BULK_080995E0) || defined(B5963_SCRCMD_BULK_080995F8) || defined(B5963_SCRCMD_BULK_08099614) || defined(B5963_SCRCMD_BULK_080997DC) || defined(B5963_SCRCMD_BULK_08099810) || defined(B5963_SCRCMD_BULK_08099828) || defined(B5963_SCRCMD_BULK_08099E3C) || defined(B5963_SCRCMD_BULK_08099E7C) || defined(B5963_SCRCMD_BULK_08099EE4) || defined(B5963_SCRCMD_BULK_08099F04) || defined(B5963_SCRCMD_BULK_0809AF14) || defined(B5963_SCRCMD_BULK_0809AF30) || defined(B5963_SCRCMD_BULK_0809AF90) || defined(B5963_SCRCMD_BULK_0809AFA4) || defined(B5963_SCRCMD_BULK_0809AFB8) || defined(B5963_SCRCMD_BULK_0809B148) || defined(B5963_SCRCMD_BULK_0809B498) || defined(B5965_SCRCMD_BULK_0809AEA8) || defined(B5965_SCRCMD_BULK_0809AEC8) || defined(B5965_SCRCMD_BULK_0809AEDC) || defined(B5965_SCRCMD_BULK_080995C4) || defined(B5965_SCRCMD_BULK_0809AEF0) || defined(B5965_SCRCMD_BULK_080990A8) || defined(B5965_SCRCMD_BULK_0809908C) || defined(B5965_SCRCMD_BULK_0809B3D8) || defined(B5965_SCRCMD_BULK_08099E68) || defined(B5965_SCRCMD_BULK_08099EA0) || defined(B5965_SCRCMD_BULK_0809A600) || defined(B5965_SCRCMD_BULK_0809A648) || defined(B5965_SCRCMD_BULK_0809B1B4) || defined(B5965_SCRCMD_BULK_0809B2FC) || defined(B5967_SCRCMD_BULK_08099014) || defined(B5967_SCRCMD_BULK_08098F9C) || defined(B5967_SCRCMD_BULK_0809AE78) || defined(B5967_SCRCMD_BULK_0809AE8C) || defined(B5967_SCRCMD_BULK_08099E20) || defined(B5967_SCRCMD_BULK_0809B0CC) || defined(B5967_SCRCMD_BULK_0809B164) || defined(B5967_SCRCMD_BULK_0809929C)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
 #if defined(B5764_SCRCMD_SETMOVINGNPCID)
 extern u8 sMovingNpcId[];
@@ -415,6 +415,61 @@ extern u8 IsDoorAnimationStopped(void);
 extern void SetupNativeScript();
 u32 ScrCmd_waitmoncry(void *ctx) { SetupNativeScript(ctx, IsDoorAnimationStopped); return 1; }
 __asm__(".size ScrCmd_waitmoncry, 20");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5967_SCRCMD_BULK_08099014)
+extern u32 ScriptReadWord();
+u32 ScrCmd_writebytetoaddr(u8 *ctx) { u8 value = **(u8 **)(ctx+8); ++*(u8 **)(ctx+8); *(u8 *)ScriptReadWord(ctx) = value; return 0; }
+__asm__(".size ScrCmd_writebytetoaddr, 24");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5967_SCRCMD_BULK_08098F9C)
+extern void ClearRamScript();
+extern void StopScript();
+u32 ScrCmd_killscript(void *ctx) { ClearRamScript(); StopScript(ctx); return 1; }
+__asm__(".size ScrCmd_killscript, 24");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5967_SCRCMD_BULK_0809AE78)
+extern void HideCoinsWindow();
+u32 ScrCmd_hidecoinsbox(u8 *ctx) { *(u8 **)(ctx+8) += 2; HideCoinsWindow(); return 0; }
+__asm__(".size ScrCmd_hidecoinsbox, 20");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5967_SCRCMD_BULK_0809AE8C)
+extern u16 GetCoins();
+extern void PrintCoinsString();
+u32 ScrCmd_updatecoinsbox(u8 *ctx) { *(u8 **)(ctx+8) += 2; PrintCoinsString((u16)GetCoins()); return 0; }
+__asm__(".size ScrCmd_updatecoinsbox, 28");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5967_SCRCMD_BULK_08099E20)
+extern u16 gSpecialVar_Result;
+extern u8 CalculatePlayerPartyCount();
+u32 ScrCmd_getpartysize(void) { gSpecialVar_Result = (u8)CalculatePlayerPartyCount(); return 0; }
+__asm__(".size ScrCmd_getpartysize, 28");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5967_SCRCMD_BULK_0809B0CC)
+extern s32 gFieldEffectArguments[];
+extern u16 ScriptReadHalfword();
+extern u16 VarGet();
+u32 ScrCmd_setfieldeffectarg(u8 *ctx) { u8 i = **(u8 **)(ctx+8); ++*(u8 **)(ctx+8); gFieldEffectArguments[i] = (s16)VarGet((u16)ScriptReadHalfword(ctx)); return 0; }
+__asm__(".size ScrCmd_setfieldeffectarg, 48");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5967_SCRCMD_BULK_0809B164)
+extern u16 gSpecialVar_Result;
+extern u8 *gSaveBlock2Ptr;
+u32 ScrCmd_checkplayergender(void) { gSpecialVar_Result = *(u8 *)(gSaveBlock2Ptr + 8); return 0; }
+__asm__(".size ScrCmd_checkplayergender, 24");
+__asm__(".text\n\t.align 2, 0");
+
+#elif defined(B5967_SCRCMD_BULK_0809929C)
+extern u16 ScriptReadHalfword();
+extern u16 *GetVarPointer();
+u32 ScrCmd_addvar(u8 *ctx) { u16 *ptr = GetVarPointer((u16)ScriptReadHalfword(ctx)); *ptr += ScriptReadHalfword(ctx); return 0; }
+__asm__(".size ScrCmd_addvar, 40");
 __asm__(".text\n\t.align 2, 0");
 
 #endif

@@ -406,20 +406,7 @@ ScrCmd_returnram:
 _08098F98: .4byte gRamScriptRetAddr
 	thumb_func_end ScrCmd_returnram
 
-	thumb_func_start ScrCmd_killscript
-ScrCmd_killscript:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ClearRamScript
-	adds r0, r4, #0
-	bl StopScript
-	movs r0, #1
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_killscript
-
+	.section .text.scrcmd_after_bulk_08098f9c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08098fb4, "ax", %progbits
 
 	thumb_func_start ScrCmd_loadword
@@ -464,21 +451,7 @@ ScrCmd_loadbytefromaddr:
 	bx r1
 	thumb_func_end ScrCmd_loadbytefromaddr
 
-	thumb_func_start ScrCmd_writebytetoaddr
-ScrCmd_writebytetoaddr:
-	push {r4, lr}
-	ldr r1, [r0, #8]
-	ldrb r4, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	bl ScriptReadWord
-	strb r4, [r0]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_writebytetoaddr
-
+	.section .text.scrcmd_after_bulk_08099014, "ax", %progbits
 	thumb_func_start ScrCmd_loadbyte
 ScrCmd_loadbyte:
 	ldr r1, [r0, #8]
@@ -791,27 +764,7 @@ ScrCmd_compare_var_to_var:
 	bx r1
 	thumb_func_end ScrCmd_compare_var_to_var
 
-	thumb_func_start ScrCmd_addvar
-ScrCmd_addvar:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GetVarPointer
-	adds r4, r0, #0
-	adds r0, r5, #0
-	bl ScriptReadHalfword
-	ldrh r1, [r4]
-	adds r0, r0, r1
-	strh r0, [r4]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_addvar
-
+	.section .text.scrcmd_after_bulk_0809929c, "ax", %progbits
 	thumb_func_start ScrCmd_subvar
 ScrCmd_subvar:
 	push {r4, r5, lr}
@@ -2138,22 +2091,7 @@ ScrCmd_getplayerxy:
 _08099E1C: .4byte gSaveBlock1Ptr
 	thumb_func_end ScrCmd_getplayerxy
 
-	thumb_func_start ScrCmd_getpartysize
-ScrCmd_getpartysize:
-	push {r4, lr}
-	ldr r4, _08099E38
-	bl CalculatePlayerPartyCount
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099E38: .4byte gSpecialVar_Result
-	thumb_func_end ScrCmd_getpartysize
-
+	.section .text.scrcmd_after_bulk_08099e20, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099e3c, "ax", %progbits
 
 	thumb_func_start WaitForSoundEffectFinish
@@ -4197,35 +4135,8 @@ ScrCmd_showcoinsbox:
 	bx r1
 	thumb_func_end ScrCmd_showcoinsbox
 
-	thumb_func_start ScrCmd_hidecoinsbox
-ScrCmd_hidecoinsbox:
-	push {lr}
-	ldr r1, [r0, #8]
-	adds r1, #2
-	str r1, [r0, #8]
-	bl HideCoinsWindow
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_hidecoinsbox
-
-	thumb_func_start ScrCmd_updatecoinsbox
-ScrCmd_updatecoinsbox:
-	push {lr}
-	ldr r1, [r0, #8]
-	adds r1, #2
-	str r1, [r0, #8]
-	bl GetCoins
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl PrintCoinsString
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_updatecoinsbox
-
+	.section .text.scrcmd_after_bulk_0809ae78, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809ae8c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809aea8, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809aebc, "ax", %progbits
 
@@ -4387,31 +4298,7 @@ ScrCmd_dofieldeffect:
 _0809B0C8: .4byte sFieldEffectScriptId
 	thumb_func_end ScrCmd_dofieldeffect
 
-	thumb_func_start ScrCmd_setfieldeffectarg
-ScrCmd_setfieldeffectarg:
-	push {r4, lr}
-	ldr r1, [r0, #8]
-	ldrb r4, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	ldr r1, _0809B0F8
-	lsls r4, r4, #2
-	adds r4, r4, r1
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	str r0, [r4]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B0F8: .4byte gFieldEffectArguments
-	thumb_func_end ScrCmd_setfieldeffectarg
-
+	.section .text.scrcmd_after_bulk_0809b0cc, "ax", %progbits
 	thumb_func_start WaitForFieldEffectFinish
 WaitForFieldEffectFinish:
 	push {lr}
@@ -4457,20 +4344,7 @@ _0809B144: .4byte WaitForFieldEffectFinish
 
 	.section .text.scrcmd_after_bulk_0809b148, "ax", %progbits
 
-	thumb_func_start ScrCmd_checkplayergender
-ScrCmd_checkplayergender:
-	ldr r1, _0809B174
-	ldr r0, _0809B178
-	ldr r0, [r0]
-	ldrb r0, [r0, #8]
-	strh r0, [r1]
-	movs r0, #0
-	bx lr
-	.align 2, 0
-_0809B174: .4byte gSpecialVar_Result
-_0809B178: .4byte gSaveBlock2Ptr
-	thumb_func_end ScrCmd_checkplayergender
-
+	.section .text.scrcmd_after_bulk_0809b164, "ax", %progbits
 	thumb_func_start ScrCmd_playmoncry
 ScrCmd_playmoncry:
 	push {r4, r5, lr}
