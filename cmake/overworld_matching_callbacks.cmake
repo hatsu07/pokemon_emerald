@@ -117,6 +117,12 @@ add_agbcc_module(B5953_OVERWORLD_SET_CAMERA_TO_TRACK_GUEST overworld_setcamerato
     SOURCE overworld DEFINES B5953_OVERWORLD_SET_CAMERA_TO_TRACK_GUEST)
 add_agbcc_module(B5953_OVERWORLD_SET_CAMERA_TO_TRACK_GUEST_2 overworld_setcameratotrackguestplayer_2 NO_APPEND
     SOURCE overworld DEFINES B5953_OVERWORLD_SET_CAMERA_TO_TRACK_GUEST_2)
+add_agbcc_module(B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT overworld_cb2_returntofieldcontinuescript NO_APPEND
+    SOURCE overworld DEFINES B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT)
+add_agbcc_module(B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT_MUSIC overworld_cb2_returntofieldcontinuescriptplaymapmusic NO_APPEND
+    SOURCE overworld DEFINES B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT_MUSIC)
+add_agbcc_module(B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT_B50 overworld_cb2_returntofieldscript_b50 NO_APPEND
+    SOURCE overworld DEFINES B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT_B50)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -166,6 +172,12 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setmaincallback1)\n"
     "    \"${C_BUILD_DIR}/overworld_setunusedcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setunusedcallback)\n"
+    "    \"${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescript.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_cb2_returntofieldcontinuescript)\n"
+    "    \"${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescriptplaymapmusic.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_cb2_returntofieldcontinuescriptplaymapmusic)\n"
+    "    \"${C_BUILD_DIR}/overworld_cb2_returntofieldscript_b50.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_cb2_returntofieldscript_b50)\n"
     "    \"${C_BUILD_DIR}/overworld_setfieldvblankcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setfieldvblankcallback)\n"
     "    \"${C_BUILD_DIR}/overworld_vblankcb_field.o\"(.text)\n"
@@ -303,6 +315,9 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_clearallplayerkeys.o"
         "${C_BUILD_DIR}/overworld_setcameratotrackguestplayer.o"
         "${C_BUILD_DIR}/overworld_setcameratotrackguestplayer_2.o"
+        "${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescript.o"
+        "${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescriptplaymapmusic.o"
+        "${C_BUILD_DIR}/overworld_cb2_returntofieldscript_b50.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -363,4 +378,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_clearallplayerkeys.o"
         "${C_BUILD_DIR}/overworld_setcameratotrackguestplayer.o"
         "${C_BUILD_DIR}/overworld_setcameratotrackguestplayer_2.o"
+        "${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescript.o"
+        "${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescriptplaymapmusic.o"
+        "${C_BUILD_DIR}/overworld_cb2_returntofieldscript_b50.o"
     VERBATIM)

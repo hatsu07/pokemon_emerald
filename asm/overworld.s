@@ -3436,50 +3436,11 @@ _08085B10: .4byte gFieldCallback2
 _08085B14: .4byte FieldCB_ReturnToFieldOpenStartMenu
 	thumb_func_end CB2_ReturnToFieldWithOpenMenu
 
-	thumb_func_start CB2_ReturnToFieldContinueScript
-CB2_ReturnToFieldContinueScript:
-	push {lr}
-	bl FieldClearVBlankHBlankCallbacks
-	ldr r1, _08085B2C
-	ldr r0, _08085B30
-	str r0, [r1]
-	bl CB2_ReturnToField
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08085B2C: .4byte gFieldCallback
-_08085B30: .4byte FieldCB_ContinueScript
-	thumb_func_end CB2_ReturnToFieldContinueScript
+	.section .text.overworld_after_cb2_returntofieldcontinuescript, "ax", %progbits
 
-	thumb_func_start CB2_ReturnToFieldContinueScriptPlayMapMusic
-CB2_ReturnToFieldContinueScriptPlayMapMusic:
-	push {lr}
-	bl FieldClearVBlankHBlankCallbacks
-	ldr r1, _08085B48
-	ldr r0, _08085B4C
-	str r0, [r1]
-	bl CB2_ReturnToField
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08085B48: .4byte gFieldCallback
-_08085B4C: .4byte FieldCallback_ReturnToEventScript2
-	thumb_func_end CB2_ReturnToFieldContinueScriptPlayMapMusic
+	.section .text.overworld_after_cb2_returntofieldcontinuescriptplaymapmusic, "ax", %progbits
 
-	thumb_func_start CB2_ReturnToFieldFadeFromBlack
-CB2_ReturnToFieldFadeFromBlack:
-	push {lr}
-	bl FieldClearVBlankHBlankCallbacks
-	ldr r1, _08085B64
-	ldr r0, _08085B68
-	str r0, [r1]
-	bl CB2_ReturnToField
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08085B64: .4byte gFieldCallback
-_08085B68: .4byte FieldCB_WarpExitFadeFromBlack
-	thumb_func_end CB2_ReturnToFieldFadeFromBlack
+	.section .text.overworld_after_cb2_returntofieldscript_b50, "ax", %progbits
 
 	thumb_func_start FieldCB_FadeTryShowMapPopup
 FieldCB_FadeTryShowMapPopup:
