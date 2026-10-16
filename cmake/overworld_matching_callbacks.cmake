@@ -93,6 +93,8 @@ add_agbcc_module(B5942_OVERWORLD_ZEROLINKPLAYEREVENTOBJECT overworld_zerolinkpla
     SOURCE overworld DEFINES B5942_OVERWORLD_ZEROLINKPLAYEREVENTOBJECT)
 add_agbcc_module(B5943_OVERWORLD_MOVEMENTSTATUSHANDLER_ENTERFREEMODE overworld_movementstatushandler_enterfreemode NO_APPEND
     SOURCE overworld DEFINES B5943_OVERWORLD_MOVEMENTSTATUSHANDLER_ENTERFREEMODE)
+add_agbcc_module(B5945_OVERWORLD_BGMUSICSTOPPED overworld_bgmusicstopped NO_APPEND
+    SOURCE overworld DEFINES B5945_OVERWORLD_BGMUSICSTOPPED)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -116,6 +118,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getobjecteventloadflag)\n"
     "    \"${C_BUILD_DIR}/overworld_resetmapmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworld_resetmapmusic)\n"
+    "    \"${C_BUILD_DIR}/overworld_bgmusicstopped.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bgmusicstopped)\n"
     "    \"${C_BUILD_DIR}/overworld_fadeoutmapmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworld_fadeoutmapmusic)\n"
     "    \"${C_BUILD_DIR}/overworld_getmaptypebygroupandid.o\"(.text)\n"
@@ -243,6 +247,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_facinghandler_donothing.o"
         "${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o"
         "${C_BUILD_DIR}/overworld_movementstatushandler_enterfreemode.o"
+        "${C_BUILD_DIR}/overworld_bgmusicstopped.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -291,4 +296,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_facinghandler_donothing.o"
         "${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o"
         "${C_BUILD_DIR}/overworld_movementstatushandler_enterfreemode.o"
+        "${C_BUILD_DIR}/overworld_bgmusicstopped.o"
     VERBATIM)

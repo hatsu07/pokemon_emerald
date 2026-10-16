@@ -2517,16 +2517,7 @@ _08085300: .4byte sWarpDestination
 _08085304: .4byte 0x0035001D
 	thumb_func_end TryFadeOutOldMapMusic
 
-	thumb_func_start BGMusicStopped
-BGMusicStopped:
-	push {lr}
-	bl IsNotWaitingForBGMStop
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end BGMusicStopped
+	.section .text.overworld_after_bgmusicstopped, "ax", %progbits
 
 	.section .text.overworld_after_overworld_fadeoutmapmusic, "ax", %progbits
 
