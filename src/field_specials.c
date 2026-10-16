@@ -2419,8 +2419,8 @@ extern u8 sScrollableMultichoice_ItemSpriteId;
 extern const u8 *const sScrollableMultichoiceOptions[][16];
 extern const struct ScrollArrowsTemplate sScrollableMultichoice_ScrollArrowsTemplate;
 
-extern struct ListMenuTemplate FieldSpecialsScrollableListMenuTemplate
-    __asm__("sSaveAndFrontendWork1");
+extern struct ListMenuTemplate sSaveAndFrontendWork1
+    ;
 
 #define FS_T_MAX_ITEMS_ON_SCREEN data[0]
 #define FS_T_NUM_ITEMS data[1]
@@ -2627,13 +2627,13 @@ void Task_ShowScrollableMultichoice(u8 taskId)
         sScrollableMultichoice_ListMenuItem[i].id = i;
     }
 
-    FieldSpecialsScrollableListMenuTemplate.totalItems = task->FS_T_NUM_ITEMS;
-    FieldSpecialsScrollableListMenuTemplate.maxShowed = task->FS_T_MAX_ITEMS_ON_SCREEN;
-    FieldSpecialsScrollableListMenuTemplate.windowId = task->FS_T_WINDOW_ID;
+    sSaveAndFrontendWork1.totalItems = task->FS_T_NUM_ITEMS;
+    sSaveAndFrontendWork1.maxShowed = task->FS_T_MAX_ITEMS_ON_SCREEN;
+    sSaveAndFrontendWork1.windowId = task->FS_T_WINDOW_ID;
 
     ScrollableMultichoice_UpdateScrollArrows(taskId);
     task->FS_T_LIST_TASK_ID = ListMenuInit(
-        &FieldSpecialsScrollableListMenuTemplate,
+        &sSaveAndFrontendWork1,
         task->FS_T_SCROLL_OFFSET,
         task->FS_T_SELECTED_ROW);
     ScheduleBgCopyTilemapToVram(0);
@@ -2644,26 +2644,26 @@ void Task_ShowScrollableMultichoice(u8 taskId)
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_INIT_SCROLLABLE_MULTICHOICE)
 void InitScrollableMultichoice(void)
 {
-    FieldSpecialsScrollableListMenuTemplate.items =
+    sSaveAndFrontendWork1.items =
         sScrollableMultichoice_ListMenuItem;
-    FieldSpecialsScrollableListMenuTemplate.moveCursorFunc =
+    sSaveAndFrontendWork1.moveCursorFunc =
         ScrollableMultichoice_MoveCursor;
-    FieldSpecialsScrollableListMenuTemplate.itemPrintFunc = NULL;
-    FieldSpecialsScrollableListMenuTemplate.totalItems = 1;
-    FieldSpecialsScrollableListMenuTemplate.maxShowed = 1;
-    FieldSpecialsScrollableListMenuTemplate.windowId = 0;
-    FieldSpecialsScrollableListMenuTemplate.header_X = 0;
-    FieldSpecialsScrollableListMenuTemplate.item_X = 8;
-    FieldSpecialsScrollableListMenuTemplate.cursor_X = 0;
-    FieldSpecialsScrollableListMenuTemplate.upText_Y = 0;
-    FieldSpecialsScrollableListMenuTemplate.cursorPal = 2;
-    FieldSpecialsScrollableListMenuTemplate.fillValue = 1;
-    FieldSpecialsScrollableListMenuTemplate.cursorShadowPal = 3;
-    FieldSpecialsScrollableListMenuTemplate.lettersSpacing = 0;
-    FieldSpecialsScrollableListMenuTemplate.itemVerticalPadding = 0;
-    FieldSpecialsScrollableListMenuTemplate.scrollMultiple = 0;
-    FieldSpecialsScrollableListMenuTemplate.fontId = 1;
-    FieldSpecialsScrollableListMenuTemplate.cursorKind = 0;
+    sSaveAndFrontendWork1.itemPrintFunc = NULL;
+    sSaveAndFrontendWork1.totalItems = 1;
+    sSaveAndFrontendWork1.maxShowed = 1;
+    sSaveAndFrontendWork1.windowId = 0;
+    sSaveAndFrontendWork1.header_X = 0;
+    sSaveAndFrontendWork1.item_X = 8;
+    sSaveAndFrontendWork1.cursor_X = 0;
+    sSaveAndFrontendWork1.upText_Y = 0;
+    sSaveAndFrontendWork1.cursorPal = 2;
+    sSaveAndFrontendWork1.fillValue = 1;
+    sSaveAndFrontendWork1.cursorShadowPal = 3;
+    sSaveAndFrontendWork1.lettersSpacing = 0;
+    sSaveAndFrontendWork1.itemVerticalPadding = 0;
+    sSaveAndFrontendWork1.scrollMultiple = 0;
+    sSaveAndFrontendWork1.fontId = 1;
+    sSaveAndFrontendWork1.cursorKind = 0;
 }
 #endif
 
@@ -3040,28 +3040,28 @@ extern void FillWindowPixelRect(
     u8 windowId, u8 fillValue, u16 x, u16 y, u16 width, u16 height);
 extern const u8 gText_SelectorArrow[];
 
-extern u8 FieldSpecialsExchangeItemIconWindowId
-    __asm__("sFrontierExchangeCorner_ItemIconWindowId");
-extern const struct WindowTemplate FieldSpecialsExchangeItemIconWindowTemplate
-    __asm__("sFrontierExchangeCorner_ItemIconWindowTemplate");
+extern u8 sFrontierExchangeCorner_ItemIconWindowId
+    ;
+extern const struct WindowTemplate sFrontierExchangeCorner_ItemIconWindowTemplate
+    ;
 
-extern const u8 *const FieldSpecialsExchangeDecorationTextTable[]
-    __asm__("gBattleFrontierExchangeServiceDecorationTextTable");
-extern const u8 *const FieldSpecialsExchangeLargeDollTextTable[]
-    __asm__("gBattleFrontierExchangeServiceLargeDollTextTable");
-extern const u8 *const FieldSpecialsExchangeVitaminTextTable[]
-    __asm__("gBattleFrontierExchangeServiceVitaminTextTable");
-extern const u8 *const FieldSpecialsExchangeHeldItemTextTable[]
-    __asm__("gBattleFrontierExchangeServiceHeldItemTextTable");
+extern const u8 *const gBattleFrontierExchangeServiceDecorationTextTable[]
+    ;
+extern const u8 *const gBattleFrontierExchangeServiceLargeDollTextTable[]
+    ;
+extern const u8 *const gBattleFrontierExchangeServiceVitaminTextTable[]
+    ;
+extern const u8 *const gBattleFrontierExchangeServiceHeldItemTextTable[]
+    ;
 
-extern const u16 FieldSpecialsExchangeDecor1[]
-    __asm__("sFrontierExchangeCorner_Decor1");
-extern const u16 FieldSpecialsExchangeDecor2[]
-    __asm__("sFrontierExchangeCorner_Decor2");
-extern const u16 FieldSpecialsExchangeVitamins[]
-    __asm__("sFrontierExchangeCorner_Vitamins");
-extern const u16 FieldSpecialsExchangeHoldItems[]
-    __asm__("sFrontierExchangeCorner_HoldItems");
+extern const u16 sFrontierExchangeCorner_Decor1[]
+    ;
+extern const u16 sFrontierExchangeCorner_Decor2[]
+    ;
+extern const u16 sFrontierExchangeCorner_Vitamins[]
+    ;
+extern const u16 sFrontierExchangeCorner_HoldItems[]
+    ;
 
 extern u8 FieldSpecialsScrollableItemSpriteId
     __asm__("sScrollableMultichoice_ItemSpriteId");
@@ -3070,23 +3070,23 @@ extern void *FieldSpecialsScrollableListMenuItem
 extern const u8 *const FieldSpecialsScrollableOptions[][16]
     __asm__("sScrollableMultichoiceOptions");
 
-extern const u16 FieldSpecialsTutorMoves1[]
-    __asm__("sBattleFrontier_TutorMoves1");
-extern const u16 FieldSpecialsTutorMoves2[]
-    __asm__("sBattleFrontier_TutorMoves2");
-extern const u16 FieldSpecialsAllTutorMoves[]
-    __asm__("gTutorMoves");
+extern const u16 sBattleFrontier_TutorMoves1[]
+    ;
+extern const u16 sBattleFrontier_TutorMoves2[]
+    ;
+extern const u16 gTutorMoves[]
+    ;
 extern const u8 FieldSpecialsMoveNames[][8]
     __asm__("gMoveNames");
 
 extern u8 FieldSpecialsTutorWindowId
     __asm__("sTutorMoveAndElevatorWindowId");
-extern const struct WindowTemplate FieldSpecialsTutorWindowTemplate
-    __asm__("sBattleFrontierTutor_WindowTemplate");
-extern const u8 *const FieldSpecialsTutorMoveDescriptions1[]
-    __asm__("sBattleFrontier_TutorMoveDescriptions1");
-extern const u8 *const FieldSpecialsTutorMoveDescriptions2[]
-    __asm__("sBattleFrontier_TutorMoveDescriptions2");
+extern const struct WindowTemplate sBattleFrontierTutor_WindowTemplate
+    ;
+extern const u8 *const sBattleFrontier_TutorMoveDescriptions1[]
+    ;
+extern const u8 *const sBattleFrontier_TutorMoveDescriptions2[]
+    ;
 
 extern void FieldSpecialsTaskWaitReturnToList(u8 taskId)
     __asm__("Task_ScrollableMultichoice_WaitReturnToList");
@@ -3101,14 +3101,14 @@ extern void FieldSpecialsAddTextPrinterParameterized5(
     void (*callback)(struct TextPrinterTemplate *, u16),
     u8 letterSpacing, u8 lineSpacing)
     __asm__("AddTextPrinterParameterized5");
-extern u8 FieldSpecialsAddDecorationIconObject(
+extern u8 AddDecorationIconObject(
     u8 decor, s16 x, s16 y, u8 priority, u16 tilesTag, u16 paletteTag)
-    __asm__("AddDecorationIconObject");
-extern u8 FieldSpecialsAddItemIconSprite(
+    ;
+extern u8 AddItemIconSprite(
     u16 tilesTag, u16 paletteTag, u16 itemId)
-    __asm__("AddItemIconSprite");
-extern void FieldSpecialsDestroySpriteAndFreeResources(struct Sprite *sprite)
-    __asm__("DestroySpriteAndFreeResources");
+    ;
+extern void DestroySpriteAndFreeResources(struct Sprite *sprite)
+    ;
 extern void FieldSpecialsListMenuGetScrollAndRow(
     u8 listTaskId, u16 *scrollOffset, u16 *selectedRow)
     __asm__("ListMenuGetScrollAndRow");
@@ -3146,18 +3146,18 @@ void ShowBattleFrontierTutorMoveDescription(u8 menu, u16 selection);
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_SHOW_FRONTIER_EXCHANGE_CORNER_ITEM_ICON_WINDOW)
 void ShowFrontierExchangeCornerItemIconWindow(void)
 {
-    FieldSpecialsExchangeItemIconWindowId =
-        AddWindow(&FieldSpecialsExchangeItemIconWindowTemplate);
-    SetStandardWindowBorderStyle(FieldSpecialsExchangeItemIconWindowId, FALSE);
-    CopyWindowToVram(FieldSpecialsExchangeItemIconWindowId, FS_COPYWIN_GFX);
+    sFrontierExchangeCorner_ItemIconWindowId =
+        AddWindow(&sFrontierExchangeCorner_ItemIconWindowTemplate);
+    SetStandardWindowBorderStyle(sFrontierExchangeCorner_ItemIconWindowId, FALSE);
+    CopyWindowToVram(sFrontierExchangeCorner_ItemIconWindowId, FS_COPYWIN_GFX);
 }
 #endif
 
 #if !defined(FIELD_SPECIALS_FUNCTION_MODE) || defined(FIELD_SPECIALS_CLOSE_FRONTIER_EXCHANGE_CORNER_ITEM_ICON_WINDOW)
 void CloseFrontierExchangeCornerItemIconWindow(void)
 {
-    ClearStdWindowAndFrameToTransparent(FieldSpecialsExchangeItemIconWindowId, TRUE);
-    RemoveWindow(FieldSpecialsExchangeItemIconWindowId);
+    ClearStdWindowAndFrameToTransparent(sFrontierExchangeCorner_ItemIconWindowId, TRUE);
+    RemoveWindow(sFrontierExchangeCorner_ItemIconWindowId);
 }
 #endif
 
@@ -3171,47 +3171,47 @@ void FillFrontierExchangeCornerWindowAndItemIcon(u16 menu, u16 selection)
         {
         case FS_EXCHANGE_MENU_DECOR_1:
             FieldSpecialsAddTextPrinterParameterized2(
-                0, FS_FONT_NORMAL, FieldSpecialsExchangeDecorationTextTable[selection],
+                0, FS_FONT_NORMAL, gBattleFrontierExchangeServiceDecorationTextTable[selection],
                 0, NULL, FS_TEXT_COLOR_DARK_GRAY, FS_TEXT_COLOR_WHITE, FS_TEXT_COLOR_LIGHT_GRAY);
-            if (FieldSpecialsExchangeDecor1[selection] == FS_ITEM_LIST_END)
-                ShowFrontierExchangeCornerItemIcon(FieldSpecialsExchangeDecor1[selection]);
+            if (sFrontierExchangeCorner_Decor1[selection] == FS_ITEM_LIST_END)
+                ShowFrontierExchangeCornerItemIcon(sFrontierExchangeCorner_Decor1[selection]);
             else
             {
                 FreeSpriteTilesByTag(FS_TAG_ITEM_ICON);
                 FreeSpritePaletteByTag(FS_TAG_ITEM_ICON);
                 FieldSpecialsScrollableItemSpriteId =
-                    FieldSpecialsAddDecorationIconObject(
-                        FieldSpecialsExchangeDecor1[selection], 33, 88, 0,
+                    AddDecorationIconObject(
+                        sFrontierExchangeCorner_Decor1[selection], 33, 88, 0,
                         FS_TAG_ITEM_ICON, FS_TAG_ITEM_ICON);
             }
             break;
         case FS_EXCHANGE_MENU_DECOR_2:
             FieldSpecialsAddTextPrinterParameterized2(
-                0, FS_FONT_NORMAL, FieldSpecialsExchangeLargeDollTextTable[selection],
+                0, FS_FONT_NORMAL, gBattleFrontierExchangeServiceLargeDollTextTable[selection],
                 0, NULL, FS_TEXT_COLOR_DARK_GRAY, FS_TEXT_COLOR_WHITE, FS_TEXT_COLOR_LIGHT_GRAY);
-            if (FieldSpecialsExchangeDecor2[selection] == FS_ITEM_LIST_END)
-                ShowFrontierExchangeCornerItemIcon(FieldSpecialsExchangeDecor2[selection]);
+            if (sFrontierExchangeCorner_Decor2[selection] == FS_ITEM_LIST_END)
+                ShowFrontierExchangeCornerItemIcon(sFrontierExchangeCorner_Decor2[selection]);
             else
             {
                 FreeSpriteTilesByTag(FS_TAG_ITEM_ICON);
                 FreeSpritePaletteByTag(FS_TAG_ITEM_ICON);
                 FieldSpecialsScrollableItemSpriteId =
-                    FieldSpecialsAddDecorationIconObject(
-                        FieldSpecialsExchangeDecor2[selection], 33, 88, 0,
+                    AddDecorationIconObject(
+                        sFrontierExchangeCorner_Decor2[selection], 33, 88, 0,
                         FS_TAG_ITEM_ICON, FS_TAG_ITEM_ICON);
             }
             break;
         case FS_EXCHANGE_MENU_VITAMINS:
             FieldSpecialsAddTextPrinterParameterized2(
-                0, FS_FONT_NORMAL, FieldSpecialsExchangeVitaminTextTable[selection],
+                0, FS_FONT_NORMAL, gBattleFrontierExchangeServiceVitaminTextTable[selection],
                 0, NULL, FS_TEXT_COLOR_DARK_GRAY, FS_TEXT_COLOR_WHITE, FS_TEXT_COLOR_LIGHT_GRAY);
-            ShowFrontierExchangeCornerItemIcon(FieldSpecialsExchangeVitamins[selection]);
+            ShowFrontierExchangeCornerItemIcon(sFrontierExchangeCorner_Vitamins[selection]);
             break;
         case FS_EXCHANGE_MENU_HOLD_ITEMS:
             FieldSpecialsAddTextPrinterParameterized2(
-                0, FS_FONT_NORMAL, FieldSpecialsExchangeHeldItemTextTable[selection],
+                0, FS_FONT_NORMAL, gBattleFrontierExchangeServiceHeldItemTextTable[selection],
                 0, NULL, FS_TEXT_COLOR_DARK_GRAY, FS_TEXT_COLOR_WHITE, FS_TEXT_COLOR_LIGHT_GRAY);
-            ShowFrontierExchangeCornerItemIcon(FieldSpecialsExchangeHoldItems[selection]);
+            ShowFrontierExchangeCornerItemIcon(sFrontierExchangeCorner_HoldItems[selection]);
             break;
         }
     }
@@ -3224,7 +3224,7 @@ void ShowFrontierExchangeCornerItemIcon(u16 item)
     FreeSpriteTilesByTag(FS_TAG_ITEM_ICON);
     FreeSpritePaletteByTag(FS_TAG_ITEM_ICON);
     FieldSpecialsScrollableItemSpriteId =
-        FieldSpecialsAddItemIconSprite(FS_TAG_ITEM_ICON, FS_TAG_ITEM_ICON, item);
+        AddItemIconSprite(FS_TAG_ITEM_ICON, FS_TAG_ITEM_ICON, item);
     if (FieldSpecialsScrollableItemSpriteId != FS_MAX_SPRITES)
     {
         gSprites[FieldSpecialsScrollableItemSpriteId].oam.priority = 0;
@@ -3245,7 +3245,7 @@ void HideFrontierExchangeCornerItemIcon(u16 menu, u16 unused)
         case FS_EXCHANGE_MENU_DECOR_2:
         case FS_EXCHANGE_MENU_VITAMINS:
         case FS_EXCHANGE_MENU_HOLD_ITEMS:
-            FieldSpecialsDestroySpriteAndFreeResources(
+            DestroySpriteAndFreeResources(
                 &gSprites[FieldSpecialsScrollableItemSpriteId]);
             break;
         }
@@ -3258,9 +3258,9 @@ void HideFrontierExchangeCornerItemIcon(u16 menu, u16 unused)
 void BufferBattleFrontierTutorMoveName(void)
 {
     if (gSpecialVar_0x8005 != 0)
-        StringCopy(gStringVar1, FieldSpecialsMoveNames[FieldSpecialsTutorMoves2[gSpecialVar_0x8004]]);
+        StringCopy(gStringVar1, FieldSpecialsMoveNames[sBattleFrontier_TutorMoves2[gSpecialVar_0x8004]]);
     else
-        StringCopy(gStringVar1, FieldSpecialsMoveNames[FieldSpecialsTutorMoves1[gSpecialVar_0x8004]]);
+        StringCopy(gStringVar1, FieldSpecialsMoveNames[sBattleFrontier_TutorMoves1[gSpecialVar_0x8004]]);
 }
 #endif
 
@@ -3269,7 +3269,7 @@ void ShowBattleFrontierTutorWindow(u8 menu, u16 selection)
 {
     if (menu == FS_TUTOR_MENU_1 || menu == FS_TUTOR_MENU_2)
     {
-        FieldSpecialsTutorWindowId = AddWindow(&FieldSpecialsTutorWindowTemplate);
+        FieldSpecialsTutorWindowId = AddWindow(&sBattleFrontierTutor_WindowTemplate);
         SetStandardWindowBorderStyle(FieldSpecialsTutorWindowId, FALSE);
         ShowBattleFrontierTutorMoveDescription(menu, selection);
     }
@@ -3285,11 +3285,11 @@ void ShowBattleFrontierTutorMoveDescription(u8 menu, u16 selection)
         if (menu == FS_TUTOR_MENU_2)
             AddTextPrinterParameterized(
                 FieldSpecialsTutorWindowId, FS_FONT_NORMAL,
-                FieldSpecialsTutorMoveDescriptions2[selection], 0, 2, 0, NULL);
+                sBattleFrontier_TutorMoveDescriptions2[selection], 0, 2, 0, NULL);
         else
             AddTextPrinterParameterized(
                 FieldSpecialsTutorWindowId, FS_FONT_NORMAL,
-                FieldSpecialsTutorMoveDescriptions1[selection], 0, 2, 0, NULL);
+                sBattleFrontier_TutorMoveDescriptions1[selection], 0, 2, 0, NULL);
     }
 }
 #endif
@@ -3342,7 +3342,7 @@ void GetBattleFrontierTutorMoveIndex(void)
         i = 0;
         do
         {
-            if (FieldSpecialsAllTutorMoves[i] == FieldSpecialsTutorMoves2[moveIndex])
+            if (gTutorMoves[i] == sBattleFrontier_TutorMoves2[moveIndex])
             {
                 gSpecialVar_0x8005 = i;
                 break;
@@ -3355,7 +3355,7 @@ void GetBattleFrontierTutorMoveIndex(void)
         i = 0;
         do
         {
-            if (FieldSpecialsAllTutorMoves[i] == FieldSpecialsTutorMoves1[moveIndex])
+            if (gTutorMoves[i] == sBattleFrontier_TutorMoves1[moveIndex])
             {
                 gSpecialVar_0x8005 = i;
                 break;
@@ -3396,25 +3396,25 @@ struct FieldSpecialsDeoxysSaveBlock1Compat
 
 extern struct FieldSpecialsDeoxysSaveBlock1Compat *FieldSpecialsDeoxysSaveBlock1Ptr
     __asm__("gSaveBlock1Ptr");
-extern const u16 FieldSpecialsDeoxysRockPalettes[][16]
-    __asm__("sDeoxysRockPalettes");
-extern const u8 FieldSpecialsDeoxysRockCoords[][2]
-    __asm__("sDeoxysRockCoords");
-extern const u8 FieldSpecialsStoneMaxStepCounts[]
-    __asm__("sStoneMaxStepCounts");
-extern u32 FieldSpecialsFieldEffectArguments[]
-    __asm__("gFieldEffectArguments");
+extern const u16 sDeoxysRockPalettes[][16]
+    ;
+extern const u8 sDeoxysRockCoords[][2]
+    ;
+extern const u8 sStoneMaxStepCounts[]
+    ;
+extern u32 gFieldEffectArguments[]
+    ;
 extern u16 FieldSpecialsSpecialVarResult
     __asm__("gSpecialVar_Result");
 
 extern void FieldSpecialsEnableBothScriptContexts(void)
     __asm__("EnableBothScriptContexts");
-extern u8 FieldSpecialsTryGetEventObjectIdByLocalIdAndMap(
+extern u8 TryGetEventObjectIdByLocalIdAndMap(
     u8 localId, u8 mapNum, u8 mapGroup, u8 *objectEventId)
-    __asm__("TryGetEventObjectIdByLocalIdAndMap");
-extern void FieldSpecialsOverworldSetEventObjTemplateCoords(
+    ;
+extern void Overworld_SetEventObjTemplateCoords(
     u8 localId, u8 x, u8 y)
-    __asm__("Overworld_SetEventObjTemplateCoords");
+    ;
 
 extern u32 FieldEffectStart(u8 id);
 extern bool8 FieldEffectActiveListContains(u8 id);
@@ -3469,7 +3469,7 @@ void Task_DeoxysRockInteraction(u8 taskId)
 
         VarSet(FS_VAR_DEOXYS_ROCK_STEP_COUNT, 0);
         if (rockLevel != 0
-            && FieldSpecialsStoneMaxStepCounts[rockLevel - 1] < stepCount)
+            && sStoneMaxStepCounts[rockLevel - 1] < stepCount)
         {
             ChangeDeoxysRockLevel(0);
             VarSet(FS_VAR_DEOXYS_ROCK_LEVEL, 0);
@@ -3501,11 +3501,11 @@ void ChangeDeoxysRockLevel(u8 rockLevel)
     u8 objectEventId;
 
     LoadPalette(
-        &FieldSpecialsDeoxysRockPalettes[rockLevel],
+        &sDeoxysRockPalettes[rockLevel],
         FS_DEOXYS_ROCK_PAL_DEST,
         FS_DEOXYS_ROCK_PAL_SIZE);
 
-    FieldSpecialsTryGetEventObjectIdByLocalIdAndMap(
+    TryGetEventObjectIdByLocalIdAndMap(
         FS_BIRTH_ISLAND_ROCK_LOCAL_ID,
         FieldSpecialsDeoxysSaveBlock1Ptr->mapNum,
         FieldSpecialsDeoxysSaveBlock1Ptr->mapGroup,
@@ -3518,24 +3518,24 @@ void ChangeDeoxysRockLevel(u8 rockLevel)
 
     CreateTask(WaitForDeoxysRockMovement, 8);
 
-    FieldSpecialsFieldEffectArguments[0] = FS_BIRTH_ISLAND_ROCK_LOCAL_ID;
-    FieldSpecialsFieldEffectArguments[1] = FS_BIRTH_ISLAND_MAP_NUM;
-    FieldSpecialsFieldEffectArguments[2] = FS_BIRTH_ISLAND_MAP_GROUP;
-    FieldSpecialsFieldEffectArguments[3] =
-        FieldSpecialsDeoxysRockCoords[rockLevel][0];
-    FieldSpecialsFieldEffectArguments[4] =
-        FieldSpecialsDeoxysRockCoords[rockLevel][1];
+    gFieldEffectArguments[0] = FS_BIRTH_ISLAND_ROCK_LOCAL_ID;
+    gFieldEffectArguments[1] = FS_BIRTH_ISLAND_MAP_NUM;
+    gFieldEffectArguments[2] = FS_BIRTH_ISLAND_MAP_GROUP;
+    gFieldEffectArguments[3] =
+        sDeoxysRockCoords[rockLevel][0];
+    gFieldEffectArguments[4] =
+        sDeoxysRockCoords[rockLevel][1];
 
     if (rockLevel == 0)
-        FieldSpecialsFieldEffectArguments[5] = 60;
+        gFieldEffectArguments[5] = 60;
     else
-        FieldSpecialsFieldEffectArguments[5] = 5;
+        gFieldEffectArguments[5] = 5;
 
     FieldEffectStart(FS_FLDEFF_MOVE_DEOXYS_ROCK);
-    FieldSpecialsOverworldSetEventObjTemplateCoords(
+    Overworld_SetEventObjTemplateCoords(
         FS_BIRTH_ISLAND_ROCK_LOCAL_ID,
-        FieldSpecialsDeoxysRockCoords[rockLevel][0],
-        FieldSpecialsDeoxysRockCoords[rockLevel][1]);
+        sDeoxysRockCoords[rockLevel][0],
+        sDeoxysRockCoords[rockLevel][1]);
 }
 #endif
 
@@ -3570,7 +3570,7 @@ void IncrementBirthIslandRockStepCount(void)
 void SetDeoxysRockPalette(void)
 {
     LoadPalette(
-        &FieldSpecialsDeoxysRockPalettes[
+        &sDeoxysRockPalettes[
             (u8)VarGet(FS_VAR_DEOXYS_ROCK_LEVEL)],
         FS_DEOXYS_ROCK_PAL_DEST,
         FS_DEOXYS_ROCK_PAL_SIZE);

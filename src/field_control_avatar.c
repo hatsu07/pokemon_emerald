@@ -422,7 +422,7 @@ struct FieldControlSaveBlock1WarpCompat
 };
 
 extern struct FieldControlMapHeaderWarpCompat gMapHeaderWarp __asm__("gMapHeader");
-extern struct FieldControlSaveBlock1WarpCompat *gSaveBlock1PtrWarp __asm__("gSaveBlock1Ptr");
+extern struct FieldControlSaveBlock1WarpCompat *gSaveBlock1Ptr ;
 
 void StoreInitialPlayerAvatarState(void);
 void DoWarp(void);
@@ -631,8 +631,8 @@ void SetupWarp(struct FieldControlMapHeaderWarpCompat *unused, s8 warpEventId, s
         {
             SetDynamicWarp(
                 mapHeader->events->warps[warpEventId].warpId,
-                gSaveBlock1PtrWarp->location.mapGroup,
-                gSaveBlock1PtrWarp->location.mapNum,
+                gSaveBlock1Ptr->location.mapGroup,
+                gSaveBlock1Ptr->location.mapNum,
                 warpEventId);
         }
     }
@@ -934,67 +934,67 @@ struct FieldControlPlayerAvatarStepCompat
 extern struct FieldControlPlayerAvatarStepCompat sFieldControlPlayerAvatarStep
     __asm__("gPlayerAvatar");
 
-u8 FC_MetatileBehavior_IsCrackedFloorHole(u8 behavior)
-    __asm__("MetatileBehavior_IsCrackedFloorHole");
-u8 FC_MetatileBehavior_IsBattlePyramidWarp(u8 behavior)
-    __asm__("MetatileBehavior_IsBattlePyramidWarp");
-u8 FC_MetatileBehavior_IsSecretBaseGlitterMat(u8 behavior)
-    __asm__("MetatileBehavior_IsSecretBaseGlitterMat");
-u8 FC_MetatileBehavior_IsSecretBaseSoundMat(u8 behavior)
-    __asm__("MetatileBehavior_IsSecretBaseSoundMat");
+u8 MetatileBehavior_IsCrackedFloorHole(u8 behavior)
+    ;
+u8 MetatileBehavior_IsBattlePyramidWarp(u8 behavior)
+    ;
+u8 MetatileBehavior_IsSecretBaseGlitterMat(u8 behavior)
+    ;
+u8 MetatileBehavior_IsSecretBaseSoundMat(u8 behavior)
+    ;
 void FC_ScriptContext1_SetupScript(const u8 *script)
     __asm__("ScriptContext1_SetupScript");
-void FC_DoSecretBaseGlitterMatSparkle(void)
-    __asm__("DoSecretBaseGlitterMatSparkle");
+void DoSecretBaseGlitterMatSparkle(void)
+    ;
 void FC_PlayerGetDestCoords(s16 *x, s16 *y)
     __asm__("PlayerGetDestCoords");
-s32 FC_MapGridGetMetatileIdAt(s32 x, s32 y)
-    __asm__("MapGridGetMetatileIdAt");
+s32 MapGridGetMetatileIdAt(s32 x, s32 y)
+    ;
 
-u32 FC_InUnionRoom(void) __asm__("InUnionRoom");
-void FC_IncrementRematchStepCounter(void) __asm__("IncrementRematchStepCounter");
+u32 InUnionRoom(void) ;
+void IncrementRematchStepCounter(void) ;
 void FC_UpdateHappinessStepCounter(void) __asm__("UpdateHappinessStepCounter");
-void FC_UpdateFarawayIslandStepCounter(void) __asm__("UpdateFarawayIslandStepCounter");
+void UpdateFarawayIslandStepCounter(void) ;
 u8 FC_MetatileBehavior_IsForcedMovementTile(u8 behavior)
     __asm__("MetatileBehavior_IsForcedMovementTile");
 u8 FC_UpdatePoisonStepCounter(void) __asm__("UpdatePoisonStepCounter");
-u8 FC_ShouldEggHatch(void) __asm__("ShouldEggHatch");
+u8 ShouldEggHatch(void) ;
 void FC_IncrementGameStat(u8 statId) __asm__("IncrementGameStat");
-u8 FC_UnusualWeatherHasExpired(void) __asm__("UnusualWeatherHasExpired");
-u8 FC_ShouldDoBrailleRegicePuzzle(void) __asm__("ShouldDoBrailleRegicePuzzle");
-u32 FC_ShouldDoWallyCall(void) __asm__("ShouldDoWallyCall");
-u32 FC_ShouldDoWinonaCall(void) __asm__("ShouldDoWinonaCall");
-u32 FC_ShouldDoScottCall(void) __asm__("ShouldDoScottCall");
-u32 FC_ShouldDoRoxanneCall(void) __asm__("ShouldDoRoxanneCall");
-u32 FC_ShouldDoRivalRayquazaCall(void) __asm__("ShouldDoRivalRayquazaCall");
-u8 FC_SafariZoneTakeStep(void) __asm__("SafariZoneTakeStep");
-u32 FC_CountSSTidalStep(u16 delta) __asm__("CountSSTidalStep");
-u32 FC_TryStartMatchCall(void) __asm__("TryStartMatchCall");
+u8 UnusualWeatherHasExpired(void) ;
+u8 ShouldDoBrailleRegicePuzzle(void) ;
+u32 ShouldDoWallyCall(void) ;
+u32 ShouldDoWinonaCall(void) ;
+u32 ShouldDoScottCall(void) ;
+u32 ShouldDoRoxanneCall(void) ;
+u32 ShouldDoRivalRayquazaCall(void) ;
+u8 SafariZoneTakeStep(void) ;
+u32 CountSSTidalStep(u16 delta) ;
+u32 TryStartMatchCall(void) ;
 
-extern const u8 FC_FallDownHole[]
-    __asm__("LilycoveCity_PokemonCenter_1F_EventScript_WarpOutByFavorLady");
-extern const u8 FC_BattlePyramidWarpToNextFloor[]
-    __asm__("BattlePyramid_WarpToNextFloor");
-extern const u8 FC_WhiteOut[]
-    __asm__("Common_EventScript_WhiteOut");
-extern const u8 FC_EggHatch[]
-    __asm__("EventScript_EggHatch");
-extern const u8 FC_EndAbnormalWeather[]
-    __asm__("Common_EventScript_EndAbnormalWeather");
-extern const u8 FC_OpenRegiEntrance[]
-    __asm__("IslandCave_EventScript_OpenRegiEntrance");
-extern const u8 FC_RegisterWallyCall[]
-    __asm__("MauvilleCity_EventScript_RegisterWallyCall");
-extern const u8 FC_ScottWonAtFortreeGymCall[]
-    __asm__("Route119_EventScript_ScottWonAtFortreeGymCall");
-extern const u8 FC_ScottAboardSSTidalCall[]
-    __asm__("LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall");
-extern const u8 FC_RegisterRoxanne[]
-    __asm__("RustboroCity_Gym_EventScript_RegisterRoxanne");
-extern const u8 FC_RivalRayquazaCall[]
-    __asm__("MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall");
-extern const u8 FC_SSTidalCheckArrivalAnnouncement[]
-    __asm__("SSTidal_EventScript_CheckArrivalAnnouncement");
+extern const u8 LilycoveCity_PokemonCenter_1F_EventScript_WarpOutByFavorLady[]
+    ;
+extern const u8 BattlePyramid_WarpToNextFloor[]
+    ;
+extern const u8 Common_EventScript_WhiteOut[]
+    ;
+extern const u8 EventScript_EggHatch[]
+    ;
+extern const u8 Common_EventScript_EndAbnormalWeather[]
+    ;
+extern const u8 IslandCave_EventScript_OpenRegiEntrance[]
+    ;
+extern const u8 MauvilleCity_EventScript_RegisterWallyCall[]
+    ;
+extern const u8 Route119_EventScript_ScottWonAtFortreeGymCall[]
+    ;
+extern const u8 LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall[]
+    ;
+extern const u8 RustboroCity_Gym_EventScript_RegisterRoxanne[]
+    ;
+extern const u8 MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall[]
+    ;
+extern const u8 SSTidal_EventScript_CheckArrivalAnnouncement[]
+    ;
 
 #if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_START_MISC_WALKING_SCRIPTS)
 u8 TryStartMiscWalkingScripts(u16 metatileBehavior)
@@ -1002,25 +1002,25 @@ u8 TryStartMiscWalkingScripts(u16 metatileBehavior)
     s16 x;
     s16 y;
 
-    if (FC_MetatileBehavior_IsCrackedFloorHole(metatileBehavior))
+    if (MetatileBehavior_IsCrackedFloorHole(metatileBehavior))
     {
-        FC_ScriptContext1_SetupScript(FC_FallDownHole);
+        FC_ScriptContext1_SetupScript(LilycoveCity_PokemonCenter_1F_EventScript_WarpOutByFavorLady);
         return TRUE;
     }
-    else if (FC_MetatileBehavior_IsBattlePyramidWarp(metatileBehavior))
+    else if (MetatileBehavior_IsBattlePyramidWarp(metatileBehavior))
     {
-        FC_ScriptContext1_SetupScript(FC_BattlePyramidWarpToNextFloor);
+        FC_ScriptContext1_SetupScript(BattlePyramid_WarpToNextFloor);
         return TRUE;
     }
-    else if (FC_MetatileBehavior_IsSecretBaseGlitterMat(metatileBehavior) == TRUE)
+    else if (MetatileBehavior_IsSecretBaseGlitterMat(metatileBehavior) == TRUE)
     {
-        FC_DoSecretBaseGlitterMatSparkle();
+        DoSecretBaseGlitterMatSparkle();
         return FALSE;
     }
-    else if (FC_MetatileBehavior_IsSecretBaseSoundMat(metatileBehavior) == TRUE)
+    else if (MetatileBehavior_IsSecretBaseSoundMat(metatileBehavior) == TRUE)
     {
         FC_PlayerGetDestCoords(&x, &y);
-        PlaySecretBaseMusicNoteMatSound(FC_MapGridGetMetatileIdAt(x, y));
+        PlaySecretBaseMusicNoteMatSound(MapGridGetMetatileIdAt(x, y));
         return FALSE;
     }
     return FALSE;
@@ -1030,72 +1030,72 @@ u8 TryStartMiscWalkingScripts(u16 metatileBehavior)
 #if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_TRY_START_STEP_COUNT_SCRIPT)
 u8 TryStartStepCountScript(u16 metatileBehavior)
 {
-    if (FC_InUnionRoom() == TRUE)
+    if (InUnionRoom() == TRUE)
         return FALSE;
 
-    FC_IncrementRematchStepCounter();
+    IncrementRematchStepCounter();
     FC_UpdateHappinessStepCounter();
-    FC_UpdateFarawayIslandStepCounter();
+    UpdateFarawayIslandStepCounter();
 
     if (!(sFieldControlPlayerAvatarStep.flags & 0x40)
      && !FC_MetatileBehavior_IsForcedMovementTile(metatileBehavior))
     {
         if (FC_UpdatePoisonStepCounter() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(FC_WhiteOut);
+            FC_ScriptContext1_SetupScript(Common_EventScript_WhiteOut);
             return TRUE;
         }
-        if (FC_ShouldEggHatch())
+        if (ShouldEggHatch())
         {
             FC_IncrementGameStat(0xD);
-            FC_ScriptContext1_SetupScript(FC_EggHatch);
+            FC_ScriptContext1_SetupScript(EventScript_EggHatch);
             return TRUE;
         }
-        if (FC_UnusualWeatherHasExpired() == TRUE)
+        if (UnusualWeatherHasExpired() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(FC_EndAbnormalWeather);
+            FC_ScriptContext1_SetupScript(Common_EventScript_EndAbnormalWeather);
             return TRUE;
         }
-        if (FC_ShouldDoBrailleRegicePuzzle() == TRUE)
+        if (ShouldDoBrailleRegicePuzzle() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(FC_OpenRegiEntrance);
+            FC_ScriptContext1_SetupScript(IslandCave_EventScript_OpenRegiEntrance);
             return TRUE;
         }
-        if (FC_ShouldDoWallyCall() == TRUE)
+        if (ShouldDoWallyCall() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(FC_RegisterWallyCall);
+            FC_ScriptContext1_SetupScript(MauvilleCity_EventScript_RegisterWallyCall);
             return TRUE;
         }
-        if (FC_ShouldDoWinonaCall() == TRUE)
+        if (ShouldDoWinonaCall() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(FC_ScottWonAtFortreeGymCall);
+            FC_ScriptContext1_SetupScript(Route119_EventScript_ScottWonAtFortreeGymCall);
             return TRUE;
         }
-        if (FC_ShouldDoScottCall() == TRUE)
+        if (ShouldDoScottCall() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(FC_ScottAboardSSTidalCall);
+            FC_ScriptContext1_SetupScript(LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall);
             return TRUE;
         }
-        if (FC_ShouldDoRoxanneCall() == TRUE)
+        if (ShouldDoRoxanneCall() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(FC_RegisterRoxanne);
+            FC_ScriptContext1_SetupScript(RustboroCity_Gym_EventScript_RegisterRoxanne);
             return TRUE;
         }
-        if (FC_ShouldDoRivalRayquazaCall() == TRUE)
+        if (ShouldDoRivalRayquazaCall() == TRUE)
         {
-            FC_ScriptContext1_SetupScript(FC_RivalRayquazaCall);
+            FC_ScriptContext1_SetupScript(MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall);
             return TRUE;
         }
     }
 
-    if (FC_SafariZoneTakeStep() == TRUE)
+    if (SafariZoneTakeStep() == TRUE)
         return TRUE;
-    if (FC_CountSSTidalStep(1) == TRUE)
+    if (CountSSTidalStep(1) == TRUE)
     {
-        FC_ScriptContext1_SetupScript(FC_SSTidalCheckArrivalAnnouncement);
+        FC_ScriptContext1_SetupScript(SSTidal_EventScript_CheckArrivalAnnouncement);
         return TRUE;
     }
-    if (FC_TryStartMatchCall())
+    if (TryStartMatchCall())
         return TRUE;
     return FALSE;
 }
@@ -1133,21 +1133,21 @@ extern u16 FC_SpecialVarFacing __asm__("gSpecialVar_Facing");
 extern u8 FC_SelectedObjectEvent __asm__("sRuntimeWork21");
 extern struct FC_ObjectEventFrontCompat FC_ObjectEvents[] __asm__("gObjectEvents");
 extern u8 FC_MapHeaderBytes[] __asm__("gMapHeader");
-extern u16 FC_SpecialVar8004 __asm__("gSpecialVar_0x8004");
-extern u16 FC_SpecialVar8005 __asm__("gSpecialVar_0x8005");
+extern u16 gSpecialVar_0x8004 ;
+extern u16 gSpecialVar_0x8005 ;
 /* Reuse the canonical gDirectionToVectors declaration already present above. */
 
 u16 FC_GetPlayerCurMetatileBehavior(s32 runningState) __asm__("GetPlayerCurMetatileBehavior");
 u8 FC_MetatileBehavior_IsForcedMovementTile(u8 behavior) __asm__("MetatileBehavior_IsForcedMovementTile");
-s16 FC_GetPlayerSpeed(void) __asm__("GetPlayerSpeed");
-u8 FC_GetPlayerFacingDirection(void) __asm__("GetPlayerFacingDirection");
+s16 GetPlayerSpeed(void) ;
+u8 GetPlayerFacingDirection(void) ;
 void FC_GetPlayerPosition(struct MapPosition *position) __asm__("GetPlayerPosition");
 u16 FC_MapGridGetMetatileBehaviorAt(s16 x, s16 y) __asm__("MapGridGetMetatileBehaviorAt");
-u8 FC_CheckForTrainersWantingBattle(void) __asm__("CheckForTrainersWantingBattle");
-u8 FC_TryRunOnFrameMapScript(void) __asm__("TryRunOnFrameMapScript");
+u8 CheckForTrainersWantingBattle(void) ;
+u8 TryRunOnFrameMapScript(void) ;
 u32 FC_TrySetupDiveEmergeScript(void) __asm__("TrySetupDiveEmergeScript");
 void FC_IncrementGameStat(u8 statId) __asm__("IncrementGameStat");
-void FC_IncrementBirthIslandRockStepCount(void) __asm__("IncrementBirthIslandRockStepCount");
+void IncrementBirthIslandRockStepCount(void) ;
 u8 FC_TryStartStepBasedScript(struct MapPosition *position, u16 behavior, u16 direction) __asm__("TryStartStepBasedScript");
 u8 FC_CheckStandardWildEncounter(u16 behavior) __asm__("CheckStandardWildEncounter");
 u8 FC_TryArrowWarp(struct MapPosition *position, u16 behavior, u8 direction) __asm__("TryArrowWarp");
@@ -1156,90 +1156,90 @@ u8 FC_TryStartInteractionScript(struct MapPosition *position, u16 behavior, u8 d
 u8 FC_TryDoorWarp(struct MapPosition *position, u16 behavior, u8 direction) __asm__("TryDoorWarp");
 u32 FC_TrySetupDiveDownScript(void) __asm__("TrySetupDiveDownScript");
 void FC_PlaySE(u16 songNum) __asm__("PlaySE");
-void FC_ShowStartMenu(void) __asm__("ShowStartMenu");
-u8 FC_UseRegisteredKeyItemOnField(void) __asm__("UseRegisteredKeyItemOnField");
+void ShowStartMenu(void) ;
+u8 UseRegisteredKeyItemOnField(void) ;
 
 u8 FC_GetEventObjectIdByXYZ(u16 x, u16 y, u8 elevation) __asm__("GetEventObjectIdByXYZ");
 u8 FC_MetatileBehavior_IsCounter(u8 behavior) __asm__("MetatileBehavior_IsCounter");
-u32 FC_InTrainerHill(void) __asm__("InTrainerHill");
-const u8 *FC_GetTrainerHillTrainerScript(void) __asm__("GetTrainerHillTrainerScript");
+u32 InTrainerHill(void) ;
+const u8 *GetTrainerHillTrainerScript(void) ;
 const u8 *FC_GetEventObjectScriptPointerByEventObjectId(u8 objectEventId) __asm__("GetEventObjectScriptPointerByEventObjectId");
-const u8 *FC_GetRamScript(u8 localId, const u8 *script) __asm__("GetRamScript");
+const u8 *GetRamScript(u8 localId, const u8 *script) ;
 
 const struct FC_BgEventFrontCompat *FC_GetBackgroundEventAtPosition(
     void *mapHeader, u16 x, u16 y, u8 elevation) __asm__("GetBackgroundEventAtPosition");
 u8 FC_FlagGet(u16 flagId) __asm__("FlagGet");
-u8 FC_TrySetCurSecretBase(void) __asm__("TrySetCurSecretBase");
+u8 TrySetCurSecretBase(void) ;
 
-u8 FC_MetatileBehavior_IsPlayerFacingTVScreen(u8 behavior, u8 direction) __asm__("MetatileBehavior_IsPlayerFacingTVScreen");
-u8 FC_MetatileBehavior_IsPC(u8 behavior) __asm__("MetatileBehavior_IsPC");
-u8 FC_MetatileBehavior_IsClosedSootopolisDoor(u8 behavior) __asm__("MetatileBehavior_IsClosedSootopolisDoor");
-u8 FC_MetatileBehavior_IsClosedSkyPillarDoor(u8 behavior) __asm__("MetatileBehavior_IsClosedSkyPillarDoor");
-u8 FC_MetatileBehavior_IsCableBoxResults1(u8 behavior) __asm__("MetatileBehavior_IsCableBoxResults1");
-u8 FC_MetatileBehavior_IsPokeblockFeeder(u8 behavior) __asm__("MetatileBehavior_IsPokeblockFeeder");
-u8 FC_MetatileBehavior_IsTrickHousePuzzleDoor(u8 behavior) __asm__("MetatileBehavior_IsTrickHousePuzzleDoor");
-u8 FC_MetatileBehavior_IsRegionMap(u8 behavior) __asm__("MetatileBehavior_IsRegionMap");
-u8 FC_MetatileBehavior_IsRunningShoesManual(u8 behavior) __asm__("MetatileBehavior_IsRunningShoesManual");
-u8 FC_MetatileBehavior_IsPictureBookShelf(u8 behavior) __asm__("MetatileBehavior_IsPictureBookShelf");
-u8 FC_MetatileBehavior_IsBookShelf(u8 behavior) __asm__("MetatileBehavior_IsBookShelf");
-u8 FC_MetatileBehavior_IsPokeCenterBookShelf(u8 behavior) __asm__("MetatileBehavior_IsPokeCenterBookShelf");
-u8 FC_MetatileBehavior_IsVase(u8 behavior) __asm__("MetatileBehavior_IsVase");
-u8 FC_MetatileBehavior_IsTrashCan(u8 behavior) __asm__("MetatileBehavior_IsTrashCan");
-u8 FC_MetatileBehavior_IsShopShelf(u8 behavior) __asm__("MetatileBehavior_IsShopShelf");
-u8 FC_MetatileBehavior_IsBlueprint(u8 behavior) __asm__("MetatileBehavior_IsBlueprint");
-u8 FC_MetatileBehavior_IsPlayerFacingWirelessBoxResults(u8 behavior, u8 direction) __asm__("MetatileBehavior_IsPlayerFacingWirelessBoxResults");
-u8 FC_MetatileBehavior_IsCableBoxResults2(u8 behavior, u8 direction) __asm__("MetatileBehavior_IsCableBoxResults2");
-u8 FC_MetatileBehavior_IsQuestionnaire(u8 behavior) __asm__("MetatileBehavior_IsQuestionnaire");
-u8 FC_MetatileBehavior_IsTrainerHillTimer(u8 behavior) __asm__("MetatileBehavior_IsTrainerHillTimer");
+u8 MetatileBehavior_IsPlayerFacingTVScreen(u8 behavior, u8 direction) ;
+u8 MetatileBehavior_IsPC(u8 behavior) ;
+u8 MetatileBehavior_IsClosedSootopolisDoor(u8 behavior) ;
+u8 MetatileBehavior_IsClosedSkyPillarDoor(u8 behavior) ;
+u8 MetatileBehavior_IsCableBoxResults1(u8 behavior) ;
+u8 MetatileBehavior_IsPokeblockFeeder(u8 behavior) ;
+u8 MetatileBehavior_IsTrickHousePuzzleDoor(u8 behavior) ;
+u8 MetatileBehavior_IsRegionMap(u8 behavior) ;
+u8 MetatileBehavior_IsRunningShoesManual(u8 behavior) ;
+u8 MetatileBehavior_IsPictureBookShelf(u8 behavior) ;
+u8 MetatileBehavior_IsBookShelf(u8 behavior) ;
+u8 MetatileBehavior_IsPokeCenterBookShelf(u8 behavior) ;
+u8 MetatileBehavior_IsVase(u8 behavior) ;
+u8 MetatileBehavior_IsTrashCan(u8 behavior) ;
+u8 MetatileBehavior_IsShopShelf(u8 behavior) ;
+u8 MetatileBehavior_IsBlueprint(u8 behavior) ;
+u8 MetatileBehavior_IsPlayerFacingWirelessBoxResults(u8 behavior, u8 direction) ;
+u8 MetatileBehavior_IsCableBoxResults2(u8 behavior, u8 direction) ;
+u8 MetatileBehavior_IsQuestionnaire(u8 behavior) ;
+u8 MetatileBehavior_IsTrainerHillTimer(u8 behavior) ;
 u8 FC_MapGridGetZCoordAt(s32 x, s32 y) __asm__("MapGridGetZCoordAt");
-u8 FC_MetatileBehavior_IsSecretBasePC(u8 behavior) __asm__("MetatileBehavior_IsSecretBasePC");
-u8 FC_MetatileBehavior_IsRecordMixingSecretBasePC(u8 behavior) __asm__("MetatileBehavior_IsRecordMixingSecretBasePC");
-u8 FC_MetatileBehavior_IsSecretBaseSandOrnament(u8 behavior) __asm__("MetatileBehavior_IsSecretBaseSandOrnament");
-u8 FC_MetatileBehavior_IsSecretBaseShieldOrToyTV(u8 behavior) __asm__("MetatileBehavior_IsSecretBaseShieldOrToyTV");
-u8 FC_MetatileBehavior_IsMB_C6(u8 behavior) __asm__("MetatileBehavior_IsMB_C6");
-u8 FC_MetatileBehavior_HoldsLargeDecoration(u8 behavior) __asm__("MetatileBehavior_HoldsLargeDecoration");
-u8 FC_MetatileBehavior_HoldsSmallDecoration(u8 behavior) __asm__("MetatileBehavior_HoldsSmallDecoration");
-u8 FC_MetatileBehavior_IsSecretBasePoster(u8 behavior) __asm__("MetatileBehavior_IsSecretBasePoster");
-void FC_SetSecretBaseSecretsTvFlags_MiscFurnature(void) __asm__("SetSecretBaseSecretsTvFlags_MiscFurnature");
-void FC_SetSecretBaseSecretsTvFlags_LargeDecorationSpot(void) __asm__("SetSecretBaseSecretsTvFlags_LargeDecorationSpot");
-void FC_SetSecretBaseSecretsTvFlags_SmallDecorationSpot(void) __asm__("SetSecretBaseSecretsTvFlags_SmallDecorationSpot");
-void FC_SetSecretBaseSecretsTvFlags_Poster(void) __asm__("SetSecretBaseSecretsTvFlags_Poster");
+u8 MetatileBehavior_IsSecretBasePC(u8 behavior) ;
+u8 MetatileBehavior_IsRecordMixingSecretBasePC(u8 behavior) ;
+u8 MetatileBehavior_IsSecretBaseSandOrnament(u8 behavior) ;
+u8 MetatileBehavior_IsSecretBaseShieldOrToyTV(u8 behavior) ;
+u8 MetatileBehavior_IsMB_C6(u8 behavior) ;
+u8 MetatileBehavior_HoldsLargeDecoration(u8 behavior) ;
+u8 MetatileBehavior_HoldsSmallDecoration(u8 behavior) ;
+u8 MetatileBehavior_IsSecretBasePoster(u8 behavior) ;
+void SetSecretBaseSecretsTvFlags_MiscFurnature(void) ;
+void SetSecretBaseSecretsTvFlags_LargeDecorationSpot(void) ;
+void SetSecretBaseSecretsTvFlags_SmallDecorationSpot(void) ;
+void SetSecretBaseSecretsTvFlags_Poster(void) ;
 
-u8 FC_PartyHasMonWithSurf(void) __asm__("PartyHasMonWithSurf");
-u8 FC_IsPlayerFacingSurfableFishableWater(void) __asm__("IsPlayerFacingSurfableFishableWater");
-u8 FC_MetatileBehavior_IsWaterfall(u8 behavior) __asm__("MetatileBehavior_IsWaterfall");
-u8 FC_IsPlayerSurfingNorth(void) __asm__("IsPlayerSurfingNorth");
+u8 PartyHasMonWithSurf(void) ;
+u8 IsPlayerFacingSurfableFishableWater(void) ;
+u8 MetatileBehavior_IsWaterfall(u8 behavior) ;
+u8 IsPlayerSurfingNorth(void) ;
 
 /* JP address 0x08276D3D is the signpost fallback script target; the current exported label is data-oriented. */
-extern const u8 FC_EventScript_TestSignpostMsg[] __asm__("FrontierUtil_Text_UnusedMysteryLines");
-extern const u8 FC_EventScript_HiddenItemScript[] __asm__("Common_EventScript_FindItem");
-extern const u8 FC_SecretBase_EventScript_CheckEntrance[] __asm__("SecretBase_EventScript_TryUseSecretPower");
-extern const u8 FC_EventScript_TV[] __asm__("PlayersHouse_1F_EventScript_WatchTV");
+extern const u8 FrontierUtil_Text_UnusedMysteryLines[] ;
+extern const u8 Common_EventScript_FindItem[] ;
+extern const u8 SecretBase_EventScript_TryUseSecretPower[] ;
+extern const u8 PlayersHouse_1F_EventScript_WatchTV[] ;
 extern const u8 FC_EventScript_PC[] __asm__("Common_EventScript_PlayerPCAndSigns");
-extern const u8 FC_EventScript_ClosedSootopolisDoor[] __asm__("EventScript_ClosedSootopolisDoor");
-extern const u8 FC_SkyPillar_Outside_EventScript_ClosedDoor[] __asm__("SkyPillar_Outside_EventScript_DoorIsClosed");
-extern const u8 FC_EventScript_PokeBlockFeeder[] __asm__("EventScript_PokeBlockFeeder");
-extern const u8 FC_Route110_TrickHousePuzzle_EventScript_Door[] __asm__("Route110_TrickHouse_EventScript_CheckPuzzleDoor");
-extern const u8 FC_EventScript_RegionMap[] __asm__("EventScript_RegionMap");
-extern const u8 FC_EventScript_RunningShoesManual[] __asm__("EventScript_RunningShoesManual");
-extern const u8 FC_EventScript_PictureBookShelf[] __asm__("Common_EventScript_PictureBookShelf");
-extern const u8 FC_EventScript_BookShelf[] __asm__("Common_EventScript_BookShelf");
-extern const u8 FC_EventScript_PokemonCenterBookShelf[] __asm__("Common_EventScript_PokemonCenterBookShelf");
-extern const u8 FC_EventScript_Vase[] __asm__("Common_EventScript_Vase");
-extern const u8 FC_EventScript_EmptyTrashCan[] __asm__("Common_EventScript_EmptyTrashCan");
-extern const u8 FC_EventScript_ShopShelf[] __asm__("Common_EventScript_ShopShelf");
-extern const u8 FC_EventScript_Blueprint[] __asm__("Common_EventScript_Blueprint");
-extern const u8 FC_EventScript_WirelessBoxResults[] __asm__("CableClub_EventScript_CheckWirelessClub");
-extern const u8 FC_EventScript_CableBoxResults[] __asm__("CableClub_EventScript_OpenWirelessCommunicationScreen");
-extern const u8 FC_EventScript_Questionnaire[] __asm__("Questionnaire_EventScript_TryEnableMysteryWordFeature");
-extern const u8 FC_EventScript_TrainerHillTimer[] __asm__("EventScript_TrainerHillTimer");
+extern const u8 EventScript_ClosedSootopolisDoor[] ;
+extern const u8 SkyPillar_Outside_EventScript_DoorIsClosed[] ;
+extern const u8 EventScript_PokeBlockFeeder[] ;
+extern const u8 Route110_TrickHouse_EventScript_CheckPuzzleDoor[] ;
+extern const u8 EventScript_RegionMap[] ;
+extern const u8 EventScript_RunningShoesManual[] ;
+extern const u8 Common_EventScript_PictureBookShelf[] ;
+extern const u8 Common_EventScript_BookShelf[] ;
+extern const u8 Common_EventScript_PokemonCenterBookShelf[] ;
+extern const u8 Common_EventScript_Vase[] ;
+extern const u8 Common_EventScript_EmptyTrashCan[] ;
+extern const u8 Common_EventScript_ShopShelf[] ;
+extern const u8 Common_EventScript_Blueprint[] ;
+extern const u8 CableClub_EventScript_CheckWirelessClub[] ;
+extern const u8 CableClub_EventScript_OpenWirelessCommunicationScreen[] ;
+extern const u8 Questionnaire_EventScript_TryEnableMysteryWordFeature[] ;
+extern const u8 EventScript_TrainerHillTimer[] ;
 extern const u8 FC_SecretBase_EventScript_PC[] __asm__("SecretBase_EventScript_BootUpPC");
 extern const u8 FC_SecretBase_EventScript_RecordMixingPC[] __asm__("SecretBase_EventScript_BootUpRecordMixingPC");
-extern const u8 FC_SecretBase_EventScript_SandOrnament[] __asm__("SecretBase_EventScript_TurnOnPCFieldEffect");
-extern const u8 FC_SecretBase_EventScript_ShieldOrToyTV[] __asm__("SecretBase_EventScript_ShowDecorationDescription");
-extern const u8 FC_EventScript_UseSurf[] __asm__("Common_EventScript_TryUseSurf");
-extern const u8 FC_EventScript_UseWaterfall[] __asm__("EventScript_UseWaterfall");
-extern const u8 FC_EventScript_CannotUseWaterfall[] __asm__("EventScript_CannotUseWaterfall");
+extern const u8 SecretBase_EventScript_TurnOnPCFieldEffect[] ;
+extern const u8 SecretBase_EventScript_ShowDecorationDescription[] ;
+extern const u8 Common_EventScript_TryUseSurf[] ;
+extern const u8 EventScript_UseWaterfall[] ;
+extern const u8 EventScript_CannotUseWaterfall[] ;
 
 #if !defined(FIELD_CONTROL_AVATAR_FUNCTION_MODE) || defined(FIELD_CONTROL_AVATAR_FIELD_GET_PLAYER_INPUT)
 void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
@@ -1251,7 +1251,7 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
 
     if ((tileTransitionState == 2 && forcedMove == FALSE) || tileTransitionState == 0)
     {
-        if (FC_GetPlayerSpeed() != 4)
+        if (GetPlayerSpeed() != 4)
         {
             if (newKeys & 0x8)
                 input->pressedStartButton = TRUE;
@@ -1299,13 +1299,13 @@ s32 ProcessPlayerFieldInput(struct FieldInput *input)
     FC_SpecialVarLastTalked = 0;
     FC_SelectedObjectEvent = 0;
 
-    playerDirection = FC_GetPlayerFacingDirection();
+    playerDirection = GetPlayerFacingDirection();
     FC_GetPlayerPosition(&position);
     metatileBehavior = FC_MapGridGetMetatileBehaviorAt(position.x, position.y);
 
-    if (FC_CheckForTrainersWantingBattle() == TRUE)
+    if (CheckForTrainersWantingBattle() == TRUE)
         return TRUE;
-    if (FC_TryRunOnFrameMapScript() == TRUE)
+    if (TryRunOnFrameMapScript() == TRUE)
         return TRUE;
 
     if (input->pressedBButton && FC_TrySetupDiveEmergeScript() == TRUE)
@@ -1313,7 +1313,7 @@ s32 ProcessPlayerFieldInput(struct FieldInput *input)
     if (input->tookStep)
     {
         FC_IncrementGameStat(5);
-        FC_IncrementBirthIslandRockStepCount();
+        IncrementBirthIslandRockStepCount();
         if (FC_TryStartStepBasedScript(&position, metatileBehavior, playerDirection) == TRUE)
             return TRUE;
     }
@@ -1342,10 +1342,10 @@ s32 ProcessPlayerFieldInput(struct FieldInput *input)
     if (input->pressedStartButton)
     {
         FC_PlaySE(6);
-        FC_ShowStartMenu();
+        ShowStartMenu();
         return TRUE;
     }
-    if (input->pressedSelectButton && FC_UseRegisteredKeyItemOnField() == TRUE)
+    if (input->pressedSelectButton && UseRegisteredKeyItemOnField() == TRUE)
         return TRUE;
 
     return FALSE;
@@ -1376,12 +1376,12 @@ const u8 *GetInteractedEventObjectScript(struct MapPosition *position, u8 metati
     FC_SpecialVarLastTalked = FC_ObjectEvents[objectEventId].localId;
     FC_SpecialVarFacing = direction;
 
-    if (FC_InTrainerHill() == TRUE)
-        script = FC_GetTrainerHillTrainerScript();
+    if (InTrainerHill() == TRUE)
+        script = GetTrainerHillTrainerScript();
     else
         script = FC_GetEventObjectScriptPointerByEventObjectId(objectEventId);
 
-    script = FC_GetRamScript(FC_SpecialVarLastTalked, script);
+    script = GetRamScript(FC_SpecialVarLastTalked, script);
     return script;
 }
 #endif
@@ -1400,7 +1400,7 @@ const u8 *GetInteractedBackgroundEventScript(
     if (bgEvent == NULL)
         return NULL;
     if (bgEvent->data == 0)
-        return FC_EventScript_TestSignpostMsg;
+        return FrontierUtil_Text_UnusedMysteryLines;
 
     switch (bgEvent->kind)
     {
@@ -1426,17 +1426,17 @@ const u8 *GetInteractedBackgroundEventScript(
     case 5:
     case 6:
     case 7:
-        FC_SpecialVar8004 = (bgEvent->data >> 16) + 0x1F4;
-        FC_SpecialVar8005 = bgEvent->data;
-        if (FC_FlagGet(FC_SpecialVar8004) == TRUE)
+        gSpecialVar_0x8004 = (bgEvent->data >> 16) + 0x1F4;
+        gSpecialVar_0x8005 = bgEvent->data;
+        if (FC_FlagGet(gSpecialVar_0x8004) == TRUE)
             return NULL;
-        return FC_EventScript_HiddenItemScript;
+        return Common_EventScript_FindItem;
     case 8:
         if (direction == 2)
         {
-            FC_SpecialVar8004 = bgEvent->data;
-            if (FC_TrySetCurSecretBase())
-                return FC_SecretBase_EventScript_CheckEntrance;
+            gSpecialVar_0x8004 = bgEvent->data;
+            if (TrySetCurSecretBase())
+                return SecretBase_EventScript_TryUseSecretPower;
         }
         return NULL;
     }
@@ -1451,77 +1451,77 @@ const u8 *GetInteractedMetatileScript(
 {
     s8 elevation;
 
-    if (FC_MetatileBehavior_IsPlayerFacingTVScreen(metatileBehavior, direction) == TRUE)
-        return FC_EventScript_TV;
-    if (FC_MetatileBehavior_IsPC(metatileBehavior) == TRUE)
+    if (MetatileBehavior_IsPlayerFacingTVScreen(metatileBehavior, direction) == TRUE)
+        return PlayersHouse_1F_EventScript_WatchTV;
+    if (MetatileBehavior_IsPC(metatileBehavior) == TRUE)
         return FC_EventScript_PC;
-    if (FC_MetatileBehavior_IsClosedSootopolisDoor(metatileBehavior) == TRUE)
-        return FC_EventScript_ClosedSootopolisDoor;
-    if (FC_MetatileBehavior_IsClosedSkyPillarDoor(metatileBehavior) == TRUE)
-        return FC_SkyPillar_Outside_EventScript_ClosedDoor;
-    if (FC_MetatileBehavior_IsCableBoxResults1(metatileBehavior) == TRUE)
-        return FC_EventScript_CableBoxResults;
-    if (FC_MetatileBehavior_IsPokeblockFeeder(metatileBehavior) == TRUE)
-        return FC_EventScript_PokeBlockFeeder;
-    if (FC_MetatileBehavior_IsTrickHousePuzzleDoor(metatileBehavior) == TRUE)
-        return FC_Route110_TrickHousePuzzle_EventScript_Door;
-    if (FC_MetatileBehavior_IsRegionMap(metatileBehavior) == TRUE)
-        return FC_EventScript_RegionMap;
-    if (FC_MetatileBehavior_IsRunningShoesManual(metatileBehavior) == TRUE)
-        return FC_EventScript_RunningShoesManual;
-    if (FC_MetatileBehavior_IsPictureBookShelf(metatileBehavior) == TRUE)
-        return FC_EventScript_PictureBookShelf;
-    if (FC_MetatileBehavior_IsBookShelf(metatileBehavior) == TRUE)
-        return FC_EventScript_BookShelf;
-    if (FC_MetatileBehavior_IsPokeCenterBookShelf(metatileBehavior) == TRUE)
-        return FC_EventScript_PokemonCenterBookShelf;
-    if (FC_MetatileBehavior_IsVase(metatileBehavior) == TRUE)
-        return FC_EventScript_Vase;
-    if (FC_MetatileBehavior_IsTrashCan(metatileBehavior) == TRUE)
-        return FC_EventScript_EmptyTrashCan;
-    if (FC_MetatileBehavior_IsShopShelf(metatileBehavior) == TRUE)
-        return FC_EventScript_ShopShelf;
-    if (FC_MetatileBehavior_IsBlueprint(metatileBehavior) == TRUE)
-        return FC_EventScript_Blueprint;
-    if (FC_MetatileBehavior_IsPlayerFacingWirelessBoxResults(metatileBehavior, direction) == TRUE)
-        return FC_EventScript_WirelessBoxResults;
-    if (FC_MetatileBehavior_IsCableBoxResults2(metatileBehavior, direction) == TRUE)
-        return FC_EventScript_CableBoxResults;
-    if (FC_MetatileBehavior_IsQuestionnaire(metatileBehavior) == TRUE)
-        return FC_EventScript_Questionnaire;
-    if (FC_MetatileBehavior_IsTrainerHillTimer(metatileBehavior) == TRUE)
-        return FC_EventScript_TrainerHillTimer;
+    if (MetatileBehavior_IsClosedSootopolisDoor(metatileBehavior) == TRUE)
+        return EventScript_ClosedSootopolisDoor;
+    if (MetatileBehavior_IsClosedSkyPillarDoor(metatileBehavior) == TRUE)
+        return SkyPillar_Outside_EventScript_DoorIsClosed;
+    if (MetatileBehavior_IsCableBoxResults1(metatileBehavior) == TRUE)
+        return CableClub_EventScript_OpenWirelessCommunicationScreen;
+    if (MetatileBehavior_IsPokeblockFeeder(metatileBehavior) == TRUE)
+        return EventScript_PokeBlockFeeder;
+    if (MetatileBehavior_IsTrickHousePuzzleDoor(metatileBehavior) == TRUE)
+        return Route110_TrickHouse_EventScript_CheckPuzzleDoor;
+    if (MetatileBehavior_IsRegionMap(metatileBehavior) == TRUE)
+        return EventScript_RegionMap;
+    if (MetatileBehavior_IsRunningShoesManual(metatileBehavior) == TRUE)
+        return EventScript_RunningShoesManual;
+    if (MetatileBehavior_IsPictureBookShelf(metatileBehavior) == TRUE)
+        return Common_EventScript_PictureBookShelf;
+    if (MetatileBehavior_IsBookShelf(metatileBehavior) == TRUE)
+        return Common_EventScript_BookShelf;
+    if (MetatileBehavior_IsPokeCenterBookShelf(metatileBehavior) == TRUE)
+        return Common_EventScript_PokemonCenterBookShelf;
+    if (MetatileBehavior_IsVase(metatileBehavior) == TRUE)
+        return Common_EventScript_Vase;
+    if (MetatileBehavior_IsTrashCan(metatileBehavior) == TRUE)
+        return Common_EventScript_EmptyTrashCan;
+    if (MetatileBehavior_IsShopShelf(metatileBehavior) == TRUE)
+        return Common_EventScript_ShopShelf;
+    if (MetatileBehavior_IsBlueprint(metatileBehavior) == TRUE)
+        return Common_EventScript_Blueprint;
+    if (MetatileBehavior_IsPlayerFacingWirelessBoxResults(metatileBehavior, direction) == TRUE)
+        return CableClub_EventScript_CheckWirelessClub;
+    if (MetatileBehavior_IsCableBoxResults2(metatileBehavior, direction) == TRUE)
+        return CableClub_EventScript_OpenWirelessCommunicationScreen;
+    if (MetatileBehavior_IsQuestionnaire(metatileBehavior) == TRUE)
+        return Questionnaire_EventScript_TryEnableMysteryWordFeature;
+    if (MetatileBehavior_IsTrainerHillTimer(metatileBehavior) == TRUE)
+        return EventScript_TrainerHillTimer;
 
     elevation = position->height;
     if (elevation == FC_MapGridGetZCoordAt(position->x, position->y))
     {
-        if (FC_MetatileBehavior_IsSecretBasePC(metatileBehavior) == TRUE)
+        if (MetatileBehavior_IsSecretBasePC(metatileBehavior) == TRUE)
             return FC_SecretBase_EventScript_PC;
-        if (FC_MetatileBehavior_IsRecordMixingSecretBasePC(metatileBehavior) == TRUE)
+        if (MetatileBehavior_IsRecordMixingSecretBasePC(metatileBehavior) == TRUE)
             return FC_SecretBase_EventScript_RecordMixingPC;
-        if (FC_MetatileBehavior_IsSecretBaseSandOrnament(metatileBehavior) == TRUE)
-            return FC_SecretBase_EventScript_SandOrnament;
-        if (FC_MetatileBehavior_IsSecretBaseShieldOrToyTV(metatileBehavior) == TRUE)
-            return FC_SecretBase_EventScript_ShieldOrToyTV;
-        if (FC_MetatileBehavior_IsMB_C6(metatileBehavior) == TRUE)
+        if (MetatileBehavior_IsSecretBaseSandOrnament(metatileBehavior) == TRUE)
+            return SecretBase_EventScript_TurnOnPCFieldEffect;
+        if (MetatileBehavior_IsSecretBaseShieldOrToyTV(metatileBehavior) == TRUE)
+            return SecretBase_EventScript_ShowDecorationDescription;
+        if (MetatileBehavior_IsMB_C6(metatileBehavior) == TRUE)
         {
-            FC_SetSecretBaseSecretsTvFlags_MiscFurnature();
+            SetSecretBaseSecretsTvFlags_MiscFurnature();
             return NULL;
         }
-        if (FC_MetatileBehavior_HoldsLargeDecoration(metatileBehavior) == TRUE)
+        if (MetatileBehavior_HoldsLargeDecoration(metatileBehavior) == TRUE)
         {
-            FC_SetSecretBaseSecretsTvFlags_LargeDecorationSpot();
+            SetSecretBaseSecretsTvFlags_LargeDecorationSpot();
             return NULL;
         }
-        if (FC_MetatileBehavior_HoldsSmallDecoration(metatileBehavior) == TRUE)
+        if (MetatileBehavior_HoldsSmallDecoration(metatileBehavior) == TRUE)
         {
-            FC_SetSecretBaseSecretsTvFlags_SmallDecorationSpot();
+            SetSecretBaseSecretsTvFlags_SmallDecorationSpot();
             return NULL;
         }
     }
-    else if (FC_MetatileBehavior_IsSecretBasePoster(metatileBehavior) == TRUE)
+    else if (MetatileBehavior_IsSecretBasePoster(metatileBehavior) == TRUE)
     {
-        FC_SetSecretBaseSecretsTvFlags_Poster();
+        SetSecretBaseSecretsTvFlags_Poster();
         return NULL;
     }
 
@@ -1534,16 +1534,16 @@ const u8 *GetInteractedWaterScript(
     struct MapPosition *unused1, u8 metatileBehavior, u8 direction)
 {
     if (FC_FlagGet(0x086B) == TRUE
-     && FC_PartyHasMonWithSurf() == TRUE
-     && FC_IsPlayerFacingSurfableFishableWater() == TRUE)
-        return FC_EventScript_UseSurf;
+     && PartyHasMonWithSurf() == TRUE
+     && IsPlayerFacingSurfableFishableWater() == TRUE)
+        return Common_EventScript_TryUseSurf;
 
-    if (FC_MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE)
+    if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE)
     {
-        if (FC_FlagGet(0x086E) == TRUE && FC_IsPlayerSurfingNorth() == TRUE)
-            return FC_EventScript_UseWaterfall;
+        if (FC_FlagGet(0x086E) == TRUE && IsPlayerSurfingNorth() == TRUE)
+            return EventScript_UseWaterfall;
         else
-            return FC_EventScript_CannotUseWaterfall;
+            return EventScript_CannotUseWaterfall;
     }
     return NULL;
 }
