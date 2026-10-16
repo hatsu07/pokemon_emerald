@@ -1993,32 +1993,7 @@ _0809A4C2:
 _0809A4C8: .4byte IsFreezePlayerFinished
 	thumb_func_end ScrCmd_lock
 
-	thumb_func_start ScrCmd_releaseall
-ScrCmd_releaseall:
-	push {lr}
-	bl HideFieldMessageBox
-	movs r0, #0xff
-	movs r1, #0
-	movs r2, #0
-	bl GetEventObjectIdByLocalIdAndMap
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0809A500
-	adds r0, r0, r1
-	bl ObjectEventClearHeldMovementIfFinished
-	bl ScriptMovement_UnfreezeObjectEvents
-	bl UnfreezeEventObjects
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A500: .4byte gObjectEvents
-	thumb_func_end ScrCmd_releaseall
-
+	.section .text.scrcmd_after_bulk_0809a4cc, "ax", %progbits
 	thumb_func_start ScrCmd_release
 ScrCmd_release:
 	push {r4, lr}
@@ -2512,32 +2487,7 @@ _0809A9E0: .4byte gPlayerParty
 _0809A9E4: .4byte gScriptStringVarPointers
 	thumb_func_end ScrCmd_bufferpartymonnick
 
-	thumb_func_start ScrCmd_bufferitemname
-ScrCmd_bufferitemname:
-	push {r4, lr}
-	ldr r1, [r0, #8]
-	ldrb r4, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r1, _0809AA18
-	lsls r4, r4, #2
-	adds r4, r4, r1
-	ldr r1, [r4]
-	bl CopyItemName
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809AA18: .4byte gScriptStringVarPointers
-	thumb_func_end ScrCmd_bufferitemname
-
+	.section .text.scrcmd_after_bulk_0809a9e8, "ax", %progbits
 	thumb_func_start ScrCmd_bufferspeciesname
 ScrCmd_bufferspeciesname:
 	push {r4, lr}
@@ -2601,40 +2551,7 @@ _0809AA94: .4byte gScriptStringVarPointers
 _0809AA98: .4byte gMoveNames
 	thumb_func_end ScrCmd_bufferdecorationname
 
-	thumb_func_start ScrCmd_buffernumberstring
-ScrCmd_buffernumberstring:
-	push {r4, r5, lr}
-	ldr r1, [r0, #8]
-	ldrb r5, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r4, #0
-	bl CountDigits
-	adds r3, r0, #0
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	ldr r0, _0809AADC
-	lsls r5, r5, #2
-	adds r5, r5, r0
-	ldr r0, [r5]
-	adds r1, r4, #0
-	movs r2, #0
-	bl ConvertIntToDecimalStringN
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809AADC: .4byte gScriptStringVarPointers
-	thumb_func_end ScrCmd_buffernumberstring
-
+	.section .text.scrcmd_after_bulk_0809aa9c, "ax", %progbits
 	thumb_func_start ScrCmd_bufferstdstring
 ScrCmd_bufferstdstring:
 	push {r4, lr}
@@ -3172,65 +3089,8 @@ ScrCmd_warpD1:
 
 	.section .text.scrcmd_after_bulk_0809b648, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b68c, "ax", %progbits
-	thumb_func_start ScrCmd_buffertrainerclassname
-ScrCmd_buffertrainerclassname:
-	push {r4, lr}
-	ldr r1, [r0, #8]
-	ldrb r4, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r1, _0809B6E0
-	lsls r4, r4, #2
-	adds r4, r4, r1
-	ldr r4, [r4]
-	bl GetTrainerClassNameFromId
-	adds r1, r0, #0
-	adds r0, r4, #0
-	bl StringCopy
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B6E0: .4byte gScriptStringVarPointers
-	thumb_func_end ScrCmd_buffertrainerclassname
-
-	thumb_func_start ScrCmd_buffertrainername
-ScrCmd_buffertrainername:
-	push {r4, lr}
-	ldr r1, [r0, #8]
-	ldrb r4, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r1, _0809B71C
-	lsls r4, r4, #2
-	adds r4, r4, r1
-	ldr r4, [r4]
-	bl GetTrainerNameFromId
-	adds r1, r0, #0
-	adds r0, r4, #0
-	bl StringCopy
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B71C: .4byte gScriptStringVarPointers
-	thumb_func_end ScrCmd_buffertrainername
-
-
+	.section .text.scrcmd_after_bulk_0809b6a8, "ax", %progbits
+	.section .text.scrcmd_after_bulk_0809b6e4, "ax", %progbits
 	.section .text.scrcmd_after_setmovingnpcid, "ax", %progbits
 
 	thumb_func_start ScrCmd_warpE0
