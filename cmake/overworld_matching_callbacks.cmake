@@ -123,6 +123,8 @@ add_agbcc_module(B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT_MUSIC overworld_cb2_
     SOURCE overworld DEFINES B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT_MUSIC)
 add_agbcc_module(B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT_B50 overworld_cb2_returntofieldscript_b50 NO_APPEND
     SOURCE overworld DEFINES B5954_OVERWORLD_CB2_RETURN_TO_FIELD_SCRIPT_B50)
+add_agbcc_module(B5955_OVERWORLD_BULK_08085AFC overworld_bulk_08085afc NO_APPEND
+    SOURCE overworld DEFINES B5955_OVERWORLD_BULK_08085AFC)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -172,6 +174,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setmaincallback1)\n"
     "    \"${C_BUILD_DIR}/overworld_setunusedcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setunusedcallback)\n"
+    "    \"${C_BUILD_DIR}/overworld_bulk_08085afc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08085afc)\n"
     "    \"${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_cb2_returntofieldcontinuescript)\n"
     "    \"${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescriptplaymapmusic.o\"(.text)\n"
@@ -318,6 +322,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescript.o"
         "${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescriptplaymapmusic.o"
         "${C_BUILD_DIR}/overworld_cb2_returntofieldscript_b50.o"
+        "${C_BUILD_DIR}/overworld_bulk_08085afc.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -381,4 +386,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescript.o"
         "${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescriptplaymapmusic.o"
         "${C_BUILD_DIR}/overworld_cb2_returntofieldscript_b50.o"
+        "${C_BUILD_DIR}/overworld_bulk_08085afc.o"
     VERBATIM)

@@ -3421,20 +3421,7 @@ _08085AF4: .4byte gFieldCallback
 _08085AF8: .4byte FieldCB_ReturnToFieldCableLink
 	thumb_func_end CB2_ReturnToFieldFromMultiplayer
 
-	thumb_func_start CB2_ReturnToFieldWithOpenMenu
-CB2_ReturnToFieldWithOpenMenu:
-	push {lr}
-	bl FieldClearVBlankHBlankCallbacks
-	ldr r1, _08085B10
-	ldr r0, _08085B14
-	str r0, [r1]
-	bl CB2_ReturnToField
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08085B10: .4byte gFieldCallback2
-_08085B14: .4byte FieldCB_ReturnToFieldOpenStartMenu
-	thumb_func_end CB2_ReturnToFieldWithOpenMenu
+	.section .text.overworld_after_bulk_08085afc, "ax", %progbits
 
 	.section .text.overworld_after_cb2_returntofieldcontinuescript, "ax", %progbits
 
