@@ -111,6 +111,8 @@ add_agbcc_module(B5950_OVERWORLD_CABLECLUB_STATE_CBC overworld_cableclub_state_c
     SOURCE overworld DEFINES B5950_OVERWORLD_CABLECLUB_STATE_CBC)
 add_agbcc_module(B5951_OVERWORLD_RESET_ALL_MULTIPLAYER_STATE overworld_resetallmultiplayerstate NO_APPEND
     SOURCE overworld DEFINES B5951_OVERWORLD_RESET_ALL_MULTIPLAYER_STATE)
+add_agbcc_module(B5952_OVERWORLD_CLEAR_ALL_PLAYER_KEYS overworld_clearallplayerkeys NO_APPEND
+    SOURCE overworld DEFINES B5952_OVERWORLD_CLEAR_ALL_PLAYER_KEYS)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -172,6 +174,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub080863cc)\n"
     "    \"${C_BUILD_DIR}/overworld_resetallmultiplayerstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_resetallmultiplayerstate)\n"
+    "    \"${C_BUILD_DIR}/overworld_clearallplayerkeys.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_clearallplayerkeys)\n"
     "    \"${C_BUILD_DIR}/overworld_setkeyinterceptcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setkeyinterceptcallback)\n"
     "    \"${C_BUILD_DIR}/overworld_sub08086a50.o\"(.text)\n"
@@ -288,6 +292,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_keyintercb_sendexitroomkey.o"
         "${C_BUILD_DIR}/overworld_cableclub_state_cbc.o"
         "${C_BUILD_DIR}/overworld_resetallmultiplayerstate.o"
+        "${C_BUILD_DIR}/overworld_clearallplayerkeys.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -345,4 +350,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_keyintercb_sendexitroomkey.o"
         "${C_BUILD_DIR}/overworld_cableclub_state_cbc.o"
         "${C_BUILD_DIR}/overworld_resetallmultiplayerstate.o"
+        "${C_BUILD_DIR}/overworld_clearallplayerkeys.o"
     VERBATIM)

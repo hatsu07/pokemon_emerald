@@ -4624,16 +4624,7 @@ _0808658C: .4byte sOverworldWork3
 
 	.section .text.overworld_after_resetallmultiplayerstate, "ax", %progbits
 
-	thumb_func_start ClearAllPlayerKeys
-ClearAllPlayerKeys:
-	push {lr}
-	ldr r0, _080865B0
-	bl ResetPlayerHeldKeys
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080865B0: .4byte sSpriteWork7
-	thumb_func_end ClearAllPlayerKeys
+	.section .text.overworld_after_clearallplayerkeys, "ax", %progbits
 
 
 	.section .text.overworld_after_setkeyinterceptcallback, "ax", %progbits
