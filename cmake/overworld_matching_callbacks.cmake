@@ -85,6 +85,8 @@ add_agbcc_module(B5938_OVERWORLD_KEYINTERCB_SENDNOTHING2 overworld_keyintercb_se
     SOURCE overworld DEFINES B5938_OVERWORLD_KEYINTERCB_SENDNOTHING2)
 add_agbcc_module(B5939_OVERWORLD_KEYINTERCB_SENDNOTHING overworld_keyintercb_sendnothing NO_APPEND
     SOURCE overworld DEFINES B5939_OVERWORLD_KEYINTERCB_SENDNOTHING)
+add_agbcc_module(B5940_OVERWORLD_MOVEMENTEVENTMODECB_IGNORED overworld_movementeventmodecb_ignored NO_APPEND
+    SOURCE overworld DEFINES B5940_OVERWORLD_MOVEMENTEVENTMODECB_IGNORED)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -174,6 +176,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_runterminatelinkscript)\n"
     "    \"${C_BUILD_DIR}/overworld_zeroeventobject.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zeroeventobject)\n"
+    "    \"${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_movementeventmodecb_ignored)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -223,6 +227,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_sub08086a50.o"
         "${C_BUILD_DIR}/overworld_keyintercb_sendnothing2.o"
         "${C_BUILD_DIR}/overworld_keyintercb_sendnothing.o"
+        "${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -267,4 +272,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_sub08086a50.o"
         "${C_BUILD_DIR}/overworld_keyintercb_sendnothing2.o"
         "${C_BUILD_DIR}/overworld_keyintercb_sendnothing.o"
+        "${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o"
     VERBATIM)

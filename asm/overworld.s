@@ -6409,11 +6409,7 @@ MovementEventModeCB_Normal:
 _08087358: .4byte sLinkPlayerFacingHandlers
 	thumb_func_end MovementEventModeCB_Normal
 
-	thumb_func_start MovementEventModeCB_Ignored
-MovementEventModeCB_Ignored:
-	movs r0, #1
-	bx lr
-	thumb_func_end MovementEventModeCB_Ignored
+	.section .text.overworld_after_movementeventmodecb_ignored, "ax", %progbits
 
 	thumb_func_start MovementEventModeCB_Normal_2
 MovementEventModeCB_Normal_2:
