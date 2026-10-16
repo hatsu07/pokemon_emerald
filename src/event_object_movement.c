@@ -4634,7 +4634,7 @@ u8 MovementAction_RockSmashBreak_Step1(struct BreakObstacleObject *object,
 // いわくだき破壊ステップ2
 u8 MovementAction_RockSmashBreak_Step2(struct BreakObstacleObject *object,
                                        struct BreakObstacleSprite *sprite) {
-  register u32 mask asm("r0");
+  register u32 mask ;
   register u32 invisible asm("r1");
   register u32 flags asm("r2");
 

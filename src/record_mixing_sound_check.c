@@ -179,7 +179,7 @@ void Task_InitSoundCheckMenu_CreateWindows(u8 taskId) {
 
 void Task_HandleDrawingSoundCheckMenuText(u8 taskId) {
   struct Task *task = &gTasks[taskId];
-  register u16 fillWidth asm("r6") = 0xE0;
+  register u16 fillWidth  = 0xE0;
 
   FillWindowPixelRect(1, 0x11, 0, 14, fillWidth, 12);
   PrintSoundNumber((u16)task->data[1] + 0x15D, 1);

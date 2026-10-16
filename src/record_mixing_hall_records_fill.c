@@ -114,7 +114,7 @@ void ReceiveRankingHallRecords(void *records, u32 recordSize, u32 multiplayerId)
 void GetRecordMixingDaycareMail(void *dst) {
   memcpy(sRecordMixMail, gSaveBlock1Ptr + 0x3080, 0x38);
   {
-    register u8 *src asm("r1") = gSaveBlock1Ptr + 0x310C;
+    register u8 *src  = gSaveBlock1Ptr + 0x310C;
     register u8 *dest asm("r0") = sRecordMixMail + 0x38;
 
     memcpy(dest, src, 0x38);

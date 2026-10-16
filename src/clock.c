@@ -76,7 +76,7 @@ void ReturnFromStartWallClock(void);
 
 // 時間ベースのイベントを初期化
 void InitTimeBasedEvents(void) {
-  register u32 word0 asm("r0");
+  register u32 word0 ;
   register u32 word1 asm("r1");
   register volatile u32 *lastUpdate asm("r2");
   register const volatile u32 *localTimeWords asm("r3");

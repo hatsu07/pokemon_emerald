@@ -903,7 +903,7 @@ u8 IsFirstFrameOfWeatherFadeIn(void)
 
 void LoadCustomWeatherSpritePalette(const u16 *palette)
 {
-    register u8 *weather asm("r4") = (u8 *)&gWeather;
+    register u8 *weather  = (u8 *)&gWeather;
     register u32 weatherOffset asm("r1") = 0x6D4;
     register u32 base asm("r2") = 0x80;
 

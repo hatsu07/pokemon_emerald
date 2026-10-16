@@ -114,8 +114,8 @@ else{StartMoveApplauseMeterOnscreen();gTasks[taskId].func=Task_StartNewRoundOfAp
 #include "contest_matching_round_result_text.h"
 
 void Task_PrintRoundResultText(u8 taskId) {
-register u8 *root __asm__("r2")=(u8 *)gTasks;
-register u32 offset __asm__("r1")=((((u32)taskId<<2)+(u32)taskId)<<3);
+register u8 *root =(u8 *)gTasks;
+register u32 offset =((((u32)taskId<<2)+(u32)taskId)<<3);
 struct TaskProbe *task=(struct TaskProbe *)((u32)offset+(u32)root);
 u8 effect;
 if(task->data[0]==0) {
@@ -138,7 +138,7 @@ ContestDebugDoPrint();
 
 u8 CreateJudgeSprite(void)
 {
-register u8 *root __asm__("r4");
+register u8 *root ;
 register u8 *r5 ;
 register u32 offset __asm__("r2");
 u8 id;

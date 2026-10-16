@@ -519,7 +519,7 @@ void InstallCameraPanAheadCallback(void)
 {
     sFieldCameraWork5 = CameraPanningCB_PanAhead;
     {
-        register u8 *work4 asm("r1") = sFieldCameraWork4;
+        register u8 *work4  = sFieldCameraWork4;
         register u8 value asm("r0");
         register s16 *work2 asm("r1");
         register s16 *work3 asm("r1");

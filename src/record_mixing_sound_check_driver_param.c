@@ -8,20 +8,20 @@ extern u8 Menu_GetCursorPos(void);
 void AdjustSelectedDriverParam(s8 amount) {
   s32 paramRanges[16];
   u8 cursorResult;
-  register u8 cursorPos asm("r2");
+  register u8 cursorPos ;
   register u32 cursorPosForMin asm("r5");
-  register s32 *param asm("r3");
-  register s32 value asm("r1");
-  register s32 *rangeStart asm("r6");
-  register s32 *maxParam asm("r4");
+  register s32 *param ;
+  register s32 value ;
+  register s32 *rangeStart ;
+  register s32 *maxParam ;
 
   memcpy(paramRanges, sSoundCheckParamRanges, sizeof(paramRanges));
   cursorResult = Menu_GetCursorPos();
   cursorPos = cursorResult;
   cursorPosForMin = cursorPos;
   {
-    register u32 itemAddress asm("r1") = (u32)sDriverTestMenuItems;
-    register u32 paramOffset asm("r0");
+    register u32 itemAddress  = (u32)sDriverTestMenuItems;
+    register u32 paramOffset ;
     register u32 paramAddress asm("r3");
 
     paramOffset = cursorPos << 2;
@@ -32,7 +32,7 @@ void AdjustSelectedDriverParam(s8 amount) {
   value = *param + amount;
   *param = value;
   {
-    register u32 maxOffset asm("r0");
+    register u32 maxOffset ;
 
     maxOffset = cursorPos << 1;
     maxOffset++;
@@ -41,7 +41,7 @@ void AdjustSelectedDriverParam(s8 amount) {
     asm("" : : "r"(rangeStart));
     maxParam = (s32 *)((u8 *)rangeStart + maxOffset);
     if (value > *maxParam) {
-      register u32 minOffset asm("r0");
+      register u32 minOffset ;
 
       minOffset = cursorPos << 3;
       asm("" : : "r"(minOffset));

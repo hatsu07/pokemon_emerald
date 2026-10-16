@@ -1599,7 +1599,7 @@ void BattleLoadSubstituteOrMonSpriteGfx(u8 battler, bool8 loadMonSprite)
         var = battler * 16;
         for (; i < 4; i++)
         {
-            register void *dmaSrc asm("r0") = gMonSpritesGfxPtr->sprites.ptr[position];
+            register void *dmaSrc  = gMonSpritesGfxPtr->sprites.ptr[position];
             void *dmaDst = (i * MON_PIC_SIZE) + dmaSrc;
             u32 dmaSize = MON_PIC_SIZE;
 
