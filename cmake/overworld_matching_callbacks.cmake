@@ -95,6 +95,8 @@ add_agbcc_module(B5943_OVERWORLD_MOVEMENTSTATUSHANDLER_ENTERFREEMODE overworld_m
     SOURCE overworld DEFINES B5943_OVERWORLD_MOVEMENTSTATUSHANDLER_ENTERFREEMODE)
 add_agbcc_module(B5945_OVERWORLD_BGMUSICSTOPPED overworld_bgmusicstopped NO_APPEND
     SOURCE overworld DEFINES B5945_OVERWORLD_BGMUSICSTOPPED)
+add_agbcc_module(B5946_OVERWORLD_CLEARLINKPLAYEREVENTOBJECTS overworld_clearlinkplayereventobjects NO_APPEND
+    SOURCE overworld DEFINES B5946_OVERWORLD_CLEARLINKPLAYEREVENTOBJECTS)
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -186,6 +188,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_runterminatelinkscript)\n"
     "    \"${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zerolinkplayereventobject)\n"
+    "    \"${C_BUILD_DIR}/overworld_clearlinkplayereventobjects.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_clearlinkplayereventobjects)\n"
     "    \"${C_BUILD_DIR}/overworld_zeroeventobject.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zeroeventobject)\n"
     "    \"${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o\"(.text)\n"
@@ -248,6 +252,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o"
         "${C_BUILD_DIR}/overworld_movementstatushandler_enterfreemode.o"
         "${C_BUILD_DIR}/overworld_bgmusicstopped.o"
+        "${C_BUILD_DIR}/overworld_clearlinkplayereventobjects.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -297,4 +302,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o"
         "${C_BUILD_DIR}/overworld_movementstatushandler_enterfreemode.o"
         "${C_BUILD_DIR}/overworld_bgmusicstopped.o"
+        "${C_BUILD_DIR}/overworld_clearlinkplayereventobjects.o"
     VERBATIM)

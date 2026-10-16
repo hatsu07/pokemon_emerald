@@ -5962,18 +5962,7 @@ _08087024: .4byte 0x000008D2
 
 	.section .text.overworld_after_zerolinkplayereventobject, "ax", %progbits
 
-	thumb_func_start ClearLinkPlayerEventObjects
-ClearLinkPlayerEventObjects:
-	push {lr}
-	ldr r0, _08087040
-	movs r1, #0
-	movs r2, #0x10
-	bl memset
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08087040: .4byte gLinkPlayerObjectEvents
-	thumb_func_end ClearLinkPlayerEventObjects
+	.section .text.overworld_after_clearlinkplayereventobjects, "ax", %progbits
 
 	.section .text.overworld_after_zeroeventobject, "ax", %progbits
 
