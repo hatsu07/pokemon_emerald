@@ -97,8 +97,9 @@ typedef char RibbonsSummaryPokemonSize[
 /* Canonical linker symbol address, legacy view retained. */
 extern unsigned char gMain[];
 #define gRibbonsSummaryMain (*(struct MainInputCompat *)(void *)&gMain)
-extern struct PokemonCompat gRibbonsSummaryParty[PARTY_SIZE]
-    asm("gPlayerParty");
+/* 元のC型を維持してシンボル別名を削除。 */
+extern struct PokemonCompat gPlayerParty [PARTY_SIZE];
+#define gRibbonsSummaryParty gPlayerParty
 extern u16 gKeyRepeatContinueDelay;
 extern u16 gKeyRepeatStartDelay;
 extern const struct RibbonDataCompat sRibbonData[];

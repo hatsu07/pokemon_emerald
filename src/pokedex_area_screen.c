@@ -1274,7 +1274,8 @@ struct EvolutionMainStateCompat {
   u8 state;
 };
 
-extern struct EvolutionMainStateCompat gEvolutionMainState asm("gMain");
+/* 既存の宣言を使い、互換C型だけを保持する。 */
+#define gEvolutionMainState (*(struct EvolutionMainStateCompat *)(void *)&gMain)
 
 #define EVOLUTION_MAIN_STATE gEvolutionMainState.state
 
@@ -1885,8 +1886,8 @@ struct EvolutionTradeTextFlagsCompat {
   u8 useAlternateDownArrow : 1;
   u8 rest : 6;
 };
-extern struct EvolutionTradeTextFlagsCompat
-    gEvolutionTradeTextFlags asm("gTextFlags");
+/* 既存の宣言を使い、互換C型だけを保持する。 */
+#define gEvolutionTradeTextFlags (*(struct EvolutionTradeTextFlagsCompat *)(void *)&gTextFlags)
 
 void Task_TradeEvolutionScene(u8 taskId) {
   u32 var = 0;

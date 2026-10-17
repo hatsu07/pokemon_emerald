@@ -123,8 +123,9 @@ typedef char PokemonCompatSize[
 /* Canonical linker symbol address, legacy view retained. */
 extern unsigned char gMain[];
 #define gConditionSearchMain (*(struct MainInputCompat *)(void *)&gMain)
-extern struct PokemonCompat gConditionSearchParty[PARTY_SIZE]
-    asm("gPlayerParty");
+/* 元のC型を維持してシンボル別名を削除。 */
+extern struct PokemonCompat gPlayerParty [PARTY_SIZE];
+#define gConditionSearchParty gPlayerParty
 /* Canonical linker symbol address, legacy view retained. */
 extern unsigned char gStringVar1[];
 #define gSearchStringVar1 ((u8 *)(void *)&gStringVar1)

@@ -206,7 +206,8 @@ void FillEastConnection(const struct FieldmapFillMapHeader *mapHeader,
 #define FIELDMAP_FILL_CPU_FAST_CONTROL 0x01001400
 #define FIELDMAP_FILL_CPUSET_COUNT_MASK 0x001FFFFF
 
-extern struct FieldmapPrefixMapHeader gFieldmapPrefixMapHeader __asm__("gMapHeader");
+/* 既存の宣言を使い、互換C型だけを保持する。 */
+#define gFieldmapPrefixMapHeader (*(struct FieldmapPrefixMapHeader *)(void *)&gMapHeader)
 #define gFieldmapPrefixBackupMapLayout (*(struct FieldmapPrefixBackupMapLayout *)(void *)&sRuntimeWork19)
 #define gFieldmapPrefixBackupMapData ((u16 *)(void *)&sBackupMapData)
 
