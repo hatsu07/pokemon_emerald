@@ -2198,3 +2198,10 @@ add_linker_absolute_bindings(
     [=[
 FieldSpecialsFrontierGamblerGoMessages = gBattleFrontierLounge3TextPointerTable + 0x30;
 ]=])
+
+# Batch6042: preserve the original C external EWRAM base symbol.
+add_linker_absolute_bindings(
+    "Batch6042 EWRAM_START absolute base"
+    [=[
+EWRAM_START = 0x02000000;
+]=])

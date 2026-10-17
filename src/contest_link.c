@@ -45,7 +45,6 @@ extern void LoadWirelessStatusIndicatorSpriteGfx(void);
 extern void CreateWirelessStatusIndicatorSprite(u8,u8);
 
 extern u8 EWRAM_START[];
-__asm__(".set EWRAM_START, 0x02000000");
 void CB2_StartContest(void)
 {
     switch (gMain.state) {
