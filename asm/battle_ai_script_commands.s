@@ -6222,41 +6222,8 @@ _081336F4: .4byte gBattleResources
 _081336F8: .4byte gDisableStructs
 	thumb_func_end BattleAICmd_get_protect_count
 
-	thumb_func_start BattleAICmd_nullsub_53
-BattleAICmd_nullsub_53:
-	bx lr
+	.section .text.b6055_ai_after_nullsubs, "ax", %progbits
 	.align 2, 0
-	thumb_func_end BattleAICmd_nullsub_53
-
-	thumb_func_start BattleAICmd_nullsub_54
-BattleAICmd_nullsub_54:
-	bx lr
-	.align 2, 0
-	thumb_func_end BattleAICmd_nullsub_54
-
-	thumb_func_start BattleAICmd_nullsub_55
-BattleAICmd_nullsub_55:
-	bx lr
-	.align 2, 0
-	thumb_func_end BattleAICmd_nullsub_55
-
-	thumb_func_start BattleAICmd_nullsub_56
-BattleAICmd_nullsub_56:
-	bx lr
-	.align 2, 0
-	thumb_func_end BattleAICmd_nullsub_56
-
-	thumb_func_start BattleAICmd_nullsub_57
-BattleAICmd_nullsub_57:
-	bx lr
-	.align 2, 0
-	thumb_func_end BattleAICmd_nullsub_57
-
-	thumb_func_start BattleAICmd_nullsub_2A
-BattleAICmd_nullsub_2A:
-	bx lr
-	.align 2, 0
-	thumb_func_end BattleAICmd_nullsub_2A
 
 	thumb_func_start BattleAICmd_call
 BattleAICmd_call:
