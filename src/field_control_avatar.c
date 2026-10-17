@@ -1157,8 +1157,10 @@ const u8 *GetTrainerHillTrainerScript(void) ;
 const u8 *GetEventObjectScriptPointerByEventObjectId(u8 objectEventId);
 const u8 *GetRamScript(u8 localId, const u8 *script) ;
 
-const struct FC_BgEventFrontCompat *FC_GetBackgroundEventAtPosition(
-    void *mapHeader, u16 x, u16 y, u8 elevation) __asm__("GetBackgroundEventAtPosition");
+const struct FieldControlBgEventCompat *GetBackgroundEventAtPosition( struct FieldControlMapHeaderCompat *mapHeader, u16 x, u16 y, u8 elevation);
+#define FC_GetBackgroundEventAtPosition(mapHeader, x, y, elevation) \
+    ((const struct FC_BgEventFrontCompat *)(const void *)GetBackgroundEventAtPosition( \
+        (struct FieldControlMapHeaderCompat *)(mapHeader), (x), (y), (elevation)))
 u8 FlagGet(u16 flagId);
 u8 TrySetCurSecretBase(void) ;
 
