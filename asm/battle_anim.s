@@ -841,17 +841,8 @@ _080A387A:
 _080A3880: .4byte sAnimFramesToWait
 	thumb_func_end ScriptCmd_waitbgfadein
 
-	thumb_func_start ScriptCmd_hang2
-ScriptCmd_hang2:
-	bx lr
+	.section .text.b6058_anim_after_noops, "ax", %progbits
 	.align 2, 0
-	thumb_func_end ScriptCmd_hang2
-
-	thumb_func_start ScriptCmd_stopsound
-ScriptCmd_stopsound:
-	bx lr
-	.align 2, 0
-	thumb_func_end ScriptCmd_stopsound
 
 	thumb_func_start ScriptCmd_end
 ScriptCmd_end:

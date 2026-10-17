@@ -2050,6 +2050,7 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 include("${CMAKE_SOURCE_DIR}/cmake/linker_replacements.cmake")
+include("cmake/battle_anim_noop_matching.cmake")
 include("cmake/battle_ai_nullsubs_matching.cmake")
 # Batch5816: replace raw Recorded Opponent final ELF .text selector.
 set(_B5816_OLD_SEL "${ASM_BUILD_DIR}/battle_controller_recorded_opponent.o(.text);")
