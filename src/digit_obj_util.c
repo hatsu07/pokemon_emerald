@@ -82,7 +82,7 @@ extern const u8 sTilesPerImage[][4];
 
 extern struct MainOamBufferCompat gMain;
 extern struct OamData sMainRuntimeWork5[];
-asm(".globl sMainRuntimeWork5");
+
 extern struct Sprite_JP_DigitObj gSprites[];
 extern const struct SpriteTemplate gUnusedBattleInitSprite;
 
