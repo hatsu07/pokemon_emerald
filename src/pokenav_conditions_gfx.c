@@ -186,7 +186,9 @@ typedef char MonMarkingsMenuCompat_SizeCheck[
 typedef char PokenavConditionMenuGfx_SizeCheck[
     sizeof(struct PokenavConditionMenuGfx) == 0x38AC ? 1 : -1];
 
-extern struct SpriteCompat gConditionSprites[] asm("gSprites");
+/* Legacy C type preserved; use canonical linker name. */
+extern struct SpriteCompat gSprites [];
+#define gConditionSprites gSprites
 
 extern const u16 gConditionGraphData_Pal[];
 extern const u16 gConditionText_Pal[];

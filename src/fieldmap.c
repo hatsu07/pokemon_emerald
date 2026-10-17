@@ -165,7 +165,9 @@ struct FieldmapSaveBlock1
 };
 
 extern struct FieldmapBackupMapLayout sRuntimeWork19;
-extern struct FieldmapMapHeader gFieldmapMapHeader __asm__("gMapHeader");
+/* Legacy C type preserved; use canonical linker name. */
+extern struct FieldmapMapHeader gMapHeader;
+#define gFieldmapMapHeader gMapHeader
 extern struct FieldmapMapConnectionFlags sMapConnectionFlags;
 extern struct FieldmapDirectionVector gDirectionToVectors[] ;
 extern struct FieldmapSaveBlock1 *gFieldmapSaveBlock1 __asm__("gSaveBlock1Ptr");

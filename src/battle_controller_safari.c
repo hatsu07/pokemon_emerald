@@ -150,9 +150,15 @@ extern unsigned char gSaveBlock2Ptr[];
 /* Canonical linker symbol address, legacy view retained. */
 extern unsigned char gMultiuseSpriteTemplate[];
 #define gSafariMultiuseSpriteTemplate ((u8 *)(void *)&gMultiuseSpriteTemplate)
-extern struct SafariTrainerBackPicCoordsCompat gSafariTrainerBackPicCoords[] asm("gTrainerBackPicCoords");
-extern u8 gSafariBattlerSpriteIds[] asm("gBattlerSpriteIds");
-extern struct SafariSpriteCompat gSafariSprites[] asm("gSprites");
+/* Legacy C type preserved; use canonical linker name. */
+extern struct SafariTrainerBackPicCoordsCompat gTrainerBackPicCoords [];
+#define gSafariTrainerBackPicCoords gTrainerBackPicCoords
+/* Legacy C type preserved; use canonical linker name. */
+extern u8 gBattlerSpriteIds [];
+#define gSafariBattlerSpriteIds gBattlerSpriteIds
+/* Legacy C type preserved; use canonical linker name. */
+extern struct SafariSpriteCompat gSprites [];
+#define gSafariSprites gSprites
 /* Canonical linker symbol address, legacy view retained. */
 extern unsigned char gBattleSpritesDataPtr[];
 #define gSafariBattleSpritesDataPtr (*(struct SafariBattleSpriteDataCompat * *)(void *)&gBattleSpritesDataPtr)

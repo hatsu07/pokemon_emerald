@@ -1838,7 +1838,9 @@ typedef char WallyShinyHealthboxInfoCompatSizeMustBe12[
 /* Canonical linker symbol address, legacy view retained. */
 extern unsigned char gMain[];
 #define sWallyMainCallbacks (*(struct WallyMainCallbacksCompat *)(void *)&gMain)
-extern u8 sWallyPaletteFadeRaw[] asm("gPaletteFade");
+/* Legacy C type preserved; use canonical linker name. */
+extern u8 gPaletteFade [];
+#define sWallyPaletteFadeRaw gPaletteFade
 extern u16 gSpecialVar_ItemId;
 
 void BattleMainCB2(void);

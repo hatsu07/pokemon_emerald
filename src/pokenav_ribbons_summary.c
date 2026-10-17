@@ -690,7 +690,9 @@ extern const u8 gText_PokenavMonInfo_Male[];
 extern const u8 gText_PokenavMonInfo_Female[];
 extern const u8 gText_PokenavMonInfo_Genderless[];
 
-extern struct RibbonSpriteCompat gRibbonsSummarySprites[] asm("gSprites");
+/* Legacy C type preserved; use canonical linker name. */
+extern struct RibbonSpriteCompat gSprites [];
+#define gRibbonsSummarySprites gSprites
 extern void gPriorityABattleAnimSpriteCallbackDummy(
     struct RibbonSpriteCompat *);
 
