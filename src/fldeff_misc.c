@@ -171,8 +171,13 @@ struct FldeffMiscSprite
     u8 filler04[64];
 };
 
+#if defined(FLDEFF_MISC_FUNCTION_MODE) && (defined(FLDEFF_MISC_GLITTER_MAT_SPARKLE) || defined(FLDEFF_MISC_RECORD_MIXING_SPRITE))
+extern struct Sprite gSprites[];
+#define gRecordMixingSprites gSprites
+#else
 extern struct FldeffMiscSprite gSprites[];
-extern struct Sprite gRecordMixingSprites[] __asm__("gSprites");
+#define gRecordMixingSprites ((struct Sprite *)(void *)gSprites)
+#endif
 extern struct PlayerAvatar gPlayerAvatar;
 extern struct ObjectEvent gObjectEvents[];
 extern const struct SpriteTemplate *const gFieldEffectObjectTemplatePointers[];

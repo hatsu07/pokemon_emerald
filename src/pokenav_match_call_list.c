@@ -63,7 +63,9 @@ struct MapHeaderMatchCallListCompat
 
 extern void *GetSubstructPtr(u32 substructId);
 extern s32 GetTrainerIdxByRematchIdx(u32 rematchIdx);
+#if !defined(POKENAV_MATCH_CALL_LIST_TRAINER_PIC)
 extern const u8 gTrainers[];
+#endif
 extern const u8 gTrainerClassNames[][TRAINER_CLASS_NAME_LENGTH];
 extern void MatchCall_GetNameAndDesc(u32 idx, const u8 **desc, const u8 **name);
 extern void StringFill(u8 *dest, u8 value, u32 size);
@@ -379,8 +381,8 @@ typedef char TrainerPicMatchCallListCompatSize[
 typedef char TrainerPicMatchCallListCompatPicOffset[
     ((u32)&((struct TrainerPicMatchCallListCompat *)0)->trainerPic == 0x03) ? 1 : -1];
 
-extern const struct TrainerPicMatchCallListCompat
-    gTrainerPicMatchCallList[] __asm__("gTrainers");
+extern const struct TrainerPicMatchCallListCompat gTrainers[];
+#define gTrainerPicMatchCallList gTrainers
 
 s32 GetMatchCallTrainerPic(s32 index)
 {
