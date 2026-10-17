@@ -215,8 +215,7 @@ extern void EvolutionScene(struct PokemonCompat *mon,
 extern void SetMainCallback2(void (*callback)(void));
 
 
-extern struct PaletteFadeByte7
-    gEvolutionPaletteFade asm("gPaletteFade");
+#define gEvolutionPaletteFade (*(struct PaletteFadeByte7 *)(void *)&gPaletteFade)
 extern u8 gBattleCommunication[];
 extern u8 gBattleTextBuff1[];
 extern u8 gBattleTextBuff2[];
