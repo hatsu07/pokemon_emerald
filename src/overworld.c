@@ -235,7 +235,7 @@ void InitObjectEventsReturnToField(void) {
 #elif defined(B5935_OVERWORLD_ZEROEVENTOBJECT)
 /* イベントオブジェクト領域（36バイト）をゼロ初期化する。 */
 /* agbcc の組み込み memset 宣言と衝突せず、既存の memset シンボルを呼ぶ。 */
-extern void *Overworld_Memset36(void *dest, int value, u32 count) __asm__("memset");
+#define Overworld_Memset36 memset
 void ZeroEventObject(void *object) {
     Overworld_Memset36(object, 0, 0x24);
 }
@@ -303,7 +303,7 @@ u8 BGMusicStopped(void) {
 /* リンクプレイヤー用イベント領域16バイトをゼロクリアする。 */
 extern u8 gLinkPlayerObjectEvents[];
 /* agbcc の memset 組み込み宣言と衝突しないよう別 C 名で参照。 */
-extern void *Overworld_MemsetLinkObjects(void *, int, u32) __asm__("memset");
+#define Overworld_MemsetLinkObjects memset
 void ClearLinkPlayerEventObjects(void) {
     Overworld_MemsetLinkObjects(gLinkPlayerObjectEvents, 0, 16);
 }

@@ -14,7 +14,7 @@ u8 GetMonGender(void) { return GetBoxMonGender(); }
 #elif defined(B5905_POKEMON_COPYMON)
 /* ABI: CopyMon forwards r0/r1/r2 unchanged to memcpy. */
 /* Keep GCC builtin name out of the C declaration while linking to memcpy. */
-extern void *CopyMonMemcpy(void *, const void *, u32) __asm__("memcpy");
+#define CopyMonMemcpy memcpy
 void CopyMon(void *dest, void *src, u32 size) { CopyMonMemcpy(dest, src, size); }
 #endif
 #endif

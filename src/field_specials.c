@@ -4139,8 +4139,7 @@ extern const u16 gObjectEventPal_Brendan[]
 extern const struct FieldSpecialsMauvilleSwitchCoordCompat sMauvilleGymSwitchCoords[4]
     ;
 
-extern void *FieldSpecialsMemcpy(void *dst, const void *src, u32 size)
-    __asm__("memcpy");
+#define FieldSpecialsMemcpy memcpy
 extern u8 GetMultiplayerId(void);
 extern u8 GetPlayerFacingDirection(void);
 extern u8 SpawnSpecialEventObjectParameterized(

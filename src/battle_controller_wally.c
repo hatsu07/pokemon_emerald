@@ -396,8 +396,8 @@ u32 GetMonData(struct PokemonCompat *mon, s32 field);
 extern u32 WallyGetMonDataWithDest(
     struct PokemonCompat *mon,
     s32 field,
-    void *dst)
-__asm__("GetMonData");
+    void *dst);
+#define WallyGetMonDataWithDest ((__typeof__(&WallyGetMonDataWithDest))(void *)GetMonData)
 void SetMonData(struct PokemonCompat *mon, s32 field, const void *data);
 u8 *StringCopy10(u8 *dst, const u8 *src);
 void PlayerHandleGetRawMonData(void);
