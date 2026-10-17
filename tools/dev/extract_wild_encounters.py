@@ -401,11 +401,38 @@ def already_included(source_files: list[Path], output_dir: Path, region: MapRegi
     return False
 
 
+def _render_rom_gap_bytes(rom_path: Path, start: int, end: int, indent: str,
+                          tail: str = "") -> list[str]:
+    """Preserve non-encounter ROM bytes as exact .byte source instead of .incbin.
+
+    日本版ROMの未解析領域は推測せず、入力ROMのバイト列をそのまま保持する。
+    """
+    if not (isinstance(start, int) and isinstance(end, int)
+            and isinstance(indent, str) and isinstance(tail, str)
+            and 0 <= start <= end):
+        raise ValueError("invalid wild encounter gap range")
+    with rom_path.open("rb") as stream:
+        total = stream.seek(0, 2)
+        if end > total:
+            raise ValueError("encounter gap exceeds input ROM")
+        stream.seek(start)
+        data = stream.read(end - start)
+    if len(data) != end - start:
+        raise ValueError("truncated ROM gap read")
+    lines = [
+        f"{indent}.byte " + ", ".join(f"0x{b:02X}" for b in data[i:i + 16])
+        for i in range(0, len(data), 16)
+    ]
+    if tail.strip() and lines:
+        lines[-1] += tail
+    return lines
+
+
 def patch_incbin_file(
     path: Path,
     regions: list[MapRegion],
     output_dir: Path,
-    dry_run: bool,
+    dry_run: bool, *, rom_path: Path,
 ) -> int:
     text = path.read_text(encoding="utf-8")
     replacements: list[tuple[int, int, str]] = []
@@ -431,19 +458,13 @@ def patch_incbin_file(
 
         for region in inside:
             if cursor < region.start:
-                pieces.append(
-                    f'{indent}.incbin "baserom.gba", '
-                    f"0x{cursor:x}, 0x{region.start - cursor:x}"
-                )
+                pieces.extend(_render_rom_gap_bytes(rom_path, cursor, region.start, indent))
 
             pieces.append(include_line(output_dir, region, indent))
             cursor = region.end
 
         if cursor < incbin_end:
-            pieces.append(
-                f'{indent}.incbin "baserom.gba", '
-                f"0x{cursor:x}, 0x{incbin_end - cursor:x}{tail}"
-            )
+            pieces.extend(_render_rom_gap_bytes(rom_path, cursor, incbin_end, indent, tail))
         elif tail.strip():
             # Preserve a trailing comment if the original incbin ended exactly
             # at the last extracted region.
@@ -577,7 +598,7 @@ def main() -> int:
             path,
             pending,
             args.output_dir,
-            args.dry_run,
+            args.dry_run, rom_path=args.rom,
         )
 
     # Re-scan after writes because source contents may have changed.
