@@ -10,12 +10,11 @@ typedef struct {u8 unused[10];u16 group;u16 number;u8 tail[2];} Rematch;
 extern Rematch gRematchTable[];
 extern const u8 * Overworld_GetMapHeaderByGroupAndId(u16,u16);
 u8 GetRematchTrainerLocation(u32 id) { Rematch *p=gRematchTable; return Overworld_GetMapHeaderByGroupAndId(p[id].group,p[id].number)[20]; }
-__asm__("\n\t.text\n\t.align 2, 0\n\t.size GetRematchTrainerLocation, 28\n");
 
 #elif defined(B5785_MATCH_CALL_GETTRAINERMATCHCALLID)
 extern u8 gMatchCallTrainers[];
 u32 GetTrainerMatchCallId(u32 id) { u32 n=0; const u8 *p=gMatchCallTrainers; for (;;) { if (*(const u16 *)p == id) return n; p += 20; ++n; } }
-__asm__("\n\t.text\n\t.align 2, 0\n\t.size GetTrainerMatchCallId, 32\n");
+__asm__(".size GetTrainerMatchCallId, 32");
 
 #elif defined(B5897_MATCH_CALL_DRAW_TEXTBOX_BORDER)
 /* The original Thumb wrapper forwards r0/r1/r2 without narrowing.
@@ -27,7 +26,7 @@ void MatchCall_DrawTextBoxBorder(unsigned int windowId, unsigned int tileStart, 
 {
     DrawMatchCallTextBoxBorder(windowId, tileStart, paletteNum);
 }
-__asm__("\n\t.text\n\t.align 2, 0\n\t.size MatchCall_DrawTextBoxBorder, 12\n");
+__asm__(".size MatchCall_DrawTextBoxBorder, 12");
 
 #endif
 #endif
