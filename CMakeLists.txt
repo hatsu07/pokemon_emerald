@@ -2050,6 +2050,7 @@ string(REPLACE
     LINKER_SCRIPT_CONTENT
     "${LINKER_SCRIPT_CONTENT}")
 include("${CMAKE_SOURCE_DIR}/cmake/linker_replacements.cmake")
+include("cmake/list_menu_noops_matching.cmake")
 include("cmake/slot_machine_noops_matching.cmake")
 include("cmake/slot_machine_short_matching.cmake")
 include("cmake/battle_anim_noop_matching.cmake")

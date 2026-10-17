@@ -3,11 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start Task_RedArrowCursor
-Task_RedArrowCursor:
-	bx lr
+	.section .text.b6079_list_after_1, "ax", %progbits
 	.align 2, 0
-	thumb_func_end Task_RedArrowCursor
 
 	thumb_func_start DoMysteryGiftListMenu
 DoMysteryGiftListMenu:
@@ -2506,11 +2503,8 @@ _081AF3B6:
 	.align 2, 0
 	thumb_func_end ListMenuRemoveCursorObject
 
-	thumb_func_start Task_RedOutlineCursor
-Task_RedOutlineCursor:
-	bx lr
+	.section .text.b6079_list_after_2, "ax", %progbits
 	.align 2, 0
-	thumb_func_end Task_RedOutlineCursor
 
 	thumb_func_start ListMenuGetRedOutlineCursorSpriteCount
 ListMenuGetRedOutlineCursorSpriteCount:
@@ -2956,11 +2950,8 @@ _081AF720:
 _081AF730: .4byte gSineTable
 	thumb_func_end SpriteCallback_RedArrowCursor
 
-	thumb_func_start ListMenuDummyTask
-ListMenuDummyTask:
-	bx lr
+	.section .text.b6079_list_after_3, "ax", %progbits
 	.align 2, 0
-	thumb_func_end ListMenuDummyTask
 
 	thumb_func_start ListMenuAddRedArrowCursorObject
 ListMenuAddRedArrowCursorObject:
