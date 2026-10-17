@@ -745,11 +745,8 @@ _080B38C4:
 _080B38CC: .4byte sTrainerSeeFuncList
 	thumb_func_end Task_RunTrainerSeeFuncList
 
-	thumb_func_start TrainerSeeIdle
-TrainerSeeIdle:
-	movs r0, #0
-	bx lr
-	thumb_func_end TrainerSeeIdle
+	.section .text.b6083_trainer_see_after_short, "ax", %progbits
+	.align 2, 0
 
 	thumb_func_start TrainerExclamationMark
 TrainerExclamationMark:

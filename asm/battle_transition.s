@@ -4805,11 +4805,8 @@ _08148446:
 _08148464: .4byte sMugshotTrainerPicFuncs
 	thumb_func_end SpriteCB_MugshotTrainerPic
 
-	thumb_func_start MugshotTrainerPic_Pause
-MugshotTrainerPic_Pause:
-	movs r0, #0
-	bx lr
-	thumb_func_end MugshotTrainerPic_Pause
+	.section .text.b6083_transition_after_short, "ax", %progbits
+	.align 2, 0
 
 	thumb_func_start MugshotTrainerPic_Init
 MugshotTrainerPic_Init:

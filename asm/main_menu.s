@@ -4211,11 +4211,8 @@ _0803160C: .4byte CB2_MainMenu
 _08031610: .4byte sNewGameBirchSpeechTextWindows
 	thumb_func_end CB2_NewGameBirchSpeech_ReturnFromNamingScreen
 
-	thumb_func_start SpriteCB_Null
-SpriteCB_Null:
-	bx lr
+	.section .text.b6083_main_menu_after_short, "ax", %progbits
 	.align 2, 0
-	thumb_func_end SpriteCB_Null
 
 	thumb_func_start SpriteCB_MovePlayerDownWhileShrinking
 SpriteCB_MovePlayerDownWhileShrinking:

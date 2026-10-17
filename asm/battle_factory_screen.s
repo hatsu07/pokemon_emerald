@@ -3004,11 +3004,8 @@ _0819B96A:
 	.align 2, 0
 	thumb_func_end Select_DeclineChosenMons
 
-	thumb_func_start Select_OptionSummary
-Select_OptionSummary:
-	movs r0, #0
-	bx lr
-	thumb_func_end Select_OptionSummary
+	.section .text.b6083_factory_screen_after_short, "ax", %progbits
+	.align 2, 0
 
 	thumb_func_start Select_OptionOthers
 Select_OptionOthers:
