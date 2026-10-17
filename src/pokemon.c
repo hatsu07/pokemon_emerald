@@ -10,7 +10,6 @@ u8 GetMonGender(void) { return GetBoxMonGender(); }
 
 __asm__(".size GetMonGender, 16");
 
-__asm__(".text\n\t.align 2, 0");
 
 
 #elif defined(B5905_POKEMON_COPYMON)
@@ -19,6 +18,5 @@ __asm__(".text\n\t.align 2, 0");
 extern void *CopyMonMemcpy(void *, const void *, u32) __asm__("memcpy");
 void CopyMon(void *dest, void *src, u32 size) { CopyMonMemcpy(dest, src, size); }
 __asm__(".size CopyMon, 12");
-__asm__(".text\n\t.align 2, 0");
 #endif
 #endif

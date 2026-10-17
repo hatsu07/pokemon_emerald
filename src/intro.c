@@ -10,5 +10,4 @@ void CB2_InitCopyrightScreenAfterTitleScreen(void)
 
 /* Preserve the Thumb symbol metadata and following four-byte alignment. */
 __asm__(".size CB2_InitCopyrightScreenAfterTitleScreen, 12");
-__asm__(".text\n\t.align 2, 0");
 #endif

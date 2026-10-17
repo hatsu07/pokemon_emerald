@@ -3253,7 +3253,6 @@ u8 GetMonIconPriorityByCursorPos(void) { return IsCursorInBox() ? 2 : 1; }
 
 __asm__(".size GetMonIconPriorityByCursorPos, 24");
 
-__asm__(".text\n\t.align 2, 0");
 
 #elif defined(B5774_POKEMON_STORAGE_SYSTEM_SETCURSORBOXPOSITION)
 typedef unsigned char u8;
@@ -3267,6 +3266,5 @@ void SetCursorBoxPosition(u8 x) { SetCursorPosition(0,(u8)x); }
 
 __asm__(".size SetCursorBoxPosition, 20");
 
-__asm__(".text\n\t.align 2, 0");
 
 #endif /* Pokemon Storage matching getter selectors */

@@ -8,7 +8,6 @@ u8 IsPageSwapAnimNotInProgress(void) { if (FindTaskIdByFunc(Task_HandlePageSwapA
 
 __asm__(".size IsPageSwapAnimNotInProgress, 32");
 
-__asm__(".text\n\t.align 2, 0");
 
 #elif defined(B5774_NAMING_SCREEN_SETCURSORPOS)
 extern void ShowBg(u8);
@@ -16,7 +15,6 @@ void SetCursorPos(void) { ShowBg(0); ShowBg(1); ShowBg(2); ShowBg(3); }
 
 __asm__(".size SetCursorPos, 32");
 
-__asm__(".text\n\t.align 2, 0");
 
 #endif
 #endif

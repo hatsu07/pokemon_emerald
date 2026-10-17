@@ -22,6 +22,5 @@ u8 GetRfuSendQueueLength(void) { return sRfuLinkWork8[2258]; }
 extern void rfu_syncVBlank_(void);
 void RfuVSync(void) { rfu_syncVBlank_(); }
 __asm__(".size RfuVSync, 12");
-__asm__(".text\n\t.align 2, 0");
 #endif
 #endif

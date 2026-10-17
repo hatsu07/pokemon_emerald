@@ -7,7 +7,6 @@ u8 GetPartyIdFromSelectionId_(u8 x) { return GetPartyIdFromSelectionId(x); }
 
 __asm__(".size GetPartyIdFromSelectionId_, 20");
 
-__asm__(".text\n\t.align 2, 0");
 
 #endif
 #endif

@@ -7,7 +7,6 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 
 __asm__(".size SetPocketListPositions, 28");
 
-__asm__(".text\n\t.align 2, 0");
 
 #endif
 #endif

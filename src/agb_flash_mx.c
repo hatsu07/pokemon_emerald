@@ -135,5 +135,3 @@ u16 ProgramFlashSector_MX(u16 sectorNum, u8 *src) {
 
   return result;
 }
-
-asm(".align 2, 0");

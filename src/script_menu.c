@@ -12,7 +12,6 @@ u8 IsPicboxClosed(void) { if (FindTaskIdByFunc(Task_PokemonPicWindow) == 0xff) r
 
 __asm__(".size IsPicboxClosed, 32");
 
-__asm__(".text\n\t.align 2, 0");
 
 #elif defined(B5774_SCRIPT_MENU_ISSCRIPTACTIVE)
 extern u16 gSpecialVar_Result;
@@ -20,7 +19,6 @@ u8 IsScriptActive(void) { if (gSpecialVar_Result==255) return 0; return 1; }
 
 __asm__(".size IsScriptActive, 28");
 
-__asm__(".text\n\t.align 2, 0");
 
 #endif
 #endif

@@ -7,7 +7,6 @@ void GetDomeBrainTrainerPicId(void) { ReducePlayerPartyToSelectedMons(); }
 
 __asm__(".size GetDomeBrainTrainerPicId, 12");
 
-__asm__(".text\n\t.align 2, 0");
 
 #endif
 #endif

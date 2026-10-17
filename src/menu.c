@@ -23,7 +23,6 @@ u16 GetDialogFrameBaseTileNum(void) { return (128 << 2); }
 
 __asm__(".size GetDialogFrameBaseTileNum, 8");
 
-__asm__(".text\n\t.align 2, 0");
 
 #elif defined(B5774_MENU_GETSTANDARDFRAMEBASETILENUM)
 
@@ -31,7 +30,6 @@ u16 GetStandardFrameBaseTileNum(void) { return (133 << 2); }
 
 __asm__(".size GetStandardFrameBaseTileNum, 8");
 
-__asm__(".text\n\t.align 2, 0");
 
 #elif defined(B5885_MENU_FREEALLOVERWORLDWINDOWBUFFERS)
 extern void FreeAllWindowBuffers(void);

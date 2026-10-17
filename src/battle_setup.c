@@ -31,7 +31,6 @@ void SetBattledTrainerFlag(void) { FlagSet(GetTrainerBFlag()); }
 
 __asm__(".size SetBattledTrainerFlag, 20");
 
-__asm__(".text\n\t.align 2, 0");
 
 #elif defined(B5800_BATTLE_SETUP_RESETTRAINEROPPONENTIDS)
 extern u16 gTrainerBattleOpponent_A;
