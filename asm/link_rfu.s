@@ -5236,17 +5236,8 @@ _0800E0B8: .4byte gSaveBlock1Ptr
 _0800E0BC: .4byte 0x1000004
 	thumb_func_end WipeTrainerNameRecords
 
-	thumb_func_start Debug_PrintString
-Debug_PrintString:
-	bx lr
+	.section .text.b6082_link_rfu_after_debug_noops, "ax", %progbits
 	.align 2, 0
-	thumb_func_end Debug_PrintString
-
-	thumb_func_start Debug_PrintNum
-Debug_PrintNum:
-	bx lr
-	.align 2, 0
-	thumb_func_end Debug_PrintNum
 
 	thumb_func_start ResetLinkRfuGFLayer
 ResetLinkRfuGFLayer:
