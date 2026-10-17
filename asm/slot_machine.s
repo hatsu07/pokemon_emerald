@@ -3453,11 +3453,8 @@ _0812BF6C: .4byte sSlotReelActions
 _0812BF70: .4byte gTasks
 	thumb_func_end RunSlotReelActions
 
-	thumb_func_start SlotReelAction_StayStill
-SlotReelAction_StayStill:
-	movs r0, #0
-	bx lr
-	thumb_func_end SlotReelAction_StayStill
+	.section .text.b6078_slot_after_1, "ax", %progbits
+	.align 2, 0
 
 	thumb_func_start SlotReelAction_Spin
 SlotReelAction_Spin:
@@ -10046,13 +10043,8 @@ _0812F080: .4byte gSprites
 _0812F084: .4byte sSubspriteTables_DigitalDisplay
 	thumb_func_end CreateDigitalDisplaySprite
 
-	thumb_func_start SpriteCB_DigitalDisplay_Static
-SpriteCB_DigitalDisplay_Static:
-	movs r1, #0
-	strh r1, [r0, #0x3c]
-	bx lr
+	.section .text.b6078_slot_after_2, "ax", %progbits
 	.align 2, 0
-	thumb_func_end SpriteCB_DigitalDisplay_Static
 
 	thumb_func_start SpriteCB_DigitalDisplay_Smoke
 SpriteCB_DigitalDisplay_Smoke:
