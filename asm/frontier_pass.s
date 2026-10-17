@@ -2399,11 +2399,8 @@ _080C5D18:
 _080C5D38: .4byte sPassGfx
 	thumb_func_end FreeCursorAndSymbolSprites
 
-	thumb_func_start SpriteCb_Dummy
-SpriteCb_Dummy:
-	bx lr
+	.section .text.b6080_frontier_pass_after_noop, "ax", %progbits
 	.align 2, 0
-	thumb_func_end SpriteCb_Dummy
 
 	thumb_func_start ShowFrontierMap
 ShowFrontierMap:

@@ -2562,11 +2562,8 @@ CreateTask_StartWiredTrade:
 _080B30BC: .4byte Task_StartWiredTrade
 	thumb_func_end CreateTask_StartWiredTrade
 
-	thumb_func_start Script_StartWiredTrade
-Script_StartWiredTrade:
-	bx lr
+	.section .text.b6080_cable_club_after_noop, "ax", %progbits
 	.align 2, 0
-	thumb_func_end Script_StartWiredTrade
 
 	thumb_func_start ColosseumPlayerSpotTriggered
 ColosseumPlayerSpotTriggered:

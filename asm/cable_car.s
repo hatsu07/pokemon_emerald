@@ -1434,11 +1434,8 @@ CableCarVblankCallback:
 _0815083C: .4byte sMathUtilWork
 	thumb_func_end CableCarVblankCallback
 
-	thumb_func_start SpriteCB_Cable
-SpriteCB_Cable:
-	bx lr
+	.section .text.b6080_cable_car_after_noop, "ax", %progbits
 	.align 2, 0
-	thumb_func_end SpriteCB_Cable
 
 	thumb_func_start SpriteCB_CableCar
 SpriteCB_CableCar:
