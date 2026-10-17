@@ -5,7 +5,6 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; ty
 extern void SetInitialScrollAndCursorPositions(u8);
 void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAndCursorPositions(i); } }
 
-__asm__(".size SetPocketListPositions, 28");
 
 
 #endif

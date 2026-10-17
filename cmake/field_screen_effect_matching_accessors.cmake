@@ -1,6 +1,9 @@
 # Batch5793 original-position matching C composite for field_screen_effect
 add_agbcc_module(B5793_FIELD_SCREEN_EFFECT_SETPLAYERVISIBILITY field_screen_effect_setplayervisibility NO_APPEND
-    SOURCE field_screen_effect DEFINES B5793_FIELD_SCREEN_EFFECT_SETPLAYERVISIBILITY)
+    SOURCE field_screen_effect DEFINES B5793_FIELD_SCREEN_EFFECT_SETPLAYERVISIBILITY
+    SYMBOL_SIZES
+        "SetPlayerVisibility=24"
+)
 set(B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_screen_effect_matching_partial.ld")
 file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"

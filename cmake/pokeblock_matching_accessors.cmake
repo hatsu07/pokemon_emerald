@@ -1,6 +1,9 @@
 # Batch5793 original-position matching C composite for pokeblock
 add_agbcc_module(B5793_POKEBLOCK_GETPOKEBLOCKSFEEL pokeblock_getpokeblocksfeel NO_APPEND
-    SOURCE pokeblock DEFINES B5793_POKEBLOCK_GETPOKEBLOCKSFEEL)
+    SOURCE pokeblock DEFINES B5793_POKEBLOCK_GETPOKEBLOCKSFEEL
+    SYMBOL_SIZES
+        "GetPokeblocksFeel=24"
+)
 set(B5793_POKEBLOCK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokeblock_matching_partial.ld")
 file(WRITE "${B5793_POKEBLOCK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"

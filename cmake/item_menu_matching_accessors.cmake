@@ -1,6 +1,9 @@
 # Batch5774 original-position matching C composite for item_menu
 add_agbcc_module(B5774_ITEM_MENU_SETPOCKETLISTPOSITIONS item_menu_setpocketlistpositions NO_APPEND
-    SOURCE item_menu DEFINES B5774_ITEM_MENU_SETPOCKETLISTPOSITIONS)
+    SOURCE item_menu DEFINES B5774_ITEM_MENU_SETPOCKETLISTPOSITIONS
+    SYMBOL_SIZES
+        "SetPocketListPositions=28"
+)
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"

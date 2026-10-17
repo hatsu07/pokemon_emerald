@@ -1,6 +1,9 @@
 # Batch5774 original-position matching C composite for battle_dome
 add_agbcc_module(B5774_BATTLE_DOME_GETDOMEBRAINTRAINERPICID battle_dome_getdomebraintrainerpicid NO_APPEND
-    SOURCE battle_dome DEFINES B5774_BATTLE_DOME_GETDOMEBRAINTRAINERPICID)
+    SOURCE battle_dome DEFINES B5774_BATTLE_DOME_GETDOMEBRAINTRAINERPICID
+    SYMBOL_SIZES
+        "GetDomeBrainTrainerPicId=12"
+)
 set(B5774_BATTLE_DOME_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_dome_matching_partial.ld")
 file(WRITE "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
     "SECTIONS {\n"

@@ -1,6 +1,9 @@
 # Batch5774 original-position matching C composite for naming_screen
 add_agbcc_module(B5774_NAMING_SCREEN_ISPAGESWAPANIMNOTINPROGRESS naming_screen_ispageswapanimnotinprogress NO_APPEND
-    SOURCE naming_screen DEFINES B5774_NAMING_SCREEN_ISPAGESWAPANIMNOTINPROGRESS)
+    SOURCE naming_screen DEFINES B5774_NAMING_SCREEN_ISPAGESWAPANIMNOTINPROGRESS
+    SYMBOL_SIZES
+        "IsPageSwapAnimNotInProgress=32"
+)
 add_agbcc_module(B5774_NAMING_SCREEN_SETCURSORPOS naming_screen_setcursorpos NO_APPEND
     SOURCE naming_screen DEFINES B5774_NAMING_SCREEN_SETCURSORPOS)
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")

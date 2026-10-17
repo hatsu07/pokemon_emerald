@@ -1,6 +1,9 @@
 # Batch5913: original-position C composite for intro copyright callback.
 add_agbcc_module(B5909_INTRO_CB2_INITCOPYRIGHTSCREENAFTERTITLESCREEN intro_cb2_initcopyrightscreenaftertitlescreen NO_APPEND
-    SOURCE intro DEFINES B5909_INTRO_CB2_INITCOPYRIGHTSCREENAFTERTITLESCREEN)
+    SOURCE intro DEFINES B5909_INTRO_CB2_INITCOPYRIGHTSCREENAFTERTITLESCREEN
+    SYMBOL_SIZES
+        "CB2_InitCopyrightScreenAfterTitleScreen=12"
+)
 set(B5909_INTRO_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/intro_matching_partial.ld")
 file(WRITE "${B5909_INTRO_PARTIAL_SCRIPT}"
     "SECTIONS {\n"

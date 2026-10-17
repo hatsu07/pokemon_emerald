@@ -5,7 +5,6 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; ty
 extern void ReducePlayerPartyToSelectedMons(void);
 void GetDomeBrainTrainerPicId(void) { ReducePlayerPartyToSelectedMons(); }
 
-__asm__(".size GetDomeBrainTrainerPicId, 12");
 
 
 #endif

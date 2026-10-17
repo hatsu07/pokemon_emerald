@@ -6,7 +6,6 @@ extern void Task_HandlePageSwapAnim(u8);
 extern u8 FindTaskIdByFunc(void (*)(u8));
 u8 IsPageSwapAnimNotInProgress(void) { if (FindTaskIdByFunc(Task_HandlePageSwapAnim) == 0xff) return 1; return 0; }
 
-__asm__(".size IsPageSwapAnimNotInProgress, 32");
 
 
 #elif defined(B5774_NAMING_SCREEN_SETCURSORPOS)

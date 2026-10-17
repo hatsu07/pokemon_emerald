@@ -4,6 +4,5 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; ty
 #if defined(B5793_POKEBLOCK_GETPOKEBLOCKSFEEL)
 extern u8 GetPokeblockData(void *, u8);
 u8 GetPokeblocksFeel(u8 *p) { u8 feel=(u8)GetPokeblockData((void *)p,6); if (feel>99) feel=99; return feel; }
-__asm__(".size GetPokeblocksFeel, 24");
 #endif
 #endif
