@@ -170,7 +170,9 @@ extern struct FieldmapMapHeader gMapHeader;
 #define gFieldmapMapHeader gMapHeader
 extern struct FieldmapMapConnectionFlags sMapConnectionFlags;
 extern struct FieldmapDirectionVector gDirectionToVectors[] ;
-extern struct FieldmapSaveBlock1 *gFieldmapSaveBlock1 __asm__("gSaveBlock1Ptr");
+/* Preserve the original FieldmapSaveBlock1 pointer type and sizeof. */
+extern struct FieldmapSaveBlock1 *gSaveBlock1Ptr;
+#define gFieldmapSaveBlock1 gSaveBlock1Ptr
 extern struct FieldmapCamera gCamera ;
 extern u16 sBackupMapData[];
 
