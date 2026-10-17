@@ -6,20 +6,17 @@ extern void SetLinkStandbyCallback(void);
 void SetTradeLinkStandbyCallback(void) { SetLinkStandbyCallback(); }
 
 
-__asm__(".text\n\t.align 2, 0");
 
 #elif defined(B5774_TRADE_TRYENABLENATIONALDEXFROMLINKPARTNER)
 extern void GetMultiplayerId(void);
 void TryEnableNationalDexFromLinkPartner(void) { GetMultiplayerId(); }
 
 
-__asm__(".text\n\t.align 2, 0");
 
 
 #elif defined(B5901_TRADE_LOADTRADEANIMGFX)
 /* Original 12-byte Thumb delegate: no parameter conversions. */
 extern void TradeAnimInit_LoadGfx(void);
 void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
-__asm__(".text\n\t.align 2, 0");
 #endif
 #endif
