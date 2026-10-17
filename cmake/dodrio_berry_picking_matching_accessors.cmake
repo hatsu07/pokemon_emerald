@@ -1,4 +1,9 @@
 # Batch5762 original-position matching C composite for dodrio_berry_picking
+# Batch6075: two Dodrio no-op callbacks in the existing ld -r composite.
+add_agbcc_module(B6075_DODRIO_NOP_1 dodrio_noop_1_b6075 NO_APPEND
+    SOURCE dodrio_berry_picking_noop_callbacks DEFINES B6075_DODRIO_NOP_1)
+add_agbcc_module(B6075_DODRIO_NOP_2 dodrio_noop_2_b6075 NO_APPEND
+    SOURCE dodrio_berry_picking_noop_callbacks DEFINES B6075_DODRIO_NOP_2)
 add_agbcc_module(B5762_DODRIO_BERRY_PICKING_GETGFXFUNC dodrio_berry_picking_getgfxfunc NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B5762_DODRIO_BERRY_PICKING_GETGFXFUNC)
 add_agbcc_module(B5762_DODRIO_BERRY_PICKING_GETPLAYAGAINSTATE dodrio_berry_picking_getplayagainstate NO_APPEND
@@ -14,8 +19,12 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getnumplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_getnumplayers)\n"
+    "    \"${C_BUILD_DIR}/dodrio_noop_1_b6075.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6075_dodrio_after_1)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_freeallwindowbuffers_.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_freeallwindowbuffers_)\n"
+    "    \"${C_BUILD_DIR}/dodrio_noop_2_b6075.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6075_dodrio_after_2)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getgfxfunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_getgfxfunc)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getplayagainstate.o\"(.text)\n"
@@ -27,11 +36,15 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/dodrio_berry_picking_matching.o"
         "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
+        "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
+        "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_getnumplayers.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_getgfxfunc.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_getplayagainstate.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_freeallwindowbuffers_.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
+        "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
+        "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_getnumplayers.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_getgfxfunc.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_getplayagainstate.o"

@@ -8065,11 +8065,8 @@ _08028404: .4byte sDodrioSpriteIds
 _08028408: .4byte gSprites
 	thumb_func_end SetDodrioAnim
 
-	thumb_func_start nullsub_15
-nullsub_15:
-	bx lr
+	.section .text.b6075_dodrio_after_1, "ax", %progbits
 	.align 2, 0
-	thumb_func_end nullsub_15
 
 	thumb_func_start InitStatusBarPos
 InitStatusBarPos:
@@ -12010,11 +12007,8 @@ _0802A414: .4byte sGfx
 _0802A418: .4byte 0x3004
 	thumb_func_end StopGfxFuncs
 
-	thumb_func_start GfxIdle
-GfxIdle:
-	bx lr
+	.section .text.b6075_dodrio_after_2, "ax", %progbits
 	.align 2, 0
-	thumb_func_end GfxIdle
 
 	thumb_func_start SetGfxFunc
 SetGfxFunc:
