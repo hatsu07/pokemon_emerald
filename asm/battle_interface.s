@@ -968,11 +968,8 @@ DestoryHealthboxSprite:
 _08072490: .4byte gSprites
 	thumb_func_end DestoryHealthboxSprite
 
-	thumb_func_start DummyBattleInterfaceFunc
-DummyBattleInterfaceFunc:
-	bx lr
+	.section .text.b6071_interface_after_dummy, "ax", %progbits
 	.align 2, 0
-	thumb_func_end DummyBattleInterfaceFunc
 
 	thumb_func_start UpdateOamPriorityInAllHealthboxes
 UpdateOamPriorityInAllHealthboxes:
