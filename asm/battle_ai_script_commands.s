@@ -3523,17 +3523,8 @@ _081322E4:
 	bx r0
 	thumb_func_end BattleAICmd_if_user_doesnt_go
 
-	thumb_func_start BattleAICmd_nullsub_2B
-BattleAICmd_nullsub_2B:
-	bx lr
+	.section .text.b6057_ai_after_pair_a, "ax", %progbits
 	.align 2, 0
-	thumb_func_end BattleAICmd_nullsub_2B
-
-	thumb_func_start BattleAICmd_nullsub_32
-BattleAICmd_nullsub_32:
-	bx lr
-	.align 2, 0
-	thumb_func_end BattleAICmd_nullsub_32
 
 	thumb_func_start BattleAICmd_count_usable_party_mons
 BattleAICmd_count_usable_party_mons:
