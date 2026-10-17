@@ -4190,17 +4190,8 @@ _081327FC:
 	.align 2, 0
 	thumb_func_end BattleAICmd_if_type_effectiveness
 
-	thumb_func_start BattleAICmd_nullsub_33
-BattleAICmd_nullsub_33:
-	bx lr
+	.section .text.b6057_ai_after_pair_b, "ax", %progbits
 	.align 2, 0
-	thumb_func_end BattleAICmd_nullsub_33
-
-	thumb_func_start BattleAICmd_nullsub_52
-BattleAICmd_nullsub_52:
-	bx lr
-	.align 2, 0
-	thumb_func_end BattleAICmd_nullsub_52
 
 	thumb_func_start BattleAICmd_if_status_in_party
 BattleAICmd_if_status_in_party:

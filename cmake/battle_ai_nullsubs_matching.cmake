@@ -49,3 +49,24 @@ if(NOT B6057_AI_PAIR_A_C_OBJECT STREQUAL "${C_BUILD_DIR}/battle_ai_nullsubs_pair
     message(FATAL_ERROR "Batch6057 pair A unexpected AGBCC object")
 endif()
 list(APPEND ALL_OBJECTS "${B6057_AI_PAIR_A_C_OBJECT}")
+
+# Batch6057: matching-C replacement for original-position battle AI pair B.
+add_agbcc_module(B6057_AI_PAIR_B battle_ai_nullsubs_pair_b_b6057 NO_APPEND
+    SOURCE battle_ai_script_commands_nullsubs_pair_b DEFINES B6057_AI_PAIR_B)
+set(B6057_B_OLD "${ASM_BUILD_DIR}/battle_ai_script_commands.o(.text.b6057_ai_after_pair_a);")
+set(B6057_B_NEW "${ASM_BUILD_DIR}/battle_ai_script_commands.o(.text.b6057_ai_after_pair_a);
+        ${C_BUILD_DIR}/battle_ai_nullsubs_pair_b_b6057.o(.text);
+        ${ASM_BUILD_DIR}/battle_ai_script_commands.o(.text.b6057_ai_after_pair_b);")
+string(FIND "${LINKER_SCRIPT_CONTENT}" "${B6057_B_OLD}" B6057_B_LOC)
+if(B6057_B_LOC EQUAL -1)
+    message(FATAL_ERROR "Batch6057 pair B original linker seam not found")
+endif()
+string(REPLACE "${B6057_B_OLD}" "${B6057_B_NEW}"
+    LINKER_SCRIPT_CONTENT "${LINKER_SCRIPT_CONTENT}")
+if(NOT DEFINED B6057_AI_PAIR_B_C_OBJECT)
+    message(FATAL_ERROR "Batch6057 pair B missing AGBCC object")
+endif()
+if(NOT B6057_AI_PAIR_B_C_OBJECT STREQUAL "${C_BUILD_DIR}/battle_ai_nullsubs_pair_b_b6057.o")
+    message(FATAL_ERROR "Batch6057 pair B unexpected AGBCC object")
+endif()
+list(APPEND ALL_OBJECTS "${B6057_AI_PAIR_B_C_OBJECT}")
