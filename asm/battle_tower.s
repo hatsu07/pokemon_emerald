@@ -4185,17 +4185,8 @@ _08163FF8: .4byte 0x00000CB2
 _08163FFC: .4byte 0x00000CA8
 	thumb_func_end SaveBattleTowerProgress
 
-	thumb_func_start BattleTowerNop1
-BattleTowerNop1:
-	bx lr
+	.section .text.b6066_tower_after_noops, "ax", %progbits
 	.align 2, 0
-	thumb_func_end BattleTowerNop1
-
-	thumb_func_start BattleTowerNop2
-BattleTowerNop2:
-	bx lr
-	.align 2, 0
-	thumb_func_end BattleTowerNop2
 
 	thumb_func_start GetApprenticeMultiPartnerParty
 GetApprenticeMultiPartnerParty:
