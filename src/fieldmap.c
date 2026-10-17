@@ -179,7 +179,7 @@ extern u16 sBackupMapData[0x2800];
 // The JP ROM uses the zero word at +8 of this connection table as dummy connection flags.
 extern const u8 gMapConnections_BattleFrontier_OutsideEast[] ;
 
-const struct FieldmapFillMapHeader *fieldmap_fill_get_mapheader(const struct FieldmapFillMapConnection *connection) __asm__("mapconnection_get_mapheader");
+#define fieldmap_fill_get_mapheader ((const struct FieldmapFillMapHeader * (*)(const struct FieldmapFillMapConnection *connection))mapconnection_get_mapheader)
 void CpuFastSet(const void *src, void *dest, u32 mode);
 void CpuSet(const void *src, void *dest, u32 mode);
 

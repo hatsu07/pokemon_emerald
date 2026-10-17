@@ -689,8 +689,7 @@ void Task_RunTimeBasedEvents(u8 taskId)
  * owner-local alias so the pre-existing canonical s16 declaration is not
  * changed for unrelated callers.
  */
-void FieldTasksDrawMetatileCompat(s32 x, s32 y)
-    __asm__("CurrentMapDrawMetatileAt");
+#define FieldTasksDrawMetatileCompat ((void (*)(s32 x, s32 y))CurrentMapDrawMetatileAt)
 const struct PacifidlogMetatileOffsets *
 GetPacifidlogBridgeMetatileOffsets(
     const struct PacifidlogMetatileOffsets *offsets,

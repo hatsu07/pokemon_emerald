@@ -113,8 +113,7 @@ u8 GetPlayerAvatarFlags(void);
 void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
 u16 VarGet(u16 varId);
 u8 MapGridGetMetatileBehaviorAt(s16 x, s16 y);
-u32 FldeffMiscMapGridGetMetatileBehaviorAt(s16 x, s16 y)
-    __asm__("MapGridGetMetatileBehaviorAt");
+#define FldeffMiscMapGridGetMetatileBehaviorAt ((u32 (*)(s16 x, s16 y))MapGridGetMetatileBehaviorAt)
 bool8 MetatileBehavior_IsSecretBaseCave(u8 behavior);
 bool8 MetatileBehavior_IsSecretBaseTree(u8 behavior);
 bool8 MetatileBehavior_IsSecretBaseShrub(u8 behavior);
@@ -135,8 +134,7 @@ extern const u8 gText_Silver[];
 
 void ScriptContext2_Enable(void);
 u32 MapGridGetMetatileIdAt(s32 x, s32 y);
-void FldeffMiscCurrentMapDrawMetatileAt(s32 x, s32 y)
-    __asm__("CurrentMapDrawMetatileAt");
+#define FldeffMiscCurrentMapDrawMetatileAt ((void (*)(s32 x, s32 y))CurrentMapDrawMetatileAt)
 u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, u8 mode, u8 n);
 u8 *StringCopy(u8 *dest, const u8 *src);
 bool8 VarSet(u16 varId, u16 value);
@@ -159,8 +157,7 @@ void Task_SecretBasePCTurnOn(u8 taskId);
 extern s16 sTaskWork1[][20];
 void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatileId);
 void CurrentMapDrawMetatileAt(s16 x, s16 y);
-void FldeffMiscBreakableDoorCurrentMapDrawMetatileAt(s32 x, s32 y)
-    __asm__("CurrentMapDrawMetatileAt");
+#define FldeffMiscBreakableDoorCurrentMapDrawMetatileAt ((void (*)(s32 x, s32 y))CurrentMapDrawMetatileAt)
 void FieldEffectActiveListRemove(u8 id);
 u32 FieldEffectStart(u8 id);
 void AdjustSecretPowerSpritePixelOffsets(void);

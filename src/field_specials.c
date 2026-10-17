@@ -1315,7 +1315,7 @@ void IncrementGameStat(u8 statId);
 void TryPutSpotTheCutiesOnAir(struct PokemonCompat *mon, u8 ribbonField);
 void SetMonData(struct PokemonCompat *mon, s32 field, const void *data);
 u16 GetMonEVCount(struct PokemonCompat *mon);
-extern u32 GetMonDataWithExtraArg() __asm__("GetMonData");
+#define GetMonDataWithExtraArg ((u32 (*)())GetMonData)
 
 #define MON_DATA_EFFORT_RIBBON_JP 0x47
 #define GAME_STAT_RECEIVED_RIBBONS_JP 0x2A
@@ -3610,9 +3610,7 @@ extern void SetMainCallback2(void (*callback)(void));
 extern void ScriptContext2_Enable(void);
 extern u8 TestPlayerAvatarFlags(u8 flags)
     ;
-extern u8 *FieldSpecialsConvertIntToDecimalStringN(
-    u8 *str, s32 value, u8 mode, u8 n)
-    __asm__("ConvertIntToDecimalStringN");
+#define FieldSpecialsConvertIntToDecimalStringN ((u8 * (*)(u8 *str, s32 value, u8 mode, u8 n))ConvertIntToDecimalStringN)
 extern u8 *StringAppend(u8 *dst, const u8 *src)
     ;
 extern u8 *StringCopy(u8 *dst, const u8 *src);

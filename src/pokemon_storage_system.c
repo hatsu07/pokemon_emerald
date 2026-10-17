@@ -2302,7 +2302,7 @@ struct PokemonStorageDataAccessorsCompat
 extern struct PokemonStorageDataAccessorsCompat *gPokemonStoragePtr;
 
 u32 GetBoxMonData(void *boxMon, s32 field);
-u32 GetBoxMonDataWithBuffer(void *boxMon, s32 field, void *dst) __asm__("GetBoxMonData");
+#define GetBoxMonDataWithBuffer ((u32 (*)(void *boxMon, s32 field, void *dst))GetBoxMonData)
 void SetBoxMonData(void *boxMon, s32 field, const void *value);
 u8 GetLevelFromBoxMonExp(struct PokemonStorageDataAccessorsBoxMonCompat *boxMon);
 
@@ -2592,7 +2592,7 @@ struct PokemonStorageGeneralUtilityCompat
 
 extern struct PokemonStorageGeneralUtilityCompat *gPokemonStoragePtr;
 u32 GetBoxMonData(void *boxMon, s32 field);
-u32 GetBoxMonDataWithBuffer(void *boxMon, s32 field, u8 *data) __asm__("GetBoxMonData");
+#define GetBoxMonDataWithBuffer ((u32 (*)(void *boxMon, s32 field, u8 *data))GetBoxMonData)
 
 bool8 CheckFreePokemonStorageSpace(void)
 {
