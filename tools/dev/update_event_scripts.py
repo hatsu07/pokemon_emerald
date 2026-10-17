@@ -43,7 +43,29 @@ def find_block_for_texts(blocks, first_offset, last_offset):
             return block
     return None
 
-def update_event_scripts(event_scripts_path, text_file, text_range, output_path=None):
+def _render_event_script_gap_bytes(rom_path, start, end):
+    """Preserve event-script non-text bytes exactly as assembler .byte directives.
+
+    日本版ROMの未解析領域は推測せず、入力ROMの値をそのまま保持する。
+    """
+    if (not isinstance(start, int) or not isinstance(end, int)
+            or not 0 <= start <= end):
+        raise ValueError("invalid event script gap range")
+    with open(rom_path, "rb") as stream:
+        total = stream.seek(0, 2)
+        if end > total:
+            raise ValueError("event script gap exceeds input ROM")
+        stream.seek(start)
+        data = stream.read(end - start)
+    if len(data) != end - start:
+        raise ValueError("truncated event script gap read")
+    return "\n".join(
+        "\t.byte " + ", ".join(f"0x{byte:02X}" for byte in data[i:i + 16])
+        for i in range(0, len(data), 16)
+    )
+
+
+def update_event_scripts(event_scripts_path, text_file, text_range, output_path=None, rom_path="baserom.gba"):
     """event_scripts.sを更新してテキスト.incを組み込む"""
     content, blocks = parse_event_scripts(event_scripts_path)
     
@@ -64,17 +86,21 @@ def update_event_scripts(event_scripts_path, text_file, text_range, output_path=
     after_size = block_end - last_offset
     
     # 新しいブロック定義を作成
+    if not block_start <= first_offset <= last_offset <= block_end:
+        raise ValueError("text selection exceeds event script block")
+    before_byte_lines = _render_event_script_gap_bytes(rom_path, block_start, first_offset)
+    after_byte_lines = _render_event_script_gap_bytes(rom_path, last_offset, block_end)
     new_block_def = f"""
 	.globl {target_block['label']}
 {target_block['label']}: @ {target_block['gba_addr']}
-	.incbin "baserom.gba", 0x{block_start:06x}, 0x{before_size:x}
+{before_byte_lines}
 
 	@ テキスト化（Phase 2）
 	.include "{text_file}"
 
 	.globl RecoveredEventScript_JP_08{last_offset:06X}
 RecoveredEventScript_JP_08{last_offset:06X}: @ 0x8{last_offset:06X}
-	.incbin "baserom.gba", 0x{last_offset:06x}, 0x{after_size:x}
+{after_byte_lines}
 """
     
     # 元のブロックを置換
@@ -100,10 +126,11 @@ def main():
     parser.add_argument('--last-offset', type=lambda x: int(x, 16), required=True, help='テキスト終了ROMオフセット（16進数）')
     parser.add_argument('--output', help='出力ファイルパス（省略時は上書き）')
     
+    parser.add_argument('--rom', default='baserom.gba', help='入力する日本版ROMのパス')
     args = parser.parse_args()
     
     text_range = (args.first_offset, args.last_offset)
-    success = update_event_scripts(args.event_scripts, args.text_file, text_range, args.output)
+    success = update_event_scripts(args.event_scripts, args.text_file, text_range, args.output, args.rom)
     
     if not success:
         sys.exit(1)
