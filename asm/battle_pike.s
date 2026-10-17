@@ -495,17 +495,8 @@ _081A71D8: .4byte 0x00000CA8
 _081A71DC: .4byte 0x00000CA9
 	thumb_func_end SavePikeChallenge
 
-	thumb_func_start PikeDummy1
-PikeDummy1:
-	bx lr
+	.section .text.b6065_pike_after_noops, "ax", %progbits
 	.align 2, 0
-	thumb_func_end PikeDummy1
-
-	thumb_func_start PikeDummy2
-PikeDummy2:
-	bx lr
-	.align 2, 0
-	thumb_func_end PikeDummy2
 
 	thumb_func_start GetRoomInflictedStatus
 GetRoomInflictedStatus:
