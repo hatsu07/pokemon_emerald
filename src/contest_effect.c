@@ -30,7 +30,7 @@ void ContestEffect_WorsenConditionOfPrevMons(void)
 
 u8 WasAtLeastOneOpponentJammed(void)
 {
-    register int flagMask __asm__("r4");
+    register int flagMask;
     u8 flagByte;
     s16 results[4];
     int n;
@@ -319,9 +319,9 @@ void ContestEffect_StartleFrontMon(void)
 {
 int result = 0;
 u8 rank;
-register struct ContestResourcesProbe **gref __asm__("r5") = &gContestResources;
+register struct ContestResourcesProbe **gref = &gContestResources;
 struct ContestRuntimeProbe *runtime = (*gref)->runtime;
-register u8 me __asm__("r4") = runtime->currentContestant;
+register u8 me = runtime->currentContestant;
 register u8 *rankAddr __asm__("r3") = runtime->turnOrder + me;
 rank = *rankAddr;
 if (rank != 0) {
