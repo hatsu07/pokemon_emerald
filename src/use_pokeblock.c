@@ -5,7 +5,6 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; ty
 extern u8 GetPartyIdFromSelectionId(u8);
 u8 GetPartyIdFromSelectionId_(u8 x) { return GetPartyIdFromSelectionId(x); }
 
-__asm__(".size GetPartyIdFromSelectionId_, 20");
 
 
 #endif

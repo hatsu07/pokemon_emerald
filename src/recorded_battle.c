@@ -41,7 +41,6 @@ u8 *GetRecordedBattleEasyChatSpeech(void) { return &sRecordedBattleEasyChatSpeec
 
 u8 GetNextRecordedDataByte(const u8 *data, u8 *position, u8 *remaining) { --*remaining; return data[(*position)++]; }
 
-__asm__(".size GetNextRecordedDataByte, 24");
 
 __asm__(".text\n\t.align 2, 0");
 

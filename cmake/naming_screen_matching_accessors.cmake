@@ -5,7 +5,10 @@ add_agbcc_module(B5774_NAMING_SCREEN_ISPAGESWAPANIMNOTINPROGRESS naming_screen_i
         "IsPageSwapAnimNotInProgress=32"
 )
 add_agbcc_module(B5774_NAMING_SCREEN_SETCURSORPOS naming_screen_setcursorpos NO_APPEND
-    SOURCE naming_screen DEFINES B5774_NAMING_SCREEN_SETCURSORPOS)
+    SOURCE naming_screen DEFINES B5774_NAMING_SCREEN_SETCURSORPOS
+    SYMBOL_SIZES
+        "SetCursorPos=32"
+)
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"

@@ -10,14 +10,12 @@ extern void Task_PokemonPicWindow(u8);
 extern u8 FindTaskIdByFunc(void (*)(u8));
 u8 IsPicboxClosed(void) { if (FindTaskIdByFunc(Task_PokemonPicWindow) == 0xff) return 1; return 0; }
 
-__asm__(".size IsPicboxClosed, 32");
 
 
 #elif defined(B5774_SCRIPT_MENU_ISSCRIPTACTIVE)
 extern u16 gSpecialVar_Result;
 u8 IsScriptActive(void) { if (gSpecialVar_Result==255) return 0; return 1; }
 
-__asm__(".size IsScriptActive, 28");
 
 
 #endif

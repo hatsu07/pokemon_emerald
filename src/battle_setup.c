@@ -29,7 +29,6 @@ extern u16 GetTrainerBFlag(void);
 extern void FlagSet(u16);
 void SetBattledTrainerFlag(void) { FlagSet(GetTrainerBFlag()); }
 
-__asm__(".size SetBattledTrainerFlag, 20");
 
 
 #elif defined(B5800_BATTLE_SETUP_RESETTRAINEROPPONENTIDS)

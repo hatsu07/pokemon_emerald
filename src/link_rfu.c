@@ -21,6 +21,5 @@ u8 GetRfuSendQueueLength(void) { return sRfuLinkWork8[2258]; }
 /* Original 12-byte Thumb delegate: no parameter conversions. */
 extern void rfu_syncVBlank_(void);
 void RfuVSync(void) { rfu_syncVBlank_(); }
-__asm__(".size RfuVSync, 12");
 #endif
 #endif

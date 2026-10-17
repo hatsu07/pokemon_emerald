@@ -5,7 +5,6 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; ty
 extern void SetLinkStandbyCallback(void);
 void SetTradeLinkStandbyCallback(void) { SetLinkStandbyCallback(); }
 
-__asm__(".size SetTradeLinkStandbyCallback, 12");
 
 __asm__(".text\n\t.align 2, 0");
 
@@ -13,7 +12,6 @@ __asm__(".text\n\t.align 2, 0");
 extern void GetMultiplayerId(void);
 void TryEnableNationalDexFromLinkPartner(void) { GetMultiplayerId(); }
 
-__asm__(".size TryEnableNationalDexFromLinkPartner, 12");
 
 __asm__(".text\n\t.align 2, 0");
 
@@ -22,7 +20,6 @@ __asm__(".text\n\t.align 2, 0");
 /* Original 12-byte Thumb delegate: no parameter conversions. */
 extern void TradeAnimInit_LoadGfx(void);
 void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
-__asm__(".size LoadTradeAnimGfx, 12");
 __asm__(".text\n\t.align 2, 0");
 #endif
 #endif

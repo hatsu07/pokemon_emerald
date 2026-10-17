@@ -8,7 +8,10 @@ add_agbcc_module(B5762_LINK_RFU_ISUNIONROOMLISTENTASKACTIVE link_rfu_isunionroom
 add_agbcc_module(B5798_LINK_RFU_GETRFUSENDQUEUELENGTH link_rfu_getrfusendqueuelength NO_APPEND
     SOURCE link_rfu DEFINES B5798_LINK_RFU_GETRFUSENDQUEUELENGTH)
 add_agbcc_module(B5901_LINK_RFU_RFUVSYNC link_rfu_rfuvsync NO_APPEND
-    SOURCE link_rfu DEFINES B5901_LINK_RFU_RFUVSYNC)
+    SOURCE link_rfu DEFINES B5901_LINK_RFU_RFUVSYNC
+    SYMBOL_SIZES
+        "RfuVSync=12"
+)
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"

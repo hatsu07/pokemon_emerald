@@ -19,9 +19,15 @@ add_agbcc_module(PSS_GET_NUM_PARTY_SPRITES_COMPACTING pokemon_storage_getnumpart
 add_agbcc_module(PSS_GET_MOVING_ITEM pokemon_storage_getmovingitem NO_APPEND
     SOURCE pokemon_storage_system DEFINES PSS_GET_MOVING_ITEM)
 add_agbcc_module(B5774_POKEMON_STORAGE_SYSTEM_GETMONICONPRIORITYBYCURSORPOS pokemon_storage_getmoniconprioritybycursorpos NO_APPEND
-    SOURCE pokemon_storage_system DEFINES B5774_POKEMON_STORAGE_SYSTEM_GETMONICONPRIORITYBYCURSORPOS)
+    SOURCE pokemon_storage_system DEFINES B5774_POKEMON_STORAGE_SYSTEM_GETMONICONPRIORITYBYCURSORPOS
+    SYMBOL_SIZES
+        "GetMonIconPriorityByCursorPos=24"
+)
 add_agbcc_module(B5774_POKEMON_STORAGE_SYSTEM_SETCURSORBOXPOSITION pokemon_storage_setcursorboxposition NO_APPEND
-    SOURCE pokemon_storage_system DEFINES B5774_POKEMON_STORAGE_SYSTEM_SETCURSORBOXPOSITION)
+    SOURCE pokemon_storage_system DEFINES B5774_POKEMON_STORAGE_SYSTEM_SETCURSORBOXPOSITION
+    SYMBOL_SIZES
+        "SetCursorBoxPosition=20"
+)
 set(PSS_GETTER_RELINK_LD "${CMAKE_BINARY_DIR}/pokemon_storage_matching_getter_partial.ld")
 file(WRITE "${PSS_GETTER_RELINK_LD}"
     "SECTIONS {\n"

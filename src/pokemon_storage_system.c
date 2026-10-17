@@ -3251,7 +3251,6 @@ typedef signed int s32;
 extern u8 IsCursorInBox(void);
 u8 GetMonIconPriorityByCursorPos(void) { return IsCursorInBox() ? 2 : 1; }
 
-__asm__(".size GetMonIconPriorityByCursorPos, 24");
 
 
 #elif defined(B5774_POKEMON_STORAGE_SYSTEM_SETCURSORBOXPOSITION)
@@ -3264,7 +3263,6 @@ typedef signed int s32;
 extern void SetCursorPosition(u8,u8);
 void SetCursorBoxPosition(u8 x) { SetCursorPosition(0,(u8)x); }
 
-__asm__(".size SetCursorBoxPosition, 20");
 
 
 #endif /* Pokemon Storage matching getter selectors */

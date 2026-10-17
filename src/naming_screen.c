@@ -12,7 +12,6 @@ u8 IsPageSwapAnimNotInProgress(void) { if (FindTaskIdByFunc(Task_HandlePageSwapA
 extern void ShowBg(u8);
 void SetCursorPos(void) { ShowBg(0); ShowBg(1); ShowBg(2); ShowBg(3); }
 
-__asm__(".size SetCursorPos, 32");
 
 
 #endif

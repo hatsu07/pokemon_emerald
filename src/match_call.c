@@ -14,7 +14,6 @@ u8 GetRematchTrainerLocation(u32 id) { Rematch *p=gRematchTable; return Overworl
 #elif defined(B5785_MATCH_CALL_GETTRAINERMATCHCALLID)
 extern u8 gMatchCallTrainers[];
 u32 GetTrainerMatchCallId(u32 id) { u32 n=0; const u8 *p=gMatchCallTrainers; for (;;) { if (*(const u16 *)p == id) return n; p += 20; ++n; } }
-__asm__(".size GetTrainerMatchCallId, 32");
 
 #elif defined(B5897_MATCH_CALL_DRAW_TEXTBOX_BORDER)
 /* The original Thumb wrapper forwards r0/r1/r2 without narrowing.
@@ -26,7 +25,6 @@ void MatchCall_DrawTextBoxBorder(unsigned int windowId, unsigned int tileStart, 
 {
     DrawMatchCallTextBoxBorder(windowId, tileStart, paletteNum);
 }
-__asm__(".size MatchCall_DrawTextBoxBorder, 12");
 
 #endif
 #endif

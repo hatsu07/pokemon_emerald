@@ -21,7 +21,10 @@ add_agbcc_module(RECORDED_BATTLE_GET_APPRENTICE_ID recorded_battle_getrecordedba
 add_agbcc_module(RECORDED_BATTLE_GET_EASY_CHAT_SPEECH recorded_battle_getrecordedbattleeasychatspeech NO_APPEND
     SOURCE recorded_battle DEFINES RECORDED_BATTLE_GET_EASY_CHAT_SPEECH)
 add_agbcc_module(B5774_RECORDED_BATTLE_GETNEXTRECORDEDDATABYTE recorded_battle_getnextrecordeddatabyte NO_APPEND
-    SOURCE recorded_battle DEFINES B5774_RECORDED_BATTLE_GETNEXTRECORDEDDATABYTE)
+    SOURCE recorded_battle DEFINES B5774_RECORDED_BATTLE_GETNEXTRECORDEDDATABYTE
+    SYMBOL_SIZES
+        "GetNextRecordedDataByte=24"
+)
 set(RECORDED_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/recorded_battle_matching_partial.ld")
 file(WRITE "${RECORDED_PARTIAL_SCRIPT}"
     "SECTIONS {\n"

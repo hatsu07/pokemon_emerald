@@ -1,6 +1,9 @@
 # Batch5774 original-position matching C composite for use_pokeblock
 add_agbcc_module(B5774_USE_POKEBLOCK_GETPARTYIDFROMSELECTIONID_ use_pokeblock_getpartyidfromselectionid_ NO_APPEND
-    SOURCE use_pokeblock DEFINES B5774_USE_POKEBLOCK_GETPARTYIDFROMSELECTIONID_)
+    SOURCE use_pokeblock DEFINES B5774_USE_POKEBLOCK_GETPARTYIDFROMSELECTIONID_
+    SYMBOL_SIZES
+        "GetPartyIdFromSelectionId_=20"
+)
 set(B5774_USE_POKEBLOCK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/use_pokeblock_matching_partial.ld")
 file(WRITE "${B5774_USE_POKEBLOCK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"

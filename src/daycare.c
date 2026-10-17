@@ -19,13 +19,11 @@ u8 GetDaycareCompatibilityScoreFromSave(void) { return GetDaycareCompatibilitySc
 extern void GetMonData(void *,u32,void *);
 extern u8 * StringCopy10(u8 *,const u8 *);
 u8 * GetBoxMonNick(void * mon, u8 *dst) { u8 nick[20]; GetMonData(mon,2,nick); return (u8 *)StringCopy10(dst,nick); }
-__asm__(".size GetBoxMonNick, 32");
 
 #elif defined(B5781_DAYCARE_GETMONNICK)
 extern void GetBoxMonData(void *,u32,void *);
 extern u8 * StringCopy10(u8 *,const u8 *);
 u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); return (u8 *)StringCopy10(dst,nick); }
-__asm__(".size GetMonNick, 32");
 
 #endif
 #endif

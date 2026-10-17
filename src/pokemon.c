@@ -8,7 +8,6 @@ u8 GetNatureFromPersonality(u32 value) { return value%25; }
 extern u8 GetBoxMonGender(void);
 u8 GetMonGender(void) { return GetBoxMonGender(); }
 
-__asm__(".size GetMonGender, 16");
 
 
 
@@ -17,6 +16,5 @@ __asm__(".size GetMonGender, 16");
 /* Keep GCC builtin name out of the C declaration while linking to memcpy. */
 extern void *CopyMonMemcpy(void *, const void *, u32) __asm__("memcpy");
 void CopyMon(void *dest, void *src, u32 size) { CopyMonMemcpy(dest, src, size); }
-__asm__(".size CopyMon, 12");
 #endif
 #endif
