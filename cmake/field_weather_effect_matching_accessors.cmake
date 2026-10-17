@@ -1,4 +1,7 @@
 # Batch5768 original-position matching C composite for field_weather_effect
+# Batch6070: original-position Shade_Main no-op inside Field Weather -r composite.
+add_agbcc_module(B6070_WEATHER_SHADE_MAIN field_weather_effect_shade_main_b6070 NO_APPEND
+    SOURCE field_weather_effect_shade_main DEFINES B6070_WEATHER_SHADE_MAIN)
 add_agbcc_module(B5768_FIELD_WEATHER_EFFECT_GETSAV1WEATHER field_weather_effect_getsav1weather NO_APPEND
     SOURCE field_weather_effect DEFINES B5768_FIELD_WEATHER_EFFECT_GETSAV1WEATHER)
 add_agbcc_module(B5877_FIELD_WEATHER_EFFECT_SUNNY_INITALL field_weather_effect_sunny_initall NO_APPEND
@@ -14,6 +17,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.field_weather_effect_after_sunny_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_shade_initall.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.field_weather_effect_after_shade_initall)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6070_weather_after_shade_main)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_getsav1weather.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.field_weather_effect_after_getsav1weather)\n"
     "  }\n"
@@ -23,10 +28,12 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/field_weather_effect_matching.o"
         "${ASM_BUILD_DIR}/field_weather_effect.o"
+        "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
         "${C_BUILD_DIR}/field_weather_effect_sunny_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_initall.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
+        "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
         "${C_BUILD_DIR}/field_weather_effect_sunny_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_initall.o"

@@ -4923,11 +4923,8 @@ _080AE318: .4byte 0x000006C2
 	thumb_func_end Shade_InitVars
 
     .section .text.field_weather_effect_after_shade_initall, "ax", %progbits
-	thumb_func_start Shade_Main
-Shade_Main:
-	bx lr
+	.section .text.b6070_weather_after_shade_main, "ax", %progbits
 	.align 2, 0
-	thumb_func_end Shade_Main
 
 	thumb_func_start Drought_Finish
 Drought_Finish:
