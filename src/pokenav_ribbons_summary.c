@@ -94,7 +94,9 @@ typedef char RibbonsSummaryMonListSize[
 typedef char RibbonsSummaryPokemonSize[
     sizeof(struct PokemonCompat) == 0x64 ? 1 : -1];
 
-extern struct MainInputCompat gRibbonsSummaryMain asm("gMain");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gMain[];
+#define gRibbonsSummaryMain (*(struct MainInputCompat *)(void *)&gMain)
 extern struct PokemonCompat gRibbonsSummaryParty[PARTY_SIZE]
     asm("gPlayerParty");
 extern u16 gKeyRepeatContinueDelay;
@@ -675,7 +677,9 @@ extern const u8 sSpriteTemplate_RibbonIconBig[];
 
 extern const u8 *const gRibbonDescriptionPointers[][2];
 extern const u8 *const gGiftRibbonDescriptionPointers[][2];
-extern u8 *gRibbonsSummarySaveBlock1Ptr asm("gSaveBlock1Ptr");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gSaveBlock1Ptr[];
+#define gRibbonsSummarySaveBlock1Ptr (*(u8 * *)(void *)&gSaveBlock1Ptr)
 
 extern u8 gStringVar1[];
 extern u8 gStringVar2[];

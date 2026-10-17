@@ -1835,7 +1835,9 @@ typedef char WallyShinyHealthboxInfoCompatSizeMustBe12[
 #define WALLY_SHINY_HEALTHBOX_INFO \
     ((struct WallyShinyHealthboxInfoCompat *)gBattleSpritesDataPtr->healthBoxesData)
 
-extern struct WallyMainCallbacksCompat sWallyMainCallbacks asm("gMain");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gMain[];
+#define sWallyMainCallbacks (*(struct WallyMainCallbacksCompat *)(void *)&gMain)
 extern u8 sWallyPaletteFadeRaw[] asm("gPaletteFade");
 extern u16 gSpecialVar_ItemId;
 

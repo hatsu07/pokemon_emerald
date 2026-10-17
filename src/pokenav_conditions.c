@@ -154,7 +154,9 @@ typedef char PokenavMonListCompat_SizeCheck[
 typedef char ConditionGraphCompat_SizeCheck[
     sizeof(struct ConditionGraphCompat) == 0x358 ? 1 : -1];
 
-extern struct PokenavConditionMain gConditionMain asm("gMain");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gMain[];
+#define gConditionMain (*(struct PokenavConditionMain *)(void *)&gMain)
 extern u16 gKeyRepeatStartDelay;
 extern struct PokemonCompat gPlayerParty[6];
 extern const u8 gEasyChatWord_Egg_Copy1[];

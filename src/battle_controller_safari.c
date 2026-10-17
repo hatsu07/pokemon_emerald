@@ -144,13 +144,21 @@ extern u8 gActiveBattler;
 extern u8 gBattleOutcome;
 extern u32 gBattleTypeFlags;
 extern SafariControllerFunc sRuntimeWork6[];
-extern struct SafariSaveBlock2Compat *gSafariSaveBlock2Ptr asm("gSaveBlock2Ptr");
-extern u8 gSafariMultiuseSpriteTemplate[] asm("gMultiuseSpriteTemplate");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gSaveBlock2Ptr[];
+#define gSafariSaveBlock2Ptr (*(struct SafariSaveBlock2Compat * *)(void *)&gSaveBlock2Ptr)
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gMultiuseSpriteTemplate[];
+#define gSafariMultiuseSpriteTemplate ((u8 *)(void *)&gMultiuseSpriteTemplate)
 extern struct SafariTrainerBackPicCoordsCompat gSafariTrainerBackPicCoords[] asm("gTrainerBackPicCoords");
 extern u8 gSafariBattlerSpriteIds[] asm("gBattlerSpriteIds");
 extern struct SafariSpriteCompat gSafariSprites[] asm("gSprites");
-extern struct SafariBattleSpriteDataCompat *gSafariBattleSpritesDataPtr asm("gBattleSpritesDataPtr");
-extern u8 gSafariDoingBattleAnim asm("gDoingBattleAnim");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gBattleSpritesDataPtr[];
+#define gSafariBattleSpritesDataPtr (*(struct SafariBattleSpriteDataCompat * *)(void *)&gBattleSpritesDataPtr)
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gDoingBattleAnim[];
+#define gSafariDoingBattleAnim (*(u8 *)(void *)&gDoingBattleAnim)
 extern u8 sRuntimeWork7[];
 extern u16 gBattlerPartyIndexes[];
 extern struct PokemonCompat gPlayerParty[];
@@ -160,8 +168,12 @@ extern u16 gBattle_BG0_X;
 extern u16 gBattle_BG0_Y;
 extern u8 gDisplayedStringBattle[];
 extern u8 gActionSelectionCursor[];
-extern struct SafariMainCompat gSafariMain asm("gMain");
-extern struct SafariPaletteFadeCompat gSafariPaletteFade asm("gPaletteFade");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gMain[];
+#define gSafariMain (*(struct SafariMainCompat *)(void *)&gMain)
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gPaletteFade[];
+#define gSafariPaletteFade (*(struct SafariPaletteFadeCompat *)(void *)&gPaletteFade)
 extern u32 gBattleControllerExecFlags;
 extern const u32 gBitTable[];
 extern SafariControllerFunc sSafariBufferCommands[];

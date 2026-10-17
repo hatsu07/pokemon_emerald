@@ -1206,8 +1206,12 @@ struct MatchCallTextFlagsCompat
     u8 rest : 7;
 };
 
-extern struct MatchCallMainInputCompat gMatchCallMain asm("gMain");
-extern struct MatchCallTextFlagsCompat gMatchCallTextFlags asm("gTextFlags");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gMain[];
+#define gMatchCallMain (*(struct MatchCallMainInputCompat *)(void *)&gMain)
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gTextFlags[];
+#define gMatchCallTextFlags (*(struct MatchCallTextFlagsCompat *)(void *)&gTextFlags)
 extern const u8 sText_CallingDots[];
 extern const u8 gText_TrainerCloseBy[];
 
@@ -1373,7 +1377,9 @@ extern const struct MatchCallCompressedSpriteSheetCompat
 extern const u8 sOptionsCursorSpritePalettes[];
 extern const u8 sOptionsCursorSpriteTemplate[];
 extern const u8 sTrainerPicSpriteTemplate[];
-extern struct MatchCallSpriteCompat gMatchCallSprites[] asm("gSprites");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gSprites[];
+#define gMatchCallSprites ((struct MatchCallSpriteCompat *)(void *)&gSprites)
 extern const struct MatchCallCompressedSpriteSheetCompat
     gTrainerFrontPicTable[];
 extern const struct MatchCallCompressedSpritePaletteCompat

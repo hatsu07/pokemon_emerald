@@ -120,12 +120,20 @@ typedef char SearchResultsGfxSize[
 typedef char PokemonCompatSize[
     sizeof(struct PokemonCompat) == 0x64 ? 1 : -1];
 
-extern struct MainInputCompat gConditionSearchMain asm("gMain");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gMain[];
+#define gConditionSearchMain (*(struct MainInputCompat *)(void *)&gMain)
 extern struct PokemonCompat gConditionSearchParty[PARTY_SIZE]
     asm("gPlayerParty");
-extern u8 gSearchStringVar1[] asm("gStringVar1");
-extern u8 gSearchStringVar2[] asm("gStringVar2");
-extern u8 gSearchStringVar3[] asm("gStringVar3");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gStringVar1[];
+#define gSearchStringVar1 ((u8 *)(void *)&gStringVar1)
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gStringVar2[];
+#define gSearchStringVar2 ((u8 *)(void *)&gStringVar2)
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gStringVar3[];
+#define gSearchStringVar3 ((u8 *)(void *)&gStringVar3)
 
 extern const u32 sSearchMonDataIds[];
 extern u32 (*const sConditionSearchLoopedTaskFuncs[])(s32);

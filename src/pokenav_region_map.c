@@ -76,12 +76,15 @@ typedef char PokenavRegionMapGfx_SizeCheck[
 typedef char PokenavRegionMap_SizeCheck[
     sizeof(struct PokenavRegionMap) == 0x884 ? 1 : -1];
 
-extern struct PokenavRegionMapHeader
-    gPokenavRegionMapHeader asm("gMapHeader");
-extern struct PokenavRegionMapSaveBlock2
-    *gPokenavRegionMapSaveBlock2 asm("gSaveBlock2Ptr");
-extern struct PokenavRegionMapMain
-    gPokenavRegionMapMain asm("gMain");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gMapHeader[];
+#define gPokenavRegionMapHeader (*(struct PokenavRegionMapHeader *)(void *)&gMapHeader)
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gSaveBlock2Ptr[];
+#define gPokenavRegionMapSaveBlock2 (*(struct PokenavRegionMapSaveBlock2 * *)(void *)&gSaveBlock2Ptr)
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gMain[];
+#define gPokenavRegionMapMain (*(struct PokenavRegionMapMain *)(void *)&gMain)
 
 extern u32 IsEventIslandMapSecId(u8 mapSecId);
 extern u8 ProcessRegionMapInput(void);
@@ -782,8 +785,9 @@ typedef char PokenavRegionMapSprite_SizeCheck[
 extern const struct PokenavCityMapEntry sPokenavCityMaps[];
 extern const u8 sCityZoomTextSpriteTemplate[];
 
-extern struct PokenavRegionMapSprite
-    gPokenavRegionMapSprites[] asm("gSprites");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gSprites[];
+#define gPokenavRegionMapSprites ((struct PokenavRegionMapSprite *)(void *)&gSprites)
 extern u8 gStringVar1[];
 
 extern u8 FuncIsActiveTask(void (*func)(u8));

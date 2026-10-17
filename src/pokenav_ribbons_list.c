@@ -111,11 +111,21 @@ typedef char RibbonsMonListStateSize[sizeof(struct PokenavRibbonsMonList) == 0x2
 typedef char RibbonsMonMenuSize[sizeof(struct PokenavRibbonsMonMenu) == 0x810 ? 1 : -1];
 typedef char RibbonPokemonCompatSize[sizeof(struct PokemonCompat) == 0x64 ? 1 : -1];
 
-extern struct MainInputCompat gRibbonsMain asm("gMain");
-extern struct PokemonCompat gRibbonsParty[PARTY_SIZE] asm("gPlayerParty");
-extern u8 gRibbonStringVar1[] asm("gStringVar1");
-extern u8 gRibbonStringVar2[] asm("gStringVar2");
-extern u8 gRibbonStringVar3[] asm("gStringVar3");
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gMain[];
+#define gRibbonsMain (*(struct MainInputCompat *)(void *)&gMain)
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gPlayerParty[];
+#define gRibbonsParty ((struct PokemonCompat *)(void *)&gPlayerParty)
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gStringVar1[];
+#define gRibbonStringVar1 ((u8 *)(void *)&gStringVar1)
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gStringVar2[];
+#define gRibbonStringVar2 ((u8 *)(void *)&gStringVar2)
+/* Canonical linker symbol address, legacy view retained. */
+extern unsigned char gStringVar3[];
+#define gRibbonStringVar3 ((u8 *)(void *)&gStringVar3)
 
 extern u32 (*const sMonRibbonListLoopTaskFuncs[])(s32);
 extern const u16 sMonRibbonListFramePal[];
