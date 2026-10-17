@@ -386,17 +386,8 @@ _081A5F10: .4byte 0x00000CA8
 _081A5F14: .4byte 0x00000CA9
 	thumb_func_end SaveFactoryChallenge
 
-	thumb_func_start SwapRentalMons
-SwapRentalMons:
-	bx lr
+	.section .text.b6063_factory_after_noops, "ax", %progbits
 	.align 2, 0
-	thumb_func_end SwapRentalMons
-
-	thumb_func_start FactoryDummy2
-FactoryDummy2:
-	bx lr
-	.align 2, 0
-	thumb_func_end FactoryDummy2
 
 	thumb_func_start SelectInitialRentalMons
 SelectInitialRentalMons:
