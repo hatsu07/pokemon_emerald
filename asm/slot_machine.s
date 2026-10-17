@@ -299,11 +299,8 @@ _0812A754: .4byte gTasks
 _0812A758: .4byte sSlotMachine
 	thumb_func_end SlotMachine_InitFromTask
 
-	thumb_func_start SlotMachineDummyTask
-SlotMachineDummyTask:
-	bx lr
+	.section .text.b6076_slot_after_1, "ax", %progbits
 	.align 2, 0
-	thumb_func_end SlotMachineDummyTask
 
 	thumb_func_start SlotMachineSetup_0_0
 SlotMachineSetup_0_0:
@@ -6099,11 +6096,8 @@ _0812D268: .4byte sPikaPowerBoltTasks
 _0812D26C: .4byte gTasks
 	thumb_func_end RunInfoBoxActions
 
-	thumb_func_start PikaPowerBolt_Idle
-PikaPowerBolt_Idle:
-	bx lr
+	.section .text.b6076_slot_after_2, "ax", %progbits
 	.align 2, 0
-	thumb_func_end PikaPowerBolt_Idle
 
 	thumb_func_start PikaPowerBolt_AddBolt
 PikaPowerBolt_AddBolt:
@@ -8021,11 +8015,8 @@ _0812E0E8: .4byte sDigitalDisplayTasks
 _0812E0EC: .4byte gTasks
 	thumb_func_end Task_DigitalDisplay
 
-	thumb_func_start DigitalDisplay_Idle
-DigitalDisplay_Idle:
-	bx lr
+	.section .text.b6076_slot_after_3, "ax", %progbits
 	.align 2, 0
-	thumb_func_end DigitalDisplay_Idle
 
 	thumb_func_start CreateReelSymbolSprites
 CreateReelSymbolSprites:
@@ -11039,11 +11030,8 @@ _0812F788: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0812F78C: .4byte 0x0000C0E0
 	thumb_func_end SpriteCB_DigitalDisplay_AButtonStart
 
-	thumb_func_start EndDigitalDisplayScene_Dummy
-EndDigitalDisplayScene_Dummy:
-	bx lr
+	.section .text.b6076_slot_after_4, "ax", %progbits
 	.align 2, 0
-	thumb_func_end EndDigitalDisplayScene_Dummy
 
 	thumb_func_start EndDigitalDisplayScene_StopReel
 EndDigitalDisplayScene_StopReel:
