@@ -4111,11 +4111,8 @@ _080387AC: .4byte gBattle_WIN1H
 _080387B0: .4byte gBattle_WIN1V
 	thumb_func_end VBlankCB_Battle
 
-	thumb_func_start SpriteCB_VsLetterDummy
-SpriteCB_VsLetterDummy:
-	bx lr
+	.section .text.b6074_main_after_1, "ax", %progbits
 	.align 2, 0
-	thumb_func_end SpriteCB_VsLetterDummy
 
 	thumb_func_start SpriteCB_VsLetter
 SpriteCB_VsLetter:
@@ -5690,11 +5687,8 @@ _080394F4:
 _080394F8: .4byte gPaletteFade
 	thumb_func_end SpriteCb_WildMonAnimate
 
-	thumb_func_start SpriteCallbackDummy_2
-SpriteCallbackDummy_2:
-	bx lr
+	.section .text.b6074_main_after_2, "ax", %progbits
 	.align 2, 0
-	thumb_func_end SpriteCallbackDummy_2
 
 	thumb_func_start SpriteCB_InitFlicker
 SpriteCB_InitFlicker:
@@ -6133,11 +6127,8 @@ _08039830: .4byte SpriteCallbackDummy_3
 
 	.section .text.battle_main_after_setidlespritecallback, "ax", %progbits
 
-	thumb_func_start SpriteCallbackDummy_3
-SpriteCallbackDummy_3:
-	bx lr
+	.section .text.b6074_main_after_3, "ax", %progbits
 	.align 2, 0
-	thumb_func_end SpriteCallbackDummy_3
 
 	thumb_func_start SpriteCB_FaintSlideAnim
 SpriteCB_FaintSlideAnim:
@@ -6522,11 +6513,8 @@ _08039B02:
 _08039B08: .4byte sCenterToCornerVecXs
 	thumb_func_end AnimSetCenterToCornerVecX
 
-	thumb_func_start BeginBattleIntroDummy
-BeginBattleIntroDummy:
-	bx lr
+	.section .text.b6074_main_after_4, "ax", %progbits
 	.align 2, 0
-	thumb_func_end BeginBattleIntroDummy
 
 	thumb_func_start BeginBattleIntro
 BeginBattleIntro:
