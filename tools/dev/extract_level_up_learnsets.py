@@ -213,6 +213,20 @@ def choose_labels(
     return labels
 
 
+def _render_rom_gap_bytes(rom: bytes, start: int, end: int) -> list[str]:
+    """Emit a lossless source representation for otherwise unnamed ROM bytes.
+
+    Never introduce a dependency on the original ROM in generated .inc files.
+    """
+    if not (isinstance(start, int) and isinstance(end, int) and 0 <= start <= end <= len(rom)):
+        raise ValueError("learnset ROM gap offsets outside input")
+    # 日本版ROMの未命名領域をバイト列のまま保持する（16バイト単位）。
+    return [
+        "    .byte " + ", ".join(f"0x{value:02X}" for value in rom[offset:min(offset + 16, end)])
+        for offset in range(start, end, 16)
+    ]
+
+
 def render_data_include(
     learnsets: dict[int, Learnset],
     labels: dict[int, str],
@@ -236,9 +250,7 @@ def render_data_include(
             if gap < 0:
                 raise ValueError("overlapping learnsets detected")
             if gap:
-                lines.append(
-                    f"    .incbin \"baserom.gba\", 0x{previous_end:X}, 0x{gap:X}"
-                )
+                lines.extend(_render_rom_gap_bytes(rom, previous_end, learnset.offset))
                 lines.append("")
 
         lines.append(f"{labels[learnset.address]}:")
@@ -262,10 +274,7 @@ def render_data_include(
         if tail == b"\x00\x00":
             lines.append("    .2byte 0x0000")
         else:
-            lines.append(
-                f'    .incbin "baserom.gba", 0x{previous_end:X}, '
-                f'0x{data_end - previous_end:X}'
-            )
+            lines.extend(_render_rom_gap_bytes(rom, previous_end, data_end))
 
     return "\n".join(lines).rstrip() + "\n"
 
