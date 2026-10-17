@@ -87,6 +87,28 @@ def encode_4bpp_tiled(image: Image.Image) -> bytes:
     return bytes(output)
 
 
+def _render_icon_remainder(rom_path: Path, start: int, end: int, indent: str) -> list[str]:
+    """Preserve bytes following an extracted icon without a ROM .incbin.
+
+    日本版ROMのアイコン末尾に残る未解析バイトを、改変せず保持する。
+    """
+    if not (isinstance(start, int) and isinstance(end, int)
+            and isinstance(indent, str) and 0 <= start <= end):
+        raise ValueError("invalid icon remainder byte range")
+    with rom_path.open("rb") as stream:
+        total = stream.seek(0, 2)
+        if end > total:
+            raise ValueError("icon remainder extends beyond input ROM")
+        stream.seek(start)
+        remainder = stream.read(end - start)
+    if len(remainder) != end - start:
+        raise ValueError("truncated input ROM during icon remainder read")
+    return [
+        f"{indent}.byte " + ", ".join(f"0x{value:02X}" for value in remainder[i:i + 16])
+        for i in range(0, len(remainder), 16)
+    ]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("inc", type=Path, help="data/pokemon/mon_back_pics.inc")
@@ -167,9 +189,7 @@ def main() -> None:
         build_path = f"build/graphics/pokemon/{directory}/icon.4bpp"
         output.append(f'{indent}.incbin "{build_path}"')
         if size > ICON_SIZE:
-            output.append(
-                f'{indent}.incbin "baserom.gba", 0x{start + ICON_SIZE:X}, 0x{size - ICON_SIZE:X}'
-            )
+            output.extend(_render_icon_remainder(args.rom, start + ICON_SIZE, start + size, indent))
         converted += 1
         i = j + 1
 
