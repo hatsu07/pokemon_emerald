@@ -3361,3 +3361,13 @@ endif()
 add_custom_target(pss_get_current_box_option_compile
   DEPENDS "${ASM_BUILD_DIR}/pokemon_storage_system_matching.o")
 add_dependencies(compare pss_get_current_box_option_compile)
+
+# Keep directly ROM-dependent incbins out of normal and generated source inputs.
+# This standalone audit has no graphics/audio output and must run before compare.
+add_custom_target(check_no_baserom_incbin
+    COMMAND python3 "${CMAKE_SOURCE_DIR}/tools/dev/check_no_baserom_incbin.py"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    COMMENT "Check tracked assembly and generated templates for direct ROM incbins"
+    VERBATIM
+)
+add_dependencies(compare check_no_baserom_incbin)
