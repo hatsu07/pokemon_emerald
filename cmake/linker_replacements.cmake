@@ -2191,3 +2191,10 @@ unset(_B5733_TOKEN_LEN)
 unset(_B5733_OCCURRENCES)
 unset(_B5733_FINAL_POS)
 # END MATCHING AGBCC POKEMON STORAGE BATCH5735
+
+# Batch6041: resolve the legacy +0x30 pointer-array alias at link time.
+add_linker_absolute_bindings(
+    "Batch6041 Frontier Gambler pointer-table alias"
+    [=[
+FieldSpecialsFrontierGamblerGoMessages = gBattleFrontierLounge3TextPointerTable + 0x30;
+]=])

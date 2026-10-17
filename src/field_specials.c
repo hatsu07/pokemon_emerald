@@ -2872,8 +2872,7 @@ extern struct FieldSpecialsLinkPlayerCompat
 #endif
 extern const u8 *const sNatureGirlMessages[];
 extern const u8 *const gBattleFrontierLounge3TextPointerTable[];
-extern const u8 *const FieldSpecialsFrontierGamblerGoMessages[]
-    __asm__("gBattleFrontierLounge3TextPointerTable+0x30");
+extern const u8 *const FieldSpecialsFrontierGamblerGoMessages[];
 extern const u16 sFrontierChallenges[];
 extern u8 sBattlePointsWindowId;
 extern const struct WindowTemplate sBattlePoints_WindowTemplate;
