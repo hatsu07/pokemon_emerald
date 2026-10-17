@@ -38,13 +38,11 @@ void AdjustSelectedDriverParam(s8 amount) {
     maxOffset++;
     maxOffset <<= 2;
     rangeStart = paramRanges;
-    asm("" : : "r"(rangeStart));
     maxParam = (s32 *)((u8 *)rangeStart + maxOffset);
     if (value > *maxParam) {
       register u32 minOffset ;
 
       minOffset = cursorPos << 3;
-      asm("" : : "r"(minOffset));
       *param = *(s32 *)((u8 *)paramRanges + minOffset);
     }
   }
@@ -52,7 +50,6 @@ void AdjustSelectedDriverParam(s8 amount) {
     register u32 minOffset asm("r0");
 
     minOffset = cursorPosForMin << 3;
-    asm("" : : "r"(minOffset));
     if (*param < *(s32 *)((u8 *)paramRanges + minOffset))
       *param = *maxParam;
   }
