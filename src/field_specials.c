@@ -40,7 +40,9 @@ struct FieldSpecialsDewfordSaveBlock1
 
 extern const struct FieldSpecialsSpeciesInfo gSpeciesInfo[];
 
+#if !(defined(FIELD_SPECIALS_FUNCTION_MODE) && (defined(FIELD_SPECIALS_LOAD_LINK_PARTNER_EVENT_OBJECT_SPRITE_PALETTE)))
 extern struct ObjectEvent gObjectEvents[];
+#endif
 u8 SpawnSpecialEventObjectParameterized(u8 graphicsId, u8 movementType, u8 localId, s16 x, s16 y, u8 elevation);
 void CameraObjectSetFollowedObjectId(u8 spriteId);
 u8 GetPlayerAvatarObjectId(void);
@@ -2864,8 +2866,10 @@ struct FieldSpecialsLinkPlayerCompat
     u8 filler14[8];
 };
 
+#if !(defined(FIELD_SPECIALS_FUNCTION_MODE) && (defined(FIELD_SPECIALS_SPAWN_LINK_PARTNER_EVENT_OBJECT)))
 extern struct FieldSpecialsLinkPlayerCompat
     gLinkPlayers[] ;
+#endif
 extern const u8 *const sNatureGirlMessages[];
 extern const u8 *const gBattleFrontierLounge3TextPointerTable[];
 extern const u8 *const FieldSpecialsFrontierGamblerGoMessages[]
@@ -4095,8 +4099,12 @@ struct FieldSpecialsLinkPlayerSpawnCompat
     u8 filler0014[8];
 };
 
-extern struct FieldSpecialsLinkPlayerSpawnCompat FieldSpecialsLinkPlayersSpawn[]
-    __asm__("gLinkPlayers");
+#if defined(FIELD_SPECIALS_FUNCTION_MODE) && (defined(FIELD_SPECIALS_SPAWN_LINK_PARTNER_EVENT_OBJECT))
+extern struct FieldSpecialsLinkPlayerSpawnCompat gLinkPlayers[];
+#define FieldSpecialsLinkPlayersSpawn gLinkPlayers
+#else
+#define FieldSpecialsLinkPlayersSpawn ((struct FieldSpecialsLinkPlayerSpawnCompat *)(void *)gLinkPlayers)
+#endif
 
 struct FieldSpecialsObjectEventCompat
 {
@@ -4125,8 +4133,12 @@ extern const s8 sLinkPartnerCoordOffsets[4][2]
     ;
 #define FieldSpecialsLinkSaveBlock1Ptr (*(struct FieldSpecialsLinkSaveBlock1Compat * *)(void *)&gSaveBlock1Ptr)
 extern u16 gSpecialVar_0x8004;
-extern struct FieldSpecialsObjectEventCompat FieldSpecialsObjectEvents[]
-    __asm__("gObjectEvents");
+#if defined(FIELD_SPECIALS_FUNCTION_MODE) && (defined(FIELD_SPECIALS_LOAD_LINK_PARTNER_EVENT_OBJECT_SPRITE_PALETTE))
+extern struct FieldSpecialsObjectEventCompat gObjectEvents[];
+#define FieldSpecialsObjectEvents gObjectEvents
+#else
+#define FieldSpecialsObjectEvents ((struct FieldSpecialsObjectEventCompat *)(void *)gObjectEvents)
+#endif
 #define FieldSpecialsSprites ((struct FieldSpecialsSpriteCompat *)(void *)&gSprites)
 extern const u16 gObjectEventPal_RubySapphireMay[]
     ;
