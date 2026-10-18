@@ -1,3 +1,18 @@
+add_agbcc_module(B6154_AVATAR_CHECKFORPLAYERAVATARSTATICCOLLISION field_player_avatar_checkforplayeravatarstaticcollision_b6154 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6154_AVATAR_CHECKFORPLAYERAVATARSTATICCOLLISION
+    SYMBOL_SIZES
+        "CheckForPlayerAvatarStaticCollision=108"
+)
+add_agbcc_module(B6154_AVATAR_CHECKFORPLAYERAVATARCOLLISION field_player_avatar_checkforplayeravatarcollision_b6154 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6154_AVATAR_CHECKFORPLAYERAVATARCOLLISION
+    SYMBOL_SIZES
+        "CheckForPlayerAvatarCollision=108"
+)
+add_agbcc_module(B6154_AVATAR_FORCEDMOVEMENT_NONE field_player_avatar_forcedmovementnone_b6154 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6154_AVATAR_FORCEDMOVEMENT_NONE
+    SYMBOL_SIZES
+        "ForcedMovement_None=76"
+)
 add_agbcc_module(B6153_AVATAR_PLAYERAVATAR_SECRETBASEMATSPINSTEP1 field_player_avatar_playeravatarsecretbasematspinstep1_b6153 NO_APPEND
     SOURCE field_player_avatar DEFINES B6153_AVATAR_PLAYERAVATAR_SECRETBASEMATSPINSTEP1
     SYMBOL_SIZES
@@ -599,6 +614,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6123_avatar_after_moveplayeravatarusingkeypadinput)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerallowforcedmovementifmovingsamedirection_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playerallowforcedmovementifmovingsamedirection)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementnone_b6154.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6154_avatar_after_forcedmovementnone)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doforcedmovementincurrentdirection_b6118.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6118_avatar_after_doforcedmovementincurrentdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementslip_b6102.o\"(.text)\n"
@@ -641,6 +658,10 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playernotonbikenotmoving)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playernotonbiketurninginplace_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playernotonbiketurninginplace)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarcollision_b6154.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6154_avatar_after_checkforplayeravatarcollision)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarstaticcollision_b6154.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6154_avatar_after_checkforplayeravatarstaticcollision)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_checkforobjecteventstaticcollision_b6153.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6153_avatar_after_checkforobjecteventstaticcollision)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_shouldjumpledge_b6109.o\"(.text)\n"
@@ -968,6 +989,9 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_doplayeravatartransition_b6148.o"
         "${C_BUILD_DIR}/field_player_avatar_checkforobjecteventstaticcollision_b6153.o"
         "${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep1_b6153.o"
+        "${C_BUILD_DIR}/field_player_avatar_forcedmovementnone_b6154.o"
+        "${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarcollision_b6154.o"
+        "${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarstaticcollision_b6154.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1093,5 +1117,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_doplayeravatartransition_b6148.o"
         "${C_BUILD_DIR}/field_player_avatar_checkforobjecteventstaticcollision_b6153.o"
         "${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep1_b6153.o"
+        "${C_BUILD_DIR}/field_player_avatar_forcedmovementnone_b6154.o"
+        "${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarcollision_b6154.o"
+        "${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarstaticcollision_b6154.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

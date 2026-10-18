@@ -202,45 +202,8 @@ _0808A4F0:
 	.align 2, 0
 	thumb_func_end GetForcedMovementByMetatileBehavior
 
-	thumb_func_start ForcedMovement_None
-ForcedMovement_None:
-	push {r4, lr}
-	ldr r4, _0808A53C
-	ldrb r1, [r4]
-	movs r0, #0x40
-	ands r0, r1
-	cmp r0, #0
-	beq _0808A532
-	ldrb r1, [r4, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808A540
-	adds r0, r0, r1
-	ldrb r2, [r0, #1]
-	movs r1, #3
-	rsbs r1, r1, #0
-	ands r1, r2
-	movs r2, #8
-	orrs r1, r2
-	strb r1, [r0, #1]
-	ldrb r1, [r0, #0x18]
-	lsls r1, r1, #0x1c
-	lsrs r1, r1, #0x1c
-	bl SetEventObjectDirection
-	ldrb r1, [r4]
-	movs r0, #0xbf
-	ands r0, r1
-	strb r0, [r4]
-_0808A532:
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A53C: .4byte gPlayerAvatar
-_0808A540: .4byte gObjectEvents
-	thumb_func_end ForcedMovement_None
+
+	.section .text.b6154_avatar_after_forcedmovementnone, "ax", %progbits
 
 	thumb_func_start DoForcedMovement
 DoForcedMovement:
@@ -492,111 +455,11 @@ _0808A91A:
 	bx r0
 	thumb_func_end PlayerNotOnBikeMoving
 
-	thumb_func_start CheckForPlayerAvatarCollision
-CheckForPlayerAvatarCollision:
-	push {r4, r5, r6, lr}
-	sub sp, #8
-	adds r6, r0, #0
-	lsls r6, r6, #0x18
-	lsrs r6, r6, #0x18
-	ldr r0, _0808A984
-	ldrb r0, [r0, #5]
-	lsls r4, r0, #3
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808A988
-	adds r4, r4, r0
-	ldrh r1, [r4, #0x10]
-	add r0, sp, #4
-	strh r1, [r0]
-	ldrh r0, [r4, #0x12]
-	mov r5, sp
-	adds r5, #6
-	strh r0, [r5]
-	adds r0, r6, #0
-	add r1, sp, #4
-	adds r2, r5, #0
-	bl MoveCoords
-	add r0, sp, #4
-	movs r1, #0
-	ldrsh r0, [r0, r1]
-	movs r2, #0
-	ldrsh r1, [r5, r2]
-	bl MapGridGetMetatileBehaviorAt
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	add r1, sp, #4
-	movs r3, #0
-	ldrsh r1, [r1, r3]
-	movs r3, #0
-	ldrsh r2, [r5, r3]
-	str r0, [sp]
-	adds r0, r4, #0
-	adds r3, r6, #0
-	bl CheckForEventObjectCollision
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	add sp, #8
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A984: .4byte gPlayerAvatar
-_0808A988: .4byte gObjectEvents
-	thumb_func_end CheckForPlayerAvatarCollision
 
-	thumb_func_start CheckForPlayerAvatarStaticCollision
-CheckForPlayerAvatarStaticCollision:
-	push {r4, r5, r6, lr}
-	sub sp, #8
-	adds r6, r0, #0
-	lsls r6, r6, #0x18
-	lsrs r6, r6, #0x18
-	ldr r0, _0808A9F0
-	ldrb r0, [r0, #5]
-	lsls r4, r0, #3
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808A9F4
-	adds r4, r4, r0
-	ldrh r1, [r4, #0x10]
-	add r0, sp, #4
-	strh r1, [r0]
-	ldrh r0, [r4, #0x12]
-	mov r5, sp
-	adds r5, #6
-	strh r0, [r5]
-	adds r0, r6, #0
-	add r1, sp, #4
-	adds r2, r5, #0
-	bl MoveCoords
-	add r0, sp, #4
-	movs r1, #0
-	ldrsh r0, [r0, r1]
-	movs r2, #0
-	ldrsh r1, [r5, r2]
-	bl MapGridGetMetatileBehaviorAt
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	add r1, sp, #4
-	movs r3, #0
-	ldrsh r1, [r1, r3]
-	movs r3, #0
-	ldrsh r2, [r5, r3]
-	str r0, [sp]
-	adds r0, r4, #0
-	adds r3, r6, #0
-	bl CheckForObjectEventStaticCollision
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	add sp, #8
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A9F0: .4byte gPlayerAvatar
-_0808A9F4: .4byte gObjectEvents
-	thumb_func_end CheckForPlayerAvatarStaticCollision
+	.section .text.b6154_avatar_after_checkforplayeravatarcollision, "ax", %progbits
+
+
+	.section .text.b6154_avatar_after_checkforplayeravatarstaticcollision, "ax", %progbits
 
 	thumb_func_start CheckForEventObjectCollision
 CheckForEventObjectCollision:
