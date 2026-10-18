@@ -1,3 +1,8 @@
+add_agbcc_module(B6118_AVATAR_DOFORCEDMOVEMENTINCURRENTDIRECTION field_player_avatar_doforcedmovementincurrentdirection_b6118 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6118_AVATAR_DOFORCEDMOVEMENTINCURRENTDIRECTION
+    SYMBOL_SIZES
+        "DoForcedMovementInCurrentDirection=52"
+)
 add_agbcc_module(B6117_AVATAR_DOPLAYERMATSPIN field_player_avatar_doplayermatspin_b6117 NO_APPEND
     SOURCE field_player_avatar DEFINES B6117_AVATAR_DOPLAYERMATSPIN
     SYMBOL_SIZES
@@ -353,6 +358,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6101_avatar_after_eventobjectcb2nomovement2)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerallowforcedmovementifmovingsamedirection_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playerallowforcedmovementifmovingsamedirection)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_doforcedmovementincurrentdirection_b6118.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6118_avatar_after_doforcedmovementincurrentdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementslip_b6102.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6102_avatar_after_forcedmovementslip)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementwalksouth_b6102.o\"(.text)\n"
@@ -584,6 +591,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playergetcopyablemovement_b6117.o"
         "${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o"
         "${C_BUILD_DIR}/field_player_avatar_doplayermatspin_b6117.o"
+        "${C_BUILD_DIR}/field_player_avatar_doforcedmovementincurrentdirection_b6118.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -661,5 +669,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playergetcopyablemovement_b6117.o"
         "${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o"
         "${C_BUILD_DIR}/field_player_avatar_doplayermatspin_b6117.o"
+        "${C_BUILD_DIR}/field_player_avatar_doforcedmovementincurrentdirection_b6118.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

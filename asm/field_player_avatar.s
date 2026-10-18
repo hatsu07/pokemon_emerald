@@ -371,32 +371,8 @@ _0808A5AC:
 	.align 2, 0
 	thumb_func_end DoForcedMovement
 
-	thumb_func_start DoForcedMovementInCurrentDirection
-DoForcedMovementInCurrentDirection:
-	push {lr}
-	adds r1, r0, #0
-	ldr r0, _0808A5E8
-	ldrb r2, [r0, #5]
-	lsls r0, r2, #3
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	ldr r2, _0808A5EC
-	adds r0, r0, r2
-	ldrb r2, [r0, #1]
-	movs r3, #4
-	orrs r2, r3
-	strb r2, [r0, #1]
-	ldrb r0, [r0, #0x18]
-	lsrs r0, r0, #4
-	bl DoForcedMovement
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A5E8: .4byte gPlayerAvatar
-_0808A5EC: .4byte gObjectEvents
-	thumb_func_end DoForcedMovementInCurrentDirection
+
+	.section .text.b6118_avatar_after_doforcedmovementincurrentdirection, "ax", %progbits
 
 
 	.section .text.b6102_avatar_after_forcedmovementslip, "ax", %progbits
