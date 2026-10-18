@@ -191,23 +191,8 @@ _0808A454:
 	.align 2, 0
 	thumb_func_end MovePlayerAvatarUsingKeypadInput
 
-	thumb_func_start PlayerAllowForcedMovementIfMovingSameDirection
-PlayerAllowForcedMovementIfMovingSameDirection:
-	push {lr}
-	ldr r2, _0808A474
-	ldrb r0, [r2, #2]
-	cmp r0, #2
-	bne _0808A46E
-	ldrb r1, [r2]
-	movs r0, #0xdf
-	ands r0, r1
-	strb r0, [r2]
-_0808A46E:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808A474: .4byte gPlayerAvatar
-	thumb_func_end PlayerAllowForcedMovementIfMovingSameDirection
+
+	.section .text.b6109_avatar_after_playerallowforcedmovementifmovingsamedirection, "ax", %progbits
 
 	thumb_func_start TryDoMetatileBehaviorForcedMovement
 TryDoMetatileBehaviorForcedMovement:
@@ -602,28 +587,11 @@ _0808A836:
 _0808A83C: .4byte gPlayerAvatar
 	thumb_func_end CheckMovementInputNotOnBike
 
-	thumb_func_start PlayerNotOnBikeNotMoving
-PlayerNotOnBikeNotMoving:
-	push {lr}
-	bl GetPlayerFacingDirection
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl PlayerFaceDirection
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerNotOnBikeNotMoving
 
-	thumb_func_start PlayerNotOnBikeTurningInPlace
-PlayerNotOnBikeTurningInPlace:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl PlayerTurnInPlace
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerNotOnBikeTurningInPlace
+	.section .text.b6109_avatar_after_playernotonbikenotmoving, "ax", %progbits
+
+
+	.section .text.b6109_avatar_after_playernotonbiketurninginplace, "ax", %progbits
 
 	thumb_func_start PlayerNotOnBikeMoving
 PlayerNotOnBikeMoving:
@@ -1025,28 +993,8 @@ _0808AB72:
 	bx r1
 	thumb_func_end CanStopSurfing
 
-	thumb_func_start ShouldJumpLedge
-ShouldJumpLedge:
-	push {lr}
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	lsls r1, r1, #0x10
-	asrs r1, r1, #0x10
-	bl GetLedgeJumpDirection
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808AB94
-	movs r0, #0
-	b _0808AB96
-_0808AB94:
-	movs r0, #1
-_0808AB96:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ShouldJumpLedge
+
+	.section .text.b6109_avatar_after_shouldjumpledge, "ax", %progbits
 
 	thumb_func_start TryPushBoulder
 TryPushBoulder:
@@ -1256,21 +1204,8 @@ _0808AD26:
 	.align 2, 0
 	thumb_func_end IsPlayerCollidingWithFarawayIslandMew
 
-	thumb_func_start SetPlayerAvatarTransitionFlags
-SetPlayerAvatarTransitionFlags:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r2, _0808AD48
-	ldrb r1, [r2, #1]
-	orrs r0, r1
-	strb r0, [r2, #1]
-	bl DoPlayerAvatarTransition
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808AD48: .4byte gPlayerAvatar
-	thumb_func_end SetPlayerAvatarTransitionFlags
+
+	.section .text.b6109_avatar_after_setplayeravatartransitionflags, "ax", %progbits
 
 	thumb_func_start DoPlayerAvatarTransition
 DoPlayerAvatarTransition:
@@ -1463,17 +1398,8 @@ PlayerAvatarTransition_Underwater:
 	bx r0
 	thumb_func_end PlayerAvatarTransition_Underwater
 
-	thumb_func_start PlayerAvatarTransition_ReturnToField
-PlayerAvatarTransition_ReturnToField:
-	ldr r2, _0808AED8
-	ldrb r1, [r2]
-	movs r0, #0x20
-	orrs r0, r1
-	strb r0, [r2]
-	bx lr
-	.align 2, 0
-_0808AED8: .4byte gPlayerAvatar
-	thumb_func_end PlayerAvatarTransition_ReturnToField
+
+	.section .text.b6109_avatar_after_playeravatartransitionreturntofield, "ax", %progbits
 
 	thumb_func_start UpdatePlayerAvatarTransitionState
 UpdatePlayerAvatarTransitionState:

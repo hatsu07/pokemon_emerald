@@ -1,3 +1,33 @@
+add_agbcc_module(B6109_AVATAR_SHOULDJUMPLEDGE field_player_avatar_shouldjumpledge_b6109 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6109_AVATAR_SHOULDJUMPLEDGE
+    SYMBOL_SIZES
+        "ShouldJumpLedge=36"
+)
+add_agbcc_module(B6109_AVATAR_PLAYERAVATARTRANSITION_RETURNTOFIELD field_player_avatar_playeravatartransitionreturntofield_b6109 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6109_AVATAR_PLAYERAVATARTRANSITION_RETURNTOFIELD
+    SYMBOL_SIZES
+        "PlayerAvatarTransition_ReturnToField=16"
+)
+add_agbcc_module(B6109_AVATAR_SETPLAYERAVATARTRANSITIONFLAGS field_player_avatar_setplayeravatartransitionflags_b6109 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6109_AVATAR_SETPLAYERAVATARTRANSITIONFLAGS
+    SYMBOL_SIZES
+        "SetPlayerAvatarTransitionFlags=28"
+)
+add_agbcc_module(B6109_AVATAR_PLAYERNOTONBIKETURNINGINPLACE field_player_avatar_playernotonbiketurninginplace_b6109 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6109_AVATAR_PLAYERNOTONBIKETURNINGINPLACE
+    SYMBOL_SIZES
+        "PlayerNotOnBikeTurningInPlace=16"
+)
+add_agbcc_module(B6109_AVATAR_PLAYERNOTONBIKENOTMOVING field_player_avatar_playernotonbikenotmoving_b6109 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6109_AVATAR_PLAYERNOTONBIKENOTMOVING
+    SYMBOL_SIZES
+        "PlayerNotOnBikeNotMoving=20"
+)
+add_agbcc_module(B6109_AVATAR_PLAYERALLOWFORCEDMOVEMENTIFMOVINGSAMEDIRECTION field_player_avatar_playerallowforcedmovementifmovingsamedirection_b6109 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6109_AVATAR_PLAYERALLOWFORCEDMOVEMENTIFMOVINGSAMEDIRECTION
+    SYMBOL_SIZES
+        "PlayerAllowForcedMovementIfMovingSameDirection=28"
+)
 add_agbcc_module(B6108_AVATAR_PLAYERGETZCOORD field_player_avatar_playergetzcoord_b6108 NO_APPEND
     SOURCE field_player_avatar DEFINES B6108_AVATAR_PLAYERGETZCOORD
     SYMBOL_SIZES
@@ -161,6 +191,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_eventobjectcb2nomovement2_b6101.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6101_avatar_after_eventobjectcb2nomovement2)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerallowforcedmovementifmovingsamedirection_b6109.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playerallowforcedmovementifmovingsamedirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementslip_b6102.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6102_avatar_after_forcedmovementslip)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementwalksouth_b6102.o\"(.text)\n"
@@ -191,6 +223,16 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6101_avatar_after_forcedmovement0xbb)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovement0xbc_b6101.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6101_avatar_after_forcedmovement0xbc)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playernotonbikenotmoving_b6109.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playernotonbikenotmoving)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playernotonbiketurninginplace_b6109.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playernotonbiketurninginplace)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_shouldjumpledge_b6109.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_shouldjumpledge)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatartransitionflags_b6109.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_setplayeravatartransitionflags)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playeravatartransitionreturntofield_b6109.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playeravatartransitionreturntofield)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayerfacingdirection_b6106.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6106_avatar_after_getplayerfacingdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayermovementdirection_b6106.o\"(.text)\n"
@@ -280,6 +322,12 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_getplayermovementdirection_b6106.o"
         "${C_BUILD_DIR}/field_player_avatar_testplayeravatarflags_b6106.o"
         "${C_BUILD_DIR}/field_player_avatar_playergetzcoord_b6108.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerallowforcedmovementifmovingsamedirection_b6109.o"
+        "${C_BUILD_DIR}/field_player_avatar_playernotonbikenotmoving_b6109.o"
+        "${C_BUILD_DIR}/field_player_avatar_playernotonbiketurninginplace_b6109.o"
+        "${C_BUILD_DIR}/field_player_avatar_setplayeravatartransitionflags_b6109.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeravatartransitionreturntofield_b6109.o"
+        "${C_BUILD_DIR}/field_player_avatar_shouldjumpledge_b6109.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -319,5 +367,11 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_getplayermovementdirection_b6106.o"
         "${C_BUILD_DIR}/field_player_avatar_testplayeravatarflags_b6106.o"
         "${C_BUILD_DIR}/field_player_avatar_playergetzcoord_b6108.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerallowforcedmovementifmovingsamedirection_b6109.o"
+        "${C_BUILD_DIR}/field_player_avatar_playernotonbikenotmoving_b6109.o"
+        "${C_BUILD_DIR}/field_player_avatar_playernotonbiketurninginplace_b6109.o"
+        "${C_BUILD_DIR}/field_player_avatar_setplayeravatartransitionflags_b6109.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeravatartransitionreturntofield_b6109.o"
+        "${C_BUILD_DIR}/field_player_avatar_shouldjumpledge_b6109.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
