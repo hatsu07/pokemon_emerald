@@ -1,3 +1,8 @@
+# Batch6085: preserve two TV empty functions inside the existing TV -r composite.
+add_agbcc_module(B6085_TV_NOOP_INTERVIEW tv_noop_interview_b6085 NO_APPEND
+    SOURCE tv_noop_functions DEFINES B6085_TV_NOOP_INTERVIEW)
+add_agbcc_module(B6085_TV_NOOP_DUMMIED tv_noop_dummied_b6085 NO_APPEND
+    SOURCE tv_noop_functions DEFINES B6085_TV_NOOP_DUMMIED)
 # Batch5764 original-position matching C composite for tv
 add_agbcc_module(B5764_TV_SETPOKEMONANGLERSPECIES tv_setpokemonanglerspecies NO_APPEND
     SOURCE tv DEFINES B5764_TV_SETPOKEMONANGLERSPECIES)
@@ -6,8 +11,12 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/tv_noop_interview_b6085.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6085_tv_after_interview)\n"
     "    \"${C_BUILD_DIR}/tv_setpokemonanglerspecies.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.tv_after_setpokemonanglerspecies)\n"
+    "    \"${C_BUILD_DIR}/tv_noop_dummied_b6085.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6085_tv_after_dummied)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -16,7 +25,11 @@ add_custom_command(
         -o "${ASM_BUILD_DIR}/tv_matching.o"
         "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
+        "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
+        "${C_BUILD_DIR}/tv_noop_dummied_b6085.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
+        "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
+        "${C_BUILD_DIR}/tv_noop_dummied_b6085.o"
         "${B5764_TV_PARTIAL_SCRIPT}"
     VERBATIM)

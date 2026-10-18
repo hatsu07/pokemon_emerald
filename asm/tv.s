@@ -2975,11 +2975,8 @@ _080EE22C:
 	.align 2, 0
 	thumb_func_end InterviewAfter_PkmnFanClubOpinions
 
-	thumb_func_start InterviewAfter_DummyShow4
-InterviewAfter_DummyShow4:
-	bx lr
+	.section .text.b6085_tv_after_interview, "ax", %progbits
 	.align 2, 0
-	thumb_func_end InterviewAfter_DummyShow4
 
 	thumb_func_start TryStartRandomMassOutbreak
 TryStartRandomMassOutbreak:
@@ -12751,11 +12748,8 @@ _080F316C: .4byte gStringVar3
 _080F3170: .4byte sTVFanClubOpinionsTextGroup
 	thumb_func_end DoTVShowPokemonFanClubOpinions
 
-	thumb_func_start DoTVShowDummiedOut
-DoTVShowDummiedOut:
-	bx lr
+	.section .text.b6085_tv_after_dummied, "ax", %progbits
 	.align 2, 0
-	thumb_func_end DoTVShowDummiedOut
 
 	thumb_func_start DoTVShowPokemonNewsMassOutbreak
 DoTVShowPokemonNewsMassOutbreak:
