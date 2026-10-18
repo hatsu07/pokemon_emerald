@@ -1,3 +1,8 @@
+add_agbcc_module(B6127_AVATAR_PARTYHASMONWITHSURF field_player_avatar_partyhasmonwithsurf_b6127 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6127_AVATAR_PARTYHASMONWITHSURF
+    SYMBOL_SIZES
+        "PartyHasMonWithSurf=80"
+)
 add_agbcc_module(B6125_AVATAR_PLAYERAVATAR_SECRETBASEMATSPINSTEP2 field_player_avatar_playeravatarsecretbasematspinstep2_b6125 NO_APPEND
     SOURCE field_player_avatar DEFINES B6125_AVATAR_PLAYERAVATAR_SECRETBASEMATSPINSTEP2
     SYMBOL_SIZES
@@ -608,6 +613,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_getrsavatargraphicsidbygender)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbystateid_b6104.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6104_avatar_after_getplayeravatargraphicsidbystateid)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_partyhasmonwithsurf_b6127.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6127_avatar_after_partyhasmonwithsurf)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_isplayersurfingnorth_b6105.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6105_avatar_after_isplayersurfingnorth)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_clearplayeravatarinfo_b6103.o\"(.text)\n"
@@ -752,6 +759,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_startfishing_b6125.o"
         "${C_BUILD_DIR}/field_player_avatar_startstrengthanim_b6125.o"
         "${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep2_b6125.o"
+        "${C_BUILD_DIR}/field_player_avatar_partyhasmonwithsurf_b6127.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -850,5 +858,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_startfishing_b6125.o"
         "${C_BUILD_DIR}/field_player_avatar_startstrengthanim_b6125.o"
         "${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep2_b6125.o"
+        "${C_BUILD_DIR}/field_player_avatar_partyhasmonwithsurf_b6127.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

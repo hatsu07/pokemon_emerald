@@ -1724,51 +1724,8 @@ _0808B760:
 	bx r1
 	thumb_func_end GetPlayerAvatarGenderByGraphicsId
 
-	thumb_func_start PartyHasMonWithSurf
-PartyHasMonWithSurf:
-	push {r4, r5, lr}
-	movs r0, #8
-	bl TestPlayerAvatarFlags
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808B7A8
-	movs r5, #0
-	b _0808B78E
-_0808B776:
-	adds r0, r4, #0
-	movs r1, #0x39
-	bl MonKnowsMove
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808B788
-	movs r0, #1
-	b _0808B7AA
-_0808B788:
-	adds r0, r5, #1
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-_0808B78E:
-	cmp r5, #5
-	bhi _0808B7A8
-	movs r0, #0x64
-	adds r1, r5, #0
-	muls r1, r0, r1
-	ldr r0, _0808B7B0
-	adds r4, r1, r0
-	adds r0, r4, #0
-	movs r1, #0xb
-	bl GetMonData
-	cmp r0, #0
-	bne _0808B776
-_0808B7A8:
-	movs r0, #0
-_0808B7AA:
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808B7B0: .4byte gPlayerParty
-	thumb_func_end PartyHasMonWithSurf
+
+	.section .text.b6127_avatar_after_partyhasmonwithsurf, "ax", %progbits
 
 
 	.section .text.b6105_avatar_after_isplayersurfingnorth, "ax", %progbits
