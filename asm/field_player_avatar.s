@@ -979,50 +979,8 @@ _0808AD26:
 
 	.section .text.b6109_avatar_after_setplayeravatartransitionflags, "ax", %progbits
 
-	thumb_func_start DoPlayerAvatarTransition
-DoPlayerAvatarTransition:
-	push {r4, r5, lr}
-	ldr r0, _0808AD94
-	ldrb r4, [r0, #1]
-	cmp r4, #0
-	beq _0808AD8C
-	movs r5, #0
-_0808AD58:
-	movs r0, #1
-	ands r0, r4
-	cmp r0, #0
-	beq _0808AD7A
-	ldr r0, _0808AD98
-	lsls r2, r5, #2
-	adds r2, r2, r0
-	ldr r0, _0808AD94
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808AD9C
-	adds r0, r0, r1
-	ldr r1, [r2]
-	bl _call_via_r1
-_0808AD7A:
-	adds r0, r5, #1
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	lsrs r4, r4, #1
-	cmp r5, #7
-	bls _0808AD58
-	ldr r1, _0808AD94
-	movs r0, #0
-	strb r0, [r1, #1]
-_0808AD8C:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808AD94: .4byte gPlayerAvatar
-_0808AD98: .4byte sPlayerAvatarTransitionFuncs
-_0808AD9C: .4byte gObjectEvents
-	thumb_func_end DoPlayerAvatarTransition
+
+	.section .text.b6148_avatar_after_doplayeravatartransition, "ax", %progbits
 
 
 	.section .text.b6121_avatar_after_playeravatartransitiondummy, "ax", %progbits
