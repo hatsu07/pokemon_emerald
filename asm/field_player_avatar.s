@@ -1261,56 +1261,11 @@ PlayerAvatarTransition_Dummy:
 
 	.section .text.b6114_avatar_after_playeravatartransitionnormal, "ax", %progbits
 
-	thumb_func_start PlayerAvatarTransition_MachBike
-PlayerAvatarTransition_MachBike:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #1
-	bl GetPlayerAvatarGraphicsIdByStateId
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetGraphicsId
-	ldrb r1, [r4, #0x18]
-	lsrs r1, r1, #4
-	adds r0, r4, #0
-	bl EventObjectTurn
-	movs r0, #2
-	bl SetPlayerAvatarStateMask
-	movs r0, #0
-	movs r1, #0
-	bl BikeClearState
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerAvatarTransition_MachBike
 
-	thumb_func_start PlayerAvatarTransition_AcroBike
-PlayerAvatarTransition_AcroBike:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #2
-	bl GetPlayerAvatarGraphicsIdByStateId
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetGraphicsId
-	ldrb r1, [r4, #0x18]
-	lsrs r1, r1, #4
-	adds r0, r4, #0
-	bl EventObjectTurn
-	movs r0, #4
-	bl SetPlayerAvatarStateMask
-	movs r0, #0
-	movs r1, #0
-	bl BikeClearState
-	bl Bike_HandleBumpySlopeJump
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerAvatarTransition_AcroBike
+	.section .text.b6115_avatar_after_playeravatartransitionmachbike, "ax", %progbits
+
+
+	.section .text.b6115_avatar_after_playeravatartransitionacrobike, "ax", %progbits
 
 	thumb_func_start PlayerAvatarTransition_Surfing
 PlayerAvatarTransition_Surfing:
@@ -1354,30 +1309,8 @@ _0808AE90: .4byte gFieldEffectArguments
 _0808AE94: .4byte gPlayerAvatar
 	thumb_func_end PlayerAvatarTransition_Surfing
 
-	thumb_func_start PlayerAvatarTransition_Underwater
-PlayerAvatarTransition_Underwater:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #4
-	bl GetPlayerAvatarGraphicsIdByStateId
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetGraphicsId
-	ldrb r1, [r4, #0x18]
-	lsrs r1, r1, #4
-	adds r0, r4, #0
-	bl EventObjectTurn
-	movs r0, #0x10
-	bl SetPlayerAvatarStateMask
-	ldrb r0, [r4, #4]
-	bl StartUnderwaterSurfBlobBobbing
-	strb r0, [r4, #0x1a]
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerAvatarTransition_Underwater
+
+	.section .text.b6115_avatar_after_playeravatartransitionunderwater, "ax", %progbits
 
 
 	.section .text.b6109_avatar_after_playeravatartransitionreturntofield, "ax", %progbits
@@ -1617,24 +1550,8 @@ _0808B080: .4byte gObjectEvents
 
 	.section .text.b6111_avatar_after_playerturninplace, "ax", %progbits
 
-	thumb_func_start PlayerJumpLedge
-PlayerJumpLedge:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #0xa
-	bl PlaySE
-	adds r0, r4, #0
-	bl GetJump2MovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #8
-	bl PlayerSetAnimId
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerJumpLedge
+
+	.section .text.b6115_avatar_after_playerjumpledge, "ax", %progbits
 
 	thumb_func_start PlayerFreeze
 PlayerFreeze:
