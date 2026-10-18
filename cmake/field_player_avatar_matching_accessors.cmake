@@ -1,3 +1,18 @@
+add_agbcc_module(B6105_AVATAR_FISHING3 field_player_avatar_fishing3_b6105 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6105_AVATAR_FISHING3
+    SYMBOL_SIZES
+        "Fishing3=36"
+)
+add_agbcc_module(B6105_AVATAR_FISHING1 field_player_avatar_fishing1_b6105 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6105_AVATAR_FISHING1
+    SYMBOL_SIZES
+        "Fishing1=32"
+)
+add_agbcc_module(B6105_AVATAR_ISPLAYERSURFINGNORTH field_player_avatar_isplayersurfingnorth_b6105 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6105_AVATAR_ISPLAYERSURFINGNORTH
+    SYMBOL_SIZES
+        "IsPlayerSurfingNorth=36"
+)
 add_agbcc_module(B6104_AVATAR_FISHING14 field_player_avatar_fishing14_b6104 NO_APPEND
     SOURCE field_player_avatar DEFINES B6104_AVATAR_FISHING14
     SYMBOL_SIZES
@@ -172,10 +187,16 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_getrsavatargraphicsidbygender)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbystateid_b6104.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6104_avatar_after_getplayeravatargraphicsidbystateid)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_isplayersurfingnorth_b6105.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6105_avatar_after_isplayersurfingnorth)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_clearplayeravatarinfo_b6103.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6103_avatar_after_clearplayeravatarinfo)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarstatemask.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_setplayeravatarstatemask)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_fishing1_b6105.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6105_avatar_after_fishing1)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_fishing3_b6105.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6105_avatar_after_fishing3)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing14_b6104.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6104_avatar_after_fishing14)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayerspinentrancefacingdirection.o\"(.text)\n"
@@ -224,6 +245,9 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_forcedmovementslideeast_b6104.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbystateid_b6104.o"
         "${C_BUILD_DIR}/field_player_avatar_fishing14_b6104.o"
+        "${C_BUILD_DIR}/field_player_avatar_isplayersurfingnorth_b6105.o"
+        "${C_BUILD_DIR}/field_player_avatar_fishing1_b6105.o"
+        "${C_BUILD_DIR}/field_player_avatar_fishing3_b6105.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -256,5 +280,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_forcedmovementslideeast_b6104.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbystateid_b6104.o"
         "${C_BUILD_DIR}/field_player_avatar_fishing14_b6104.o"
+        "${C_BUILD_DIR}/field_player_avatar_isplayersurfingnorth_b6105.o"
+        "${C_BUILD_DIR}/field_player_avatar_fishing1_b6105.o"
+        "${C_BUILD_DIR}/field_player_avatar_fishing3_b6105.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

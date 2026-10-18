@@ -2618,27 +2618,8 @@ _0808B7AA:
 _0808B7B0: .4byte gPlayerParty
 	thumb_func_end PartyHasMonWithSurf
 
-	thumb_func_start IsPlayerSurfingNorth
-IsPlayerSurfingNorth:
-	push {lr}
-	bl GetPlayerMovementDirection
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #2
-	bne _0808B7D2
-	movs r0, #8
-	bl TestPlayerAvatarFlags
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808B7D2
-	movs r0, #1
-	b _0808B7D4
-_0808B7D2:
-	movs r0, #0
-_0808B7D4:
-	pop {r1}
-	bx r1
-	thumb_func_end IsPlayerSurfingNorth
+
+	.section .text.b6105_avatar_after_isplayersurfingnorth, "ax", %progbits
 
 	thumb_func_start IsPlayerFacingSurfableFishableWater
 IsPlayerFacingSurfableFishableWater:
@@ -3968,24 +3949,8 @@ _0808C254: .4byte sFishingStateFuncs
 _0808C258: .4byte gTasks
 	thumb_func_end Task_Fishing
 
-	thumb_func_start Fishing1
-Fishing1:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptContext2_Enable
-	ldr r1, _0808C278
-	movs r0, #1
-	strb r0, [r1, #6]
-	ldrh r0, [r4, #8]
-	adds r0, #1
-	strh r0, [r4, #8]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808C278: .4byte gPlayerAvatar
-	thumb_func_end Fishing1
+
+	.section .text.b6105_avatar_after_fishing1, "ax", %progbits
 
 	thumb_func_start Fishing2
 Fishing2:
@@ -4057,27 +4022,8 @@ _0808C30C: .4byte gObjectEvents
 _0808C310: .4byte gPlayerAvatar
 	thumb_func_end Fishing2
 
-	thumb_func_start Fishing3
-Fishing3:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl AlignFishingAnimationFrames
-	ldrh r0, [r4, #0xa]
-	adds r0, #1
-	strh r0, [r4, #0xa]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0x3b
-	ble _0808C330
-	ldrh r0, [r4, #8]
-	adds r0, #1
-	strh r0, [r4, #8]
-_0808C330:
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end Fishing3
+
+	.section .text.b6105_avatar_after_fishing3, "ax", %progbits
 
 	thumb_func_start Fishing4
 Fishing4:
