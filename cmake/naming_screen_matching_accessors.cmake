@@ -1,3 +1,23 @@
+add_agbcc_module(B6100_NAMING_DUMMYGENDERICON naming_screen_dummygendericon_b6100 NO_APPEND
+    SOURCE naming_screen DEFINES B6100_NAMING_DUMMYGENDERICON
+    SYMBOL_SIZES
+        "DummyGenderIcon=4"
+)
+add_agbcc_module(B6100_NAMING_INPUTSTATE_2 naming_screen_inputstate2_b6100 NO_APPEND
+    SOURCE naming_screen DEFINES B6100_NAMING_INPUTSTATE_2
+    SYMBOL_SIZES
+        "InputState_2=8"
+)
+add_agbcc_module(B6100_NAMING_TASKDUMMY2 naming_screen_taskdummy2_b6100 NO_APPEND
+    SOURCE naming_screen DEFINES B6100_NAMING_TASKDUMMY2
+    SYMBOL_SIZES
+        "TaskDummy2=4"
+)
+add_agbcc_module(B6100_NAMING_PAGESWAPSPRITE_IDLE naming_screen_pageswapspriteidle_b6100 NO_APPEND
+    SOURCE naming_screen DEFINES B6100_NAMING_PAGESWAPSPRITE_IDLE
+    SYMBOL_SIZES
+        "PageSwapSprite_Idle=4"
+)
 # Batch5774 original-position matching C composite for naming_screen
 add_agbcc_module(B5774_NAMING_SCREEN_ISPAGESWAPANIMNOTINPROGRESS naming_screen_ispageswapanimnotinprogress NO_APPEND
     SOURCE naming_screen DEFINES B5774_NAMING_SCREEN_ISPAGESWAPANIMNOTINPROGRESS
@@ -16,6 +36,14 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.naming_screen_after_ispageswapanimnotinprogress)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_pageswapspriteidle_b6100.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_pageswapspriteidle)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_taskdummy2_b6100.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_taskdummy2)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_inputstate2_b6100.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_inputstate2)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_dummygendericon_b6100.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_dummygendericon)\n"
     "    \"${C_BUILD_DIR}/naming_screen_setcursorpos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.naming_screen_after_setcursorpos)\n"
     "  }\n"
@@ -27,8 +55,16 @@ add_custom_command(
         "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
+        "${C_BUILD_DIR}/naming_screen_pageswapspriteidle_b6100.o"
+        "${C_BUILD_DIR}/naming_screen_taskdummy2_b6100.o"
+        "${C_BUILD_DIR}/naming_screen_inputstate2_b6100.o"
+        "${C_BUILD_DIR}/naming_screen_dummygendericon_b6100.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
+        "${C_BUILD_DIR}/naming_screen_pageswapspriteidle_b6100.o"
+        "${C_BUILD_DIR}/naming_screen_taskdummy2_b6100.o"
+        "${C_BUILD_DIR}/naming_screen_inputstate2_b6100.o"
+        "${C_BUILD_DIR}/naming_screen_dummygendericon_b6100.o"
         "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     VERBATIM)

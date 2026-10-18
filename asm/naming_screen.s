@@ -2423,11 +2423,8 @@ _080E35B8: .4byte sNamingScreen
 _080E35BC: .4byte 0x00001E22
 	thumb_func_end PageSwapSprite_Init
 
-	thumb_func_start PageSwapSprite_Idle
-PageSwapSprite_Idle:
-	movs r0, #0
-	bx lr
-	thumb_func_end PageSwapSprite_Idle
+
+	.section .text.b6100_naming_after_pageswapspriteidle, "ax", %progbits
 
 	thumb_func_start PageSwapSprite_SlideOff
 PageSwapSprite_SlideOff:
@@ -2759,11 +2756,8 @@ _080E3844: .4byte sNamingScreen
 _080E3848: .4byte 0x00001E28
 	thumb_func_end TaskDummy3
 
-	thumb_func_start TaskDummy2
-TaskDummy2:
-	bx lr
-	.align 2, 0
-	thumb_func_end TaskDummy2
+
+	.section .text.b6100_naming_after_taskdummy2, "ax", %progbits
 
 	thumb_func_start NamingScreen_CreatePlayerIcon
 NamingScreen_CreatePlayerIcon:
@@ -3176,13 +3170,8 @@ _080E3B5C: .4byte sNamingScreenInputFuncs
 _080E3B60: .4byte gTasks
 	thumb_func_end NamingScreen_Task_HandleInput
 
-	thumb_func_start InputState_2
-InputState_2:
-	movs r1, #0
-	strh r1, [r0, #0xa]
-	bx lr
-	.align 2, 0
-	thumb_func_end InputState_2
+
+	.section .text.b6100_naming_after_inputstate2, "ax", %progbits
 
 	thumb_func_start InputState_Enabled
 InputState_Enabled:
@@ -3597,11 +3586,8 @@ _080E3E70: .4byte sNamingScreen
 _080E3E74: .4byte 0x00001E28
 	thumb_func_end InputState_Disabled
 
-	thumb_func_start DummyGenderIcon
-DummyGenderIcon:
-	bx lr
-	.align 2, 0
-	thumb_func_end DummyGenderIcon
+
+	.section .text.b6100_naming_after_dummygendericon, "ax", %progbits
 
 	thumb_func_start DrawGenderIcon
 DrawGenderIcon:
