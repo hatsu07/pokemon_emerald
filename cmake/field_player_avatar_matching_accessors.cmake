@@ -1,3 +1,8 @@
+add_agbcc_module(B6130_AVATAR_PLAYERFREEZE field_player_avatar_playerfreeze_b6130 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6130_AVATAR_PLAYERFREEZE
+    SYMBOL_SIZES
+        "PlayerFreeze=68"
+)
 add_agbcc_module(B6129_AVATAR_UPDATEPLAYERAVATARTRANSITIONSTATE field_player_avatar_updateplayeravatartransitionstate_b6129 NO_APPEND
     SOURCE field_player_avatar DEFINES B6129_AVATAR_UPDATEPLAYERAVATARTRANSITIONSTATE
     SYMBOL_SIZES
@@ -593,6 +598,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6111_avatar_after_playerturninplace)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerjumpledge_b6115.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6115_avatar_after_playerjumpledge)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerfreeze_b6130.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6130_avatar_after_playerfreeze)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeridlewheelie_b6111.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6111_avatar_after_playeridlewheelie)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerstartwheelie_b6111.o\"(.text)\n"
@@ -808,6 +815,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_stopplayeravatar_b6129.o"
         "${C_BUILD_DIR}/field_player_avatar_playeruseacrobikeonbumpyslope_b6129.o"
         "${C_BUILD_DIR}/field_player_avatar_updateplayeravatartransitionstate_b6129.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerfreeze_b6130.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -913,5 +921,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_stopplayeravatar_b6129.o"
         "${C_BUILD_DIR}/field_player_avatar_playeruseacrobikeonbumpyslope_b6129.o"
         "${C_BUILD_DIR}/field_player_avatar_updateplayeravatartransitionstate_b6129.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerfreeze_b6130.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

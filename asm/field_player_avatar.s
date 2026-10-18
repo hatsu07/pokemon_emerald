@@ -1288,41 +1288,8 @@ _0808AF76:
 
 	.section .text.b6115_avatar_after_playerjumpledge, "ax", %progbits
 
-	thumb_func_start PlayerFreeze
-PlayerFreeze:
-	push {r4, lr}
-	ldr r4, _0808B204
-	ldrb r0, [r4, #3]
-	cmp r0, #2
-	beq _0808B1D6
-	cmp r0, #0
-	bne _0808B1FE
-_0808B1D6:
-	bl player_should_look_direction_be_enforced_upon_movement
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808B1FE
-	ldr r2, _0808B208
-	ldrb r1, [r4, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r0, [r0, #0x18]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-	bl GetFaceDirectionMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl PlayerForceSetHeldMovement
-_0808B1FE:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808B204: .4byte gPlayerAvatar
-_0808B208: .4byte gObjectEvents
-	thumb_func_end PlayerFreeze
+
+	.section .text.b6130_avatar_after_playerfreeze, "ax", %progbits
 
 
 	.section .text.b6111_avatar_after_playeridlewheelie, "ax", %progbits
