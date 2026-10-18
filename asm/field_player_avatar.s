@@ -2416,44 +2416,8 @@ _0808C01C: .4byte gSecretBaseSpinMatNextDirections
 
 	.section .text.b6125_avatar_after_playeravatarsecretbasematspinstep2, "ax", %progbits
 
-	thumb_func_start PlayerAvatar_SecretBaseMatSpinStep3
-PlayerAvatar_SecretBaseMatSpinStep3:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	adds r0, r5, #0
-	bl ObjectEventClearHeldMovementIfFinished
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808C0A4
-	ldrb r0, [r4, #0xa]
-	bl GetOppositeDirection
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetWalkSlowMovementAction
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r5, #0
-	bl EventObjectSetHeldMovement
-	bl ScriptContext2_Disable
-	ldr r1, _0808C0AC
-	movs r0, #0
-	strb r0, [r1, #6]
-	ldr r0, _0808C0B0
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl DestroyTask
-_0808C0A4:
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808C0AC: .4byte gPlayerAvatar
-_0808C0B0: .4byte PlayerAvatar_DoSecretBaseMatSpin
-	thumb_func_end PlayerAvatar_SecretBaseMatSpinStep3
+
+	.section .text.b6131_avatar_after_playeravatarsecretbasematspinstep3, "ax", %progbits
 
 	thumb_func_start CreateStopSurfingTask
 CreateStopSurfingTask:
@@ -2922,38 +2886,8 @@ _0808C4CC: .4byte gPlayerAvatar
 _0808C4D0: .4byte gSprites
 	thumb_func_end Fishing6
 
-	thumb_func_start Fishing7
-Fishing7:
-	push {r4, r5, lr}
-	sub sp, #0x18
-	adds r5, r0, #0
-	ldr r1, _0808C510
-	add r0, sp, #0xc
-	movs r2, #0xc
-	bl memcpy
-	bl AlignFishingAnimationFrames
-	movs r0, #0x12
-	str r0, [sp]
-	movs r4, #0
-	str r4, [sp, #4]
-	str r4, [sp, #8]
-	movs r0, #0
-	movs r1, #1
-	add r2, sp, #0xc
-	movs r3, #0
-	bl AddTextPrinterParameterized
-	ldrh r0, [r5, #8]
-	adds r0, #1
-	strh r0, [r5, #8]
-	strh r4, [r5, #0xa]
-	movs r0, #0
-	add sp, #0x18
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808C510: .4byte gFishingMonOnHookText
-	thumb_func_end Fishing7
+
+	.section .text.b6131_avatar_after_fishing7, "ax", %progbits
 
 	thumb_func_start Fishing8
 Fishing8:
@@ -3057,40 +2991,8 @@ _0808C5C6:
 _0808C5D0: .4byte gFishingBiteChanceByRodAndAttempt
 	thumb_func_end Fishing9
 
-	thumb_func_start Fishing10
-Fishing10:
-	push {r4, r5, lr}
-	sub sp, #0x10
-	adds r4, r0, #0
-	bl AlignFishingAnimationFrames
-	movs r0, #0
-	movs r1, #0x11
-	bl FillWindowPixelBuffer
-	ldr r2, _0808C614
-	movs r5, #0
-	str r5, [sp]
-	movs r0, #2
-	str r0, [sp, #4]
-	movs r0, #1
-	str r0, [sp, #8]
-	movs r0, #3
-	str r0, [sp, #0xc]
-	movs r0, #0
-	movs r1, #1
-	movs r3, #1
-	bl AddTextPrinterParameterized2
-	ldrh r0, [r4, #8]
-	adds r0, #1
-	strh r0, [r4, #8]
-	strh r5, [r4, #0xa]
-	movs r0, #0
-	add sp, #0x10
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808C614: .4byte gText_PokemonOnHook
-	thumb_func_end Fishing10
+
+	.section .text.b6131_avatar_after_fishing10, "ax", %progbits
 
 	thumb_func_start Fishing11
 Fishing11:
