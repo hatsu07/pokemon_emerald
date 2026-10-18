@@ -1267,47 +1267,8 @@ PlayerAvatarTransition_Dummy:
 
 	.section .text.b6115_avatar_after_playeravatartransitionacrobike, "ax", %progbits
 
-	thumb_func_start PlayerAvatarTransition_Surfing
-PlayerAvatarTransition_Surfing:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #3
-	bl GetPlayerAvatarGraphicsIdByStateId
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetGraphicsId
-	ldrb r1, [r4, #0x18]
-	lsrs r1, r1, #4
-	adds r0, r4, #0
-	bl EventObjectTurn
-	movs r0, #8
-	bl SetPlayerAvatarStateMask
-	ldr r1, _0808AE90
-	movs r2, #0x10
-	ldrsh r0, [r4, r2]
-	str r0, [r1]
-	movs r2, #0x12
-	ldrsh r0, [r4, r2]
-	str r0, [r1, #4]
-	ldr r0, _0808AE94
-	ldrb r0, [r0, #5]
-	str r0, [r1, #8]
-	movs r0, #8
-	bl FieldEffectStart
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strb r0, [r4, #0x1a]
-	movs r1, #1
-	bl SetSurfBlob_BobState
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808AE90: .4byte gFieldEffectArguments
-_0808AE94: .4byte gPlayerAvatar
-	thumb_func_end PlayerAvatarTransition_Surfing
+
+	.section .text.b6116_avatar_after_playeravatartransitionsurfing, "ax", %progbits
 
 
 	.section .text.b6115_avatar_after_playeravatartransitionunderwater, "ax", %progbits
@@ -1766,32 +1727,8 @@ _0808B408: .4byte gObjectEvents
 _0808B40C: .4byte gPlayerAvatar
 	thumb_func_end GetXYCoordsOneStepInFrontOfPlayer
 
-	thumb_func_start PlayerGetDestCoords
-PlayerGetDestCoords:
-	push {r4, r5, lr}
-	ldr r5, _0808B438
-	ldr r4, _0808B43C
-	ldrb r3, [r4, #5]
-	lsls r2, r3, #3
-	adds r2, r2, r3
-	lsls r2, r2, #2
-	adds r2, r2, r5
-	ldrh r2, [r2, #0x10]
-	strh r2, [r0]
-	ldrb r2, [r4, #5]
-	lsls r0, r2, #3
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	adds r0, r0, r5
-	ldrh r0, [r0, #0x12]
-	strh r0, [r1]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808B438: .4byte gObjectEvents
-_0808B43C: .4byte gPlayerAvatar
-	thumb_func_end PlayerGetDestCoords
+
+	.section .text.b6116_avatar_after_playergetdestcoords, "ax", %progbits
 
 	thumb_func_start player_get_pos_including_state_based_drift
 player_get_pos_including_state_based_drift:
@@ -2287,30 +2224,8 @@ _0808B90C:
 	.align 2, 0
 	thumb_func_end GetPlayerAvatarGraphicsIdByCurrentState
 
-	thumb_func_start SetPlayerAvatarExtraStateTransition
-SetPlayerAvatarExtraStateTransition:
-	push {r4, r5, lr}
-	adds r4, r1, #0
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r5, _0808B940
-	ldrb r1, [r5, #7]
-	bl GetPlayerAvatarStateTransitionByGraphicsId
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	orrs r0, r4
-	ldrb r1, [r5, #1]
-	orrs r0, r1
-	strb r0, [r5, #1]
-	bl DoPlayerAvatarTransition
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808B940: .4byte gPlayerAvatar
-	thumb_func_end SetPlayerAvatarExtraStateTransition
+
+	.section .text.b6116_avatar_after_setplayeravatarextrastatetransition, "ax", %progbits
 
 	thumb_func_start InitPlayerAvatar
 InitPlayerAvatar:
