@@ -1,3 +1,18 @@
+add_agbcc_module(B6128_AVATAR_SETPLAYERAVATARWATERING field_player_avatar_setplayeravatarwatering_b6128 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6128_AVATAR_SETPLAYERAVATARWATERING
+    SYMBOL_SIZES
+        "SetPlayerAvatarWatering=88"
+)
+add_agbcc_module(B6128_AVATAR_SETPLAYERAVATARFISHING field_player_avatar_setplayeravatarfishing_b6128 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6128_AVATAR_SETPLAYERAVATARFISHING
+    SYMBOL_SIZES
+        "SetPlayerAvatarFishing=88"
+)
+add_agbcc_module(B6128_AVATAR_SETPLAYERAVATARFIELDMOVE field_player_avatar_setplayeravatarfieldmove_b6128 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6128_AVATAR_SETPLAYERAVATARFIELDMOVE
+    SYMBOL_SIZES
+        "SetPlayerAvatarFieldMove=72"
+)
 add_agbcc_module(B6127_AVATAR_PARTYHASMONWITHSURF field_player_avatar_partyhasmonwithsurf_b6127 NO_APPEND
     SOURCE field_player_avatar DEFINES B6127_AVATAR_PARTYHASMONWITHSURF
     SYMBOL_SIZES
@@ -623,6 +638,12 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_setplayeravatarstatemask)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarextrastatetransition_b6116.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6116_avatar_after_setplayeravatarextrastatetransition)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarfieldmove_b6128.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6128_avatar_after_setplayeravatarfieldmove)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarfishing_b6128.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6128_avatar_after_setplayeravatarfishing)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarwatering_b6128.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6128_avatar_after_setplayeravatarwatering)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_startstrengthanim_b6125.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6125_avatar_after_startstrengthanim)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_pushboulderstart_b6122.o\"(.text)\n"
@@ -760,6 +781,9 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_startstrengthanim_b6125.o"
         "${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep2_b6125.o"
         "${C_BUILD_DIR}/field_player_avatar_partyhasmonwithsurf_b6127.o"
+        "${C_BUILD_DIR}/field_player_avatar_setplayeravatarfieldmove_b6128.o"
+        "${C_BUILD_DIR}/field_player_avatar_setplayeravatarfishing_b6128.o"
+        "${C_BUILD_DIR}/field_player_avatar_setplayeravatarwatering_b6128.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -859,5 +883,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_startstrengthanim_b6125.o"
         "${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep2_b6125.o"
         "${C_BUILD_DIR}/field_player_avatar_partyhasmonwithsurf_b6127.o"
+        "${C_BUILD_DIR}/field_player_avatar_setplayeravatarfieldmove_b6128.o"
+        "${C_BUILD_DIR}/field_player_avatar_setplayeravatarfishing_b6128.o"
+        "${C_BUILD_DIR}/field_player_avatar_setplayeravatarwatering_b6128.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

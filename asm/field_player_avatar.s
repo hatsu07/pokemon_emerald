@@ -2040,81 +2040,11 @@ _0808BA70: .4byte gPlayerAvatar
 _0808BA74: .4byte gSprites
 	thumb_func_end SetPlayerInvisibility
 
-	thumb_func_start SetPlayerAvatarFieldMove
-SetPlayerAvatarFieldMove:
-	push {r4, r5, lr}
-	ldr r5, _0808BAB4
-	ldrb r0, [r5, #5]
-	lsls r4, r0, #3
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808BAB8
-	adds r4, r4, r0
-	movs r0, #5
-	bl GetPlayerAvatarGraphicsIdByStateId
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetGraphicsId
-	ldrb r1, [r5, #4]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808BABC
-	adds r0, r0, r1
-	movs r1, #0
-	bl StartSpriteAnim
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808BAB4: .4byte gPlayerAvatar
-_0808BAB8: .4byte gObjectEvents
-_0808BABC: .4byte gSprites
-	thumb_func_end SetPlayerAvatarFieldMove
 
-	thumb_func_start SetPlayerAvatarFishing
-SetPlayerAvatarFishing:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	ldr r6, _0808BB0C
-	ldrb r0, [r6, #5]
-	lsls r4, r0, #3
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808BB10
-	adds r4, r4, r0
-	movs r0, #6
-	bl GetPlayerAvatarGraphicsIdByStateId
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetGraphicsId
-	ldrb r0, [r6, #4]
-	lsls r4, r0, #4
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808BB14
-	adds r4, r4, r0
-	adds r0, r5, #0
-	bl GetFishingDirectionAnimNum
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl StartSpriteAnim
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808BB0C: .4byte gPlayerAvatar
-_0808BB10: .4byte gObjectEvents
-_0808BB14: .4byte gSprites
-	thumb_func_end SetPlayerAvatarFishing
+	.section .text.b6128_avatar_after_setplayeravatarfieldmove, "ax", %progbits
+
+
+	.section .text.b6128_avatar_after_setplayeravatarfishing, "ax", %progbits
 
 	thumb_func_start PlayerUseAcroBikeOnBumpySlope
 PlayerUseAcroBikeOnBumpySlope:
@@ -2170,47 +2100,8 @@ _0808BB84: .4byte gObjectEvents
 _0808BB88: .4byte gSprites
 	thumb_func_end PlayerUseAcroBikeOnBumpySlope
 
-	thumb_func_start SetPlayerAvatarWatering
-SetPlayerAvatarWatering:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	ldr r6, _0808BBD8
-	ldrb r0, [r6, #5]
-	lsls r4, r0, #3
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808BBDC
-	adds r4, r4, r0
-	movs r0, #7
-	bl GetPlayerAvatarGraphicsIdByStateId
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetGraphicsId
-	ldrb r0, [r6, #4]
-	lsls r4, r0, #4
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808BBE0
-	adds r4, r4, r0
-	adds r0, r5, #0
-	bl GetFaceDirectionAnimNum
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl StartSpriteAnim
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808BBD8: .4byte gPlayerAvatar
-_0808BBDC: .4byte gObjectEvents
-_0808BBE0: .4byte gSprites
-	thumb_func_end SetPlayerAvatarWatering
+
+	.section .text.b6128_avatar_after_setplayeravatarwatering, "ax", %progbits
 
 	thumb_func_start HideShowWarpArrow
 HideShowWarpArrow:
