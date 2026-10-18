@@ -1637,75 +1637,20 @@ _0808B07C: .4byte gPlayerAvatar
 _0808B080: .4byte gObjectEvents
 	thumb_func_end PlayerSetAnimId
 
-	thumb_func_start PlayerGoSpeed1
-PlayerGoSpeed1:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetWalkNormalMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerGoSpeed1
 
-	thumb_func_start PlayerGoSpeed2
-PlayerGoSpeed2:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetWalkFastMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerGoSpeed2
+	.section .text.b6110_avatar_after_playergospeed1, "ax", %progbits
 
-	thumb_func_start PlayerRideWaterCurrent
-PlayerRideWaterCurrent:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetRideWaterCurrentMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerRideWaterCurrent
 
-	thumb_func_start PlayerGoSpeed4
-PlayerGoSpeed4:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetWalkFastestMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerGoSpeed4
+	.section .text.b6110_avatar_after_playergospeed2, "ax", %progbits
 
-	thumb_func_start PlayerRun
-PlayerRun:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetPlayerRunMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerRun
+
+	.section .text.b6110_avatar_after_playerridewatercurrent, "ax", %progbits
+
+
+	.section .text.b6110_avatar_after_playergospeed4, "ax", %progbits
+
+
+	.section .text.b6110_avatar_after_playerrun, "ax", %progbits
 
 	thumb_func_start PlayerOnBikeCollide
 PlayerOnBikeCollide:
