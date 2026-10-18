@@ -1104,56 +1104,8 @@ _0808AD9C: .4byte gObjectEvents
 
 	.section .text.b6129_avatar_after_updateplayeravatartransitionstate, "ax", %progbits
 
-	thumb_func_start player_is_anim_in_certain_ranges
-player_is_anim_in_certain_ranges:
-	push {lr}
-	ldr r2, _0808AF6C
-	ldr r0, _0808AF70
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r1, [r0, #0x1c]
-	cmp r1, #3
-	bls _0808AF66
-	adds r0, r1, #0
-	subs r0, #0x10
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #4
-	bls _0808AF66
-	adds r0, r1, #0
-	subs r0, #0x19
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xf
-	bls _0808AF66
-	adds r0, r1, #0
-	subs r0, #0x64
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xb
-	bls _0808AF66
-	adds r0, r1, #0
-	subs r0, #0x7c
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #3
-	bhi _0808AF74
-_0808AF66:
-	movs r0, #1
-	b _0808AF76
-	.align 2, 0
-_0808AF6C: .4byte gObjectEvents
-_0808AF70: .4byte gPlayerAvatar
-_0808AF74:
-	movs r0, #0
-_0808AF76:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end player_is_anim_in_certain_ranges
+
+	.section .text.b6145_avatar_after_playerisanimincertainranges, "ax", %progbits
 
 
 	.section .text.b6122_avatar_after_playerisanimincertainrangesandnotrunning, "ax", %progbits

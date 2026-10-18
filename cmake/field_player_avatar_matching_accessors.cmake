@@ -1,3 +1,8 @@
+add_agbcc_module(B6145_AVATAR_PLAYER_IS_ANIM_IN_CERTAIN_RANGES field_player_avatar_playerisanimincertainranges_b6145 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6145_AVATAR_PLAYER_IS_ANIM_IN_CERTAIN_RANGES
+    SYMBOL_SIZES
+        "player_is_anim_in_certain_ranges=92"
+)
 add_agbcc_module(B6143_AVATAR_CREATESTOPSURFINGTASK field_player_avatar_createstopsurfingtask_b6143 NO_APPEND
     SOURCE field_player_avatar DEFINES B6143_AVATAR_CREATESTOPSURFINGTASK
     SYMBOL_SIZES
@@ -629,6 +634,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playeravatartransitionreturntofield)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_updateplayeravatartransitionstate_b6129.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6129_avatar_after_updateplayeravatartransitionstate)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerisanimincertainranges_b6145.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6145_avatar_after_playerisanimincertainranges)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerisanimincertainrangesandnotrunning_b6122.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6122_avatar_after_playerisanimincertainrangesandnotrunning)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playercheckifanimfinishedorinactive_b6113.o\"(.text)\n"
@@ -920,6 +927,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_advanceplayerspinheldmovement_b6141.o"
         "${C_BUILD_DIR}/field_player_avatar_forcedmovementmuddyslope_b6141.o"
         "${C_BUILD_DIR}/field_player_avatar_createstopsurfingtask_b6143.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerisanimincertainranges_b6145.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1039,5 +1047,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_advanceplayerspinheldmovement_b6141.o"
         "${C_BUILD_DIR}/field_player_avatar_forcedmovementmuddyslope_b6141.o"
         "${C_BUILD_DIR}/field_player_avatar_createstopsurfingtask_b6143.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerisanimincertainranges_b6145.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
