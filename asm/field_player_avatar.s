@@ -1336,28 +1336,8 @@ _0808AF76:
 	.align 2, 0
 	thumb_func_end player_is_anim_in_certain_ranges
 
-	thumb_func_start PlayerIsAnimInCertainRangesAndNotRunning
-PlayerIsAnimInCertainRangesAndNotRunning:
-	push {lr}
-	bl player_is_anim_in_certain_ranges
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808AF98
-	ldr r0, _0808AF94
-	ldrb r0, [r0, #2]
-	cmp r0, #1
-	beq _0808AF98
-	movs r0, #1
-	b _0808AF9A
-	.align 2, 0
-_0808AF94: .4byte gPlayerAvatar
-_0808AF98:
-	movs r0, #0
-_0808AF9A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end PlayerIsAnimInCertainRangesAndNotRunning
+
+	.section .text.b6122_avatar_after_playerisanimincertainrangesandnotrunning, "ax", %progbits
 
 
 	.section .text.b6113_avatar_after_playercheckifanimfinishedorinactive, "ax", %progbits
@@ -1371,26 +1351,8 @@ _0808AF9A:
 
 	.section .text.b6117_avatar_after_playergetcopyablemovement, "ax", %progbits
 
-	thumb_func_start PlayerForceSetHeldMovement
-PlayerForceSetHeldMovement:
-	push {lr}
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r0, _0808B040
-	ldrb r2, [r0, #5]
-	lsls r0, r2, #3
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	ldr r2, _0808B044
-	adds r0, r0, r2
-	bl EventObjectForceSetHeldMovement
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808B040: .4byte gPlayerAvatar
-_0808B044: .4byte gObjectEvents
-	thumb_func_end PlayerForceSetHeldMovement
+
+	.section .text.b6122_avatar_after_playerforcesetheldmovement, "ax", %progbits
 
 	thumb_func_start PlayerSetAnimId
 PlayerSetAnimId:
@@ -1772,30 +1734,8 @@ _0808B594:
 
 	.section .text.b6108_avatar_after_playergetzcoord, "ax", %progbits
 
-	thumb_func_start MovePlayerToMapCoords
-MovePlayerToMapCoords:
-	push {lr}
-	adds r3, r0, #0
-	adds r2, r1, #0
-	ldr r0, _0808B61C
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808B620
-	adds r0, r0, r1
-	lsls r3, r3, #0x10
-	asrs r3, r3, #0x10
-	lsls r2, r2, #0x10
-	asrs r2, r2, #0x10
-	adds r1, r3, #0
-	bl MoveEventObjectToMapCoords
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808B61C: .4byte gPlayerAvatar
-_0808B620: .4byte gObjectEvents
-	thumb_func_end MovePlayerToMapCoords
+
+	.section .text.b6122_avatar_after_moveplayertomapcoords, "ax", %progbits
 
 
 	.section .text.b6106_avatar_after_testplayeravatarflags, "ax", %progbits
@@ -2598,24 +2538,8 @@ _0808BD00: .4byte gObjectEvents
 _0808BD04: .4byte gPlayerAvatar
 	thumb_func_end Task_BumpBoulder
 
-	thumb_func_start PushBoulder_Start
-PushBoulder_Start:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptContext2_Enable
-	ldr r1, _0808BD24
-	movs r0, #1
-	strb r0, [r1, #6]
-	ldrh r0, [r4, #8]
-	adds r0, #1
-	strh r0, [r4, #8]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808BD24: .4byte gPlayerAvatar
-	thumb_func_end PushBoulder_Start
+
+	.section .text.b6122_avatar_after_pushboulderstart, "ax", %progbits
 
 	thumb_func_start do_boulder_dust
 do_boulder_dust:
@@ -2886,27 +2810,8 @@ _0808BF78: .4byte gPlayerAvatar
 _0808BF7C: .4byte gObjectEvents
 	thumb_func_end PlayerAvatar_DoSecretBaseMatSpin_Return
 
-	thumb_func_start PlayerAvatar_SecretBaseMatSpinStep0
-PlayerAvatar_SecretBaseMatSpinStep0:
-	push {lr}
-	ldrh r2, [r0, #8]
-	adds r2, #1
-	strh r2, [r0, #8]
-	ldrb r1, [r1, #0x18]
-	lsrs r1, r1, #4
-	strh r1, [r0, #0xa]
-	ldr r1, _0808BFA4
-	movs r0, #1
-	strb r0, [r1, #6]
-	bl ScriptContext2_Enable
-	movs r0, #0x2d
-	bl PlaySE
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808BFA4: .4byte gPlayerAvatar
-	thumb_func_end PlayerAvatar_SecretBaseMatSpinStep0
+
+	.section .text.b6122_avatar_after_playeravatarsecretbasematspinstep0, "ax", %progbits
 
 	thumb_func_start PlayerAvatar_SecretBaseMatSpinStep1
 PlayerAvatar_SecretBaseMatSpinStep1:

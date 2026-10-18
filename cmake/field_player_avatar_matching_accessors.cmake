@@ -1,3 +1,28 @@
+add_agbcc_module(B6122_AVATAR_PLAYERAVATAR_SECRETBASEMATSPINSTEP0 field_player_avatar_playeravatarsecretbasematspinstep0_b6122 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6122_AVATAR_PLAYERAVATAR_SECRETBASEMATSPINSTEP0
+    SYMBOL_SIZES
+        "PlayerAvatar_SecretBaseMatSpinStep0=40"
+)
+add_agbcc_module(B6122_AVATAR_PUSHBOULDER_START field_player_avatar_pushboulderstart_b6122 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6122_AVATAR_PUSHBOULDER_START
+    SYMBOL_SIZES
+        "PushBoulder_Start=32"
+)
+add_agbcc_module(B6122_AVATAR_PLAYERISANIMINCERTAINRANGESANDNOTRUNNING field_player_avatar_playerisanimincertainrangesandnotrunning_b6122 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6122_AVATAR_PLAYERISANIMINCERTAINRANGESANDNOTRUNNING
+    SYMBOL_SIZES
+        "PlayerIsAnimInCertainRangesAndNotRunning=36"
+)
+add_agbcc_module(B6122_AVATAR_MOVEPLAYERTOMAPCOORDS field_player_avatar_moveplayertomapcoords_b6122 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6122_AVATAR_MOVEPLAYERTOMAPCOORDS
+    SYMBOL_SIZES
+        "MovePlayerToMapCoords=48"
+)
+add_agbcc_module(B6122_AVATAR_PLAYERFORCESETHELDMOVEMENT field_player_avatar_playerforcesetheldmovement_b6122 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6122_AVATAR_PLAYERFORCESETHELDMOVEMENT
+    SYMBOL_SIZES
+        "PlayerForceSetHeldMovement=40"
+)
 add_agbcc_module(B6121_AVATAR_STARTPLAYERSPINEXITTASK field_player_avatar_startplayerspinexittask_b6121 NO_APPEND
     SOURCE field_player_avatar DEFINES B6121_AVATAR_STARTPLAYERSPINEXITTASK
     SYMBOL_SIZES
@@ -447,6 +472,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6115_avatar_after_playeravatartransitionunderwater)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeravatartransitionreturntofield_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playeravatartransitionreturntofield)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerisanimincertainrangesandnotrunning_b6122.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6122_avatar_after_playerisanimincertainrangesandnotrunning)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playercheckifanimfinishedorinactive_b6113.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6113_avatar_after_playercheckifanimfinishedorinactive)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerisanimactive_b6113.o\"(.text)\n"
@@ -455,6 +482,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_playersetcopyablemovement)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergetcopyablemovement_b6117.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_playergetcopyablemovement)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerforcesetheldmovement_b6122.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6122_avatar_after_playerforcesetheldmovement)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergospeed1_b6110.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6110_avatar_after_playergospeed1)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergospeed2_b6110.o\"(.text)\n"
@@ -509,6 +538,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6106_avatar_after_getplayermovementdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergetzcoord_b6108.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6108_avatar_after_playergetzcoord)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_moveplayertomapcoords_b6122.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6122_avatar_after_moveplayertomapcoords)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_testplayeravatarflags_b6106.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6106_avatar_after_testplayeravatarflags)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o\"(.text)\n"
@@ -535,10 +566,14 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_setplayeravatarstatemask)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarextrastatetransition_b6116.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6116_avatar_after_setplayeravatarextrastatetransition)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_pushboulderstart_b6122.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6122_avatar_after_pushboulderstart)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_doplayermatjump)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatspin_b6117.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_doplayermatspin)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep0_b6122.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6122_avatar_after_playeravatarsecretbasematspinstep0)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing1_b6105.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6105_avatar_after_fishing1)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing3_b6105.o\"(.text)\n"
@@ -648,6 +683,11 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playerendwheeliewhilemoving_b6121.o"
         "${C_BUILD_DIR}/field_player_avatar_startplayerspinentrancetask_b6121.o"
         "${C_BUILD_DIR}/field_player_avatar_startplayerspinexittask_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerforcesetheldmovement_b6122.o"
+        "${C_BUILD_DIR}/field_player_avatar_moveplayertomapcoords_b6122.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerisanimincertainrangesandnotrunning_b6122.o"
+        "${C_BUILD_DIR}/field_player_avatar_pushboulderstart_b6122.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep0_b6122.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -733,5 +773,10 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playerendwheeliewhilemoving_b6121.o"
         "${C_BUILD_DIR}/field_player_avatar_startplayerspinentrancetask_b6121.o"
         "${C_BUILD_DIR}/field_player_avatar_startplayerspinexittask_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerforcesetheldmovement_b6122.o"
+        "${C_BUILD_DIR}/field_player_avatar_moveplayertomapcoords_b6122.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerisanimincertainrangesandnotrunning_b6122.o"
+        "${C_BUILD_DIR}/field_player_avatar_pushboulderstart_b6122.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep0_b6122.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
