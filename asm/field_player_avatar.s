@@ -3,25 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start MovementType_Player
-MovementType_Player:
-	push {lr}
-	adds r1, r0, #0
-	movs r0, #0x2e
-	ldrsh r2, [r1, r0]
-	lsls r0, r2, #3
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	ldr r2, _0808A318
-	adds r0, r0, r2
-	ldr r2, _0808A31C
-	bl UpdateEventObjectCurrentMovement
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808A318: .4byte gObjectEvents
-_0808A31C: .4byte EventObjectCB2_NoMovement2
-	thumb_func_end MovementType_Player
+
+	.section .text.b6123_avatar_after_movementtypeplayer, "ax", %progbits
 
 
 	.section .text.b6101_avatar_after_eventobjectcb2nomovement2, "ax", %progbits
@@ -159,37 +142,8 @@ npc_clear_strange_bits:
 _0808A420: .4byte gPlayerAvatar
 	thumb_func_end npc_clear_strange_bits
 
-	thumb_func_start MovePlayerAvatarUsingKeypadInput
-MovePlayerAvatarUsingKeypadInput:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r3, r0, #0x18
-	lsls r1, r1, #0x10
-	lsrs r4, r1, #0x10
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	ldr r0, _0808A448
-	ldrb r1, [r0]
-	movs r0, #6
-	ands r0, r1
-	cmp r0, #0
-	beq _0808A44C
-	adds r0, r3, #0
-	adds r1, r4, #0
-	bl MovePlayerOnBike
-	b _0808A454
-	.align 2, 0
-_0808A448: .4byte gPlayerAvatar
-_0808A44C:
-	adds r0, r3, #0
-	adds r1, r2, #0
-	bl MovePlayerNotOnBike
-_0808A454:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end MovePlayerAvatarUsingKeypadInput
+
+	.section .text.b6123_avatar_after_moveplayeravatarusingkeypadinput, "ax", %progbits
 
 
 	.section .text.b6109_avatar_after_playerallowforcedmovementifmovingsamedirection, "ax", %progbits
@@ -401,34 +355,8 @@ _0808A5AC:
 
 	.section .text.b6103_avatar_after_forcedmovementpushedeastbycurrent, "ax", %progbits
 
-	thumb_func_start ForcedMovement_Slide
-ForcedMovement_Slide:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0808A6F4
-	ldrb r3, [r2, #5]
-	lsls r2, r3, #3
-	adds r2, r2, r3
-	lsls r2, r2, #2
-	ldr r3, _0808A6F8
-	adds r2, r2, r3
-	ldrb r3, [r2, #1]
-	movs r4, #4
-	orrs r3, r4
-	movs r4, #2
-	orrs r3, r4
-	strb r3, [r2, #1]
-	bl DoForcedMovement
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A6F4: .4byte gPlayerAvatar
-_0808A6F8: .4byte gObjectEvents
-	thumb_func_end ForcedMovement_Slide
+
+	.section .text.b6123_avatar_after_forcedmovementslide, "ax", %progbits
 
 
 	.section .text.b6104_avatar_after_forcedmovementslidesouth, "ax", %progbits
@@ -1550,40 +1478,8 @@ _0808B3C4: .4byte gPlayerAvatar
 _0808B3C8: .4byte sArrowWarpMetatileBehaviorChecks
 	thumb_func_end PlayCollisionSoundIfNotFacingWarp
 
-	thumb_func_start GetXYCoordsOneStepInFrontOfPlayer
-GetXYCoordsOneStepInFrontOfPlayer:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	ldr r3, _0808B408
-	ldr r2, _0808B40C
-	ldrb r1, [r2, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r3
-	ldrh r0, [r0, #0x10]
-	strh r0, [r4]
-	ldrb r1, [r2, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r3
-	ldrh r0, [r0, #0x12]
-	strh r0, [r5]
-	bl GetPlayerFacingDirection
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	adds r1, r4, #0
-	adds r2, r5, #0
-	bl MoveCoords
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808B408: .4byte gObjectEvents
-_0808B40C: .4byte gPlayerAvatar
-	thumb_func_end GetXYCoordsOneStepInFrontOfPlayer
+
+	.section .text.b6123_avatar_after_getxycoordsonestepinfrontofplayer, "ax", %progbits
 
 
 	.section .text.b6116_avatar_after_playergetdestcoords, "ax", %progbits

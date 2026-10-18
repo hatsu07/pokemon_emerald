@@ -1,3 +1,23 @@
+add_agbcc_module(B6123_AVATAR_GETXYCOORDSONESTEPINFRONTOFPLAYER field_player_avatar_getxycoordsonestepinfrontofplayer_b6123 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6123_AVATAR_GETXYCOORDSONESTEPINFRONTOFPLAYER
+    SYMBOL_SIZES
+        "GetXYCoordsOneStepInFrontOfPlayer=68"
+)
+add_agbcc_module(B6123_AVATAR_FORCEDMOVEMENT_SLIDE field_player_avatar_forcedmovementslide_b6123 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6123_AVATAR_FORCEDMOVEMENT_SLIDE
+    SYMBOL_SIZES
+        "ForcedMovement_Slide=56"
+)
+add_agbcc_module(B6123_AVATAR_MOVEPLAYERAVATARUSINGKEYPADINPUT field_player_avatar_moveplayeravatarusingkeypadinput_b6123 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6123_AVATAR_MOVEPLAYERAVATARUSINGKEYPADINPUT
+    SYMBOL_SIZES
+        "MovePlayerAvatarUsingKeypadInput=56"
+)
+add_agbcc_module(B6123_AVATAR_MOVEMENTTYPE_PLAYER field_player_avatar_movementtypeplayer_b6123 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6123_AVATAR_MOVEMENTTYPE_PLAYER
+    SYMBOL_SIZES
+        "MovementType_Player=36"
+)
 add_agbcc_module(B6122_AVATAR_PLAYERAVATAR_SECRETBASEMATSPINSTEP0 field_player_avatar_playeravatarsecretbasematspinstep0_b6122 NO_APPEND
     SOURCE field_player_avatar DEFINES B6122_AVATAR_PLAYERAVATAR_SECRETBASEMATSPINSTEP0
     SYMBOL_SIZES
@@ -414,8 +434,12 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_movementtypeplayer_b6123.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6123_avatar_after_movementtypeplayer)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_eventobjectcb2nomovement2_b6101.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6101_avatar_after_eventobjectcb2nomovement2)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_moveplayeravatarusingkeypadinput_b6123.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6123_avatar_after_moveplayeravatarusingkeypadinput)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerallowforcedmovementifmovingsamedirection_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playerallowforcedmovementifmovingsamedirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doforcedmovementincurrentdirection_b6118.o\"(.text)\n"
@@ -438,6 +462,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6103_avatar_after_forcedmovementpushedwestbycurrent)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementpushedeastbycurrent_b6103.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6103_avatar_after_forcedmovementpushedeastbycurrent)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementslide_b6123.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6123_avatar_after_forcedmovementslide)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementslidesouth_b6104.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6104_avatar_after_forcedmovementslidesouth)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementslidenorth_b6104.o\"(.text)\n"
@@ -530,6 +556,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_playerwheeliemove)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerendwheeliewhilemoving_b6121.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_playerendwheeliewhilemoving)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_getxycoordsonestepinfrontofplayer_b6123.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6123_avatar_after_getxycoordsonestepinfrontofplayer)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergetdestcoords_b6116.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6116_avatar_after_playergetdestcoords)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayerfacingdirection_b6106.o\"(.text)\n"
@@ -688,6 +716,10 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playerisanimincertainrangesandnotrunning_b6122.o"
         "${C_BUILD_DIR}/field_player_avatar_pushboulderstart_b6122.o"
         "${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep0_b6122.o"
+        "${C_BUILD_DIR}/field_player_avatar_movementtypeplayer_b6123.o"
+        "${C_BUILD_DIR}/field_player_avatar_moveplayeravatarusingkeypadinput_b6123.o"
+        "${C_BUILD_DIR}/field_player_avatar_forcedmovementslide_b6123.o"
+        "${C_BUILD_DIR}/field_player_avatar_getxycoordsonestepinfrontofplayer_b6123.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -778,5 +810,9 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playerisanimincertainrangesandnotrunning_b6122.o"
         "${C_BUILD_DIR}/field_player_avatar_pushboulderstart_b6122.o"
         "${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep0_b6122.o"
+        "${C_BUILD_DIR}/field_player_avatar_movementtypeplayer_b6123.o"
+        "${C_BUILD_DIR}/field_player_avatar_moveplayeravatarusingkeypadinput_b6123.o"
+        "${C_BUILD_DIR}/field_player_avatar_forcedmovementslide_b6123.o"
+        "${C_BUILD_DIR}/field_player_avatar_getxycoordsonestepinfrontofplayer_b6123.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
