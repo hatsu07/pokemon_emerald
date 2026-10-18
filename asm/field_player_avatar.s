@@ -3291,38 +3291,8 @@ _0808C894: .4byte gPlayerAvatar
 _0808C898: .4byte gObjectEvents
 	thumb_func_end Fishing15
 
-	thumb_func_start Fishing16
-Fishing16:
-	push {lr}
-	bl RunTextPrinters
-	movs r0, #0
-	bl IsTextPrinterActive
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	cmp r1, #0
-	bne _0808C8D8
-	ldr r0, _0808C8E0
-	strb r1, [r0, #6]
-	bl ScriptContext2_Disable
-	bl UnfreezeEventObjects
-	movs r0, #0
-	movs r1, #1
-	bl DrawDialogueFrame
-	movs r0, #0
-	bl RecordFishingAttemptForTV
-	ldr r0, _0808C8E4
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl DestroyTask
-_0808C8D8:
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808C8E0: .4byte gPlayerAvatar
-_0808C8E4: .4byte Task_Fishing
-	thumb_func_end Fishing16
+
+	.section .text.b6134_avatar_after_fishing16, "ax", %progbits
 
 	thumb_func_start AlignFishingAnimationFrames
 AlignFishingAnimationFrames:
