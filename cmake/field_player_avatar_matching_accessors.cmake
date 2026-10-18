@@ -1,3 +1,23 @@
+add_agbcc_module(B6112_AVATAR_PLAYERACROTURNJUMP field_player_avatar_playeracroturnjump_b6112 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6112_AVATAR_PLAYERACROTURNJUMP
+    SYMBOL_SIZES
+        "PlayerAcroTurnJump=36"
+)
+add_agbcc_module(B6112_AVATAR_PLAYERLEDGEHOPPINGWHEELIE field_player_avatar_playerledgehoppingwheelie_b6112 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6112_AVATAR_PLAYERLEDGEHOPPINGWHEELIE
+    SYMBOL_SIZES
+        "PlayerLedgeHoppingWheelie=36"
+)
+add_agbcc_module(B6112_AVATAR_PLAYERMOVINGHOPPINGWHEELIE field_player_avatar_playermovinghoppingwheelie_b6112 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6112_AVATAR_PLAYERMOVINGHOPPINGWHEELIE
+    SYMBOL_SIZES
+        "PlayerMovingHoppingWheelie=36"
+)
+add_agbcc_module(B6112_AVATAR_PLAYERSTANDINGHOPPINGWHEELIE field_player_avatar_playerstandinghoppingwheelie_b6112 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6112_AVATAR_PLAYERSTANDINGHOPPINGWHEELIE
+    SYMBOL_SIZES
+        "PlayerStandingHoppingWheelie=36"
+)
 add_agbcc_module(B6111_AVATAR_PLAYERENDWHEELIE field_player_avatar_playerendwheelie_b6111 NO_APPEND
     SOURCE field_player_avatar DEFINES B6111_AVATAR_PLAYERENDWHEELIE
     SYMBOL_SIZES
@@ -303,6 +323,14 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6111_avatar_after_playerstartwheelie)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerendwheelie_b6111.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6111_avatar_after_playerendwheelie)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerstandinghoppingwheelie_b6112.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6112_avatar_after_playerstandinghoppingwheelie)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playermovinghoppingwheelie_b6112.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6112_avatar_after_playermovinghoppingwheelie)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerledgehoppingwheelie_b6112.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6112_avatar_after_playerledgehoppingwheelie)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playeracroturnjump_b6112.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6112_avatar_after_playeracroturnjump)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayerfacingdirection_b6106.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6106_avatar_after_getplayerfacingdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayermovementdirection_b6106.o\"(.text)\n"
@@ -408,6 +436,10 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playeridlewheelie_b6111.o"
         "${C_BUILD_DIR}/field_player_avatar_playerstartwheelie_b6111.o"
         "${C_BUILD_DIR}/field_player_avatar_playerendwheelie_b6111.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerstandinghoppingwheelie_b6112.o"
+        "${C_BUILD_DIR}/field_player_avatar_playermovinghoppingwheelie_b6112.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerledgehoppingwheelie_b6112.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeracroturnjump_b6112.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -463,5 +495,9 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playeridlewheelie_b6111.o"
         "${C_BUILD_DIR}/field_player_avatar_playerstartwheelie_b6111.o"
         "${C_BUILD_DIR}/field_player_avatar_playerendwheelie_b6111.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerstandinghoppingwheelie_b6112.o"
+        "${C_BUILD_DIR}/field_player_avatar_playermovinghoppingwheelie_b6112.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerledgehoppingwheelie_b6112.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeracroturnjump_b6112.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

@@ -1788,81 +1788,17 @@ _0808B208: .4byte gObjectEvents
 
 	.section .text.b6111_avatar_after_playerendwheelie, "ax", %progbits
 
-	thumb_func_start PlayerStandingHoppingWheelie
-PlayerStandingHoppingWheelie:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #0x22
-	bl PlaySE
-	adds r0, r4, #0
-	bl GetAcroWheelieHopFaceDirectionMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #1
-	bl PlayerSetAnimId
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerStandingHoppingWheelie
 
-	thumb_func_start PlayerMovingHoppingWheelie
-PlayerMovingHoppingWheelie:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #0x22
-	bl PlaySE
-	adds r0, r4, #0
-	bl GetAcroWheelieHopDirectionMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerMovingHoppingWheelie
+	.section .text.b6112_avatar_after_playerstandinghoppingwheelie, "ax", %progbits
 
-	thumb_func_start PlayerLedgeHoppingWheelie
-PlayerLedgeHoppingWheelie:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #0x22
-	bl PlaySE
-	adds r0, r4, #0
-	bl GetAcroWheelieJumpDirectionMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #8
-	bl PlayerSetAnimId
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerLedgeHoppingWheelie
 
-	thumb_func_start PlayerAcroTurnJump
-PlayerAcroTurnJump:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #0x22
-	bl PlaySE
-	adds r0, r4, #0
-	bl GetJumpInPlaceTurnAroundMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #1
-	bl PlayerSetAnimId
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerAcroTurnJump
+	.section .text.b6112_avatar_after_playermovinghoppingwheelie, "ax", %progbits
+
+
+	.section .text.b6112_avatar_after_playerledgehoppingwheelie, "ax", %progbits
+
+
+	.section .text.b6112_avatar_after_playeracroturnjump, "ax", %progbits
 
 	thumb_func_start PlayerWheelieInPlace
 PlayerWheelieInPlace:
