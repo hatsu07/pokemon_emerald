@@ -705,53 +705,8 @@ _0808AAB6:
 	.align 2, 0
 	thumb_func_end CheckForEventObjectCollision
 
-	thumb_func_start CheckForObjectEventStaticCollision
-CheckForObjectEventStaticCollision:
-	push {r4, r5, r6, r7, lr}
-	sub sp, #4
-	ldr r4, [sp, #0x18]
-	lsls r3, r3, #0x18
-	lsrs r6, r3, #0x18
-	lsls r4, r4, #0x18
-	lsrs r7, r4, #0x18
-	lsls r1, r1, #0x10
-	asrs r5, r1, #0x10
-	lsls r2, r2, #0x10
-	asrs r4, r2, #0x10
-	adds r1, r5, #0
-	adds r2, r4, #0
-	adds r3, r6, #0
-	bl GetCollisionAtCoords
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	mov r1, sp
-	strb r0, [r1]
-	cmp r0, #0
-	bne _0808AB12
-	adds r0, r6, #0
-	adds r1, r5, #0
-	adds r2, r4, #0
-	bl CheckForRotatingGatePuzzleCollisionWithoutAnimation
-	cmp r0, #0
-	beq _0808AB06
-	movs r0, #8
-	b _0808AB16
-_0808AB06:
-	adds r0, r5, #0
-	adds r1, r4, #0
-	adds r2, r7, #0
-	mov r3, sp
-	bl check_acro_bike_metatile
-_0808AB12:
-	mov r0, sp
-	ldrb r0, [r0]
-_0808AB16:
-	add sp, #4
-	pop {r4, r5, r6, r7}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end CheckForObjectEventStaticCollision
+
+	.section .text.b6153_avatar_after_checkforobjecteventstaticcollision, "ax", %progbits
 
 	thumb_func_start CanStopSurfing
 CanStopSurfing:
@@ -2054,65 +2009,8 @@ _0808BF7C: .4byte gObjectEvents
 
 	.section .text.b6122_avatar_after_playeravatarsecretbasematspinstep0, "ax", %progbits
 
-	thumb_func_start PlayerAvatar_SecretBaseMatSpinStep1
-PlayerAvatar_SecretBaseMatSpinStep1:
-	push {r4, r5, r6, lr}
-	sub sp, #4
-	adds r4, r0, #0
-	adds r5, r1, #0
-	ldr r1, _0808C01C
-	mov r0, sp
-	movs r2, #4
-	bl memcpy
-	adds r0, r5, #0
-	bl ObjectEventClearHeldMovementIfFinished
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808C010
-	ldrb r0, [r5, #0x18]
-	lsrs r0, r0, #4
-	subs r0, #1
-	add r0, sp
-	ldrb r6, [r0]
-	adds r0, r6, #0
-	bl GetFaceDirectionMovementAction
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r5, #0
-	bl EventObjectSetHeldMovement
-	ldrb r0, [r4, #0xa]
-	cmp r6, r0
-	bne _0808BFEE
-	ldrh r0, [r4, #0xc]
-	adds r0, #1
-	strh r0, [r4, #0xc]
-_0808BFEE:
-	ldrh r0, [r4, #8]
-	adds r0, #1
-	strh r0, [r4, #8]
-	movs r1, #0xc
-	ldrsh r0, [r4, r1]
-	cmp r0, #3
-	ble _0808C010
-	ldrb r0, [r4, #0xa]
-	bl GetOppositeDirection
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r6, r0
-	bne _0808C010
-	ldrh r0, [r4, #8]
-	adds r0, #1
-	strh r0, [r4, #8]
-_0808C010:
-	movs r0, #0
-	add sp, #4
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808C01C: .4byte gSecretBaseSpinMatNextDirections
-	thumb_func_end PlayerAvatar_SecretBaseMatSpinStep1
+
+	.section .text.b6153_avatar_after_playeravatarsecretbasematspinstep1, "ax", %progbits
 
 
 	.section .text.b6125_avatar_after_playeravatarsecretbasematspinstep2, "ax", %progbits
