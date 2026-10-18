@@ -2374,22 +2374,8 @@ _0808B594:
 
 	.section .text.b6106_avatar_after_getplayermovementdirection, "ax", %progbits
 
-	thumb_func_start PlayerGetZCoord
-PlayerGetZCoord:
-	ldr r2, _0808B5EC
-	ldr r0, _0808B5F0
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r0, [r0, #0xb]
-	lsrs r0, r0, #4
-	bx lr
-	.align 2, 0
-_0808B5EC: .4byte gObjectEvents
-_0808B5F0: .4byte gPlayerAvatar
-	thumb_func_end PlayerGetZCoord
+
+	.section .text.b6108_avatar_after_playergetzcoord, "ax", %progbits
 
 	thumb_func_start MovePlayerToMapCoords
 MovePlayerToMapCoords:

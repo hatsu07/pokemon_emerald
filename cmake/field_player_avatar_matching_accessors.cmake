@@ -1,3 +1,8 @@
+add_agbcc_module(B6108_AVATAR_PLAYERGETZCOORD field_player_avatar_playergetzcoord_b6108 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6108_AVATAR_PLAYERGETZCOORD
+    SYMBOL_SIZES
+        "PlayerGetZCoord=28"
+)
 add_agbcc_module(B6106_AVATAR_TESTPLAYERAVATARFLAGS field_player_avatar_testplayeravatarflags_b6106 NO_APPEND
     SOURCE field_player_avatar DEFINES B6106_AVATAR_TESTPLAYERAVATARFLAGS
     SYMBOL_SIZES
@@ -190,6 +195,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6106_avatar_after_getplayerfacingdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayermovementdirection_b6106.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6106_avatar_after_getplayermovementdirection)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playergetzcoord_b6108.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6108_avatar_after_playergetzcoord)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_testplayeravatarflags_b6106.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6106_avatar_after_testplayeravatarflags)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o\"(.text)\n"
@@ -272,6 +279,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_getplayerfacingdirection_b6106.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayermovementdirection_b6106.o"
         "${C_BUILD_DIR}/field_player_avatar_testplayeravatarflags_b6106.o"
+        "${C_BUILD_DIR}/field_player_avatar_playergetzcoord_b6108.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -310,5 +318,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_getplayerfacingdirection_b6106.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayermovementdirection_b6106.o"
         "${C_BUILD_DIR}/field_player_avatar_testplayeravatarflags_b6106.o"
+        "${C_BUILD_DIR}/field_player_avatar_playergetzcoord_b6108.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
