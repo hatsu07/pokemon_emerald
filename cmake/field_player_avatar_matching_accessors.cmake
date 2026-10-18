@@ -1,3 +1,13 @@
+add_agbcc_module(B6142_AVATAR_FORCEDMOVEMENT_MUDDYSLOPE field_player_avatar_forcedmovementmuddyslope_b6141 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6142_AVATAR_FORCEDMOVEMENT_MUDDYSLOPE
+    SYMBOL_SIZES
+        "ForcedMovement_MuddySlope=88"
+)
+add_agbcc_module(B6142_AVATAR_ADVANCEPLAYERSPINHELDMOVEMENT field_player_avatar_advanceplayerspinheldmovement_b6141 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6142_AVATAR_ADVANCEPLAYERSPINHELDMOVEMENT
+    SYMBOL_SIZES
+        "AdvancePlayerSpinHeldMovement=100"
+)
 add_agbcc_module(B6139_AVATAR_PUSHBOULDER_END field_player_avatar_pushboulderend_b6139 NO_APPEND
     SOURCE field_player_avatar DEFINES B6139_AVATAR_PUSHBOULDER_END
     SYMBOL_SIZES
@@ -586,6 +596,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6101_avatar_after_forcedmovement0xbb)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovement0xbc_b6101.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6101_avatar_after_forcedmovement0xbc)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementmuddyslope_b6141.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6141_avatar_after_forcedmovementmuddyslope)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playernotonbikenotmoving_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playernotonbikenotmoving)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playernotonbiketurninginplace_b6109.o\"(.text)\n"
@@ -774,6 +786,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_startplayerspinexittask)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_isplayerspinexittaskactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_isplayerspinexittaskactive)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_advanceplayerspinheldmovement_b6141.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6141_avatar_after_advanceplayerspinheldmovement)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -896,6 +910,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_checkacrobikemetatile_b6138.o"
         "${C_BUILD_DIR}/field_player_avatar_taskbumpboulder_b6138.o"
         "${C_BUILD_DIR}/field_player_avatar_pushboulderend_b6139.o"
+        "${C_BUILD_DIR}/field_player_avatar_advanceplayerspinheldmovement_b6141.o"
+        "${C_BUILD_DIR}/field_player_avatar_forcedmovementmuddyslope_b6141.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1012,5 +1028,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_checkacrobikemetatile_b6138.o"
         "${C_BUILD_DIR}/field_player_avatar_taskbumpboulder_b6138.o"
         "${C_BUILD_DIR}/field_player_avatar_pushboulderend_b6139.o"
+        "${C_BUILD_DIR}/field_player_avatar_advanceplayerspinheldmovement_b6141.o"
+        "${C_BUILD_DIR}/field_player_avatar_forcedmovementmuddyslope_b6141.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

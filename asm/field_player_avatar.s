@@ -376,50 +376,8 @@ _0808A5AC:
 
 	.section .text.b6101_avatar_after_forcedmovement0xbc, "ax", %progbits
 
-	thumb_func_start ForcedMovement_MuddySlope
-ForcedMovement_MuddySlope:
-	push {r4, lr}
-	ldr r0, _0808A7B8
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808A7BC
-	adds r4, r0, r1
-	ldrb r1, [r4, #0x18]
-	movs r0, #0xf0
-	ands r0, r1
-	cmp r0, #0x20
-	bne _0808A79A
-	bl GetPlayerSpeed
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #3
-	bgt _0808A7C4
-_0808A79A:
-	movs r0, #0
-	bl Bike_UpdateBikeCounterSpeed
-	ldrb r0, [r4, #1]
-	movs r1, #2
-	orrs r0, r1
-	strb r0, [r4, #1]
-	ldr r1, _0808A7C0
-	movs r0, #1
-	bl DoForcedMovement
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0808A7C6
-	.align 2, 0
-_0808A7B8: .4byte gPlayerAvatar
-_0808A7BC: .4byte gObjectEvents
-_0808A7C0: .4byte PlayerGoSpeed2
-_0808A7C4:
-	movs r0, #0
-_0808A7C6:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ForcedMovement_MuddySlope
+
+	.section .text.b6141_avatar_after_forcedmovementmuddyslope, "ax", %progbits
 
 	thumb_func_start MovePlayerNotOnBike
 MovePlayerNotOnBike:
@@ -3534,56 +3492,5 @@ _0808CCEE:
 	.align 2, 0
 	thumb_func_end Task_DoPlayerSpinEntrance
 
-	thumb_func_start AdvancePlayerSpinHeldMovement
-AdvancePlayerSpinHeldMovement:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	adds r6, r1, #0
-	ldrh r1, [r6]
-	movs r2, #0
-	ldrsh r0, [r6, r2]
-	cmp r0, #7
-	bgt _0808CD18
-	adds r0, r1, #1
-	strh r0, [r6]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #7
-	ble _0808CD54
-_0808CD18:
-	adds r0, r5, #0
-	bl EventObjectCheckHeldMovementStatus
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808CD54
-	ldr r4, _0808CD50
-	ldrb r0, [r5, #0x18]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-	adds r0, r0, r4
-	ldrb r0, [r0]
-	bl GetFaceDirectionMovementAction
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r5, #0
-	bl EventObjectForceSetHeldMovement
-	movs r0, #0
-	strh r0, [r6]
-	ldrb r0, [r5, #0x18]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-	adds r0, r0, r4
-	ldrb r0, [r0]
-	b _0808CD5A
-	.align 2, 0
-_0808CD50: .4byte sPlayerAvatarTransitionDirections
-_0808CD54:
-	ldrb r0, [r5, #0x18]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-_0808CD5A:
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	thumb_func_end AdvancePlayerSpinHeldMovement
+
+	.section .text.b6141_avatar_after_advanceplayerspinheldmovement, "ax", %progbits
