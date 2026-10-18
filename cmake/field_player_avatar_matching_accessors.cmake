@@ -1,3 +1,8 @@
+add_agbcc_module(B6124_AVATAR_PLAYERSETANIMID field_player_avatar_playersetanimid_b6124 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6124_AVATAR_PLAYERSETANIMID
+    SYMBOL_SIZES
+        "PlayerSetAnimId=60"
+)
 add_agbcc_module(B6123_AVATAR_GETXYCOORDSONESTEPINFRONTOFPLAYER field_player_avatar_getxycoordsonestepinfrontofplayer_b6123 NO_APPEND
     SOURCE field_player_avatar DEFINES B6123_AVATAR_GETXYCOORDSONESTEPINFRONTOFPLAYER
     SYMBOL_SIZES
@@ -510,6 +515,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_playergetcopyablemovement)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerforcesetheldmovement_b6122.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6122_avatar_after_playerforcesetheldmovement)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playersetanimid_b6124.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6124_avatar_after_playersetanimid)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergospeed1_b6110.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6110_avatar_after_playergospeed1)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergospeed2_b6110.o\"(.text)\n"
@@ -720,6 +727,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_moveplayeravatarusingkeypadinput_b6123.o"
         "${C_BUILD_DIR}/field_player_avatar_forcedmovementslide_b6123.o"
         "${C_BUILD_DIR}/field_player_avatar_getxycoordsonestepinfrontofplayer_b6123.o"
+        "${C_BUILD_DIR}/field_player_avatar_playersetanimid_b6124.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -814,5 +822,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_moveplayeravatarusingkeypadinput_b6123.o"
         "${C_BUILD_DIR}/field_player_avatar_forcedmovementslide_b6123.o"
         "${C_BUILD_DIR}/field_player_avatar_getxycoordsonestepinfrontofplayer_b6123.o"
+        "${C_BUILD_DIR}/field_player_avatar_playersetanimid_b6124.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

@@ -1282,36 +1282,8 @@ _0808AF76:
 
 	.section .text.b6122_avatar_after_playerforcesetheldmovement, "ax", %progbits
 
-	thumb_func_start PlayerSetAnimId
-PlayerSetAnimId:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r4, r1, #0x18
-	bl PlayerCheckIfAnimFinishedOrInactive
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808B076
-	adds r0, r4, #0
-	bl PlayerSetCopyableMovement
-	ldr r0, _0808B07C
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808B080
-	adds r0, r0, r1
-	adds r1, r5, #0
-	bl EventObjectSetHeldMovement
-_0808B076:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808B07C: .4byte gPlayerAvatar
-_0808B080: .4byte gObjectEvents
-	thumb_func_end PlayerSetAnimId
+
+	.section .text.b6124_avatar_after_playersetanimid, "ax", %progbits
 
 
 	.section .text.b6110_avatar_after_playergospeed1, "ax", %progbits
