@@ -1,3 +1,33 @@
+add_agbcc_module(B6113_AVATAR_PLAYERISANIMACTIVE field_player_avatar_playerisanimactive_b6113 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6113_AVATAR_PLAYERISANIMACTIVE
+    SYMBOL_SIZES
+        "PlayerIsAnimActive=36"
+)
+add_agbcc_module(B6113_AVATAR_PLAYERCHECKIFANIMFINISHEDORINACTIVE field_player_avatar_playercheckifanimfinishedorinactive_b6113 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6113_AVATAR_PLAYERCHECKIFANIMFINISHEDORINACTIVE
+    SYMBOL_SIZES
+        "PlayerCheckIfAnimFinishedOrInactive=36"
+)
+add_agbcc_module(B6113_AVATAR_PLAYERNOTONBIKECOLLIDEWITHFARAWAYISLANDMEW field_player_avatar_playernotonbikecollidewithfarawayislandmew_b6113 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6113_AVATAR_PLAYERNOTONBIKECOLLIDEWITHFARAWAYISLANDMEW
+    SYMBOL_SIZES
+        "PlayerNotOnBikeCollideWithFarawayIslandMew=24"
+)
+add_agbcc_module(B6113_AVATAR_PLAYERNOTONBIKECOLLIDE field_player_avatar_playernotonbikecollide_b6113 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6113_AVATAR_PLAYERNOTONBIKECOLLIDE
+    SYMBOL_SIZES
+        "PlayerNotOnBikeCollide=36"
+)
+add_agbcc_module(B6113_AVATAR_PLAYERONBIKECOLLIDEWITHFARAWAYISLANDMEW field_player_avatar_playeronbikecollidewithfarawayislandmew_b6113 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6113_AVATAR_PLAYERONBIKECOLLIDEWITHFARAWAYISLANDMEW
+    SYMBOL_SIZES
+        "PlayerOnBikeCollideWithFarawayIslandMew=24"
+)
+add_agbcc_module(B6113_AVATAR_PLAYERONBIKECOLLIDE field_player_avatar_playeronbikecollide_b6113 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6113_AVATAR_PLAYERONBIKECOLLIDE
+    SYMBOL_SIZES
+        "PlayerOnBikeCollide=36"
+)
 add_agbcc_module(B6112_AVATAR_PLAYERACROTURNJUMP field_player_avatar_playeracroturnjump_b6112 NO_APPEND
     SOURCE field_player_avatar DEFINES B6112_AVATAR_PLAYERACROTURNJUMP
     SYMBOL_SIZES
@@ -303,6 +333,10 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_setplayeravatartransitionflags)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeravatartransitionreturntofield_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playeravatartransitionreturntofield)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playercheckifanimfinishedorinactive_b6113.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6113_avatar_after_playercheckifanimfinishedorinactive)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerisanimactive_b6113.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6113_avatar_after_playerisanimactive)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergospeed1_b6110.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6110_avatar_after_playergospeed1)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergospeed2_b6110.o\"(.text)\n"
@@ -313,6 +347,14 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6110_avatar_after_playergospeed4)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerrun_b6110.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6110_avatar_after_playerrun)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playeronbikecollide_b6113.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6113_avatar_after_playeronbikecollide)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playeronbikecollidewithfarawayislandmew_b6113.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6113_avatar_after_playeronbikecollidewithfarawayislandmew)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playernotonbikecollide_b6113.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6113_avatar_after_playernotonbikecollide)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playernotonbikecollidewithfarawayislandmew_b6113.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6113_avatar_after_playernotonbikecollidewithfarawayislandmew)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerfacedirection_b6111.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6111_avatar_after_playerfacedirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerturninplace_b6111.o\"(.text)\n"
@@ -440,6 +482,12 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playermovinghoppingwheelie_b6112.o"
         "${C_BUILD_DIR}/field_player_avatar_playerledgehoppingwheelie_b6112.o"
         "${C_BUILD_DIR}/field_player_avatar_playeracroturnjump_b6112.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeronbikecollide_b6113.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeronbikecollidewithfarawayislandmew_b6113.o"
+        "${C_BUILD_DIR}/field_player_avatar_playernotonbikecollide_b6113.o"
+        "${C_BUILD_DIR}/field_player_avatar_playernotonbikecollidewithfarawayislandmew_b6113.o"
+        "${C_BUILD_DIR}/field_player_avatar_playercheckifanimfinishedorinactive_b6113.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerisanimactive_b6113.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -499,5 +547,11 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playermovinghoppingwheelie_b6112.o"
         "${C_BUILD_DIR}/field_player_avatar_playerledgehoppingwheelie_b6112.o"
         "${C_BUILD_DIR}/field_player_avatar_playeracroturnjump_b6112.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeronbikecollide_b6113.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeronbikecollidewithfarawayislandmew_b6113.o"
+        "${C_BUILD_DIR}/field_player_avatar_playernotonbikecollide_b6113.o"
+        "${C_BUILD_DIR}/field_player_avatar_playernotonbikecollidewithfarawayislandmew_b6113.o"
+        "${C_BUILD_DIR}/field_player_avatar_playercheckifanimfinishedorinactive_b6113.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerisanimactive_b6113.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

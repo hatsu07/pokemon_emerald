@@ -1511,45 +1511,11 @@ _0808AF9A:
 	.align 2, 0
 	thumb_func_end PlayerIsAnimInCertainRangesAndNotRunning
 
-	thumb_func_start PlayerCheckIfAnimFinishedOrInactive
-PlayerCheckIfAnimFinishedOrInactive:
-	push {lr}
-	ldr r0, _0808AFBC
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808AFC0
-	adds r0, r0, r1
-	bl EventObjectIsMovementOverridden
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808AFBC: .4byte gPlayerAvatar
-_0808AFC0: .4byte gObjectEvents
-	thumb_func_end PlayerCheckIfAnimFinishedOrInactive
 
-	thumb_func_start PlayerIsAnimActive
-PlayerIsAnimActive:
-	push {lr}
-	ldr r0, _0808AFE0
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808AFE4
-	adds r0, r0, r1
-	bl EventObjectCheckHeldMovementStatus
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808AFE0: .4byte gPlayerAvatar
-_0808AFE4: .4byte gObjectEvents
-	thumb_func_end PlayerIsAnimActive
+	.section .text.b6113_avatar_after_playercheckifanimfinishedorinactive, "ax", %progbits
+
+
+	.section .text.b6113_avatar_after_playerisanimactive, "ax", %progbits
 
 	thumb_func_start PlayerSetCopyableMovement
 PlayerSetCopyableMovement:
@@ -1652,71 +1618,17 @@ _0808B080: .4byte gObjectEvents
 
 	.section .text.b6110_avatar_after_playerrun, "ax", %progbits
 
-	thumb_func_start PlayerOnBikeCollide
-PlayerOnBikeCollide:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	adds r0, r4, #0
-	bl PlayCollisionSoundIfNotFacingWarp
-	adds r0, r4, #0
-	bl GetWalkInPlaceNormalMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerOnBikeCollide
 
-	thumb_func_start PlayerOnBikeCollideWithFarawayIslandMew
-PlayerOnBikeCollideWithFarawayIslandMew:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetWalkInPlaceNormalMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerOnBikeCollideWithFarawayIslandMew
+	.section .text.b6113_avatar_after_playeronbikecollide, "ax", %progbits
 
-	thumb_func_start PlayerNotOnBikeCollide
-PlayerNotOnBikeCollide:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	adds r0, r4, #0
-	bl PlayCollisionSoundIfNotFacingWarp
-	adds r0, r4, #0
-	bl GetWalkInPlaceSlowMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerNotOnBikeCollide
 
-	thumb_func_start PlayerNotOnBikeCollideWithFarawayIslandMew
-PlayerNotOnBikeCollideWithFarawayIslandMew:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetWalkInPlaceSlowMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerNotOnBikeCollideWithFarawayIslandMew
+	.section .text.b6113_avatar_after_playeronbikecollidewithfarawayislandmew, "ax", %progbits
+
+
+	.section .text.b6113_avatar_after_playernotonbikecollide, "ax", %progbits
+
+
+	.section .text.b6113_avatar_after_playernotonbikecollidewithfarawayislandmew, "ax", %progbits
 
 
 	.section .text.b6111_avatar_after_playerfacedirection, "ax", %progbits
