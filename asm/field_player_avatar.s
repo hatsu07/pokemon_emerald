@@ -2368,40 +2368,11 @@ _0808B594:
 	.align 2, 0
 	thumb_func_end player_get_pos_including_state_based_drift
 
-	thumb_func_start GetPlayerFacingDirection
-GetPlayerFacingDirection:
-	ldr r2, _0808B5B4
-	ldr r0, _0808B5B8
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r0, [r0, #0x18]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-	bx lr
-	.align 2, 0
-_0808B5B4: .4byte gObjectEvents
-_0808B5B8: .4byte gPlayerAvatar
-	thumb_func_end GetPlayerFacingDirection
 
-	thumb_func_start GetPlayerMovementDirection
-GetPlayerMovementDirection:
-	ldr r2, _0808B5D0
-	ldr r0, _0808B5D4
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r0, [r0, #0x18]
-	lsrs r0, r0, #4
-	bx lr
-	.align 2, 0
-_0808B5D0: .4byte gObjectEvents
-_0808B5D4: .4byte gPlayerAvatar
-	thumb_func_end GetPlayerMovementDirection
+	.section .text.b6106_avatar_after_getplayerfacingdirection, "ax", %progbits
+
+
+	.section .text.b6106_avatar_after_getplayermovementdirection, "ax", %progbits
 
 	thumb_func_start PlayerGetZCoord
 PlayerGetZCoord:
@@ -2445,16 +2416,8 @@ _0808B61C: .4byte gPlayerAvatar
 _0808B620: .4byte gObjectEvents
 	thumb_func_end MovePlayerToMapCoords
 
-	thumb_func_start TestPlayerAvatarFlags
-TestPlayerAvatarFlags:
-	ldr r1, _0808B630
-	ldrb r1, [r1]
-	ands r1, r0
-	adds r0, r1, #0
-	bx lr
-	.align 2, 0
-_0808B630: .4byte gPlayerAvatar
-	thumb_func_end TestPlayerAvatarFlags
+
+	.section .text.b6106_avatar_after_testplayeravatarflags, "ax", %progbits
 
 
 	.section .text.field_player_avatar_after_getplayeravatarflags, "ax", %progbits
