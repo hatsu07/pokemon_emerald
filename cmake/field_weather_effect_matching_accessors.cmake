@@ -1,3 +1,5 @@
+add_agbcc_module(B6095_WEATHER_BUBBLES_FINISH field_weather_bubbles_finish_b6095 NO_APPEND
+    SOURCE field_weather_effect DEFINES B6095_WEATHER_BUBBLES_FINISH)
 add_agbcc_module(B6088_WEATHER_SUNNY_MAIN field_weather_sunny_main_b6088 NO_APPEND
     SOURCE field_weather_effect_short_callbacks_b6088 DEFINES B6088_WEATHER_SUNNY_MAIN)
 add_agbcc_module(B6088_WEATHER_SHADE_FINISH field_weather_shade_finish_b6088 NO_APPEND
@@ -35,6 +37,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6070_weather_after_shade_main)\n"
     "    \"${C_BUILD_DIR}/field_weather_drought_finish_b6088.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6088_weather_after_drought_finish)\n"
+    "    \"${C_BUILD_DIR}/field_weather_bubbles_finish_b6095.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6095_weather_after_bubbles_finish)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_getsav1weather.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.field_weather_effect_after_getsav1weather)\n"
     "  }\n"
@@ -52,6 +56,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_shade_finish_b6088.o"
         "${C_BUILD_DIR}/field_weather_sunny_finish_b6088.o"
         "${C_BUILD_DIR}/field_weather_drought_finish_b6088.o"
+        "${C_BUILD_DIR}/field_weather_bubbles_finish_b6095.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
@@ -61,5 +66,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_shade_finish_b6088.o"
         "${C_BUILD_DIR}/field_weather_sunny_finish_b6088.o"
         "${C_BUILD_DIR}/field_weather_drought_finish_b6088.o"
+        "${C_BUILD_DIR}/field_weather_bubbles_finish_b6095.o"
         "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     VERBATIM)

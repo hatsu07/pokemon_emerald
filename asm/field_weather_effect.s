@@ -5043,23 +5043,8 @@ _080AE420: .4byte sFieldWeatherBubbleStartDelays
 _080AE424: .4byte 0x0000072A
 	thumb_func_end Bubbles_Main
 
-	thumb_func_start Bubbles_Finish
-Bubbles_Finish:
-	push {lr}
-	bl Fog1_Finish
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _080AE438
-	movs r0, #1
-	b _080AE43E
-_080AE438:
-	bl DestroyBubbleSprites
-	movs r0, #0
-_080AE43E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Bubbles_Finish
+
+	.section .text.b6095_weather_after_bubbles_finish, "ax", %progbits
 
 	thumb_func_start CreateBubbleSprite
 CreateBubbleSprite:

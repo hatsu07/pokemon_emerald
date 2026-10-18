@@ -16,3 +16,24 @@ void Shade_InitAll(void) { Shade_InitVars(); }
 
 #endif
 #endif
+
+/* Original Field Weather C owner: finish callback. */
+#if defined(B6095_WEATHER_BUBBLES_FINISH)
+typedef unsigned char u8;
+extern unsigned int Fog1_Finish(void);
+extern void DestroyBubbleSprites(void);
+unsigned int Bubbles_Finish(void)
+{
+    unsigned int result;
+    if ((u8)Fog1_Finish())
+        result = 1;
+    else
+    {
+        DestroyBubbleSprites();
+        result = 0;
+    }
+    return result;
+}
+/* Preserve the original 28-byte symbol extent (26 code + alignment). */
+__asm__(".size Bubbles_Finish, 28");
+#endif
