@@ -469,61 +469,17 @@ _0808A6F4: .4byte gPlayerAvatar
 _0808A6F8: .4byte gObjectEvents
 	thumb_func_end ForcedMovement_Slide
 
-	thumb_func_start ForcedMovement_SlideSouth
-ForcedMovement_SlideSouth:
-	push {lr}
-	ldr r1, _0808A710
-	movs r0, #1
-	bl ForcedMovement_Slide
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A710: .4byte PlayerGoSpeed2
-	thumb_func_end ForcedMovement_SlideSouth
 
-	thumb_func_start ForcedMovement_SlideNorth
-ForcedMovement_SlideNorth:
-	push {lr}
-	ldr r1, _0808A728
-	movs r0, #2
-	bl ForcedMovement_Slide
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A728: .4byte PlayerGoSpeed2
-	thumb_func_end ForcedMovement_SlideNorth
+	.section .text.b6104_avatar_after_forcedmovementslidesouth, "ax", %progbits
 
-	thumb_func_start ForcedMovement_SlideWest
-ForcedMovement_SlideWest:
-	push {lr}
-	ldr r1, _0808A740
-	movs r0, #3
-	bl ForcedMovement_Slide
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A740: .4byte PlayerGoSpeed2
-	thumb_func_end ForcedMovement_SlideWest
 
-	thumb_func_start ForcedMovement_SlideEast
-ForcedMovement_SlideEast:
-	push {lr}
-	ldr r1, _0808A758
-	movs r0, #4
-	bl ForcedMovement_Slide
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A758: .4byte PlayerGoSpeed2
-	thumb_func_end ForcedMovement_SlideEast
+	.section .text.b6104_avatar_after_forcedmovementslidenorth, "ax", %progbits
+
+
+	.section .text.b6104_avatar_after_forcedmovementslidewest, "ax", %progbits
+
+
+	.section .text.b6104_avatar_after_forcedmovementslideeast, "ax", %progbits
 
 
 	.section .text.b6101_avatar_after_forcedmovement0xbb, "ax", %progbits
@@ -2553,21 +2509,8 @@ _0808B69C: .4byte gObjectEvents
 
 	.section .text.field_player_avatar_after_getrsavatargraphicsidbygender, "ax", %progbits
 
-	thumb_func_start GetPlayerAvatarGraphicsIdByStateId
-GetPlayerAvatarGraphicsIdByStateId:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0808B708
-	ldrb r1, [r1, #7]
-	bl GetRivalAvatarGraphicsIdByStateIdAndGender
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808B708: .4byte gPlayerAvatar
-	thumb_func_end GetPlayerAvatarGraphicsIdByStateId
+
+	.section .text.b6104_avatar_after_getplayeravatargraphicsidbystateid, "ax", %progbits
 
 	thumb_func_start unref_GetRivalAvatarGenderByGraphicsId
 unref_GetRivalAvatarGenderByGraphicsId:
@@ -4733,20 +4676,8 @@ _0808C7DC: .4byte gSprites
 _0808C7E0: .4byte gText_FishingGotAwayPauseMessage
 	thumb_func_end Fishing13
 
-	thumb_func_start Fishing14
-Fishing14:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl AlignFishingAnimationFrames
-	ldrh r0, [r4, #8]
-	adds r0, #1
-	strh r0, [r4, #8]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Fishing14
+
+	.section .text.b6104_avatar_after_fishing14, "ax", %progbits
 
 	thumb_func_start Fishing15
 Fishing15:

@@ -1,6 +1,6 @@
 /* Matching C getters and accessors at their original ASM offsets. */
 /* Runtime labels keep the original JP linker addresses. */
-#if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS) || defined(AVATAR_GET_PLAYER_AVATAR_OBJECT_ID) || defined(AVATAR_GET_FRLG_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_GET_RS_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(AVATAR_GET_PLAYER_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_GET_RIVAL_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_SET_PLAYER_AVATAR_STATE_MASK) || defined(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE) || defined(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE) || defined(AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(B5880_FIELD_PLAYER_AVATAR_CANCELPLAYERFORCEDMOVEMENT) || defined(B6101_AVATAR_EVENTOBJECTCB2_NOMOVEMENT2) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBB) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBC) || defined(B6102_AVATAR_FORCEDMOVEMENT_SLIP) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKSOUTH) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKNORTH) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKWEST) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKEAST) || defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDSOUTHBYCURRENT) || defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDNORTHBYCURRENT) || defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDWESTBYCURRENT) || defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDEASTBYCURRENT) || defined(B6103_AVATAR_CLEARPLAYERAVATARINFO)
+#if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS) || defined(AVATAR_GET_PLAYER_AVATAR_OBJECT_ID) || defined(AVATAR_GET_FRLG_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_GET_RS_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(AVATAR_GET_PLAYER_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_GET_RIVAL_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_SET_PLAYER_AVATAR_STATE_MASK) || defined(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE) || defined(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE) || defined(AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(B5880_FIELD_PLAYER_AVATAR_CANCELPLAYERFORCEDMOVEMENT) || defined(B6101_AVATAR_EVENTOBJECTCB2_NOMOVEMENT2) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBB) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBC) || defined(B6102_AVATAR_FORCEDMOVEMENT_SLIP) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKSOUTH) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKNORTH) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKWEST) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKEAST) || defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDSOUTHBYCURRENT) || defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDNORTHBYCURRENT) || defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDWESTBYCURRENT) || defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDEASTBYCURRENT) || defined(B6103_AVATAR_CLEARPLAYERAVATARINFO) || defined(B6104_AVATAR_FORCEDMOVEMENT_SLIDESOUTH) || defined(B6104_AVATAR_FORCEDMOVEMENT_SLIDENORTH) || defined(B6104_AVATAR_FORCEDMOVEMENT_SLIDEWEST) || defined(B6104_AVATAR_FORCEDMOVEMENT_SLIDEEAST) || defined(B6104_AVATAR_GETPLAYERAVATARGRAPHICSIDBYSTATEID) || defined(B6104_AVATAR_FISHING14)
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -108,5 +108,34 @@ u8 ForcedMovement_PushedEastByCurrent(void) { return DoForcedMovement(4, PlayerR
 extern u8 gPlayerAvatar[];
 extern void *memset(void *, int, unsigned long);
 void ClearPlayerAvatarInfo(void) { (void)memset((void *)gPlayerAvatar, 0, 0x24); }
+#elif defined(B6104_AVATAR_FORCEDMOVEMENT_SLIDESOUTH)
+/* Batch6104: original-position player avatar function. */
+extern void PlayerGoSpeed2(void);
+extern u8 ForcedMovement_Slide(u8, void (*)(void));
+u8 ForcedMovement_SlideSouth(void) { return ForcedMovement_Slide(1, PlayerGoSpeed2); }
+#elif defined(B6104_AVATAR_FORCEDMOVEMENT_SLIDENORTH)
+/* Batch6104: original-position player avatar function. */
+extern void PlayerGoSpeed2(void);
+extern u8 ForcedMovement_Slide(u8, void (*)(void));
+u8 ForcedMovement_SlideNorth(void) { return ForcedMovement_Slide(2, PlayerGoSpeed2); }
+#elif defined(B6104_AVATAR_FORCEDMOVEMENT_SLIDEWEST)
+/* Batch6104: original-position player avatar function. */
+extern void PlayerGoSpeed2(void);
+extern u8 ForcedMovement_Slide(u8, void (*)(void));
+u8 ForcedMovement_SlideWest(void) { return ForcedMovement_Slide(3, PlayerGoSpeed2); }
+#elif defined(B6104_AVATAR_FORCEDMOVEMENT_SLIDEEAST)
+/* Batch6104: original-position player avatar function. */
+extern void PlayerGoSpeed2(void);
+extern u8 ForcedMovement_Slide(u8, void (*)(void));
+u8 ForcedMovement_SlideEast(void) { return ForcedMovement_Slide(4, PlayerGoSpeed2); }
+#elif defined(B6104_AVATAR_GETPLAYERAVATARGRAPHICSIDBYSTATEID)
+/* Batch6104: original-position player avatar function. */
+extern u8 gPlayerAvatar[];
+extern u8 GetRivalAvatarGraphicsIdByStateIdAndGender(u8,u8);
+u8 GetPlayerAvatarGraphicsIdByStateId(u8 state) { return GetRivalAvatarGraphicsIdByStateIdAndGender(state, gPlayerAvatar[7]); }
+#elif defined(B6104_AVATAR_FISHING14)
+/* Batch6104: original-position player avatar function. */
+extern void AlignFishingAnimationFrames(void *);
+u8 Fishing14(void *p) { AlignFishingAnimationFrames(p); ++*(u16 *)((u8 *)p + 8); return 0; }
 #endif
 #endif
