@@ -1,3 +1,18 @@
+add_agbcc_module(B6101_AVATAR_FORCEDMOVEMENT_0XBC field_player_avatar_forcedmovement0xbc_b6101 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6101_AVATAR_FORCEDMOVEMENT_0XBC
+    SYMBOL_SIZES
+        "ForcedMovement_0xBC=12"
+)
+add_agbcc_module(B6101_AVATAR_FORCEDMOVEMENT_0XBB field_player_avatar_forcedmovement0xbb_b6101 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6101_AVATAR_FORCEDMOVEMENT_0XBB
+    SYMBOL_SIZES
+        "ForcedMovement_0xBB=12"
+)
+add_agbcc_module(B6101_AVATAR_EVENTOBJECTCB2_NOMOVEMENT2 field_player_avatar_eventobjectcb2nomovement2_b6101 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6101_AVATAR_EVENTOBJECTCB2_NOMOVEMENT2
+    SYMBOL_SIZES
+        "EventObjectCB2_NoMovement2=4"
+)
 # Matching C functions at their original ASM offsets.
 # Raw ASM is a composite input, not a final-link input.
 add_agbcc_module(AVATAR_GET_PLAYER_AVATAR_FLAGS field_player_avatar_getplayeravatarflags NO_APPEND
@@ -29,6 +44,12 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_eventobjectcb2nomovement2_b6101.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6101_avatar_after_eventobjectcb2nomovement2)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovement0xbb_b6101.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6101_avatar_after_forcedmovement0xbb)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovement0xbc_b6101.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6101_avatar_after_forcedmovement0xbc)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_getplayeravatarflags)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o\"(.text)\n"
@@ -72,6 +93,9 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_isplayerspinentrancetaskactive.o"
         "${C_BUILD_DIR}/field_player_avatar_isplayerspinexittaskactive.o"
         "${C_BUILD_DIR}/field_player_avatar_cancelplayerforcedmovement.o"
+        "${C_BUILD_DIR}/field_player_avatar_eventobjectcb2nomovement2_b6101.o"
+        "${C_BUILD_DIR}/field_player_avatar_forcedmovement0xbb_b6101.o"
+        "${C_BUILD_DIR}/field_player_avatar_forcedmovement0xbc_b6101.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -85,5 +109,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_isplayerspinentrancetaskactive.o"
         "${C_BUILD_DIR}/field_player_avatar_isplayerspinexittaskactive.o"
         "${C_BUILD_DIR}/field_player_avatar_cancelplayerforcedmovement.o"
+        "${C_BUILD_DIR}/field_player_avatar_eventobjectcb2nomovement2_b6101.o"
+        "${C_BUILD_DIR}/field_player_avatar_forcedmovement0xbb_b6101.o"
+        "${C_BUILD_DIR}/field_player_avatar_forcedmovement0xbc_b6101.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

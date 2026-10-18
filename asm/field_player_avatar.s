@@ -23,11 +23,8 @@ _0808A318: .4byte gObjectEvents
 _0808A31C: .4byte EventObjectCB2_NoMovement2
 	thumb_func_end MovementType_Player
 
-	thumb_func_start EventObjectCB2_NoMovement2
-EventObjectCB2_NoMovement2:
-	movs r0, #0
-	bx lr
-	thumb_func_end EventObjectCB2_NoMovement2
+
+	.section .text.b6101_avatar_after_eventobjectcb2nomovement2, "ax", %progbits
 
 	thumb_func_start player_step
 player_step:
@@ -626,23 +623,11 @@ ForcedMovement_SlideEast:
 _0808A758: .4byte PlayerGoSpeed2
 	thumb_func_end ForcedMovement_SlideEast
 
-	thumb_func_start ForcedMovement_0xBB
-ForcedMovement_0xBB:
-	push {lr}
-	bl DoPlayerMatJump
-	movs r0, #1
-	pop {r1}
-	bx r1
-	thumb_func_end ForcedMovement_0xBB
 
-	thumb_func_start ForcedMovement_0xBC
-ForcedMovement_0xBC:
-	push {lr}
-	bl DoPlayerMatSpin
-	movs r0, #1
-	pop {r1}
-	bx r1
-	thumb_func_end ForcedMovement_0xBC
+	.section .text.b6101_avatar_after_forcedmovement0xbb, "ax", %progbits
+
+
+	.section .text.b6101_avatar_after_forcedmovement0xbc, "ax", %progbits
 
 	thumb_func_start ForcedMovement_MuddySlope
 ForcedMovement_MuddySlope:

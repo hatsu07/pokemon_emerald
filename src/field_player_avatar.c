@@ -1,6 +1,6 @@
 /* Matching C getters and accessors at their original ASM offsets. */
 /* Runtime labels keep the original JP linker addresses. */
-#if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS) || defined(AVATAR_GET_PLAYER_AVATAR_OBJECT_ID) || defined(AVATAR_GET_FRLG_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_GET_RS_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(AVATAR_GET_PLAYER_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_GET_RIVAL_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_SET_PLAYER_AVATAR_STATE_MASK) || defined(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE) || defined(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE) || defined(AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(B5880_FIELD_PLAYER_AVATAR_CANCELPLAYERFORCEDMOVEMENT)
+#if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS) || defined(AVATAR_GET_PLAYER_AVATAR_OBJECT_ID) || defined(AVATAR_GET_FRLG_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_GET_RS_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(AVATAR_GET_PLAYER_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_GET_RIVAL_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_SET_PLAYER_AVATAR_STATE_MASK) || defined(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE) || defined(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE) || defined(AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(B5880_FIELD_PLAYER_AVATAR_CANCELPLAYERFORCEDMOVEMENT) || defined(B6101_AVATAR_EVENTOBJECTCB2_NOMOVEMENT2) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBB) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBC)
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -47,5 +47,16 @@ extern void ForcedMovement_None(void);
 
 void CancelPlayerForcedMovement(void) { ForcedMovement_None(); }
 
+#elif defined(B6101_AVATAR_EVENTOBJECTCB2_NOMOVEMENT2)
+/* Batch6101: ROM-exact original-position player avatar callback. */
+u8 EventObjectCB2_NoMovement2(void) { return 0; }
+#elif defined(B6101_AVATAR_FORCEDMOVEMENT_0XBB)
+/* Batch6101: ROM-exact original-position player avatar callback. */
+extern void DoPlayerMatJump(void);
+u8 ForcedMovement_0xBB(void) { DoPlayerMatJump(); return 1; }
+#elif defined(B6101_AVATAR_FORCEDMOVEMENT_0XBC)
+/* Batch6101: ROM-exact original-position player avatar callback. */
+extern void DoPlayerMatSpin(void);
+u8 ForcedMovement_0xBC(void) { DoPlayerMatSpin(); return 1; }
 #endif
 #endif
