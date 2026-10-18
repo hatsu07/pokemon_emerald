@@ -2330,36 +2330,8 @@ _0808BC66:
 	bx r0
 	thumb_func_end HideShowWarpArrow
 
-	thumb_func_start StartStrengthAnim
-StartStrengthAnim:
-	push {r4, r5, r6, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	ldr r6, _0808BCA8
-	adds r0, r6, #0
-	movs r1, #0xff
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0808BCAC
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	strh r4, [r1, #0xa]
-	strh r5, [r1, #0xc]
-	bl _call_via_r6
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808BCA8: .4byte Task_BumpBoulder
-_0808BCAC: .4byte gTasks
-	thumb_func_end StartStrengthAnim
+
+	.section .text.b6125_avatar_after_startstrengthanim, "ax", %progbits
 
 	thumb_func_start Task_BumpBoulder
 Task_BumpBoulder:
@@ -2741,38 +2713,8 @@ _0808C010:
 _0808C01C: .4byte gSecretBaseSpinMatNextDirections
 	thumb_func_end PlayerAvatar_SecretBaseMatSpinStep1
 
-	thumb_func_start PlayerAvatar_SecretBaseMatSpinStep2
-PlayerAvatar_SecretBaseMatSpinStep2:
-	push {r4, r5, lr}
-	sub sp, #8
-	adds r5, r0, #0
-	adds r4, r1, #0
-	ldr r1, _0808C05C
-	mov r0, sp
-	movs r2, #5
-	bl memcpy
-	adds r0, r4, #0
-	bl ObjectEventClearHeldMovementIfFinished
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808C050
-	movs r1, #0xc
-	ldrsh r0, [r5, r1]
-	add r0, sp
-	ldrb r1, [r0]
-	adds r0, r4, #0
-	bl EventObjectSetHeldMovement
-	movs r0, #1
-	strh r0, [r5, #8]
-_0808C050:
-	movs r0, #0
-	add sp, #8
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808C05C: .4byte gSecretBaseSpinMatMovementActions
-	thumb_func_end PlayerAvatar_SecretBaseMatSpinStep2
+
+	.section .text.b6125_avatar_after_playeravatarsecretbasematspinstep2, "ax", %progbits
 
 	thumb_func_start PlayerAvatar_SecretBaseMatSpinStep3
 PlayerAvatar_SecretBaseMatSpinStep3:
@@ -2959,32 +2901,8 @@ _0808C1E8: .4byte gObjectEvents
 _0808C1EC: .4byte gSprites
 	thumb_func_end Task_WaitStopSurfing
 
-	thumb_func_start StartFishing
-StartFishing:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r5, _0808C21C
-	adds r0, r5, #0
-	movs r1, #0xff
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0808C220
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	strh r4, [r1, #0x26]
-	bl _call_via_r5
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808C21C: .4byte Task_Fishing
-_0808C220: .4byte gTasks
-	thumb_func_end StartFishing
+
+	.section .text.b6125_avatar_after_startfishing, "ax", %progbits
 
 	thumb_func_start Task_Fishing
 Task_Fishing:
