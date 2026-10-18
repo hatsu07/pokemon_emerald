@@ -3106,108 +3106,11 @@ _0808C6FC: .4byte gPlayerAvatar
 _0808C700: .4byte Task_Fishing
 	thumb_func_end Fishing11
 
-	thumb_func_start Fishing12
-Fishing12:
-	push {r4, r5, lr}
-	sub sp, #0x10
-	adds r5, r0, #0
-	bl AlignFishingAnimationFrames
-	ldr r0, _0808C768
-	ldrb r0, [r0, #4]
-	lsls r4, r0, #4
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808C76C
-	adds r4, r4, r0
-	bl GetPlayerFacingDirection
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetFishingNoCatchDirectionAnimNum
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl StartSpriteAnim
-	movs r0, #0
-	movs r1, #0x11
-	bl FillWindowPixelBuffer
-	ldr r2, _0808C770
-	movs r0, #0
-	str r0, [sp]
-	movs r0, #2
-	str r0, [sp, #4]
-	movs r0, #1
-	str r0, [sp, #8]
-	movs r0, #3
-	str r0, [sp, #0xc]
-	movs r0, #0
-	movs r1, #1
-	movs r3, #1
-	bl AddTextPrinterParameterized2
-	movs r0, #0xd
-	strh r0, [r5, #8]
-	movs r0, #1
-	add sp, #0x10
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808C768: .4byte gPlayerAvatar
-_0808C76C: .4byte gSprites
-_0808C770: .4byte gText_FishingNoBitePauseMessage
-	thumb_func_end Fishing12
 
-	thumb_func_start Fishing13
-Fishing13:
-	push {r4, r5, lr}
-	sub sp, #0x10
-	adds r5, r0, #0
-	bl AlignFishingAnimationFrames
-	ldr r0, _0808C7D8
-	ldrb r0, [r0, #4]
-	lsls r4, r0, #4
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808C7DC
-	adds r4, r4, r0
-	bl GetPlayerFacingDirection
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetFishingNoCatchDirectionAnimNum
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl StartSpriteAnim
-	movs r0, #0
-	movs r1, #0x11
-	bl FillWindowPixelBuffer
-	ldr r2, _0808C7E0
-	movs r0, #0
-	str r0, [sp]
-	movs r0, #2
-	str r0, [sp, #4]
-	movs r0, #1
-	str r0, [sp, #8]
-	movs r0, #3
-	str r0, [sp, #0xc]
-	movs r0, #0
-	movs r1, #1
-	movs r3, #1
-	bl AddTextPrinterParameterized2
-	ldrh r0, [r5, #8]
-	adds r0, #1
-	strh r0, [r5, #8]
-	movs r0, #1
-	add sp, #0x10
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808C7D8: .4byte gPlayerAvatar
-_0808C7DC: .4byte gSprites
-_0808C7E0: .4byte gText_FishingGotAwayPauseMessage
-	thumb_func_end Fishing13
+	.section .text.b6135_avatar_after_fishing12, "ax", %progbits
+
+
+	.section .text.b6135_avatar_after_fishing13, "ax", %progbits
 
 
 	.section .text.b6104_avatar_after_fishing14, "ax", %progbits

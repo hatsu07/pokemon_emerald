@@ -1,3 +1,13 @@
+add_agbcc_module(B6135_AVATAR_FISHING13 field_player_avatar_fishing13_b6135 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6135_AVATAR_FISHING13
+    SYMBOL_SIZES
+        "Fishing13=112"
+)
+add_agbcc_module(B6135_AVATAR_FISHING12 field_player_avatar_fishing12_b6135 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6135_AVATAR_FISHING12
+    SYMBOL_SIZES
+        "Fishing12=112"
+)
 add_agbcc_module(B6134_AVATAR_FISHING16 field_player_avatar_fishing16_b6134 NO_APPEND
     SOURCE field_player_avatar DEFINES B6134_AVATAR_FISHING16
     SYMBOL_SIZES
@@ -716,6 +726,10 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6131_avatar_after_fishing7)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing10_b6131.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6131_avatar_after_fishing10)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_fishing12_b6135.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6135_avatar_after_fishing12)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_fishing13_b6135.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6135_avatar_after_fishing13)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing14_b6104.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6104_avatar_after_fishing14)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing16_b6134.o\"(.text)\n"
@@ -848,6 +862,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_fishing10_b6131.o"
         "${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep3_b6131.o"
         "${C_BUILD_DIR}/field_player_avatar_fishing16_b6134.o"
+        "${C_BUILD_DIR}/field_player_avatar_fishing12_b6135.o"
+        "${C_BUILD_DIR}/field_player_avatar_fishing13_b6135.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -958,5 +974,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_fishing10_b6131.o"
         "${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep3_b6131.o"
         "${C_BUILD_DIR}/field_player_avatar_fishing16_b6134.o"
+        "${C_BUILD_DIR}/field_player_avatar_fishing12_b6135.o"
+        "${C_BUILD_DIR}/field_player_avatar_fishing13_b6135.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
