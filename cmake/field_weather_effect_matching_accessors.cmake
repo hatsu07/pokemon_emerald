@@ -1,3 +1,11 @@
+add_agbcc_module(B6088_WEATHER_SUNNY_MAIN field_weather_sunny_main_b6088 NO_APPEND
+    SOURCE field_weather_effect_short_callbacks_b6088 DEFINES B6088_WEATHER_SUNNY_MAIN)
+add_agbcc_module(B6088_WEATHER_SHADE_FINISH field_weather_shade_finish_b6088 NO_APPEND
+    SOURCE field_weather_effect_short_callbacks_b6088 DEFINES B6088_WEATHER_SHADE_FINISH)
+add_agbcc_module(B6088_WEATHER_SUNNY_FINISH field_weather_sunny_finish_b6088 NO_APPEND
+    SOURCE field_weather_effect_short_callbacks_b6088 DEFINES B6088_WEATHER_SUNNY_FINISH)
+add_agbcc_module(B6088_WEATHER_DROUGHT_FINISH field_weather_drought_finish_b6088 NO_APPEND
+    SOURCE field_weather_effect_short_callbacks_b6088 DEFINES B6088_WEATHER_DROUGHT_FINISH)
 # Batch5768 original-position matching C composite for field_weather_effect
 # Batch6070: original-position Shade_Main no-op inside Field Weather -r composite.
 add_agbcc_module(B6070_WEATHER_SHADE_MAIN field_weather_effect_shade_main_b6070 NO_APPEND
@@ -15,10 +23,18 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_sunny_initall.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.field_weather_effect_after_sunny_initall)\n"
+    "    \"${C_BUILD_DIR}/field_weather_sunny_main_b6088.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6088_weather_after_sunny_main)\n"
+    "    \"${C_BUILD_DIR}/field_weather_shade_finish_b6088.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6088_weather_after_shade_finish)\n"
+    "    \"${C_BUILD_DIR}/field_weather_sunny_finish_b6088.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6088_weather_after_sunny_finish)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_shade_initall.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.field_weather_effect_after_shade_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6070_weather_after_shade_main)\n"
+    "    \"${C_BUILD_DIR}/field_weather_drought_finish_b6088.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6088_weather_after_drought_finish)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_getsav1weather.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.field_weather_effect_after_getsav1weather)\n"
     "  }\n"
@@ -32,10 +48,18 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
         "${C_BUILD_DIR}/field_weather_effect_sunny_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_initall.o"
+        "${C_BUILD_DIR}/field_weather_sunny_main_b6088.o"
+        "${C_BUILD_DIR}/field_weather_shade_finish_b6088.o"
+        "${C_BUILD_DIR}/field_weather_sunny_finish_b6088.o"
+        "${C_BUILD_DIR}/field_weather_drought_finish_b6088.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
         "${C_BUILD_DIR}/field_weather_effect_sunny_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_initall.o"
+        "${C_BUILD_DIR}/field_weather_sunny_main_b6088.o"
+        "${C_BUILD_DIR}/field_weather_shade_finish_b6088.o"
+        "${C_BUILD_DIR}/field_weather_sunny_finish_b6088.o"
+        "${C_BUILD_DIR}/field_weather_drought_finish_b6088.o"
         "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     VERBATIM)

@@ -180,17 +180,11 @@ _080ABE78: .4byte 0x000006C2
 	thumb_func_end Sunny_InitVars
 
     .section .text.field_weather_effect_after_sunny_initall, "ax", %progbits
-	thumb_func_start Sunny_Main
-Sunny_Main:
-	bx lr
+	.section .text.b6088_weather_after_sunny_main, "ax", %progbits
 	.align 2, 0
-	thumb_func_end Sunny_Main
 
-	thumb_func_start Shade_Finish
-Shade_Finish:
-	movs r0, #0
-	bx lr
-	thumb_func_end Shade_Finish
+	.section .text.b6088_weather_after_shade_finish, "ax", %progbits
+	.align 2, 0
 
 	thumb_func_start CreateCloudSprites
 CreateCloudSprites:
@@ -511,11 +505,8 @@ _080AC110:
 	bx r0
 	thumb_func_end Drought_Main
 
-	thumb_func_start Sunny_Finish
-Sunny_Finish:
-	movs r0, #0
-	bx lr
-	thumb_func_end Sunny_Finish
+	.section .text.b6088_weather_after_sunny_finish, "ax", %progbits
+	.align 2, 0
 
 	thumb_func_start StartDroughtWeatherBlend
 StartDroughtWeatherBlend:
@@ -4926,11 +4917,8 @@ _080AE318: .4byte 0x000006C2
 	.section .text.b6070_weather_after_shade_main, "ax", %progbits
 	.align 2, 0
 
-	thumb_func_start Drought_Finish
-Drought_Finish:
-	movs r0, #0
-	bx lr
-	thumb_func_end Drought_Finish
+	.section .text.b6088_weather_after_drought_finish, "ax", %progbits
+	.align 2, 0
 
 	thumb_func_start Bubbles_InitVars
 Bubbles_InitVars:
