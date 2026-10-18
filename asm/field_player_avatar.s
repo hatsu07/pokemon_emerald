@@ -1228,11 +1228,8 @@ _0808AD98: .4byte sPlayerAvatarTransitionFuncs
 _0808AD9C: .4byte gObjectEvents
 	thumb_func_end DoPlayerAvatarTransition
 
-	thumb_func_start PlayerAvatarTransition_Dummy
-PlayerAvatarTransition_Dummy:
-	bx lr
-	.align 2, 0
-	thumb_func_end PlayerAvatarTransition_Dummy
+
+	.section .text.b6121_avatar_after_playeravatartransitiondummy, "ax", %progbits
 
 
 	.section .text.b6114_avatar_after_playeravatartransitionnormal, "ax", %progbits
@@ -1519,66 +1516,17 @@ _0808B208: .4byte gObjectEvents
 
 	.section .text.b6112_avatar_after_playeracroturnjump, "ax", %progbits
 
-	thumb_func_start PlayerWheelieInPlace
-PlayerWheelieInPlace:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #7
-	bl PlaySE
-	adds r0, r4, #0
-	bl GetAcroWheelieInPlaceDirectionMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerWheelieInPlace
 
-	thumb_func_start PlayerPopWheelieWhileMoving
-PlayerPopWheelieWhileMoving:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetAcroPopWheelieMoveDirectionMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerPopWheelieWhileMoving
+	.section .text.b6121_avatar_after_playerwheelieinplace, "ax", %progbits
 
-	thumb_func_start PlayerWheelieMove
-PlayerWheelieMove:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetAcroWheelieMoveDirectionMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerWheelieMove
 
-	thumb_func_start PlayerEndWheelieWhileMoving
-PlayerEndWheelieWhileMoving:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetAcroEndWheelieMoveDirectionMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #2
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerEndWheelieWhileMoving
+	.section .text.b6121_avatar_after_playerpopwheeliewhilemoving, "ax", %progbits
+
+
+	.section .text.b6121_avatar_after_playerwheeliemove, "ax", %progbits
+
+
+	.section .text.b6121_avatar_after_playerendwheeliewhilemoving, "ax", %progbits
 
 	thumb_func_start PlayCollisionSoundIfNotFacingWarp
 PlayCollisionSoundIfNotFacingWarp:
@@ -4347,42 +4295,14 @@ _0808CAFA:
 	bx r0
 	thumb_func_end Task_DoPlayerSpinExit
 
-	thumb_func_start StartPlayerSpinEntranceTask
-StartPlayerSpinEntranceTask:
-	push {r4, lr}
-	ldr r4, _0808CB20
-	adds r0, r4, #0
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl _call_via_r4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808CB20: .4byte Task_DoPlayerSpinEntrance
-	thumb_func_end StartPlayerSpinEntranceTask
+
+	.section .text.b6121_avatar_after_startplayerspinentrancetask, "ax", %progbits
 
 
 	.section .text.field_player_avatar_after_isplayerspinentrancetaskactive, "ax", %progbits
 
-	thumb_func_start StartPlayerSpinExitTask
-StartPlayerSpinExitTask:
-	push {r4, lr}
-	ldr r4, _0808CB54
-	adds r0, r4, #0
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl _call_via_r4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808CB54: .4byte Task_DoPlayerSpinExit
-	thumb_func_end StartPlayerSpinExitTask
+
+	.section .text.b6121_avatar_after_startplayerspinexittask, "ax", %progbits
 
 
 	.section .text.field_player_avatar_after_isplayerspinexittaskactive, "ax", %progbits

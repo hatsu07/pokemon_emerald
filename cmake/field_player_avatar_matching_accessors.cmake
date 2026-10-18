@@ -1,3 +1,38 @@
+add_agbcc_module(B6121_AVATAR_STARTPLAYERSPINEXITTASK field_player_avatar_startplayerspinexittask_b6121 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6121_AVATAR_STARTPLAYERSPINEXITTASK
+    SYMBOL_SIZES
+        "StartPlayerSpinExitTask=32"
+)
+add_agbcc_module(B6121_AVATAR_STARTPLAYERSPINENTRANCETASK field_player_avatar_startplayerspinentrancetask_b6121 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6121_AVATAR_STARTPLAYERSPINENTRANCETASK
+    SYMBOL_SIZES
+        "StartPlayerSpinEntranceTask=32"
+)
+add_agbcc_module(B6121_AVATAR_PLAYERENDWHEELIEWHILEMOVING field_player_avatar_playerendwheeliewhilemoving_b6121 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6121_AVATAR_PLAYERENDWHEELIEWHILEMOVING
+    SYMBOL_SIZES
+        "PlayerEndWheelieWhileMoving=24"
+)
+add_agbcc_module(B6121_AVATAR_PLAYERWHEELIEMOVE field_player_avatar_playerwheeliemove_b6121 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6121_AVATAR_PLAYERWHEELIEMOVE
+    SYMBOL_SIZES
+        "PlayerWheelieMove=24"
+)
+add_agbcc_module(B6121_AVATAR_PLAYERPOPWHEELIEWHILEMOVING field_player_avatar_playerpopwheeliewhilemoving_b6121 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6121_AVATAR_PLAYERPOPWHEELIEWHILEMOVING
+    SYMBOL_SIZES
+        "PlayerPopWheelieWhileMoving=24"
+)
+add_agbcc_module(B6121_AVATAR_PLAYERWHEELIEINPLACE field_player_avatar_playerwheelieinplace_b6121 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6121_AVATAR_PLAYERWHEELIEINPLACE
+    SYMBOL_SIZES
+        "PlayerWheelieInPlace=36"
+)
+add_agbcc_module(B6121_AVATAR_PLAYERAVATARTRANSITION_DUMMY field_player_avatar_playeravatartransitiondummy_b6121 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6121_AVATAR_PLAYERAVATARTRANSITION_DUMMY
+    SYMBOL_SIZES
+        "PlayerAvatarTransition_Dummy=4"
+)
 add_agbcc_module(B6118_AVATAR_DOFORCEDMOVEMENTINCURRENTDIRECTION field_player_avatar_doforcedmovementincurrentdirection_b6118 NO_APPEND
     SOURCE field_player_avatar DEFINES B6118_AVATAR_DOFORCEDMOVEMENTINCURRENTDIRECTION
     SYMBOL_SIZES
@@ -398,6 +433,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_shouldjumpledge)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatartransitionflags_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_setplayeravatartransitionflags)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playeravatartransitiondummy_b6121.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_playeravatartransitiondummy)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeravatartransitionnormal_b6114.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6114_avatar_after_playeravatartransitionnormal)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeravatartransitionmachbike_b6115.o\"(.text)\n"
@@ -456,6 +493,14 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6112_avatar_after_playerledgehoppingwheelie)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeracroturnjump_b6112.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6112_avatar_after_playeracroturnjump)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerwheelieinplace_b6121.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_playerwheelieinplace)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerpopwheeliewhilemoving_b6121.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_playerpopwheeliewhilemoving)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerwheeliemove_b6121.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_playerwheeliemove)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerendwheeliewhilemoving_b6121.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_playerendwheeliewhilemoving)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergetdestcoords_b6116.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6116_avatar_after_playergetdestcoords)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayerfacingdirection_b6106.o\"(.text)\n"
@@ -504,8 +549,12 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_setplayerspinentrancefacingdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayerspinentrancefacingdirection.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_getplayerspinentrancefacingdirection)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_startplayerspinentrancetask_b6121.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_startplayerspinentrancetask)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_isplayerspinentrancetaskactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_isplayerspinentrancetaskactive)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_startplayerspinexittask_b6121.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_startplayerspinexittask)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_isplayerspinexittaskactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_isplayerspinexittaskactive)\n"
     "  }\n"
@@ -592,6 +641,13 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o"
         "${C_BUILD_DIR}/field_player_avatar_doplayermatspin_b6117.o"
         "${C_BUILD_DIR}/field_player_avatar_doforcedmovementincurrentdirection_b6118.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeravatartransitiondummy_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerwheelieinplace_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerpopwheeliewhilemoving_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerwheeliemove_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerendwheeliewhilemoving_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_startplayerspinentrancetask_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_startplayerspinexittask_b6121.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -670,5 +726,12 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o"
         "${C_BUILD_DIR}/field_player_avatar_doplayermatspin_b6117.o"
         "${C_BUILD_DIR}/field_player_avatar_doforcedmovementincurrentdirection_b6118.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeravatartransitiondummy_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerwheelieinplace_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerpopwheeliewhilemoving_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerwheeliemove_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerendwheeliewhilemoving_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_startplayerspinentrancetask_b6121.o"
+        "${C_BUILD_DIR}/field_player_avatar_startplayerspinexittask_b6121.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
