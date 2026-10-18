@@ -1392,39 +1392,11 @@ _0808AF9A:
 
 	.section .text.b6113_avatar_after_playerisanimactive, "ax", %progbits
 
-	thumb_func_start PlayerSetCopyableMovement
-PlayerSetCopyableMovement:
-	ldr r3, _0808AFFC
-	ldr r1, _0808B000
-	ldrb r2, [r1, #5]
-	lsls r1, r2, #3
-	adds r1, r1, r2
-	lsls r1, r1, #2
-	adds r1, r1, r3
-	adds r1, #0x22
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0808AFFC: .4byte gObjectEvents
-_0808B000: .4byte gPlayerAvatar
-	thumb_func_end PlayerSetCopyableMovement
 
-	thumb_func_start PlayerGetCopyableMovement
-PlayerGetCopyableMovement:
-	ldr r2, _0808B018
-	ldr r0, _0808B01C
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	adds r0, #0x22
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0808B018: .4byte gObjectEvents
-_0808B01C: .4byte gPlayerAvatar
-	thumb_func_end PlayerGetCopyableMovement
+	.section .text.b6117_avatar_after_playersetcopyablemovement, "ax", %progbits
+
+
+	.section .text.b6117_avatar_after_playergetcopyablemovement, "ax", %progbits
 
 	thumb_func_start PlayerForceSetHeldMovement
 PlayerForceSetHeldMovement:
@@ -2846,22 +2818,8 @@ _0808BE34: .4byte gPlayerAvatar
 _0808BE38: .4byte Task_BumpBoulder
 	thumb_func_end PushBoulder_End
 
-	thumb_func_start DoPlayerMatJump
-DoPlayerMatJump:
-	push {r4, lr}
-	ldr r4, _0808BE58
-	adds r0, r4, #0
-	movs r1, #0xff
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl _call_via_r4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808BE58: .4byte DoPlayerAvatarSecretBaseMatJump
-	thumb_func_end DoPlayerMatJump
+
+	.section .text.b6117_avatar_after_doplayermatjump, "ax", %progbits
 
 	thumb_func_start DoPlayerAvatarSecretBaseMatJump
 DoPlayerAvatarSecretBaseMatJump:
@@ -2958,22 +2916,8 @@ _0808BF0C: .4byte gPlayerAvatar
 _0808BF10: .4byte DoPlayerAvatarSecretBaseMatJump
 	thumb_func_end PlayerAvatar_DoSecretBaseMatJump
 
-	thumb_func_start DoPlayerMatSpin
-DoPlayerMatSpin:
-	push {r4, lr}
-	ldr r4, _0808BF30
-	adds r0, r4, #0
-	movs r1, #0xff
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl _call_via_r4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808BF30: .4byte PlayerAvatar_DoSecretBaseMatSpin
-	thumb_func_end DoPlayerMatSpin
+
+	.section .text.b6117_avatar_after_doplayermatspin, "ax", %progbits
 
 	thumb_func_start PlayerAvatar_DoSecretBaseMatSpin
 PlayerAvatar_DoSecretBaseMatSpin:

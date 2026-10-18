@@ -1,3 +1,23 @@
+add_agbcc_module(B6117_AVATAR_DOPLAYERMATSPIN field_player_avatar_doplayermatspin_b6117 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6117_AVATAR_DOPLAYERMATSPIN
+    SYMBOL_SIZES
+        "DoPlayerMatSpin=32"
+)
+add_agbcc_module(B6117_AVATAR_DOPLAYERMATJUMP field_player_avatar_doplayermatjump_b6117 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6117_AVATAR_DOPLAYERMATJUMP
+    SYMBOL_SIZES
+        "DoPlayerMatJump=32"
+)
+add_agbcc_module(B6117_AVATAR_PLAYERGETCOPYABLEMOVEMENT field_player_avatar_playergetcopyablemovement_b6117 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6117_AVATAR_PLAYERGETCOPYABLEMOVEMENT
+    SYMBOL_SIZES
+        "PlayerGetCopyableMovement=28"
+)
+add_agbcc_module(B6117_AVATAR_PLAYERSETCOPYABLEMOVEMENT field_player_avatar_playersetcopyablemovement_b6117 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6117_AVATAR_PLAYERSETCOPYABLEMOVEMENT
+    SYMBOL_SIZES
+        "PlayerSetCopyableMovement=28"
+)
 add_agbcc_module(B6116_AVATAR_PLAYERAVATARTRANSITION_SURFING field_player_avatar_playeravatartransitionsurfing_b6116 NO_APPEND
     SOURCE field_player_avatar DEFINES B6116_AVATAR_PLAYERAVATARTRANSITION_SURFING
     SYMBOL_SIZES
@@ -387,6 +407,10 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6113_avatar_after_playercheckifanimfinishedorinactive)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerisanimactive_b6113.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6113_avatar_after_playerisanimactive)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playersetcopyablemovement_b6117.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_playersetcopyablemovement)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playergetcopyablemovement_b6117.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_playergetcopyablemovement)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergospeed1_b6110.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6110_avatar_after_playergospeed1)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergospeed2_b6110.o\"(.text)\n"
@@ -459,6 +483,10 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_setplayeravatarstatemask)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarextrastatetransition_b6116.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6116_avatar_after_setplayeravatarextrastatetransition)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_doplayermatjump)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatspin_b6117.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_doplayermatspin)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing1_b6105.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6105_avatar_after_fishing1)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing3_b6105.o\"(.text)\n"
@@ -552,6 +580,10 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_setplayeravatarextrastatetransition_b6116.o"
         "${C_BUILD_DIR}/field_player_avatar_playergetdestcoords_b6116.o"
         "${C_BUILD_DIR}/field_player_avatar_playeravatartransitionsurfing_b6116.o"
+        "${C_BUILD_DIR}/field_player_avatar_playersetcopyablemovement_b6117.o"
+        "${C_BUILD_DIR}/field_player_avatar_playergetcopyablemovement_b6117.o"
+        "${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o"
+        "${C_BUILD_DIR}/field_player_avatar_doplayermatspin_b6117.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -625,5 +657,9 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_setplayeravatarextrastatetransition_b6116.o"
         "${C_BUILD_DIR}/field_player_avatar_playergetdestcoords_b6116.o"
         "${C_BUILD_DIR}/field_player_avatar_playeravatartransitionsurfing_b6116.o"
+        "${C_BUILD_DIR}/field_player_avatar_playersetcopyablemovement_b6117.o"
+        "${C_BUILD_DIR}/field_player_avatar_playergetcopyablemovement_b6117.o"
+        "${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o"
+        "${C_BUILD_DIR}/field_player_avatar_doplayermatspin_b6117.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
