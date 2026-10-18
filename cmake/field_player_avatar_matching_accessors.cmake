@@ -1,3 +1,8 @@
+add_agbcc_module(B6143_AVATAR_CREATESTOPSURFINGTASK field_player_avatar_createstopsurfingtask_b6143 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6143_AVATAR_CREATESTOPSURFINGTASK
+    SYMBOL_SIZES
+        "CreateStopSurfingTask=88"
+)
 add_agbcc_module(B6142_AVATAR_FORCEDMOVEMENT_MUDDYSLOPE field_player_avatar_forcedmovementmuddyslope_b6141 NO_APPEND
     SOURCE field_player_avatar DEFINES B6142_AVATAR_FORCEDMOVEMENT_MUDDYSLOPE
     SYMBOL_SIZES
@@ -754,6 +759,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6125_avatar_after_playeravatarsecretbasematspinstep2)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep3_b6131.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6131_avatar_after_playeravatarsecretbasematspinstep3)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_createstopsurfingtask_b6143.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6143_avatar_after_createstopsurfingtask)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_startfishing_b6125.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6125_avatar_after_startfishing)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_taskfishing_b6136.o\"(.text)\n"
@@ -912,6 +919,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_pushboulderend_b6139.o"
         "${C_BUILD_DIR}/field_player_avatar_advanceplayerspinheldmovement_b6141.o"
         "${C_BUILD_DIR}/field_player_avatar_forcedmovementmuddyslope_b6141.o"
+        "${C_BUILD_DIR}/field_player_avatar_createstopsurfingtask_b6143.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1030,5 +1038,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_pushboulderend_b6139.o"
         "${C_BUILD_DIR}/field_player_avatar_advanceplayerspinheldmovement_b6141.o"
         "${C_BUILD_DIR}/field_player_avatar_forcedmovementmuddyslope_b6141.o"
+        "${C_BUILD_DIR}/field_player_avatar_createstopsurfingtask_b6143.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

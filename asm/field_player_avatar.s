@@ -2266,45 +2266,8 @@ _0808C01C: .4byte gSecretBaseSpinMatNextDirections
 
 	.section .text.b6131_avatar_after_playeravatarsecretbasematspinstep3, "ax", %progbits
 
-	thumb_func_start CreateStopSurfingTask
-CreateStopSurfingTask:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	bl ScriptContext2_Enable
-	bl Overworld_ClearSavedMusic
-	bl Overworld_ChangeMusicToDefault
-	ldr r2, _0808C100
-	ldrb r1, [r2]
-	movs r0, #0xf7
-	ands r0, r1
-	movs r1, #1
-	orrs r0, r1
-	strb r0, [r2]
-	movs r0, #1
-	strb r0, [r2, #6]
-	ldr r5, _0808C104
-	adds r0, r5, #0
-	movs r1, #0xff
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0808C108
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	strh r4, [r1, #8]
-	bl _call_via_r5
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808C100: .4byte gPlayerAvatar
-_0808C104: .4byte Task_StopSurfingInit
-_0808C108: .4byte gTasks
-	thumb_func_end CreateStopSurfingTask
+
+	.section .text.b6143_avatar_after_createstopsurfingtask, "ax", %progbits
 
 	thumb_func_start Task_StopSurfingInit
 Task_StopSurfingInit:
