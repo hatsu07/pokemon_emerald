@@ -1258,27 +1258,8 @@ PlayerAvatarTransition_Dummy:
 	.align 2, 0
 	thumb_func_end PlayerAvatarTransition_Dummy
 
-	thumb_func_start PlayerAvatarTransition_Normal
-PlayerAvatarTransition_Normal:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #0
-	bl GetPlayerAvatarGraphicsIdByStateId
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetGraphicsId
-	ldrb r1, [r4, #0x18]
-	lsrs r1, r1, #4
-	adds r0, r4, #0
-	bl EventObjectTurn
-	movs r0, #1
-	bl SetPlayerAvatarStateMask
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerAvatarTransition_Normal
+
+	.section .text.b6114_avatar_after_playeravatartransitionnormal, "ax", %progbits
 
 	thumb_func_start PlayerAvatarTransition_MachBike
 PlayerAvatarTransition_MachBike:

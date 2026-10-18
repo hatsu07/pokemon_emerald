@@ -1,3 +1,8 @@
+add_agbcc_module(B6114_AVATAR_PLAYERAVATARTRANSITION_NORMAL field_player_avatar_playeravatartransitionnormal_b6114 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6114_AVATAR_PLAYERAVATARTRANSITION_NORMAL
+    SYMBOL_SIZES
+        "PlayerAvatarTransition_Normal=44"
+)
 add_agbcc_module(B6113_AVATAR_PLAYERISANIMACTIVE field_player_avatar_playerisanimactive_b6113 NO_APPEND
     SOURCE field_player_avatar DEFINES B6113_AVATAR_PLAYERISANIMACTIVE
     SYMBOL_SIZES
@@ -331,6 +336,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_shouldjumpledge)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatartransitionflags_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_setplayeravatartransitionflags)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playeravatartransitionnormal_b6114.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6114_avatar_after_playeravatartransitionnormal)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeravatartransitionreturntofield_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playeravatartransitionreturntofield)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playercheckifanimfinishedorinactive_b6113.o\"(.text)\n"
@@ -488,6 +495,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playernotonbikecollidewithfarawayislandmew_b6113.o"
         "${C_BUILD_DIR}/field_player_avatar_playercheckifanimfinishedorinactive_b6113.o"
         "${C_BUILD_DIR}/field_player_avatar_playerisanimactive_b6113.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeravatartransitionnormal_b6114.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -553,5 +561,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playernotonbikecollidewithfarawayislandmew_b6113.o"
         "${C_BUILD_DIR}/field_player_avatar_playercheckifanimfinishedorinactive_b6113.o"
         "${C_BUILD_DIR}/field_player_avatar_playerisanimactive_b6113.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeravatartransitionnormal_b6114.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
