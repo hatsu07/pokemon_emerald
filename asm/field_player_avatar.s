@@ -2568,35 +2568,8 @@ _0808C1EC: .4byte gSprites
 
 	.section .text.b6125_avatar_after_startfishing, "ax", %progbits
 
-	thumb_func_start Task_Fishing
-Task_Fishing:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r5, _0808C254
-	ldr r2, _0808C258
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r4, r1, r2
-_0808C236:
-	movs r1, #8
-	ldrsh r0, [r4, r1]
-	lsls r0, r0, #2
-	adds r0, r0, r5
-	ldr r1, [r0]
-	adds r0, r4, #0
-	bl _call_via_r1
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808C236
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808C254: .4byte sFishingStateFuncs
-_0808C258: .4byte gTasks
-	thumb_func_end Task_Fishing
+
+	.section .text.b6136_avatar_after_taskfishing, "ax", %progbits
 
 
 	.section .text.b6105_avatar_after_fishing1, "ax", %progbits
