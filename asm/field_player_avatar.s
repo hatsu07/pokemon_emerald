@@ -413,74 +413,20 @@ _0808A5E8: .4byte gPlayerAvatar
 _0808A5EC: .4byte gObjectEvents
 	thumb_func_end DoForcedMovementInCurrentDirection
 
-	thumb_func_start ForcedMovement_Slip
-ForcedMovement_Slip:
-	push {lr}
-	ldr r0, _0808A600
-	bl DoForcedMovementInCurrentDirection
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A600: .4byte PlayerGoSpeed2
-	thumb_func_end ForcedMovement_Slip
 
-	thumb_func_start ForcedMovement_WalkSouth
-ForcedMovement_WalkSouth:
-	push {lr}
-	ldr r1, _0808A618
-	movs r0, #1
-	bl DoForcedMovement
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A618: .4byte PlayerGoSpeed1
-	thumb_func_end ForcedMovement_WalkSouth
+	.section .text.b6102_avatar_after_forcedmovementslip, "ax", %progbits
 
-	thumb_func_start ForcedMovement_WalkNorth
-ForcedMovement_WalkNorth:
-	push {lr}
-	ldr r1, _0808A630
-	movs r0, #2
-	bl DoForcedMovement
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A630: .4byte PlayerGoSpeed1
-	thumb_func_end ForcedMovement_WalkNorth
 
-	thumb_func_start ForcedMovement_WalkWest
-ForcedMovement_WalkWest:
-	push {lr}
-	ldr r1, _0808A648
-	movs r0, #3
-	bl DoForcedMovement
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A648: .4byte PlayerGoSpeed1
-	thumb_func_end ForcedMovement_WalkWest
+	.section .text.b6102_avatar_after_forcedmovementwalksouth, "ax", %progbits
 
-	thumb_func_start ForcedMovement_WalkEast
-ForcedMovement_WalkEast:
-	push {lr}
-	ldr r1, _0808A660
-	movs r0, #4
-	bl DoForcedMovement
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A660: .4byte PlayerGoSpeed1
-	thumb_func_end ForcedMovement_WalkEast
+
+	.section .text.b6102_avatar_after_forcedmovementwalknorth, "ax", %progbits
+
+
+	.section .text.b6102_avatar_after_forcedmovementwalkwest, "ax", %progbits
+
+
+	.section .text.b6102_avatar_after_forcedmovementwalkeast, "ax", %progbits
 
 	thumb_func_start ForcedMovement_PushedSouthByCurrent
 ForcedMovement_PushedSouthByCurrent:

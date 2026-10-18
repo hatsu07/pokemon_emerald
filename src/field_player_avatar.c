@@ -1,6 +1,6 @@
 /* Matching C getters and accessors at their original ASM offsets. */
 /* Runtime labels keep the original JP linker addresses. */
-#if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS) || defined(AVATAR_GET_PLAYER_AVATAR_OBJECT_ID) || defined(AVATAR_GET_FRLG_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_GET_RS_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(AVATAR_GET_PLAYER_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_GET_RIVAL_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_SET_PLAYER_AVATAR_STATE_MASK) || defined(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE) || defined(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE) || defined(AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(B5880_FIELD_PLAYER_AVATAR_CANCELPLAYERFORCEDMOVEMENT) || defined(B6101_AVATAR_EVENTOBJECTCB2_NOMOVEMENT2) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBB) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBC)
+#if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS) || defined(AVATAR_GET_PLAYER_AVATAR_OBJECT_ID) || defined(AVATAR_GET_FRLG_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_GET_RS_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(AVATAR_GET_PLAYER_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_GET_RIVAL_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_SET_PLAYER_AVATAR_STATE_MASK) || defined(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE) || defined(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE) || defined(AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(B5880_FIELD_PLAYER_AVATAR_CANCELPLAYERFORCEDMOVEMENT) || defined(B6101_AVATAR_EVENTOBJECTCB2_NOMOVEMENT2) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBB) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBC) || defined(B6102_AVATAR_FORCEDMOVEMENT_SLIP) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKSOUTH) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKNORTH) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKWEST) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKEAST)
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -58,5 +58,30 @@ u8 ForcedMovement_0xBB(void) { DoPlayerMatJump(); return 1; }
 /* Batch6101: ROM-exact original-position player avatar callback. */
 extern void DoPlayerMatSpin(void);
 u8 ForcedMovement_0xBC(void) { DoPlayerMatSpin(); return 1; }
+#elif defined(B6102_AVATAR_FORCEDMOVEMENT_SLIP)
+/* Batch6102: original-position player avatar short function. */
+extern void PlayerGoSpeed2(void);
+extern u8 DoForcedMovementInCurrentDirection(void (*)(void));
+u8 ForcedMovement_Slip(void) { return DoForcedMovementInCurrentDirection(PlayerGoSpeed2); }
+#elif defined(B6102_AVATAR_FORCEDMOVEMENT_WALKSOUTH)
+/* Batch6102: original-position player avatar short function. */
+extern void PlayerGoSpeed1(void);
+extern u8 DoForcedMovement(u8, void (*)(void));
+u8 ForcedMovement_WalkSouth(void) { return DoForcedMovement(1, PlayerGoSpeed1); }
+#elif defined(B6102_AVATAR_FORCEDMOVEMENT_WALKNORTH)
+/* Batch6102: original-position player avatar short function. */
+extern void PlayerGoSpeed1(void);
+extern u8 DoForcedMovement(u8, void (*)(void));
+u8 ForcedMovement_WalkNorth(void) { return DoForcedMovement(2, PlayerGoSpeed1); }
+#elif defined(B6102_AVATAR_FORCEDMOVEMENT_WALKWEST)
+/* Batch6102: original-position player avatar short function. */
+extern void PlayerGoSpeed1(void);
+extern u8 DoForcedMovement(u8, void (*)(void));
+u8 ForcedMovement_WalkWest(void) { return DoForcedMovement(3, PlayerGoSpeed1); }
+#elif defined(B6102_AVATAR_FORCEDMOVEMENT_WALKEAST)
+/* Batch6102: original-position player avatar short function. */
+extern void PlayerGoSpeed1(void);
+extern u8 DoForcedMovement(u8, void (*)(void));
+u8 ForcedMovement_WalkEast(void) { return DoForcedMovement(4, PlayerGoSpeed1); }
 #endif
 #endif
