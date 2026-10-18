@@ -1,3 +1,8 @@
+add_agbcc_module(B6156_AVATAR_PLAYERAVATAR_DOSECRETBASEMATJUMP field_player_avatar_playeravatardosecretbasematjump_b6156 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6156_AVATAR_PLAYERAVATAR_DOSECRETBASEMATJUMP
+    SYMBOL_SIZES
+        "PlayerAvatar_DoSecretBaseMatJump=108"
+)
 add_agbcc_module(B6154_AVATAR_CHECKFORPLAYERAVATARSTATICCOLLISION field_player_avatar_checkforplayeravatarstaticcollision_b6154 NO_APPEND
     SOURCE field_player_avatar DEFINES B6154_AVATAR_CHECKFORPLAYERAVATARSTATICCOLLISION
     SYMBOL_SIZES
@@ -812,6 +817,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6139_avatar_after_pushboulderend)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_doplayermatjump)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playeravatardosecretbasematjump_b6156.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6156_avatar_after_playeravatardosecretbasematjump)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatspin_b6117.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_doplayermatspin)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep0_b6122.o\"(.text)\n"
@@ -992,6 +999,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_forcedmovementnone_b6154.o"
         "${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarcollision_b6154.o"
         "${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarstaticcollision_b6154.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeravatardosecretbasematjump_b6156.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1120,5 +1128,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_forcedmovementnone_b6154.o"
         "${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarcollision_b6154.o"
         "${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarstaticcollision_b6154.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeravatardosecretbasematjump_b6156.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

@@ -1771,57 +1771,8 @@ _0808BEA0: .4byte gPlayerAvatar
 _0808BEA4: .4byte gObjectEvents
 	thumb_func_end DoPlayerAvatarSecretBaseMatJump_Return
 
-	thumb_func_start PlayerAvatar_DoSecretBaseMatJump
-PlayerAvatar_DoSecretBaseMatJump:
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0
-	adds r4, r1, #0
-	ldr r5, _0808BF0C
-	movs r0, #1
-	strb r0, [r5, #6]
-	adds r0, r4, #0
-	bl ObjectEventClearHeldMovementIfFinished
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808BF04
-	movs r0, #0xa
-	bl PlaySE
-	ldrb r0, [r4, #0x18]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-	bl GetJumpInPlaceMovementAction
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetHeldMovement
-	ldrh r0, [r6, #0xa]
-	adds r0, #1
-	strh r0, [r6, #0xa]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #1
-	ble _0808BF04
-	movs r0, #0
-	strb r0, [r5, #6]
-	ldrb r0, [r5, #1]
-	movs r1, #0x20
-	orrs r0, r1
-	strb r0, [r5, #1]
-	ldr r0, _0808BF10
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl DestroyTask
-_0808BF04:
-	movs r0, #0
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808BF0C: .4byte gPlayerAvatar
-_0808BF10: .4byte DoPlayerAvatarSecretBaseMatJump
-	thumb_func_end PlayerAvatar_DoSecretBaseMatJump
+
+	.section .text.b6156_avatar_after_playeravatardosecretbasematjump, "ax", %progbits
 
 
 	.section .text.b6117_avatar_after_doplayermatspin, "ax", %progbits
