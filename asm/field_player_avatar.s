@@ -409,45 +409,8 @@ MovePlayerNotOnBike_Return:
 _0808A7F8: .4byte sPlayerNotOnBikeFuncs
 	thumb_func_end MovePlayerNotOnBike_Return
 
-	thumb_func_start CheckMovementInputNotOnBike
-CheckMovementInputNotOnBike:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #0
-	bne _0808A814
-	ldr r0, _0808A810
-	strb r4, [r0, #2]
-	movs r0, #0
-	b _0808A836
-	.align 2, 0
-_0808A810: .4byte gPlayerAvatar
-_0808A814:
-	bl GetPlayerMovementDirection
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r4, r0
-	beq _0808A830
-	ldr r1, _0808A82C
-	ldrb r0, [r1, #2]
-	cmp r0, #2
-	beq _0808A830
-	movs r0, #1
-	b _0808A834
-	.align 2, 0
-_0808A82C: .4byte gPlayerAvatar
-_0808A830:
-	ldr r1, _0808A83C
-	movs r0, #2
-_0808A834:
-	strb r0, [r1, #2]
-_0808A836:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A83C: .4byte gPlayerAvatar
-	thumb_func_end CheckMovementInputNotOnBike
+
+	.section .text.b6146_avatar_after_checkmovementinputnotonbike, "ax", %progbits
 
 
 	.section .text.b6109_avatar_after_playernotonbikenotmoving, "ax", %progbits
