@@ -1718,33 +1718,11 @@ PlayerNotOnBikeCollideWithFarawayIslandMew:
 	bx r0
 	thumb_func_end PlayerNotOnBikeCollideWithFarawayIslandMew
 
-	thumb_func_start PlayerFaceDirection
-PlayerFaceDirection:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetFaceDirectionMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #1
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerFaceDirection
 
-	thumb_func_start PlayerTurnInPlace
-PlayerTurnInPlace:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetWalkInPlaceFastMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #1
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerTurnInPlace
+	.section .text.b6111_avatar_after_playerfacedirection, "ax", %progbits
+
+
+	.section .text.b6111_avatar_after_playerturninplace, "ax", %progbits
 
 	thumb_func_start PlayerJumpLedge
 PlayerJumpLedge:
@@ -1801,47 +1779,14 @@ _0808B204: .4byte gPlayerAvatar
 _0808B208: .4byte gObjectEvents
 	thumb_func_end PlayerFreeze
 
-	thumb_func_start PlayerIdleWheelie
-PlayerIdleWheelie:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetAcroWheelieFaceDirectionMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #1
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerIdleWheelie
 
-	thumb_func_start PlayerStartWheelie
-PlayerStartWheelie:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetAcroPopWheelieFaceDirectionMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #1
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerStartWheelie
+	.section .text.b6111_avatar_after_playeridlewheelie, "ax", %progbits
 
-	thumb_func_start PlayerEndWheelie
-PlayerEndWheelie:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetAcroEndWheelieFaceDirectionMovementAction
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #1
-	bl PlayerSetAnimId
-	pop {r0}
-	bx r0
-	thumb_func_end PlayerEndWheelie
+
+	.section .text.b6111_avatar_after_playerstartwheelie, "ax", %progbits
+
+
+	.section .text.b6111_avatar_after_playerendwheelie, "ax", %progbits
 
 	thumb_func_start PlayerStandingHoppingWheelie
 PlayerStandingHoppingWheelie:

@@ -1,3 +1,28 @@
+add_agbcc_module(B6111_AVATAR_PLAYERENDWHEELIE field_player_avatar_playerendwheelie_b6111 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6111_AVATAR_PLAYERENDWHEELIE
+    SYMBOL_SIZES
+        "PlayerEndWheelie=24"
+)
+add_agbcc_module(B6111_AVATAR_PLAYERSTARTWHEELIE field_player_avatar_playerstartwheelie_b6111 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6111_AVATAR_PLAYERSTARTWHEELIE
+    SYMBOL_SIZES
+        "PlayerStartWheelie=24"
+)
+add_agbcc_module(B6111_AVATAR_PLAYERIDLEWHEELIE field_player_avatar_playeridlewheelie_b6111 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6111_AVATAR_PLAYERIDLEWHEELIE
+    SYMBOL_SIZES
+        "PlayerIdleWheelie=24"
+)
+add_agbcc_module(B6111_AVATAR_PLAYERTURNINPLACE field_player_avatar_playerturninplace_b6111 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6111_AVATAR_PLAYERTURNINPLACE
+    SYMBOL_SIZES
+        "PlayerTurnInPlace=24"
+)
+add_agbcc_module(B6111_AVATAR_PLAYERFACEDIRECTION field_player_avatar_playerfacedirection_b6111 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6111_AVATAR_PLAYERFACEDIRECTION
+    SYMBOL_SIZES
+        "PlayerFaceDirection=24"
+)
 add_agbcc_module(B6110_AVATAR_PLAYERRUN field_player_avatar_playerrun_b6110 NO_APPEND
     SOURCE field_player_avatar DEFINES B6110_AVATAR_PLAYERRUN
     SYMBOL_SIZES
@@ -268,6 +293,16 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6110_avatar_after_playergospeed4)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerrun_b6110.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6110_avatar_after_playerrun)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerfacedirection_b6111.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6111_avatar_after_playerfacedirection)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerturninplace_b6111.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6111_avatar_after_playerturninplace)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playeridlewheelie_b6111.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6111_avatar_after_playeridlewheelie)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerstartwheelie_b6111.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6111_avatar_after_playerstartwheelie)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playerendwheelie_b6111.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6111_avatar_after_playerendwheelie)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayerfacingdirection_b6106.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6106_avatar_after_getplayerfacingdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayermovementdirection_b6106.o\"(.text)\n"
@@ -368,6 +403,11 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playerridewatercurrent_b6110.o"
         "${C_BUILD_DIR}/field_player_avatar_playergospeed4_b6110.o"
         "${C_BUILD_DIR}/field_player_avatar_playerrun_b6110.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerfacedirection_b6111.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerturninplace_b6111.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeridlewheelie_b6111.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerstartwheelie_b6111.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerendwheelie_b6111.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -418,5 +458,10 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playerridewatercurrent_b6110.o"
         "${C_BUILD_DIR}/field_player_avatar_playergospeed4_b6110.o"
         "${C_BUILD_DIR}/field_player_avatar_playerrun_b6110.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerfacedirection_b6111.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerturninplace_b6111.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeridlewheelie_b6111.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerstartwheelie_b6111.o"
+        "${C_BUILD_DIR}/field_player_avatar_playerendwheelie_b6111.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
