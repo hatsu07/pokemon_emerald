@@ -984,42 +984,8 @@ _0808AC3E:
 	.align 2, 0
 	thumb_func_end TryPushBoulder
 
-	thumb_func_start check_acro_bike_metatile
-check_acro_bike_metatile:
-	push {r4, r5, r6, r7, lr}
-	adds r6, r3, #0
-	lsls r2, r2, #0x18
-	lsrs r5, r2, #0x18
-	movs r4, #0
-	ldr r7, _0808AC70
-_0808AC54:
-	lsls r0, r4, #2
-	adds r0, r0, r7
-	ldr r1, [r0]
-	adds r0, r5, #0
-	bl _call_via_r1
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808AC78
-	ldr r0, _0808AC74
-	adds r0, r4, r0
-	ldrb r0, [r0]
-	strb r0, [r6]
-	b _0808AC82
-	.align 2, 0
-_0808AC70: .4byte sAcroBikeTrickMetatiles
-_0808AC74: .4byte gAcroBikeMetatileCollisionTypeIds
-_0808AC78:
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #4
-	bls _0808AC54
-_0808AC82:
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	thumb_func_end check_acro_bike_metatile
+
+	.section .text.b6138_avatar_after_checkacrobikemetatile, "ax", %progbits
 
 	thumb_func_start IsPlayerCollidingWithFarawayIslandMew
 IsPlayerCollidingWithFarawayIslandMew:
@@ -2033,50 +1999,8 @@ _0808BC66:
 
 	.section .text.b6125_avatar_after_startstrengthanim, "ax", %progbits
 
-	thumb_func_start Task_BumpBoulder
-Task_BumpBoulder:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r6, _0808BCF8
-	ldr r2, _0808BCFC
-	ldr r5, _0808BD00
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r4, r1, r2
-_0808BCC4:
-	movs r0, #8
-	ldrsh r3, [r4, r0]
-	lsls r3, r3, #2
-	adds r3, r3, r6
-	ldr r0, _0808BD04
-	ldrb r0, [r0, #5]
-	lsls r1, r0, #3
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r5
-	movs r2, #0xa
-	ldrsh r0, [r4, r2]
-	lsls r2, r0, #3
-	adds r2, r2, r0
-	lsls r2, r2, #2
-	adds r2, r2, r5
-	ldr r3, [r3]
-	adds r0, r4, #0
-	bl _call_via_r3
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808BCC4
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808BCF8: .4byte sPushBoulderFuncs
-_0808BCFC: .4byte gTasks
-_0808BD00: .4byte gObjectEvents
-_0808BD04: .4byte gPlayerAvatar
-	thumb_func_end Task_BumpBoulder
+
+	.section .text.b6138_avatar_after_taskbumpboulder, "ax", %progbits
 
 
 	.section .text.b6122_avatar_after_pushboulderstart, "ax", %progbits

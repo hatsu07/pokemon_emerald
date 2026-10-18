@@ -1,3 +1,13 @@
+add_agbcc_module(B6138_AVATAR_TASK_BUMPBOULDER field_player_avatar_taskbumpboulder_b6138 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6138_AVATAR_TASK_BUMPBOULDER
+    SYMBOL_SIZES
+        "Task_BumpBoulder=88"
+)
+add_agbcc_module(B6138_AVATAR_CHECK_ACRO_BIKE_METATILE field_player_avatar_checkacrobikemetatile_b6138 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6138_AVATAR_CHECK_ACRO_BIKE_METATILE
+    SYMBOL_SIZES
+        "check_acro_bike_metatile=64"
+)
 add_agbcc_module(B6136_AVATAR_TASK_FISHING field_player_avatar_taskfishing_b6136 NO_APPEND
     SOURCE field_player_avatar DEFINES B6136_AVATAR_TASK_FISHING
     SYMBOL_SIZES
@@ -577,6 +587,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playernotonbiketurninginplace)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_shouldjumpledge_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_shouldjumpledge)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_checkacrobikemetatile_b6138.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6138_avatar_after_checkacrobikemetatile)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatartransitionflags_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_setplayeravatartransitionflags)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeravatartransitiondummy_b6121.o\"(.text)\n"
@@ -709,6 +721,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6128_avatar_after_setplayeravatarwatering)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_startstrengthanim_b6125.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6125_avatar_after_startstrengthanim)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_taskbumpboulder_b6138.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6138_avatar_after_taskbumpboulder)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_pushboulderstart_b6122.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6122_avatar_after_pushboulderstart)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o\"(.text)\n"
@@ -872,6 +886,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_fishing12_b6135.o"
         "${C_BUILD_DIR}/field_player_avatar_fishing13_b6135.o"
         "${C_BUILD_DIR}/field_player_avatar_taskfishing_b6136.o"
+        "${C_BUILD_DIR}/field_player_avatar_checkacrobikemetatile_b6138.o"
+        "${C_BUILD_DIR}/field_player_avatar_taskbumpboulder_b6138.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -985,5 +1001,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_fishing12_b6135.o"
         "${C_BUILD_DIR}/field_player_avatar_fishing13_b6135.o"
         "${C_BUILD_DIR}/field_player_avatar_taskfishing_b6136.o"
+        "${C_BUILD_DIR}/field_player_avatar_checkacrobikemetatile_b6138.o"
+        "${C_BUILD_DIR}/field_player_avatar_taskbumpboulder_b6138.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
