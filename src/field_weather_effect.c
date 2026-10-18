@@ -37,3 +37,71 @@ unsigned int Bubbles_Finish(void)
 /* Preserve the original 28-byte symbol extent (26 code + alignment). */
 __asm__(".size Bubbles_Finish, 28");
 #endif
+
+/* Japanese Emerald Field Weather: original-position InitAll wait callback. */
+#if defined(B6098_WEATHER_CLOUDS_INITALL)
+typedef unsigned char u8;
+typedef unsigned int u32;
+extern u8 *gWeatherPtr;
+extern void Clouds_InitVars(void);
+extern void Clouds_Main(void);
+void Clouds_InitAll(void)
+{
+    register u8 *base asm("r1"); register u32 offset asm("r2"); register u8 *flag asm("r4");
+    Clouds_InitVars();
+    base = gWeatherPtr; offset = 0x6D2; if (*(u8 *)((u32)base + offset) == 0) { flag = (u8 *)((u32)base + offset); do { Clouds_Main(); } while (*flag == 0); }
+}
+/* Original Thumb span includes the aligned literal pool. */
+__asm__(".size Clouds_InitAll, 48");
+#endif
+
+/* Japanese Emerald Field Weather: original-position InitAll wait callback. */
+#if defined(B6098_WEATHER_DROUGHT_INITALL)
+typedef unsigned char u8;
+typedef unsigned int u32;
+extern u8 *gWeatherPtr;
+extern void Drought_InitVars(void);
+extern void Drought_Main(void);
+void Drought_InitAll(void)
+{
+    register u8 *base asm("r1"); register u32 offset asm("r2"); register u8 *flag asm("r4");
+    Drought_InitVars();
+    base = gWeatherPtr; offset = 0x6D2; if (*(u8 *)((u32)base + offset) == 0) { flag = (u8 *)((u32)base + offset); do { Drought_Main(); } while (*flag == 0); }
+}
+/* Original Thumb span includes the aligned literal pool. */
+__asm__(".size Drought_InitAll, 48");
+#endif
+
+/* Japanese Emerald Field Weather: original-position InitAll wait callback. */
+#if defined(B6098_WEATHER_ASH_INITALL)
+typedef unsigned char u8;
+typedef unsigned int u32;
+extern u8 *gWeatherPtr;
+extern void Ash_InitVars(void);
+extern void Ash_Main(void);
+void Ash_InitAll(void)
+{
+    register u8 *base asm("r1"); register u32 offset asm("r2"); register u8 *flag asm("r4");
+    Ash_InitVars();
+    base = gWeatherPtr; offset = 0x6D2; if (*(u8 *)((u32)base + offset) == 0) { flag = (u8 *)((u32)base + offset); do { Ash_Main(); } while (*flag == 0); }
+}
+/* Original Thumb span includes the aligned literal pool. */
+__asm__(".size Ash_InitAll, 48");
+#endif
+
+/* Japanese Emerald Field Weather: original-position InitAll wait callback. */
+#if defined(B6098_WEATHER_BUBBLES_INITALL)
+typedef unsigned char u8;
+typedef unsigned int u32;
+extern u8 *gWeatherPtr;
+extern void Bubbles_InitVars(void);
+extern void Bubbles_Main(void);
+void Bubbles_InitAll(void)
+{
+    register u8 *base asm("r1"); register u32 offset asm("r2"); register u8 *flag asm("r4");
+    Bubbles_InitVars();
+    base = gWeatherPtr; offset = 0x6D2; if (*(u8 *)((u32)base + offset) == 0) { flag = (u8 *)((u32)base + offset); do { Bubbles_Main(); } while (*flag == 0); }
+}
+/* Original Thumb span includes the aligned literal pool. */
+__asm__(".size Bubbles_InitAll, 48");
+#endif

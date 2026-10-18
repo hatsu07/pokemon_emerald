@@ -41,31 +41,8 @@ _080ABD78: .4byte 0x000006D2
 _080ABD7C: .4byte 0x000006DE
 	thumb_func_end Clouds_InitVars
 
-	thumb_func_start Clouds_InitAll
-Clouds_InitAll:
-	push {r4, lr}
-	bl Clouds_InitVars
-	ldr r0, _080ABDA8
-	ldr r1, [r0]
-	ldr r2, _080ABDAC
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080ABDA0
-	adds r4, r1, r2
-_080ABD96:
-	bl Clouds_Main
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _080ABD96
-_080ABDA0:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ABDA8: .4byte gWeatherPtr
-_080ABDAC: .4byte 0x000006D2
-	thumb_func_end Clouds_InitAll
+
+	.section .text.b6098_weather_after_clouds_initall, "ax", %progbits
 
 	thumb_func_start Clouds_Main
 Clouds_Main:
@@ -374,31 +351,8 @@ _080ABFF8: .4byte 0x000006D2
 _080ABFFC: .4byte 0x000006C2
 	thumb_func_end Drought_InitVars
 
-	thumb_func_start Drought_InitAll
-Drought_InitAll:
-	push {r4, lr}
-	bl Drought_InitVars
-	ldr r0, _080AC028
-	ldr r1, [r0]
-	ldr r2, _080AC02C
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080AC020
-	adds r4, r1, r2
-_080AC016:
-	bl Drought_Main
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _080AC016
-_080AC020:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AC028: .4byte gWeatherPtr
-_080AC02C: .4byte 0x000006D2
-	thumb_func_end Drought_InitAll
+
+	.section .text.b6098_weather_after_drought_initall, "ax", %progbits
 
 	thumb_func_start Drought_Main
 Drought_Main:
@@ -3328,31 +3282,8 @@ _080AD70C: .4byte 0x000006D2
 _080AD710: .4byte 0x000006C2
 	thumb_func_end Ash_InitVars
 
-	thumb_func_start Ash_InitAll
-Ash_InitAll:
-	push {r4, lr}
-	bl Ash_InitVars
-	ldr r0, _080AD73C
-	ldr r1, [r0]
-	ldr r2, _080AD740
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080AD734
-	adds r4, r1, r2
-_080AD72A:
-	bl Ash_Main
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _080AD72A
-_080AD734:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AD73C: .4byte gWeatherPtr
-_080AD740: .4byte 0x000006D2
-	thumb_func_end Ash_InitAll
+
+	.section .text.b6098_weather_after_ash_initall, "ax", %progbits
 
 	thumb_func_start Ash_Main
 Ash_Main:
@@ -4960,31 +4891,8 @@ _080AE37C: .4byte sFieldWeatherBubbleStartDelays
 _080AE380: .4byte 0x0000072A
 	thumb_func_end Bubbles_InitVars
 
-	thumb_func_start Bubbles_InitAll
-Bubbles_InitAll:
-	push {r4, lr}
-	bl Bubbles_InitVars
-	ldr r0, _080AE3AC
-	ldr r1, [r0]
-	ldr r2, _080AE3B0
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080AE3A4
-	adds r4, r1, r2
-_080AE39A:
-	bl Bubbles_Main
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _080AE39A
-_080AE3A4:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AE3AC: .4byte gWeatherPtr
-_080AE3B0: .4byte 0x000006D2
-	thumb_func_end Bubbles_InitAll
+
+	.section .text.b6098_weather_after_bubbles_initall, "ax", %progbits
 
 	thumb_func_start Bubbles_Main
 Bubbles_Main:
