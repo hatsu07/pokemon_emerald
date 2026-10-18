@@ -1,3 +1,18 @@
+add_agbcc_module(B6129_AVATAR_UPDATEPLAYERAVATARTRANSITIONSTATE field_player_avatar_updateplayeravatartransitionstate_b6129 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6129_AVATAR_UPDATEPLAYERAVATARTRANSITIONSTATE
+    SYMBOL_SIZES
+        "UpdatePlayerAvatarTransitionState=68"
+)
+add_agbcc_module(B6129_AVATAR_PLAYERUSEACROBIKEONBUMPYSLOPE field_player_avatar_playeruseacrobikeonbumpyslope_b6129 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6129_AVATAR_PLAYERUSEACROBIKEONBUMPYSLOPE
+    SYMBOL_SIZES
+        "PlayerUseAcroBikeOnBumpySlope=116"
+)
+add_agbcc_module(B6129_AVATAR_STOPPLAYERAVATAR field_player_avatar_stopplayeravatar_b6129 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6129_AVATAR_STOPPLAYERAVATAR
+    SYMBOL_SIZES
+        "StopPlayerAvatar=72"
+)
 add_agbcc_module(B6128_AVATAR_SETPLAYERAVATARWATERING field_player_avatar_setplayeravatarwatering_b6128 NO_APPEND
     SOURCE field_player_avatar DEFINES B6128_AVATAR_SETPLAYERAVATARWATERING
     SYMBOL_SIZES
@@ -538,6 +553,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6115_avatar_after_playeravatartransitionunderwater)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeravatartransitionreturntofield_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playeravatartransitionreturntofield)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_updateplayeravatartransitionstate_b6129.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6129_avatar_after_updateplayeravatartransitionstate)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerisanimincertainrangesandnotrunning_b6122.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6122_avatar_after_playerisanimincertainrangesandnotrunning)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playercheckifanimfinishedorinactive_b6113.o\"(.text)\n"
@@ -618,6 +635,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_getplayeravatarobjectid)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_cancelplayerforcedmovement.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_cancelplayerforcedmovement)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_stopplayeravatar_b6129.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6129_avatar_after_stopplayeravatar)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbystateidandgender.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_getplayeravatargraphicsidbystateidandgender)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getrivalavatargraphicsidbystateidandgender.o\"(.text)\n"
@@ -642,6 +661,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6128_avatar_after_setplayeravatarfieldmove)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarfishing_b6128.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6128_avatar_after_setplayeravatarfishing)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_playeruseacrobikeonbumpyslope_b6129.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6129_avatar_after_playeruseacrobikeonbumpyslope)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarwatering_b6128.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6128_avatar_after_setplayeravatarwatering)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_startstrengthanim_b6125.o\"(.text)\n"
@@ -784,6 +805,9 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_setplayeravatarfieldmove_b6128.o"
         "${C_BUILD_DIR}/field_player_avatar_setplayeravatarfishing_b6128.o"
         "${C_BUILD_DIR}/field_player_avatar_setplayeravatarwatering_b6128.o"
+        "${C_BUILD_DIR}/field_player_avatar_stopplayeravatar_b6129.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeruseacrobikeonbumpyslope_b6129.o"
+        "${C_BUILD_DIR}/field_player_avatar_updateplayeravatartransitionstate_b6129.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -886,5 +910,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_setplayeravatarfieldmove_b6128.o"
         "${C_BUILD_DIR}/field_player_avatar_setplayeravatarfishing_b6128.o"
         "${C_BUILD_DIR}/field_player_avatar_setplayeravatarwatering_b6128.o"
+        "${C_BUILD_DIR}/field_player_avatar_stopplayeravatar_b6129.o"
+        "${C_BUILD_DIR}/field_player_avatar_playeruseacrobikeonbumpyslope_b6129.o"
+        "${C_BUILD_DIR}/field_player_avatar_updateplayeravatartransitionstate_b6129.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

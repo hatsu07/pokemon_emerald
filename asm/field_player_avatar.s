@@ -1177,41 +1177,8 @@ _0808AD9C: .4byte gObjectEvents
 
 	.section .text.b6109_avatar_after_playeravatartransitionreturntofield, "ax", %progbits
 
-	thumb_func_start UpdatePlayerAvatarTransitionState
-UpdatePlayerAvatarTransitionState:
-	push {r4, lr}
-	ldr r4, _0808AF08
-	movs r0, #0
-	strb r0, [r4, #3]
-	bl PlayerCheckIfAnimFinishedOrInactive
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808AF1A
-	bl PlayerIsAnimActive
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808AF0C
-	bl player_is_anim_in_certain_ranges
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808AF1A
-	movs r0, #1
-	b _0808AF18
-	.align 2, 0
-_0808AF08: .4byte gPlayerAvatar
-_0808AF0C:
-	bl PlayerIsAnimInCertainRangesAndNotRunning
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808AF1A
-	movs r0, #2
-_0808AF18:
-	strb r0, [r4, #3]
-_0808AF1A:
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end UpdatePlayerAvatarTransitionState
+
+	.section .text.b6129_avatar_after_updateplayeravatartransitionstate, "ax", %progbits
 
 	thumb_func_start player_is_anim_in_certain_ranges
 player_is_anim_in_certain_ranges:
@@ -1615,39 +1582,8 @@ _0808B594:
 	.section .text.field_player_avatar_after_getplayeravatarobjectid, "ax", %progbits
 
     .section .text.field_player_avatar_after_cancelplayerforcedmovement, "ax", %progbits
-	thumb_func_start StopPlayerAvatar
-StopPlayerAvatar:
-	push {r4, lr}
-	ldr r0, _0808B698
-	ldrb r0, [r0, #5]
-	lsls r4, r0, #3
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808B69C
-	adds r4, r4, r0
-	adds r0, r4, #0
-	bl npc_clear_strange_bits
-	ldrb r1, [r4, #0x18]
-	lsls r1, r1, #0x1c
-	lsrs r1, r1, #0x1c
-	adds r0, r4, #0
-	bl SetEventObjectDirection
-	movs r0, #6
-	bl TestPlayerAvatarFlags
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808B690
-	bl Bike_HandleBumpySlopeJump
-	movs r0, #0
-	bl Bike_UpdateBikeCounterSpeed
-_0808B690:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808B698: .4byte gPlayerAvatar
-_0808B69C: .4byte gObjectEvents
-	thumb_func_end StopPlayerAvatar
+
+	.section .text.b6129_avatar_after_stopplayeravatar, "ax", %progbits
 
 
 	.section .text.field_player_avatar_after_getplayeravatargraphicsidbystateidandgender, "ax", %progbits
@@ -2046,59 +1982,8 @@ _0808BA74: .4byte gSprites
 
 	.section .text.b6128_avatar_after_setplayeravatarfishing, "ax", %progbits
 
-	thumb_func_start PlayerUseAcroBikeOnBumpySlope
-PlayerUseAcroBikeOnBumpySlope:
-	push {r4, r5, r6, lr}
-	mov r6, r8
-	push {r6}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	ldr r6, _0808BB80
-	ldrb r0, [r6, #5]
-	lsls r4, r0, #3
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808BB84
-	adds r4, r4, r0
-	movs r0, #2
-	bl GetPlayerAvatarGraphicsIdByStateId
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetGraphicsId
-	ldrb r0, [r6, #4]
-	lsls r4, r0, #4
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808BB88
-	mov r8, r0
-	add r4, r8
-	adds r0, r5, #0
-	bl GetAcroWheelieDirectionAnimNum
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl StartSpriteAnim
-	ldrb r1, [r6, #4]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	add r0, r8
-	movs r1, #1
-	bl SeekSpriteAnim
-	pop {r3}
-	mov r8, r3
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808BB80: .4byte gPlayerAvatar
-_0808BB84: .4byte gObjectEvents
-_0808BB88: .4byte gSprites
-	thumb_func_end PlayerUseAcroBikeOnBumpySlope
+
+	.section .text.b6129_avatar_after_playeruseacrobikeonbumpyslope, "ax", %progbits
 
 
 	.section .text.b6128_avatar_after_setplayeravatarwatering, "ax", %progbits
