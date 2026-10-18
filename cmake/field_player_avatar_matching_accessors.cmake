@@ -1,3 +1,8 @@
+add_agbcc_module(B6147_AVATAR_NPC_CLEAR_STRANGE_BITS field_player_avatar_npcclearstrangebits_b6147 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6147_AVATAR_NPC_CLEAR_STRANGE_BITS
+    SYMBOL_SIZES
+        "npc_clear_strange_bits=36"
+)
 add_agbcc_module(B6146_AVATAR_CHECKMOVEMENTINPUTNOTONBIKE field_player_avatar_checkmovementinputnotonbike_b6146 NO_APPEND
     SOURCE field_player_avatar DEFINES B6146_AVATAR_CHECKMOVEMENTINPUTNOTONBIKE
     SYMBOL_SIZES
@@ -573,6 +578,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6123_avatar_after_movementtypeplayer)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_eventobjectcb2nomovement2_b6101.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6101_avatar_after_eventobjectcb2nomovement2)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_npcclearstrangebits_b6147.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6147_avatar_after_npcclearstrangebits)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_moveplayeravatarusingkeypadinput_b6123.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6123_avatar_after_moveplayeravatarusingkeypadinput)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerallowforcedmovementifmovingsamedirection_b6109.o\"(.text)\n"
@@ -936,6 +943,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_createstopsurfingtask_b6143.o"
         "${C_BUILD_DIR}/field_player_avatar_playerisanimincertainranges_b6145.o"
         "${C_BUILD_DIR}/field_player_avatar_checkmovementinputnotonbike_b6146.o"
+        "${C_BUILD_DIR}/field_player_avatar_npcclearstrangebits_b6147.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1057,5 +1065,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_createstopsurfingtask_b6143.o"
         "${C_BUILD_DIR}/field_player_avatar_playerisanimincertainranges_b6145.o"
         "${C_BUILD_DIR}/field_player_avatar_checkmovementinputnotonbike_b6146.o"
+        "${C_BUILD_DIR}/field_player_avatar_npcclearstrangebits_b6147.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

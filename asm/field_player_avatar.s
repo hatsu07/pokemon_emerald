@@ -120,27 +120,8 @@ _0808A3F8:
 	.align 2, 0
 	thumb_func_end TryInterruptEventObjectSpecialAnim
 
-	thumb_func_start npc_clear_strange_bits
-npc_clear_strange_bits:
-	ldrb r2, [r0, #1]
-	movs r1, #0x11
-	rsbs r1, r1, #0
-	ands r1, r2
-	movs r2, #5
-	rsbs r2, r2, #0
-	ands r1, r2
-	adds r2, #2
-	ands r1, r2
-	strb r1, [r0, #1]
-	ldr r2, _0808A420
-	ldrb r1, [r2]
-	movs r0, #0x7f
-	ands r0, r1
-	strb r0, [r2]
-	bx lr
-	.align 2, 0
-_0808A420: .4byte gPlayerAvatar
-	thumb_func_end npc_clear_strange_bits
+
+	.section .text.b6147_avatar_after_npcclearstrangebits, "ax", %progbits
 
 
 	.section .text.b6123_avatar_after_moveplayeravatarusingkeypadinput, "ax", %progbits
