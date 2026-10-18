@@ -2092,43 +2092,8 @@ _0808BDE0: .4byte gFieldEffectArguments
 _0808BDE4: .4byte gSprites
 	thumb_func_end do_boulder_dust
 
-	thumb_func_start PushBoulder_End
-PushBoulder_End:
-	push {r4, r5, lr}
-	adds r4, r1, #0
-	adds r5, r2, #0
-	adds r0, r4, #0
-	bl EventObjectCheckHeldMovementStatus
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808BE2A
-	adds r0, r5, #0
-	bl EventObjectCheckHeldMovementStatus
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808BE2A
-	adds r0, r4, #0
-	bl ObjectEventClearHeldMovementIfFinished
-	adds r0, r5, #0
-	bl ObjectEventClearHeldMovementIfFinished
-	ldr r1, _0808BE34
-	movs r0, #0
-	strb r0, [r1, #6]
-	bl ScriptContext2_Disable
-	ldr r0, _0808BE38
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl DestroyTask
-_0808BE2A:
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808BE34: .4byte gPlayerAvatar
-_0808BE38: .4byte Task_BumpBoulder
-	thumb_func_end PushBoulder_End
+
+	.section .text.b6139_avatar_after_pushboulderend, "ax", %progbits
 
 
 	.section .text.b6117_avatar_after_doplayermatjump, "ax", %progbits

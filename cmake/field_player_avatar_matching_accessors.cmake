@@ -1,3 +1,8 @@
+add_agbcc_module(B6139_AVATAR_PUSHBOULDER_END field_player_avatar_pushboulderend_b6139 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6139_AVATAR_PUSHBOULDER_END
+    SYMBOL_SIZES
+        "PushBoulder_End=84"
+)
 add_agbcc_module(B6138_AVATAR_TASK_BUMPBOULDER field_player_avatar_taskbumpboulder_b6138 NO_APPEND
     SOURCE field_player_avatar DEFINES B6138_AVATAR_TASK_BUMPBOULDER
     SYMBOL_SIZES
@@ -725,6 +730,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6138_avatar_after_taskbumpboulder)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_pushboulderstart_b6122.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6122_avatar_after_pushboulderstart)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_pushboulderend_b6139.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6139_avatar_after_pushboulderend)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_doplayermatjump)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatspin_b6117.o\"(.text)\n"
@@ -888,6 +895,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_taskfishing_b6136.o"
         "${C_BUILD_DIR}/field_player_avatar_checkacrobikemetatile_b6138.o"
         "${C_BUILD_DIR}/field_player_avatar_taskbumpboulder_b6138.o"
+        "${C_BUILD_DIR}/field_player_avatar_pushboulderend_b6139.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1003,5 +1011,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_taskfishing_b6136.o"
         "${C_BUILD_DIR}/field_player_avatar_checkacrobikemetatile_b6138.o"
         "${C_BUILD_DIR}/field_player_avatar_taskbumpboulder_b6138.o"
+        "${C_BUILD_DIR}/field_player_avatar_pushboulderend_b6139.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
