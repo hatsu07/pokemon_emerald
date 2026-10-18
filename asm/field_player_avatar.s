@@ -428,61 +428,17 @@ _0808A5EC: .4byte gObjectEvents
 
 	.section .text.b6102_avatar_after_forcedmovementwalkeast, "ax", %progbits
 
-	thumb_func_start ForcedMovement_PushedSouthByCurrent
-ForcedMovement_PushedSouthByCurrent:
-	push {lr}
-	ldr r1, _0808A678
-	movs r0, #1
-	bl DoForcedMovement
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A678: .4byte PlayerRideWaterCurrent
-	thumb_func_end ForcedMovement_PushedSouthByCurrent
 
-	thumb_func_start ForcedMovement_PushedNorthByCurrent
-ForcedMovement_PushedNorthByCurrent:
-	push {lr}
-	ldr r1, _0808A690
-	movs r0, #2
-	bl DoForcedMovement
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A690: .4byte PlayerRideWaterCurrent
-	thumb_func_end ForcedMovement_PushedNorthByCurrent
+	.section .text.b6103_avatar_after_forcedmovementpushedsouthbycurrent, "ax", %progbits
 
-	thumb_func_start ForcedMovement_PushedWestByCurrent
-ForcedMovement_PushedWestByCurrent:
-	push {lr}
-	ldr r1, _0808A6A8
-	movs r0, #3
-	bl DoForcedMovement
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A6A8: .4byte PlayerRideWaterCurrent
-	thumb_func_end ForcedMovement_PushedWestByCurrent
 
-	thumb_func_start ForcedMovement_PushedEastByCurrent
-ForcedMovement_PushedEastByCurrent:
-	push {lr}
-	ldr r1, _0808A6C0
-	movs r0, #4
-	bl DoForcedMovement
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A6C0: .4byte PlayerRideWaterCurrent
-	thumb_func_end ForcedMovement_PushedEastByCurrent
+	.section .text.b6103_avatar_after_forcedmovementpushednorthbycurrent, "ax", %progbits
+
+
+	.section .text.b6103_avatar_after_forcedmovementpushedwestbycurrent, "ax", %progbits
+
+
+	.section .text.b6103_avatar_after_forcedmovementpushedeastbycurrent, "ax", %progbits
 
 	thumb_func_start ForcedMovement_Slide
 ForcedMovement_Slide:
@@ -2811,18 +2767,8 @@ _0808B85A:
 	.align 2, 0
 	thumb_func_end IsPlayerFacingSurfableFishableWater
 
-	thumb_func_start ClearPlayerAvatarInfo
-ClearPlayerAvatarInfo:
-	push {lr}
-	ldr r0, _0808B874
-	movs r1, #0
-	movs r2, #0x24
-	bl memset
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808B874: .4byte gPlayerAvatar
-	thumb_func_end ClearPlayerAvatarInfo
+
+	.section .text.b6103_avatar_after_clearplayeravatarinfo, "ax", %progbits
 
 
 	.section .text.field_player_avatar_after_setplayeravatarstatemask, "ax", %progbits

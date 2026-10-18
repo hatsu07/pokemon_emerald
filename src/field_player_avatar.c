@@ -1,6 +1,6 @@
 /* Matching C getters and accessors at their original ASM offsets. */
 /* Runtime labels keep the original JP linker addresses. */
-#if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS) || defined(AVATAR_GET_PLAYER_AVATAR_OBJECT_ID) || defined(AVATAR_GET_FRLG_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_GET_RS_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(AVATAR_GET_PLAYER_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_GET_RIVAL_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_SET_PLAYER_AVATAR_STATE_MASK) || defined(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE) || defined(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE) || defined(AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(B5880_FIELD_PLAYER_AVATAR_CANCELPLAYERFORCEDMOVEMENT) || defined(B6101_AVATAR_EVENTOBJECTCB2_NOMOVEMENT2) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBB) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBC) || defined(B6102_AVATAR_FORCEDMOVEMENT_SLIP) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKSOUTH) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKNORTH) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKWEST) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKEAST)
+#if defined(AVATAR_GET_PLAYER_AVATAR_FLAGS) || defined(AVATAR_GET_PLAYER_AVATAR_OBJECT_ID) || defined(AVATAR_GET_FRLG_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_GET_RS_AVATAR_GRAPHICS_ID_BY_GENDER) || defined(AVATAR_SET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(AVATAR_GET_PLAYER_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_GET_RIVAL_AVATAR_GRAPHICS_ID_BY_STATE_ID_AND_GENDER) || defined(AVATAR_SET_PLAYER_AVATAR_STATE_MASK) || defined(AVATAR_IS_PLAYER_SPIN_ENTRANCE_TASK_ACTIVE) || defined(AVATAR_IS_PLAYER_SPIN_EXIT_TASK_ACTIVE) || defined(AVATAR_GET_PLAYER_SPIN_ENTRANCE_FACING_DIRECTION) || defined(B5880_FIELD_PLAYER_AVATAR_CANCELPLAYERFORCEDMOVEMENT) || defined(B6101_AVATAR_EVENTOBJECTCB2_NOMOVEMENT2) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBB) || defined(B6101_AVATAR_FORCEDMOVEMENT_0XBC) || defined(B6102_AVATAR_FORCEDMOVEMENT_SLIP) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKSOUTH) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKNORTH) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKWEST) || defined(B6102_AVATAR_FORCEDMOVEMENT_WALKEAST) || defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDSOUTHBYCURRENT) || defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDNORTHBYCURRENT) || defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDWESTBYCURRENT) || defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDEASTBYCURRENT) || defined(B6103_AVATAR_CLEARPLAYERAVATARINFO)
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -83,5 +83,30 @@ u8 ForcedMovement_WalkWest(void) { return DoForcedMovement(3, PlayerGoSpeed1); }
 extern void PlayerGoSpeed1(void);
 extern u8 DoForcedMovement(u8, void (*)(void));
 u8 ForcedMovement_WalkEast(void) { return DoForcedMovement(4, PlayerGoSpeed1); }
+#elif defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDSOUTHBYCURRENT)
+/* Batch6103: original-position player avatar function. */
+extern void PlayerRideWaterCurrent(void);
+extern u8 DoForcedMovement(u8, void (*)(void));
+u8 ForcedMovement_PushedSouthByCurrent(void) { return DoForcedMovement(1, PlayerRideWaterCurrent); }
+#elif defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDNORTHBYCURRENT)
+/* Batch6103: original-position player avatar function. */
+extern void PlayerRideWaterCurrent(void);
+extern u8 DoForcedMovement(u8, void (*)(void));
+u8 ForcedMovement_PushedNorthByCurrent(void) { return DoForcedMovement(2, PlayerRideWaterCurrent); }
+#elif defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDWESTBYCURRENT)
+/* Batch6103: original-position player avatar function. */
+extern void PlayerRideWaterCurrent(void);
+extern u8 DoForcedMovement(u8, void (*)(void));
+u8 ForcedMovement_PushedWestByCurrent(void) { return DoForcedMovement(3, PlayerRideWaterCurrent); }
+#elif defined(B6103_AVATAR_FORCEDMOVEMENT_PUSHEDEASTBYCURRENT)
+/* Batch6103: original-position player avatar function. */
+extern void PlayerRideWaterCurrent(void);
+extern u8 DoForcedMovement(u8, void (*)(void));
+u8 ForcedMovement_PushedEastByCurrent(void) { return DoForcedMovement(4, PlayerRideWaterCurrent); }
+#elif defined(B6103_AVATAR_CLEARPLAYERAVATARINFO)
+/* Batch6103: original-position player avatar function. */
+extern u8 gPlayerAvatar[];
+extern void *memset(void *, int, unsigned long);
+void ClearPlayerAvatarInfo(void) { (void)memset((void *)gPlayerAvatar, 0, 0x24); }
 #endif
 #endif
