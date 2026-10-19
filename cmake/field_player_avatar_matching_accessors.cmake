@@ -1,3 +1,13 @@
+add_agbcc_module(B6195_AVATAR_GETPLAYERAVATARGENDERBYGRAPHICSID field_player_avatar_b6195_getplayeravatargenderbygraphicsid NO_APPEND
+    SOURCE field_player_avatar DEFINES B6195_AVATAR_GETPLAYERAVATARGENDERBYGRAPHICSID
+    SYMBOL_SIZES
+        "GetPlayerAvatarGenderByGraphicsId=44"
+)
+add_agbcc_module(B6195_AVATAR_UNREF_GETRIVALAVATARGENDERBYGRAPHICSID field_player_avatar_b6195_unrefgetrivalavatargenderbygraphicsid NO_APPEND
+    SOURCE field_player_avatar DEFINES B6195_AVATAR_UNREF_GETRIVALAVATARGENDERBYGRAPHICSID
+    SYMBOL_SIZES
+        "unref_GetRivalAvatarGenderByGraphicsId=44"
+)
 add_agbcc_module(B6189_AVATAR_GETPLAYERAVATARGRAPHICSIDBYCURRENTSTATE field_player_avatar_getplayeravatargraphicsidbycurrentstate_b6189 NO_APPEND
     SOURCE field_player_avatar DEFINES B6189_AVATAR_GETPLAYERAVATARGRAPHICSIDBYCURRENTSTATE
     SYMBOL_SIZES
@@ -836,6 +846,10 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_getrsavatargraphicsidbygender)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbystateid_b6104.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6104_avatar_after_getplayeravatargraphicsidbystateid)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6195_unrefgetrivalavatargenderbygraphicsid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6195_native_after_unrefgetrivalavatargenderbygraphicsid)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6195_getplayeravatargenderbygraphicsid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6195_native_after_getplayeravatargenderbygraphicsid)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_partyhasmonwithsurf_b6127.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6127_avatar_after_partyhasmonwithsurf)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_isplayersurfingnorth_b6105.o\"(.text)\n"
@@ -1072,6 +1086,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_fishing2_b6172.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarstatetransitionbygraphicsid_b6189.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbycurrentstate_b6189.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6195_unrefgetrivalavatargenderbygraphicsid.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6195_getplayeravatargenderbygraphicsid.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1210,5 +1226,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_fishing2_b6172.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarstatetransitionbygraphicsid_b6189.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbycurrentstate_b6189.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6195_unrefgetrivalavatargenderbygraphicsid.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6195_getplayeravatargenderbygraphicsid.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

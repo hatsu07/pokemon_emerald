@@ -1120,65 +1120,9 @@ _0808B594:
 
 	.section .text.b6104_avatar_after_getplayeravatargraphicsidbystateid, "ax", %progbits
 
-	thumb_func_start unref_GetRivalAvatarGenderByGraphicsId
-unref_GetRivalAvatarGenderByGraphicsId:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	adds r1, r0, #0
-	cmp r0, #0x70
-	beq _0808B72E
-	cmp r0, #0x70
-	bgt _0808B726
-	cmp r0, #0x6d
-	bgt _0808B732
-	cmp r0, #0x69
-	blt _0808B732
-	b _0808B72E
-_0808B726:
-	cmp r1, #0x8a
-	beq _0808B72E
-	cmp r1, #0xc0
-	bne _0808B732
-_0808B72E:
-	movs r0, #1
-	b _0808B734
-_0808B732:
-	movs r0, #0
-_0808B734:
-	pop {r1}
-	bx r1
-	thumb_func_end unref_GetRivalAvatarGenderByGraphicsId
+	.section .text.b6195_native_after_unrefgetrivalavatargenderbygraphicsid, "ax", %progbits
 
-	thumb_func_start GetPlayerAvatarGenderByGraphicsId
-GetPlayerAvatarGenderByGraphicsId:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	adds r1, r0, #0
-	cmp r0, #0x70
-	beq _0808B75A
-	cmp r0, #0x70
-	bgt _0808B752
-	cmp r0, #0x5d
-	bgt _0808B75E
-	cmp r0, #0x59
-	blt _0808B75E
-	b _0808B75A
-_0808B752:
-	cmp r1, #0x8a
-	beq _0808B75A
-	cmp r1, #0xc0
-	bne _0808B75E
-_0808B75A:
-	movs r0, #1
-	b _0808B760
-_0808B75E:
-	movs r0, #0
-_0808B760:
-	pop {r1}
-	bx r1
-	thumb_func_end GetPlayerAvatarGenderByGraphicsId
+	.section .text.b6195_native_after_getplayeravatargenderbygraphicsid, "ax", %progbits
 
 
 	.section .text.b6127_avatar_after_partyhasmonwithsurf, "ax", %progbits

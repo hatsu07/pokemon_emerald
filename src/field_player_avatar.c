@@ -959,3 +959,51 @@ return answer;
 }
 #endif
 #endif
+
+#if defined(B6195_AVATAR_UNREF_GETRIVALAVATARGENDERBYGRAPHICSID)
+/* JP graphics ID gender classifier; case values were verified
+ * against the original owner function and complete ROM.
+ */
+typedef unsigned char u8;
+u8 unref_GetRivalAvatarGenderByGraphicsId(u8 gfxId)
+{
+    switch (gfxId)
+    {
+    case 0x69:
+    case 0x6a:
+    case 0x6b:
+    case 0x6c:
+    case 0x6d:
+    case 0x70:
+    case 0x8a:
+    case 0xc0:
+        return 1;
+    default:
+        return 0;
+    }
+}
+#endif /* B6195_AVATAR_UNREF_GETRIVALAVATARGENDERBYGRAPHICSID */
+
+#if defined(B6195_AVATAR_GETPLAYERAVATARGENDERBYGRAPHICSID)
+/* JP graphics ID gender classifier; case values were verified
+ * against the original owner function and complete ROM.
+ */
+typedef unsigned char u8;
+u8 GetPlayerAvatarGenderByGraphicsId(u8 gfxId)
+{
+    switch (gfxId)
+    {
+    case 0x59:
+    case 0x5a:
+    case 0x5b:
+    case 0x5c:
+    case 0x5d:
+    case 0x70:
+    case 0x8a:
+    case 0xc0:
+        return 1;
+    default:
+        return 0;
+    }
+}
+#endif /* B6195_AVATAR_GETPLAYERAVATARGENDERBYGRAPHICSID */
