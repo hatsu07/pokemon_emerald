@@ -1,3 +1,8 @@
+add_agbcc_module(B6201_AVATAR_FISHING11 field_player_avatar_b6201_fishing11 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6201_AVATAR_FISHING11
+    SYMBOL_SIZES
+        "Fishing11=236"
+)
 add_agbcc_module(B6197_AVATAR_FISHING15 field_player_avatar_b6197_fishing15 NO_APPEND
     SOURCE field_player_avatar DEFINES B6197_AVATAR_FISHING15
     SYMBOL_SIZES
@@ -925,6 +930,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6168_avatar_after_fishing9)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing10_b6131.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6131_avatar_after_fishing10)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6201_fishing11.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6201_native_after_fishing11)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing12_b6135.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6135_avatar_after_fishing12)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing13_b6135.o\"(.text)\n"
@@ -1096,6 +1103,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6195_unrefgetrivalavatargenderbygraphicsid.o"
         "${C_BUILD_DIR}/field_player_avatar_b6195_getplayeravatargenderbygraphicsid.o"
         "${C_BUILD_DIR}/field_player_avatar_b6197_fishing15.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6201_fishing11.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1237,5 +1245,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6195_unrefgetrivalavatargenderbygraphicsid.o"
         "${C_BUILD_DIR}/field_player_avatar_b6195_getplayeravatargenderbygraphicsid.o"
         "${C_BUILD_DIR}/field_player_avatar_b6197_fishing15.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6201_fishing11.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

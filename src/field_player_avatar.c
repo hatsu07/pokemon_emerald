@@ -1073,3 +1073,82 @@ u8 Fishing15(struct B6197_Task *task)
     return 0;
 }
 #endif /* B6197_AVATAR_FISHING15 */
+
+#if defined(B6201_AVATAR_FISHING11)
+/* Fishing11 / Fishing_StartEncounter, pure C. Layout-accurate
+ * typed views for the original 0x24-byte ObjectEvent, 0x44-byte Sprite,
+ * 0x28-byte Task and player-avatar fields. No inline assembly.
+ */
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef unsigned int u32;
+struct B6201_Task {u8 reserved00[8]; s16 data[16];};
+struct B6201_TaskUnsigned {u8 reserved00[8]; u16 data[16];};
+struct B6201_PlayerAvatar {
+    u8 flags, transitionFlags, runningState, tileTransitionState;
+    u8 spriteId, objectEventId, preventStep, gender;
+};
+struct B6201_ObjectEvent {
+    u8 reserved00[0x18];
+    u8 facingDirection:4;
+    u8 movementDirection:4;
+    u8 reserved19;
+    u8 fieldEffectSpriteId;
+    u8 reserved1B[9];
+};
+struct B6201_Sprite {
+    u8 reserved00[0x24];
+    s16 x2, y2;
+    u8 reserved28[0x1c];
+};
+extern struct B6201_PlayerAvatar gPlayerAvatar;
+extern struct B6201_ObjectEvent gObjectEvents[];
+extern struct B6201_Sprite gSprites[];
+extern void AlignFishingAnimationFrames(void);
+extern void RunTextPrinters(void);
+extern u16 IsTextPrinterActive(u8);
+extern void EventObjectSetGraphicsId(struct B6201_ObjectEvent *,u8);
+extern void EventObjectTurn(struct B6201_ObjectEvent *,u8);
+extern void SetSurfBlob_PlayerOffset(u8,u8,u8);
+extern void DrawDialogueFrame(u8,u8);
+extern void ScriptContext2_Disable(void);
+extern void FishingWildEncounter(u8);
+extern void RecordFishingAttemptForTV(u8);
+extern void Task_Fishing(u8);
+extern u8 FindTaskIdByFunc(void (*)(u8));
+extern void DestroyTask(u8);
+u8 Fishing11(struct B6201_Task *task)
+{
+    u16 textPrinterActive;
+    if (task->data[1] == 0)
+        AlignFishingAnimationFrames();
+    RunTextPrinters();
+    if (task->data[1] == 0)
+    {
+        textPrinterActive = IsTextPrinterActive(0);
+        if (!textPrinterActive)
+        {
+            struct B6201_ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+            EventObjectSetGraphicsId(playerObjEvent, (u8)task->data[14]);
+            EventObjectTurn(playerObjEvent, playerObjEvent->movementDirection);
+            if (gPlayerAvatar.flags & 8)
+                SetSurfBlob_PlayerOffset(gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId, 0, 0);
+            gSprites[gPlayerAvatar.spriteId].x2 = textPrinterActive;
+            gSprites[gPlayerAvatar.spriteId].y2 = textPrinterActive;
+            DrawDialogueFrame(0, 1);
+            task->data[1]++;
+            return 0;
+        }
+    }
+    if (task->data[1] != 0)
+    {
+        gPlayerAvatar.preventStep = 0;
+        ScriptContext2_Disable();
+        FishingWildEncounter((u8)task->data[15]);
+        RecordFishingAttemptForTV(1);
+        DestroyTask(FindTaskIdByFunc(Task_Fishing));
+    }
+    return 0;
+}
+#endif /* B6201_AVATAR_FISHING11 */
