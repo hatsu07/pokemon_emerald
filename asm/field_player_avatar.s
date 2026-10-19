@@ -1995,59 +1995,8 @@ _0808C310: .4byte gPlayerAvatar
 
 	.section .text.b6162_avatar_after_fishing8, "ax", %progbits
 
-	thumb_func_start Fishing9
-Fishing9:
-	push {r4, lr}
-	sub sp, #0xc
-	adds r4, r0, #0
-	ldr r1, _0808C5D0
-	mov r0, sp
-	movs r2, #0xc
-	bl memcpy
-	bl AlignFishingAnimationFrames
-	ldrh r0, [r4, #8]
-	adds r0, #1
-	strh r0, [r4, #8]
-	movs r0, #0x20
-	ldrsh r1, [r4, r0]
-	movs r2, #0x22
-	ldrsh r0, [r4, r2]
-	cmp r1, r0
-	blt _0808C5C2
-	cmp r1, #1
-	bgt _0808C5C6
-	bl Random
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	movs r1, #0x64
-	bl __umodsi3
-	movs r3, #0x20
-	ldrsh r2, [r4, r3]
-	lsls r2, r2, #1
-	movs r3, #0x26
-	ldrsh r1, [r4, r3]
-	lsls r1, r1, #2
-	adds r2, r2, r1
-	mov r3, sp
-	adds r1, r3, r2
-	movs r2, #0
-	ldrsh r1, [r1, r2]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r1, r0
-	ble _0808C5C6
-_0808C5C2:
-	movs r0, #3
-	strh r0, [r4, #8]
-_0808C5C6:
-	movs r0, #0
-	add sp, #0xc
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808C5D0: .4byte gFishingBiteChanceByRodAndAttempt
-	thumb_func_end Fishing9
+
+	.section .text.b6168_avatar_after_fishing9, "ax", %progbits
 
 
 	.section .text.b6131_avatar_after_fishing10, "ax", %progbits
