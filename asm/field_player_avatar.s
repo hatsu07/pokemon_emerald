@@ -2157,53 +2157,8 @@ _0808C4D0: .4byte gSprites
 
 	.section .text.b6131_avatar_after_fishing7, "ax", %progbits
 
-	thumb_func_start Fishing8
-Fishing8:
-	push {r4, lr}
-	sub sp, #8
-	adds r4, r0, #0
-	ldr r1, _0808C548
-	mov r0, sp
-	movs r2, #6
-	bl memcpy
-	bl AlignFishingAnimationFrames
-	ldrh r1, [r4, #0xa]
-	adds r1, #1
-	strh r1, [r4, #0xa]
-	movs r2, #0x26
-	ldrsh r0, [r4, r2]
-	lsls r0, r0, #1
-	add r0, sp
-	lsls r1, r1, #0x10
-	asrs r1, r1, #0x10
-	movs r2, #0
-	ldrsh r0, [r0, r2]
-	cmp r1, r0
-	blt _0808C54C
-	movs r0, #0xc
-	b _0808C55C
-	.align 2, 0
-_0808C548: .4byte gFishingButtonPressTimeoutByRod
-_0808C54C:
-	ldr r0, _0808C568
-	ldrh r1, [r0, #0x2e]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _0808C55E
-	ldrh r0, [r4, #8]
-	adds r0, #1
-_0808C55C:
-	strh r0, [r4, #8]
-_0808C55E:
-	movs r0, #0
-	add sp, #8
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808C568: .4byte gMain
-	thumb_func_end Fishing8
+
+	.section .text.b6162_avatar_after_fishing8, "ax", %progbits
 
 	thumb_func_start Fishing9
 Fishing9:

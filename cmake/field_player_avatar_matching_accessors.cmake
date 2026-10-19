@@ -1,3 +1,8 @@
+add_agbcc_module(B6162_AVATAR_FISHING8 field_player_avatar_fishing8_b6162 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6162_AVATAR_FISHING8
+    SYMBOL_SIZES
+        "Fishing8=88"
+)
 add_agbcc_module(B6161_AVATAR_FISHING4 field_player_avatar_fishing4_b6161 NO_APPEND
     SOURCE field_player_avatar DEFINES B6161_AVATAR_FISHING4
     SYMBOL_SIZES
@@ -855,6 +860,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6161_avatar_after_fishing4)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing7_b6131.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6131_avatar_after_fishing7)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_fishing8_b6162.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6162_avatar_after_fishing8)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing10_b6131.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6131_avatar_after_fishing10)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing12_b6135.o\"(.text)\n"
@@ -1016,6 +1023,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playeravatardosecretbasematjump_b6156.o"
         "${C_BUILD_DIR}/field_player_avatar_canstopsurfing_b6161.o"
         "${C_BUILD_DIR}/field_player_avatar_fishing4_b6161.o"
+        "${C_BUILD_DIR}/field_player_avatar_fishing8_b6162.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1147,5 +1155,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_playeravatardosecretbasematjump_b6156.o"
         "${C_BUILD_DIR}/field_player_avatar_canstopsurfing_b6161.o"
         "${C_BUILD_DIR}/field_player_avatar_fishing4_b6161.o"
+        "${C_BUILD_DIR}/field_player_avatar_fishing8_b6162.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
