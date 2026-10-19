@@ -941,7 +941,37 @@ extern u16 Random(void);
 extern u32 __umodsi3(u32,u32);
 extern const u8 gFishingBiteChanceByRodAndAttempt[];
 /* Signed rod/attempt fishing threshold with explicit u32 divide result. */
-u8 Fishing9(u8 *task){s16 chances[6];s16 attempts; s16 remaining; u32 value;register u8 *fixedTask __asm__("r4")=task;register s32 chance __asm__("r1");memcpy(chances,gFishingBiteChanceByRodAndAttempt,12);AlignFishingAnimationFrames();*(u16 *)(fixedTask+8)=*(u16 *)(fixedTask+8)+1;attempts=*(s16 *)(fixedTask+32);remaining=*(s16 *)(fixedTask+34);if(attempts<remaining){*(u16 *)(fixedTask+8)=3;}else if(attempts<=1){value=__umodsi3((u16)Random(),(u32)100);__asm__ volatile(".syntax unified\n\t""movs r3, #0x20\n\t""ldrsh r2, [r4, r3]\n\t""lsls r2, r2, #1\n\t""movs r3, #0x26\n\t""ldrsh r1, [r4, r3]\n\t""lsls r1, r1, #2\n\t""adds r2, r2, r1\n\t""mov r3, sp\n\t""adds r1, r3, r2\n\t""movs r2, #0\n\t""ldrsh r1, [r1, r2]\n\t"".syntax divided\n\t" : "=r"(chance) : "r"(fixedTask) : "r2","r3","memory");if((s32)chance>(s16)value)*(u16 *)(fixedTask+8)=3;}return 0;}
+
+/* Fishing9: decide whether the next round of fishing dots starts.
+ * This local 12-byte table is copied from the original ROM, as in the
+ * original function. No new .rodata or inline assembler is introduced.
+ */
+typedef unsigned char B6210_u8;
+typedef unsigned short B6210_u16;
+typedef signed short B6210_s16;
+typedef unsigned int B6210_u32;
+struct B6210_Task { B6210_u8 header[8]; B6210_s16 data[16]; };
+#define B6210_MORE_DOTS_ROM ((const B6210_s16 (*)[2])0x0846F9DC)
+/* agbcc-compatible memcpy declaration, verified in batch6209. */
+extern void *memcpy();
+extern void AlignFishingAnimationFrames(void);
+extern B6210_u16 Random(void);
+u8 Fishing9(u8 *task){
+    B6210_s16 moreDotsChance[3][2];
+    memcpy(moreDotsChance, B6210_MORE_DOTS_ROM, 12);
+    AlignFishingAnimationFrames();
+    ((struct B6210_Task *)task)->data[0]++;
+    if (((struct B6210_Task *)task)->data[12] < ((struct B6210_Task *)task)->data[13])
+        ((struct B6210_Task *)task)->data[0] = 3;
+    else if (((struct B6210_Task *)task)->data[12] < 2)
+    {
+        B6210_s16 probability = (B6210_u32)(B6210_u16)Random() % 100;
+        if (moreDotsChance[((struct B6210_Task *)task)->data[15]][((struct B6210_Task *)task)->data[12]] > probability)
+            ((struct B6210_Task *)task)->data[0] = 3;
+    }
+    return 0;
+}
+
 #elif defined(B6172_AVATAR_FISHING2)
 extern void *memcpy(void *,const void *,unsigned long);
 extern void EventObjectClearHeldMovementIfActive(u8 *);
