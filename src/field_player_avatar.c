@@ -1138,7 +1138,7 @@ return answer;
 /* Find graphics for the current avatar state in a five-entry row. */
 u32 GetPlayerAvatarGraphicsIdByCurrentState(void)
 {
-register const u8 *avatar __asm__("r0");
+register const u8 *avatar ;
 register u32 expected __asm__("r5");
 register u32 state __asm__("r1");
 register u32 answer __asm__("r0");
