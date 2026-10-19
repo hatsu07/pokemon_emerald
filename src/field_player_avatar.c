@@ -1118,7 +1118,7 @@ register const u8 *base __asm__("r3");
 register u32 rowOffset __asm__("r4");
 register const u8 *shifted __asm__("r6");
 register u32 offset __asm__("r1");
-register u32 element __asm__("r0");
+register u32 element ;
 extern const u8 gPlayerAvatarGraphicsIdToStateFlagTable[];
 __asm__ __volatile__(".syntax unified\n\tlsls r0, r0, #24\n\tlsrs r5, r0, #24\n\tlsls r1, r1, #24\n\tlsrs r1, r1, #24\n\t.syntax divided" : "=r"(expected),"=r"(state) : : "r0","cc");
 i = 0;
