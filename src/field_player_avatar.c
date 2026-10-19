@@ -766,7 +766,7 @@ extern void Overworld_ChangeMusicToDefault(void);
 extern u8 CreateTask(void (*)(u8),u8);
 extern void Task_StopSurfingInit(u8);
 struct B6143_Task { u8 before[8]; u16 data8; u8 rest[30]; };
-void CreateStopSurfingTask(u8 direction) { register void (*fn)(u8) __asm__("r5");u8 id;u8 *tasks;ScriptContext2_Enable();Overworld_ClearSavedMusic();Overworld_ChangeMusicToDefault();gPlayerAvatar[0]=(gPlayerAvatar[0]&0xf7)|1;gPlayerAvatar[6]=1;__asm__ __volatile__("ldr %0, =Task_StopSurfingInit" : "=r"(fn));id=CreateTask(fn,0xff);__asm__ __volatile__("ldr %0, =gTasks" : "=r"(tasks));((struct B6143_Task *)tasks)[id].data8=direction;fn(id); }
+void CreateStopSurfingTask(u8 direction) { extern void Task_StopSurfingInit(u8);register void (*fn)(u8) __asm__("r5");u8 id;u8 *tasks;ScriptContext2_Enable();Overworld_ClearSavedMusic();Overworld_ChangeMusicToDefault();gPlayerAvatar[0]=(gPlayerAvatar[0]&0xf7)|1;gPlayerAvatar[6]=1;fn=Task_StopSurfingInit;id=CreateTask(fn,0xff);__asm__ __volatile__("ldr %0, =gTasks" : "=r"(tasks));((struct B6143_Task *)tasks)[id].data8=direction;fn(id); }
 #elif defined(B6145_AVATAR_PLAYER_IS_ANIM_IN_CERTAIN_RANGES)
 /* Player animation IDs recognized by the original range checks. */
 extern u8 gPlayerAvatar[];
