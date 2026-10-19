@@ -771,7 +771,7 @@ void CreateStopSurfingTask(u8 direction) { register void (*fn)(u8) __asm__("r5")
 /* Player animation IDs recognized by the original range checks. */
 extern u8 gPlayerAvatar[];
 extern u8 gObjectEvents[];
-u8 player_is_anim_in_certain_ranges(void) {register u8 *base =gObjectEvents;u8 anim;__asm__ __volatile__("" : "+r"(base));anim=base[(u32)gPlayerAvatar[5]*36+0x1c];if(anim<=3)goto yes;if((u8)(anim-0x10)<=4)goto yes;if((u8)(anim-0x19)<=0xf)goto yes;if((u8)(anim-0x64)<=0xb)goto yes;if((u8)(anim-0x7c)>3)goto no;yes:return 1;no:return 0;}
+u8 player_is_anim_in_certain_ranges(void) {register u8 *base =gObjectEvents;u8 anim;anim=base[(u32)gPlayerAvatar[5]*36+0x1c];if(anim<=3)goto yes;if((u8)(anim-0x10)<=4)goto yes;if((u8)(anim-0x19)<=0xf)goto yes;if((u8)(anim-0x64)<=0xb)goto yes;if((u8)(anim-0x7c)>3)goto no;yes:return 1;no:return 0;}
 #elif defined(B6146_AVATAR_CHECKMOVEMENTINPUTNOTONBIKE)
 /* Track non-bike directional input and repeated movement. */
 extern u8 gPlayerAvatar[];
