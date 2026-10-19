@@ -835,7 +835,7 @@ extern void DoPlayerAvatarSecretBaseMatJump(u8);
 extern u8 FindTaskIdByFunc(void (*)(u8));
 extern void DestroyTask(u8);
 /* Advance the secret-base jump while preserving the four-bit direction shift. */
-u8 PlayerAvatar_DoSecretBaseMatJump(u8 *task,u8 *obj){u8 *avatar=gPlayerAvatar;u16 *step=(u16 *)(task+10);avatar[6]=1;if(ObjectEventClearHeldMovementIfFinished(obj)){PlaySE(10);{u32 direction=((u32)obj[24])<<28;__asm__ __volatile__("" : "+r"(direction));direction >>=28;EventObjectSetHeldMovement(obj,GetJumpInPlaceMovementAction((u8)direction));}++*step;if((s16)*step>1){avatar[6]=0;avatar[1]|=0x20;DestroyTask(FindTaskIdByFunc(DoPlayerAvatarSecretBaseMatJump));}}return 0;}
+u8 PlayerAvatar_DoSecretBaseMatJump(u8 *task,u8 *obj){u8 *avatar=gPlayerAvatar;u16 *step=(u16 *)(task+10);avatar[6]=1;if(ObjectEventClearHeldMovementIfFinished(obj)){PlaySE(10);{u32 direction=((u32)obj[24])<<28;direction >>=28;EventObjectSetHeldMovement(obj,GetJumpInPlaceMovementAction((u8)direction));}++*step;if((s16)*step>1){avatar[6]=0;avatar[1]|=0x20;DestroyTask(FindTaskIdByFunc(DoPlayerAvatarSecretBaseMatJump));}}return 0;}
 #elif defined(B6161_AVATAR_CANSTOPSURFING)
 extern u8 gPlayerAvatar[];
 extern u8 MapGridGetZCoordAt(s16,s16);
