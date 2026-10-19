@@ -780,7 +780,7 @@ u8 CheckMovementInputNotOnBike(u8 direction) {if(direction==0){gPlayerAvatar[2]=
 #elif defined(B6147_AVATAR_NPC_CLEAR_STRANGE_BITS)
 /* Clear the event bits and the player avatar flag. */
 extern u8 gPlayerAvatar[];
-void npc_clear_strange_bits(u8 *event) {register u32 flags __asm__("r2")=event[1];register s32 mask __asm__("r1")=17;__asm__ volatile("" : "+r"(flags));__asm__ volatile("" : "+r"(mask));mask=-mask;__asm__ volatile("" : "+r"(mask));mask &= flags;__asm__ volatile("" : "+r"(mask));flags=5;__asm__ volatile("" : "+r"(flags));flags=(u32)(-(s32)flags);__asm__ volatile("" : "+r"(flags));mask &= flags;__asm__ volatile("" : "+r"(mask));flags+=2;__asm__ volatile("" : "+r"(flags));mask &= flags;event[1]=(u8)mask;gPlayerAvatar[0]&=127;}
+void npc_clear_strange_bits(u8 *event) {register u32 flags __asm__("r2")=event[1];register s32 mask =17;__asm__ volatile("" : "+r"(flags));__asm__ volatile("" : "+r"(mask));mask=-mask;__asm__ volatile("" : "+r"(mask));mask &= flags;__asm__ volatile("" : "+r"(mask));flags=5;__asm__ volatile("" : "+r"(flags));flags=(u32)(-(s32)flags);__asm__ volatile("" : "+r"(flags));mask &= flags;__asm__ volatile("" : "+r"(mask));flags+=2;__asm__ volatile("" : "+r"(flags));mask &= flags;event[1]=(u8)mask;gPlayerAvatar[0]&=127;}
 #elif defined(B6148_AVATAR_DOPLAYERAVATARTRANSITION)
 /* Apply pending player avatar transition functions in bit order. */
 typedef void (*B6148_Transition)(u8 *);
