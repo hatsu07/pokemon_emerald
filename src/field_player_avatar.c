@@ -879,7 +879,39 @@ extern void AlignFishingAnimationFrames(void);
 extern const u16 gFishingButtonPressTimeoutByRod[];
 extern u8 gMain[];
 /* Preserve gMain base and the original halfword button offset. */
-u8 Fishing8(u8 *task){u16 timing[3];u32 elapsed;u8 *mainBase;memcpy(timing,gFishingButtonPressTimeoutByRod,6);AlignFishingAnimationFrames();elapsed=*(u16 *)(task+10)+1;*(u16 *)(task+10)=elapsed;if((s16)elapsed >= (s16)timing[*(s16 *)(task+38)])*(u16 *)(task+8)=12;else {mainBase=gMain;__asm__ volatile("" : "+r"(mainBase));if((*(u16 *)(mainBase+46)&1))*(u16 *)(task+8)=*(u16 *)(task+8)+1;}return 0;}
+
+/* Fishing8: wait for the fishing-rod-specific timeout or A button.
+ * Copy the ROM-verified six-byte table into a local stack array.
+ * No new .rodata section or externally unresolved label is introduced.
+ */
+typedef unsigned char B6209_u8;
+typedef unsigned short B6209_u16;
+typedef signed short B6209_s16;
+struct B6209_Task { B6209_u8 header[8]; B6209_s16 data[16]; };
+struct B6209_MainKeysView { B6209_u8 reserved[0x2E]; B6209_u16 newKeys; };
+/* The existing ASM's gFieldPlayerAvatarData_0846F9D6 points to these
+ * three signed timeout values (36, 33, 30).  Its name is absent from
+ * the global ELF symbol table, so an extern could remain unresolved.
+ * Use the independently ROM-proven address, not a new .rodata object.
+ */
+#define B6209_REEL_TIMEOUTS_ROM ((const B6209_s16 *)0x0846F9D6)
+/* The memcpy ABI is probed against the actual legacy agbcc build.
+ * GCC 2.95-based agbcc warns on mismatching built-in prototypes; avoid
+ * assuming the host compiler's size_t C type matches the target compiler.
+ */
+extern void *memcpy();
+u8 Fishing8(u8 *task){
+    B6209_s16 reelTimeouts[3];
+    memcpy(reelTimeouts, B6209_REEL_TIMEOUTS_ROM, 6);
+    AlignFishingAnimationFrames();
+    ((struct B6209_Task *)task)->data[1]++;
+    if (((struct B6209_Task *)task)->data[1] >= reelTimeouts[((struct B6209_Task *)task)->data[15]])
+        ((struct B6209_Task *)task)->data[0] = 12;
+    else if (((struct B6209_MainKeysView *)&gMain)->newKeys & 1)
+        ((struct B6209_Task *)task)->data[0]++;
+    return 0;
+}
+
 #elif defined(B6163_AVATAR_FISHING5)
 extern void *memcpy(void *,const void *,unsigned long);
 extern void AlignFishingAnimationFrames(void);
