@@ -808,7 +808,7 @@ extern u8 gPlayerAvatar[];
 extern u8 gObjectEvents[];
 extern void SetEventObjectDirection(void *, u8);
 /* Clear forced-movement bit and restore object direction. */
-u8 ForcedMovement_None(void){if(gPlayerAvatar[0]&0x40){u8 *obj=gObjectEvents+(u32)gPlayerAvatar[5]*36;register u32 saved __asm__("r2")=obj[1];register s32 mask =3;mask=-mask;obj[1]=(mask&saved)|8;SetEventObjectDirection(obj,(u8)((u32)obj[24]<<28>>28));gPlayerAvatar[0]&=0xbf;}return 0;}
+u8 ForcedMovement_None(void){if(gPlayerAvatar[0]&0x40){u8 *obj=gObjectEvents+(u32)gPlayerAvatar[5]*36;register u32 saved =obj[1];register s32 mask =3;mask=-mask;mask &= saved;saved = 8;mask |= saved;obj[1]=(u8)mask;SetEventObjectDirection(obj,(u8)((u32)obj[24]<<28>>28));gPlayerAvatar[0]&=0xbf;}return 0;}
 #elif defined(B6154_AVATAR_CHECKFORPLAYERAVATARCOLLISION)
 extern u8 gPlayerAvatar[];
 extern u8 gObjectEvents[];
