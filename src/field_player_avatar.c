@@ -729,7 +729,7 @@ extern u8 gPlayerAvatar[];
 extern u8 gObjectEvents[];
 typedef u8 (*B6138_BoulderStep)(void *,void *,void *);
 extern B6138_BoulderStep const sPushBoulderFuncs[];
-void Task_BumpBoulder(u8 taskId) { B6138_BoulderStep const *steps=sPushBoulderFuncs;struct B6138_Task *tasks=gTasks;u8 *objects=gObjectEvents;struct B6138_Task *t;__asm__ volatile("" : : "r"(steps),"r"(tasks),"r"(objects));t=tasks+taskId;do{}while(steps[t->state](t,(void *)((unsigned long)((u32)gPlayerAvatar[5]*36)+(unsigned long)objects),(void *)((unsigned long)((s32)t->objectId*36)+(unsigned long)objects))); }
+void Task_BumpBoulder(u8 taskId) { B6138_BoulderStep const *steps=sPushBoulderFuncs;struct B6138_Task *tasks=gTasks;u8 *objects=gObjectEvents;struct B6138_Task *t;t=tasks+taskId;do{}while(steps[t->state](t,(void *)((unsigned long)((u32)gPlayerAvatar[5]*36)+(unsigned long)objects),(void *)((unsigned long)((s32)t->objectId*36)+(unsigned long)objects))); }
 #elif defined(B6139_AVATAR_PUSHBOULDER_END)
 /* Finish the strength animation once both held movements have completed. */
 extern u8 gPlayerAvatar[];
