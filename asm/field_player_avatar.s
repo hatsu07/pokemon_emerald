@@ -1907,75 +1907,8 @@ _0808C1EC: .4byte gSprites
 
 	.section .text.b6105_avatar_after_fishing1, "ax", %progbits
 
-	thumb_func_start Fishing2
-Fishing2:
-	push {r4, r5, r6, lr}
-	sub sp, #0x10
-	adds r5, r0, #0
-	ldr r1, _0808C304
-	mov r0, sp
-	movs r2, #6
-	bl memcpy
-	add r4, sp, #8
-	ldr r1, _0808C308
-	adds r0, r4, #0
-	movs r2, #6
-	bl memcpy
-	movs r0, #0
-	strh r0, [r5, #0x20]
-	bl Random
-	movs r2, #0x26
-	ldrsh r1, [r5, r2]
-	lsls r1, r1, #1
-	mov r2, sp
-	adds r6, r2, r1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	adds r4, r4, r1
-	movs r2, #0
-	ldrsh r1, [r4, r2]
-	bl __modsi3
-	ldrh r1, [r6]
-	adds r1, r1, r0
-	strh r1, [r5, #0x22]
-	ldr r3, _0808C30C
-	ldr r2, _0808C310
-	ldrb r1, [r2, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r3
-	ldrb r0, [r0, #5]
-	strh r0, [r5, #0x24]
-	ldrb r0, [r2, #5]
-	lsls r4, r0, #3
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	adds r4, r4, r3
-	adds r0, r4, #0
-	bl EventObjectClearHeldMovementIfActive
-	ldrb r0, [r4, #1]
-	movs r1, #8
-	orrs r0, r1
-	strb r0, [r4, #1]
-	ldrb r0, [r4, #0x18]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-	bl SetPlayerAvatarFishing
-	ldrh r0, [r5, #8]
-	adds r0, #1
-	strh r0, [r5, #8]
-	movs r0, #0
-	add sp, #0x10
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808C304: .4byte gFishingWaitStartByRod
-_0808C308: .4byte gFishingWaitRangeByRod
-_0808C30C: .4byte gObjectEvents
-_0808C310: .4byte gPlayerAvatar
-	thumb_func_end Fishing2
+
+	.section .text.b6172_avatar_after_fishing2, "ax", %progbits
 
 
 	.section .text.b6105_avatar_after_fishing3, "ax", %progbits
