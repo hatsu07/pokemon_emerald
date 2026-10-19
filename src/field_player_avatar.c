@@ -1112,7 +1112,7 @@ u32 GetPlayerAvatarStateTransitionByGraphicsId(u8 graphicsId,u8 avatarState)
 {
 register u32 expected ;
 register u32 state __asm__("r1");
-register u32 answer __asm__("r0");
+register u32 answer ;
 register u32 i __asm__("r2");
 register const u8 *base __asm__("r3");
 register u32 rowOffset __asm__("r4");
