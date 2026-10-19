@@ -1,3 +1,13 @@
+add_agbcc_module(B6189_AVATAR_GETPLAYERAVATARGRAPHICSIDBYCURRENTSTATE field_player_avatar_getplayeravatargraphicsidbycurrentstate_b6189 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6189_AVATAR_GETPLAYERAVATARGRAPHICSIDBYCURRENTSTATE
+    SYMBOL_SIZES
+        "GetPlayerAvatarGraphicsIdByCurrentState=68"
+)
+add_agbcc_module(B6189_AVATAR_GETPLAYERAVATARSTATETRANSITIONBYGRAPHICSID field_player_avatar_getplayeravatarstatetransitionbygraphicsid_b6189 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6189_AVATAR_GETPLAYERAVATARSTATETRANSITIONBYGRAPHICSID
+    SYMBOL_SIZES
+        "GetPlayerAvatarStateTransitionByGraphicsId=64"
+)
 add_agbcc_module(B6172_AVATAR_FISHING2 field_player_avatar_fishing2_b6172 NO_APPEND
     SOURCE field_player_avatar DEFINES B6172_AVATAR_FISHING2
     SYMBOL_SIZES
@@ -834,6 +844,10 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6103_avatar_after_clearplayeravatarinfo)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarstatemask.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_setplayeravatarstatemask)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_getplayeravatarstatetransitionbygraphicsid_b6189.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6189_avatar_after_getplayeravatarstatetransitionbygraphicsid)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbycurrentstate_b6189.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6189_avatar_after_getplayeravatargraphicsidbycurrentstate)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarextrastatetransition_b6116.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6116_avatar_after_setplayeravatarextrastatetransition)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarfieldmove_b6128.o\"(.text)\n"
@@ -1056,6 +1070,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_fishing6_b6165.o"
         "${C_BUILD_DIR}/field_player_avatar_fishing9_b6168.o"
         "${C_BUILD_DIR}/field_player_avatar_fishing2_b6172.o"
+        "${C_BUILD_DIR}/field_player_avatar_getplayeravatarstatetransitionbygraphicsid_b6189.o"
+        "${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbycurrentstate_b6189.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1192,5 +1208,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_fishing6_b6165.o"
         "${C_BUILD_DIR}/field_player_avatar_fishing9_b6168.o"
         "${C_BUILD_DIR}/field_player_avatar_fishing2_b6172.o"
+        "${C_BUILD_DIR}/field_player_avatar_getplayeravatarstatetransitionbygraphicsid_b6189.o"
+        "${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbycurrentstate_b6189.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

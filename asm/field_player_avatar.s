@@ -1262,84 +1262,11 @@ _0808B85A:
 
 	.section .text.field_player_avatar_after_setplayeravatarstatemask, "ax", %progbits
 
-	thumb_func_start GetPlayerAvatarStateTransitionByGraphicsId
-GetPlayerAvatarStateTransitionByGraphicsId:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r2, #0
-	ldr r3, _0808B8B8
-	lsls r0, r1, #2
-	adds r0, r0, r1
-	lsls r4, r0, #1
-	adds r6, r3, #1
-_0808B8A6:
-	lsls r0, r2, #1
-	adds r1, r0, r4
-	adds r0, r1, r3
-	ldrb r0, [r0]
-	cmp r0, r5
-	bne _0808B8BC
-	adds r0, r1, r6
-	ldrb r0, [r0]
-	b _0808B8C8
-	.align 2, 0
-_0808B8B8: .4byte gPlayerAvatarGraphicsIdToStateFlagTable
-_0808B8BC:
-	adds r0, r2, #1
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	cmp r2, #4
-	bls _0808B8A6
-	movs r0, #1
-_0808B8C8:
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetPlayerAvatarStateTransitionByGraphicsId
 
-	thumb_func_start GetPlayerAvatarGraphicsIdByCurrentState
-GetPlayerAvatarGraphicsIdByCurrentState:
-	push {r4, r5, r6, lr}
-	ldr r0, _0808B8F8
-	ldrb r5, [r0]
-	movs r2, #0
-	ldr r3, _0808B8FC
-	ldrb r1, [r0, #7]
-	lsls r0, r1, #2
-	adds r0, r0, r1
-	lsls r4, r0, #1
-	adds r6, r3, #1
-_0808B8E4:
-	lsls r0, r2, #1
-	adds r1, r0, r4
-	adds r0, r1, r6
-	ldrb r0, [r0]
-	ands r0, r5
-	cmp r0, #0
-	beq _0808B900
-	adds r0, r1, r3
-	ldrb r0, [r0]
-	b _0808B90C
-	.align 2, 0
-_0808B8F8: .4byte gPlayerAvatar
-_0808B8FC: .4byte gPlayerAvatarGraphicsIdToStateFlagTable
-_0808B900:
-	adds r0, r2, #1
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	cmp r2, #4
-	bls _0808B8E4
-	movs r0, #0
-_0808B90C:
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetPlayerAvatarGraphicsIdByCurrentState
+	.section .text.b6189_avatar_after_getplayeravatarstatetransitionbygraphicsid, "ax", %progbits
+
+
+	.section .text.b6189_avatar_after_getplayeravatargraphicsidbycurrentstate, "ax", %progbits
 
 
 	.section .text.b6116_avatar_after_setplayeravatarextrastatetransition, "ax", %progbits
