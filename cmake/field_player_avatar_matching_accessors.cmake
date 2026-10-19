@@ -1,3 +1,8 @@
+add_agbcc_module(B6197_AVATAR_FISHING15 field_player_avatar_b6197_fishing15 NO_APPEND
+    SOURCE field_player_avatar DEFINES B6197_AVATAR_FISHING15
+    SYMBOL_SIZES
+        "Fishing15=160"
+)
 add_agbcc_module(B6195_AVATAR_GETPLAYERAVATARGENDERBYGRAPHICSID field_player_avatar_b6195_getplayeravatargenderbygraphicsid NO_APPEND
     SOURCE field_player_avatar DEFINES B6195_AVATAR_GETPLAYERAVATARGENDERBYGRAPHICSID
     SYMBOL_SIZES
@@ -926,6 +931,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6135_avatar_after_fishing13)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing14_b6104.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6104_avatar_after_fishing14)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6197_fishing15.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6197_native_after_fishing15)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing16_b6134.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6134_avatar_after_fishing16)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayerspinentrancefacingdirection.o\"(.text)\n"
@@ -1088,6 +1095,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbycurrentstate_b6189.o"
         "${C_BUILD_DIR}/field_player_avatar_b6195_unrefgetrivalavatargenderbygraphicsid.o"
         "${C_BUILD_DIR}/field_player_avatar_b6195_getplayeravatargenderbygraphicsid.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6197_fishing15.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1228,5 +1236,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatargraphicsidbycurrentstate_b6189.o"
         "${C_BUILD_DIR}/field_player_avatar_b6195_unrefgetrivalavatargenderbygraphicsid.o"
         "${C_BUILD_DIR}/field_player_avatar_b6195_getplayeravatargenderbygraphicsid.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6197_fishing15.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

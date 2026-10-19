@@ -1007,3 +1007,69 @@ u8 GetPlayerAvatarGenderByGraphicsId(u8 gfxId)
     }
 }
 #endif /* B6195_AVATAR_GETPLAYERAVATARGENDERBYGRAPHICSID */
+
+#if defined(B6197_AVATAR_FISHING15)
+/* Fishing15 / Fishing_PutRodAway: player animation cleanup.
+ * Local type views match the original Sprite/ObjectEvent/Task ABI.
+ * No inline assembly, fixed register constraints, or ROM embeds.
+ */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+#define B6197_SURFING_FLAG 8
+struct B6197_Sprite {
+    u8 reserved00[0x24];
+    s16 x2, y2;
+    u8 reserved28[0x16];
+    u16 inUse:1, coordOffsetEnabled:1, invisible:1, flag3:1;
+    u16 flag4:1, flag5:1, flag6:1, flag7:1;
+    u16 hFlip:1, vFlip:1, animBeginning:1, affineAnimBeginning:1;
+    u16 animEnded:1, affineAnimEnded:1, usingSheet:1, anchored:1;
+    u8 reserved40[4];
+};
+struct B6197_ObjectEvent {
+    u8 reserved00[0x18];
+    u8 facingDirection:4;
+    u8 movementDirection:4;
+    u8 reserved19;
+    u8 fieldEffectSpriteId;
+    u8 reserved1B[9];
+};
+struct B6197_PlayerAvatar {
+    u8 flags;
+    u8 reserved01[3];
+    u8 spriteId;
+    u8 objectEventId;
+};
+struct B6197_Task {
+    u8 reserved00[8];
+    u16 data[16];
+};
+extern struct B6197_Sprite gSprites[];
+extern struct B6197_ObjectEvent gObjectEvents[];
+extern struct B6197_PlayerAvatar gPlayerAvatar;
+extern void AlignFishingAnimationFrames(void);
+extern void EventObjectSetGraphicsId(struct B6197_ObjectEvent *, u8);
+extern void EventObjectTurn(struct B6197_ObjectEvent *, u8);
+extern void SetSurfBlob_PlayerOffset(u8, u8, u8);
+
+u8 Fishing15(struct B6197_Task *task)
+{
+    AlignFishingAnimationFrames();
+    if (gSprites[gPlayerAvatar.spriteId].animEnded)
+    {
+        struct B6197_ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+        EventObjectSetGraphicsId(playerObjEvent, (u8)task->data[14]);
+        EventObjectTurn(playerObjEvent, playerObjEvent->movementDirection);
+        if (gPlayerAvatar.flags & B6197_SURFING_FLAG)
+            SetSurfBlob_PlayerOffset(gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId, 0, 0);
+        gSprites[gPlayerAvatar.spriteId].x2 = 0;
+        gSprites[gPlayerAvatar.spriteId].y2 = 0;
+        task->data[0]++;
+    }
+    return 0;
+}
+#endif /* B6197_AVATAR_FISHING15 */
