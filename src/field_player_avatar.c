@@ -1041,7 +1041,71 @@ extern u8 gPlayerAvatar[];
 extern u32 RandomWord(void) __asm__("Random");
 extern s32 __modsi3(s32,s32);
 /* Fishing wait timing; reproduce Thumb register staging. */
-u8 Fishing2(u8 *task){s16 starts[3];s16 ranges[3];u8 *obj;u8 *events;u8 *avatar;register u8 *fixedTask __asm__("r5")=task;register s16 *fixedRanges __asm__("r4");memcpy(starts,gFishingWaitStartByRod,6);__asm__ volatile(".syntax unified\n\tadd r4, sp, #8\n\t.syntax divided" : "=r"(fixedRanges) : : "cc");memcpy(fixedRanges,gFishingWaitRangeByRod,6);*(u16 *)(fixedTask+32)=0;__asm__ volatile(".syntax unified\n\t""bl Random\n\t""movs r2, #0x26\n\t""ldrsh r1, [r5, r2]\n\t""lsls r1, r1, #1\n\t""mov r2, sp\n\t""adds r6, r2, r1\n\t""lsls r0, r0, #0x10\n\t""lsrs r0, r0, #0x10\n\t""adds r4, r4, r1\n\t""movs r2, #0\n\t""ldrsh r1, [r4, r2]\n\t""bl __modsi3\n\t""ldrh r1, [r6]\n\t""adds r1, r1, r0\n\t""strh r1, [r5, #0x22]\n\t"".syntax divided\n\t" : "+r"(fixedRanges) : "r"(fixedTask) : "r0","r1","r2","r3","r6","lr","memory","cc");events=gObjectEvents;avatar=gPlayerAvatar;*(u16 *)(fixedTask+36)=events[(u32)avatar[5]*36+5];obj=events+(u32)avatar[5]*36;EventObjectClearHeldMovementIfActive(obj);obj[1]|=8;SetPlayerAvatarFishing((u8)(((u32)obj[24]<<28)>>28));*(u16 *)(fixedTask+8)=*(u16 *)(fixedTask+8)+1;return 0;}
+
+/* Matching Fishing2: retain ROM-resident tables, copy them onto stack.
+ * gObjectEvents and gPlayerAvatar indices are represented with verified
+ * addresses and layouts for this isolated ABI-matching candidate.
+ */
+typedef unsigned char B6215_F2_u8;
+typedef unsigned short B6215_F2_u16;
+typedef signed short B6215_F2_s16;
+typedef unsigned int B6215_F2_u32;
+struct B6215_F2_Task { B6215_F2_u8 header[8]; B6215_F2_s16 data[16]; };
+struct B6215_F2_PlayerAvatarHead {
+    B6215_F2_u8 unused[5];
+    B6215_F2_u8 objectEventId;
+};
+struct B6215_F2_ObjectEvent {
+    B6215_F2_u8 pad0;
+    B6215_F2_u8 animationFlags;
+    B6215_F2_u8 pad2[3];
+    B6215_F2_u8 graphicsId;
+    B6215_F2_u8 pad6[18];
+    unsigned int facingDirection:4;
+    unsigned int remainingDirection:4;
+    B6215_F2_u8 pad28[8];
+};
+/* Mirrored flags view: movementActive is bit 3 of byte offset +1. */
+struct B6215_F2_ObjectEventBit {
+    B6215_F2_u8 pad0;
+    unsigned int reservedBeforeMovement:3;
+    unsigned int movementActive:1;
+    unsigned int reservedAfterMovement:4;
+    B6215_F2_u8 pad2[3];
+    B6215_F2_u8 graphicsId;
+    B6215_F2_u8 pad6[18];
+    unsigned int facingDirection:4;
+    unsigned int remainingDirection:4;
+    B6215_F2_u8 pad28[8];
+};
+#define B6215_F2_MIN_ROUNDS_ROM ((const B6215_F2_s16 *)0x0846F9BC)
+#define B6215_F2_EXTRA_ROUNDS_ROM ((const B6215_F2_s16 *)0x0846F9C2)
+#define B6215_F2_EVENTS ((struct B6215_F2_ObjectEvent *)0x02036FF0)
+#define B6215_F2_AVATAR ((struct B6215_F2_PlayerAvatarHead *)0x02037230)
+extern void *memcpy();
+extern B6215_F2_u16 Random(void);
+extern void SetPlayerAvatarFishing(B6215_F2_u8);
+u8 Fishing2(u8 *task){
+    B6215_F2_s16 minRounds1[3];
+    B6215_F2_s16 minRounds2[3];
+    struct B6215_F2_ObjectEvent *obj;
+    struct B6215_F2_ObjectEvent *allEvents;
+    struct B6215_F2_PlayerAvatarHead *avatar;
+    memcpy(minRounds1, B6215_F2_MIN_ROUNDS_ROM, 6);
+    memcpy(minRounds2, B6215_F2_EXTRA_ROUNDS_ROM, 6);
+    ((struct B6215_F2_Task *)task)->data[12] = 0;
+    ((struct B6215_F2_Task *)task)->data[13] = minRounds1[((struct B6215_F2_Task *)task)->data[15]] + ((B6215_F2_u16)Random() % minRounds2[((struct B6215_F2_Task *)task)->data[15]]);
+    allEvents = B6215_F2_EVENTS;
+    avatar = B6215_F2_AVATAR;
+    ((struct B6215_F2_Task *)task)->data[14] = allEvents[avatar->objectEventId].graphicsId;
+    obj = &allEvents[avatar->objectEventId];
+    EventObjectClearHeldMovementIfActive((void *)obj);
+    ((struct B6215_F2_ObjectEventBit *)obj)->movementActive = 1;
+    SetPlayerAvatarFishing(obj->facingDirection);
+    ((struct B6215_F2_Task *)task)->data[0]++;
+    return 0;
+}
+
 #elif defined(B6189_AVATAR_GETPLAYERAVATARSTATETRANSITIONBYGRAPHICSID)
 /* Resolve a player state flag from a graphics ID and a five-entry state row. */
 u32 GetPlayerAvatarStateTransitionByGraphicsId(u8 graphicsId,u8 avatarState)
