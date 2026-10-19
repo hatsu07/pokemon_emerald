@@ -1139,7 +1139,7 @@ return answer;
 u32 GetPlayerAvatarGraphicsIdByCurrentState(void)
 {
 register const u8 *avatar ;
-register u32 expected __asm__("r5");
+register u32 expected ;
 register u32 state __asm__("r1");
 register u32 answer __asm__("r0");
 register u32 i __asm__("r2");
