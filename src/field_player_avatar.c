@@ -714,7 +714,7 @@ struct B6136_Task {u8 head[8];s16 state;u8 trailing[30];};
 extern struct B6136_Task gTasks[];
 typedef u8 (*B6136_FishingStep)(void *);
 extern B6136_FishingStep const sFishingStateFuncs[];
-void Task_Fishing(u8 taskId) { B6136_FishingStep const *funcs=sFishingStateFuncs;struct B6136_Task *tasks=gTasks;struct B6136_Task *task;__asm__ volatile("" : : "r"(funcs),"r"(tasks));task=tasks+taskId;do {} while(funcs[task->state](task)); }
+void Task_Fishing(u8 taskId) { B6136_FishingStep const *funcs=sFishingStateFuncs;struct B6136_Task *tasks=gTasks;struct B6136_Task *task;task=tasks+taskId;do {} while(funcs[task->state](task)); }
 #elif defined(B6138_AVATAR_CHECK_ACRO_BIKE_METATILE)
 /* Classify the acro-bike metatile, preserving original five-entry walk. */
 typedef u8 (*B6138_AcroMetatileTest)(u8);
