@@ -847,7 +847,32 @@ u8 CanStopSurfing(u16 x,u16 y,u8 dir){u32 xx=(u16)x;u32 yy=(u16)y;if(gPlayerAvat
 extern void LoadMessageBoxAndFrameGfx(u8,u8);
 extern u16 Random(void);
 /* Initialize fishing reaction delay and task counters. */
-u8 Fishing4(u8 *task){u32 randomValue;u32 delay;register u32 z __asm__("r1");LoadMessageBoxAndFrameGfx(0,1);{u32 count=*(u16 *)(task+8)+1;z=0;__asm__ volatile("" : "+r"(z));*(u16 *)(task+8)=count;*(u16 *)(task+10)=z;*(u16 *)(task+12)=z;}randomValue=(u16)Random();delay=randomValue%10;*(u16 *)(task+14)=(u16)(delay+1);if(*(s16 *)(task+32)==0)*(u16 *)(task+14)=(u16)(delay+4);if(*(s16 *)(task+14)>9)*(u16 *)(task+14)=10;return 1;}
+/* Fishing4: Fishing_InitDots. Native C pointer/codegen trials.
+ * Short task header (8 bytes), then the 16 signed task data fields.
+ */
+typedef unsigned char B6204_u8;
+typedef unsigned short B6204_u16;
+typedef signed short B6204_s16;
+typedef unsigned int B6204_u32;
+struct B6204_Task { B6204_u8 header[8]; B6204_s16 data[16]; };
+extern void LoadMessageBoxAndFrameGfx(B6204_u8,B6204_u8);
+extern B6204_u16 Random(void);
+u8 Fishing4(u8 *task){
+    B6204_u32 randVal;
+    LoadMessageBoxAndFrameGfx(0, 1);
+    ((struct B6204_Task *)task)->data[0]++;
+    ((struct B6204_Task *)task)->data[1] = 0;
+    ((struct B6204_Task *)task)->data[2] = 0;
+    randVal = Random();
+    randVal %= 10;
+    ((struct B6204_Task *)task)->data[3] = randVal + 1;
+    if (((struct B6204_Task *)task)->data[12] == 0)
+        ((struct B6204_Task *)task)->data[3] = randVal + 4;
+    if (((struct B6204_Task *)task)->data[3] > 9)
+        ((struct B6204_Task *)task)->data[3] = 10;
+    return 1;
+}
+
 #elif defined(B6162_AVATAR_FISHING8)
 extern void *memcpy(void *,const void *,unsigned long);
 extern void AlignFishingAnimationFrames(void);
