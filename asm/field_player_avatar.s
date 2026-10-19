@@ -571,51 +571,8 @@ _0808AAB6:
 
 	.section .text.b6153_avatar_after_checkforobjecteventstaticcollision, "ax", %progbits
 
-	thumb_func_start CanStopSurfing
-CanStopSurfing:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	lsls r1, r1, #0x10
-	lsrs r4, r1, #0x10
-	lsls r2, r2, #0x18
-	lsrs r6, r2, #0x18
-	ldr r0, _0808AB6C
-	ldrb r1, [r0]
-	movs r0, #8
-	ands r0, r1
-	cmp r0, #0
-	beq _0808AB70
-	lsls r5, r3, #0x10
-	asrs r0, r5, #0x10
-	lsls r4, r4, #0x10
-	asrs r1, r4, #0x10
-	bl MapGridGetZCoordAt
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #3
-	bne _0808AB70
-	lsrs r0, r5, #0x10
-	lsrs r1, r4, #0x10
-	movs r2, #3
-	bl GetEventObjectIdByXYZ
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0x10
-	bne _0808AB70
-	adds r0, r6, #0
-	bl CreateStopSurfingTask
-	movs r0, #1
-	b _0808AB72
-	.align 2, 0
-_0808AB6C: .4byte gPlayerAvatar
-_0808AB70:
-	movs r0, #0
-_0808AB72:
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	thumb_func_end CanStopSurfing
+
+	.section .text.b6161_avatar_after_canstopsurfing, "ax", %progbits
 
 
 	.section .text.b6109_avatar_after_shouldjumpledge, "ax", %progbits
@@ -2023,46 +1980,8 @@ _0808C310: .4byte gPlayerAvatar
 
 	.section .text.b6105_avatar_after_fishing3, "ax", %progbits
 
-	thumb_func_start Fishing4
-Fishing4:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #0
-	movs r1, #1
-	bl LoadMessageBoxAndFrameGfx
-	ldrh r0, [r4, #8]
-	adds r0, #1
-	movs r1, #0
-	strh r0, [r4, #8]
-	strh r1, [r4, #0xa]
-	strh r1, [r4, #0xc]
-	bl Random
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	movs r1, #0xa
-	bl __umodsi3
-	adds r1, r0, #0
-	adds r0, r1, #1
-	strh r0, [r4, #0xe]
-	movs r2, #0x20
-	ldrsh r0, [r4, r2]
-	cmp r0, #0
-	bne _0808C370
-	adds r0, r1, #4
-	strh r0, [r4, #0xe]
-_0808C370:
-	movs r1, #0xe
-	ldrsh r0, [r4, r1]
-	cmp r0, #9
-	ble _0808C37C
-	movs r0, #0xa
-	strh r0, [r4, #0xe]
-_0808C37C:
-	movs r0, #1
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end Fishing4
+
+	.section .text.b6161_avatar_after_fishing4, "ax", %progbits
 
 	thumb_func_start Fishing5
 Fishing5:
