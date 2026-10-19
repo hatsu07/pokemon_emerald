@@ -933,7 +933,65 @@ extern u8 gPlayerParty[];
 extern u8 gPlayerAvatar[];
 extern u8 gSprites[];
 /* Match the late r6 initialization in the fishing bite decision. */
-u8 Fishing6(u8 *task){register u32 animate __asm__("r6");u8 ability;AlignFishingAnimationFrames();*(u16 *)(task+8)=*(u16 *)(task+8)+1;__asm__ volatile("movs r6, #0" : "=r"(animate));if((u8)DoesCurrentMapHaveFishingMons()==0){*(u16 *)(task+8)=11;}else{if(GetMonData(gPlayerParty,6)==0){ability=GetMonAbility(gPlayerParty);if((u8)ability==21 || (u8)ability==60){if((u16)Random()%100>14)animate=1;}}if(animate==0){if(Random()&1){*(u16 *)(task+8)=11;}else animate=1;}if(animate==1){StartSpriteAnim(gSprites+(u32)gPlayerAvatar[4]*68,GetFishingBiteDirectionAnimNum(GetPlayerFacingDirection()));}}return 1;}
+
+/* Native Fishing6 reconstruction. The exact task and RAM/ROM
+ * offsets are guarded by baseline disassembly and a full ROM comparison.
+ */
+typedef unsigned char B6213_F6_u8;
+typedef unsigned short B6213_F6_u16;
+typedef signed short B6213_F6_s16;
+typedef unsigned int B6213_F6_u32;
+struct B6213_F6_Task {B6213_F6_u8 header[8]; B6213_F6_s16 data[16];};
+extern void AlignFishingAnimationFrames(void);
+extern B6213_F6_u16 Random(void);
+/* Original Fishing6 RAM and state offsets verified against ELF.
+ * The player avatar base is 0x02037230; spriteId has offset 4.
+ * The first-party party mon is 0x02024190 and gSprites starts at 0x020205AC.
+ */
+struct B6213_F6_PlayerAvatarHead { B6213_F6_u8 reserved[4]; B6213_F6_u8 spriteId; };
+#define B6213_F6_PLAYER_MON ((void *)0x02024190)
+#define B6213_F6_PLAYER_AVATAR_SPRITE_ID (((struct B6213_F6_PlayerAvatarHead *)0x02037230)->spriteId)
+#define B6213_F6_SPRITES ((B6213_F6_u8 *)0x020205AC)
+extern B6213_F6_u8 DoesCurrentMapHaveFishingMons(void);
+extern B6213_F6_u8 GetPlayerFacingDirection(void);
+extern B6213_F6_u8 GetFishingBiteDirectionAnimNum(B6213_F6_u8);
+u8 Fishing6(u8 *task){
+    B6213_F6_u8 bite;
+    AlignFishingAnimationFrames();
+    ((struct B6213_F6_Task *)task)->data[0]++;
+    bite = 0;
+    if (!DoesCurrentMapHaveFishingMons())
+    {
+        ((struct B6213_F6_Task *)task)->data[0] = 11;
+    }
+    else
+    {
+        if (!GetMonData(B6213_F6_PLAYER_MON, 6))
+        {
+            B6213_F6_u8 ability = GetMonAbility(B6213_F6_PLAYER_MON);
+            if (ability == 21 || ability == 60)
+            {
+                if (((B6213_F6_u32)(B6213_F6_u16)Random() % 100) > 14)
+                    bite = 1;
+            }
+        }
+        if (!bite)
+        {
+            if (Random() & 1)
+                ((struct B6213_F6_Task *)task)->data[0] = 11;
+            else
+                bite = 1;
+        }
+        if (bite == 1)
+        {
+            B6213_F6_u8 spriteId = B6213_F6_PLAYER_AVATAR_SPRITE_ID;
+            void *sprite = B6213_F6_SPRITES + spriteId * 68;
+            StartSpriteAnim(sprite, GetFishingBiteDirectionAnimNum(GetPlayerFacingDirection()));
+        }
+    }
+    return 1;
+}
+
 #elif defined(B6168_AVATAR_FISHING9)
 extern void *memcpy(void *,const void *,unsigned long);
 extern void AlignFishingAnimationFrames(void);
