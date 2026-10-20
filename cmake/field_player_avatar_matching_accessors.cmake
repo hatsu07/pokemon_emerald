@@ -1,3 +1,8 @@
+add_agbcc_module(B6236_NATIVE_PLAYERSTEP field_player_avatar_b6236_playerstep NO_APPEND
+    SOURCE field_player_avatar DEFINES B6236_NATIVE_PLAYERSTEP
+    SYMBOL_SIZES
+        "player_step=120"
+)
 add_agbcc_module(B6234_NATIVE_TRYDOMETATILEBEHAVIORFORCEDMOVEMENT field_player_avatar_b6234_trydometatilebehaviorforcedmovement NO_APPEND
     SOURCE field_player_avatar DEFINES B6234_NATIVE_TRYDOMETATILEBEHAVIORFORCEDMOVEMENT
     SYMBOL_SIZES
@@ -693,6 +698,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6123_avatar_after_movementtypeplayer)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_eventobjectcb2nomovement2_b6101.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6101_avatar_after_eventobjectcb2nomovement2)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6236_playerstep.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6236_after_playerstep)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_npcclearstrangebits_b6147.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6147_avatar_after_npcclearstrangebits)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_moveplayeravatarusingkeypadinput_b6123.o\"(.text)\n"
@@ -1128,6 +1135,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6232_taskstopsurfinginit.o"
         "${C_BUILD_DIR}/field_player_avatar_b6234_moveplayernotonbike.o"
         "${C_BUILD_DIR}/field_player_avatar_b6234_trydometatilebehaviorforcedmovement.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6236_playerstep.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1273,5 +1281,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6232_taskstopsurfinginit.o"
         "${C_BUILD_DIR}/field_player_avatar_b6234_moveplayernotonbike.o"
         "${C_BUILD_DIR}/field_player_avatar_b6234_trydometatilebehaviorforcedmovement.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6236_playerstep.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

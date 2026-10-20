@@ -1423,3 +1423,34 @@ B6234_u8 TryDoMetatileBehaviorForcedMovement(void)
  return funcs[action]();
 }
 #endif /* B6234_NATIVE_TRYDOMETATILEBEHAVIORFORCEDMOVEMENT */
+
+#if defined(B6236_NATIVE_PLAYERSTEP)
+typedef unsigned char B6236_u8;
+typedef unsigned short B6236_u16;
+typedef signed short B6236_s16;
+typedef unsigned int B6236_u32;
+extern B6236_u8 gPlayerAvatar[];
+extern B6236_u8 gObjectEvents[];
+extern void HideShowWarpArrow();
+extern void Bike_TryAcroBikeHistoryUpdate();
+extern B6236_u8 TryInterruptEventObjectSpecialAnim();
+extern void npc_clear_strange_bits();
+extern void DoPlayerAvatarTransition();
+extern B6236_u8 TryDoMetatileBehaviorForcedMovement();
+extern void MovePlayerAvatarUsingKeypadInput();
+extern void PlayerAllowForcedMovementIfMovingSameDirection();
+void player_step(B6236_u8 direction,B6236_u16 keys,B6236_u16 heldKeys)
+{
+ B6236_u8 *obj;
+ obj=gObjectEvents+(B6236_u32)gPlayerAvatar[5]*36;
+ HideShowWarpArrow(obj);
+ if (gPlayerAvatar[6]) return;
+ Bike_TryAcroBikeHistoryUpdate(keys,heldKeys);
+ if (TryInterruptEventObjectSpecialAnim(obj,direction)) return;
+ npc_clear_strange_bits(obj);
+ DoPlayerAvatarTransition();
+ if (TryDoMetatileBehaviorForcedMovement()) return;
+ MovePlayerAvatarUsingKeypadInput(direction,keys,heldKeys);
+ PlayerAllowForcedMovementIfMovingSameDirection();
+}
+#endif /* B6236_NATIVE_PLAYERSTEP */
