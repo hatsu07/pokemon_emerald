@@ -1159,7 +1159,7 @@ __asm__ __volatile__(".syntax unified\n\tlsls r0, r1, #2\n\tadds r0, r0, r1\n\tl
 shifted=base+1;
 loop:__asm__ __volatile__(".syntax unified\n\tlsls r0, r2, #1\n\tadds r1, r0, r4\n\tadds r0, r1, r6\n\t.syntax divided" : "=r"(element),"=r"(offset) : "r"(i),"r"(rowOffset),"r"(base),"r"(shifted) : "cc");
 if((*(const u8 *)(unsigned long)element & expected) != 0)goto matched;
-__asm__ __volatile__(".syntax unified\n\tadds r0, r2, #1\n\tlsls r0, r0, #24\n\tlsrs r2, r0, #24\n\t.syntax divided" : "+r"(i) : : "r0","cc");
+i=(u8)(i+1);
 if(i<=4)goto loop;
 return 0;
 matched:
