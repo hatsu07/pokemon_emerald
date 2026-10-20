@@ -1,3 +1,8 @@
+add_agbcc_module(B6262_NATIVE_PLAYERGETPOSINCLUDINGSTATEBASEDDRIFT field_player_avatar_b6262_playergetposincludingstatebaseddrift NO_APPEND
+    SOURCE field_player_avatar DEFINES B6262_NATIVE_PLAYERGETPOSINCLUDINGSTATEBASEDDRIFT
+    SYMBOL_SIZES
+        "player_get_pos_including_state_based_drift=348"
+)
 add_agbcc_module(B6248_NATIVE_TASKDOPLAYERSPINEXIT field_player_avatar_b6248_taskdoplayerspinexit NO_APPEND
     SOURCE field_player_avatar DEFINES B6248_NATIVE_TASKDOPLAYERSPINEXIT
     SYMBOL_SIZES
@@ -924,6 +929,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6123_avatar_after_getxycoordsonestepinfrontofplayer)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergetdestcoords_b6116.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6116_avatar_after_playergetdestcoords)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6262_playergetposincludingstatebaseddrift.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6262_after_playergetposincludingstatebaseddrift)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayerfacingdirection_b6106.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6106_avatar_after_getplayerfacingdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayermovementdirection_b6106.o\"(.text)\n"
@@ -1232,6 +1239,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6244_doplayeravatarsecretbasematjump.o"
         "${C_BUILD_DIR}/field_player_avatar_b6244_playeravatardosecretbasematspin.o"
         "${C_BUILD_DIR}/field_player_avatar_b6248_taskdoplayerspinexit.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6262_playergetposincludingstatebaseddrift.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1390,5 +1398,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6244_doplayeravatarsecretbasematjump.o"
         "${C_BUILD_DIR}/field_player_avatar_b6244_playeravatardosecretbasematspin.o"
         "${C_BUILD_DIR}/field_player_avatar_b6248_taskdoplayerspinexit.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6262_playergetposincludingstatebaseddrift.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

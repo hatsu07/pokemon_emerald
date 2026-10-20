@@ -1856,3 +1856,37 @@ void Task_DoPlayerSpinExit(B6248_u8 taskId)
  }
 }
 #endif /* B6248_NATIVE_TASKDOPLAYERSPINEXIT */
+
+#if defined(B6262_NATIVE_PLAYERGETPOSINCLUDINGSTATEBASEDDRIFT)
+typedef unsigned char B6262_u8;
+typedef unsigned short B6262_u16;
+typedef signed short B6262_s16;
+typedef unsigned int B6262_u32;
+extern B6262_u8 gPlayerAvatar[];
+extern B6262_u8 gObjectEvents[];
+extern B6262_u8 gSprites[];
+B6262_u8 player_get_pos_including_state_based_drift(B6262_s16 *x,B6262_s16 *y)
+{
+ B6262_u8 *obj=gObjectEvents+(B6262_u32)gPlayerAvatar[5]*36;
+ B6262_u8 *sprite;
+ if ((obj[0]&0xc0)==0x40) {
+  B6262_u8 *sprites=gSprites;
+  sprite=sprites+(B6262_u32)obj[4]*68;
+  if (*(B6262_s16 *)(sprite+50)==0) {
+  B6262_u32 step;
+  *(volatile B6262_s16 *)x=*(B6262_s16 *)(obj+16);
+  *(volatile B6262_s16 *)y=*(B6262_s16 *)(obj+18);
+  step=(B6262_u32)(*(volatile B6262_u8 *)(obj+28)-8);
+  switch(step) {
+   case 0:case 45:++*y;return 1;
+   case 1:case 46:--*y;return 1;
+   case 2:case 47:--*x;return 1;
+   case 3:case 48:++*x;return 1;
+  }
+  }
+ }
+ *x=-1;
+ *y=-1;
+ return 0;
+}
+#endif /* B6262_NATIVE_PLAYERGETPOSINCLUDINGSTATEBASEDDRIFT */
