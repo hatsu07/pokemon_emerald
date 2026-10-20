@@ -1393,3 +1393,18 @@ void Task_StopSurfingInit(B6231_u8 id)
  *(void (**)(B6231_u8))task=Task_WaitStopSurfing;
 }
 #endif /* B6232_NATIVE_TASKSTOPSURFINGINIT */
+
+#if defined(B6234_NATIVE_MOVEPLAYERNOTONBIKE)
+typedef unsigned char B6234_u8;
+typedef unsigned short B6234_u16;
+typedef signed short B6234_s16;
+typedef unsigned int B6234_u32;
+extern B6234_u8 CheckMovementInputNotOnBike(B6234_u8);
+extern void (*sPlayerNotOnBikeFuncs[])(B6234_u8,B6234_u16);
+void MovePlayerNotOnBike(B6234_u8 move,B6234_u16 keys)
+{
+ void (**funcs)(B6234_u8,B6234_u16)=sPlayerNotOnBikeFuncs;
+ B6234_u8 action=CheckMovementInputNotOnBike(move);
+ funcs[action](move,keys);
+}
+#endif /* B6234_NATIVE_MOVEPLAYERNOTONBIKE */

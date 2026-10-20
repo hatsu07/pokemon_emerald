@@ -323,35 +323,8 @@ _0808A5AC:
 
 	.section .text.b6141_avatar_after_forcedmovementmuddyslope, "ax", %progbits
 
-	thumb_func_start MovePlayerNotOnBike
-MovePlayerNotOnBike:
-	push {r4, r5, r6, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	ldr r6, _0808A7F8
-	adds r0, r4, #0
-	bl CheckMovementInputNotOnBike
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x16
-	adds r0, r0, r6
-	ldr r2, [r0]
-	adds r0, r4, #0
-	adds r1, r5, #0
-	bl _call_via_r2
-	pop {r4, r5, r6}
-	thumb_func_end MovePlayerNotOnBike
+	.section .text.b6234_after_moveplayernotonbike, "ax", %progbits
 
-	thumb_func_start MovePlayerNotOnBike_Return
-MovePlayerNotOnBike_Return:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808A7F8: .4byte sPlayerNotOnBikeFuncs
-	thumb_func_end MovePlayerNotOnBike_Return
 
 
 	.section .text.b6146_avatar_after_checkmovementinputnotonbike, "ax", %progbits
