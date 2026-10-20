@@ -1,3 +1,48 @@
+#if defined(B6298_OVERWORLD_APPLYNEWENCRYPTIONKEYTOGAMESTATS) || defined(B6298_OVERWORLD_GETMAPLAYOUT) || defined(B6298_OVERWORLD_SETWARPDESTINATION) || defined(B6298_OVERWORLD_SETDYNAMICWARP) || defined(B6298_OVERWORLD_SETDYNAMICWARPWITHCOORDS) || defined(B6298_OVERWORLD_SETFIXEDDIVEWARP) || defined(B6298_OVERWORLD_SETFIXEDHOLEWARP) || defined(B6298_OVERWORLD_OVERWORLD_SETFLASHLEVEL) || defined(B6298_OVERWORLD_CHECKRFUKEEPALIVETIMER)
+typedef unsigned char B6298_u8;
+typedef signed char B6298_s8;
+typedef unsigned short B6298_u16;
+typedef signed short B6298_s16;
+typedef unsigned int B6298_u32;
+typedef signed int B6298_s32;
+
+#ifdef B6298_OVERWORLD_APPLYNEWENCRYPTIONKEYTOGAMESTATS
+extern B6298_u8 *gSaveBlock1Ptr;extern void ApplyNewEncryptionKeyToWord(B6298_u32 *,B6298_u32);
+void ApplyNewEncryptionKeyToGameStats(B6298_u32 key){B6298_u8 i;for(i=0;i<64;i++){B6298_u32 *word=(B6298_u32 *)(gSaveBlock1Ptr+0x159c+4*i);ApplyNewEncryptionKeyToWord(word,key);}}
+#endif
+#ifdef B6298_OVERWORLD_GETMAPLAYOUT
+extern B6298_u8 *gSaveBlock1Ptr;extern void *gMapLayouts[];
+void *GetMapLayout(void){B6298_u16 id=*(B6298_u16 *)(gSaveBlock1Ptr+0x32);if(id!=0){return gMapLayouts[id-1];}return 0;}
+#endif
+#ifdef B6298_OVERWORLD_SETWARPDESTINATION
+extern B6298_u8 sWarpDestination[];extern void SetWarpData(void *,int,int,int,int,int);
+void SetWarpDestination(int a,int b,int c,int x,int y){SetWarpData(sWarpDestination,(B6298_s8)a,(B6298_s8)b,(B6298_s8)c,(B6298_s8)x,(B6298_s8)y);}
+#endif
+#ifdef B6298_OVERWORLD_SETDYNAMICWARP
+extern B6298_u8 *gSaveBlock1Ptr;extern void SetWarpData(void *,B6298_s8,B6298_s8,B6298_s8,B6298_s8,B6298_s8);
+void SetDynamicWarp(int unused,B6298_s8 a,B6298_s8 b,B6298_s8 c){B6298_u8 *p=gSaveBlock1Ptr;SetWarpData(p+0x14,a,b,c,*(B6298_s8 *)(p+0),*(B6298_s8 *)(p+2));}
+#endif
+#ifdef B6298_OVERWORLD_SETDYNAMICWARPWITHCOORDS
+extern B6298_u8 *gSaveBlock1Ptr;extern void SetWarpData(void *,int,int,int,int,int);
+void SetDynamicWarpWithCoords(int unused,int a,int b,int c,int x,int y){SetWarpData(gSaveBlock1Ptr+0x14,(B6298_s8)a,(B6298_s8)b,(B6298_s8)c,(B6298_s8)x,(B6298_s8)y);}
+#endif
+#ifdef B6298_OVERWORLD_SETFIXEDDIVEWARP
+extern B6298_u8 sFixedDiveWarp[];extern void SetWarpData(void *,int,int,int,int,int);
+void SetFixedDiveWarp(int a,int b,int c,int x,int y){SetWarpData(sFixedDiveWarp,(B6298_s8)a,(B6298_s8)b,(B6298_s8)c,(B6298_s8)x,(B6298_s8)y);}
+#endif
+#ifdef B6298_OVERWORLD_SETFIXEDHOLEWARP
+extern B6298_u8 sFixedHoleWarp[];extern void SetWarpData(void *,int,int,int,int,int);
+void SetFixedHoleWarp(int a,int b,int c,int x,int y){SetWarpData(sFixedHoleWarp,(B6298_s8)a,(B6298_s8)b,(B6298_s8)c,(B6298_s8)x,(B6298_s8)y);}
+#endif
+#ifdef B6298_OVERWORLD_OVERWORLD_SETFLASHLEVEL
+extern int gMaxFlashLevel;extern B6298_u8 *gSaveBlock1Ptr;
+void Overworld_SetFlashLevel(int level){if(level<0 || level>gMaxFlashLevel)level=0;gSaveBlock1Ptr[0x30]=level;}
+#endif
+#ifdef B6298_OVERWORLD_CHECKRFUKEEPALIVETIMER
+extern B6298_u8 gWirelessCommType;extern B6298_u8 sOverworldWork5;extern void LinkRfu_FatalError(void);
+void CheckRfuKeepAliveTimer(void){if(gWirelessCommType){sOverworldWork5++;if(sOverworldWork5>60)LinkRfu_FatalError();}}
+#endif
+#else
 #if defined(B6296_OVERWORLD_RESETGAMESTATS) || defined(B6296_OVERWORLD_SETWARPDESTINATIONTOMAPWARP) || defined(B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL) || defined(B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL_2)
 typedef unsigned char B6296_u8;
 typedef signed char B6296_s8;
@@ -675,3 +720,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6294 ROM-exact matching-C slices */
 
 #endif /* B6296 ROM-exact matching-C slices */
+
+#endif /* B6298 ROM-exact matching-C slices */

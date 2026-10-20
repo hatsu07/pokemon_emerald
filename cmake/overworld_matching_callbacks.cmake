@@ -308,6 +308,33 @@ add_agbcc_module(B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL overworld_b6296_move
 add_agbcc_module(B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL_2 overworld_b6296_movementeventmodecb_normal_2 NO_APPEND
     SOURCE overworld DEFINES B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL_2
     SYMBOL_SIZES "MovementEventModeCB_Normal_2=32")
+add_agbcc_module(B6298_OVERWORLD_APPLYNEWENCRYPTIONKEYTOGAMESTATS overworld_b6298_applynewencryptionkeytogamestats NO_APPEND
+    SOURCE overworld DEFINES B6298_OVERWORLD_APPLYNEWENCRYPTIONKEYTOGAMESTATS
+    SYMBOL_SIZES "ApplyNewEncryptionKeyToGameStats=48")
+add_agbcc_module(B6298_OVERWORLD_GETMAPLAYOUT overworld_b6298_getmaplayout NO_APPEND
+    SOURCE overworld DEFINES B6298_OVERWORLD_GETMAPLAYOUT
+    SYMBOL_SIZES "GetMapLayout=40")
+add_agbcc_module(B6298_OVERWORLD_SETWARPDESTINATION overworld_b6298_setwarpdestination NO_APPEND
+    SOURCE overworld DEFINES B6298_OVERWORLD_SETWARPDESTINATION
+    SYMBOL_SIZES "SetWarpDestination=60")
+add_agbcc_module(B6298_OVERWORLD_SETDYNAMICWARP overworld_b6298_setdynamicwarp NO_APPEND
+    SOURCE overworld DEFINES B6298_OVERWORLD_SETDYNAMICWARP
+    SYMBOL_SIZES "SetDynamicWarp=52")
+add_agbcc_module(B6298_OVERWORLD_SETDYNAMICWARPWITHCOORDS overworld_b6298_setdynamicwarpwithcoords NO_APPEND
+    SOURCE overworld DEFINES B6298_OVERWORLD_SETDYNAMICWARPWITHCOORDS
+    SYMBOL_SIZES "SetDynamicWarpWithCoords=56")
+add_agbcc_module(B6298_OVERWORLD_SETFIXEDDIVEWARP overworld_b6298_setfixeddivewarp NO_APPEND
+    SOURCE overworld DEFINES B6298_OVERWORLD_SETFIXEDDIVEWARP
+    SYMBOL_SIZES "SetFixedDiveWarp=60")
+add_agbcc_module(B6298_OVERWORLD_SETFIXEDHOLEWARP overworld_b6298_setfixedholewarp NO_APPEND
+    SOURCE overworld DEFINES B6298_OVERWORLD_SETFIXEDHOLEWARP
+    SYMBOL_SIZES "SetFixedHoleWarp=60")
+add_agbcc_module(B6298_OVERWORLD_OVERWORLD_SETFLASHLEVEL overworld_b6298_overworld_setflashlevel NO_APPEND
+    SOURCE overworld DEFINES B6298_OVERWORLD_OVERWORLD_SETFLASHLEVEL
+    SYMBOL_SIZES "Overworld_SetFlashLevel=40")
+add_agbcc_module(B6298_OVERWORLD_CHECKRFUKEEPALIVETIMER overworld_b6298_checkrfukeepalivetimer NO_APPEND
+    SOURCE overworld DEFINES B6298_OVERWORLD_CHECKRFUKEEPALIVETIMER
+    SYMBOL_SIZES "CheckRfuKeepAliveTimer=44")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -325,8 +352,12 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084110)\n"
     "    \"${C_BUILD_DIR}/overworld_b6296_resetgamestats.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6296_after_resetgamestats)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6298_applynewencryptionkeytogamestats.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_applynewencryptionkeytogamestats)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08084308.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084308)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6298_getmaplayout.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_getmaplayout)\n"
     "    \"${C_BUILD_DIR}/overworld_b6283_setwarpdata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6283_after_setwarpdata)\n"
     "    \"${C_BUILD_DIR}/overworld_b6283_overworld_getmapheaderbygroupandid.o\"(.text)\n"
@@ -335,16 +366,26 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_getdestinationwarpmapheader)\n"
     "    \"${C_BUILD_DIR}/overworld_warpintomap.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_warpintomap)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6298_setwarpdestination.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_setwarpdestination)\n"
     "    \"${C_BUILD_DIR}/overworld_b6296_setwarpdestinationtomapwarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6296_after_setwarpdestinationtomapwarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6298_setdynamicwarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_setdynamicwarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6298_setdynamicwarpwithcoords.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_setdynamicwarpwithcoords)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtodynamicwarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtolastheallocation)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtoescapewarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtoescapewarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6298_setfixeddivewarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_setfixeddivewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtodivewarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtodivewarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6298_setfixedholewarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_setfixedholewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtocontinuegamewarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtocontinuegamewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_b6288_setcontinuegamewarptodynamicwarp.o\"(.text)\n"
@@ -357,6 +398,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084bd0)\n"
     "    \"${C_BUILD_DIR}/overworld_b6294_getcenterscreenmetatilebehavior.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_getcenterscreenmetatilebehavior)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6298_overworld_setflashlevel.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_overworld_setflashlevel)\n"
     "    \"${C_BUILD_DIR}/overworld_b6283_overworld_getflashlevel.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6283_after_overworld_getflashlevel)\n"
     "    \"${C_BUILD_DIR}/overworld_b6292_setcurrentmaplayout.o\"(.text)\n"
@@ -437,6 +480,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_clearallplayerkeys)\n"
     "    \"${C_BUILD_DIR}/overworld_setkeyinterceptcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setkeyinterceptcallback)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6298_checkrfukeepalivetimer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_checkrfukeepalivetimer)\n"
     "    \"${C_BUILD_DIR}/overworld_sub08086a50.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub08086a50)\n"
     "    \"${C_BUILD_DIR}/overworld_keyintercb_donothingandkeepalive.o\"(.text)\n"
@@ -596,6 +641,15 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6296_setwarpdestinationtomapwarp.o"
         "${C_BUILD_DIR}/overworld_b6296_movementeventmodecb_normal.o"
         "${C_BUILD_DIR}/overworld_b6296_movementeventmodecb_normal_2.o"
+        "${C_BUILD_DIR}/overworld_b6298_applynewencryptionkeytogamestats.o"
+        "${C_BUILD_DIR}/overworld_b6298_getmaplayout.o"
+        "${C_BUILD_DIR}/overworld_b6298_setwarpdestination.o"
+        "${C_BUILD_DIR}/overworld_b6298_setdynamicwarp.o"
+        "${C_BUILD_DIR}/overworld_b6298_setdynamicwarpwithcoords.o"
+        "${C_BUILD_DIR}/overworld_b6298_setfixeddivewarp.o"
+        "${C_BUILD_DIR}/overworld_b6298_setfixedholewarp.o"
+        "${C_BUILD_DIR}/overworld_b6298_overworld_setflashlevel.o"
+        "${C_BUILD_DIR}/overworld_b6298_checkrfukeepalivetimer.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -690,4 +744,13 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6296_setwarpdestinationtomapwarp.o"
         "${C_BUILD_DIR}/overworld_b6296_movementeventmodecb_normal.o"
         "${C_BUILD_DIR}/overworld_b6296_movementeventmodecb_normal_2.o"
+        "${C_BUILD_DIR}/overworld_b6298_applynewencryptionkeytogamestats.o"
+        "${C_BUILD_DIR}/overworld_b6298_getmaplayout.o"
+        "${C_BUILD_DIR}/overworld_b6298_setwarpdestination.o"
+        "${C_BUILD_DIR}/overworld_b6298_setdynamicwarp.o"
+        "${C_BUILD_DIR}/overworld_b6298_setdynamicwarpwithcoords.o"
+        "${C_BUILD_DIR}/overworld_b6298_setfixeddivewarp.o"
+        "${C_BUILD_DIR}/overworld_b6298_setfixedholewarp.o"
+        "${C_BUILD_DIR}/overworld_b6298_overworld_setflashlevel.o"
+        "${C_BUILD_DIR}/overworld_b6298_checkrfukeepalivetimer.o"
     VERBATIM)

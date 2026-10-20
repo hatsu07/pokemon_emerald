@@ -134,32 +134,7 @@ _080841E4: .4byte 0x0000159C
 _080841E8: .4byte gSaveBlock2Ptr
 	thumb_func_end SetGameStat
 
-	thumb_func_start ApplyNewEncryptionKeyToGameStats
-ApplyNewEncryptionKeyToGameStats:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	movs r4, #0
-	ldr r6, _08084214
-_080841F4:
-	lsls r1, r4, #2
-	ldr r0, _08084218
-	adds r1, r1, r0
-	ldr r0, [r6]
-	adds r0, r0, r1
-	adds r1, r5, #0
-	bl ApplyNewEncryptionKeyToWord
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #0x3f
-	bls _080841F4
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08084214: .4byte gSaveBlock1Ptr
-_08084218: .4byte 0x0000159C
-	thumb_func_end ApplyNewEncryptionKeyToGameStats
+	.section .text.b6298_after_applynewencryptionkeytogamestats, "ax", %progbits
 
 	thumb_func_start LoadEventObjTemplatesFromHeader
 LoadEventObjTemplatesFromHeader:
@@ -296,30 +271,7 @@ _08084300:
 
 	.section .text.overworld_after_bulk_08084308, "ax", %progbits
 
-	thumb_func_start GetMapLayout
-GetMapLayout:
-	push {lr}
-	ldr r0, _08084340
-	ldr r0, [r0]
-	ldrh r1, [r0, #0x32]
-	cmp r1, #0
-	bne _08084344
-	movs r0, #0
-	b _0808434E
-	.align 2, 0
-_08084340: .4byte gSaveBlock1Ptr
-_08084344:
-	ldr r0, _08084354
-	subs r1, #1
-	lsls r1, r1, #2
-	adds r1, r1, r0
-	ldr r0, [r1]
-_0808434E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08084354: .4byte gMapLayouts
-	thumb_func_end GetMapLayout
+	.section .text.b6298_after_getmaplayout, "ax", %progbits
 
 	thumb_func_start ApplyCurrentWarp
 ApplyCurrentWarp:
@@ -538,99 +490,13 @@ _0808453C: .4byte gMapHeader
 
 	.section .text.overworld_after_warpintomap, "ax", %progbits
 
-	thumb_func_start SetWarpDestination
-SetWarpDestination:
-	push {r4, r5, r6, lr}
-	sub sp, #8
-	adds r4, r0, #0
-	adds r5, r1, #0
-	adds r6, r2, #0
-	ldr r1, [sp, #0x18]
-	ldr r0, _0808458C
-	lsls r4, r4, #0x18
-	asrs r4, r4, #0x18
-	lsls r5, r5, #0x18
-	asrs r5, r5, #0x18
-	lsls r6, r6, #0x18
-	asrs r6, r6, #0x18
-	lsls r3, r3, #0x18
-	asrs r3, r3, #0x18
-	str r3, [sp]
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	str r1, [sp, #4]
-	adds r1, r4, #0
-	adds r2, r5, #0
-	adds r3, r6, #0
-	bl SetWarpData
-	add sp, #8
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808458C: .4byte sWarpDestination
-	thumb_func_end SetWarpDestination
+	.section .text.b6298_after_setwarpdestination, "ax", %progbits
 
 	.section .text.b6296_after_setwarpdestinationtomapwarp, "ax", %progbits
 
-	thumb_func_start SetDynamicWarp
-SetDynamicWarp:
-	push {r4, r5, lr}
-	sub sp, #8
-	ldr r0, _080845E0
-	ldr r5, [r0]
-	adds r0, r5, #0
-	adds r0, #0x14
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	lsls r2, r2, #0x18
-	asrs r2, r2, #0x18
-	lsls r3, r3, #0x18
-	asrs r3, r3, #0x18
-	movs r4, #0
-	ldrsb r4, [r5, r4]
-	str r4, [sp]
-	movs r4, #2
-	ldrsb r4, [r5, r4]
-	str r4, [sp, #4]
-	bl SetWarpData
-	add sp, #8
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080845E0: .4byte gSaveBlock1Ptr
-	thumb_func_end SetDynamicWarp
+	.section .text.b6298_after_setdynamicwarp, "ax", %progbits
 
-	thumb_func_start SetDynamicWarpWithCoords
-SetDynamicWarpWithCoords:
-	push {r4, r5, lr}
-	sub sp, #8
-	ldr r4, [sp, #0x14]
-	ldr r5, [sp, #0x18]
-	ldr r0, _08084618
-	ldr r0, [r0]
-	adds r0, #0x14
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	lsls r2, r2, #0x18
-	asrs r2, r2, #0x18
-	lsls r3, r3, #0x18
-	asrs r3, r3, #0x18
-	lsls r4, r4, #0x18
-	asrs r4, r4, #0x18
-	str r4, [sp]
-	lsls r5, r5, #0x18
-	asrs r5, r5, #0x18
-	str r5, [sp, #4]
-	bl SetWarpData
-	add sp, #8
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08084618: .4byte gSaveBlock1Ptr
-	thumb_func_end SetDynamicWarpWithCoords
+	.section .text.b6298_after_setdynamicwarpwithcoords, "ax", %progbits
 
 
 	.section .text.overworld_after_setwarpdestinationtodynamicwarp, "ax", %progbits
@@ -801,74 +667,12 @@ _08084778: .4byte gSaveBlock1Ptr
 
 	.section .text.overworld_after_setwarpdestinationtoescapewarp, "ax", %progbits
 
-	thumb_func_start SetFixedDiveWarp
-SetFixedDiveWarp:
-	push {r4, r5, r6, lr}
-	sub sp, #8
-	adds r4, r0, #0
-	adds r5, r1, #0
-	adds r6, r2, #0
-	ldr r1, [sp, #0x18]
-	ldr r0, _080847CC
-	lsls r4, r4, #0x18
-	asrs r4, r4, #0x18
-	lsls r5, r5, #0x18
-	asrs r5, r5, #0x18
-	lsls r6, r6, #0x18
-	asrs r6, r6, #0x18
-	lsls r3, r3, #0x18
-	asrs r3, r3, #0x18
-	str r3, [sp]
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	str r1, [sp, #4]
-	adds r1, r4, #0
-	adds r2, r5, #0
-	adds r3, r6, #0
-	bl SetWarpData
-	add sp, #8
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080847CC: .4byte sFixedDiveWarp
-	thumb_func_end SetFixedDiveWarp
+	.section .text.b6298_after_setfixeddivewarp, "ax", %progbits
 
 
 	.section .text.overworld_after_setwarpdestinationtodivewarp, "ax", %progbits
 
-	thumb_func_start SetFixedHoleWarp
-SetFixedHoleWarp:
-	push {r4, r5, r6, lr}
-	sub sp, #8
-	adds r4, r0, #0
-	adds r5, r1, #0
-	adds r6, r2, #0
-	ldr r1, [sp, #0x18]
-	ldr r0, _08084820
-	lsls r4, r4, #0x18
-	asrs r4, r4, #0x18
-	lsls r5, r5, #0x18
-	asrs r5, r5, #0x18
-	lsls r6, r6, #0x18
-	asrs r6, r6, #0x18
-	lsls r3, r3, #0x18
-	asrs r3, r3, #0x18
-	str r3, [sp]
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	str r1, [sp, #4]
-	adds r1, r4, #0
-	adds r2, r5, #0
-	adds r3, r6, #0
-	bl SetWarpData
-	add sp, #8
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08084820: .4byte sFixedHoleWarp
-	thumb_func_end SetFixedHoleWarp
+	.section .text.b6298_after_setfixedholewarp, "ax", %progbits
 
 	thumb_func_start SetWarpDestinationToFixedHoleWarp
 SetWarpDestinationToFixedHoleWarp:
@@ -1594,29 +1398,7 @@ _08084E4C: .4byte gSaveBlock1Ptr
 _08084E50: .4byte gMaxFlashLevel
 	thumb_func_end SetDefaultFlashLevel
 
-	thumb_func_start Overworld_SetFlashLevel
-Overworld_SetFlashLevel:
-	push {lr}
-	adds r1, r0, #0
-	cmp r1, #0
-	blt _08084E64
-	ldr r0, _08084E74
-	ldr r0, [r0]
-	cmp r1, r0
-	ble _08084E66
-_08084E64:
-	movs r1, #0
-_08084E66:
-	ldr r0, _08084E78
-	ldr r0, [r0]
-	adds r0, #0x30
-	strb r1, [r0]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08084E74: .4byte gMaxFlashLevel
-_08084E78: .4byte gSaveBlock1Ptr
-	thumb_func_end Overworld_SetFlashLevel
+	.section .text.b6298_after_overworld_setflashlevel, "ax", %progbits
 
 	.section .text.b6283_after_overworld_getflashlevel, "ax", %progbits
 
@@ -4093,29 +3875,7 @@ _0808658C: .4byte sOverworldWork3
 
 	.section .text.overworld_after_setkeyinterceptcallback, "ax", %progbits
 
-	thumb_func_start CheckRfuKeepAliveTimer
-CheckRfuKeepAliveTimer:
-	push {lr}
-	ldr r0, _080865EC
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _080865E6
-	ldr r1, _080865F0
-	ldrb r0, [r1]
-	adds r0, #1
-	strb r0, [r1]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0x3c
-	bls _080865E6
-	bl LinkRfu_FatalError
-_080865E6:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080865EC: .4byte gWirelessCommType
-_080865F0: .4byte sOverworldWork5
-	thumb_func_end CheckRfuKeepAliveTimer
+	.section .text.b6298_after_checkrfukeepalivetimer, "ax", %progbits
 
 	thumb_func_start ResetAllTradingStates
 ResetAllTradingStates:
