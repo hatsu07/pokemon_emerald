@@ -1,3 +1,8 @@
+add_agbcc_module(B6241_NATIVE_PLAYERNOTONBIKEMOVING field_player_avatar_b6241_playernotonbikemoving NO_APPEND
+    SOURCE field_player_avatar DEFINES B6241_NATIVE_PLAYERNOTONBIKEMOVING
+    SYMBOL_SIZES
+        "PlayerNotOnBikeMoving=188"
+)
 add_agbcc_module(B6240_NATIVE_ISPLAYERFACINGSURFABLEFISHABLEWATER field_player_avatar_b6240_isplayerfacingsurfablefishablewater NO_APPEND
     SOURCE field_player_avatar DEFINES B6240_NATIVE_ISPLAYERFACINGSURFABLEFISHABLEWATER
     SYMBOL_SIZES
@@ -789,6 +794,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playernotonbikenotmoving)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playernotonbiketurninginplace_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playernotonbiketurninginplace)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6241_playernotonbikemoving.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6241_after_playernotonbikemoving)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarcollision_b6154.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6154_avatar_after_checkforplayeravatarcollision)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarstaticcollision_b6154.o\"(.text)\n"
@@ -1192,6 +1199,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6240_checkforeventobjectcollision.o"
         "${C_BUILD_DIR}/field_player_avatar_b6240_playcollisionsoundifnotfacingwarp.o"
         "${C_BUILD_DIR}/field_player_avatar_b6240_isplayerfacingsurfablefishablewater.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6241_playernotonbikemoving.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1345,5 +1353,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6240_checkforeventobjectcollision.o"
         "${C_BUILD_DIR}/field_player_avatar_b6240_playcollisionsoundifnotfacingwarp.o"
         "${C_BUILD_DIR}/field_player_avatar_b6240_isplayerfacingsurfablefishablewater.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6241_playernotonbikemoving.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

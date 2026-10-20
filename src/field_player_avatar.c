@@ -1686,3 +1686,42 @@ B6240_u8 IsPlayerFacingSurfableFishableWater(void)
  return 0;
 }
 #endif /* B6240_NATIVE_ISPLAYERFACINGSURFABLEFISHABLEWATER */
+
+#if defined(B6241_NATIVE_PLAYERNOTONBIKEMOVING)
+typedef unsigned char B6241_u8;
+typedef unsigned short B6241_u16;
+typedef signed short B6241_s16;
+typedef unsigned int B6241_u32;
+extern B6241_u8 gPlayerAvatar[];
+typedef struct { B6241_u8 before[30]; B6241_u8 behavior; B6241_u8 after[5]; } B6241_EventObj;
+extern B6241_EventObj gObjectEvents[];
+extern B6241_u8 CheckForPlayerAvatarCollision();
+extern void PlayerJumpLedge();
+extern B6241_u8 IsPlayerCollidingWithFarawayIslandMew();
+extern void PlayerNotOnBikeCollideWithFarawayIslandMew();
+extern void PlayerNotOnBikeCollide();
+extern void PlayerGoSpeed2();
+extern B6241_u8 FlagGet();
+extern int IsRunningDisallowed();
+extern void PlayerRun();
+extern void PlayerGoSpeed1();
+void PlayerNotOnBikeMoving(B6241_u8 direction,B6241_u16 keys)
+{
+ B6241_u8 collision;
+ collision=CheckForPlayerAvatarCollision(direction);
+ if (collision) {
+  if (collision==6) { PlayerJumpLedge(direction); return; }
+  if (collision==4 && IsPlayerCollidingWithFarawayIslandMew(direction)) {
+   PlayerNotOnBikeCollideWithFarawayIslandMew(direction); return;
+  }
+  if ((B6241_u8)(collision-5)>3) PlayerNotOnBikeCollide(direction);
+  return;
+ }
+ if (gPlayerAvatar[0]&8) {PlayerGoSpeed2(direction); return;}
+ if (!(gPlayerAvatar[0]&16) && (keys&2) && FlagGet(0x8c0) &&
+     !IsRunningDisallowed(gObjectEvents[gPlayerAvatar[5]].behavior)) {
+  PlayerRun(direction);gPlayerAvatar[0]|=0x80;return;
+ }
+ PlayerGoSpeed1(direction);
+}
+#endif /* B6241_NATIVE_PLAYERNOTONBIKEMOVING */
