@@ -1725,3 +1725,28 @@ void PlayerNotOnBikeMoving(B6241_u8 direction,B6241_u16 keys)
  PlayerGoSpeed1(direction);
 }
 #endif /* B6241_NATIVE_PLAYERNOTONBIKEMOVING */
+
+#if defined(B6243_NATIVE_GETFORCEDMOVEMENTBYMETATILEBEHAVIOR)
+typedef unsigned char B6243_u8;
+typedef unsigned short B6243_u16;
+typedef signed short B6243_s16;
+typedef unsigned int B6243_u32;
+extern B6243_u8 gPlayerAvatar[];
+typedef struct {B6243_u8 before[30];B6243_u8 behavior;B6243_u8 after[5];} B6243_ObjectEvent;
+extern B6243_ObjectEvent gObjectEvents[];
+extern B6243_u8 (*sForcedMovementTestFuncs[])(B6243_u8);
+B6243_u8 GetForcedMovementByMetatileBehavior(void)
+{
+ B6243_u8 movement;
+ B6243_u8 i;
+ if (!(gPlayerAvatar[0]&0x20)) {
+  movement=gObjectEvents[gPlayerAvatar[5]].behavior;
+  i=0;
+  do {
+   if (sForcedMovementTestFuncs[i](movement)) return (B6243_u8)(i+1);
+   ++i;
+  } while (i<=17);
+ }
+ return 0;
+}
+#endif /* B6243_NATIVE_GETFORCEDMOVEMENTBYMETATILEBEHAVIOR */

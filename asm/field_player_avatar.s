@@ -77,57 +77,7 @@ _0808A3F8:
 	.section .text.b6234_after_trydometatilebehaviorforcedmovement, "ax", %progbits
 
 
-	thumb_func_start GetForcedMovementByMetatileBehavior
-GetForcedMovementByMetatileBehavior:
-	push {r4, r5, r6, lr}
-	ldr r3, _0808A4D8
-	ldrb r1, [r3]
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	bne _0808A4EE
-	ldr r2, _0808A4DC
-	ldrb r1, [r3, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r5, [r0, #0x1e]
-	movs r4, #0
-	ldr r6, _0808A4E0
-_0808A4BC:
-	lsls r0, r4, #2
-	adds r0, r0, r6
-	ldr r1, [r0]
-	adds r0, r5, #0
-	bl _call_via_r1
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808A4E4
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0808A4F0
-	.align 2, 0
-_0808A4D8: .4byte gPlayerAvatar
-_0808A4DC: .4byte gObjectEvents
-_0808A4E0: .4byte sForcedMovementTestFuncs
-_0808A4E4:
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #0x11
-	bls _0808A4BC
-_0808A4EE:
-	movs r0, #0
-_0808A4F0:
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetForcedMovementByMetatileBehavior
-
-
+	.section .text.b6243_after_getforcedmovementbymetatilebehavior, "ax", %progbits
 	.section .text.b6154_avatar_after_forcedmovementnone, "ax", %progbits
 
 	thumb_func_start DoForcedMovement

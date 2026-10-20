@@ -1,3 +1,8 @@
+add_agbcc_module(B6243_NATIVE_GETFORCEDMOVEMENTBYMETATILEBEHAVIOR field_player_avatar_b6243_getforcedmovementbymetatilebehavior NO_APPEND
+    SOURCE field_player_avatar DEFINES B6243_NATIVE_GETFORCEDMOVEMENTBYMETATILEBEHAVIOR
+    SYMBOL_SIZES
+        "GetForcedMovementByMetatileBehavior=92"
+)
 add_agbcc_module(B6241_NATIVE_PLAYERNOTONBIKEMOVING field_player_avatar_b6241_playernotonbikemoving NO_APPEND
     SOURCE field_player_avatar DEFINES B6241_NATIVE_PLAYERNOTONBIKEMOVING
     SYMBOL_SIZES
@@ -748,6 +753,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playerallowforcedmovementifmovingsamedirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_b6234_trydometatilebehaviorforcedmovement.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6234_after_trydometatilebehaviorforcedmovement)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6243_getforcedmovementbymetatilebehavior.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6243_after_getforcedmovementbymetatilebehavior)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementnone_b6154.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6154_avatar_after_forcedmovementnone)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doforcedmovementincurrentdirection_b6118.o\"(.text)\n"
@@ -1200,6 +1207,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6240_playcollisionsoundifnotfacingwarp.o"
         "${C_BUILD_DIR}/field_player_avatar_b6240_isplayerfacingsurfablefishablewater.o"
         "${C_BUILD_DIR}/field_player_avatar_b6241_playernotonbikemoving.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6243_getforcedmovementbymetatilebehavior.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1354,5 +1362,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6240_playcollisionsoundifnotfacingwarp.o"
         "${C_BUILD_DIR}/field_player_avatar_b6240_isplayerfacingsurfablefishablewater.o"
         "${C_BUILD_DIR}/field_player_avatar_b6241_playernotonbikemoving.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6243_getforcedmovementbymetatilebehavior.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
