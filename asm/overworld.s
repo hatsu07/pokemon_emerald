@@ -1689,21 +1689,7 @@ _08084E78: .4byte gSaveBlock1Ptr
 
 	.section .text.b6283_after_overworld_getflashlevel, "ax", %progbits
 
-	thumb_func_start SetCurrentMapLayout
-SetCurrentMapLayout:
-	push {lr}
-	ldr r1, _08084EA0
-	ldr r1, [r1]
-	strh r0, [r1, #0x32]
-	bl GetMapLayout
-	ldr r1, _08084EA4
-	str r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08084EA0: .4byte gSaveBlock1Ptr
-_08084EA4: .4byte gMapHeader
-	thumb_func_end SetCurrentMapLayout
+	.section .text.b6292_after_setcurrentmaplayout, "ax", %progbits
 
 
 	.section .text.overworld_after_setobjecteventloadflag, "ax", %progbits
@@ -2548,25 +2534,7 @@ _08085578:
 	bx r1
 	thumb_func_end Overworld_MapTypeAllowsTeleportAndFly
 
-	thumb_func_start IsMapTypeIndoors
-IsMapTypeIndoors:
-	push {lr}
-	lsls r0, r0, #0x18
-	movs r1, #0xf8
-	lsls r1, r1, #0x18
-	adds r0, r0, r1
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bls _08085590
-	movs r0, #0
-	b _08085592
-_08085590:
-	movs r0, #1
-_08085592:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsMapTypeIndoors
+	.section .text.b6292_after_ismaptypeindoors, "ax", %progbits
 
 	thumb_func_start GetSavedWarpRegionMapSectionId
 GetSavedWarpRegionMapSectionId:
@@ -2734,26 +2702,7 @@ _080856E4: .4byte sRuntimeWork14
 
 	.section .text.overworld_after_cb2_overworldbasic, "ax", %progbits
 
-	thumb_func_start IsUpdateLinkStateCBActive
-IsUpdateLinkStateCBActive:
-	push {lr}
-	ldr r0, _08085704
-	ldr r1, [r0]
-	ldr r0, _08085708
-	cmp r1, r0
-	beq _0808570C
-	movs r0, #0
-	b _0808570E
-	.align 2, 0
-_08085704: .4byte gMain
-_08085708: .4byte CB1_UpdateLinkState
-_0808570C:
-	movs r0, #1
-_0808570E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsUpdateLinkStateCBActive
+	.section .text.b6292_after_isupdatelinkstatecbactive, "ax", %progbits
 
 	thumb_func_start DoCB1_Overworld
 DoCB1_Overworld:
@@ -5763,27 +5712,7 @@ _080871D4: .4byte gLinkPlayerObjectEvents
 _080871D8: .4byte gObjectEvents
 	thumb_func_end GetSpriteForLinkedPlayer
 
-	thumb_func_start GetLinkPlayerCoords
-GetLinkPlayerCoords:
-	lsls r0, r0, #0x18
-	ldr r3, _080871FC
-	lsrs r0, r0, #0x16
-	adds r0, r0, r3
-	ldrb r3, [r0, #2]
-	lsls r0, r3, #3
-	adds r0, r0, r3
-	lsls r0, r0, #2
-	ldr r3, _08087200
-	adds r0, r0, r3
-	ldrh r3, [r0, #0x10]
-	strh r3, [r1]
-	ldrh r0, [r0, #0x12]
-	strh r0, [r2]
-	bx lr
-	.align 2, 0
-_080871FC: .4byte gLinkPlayerObjectEvents
-_08087200: .4byte gObjectEvents
-	thumb_func_end GetLinkPlayerCoords
+	.section .text.b6292_after_getlinkplayercoords, "ax", %progbits
 
 	thumb_func_start GetLinkPlayerFacingDirection
 GetLinkPlayerFacingDirection:

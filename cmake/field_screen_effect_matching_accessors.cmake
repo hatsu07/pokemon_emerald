@@ -49,6 +49,15 @@ add_agbcc_module(B6290_FIELD_SCREEN_EFFECT_DOSPINEXITWARP field_screen_effect_b6
 add_agbcc_module(B6290_FIELD_SCREEN_EFFECT_SCRIPT_FADEOUTMAPMUSIC field_screen_effect_b6290_script_fadeoutmapmusic NO_APPEND
     SOURCE field_screen_effect DEFINES B6290_FIELD_SCREEN_EFFECT_SCRIPT_FADEOUTMAPMUSIC
     SYMBOL_SIZES "Script_FadeOutMapMusic=24")
+add_agbcc_module(B6292_FIELD_SCREEN_EFFECT_TASK0A_NOP_FOR_A_WHILE field_screen_effect_b6292_task0a_nop_for_a_while NO_APPEND
+    SOURCE field_screen_effect DEFINES B6292_FIELD_SCREEN_EFFECT_TASK0A_NOP_FOR_A_WHILE
+    SYMBOL_SIZES "task0A_nop_for_a_while=28")
+add_agbcc_module(B6292_FIELD_SCREEN_EFFECT_WAITFORWEATHERFADEIN field_screen_effect_b6292_waitforweatherfadein NO_APPEND
+    SOURCE field_screen_effect DEFINES B6292_FIELD_SCREEN_EFFECT_WAITFORWEATHERFADEIN
+    SYMBOL_SIZES "WaitForWeatherFadeIn=24")
+add_agbcc_module(B6292_FIELD_SCREEN_EFFECT_FADEOUTORBEFFECT field_screen_effect_b6292_fadeoutorbeffect NO_APPEND
+    SOURCE field_screen_effect DEFINES B6292_FIELD_SCREEN_EFFECT_FADEOUTORBEFFECT
+    SYMBOL_SIZES "FadeOutOrbEffect=40")
 set(B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_screen_effect_matching_partial.ld")
 file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -64,10 +73,14 @@ file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_pal_fill_black)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_setplayervisibility.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.field_screen_effect_after_setplayervisibility)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6292_task0a_nop_for_a_while.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6292_after_task0a_nop_for_a_while)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6286_fieldcb_returntofieldopenstartmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_fieldcb_returntofieldopenstartmenu)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6283_palettefadeactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6283_after_palettefadeactive)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6292_waitforweatherfadein.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6292_after_waitforweatherfadein)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6290_dodoorwarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6290_after_dodoorwarp)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6286_dofallwarp.o\"(.text)\n"
@@ -84,6 +97,8 @@ file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6290_after_dospinenterwarp)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6290_dospinexitwarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6290_after_dospinexitwarp)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6292_fadeoutorbeffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6292_after_fadeoutorbeffect)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6290_script_fadeoutmapmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6290_after_script_fadeoutmapmusic)\n"
     "  }\n"
@@ -109,6 +124,9 @@ add_custom_command(
         "${C_BUILD_DIR}/field_screen_effect_b6290_dospinenterwarp.o"
         "${C_BUILD_DIR}/field_screen_effect_b6290_dospinexitwarp.o"
         "${C_BUILD_DIR}/field_screen_effect_b6290_script_fadeoutmapmusic.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6292_task0a_nop_for_a_while.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6292_waitforweatherfadein.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6292_fadeoutorbeffect.o"
     DEPENDS "${ASM_BUILD_DIR}/field_screen_effect.o"
         "${C_BUILD_DIR}/field_screen_effect_setplayervisibility.o"
         "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
@@ -127,4 +145,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_screen_effect_b6290_dospinenterwarp.o"
         "${C_BUILD_DIR}/field_screen_effect_b6290_dospinexitwarp.o"
         "${C_BUILD_DIR}/field_screen_effect_b6290_script_fadeoutmapmusic.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6292_task0a_nop_for_a_while.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6292_waitforweatherfadein.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6292_fadeoutorbeffect.o"
     VERBATIM)

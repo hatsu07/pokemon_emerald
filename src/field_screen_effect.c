@@ -1,3 +1,25 @@
+#if defined(B6292_FIELD_SCREEN_EFFECT_TASK0A_NOP_FOR_A_WHILE) || defined(B6292_FIELD_SCREEN_EFFECT_WAITFORWEATHERFADEIN) || defined(B6292_FIELD_SCREEN_EFFECT_FADEOUTORBEFFECT)
+typedef unsigned char B6292_u8;
+typedef signed char B6292_s8;
+typedef unsigned short B6292_u16;
+typedef signed short B6292_s16;
+typedef unsigned int B6292_u32;
+typedef signed int B6292_s32;
+
+#ifdef B6292_FIELD_SCREEN_EFFECT_TASK0A_NOP_FOR_A_WHILE
+extern int WaitForWeatherFadeIn(void);extern void DestroyTask(B6292_u8);
+void task0A_nop_for_a_while(B6292_u8 taskId) {if(WaitForWeatherFadeIn()==1)DestroyTask(taskId);}
+#endif
+#ifdef B6292_FIELD_SCREEN_EFFECT_WAITFORWEATHERFADEIN
+extern B6292_u8 IsWeatherNotFadingIn(void);
+B6292_u8 WaitForWeatherFadeIn(void) {B6292_u8 r=IsWeatherNotFadingIn();if(r==1)return 1;return 0;}
+#endif
+#ifdef B6292_FIELD_SCREEN_EFFECT_FADEOUTORBEFFECT
+extern void Task_OrbEffect(B6292_u8); extern B6292_u8 FindTaskIdByFunc(void (*)(B6292_u8));
+struct TaskView {B6292_u8 before[8]; B6292_s16 data[16];}; extern struct TaskView gTasks[];
+void FadeOutOrbEffect(void) {B6292_u8 id=FindTaskIdByFunc(Task_OrbEffect);gTasks[id].data[0]=6;}
+#endif
+#else
 #if defined(B6290_FIELD_SCREEN_EFFECT_PALETTE_BG_FADED_FILL_WHITE) || defined(B6290_FIELD_SCREEN_EFFECT_PALETTE_BG_FADED_FILL_BLACK) || defined(B6290_FIELD_SCREEN_EFFECT_DODOORWARP) || defined(B6290_FIELD_SCREEN_EFFECT_DOESCALATORWARP) || defined(B6290_FIELD_SCREEN_EFFECT_DOSPINENTERWARP) || defined(B6290_FIELD_SCREEN_EFFECT_DOSPINEXITWARP) || defined(B6290_FIELD_SCREEN_EFFECT_SCRIPT_FADEOUTMAPMUSIC)
 typedef unsigned char B6290_u8;
 typedef signed char B6290_s8;
@@ -121,3 +143,5 @@ void SetPlayerVisibility(u8 visible) { SetPlayerInvisibility(!visible); }
 #endif /* B6286 ROM-exact matching-C slices */
 
 #endif /* B6290 ROM-exact matching-C slices */
+
+#endif /* B6292 ROM-exact matching-C slices */

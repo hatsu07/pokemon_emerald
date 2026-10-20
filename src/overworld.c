@@ -1,3 +1,28 @@
+#if defined(B6292_OVERWORLD_SETCURRENTMAPLAYOUT) || defined(B6292_OVERWORLD_ISMAPTYPEINDOORS) || defined(B6292_OVERWORLD_ISUPDATELINKSTATECBACTIVE) || defined(B6292_OVERWORLD_GETLINKPLAYERCOORDS)
+typedef unsigned char B6292_u8;
+typedef signed char B6292_s8;
+typedef unsigned short B6292_u16;
+typedef signed short B6292_s16;
+typedef unsigned int B6292_u32;
+typedef signed int B6292_s32;
+
+#ifdef B6292_OVERWORLD_SETCURRENTMAPLAYOUT
+extern B6292_u8 *gSaveBlock1Ptr;extern B6292_u8 gMapHeader[];extern void *GetMapLayout(B6292_u32);
+void SetCurrentMapLayout(B6292_u32 layout) {*(B6292_u16 *)(gSaveBlock1Ptr+0x32)=layout;*(void **)gMapHeader=GetMapLayout(layout);}
+#endif
+#ifdef B6292_OVERWORLD_ISMAPTYPEINDOORS
+B6292_u8 IsMapTypeIndoors(B6292_u8 x) {B6292_u32 n=((B6292_u32)x<<24);B6292_u32 minus=0xf8;minus<<=24;n+=minus;n>>=24;if(n<=1)return 1;return 0;}
+#endif
+#ifdef B6292_OVERWORLD_ISUPDATELINKSTATECBACTIVE
+extern void (*gMain[])(void);extern void CB1_UpdateLinkState(void);
+B6292_u8 IsUpdateLinkStateCBActive(void) {if(gMain[0]==CB1_UpdateLinkState)return 1;return 0;}
+#endif
+#ifdef B6292_OVERWORLD_GETLINKPLAYERCOORDS
+struct Linked {B6292_u16 unused;B6292_u8 id;B6292_u8 pad;}; struct Object {B6292_u16 data[18];};
+extern struct Linked gLinkPlayerObjectEvents[];extern struct Object gObjectEvents[];
+void GetLinkPlayerCoords(B6292_u8 i,B6292_u16 *x,B6292_u16 *y){struct Object *o=&gObjectEvents[gLinkPlayerObjectEvents[i].id];*x=o->data[8];*y=o->data[9];}
+#endif
+#else
 #if defined(B6288_OVERWORLD_SETCONTINUEGAMEWARPTODYNAMICWARP) || defined(B6288_OVERWORLD_DO_LOAD_MAP_STUFF_LOOP)
 typedef unsigned char B6288_u8;
 typedef signed char B6288_s8;
@@ -582,3 +607,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6286 ROM-exact matching-C slices */
 
 #endif /* B6288 ROM-exact matching-C slices */
+
+#endif /* B6292 ROM-exact matching-C slices */

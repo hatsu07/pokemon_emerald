@@ -86,22 +86,7 @@ _080AE9E8:
 
 	.section .text.field_screen_effect_after_setplayervisibility, "ax", %progbits
 
-	thumb_func_start task0A_nop_for_a_while
-task0A_nop_for_a_while:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl WaitForWeatherFadeIn
-	cmp r0, #1
-	bne _080AEA1C
-	adds r0, r4, #0
-	bl DestroyTask
-_080AEA1C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end task0A_nop_for_a_while
+	.section .text.b6292_after_task0a_nop_for_a_while, "ax", %progbits
 
 	thumb_func_start FieldCB_ContinueScriptUnionRoom
 FieldCB_ContinueScriptUnionRoom:
@@ -846,22 +831,7 @@ _080AF008: .4byte Task_ReturnToFieldNoScript
 
 	.section .text.b6283_after_palettefadeactive, "ax", %progbits
 
-	thumb_func_start WaitForWeatherFadeIn
-WaitForWeatherFadeIn:
-	push {lr}
-	bl IsWeatherNotFadingIn
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _080AF02A
-	movs r0, #0
-	b _080AF02C
-_080AF02A:
-	movs r0, #1
-_080AF02C:
-	pop {r1}
-	bx r1
-	thumb_func_end WaitForWeatherFadeIn
+	.section .text.b6292_after_waitforweatherfadein, "ax", %progbits
 
 	thumb_func_start DoWarp
 DoWarp:
@@ -2593,26 +2563,7 @@ _080AFE7C:
 	.align 2, 0
 	thumb_func_end DoOrbEffect
 
-	thumb_func_start FadeOutOrbEffect
-FadeOutOrbEffect:
-	push {lr}
-	ldr r0, _080AFEA8
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080AFEAC
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	movs r0, #6
-	strh r0, [r1, #8]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AFEA8: .4byte Task_OrbEffect
-_080AFEAC: .4byte gTasks
-	thumb_func_end FadeOutOrbEffect
+	.section .text.b6292_after_fadeoutorbeffect, "ax", %progbits
 
 	.section .text.b6290_after_script_fadeoutmapmusic, "ax", %progbits
 

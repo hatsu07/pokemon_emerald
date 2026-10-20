@@ -263,6 +263,18 @@ add_agbcc_module(B6288_OVERWORLD_SETCONTINUEGAMEWARPTODYNAMICWARP overworld_b628
 add_agbcc_module(B6288_OVERWORLD_DO_LOAD_MAP_STUFF_LOOP overworld_b6288_do_load_map_stuff_loop NO_APPEND
     SOURCE overworld DEFINES B6288_OVERWORLD_DO_LOAD_MAP_STUFF_LOOP
     SYMBOL_SIZES "do_load_map_stuff_loop=24")
+add_agbcc_module(B6292_OVERWORLD_SETCURRENTMAPLAYOUT overworld_b6292_setcurrentmaplayout NO_APPEND
+    SOURCE overworld DEFINES B6292_OVERWORLD_SETCURRENTMAPLAYOUT
+    SYMBOL_SIZES "SetCurrentMapLayout=28")
+add_agbcc_module(B6292_OVERWORLD_ISMAPTYPEINDOORS overworld_b6292_ismaptypeindoors NO_APPEND
+    SOURCE overworld DEFINES B6292_OVERWORLD_ISMAPTYPEINDOORS
+    SYMBOL_SIZES "IsMapTypeIndoors=28")
+add_agbcc_module(B6292_OVERWORLD_ISUPDATELINKSTATECBACTIVE overworld_b6292_isupdatelinkstatecbactive NO_APPEND
+    SOURCE overworld DEFINES B6292_OVERWORLD_ISUPDATELINKSTATECBACTIVE
+    SYMBOL_SIZES "IsUpdateLinkStateCBActive=32")
+add_agbcc_module(B6292_OVERWORLD_GETLINKPLAYERCOORDS overworld_b6292_getlinkplayercoords NO_APPEND
+    SOURCE overworld DEFINES B6292_OVERWORLD_GETLINKPLAYERCOORDS
+    SYMBOL_SIZES "GetLinkPlayerCoords=40")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -306,6 +318,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084bd0)\n"
     "    \"${C_BUILD_DIR}/overworld_b6283_overworld_getflashlevel.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6283_after_overworld_getflashlevel)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6292_setcurrentmaplayout.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6292_after_setcurrentmaplayout)\n"
     "    \"${C_BUILD_DIR}/overworld_setobjecteventloadflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setobjecteventloadflag)\n"
     "    \"${C_BUILD_DIR}/overworld_getobjecteventloadflag.o\"(.text)\n"
@@ -328,8 +342,12 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getcurrentmaptype)\n"
     "    \"${C_BUILD_DIR}/overworld_getlastusedwarpmaptype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getlastusedwarpmaptype)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6292_ismaptypeindoors.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6292_after_ismaptypeindoors)\n"
     "    \"${C_BUILD_DIR}/overworld_cb2_overworldbasic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_cb2_overworldbasic)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6292_isupdatelinkstatecbactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6292_after_isupdatelinkstatecbactive)\n"
     "    \"${C_BUILD_DIR}/overworld_overworldbasic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworldbasic)\n"
     "    \"${C_BUILD_DIR}/overworld_resetsafarizoneflag.o\"(.text)\n"
@@ -414,6 +432,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_clearlinkplayereventobjects)\n"
     "    \"${C_BUILD_DIR}/overworld_zeroeventobject.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zeroeventobject)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6292_getlinkplayercoords.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6292_after_getlinkplayercoords)\n"
     "    \"${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_movementeventmodecb_ignored)\n"
     "    \"${C_BUILD_DIR}/overworld_facinghandler_donothing.o\"(.text)\n"
@@ -506,6 +526,10 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6286_facinghandler_forcedfacingchange.o"
         "${C_BUILD_DIR}/overworld_b6288_setcontinuegamewarptodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_b6288_do_load_map_stuff_loop.o"
+        "${C_BUILD_DIR}/overworld_b6292_setcurrentmaplayout.o"
+        "${C_BUILD_DIR}/overworld_b6292_ismaptypeindoors.o"
+        "${C_BUILD_DIR}/overworld_b6292_isupdatelinkstatecbactive.o"
+        "${C_BUILD_DIR}/overworld_b6292_getlinkplayercoords.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -585,4 +609,8 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6286_facinghandler_forcedfacingchange.o"
         "${C_BUILD_DIR}/overworld_b6288_setcontinuegamewarptodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_b6288_do_load_map_stuff_loop.o"
+        "${C_BUILD_DIR}/overworld_b6292_setcurrentmaplayout.o"
+        "${C_BUILD_DIR}/overworld_b6292_ismaptypeindoors.o"
+        "${C_BUILD_DIR}/overworld_b6292_isupdatelinkstatecbactive.o"
+        "${C_BUILD_DIR}/overworld_b6292_getlinkplayercoords.o"
     VERBATIM)
