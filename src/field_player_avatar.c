@@ -1487,3 +1487,40 @@ void Task_WaitStopSurfing(B6237_u8 taskId)
  }
 }
 #endif /* B6237_NATIVE_TASKWAITSTOPSURFING */
+
+#if defined(B6238_NATIVE_DOBOULDERDUST)
+typedef unsigned char B6238_u8;
+typedef unsigned short B6238_u16;
+typedef signed short B6238_s16;
+typedef unsigned int B6238_u32;
+extern B6238_u32 gFieldEffectArguments[];
+typedef struct {B6238_u8 before[5]; B6238_u8 oam_flags; B6238_u8 after[62];} B6238_Sprite;
+extern B6238_Sprite gSprites[];
+extern B6238_u8 EventObjectIsHeldMovementActive();
+extern B6238_u8 ObjectEventClearHeldMovementIfFinished();
+extern B6238_u8 EventObjectIsMovementOverridden();
+extern B6238_u8 GetWalkInPlaceNormalMovementAction();
+extern B6238_u8 GetWalkSlowMovementAction();
+extern void EventObjectSetHeldMovement();
+extern void FieldEffectStart();
+extern void PlaySE();
+B6238_u8 do_boulder_dust(B6238_u8 *task,B6238_u8 *player,B6238_u8 *boulder)
+{
+ if (EventObjectIsHeldMovementActive(player)) ObjectEventClearHeldMovementIfFinished(player);
+ if (EventObjectIsHeldMovementActive(boulder)) ObjectEventClearHeldMovementIfFinished(boulder);
+ if (!EventObjectIsMovementOverridden(player) && !EventObjectIsMovementOverridden(boulder)) {
+  ObjectEventClearHeldMovementIfFinished(player);
+  ObjectEventClearHeldMovementIfFinished(boulder);
+  EventObjectSetHeldMovement(player,GetWalkInPlaceNormalMovementAction(task[12]));
+  EventObjectSetHeldMovement(boulder,GetWalkSlowMovementAction(task[12]));
+  gFieldEffectArguments[0]=(B6238_s16)*(B6238_u16 *)(boulder+16);
+  gFieldEffectArguments[1]=(B6238_s16)*(B6238_u16 *)(boulder+18);
+  gFieldEffectArguments[2]=boulder[11]>>4;
+  gFieldEffectArguments[3]=((B6238_u32)gSprites[boulder[4]].oam_flags<<28)>>30;
+  FieldEffectStart(10);
+  PlaySE(214);
+  ++*(B6238_u16 *)(task+8);
+ }
+ return 0;
+}
+#endif /* B6238_NATIVE_DOBOULDERDUST */

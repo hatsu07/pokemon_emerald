@@ -1,3 +1,8 @@
+add_agbcc_module(B6238_NATIVE_DOBOULDERDUST field_player_avatar_b6238_doboulderdust NO_APPEND
+    SOURCE field_player_avatar DEFINES B6238_NATIVE_DOBOULDERDUST
+    SYMBOL_SIZES
+        "do_boulder_dust=192"
+)
 add_agbcc_module(B6237_NATIVE_TASKWAITSTOPSURFING field_player_avatar_b6237_taskwaitstopsurfing NO_APPEND
     SOURCE field_player_avatar DEFINES B6237_NATIVE_TASKWAITSTOPSURFING
     SYMBOL_SIZES
@@ -919,6 +924,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6138_avatar_after_taskbumpboulder)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_pushboulderstart_b6122.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6122_avatar_after_pushboulderstart)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6238_doboulderdust.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6238_after_doboulderdust)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_pushboulderend_b6139.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6139_avatar_after_pushboulderend)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o\"(.text)\n"
@@ -1144,6 +1151,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6234_trydometatilebehaviorforcedmovement.o"
         "${C_BUILD_DIR}/field_player_avatar_b6236_playerstep.o"
         "${C_BUILD_DIR}/field_player_avatar_b6237_taskwaitstopsurfing.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6238_doboulderdust.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1291,5 +1299,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6234_trydometatilebehaviorforcedmovement.o"
         "${C_BUILD_DIR}/field_player_avatar_b6236_playerstep.o"
         "${C_BUILD_DIR}/field_player_avatar_b6237_taskwaitstopsurfing.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6238_doboulderdust.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
