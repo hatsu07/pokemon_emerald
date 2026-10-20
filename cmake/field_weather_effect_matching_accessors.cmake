@@ -68,6 +68,27 @@ add_agbcc_module(B6290_FIELD_WEATHER_EFFECT_SETSAV1WEATHERFROMCURRMAPHEADER fiel
 add_agbcc_module(B6290_FIELD_WEATHER_EFFECT_UPDATERAINCOUNTER field_weather_effect_b6290_updateraincounter NO_APPEND
     SOURCE field_weather_effect DEFINES B6290_FIELD_WEATHER_EFFECT_UPDATERAINCOUNTER
     SYMBOL_SIZES "UpdateRainCounter=32")
+add_agbcc_module(B6294_FIELD_WEATHER_EFFECT_LIGHTRAIN_INITALL field_weather_effect_b6294_lightrain_initall NO_APPEND
+    SOURCE field_weather_effect DEFINES B6294_FIELD_WEATHER_EFFECT_LIGHTRAIN_INITALL
+    SYMBOL_SIZES "LightRain_InitAll=48")
+add_agbcc_module(B6294_FIELD_WEATHER_EFFECT_SNOW_MAIN field_weather_effect_b6294_snow_main NO_APPEND
+    SOURCE field_weather_effect DEFINES B6294_FIELD_WEATHER_EFFECT_SNOW_MAIN
+    SYMBOL_SIZES "Snow_Main=60")
+add_agbcc_module(B6294_FIELD_WEATHER_EFFECT_MEDRAIN_INITALL field_weather_effect_b6294_medrain_initall NO_APPEND
+    SOURCE field_weather_effect DEFINES B6294_FIELD_WEATHER_EFFECT_MEDRAIN_INITALL
+    SYMBOL_SIZES "MedRain_InitAll=48")
+add_agbcc_module(B6294_FIELD_WEATHER_EFFECT_HEAVYRAIN_INITALL field_weather_effect_b6294_heavyrain_initall NO_APPEND
+    SOURCE field_weather_effect DEFINES B6294_FIELD_WEATHER_EFFECT_HEAVYRAIN_INITALL
+    SYMBOL_SIZES "HeavyRain_InitAll=48")
+add_agbcc_module(B6294_FIELD_WEATHER_EFFECT_FOG1_INITALL field_weather_effect_b6294_fog1_initall NO_APPEND
+    SOURCE field_weather_effect DEFINES B6294_FIELD_WEATHER_EFFECT_FOG1_INITALL
+    SYMBOL_SIZES "Fog1_InitAll=48")
+add_agbcc_module(B6294_FIELD_WEATHER_EFFECT_FOG2_INITALL field_weather_effect_b6294_fog2_initall NO_APPEND
+    SOURCE field_weather_effect DEFINES B6294_FIELD_WEATHER_EFFECT_FOG2_INITALL
+    SYMBOL_SIZES "Fog2_InitAll=48")
+add_agbcc_module(B6294_FIELD_WEATHER_EFFECT_SANDSTORM_INITALL field_weather_effect_b6294_sandstorm_initall NO_APPEND
+    SOURCE field_weather_effect DEFINES B6294_FIELD_WEATHER_EFFECT_SANDSTORM_INITALL
+    SYMBOL_SIZES "Sandstorm_InitAll=48")
 set(B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_weather_effect_matching_partial.ld")
 file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -91,14 +112,28 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6088_weather_after_sunny_finish)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6286_startdroughtweatherblend.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6286_after_startdroughtweatherblend)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6294_lightrain_initall.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_lightrain_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6290_waitrainsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6290_after_waitrainsprite)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6286_loadrainspritesheet.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6286_after_loadrainspritesheet)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6294_snow_main.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_snow_main)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6294_medrain_initall.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_medrain_initall)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6294_heavyrain_initall.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_heavyrain_initall)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6294_fog1_initall.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_fog1_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_ash_initall_b6098.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6098_weather_after_ash_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6286_loadashspritesheet.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6286_after_loadashspritesheet)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6294_fog2_initall.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_fog2_initall)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6294_sandstorm_initall.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_sandstorm_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6290_waitsandswirlspriteentrance.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6290_after_waitsandswirlspriteentrance)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6290_shade_initvars.o\"(.text)\n"
@@ -161,6 +196,13 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6290_setsav1weather.o"
         "${C_BUILD_DIR}/field_weather_effect_b6290_setsav1weatherfromcurrmapheader.o"
         "${C_BUILD_DIR}/field_weather_effect_b6290_updateraincounter.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_lightrain_initall.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_snow_main.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_medrain_initall.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_heavyrain_initall.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_fog1_initall.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_fog2_initall.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_sandstorm_initall.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
@@ -190,4 +232,11 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6290_setsav1weather.o"
         "${C_BUILD_DIR}/field_weather_effect_b6290_setsav1weatherfromcurrmapheader.o"
         "${C_BUILD_DIR}/field_weather_effect_b6290_updateraincounter.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_lightrain_initall.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_snow_main.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_medrain_initall.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_heavyrain_initall.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_fog1_initall.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_fog2_initall.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6294_sandstorm_initall.o"
     VERBATIM)

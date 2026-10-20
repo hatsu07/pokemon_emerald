@@ -410,25 +410,7 @@ _080843F2:
 
 	.section .text.b6283_after_overworld_getmapheaderbygroupandid, "ax", %progbits
 
-	thumb_func_start GetDestinationWarpMapHeader
-GetDestinationWarpMapHeader:
-	push {lr}
-	ldr r1, _08084430
-	movs r0, #0
-	ldrsb r0, [r1, r0]
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldrb r1, [r1, #1]
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	bl Overworld_GetMapHeaderByGroupAndId
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08084430: .4byte sWarpDestination
-	thumb_func_end GetDestinationWarpMapHeader
+	.section .text.b6294_after_getdestinationwarpmapheader, "ax", %progbits
 
 	thumb_func_start LoadCurrentMapData
 LoadCurrentMapData:
@@ -1576,25 +1558,7 @@ _08084DB0:
 	.align 2, 0
 	thumb_func_end GetAdjustedInitialDirection
 
-	thumb_func_start GetCenterScreenMetatileBehavior
-GetCenterScreenMetatileBehavior:
-	push {lr}
-	ldr r0, _08084DD8
-	ldr r1, [r0]
-	movs r2, #0
-	ldrsh r0, [r1, r2]
-	adds r0, #7
-	movs r2, #2
-	ldrsh r1, [r1, r2]
-	adds r1, #7
-	bl MapGridGetMetatileBehaviorAt
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08084DD8: .4byte gSaveBlock1Ptr
-	thumb_func_end GetCenterScreenMetatileBehavior
+	.section .text.b6294_after_getcenterscreenmetatilebehavior, "ax", %progbits
 
 	thumb_func_start Overworld_IsBikingAllowed
 Overworld_IsBikingAllowed:
@@ -2536,71 +2500,11 @@ _08085578:
 
 	.section .text.b6292_after_ismaptypeindoors, "ax", %progbits
 
-	thumb_func_start GetSavedWarpRegionMapSectionId
-GetSavedWarpRegionMapSectionId:
-	push {lr}
-	ldr r0, _080855BC
-	ldr r1, [r0]
-	movs r0, #0x14
-	ldrsb r0, [r1, r0]
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldrb r1, [r1, #0x15]
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	bl Overworld_GetMapHeaderByGroupAndId
-	ldrb r0, [r0, #0x14]
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080855BC: .4byte gSaveBlock1Ptr
-	thumb_func_end GetSavedWarpRegionMapSectionId
+	.section .text.b6294_after_getsavedwarpregionmapsectionid, "ax", %progbits
 
-	thumb_func_start GetCurrentRegionMapSectionId
-GetCurrentRegionMapSectionId:
-	push {lr}
-	ldr r0, _080855E4
-	ldr r1, [r0]
-	movs r0, #4
-	ldrsb r0, [r1, r0]
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldrb r1, [r1, #5]
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	bl Overworld_GetMapHeaderByGroupAndId
-	ldrb r0, [r0, #0x14]
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080855E4: .4byte gSaveBlock1Ptr
-	thumb_func_end GetCurrentRegionMapSectionId
+	.section .text.b6294_after_getcurrentregionmapsectionid, "ax", %progbits
 
-	thumb_func_start GetCurrentMapBattleScene
-GetCurrentMapBattleScene:
-	push {lr}
-	ldr r0, _0808560C
-	ldr r1, [r0]
-	movs r0, #4
-	ldrsb r0, [r1, r0]
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldrb r1, [r1, #5]
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	bl Overworld_GetMapHeaderByGroupAndId
-	ldrb r0, [r0, #0x1b]
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808560C: .4byte gSaveBlock1Ptr
-	thumb_func_end GetCurrentMapBattleScene
+	.section .text.b6294_after_getcurrentmapbattlescene, "ax", %progbits
 
 	thumb_func_start InitOverworldBgs
 InitOverworldBgs:
@@ -2746,24 +2650,7 @@ _08085762:
 	.align 2, 0
 	thumb_func_end DoCB1_Overworld
 
-	thumb_func_start CB1_Overworld
-CB1_Overworld:
-	push {lr}
-	ldr r2, _08085784
-	ldr r1, [r2, #4]
-	ldr r0, _08085788
-	cmp r1, r0
-	bne _08085780
-	ldrh r0, [r2, #0x2e]
-	ldrh r1, [r2, #0x2c]
-	bl DoCB1_Overworld
-_08085780:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08085784: .4byte gMain
-_08085788: .4byte CB2_Overworld
-	thumb_func_end CB1_Overworld
+	.section .text.b6294_after_cb1_overworld, "ax", %progbits
 
 	.section .text.overworld_after_overworldbasic, "ax", %progbits
 
@@ -3004,22 +2891,7 @@ _080859D4: .4byte CB1_Overworld
 _080859D8: .4byte CB2_Overworld
 	thumb_func_end CB2_ReturnToFieldContestHall
 
-	thumb_func_start CB2_ReturnToFieldCableClub
-CB2_ReturnToFieldCableClub:
-	push {lr}
-	bl FieldClearVBlankHBlankCallbacks
-	ldr r0, _080859F4
-	ldr r1, _080859F8
-	str r1, [r0]
-	ldr r0, _080859FC
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080859F4: .4byte gFieldCallback
-_080859F8: .4byte FieldCB_ReturnToFieldWirelessLink
-_080859FC: .4byte CB2_LoadMapOnReturnToFieldCableClub
-	thumb_func_end CB2_ReturnToFieldCableClub
+	.section .text.b6294_after_cb2_returntofieldcableclub, "ax", %progbits
 
 	thumb_func_start CB2_LoadMapOnReturnToFieldCableClub
 CB2_LoadMapOnReturnToFieldCableClub:

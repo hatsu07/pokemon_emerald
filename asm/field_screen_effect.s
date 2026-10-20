@@ -103,23 +103,7 @@ FieldCB_ContinueScriptUnionRoom:
 _080AEA40: .4byte task0A_nop_for_a_while
 	thumb_func_end FieldCB_ContinueScriptUnionRoom
 
-	thumb_func_start task0A_asap_script_env_2_enable_and_set_ctx_running
-task0A_asap_script_env_2_enable_and_set_ctx_running:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl WaitForWeatherFadeIn
-	cmp r0, #1
-	bne _080AEA5C
-	adds r0, r4, #0
-	bl DestroyTask
-	bl EnableBothScriptContexts
-_080AEA5C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end task0A_asap_script_env_2_enable_and_set_ctx_running
+	.section .text.b6294_after_task0a_asap_script_env_2_enable_and_set_ctx_running, "ax", %progbits
 
 	thumb_func_start FieldCallback_ReturnToEventScript2
 FieldCallback_ReturnToEventScript2:
@@ -136,19 +120,7 @@ FieldCallback_ReturnToEventScript2:
 _080AEA80: .4byte task0A_asap_script_env_2_enable_and_set_ctx_running
 	thumb_func_end FieldCallback_ReturnToEventScript2
 
-	thumb_func_start FieldCB_ContinueScript
-FieldCB_ContinueScript:
-	push {lr}
-	bl ScriptContext2_Enable
-	bl pal_fill_black
-	ldr r0, _080AEA9C
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AEA9C: .4byte task0A_asap_script_env_2_enable_and_set_ctx_running
-	thumb_func_end FieldCB_ContinueScript
+	.section .text.b6294_after_fieldcb_continuescript, "ax", %progbits
 
 	thumb_func_start Task_ReturnToFieldCableLink
 Task_ReturnToFieldCableLink:
@@ -744,40 +716,9 @@ _080AEF56:
 	bx r0
 	thumb_func_end Task_ExitNonDoor
 
-	thumb_func_start Task_WaitForFadeShowStartMenu
-Task_WaitForFadeShowStartMenu:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl WaitForWeatherFadeIn
-	cmp r0, #1
-	bne _080AEF78
-	adds r0, r4, #0
-	bl DestroyTask
-	ldr r0, _080AEF80
-	movs r1, #0x50
-	bl CreateTask
-_080AEF78:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AEF80: .4byte Task_ShowStartMenu
-	thumb_func_end Task_WaitForFadeShowStartMenu
+	.section .text.b6294_after_task_waitforfadeshowstartmenu, "ax", %progbits
 
-	thumb_func_start ReturnToFieldOpenStartMenu
-ReturnToFieldOpenStartMenu:
-	push {lr}
-	bl pal_fill_black
-	ldr r0, _080AEF9C
-	movs r1, #0x50
-	bl CreateTask
-	bl ScriptContext2_Enable
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AEF9C: .4byte Task_WaitForFadeShowStartMenu
-	thumb_func_end ReturnToFieldOpenStartMenu
+	.section .text.b6294_after_returntofieldopenstartmenu, "ax", %progbits
 
 	.section .text.b6286_after_fieldcb_returntofieldopenstartmenu, "ax", %progbits
 
@@ -800,19 +741,7 @@ _080AEFC8:
 	.align 2, 0
 	thumb_func_end Task_ReturnToFieldNoScript
 
-	thumb_func_start FieldCB_ReturnToFieldNoScript
-FieldCB_ReturnToFieldNoScript:
-	push {lr}
-	bl ScriptContext2_Enable
-	bl pal_fill_black
-	ldr r0, _080AEFE8
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AEFE8: .4byte Task_ReturnToFieldNoScript
-	thumb_func_end FieldCB_ReturnToFieldNoScript
+	.section .text.b6294_after_fieldcb_returntofieldnoscript, "ax", %progbits
 
 	thumb_func_start FieldCB_ReturnToFieldNoScriptCheckMusic
 FieldCB_ReturnToFieldNoScriptCheckMusic:
@@ -957,24 +886,7 @@ _080AF1AC: .4byte gFieldCallback
 _080AF1B0: .4byte FieldCB_MossdeepGymWarpExit
 	thumb_func_end DoMossdeepGymWarp
 
-	thumb_func_start DoPortholeWarp
-DoPortholeWarp:
-	push {lr}
-	bl ScriptContext2_Enable
-	bl WarpFadeScreen
-	ldr r0, _080AF1D0
-	movs r1, #0xa
-	bl CreateTask
-	ldr r1, _080AF1D4
-	ldr r0, _080AF1D8
-	str r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AF1D0: .4byte Task_WarpAndLoadMap
-_080AF1D4: .4byte gFieldCallback
-_080AF1D8: .4byte FieldCB_ShowPortholeView
-	thumb_func_end DoPortholeWarp
+	.section .text.b6294_after_doportholewarp, "ax", %progbits
 
 	thumb_func_start Task_DoCableClubWarp
 Task_DoCableClubWarp:
@@ -1430,36 +1342,7 @@ _080AF58C: .4byte FieldCB_WarpExitFadeFromBlack
 _080AF590: .4byte task0A_fade_n_map_maybe
 	thumb_func_end DoContestHallWarp
 
-	thumb_func_start SetFlashScanlineEffectWindowBoundary
-SetFlashScanlineEffectWindowBoundary:
-	push {lr}
-	cmp r1, #0xa0
-	bhi _080AF5BC
-	cmp r2, #0
-	bge _080AF5A0
-	movs r2, #0
-_080AF5A0:
-	cmp r2, #0xff
-	ble _080AF5A6
-	movs r2, #0xff
-_080AF5A6:
-	cmp r3, #0
-	bge _080AF5AC
-	movs r3, #0
-_080AF5AC:
-	cmp r3, #0xff
-	ble _080AF5B2
-	movs r3, #0xff
-_080AF5B2:
-	lsls r1, r1, #1
-	adds r1, r1, r0
-	lsls r0, r2, #8
-	orrs r0, r3
-	strh r0, [r1]
-_080AF5BC:
-	pop {r0}
-	bx r0
-	thumb_func_end SetFlashScanlineEffectWindowBoundary
+	.section .text.b6294_after_setflashscanlineeffectwindowboundary, "ax", %progbits
 
 	thumb_func_start SetFlashScanlineEffectWindowBoundaries
 SetFlashScanlineEffectWindowBoundaries:
@@ -1834,46 +1717,9 @@ _080AF886:
 	bx r0
 	thumb_func_end UpdateFlash2LevelEffect
 
-	thumb_func_start Task_WaitForFlashUpdate
-Task_WaitForFlashUpdate:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _080AF8B0
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _080AF8A8
-	bl EnableBothScriptContexts
-	adds r0, r4, #0
-	bl DestroyTask
-_080AF8A8:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AF8B0: .4byte UpdateFlashLevelEffect
-	thumb_func_end Task_WaitForFlashUpdate
+	.section .text.b6294_after_task_waitforflashupdate, "ax", %progbits
 
-	thumb_func_start StartWaitForFlashUpdate
-StartWaitForFlashUpdate:
-	push {r4, lr}
-	ldr r4, _080AF8D4
-	adds r0, r4, #0
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _080AF8CC
-	adds r0, r4, #0
-	movs r1, #0x50
-	bl CreateTask
-_080AF8CC:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AF8D4: .4byte Task_WaitForFlashUpdate
-	thumb_func_end StartWaitForFlashUpdate
+	.section .text.b6294_after_startwaitforflashupdate, "ax", %progbits
 
 	thumb_func_start StartUpdateFlashLevelEffect
 StartUpdateFlashLevelEffect:
@@ -2017,66 +1863,9 @@ _080AF9B2:
 _080AF9E0: .4byte sFlashLevelToRadius
 	thumb_func_end AnimateFlash
 
-	thumb_func_start WriteFlashScanlineEffectBuffer
-WriteFlashScanlineEffectBuffer:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0
-	beq _080AFA12
-	ldr r4, _080AFA18
-	ldr r1, _080AFA1C
-	lsls r0, r0, #1
-	adds r0, r0, r1
-	ldrh r3, [r0]
-	adds r0, r4, #0
-	movs r1, #0x78
-	movs r2, #0x50
-	bl SetFlashScanlineEffectWindowBoundaries
-	movs r0, #0xf0
-	lsls r0, r0, #3
-	adds r1, r4, r0
-	movs r2, #0xf0
-	lsls r2, r2, #1
-	adds r0, r4, #0
-	bl CpuFastSet
-_080AFA12:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AFA18: .4byte gScanlineEffectRegBuffers
-_080AFA1C: .4byte sFlashLevelToRadius
-	thumb_func_end WriteFlashScanlineEffectBuffer
+	.section .text.b6294_after_writeflashscanlineeffectbuffer, "ax", %progbits
 
-	thumb_func_start WriteBattlePyramidViewScanlineEffectBuffer
-WriteBattlePyramidViewScanlineEffectBuffer:
-	push {r4, lr}
-	ldr r4, _080AFA50
-	ldr r0, _080AFA54
-	ldr r0, [r0]
-	ldr r1, _080AFA58
-	adds r0, r0, r1
-	ldrb r3, [r0]
-	adds r0, r4, #0
-	movs r1, #0x78
-	movs r2, #0x50
-	bl SetFlashScanlineEffectWindowBoundaries
-	movs r0, #0xf0
-	lsls r0, r0, #3
-	adds r1, r4, r0
-	movs r2, #0xf0
-	lsls r2, r2, #1
-	adds r0, r4, #0
-	bl CpuFastSet
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AFA50: .4byte gScanlineEffectRegBuffers
-_080AFA54: .4byte gSaveBlock2Ptr
-_080AFA58: .4byte 0x00000E68
-	thumb_func_end WriteBattlePyramidViewScanlineEffectBuffer
+	.section .text.b6294_after_writebattlepyramidviewscanlineeffectbuffer, "ax", %progbits
 
 	thumb_func_start Task_SpinEnterWarp
 Task_SpinEnterWarp:
@@ -2567,22 +2356,4 @@ _080AFE7C:
 
 	.section .text.b6290_after_script_fadeoutmapmusic, "ax", %progbits
 
-	thumb_func_start Task_EnableScriptAfterMusicFade
-Task_EnableScriptAfterMusicFade:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl BGMusicStopped
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _080AFEE4
-	adds r0, r4, #0
-	bl DestroyTask
-	bl EnableBothScriptContexts
-_080AFEE4:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Task_EnableScriptAfterMusicFade
+	.section .text.b6294_after_task_enablescriptaftermusicfade, "ax", %progbits

@@ -1,3 +1,40 @@
+#if defined(B6294_OVERWORLD_GETDESTINATIONWARPMAPHEADER) || defined(B6294_OVERWORLD_GETCENTERSCREENMETATILEBEHAVIOR) || defined(B6294_OVERWORLD_GETSAVEDWARPREGIONMAPSECTIONID) || defined(B6294_OVERWORLD_GETCURRENTREGIONMAPSECTIONID) || defined(B6294_OVERWORLD_GETCURRENTMAPBATTLESCENE) || defined(B6294_OVERWORLD_CB1_OVERWORLD) || defined(B6294_OVERWORLD_CB2_RETURNTOFIELDCABLECLUB)
+typedef unsigned char B6294_u8;
+typedef signed char B6294_s8;
+typedef unsigned short B6294_u16;
+typedef signed short B6294_s16;
+typedef unsigned int B6294_u32;
+typedef signed int B6294_s32;
+
+#ifdef B6294_OVERWORLD_GETDESTINATIONWARPMAPHEADER
+extern B6294_u8 sWarpDestination[];extern B6294_u8 *Overworld_GetMapHeaderByGroupAndId(B6294_u16,B6294_u16);
+B6294_u8 *GetDestinationWarpMapHeader(void){B6294_u16 a=(B6294_u16)(B6294_s8)sWarpDestination[0];B6294_u16 b=(B6294_u16)(B6294_s8)sWarpDestination[1];return Overworld_GetMapHeaderByGroupAndId(a,b);}
+#endif
+#ifdef B6294_OVERWORLD_GETCENTERSCREENMETATILEBEHAVIOR
+extern B6294_u8 *gSaveBlock1Ptr;extern B6294_u16 MapGridGetMetatileBehaviorAt(int,int);
+B6294_u16 GetCenterScreenMetatileBehavior(void){B6294_s16 x=*(B6294_s16 *)(gSaveBlock1Ptr);B6294_s16 y=*(B6294_s16 *)(gSaveBlock1Ptr+2);return MapGridGetMetatileBehaviorAt(x+7,y+7);}
+#endif
+#ifdef B6294_OVERWORLD_GETSAVEDWARPREGIONMAPSECTIONID
+extern B6294_u8 *gSaveBlock1Ptr;extern B6294_u8 *Overworld_GetMapHeaderByGroupAndId(B6294_u16,B6294_u16);
+B6294_u8 GetSavedWarpRegionMapSectionId(void){B6294_u16 group=(B6294_u16)(B6294_s8)gSaveBlock1Ptr[20];B6294_u16 map=(B6294_u16)(B6294_s8)gSaveBlock1Ptr[21];B6294_u8 *header=Overworld_GetMapHeaderByGroupAndId(group,map);return header[20];}
+#endif
+#ifdef B6294_OVERWORLD_GETCURRENTREGIONMAPSECTIONID
+extern B6294_u8 *gSaveBlock1Ptr;extern B6294_u8 *Overworld_GetMapHeaderByGroupAndId(B6294_u16,B6294_u16);
+B6294_u8 GetCurrentRegionMapSectionId(void){B6294_u16 group=(B6294_u16)(B6294_s8)gSaveBlock1Ptr[4];B6294_u16 map=(B6294_u16)(B6294_s8)gSaveBlock1Ptr[5];B6294_u8 *header=Overworld_GetMapHeaderByGroupAndId(group,map);return header[20];}
+#endif
+#ifdef B6294_OVERWORLD_GETCURRENTMAPBATTLESCENE
+extern B6294_u8 *gSaveBlock1Ptr;extern B6294_u8 *Overworld_GetMapHeaderByGroupAndId(B6294_u16,B6294_u16);
+B6294_u8 GetCurrentMapBattleScene(void){B6294_u16 group=(B6294_u16)(B6294_s8)gSaveBlock1Ptr[4];B6294_u16 map=(B6294_u16)(B6294_s8)gSaveBlock1Ptr[5];B6294_u8 *header=Overworld_GetMapHeaderByGroupAndId(group,map);return header[27];}
+#endif
+#ifdef B6294_OVERWORLD_CB1_OVERWORLD
+struct Main {B6294_u32 skip;void (*cb2)(void);B6294_u8 a[0x24];B6294_u16 keys;B6294_u16 keysNew;};extern struct Main gMain;extern void CB2_Overworld(void);extern void DoCB1_Overworld(B6294_u16,B6294_u16);
+void CB1_Overworld(void){if(gMain.cb2==CB2_Overworld)DoCB1_Overworld(gMain.keysNew,gMain.keys);}
+#endif
+#ifdef B6294_OVERWORLD_CB2_RETURNTOFIELDCABLECLUB
+extern void FieldClearVBlankHBlankCallbacks(void);extern void (*gFieldCallback)(void);extern void FieldCB_ReturnToFieldWirelessLink(void);extern void CB2_LoadMapOnReturnToFieldCableClub(void);extern void SetMainCallback2(void (*)(void));
+void CB2_ReturnToFieldCableClub(void){FieldClearVBlankHBlankCallbacks();gFieldCallback=FieldCB_ReturnToFieldWirelessLink;SetMainCallback2(CB2_LoadMapOnReturnToFieldCableClub);}
+#endif
+#else
 #if defined(B6292_OVERWORLD_SETCURRENTMAPLAYOUT) || defined(B6292_OVERWORLD_ISMAPTYPEINDOORS) || defined(B6292_OVERWORLD_ISUPDATELINKSTATECBACTIVE) || defined(B6292_OVERWORLD_GETLINKPLAYERCOORDS)
 typedef unsigned char B6292_u8;
 typedef signed char B6292_s8;
@@ -609,3 +646,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6288 ROM-exact matching-C slices */
 
 #endif /* B6292 ROM-exact matching-C slices */
+
+#endif /* B6294 ROM-exact matching-C slices */

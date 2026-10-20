@@ -599,31 +599,7 @@ _080AC288: .4byte 0x000006C1
 _080AC28C: .4byte 0x000006C2
 	thumb_func_end LightRain_InitVars
 
-	thumb_func_start LightRain_InitAll
-LightRain_InitAll:
-	push {r4, lr}
-	bl LightRain_InitVars
-	ldr r0, _080AC2B8
-	ldr r1, [r0]
-	ldr r2, _080AC2BC
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080AC2B0
-	adds r4, r1, r2
-_080AC2A6:
-	bl LightRain_Main
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _080AC2A6
-_080AC2B0:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AC2B8: .4byte gWeatherPtr
-_080AC2BC: .4byte 0x000006D2
-	thumb_func_end LightRain_InitAll
+	.section .text.b6294_after_lightrain_initall, "ax", %progbits
 
 	thumb_func_start LightRain_Main
 LightRain_Main:
@@ -1452,36 +1428,7 @@ _080AC93C: .4byte 0x000006D2
 _080AC940: .4byte 0x000006E4
 	thumb_func_end Snow_InitAll
 
-	thumb_func_start Snow_Main
-Snow_Main:
-	push {r4, r5, lr}
-	ldr r0, _080AC974
-	ldr r5, [r0]
-	ldr r0, _080AC978
-	adds r4, r5, r0
-	ldrh r0, [r4]
-	cmp r0, #0
-	bne _080AC96C
-	bl UpdateVisibleSnowflakeSprites
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _080AC96C
-	ldr r0, _080AC97C
-	adds r1, r5, r0
-	movs r0, #1
-	strb r0, [r1]
-	ldrh r0, [r4]
-	adds r0, #1
-	strh r0, [r4]
-_080AC96C:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AC974: .4byte gWeatherPtr
-_080AC978: .4byte 0x000006CC
-_080AC97C: .4byte 0x000006D2
-	thumb_func_end Snow_Main
+	.section .text.b6294_after_snow_main, "ax", %progbits
 
 	thumb_func_start Snow_Finish
 Snow_Finish:
@@ -2032,31 +1979,7 @@ _080ACDAC: .4byte 0x000006C1
 _080ACDB0: .4byte 0x000006ED
 	thumb_func_end MedRain_InitVars
 
-	thumb_func_start MedRain_InitAll
-MedRain_InitAll:
-	push {r4, lr}
-	bl MedRain_InitVars
-	ldr r0, _080ACDDC
-	ldr r1, [r0]
-	ldr r2, _080ACDE0
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080ACDD4
-	adds r4, r1, r2
-_080ACDCA:
-	bl Rain_Main
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _080ACDCA
-_080ACDD4:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ACDDC: .4byte gWeatherPtr
-_080ACDE0: .4byte 0x000006D2
-	thumb_func_end MedRain_InitAll
+	.section .text.b6294_after_medrain_initall, "ax", %progbits
 
 	thumb_func_start HeavyRain_InitVars
 HeavyRain_InitVars:
@@ -2109,31 +2032,7 @@ _080ACE48: .4byte 0x000006D9
 _080ACE4C: .4byte 0x000006C2
 	thumb_func_end HeavyRain_InitVars
 
-	thumb_func_start HeavyRain_InitAll
-HeavyRain_InitAll:
-	push {r4, lr}
-	bl HeavyRain_InitVars
-	ldr r0, _080ACE78
-	ldr r1, [r0]
-	ldr r2, _080ACE7C
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080ACE70
-	adds r4, r1, r2
-_080ACE66:
-	bl Rain_Main
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _080ACE66
-_080ACE70:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ACE78: .4byte gWeatherPtr
-_080ACE7C: .4byte 0x000006D2
-	thumb_func_end HeavyRain_InitAll
+	.section .text.b6294_after_heavyrain_initall, "ax", %progbits
 
 	thumb_func_start Rain_Main
 Rain_Main:
@@ -2772,31 +2671,7 @@ _080AD3B4: .4byte 0x000006C2
 _080AD3B8: .4byte 0x000006FB
 	thumb_func_end Fog1_InitVars
 
-	thumb_func_start Fog1_InitAll
-Fog1_InitAll:
-	push {r4, lr}
-	bl Fog1_InitVars
-	ldr r0, _080AD3E4
-	ldr r1, [r0]
-	ldr r2, _080AD3E8
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080AD3DC
-	adds r4, r1, r2
-_080AD3D2:
-	bl Fog1_Main
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _080AD3D2
-_080AD3DC:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AD3E4: .4byte gWeatherPtr
-_080AD3E8: .4byte 0x000006D2
-	thumb_func_end Fog1_InitAll
+	.section .text.b6294_after_fog1_initall, "ax", %progbits
 
 	thumb_func_start Fog1_Main
 Fog1_Main:
@@ -3616,31 +3491,7 @@ _080ADA5C: .4byte 0x000006C2
 _080ADA60: .4byte 0x724
 	thumb_func_end Fog2_InitVars
 
-	thumb_func_start Fog2_InitAll
-Fog2_InitAll:
-	push {r4, lr}
-	bl Fog2_InitVars
-	ldr r0, _080ADA8C
-	ldr r1, [r0]
-	ldr r2, _080ADA90
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080ADA84
-	adds r4, r1, r2
-_080ADA7A:
-	bl Fog2_Main
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _080ADA7A
-_080ADA84:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ADA8C: .4byte gWeatherPtr
-_080ADA90: .4byte 0x000006D2
-	thumb_func_end Fog2_InitAll
+	.section .text.b6294_after_fog2_initall, "ax", %progbits
 
 	thumb_func_start Fog2_Main
 Fog2_Main:
@@ -4069,31 +3920,7 @@ _080ADDD0: .4byte 0x716
 _080ADDD4: .4byte 0x712
 	thumb_func_end Sandstorm_InitVars
 
-	thumb_func_start Sandstorm_InitAll
-Sandstorm_InitAll:
-	push {r4, lr}
-	bl Sandstorm_InitVars
-	ldr r0, _080ADE00
-	ldr r1, [r0]
-	ldr r2, _080ADE04
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080ADDF8
-	adds r4, r1, r2
-_080ADDEE:
-	bl Sandstorm_Main
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _080ADDEE
-_080ADDF8:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ADE00: .4byte gWeatherPtr
-_080ADE04: .4byte 0x000006D2
-	thumb_func_end Sandstorm_InitAll
+	.section .text.b6294_after_sandstorm_initall, "ax", %progbits
 
 	thumb_func_start Sandstorm_Main
 Sandstorm_Main:

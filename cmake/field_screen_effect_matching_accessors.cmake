@@ -58,6 +58,42 @@ add_agbcc_module(B6292_FIELD_SCREEN_EFFECT_WAITFORWEATHERFADEIN field_screen_eff
 add_agbcc_module(B6292_FIELD_SCREEN_EFFECT_FADEOUTORBEFFECT field_screen_effect_b6292_fadeoutorbeffect NO_APPEND
     SOURCE field_screen_effect DEFINES B6292_FIELD_SCREEN_EFFECT_FADEOUTORBEFFECT
     SYMBOL_SIZES "FadeOutOrbEffect=40")
+add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_TASK0A_ASAP_SCRIPT_ENV_2_ENABLE_AND_SET_CTX_RUNNING field_screen_effect_b6294_task0a_asap_script_env_2_enable_and_set_ctx_running NO_APPEND
+    SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_TASK0A_ASAP_SCRIPT_ENV_2_ENABLE_AND_SET_CTX_RUNNING
+    SYMBOL_SIZES "task0A_asap_script_env_2_enable_and_set_ctx_running=32")
+add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_FIELDCB_CONTINUESCRIPT field_screen_effect_b6294_fieldcb_continuescript NO_APPEND
+    SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_FIELDCB_CONTINUESCRIPT
+    SYMBOL_SIZES "FieldCB_ContinueScript=28")
+add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_TASK_WAITFORFADESHOWSTARTMENU field_screen_effect_b6294_task_waitforfadeshowstartmenu NO_APPEND
+    SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_TASK_WAITFORFADESHOWSTARTMENU
+    SYMBOL_SIZES "Task_WaitForFadeShowStartMenu=40")
+add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_RETURNTOFIELDOPENSTARTMENU field_screen_effect_b6294_returntofieldopenstartmenu NO_APPEND
+    SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_RETURNTOFIELDOPENSTARTMENU
+    SYMBOL_SIZES "ReturnToFieldOpenStartMenu=28")
+add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDNOSCRIPT field_screen_effect_b6294_fieldcb_returntofieldnoscript NO_APPEND
+    SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDNOSCRIPT
+    SYMBOL_SIZES "FieldCB_ReturnToFieldNoScript=28")
+add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_DOPORTHOLEWARP field_screen_effect_b6294_doportholewarp NO_APPEND
+    SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_DOPORTHOLEWARP
+    SYMBOL_SIZES "DoPortholeWarp=40")
+add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_SETFLASHSCANLINEEFFECTWINDOWBOUNDARY field_screen_effect_b6294_setflashscanlineeffectwindowboundary NO_APPEND
+    SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_SETFLASHSCANLINEEFFECTWINDOWBOUNDARY
+    SYMBOL_SIZES "SetFlashScanlineEffectWindowBoundary=44")
+add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_TASK_WAITFORFLASHUPDATE field_screen_effect_b6294_task_waitforflashupdate NO_APPEND
+    SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_TASK_WAITFORFLASHUPDATE
+    SYMBOL_SIZES "Task_WaitForFlashUpdate=40")
+add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_STARTWAITFORFLASHUPDATE field_screen_effect_b6294_startwaitforflashupdate NO_APPEND
+    SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_STARTWAITFORFLASHUPDATE
+    SYMBOL_SIZES "StartWaitForFlashUpdate=36")
+add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_WRITEFLASHSCANLINEEFFECTBUFFER field_screen_effect_b6294_writeflashscanlineeffectbuffer NO_APPEND
+    SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_WRITEFLASHSCANLINEEFFECTBUFFER
+    SYMBOL_SIZES "WriteFlashScanlineEffectBuffer=60")
+add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_WRITEBATTLEPYRAMIDVIEWSCANLINEEFFECTBUFFER field_screen_effect_b6294_writebattlepyramidviewscanlineeffectbuffer NO_APPEND
+    SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_WRITEBATTLEPYRAMIDVIEWSCANLINEEFFECTBUFFER
+    SYMBOL_SIZES "WriteBattlePyramidViewScanlineEffectBuffer=60")
+add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_TASK_ENABLESCRIPTAFTERMUSICFADE field_screen_effect_b6294_task_enablescriptaftermusicfade NO_APPEND
+    SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_TASK_ENABLESCRIPTAFTERMUSICFADE
+    SYMBOL_SIZES "Task_EnableScriptAfterMusicFade=36")
 set(B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_screen_effect_matching_partial.ld")
 file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -75,8 +111,18 @@ file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.field_screen_effect_after_setplayervisibility)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6292_task0a_nop_for_a_while.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6292_after_task0a_nop_for_a_while)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6294_task0a_asap_script_env_2_enable_and_set_ctx_running.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_task0a_asap_script_env_2_enable_and_set_ctx_running)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6294_fieldcb_continuescript.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_fieldcb_continuescript)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6294_task_waitforfadeshowstartmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_task_waitforfadeshowstartmenu)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6294_returntofieldopenstartmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_returntofieldopenstartmenu)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6286_fieldcb_returntofieldopenstartmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_fieldcb_returntofieldopenstartmenu)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6294_fieldcb_returntofieldnoscript.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_fieldcb_returntofieldnoscript)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6283_palettefadeactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6283_after_palettefadeactive)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6292_waitforweatherfadein.o\"(.text)\n"
@@ -91,8 +137,20 @@ file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_dolavaridgegymb1fwarp)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6286_dolavaridgegym1fwarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_dolavaridgegym1fwarp)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6294_doportholewarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_doportholewarp)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6286_returnfromlinkroom.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_returnfromlinkroom)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6294_setflashscanlineeffectwindowboundary.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_setflashscanlineeffectwindowboundary)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6294_task_waitforflashupdate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_task_waitforflashupdate)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6294_startwaitforflashupdate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_startwaitforflashupdate)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6294_writeflashscanlineeffectbuffer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_writeflashscanlineeffectbuffer)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6294_writebattlepyramidviewscanlineeffectbuffer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_writebattlepyramidviewscanlineeffectbuffer)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6290_dospinenterwarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6290_after_dospinenterwarp)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6290_dospinexitwarp.o\"(.text)\n"
@@ -101,6 +159,8 @@ file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6292_after_fadeoutorbeffect)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6290_script_fadeoutmapmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6290_after_script_fadeoutmapmusic)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6294_task_enablescriptaftermusicfade.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_task_enablescriptaftermusicfade)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -127,6 +187,18 @@ add_custom_command(
         "${C_BUILD_DIR}/field_screen_effect_b6292_task0a_nop_for_a_while.o"
         "${C_BUILD_DIR}/field_screen_effect_b6292_waitforweatherfadein.o"
         "${C_BUILD_DIR}/field_screen_effect_b6292_fadeoutorbeffect.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_task0a_asap_script_env_2_enable_and_set_ctx_running.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_fieldcb_continuescript.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_task_waitforfadeshowstartmenu.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_returntofieldopenstartmenu.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_fieldcb_returntofieldnoscript.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_doportholewarp.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_setflashscanlineeffectwindowboundary.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_task_waitforflashupdate.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_startwaitforflashupdate.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_writeflashscanlineeffectbuffer.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_writebattlepyramidviewscanlineeffectbuffer.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_task_enablescriptaftermusicfade.o"
     DEPENDS "${ASM_BUILD_DIR}/field_screen_effect.o"
         "${C_BUILD_DIR}/field_screen_effect_setplayervisibility.o"
         "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
@@ -148,4 +220,16 @@ add_custom_command(
         "${C_BUILD_DIR}/field_screen_effect_b6292_task0a_nop_for_a_while.o"
         "${C_BUILD_DIR}/field_screen_effect_b6292_waitforweatherfadein.o"
         "${C_BUILD_DIR}/field_screen_effect_b6292_fadeoutorbeffect.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_task0a_asap_script_env_2_enable_and_set_ctx_running.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_fieldcb_continuescript.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_task_waitforfadeshowstartmenu.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_returntofieldopenstartmenu.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_fieldcb_returntofieldnoscript.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_doportholewarp.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_setflashscanlineeffectwindowboundary.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_task_waitforflashupdate.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_startwaitforflashupdate.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_writeflashscanlineeffectbuffer.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_writebattlepyramidviewscanlineeffectbuffer.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6294_task_enablescriptaftermusicfade.o"
     VERBATIM)

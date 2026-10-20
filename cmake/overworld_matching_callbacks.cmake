@@ -275,6 +275,27 @@ add_agbcc_module(B6292_OVERWORLD_ISUPDATELINKSTATECBACTIVE overworld_b6292_isupd
 add_agbcc_module(B6292_OVERWORLD_GETLINKPLAYERCOORDS overworld_b6292_getlinkplayercoords NO_APPEND
     SOURCE overworld DEFINES B6292_OVERWORLD_GETLINKPLAYERCOORDS
     SYMBOL_SIZES "GetLinkPlayerCoords=40")
+add_agbcc_module(B6294_OVERWORLD_GETDESTINATIONWARPMAPHEADER overworld_b6294_getdestinationwarpmapheader NO_APPEND
+    SOURCE overworld DEFINES B6294_OVERWORLD_GETDESTINATIONWARPMAPHEADER
+    SYMBOL_SIZES "GetDestinationWarpMapHeader=36")
+add_agbcc_module(B6294_OVERWORLD_GETCENTERSCREENMETATILEBEHAVIOR overworld_b6294_getcenterscreenmetatilebehavior NO_APPEND
+    SOURCE overworld DEFINES B6294_OVERWORLD_GETCENTERSCREENMETATILEBEHAVIOR
+    SYMBOL_SIZES "GetCenterScreenMetatileBehavior=36")
+add_agbcc_module(B6294_OVERWORLD_GETSAVEDWARPREGIONMAPSECTIONID overworld_b6294_getsavedwarpregionmapsectionid NO_APPEND
+    SOURCE overworld DEFINES B6294_OVERWORLD_GETSAVEDWARPREGIONMAPSECTIONID
+    SYMBOL_SIZES "GetSavedWarpRegionMapSectionId=40")
+add_agbcc_module(B6294_OVERWORLD_GETCURRENTREGIONMAPSECTIONID overworld_b6294_getcurrentregionmapsectionid NO_APPEND
+    SOURCE overworld DEFINES B6294_OVERWORLD_GETCURRENTREGIONMAPSECTIONID
+    SYMBOL_SIZES "GetCurrentRegionMapSectionId=40")
+add_agbcc_module(B6294_OVERWORLD_GETCURRENTMAPBATTLESCENE overworld_b6294_getcurrentmapbattlescene NO_APPEND
+    SOURCE overworld DEFINES B6294_OVERWORLD_GETCURRENTMAPBATTLESCENE
+    SYMBOL_SIZES "GetCurrentMapBattleScene=40")
+add_agbcc_module(B6294_OVERWORLD_CB1_OVERWORLD overworld_b6294_cb1_overworld NO_APPEND
+    SOURCE overworld DEFINES B6294_OVERWORLD_CB1_OVERWORLD
+    SYMBOL_SIZES "CB1_Overworld=32")
+add_agbcc_module(B6294_OVERWORLD_CB2_RETURNTOFIELDCABLECLUB overworld_b6294_cb2_returntofieldcableclub NO_APPEND
+    SOURCE overworld DEFINES B6294_OVERWORLD_CB2_RETURNTOFIELDCABLECLUB
+    SYMBOL_SIZES "CB2_ReturnToFieldCableClub=36")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -296,6 +317,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6283_after_setwarpdata)\n"
     "    \"${C_BUILD_DIR}/overworld_b6283_overworld_getmapheaderbygroupandid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6283_after_overworld_getmapheaderbygroupandid)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6294_getdestinationwarpmapheader.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_getdestinationwarpmapheader)\n"
     "    \"${C_BUILD_DIR}/overworld_warpintomap.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_warpintomap)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o\"(.text)\n"
@@ -316,6 +339,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_080849e0)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08084bd0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084bd0)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6294_getcenterscreenmetatilebehavior.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_getcenterscreenmetatilebehavior)\n"
     "    \"${C_BUILD_DIR}/overworld_b6283_overworld_getflashlevel.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6283_after_overworld_getflashlevel)\n"
     "    \"${C_BUILD_DIR}/overworld_b6292_setcurrentmaplayout.o\"(.text)\n"
@@ -344,10 +369,18 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getlastusedwarpmaptype)\n"
     "    \"${C_BUILD_DIR}/overworld_b6292_ismaptypeindoors.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6292_after_ismaptypeindoors)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6294_getsavedwarpregionmapsectionid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_getsavedwarpregionmapsectionid)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6294_getcurrentregionmapsectionid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_getcurrentregionmapsectionid)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6294_getcurrentmapbattlescene.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_getcurrentmapbattlescene)\n"
     "    \"${C_BUILD_DIR}/overworld_cb2_overworldbasic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_cb2_overworldbasic)\n"
     "    \"${C_BUILD_DIR}/overworld_b6292_isupdatelinkstatecbactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6292_after_isupdatelinkstatecbactive)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6294_cb1_overworld.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_cb1_overworld)\n"
     "    \"${C_BUILD_DIR}/overworld_overworldbasic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworldbasic)\n"
     "    \"${C_BUILD_DIR}/overworld_resetsafarizoneflag.o\"(.text)\n"
@@ -356,6 +389,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setmaincallback1)\n"
     "    \"${C_BUILD_DIR}/overworld_setunusedcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setunusedcallback)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6294_cb2_returntofieldcableclub.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_cb2_returntofieldcableclub)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08085afc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08085afc)\n"
     "    \"${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescript.o\"(.text)\n"
@@ -530,6 +565,13 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6292_ismaptypeindoors.o"
         "${C_BUILD_DIR}/overworld_b6292_isupdatelinkstatecbactive.o"
         "${C_BUILD_DIR}/overworld_b6292_getlinkplayercoords.o"
+        "${C_BUILD_DIR}/overworld_b6294_getdestinationwarpmapheader.o"
+        "${C_BUILD_DIR}/overworld_b6294_getcenterscreenmetatilebehavior.o"
+        "${C_BUILD_DIR}/overworld_b6294_getsavedwarpregionmapsectionid.o"
+        "${C_BUILD_DIR}/overworld_b6294_getcurrentregionmapsectionid.o"
+        "${C_BUILD_DIR}/overworld_b6294_getcurrentmapbattlescene.o"
+        "${C_BUILD_DIR}/overworld_b6294_cb1_overworld.o"
+        "${C_BUILD_DIR}/overworld_b6294_cb2_returntofieldcableclub.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -613,4 +655,11 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6292_ismaptypeindoors.o"
         "${C_BUILD_DIR}/overworld_b6292_isupdatelinkstatecbactive.o"
         "${C_BUILD_DIR}/overworld_b6292_getlinkplayercoords.o"
+        "${C_BUILD_DIR}/overworld_b6294_getdestinationwarpmapheader.o"
+        "${C_BUILD_DIR}/overworld_b6294_getcenterscreenmetatilebehavior.o"
+        "${C_BUILD_DIR}/overworld_b6294_getsavedwarpregionmapsectionid.o"
+        "${C_BUILD_DIR}/overworld_b6294_getcurrentregionmapsectionid.o"
+        "${C_BUILD_DIR}/overworld_b6294_getcurrentmapbattlescene.o"
+        "${C_BUILD_DIR}/overworld_b6294_cb1_overworld.o"
+        "${C_BUILD_DIR}/overworld_b6294_cb2_returntofieldcableclub.o"
     VERBATIM)

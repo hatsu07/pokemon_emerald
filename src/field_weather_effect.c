@@ -1,3 +1,40 @@
+#if defined(B6294_FIELD_WEATHER_EFFECT_LIGHTRAIN_INITALL) || defined(B6294_FIELD_WEATHER_EFFECT_SNOW_MAIN) || defined(B6294_FIELD_WEATHER_EFFECT_MEDRAIN_INITALL) || defined(B6294_FIELD_WEATHER_EFFECT_HEAVYRAIN_INITALL) || defined(B6294_FIELD_WEATHER_EFFECT_FOG1_INITALL) || defined(B6294_FIELD_WEATHER_EFFECT_FOG2_INITALL) || defined(B6294_FIELD_WEATHER_EFFECT_SANDSTORM_INITALL)
+typedef unsigned char B6294_u8;
+typedef signed char B6294_s8;
+typedef unsigned short B6294_u16;
+typedef signed short B6294_s16;
+typedef unsigned int B6294_u32;
+typedef signed int B6294_s32;
+
+#ifdef B6294_FIELD_WEATHER_EFFECT_LIGHTRAIN_INITALL
+extern B6294_u8 *gWeatherPtr;extern void LightRain_InitVars(void);extern void LightRain_Main(void);
+void LightRain_InitAll(void){B6294_u8 *p;LightRain_InitVars();p=gWeatherPtr;if(p[0x6d2]==0){do{LightRain_Main();}while(p[0x6d2]==0);}}
+#endif
+#ifdef B6294_FIELD_WEATHER_EFFECT_SNOW_MAIN
+extern B6294_u8 *gWeatherPtr;extern B6294_u8 UpdateVisibleSnowflakeSprites(void);
+void Snow_Main(void){B6294_u8 *p=gWeatherPtr;B6294_u16 *counter=(B6294_u16 *)(p+0x6cc);if(*counter==0&&UpdateVisibleSnowflakeSprites()==0){p[0x6d2]=1;(*counter)++;}}
+#endif
+#ifdef B6294_FIELD_WEATHER_EFFECT_MEDRAIN_INITALL
+extern B6294_u8 *gWeatherPtr;extern void MedRain_InitVars(void);extern void Rain_Main(void);
+void MedRain_InitAll(void){B6294_u8 *p;MedRain_InitVars();p=gWeatherPtr;if(p[0x6d2]==0){do{Rain_Main();}while(p[0x6d2]==0);}}
+#endif
+#ifdef B6294_FIELD_WEATHER_EFFECT_HEAVYRAIN_INITALL
+extern B6294_u8 *gWeatherPtr;extern void HeavyRain_InitVars(void);extern void Rain_Main(void);
+void HeavyRain_InitAll(void){B6294_u8 *p;HeavyRain_InitVars();p=gWeatherPtr;if(p[0x6d2]==0){do{Rain_Main();}while(p[0x6d2]==0);}}
+#endif
+#ifdef B6294_FIELD_WEATHER_EFFECT_FOG1_INITALL
+extern B6294_u8 *gWeatherPtr;extern void Fog1_InitVars(void);extern void Fog1_Main(void);
+void Fog1_InitAll(void){B6294_u8 *p;Fog1_InitVars();p=gWeatherPtr;if(p[0x6d2]==0){do{Fog1_Main();}while(p[0x6d2]==0);}}
+#endif
+#ifdef B6294_FIELD_WEATHER_EFFECT_FOG2_INITALL
+extern B6294_u8 *gWeatherPtr;extern void Fog2_InitVars(void);extern void Fog2_Main(void);
+void Fog2_InitAll(void){B6294_u8 *p;Fog2_InitVars();p=gWeatherPtr;if(p[0x6d2]==0){do{Fog2_Main();}while(p[0x6d2]==0);}}
+#endif
+#ifdef B6294_FIELD_WEATHER_EFFECT_SANDSTORM_INITALL
+extern B6294_u8 *gWeatherPtr;extern void Sandstorm_InitVars(void);extern void Sandstorm_Main(void);
+void Sandstorm_InitAll(void){B6294_u8 *p;Sandstorm_InitVars();p=gWeatherPtr;if(p[0x6d2]==0){do{Sandstorm_Main();}while(p[0x6d2]==0);}}
+#endif
+#else
 #if defined(B6290_FIELD_WEATHER_EFFECT_SUNNY_INITVARS) || defined(B6290_FIELD_WEATHER_EFFECT_WAITRAINSPRITE) || defined(B6290_FIELD_WEATHER_EFFECT_WAITSANDSWIRLSPRITEENTRANCE) || defined(B6290_FIELD_WEATHER_EFFECT_SHADE_INITVARS) || defined(B6290_FIELD_WEATHER_EFFECT_SETSAV1WEATHER) || defined(B6290_FIELD_WEATHER_EFFECT_SETSAV1WEATHERFROMCURRMAPHEADER) || defined(B6290_FIELD_WEATHER_EFFECT_UPDATERAINCOUNTER)
 typedef unsigned char B6290_u8;
 typedef signed char B6290_s8;
@@ -215,3 +252,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6288 ROM-exact matching-C slices */
 
 #endif /* B6290 ROM-exact matching-C slices */
+
+#endif /* B6294 ROM-exact matching-C slices */
