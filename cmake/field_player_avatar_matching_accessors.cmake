@@ -1,3 +1,8 @@
+add_agbcc_module(B6240_NATIVE_PLAYCOLLISIONSOUNDIFNOTFACINGWARP field_player_avatar_b6240_playcollisionsoundifnotfacingwarp NO_APPEND
+    SOURCE field_player_avatar DEFINES B6240_NATIVE_PLAYCOLLISIONSOUNDIFNOTFACINGWARP
+    SYMBOL_SIZES
+        "PlayCollisionSoundIfNotFacingWarp=124"
+)
 add_agbcc_module(B6240_NATIVE_CHECKFOREVENTOBJECTCOLLISION field_player_avatar_b6240_checkforeventobjectcollision NO_APPEND
     SOURCE field_player_avatar DEFINES B6240_NATIVE_CHECKFOREVENTOBJECTCOLLISION
     SYMBOL_SIZES
@@ -879,6 +884,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_playerwheeliemove)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerendwheeliewhilemoving_b6121.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_playerendwheeliewhilemoving)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6240_playcollisionsoundifnotfacingwarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6240_after_playcollisionsoundifnotfacingwarp)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getxycoordsonestepinfrontofplayer_b6123.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6123_avatar_after_getxycoordsonestepinfrontofplayer)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playergetdestcoords_b6116.o\"(.text)\n"
@@ -1176,6 +1183,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6238_hideshowwarparrow.o"
         "${C_BUILD_DIR}/field_player_avatar_b6239_trypushboulder.o"
         "${C_BUILD_DIR}/field_player_avatar_b6240_checkforeventobjectcollision.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6240_playcollisionsoundifnotfacingwarp.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1327,5 +1335,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6238_hideshowwarparrow.o"
         "${C_BUILD_DIR}/field_player_avatar_b6239_trypushboulder.o"
         "${C_BUILD_DIR}/field_player_avatar_b6240_checkforeventobjectcollision.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6240_playcollisionsoundifnotfacingwarp.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

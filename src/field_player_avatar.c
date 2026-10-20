@@ -1626,3 +1626,36 @@ B6240_u8 CheckForEventObjectCollision(B6240_u8 *obj, B6240_s16 x, B6240_s16 y, B
  return collision;
 }
 #endif /* B6240_NATIVE_CHECKFOREVENTOBJECTCOLLISION */
+
+#if defined(B6240_NATIVE_PLAYCOLLISIONSOUNDIFNOTFACINGWARP)
+typedef unsigned char B6240_u8;
+typedef unsigned short B6240_u16;
+typedef signed short B6240_s16;
+typedef unsigned int B6240_u32;
+extern B6240_u8 gPlayerAvatar[];
+struct B6240_WarpEvent {
+ B6240_u8 leading[30];
+ B6240_u8 behavior;
+ B6240_u8 trailing[5];
+};
+extern struct B6240_WarpEvent gObjectEvents[];
+extern B6240_u8 (*sArrowWarpMetatileBehaviorChecks[])(B6240_u8);
+extern void PlayerGetDestCoords();
+extern void MoveCoords();
+extern B6240_u8 MapGridGetMetatileBehaviorAt();
+extern B6240_u8 MetatileBehavior_IsWarpDoor();
+extern void PlaySE();
+void PlayCollisionSoundIfNotFacingWarp(B6240_u8 direction)
+{
+ B6240_s16 x,y;
+ B6240_u8 behavior;
+ behavior=gObjectEvents[gPlayerAvatar[5]].behavior;
+ if (sArrowWarpMetatileBehaviorChecks[direction-1](behavior)) return;
+ if (direction==2) {
+  PlayerGetDestCoords(&x,&y);
+  MoveCoords(2,&x,&y);
+  if (MetatileBehavior_IsWarpDoor(MapGridGetMetatileBehaviorAt(x,y))) return;
+ }
+ PlaySE(7);
+}
+#endif /* B6240_NATIVE_PLAYCOLLISIONSOUNDIFNOTFACINGWARP */

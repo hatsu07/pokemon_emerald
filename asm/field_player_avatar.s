@@ -584,67 +584,7 @@ _0808AD26:
 
 	.section .text.b6121_avatar_after_playerendwheeliewhilemoving, "ax", %progbits
 
-	thumb_func_start PlayCollisionSoundIfNotFacingWarp
-PlayCollisionSoundIfNotFacingWarp:
-	push {r4, lr}
-	sub sp, #4
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r2, _0808B3C0
-	ldr r0, _0808B3C4
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r0, [r0, #0x1e]
-	ldr r2, _0808B3C8
-	subs r1, r4, #1
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldr r1, [r1]
-	bl _call_via_r1
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808B3B8
-	cmp r4, #2
-	bne _0808B3B2
-	mov r4, sp
-	adds r4, #2
-	mov r0, sp
-	adds r1, r4, #0
-	bl PlayerGetDestCoords
-	movs r0, #2
-	mov r1, sp
-	adds r2, r4, #0
-	bl MoveCoords
-	mov r0, sp
-	movs r1, #0
-	ldrsh r0, [r0, r1]
-	movs r2, #0
-	ldrsh r1, [r4, r2]
-	bl MapGridGetMetatileBehaviorAt
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl MetatileBehavior_IsWarpDoor
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808B3B8
-_0808B3B2:
-	movs r0, #7
-	bl PlaySE
-_0808B3B8:
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808B3C0: .4byte gObjectEvents
-_0808B3C4: .4byte gPlayerAvatar
-_0808B3C8: .4byte sArrowWarpMetatileBehaviorChecks
-	thumb_func_end PlayCollisionSoundIfNotFacingWarp
-
-
+	.section .text.b6240_after_playcollisionsoundifnotfacingwarp, "ax", %progbits
 	.section .text.b6123_avatar_after_getxycoordsonestepinfrontofplayer, "ax", %progbits
 
 
