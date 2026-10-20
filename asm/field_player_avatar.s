@@ -828,48 +828,8 @@ _0808BA74: .4byte gSprites
 
 	.section .text.b6117_avatar_after_doplayermatjump, "ax", %progbits
 
-	thumb_func_start DoPlayerAvatarSecretBaseMatJump
-DoPlayerAvatarSecretBaseMatJump:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r5, _0808BE98
-	ldr r2, _0808BE9C
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r4, r1, r2
-_0808BE6E:
-	movs r0, #8
-	ldrsh r2, [r4, r0]
-	lsls r2, r2, #2
-	adds r2, r2, r5
-	ldr r0, _0808BEA0
-	ldrb r0, [r0, #5]
-	lsls r1, r0, #3
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	ldr r0, _0808BEA4
-	adds r1, r1, r0
-	ldr r2, [r2]
-	adds r0, r4, #0
-	bl _call_via_r2
-	thumb_func_end DoPlayerAvatarSecretBaseMatJump
+	.section .text.b6244_after_doplayeravatarsecretbasematjump, "ax", %progbits
 
-	thumb_func_start DoPlayerAvatarSecretBaseMatJump_Return
-DoPlayerAvatarSecretBaseMatJump_Return:
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808BE6E
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808BE98: .4byte sPlayerAvatarSecretBaseMatJump
-_0808BE9C: .4byte gTasks
-_0808BEA0: .4byte gPlayerAvatar
-_0808BEA4: .4byte gObjectEvents
-	thumb_func_end DoPlayerAvatarSecretBaseMatJump_Return
 
 
 	.section .text.b6156_avatar_after_playeravatardosecretbasematjump, "ax", %progbits

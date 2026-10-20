@@ -1,3 +1,8 @@
+add_agbcc_module(B6244_NATIVE_DOPLAYERAVATARSECRETBASEMATJUMP field_player_avatar_b6244_doplayeravatarsecretbasematjump NO_APPEND
+    SOURCE field_player_avatar DEFINES B6244_NATIVE_DOPLAYERAVATARSECRETBASEMATJUMP
+    SYMBOL_SIZES
+        "DoPlayerAvatarSecretBaseMatJump=76"
+)
 add_agbcc_module(B6243_NATIVE_GETFORCEDMOVEMENTBYMETATILEBEHAVIOR field_player_avatar_b6243_getforcedmovementbymetatilebehavior NO_APPEND
     SOURCE field_player_avatar DEFINES B6243_NATIVE_GETFORCEDMOVEMENTBYMETATILEBEHAVIOR
     SYMBOL_SIZES
@@ -979,6 +984,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6139_avatar_after_pushboulderend)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatjump_b6117.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_doplayermatjump)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6244_doplayeravatarsecretbasematjump.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6244_after_doplayeravatarsecretbasematjump)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeravatardosecretbasematjump_b6156.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6156_avatar_after_playeravatardosecretbasematjump)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatspin_b6117.o\"(.text)\n"
@@ -1208,6 +1215,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6240_isplayerfacingsurfablefishablewater.o"
         "${C_BUILD_DIR}/field_player_avatar_b6241_playernotonbikemoving.o"
         "${C_BUILD_DIR}/field_player_avatar_b6243_getforcedmovementbymetatilebehavior.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6244_doplayeravatarsecretbasematjump.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1363,5 +1371,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6240_isplayerfacingsurfablefishablewater.o"
         "${C_BUILD_DIR}/field_player_avatar_b6241_playernotonbikemoving.o"
         "${C_BUILD_DIR}/field_player_avatar_b6243_getforcedmovementbymetatilebehavior.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6244_doplayeravatarsecretbasematjump.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
