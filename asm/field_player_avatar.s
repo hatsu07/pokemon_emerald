@@ -1562,62 +1562,7 @@ _0808BF7C: .4byte gObjectEvents
 	.section .text.b6143_avatar_after_createstopsurfingtask, "ax", %progbits
 
 	.section .text.b6232_after_taskstopsurfinginit, "ax", %progbits
-	thumb_func_start Task_WaitStopSurfing
-Task_WaitStopSurfing:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	ldr r6, _0808C1E4
-	ldrb r1, [r6, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808C1E8
-	adds r4, r0, r1
-	adds r0, r4, #0
-	bl ObjectEventClearHeldMovementIfFinished
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808C1DE
-	movs r0, #0
-	bl GetPlayerAvatarGraphicsIdByStateId
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetGraphicsId
-	ldrb r0, [r4, #0x18]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-	bl GetFaceDirectionMovementAction
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl EventObjectSetHeldMovement
-	movs r0, #0
-	strb r0, [r6, #6]
-	bl ScriptContext2_Disable
-	ldrb r1, [r4, #0x1a]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808C1EC
-	adds r0, r0, r1
-	bl DestroySprite
-	adds r0, r5, #0
-	bl DestroyTask
-_0808C1DE:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808C1E4: .4byte gPlayerAvatar
-_0808C1E8: .4byte gObjectEvents
-_0808C1EC: .4byte gSprites
-	thumb_func_end Task_WaitStopSurfing
-
-
+	.section .text.b6237_after_taskwaitstopsurfing, "ax", %progbits
 	.section .text.b6125_avatar_after_startfishing, "ax", %progbits
 
 

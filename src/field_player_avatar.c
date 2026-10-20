@@ -1454,3 +1454,36 @@ void player_step(B6236_u8 direction,B6236_u16 keys,B6236_u16 heldKeys)
  PlayerAllowForcedMovementIfMovingSameDirection();
 }
 #endif /* B6236_NATIVE_PLAYERSTEP */
+
+#if defined(B6237_NATIVE_TASKWAITSTOPSURFING)
+typedef unsigned char B6237_u8;
+typedef unsigned short B6237_u16;
+typedef signed short B6237_s16;
+typedef unsigned int B6237_u32;
+extern B6237_u8 gPlayerAvatar[];
+extern B6237_u8 gObjectEvents[];
+extern B6237_u8 gSprites[];
+extern B6237_u8 ObjectEventClearHeldMovementIfFinished();
+extern B6237_u8 GetPlayerAvatarGraphicsIdByStateId();
+extern void EventObjectSetGraphicsId();
+extern B6237_u8 GetFaceDirectionMovementAction();
+extern void EventObjectSetHeldMovement();
+extern void ScriptContext2_Disable();
+extern void DestroySprite();
+extern void DestroyTask();
+void Task_WaitStopSurfing(B6237_u8 taskId)
+{
+ B6237_u8 *obj;
+ B6237_u8 *sprite;
+ obj=gObjectEvents+(B6237_u32)gPlayerAvatar[5]*36;
+ if (ObjectEventClearHeldMovementIfFinished(obj)) {
+  EventObjectSetGraphicsId(obj,GetPlayerAvatarGraphicsIdByStateId(0));
+  EventObjectSetHeldMovement(obj,GetFaceDirectionMovementAction(((B6237_u32)obj[24]<<28)>>28));
+  gPlayerAvatar[6]=0;
+  ScriptContext2_Disable();
+  sprite=gSprites+(B6237_u32)obj[26]*68;
+  DestroySprite(sprite);
+  DestroyTask(taskId);
+ }
+}
+#endif /* B6237_NATIVE_TASKWAITSTOPSURFING */

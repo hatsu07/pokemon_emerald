@@ -1,3 +1,8 @@
+add_agbcc_module(B6237_NATIVE_TASKWAITSTOPSURFING field_player_avatar_b6237_taskwaitstopsurfing NO_APPEND
+    SOURCE field_player_avatar DEFINES B6237_NATIVE_TASKWAITSTOPSURFING
+    SYMBOL_SIZES
+        "Task_WaitStopSurfing=120"
+)
 add_agbcc_module(B6236_NATIVE_PLAYERSTEP field_player_avatar_b6236_playerstep NO_APPEND
     SOURCE field_player_avatar DEFINES B6236_NATIVE_PLAYERSTEP
     SYMBOL_SIZES
@@ -934,6 +939,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6143_avatar_after_createstopsurfingtask)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_b6232_taskstopsurfinginit.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6232_after_taskstopsurfinginit)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6237_taskwaitstopsurfing.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6237_after_taskwaitstopsurfing)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_startfishing_b6125.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6125_avatar_after_startfishing)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_taskfishing_b6136.o\"(.text)\n"
@@ -1136,6 +1143,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6234_moveplayernotonbike.o"
         "${C_BUILD_DIR}/field_player_avatar_b6234_trydometatilebehaviorforcedmovement.o"
         "${C_BUILD_DIR}/field_player_avatar_b6236_playerstep.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6237_taskwaitstopsurfing.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1282,5 +1290,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6234_moveplayernotonbike.o"
         "${C_BUILD_DIR}/field_player_avatar_b6234_trydometatilebehaviorforcedmovement.o"
         "${C_BUILD_DIR}/field_player_avatar_b6236_playerstep.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6237_taskwaitstopsurfing.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
