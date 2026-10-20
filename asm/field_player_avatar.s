@@ -777,77 +777,7 @@ _0808B594:
 
 	.section .text.b6105_avatar_after_isplayersurfingnorth, "ax", %progbits
 
-	thumb_func_start IsPlayerFacingSurfableFishableWater
-IsPlayerFacingSurfableFishableWater:
-	push {r4, r5, lr}
-	sub sp, #4
-	ldr r0, _0808B850
-	ldrb r0, [r0, #5]
-	lsls r4, r0, #3
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0808B854
-	adds r4, r4, r0
-	ldrh r1, [r4, #0x10]
-	mov r0, sp
-	strh r1, [r0]
-	ldrh r0, [r4, #0x12]
-	mov r5, sp
-	adds r5, #2
-	strh r0, [r5]
-	ldrb r0, [r4, #0x18]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-	mov r1, sp
-	adds r2, r5, #0
-	bl MoveCoords
-	mov r0, sp
-	movs r2, #0
-	ldrsh r1, [r0, r2]
-	movs r0, #0
-	ldrsh r2, [r5, r0]
-	ldrb r3, [r4, #0x18]
-	lsls r3, r3, #0x1c
-	lsrs r3, r3, #0x1c
-	adds r0, r4, #0
-	bl GetCollisionAtCoords
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #3
-	bne _0808B858
-	bl PlayerGetZCoord
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #3
-	bne _0808B858
-	mov r0, sp
-	movs r1, #0
-	ldrsh r0, [r0, r1]
-	movs r2, #0
-	ldrsh r1, [r5, r2]
-	bl MapGridGetMetatileBehaviorAt
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl MetatileBehavior_IsSurfableFishableWater
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808B858
-	movs r0, #1
-	b _0808B85A
-	.align 2, 0
-_0808B850: .4byte gPlayerAvatar
-_0808B854: .4byte gObjectEvents
-_0808B858:
-	movs r0, #0
-_0808B85A:
-	add sp, #4
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsPlayerFacingSurfableFishableWater
-
-
+	.section .text.b6240_after_isplayerfacingsurfablefishablewater, "ax", %progbits
 	.section .text.b6103_avatar_after_clearplayeravatarinfo, "ax", %progbits
 
 

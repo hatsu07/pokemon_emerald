@@ -1,3 +1,8 @@
+add_agbcc_module(B6240_NATIVE_ISPLAYERFACINGSURFABLEFISHABLEWATER field_player_avatar_b6240_isplayerfacingsurfablefishablewater NO_APPEND
+    SOURCE field_player_avatar DEFINES B6240_NATIVE_ISPLAYERFACINGSURFABLEFISHABLEWATER
+    SYMBOL_SIZES
+        "IsPlayerFacingSurfableFishableWater=140"
+)
 add_agbcc_module(B6240_NATIVE_PLAYCOLLISIONSOUNDIFNOTFACINGWARP field_player_avatar_b6240_playcollisionsoundifnotfacingwarp NO_APPEND
     SOURCE field_player_avatar DEFINES B6240_NATIVE_PLAYCOLLISIONSOUNDIFNOTFACINGWARP
     SYMBOL_SIZES
@@ -926,6 +931,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6127_avatar_after_partyhasmonwithsurf)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_isplayersurfingnorth_b6105.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6105_avatar_after_isplayersurfingnorth)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6240_isplayerfacingsurfablefishablewater.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6240_after_isplayerfacingsurfablefishablewater)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_clearplayeravatarinfo_b6103.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6103_avatar_after_clearplayeravatarinfo)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarstatemask.o\"(.text)\n"
@@ -1184,6 +1191,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6239_trypushboulder.o"
         "${C_BUILD_DIR}/field_player_avatar_b6240_checkforeventobjectcollision.o"
         "${C_BUILD_DIR}/field_player_avatar_b6240_playcollisionsoundifnotfacingwarp.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6240_isplayerfacingsurfablefishablewater.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1336,5 +1344,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6239_trypushboulder.o"
         "${C_BUILD_DIR}/field_player_avatar_b6240_checkforeventobjectcollision.o"
         "${C_BUILD_DIR}/field_player_avatar_b6240_playcollisionsoundifnotfacingwarp.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6240_isplayerfacingsurfablefishablewater.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

@@ -1659,3 +1659,30 @@ void PlayCollisionSoundIfNotFacingWarp(B6240_u8 direction)
  PlaySE(7);
 }
 #endif /* B6240_NATIVE_PLAYCOLLISIONSOUNDIFNOTFACINGWARP */
+
+#if defined(B6240_NATIVE_ISPLAYERFACINGSURFABLEFISHABLEWATER)
+typedef unsigned char B6240_u8;
+typedef unsigned short B6240_u16;
+typedef signed short B6240_s16;
+typedef unsigned int B6240_u32;
+extern B6240_u8 gPlayerAvatar[];
+extern B6240_u8 gObjectEvents[];
+extern void MoveCoords();
+extern B6240_u8 GetCollisionAtCoords();
+extern B6240_u8 PlayerGetZCoord();
+extern B6240_u8 MapGridGetMetatileBehaviorAt();
+extern B6240_u8 MetatileBehavior_IsSurfableFishableWater();
+B6240_u8 IsPlayerFacingSurfableFishableWater(void)
+{
+ B6240_u8 *obj;
+ B6240_s16 x,y;
+ obj=gObjectEvents+(B6240_u32)gPlayerAvatar[5]*36;
+ x=*(B6240_s16 *)(obj+16);
+ y=*(B6240_s16 *)(obj+18);
+ MoveCoords(((B6240_u32)obj[24]<<28)>>28,&x,&y);
+ if (GetCollisionAtCoords(obj,x,y,((B6240_u32)obj[24]<<28)>>28)==3 &&
+     PlayerGetZCoord()==3 &&
+     MetatileBehavior_IsSurfableFishableWater(MapGridGetMetatileBehaviorAt(x,y))) return 1;
+ return 0;
+}
+#endif /* B6240_NATIVE_ISPLAYERFACINGSURFABLEFISHABLEWATER */
