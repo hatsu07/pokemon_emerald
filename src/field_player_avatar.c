@@ -1524,3 +1524,36 @@ B6238_u8 do_boulder_dust(B6238_u8 *task,B6238_u8 *player,B6238_u8 *boulder)
  return 0;
 }
 #endif /* B6238_NATIVE_DOBOULDERDUST */
+
+#if defined(B6238_NATIVE_HIDESHOWWARPARROW)
+typedef unsigned char B6238_u8;
+typedef unsigned short B6238_u16;
+typedef signed short B6238_s16;
+typedef unsigned int B6238_u32;
+extern B6238_u8 (*sArrowWarpMetatileBehaviorChecks2[])(B6238_u8);
+extern void MoveCoords();
+extern void ShowWarpArrowSprite();
+extern void SetSpriteInvisible();
+void HideShowWarpArrow(B6238_u8 *obj)
+{
+ B6238_u8 behavior;
+ B6238_u8 direction;
+ B6238_s16 x,y;
+ behavior=obj[30];
+ x=0;
+ direction=1;
+ while (x<=3) {
+  if (sArrowWarpMetatileBehaviorChecks2[x](behavior) &&
+      direction==(obj[24]>>4)) {
+   x=*(B6238_s16 *)(obj+16);
+   y=*(B6238_s16 *)(obj+18);
+   MoveCoords(direction,&x,&y);
+   ShowWarpArrowSprite(obj[27],direction,x,y);
+   return;
+  }
+  x++;
+  direction++;
+ }
+ SetSpriteInvisible(obj[27]);
+}
+#endif /* B6238_NATIVE_HIDESHOWWARPARROW */

@@ -1,3 +1,8 @@
+add_agbcc_module(B6238_NATIVE_HIDESHOWWARPARROW field_player_avatar_b6238_hideshowwarparrow NO_APPEND
+    SOURCE field_player_avatar DEFINES B6238_NATIVE_HIDESHOWWARPARROW
+    SYMBOL_SIZES
+        "HideShowWarpArrow=144"
+)
 add_agbcc_module(B6238_NATIVE_DOBOULDERDUST field_player_avatar_b6238_doboulderdust NO_APPEND
     SOURCE field_player_avatar DEFINES B6238_NATIVE_DOBOULDERDUST
     SYMBOL_SIZES
@@ -918,6 +923,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6129_avatar_after_playeruseacrobikeonbumpyslope)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatarwatering_b6128.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6128_avatar_after_setplayeravatarwatering)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6238_hideshowwarparrow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6238_after_hideshowwarparrow)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_startstrengthanim_b6125.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6125_avatar_after_startstrengthanim)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_taskbumpboulder_b6138.o\"(.text)\n"
@@ -1152,6 +1159,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6236_playerstep.o"
         "${C_BUILD_DIR}/field_player_avatar_b6237_taskwaitstopsurfing.o"
         "${C_BUILD_DIR}/field_player_avatar_b6238_doboulderdust.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6238_hideshowwarparrow.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1300,5 +1308,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6236_playerstep.o"
         "${C_BUILD_DIR}/field_player_avatar_b6237_taskwaitstopsurfing.o"
         "${C_BUILD_DIR}/field_player_avatar_b6238_doboulderdust.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6238_hideshowwarparrow.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
