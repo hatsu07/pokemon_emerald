@@ -1,3 +1,28 @@
+#if defined(B6296_OVERWORLD_RESETGAMESTATS) || defined(B6296_OVERWORLD_SETWARPDESTINATIONTOMAPWARP) || defined(B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL) || defined(B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL_2)
+typedef unsigned char B6296_u8;
+typedef signed char B6296_s8;
+typedef unsigned short B6296_u16;
+typedef signed short B6296_s16;
+typedef unsigned int B6296_u32;
+typedef signed int B6296_s32;
+
+#ifdef B6296_OVERWORLD_RESETGAMESTATS
+extern void SetGameStat(B6296_u8 id,B6296_u32 value);
+void ResetGameStats(void){int i;for(i=0;i<64;i++)SetGameStat(i,0);}
+#endif
+#ifdef B6296_OVERWORLD_SETWARPDESTINATIONTOMAPWARP
+extern void SetWarpDestination(B6296_s8,B6296_s8,B6296_s8,B6296_s16,B6296_s16);
+void SetWarpDestinationToMapWarp(B6296_s8 group,B6296_s8 map,B6296_s8 warp){SetWarpDestination(group,map,warp,-1,-1);}
+#endif
+#ifdef B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL
+extern B6296_u8 (*sLinkPlayerFacingHandlers[])(B6296_u32,B6296_u32,B6296_u8);
+B6296_u8 MovementEventModeCB_Normal(B6296_u32 a,B6296_u32 b,B6296_u8 which){return sLinkPlayerFacingHandlers[which](a,b,which);}
+#endif
+#ifdef B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL_2
+extern B6296_u8 (*sLinkPlayerFacingHandlers[])(B6296_u32,B6296_u32,B6296_u8);
+B6296_u8 MovementEventModeCB_Normal_2(B6296_u32 a,B6296_u32 b,B6296_u8 which){return sLinkPlayerFacingHandlers[which](a,b,which);}
+#endif
+#else
 #if defined(B6294_OVERWORLD_GETDESTINATIONWARPMAPHEADER) || defined(B6294_OVERWORLD_GETCENTERSCREENMETATILEBEHAVIOR) || defined(B6294_OVERWORLD_GETSAVEDWARPREGIONMAPSECTIONID) || defined(B6294_OVERWORLD_GETCURRENTREGIONMAPSECTIONID) || defined(B6294_OVERWORLD_GETCURRENTMAPBATTLESCENE) || defined(B6294_OVERWORLD_CB1_OVERWORLD) || defined(B6294_OVERWORLD_CB2_RETURNTOFIELDCABLECLUB)
 typedef unsigned char B6294_u8;
 typedef signed char B6294_s8;
@@ -648,3 +673,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6292 ROM-exact matching-C slices */
 
 #endif /* B6294 ROM-exact matching-C slices */
+
+#endif /* B6296 ROM-exact matching-C slices */

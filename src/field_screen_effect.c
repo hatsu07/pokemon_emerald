@@ -1,3 +1,23 @@
+#if defined(B6296_FIELD_SCREEN_EFFECT_SETFLASH2SCANLINEEFFECTWINDOWBOUNDARY) || defined(B6296_FIELD_SCREEN_EFFECT_STARTUPDATEFLASHLEVELEFFECT) || defined(B6296_FIELD_SCREEN_EFFECT_STARTUPDATEORBFLASHEFFECT)
+typedef unsigned char B6296_u8;
+typedef signed char B6296_s8;
+typedef unsigned short B6296_u16;
+typedef signed short B6296_s16;
+typedef unsigned int B6296_u32;
+typedef signed int B6296_s32;
+
+#ifdef B6296_FIELD_SCREEN_EFFECT_SETFLASH2SCANLINEEFFECTWINDOWBOUNDARY
+void SetFlash2ScanlineEffectWindowBoundary(B6296_u16 *dst,B6296_u32 row,B6296_s32 upper,B6296_s32 lower){if(row<=160){if(upper<0)upper=0;if(upper>240)upper=240;if(lower<0)lower=0;if(lower>240)lower=240;dst[row]=(upper<<8)|lower;}}
+#endif
+#ifdef B6296_FIELD_SCREEN_EFFECT_STARTUPDATEFLASHLEVELEFFECT
+extern B6296_u8 CreateTask(void (*)(B6296_u8),B6296_u8);extern void UpdateFlashLevelEffect(B6296_u8);extern B6296_u8 sTaskWork1[];
+B6296_u8 StartUpdateFlashLevelEffect(int a,int b,int from,int to,int config,B6296_u8 speed){B6296_u8 id=CreateTask(UpdateFlashLevelEffect,80);B6296_u8 *t=sTaskWork1+id*40;*(B6296_u16 *)(t+6)=from;*(B6296_u16 *)(t+8)=to;*(B6296_u16 *)(t+2)=a;*(B6296_u16 *)(t+4)=b;*(B6296_u16 *)(t+12)=config;*(B6296_u16 *)(t+10)=from<to?speed:-speed;return id;}
+#endif
+#ifdef B6296_FIELD_SCREEN_EFFECT_STARTUPDATEORBFLASHEFFECT
+extern B6296_u8 CreateTask(void (*)(B6296_u8),B6296_u8);extern void UpdateFlash2LevelEffect(B6296_u8);extern B6296_u8 sTaskWork1[];
+B6296_u8 StartUpdateOrbFlashEffect(int a,int b,int from,int to,int config,B6296_u8 speed){B6296_u8 id=CreateTask(UpdateFlash2LevelEffect,80);B6296_u8 *t=sTaskWork1+id*40;*(B6296_u16 *)(t+6)=from;*(B6296_u16 *)(t+8)=to;*(B6296_u16 *)(t+2)=a;*(B6296_u16 *)(t+4)=b;*(B6296_u16 *)(t+12)=config;*(B6296_u16 *)(t+10)=from<to?speed:-speed;return id;}
+#endif
+#else
 #if defined(B6294_FIELD_SCREEN_EFFECT_TASK0A_ASAP_SCRIPT_ENV_2_ENABLE_AND_SET_CTX_RUNNING) || defined(B6294_FIELD_SCREEN_EFFECT_FIELDCB_CONTINUESCRIPT) || defined(B6294_FIELD_SCREEN_EFFECT_TASK_WAITFORFADESHOWSTARTMENU) || defined(B6294_FIELD_SCREEN_EFFECT_RETURNTOFIELDOPENSTARTMENU) || defined(B6294_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDNOSCRIPT) || defined(B6294_FIELD_SCREEN_EFFECT_DOPORTHOLEWARP) || defined(B6294_FIELD_SCREEN_EFFECT_SETFLASHSCANLINEEFFECTWINDOWBOUNDARY) || defined(B6294_FIELD_SCREEN_EFFECT_TASK_WAITFORFLASHUPDATE) || defined(B6294_FIELD_SCREEN_EFFECT_STARTWAITFORFLASHUPDATE) || defined(B6294_FIELD_SCREEN_EFFECT_WRITEFLASHSCANLINEEFFECTBUFFER) || defined(B6294_FIELD_SCREEN_EFFECT_WRITEBATTLEPYRAMIDVIEWSCANLINEEFFECTBUFFER) || defined(B6294_FIELD_SCREEN_EFFECT_TASK_ENABLESCRIPTAFTERMUSICFADE)
 typedef unsigned char B6294_u8;
 typedef signed char B6294_s8;
@@ -210,3 +230,5 @@ void SetPlayerVisibility(u8 visible) { SetPlayerInvisibility(!visible); }
 #endif /* B6292 ROM-exact matching-C slices */
 
 #endif /* B6294 ROM-exact matching-C slices */
+
+#endif /* B6296 ROM-exact matching-C slices */

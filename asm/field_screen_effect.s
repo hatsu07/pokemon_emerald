@@ -1417,36 +1417,7 @@ _080AF63C:
 	bx r0
 	thumb_func_end SetFlashScanlineEffectWindowBoundaries
 
-	thumb_func_start SetFlash2ScanlineEffectWindowBoundary
-SetFlash2ScanlineEffectWindowBoundary:
-	push {lr}
-	cmp r1, #0xa0
-	bhi _080AF674
-	cmp r2, #0
-	bge _080AF658
-	movs r2, #0
-_080AF658:
-	cmp r2, #0xf0
-	ble _080AF65E
-	movs r2, #0xf0
-_080AF65E:
-	cmp r3, #0
-	bge _080AF664
-	movs r3, #0
-_080AF664:
-	cmp r3, #0xf0
-	ble _080AF66A
-	movs r3, #0xf0
-_080AF66A:
-	lsls r1, r1, #1
-	adds r1, r1, r0
-	lsls r0, r2, #8
-	orrs r0, r3
-	strh r0, [r1]
-_080AF674:
-	pop {r0}
-	bx r0
-	thumb_func_end SetFlash2ScanlineEffectWindowBoundary
+	.section .text.b6296_after_setflash2scanlineeffectwindowboundary, "ax", %progbits
 
 	thumb_func_start SetFlash2ScanlineEffectWindowBoundaries
 SetFlash2ScanlineEffectWindowBoundaries:
@@ -1721,109 +1692,9 @@ _080AF886:
 
 	.section .text.b6294_after_startwaitforflashupdate, "ax", %progbits
 
-	thumb_func_start StartUpdateFlashLevelEffect
-StartUpdateFlashLevelEffect:
-	push {r4, r5, r6, r7, lr}
-	mov r7, sb
-	mov r6, r8
-	push {r6, r7}
-	mov r8, r0
-	mov sb, r1
-	adds r5, r2, #0
-	adds r4, r3, #0
-	ldr r6, [sp, #0x1c]
-	ldr r0, [sp, #0x20]
-	lsls r0, r0, #0x18
-	lsrs r7, r0, #0x18
-	ldr r0, _080AF91C
-	movs r1, #0x50
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	lsls r0, r2, #2
-	adds r0, r0, r2
-	lsls r0, r0, #3
-	ldr r1, _080AF920
-	adds r1, r0, r1
-	strh r5, [r1, #6]
-	strh r4, [r1, #8]
-	mov r0, r8
-	strh r0, [r1, #2]
-	mov r0, sb
-	strh r0, [r1, #4]
-	strh r6, [r1, #0xc]
-	cmp r5, r4
-	bge _080AF924
-	strh r7, [r1, #0xa]
-	b _080AF928
-	.align 2, 0
-_080AF91C: .4byte UpdateFlashLevelEffect
-_080AF920: .4byte sTaskWork1
-_080AF924:
-	rsbs r0, r7, #0
-	strh r0, [r1, #0xa]
-_080AF928:
-	adds r0, r2, #0
-	pop {r3, r4}
-	mov r8, r3
-	mov sb, r4
-	pop {r4, r5, r6, r7}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end StartUpdateFlashLevelEffect
+	.section .text.b6296_after_startupdateflashleveleffect, "ax", %progbits
 
-	thumb_func_start StartUpdateOrbFlashEffect
-StartUpdateOrbFlashEffect:
-	push {r4, r5, r6, r7, lr}
-	mov r7, sb
-	mov r6, r8
-	push {r6, r7}
-	mov r8, r0
-	mov sb, r1
-	adds r5, r2, #0
-	adds r4, r3, #0
-	ldr r6, [sp, #0x1c]
-	ldr r0, [sp, #0x20]
-	lsls r0, r0, #0x18
-	lsrs r7, r0, #0x18
-	ldr r0, _080AF97C
-	movs r1, #0x50
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	lsls r0, r2, #2
-	adds r0, r0, r2
-	lsls r0, r0, #3
-	ldr r1, _080AF980
-	adds r1, r0, r1
-	strh r5, [r1, #6]
-	strh r4, [r1, #8]
-	mov r0, r8
-	strh r0, [r1, #2]
-	mov r0, sb
-	strh r0, [r1, #4]
-	strh r6, [r1, #0xc]
-	cmp r5, r4
-	bge _080AF984
-	strh r7, [r1, #0xa]
-	b _080AF988
-	.align 2, 0
-_080AF97C: .4byte UpdateFlash2LevelEffect
-_080AF980: .4byte sTaskWork1
-_080AF984:
-	rsbs r0, r7, #0
-	strh r0, [r1, #0xa]
-_080AF988:
-	adds r0, r2, #0
-	pop {r3, r4}
-	mov r8, r3
-	mov sb, r4
-	pop {r4, r5, r6, r7}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end StartUpdateOrbFlashEffect
+	.section .text.b6296_after_startupdateorbflasheffect, "ax", %progbits
 
 	thumb_func_start AnimateFlash
 AnimateFlash:

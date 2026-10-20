@@ -94,6 +94,15 @@ add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_WRITEBATTLEPYRAMIDVIEWSCANLINEEFFECTB
 add_agbcc_module(B6294_FIELD_SCREEN_EFFECT_TASK_ENABLESCRIPTAFTERMUSICFADE field_screen_effect_b6294_task_enablescriptaftermusicfade NO_APPEND
     SOURCE field_screen_effect DEFINES B6294_FIELD_SCREEN_EFFECT_TASK_ENABLESCRIPTAFTERMUSICFADE
     SYMBOL_SIZES "Task_EnableScriptAfterMusicFade=36")
+add_agbcc_module(B6296_FIELD_SCREEN_EFFECT_SETFLASH2SCANLINEEFFECTWINDOWBOUNDARY field_screen_effect_b6296_setflash2scanlineeffectwindowboundary NO_APPEND
+    SOURCE field_screen_effect DEFINES B6296_FIELD_SCREEN_EFFECT_SETFLASH2SCANLINEEFFECTWINDOWBOUNDARY
+    SYMBOL_SIZES "SetFlash2ScanlineEffectWindowBoundary=44")
+add_agbcc_module(B6296_FIELD_SCREEN_EFFECT_STARTUPDATEFLASHLEVELEFFECT field_screen_effect_b6296_startupdateflashleveleffect NO_APPEND
+    SOURCE field_screen_effect DEFINES B6296_FIELD_SCREEN_EFFECT_STARTUPDATEFLASHLEVELEFFECT
+    SYMBOL_SIZES "StartUpdateFlashLevelEffect=96")
+add_agbcc_module(B6296_FIELD_SCREEN_EFFECT_STARTUPDATEORBFLASHEFFECT field_screen_effect_b6296_startupdateorbflasheffect NO_APPEND
+    SOURCE field_screen_effect DEFINES B6296_FIELD_SCREEN_EFFECT_STARTUPDATEORBFLASHEFFECT
+    SYMBOL_SIZES "StartUpdateOrbFlashEffect=96")
 set(B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_screen_effect_matching_partial.ld")
 file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -143,10 +152,16 @@ file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_returnfromlinkroom)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6294_setflashscanlineeffectwindowboundary.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_setflashscanlineeffectwindowboundary)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6296_setflash2scanlineeffectwindowboundary.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6296_after_setflash2scanlineeffectwindowboundary)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6294_task_waitforflashupdate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_task_waitforflashupdate)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6294_startwaitforflashupdate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_startwaitforflashupdate)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6296_startupdateflashleveleffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6296_after_startupdateflashleveleffect)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6296_startupdateorbflasheffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6296_after_startupdateorbflasheffect)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6294_writeflashscanlineeffectbuffer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_writeflashscanlineeffectbuffer)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6294_writebattlepyramidviewscanlineeffectbuffer.o\"(.text)\n"
@@ -199,6 +214,9 @@ add_custom_command(
         "${C_BUILD_DIR}/field_screen_effect_b6294_writeflashscanlineeffectbuffer.o"
         "${C_BUILD_DIR}/field_screen_effect_b6294_writebattlepyramidviewscanlineeffectbuffer.o"
         "${C_BUILD_DIR}/field_screen_effect_b6294_task_enablescriptaftermusicfade.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6296_setflash2scanlineeffectwindowboundary.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6296_startupdateflashleveleffect.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6296_startupdateorbflasheffect.o"
     DEPENDS "${ASM_BUILD_DIR}/field_screen_effect.o"
         "${C_BUILD_DIR}/field_screen_effect_setplayervisibility.o"
         "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
@@ -232,4 +250,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_screen_effect_b6294_writeflashscanlineeffectbuffer.o"
         "${C_BUILD_DIR}/field_screen_effect_b6294_writebattlepyramidviewscanlineeffectbuffer.o"
         "${C_BUILD_DIR}/field_screen_effect_b6294_task_enablescriptaftermusicfade.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6296_setflash2scanlineeffectwindowboundary.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6296_startupdateflashleveleffect.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6296_startupdateorbflasheffect.o"
     VERBATIM)

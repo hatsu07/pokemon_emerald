@@ -1,3 +1,16 @@
+#if defined(B6296_FIELD_WEATHER_EFFECT_SETTHUNDERCOUNTER)
+typedef unsigned char B6296_u8;
+typedef signed char B6296_s8;
+typedef unsigned short B6296_u16;
+typedef signed short B6296_s16;
+typedef unsigned int B6296_u32;
+typedef signed int B6296_s32;
+
+#ifdef B6296_FIELD_WEATHER_EFFECT_SETTHUNDERCOUNTER
+extern B6296_u8 *gWeatherPtr;extern B6296_u16 Random(void);
+void SetThunderCounter(B6296_u16 n){B6296_u8 *p=gWeatherPtr;if(p[0x6ed]==0){B6296_u16 r=Random();B6296_u16 mod=r%n;*(B6296_u16 *)(p+0x6e8)=mod;p[0x6ed]=1;}}
+#endif
+#else
 #if defined(B6294_FIELD_WEATHER_EFFECT_LIGHTRAIN_INITALL) || defined(B6294_FIELD_WEATHER_EFFECT_SNOW_MAIN) || defined(B6294_FIELD_WEATHER_EFFECT_MEDRAIN_INITALL) || defined(B6294_FIELD_WEATHER_EFFECT_HEAVYRAIN_INITALL) || defined(B6294_FIELD_WEATHER_EFFECT_FOG1_INITALL) || defined(B6294_FIELD_WEATHER_EFFECT_FOG2_INITALL) || defined(B6294_FIELD_WEATHER_EFFECT_SANDSTORM_INITALL)
 typedef unsigned char B6294_u8;
 typedef signed char B6294_s8;
@@ -254,3 +267,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6290 ROM-exact matching-C slices */
 
 #endif /* B6294 ROM-exact matching-C slices */
+
+#endif /* B6296 ROM-exact matching-C slices */

@@ -41,23 +41,7 @@ _08083FE4: .4byte gSaveBlock1Ptr
 
 	.section .text.overworld_after_bulk_08084110, "ax", %progbits
 
-	thumb_func_start ResetGameStats
-ResetGameStats:
-	push {r4, lr}
-	movs r4, #0
-_08084134:
-	lsls r0, r4, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0
-	bl SetGameStat
-	adds r4, #1
-	cmp r4, #0x3f
-	ble _08084134
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ResetGameStats
+	.section .text.b6296_after_resetgamestats, "ax", %progbits
 
 	thumb_func_start IncrementGameStat
 IncrementGameStat:
@@ -587,24 +571,7 @@ SetWarpDestination:
 _0808458C: .4byte sWarpDestination
 	thumb_func_end SetWarpDestination
 
-	thumb_func_start SetWarpDestinationToMapWarp
-SetWarpDestinationToMapWarp:
-	push {lr}
-	sub sp, #4
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	lsls r2, r2, #0x18
-	asrs r2, r2, #0x18
-	movs r3, #1
-	rsbs r3, r3, #0
-	str r3, [sp]
-	bl SetWarpDestination
-	add sp, #4
-	pop {r0}
-	bx r0
-	thumb_func_end SetWarpDestinationToMapWarp
+	.section .text.b6296_after_setwarpdestinationtomapwarp, "ax", %progbits
 
 	thumb_func_start SetDynamicWarp
 SetDynamicWarp:
@@ -5758,45 +5725,11 @@ _08087334: .4byte sMovementStatusHandler
 _08087338: .4byte sLinkPlayerMovementModes
 	thumb_func_end SetPlayerFacingDirection
 
-	thumb_func_start MovementEventModeCB_Normal
-MovementEventModeCB_Normal:
-	push {r4, lr}
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	ldr r4, _08087358
-	lsls r3, r2, #2
-	adds r3, r3, r4
-	ldr r3, [r3]
-	bl _call_via_r3
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08087358: .4byte sLinkPlayerFacingHandlers
-	thumb_func_end MovementEventModeCB_Normal
+	.section .text.b6296_after_movementeventmodecb_normal, "ax", %progbits
 
 	.section .text.overworld_after_movementeventmodecb_ignored, "ax", %progbits
 
-	thumb_func_start MovementEventModeCB_Normal_2
-MovementEventModeCB_Normal_2:
-	push {r4, lr}
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	ldr r4, _0808737C
-	lsls r3, r2, #2
-	adds r3, r3, r4
-	ldr r3, [r3]
-	bl _call_via_r3
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808737C: .4byte sLinkPlayerFacingHandlers
-	thumb_func_end MovementEventModeCB_Normal_2
+	.section .text.b6296_after_movementeventmodecb_normal_2, "ax", %progbits
 
 	.section .text.overworld_after_facinghandler_donothing, "ax", %progbits
 

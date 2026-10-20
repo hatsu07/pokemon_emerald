@@ -89,6 +89,9 @@ add_agbcc_module(B6294_FIELD_WEATHER_EFFECT_FOG2_INITALL field_weather_effect_b6
 add_agbcc_module(B6294_FIELD_WEATHER_EFFECT_SANDSTORM_INITALL field_weather_effect_b6294_sandstorm_initall NO_APPEND
     SOURCE field_weather_effect DEFINES B6294_FIELD_WEATHER_EFFECT_SANDSTORM_INITALL
     SYMBOL_SIZES "Sandstorm_InitAll=48")
+add_agbcc_module(B6296_FIELD_WEATHER_EFFECT_SETTHUNDERCOUNTER field_weather_effect_b6296_setthundercounter NO_APPEND
+    SOURCE field_weather_effect DEFINES B6296_FIELD_WEATHER_EFFECT_SETTHUNDERCOUNTER
+    SYMBOL_SIZES "SetThunderCounter=60")
 set(B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_weather_effect_matching_partial.ld")
 file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -124,6 +127,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_medrain_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6294_heavyrain_initall.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_heavyrain_initall)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6296_setthundercounter.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6296_after_setthundercounter)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6294_fog1_initall.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_fog1_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_ash_initall_b6098.o\"(.text)\n"
@@ -203,6 +208,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6294_fog1_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_b6294_fog2_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_b6294_sandstorm_initall.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6296_setthundercounter.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
@@ -239,4 +245,5 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6294_fog1_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_b6294_fog2_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_b6294_sandstorm_initall.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6296_setthundercounter.o"
     VERBATIM)

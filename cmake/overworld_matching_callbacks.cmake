@@ -296,6 +296,18 @@ add_agbcc_module(B6294_OVERWORLD_CB1_OVERWORLD overworld_b6294_cb1_overworld NO_
 add_agbcc_module(B6294_OVERWORLD_CB2_RETURNTOFIELDCABLECLUB overworld_b6294_cb2_returntofieldcableclub NO_APPEND
     SOURCE overworld DEFINES B6294_OVERWORLD_CB2_RETURNTOFIELDCABLECLUB
     SYMBOL_SIZES "CB2_ReturnToFieldCableClub=36")
+add_agbcc_module(B6296_OVERWORLD_RESETGAMESTATS overworld_b6296_resetgamestats NO_APPEND
+    SOURCE overworld DEFINES B6296_OVERWORLD_RESETGAMESTATS
+    SYMBOL_SIZES "ResetGameStats=28")
+add_agbcc_module(B6296_OVERWORLD_SETWARPDESTINATIONTOMAPWARP overworld_b6296_setwarpdestinationtomapwarp NO_APPEND
+    SOURCE overworld DEFINES B6296_OVERWORLD_SETWARPDESTINATIONTOMAPWARP
+    SYMBOL_SIZES "SetWarpDestinationToMapWarp=32")
+add_agbcc_module(B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL overworld_b6296_movementeventmodecb_normal NO_APPEND
+    SOURCE overworld DEFINES B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL
+    SYMBOL_SIZES "MovementEventModeCB_Normal=32")
+add_agbcc_module(B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL_2 overworld_b6296_movementeventmodecb_normal_2 NO_APPEND
+    SOURCE overworld DEFINES B6296_OVERWORLD_MOVEMENTEVENTMODECB_NORMAL_2
+    SYMBOL_SIZES "MovementEventModeCB_Normal_2=32")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -311,6 +323,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_080840a8)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08084110.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084110)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6296_resetgamestats.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6296_after_resetgamestats)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08084308.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084308)\n"
     "    \"${C_BUILD_DIR}/overworld_b6283_setwarpdata.o\"(.text)\n"
@@ -321,6 +335,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_getdestinationwarpmapheader)\n"
     "    \"${C_BUILD_DIR}/overworld_warpintomap.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_warpintomap)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6296_setwarpdestinationtomapwarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6296_after_setwarpdestinationtomapwarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtodynamicwarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o\"(.text)\n"
@@ -469,8 +485,12 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zeroeventobject)\n"
     "    \"${C_BUILD_DIR}/overworld_b6292_getlinkplayercoords.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6292_after_getlinkplayercoords)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6296_movementeventmodecb_normal.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6296_after_movementeventmodecb_normal)\n"
     "    \"${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_movementeventmodecb_ignored)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6296_movementeventmodecb_normal_2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6296_after_movementeventmodecb_normal_2)\n"
     "    \"${C_BUILD_DIR}/overworld_facinghandler_donothing.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_facinghandler_donothing)\n"
     "    \"${C_BUILD_DIR}/overworld_b6286_facinghandler_forcedfacingchange.o\"(.text)\n"
@@ -572,6 +592,10 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6294_getcurrentmapbattlescene.o"
         "${C_BUILD_DIR}/overworld_b6294_cb1_overworld.o"
         "${C_BUILD_DIR}/overworld_b6294_cb2_returntofieldcableclub.o"
+        "${C_BUILD_DIR}/overworld_b6296_resetgamestats.o"
+        "${C_BUILD_DIR}/overworld_b6296_setwarpdestinationtomapwarp.o"
+        "${C_BUILD_DIR}/overworld_b6296_movementeventmodecb_normal.o"
+        "${C_BUILD_DIR}/overworld_b6296_movementeventmodecb_normal_2.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -662,4 +686,8 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6294_getcurrentmapbattlescene.o"
         "${C_BUILD_DIR}/overworld_b6294_cb1_overworld.o"
         "${C_BUILD_DIR}/overworld_b6294_cb2_returntofieldcableclub.o"
+        "${C_BUILD_DIR}/overworld_b6296_resetgamestats.o"
+        "${C_BUILD_DIR}/overworld_b6296_setwarpdestinationtomapwarp.o"
+        "${C_BUILD_DIR}/overworld_b6296_movementeventmodecb_normal.o"
+        "${C_BUILD_DIR}/overworld_b6296_movementeventmodecb_normal_2.o"
     VERBATIM)

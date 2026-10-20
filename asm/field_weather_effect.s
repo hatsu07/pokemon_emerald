@@ -2537,37 +2537,7 @@ _080AD2B2:
 	bx r1
 	thumb_func_end Rain_Finish
 
-	thumb_func_start SetThunderCounter
-SetThunderCounter:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x10
-	lsrs r6, r0, #0x10
-	ldr r0, _080AD2EC
-	ldr r4, [r0]
-	ldr r0, _080AD2F0
-	adds r5, r4, r0
-	ldrb r0, [r5]
-	cmp r0, #0
-	bne _080AD2E6
-	bl Random
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	adds r1, r6, #0
-	bl __umodsi3
-	movs r2, #0xdd
-	lsls r2, r2, #3
-	adds r1, r4, r2
-	strh r0, [r1]
-	movs r0, #1
-	strb r0, [r5]
-_080AD2E6:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AD2EC: .4byte gWeatherPtr
-_080AD2F0: .4byte 0x000006ED
-	thumb_func_end SetThunderCounter
+	.section .text.b6296_after_setthundercounter, "ax", %progbits
 
 	thumb_func_start UpdateThunderSound
 UpdateThunderSound:
