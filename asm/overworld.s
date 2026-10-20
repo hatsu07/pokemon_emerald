@@ -1039,18 +1039,7 @@ _08084908:
 _08084910: .4byte gSaveBlock1Ptr
 	thumb_func_end SetContinueGameWarpToHealLocation
 
-	thumb_func_start SetContinueGameWarpToDynamicWarp
-SetContinueGameWarpToDynamicWarp:
-	ldr r0, _08084924
-	ldr r2, [r0]
-	ldr r0, [r2, #0x14]
-	ldr r1, [r2, #0x18]
-	str r0, [r2, #0xc]
-	str r1, [r2, #0x10]
-	bx lr
-	.align 2, 0
-_08084924: .4byte gSaveBlock1Ptr
-	thumb_func_end SetContinueGameWarpToDynamicWarp
+	.section .text.b6288_after_setcontinuegamewarptodynamicwarp, "ax", %progbits
 
 	thumb_func_start GetMapConnection
 GetMapConnection:
@@ -3840,21 +3829,7 @@ _0808610E:
 	bx r1
 	thumb_func_end map_loading_iteration_2_link
 
-	thumb_func_start do_load_map_stuff_loop
-do_load_map_stuff_loop:
-	push {r4, lr}
-	adds r4, r0, #0
-_08086118:
-	adds r0, r4, #0
-	movs r1, #0
-	bl load_map_stuff
-	cmp r0, #0
-	beq _08086118
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end do_load_map_stuff_loop
+	.section .text.b6288_after_do_load_map_stuff_loop, "ax", %progbits
 
 	.section .text.overworld_after_sub0808612c, "ax", %progbits
 

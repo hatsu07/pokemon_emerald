@@ -1,3 +1,23 @@
+#if defined(B6288_FIELD_WEATHER_EFFECT_SETWEATHER) || defined(B6288_FIELD_WEATHER_EFFECT_SETWEATHER_UNUSED)
+typedef unsigned char B6288_u8;
+typedef signed char B6288_s8;
+typedef unsigned short B6288_u16;
+typedef signed short B6288_s16;
+typedef unsigned int B6288_u32;
+
+#ifdef B6288_FIELD_WEATHER_EFFECT_SETWEATHER
+extern void SetSav1Weather(B6288_u32);
+extern B6288_u8 GetSav1Weather(void);
+extern void SetNextWeather(B6288_u8);
+void SetWeather(B6288_u32 weather) { SetSav1Weather(weather); SetNextWeather(GetSav1Weather()); }
+#endif
+#ifdef B6288_FIELD_WEATHER_EFFECT_SETWEATHER_UNUSED
+extern void SetSav1Weather(B6288_u32);
+extern B6288_u8 GetSav1Weather(void);
+extern void SetCurrentAndNextWeather(B6288_u8);
+void SetWeather_Unused(B6288_u32 weather) { SetSav1Weather(weather); SetCurrentAndNextWeather(GetSav1Weather()); }
+#endif
+#else
 #if defined(B6286_FIELD_WEATHER_EFFECT_STARTDROUGHTWEATHERBLEND) || defined(B6286_FIELD_WEATHER_EFFECT_LOADRAINSPRITESHEET) || defined(B6286_FIELD_WEATHER_EFFECT_LOADASHSPRITESHEET)
 typedef unsigned char B6286_u8;
 typedef signed char B6286_s8;
@@ -148,3 +168,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6283 ROM-exact matching-C slices */
 
 #endif /* B6286 ROM-exact matching-C slices */
+
+#endif /* B6288 ROM-exact matching-C slices */

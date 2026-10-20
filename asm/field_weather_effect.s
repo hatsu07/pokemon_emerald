@@ -5250,31 +5250,9 @@ _080AE6E4: .4byte gSaveBlock1Ptr
 _080AE6E8: .4byte gMapHeader
 	thumb_func_end SetSav1WeatherFromCurrMapHeader
 
-	thumb_func_start SetWeather
-SetWeather:
-	push {lr}
-	bl SetSav1Weather
-	bl GetSav1Weather
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl SetNextWeather
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetWeather
+	.section .text.b6288_after_setweather, "ax", %progbits
 
-	thumb_func_start SetWeather_Unused
-SetWeather_Unused:
-	push {lr}
-	bl SetSav1Weather
-	bl GetSav1Weather
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl SetCurrentAndNextWeather
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetWeather_Unused
+	.section .text.b6288_after_setweather_unused, "ax", %progbits
 
 	thumb_func_start DoCurrentWeather
 DoCurrentWeather:

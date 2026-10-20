@@ -257,6 +257,12 @@ add_agbcc_module(B6283_OVERWORLD_OVERWORLD_GETFLASHLEVEL overworld_b6283_overwor
 add_agbcc_module(B6286_OVERWORLD_FACINGHANDLER_FORCEDFACINGCHANGE overworld_b6286_facinghandler_forcedfacingchange NO_APPEND
     SOURCE overworld DEFINES B6286_OVERWORLD_FACINGHANDLER_FORCEDFACINGCHANGE
     SYMBOL_SIZES "FacingHandler_ForcedFacingChange=24")
+add_agbcc_module(B6288_OVERWORLD_SETCONTINUEGAMEWARPTODYNAMICWARP overworld_b6288_setcontinuegamewarptodynamicwarp NO_APPEND
+    SOURCE overworld DEFINES B6288_OVERWORLD_SETCONTINUEGAMEWARPTODYNAMICWARP
+    SYMBOL_SIZES "SetContinueGameWarpToDynamicWarp=20")
+add_agbcc_module(B6288_OVERWORLD_DO_LOAD_MAP_STUFF_LOOP overworld_b6288_do_load_map_stuff_loop NO_APPEND
+    SOURCE overworld DEFINES B6288_OVERWORLD_DO_LOAD_MAP_STUFF_LOOP
+    SYMBOL_SIZES "do_load_map_stuff_loop=24")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -290,6 +296,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtodivewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtocontinuegamewarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtocontinuegamewarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6288_setcontinuegamewarptodynamicwarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6288_after_setcontinuegamewarptodynamicwarp)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_080849c0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_080849c0)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_080849e0.o\"(.text)\n"
@@ -342,6 +350,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setfieldvblankcallback)\n"
     "    \"${C_BUILD_DIR}/overworld_vblankcb_field.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_vblankcb_field)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6288_do_load_map_stuff_loop.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6288_after_do_load_map_stuff_loop)\n"
     "    \"${C_BUILD_DIR}/overworld_sub0808612c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub0808612c)\n"
     "    \"${C_BUILD_DIR}/overworld_sub080861c4.o\"(.text)\n"
@@ -494,6 +504,8 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6283_overworld_getmapheaderbygroupandid.o"
         "${C_BUILD_DIR}/overworld_b6283_overworld_getflashlevel.o"
         "${C_BUILD_DIR}/overworld_b6286_facinghandler_forcedfacingchange.o"
+        "${C_BUILD_DIR}/overworld_b6288_setcontinuegamewarptodynamicwarp.o"
+        "${C_BUILD_DIR}/overworld_b6288_do_load_map_stuff_loop.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -571,4 +583,6 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6283_overworld_getmapheaderbygroupandid.o"
         "${C_BUILD_DIR}/overworld_b6283_overworld_getflashlevel.o"
         "${C_BUILD_DIR}/overworld_b6286_facinghandler_forcedfacingchange.o"
+        "${C_BUILD_DIR}/overworld_b6288_setcontinuegamewarptodynamicwarp.o"
+        "${C_BUILD_DIR}/overworld_b6288_do_load_map_stuff_loop.o"
     VERBATIM)

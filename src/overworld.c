@@ -1,3 +1,20 @@
+#if defined(B6288_OVERWORLD_SETCONTINUEGAMEWARPTODYNAMICWARP) || defined(B6288_OVERWORLD_DO_LOAD_MAP_STUFF_LOOP)
+typedef unsigned char B6288_u8;
+typedef signed char B6288_s8;
+typedef unsigned short B6288_u16;
+typedef signed short B6288_s16;
+typedef unsigned int B6288_u32;
+
+#ifdef B6288_OVERWORLD_SETCONTINUEGAMEWARPTODYNAMICWARP
+typedef struct { B6288_u32 group, pos; } WarpPair;
+extern B6288_u8 *gSaveBlock1Ptr;
+void SetContinueGameWarpToDynamicWarp(void) { B6288_u8 *p=gSaveBlock1Ptr; *(WarpPair *)(p+12)=*(WarpPair *)(p+20); }
+#endif
+#ifdef B6288_OVERWORLD_DO_LOAD_MAP_STUFF_LOOP
+extern int load_map_stuff(void *,int);
+void do_load_map_stuff_loop(void *p) { while (!load_map_stuff(p,0)) {} }
+#endif
+#else
 #if defined(B6286_OVERWORLD_FACINGHANDLER_FORCEDFACINGCHANGE)
 typedef unsigned char B6286_u8;
 typedef signed char B6286_s8;
@@ -563,3 +580,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6283 ROM-exact matching-C slices */
 
 #endif /* B6286 ROM-exact matching-C slices */
+
+#endif /* B6288 ROM-exact matching-C slices */
