@@ -129,28 +129,8 @@ _0808A3F8:
 
 	.section .text.b6109_avatar_after_playerallowforcedmovementifmovingsamedirection, "ax", %progbits
 
-	thumb_func_start TryDoMetatileBehaviorForcedMovement
-TryDoMetatileBehaviorForcedMovement:
-	push {r4, lr}
-	ldr r4, _0808A498
-	bl GetForcedMovementByMetatileBehavior
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x16
-	adds r0, r0, r4
-	ldr r0, [r0]
-	bl _call_via_r0
-	thumb_func_end TryDoMetatileBehaviorForcedMovement
+	.section .text.b6234_after_trydometatilebehaviorforcedmovement, "ax", %progbits
 
-	thumb_func_start TryDoMetatileBehaviorForcedMovement_Return
-TryDoMetatileBehaviorForcedMovement_Return:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808A498: .4byte sForcedMovementFuncs
-	thumb_func_end TryDoMetatileBehaviorForcedMovement_Return
 
 	thumb_func_start GetForcedMovementByMetatileBehavior
 GetForcedMovementByMetatileBehavior:

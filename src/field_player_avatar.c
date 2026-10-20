@@ -1408,3 +1408,18 @@ void MovePlayerNotOnBike(B6234_u8 move,B6234_u16 keys)
  funcs[action](move,keys);
 }
 #endif /* B6234_NATIVE_MOVEPLAYERNOTONBIKE */
+
+#if defined(B6234_NATIVE_TRYDOMETATILEBEHAVIORFORCEDMOVEMENT)
+typedef unsigned char B6234_u8;
+typedef unsigned short B6234_u16;
+typedef signed short B6234_s16;
+typedef unsigned int B6234_u32;
+extern B6234_u8 GetForcedMovementByMetatileBehavior(void);
+extern B6234_u8 (*sForcedMovementFuncs[])(void);
+B6234_u8 TryDoMetatileBehaviorForcedMovement(void)
+{
+ B6234_u8 (**funcs)(void)=sForcedMovementFuncs;
+ B6234_u8 action=GetForcedMovementByMetatileBehavior();
+ return funcs[action]();
+}
+#endif /* B6234_NATIVE_TRYDOMETATILEBEHAVIORFORCEDMOVEMENT */

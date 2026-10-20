@@ -1,3 +1,8 @@
+add_agbcc_module(B6234_NATIVE_TRYDOMETATILEBEHAVIORFORCEDMOVEMENT field_player_avatar_b6234_trydometatilebehaviorforcedmovement NO_APPEND
+    SOURCE field_player_avatar DEFINES B6234_NATIVE_TRYDOMETATILEBEHAVIORFORCEDMOVEMENT
+    SYMBOL_SIZES
+        "TryDoMetatileBehaviorForcedMovement=36"
+)
 add_agbcc_module(B6234_NATIVE_MOVEPLAYERNOTONBIKE field_player_avatar_b6234_moveplayernotonbike NO_APPEND
     SOURCE field_player_avatar DEFINES B6234_NATIVE_MOVEPLAYERNOTONBIKE
     SYMBOL_SIZES
@@ -694,6 +699,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6123_avatar_after_moveplayeravatarusingkeypadinput)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playerallowforcedmovementifmovingsamedirection_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_playerallowforcedmovementifmovingsamedirection)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6234_trydometatilebehaviorforcedmovement.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6234_after_trydometatilebehaviorforcedmovement)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementnone_b6154.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6154_avatar_after_forcedmovementnone)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doforcedmovementincurrentdirection_b6118.o\"(.text)\n"
@@ -1120,6 +1127,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6201_fishing11.o"
         "${C_BUILD_DIR}/field_player_avatar_b6232_taskstopsurfinginit.o"
         "${C_BUILD_DIR}/field_player_avatar_b6234_moveplayernotonbike.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6234_trydometatilebehaviorforcedmovement.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1264,5 +1272,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6201_fishing11.o"
         "${C_BUILD_DIR}/field_player_avatar_b6232_taskstopsurfinginit.o"
         "${C_BUILD_DIR}/field_player_avatar_b6234_moveplayernotonbike.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6234_trydometatilebehaviorforcedmovement.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
