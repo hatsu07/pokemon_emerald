@@ -3,42 +3,9 @@
 .text
 .syntax unified
 
-	thumb_func_start palette_bg_faded_fill_white
-palette_bg_faded_fill_white:
-	push {lr}
-	sub sp, #4
-	ldr r0, _080AE910
-	str r0, [sp]
-	ldr r1, _080AE914
-	ldr r2, _080AE918
-	mov r0, sp
-	bl CpuFastSet
-	add sp, #4
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AE910: .4byte 0x7FFF7FFF
-_080AE914: .4byte gPlttBufferFaded
-_080AE918: .4byte 0x1000100
-	thumb_func_end palette_bg_faded_fill_white
+	.section .text.b6290_after_palette_bg_faded_fill_white, "ax", %progbits
 
-	thumb_func_start palette_bg_faded_fill_black
-palette_bg_faded_fill_black:
-	push {lr}
-	sub sp, #4
-	movs r0, #0
-	str r0, [sp]
-	ldr r1, _080AE934
-	ldr r2, _080AE938
-	mov r0, sp
-	bl CpuFastSet
-	add sp, #4
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AE934: .4byte gPlttBufferFaded
-_080AE938: .4byte 0x1000100
-	thumb_func_end palette_bg_faded_fill_black
+	.section .text.b6290_after_palette_bg_faded_fill_black, "ax", %progbits
 
 	thumb_func_start pal_fill_for_maplights
 pal_fill_for_maplights:
@@ -963,41 +930,11 @@ _080AF0C4: .4byte FieldCB_WarpExitFadeFromWhite
 _080AF0C8: .4byte Task_WarpAndLoadMap
 	thumb_func_end DoWhiteFadeWarp
 
-	thumb_func_start DoDoorWarp
-DoDoorWarp:
-	push {lr}
-	bl ScriptContext2_Enable
-	ldr r0, _080AF0E4
-	ldr r1, _080AF0E8
-	str r1, [r0]
-	ldr r0, _080AF0EC
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AF0E4: .4byte gFieldCallback
-_080AF0E8: .4byte mapldr_default
-_080AF0EC: .4byte Task_DoDoorWarp
-	thumb_func_end DoDoorWarp
+	.section .text.b6290_after_dodoorwarp, "ax", %progbits
 
 	.section .text.b6286_after_dofallwarp, "ax", %progbits
 
-	thumb_func_start DoEscalatorWarp
-DoEscalatorWarp:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	bl ScriptContext2_Enable
-	adds r0, r4, #0
-	movs r1, #0xa
-	bl StartEscalatorWarp
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end DoEscalatorWarp
+	.section .text.b6290_after_doescalatorwarp, "ax", %progbits
 
 	.section .text.b6286_after_dolavaridgegymb1fwarp, "ax", %progbits
 
@@ -2282,41 +2219,9 @@ _080AFB36:
 _080AFB3C: .4byte CB2_LoadMap
 	thumb_func_end Task_SpinExitWarp
 
-	thumb_func_start DoSpinEnterWarp
-DoSpinEnterWarp:
-	push {lr}
-	bl ScriptContext2_Enable
-	ldr r0, _080AFB58
-	movs r1, #0xa
-	bl CreateTask
-	ldr r1, _080AFB5C
-	ldr r0, _080AFB60
-	str r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AFB58: .4byte Task_WarpAndLoadMap
-_080AFB5C: .4byte gFieldCallback
-_080AFB60: .4byte FieldCB_SpinEnterWarp
-	thumb_func_end DoSpinEnterWarp
+	.section .text.b6290_after_dospinenterwarp, "ax", %progbits
 
-	thumb_func_start DoSpinExitWarp
-DoSpinExitWarp:
-	push {lr}
-	bl ScriptContext2_Enable
-	ldr r0, _080AFB7C
-	ldr r1, _080AFB80
-	str r1, [r0]
-	ldr r0, _080AFB84
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AFB7C: .4byte gFieldCallback
-_080AFB80: .4byte mapldr_default
-_080AFB84: .4byte Task_SpinExitWarp
-	thumb_func_end DoSpinExitWarp
+	.section .text.b6290_after_dospinexitwarp, "ax", %progbits
 
 	thumb_func_start LoadOrbEffectPalette
 LoadOrbEffectPalette:
@@ -2709,18 +2614,7 @@ _080AFEA8: .4byte Task_OrbEffect
 _080AFEAC: .4byte gTasks
 	thumb_func_end FadeOutOrbEffect
 
-	thumb_func_start Script_FadeOutMapMusic
-Script_FadeOutMapMusic:
-	push {lr}
-	bl Overworld_FadeOutMapMusic
-	ldr r0, _080AFEC4
-	movs r1, #0x50
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AFEC4: .4byte Task_EnableScriptAfterMusicFade
-	thumb_func_end Script_FadeOutMapMusic
+	.section .text.b6290_after_script_fadeoutmapmusic, "ax", %progbits
 
 	thumb_func_start Task_EnableScriptAfterMusicFade
 Task_EnableScriptAfterMusicFade:

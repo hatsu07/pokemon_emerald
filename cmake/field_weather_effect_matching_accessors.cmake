@@ -47,6 +47,27 @@ add_agbcc_module(B6288_FIELD_WEATHER_EFFECT_SETWEATHER field_weather_effect_b628
 add_agbcc_module(B6288_FIELD_WEATHER_EFFECT_SETWEATHER_UNUSED field_weather_effect_b6288_setweather_unused NO_APPEND
     SOURCE field_weather_effect DEFINES B6288_FIELD_WEATHER_EFFECT_SETWEATHER_UNUSED
     SYMBOL_SIZES "SetWeather_Unused=24")
+add_agbcc_module(B6290_FIELD_WEATHER_EFFECT_SUNNY_INITVARS field_weather_effect_b6290_sunny_initvars NO_APPEND
+    SOURCE field_weather_effect DEFINES B6290_FIELD_WEATHER_EFFECT_SUNNY_INITVARS
+    SYMBOL_SIZES "Sunny_InitVars=36")
+add_agbcc_module(B6290_FIELD_WEATHER_EFFECT_WAITRAINSPRITE field_weather_effect_b6290_waitrainsprite NO_APPEND
+    SOURCE field_weather_effect DEFINES B6290_FIELD_WEATHER_EFFECT_WAITRAINSPRITE
+    SYMBOL_SIZES "WaitRainSprite=44")
+add_agbcc_module(B6290_FIELD_WEATHER_EFFECT_WAITSANDSWIRLSPRITEENTRANCE field_weather_effect_b6290_waitsandswirlspriteentrance NO_APPEND
+    SOURCE field_weather_effect DEFINES B6290_FIELD_WEATHER_EFFECT_WAITSANDSWIRLSPRITEENTRANCE
+    SYMBOL_SIZES "WaitSandSwirlSpriteEntrance=36")
+add_agbcc_module(B6290_FIELD_WEATHER_EFFECT_SHADE_INITVARS field_weather_effect_b6290_shade_initvars NO_APPEND
+    SOURCE field_weather_effect DEFINES B6290_FIELD_WEATHER_EFFECT_SHADE_INITVARS
+    SYMBOL_SIZES "Shade_InitVars=48")
+add_agbcc_module(B6290_FIELD_WEATHER_EFFECT_SETSAV1WEATHER field_weather_effect_b6290_setsav1weather NO_APPEND
+    SOURCE field_weather_effect DEFINES B6290_FIELD_WEATHER_EFFECT_SETSAV1WEATHER
+    SYMBOL_SIZES "SetSav1Weather=48")
+add_agbcc_module(B6290_FIELD_WEATHER_EFFECT_SETSAV1WEATHERFROMCURRMAPHEADER field_weather_effect_b6290_setsav1weatherfromcurrmapheader NO_APPEND
+    SOURCE field_weather_effect DEFINES B6290_FIELD_WEATHER_EFFECT_SETSAV1WEATHERFROMCURRMAPHEADER
+    SYMBOL_SIZES "SetSav1WeatherFromCurrMapHeader=52")
+add_agbcc_module(B6290_FIELD_WEATHER_EFFECT_UPDATERAINCOUNTER field_weather_effect_b6290_updateraincounter NO_APPEND
+    SOURCE field_weather_effect DEFINES B6290_FIELD_WEATHER_EFFECT_UPDATERAINCOUNTER
+    SYMBOL_SIZES "UpdateRainCounter=32")
 set(B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_weather_effect_matching_partial.ld")
 file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -54,6 +75,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/field_weather_clouds_initall_b6098.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6098_weather_after_clouds_initall)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6290_sunny_initvars.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6290_after_sunny_initvars)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_sunny_initall.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.field_weather_effect_after_sunny_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_sunny_main_b6088.o\"(.text)\n"
@@ -68,12 +91,18 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6088_weather_after_sunny_finish)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6286_startdroughtweatherblend.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6286_after_startdroughtweatherblend)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6290_waitrainsprite.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6290_after_waitrainsprite)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6286_loadrainspritesheet.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6286_after_loadrainspritesheet)\n"
     "    \"${C_BUILD_DIR}/field_weather_ash_initall_b6098.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6098_weather_after_ash_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6286_loadashspritesheet.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6286_after_loadashspritesheet)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6290_waitsandswirlspriteentrance.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6290_after_waitsandswirlspriteentrance)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6290_shade_initvars.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6290_after_shade_initvars)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_shade_initall.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.field_weather_effect_after_shade_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o\"(.text)\n"
@@ -86,12 +115,18 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6095_weather_after_bubbles_finish)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6283_unusedsetcurrentalternatingweather.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6283_after_unusedsetcurrentalternatingweather)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6290_setsav1weather.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6290_after_setsav1weather)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_getsav1weather.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.field_weather_effect_after_getsav1weather)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6290_setsav1weatherfromcurrmapheader.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6290_after_setsav1weatherfromcurrmapheader)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6288_setweather.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6288_after_setweather)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6288_setweather_unused.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6288_after_setweather_unused)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6290_updateraincounter.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6290_after_updateraincounter)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -119,6 +154,13 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6286_loadashspritesheet.o"
         "${C_BUILD_DIR}/field_weather_effect_b6288_setweather.o"
         "${C_BUILD_DIR}/field_weather_effect_b6288_setweather_unused.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_sunny_initvars.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_waitrainsprite.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_waitsandswirlspriteentrance.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_shade_initvars.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_setsav1weather.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_setsav1weatherfromcurrmapheader.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_updateraincounter.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
@@ -141,4 +183,11 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6286_loadashspritesheet.o"
         "${C_BUILD_DIR}/field_weather_effect_b6288_setweather.o"
         "${C_BUILD_DIR}/field_weather_effect_b6288_setweather_unused.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_sunny_initvars.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_waitrainsprite.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_waitsandswirlspriteentrance.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_shade_initvars.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_setsav1weather.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_setsav1weatherfromcurrmapheader.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6290_updateraincounter.o"
     VERBATIM)

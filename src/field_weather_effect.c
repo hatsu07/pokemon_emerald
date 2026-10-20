@@ -1,3 +1,46 @@
+#if defined(B6290_FIELD_WEATHER_EFFECT_SUNNY_INITVARS) || defined(B6290_FIELD_WEATHER_EFFECT_WAITRAINSPRITE) || defined(B6290_FIELD_WEATHER_EFFECT_WAITSANDSWIRLSPRITEENTRANCE) || defined(B6290_FIELD_WEATHER_EFFECT_SHADE_INITVARS) || defined(B6290_FIELD_WEATHER_EFFECT_SETSAV1WEATHER) || defined(B6290_FIELD_WEATHER_EFFECT_SETSAV1WEATHERFROMCURRMAPHEADER) || defined(B6290_FIELD_WEATHER_EFFECT_UPDATERAINCOUNTER)
+typedef unsigned char B6290_u8;
+typedef signed char B6290_s8;
+typedef unsigned short B6290_u16;
+typedef signed short B6290_s16;
+typedef unsigned int B6290_u32;
+typedef signed int B6290_s32;
+
+#ifdef B6290_FIELD_WEATHER_EFFECT_SUNNY_INITVARS
+extern B6290_u8 *gWeatherPtr;
+void Sunny_InitVars(void) {B6290_u8 *p=gWeatherPtr; p[0x6c1]=0; p[0x6c2]=20;}
+#endif
+#ifdef B6290_FIELD_WEATHER_EFFECT_WAITRAINSPRITE
+extern void StartRainSpriteFall(void *);
+extern void UpdateRainSprite(void *);
+void WaitRainSprite(B6290_u8 *p) { if(*(B6290_s16 *)(p+0x2e)==0){StartRainSpriteFall(p);*(void (**)(void *))(p+0x1c)=UpdateRainSprite;}else{--*(B6290_u16 *)(p+0x2e);} }
+#endif
+#ifdef B6290_FIELD_WEATHER_EFFECT_WAITSANDSWIRLSPRITEENTRANCE
+extern void UpdateSandstormSwirlSprite(void *);
+void WaitSandSwirlSpriteEntrance(B6290_u8 *sprite) { B6290_s16 *timer=(B6290_s16 *)(sprite+0x34); --*timer; if(*timer==-1) *(void (**)(void *))(sprite+0x1c)=UpdateSandstormSwirlSprite; }
+#endif
+#ifdef B6290_FIELD_WEATHER_EFFECT_SHADE_INITVARS
+extern B6290_u8 *gWeatherPtr;
+void Shade_InitVars(void) {B6290_u8 *p=gWeatherPtr;*(B6290_u16 *)(p+0x6cc)=0;p[0x6c1]=3;p[0x6c2]=20;}
+#endif
+#ifdef B6290_FIELD_WEATHER_EFFECT_SETSAV1WEATHER
+extern B6290_u8 *gSaveBlock1Ptr;
+extern B6290_u8 TranslateWeatherNum(B6290_u8);
+extern void UpdateRainCounter(B6290_u8,B6290_u8);
+void SetSav1Weather(B6290_u32 weather) { B6290_u8 old=gSaveBlock1Ptr[0x2e];gSaveBlock1Ptr[0x2e]=TranslateWeatherNum(weather);UpdateRainCounter(gSaveBlock1Ptr[0x2e],old); }
+#endif
+#ifdef B6290_FIELD_WEATHER_EFFECT_SETSAV1WEATHERFROMCURRMAPHEADER
+extern B6290_u8 *gSaveBlock1Ptr;
+extern B6290_u8 gMapHeader[];
+extern B6290_u8 TranslateWeatherNum(B6290_u8);
+extern void UpdateRainCounter(B6290_u8,B6290_u8);
+void SetSav1WeatherFromCurrMapHeader(void) {B6290_u8 old=gSaveBlock1Ptr[0x2e];gSaveBlock1Ptr[0x2e]=TranslateWeatherNum(gMapHeader[0x16]);UpdateRainCounter(gSaveBlock1Ptr[0x2e],old);}
+#endif
+#ifdef B6290_FIELD_WEATHER_EFFECT_UPDATERAINCOUNTER
+extern void IncrementGameStat(B6290_u8);
+void UpdateRainCounter(B6290_u8 now,B6290_u8 prev) {if(now!=prev&&(now==3||now==5))IncrementGameStat(40);}
+#endif
+#else
 #if defined(B6288_FIELD_WEATHER_EFFECT_SETWEATHER) || defined(B6288_FIELD_WEATHER_EFFECT_SETWEATHER_UNUSED)
 typedef unsigned char B6288_u8;
 typedef signed char B6288_s8;
@@ -170,3 +213,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6286 ROM-exact matching-C slices */
 
 #endif /* B6288 ROM-exact matching-C slices */
+
+#endif /* B6290 ROM-exact matching-C slices */

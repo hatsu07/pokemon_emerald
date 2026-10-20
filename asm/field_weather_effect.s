@@ -137,24 +137,7 @@ _080ABE52:
 	bx r1
 	thumb_func_end Clouds_Finish
 
-	thumb_func_start Sunny_InitVars
-Sunny_InitVars:
-	ldr r0, _080ABE70
-	ldr r1, [r0]
-	ldr r0, _080ABE74
-	adds r2, r1, r0
-	movs r0, #0
-	strb r0, [r2]
-	ldr r0, _080ABE78
-	adds r1, r1, r0
-	movs r0, #0x14
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_080ABE70: .4byte gWeatherPtr
-_080ABE74: .4byte 0x000006C1
-_080ABE78: .4byte 0x000006C2
-	thumb_func_end Sunny_InitVars
+	.section .text.b6290_after_sunny_initvars, "ax", %progbits
 
     .section .text.field_weather_effect_after_sunny_initall, "ax", %progbits
 	.section .text.b6088_weather_after_sunny_main, "ax", %progbits
@@ -999,31 +982,7 @@ _080AC57C:
 	.align 2, 0
 	thumb_func_end UpdateRainSprite
 
-	thumb_func_start WaitRainSprite
-WaitRainSprite:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrh r1, [r4, #0x2e]
-	movs r2, #0x2e
-	ldrsh r0, [r4, r2]
-	cmp r0, #0
-	bne _080AC5A4
-	adds r0, r4, #0
-	bl StartRainSpriteFall
-	ldr r0, _080AC5A0
-	str r0, [r4, #0x1c]
-	b _080AC5A8
-	.align 2, 0
-_080AC5A0: .4byte UpdateRainSprite
-_080AC5A4:
-	subs r0, r1, #1
-	strh r0, [r4, #0x2e]
-_080AC5A8:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end WaitRainSprite
+	.section .text.b6290_after_waitrainsprite, "ax", %progbits
 
 	thumb_func_start InitRainSpriteMovement
 InitRainSpriteMovement:
@@ -4689,27 +4648,7 @@ _080AE24C: .4byte 0x010F0000
 _080AE250: .4byte 0x000001FF
 	thumb_func_end UpdateSandstormSprite
 
-	thumb_func_start WaitSandSwirlSpriteEntrance
-WaitSandSwirlSpriteEntrance:
-	push {lr}
-	adds r2, r0, #0
-	ldrh r0, [r2, #0x34]
-	subs r0, #1
-	strh r0, [r2, #0x34]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	movs r1, #1
-	rsbs r1, r1, #0
-	cmp r0, r1
-	bne _080AE26E
-	ldr r0, _080AE274
-	str r0, [r2, #0x1c]
-_080AE26E:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AE274: .4byte UpdateSandstormSwirlSprite
-	thumb_func_end WaitSandSwirlSpriteEntrance
+	.section .text.b6290_after_waitsandswirlspriteentrance, "ax", %progbits
 
 	thumb_func_start UpdateSandstormSwirlSprite
 UpdateSandstormSwirlSprite:
@@ -4775,29 +4714,7 @@ _080AE2E2:
 _080AE2E8: .4byte gSineTable
 	thumb_func_end UpdateSandstormSwirlSprite
 
-	thumb_func_start Shade_InitVars
-Shade_InitVars:
-	ldr r0, _080AE30C
-	ldr r1, [r0]
-	ldr r0, _080AE310
-	adds r2, r1, r0
-	movs r0, #0
-	strh r0, [r2]
-	ldr r0, _080AE314
-	adds r2, r1, r0
-	movs r0, #3
-	strb r0, [r2]
-	ldr r0, _080AE318
-	adds r1, r1, r0
-	movs r0, #0x14
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_080AE30C: .4byte gWeatherPtr
-_080AE310: .4byte 0x000006CC
-_080AE314: .4byte 0x000006C1
-_080AE318: .4byte 0x000006C2
-	thumb_func_end Shade_InitVars
+	.section .text.b6290_after_shade_initvars, "ax", %progbits
 
     .section .text.field_weather_effect_after_shade_initall, "ax", %progbits
 	.section .text.b6070_weather_after_shade_main, "ax", %progbits
@@ -5196,59 +5113,12 @@ _080AE674:
 	bx r0
 	thumb_func_end CreateAlternatingWeatherTask
 
-	thumb_func_start SetSav1Weather
-SetSav1Weather:
-	push {r4, r5, lr}
-	ldr r4, _080AE6A4
-	ldr r1, [r4]
-	adds r1, #0x2e
-	ldrb r5, [r1]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl TranslateWeatherNum
-	ldr r1, [r4]
-	adds r1, #0x2e
-	strb r0, [r1]
-	ldr r0, [r4]
-	adds r0, #0x2e
-	ldrb r0, [r0]
-	adds r1, r5, #0
-	bl UpdateRainCounter
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AE6A4: .4byte gSaveBlock1Ptr
-	thumb_func_end SetSav1Weather
+	.section .text.b6290_after_setsav1weather, "ax", %progbits
 
 
 	.section .text.field_weather_effect_after_getsav1weather, "ax", %progbits
 
-	thumb_func_start SetSav1WeatherFromCurrMapHeader
-SetSav1WeatherFromCurrMapHeader:
-	push {r4, r5, lr}
-	ldr r4, _080AE6E4
-	ldr r0, [r4]
-	adds r0, #0x2e
-	ldrb r5, [r0]
-	ldr r0, _080AE6E8
-	ldrb r0, [r0, #0x16]
-	bl TranslateWeatherNum
-	ldr r1, [r4]
-	adds r1, #0x2e
-	strb r0, [r1]
-	ldr r0, [r4]
-	adds r0, #0x2e
-	ldrb r0, [r0]
-	adds r1, r5, #0
-	bl UpdateRainCounter
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AE6E4: .4byte gSaveBlock1Ptr
-_080AE6E8: .4byte gMapHeader
-	thumb_func_end SetSav1WeatherFromCurrMapHeader
+	.section .text.b6290_after_setsav1weatherfromcurrmapheader, "ax", %progbits
 
 	.section .text.b6288_after_setweather, "ax", %progbits
 
@@ -5478,24 +5348,5 @@ UpdateWeatherPerDay:
 _080AE8D4: .4byte gSaveBlock1Ptr
 	thumb_func_end UpdateWeatherPerDay
 
-	thumb_func_start UpdateRainCounter
-UpdateRainCounter:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r2, r0, #0x18
-	cmp r0, r1
-	beq _080AE8F2
-	cmp r2, #3
-	beq _080AE8EC
-	cmp r2, #5
-	bne _080AE8F2
-_080AE8EC:
-	movs r0, #0x28
-	bl IncrementGameStat
-_080AE8F2:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end UpdateRainCounter
+	.section .text.b6290_after_updateraincounter, "ax", %progbits
 
