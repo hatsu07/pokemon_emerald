@@ -1933,3 +1933,33 @@ B6270_next_frame:
  }
 }
 #endif /* B6270_NATIVE_ALIGNFISHINGANIMATIONFRAMES */
+
+#if defined(B6277_NATIVE_DOFORCEDMOVEMENT)
+typedef unsigned char B6277_u8;
+typedef unsigned short B6277_u16;
+typedef signed short B6277_s16;
+typedef unsigned int B6277_u32;
+struct B6277_AvatarView {B6277_u8 flags; B6277_u8 padding; B6277_u8 movement;};
+extern struct B6277_AvatarView gPlayerAvatar;
+extern B6277_u8 CheckForPlayerAvatarCollision();
+extern void ForcedMovement_None();
+extern void PlayerJumpLedge();
+B6277_u8 DoForcedMovement(B6277_u8 direction, void (*forcedAction)(B6277_u8))
+{
+ B6277_u8 collision;
+ struct B6277_AvatarView *avatar=&gPlayerAvatar;
+ collision=CheckForPlayerAvatarCollision(direction);
+ avatar->flags|=0x40;
+ if (collision) {
+  ForcedMovement_None();
+  if (collision<=4) return 0;
+  if (collision==6) PlayerJumpLedge(direction);
+  avatar->flags|=0x40;
+  avatar->movement=2;
+ } else {
+  avatar->movement=2;
+  forcedAction(direction);
+ }
+ return 1;
+}
+#endif /* B6277_NATIVE_DOFORCEDMOVEMENT */

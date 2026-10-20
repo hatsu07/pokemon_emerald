@@ -80,71 +80,7 @@ _0808A3F8:
 	.section .text.b6243_after_getforcedmovementbymetatilebehavior, "ax", %progbits
 	.section .text.b6154_avatar_after_forcedmovementnone, "ax", %progbits
 
-	thumb_func_start DoForcedMovement
-DoForcedMovement:
-	push {r4, r5, r6, r7, lr}
-	mov r7, sl
-	mov r6, sb
-	mov r5, r8
-	push {r5, r6, r7}
-	mov sb, r1
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	ldr r6, _0808A584
-	adds r0, r5, #0
-	bl CheckForPlayerAvatarCollision
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	adds r7, r4, #0
-	ldrb r0, [r6]
-	movs r1, #0x40
-	mov sl, r1
-	movs r1, #0
-	mov r8, r1
-	mov r1, sl
-	orrs r0, r1
-	strb r0, [r6]
-	cmp r4, #0
-	beq _0808A5A0
-	bl ForcedMovement_None
-	cmp r4, #4
-	bhi _0808A588
-	movs r0, #0
-	b _0808A5AC
-	.align 2, 0
-_0808A584: .4byte gPlayerAvatar
-_0808A588:
-	cmp r7, #6
-	bne _0808A592
-	adds r0, r5, #0
-	bl PlayerJumpLedge
-_0808A592:
-	ldrb r0, [r6]
-	mov r1, sl
-	orrs r0, r1
-	strb r0, [r6]
-	movs r0, #2
-	strb r0, [r6, #2]
-	b _0808A5AA
-_0808A5A0:
-	movs r0, #2
-	strb r0, [r6, #2]
-	adds r0, r5, #0
-	bl _call_via_r9
-_0808A5AA:
-	movs r0, #1
-_0808A5AC:
-	pop {r3, r4, r5}
-	mov r8, r3
-	mov sb, r4
-	mov sl, r5
-	pop {r4, r5, r6, r7}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end DoForcedMovement
-
-
+	.section .text.b6277_after_doforcedmovement, "ax", %progbits
 	.section .text.b6118_avatar_after_doforcedmovementincurrentdirection, "ax", %progbits
 
 

@@ -1,3 +1,8 @@
+add_agbcc_module(B6277_NATIVE_DOFORCEDMOVEMENT field_player_avatar_b6277_doforcedmovement NO_APPEND
+    SOURCE field_player_avatar DEFINES B6277_NATIVE_DOFORCEDMOVEMENT
+    SYMBOL_SIZES
+        "DoForcedMovement=120"
+)
 add_agbcc_module(B6270_NATIVE_ALIGNFISHINGANIMATIONFRAMES field_player_avatar_b6270_alignfishinganimationframes NO_APPEND
     SOURCE field_player_avatar DEFINES B6270_NATIVE_ALIGNFISHINGANIMATIONFRAMES
     SYMBOL_SIZES
@@ -782,6 +787,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6243_after_getforcedmovementbymetatilebehavior)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementnone_b6154.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6154_avatar_after_forcedmovementnone)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6277_doforcedmovement.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6277_after_doforcedmovement)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doforcedmovementincurrentdirection_b6118.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6118_avatar_after_doforcedmovementincurrentdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_forcedmovementslip_b6102.o\"(.text)\n"
@@ -1248,6 +1255,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6248_taskdoplayerspinexit.o"
         "${C_BUILD_DIR}/field_player_avatar_b6262_playergetposincludingstatebaseddrift.o"
         "${C_BUILD_DIR}/field_player_avatar_b6270_alignfishinganimationframes.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6277_doforcedmovement.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1408,5 +1416,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6248_taskdoplayerspinexit.o"
         "${C_BUILD_DIR}/field_player_avatar_b6262_playergetposincludingstatebaseddrift.o"
         "${C_BUILD_DIR}/field_player_avatar_b6270_alignfishinganimationframes.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6277_doforcedmovement.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
