@@ -1798,3 +1798,61 @@ void PlayerAvatar_DoSecretBaseMatSpin(B6244_u8 id)
  do { } while (funcs[task->state]((B6244_u8 *)task,gObjectEvents+(B6244_u32)gPlayerAvatar[5]*36));
 }
 #endif /* B6244_NATIVE_PLAYERAVATARDOSECRETBASEMATSPIN */
+
+#if defined(B6248_NATIVE_TASKDOPLAYERSPINEXIT)
+typedef unsigned char B6248_u8;
+typedef unsigned short B6248_u16;
+typedef signed short B6248_s16;
+typedef unsigned int B6248_u32;
+extern B6248_u8 gPlayerAvatar[];
+extern B6248_u8 gObjectEvents[];
+extern B6248_u8 gSprites[];
+extern B6248_u8 sTaskWork1[];
+extern B6248_s16 gTotalCameraPixelOffsetY;
+extern B6248_u8 ObjectEventClearHeldMovementIfFinished(B6248_u8 *);
+extern void SetPlayerSpinEntranceFacingDirection(B6248_u8);
+extern B6248_u8 AdvancePlayerSpinHeldMovement(B6248_u8 *,B6248_u16 *);
+extern void CameraObjectReset2(void);
+extern void DestroyTask(B6248_u8);
+void Task_DoPlayerSpinExit(B6248_u8 taskId)
+{
+ B6248_u8 *obj=gObjectEvents+(B6248_u32)gPlayerAvatar[5]*36;
+ B6248_u8 *sprite=gSprites+(B6248_u32)obj[4]*68;
+ B6248_u16 *w=(B6248_u16 *)(sTaskWork1+(B6248_u32)taskId*40);
+ B6248_s16 state=(B6248_s16)w[0];
+ B6248_u32 orientation;
+ switch(state) {
+ case 0:
+  if (!ObjectEventClearHeldMovementIfFinished(obj)) break;
+  orientation=obj[24];
+  SetPlayerSpinEntranceFacingDirection((B6248_u8)((orientation<<28)>>28));
+  w[1]=0;
+  w[2]=1;
+  w[3]=(B6248_u16)((*(B6248_u16 *)(sprite+34)+*(B6248_u16 *)(sprite+38))<<4);
+  *(B6248_u16 *)(sprite+38)=0;
+  CameraObjectReset2();
+  obj[3]|=4;
+  {
+   volatile B6248_u8 *flags_ptr=(volatile B6248_u8 *)(sprite+5);
+   int bits=(int)*flags_ptr;
+   int preserve=~((int)12);
+   *flags_ptr=(B6248_u8)(preserve & bits);
+  }
+  sprite[67]=0;
+  sprite[66]&=0x3f;
+  ++w[0];
+  /* fall through */
+ case 1:
+  AdvancePlayerSpinHeldMovement(obj,&w[1]);
+  w[3]=(B6248_u16)(w[3]-w[2]);
+  w[2]=(B6248_u16)(w[2]+3);
+  *(B6248_u16 *)(sprite+34)=(B6248_u16)((B6248_s16)w[3]>>4);
+  if ((B6248_s16)*(B6248_u16 *)(sprite+34)+gTotalCameraPixelOffsetY < -32)
+   ++w[0];
+  break;
+ case 2:
+  DestroyTask(taskId);
+  break;
+ }
+}
+#endif /* B6248_NATIVE_TASKDOPLAYERSPINEXIT */

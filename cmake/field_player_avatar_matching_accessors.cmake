@@ -1,3 +1,8 @@
+add_agbcc_module(B6248_NATIVE_TASKDOPLAYERSPINEXIT field_player_avatar_b6248_taskdoplayerspinexit NO_APPEND
+    SOURCE field_player_avatar DEFINES B6248_NATIVE_TASKDOPLAYERSPINEXIT
+    SYMBOL_SIZES
+        "Task_DoPlayerSpinExit=256"
+)
 add_agbcc_module(B6244_NATIVE_PLAYERAVATARDOSECRETBASEMATSPIN field_player_avatar_b6244_playeravatardosecretbasematspin NO_APPEND
     SOURCE field_player_avatar DEFINES B6244_NATIVE_PLAYERAVATARDOSECRETBASEMATSPIN
     SYMBOL_SIZES
@@ -1051,6 +1056,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_setplayerspinentrancefacingdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayerspinentrancefacingdirection.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_getplayerspinentrancefacingdirection)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6248_taskdoplayerspinexit.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6248_after_taskdoplayerspinexit)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_startplayerspinentrancetask_b6121.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6121_avatar_after_startplayerspinentrancetask)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_isplayerspinentrancetaskactive.o\"(.text)\n"
@@ -1224,6 +1231,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6243_getforcedmovementbymetatilebehavior.o"
         "${C_BUILD_DIR}/field_player_avatar_b6244_doplayeravatarsecretbasematjump.o"
         "${C_BUILD_DIR}/field_player_avatar_b6244_playeravatardosecretbasematspin.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6248_taskdoplayerspinexit.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1381,5 +1389,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6243_getforcedmovementbymetatilebehavior.o"
         "${C_BUILD_DIR}/field_player_avatar_b6244_doplayeravatarsecretbasematjump.o"
         "${C_BUILD_DIR}/field_player_avatar_b6244_playeravatardosecretbasematspin.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6248_taskdoplayerspinexit.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
