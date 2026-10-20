@@ -1596,3 +1596,33 @@ B6239_u8 TryPushBoulder(B6239_s16 x, B6239_s16 y, B6239_u8 direction)
  return 0;
 }
 #endif /* B6239_NATIVE_TRYPUSHBOULDER */
+
+#if defined(B6240_NATIVE_CHECKFOREVENTOBJECTCOLLISION)
+typedef unsigned char B6240_u8;
+typedef unsigned short B6240_u16;
+typedef signed short B6240_s16;
+typedef unsigned int B6240_u32;
+extern B6240_u8 GetCollisionAtCoords();
+extern B6240_u8 CanStopSurfing();
+extern B6240_u8 ShouldJumpLedge();
+extern void IncrementGameStat();
+extern B6240_u8 TryPushBoulder();
+extern int CheckForRotatingGatePuzzleCollision();
+extern void check_acro_bike_metatile();
+B6240_u8 CheckForEventObjectCollision(B6240_u8 *obj, B6240_s16 x, B6240_s16 y, B6240_u8 direction, B6240_u8 mode)
+{
+ B6240_u8 collision;
+ collision=GetCollisionAtCoords(obj,x,y,direction);
+ if (collision==3 && CanStopSurfing(x,y,direction)) return 5;
+ if (ShouldJumpLedge(x,y,direction)) {
+  IncrementGameStat(0x2b);
+  return 6;
+ }
+ if (collision==4 && TryPushBoulder(x,y,direction)) return 7;
+ if (collision==0) {
+  if (CheckForRotatingGatePuzzleCollision(direction,x,y)) return 8;
+  check_acro_bike_metatile(x,y,mode,&collision);
+ }
+ return collision;
+}
+#endif /* B6240_NATIVE_CHECKFOREVENTOBJECTCOLLISION */

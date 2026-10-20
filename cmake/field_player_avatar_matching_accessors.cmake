@@ -1,3 +1,8 @@
+add_agbcc_module(B6240_NATIVE_CHECKFOREVENTOBJECTCOLLISION field_player_avatar_b6240_checkforeventobjectcollision NO_APPEND
+    SOURCE field_player_avatar DEFINES B6240_NATIVE_CHECKFOREVENTOBJECTCOLLISION
+    SYMBOL_SIZES
+        "CheckForEventObjectCollision=208"
+)
 add_agbcc_module(B6239_NATIVE_TRYPUSHBOULDER field_player_avatar_b6239_trypushboulder NO_APPEND
     SOURCE field_player_avatar DEFINES B6239_NATIVE_TRYPUSHBOULDER
     SYMBOL_SIZES
@@ -778,6 +783,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6154_avatar_after_checkforplayeravatarcollision)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_checkforplayeravatarstaticcollision_b6154.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6154_avatar_after_checkforplayeravatarstaticcollision)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6240_checkforeventobjectcollision.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6240_after_checkforeventobjectcollision)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_checkforobjecteventstaticcollision_b6153.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6153_avatar_after_checkforobjecteventstaticcollision)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_canstopsurfing_b6161.o\"(.text)\n"
@@ -1168,6 +1175,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6238_doboulderdust.o"
         "${C_BUILD_DIR}/field_player_avatar_b6238_hideshowwarparrow.o"
         "${C_BUILD_DIR}/field_player_avatar_b6239_trypushboulder.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6240_checkforeventobjectcollision.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1318,5 +1326,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6238_doboulderdust.o"
         "${C_BUILD_DIR}/field_player_avatar_b6238_hideshowwarparrow.o"
         "${C_BUILD_DIR}/field_player_avatar_b6239_trypushboulder.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6240_checkforeventobjectcollision.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
