@@ -1890,3 +1890,46 @@ B6262_u8 player_get_pos_including_state_based_drift(B6262_s16 *x,B6262_s16 *y)
  return 0;
 }
 #endif /* B6262_NATIVE_PLAYERGETPOSINCLUDINGSTATEBASEDDRIFT */
+
+#if defined(B6270_NATIVE_ALIGNFISHINGANIMATIONFRAMES)
+typedef unsigned char B6270_u8;
+typedef unsigned short B6270_u16;
+typedef signed short B6270_s16;
+typedef unsigned int B6270_u32;
+typedef struct { B6270_u8 preOffsets[36]; B6270_s16 x2; B6270_s16 y2; B6270_u8 reserved[4]; B6270_u8 animDelayCounter:6; B6270_u8 otherFlags:2; } B6270_SpriteBits;
+extern B6270_u8 gPlayerAvatar[];
+extern B6270_u8 gSprites[];
+extern B6270_u8 gObjectEvents[];
+extern void AnimateSprite(void *);
+extern B6270_u8 GetPlayerFacingDirection(void);
+extern void SetSurfBlob_PlayerOffset(B6270_u8,B6270_u8,B6270_s16);
+void AlignFishingAnimationFrames(void)
+{
+ B6270_u8 *sprite=gSprites+(B6270_u32)gPlayerAvatar[4]*68;
+ B6270_u8 frameIndex;
+ B6270_u8 frameId;
+ AnimateSprite(sprite);
+ *(B6270_u16 *)(sprite+36)=0;
+ *(B6270_u16 *)(sprite+38)=0;
+ frameIndex=sprite[43];
+ if (*(B6270_s16 *)((*(B6270_u8 ***)(sprite+8))[sprite[42]]+(B6270_u32)frameIndex*4)!=-1) {
+  ((B6270_SpriteBits *)sprite)->animDelayCounter++;
+  if (*(B6270_s16 *)((*(B6270_u8 ***)(sprite+8))[sprite[42]]+(B6270_u32)frameIndex*4)!=-1) goto B6270_next_frame;
+ }
+ frameIndex=(B6270_u8)(frameIndex-1);
+B6270_next_frame:
+ frameId=((*(B6270_u8 ***)(sprite+8))[sprite[42]])[(B6270_u32)frameIndex*4];
+ if ((B6270_u8)(frameId-1)<=2) {
+  *(B6270_u16 *)(sprite+36)=8;
+  if (GetPlayerFacingDirection()==3) ((B6270_SpriteBits *)sprite)->x2=-8;
+ }
+ if (frameId==5) ((B6270_SpriteBits *)sprite)->y2=-8;
+ if ((B6270_u8)(frameId-10)<=1) *(B6270_u16 *)(sprite+38)=8;
+ if (gPlayerAvatar[0]&8) {
+  B6270_u8 *player=gPlayerAvatar;
+  B6270_u8 *objects=gObjectEvents;
+  B6270_u8 eventId=player[5];
+  SetSurfBlob_PlayerOffset(objects[(B6270_u32)eventId*36+26],1,*(B6270_s16 *)(sprite+38));
+ }
+}
+#endif /* B6270_NATIVE_ALIGNFISHINGANIMATIONFRAMES */

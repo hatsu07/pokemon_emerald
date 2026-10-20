@@ -1,3 +1,8 @@
+add_agbcc_module(B6270_NATIVE_ALIGNFISHINGANIMATIONFRAMES field_player_avatar_b6270_alignfishinganimationframes NO_APPEND
+    SOURCE field_player_avatar DEFINES B6270_NATIVE_ALIGNFISHINGANIMATIONFRAMES
+    SYMBOL_SIZES
+        "AlignFishingAnimationFrames=252"
+)
 add_agbcc_module(B6262_NATIVE_PLAYERGETPOSINCLUDINGSTATEBASEDDRIFT field_player_avatar_b6262_playergetposincludingstatebaseddrift NO_APPEND
     SOURCE field_player_avatar DEFINES B6262_NATIVE_PLAYERGETPOSINCLUDINGSTATEBASEDDRIFT
     SYMBOL_SIZES
@@ -1059,6 +1064,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6197_native_after_fishing15)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_fishing16_b6134.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6134_avatar_after_fishing16)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6270_alignfishinganimationframes.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6270_after_alignfishinganimationframes)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayerspinentrancefacingdirection.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.field_player_avatar_after_setplayerspinentrancefacingdirection)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_getplayerspinentrancefacingdirection.o\"(.text)\n"
@@ -1240,6 +1247,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6244_playeravatardosecretbasematspin.o"
         "${C_BUILD_DIR}/field_player_avatar_b6248_taskdoplayerspinexit.o"
         "${C_BUILD_DIR}/field_player_avatar_b6262_playergetposincludingstatebaseddrift.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6270_alignfishinganimationframes.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1399,5 +1407,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6244_playeravatardosecretbasematspin.o"
         "${C_BUILD_DIR}/field_player_avatar_b6248_taskdoplayerspinexit.o"
         "${C_BUILD_DIR}/field_player_avatar_b6262_playergetposincludingstatebaseddrift.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6270_alignfishinganimationframes.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
