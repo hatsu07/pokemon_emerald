@@ -78,29 +78,9 @@ _080AE980:
 	.align 2, 0
 	thumb_func_end pal_fill_for_maplights
 
-	thumb_func_start FadeInFromWhite
-FadeInFromWhite:
-	push {lr}
-	bl palette_bg_faded_fill_white
-	movs r0, #2
-	movs r1, #8
-	bl FadeScreen
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end FadeInFromWhite
+	.section .text.b6286_after_fadeinfromwhite, "ax", %progbits
 
-	thumb_func_start pal_fill_black
-pal_fill_black:
-	push {lr}
-	bl palette_bg_faded_fill_black
-	movs r0, #0
-	movs r1, #0
-	bl FadeScreen
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end pal_fill_black
+	.section .text.b6286_after_pal_fill_black, "ax", %progbits
 
 	thumb_func_start WarpFadeScreen
 WarpFadeScreen:
@@ -847,14 +827,7 @@ ReturnToFieldOpenStartMenu:
 _080AEF9C: .4byte Task_WaitForFadeShowStartMenu
 	thumb_func_end ReturnToFieldOpenStartMenu
 
-	thumb_func_start FieldCB_ReturnToFieldOpenStartMenu
-FieldCB_ReturnToFieldOpenStartMenu:
-	push {lr}
-	bl ShowReturnToFieldStartMenu
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end FieldCB_ReturnToFieldOpenStartMenu
+	.section .text.b6286_after_fieldcb_returntofieldopenstartmenu, "ax", %progbits
 
 	thumb_func_start Task_ReturnToFieldNoScript
 Task_ReturnToFieldNoScript:
@@ -1008,19 +981,7 @@ _080AF0E8: .4byte mapldr_default
 _080AF0EC: .4byte Task_DoDoorWarp
 	thumb_func_end DoDoorWarp
 
-	thumb_func_start DoFallWarp
-DoFallWarp:
-	push {lr}
-	bl DoDiveWarp
-	ldr r1, _080AF100
-	ldr r0, _080AF104
-	str r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AF100: .4byte gFieldCallback
-_080AF104: .4byte FieldCB_FallWarpExit
-	thumb_func_end DoFallWarp
+	.section .text.b6286_after_dofallwarp, "ax", %progbits
 
 	thumb_func_start DoEscalatorWarp
 DoEscalatorWarp:
@@ -1038,25 +999,9 @@ DoEscalatorWarp:
 	.align 2, 0
 	thumb_func_end DoEscalatorWarp
 
-	thumb_func_start DoLavaridgeGymB1FWarp
-DoLavaridgeGymB1FWarp:
-	push {lr}
-	bl ScriptContext2_Enable
-	movs r0, #0xa
-	bl StartLavaridgeGymB1FWarp
-	pop {r0}
-	bx r0
-	thumb_func_end DoLavaridgeGymB1FWarp
+	.section .text.b6286_after_dolavaridgegymb1fwarp, "ax", %progbits
 
-	thumb_func_start DoLavaridgeGym1FWarp
-DoLavaridgeGym1FWarp:
-	push {lr}
-	bl ScriptContext2_Enable
-	movs r0, #0xa
-	bl StartLavaridgeGym1FWarp
-	pop {r0}
-	bx r0
-	thumb_func_end DoLavaridgeGym1FWarp
+	.section .text.b6286_after_dolavaridgegym1fwarp, "ax", %progbits
 
 	thumb_func_start DoTeleportTileWarp
 DoTeleportTileWarp:
@@ -1263,17 +1208,7 @@ _080AF2EC: .4byte sLinkWork37
 _080AF2F0: .4byte CB2_LoadMap
 	thumb_func_end Task_ReturnToWorldFromLinkRoom
 
-	thumb_func_start ReturnFromLinkRoom
-ReturnFromLinkRoom:
-	push {lr}
-	ldr r0, _080AF304
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AF304: .4byte Task_ReturnToWorldFromLinkRoom
-	thumb_func_end ReturnFromLinkRoom
+	.section .text.b6286_after_returnfromlinkroom, "ax", %progbits
 
 	thumb_func_start Task_WarpAndLoadMap
 Task_WarpAndLoadMap:

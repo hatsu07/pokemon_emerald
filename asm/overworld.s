@@ -6077,20 +6077,7 @@ _080873E4:
 	bx r1
 	thumb_func_end FacingHandler_DpadMovement
 
-	thumb_func_start FacingHandler_ForcedFacingChange
-FacingHandler_ForcedFacingChange:
-	push {r4, lr}
-	adds r4, r1, #0
-	lsls r0, r2, #0x18
-	lsrs r0, r0, #0x18
-	ldrb r1, [r4, #0x19]
-	bl FlipVerticalAndClearForced
-	strb r0, [r4, #0x19]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end FacingHandler_ForcedFacingChange
+	.section .text.b6286_after_facinghandler_forcedfacingchange, "ax", %progbits
 
 	.section .text.overworld_after_movementstatushandler_enterfreemode, "ax", %progbits
 

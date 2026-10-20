@@ -1,3 +1,26 @@
+#if defined(B6286_FIELD_WEATHER_EFFECT_STARTDROUGHTWEATHERBLEND) || defined(B6286_FIELD_WEATHER_EFFECT_LOADRAINSPRITESHEET) || defined(B6286_FIELD_WEATHER_EFFECT_LOADASHSPRITESHEET)
+typedef unsigned char B6286_u8;
+typedef signed char B6286_s8;
+typedef unsigned short B6286_u16;
+typedef signed short B6286_s16;
+typedef unsigned int B6286_u32;
+
+#ifdef B6286_FIELD_WEATHER_EFFECT_STARTDROUGHTWEATHERBLEND
+extern void UpdateDroughtBlend(B6286_u8);
+extern B6286_u8 CreateTask(void (*)(B6286_u8),B6286_u8);
+void StartDroughtWeatherBlend(void) { CreateTask(UpdateDroughtBlend,80); }
+#endif
+#ifdef B6286_FIELD_WEATHER_EFFECT_LOADRAINSPRITESHEET
+extern const B6286_u8 gWeatherRainSpriteSheet[];
+extern void LoadSpriteSheet(const void *);
+void LoadRainSpriteSheet(void) { LoadSpriteSheet(gWeatherRainSpriteSheet); }
+#endif
+#ifdef B6286_FIELD_WEATHER_EFFECT_LOADASHSPRITESHEET
+extern const B6286_u8 sFieldWeatherAshSpriteSheet[];
+extern void LoadSpriteSheet(const void *);
+void LoadAshSpriteSheet(void) { LoadSpriteSheet(sFieldWeatherAshSpriteSheet); }
+#endif
+#else
 #if defined(B6283_FIELD_WEATHER_EFFECT_UPDATECLOUDSPRITE) || defined(B6283_FIELD_WEATHER_EFFECT_UNUSEDSETCURRENTALTERNATINGWEATHER)
 typedef unsigned char B6283_u8;
 typedef signed char B6283_s8;
@@ -123,3 +146,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif
 
 #endif /* B6283 ROM-exact matching-C slices */
+
+#endif /* B6286 ROM-exact matching-C slices */

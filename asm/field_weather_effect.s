@@ -445,17 +445,7 @@ _080AC110:
 	.section .text.b6088_weather_after_sunny_finish, "ax", %progbits
 	.align 2, 0
 
-	thumb_func_start StartDroughtWeatherBlend
-StartDroughtWeatherBlend:
-	push {lr}
-	ldr r0, _080AC128
-	movs r1, #0x50
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AC128: .4byte UpdateDroughtBlend
-	thumb_func_end StartDroughtWeatherBlend
+	.section .text.b6286_after_startdroughtweatherblend, "ax", %progbits
 
 	thumb_func_start UpdateDroughtBlend
 UpdateDroughtBlend:
@@ -1128,16 +1118,7 @@ _080AC658:
 	bx r0
 	thumb_func_end InitRainSpriteMovement
 
-	thumb_func_start LoadRainSpriteSheet
-LoadRainSpriteSheet:
-	push {lr}
-	ldr r0, _080AC670
-	bl LoadSpriteSheet
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AC670: .4byte gWeatherRainSpriteSheet
-	thumb_func_end LoadRainSpriteSheet
+	.section .text.b6286_after_loadrainspritesheet, "ax", %progbits
 
 	thumb_func_start CreateRainSprite
 CreateRainSprite:
@@ -3415,16 +3396,7 @@ _080AD850:
 	.align 2, 0
 	thumb_func_end Ash_Finish
 
-	thumb_func_start LoadAshSpriteSheet
-LoadAshSpriteSheet:
-	push {lr}
-	ldr r0, _080AD864
-	bl LoadSpriteSheet
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AD864: .4byte sFieldWeatherAshSpriteSheet
-	thumb_func_end LoadAshSpriteSheet
+	.section .text.b6286_after_loadashspritesheet, "ax", %progbits
 
 	thumb_func_start CreateAshSprites
 CreateAshSprites:

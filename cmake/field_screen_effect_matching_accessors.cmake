@@ -7,15 +7,50 @@ add_agbcc_module(B5793_FIELD_SCREEN_EFFECT_SETPLAYERVISIBILITY field_screen_effe
 add_agbcc_module(B6283_FIELD_SCREEN_EFFECT_PALETTEFADEACTIVE field_screen_effect_b6283_palettefadeactive NO_APPEND
     SOURCE field_screen_effect DEFINES B6283_FIELD_SCREEN_EFFECT_PALETTEFADEACTIVE
     SYMBOL_SIZES "PaletteFadeActive=12")
+add_agbcc_module(B6286_FIELD_SCREEN_EFFECT_FADEINFROMWHITE field_screen_effect_b6286_fadeinfromwhite NO_APPEND
+    SOURCE field_screen_effect DEFINES B6286_FIELD_SCREEN_EFFECT_FADEINFROMWHITE
+    SYMBOL_SIZES "FadeInFromWhite=20")
+add_agbcc_module(B6286_FIELD_SCREEN_EFFECT_PAL_FILL_BLACK field_screen_effect_b6286_pal_fill_black NO_APPEND
+    SOURCE field_screen_effect DEFINES B6286_FIELD_SCREEN_EFFECT_PAL_FILL_BLACK
+    SYMBOL_SIZES "pal_fill_black=20")
+add_agbcc_module(B6286_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDOPENSTARTMENU field_screen_effect_b6286_fieldcb_returntofieldopenstartmenu NO_APPEND
+    SOURCE field_screen_effect DEFINES B6286_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDOPENSTARTMENU
+    SYMBOL_SIZES "FieldCB_ReturnToFieldOpenStartMenu=12")
+add_agbcc_module(B6286_FIELD_SCREEN_EFFECT_DOFALLWARP field_screen_effect_b6286_dofallwarp NO_APPEND
+    SOURCE field_screen_effect DEFINES B6286_FIELD_SCREEN_EFFECT_DOFALLWARP
+    SYMBOL_SIZES "DoFallWarp=24")
+add_agbcc_module(B6286_FIELD_SCREEN_EFFECT_DOLAVARIDGEGYMB1FWARP field_screen_effect_b6286_dolavaridgegymb1fwarp NO_APPEND
+    SOURCE field_screen_effect DEFINES B6286_FIELD_SCREEN_EFFECT_DOLAVARIDGEGYMB1FWARP
+    SYMBOL_SIZES "DoLavaridgeGymB1FWarp=16")
+add_agbcc_module(B6286_FIELD_SCREEN_EFFECT_DOLAVARIDGEGYM1FWARP field_screen_effect_b6286_dolavaridgegym1fwarp NO_APPEND
+    SOURCE field_screen_effect DEFINES B6286_FIELD_SCREEN_EFFECT_DOLAVARIDGEGYM1FWARP
+    SYMBOL_SIZES "DoLavaridgeGym1FWarp=16")
+add_agbcc_module(B6286_FIELD_SCREEN_EFFECT_RETURNFROMLINKROOM field_screen_effect_b6286_returnfromlinkroom NO_APPEND
+    SOURCE field_screen_effect DEFINES B6286_FIELD_SCREEN_EFFECT_RETURNFROMLINKROOM
+    SYMBOL_SIZES "ReturnFromLinkRoom=20")
 set(B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_screen_effect_matching_partial.ld")
 file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6286_fadeinfromwhite.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_fadeinfromwhite)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6286_pal_fill_black.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_pal_fill_black)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_setplayervisibility.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.field_screen_effect_after_setplayervisibility)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6286_fieldcb_returntofieldopenstartmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_fieldcb_returntofieldopenstartmenu)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6283_palettefadeactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6283_after_palettefadeactive)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6286_dofallwarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_dofallwarp)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6286_dolavaridgegymb1fwarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_dolavaridgegymb1fwarp)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6286_dolavaridgegym1fwarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_dolavaridgegym1fwarp)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6286_returnfromlinkroom.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_returnfromlinkroom)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -25,8 +60,22 @@ add_custom_command(
         "${ASM_BUILD_DIR}/field_screen_effect.o"
         "${C_BUILD_DIR}/field_screen_effect_setplayervisibility.o"
         "${C_BUILD_DIR}/field_screen_effect_b6283_palettefadeactive.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_fadeinfromwhite.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_pal_fill_black.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_fieldcb_returntofieldopenstartmenu.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_dofallwarp.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_dolavaridgegymb1fwarp.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_dolavaridgegym1fwarp.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_returnfromlinkroom.o"
     DEPENDS "${ASM_BUILD_DIR}/field_screen_effect.o"
         "${C_BUILD_DIR}/field_screen_effect_setplayervisibility.o"
         "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/field_screen_effect_b6283_palettefadeactive.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_fadeinfromwhite.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_pal_fill_black.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_fieldcb_returntofieldopenstartmenu.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_dofallwarp.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_dolavaridgegymb1fwarp.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_dolavaridgegym1fwarp.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6286_returnfromlinkroom.o"
     VERBATIM)

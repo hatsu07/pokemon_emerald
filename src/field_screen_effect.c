@@ -1,3 +1,46 @@
+#if defined(B6286_FIELD_SCREEN_EFFECT_FADEINFROMWHITE) || defined(B6286_FIELD_SCREEN_EFFECT_PAL_FILL_BLACK) || defined(B6286_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDOPENSTARTMENU) || defined(B6286_FIELD_SCREEN_EFFECT_DOFALLWARP) || defined(B6286_FIELD_SCREEN_EFFECT_DOLAVARIDGEGYMB1FWARP) || defined(B6286_FIELD_SCREEN_EFFECT_DOLAVARIDGEGYM1FWARP) || defined(B6286_FIELD_SCREEN_EFFECT_RETURNFROMLINKROOM)
+typedef unsigned char B6286_u8;
+typedef signed char B6286_s8;
+typedef unsigned short B6286_u16;
+typedef signed short B6286_s16;
+typedef unsigned int B6286_u32;
+
+#ifdef B6286_FIELD_SCREEN_EFFECT_FADEINFROMWHITE
+extern void palette_bg_faded_fill_white(void);
+extern void FadeScreen(B6286_u8,B6286_u8);
+void FadeInFromWhite(void) { palette_bg_faded_fill_white(); FadeScreen(2,8); }
+#endif
+#ifdef B6286_FIELD_SCREEN_EFFECT_PAL_FILL_BLACK
+extern void palette_bg_faded_fill_black(void);
+extern void FadeScreen(B6286_u8,B6286_u8);
+void pal_fill_black(void) { palette_bg_faded_fill_black(); FadeScreen(0,0); }
+#endif
+#ifdef B6286_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDOPENSTARTMENU
+extern void ShowReturnToFieldStartMenu(void);
+B6286_u8 FieldCB_ReturnToFieldOpenStartMenu(void) { ShowReturnToFieldStartMenu(); return 0; }
+#endif
+#ifdef B6286_FIELD_SCREEN_EFFECT_DOFALLWARP
+extern void DoDiveWarp(void);
+extern void FieldCB_FallWarpExit(void);
+extern void (*gFieldCallback)(void);
+void DoFallWarp(void) { DoDiveWarp(); gFieldCallback=FieldCB_FallWarpExit; }
+#endif
+#ifdef B6286_FIELD_SCREEN_EFFECT_DOLAVARIDGEGYMB1FWARP
+extern void ScriptContext2_Enable(void);
+extern void StartLavaridgeGymB1FWarp(B6286_u8);
+void DoLavaridgeGymB1FWarp(void) { ScriptContext2_Enable(); StartLavaridgeGymB1FWarp(10); }
+#endif
+#ifdef B6286_FIELD_SCREEN_EFFECT_DOLAVARIDGEGYM1FWARP
+extern void ScriptContext2_Enable(void);
+extern void StartLavaridgeGym1FWarp(B6286_u8);
+void DoLavaridgeGym1FWarp(void) { ScriptContext2_Enable(); StartLavaridgeGym1FWarp(10); }
+#endif
+#ifdef B6286_FIELD_SCREEN_EFFECT_RETURNFROMLINKROOM
+extern void Task_ReturnToWorldFromLinkRoom(B6286_u8);
+extern B6286_u8 CreateTask(void (*)(B6286_u8),B6286_u8);
+void ReturnFromLinkRoom(void) { CreateTask(Task_ReturnToWorldFromLinkRoom,10); }
+#endif
+#else
 #if defined(B6283_FIELD_SCREEN_EFFECT_PALETTEFADEACTIVE)
 typedef unsigned char B6283_u8;
 typedef signed char B6283_s8;
@@ -20,3 +63,5 @@ void SetPlayerVisibility(u8 visible) { SetPlayerInvisibility(!visible); }
 #endif
 
 #endif /* B6283 ROM-exact matching-C slices */
+
+#endif /* B6286 ROM-exact matching-C slices */

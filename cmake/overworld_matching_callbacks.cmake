@@ -254,6 +254,9 @@ add_agbcc_module(B6283_OVERWORLD_OVERWORLD_GETMAPHEADERBYGROUPANDID overworld_b6
 add_agbcc_module(B6283_OVERWORLD_OVERWORLD_GETFLASHLEVEL overworld_b6283_overworld_getflashlevel NO_APPEND
     SOURCE overworld DEFINES B6283_OVERWORLD_OVERWORLD_GETFLASHLEVEL
     SYMBOL_SIZES "Overworld_GetFlashLevel=16")
+add_agbcc_module(B6286_OVERWORLD_FACINGHANDLER_FORCEDFACINGCHANGE overworld_b6286_facinghandler_forcedfacingchange NO_APPEND
+    SOURCE overworld DEFINES B6286_OVERWORLD_FACINGHANDLER_FORCEDFACINGCHANGE
+    SYMBOL_SIZES "FacingHandler_ForcedFacingChange=24")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -405,6 +408,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_movementeventmodecb_ignored)\n"
     "    \"${C_BUILD_DIR}/overworld_facinghandler_donothing.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_facinghandler_donothing)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6286_facinghandler_forcedfacingchange.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6286_after_facinghandler_forcedfacingchange)\n"
     "    \"${C_BUILD_DIR}/overworld_movementstatushandler_enterfreemode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_movementstatushandler_enterfreemode)\n"
     "  }\n"
@@ -488,6 +493,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6283_setwarpdata.o"
         "${C_BUILD_DIR}/overworld_b6283_overworld_getmapheaderbygroupandid.o"
         "${C_BUILD_DIR}/overworld_b6283_overworld_getflashlevel.o"
+        "${C_BUILD_DIR}/overworld_b6286_facinghandler_forcedfacingchange.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -564,4 +570,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6283_setwarpdata.o"
         "${C_BUILD_DIR}/overworld_b6283_overworld_getmapheaderbygroupandid.o"
         "${C_BUILD_DIR}/overworld_b6283_overworld_getflashlevel.o"
+        "${C_BUILD_DIR}/overworld_b6286_facinghandler_forcedfacingchange.o"
     VERBATIM)

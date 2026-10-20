@@ -1,3 +1,15 @@
+#if defined(B6286_OVERWORLD_FACINGHANDLER_FORCEDFACINGCHANGE)
+typedef unsigned char B6286_u8;
+typedef signed char B6286_s8;
+typedef unsigned short B6286_u16;
+typedef signed short B6286_s16;
+typedef unsigned int B6286_u32;
+
+#ifdef B6286_OVERWORLD_FACINGHANDLER_FORCEDFACINGCHANGE
+extern B6286_u8 FlipVerticalAndClearForced(B6286_u8,B6286_u8);
+B6286_u8 FacingHandler_ForcedFacingChange(void *ignored,B6286_u8 *state,B6286_u8 direction) {state[0x19]=FlipVerticalAndClearForced(direction,state[0x19]);return 0;}
+#endif
+#else
 #if defined(B6283_OVERWORLD_SETWARPDATA) || defined(B6283_OVERWORLD_OVERWORLD_GETMAPHEADERBYGROUPANDID) || defined(B6283_OVERWORLD_OVERWORLD_GETFLASHLEVEL)
 typedef unsigned char B6283_u8;
 typedef signed char B6283_s8;
@@ -549,3 +561,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif
 
 #endif /* B6283 ROM-exact matching-C slices */
+
+#endif /* B6286 ROM-exact matching-C slices */
