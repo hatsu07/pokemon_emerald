@@ -1557,3 +1557,42 @@ void HideShowWarpArrow(B6238_u8 *obj)
  SetSpriteInvisible(obj[27]);
 }
 #endif /* B6238_NATIVE_HIDESHOWWARPARROW */
+
+#if defined(B6239_NATIVE_TRYPUSHBOULDER)
+typedef unsigned char B6239_u8;
+typedef unsigned short B6239_u16;
+typedef signed short B6239_s16;
+typedef unsigned int B6239_u32;
+extern B6239_u8 gObjectEvents[];
+extern B6239_u8 FlagGet();
+extern B6239_u8 GetEventObjectIdByXY();
+extern void MoveCoords();
+extern B6239_u8 GetCollisionAtCoords();
+extern B6239_u8 MapGridGetMetatileBehaviorAt();
+extern B6239_u8 MetatileBehavior_IsNonAnimDoor();
+extern void StartStrengthAnim();
+B6239_u8 TryPushBoulder(B6239_s16 x, B6239_s16 y, B6239_u8 direction)
+{
+ B6239_u8 objId;
+ B6239_u8 *obj;
+ B6239_u8 *events;
+ if (FlagGet(0x889)) {
+  objId=GetEventObjectIdByXY(x,y);
+  if (objId!=16) {
+   events=gObjectEvents;
+   obj=events+(B6239_u32)objId*36;
+   if (obj[5]==0x57) {
+    x=*(B6239_s16 *)(obj+16);
+    y=*(B6239_s16 *)(obj+18);
+    MoveCoords(direction,&x,&y);
+    if (!GetCollisionAtCoords(obj,x,y,direction) &&
+        !MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x,y))) {
+      StartStrengthAnim(objId,direction);
+      return 1;
+    }
+   }
+  }
+ }
+ return 0;
+}
+#endif /* B6239_NATIVE_TRYPUSHBOULDER */

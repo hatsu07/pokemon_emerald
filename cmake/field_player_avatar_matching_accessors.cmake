@@ -1,3 +1,8 @@
+add_agbcc_module(B6239_NATIVE_TRYPUSHBOULDER field_player_avatar_b6239_trypushboulder NO_APPEND
+    SOURCE field_player_avatar DEFINES B6239_NATIVE_TRYPUSHBOULDER
+    SYMBOL_SIZES
+        "TryPushBoulder=172"
+)
 add_agbcc_module(B6238_NATIVE_HIDESHOWWARPARROW field_player_avatar_b6238_hideshowwarparrow NO_APPEND
     SOURCE field_player_avatar DEFINES B6238_NATIVE_HIDESHOWWARPARROW
     SYMBOL_SIZES
@@ -779,6 +784,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6161_avatar_after_canstopsurfing)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_shouldjumpledge_b6109.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6109_avatar_after_shouldjumpledge)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6239_trypushboulder.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6239_after_trypushboulder)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_checkacrobikemetatile_b6138.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6138_avatar_after_checkacrobikemetatile)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_setplayeravatartransitionflags_b6109.o\"(.text)\n"
@@ -1160,6 +1167,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6237_taskwaitstopsurfing.o"
         "${C_BUILD_DIR}/field_player_avatar_b6238_doboulderdust.o"
         "${C_BUILD_DIR}/field_player_avatar_b6238_hideshowwarparrow.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6239_trypushboulder.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1309,5 +1317,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6237_taskwaitstopsurfing.o"
         "${C_BUILD_DIR}/field_player_avatar_b6238_doboulderdust.o"
         "${C_BUILD_DIR}/field_player_avatar_b6238_hideshowwarparrow.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6239_trypushboulder.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)
