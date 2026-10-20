@@ -1,3 +1,8 @@
+add_agbcc_module(B6244_NATIVE_PLAYERAVATARDOSECRETBASEMATSPIN field_player_avatar_b6244_playeravatardosecretbasematspin NO_APPEND
+    SOURCE field_player_avatar DEFINES B6244_NATIVE_PLAYERAVATARDOSECRETBASEMATSPIN
+    SYMBOL_SIZES
+        "PlayerAvatar_DoSecretBaseMatSpin=76"
+)
 add_agbcc_module(B6244_NATIVE_DOPLAYERAVATARSECRETBASEMATJUMP field_player_avatar_b6244_doplayeravatarsecretbasematjump NO_APPEND
     SOURCE field_player_avatar DEFINES B6244_NATIVE_DOPLAYERAVATARSECRETBASEMATJUMP
     SYMBOL_SIZES
@@ -990,6 +995,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6156_avatar_after_playeravatardosecretbasematjump)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_doplayermatspin_b6117.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6117_avatar_after_doplayermatspin)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6244_playeravatardosecretbasematspin.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6244_after_playeravatardosecretbasematspin)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep0_b6122.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6122_avatar_after_playeravatarsecretbasematspinstep0)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_playeravatarsecretbasematspinstep1_b6153.o\"(.text)\n"
@@ -1216,6 +1223,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6241_playernotonbikemoving.o"
         "${C_BUILD_DIR}/field_player_avatar_b6243_getforcedmovementbymetatilebehavior.o"
         "${C_BUILD_DIR}/field_player_avatar_b6244_doplayeravatarsecretbasematjump.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6244_playeravatardosecretbasematspin.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1372,5 +1380,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6241_playernotonbikemoving.o"
         "${C_BUILD_DIR}/field_player_avatar_b6243_getforcedmovementbymetatilebehavior.o"
         "${C_BUILD_DIR}/field_player_avatar_b6244_doplayeravatarsecretbasematjump.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6244_playeravatardosecretbasematspin.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

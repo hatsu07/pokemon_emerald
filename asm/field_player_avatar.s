@@ -837,48 +837,8 @@ _0808BA74: .4byte gSprites
 
 	.section .text.b6117_avatar_after_doplayermatspin, "ax", %progbits
 
-	thumb_func_start PlayerAvatar_DoSecretBaseMatSpin
-PlayerAvatar_DoSecretBaseMatSpin:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r5, _0808BF70
-	ldr r2, _0808BF74
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r4, r1, r2
-_0808BF46:
-	movs r0, #8
-	ldrsh r2, [r4, r0]
-	lsls r2, r2, #2
-	adds r2, r2, r5
-	ldr r0, _0808BF78
-	ldrb r0, [r0, #5]
-	lsls r1, r0, #3
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	ldr r0, _0808BF7C
-	adds r1, r1, r0
-	ldr r2, [r2]
-	adds r0, r4, #0
-	bl _call_via_r2
-	thumb_func_end PlayerAvatar_DoSecretBaseMatSpin
+	.section .text.b6244_after_playeravatardosecretbasematspin, "ax", %progbits
 
-	thumb_func_start PlayerAvatar_DoSecretBaseMatSpin_Return
-PlayerAvatar_DoSecretBaseMatSpin_Return:
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0808BF46
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808BF70: .4byte sPlayerAvatarSecretBaseMatSpin
-_0808BF74: .4byte gTasks
-_0808BF78: .4byte gPlayerAvatar
-_0808BF7C: .4byte gObjectEvents
-	thumb_func_end PlayerAvatar_DoSecretBaseMatSpin_Return
 
 
 	.section .text.b6122_avatar_after_playeravatarsecretbasematspinstep0, "ax", %progbits

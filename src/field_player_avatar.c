@@ -1774,3 +1774,27 @@ void DoPlayerAvatarSecretBaseMatJump(B6244_u8 id)
  do { } while (funcs[task->state]((B6244_u8 *)task,gObjectEvents+(B6244_u32)gPlayerAvatar[5]*36));
 }
 #endif /* B6244_NATIVE_DOPLAYERAVATARSECRETBASEMATJUMP */
+
+#if defined(B6244_NATIVE_PLAYERAVATARDOSECRETBASEMATSPIN)
+typedef unsigned char B6244_u8;
+typedef unsigned short B6244_u16;
+typedef signed short B6244_s16;
+typedef unsigned int B6244_u32;
+/* Existing task memory is 40 bytes per entry (matching the indexed ASM). */
+typedef struct {
+ B6244_u8 unknown[8];
+ B6244_s16 state;
+ B6244_u8 unused[30];
+} B6244_Task;
+extern B6244_Task gTasks[];
+extern B6244_u8 gPlayerAvatar[];
+extern B6244_u8 gObjectEvents[];
+extern B6244_u8 (*sPlayerAvatarSecretBaseMatSpin[])(B6244_u8 *,B6244_u8 *);
+void PlayerAvatar_DoSecretBaseMatSpin(B6244_u8 id)
+{
+ B6244_u8 (**funcs)(B6244_u8 *,B6244_u8 *)=sPlayerAvatarSecretBaseMatSpin;
+ B6244_Task *base=gTasks;
+ B6244_Task *task=base+id;
+ do { } while (funcs[task->state]((B6244_u8 *)task,gObjectEvents+(B6244_u32)gPlayerAvatar[5]*36));
+}
+#endif /* B6244_NATIVE_PLAYERAVATARDOSECRETBASEMATSPIN */
