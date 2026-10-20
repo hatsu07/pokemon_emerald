@@ -1,3 +1,19 @@
+#if defined(B6283_FIELD_WEATHER_EFFECT_UPDATECLOUDSPRITE) || defined(B6283_FIELD_WEATHER_EFFECT_UNUSEDSETCURRENTALTERNATINGWEATHER)
+typedef unsigned char B6283_u8;
+typedef signed char B6283_s8;
+typedef unsigned short B6283_u16;
+typedef signed short B6283_s16;
+typedef unsigned int B6283_u32;
+
+#ifdef B6283_FIELD_WEATHER_EFFECT_UPDATECLOUDSPRITE
+void UpdateCloudSprite(B6283_u8 *sprite) {B6283_u16 *d=(B6283_u16 *)(sprite+0x2e);B6283_u16 x=(*d+1)&1;*d=x;if (x) (*(B6283_u16 *)(sprite+0x20))--; }
+#endif
+#ifdef B6283_FIELD_WEATHER_EFFECT_UNUSEDSETCURRENTALTERNATINGWEATHER
+extern B6283_u8 sCurrentAbnormalWeather;
+extern B6283_u16 sUnusedWeatherRelated;
+void UnusedSetCurrentAlternatingWeather(B6283_u8 weather,B6283_u16 n) {sCurrentAbnormalWeather=weather;sUnusedWeatherRelated=n;}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner field_weather_effect. */
 #if defined(B5768_FIELD_WEATHER_EFFECT_GETSAV1WEATHER) || defined(B5877_FIELD_WEATHER_EFFECT_SUNNY_INITALL) || defined(B5877_FIELD_WEATHER_EFFECT_SHADE_INITALL)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -105,3 +121,5 @@ void Bubbles_InitAll(void)
 /* Original Thumb span includes the aligned literal pool. */
 __asm__(".size Bubbles_InitAll, 48");
 #endif
+
+#endif /* B6283 ROM-exact matching-C slices */

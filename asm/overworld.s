@@ -370,25 +370,7 @@ _08084394: .4byte sDummyWarpData
 _08084398: .4byte sFixedHoleWarp
 	thumb_func_end ApplyCurrentWarp
 
-	thumb_func_start SetWarpData
-SetWarpData:
-	push {r4, r5, lr}
-	ldr r4, [sp, #0xc]
-	ldr r5, [sp, #0x10]
-	strb r1, [r0]
-	strb r2, [r0, #1]
-	strb r3, [r0, #2]
-	lsls r4, r4, #0x18
-	asrs r4, r4, #0x18
-	strh r4, [r0, #4]
-	lsls r5, r5, #0x18
-	asrs r5, r5, #0x18
-	strh r5, [r0, #6]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetWarpData
+	.section .text.b6283_after_setwarpdata, "ax", %progbits
 
 	thumb_func_start IsDummyWarp
 IsDummyWarp:
@@ -426,21 +408,7 @@ _080843F2:
 	.align 2, 0
 	thumb_func_end IsDummyWarp
 
-	thumb_func_start Overworld_GetMapHeaderByGroupAndId
-Overworld_GetMapHeaderByGroupAndId:
-	lsls r0, r0, #0x10
-	lsls r1, r1, #0x10
-	ldr r2, _0808440C
-	lsrs r0, r0, #0xe
-	adds r0, r0, r2
-	ldr r0, [r0]
-	lsrs r1, r1, #0xe
-	adds r1, r1, r0
-	ldr r0, [r1]
-	bx lr
-	.align 2, 0
-_0808440C: .4byte gMapGroups
-	thumb_func_end Overworld_GetMapHeaderByGroupAndId
+	.section .text.b6283_after_overworld_getmapheaderbygroupandid, "ax", %progbits
 
 	thumb_func_start GetDestinationWarpMapHeader
 GetDestinationWarpMapHeader:
@@ -1730,16 +1698,7 @@ _08084E74: .4byte gMaxFlashLevel
 _08084E78: .4byte gSaveBlock1Ptr
 	thumb_func_end Overworld_SetFlashLevel
 
-	thumb_func_start Overworld_GetFlashLevel
-Overworld_GetFlashLevel:
-	ldr r0, _08084E88
-	ldr r0, [r0]
-	adds r0, #0x30
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08084E88: .4byte gSaveBlock1Ptr
-	thumb_func_end Overworld_GetFlashLevel
+	.section .text.b6283_after_overworld_getflashlevel, "ax", %progbits
 
 	thumb_func_start SetCurrentMapLayout
 SetCurrentMapLayout:

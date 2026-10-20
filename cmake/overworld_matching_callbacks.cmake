@@ -245,6 +245,15 @@ add_agbcc_module(B5960_OVERWORLD_BULK_080849E0 overworld_bulk_080849e0 NO_APPEND
     SOURCE overworld DEFINES B5960_OVERWORLD_BULK_080849E0
     SYMBOL_SIZES
         "SetDiveWarpDive=32")
+add_agbcc_module(B6283_OVERWORLD_SETWARPDATA overworld_b6283_setwarpdata NO_APPEND
+    SOURCE overworld DEFINES B6283_OVERWORLD_SETWARPDATA
+    SYMBOL_SIZES "SetWarpData=32")
+add_agbcc_module(B6283_OVERWORLD_OVERWORLD_GETMAPHEADERBYGROUPANDID overworld_b6283_overworld_getmapheaderbygroupandid NO_APPEND
+    SOURCE overworld DEFINES B6283_OVERWORLD_OVERWORLD_GETMAPHEADERBYGROUPANDID
+    SYMBOL_SIZES "Overworld_GetMapHeaderByGroupAndId=24")
+add_agbcc_module(B6283_OVERWORLD_OVERWORLD_GETFLASHLEVEL overworld_b6283_overworld_getflashlevel NO_APPEND
+    SOURCE overworld DEFINES B6283_OVERWORLD_OVERWORLD_GETFLASHLEVEL
+    SYMBOL_SIZES "Overworld_GetFlashLevel=16")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -262,6 +271,10 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084110)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08084308.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084308)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6283_setwarpdata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6283_after_setwarpdata)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6283_overworld_getmapheaderbygroupandid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6283_after_overworld_getmapheaderbygroupandid)\n"
     "    \"${C_BUILD_DIR}/overworld_warpintomap.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_warpintomap)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o\"(.text)\n"
@@ -280,6 +293,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_080849e0)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08084bd0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084bd0)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6283_overworld_getflashlevel.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6283_after_overworld_getflashlevel)\n"
     "    \"${C_BUILD_DIR}/overworld_setobjecteventloadflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setobjecteventloadflag)\n"
     "    \"${C_BUILD_DIR}/overworld_getobjecteventloadflag.o\"(.text)\n"
@@ -470,6 +485,9 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_bulk_08084308.o"
         "${C_BUILD_DIR}/overworld_bulk_080849c0.o"
         "${C_BUILD_DIR}/overworld_bulk_080849e0.o"
+        "${C_BUILD_DIR}/overworld_b6283_setwarpdata.o"
+        "${C_BUILD_DIR}/overworld_b6283_overworld_getmapheaderbygroupandid.o"
+        "${C_BUILD_DIR}/overworld_b6283_overworld_getflashlevel.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -543,4 +561,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_bulk_08084308.o"
         "${C_BUILD_DIR}/overworld_bulk_080849c0.o"
         "${C_BUILD_DIR}/overworld_bulk_080849e0.o"
+        "${C_BUILD_DIR}/overworld_b6283_setwarpdata.o"
+        "${C_BUILD_DIR}/overworld_b6283_overworld_getmapheaderbygroupandid.o"
+        "${C_BUILD_DIR}/overworld_b6283_overworld_getflashlevel.o"
     VERBATIM)

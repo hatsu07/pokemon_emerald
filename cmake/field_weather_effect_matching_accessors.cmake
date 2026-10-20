@@ -26,6 +26,12 @@ add_agbcc_module(B5877_FIELD_WEATHER_EFFECT_SUNNY_INITALL field_weather_effect_s
     SOURCE field_weather_effect DEFINES B5877_FIELD_WEATHER_EFFECT_SUNNY_INITALL)
 add_agbcc_module(B5877_FIELD_WEATHER_EFFECT_SHADE_INITALL field_weather_effect_shade_initall NO_APPEND
     SOURCE field_weather_effect DEFINES B5877_FIELD_WEATHER_EFFECT_SHADE_INITALL)
+add_agbcc_module(B6283_FIELD_WEATHER_EFFECT_UPDATECLOUDSPRITE field_weather_effect_b6283_updatecloudsprite NO_APPEND
+    SOURCE field_weather_effect DEFINES B6283_FIELD_WEATHER_EFFECT_UPDATECLOUDSPRITE
+    SYMBOL_SIZES "UpdateCloudSprite=28")
+add_agbcc_module(B6283_FIELD_WEATHER_EFFECT_UNUSEDSETCURRENTALTERNATINGWEATHER field_weather_effect_b6283_unusedsetcurrentalternatingweather NO_APPEND
+    SOURCE field_weather_effect DEFINES B6283_FIELD_WEATHER_EFFECT_UNUSEDSETCURRENTALTERNATINGWEATHER
+    SYMBOL_SIZES "UnusedSetCurrentAlternatingWeather=20")
 set(B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_weather_effect_matching_partial.ld")
 file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -39,6 +45,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6088_weather_after_sunny_main)\n"
     "    \"${C_BUILD_DIR}/field_weather_shade_finish_b6088.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6088_weather_after_shade_finish)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6283_updatecloudsprite.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6283_after_updatecloudsprite)\n"
     "    \"${C_BUILD_DIR}/field_weather_drought_initall_b6098.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6098_weather_after_drought_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_sunny_finish_b6088.o\"(.text)\n"
@@ -55,6 +63,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6098_weather_after_bubbles_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_bubbles_finish_b6095.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6095_weather_after_bubbles_finish)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6283_unusedsetcurrentalternatingweather.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6283_after_unusedsetcurrentalternatingweather)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_getsav1weather.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.field_weather_effect_after_getsav1weather)\n"
     "  }\n"
@@ -77,6 +87,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_drought_initall_b6098.o"
         "${C_BUILD_DIR}/field_weather_ash_initall_b6098.o"
         "${C_BUILD_DIR}/field_weather_bubbles_initall_b6098.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6283_updatecloudsprite.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6283_unusedsetcurrentalternatingweather.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
@@ -92,4 +104,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_ash_initall_b6098.o"
         "${C_BUILD_DIR}/field_weather_bubbles_initall_b6098.o"
         "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/field_weather_effect_b6283_updatecloudsprite.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6283_unusedsetcurrentalternatingweather.o"
     VERBATIM)

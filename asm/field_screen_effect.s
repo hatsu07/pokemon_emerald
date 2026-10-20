@@ -904,15 +904,7 @@ FieldCB_ReturnToFieldNoScriptCheckMusic:
 _080AF008: .4byte Task_ReturnToFieldNoScript
 	thumb_func_end FieldCB_ReturnToFieldNoScriptCheckMusic
 
-	thumb_func_start PaletteFadeActive
-PaletteFadeActive:
-	ldr r0, _080AF014
-	ldrb r0, [r0, #7]
-	lsrs r0, r0, #7
-	bx lr
-	.align 2, 0
-_080AF014: .4byte gPaletteFade
-	thumb_func_end PaletteFadeActive
+	.section .text.b6283_after_palettefadeactive, "ax", %progbits
 
 	thumb_func_start WaitForWeatherFadeIn
 WaitForWeatherFadeIn:

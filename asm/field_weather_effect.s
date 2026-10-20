@@ -306,24 +306,7 @@ _080ABFA8: .4byte gWeatherPtr
 _080ABFAC: .4byte 0x000006DE
 	thumb_func_end DestroyCloudSprites
 
-	thumb_func_start UpdateCloudSprite
-UpdateCloudSprite:
-	push {lr}
-	adds r2, r0, #0
-	ldrh r0, [r2, #0x2e]
-	adds r0, #1
-	movs r1, #1
-	ands r0, r1
-	strh r0, [r2, #0x2e]
-	cmp r0, #0
-	beq _080ABFC8
-	ldrh r0, [r2, #0x20]
-	subs r0, #1
-	strh r0, [r2, #0x20]
-_080ABFC8:
-	pop {r0}
-	bx r0
-	thumb_func_end UpdateCloudSprite
+	.section .text.b6283_after_updatecloudsprite, "ax", %progbits
 
 	thumb_func_start Drought_InitVars
 Drought_InitVars:
@@ -5125,17 +5108,7 @@ _080AE58A:
 	.align 2, 0
 	thumb_func_end UpdateBubbleSprite
 
-	thumb_func_start UnusedSetCurrentAlternatingWeather
-UnusedSetCurrentAlternatingWeather:
-	ldr r2, _080AE59C
-	strb r0, [r2]
-	ldr r0, _080AE5A0
-	strh r1, [r0]
-	bx lr
-	.align 2, 0
-_080AE59C: .4byte sCurrentAbnormalWeather
-_080AE5A0: .4byte sUnusedWeatherRelated
-	thumb_func_end UnusedSetCurrentAlternatingWeather
+	.section .text.b6283_after_unusedsetcurrentalternatingweather, "ax", %progbits
 
 	thumb_func_start Task_DoAlternatingWeather
 Task_DoAlternatingWeather:
