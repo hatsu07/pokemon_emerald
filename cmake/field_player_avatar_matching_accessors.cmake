@@ -1,3 +1,8 @@
+add_agbcc_module(B6232_NATIVE_TASKSTOPSURFINGINIT field_player_avatar_b6232_taskstopsurfinginit NO_APPEND
+    SOURCE field_player_avatar DEFINES B6232_NATIVE_TASKSTOPSURFINGINIT
+    SYMBOL_SIZES
+        "Task_StopSurfingInit=108"
+)
 add_agbcc_module(B6201_AVATAR_FISHING11 field_player_avatar_b6201_fishing11 NO_APPEND
     SOURCE field_player_avatar DEFINES B6201_AVATAR_FISHING11
     SYMBOL_SIZES
@@ -906,6 +911,8 @@ file(WRITE "${AVATAR_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6131_avatar_after_playeravatarsecretbasematspinstep3)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_createstopsurfingtask_b6143.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6143_avatar_after_createstopsurfingtask)\n"
+    "    \"${C_BUILD_DIR}/field_player_avatar_b6232_taskstopsurfinginit.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6232_after_taskstopsurfinginit)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_startfishing_b6125.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_player_avatar.o\"(.text.b6125_avatar_after_startfishing)\n"
     "    \"${C_BUILD_DIR}/field_player_avatar_taskfishing_b6136.o\"(.text)\n"
@@ -1104,6 +1111,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6195_getplayeravatargenderbygraphicsid.o"
         "${C_BUILD_DIR}/field_player_avatar_b6197_fishing15.o"
         "${C_BUILD_DIR}/field_player_avatar_b6201_fishing11.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6232_taskstopsurfinginit.o"
     DEPENDS "${ASM_BUILD_DIR}/field_player_avatar.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarflags.o"
         "${C_BUILD_DIR}/field_player_avatar_getplayeravatarobjectid.o"
@@ -1246,5 +1254,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_player_avatar_b6195_getplayeravatargenderbygraphicsid.o"
         "${C_BUILD_DIR}/field_player_avatar_b6197_fishing15.o"
         "${C_BUILD_DIR}/field_player_avatar_b6201_fishing11.o"
+        "${C_BUILD_DIR}/field_player_avatar_b6232_taskstopsurfinginit.o"
         "${AVATAR_PARTIAL_SCRIPT}"
     VERBATIM)

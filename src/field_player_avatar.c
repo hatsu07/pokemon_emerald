@@ -1361,3 +1361,35 @@ u8 Fishing11(struct B6201_Task *task)
     return 0;
 }
 #endif /* B6201_AVATAR_FISHING11 */
+
+#if defined(B6232_NATIVE_TASKSTOPSURFINGINIT)
+typedef unsigned char B6231_u8;
+typedef signed char B6231_s8;
+typedef unsigned short B6231_u16;
+typedef signed short B6231_s16;
+typedef unsigned int B6231_u32;
+extern B6231_u8 gPlayerAvatar[];
+extern B6231_u8 gObjectEvents[];
+extern B6231_u8 gTasks[];
+extern B6231_u8 EventObjectIsMovementOverridden();
+extern B6231_u8 ObjectEventClearHeldMovementIfFinished();
+extern void SetSurfBlob_BobState();
+extern B6231_u8 GetJumpSpecialMovementAction();
+extern void EventObjectSetHeldMovement();
+extern void Task_WaitStopSurfing(B6231_u8);
+void Task_StopSurfingInit(B6231_u8 id)
+{
+ B6231_u8 *obj;
+ B6231_u8 *task;
+ B6231_u8 *base;
+ B6231_u32 offset;
+ obj=gObjectEvents+(B6231_u32)gPlayerAvatar[5]*36;
+ if (EventObjectIsMovementOverridden(obj) && !ObjectEventClearHeldMovementIfFinished(obj)) return;
+ SetSurfBlob_BobState(obj[26],2);
+ base=gTasks;
+ offset=((B6231_u32)id*5)<<3;
+ task=base+offset;
+ EventObjectSetHeldMovement(obj,GetJumpSpecialMovementAction(task[8]));
+ *(void (**)(B6231_u8))task=Task_WaitStopSurfing;
+}
+#endif /* B6232_NATIVE_TASKSTOPSURFINGINIT */

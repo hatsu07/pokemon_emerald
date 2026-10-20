@@ -1663,57 +1663,7 @@ _0808BF7C: .4byte gObjectEvents
 
 	.section .text.b6143_avatar_after_createstopsurfingtask, "ax", %progbits
 
-	thumb_func_start Task_StopSurfingInit
-Task_StopSurfingInit:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x18
-	lsrs r6, r0, #0x18
-	ldr r0, _0808C168
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808C16C
-	adds r5, r0, r1
-	adds r0, r5, #0
-	bl EventObjectIsMovementOverridden
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808C138
-	adds r0, r5, #0
-	bl ObjectEventClearHeldMovementIfFinished
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0808C160
-_0808C138:
-	ldrb r0, [r5, #0x1a]
-	movs r1, #2
-	bl SetSurfBlob_BobState
-	ldr r0, _0808C170
-	lsls r4, r6, #2
-	adds r4, r4, r6
-	lsls r4, r4, #3
-	adds r4, r4, r0
-	ldrb r0, [r4, #8]
-	bl GetJumpSpecialMovementAction
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r5, #0
-	bl EventObjectSetHeldMovement
-	ldr r0, _0808C174
-	str r0, [r4]
-_0808C160:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808C168: .4byte gPlayerAvatar
-_0808C16C: .4byte gObjectEvents
-_0808C170: .4byte gTasks
-_0808C174: .4byte Task_WaitStopSurfing
-	thumb_func_end Task_StopSurfingInit
-
+	.section .text.b6232_after_taskstopsurfinginit, "ax", %progbits
 	thumb_func_start Task_WaitStopSurfing
 Task_WaitStopSurfing:
 	push {r4, r5, r6, lr}
