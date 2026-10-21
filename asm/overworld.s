@@ -105,34 +105,7 @@ _080841B2:
 	.align 2, 0
 	thumb_func_end GetGameStat
 
-	thumb_func_start SetGameStat
-SetGameStat:
-	push {lr}
-	adds r3, r1, #0
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	cmp r2, #0x33
-	bhi _080841DC
-	ldr r0, _080841E0
-	ldr r1, [r0]
-	lsls r0, r2, #2
-	ldr r2, _080841E4
-	adds r1, r1, r2
-	adds r1, r1, r0
-	ldr r0, _080841E8
-	ldr r0, [r0]
-	adds r0, #0xac
-	ldr r0, [r0]
-	eors r0, r3
-	str r0, [r1]
-_080841DC:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080841E0: .4byte gSaveBlock1Ptr
-_080841E4: .4byte 0x0000159C
-_080841E8: .4byte gSaveBlock2Ptr
-	thumb_func_end SetGameStat
+	.section .text.b6304_after_setgamestat, "ax", %progbits
 
 	.section .text.b6298_after_applynewencryptionkeytogamestats, "ax", %progbits
 
@@ -236,38 +209,7 @@ _080842CC:
 	.align 2, 0
 	thumb_func_end Overworld_SetEventObjTemplateCoords
 
-	thumb_func_start Overworld_SetEventObjTemplateMovementType
-Overworld_SetEventObjTemplateMovementType:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r0, _080842F4
-	ldr r0, [r0]
-	movs r3, #0
-	movs r5, #0xc7
-	lsls r5, r5, #4
-	adds r2, r0, r5
-_080842EA:
-	ldrb r0, [r2]
-	cmp r0, r4
-	bne _080842F8
-	strb r1, [r2, #9]
-	b _08084300
-	.align 2, 0
-_080842F4: .4byte gSaveBlock1Ptr
-_080842F8:
-	adds r2, #0x18
-	adds r3, #1
-	cmp r3, #0x3f
-	ble _080842EA
-_08084300:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Overworld_SetEventObjTemplateMovementType
+	.section .text.b6304_after_overworld_seteventobjtemplatemovementtype, "ax", %progbits
 
 	.section .text.overworld_after_bulk_08084308, "ax", %progbits
 
@@ -1773,29 +1715,7 @@ _08085226:
 	bx r0
 	thumb_func_end Overworld_ChangeMusicToDefault
 
-	thumb_func_start Overworld_ChangeMusicTo
-Overworld_ChangeMusicTo:
-	push {r4, lr}
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	bl GetCurrentMapMusic
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	cmp r1, r4
-	beq _0808524C
-	ldr r0, _08085254
-	cmp r1, r0
-	beq _0808524C
-	adds r0, r4, #0
-	movs r1, #8
-	bl FadeOutAndPlayNewMapMusic
-_0808524C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08085254: .4byte 0x000001BB
-	thumb_func_end Overworld_ChangeMusicTo
+	.section .text.b6304_after_overworld_changemusicto, "ax", %progbits
 
 	.section .text.b6300_after_getmapmusicfadeoutspeed, "ax", %progbits
 
@@ -2121,28 +2041,7 @@ _08085558:
 	bx r1
 	thumb_func_end IsMapTypeOutdoors
 
-	thumb_func_start Overworld_MapTypeAllowsTeleportAndFly
-Overworld_MapTypeAllowsTeleportAndFly:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #3
-	beq _08085572
-	cmp r0, #1
-	beq _08085572
-	cmp r0, #6
-	beq _08085572
-	cmp r0, #2
-	bne _08085576
-_08085572:
-	movs r0, #1
-	b _08085578
-_08085576:
-	movs r0, #0
-_08085578:
-	pop {r1}
-	bx r1
-	thumb_func_end Overworld_MapTypeAllowsTeleportAndFly
+	.section .text.b6304_after_overworld_maptypeallowsteleportandfly, "ax", %progbits
 
 	.section .text.b6292_after_ismaptypeindoors, "ax", %progbits
 
@@ -3701,73 +3600,9 @@ _080865FC:
 _08086608: .4byte sOverworldWork2
 	thumb_func_end ResetAllTradingStates
 
-	thumb_func_start AreAllPlayersInTradingState
-AreAllPlayersInTradingState:
-	push {r4, lr}
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	ldr r0, _0808662C
-	ldrb r2, [r0]
-	movs r1, #0
-	cmp r1, r2
-	bge _0808663A
-	ldr r4, _08086630
-_0808661E:
-	adds r0, r1, r4
-	ldrb r0, [r0]
-	cmp r0, r3
-	beq _08086634
-	movs r0, #0
-	b _0808663C
-	.align 2, 0
-_0808662C: .4byte sRuntimeWork18
-_08086630: .4byte sOverworldWork2
-_08086634:
-	adds r1, #1
-	cmp r1, r2
-	blt _0808661E
-_0808663A:
-	movs r0, #1
-_0808663C:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end AreAllPlayersInTradingState
+	.section .text.b6304_after_areallplayersintradingstate, "ax", %progbits
 
-	thumb_func_start IsAnyPlayerInTradingState
-IsAnyPlayerInTradingState:
-	push {r4, lr}
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	ldr r0, _08086664
-	ldrb r2, [r0]
-	movs r1, #0
-	cmp r1, r2
-	bge _08086672
-	ldr r4, _08086668
-_08086656:
-	adds r0, r1, r4
-	ldrb r0, [r0]
-	cmp r0, r3
-	bne _0808666C
-	movs r0, #1
-	b _08086674
-	.align 2, 0
-_08086664: .4byte sRuntimeWork18
-_08086668: .4byte sOverworldWork2
-_0808666C:
-	adds r1, #1
-	cmp r1, r2
-	blt _08086656
-_08086672:
-	movs r0, #0
-_08086674:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsAnyPlayerInTradingState
+	.section .text.b6304_after_isanyplayerintradingstate, "ax", %progbits
 
 	thumb_func_start HandleLinkPlayerKeyInput
 HandleLinkPlayerKeyInput:
@@ -4924,39 +4759,7 @@ _080870F8: .4byte gLinkPlayerObjectEvents
 _080870FC: .4byte gObjectEvents
 	thumb_func_end SpawnLinkPlayerEventObject
 
-	thumb_func_start InitLinkPlayerEventObjectPos
-InitLinkPlayerEventObjectPos:
-	push {r4, lr}
-	adds r4, r0, #0
-	adds r0, r1, #0
-	adds r1, r2, #0
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	strh r0, [r4, #0x10]
-	strh r1, [r4, #0x12]
-	strh r0, [r4, #0x14]
-	strh r1, [r4, #0x16]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	lsls r1, r1, #0x10
-	asrs r1, r1, #0x10
-	adds r2, r4, #0
-	adds r2, #0xc
-	adds r3, r4, #0
-	adds r3, #0xe
-	bl SetSpritePosToMapCoords
-	ldrh r0, [r4, #0xc]
-	adds r0, #8
-	strh r0, [r4, #0xc]
-	adds r0, r4, #0
-	bl EventObjectUpdateZCoord
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end InitLinkPlayerEventObjectPos
+	.section .text.b6304_after_initlinkplayereventobjectpos, "ax", %progbits
 
 	.section .text.b6302_after_setlinkplayerobjectrange, "ax", %progbits
 

@@ -386,6 +386,27 @@ add_agbcc_module(B6302_OVERWORLD_KEYINTERCB_DEFERTOSENDQUEUE overworld_b6302_key
 add_agbcc_module(B6302_OVERWORLD_SETLINKPLAYEROBJECTRANGE overworld_b6302_setlinkplayerobjectrange NO_APPEND
     SOURCE overworld DEFINES B6302_OVERWORLD_SETLINKPLAYEROBJECTRANGE
     SYMBOL_SIZES "SetLinkPlayerObjectRange=48")
+add_agbcc_module(B6304_OVERWORLD_SETGAMESTAT overworld_b6304_setgamestat NO_APPEND
+    SOURCE overworld DEFINES B6304_OVERWORLD_SETGAMESTAT
+    SYMBOL_SIZES "SetGameStat=52")
+add_agbcc_module(B6304_OVERWORLD_OVERWORLD_SETEVENTOBJTEMPLATEMOVEMENTTYPE overworld_b6304_overworld_seteventobjtemplatemovementtype NO_APPEND
+    SOURCE overworld DEFINES B6304_OVERWORLD_OVERWORLD_SETEVENTOBJTEMPLATEMOVEMENTTYPE
+    SYMBOL_SIZES "Overworld_SetEventObjTemplateMovementType=52")
+add_agbcc_module(B6304_OVERWORLD_OVERWORLD_CHANGEMUSICTO overworld_b6304_overworld_changemusicto NO_APPEND
+    SOURCE overworld DEFINES B6304_OVERWORLD_OVERWORLD_CHANGEMUSICTO
+    SYMBOL_SIZES "Overworld_ChangeMusicTo=44")
+add_agbcc_module(B6304_OVERWORLD_OVERWORLD_MAPTYPEALLOWSTELEPORTANDFLY overworld_b6304_overworld_maptypeallowsteleportandfly NO_APPEND
+    SOURCE overworld DEFINES B6304_OVERWORLD_OVERWORLD_MAPTYPEALLOWSTELEPORTANDFLY
+    SYMBOL_SIZES "Overworld_MapTypeAllowsTeleportAndFly=32")
+add_agbcc_module(B6304_OVERWORLD_AREALLPLAYERSINTRADINGSTATE overworld_b6304_areallplayersintradingstate NO_APPEND
+    SOURCE overworld DEFINES B6304_OVERWORLD_AREALLPLAYERSINTRADINGSTATE
+    SYMBOL_SIZES "AreAllPlayersInTradingState=56")
+add_agbcc_module(B6304_OVERWORLD_ISANYPLAYERINTRADINGSTATE overworld_b6304_isanyplayerintradingstate NO_APPEND
+    SOURCE overworld DEFINES B6304_OVERWORLD_ISANYPLAYERINTRADINGSTATE
+    SYMBOL_SIZES "IsAnyPlayerInTradingState=56")
+add_agbcc_module(B6304_OVERWORLD_INITLINKPLAYEREVENTOBJECTPOS overworld_b6304_initlinkplayereventobjectpos NO_APPEND
+    SOURCE overworld DEFINES B6304_OVERWORLD_INITLINKPLAYEREVENTOBJECTPOS
+    SYMBOL_SIZES "InitLinkPlayerEventObjectPos=64")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -403,8 +424,12 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084110)\n"
     "    \"${C_BUILD_DIR}/overworld_b6296_resetgamestats.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6296_after_resetgamestats)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6304_setgamestat.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_setgamestat)\n"
     "    \"${C_BUILD_DIR}/overworld_b6298_applynewencryptionkeytogamestats.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_applynewencryptionkeytogamestats)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6304_overworld_seteventobjtemplatemovementtype.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_overworld_seteventobjtemplatemovementtype)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08084308.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084308)\n"
     "    \"${C_BUILD_DIR}/overworld_b6298_getmaplayout.o\"(.text)\n"
@@ -471,6 +496,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworld_setsavedmusic)\n"
     "    \"${C_BUILD_DIR}/overworld_clearsavedmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworld_clearsavedmusic)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6304_overworld_changemusicto.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_overworld_changemusicto)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_getmapmusicfadeoutspeed.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_getmapmusicfadeoutspeed)\n"
     "    \"${C_BUILD_DIR}/overworld_bgmusicstopped.o\"(.text)\n"
@@ -485,6 +512,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getcurrentmaptype)\n"
     "    \"${C_BUILD_DIR}/overworld_getlastusedwarpmaptype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getlastusedwarpmaptype)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6304_overworld_maptypeallowsteleportandfly.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_overworld_maptypeallowsteleportandfly)\n"
     "    \"${C_BUILD_DIR}/overworld_b6292_ismaptypeindoors.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6292_after_ismaptypeindoors)\n"
     "    \"${C_BUILD_DIR}/overworld_b6294_getsavedwarpregionmapsectionid.o\"(.text)\n"
@@ -549,6 +578,10 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setkeyinterceptcallback)\n"
     "    \"${C_BUILD_DIR}/overworld_b6298_checkrfukeepalivetimer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_checkrfukeepalivetimer)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6304_areallplayersintradingstate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_areallplayersintradingstate)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6304_isanyplayerintradingstate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_isanyplayerintradingstate)\n"
     "    \"${C_BUILD_DIR}/overworld_sub08086a50.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub08086a50)\n"
     "    \"${C_BUILD_DIR}/overworld_b6302_keyintercb_defertoeventscript.o\"(.text)\n"
@@ -603,6 +636,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_clearlinkplayereventobjects)\n"
     "    \"${C_BUILD_DIR}/overworld_zeroeventobject.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zeroeventobject)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6304_initlinkplayereventobjectpos.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_initlinkplayereventobjectpos)\n"
     "    \"${C_BUILD_DIR}/overworld_b6302_setlinkplayerobjectrange.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6302_after_setlinkplayerobjectrange)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_getspriteforlinkedplayer.o\"(.text)\n"
@@ -752,6 +787,13 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6302_keyintercb_defertorecvqueue.o"
         "${C_BUILD_DIR}/overworld_b6302_keyintercb_defertosendqueue.o"
         "${C_BUILD_DIR}/overworld_b6302_setlinkplayerobjectrange.o"
+        "${C_BUILD_DIR}/overworld_b6304_setgamestat.o"
+        "${C_BUILD_DIR}/overworld_b6304_overworld_seteventobjtemplatemovementtype.o"
+        "${C_BUILD_DIR}/overworld_b6304_overworld_changemusicto.o"
+        "${C_BUILD_DIR}/overworld_b6304_overworld_maptypeallowsteleportandfly.o"
+        "${C_BUILD_DIR}/overworld_b6304_areallplayersintradingstate.o"
+        "${C_BUILD_DIR}/overworld_b6304_isanyplayerintradingstate.o"
+        "${C_BUILD_DIR}/overworld_b6304_initlinkplayereventobjectpos.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -872,4 +914,11 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6302_keyintercb_defertorecvqueue.o"
         "${C_BUILD_DIR}/overworld_b6302_keyintercb_defertosendqueue.o"
         "${C_BUILD_DIR}/overworld_b6302_setlinkplayerobjectrange.o"
+        "${C_BUILD_DIR}/overworld_b6304_setgamestat.o"
+        "${C_BUILD_DIR}/overworld_b6304_overworld_seteventobjtemplatemovementtype.o"
+        "${C_BUILD_DIR}/overworld_b6304_overworld_changemusicto.o"
+        "${C_BUILD_DIR}/overworld_b6304_overworld_maptypeallowsteleportandfly.o"
+        "${C_BUILD_DIR}/overworld_b6304_areallplayersintradingstate.o"
+        "${C_BUILD_DIR}/overworld_b6304_isanyplayerintradingstate.o"
+        "${C_BUILD_DIR}/overworld_b6304_initlinkplayereventobjectpos.o"
     VERBATIM)

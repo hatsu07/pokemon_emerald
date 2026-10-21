@@ -1,3 +1,39 @@
+#if defined(B6304_OVERWORLD_SETGAMESTAT) || defined(B6304_OVERWORLD_OVERWORLD_SETEVENTOBJTEMPLATEMOVEMENTTYPE) || defined(B6304_OVERWORLD_OVERWORLD_CHANGEMUSICTO) || defined(B6304_OVERWORLD_OVERWORLD_MAPTYPEALLOWSTELEPORTANDFLY) || defined(B6304_OVERWORLD_AREALLPLAYERSINTRADINGSTATE) || defined(B6304_OVERWORLD_ISANYPLAYERINTRADINGSTATE) || defined(B6304_OVERWORLD_INITLINKPLAYEREVENTOBJECTPOS)
+typedef unsigned char B6304_u8;
+typedef signed char B6304_s8;
+typedef unsigned short B6304_u16;
+typedef signed short B6304_s16;
+typedef unsigned int B6304_u32;
+typedef signed int B6304_s32;
+
+#ifdef B6304_OVERWORLD_SETGAMESTAT
+extern B6304_u8 *gSaveBlock1Ptr;extern B6304_u8 *gSaveBlock2Ptr;
+void SetGameStat(B6304_u8 id,B6304_u32 value){B6304_u8 *save;B6304_u8 *stats;B6304_u32 off;if(id>51)return;save=gSaveBlock1Ptr;off=((B6304_u32)id<<2);stats=save+0x159c;*(B6304_u32 *)(stats+off)=value^*(B6304_u32 *)(gSaveBlock2Ptr+0xac);}
+#endif
+#ifdef B6304_OVERWORLD_OVERWORLD_SETEVENTOBJTEMPLATEMOVEMENTTYPE
+extern B6304_u8 *gSaveBlock1Ptr;
+void Overworld_SetEventObjTemplateMovementType(B6304_u8 local,B6304_u8 type){B6304_u8 *save=gSaveBlock1Ptr;int i=0;B6304_u8 *p=save+0xc70;for(;;){if(p[0]==local){p[9]=type;break;}p+=24;i+=1;if(i>63)break;}}
+#endif
+#ifdef B6304_OVERWORLD_OVERWORLD_CHANGEMUSICTO
+extern B6304_u16 GetCurrentMapMusic(void);extern void FadeOutAndPlayNewMapMusic(B6304_u16,B6304_u8);
+void Overworld_ChangeMusicTo(B6304_u16 music){B6304_u16 current=GetCurrentMapMusic();if(current!=music&&current!=0x1bb)FadeOutAndPlayNewMapMusic(music,8);}
+#endif
+#ifdef B6304_OVERWORLD_OVERWORLD_MAPTYPEALLOWSTELEPORTANDFLY
+int Overworld_MapTypeAllowsTeleportAndFly(B6304_u8 type){if(type==3||type==1||type==6||type==2)return 1;return 0;}
+#endif
+#ifdef B6304_OVERWORLD_AREALLPLAYERSINTRADINGSTATE
+extern B6304_u8 sRuntimeWork18;extern B6304_u8 sOverworldWork2[];
+int AreAllPlayersInTradingState(B6304_u16 state){int i;int count=sRuntimeWork18;for(i=0;i<count;i++){if(sOverworldWork2[i]!=state)return 0;}return 1;}
+#endif
+#ifdef B6304_OVERWORLD_ISANYPLAYERINTRADINGSTATE
+extern B6304_u8 sRuntimeWork18;extern B6304_u8 sOverworldWork2[];
+int IsAnyPlayerInTradingState(B6304_u16 state){int i;int count=sRuntimeWork18;for(i=0;i<count;i++){if(sOverworldWork2[i]==state)return 1;}return 0;}
+#endif
+#ifdef B6304_OVERWORLD_INITLINKPLAYEREVENTOBJECTPOS
+extern void SetSpritePosToMapCoords(B6304_s16,B6304_s16,B6304_u16 *,B6304_u16 *);extern void EventObjectUpdateZCoord(void *);
+void InitLinkPlayerEventObjectPos(B6304_u8 *p,B6304_u16 x,B6304_u16 y){*(B6304_u16 *)(p+0x10)=x;*(B6304_u16 *)(p+0x12)=y;*(B6304_u16 *)(p+0x14)=x;*(B6304_u16 *)(p+0x16)=y;SetSpritePosToMapCoords((B6304_s16)x,(B6304_s16)y,(B6304_u16 *)(p+0xc),(B6304_u16 *)(p+0xe));*(B6304_u16 *)(p+0xc)+=8;EventObjectUpdateZCoord(p);}
+#endif
+#else
 #if defined(B6302_OVERWORLD_KEYINTERCB_DEFERTOEVENTSCRIPT) || defined(B6302_OVERWORLD_KEYINTERCB_DEFERTORECVQUEUE) || defined(B6302_OVERWORLD_KEYINTERCB_DEFERTOSENDQUEUE) || defined(B6302_OVERWORLD_SETLINKPLAYEROBJECTRANGE)
 typedef unsigned char B6302_u8;
 typedef signed char B6302_s8;
@@ -812,3 +848,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6300 ROM-exact matching-C slices */
 
 #endif /* B6302 ROM-exact matching-C slices */
+
+#endif /* B6304 ROM-exact matching-C slices */
